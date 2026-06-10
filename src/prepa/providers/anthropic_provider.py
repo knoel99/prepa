@@ -23,7 +23,7 @@ import time
 import anthropic
 
 from .. import config
-from .base import Document
+from .base import Document, GenerationResult
 
 # Repérage des questions : en-têtes du corrigé et lignes du tableau d'audit.
 _Q_CORRIGE = re.compile(r"##\s*Question\s+([0-9]+[a-zA-Z]?)")
@@ -85,8 +85,8 @@ class AnthropicProvider:
         content.append({"type": "text", "text": "</documents>\n\n" + instructions})
         return content
 
-    def _suivre(self, stream) -> None:
-        """Suivi en direct sur stderr : phase de réflexion, puis questions répondues/total.
+    def _suivre(self, stream) -> tuple[int, int]:
+        """Suivi en direct sur stderr ; renvoie (questions répondues, total) en fin de flux.
 
         Le bloc <analyse_du_rapport>, émis en premier, énumère toutes les questions dans
         un tableau (→ total). Le corrigé qui suit les introduit par « ## Question X »
@@ -95,6 +95,7 @@ class AnthropicProvider:
         buf: list[str] = []
         pensee = 0
         phase = None
+        done = total = 0
         for event in stream:
             if event.type == "content_block_start":
                 t = event.content_block.type
@@ -117,6 +118,7 @@ class AnthropicProvider:
                     print(f"\r[{self.name}] réponses {done}/{total or '?'} ({pct})        ",
                           end="", file=sys.stderr, flush=True)
         print(file=sys.stderr)
+        return done, total
 
     def generate(
         self,
@@ -125,18 +127,13 @@ class AnthropicProvider:
         documents: list[Document],
         max_tokens: int = 64000,
         effort: str = "high",
-    ) -> str:
+    ) -> GenerationResult:
         content = self._build_content(documents, instructions)
         system_blocks = [
             {"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}
         ]
 
-        # speed="fast" sert la sortie en mode priorité ; on ne le passe que pour la variante
-        # opus-fast afin de garder les requêtes opus/fable inchangées (et leur cache intact).
-        extra = {"speed": "fast"} if self.speed == "fast" else {}
-
-        debut = time.monotonic()
-        with self._client.messages.stream(
+        stream_kwargs = dict(
             model=self.model,
             max_tokens=max_tokens,
             system=system_blocks,
@@ -144,9 +141,20 @@ class AnthropicProvider:
             thinking={"type": "adaptive", "display": "summarized"},
             output_config={"effort": effort},
             messages=[{"role": "user", "content": content}],
-            **extra,
-        ) as stream:
-            self._suivre(stream)
+        )
+        # Fast mode : research preview, accessible via le namespace beta avec le header
+        # dédié et speed="fast" (sortie ~2,5× plus rapide, même modèle). Sinon, appel
+        # standard inchangé (préserve aussi le cache : speeds différents = caches disjoints).
+        if self.speed == "fast":
+            stream_ctx = self._client.beta.messages.stream(
+                speed="fast", betas=["fast-mode-2026-02-01"], **stream_kwargs
+            )
+        else:
+            stream_ctx = self._client.messages.stream(**stream_kwargs)
+
+        debut = time.monotonic()
+        with stream_ctx as stream:
+            done, total = self._suivre(stream)
             message = stream.get_final_message()
         duree = time.monotonic() - debut
 
@@ -166,4 +174,25 @@ class AnthropicProvider:
         print(f"[{self.name}] durée {mn} min {sec:02d} s — coût ≈ {cout:.2f} $")
         if message.stop_reason == "max_tokens":
             print(f"[{self.name}] Attention : sortie tronquée (max_tokens={max_tokens}).")
-        return "".join(b.text for b in message.content if b.type == "text")
+
+        texte = "".join(b.text for b in message.content if b.type == "text")
+        meta = {
+            "modele": {
+                "provider": self.name,
+                "model": self.model,
+                "speed": self.speed,
+                "effort": effort,
+                "max_tokens": max_tokens,
+            },
+            "duree_s": round(duree, 1),
+            "duree_hms": f"{mn} min {sec:02d} s",
+            "usage": {"input": inp, "cache_creation": cw, "cache_read": cr, "output": out},
+            "cout_usd": round(cout, 4),
+            "stop_reason": message.stop_reason,
+            "questions": {
+                "repondues": done,
+                "total": total,
+                "pourcentage": round(100 * done / total) if total else None,
+            },
+        }
+        return GenerationResult(texte, meta)

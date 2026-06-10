@@ -223,4 +223,6 @@ __marimo__/
 /rapports-jury/**/*.pdf
 /corriges/*.md
 /corriges/*.pdf
+/corriges/*.json
+/corriges/*.jsonl
 .env

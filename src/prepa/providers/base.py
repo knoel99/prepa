@@ -7,6 +7,14 @@ from pathlib import Path
 from typing import Protocol
 
 
+@dataclass
+class GenerationResult:
+    """Sortie d'une génération : le texte brut + les métadonnées techniques du run."""
+
+    text: str
+    meta: dict
+
+
 @dataclass(frozen=True)
 class Document:
     """Un PDF à envoyer au modèle, balisé par une source lisible.
@@ -38,6 +46,6 @@ class Provider(Protocol):
         documents: list[Document],
         max_tokens: int = 64000,
         effort: str = "high",
-    ) -> str:
-        """Renvoie le texte brut de la réponse (balises <analyse_du_rapport>/<corrige>)."""
+    ) -> GenerationResult:
+        """Renvoie le texte brut (balises <analyse_du_rapport>/<corrige>) et les métadonnées."""
         ...

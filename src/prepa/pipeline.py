@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass, field
+from datetime import datetime
 from pathlib import Path
 
 from . import config, prompts
@@ -65,21 +67,63 @@ def corriger(
     instructions = prompts.user_instructions()
 
     print(f"[{provider.name}] modèle={provider.model} effort={effort} — {epreuve.slug()}…")
-    texte = provider.generate(system, instructions, epreuve.documents(), max_tokens, effort)
+    res = provider.generate(system, instructions, epreuve.documents(), max_tokens, effort)
+    texte = res.text
 
     analyse = _extract("analyse_du_rapport", texte)
     corrige = _extract("corrige", texte)
 
     config.CORRIGES_DIR.mkdir(parents=True, exist_ok=True)
-    sortie = config.CORRIGES_DIR / f"corrige_{epreuve.slug()}_{provider.name}.md"
+    slug = epreuve.slug()
+    sortie = config.CORRIGES_DIR / f"corrige_{slug}_{provider.name}.md"
     sortie.write_text(corrige or texte, encoding="utf-8")
     if not corrige:
         print(f"[{provider.name}] Balise <corrige> introuvable : réponse brute écrite.")
 
+    audit = None
     if analyse:
-        audit = config.CORRIGES_DIR / f"analyse_{epreuve.slug()}_{provider.name}.md"
+        audit = config.CORRIGES_DIR / f"analyse_{slug}_{provider.name}.md"
         audit.write_text(analyse, encoding="utf-8")
         print(f"[{provider.name}] audit (rapport) : {audit}")
 
+    _ecrire_meta(epreuve, provider.name, slug, res.meta, sortie, audit, len(corrige or texte))
     print(f"[{provider.name}] corrigé : {sortie} ({len(corrige or texte)} caractères)")
     return sortie
+
+
+def _ecrire_meta(
+    epreuve: Epreuve,
+    provider_name: str,
+    slug: str,
+    meta_run: dict,
+    corrige: Path,
+    audit: Path | None,
+    corrige_caracteres: int,
+) -> None:
+    """Écrit le .meta.json jumeau du corrigé et empile une ligne dans runs.jsonl."""
+    meta = {
+        "horodatage": datetime.now().isoformat(timespec="seconds"),
+        "epreuve": {
+            "concours": epreuve.concours,
+            "filiere": epreuve.filiere,
+            "matiere": epreuve.matiere,
+            "annee": epreuve.annee,
+        },
+        **meta_run,
+        "sorties": {
+            "corrige": corrige.name,
+            "audit": audit.name if audit else None,
+            "corrige_caracteres": corrige_caracteres,
+        },
+    }
+    jumeau = config.CORRIGES_DIR / f"corrige_{slug}_{provider_name}.meta.json"
+    jumeau.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    journal = config.CORRIGES_DIR / "runs.jsonl"
+    with journal.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(meta, ensure_ascii=False) + "\n")
+    print(
+        f"[{provider_name}] méta : {jumeau.name}  "
+        f"(durée {meta_run['duree_hms']}, coût ≈ {meta_run['cout_usd']:.2f} $, "
+        f"{meta_run['questions']['repondues']}/{meta_run['questions']['total']} questions)"
+    )
