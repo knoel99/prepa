@@ -5,8 +5,8 @@ Exemple (épreuve X-ENS Maths A MP 2022 déjà présente dans rapports-jury/) :
     prepa \\
         --sujet   rapports-jury/x-ens_mp_maths_2022/2022_MP_SUJET_MATHS_A_X.pdf \\
         --rapport rapports-jury/x-ens_mp_maths_2022/2022_MP_RAPPORT_MATHS_A_X.pdf \\
-        --programme programmes/programme_mpsi_maths.txt \\
-        --programme programmes/programme_mp_maths.txt \\
+        --programme programmes/programme_mpsi_maths.md \\
+        --programme programmes/programme_mp_maths.md \\
         --concours X-ENS --filiere MP --matiere "Maths A" --annee 2022 \\
         --provider opus
 """

@@ -5,19 +5,22 @@ comme cadre de référence du corrigé.
 
 ## Fichiers installés (programme 2013)
 
-- `programme_mpsi_maths.{pdf,txt}` — MPSI (sup), © Ministère 2013, 99 pages
-- `programme_mp_maths.{pdf,txt}` — MP (spé), © Ministère 2013, 31 pages
+Pour chaque programme, deux fichiers : le **`.pdf`** (entrée de l'OCR) et le **`.md`**
+(sortie de Mistral OCR, équations en LaTeX).
 
-Le pipeline reçoit la version **`.txt`** : le MPSI seul fait 99 pages, donc l'envoi en
+- `programme_mpsi_maths.{pdf,md}` — MPSI (sup), © Ministère 2013, 99 pages
+- `programme_mp_maths.{pdf,md}` — MP (spé), © Ministère 2013, 31 pages
+
+Le pipeline reçoit la version **`.md`** : le MPSI seul fait 99 pages, donc l'envoi en
 PDF de l'ensemble (programmes + sujet + rapport) dépasserait le plafond de 100 pages de
-l'API. Un programme est de la prose sans figure : le `.txt` est envoyé en bloc texte,
-hors plafond et bien moins cher. Le `.pdf` est conservé comme original de référence.
+l'API. Le `.md` est envoyé en bloc texte (hors plafond, bien moins cher) et préserve les
+équations. On le régénère depuis le `.pdf` avec `scripts/programme_ocr_mistral.py`.
 
 ## Versions
 
 Le 2013 fait foi pour les sessions **2020–2022** (la réforme 2021 ne touche le MP qu'à
-partir de 2022-2023). Pour les sujets **2023+**, remplacer par le programme **2021**
-(MPSI 2021 + MP/MPI 2021), puis régénérer le `.txt`.
+partir de 2022-2023). Pour les sujets **2023+**, remplacer le `.pdf` par le programme
+**2021** (MPSI 2021 + MP/MPI 2021), puis régénérer le `.md` via l'OCR.
 
 ## Sources
 

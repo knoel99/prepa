@@ -44,8 +44,8 @@ placent dans `programmes/` (voir `programmes/README.md`).
 prepa \
   --sujet     rapports-jury/x-ens_mp_maths_2022/2022_MP_SUJET_MATHS_A_X.pdf \
   --rapport   rapports-jury/x-ens_mp_maths_2022/2022_MP_RAPPORT_MATHS_A_X.pdf \
-  --programme programmes/programme_mpsi_maths.txt \
-  --programme programmes/programme_mp_maths.txt \
+  --programme programmes/programme_mpsi_maths.md \
+  --programme programmes/programme_mp_maths.md \
   --concours X-ENS --filiere MP --matiere "Maths A" --annee 2022 \
   --provider opus --effort max
 ```
@@ -72,15 +72,28 @@ million de jetons et jusqu'à 128k jetons de sortie. La réponse est **streamée
 à 64k jetons de sortie, un appel non streamé serait refusé par le SDK (garde
 anti-timeout). Si un corrigé sort tronqué, augmentez `--max-tokens` (jusqu'à 128000).
 
+En fin de génération, le provider affiche le suivi en direct (questions répondues/total),
+puis le temps et le coût calculés depuis l'usage réel. Exemple de sortie pour le sujet
+X-ENS Maths A MP 2022 avec Fable 5 (`--effort high`) :
+
+```text
+[fable] modèle=claude-fable-5 effort=high — x-ens_mp_maths-a_2022…
+[fable] réponses 33/33 (100%)
+[fable] stop=end_turn | entrée 172145+0cw+0cr, sortie 69571 jetons
+[fable] durée 11 min 28 s — coût ≈ 5.20 $
+[fable] audit (rapport) : corriges/analyse_x-ens_mp_maths-a_2022_fable.md
+[fable] corrigé : corriges/corrige_x-ens_mp_maths-a_2022_fable.md (67013 caractères)
+```
+
 > Limite à connaître : l'API PDF d'Anthropic plafonne à 100 pages et 32 Mo par requête.
 > Le seul programme MPSI fait 99 pages : envoyé en PDF avec le MP, le sujet et le
 > rapport, on dépasse les 100 pages et la requête échoue. C'est pourquoi les programmes
-> sont fournis **en texte** : un document `.txt`/`.md` est envoyé en bloc texte, hors
-> plafond de pages et bien moins cher. Le provider choisit automatiquement selon
+> sont fournis **en `.md`** (sortie OCR) : un document `.md` est envoyé en bloc texte,
+> hors plafond de pages et bien moins cher. Le provider choisit automatiquement selon
 > l'extension : `.pdf` → bloc document, autre → bloc texte. Sujet et rapport restent en
 > PDF (12 pages au total, bien en dessous du plafond).
 
-### Convertir les programmes en texte (équations)
+### Convertir les programmes en Markdown (équations)
 
 `scripts/programme_ocr_mistral.py` produit le `.md` à partir du PDF via **Mistral OCR**,
 service dédié au parsing (équations en LaTeX), facturé à la page (~2 $/1000 pages, soit
@@ -96,12 +109,9 @@ python scripts/programme_ocr_mistral.py \
 
 Claude n'intervient pas dans cette étape : il est réservé à la génération du corrigé.
 
-> Note : `programmes/*.txt` (sans équations) provient d'une extraction `pypdf` rapide.
-> Pour une fidélité mathématique, préférez le `.md` OCR ci-dessus.
-
 ### Versions des programmes
 
-Les `.txt` installés sont les programmes **2013** (MPSI : `© 2013` ; MP : `© 2013`).
+Les `.md` installés sont les programmes **2013** (MPSI : `© 2013` ; MP : `© 2013`).
 C'est la version qui fait foi pour les sessions **2020 à 2022** : la réforme de 2021
 (arrêté du 5 janvier 2021) ne s'est appliquée au MP qu'à partir de 2022-2023, donc le
 concours 2022 relève encore du programme 2013. Pour corriger un sujet **2023 ou
