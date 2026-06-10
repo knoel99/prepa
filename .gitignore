@@ -216,3 +216,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# prepa — données externes et sorties (on garde les README/.gitkeep)
+# Dépôt public : aucun énoncé/rapport/corrigé (droit d'auteur des banques) n'est versionné.
+/programmes/programme_*.pdf
+/programmes/programme_*.txt
+/programmes/programme_*.md
+/rapports-jury/**/*.pdf
+/corriges/*.md
+/corriges/*.pdf
+.env
