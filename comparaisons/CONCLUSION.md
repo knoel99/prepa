@@ -59,6 +59,34 @@ réflexion ; `opus max ∅rap` $3,78 / 79 %). En face-à-face direct contre la v
 Écart de qualité **non significatif et partiellement biaisé par le juge**. Côté coût, Opus domine :
 low $1,90 vs $3,57 ; medium $2,25 vs $4,10 ; xhigh $3,34 vs $6,15.
 
+### 4. Modèle brut vs environnement : la contribution est *entièrement* dans le rapport
+*Ajout 2026-06-11. Runs « bruts » = modèle nu, message `[sujet.pdf, « Résous le sujet suivant. »]`,
+effort max, sans prompt système / programmes / rapport / format. Jugés (juge opus) contre les
+versions avec environnement, sur les 4 dimensions hors-rapport (scoring équitable).*
+
+Sur les **4 dimensions hors-rapport**, le modèle nu est déjà **quasi au niveau du dispositif complet** :
+
+| (score /10, 4 dims) | brut | xhigh ∅rap | xhigh complet |
+|---|:--:|:--:|:--:|
+| opus | 8,75 | 8,67 | 9,21 |
+| fable | **9,00** | 8,67 | 9,06 |
+
+Exactitude **9 partout**, périmètre programme **9 partout** — le modèle brut **résout déjà le sujet**
+sans aide. Il est même **plus concis** (9 vs 7 : l'environnement ajoute du volume). Ce qui lui manque,
+ce sont **exactement** les deux dimensions adossées au rapport (face-à-face brut → complet) :
+
+| dimension | opus brut → complet | fable brut → complet |
+|---|:--:|:--:|
+| Fidélité au rapport | 5 → **10** | 4 → **9** |
+| Commentaires du correcteur | 3 → **10** | 3 → **9** |
+| Complétude | 8 → 10 | 9 → 10 |
+| Concision | 9 → 7 | 9 → 7 |
+
+➡️ **La valeur ajoutée de l'environnement n'est pas la résolution mathématique** (le modèle nu la
+fournit) **mais la fidélité au rapport du jury et le rôle de correcteur** (+5 à +6 points), que le
+modèle brut ne peut pas inventer faute du document. Note : le brut raisonne énormément faute
+d'échafaudage (opus 92 %, fable 86 % de réflexion) ; coût opus brut $2,74, fable brut $6,28.
+
 ## Recommandation opérationnelle
 
 | Situation | Choix | Pourquoi |

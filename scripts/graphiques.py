@@ -76,23 +76,28 @@ class Run:
     tag: str                       # identifiant fichier, ex. "opus_xhigh-sansrapport"
     modele: str                    # "opus" | "fable"
     effort: str                    # "low" | "medium" | "high" | "xhigh" | "max"
-    sans_rapport: bool
+    sans_rapport: bool             # rapport non injecté (vrai aussi pour le brut)
     cout: float
     duree_s: float
     output: int
     parties: int
     stop: str
     pct_q: float
+    brut: bool = False             # modèle nu : sujet seul, aucun document ni système
     thinking_pct: float | None = None
     notes: dict = field(default_factory=dict)   # libellé court -> note /10 (moyenne juges)
 
     @property
     def label_cmp(self) -> str:
-        """Étiquette utilisée dans les comparaisons : 'opus-xhigh', 'fable-xhigh-sansrap'…"""
+        """Étiquette utilisée dans les comparaisons : 'opus-xhigh', 'fable-xhigh-sansrap', 'opus-brut'…"""
+        if self.brut:
+            return f"{self.modele}-brut"
         return f"{self.modele}-{self.effort}" + ("-sansrap" if self.sans_rapport else "")
 
     @property
     def label(self) -> str:
+        if self.brut:
+            return f"{self.modele} brut"
         return f"{self.modele} {self.effort}" + (" ∅rap" if self.sans_rapport else "")
 
     @property
@@ -106,6 +111,13 @@ class Run:
 
 COULEUR_MODELE = {"opus": "#1f77b4", "fable": "#d62728"}
 MARQUEUR_RAP = {False: "o", True: "X"}   # rond = avec rapport, croix = sans
+
+
+def _marqueur(r) -> str:
+    """Rond = avec rapport ; croix = sans rapport (programmes seuls) ; plus = brut (modèle nu)."""
+    if getattr(r, "brut", False):
+        return "P"
+    return MARQUEUR_RAP[r.sans_rapport]
 
 
 # --- Chargement -----------------------------------------------------------------------------
@@ -122,20 +134,34 @@ def _duree_s(meta: dict) -> float:
     return (int(m.group(1) or 0) * 60 + int(m.group(2))) if m else 0.0
 
 
+def _slug_global() -> str:
+    """Slug de l'épreuve, commun à tous les fichiers. Lu depuis le 1er meta qui porte
+    'epreuve' (les meta 'brut' ne l'ont pas), à défaut depuis un champ 'slug'."""
+    for meta_p in sorted(CORRIGES.glob("corrige_*.meta.json")):
+        meta = json.loads(meta_p.read_text(encoding="utf-8"))
+        if "epreuve" in meta:
+            return _slug(meta)
+        if meta.get("slug"):
+            return meta["slug"]
+    raise RuntimeError("Aucun meta avec 'epreuve' ni 'slug' dans corriges/.")
+
+
 def charger_runs() -> list[Run]:
     """Un Run par corrige_*.meta.json. Dédoublonne par config en préférant un tag suffixé
     (run de campagne) à un tag nu (run manuel pré-campagne)."""
+    slug = _slug_global()
     par_label: dict[str, Run] = {}
     for meta_p in sorted(CORRIGES.glob("corrige_*.meta.json")):
         meta = json.loads(meta_p.read_text(encoding="utf-8"))
-        slug = _slug(meta)
         tag = meta_p.name[len(f"corrige_{slug}_"):-len(".meta.json")]
         mod = meta["modele"]
+        brut = "brut" in tag or meta.get("mode") == "brut"
         run = Run(
             tag=tag,
             modele=mod["provider"],
             effort=mod["effort"],
-            sans_rapport="sansrap" in tag,
+            sans_rapport=("sansrap" in tag) or brut,   # rapport non injecté
+            brut=brut,
             cout=float(meta.get("cout_usd") or 0),
             duree_s=_duree_s(meta),
             output=int(meta.get("usage", {}).get("output", 0)),
@@ -176,7 +202,7 @@ def charger_notes(runs: list[Run]) -> None:
 def enrichir_thinking(runs: list[Run], use_api: bool) -> None:
     """Calcule thinking_pct via count_tokens (avec cache disque), sinon via campagne.json."""
     cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
-    slug = _slug(json.loads(next(CORRIGES.glob("corrige_*.meta.json")).read_text()))
+    slug = _slug_global()
     client = None
     for r in runs:
         corr = CORRIGES / f"corrige_{slug}_{r.tag}.md"
@@ -225,37 +251,40 @@ def _annoter(ax, x, y, txt):
                 fontsize=8, alpha=0.85)
 
 
-def _zone_optimale(ax, coin="haut-gauche", frac_x=0.45, frac_y=0.55, label="zone optimale\n(performant & pas cher)"):
-    """Trace un triangle rectangle translucide marquant la zone « idéale » (arbitraire).
+def _zone_optimale(ax, coin="haut-gauche", label="performant & pas cher", frac_x=0.45, frac_y=0.55):
+    """Trace un triangle rectangle translucide marquant la zone « idéale » (arbitraire),
+    avec sa légende écrite *hors* du graphe, dans le même coin.
 
-    coin : où se loge l'angle droit. 'haut-gauche' = score haut + x bas (cas score↔coût/temps) ;
+    coin : où se loge l'angle droit. 'haut-gauche' = y haut + x bas (cas score↔coût/temps) ;
     'bas-gauche' = x bas + y bas (cas coût↔temps). frac_x/frac_y = étendue de la zone (0–1).
+    label : adapté aux axes du graphe (ex. « performant & pas cher », « rapide & pas cher »).
     """
     x0, x1 = ax.get_xlim()
     y0, y1 = ax.get_ylim()
     lx = x0 + frac_x * (x1 - x0)
     if coin == "bas-gauche":
-        cy = y0; ly = y0 + frac_y * (y1 - y0); tx, ty = x0, cy
+        cy = y0; ly = y0 + frac_y * (y1 - y0)
+        ty, va = -0.085, "top"        # légende sous le coin bas-gauche
     else:  # haut-gauche
-        cy = y1; ly = y0 + (1 - frac_y) * (y1 - y0); tx, ty = x0, cy
+        cy = y1; ly = y0 + (1 - frac_y) * (y1 - y0)
+        ty, va = 1.02, "bottom"       # légende au-dessus du coin haut-gauche
     tri = plt.Polygon([(x0, cy), (lx, cy), (x0, ly)], closed=True,
                       facecolor="#2ca02c", alpha=0.10, edgecolor="#2ca02c",
                       linestyle="--", linewidth=1.2, zorder=0)
     ax.add_patch(tri)
-    ax.text(x0 + 0.02 * (x1 - x0), cy + (0.04 if coin == "bas-gauche" else -0.04) * (y1 - y0),
-            label, fontsize=7.5, color="#1d7a1d", style="italic",
-            va="bottom" if coin == "bas-gauche" else "top", zorder=1)
+    ax.text(0.0, ty, f"▰ zone optimale : {label}", transform=ax.transAxes,
+            ha="left", va=va, fontsize=8, color="#1d7a1d", style="italic", clip_on=False)
     ax.set_xlim(x0, x1); ax.set_ylim(y0, y1)
 
 
-def _scatter_vs(runs, xkey, xlabel, titre, fig_path, xfmt=None):
+def _scatter_vs(runs, xkey, xlabel, titre, fig_path, xfmt=None, zone_label="performant & pas cher"):
     """Nuage générique score (y) vs une grandeur x, points = configs jugées."""
     pts = [r for r in runs if r.score is not None and getattr(r, xkey) is not None]
     fig, ax = plt.subplots(figsize=(9, 6))
     for r in pts:
         x = getattr(r, xkey)
         ax.scatter(x, r.score, s=130, c=COULEUR_MODELE.get(r.modele, "gray"),
-                   marker=MARQUEUR_RAP[r.sans_rapport], edgecolors="black",
+                   marker=_marqueur(r), edgecolors="black",
                    linewidths=0.6, zorder=3)
         _annoter(ax, x, r.score, r.label)
     ax.set_xlabel(xlabel)
@@ -264,14 +293,15 @@ def _scatter_vs(runs, xkey, xlabel, titre, fig_path, xfmt=None):
     ax.grid(True, alpha=0.3)
     if xfmt:
         ax.xaxis.set_major_formatter(xfmt)
-    _zone_optimale(ax, coin="haut-gauche")
+    _zone_optimale(ax, coin="haut-gauche", label=zone_label)
     leg = [Patch(color=COULEUR_MODELE["opus"], label="opus"),
            Patch(color=COULEUR_MODELE["fable"], label="fable"),
            plt.Line2D([], [], marker="o", color="gray", ls="", label="avec rapport"),
-           plt.Line2D([], [], marker="X", color="gray", ls="", label="sans rapport")]
+           plt.Line2D([], [], marker="X", color="gray", ls="", label="sans rapport"),
+           plt.Line2D([], [], marker="P", color="gray", ls="", label="brut (modèle nu)")]
     ax.legend(handles=leg, loc="best", framealpha=0.9)
     fig.tight_layout()
-    fig.savefig(fig_path, dpi=140)
+    fig.savefig(fig_path, dpi=140, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -279,7 +309,8 @@ def _scatter_vs(runs, xkey, xlabel, titre, fig_path, xfmt=None):
 def fig_score_cout(runs, p):
     from matplotlib.ticker import FuncFormatter
     _scatter_vs(runs, "cout", "Coût (USD)", "Qualité vs coût", p,
-                xfmt=FuncFormatter(lambda v, _: f"${v:.2f}"))
+                xfmt=FuncFormatter(lambda v, _: f"${v:.2f}"),
+                zone_label="performant & pas cher")
 
 
 def fig_score_temps(runs, p):
@@ -287,14 +318,16 @@ def fig_score_temps(runs, p):
     for r in runs:
         r.duree_min = r.duree_s / 60 if r.duree_s else None
     _scatter_vs(runs, "duree_min", "Durée (min)", "Qualité vs temps", p,
-                xfmt=FuncFormatter(lambda v, _: f"{v:.0f}"))
+                xfmt=FuncFormatter(lambda v, _: f"{v:.0f}"),
+                zone_label="performant & rapide")
 
 
 def fig_score_thinking(runs, p):
     from matplotlib.ticker import FuncFormatter
     _scatter_vs(runs, "thinking_pct", "Réflexion (% des tokens de sortie)",
                 "Qualité vs proportion de raisonnement", p,
-                xfmt=FuncFormatter(lambda v, _: f"{v:.0f}%"))
+                xfmt=FuncFormatter(lambda v, _: f"{v:.0f}%"),
+                zone_label="performant & sobre en réflexion")
 
 
 def fig_dimensions_empilees(runs, p):
@@ -339,7 +372,7 @@ def fig_cout_temps_bulles(runs, p):
     sc = None
     for r in pts:
         couleur = r.score if r.score is not None else None
-        sc = ax.scatter(r.cout, r.duree_s / 60, s=r.output / 250,
+        sc = ax.scatter(r.cout, r.duree_s / 60, s=r.output / 250, marker=_marqueur(r),
                         c=[couleur] if couleur is not None else "lightgray",
                         cmap="RdYlGn", vmin=6, vmax=10, edgecolors="black",
                         linewidths=0.6, zorder=3)
@@ -348,11 +381,11 @@ def fig_cout_temps_bulles(runs, p):
     ax.set_ylabel("Durée (min)")
     ax.set_title("Coût vs temps  (taille ∝ tokens de sortie, couleur = qualité)")
     ax.grid(True, alpha=0.3)
-    _zone_optimale(ax, coin="bas-gauche", label="zone optimale\n(rapide & pas cher)")
+    _zone_optimale(ax, coin="bas-gauche", label="rapide & pas cher")
     if sc is not None and any(r.score is not None for r in pts):
         fig.colorbar(sc, ax=ax, label="Qualité /10")
     fig.tight_layout()
-    fig.savefig(p, dpi=140)
+    fig.savefig(p, dpi=140, bbox_inches="tight")
     plt.close(fig)
 
 

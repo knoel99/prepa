@@ -138,6 +138,7 @@ def main(argv: list[str] | None = None) -> int:
     nom = f"{args.provider}_brut"
     sortie = config.CORRIGES_DIR / f"corrige_{args.slug}_{nom}.md"
     sortie.write_text(texte, encoding="utf-8")
+    meta["slug"] = args.slug
     meta["sorties"] = {"corrige": sortie.name, "corrige_caracteres": len(texte)}
     (config.CORRIGES_DIR / f"corrige_{args.slug}_{nom}.meta.json").write_text(
         json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
