@@ -472,11 +472,133 @@ CHARTS = {
 }
 
 
+# Critère exclu du leaderboard 5-critères : le seul strictement impossible sans le rapport
+# (les commentaires du correcteur, eux, restent évaluables même nus → gardés).
+CRITERE_RAPPORT = "Fidélité"
+
+# Critères de qualité de la réponse — évalués pour TOUTES les configs (y c. brut/∅rap),
+# dans l'ordre d'affichage. Définitions reprises du prompt du juge (comparer_corriges.py).
+DEF_QUALITE = [
+    ("Exactitude", "Exactitude mathématique", "démonstrations correctes ; théorèmes nommés et "
+     "hypothèses vérifiées au point d'emploi ; cas dégénérés traités ; interversions justifiées. "
+     "**Critère prioritaire** : une erreur prime sur toute qualité de forme."),
+    ("Périmètre", "Respect du périmètre programme (MPSI + MP)", "aucun outil hors-programme "
+     "employé sans le signaler et sans proposer la voie au programme."),
+    ("Complétude", "Complétude", "toutes les questions traitées ; profondeur calibrée sur la "
+     "difficulté constatée (les questions peu réussies reçoivent le plus de soin)."),
+    ("Concision", "Concision et clarté pédagogique", "rédaction « de copie » : chaque phrase "
+     "porte un argument, résultat mis en évidence, pas de délayage."),
+]
+DIMS_QUALITE = [court for court, _, _ in DEF_QUALITE]   # ordre : qualité d'abord
+DIMS_RAPPORT = ["Fidélité", "Commentaires"]              # fusionnés en un critère « rapport »
+MARQUEUR_DEBUT, MARQUEUR_FIN = "<!-- TABLEAUX:START -->", "<!-- TABLEAUX:END -->"
+
+
+def _moy(notes: dict, dims: list[str]) -> float | None:
+    vals = [notes[d] for d in dims if d in notes]
+    return sum(vals) / len(vals) if vals else None
+
+
+def _c(v) -> str:
+    return f"{v:.1f}" if isinstance(v, (int, float)) else "—"
+
+
+def _q4(notes: dict) -> float | None:
+    """Note de qualité de la réponse = moyenne des 4 critères hors-rapport."""
+    return _moy(notes, DIMS_QUALITE)
+
+
+def _rapport(run: Run) -> float | None:
+    """Critère rapport fusionné = moyenne(Fidélité, Commentaires) ; None si rapport non injecté."""
+    if run.sans_rapport:          # brut ou ∅rap : non évalué (document non fourni)
+        return None
+    return _moy(run.notes, DIMS_RAPPORT)
+
+
+def _bloc_tableaux(runs: list[Run]) -> str:
+    """Bloc markdown : définitions (qualité puis rapport) + tableau détaillé + leaderboard
+    classé sur la qualité de réponse (base commune à brut/∅rap/complet)."""
+    jugés = [r for r in runs if r.notes]
+    L: list[str] = ["## Annexe — notes détaillées & leaderboard",
+                    "", "*Section régénérée par `python scripts/graphiques.py --tableaux`. "
+                    "Note d'une dimension = moyenne des `note_A/note_B` du juge sur toutes les "
+                    "comparaisons où la config apparaît. `complet` = rapport+programmes+système ; "
+                    "`∅rap` = sans rapport ; `brut` = modèle nu (sujet seul).*", ""]
+
+    # --- Définition des critères (qualité d'abord, puis rapport) ---------------------------
+    L += ["### Critères (réordonnés : qualité de la réponse, puis rapport)", "",
+          "**A. Qualité de la réponse** — évaluée pour *toutes* les configs, y compris `brut` et `∅rap` :", ""]
+    for i, (_, nom, deff) in enumerate(DEF_QUALITE, 1):
+        L.append(f"{i}. **{nom}** — {deff}")
+    L += ["",
+          "**B. Fidélité au rapport du jury** — **non évaluée** pour `brut`/`∅rap` (rapport non "
+          "injecté → critère inapplicable). Fusion des deux ex-critères du juge, fortement corrélés :", "",
+          "5. **Fidélité au rapport (incl. commentaires du correcteur)** — statistiques, méthodes "
+          "et mises en garde attribuées au jury réellement traçables dans le rapport (non inventées), "
+          "et commentaires de correcteur utiles et fidèles. *= moyenne des ex-critères « Fidélité au "
+          "rapport » et « Qualité des commentaires du correcteur ».*", ""]
+
+    # --- Tableau détaillé -----------------------------------------------------------------
+    L += ["### Tableau détaillé", "",
+          "| Config | Exact. | Périm. | Complét. | Concis. | **Qualité /4** | Fidélité | Comment. | **Rapport /10** |",
+          "|---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|"]
+    for r in sorted(jugés, key=lambda r: (_q4(r.notes) or 0, _rapport(r) or 0), reverse=True):
+        n = r.notes
+        rap = _rapport(r)
+        # colonnes rapport masquées (—) quand le rapport n'est pas injecté
+        fid = _c(n.get("Fidélité")) if not r.sans_rapport else "—"
+        com = _c(n.get("Commentaires")) if not r.sans_rapport else "—"
+        L.append(f"| {r.label} | " + " | ".join(_c(n.get(d)) for d in DIMS_QUALITE)
+                 + f" | **{_c(_q4(n))}** | {fid} | {com} | **{_c(rap)}** |")
+    L += ["", "*Qualité /4 = moyenne (Exactitude, Périmètre, Complétude, Concision). "
+          "Rapport /10 = moyenne (Fidélité, Commentaires) ; « — » = non évalué (rapport non injecté).*", ""]
+
+    # --- Leaderboard (classé sur la qualité de réponse) -----------------------------------
+    L += ["### Leaderboard — qualité de la réponse (base commune à tous les modèles)", "",
+          "*Classement sur les **4 critères de qualité**, seuls applicables à `brut`/`∅rap`. La "
+          "colonne Rapport montre, à part, la valeur ajoutée par le rapport (réservée au `complet`).*", "",
+          "| # | Config | **Qualité /4** | Rapport /10 |",
+          "|:--:|---|:--:|:--:|"]
+    classés = sorted(jugés, key=lambda r: (_q4(r.notes) or 0, _rapport(r) or 0), reverse=True)
+    for i, r in enumerate(classés, 1):
+        médaille = {1: "🥇", 2: "🥈", 3: "🥉"}.get(i, str(i))
+        L.append(f"| {médaille} | {r.label} | **{_c(_q4(r.notes))}** | {_c(_rapport(r))} |")
+    L += ["", "**À lire avec prudence :**",
+          "- Sur la **qualité pure**, `brut` et `∅rap` sont **au niveau du `complet`** (Exactitude, "
+          "Périmètre, Complétude ≈ 9). Toute la valeur du dispositif est dans la colonne **Rapport** "
+          "(9–10 pour le complet, *inatteignable* sans le document).",
+          "- Notes = **moyennes sur un nombre variable de comparaisons** (les `low` n'apparaissent "
+          "qu'une fois → estimation plus bruitée et plutôt généreuse).",
+          "- Biais de juge (ici juge `opus`) ; voir les réserves méthodologiques ci-dessus."]
+    return "\n".join(L)
+
+
+def ecrire_tableaux(runs: list[Run], cible: Path | None = None) -> Path:
+    """Injecte le bloc définitions+tableaux dans un md existant, entre les marqueurs
+    TABLEAUX (remplacé si déjà présents, sinon ajouté en fin). Défaut : CONCLUSION.md."""
+    cible = cible or (COMPARAISONS / "CONCLUSION.md")
+    bloc = f"{MARQUEUR_DEBUT}\n{_bloc_tableaux(runs)}\n{MARQUEUR_FIN}"
+    texte = cible.read_text(encoding="utf-8") if cible.exists() else ""
+    if MARQUEUR_DEBUT in texte and MARQUEUR_FIN in texte:
+        texte = re.sub(re.escape(MARQUEUR_DEBUT) + ".*?" + re.escape(MARQUEUR_FIN),
+                       lambda _: bloc, texte, flags=re.DOTALL)
+    else:
+        texte = texte.rstrip() + "\n\n" + bloc + "\n"
+    cible.write_text(texte, encoding="utf-8")
+    return cible
+
+
 def main(argv: list[str]) -> None:
     use_api = "--no-api" not in argv
     runs = charger_runs()
     charger_notes(runs)
     enrichir_thinking(runs, use_api)
+
+    if "--tableaux" in argv:
+        print(_bloc_tableaux(runs))
+        cible = ecrire_tableaux(runs)
+        print(f"\n→ injecté (entre marqueurs TABLEAUX) dans : {cible.relative_to(RACINE)}")
+        return
 
     if "--list" in argv:
         for r in sorted(runs, key=lambda r: (r.modele, r.effort, r.sans_rapport)):

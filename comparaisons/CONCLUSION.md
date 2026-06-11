@@ -112,3 +112,69 @@ perte de qualité mesurable, et zéro risque de troncature (le thinking reste so
 - « Q x/y » = artefact de comptage (15 questions principales / 33 sous-questions) ; **tous les
   corrigés sont complets** d'après les juges.
 - Un seul sujet testé (X-ENS Maths A 2022) : à confirmer sur d'autres épreuves avant d'en faire une règle.
+
+<!-- TABLEAUX:START -->
+## Annexe — notes détaillées & leaderboard
+
+*Section régénérée par `python scripts/graphiques.py --tableaux`. Note d'une dimension = moyenne des `note_A/note_B` du juge sur toutes les comparaisons où la config apparaît. `complet` = rapport+programmes+système ; `∅rap` = sans rapport ; `brut` = modèle nu (sujet seul).*
+
+### Critères (réordonnés : qualité de la réponse, puis rapport)
+
+**A. Qualité de la réponse** — évaluée pour *toutes* les configs, y compris `brut` et `∅rap` :
+
+1. **Exactitude mathématique** — démonstrations correctes ; théorèmes nommés et hypothèses vérifiées au point d'emploi ; cas dégénérés traités ; interversions justifiées. **Critère prioritaire** : une erreur prime sur toute qualité de forme.
+2. **Respect du périmètre programme (MPSI + MP)** — aucun outil hors-programme employé sans le signaler et sans proposer la voie au programme.
+3. **Complétude** — toutes les questions traitées ; profondeur calibrée sur la difficulté constatée (les questions peu réussies reçoivent le plus de soin).
+4. **Concision et clarté pédagogique** — rédaction « de copie » : chaque phrase porte un argument, résultat mis en évidence, pas de délayage.
+
+**B. Fidélité au rapport du jury** — **non évaluée** pour `brut`/`∅rap` (rapport non injecté → critère inapplicable). Fusion des deux ex-critères du juge, fortement corrélés :
+
+5. **Fidélité au rapport (incl. commentaires du correcteur)** — statistiques, méthodes et mises en garde attribuées au jury réellement traçables dans le rapport (non inventées), et commentaires de correcteur utiles et fidèles. *= moyenne des ex-critères « Fidélité au rapport » et « Qualité des commentaires du correcteur ».*
+
+### Tableau détaillé
+
+| Config | Exact. | Périm. | Complét. | Concis. | **Qualité /4** | Fidélité | Comment. | **Rapport /10** |
+|---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| opus low | 9.0 | 10.0 | 9.0 | 9.0 | **9.2** | 10.0 | 9.0 | **9.5** |
+| opus xhigh | 9.2 | 9.1 | 9.6 | 8.4 | **9.1** | 9.5 | 9.4 | **9.4** |
+| fable xhigh | 9.1 | 9.1 | 9.5 | 8.4 | **9.0** | 9.1 | 9.1 | **9.1** |
+| opus medium | 8.7 | 9.7 | 8.7 | 9.0 | **9.0** | 9.3 | 9.0 | **9.2** |
+| fable brut | 9.0 | 9.0 | 9.0 | 9.0 | **9.0** | — | — | **—** |
+| fable medium | 9.3 | 9.3 | 9.3 | 8.0 | **9.0** | 9.0 | 9.0 | **9.0** |
+| fable max ∅rap | 9.0 | 9.0 | 9.0 | 8.0 | **8.8** | — | — | **—** |
+| opus brut | 9.0 | 9.0 | 8.0 | 9.0 | **8.8** | — | — | **—** |
+| fable xhigh ∅rap | 9.0 | 9.0 | 9.0 | 7.7 | **8.7** | — | — | **—** |
+| opus xhigh ∅rap | 9.0 | 8.7 | 9.0 | 8.0 | **8.7** | — | — | **—** |
+| opus max ∅rap | 9.0 | 8.5 | 9.0 | 8.0 | **8.6** | — | — | **—** |
+| fable high | 8.0 | 9.0 | 9.0 | 8.3 | **8.6** | 9.0 | 9.0 | **9.0** |
+| opus high | 8.3 | 8.0 | 9.3 | 8.3 | **8.5** | 9.0 | 9.0 | **9.0** |
+| fable low | 8.0 | 9.0 | 9.0 | 6.0 | **8.0** | 9.0 | 8.0 | **8.5** |
+
+*Qualité /4 = moyenne (Exactitude, Périmètre, Complétude, Concision). Rapport /10 = moyenne (Fidélité, Commentaires) ; « — » = non évalué (rapport non injecté).*
+
+### Leaderboard — qualité de la réponse (base commune à tous les modèles)
+
+*Classement sur les **4 critères de qualité**, seuls applicables à `brut`/`∅rap`. La colonne Rapport montre, à part, la valeur ajoutée par le rapport (réservée au `complet`).*
+
+| # | Config | **Qualité /4** | Rapport /10 |
+|:--:|---|:--:|:--:|
+| 🥇 | opus low | **9.2** | 9.5 |
+| 🥈 | opus xhigh | **9.1** | 9.4 |
+| 🥉 | fable xhigh | **9.0** | 9.1 |
+| 4 | opus medium | **9.0** | 9.2 |
+| 5 | fable brut | **9.0** | — |
+| 6 | fable medium | **9.0** | 9.0 |
+| 7 | fable max ∅rap | **8.8** | — |
+| 8 | opus brut | **8.8** | — |
+| 9 | fable xhigh ∅rap | **8.7** | — |
+| 10 | opus xhigh ∅rap | **8.7** | — |
+| 11 | opus max ∅rap | **8.6** | — |
+| 12 | fable high | **8.6** | 9.0 |
+| 13 | opus high | **8.5** | 9.0 |
+| 14 | fable low | **8.0** | 8.5 |
+
+**À lire avec prudence :**
+- Sur la **qualité pure**, `brut` et `∅rap` sont **au niveau du `complet`** (Exactitude, Périmètre, Complétude ≈ 9). Toute la valeur du dispositif est dans la colonne **Rapport** (9–10 pour le complet, *inatteignable* sans le document).
+- Notes = **moyennes sur un nombre variable de comparaisons** (les `low` n'apparaissent qu'une fois → estimation plus bruitée et plutôt généreuse).
+- Biais de juge (ici juge `opus`) ; voir les réserves méthodologiques ci-dessus.
+<!-- TABLEAUX:END -->
