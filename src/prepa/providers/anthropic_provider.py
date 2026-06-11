@@ -38,6 +38,14 @@ _PRIX = {"opus": (5.0, 25.0), "opus-fast": (10.0, 50.0), "fable": (10.0, 50.0)}
 MAX_PDF_PAGES = 100
 MAX_PDF_BYTES = 32 * 1024 * 1024
 
+# Continuation automatique sur sortie tronquée (stop=max_tokens) : on relance jusqu'à
+# la fin et on recoud les parties. _MAX_PARTIES borne le nombre de relances (garde-fou).
+_MAX_PARTIES = 6
+_RELANCE = (
+    "Continue le corrigé exactement là où tu t'es arrêté — au milieu d'une phrase ou "
+    "d'une formule si besoin — sans répéter ni reformuler ce qui précède, jusqu'à la fin."
+)
+
 
 class AnthropicProvider:
     def __init__(self, variant: str = "opus") -> None:
@@ -120,6 +128,16 @@ class AnthropicProvider:
         print(file=sys.stderr)
         return done, total
 
+    def _ouvrir(self, kwargs: dict):
+        """Ouvre le flux Messages ; passe par le namespace beta + header si fast mode."""
+        if self.speed == "fast":
+            # Fast mode : research preview, namespace beta + header dédié + speed="fast"
+            # (sortie ~2,5× plus rapide, même modèle).
+            return self._client.beta.messages.stream(
+                speed="fast", betas=["fast-mode-2026-02-01"], **kwargs
+            )
+        return self._client.messages.stream(**kwargs)
+
     def generate(
         self,
         system: str,
@@ -132,50 +150,64 @@ class AnthropicProvider:
         system_blocks = [
             {"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}
         ]
-
-        stream_kwargs = dict(
+        base_kwargs = dict(
             model=self.model,
             max_tokens=max_tokens,
             system=system_blocks,
             # display="summarized" rend la phase de réflexion visible (suivi en direct).
             thinking={"type": "adaptive", "display": "summarized"},
             output_config={"effort": effort},
-            messages=[{"role": "user", "content": content}],
         )
-        # Fast mode : research preview, accessible via le namespace beta avec le header
-        # dédié et speed="fast" (sortie ~2,5× plus rapide, même modèle). Sinon, appel
-        # standard inchangé (préserve aussi le cache : speeds différents = caches disjoints).
-        if self.speed == "fast":
-            stream_ctx = self._client.beta.messages.stream(
-                speed="fast", betas=["fast-mode-2026-02-01"], **stream_kwargs
-            )
-        else:
-            stream_ctx = self._client.messages.stream(**stream_kwargs)
+
+        # Boucle de continuation : si une réponse est tronquée (stop=max_tokens), on
+        # repasse ses blocs tels quels (obligatoire même modèle) + une relance, et on
+        # recoud les parties — pour un corrigé plus long qu'une seule réponse de 128k.
+        messages: list[dict] = [{"role": "user", "content": content}]
+        parts: list[str] = []
+        tot = {"input": 0, "cache_creation": 0, "cache_read": 0, "output": 0}
+        n_parties = 0
+        stop_reason = None
 
         debut = time.monotonic()
-        with stream_ctx as stream:
-            done, total = self._suivre(stream)
-            message = stream.get_final_message()
+        while True:
+            n_parties += 1
+            with self._ouvrir(dict(base_kwargs, messages=messages)) as stream:
+                self._suivre(stream)
+                message = stream.get_final_message()
+            parts.append("".join(b.text for b in message.content if b.type == "text"))
+            u = message.usage
+            tot["input"] += getattr(u, "input_tokens", 0) or 0
+            tot["cache_creation"] += getattr(u, "cache_creation_input_tokens", 0) or 0
+            tot["cache_read"] += getattr(u, "cache_read_input_tokens", 0) or 0
+            tot["output"] += getattr(u, "output_tokens", 0) or 0
+            stop_reason = message.stop_reason
+            if stop_reason != "max_tokens" or n_parties >= _MAX_PARTIES:
+                break
+            messages.append({"role": "assistant", "content": message.content})
+            messages.append({"role": "user", "content": _RELANCE})
+            print(f"\n[{self.name}] partie {n_parties} tronquée → continuation…",
+                  file=sys.stderr, flush=True)
         duree = time.monotonic() - debut
 
-        u = message.usage
-        inp = getattr(u, "input_tokens", 0) or 0
-        cw = getattr(u, "cache_creation_input_tokens", 0) or 0
-        cr = getattr(u, "cache_read_input_tokens", 0) or 0
-        out = getattr(u, "output_tokens", 0) or 0
+        texte = "".join(parts)
+        # Recompte les questions sur le texte recousu (les comptes de _suivre sont par partie).
+        total = len(set(_Q_AUDIT.findall(texte)))
+        done = len(set(_Q_CORRIGE.findall(texte)))
+
+        inp, cw, cr, out = (tot["input"], tot["cache_creation"], tot["cache_read"], tot["output"])
         p_in, p_out = _PRIX[self.name]
         cout = (inp * p_in + cw * p_in * 1.25 + cr * p_in * 0.1 + out * p_out) / 1_000_000
 
         mn, sec = divmod(int(duree), 60)
         print(
-            f"[{self.name}] stop={message.stop_reason} | entrée {inp}+{cw}cw+{cr}cr, "
-            f"sortie {out} jetons"
+            f"[{self.name}] stop={stop_reason} | {n_parties} partie(s) | "
+            f"entrée {inp}+{cw}cw+{cr}cr, sortie {out} jetons"
         )
         print(f"[{self.name}] durée {mn} min {sec:02d} s — coût ≈ {cout:.2f} $")
-        if message.stop_reason == "max_tokens":
-            print(f"[{self.name}] Attention : sortie tronquée (max_tokens={max_tokens}).")
+        if stop_reason == "max_tokens":
+            print(f"[{self.name}] Attention : toujours tronqué après {n_parties} parties "
+                  f"(garde-fou _MAX_PARTIES={_MAX_PARTIES}).")
 
-        texte = "".join(b.text for b in message.content if b.type == "text")
         meta = {
             "modele": {
                 "provider": self.name,
@@ -184,11 +216,12 @@ class AnthropicProvider:
                 "effort": effort,
                 "max_tokens": max_tokens,
             },
+            "parties": n_parties,
             "duree_s": round(duree, 1),
             "duree_hms": f"{mn} min {sec:02d} s",
             "usage": {"input": inp, "cache_creation": cw, "cache_read": cr, "output": out},
             "cout_usd": round(cout, 4),
-            "stop_reason": message.stop_reason,
+            "stop_reason": stop_reason,
             "questions": {
                 "repondues": done,
                 "total": total,

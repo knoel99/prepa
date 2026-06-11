@@ -1,0 +1,86 @@
+# Conclusion de la campagne — effort × documents × modèle
+
+*X-ENS Maths A MP 2022. Données : `RAPPORT_CAMPAGNE.md` (tableau de bord + verdicts),
+`campagne.json`, `comparaison_*_juge-*.json`. Graphiques : `../graphiques/*.png`
+(`scripts/graphiques.py`). Coût ≈ $46 (campagne) + ≈ $15 (extension `max` ∅rap : 2 générations
++ 4 jugements) ≈ $61.*
+
+> **Mise à jour 2026-06-11.** Ajout des deux runs **`max` sans rapport** (opus, fable) et passage
+> à un **score équitable** : pour une config *sans rapport*, on **ne compte plus** les dimensions
+> *Fidélité au rapport* ni *Commentaires du correcteur* — le document n'étant pas injecté, les
+> évaluer n'a pas de sens (inapplicable, pas raté). Le score d'une config ∅rap est donc la moyenne
+> des **4 dimensions hors-rapport** (Exactitude, Périmètre, Complétude, Concision).
+
+## Verdict : l'hypothèse de départ est confirmée sur ses deux axes.
+
+### 1. Avec les documents, la qualité plafonne dès `low`/`medium`
+Quality (moyenne des 6 dimensions /10) quasi **plate** selon l'effort, pour les deux modèles :
+
+| | low | medium | high | xhigh |
+|---|:--:|:--:|:--:|:--:|
+| opus | 9,3 | 9,1 | 8,7 | 9,2 |
+| fable | 8,2 | 9,0 | 8,7 | 9,1 |
+
+Les juges qualifient **toutes** les configs (low compris) de « mathématiquement irréprochables »,
+« complètes », « publiables ». `xhigh` ne gagne ses face-à-face que « à marge étroite » sur la
+**rédaction/structure**, jamais sur la correction. Seule nuance : **Fable-low (8,2)** a quelques
+défauts de rédaction (chaîne d'égalités incohérente en Q15) ; **Opus-low (9,3) est propre**.
+
+➡️ **Avec rapport + programmes, `medium` suffit** (et `low` est viable sur Opus). `high`/`xhigh`/
+`max` n'apportent qu'un vernis de forme, pas de correction — gaspillage de temps et d'argent.
+
+### 2. Sans rapport : les maths restent parfaites, seule la valeur propre au rapport disparaît
+Sur les **4 dimensions hors-rapport** (les seules qui aient un sens sans le document), un corrigé
+sans rapport est **quasi aussi bon** qu'avec :
+
+| (score /10, 4 dims hors-rapport) | xhigh ∅rap | max ∅rap |
+|---|:--:|:--:|
+| opus | **8,75** | 8,62 |
+| fable | **8,75** | 8,75 |
+
+L'**exactitude mathématique reste à 9**, périmètre/complétude/concision aussi. Ce qui disparaît,
+ce sont **uniquement** les deux dimensions adossées au document : *Fidélité au rapport* (les deux
+modèles affirment à tort « rapport non fourni » → note 1–4) et *Commentaires du correcteur*
+(qui reprennent les mises en garde du jury → 1–5). C'est **inévitable par construction**, pas un
+défaut de raisonnement : on ne peut pas être fidèle à un texte qu'on n'a pas reçu.
+
+**Pousser l'effort à `max` ne récupère rien** : 8,62 vs 8,75 (opus) et 8,75 vs 8,75 (fable) — égalité
+à xhigh sur le fond, mais pour **2 à 6× le prix** (`fable max ∅rap` $7,57 / 126 k tokens / 72 % de
+réflexion ; `opus max ∅rap` $3,78 / 79 %). En face-à-face direct contre la version **avec** rapport,
+`max ∅rap` est écrasé sur les deux dimensions document (Fidélité 1–2 vs 9, Commentaires 1–2 vs 9).
+➡️ **L'effort ne remplace pas le document** ; sans rapport, monter en effort ne fait que coûter plus.
+
+### 3. À effort égal, Opus ≈ Fable — mais Opus est 2,5–3× moins cher
+- `medium` : Fable gagne (plus rigoureux sur les justifications) ; Opus plus concis.
+- `high` : **match nul dépendant du juge** (juge Opus → Opus ; juge Fable → Fable). Chacun a un
+  micro-défaut (Fable : signe en 8b ; Opus : SO(V) hors-programme non signalé en Q15).
+- `xhigh` : Fable gagne, marge fine sur l'intégration ; les deux sans erreur.
+
+Écart de qualité **non significatif et partiellement biaisé par le juge**. Côté coût, Opus domine :
+low $1,90 vs $3,57 ; medium $2,25 vs $4,10 ; xhigh $3,34 vs $6,15.
+
+## Recommandation opérationnelle
+
+| Situation | Choix | Pourquoi |
+|---|---|---|
+| **Cas nominal (rapport + programmes)** | **`opus --effort medium`** | complet, sans erreur, ~$2,25, ~10 min ; qualité = xhigh |
+| Budget serré | `opus --effort low` | propre sur Opus (9,3), ~$1,90 |
+| Prose/rigueur un cran au-dessus, budget libre | `fable --effort medium` | marginalement meilleur, ~$4 |
+| Pas de rapport | `medium` (ne pas monter en effort) | maths déjà parfaites (~8,8/10 hors-rapport) ; `xhigh`/`max` ne récupèrent pas la fidélité et coûtent 2–6× plus |
+
+**Défaut conseillé : `opus --effort medium`.** Économie ~$1 à $4 par corrigé vs xhigh/Fable, sans
+perte de qualité mesurable, et zéro risque de troncature (le thinking reste sous le plafond).
+
+## Réserves méthodologiques
+- **Score « équitable » pour les configs sans rapport** : on exclut *Fidélité au rapport* et
+  *Commentaires du correcteur* (inapplicables sans le document). Comparer un score ∅rap (4 dims)
+  à un score avec rapport (6 dims) reste indicatif — c'est une moyenne /10 dans les deux cas, mais
+  pas sur le même panier de dimensions. Le point robuste est *intra-∅rap* (max ≈ xhigh) et la
+  permanence de l'Exactitude.
+- **Scores absolus de synthèse inutilisables** (échelle instable 50–95 d'une comparaison à l'autre) :
+  on s'appuie sur les **notes par dimension /10** (cohérentes) + les erreurs critiques + la prose.
+- **Biais de juge réel** (visible au `high` croisé) → atténué par le double-juge opus+fable.
+- `thinking %` approximatif (le `count_tokens` sous-compte le visible de Fable).
+- « Q x/y » = artefact de comptage (15 questions principales / 33 sous-questions) ; **tous les
+  corrigés sont complets** d'après les juges.
+- Un seul sujet testé (X-ENS Maths A 2022) : à confirmer sur d'autres épreuves avant d'en faire une règle.

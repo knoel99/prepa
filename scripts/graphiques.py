@@ -1,0 +1,467 @@
+"""Graphiques récapitulatifs de la campagne (effort × documents × modèle).
+
+Entièrement **piloté par les fichiers** : aucune donnée n'est codée en dur. On lit
+  - `corriges/corrige_*.meta.json`   → un run par fichier (coût, durée, tokens, parties…)
+  - `comparaisons/comparaison_*.json` → notes par dimension (juge A/B anonymisé)
+Ajouter une génération (un nouveau .meta.json) ou une comparaison (un nouveau .json)
+suffit : les points/barres correspondants apparaissent automatiquement au prochain run.
+
+Chaque figure est une fonction enregistrée dans CHARTS ; en ajouter une = écrire une
+fonction `fig_xxx(runs, fig_path)` et l'ajouter au registre en bas.
+
+Le `thinking %` = (tokens de sortie − tokens du texte visible) / sortie, le texte visible
+étant recompté avec le tokenizer du modèle (count_tokens). Résultat mémorisé dans
+`graphiques/.thinking_cache.json` (clé = tag + taille du fichier) pour rester hors-ligne
+aux exécutions suivantes ; à défaut d'accès API on retombe sur `comparaisons/campagne.json`.
+
+Usage :
+  python scripts/graphiques.py              # (re)génère toutes les figures dans graphiques/
+  python scripts/graphiques.py --no-api     # n'appelle jamais count_tokens (cache/campagne seuls)
+  python scripts/graphiques.py --list       # liste les runs détectés et sort
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
+
+RACINE = Path(__file__).resolve().parent.parent
+CORRIGES = RACINE / "corriges"
+COMPARAISONS = RACINE / "comparaisons"
+SORTIE = RACINE / "graphiques"
+CACHE = SORTIE / ".thinking_cache.json"
+
+# --- Dimensions : libellés courts + normalisation des variantes -----------------------------
+DIMENSIONS = [
+    ("Exactitude mathématique", "Exactitude"),
+    ("Fidélité au rapport du jury", "Fidélité"),
+    ("Respect du périmètre programme", "Périmètre"),
+    ("Complétude", "Complétude"),
+    ("Concision et clarté pédagogique", "Concision"),
+    ("Qualité des commentaires du correcteur", "Commentaires"),
+]
+COURT = {long: court for long, court in DIMENSIONS}
+ORDRE_DIM = [court for _, court in DIMENSIONS]
+COULEUR_DIM = dict(zip(ORDRE_DIM, plt.cm.viridis([i / 5 for i in range(6)])))
+
+# Dimensions qui n'ont de sens QUE si le rapport du jury est injecté : pour les configs
+# « sans rapport » on ne les compte pas dans le score (le document n'a pas été fourni —
+# c'est inapplicable, pas raté). Elles restent affichées (hachurées) à titre indicatif.
+DIM_RAPPORT = {"Fidélité", "Commentaires"}
+
+
+def dims_applicables(sans_rapport: bool) -> list[str]:
+    return [d for d in ORDRE_DIM if not (sans_rapport and d in DIM_RAPPORT)]
+
+
+def _dim_court(nom: str) -> str | None:
+    """Normalise un nom de dimension (gère 'périmètre (MPSI+MP)') vers son libellé court."""
+    for long, court in DIMENSIONS:
+        if nom.startswith(long.split(" (")[0]):
+            return court
+    return None
+
+
+# --- Modèle de données ----------------------------------------------------------------------
+@dataclass
+class Run:
+    tag: str                       # identifiant fichier, ex. "opus_xhigh-sansrapport"
+    modele: str                    # "opus" | "fable"
+    effort: str                    # "low" | "medium" | "high" | "xhigh" | "max"
+    sans_rapport: bool
+    cout: float
+    duree_s: float
+    output: int
+    parties: int
+    stop: str
+    pct_q: float
+    thinking_pct: float | None = None
+    notes: dict = field(default_factory=dict)   # libellé court -> note /10 (moyenne juges)
+
+    @property
+    def label_cmp(self) -> str:
+        """Étiquette utilisée dans les comparaisons : 'opus-xhigh', 'fable-xhigh-sansrap'…"""
+        return f"{self.modele}-{self.effort}" + ("-sansrap" if self.sans_rapport else "")
+
+    @property
+    def label(self) -> str:
+        return f"{self.modele} {self.effort}" + (" ∅rap" if self.sans_rapport else "")
+
+    @property
+    def score(self) -> float | None:
+        """Qualité globale = moyenne des dimensions *applicables* (None si non jugé).
+
+        Sans rapport, Fidélité et Commentaires sont exclues (rapport non injecté)."""
+        vals = [self.notes[d] for d in dims_applicables(self.sans_rapport) if d in self.notes]
+        return round(sum(vals) / len(vals), 2) if vals else None
+
+
+COULEUR_MODELE = {"opus": "#1f77b4", "fable": "#d62728"}
+MARQUEUR_RAP = {False: "o", True: "X"}   # rond = avec rapport, croix = sans
+
+
+# --- Chargement -----------------------------------------------------------------------------
+def _slug(meta: dict) -> str:
+    e = meta["epreuve"]
+    parts = [e["concours"], e["filiere"], e["matiere"], str(e["annee"])]
+    return "_".join(p.lower().replace(" ", "-") for p in parts)
+
+
+def _duree_s(meta: dict) -> float:
+    if isinstance(meta.get("duree_s"), (int, float)):
+        return float(meta["duree_s"])
+    m = re.match(r"(?:(\d+)\s*min)?\s*(\d+)\s*s", meta.get("duree_hms", ""))
+    return (int(m.group(1) or 0) * 60 + int(m.group(2))) if m else 0.0
+
+
+def charger_runs() -> list[Run]:
+    """Un Run par corrige_*.meta.json. Dédoublonne par config en préférant un tag suffixé
+    (run de campagne) à un tag nu (run manuel pré-campagne)."""
+    par_label: dict[str, Run] = {}
+    for meta_p in sorted(CORRIGES.glob("corrige_*.meta.json")):
+        meta = json.loads(meta_p.read_text(encoding="utf-8"))
+        slug = _slug(meta)
+        tag = meta_p.name[len(f"corrige_{slug}_"):-len(".meta.json")]
+        mod = meta["modele"]
+        run = Run(
+            tag=tag,
+            modele=mod["provider"],
+            effort=mod["effort"],
+            sans_rapport="sansrap" in tag,
+            cout=float(meta.get("cout_usd") or 0),
+            duree_s=_duree_s(meta),
+            output=int(meta.get("usage", {}).get("output", 0)),
+            parties=int(meta.get("parties", 1)),
+            stop=meta.get("stop_reason", ""),
+            pct_q=float(meta.get("questions", {}).get("pourcentage") or 0),
+        )
+        cle = run.label_cmp
+        # un tag suffixé (contient '_') l'emporte sur le tag nu de même config
+        if cle not in par_label or "_" in tag:
+            par_label[cle] = run
+    return list(par_label.values())
+
+
+def charger_notes(runs: list[Run]) -> None:
+    """Remplit run.notes : moyenne, par dimension, des note_A/note_B sur toutes les
+    comparaisons où la config apparaît (côté A ou B)."""
+    par_label = {r.label_cmp: r for r in runs}
+    cumul: dict[str, dict[str, list[float]]] = {}
+    for cmp_p in COMPARAISONS.glob("comparaison_*.json"):
+        d = json.loads(cmp_p.read_text(encoding="utf-8"))
+        anon = d.get("meta", {}).get("anonymisation", {})
+        for dim in d.get("verdict", {}).get("dimensions", []):
+            court = _dim_court(dim.get("nom", ""))
+            if not court:
+                continue
+            for cote in ("A", "B"):
+                lab = anon.get(cote)
+                note = dim.get(f"note_{cote}")
+                if lab is None or note is None:
+                    continue
+                cumul.setdefault(lab, {}).setdefault(court, []).append(float(note))
+    for lab, dims in cumul.items():
+        if lab in par_label:
+            par_label[lab].notes = {c: round(sum(v) / len(v), 2) for c, v in dims.items()}
+
+
+def enrichir_thinking(runs: list[Run], use_api: bool) -> None:
+    """Calcule thinking_pct via count_tokens (avec cache disque), sinon via campagne.json."""
+    cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
+    slug = _slug(json.loads(next(CORRIGES.glob("corrige_*.meta.json")).read_text()))
+    client = None
+    for r in runs:
+        corr = CORRIGES / f"corrige_{slug}_{r.tag}.md"
+        ana = CORRIGES / f"analyse_{slug}_{r.tag}.md"
+        textes = [p for p in (ana, corr) if p.exists()]
+        if not textes or not r.output:
+            continue
+        taille = sum(p.stat().st_size for p in textes)
+        cle = f"{r.tag}:{taille}"
+        if cle in cache:
+            vis = cache[cle]
+        elif use_api:
+            try:
+                import anthropic
+                if client is None:
+                    client = anthropic.Anthropic()
+                m = "claude-fable-5" if r.modele == "fable" else "claude-opus-4-8"
+                txt = "\n".join(p.read_text(encoding="utf-8") for p in textes)
+                vis = client.messages.count_tokens(
+                    model=m, messages=[{"role": "user", "content": txt}]).input_tokens
+                cache[cle] = vis
+            except Exception as e:
+                print(f"  count_tokens indisponible ({e}); repli campagne.json")
+                vis = None
+        else:
+            vis = None
+        if vis:
+            r.thinking_pct = round(100 * (r.output - vis) / r.output, 1)
+    SORTIE.mkdir(exist_ok=True)
+    CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=1))
+
+    # repli : campagne.json pour les runs sans valeur
+    manquants = [r for r in runs if r.thinking_pct is None]
+    camp = COMPARAISONS / "campagne.json"
+    if manquants and camp.exists():
+        cj = json.loads(camp.read_text())
+        idx = {(c["modele"], c["effort"], c.get("sans_rapport", False)): c.get("thinking_pct")
+               for c in cj.get("runs", [])}
+        for r in manquants:
+            r.thinking_pct = idx.get((r.modele, r.effort, r.sans_rapport))
+
+
+# --- Helpers de tracé -----------------------------------------------------------------------
+def _annoter(ax, x, y, txt):
+    ax.annotate(txt, (x, y), textcoords="offset points", xytext=(6, 4),
+                fontsize=8, alpha=0.85)
+
+
+def _zone_optimale(ax, coin="haut-gauche", frac_x=0.45, frac_y=0.55, label="zone optimale\n(performant & pas cher)"):
+    """Trace un triangle rectangle translucide marquant la zone « idéale » (arbitraire).
+
+    coin : où se loge l'angle droit. 'haut-gauche' = score haut + x bas (cas score↔coût/temps) ;
+    'bas-gauche' = x bas + y bas (cas coût↔temps). frac_x/frac_y = étendue de la zone (0–1).
+    """
+    x0, x1 = ax.get_xlim()
+    y0, y1 = ax.get_ylim()
+    lx = x0 + frac_x * (x1 - x0)
+    if coin == "bas-gauche":
+        cy = y0; ly = y0 + frac_y * (y1 - y0); tx, ty = x0, cy
+    else:  # haut-gauche
+        cy = y1; ly = y0 + (1 - frac_y) * (y1 - y0); tx, ty = x0, cy
+    tri = plt.Polygon([(x0, cy), (lx, cy), (x0, ly)], closed=True,
+                      facecolor="#2ca02c", alpha=0.10, edgecolor="#2ca02c",
+                      linestyle="--", linewidth=1.2, zorder=0)
+    ax.add_patch(tri)
+    ax.text(x0 + 0.02 * (x1 - x0), cy + (0.04 if coin == "bas-gauche" else -0.04) * (y1 - y0),
+            label, fontsize=7.5, color="#1d7a1d", style="italic",
+            va="bottom" if coin == "bas-gauche" else "top", zorder=1)
+    ax.set_xlim(x0, x1); ax.set_ylim(y0, y1)
+
+
+def _scatter_vs(runs, xkey, xlabel, titre, fig_path, xfmt=None):
+    """Nuage générique score (y) vs une grandeur x, points = configs jugées."""
+    pts = [r for r in runs if r.score is not None and getattr(r, xkey) is not None]
+    fig, ax = plt.subplots(figsize=(9, 6))
+    for r in pts:
+        x = getattr(r, xkey)
+        ax.scatter(x, r.score, s=130, c=COULEUR_MODELE.get(r.modele, "gray"),
+                   marker=MARQUEUR_RAP[r.sans_rapport], edgecolors="black",
+                   linewidths=0.6, zorder=3)
+        _annoter(ax, x, r.score, r.label)
+    ax.set_xlabel(xlabel)
+    ax.set_ylabel("Qualité globale /10 (moyenne des dimensions applicables ;\n∅rap = 4 dims hors-rapport)")
+    ax.set_title(titre)
+    ax.grid(True, alpha=0.3)
+    if xfmt:
+        ax.xaxis.set_major_formatter(xfmt)
+    _zone_optimale(ax, coin="haut-gauche")
+    leg = [Patch(color=COULEUR_MODELE["opus"], label="opus"),
+           Patch(color=COULEUR_MODELE["fable"], label="fable"),
+           plt.Line2D([], [], marker="o", color="gray", ls="", label="avec rapport"),
+           plt.Line2D([], [], marker="X", color="gray", ls="", label="sans rapport")]
+    ax.legend(handles=leg, loc="best", framealpha=0.9)
+    fig.tight_layout()
+    fig.savefig(fig_path, dpi=140)
+    plt.close(fig)
+
+
+# --- Figures --------------------------------------------------------------------------------
+def fig_score_cout(runs, p):
+    from matplotlib.ticker import FuncFormatter
+    _scatter_vs(runs, "cout", "Coût (USD)", "Qualité vs coût", p,
+                xfmt=FuncFormatter(lambda v, _: f"${v:.2f}"))
+
+
+def fig_score_temps(runs, p):
+    from matplotlib.ticker import FuncFormatter
+    for r in runs:
+        r.duree_min = r.duree_s / 60 if r.duree_s else None
+    _scatter_vs(runs, "duree_min", "Durée (min)", "Qualité vs temps", p,
+                xfmt=FuncFormatter(lambda v, _: f"{v:.0f}"))
+
+
+def fig_score_thinking(runs, p):
+    from matplotlib.ticker import FuncFormatter
+    _scatter_vs(runs, "thinking_pct", "Réflexion (% des tokens de sortie)",
+                "Qualité vs proportion de raisonnement", p,
+                xfmt=FuncFormatter(lambda v, _: f"{v:.0f}%"))
+
+
+def fig_dimensions_empilees(runs, p):
+    """Les 6 notes empilées en barres, une barre par config jugée (somme /60)."""
+    notes_runs = sorted([r for r in runs if r.notes],
+                        key=lambda r: (r.modele, r.sans_rapport, r.score), reverse=False)
+    fig, ax = plt.subplots(figsize=(max(9, 1.1 * len(notes_runs)), 6.5))
+    x = range(len(notes_runs))
+    bas = [0.0] * len(notes_runs)
+    for dim in ORDRE_DIM:
+        vals = [r.notes.get(dim, 0) for r in notes_runs]
+        # hachure si la dimension n'est pas comptée pour cette config (∅rap)
+        hach = ["//" if (r.sans_rapport and dim in DIM_RAPPORT) else "" for r in notes_runs]
+        alpha = [0.30 if h else 1.0 for h in hach]
+        for i, (v, b) in enumerate(zip(vals, bas)):
+            ax.bar(i, v, bottom=b, color=COULEUR_DIM[dim], edgecolor="white",
+                   linewidth=0.5, hatch=hach[i], alpha=alpha[i],
+                   label=dim if i == 0 else None)
+        bas = [b + v for b, v in zip(bas, vals)]
+    for i, r in enumerate(notes_runs):
+        étoile = " *" if r.sans_rapport else ""
+        ax.text(i, bas[i] + 0.4, f"{r.score:.1f}{étoile}", ha="center", fontsize=8, fontweight="bold")
+    ax.set_xticks(list(x))
+    ax.set_xticklabels([r.label for r in notes_runs], rotation=35, ha="right", fontsize=8)
+    ax.set_ylabel("Somme des notes /10")
+    ax.set_title("Décomposition de la qualité par dimension", pad=64)
+    ax.text(0.5, -0.30, "Score (chiffre) = moyenne des dimensions applicables.  "
+            "∅rap : Fidélité & Commentaires (hachurées) non comptées — rapport non injecté.  "
+            "*  score sur 4 dimensions.", transform=ax.transAxes, ha="center", fontsize=7.5,
+            style="italic", color="#444")
+    ax.legend(ncol=3, fontsize=8, loc="lower center", bbox_to_anchor=(0.5, 1.07))
+    ax.grid(True, axis="y", alpha=0.3)
+    fig.tight_layout()
+    fig.savefig(p, dpi=140, bbox_inches="tight")
+    plt.close(fig)
+
+
+def fig_cout_temps_bulles(runs, p):
+    """Suggestion : front coût/temps, taille ∝ tokens de sortie, couleur = qualité."""
+    pts = [r for r in runs if r.duree_s]
+    fig, ax = plt.subplots(figsize=(9, 6))
+    sc = None
+    for r in pts:
+        couleur = r.score if r.score is not None else None
+        sc = ax.scatter(r.cout, r.duree_s / 60, s=r.output / 250,
+                        c=[couleur] if couleur is not None else "lightgray",
+                        cmap="RdYlGn", vmin=6, vmax=10, edgecolors="black",
+                        linewidths=0.6, zorder=3)
+        _annoter(ax, r.cout, r.duree_s / 60, r.label)
+    ax.set_xlabel("Coût (USD)")
+    ax.set_ylabel("Durée (min)")
+    ax.set_title("Coût vs temps  (taille ∝ tokens de sortie, couleur = qualité)")
+    ax.grid(True, alpha=0.3)
+    _zone_optimale(ax, coin="bas-gauche", label="zone optimale\n(rapide & pas cher)")
+    if sc is not None and any(r.score is not None for r in pts):
+        fig.colorbar(sc, ax=ax, label="Qualité /10")
+    fig.tight_layout()
+    fig.savefig(p, dpi=140)
+    plt.close(fig)
+
+
+def fig_effort_tokens(runs, p):
+    """Sortie totale (ligne) et réflexion en valeur absolue (aire colorée), même échelle Mtok.
+
+    La réflexion est tracée en tokens absolus (= sortie × thinking%), pas en pourcentage :
+    l'aire colorée sous la courbe = part de raisonnement ; l'écart à la ligne = texte visible.
+    """
+    ordre = ["low", "medium", "high", "xhigh", "max"]
+    fig, ax = plt.subplots(figsize=(9, 6))
+    présents = set()
+    for mod in sorted({r.modele for r in runs}):
+        série = sorted([r for r in runs if r.modele == mod and not r.sans_rapport
+                        and r.effort in ordre and r.thinking_pct is not None],
+                       key=lambda r: ordre.index(r.effort))
+        if not série:
+            continue
+        xs = [ordre.index(r.effort) for r in série]
+        out_m = [r.output / 1e6 for r in série]
+        think_m = [r.output * r.thinking_pct / 100 / 1e6 for r in série]
+        coul = COULEUR_MODELE.get(mod, "gray")
+        ax.fill_between(xs, 0, think_m, color=coul, alpha=0.18,
+                        label=f"{mod} — réflexion (Mtok)")
+        ax.plot(xs, out_m, "-o", color=coul, label=f"{mod} — sortie totale (Mtok)")
+        ax.plot(xs, think_m, "--", color=coul, alpha=0.7, linewidth=1)
+        présents.update(xs)
+    ax.set_xticks(sorted(présents))
+    ax.set_xticklabels([ordre[i] for i in sorted(présents)])
+    ax.set_xlabel("Effort")
+    ax.set_ylabel("Tokens (Mtok)")
+    ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.2f}"))
+    ax.set_title("Sortie totale & réflexion (valeur absolue) selon l'effort — avec rapport")
+    ax.grid(True, alpha=0.3)
+    ax.set_ylim(bottom=0)
+    ax.legend(fontsize=8, loc="upper left")
+    fig.tight_layout()
+    fig.savefig(p, dpi=140)
+    plt.close(fig)
+
+
+def fig_ablation_radar(runs, p):
+    """Suggestion : radar des 6 dimensions, avec rapport vs sans rapport (effet ablation)."""
+    import numpy as np
+    cibles = [r for r in runs if r.notes and (r.sans_rapport or r.effort in ("xhigh", "max"))]
+    # garde, par modèle, la paire xhigh avec/sans rapport si dispo
+    sel = []
+    for mod in sorted({r.modele for r in cibles}):
+        avec = next((r for r in runs if r.modele == mod and not r.sans_rapport
+                     and r.effort == "xhigh" and r.notes), None)
+        sans = next((r for r in runs if r.modele == mod and r.sans_rapport and r.notes), None)
+        sel += [r for r in (avec, sans) if r]
+    if not sel:
+        return False
+    angles = np.linspace(0, 2 * np.pi, len(ORDRE_DIM), endpoint=False).tolist()
+    angles += angles[:1]
+    fig, ax = plt.subplots(figsize=(8, 8), subplot_kw=dict(polar=True))
+    for r in sel:
+        vals = [r.notes.get(d, 0) for d in ORDRE_DIM]
+        vals += vals[:1]
+        style = "--" if r.sans_rapport else "-"
+        ax.plot(angles, vals, style, color=COULEUR_MODELE.get(r.modele, "gray"), label=r.label)
+        ax.fill(angles, vals, color=COULEUR_MODELE.get(r.modele, "gray"), alpha=0.08)
+    ax.set_xticks(angles[:-1])
+    ax.set_xticklabels(ORDRE_DIM, fontsize=8)
+    ax.set_ylim(0, 10)
+    ax.set_title("Profil par dimension — effet de l'ablation du rapport", pad=20)
+    ax.legend(loc="lower right", bbox_to_anchor=(1.25, -0.05), fontsize=8)
+    fig.tight_layout()
+    fig.savefig(p, dpi=140)
+    plt.close(fig)
+    return True
+
+
+# --- Registre : ajouter une figure = ajouter une entrée -------------------------------------
+CHARTS = {
+    "01_score_vs_cout.png": fig_score_cout,
+    "02_score_vs_temps.png": fig_score_temps,
+    "03_score_vs_thinking.png": fig_score_thinking,
+    "04_dimensions_empilees.png": fig_dimensions_empilees,
+    "05_cout_vs_temps_bulles.png": fig_cout_temps_bulles,
+    "06_tokens_selon_effort.png": fig_effort_tokens,
+    "07_radar_ablation.png": fig_ablation_radar,
+}
+
+
+def main(argv: list[str]) -> None:
+    use_api = "--no-api" not in argv
+    runs = charger_runs()
+    charger_notes(runs)
+    enrichir_thinking(runs, use_api)
+
+    if "--list" in argv:
+        for r in sorted(runs, key=lambda r: (r.modele, r.effort, r.sans_rapport)):
+            s = f"{r.score:.2f}" if r.score is not None else "—"
+            tp = f"{r.thinking_pct}%" if r.thinking_pct is not None else "—"
+            print(f"{r.label_cmp:24} score={s:>5}  coût=${r.cout:>5.2f}  "
+                  f"{r.duree_s/60:>5.1f}min  out={r.output:>6}  think={tp:>5}  notes={len(r.notes)}/6")
+        return
+
+    SORTIE.mkdir(exist_ok=True)
+    for nom, fn in CHARTS.items():
+        chemin = SORTIE / nom
+        res = fn(runs, chemin)
+        état = "—" if res is False else "✓"
+        print(f"{état} {chemin.relative_to(RACINE)}")
+    print(f"\n{len([r for r in runs if r.notes])} configs jugées / {len(runs)} runs — "
+          f"figures dans {SORTIE.relative_to(RACINE)}/")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

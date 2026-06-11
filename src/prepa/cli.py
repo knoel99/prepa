@@ -25,7 +25,8 @@ def main(argv: list[str] | None = None) -> int:
         description="Génère un corrigé détaillé ancré sur le rapport de jury et les programmes.",
     )
     parser.add_argument("--sujet", type=Path, required=True, help="PDF du sujet")
-    parser.add_argument("--rapport", type=Path, required=True, help="PDF du rapport de jury")
+    parser.add_argument("--rapport", type=Path, default=None,
+                        help="PDF du rapport de jury (optionnel : ablation sans rapport)")
     parser.add_argument(
         "--programme",
         type=Path,
@@ -56,9 +57,16 @@ def main(argv: list[str] | None = None) -> int:
         default=128_000,
         help="jetons de sortie (streamé) ; montez vers 128000 si le corrigé est tronqué",
     )
+    parser.add_argument(
+        "--suffixe",
+        default="",
+        help="suffixe ajouté au nom de sortie (ex. _medium) — permet des runs parallèles "
+             "sans collision ; désactive l'écriture dans runs.jsonl",
+    )
     args = parser.parse_args(argv)
 
-    for chemin in [args.sujet, args.rapport, *args.programmes]:
+    fichiers = [args.sujet, *args.programmes] + ([args.rapport] if args.rapport else [])
+    for chemin in fichiers:
         if not chemin.exists():
             parser.error(f"Fichier introuvable : {chemin}")
 
@@ -76,6 +84,7 @@ def main(argv: list[str] | None = None) -> int:
         provider_name=args.provider,
         max_tokens=args.max_tokens,
         effort=args.effort,
+        suffixe=args.suffixe,
     )
     return 0
 

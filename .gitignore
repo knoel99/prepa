@@ -225,4 +225,11 @@ __marimo__/
 /corriges/*.pdf
 /corriges/*.json
 /corriges/*.jsonl
+# Jugements détaillés : citent statistiques du rapport et formules des corrigés verbatim
+# (contenu protégé) -> hors dépôt public. On garde les agrégats transformatifs
+# (CONCLUSION.md, RAPPORT_CAMPAGNE.md, campagne.json), sans citation protégée.
+/comparaisons/comparaison_*.json
+/comparaisons/comparaison_*.md
+# Cache de comptage de tokens (régénérable).
+/graphiques/.thinking_cache.json
 .env
