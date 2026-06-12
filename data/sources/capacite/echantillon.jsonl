@@ -1,0 +1,11 @@
+# Jeu d'exemple pour le benchmark de capacité (prepa capacite).
+# Problèmes neutres rédigés pour la démonstration — PAS de texte de concours sous droits.
+# Une ligne = un problème JSON. Champs : id, type, enonce, reponse, [tolerance, points, domaine, source].
+{"id": "alg01", "type": "numeric", "enonce": "Soit la suite definie par u_0 = 2 et u_{n+1} = (u_n + 6/u_n)/2. Donner la limite de la suite.", "reponse": "\\sqrt{6}", "tolerance": 1e-6, "domaine": "analyse", "source": "exemple"}
+{"id": "alg02", "type": "expr", "enonce": "Donner la derivee de f(x) = x^2 * ln(x) pour x > 0.", "reponse": "2*x*ln(x) + x", "domaine": "analyse", "source": "exemple"}
+{"id": "alg03", "type": "numeric", "enonce": "Calculer l'integrale de 0 a 1 de 3*x^2 dx.", "reponse": "1", "tolerance": 1e-9, "domaine": "analyse", "source": "exemple"}
+{"id": "alg04", "type": "expr", "enonce": "Factoriser au maximum le polynome x^2 - 5*x + 6.", "reponse": "(x-2)*(x-3)", "domaine": "algebre", "source": "exemple"}
+{"id": "alg05", "type": "numeric", "enonce": "Combien y a-t-il de bijections d'un ensemble a 4 elements vers lui-meme ?", "reponse": "24", "tolerance": 0.5, "points": 1, "domaine": "combinatoire", "source": "exemple"}
+{"id": "alg06", "type": "choix", "enonce": "Parmi les ensembles suivants, lequel est un sous-espace vectoriel de R^2 ? A) {(x,y) : x+y = 1}  B) {(x,y) : x = 2y}  C) {(x,y) : x*y = 0}  D) {(x,y) : x >= 0}. Donner la lettre.", "reponse": "B", "domaine": "algebre", "source": "exemple"}
+{"id": "alg07", "type": "numeric", "enonce": "Donner la valeur de la somme pour k de 1 a 100 de k.", "reponse": "5050", "tolerance": 0.5, "domaine": "algebre", "source": "exemple"}
+{"id": "alg08", "type": "expr", "enonce": "Simplifier l'expression cos(x)^2 + sin(x)^2.", "reponse": "1", "domaine": "trigonometrie", "source": "exemple"}

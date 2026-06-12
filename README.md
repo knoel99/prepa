@@ -175,6 +175,27 @@ prepa comparer --corrige opus=A.md --corrige fable=B.md --sujet … --rapport �
 prepa graphiques          # figures dans data/generated/graphiques/ (extra viz)
 ```
 
+### Benchmark de *capacité* (réponses fermées, correction déterministe)
+
+`campagne`/`comparer`/`evaluer` mesurent la **qualité d'un corrigé** via un **juge-LLM**
+(subjectif, biais de juge assumé). `prepa capacite` mesure la **capacité brute du modèle**
+sur des problèmes **à réponse fermée**, corrigés **sans juge** par confrontation à une
+vérité-terrain (façon *Humanity's Last Exam*) — le modèle est interrogé **nu** (N0) et doit
+conclure par `\boxed{...}`.
+
+```bash
+prepa capacite --jeu data/sources/capacite/echantillon.jsonl --plan         # plan, sans API
+prepa capacite --jeu data/sources/capacite/echantillon.jsonl \
+  --provider opus --provider fable --effort low                             # exécute (API)
+prepa capacite --jeu data/sources/capacite/echantillon.jsonl --regrade      # re-corrige, 0 API
+```
+
+Quatre règles de correction (`numeric`, `expr` symbolique via sympy, `exact`, `choix`),
+extra `[capacite]` (sympy). Format de jeu et garde-fous (droits, contamination) :
+`data/sources/capacite/README.md`. Grader pur et testé : `src/prepa/benchmark/grader.py`
+(`pytest tests/test_grader.py`, sans API). Sorties : `data/generated/capacite/<jeu>/`
+(leaderboard + exactitude par type + détail par question).
+
 ## Modèles et réglages
 
 - `--provider opus` → `claude-opus-4-8` (par défaut)

@@ -8,6 +8,7 @@ Sous-commandes :
   prepa comparer      — juge et compare deux corrigés (benchmark.comparer)
   prepa evaluer       — note une copie sur le barème X (benchmark.evaluer)
   prepa campagne      — benchmark modèle × niveau × effort (benchmark.campagne)
+  prepa capacite      — benchmark capacité, réponses fermées (benchmark.capacite)
   prepa graphiques    — figures de campagne (benchmark.graphiques)
 
 Exemples :
@@ -103,6 +104,7 @@ _USAGE = (
     "  comparer       juge et compare deux corrigés\n"
     "  evaluer        note une copie sur le barème X\n"
     "  campagne       benchmark modèle × niveau × effort\n"
+    "  capacite       benchmark capacité (réponses fermées, correction déterministe)\n"
     "  graphiques     figures de campagne\n"
 )
 
@@ -135,6 +137,9 @@ def main(argv: list[str] | None = None) -> int:
     if cmd == "campagne":
         from .benchmark import campagne
         return campagne.main(rest)
+    if cmd == "capacite":
+        from .benchmark import capacite
+        return capacite.main(rest)
     if cmd == "graphiques":
         from .benchmark import graphiques
         return graphiques.main(rest)

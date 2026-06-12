@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCES_DIR = ROOT / "data" / "sources"
 ANNALES_DIR = SOURCES_DIR / "annales"        # sujets + rapports de jury
 PROGRAMMES_DIR = SOURCES_DIR / "programmes"  # programmes officiels MPSI / MP
+CAPACITE_DIR = SOURCES_DIR / "capacite"      # jeux de problèmes à réponse fermée (benchmark capacité)
 
 # Compat : ancien nom (rapports-jury) encore référencé par du code historique.
 RAPPORTS_DIR = ANNALES_DIR
@@ -31,6 +32,7 @@ CORRIGES_DIR = GENERATED_DIR / "corriges"         # corrigés générés
 SUJETS_DIR = GENERATED_DIR / "sujets"             # sujets d'entraînement générés
 EVALUATIONS_DIR = GENERATED_DIR / "evaluations"   # comparaisons + évaluations de copies
 GRAPHIQUES_DIR = GENERATED_DIR / "graphiques"     # figures de campagne
+CAPACITE_RESULTATS_DIR = GENERATED_DIR / "capacite"  # sorties brutes + scores du benchmark capacité
 
 # Doctrine et conclusions (versionnées, sans citation protégée).
 DOCS_DIR = ROOT / "docs"
