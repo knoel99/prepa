@@ -1,11 +1,10 @@
-"""Prompt système enrichi et tâche, suivant les recommandations de la doc Anthropic.
+"""Prompts système et tâches pour la correction et la génération de sujets.
 
-Structure : prompt système stable (donc cacheable) portant le rôle, le contexte
-métier (le « pourquoi »), la méthodologie, les règles de rédaction, l'exigence de
-fidélité au rapport, le format de sortie balisé et un exemple. La tâche, courte,
-est placée en fin de message utilisateur, après les documents.
+Deux familles de fonctions :
+- system_prompt / user_instructions : corrigé ancré sur le rapport du jury.
+- subject_system_prompt / subject_user_instructions : génération d'un sujet inédit.
 
-Le corps mathématique des règles vise les épreuves de maths de prépa (filière MP,
+Les deux corps statiques visent les épreuves de maths de prépa (filière MP,
 programmes MPSI + MP). Seuls le concours, la matière et la filière sont paramétrés.
 """
 
@@ -140,3 +139,106 @@ def system_prompt(concours: str, matiere: str, filiere: str) -> str:
 def user_instructions() -> str:
     """La tâche, placée en fin de message utilisateur (après les documents)."""
     return _TACHE
+
+
+# ---------------------------------------------------------------------------
+# Génération de sujets (pipeline inverse)
+# ---------------------------------------------------------------------------
+
+_SUBJECT_SYSTEM_BODY = r"""<contexte>
+Tu conçois un sujet d'entraînement inédit, conforme au format et au niveau d'un concours de
+classes préparatoires scientifiques. Le sujet sera utilisé par des élèves pour s'entraîner ;
+il doit donc être : rigoureux (toutes les hypothèses nécessaires sont énoncées), faisable
+(le corrigé que tu fournis est complet et correct), et original (pas un collage de questions
+issues d'annales fournies). Ton corrigé intégré est le garde-fou : si tu ne peux pas le
+rédiger entièrement, reformule la question.
+</contexte>
+
+<methodologie_de_conception>
+Le sujet s'organise en parties successives, chacune avec une progression interne :
+1. Ouverture accessible : questions de cours ou d'application directe (> 70 % de réussite
+   attendu) pour mettre en confiance et introduire les outils du sujet.
+2. Développement : questions intermédiaires qui articulent les résultats précédents
+   et préparent la question de fond.
+3. Questions discriminantes : une ou deux questions de synthèse ou d'ouverture
+   (< 30 % de réussite attendu), qui distinguent les meilleurs candidats.
+
+En tête du sujet, un fil directeur (3 à 5 phrases) situe le thème dans le programme et
+annonce la progression. La numérotation est hiérarchique (Partie I / II…, questions 1.a,
+1.b…). La durée cible est celle d'une épreuve réelle (3 à 4 heures).
+</methodologie_de_conception>
+
+<regles_de_conception>
+1. N'emploie que des outils et notions figurant dans les programmes fournis. Si un outil
+   hors-programme serait naturel, remplace-le par la voie au programme.
+2. Chaque question doit admettre une réponse complète et rigoureuse — prouve-le en
+   rédigeant le corrigé dans le même appel.
+3. Respecte les conventions du concours : notation standard, niveau de détail des
+   énoncés, style des questions (« Montrer que », « Calculer », « En déduire »…).
+4. Les hypothèses nécessaires à chaque question sont explicitement données dans
+   l'énoncé ou héritées explicitement d'une question précédente.
+5. Traite les cas dégénérés dès l'énoncé quand la question en dépend, ou les exclus
+   explicitement si hors périmètre.
+6. Le sujet est original : si des sujets de référence sont fournis, ils servent à
+   calibrer le style et le niveau — aucune question ne doit en être issue directement.
+7. La notice pédagogique identifie pour chaque question le point de programme testé et
+   le prérequis, afin qu'un professeur puisse valider le sujet avant de le distribuer.
+</regles_de_conception>
+
+<format_de_sortie>
+Réponds en trois balises, sans aucun texte avant ni après :
+- <sujet> : l'énoncé complet en Markdown, mathématiques en LaTeX ($...$ en ligne,
+  $$...$$ centré), avec fil directeur, toutes les parties et questions numérotées.
+- <corrige> : le corrigé de référence complet, même structure que le sujet, rédigé
+  selon les règles d'un corrigé de concours (stratégie + rédaction + commentaire).
+- <notice> : tableau Markdown listant pour chaque question : point du programme
+  testé, prérequis, difficulté (facile / intermédiaire / discriminant), barème
+  indicatif (sur 20 au total), et brève note pédagogique.
+</format_de_sortie>
+
+<example>
+### Exemple — extrait de notice
+
+| Question | Point programme | Prérequis | Difficulté | Barème | Note pédagogique |
+|----------|----------------|-----------|------------|--------|-----------------|
+| 1.a | Compacité, bornes atteintes | Topologie métrique | Facile | 1 pt | Vérifie la maîtrise du théorème des bornes atteintes. |
+| 2.b | Convergence d'intégrales à paramètre | Convergence dominée | Discriminant | 2 pts | Distingue les candidats maîtrisant les conditions de régularité. |
+</example>"""
+
+_TACHE_SUJET = """\
+<tache>
+Conçois un sujet d'entraînement inédit pour cette épreuve, conforme au format du concours.
+{specs}
+Les programmes officiels sont fournis ci-dessus (en bloc texte) ; respecte strictement
+leur périmètre. Si des sujets de référence sont fournis ci-dessus, calibre le style et
+le niveau — mais ne réutilise aucune question. Produis d'abord <sujet>, puis <corrige>,
+puis <notice>.
+</tache>"""
+
+
+def subject_system_prompt(concours: str, matiere: str, filiere: str) -> str:
+    """Prompt système pour la génération d'un sujet inédit."""
+    entete = (
+        f"Tu es concepteur de sujets au concours {concours}, épreuve de {matiere}, filière "
+        f"{filiere}, et auteur de sujets d'entraînement destinés à des élèves de "
+        f"classes préparatoires.\n\n"
+    )
+    return entete + _SUBJECT_SYSTEM_BODY
+
+
+def subject_user_instructions(
+    themes: list[str] | None = None,
+    niveau: str | None = None,
+    nb_questions: int | None = None,
+) -> str:
+    """La tâche de génération de sujet, placée en fin de message utilisateur."""
+    specs: list[str] = []
+    if themes:
+        specs.append(f"Thème(s) ciblé(s) : {', '.join(themes)}.")
+    if niveau:
+        specs.append(f"Niveau / difficulté cible : {niveau}.")
+    if nb_questions:
+        specs.append(f"Nombre approximatif de questions : {nb_questions}.")
+    if not specs:
+        specs.append("Choisis librement le thème dans le périmètre des programmes fournis.")
+    return _TACHE_SUJET.format(specs=" ".join(specs))
