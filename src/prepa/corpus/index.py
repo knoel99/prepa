@@ -1,0 +1,92 @@
+"""Index du corpus : résolution des chemins sujet / rapport / corrigé d'une épreuve.
+
+Encode les conventions de nommage des annales X (éparpillées jusqu'ici dans le script
+shell de génération) :
+- Maths A/B : dossier `x-ens_mp_maths_<annee>/`, fichiers `<annee>_<pfx>_SUJET_MATHS_<A|B>_X.pdf` ;
+- Physique  : dossier `x_mp_physique/`, fichiers `<annee>_MP_SUJET_PHYSIQUE_X.pdf` ;
+- Info A     : dossier `x_mp_info/`, fichiers `<annee>_<pfx>_SUJET_INFO_A_X.pdf` ;
+où `<pfx>` vaut `MP-MPI` à partir de 2023 (réforme MPI), sinon `MP` — sauf en physique,
+restée `MP`.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from pathlib import Path
+
+from .. import config
+
+# Spécification de nommage par matière (clé normalisée en minuscules).
+_EPREUVES: dict[str, dict] = {
+    "maths a": {"sousdossier": "x-ens_mp_maths_{annee}", "code": "MATHS_A", "mpmpi": True},
+    "maths b": {"sousdossier": "x-ens_mp_maths_{annee}", "code": "MATHS_B", "mpmpi": True},
+    "physique": {"sousdossier": "x_mp_physique", "code": "PHYSIQUE", "mpmpi": False},
+    "informatique a": {"sousdossier": "x_mp_info", "code": "INFO_A", "mpmpi": True},
+}
+
+# Première année couverte par le corpus (pour énumérer les annales antérieures).
+ANNEE_MIN = 2010
+
+
+def _slugify(part: str) -> str:
+    """Minuscules ; espaces et caractères non sûrs pour un nom de fichier -> tirets."""
+    return re.sub(r"[^\w.-]+", "-", part.lower()).strip("-")
+
+
+def slug(concours: str, filiere: str, matiere: str, annee: int) -> str:
+    """Slug canonique d'une épreuve (identique à celui des noms de corrigés générés)."""
+    return "_".join(_slugify(p) for p in (concours, filiere, matiere, str(annee)))
+
+
+def _spec(matiere: str) -> dict:
+    cle = matiere.strip().lower()
+    if cle not in _EPREUVES:
+        raise ValueError(
+            f"matière inconnue pour l'index du corpus : {matiere!r} "
+            f"(attendu : {', '.join(_EPREUVES)})"
+        )
+    return _EPREUVES[cle]
+
+
+def _prefixe(annee: int, mpmpi: bool) -> str:
+    return "MP-MPI" if (mpmpi and annee >= 2023) else "MP"
+
+
+@dataclass(frozen=True)
+class CheminsEpreuve:
+    annee: int
+    sujet: Path
+    rapport: Path
+
+    def complet(self) -> bool:
+        return self.sujet.exists() and self.rapport.exists()
+
+
+def chemins_epreuve(matiere: str, annee: int) -> CheminsEpreuve:
+    """Chemins (sujet, rapport) d'une épreuve donnée — existants ou non."""
+    spec = _spec(matiere)
+    sousdossier = spec["sousdossier"].format(annee=annee)
+    pfx = _prefixe(annee, spec["mpmpi"])
+    base = config.ANNALES_DIR / sousdossier
+    sujet = base / f"{annee}_{pfx}_SUJET_{spec['code']}_X.pdf"
+    rapport = base / f"{annee}_{pfx}_RAPPORT_{spec['code']}_X.pdf"
+    return CheminsEpreuve(annee, sujet, rapport)
+
+
+def annales_anterieures(matiere: str, annee: int) -> list[CheminsEpreuve]:
+    """Annales (sujet + rapport présents) de la même épreuve, pour les années < `annee`."""
+    out = []
+    for y in range(ANNEE_MIN, annee):
+        ce = chemins_epreuve(matiere, y)
+        if ce.complet():
+            out.append(ce)
+    return out
+
+
+def corrige_existant(concours: str, filiere: str, matiere: str, annee: int) -> Path | None:
+    """Premier corrigé généré disponible pour l'épreuve (data/generated/corriges)."""
+    motif = f"corrige_{slug(concours, filiere, matiere, annee)}_*.md"
+    candidats = sorted(p for p in config.CORRIGES_DIR.glob(motif)
+                       if not p.name.startswith("analyse_"))
+    return candidats[0] if candidats else None

@@ -9,8 +9,8 @@ Le script essaie les moteurs dans l'ordre et bascule sur le premier qui fonction
 (lualatex/xelatex offrent un meilleur Unicode ; pdflatex est le plus largement compatible).
 
 Usage :
-    python scripts/corrige_to_pdf.py corriges/corrige_x-ens_mp_maths-a_2022_fable.md
-    python scripts/corrige_to_pdf.py            # tous les corriges/corrige_*.md
+    python scripts/corrige_to_pdf.py data/generated/corriges/corrige_x-ens_mp_maths-a_2022_fable.md
+    python scripts/corrige_to_pdf.py            # tous les data/generated/corriges/corrige_*.md
     # options : --engine pdflatex|lualatex|xelatex   --out chemin.pdf (une seule source)
 
 Prérequis : pandoc + un moteur LaTeX (pdflatex suffit ; texlive-latex-extra recommandé).
@@ -74,7 +74,7 @@ def convertir(md: Path, pdf: Path, engines: list[str]) -> bool:
 def main() -> int:
     ap = argparse.ArgumentParser(description="Corrigé Markdown -> PDF (équations préservées).")
     ap.add_argument("sources", nargs="*", type=Path,
-                    help="fichiers .md (défaut : corriges/corrige_*.md)")
+                    help="fichiers .md (défaut : data/generated/corriges/corrige_*.md)")
     ap.add_argument("--engine", choices=ENGINES, help="forcer un moteur (défaut : auto)")
     ap.add_argument("--out", type=Path, help="PDF de sortie (si une seule source)")
     args = ap.parse_args()
@@ -82,7 +82,7 @@ def main() -> int:
     if not shutil.which("pandoc"):
         raise SystemExit("pandoc introuvable. Installez-le : sudo apt install pandoc")
 
-    sources = args.sources or sorted(Path("corriges").glob("corrige_*.md"))
+    sources = args.sources or sorted(Path("data/generated/corriges").glob("corrige_*.md"))
     if not sources:
         raise SystemExit("Aucun corrigé .md à convertir.")
     if args.out and len(sources) != 1:

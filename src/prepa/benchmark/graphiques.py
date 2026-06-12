@@ -33,10 +33,12 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 
-RACINE = Path(__file__).resolve().parent.parent
-CORRIGES = RACINE / "corriges"
-COMPARAISONS = RACINE / "comparaisons"
-SORTIE = RACINE / "graphiques"
+from .. import config
+
+RACINE = config.ROOT
+CORRIGES = config.CORRIGES_DIR
+COMPARAISONS = config.EVALUATIONS_DIR
+SORTIE = config.GRAPHIQUES_DIR
 CACHE = SORTIE / ".thinking_cache.json"
 
 # --- Dimensions : libellés courts + normalisation des variantes -----------------------------
@@ -576,7 +578,7 @@ def _bloc_tableaux(runs: list[Run]) -> str:
 def ecrire_tableaux(runs: list[Run], cible: Path | None = None) -> Path:
     """Injecte le bloc définitions+tableaux dans un md existant, entre les marqueurs
     TABLEAUX (remplacé si déjà présents, sinon ajouté en fin). Défaut : CONCLUSION.md."""
-    cible = cible or (COMPARAISONS / "CONCLUSION.md")
+    cible = cible or (config.DOCS_DIR / "CONCLUSION.md")
     bloc = f"{MARQUEUR_DEBUT}\n{_bloc_tableaux(runs)}\n{MARQUEUR_FIN}"
     texte = cible.read_text(encoding="utf-8") if cible.exists() else ""
     if MARQUEUR_DEBUT in texte and MARQUEUR_FIN in texte:
@@ -588,7 +590,8 @@ def ecrire_tableaux(runs: list[Run], cible: Path | None = None) -> Path:
     return cible
 
 
-def main(argv: list[str]) -> None:
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
     use_api = "--no-api" not in argv
     runs = charger_runs()
     charger_notes(runs)
@@ -598,7 +601,7 @@ def main(argv: list[str]) -> None:
         print(_bloc_tableaux(runs))
         cible = ecrire_tableaux(runs)
         print(f"\n→ injecté (entre marqueurs TABLEAUX) dans : {cible.relative_to(RACINE)}")
-        return
+        return 0
 
     if "--list" in argv:
         for r in sorted(runs, key=lambda r: (r.modele, r.effort, r.sans_rapport)):
@@ -606,9 +609,9 @@ def main(argv: list[str]) -> None:
             tp = f"{r.thinking_pct}%" if r.thinking_pct is not None else "—"
             print(f"{r.label_cmp:24} score={s:>5}  coût=${r.cout:>5.2f}  "
                   f"{r.duree_s/60:>5.1f}min  out={r.output:>6}  think={tp:>5}  notes={len(r.notes)}/6")
-        return
+        return 0
 
-    SORTIE.mkdir(exist_ok=True)
+    SORTIE.mkdir(parents=True, exist_ok=True)
     for nom, fn in CHARTS.items():
         chemin = SORTIE / nom
         res = fn(runs, chemin)
@@ -616,7 +619,8 @@ def main(argv: list[str]) -> None:
         print(f"{état} {chemin.relative_to(RACINE)}")
     print(f"\n{len([r for r in runs if r.notes])} configs jugées / {len(runs)} runs — "
           f"figures dans {SORTIE.relative_to(RACINE)}/")
+    return 0
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    raise SystemExit(main(sys.argv[1:]))

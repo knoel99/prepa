@@ -1,225 +1,146 @@
-"""Interface en ligne de commande.
+"""Interface en ligne de commande — un dispatcher vers les 4 packages fonctionnels.
 
 Sous-commandes :
-  prepa corriger     — génère un corrigé ancré sur le rapport du jury et les programmes.
-  prepa generer-sujet — génère un sujet d'entraînement inédit avec corrigé et notice.
+  prepa corpus        — télécharge / vérifie le corpus (corpus.download)
+  prepa convert       — OCR PDF → Markdown (conversion.ocr)
+  prepa corriger      — génère un corrigé (par niveau N0..N3, ou documents explicites)
+  prepa generer-sujet — génère un sujet d'entraînement inédit (generation.sujet)
+  prepa comparer      — juge et compare deux corrigés (benchmark.comparer)
+  prepa evaluer       — note une copie sur le barème X (benchmark.evaluer)
+  prepa campagne      — benchmark modèle × niveau × effort (benchmark.campagne)
+  prepa graphiques    — figures de campagne (benchmark.graphiques)
 
 Exemples :
 
-    prepa corriger \\
-        --sujet   rapports-jury/x-ens_mp_maths_2022/2022_MP_SUJET_MATHS_A_X.pdf \\
-        --rapport rapports-jury/x-ens_mp_maths_2022/2022_MP_RAPPORT_MATHS_A_X.pdf \\
-        --programme programmes/programme_mpsi_maths.md \\
-        --programme programmes/programme_mp_maths.md \\
-        --concours X-ENS --filiere MP --matiere "Maths A" --annee 2022 \\
-        --provider opus
-
-    prepa generer-sujet \\
-        --programme programmes/programme_mpsi_maths.md \\
-        --programme programmes/programme_mp_maths.md \\
-        --concours X-ENS --filiere MP --matiere Maths --annee 2024 \\
-        --theme "réduction des endomorphismes" --niveau "intermédiaire" \\
-        --provider opus --effort high
+    prepa corpus --status
+    prepa corriger --niveau N3 --concours X-ENS --filiere MP --matiere "Maths A" \\
+        --annee 2022 --provider opus --effort medium
+    prepa evaluer --sujet … --rapport …x-ens… --copie … --concours X-ENS …
 """
 
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 
-from .pipeline import Commande, Epreuve, corriger, generer_sujet
+
+def _corriger(argv: list[str]) -> int:
+    """Génère un corrigé : par niveau de connaissance (N0..N3) ou documents explicites."""
+    from . import corpus
+    from .benchmark.niveaux import NIVEAUX, composer
+    from .generation import Epreuve, corriger
+
+    p = argparse.ArgumentParser(
+        prog="prepa corriger",
+        description="Génère un corrigé ancré sur le rapport du jury et les programmes.",
+    )
+    p.add_argument("--niveau", choices=list(NIVEAUX),
+                   help="niveau de connaissance injectée (N0 brut → N3 complet) ; "
+                        "résout sujet/rapport/programmes via le corpus")
+    p.add_argument("--sujet", type=Path, default=None,
+                   help="PDF du sujet (défaut : résolu via le corpus)")
+    p.add_argument("--rapport", type=Path, default=None,
+                   help="PDF du rapport de jury (défaut : résolu via le corpus)")
+    p.add_argument("--programme", type=Path, action="append", default=[], dest="programmes",
+                   help="programme officiel (répétable ; défaut : millésime de l'année)")
+    p.add_argument("--concours", required=True)
+    p.add_argument("--filiere", required=True)
+    p.add_argument("--matiere", required=True, help='ex. "Maths A"')
+    p.add_argument("--annee", type=int, required=True)
+    p.add_argument("--provider", default="opus", choices=["opus", "opus-fast", "fable"])
+    p.add_argument("--effort", default="high", choices=["low", "medium", "high", "xhigh", "max"])
+    p.add_argument("--max-tokens", type=int, default=128_000)
+    p.add_argument("--suffixe", default="")
+    args = p.parse_args(argv)
+
+    # Mode niveau : tout est résolu via le corpus (échelle de connaissance du benchmark).
+    if args.niveau:
+        plan = composer(args.niveau, args.concours, args.filiere, args.matiere, args.annee)
+        ep = plan.epreuve
+        if not ep.sujet.exists():
+            print(f"  [skip] sujet manquant : {ep.sujet}")
+            return 0
+        if args.niveau == "N3" and (ep.rapport is None or not ep.rapport.exists()):
+            print(f"  [skip] rapport manquant pour N3 : {ep.rapport}")
+            return 0
+        suf = args.suffixe or f"_{args.niveau}"
+        corriger(ep, provider_name=args.provider, max_tokens=args.max_tokens,
+                 effort=args.effort, suffixe=suf, documents=plan.documents, brut=plan.brut)
+        return 0
+
+    # Mode documents : explicites, ou résolus via le corpus (programme du millésime).
+    sujet = args.sujet
+    rapport = args.rapport
+    if sujet is None:
+        ce = corpus.chemins_epreuve(args.matiere, args.annee)
+        sujet = ce.sujet
+        if rapport is None:
+            rapport = ce.rapport if ce.rapport.exists() else None
+    programmes = args.programmes or corpus.programme_pour_annee(
+        args.annee, args.matiere, args.filiere)
+
+    for chemin in [sujet, *programmes] + ([rapport] if rapport else []):
+        if not chemin.exists():
+            p.error(f"Fichier introuvable : {chemin}")
+
+    epreuve = Epreuve(
+        concours=args.concours, filiere=args.filiere, matiere=args.matiere,
+        annee=args.annee, sujet=sujet, rapport=rapport, programmes=programmes,
+    )
+    corriger(epreuve, provider_name=args.provider, max_tokens=args.max_tokens,
+             effort=args.effort, suffixe=args.suffixe)
+    return 0
 
 
-def _add_provider_args(parser: argparse.ArgumentParser) -> None:
-    """Ajoute les arguments communs provider / effort / max-tokens / suffixe."""
-    parser.add_argument(
-        "--provider",
-        default="opus",
-        choices=["opus", "opus-fast", "fable"],
-        help="modèle Anthropic (défaut : opus ; opus-fast = Opus 4.8 en mode priorité)",
-    )
-    parser.add_argument(
-        "--effort",
-        default="high",
-        choices=["low", "medium", "high", "xhigh", "max"],
-        help="profondeur de réflexion (défaut : high ; max pour les sujets durs)",
-    )
-    parser.add_argument(
-        "--max-tokens",
-        type=int,
-        default=128_000,
-        help="jetons de sortie (streamé) ; montez vers 128000 si la sortie est tronquée",
-    )
-    parser.add_argument(
-        "--suffixe",
-        default="",
-        help="suffixe ajouté aux noms de sortie (ex. _medium) — évite les collisions en "
-             "runs parallèles et désactive l'écriture dans runs.jsonl",
-    )
-
-
-def _build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(
-        prog="prepa",
-        description="Pipeline de corrigés et de sujets d'entraînement pour les concours de prépa.",
-    )
-    subparsers = parser.add_subparsers(dest="commande", metavar="COMMANDE")
-
-    # ── corriger ─────────────────────────────────────────────────────────────
-    p_corriger = subparsers.add_parser(
-        "corriger",
-        help="génère un corrigé ancré sur le rapport du jury",
-        description="Génère un corrigé détaillé ancré sur le rapport de jury et les programmes.",
-    )
-    p_corriger.add_argument("--sujet", type=Path, required=True, help="PDF du sujet")
-    p_corriger.add_argument(
-        "--rapport", type=Path, default=None,
-        help="PDF du rapport de jury (optionnel : ablation sans rapport)",
-    )
-    p_corriger.add_argument(
-        "--programme",
-        type=Path,
-        action="append",
-        default=[],
-        dest="programmes",
-        help="PDF ou .md d'un programme officiel (répétable : MPSI puis MP)",
-    )
-    p_corriger.add_argument("--concours", required=True, help="ex. X-ENS")
-    p_corriger.add_argument("--filiere", required=True, help="ex. MP")
-    p_corriger.add_argument("--matiere", required=True, help='ex. "Maths A"')
-    p_corriger.add_argument("--annee", type=int, required=True, help="ex. 2022")
-    _add_provider_args(p_corriger)
-
-    # ── generer-sujet ────────────────────────────────────────────────────────
-    p_sujet = subparsers.add_parser(
-        "generer-sujet",
-        help="génère un sujet d'entraînement inédit avec son corrigé et sa notice",
-        description="Génère un sujet d'entraînement inédit, son corrigé et sa notice pédagogique.",
-    )
-    p_sujet.add_argument(
-        "--programme",
-        type=Path,
-        action="append",
-        default=[],
-        dest="programmes",
-        help="PDF ou .md d'un programme officiel (répétable : MPSI puis MP)",
-    )
-    p_sujet.add_argument("--concours", required=True, help="ex. X-ENS")
-    p_sujet.add_argument("--filiere", required=True, help="ex. MP")
-    p_sujet.add_argument("--matiere", required=True, help='ex. Maths')
-    p_sujet.add_argument(
-        "--annee", type=int, required=True,
-        help="année de session fictive affichée sur le sujet (les programmes restent "
-             "ceux passés via --programme)",
-    )
-    p_sujet.add_argument(
-        "--theme",
-        action="append",
-        default=[],
-        dest="themes",
-        metavar="THEME",
-        help="thème à couvrir (répétable, ex. --theme 'séries de Fourier')",
-    )
-    p_sujet.add_argument(
-        "--niveau",
-        default=None,
-        help="niveau de difficulté cible (ex. 'intermédiaire', 'difficile')",
-    )
-    p_sujet.add_argument(
-        "--nb-questions",
-        type=int,
-        default=None,
-        dest="nb_questions",
-        help="nombre approximatif de questions",
-    )
-    p_sujet.add_argument(
-        "--reference",
-        type=Path,
-        action="append",
-        default=[],
-        dest="references",
-        metavar="PDF",
-        help="sujet de référence pour calibrer le style (répétable)",
-    )
-    p_sujet.add_argument(
-        "--rapport-reference",
-        type=Path,
-        action="append",
-        default=[],
-        dest="rapports_reference",
-        metavar="PDF",
-        help="rapport de jury de référence pour calibrer le niveau (répétable)",
-    )
-    p_sujet.add_argument(
-        "--consigne",
-        action="append",
-        default=[],
-        dest="consignes",
-        metavar="TEXTE",
-        help="consigne spécifique ajoutée à la tâche (répétable, ex. thème à éviter)",
-    )
-    _add_provider_args(p_sujet)
-
-    return parser
+_USAGE = (
+    "prepa <commande> [options]\n\n"
+    "Commandes :\n"
+    "  corpus         télécharge / vérifie le corpus PDF\n"
+    "  convert        OCR PDF → Markdown\n"
+    "  corriger       génère un corrigé (--niveau N0..N3 ou documents explicites)\n"
+    "  generer-sujet  génère un sujet d'entraînement inédit\n"
+    "  comparer       juge et compare deux corrigés\n"
+    "  evaluer        note une copie sur le barème X\n"
+    "  campagne       benchmark modèle × niveau × effort\n"
+    "  graphiques     figures de campagne\n"
+)
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = _build_parser()
-    args = parser.parse_args(argv)
+    argv = sys.argv[1:] if argv is None else list(argv)
+    if not argv or argv[0] in ("-h", "--help"):
+        print(_USAGE)
+        return 0 if argv else 1
 
-    if args.commande is None:
-        parser.print_help()
-        return 1
+    cmd, rest = argv[0], argv[1:]
 
-    if args.commande == "corriger":
-        fichiers = [args.sujet, *args.programmes] + ([args.rapport] if args.rapport else [])
-        for chemin in fichiers:
-            if not chemin.exists():
-                parser.error(f"Fichier introuvable : {chemin}")
-        epreuve = Epreuve(
-            concours=args.concours,
-            filiere=args.filiere,
-            matiere=args.matiere,
-            annee=args.annee,
-            sujet=args.sujet,
-            rapport=args.rapport,
-            programmes=args.programmes,
-        )
-        corriger(
-            epreuve,
-            provider_name=args.provider,
-            max_tokens=args.max_tokens,
-            effort=args.effort,
-            suffixe=args.suffixe,
-        )
+    if cmd == "corpus":
+        from .corpus import download
+        return download.main(rest)
+    if cmd == "convert":
+        from .conversion import ocr
+        return ocr.main(rest)
+    if cmd == "corriger":
+        return _corriger(rest)
+    if cmd == "generer-sujet":
+        from .generation import sujet
+        return sujet.main(rest)
+    if cmd == "comparer":
+        from .benchmark import comparer
+        return comparer.main(rest)
+    if cmd == "evaluer":
+        from .benchmark import evaluer
+        return evaluer.main(rest)
+    if cmd == "campagne":
+        from .benchmark import campagne
+        return campagne.main(rest)
+    if cmd == "graphiques":
+        from .benchmark import graphiques
+        return graphiques.main(rest)
 
-    elif args.commande == "generer-sujet":
-        fichiers = [*args.programmes, *args.references, *args.rapports_reference]
-        for chemin in fichiers:
-            if not chemin.exists():
-                parser.error(f"Fichier introuvable : {chemin}")
-        commande = Commande(
-            concours=args.concours,
-            filiere=args.filiere,
-            matiere=args.matiere,
-            annee=args.annee,
-            programmes=args.programmes,
-            themes=args.themes,
-            niveau=args.niveau,
-            nb_questions=args.nb_questions,
-            references=args.references,
-            rapports_reference=args.rapports_reference,
-            consignes=args.consignes,
-        )
-        generer_sujet(
-            commande,
-            provider_name=args.provider,
-            max_tokens=args.max_tokens,
-            effort=args.effort,
-            suffixe=args.suffixe,
-        )
-
-    return 0
+    print(f"Commande inconnue : {cmd!r}\n\n{_USAGE}", file=sys.stderr)
+    return 1
 
 
 if __name__ == "__main__":

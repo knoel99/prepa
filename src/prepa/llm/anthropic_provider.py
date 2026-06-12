@@ -16,6 +16,7 @@ conserve que les blocs de type "text".
 from __future__ import annotations
 
 import base64
+import json
 import re
 import sys
 import time
@@ -146,19 +147,26 @@ class AnthropicProvider:
         documents: list[Document],
         max_tokens: int = 64000,
         effort: str = "high",
+        output_schema: dict | None = None,
     ) -> GenerationResult:
         content = self._build_content(documents, instructions)
-        system_blocks = [
-            {"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}
-        ]
+        # output_config porte l'effort, et le format JSON Schema en sortie structurée
+        # (utilisé par les juges du benchmark : évaluation /20, comparaison de corrigés).
+        output_config: dict = {"effort": effort}
+        if output_schema is not None:
+            output_config["format"] = {"type": "json_schema", "schema": output_schema}
         base_kwargs = dict(
             model=self.model,
             max_tokens=max_tokens,
-            system=system_blocks,
             # display="summarized" rend la phase de réflexion visible (suivi en direct).
             thinking={"type": "adaptive", "display": "summarized"},
-            output_config={"effort": effort},
+            output_config=output_config,
         )
+        # Prompt système optionnel : absent pour le niveau « brut » (modèle nu, sujet seul).
+        if system:
+            base_kwargs["system"] = [
+                {"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}
+            ]
 
         # Boucle de continuation : si une réponse est tronquée (stop=max_tokens), on
         # repasse ses blocs tels quels (obligatoire même modèle) + une relance, et on
@@ -229,4 +237,12 @@ class AnthropicProvider:
                 "pourcentage": round(100 * done / total) if total else None,
             },
         }
-        return GenerationResult(texte, meta)
+
+        data = None
+        if output_schema is not None:
+            try:
+                data = json.loads(texte)
+            except json.JSONDecodeError as exc:
+                print(f"[{self.name}] sortie structurée non-JSON ({exc}) : data=None.",
+                      file=sys.stderr)
+        return GenerationResult(texte, meta, data)

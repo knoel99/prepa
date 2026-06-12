@@ -1,59 +1,33 @@
 """Évalue UNE copie de maths et la note comme le ferait le jury X / X-ENS.
 
-Implémente le barème de comparaisons/BAREME.md en notation absolue (et non comparative
-comme scripts/comparer_corriges.py, qui reste inchangé) :
-- crédit question par question (BAREME.md §4 : plein / partiel / quasi_nul / nul /
-  non_traitee, signalement du bluff) ;
-- six critères pondérés (§3, axes I+II) notés /10 par le juge ; le **score qualité /20**
-  pondéré est recalculé par ce script (l'arithmétique ne se délègue pas au modèle) ;
-- **note jury /20** : la note simulée que la copie aurait obtenue au concours ;
-- axe III **fidélité au rapport /10**, séparé, uniquement si --rapport est fourni.
+Implémente le barème de docs/BAREME.md en notation absolue :
+- crédit question par question (plein / partiel / quasi_nul / nul / non_traitee, bluff) ;
+- six critères pondérés notés /10 par le juge ; le **score qualité /20** est recalculé
+  ici (l'arithmétique ne se délègue pas au modèle) ;
+- **note jury /20** : la note simulée au concours ;
+- axe **fidélité au rapport /10**, séparé, uniquement si --rapport est fourni.
 
-Pare-feu (rapports-jury/_autres-banques/README.md) : une copie de l'X se note uniquement
-avec un rapport X / X-ENS (rapports-jury/x-ens_*) ; le script refuse tout autre rapport
-quand --concours désigne l'X.
+Pare-feu : une copie de l'X se note uniquement avec un rapport X / X-ENS
+(data/sources/annales/x-ens_*) ; le script refuse tout autre rapport pour l'X.
 
-Le prompt suit la doc Anthropic, comme les autres prompts du projet (src/prepa/prompts.py,
-scripts/comparer_corriges.py) — détail des choix dans BAREME.md §7 :
-- rôle porté par le prompt système, corps statique cacheable, en-tête paramétrée par
-  concaténation (jamais str.format : risque d'accolades LaTeX) ;
-- contexte et motivation (« le pourquoi ») avant les consignes ;
-- balises XML cohérentes ; documents longs en tête, tâche courte à la fin ;
-- exemples variés sous <exemples> ; chaque verdict ancré sur un extrait de la copie ;
-- sortie structurée (output_config json_schema), échelle de notes ancrée ;
-- doctrine plutôt que procédure pas-à-pas, et aucun « retranscris ton raisonnement »
-  (recommandations spécifiques Claude Fable 5).
-https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
-https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5
-
-Exemple :
-    python scripts/evaluer_copie.py \\
-        --sujet   rapports-jury/x-ens_mp_maths_2022/2022_MP_SUJET_MATHS_A_X.pdf \\
-        --rapport rapports-jury/x-ens_mp_maths_2022/2022_MP_RAPPORT_MATHS_A_X.pdf \\
-        --programme programmes/programme_mpsi_maths.md \\
-        --programme programmes/programme_mp_maths.md \\
-        --copie corriges/corrige_x-ens_mp_maths-a_2022_fable.md --label fable-xhigh \\
-        --concours X-ENS --filiere MP --matiere "Maths A" --annee 2022 \\
-        --juge opus --effort high
+L'appel modèle passe par la couche llm (sortie structurée json_schema), comme la
+comparaison de corrigés — plus de client Anthropic dupliqué ici.
 """
 
 from __future__ import annotations
 
 import argparse
-import base64
 import json
 import sys
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
-import anthropic
+from .. import config
+from ..llm import Document, get_provider
 
-from prepa import config
+# --- Barème (docs/BAREME.md §3) ------------------------------------------------------------
 
-# --- Barème (comparaisons/BAREME.md §3) ----------------------------------------------------
-
-# Poids en % des six critères de copie (axes I+II). Le score /20 = somme(poids×note)/50.
 POIDS: dict[str, int] = {
     "Exactitude": 30,
     "Rigueur & justification": 25,
@@ -65,7 +39,7 @@ POIDS: dict[str, int] = {
 
 _CREDITS = ["plein", "partiel", "quasi_nul", "nul", "non_traitee"]
 
-# --- Prompt système du correcteur (doctrine X/X-ENS, cf. BAREME.md §§3-4 et 7) -------------
+# --- Prompt système du correcteur (doctrine X/X-ENS) ---------------------------------------
 
 _CORPS_1 = r"""<contexte>
 On te soumet UNE copie de cette épreuve — rédigée « comme une copie » par un candidat ou
@@ -187,7 +161,7 @@ question du sujet, six notes de critères (et la fidélité au rapport le cas é
 erreurs critiques, note jury sur 20, synthèse.
 </tache>"""
 
-# --- Schéma de sortie structurée ------------------------------------------------------------
+# --- Schéma de sortie structurée -----------------------------------------------------------
 
 
 def construire_schema(avec_rapport: bool) -> dict:
@@ -270,84 +244,27 @@ def score_qualite(criteres: list[dict]) -> float:
     return round(sum(POIDS[nom] * notes[nom] for nom in POIDS) / 50, 1)
 
 
-# --- Assemblage de la requête ---------------------------------------------------------------
+# --- Assemblage des documents (via la couche llm) ------------------------------------------
 
 
-def _pdf_block(path: Path) -> dict:
-    return {
-        "type": "document",
-        "source": {
-            "type": "base64",
-            "media_type": "application/pdf",
-            "data": base64.standard_b64encode(path.read_bytes()).decode(),
-        },
-    }
-
-
-def _doc_block(path: Path) -> dict:
-    """PDF -> bloc document ; autre (.md/.txt) -> bloc texte."""
-    if path.suffix.lower() == ".pdf":
-        return _pdf_block(path)
-    return {"type": "text", "text": path.read_text(encoding="utf-8", errors="replace")}
-
-
-def _construire_contenu(
-    programmes: list[Path], sujet: Path, rapport: Path | None, copie: Path
-) -> list[dict]:
-    content: list[dict] = [{"type": "text", "text": "<documents>\n"}]
-
-    # Programmes (stables) -> point de cache après le dernier.
-    for i, prog in enumerate(programmes, start=1):
-        content.append({"type": "text", "text": f'<programme index="{i}">\n'})
-        content.append(_doc_block(prog))
-        close = {"type": "text", "text": "\n</programme>\n"}
-        if i == len(programmes):
-            close["cache_control"] = {"type": "ephemeral"}
-        content.append(close)
-
-    content.append({"type": "text", "text": "<sujet>\n"})
-    content.append(_doc_block(sujet))
+def _documents(programmes: list[Path], sujet: Path, rapport: Path | None, copie: Path,
+               label: str) -> list[Document]:
+    docs: list[Document] = []
+    for n, prog in enumerate(programmes):
+        docs.append(Document(f"programme_{prog.stem}", f"Programme officiel — {prog.stem}",
+                             prog, cache_after=(n == len(programmes) - 1)))
+    docs.append(Document("sujet", "Sujet de l'épreuve", sujet))
     if rapport is not None:
-        content.append({"type": "text", "text": "\n</sujet>\n<rapport_jury>\n"})
-        content.append(_doc_block(rapport))
-        content.append({"type": "text", "text": "\n</rapport_jury>\n</documents>\n\n"})
-    else:
-        content.append({"type": "text", "text": "\n</sujet>\n</documents>\n\n"})
-
-    content.append({"type": "text", "text": "<copie>\n"})
-    content.append(_doc_block(copie))
-    content.append({"type": "text", "text": "\n</copie>\n\n" + _TACHE})
-    return content
+        docs.append(Document("rapport_jury", "Rapport du jury de l'épreuve", rapport))
+    docs.append(Document("copie", f"Copie à noter — {label}", copie))
+    return docs
 
 
-def _suivre(stream, label: str) -> None:
-    """Affiche la progression (réflexion puis rédaction du JSON) sur stderr."""
-    pensee = 0
-    phase = None
-    for event in stream:
-        if event.type == "content_block_start":
-            t = event.content_block.type
-            if t in ("thinking", "text") and t != phase:
-                phase = t
-                mot = "réflexion" if t == "thinking" else "verdict"
-                print(f"\n[{label}] {mot}…", end="", file=sys.stderr, flush=True)
-        elif event.type == "content_block_delta":
-            d = event.delta
-            if d.type == "thinking_delta":
-                pensee += len(d.thinking)
-                print(f"\r[{label}] réflexion… {pensee} c.   ",
-                      end="", file=sys.stderr, flush=True)
-    print(file=sys.stderr)
-
-
-# --- Rendu Markdown -------------------------------------------------------------------------
+# --- Rendu Markdown ------------------------------------------------------------------------
 
 _LIBELLE_CREDIT = {
-    "plein": "plein",
-    "partiel": "partiel",
-    "quasi_nul": "quasi nul",
-    "nul": "nul",
-    "non_traitee": "non traitée",
+    "plein": "plein", "partiel": "partiel", "quasi_nul": "quasi nul",
+    "nul": "nul", "non_traitee": "non traitée",
 }
 
 
@@ -372,7 +289,7 @@ def _rapport_markdown(verdict: dict, score20: float, meta: dict) -> str:
         f"- **Note jury : {nj['note_20']}/20** — note simulée au concours "
         "(barème de question, pondération par difficulté)",
         f"- **Score qualité : {score20}/20** — six critères pondérés "
-        "(calcul déterministe, BAREME.md §3)",
+        "(calcul déterministe, docs/BAREME.md §3)",
         (f"- Fidélité au rapport : **{fid['note']}/10** (axe séparé)" if fid is not None
          else "- Fidélité au rapport : — (rapport non fourni)"),
         "",
@@ -421,13 +338,13 @@ def _rapport_markdown(verdict: dict, score20: float, meta: dict) -> str:
         "",
         "*Avertissements : (1) le juge est lui-même un modèle, possiblement apparenté à "
         "l'auteur de la copie — notes à lire en relatif entre configurations plutôt qu'en "
-        "absolu ; (2) barème et doctrine : `comparaisons/BAREME.md` (X / X-ENS uniquement).*",
+        "absolu ; (2) barème et doctrine : `docs/BAREME.md` (X / X-ENS uniquement).*",
         "",
     ]
     return "\n".join(lignes)
 
 
-# --- Pare-feu X / X-ENS ---------------------------------------------------------------------
+# --- Pare-feu X / X-ENS --------------------------------------------------------------------
 
 
 def _concours_est_x(concours: str) -> bool:
@@ -435,18 +352,18 @@ def _concours_est_x(concours: str) -> bool:
     return c in {"x", "ens", "xens", "polytechnique"} or c.startswith("x-ens")
 
 
-# --- Point d'entrée -------------------------------------------------------------------------
+# --- Point d'entrée ------------------------------------------------------------------------
 
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(
-        prog="evaluer_copie",
-        description="Note une copie comme le jury X (barème comparaisons/BAREME.md).",
+        prog="prepa evaluer",
+        description="Note une copie comme le jury X (barème docs/BAREME.md).",
     )
     p.add_argument("--sujet", type=Path, required=True)
     p.add_argument("--rapport", type=Path, default=None,
                    help="rapport du jury de CETTE épreuve (active l'axe fidélité ; "
-                        "pour l'X : rapports-jury/x-ens_* uniquement)")
+                        "pour l'X : data/sources/annales/x-ens_* uniquement)")
     p.add_argument("--programme", type=Path, action="append", default=[], dest="programmes",
                    help="programme officiel (répétable : MPSI puis MP)")
     p.add_argument("--copie", type=Path, required=True, help="la copie à noter (.md ou .pdf)")
@@ -473,64 +390,48 @@ def main(argv: list[str] | None = None) -> int:
             and "x-ens" not in args.rapport.as_posix().lower():
         p.error(
             f"pare-feu : une copie de l'X se note uniquement avec un rapport X / X-ENS "
-            f"(rapports-jury/x-ens_*), reçu : {args.rapport} — "
-            f"voir rapports-jury/_autres-banques/README.md"
+            f"(data/sources/annales/x-ens_*), reçu : {args.rapport}"
         )
 
-    config.require_env("ANTHROPIC_API_KEY")
     avec_rapport = args.rapport is not None
     label = (args.label or args.copie.stem).replace(" ", "-")
-    model = config.FABLE_MODEL if args.juge == "fable" else config.ANTHROPIC_MODEL
     system = systeme(args.concours, args.matiere, args.filiere, avec_rapport)
-    content = _construire_contenu(args.programmes, args.sujet, args.rapport, args.copie)
+    docs = _documents(args.programmes, args.sujet, args.rapport, args.copie, label)
     schema = construire_schema(avec_rapport)
 
-    print(f"[{args.juge}] juge={model} effort={args.effort} — copie {label}"
+    provider = get_provider(args.juge)
+    print(f"[{args.juge}] juge={provider.model} effort={args.effort} — copie {label}"
           + ("" if avec_rapport else " (sans rapport)") + "…", file=sys.stderr)
-    client = anthropic.Anthropic()
-    with client.messages.stream(
-        model=model,
-        max_tokens=args.max_tokens,
-        system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
-        thinking={"type": "adaptive", "display": "summarized"},
-        output_config={"effort": args.effort, "format": {"type": "json_schema", "schema": schema}},
-        messages=[{"role": "user", "content": content}],
-    ) as stream:
-        _suivre(stream, args.juge)
-        message = stream.get_final_message()
-
-    texte = "".join(b.text for b in message.content if b.type == "text")
-    try:
-        verdict = json.loads(texte)
-    except json.JSONDecodeError as e:
-        print(f"[erreur] sortie non-JSON ({e}). Réponse brute :\n{texte[:2000]}", file=sys.stderr)
+    res = provider.generate(system, _TACHE, docs, max_tokens=args.max_tokens,
+                            effort=args.effort, output_schema=schema)
+    verdict = res.data
+    if verdict is None:
+        print(f"[erreur] sortie non-JSON. Réponse brute :\n{res.text[:2000]}", file=sys.stderr)
         return 1
 
     try:
         score20 = score_qualite(verdict["criteres"])
-    except ValueError as e:
+    except (ValueError, KeyError) as e:
         print(f"[erreur] verdict incomplet : {e}", file=sys.stderr)
         return 1
 
     slug = "_".join(s.lower().replace(" ", "-")
                     for s in [args.concours, args.filiere, args.matiere, str(args.annee)])
+    usage = res.meta.get("usage", {})
     meta = {
         "epreuve": f"{args.concours} {args.matiere} {args.filiere} {args.annee}",
         "copie": str(args.copie),
         "label": label,
         "rapport": str(args.rapport) if avec_rapport else None,
-        "juge": model,
+        "juge": provider.model,
         "effort": args.effort,
         "horodatage": datetime.now().isoformat(timespec="seconds"),
-        "bareme": {"source": "comparaisons/BAREME.md", "poids": POIDS},
+        "bareme": {"source": "docs/BAREME.md", "poids": POIDS},
         "score_qualite_20": score20,
-        "usage": {
-            "input": getattr(message.usage, "input_tokens", 0) or 0,
-            "output": getattr(message.usage, "output_tokens", 0) or 0,
-        },
+        "usage": {"input": usage.get("input", 0), "output": usage.get("output", 0)},
     }
 
-    sortie_dir = config.ROOT / "comparaisons"
+    sortie_dir = config.EVALUATIONS_DIR
     sortie_dir.mkdir(parents=True, exist_ok=True)
     base = f"evaluation_{slug}_{label}_juge-{args.juge}"
     (sortie_dir / f"{base}.json").write_text(

@@ -1,0 +1,21 @@
+"""Prompts du projet, regroupés par usage.
+
+- prompts.corrige : corrigé de référence (+ consigne brute du niveau N0) ;
+- prompts.sujet   : génération d'un sujet d'entraînement inédit.
+
+Les symboles principaux sont ré-exportés ici pour un accès direct
+(`from prepa import prompts; prompts.system_prompt(...)`).
+"""
+
+from __future__ import annotations
+
+from .corrige import BRUT_PROMPT, system_prompt, user_instructions
+from .sujet import subject_system_prompt, subject_user_instructions
+
+__all__ = [
+    "BRUT_PROMPT",
+    "system_prompt",
+    "user_instructions",
+    "subject_system_prompt",
+    "subject_user_instructions",
+]

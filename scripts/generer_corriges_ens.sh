@@ -16,8 +16,8 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-PROG_MPSI=programmes/programme_mpsi_maths.md
-PROG_MP=programmes/programme_mp_maths.md
+PROG_MPSI=data/sources/programmes/programme_mpsi_maths.md
+PROG_MP=data/sources/programmes/programme_mp_maths.md
 
 for f in "$PROG_MPSI" "$PROG_MP"; do
   [[ -f "$f" ]] || { echo "Programme manquant : $f" >&2; exit 1; }
@@ -25,8 +25,8 @@ done
 
 run_ens() {
   local DIR=$1 SUJET=$2 RAPPORT=$3 MATIERE=$4 ANNEE=$5
-  local SUJET_PATH="rapports-jury/$DIR/$SUJET"
-  local RAPPORT_PATH="rapports-jury/$DIR/$RAPPORT"
+  local SUJET_PATH="data/sources/annales/$DIR/$SUJET"
+  local RAPPORT_PATH="data/sources/annales/$DIR/$RAPPORT"
   if [[ ! -f "$SUJET_PATH" ]]; then
     echo "[skip] Sujet manquant : $SUJET_PATH"
     return
@@ -55,4 +55,4 @@ run_ens x-ens_mp_maths_2021 2021_MP_ENS_SUJET_MATHS_C.pdf 2021_MP_ENS_RAPPORT_MA
 run_ens x-ens_mp_maths_2021 2021_MP_ENS_SUJET_MATHS_D.pdf 2021_MP_ENS_RAPPORT_MATHS_D.pdf "Maths D" 2021
 
 echo
-echo "Terminé. Corrigés dans corriges/."
+echo "Terminé. Corrigés dans data/generated/corriges/."
