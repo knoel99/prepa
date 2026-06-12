@@ -42,8 +42,9 @@ MAX_PDF_BYTES = 32 * 1024 * 1024
 # la fin et on recoud les parties. _MAX_PARTIES borne le nombre de relances (garde-fou).
 _MAX_PARTIES = 6
 _RELANCE = (
-    "Continue le corrigé exactement là où tu t'es arrêté — au milieu d'une phrase ou "
-    "d'une formule si besoin — sans répéter ni reformuler ce qui précède, jusqu'à la fin."
+    "Continue ta réponse exactement là où elle s'est arrêtée — au milieu d'une phrase ou "
+    "d'une formule si besoin — sans répéter ni reformuler ce qui précède, jusqu'à la fin "
+    "de toutes les balises demandées."
 )
 
 

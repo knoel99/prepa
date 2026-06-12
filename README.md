@@ -8,19 +8,35 @@ programmes officiels de la filière, et il rédige un corrigé complet qui suit 
 du sujet, n'emploie que des outils au programme, et tient compte des attentes et des erreurs
 fréquentes signalées par le jury.
 
+## Corpus X MP (2010-2024)
+
+Quatre épreuves couvertes, **sujets avec URLs vérifiées** pour toutes les années :
+
+| Épreuve | Années (sujets) | Années (rapports) | Source |
+|---------|-----------------|-------------------|--------|
+| Maths A (XLSR/XLCR) | 2010–2024 | 2020–2024 | polytechnique.edu / vmaths.fr |
+| Maths B (X) | 2010–2024 | 2020–2024 | polytechnique.edu / vmaths.fr |
+| Physique (XULSR/XULCR) | 2010–2024 | 2020–2024 | polytechnique.edu / cpgemaroc.com |
+| Informatique A | 2010–2024 | 2020–2024 | polytechnique.edu / cpgemaroc.com |
+
+Voir `INVENTAIRE.md` pour l'état détaillé fichier par fichier.
+
 ## Structure
 
 ```
 prepa/
 ├── src/prepa/              # package Python
 │   ├── config.py           # chemins + clés (.env)
-│   ├── prompts.py          # construction du prompt de correction
+│   ├── prompts.py          # prompts de correction et de génération de sujets
 │   ├── pipeline.py         # assemble une épreuve et génère le corrigé
 │   ├── cli.py              # interface ligne de commande
 │   └── providers/          # passerelle IA (Anthropic : Opus 4.8 / Fable 5)
-├── rapports-jury/          # sujets + rapports de jury (entrée)
-├── programmes/             # programmes officiels MPSI / MP (entrée, non versionnés)
-└── corriges/               # corrigés générés (sortie)
+├── rapports-jury/          # sujets + rapports de jury (entrée, non versionnés)
+├── programmes/             # programmes officiels MPSI/MP (entrée, non versionnés)
+├── corriges/               # corrigés générés (sortie, non versionnés)
+├── sujets/                 # sujets d'entraînement générés (sortie, non versionnés)
+├── comparaisons/           # agrégats de comparaison entre runs (partiellement versionné)
+└── scripts/                # outils de corpus et de génération en lot
 ```
 
 ## Installation
@@ -29,16 +45,40 @@ prepa/
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e .
-cp .env.example .env        # puis renseignez ANTHROPIC_API_KEY
+cp .env.example .env        # puis renseignez ANTHROPIC_API_KEY (+ MISTRAL_API_KEY pour l'OCR)
 ```
 
 ## Préparer les données
 
-Les sujets et rapports de jury vont dans `rapports-jury/`. Les programmes officiels de
-mathématiques (MPSI et MP) se téléchargent depuis le Bulletin officiel / Éduscol et se
-placent dans `programmes/` (voir `programmes/README.md`).
+### 1. Télécharger le corpus
 
-Le CLI expose deux sous-commandes : `prepa corriger` et `prepa generer-sujet`.
+```bash
+# Tout le corpus (sujets, rapports, programmes)
+python scripts/download_corpus.py
+
+# Ou cibler une section
+python scripts/download_corpus.py --only programmes
+python scripts/download_corpus.py --only rapports-jury/x_mp_physique
+python scripts/download_corpus.py --status          # inventaire sans télécharger
+```
+
+### 2. Convertir les programmes en Markdown
+
+Les programmes `.pdf` doivent être convertis en `.md` (maths en LaTeX) via Mistral OCR,
+facturé à la page (~2 $/1000 pages). À lancer **une seule fois**.
+
+```bash
+python scripts/programme_ocr_mistral.py --batch           # tous les PDFs sans .md
+python scripts/programme_ocr_mistral.py --batch --force   # reconvertit tout
+```
+
+Ou fichier par fichier :
+```bash
+python scripts/programme_ocr_mistral.py \
+  programmes/programme_mpsi_maths.pdf programmes/programme_mpsi_maths.md
+```
+
+Les programmes `.md` sont envoyés en bloc texte (hors plafond de 100 pages de l'API PDF).
 
 ## Corriger un sujet
 
@@ -49,104 +89,92 @@ prepa corriger \
   --programme programmes/programme_mpsi_maths.md \
   --programme programmes/programme_mp_maths.md \
   --concours X-ENS --filiere MP --matiere "Maths A" --annee 2022 \
-  --provider opus --effort max
+  --provider opus --effort high
 ```
 
 Deux fichiers sont écrits dans `corriges/` (Markdown, maths en LaTeX) :
 
 - `corrige_<slug>_<provider>.md` — le corrigé final, à publier ;
 - `analyse_<slug>_<provider>.md` — l'audit : correspondance question → remarques du
-  jury (avec citations), destiné à la relecture par un professeur avant publication.
+  jury (avec citations), pour relecture avant publication.
 
-## Générer un sujet
+### En lot — toutes les épreuves X MP
+
+```bash
+bash scripts/generer_corriges_x.sh                          # tout ce qui est disponible
+bash scripts/generer_corriges_x.sh --matiere "Maths A"      # filtre par matière
+bash scripts/generer_corriges_x.sh --annee 2023             # filtre par année
+bash scripts/generer_corriges_x.sh --provider opus --effort high
+```
+
+Le script sélectionne automatiquement le programme 2013 (épreuves ≤ 2022) ou 2021 (≥ 2023)
+et saute silencieusement les épreuves dont le sujet ou le rapport est absent.
+
+## Générer un sujet d'entraînement
 
 ```bash
 prepa generer-sujet \
   --programme programmes/programme_mpsi_maths.md \
   --programme programmes/programme_mp_maths.md \
-  --concours X-ENS --filiere MP --matiere Maths --annee 2024 \
+  --concours X-ENS --filiere MP --matiere "Maths A" --annee 2024 \
   --theme "réduction des endomorphismes" \
   --provider opus --effort high
 ```
 
-Trois fichiers sont écrits dans `sujets/` :
+Trois fichiers dans `sujets/` :
 
 - `sujet_<slug>_<provider>.md` — l'énoncé, à distribuer aux élèves ;
-- `corrige_sujet_<slug>_<provider>.md` — le corrigé de référence (garde-fou :
-  prouve que chaque question est faisable) ;
+- `corrige_sujet_<slug>_<provider>.md` — corrigé de référence (preuve de faisabilité) ;
 - `notice_<slug>_<provider>.md` — tableau pédagogique : point de programme, prérequis,
-  difficulté et barème indicatif par question, pour validation par le professeur.
-
-Paramètres spécifiques à `generer-sujet` :
+  difficulté et barème par question, pour validation.
 
 | Option | Description |
 |--------|-------------|
-| `--theme THEME` | Thème(s) ciblé(s), répétable. Omis → choix libre dans le programme. |
-| `--niveau NIVEAU` | Difficulté cible (ex. `intermédiaire`, `difficile`). |
+| `--theme THEME` | Thème(s) imposé(s), répétable. Omis → choix libre. |
+| `--niveau NIVEAU` | Difficulté cible (`intermédiaire`, `difficile`…). |
 | `--nb-questions N` | Nombre approximatif de questions. |
-| `--reference PDF` | Sujet de référence pour calibrer le style (répétable). |
-| `--rapport-reference PDF` | Rapport de jury de référence pour calibrer le niveau (répétable). |
+| `--reference PDF` | Sujet de référence pour le style (répétable). |
+| `--rapport-reference PDF` | Rapport de référence pour la calibration (répétable). |
 
-> Relecture professeur recommandée avant distribution : vérifier que l'énoncé est
-> correct, que les hypothèses sont complètes et que le corrigé est entièrement rédigé.
+## Évaluer une copie
 
-Le modèle reçoit, dans cet ordre, les programmes officiels (mis en cache car stables),
-puis le sujet, puis le rapport de jury, et produit les deux blocs balisés que le
-pipeline sépare.
+```bash
+python scripts/evaluer_copie.py \
+  --copie     <copie.md> \
+  --corrige   corriges/corrige_<slug>_opus.md \
+  --rapport   rapports-jury/.../rapport.pdf \
+  --concours  X-ENS --matiere "Maths A" --annee 2022
+```
+
+Produit une note jury `/20`, un score qualité `/20` et un retour détaillé sur 6+1 critères
+calés sur la doctrine des rapports X/X-ENS. Voir `comparaisons/BAREME.md` pour la grille.
 
 ## Modèles et réglages
 
 - `--provider opus` → `claude-opus-4-8` (par défaut)
-- `--provider fable` → `claude-fable-5` (tier supérieur, ~2× le prix)
-- `--effort` → `low | medium | high | xhigh | max` (défaut `high` ; `max` pour les
-  sujets les plus durs)
+- `--provider fable` → `claude-fable-5`
+- `--effort` → `low | medium | high | xhigh | max` (défaut `high`)
 
-Les deux modèles partagent l'API Messages, la réflexion adaptative, une fenêtre d'un
-million de jetons et jusqu'à 128k jetons de sortie. La réponse est **streamée** :
-à 64k jetons de sortie, un appel non streamé serait refusé par le SDK (garde
-anti-timeout). Si un corrigé sort tronqué, augmentez `--max-tokens` (jusqu'à 128000).
-
-En fin de génération, le provider affiche le suivi en direct (questions répondues/total),
-puis le temps et le coût calculés depuis l'usage réel. Exemple de sortie pour le sujet
-X-ENS Maths A MP 2022 avec Fable 5 (`--effort high`) :
+En fin de génération le provider affiche le temps et le coût. Exemple :
 
 ```text
-[fable] modèle=claude-fable-5 effort=high — x-ens_mp_maths-a_2022…
-[fable] réponses 33/33 (100%)
-[fable] stop=end_turn | entrée 172145+0cw+0cr, sortie 69571 jetons
-[fable] durée 11 min 28 s — coût ≈ 5.20 $
-[fable] audit (rapport) : corriges/analyse_x-ens_mp_maths-a_2022_fable.md
-[fable] corrigé : corriges/corrige_x-ens_mp_maths-a_2022_fable.md (67013 caractères)
+[opus] modèle=claude-opus-4-8 effort=high — x-ens_mp_maths-a_2022…
+[opus] stop=end_turn | entrée 84 k jetons, sortie 61 k jetons
+[opus] durée 8 min 14 s — coût ≈ 2.37 $
+[opus] corrigé : corriges/corrige_x-ens_mp_maths-a_2022_opus.md (63 421 caractères)
 ```
 
-> Limite à connaître : l'API PDF d'Anthropic plafonne à 100 pages et 32 Mo par requête.
-> Le seul programme MPSI fait 99 pages : envoyé en PDF avec le MP, le sujet et le
-> rapport, on dépasse les 100 pages et la requête échoue. C'est pourquoi les programmes
-> sont fournis **en `.md`** (sortie OCR) : un document `.md` est envoyé en bloc texte,
-> hors plafond de pages et bien moins cher. Le provider choisit automatiquement selon
-> l'extension : `.pdf` → bloc document, autre → bloc texte. Sujet et rapport restent en
-> PDF (12 pages au total, bien en dessous du plafond).
+> **Limite à connaître** : l'API PDF d'Anthropic plafonne à 100 pages par requête. Le
+> programme MPSI seul fait 99 pages. C'est pourquoi les programmes sont fournis en `.md`
+> (sortie OCR) : envoyés comme blocs texte, ils ne comptent pas dans le quota de pages.
+> Sujet et rapport restent en PDF (≤ 20 pages chacun).
 
-### Convertir les programmes en Markdown (équations)
+## Programmes et réforme 2021
 
-`scripts/programme_ocr_mistral.py` produit le `.md` à partir du PDF via **Mistral OCR**,
-service dédié au parsing (équations en LaTeX), facturé à la page (~2 $/1000 pages, soit
-**~0,26 $** pour les deux programmes). À lancer **une seule fois** ; le `.md` est ensuite
-réutilisé tel quel. Nécessite `pip install -e ".[ocr]"` et `MISTRAL_API_KEY`.
+| Programme | Applicable à |
+|-----------|-------------|
+| 2013 (MPSI + MP) | Sessions 2010–2022 |
+| 2021 (MPSI + MP) | Sessions 2023+ |
 
-```bash
-python scripts/programme_ocr_mistral.py \
-  programmes/programme_mpsi_maths.pdf programmes/programme_mpsi_maths.md
-python scripts/programme_ocr_mistral.py \
-  programmes/programme_mp_maths.pdf programmes/programme_mp_maths.md
-```
-
-Claude n'intervient pas dans cette étape : il est réservé à la génération du corrigé.
-
-### Versions des programmes
-
-Les `.md` installés sont les programmes **2013** (MPSI : `© 2013` ; MP : `© 2013`).
-C'est la version qui fait foi pour les sessions **2020 à 2022** : la réforme de 2021
-(arrêté du 5 janvier 2021) ne s'est appliquée au MP qu'à partir de 2022-2023, donc le
-concours 2022 relève encore du programme 2013. Pour corriger un sujet **2023 ou
-ultérieur**, remplacez-les par le programme 2021 (MPSI 2021 + MP/MPI 2021).
+`generer_corriges_x.sh` sélectionne automatiquement le bon jeu selon l'année.
+Voir `programmes/README.md` pour les URLs sources de tous les programmes.

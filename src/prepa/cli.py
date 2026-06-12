@@ -109,7 +109,8 @@ def _build_parser() -> argparse.ArgumentParser:
     p_sujet.add_argument("--matiere", required=True, help='ex. Maths')
     p_sujet.add_argument(
         "--annee", type=int, required=True,
-        help="année cible (détermine la version du programme : ≤2022 → 2013, ≥2023 → 2021)",
+        help="année de session fictive affichée sur le sujet (les programmes restent "
+             "ceux passés via --programme)",
     )
     p_sujet.add_argument(
         "--theme",
@@ -148,6 +149,14 @@ def _build_parser() -> argparse.ArgumentParser:
         dest="rapports_reference",
         metavar="PDF",
         help="rapport de jury de référence pour calibrer le niveau (répétable)",
+    )
+    p_sujet.add_argument(
+        "--consigne",
+        action="append",
+        default=[],
+        dest="consignes",
+        metavar="TEXTE",
+        help="consigne spécifique ajoutée à la tâche (répétable, ex. thème à éviter)",
     )
     _add_provider_args(p_sujet)
 
@@ -200,6 +209,7 @@ def main(argv: list[str] | None = None) -> int:
             nb_questions=args.nb_questions,
             references=args.references,
             rapports_reference=args.rapports_reference,
+            consignes=args.consignes,
         )
         generer_sujet(
             commande,

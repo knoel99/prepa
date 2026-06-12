@@ -7,10 +7,17 @@ transcrire le PDF par Opus, pour un résultat au moins équivalent sur de la pro
 mathématique. Traitement une seule fois : le .md produit est ensuite consommé tel
 quel par le pipeline (bloc texte, hors plafond de pages de l'API Claude).
 
-Usage :
+Mode fichier unique :
     python scripts/programme_ocr_mistral.py \\
         programmes/programme_mpsi_maths.pdf programmes/programme_mpsi_maths.md
-    # option : --model mistral-ocr-latest
+
+Mode batch (convertit tous les PDF présents dans programmes/ sans .md jumeau) :
+    python scripts/programme_ocr_mistral.py --batch
+    python scripts/programme_ocr_mistral.py --batch --force   # re-convertit même si .md présent
+
+Options communes :
+    --model mistral-ocr-latest   (défaut : config.MISTRAL_OCR_MODEL)
+    --dry-run                    affiche sans convertir
 
 Dépendances : mistralai, pypdf (déjà dans le venv). Clé dans MISTRAL_API_KEY.
 """
@@ -57,16 +64,62 @@ def ocr_pdf(client: Mistral, model: str, pdf: Path) -> str:
     return "\n\n".join(p.markdown for p in pages).strip() + "\n"
 
 
+PROGRAMMES_DIR = Path(__file__).resolve().parents[1] / "programmes"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="OCR d'un PDF de programme via Mistral OCR.")
-    ap.add_argument("source", type=Path, help="PDF du programme")
-    ap.add_argument("sortie", type=Path, help="fichier .md de sortie")
+    ap.add_argument("source", nargs="?", type=Path, help="PDF du programme (mode fichier unique)")
+    ap.add_argument("sortie", nargs="?", type=Path, help="fichier .md de sortie (mode fichier unique)")
     ap.add_argument("--model", default=config.MISTRAL_OCR_MODEL, help="modèle OCR Mistral")
+    ap.add_argument("--batch", action="store_true",
+                    help="convertit tous les PDF de programmes/ sans .md jumeau")
+    ap.add_argument("--force", action="store_true",
+                    help="(batch) re-convertit même si le .md existe déjà")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="affiche ce qui serait converti sans appeler l'API")
     args = ap.parse_args()
 
-    config.require_env("MISTRAL_API_KEY")
-    client = Mistral(api_key=config.require_env("MISTRAL_API_KEY"))
+    if not args.batch and (args.source is None or args.sortie is None):
+        ap.error("Fournir source et sortie, ou utiliser --batch.")
 
+    config.require_env("MISTRAL_API_KEY")
+
+    if args.batch:
+        pdfs = sorted(PROGRAMMES_DIR.glob("*.pdf"))
+        if not pdfs:
+            print(f"Aucun PDF trouvé dans {PROGRAMMES_DIR}")
+            return 0
+        todo = [(p, p.with_suffix(".md")) for p in pdfs
+                if args.force or not p.with_suffix(".md").exists()]
+        skipped = len(pdfs) - len(todo)
+        if skipped:
+            print(f"  [skip] {skipped} PDF déjà convertis (--force pour reconvertir)")
+        if not todo:
+            print("Rien à faire.")
+            return 0
+        if args.dry_run:
+            for src, dst in todo:
+                print(f"  [dry]  {src.name} → {dst.name}")
+            return 0
+        client = Mistral(api_key=config.require_env("MISTRAL_API_KEY"))
+        errors = 0
+        for src, dst in todo:
+            try:
+                print(f"{src.name} → {dst.name} ({args.model})")
+                md = ocr_pdf(client, args.model, src)
+                dst.write_text(md, encoding="utf-8")
+                print(f"  écrit ({len(md)} caractères)")
+            except Exception as exc:
+                print(f"  ERREUR : {exc}")
+                errors += 1
+        return 0 if errors == 0 else 1
+
+    # Mode fichier unique
+    if args.dry_run:
+        print(f"  [dry]  {args.source.name} → {args.sortie.name}")
+        return 0
+    client = Mistral(api_key=config.require_env("MISTRAL_API_KEY"))
     print(f"{args.source.name} → {args.sortie.name} ({args.model})")
     markdown = ocr_pdf(client, args.model, args.source)
     args.sortie.write_text(markdown, encoding="utf-8")

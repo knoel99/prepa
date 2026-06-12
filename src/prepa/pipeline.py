@@ -12,6 +12,11 @@ from . import config, prompts
 from .providers import Document, get_provider
 
 
+def _slugify(part: str) -> str:
+    """Minuscules ; espaces et caractères non sûrs pour un nom de fichier -> tirets."""
+    return re.sub(r"[^\w.-]+", "-", part.lower()).strip("-")
+
+
 @dataclass
 class Epreuve:
     """Une épreuve à corriger : ses métadonnées et ses PDF."""
@@ -47,7 +52,7 @@ class Epreuve:
 
     def slug(self) -> str:
         parts = [self.concours, self.filiere, self.matiere, str(self.annee)]
-        return "_".join(p.lower().replace(" ", "-") for p in parts)
+        return "_".join(_slugify(p) for p in parts)
 
 
 def _extract(tag: str, text: str) -> str | None:
@@ -114,17 +119,23 @@ class Commande:
     nb_questions: int | None = None
     references: list[Path] = field(default_factory=list)
     rapports_reference: list[Path] = field(default_factory=list)
+    consignes: list[str] = field(default_factory=list)
 
     def documents(self) -> list[Document]:
-        """Programmes (mis en cache), puis sujets de référence, puis rapports de référence."""
+        """Programmes, puis sujets de référence, puis rapports de référence.
+
+        Deux points de cache : après le dernier programme (stable d'une épreuve à
+        l'autre — un run A puis B repaye les programmes à 0,1× au lieu du plein tarif)
+        et après le dernier document de référence (préfixe complet, utile à la boucle
+        de continuation). Avec le prompt système : 3 breakpoints sur les 4 autorisés.
+        """
         docs: list[Document] = []
-        all_refs = self.references + self.rapports_reference
         for n, prog in enumerate(self.programmes):
             docs.append(Document(
                 label=f"programme_{prog.stem}",
                 source=f"Programme officiel — {prog.stem}",
                 path=prog,
-                cache_after=(n == len(self.programmes) - 1 and not all_refs),
+                cache_after=(n == len(self.programmes) - 1),
             ))
         for n, ref in enumerate(self.references):
             docs.append(Document(
@@ -146,7 +157,7 @@ class Commande:
         parts = [self.concours, self.filiere, self.matiere, str(self.annee)]
         if self.themes:
             parts.append(self.themes[0])
-        return "_".join(p.lower().replace(" ", "-") for p in parts)
+        return "_".join(_slugify(p) for p in parts)
 
 
 def generer_sujet(
@@ -159,12 +170,20 @@ def generer_sujet(
     """Génère un sujet d'entraînement inédit avec son corrigé et sa notice."""
     provider = get_provider(provider_name)
     system = prompts.subject_system_prompt(commande.concours, commande.matiere, commande.filiere)
-    instructions = prompts.subject_user_instructions(commande.themes, commande.niveau, commande.nb_questions)
+    instructions = prompts.subject_user_instructions(
+        commande.themes, commande.niveau, commande.nb_questions, commande.consignes
+    )
 
     nom = f"{provider.name}{suffixe}"
     print(f"[{nom}] modèle={provider.model} effort={effort} — sujet {commande.slug()}…")
     res = provider.generate(system, instructions, commande.documents(), max_tokens, effort)
     texte = res.text
+
+    if not texte.strip():
+        # Réponse vide (ex. stop_reason "refusal") : ne surtout pas écraser un run antérieur.
+        raise RuntimeError(
+            f"[{nom}] réponse vide (stop_reason={res.meta.get('stop_reason')}) : rien n'est écrit."
+        )
 
     sujet_md = _extract("sujet", texte)
     corrige_md = _extract("corrige", texte)
@@ -173,7 +192,20 @@ def generer_sujet(
     config.SUJETS_DIR.mkdir(parents=True, exist_ok=True)
     slug = commande.slug()
 
+    # Filet de sécurité : une balise manquante (troncature résiduelle, balise non fermée)
+    # ne doit jamais coûter le run — la réponse brute intégrale est conservée à part.
+    manquantes = [t for t, v in (("sujet", sujet_md), ("corrige", corrige_md),
+                                 ("notice", notice_md)) if not v]
+    if manquantes:
+        secours = config.SUJETS_DIR / f"sujet_{slug}_{nom}_brut.md"
+        secours.write_text(texte, encoding="utf-8")
+        print(f"[{nom}] Balise(s) <{'>, <'.join(manquantes)}> introuvable(s) "
+              f"(stop={res.meta.get('stop_reason')}) — réponse brute conservée : {secours.name}")
+
     sortie_sujet = config.SUJETS_DIR / f"sujet_{slug}_{nom}.md"
+    if sortie_sujet.exists():
+        print(f"[{nom}] {sortie_sujet.name} existe déjà : écrasement "
+              f"(passez --suffixe pour conserver plusieurs runs).")
     sortie_sujet.write_text(sujet_md or texte, encoding="utf-8")
     if not sujet_md:
         print(f"[{nom}] Balise <sujet> introuvable : réponse brute écrite.")
@@ -207,6 +239,9 @@ def _ecrire_meta_sujet(
     sujet_caracteres: int,
     ecrire_journal: bool = True,
 ) -> None:
+    # Le comptage de questions du provider est une heuristique du pipeline corrigé
+    # (« ## Question », tableau d'audit) — non pertinent ici, on le neutralise.
+    meta_run = dict(meta_run, questions=None)
     meta = {
         "horodatage": datetime.now().isoformat(timespec="seconds"),
         "commande": {
@@ -217,6 +252,10 @@ def _ecrire_meta_sujet(
             "themes": commande.themes,
             "niveau": commande.niveau,
             "nb_questions": commande.nb_questions,
+            "consignes": commande.consignes,
+            "references": [str(p) for p in commande.references],
+            "rapports_reference": [str(p) for p in commande.rapports_reference],
+            "programmes": [str(p) for p in commande.programmes],
         },
         **meta_run,
         "sorties": {
