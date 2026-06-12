@@ -9,19 +9,26 @@ from typing import Protocol
 
 @dataclass
 class GenerationResult:
-    """Sortie d'une génération : le texte brut + les métadonnées techniques du run."""
+    """Sortie d'une génération : le texte brut + les métadonnées techniques du run.
+
+    `data` porte le JSON déjà parsé quand la génération a été lancée avec un
+    `output_schema` (sortie structurée) ; il vaut None en mode texte libre.
+    """
 
     text: str
     meta: dict
+    data: dict | None = None
 
 
 @dataclass(frozen=True)
 class Document:
-    """Un PDF à envoyer au modèle, balisé par une source lisible.
+    """Un document (PDF ou texte) à envoyer au modèle, balisé par une source lisible.
 
     cache_after marque un point de césure du cache de prompt juste après ce
     document : on le pose sur le dernier programme officiel (stable d'un sujet à
     l'autre), pour ne pas repayer les programmes à chaque corrigé de la filière.
+    Un .pdf part en bloc document (compte dans le plafond de 100 pages) ; tout
+    autre format (.md/.txt) part en bloc texte, hors plafond et bien moins cher.
     """
 
     label: str
@@ -34,7 +41,7 @@ class Document:
 
 
 class Provider(Protocol):
-    """Un fournisseur sait générer un corrigé à partir de PDF + consignes."""
+    """Un fournisseur sait générer un corrigé à partir de documents + consignes."""
 
     name: str
     model: str
@@ -46,6 +53,7 @@ class Provider(Protocol):
         documents: list[Document],
         max_tokens: int = 64000,
         effort: str = "high",
+        output_schema: dict | None = None,
     ) -> GenerationResult:
-        """Renvoie le texte brut (balises <analyse_du_rapport>/<corrige>) et les métadonnées."""
+        """Renvoie le texte brut (et, si output_schema, le JSON parsé) + les métadonnées."""
         ...

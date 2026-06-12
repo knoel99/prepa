@@ -1,0 +1,89 @@
+"""Téléchargement reproductible du corpus (sujets, rapports, programmes).
+
+Lit le manifeste `corpus.manifest.CORPUS` (chemins relatifs à data/sources/) et
+télécharge les PDF manquants. Idempotent : ne re-télécharge pas un fichier présent
+sauf --force.
+"""
+
+from __future__ import annotations
+
+import argparse
+import urllib.request
+
+from .. import config
+from .manifest import CORPUS
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="prepa corpus",
+        description="Télécharge (ou vérifie) le corpus PDF sous data/sources/.",
+    )
+    parser.add_argument("--dry-run", action="store_true",
+                        help="affiche ce qui serait fait sans télécharger")
+    parser.add_argument("--status", action="store_true",
+                        help="affiche l'état local (présent / manquant / URL inconnue)")
+    parser.add_argument("--force", action="store_true",
+                        help="re-télécharge même les fichiers déjà présents")
+    parser.add_argument("--only", metavar="PREFIXE",
+                        help="ne traite que les chemins commençant par PREFIXE "
+                             "(ex. programmes, annales/x_mp_physique)")
+    args = parser.parse_args(argv)
+
+    ok = skip = missing_url = errors = 0
+
+    corpus = CORPUS.items()
+    if args.only:
+        corpus = ((r, u) for r, u in corpus if r.startswith(args.only))
+
+    for rel, url in corpus:
+        dest = config.SOURCES_DIR / rel
+        present = dest.exists()
+
+        if args.status:
+            if present:
+                print(f"  ✅  {rel}")
+            elif not url:
+                print(f"  ❓  {rel}  (URL inconnue)")
+            else:
+                print(f"  ❌  {rel}")
+            continue
+
+        if not url:
+            print(f"  [URL manquante]  {rel}")
+            missing_url += 1
+            continue
+
+        if present and not args.force:
+            print(f"  [déjà présent]   {rel}")
+            skip += 1
+            continue
+
+        if args.dry_run:
+            print(f"  [dl]  {rel}")
+            print(f"        ← {url}")
+            ok += 1
+            continue
+
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        print(f"  [dl]  {rel} ...", end="", flush=True)
+        try:
+            urllib.request.urlretrieve(url, dest)
+            print(f"  OK ({dest.stat().st_size // 1024} ko)")
+            ok += 1
+        except Exception as exc:
+            print(f"  ERREUR : {exc}")
+            dest.unlink(missing_ok=True)
+            errors += 1
+
+    if not args.status:
+        print()
+        print(f"Résumé : {ok} téléchargé(s), {skip} déjà présent(s), "
+              f"{missing_url} URL manquante(s), {errors} erreur(s).")
+        if missing_url:
+            print("→ Renseigner les URLs dans src/prepa/corpus/manifest.py (dictionnaire CORPUS).")
+    return 0 if errors == 0 else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

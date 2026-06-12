@@ -23,29 +23,38 @@ Voir `INVENTAIRE.md` pour l'état détaillé fichier par fichier.
 
 ## Structure
 
+Le projet est découpé en **4 packages fonctionnels** sous `src/prepa/`, plus deux couches
+partagées (`llm/`, `prompts/`). Tout ce qui est *importé* vit dans `src/` ; `scripts/` ne
+contient que des lanceurs minces.
+
 ```
 prepa/
-├── src/prepa/              # package Python
-│   ├── config.py           # chemins + clés (.env)
-│   ├── prompts.py          # prompts de correction et de génération de sujets
-│   ├── pipeline.py         # assemble une épreuve et génère le corrigé
-│   ├── cli.py              # interface ligne de commande
-│   └── providers/          # passerelle IA (Anthropic : Opus 4.8 / Fable 5)
-├── rapports-jury/          # sujets + rapports de jury (entrée, non versionnés)
-├── programmes/             # programmes officiels MPSI/MP (entrée, non versionnés)
-├── corriges/               # corrigés générés (sortie, non versionnés)
-├── sujets/                 # sujets d'entraînement générés (sortie, non versionnés)
-├── comparaisons/           # agrégats de comparaison entre runs (partiellement versionné)
-└── scripts/                # outils de corpus et de génération en lot
+├── src/prepa/
+│   ├── config.py           # chemins (data/) + millésime + clés (.env)
+│   ├── cli.py              # dispatcher : prepa <commande>
+│   ├── corpus/             # 1. scraping reproductible + index + millésime → programme
+│   ├── conversion/         # 2. PDF → Markdown (OCR Mistral), appelable à la volée
+│   ├── generation/         # 3. moteur de production : corrigés ET sujets
+│   ├── benchmark/          # 4. mesure : niveaux N0..N3, comparer, evaluer, campagne
+│   ├── llm/                # couche d'appel Claude (Opus 4.8 / Fable 5) + sortie structurée
+│   └── prompts/            # prompts de correction et de génération
+├── data/
+│   ├── sources/            # entrées : annales/ (sujets + rapports), programmes/
+│   └── generated/          # sorties : corriges/, sujets/, evaluations/, graphiques/
+├── docs/                   # doctrine (BAREME.md) et conclusions de campagne
+└── scripts/                # lanceurs : generer_corriges_*.sh, corrige_to_pdf.py
 ```
+
+Les PDF d'annales et les sorties générées ne sont pas versionnés (voir `.gitignore`) ;
+les programmes officiels (publics) et les README le sont.
 
 ## Installation
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -e .
-cp .env.example .env        # puis renseignez ANTHROPIC_API_KEY (+ MISTRAL_API_KEY pour l'OCR)
+pip install -e ".[ocr,viz]"   # extras : ocr (conversion PDF→MD), viz (figures de campagne)
+cp .env.example .env          # puis renseignez ANTHROPIC_API_KEY (+ MISTRAL_API_KEY pour l'OCR)
 ```
 
 ## Préparer les données
@@ -53,46 +62,42 @@ cp .env.example .env        # puis renseignez ANTHROPIC_API_KEY (+ MISTRAL_API_K
 ### 1. Télécharger le corpus
 
 ```bash
-# Tout le corpus (sujets, rapports, programmes)
-python scripts/download_corpus.py
-
-# Ou cibler une section
-python scripts/download_corpus.py --only programmes
-python scripts/download_corpus.py --only rapports-jury/x_mp_physique
-python scripts/download_corpus.py --status          # inventaire sans télécharger
+prepa corpus                 # tout le corpus (sujets, rapports, programmes) sous data/sources/
+prepa corpus --only programmes
+prepa corpus --only annales/x_mp_physique
+prepa corpus --status        # inventaire sans télécharger
 ```
 
 ### 2. Convertir les programmes en Markdown
 
-Les programmes `.pdf` doivent être convertis en `.md` (maths en LaTeX) via Mistral OCR,
-facturé à la page (~2 $/1000 pages). À lancer **une seule fois**.
+Les programmes `.pdf` sont convertis en `.md` (maths en LaTeX) via Mistral OCR, facturé à
+la page (~2 $/1000 pages). La conversion est **mémoïsée** et appelée à la volée par le
+pipeline si un `.md` manque ; on peut aussi la lancer explicitement :
 
 ```bash
-python scripts/programme_ocr_mistral.py --batch           # tous les PDFs sans .md
-python scripts/programme_ocr_mistral.py --batch --force   # reconvertit tout
-```
-
-Ou fichier par fichier :
-```bash
-python scripts/programme_ocr_mistral.py \
-  programmes/programme_mpsi_maths.pdf programmes/programme_mpsi_maths.md
+prepa convert --batch                 # tous les PDF de data/sources/programmes/ sans .md
+prepa convert --batch --force         # reconvertit tout
+prepa convert data/sources/programmes/programme_mpsi_maths.pdf
 ```
 
 Les programmes `.md` sont envoyés en bloc texte (hors plafond de 100 pages de l'API PDF).
 
 ## Corriger un sujet
 
+Le plus simple : laisser le corpus résoudre sujet, rapport et programme (du bon millésime)
+à partir de la matière et de l'année.
+
 ```bash
-prepa corriger \
-  --sujet     rapports-jury/x-ens_mp_maths_2022/2022_MP_SUJET_MATHS_A_X.pdf \
-  --rapport   rapports-jury/x-ens_mp_maths_2022/2022_MP_RAPPORT_MATHS_A_X.pdf \
-  --programme programmes/programme_mpsi_maths.md \
-  --programme programmes/programme_mp_maths.md \
+prepa corriger --niveau N3 \
   --concours X-ENS --filiere MP --matiere "Maths A" --annee 2022 \
   --provider opus --effort high
 ```
 
-Deux fichiers sont écrits dans `corriges/` (Markdown, maths en LaTeX) :
+`--niveau` choisit la **connaissance injectée** (voir [Benchmark](#benchmark)) ; `N3` =
+documentation complète (programme + sujet + rapport). On peut aussi passer les documents
+explicitement avec `--sujet`, `--rapport`, `--programme` (sans `--niveau`).
+
+Deux fichiers sont écrits dans `data/generated/corriges/` (Markdown, maths en LaTeX) :
 
 - `corrige_<slug>_<provider>.md` — le corrigé final, à publier ;
 - `analyse_<slug>_<provider>.md` — l'audit : correspondance question → remarques du
@@ -107,21 +112,22 @@ bash scripts/generer_corriges_x.sh --annee 2023             # filtre par année
 bash scripts/generer_corriges_x.sh --provider opus --effort high
 ```
 
-Le script sélectionne automatiquement le programme 2013 (épreuves ≤ 2022) ou 2021 (≥ 2023)
+Le package sélectionne automatiquement le programme 2013 (épreuves ≤ 2022) ou 2021 (≥ 2023)
 et saute silencieusement les épreuves dont le sujet ou le rapport est absent.
 
 ## Générer un sujet d'entraînement
 
+Le programme injecté est celui du **millésime de l'année cible** (résolu automatiquement) ;
+le pare-feu n'autorise que du matériau X / X-ENS comme référence.
+
 ```bash
 prepa generer-sujet \
-  --programme programmes/programme_mpsi_maths.md \
-  --programme programmes/programme_mp_maths.md \
-  --concours X-ENS --filiere MP --matiere "Maths A" --annee 2024 \
+  --epreuve A --annee 2024 \
   --theme "réduction des endomorphismes" \
   --provider opus --effort high
 ```
 
-Trois fichiers dans `sujets/` :
+Trois fichiers dans `data/generated/sujets/` :
 
 - `sujet_<slug>_<provider>.md` — l'énoncé, à distribuer aux élèves ;
 - `corrige_sujet_<slug>_<provider>.md` — corrigé de référence (preuve de faisabilité) ;
@@ -139,15 +145,35 @@ Trois fichiers dans `sujets/` :
 ## Évaluer une copie
 
 ```bash
-python scripts/evaluer_copie.py \
+prepa evaluer \
   --copie     <copie.md> \
-  --corrige   corriges/corrige_<slug>_opus.md \
-  --rapport   rapports-jury/.../rapport.pdf \
-  --concours  X-ENS --matiere "Maths A" --annee 2022
+  --sujet     data/sources/annales/x-ens_mp_maths_2022/2022_MP_SUJET_MATHS_A_X.pdf \
+  --rapport   data/sources/annales/x-ens_mp_maths_2022/2022_MP_RAPPORT_MATHS_A_X.pdf \
+  --concours  X-ENS --filiere MP --matiere "Maths A" --annee 2022
 ```
 
 Produit une note jury `/20`, un score qualité `/20` et un retour détaillé sur 6+1 critères
-calés sur la doctrine des rapports X/X-ENS. Voir `comparaisons/BAREME.md` pour la grille.
+calés sur la doctrine des rapports X/X-ENS, dans `data/generated/evaluations/`. Voir
+`docs/BAREME.md` pour la grille. Pare-feu : une copie de l'X ne se note qu'avec un rapport
+X / X-ENS.
+
+## Benchmark
+
+Le package `benchmark` mesure les modèles selon une **échelle de connaissance injectée** :
+
+| Niveau | Connaissance fournie |
+|--------|----------------------|
+| `N0` | le sujet seul (modèle nu) |
+| `N1` | programme (millésime) + sujet |
+| `N2` | N1 + annales antérieures (sujets, rapports, corrigés générés) |
+| `N3` | N2 + le rapport du jury du sujet étudié |
+
+```bash
+prepa campagne --plan     # affiche la matrice modèle × niveau × effort
+prepa campagne            # lance la campagne (X-ENS Maths A 2022 par défaut)
+prepa comparer --corrige opus=A.md --corrige fable=B.md --sujet … --rapport … --concours X-ENS …
+prepa graphiques          # figures dans data/generated/graphiques/ (extra viz)
+```
 
 ## Modèles et réglages
 
@@ -161,7 +187,7 @@ En fin de génération le provider affiche le temps et le coût. Exemple :
 [opus] modèle=claude-opus-4-8 effort=high — x-ens_mp_maths-a_2022…
 [opus] stop=end_turn | entrée 84 k jetons, sortie 61 k jetons
 [opus] durée 8 min 14 s — coût ≈ 2.37 $
-[opus] corrigé : corriges/corrige_x-ens_mp_maths-a_2022_opus.md (63 421 caractères)
+[opus] corrigé : data/generated/corriges/corrige_x-ens_mp_maths-a_2022_opus.md (63 421 caractères)
 ```
 
 > **Limite à connaître** : l'API PDF d'Anthropic plafonne à 100 pages par requête. Le
@@ -176,5 +202,6 @@ En fin de génération le provider affiche le temps et le coût. Exemple :
 | 2013 (MPSI + MP) | Sessions 2010–2022 |
 | 2021 (MPSI + MP) | Sessions 2023+ |
 
-`generer_corriges_x.sh` sélectionne automatiquement le bon jeu selon l'année.
-Voir `programmes/README.md` pour les URLs sources de tous les programmes.
+`corpus.millesime.programme_pour_annee()` sélectionne automatiquement le bon jeu selon
+l'année (bascule à `config.MILLESIME_BASCULE`), avec repli sur 2013 si le 2021 manque.
+Voir `data/sources/programmes/README.md` pour les URLs sources de tous les programmes.

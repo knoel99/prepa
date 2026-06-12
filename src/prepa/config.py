@@ -1,4 +1,9 @@
-"""Configuration centralisée : chemins du projet et lecture de l'environnement."""
+"""Configuration centralisée : chemins du projet et lecture de l'environnement.
+
+Point de vérité unique des chemins. Tout vit sous `data/` :
+- `data/sources/`   : entrées (annales = sujets + rapports ; programmes officiels) ;
+- `data/generated/` : sorties (corrigés, sujets générés, évaluations, figures).
+"""
 
 from __future__ import annotations
 
@@ -12,11 +17,28 @@ load_dotenv()
 # Racine du dépôt (deux niveaux au-dessus de ce fichier : src/prepa/config.py -> repo).
 ROOT = Path(__file__).resolve().parents[2]
 
-# Dossiers de données.
-RAPPORTS_DIR = ROOT / "rapports-jury"   # sujets + rapports de jury (entrée)
-PROGRAMMES_DIR = ROOT / "programmes"    # programmes officiels MPSI / MP (entrée)
-CORRIGES_DIR = ROOT / "corriges"        # corrigés générés (sortie)
-SUJETS_DIR = ROOT / "sujets"           # sujets générés (sortie)
+# Entrées (data/sources).
+SOURCES_DIR = ROOT / "data" / "sources"
+ANNALES_DIR = SOURCES_DIR / "annales"        # sujets + rapports de jury
+PROGRAMMES_DIR = SOURCES_DIR / "programmes"  # programmes officiels MPSI / MP
+
+# Compat : ancien nom (rapports-jury) encore référencé par du code historique.
+RAPPORTS_DIR = ANNALES_DIR
+
+# Sorties (data/generated).
+GENERATED_DIR = ROOT / "data" / "generated"
+CORRIGES_DIR = GENERATED_DIR / "corriges"         # corrigés générés
+SUJETS_DIR = GENERATED_DIR / "sujets"             # sujets d'entraînement générés
+EVALUATIONS_DIR = GENERATED_DIR / "evaluations"   # comparaisons + évaluations de copies
+GRAPHIQUES_DIR = GENERATED_DIR / "graphiques"     # figures de campagne
+
+# Doctrine et conclusions (versionnées, sans citation protégée).
+DOCS_DIR = ROOT / "docs"
+BAREME = DOCS_DIR / "BAREME.md"
+
+# Bascule de millésime des programmes : réforme 2021 appliquée à partir de la session 2023.
+# Une épreuve d'année <= MILLESIME_BASCULE utilise le programme 2013 ; au-delà, le 2021.
+MILLESIME_BASCULE = 2022
 
 # Modèles par défaut (surchargés par .env).
 ANTHROPIC_MODEL = os.getenv("PREPA_ANTHROPIC_MODEL", "claude-opus-4-8")

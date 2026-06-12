@@ -218,26 +218,28 @@ __marimo__/
 .streamlit/secrets.toml
 
 # prepa — données externes et sorties (on garde les README/.gitkeep)
+# Tout vit sous data/ : data/sources/ (entrées) et data/generated/ (sorties).
 # Programmes officiels (Bulletin officiel) : documents publics -> versionnés (pdf + md OCR).
 # Énoncés / rapports / corrigés : droit d'auteur des banques -> hors dépôt public.
-/rapports-jury/**/*.pdf
-/corriges/*.md
-/corriges/*.pdf
-/corriges/*.json
-/corriges/*.jsonl
+/data/sources/annales/**/*.pdf
+/data/generated/corriges/*.md
+/data/generated/corriges/*.pdf
+/data/generated/corriges/*.json
+/data/generated/corriges/*.jsonl
 # Sujets d'entraînement générés (style calibré sur annales protégées) -> hors dépôt public.
-/sujets/*.md
-/sujets/*.pdf
-/sujets/*.json
-/sujets/*.jsonl
-!/sujets/README.md
+/data/generated/sujets/*.md
+/data/generated/sujets/*.pdf
+/data/generated/sujets/*.json
+/data/generated/sujets/*.jsonl
+!/data/generated/sujets/README.md
 # Jugements détaillés : citent statistiques du rapport et formules des corrigés verbatim
-# (contenu protégé) -> hors dépôt public. On garde les agrégats transformatifs
-# (CONCLUSION.md, RAPPORT_CAMPAGNE.md, campagne.json, BAREME.md), sans citation protégée.
-/comparaisons/comparaison_*.json
-/comparaisons/comparaison_*.md
-/comparaisons/evaluation_*.json
-/comparaisons/evaluation_*.md
-# Cache de comptage de tokens (régénérable).
-/graphiques/.thinking_cache.json
+# (contenu protégé) -> hors dépôt public. Les agrégats transformatifs (sans citation
+# protégée) sont déplacés dans docs/ (BAREME.md, RAPPORT_CAMPAGNE.md, CONCLUSION.md).
+/data/generated/evaluations/comparaison_*.json
+/data/generated/evaluations/comparaison_*.md
+/data/generated/evaluations/evaluation_*.json
+/data/generated/evaluations/evaluation_*.md
+# Figures et cache de comptage de tokens (régénérables).
+/data/generated/graphiques/*.png
+/data/generated/graphiques/.thinking_cache.json
 .env
