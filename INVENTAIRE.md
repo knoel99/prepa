@@ -15,15 +15,15 @@ l'état local du corpus.
 
 | Année | Sujet | Rapport | Corrigé généré | Notes |
 |-------|-------|---------|----------------|-------|
-| 2010  | ❌    | ❓      |                | Sujet : vmaths.fr (M1) — rapport non trouvé |
-| 2011  | ❌    | ❓      |                | Sujet : vmaths.fr |
-| 2012  | ❌    | ❓      |                | Sujet : vmaths.fr |
-| 2013  | ❌    | ❓      |                | Sujet : vmaths.fr |
-| 2014  | ❌    | ❓      |                | Sujet : vmaths.fr |
-| 2015  | ❌    | ❓      |                | Sujet : vmaths.fr |
-| 2016  | ❌    | ❓      |                | Sujet : vmaths.fr |
-| 2017  | ❌    | ❓      |                | Sujet : vmaths.fr |
-| 2018  | ❌    | ❓      |                | Sujet : vmaths.fr |
+| 2010  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
+| 2011  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
+| 2012  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
+| 2013  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
+| 2014  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
+| 2015  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
+| 2016  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
+| 2017  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
+| 2018  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
 | 2019  | ❌    | ❓      |                | Sujet : vmaths.fr — rapport non trouvé |
 | 2020  | ❌    | ❌      |                | polytechnique.edu |
 | 2021  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : polytechnique.edu |
@@ -35,15 +35,15 @@ l'état local du corpus.
 
 | Année | Sujet | Rapport | Corrigé généré | Notes |
 |-------|-------|---------|----------------|-------|
-| 2010  | ❌    | ❓      |                | Sujet : vmaths.fr (M2) — rapport non trouvé |
-| 2011  | ❌    | ❓      |                | Sujet : vmaths.fr |
-| 2012  | ❌    | ❓      |                | Sujet : vmaths.fr |
-| 2013  | ❌    | ❓      |                | Sujet : vmaths.fr |
-| 2014  | ❌    | ❓      |                | Sujet : vmaths.fr |
-| 2015  | ❌    | ❓      |                | Sujet : vmaths.fr |
-| 2016  | ❌    | ❓      |                | Sujet : vmaths.fr |
-| 2017  | ❌    | ❓      |                | Sujet : vmaths.fr |
-| 2018  | ❌    | ❓      |                | Sujet : vmaths.fr |
+| 2010  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
+| 2011  | ❌    | ❓      |                | Sujet : vmaths.fr — rapport introuvable |
+| 2012  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
+| 2013  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
+| 2014  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
+| 2015  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
+| 2016  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
+| 2017  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
+| 2018  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
 | 2019  | ❌    | ❓      |                | Sujet : vmaths.fr — rapport non trouvé |
 | 2020  | ❌    | ❌      |                | polytechnique.edu |
 | 2021  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : polytechnique.edu |
@@ -55,15 +55,15 @@ l'état local du corpus.
 
 | Année | Sujet | Rapport | Notes |
 |-------|-------|---------|-------|
-| 2010  | ❌    | ❓      | Sujet : cpgemaroc.com |
-| 2011  | ❌    | ❓      | Sujet : cpgemaroc.com |
-| 2012  | ❌    | ❓      | Sujet : cpgemaroc.com |
-| 2013  | ❌    | ❓      | Sujet : cpgemaroc.com |
-| 2014  | ❌    | ❓      | Sujet : cpgemaroc.com |
-| 2015  | ❌    | ❓      | Sujet : cpgemaroc.com |
-| 2016  | ❌    | ❓      | Sujet : cpgemaroc.com |
-| 2017  | ❌    | ❓      | Sujet : cpgemaroc.com |
-| 2018  | ❌    | ❓      | Sujet : cpgemaroc.com |
+| 2010  | ❌    | ❓      | Sujet : ens.psl.eu — rapport introuvable |
+| 2011  | ❌    | ❌      | Sujet : alloschool.com — rapport : banques-ecoles.fr |
+| 2012  | ❌    | ❌      | ens.psl.eu |
+| 2013  | ❌    | ❌      | ens.psl.eu |
+| 2014  | ❌    | ❓      | Sujet : ens.psl.eu — rapport introuvable |
+| 2015  | ❌    | ❌      | ens.psl.eu |
+| 2016  | ❌    | ❌      | ens.psl.eu |
+| 2017  | ❌    | ❌      | ens.psl.eu |
+| 2018  | ❌    | ❌      | Sujet : alloschool.com — rapport : ens.psl.eu |
 | 2019  | ❌    | ❓      | Sujet : groupe-reussite.fr — rapport non trouvé |
 | 2020  | ❌    | ❌      | polytechnique.edu |
 | 2021  | ❌    | ❌      | polytechnique.edu |
@@ -75,15 +75,15 @@ l'état local du corpus.
 
 | Année | Sujet | Rapport | Notes |
 |-------|-------|---------|-------|
-| 2010  | ❌    | ❓      | Sujet : cpgemaroc.com |
-| 2011  | ❌    | ❓      | Sujet : cpgemaroc.com |
-| 2012  | ❌    | ❓      | Sujet : cpgemaroc.com |
-| 2013  | ❌    | ❓      | Sujet : cpgemaroc.com |
-| 2014  | ❌    | ❓      | Sujet : cpgemaroc.com |
-| 2015  | ❌    | ❓      | Sujet : cpgemaroc.com |
-| 2016  | ❌    | ❓      | Sujet : cpgemaroc.com |
-| 2017  | ❌    | ❓      | Sujet : cpgemaroc.com |
-| 2018  | ❌    | ❓      | Sujet : cpgemaroc.com |
+| 2010  | ❌    | ❌      | ens.psl.eu |
+| 2011  | ❌    | ❌      | Sujet : alloschool.com — rapport : ens.psl.eu |
+| 2012  | ❌    | ❌      | ens.psl.eu |
+| 2013  | ❌    | ❌      | ens.psl.eu |
+| 2014  | ❌    | ❌      | ens.psl.eu |
+| 2015  | ❌    | ❌      | ens.psl.eu |
+| 2016  | ❌    | ❌      | ens.psl.eu |
+| 2017  | ❌    | ❌      | ens.psl.eu |
+| 2018  | ❌    | ❌      | ens.psl.eu |
 | 2019  | ❌    | ❓      | Sujet : groupe-reussite.fr — rapport non trouvé |
 | 2020  | ❌    | ❌      | polytechnique.edu |
 | 2021  | ❌    | ❌      | polytechnique.edu |
@@ -169,7 +169,9 @@ l'état local du corpus.
 | Concours        | Source primaire                                                      | Agrégateur               |
 |-----------------|----------------------------------------------------------------------|--------------------------|
 | X (2020–2024)   | polytechnique.edu/admission-cycle-ingenieur/sujets-et-rapports       | —                        |
-| X (2019–2021 sujets maths) | vmaths.fr                                               | —                        |
+| X (2010–2021 sujets maths) | vmaths.fr                                               | —                        |
+| X (2010–2018 sujets physique/info) | ens.psl.eu                                        | —                        |
+| X (2010–2018 rapports maths/physique/info) | ens.psl.eu                                  | —                        |
 | X (2019 physique/info sujets) | groupe-reussite.fr                                    | —                        |
 | ENS Maths C/D   | ens.psl.eu                                                           | wikiprepa.org            |
 | Centrale-Supélec| centralesupelec.fr                                                   | mathprepa.fr             |

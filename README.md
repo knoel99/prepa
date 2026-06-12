@@ -14,10 +14,10 @@ Quatre épreuves couvertes, **sujets avec URLs vérifiées** pour toutes les ann
 
 | Épreuve | Années (sujets) | Années (rapports) | Source |
 |---------|-----------------|-------------------|--------|
-| Maths A (XLSR/XLCR) | 2010–2024 | 2020–2024 | polytechnique.edu / vmaths.fr |
-| Maths B (X) | 2010–2024 | 2020–2024 | polytechnique.edu / vmaths.fr |
-| Physique (XULSR/XULCR) | 2010–2024 | 2020–2024 | polytechnique.edu / cpgemaroc.com |
-| Informatique A | 2010–2024 | 2020–2024 | polytechnique.edu / cpgemaroc.com |
+| Maths A (XLSR/XLCR) | 2010–2024 | 2010–2024 (hors 2019) | polytechnique.edu / vmaths.fr / ens.psl.eu |
+| Maths B (X) | 2010–2024 | 2010–2024 (hors 2011, 2019) | polytechnique.edu / vmaths.fr / ens.psl.eu |
+| Physique (XULSR/XULCR) | 2010–2024 | 2011–2024 (hors 2010, 2014, 2019) | polytechnique.edu / ens.psl.eu |
+| Informatique A | 2010–2024 | 2010–2024 (hors 2019) | polytechnique.edu / ens.psl.eu |
 
 Voir `INVENTAIRE.md` pour l'état détaillé fichier par fichier.
 
