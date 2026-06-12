@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 RAPPORTS_DIR = ROOT / "rapports-jury"   # sujets + rapports de jury (entrée)
 PROGRAMMES_DIR = ROOT / "programmes"    # programmes officiels MPSI / MP (entrée)
 CORRIGES_DIR = ROOT / "corriges"        # corrigés générés (sortie)
+SUJETS_DIR = ROOT / "sujets"           # sujets générés (sortie)
 
 # Modèles par défaut (surchargés par .env).
 ANTHROPIC_MODEL = os.getenv("PREPA_ANTHROPIC_MODEL", "claude-opus-4-8")

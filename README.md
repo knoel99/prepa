@@ -38,10 +38,12 @@ Les sujets et rapports de jury vont dans `rapports-jury/`. Les programmes offici
 mathématiques (MPSI et MP) se téléchargent depuis le Bulletin officiel / Éduscol et se
 placent dans `programmes/` (voir `programmes/README.md`).
 
-## Lancer une correction
+Le CLI expose deux sous-commandes : `prepa corriger` et `prepa generer-sujet`.
+
+## Corriger un sujet
 
 ```bash
-prepa \
+prepa corriger \
   --sujet     rapports-jury/x-ens_mp_maths_2022/2022_MP_SUJET_MATHS_A_X.pdf \
   --rapport   rapports-jury/x-ens_mp_maths_2022/2022_MP_RAPPORT_MATHS_A_X.pdf \
   --programme programmes/programme_mpsi_maths.md \
@@ -55,6 +57,38 @@ Deux fichiers sont écrits dans `corriges/` (Markdown, maths en LaTeX) :
 - `corrige_<slug>_<provider>.md` — le corrigé final, à publier ;
 - `analyse_<slug>_<provider>.md` — l'audit : correspondance question → remarques du
   jury (avec citations), destiné à la relecture par un professeur avant publication.
+
+## Générer un sujet
+
+```bash
+prepa generer-sujet \
+  --programme programmes/programme_mpsi_maths.md \
+  --programme programmes/programme_mp_maths.md \
+  --concours X-ENS --filiere MP --matiere Maths --annee 2024 \
+  --theme "réduction des endomorphismes" \
+  --provider opus --effort high
+```
+
+Trois fichiers sont écrits dans `sujets/` :
+
+- `sujet_<slug>_<provider>.md` — l'énoncé, à distribuer aux élèves ;
+- `corrige_sujet_<slug>_<provider>.md` — le corrigé de référence (garde-fou :
+  prouve que chaque question est faisable) ;
+- `notice_<slug>_<provider>.md` — tableau pédagogique : point de programme, prérequis,
+  difficulté et barème indicatif par question, pour validation par le professeur.
+
+Paramètres spécifiques à `generer-sujet` :
+
+| Option | Description |
+|--------|-------------|
+| `--theme THEME` | Thème(s) ciblé(s), répétable. Omis → choix libre dans le programme. |
+| `--niveau NIVEAU` | Difficulté cible (ex. `intermédiaire`, `difficile`). |
+| `--nb-questions N` | Nombre approximatif de questions. |
+| `--reference PDF` | Sujet de référence pour calibrer le style (répétable). |
+| `--rapport-reference PDF` | Rapport de jury de référence pour calibrer le niveau (répétable). |
+
+> Relecture professeur recommandée avant distribution : vérifier que l'énoncé est
+> correct, que les hypothèses sont complètes et que le corrigé est entièrement rédigé.
 
 Le modèle reçoit, dans cet ordre, les programmes officiels (mis en cache car stables),
 puis le sujet, puis le rapport de jury, et produit les deux blocs balisés que le

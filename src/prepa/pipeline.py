@@ -100,6 +100,145 @@ def corriger(
     return sortie
 
 
+@dataclass
+class Commande:
+    """Paramètres de génération d'un sujet d'entraînement inédit."""
+
+    concours: str
+    filiere: str
+    matiere: str
+    annee: int
+    programmes: list[Path] = field(default_factory=list)
+    themes: list[str] = field(default_factory=list)
+    niveau: str | None = None
+    nb_questions: int | None = None
+    references: list[Path] = field(default_factory=list)
+    rapports_reference: list[Path] = field(default_factory=list)
+
+    def documents(self) -> list[Document]:
+        """Programmes (mis en cache), puis sujets de référence, puis rapports de référence."""
+        docs: list[Document] = []
+        all_refs = self.references + self.rapports_reference
+        for n, prog in enumerate(self.programmes):
+            docs.append(Document(
+                label=f"programme_{prog.stem}",
+                source=f"Programme officiel — {prog.stem}",
+                path=prog,
+                cache_after=(n == len(self.programmes) - 1 and not all_refs),
+            ))
+        for n, ref in enumerate(self.references):
+            docs.append(Document(
+                label=f"sujet_reference_{ref.stem}",
+                source=f"Sujet de référence — {ref.stem}",
+                path=ref,
+                cache_after=(n == len(self.references) - 1 and not self.rapports_reference),
+            ))
+        for n, rap in enumerate(self.rapports_reference):
+            docs.append(Document(
+                label=f"rapport_reference_{rap.stem}",
+                source=f"Rapport de référence — {rap.stem}",
+                path=rap,
+                cache_after=(n == len(self.rapports_reference) - 1),
+            ))
+        return docs
+
+    def slug(self) -> str:
+        parts = [self.concours, self.filiere, self.matiere, str(self.annee)]
+        if self.themes:
+            parts.append(self.themes[0])
+        return "_".join(p.lower().replace(" ", "-") for p in parts)
+
+
+def generer_sujet(
+    commande: Commande,
+    provider_name: str = "opus",
+    max_tokens: int = 64000,
+    effort: str = "high",
+    suffixe: str = "",
+) -> Path:
+    """Génère un sujet d'entraînement inédit avec son corrigé et sa notice."""
+    provider = get_provider(provider_name)
+    system = prompts.subject_system_prompt(commande.concours, commande.matiere, commande.filiere)
+    instructions = prompts.subject_user_instructions(commande.themes, commande.niveau, commande.nb_questions)
+
+    nom = f"{provider.name}{suffixe}"
+    print(f"[{nom}] modèle={provider.model} effort={effort} — sujet {commande.slug()}…")
+    res = provider.generate(system, instructions, commande.documents(), max_tokens, effort)
+    texte = res.text
+
+    sujet_md = _extract("sujet", texte)
+    corrige_md = _extract("corrige", texte)
+    notice_md = _extract("notice", texte)
+
+    config.SUJETS_DIR.mkdir(parents=True, exist_ok=True)
+    slug = commande.slug()
+
+    sortie_sujet = config.SUJETS_DIR / f"sujet_{slug}_{nom}.md"
+    sortie_sujet.write_text(sujet_md or texte, encoding="utf-8")
+    if not sujet_md:
+        print(f"[{nom}] Balise <sujet> introuvable : réponse brute écrite.")
+
+    sortie_corrige = None
+    if corrige_md:
+        sortie_corrige = config.SUJETS_DIR / f"corrige_sujet_{slug}_{nom}.md"
+        sortie_corrige.write_text(corrige_md, encoding="utf-8")
+        print(f"[{nom}] corrigé : {sortie_corrige}")
+
+    sortie_notice = None
+    if notice_md:
+        sortie_notice = config.SUJETS_DIR / f"notice_{slug}_{nom}.md"
+        sortie_notice.write_text(notice_md, encoding="utf-8")
+        print(f"[{nom}] notice : {sortie_notice}")
+
+    _ecrire_meta_sujet(commande, nom, slug, res.meta, sortie_sujet, sortie_corrige,
+                       sortie_notice, len(sujet_md or texte), ecrire_journal=not suffixe)
+    print(f"[{nom}] sujet : {sortie_sujet} ({len(sujet_md or texte)} caractères)")
+    return sortie_sujet
+
+
+def _ecrire_meta_sujet(
+    commande: Commande,
+    provider_name: str,
+    slug: str,
+    meta_run: dict,
+    sujet: Path,
+    corrige: Path | None,
+    notice: Path | None,
+    sujet_caracteres: int,
+    ecrire_journal: bool = True,
+) -> None:
+    meta = {
+        "horodatage": datetime.now().isoformat(timespec="seconds"),
+        "commande": {
+            "concours": commande.concours,
+            "filiere": commande.filiere,
+            "matiere": commande.matiere,
+            "annee": commande.annee,
+            "themes": commande.themes,
+            "niveau": commande.niveau,
+            "nb_questions": commande.nb_questions,
+        },
+        **meta_run,
+        "sorties": {
+            "sujet": sujet.name,
+            "corrige": corrige.name if corrige else None,
+            "notice": notice.name if notice else None,
+            "sujet_caracteres": sujet_caracteres,
+        },
+    }
+    jumeau = config.SUJETS_DIR / f"sujet_{slug}_{provider_name}.meta.json"
+    jumeau.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    if ecrire_journal:
+        journal = config.SUJETS_DIR / "runs.jsonl"
+        with journal.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(meta, ensure_ascii=False) + "\n")
+    print(
+        f"[{provider_name}] méta : {jumeau.name}  "
+        f"(durée {meta_run['duree_hms']}, coût ≈ {meta_run['cout_usd']:.2f} $)"
+    )
+
+
 def _ecrire_meta(
     epreuve: Epreuve,
     provider_name: str,
