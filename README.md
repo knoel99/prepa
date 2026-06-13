@@ -41,7 +41,7 @@ prepa/
 ├── data/
 │   ├── sources/            # entrées : annales/ (sujets + rapports), programmes/
 │   └── generated/          # sorties : corriges/, sujets/, evaluations/, graphiques/
-├── docs/                   # doctrine (BAREME.md) et conclusions de campagne
+├── docs/                   # doctrine (BAREME.md) + bilan (BILAN.md)
 └── scripts/                # lanceurs : generer_corriges_*.sh, corrige_to_pdf.py
 ```
 
@@ -175,10 +175,13 @@ prepa comparer --corrige opus=A.md --corrige fable=B.md --sujet … --rapport �
 prepa graphiques          # figures dans data/generated/graphiques/ (extra viz)
 ```
 
+Les graphiques sont pilotés par les `evaluation_*.json` de `prepa evaluer` (barème 6+1 /20,
+fidélité en axe séparé, points reliés selon l'effort). Synthèse à jour : `docs/BILAN.md`.
+
 ## Modèles et réglages
 
 - `--provider opus` → `claude-opus-4-8` (par défaut)
-- `--provider fable` → `claude-fable-5`
+- `--provider fable` → `claude-fable-5` (⚠️ API de génération plus disponible ; corrigés existants conservés et toujours *notables*, le juge étant opus)
 - `--effort` → `low | medium | high | xhigh | max` (défaut `high`)
 
 En fin de génération le provider affiche le temps et le coût. Exemple :

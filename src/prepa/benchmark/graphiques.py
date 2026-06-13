@@ -1,9 +1,10 @@
 """Graphiques récapitulatifs de la campagne (effort × documents × modèle).
 
 Entièrement **piloté par les fichiers** : aucune donnée n'est codée en dur. On lit
-  - `corriges/corrige_*.meta.json`   → un run par fichier (coût, durée, tokens, parties…)
-  - `comparaisons/comparaison_*.json` → notes par dimension (juge A/B anonymisé)
-Ajouter une génération (un nouveau .meta.json) ou une comparaison (un nouveau .json)
+  - `corriges/corrige_*.meta.json`     → un run par fichier (coût, durée, tokens, parties…)
+  - `evaluations/evaluation_*.json`    → notation absolue (barème 6+1 de `prepa evaluer`) :
+       six critères /10, score qualité /20, note jury /20, fidélité au rapport /10.
+Ajouter une génération (un nouveau .meta.json) ou une évaluation (un nouveau .json)
 suffit : les points/barres correspondants apparaissent automatiquement au prochain run.
 
 Chaque figure est une fonction enregistrée dans CHARTS ; en ajouter une = écrire une
@@ -41,23 +42,27 @@ COMPARAISONS = config.EVALUATIONS_DIR
 SORTIE = config.GRAPHIQUES_DIR
 CACHE = SORTIE / ".thinking_cache.json"
 
-# --- Dimensions : libellés courts + normalisation des variantes -----------------------------
+# --- Dimensions : les six critères pondérés de `prepa evaluer` (libellé long = clé du
+# barème dans evaluer.py ; libellé court = affichage) ---------------------------------------
 DIMENSIONS = [
-    ("Exactitude mathématique", "Exactitude"),
-    ("Fidélité au rapport du jury", "Fidélité"),
-    ("Respect du périmètre programme", "Périmètre"),
-    ("Complétude", "Complétude"),
-    ("Concision et clarté pédagogique", "Concision"),
-    ("Qualité des commentaires du correcteur", "Commentaires"),
+    ("Exactitude", "Exactitude"),
+    ("Rigueur & justification", "Rigueur"),
+    ("Honnêteté intellectuelle", "Honnêteté"),
+    ("Complétude & profondeur", "Complétude"),
+    ("Maîtrise du cours & périmètre", "Maîtrise"),
+    ("Rédaction, structure & concision", "Rédaction"),
 ]
 COURT = {long: court for long, court in DIMENSIONS}
 ORDRE_DIM = [court for _, court in DIMENSIONS]
 COULEUR_DIM = dict(zip(ORDRE_DIM, plt.cm.viridis([i / 5 for i in range(6)])))
 
-# Dimensions qui n'ont de sens QUE si le rapport du jury est injecté : pour les configs
-# « sans rapport » on ne les compte pas dans le score (le document n'a pas été fourni —
-# c'est inapplicable, pas raté). Elles restent affichées (hachurées) à titre indicatif.
-DIM_RAPPORT = {"Fidélité", "Commentaires"}
+# Les six critères de qualité sont notés pour TOUTES les configs (même sans rapport). Seule
+# la *fidélité au rapport du jury* (axe séparé /10) dépend du rapport injecté : elle n'entre
+# ni dans les six critères ni dans le score qualité, et reste affichée à part.
+DIM_RAPPORT: set[str] = set()
+
+# Ordre canonique de l'effort (= profondeur de réflexion), pour relier les séries.
+ORDRE_EFFORT = ["low", "medium", "high", "xhigh", "max"]
 
 
 def dims_applicables(sans_rapport: bool) -> list[str]:
@@ -87,7 +92,10 @@ class Run:
     pct_q: float
     brut: bool = False             # modèle nu : sujet seul, aucun document ni système
     thinking_pct: float | None = None
-    notes: dict = field(default_factory=dict)   # libellé court -> note /10 (moyenne juges)
+    notes: dict = field(default_factory=dict)   # libellé court -> note /10 (juge `evaluer`)
+    score_q20: float | None = None              # score qualité /20 (pondéré, déterministe)
+    note_jury: float | None = None              # note jury simulée /20
+    fidelite: float | None = None               # fidélité au rapport /10 (axe séparé)
 
     @property
     def label_cmp(self) -> str:
@@ -104,11 +112,8 @@ class Run:
 
     @property
     def score(self) -> float | None:
-        """Qualité globale = moyenne des dimensions *applicables* (None si non jugé).
-
-        Sans rapport, Fidélité et Commentaires sont exclues (rapport non injecté)."""
-        vals = [self.notes[d] for d in dims_applicables(self.sans_rapport) if d in self.notes]
-        return round(sum(vals) / len(vals), 2) if vals else None
+        """Score qualité /20 (pondéré, calculé par `prepa evaluer`) ; None si non jugé."""
+        return self.score_q20
 
 
 COULEUR_MODELE = {"opus": "#1f77b4", "fable": "#d62728"}
@@ -137,15 +142,18 @@ def _duree_s(meta: dict) -> float:
 
 
 def _slug_global() -> str:
-    """Slug de l'épreuve, commun à tous les fichiers. Lu depuis le 1er meta qui porte
-    'epreuve' (les meta 'brut' ne l'ont pas), à défaut depuis un champ 'slug'."""
+    """Slug de l'épreuve cible = celui porté par le PLUS de corrigés (les autres épreuves,
+    p. ex. un corrigé isolé ENS Maths C, sont hors périmètre des graphes)."""
+    from collections import Counter
+    slugs: Counter[str] = Counter()
     for meta_p in sorted(CORRIGES.glob("corrige_*.meta.json")):
         meta = json.loads(meta_p.read_text(encoding="utf-8"))
-        if "epreuve" in meta:
-            return _slug(meta)
-        if meta.get("slug"):
-            return meta["slug"]
-    raise RuntimeError("Aucun meta avec 'epreuve' ni 'slug' dans corriges/.")
+        s = _slug(meta) if "epreuve" in meta else meta.get("slug")
+        if s:
+            slugs[s] += 1
+    if not slugs:
+        raise RuntimeError("Aucun meta avec 'epreuve' ni 'slug' dans corriges/.")
+    return slugs.most_common(1)[0][0]
 
 
 def charger_runs() -> list[Run]:
@@ -154,6 +162,8 @@ def charger_runs() -> list[Run]:
     slug = _slug_global()
     par_label: dict[str, Run] = {}
     for meta_p in sorted(CORRIGES.glob("corrige_*.meta.json")):
+        if not meta_p.name.startswith(f"corrige_{slug}_"):
+            continue                                  # autre épreuve : hors périmètre
         meta = json.loads(meta_p.read_text(encoding="utf-8"))
         tag = meta_p.name[len(f"corrige_{slug}_"):-len(".meta.json")]
         mod = meta["modele"]
@@ -178,27 +188,31 @@ def charger_runs() -> list[Run]:
     return list(par_label.values())
 
 
-def charger_notes(runs: list[Run]) -> None:
-    """Remplit run.notes : moyenne, par dimension, des note_A/note_B sur toutes les
-    comparaisons où la config apparaît (côté A ou B)."""
-    par_label = {r.label_cmp: r for r in runs}
-    cumul: dict[str, dict[str, list[float]]] = {}
-    for cmp_p in COMPARAISONS.glob("comparaison_*.json"):
-        d = json.loads(cmp_p.read_text(encoding="utf-8"))
-        anon = d.get("meta", {}).get("anonymisation", {})
-        for dim in d.get("verdict", {}).get("dimensions", []):
-            court = _dim_court(dim.get("nom", ""))
-            if not court:
-                continue
-            for cote in ("A", "B"):
-                lab = anon.get(cote)
-                note = dim.get(f"note_{cote}")
-                if lab is None or note is None:
-                    continue
-                cumul.setdefault(lab, {}).setdefault(court, []).append(float(note))
-    for lab, dims in cumul.items():
-        if lab in par_label:
-            par_label[lab].notes = {c: round(sum(v) / len(v), 2) for c, v in dims.items()}
+def charger_evaluations(runs: list[Run]) -> None:
+    """Remplit, depuis les `evaluation_*.json` de `prepa evaluer` (un fichier par copie
+    notée) : run.notes (6 critères /10), run.score_q20, run.note_jury, run.fidelite.
+
+    L'évaluation est posée avec `--label = tag du corrigé`, donc on relie par le tag ;
+    repli via le nom de la copie (`corrige_<slug>_<tag>`)."""
+    par_tag = {r.tag: r for r in runs}
+    for ev_p in COMPARAISONS.glob("evaluation_*.json"):
+        d = json.loads(ev_p.read_text(encoding="utf-8"))
+        meta, verdict = d.get("meta", {}), d.get("verdict", {})
+        run = par_tag.get(meta.get("label"))
+        if run is None:
+            stem = Path(meta.get("copie", "")).stem            # corrige_<slug>_<tag>
+            run = next((r for t, r in par_tag.items() if stem.endswith(f"_{t}")), None)
+        if run is None:
+            continue
+        run.notes = {}
+        for c in verdict.get("criteres", []):
+            court = _dim_court(c.get("nom", ""))
+            if court is not None and c.get("note") is not None:
+                run.notes[court] = float(c["note"])
+        run.score_q20 = meta.get("score_qualite_20")
+        run.note_jury = (verdict.get("note_jury") or {}).get("note_20")
+        fid = verdict.get("fidelite_rapport")
+        run.fidelite = fid.get("note") if isinstance(fid, dict) else None
 
 
 def enrichir_thinking(runs: list[Run], use_api: bool) -> None:
@@ -221,7 +235,7 @@ def enrichir_thinking(runs: list[Run], use_api: bool) -> None:
                 import anthropic
                 if client is None:
                     client = anthropic.Anthropic()
-                m = "claude-fable-5" if r.modele == "fable" else "claude-opus-4-8"
+                m = "claude-opus-4-8"   # tokenizer commun (l'API de génération Fable est coupée)
                 txt = "\n".join(p.read_text(encoding="utf-8") for p in textes)
                 vis = client.messages.count_tokens(
                     model=m, messages=[{"role": "user", "content": txt}]).input_tokens
@@ -283,6 +297,21 @@ def _scatter_vs(runs, xkey, xlabel, titre, fig_path, xfmt=None, zone_label="perf
     """Nuage générique score (y) vs une grandeur x, points = configs jugées."""
     pts = [r for r in runs if r.score is not None and getattr(r, xkey) is not None]
     fig, ax = plt.subplots(figsize=(9, 6))
+    # Relie les configs identiques SAUF l'effort/thinking (courbe d'effort par modèle ×
+    # condition de rapport) : trait plein = avec rapport, tiret = sans rapport. Le `brut`,
+    # config isolée (modèle nu), n'est pas relié.
+    series: dict = {}
+    for r in pts:
+        if getattr(r, "brut", False):
+            continue
+        series.setdefault((r.modele, r.sans_rapport), []).append(r)
+    for (mod, sr), grp in series.items():
+        grp = sorted([r for r in grp if r.effort in ORDRE_EFFORT],
+                     key=lambda r: ORDRE_EFFORT.index(r.effort))
+        if len(grp) >= 2:
+            ax.plot([getattr(r, xkey) for r in grp], [r.score for r in grp],
+                    ls="--" if sr else "-", color=COULEUR_MODELE.get(mod, "gray"),
+                    alpha=0.4, lw=1.3, zorder=2)
     for r in pts:
         x = getattr(r, xkey)
         ax.scatter(x, r.score, s=130, c=COULEUR_MODELE.get(r.modele, "gray"),
@@ -290,7 +319,7 @@ def _scatter_vs(runs, xkey, xlabel, titre, fig_path, xfmt=None, zone_label="perf
                    linewidths=0.6, zorder=3)
         _annoter(ax, x, r.score, r.label)
     ax.set_xlabel(xlabel)
-    ax.set_ylabel("Qualité globale /10 (moyenne des dimensions applicables ;\n∅rap = 4 dims hors-rapport)")
+    ax.set_ylabel("Score qualité /20 (pondéré — 6 critères du barème de prepa evaluer)")
     ax.set_title(titre)
     ax.grid(True, alpha=0.3)
     if xfmt:
@@ -300,7 +329,9 @@ def _scatter_vs(runs, xkey, xlabel, titre, fig_path, xfmt=None, zone_label="perf
            Patch(color=COULEUR_MODELE["fable"], label="fable"),
            plt.Line2D([], [], marker="o", color="gray", ls="", label="avec rapport"),
            plt.Line2D([], [], marker="X", color="gray", ls="", label="sans rapport"),
-           plt.Line2D([], [], marker="P", color="gray", ls="", label="brut (modèle nu)")]
+           plt.Line2D([], [], marker="P", color="gray", ls="", label="brut (modèle nu)"),
+           plt.Line2D([], [], color="gray", ls="-", alpha=0.5,
+                      label="ligne = effort croissant (low→max)")]
     ax.legend(handles=leg, loc="best", framealpha=0.9)
     fig.tight_layout()
     fig.savefig(fig_path, dpi=140, bbox_inches="tight")
@@ -333,32 +364,41 @@ def fig_score_thinking(runs, p):
 
 
 def fig_dimensions_empilees(runs, p):
-    """Les 6 notes empilées en barres, une barre par config jugée (somme /60)."""
+    """Les 6 critères empilés (somme /60) par config jugée ; la fidélité au rapport /10
+    (axe séparé, hors score qualité) figure en segment hachuré au-dessus, si évaluée.
+    Le chiffre au sommet = score qualité /20 (pondéré)."""
     notes_runs = sorted([r for r in runs if r.notes],
-                        key=lambda r: (r.modele, r.sans_rapport, r.score), reverse=False)
+                        key=lambda r: (r.modele, r.sans_rapport, r.score or 0), reverse=False)
     fig, ax = plt.subplots(figsize=(max(9, 1.1 * len(notes_runs)), 6.5))
     x = range(len(notes_runs))
     bas = [0.0] * len(notes_runs)
     for dim in ORDRE_DIM:
         vals = [r.notes.get(dim, 0) for r in notes_runs]
-        # hachure si la dimension n'est pas comptée pour cette config (∅rap)
-        hach = ["//" if (r.sans_rapport and dim in DIM_RAPPORT) else "" for r in notes_runs]
-        alpha = [0.30 if h else 1.0 for h in hach]
         for i, (v, b) in enumerate(zip(vals, bas)):
             ax.bar(i, v, bottom=b, color=COULEUR_DIM[dim], edgecolor="white",
-                   linewidth=0.5, hatch=hach[i], alpha=alpha[i],
-                   label=dim if i == 0 else None)
+                   linewidth=0.5, label=dim if i == 0 else None)
         bas = [b + v for b, v in zip(bas, vals)]
+    # Fidélité au rapport /10 : segment hachuré au-dessus de la pile (hors score qualité).
+    haut = list(bas)
+    fid_lbl = True
     for i, r in enumerate(notes_runs):
-        étoile = " *" if r.sans_rapport else ""
-        ax.text(i, bas[i] + 0.4, f"{r.score:.1f}{étoile}", ha="center", fontsize=8, fontweight="bold")
+        if r.fidelite is not None:
+            ax.bar(i, r.fidelite, bottom=bas[i], color="#555555", edgecolor="white",
+                   linewidth=0.5, hatch="xx", alpha=0.45,
+                   label="Fidélité /10 (axe séparé, hors score)" if fid_lbl else None)
+            haut[i] = bas[i] + r.fidelite
+            fid_lbl = False
+    for i, r in enumerate(notes_runs):
+        sc = f"{r.score:.1f}" if r.score is not None else "—"
+        ax.text(i, haut[i] + 0.4, f"q {sc}", ha="center", fontsize=8, fontweight="bold")
     ax.set_xticks(list(x))
     ax.set_xticklabels([r.label for r in notes_runs], rotation=35, ha="right", fontsize=8)
-    ax.set_ylabel("Somme des notes /10")
-    ax.set_title("Décomposition de la qualité par dimension", pad=64)
-    ax.text(0.5, -0.30, "Score (chiffre) = moyenne des dimensions applicables.  "
-            "∅rap : Fidélité & Commentaires (hachurées) non comptées — rapport non injecté.  "
-            "*  score sur 4 dimensions.", transform=ax.transAxes, ha="center", fontsize=7.5,
+    ax.set_ylabel("Somme des 6 critères /10  (+ fidélité hachurée)")
+    ax.set_title("Décomposition de la qualité par critère (barème 6+1)", pad=64)
+    ax.text(0.5, -0.30, "Barres = 6 critères de qualité empilés (somme /60).  "
+            "« q » au sommet = score qualité /20 (pondéré).  "
+            "Segment hachuré = fidélité au rapport /10 (axe séparé, hors score ; absent "
+            "pour brut/∅rap).", transform=ax.transAxes, ha="center", fontsize=7.5,
             style="italic", color="#444")
     ax.legend(ncol=3, fontsize=8, loc="lower center", bbox_to_anchor=(0.5, 1.07))
     ax.grid(True, axis="y", alpha=0.3)
@@ -376,7 +416,7 @@ def fig_cout_temps_bulles(runs, p):
         couleur = r.score if r.score is not None else None
         sc = ax.scatter(r.cout, r.duree_s / 60, s=r.output / 250, marker=_marqueur(r),
                         c=[couleur] if couleur is not None else "lightgray",
-                        cmap="RdYlGn", vmin=6, vmax=10, edgecolors="black",
+                        cmap="RdYlGn", vmin=10, vmax=20, edgecolors="black",
                         linewidths=0.6, zorder=3)
         _annoter(ax, r.cout, r.duree_s / 60, r.label)
     ax.set_xlabel("Coût (USD)")
@@ -385,7 +425,7 @@ def fig_cout_temps_bulles(runs, p):
     ax.grid(True, alpha=0.3)
     _zone_optimale(ax, coin="bas-gauche", label="rapide & pas cher")
     if sc is not None and any(r.score is not None for r in pts):
-        fig.colorbar(sc, ax=ax, label="Qualité /10")
+        fig.colorbar(sc, ax=ax, label="Score qualité /20")
     fig.tight_layout()
     fig.savefig(p, dpi=140, bbox_inches="tight")
     plt.close(fig)
@@ -594,7 +634,7 @@ def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     use_api = "--no-api" not in argv
     runs = charger_runs()
-    charger_notes(runs)
+    charger_evaluations(runs)
     enrichir_thinking(runs, use_api)
 
     if "--tableaux" in argv:
