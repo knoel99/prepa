@@ -43,6 +43,8 @@ MILLESIME_BASCULE = 2022
 # Modèles par défaut (surchargés par .env).
 ANTHROPIC_MODEL = os.getenv("PREPA_ANTHROPIC_MODEL", "claude-opus-4-8")
 FABLE_MODEL = os.getenv("PREPA_FABLE_MODEL", "claude-fable-5")
+SONNET_MODEL = os.getenv("PREPA_SONNET_MODEL", "claude-sonnet-4-6")
+HAIKU_MODEL = os.getenv("PREPA_HAIKU_MODEL", "claude-haiku-4-5")
 MISTRAL_OCR_MODEL = os.getenv("PREPA_MISTRAL_OCR_MODEL", "mistral-ocr-latest")
 
 
