@@ -24,7 +24,7 @@ import time
 import anthropic
 
 from .. import config
-from .base import Document, GenerationResult
+from .base import Document, GenerationResult, _MAX_PARTIES, _RELANCE
 
 # Repérage des questions : en-têtes de la copie et lignes du tableau d'audit.
 _Q_COPIE = re.compile(r"##\s*Question\s+([0-9]+[a-zA-Z]?)")
@@ -34,16 +34,22 @@ _Q_AUDIT = re.compile(r"(?m)^\|\s*([0-9]+[a-zA-Z]?)\s*\|")
 # « opus-fast » = Opus 4.8 en mode priorité (speed="fast"), facturé 2× le standard
 # (doc officielle « Fast mode pricing ») ; les multiplicateurs de cache se cumulent par-dessus.
 _PRIX = {
-    "opus": (5.0, 25.0), "opus-fast": (10.0, 50.0), "fable": (10.0, 50.0),
-    "sonnet": (3.0, 15.0), "haiku": (1.0, 5.0),
+    "opus": (5.0, 25.0),
+    "opus-fast": (10.0, 50.0),
+    "fable": (10.0, 50.0),
+    "sonnet": (3.0, 15.0),
+    "haiku": (1.0, 5.0),
 }
 
 # Plafond de sortie par variante (jetons). Opus/Fable : 128K ; Sonnet/Haiku : 64K.
 # On y borne max_tokens dans generate() ; la boucle de continuation recoud les copies
 # plus longues qu'une seule réponse.
 _MAX_SORTIE = {
-    "opus": 128_000, "opus-fast": 128_000, "fable": 128_000,
-    "sonnet": 64_000, "haiku": 64_000,
+    "opus": 128_000,
+    "opus-fast": 128_000,
+    "fable": 128_000,
+    "sonnet": 64_000,
+    "haiku": 64_000,
 }
 
 # Variantes acceptant le paramètre d'effort (output_config.effort) ; Haiku 4.5 ne le
@@ -58,15 +64,6 @@ _HAIKU_BUDGET = 16_000
 # Plafonds de l'API PDF d'Anthropic.
 MAX_PDF_PAGES = 100
 MAX_PDF_BYTES = 32 * 1024 * 1024
-
-# Continuation automatique sur sortie tronquée (stop=max_tokens) : on relance jusqu'à
-# la fin et on recoud les parties. _MAX_PARTIES borne le nombre de relances (garde-fou).
-_MAX_PARTIES = 6
-_RELANCE = (
-    "Continue ta réponse exactement là où elle s'est arrêtée — au milieu d'une phrase ou "
-    "d'une formule si besoin — sans répéter ni reformuler ce qui précède, jusqu'à la fin "
-    "de toutes les balises demandées."
-)
 
 
 class AnthropicProvider:
@@ -141,16 +138,24 @@ class AnthropicProvider:
                 d = event.delta
                 if d.type == "thinking_delta":
                     pensee += len(d.thinking)
-                    print(f"\r[{self.name}] réflexion… {pensee} c.   ",
-                          end="", file=sys.stderr, flush=True)
+                    print(
+                        f"\r[{self.name}] réflexion… {pensee} c.   ",
+                        end="",
+                        file=sys.stderr,
+                        flush=True,
+                    )
                 elif d.type == "text_delta":
                     buf.append(d.text)
                     txt = "".join(buf)
                     total = len(set(_Q_AUDIT.findall(txt)))
                     done = len(set(_Q_COPIE.findall(txt)))
                     pct = f"{100 * done / total:.0f}%" if total else "—"
-                    print(f"\r[{self.name}] réponses {done}/{total or '?'} ({pct})        ",
-                          end="", file=sys.stderr, flush=True)
+                    print(
+                        f"\r[{self.name}] réponses {done}/{total or '?'} ({pct})        ",
+                        end="",
+                        file=sys.stderr,
+                        flush=True,
+                    )
         print(file=sys.stderr)
         return done, total
 
@@ -188,8 +193,11 @@ class AnthropicProvider:
             thinking = {"type": "adaptive", "display": "summarized"}
         else:
             # Haiku : pas d'adaptatif → réflexion à budget fixe (< max_tokens).
-            thinking = {"type": "enabled", "display": "summarized",
-                        "budget_tokens": min(_HAIKU_BUDGET, max_tokens - 1)}
+            thinking = {
+                "type": "enabled",
+                "display": "summarized",
+                "budget_tokens": min(_HAIKU_BUDGET, max_tokens - 1),
+            }
         base_kwargs = dict(
             model=self.model,
             max_tokens=max_tokens,
@@ -229,8 +237,11 @@ class AnthropicProvider:
                 break
             messages.append({"role": "assistant", "content": message.content})
             messages.append({"role": "user", "content": _RELANCE})
-            print(f"\n[{self.name}] partie {n_parties} tronquée → continuation…",
-                  file=sys.stderr, flush=True)
+            print(
+                f"\n[{self.name}] partie {n_parties} tronquée → continuation…",
+                file=sys.stderr,
+                flush=True,
+            )
         duree = time.monotonic() - debut
 
         texte = "".join(parts)
@@ -249,8 +260,10 @@ class AnthropicProvider:
         )
         print(f"[{self.name}] durée {mn} min {sec:02d} s — coût ≈ {cout:.2f} $")
         if stop_reason == "max_tokens":
-            print(f"[{self.name}] Attention : toujours tronqué après {n_parties} parties "
-                  f"(garde-fou _MAX_PARTIES={_MAX_PARTIES}).")
+            print(
+                f"[{self.name}] Attention : toujours tronqué après {n_parties} parties "
+                f"(garde-fou _MAX_PARTIES={_MAX_PARTIES})."
+            )
 
         meta = {
             "modele": {
@@ -278,6 +291,8 @@ class AnthropicProvider:
             try:
                 data = json.loads(texte)
             except json.JSONDecodeError as exc:
-                print(f"[{self.name}] sortie structurée non-JSON ({exc}) : data=None.",
-                      file=sys.stderr)
+                print(
+                    f"[{self.name}] sortie structurée non-JSON ({exc}) : data=None.",
+                    file=sys.stderr,
+                )
         return GenerationResult(texte, meta, data)

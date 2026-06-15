@@ -32,20 +32,12 @@ import time
 from dataclasses import dataclass
 
 from .. import config
-from .base import Document, GenerationResult
+from .base import Document, GenerationResult, _MAX_PARTIES, _RELANCE
 
 # Repérage des questions : en-têtes du corrigé et lignes du tableau d'audit
 # (identiques au fournisseur Anthropic — suivi en direct et comptage final).
 _Q_CORRIGE = re.compile(r"##\s*Question\s+([0-9]+[a-zA-Z]?)")
 _Q_AUDIT = re.compile(r"(?m)^\|\s*([0-9]+[a-zA-Z]?)\s*\|")
-
-# Continuation automatique sur sortie tronquée (finish_reason == "length").
-_MAX_PARTIES = 6
-_RELANCE = (
-    "Continue ta réponse exactement là où elle s'est arrêtée — au milieu d'une phrase ou "
-    "d'une formule si besoin — sans répéter ni reformuler ce qui précède, jusqu'à la fin "
-    "de toutes les balises demandées."
-)
 
 # Échelle d'effort de réflexion (rang croissant) commune à l'API reasoning_effort.
 _RANG = {"minimal": 0, "low": 1, "medium": 2, "high": 3, "xhigh": 4}
@@ -74,7 +66,7 @@ class Variante:
     max_effort: str = "high"
     force_effort: str | None = None
     extra_body: dict | None = None
-    responses_api: bool = False   # passe par l'API Responses non streamée (modèles « pro »)
+    responses_api: bool = False  # passe par l'API Responses non streamée (modèles « pro »)
 
 
 def _model(prov: str, tier: str, default: str) -> str:
@@ -97,83 +89,149 @@ def _registre() -> dict[str, Variante]:
             over = {k: val for k, val in t.items() if k not in ("tier", "model", "prix")}
             params = {**common, **over}  # le réglage du palier l'emporte sur le commun
             v[name] = Variante(
-                name=name, api_key_env=env, model=_model(prov, tier, t["model"]),
-                base_url=base_url, prix=t["prix"], **params,
+                name=name,
+                api_key_env=env,
+                model=_model(prov, tier, t["model"]),
+                base_url=base_url,
+                prix=t["prix"],
+                **params,
             )
 
     # OpenAI — GPT-5.5 (large) ; small/medium repris de GPT-5.4 (pas de mini/nano en 5.5).
     # gpt-5.5 accepte reasoning_effort=xhigh (réflexion max) ; mini/nano plafonnent à high.
-    add("openai", "OPENAI_API_KEY", None,
-        dict(max_sortie=128_000, reasoning_effort=True, json_schema=True,
-             max_completion_tokens=True),
-        [dict(tier="small", model="gpt-5.4-nano", prix=(0.20, 1.25)),
-         dict(tier="medium", model="gpt-5.4-mini", prix=(0.75, 4.50)),
-         dict(tier="large", model="gpt-5.5", prix=(5.0, 30.0), max_effort="xhigh"),
-         # gpt-5.5-pro : réflexion maximale fixe, mais API Responses **non streamée**
-         # (pas de reasoning_effort, pas de max_completion_tokens) → chemin dédié.
-         dict(tier="pro", model="gpt-5.5-pro", prix=(30.0, 180.0),
-              responses_api=True, reasoning_effort=False, max_completion_tokens=False)])
+    add(
+        "openai",
+        "OPENAI_API_KEY",
+        None,
+        dict(
+            max_sortie=128_000, reasoning_effort=True, json_schema=True, max_completion_tokens=True
+        ),
+        [
+            dict(tier="small", model="gpt-5.4-nano", prix=(0.20, 1.25)),
+            dict(tier="medium", model="gpt-5.4-mini", prix=(0.75, 4.50)),
+            dict(tier="large", model="gpt-5.5", prix=(5.0, 30.0), max_effort="xhigh"),
+            # gpt-5.5-pro : réflexion maximale fixe, mais API Responses **non streamée**
+            # (pas de reasoning_effort, pas de max_completion_tokens) → chemin dédié.
+            dict(
+                tier="pro",
+                model="gpt-5.5-pro",
+                prix=(30.0, 180.0),
+                responses_api=True,
+                reasoning_effort=False,
+                max_completion_tokens=False,
+            ),
+        ],
+    )
 
     # Gemini 3.x — Flash-Lite / Flash / Pro. reasoning_effort mappé sur thinking_level
     # (plafond high) ; sortie 64K (serrée → continuation). JSON schema = sous-ensemble.
-    add("gemini", "GEMINI_API_KEY",
+    add(
+        "gemini",
+        "GEMINI_API_KEY",
         "https://generativelanguage.googleapis.com/v1beta/openai/",
         dict(max_sortie=65_536, reasoning_effort=True, json_schema=True),
-        [dict(tier="small", model="gemini-3.1-flash-lite", prix=(0.25, 1.50)),
-         dict(tier="medium", model="gemini-3.5-flash", prix=(1.50, 9.00)),
-         dict(tier="large", model="gemini-3.1-pro-preview", prix=(2.0, 12.0))])
+        [
+            dict(tier="small", model="gemini-3.1-flash-lite", prix=(0.25, 1.50)),
+            dict(tier="medium", model="gemini-3.5-flash", prix=(1.50, 9.00)),
+            dict(tier="large", model="gemini-3.1-pro-preview", prix=(2.0, 12.0)),
+        ],
+    )
 
     # Mistral — Small 4 / Medium 3.5 à bascule de réflexion (reasoning_effort, on force high),
     # large = Magistral Medium, raisonneur dédié à CoT toujours active. Français natif.
-    add("mistral", "MISTRAL_API_KEY", "https://api.mistral.ai/v1",
+    add(
+        "mistral",
+        "MISTRAL_API_KEY",
+        "https://api.mistral.ai/v1",
         dict(max_sortie=64_000, json_schema=True),
-        [dict(tier="small", model="mistral-small-latest", prix=(0.10, 0.30),
-              reasoning_effort=True, force_effort="high"),
-         dict(tier="medium", model="mistral-medium-latest", prix=(1.50, 7.50),
-              reasoning_effort=True, force_effort="high"),
-         dict(tier="large", model="magistral-medium-latest", prix=(2.0, 5.0))])
+        [
+            dict(
+                tier="small",
+                model="mistral-small-latest",
+                prix=(0.10, 0.30),
+                reasoning_effort=True,
+                force_effort="high",
+            ),
+            dict(
+                tier="medium",
+                model="mistral-medium-latest",
+                prix=(1.50, 7.50),
+                reasoning_effort=True,
+                force_effort="high",
+            ),
+            dict(tier="large", model="magistral-medium-latest", prix=(2.0, 5.0)),
+        ],
+    )
 
     # DeepSeek V4 — n'a que 2 tailles (Flash, Pro) ; le 3e palier vient du mode de réflexion
     # de V4-Pro : medium = effort high, large = effort max. reasoning_effort ∈ {high, max}.
     # JSON objet seul. (L'alias deepseek-reasoner est déprécié au 2026-07-24.)
-    add("deepseek", "DEEPSEEK_API_KEY", "https://api.deepseek.com",
+    add(
+        "deepseek",
+        "DEEPSEEK_API_KEY",
+        "https://api.deepseek.com",
         dict(max_sortie=64_000, reasoning_effort=True),
-        [dict(tier="small", model="deepseek-v4-flash", prix=(0.14, 0.28), force_effort="high"),
-         dict(tier="medium", model="deepseek-v4-pro", prix=(0.435, 0.87), force_effort="high"),
-         dict(tier="large", model="deepseek-v4-pro", prix=(0.435, 0.87), force_effort="max")])
+        [
+            dict(tier="small", model="deepseek-v4-flash", prix=(0.14, 0.28), force_effort="high"),
+            dict(tier="medium", model="deepseek-v4-pro", prix=(0.435, 0.87), force_effort="high"),
+            dict(tier="large", model="deepseek-v4-pro", prix=(0.435, 0.87), force_effort="max"),
+        ],
+    )
 
     # DeepSeek R1 (génération précédente) : retiré de l'API officielle — l'alias
     # deepseek-reasoner route désormais vers V4-flash. On l'atteint donc via OpenRouter
     # (poids R1 réels, streaming OK). Clé OPENROUTER_API_KEY.
-    add("deepseek", "OPENROUTER_API_KEY", "https://openrouter.ai/api/v1",
+    add(
+        "deepseek",
+        "OPENROUTER_API_KEY",
+        "https://openrouter.ai/api/v1",
         dict(max_sortie=64_000),
-        [dict(tier="r1", model="deepseek/deepseek-r1-0528", prix=(0.50, 2.15))])
+        [dict(tier="r1", model="deepseek/deepseek-r1-0528", prix=(0.50, 2.15))],
+    )
 
     # Z.AI GLM — réflexion via champ thinking (activée) ; pas de reasoning_effort ni JSON
     # schema (json_object). Gamme GLM-5.x : turbo / 5.1 / 5.2 (flagship, sorti le 13/06/2026).
     # glm-5.2 est d'abord servi par l'endpoint Coding Plan ; sur l'API standard, repli possible
     # via PREPA_MODEL_ZAI_LARGE=glm-5.1 (ou glm-5). Tarif 5.2 non publié → estimé ≈ 5.1.
-    add("zai", "ZAI_API_KEY", "https://api.z.ai/api/paas/v4",
+    add(
+        "zai",
+        "ZAI_API_KEY",
+        "https://api.z.ai/api/paas/v4",
         dict(max_sortie=128_000, extra_body={"thinking": {"type": "enabled"}}),
-        [dict(tier="small", model="glm-5-turbo", prix=(1.20, 4.00)),
-         dict(tier="medium", model="glm-5.1", prix=(1.40, 4.40)),
-         dict(tier="large", model="glm-5.2", prix=(1.40, 4.40))])
+        [
+            dict(tier="small", model="glm-5-turbo", prix=(1.20, 4.00)),
+            dict(tier="medium", model="glm-5.1", prix=(1.40, 4.40)),
+            dict(tier="large", model="glm-5.2", prix=(1.40, 4.40)),
+        ],
+    )
 
     # NVIDIA Nemotron 3 — Nano / Super / Ultra. Réflexion via chat_template_kwargs
     # enable_thinking. Hébergé en crédits (pas de facturation au jeton) → prix n/d.
-    add("nvidia", "NVIDIA_API_KEY", "https://integrate.api.nvidia.com/v1",
+    add(
+        "nvidia",
+        "NVIDIA_API_KEY",
+        "https://integrate.api.nvidia.com/v1",
         dict(max_sortie=32_000, extra_body={"chat_template_kwargs": {"enable_thinking": True}}),
-        [dict(tier="small", model="nvidia/nemotron-3-nano-30b-a3b", prix=None),
-         dict(tier="medium", model="nvidia/nemotron-3-super-120b-a12b", prix=None),
-         dict(tier="large", model="nvidia/nemotron-3-ultra-550b-a55b", prix=None)])
+        [
+            dict(tier="small", model="nvidia/nemotron-3-nano-30b-a3b", prix=None),
+            dict(tier="medium", model="nvidia/nemotron-3-super-120b-a12b", prix=None),
+            dict(tier="large", model="nvidia/nemotron-3-ultra-550b-a55b", prix=None),
+        ],
+    )
 
     # Kimi (Moonshot) — K2.5 / K2.6 / K2.7-code. Réflexion via champ thinking (activée) ;
     # JSON schema supporté. Pas de mini/flash → le small repli sur K2.5 (génération K2.x).
-    add("kimi", "MOONSHOT_API_KEY", "https://api.moonshot.ai/v1",
+    add(
+        "kimi",
+        "MOONSHOT_API_KEY",
+        "https://api.moonshot.ai/v1",
         dict(max_sortie=64_000, json_schema=True, extra_body={"thinking": {"type": "enabled"}}),
-        [dict(tier="small", model="kimi-k2.5", prix=(0.60, 3.00)),
-         dict(tier="medium", model="kimi-k2.6", prix=(0.95, 4.00)),
-         dict(tier="large", model="kimi-k2.7-code", prix=(0.95, 4.00))])
+        [
+            dict(tier="small", model="kimi-k2.5", prix=(0.60, 3.00)),
+            dict(tier="medium", model="kimi-k2.6", prix=(0.95, 4.00)),
+            dict(tier="large", model="kimi-k2.7-code", prix=(0.95, 4.00)),
+        ],
+    )
 
     return v
 
@@ -183,16 +241,23 @@ VARIANTES = _registre()
 # Distributeurs et alias courants → palier `-large` (nom nu = flagship).
 _PROVIDERS = ["openai", "gemini", "mistral", "deepseek", "zai", "nvidia", "kimi"]
 ALIASES = {p: f"{p}-large" for p in _PROVIDERS}
-ALIASES.update({
-    "gpt": "openai-large", "chatgpt": "openai-large",
-    "pro": "openai-pro", "gpt-pro": "openai-pro",
-    "google": "gemini-large",
-    "mistralai": "mistral-large",
-    "glm": "zai-large", "zhipu": "zai-large", "z.ai": "zai-large",
-    "nemotron": "nvidia-large",
-    "kimi": "kimi-large", "moonshot": "kimi-large",
-    "r1": "deepseek-r1",
-})
+ALIASES.update(
+    {
+        "gpt": "openai-large",
+        "chatgpt": "openai-large",
+        "pro": "openai-pro",
+        "gpt-pro": "openai-pro",
+        "google": "gemini-large",
+        "mistralai": "mistral-large",
+        "glm": "zai-large",
+        "zhipu": "zai-large",
+        "z.ai": "zai-large",
+        "nemotron": "nvidia-large",
+        "kimi": "kimi-large",
+        "moonshot": "kimi-large",
+        "r1": "deepseek-r1",
+    }
+)
 
 
 def resoudre(name: str) -> str | None:
@@ -297,21 +362,33 @@ class OpenAICompatibleProvider:
                     if rc:
                         if phase != "thinking":
                             phase = "thinking"
-                            print(f"\n[{self.name}] réflexion…", end="", file=sys.stderr, flush=True)
+                            print(
+                                f"\n[{self.name}] réflexion…", end="", file=sys.stderr, flush=True
+                            )
                         pensee += len(rc)
-                        print(f"\r[{self.name}] réflexion… {pensee} c.   ",
-                              end="", file=sys.stderr, flush=True)
+                        print(
+                            f"\r[{self.name}] réflexion… {pensee} c.   ",
+                            end="",
+                            file=sys.stderr,
+                            flush=True,
+                        )
                     if getattr(delta, "content", None):
                         if phase != "text":
                             phase = "text"
-                            print(f"\n[{self.name}] rédaction…", end="", file=sys.stderr, flush=True)
+                            print(
+                                f"\n[{self.name}] rédaction…", end="", file=sys.stderr, flush=True
+                            )
                         buf.append(delta.content)
                         txt = "".join(buf)
                         total = len(set(_Q_AUDIT.findall(txt)))
                         done = len(set(_Q_CORRIGE.findall(txt)))
                         pct = f"{100 * done / total:.0f}%" if total else "—"
-                        print(f"\r[{self.name}] réponses {done}/{total or '?'} ({pct})        ",
-                              end="", file=sys.stderr, flush=True)
+                        print(
+                            f"\r[{self.name}] réponses {done}/{total or '?'} ({pct})        ",
+                            end="",
+                            file=sys.stderr,
+                            flush=True,
+                        )
                 if getattr(ch, "finish_reason", None):
                     finish = ch.finish_reason
         print(file=sys.stderr)
@@ -328,9 +405,11 @@ class OpenAICompatibleProvider:
     ) -> GenerationResult:
         if self.cfg.responses_api:
             return self._generate_responses(
-                system, instructions, documents, max_tokens, effort, output_schema)
+                system, instructions, documents, max_tokens, effort, output_schema
+            )
         return self._generate_stream(
-            system, instructions, documents, max_tokens, effort, output_schema)
+            system, instructions, documents, max_tokens, effort, output_schema
+        )
 
     def _generate_stream(self, system, instructions, documents, max_tokens, effort, output_schema):
         """Chemin standard : chat completions en streaming + continuation sur troncature."""
@@ -365,8 +444,11 @@ class OpenAICompatibleProvider:
         while True:
             n_parties += 1
             kwargs = dict(
-                model=self.model, messages=messages, stream=True,
-                stream_options={"include_usage": True}, **extra,
+                model=self.model,
+                messages=messages,
+                stream=True,
+                stream_options={"include_usage": True},
+                **extra,
             )
             if self.cfg.extra_body:
                 kwargs["extra_body"] = self.cfg.extra_body
@@ -380,15 +462,30 @@ class OpenAICompatibleProvider:
                 break
             messages.append({"role": "assistant", "content": texte})
             messages.append({"role": "user", "content": _RELANCE})
-            print(f"\n[{self.name}] partie {n_parties} tronquée → continuation…",
-                  file=sys.stderr, flush=True)
+            print(
+                f"\n[{self.name}] partie {n_parties} tronquée → continuation…",
+                file=sys.stderr,
+                flush=True,
+            )
         duree = time.monotonic() - debut
 
-        return self._finaliser("".join(parts), tot["input"], tot["output"], n_parties,
-                               finish, duree, eff_used, effort, max_tokens, output_schema,
-                               tronque=(finish == "length"))
+        return self._finaliser(
+            "".join(parts),
+            tot["input"],
+            tot["output"],
+            n_parties,
+            finish,
+            duree,
+            eff_used,
+            effort,
+            max_tokens,
+            output_schema,
+            tronque=(finish == "length"),
+        )
 
-    def _generate_responses(self, system, instructions, documents, max_tokens, effort, output_schema):
+    def _generate_responses(
+        self, system, instructions, documents, max_tokens, effort, output_schema
+    ):
         """Chemin API Responses (non streamé) pour les modèles « pro » qui ne streament pas.
 
         Continuation via `previous_response_id` quand la réponse est incomplète
@@ -403,8 +500,14 @@ class OpenAICompatibleProvider:
             eff_used = self._effort(effort)
             common["reasoning"] = {"effort": eff_used}
         if output_schema is not None and self.cfg.json_schema:
-            common["text"] = {"format": {"type": "json_schema", "name": "sortie",
-                                         "schema": output_schema, "strict": True}}
+            common["text"] = {
+                "format": {
+                    "type": "json_schema",
+                    "name": "sortie",
+                    "schema": output_schema,
+                    "strict": True,
+                }
+            }
         client = self._client.with_options(timeout=1800.0)
 
         parts: list[str] = []
@@ -412,8 +515,9 @@ class OpenAICompatibleProvider:
         n_parties = 0
         status = None
         prev_id = None
-        print(f"[{self.name}] génération (API Responses, non streamé)…",
-              file=sys.stderr, flush=True)
+        print(
+            f"[{self.name}] génération (API Responses, non streamé)…", file=sys.stderr, flush=True
+        )
         debut = time.monotonic()
         while True:
             n_parties += 1
@@ -433,23 +537,56 @@ class OpenAICompatibleProvider:
                 tot["output"] += getattr(u, "output_tokens", 0) or 0
             status = getattr(resp, "status", None)
             incomplete = getattr(resp, "incomplete_details", None)
-            tronque = status == "incomplete" and getattr(incomplete, "reason", None) == "max_output_tokens"
-            print(f"\r[{self.name}] partie {n_parties} — {len(''.join(parts))} c. "
-                  f"(status={status})        ", end="", file=sys.stderr, flush=True)
+            tronque = (
+                status == "incomplete"
+                and getattr(incomplete, "reason", None) == "max_output_tokens"
+            )
+            print(
+                f"\r[{self.name}] partie {n_parties} — {len(''.join(parts))} c. "
+                f"(status={status})        ",
+                end="",
+                file=sys.stderr,
+                flush=True,
+            )
             if not tronque or n_parties >= _MAX_PARTIES:
                 break
             prev_id = resp.id
-            print(f"\n[{self.name}] partie {n_parties} tronquée → continuation…",
-                  file=sys.stderr, flush=True)
+            print(
+                f"\n[{self.name}] partie {n_parties} tronquée → continuation…",
+                file=sys.stderr,
+                flush=True,
+            )
         print(file=sys.stderr)
         duree = time.monotonic() - debut
 
-        return self._finaliser("".join(parts), tot["input"], tot["output"], n_parties,
-                               status, duree, eff_used, effort, max_tokens, output_schema,
-                               tronque=(status == "incomplete"))
+        return self._finaliser(
+            "".join(parts),
+            tot["input"],
+            tot["output"],
+            n_parties,
+            status,
+            duree,
+            eff_used,
+            effort,
+            max_tokens,
+            output_schema,
+            tronque=(status == "incomplete"),
+        )
 
-    def _finaliser(self, texte, inp, out, n_parties, finish, duree, eff_used, effort,
-                   max_tokens, output_schema, tronque):
+    def _finaliser(
+        self,
+        texte,
+        inp,
+        out,
+        n_parties,
+        finish,
+        duree,
+        eff_used,
+        effort,
+        max_tokens,
+        output_schema,
+        tronque,
+    ):
         """Comptage des questions, coût, journal stderr, méta et sortie structurée."""
         total = len(set(_Q_AUDIT.findall(texte)))
         done = len(set(_Q_CORRIGE.findall(texte)))
@@ -467,8 +604,10 @@ class OpenAICompatibleProvider:
         )
         print(f"[{self.name}] durée {mn} min {sec:02d} s — coût ≈ {cout_txt}")
         if tronque:
-            print(f"[{self.name}] Attention : toujours tronqué après {n_parties} parties "
-                  f"(garde-fou _MAX_PARTIES={_MAX_PARTIES}).")
+            print(
+                f"[{self.name}] Attention : toujours tronqué après {n_parties} parties "
+                f"(garde-fou _MAX_PARTIES={_MAX_PARTIES})."
+            )
 
         meta = {
             "modele": {
@@ -496,6 +635,8 @@ class OpenAICompatibleProvider:
             try:
                 data = json.loads(texte)
             except json.JSONDecodeError as exc:
-                print(f"[{self.name}] sortie structurée non-JSON ({exc}) : data=None.",
-                      file=sys.stderr)
+                print(
+                    f"[{self.name}] sortie structurée non-JSON ({exc}) : data=None.",
+                    file=sys.stderr,
+                )
         return GenerationResult(texte, meta, data)
