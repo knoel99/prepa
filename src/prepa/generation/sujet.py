@@ -187,9 +187,11 @@ def _ecrire_meta_sujet(
         journal = config.SUJETS_DIR / "runs.jsonl"
         with journal.open("a", encoding="utf-8") as f:
             f.write(json.dumps(meta, ensure_ascii=False) + "\n")
+    cout = meta_run.get("cout_usd")
+    cout_txt = f"{cout:.2f} $" if isinstance(cout, (int, float)) else "n/d"
     print(
         f"[{provider_name}] méta : {jumeau.name}  "
-        f"(durée {meta_run['duree_hms']}, coût ≈ {meta_run['cout_usd']:.2f} $)"
+        f"(durée {meta_run['duree_hms']}, coût ≈ {cout_txt})"
     )
 
 
@@ -328,7 +330,9 @@ def main(argv: list[str] | None = None) -> int:
                    help="rapport X de référence (répétable ; défaut : rapports de l'épreuve)")
     p.add_argument("--sans-rapports", action="store_true",
                    help="n'injecte aucun rapport de jury (ablation)")
-    p.add_argument("--provider", default="opus", choices=["opus", "opus-fast", "fable"])
+    from ..llm import PROVIDERS_CLI
+
+    p.add_argument("--provider", default="opus", choices=PROVIDERS_CLI)
     p.add_argument("--effort", default="high",
                    choices=["low", "medium", "high", "xhigh", "max"])
     p.add_argument("--max-tokens", type=int, default=128_000)

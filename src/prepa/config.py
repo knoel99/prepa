@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCES_DIR = ROOT / "data" / "sources"
 ANNALES_DIR = SOURCES_DIR / "annales"        # sujets + rapports de jury
 PROGRAMMES_DIR = SOURCES_DIR / "programmes"  # programmes officiels MPSI / MP
+CAPACITE_DIR = SOURCES_DIR / "capacite"      # jeux de problèmes à réponse fermée (benchmark capacité)
 
 # Compat : ancien nom (rapports-jury) encore référencé par du code historique.
 RAPPORTS_DIR = ANNALES_DIR
@@ -31,6 +32,7 @@ CORRIGES_DIR = GENERATED_DIR / "corriges"         # corrigés générés
 SUJETS_DIR = GENERATED_DIR / "sujets"             # sujets d'entraînement générés
 EVALUATIONS_DIR = GENERATED_DIR / "evaluations"   # comparaisons + évaluations de copies
 GRAPHIQUES_DIR = GENERATED_DIR / "graphiques"     # figures de campagne
+CAPACITE_RESULTATS_DIR = GENERATED_DIR / "capacite"  # sorties brutes + scores du benchmark capacité
 
 # Doctrine et conclusions (versionnées, sans citation protégée).
 DOCS_DIR = ROOT / "docs"
@@ -43,11 +45,14 @@ MILLESIME_BASCULE = 2022
 # Modèles par défaut (surchargés par .env).
 ANTHROPIC_MODEL = os.getenv("PREPA_ANTHROPIC_MODEL", "claude-opus-4-8")
 FABLE_MODEL = os.getenv("PREPA_FABLE_MODEL", "claude-fable-5")
-# Modèles moins chers pour les usages interactifs/à la demande du SaaS :
-# Sonnet pour la génération personnalisée, Haiku pour le tuteur conversationnel.
 SONNET_MODEL = os.getenv("PREPA_SONNET_MODEL", "claude-sonnet-4-6")
-HAIKU_MODEL = os.getenv("PREPA_HAIKU_MODEL", "claude-haiku-4-5-20251001")
+HAIKU_MODEL = os.getenv("PREPA_HAIKU_MODEL", "claude-haiku-4-5")
 MISTRAL_OCR_MODEL = os.getenv("PREPA_MISTRAL_OCR_MODEL", "mistral-ocr-latest")
+
+# Fournisseurs compatibles OpenAI : trois paliers (small/medium/large) par distributeur,
+# définis dans le registre `src/prepa/llm/openai_compat.py` (base_url, clés, tarifs, modes
+# de réflexion). Chaque modèle de palier est surchargeable par PREPA_MODEL_<PROVIDER>_<TIER>
+# (ex. PREPA_MODEL_OPENAI_LARGE=gpt-5.5-pro).
 
 
 def require_env(name: str) -> str:

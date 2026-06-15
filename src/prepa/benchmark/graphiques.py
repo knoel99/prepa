@@ -35,6 +35,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 
 from .. import config
+from .niveaux import NIVEAUX, _LIBELLE as LIB_NIVEAU
 
 RACINE = config.ROOT
 CORRIGES = config.CORRIGES_DIR
@@ -96,19 +97,41 @@ class Run:
     score_q20: float | None = None              # score qualité /20 (pondéré, déterministe)
     note_jury: float | None = None              # note jury simulée /20
     fidelite: float | None = None               # fidélité au rapport /10 (axe séparé)
+    niveau: str | None = None      # touriste..jury (sweep de connaissance) ; None = sweep d'effort
 
     @property
     def label_cmp(self) -> str:
-        """Étiquette utilisée dans les comparaisons : 'opus-xhigh', 'fable-xhigh-sansrap', 'opus-brut'…"""
+        """Étiquette de config : 'opus-xhigh', 'fable-xhigh-sansrap', 'opus-brut', 'haiku-annales'…
+        Le niveau prime (sweep de connaissance) pour ne pas entrer en collision avec les runs
+        d'effort (p. ex. opus-touriste ≠ opus-brut, et haiku-programme/annales/jury distincts malgré le même effort)."""
+        if self.niveau:
+            return f"{self.modele}-{self.niveau}"
         if self.brut:
             return f"{self.modele}-brut"
         return f"{self.modele}-{self.effort}" + ("-sansrap" if self.sans_rapport else "")
 
     @property
     def label(self) -> str:
+        if self.niveau:
+            return f"{self.modele} {self.niveau}"
         if self.brut:
             return f"{self.modele} brut"
         return f"{self.modele} {self.effort}" + (" ∅rap" if self.sans_rapport else "")
+
+    @property
+    def label_complet(self) -> str:
+        """Étiquette de point : nom commercial + **effort de réflexion** en parenthèses,
+        ex. « Claude Opus 4.8 (max) », « Claude Sonnet 4.6 (high) ». Un suffixe disambigue
+        les conditions qui coexistent sur un même nuage : « (xhigh, ∅rap) », « (max, brut) »."""
+        nom = NOM_MODELE.get(self.modele, self.modele)
+        qual = self.effort
+        if self.niveau:                       # sweep de niveau : effort fixe → niveau disambigue
+            qual += f", {self.niveau}"
+        elif self.brut:
+            qual += ", brut"
+        elif self.sans_rapport:
+            qual += ", ∅rap"
+        return f"{nom} ({qual})"
 
     @property
     def score(self) -> float | None:
@@ -116,7 +139,25 @@ class Run:
         return self.score_q20
 
 
-COULEUR_MODELE = {"opus": "#1f77b4", "fable": "#d62728"}
+COULEUR_MODELE = {"opus": "#1f77b4", "fable": "#d62728",
+                  "sonnet": "#2ca02c", "haiku": "#ff7f0e"}
+# Orange officiel de la marque Anthropic (#d97757) : couleur unique des points des
+# graphiques à points (la nature du modèle est portée par l'étiquette, plus par la couleur).
+COULEUR_ANTHROPIC = "#d97757"
+# Nom commercial complet du modèle producteur (étiquette des points, ex. « Claude Opus 4.8 »).
+NOM_MODELE = {
+    "opus": "Claude Opus 4.8", "opus-fast": "Claude Opus 4.8 fast",
+    "fable": "Claude Fable 5", "sonnet": "Claude Sonnet 4.6", "haiku": "Claude Haiku 4.5",
+}
+# Niveaux de préparation de l'IA-candidat (benchmark.niveaux) : axe des figures « sweep de niveau ».
+ORDRE_NIVEAU = list(NIVEAUX)
+
+# Tokenizer à utiliser dans count_tokens selon le modèle producteur (pour thinking%).
+# Fable partage le tokenizer Opus (API de génération coupée mais comptage commun).
+_MODEL_TOKENIZER = {
+    "opus": "claude-opus-4-8", "opus-fast": "claude-opus-4-8", "fable": "claude-opus-4-8",
+    "sonnet": "claude-sonnet-4-6", "haiku": "claude-haiku-4-5",
+}
 MARQUEUR_RAP = {False: "o", True: "X"}   # rond = avec rapport, croix = sans
 
 
@@ -168,11 +209,16 @@ def charger_runs() -> list[Run]:
         tag = meta_p.name[len(f"corrige_{slug}_"):-len(".meta.json")]
         mod = meta["modele"]
         brut = "brut" in tag or meta.get("mode") == "brut"
+        m_niv = re.search(r"_(touriste|programme|annales|jury)$", tag)
+        niveau = m_niv.group(1) if m_niv else None
+        # Rapport injecté seulement au niveau 'jury' (et dans les runs d'effort sans 'sansrap'/'brut').
+        sans_rap = ("sansrap" in tag) or brut or (niveau is not None and niveau != "jury")
         run = Run(
             tag=tag,
             modele=mod["provider"],
             effort=mod["effort"],
-            sans_rapport=("sansrap" in tag) or brut,   # rapport non injecté
+            sans_rapport=sans_rap,
+            niveau=niveau,
             brut=brut,
             cout=float(meta.get("cout_usd") or 0),
             duree_s=_duree_s(meta),
@@ -227,7 +273,7 @@ def enrichir_thinking(runs: list[Run], use_api: bool) -> None:
         if not textes or not r.output:
             continue
         taille = sum(p.stat().st_size for p in textes)
-        cle = f"{r.tag}:{taille}"
+        cle = f"{r.modele}:{r.tag}:{taille}"   # modèle dans la clé : tokenizer propre au modèle
         if cle in cache:
             vis = cache[cle]
         elif use_api:
@@ -235,7 +281,9 @@ def enrichir_thinking(runs: list[Run], use_api: bool) -> None:
                 import anthropic
                 if client is None:
                     client = anthropic.Anthropic()
-                m = "claude-opus-4-8"   # tokenizer commun (l'API de génération Fable est coupée)
+                # Tokenizer du modèle qui a produit la copie (sinon Haiku/Sonnet, comptés
+                # avec le tokenizer Opus, donnent un thinking% faux, parfois négatif).
+                m = _MODEL_TOKENIZER.get(r.modele, "claude-opus-4-8")
                 txt = "\n".join(p.read_text(encoding="utf-8") for p in textes)
                 vis = client.messages.count_tokens(
                     model=m, messages=[{"role": "user", "content": txt}]).input_tokens
@@ -265,6 +313,61 @@ def enrichir_thinking(runs: list[Run], use_api: bool) -> None:
 def _annoter(ax, x, y, txt):
     ax.annotate(txt, (x, y), textcoords="offset points", xytext=(6, 4),
                 fontsize=8, alpha=0.85)
+
+
+def _placer_labels(ax, items, fontsize=8, couleur="#333333"):
+    """Pose les étiquettes `items = [(x, y, texte), …]` (coordonnées de données) en évitant
+    qu'elles se chevauchent quand les points sont proches.
+
+    Stratégie gloutonne en pixels : on fige les transformations (`draw`), on réserve la
+    place de chaque point, puis pour chaque étiquette on essaie une série de décalages
+    croissants (droite/gauche, haut/bas, diagonales) et on retient le premier dont la
+    boîte de texte ne recouvre ni un point ni une étiquette déjà posée. Un trait fin relie
+    l'étiquette à son point lorsqu'elle a dû être éloignée."""
+    if not items:
+        return
+    fig = ax.figure
+    fig.canvas.draw()                       # fige transData pour des positions fiables
+    ppx = fig.dpi / 72.0                    # pixels par point typographique
+    centres = [ax.transData.transform((x, y)) for x, y, _ in items]
+    occupes = [(px - 6 * ppx, py - 6 * ppx, px + 6 * ppx, py + 6 * ppx)
+               for px, py in centres]       # 1) réserve la pastille de chaque point
+
+    def chevauche(b):
+        ax0, ay0, ax1, ay1 = b
+        return any(ax0 < bx1 and bx0 < ax1 and ay0 < by1 and by0 < ay1
+                   for bx0, by0, bx1, by1 in occupes)
+
+    # décalages candidats (dx, dy) en points typographiques : anneaux de rayon croissant,
+    # plusieurs directions par anneau → on essaie le plus proche libre d'abord, puis on
+    # s'éloigne (utile pour les clusters denses, ex. les configs saturées à ~20/20).
+    import math
+    candidats = []
+    for rayon in (12, 20, 30, 42, 56, 72, 92, 116):
+        for deg in (18, -18, 90, -90, 150, -150, 50, -50, 130, -130, 0, 180):
+            candidats.append((rayon * math.cos(math.radians(deg)),
+                              rayon * math.sin(math.radians(deg))))
+    for (px, py), (x, y, txt) in zip(centres, items):
+        w = len(txt) * fontsize * 0.6 * ppx
+        h = fontsize * 1.3 * ppx
+        dx, dy, ha = candidats[0][0], candidats[0][1], "left"
+        for cdx, cdy in candidats:
+            ha = "left" if cdx >= 0 else "right"
+            ex, ey = px + cdx * ppx, py + cdy * ppx
+            x0 = ex if cdx >= 0 else ex - w
+            boite = (x0, ey - h / 2, x0 + w, ey + h / 2)
+            if not chevauche(boite):
+                dx, dy = cdx, cdy
+                occupes.append(boite)
+                break
+        else:                               # aucun décalage libre : on garde le premier
+            ex = px + dx * ppx
+            occupes.append((ex, py + dy * ppx - h / 2, ex + w, py + dy * ppx + h / 2))
+        loin = abs(dx) > 12 or abs(dy) > 20
+        ax.annotate(txt, (x, y), textcoords="offset points", xytext=(dx, dy),
+                    ha=ha, va="center", fontsize=fontsize, color=couleur, alpha=0.9,
+                    arrowprops=dict(arrowstyle="-", color=couleur, alpha=0.35, lw=0.6)
+                    if loin else None)
 
 
 def _zone_optimale(ax, coin="haut-gauche", label="performant & pas cher", frac_x=0.45, frac_y=0.55):
@@ -302,22 +405,23 @@ def _scatter_vs(runs, xkey, xlabel, titre, fig_path, xfmt=None, zone_label="perf
     # config isolée (modèle nu), n'est pas relié.
     series: dict = {}
     for r in pts:
-        if getattr(r, "brut", False):
-            continue
+        if getattr(r, "brut", False) or getattr(r, "niveau", None):
+            continue                        # brut isolé ; runs de niveau = autre expérience
         series.setdefault((r.modele, r.sans_rapport), []).append(r)
     for (mod, sr), grp in series.items():
         grp = sorted([r for r in grp if r.effort in ORDRE_EFFORT],
                      key=lambda r: ORDRE_EFFORT.index(r.effort))
         if len(grp) >= 2:
             ax.plot([getattr(r, xkey) for r in grp], [r.score for r in grp],
-                    ls="--" if sr else "-", color=COULEUR_MODELE.get(mod, "gray"),
-                    alpha=0.4, lw=1.3, zorder=2)
+                    ls="--" if sr else "-", color=COULEUR_ANTHROPIC,
+                    alpha=0.35, lw=1.3, zorder=2)
+    labels = []
     for r in pts:
         x = getattr(r, xkey)
-        ax.scatter(x, r.score, s=130, c=COULEUR_MODELE.get(r.modele, "gray"),
+        ax.scatter(x, r.score, s=130, c=COULEUR_ANTHROPIC,
                    marker=_marqueur(r), edgecolors="black",
                    linewidths=0.6, zorder=3)
-        _annoter(ax, x, r.score, r.label)
+        labels.append((x, r.score, r.label_complet))
     ax.set_xlabel(xlabel)
     ax.set_ylabel("Score qualité /20 (pondéré — 6 critères du barème de prepa evaluer)")
     ax.set_title(titre)
@@ -325,14 +429,18 @@ def _scatter_vs(runs, xkey, xlabel, titre, fig_path, xfmt=None, zone_label="perf
     if xfmt:
         ax.xaxis.set_major_formatter(xfmt)
     _zone_optimale(ax, coin="haut-gauche", label=zone_label)
-    leg = [Patch(color=COULEUR_MODELE["opus"], label="opus"),
-           Patch(color=COULEUR_MODELE["fable"], label="fable"),
-           plt.Line2D([], [], marker="o", color="gray", ls="", label="avec rapport"),
-           plt.Line2D([], [], marker="X", color="gray", ls="", label="sans rapport"),
-           plt.Line2D([], [], marker="P", color="gray", ls="", label="brut (modèle nu)"),
-           plt.Line2D([], [], color="gray", ls="-", alpha=0.5,
+    # Points tous à la couleur Anthropic : la légende ne code plus le modèle (porté par
+    # l'étiquette) mais seulement la forme du marqueur (condition de rapport) et la ligne.
+    leg = [plt.Line2D([], [], marker="o", color=COULEUR_ANTHROPIC, ls="", label="avec rapport"),
+           plt.Line2D([], [], marker="X", color=COULEUR_ANTHROPIC, ls="", label="sans rapport"),
+           plt.Line2D([], [], marker="P", color=COULEUR_ANTHROPIC, ls="", label="brut (modèle nu)"),
+           plt.Line2D([], [], color=COULEUR_ANTHROPIC, ls="-", alpha=0.5,
                       label="ligne = effort croissant (low→max)")]
-    ax.legend(handles=leg, loc="best", framealpha=0.9)
+    ax.legend(handles=leg, loc="best", frameon=False, fontsize=8)
+    # Marge supplémentaire en haut/droite pour loger les étiquettes du cluster saturé (~20/20).
+    y0, y1 = ax.get_ylim(); ax.set_ylim(y0, y1 + 0.20 * (y1 - y0))
+    x0, x1 = ax.get_xlim(); ax.set_xlim(x0, x1 + 0.10 * (x1 - x0))
+    _placer_labels(ax, labels)
     fig.tight_layout()
     fig.savefig(fig_path, dpi=140, bbox_inches="tight")
     plt.close(fig)
@@ -400,7 +508,8 @@ def fig_dimensions_empilees(runs, p):
             "Segment hachuré = fidélité au rapport /10 (axe séparé, hors score ; absent "
             "pour brut/∅rap).", transform=ax.transAxes, ha="center", fontsize=7.5,
             style="italic", color="#444")
-    ax.legend(ncol=3, fontsize=8, loc="lower center", bbox_to_anchor=(0.5, 1.07))
+    ax.legend(ncol=3, fontsize=8, loc="lower center", bbox_to_anchor=(0.5, 1.07),
+              frameon=False)
     ax.grid(True, axis="y", alpha=0.3)
     fig.tight_layout()
     fig.savefig(p, dpi=140, bbox_inches="tight")
@@ -412,13 +521,15 @@ def fig_cout_temps_bulles(runs, p):
     pts = [r for r in runs if r.duree_s]
     fig, ax = plt.subplots(figsize=(9, 6))
     sc = None
+    labels = []
     for r in pts:
         couleur = r.score if r.score is not None else None
         sc = ax.scatter(r.cout, r.duree_s / 60, s=r.output / 250, marker=_marqueur(r),
                         c=[couleur] if couleur is not None else "lightgray",
                         cmap="RdYlGn", vmin=10, vmax=20, edgecolors="black",
                         linewidths=0.6, zorder=3)
-        _annoter(ax, r.cout, r.duree_s / 60, r.label)
+        labels.append((r.cout, r.duree_s / 60, r.label_complet))
+    _placer_labels(ax, labels)
     ax.set_xlabel("Coût (USD)")
     ax.set_ylabel("Durée (min)")
     ax.set_title("Coût vs temps  (taille ∝ tokens de sortie, couleur = qualité)")
@@ -463,7 +574,7 @@ def fig_effort_tokens(runs, p):
     ax.set_title("Sortie totale & réflexion (valeur absolue) selon l'effort — avec rapport")
     ax.grid(True, alpha=0.3)
     ax.set_ylim(bottom=0)
-    ax.legend(fontsize=8, loc="upper left")
+    ax.legend(fontsize=8, loc="upper left", frameon=False)
     fig.tight_layout()
     fig.savefig(p, dpi=140)
     plt.close(fig)
@@ -495,22 +606,396 @@ def fig_ablation_radar(runs, p):
     ax.set_xticklabels(ORDRE_DIM, fontsize=8)
     ax.set_ylim(0, 10)
     ax.set_title("Profil par dimension — effet de l'ablation du rapport", pad=20)
-    ax.legend(loc="lower right", bbox_to_anchor=(1.25, -0.05), fontsize=8)
+    ax.legend(loc="lower right", bbox_to_anchor=(1.25, -0.05), fontsize=8, frameon=False)
     fig.tight_layout()
     fig.savefig(p, dpi=140)
     plt.close(fig)
     return True
 
 
+# --- Figures « sweep de niveau » (capacité de modèle × touriste..jury) -----------------------------
+def _series_niveau(runs):
+    """Pour chaque modèle, la liste de ses runs touriste..jury triés par niveau (≥1 point)."""
+    out = {}
+    for mod in sorted({r.modele for r in runs if r.niveau}):
+        série = sorted([r for r in runs if r.modele == mod and r.niveau],
+                       key=lambda r: ORDRE_NIVEAU.index(r.niveau))
+        if série:
+            out[mod] = série
+    return out
+
+
+def fig_niveaux_score(runs, p):
+    """Score qualité /20 (trait plein) et note jury /20 (tiret) selon le niveau touriste→jury,
+    une couleur par capacité de modèle (Haiku < Sonnet < Opus)."""
+    séries = _series_niveau([r for r in runs if r.score is not None])
+    if not séries:
+        return False
+    fig, ax = plt.subplots(figsize=(9, 6))
+    for mod, série in séries.items():
+        coul = COULEUR_MODELE.get(mod, "gray")
+        xs = [ORDRE_NIVEAU.index(r.niveau) for r in série]
+        nom = NOM_MODELE.get(mod, mod)
+        ax.plot(xs, [r.score for r in série], "-o", color=coul, lw=2, label=f"{nom} — qualité /20")
+        for r, x in zip(série, xs):
+            _annoter(ax, x, r.score, f"{r.score:.1f}")
+        if all(r.note_jury is not None for r in série):
+            ax.plot(xs, [r.note_jury for r in série], "--s", color=coul, alpha=0.5, lw=1.3,
+                    label=f"{nom} — jury /20")
+    ax.set_xticks(range(len(ORDRE_NIVEAU)))
+    ax.set_xticklabels([LIB_NIVEAU[n] for n in ORDRE_NIVEAU])
+    ax.set_xlabel("Niveau de préparation de l'IA-candidat")
+    ax.set_ylabel("Note /20")
+    ax.set_title("Qualité selon le niveau de préparation, par capacité de modèle")
+    ax.grid(True, alpha=0.3)
+    ax.legend(fontsize=8, loc="best", frameon=False)
+    fig.tight_layout()
+    fig.savefig(p, dpi=140, bbox_inches="tight")
+    plt.close(fig)
+    return True
+
+
+def fig_niveaux_cout(runs, p):
+    """Coût de génération (USD) selon le niveau touriste→jury, une couleur par capacité de modèle.
+    La taille du point ∝ tokens de sortie ; étiquette = score /20 si jugé."""
+    séries = _series_niveau(runs)
+    if not séries:
+        return False
+    fig, ax = plt.subplots(figsize=(9, 6))
+    for mod, série in séries.items():
+        coul = COULEUR_MODELE.get(mod, "gray")
+        xs = [ORDRE_NIVEAU.index(r.niveau) for r in série]
+        ax.plot(xs, [r.cout for r in série], "-o", color=coul, lw=2, label=NOM_MODELE.get(mod, mod))
+        for r, x in zip(série, xs):
+            ax.scatter(x, r.cout, s=max(40, r.output / 200), color=coul,
+                       edgecolors="black", linewidths=0.5, zorder=3)
+            txt = f"{r.score:.1f}/20" if r.score is not None else ""
+            if txt:
+                _annoter(ax, x, r.cout, txt)
+    ax.set_xticks(range(len(ORDRE_NIVEAU)))
+    ax.set_xticklabels([LIB_NIVEAU[n] for n in ORDRE_NIVEAU])
+    ax.set_xlabel("Niveau de préparation de l'IA-candidat")
+    ax.set_ylabel("Coût de génération (USD)")
+    ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"${v:.2f}"))
+    ax.set_title("Coût selon le niveau, par capacité de modèle  (taille ∝ tokens de sortie)")
+    ax.grid(True, alpha=0.3)
+    ax.legend(fontsize=8, loc="best", frameon=False, title="capacité")
+    fig.tight_layout()
+    fig.savefig(p, dpi=140, bbox_inches="tight")
+    plt.close(fig)
+    return True
+
+
+# --- Figures « 4 cadrans » : un cadran par niveau de préparation ----------------------------
+# Vue complémentaire du sweep de niveau : au lieu de mettre le niveau en abscisse et une
+# courbe par modèle, on **sépare les données par niveau** — un sous-graphe (cadran) par
+# palier (touriste/programme/annales/jury) — et on y place les modèles (haiku/sonnet/opus).
+# On lit ainsi, à préparation *fixée*, comment les modèles se comparent, cadran après cadran.
+# Titres complets, tels que présentés dans docs/BILAN.md (sections par niveau) : chaque
+# cadran porte la phrase complète du palier, pas le libellé court des légendes.
+_LIB_NIVEAU = {
+    "touriste": "L'IA touriste : sujet seul (modèle nu, sans prompt système)",
+    "programme": "+ le programme (millésime), puis le sujet",
+    "annales": "+ les annales antérieures (ici ≡ programme, annales indisponibles)",
+    "jury": "+ le rapport du jury de l'épreuve composée",
+}
+
+
+def _dedup_modele_effort(runs):
+    """Un run par (modèle, effort) — les sweeps d'effort et de niveau se recoupent aux
+    extrêmes (p. ex. `opus brut max` ≈ `opus touriste`). Garde le premier rencontré, en préférant
+    un run de niveau explicite (jugé dans la même campagne) à un run d'effort."""
+    vus, out = set(), []
+    for r in sorted(runs, key=lambda r: (0 if r.niveau else 1)):
+        cle = (r.modele, r.effort)
+        if cle in vus:
+            continue
+        vus.add(cle)
+        out.append(r)
+    return out
+
+
+def _effort_max_par_modele(runs):
+    """Garde, par modèle, le seul run à l'effort de réflexion le plus élevé présent
+    (les cadrans n'affichent que ce point, pas tout le sweep d'effort)."""
+    best: dict = {}
+    for r in runs:
+        if r.effort not in ORDRE_EFFORT:
+            continue
+        cur = best.get(r.modele)
+        if cur is None or ORDRE_EFFORT.index(r.effort) > ORDRE_EFFORT.index(cur.effort):
+            best[r.modele] = r
+    return list(best.values())
+
+
+def _niveau_effectif(r) -> str:
+    """Niveau de préparation *effectif* d'un run, qu'il vienne du sweep de niveau (palier
+    explicite) ou du sweep d'effort, rangé d'après les documents réellement injectés :
+      • `brut` (sujet seul)                         → touriste
+      • `∅rap` (système + programmes, sans rapport)  → annales (≡ programme ici : pas d'annales)
+      • avec rapport du jury                         → jury
+    On peut ainsi placer, dans chaque cadran de niveau, *tous* les niveaux de réflexion
+    (efforts low→max) du sweep d'effort, qui sinon n'existeraient qu'à contexte complet."""
+    if r.niveau:
+        return r.niveau
+    if getattr(r, "brut", False):
+        return "touriste"
+    if r.sans_rapport:
+        return "annales"
+    return "jury"
+
+
+def _cadrans_scatter(runs, xkey, xlabel, titre, fig_path, xfmt=None):
+    """Grille 2×2 : un cadran par niveau d'information touriste..jury (`_niveau_effectif`). Dans
+    chacun, score /20 (y) vs `xkey` (x) pour le seul **effort de réflexion maximal** de chaque
+    modèle (un point par modèle). Axes partagés pour comparer les cadrans. False si rien à tracer."""
+    pts = [r for r in runs if r.score is not None and getattr(r, xkey, None) is not None]
+    if not pts:
+        return False
+    fig, axes = plt.subplots(2, 2, figsize=(13, 10), sharex=True, sharey=True)
+    for ax, niv in zip(axes.flat, ORDRE_NIVEAU):
+        sub = _effort_max_par_modele(_dedup_modele_effort(
+            [r for r in pts if _niveau_effectif(r) == niv]))
+        # Relie les points du cadran, triés par abscisse (front coût/temps/réflexion).
+        ordonnes = sorted(sub, key=lambda r: getattr(r, xkey))
+        if len(ordonnes) >= 2:
+            ax.plot([getattr(r, xkey) for r in ordonnes], [r.score for r in ordonnes],
+                    color=COULEUR_ANTHROPIC, alpha=0.35, lw=1.2, zorder=2)
+        labels = []
+        for r in sub:
+            x = getattr(r, xkey)
+            ax.scatter(x, r.score, s=60, c=COULEUR_ANTHROPIC,
+                       marker=".", zorder=3)
+            labels.append((x, r.score, r.label_complet))
+        ax.set_title(_LIB_NIVEAU.get(niv, niv), fontsize=10, fontweight="bold")
+        ax.grid(True, alpha=0.3)
+        # Titres + graduations chiffrées sur les 4 cadrans (sharex/sharey les masque sinon).
+        ax.set_xlabel(xlabel)
+        ax.set_ylabel("Score qualité /20")
+        ax.tick_params(labelbottom=True, labelleft=True)
+        if xfmt:
+            ax.xaxis.set_major_formatter(xfmt)
+        if not sub:
+            ax.text(0.5, 0.5, "aucune donnée", transform=ax.transAxes,
+                    ha="center", va="center", color="gray", style="italic")
+        _placer_labels(ax, labels, fontsize=7)
+    # Un seul point par modèle (effort maximal), tous à la couleur Claude : aucune légende
+    # nécessaire (le modèle et l'effort sont portés par l'étiquette de chaque point).
+    fig.suptitle(titre, fontsize=13, fontweight="bold", y=0.995)
+    fig.tight_layout(rect=(0, 0, 1, 0.96))
+    fig.savefig(fig_path, dpi=140, bbox_inches="tight")
+    plt.close(fig)
+    return True
+
+
+def fig_cadrans_score_cout(runs, p):
+    from matplotlib.ticker import FuncFormatter
+    return _cadrans_scatter(runs, "cout", "Coût (USD)",
+                            "Qualité vs coût — un cadran par niveau de préparation", p,
+                            xfmt=FuncFormatter(lambda v, _: f"${v:.2f}"))
+
+
+def fig_cadrans_score_temps(runs, p):
+    from matplotlib.ticker import FuncFormatter
+    for r in runs:
+        r.duree_min = r.duree_s / 60 if r.duree_s else None
+    return _cadrans_scatter(runs, "duree_min", "Durée (min)",
+                            "Qualité vs temps — un cadran par niveau de préparation", p,
+                            xfmt=FuncFormatter(lambda v, _: f"{v:.0f}"))
+
+
+def fig_cadrans_score_thinking(runs, p):
+    from matplotlib.ticker import FuncFormatter
+    return _cadrans_scatter(runs, "thinking_pct", "Réflexion (% des tokens de sortie)",
+                            "Qualité vs réflexion — un cadran par niveau de préparation", p,
+                            xfmt=FuncFormatter(lambda v, _: f"{v:.0f}%"))
+
+
+def fig_cadrans_cout_temps(runs, p):
+    """Grille 2×2 : un cadran par niveau ; coût (x) vs temps (y), taille ∝ tokens de sortie,
+    couleur = score /20. Vue « front coût/temps » déclinée à connaissance fixée."""
+    from matplotlib.ticker import FuncFormatter
+    pts = [r for r in runs if r.duree_s]
+    if not pts:
+        return False
+    fig, axes = plt.subplots(2, 2, figsize=(13, 10), sharex=True, sharey=True)
+    sc = None
+    for ax, niv in zip(axes.flat, ORDRE_NIVEAU):
+        sub = _effort_max_par_modele(_dedup_modele_effort(
+            [r for r in pts if _niveau_effectif(r) == niv]))
+        labels = []
+        for r in sub:
+            couleur = r.score if r.score is not None else None
+            sc = ax.scatter(r.cout, r.duree_s / 60, s=max(40, r.output / 250),
+                            c=[couleur] if couleur is not None else "lightgray",
+                            cmap="RdYlGn", vmin=10, vmax=20, edgecolors="black",
+                            linewidths=0.6, zorder=3)
+            labels.append((r.cout, r.duree_s / 60, r.label_complet))
+        _placer_labels(ax, labels, fontsize=7)
+        ax.set_title(_LIB_NIVEAU.get(niv, niv), fontsize=10, fontweight="bold")
+        ax.grid(True, alpha=0.3)
+        # Titres + graduations chiffrées sur les 4 cadrans (sharex/sharey les masque sinon).
+        ax.set_xlabel("Coût (USD)")
+        ax.set_ylabel("Durée (min)")
+        ax.tick_params(labelbottom=True, labelleft=True)
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"${v:.2f}"))
+        if not sub:
+            ax.text(0.5, 0.5, "aucune donnée", transform=ax.transAxes,
+                    ha="center", va="center", color="gray", style="italic")
+    if sc is not None:
+        fig.colorbar(sc, ax=axes.ravel().tolist(), label="Score qualité /20", shrink=0.6)
+    fig.suptitle("Coût vs temps — un cadran par niveau  (taille ∝ tokens, couleur = qualité)",
+                 fontsize=13, fontweight="bold")
+    fig.savefig(fig_path := p, dpi=140, bbox_inches="tight")
+    plt.close(fig)
+    return True
+
+
+def fig_cadrans_dimensions(runs, p):
+    """Grille 2×2 : un cadran par niveau ; dans chacun, les 6 critères /10 empilés (somme /60),
+    une barre par modèle. « q » au sommet = score qualité /20."""
+    notes_runs = [r for r in runs if r.notes]
+    if not notes_runs:
+        return False
+    fig, axes = plt.subplots(2, 2, figsize=(13, 10), sharey=True)
+    for ax, niv in zip(axes.flat, ORDRE_NIVEAU):
+        sub = sorted(_effort_max_par_modele(_dedup_modele_effort(
+                     [r for r in notes_runs if _niveau_effectif(r) == niv])),
+                     key=lambda r: (list(COULEUR_MODELE).index(r.modele)
+                                    if r.modele in COULEUR_MODELE else 99,
+                                    ORDRE_EFFORT.index(r.effort) if r.effort in ORDRE_EFFORT else 9))
+        bas = [0.0] * len(sub)
+        for di, dim in enumerate(ORDRE_DIM):
+            vals = [r.notes.get(dim, 0) for r in sub]
+            for i, (v, b) in enumerate(zip(vals, bas)):
+                ax.bar(i, v, bottom=b, color=COULEUR_DIM[dim], edgecolor="white",
+                       linewidth=0.5, label=dim if (i == 0 and ax is axes.flat[0]) else None)
+            bas = [b + v for b, v in zip(bas, vals)]
+        for i, r in enumerate(sub):
+            sc = f"{r.score:.1f}" if r.score is not None else "—"
+            ax.text(i, bas[i] + 0.5, f"q {sc}", ha="center", fontsize=8, fontweight="bold")
+        ax.set_xticks(range(len(sub)))
+        ax.set_xticklabels([f"{r.modele}\n{r.effort}" for r in sub], fontsize=8)
+        ax.set_title(_LIB_NIVEAU.get(niv, niv), fontsize=10, fontweight="bold")
+        ax.grid(True, axis="y", alpha=0.3)
+        # Titre d'axe + graduations chiffrées sur les 4 cadrans (sharey les masque sinon).
+        ax.set_ylabel("Somme des 6 critères /10")
+        ax.tick_params(labelleft=True)
+        if not sub:
+            ax.text(0.5, 0.5, "aucune donnée", transform=ax.transAxes,
+                    ha="center", va="center", color="gray", style="italic")
+    fig.legend(loc="upper right", fontsize=8, ncol=2, frameon=False, title="critères")
+    fig.suptitle("Décomposition de la qualité par critère — un cadran par niveau",
+                 fontsize=13, fontweight="bold")
+    fig.tight_layout(rect=(0, 0, 1, 0.95))
+    fig.savefig(p, dpi=140, bbox_inches="tight")
+    plt.close(fig)
+    return True
+
+
+def fig_cadrans_effort_score(runs, p):
+    """Grille 2×2 : un cadran par configuration de contexte (touriste..jury). Dans chacun,
+    **l'effort de réflexion en abscisse** (low→max) et le score /20 en ordonnée — une **courbe
+    par modèle** reliant ses efforts. Taille du point ∝ coût (l'effort grossit le point) ;
+    le `thinking %` est annoté quand connu. Lecture : à contexte fixé, on voit *l'effet de
+    l'effort* — typiquement un plateau de qualité (sature ~20/20) alors que coût et réflexion
+    enflent. Complète les cadrans 11–15, qui n'affichent que l'effort maximal.
+
+    Contraste avec `_effort_max_par_modele` : on garde **tous** les efforts. On se restreint à
+    l'**expérience d'effort** (`niveau is None`) : les runs du sweep de niveau ont un effort
+    *fixe* (abscisse arbitraire) et fausseraient un axe censé dire « effort varié, reste
+    constant ». Un contexte sans sweep (p. ex. `programme`, ou `touriste` réduit au `brut`)
+    apparaît donc vide ou en marqueur isolé — c'est honnête : le sweep n'a tourné qu'avec
+    rapport (jury) et sans rapport (annales)."""
+    pts = [r for r in runs if r.score is not None and r.effort in ORDRE_EFFORT
+           and r.niveau is None]
+    if not pts:
+        return False
+    fig, axes = plt.subplots(2, 2, figsize=(13, 10), sharex=True, sharey=True)
+    cmax = max((r.cout for r in pts if r.cout), default=1.0) or 1.0
+    présents: set[int] = set()
+    for ax, niv in zip(axes.flat, ORDRE_NIVEAU):
+        sub = _dedup_modele_effort([r for r in pts if _niveau_effectif(r) == niv])
+        for mod in sorted({r.modele for r in sub}):
+            série = sorted([r for r in sub if r.modele == mod],
+                           key=lambda r: ORDRE_EFFORT.index(r.effort))
+            coul = COULEUR_MODELE.get(mod, "gray")
+            xs = [ORDRE_EFFORT.index(r.effort) for r in série]
+            présents.update(xs)
+            if len(série) >= 2:                       # vrai sweep d'effort → courbe
+                ax.plot(xs, [r.score for r in série], "-", color=coul, lw=1.6,
+                        alpha=0.8, zorder=2, label=NOM_MODELE.get(mod, mod))
+            for r, x in zip(série, xs):
+                ax.scatter(x, r.score, s=max(60, 900 * r.cout / cmax), color=coul,
+                           edgecolors="black", linewidths=0.6, alpha=0.85, zorder=3)
+                if r.thinking_pct is not None:
+                    _annoter(ax, x, r.score, f"{r.thinking_pct:.0f}%")
+        ax.set_title(_LIB_NIVEAU.get(niv, niv), fontsize=10, fontweight="bold")
+        ax.grid(True, alpha=0.3)
+        ax.set_xlabel("Effort de réflexion")
+        ax.set_ylabel("Score qualité /20")
+        ax.tick_params(labelbottom=True, labelleft=True)
+        if not sub:
+            ax.text(0.5, 0.5, "aucune donnée", transform=ax.transAxes,
+                    ha="center", va="center", color="gray", style="italic")
+    # Échelle y fixe et large : sans elle, l'auto-zoom sur des scores tous ~20/20 transforme
+    # le **plateau** (le résultat : l'effort ne déplace plus la qualité une fois saturée) en
+    # faux relief. La borne basse laisse voir la bande où vivent les bons corrigés.
+    for ax in axes.flat:
+        ax.set_ylim(12, 20.7)
+        ax.set_xticks(sorted(présents))
+        ax.set_xticklabels([ORDRE_EFFORT[i] for i in sorted(présents)])
+    # Légende couleur=modèle, dédoublonnée (une entrée par modèle ayant tracé une courbe).
+    handles, labels = [], []
+    for ax in axes.flat:
+        for h, l in zip(*ax.get_legend_handles_labels()):
+            if l not in labels:
+                handles.append(h); labels.append(l)
+    if handles:
+        fig.legend(handles, labels, loc="upper right", fontsize=8, frameon=False,
+                   title="modèle")
+    fig.suptitle("Effet de l'effort de réflexion — un cadran par configuration de contexte\n"
+                 "(taille ∝ coût ; % = part de réflexion dans la sortie)",
+                 fontsize=13, fontweight="bold")
+    fig.tight_layout(rect=(0, 0, 1, 0.95))
+    fig.savefig(p, dpi=140, bbox_inches="tight")
+    plt.close(fig)
+    return True
+
+
 # --- Registre : ajouter une figure = ajouter une entrée -------------------------------------
-CHARTS = {
+# Comparaison tous modèles : reçoivent TOUS les runs (effort opus/fable + niveau haiku/sonnet/opus).
+CHARTS_TOUS = {
     "01_score_vs_cout.png": fig_score_cout,
     "02_score_vs_temps.png": fig_score_temps,
     "03_score_vs_thinking.png": fig_score_thinking,
     "04_dimensions_empilees.png": fig_dimensions_empilees,
     "05_cout_vs_temps_bulles.png": fig_cout_temps_bulles,
+}
+
+# Propres au sweep d'effort (axe = effort : nécessitent plusieurs efforts par modèle).
+CHARTS_EFFORT = {
     "06_tokens_selon_effort.png": fig_effort_tokens,
     "07_radar_ablation.png": fig_ablation_radar,
+}
+
+# Sweep de niveau (runs touriste..jury : capacité de modèle haiku/sonnet/opus).
+CHARTS_NIVEAU = {
+    "08_niveaux_score.png": fig_niveaux_score,
+    "09_niveaux_cout.png": fig_niveaux_cout,
+    "10_niveaux_dimensions.png": fig_dimensions_empilees,
+}
+
+# « 4 cadrans » : un cadran par niveau d'information (touriste..jury), et dans chacun **chaque niveau
+# de réflexion** (effort low→max). Reçoivent TOUS les runs (niveau + effort) : `_niveau_effectif`
+# range chaque run d'effort dans le bon cadran d'après ses documents (brut→touriste, ∅rap→annales, rap→jury).
+CHARTS_CADRANS = {
+    "11_cadrans_score_vs_cout.png": fig_cadrans_score_cout,
+    "12_cadrans_score_vs_temps.png": fig_cadrans_score_temps,
+    "13_cadrans_score_vs_thinking.png": fig_cadrans_score_thinking,
+    "14_cadrans_cout_vs_temps.png": fig_cadrans_cout_temps,
+    "15_cadrans_dimensions.png": fig_cadrans_dimensions,
+    "16_cadrans_effort_score.png": fig_cadrans_effort_score,
 }
 
 
@@ -652,12 +1137,19 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     SORTIE.mkdir(parents=True, exist_ok=True)
-    for nom, fn in CHARTS.items():
-        chemin = SORTIE / nom
-        res = fn(runs, chemin)
-        état = "—" if res is False else "✓"
-        print(f"{état} {chemin.relative_to(RACINE)}")
-    print(f"\n{len([r for r in runs if r.notes])} configs jugées / {len(runs)} runs — "
+    # Deux expériences : sweep d'effort (sans niveau) et sweep de niveau (touriste..jury).
+    runs_effort = [r for r in runs if r.niveau is None]
+    runs_niveau = [r for r in runs if r.niveau is not None]
+    for registre, jeu in ((CHARTS_TOUS, runs),
+                          (CHARTS_EFFORT, runs_effort),
+                          (CHARTS_NIVEAU, runs_niveau),
+                          (CHARTS_CADRANS, runs)):
+        for nom, fn in registre.items():
+            chemin = SORTIE / nom
+            res = fn(jeu, chemin)
+            print(f"{'—' if res is False else '✓'} {chemin.relative_to(RACINE)}")
+    print(f"\n{len([r for r in runs if r.notes])} configs jugées / {len(runs)} runs "
+          f"({len(runs_effort)} effort + {len(runs_niveau)} niveau) — "
           f"figures dans {SORTIE.relative_to(RACINE)}/")
     return 0
 

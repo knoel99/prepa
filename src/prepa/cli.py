@@ -3,17 +3,18 @@
 Sous-commandes :
   prepa corpus        — télécharge / vérifie le corpus (corpus.download)
   prepa convert       — OCR PDF → Markdown (conversion.ocr)
-  prepa corriger      — génère un corrigé (par niveau N0..N3, ou documents explicites)
+  prepa corriger      — génère un corrigé (par niveau de préparation, ou documents explicites)
   prepa generer-sujet — génère un sujet d'entraînement inédit (generation.sujet)
   prepa comparer      — juge et compare deux corrigés (benchmark.comparer)
   prepa evaluer       — note une copie sur le barème X (benchmark.evaluer)
   prepa campagne      — benchmark modèle × niveau × effort (benchmark.campagne)
+  prepa capacite      — benchmark capacité, réponses fermées (benchmark.capacite)
   prepa graphiques    — figures de campagne (benchmark.graphiques)
 
 Exemples :
 
     prepa corpus --status
-    prepa corriger --niveau N3 --concours X-ENS --filiere MP --matiere "Maths A" \\
+    prepa corriger --niveau jury --concours X-ENS --filiere MP --matiere "Maths A" \\
         --annee 2022 --provider opus --effort medium
     prepa evaluer --sujet … --rapport …x-ens… --copie … --concours X-ENS …
 """
@@ -26,7 +27,7 @@ from pathlib import Path
 
 
 def _corriger(argv: list[str]) -> int:
-    """Génère un corrigé : par niveau de connaissance (N0..N3) ou documents explicites."""
+    """Génère un corrigé : par niveau de préparation (touriste..jury) ou documents explicites."""
     from . import corpus
     from .benchmark.niveaux import NIVEAUX, composer
     from .generation import Epreuve, corriger
@@ -36,8 +37,8 @@ def _corriger(argv: list[str]) -> int:
         description="Génère un corrigé ancré sur le rapport du jury et les programmes.",
     )
     p.add_argument("--niveau", choices=list(NIVEAUX),
-                   help="niveau de connaissance injectée (N0 brut → N3 complet) ; "
-                        "résout sujet/rapport/programmes via le corpus")
+                   help="niveau de préparation de l'IA-candidat (touriste → programme → "
+                        "annales → jury, cumulatif) ; résout sujet/rapport/programmes via le corpus")
     p.add_argument("--sujet", type=Path, default=None,
                    help="PDF du sujet (défaut : résolu via le corpus)")
     p.add_argument("--rapport", type=Path, default=None,
@@ -48,7 +49,8 @@ def _corriger(argv: list[str]) -> int:
     p.add_argument("--filiere", required=True)
     p.add_argument("--matiere", required=True, help='ex. "Maths A"')
     p.add_argument("--annee", type=int, required=True)
-    p.add_argument("--provider", default="opus", choices=["opus", "opus-fast", "fable"])
+    from .llm import PROVIDERS_CLI
+    p.add_argument("--provider", default="opus", choices=PROVIDERS_CLI)
     p.add_argument("--effort", default="high", choices=["low", "medium", "high", "xhigh", "max"])
     p.add_argument("--max-tokens", type=int, default=128_000)
     p.add_argument("--suffixe", default="")
@@ -61,8 +63,8 @@ def _corriger(argv: list[str]) -> int:
         if not ep.sujet.exists():
             print(f"  [skip] sujet manquant : {ep.sujet}")
             return 0
-        if args.niveau == "N3" and (ep.rapport is None or not ep.rapport.exists()):
-            print(f"  [skip] rapport manquant pour N3 : {ep.rapport}")
+        if args.niveau == "jury" and (ep.rapport is None or not ep.rapport.exists()):
+            print(f"  [skip] rapport manquant pour le niveau « jury » : {ep.rapport}")
             return 0
         suf = args.suffixe or f"_{args.niveau}"
         corriger(ep, provider_name=args.provider, max_tokens=args.max_tokens,
@@ -98,11 +100,12 @@ _USAGE = (
     "Commandes :\n"
     "  corpus         télécharge / vérifie le corpus PDF\n"
     "  convert        OCR PDF → Markdown\n"
-    "  corriger       génère un corrigé (--niveau N0..N3 ou documents explicites)\n"
+    "  corriger       génère un corrigé (--niveau touriste..jury ou documents explicites)\n"
     "  generer-sujet  génère un sujet d'entraînement inédit\n"
     "  comparer       juge et compare deux corrigés\n"
     "  evaluer        note une copie sur le barème X\n"
     "  campagne       benchmark modèle × niveau × effort\n"
+    "  capacite       benchmark capacité (réponses fermées, correction déterministe)\n"
     "  graphiques     figures de campagne\n"
 )
 
@@ -135,6 +138,9 @@ def main(argv: list[str] | None = None) -> int:
     if cmd == "campagne":
         from .benchmark import campagne
         return campagne.main(rest)
+    if cmd == "capacite":
+        from .benchmark import capacite
+        return capacite.main(rest)
     if cmd == "graphiques":
         from .benchmark import graphiques
         return graphiques.main(rest)

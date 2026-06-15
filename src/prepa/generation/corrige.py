@@ -4,7 +4,7 @@ sépare l'audit du corrigé et écrit les sorties.
 Deux modes :
 - normal : prompt système + documents composés (programmes, sujet, rapport, et tout
   document de contexte fourni par le harnais de benchmark) ;
-- brut : aucun prompt système, sujet seul, consigne minimale (niveau N0).
+- brut : aucun prompt système, sujet seul, consigne minimale (niveau touriste).
 """
 
 from __future__ import annotations
@@ -88,6 +88,10 @@ def generer_corrige(
 
     Fonction pure (hors appel réseau au modèle) : assemble les documents, appelle le
     provider, sépare l'audit du corrigé. `corriger()` l'enveloppe pour la persistance CLI.
+
+    documents : liste de Document déjà composée (le harnais de benchmark décide *quoi*
+    injecter selon le niveau de connaissance) ; à défaut, epreuve.documents().
+    brut : mode « modèle nu » (niveau touriste) — pas de prompt système, sujet seul.
     """
     provider = get_provider(provider_name)
 
@@ -124,8 +128,8 @@ def corriger(
 
     documents : liste de Document déjà composée (le harnais de benchmark décide *quoi*
     injecter selon le niveau de connaissance) ; à défaut, epreuve.documents().
-    brut : mode « modèle nu » (niveau N0) — pas de prompt système, sujet seul.
-    suffixe : ajouté aux noms de sortie (ex. "_N2") pour des runs disjoints ; non vide
+    brut : mode « modèle nu » (niveau touriste) — pas de prompt système, sujet seul.
+    suffixe : ajouté aux noms de sortie (ex. "_annales") pour des runs disjoints ; non vide
     ⇒ on n'écrit pas dans le journal partagé runs.jsonl (append concurrent non sûr).
     """
     gen = generer_corrige(
@@ -198,8 +202,10 @@ def _ecrire_meta(
         with journal.open("a", encoding="utf-8") as f:
             f.write(json.dumps(meta, ensure_ascii=False) + "\n")
     q = meta_run.get("questions") or {}
+    cout = meta_run.get("cout_usd")
+    cout_txt = f"{cout:.2f} $" if isinstance(cout, (int, float)) else "n/d"
     print(
         f"[{provider_name}] méta : {jumeau.name}  "
-        f"(durée {meta_run['duree_hms']}, coût ≈ {meta_run['cout_usd']:.2f} $, "
+        f"(durée {meta_run['duree_hms']}, coût ≈ {cout_txt}, "
         f"{q.get('repondues', '?')}/{q.get('total', '?')} questions)"
     )

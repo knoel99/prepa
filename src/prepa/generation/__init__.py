@@ -4,7 +4,7 @@ Même métier — produire du texte via le LLM à partir de documents composés,
 programme du bon millésime. Le harnais de benchmark décide *quoi* injecter ; ici on
 décide seulement *comment produire*.
 
-- corrige : Epreuve + corriger() (corrigé ancré sur le rapport, ou mode brut N0) ;
+- corrige : Epreuve + corriger() (corrigé ancré sur le rapport, ou mode brut touriste) ;
 - sujet   : Commande + generer_sujet() (sujet d'entraînement inédit type X).
 """
 
