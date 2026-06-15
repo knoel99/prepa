@@ -51,7 +51,6 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = "config.urls"
 WSGI_APPLICATION = "config.wsgi.application"
-ASGI_APPLICATION = "config.asgi.application"
 
 TEMPLATES = [
     {
@@ -105,11 +104,6 @@ REST_FRAMEWORK = {
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 50,
 }
-
-# Celery (worker de génération à la demande — incréments 2/3).
-CELERY_BROKER_URL = os.getenv("REDIS_URL", "redis://localhost:6379/0")
-CELERY_RESULT_BACKEND = os.getenv("REDIS_URL", "redis://localhost:6379/0")
-CELERY_TASK_TIME_LIMIT = 60 * 25  # une copie peut prendre ~10 min ; marge confortable.
 
 # Sécurité en prod (derrière le proxy TLS de Render).
 if not DEBUG:

@@ -5,16 +5,6 @@ from rest_framework import serializers
 from .models import CopieIA, Epreuve
 
 
-class CopieSummarySerializer(serializers.ModelSerializer):
-    """Copie sans le contenu lourd — pour les listes."""
-
-    type = serializers.CharField(read_only=True)
-
-    class Meta:
-        model = CopieIA
-        fields = ("id", "type", "provider", "model", "published", "cout_usd")
-
-
 class CopieDetailSerializer(serializers.ModelSerializer):
     """Copie complète (contenu Markdown + audit) — pour la page d'une épreuve."""
 

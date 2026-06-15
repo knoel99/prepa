@@ -107,7 +107,7 @@ class AnthropicProvider:
             # tout autre format (.txt/.md) -> bloc texte (hors plafond, bien moins cher).
             # Les programmes officiels, longs et sans figure, passent donc en texte.
             if doc.path.suffix.lower() == ".pdf":
-                content.append(self._pdf_block(doc.read_bytes()))
+                content.append(self._pdf_block(doc.path.read_bytes()))
             else:
                 content.append(
                     {"type": "text", "text": doc.path.read_text(encoding="utf-8", errors="replace")}

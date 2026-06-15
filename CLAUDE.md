@@ -37,7 +37,7 @@ prepa graphiques                               # figures dans data/generated/gra
 bash scripts/generer_copies_x.sh --matiere "Maths A"   # génération en lot
 ```
 
-> **Pas de suite de tests** dans le dépôt (`pytest` est déclaré en extra `dev` mais aucun `test_*.py` projet n'existe). La validation se fait par exécution CLI réelle et relecture des fichiers `analyse_*.md` produits.
+> **Tests** : `pytest` (extra `dev`) couvre les fonctions pures hors-ligne — `tests/test_grader.py` (grader déterministe) et `tests/test_generer_copie.py` (génération en mémoire, sans I/O). Le reste de la validation se fait par exécution CLI réelle et relecture des fichiers `analyse_*.md` produits.
 
 ## Architecture
 

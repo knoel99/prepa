@@ -36,9 +36,6 @@ class Document:
     path: Path
     cache_after: bool = False
 
-    def read_bytes(self) -> bytes:
-        return self.path.read_bytes()
-
 
 class Provider(Protocol):
     """Un fournisseur sait générer une copie à partir de documents + consignes."""

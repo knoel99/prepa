@@ -80,17 +80,8 @@ COURT = {long: court for long, court in DIMENSIONS}
 ORDRE_DIM = [court for _, court in DIMENSIONS]
 COULEUR_DIM = dict(zip(ORDRE_DIM, plt.cm.viridis([i / 5 for i in range(6)])))
 
-# Les six critères de qualité sont notés pour TOUTES les configs (même sans rapport). Seule
-# la *fidélité au rapport du jury* (axe séparé /10) dépend du rapport injecté : elle n'entre
-# ni dans les six critères ni dans le score qualité, et reste affichée à part.
-DIM_RAPPORT: set[str] = set()
-
 # Ordre canonique de l'effort (= profondeur de réflexion), pour relier les séries.
 ORDRE_EFFORT = ["low", "medium", "high", "xhigh", "max"]
-
-
-def dims_applicables(sans_rapport: bool) -> list[str]:
-    return [d for d in ORDRE_DIM if not (sans_rapport and d in DIM_RAPPORT)]
 
 
 def _dim_court(nom: str) -> str | None:
@@ -1023,10 +1014,6 @@ CHARTS_CADRANS = {
     "16_cadrans_effort_score.png": fig_cadrans_effort_score,
 }
 
-
-# Critère exclu du leaderboard 5-critères : le seul strictement impossible sans le rapport
-# (les commentaires du correcteur, eux, restent évaluables même nus → gardés).
-CRITERE_RAPPORT = "Fidélité"
 
 # Critères de qualité de la réponse — évalués pour TOUTES les configs (y c. brut/∅rap),
 # dans l'ordre d'affichage. Définitions reprises du prompt du juge (comparer_corriges.py).

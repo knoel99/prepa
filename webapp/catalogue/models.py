@@ -10,8 +10,7 @@ Le `slug` d'une `Epreuve` est le même que celui produit par le moteur
 ce qui permet à `ingest_catalogue` de rapprocher fichiers et lignes de base sans ambiguïté.
 
 Incrément 1 : le contenu Markdown de la copie est stocké directement en base (`contenu`),
-ce qui rend le service exploitable sans dépendance object storage. `storage_key` est
-réservé pour une migration ultérieure vers S3 (R2/Scaleway) si le volume l'exige.
+ce qui rend le service exploitable sans dépendance object storage.
 """
 
 from __future__ import annotations
@@ -60,7 +59,6 @@ class CopieIA(models.Model):
     avec_rapport_jury = models.BooleanField(default=False)  # True ⇒ c'est un corrigé
     meta = models.JSONField(default=dict, blank=True)
     cout_usd = models.DecimalField(max_digits=8, decimal_places=4, null=True, blank=True)
-    storage_key = models.CharField(max_length=255, blank=True)  # futur : pointeur S3
     published = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
