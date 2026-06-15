@@ -30,9 +30,12 @@ l'état local du corpus.
 | 2022  | ✅    | ✅      | opus/sonnet/haiku | polytechnique.edu — cible des simulations |
 | 2023  | ✅    | ✅      |                | polytechnique.edu (MP-MPI) |
 | 2024  | ✅    | ✅      |                | polytechnique.edu (MP-MPI) |
+| 2025  | ✅    | ✅      |                | polytechnique.edu — rapport « Ecrits_MP…OK.pdf » |
+| 2026  | ✅    | ❓      |                | polytechnique.edu — rapport pas encore publié (automne 2026) |
 
 > Annales Maths A téléchargées le 2026-06-15 (`prepa corpus --only annales/x-ens_mp_maths`) :
-> 2010–2018, 2020–2024 complètes ; **2019** sujet seul (URL du rapport inconnue, `manifest.py`).
+> 2010–2018, 2020–2025 complètes ; **2019** sujet seul (URL du rapport inconnue, `manifest.py`) ;
+> **2026** sujets seuls (rapports non encore publiés).
 
 ### Mathématiques B (X uniquement)
 
@@ -53,6 +56,8 @@ l'état local du corpus.
 | 2022  | ✅    | ✅      |                | polytechnique.edu |
 | 2023  | ✅    | ✅      |                | polytechnique.edu (MP-MPI) |
 | 2024  | ✅    | ✅      |                | polytechnique.edu (MP-MPI) |
+| 2025  | ✅    | ✅      |                | polytechnique.edu — rapport « Ecrits_MP…OK.pdf » |
+| 2026  | ✅    | ❓      |                | polytechnique.edu — rapport pas encore publié (automne 2026) |
 
 ### Physique (XULSR/XULCR — épreuve commune X+ENS)
 
