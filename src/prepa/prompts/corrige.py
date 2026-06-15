@@ -1,7 +1,7 @@
 """Prompts de correction : corrigé de référence ancré sur le rapport du jury.
 
 - system_prompt / user_instructions : corrigé complet, méthodologie et format imposés ;
-- BRUT_PROMPT : la consigne minimale du niveau N0 (modèle nu, sujet seul).
+- BRUT_PROMPT : la consigne minimale du niveau touriste (modèle nu, sujet seul).
 
 Le corps statique contient du LaTeX (accolades) : ne jamais le passer à str.format().
 Seule l'en-tête est paramétrée, par concaténation.
@@ -9,7 +9,7 @@ Seule l'en-tête est paramétrée, par concaténation.
 
 from __future__ import annotations
 
-# Consigne minimale pour le niveau N0 « brut » : aucun prompt système, sujet seul.
+# Consigne minimale pour le niveau touriste « brut » : aucun prompt système, sujet seul.
 BRUT_PROMPT = "Résous le sujet suivant."
 
 _SYSTEM_BODY = r"""<contexte>
@@ -101,20 +101,22 @@ suivante.
 
 <example>
 ### Question 1.a
-**Stratégie.** L'existence du maximum n'est pas gratuite : il faut que la borne
-supérieure soit atteinte. Compacité de la sphère unité en dimension finie et continuité
-du produit scalaire concluent.
+**Stratégie.** La suite est définie par récurrence : on vise le théorème de la limite
+monotone. On établit donc qu'elle est bien définie et bornée, puis monotone ; la limite
+éventuelle est ensuite identifiée comme point fixe, par continuité.
 
-**Rédaction.** La sphère unité $S$ de $E$ est fermée et bornée dans un espace de
-dimension finie, donc compacte ; $S \times S$ est compact comme produit de compacts.
-L'application $(u,v) \mapsto \langle u,v\rangle$ est continue sur $S \times S$. D'après
-le théorème des bornes atteintes, elle y atteint son maximum : il existe $u_1, v_1 \in S$
-de norme 1 réalisant $\langle u_1,v_1\rangle = \max_{(u,v)\in S\times S}\langle u,v\rangle$. $\square$
+**Rédaction.** Une récurrence immédiate donne $u_n \in [0,1]$ pour tout $n$ : l'intervalle
+$[0,1]$ est stable par $g : x \mapsto x - x^2$ (l'étude de $g$ sur $[0,1]$ le montre). La
+suite est donc bornée. De plus $u_{n+1} - u_n = -u_n^2 \le 0$, donc $(u_n)$ est
+décroissante. Décroissante et minorée par $0$, elle converge vers un réel
+$\ell \in [0,1]$. Par continuité de $g$, le passage à la limite dans $u_{n+1}=g(u_n)$
+donne $\ell = \ell - \ell^2$, d'où $\ell = 0$. $\square$
 
-**Commentaire du correcteur.** Question abordée dans toutes les copies. Le rapport
-signale que certaines se sont contentées de justifier l'existence d'une borne supérieure
-« sans justifier qu'elle était atteinte » : c'est l'écueil sanctionné ici. Quelques
-lignes suffisent — mais ces lignes-là.
+**Commentaire du correcteur.** Question de prise en main, abordable par presque toutes
+les copies. L'écueil que les rapports pointent sur ce type de question : conclure à la
+convergence par la seule décroissance, sans vérifier la minoration, ou identifier la
+limite sans justifier le passage à la limite par continuité. Quelques lignes suffisent —
+mais ces lignes-là.
 </example>"""
 
 _TACHE = """<tache>

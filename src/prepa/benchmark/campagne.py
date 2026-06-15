@@ -54,18 +54,18 @@ def generations(efforts) -> list[dict]:
 
 
 def comparaisons(efforts) -> list[dict]:
-    """Par modèle : chaque niveau < N3 vs N3 (gain de connaissance) ; à effort max."""
+    """Par modèle : chaque niveau < jury vs jury (gain de préparation) ; à effort max."""
     eff = efforts[-1]
     c = []
     for m in MODELES:
         for n in NIVEAUX[:-1]:
             c.append({"type": "niveau", "juge": "opus", "effort_cmp": eff,
                       "A": (f"{m}-{n}", _corrige(m, n, eff)),
-                      "B": (f"{m}-N3", _corrige(m, "N3", eff))})
-    # croisé inter-modèles au niveau complet N3.
+                      "B": (f"{m}-jury", _corrige(m, "jury", eff))})
+    # croisé inter-modèles au niveau de préparation complet (jury).
     c.append({"type": "croise", "juge": "opus", "effort_cmp": eff,
-              "A": (f"opus-N3", _corrige("opus", "N3", eff)),
-              "B": (f"fable-N3", _corrige("fable", "N3", eff))})
+              "A": (f"opus-jury", _corrige("opus", "jury", eff)),
+              "B": (f"fable-jury", _corrige("fable", "jury", eff))})
     return c
 
 
@@ -168,7 +168,7 @@ def ecrire_rapport(agg: dict) -> Path:
     q = agg["qualite"]
     L = [f"# Rapport de campagne — {CONCOURS} {MATIERE} {FILIERE} {ANNEE}", "",
          f"*Coût de génération ≈ **${agg['cout_generation']}**. "
-         "Échelle de connaissance N0 (brut) → N3 (documentation complète).*", "",
+         "Échelle de préparation : touriste (sujet seul) → jury (documentation complète).*", "",
          "## Tableau de bord (générations)", "",
          "| modèle | niveau | effort | sortie (tok) | parties | stop | Q | coût | durée | qualité /10 |",
          "|---|---|---|--:|:--:|---|:--:|--:|--:|:--:|"]
@@ -220,7 +220,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"PLAN — {len(gens)} générations, {len(cmps)} comparaisons\n")
         print("Générations :")
         for g in gens:
-            print(f"  {g['modele']:6} niveau={g['niveau']:3} effort={g['effort']}")
+            print(f"  {g['modele']:6} niveau={g['niveau']:9} effort={g['effort']}")
         print("\nComparaisons :")
         for c in cmps:
             print(f"  [{c['type']:7}] {c['A'][0]:16} vs {c['B'][0]:16} juge={c['juge']}")

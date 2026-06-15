@@ -1,15 +1,16 @@
-"""Échelle de connaissance injectée pour le benchmark de génération de corrigés.
+"""Échelle de préparation de l'« IA-candidat » pour le benchmark de génération de corrigés.
 
-Quatre niveaux, du modèle nu à la documentation complète. `composer()` produit, pour une
-épreuve cible, l'Epreuve et la liste de Document à passer à generation.corriger ; le
-harnais décide *quoi* injecter, generation décide *comment produire*.
+Quatre paliers **cumulatifs**, du candidat qui découvre le sujet le jour J à celui qui a
+tout préparé. `composer()` produit, pour une épreuve cible, l'Epreuve et la liste de
+Document à passer à generation.corriger ; le harnais décide *quoi* injecter, generation
+décide *comment produire*.
 
-| Niveau | Connaissance injectée                                                        |
-|--------|------------------------------------------------------------------------------|
-| N0     | le sujet seul, sans instruction (modèle nu)                                  |
-| N1     | programme(millésime cible) + sujet                                           |
-| N2     | N1 + pour chaque année < cible : sujet, rapport, et notre corrigé généré     |
-| N3     | N2 + le rapport du jury du sujet étudié                                       |
+| Code        | Connaissance injectée (cumulative)                                          |
+|-------------|----------------------------------------------------------------------------|
+| `touriste`  | le sujet seul, sans instruction (modèle nu) — découvre le sujet le jour J  |
+| `programme` | a appris le programme (millésime cible), puis découvre le sujet            |
+| `annales`   | + s'est entraîné sur les annales (sujets, rapports, corrigés passés)       |
+| `jury`      | + a lu le rapport de jury de l'épreuve qu'il compose                        |
 
 Programme : celui du millésime cible uniquement (les annales passées servent d'exemples).
 """
@@ -22,13 +23,25 @@ from .. import corpus
 from ..generation import Epreuve, corriger
 from ..llm import Document
 
-NIVEAUX = ("N0", "N1", "N2", "N3")
+NIVEAUX = ("touriste", "programme", "annales", "jury")
 
+# Libellés courts, cumulatifs (légendes de graphiques, aide CLI). Le « + » rend visible
+# que chaque palier reprend le précédent et ajoute un cran de préparation.
 _LIBELLE = {
-    "N0": "brut (sujet seul)",
-    "N1": "programme + sujet",
-    "N2": "programme + historique (annales + corrigés passés)",
-    "N3": "documentation complète (+ rapport du sujet)",
+    "touriste": "L'IA touriste",
+    "programme": "+ le programme",
+    "annales": "+ les annales",
+    "jury": "+ le rapport du jury",
+}
+
+# Descriptions cumulatives (phrase complète) pour la doc et l'aide détaillée.
+DESCRIPTION = {
+    "touriste": "Découvre le sujet le jour J, sans rien avoir préparé.",
+    "programme": "A appris le programme, puis découvre le sujet.",
+    "annales": "A appris le programme et s'est entraînée sur les annales "
+               "(sujets, rapports et corrigés des années passées).",
+    "jury": "A appris le programme, s'est entraînée sur les annales et a lu "
+            "le rapport de jury de l'épreuve qu'elle compose.",
 }
 
 
@@ -53,35 +66,9 @@ def _programmes_documents(programmes) -> list[Document]:
     return docs
 
 
-def composer(niveau: str, concours: str, filiere: str, matiere: str, annee: int) -> Plan:
-    """Compose le plan d'injection pour un niveau et une épreuve cible."""
-    if niveau not in NIVEAUX:
-        raise ValueError(f"niveau inconnu : {niveau!r} (attendu : {', '.join(NIVEAUX)})")
-
-    ce = corpus.chemins_epreuve(matiere, annee)
-    programmes = corpus.programme_pour_annee(annee, matiere, filiere)
-
-    # N0 : modèle nu, sujet seul.
-    if niveau == "N0":
-        ep = Epreuve(concours, filiere, matiere, annee, sujet=ce.sujet)
-        return Plan(ep, None, brut=True)
-
-    # N1 : programme + sujet (sans rapport) ; epreuve.documents() suffit.
-    if niveau == "N1":
-        ep = Epreuve(concours, filiere, matiere, annee, sujet=ce.sujet,
-                     rapport=None, programmes=programmes)
-        return Plan(ep, None, brut=False)
-
-    # N3 : programme + sujet + rapport du sujet étudié ; epreuve.documents() suffit.
-    if niveau == "N3":
-        ep = Epreuve(concours, filiere, matiere, annee, sujet=ce.sujet,
-                     rapport=ce.rapport, programmes=programmes)
-        return Plan(ep, None, brut=False)
-
-    # N2 : programme + annales antérieures (sujet, rapport, notre corrigé) + sujet cible,
-    # sans le rapport du sujet étudié.
-    ep = Epreuve(concours, filiere, matiere, annee, sujet=ce.sujet,
-                 rapport=None, programmes=programmes)
+def _annales_documents(concours, filiere, matiere, annee, programmes, sujet) -> list[Document]:
+    """Socle cumulatif `annales` : programmes + annales antérieures (sujet, rapport,
+    notre corrigé) + sujet cible. Partagé par les niveaux `annales` et `jury`."""
     docs = _programmes_documents(programmes)
     for ante in corpus.annales_anterieures(matiere, annee):
         ref = f"{matiere} {ante.annee}"
@@ -90,7 +77,41 @@ def composer(niveau: str, concours: str, filiere: str, matiere: str, annee: int)
         corr = corpus.corrige_existant(concours, filiere, matiere, ante.annee)
         if corr is not None:
             docs.append(Document(f"corrige_{ante.annee}", f"Corrigé antérieur — {ref}", corr))
-    docs.append(Document("sujet", f"Sujet — {concours} {matiere} {filiere} {annee}", ce.sujet))
+    docs.append(Document("sujet", f"Sujet — {concours} {matiere} {filiere} {annee}", sujet))
+    return docs
+
+
+def composer(niveau: str, concours: str, filiere: str, matiere: str, annee: int) -> Plan:
+    """Compose le plan d'injection pour un niveau et une épreuve cible."""
+    if niveau not in NIVEAUX:
+        raise ValueError(f"niveau inconnu : {niveau!r} (attendu : {', '.join(NIVEAUX)})")
+
+    ce = corpus.chemins_epreuve(matiere, annee)
+    programmes = corpus.programme_pour_annee(annee, matiere, filiere)
+
+    # touriste : modèle nu, sujet seul.
+    if niveau == "touriste":
+        ep = Epreuve(concours, filiere, matiere, annee, sujet=ce.sujet)
+        return Plan(ep, None, brut=True)
+
+    # programme : programme + sujet (sans rapport) ; epreuve.documents() suffit.
+    if niveau == "programme":
+        ep = Epreuve(concours, filiere, matiere, annee, sujet=ce.sujet,
+                     rapport=None, programmes=programmes)
+        return Plan(ep, None, brut=False)
+
+    # annales : programme + annales antérieures + sujet cible, sans le rapport du sujet étudié.
+    ep = Epreuve(concours, filiere, matiere, annee, sujet=ce.sujet,
+                 rapport=None, programmes=programmes)
+    docs = _annales_documents(concours, filiere, matiere, annee, programmes, ce.sujet)
+    if niveau == "annales":
+        return Plan(ep, docs, brut=False)
+
+    # jury : cumulatif — le socle annales + le rapport du jury de l'épreuve composée.
+    ep = Epreuve(concours, filiere, matiere, annee, sujet=ce.sujet,
+                 rapport=ce.rapport, programmes=programmes)
+    ref = f"{concours} {matiere} {filiere} {annee}"
+    docs.append(Document("rapport_jury", f"Rapport du jury — {ref}", ce.rapport))
     return Plan(ep, docs, brut=False)
 
 

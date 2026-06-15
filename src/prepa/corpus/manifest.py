@@ -39,6 +39,13 @@ CORPUS: dict[str, str] = {
     'annales/x-ens_mp_maths_2023/2023_MP-MPI_RAPPORT_MATHS_A_X.pdf': 'https://www.polytechnique.edu/admission-cycle-ingenieur/sites/admission/files/content/2023%20MP-MPI%20RAPPORT%20ECRIT%20MATHEMATIQUES%20A%20%28XLSR%29.pdf',
     'annales/x-ens_mp_maths_2024/2024_MP-MPI_SUJET_MATHS_A_X.pdf': 'https://www.polytechnique.edu/admission-cycle-ingenieur/sites/admission/files/content/2024%20MP-MPI%20SUJET%20MATHS%20A%20%28XLSR%29.pdf',
     'annales/x-ens_mp_maths_2024/2024_MP-MPI_RAPPORT_MATHS_A_X.pdf': 'https://www.polytechnique.edu/admission-cycle-ingenieur/sites/admission/files/content/2024%20MP-MPI%20RAPPORT%20ECRIT%20MATHEMATIQUES%20A%20%28XLSR%29.pdf',
+    # 2025-2026 : l'X ne stampe plus l'année dans l'URL ; seuls ces noms génériques
+    # « courants » résolvent (vérifié 2026-06-15). Rapports 2025 : nommage inédit
+    # « Ecrits_MP…OK.pdf ». Rapports 2026 : non encore publiés (URL inconnue).
+    'annales/x-ens_mp_maths_2025/2025_MP-MPI_SUJET_MATHS_A_X.pdf': 'https://www.polytechnique.edu/admission-cycle-ingenieur/sites/admission/files/content/Maths%20A%20MP-MPI%20sujet.pdf',
+    'annales/x-ens_mp_maths_2025/2025_MP-MPI_RAPPORT_MATHS_A_X.pdf': 'https://www.polytechnique.edu/admission-cycle-ingenieur/sites/admission/files/content/Ecrits_MP%20et%20MPI_Maths%20A%20OK.pdf',
+    'annales/x-ens_mp_maths_2026/2026_MP-MPI_SUJET_MATHS_A_X.pdf': 'https://www.polytechnique.edu/admission-cycle-ingenieur/sites/admission/files/content/Maths%20A_0.pdf',
+    'annales/x-ens_mp_maths_2026/2026_MP-MPI_RAPPORT_MATHS_A_X.pdf': '',
     'annales/x-ens_mp_maths_2010/2010_MP_SUJET_MATHS_B_X.pdf': 'https://www.vmaths.fr/wp-content/uploads/XENS/MP/X_ENS_2010_MP_M2_enonce.pdf',
     'annales/x-ens_mp_maths_2010/2010_MP_RAPPORT_MATHS_B_X.pdf': 'https://www.ens.psl.eu/IMG/file/concours/2010/MPI/mp-ecrit-maths2.pdf',
     'annales/x-ens_mp_maths_2011/2011_MP_SUJET_MATHS_B_X.pdf': 'https://www.vmaths.fr/wp-content/uploads/XENS/MP/X_ENS_2011_MP_MB_enonce.pdf',
@@ -69,6 +76,10 @@ CORPUS: dict[str, str] = {
     'annales/x-ens_mp_maths_2023/2023_MP-MPI_RAPPORT_MATHS_B_X.pdf': 'https://www.polytechnique.edu/admission-cycle-ingenieur/sites/admission/files/content/2023%20MP-MPI%20RAPPORT%20ECRIT%20MATHEMATIQUES%20B%20%28X%29.pdf',
     'annales/x-ens_mp_maths_2024/2024_MP-MPI_SUJET_MATHS_B_X.pdf': 'https://www.polytechnique.edu/admission-cycle-ingenieur/sites/admission/files/content/2024%20MP-MPI%20SUJET%20MATHS%20B%20%28X%29_0.pdf',
     'annales/x-ens_mp_maths_2024/2024_MP-MPI_RAPPORT_MATHS_B_X.pdf': 'https://www.polytechnique.edu/admission-cycle-ingenieur/sites/admission/files/content/2024%20MP%2C%20MPI%20RAPPORT%20ECRIT%20DE%20MATHS%20B%20%28X%29.pdf',
+    'annales/x-ens_mp_maths_2025/2025_MP-MPI_SUJET_MATHS_B_X.pdf': 'https://www.polytechnique.edu/admission-cycle-ingenieur/sites/admission/files/content/Maths%20B%20MP-MPI%20sujet.pdf',
+    'annales/x-ens_mp_maths_2025/2025_MP-MPI_RAPPORT_MATHS_B_X.pdf': 'https://www.polytechnique.edu/admission-cycle-ingenieur/sites/admission/files/content/Ecrits_MP_Maths%20B%20OK.pdf',
+    'annales/x-ens_mp_maths_2026/2026_MP-MPI_SUJET_MATHS_B_X.pdf': 'https://www.polytechnique.edu/admission-cycle-ingenieur/sites/admission/files/content/Maths%20B.pdf',
+    'annales/x-ens_mp_maths_2026/2026_MP-MPI_RAPPORT_MATHS_B_X.pdf': '',
     'annales/x_mp_physique/2010_MP_SUJET_PHYSIQUE_X.pdf': 'https://www.ens.psl.eu/IMG/file/concours/2010/MPI/mp-sujet-physique.pdf',
     'annales/x_mp_physique/2010_MP_RAPPORT_PHYSIQUE_X.pdf': '',
     'annales/x_mp_physique/2011_MP_SUJET_PHYSIQUE_X.pdf': 'https://www.alloschool.com/assets/documents/course-250/x-ens-mp-2011-physique-epreuve.pdf',

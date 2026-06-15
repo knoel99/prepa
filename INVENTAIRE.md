@@ -15,41 +15,49 @@ l'état local du corpus.
 
 | Année | Sujet | Rapport | Corrigé généré | Notes |
 |-------|-------|---------|----------------|-------|
-| 2010  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
-| 2011  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
-| 2012  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
-| 2013  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
-| 2014  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
-| 2015  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
-| 2016  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
-| 2017  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
-| 2018  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
-| 2019  | ❌    | ❓      |                | Sujet : vmaths.fr — rapport non trouvé |
-| 2020  | ❌    | ❌      |                | polytechnique.edu |
-| 2021  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : polytechnique.edu |
-| 2022  | ✅    | ✅      |                | polytechnique.edu |
-| 2023  | ❌    | ❌      |                | polytechnique.edu (MP-MPI) |
-| 2024  | ❌    | ❌      |                | polytechnique.edu (MP-MPI) |
+| 2010  | ✅    | ✅      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
+| 2011  | ✅    | ✅      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
+| 2012  | ✅    | ✅      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
+| 2013  | ✅    | ✅      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
+| 2014  | ✅    | ✅      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
+| 2015  | ✅    | ✅      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
+| 2016  | ✅    | ✅      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
+| 2017  | ✅    | ✅      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
+| 2018  | ✅    | ✅      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
+| 2019  | 📝    | ❓      |                | Sujet : vmaths.fr — rapport sans URL au manifeste |
+| 2020  | ✅    | ✅      |                | polytechnique.edu |
+| 2021  | ✅    | ✅      |                | Sujet : vmaths.fr — rapport : polytechnique.edu |
+| 2022  | ✅    | ✅      | opus/sonnet/haiku | polytechnique.edu — cible des simulations |
+| 2023  | ✅    | ✅      |                | polytechnique.edu (MP-MPI) |
+| 2024  | ✅    | ✅      |                | polytechnique.edu (MP-MPI) |
+| 2025  | ✅    | ✅      |                | polytechnique.edu — rapport « Ecrits_MP…OK.pdf » |
+| 2026  | ✅    | ❓      |                | polytechnique.edu — rapport pas encore publié (automne 2026) |
+
+> Annales Maths A téléchargées le 2026-06-15 (`prepa corpus --only annales/x-ens_mp_maths`) :
+> 2010–2018, 2020–2025 complètes ; **2019** sujet seul (URL du rapport inconnue, `manifest.py`) ;
+> **2026** sujets seuls (rapports non encore publiés).
 
 ### Mathématiques B (X uniquement)
 
 | Année | Sujet | Rapport | Corrigé généré | Notes |
 |-------|-------|---------|----------------|-------|
-| 2010  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
-| 2011  | ❌    | ❓      |                | Sujet : vmaths.fr — rapport introuvable |
-| 2012  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
-| 2013  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
-| 2014  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
-| 2015  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
-| 2016  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
-| 2017  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
-| 2018  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
-| 2019  | ❌    | ❓      |                | Sujet : vmaths.fr — rapport non trouvé |
-| 2020  | ❌    | ❌      |                | polytechnique.edu |
-| 2021  | ❌    | ❌      |                | Sujet : vmaths.fr — rapport : polytechnique.edu |
+| 2010  | ✅    | ✅      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
+| 2011  | 📝    | ❓      |                | Sujet : vmaths.fr — rapport sans URL au manifeste |
+| 2012  | ✅    | ✅      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
+| 2013  | ✅    | ✅      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
+| 2014  | ✅    | ✅      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
+| 2015  | ✅    | ✅      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
+| 2016  | ✅    | ✅      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
+| 2017  | ✅    | ✅      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
+| 2018  | ✅    | ✅      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
+| 2019  | 📝    | ❓      |                | Sujet : vmaths.fr — rapport sans URL au manifeste |
+| 2020  | ✅    | ✅      |                | polytechnique.edu |
+| 2021  | ✅    | ✅      |                | Sujet : vmaths.fr — rapport : polytechnique.edu |
 | 2022  | ✅    | ✅      |                | polytechnique.edu |
-| 2023  | ❌    | ❌      |                | polytechnique.edu (MP-MPI) |
-| 2024  | ❌    | ❌      |                | polytechnique.edu (MP-MPI) |
+| 2023  | ✅    | ✅      |                | polytechnique.edu (MP-MPI) |
+| 2024  | ✅    | ✅      |                | polytechnique.edu (MP-MPI) |
+| 2025  | ✅    | ✅      |                | polytechnique.edu — rapport « Ecrits_MP…OK.pdf » |
+| 2026  | ✅    | ❓      |                | polytechnique.edu — rapport pas encore publié (automne 2026) |
 
 ### Physique (XULSR/XULCR — épreuve commune X+ENS)
 

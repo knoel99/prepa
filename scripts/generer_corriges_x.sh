@@ -3,7 +3,7 @@
 #
 # Lanceur mince : il boucle sur années × matières et délègue TOUT au package —
 # résolution sujet/rapport/programme et sélection du millésime sont faites par
-# `prepa corriger --niveau N3` (corpus.index + corpus.millesime). Les épreuves dont le
+# `prepa corriger --niveau jury` (corpus.index + corpus.millesime). Les épreuves dont le
 # sujet ou le rapport manque sont sautées proprement (message [skip]).
 #
 # Prérequis : `prepa` installé (pip install -e .) et ANTHROPIC_API_KEY dans .env.
@@ -11,12 +11,12 @@
 #   bash scripts/generer_corriges_x.sh                       # tout ce qui est disponible
 #   bash scripts/generer_corriges_x.sh --matiere "Maths A"   # filtre par matière
 #   bash scripts/generer_corriges_x.sh --annee 2023          # filtre par année
-#   bash scripts/generer_corriges_x.sh --provider opus --effort high --niveau N3
+#   bash scripts/generer_corriges_x.sh --provider opus --effort high --niveau jury
 set -euo pipefail
 
 PROVIDER="${PROVIDER:-opus}"
 EFFORT="${EFFORT:-high}"
-NIVEAU="${NIVEAU:-N3}"
+NIVEAU="${NIVEAU:-jury}"
 FILTRE_MATIERE=""
 FILTRE_ANNEE=""
 

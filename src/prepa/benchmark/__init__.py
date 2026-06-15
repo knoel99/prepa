@@ -3,7 +3,7 @@
 S'appuie sur generation. Compose les entrées selon l'échelle de connaissance (niveaux),
 génère, puis mesure (comparaison anonymisée, évaluation /20, campagne, figures).
 
-- niveaux : échelle N0..N3 + corriger_niveau() ;
+- niveaux : échelle touriste..jury + corriger_niveau() ;
 - comparer : juge anonymisé A/B ;
 - evaluer  : note /20 d'une copie sur le barème ;
 - campagne : matrice modèle × niveau × effort + rapport ;

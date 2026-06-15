@@ -1,6 +1,6 @@
 """Prompts du projet, regroupés par usage.
 
-- prompts.corrige : corrigé de référence (+ consigne brute du niveau N0) ;
+- prompts.corrige : corrigé de référence (+ consigne brute du niveau touriste) ;
 - prompts.sujet   : génération d'un sujet d'entraînement inédit.
 
 Les symboles principaux sont ré-exportés ici pour un accès direct
