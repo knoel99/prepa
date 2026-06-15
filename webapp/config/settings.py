@@ -34,6 +34,8 @@ INSTALLED_APPS = [
     "rest_framework",
     "accounts",
     "catalogue",
+    "billing",
+    "tutor",
 ]
 
 MIDDLEWARE = [
@@ -96,10 +98,33 @@ STORAGES = {
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework.authentication.SessionAuthentication",
+    ],
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.AllowAny"],
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 50,
 }
+
+# --- Plan payant : abonnements à paliers (Stripe) et jetons (monnaie d'usage) ---------
+# Stripe en mode clé secrète ; les identifiants de prix par offre sont injectés dans la
+# table `billing.Offre` (champ stripe_price_id), surchargeables par variables d'env au seed.
+STRIPE_SECRET_KEY = os.getenv("STRIPE_SECRET_KEY", "")
+STRIPE_WEBHOOK_SECRET = os.getenv("STRIPE_WEBHOOK_SECRET", "")
+# URLs de retour de Stripe Checkout (front). Repli local pour le dev.
+STRIPE_SUCCESS_URL = os.getenv("STRIPE_SUCCESS_URL", "http://localhost:8000/abonnement/succes")
+STRIPE_CANCEL_URL = os.getenv("STRIPE_CANCEL_URL", "http://localhost:8000/abonnement/annule")
+
+# Coût en jetons de chaque action métrée. Une seule action consomme en incrément 2 :
+# un message au tuteur. La génération perso (incrément 3) ajoutera sa propre clé.
+COUTS_JETONS = {
+    "tuteur_message": int(os.getenv("COUT_JETONS_TUTEUR", "1")),
+}
+
+# Variante Claude servant le tuteur conversationnel (cf. prepa.llm). Haiku par défaut :
+# rapide et bon marché, cohérent avec un coût de 1 jeton par message.
+TUTEUR_VARIANTE = os.getenv("TUTEUR_VARIANTE", "haiku")
+TUTEUR_EFFORT = os.getenv("TUTEUR_EFFORT", "medium")
 
 # Sécurité en prod (derrière le proxy TLS de Render).
 if not DEBUG:

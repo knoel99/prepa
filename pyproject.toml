@@ -25,6 +25,7 @@ web = [                                  # SaaS : webapp/ (Django) réutilise le
     "dj-database-url>=2.1",
     "gunicorn>=22.0",
     "whitenoise>=6.7",
+    "stripe>=10.0",                      # abonnements à paliers (incrément 2)
 ]
 capacite = ["sympy>=1.12"]               # grading symbolique/numérique (prepa.benchmark.capacite)
 # Fournisseurs compatibles OpenAI (openai, gemini, mistral, deepseek, zai, nvidia, kimi).
