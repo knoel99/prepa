@@ -164,6 +164,37 @@ class AnthropicProvider:
             )
         return self._client.messages.stream(**kwargs)
 
+    def stream_chat(
+        self,
+        messages: list[dict],
+        system: str = "",
+        effort: str = "medium",
+        max_tokens: int = 4000,
+    ):
+        """Diffuse une réponse de chat (tuteur) jeton par jeton.
+
+        `messages` est l'historique au format Anthropic (`[{"role", "content"}, …]`).
+        Générateur : ne renvoie que les deltas de **texte** (les blocs de réflexion sont
+        consommés mais omis). Pas de boucle de continuation — un tour de tuteur tient dans
+        une seule réponse bornée par `max_tokens`.
+        """
+        max_tokens = min(max_tokens, _MAX_SORTIE.get(self.name, 64_000))
+        kwargs: dict = dict(model=self.model, max_tokens=max_tokens, messages=messages)
+        if self.name in _THINKING_ADAPTATIF:
+            kwargs["thinking"] = {"type": "adaptive"}
+        else:
+            kwargs["thinking"] = {"type": "enabled", "budget_tokens": min(_HAIKU_BUDGET, max_tokens - 1)}
+        if self.name in _EFFORT_OK:
+            kwargs["output_config"] = {"effort": effort}
+        if system:
+            kwargs["system"] = [
+                {"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}
+            ]
+        with self._ouvrir(kwargs) as stream:
+            for event in stream:
+                if event.type == "content_block_delta" and event.delta.type == "text_delta":
+                    yield event.delta.text
+
     def generate(
         self,
         system: str,
