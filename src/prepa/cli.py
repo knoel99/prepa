@@ -48,7 +48,8 @@ def _corriger(argv: list[str]) -> int:
     p.add_argument("--filiere", required=True)
     p.add_argument("--matiere", required=True, help='ex. "Maths A"')
     p.add_argument("--annee", type=int, required=True)
-    p.add_argument("--provider", default="opus", choices=["opus", "opus-fast", "fable"])
+    from .llm import PROVIDERS_CLI
+    p.add_argument("--provider", default="opus", choices=PROVIDERS_CLI)
     p.add_argument("--effort", default="high", choices=["low", "medium", "high", "xhigh", "max"])
     p.add_argument("--max-tokens", type=int, default=128_000)
     p.add_argument("--suffixe", default="")
