@@ -4,7 +4,7 @@ sépare l'audit du corrigé et écrit les sorties.
 Deux modes :
 - normal : prompt système + documents composés (programmes, sujet, rapport, et tout
   document de contexte fourni par le harnais de benchmark) ;
-- brut : aucun prompt système, sujet seul, consigne minimale (niveau N0).
+- brut : aucun prompt système, sujet seul, consigne minimale (niveau touriste).
 """
 
 from __future__ import annotations
@@ -70,8 +70,8 @@ def corriger(
 
     documents : liste de Document déjà composée (le harnais de benchmark décide *quoi*
     injecter selon le niveau de connaissance) ; à défaut, epreuve.documents().
-    brut : mode « modèle nu » (niveau N0) — pas de prompt système, sujet seul.
-    suffixe : ajouté aux noms de sortie (ex. "_N2") pour des runs disjoints ; non vide
+    brut : mode « modèle nu » (niveau touriste) — pas de prompt système, sujet seul.
+    suffixe : ajouté aux noms de sortie (ex. "_annales") pour des runs disjoints ; non vide
     ⇒ on n'écrit pas dans le journal partagé runs.jsonl (append concurrent non sûr).
     """
     provider = get_provider(provider_name)
