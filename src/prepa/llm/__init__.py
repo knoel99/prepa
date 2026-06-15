@@ -7,11 +7,18 @@ from .base import Document, GenerationResult, Provider
 
 
 def get_provider(name: str) -> Provider:
-    """Fabrique un fournisseur Anthropic par variante : 'opus', 'opus-fast' ou 'fable'."""
+    """Fabrique un fournisseur Anthropic par variante.
+
+    Variantes : 'opus', 'opus-fast', 'fable' (génération de corrigés/catalogue),
+    'sonnet' (génération personnalisée à la demande), 'haiku' (tuteur conversationnel).
+    """
     name = name.lower()
-    if name in ("opus", "opus-fast", "fable", "anthropic", "claude"):
+    if name in ("opus", "opus-fast", "fable", "sonnet", "haiku", "anthropic", "claude"):
         return AnthropicProvider(variant=name)
-    raise ValueError(f"Fournisseur inconnu : {name!r} (attendu : opus, opus-fast ou fable).")
+    raise ValueError(
+        f"Fournisseur inconnu : {name!r} "
+        f"(attendu : opus, opus-fast, fable, sonnet ou haiku)."
+    )
 
 
 __all__ = ["AnthropicProvider", "Document", "GenerationResult", "Provider", "get_provider"]

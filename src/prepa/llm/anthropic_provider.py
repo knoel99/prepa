@@ -33,7 +33,14 @@ _Q_AUDIT = re.compile(r"(?m)^\|\s*([0-9]+[a-zA-Z]?)\s*\|")
 # Tarif USD par million de jetons (entrée, sortie). Cache : écriture 1,25×, lecture 0,1×.
 # « opus-fast » = Opus 4.8 en mode priorité (speed="fast"), facturé 2× le standard
 # (doc officielle « Fast mode pricing ») ; les multiplicateurs de cache se cumulent par-dessus.
-_PRIX = {"opus": (5.0, 25.0), "opus-fast": (10.0, 50.0), "fable": (10.0, 50.0)}
+# sonnet/haiku : modèles moins chers pour les usages payants à la demande du SaaS.
+_PRIX = {
+    "opus": (5.0, 25.0),
+    "opus-fast": (10.0, 50.0),
+    "fable": (10.0, 50.0),
+    "sonnet": (3.0, 15.0),
+    "haiku": (1.0, 5.0),
+}
 
 # Plafonds de l'API PDF d'Anthropic.
 MAX_PDF_PAGES = 100
@@ -58,8 +65,14 @@ class AnthropicProvider:
         elif variant == "opus-fast":
             # Même modèle qu'Opus, mais servi en mode priorité (sortie plus rapide).
             self.name, self.model, self.speed = "opus-fast", config.ANTHROPIC_MODEL, "fast"
+        elif variant == "sonnet":
+            self.name, self.model, self.speed = "sonnet", config.SONNET_MODEL, "standard"
+        elif variant == "haiku":
+            self.name, self.model, self.speed = "haiku", config.HAIKU_MODEL, "standard"
         else:
             self.name, self.model, self.speed = "opus", config.ANTHROPIC_MODEL, "standard"
+        # Haiku n'accepte pas le paramètre `effort` d'output_config (cf. docs/BILAN.md).
+        self.accepts_effort = self.name != "haiku"
         self._client = anthropic.Anthropic()
 
     @staticmethod
@@ -152,7 +165,8 @@ class AnthropicProvider:
         content = self._build_content(documents, instructions)
         # output_config porte l'effort, et le format JSON Schema en sortie structurée
         # (utilisé par les juges du benchmark : évaluation /20, comparaison de corrigés).
-        output_config: dict = {"effort": effort}
+        # Haiku ne supporte pas `effort` : on l'omet pour cette variante.
+        output_config: dict = {"effort": effort} if self.accepts_effort else {}
         if output_schema is not None:
             output_config["format"] = {"type": "json_schema", "schema": output_schema}
         base_kwargs = dict(

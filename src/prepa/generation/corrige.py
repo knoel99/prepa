@@ -57,22 +57,37 @@ class Epreuve:
         return _slug(self.concours, self.filiere, self.matiere, self.annee)
 
 
-def corriger(
+@dataclass
+class CorrigeGenere:
+    """Résultat d'une génération de corrigé, en mémoire (sans aucune écriture disque).
+
+    - corrige : le corrigé à publier (balise <corrige>, ou le texte intégral en mode brut) ;
+    - analyse : l'audit question → rapport de jury (balise <analyse_du_rapport>), ou None ;
+    - texte   : la réponse brute complète du modèle ;
+    - meta    : métadonnées techniques du run (usage, coût, durée, questions, modèle).
+
+    C'est le point d'entrée réutilisé par le SaaS (web/worker) : produire en mémoire,
+    persister ensuite vers Postgres / object storage, sans toucher data/generated/.
+    """
+
+    corrige: str
+    analyse: str | None
+    texte: str
+    meta: dict
+
+
+def generer_corrige(
     epreuve: Epreuve,
     provider_name: str = "opus",
     max_tokens: int = 64000,
     effort: str = "high",
-    suffixe: str = "",
     documents: list[Document] | None = None,
     brut: bool = False,
-) -> Path:
-    """Génère le corrigé d'une épreuve. Écrit le corrigé et l'audit. Renvoie le corrigé.
+) -> CorrigeGenere:
+    """Génère un corrigé et le renvoie en mémoire — sans écrire le moindre fichier.
 
-    documents : liste de Document déjà composée (le harnais de benchmark décide *quoi*
-    injecter selon le niveau de connaissance) ; à défaut, epreuve.documents().
-    brut : mode « modèle nu » (niveau N0) — pas de prompt système, sujet seul.
-    suffixe : ajouté aux noms de sortie (ex. "_N2") pour des runs disjoints ; non vide
-    ⇒ on n'écrit pas dans le journal partagé runs.jsonl (append concurrent non sûr).
+    Fonction pure (hors appel réseau au modèle) : assemble les documents, appelle le
+    provider, sépare l'audit du corrigé. `corriger()` l'enveloppe pour la persistance CLI.
     """
     provider = get_provider(provider_name)
 
@@ -85,13 +100,46 @@ def corriger(
         instructions = prompts.user_instructions()
         docs = documents if documents is not None else epreuve.documents()
 
-    nom = f"{provider.name}{suffixe}"
-    print(f"[{nom}] modèle={provider.model} effort={effort} — {epreuve.slug()}…")
+    print(f"[{provider.name}] modèle={provider.model} effort={effort} — {epreuve.slug()}…")
     res = provider.generate(system, instructions, docs, max_tokens, effort)
     texte = res.text
-
     analyse = extract("analyse_du_rapport", texte)
     corrige = extract("corrige", texte)
+    return CorrigeGenere(corrige=corrige or texte, analyse=analyse, texte=texte, meta=res.meta)
+
+
+def corriger(
+    epreuve: Epreuve,
+    provider_name: str = "opus",
+    max_tokens: int = 64000,
+    effort: str = "high",
+    suffixe: str = "",
+    documents: list[Document] | None = None,
+    brut: bool = False,
+) -> Path:
+    """Génère le corrigé d'une épreuve. Écrit le corrigé et l'audit. Renvoie le corrigé.
+
+    Enveloppe de persistance CLI autour de `generer_corrige()` : la génération en mémoire
+    est faite par cette dernière, on n'ajoute ici que l'écriture des fichiers et du journal.
+
+    documents : liste de Document déjà composée (le harnais de benchmark décide *quoi*
+    injecter selon le niveau de connaissance) ; à défaut, epreuve.documents().
+    brut : mode « modèle nu » (niveau N0) — pas de prompt système, sujet seul.
+    suffixe : ajouté aux noms de sortie (ex. "_N2") pour des runs disjoints ; non vide
+    ⇒ on n'écrit pas dans le journal partagé runs.jsonl (append concurrent non sûr).
+    """
+    gen = generer_corrige(
+        epreuve, provider_name=provider_name, max_tokens=max_tokens,
+        effort=effort, documents=documents, brut=brut,
+    )
+    texte = gen.texte
+    analyse = gen.analyse
+    # `corrige` vaut None ici (et non le texte intégral) pour préserver le message
+    # d'avertissement « balise <corrige> introuvable » du comportement CLI historique.
+    corrige = extract("corrige", texte)
+
+    # Nom du run = nom canonique du provider (résolu dans la meta) + suffixe éventuel.
+    nom = f"{gen.meta['modele']['provider']}{suffixe}"
 
     config.CORRIGES_DIR.mkdir(parents=True, exist_ok=True)
     slug = epreuve.slug()
@@ -108,7 +156,7 @@ def corriger(
         audit.write_text(analyse, encoding="utf-8")
         print(f"[{nom}] audit (rapport) : {audit}")
 
-    _ecrire_meta(epreuve, nom, slug, res.meta, sortie, audit, len(corrige or texte),
+    _ecrire_meta(epreuve, nom, slug, gen.meta, sortie, audit, len(corrige or texte),
                  ecrire_journal=not suffixe, brut=brut)
     print(f"[{nom}] corrigé : {sortie} ({len(corrige or texte)} caractères)")
     return sortie

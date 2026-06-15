@@ -10,7 +10,14 @@ décide seulement *comment produire*.
 
 from __future__ import annotations
 
-from .corrige import Epreuve, corriger
+from .corrige import CorrigeGenere, Epreuve, corriger, generer_corrige
 from .sujet import Commande, generer_sujet
 
-__all__ = ["Epreuve", "corriger", "Commande", "generer_sujet"]
+__all__ = [
+    "Epreuve",
+    "CorrigeGenere",
+    "corriger",
+    "generer_corrige",
+    "Commande",
+    "generer_sujet",
+]

@@ -243,3 +243,7 @@ __marimo__/
 /data/generated/graphiques/*.png
 /data/generated/graphiques/.thinking_cache.json
 .env
+
+# webapp (Django) — artefacts locaux régénérables
+/webapp/staticfiles/
+/webapp/db.sqlite3
