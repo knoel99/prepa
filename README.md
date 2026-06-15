@@ -1,12 +1,17 @@
 # prepa
 
-Génération de corrigés détaillés de sujets de concours, **ancrés sur les rapports de jury**
-et les **programmes officiels**, via l'API Claude (Anthropic).
+Génération de **copies IA** détaillées de sujets de concours, **ancrées sur les rapports de
+jury** et les **programmes officiels**, via l'API Claude (Anthropic).
 
 Le principe : on envoie au modèle le sujet, le rapport de jury de la même épreuve et les
-programmes officiels de la filière, et il rédige un corrigé complet qui suit la numérotation
+programmes officiels de la filière, et il rédige une copie complète qui suit la numérotation
 du sujet, n'emploie que des outils au programme, et tient compte des attentes et des erreurs
 fréquentes signalées par le jury.
+
+> **Deux termes.** Ce que produit le modèle est une **copie IA** (la production d'une
+> IA-candidate). Quand elle est générée avec le **rapport du jury de l'épreuve** (niveau
+> `jury`), c'est un **corrigé** ; sinon, une copie IA. Les fichiers sont préfixés `copie_` ;
+> leur nature (`type`) est portée par la métadonnée jumelle.
 
 ## Corpus X MP (2010-2024)
 
@@ -34,7 +39,7 @@ prepa/
 │   ├── cli.py              # dispatcher : prepa <commande>
 │   ├── corpus/             # 1. scraping reproductible + index + millésime → programme
 │   ├── conversion/         # 2. PDF → Markdown (OCR Mistral), appelable à la volée
-│   ├── generation/         # 3. moteur de production : corrigés ET sujets
+│   ├── generation/         # 3. moteur de production : copies IA ET sujets
 │   ├── benchmark/          # 4. mesure : niveaux touriste..jury, comparer, evaluer, campagne
 │   ├── llm/                # couche d'appel Claude (Opus 4.8 / Fable 5) + sortie structurée
 │   └── prompts/            # prompts de correction et de génération
@@ -42,7 +47,7 @@ prepa/
 │   ├── sources/            # entrées : annales/ (sujets + rapports), programmes/
 │   └── generated/          # sorties : corriges/, sujets/, evaluations/, graphiques/
 ├── docs/                   # doctrine (BAREME.md) + bilan (BILAN.md)
-└── scripts/                # lanceurs : generer_corriges_*.sh, corrige_to_pdf.py
+└── scripts/                # lanceurs : generer_copies_*.sh, copie_to_pdf.py
 ```
 
 Les PDF d'annales et les sorties générées ne sont pas versionnés (voir `.gitignore`) ;
@@ -82,16 +87,19 @@ prepa convert data/sources/programmes/programme_mpsi_maths.pdf
 
 Les programmes `.md` sont envoyés en bloc texte (hors plafond de 100 pages de l'API PDF).
 
-## Corriger un sujet
+## Générer une copie IA
 
 Le plus simple : laisser le corpus résoudre sujet, rapport et programme (du bon millésime)
-à partir de la matière et de l'année.
+à partir de la matière et de l'année. Au niveau `jury`, la copie produite est un **corrigé**
+(rapport du jury injecté) ; aux autres niveaux, une **copie IA**.
 
 ```bash
-prepa corriger --niveau jury \
+prepa copie --niveau jury \
   --concours X-ENS --filiere MP --matiere "Maths A" --annee 2022 \
   --provider opus --effort high
 ```
+
+> L'ancienne commande `prepa corriger` reste disponible comme **alias** de `prepa copie`.
 
 `--niveau` choisit le **niveau de préparation de l'IA-candidat** (voir [Benchmark](#benchmark)) ;
 `jury` = documentation complète (programme + annales + rapport du jury). On peut aussi passer
@@ -99,17 +107,17 @@ les documents explicitement avec `--sujet`, `--rapport`, `--programme` (sans `--
 
 Deux fichiers sont écrits dans `data/generated/corriges/` (Markdown, maths en LaTeX) :
 
-- `corrige_<slug>_<provider>.md` — le corrigé final, à publier ;
+- `copie_<slug>_<provider>.md` — la copie finale, à publier ;
 - `analyse_<slug>_<provider>.md` — l'audit : correspondance question → remarques du
   jury (avec citations), pour relecture avant publication.
 
 ### En lot — toutes les épreuves X MP
 
 ```bash
-bash scripts/generer_corriges_x.sh                          # tout ce qui est disponible
-bash scripts/generer_corriges_x.sh --matiere "Maths A"      # filtre par matière
-bash scripts/generer_corriges_x.sh --annee 2023             # filtre par année
-bash scripts/generer_corriges_x.sh --provider opus --effort high
+bash scripts/generer_copies_x.sh                          # tout ce qui est disponible
+bash scripts/generer_copies_x.sh --matiere "Maths A"      # filtre par matière
+bash scripts/generer_copies_x.sh --annee 2023             # filtre par année
+bash scripts/generer_copies_x.sh --provider opus --effort high
 ```
 
 Le package sélectionne automatiquement le programme 2013 (épreuves ≤ 2022) ou 2021 (≥ 2023)
@@ -130,7 +138,7 @@ prepa generer-sujet \
 Trois fichiers dans `data/generated/sujets/` :
 
 - `sujet_<slug>_<provider>.md` — l'énoncé, à distribuer aux élèves ;
-- `corrige_sujet_<slug>_<provider>.md` — corrigé de référence (preuve de faisabilité) ;
+- `copie_sujet_<slug>_<provider>.md` — copie IA de référence (preuve de faisabilité) ;
 - `notice_<slug>_<provider>.md` — tableau pédagogique : point de programme, prérequis,
   difficulté et barème par question, pour validation.
 
@@ -166,13 +174,13 @@ Le package `benchmark` mesure les modèles selon une **échelle de préparation 
 |------|-------------------------------------------|
 | `touriste` | Découvre le sujet le jour J, sans rien avoir préparé. |
 | `programme` | A appris le programme, puis découvre le sujet. |
-| `annales` | A appris le programme et s'est entraînée sur les annales (sujets, rapports et corrigés des années passées). |
+| `annales` | A appris le programme et s'est entraînée sur les annales (sujets, rapports et copies IA des années passées). |
 | `jury` | A appris le programme, s'est entraînée sur les annales et a lu le rapport de jury de l'épreuve qu'elle compose. |
 
 ```bash
 prepa campagne --plan     # affiche la matrice modèle × niveau × effort
 prepa campagne            # lance la campagne (X-ENS Maths A 2022 par défaut)
-prepa comparer --corrige opus=A.md --corrige fable=B.md --sujet … --rapport … --concours X-ENS …
+prepa comparer --copie opus=A.md --copie fable=B.md --sujet … --rapport … --concours X-ENS …
 prepa graphiques          # figures dans data/generated/graphiques/ (extra viz)
 ```
 
@@ -186,7 +194,7 @@ fidélité en axe séparé, points reliés selon l'effort). Synthèse à jour : 
 - `--provider opus` → `claude-opus-4-8` (par défaut)
 - `--provider sonnet` → `claude-sonnet-4-6` (sortie 64K ; pas de `xhigh`/`max`)
 - `--provider haiku` → `claude-haiku-4-5` (sortie 64K ; **n'accepte ni `effort` ni `thinking:adaptive`** → réflexion à budget fixe)
-- `--provider fable` → `claude-fable-5` (⚠️ API de génération plus disponible ; corrigés existants conservés et toujours *notables*, le juge étant opus)
+- `--provider fable` → `claude-fable-5` (⚠️ API de génération plus disponible ; copies existantes conservées et toujours *notables*, le juge étant opus)
 
 **Compatibles OpenAI** (extra `providers` ; clé propre à chaque fournisseur dans `.env`) — atteints via le SDK `openai` (un `base_url` par fournisseur). N'ayant pas d'API PDF native, **leurs PDF sont d'abord convertis en Markdown par Mistral OCR** (extra `ocr`, `MISTRAL_API_KEY`) puis injectés en texte.
 
@@ -210,7 +218,7 @@ Deux variantes supplémentaires (comme `opus-fast`/`fable` chez Claude) :
 Chaque modèle de palier est surchargeable par `.env` : `PREPA_MODEL_<FOURNISSEUR>_<PALIER>` (ex. `PREPA_MODEL_OPENAI_PRO=gpt-5.5-pro`, `PREPA_MODEL_DEEPSEEK_R1=deepseek/deepseek-r1`).
 
 - `--effort` → `low | medium | high | xhigh | max` (défaut `high`) ; `xhigh`/`max` réservés à Opus côté Claude, et ramenés à `high` sur les modèles compatibles OpenAI qui exposent `reasoning_effort` (openai, gemini ; ignoré ailleurs).
-- Sortie plafonnée par modèle ; la boucle de continuation recoud les corrigés plus longs. Comparatif des modèles × niveaux : `docs/BILAN.md`.
+- Sortie plafonnée par modèle ; la boucle de continuation recoud les copies plus longues. Comparatif des modèles × niveaux : `docs/BILAN.md`.
 
 En fin de génération le provider affiche le temps et le coût. Exemple :
 
@@ -218,7 +226,7 @@ En fin de génération le provider affiche le temps et le coût. Exemple :
 [opus] modèle=claude-opus-4-8 effort=high — x-ens_mp_maths-a_2022…
 [opus] stop=end_turn | entrée 84 k jetons, sortie 61 k jetons
 [opus] durée 8 min 14 s — coût ≈ 2.37 $
-[opus] corrigé : data/generated/corriges/corrige_x-ens_mp_maths-a_2022_opus.md (63 421 caractères)
+[opus] corrigé : data/generated/corriges/copie_x-ens_mp_maths-a_2022_opus.md (63 421 caractères)
 ```
 
 > **Limite à connaître** : l'API PDF d'Anthropic plafonne à 100 pages par requête. Le

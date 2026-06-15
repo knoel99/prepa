@@ -1,11 +1,11 @@
 """Campagne de benchmark : matrice modèle × niveau de connaissance × effort.
 
-Pour une épreuve cible, génère un corrigé par configuration (via `prepa corriger
+Pour une épreuve cible, génère une copie IA par configuration (via `prepa copie
 --niveau`), puis compare les niveaux entre eux (juge anonymisé) et agrège un rapport.
 
 Les générations indépendantes tournent en parallèle (vagues bornées par MAXPAR ; le SDK
 retente les 429). Barrière entre génération et comparaison (les comparaisons lisent les
-corrigés produits).
+copies produites).
 
 Usage :
   python -m prepa.benchmark.campagne            # lance la campagne (défaut : X-ENS Maths A 2022)
@@ -44,8 +44,8 @@ def _suffixe(niveau: str, effort: str) -> str:
     return f"_{niveau}_{effort}"
 
 
-def _corrige(modele: str, niveau: str, effort: str) -> Path:
-    return config.CORRIGES_DIR / f"corrige_{_slug()}_{modele}{_suffixe(niveau, effort)}.md"
+def _copie(modele: str, niveau: str, effort: str) -> Path:
+    return config.COPIES_DIR / f"copie_{_slug()}_{modele}{_suffixe(niveau, effort)}.md"
 
 
 def generations(efforts) -> list[dict]:
@@ -60,12 +60,12 @@ def comparaisons(efforts) -> list[dict]:
     for m in MODELES:
         for n in NIVEAUX[:-1]:
             c.append({"type": "niveau", "juge": "opus", "effort_cmp": eff,
-                      "A": (f"{m}-{n}", _corrige(m, n, eff)),
-                      "B": (f"{m}-jury", _corrige(m, "jury", eff))})
+                      "A": (f"{m}-{n}", _copie(m, n, eff)),
+                      "B": (f"{m}-jury", _copie(m, "jury", eff))})
     # croisé inter-modèles au niveau de préparation complet (jury).
     c.append({"type": "croise", "juge": "opus", "effort_cmp": eff,
-              "A": (f"opus-jury", _corrige("opus", "jury", eff)),
-              "B": (f"fable-jury", _corrige("fable", "jury", eff))})
+              "A": (f"opus-jury", _copie("opus", "jury", eff)),
+              "B": (f"fable-jury", _copie("fable", "jury", eff))})
     return c
 
 
@@ -87,7 +87,7 @@ def _run(cmd: list[str], etiquette: str) -> dict:
 def lancer_generation(spec: dict) -> dict:
     suf = _suffixe(spec["niveau"], spec["effort"])
     etq = f"gen {spec['modele']}{suf}"
-    cmd = [PY, "-m", "prepa.cli", "corriger", "--niveau", spec["niveau"],
+    cmd = [PY, "-m", "prepa.cli", "copie", "--niveau", spec["niveau"],
            "--concours", CONCOURS, "--filiere", FILIERE, "--matiere", MATIERE,
            "--annee", str(ANNEE), "--provider", spec["modele"], "--effort", spec["effort"],
            "--max-tokens", "128000", "--suffixe", suf]
@@ -98,7 +98,7 @@ def lancer_comparaison(spec: dict) -> dict:
     (la, fa), (lb, fb) = spec["A"], spec["B"]
     etq = f"cmp [{spec['type']}] {la} vs {lb} (juge {spec['juge']})"
     if not fa.exists() or not fb.exists():
-        print(f"  ✖ {etq} — corrigé manquant, sauté", flush=True)
+        print(f"  ✖ {etq} — copie manquante, sautée", flush=True)
         return {"ok": False, "etiquette": etq}
     ce = corpus.chemins_epreuve(MATIERE, ANNEE)
     progs = corpus.programme_pour_annee(ANNEE, MATIERE, FILIERE)
@@ -107,7 +107,7 @@ def lancer_comparaison(spec: dict) -> dict:
            *sum((["--programme", str(p)] for p in progs), []),
            "--concours", CONCOURS, "--filiere", FILIERE, "--matiere", MATIERE,
            "--annee", str(ANNEE),
-           "--corrige", f"{la}={fa}", "--corrige", f"{lb}={fb}",
+           "--copie", f"{la}={fa}", "--copie", f"{lb}={fb}",
            "--juge", spec["juge"], "--effort", "high"]
     return _run(cmd, etq)
 
@@ -126,7 +126,7 @@ def agreger(efforts) -> dict:
     runs = []
     for spec in generations(efforts):
         suf = _suffixe(spec["niveau"], spec["effort"])
-        meta_p = config.CORRIGES_DIR / f"corrige_{_slug()}_{spec['modele']}{suf}.meta.json"
+        meta_p = config.COPIES_DIR / f"copie_{_slug()}_{spec['modele']}{suf}.meta.json"
         if not meta_p.exists():
             runs.append({**spec, "statut": "manquant"})
             continue

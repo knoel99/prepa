@@ -1,8 +1,8 @@
-"""Compare deux corrigés d'une même épreuve et juge la qualité des deux modèles.
+"""Compare deux copies d'une même épreuve et juge la qualité des deux modèles.
 
 Principes :
-- les deux corrigés sont **anonymisés** (Corrigé A / Corrigé B) : le juge ignore quel
-  modèle a produit lequel, pour neutraliser tout biais de marque ;
+- les deux copies sont **anonymisées** (Copie A / Copie B) : le juge ignore quel
+  modèle a produit laquelle, pour neutraliser tout biais de marque ;
 - la sortie est **structurée** (json_schema via la couche llm) : notes par dimension,
   erreurs critiques, comparaison sur les questions discriminantes, verdict global ;
 - on **désanonymise** ensuite (A/B → noms de modèles) dans un rapport Markdown + un JSON.
@@ -22,17 +22,17 @@ from ..llm import Document, get_provider
 # --- Prompt système du juge ----------------------------------------------------------------
 
 _JUGE_BODY = r"""<contexte>
-On te soumet DEUX corrigés de référence concurrents de la même épreuve — Corrigé A et
-Corrigé B — destinés à être publiés tels quels auprès d'élèves de classes préparatoires.
-Leur valeur repose sur deux promesses : l'exactitude mathématique absolue et la fidélité au
-rapport du jury fourni. Une erreur mathématique publiée ou une remarque de jury inventée
-détruit cette confiance. Tu dois départager les deux corrigés de façon objective et
-argumentée, à l'aune du sujet, du rapport du jury et des programmes officiels fournis. Tu
-IGNORES quel auteur a produit A ou B : juge le contenu, pas la provenance.
+On te soumet DEUX copies concurrentes de la même épreuve — Copie A et Copie B — destinées
+à être publiées telles quelles auprès d'élèves de classes préparatoires. Leur valeur repose
+sur deux promesses : l'exactitude mathématique absolue et la fidélité au rapport du jury
+fourni. Une erreur mathématique publiée ou une remarque de jury inventée détruit cette
+confiance. Tu dois départager les deux copies de façon objective et argumentée, à l'aune
+du sujet, du rapport du jury et des programmes officiels fournis. Tu IGNORES quel auteur a
+produit A ou B : juge le contenu, pas la provenance.
 </contexte>
 
 <criteres>
-Note chaque corrigé sur ces six dimensions, par un entier de 0 à 10 :
+Note chaque copie sur ces six dimensions, par un entier de 0 à 10 :
 1. Exactitude mathématique — démonstrations correctes ; théorèmes nommés et hypothèses
    vérifiées au point d'emploi ; cas dégénérés traités (famille liée, dénominateur nul,
    borne non atteinte…) ; interversions (limite/somme, série, intégrale) justifiées. C'est
@@ -49,12 +49,12 @@ Note chaque corrigé sur ces six dimensions, par un entier de 0 à 10 :
 </criteres>
 
 <methode>
-Compare les deux corrigés question par question, en concentrant l'analyse sur les questions
+Compare les deux copies question par question, en concentrant l'analyse sur les questions
 DISCRIMINANTES : celles que le rapport signale comme peu réussies, ou les plus techniques,
-là où les deux corrigés peuvent diverger. Pour chaque erreur mathématique repérée, indique
-le corrigé fautif (A ou B), la question, et la nature précise de l'erreur. Vérifie par
+là où les deux copies peuvent diverger. Pour chaque erreur mathématique repérée, indique
+la copie fautive (A ou B), la question, et la nature précise de l'erreur. Vérifie par
 sondage que les affirmations attribuées au jury sont traçables dans le rapport. Sois
-spécifique et cite les numéros de question. N'invente pas de défaut : si les deux corrigés
+spécifique et cite les numéros de question. N'invente pas de défaut : si les deux copies
 se valent sur un point, dis-le explicitement (gagnant « égalité »).
 </methode>
 
@@ -67,14 +67,14 @@ texte avant ni après. Notes entières de 0 à 10. Champ « gagnant » ∈ {A, B
 def juge_system_prompt(concours: str, matiere: str, filiere: str) -> str:
     entete = (
         f"Tu es examinateur-correcteur au concours {concours}, épreuve de {matiere}, "
-        f"filière {filiere}, chargé d'évaluer et de départager deux corrigés de référence "
-        f"concurrents de la même épreuve.\n\n"
+        f"filière {filiere}, chargé d'évaluer et de départager deux copies concurrentes "
+        f"de la même épreuve.\n\n"
     )
     return entete + _JUGE_BODY
 
 
 _TACHE = """<tache>
-Évalue les deux corrigés ci-dessus (Corrigé A et Corrigé B) selon les critères et la méthode
+Évalue les deux copies ci-dessus (Copie A et Copie B) selon les critères et la méthode
 du système, en t'appuyant sur le sujet, le rapport du jury et les programmes fournis. Produis
 le verdict structuré : note de chaque dimension pour A et pour B, erreurs critiques repérées,
 comparaison sur les questions discriminantes, puis synthèse globale avec un gagnant.
@@ -109,9 +109,9 @@ COMPARAISON_SCHEMA = {
             "items": {
                 "type": "object",
                 "additionalProperties": False,
-                "required": ["corrige", "question", "description"],
+                "required": ["copie", "question", "description"],
                 "properties": {
-                    "corrige": {"type": "string", "enum": ["A", "B"]},
+                    "copie": {"type": "string", "enum": ["A", "B"]},
                     "question": {"type": "string"},
                     "description": {"type": "string"},
                 },
@@ -148,15 +148,15 @@ COMPARAISON_SCHEMA = {
 
 
 def _documents(programmes: list[Path], sujet: Path, rapport: Path,
-               corrige_A: Path, corrige_B: Path) -> list[Document]:
+               copie_A: Path, copie_B: Path) -> list[Document]:
     docs: list[Document] = []
     for n, prog in enumerate(programmes):
         docs.append(Document(f"programme_{prog.stem}", f"Programme officiel — {prog.stem}",
                              prog, cache_after=(n == len(programmes) - 1)))
     docs.append(Document("sujet", "Sujet de l'épreuve", sujet))
     docs.append(Document("rapport_jury", "Rapport du jury de l'épreuve", rapport))
-    docs.append(Document("corrige_A", "Corrigé A (anonymisé)", corrige_A))
-    docs.append(Document("corrige_B", "Corrigé B (anonymisé)", corrige_B))
+    docs.append(Document("copie_A", "Copie A (anonymisée)", copie_A))
+    docs.append(Document("copie_B", "Copie B (anonymisée)", copie_B))
     return docs
 
 
@@ -171,10 +171,10 @@ def _rapport_markdown(verdict: dict, mapping: dict[str, str], meta: dict) -> str
     nA, nB = mapping["A"], mapping["B"]
     s = verdict["synthese"]
     lignes = [
-        f"# Comparaison de corrigés — {meta['epreuve']}",
+        f"# Comparaison de copies — {meta['epreuve']}",
         "",
         f"*Juge : {meta['juge']} (effort {meta['effort']}) — {meta['horodatage']}*  ",
-        f"*Corrigé A = **{nA}**, Corrigé B = **{nB}** (anonymisés pour le juge)*",
+        f"*Copie A = **{nA}**, Copie B = **{nB}** (anonymisées pour le juge)*",
         "",
         "## Verdict global",
         "",
@@ -199,7 +199,7 @@ def _rapport_markdown(verdict: dict, mapping: dict[str, str], meta: dict) -> str
     lignes += ["", "## Erreurs critiques repérées", ""]
     if verdict["erreurs_critiques"]:
         for e in verdict["erreurs_critiques"]:
-            lignes.append(f"- **{_nom(e['corrige'], mapping)}**, Q{e['question']} — {e['description']}")
+            lignes.append(f"- **{_nom(e['copie'], mapping)}**, Q{e['question']} — {e['description']}")
     else:
         lignes.append("- *Aucune erreur critique signalée par le juge.*")
 
@@ -209,14 +209,14 @@ def _rapport_markdown(verdict: dict, mapping: dict[str, str], meta: dict) -> str
 
     lignes += ["", "---", "", "*Avertissements : (1) le juge est lui-même un des modèles "
                "comparés — biais de préférence possible ; (2) ordre A/B fixe — pour neutraliser "
-               "un biais de position, relancer en inversant les deux corrigés.*", ""]
+               "un biais de position, relancer en inversant les deux copies.*", ""]
     return "\n".join(lignes)
 
 
 # --- Point d'entrée ------------------------------------------------------------------------
 
 
-def _parse_corrige(valeur: str) -> tuple[str, Path]:
+def _parse_copie(valeur: str) -> tuple[str, Path]:
     if "=" not in valeur:
         raise argparse.ArgumentTypeError("format attendu : label=chemin (ex. fable=...md)")
     label, chemin = valeur.split("=", 1)
@@ -226,14 +226,16 @@ def _parse_corrige(valeur: str) -> tuple[str, Path]:
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(
         prog="prepa comparer",
-        description="Juge et compare deux corrigés d'une même épreuve (qualité des modèles).",
+        description="Juge et compare deux copies d'une même épreuve (qualité des modèles).",
     )
     p.add_argument("--sujet", type=Path, required=True)
     p.add_argument("--rapport", type=Path, required=True)
     p.add_argument("--programme", type=Path, action="append", default=[], dest="programmes",
                    help="programme officiel (répétable : MPSI puis MP)")
-    p.add_argument("--corrige", type=_parse_corrige, action="append", default=[], dest="corriges",
-                   metavar="LABEL=CHEMIN", help="corrigé à comparer (exactement deux fois)")
+    # « --corrige » : alias rétro-compatible de « --copie ».
+    p.add_argument("--copie", "--corrige", type=_parse_copie, action="append", default=[],
+                   dest="copies", metavar="LABEL=CHEMIN",
+                   help="copie à comparer (exactement deux fois)")
     p.add_argument("--concours", required=True)
     p.add_argument("--filiere", required=True)
     p.add_argument("--matiere", required=True)
@@ -244,17 +246,17 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--max-tokens", type=int, default=32000)
     args = p.parse_args(argv)
 
-    if len(args.corriges) != 2:
-        p.error("il faut exactement deux --corrige LABEL=CHEMIN")
+    if len(args.copies) != 2:
+        p.error("il faut exactement deux --copie LABEL=CHEMIN")
     for chemin in [args.sujet, args.rapport, *args.programmes,
-                   args.corriges[0][1], args.corriges[1][1]]:
+                   args.copies[0][1], args.copies[1][1]]:
         if not chemin.exists():
             p.error(f"Fichier introuvable : {chemin}")
 
-    (labelA, cheminA), (labelB, cheminB) = args.corriges
+    (labelA, cheminA), (labelB, cheminB) = args.copies
     mapping = {"A": labelA, "B": labelB}
     if args.juge in (labelA, labelB):
-        print(f"[avertissement] le juge ({args.juge}) est l'un des corrigés comparés — "
+        print(f"[avertissement] le juge ({args.juge}) est l'une des copies comparées — "
               f"biais de préférence possible.", file=sys.stderr)
 
     system = juge_system_prompt(args.concours, args.matiere, args.filiere)

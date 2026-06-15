@@ -1,7 +1,7 @@
 """Graphiques récapitulatifs de la campagne (effort × documents × modèle).
 
 Entièrement **piloté par les fichiers** : aucune donnée n'est codée en dur. On lit
-  - `corriges/corrige_*.meta.json`     → un run par fichier (coût, durée, tokens, parties…)
+  - `corriges/copie_*.meta.json`       → un run par fichier (coût, durée, tokens, parties…)
   - `evaluations/evaluation_*.json`    → notation absolue (barème 6+1 de `prepa evaluer`) :
        six critères /10, score qualité /20, note jury /20, fidélité au rapport /10.
 Ajouter une génération (un nouveau .meta.json) ou une évaluation (un nouveau .json)
@@ -38,9 +38,32 @@ from .. import config
 from .niveaux import NIVEAUX, _LIBELLE as LIB_NIVEAU
 
 RACINE = config.ROOT
-CORRIGES = config.CORRIGES_DIR
+COPIES = config.COPIES_DIR
 COMPARAISONS = config.EVALUATIONS_DIR
 SORTIE = config.GRAPHIQUES_DIR
+
+# Préfixes des fichiers de copie : « copie_ » (courant) et « corrige_ » (legacy, lu pour
+# rétro-compatibilité avec les données générées avant le renommage).
+_PREFIXES = ("copie_", "corrige_")
+
+
+def _metas():
+    """Itère les .meta.json de copies, des deux préfixes, sans doublon de nom."""
+    vus: set[str] = set()
+    for pfx in _PREFIXES:
+        for p in sorted(COPIES.glob(f"{pfx}*.meta.json")):
+            if p.name not in vus:
+                vus.add(p.name)
+                yield p
+
+
+def _tag_du_meta(name: str, slug: str) -> str | None:
+    """Tag (modèle + suffixe) d'un meta de l'épreuve `slug`, quel que soit le préfixe."""
+    for pfx in _PREFIXES:
+        tete = f"{pfx}{slug}_"
+        if name.startswith(tete):
+            return name[len(tete):-len(".meta.json")]
+    return None
 CACHE = SORTIE / ".thinking_cache.json"
 
 # --- Dimensions : les six critères pondérés de `prepa evaluer` (libellé long = clé du
@@ -183,11 +206,11 @@ def _duree_s(meta: dict) -> float:
 
 
 def _slug_global() -> str:
-    """Slug de l'épreuve cible = celui porté par le PLUS de corrigés (les autres épreuves,
-    p. ex. un corrigé isolé ENS Maths C, sont hors périmètre des graphes)."""
+    """Slug de l'épreuve cible = celui porté par le PLUS de copies (les autres épreuves,
+    p. ex. une copie isolée ENS Maths C, sont hors périmètre des graphes)."""
     from collections import Counter
     slugs: Counter[str] = Counter()
-    for meta_p in sorted(CORRIGES.glob("corrige_*.meta.json")):
+    for meta_p in _metas():
         meta = json.loads(meta_p.read_text(encoding="utf-8"))
         s = _slug(meta) if "epreuve" in meta else meta.get("slug")
         if s:
@@ -198,15 +221,15 @@ def _slug_global() -> str:
 
 
 def charger_runs() -> list[Run]:
-    """Un Run par corrige_*.meta.json. Dédoublonne par config en préférant un tag suffixé
+    """Un Run par meta de copie. Dédoublonne par config en préférant un tag suffixé
     (run de campagne) à un tag nu (run manuel pré-campagne)."""
     slug = _slug_global()
     par_label: dict[str, Run] = {}
-    for meta_p in sorted(CORRIGES.glob("corrige_*.meta.json")):
-        if not meta_p.name.startswith(f"corrige_{slug}_"):
+    for meta_p in _metas():
+        tag = _tag_du_meta(meta_p.name, slug)
+        if tag is None:
             continue                                  # autre épreuve : hors périmètre
         meta = json.loads(meta_p.read_text(encoding="utf-8"))
-        tag = meta_p.name[len(f"corrige_{slug}_"):-len(".meta.json")]
         mod = meta["modele"]
         brut = "brut" in tag or meta.get("mode") == "brut"
         m_niv = re.search(r"_(touriste|programme|annales|jury)$", tag)
@@ -238,8 +261,8 @@ def charger_evaluations(runs: list[Run]) -> None:
     """Remplit, depuis les `evaluation_*.json` de `prepa evaluer` (un fichier par copie
     notée) : run.notes (6 critères /10), run.score_q20, run.note_jury, run.fidelite.
 
-    L'évaluation est posée avec `--label = tag du corrigé`, donc on relie par le tag ;
-    repli via le nom de la copie (`corrige_<slug>_<tag>`)."""
+    L'évaluation est posée avec `--label = tag de la copie`, donc on relie par le tag ;
+    repli via le nom de la copie (`copie_<slug>_<tag>` ou legacy `corrige_…`)."""
     par_tag = {r.tag: r for r in runs}
     for ev_p in COMPARAISONS.glob("evaluation_*.json"):
         d = json.loads(ev_p.read_text(encoding="utf-8"))
@@ -267,8 +290,10 @@ def enrichir_thinking(runs: list[Run], use_api: bool) -> None:
     slug = _slug_global()
     client = None
     for r in runs:
-        corr = CORRIGES / f"corrige_{slug}_{r.tag}.md"
-        ana = CORRIGES / f"analyse_{slug}_{r.tag}.md"
+        corr = next((c for c in (COPIES / f"copie_{slug}_{r.tag}.md",
+                                 COPIES / f"corrige_{slug}_{r.tag}.md") if c.exists()),
+                    COPIES / f"copie_{slug}_{r.tag}.md")
+        ana = COPIES / f"analyse_{slug}_{r.tag}.md"
         textes = [p for p in (ana, corr) if p.exists()]
         if not textes or not r.output:
             continue
@@ -940,7 +965,7 @@ def fig_cadrans_effort_score(runs, p):
                     ha="center", va="center", color="gray", style="italic")
     # Échelle y fixe et large : sans elle, l'auto-zoom sur des scores tous ~20/20 transforme
     # le **plateau** (le résultat : l'effort ne déplace plus la qualité une fois saturée) en
-    # faux relief. La borne basse laisse voir la bande où vivent les bons corrigés.
+    # faux relief. La borne basse laisse voir la bande où vivent les bonnes copies.
     for ax in axes.flat:
         ax.set_ylim(12, 20.7)
         ax.set_xticks(sorted(présents))

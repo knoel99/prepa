@@ -26,7 +26,7 @@ class Document:
 
     cache_after marque un point de césure du cache de prompt juste après ce
     document : on le pose sur le dernier programme officiel (stable d'un sujet à
-    l'autre), pour ne pas repayer les programmes à chaque corrigé de la filière.
+    l'autre), pour ne pas repayer les programmes à chaque copie de la filière.
     Un .pdf part en bloc document (compte dans le plafond de 100 pages) ; tout
     autre format (.md/.txt) part en bloc texte, hors plafond et bien moins cher.
     """
@@ -41,7 +41,7 @@ class Document:
 
 
 class Provider(Protocol):
-    """Un fournisseur sait générer un corrigé à partir de documents + consignes."""
+    """Un fournisseur sait générer une copie à partir de documents + consignes."""
 
     name: str
     model: str

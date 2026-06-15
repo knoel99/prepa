@@ -1,4 +1,4 @@
-"""Génère un sujet d'entraînement inédit, son corrigé et sa notice.
+"""Génère un sujet d'entraînement inédit, sa copie IA de référence et sa notice.
 
 Réunit le moteur de génération (assemblage des documents, appel modèle, découpage des
 balises, écriture) et les spécifications par épreuve type X (Maths A / Maths B), avec le
@@ -87,7 +87,7 @@ def generer_sujet(
     effort: str = "high",
     suffixe: str = "",
 ) -> Path:
-    """Génère un sujet d'entraînement inédit avec son corrigé et sa notice."""
+    """Génère un sujet d'entraînement inédit avec sa copie IA de référence et sa notice."""
     provider = get_provider(provider_name)
     system = prompts.subject_system_prompt(commande.concours, commande.matiere, commande.filiere)
     instructions = prompts.subject_user_instructions(
@@ -105,13 +105,13 @@ def generer_sujet(
         )
 
     sujet_md = extract("sujet", texte)
-    corrige_md = extract("corrige", texte)
+    copie_md = extract("copie", texte)
     notice_md = extract("notice", texte)
 
     config.SUJETS_DIR.mkdir(parents=True, exist_ok=True)
     slug = commande.slug()
 
-    manquantes = [t for t, v in (("sujet", sujet_md), ("corrige", corrige_md),
+    manquantes = [t for t, v in (("sujet", sujet_md), ("copie", copie_md),
                                  ("notice", notice_md)) if not v]
     if manquantes:
         secours = config.SUJETS_DIR / f"sujet_{slug}_{nom}_brut.md"
@@ -127,11 +127,11 @@ def generer_sujet(
     if not sujet_md:
         print(f"[{nom}] Balise <sujet> introuvable : réponse brute écrite.")
 
-    sortie_corrige = None
-    if corrige_md:
-        sortie_corrige = config.SUJETS_DIR / f"corrige_sujet_{slug}_{nom}.md"
-        sortie_corrige.write_text(corrige_md, encoding="utf-8")
-        print(f"[{nom}] corrigé : {sortie_corrige}")
+    sortie_copie = None
+    if copie_md:
+        sortie_copie = config.SUJETS_DIR / f"copie_sujet_{slug}_{nom}.md"
+        sortie_copie.write_text(copie_md, encoding="utf-8")
+        print(f"[{nom}] copie IA de référence : {sortie_copie}")
 
     sortie_notice = None
     if notice_md:
@@ -139,7 +139,7 @@ def generer_sujet(
         sortie_notice.write_text(notice_md, encoding="utf-8")
         print(f"[{nom}] notice : {sortie_notice}")
 
-    _ecrire_meta_sujet(commande, nom, slug, res.meta, sortie_sujet, sortie_corrige,
+    _ecrire_meta_sujet(commande, nom, slug, res.meta, sortie_sujet, sortie_copie,
                        sortie_notice, len(sujet_md or texte), ecrire_journal=not suffixe)
     print(f"[{nom}] sujet : {sortie_sujet} ({len(sujet_md or texte)} caractères)")
     return sortie_sujet
@@ -151,7 +151,7 @@ def _ecrire_meta_sujet(
     slug: str,
     meta_run: dict,
     sujet: Path,
-    corrige: Path | None,
+    copie: Path | None,
     notice: Path | None,
     sujet_caracteres: int,
     ecrire_journal: bool = True,
@@ -175,7 +175,7 @@ def _ecrire_meta_sujet(
         **meta_run,
         "sorties": {
             "sujet": sujet.name,
-            "corrige": corrige.name if corrige else None,
+            "copie": copie.name if copie else None,
             "notice": notice.name if notice else None,
             "sujet_caracteres": sujet_caracteres,
         },

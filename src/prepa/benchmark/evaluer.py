@@ -11,7 +11,7 @@ Pare-feu : une copie de l'X se note uniquement avec un rapport X / X-ENS
 (data/sources/annales/x-ens_*) ; le script refuse tout autre rapport pour l'X.
 
 L'appel modèle passe par la couche llm (sortie structurée json_schema), comme la
-comparaison de corrigés — plus de client Anthropic dupliqué ici.
+comparaison de copies — plus de client Anthropic dupliqué ici.
 """
 
 from __future__ import annotations

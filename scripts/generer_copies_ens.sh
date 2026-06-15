@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Génère les corrigés des épreuves ENS (Maths C/D) présentes dans rapports-jury/.
+# Génère les copies IA (corrigés, rapport du jury injecté) des épreuves ENS (Maths C/D).
 # Prérequis : `prepa` installé (pip install -e .) et ANTHROPIC_API_KEY dans .env.
-# Usage : bash scripts/generer_corriges_ens.sh [--provider opus] [--effort high]
+# Usage : bash scripts/generer_copies_ens.sh [--provider opus] [--effort high]
 set -euo pipefail
 
 PROVIDER="${PROVIDER:-opus}"
@@ -37,7 +37,7 @@ run_ens() {
   fi
   echo
   echo "=== ENS $MATIERE $ANNEE ==="
-  prepa corriger \
+  prepa copie \
     --sujet     "$SUJET_PATH" \
     --rapport   "$RAPPORT_PATH" \
     --programme "$PROG_MPSI" \
@@ -55,4 +55,4 @@ run_ens x-ens_mp_maths_2021 2021_MP_ENS_SUJET_MATHS_C.pdf 2021_MP_ENS_RAPPORT_MA
 run_ens x-ens_mp_maths_2021 2021_MP_ENS_SUJET_MATHS_D.pdf 2021_MP_ENS_RAPPORT_MATHS_D.pdf "Maths D" 2021
 
 echo
-echo "Terminé. Corrigés dans data/generated/corriges/."
+echo "Terminé. Copies dans data/generated/corriges/."

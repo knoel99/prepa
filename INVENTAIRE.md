@@ -13,7 +13,7 @@ l'état local du corpus.
 
 ### Mathématiques A (XLSR/XLCR — épreuve commune X+ENS)
 
-| Année | Sujet | Rapport | Corrigé généré | Notes |
+| Année | Sujet | Rapport | Copie IA générée | Notes |
 |-------|-------|---------|----------------|-------|
 | 2010  | ✅    | ✅      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
 | 2011  | ✅    | ✅      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
@@ -39,7 +39,7 @@ l'état local du corpus.
 
 ### Mathématiques B (X uniquement)
 
-| Année | Sujet | Rapport | Corrigé généré | Notes |
+| Année | Sujet | Rapport | Copie IA générée | Notes |
 |-------|-------|---------|----------------|-------|
 | 2010  | ✅    | ✅      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
 | 2011  | 📝    | ❓      |                | Sujet : vmaths.fr — rapport sans URL au manifeste |
@@ -105,7 +105,7 @@ l'état local du corpus.
 
 ### Mathématiques C
 
-| Année | Sujet | Rapport | Corrigé généré | Notes |
+| Année | Sujet | Rapport | Copie IA générée | Notes |
 |-------|-------|---------|----------------|-------|
 | 2017  | ❌    | 📄      |                | Rapport inter-ENS dans x-ens_inter-ens/ |
 | 2019  | ❌    | ❌      |                | À collecter |
@@ -117,7 +117,7 @@ l'état local du corpus.
 
 ### Mathématiques D
 
-| Année | Sujet | Rapport | Corrigé généré | Notes |
+| Année | Sujet | Rapport | Copie IA générée | Notes |
 |-------|-------|---------|----------------|-------|
 | 2019  | ❌    | ❌      |                | À collecter |
 | 2020  | ✅    | ✅      |                | Prêt — `x-ens_mp_maths_2020/` |

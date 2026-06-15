@@ -1,7 +1,7 @@
-# Bilan — notation des corrigés (barème 6+1 /20) — X-ENS Maths A MP 2022
+# Bilan — notation des copies IA (barème 6+1 /20) — X-ENS Maths A MP 2022
 
 *Mesures initiales 2026-06-13. **Révisé 2026-06-15** (voir bannière). Chiffres :
-`data/generated/corriges/corrige_*.meta.json` (génération) et
+`data/generated/corriges/copie_*.meta.json` (génération) et
 `data/generated/evaluations/evaluation_*_juge-opus.json` (notation). Graphiques :
 `../data/generated/graphiques/*.png` (`prepa graphiques`). Barème détaillé : [`BAREME.md`](BAREME.md).*
 
@@ -43,7 +43,7 @@
   Plus une **note jury /20** (note simulée au concours). Doctrine complète : [`BAREME.md`](BAREME.md).
 - **Juge** : `opus` (`claude-opus-4-8`), `--effort high`, copies anonymisées.
 - **Échelle de préparation de l'« IA-candidat »** : quatre paliers **cumulatifs** (chacun reprend le
-  précédent et ajoute un cran). Documents injectés à la **génération** (`prepa corriger`) : **Sys** =
+  précédent et ajoute un cran). Documents injectés à la **génération** (`prepa copie`) : **Sys** =
   prompt système, **Prog** = programmes MPSI+MP, **Suj** = sujet, **Ann** = annales antérieures,
   **Rap** = rapport du jury.
 
@@ -51,7 +51,7 @@
 |------|--------------------------|------------------------|
 | `touriste` | L'IA touriste | Découvre le sujet le jour J, sans rien avoir préparé. |
 | `programme` | + le programme | A appris le programme, puis découvre le sujet. |
-| `annales` | + les annales | A appris le programme et s'est entraînée sur les annales (sujets, rapports et corrigés des années passées). |
+| `annales` | + les annales | A appris le programme et s'est entraînée sur les annales (sujets, rapports et copies IA des années passées). |
 | `jury` | + le rapport du jury | A appris le programme, s'est entraînée sur les annales et a lu le rapport de jury de l'épreuve qu'elle compose. |
 
 ## Résultats valides — `touriste` et `programme`
@@ -157,7 +157,7 @@ Tarifs $/Mtok : **opus 5/25, sonnet 3/15, haiku 1/5** (cache write 1,25×, read 
 vérifié au centime sur les méta opus. Sonnet/Haiku **générables** (`AnthropicProvider` étendu).
 
 **Spécificités Sonnet/Haiku (codées dans `AnthropicProvider`) :** plafond de sortie **64K** (vs 128K
-Opus) — la boucle de continuation recoud les corrigés plus longs (sonnet programme : 140k jetons en 3
+Opus) — la boucle de continuation recoud les copies plus longues (sonnet programme : 140k jetons en 3
 parties, sans perte) ; `xhigh`/`max` = **Opus seul** (Sonnet plafonne à `high`) ; **Haiku n'accepte
 ni `effort` ni `thinking:adaptive`** → réflexion à **budget fixe (16K)**.
 

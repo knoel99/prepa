@@ -2,7 +2,7 @@
 
 Les jobs longs (génération personnalisée « cours → solution », génération à la demande)
 tournent dans un worker séparé pour ne pas bloquer le web : le moteur `prepa` peut prendre
-plusieurs minutes par corrigé.
+plusieurs minutes par copie.
 """
 
 from __future__ import annotations

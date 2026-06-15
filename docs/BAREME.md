@@ -1,6 +1,6 @@
-# Barème d'évaluation des corrigés — doctrine X / X-ENS
+# Barème d'évaluation des copies IA — doctrine X / X-ENS
 
-> **Objet.** Proposer des critères et un barème pour **noter un corrigé comme le
+> **Objet.** Proposer des critères et un barème pour **noter une copie comme le
 > ferait un correcteur de l'X**, à partir de la doctrine réellement appliquée par
 > les jurys X / X-ENS. Remplace le jeu de 6 dimensions ad hoc actuel par un
 > barème calé sur les *rapports de jury*.

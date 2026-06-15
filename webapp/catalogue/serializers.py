@@ -2,45 +2,49 @@ from __future__ import annotations
 
 from rest_framework import serializers
 
-from .models import Corrige, Epreuve
+from .models import CopieIA, Epreuve
 
 
-class CorrigeSummarySerializer(serializers.ModelSerializer):
-    """Corrigé sans le contenu lourd — pour les listes."""
+class CopieSummarySerializer(serializers.ModelSerializer):
+    """Copie sans le contenu lourd — pour les listes."""
 
-    class Meta:
-        model = Corrige
-        fields = ("id", "provider", "model", "published", "cout_usd")
-
-
-class CorrigeDetailSerializer(serializers.ModelSerializer):
-    """Corrigé complet (contenu Markdown + audit) — pour la page d'une épreuve."""
+    type = serializers.CharField(read_only=True)
 
     class Meta:
-        model = Corrige
-        fields = ("id", "provider", "model", "published", "cout_usd",
-                  "contenu", "analyse", "meta")
+        model = CopieIA
+        fields = ("id", "type", "provider", "model", "published", "cout_usd")
+
+
+class CopieDetailSerializer(serializers.ModelSerializer):
+    """Copie complète (contenu Markdown + audit) — pour la page d'une épreuve."""
+
+    type = serializers.CharField(read_only=True)
+
+    class Meta:
+        model = CopieIA
+        fields = ("id", "type", "avec_rapport_jury", "provider", "model", "published",
+                  "cout_usd", "contenu", "analyse", "meta")
 
 
 class EpreuveListSerializer(serializers.ModelSerializer):
-    nb_corriges = serializers.IntegerField(source="corriges.count", read_only=True)
+    nb_copies = serializers.IntegerField(source="copies.count", read_only=True)
 
     class Meta:
         model = Epreuve
         fields = ("slug", "concours", "filiere", "matiere", "annee",
-                  "has_sujet", "has_rapport", "nb_corriges")
+                  "has_sujet", "has_rapport", "nb_copies")
 
 
 class EpreuveDetailSerializer(serializers.ModelSerializer):
-    """Détail d'une épreuve avec ses corrigés publiés (contenu inclus, gratuit)."""
+    """Détail d'une épreuve avec ses copies publiées (contenu inclus, gratuit)."""
 
-    corriges = serializers.SerializerMethodField()
+    copies = serializers.SerializerMethodField()
 
     class Meta:
         model = Epreuve
         fields = ("slug", "concours", "filiere", "matiere", "annee",
-                  "has_sujet", "has_rapport", "corriges")
+                  "has_sujet", "has_rapport", "copies")
 
-    def get_corriges(self, obj: Epreuve):
-        qs = obj.corriges.filter(published=True)
-        return CorrigeDetailSerializer(qs, many=True).data
+    def get_copies(self, obj: Epreuve):
+        qs = obj.copies.filter(published=True)
+        return CopieDetailSerializer(qs, many=True).data

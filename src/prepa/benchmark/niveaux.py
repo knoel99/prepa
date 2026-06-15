@@ -1,15 +1,15 @@
-"""Échelle de préparation de l'« IA-candidat » pour le benchmark de génération de corrigés.
+"""Échelle de préparation de l'« IA-candidat » pour le benchmark de génération de copies.
 
 Quatre paliers **cumulatifs**, du candidat qui découvre le sujet le jour J à celui qui a
 tout préparé. `composer()` produit, pour une épreuve cible, l'Epreuve et la liste de
-Document à passer à generation.corriger ; le harnais décide *quoi* injecter, generation
-décide *comment produire*.
+Document à passer à generation.produire_copie ; le harnais décide *quoi* injecter,
+generation décide *comment produire*.
 
 | Code        | Connaissance injectée (cumulative)                                          |
 |-------------|----------------------------------------------------------------------------|
 | `touriste`  | le sujet seul, sans instruction (modèle nu) — découvre le sujet le jour J  |
 | `programme` | a appris le programme (millésime cible), puis découvre le sujet            |
-| `annales`   | + s'est entraîné sur les annales (sujets, rapports, corrigés passés)       |
+| `annales`   | + s'est entraîné sur les annales (sujets, rapports, copies IA passées)     |
 | `jury`      | + a lu le rapport de jury de l'épreuve qu'il compose                        |
 
 Programme : celui du millésime cible uniquement (les annales passées servent d'exemples).
@@ -20,7 +20,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from .. import corpus
-from ..generation import Epreuve, corriger
+from ..generation import Epreuve, produire_copie
 from ..llm import Document
 
 NIVEAUX = ("touriste", "programme", "annales", "jury")
@@ -39,7 +39,7 @@ DESCRIPTION = {
     "touriste": "Découvre le sujet le jour J, sans rien avoir préparé.",
     "programme": "A appris le programme, puis découvre le sujet.",
     "annales": "A appris le programme et s'est entraînée sur les annales "
-               "(sujets, rapports et corrigés des années passées).",
+               "(sujets, rapports et copies IA des années passées).",
     "jury": "A appris le programme, s'est entraînée sur les annales et a lu "
             "le rapport de jury de l'épreuve qu'elle compose.",
 }
@@ -68,15 +68,15 @@ def _programmes_documents(programmes) -> list[Document]:
 
 def _annales_documents(concours, filiere, matiere, annee, programmes, sujet) -> list[Document]:
     """Socle cumulatif `annales` : programmes + annales antérieures (sujet, rapport,
-    notre corrigé) + sujet cible. Partagé par les niveaux `annales` et `jury`."""
+    notre copie IA) + sujet cible. Partagé par les niveaux `annales` et `jury`."""
     docs = _programmes_documents(programmes)
     for ante in corpus.annales_anterieures(matiere, annee):
         ref = f"{matiere} {ante.annee}"
         docs.append(Document(f"sujet_{ante.annee}", f"Sujet antérieur — {ref}", ante.sujet))
         docs.append(Document(f"rapport_{ante.annee}", f"Rapport antérieur — {ref}", ante.rapport))
-        corr = corpus.corrige_existant(concours, filiere, matiere, ante.annee)
+        corr = corpus.copie_existante(concours, filiere, matiere, ante.annee)
         if corr is not None:
-            docs.append(Document(f"corrige_{ante.annee}", f"Corrigé antérieur — {ref}", corr))
+            docs.append(Document(f"copie_{ante.annee}", f"Copie IA antérieure — {ref}", corr))
     docs.append(Document("sujet", f"Sujet — {concours} {matiere} {filiere} {annee}", sujet))
     return docs
 
@@ -115,7 +115,7 @@ def composer(niveau: str, concours: str, filiere: str, matiere: str, annee: int)
     return Plan(ep, docs, brut=False)
 
 
-def corriger_niveau(
+def produire_copie_niveau(
     niveau: str,
     concours: str,
     filiere: str,
@@ -126,11 +126,11 @@ def corriger_niveau(
     max_tokens: int = 64000,
     suffixe: str | None = None,
 ):
-    """Compose le niveau et lance la génération du corrigé (suffixe = _<niveau> par défaut)."""
+    """Compose le niveau et lance la génération de la copie (suffixe = _<niveau> par défaut)."""
     plan = composer(niveau, concours, filiere, matiere, annee)
     suf = f"_{niveau}" if suffixe is None else suffixe
     print(f"[niveau {niveau}] {_LIBELLE[niveau]} — {concours} {matiere} {filiere} {annee}")
-    return corriger(
+    return produire_copie(
         plan.epreuve,
         provider_name=provider_name,
         max_tokens=max_tokens,
