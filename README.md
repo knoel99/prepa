@@ -35,13 +35,13 @@ prepa/
 │   ├── corpus/             # 1. scraping reproductible + index + millésime → programme
 │   ├── conversion/         # 2. PDF → Markdown (OCR Mistral), appelable à la volée
 │   ├── generation/         # 3. moteur de production : corrigés ET sujets
-│   ├── benchmark/          # 4. mesure : niveaux N0..N3, comparer, evaluer, campagne
+│   ├── benchmark/          # 4. mesure : niveaux touriste..jury, comparer, evaluer, campagne
 │   ├── llm/                # couche d'appel Claude (Opus 4.8 / Fable 5) + sortie structurée
 │   └── prompts/            # prompts de correction et de génération
 ├── data/
 │   ├── sources/            # entrées : annales/ (sujets + rapports), programmes/
 │   └── generated/          # sorties : corriges/, sujets/, evaluations/, graphiques/
-├── docs/                   # doctrine (BAREME.md) et conclusions de campagne
+├── docs/                   # doctrine (BAREME.md) + bilan (BILAN.md)
 └── scripts/                # lanceurs : generer_corriges_*.sh, corrige_to_pdf.py
 ```
 
@@ -53,7 +53,7 @@ les programmes officiels (publics) et les README le sont.
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -e ".[ocr,viz]"   # extras : ocr (conversion PDF→MD), viz (figures de campagne)
+pip install -e ".[ocr,viz,providers]"   # ocr (PDF→MD), viz (figures), providers (fournisseurs compatibles OpenAI)
 cp .env.example .env          # puis renseignez ANTHROPIC_API_KEY (+ MISTRAL_API_KEY pour l'OCR)
 ```
 
@@ -88,14 +88,14 @@ Le plus simple : laisser le corpus résoudre sujet, rapport et programme (du bon
 à partir de la matière et de l'année.
 
 ```bash
-prepa corriger --niveau N3 \
+prepa corriger --niveau jury \
   --concours X-ENS --filiere MP --matiere "Maths A" --annee 2022 \
   --provider opus --effort high
 ```
 
-`--niveau` choisit la **connaissance injectée** (voir [Benchmark](#benchmark)) ; `N3` =
-documentation complète (programme + sujet + rapport). On peut aussi passer les documents
-explicitement avec `--sujet`, `--rapport`, `--programme` (sans `--niveau`).
+`--niveau` choisit le **niveau de préparation de l'IA-candidat** (voir [Benchmark](#benchmark)) ;
+`jury` = documentation complète (programme + annales + rapport du jury). On peut aussi passer
+les documents explicitement avec `--sujet`, `--rapport`, `--programme` (sans `--niveau`).
 
 Deux fichiers sont écrits dans `data/generated/corriges/` (Markdown, maths en LaTeX) :
 
@@ -159,14 +159,15 @@ X / X-ENS.
 
 ## Benchmark
 
-Le package `benchmark` mesure les modèles selon une **échelle de connaissance injectée** :
+Le package `benchmark` mesure les modèles selon une **échelle de préparation de l'IA-candidat**
+(quatre paliers **cumulatifs** : chacun reprend le précédent et ajoute un cran de préparation) :
 
-| Niveau | Connaissance fournie |
-|--------|----------------------|
-| `N0` | le sujet seul (modèle nu) |
-| `N1` | programme (millésime) + sujet |
-| `N2` | N1 + annales antérieures (sujets, rapports, corrigés générés) |
-| `N3` | N2 + le rapport du jury du sujet étudié |
+| Code | Préparation de l'IA-candidat (cumulative) |
+|------|-------------------------------------------|
+| `touriste` | Découvre le sujet le jour J, sans rien avoir préparé. |
+| `programme` | A appris le programme, puis découvre le sujet. |
+| `annales` | A appris le programme et s'est entraînée sur les annales (sujets, rapports et corrigés des années passées). |
+| `jury` | A appris le programme, s'est entraînée sur les annales et a lu le rapport de jury de l'épreuve qu'elle compose. |
 
 ```bash
 prepa campagne --plan     # affiche la matrice modèle × niveau × effort
@@ -175,32 +176,41 @@ prepa comparer --corrige opus=A.md --corrige fable=B.md --sujet … --rapport �
 prepa graphiques          # figures dans data/generated/graphiques/ (extra viz)
 ```
 
-### Benchmark de *capacité* (réponses fermées, correction déterministe)
-
-`campagne`/`comparer`/`evaluer` mesurent la **qualité d'un corrigé** via un **juge-LLM**
-(subjectif, biais de juge assumé). `prepa capacite` mesure la **capacité brute du modèle**
-sur des problèmes **à réponse fermée**, corrigés **sans juge** par confrontation à une
-vérité-terrain (façon *Humanity's Last Exam*) — le modèle est interrogé **nu** (N0) et doit
-conclure par `\boxed{...}`.
-
-```bash
-prepa capacite --jeu data/sources/capacite/echantillon.jsonl --plan         # plan, sans API
-prepa capacite --jeu data/sources/capacite/echantillon.jsonl \
-  --provider opus --provider fable --effort low                             # exécute (API)
-prepa capacite --jeu data/sources/capacite/echantillon.jsonl --regrade      # re-corrige, 0 API
-```
-
-Quatre règles de correction (`numeric`, `expr` symbolique via sympy, `exact`, `choix`),
-extra `[capacite]` (sympy). Format de jeu et garde-fous (droits, contamination) :
-`data/sources/capacite/README.md`. Grader pur et testé : `src/prepa/benchmark/grader.py`
-(`pytest tests/test_grader.py`, sans API). Sorties : `data/generated/capacite/<jeu>/`
-(leaderboard + exactitude par type + détail par question).
+Les graphiques sont pilotés par les `evaluation_*.json` de `prepa evaluer` (barème 6+1 /20,
+fidélité en axe séparé, points reliés selon l'effort). Synthèse à jour : `docs/BILAN.md`.
 
 ## Modèles et réglages
 
+**Claude (Anthropic)** — natif, PDF envoyés tels quels :
+
 - `--provider opus` → `claude-opus-4-8` (par défaut)
-- `--provider fable` → `claude-fable-5`
-- `--effort` → `low | medium | high | xhigh | max` (défaut `high`)
+- `--provider sonnet` → `claude-sonnet-4-6` (sortie 64K ; pas de `xhigh`/`max`)
+- `--provider haiku` → `claude-haiku-4-5` (sortie 64K ; **n'accepte ni `effort` ni `thinking:adaptive`** → réflexion à budget fixe)
+- `--provider fable` → `claude-fable-5` (⚠️ API de génération plus disponible ; corrigés existants conservés et toujours *notables*, le juge étant opus)
+
+**Compatibles OpenAI** (extra `providers` ; clé propre à chaque fournisseur dans `.env`) — atteints via le SDK `openai` (un `base_url` par fournisseur). N'ayant pas d'API PDF native, **leurs PDF sont d'abord convertis en Markdown par Mistral OCR** (extra `ocr`, `MISTRAL_API_KEY`) puis injectés en texte.
+
+Chaque distributeur a **trois paliers raisonneurs** (comme `haiku`/`sonnet`/`opus` chez Claude) : `--provider <fournisseur>-small | -medium | -large`. Le nom nu vaut le palier `-large` (flagship). Tous activent la réflexion (max sur le `-large`).
+
+| `--provider` (clé `.env`) | small | medium | large (= nom nu) |
+|---|---|---|---|
+| `openai` (`OPENAI_API_KEY`) | `gpt-5.4-nano` | `gpt-5.4-mini` | `gpt-5.5` (effort `xhigh`) |
+| `gemini` (`GEMINI_API_KEY`) | `gemini-3.1-flash-lite` | `gemini-3.5-flash` | `gemini-3.1-pro-preview` |
+| `mistral` (`MISTRAL_API_KEY`) | `mistral-small-latest` | `mistral-medium-latest` | `magistral-medium-latest` |
+| `deepseek` (`DEEPSEEK_API_KEY`) | `deepseek-v4-flash` | `deepseek-v4-pro` (high) | `deepseek-v4-pro` (max) |
+| `zai` (`ZAI_API_KEY`) | `glm-5-turbo` | `glm-5.1` | `glm-5.2` |
+| `nvidia` (`NVIDIA_API_KEY`) | Nemotron-3 Nano | Super | Ultra (coût `n/d`) |
+| `kimi` (`MOONSHOT_API_KEY`) | `kimi-k2.5` | `kimi-k2.6` | `kimi-k2.7-code` |
+
+Deux variantes supplémentaires (comme `opus-fast`/`fable` chez Claude) :
+
+- `--provider openai-pro` → **`gpt-5.5-pro`** (réflexion maximale). ⚠️ Servi par l'**API Responses non streamée** (réponse en plusieurs minutes possible) ; chemin dédié dans le provider, pas de suivi en direct. Tarif 30 / 180 $/Mtok.
+- `--provider deepseek-r1` → **`deepseek/deepseek-r1-0528`** via **OpenRouter** (`OPENROUTER_API_KEY`) — R1 n'est plus servi par l'API DeepSeek officielle (l'alias `deepseek-reasoner` route désormais vers V4-flash).
+
+Chaque modèle de palier est surchargeable par `.env` : `PREPA_MODEL_<FOURNISSEUR>_<PALIER>` (ex. `PREPA_MODEL_OPENAI_PRO=gpt-5.5-pro`, `PREPA_MODEL_DEEPSEEK_R1=deepseek/deepseek-r1`).
+
+- `--effort` → `low | medium | high | xhigh | max` (défaut `high`) ; `xhigh`/`max` réservés à Opus côté Claude, et ramenés à `high` sur les modèles compatibles OpenAI qui exposent `reasoning_effort` (openai, gemini ; ignoré ailleurs).
+- Sortie plafonnée par modèle ; la boucle de continuation recoud les corrigés plus longs. Comparatif des modèles × niveaux : `docs/BILAN.md`.
 
 En fin de génération le provider affiche le temps et le coût. Exemple :
 

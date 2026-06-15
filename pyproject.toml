@@ -20,6 +20,9 @@ dev = ["ruff>=0.6", "pytest>=8.0"]
 ocr = ["mistralai>=1.5", "pypdf>=4.0"]   # conversion PDF → MD (prepa.conversion)
 viz = ["matplotlib>=3.7"]                # figures de campagne (prepa.benchmark.graphiques)
 capacite = ["sympy>=1.12"]               # grading symbolique/numérique (prepa.benchmark.capacite)
+# Fournisseurs compatibles OpenAI (openai, gemini, mistral, deepseek, zai, nvidia, kimi).
+# Le SDK `openai` les atteint tous via base_url ; les PDF passent par l'OCR (extra `ocr`).
+providers = ["openai>=1.66", "mistralai>=1.5", "pypdf>=4.0"]
 
 [project.scripts]
 prepa = "prepa.cli:main"

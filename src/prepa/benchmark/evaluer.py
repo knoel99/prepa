@@ -124,9 +124,9 @@ retrouver dans le crédit de sa question.
 </methode>
 
 <exemples>
-<exemple>Q1a — la copie justifie l'existence d'une borne supérieure puis l'utilise comme
-un maximum, sans compacité ni continuité pour l'atteinte → credit: partiel, motif :
-« justification lacunaire : l'atteinte de la borne n'est pas établie ».</exemple>
+<exemple>Q2 — la copie dérive sous le signe intégral sans vérifier l'hypothèse de
+domination du théorème invoqué → credit: partiel, motif : « justification lacunaire :
+hypothèse du théorème non vérifiée au point d'emploi ».</exemple>
 <exemple>Q3 — récurrence complète : initialisation, hérédité avec hypothèses citées,
 conclusion → credit: plein.</exemple>
 <exemple>Q5 — le résultat annoncé est correct mais tombe du ciel (« on voit que… »),
@@ -247,8 +247,8 @@ def score_qualite(criteres: list[dict]) -> float:
 # --- Assemblage des documents (via la couche llm) ------------------------------------------
 
 
-def _documents(programmes: list[Path], sujet: Path, rapport: Path | None, copie: Path,
-               label: str) -> list[Document]:
+def _documents(programmes: list[Path], sujet: Path, rapport: Path | None,
+               copie: Path) -> list[Document]:
     docs: list[Document] = []
     for n, prog in enumerate(programmes):
         docs.append(Document(f"programme_{prog.stem}", f"Programme officiel — {prog.stem}",
@@ -256,7 +256,9 @@ def _documents(programmes: list[Path], sujet: Path, rapport: Path | None, copie:
     docs.append(Document("sujet", "Sujet de l'épreuve", sujet))
     if rapport is not None:
         docs.append(Document("rapport_jury", "Rapport du jury de l'épreuve", rapport))
-    docs.append(Document("copie", f"Copie à noter — {label}", copie))
+    # Copie ANONYME : le juge ne doit pas savoir quel modèle ni quelle configuration l'a
+    # produite (le `label` ne sert qu'aux noms de fichiers de sortie). Pas de fuite ici.
+    docs.append(Document("copie", "Copie à noter (anonyme)", copie))
     return docs
 
 
@@ -396,7 +398,7 @@ def main(argv: list[str] | None = None) -> int:
     avec_rapport = args.rapport is not None
     label = (args.label or args.copie.stem).replace(" ", "-")
     system = systeme(args.concours, args.matiere, args.filiere, avec_rapport)
-    docs = _documents(args.programmes, args.sujet, args.rapport, args.copie, label)
+    docs = _documents(args.programmes, args.sujet, args.rapport, args.copie)
     schema = construire_schema(avec_rapport)
 
     provider = get_provider(args.juge)

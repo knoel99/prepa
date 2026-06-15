@@ -1,0 +1,86 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+> Le projet, sa doctrine et sa documentation sont en **français** — écris le code, les commentaires et les commits en français pour rester cohérent.
+
+## Objet
+
+`prepa` génère des **corrigés de sujets de concours** (et des sujets d'entraînement), ancrés sur les **rapports de jury** et les **programmes officiels**, via l'API Claude. Principe central : on injecte au modèle le sujet, le rapport de jury de la même épreuve et le programme du bon millésime ; il rédige un corrigé qui suit la numérotation du sujet, n'emploie que des outils au programme, et tient compte des attentes du jury.
+
+Corpus de référence : **X / X-ENS, filière MP, 2010–2024** (Maths A, Maths B, Physique, Informatique A). **Pare-feu doctrinal** : une copie/épreuve de l'X ne se note ou ne se référence qu'avec du matériau X / X-ENS — jamais une autre banque (Centrale, Mines…).
+
+## Commandes
+
+```bash
+# Installation (extras : ocr = conversion PDF→MD, viz = figures de campagne)
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev,ocr,viz,providers]"   # providers = fournisseurs compatibles OpenAI
+cp .env.example .env          # ANTHROPIC_API_KEY (+ MISTRAL_API_KEY pour l'OCR)
+
+# Lint (seul outillage qualité configuré ; ligne 100, src=["src"])
+ruff check src
+ruff format src
+
+# CLI — un dispatcher unique `prepa <commande>` (voir src/prepa/cli.py)
+prepa corpus --status                          # inventaire du corpus sans télécharger
+prepa convert --batch                          # OCR tous les PDF programmes sans .md
+prepa corriger --niveau jury --concours X-ENS --filiere MP --matiere "Maths A" \
+    --annee 2022 --provider opus --effort high
+prepa generer-sujet --epreuve A --annee 2024 --theme "réduction des endomorphismes"
+prepa evaluer --copie c.md --sujet s.pdf --rapport r.pdf --concours X-ENS --filiere MP \
+    --matiere "Maths A" --annee 2022
+prepa campagne --plan                          # matrice modèle × niveau × effort
+prepa graphiques                               # figures dans data/generated/graphiques/
+bash scripts/generer_corriges_x.sh --matiere "Maths A"   # génération en lot
+```
+
+> **Pas de suite de tests** dans le dépôt (`pytest` est déclaré en extra `dev` mais aucun `test_*.py` projet n'existe). La validation se fait par exécution CLI réelle et relecture des fichiers `analyse_*.md` produits.
+
+## Architecture
+
+Tout ce qui est **importé** vit sous `src/prepa/` ; `scripts/` ne contient que des lanceurs minces. Quatre packages fonctionnels + deux couches partagées :
+
+| Package | Rôle |
+|---------|------|
+| `corpus/` | Scraping reproductible du corpus, index, et résolution **millésime → programme** et **matière+année → sujet/rapport** |
+| `conversion/` | PDF → Markdown via **Mistral OCR**, mémoïsé, appelé à la volée si un `.md` manque |
+| `generation/` | Moteur de production : **corrigés** (`corrige.py`) **et sujets** (`sujet.py`) |
+| `benchmark/` | Mesure : échelle de préparation `touriste..jury`, `comparer`, `evaluer` (barème X), `campagne`, `graphiques` |
+| `llm/` | Couche d'appel — `AnthropicProvider` (Claude) **et** `OpenAICompatibleProvider` (OpenAI, Gemini, Mistral, DeepSeek, Z.AI, NVIDIA, Kimi), derrière un contrat `Provider` commun |
+| `prompts/` | Prompts de correction et de génération |
+
+`config.py` est le **point de vérité unique des chemins** (tout sous `data/`) et des modèles par défaut. `cli.py` ne fait que router vers le `main(argv)` de chaque module — chaque sous-commande parse ses propres arguments.
+
+### Flux de génération d'un corrigé
+1. `--niveau` résout sujet/rapport/programmes via `corpus` (`benchmark.niveaux.composer` → un `Plan`) ; sinon les documents sont passés explicitement.
+2. `generation.corriger` construit un `Epreuve` et appelle le provider.
+3. Le provider met les **documents en tête** du message (`<document><source>…`), tâche après ; pose deux points de **cache** (système stable + après le dernier programme).
+4. Deux fichiers écrits dans `data/generated/corriges/` : `corrige_<slug>_<provider>.md` (à publier) et `analyse_<slug>_<provider>.md` (audit question→jury, pour relecture).
+
+### Échelle de préparation de l'IA-candidat (benchmark)
+Quatre paliers **cumulatifs** : `touriste` sujet seul (modèle nu) · `programme` + le programme · `annales` + les annales antérieures (sujets, rapports, corrigés générés) · `jury` = le palier `annales` **+** le rapport du jury du sujet étudié. C'est le levier expérimental principal. **Révision 2026-06-15** : annales Maths A 2010–2021 téléchargées et `jury` rendu réellement cumulatif (avant, faute d'annales sur disque, `annales`≡`programme` et `jury` ne portait que le rapport) → les conclusions `annales`/`jury` de `docs/BILAN.md` (dont « sonnet `jury` ≈ opus à ~60 % du coût ») sont **à régénérer** ; seuls `touriste`/`programme` sont à jour.
+
+### Couche LLM — points à connaître (`llm/`)
+Deux familles de fournisseurs derrière le même contrat `Provider` (`llm/base.py`) ; `get_provider(name)` route vers l'une ou l'autre.
+
+**Anthropic (`llm/anthropic_provider.py`)**
+- **Une seule classe** `AnthropicProvider(variant=...)` pour toutes les variantes Claude : `opus` (`claude-opus-4-8`, défaut), `opus-fast` (même modèle, `speed="fast"` via namespace `beta` + header `fast-mode-2026-02-01`, tarif 2×), `fable` (API de génération **plus disponible** ; corrigés existants conservés et notables), `sonnet` (`claude-sonnet-4-6`), `haiku` (`claude-haiku-4-5`).
+- **Effort** `low|medium|high|xhigh|max` (défaut `high`) via `output_config.effort` ; `xhigh`/`max` réservés à Opus. **Haiku** n'accepte **ni effort ni thinking adaptatif** → budget de réflexion fixe.
+- **Plafond de sortie** par variante (Opus/Fable 128K, Sonnet/Haiku 64K) ; `max_tokens` y est borné. Une **boucle de continuation** (`_MAX_PARTIES`=6) recoud les réponses tronquées (`stop=max_tokens`).
+- **Streaming obligatoire** (le SDK lève au-delà de 64K en non-streamé). Coût/durée affichés en fin de génération.
+- **API PDF d'Anthropic plafonnée à 100 pages/requête** → les programmes (le MPSI seul fait 99 p.) sont envoyés en **bloc texte `.md`** (sortie OCR), hors quota de pages ; sujet et rapport restent en PDF (≤ 20 p.).
+
+**Compatibles OpenAI (`llm/openai_compat.py`, extra `providers`)**
+- **Une seule classe** `OpenAICompatibleProvider(variant)`, paramétrée par le registre `VARIANTES`, avec **3 paliers raisonneurs par distributeur** (`-small`/`-medium`/`-large`, le nom nu = `-large`), à la manière de Claude haiku/sonnet/opus : `openai` (gpt-5.4-nano/mini, gpt-5.5), `gemini` (3.1-flash-lite, 3.5-flash, 3.1-pro-preview), `mistral` (small-4, medium-3.5, magistral-medium), `deepseek` (v4-flash, v4-pro@high, v4-pro@max), `zai` (glm-5-turbo, glm-5.1, glm-5.2), `nvidia` (Nemotron-3 Nano/Super/Ultra), `kimi` (k2.5, k2.6, k2.7-code). Deux variantes en plus (façon opus-fast/fable) : `openai-pro` (gpt-5.5-pro, **API Responses non streamée** → `_generate_responses`) et `deepseek-r1` (R1 retiré de l'API DeepSeek → servi via **OpenRouter**, clé `OPENROUTER_API_KEY`). Tous parlent l'API *chat completions* d'OpenAI → atteints via le SDK `openai` en changeant `base_url` + clé (`OPENAI_API_KEY`, `GEMINI_API_KEY`, `MISTRAL_API_KEY`, `DEEPSEEK_API_KEY`, `ZAI_API_KEY`, `NVIDIA_API_KEY`, `MOONSHOT_API_KEY`). Modèles surchargeables par `.env` (`PREPA_MODEL_<FOURNISSEUR>_<PALIER>`) ; tarifs/plafonds/modes de réflexion dans le registre.
+- **Pas d'API PDF native universelle** → les PDF (sujet, rapport) sont **convertis en Markdown via Mistral OCR** (`conversion.to_markdown`, mémoïsé) puis injectés en texte ; les `.md`/`.txt` (programmes) passent tels quels. Aucune page PDF n'atteint ces modèles ⇒ extra `ocr` requis (clé `MISTRAL_API_KEY`).
+- **Réflexion** activée selon le fournisseur (champs `Variante`) : `reasoning_effort` borné par `max_effort` (OpenAI/Gemini ; le `-large` d'OpenAI monte à `xhigh`), `force_effort` imposé (paliers DeepSeek : pro@high vs pro@max), ou champ `thinking`/`chat_template_kwargs.enable_thinking` via `extra_body` (GLM, Kimi, Nemotron). `xhigh`/`max` du projet sont ramenés au plafond du modèle. **Pas de cache de prompt** (`cache_after` ignoré). Même **boucle de continuation** sur `finish_reason == "length"`. Coût `None` (affiché `n/d`) quand le tarif est inconnu (ex. nvidia, facturé en crédits).
+
+### Millésimes (réforme 2021)
+Programme **2013** pour les sessions ≤ `config.MILLESIME_BASCULE` (2022), **2021** au-delà. `corpus.millesime.programme_pour_annee()` choisit automatiquement, avec repli sur 2013 si le 2021 manque.
+
+## Données et versionnement
+`data/sources/` = entrées (`annales/` sujets+rapports, `programmes/`) ; `data/generated/` = sorties (`corriges/`, `sujets/`, `evaluations/`, `graphiques/`). Les **PDF d'annales et les sorties générées ne sont pas versionnés** (`.gitignore`) ; les programmes officiels (publics), les README, et la doctrine (`docs/BAREME.md`, `docs/BILAN.md`) le sont. État détaillé du corpus : `INVENTAIRE.md`.
+
+## Doctrine de notation
+`prepa evaluer` note sur une grille **6+1 critères /20** calée sur les rapports X/X-ENS (`docs/BAREME.md`), produit une note jury `/20` + un score qualité `/20`. Effet de plafond connu : les meilleurs modèles saturent tous ~20/20, l'axe qualité ne discrimine plus (cf. `graphiques.py` et `docs/BILAN.md`).

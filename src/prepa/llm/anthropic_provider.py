@@ -33,7 +33,27 @@ _Q_AUDIT = re.compile(r"(?m)^\|\s*([0-9]+[a-zA-Z]?)\s*\|")
 # Tarif USD par million de jetons (entrée, sortie). Cache : écriture 1,25×, lecture 0,1×.
 # « opus-fast » = Opus 4.8 en mode priorité (speed="fast"), facturé 2× le standard
 # (doc officielle « Fast mode pricing ») ; les multiplicateurs de cache se cumulent par-dessus.
-_PRIX = {"opus": (5.0, 25.0), "opus-fast": (10.0, 50.0), "fable": (10.0, 50.0)}
+_PRIX = {
+    "opus": (5.0, 25.0), "opus-fast": (10.0, 50.0), "fable": (10.0, 50.0),
+    "sonnet": (3.0, 15.0), "haiku": (1.0, 5.0),
+}
+
+# Plafond de sortie par variante (jetons). Opus/Fable : 128K ; Sonnet/Haiku : 64K.
+# On y borne max_tokens dans generate() ; la boucle de continuation recoud les corrigés
+# plus longs qu'une seule réponse.
+_MAX_SORTIE = {
+    "opus": 128_000, "opus-fast": 128_000, "fable": 128_000,
+    "sonnet": 64_000, "haiku": 64_000,
+}
+
+# Variantes acceptant le paramètre d'effort (output_config.effort) ; Haiku 4.5 ne le
+# prend pas (un seul régime de réflexion).
+_EFFORT_OK = {"opus", "opus-fast", "fable", "sonnet"}
+
+# Réflexion : Opus/Fable/Sonnet acceptent le mode adaptatif ; Haiku 4.5 ne le supporte
+# pas (« adaptive thinking is not supported on this model ») → réflexion à budget fixe.
+_THINKING_ADAPTATIF = {"opus", "opus-fast", "fable", "sonnet"}
+_HAIKU_BUDGET = 16_000
 
 # Plafonds de l'API PDF d'Anthropic.
 MAX_PDF_PAGES = 100
@@ -58,6 +78,10 @@ class AnthropicProvider:
         elif variant == "opus-fast":
             # Même modèle qu'Opus, mais servi en mode priorité (sortie plus rapide).
             self.name, self.model, self.speed = "opus-fast", config.ANTHROPIC_MODEL, "fast"
+        elif variant == "sonnet":
+            self.name, self.model, self.speed = "sonnet", config.SONNET_MODEL, "standard"
+        elif variant == "haiku":
+            self.name, self.model, self.speed = "haiku", config.HAIKU_MODEL, "standard"
         else:
             self.name, self.model, self.speed = "opus", config.ANTHROPIC_MODEL, "standard"
         self._client = anthropic.Anthropic()
@@ -150,18 +174,29 @@ class AnthropicProvider:
         output_schema: dict | None = None,
     ) -> GenerationResult:
         content = self._build_content(documents, instructions)
-        # output_config porte l'effort, et le format JSON Schema en sortie structurée
-        # (utilisé par les juges du benchmark : évaluation /20, comparaison de corrigés).
-        output_config: dict = {"effort": effort}
+        # Borne max_tokens au plafond de sortie du modèle (Sonnet/Haiku : 64K).
+        max_tokens = min(max_tokens, _MAX_SORTIE.get(self.name, 64_000))
+        # output_config porte l'effort (si le modèle le gère) et le format JSON Schema en
+        # sortie structurée (juges du benchmark : évaluation /20, comparaison de corrigés).
+        output_config: dict = {}
+        if self.name in _EFFORT_OK:
+            output_config["effort"] = effort
         if output_schema is not None:
             output_config["format"] = {"type": "json_schema", "schema": output_schema}
+        # display="summarized" rend la phase de réflexion visible (suivi en direct).
+        if self.name in _THINKING_ADAPTATIF:
+            thinking = {"type": "adaptive", "display": "summarized"}
+        else:
+            # Haiku : pas d'adaptatif → réflexion à budget fixe (< max_tokens).
+            thinking = {"type": "enabled", "display": "summarized",
+                        "budget_tokens": min(_HAIKU_BUDGET, max_tokens - 1)}
         base_kwargs = dict(
             model=self.model,
             max_tokens=max_tokens,
-            # display="summarized" rend la phase de réflexion visible (suivi en direct).
-            thinking={"type": "adaptive", "display": "summarized"},
-            output_config=output_config,
+            thinking=thinking,
         )
+        if output_config:
+            base_kwargs["output_config"] = output_config
         # Prompt système optionnel : absent pour le niveau « brut » (modèle nu, sujet seul).
         if system:
             base_kwargs["system"] = [
