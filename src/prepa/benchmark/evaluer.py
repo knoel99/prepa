@@ -124,9 +124,9 @@ retrouver dans le crédit de sa question.
 </methode>
 
 <exemples>
-<exemple>Q1a — la copie justifie l'existence d'une borne supérieure puis l'utilise comme
-un maximum, sans compacité ni continuité pour l'atteinte → credit: partiel, motif :
-« justification lacunaire : l'atteinte de la borne n'est pas établie ».</exemple>
+<exemple>Q2 — la copie dérive sous le signe intégral sans vérifier l'hypothèse de
+domination du théorème invoqué → credit: partiel, motif : « justification lacunaire :
+hypothèse du théorème non vérifiée au point d'emploi ».</exemple>
 <exemple>Q3 — récurrence complète : initialisation, hérédité avec hypothèses citées,
 conclusion → credit: plein.</exemple>
 <exemple>Q5 — le résultat annoncé est correct mais tombe du ciel (« on voit que… »),
