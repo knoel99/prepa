@@ -72,7 +72,6 @@ class Migration(migrations.Migration):
                         blank=True, decimal_places=4, max_digits=8, null=True
                     ),
                 ),
-                ("storage_key", models.CharField(blank=True, max_length=255)),
                 ("published", models.BooleanField(default=True)),
                 ("created_at", models.DateTimeField(auto_now_add=True)),
                 ("updated_at", models.DateTimeField(auto_now=True)),
