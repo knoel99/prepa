@@ -2,7 +2,7 @@
 
 Lecture intégrale par variables d'environnement (12-factor), avec des replis sûrs pour
 le développement local (SQLite, SECRET_KEY de dev). En production sur Render, fournir
-DATABASE_URL, REDIS_URL, DJANGO_SECRET_KEY, DJANGO_ALLOWED_HOSTS, et les secrets IA/Stripe.
+DATABASE_URL, DJANGO_SECRET_KEY, DJANGO_ALLOWED_HOSTS, et les secrets IA/Stripe.
 """
 
 from __future__ import annotations
@@ -22,9 +22,7 @@ def _env_bool(name: str, default: bool = False) -> bool:
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "dev-insecure-key-change-in-prod")
 DEBUG = _env_bool("DJANGO_DEBUG", default=True)
 ALLOWED_HOSTS = [h for h in os.getenv("DJANGO_ALLOWED_HOSTS", "*").split(",") if h]
-CSRF_TRUSTED_ORIGINS = [
-    o for o in os.getenv("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",") if o
-]
+CSRF_TRUSTED_ORIGINS = [o for o in os.getenv("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",") if o]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -99,9 +97,6 @@ STORAGES = {
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-# Lecture du catalogue gratuite et publique (permission par défaut : AllowAny) ; les vues
-# du plan payant (tuteur) imposent IsAuthenticated localement. Authentification par session
-# (front même origine) — le webhook Stripe est une vue Django hors DRF, donc hors CSRF/session.
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "rest_framework.authentication.SessionAuthentication",

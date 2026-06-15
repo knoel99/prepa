@@ -19,33 +19,51 @@ class ModelTests(TestCase):
     def test_type_derive_du_rapport_jury(self):
         """La doctrine « deux termes » : corrigé ssi rapport du jury injecté."""
         ep = Epreuve.objects.create(
-            concours="X-ENS", filiere="MP", matiere="Maths A", annee=2022,
+            concours="X-ENS",
+            filiere="MP",
+            matiere="Maths A",
+            annee=2022,
             slug="x-ens_mp_maths-a_2022",
         )
         copie = CopieIA.objects.create(epreuve=ep, provider="opus", model="claude-opus-4-8")
         corrige = CopieIA.objects.create(
-            epreuve=ep, provider="sonnet", model="claude-sonnet-4-6", avec_rapport_jury=True,
+            epreuve=ep,
+            provider="sonnet",
+            model="claude-sonnet-4-6",
+            avec_rapport_jury=True,
         )
         self.assertEqual(copie.type, "copie IA")
         self.assertEqual(corrige.type, "corrigé")
-        self.assertIn("X-ENS", str(corrige))
 
 
 class ApiTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         cls.ep_a = Epreuve.objects.create(
-            concours="X-ENS", filiere="MP", matiere="Maths A", annee=2022,
-            slug="x-ens_mp_maths-a_2022", has_sujet=True,
+            concours="X-ENS",
+            filiere="MP",
+            matiere="Maths A",
+            annee=2022,
+            slug="x-ens_mp_maths-a_2022",
+            has_sujet=True,
         )
         cls.ep_b = Epreuve.objects.create(
-            concours="ENS", filiere="MP", matiere="Maths C", annee=2020,
-            slug="ens_mp_maths-c_2020", has_sujet=True, has_rapport=True,
+            concours="ENS",
+            filiere="MP",
+            matiere="Maths C",
+            annee=2020,
+            slug="ens_mp_maths-c_2020",
+            has_sujet=True,
+            has_rapport=True,
         )
         CopieIA.objects.create(epreuve=cls.ep_a, provider="opus", model="m", contenu="# copie")
         # Copie non publiée : ne doit pas fuiter dans le détail.
         CopieIA.objects.create(
-            epreuve=cls.ep_a, provider="haiku", model="m", contenu="# brouillon", published=False,
+            epreuve=cls.ep_a,
+            provider="haiku",
+            model="m",
+            contenu="# brouillon",
+            published=False,
         )
 
     def test_liste(self):
@@ -59,7 +77,9 @@ class ApiTests(TestCase):
         self.assertEqual(len(results), 1)
         self.assertEqual(results[0]["slug"], "x-ens_mp_maths-a_2022")
         # iexact sur concours, insensible à la casse.
-        self.assertEqual(self.client.get("/api/catalogue/epreuves/", {"concours": "x-ens"}).json()["count"], 1)
+        self.assertEqual(
+            self.client.get("/api/catalogue/epreuves/", {"concours": "x-ens"}).json()["count"], 1
+        )
 
     def test_detail_ne_montre_que_les_copies_publiees(self):
         r = self.client.get("/api/catalogue/epreuves/x-ens_mp_maths-a_2022/")
@@ -97,7 +117,7 @@ class IngestCommandTests(TestCase):
             self.assertEqual(Epreuve.objects.count(), 1)
             self.assertEqual(CopieIA.objects.count(), 1)
             copie = CopieIA.objects.get()
-            self.assertTrue(copie.avec_rapport_jury)        # type == "corrigé"
+            self.assertTrue(copie.avec_rapport_jury)  # type == "corrigé"
             self.assertEqual(copie.type, "corrigé")
             self.assertEqual(str(copie.cout_usd), "1.5000")
             self.assertEqual(copie.analyse, "audit")

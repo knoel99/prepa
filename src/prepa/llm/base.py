@@ -37,6 +37,16 @@ class Document:
     cache_after: bool = False
 
 
+# Constantes partagées pour la boucle de continuation sur troncature (max_tokens / length).
+# Évite la duplication entre providers Anthropic et OpenAI-compatible.
+_MAX_PARTIES = 6
+_RELANCE = (
+    "Continue ta réponse exactement là où elle s'est arrêtée — au milieu d'une phrase ou "
+    "d'une formule si besoin — sans répéter ni reformuler ce qui précède, jusqu'à la fin "
+    "de toutes les balises demandées."
+)
+
+
 class Provider(Protocol):
     """Un fournisseur sait générer une copie à partir de documents + consignes."""
 
