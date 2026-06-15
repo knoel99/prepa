@@ -3,9 +3,9 @@
 Sous-commandes :
   prepa corpus        — télécharge / vérifie le corpus (corpus.download)
   prepa convert       — OCR PDF → Markdown (conversion.ocr)
-  prepa corriger      — génère un corrigé (par niveau de préparation, ou documents explicites)
+  prepa copie         — génère une copie IA (corrigé si rapport du jury injecté) ; alias : corriger
   prepa generer-sujet — génère un sujet d'entraînement inédit (generation.sujet)
-  prepa comparer      — juge et compare deux corrigés (benchmark.comparer)
+  prepa comparer      — juge et compare deux copies (benchmark.comparer)
   prepa evaluer       — note une copie sur le barème X (benchmark.evaluer)
   prepa campagne      — benchmark modèle × niveau × effort (benchmark.campagne)
   prepa capacite      — benchmark capacité, réponses fermées (benchmark.capacite)
@@ -14,7 +14,7 @@ Sous-commandes :
 Exemples :
 
     prepa corpus --status
-    prepa corriger --niveau jury --concours X-ENS --filiere MP --matiere "Maths A" \\
+    prepa copie --niveau jury --concours X-ENS --filiere MP --matiere "Maths A" \\
         --annee 2022 --provider opus --effort medium
     prepa evaluer --sujet … --rapport …x-ens… --copie … --concours X-ENS …
 """
@@ -26,15 +26,16 @@ import sys
 from pathlib import Path
 
 
-def _corriger(argv: list[str]) -> int:
-    """Génère un corrigé : par niveau de préparation (touriste..jury) ou documents explicites."""
+def _copie(argv: list[str]) -> int:
+    """Génère une copie IA : par niveau de préparation (touriste..jury) ou documents explicites."""
     from . import corpus
     from .benchmark.niveaux import NIVEAUX, composer
-    from .generation import Epreuve, corriger
+    from .generation import Epreuve, produire_copie
 
     p = argparse.ArgumentParser(
-        prog="prepa corriger",
-        description="Génère un corrigé ancré sur le rapport du jury et les programmes.",
+        prog="prepa copie",
+        description="Génère une copie IA (corrigé si le rapport du jury est injecté), "
+                    "ancrée sur les programmes.",
     )
     p.add_argument("--niveau", choices=list(NIVEAUX),
                    help="niveau de préparation de l'IA-candidat (touriste → programme → "
@@ -67,8 +68,8 @@ def _corriger(argv: list[str]) -> int:
             print(f"  [skip] rapport manquant pour le niveau « jury » : {ep.rapport}")
             return 0
         suf = args.suffixe or f"_{args.niveau}"
-        corriger(ep, provider_name=args.provider, max_tokens=args.max_tokens,
-                 effort=args.effort, suffixe=suf, documents=plan.documents, brut=plan.brut)
+        produire_copie(ep, provider_name=args.provider, max_tokens=args.max_tokens,
+                       effort=args.effort, suffixe=suf, documents=plan.documents, brut=plan.brut)
         return 0
 
     # Mode documents : explicites, ou résolus via le corpus (programme du millésime).
@@ -90,8 +91,8 @@ def _corriger(argv: list[str]) -> int:
         concours=args.concours, filiere=args.filiere, matiere=args.matiere,
         annee=args.annee, sujet=sujet, rapport=rapport, programmes=programmes,
     )
-    corriger(epreuve, provider_name=args.provider, max_tokens=args.max_tokens,
-             effort=args.effort, suffixe=args.suffixe)
+    produire_copie(epreuve, provider_name=args.provider, max_tokens=args.max_tokens,
+                   effort=args.effort, suffixe=args.suffixe)
     return 0
 
 
@@ -100,9 +101,9 @@ _USAGE = (
     "Commandes :\n"
     "  corpus         télécharge / vérifie le corpus PDF\n"
     "  convert        OCR PDF → Markdown\n"
-    "  corriger       génère un corrigé (--niveau touriste..jury ou documents explicites)\n"
+    "  copie          génère une copie IA (--niveau touriste..jury ou documents) ; alias : corriger\n"
     "  generer-sujet  génère un sujet d'entraînement inédit\n"
-    "  comparer       juge et compare deux corrigés\n"
+    "  comparer       juge et compare deux copies\n"
     "  evaluer        note une copie sur le barème X\n"
     "  campagne       benchmark modèle × niveau × effort\n"
     "  capacite       benchmark capacité (réponses fermées, correction déterministe)\n"
@@ -124,8 +125,8 @@ def main(argv: list[str] | None = None) -> int:
     if cmd == "convert":
         from .conversion import ocr
         return ocr.main(rest)
-    if cmd == "corriger":
-        return _corriger(rest)
+    if cmd in ("copie", "corriger"):  # « corriger » : alias rétro-compatible
+        return _copie(rest)
     if cmd == "generer-sujet":
         from .generation import sujet
         return sujet.main(rest)

@@ -1,6 +1,6 @@
-"""Convertit un corrigé Markdown en PDF en préservant les équations.
+"""Convertit une copie IA Markdown en PDF en préservant les équations.
 
-Pas besoin de réécrire quoi que ce soit en LaTeX : les corrigés sont déjà du Markdown
+Pas besoin de réécrire quoi que ce soit en LaTeX : les copies sont déjà du Markdown
 avec les maths en LaTeX ($...$ et $$...$$). Pandoc lit le Markdown tel quel et confie
 les formules à un moteur LaTeX qui les typographie. La prose reste du Markdown ; seules
 les équations passent par LaTeX.
@@ -9,8 +9,8 @@ Le script essaie les moteurs dans l'ordre et bascule sur le premier qui fonction
 (lualatex/xelatex offrent un meilleur Unicode ; pdflatex est le plus largement compatible).
 
 Usage :
-    python scripts/corrige_to_pdf.py data/generated/corriges/corrige_x-ens_mp_maths-a_2022_fable.md
-    python scripts/corrige_to_pdf.py            # tous les data/generated/corriges/corrige_*.md
+    python scripts/copie_to_pdf.py data/generated/corriges/copie_x-ens_mp_maths-a_2022_fable.md
+    python scripts/copie_to_pdf.py            # toutes les data/generated/corriges/copie_*.md
     # options : --engine pdflatex|lualatex|xelatex   --out chemin.pdf (une seule source)
 
 Prérequis : pandoc + un moteur LaTeX (pdflatex suffit ; texlive-latex-extra recommandé).
@@ -39,7 +39,7 @@ def header_for(engine: str) -> str:
 def run_pandoc(md: Path, pdf: Path, engine: str) -> tuple[bool, str]:
     header = pdf.with_suffix(".header.tex")
     header.write_text(header_for(engine), encoding="utf-8")
-    titre = md.stem.replace("corrige_", "").replace("_", " ")
+    titre = md.stem.replace("copie_", "").replace("corrige_", "").replace("_", " ")
     cmd = [
         "pandoc", str(md), "-o", str(pdf),
         f"--pdf-engine={engine}",
@@ -72,9 +72,9 @@ def convertir(md: Path, pdf: Path, engines: list[str]) -> bool:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Corrigé Markdown -> PDF (équations préservées).")
+    ap = argparse.ArgumentParser(description="Copie IA Markdown -> PDF (équations préservées).")
     ap.add_argument("sources", nargs="*", type=Path,
-                    help="fichiers .md (défaut : data/generated/corriges/corrige_*.md)")
+                    help="fichiers .md (défaut : data/generated/corriges/copie_*.md + legacy corrige_*.md)")
     ap.add_argument("--engine", choices=ENGINES, help="forcer un moteur (défaut : auto)")
     ap.add_argument("--out", type=Path, help="PDF de sortie (si une seule source)")
     args = ap.parse_args()
@@ -82,9 +82,14 @@ def main() -> int:
     if not shutil.which("pandoc"):
         raise SystemExit("pandoc introuvable. Installez-le : sudo apt install pandoc")
 
-    sources = args.sources or sorted(Path("data/generated/corriges").glob("corrige_*.md"))
+    if args.sources:
+        sources = args.sources
+    else:
+        # Copies courantes (copie_*) + héritées (corrige_*), hors fichiers d'audit (analyse_*).
+        d = Path("data/generated/corriges")
+        sources = sorted(p for pfx in ("copie_", "corrige_") for p in d.glob(f"{pfx}*.md"))
     if not sources:
-        raise SystemExit("Aucun corrigé .md à convertir.")
+        raise SystemExit("Aucune copie .md à convertir.")
     if args.out and len(sources) != 1:
         raise SystemExit("--out exige exactement une source.")
 

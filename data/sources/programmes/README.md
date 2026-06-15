@@ -39,7 +39,7 @@ Pour chaque programme : le **`.pdf`** (entrée de l'OCR) et le **`.md`** (sortie
 
 - **Programme 2013** : applicable aux épreuves jusqu'à la session **2022** incluse.
 - **Programme 2021** (réforme) : applicable à partir de la session **2023**.
-  `generer_corriges_x.sh` sélectionne automatiquement le bon programme selon l'année.
+  `generer_copies_x.sh` sélectionne automatiquement le bon programme selon l'année.
 
 ## Workflow complet
 

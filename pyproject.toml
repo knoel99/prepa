@@ -19,6 +19,15 @@ dependencies = [
 dev = ["ruff>=0.6", "pytest>=8.0"]
 ocr = ["mistralai>=1.5", "pypdf>=4.0"]   # conversion PDF → MD (prepa.conversion)
 viz = ["matplotlib>=3.7"]                # figures de campagne (prepa.benchmark.graphiques)
+web = [                                  # SaaS : webapp/ (Django) réutilise le moteur prepa
+    "django>=5.0",
+    "djangorestframework>=3.15",
+    "dj-database-url>=2.1",
+    "celery[redis]>=5.3",
+    "gunicorn>=22.0",
+    "uvicorn>=0.30",
+    "whitenoise>=6.7",
+]
 capacite = ["sympy>=1.12"]               # grading symbolique/numérique (prepa.benchmark.capacite)
 # Fournisseurs compatibles OpenAI (openai, gemini, mistral, deepseek, zai, nvidia, kimi).
 # Le SDK `openai` les atteint tous via base_url ; les PDF passent par l'OCR (extra `ocr`).

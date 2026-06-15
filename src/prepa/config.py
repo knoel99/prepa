@@ -28,7 +28,10 @@ RAPPORTS_DIR = ANNALES_DIR
 
 # Sorties (data/generated).
 GENERATED_DIR = ROOT / "data" / "generated"
-CORRIGES_DIR = GENERATED_DIR / "corriges"         # corrigés générés
+# Copies IA générées (corrigés quand le rapport du jury est injecté). Le dossier garde son
+# nom historique « corriges » ; les fichiers, eux, sont préfixés « copie_ ».
+COPIES_DIR = GENERATED_DIR / "corriges"
+CORRIGES_DIR = COPIES_DIR                         # alias rétro-compatible (déprécié)
 SUJETS_DIR = GENERATED_DIR / "sujets"             # sujets d'entraînement générés
 EVALUATIONS_DIR = GENERATED_DIR / "evaluations"   # comparaisons + évaluations de copies
 GRAPHIQUES_DIR = GENERATED_DIR / "graphiques"     # figures de campagne

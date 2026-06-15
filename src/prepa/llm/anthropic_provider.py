@@ -26,8 +26,8 @@ import anthropic
 from .. import config
 from .base import Document, GenerationResult
 
-# Repérage des questions : en-têtes du corrigé et lignes du tableau d'audit.
-_Q_CORRIGE = re.compile(r"##\s*Question\s+([0-9]+[a-zA-Z]?)")
+# Repérage des questions : en-têtes de la copie et lignes du tableau d'audit.
+_Q_COPIE = re.compile(r"##\s*Question\s+([0-9]+[a-zA-Z]?)")
 _Q_AUDIT = re.compile(r"(?m)^\|\s*([0-9]+[a-zA-Z]?)\s*\|")
 
 # Tarif USD par million de jetons (entrée, sortie). Cache : écriture 1,25×, lecture 0,1×.
@@ -39,8 +39,8 @@ _PRIX = {
 }
 
 # Plafond de sortie par variante (jetons). Opus/Fable : 128K ; Sonnet/Haiku : 64K.
-# On y borne max_tokens dans generate() ; la boucle de continuation recoud les corrigés
-# plus longs qu'une seule réponse.
+# On y borne max_tokens dans generate() ; la boucle de continuation recoud les copies
+# plus longues qu'une seule réponse.
 _MAX_SORTIE = {
     "opus": 128_000, "opus-fast": 128_000, "fable": 128_000,
     "sonnet": 64_000, "haiku": 64_000,
@@ -123,7 +123,7 @@ class AnthropicProvider:
         """Suivi en direct sur stderr ; renvoie (questions répondues, total) en fin de flux.
 
         Le bloc <analyse_du_rapport>, émis en premier, énumère toutes les questions dans
-        un tableau (→ total). Le corrigé qui suit les introduit par « ## Question X »
+        un tableau (→ total). La copie qui suit les introduit par « ## Question X »
         (→ répondues). On affiche absolu et pourcentage au fil du flux.
         """
         buf: list[str] = []
@@ -147,7 +147,7 @@ class AnthropicProvider:
                     buf.append(d.text)
                     txt = "".join(buf)
                     total = len(set(_Q_AUDIT.findall(txt)))
-                    done = len(set(_Q_CORRIGE.findall(txt)))
+                    done = len(set(_Q_COPIE.findall(txt)))
                     pct = f"{100 * done / total:.0f}%" if total else "—"
                     print(f"\r[{self.name}] réponses {done}/{total or '?'} ({pct})        ",
                           end="", file=sys.stderr, flush=True)
@@ -177,7 +177,7 @@ class AnthropicProvider:
         # Borne max_tokens au plafond de sortie du modèle (Sonnet/Haiku : 64K).
         max_tokens = min(max_tokens, _MAX_SORTIE.get(self.name, 64_000))
         # output_config porte l'effort (si le modèle le gère) et le format JSON Schema en
-        # sortie structurée (juges du benchmark : évaluation /20, comparaison de corrigés).
+        # sortie structurée (juges du benchmark : évaluation /20, comparaison de copies).
         output_config: dict = {}
         if self.name in _EFFORT_OK:
             output_config["effort"] = effort
@@ -205,7 +205,7 @@ class AnthropicProvider:
 
         # Boucle de continuation : si une réponse est tronquée (stop=max_tokens), on
         # repasse ses blocs tels quels (obligatoire même modèle) + une relance, et on
-        # recoud les parties — pour un corrigé plus long qu'une seule réponse de 128k.
+        # recoud les parties — pour une copie plus longue qu'une seule réponse de 128k.
         messages: list[dict] = [{"role": "user", "content": content}]
         parts: list[str] = []
         tot = {"input": 0, "cache_creation": 0, "cache_read": 0, "output": 0}
@@ -236,7 +236,7 @@ class AnthropicProvider:
         texte = "".join(parts)
         # Recompte les questions sur le texte recousu (les comptes de _suivre sont par partie).
         total = len(set(_Q_AUDIT.findall(texte)))
-        done = len(set(_Q_CORRIGE.findall(texte)))
+        done = len(set(_Q_COPIE.findall(texte)))
 
         inp, cw, cr, out = (tot["input"], tot["cache_creation"], tot["cache_read"], tot["output"])
         p_in, p_out = _PRIX[self.name]

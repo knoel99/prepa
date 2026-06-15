@@ -1,17 +1,21 @@
 #!/usr/bin/env bash
-# Génère les corrigés des épreuves X MP disponibles (Maths A/B, Physique, Informatique A).
+# Génère les copies IA des épreuves X MP disponibles (Maths A/B, Physique, Informatique A).
 #
 # Lanceur mince : il boucle sur années × matières et délègue TOUT au package —
 # résolution sujet/rapport/programme et sélection du millésime sont faites par
-# `prepa corriger --niveau jury` (corpus.index + corpus.millesime). Les épreuves dont le
+# `prepa copie --niveau jury` (corpus.index + corpus.millesime). Les épreuves dont le
 # sujet ou le rapport manque sont sautées proprement (message [skip]).
+#
+# Au niveau « jury » (rapport du jury injecté), la copie produite est un corrigé ; aux
+# autres niveaux, c'est une copie IA. Le fichier est toujours préfixé « copie_ » ; sa
+# nature est portée par la méta (champ "type").
 #
 # Prérequis : `prepa` installé (pip install -e .) et ANTHROPIC_API_KEY dans .env.
 # Usage :
-#   bash scripts/generer_corriges_x.sh                       # tout ce qui est disponible
-#   bash scripts/generer_corriges_x.sh --matiere "Maths A"   # filtre par matière
-#   bash scripts/generer_corriges_x.sh --annee 2023          # filtre par année
-#   bash scripts/generer_corriges_x.sh --provider opus --effort high --niveau jury
+#   bash scripts/generer_copies_x.sh                       # tout ce qui est disponible
+#   bash scripts/generer_copies_x.sh --matiere "Maths A"   # filtre par matière
+#   bash scripts/generer_copies_x.sh --annee 2023          # filtre par année
+#   bash scripts/generer_copies_x.sh --provider opus --effort high --niveau jury
 set -euo pipefail
 
 PROVIDER="${PROVIDER:-opus}"
@@ -40,12 +44,12 @@ for MATIERE in "${MATIERES[@]}"; do
     [[ -n "$FILTRE_ANNEE" && "$FILTRE_ANNEE" != "$ANNEE" ]] && continue
     echo
     echo "=== X $MATIERE $ANNEE (niveau $NIVEAU) ==="
-    prepa corriger --niveau "$NIVEAU" \
+    prepa copie --niveau "$NIVEAU" \
       --concours "X-ENS" --filiere MP --matiere "$MATIERE" --annee "$ANNEE" \
       --provider "$PROVIDER" --effort "$EFFORT"
   done
 done
 
 echo
-echo "Terminé. Corrigés dans data/generated/corriges/."
+echo "Terminé. Copies dans data/generated/corriges/."
 echo "Fichiers manquants : lancer d'abord  prepa corpus  puis  prepa convert --batch"

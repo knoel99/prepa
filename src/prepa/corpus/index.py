@@ -1,4 +1,4 @@
-"""Index du corpus : résolution des chemins sujet / rapport / corrigé d'une épreuve.
+"""Index du corpus : résolution des chemins sujet / rapport / copie IA d'une épreuve.
 
 Encode les conventions de nommage des annales X (éparpillées jusqu'ici dans le script
 shell de génération) :
@@ -84,9 +84,17 @@ def annales_anterieures(matiere: str, annee: int) -> list[CheminsEpreuve]:
     return out
 
 
-def corrige_existant(concours: str, filiere: str, matiere: str, annee: int) -> Path | None:
-    """Premier corrigé généré disponible pour l'épreuve (data/generated/corriges)."""
-    motif = f"corrige_{slug(concours, filiere, matiere, annee)}_*.md"
-    candidats = sorted(p for p in config.CORRIGES_DIR.glob(motif)
-                       if not p.name.startswith("analyse_"))
+def copie_existante(concours: str, filiere: str, matiere: str, annee: int) -> Path | None:
+    """Première copie IA générée disponible pour l'épreuve (data/generated/corriges).
+
+    Accepte le préfixe courant `copie_` et l'ancien `corrige_` (rétro-compatibilité avec
+    les fichiers générés avant le renommage).
+    """
+    sg = slug(concours, filiere, matiere, annee)
+    candidats = sorted(
+        p
+        for motif in (f"copie_{sg}_*.md", f"corrige_{sg}_*.md")
+        for p in config.COPIES_DIR.glob(motif)
+        if not p.name.startswith("analyse_")
+    )
     return candidats[0] if candidats else None

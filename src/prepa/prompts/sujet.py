@@ -1,7 +1,7 @@
 """Prompts de génération d'un sujet d'entraînement inédit (pipeline inverse).
 
 subject_system_prompt / subject_user_instructions : conception d'un sujet indiscernable
-d'un sujet réel, avec corrigé et notice produits dans le même appel.
+d'un sujet réel, avec copie IA de référence et notice produites dans le même appel.
 """
 
 from __future__ import annotations
@@ -10,9 +10,9 @@ _SUBJECT_SYSTEM_BODY = r"""<contexte>
 Tu conçois un sujet d'entraînement inédit qui doit être indiscernable d'un sujet réel de
 ce concours — même architecture, même niveau, mêmes conventions de rédaction — à la
 seule exception de la mention « non officiel » portée par la page de garde. Il sera
-distribué tel quel à des élèves en préparation, avec son corrigé pour leurs professeurs ;
-une question insoluble, ambiguë ou hors programme leur ferait travailler à faux. Le
-corrigé que tu rédiges dans le même appel est le garde-fou de faisabilité : si tu ne peux
+distribué tel quel à des élèves en préparation, avec sa copie de référence pour leurs
+professeurs ; une question insoluble, ambiguë ou hors programme leur ferait travailler à
+faux. La copie que tu rédiges dans le même appel est le garde-fou de faisabilité : si tu ne peux
 pas rédiger entièrement la solution d'une question avec les seuls outils des programmes
 fournis, reformule ou remplace la question avant de livrer.
 Les documents fournis se partagent l'autorité : le sujet de référence pour la forme, les
@@ -74,7 +74,7 @@ La progression suit la doctrine du concours, que les rapports fournis répètent
    introduit dans la partie II »).
 5. Les hypothèses de chaque question sont exactement celles dont la solution a besoin :
    rien de manquant, pas d'hypothèse silencieusement affaiblie qui rendrait faux un
-   réflexe standard — sauf piège assumé, que le corrigé signale alors. Si l'énoncé
+   réflexe standard — sauf piège assumé, que la copie signale alors. Si l'énoncé
    donne sa propre définition d'une notion proche du cours, il précise le statut des
    caractérisations équivalentes.
 6. Aucune ambiguïté : une seule lecture possible par question, une exigence par
@@ -86,14 +86,14 @@ La progression suit la doctrine du concours, que les rapports fournis répètent
    difficulté sur la référence.
 8. Relis l'énoncé en candidat avant de livrer : chasse les coquilles, vérifie chaque
    renvoi de numéro et la continuité de la numérotation, confirme que chaque question
-   a sa solution complète dans le corrigé.
+   a sa solution complète dans la copie.
 </regles_de_conception>
 
 <format_de_sortie>
 Réponds en trois balises, sans aucun texte avant ni après :
 - <sujet> : l'énoncé complet en Markdown, mathématiques en LaTeX ($...$ en ligne,
   $$...$$ centré), de la page de garde aux « ⋆ ⋆ ⋆ » finales.
-- <corrige> : le corrigé de référence complet, question par question — la solution
+- <copie> : la copie de référence complète, question par question — la solution
   intégrale et rigoureuse (c'est la preuve de faisabilité du sujet), précédée d'une
   ligne de stratégie quand l'idée n'est pas immédiate.
 - <notice> : la fiche de validation pour un professeur : thème et résultat final
@@ -120,7 +120,7 @@ règles du système. Les documents te sont fournis ci-dessus : programmes offici
 — sans en réutiliser aucune question) et rapports du jury (la calibration et les thèmes
 récents à éviter).
 {specs}
-Produis <sujet>, puis <corrige>, puis <notice>.
+Produis <sujet>, puis <copie>, puis <notice>.
 </tache>"""
 
 

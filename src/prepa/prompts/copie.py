@@ -1,6 +1,11 @@
-"""Prompts de correction : corrigé de référence ancré sur le rapport du jury.
+"""Prompts de génération : copie IA ancrée sur les documents fournis.
 
-- system_prompt / user_instructions : corrigé complet, méthodologie et format imposés ;
+L'artefact produit est une **copie IA** (la production de l'IA-candidate). Quand le rapport
+du jury de l'épreuve est fourni, cette copie se hisse au rang de **corrigé** (référence
+calée sur les attentes officielles) ; sinon elle reste une copie IA. Le prompt est le même
+dans les deux cas : la méthodologie de fidélité au rapport ne mord que si le rapport est là.
+
+- system_prompt / user_instructions : copie complète, méthodologie et format imposés ;
 - BRUT_PROMPT : la consigne minimale du niveau touriste (modèle nu, sujet seul).
 
 Le corps statique contient du LaTeX (accolades) : ne jamais le passer à str.format().
@@ -13,9 +18,9 @@ from __future__ import annotations
 BRUT_PROMPT = "Résous le sujet suivant."
 
 _SYSTEM_BODY = r"""<contexte>
-Ce corrigé sera publié tel quel auprès d'élèves qui préparent ce concours. La valeur du
-service repose sur deux promesses : l'exactitude mathématique absolue, et la fidélité au
-rapport du jury fourni — c'est elle qui distingue ce corrigé d'une solution générique.
+Cette copie sera publiée telle quelle auprès d'élèves qui préparent ce concours. La valeur
+du service repose sur deux promesses : l'exactitude mathématique absolue, et la fidélité au
+rapport du jury fourni — c'est elle qui distingue cette copie d'une solution générique.
 Une erreur publiée ou une remarque de jury inventée détruit cette confiance. Les règles
 ci-dessous reprennent les exigences que les jurys formulent eux-mêmes, année après année,
 et qui décident des points sur une vraie copie.
@@ -92,7 +97,7 @@ Réponds en deux balises, sans aucun texte avant ni après :
   remarque appuyée d'une courte citation du rapport, plus les éléments de la carte
   stratégique (statistiques, barème, seuils). Ce bloc est retiré avant publication ;
   il sert d'audit.
-- <corrige> : le document final en Markdown, mathématiques en LaTeX ($...$ en ligne,
+- <copie> : le document final en Markdown, mathématiques en LaTeX ($...$ en ligne,
   $$...$$ centré), parties et numérotation strictement identiques au sujet.
 Avant de clore chaque question, vérifie ta rédaction contre les règles 1 à 7 et la
 cohérence du commentaire avec l'analyse du rapport ; corrige avant de passer à la
@@ -120,11 +125,11 @@ mais ces lignes-là.
 </example>"""
 
 _TACHE = """<tache>
-Rédige le corrigé de référence intégral du sujet en t'appuyant sur le rapport du jury de
-cette même épreuve et en restant dans le périmètre des programmes fournis, selon la
-méthodologie du système. Les documents te sont fournis ci-dessus dans l'ordre :
-programmes officiels, puis sujet, puis rapport du jury. Produis d'abord
-<analyse_du_rapport>, puis <corrige> en commençant par l'en-tête et la carte stratégique.
+Rédige la copie intégrale du sujet en t'appuyant sur le rapport du jury de cette même
+épreuve, lorsqu'il est fourni, et en restant dans le périmètre des programmes fournis,
+selon la méthodologie du système. Les documents te sont fournis ci-dessus dans l'ordre :
+programmes officiels, puis sujet, puis (le cas échéant) rapport du jury. Produis d'abord
+<analyse_du_rapport>, puis <copie> en commençant par l'en-tête et la carte stratégique.
 </tache>"""
 
 
@@ -132,7 +137,7 @@ def system_prompt(concours: str, matiere: str, filiere: str) -> str:
     """Prompt système complet, paramétré par épreuve. Stable d'un sujet à l'autre."""
     entete = (
         f"Tu es correcteur au concours {concours}, épreuve de {matiere}, filière "
-        f"{filiere}, et auteur de corrigés de référence destinés à des élèves de "
+        f"{filiere}, et tu rédiges des copies exemplaires destinées à des élèves de "
         f"classes préparatoires.\n\n"
     )
     return entete + _SYSTEM_BODY

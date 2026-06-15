@@ -1,0 +1,66 @@
+# Déploiement Render du SaaS prepa — région EU (RGPD).
+# Le service web sert le catalogue gratuit + (incrément 2) le tuteur payant ; le worker
+# Celery exécute les générations longues. Postgres + Redis managés en UE.
+#
+# Variables secrètes à définir dans le dashboard Render (non versionnées) :
+#   ANTHROPIC_API_KEY, DJANGO_SECRET_KEY, STRIPE_* (incrément 2), S3_* (si object storage).
+
+services:
+  - type: web
+    name: prepa-web
+    runtime: python
+    region: frankfurt
+    plan: starter
+    buildCommand: "pip install -e '.[web]' && python webapp/manage.py collectstatic --noinput && python webapp/manage.py migrate"
+    startCommand: "cd webapp && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT"
+    healthCheckPath: /healthz
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_ALLOWED_HOSTS
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: prepa-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          name: prepa-redis
+          type: redis
+          property: connectionString
+
+  - type: worker
+    name: prepa-worker
+    runtime: python
+    region: frankfurt
+    plan: starter
+    buildCommand: "pip install -e '.[web]'"
+    startCommand: "cd webapp && celery -A config worker --loglevel=info"
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: prepa-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          name: prepa-redis
+          type: redis
+          property: connectionString
+
+  - type: redis
+    name: prepa-redis
+    region: frankfurt
+    plan: starter
+    maxmemoryPolicy: noeviction
+    ipAllowList: []   # accès interne au réseau Render uniquement
+
+databases:
+  - name: prepa-db
+    region: frankfurt
+    plan: basic-256mb
