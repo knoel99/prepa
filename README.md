@@ -1,72 +1,81 @@
 # prepa
 
 Génère des **copies IA** de sujets de concours, ancrées sur les **rapports de jury** et les
-**programmes officiels**, via l'API Claude. On injecte au modèle le sujet, le rapport de jury
-de l'épreuve et le programme du bon millésime ; il rédige une copie qui suit la numérotation
-du sujet, n'emploie que des outils au programme et tient compte des attentes du jury.
+**programmes officiels**. On injecte au modèle le sujet, le rapport de jury et le programme du
+bon millésime ; il rédige une copie qui suit la numérotation du sujet, n'emploie que des outils
+au programme et tient compte des attentes du jury.
 
-> **Deux termes.** La production du modèle est une **copie IA**. Générée avec le rapport du
-> jury de l'épreuve (niveau `jury`), c'est un **corrigé** ; sinon, une copie IA. Tous les
-> fichiers sont préfixés `copie_` ; la nature est portée par la métadonnée jumelle.
+**Corpus** : X / X-ENS, filière MP, 2010–2024 (Maths A, Maths B, Physique, Informatique A).
+État détaillé : [`INVENTAIRE.md`](INVENTAIRE.md).
 
-Corpus : **X / X-ENS, MP, 2010–2024** (Maths A, Maths B, Physique, Informatique A). État
-détaillé : `INVENTAIRE.md`.
+> **Copie IA vs corrigé** — toute production est une *copie IA*. Avec le rapport du jury de
+> l'épreuve (niveau `jury`), c'est un *corrigé*. Tous les fichiers sont préfixés `copie_` ;
+> la nature est portée par le `.meta.json` jumeau.
 
 ## Installation
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev,ocr,viz,providers]"
-cp .env.example .env          # ANTHROPIC_API_KEY (+ MISTRAL_API_KEY pour l'OCR)
+pip install -e ".[dev,ocr,viz,providers]"   # ocr = PDF→MD ; providers = OpenAI, Gemini…
+cp .env.example .env                        # ANTHROPIC_API_KEY (+ MISTRAL_API_KEY pour l'OCR)
 ```
 
 ## Commandes
 
-```bash
-prepa corpus --status                          # inventaire du corpus
-prepa convert --batch                          # OCR des programmes PDF → .md
+| Commande | Rôle |
+|----------|------|
+| `prepa corpus --status` | Inventaire du corpus (sans télécharger) |
+| `prepa convert --batch` | OCR des programmes PDF → `.md` |
+| `prepa copie` | Génère une copie IA (`corriger` = alias) |
+| `prepa generer-sujet` | Sujet d'entraînement inédit |
+| `prepa evaluer` | Note une copie sur le barème X |
+| `prepa campagne --plan` | Matrice modèle × niveau × effort |
+| `prepa graphiques` | Figures de campagne (extra `viz`) |
 
-# Générer une copie (--niveau résout sujet/rapport/programme ; jury = corrigé)
+Exemple — corrigé Maths A 2022 :
+
+```bash
 prepa copie --niveau jury --concours X-ENS --filiere MP --matiere "Maths A" \
     --annee 2022 --provider opus --effort high
-
-prepa generer-sujet --epreuve A --annee 2024 --theme "réduction des endomorphismes"
-prepa evaluer --copie c.md --sujet s.pdf --rapport r.pdf --concours X-ENS --filiere MP \
-    --matiere "Maths A" --annee 2022
-prepa campagne --plan                          # matrice modèle × niveau × effort
-prepa graphiques                               # figures (extra viz)
-
-bash scripts/generer_copies_x.sh --matiere "Maths A"   # génération en lot
 ```
 
-`prepa corriger` reste un alias de `prepa copie`. Sorties dans `data/generated/` :
-`copie_<slug>_<provider>.md` (à publier) + `analyse_*.md` (audit question → jury) + `.meta.json`.
+Génération en lot : `bash scripts/generer_copies_x.sh --matiere "Maths A"`.
 
-## Niveaux de préparation (benchmark)
+## Niveaux de préparation
 
-Quatre paliers **cumulatifs**, le levier expérimental principal :
+Quatre paliers **cumulatifs** (levier expérimental du benchmark) :
 
 | Niveau | L'IA-candidate a… |
 |--------|-------------------|
-| `touriste` | rien préparé (modèle nu) |
-| `programme` | appris le programme |
-| `annales` | + s'est entraînée sur les annales passées |
-| `jury` | + lu le rapport de jury de l'épreuve (seul palier qui produit un *corrigé*) |
+| `touriste` | rien (modèle nu, sujet seul) |
+| `programme` | + le programme officiel |
+| `annales` | + les annales antérieures |
+| `jury` | + le rapport de jury de l'épreuve (*corrigé*) |
+
+## Sorties
+
+Fichiers dans `data/generated/corriges/` :
+
+- `copie_<slug>_<provider>.md` — copie à publier
+- `analyse_<slug>_<provider>.md` — audit question → jury
+- `copie_*.meta.json` — métadonnées (`type` : `corrigé` ou `copie IA`)
 
 ## Modèles
 
-`--provider opus` (défaut, `claude-opus-4-8`), `sonnet`, `haiku`, `opus-fast`.
-`--effort low|medium|high|xhigh|max` (défaut `high` ; `xhigh`/`max` réservés à Opus).
+Défaut : `--provider opus` (`claude-opus-4-8`), `--effort high`. Variantes Claude :
+`sonnet`, `haiku`, `opus-fast`. Fournisseurs compatibles OpenAI : `openai`, `gemini`, `mistral`,
+`deepseek`, `zai`, `nvidia`, `kimi` (3 paliers `-small|-medium|-large` chacun).
 
-Fournisseurs compatibles OpenAI (`openai`, `gemini`, `mistral`, `deepseek`, `zai`, `nvidia`,
-`kimi`), avec 3 paliers `-small|-medium|-large` chacun ; leurs PDF passent d'abord par l'OCR
-Mistral. Liste complète des variantes, tarifs et clés `.env` : voir **CLAUDE.md**.
+Registre complet, tarifs et clés `.env` : [`CLAUDE.md`](CLAUDE.md).
 
-## Pour aller plus loin
+## Documentation
 
-- **CLAUDE.md** — architecture, couche LLM, registre des fournisseurs, détails API.
-- **docs/BAREME.md** — grille de notation 6+1 critères /20 (doctrine X/X-ENS).
-- **docs/BILAN.md** — synthèse des campagnes.
-- **INVENTAIRE.md** — état du corpus fichier par fichier.
+| Fichier | Contenu |
+|---------|---------|
+| [`CLAUDE.md`](CLAUDE.md) | Architecture, couche LLM, flux de génération |
+| [`docs/BAREME.md`](docs/BAREME.md) | Grille de notation 6+1 critères /20 |
+| [`docs/BILAN.md`](docs/BILAN.md) | Synthèse des campagnes |
+| [`webapp/README.md`](webapp/README.md) | SaaS API Django (catalogue, auth, billing, tuteur) |
+| [`frontend/README.md`](frontend/README.md) | Interface Next.js (catalogue, auth, tuteur SSE) |
 
 > Réforme 2021 : programme 2013 pour les sessions ≤ 2022, 2021 au-delà (résolu automatiquement).
