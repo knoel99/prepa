@@ -42,17 +42,37 @@ Voir [`../web/README.md`](../web/README.md).
 
 ## Déploiement local
 
-Depuis la **racine du dépôt** :
+Depuis la **racine du dépôt**, la façon la plus simple est :
 
 ```bash
-source .venv/bin/activate
-pip install -e '.[web]'                 # Django, DRF, gunicorn, whitenoise…
+make setup     # une seule fois (crée le venv + installe tout)
+make dev       # lance l'API + le frontend Next.js ensemble
+```
 
-cd apps/api
-python manage.py migrate                # crée db.sqlite3 (repli local par défaut)
-python manage.py ingest_catalog       # charge les copies de data/generated/copies/
-python manage.py createsuperuser        # (optionnel) accès à /admin
-python manage.py runserver              # http://127.0.0.1:8000
+Puis ouvre simplement **http://localhost:3000** dans ton navigateur.
+
+`make dev` fait automatiquement :
+- les migrations
+- l'ingestion du catalogue (`ingest_catalog`)
+- le démarrage de l'API sur le port 8000
+- le démarrage du frontend sur le port 3000 (avec proxy `/api` → Django)
+
+Appuie sur **Ctrl+C** pour arrêter les deux services d'un coup.
+
+---
+
+Si tu préfères lancer manuellement :
+
+```bash
+make api-migrate
+make api-ingest
+make api-run
+```
+
+Puis dans un autre terminal :
+
+```bash
+make web-dev
 ```
 
 Vérification :

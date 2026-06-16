@@ -39,9 +39,9 @@ DESCRIPTION = {
     "touriste": "Découvre le sujet le jour J, sans rien avoir préparé.",
     "programme": "A appris le programme, puis découvre le sujet.",
     "annales": "A appris le programme et s'est entraînée sur les annales "
-               "(sujets, rapports et copies IA des années passées).",
+    "(sujets, rapports et copies IA des années passées).",
     "jury": "A appris le programme, s'est entraînée sur les annales et a lu "
-            "le rapport de jury de l'épreuve qu'elle compose.",
+    "le rapport de jury de l'épreuve qu'elle compose.",
 }
 
 
@@ -57,12 +57,14 @@ class Plan:
 def _programmes_documents(programmes) -> list[Document]:
     docs = []
     for n, prog in enumerate(programmes):
-        docs.append(Document(
-            label=f"programme_{prog.stem}",
-            source=f"Programme officiel — {prog.stem}",
-            path=prog,
-            cache_after=(n == len(programmes) - 1),
-        ))
+        docs.append(
+            Document(
+                label=f"programme_{prog.stem}",
+                source=f"Programme officiel — {prog.stem}",
+                path=prog,
+                cache_after=(n == len(programmes) - 1),
+            )
+        )
     return docs
 
 
@@ -96,20 +98,23 @@ def composer(niveau: str, concours: str, filiere: str, matiere: str, annee: int)
 
     # programme : programme + sujet (sans rapport) ; epreuve.documents() suffit.
     if niveau == "programme":
-        ep = ExamContext(concours, filiere, matiere, annee, sujet=ce.sujet,
-                     rapport=None, programmes=programmes)
+        ep = ExamContext(
+            concours, filiere, matiere, annee, sujet=ce.sujet, rapport=None, programmes=programmes
+        )
         return Plan(ep, None, brut=False)
 
     # annales : programme + annales antérieures + sujet cible, sans le rapport du sujet étudié.
-    ep = ExamContext(concours, filiere, matiere, annee, sujet=ce.sujet,
-                 rapport=None, programmes=programmes)
+    ep = ExamContext(
+        concours, filiere, matiere, annee, sujet=ce.sujet, rapport=None, programmes=programmes
+    )
     docs = _annales_documents(concours, filiere, matiere, annee, programmes, ce.sujet)
     if niveau == "annales":
         return Plan(ep, docs, brut=False)
 
     # jury : cumulatif — le socle annales + le rapport du jury de l'épreuve composée.
-    ep = ExamContext(concours, filiere, matiere, annee, sujet=ce.sujet,
-                 rapport=ce.rapport, programmes=programmes)
+    ep = ExamContext(
+        concours, filiere, matiere, annee, sujet=ce.sujet, rapport=ce.rapport, programmes=programmes
+    )
     ref = f"{concours} {matiere} {filiere} {annee}"
     docs.append(Document("rapport_jury", f"Rapport du jury — {ref}", ce.rapport))
     return Plan(ep, docs, brut=False)

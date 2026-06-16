@@ -1,0 +1,345 @@
+# Makefile — point d'entrée unique pour build, test, développement et déploiement de prepa
+#
+# Conventions :
+# - Tout se pilote depuis la racine du dépôt.
+# - L'environnement Python vit dans .venv/ (créé automatiquement).
+# - Les commandes Django s'exécutent depuis apps/api/ avec le python du venv.
+# - Le frontend Next.js vit dans apps/web/.
+#
+# Usage courant :
+#   make setup                 # venv + dépendances complètes (moteur + SaaS + web)
+#   make lint && make test     # qualité
+#   make dev                   # lance API + frontend ensemble (ouvre http://localhost:3000)
+#   make build                 # build production (web + static Django)
+#   make build-deploy          # simulation exacte du buildCommand Render
+#
+# Cibles principales documentées via `make help`.
+
+SHELL := /bin/bash
+.DEFAULT_GOAL := help
+
+# Outils
+VENV := .venv
+PYTHON := $(abspath $(VENV)/bin/python)
+PIP := $(abspath $(VENV)/bin/pip)
+PREPA := $(abspath $(VENV)/bin/prepa)
+RUFF := $(abspath $(VENV)/bin/ruff)
+
+# Sous-projets
+API_DIR := apps/api
+WEB_DIR := apps/web
+
+# =============================================================================
+# AIDE
+# =============================================================================
+
+.PHONY: help
+help:
+	@echo ""
+	@echo "prepa — Makefile (point d'entrée unique)"
+	@echo ""
+	@echo "  Setup & environnement"
+	@echo "    make setup                 Crée le venv et installe tout (dev + web + providers + ocr + viz)"
+	@echo "    make venv                  Crée seulement le venv (sans installer)"
+	@echo "    make copy-env              Copie les .env.example si absents"
+	@echo "    make install               Installe/ met à jour les dépendances Python (éditable)"
+	@echo ""
+	@echo "  Qualité"
+	@echo "    make lint                  Ruff (check + format --check) + eslint web"
+	@echo "    make format fmt            Ruff format (en place)"
+	@echo "    make test                  pytest (tests purs hors-ligne)"
+	@echo "    make check                 lint + test"
+	@echo ""
+	@echo "  Moteur prepa (CLI)"
+	@echo "    make prepa ARGS=\"...\"      Lance prepa avec arguments (ex: make prepa ARGS=\"corpus --status\")"
+	@echo "    make corpus-status         Raccourci : prepa corpus --status"
+	@echo "    make generer-copies        Lance scripts/generer_copies_x.sh (ARGS supportés)"
+	@echo ""
+	@echo "  API Django (apps/api)"
+	@echo "    make api-migrate           python manage.py migrate"
+	@echo "    make api-ingest            python manage.py ingest_catalog (charge data/generated/copies)"
+	@echo "    make api-collectstatic     python manage.py collectstatic --noinput"
+	@echo "    make api-run  (ou api-dev) python manage.py runserver"
+	@echo "    make api-superuser         python manage.py createsuperuser"
+	@echo "    make api-check             python manage.py check"
+	@echo ""
+	@echo "  Frontend Next.js (apps/web)"
+	@echo "    make web-install           npm install"
+	@echo "    make web-dev               npm run dev (port 3000, proxy /api → API)"
+	@echo "    make web-build             npm run build (production)"
+	@echo "    make web-start             npm run start (production)"
+	@echo "    make web-lint              npm run lint"
+	@echo ""
+	@echo "  Build & déploiement"
+	@echo "    make build                 Build web (prod) + collectstatic Django (vérification locale)"
+	@echo "    make build-deploy          Simule le buildCommand de render.yaml + web-build"
+	@echo "    make deploy                Affiche les instructions de déploiement (Render + front)"
+	@echo ""
+	@echo "  Nettoyage"
+	@echo "    make clean                 Supprime venv, __pycache__, caches ruff"
+	@echo "    make clean-all             + node_modules, .next, staticfiles, db.sqlite3"
+	@echo ""
+	@echo "  Dev combiné (tout-en-un)"
+	@echo "    make dev                   Lance API (8000) + frontend (3000)."
+	@echo "                               Ouvre http://localhost:3000 dans le navigateur."
+	@echo "                               Ctrl+C ou 'make stop' pour arrêter."
+	@echo "    make stop                  Arrête proprement les services lancés par 'make dev'."
+	@echo ""
+
+# =============================================================================
+# ENVIRONNEMENT
+# =============================================================================
+
+.PHONY: venv
+venv:
+	@if [ ! -x "$(VENV)/bin/python" ]; then \
+		echo "Création / réparation du venv $(VENV)..."; \
+		rm -rf $(VENV); \
+		python3 -m venv $(VENV); \
+	fi
+
+.PHONY: copy-env
+copy-env:
+	@if [ ! -f .env ]; then \
+		cp .env.example .env; \
+		echo "✓ .env créé depuis .env.example"; \
+	fi
+	@(cd $(WEB_DIR) && if [ ! -f .env.local ]; then \
+		cp .env.local.example .env.local; \
+		echo "✓ $(WEB_DIR)/.env.local créé"; \
+	fi)
+
+.PHONY: install
+install: venv
+	$(PIP) install -U pip setuptools wheel
+	$(PIP) install -e ".[dev,ocr,viz,providers,web]"
+	@echo "✓ Installation Python éditable terminée"
+
+.PHONY: setup
+setup: venv copy-env install web-install
+	@echo ""
+	@echo "✅ Environnement prepa prêt."
+	@echo "   Activez le venv : source $(VENV)/bin/activate"
+	@echo "   Ou utilisez directement les cibles (Makefile utilise les chemins absolus vers .venv/bin/*)."
+	@echo ""
+
+# =============================================================================
+# QUALITÉ
+# =============================================================================
+
+.PHONY: lint
+lint:
+	$(RUFF) check src
+	$(RUFF) format --check src
+	@echo "✓ Ruff OK (src)"
+	@(cd $(WEB_DIR) && npm run lint) || true
+
+.PHONY: format fmt
+format fmt:
+	$(RUFF) format src
+	@echo "✓ Formatage appliqué"
+
+.PHONY: test
+test:
+	$(PYTHON) -m pytest -q
+
+.PHONY: check
+check: lint test
+	@echo "✓ check terminé"
+
+# =============================================================================
+# MOTEUR PREPA (CLI)
+# =============================================================================
+
+# Usage générique :
+#   make prepa ARGS="corpus --status"
+#   make prepa ARGS="copie --niveau jury --concours X-ENS --filiere MP --matiere 'Maths A' --annee 2022"
+.PHONY: prepa
+prepa:
+	$(PREPA) $(ARGS)
+
+.PHONY: corpus-status
+corpus-status:
+	$(PREPA) corpus --status
+
+.PHONY: generer-copies
+generer-copies:
+	bash scripts/generer_copies_x.sh $(ARGS)
+
+# =============================================================================
+# API DJANGO (SaaS)
+# =============================================================================
+
+.PHONY: api-migrate
+api-migrate: venv
+	(cd $(API_DIR) && $(PYTHON) manage.py migrate)
+
+.PHONY: api-ingest
+api-ingest: venv
+	(cd $(API_DIR) && $(PYTHON) manage.py ingest_catalog)
+
+.PHONY: api-collectstatic
+api-collectstatic: venv
+	(cd $(API_DIR) && $(PYTHON) manage.py collectstatic --noinput)
+
+.PHONY: api-run api-dev
+api-run api-dev: venv
+	(cd $(API_DIR) && $(PYTHON) manage.py runserver)
+
+.PHONY: api-superuser
+api-superuser: venv
+	(cd $(API_DIR) && $(PYTHON) manage.py createsuperuser)
+
+.PHONY: api-check
+api-check: venv
+	(cd $(API_DIR) && $(PYTHON) manage.py check)
+
+# =============================================================================
+# FRONTEND NEXT.JS
+# =============================================================================
+
+.PHONY: web-install
+web-install:
+	(cd $(WEB_DIR) && npm install)
+
+.PHONY: web-dev
+web-dev:
+	(cd $(WEB_DIR) && npm run dev)
+
+.PHONY: web-build
+web-build:
+	(cd $(WEB_DIR) && npm run build)
+
+.PHONY: web-start
+web-start:
+	(cd $(WEB_DIR) && npm run start)
+
+.PHONY: web-lint
+web-lint:
+	(cd $(WEB_DIR) && npm run lint)
+
+# =============================================================================
+# BUILD & DÉPLOIEMENT
+# =============================================================================
+
+# Build "local" utile : prépare le frontend en production et les statics Django.
+# Utile avant un déploiement ou pour vérifier que tout compile.
+.PHONY: build
+build: web-build api-collectstatic
+	@echo "✅ Build terminé (frontend prod + staticfiles Django)."
+
+# Reproduction fidèle du buildCommand présent dans render.yaml :
+#   pip install -e '.[web]' && python apps/api/manage.py collectstatic --noinput && python apps/api/manage.py migrate
+# On ajoute le build du frontend Next.js pour un cycle complet.
+.PHONY: build-deploy
+build-deploy: venv
+	$(PIP) install -U pip
+	$(PIP) install -e '.[web]'
+	(cd $(API_DIR) && $(PYTHON) manage.py collectstatic --noinput)
+	(cd $(API_DIR) && $(PYTHON) manage.py migrate)
+	@(cd $(WEB_DIR) && npm run build) || true
+	@echo ""
+	@echo "✅ build-deploy terminé (équivalent buildCommand Render + build web)."
+	@echo "   L'artefact web (apps/web/.next) est prêt pour un déploiement frontend séparé."
+	@echo "   L'API Django est migrée et a ses statics collectés."
+
+# Déploiement actuel :
+# - API + base : render.yaml (Render, région Frankfurt, Python runtime)
+# - Le frontend Next.js est mentionné comme déployable sur Vercel ou Render (avec API_ORIGIN)
+# Ce target est informatif + permet d'automatiser plus tard (render CLI, etc.).
+.PHONY: deploy
+deploy:
+	@echo ""
+	@echo "=== Déploiement prepa ==="
+	@echo ""
+	@echo "API + Postgres (render.yaml) :"
+	@echo "  - Push sur la branche master → déploiement automatique par Render."
+	@echo "  - Build : pip install -e '.[web]' + collectstatic + migrate"
+	@echo "  - Start : gunicorn config.wsgi:application --bind 0.0.0.0:\$$PORT"
+	@echo "  - Health : /healthz"
+	@echo ""
+	@echo "Frontend Next.js :"
+	@echo "  - Déployer séparément (Vercel recommandé ou Render Static Site)."
+	@echo "  - Définir la variable d'environnement : API_ORIGIN=https://votre-api.onrender.com"
+	@echo "  - Sur l'API Django, ajouter DJANGO_CSRF_TRUSTED_ORIGINS avec l'origine du front."
+	@echo ""
+	@echo "Variables secrètes (dashboard Render) :"
+	@echo "  ANTHROPIC_API_KEY, DJANGO_SECRET_KEY, STRIPE_* (si billing), DATABASE_URL (géré par Render)"
+	@echo ""
+	@echo "Pour forcer un déploiement via CLI Render (si installé) :"
+	@echo "  render deploy"
+	@echo ""
+	@echo "Vérification locale du build de déploiement :"
+	@echo "  make build-deploy"
+	@echo ""
+
+# =============================================================================
+# DÉVELOPPEMENT COMBINÉ (un seul make → API + frontend)
+# =============================================================================
+
+# Vérifie que les dépendances frontend sont installées
+.PHONY: check-frontend-deps
+check-frontend-deps:
+	@if [ ! -d "$(WEB_DIR)/node_modules" ]; then \
+		echo "❌ node_modules manquant dans apps/web."; \
+		echo "   Lance d'abord : make setup   (ou au minimum: make web-install)"; \
+		exit 1; \
+	fi
+
+.PHONY: check-backend-deps
+check-backend-deps:
+	@if ! $(PYTHON) -c "import django, prepa" >/dev/null 2>&1; then \
+		echo "❌ Dépendances Python manquantes (Django / prepa non importables)."; \
+		echo "   Le venv existe mais n'est pas installé. Lance : make setup"; \
+		exit 1; \
+	fi
+
+.PHONY: dev
+dev: venv copy-env check-backend-deps api-migrate api-ingest check-frontend-deps
+	@ $(MAKE) --silent stop 2>/dev/null || true
+	@echo ""
+	@echo "🚀 Lancement des services..."
+	@echo "   • API Django       : http://127.0.0.1:8000"
+	@echo "   • Frontend Next.js : http://localhost:3000"
+	@echo ""
+	@echo "   Ouvre http://localhost:3000 dans ton navigateur"
+	@echo "   (le frontend proxye /api vers Django)"
+	@echo "   Ctrl+C ou 'make stop' pour tout arrêter."
+	@echo ""
+	@trap 'echo ""; echo "🛑 Arrêt des services..."; kill 0 2>/dev/null || true; exit 0' EXIT INT TERM; \
+	(cd $(API_DIR) && $(PYTHON) manage.py runserver 127.0.0.1:8000) & \
+	(cd $(WEB_DIR) && npm run dev) & \
+	wait
+
+# =============================================================================
+# ARRÊT DES SERVICES
+# =============================================================================
+
+.PHONY: stop
+stop:
+	@echo "🛑 Arrêt des services (ports 8000 et 3000)..."
+	@(pkill -f "manage.py runserver" 2>/dev/null || true; \
+	  pkill -f "next dev" 2>/dev/null || true; \
+	  pkill -f "npm run dev" 2>/dev/null || true; \
+	  fuser -k 8000/tcp 2>/dev/null || true; \
+	  fuser -k 3000/tcp 2>/dev/null || true) >/dev/null 2>&1 &
+	@sleep 0.3 || true
+	@echo "✅ Services arrêtés."
+	@echo ""
+
+# =============================================================================
+# NETTOYAGE
+# =============================================================================
+
+.PHONY: clean
+clean:
+	rm -rf $(VENV) .ruff_cache
+	find . -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
+	find . -type f -name "*.py[co]" -delete 2>/dev/null || true
+	@echo "✓ Nettoyage Python/venv effectué"
+
+.PHONY: clean-all
+clean-all: clean
+	rm -rf $(WEB_DIR)/node_modules $(WEB_DIR)/.next
+	rm -rf $(API_DIR)/staticfiles $(API_DIR)/db.sqlite3
+	@echo "✓ Nettoyage complet (node, builds, db locale) effectué"

@@ -9,7 +9,27 @@ Application Next.js (App Router) consommant l'API Django du SaaS.
 
 ## Développement local
 
+Depuis la **racine du dépôt** (recommandé) :
+
 ```bash
+make setup     # une seule fois
+make dev       # lance tout (API + frontend) → ouvre http://localhost:3000
+```
+
+`make dev` s'occupe de tout (migrations, ingest du catalogue, démarrage des deux services).
+Appuie sur Ctrl+C pour tout arrêter.
+
+---
+
+Alternative manuelle (deux terminaux) :
+
+```bash
+# Terminal 1 (racine)
+make api-migrate
+make api-ingest
+make api-run
+
+# Terminal 2
 cd apps/web
 cp .env.local.example .env.local
 npm install

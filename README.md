@@ -15,10 +15,24 @@ au programme et tient compte des attentes du jury.
 ## Installation
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev,ocr,viz,providers]"   # ocr = PDF→MD ; providers = OpenAI, Gemini…
-cp .env.example .env                        # ANTHROPIC_API_KEY (+ MISTRAL_API_KEY pour l'OCR)
+make setup     # crée le venv, installe tout (moteur + web + providers), copie les .env
 ```
+
+Ou manuellement :
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev,ocr,viz,providers,web]"
+cp .env.example .env
+```
+
+Pour lancer l'API + le site web localement (et n'ouvrir que le navigateur) :
+
+```bash
+make dev
+```
+
+Puis va sur **http://localhost:3000**. Ctrl+C pour arrêter.
 
 ## Commandes
 

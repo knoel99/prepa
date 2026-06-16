@@ -147,12 +147,19 @@ COMPARAISON_SCHEMA = {
 # --- Assemblage des documents --------------------------------------------------------------
 
 
-def _documents(programmes: list[Path], sujet: Path, rapport: Path,
-               copie_A: Path, copie_B: Path) -> list[Document]:
+def _documents(
+    programmes: list[Path], sujet: Path, rapport: Path, copie_A: Path, copie_B: Path
+) -> list[Document]:
     docs: list[Document] = []
     for n, prog in enumerate(programmes):
-        docs.append(Document(f"programme_{prog.stem}", f"Programme officiel — {prog.stem}",
-                             prog, cache_after=(n == len(programmes) - 1)))
+        docs.append(
+            Document(
+                f"programme_{prog.stem}",
+                f"Programme officiel — {prog.stem}",
+                prog,
+                cache_after=(n == len(programmes) - 1),
+            )
+        )
     docs.append(Document("sujet", "Sujet de l'épreuve", sujet))
     docs.append(Document("rapport_jury", "Rapport du jury de l'épreuve", rapport))
     docs.append(Document("copie_A", "Copie A (anonymisée)", copie_A))
@@ -199,7 +206,9 @@ def _rapport_markdown(verdict: dict, mapping: dict[str, str], meta: dict) -> str
     lignes += ["", "## Erreurs critiques repérées", ""]
     if verdict["erreurs_critiques"]:
         for e in verdict["erreurs_critiques"]:
-            lignes.append(f"- **{_nom(e['copie'], mapping)}**, Q{e['question']} — {e['description']}")
+            lignes.append(
+                f"- **{_nom(e['copie'], mapping)}**, Q{e['question']} — {e['description']}"
+            )
     else:
         lignes.append("- *Aucune erreur critique signalée par le juge.*")
 
@@ -207,9 +216,15 @@ def _rapport_markdown(verdict: dict, mapping: dict[str, str], meta: dict) -> str
     for q in verdict["questions_discriminantes"]:
         lignes.append(f"- **Q{q['question']}** → {_nom(q['meilleur'], mapping)} : {q['pourquoi']}")
 
-    lignes += ["", "---", "", "*Avertissements : (1) le juge est lui-même un des modèles "
-               "comparés — biais de préférence possible ; (2) ordre A/B fixe — pour neutraliser "
-               "un biais de position, relancer en inversant les deux copies.*", ""]
+    lignes += [
+        "",
+        "---",
+        "",
+        "*Avertissements : (1) le juge est lui-même un des modèles "
+        "comparés — biais de préférence possible ; (2) ordre A/B fixe — pour neutraliser "
+        "un biais de position, relancer en inversant les deux copies.*",
+        "",
+    ]
     return "\n".join(lignes)
 
 
@@ -230,50 +245,82 @@ def main(argv: list[str] | None = None) -> int:
     )
     p.add_argument("--sujet", type=Path, required=True)
     p.add_argument("--rapport", type=Path, required=True)
-    p.add_argument("--programme", type=Path, action="append", default=[], dest="programmes",
-                   help="programme officiel (répétable : MPSI puis MP)")
+    p.add_argument(
+        "--programme",
+        type=Path,
+        action="append",
+        default=[],
+        dest="programmes",
+        help="programme officiel (répétable : MPSI puis MP)",
+    )
     # « --corrige » : alias rétro-compatible de « --copie ».
-    p.add_argument("--copie", "--corrige", type=_parse_copie, action="append", default=[],
-                   dest="copies", metavar="LABEL=CHEMIN",
-                   help="copie à comparer (exactement deux fois)")
+    p.add_argument(
+        "--copie",
+        "--corrige",
+        type=_parse_copie,
+        action="append",
+        default=[],
+        dest="copies",
+        metavar="LABEL=CHEMIN",
+        help="copie à comparer (exactement deux fois)",
+    )
     p.add_argument("--concours", required=True)
     p.add_argument("--filiere", required=True)
     p.add_argument("--matiere", required=True)
     p.add_argument("--annee", type=int, required=True)
-    p.add_argument("--juge", default="opus", choices=["opus", "fable"],
-                   help="modèle juge (défaut : opus)")
+    p.add_argument(
+        "--juge", default="opus", choices=["opus", "fable"], help="modèle juge (défaut : opus)"
+    )
     p.add_argument("--effort", default="high", choices=["low", "medium", "high", "xhigh", "max"])
     p.add_argument("--max-tokens", type=int, default=32000)
     args = p.parse_args(argv)
 
     if len(args.copies) != 2:
         p.error("il faut exactement deux --copie LABEL=CHEMIN")
-    for chemin in [args.sujet, args.rapport, *args.programmes,
-                   args.copies[0][1], args.copies[1][1]]:
+    for chemin in [
+        args.sujet,
+        args.rapport,
+        *args.programmes,
+        args.copies[0][1],
+        args.copies[1][1],
+    ]:
         if not chemin.exists():
             p.error(f"Fichier introuvable : {chemin}")
 
     (labelA, cheminA), (labelB, cheminB) = args.copies
     mapping = {"A": labelA, "B": labelB}
     if args.juge in (labelA, labelB):
-        print(f"[avertissement] le juge ({args.juge}) est l'une des copies comparées — "
-              f"biais de préférence possible.", file=sys.stderr)
+        print(
+            f"[avertissement] le juge ({args.juge}) est l'une des copies comparées — "
+            f"biais de préférence possible.",
+            file=sys.stderr,
+        )
 
     system = juge_system_prompt(args.concours, args.matiere, args.filiere)
     docs = _documents(args.programmes, args.sujet, args.rapport, cheminA, cheminB)
 
     provider = get_provider(args.juge)
-    print(f"[{args.juge}] juge={provider.model} effort={args.effort} — "
-          f"{labelA} (A) vs {labelB} (B)…", file=sys.stderr)
-    res = provider.generate(system, _TACHE, docs, max_tokens=args.max_tokens,
-                            effort=args.effort, output_schema=COMPARAISON_SCHEMA)
+    print(
+        f"[{args.juge}] juge={provider.model} effort={args.effort} — {labelA} (A) vs {labelB} (B)…",
+        file=sys.stderr,
+    )
+    res = provider.generate(
+        system,
+        _TACHE,
+        docs,
+        max_tokens=args.max_tokens,
+        effort=args.effort,
+        output_schema=COMPARAISON_SCHEMA,
+    )
     verdict = res.data
     if verdict is None:
         print(f"[erreur] sortie non-JSON. Réponse brute :\n{res.text[:2000]}", file=sys.stderr)
         return 1
 
-    slug = "_".join(s.lower().replace(" ", "-")
-                    for s in [args.concours, args.filiere, args.matiere, str(args.annee)])
+    slug = "_".join(
+        s.lower().replace(" ", "-")
+        for s in [args.concours, args.filiere, args.matiere, str(args.annee)]
+    )
     usage = res.meta.get("usage", {})
     meta = {
         "epreuve": f"{args.concours} {args.matiere} {args.filiere} {args.annee}",
@@ -296,8 +343,11 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     s = verdict["synthese"]
-    print(f"[{args.juge}] gagnant : {_nom(s['gagnant_global'], mapping)} "
-          f"({mapping['A']} {s['score_A']} / {mapping['B']} {s['score_B']})", file=sys.stderr)
+    print(
+        f"[{args.juge}] gagnant : {_nom(s['gagnant_global'], mapping)} "
+        f"({mapping['A']} {s['score_A']} / {mapping['B']} {s['score_B']})",
+        file=sys.stderr,
+    )
     print(f"[{args.juge}] rapport : {sortie_dir / (base + '.md')}", file=sys.stderr)
     return 0
 

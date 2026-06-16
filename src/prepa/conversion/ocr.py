@@ -80,12 +80,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("source", nargs="?", type=Path, help="PDF à convertir (mode fichier unique)")
     ap.add_argument("sortie", nargs="?", type=Path, help="fichier .md de sortie (optionnel)")
     ap.add_argument("--model", default=config.MISTRAL_OCR_MODEL, help="modèle OCR Mistral")
-    ap.add_argument("--batch", action="store_true",
-                    help="convertit tous les PDF de data/sources/programmes/ sans .md jumeau")
-    ap.add_argument("--force", action="store_true",
-                    help="reconvertit même si le .md existe déjà")
-    ap.add_argument("--dry-run", action="store_true",
-                    help="affiche ce qui serait converti sans appeler l'API")
+    ap.add_argument(
+        "--batch",
+        action="store_true",
+        help="convertit tous les PDF de data/sources/programmes/ sans .md jumeau",
+    )
+    ap.add_argument("--force", action="store_true", help="reconvertit même si le .md existe déjà")
+    ap.add_argument(
+        "--dry-run", action="store_true", help="affiche ce qui serait converti sans appeler l'API"
+    )
     args = ap.parse_args(argv)
 
     if not args.batch and args.source is None:
@@ -112,7 +115,8 @@ def main(argv: list[str] | None = None) -> int:
             try:
                 print(f"{p.name} → {p.with_suffix('.md').name} ({args.model})")
                 p.with_suffix(".md").write_text(
-                    ocr_pdf(p, model=args.model, client=client), encoding="utf-8")
+                    ocr_pdf(p, model=args.model, client=client), encoding="utf-8"
+                )
             except Exception as exc:
                 print(f"  ERREUR : {exc}")
                 errors += 1

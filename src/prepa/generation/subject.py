@@ -51,26 +51,32 @@ class SubjectRequest:
         """
         docs: list[Document] = []
         for n, prog in enumerate(self.programmes):
-            docs.append(Document(
-                label=f"programme_{prog.stem}",
-                source=f"Programme officiel — {prog.stem}",
-                path=prog,
-                cache_after=(n == len(self.programmes) - 1),
-            ))
+            docs.append(
+                Document(
+                    label=f"programme_{prog.stem}",
+                    source=f"Programme officiel — {prog.stem}",
+                    path=prog,
+                    cache_after=(n == len(self.programmes) - 1),
+                )
+            )
         for n, ref in enumerate(self.references):
-            docs.append(Document(
-                label=f"sujet_reference_{ref.stem}",
-                source=f"Sujet de référence — {ref.stem}",
-                path=ref,
-                cache_after=(n == len(self.references) - 1 and not self.rapports_reference),
-            ))
+            docs.append(
+                Document(
+                    label=f"sujet_reference_{ref.stem}",
+                    source=f"Sujet de référence — {ref.stem}",
+                    path=ref,
+                    cache_after=(n == len(self.references) - 1 and not self.rapports_reference),
+                )
+            )
         for n, rap in enumerate(self.rapports_reference):
-            docs.append(Document(
-                label=f"rapport_reference_{rap.stem}",
-                source=f"Rapport de référence — {rap.stem}",
-                path=rap,
-                cache_after=(n == len(self.rapports_reference) - 1),
-            ))
+            docs.append(
+                Document(
+                    label=f"rapport_reference_{rap.stem}",
+                    source=f"Rapport de référence — {rap.stem}",
+                    path=rap,
+                    cache_after=(n == len(self.rapports_reference) - 1),
+                )
+            )
         return docs
 
     def slug(self) -> str:
@@ -111,18 +117,23 @@ def generate_subject(
     config.SUBJECTS_DIR.mkdir(parents=True, exist_ok=True)
     slug = commande.slug()
 
-    manquantes = [t for t, v in (("sujet", sujet_md), ("copie", copie_md),
-                                 ("notice", notice_md)) if not v]
+    manquantes = [
+        t for t, v in (("sujet", sujet_md), ("copie", copie_md), ("notice", notice_md)) if not v
+    ]
     if manquantes:
         secours = config.SUBJECTS_DIR / f"sujet_{slug}_{nom}_brut.md"
         secours.write_text(texte, encoding="utf-8")
-        print(f"[{nom}] Balise(s) <{'>, <'.join(manquantes)}> introuvable(s) "
-              f"(stop={res.meta.get('stop_reason')}) — réponse brute conservée : {secours.name}")
+        print(
+            f"[{nom}] Balise(s) <{'>, <'.join(manquantes)}> introuvable(s) "
+            f"(stop={res.meta.get('stop_reason')}) — réponse brute conservée : {secours.name}"
+        )
 
     sortie_sujet = config.SUBJECTS_DIR / f"sujet_{slug}_{nom}.md"
     if sortie_sujet.exists():
-        print(f"[{nom}] {sortie_sujet.name} existe déjà : écrasement "
-              f"(passez --suffixe pour conserver plusieurs runs).")
+        print(
+            f"[{nom}] {sortie_sujet.name} existe déjà : écrasement "
+            f"(passez --suffixe pour conserver plusieurs runs)."
+        )
     sortie_sujet.write_text(sujet_md or texte, encoding="utf-8")
     if not sujet_md:
         print(f"[{nom}] Balise <sujet> introuvable : réponse brute écrite.")
@@ -139,8 +150,17 @@ def generate_subject(
         sortie_notice.write_text(notice_md, encoding="utf-8")
         print(f"[{nom}] notice : {sortie_notice}")
 
-    _ecrire_meta_sujet(commande, nom, slug, res.meta, sortie_sujet, sortie_copie,
-                       sortie_notice, len(sujet_md or texte), ecrire_journal=not suffixe)
+    _ecrire_meta_sujet(
+        commande,
+        nom,
+        slug,
+        res.meta,
+        sortie_sujet,
+        sortie_copie,
+        sortie_notice,
+        len(sujet_md or texte),
+        ecrire_journal=not suffixe,
+    )
     print(f"[{nom}] sujet : {sortie_sujet} ({len(sujet_md or texte)} caractères)")
     return sortie_sujet
 
@@ -261,7 +281,9 @@ def _construire_commande(epreuve: str, args: argparse.Namespace) -> SubjectReque
         consignes.append("Thèmes à éviter en outre : " + ", ".join(args.eviter) + ".")
 
     # Programme du millésime cible (réforme 2021 appliquée dès la session 2023).
-    programmes = args.programmes or programme_pour_annee(args.annee, spec["matiere"], spec["filiere"])
+    programmes = args.programmes or programme_pour_annee(
+        args.annee, spec["matiere"], spec["filiere"]
+    )
 
     return SubjectRequest(
         concours=spec["concours"],
@@ -312,40 +334,74 @@ def main(argv: list[str] | None = None) -> int:
         prog="prepa generer-sujet",
         description="Génère des sujets d'entraînement type X (Maths A, Maths B, ou les deux).",
     )
-    p.add_argument("--epreuve", default="AB", choices=["A", "B", "AB"],
-                   help="épreuve(s) à générer : A, B, ou AB pour les deux (défaut : AB)")
+    p.add_argument(
+        "--epreuve",
+        default="AB",
+        choices=["A", "B", "AB"],
+        help="épreuve(s) à générer : A, B, ou AB pour les deux (défaut : AB)",
+    )
     p.add_argument("--annee", type=int, default=2026, help="session cible fictive (défaut : 2026)")
-    p.add_argument("--theme", action="append", default=[], dest="themes",
-                   help="thème imposé (répétable ; défaut : le modèle choisit un thème inédit)")
-    p.add_argument("--eviter", action="append", default=[],
-                   help="thème à éviter (répétable), en plus des thèmes des annales injectées")
+    p.add_argument(
+        "--theme",
+        action="append",
+        default=[],
+        dest="themes",
+        help="thème imposé (répétable ; défaut : le modèle choisit un thème inédit)",
+    )
+    p.add_argument(
+        "--eviter",
+        action="append",
+        default=[],
+        help="thème à éviter (répétable), en plus des thèmes des annales injectées",
+    )
     p.add_argument("--niveau", default=None, help="difficulté cible (défaut : niveau X réel)")
     p.add_argument("--nb-questions", type=int, default=None, dest="nb_questions")
-    p.add_argument("--programme", type=Path, action="append", default=[], dest="programmes",
-                   help="programme officiel (répétable ; défaut : millésime de l'année cible)")
-    p.add_argument("--reference", type=Path, default=None,
-                   help="sujet X de référence (défaut : le sujet 2022 de l'épreuve)")
-    p.add_argument("--rapport-reference", type=Path, action="append", default=[],
-                   dest="rapports_reference",
-                   help="rapport X de référence (répétable ; défaut : rapports de l'épreuve)")
-    p.add_argument("--sans-rapports", action="store_true",
-                   help="n'injecte aucun rapport de jury (ablation)")
+    p.add_argument(
+        "--programme",
+        type=Path,
+        action="append",
+        default=[],
+        dest="programmes",
+        help="programme officiel (répétable ; défaut : millésime de l'année cible)",
+    )
+    p.add_argument(
+        "--reference",
+        type=Path,
+        default=None,
+        help="sujet X de référence (défaut : le sujet 2022 de l'épreuve)",
+    )
+    p.add_argument(
+        "--rapport-reference",
+        type=Path,
+        action="append",
+        default=[],
+        dest="rapports_reference",
+        help="rapport X de référence (répétable ; défaut : rapports de l'épreuve)",
+    )
+    p.add_argument(
+        "--sans-rapports", action="store_true", help="n'injecte aucun rapport de jury (ablation)"
+    )
     from ..llm import PROVIDERS_CLI
 
     p.add_argument("--provider", default="opus", choices=PROVIDERS_CLI)
-    p.add_argument("--effort", default="high",
-                   choices=["low", "medium", "high", "xhigh", "max"])
+    p.add_argument("--effort", default="high", choices=["low", "medium", "high", "xhigh", "max"])
     p.add_argument("--max-tokens", type=int, default=128_000)
-    p.add_argument("--suffixe", default="",
-                   help="suffixe des noms de sortie (désactive runs.jsonl)")
-    p.add_argument("--dry-run", action="store_true",
-                   help="affiche les documents injectés et la tâche, sans appel API")
+    p.add_argument(
+        "--suffixe", default="", help="suffixe des noms de sortie (désactive runs.jsonl)"
+    )
+    p.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="affiche les documents injectés et la tâche, sans appel API",
+    )
     args = p.parse_args(argv)
 
     epreuves = list(args.epreuve)  # "AB" -> ["A", "B"]
     if len(epreuves) > 1 and (args.reference or args.rapports_reference):
-        p.error("--reference / --rapport-reference ne s'appliquent qu'à une seule "
-                "épreuve : précisez --epreuve A ou --epreuve B")
+        p.error(
+            "--reference / --rapport-reference ne s'appliquent qu'à une seule "
+            "épreuve : précisez --epreuve A ou --epreuve B"
+        )
     if args.sans_rapports and args.rapports_reference:
         p.error("--sans-rapports et --rapport-reference sont incompatibles")
 

@@ -50,7 +50,7 @@ class Correction:
 
     correct: bool
     extrait: str | None  # la réponse extraite de la copie (None si introuvable)
-    motif: str           # explication courte et traçable
+    motif: str  # explication courte et traçable
 
 
 # --- Extraction de la réponse finale -------------------------------------------------------
@@ -106,8 +106,14 @@ def extraire_reponse(texte: str) -> str | None:
 # --- Normalisation des chaînes -------------------------------------------------------------
 
 _LATEX_POUBELLE = (
-    (r"\left", ""), (r"\right", ""), (r"\,", ""), (r"\!", ""), (r"\;", ""),
-    (r"\displaystyle", ""), (r"\dfrac", r"\frac"), (r"\tfrac", r"\frac"),
+    (r"\left", ""),
+    (r"\right", ""),
+    (r"\,", ""),
+    (r"\!", ""),
+    (r"\;", ""),
+    (r"\displaystyle", ""),
+    (r"\dfrac", r"\frac"),
+    (r"\tfrac", r"\frac"),
 )
 
 
@@ -149,8 +155,14 @@ def _latex_vers_sympy(s: str) -> str:
         s = nouveau
     # Espace avant le nom : le backslash servait de séparateur (2x\ln → 2x ln, pas 2xln).
     s = _FONCTIONS.sub(r" \1", s)
-    s = (s.replace(r"\cdot", "*").replace(r"\times", "*").replace(r"\pi", "pi")
-          .replace("^", "**").replace("{", "(").replace("}", ")"))
+    s = (
+        s.replace(r"\cdot", "*")
+        .replace(r"\times", "*")
+        .replace(r"\pi", "pi")
+        .replace("^", "**")
+        .replace("{", "(")
+        .replace("}", ")")
+    )
     return s.strip()
 
 
@@ -173,7 +185,9 @@ def _grade_numeric(pred: str, gold: str, tolerance: float) -> Correction:
         return Correction(False, pred, f"valeur non numérique : {exc}")
     ecart = abs(vp - vg)
     ok = ecart <= tolerance  # tolérance ABSOLUE : à régler selon l'échelle de la réponse.
-    return Correction(ok, pred, f"|{vp:g} − {vg:g}| = {ecart:.3g} {'≤' if ok else '>'} {tolerance:g}")
+    return Correction(
+        ok, pred, f"|{vp:g} − {vg:g}| = {ecart:.3g} {'≤' if ok else '>'} {tolerance:g}"
+    )
 
 
 def _grade_expr(pred: str, gold: str) -> Correction:
@@ -183,12 +197,14 @@ def _grade_expr(pred: str, gold: str) -> Correction:
     try:
         diff = sympy.simplify(_sympifier(pred) - _sympifier(gold))
         ok = diff == 0
-        return Correction(bool(ok), pred,
-                          "équivalence symbolique" if ok else f"écart symbolique : {diff}")
+        return Correction(
+            bool(ok), pred, "équivalence symbolique" if ok else f"écart symbolique : {diff}"
+        )
     except Exception as exc:
         ok = normaliser(pred) == normaliser(gold)
-        return Correction(ok, pred, f"parsing symbolique impossible ({exc}) → chaînes "
-                                    f"({'=' if ok else '≠'})")
+        return Correction(
+            ok, pred, f"parsing symbolique impossible ({exc}) → chaînes ({'=' if ok else '≠'})"
+        )
 
 
 def _grade_exact(pred: str, gold: str) -> Correction:
@@ -214,8 +230,9 @@ def _grade_choix(pred: str, gold: str) -> Correction:
     return Correction(ok, lp, f"{lp} {'=' if ok else '≠'} {lg}")
 
 
-def corriger_reponse(type_: str, extrait: str | None, gold: str,
-                     tolerance: float = 1e-6) -> Correction:
+def corriger_reponse(
+    type_: str, extrait: str | None, gold: str, tolerance: float = 1e-6
+) -> Correction:
     """Corrige UNE réponse extraite contre la vérité-terrain selon le type de question."""
     if type_ not in TYPES:
         raise ValueError(f"type inconnu : {type_!r} (attendu : {', '.join(TYPES)})")
@@ -230,7 +247,6 @@ def corriger_reponse(type_: str, extrait: str | None, gold: str,
     return _grade_exact(extrait, gold)
 
 
-def corriger_copie(type_: str, copie: str, gold: str,
-                   tolerance: float = 1e-6) -> Correction:
+def corriger_copie(type_: str, copie: str, gold: str, tolerance: float = 1e-6) -> Correction:
     """Extrait la réponse finale d'une copie complète puis la corrige (extraction + grading)."""
     return corriger_reponse(type_, extraire_reponse(copie), gold, tolerance)

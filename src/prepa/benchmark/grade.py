@@ -247,12 +247,19 @@ def score_qualite(criteres: list[dict]) -> float:
 # --- Assemblage des documents (via la couche llm) ------------------------------------------
 
 
-def _documents(programmes: list[Path], sujet: Path, rapport: Path | None,
-               copie: Path) -> list[Document]:
+def _documents(
+    programmes: list[Path], sujet: Path, rapport: Path | None, copie: Path
+) -> list[Document]:
     docs: list[Document] = []
     for n, prog in enumerate(programmes):
-        docs.append(Document(f"programme_{prog.stem}", f"Programme officiel — {prog.stem}",
-                             prog, cache_after=(n == len(programmes) - 1)))
+        docs.append(
+            Document(
+                f"programme_{prog.stem}",
+                f"Programme officiel — {prog.stem}",
+                prog,
+                cache_after=(n == len(programmes) - 1),
+            )
+        )
     docs.append(Document("sujet", "Sujet de l'épreuve", sujet))
     if rapport is not None:
         docs.append(Document("rapport_jury", "Rapport du jury de l'épreuve", rapport))
@@ -265,8 +272,11 @@ def _documents(programmes: list[Path], sujet: Path, rapport: Path | None,
 # --- Rendu Markdown ------------------------------------------------------------------------
 
 _LIBELLE_CREDIT = {
-    "plein": "plein", "partiel": "partiel", "quasi_nul": "quasi nul",
-    "nul": "nul", "non_traitee": "non traitée",
+    "plein": "plein",
+    "partiel": "partiel",
+    "quasi_nul": "quasi nul",
+    "nul": "nul",
+    "non_traitee": "non traitée",
 }
 
 
@@ -275,9 +285,7 @@ def _rapport_markdown(verdict: dict, score20: float, meta: dict) -> str:
     fid = verdict.get("fidelite_rapport")
     compte = Counter(q["credit"] for q in verdict["questions"])
     bluffs = sum(1 for q in verdict["questions"] if q["bluff"])
-    repartition = " · ".join(
-        f"{_LIBELLE_CREDIT[c]} {compte[c]}" for c in _CREDITS if compte[c]
-    )
+    repartition = " · ".join(f"{_LIBELLE_CREDIT[c]} {compte[c]}" for c in _CREDITS if compte[c])
 
     lignes = [
         f"# Évaluation de copie — {meta['epreuve']} — {meta['label']}",
@@ -292,8 +300,11 @@ def _rapport_markdown(verdict: dict, score20: float, meta: dict) -> str:
         "(barème de question, pondération par difficulté)",
         f"- **Score qualité : {score20}/20** — six critères pondérés "
         "(calcul déterministe, docs/BAREME.md §3)",
-        (f"- Fidélité au rapport : **{fid['note']}/10** (axe séparé)" if fid is not None
-         else "- Fidélité au rapport : — (rapport non fourni)"),
+        (
+            f"- Fidélité au rapport : **{fid['note']}/10** (axe séparé)"
+            if fid is not None
+            else "- Fidélité au rapport : — (rapport non fourni)"
+        ),
         "",
         f"> {nj['justification']}",
         "",
@@ -363,20 +374,34 @@ def main(argv: list[str] | None = None) -> int:
         description="Note une copie comme le jury X (barème docs/BAREME.md).",
     )
     p.add_argument("--sujet", type=Path, required=True)
-    p.add_argument("--rapport", type=Path, default=None,
-                   help="rapport du jury de CETTE épreuve (active l'axe fidélité ; "
-                        "pour l'X : data/sources/annales/x-ens_* uniquement)")
-    p.add_argument("--programme", type=Path, action="append", default=[], dest="programmes",
-                   help="programme officiel (répétable : MPSI puis MP)")
+    p.add_argument(
+        "--rapport",
+        type=Path,
+        default=None,
+        help="rapport du jury de CETTE épreuve (active l'axe fidélité ; "
+        "pour l'X : data/sources/annales/x-ens_* uniquement)",
+    )
+    p.add_argument(
+        "--programme",
+        type=Path,
+        action="append",
+        default=[],
+        dest="programmes",
+        help="programme officiel (répétable : MPSI puis MP)",
+    )
     p.add_argument("--copie", type=Path, required=True, help="la copie à noter (.md ou .pdf)")
-    p.add_argument("--label", default=None,
-                   help="étiquette de la copie dans les sorties (défaut : nom du fichier)")
+    p.add_argument(
+        "--label",
+        default=None,
+        help="étiquette de la copie dans les sorties (défaut : nom du fichier)",
+    )
     p.add_argument("--concours", required=True)
     p.add_argument("--filiere", required=True)
     p.add_argument("--matiere", required=True)
     p.add_argument("--annee", type=int, required=True)
-    p.add_argument("--juge", default="opus", choices=["opus", "fable"],
-                   help="modèle juge (défaut : opus)")
+    p.add_argument(
+        "--juge", default="opus", choices=["opus", "fable"], help="modèle juge (défaut : opus)"
+    )
     p.add_argument("--effort", default="high", choices=["low", "medium", "high", "xhigh", "max"])
     p.add_argument("--max-tokens", type=int, default=32000)
     args = p.parse_args(argv)
@@ -388,8 +413,11 @@ def main(argv: list[str] | None = None) -> int:
         if not chemin.exists():
             p.error(f"Fichier introuvable : {chemin}")
 
-    if args.rapport is not None and _concours_est_x(args.concours) \
-            and "x-ens" not in args.rapport.as_posix().lower():
+    if (
+        args.rapport is not None
+        and _concours_est_x(args.concours)
+        and "x-ens" not in args.rapport.as_posix().lower()
+    ):
         p.error(
             f"pare-feu : une copie de l'X se note uniquement avec un rapport X / X-ENS "
             f"(data/sources/annales/x-ens_*), reçu : {args.rapport}"
@@ -402,10 +430,15 @@ def main(argv: list[str] | None = None) -> int:
     schema = construire_schema(avec_rapport)
 
     provider = get_provider(args.juge)
-    print(f"[{args.juge}] juge={provider.model} effort={args.effort} — copie {label}"
-          + ("" if avec_rapport else " (sans rapport)") + "…", file=sys.stderr)
-    res = provider.generate(system, _TACHE, docs, max_tokens=args.max_tokens,
-                            effort=args.effort, output_schema=schema)
+    print(
+        f"[{args.juge}] juge={provider.model} effort={args.effort} — copie {label}"
+        + ("" if avec_rapport else " (sans rapport)")
+        + "…",
+        file=sys.stderr,
+    )
+    res = provider.generate(
+        system, _TACHE, docs, max_tokens=args.max_tokens, effort=args.effort, output_schema=schema
+    )
     verdict = res.data
     if verdict is None:
         print(f"[erreur] sortie non-JSON. Réponse brute :\n{res.text[:2000]}", file=sys.stderr)
@@ -417,8 +450,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[erreur] verdict incomplet : {e}", file=sys.stderr)
         return 1
 
-    slug = "_".join(s.lower().replace(" ", "-")
-                    for s in [args.concours, args.filiere, args.matiere, str(args.annee)])
+    slug = "_".join(
+        s.lower().replace(" ", "-")
+        for s in [args.concours, args.filiere, args.matiere, str(args.annee)]
+    )
     usage = res.meta.get("usage", {})
     meta = {
         "epreuve": f"{args.concours} {args.matiere} {args.filiere} {args.annee}",
@@ -447,8 +482,10 @@ def main(argv: list[str] | None = None) -> int:
     nj = verdict["note_jury"]["note_20"]
     fid = verdict.get("fidelite_rapport")
     fid_txt = f" fidélité {fid['note']}/10" if fid is not None else ""
-    print(f"[{args.juge}] {label} : note jury {nj}/20, score qualité {score20}/20{fid_txt}",
-          file=sys.stderr)
+    print(
+        f"[{args.juge}] {label} : note jury {nj}/20, score qualité {score20}/20{fid_txt}",
+        file=sys.stderr,
+    )
     print(f"[{args.juge}] rapport : {sortie_dir / (base + '.md')}", file=sys.stderr)
     return 0
 

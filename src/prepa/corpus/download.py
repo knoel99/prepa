@@ -19,15 +19,23 @@ def main(argv: list[str] | None = None) -> int:
         prog="prepa corpus",
         description="Télécharge (ou vérifie) le corpus PDF sous data/sources/.",
     )
-    parser.add_argument("--dry-run", action="store_true",
-                        help="affiche ce qui serait fait sans télécharger")
-    parser.add_argument("--status", action="store_true",
-                        help="affiche l'état local (présent / manquant / URL inconnue)")
-    parser.add_argument("--force", action="store_true",
-                        help="re-télécharge même les fichiers déjà présents")
-    parser.add_argument("--only", metavar="PREFIXE",
-                        help="ne traite que les chemins commençant par PREFIXE "
-                             "(ex. programmes, annales/x_mp_physique)")
+    parser.add_argument(
+        "--dry-run", action="store_true", help="affiche ce qui serait fait sans télécharger"
+    )
+    parser.add_argument(
+        "--status",
+        action="store_true",
+        help="affiche l'état local (présent / manquant / URL inconnue)",
+    )
+    parser.add_argument(
+        "--force", action="store_true", help="re-télécharge même les fichiers déjà présents"
+    )
+    parser.add_argument(
+        "--only",
+        metavar="PREFIXE",
+        help="ne traite que les chemins commençant par PREFIXE "
+        "(ex. programmes, annales/x_mp_physique)",
+    )
     args = parser.parse_args(argv)
 
     ok = skip = missing_url = errors = 0
@@ -78,8 +86,10 @@ def main(argv: list[str] | None = None) -> int:
 
     if not args.status:
         print()
-        print(f"Résumé : {ok} téléchargé(s), {skip} déjà présent(s), "
-              f"{missing_url} URL manquante(s), {errors} erreur(s).")
+        print(
+            f"Résumé : {ok} téléchargé(s), {skip} déjà présent(s), "
+            f"{missing_url} URL manquante(s), {errors} erreur(s)."
+        )
         if missing_url:
             print("→ Renseigner les URLs dans src/prepa/corpus/manifest.py (dictionnaire CORPUS).")
     return 0 if errors == 0 else 1

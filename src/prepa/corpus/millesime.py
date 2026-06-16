@@ -16,10 +16,18 @@ from .. import config
 
 # Normalisation matière -> code de fichier programme.
 _MATIERE_CODE = {
-    "maths": "maths", "mathematiques": "maths", "mathématiques": "maths",
-    "maths a": "maths", "maths b": "maths", "maths c": "maths", "maths d": "maths",
-    "physique": "physique", "physique-chimie": "physique",
-    "info": "info", "informatique": "info", "informatique a": "info",
+    "maths": "maths",
+    "mathematiques": "maths",
+    "mathématiques": "maths",
+    "maths a": "maths",
+    "maths b": "maths",
+    "maths c": "maths",
+    "maths d": "maths",
+    "physique": "physique",
+    "physique-chimie": "physique",
+    "info": "info",
+    "informatique": "info",
+    "informatique a": "info",
 }
 
 
@@ -43,6 +51,7 @@ def _resoudre(level: str, code: str, year2021: bool) -> Path | None:
         return md
     if pdf.exists():
         from ..conversion import to_markdown  # import tardif : évite un cycle au chargement
+
         return to_markdown(pdf)
     return None
 

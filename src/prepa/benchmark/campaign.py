@@ -49,8 +49,9 @@ def _copie(modele: str, niveau: str, effort: str) -> Path:
 
 
 def generations(efforts) -> list[dict]:
-    return [{"modele": m, "niveau": n, "effort": e}
-            for m in MODELES for n in LEVELS for e in efforts]
+    return [
+        {"modele": m, "niveau": n, "effort": e} for m in MODELES for n in LEVELS for e in efforts
+    ]
 
 
 def comparaisons(efforts) -> list[dict]:
@@ -59,13 +60,25 @@ def comparaisons(efforts) -> list[dict]:
     c = []
     for m in MODELES:
         for n in LEVELS[:-1]:
-            c.append({"type": "niveau", "juge": "opus", "effort_cmp": eff,
-                      "A": (f"{m}-{n}", _copie(m, n, eff)),
-                      "B": (f"{m}-jury", _copie(m, "jury", eff))})
+            c.append(
+                {
+                    "type": "niveau",
+                    "juge": "opus",
+                    "effort_cmp": eff,
+                    "A": (f"{m}-{n}", _copie(m, n, eff)),
+                    "B": (f"{m}-jury", _copie(m, "jury", eff)),
+                }
+            )
     # croisé inter-modèles au niveau de préparation complet (jury).
-    c.append({"type": "croise", "juge": "opus", "effort_cmp": eff,
-              "A": (f"opus-jury", _copie("opus", "jury", eff)),
-              "B": (f"fable-jury", _copie("fable", "jury", eff))})
+    c.append(
+        {
+            "type": "croise",
+            "juge": "opus",
+            "effort_cmp": eff,
+            "A": ("opus-jury", _copie("opus", "jury", eff)),
+            "B": ("fable-jury", _copie("fable", "jury", eff)),
+        }
+    )
     return c
 
 
@@ -79,7 +92,7 @@ def _run(cmd: list[str], etiquette: str) -> dict:
     if not ok:
         print(f"  ✖ {etiquette} (code {r.returncode})\n{r.stderr[-800:]}", flush=True)
     else:
-        tail = [l for l in r.stderr.replace("\r", "\n").splitlines() if l.strip()][-1:]
+        tail = [line for line in r.stderr.replace("\r", "\n").splitlines() if line.strip()][-1:]
         print(f"  ✓ {etiquette}  {tail[0] if tail else ''}", flush=True)
     return {"ok": ok, "etiquette": etiquette}
 
@@ -87,10 +100,30 @@ def _run(cmd: list[str], etiquette: str) -> dict:
 def lancer_generation(spec: dict) -> dict:
     suf = _suffixe(spec["niveau"], spec["effort"])
     etq = f"gen {spec['modele']}{suf}"
-    cmd = [PY, "-m", "prepa.cli", "copie", "--niveau", spec["niveau"],
-           "--concours", CONCOURS, "--filiere", FILIERE, "--matiere", MATIERE,
-           "--annee", str(ANNEE), "--provider", spec["modele"], "--effort", spec["effort"],
-           "--max-tokens", "128000", "--suffixe", suf]
+    cmd = [
+        PY,
+        "-m",
+        "prepa.cli",
+        "copie",
+        "--niveau",
+        spec["niveau"],
+        "--concours",
+        CONCOURS,
+        "--filiere",
+        FILIERE,
+        "--matiere",
+        MATIERE,
+        "--annee",
+        str(ANNEE),
+        "--provider",
+        spec["modele"],
+        "--effort",
+        spec["effort"],
+        "--max-tokens",
+        "128000",
+        "--suffixe",
+        suf,
+    ]
     return _run(cmd, etq)
 
 
@@ -102,13 +135,33 @@ def lancer_comparaison(spec: dict) -> dict:
         return {"ok": False, "etiquette": etq}
     ce = corpus.chemins_epreuve(MATIERE, ANNEE)
     progs = corpus.programme_pour_annee(ANNEE, MATIERE, FILIERE)
-    cmd = [PY, "-m", "prepa.cli", "comparer",
-           "--sujet", str(ce.sujet), "--rapport", str(ce.rapport),
-           *sum((["--programme", str(p)] for p in progs), []),
-           "--concours", CONCOURS, "--filiere", FILIERE, "--matiere", MATIERE,
-           "--annee", str(ANNEE),
-           "--copie", f"{la}={fa}", "--copie", f"{lb}={fb}",
-           "--juge", spec["juge"], "--effort", "high"]
+    cmd = [
+        PY,
+        "-m",
+        "prepa.cli",
+        "comparer",
+        "--sujet",
+        str(ce.sujet),
+        "--rapport",
+        str(ce.rapport),
+        *sum((["--programme", str(p)] for p in progs), []),
+        "--concours",
+        CONCOURS,
+        "--filiere",
+        FILIERE,
+        "--matiere",
+        MATIERE,
+        "--annee",
+        str(ANNEE),
+        "--copie",
+        f"{la}={fa}",
+        "--copie",
+        f"{lb}={fb}",
+        "--juge",
+        spec["juge"],
+        "--effort",
+        "high",
+    ]
     return _run(cmd, etq)
 
 
@@ -131,13 +184,20 @@ def agreger(efforts) -> dict:
             runs.append({**spec, "statut": "manquant"})
             continue
         meta = json.loads(meta_p.read_text(encoding="utf-8"))
-        runs.append({
-            "modele": spec["modele"], "niveau": spec["niveau"], "effort": spec["effort"],
-            "statut": "ok", "output": meta.get("usage", {}).get("output", 0),
-            "cout": meta.get("cout_usd"), "duree": meta.get("duree_hms"),
-            "parties": meta.get("parties"), "stop": meta.get("stop_reason"),
-            "questions": meta.get("questions", {}),
-        })
+        runs.append(
+            {
+                "modele": spec["modele"],
+                "niveau": spec["niveau"],
+                "effort": spec["effort"],
+                "statut": "ok",
+                "output": meta.get("usage", {}).get("output", 0),
+                "cout": meta.get("cout_usd"),
+                "duree": meta.get("duree_hms"),
+                "parties": meta.get("parties"),
+                "stop": meta.get("stop_reason"),
+                "questions": meta.get("questions", {}),
+            }
+        )
 
     notes: dict[str, list[int]] = {}
     verdicts = []
@@ -150,53 +210,78 @@ def agreger(efforts) -> dict:
             notes.setdefault(mp["B"], []).append(dim["note_B"])
         dmA = round(sum(x["note_A"] for x in dims) / len(dims), 1)
         dmB = round(sum(x["note_B"] for x in dims) / len(dims), 1)
-        verdicts.append({
-            "A": mp["A"], "B": mp["B"],
-            "gagnant": mp.get(v["synthese"]["gagnant_global"], v["synthese"]["gagnant_global"]),
-            "moy_A": dmA, "moy_B": dmB,
-            "erreurs": len(v.get("erreurs_critiques", [])),
-            "resume": v["synthese"].get("resume", ""),
-        })
+        verdicts.append(
+            {
+                "A": mp["A"],
+                "B": mp["B"],
+                "gagnant": mp.get(v["synthese"]["gagnant_global"], v["synthese"]["gagnant_global"]),
+                "moy_A": dmA,
+                "moy_B": dmB,
+                "erreurs": len(v.get("erreurs_critiques", [])),
+                "resume": v["synthese"].get("resume", ""),
+            }
+        )
     qualite = {k: round(sum(x) / len(x), 1) for k, x in notes.items()}
     cout_gen = sum(r["cout"] for r in runs if r.get("cout"))
-    return {"runs": runs, "verdicts": verdicts, "qualite": qualite,
-            "cout_generation": round(cout_gen, 2)}
+    return {
+        "runs": runs,
+        "verdicts": verdicts,
+        "qualite": qualite,
+        "cout_generation": round(cout_gen, 2),
+    }
 
 
 def ecrire_rapport(agg: dict) -> Path:
     config.EVALUATIONS_DIR.mkdir(parents=True, exist_ok=True)
     q = agg["qualite"]
-    L = [f"# Rapport de campagne — {CONCOURS} {MATIERE} {FILIERE} {ANNEE}", "",
-         f"*Coût de génération ≈ **${agg['cout_generation']}**. "
-         "Échelle de préparation : touriste (sujet seul) → jury (documentation complète).*", "",
-         "## Tableau de bord (générations)", "",
-         "| modèle | niveau | effort | sortie (tok) | parties | stop | Q | coût | durée | qualité /10 |",
-         "|---|---|---|--:|:--:|---|:--:|--:|--:|:--:|"]
+    L = [
+        f"# Rapport de campagne — {CONCOURS} {MATIERE} {FILIERE} {ANNEE}",
+        "",
+        f"*Coût de génération ≈ **${agg['cout_generation']}**. "
+        "Échelle de préparation : touriste (sujet seul) → jury (documentation complète).*",
+        "",
+        "## Tableau de bord (générations)",
+        "",
+        "| modèle | niveau | effort | sortie (tok) | parties | stop | Q | coût | durée | qualité /10 |",
+        "|---|---|---|--:|:--:|---|:--:|--:|--:|:--:|",
+    ]
     for r in agg["runs"]:
         if r["statut"] != "ok":
-            L.append(f"| {r['modele']} | {r['niveau']} | {r['effort']} "
-                     f"| — | — | — | **manquant** | — | — | — |")
+            L.append(
+                f"| {r['modele']} | {r['niveau']} | {r['effort']} "
+                f"| — | — | — | **manquant** | — | — | — |"
+            )
             continue
         etq = f"{r['modele']}-{r['niveau']}"
         qa = q.get(etq, "—")
         qq = r["questions"]
-        L.append(f"| {r['modele']} | {r['niveau']} | {r['effort']} | {r['output']} "
-                 f"| {r.get('parties', '—')} | {r['stop']} "
-                 f"| {qq.get('repondues', '?')}/{qq.get('total', '?')} "
-                 f"| ${r['cout']} | {r['duree']} | {qa} |")
+        L.append(
+            f"| {r['modele']} | {r['niveau']} | {r['effort']} | {r['output']} "
+            f"| {r.get('parties', '—')} | {r['stop']} "
+            f"| {qq.get('repondues', '?')}/{qq.get('total', '?')} "
+            f"| ${r['cout']} | {r['duree']} | {qa} |"
+        )
 
-    L += ["", "## Verdicts des comparaisons", "",
-          "*Notes = moyenne des 6 dimensions /10. « gagnant » = verdict global du juge.*", "",
-          "| A | B | gagnant | moy A /10 | moy B /10 | err. crit. |",
-          "|---|---|---|:--:|:--:|:--:|"]
+    L += [
+        "",
+        "## Verdicts des comparaisons",
+        "",
+        "*Notes = moyenne des 6 dimensions /10. « gagnant » = verdict global du juge.*",
+        "",
+        "| A | B | gagnant | moy A /10 | moy B /10 | err. crit. |",
+        "|---|---|---|:--:|:--:|:--:|",
+    ]
     for v in agg["verdicts"]:
-        L.append(f"| {v['A']} | {v['B']} | **{v['gagnant']}** "
-                 f"| {v['moy_A']} | {v['moy_B']} | {v['erreurs']} |")
+        L.append(
+            f"| {v['A']} | {v['B']} | **{v['gagnant']}** "
+            f"| {v['moy_A']} | {v['moy_B']} | {v['erreurs']} |"
+        )
 
     p = config.EVALUATIONS_DIR / "RAPPORT_CAMPAGNE.md"
     p.write_text("\n".join(L), encoding="utf-8")
     (config.EVALUATIONS_DIR / "campagne.json").write_text(
-        json.dumps(agg, ensure_ascii=False, indent=2), encoding="utf-8")
+        json.dumps(agg, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
     return p
 
 
@@ -204,13 +289,22 @@ def ecrire_rapport(agg: dict) -> Path:
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(prog="prepa campagne",
-                                description="Benchmark modèle × niveau × effort.")
+    p = argparse.ArgumentParser(
+        prog="prepa campagne", description="Benchmark modèle × niveau × effort."
+    )
     p.add_argument("--plan", action="store_true", help="affiche la matrice sans exécuter")
-    p.add_argument("--rapport-seul", action="store_true",
-                   help="ré-agrège le rapport depuis les fichiers déjà produits")
-    p.add_argument("--effort", action="append", default=[], dest="efforts",
-                   help="effort à balayer (répétable ; défaut : medium puis high)")
+    p.add_argument(
+        "--rapport-seul",
+        action="store_true",
+        help="ré-agrège le rapport depuis les fichiers déjà produits",
+    )
+    p.add_argument(
+        "--effort",
+        action="append",
+        default=[],
+        dest="efforts",
+        help="effort à balayer (répétable ; défaut : medium puis high)",
+    )
     args = p.parse_args(argv)
     efforts = tuple(args.efforts) if args.efforts else EFFORTS_DEFAUT
 

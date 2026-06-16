@@ -75,11 +75,18 @@ def charger_jeu(chemin: Path) -> list[Probleme]:
         if d["id"] in vus:
             raise ValueError(f"{chemin}:{n} id en double : {d['id']!r}")
         vus.add(d["id"])
-        problemes.append(Probleme(
-            id=str(d["id"]), type=d["type"], enonce=d["enonce"], reponse=str(d["reponse"]),
-            tolerance=float(d.get("tolerance", 1e-6)), points=float(d.get("points", 1.0)),
-            domaine=d.get("domaine", ""), source=d.get("source", ""),
-        ))
+        problemes.append(
+            Probleme(
+                id=str(d["id"]),
+                type=d["type"],
+                enonce=d["enonce"],
+                reponse=str(d["reponse"]),
+                tolerance=float(d.get("tolerance", 1e-6)),
+                points=float(d.get("points", 1.0)),
+                domaine=d.get("domaine", ""),
+                source=d.get("source", ""),
+            )
+        )
     if not problemes:
         raise ValueError(f"{chemin} : aucun problème chargé.")
     return problemes
@@ -109,8 +116,14 @@ def resoudre(prob: Probleme, provider, effort: str, max_tokens: int) -> tuple[st
     return res.text, res.meta
 
 
-def lancer_config(problemes: list[Probleme], base: Path, provider_name: str, effort: str,
-                  max_tokens: int, limit: int | None) -> None:
+def lancer_config(
+    problemes: list[Probleme],
+    base: Path,
+    provider_name: str,
+    effort: str,
+    max_tokens: int,
+    limit: int | None,
+) -> None:
     """Résout tout le jeu pour une config (provider × effort) et sauvegarde les copies brutes."""
     from ..llm import get_provider
 
@@ -125,7 +138,8 @@ def lancer_config(problemes: list[Probleme], base: Path, provider_name: str, eff
         copie, meta = resoudre(prob, provider, effort, max_tokens)
         (dossier / f"{prob.id}.txt").write_text(copie, encoding="utf-8")
         (dossier / f"{prob.id}.meta.json").write_text(
-            json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+            json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
 
 
 # --- Correction (déterministe, hors-ligne) -------------------------------------------------
@@ -147,11 +161,18 @@ def corriger_config(problemes: list[Probleme], base: Path, label: str) -> dict |
         meta_f = dossier / f"{prob.id}.meta.json"
         if meta_f.exists():
             cout += json.loads(meta_f.read_text(encoding="utf-8")).get("cout_usd", 0.0) or 0.0
-        par_question.append({
-            "id": prob.id, "type": prob.type, "domaine": prob.domaine,
-            "attendu": prob.reponse, "extrait": corr.extrait,
-            "correct": corr.correct, "points": prob.points, "motif": corr.motif,
-        })
+        par_question.append(
+            {
+                "id": prob.id,
+                "type": prob.type,
+                "domaine": prob.domaine,
+                "attendu": prob.reponse,
+                "extrait": corr.extrait,
+                "correct": corr.correct,
+                "points": prob.points,
+                "motif": corr.motif,
+            }
+        )
     if not par_question:
         return None
     obtenus = sum(q["points"] for q in par_question if q["correct"])
@@ -181,46 +202,68 @@ def _accuracy_par_type(questions: list[dict]) -> dict[str, str]:
 def ecrire_rapport(base: Path, jeu: Path, resultats: list[dict]) -> Path:
     base.mkdir(parents=True, exist_ok=True)
     resultats = sorted(resultats, key=lambda r: r["score"], reverse=True)
-    L = [f"# Benchmark de capacité — `{jeu.name}`", "",
-         "*Correction **déterministe** (réponses fermées, vérité-terrain) — aucun juge-LLM. "
-         "Modèles interrogés **nus** (N0 : énoncé seul, sans programme ni rapport).*", "",
-         "## Leaderboard", "",
-         "| # | config | score | corrects | points | coût |",
-         "|:--:|---|:--:|:--:|:--:|--:|"]
+    L = [
+        f"# Benchmark de capacité — `{jeu.name}`",
+        "",
+        "*Correction **déterministe** (réponses fermées, vérité-terrain) — aucun juge-LLM. "
+        "Modèles interrogés **nus** (N0 : énoncé seul, sans programme ni rapport).*",
+        "",
+        "## Leaderboard",
+        "",
+        "| # | config | score | corrects | points | coût |",
+        "|:--:|---|:--:|:--:|:--:|--:|",
+    ]
     medaille = {0: "🥇", 1: "🥈", 2: "🥉"}
     for i, r in enumerate(resultats):
-        L.append(f"| {medaille.get(i, str(i + 1))} | {r['config']} | **{r['score']}%** "
-                 f"| {r['corrects']}/{r['n']} | {r['points_obtenus']}/{r['points_total']} "
-                 f"| ${r['cout_usd']} |")
+        L.append(
+            f"| {medaille.get(i, str(i + 1))} | {r['config']} | **{r['score']}%** "
+            f"| {r['corrects']}/{r['n']} | {r['points_obtenus']}/{r['points_total']} "
+            f"| ${r['cout_usd']} |"
+        )
 
-    L += ["", "## Exactitude par type de réponse", "",
-          "| config | " + " | ".join(grader.TYPES) + " |",
-          "|---|" + "|".join([":--:"] * len(grader.TYPES)) + "|"]
+    L += [
+        "",
+        "## Exactitude par type de réponse",
+        "",
+        "| config | " + " | ".join(grader.TYPES) + " |",
+        "|---|" + "|".join([":--:"] * len(grader.TYPES)) + "|",
+    ]
     for r in resultats:
         pt = _accuracy_par_type(r["questions"])
         L.append(f"| {r['config']} | " + " | ".join(pt.get(t, "—") for t in grader.TYPES) + " |")
 
     for r in resultats:
-        L += ["", f"## Détail — {r['config']}", "",
-              "| id | type | attendu | extrait | ✓ | motif |",
-              "|---|---|---|---|:--:|---|"]
+        L += [
+            "",
+            f"## Détail — {r['config']}",
+            "",
+            "| id | type | attendu | extrait | ✓ | motif |",
+            "|---|---|---|---|:--:|---|",
+        ]
         for q in r["questions"]:
             coche = "✅" if q["correct"] else "❌"
             extrait = (q["extrait"] or "—").replace("|", "\\|")
             attendu = q["attendu"].replace("|", "\\|")
-            L.append(f"| {q['id']} | {q['type']} | {attendu} | {extrait} | {coche} "
-                     f"| {q['motif']} |")
+            L.append(
+                f"| {q['id']} | {q['type']} | {attendu} | {extrait} | {coche} | {q['motif']} |"
+            )
 
-    L += ["", "---", "",
-          "*Grader : `src/prepa/benchmark/grader.py` (fonctions pures, testées). "
-          "Limites : (1) extraction stricte sur `\\boxed{}` — une réponse non balisée compte "
-          "comme absente ; (2) `expr`/`numeric` dépendent du parsing sympy (sous-ensemble "
-          "LaTeX) ; (3) jeu d'exemple réduit — élargir avant toute conclusion.*", ""]
+    L += [
+        "",
+        "---",
+        "",
+        "*Grader : `src/prepa/benchmark/grader.py` (fonctions pures, testées). "
+        "Limites : (1) extraction stricte sur `\\boxed{}` — une réponse non balisée compte "
+        "comme absente ; (2) `expr`/`numeric` dépendent du parsing sympy (sous-ensemble "
+        "LaTeX) ; (3) jeu d'exemple réduit — élargir avant toute conclusion.*",
+        "",
+    ]
     chemin = base / "RAPPORT_CAPACITE.md"
     chemin.write_text("\n".join(L), encoding="utf-8")
     (base / "resultats.json").write_text(
         json.dumps({"jeu": str(jeu), "resultats": resultats}, ensure_ascii=False, indent=2),
-        encoding="utf-8")
+        encoding="utf-8",
+    )
     return chemin
 
 
@@ -233,17 +276,30 @@ def main(argv: list[str] | None = None) -> int:
         description="Benchmark de capacité à réponse fermée, correction déterministe (N0 nu).",
     )
     p.add_argument("--jeu", type=Path, required=True, help="JSONL de problèmes (cf. format)")
-    p.add_argument("--provider", action="append", default=[], dest="providers",
-                   choices=["opus", "opus-fast", "fable"],
-                   help="modèle à évaluer (répétable ; défaut : opus)")
-    p.add_argument("--effort", action="append", default=[], dest="efforts",
-                   choices=["low", "medium", "high", "xhigh", "max"],
-                   help="effort à balayer (répétable ; défaut : low)")
+    p.add_argument(
+        "--provider",
+        action="append",
+        default=[],
+        dest="providers",
+        choices=["opus", "opus-fast", "fable"],
+        help="modèle à évaluer (répétable ; défaut : opus)",
+    )
+    p.add_argument(
+        "--effort",
+        action="append",
+        default=[],
+        dest="efforts",
+        choices=["low", "medium", "high", "xhigh", "max"],
+        help="effort à balayer (répétable ; défaut : low)",
+    )
     p.add_argument("--max-tokens", type=int, default=16000)
     p.add_argument("--limit", type=int, default=None, help="ne traiter que les N premiers")
     p.add_argument("--plan", action="store_true", help="affiche le plan sans rien exécuter")
-    p.add_argument("--regrade", action="store_true",
-                   help="re-corrige les copies déjà produites (aucun appel API)")
+    p.add_argument(
+        "--regrade",
+        action="store_true",
+        help="re-corrige les copies déjà produites (aucun appel API)",
+    )
     args = p.parse_args(argv)
 
     if not args.jeu.exists():
@@ -255,9 +311,11 @@ def main(argv: list[str] | None = None) -> int:
     configs = [(pr, ef) for pr in providers for ef in efforts]
 
     if args.plan:
-        n = len(problemes if not args.limit else problemes[:args.limit])
-        print(f"PLAN — jeu {args.jeu.name} : {len(problemes)} problèmes, "
-              f"{len(configs)} config(s) × {n} = {len(configs) * n} appels modèle\n")
+        n = len(problemes if not args.limit else problemes[: args.limit])
+        print(
+            f"PLAN — jeu {args.jeu.name} : {len(problemes)} problèmes, "
+            f"{len(configs)} config(s) × {n} = {len(configs) * n} appels modèle\n"
+        )
         for pr, ef in configs:
             print(f"  {pr:9} effort={ef}")
         print("\nProblèmes :")
@@ -266,8 +324,11 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.regrade:
-        resultats = [r for pr, ef in configs
-                     if (r := corriger_config(problemes, base, _config_label(pr, ef)))]
+        resultats = [
+            r
+            for pr, ef in configs
+            if (r := corriger_config(problemes, base, _config_label(pr, ef)))
+        ]
         if not resultats:
             print("Aucune copie à re-corriger (lance d'abord sans --regrade).", file=sys.stderr)
             return 1
@@ -277,8 +338,9 @@ def main(argv: list[str] | None = None) -> int:
     config.require_env("ANTHROPIC_API_KEY")
     for pr, ef in configs:
         lancer_config(problemes, base, pr, ef, args.max_tokens, args.limit)
-    resultats = [r for pr, ef in configs
-                 if (r := corriger_config(problemes, base, _config_label(pr, ef)))]
+    resultats = [
+        r for pr, ef in configs if (r := corriger_config(problemes, base, _config_label(pr, ef)))
+    ]
     chemin = ecrire_rapport(base, args.jeu, resultats)
     print(f"\n✅ Benchmark terminé — rapport : {chemin}", flush=True)
     for r in sorted(resultats, key=lambda x: x["score"], reverse=True):

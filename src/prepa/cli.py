@@ -35,22 +35,37 @@ def _copie(argv: list[str]) -> int:
     p = argparse.ArgumentParser(
         prog="prepa copie",
         description="Génère une copie IA (corrigé si le rapport du jury est injecté), "
-                    "ancrée sur les programmes.",
+        "ancrée sur les programmes.",
     )
-    p.add_argument("--niveau", choices=list(LEVELS),
-                   help="niveau de préparation de l'IA-candidat (touriste → programme → "
-                        "annales → jury, cumulatif) ; résout sujet/rapport/programmes via le corpus")
-    p.add_argument("--sujet", type=Path, default=None,
-                   help="PDF du sujet (défaut : résolu via le corpus)")
-    p.add_argument("--rapport", type=Path, default=None,
-                   help="PDF du rapport de jury (défaut : résolu via le corpus)")
-    p.add_argument("--programme", type=Path, action="append", default=[], dest="programmes",
-                   help="programme officiel (répétable ; défaut : millésime de l'année)")
+    p.add_argument(
+        "--niveau",
+        choices=list(LEVELS),
+        help="niveau de préparation de l'IA-candidat (touriste → programme → "
+        "annales → jury, cumulatif) ; résout sujet/rapport/programmes via le corpus",
+    )
+    p.add_argument(
+        "--sujet", type=Path, default=None, help="PDF du sujet (défaut : résolu via le corpus)"
+    )
+    p.add_argument(
+        "--rapport",
+        type=Path,
+        default=None,
+        help="PDF du rapport de jury (défaut : résolu via le corpus)",
+    )
+    p.add_argument(
+        "--programme",
+        type=Path,
+        action="append",
+        default=[],
+        dest="programmes",
+        help="programme officiel (répétable ; défaut : millésime de l'année)",
+    )
     p.add_argument("--concours", required=True)
     p.add_argument("--filiere", required=True)
     p.add_argument("--matiere", required=True, help='ex. "Maths A"')
     p.add_argument("--annee", type=int, required=True)
     from .llm import PROVIDERS_CLI
+
     p.add_argument("--provider", default="opus", choices=PROVIDERS_CLI)
     p.add_argument("--effort", default="high", choices=["low", "medium", "high", "xhigh", "max"])
     p.add_argument("--max-tokens", type=int, default=128_000)
@@ -68,8 +83,15 @@ def _copie(argv: list[str]) -> int:
             print(f"  [skip] rapport manquant pour le niveau « jury » : {ep.rapport}")
             return 0
         suf = args.suffixe or f"_{args.niveau}"
-        produce_copy(ep, provider_name=args.provider, max_tokens=args.max_tokens,
-                       effort=args.effort, suffixe=suf, documents=plan.documents, brut=plan.brut)
+        produce_copy(
+            ep,
+            provider_name=args.provider,
+            max_tokens=args.max_tokens,
+            effort=args.effort,
+            suffixe=suf,
+            documents=plan.documents,
+            brut=plan.brut,
+        )
         return 0
 
     # Mode documents : explicites, ou résolus via le corpus (programme du millésime).
@@ -81,18 +103,29 @@ def _copie(argv: list[str]) -> int:
         if rapport is None:
             rapport = ce.rapport if ce.rapport.exists() else None
     programmes = args.programmes or corpus.programme_pour_annee(
-        args.annee, args.matiere, args.filiere)
+        args.annee, args.matiere, args.filiere
+    )
 
     for chemin in [sujet, *programmes] + ([rapport] if rapport else []):
         if not chemin.exists():
             p.error(f"Fichier introuvable : {chemin}")
 
     epreuve = ExamContext(
-        concours=args.concours, filiere=args.filiere, matiere=args.matiere,
-        annee=args.annee, sujet=sujet, rapport=rapport, programmes=programmes,
+        concours=args.concours,
+        filiere=args.filiere,
+        matiere=args.matiere,
+        annee=args.annee,
+        sujet=sujet,
+        rapport=rapport,
+        programmes=programmes,
     )
-    produce_copy(epreuve, provider_name=args.provider, max_tokens=args.max_tokens,
-                   effort=args.effort, suffixe=args.suffixe)
+    produce_copy(
+        epreuve,
+        provider_name=args.provider,
+        max_tokens=args.max_tokens,
+        effort=args.effort,
+        suffixe=args.suffixe,
+    )
     return 0
 
 
@@ -121,29 +154,37 @@ def main(argv: list[str] | None = None) -> int:
 
     if cmd == "corpus":
         from .corpus import download
+
         return download.main(rest)
     if cmd == "convert":
         from .conversion import ocr
+
         return ocr.main(rest)
     if cmd == "copie":
         return _copie(rest)
     if cmd == "generer-sujet":
         from .generation import subject
+
         return subject.main(rest)
     if cmd == "comparer":
         from .benchmark import compare
+
         return compare.main(rest)
     if cmd == "evaluer":
         from .benchmark import grade
+
         return grade.main(rest)
     if cmd == "campagne":
         from .benchmark import campaign
+
         return campaign.main(rest)
     if cmd == "capacite":
         from .benchmark import capacity
+
         return capacity.main(rest)
     if cmd == "graphiques":
         from .benchmark import charts
+
         return charts.main(rest)
 
     print(f"Commande inconnue : {cmd!r}\n\n{_USAGE}", file=sys.stderr)

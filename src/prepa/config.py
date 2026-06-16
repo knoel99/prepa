@@ -29,7 +29,7 @@ def _resolve_dir(parent: Path, current: str, legacy: str | None = None) -> Path:
 
 # Entrées (data/sources).
 SOURCES_DIR = ROOT / "data" / "sources"
-ANNALES_DIR = SOURCES_DIR / "annales"        # sujets + rapports de jury
+ANNALES_DIR = SOURCES_DIR / "annales"  # sujets + rapports de jury
 PROGRAMMES_DIR = SOURCES_DIR / "programmes"  # programmes officiels MPSI / MP
 CAPACITY_SOURCES_DIR = _resolve_dir(SOURCES_DIR, "capacity", "capacite")
 
@@ -37,7 +37,7 @@ CAPACITY_SOURCES_DIR = _resolve_dir(SOURCES_DIR, "capacity", "capacite")
 GENERATED_DIR = ROOT / "data" / "generated"
 COPIES_DIR = _resolve_dir(GENERATED_DIR, "copies", "corriges")
 SUBJECTS_DIR = _resolve_dir(GENERATED_DIR, "subjects", "sujets")
-EVALUATIONS_DIR = GENERATED_DIR / "evaluations"   # comparaisons + évaluations de copies
+EVALUATIONS_DIR = GENERATED_DIR / "evaluations"  # comparaisons + évaluations de copies
 CHARTS_DIR = _resolve_dir(GENERATED_DIR, "charts", "graphiques")
 CAPACITY_RESULTS_DIR = _resolve_dir(GENERATED_DIR, "capacity", "capacite")
 LOGS_DIR = GENERATED_DIR / "logs"

@@ -152,8 +152,12 @@ def produce_copy(
     ⇒ on n'écrit pas dans le journal partagé runs.jsonl (append concurrent non sûr).
     """
     gen = generate_copy(
-        epreuve, provider_name=provider_name, max_tokens=max_tokens,
-        effort=effort, documents=documents, brut=brut,
+        epreuve,
+        provider_name=provider_name,
+        max_tokens=max_tokens,
+        effort=effort,
+        documents=documents,
+        brut=brut,
     )
     texte = gen.texte
     analyse = gen.analyse
@@ -179,8 +183,18 @@ def produce_copy(
         audit.write_text(analyse, encoding="utf-8")
         print(f"[{nom}] audit (rapport) : {audit}")
 
-    _ecrire_meta(epreuve, nom, slug, gen.meta, sortie, audit, len(copie or texte),
-                 ecrire_journal=not suffixe, brut=brut, est_corrige=gen.est_corrige)
+    _ecrire_meta(
+        epreuve,
+        nom,
+        slug,
+        gen.meta,
+        sortie,
+        audit,
+        len(copie or texte),
+        ecrire_journal=not suffixe,
+        brut=brut,
+        est_corrige=gen.est_corrige,
+    )
     libelle = "corrigé" if gen.est_corrige else "copie IA"
     print(f"[{nom}] {libelle} : {sortie} ({len(copie or texte)} caractères)")
     return sortie

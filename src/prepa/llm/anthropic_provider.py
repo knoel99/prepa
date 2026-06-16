@@ -188,7 +188,10 @@ class AnthropicProvider:
         if self.name in _THINKING_ADAPTATIF:
             kwargs["thinking"] = {"type": "adaptive"}
         else:
-            kwargs["thinking"] = {"type": "enabled", "budget_tokens": min(_HAIKU_BUDGET, max_tokens - 1)}
+            kwargs["thinking"] = {
+                "type": "enabled",
+                "budget_tokens": min(_HAIKU_BUDGET, max_tokens - 1),
+            }
         if self.name in _EFFORT_OK:
             kwargs["output_config"] = {"effort": effort}
         if system:
