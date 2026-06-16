@@ -9,19 +9,19 @@ hors-ligne ; cette API les **sert** (catalogue gratuit).
 apps/api/
 ├── config/        projet Django : settings, urls, wsgi
 ├── accounts/      Profile étudiant (filière, consentement RGPD) — extension du User Django
-└── catalogue/     matrice d'épreuves (Epreuve) + copies IA pré-générées (CopieIA), API REST
+└── catalogue/     matrice d'épreuves (ExamContext) + copies IA pré-générées (GeneratedCopy), API REST
 ```
 
-- **`catalogue`** — deux modèles. `Epreuve` = une épreuve (concours × filière × matière ×
+- **`catalogue`** — deux modèles. `ExamContext` = une épreuve (concours × filière × matière ×
   année), identifiée par le `slug` canonique du moteur (`prepa.corpus.index.slug`).
-  `CopieIA` = une copie Markdown rattachée à une épreuve ; `avec_rapport_jury=True` ⇒
+  `GeneratedCopy` = une copie Markdown rattachée à une épreuve ; `avec_rapport_jury=True` ⇒
   c'est un *corrigé* (cf. doctrine « deux termes » du CLAUDE.md racine). API **lecture
   seule, publique** sous `/api/catalogue/` (DRF, aucun appel IA — tout vient de Postgres).
 - **`accounts`** — `Profile` (auth via le `User` Django standard).
 - **`config`** — settings 12-factor (tout par variables d'env, replis SQLite + clé dev pour
   le local) ; `/healthz` pour la sonde Render.
 - **Pont moteur → SaaS** : `manage.py ingest_catalogue` lit `data/generated/copies/*.meta.json`
-  et upsert `Epreuve` + `CopieIA`. Réexécutable (upsert, pas de doublon).
+  et upsert `ExamContext` + `GeneratedCopy`. Réexécutable (upsert, pas de doublon).
 
 Déploiement Render (web + Postgres, région Frankfurt) : `../../render.yaml`.
 

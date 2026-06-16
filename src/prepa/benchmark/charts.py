@@ -35,7 +35,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 
 from .. import config
-from .niveaux import NIVEAUX, _LIBELLE as LIB_NIVEAU
+from .levels import LEVELS, _LIBELLE as LIB_NIVEAU
 
 RACINE = config.ROOT
 COPIES = config.COPIES_DIR
@@ -163,8 +163,8 @@ NOM_MODELE = {
     "opus": "Claude Opus 4.8", "opus-fast": "Claude Opus 4.8 fast",
     "fable": "Claude Fable 5", "sonnet": "Claude Sonnet 4.6", "haiku": "Claude Haiku 4.5",
 }
-# Niveaux de préparation de l'IA-candidat (benchmark.niveaux) : axe des figures « sweep de niveau ».
-ORDRE_NIVEAU = list(NIVEAUX)
+# Niveaux de préparation de l'IA-candidat (benchmark.levels) : axe des figures « sweep de niveau ».
+ORDRE_NIVEAU = list(LEVELS)
 
 # Tokenizer à utiliser dans count_tokens selon le modèle producteur (pour thinking%).
 # Fable partage le tokenizer Opus (API de génération coupée mais comptage commun).

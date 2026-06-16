@@ -9,7 +9,7 @@
 from __future__ import annotations
 
 from . import download, index, manifest, millesime
-from .index import CheminsEpreuve, annales_anterieures, chemins_epreuve, copie_existante, slug
+from .index import ExamPaths, annales_anterieures, chemins_epreuve, copie_existante, slug
 from .millesime import programme_pour_annee
 
 __all__ = [
@@ -17,7 +17,7 @@ __all__ = [
     "index",
     "manifest",
     "millesime",
-    "CheminsEpreuve",
+    "ExamPaths",
     "annales_anterieures",
     "chemins_epreuve",
     "copie_existante",

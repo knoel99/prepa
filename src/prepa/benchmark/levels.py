@@ -1,8 +1,8 @@
 """Échelle de préparation de l'« IA-candidat » pour le benchmark de génération de copies.
 
 Quatre paliers **cumulatifs**, du candidat qui découvre le sujet le jour J à celui qui a
-tout préparé. `composer()` produit, pour une épreuve cible, l'Epreuve et la liste de
-Document à passer à generation.produire_copie ; le harnais décide *quoi* injecter,
+tout préparé. `composer()` produit, pour une épreuve cible, l'ExamContext et la liste de
+Document à passer à generation.produce_copy ; le harnais décide *quoi* injecter,
 generation décide *comment produire*.
 
 | Code        | Connaissance injectée (cumulative)                                          |
@@ -20,10 +20,10 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from .. import corpus
-from ..generation import Epreuve, produire_copie
+from ..generation import ExamContext, produce_copy
 from ..llm import Document
 
-NIVEAUX = ("touriste", "programme", "annales", "jury")
+LEVELS = ("touriste", "programme", "annales", "jury")
 
 # Libellés courts, cumulatifs (légendes de graphiques, aide CLI). Le « + » rend visible
 # que chaque palier reprend le précédent et ajoute un cran de préparation.
@@ -49,7 +49,7 @@ DESCRIPTION = {
 class Plan:
     """Plan d'injection d'un niveau : l'épreuve, ses documents et le mode brut."""
 
-    epreuve: Epreuve
+    epreuve: ExamContext
     documents: list[Document] | None  # None ⇒ epreuve.documents()
     brut: bool
 
@@ -83,39 +83,39 @@ def _annales_documents(concours, filiere, matiere, annee, programmes, sujet) -> 
 
 def composer(niveau: str, concours: str, filiere: str, matiere: str, annee: int) -> Plan:
     """Compose le plan d'injection pour un niveau et une épreuve cible."""
-    if niveau not in NIVEAUX:
-        raise ValueError(f"niveau inconnu : {niveau!r} (attendu : {', '.join(NIVEAUX)})")
+    if niveau not in LEVELS:
+        raise ValueError(f"niveau inconnu : {niveau!r} (attendu : {', '.join(LEVELS)})")
 
     ce = corpus.chemins_epreuve(matiere, annee)
     programmes = corpus.programme_pour_annee(annee, matiere, filiere)
 
     # touriste : modèle nu, sujet seul.
     if niveau == "touriste":
-        ep = Epreuve(concours, filiere, matiere, annee, sujet=ce.sujet)
+        ep = ExamContext(concours, filiere, matiere, annee, sujet=ce.sujet)
         return Plan(ep, None, brut=True)
 
     # programme : programme + sujet (sans rapport) ; epreuve.documents() suffit.
     if niveau == "programme":
-        ep = Epreuve(concours, filiere, matiere, annee, sujet=ce.sujet,
+        ep = ExamContext(concours, filiere, matiere, annee, sujet=ce.sujet,
                      rapport=None, programmes=programmes)
         return Plan(ep, None, brut=False)
 
     # annales : programme + annales antérieures + sujet cible, sans le rapport du sujet étudié.
-    ep = Epreuve(concours, filiere, matiere, annee, sujet=ce.sujet,
+    ep = ExamContext(concours, filiere, matiere, annee, sujet=ce.sujet,
                  rapport=None, programmes=programmes)
     docs = _annales_documents(concours, filiere, matiere, annee, programmes, ce.sujet)
     if niveau == "annales":
         return Plan(ep, docs, brut=False)
 
     # jury : cumulatif — le socle annales + le rapport du jury de l'épreuve composée.
-    ep = Epreuve(concours, filiere, matiere, annee, sujet=ce.sujet,
+    ep = ExamContext(concours, filiere, matiere, annee, sujet=ce.sujet,
                  rapport=ce.rapport, programmes=programmes)
     ref = f"{concours} {matiere} {filiere} {annee}"
     docs.append(Document("rapport_jury", f"Rapport du jury — {ref}", ce.rapport))
     return Plan(ep, docs, brut=False)
 
 
-def produire_copie_niveau(
+def produce_copy_at_level(
     niveau: str,
     concours: str,
     filiere: str,
@@ -130,7 +130,7 @@ def produire_copie_niveau(
     plan = composer(niveau, concours, filiere, matiere, annee)
     suf = f"_{niveau}" if suffixe is None else suffixe
     print(f"[niveau {niveau}] {_LIBELLE[niveau]} — {concours} {matiere} {filiere} {annee}")
-    return produire_copie(
+    return produce_copy(
         plan.epreuve,
         provider_name=provider_name,
         max_tokens=max_tokens,

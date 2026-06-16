@@ -26,7 +26,7 @@ from .common import extract
 
 
 @dataclass
-class Epreuve:
+class ExamContext:
     """Une épreuve à traiter : ses métadonnées et ses documents."""
 
     concours: str
@@ -63,7 +63,7 @@ class Epreuve:
 
 
 @dataclass
-class CopieIA:
+class GeneratedCopy:
     """Résultat d'une génération, en mémoire (sans aucune écriture disque).
 
     - copie       : la copie à publier (balise <copie>, ou le texte intégral en mode brut) ;
@@ -88,18 +88,18 @@ def _est_corrige(documents: list[Document]) -> bool:
     return any(getattr(d, "label", "") == "rapport_jury" for d in documents)
 
 
-def generer_copie(
-    epreuve: Epreuve,
+def generate_copy(
+    epreuve: ExamContext,
     provider_name: str = "opus",
     max_tokens: int = 64000,
     effort: str = "high",
     documents: list[Document] | None = None,
     brut: bool = False,
-) -> CopieIA:
+) -> GeneratedCopy:
     """Génère une copie IA et la renvoie en mémoire — sans écrire le moindre fichier.
 
     Fonction pure (hors appel réseau au modèle) : assemble les documents, appelle le
-    provider, sépare l'audit de la copie. `produire_copie()` l'enveloppe pour la
+    provider, sépare l'audit de la copie. `produce_copy()` l'enveloppe pour la
     persistance CLI.
 
     documents : liste de Document déjà composée (le harnais de benchmark décide *quoi*
@@ -122,7 +122,7 @@ def generer_copie(
     texte = res.text
     analyse = extract("analyse_du_rapport", texte)
     copie = extract("copie", texte)
-    return CopieIA(
+    return GeneratedCopy(
         copie=copie or texte,
         analyse=analyse,
         texte=texte,
@@ -131,8 +131,8 @@ def generer_copie(
     )
 
 
-def produire_copie(
-    epreuve: Epreuve,
+def produce_copy(
+    epreuve: ExamContext,
     provider_name: str = "opus",
     max_tokens: int = 64000,
     effort: str = "high",
@@ -142,7 +142,7 @@ def produire_copie(
 ) -> Path:
     """Génère la copie IA d'une épreuve. Écrit la copie et l'audit. Renvoie la copie.
 
-    Enveloppe de persistance CLI autour de `generer_copie()` : la génération en mémoire
+    Enveloppe de persistance CLI autour de `generate_copy()` : la génération en mémoire
     est faite par cette dernière, on n'ajoute ici que l'écriture des fichiers et du journal.
 
     documents : liste de Document déjà composée (le harnais de benchmark décide *quoi*
@@ -151,7 +151,7 @@ def produire_copie(
     suffixe : ajouté aux noms de sortie (ex. "_annales") pour des runs disjoints ; non vide
     ⇒ on n'écrit pas dans le journal partagé runs.jsonl (append concurrent non sûr).
     """
-    gen = generer_copie(
+    gen = generate_copy(
         epreuve, provider_name=provider_name, max_tokens=max_tokens,
         effort=effort, documents=documents, brut=brut,
     )
@@ -187,7 +187,7 @@ def produire_copie(
 
 
 def _ecrire_meta(
-    epreuve: Epreuve,
+    epreuve: ExamContext,
     provider_name: str,
     slug: str,
     meta_run: dict,

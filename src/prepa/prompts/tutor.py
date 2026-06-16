@@ -30,7 +30,7 @@ Forme :
 """
 
 
-def tuteur_system_prompt(
+def tutor_system_prompt(
     concours: str = "X-ENS",
     matiere: str = "mathématiques",
     filiere: str = "MP",

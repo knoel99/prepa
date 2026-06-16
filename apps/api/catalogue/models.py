@@ -5,7 +5,7 @@ Une **copie IA** est la production de l'IA-candidate. Quand elle a été génér
 rapport du jury de l'épreuve (`avec_rapport_jury`), c'est un **corrigé** ; sinon, une
 copie IA. La distinction est exposée via la propriété `type`.
 
-Le `slug` d'une `Epreuve` est le même que celui produit par le moteur
+Le `slug` d'une `ExamContext` est le même que celui produit par le moteur
 (`prepa.corpus.index.slug`) et par les noms de fichiers `copie_<slug>_<provider>.md`,
 ce qui permet à `ingest_catalogue` de rapprocher fichiers et lignes de base sans ambiguïté.
 
@@ -18,7 +18,7 @@ from __future__ import annotations
 from django.db import models
 
 
-class Epreuve(models.Model):
+class ExamContext(models.Model):
     """Une épreuve de concours, indépendamment de toute copie."""
 
     concours = models.CharField(max_length=64)            # ex. "X-ENS"
@@ -43,7 +43,7 @@ class Epreuve(models.Model):
         return f"{self.concours} {self.filiere} {self.matiere} {self.annee}"
 
 
-class CopieIA(models.Model):
+class GeneratedCopy(models.Model):
     """Une copie IA pré-générée (gratuite) rattachée à une épreuve.
 
     Une épreuve peut avoir plusieurs copies (une par provider/run) ; une seule est
@@ -51,7 +51,7 @@ class CopieIA(models.Model):
     l'épreuve injecté) d'une copie IA ordinaire. Le métrage de coût provient de la `meta`.
     """
 
-    epreuve = models.ForeignKey(Epreuve, on_delete=models.CASCADE, related_name="copies")
+    epreuve = models.ForeignKey(ExamContext, on_delete=models.CASCADE, related_name="copies")
     provider = models.CharField(max_length=32)   # "opus", "sonnet", …
     model = models.CharField(max_length=64)       # "claude-opus-4-8", …
     contenu = models.TextField()                  # copie Markdown (LaTeX inline)

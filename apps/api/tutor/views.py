@@ -21,7 +21,7 @@ from rest_framework.permissions import IsAuthenticated
 from billing import services
 from billing.services import JetonsInsuffisants
 from prepa.llm import AnthropicProvider
-from prepa.prompts import tuteur_system_prompt
+from prepa.prompts import tutor_system_prompt
 
 from .models import Conversation, Message
 from .serializers import ConversationSerializer
@@ -55,8 +55,8 @@ def _system_pour(conversation: Conversation) -> str:
     """Prompt système du tuteur, calé sur l'épreuve d'ancrage si la conversation en a une."""
     ep = conversation.epreuve
     if ep:
-        return tuteur_system_prompt(concours=ep.concours, matiere=ep.matiere, filiere=ep.filiere)
-    return tuteur_system_prompt()
+        return tutor_system_prompt(concours=ep.concours, matiere=ep.matiere, filiere=ep.filiere)
+    return tutor_system_prompt()
 
 
 def _flux_sse(provider, system, historique, conversation, cout, solde):

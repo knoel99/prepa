@@ -13,7 +13,7 @@ from django.contrib.auth.models import User
 from django.test import TestCase
 
 from billing import services
-from catalogue.models import Epreuve
+from catalogue.models import ExamContext
 
 from .models import Conversation, Message
 
@@ -37,7 +37,7 @@ class ConversationApiTests(TestCase):
     def setUp(self):
         self.user = User.objects.create_user("ines", password="x")
         services.provisionner(self.user)
-        self.ep = Epreuve.objects.create(
+        self.ep = ExamContext.objects.create(
             concours="X-ENS", filiere="MP", matiere="Maths A", annee=2022,
             slug="x-ens_mp_maths-a_2022",
         )

@@ -27,7 +27,7 @@ _RJ = config.ANNALES_DIR
 
 
 @dataclass
-class Commande:
+class SubjectRequest:
     """Paramètres de génération d'un sujet d'entraînement inédit."""
 
     concours: str
@@ -80,8 +80,8 @@ class Commande:
         return "_".join(_slugify(p) for p in parts)
 
 
-def generer_sujet(
-    commande: Commande,
+def generate_subject(
+    commande: SubjectRequest,
     provider_name: str = "opus",
     max_tokens: int = 64000,
     effort: str = "high",
@@ -146,7 +146,7 @@ def generer_sujet(
 
 
 def _ecrire_meta_sujet(
-    commande: Commande,
+    commande: SubjectRequest,
     provider_name: str,
     slug: str,
     meta_run: dict,
@@ -242,7 +242,7 @@ EPREUVES: dict[str, dict] = {
 }
 
 
-def _construire_commande(epreuve: str, args: argparse.Namespace) -> Commande:
+def _construire_commande(epreuve: str, args: argparse.Namespace) -> SubjectRequest:
     spec = EPREUVES[epreuve]
     reference = args.reference or spec["reference"]
     rapports = [] if args.sans_rapports else (args.rapports_reference or spec["rapports"])
@@ -263,7 +263,7 @@ def _construire_commande(epreuve: str, args: argparse.Namespace) -> Commande:
     # Programme du millésime cible (réforme 2021 appliquée dès la session 2023).
     programmes = args.programmes or programme_pour_annee(args.annee, spec["matiere"], spec["filiere"])
 
-    return Commande(
+    return SubjectRequest(
         concours=spec["concours"],
         filiere=spec["filiere"],
         matiere=spec["matiere"],
@@ -278,7 +278,7 @@ def _construire_commande(epreuve: str, args: argparse.Namespace) -> Commande:
     )
 
 
-def _verifier(commande: Commande, parser: argparse.ArgumentParser) -> None:
+def _verifier(commande: SubjectRequest, parser: argparse.ArgumentParser) -> None:
     for chemin in [*commande.programmes, *commande.references, *commande.rapports_reference]:
         if not chemin.exists():
             parser.error(f"Fichier introuvable : {chemin}")
@@ -291,7 +291,7 @@ def _verifier(commande: Commande, parser: argparse.ArgumentParser) -> None:
             )
 
 
-def _dry_run(commande: Commande) -> None:
+def _dry_run(commande: SubjectRequest) -> None:
     print(f"=== {commande.matiere} {commande.annee} — injection ===")
     for doc in commande.documents():
         taille = doc.path.stat().st_size if doc.path.exists() else 0
@@ -359,7 +359,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.dry_run:
             _dry_run(commande)
             continue
-        generer_sujet(
+        generate_subject(
             commande,
             provider_name=args.provider,
             max_tokens=args.max_tokens,

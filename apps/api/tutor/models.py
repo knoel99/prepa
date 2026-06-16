@@ -1,6 +1,6 @@
 """Tuteur conversationnel (plan payant) : conversations et messages.
 
-Une **Conversation** appartient à un élève et peut être ancrée sur une `Epreuve` du
+Une **Conversation** appartient à un élève et peut être ancrée sur une `ExamContext` du
 catalogue (contexte : concours, matière, filière → prompt système du tuteur). Chaque
 **Message** porte son rôle (élève / tuteur) et, pour les réponses du tuteur, le nombre de
 jetons débité — le métrage reste traçable au fil du dialogue.
@@ -17,7 +17,7 @@ class Conversation(models.Model):
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="conversations"
     )
     epreuve = models.ForeignKey(
-        "catalogue.Epreuve", on_delete=models.SET_NULL, null=True, blank=True,
+        "catalogue.ExamContext", on_delete=models.SET_NULL, null=True, blank=True,
         related_name="conversations",
     )
     titre = models.CharField(max_length=120, blank=True)

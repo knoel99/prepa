@@ -3,13 +3,13 @@
 Sous-commandes :
   prepa corpus        — télécharge / vérifie le corpus (corpus.download)
   prepa convert       — OCR PDF → Markdown (conversion.ocr)
-  prepa copie         — génère une copie IA (corrigé si rapport du jury injecté) ; alias : corriger
-  prepa generer-sujet — génère un sujet d'entraînement inédit (generation.sujet)
-  prepa comparer      — juge et compare deux copies (benchmark.comparer)
-  prepa evaluer       — note une copie sur le barème X (benchmark.evaluer)
-  prepa campagne      — benchmark modèle × niveau × effort (benchmark.campagne)
-  prepa capacite      — benchmark capacité, réponses fermées (benchmark.capacite)
-  prepa graphiques    — figures de campagne (benchmark.graphiques)
+  prepa copie         — génère une copie IA (corrigé si rapport du jury injecté)
+  prepa generer-sujet — génère un sujet d'entraînement inédit (generation.subject)
+  prepa comparer      — juge et compare deux copies (benchmark.compare)
+  prepa evaluer       — note une copie sur le barème X (benchmark.grade)
+  prepa campagne      — benchmark modèle × niveau × effort (benchmark.campaign)
+  prepa capacite      — benchmark capacité, réponses fermées (benchmark.capacity)
+  prepa graphiques    — figures de campagne (benchmark.charts)
 
 Exemples :
 
@@ -29,15 +29,15 @@ from pathlib import Path
 def _copie(argv: list[str]) -> int:
     """Génère une copie IA : par niveau de préparation (touriste..jury) ou documents explicites."""
     from . import corpus
-    from .benchmark.niveaux import NIVEAUX, composer
-    from .generation import Epreuve, produire_copie
+    from .benchmark.levels import LEVELS, composer
+    from .generation import ExamContext, produce_copy
 
     p = argparse.ArgumentParser(
         prog="prepa copie",
         description="Génère une copie IA (corrigé si le rapport du jury est injecté), "
                     "ancrée sur les programmes.",
     )
-    p.add_argument("--niveau", choices=list(NIVEAUX),
+    p.add_argument("--niveau", choices=list(LEVELS),
                    help="niveau de préparation de l'IA-candidat (touriste → programme → "
                         "annales → jury, cumulatif) ; résout sujet/rapport/programmes via le corpus")
     p.add_argument("--sujet", type=Path, default=None,
@@ -68,7 +68,7 @@ def _copie(argv: list[str]) -> int:
             print(f"  [skip] rapport manquant pour le niveau « jury » : {ep.rapport}")
             return 0
         suf = args.suffixe or f"_{args.niveau}"
-        produire_copie(ep, provider_name=args.provider, max_tokens=args.max_tokens,
+        produce_copy(ep, provider_name=args.provider, max_tokens=args.max_tokens,
                        effort=args.effort, suffixe=suf, documents=plan.documents, brut=plan.brut)
         return 0
 
@@ -87,11 +87,11 @@ def _copie(argv: list[str]) -> int:
         if not chemin.exists():
             p.error(f"Fichier introuvable : {chemin}")
 
-    epreuve = Epreuve(
+    epreuve = ExamContext(
         concours=args.concours, filiere=args.filiere, matiere=args.matiere,
         annee=args.annee, sujet=sujet, rapport=rapport, programmes=programmes,
     )
-    produire_copie(epreuve, provider_name=args.provider, max_tokens=args.max_tokens,
+    produce_copy(epreuve, provider_name=args.provider, max_tokens=args.max_tokens,
                    effort=args.effort, suffixe=args.suffixe)
     return 0
 
@@ -101,7 +101,7 @@ _USAGE = (
     "Commandes :\n"
     "  corpus         télécharge / vérifie le corpus PDF\n"
     "  convert        OCR PDF → Markdown\n"
-    "  copie          génère une copie IA (--niveau touriste..jury ou documents) ; alias : corriger\n"
+    "  copie          génère une copie IA (--niveau touriste..jury ou documents)\n"
     "  generer-sujet  génère un sujet d'entraînement inédit\n"
     "  comparer       juge et compare deux copies\n"
     "  evaluer        note une copie sur le barème X\n"
@@ -125,26 +125,26 @@ def main(argv: list[str] | None = None) -> int:
     if cmd == "convert":
         from .conversion import ocr
         return ocr.main(rest)
-    if cmd in ("copie", "corriger"):  # « corriger » : alias rétro-compatible
+    if cmd == "copie":
         return _copie(rest)
     if cmd == "generer-sujet":
-        from .generation import sujet
-        return sujet.main(rest)
+        from .generation import subject
+        return subject.main(rest)
     if cmd == "comparer":
-        from .benchmark import comparer
-        return comparer.main(rest)
+        from .benchmark import compare
+        return compare.main(rest)
     if cmd == "evaluer":
-        from .benchmark import evaluer
-        return evaluer.main(rest)
+        from .benchmark import grade
+        return grade.main(rest)
     if cmd == "campagne":
-        from .benchmark import campagne
-        return campagne.main(rest)
+        from .benchmark import campaign
+        return campaign.main(rest)
     if cmd == "capacite":
-        from .benchmark import capacite
-        return capacite.main(rest)
+        from .benchmark import capacity
+        return capacity.main(rest)
     if cmd == "graphiques":
-        from .benchmark import graphiques
-        return graphiques.main(rest)
+        from .benchmark import charts
+        return charts.main(rest)
 
     print(f"Commande inconnue : {cmd!r}\n\n{_USAGE}", file=sys.stderr)
     return 1

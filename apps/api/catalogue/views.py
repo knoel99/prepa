@@ -8,8 +8,8 @@ from __future__ import annotations
 
 from rest_framework import generics
 
-from .models import Epreuve
-from .serializers import EpreuveDetailSerializer, EpreuveListSerializer
+from .models import ExamContext
+from .serializers import ExamContextDetailSerializer, ExamContextListSerializer
 
 # Filtres acceptés en query string sur la liste (clé publique -> champ modèle).
 _FILTRES = {
@@ -20,11 +20,11 @@ _FILTRES = {
 }
 
 
-class EpreuveListView(generics.ListAPIView):
-    serializer_class = EpreuveListSerializer
+class ExamContextListView(generics.ListAPIView):
+    serializer_class = ExamContextListSerializer
 
     def get_queryset(self):
-        qs = Epreuve.objects.all()
+        qs = ExamContext.objects.all()
         for param, lookup in _FILTRES.items():
             value = self.request.query_params.get(param)
             if value:
@@ -32,7 +32,7 @@ class EpreuveListView(generics.ListAPIView):
         return qs
 
 
-class EpreuveDetailView(generics.RetrieveAPIView):
-    queryset = Epreuve.objects.all()
-    serializer_class = EpreuveDetailSerializer
+class ExamContextDetailView(generics.RetrieveAPIView):
+    queryset = ExamContext.objects.all()
+    serializer_class = ExamContextDetailSerializer
     lookup_field = "slug"

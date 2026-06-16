@@ -8,9 +8,9 @@ retente les 429). Barrière entre génération et comparaison (les comparaisons 
 copies produites).
 
 Usage :
-  python -m prepa.benchmark.campagne            # lance la campagne (défaut : X-ENS Maths A 2022)
-  python -m prepa.benchmark.campagne --plan     # affiche la matrice sans rien exécuter
-  python -m prepa.benchmark.campagne --rapport-seul   # ré-agrège depuis les fichiers produits
+  python -m prepa.benchmark.campaign            # lance la campagne (défaut : X-ENS Maths A 2022)
+  python -m prepa.benchmark.campaign --plan     # affiche la matrice sans rien exécuter
+  python -m prepa.benchmark.campaign --rapport-seul   # ré-agrège depuis les fichiers produits
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from .. import config, corpus
-from .niveaux import NIVEAUX
+from .levels import LEVELS
 
 PY = sys.executable
 
@@ -50,7 +50,7 @@ def _copie(modele: str, niveau: str, effort: str) -> Path:
 
 def generations(efforts) -> list[dict]:
     return [{"modele": m, "niveau": n, "effort": e}
-            for m in MODELES for n in NIVEAUX for e in efforts]
+            for m in MODELES for n in LEVELS for e in efforts]
 
 
 def comparaisons(efforts) -> list[dict]:
@@ -58,7 +58,7 @@ def comparaisons(efforts) -> list[dict]:
     eff = efforts[-1]
     c = []
     for m in MODELES:
-        for n in NIVEAUX[:-1]:
+        for n in LEVELS[:-1]:
             c.append({"type": "niveau", "juge": "opus", "effort_cmp": eff,
                       "A": (f"{m}-{n}", _copie(m, n, eff)),
                       "B": (f"{m}-jury", _copie(m, "jury", eff))})

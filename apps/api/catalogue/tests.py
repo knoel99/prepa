@@ -12,21 +12,21 @@ from pathlib import Path
 from django.core.management import call_command
 from django.test import TestCase
 
-from catalogue.models import CopieIA, Epreuve
+from catalogue.models import GeneratedCopy, ExamContext
 
 
 class ModelTests(TestCase):
     def test_type_derive_du_rapport_jury(self):
         """La doctrine « deux termes » : corrigé ssi rapport du jury injecté."""
-        ep = Epreuve.objects.create(
+        ep = ExamContext.objects.create(
             concours="X-ENS",
             filiere="MP",
             matiere="Maths A",
             annee=2022,
             slug="x-ens_mp_maths-a_2022",
         )
-        copie = CopieIA.objects.create(epreuve=ep, provider="opus", model="claude-opus-4-8")
-        corrige = CopieIA.objects.create(
+        copie = GeneratedCopy.objects.create(epreuve=ep, provider="opus", model="claude-opus-4-8")
+        corrige = GeneratedCopy.objects.create(
             epreuve=ep,
             provider="sonnet",
             model="claude-sonnet-4-6",
@@ -39,7 +39,7 @@ class ModelTests(TestCase):
 class ApiTests(TestCase):
     @classmethod
     def setUpTestData(cls):
-        cls.ep_a = Epreuve.objects.create(
+        cls.ep_a = ExamContext.objects.create(
             concours="X-ENS",
             filiere="MP",
             matiere="Maths A",
@@ -47,7 +47,7 @@ class ApiTests(TestCase):
             slug="x-ens_mp_maths-a_2022",
             has_sujet=True,
         )
-        cls.ep_b = Epreuve.objects.create(
+        cls.ep_b = ExamContext.objects.create(
             concours="ENS",
             filiere="MP",
             matiere="Maths C",
@@ -56,9 +56,9 @@ class ApiTests(TestCase):
             has_sujet=True,
             has_rapport=True,
         )
-        CopieIA.objects.create(epreuve=cls.ep_a, provider="opus", model="m", contenu="# copie")
+        GeneratedCopy.objects.create(epreuve=cls.ep_a, provider="opus", model="m", contenu="# copie")
         # Copie non publiée : ne doit pas fuiter dans le détail.
-        CopieIA.objects.create(
+        GeneratedCopy.objects.create(
             epreuve=cls.ep_a,
             provider="haiku",
             model="m",
@@ -114,9 +114,9 @@ class IngestCommandTests(TestCase):
             self._ecrire_copie(d, type_="corrigé")
 
             call_command("ingest_catalogue", "--dir", str(d))
-            self.assertEqual(Epreuve.objects.count(), 1)
-            self.assertEqual(CopieIA.objects.count(), 1)
-            copie = CopieIA.objects.get()
+            self.assertEqual(ExamContext.objects.count(), 1)
+            self.assertEqual(GeneratedCopy.objects.count(), 1)
+            copie = GeneratedCopy.objects.get()
             self.assertTrue(copie.avec_rapport_jury)  # type == "corrigé"
             self.assertEqual(copie.type, "corrigé")
             self.assertEqual(str(copie.cout_usd), "1.5000")
@@ -124,11 +124,11 @@ class IngestCommandTests(TestCase):
 
             # Réexécution : mise à jour, pas de doublon.
             call_command("ingest_catalogue", "--dir", str(d))
-            self.assertEqual(CopieIA.objects.count(), 1)
+            self.assertEqual(GeneratedCopy.objects.count(), 1)
 
     def test_dry_run_n_ecrit_rien(self):
         with tempfile.TemporaryDirectory() as tmp:
             d = Path(tmp)
             self._ecrire_copie(d, type_="copie IA")
             call_command("ingest_catalogue", "--dir", str(d), "--dry-run")
-            self.assertEqual(Epreuve.objects.count(), 0)
+            self.assertEqual(ExamContext.objects.count(), 0)

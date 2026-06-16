@@ -2,9 +2,9 @@
 
 Pont entre le moteur (fichiers `data/generated/copies/`) et le SaaS (Postgres). Lit les
 métadonnées jumelles `copie_<slug>_<provider>.meta.json` (et l'ancien préfixe
-`corrige_…` pour rétro-compatibilité) écrites par `prepa.generation.copie._ecrire_meta`,
+`corrige_…` pour rétro-compatibilité) écrites par `prepa.generation.copy._ecrire_meta`,
 rapproche chaque copie de son épreuve via le `slug` canonique (`prepa.corpus.index.slug`),
-et upsert `Epreuve` + `CopieIA`.
+et upsert `ExamContext` + `GeneratedCopy`.
 
 Réexécutable : un même (épreuve, provider) est mis à jour, pas dupliqué.
 
@@ -21,7 +21,7 @@ from pathlib import Path
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
-from catalogue.models import CopieIA, Epreuve
+from catalogue.models import GeneratedCopy, ExamContext
 
 
 class Command(BaseCommand):
@@ -97,7 +97,7 @@ class Command(BaseCommand):
                 continue
 
             with transaction.atomic():
-                epreuve, _ = Epreuve.objects.update_or_create(
+                epreuve, _ = ExamContext.objects.update_or_create(
                     slug=slug,
                     defaults=dict(
                         concours=ep["concours"], filiere=ep["filiere"],
@@ -105,7 +105,7 @@ class Command(BaseCommand):
                         has_sujet=True, has_rapport=bool(audit_name),
                     ),
                 )
-                _, created = CopieIA.objects.update_or_create(
+                _, created = GeneratedCopy.objects.update_or_create(
                     epreuve=epreuve, provider=provider,
                     defaults=dict(
                         model=modele.get("model", ""),

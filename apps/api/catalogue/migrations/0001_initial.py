@@ -12,7 +12,7 @@ class Migration(migrations.Migration):
 
     operations = [
         migrations.CreateModel(
-            name="Epreuve",
+            name="ExamContext",
             fields=[
                 (
                     "id",
@@ -49,7 +49,7 @@ class Migration(migrations.Migration):
             },
         ),
         migrations.CreateModel(
-            name="CopieIA",
+            name="GeneratedCopy",
             fields=[
                 (
                     "id",

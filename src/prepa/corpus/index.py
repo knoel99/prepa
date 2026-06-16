@@ -54,7 +54,7 @@ def _prefixe(annee: int, mpmpi: bool) -> str:
 
 
 @dataclass(frozen=True)
-class CheminsEpreuve:
+class ExamPaths:
     annee: int
     sujet: Path
     rapport: Path
@@ -63,7 +63,7 @@ class CheminsEpreuve:
         return self.sujet.exists() and self.rapport.exists()
 
 
-def chemins_epreuve(matiere: str, annee: int) -> CheminsEpreuve:
+def chemins_epreuve(matiere: str, annee: int) -> ExamPaths:
     """Chemins (sujet, rapport) d'une épreuve donnée — existants ou non."""
     spec = _spec(matiere)
     sousdossier = spec["sousdossier"].format(annee=annee)
@@ -71,10 +71,10 @@ def chemins_epreuve(matiere: str, annee: int) -> CheminsEpreuve:
     base = config.ANNALES_DIR / sousdossier
     sujet = base / f"{annee}_{pfx}_SUJET_{spec['code']}_X.pdf"
     rapport = base / f"{annee}_{pfx}_RAPPORT_{spec['code']}_X.pdf"
-    return CheminsEpreuve(annee, sujet, rapport)
+    return ExamPaths(annee, sujet, rapport)
 
 
-def annales_anterieures(matiere: str, annee: int) -> list[CheminsEpreuve]:
+def annales_anterieures(matiere: str, annee: int) -> list[ExamPaths]:
     """Annales (sujet + rapport présents) de la même épreuve, pour les années < `annee`."""
     out = []
     for y in range(ANNEE_MIN, annee):

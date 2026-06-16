@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from rest_framework import serializers
 
-from catalogue.models import Epreuve
+from catalogue.models import ExamContext
 
 from .models import Conversation, Message
 
@@ -18,7 +18,7 @@ class ConversationSerializer(serializers.ModelSerializer):
 
     messages = MessageSerializer(many=True, read_only=True)
     epreuve = serializers.SlugRelatedField(
-        slug_field="slug", queryset=Epreuve.objects.all(),
+        slug_field="slug", queryset=ExamContext.objects.all(),
         required=False, allow_null=True,
     )
 
