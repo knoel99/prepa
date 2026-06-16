@@ -68,5 +68,6 @@ Mistral. Liste complète des variantes, tarifs et clés `.env` : voir **CLAUDE.m
 - **docs/BAREME.md** — grille de notation 6+1 critères /20 (doctrine X/X-ENS).
 - **docs/BILAN.md** — synthèse des campagnes.
 - **INVENTAIRE.md** — état du corpus fichier par fichier.
+- **frontend/README.md** — interface Next.js (catalogue, auth, tuteur SSE).
 
 > Réforme 2021 : programme 2013 pour les sessions ≤ 2022, 2021 au-delà (résolu automatiquement).

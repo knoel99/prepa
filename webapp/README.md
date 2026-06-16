@@ -25,6 +25,21 @@ webapp/
 
 Déploiement Render (web + Postgres, région Frankfurt) : `../render.yaml`.
 
+## Frontend Next.js
+
+L'interface utilisateur vit dans [`../frontend/`](../frontend/) : catalogue SSR,
+auth session, tarifs Stripe, tuteur SSE. En dev, lancer les deux services :
+
+```bash
+# Terminal 1 — API
+cd webapp && python manage.py runserver
+
+# Terminal 2 — front (proxy /api → :8000)
+cd frontend && npm run dev
+```
+
+Voir [`frontend/README.md`](../frontend/README.md).
+
 ## Déploiement local
 
 Depuis la **racine du dépôt** :
