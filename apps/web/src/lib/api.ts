@@ -55,14 +55,14 @@ function qs(params: Record<string, string | number | undefined>): string {
 export async function listerEpreuves(
   filtres: Record<string, string | number | undefined> = {},
 ): Promise<Paginated<EpreuveList>> {
-  const r = await fetch(`${baseUrl()}/catalogue/epreuves/${qs(filtres)}`, {
+  const r = await fetch(`${baseUrl()}/catalog/epreuves/${qs(filtres)}`, {
     next: { revalidate: 60 },
   });
   return parseJson(r);
 }
 
 export async function detailEpreuve(slug: string): Promise<EpreuveDetail> {
-  const r = await fetch(`${baseUrl()}/catalogue/epreuves/${slug}/`, {
+  const r = await fetch(`${baseUrl()}/catalog/epreuves/${slug}/`, {
     next: { revalidate: 60 },
   });
   return parseJson(r);

@@ -3,7 +3,7 @@ from __future__ import annotations
 from django.apps import AppConfig
 
 
-class CatalogueConfig(AppConfig):
+class CatalogConfig(AppConfig):
     default_auto_field = "django.db.models.BigAutoField"
-    name = "catalogue"
+    name = "catalog"
     verbose_name = "Catalogue d'annales et copies IA"

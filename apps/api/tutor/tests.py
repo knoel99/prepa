@@ -13,7 +13,7 @@ from django.contrib.auth.models import User
 from django.test import TestCase
 
 from billing import services
-from catalogue.models import ExamContext
+from catalog.models import ExamContext
 
 from .models import Conversation, Message
 

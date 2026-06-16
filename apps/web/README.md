@@ -5,7 +5,7 @@ Application Next.js (App Router) consommant l'API Django du SaaS.
 ## Prérequis
 
 - API Django sur le port 8000 (`cd apps/api && python manage.py runserver`)
-- Catalogue ingéré : `python manage.py ingest_catalogue`
+- Catalogue ingéré : `python manage.py ingest_catalog`
 
 ## Développement local
 

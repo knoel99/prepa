@@ -9,18 +9,18 @@ hors-ligne ; cette API les **sert** (catalogue gratuit).
 apps/api/
 ├── config/        projet Django : settings, urls, wsgi
 ├── accounts/      Profile étudiant (filière, consentement RGPD) — extension du User Django
-└── catalogue/     matrice d'épreuves (ExamContext) + copies IA pré-générées (GeneratedCopy), API REST
+└── catalog/       matrice d'épreuves (ExamContext) + copies IA pré-générées (GeneratedCopy), API REST
 ```
 
-- **`catalogue`** — deux modèles. `ExamContext` = une épreuve (concours × filière × matière ×
+- **`catalog`** — deux modèles. `ExamContext` = une épreuve (concours × filière × matière ×
   année), identifiée par le `slug` canonique du moteur (`prepa.corpus.index.slug`).
   `GeneratedCopy` = une copie Markdown rattachée à une épreuve ; `avec_rapport_jury=True` ⇒
   c'est un *corrigé* (cf. doctrine « deux termes » du CLAUDE.md racine). API **lecture
-  seule, publique** sous `/api/catalogue/` (DRF, aucun appel IA — tout vient de Postgres).
+  seule, publique** sous `/api/catalog/` (DRF, aucun appel IA — tout vient de Postgres).
 - **`accounts`** — `Profile` (auth via le `User` Django standard).
 - **`config`** — settings 12-factor (tout par variables d'env, replis SQLite + clé dev pour
   le local) ; `/healthz` pour la sonde Render.
-- **Pont moteur → SaaS** : `manage.py ingest_catalogue` lit `data/generated/copies/*.meta.json`
+- **Pont moteur → SaaS** : `manage.py ingest_catalog` lit `data/generated/copies/*.meta.json`
   et upsert `ExamContext` + `GeneratedCopy`. Réexécutable (upsert, pas de doublon).
 
 Déploiement Render (web + Postgres, région Frankfurt) : `../../render.yaml`.
@@ -50,7 +50,7 @@ pip install -e '.[web]'                 # Django, DRF, gunicorn, whitenoise…
 
 cd apps/api
 python manage.py migrate                # crée db.sqlite3 (repli local par défaut)
-python manage.py ingest_catalogue       # charge les copies de data/generated/copies/
+python manage.py ingest_catalog       # charge les copies de data/generated/copies/
 python manage.py createsuperuser        # (optionnel) accès à /admin
 python manage.py runserver              # http://127.0.0.1:8000
 ```
@@ -59,8 +59,8 @@ Vérification :
 
 ```bash
 curl http://127.0.0.1:8000/healthz
-curl http://127.0.0.1:8000/api/catalogue/epreuves/
-curl 'http://127.0.0.1:8000/api/catalogue/epreuves/?filiere=MP&matiere=Maths%20A'
+curl http://127.0.0.1:8000/api/catalog/epreuves/
+curl 'http://127.0.0.1:8000/api/catalog/epreuves/?filiere=MP&matiere=Maths%20A'
 ```
 
 En local, SQLite et une `SECRET_KEY` de dev suffisent : **aucune variable d'env requise**.

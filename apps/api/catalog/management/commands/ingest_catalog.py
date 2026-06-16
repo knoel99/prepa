@@ -8,9 +8,9 @@ et upsert `ExamContext` + `GeneratedCopy`.
 
 Réexécutable : un même (épreuve, provider) est mis à jour, pas dupliqué.
 
-    python manage.py ingest_catalogue                 # depuis prepa.config.COPIES_DIR
-    python manage.py ingest_catalogue --dir /chemin   # répertoire explicite
-    python manage.py ingest_catalogue --dry-run       # n'écrit rien, affiche le plan
+    python manage.py ingest_catalog                 # depuis prepa.config.COPIES_DIR
+    python manage.py ingest_catalog --dir /chemin   # répertoire explicite
+    python manage.py ingest_catalog --dry-run       # n'écrit rien, affiche le plan
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ from pathlib import Path
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
-from catalogue.models import GeneratedCopy, ExamContext
+from catalog.models import GeneratedCopy, ExamContext
 
 
 class Command(BaseCommand):

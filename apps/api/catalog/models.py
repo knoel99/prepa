@@ -7,7 +7,7 @@ copie IA. La distinction est exposée via la propriété `type`.
 
 Le `slug` d'une `ExamContext` est le même que celui produit par le moteur
 (`prepa.corpus.index.slug`) et par les noms de fichiers `copie_<slug>_<provider>.md`,
-ce qui permet à `ingest_catalogue` de rapprocher fichiers et lignes de base sans ambiguïté.
+ce qui permet à `ingest_catalog` de rapprocher fichiers et lignes de base sans ambiguïté.
 
 Incrément 1 : le contenu Markdown de la copie est stocké directement en base (`contenu`),
 ce qui rend le service exploitable sans dépendance object storage.
@@ -32,6 +32,7 @@ class ExamContext(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
+        db_table = "catalogue_epreuve"
         unique_together = [("concours", "filiere", "matiere", "annee")]
         ordering = ["-annee", "concours", "filiere", "matiere"]
         indexes = [
@@ -64,6 +65,7 @@ class GeneratedCopy(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
+        db_table = "catalogue_copieia"
         unique_together = [("epreuve", "provider")]
         ordering = ["-published", "provider"]
         verbose_name = "copie IA"

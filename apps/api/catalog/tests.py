@@ -1,6 +1,6 @@
-"""Tests du catalogue : modèles, API lecture seule, et le pont `ingest_catalogue`.
+"""Tests du catalogue : modèles, API lecture seule, et le pont `ingest_catalog`.
 
-Lancer depuis `apps/api/` : `python manage.py test catalogue`
+Lancer depuis `apps/api/` : `python manage.py test catalog`
 """
 
 from __future__ import annotations
@@ -12,7 +12,7 @@ from pathlib import Path
 from django.core.management import call_command
 from django.test import TestCase
 
-from catalogue.models import GeneratedCopy, ExamContext
+from catalog.models import GeneratedCopy, ExamContext
 
 
 class ModelTests(TestCase):
@@ -67,22 +67,22 @@ class ApiTests(TestCase):
         )
 
     def test_liste(self):
-        r = self.client.get("/api/catalogue/epreuves/")
+        r = self.client.get("/api/catalog/epreuves/")
         self.assertEqual(r.status_code, 200)
         self.assertEqual(r.json()["count"], 2)
 
     def test_filtres(self):
-        r = self.client.get("/api/catalogue/epreuves/", {"filiere": "MP", "matiere": "Maths A"})
+        r = self.client.get("/api/catalog/epreuves/", {"filiere": "MP", "matiere": "Maths A"})
         results = r.json()["results"]
         self.assertEqual(len(results), 1)
         self.assertEqual(results[0]["slug"], "x-ens_mp_maths-a_2022")
         # iexact sur concours, insensible à la casse.
         self.assertEqual(
-            self.client.get("/api/catalogue/epreuves/", {"concours": "x-ens"}).json()["count"], 1
+            self.client.get("/api/catalog/epreuves/", {"concours": "x-ens"}).json()["count"], 1
         )
 
     def test_detail_ne_montre_que_les_copies_publiees(self):
-        r = self.client.get("/api/catalogue/epreuves/x-ens_mp_maths-a_2022/")
+        r = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2022/")
         self.assertEqual(r.status_code, 200)
         copies = r.json()["copies"]
         self.assertEqual(len(copies), 1)
@@ -90,7 +90,7 @@ class ApiTests(TestCase):
         self.assertEqual(copies[0]["contenu"], "# copie")
 
     def test_404(self):
-        self.assertEqual(self.client.get("/api/catalogue/epreuves/inexistant/").status_code, 404)
+        self.assertEqual(self.client.get("/api/catalog/epreuves/inexistant/").status_code, 404)
 
 
 class IngestCommandTests(TestCase):
@@ -113,7 +113,7 @@ class IngestCommandTests(TestCase):
             d = Path(tmp)
             self._ecrire_copie(d, type_="corrigé")
 
-            call_command("ingest_catalogue", "--dir", str(d))
+            call_command("ingest_catalog", "--dir", str(d))
             self.assertEqual(ExamContext.objects.count(), 1)
             self.assertEqual(GeneratedCopy.objects.count(), 1)
             copie = GeneratedCopy.objects.get()
@@ -123,12 +123,12 @@ class IngestCommandTests(TestCase):
             self.assertEqual(copie.analyse, "audit")
 
             # Réexécution : mise à jour, pas de doublon.
-            call_command("ingest_catalogue", "--dir", str(d))
+            call_command("ingest_catalog", "--dir", str(d))
             self.assertEqual(GeneratedCopy.objects.count(), 1)
 
     def test_dry_run_n_ecrit_rien(self):
         with tempfile.TemporaryDirectory() as tmp:
             d = Path(tmp)
             self._ecrire_copie(d, type_="copie IA")
-            call_command("ingest_catalogue", "--dir", str(d), "--dry-run")
+            call_command("ingest_catalog", "--dir", str(d), "--dry-run")
             self.assertEqual(ExamContext.objects.count(), 0)

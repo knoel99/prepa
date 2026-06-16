@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 `prepa` génère des **copies IA de sujets de concours** (et des sujets d'entraînement), ancrées sur les **rapports de jury** et les **programmes officiels**, via l'API Claude. Principe central : on injecte au modèle le sujet, le rapport de jury de la même épreuve et le programme du bon millésime ; il rédige une copie qui suit la numérotation du sujet, n'emploie que des outils au programme, et tient compte des attentes du jury.
 
-**Deux termes (important).** Ce que produit le modèle est une **copie IA** (production d'une IA-candidate). Quand la génération s'appuie sur le **rapport du jury de l'épreuve courante** (niveau `jury`), la copie est un **corrigé** ; sinon, une copie IA. C'est un qualificatif *dérivé* (porté par `meta["type"]` / `CopieIA.avec_rapport_jury`), pas un chemin de code séparé : tous les fichiers sont préfixés `copie_`. Le **verbe** « corriger » (noter/grader une copie, cf. `benchmark/grader.py`) garde son sens et n'est pas renommé.
+**Deux termes (important).** Ce que produit le modèle est une **copie IA** (production d'une IA-candidate). Quand la génération s'appuie sur le **rapport du jury de l'épreuve courante** (niveau `jury`), la copie est un **corrigé** ; sinon, une copie IA. C'est un qualificatif *dérivé* (porté par `meta["type"]` / `GeneratedCopy.avec_rapport_jury` côté SaaS), pas un chemin de code séparé : tous les fichiers sont préfixés `copie_`. Le **verbe** « corriger » (noter/grader une copie, cf. `benchmark/grader.py`) garde son sens et n'est pas renommé.
 
 Corpus de référence : **X / X-ENS, filière MP, 2010–2024** (Maths A, Maths B, Physique, Informatique A). **Pare-feu doctrinal** : une copie/épreuve de l'X ne se note ou ne se référence qu'avec du matériau X / X-ENS — jamais une autre banque (Centrale, Mines…).
 
@@ -33,32 +33,32 @@ prepa generer-sujet --epreuve A --annee 2024 --theme "réduction des endomorphis
 prepa evaluer --copie c.md --sujet s.pdf --rapport r.pdf --concours X-ENS --filiere MP \
     --matiere "Maths A" --annee 2022
 prepa campagne --plan                          # matrice modèle × niveau × effort
-prepa graphiques                               # figures dans data/generated/graphiques/
+prepa graphiques                               # figures dans data/generated/charts/
 bash scripts/generer_copies_x.sh --matiere "Maths A"   # génération en lot
 ```
 
-> **Tests** : `pytest` (extra `dev`) couvre les fonctions pures hors-ligne — `tests/test_grader.py` (grader déterministe) et `tests/test_generer_copie.py` (génération en mémoire, sans I/O). Le reste de la validation se fait par exécution CLI réelle et relecture des fichiers `analyse_*.md` produits.
+> **Tests** : `pytest` (extra `dev`) couvre les fonctions pures hors-ligne — `tests/engine/test_grader.py` (grader déterministe) et `tests/engine/test_copy_generation.py` (génération en mémoire, sans I/O). Le SaaS Django se teste via `cd apps/api && python manage.py test`. Le reste de la validation se fait par exécution CLI réelle et relecture des fichiers `analyse_*.md` produits.
 
 ## Architecture
 
-Tout ce qui est **importé** vit sous `src/prepa/` ; `scripts/` ne contient que des lanceurs minces. Quatre packages fonctionnels + deux couches partagées :
+Le dépôt est un monorepo en trois couches : **moteur** (`src/prepa/`), **API** (`apps/api/`), **web** (`apps/web/`). `scripts/` ne contient que des lanceurs minces. Quatre packages fonctionnels + deux couches partagées :
 
 | Package | Rôle |
 |---------|------|
 | `corpus/` | Scraping reproductible du corpus, index, et résolution **millésime → programme** et **matière+année → sujet/rapport** |
 | `conversion/` | PDF → Markdown via **Mistral OCR**, mémoïsé, appelé à la volée si un `.md` manque |
-| `generation/` | Moteur de production : **copies IA** (`copie.py`) **et sujets** (`sujet.py`) |
-| `benchmark/` | Mesure : échelle de préparation `touriste..jury`, `comparer`, `evaluer` (barème X), `campagne`, `graphiques` |
+| `generation/` | Moteur de production : **copies IA** (`copy.py`) **et sujets** (`subject.py`) |
+| `benchmark/` | Mesure : échelle `touriste..jury` (`levels.py`), `compare`, `grade` (barème X), `campaign`, `charts` |
 | `llm/` | Couche d'appel — `AnthropicProvider` (Claude) **et** `OpenAICompatibleProvider` (OpenAI, Gemini, Mistral, DeepSeek, Z.AI, NVIDIA, Kimi), derrière un contrat `Provider` commun |
-| `prompts/` | Prompts de correction et de génération |
+| `prompts/` | Prompts de génération (`copy`, `subject`, `tutor`) |
 
 `config.py` est le **point de vérité unique des chemins** (tout sous `data/`) et des modèles par défaut. `cli.py` ne fait que router vers le `main(argv)` de chaque module — chaque sous-commande parse ses propres arguments.
 
 ### Flux de génération d'une copie IA
-1. `--niveau` résout sujet/rapport/programmes via `corpus` (`benchmark.niveaux.composer` → un `Plan`) ; sinon les documents sont passés explicitement.
-2. `generation.produire_copie` construit un `Epreuve` et appelle le provider (cœur pur sans I/O : `generer_copie` → `CopieIA`).
+1. `--niveau` résout sujet/rapport/programmes via `corpus` (`benchmark.levels.composer` → un `Plan`) ; sinon les documents sont passés explicitement.
+2. `generation.produce_copy` construit un `ExamContext` et appelle le provider (cœur pur sans I/O : `generate_copy` → `GeneratedCopy`).
 3. Le provider met les **documents en tête** du message (`<document><source>…`), tâche après ; pose deux points de **cache** (système stable + après le dernier programme).
-4. Deux fichiers écrits dans `data/generated/corriges/` : `copie_<slug>_<provider>.md` (à publier) et `analyse_<slug>_<provider>.md` (audit question→jury, pour relecture) ; plus un `.meta.json` jumeau dont `type` ∈ {`corrigé`, `copie IA`}. La CLI conserve `prepa corriger` comme alias de `prepa copie`.
+4. Deux fichiers écrits dans `data/generated/copies/` : `copie_<slug>_<provider>.md` (à publier) et `analyse_<slug>_<provider>.md` (audit question→jury, pour relecture) ; plus un `.meta.json` jumeau dont `type` ∈ {`corrigé`, `copie IA`}.
 
 ### Échelle de préparation de l'IA-candidat (benchmark)
 Quatre paliers **cumulatifs** : `touriste` sujet seul (modèle nu) · `programme` + le programme · `annales` + les annales antérieures (sujets, rapports, copies IA générées) · `jury` = le palier `annales` **+** le rapport du jury du sujet étudié (le seul palier qui produit un *corrigé*). C'est le levier expérimental principal. **Révision 2026-06-15** : annales Maths A 2010–2021 téléchargées et `jury` rendu réellement cumulatif (avant, faute d'annales sur disque, `annales`≡`programme` et `jury` ne portait que le rapport) → les conclusions `annales`/`jury` de `docs/BILAN.md` (dont « sonnet `jury` ≈ opus à ~60 % du coût ») sont **à régénérer** ; seuls `touriste`/`programme` sont à jour.
@@ -82,7 +82,7 @@ Deux familles de fournisseurs derrière le même contrat `Provider` (`llm/base.p
 Programme **2013** pour les sessions ≤ `config.MILLESIME_BASCULE` (2022), **2021** au-delà. `corpus.millesime.programme_pour_annee()` choisit automatiquement, avec repli sur 2013 si le 2021 manque.
 
 ## Données et versionnement
-`data/sources/` = entrées (`annales/` sujets+rapports, `programmes/`) ; `data/generated/` = sorties (`corriges/`, `sujets/`, `evaluations/`, `graphiques/`). Les **PDF d'annales et les sorties générées ne sont pas versionnés** (`.gitignore`) ; les programmes officiels (publics), les README, et la doctrine (`docs/BAREME.md`, `docs/BILAN.md`) le sont. État détaillé du corpus : `INVENTAIRE.md`.
+`data/sources/` = entrées (`annales/` sujets+rapports, `programmes/`, `capacity/`) ; `data/generated/` = sorties (`copies/`, `subjects/`, `evaluations/`, `charts/`). Les **PDF d'annales et les sorties générées ne sont pas versionnés** (`.gitignore`) ; les programmes officiels (publics), les README, et la doctrine (`docs/BAREME.md`, `docs/BILAN.md`) le sont. État détaillé du corpus : `INVENTAIRE.md`.
 
 ## Doctrine de notation
-`prepa evaluer` note sur une grille **6+1 critères /20** calée sur les rapports X/X-ENS (`docs/BAREME.md`), produit une note jury `/20` + un score qualité `/20`. Effet de plafond connu : les meilleurs modèles saturent tous ~20/20, l'axe qualité ne discrimine plus (cf. `graphiques.py` et `docs/BILAN.md`).
+`prepa evaluer` note sur une grille **6+1 critères /20** calée sur les rapports X/X-ENS (`docs/BAREME.md`), produit une note jury `/20` + un score qualité `/20`. Effet de plafond connu : les meilleurs modèles saturent tous ~20/20, l'axe qualité ne discrimine plus (cf. `benchmark/charts.py` et `docs/BILAN.md`).

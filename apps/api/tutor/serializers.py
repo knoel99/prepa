@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from rest_framework import serializers
 
-from catalogue.models import ExamContext
+from catalog.models import ExamContext
 
 from .models import Conversation, Message
 

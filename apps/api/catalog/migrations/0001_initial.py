@@ -34,6 +34,7 @@ class Migration(migrations.Migration):
                 ("updated_at", models.DateTimeField(auto_now=True)),
             ],
             options={
+                "db_table": "catalogue_epreuve",
                 "ordering": ["-annee", "concours", "filiere", "matiere"],
                 "indexes": [
                     models.Index(
@@ -80,11 +81,12 @@ class Migration(migrations.Migration):
                     models.ForeignKey(
                         on_delete=django.db.models.deletion.CASCADE,
                         related_name="copies",
-                        to="catalogue.epreuve",
+                        to="catalog.examcontext",
                     ),
                 ),
             ],
             options={
+                "db_table": "catalogue_copieia",
                 "verbose_name": "copie IA",
                 "verbose_name_plural": "copies IA",
                 "ordering": ["-published", "provider"],

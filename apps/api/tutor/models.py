@@ -17,7 +17,7 @@ class Conversation(models.Model):
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="conversations"
     )
     epreuve = models.ForeignKey(
-        "catalogue.ExamContext", on_delete=models.SET_NULL, null=True, blank=True,
+        "catalog.ExamContext", on_delete=models.SET_NULL, null=True, blank=True,
         related_name="conversations",
     )
     titre = models.CharField(max_length=120, blank=True)

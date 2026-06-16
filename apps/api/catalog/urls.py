@@ -4,7 +4,7 @@ from django.urls import path
 
 from .views import ExamContextDetailView, ExamContextListView
 
-app_name = "catalogue"
+app_name = "catalog"
 
 urlpatterns = [
     path("epreuves/", ExamContextListView.as_view(), name="epreuve-list"),

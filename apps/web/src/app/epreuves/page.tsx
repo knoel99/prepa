@@ -29,7 +29,7 @@ async function ListeEpreuves({
     return (
       <p className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
         Impossible de joindre l&apos;API. Lancez Django sur le port 8000 puis
-        exécutez <code className="font-mono">ingest_catalogue</code>.
+        exécutez <code className="font-mono">ingest_catalog</code>.
       </p>
     );
   }
@@ -38,7 +38,7 @@ async function ListeEpreuves({
     return (
       <p className="text-stone-500">
         Aucune épreuve trouvée. Ingérez des copies avec{" "}
-        <code className="font-mono text-sm">manage.py ingest_catalogue</code>.
+        <code className="font-mono text-sm">manage.py ingest_catalog</code>.
       </p>
     );
   }
