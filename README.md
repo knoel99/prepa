@@ -54,7 +54,7 @@ Quatre paliers **cumulatifs** (levier expérimental du benchmark) :
 
 ## Sorties
 
-Fichiers dans `data/generated/corriges/` :
+Fichiers dans `data/generated/copies/` :
 
 - `copie_<slug>_<provider>.md` — copie à publier
 - `analyse_<slug>_<provider>.md` — audit question → jury

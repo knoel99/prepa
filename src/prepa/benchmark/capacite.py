@@ -12,13 +12,13 @@ Principe :
 Le format de jeu est un JSONL ; une ligne =
   {"id", "type", "enonce", "reponse", "tolerance"?, "points"?, "domaine"?, "source"?}
 
-Sorties sous `data/generated/capacite/<jeu>/` :
+Sorties sous `data/generated/capacity/<jeu>/` :
   copies/<config>/<id>.txt   — la copie brute du modèle (rejouable hors-ligne)
   resultats.json             — score par config + détail par question
   RAPPORT_CAPACITE.md        — leaderboard + tableau par question
 
 Usage :
-  prepa capacite --jeu data/sources/capacite/echantillon.jsonl --provider opus --effort low
+  prepa capacite --jeu data/sources/capacity/echantillon.jsonl --provider opus --effort low
   prepa capacite --jeu …/echantillon.jsonl --plan        # liste sans exécuter
   prepa capacite --jeu …/echantillon.jsonl --regrade     # re-corrige les copies (zéro API)
 """
@@ -251,7 +251,7 @@ def main(argv: list[str] | None = None) -> int:
     providers = args.providers or ["opus"]
     efforts = args.efforts or ["low"]
     problemes = charger_jeu(args.jeu)
-    base = config.CAPACITE_RESULTATS_DIR / args.jeu.stem
+    base = config.CAPACITY_RESULTS_DIR / args.jeu.stem
     configs = [(pr, ef) for pr in providers for ef in efforts]
 
     if args.plan:

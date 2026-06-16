@@ -108,18 +108,18 @@ def generer_sujet(
     copie_md = extract("copie", texte)
     notice_md = extract("notice", texte)
 
-    config.SUJETS_DIR.mkdir(parents=True, exist_ok=True)
+    config.SUBJECTS_DIR.mkdir(parents=True, exist_ok=True)
     slug = commande.slug()
 
     manquantes = [t for t, v in (("sujet", sujet_md), ("copie", copie_md),
                                  ("notice", notice_md)) if not v]
     if manquantes:
-        secours = config.SUJETS_DIR / f"sujet_{slug}_{nom}_brut.md"
+        secours = config.SUBJECTS_DIR / f"sujet_{slug}_{nom}_brut.md"
         secours.write_text(texte, encoding="utf-8")
         print(f"[{nom}] Balise(s) <{'>, <'.join(manquantes)}> introuvable(s) "
               f"(stop={res.meta.get('stop_reason')}) — réponse brute conservée : {secours.name}")
 
-    sortie_sujet = config.SUJETS_DIR / f"sujet_{slug}_{nom}.md"
+    sortie_sujet = config.SUBJECTS_DIR / f"sujet_{slug}_{nom}.md"
     if sortie_sujet.exists():
         print(f"[{nom}] {sortie_sujet.name} existe déjà : écrasement "
               f"(passez --suffixe pour conserver plusieurs runs).")
@@ -129,13 +129,13 @@ def generer_sujet(
 
     sortie_copie = None
     if copie_md:
-        sortie_copie = config.SUJETS_DIR / f"copie_sujet_{slug}_{nom}.md"
+        sortie_copie = config.SUBJECTS_DIR / f"copie_sujet_{slug}_{nom}.md"
         sortie_copie.write_text(copie_md, encoding="utf-8")
         print(f"[{nom}] copie IA de référence : {sortie_copie}")
 
     sortie_notice = None
     if notice_md:
-        sortie_notice = config.SUJETS_DIR / f"notice_{slug}_{nom}.md"
+        sortie_notice = config.SUBJECTS_DIR / f"notice_{slug}_{nom}.md"
         sortie_notice.write_text(notice_md, encoding="utf-8")
         print(f"[{nom}] notice : {sortie_notice}")
 
@@ -180,11 +180,11 @@ def _ecrire_meta_sujet(
             "sujet_caracteres": sujet_caracteres,
         },
     }
-    jumeau = config.SUJETS_DIR / f"sujet_{slug}_{provider_name}.meta.json"
+    jumeau = config.SUBJECTS_DIR / f"sujet_{slug}_{provider_name}.meta.json"
     jumeau.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     if ecrire_journal:
-        journal = config.SUJETS_DIR / "runs.jsonl"
+        journal = config.SUBJECTS_DIR / "runs.jsonl"
         with journal.open("a", encoding="utf-8") as f:
             f.write(json.dumps(meta, ensure_ascii=False) + "\n")
     cout = meta_run.get("cout_usd")

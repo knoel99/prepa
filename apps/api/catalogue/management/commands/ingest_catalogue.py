@@ -1,6 +1,6 @@
 """Ingestion du catalogue : pousse les copies IA pré-générées hors-ligne en base.
 
-Pont entre le moteur (fichiers `data/generated/corriges/`) et le SaaS (Postgres). Lit les
+Pont entre le moteur (fichiers `data/generated/copies/`) et le SaaS (Postgres). Lit les
 métadonnées jumelles `copie_<slug>_<provider>.meta.json` (et l'ancien préfixe
 `corrige_…` pour rétro-compatibilité) écrites par `prepa.generation.copie._ecrire_meta`,
 rapproche chaque copie de son épreuve via le `slug` canonique (`prepa.corpus.index.slug`),
@@ -25,7 +25,7 @@ from catalogue.models import CopieIA, Epreuve
 
 
 class Command(BaseCommand):
-    help = "Ingère les copies IA pré-générées (data/generated/corriges) dans le catalogue."
+    help = "Ingère les copies IA pré-générées (data/generated/copies) dans le catalogue."
 
     def add_arguments(self, parser) -> None:
         parser.add_argument(

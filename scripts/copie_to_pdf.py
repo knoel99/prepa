@@ -9,8 +9,8 @@ Le script essaie les moteurs dans l'ordre et bascule sur le premier qui fonction
 (lualatex/xelatex offrent un meilleur Unicode ; pdflatex est le plus largement compatible).
 
 Usage :
-    python scripts/copie_to_pdf.py data/generated/corriges/copie_x-ens_mp_maths-a_2022_fable.md
-    python scripts/copie_to_pdf.py            # toutes les data/generated/corriges/copie_*.md
+    python scripts/copie_to_pdf.py data/generated/copies/copie_x-ens_mp_maths-a_2022_fable.md
+    python scripts/copie_to_pdf.py            # toutes les data/generated/copies/copie_*.md
     # options : --engine pdflatex|lualatex|xelatex   --out chemin.pdf (une seule source)
 
 Prérequis : pandoc + un moteur LaTeX (pdflatex suffit ; texlive-latex-extra recommandé).
@@ -74,7 +74,7 @@ def convertir(md: Path, pdf: Path, engines: list[str]) -> bool:
 def main() -> int:
     ap = argparse.ArgumentParser(description="Copie IA Markdown -> PDF (équations préservées).")
     ap.add_argument("sources", nargs="*", type=Path,
-                    help="fichiers .md (défaut : data/generated/corriges/copie_*.md + legacy corrige_*.md)")
+                    help="fichiers .md (défaut : data/generated/copies/copie_*.md + legacy corrige_*.md)")
     ap.add_argument("--engine", choices=ENGINES, help="forcer un moteur (défaut : auto)")
     ap.add_argument("--out", type=Path, help="PDF de sortie (si une seule source)")
     args = ap.parse_args()
@@ -86,7 +86,8 @@ def main() -> int:
         sources = args.sources
     else:
         # Copies courantes (copie_*) + héritées (corrige_*), hors fichiers d'audit (analyse_*).
-        d = Path("data/generated/corriges")
+        from prepa.config import COPIES_DIR
+        d = COPIES_DIR
         sources = sorted(p for pfx in ("copie_", "corrige_") for p in d.glob(f"{pfx}*.md"))
     if not sources:
         raise SystemExit("Aucune copie .md à convertir.")

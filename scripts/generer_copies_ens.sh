@@ -55,4 +55,4 @@ run_ens x-ens_mp_maths_2021 2021_MP_ENS_SUJET_MATHS_C.pdf 2021_MP_ENS_RAPPORT_MA
 run_ens x-ens_mp_maths_2021 2021_MP_ENS_SUJET_MATHS_D.pdf 2021_MP_ENS_RAPPORT_MATHS_D.pdf "Maths D" 2021
 
 echo
-echo "Terminé. Copies dans data/generated/corriges/."
+echo "Terminé. Copies dans data/generated/copies/."

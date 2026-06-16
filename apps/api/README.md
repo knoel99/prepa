@@ -20,7 +20,7 @@ apps/api/
 - **`accounts`** — `Profile` (auth via le `User` Django standard).
 - **`config`** — settings 12-factor (tout par variables d'env, replis SQLite + clé dev pour
   le local) ; `/healthz` pour la sonde Render.
-- **Pont moteur → SaaS** : `manage.py ingest_catalogue` lit `data/generated/corriges/*.meta.json`
+- **Pont moteur → SaaS** : `manage.py ingest_catalogue` lit `data/generated/copies/*.meta.json`
   et upsert `Epreuve` + `CopieIA`. Réexécutable (upsert, pas de doublon).
 
 Déploiement Render (web + Postgres, région Frankfurt) : `../../render.yaml`.
@@ -50,7 +50,7 @@ pip install -e '.[web]'                 # Django, DRF, gunicorn, whitenoise…
 
 cd apps/api
 python manage.py migrate                # crée db.sqlite3 (repli local par défaut)
-python manage.py ingest_catalogue       # charge les copies de data/generated/corriges/
+python manage.py ingest_catalogue       # charge les copies de data/generated/copies/
 python manage.py createsuperuser        # (optionnel) accès à /admin
 python manage.py runserver              # http://127.0.0.1:8000
 ```

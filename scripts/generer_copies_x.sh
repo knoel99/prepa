@@ -51,5 +51,5 @@ for MATIERE in "${MATIERES[@]}"; do
 done
 
 echo
-echo "Terminé. Copies dans data/generated/corriges/."
+echo "Terminé. Copies dans data/generated/copies/."
 echo "Fichiers manquants : lancer d'abord  prepa corpus  puis  prepa convert --batch"

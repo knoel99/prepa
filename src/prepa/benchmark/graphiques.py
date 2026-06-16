@@ -1,7 +1,7 @@
 """Graphiques récapitulatifs de la campagne (effort × documents × modèle).
 
 Entièrement **piloté par les fichiers** : aucune donnée n'est codée en dur. On lit
-  - `corriges/copie_*.meta.json`       → un run par fichier (coût, durée, tokens, parties…)
+  - `copies/copie_*.meta.json`         → un run par fichier (coût, durée, tokens, parties…)
   - `evaluations/evaluation_*.json`    → notation absolue (barème 6+1 de `prepa evaluer`) :
        six critères /10, score qualité /20, note jury /20, fidélité au rapport /10.
 Ajouter une génération (un nouveau .meta.json) ou une évaluation (un nouveau .json)
@@ -40,7 +40,7 @@ from .niveaux import NIVEAUX, _LIBELLE as LIB_NIVEAU
 RACINE = config.ROOT
 COPIES = config.COPIES_DIR
 COMPARAISONS = config.EVALUATIONS_DIR
-SORTIE = config.GRAPHIQUES_DIR
+SORTIE = config.CHARTS_DIR
 
 # Préfixes des fichiers de copie : « copie_ » (courant) et « corrige_ » (legacy, lu pour
 # rétro-compatibilité avec les données générées avant le renommage).
@@ -207,7 +207,7 @@ def _slug_global() -> str:
         if s:
             slugs[s] += 1
     if not slugs:
-        raise RuntimeError("Aucun meta avec 'epreuve' ni 'slug' dans corriges/.")
+        raise RuntimeError("Aucun meta avec 'epreuve' ni 'slug' dans copies/.")
     return slugs.most_common(1)[0][0]
 
 

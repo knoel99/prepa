@@ -85,7 +85,7 @@ def annales_anterieures(matiere: str, annee: int) -> list[CheminsEpreuve]:
 
 
 def copie_existante(concours: str, filiere: str, matiere: str, annee: int) -> Path | None:
-    """Première copie IA générée disponible pour l'épreuve (data/generated/corriges).
+    """Première copie IA générée disponible pour l'épreuve (data/generated/copies).
 
     Accepte le préfixe courant `copie_` et l'ancien `corrige_` (rétro-compatibilité avec
     les fichiers générés avant le renommage).

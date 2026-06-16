@@ -224,16 +224,25 @@ __marimo__/
 # Programmes officiels (Bulletin officiel) : documents publics -> versionnés (pdf + md OCR).
 # Énoncés / rapports / corrigés : droit d'auteur des banques -> hors dépôt public.
 /data/sources/annales/**/*.pdf
+/data/generated/copies/*.md
+/data/generated/copies/*.pdf
+/data/generated/copies/*.json
+/data/generated/copies/*.jsonl
+# Repli legacy (avant renommage corriges/ → copies/)
 /data/generated/corriges/*.md
 /data/generated/corriges/*.pdf
 /data/generated/corriges/*.json
 /data/generated/corriges/*.jsonl
 # Sujets d'entraînement générés (style calibré sur annales protégées) -> hors dépôt public.
+/data/generated/subjects/*.md
+/data/generated/subjects/*.pdf
+/data/generated/subjects/*.json
+/data/generated/subjects/*.jsonl
+!/data/generated/subjects/README.md
 /data/generated/sujets/*.md
 /data/generated/sujets/*.pdf
 /data/generated/sujets/*.json
 /data/generated/sujets/*.jsonl
-!/data/generated/sujets/README.md
 # Jugements détaillés : citent statistiques du rapport et formules des corrigés verbatim
 # (contenu protégé) -> hors dépôt public. Les agrégats transformatifs (sans citation
 # protégée) sont déplacés dans docs/ (BAREME.md, RAPPORT_CAMPAGNE.md, CONCLUSION.md).
@@ -242,8 +251,12 @@ __marimo__/
 /data/generated/evaluations/evaluation_*.json
 /data/generated/evaluations/evaluation_*.md
 # Figures et cache de comptage de tokens (régénérables).
+/data/generated/charts/*.png
+/data/generated/charts/.thinking_cache.json
 /data/generated/graphiques/*.png
 /data/generated/graphiques/.thinking_cache.json
+# Archives de runs obsolètes (hors pipeline actif)
+/data/archive/
 .env
 
 # apps/api (Django) — artefacts locaux régénérables

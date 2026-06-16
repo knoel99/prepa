@@ -1,13 +1,13 @@
 # Graphiques récapitulatifs
 
 Générés par `scripts/graphiques.py` à partir des fichiers de la campagne — **rien n'est codé
-en dur**. Ajoutez une génération (`corriges/corrige_*.meta.json`) ou une comparaison
-(`comparaisons/comparaison_*.json`), relancez, les figures se mettent à jour toutes seules.
+en dur**. Ajoutez une génération (`copies/copie_*.meta.json`) ou une comparaison
+(`evaluations/comparaison_*.json`), relancez, les figures se mettent à jour toutes seules.
 
 ```bash
-python scripts/graphiques.py            # (re)génère toutes les figures ici
-python scripts/graphiques.py --list     # tableau texte des runs détectés
-python scripts/graphiques.py --no-api    # sans count_tokens (cache / campagne.json)
+prepa graphiques            # (re)génère toutes les figures ici
+prepa graphiques --list     # tableau texte des runs détectés
+prepa graphiques --no-api    # sans count_tokens (cache / campagne.json)
 ```
 
 ## Figures

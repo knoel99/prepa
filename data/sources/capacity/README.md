@@ -42,12 +42,12 @@ Le modèle est invité à conclure par `\boxed{...}` ; une réponse non balisée
 ## Lancer
 
 ```bash
-prepa capacite --jeu data/sources/capacite/echantillon.jsonl --plan          # plan, sans API
-prepa capacite --jeu data/sources/capacite/echantillon.jsonl \
+prepa capacite --jeu data/sources/capacity/echantillon.jsonl --plan          # plan, sans API
+prepa capacite --jeu data/sources/capacity/echantillon.jsonl \
   --provider opus --provider fable --effort low                              # exécute (API)
-prepa capacite --jeu data/sources/capacite/echantillon.jsonl --regrade       # re-corrige, 0 API
+prepa capacite --jeu data/sources/capacity/echantillon.jsonl --regrade       # re-corrige, 0 API
 ```
 
-Sorties sous `data/generated/capacite/<jeu>/` : `RAPPORT_CAPACITE.md` (leaderboard +
+Sorties sous `data/generated/capacity/<jeu>/` : `RAPPORT_CAPACITE.md` (leaderboard +
 exactitude par type + détail par question), `resultats.json`, et les copies brutes
 rejouables sous `copies/<provider>_<effort>/`.

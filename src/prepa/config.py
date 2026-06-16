@@ -2,7 +2,7 @@
 
 Point de vérité unique des chemins. Tout vit sous `data/` :
 - `data/sources/`   : entrées (annales = sujets + rapports ; programmes officiels) ;
-- `data/generated/` : sorties (corrigés, sujets générés, évaluations, figures).
+- `data/generated/` : sorties (copies, sujets générés, évaluations, figures).
 """
 
 from __future__ import annotations
@@ -17,24 +17,36 @@ load_dotenv()
 # Racine du dépôt (deux niveaux au-dessus de ce fichier : src/prepa/config.py -> repo).
 ROOT = Path(__file__).resolve().parents[2]
 
+
+def _resolve_dir(parent: Path, current: str, legacy: str | None = None) -> Path:
+    """Renvoie le chemin canonique, avec repli sur l'ancien nom si le nouveau n'existe pas."""
+    path = parent / current
+    if path.exists() or legacy is None:
+        return path
+    legacy_path = parent / legacy
+    return legacy_path if legacy_path.exists() else path
+
+
 # Entrées (data/sources).
 SOURCES_DIR = ROOT / "data" / "sources"
 ANNALES_DIR = SOURCES_DIR / "annales"        # sujets + rapports de jury
 PROGRAMMES_DIR = SOURCES_DIR / "programmes"  # programmes officiels MPSI / MP
-CAPACITE_DIR = SOURCES_DIR / "capacite"      # jeux de problèmes à réponse fermée (benchmark capacité)
-
-# Compat : ancien nom (rapports-jury) encore référencé par du code historique.
-RAPPORTS_DIR = ANNALES_DIR
+CAPACITY_SOURCES_DIR = _resolve_dir(SOURCES_DIR, "capacity", "capacite")
 
 # Sorties (data/generated).
 GENERATED_DIR = ROOT / "data" / "generated"
-# Copies IA générées (corrigés quand le rapport du jury est injecté). Le dossier garde son
-# nom historique « corriges » ; les fichiers, eux, sont préfixés « copie_ ».
-COPIES_DIR = GENERATED_DIR / "corriges"
-SUJETS_DIR = GENERATED_DIR / "sujets"             # sujets d'entraînement générés
+COPIES_DIR = _resolve_dir(GENERATED_DIR, "copies", "corriges")
+SUBJECTS_DIR = _resolve_dir(GENERATED_DIR, "subjects", "sujets")
 EVALUATIONS_DIR = GENERATED_DIR / "evaluations"   # comparaisons + évaluations de copies
-GRAPHIQUES_DIR = GENERATED_DIR / "graphiques"     # figures de campagne
-CAPACITE_RESULTATS_DIR = GENERATED_DIR / "capacite"  # sorties brutes + scores du benchmark capacité
+CHARTS_DIR = _resolve_dir(GENERATED_DIR, "charts", "graphiques")
+CAPACITY_RESULTS_DIR = _resolve_dir(GENERATED_DIR, "capacity", "capacite")
+LOGS_DIR = GENERATED_DIR / "logs"
+
+# Alias de transition (à retirer une fois les imports migrés).
+CAPACITE_DIR = CAPACITY_SOURCES_DIR
+SUJETS_DIR = SUBJECTS_DIR
+GRAPHIQUES_DIR = CHARTS_DIR
+CAPACITE_RESULTATS_DIR = CAPACITY_RESULTS_DIR
 
 # Doctrine et conclusions (versionnées, sans citation protégée).
 DOCS_DIR = ROOT / "docs"
