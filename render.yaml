@@ -10,9 +10,9 @@ services:
     runtime: python
     region: frankfurt
     plan: starter
-    buildCommand: "pip install -e '.[web]' && python webapp/manage.py collectstatic --noinput && python webapp/manage.py migrate"
+    buildCommand: "pip install -e '.[web]' && python apps/api/manage.py collectstatic --noinput && python apps/api/manage.py migrate"
     # --timeout 120 : le tuteur diffuse en SSE (flux longs) sur worker sync gunicorn.
-    startCommand: "cd webapp && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --timeout 120"
+    startCommand: "cd apps/api && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --timeout 120"
     healthCheckPath: /healthz
     envVars:
       - key: DJANGO_DEBUG

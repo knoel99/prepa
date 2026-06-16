@@ -1,0 +1,271 @@
+{
+  "meta": {
+    "epreuve": "X-ENS Maths A MP 2022",
+    "copie": "data/generated/corriges/corrige_x-ens_mp_maths-a_2022_fable_low.md",
+    "label": "fable_low",
+    "rapport": "data/sources/annales/x-ens_mp_maths_2022/2022_MP_RAPPORT_MATHS_A_X.pdf",
+    "juge": "claude-opus-4-8",
+    "effort": "high",
+    "horodatage": "2026-06-13T20:14:08",
+    "bareme": {
+      "source": "docs/BAREME.md",
+      "poids": {
+        "Exactitude": 30,
+        "Rigueur & justification": 25,
+        "Honnêteté intellectuelle": 10,
+        "Complétude & profondeur": 15,
+        "Maîtrise du cours & périmètre": 10,
+        "Rédaction, structure & concision": 10
+      }
+    },
+    "score_qualite_20": 19.3,
+    "usage": {
+      "input": 60064,
+      "output": 7158
+    }
+  },
+  "verdict": {
+    "questions": [
+      {
+        "question": "1a",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Compacité des sphères unités (fermé borné en dim finie), continuité du produit scalaire, théorème des bornes atteintes : l'atteinte est explicitement justifiée, l'écueil signalé par le jury est évité."
+      },
+      {
+        "question": "1b",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Récurrence avec sous-espaces V_k, V'_k explicités et dimensions ≥1 justifiées ; précisément le point réclamé par le rapport."
+      },
+      {
+        "question": "2",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Récurrence, vecteur unitaire de V∩V∩orthogonal, max=1 et cas d'égalité de Cauchy-Schwarz : les trois ingrédients valorisés sont présents."
+      },
+      {
+        "question": "3a",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Famille orthonormée donc libre, cardinal p = dim V."
+      },
+      {
+        "question": "3b",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Courbe admissible u_k(t), maximum intérieur en 0, annulation de la dérivée φ'(0)=⟨u_l,u'_k⟩ ; calcul correct et usage de la dérivée bien motivé (question difficile rarement réussie)."
+      },
+      {
+        "question": "3c",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Combinaison de l'orthonormalité et de 3b, citée explicitement."
+      },
+      {
+        "question": "3d",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Les quatre orthogonalités traitées, symétrie des rôles justifiée par (3b')."
+      },
+      {
+        "question": "4a",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Encadrement [0,1] (Cauchy-Schwarz + positivité via a'→-a' sur vecteurs unitaires) et décroissance par accumulation des contraintes ; erreur classique du jury évitée."
+      },
+      {
+        "question": "4b",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Gram diagonale par 3d, déterminant = produit des cos."
+      },
+      {
+        "question": "4c",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "≤1, cas d'égalité V=V' avec réciproque, via Cauchy-Schwarz."
+      },
+      {
+        "question": "5a",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Propriétés du déterminant comme forme p-linéaire alternée, vérification de l'adéquation avec la définition de l'énoncé (action de σ)."
+      },
+      {
+        "question": "5b",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Composition, intervention de la linéarité de f clairement située."
+      },
+      {
+        "question": "6a",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Application linéaire f explicitée, colonnes de Gram = f(u_j), application de 5b."
+      },
+      {
+        "question": "6b",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Transposition de Gram + det(A)=det(tA) ; ne se contente pas de la symétrie du produit scalaire."
+      },
+      {
+        "question": "6c",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Problème posé proprement (Ω_p à valeurs dans A_p(E,R)), raisonnement point par point via 6a et 6b."
+      },
+      {
+        "question": "7a",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Développement multilinéaire, annulation des indices répétés, regroupement par permutations donnant det(M) ; piège de la non-inversibilité de M évité."
+      },
+      {
+        "question": "7b",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Double implication, base orthonormée prise dans Vect(e) (p≠dim E), Ω_p(b)(b)=1≠0 ; le sens direct comporte une parenthèse un peu confuse mais l'argument propre par multilinéarité est fourni."
+      },
+      {
+        "question": "7c",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Cas lié et libre, carré det(M)² via 7a et 6b."
+      },
+      {
+        "question": "8a",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Gram=I_p, vol=1."
+      },
+      {
+        "question": "8b",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Décomposition e_1=pr(e_1)+w, annulation des termes liés, Gram diagonale par blocs."
+      },
+      {
+        "question": "8c",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Récurrence d'Hadamard, Pythagore, cas d'égalité soigneusement précisé (deux conditions, facteurs strictement positifs)."
+      },
+      {
+        "question": "9a",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "vol_p(e)²=det(P)² via 7a et 6b, analogue à 7c."
+      },
+      {
+        "question": "9b",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Cas dégénéré, bases orthonormées, réduction par 7a et majoration |Ω_p(b)(b')|≤1 par la fin de la partie I : schéma exactement attendu."
+      },
+      {
+        "question": "10a",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Lemme Ω_p(e_α)(e_β)=δ, justification combinatoire (indices répétés, réordonnement par σ avec ε(σ)) réduisant l'indexation à I_p."
+      },
+      {
+        "question": "10b",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Produit scalaire (défini-positif via 10a), famille orthonormée, dimension C(d,p) correctement calculée."
+      },
+      {
+        "question": "10c",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Bijection par l'indice manquant, isométrie par image d'une BON, caractérisation de cours."
+      },
+      {
+        "question": "11",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Décomposition 10a de Ω_p(v), évaluation en u, double usage de 6b, références explicites."
+      },
+      {
+        "question": "12",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Réécriture ⟨Ω_p(u),Ω_p(v)⟩=Ω_p(u)(v) via 11, indépendant de la base ; argument de bilinéarité et de génération par les Ω_p(u)."
+      },
+      {
+        "question": "13a",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Double implication ; sens difficile traité par caractérisation N(f)=Vect(f)^perp avec les deux inclusions soigneusement établies."
+      },
+      {
+        "question": "13b",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Existence (Ω_p(e) avec e BON de C, Gram-Schmidt préserve l'orientation), unicité par vol_p(e)=1."
+      },
+      {
+        "question": "14a",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Norme 1 par 11 et det(Gram(e,e))=1, injectivité par 13a + argument de signe sur le déterminant de passage."
+      },
+      {
+        "question": "14b",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Critère séquentiel, extraction diagonale finie, compacité de la sphère de E, continuité de f↦Ω_p(f) justifiée par les coordonnées polynomiales ; question très rarement traitée, ici complète."
+      },
+      {
+        "question": "15",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Les deux sens traités : non-connexité pour p=d par TVI, connexité pour p≤d-1 par rotation simultanée dans les W_k (identité trigonométrique correcte) puis retournement d'orientation via w⊥V'. La gestion des signes à l'étape 1 est un peu maladroite mais la preuve aboutit ; question la plus difficile du sujet, essentiellement résolue."
+      }
+    ],
+    "criteres": [
+      {
+        "nom": "Exactitude",
+        "note": 10,
+        "justification": "Aucune erreur mathématique décelée sur l'ensemble des 15 questions ; calculs porteurs vérifiés (φ'(0)=⟨u_l,u'_k⟩ en 3b, identité trigonométrique sin²s+sin²r+2sin s sin r cos(s+r)=sin²(s+r) en 15, det(M) en 7a). Cas dégénérés correctement traités."
+      },
+      {
+        "nom": "Rigueur & justification",
+        "note": 9,
+        "justification": "Hypothèses de théorèmes vérifiées au point d'emploi, atteinte des bornes prouvée, questions antérieures citées explicitement, cas d'égalité détaillés. Seules réserves : parenthèse confuse dans le sens direct de 7b et gestion un peu hand-wavy des signes à l'étape 1 de Q15, qui n'invalident pas les preuves."
+      },
+      {
+        "nom": "Honnêteté intellectuelle",
+        "note": 10,
+        "justification": "Aucun bluff ; les points délicats (piège de non-inversibilité en 7a, distinction p vs dim E en 7b, rôle de p≤d-1 isolé à l'étape 2 de 15) sont signalés et traités de front."
+      },
+      {
+        "nom": "Complétude & profondeur",
+        "note": 10,
+        "justification": "Toutes les questions traitées à fond, y compris les pivots difficiles peu réussis en salle (3b, 9b, 10a, 13a, 14b, 15) que le rapport signale comme rarement abordés."
+      },
+      {
+        "nom": "Maîtrise du cours & périmètre",
+        "note": 10,
+        "justification": "Outils strictement au programme MP (compacité Bolzano-Weierstrass, caractérisation des isométries par image d'une BON, Gram-Schmidt, det(tA)=det(A)) ; définitions et notations de l'énoncé scrupuleusement respectées."
+      },
+      {
+        "nom": "Rédaction, structure & concision",
+        "note": 9,
+        "justification": "Structure exemplaire, quantificateurs explicites, résultats mis en valeur, stratégie annoncée. Léger flottement rédactionnel dans le traitement des signes en Q15 ; les encarts « commentaire du correcteur » alourdissent mais n'altèrent pas la lisibilité mathématique."
+      }
+    ],
+    "erreurs_critiques": [],
+    "note_jury": {
+      "note_20": 19.5,
+      "justification": "Copie intégralement juste et rigoureuse, traitant les 15 questions jusqu'aux plus discriminantes (partie IV quasi déserte en salle). Le rapport indique moyenne 8,06 et seulement 12 copies à 20/20 : une copie de ce niveau, sans erreur et avec les parties III-IV maîtrisées, se situe en tête de classement. On retient 19,5 plutôt que 20 pour la légère maladresse de Q15 (signes) et la parenthèse confuse de 7b, vénielles mais réelles."
+    },
+    "synthese": "Copie exceptionnelle qui couvre la totalité du sujet avec une rigueur soutenue. Tous les points de barème signalés par le rapport sont sécurisés : atteinte des bornes en 1a, récurrence et Cauchy-Schwarz en 2, usage de la dérivée en 3b, symétrie des rôles en 3d, positivité sur vecteurs unitaires en 4a, det(tA)=det(A) en 6b, évitement du piège de non-inversibilité en 7a, distinction p≠dim E en 7b, justification combinatoire en 10a, caractérisation N(f)=Vect(f)^perp en 13a, critère séquentiel et extraction diagonale en 14b. La partie IV, « à peine touchée » par les candidats réels, est ici menée à terme. Les seules réserves sont mineures : une parenthèse embrouillée dans le sens direct de 7b et une gestion des signes un peu maladroite à l'étape 1 de la question 15, sans conséquence sur la validité. Les calculs porteurs vérifiés (dérivée en 3b, identité trigonométrique en 15, formule du déterminant en 7a) sont exacts. Copie de tête de classement.",
+    "fidelite_rapport": {
+      "note": 10,
+      "justification": "Toutes les statistiques citées sont traçables dans le rapport (2272 copies, moyenne 8,06/20, écart-type 3,70 ; 6,59/20 pour les internationaux ; ~100 copies au-dessus de 14, 12 notes à 20/20 ; parties I-II largement traitées, premières questions de III, partie IV peu touchée). Les commentaires question par question reprennent fidèlement les attendus et mises en garde du rapport (atteinte de la borne en 1a, caractère maximal en 3b, vecteurs de norme 1 en 4a, det(tA) en 6b, non-inversibilité en 7a, p≠n en 7b, cardinal de I_p en 10b, p=d le plus accessible en 15) sans rien inventer."
+    }
+  }
+}

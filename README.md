@@ -75,7 +75,7 @@ Registre complet, tarifs et clés `.env` : [`CLAUDE.md`](CLAUDE.md).
 | [`CLAUDE.md`](CLAUDE.md) | Architecture, couche LLM, flux de génération |
 | [`docs/BAREME.md`](docs/BAREME.md) | Grille de notation 6+1 critères /20 |
 | [`docs/BILAN.md`](docs/BILAN.md) | Synthèse des campagnes |
-| [`webapp/README.md`](webapp/README.md) | SaaS API Django (catalogue, auth, billing, tuteur) |
-| [`frontend/README.md`](frontend/README.md) | Interface Next.js (catalogue, auth, tuteur SSE) |
+| [`apps/api/README.md`](apps/api/README.md) | SaaS API Django (catalogue, auth, billing, tuteur) |
+| [`apps/web/README.md`](apps/web/README.md) | Interface Next.js (catalogue, auth, tuteur SSE) |
 
 > Réforme 2021 : programme 2013 pour les sessions ≤ 2022, 2021 au-delà (résolu automatiquement).

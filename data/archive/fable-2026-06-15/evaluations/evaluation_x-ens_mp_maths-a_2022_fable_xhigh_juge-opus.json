@@ -1,0 +1,271 @@
+{
+  "meta": {
+    "epreuve": "X-ENS Maths A MP 2022",
+    "copie": "data/generated/corriges/corrige_x-ens_mp_maths-a_2022_fable_xhigh.md",
+    "label": "fable_xhigh",
+    "rapport": "data/sources/annales/x-ens_mp_maths_2022/2022_MP_RAPPORT_MATHS_A_X.pdf",
+    "juge": "claude-opus-4-8",
+    "effort": "high",
+    "horodatage": "2026-06-13T20:14:01",
+    "bareme": {
+      "source": "docs/BAREME.md",
+      "poids": {
+        "Exactitude": 30,
+        "Rigueur & justification": 25,
+        "Honnêteté intellectuelle": 10,
+        "Complétude & profondeur": 15,
+        "Maîtrise du cours & périmètre": 10,
+        "Rédaction, structure & concision": 10
+      }
+    },
+    "score_qualite_20": 20.0,
+    "usage": {
+      "input": 62484,
+      "output": 6472
+    }
+  },
+  "verdict": {
+    "questions": [
+      {
+        "question": "1a",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Compacité de S_V×S_{V'} (fermés bornés en dim finie), continuité du produit scalaire bilinéaire, théorème des bornes atteintes : l'atteinte du sup est établie, contrairement au piège signalé par le jury."
+      },
+      {
+        "question": "1b",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Récurrence finie propre, avec précision des sous-espaces V_k=V∩Vect(u_1..u_{k-1})^⊥ et justification dim V_k≥1 garantissant la non-vacuité des sphères."
+      },
+      {
+        "question": "2",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Les trois ingrédients attendus figurent : récurrence, minoration du sup par 1 via (a,a) avec a∈V∩V', majoration par Cauchy-Schwarz et cas d'égalité."
+      },
+      {
+        "question": "3a",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Famille orthonormée donc libre, cardinal p=dim V : base orthonormée. Argument exact et concis."
+      },
+      {
+        "question": "3b",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Question difficile traitée intégralement : vérification que (u_k(t),u'_k) est admissible, calcul de φ'(0)=⟨u_l,u'_k⟩ (vérifié exact), argument d'extremum intérieur. C'est précisément ce que le jury déplorait absent."
+      },
+      {
+        "question": "3c",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Utilise 3b à l'indice exact, orthogonalité aux générateurs. Correct."
+      },
+      {
+        "question": "3d",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Version symétrique (3b') justifiée par symétrie de la construction, les quatre produits scalaires traités avec leur justification."
+      },
+      {
+        "question": "4a",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Majoration par Cauchy-Schwarz, positivité via a→-a (en notant que -a reste unitaire et admissible, point que le jury signale comme oublié par beaucoup), décroissance par emboîtement."
+      },
+      {
+        "question": "4b",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Gram diagonale par 3d, produit des cos θ_k. Correct."
+      },
+      {
+        "question": "4c",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Inégalité et équivalence complète par double implication, réciproque via question 2. Cas d'égalité de Cauchy-Schwarz exploité."
+      },
+      {
+        "question": "5a",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Multilinéarité et caractère alterné établis avec la double réindexation (j=σ(i) puis ρ=τσ^{-1}) écrite explicitement, exactement le soin que le jury réclamait."
+      },
+      {
+        "question": "5b",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Composition avec localisation explicite de la linéarité de f, conformément à l'attente du rapport."
+      },
+      {
+        "question": "6a",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Explicitation de f_e:x↦(⟨e_i,x⟩)_i et application précise de 5b."
+      },
+      {
+        "question": "6b",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Gram(u,e)=ᵗGram(e,u) plus invariance du det par transposition : les deux arguments présents, la symétrie seule étant insuffisante (cf. rapport)."
+      },
+      {
+        "question": "6c",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Question conceptuelle bien posée : égalités de fonctions vérifiées pour tout u, en transférant 6a et 6b. Structure d'espace vectoriel de A_p rappelée."
+      },
+      {
+        "question": "7a",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Calcul direct Gram(e',u)=M·Gram(e,u) évitant le piège des matrices de passage (M non inversible), multiplicativité du déterminant."
+      },
+      {
+        "question": "7b",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Double implication ; sens libre traité via base orthonormée b de Vect(e) avec attention à p≤d, et Ω_p(b)(b)=1."
+      },
+      {
+        "question": "7c",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Cas dégénéré traité d'abord, puis carré det(M)² via 7a/6b. Correct."
+      },
+      {
+        "question": "8a",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Gram(b,b)=I_p, vol=1. Immédiat et exact."
+      },
+      {
+        "question": "8b",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Décomposition e_1=pr(e_1)+w, annulation via 7b, double usage de 6b pour les deux arguments, déterminant diagonal par blocs. Schéma complet attendu par le jury."
+      },
+      {
+        "question": "8c",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Récurrence de Hadamard, Pythagore, et cas d'égalité soigneusement traité via stricte positivité des facteurs."
+      },
+      {
+        "question": "9a",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "|det P^e_b| obtenu par la chaîne 7a/6b avec attention à la transposition entre conventions."
+      },
+      {
+        "question": "9b",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Cas dégénérés, puis réduction aux familles u,u' de la partie I ; établit l'identité (⋆) plus forte que l'inégalité demandée, réinvestie en 13a."
+      },
+      {
+        "question": "10a",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Lemme d'annulation déduit de la définition de l'énoncé, unicité de la factorisation (α,σ), identification de la somme intérieure avec Ω_p(e_α)(u). Justification combinatoire complète."
+      },
+      {
+        "question": "10b",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Caractère défini via 10a, orthonormalité avec le point subtil de la colonne nulle pour α≠γ, dimension C(d,p) correcte (pas d^p ni C(d,p)p!)."
+      },
+      {
+        "question": "10c",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Bijection I_{d-1}↔{1..d} par indice manquant, isométrie via Pythagore et polarisation. Correct."
+      },
+      {
+        "question": "11",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Application de 10a à Ω_p(u) puis 6b, références précises au point d'emploi."
+      },
+      {
+        "question": "12",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Indépendance de la base via la famille génératrice {Ω_p(u)} et l'intrinsicité de det(Gram(u,v)). Argument exact attendu par le jury."
+      },
+      {
+        "question": "13a",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Double implication ; sens réciproque délicat mené via colinéarité, identité (⋆) de 9b et cas d'égalité de 4c. Synthèse de plusieurs parties."
+      },
+      {
+        "question": "13b",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Choix d'une base orthonormée DANS la classe C justifié, existence (Ω_p(b)) et unicité (test sur b, vol=1) établies."
+      },
+      {
+        "question": "14a",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Norme via 11 et Gram(b,b)=I_p ; injectivité via 13a PLUS argument de signe (det=+1) sur les orientations, point souvent oublié."
+      },
+      {
+        "question": "14b",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Continuité de Ω_p justifiée par lecture en coordonnées (10a/10b), puis critère séquentiel via compacité de S^p et orthonormalité de la limite. Complet."
+      },
+      {
+        "question": "15",
+        "credit": "plein",
+        "bluff": false,
+        "motif": "Les deux sens : non-connexité pour p=d via TVI sur ⟨γ(t),ω_0⟩∈{±1} ; connexité pour p≤d-1 par retournement d'orientation (dégagement w∈V^⊥, d-p≥1) et rotation simultanée dans les W_k orthogonaux (3d). Rédaction rigoureuse."
+      }
+    ],
+    "criteres": [
+      {
+        "nom": "Exactitude",
+        "note": 10,
+        "justification": "Aucune erreur mathématique détectée sur l'ensemble des 33 questions ; calculs porteurs vérifiés (φ'(0)=⟨u_l,u'_k⟩, dimension C(d,p), identité (⋆), déterminant diagonal par blocs). Tous les résultats sont justes."
+      },
+      {
+        "nom": "Rigueur & justification",
+        "note": 10,
+        "justification": "Hypothèses vérifiées au point d'emploi (compacité, atteinte des bornes, p≠d, M non inversible), questions antérieures citées explicitement, cas dégénérés (familles liées) systématiquement traités, cas d'égalité justifiés par stricte positivité."
+      },
+      {
+        "nom": "Honnêteté intellectuelle",
+        "note": 10,
+        "justification": "Aucun bluff ; chaque pas est démontré, les points subtils (orientation dans 14a, double usage de 6b dans 8b) sont signalés plutôt que maquillés."
+      },
+      {
+        "nom": "Complétude & profondeur",
+        "note": 10,
+        "justification": "Toutes les questions traitées à fond, y compris les pivots difficiles (3b, 9b, 13a, 14b, 15) que le jury indique rarement abordés. La partie IV est intégralement résolue."
+      },
+      {
+        "nom": "Maîtrise du cours & périmètre",
+        "note": 10,
+        "justification": "Outils MPSI/MP correctement nommés et appliqués (Bolzano-Weierstrass, bornes atteintes, Gram-Schmidt, continuité des applications multilinéaires en dim finie). Notations et définitions de l'énoncé respectées ; le caractère alterné est utilisé via la définition imposée."
+      },
+      {
+        "nom": "Rédaction, structure & concision",
+        "note": 10,
+        "justification": "Structure exemplaire, quantificateurs explicites, résultats encadrés, justifications concises mais complètes, références précises aux questions antérieures. Français impeccable."
+      }
+    ],
+    "erreurs_critiques": [],
+    "note_jury": {
+      "note_20": 20,
+      "justification": "Copie intégralement juste et rigoureuse couvrant la totalité du sujet, y compris la partie IV très sélective (13a, 14b, 15) que le rapport signale comme rarement abordée. Le rapport indique 12 copies à 20/20 sur 2272 (moyenne 8,06) : ce niveau correspond exactement à une telle copie. Tous les pièges transversaux (p vs d, E vs R^n, caractérisation alternée d'alterné) sont évités. Aucune raison de retrancher un point."
+    },
+    "synthese": "Copie remarquable, de niveau tête de classement. Les 33 questions sont traitées sans aucune erreur mathématique et avec une rigueur constante : atteinte des bornes établie (et non simplement existence d'un sup), hypothèses des théorèmes vérifiées au point d'emploi, cas dégénérés (familles liées) et cas d'égalité systématiquement traités, questions antérieures citées explicitement et au bon indice. Les questions pivots les plus sélectives — 3b (argument d'extremum après vérification d'admissibilité), 9b (identité (⋆) plus forte que l'inégalité demandée), 13a (sens réciproque délicat synthétisant plusieurs parties), 14b (critère séquentiel avec continuité de Ω_p justifiée) et 15 (les deux sens, avec exploitation fine de 3d et du dégagement d-p≥1) — sont menées à terme avec une maîtrise complète. Les pièges identifiés par le jury (confusion p/d, espace abstrait E, caractérisation d'alterné) sont tous évités. Rédaction structurée, concise et soignée. Note maximale justifiée.",
+    "fidelite_rapport": {
+      "note": 10,
+      "justification": "Les statistiques citées (2272 copies, 8,06/20, écart-type 3,70, ~100 copies au-dessus de 14, 12 copies à 20/20, parties I-II largement traitées, partie IV peu abordée) sont rigoureusement conformes au rapport. Les attendus et mises en garde sont repris fidèlement et au bon endroit (atteinte du sup en 1a, précision des sous-espaces en 1b, trois ingrédients en 2, vecteurs de norme 1 en 4a, transposée en 6b, p≠n en 7b, colonne nulle en 10b, cardinal C(d,p), etc.). Aucune statistique ni remarque inventée."
+    }
+  }
+}

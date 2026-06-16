@@ -15,8 +15,8 @@ downloads/
 eggs/
 .eggs/
 lib/
-!frontend/src/lib/
-!frontend/src/lib/**
+!apps/web/src/lib/
+!apps/web/src/lib/**
 lib64/
 parts/
 sdist/
@@ -246,6 +246,6 @@ __marimo__/
 /data/generated/graphiques/.thinking_cache.json
 .env
 
-# webapp (Django) — artefacts locaux régénérables
-/webapp/staticfiles/
-/webapp/db.sqlite3
+# apps/api (Django) — artefacts locaux régénérables
+/apps/api/staticfiles/
+/apps/api/db.sqlite3

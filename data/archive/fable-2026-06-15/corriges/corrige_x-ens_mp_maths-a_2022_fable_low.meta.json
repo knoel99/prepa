@@ -1,0 +1,37 @@
+{
+  "horodatage": "2026-06-11T01:40:08",
+  "epreuve": {
+    "concours": "X-ENS",
+    "filiere": "MP",
+    "matiere": "Maths A",
+    "annee": 2022
+  },
+  "modele": {
+    "provider": "fable",
+    "model": "claude-fable-5",
+    "speed": "standard",
+    "effort": "low",
+    "max_tokens": 128000
+  },
+  "parties": 1,
+  "duree_s": 438.2,
+  "duree_hms": "7 min 18 s",
+  "usage": {
+    "input": 29088,
+    "cache_creation": 86143,
+    "cache_read": 0,
+    "output": 44132
+  },
+  "cout_usd": 3.5743,
+  "stop_reason": "end_turn",
+  "questions": {
+    "repondues": 33,
+    "total": 33,
+    "pourcentage": 100
+  },
+  "sorties": {
+    "corrige": "corrige_x-ens_mp_maths-a_2022_fable_low.md",
+    "audit": "analyse_x-ens_mp_maths-a_2022_fable_low.md",
+    "corrige_caracteres": 56618
+  }
+}
