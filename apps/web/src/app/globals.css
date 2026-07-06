@@ -1,24 +1,259 @@
 @import "tailwindcss";
 @import "katex/dist/katex.min.css";
 
+/* =========================================================================
+   prepa — système design « La Copie »
+   Imaginaire : la copie double d'examen — papier Seyès, marge rouge du
+   correcteur, encre bleu-noir, maths en LaTeX. Serif français (Spectral)
+   pour la prose, monospace (IBM Plex Mono) pour l'appareil technique.
+   Parti pris assumé : clair uniquement (la métaphore papier est lumineuse).
+   ========================================================================= */
+
+@theme {
+  --font-serif: var(--font-spectral);
+  --font-mono: var(--font-plex-mono);
+  --font-sans: var(--font-spectral);
+
+  --color-paper: #fbfaf6;
+  --color-panel: #f4f2ea;
+  --color-ink: #16233b;
+  --color-ink-2: #55606e;
+  --color-rule: #e4e2d6;
+  --color-seyes: #bfd0e8;
+  --color-marge: #c23127;
+  --color-marge-wash: #f4e2df;
+  --color-jury: #1b6b4c;
+  --color-jury-wash: #e2efe7;
+}
+
 :root {
-  --background: #fafaf9;
-  --foreground: #1c1917;
+  --seyes-line: rgba(112, 148, 196, 0.16);
+  --marge-line: rgba(194, 49, 39, 0.55);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-dm-sans);
-  --font-serif: var(--font-source-serif);
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-serif), ui-serif, Georgia, serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-marge);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-marge);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
+@layer components {
+  /* — Appareil technique : eyebrows, labels, méta, données — */
+  .eyebrow {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-ink-2);
+  }
+
+  .mono {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* — Réglure Seyès (fond papier) — */
+  .seyes {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 27px,
+      var(--seyes-line) 27px,
+      var(--seyes-line) 28px
+    );
+  }
+
+  /* — Marge rouge du correcteur (colonne de gauche des pages de lecture) — */
+  .marge {
+    position: relative;
+    padding-left: clamp(1.25rem, 5vw, 3.5rem);
+  }
+  .marge::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: clamp(0.75rem, 3vw, 2rem);
+    width: 1px;
+    background: var(--marge-line);
+  }
+
+  /* — La copie surélevée (carte papier) — */
+  .paper {
+    background: #fff;
+    border: 1px solid var(--color-rule);
+    box-shadow:
+      0 1px 0 rgba(22, 35, 59, 0.02),
+      0 18px 40px -32px rgba(22, 35, 59, 0.35);
+  }
+
+  /* — Cachet rouge du jury (« Vu ») — */
+  .stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-marge);
+    border: 1.5px solid var(--color-marge);
+    padding: 0.28rem 0.55rem;
+    border-radius: 3px;
+    background: var(--color-marge-wash);
+    line-height: 1;
+  }
+
+  /* — Puces / tags — */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-rule);
+    background: var(--color-panel);
+    color: var(--color-ink-2);
+    white-space: nowrap;
+  }
+  .chip--jury {
+    border-color: color-mix(in srgb, var(--color-jury) 35%, transparent);
+    background: var(--color-jury-wash);
+    color: var(--color-jury);
+  }
+  .chip--marge {
+    border-color: color-mix(in srgb, var(--color-marge) 35%, transparent);
+    background: var(--color-marge-wash);
+    color: var(--color-marge);
+  }
+
+  /* — Boutons (mono, façon en-tête d'examen) — */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    padding: 0.7rem 1.15rem;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition:
+      background 0.15s ease,
+      color 0.15s ease,
+      border-color 0.15s ease,
+      transform 0.15s ease;
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .btn--primary {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .btn--primary:hover:not(:disabled) {
+    background: #0e1830;
+  }
+  .btn--marge {
+    background: var(--color-marge);
+    color: #fff;
+  }
+  .btn--marge:hover:not(:disabled) {
+    background: #a5271e;
+  }
+  .btn--ghost {
+    background: transparent;
+    border-color: var(--color-ink);
+    color: var(--color-ink);
+  }
+  .btn--ghost:hover:not(:disabled) {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  /* — Champs de formulaire — */
+  .field-label {
+    display: block;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-2);
+    margin-bottom: 0.4rem;
+  }
+  .field {
+    width: 100%;
+    background: #fff;
+    border: 1px solid var(--color-rule);
+    border-radius: 4px;
+    padding: 0.6rem 0.75rem;
+    font-family: var(--font-serif), serif;
+    font-size: 0.95rem;
+    color: var(--color-ink);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-ink);
+    box-shadow: 0 0 0 3px rgba(22, 35, 59, 0.08);
+  }
+
+  /* — Lien souligné discret — */
+  .link {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-marge);
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+  .link:hover {
+    text-decoration-color: var(--color-ink);
+  }
 }
 
+/* — Rendu des maths dans les copies — */
 .copie-prose .katex-display {
   margin: 1rem 0;
   overflow-x: auto;
+  overflow-y: hidden;
 }

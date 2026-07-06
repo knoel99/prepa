@@ -2,19 +2,19 @@ import Link from "next/link";
 
 export default function PageAbonnementAnnule() {
   return (
-    <div className="mx-auto max-w-md px-4 py-20 text-center">
-      <h1 className="font-serif text-2xl font-semibold text-stone-900">
-        Paiement annulé
+    <div className="mx-auto max-w-md px-4 py-24 text-center">
+      <p className="eyebrow text-marge">Paiement annulé</p>
+      <h1 className="mt-4 font-serif text-3xl font-medium text-ink">
+        Aucun prélèvement
       </h1>
-      <p className="mt-4 text-stone-600">
-        Aucun prélèvement n&apos;a été effectué.
+      <p className="mt-4 text-ink-2">
+        La transaction a été interrompue. Rien n&apos;a été débité.
       </p>
-      <Link
-        href="/tarifs"
-        className="mt-8 inline-block rounded-md border border-stone-300 px-6 py-2.5 text-sm font-medium"
-      >
-        Retour aux tarifs
-      </Link>
+      <div className="mt-8 flex justify-center">
+        <Link href="/tarifs" className="btn btn--ghost">
+          Retour aux tarifs
+        </Link>
+      </div>
     </div>
   );
 }

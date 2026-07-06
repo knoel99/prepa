@@ -14,7 +14,7 @@ export default function PageTuteur() {
   const [fetching, setFetching] = useState(true);
 
   useEffect(() => {
-    if (!loading && !user) router.replace("/connexion");
+    if (!loading && !user) router.replace("/connexion?suite=/tuteur");
   }, [user, loading, router]);
 
   useEffect(() => {
@@ -35,52 +35,55 @@ export default function PageTuteur() {
   if (loading || !user) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-16">
-        <div className="h-8 w-48 animate-pulse rounded bg-stone-100" />
+        <div className="h-8 w-48 animate-pulse rounded bg-panel" />
       </div>
     );
   }
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-10">
-      <div className="flex items-center justify-between">
-        <h1 className="font-serif text-2xl font-semibold text-stone-900">
-          Tuteur
-        </h1>
-        <button
-          type="button"
-          onClick={nouvelle}
-          className="rounded-md bg-stone-900 px-4 py-2 text-sm font-medium text-white"
-        >
-          Nouvelle conversation
+    <div className="mx-auto max-w-2xl px-4 py-12">
+      <div className="flex items-end justify-between border-b border-rule pb-5">
+        <div>
+          <p className="eyebrow">Tuteur IA</p>
+          <h1 className="mt-2 font-serif text-3xl font-medium text-ink">
+            Mes conversations
+          </h1>
+        </div>
+        <button type="button" onClick={nouvelle} className="btn btn--primary">
+          Nouvelle
         </button>
       </div>
-      <p className="mt-2 text-sm text-stone-600">
-        Posez vos questions sur une épreuve ou un thème de prépa.
-      </p>
-      <ul className="mt-8 space-y-2">
-        {fetching && (
-          <li className="h-14 animate-pulse rounded-lg bg-stone-100" />
-        )}
+
+      <ul className="mt-8 space-y-2.5">
+        {fetching && <li className="h-16 animate-pulse rounded-lg bg-panel" />}
         {!fetching && conversations.length === 0 && (
-          <li className="rounded-lg border border-dashed border-stone-200 p-8 text-center text-stone-500">
-            Aucune conversation. Créez-en une ou ouvrez le tuteur depuis une
-            épreuve.
+          <li className="paper seyes rounded-lg p-10 text-center">
+            <p className="font-serif text-lg text-ink">Aucune conversation</p>
+            <p className="mt-2 text-sm text-ink-2">
+              Ouvrez le tuteur depuis une épreuve pour l&apos;ancrer sur le bon
+              sujet, ou lancez-en une libre.
+            </p>
+            <Link href="/epreuves" className="btn btn--ghost mt-5">
+              Parcourir le catalogue
+            </Link>
           </li>
         )}
         {conversations.map((c) => (
           <li key={c.id}>
             <Link
               href={`/tuteur/${c.id}`}
-              className="block rounded-lg border border-stone-200 bg-white px-4 py-3 hover:border-stone-300"
+              className="paper flex items-center justify-between gap-3 rounded-lg px-4 py-3.5 transition hover:-translate-y-0.5"
             >
-              <span className="font-medium text-stone-900">
-                {c.titre || `Conversation ${c.id}`}
-              </span>
-              {c.epreuve && (
-                <span className="ml-2 text-xs text-stone-500">{c.epreuve}</span>
-              )}
-              <span className="mt-1 block text-xs text-stone-400">
-                {c.messages.length} message{c.messages.length > 1 ? "s" : ""}
+              <div className="min-w-0">
+                <p className="truncate font-serif text-lg text-ink">
+                  {c.titre || `Conversation ${c.id}`}
+                </p>
+                {c.epreuve && (
+                  <p className="mono mt-0.5 text-[0.7rem] text-ink-2">{c.epreuve}</p>
+                )}
+              </div>
+              <span className="mono shrink-0 text-[0.7rem] text-ink-2">
+                {c.messages.length} msg
               </span>
             </Link>
           </li>

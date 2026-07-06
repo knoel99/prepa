@@ -2,19 +2,23 @@ import Link from "next/link";
 
 export default function PageAbonnementSucces() {
   return (
-    <div className="mx-auto max-w-md px-4 py-20 text-center">
-      <h1 className="font-serif text-2xl font-semibold text-stone-900">
+    <div className="mx-auto max-w-md px-4 py-24 text-center">
+      <span className="stamp">✓ Paiement accepté</span>
+      <h1 className="mt-5 font-serif text-3xl font-medium text-ink">
         Abonnement confirmé
       </h1>
-      <p className="mt-4 text-stone-600">
-        Votre paiement a été accepté. Les jetons seront crédités sous peu.
+      <p className="mt-4 text-ink-2">
+        Vos jetons seront crédités sous quelques instants. Vous pouvez déjà
+        ouvrir le tuteur.
       </p>
-      <Link
-        href="/compte"
-        className="mt-8 inline-block rounded-md bg-stone-900 px-6 py-2.5 text-sm font-medium text-white"
-      >
-        Voir mon compte
-      </Link>
+      <div className="mt-8 flex justify-center gap-3">
+        <Link href="/tuteur" className="btn btn--primary">
+          Ouvrir le tuteur
+        </Link>
+        <Link href="/compte" className="btn btn--ghost">
+          Mon compte
+        </Link>
+      </div>
     </div>
   );
 }

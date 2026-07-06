@@ -12,7 +12,7 @@ export function TutorButton({ slug, titre }: { slug: string; titre: string }) {
 
   async function ouvrir() {
     if (!user) {
-      router.push("/connexion");
+      router.push(`/connexion?suite=/epreuves/${slug}`);
       return;
     }
     setBusy(true);
@@ -31,13 +31,8 @@ export function TutorButton({ slug, titre }: { slug: string; titre: string }) {
   }
 
   return (
-    <button
-      type="button"
-      onClick={ouvrir}
-      disabled={busy}
-      className="rounded-md border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-800 hover:bg-stone-50 disabled:opacity-50"
-    >
-      {busy ? "Ouverture…" : "Discuter avec le tuteur"}
+    <button type="button" onClick={ouvrir} disabled={busy} className="btn btn--marge">
+      {busy ? "Ouverture…" : "Demander au tuteur"}
     </button>
   );
 }

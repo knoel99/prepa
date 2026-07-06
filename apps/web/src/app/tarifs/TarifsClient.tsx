@@ -13,7 +13,7 @@ export function TarifsClient({ offres }: { offres: Offre[] }) {
 
   async function souscrire(code: string) {
     if (!user) {
-      window.location.href = "/connexion";
+      window.location.href = "/connexion?suite=/tarifs";
       return;
     }
     if (code === "gratuit") return;
@@ -31,67 +31,72 @@ export function TarifsClient({ offres }: { offres: Offre[] }) {
 
   if (offres.length === 0) {
     return (
-      <p className="mt-12 text-center text-stone-500">
-        Tarifs indisponibles (API hors ligne).
+      <p className="mono mt-12 text-center text-marge">
+        Tarifs indisponibles — API hors ligne.
       </p>
     );
   }
 
   return (
     <>
-      <div className="mt-12 grid gap-6 sm:grid-cols-3">
-        {offres.map((o) => (
-          <div
-            key={o.code}
-            className={`flex flex-col rounded-xl border p-6 ${
-              o.code === "pro"
-                ? "border-stone-900 ring-2 ring-stone-900"
-                : "border-stone-200 bg-white"
-            }`}
-          >
-            <h2 className="text-lg font-semibold">{o.libelle}</h2>
-            <p className="mt-2 text-3xl font-bold text-stone-900">
-              {o.est_gratuite ? "0 €" : `${o.prix_eur} €`}
-              {!o.est_gratuite && (
-                <span className="text-sm font-normal text-stone-500">/mois</span>
+      <div className="mt-12 grid gap-5 sm:grid-cols-3">
+        {offres.map((o) => {
+          const vedette = o.code === "pro";
+          return (
+            <div
+              key={o.code}
+              className={`flex flex-col rounded-lg p-6 ${
+                vedette
+                  ? "paper border-2 !border-ink"
+                  : "border border-rule bg-white"
+              }`}
+            >
+              {vedette && (
+                <span className="stamp mb-3 self-start">Recommandé</span>
               )}
-            </p>
-            <p className="mt-4 text-sm text-stone-600">
-              {o.jetons_mensuels} jetons par mois
-            </p>
-            <ul className="mt-4 flex-1 space-y-2 text-sm text-stone-600">
-              <li>Catalogue illimité</li>
-              <li>Tuteur IA (1 jeton / message)</li>
-            </ul>
-            {o.est_gratuite ? (
-              user ? (
-                <span className="mt-6 text-center text-sm text-stone-500">
-                  Offre actuelle par défaut
-                </span>
+              <h2 className="font-serif text-xl font-medium text-ink">{o.libelle}</h2>
+              <p className="mt-3 font-serif text-4xl font-semibold tabular-nums text-ink">
+                {o.est_gratuite ? "0 €" : `${o.prix_eur} €`}
+                {!o.est_gratuite && (
+                  <span className="mono text-sm font-normal text-ink-2"> /mois</span>
+                )}
+              </p>
+              <p className="mono mt-3 text-[0.8rem] text-ink-2">
+                {o.jetons_mensuels} jetons par mois
+              </p>
+              <ul className="mt-5 flex-1 space-y-2 text-sm text-ink-2">
+                <li className="flex gap-2">
+                  <span className="text-marge">✓</span> Catalogue illimité
+                </li>
+                <li className="flex gap-2">
+                  <span className="text-marge">✓</span> Tuteur IA · 1 jeton / message
+                </li>
+              </ul>
+              {o.est_gratuite ? (
+                user ? (
+                  <span className="mono mt-6 text-center text-[0.78rem] text-ink-2">
+                    Offre par défaut
+                  </span>
+                ) : (
+                  <Link href="/inscription" className="btn btn--ghost mt-6">
+                    S&apos;inscrire
+                  </Link>
+                )
               ) : (
-                <Link
-                  href="/inscription"
-                  className="mt-6 block rounded-md border border-stone-300 py-2.5 text-center text-sm font-medium"
+                <button
+                  type="button"
+                  onClick={() => souscrire(o.code)}
+                  disabled={busy === o.code}
+                  className="btn btn--primary mt-6"
                 >
-                  S&apos;inscrire gratuitement
-                </Link>
-              )
-            ) : (
-              <button
-                type="button"
-                onClick={() => souscrire(o.code)}
-                disabled={busy === o.code}
-                className="mt-6 rounded-md bg-stone-900 py-2.5 text-sm font-medium text-white disabled:opacity-50"
-              >
-                {busy === o.code ? "Redirection…" : "Souscrire"}
-              </button>
-            )}
-          </div>
-        ))}
+                  {busy === o.code ? "Redirection…" : "Souscrire"}
+                </button>
+              )}
+            </div>
+          );
+        })}
       </div>
-      {erreur && (
-        <p className="mt-6 text-center text-sm text-red-700">{erreur}</p>
-      )}
+      {erreur && <p className="mono mt-6 text-center text-sm text-marge">{erreur}</p>}
     </>
   );
 }

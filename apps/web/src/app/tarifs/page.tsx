@@ -16,13 +16,18 @@ export default async function PageTarifs() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-16">
-      <h1 className="text-center font-serif text-3xl font-semibold text-stone-900">
-        Tarifs
-      </h1>
-      <p className="mt-3 text-center text-stone-600">
-        Le catalogue de copies est gratuit. Les jetons servent au tuteur IA
-        (1 jeton par message).
-      </p>
+      <div className="text-center">
+        <p className="eyebrow">Tarifs</p>
+        <h1 className="mt-3 font-serif text-4xl font-medium tracking-tight text-ink">
+          Le catalogue est gratuit.
+          <br />
+          Les jetons servent au tuteur.
+        </h1>
+        <p className="mx-auto mt-4 max-w-md text-ink-2">
+          Toutes les copies et corrigés sont en lecture libre. Un jeton est
+          consommé par message au tuteur — et remboursé s&apos;il ne répond pas.
+        </p>
+      </div>
       <TarifsClient offres={offres} />
     </div>
   );

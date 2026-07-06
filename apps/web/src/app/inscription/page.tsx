@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import * as api from "@/lib/api";
 import { useAuth } from "@/components/AuthProvider";
 
-const FILIERES = ["", "MPSI", "MP", "PCSI", "PC", "PTSI", "PT", "PSI", "BCPST", "autre"];
+const FILIERES = ["MPSI", "MP", "PCSI", "PC", "PTSI", "PT", "PSI", "BCPST", "autre"];
 
 export default function PageInscription() {
   const router = useRouter();
@@ -29,7 +29,7 @@ export default function PageInscription() {
       });
       setUser(user);
       await refresh();
-      router.push("/compte");
+      router.push("/tuteur");
     } catch (err) {
       setErreur(err instanceof Error ? err.message : "Inscription refusée.");
     } finally {
@@ -38,53 +38,55 @@ export default function PageInscription() {
   }
 
   return (
-    <div className="mx-auto max-w-sm px-4 py-16">
-      <h1 className="font-serif text-2xl font-semibold text-stone-900">
-        Inscription
-      </h1>
-      <p className="mt-2 text-sm text-stone-600">
-        Compte gratuit avec 20 jetons pour essayer le tuteur.
-      </p>
-      <form onSubmit={submit} className="mt-8 space-y-4">
+    <div className="mx-auto grid max-w-4xl gap-12 px-4 py-16 lg:grid-cols-2">
+      <div className="lg:pt-6">
+        <p className="eyebrow">Compte gratuit</p>
+        <h1 className="mt-3 font-serif text-3xl font-medium text-ink">Inscription</h1>
+        <p className="mt-4 max-w-sm text-ink-2">
+          Le catalogue reste libre sans compte. Créez-en un pour le tuteur :
+          vingt jetons offerts, un jeton par message.
+        </p>
+        <ul className="mt-6 space-y-2 text-sm text-ink-2">
+          <li className="flex gap-2">
+            <span className="text-marge">✓</span> Tuteur ancré sur chaque épreuve
+          </li>
+          <li className="flex gap-2">
+            <span className="text-marge">✓</span> 20 jetons à l&apos;inscription
+          </li>
+          <li className="flex gap-2">
+            <span className="text-marge">✓</span> Aucune carte requise
+          </li>
+        </ul>
+      </div>
+
+      <form onSubmit={submit} className="paper space-y-5 rounded-lg p-6">
         <div>
-          <label htmlFor="username" className="block text-sm font-medium text-stone-700">
+          <label htmlFor="username" className="field-label">
             Identifiant
           </label>
-          <input
-            id="username"
-            name="username"
-            required
-            className="mt-1 w-full rounded-md border border-stone-200 px-3 py-2 text-sm"
-          />
+          <input id="username" name="username" required className="field" />
         </div>
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-stone-700">
+          <label htmlFor="email" className="field-label">
             E-mail (optionnel)
           </label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            className="mt-1 w-full rounded-md border border-stone-200 px-3 py-2 text-sm"
-          />
+          <input id="email" name="email" type="email" className="field" />
         </div>
         <div>
-          <label htmlFor="filiere" className="block text-sm font-medium text-stone-700">
+          <label htmlFor="filiere" className="field-label">
             Filière
           </label>
-          <select
-            id="filiere"
-            name="filiere"
-            className="mt-1 w-full rounded-md border border-stone-200 px-3 py-2 text-sm"
-          >
+          <select id="filiere" name="filiere" className="field">
             <option value="">—</option>
-            {FILIERES.filter(Boolean).map((f) => (
-              <option key={f} value={f}>{f}</option>
+            {FILIERES.map((f) => (
+              <option key={f} value={f}>
+                {f}
+              </option>
             ))}
           </select>
         </div>
         <div>
-          <label htmlFor="password" className="block text-sm font-medium text-stone-700">
+          <label htmlFor="password" className="field-label">
             Mot de passe
           </label>
           <input
@@ -93,24 +95,21 @@ export default function PageInscription() {
             type="password"
             required
             minLength={8}
-            className="mt-1 w-full rounded-md border border-stone-200 px-3 py-2 text-sm"
+            autoComplete="new-password"
+            className="field"
           />
         </div>
-        {erreur && <p className="text-sm text-red-700">{erreur}</p>}
-        <button
-          type="submit"
-          disabled={busy}
-          className="w-full rounded-md bg-stone-900 py-2.5 text-sm font-medium text-white disabled:opacity-50"
-        >
+        {erreur && <p className="mono text-sm text-marge">{erreur}</p>}
+        <button type="submit" disabled={busy} className="btn btn--primary w-full">
           {busy ? "Création…" : "Créer mon compte"}
         </button>
+        <p className="text-center text-sm text-ink-2">
+          Déjà inscrit ?{" "}
+          <Link href="/connexion" className="link">
+            Connexion
+          </Link>
+        </p>
       </form>
-      <p className="mt-6 text-center text-sm text-stone-600">
-        Déjà inscrit ?{" "}
-        <Link href="/connexion" className="font-medium text-stone-900 underline">
-          Connexion
-        </Link>
-      </p>
     </div>
   );
 }

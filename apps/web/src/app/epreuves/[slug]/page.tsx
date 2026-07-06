@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { detailEpreuve } from "@/lib/api";
@@ -10,8 +11,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   try {
     const ep = await detailEpreuve(slug);
-    const label =
-      ep.copies[0]?.type === "corrigé" ? "Corrigé" : "Copie IA";
+    const label = ep.copies[0]?.type === "corrigé" ? "Corrigé" : "Copie IA";
     return {
       title: `${label} ${ep.matiere} ${ep.concours} ${ep.annee}`,
       description: `${label} ${ep.matiere}, filière ${ep.filiere}, session ${ep.annee}.`,
@@ -32,6 +32,7 @@ export default async function PageEpreuve({ params }: Props) {
   }
 
   const titre = `${ep.matiere} ${ep.annee}`;
+  const corrige = ep.copies.some((c) => c.type === "corrigé");
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -42,21 +43,48 @@ export default async function PageEpreuve({ params }: Props) {
   };
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10">
+    <div className="mx-auto max-w-5xl px-4 py-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <p className="text-sm font-medium uppercase tracking-wide text-stone-500">
-        {ep.concours} · {ep.filiere}
-      </p>
-      <h1 className="mt-1 font-serif text-3xl font-semibold text-stone-900">
-        {ep.matiere} — {ep.annee}
-      </h1>
-      <div className="mt-4 flex flex-wrap gap-3">
+
+      <Link href="/epreuves" className="mono text-xs text-ink-2 hover:text-ink">
+        ← Catalogue
+      </Link>
+
+      {/* En-tête de l'épreuve */}
+      <header className="mt-4 flex flex-wrap items-end justify-between gap-6 border-b border-rule pb-6">
+        <div>
+          <p className="eyebrow">
+            {ep.concours} · {ep.filiere} · session {ep.annee}
+          </p>
+          <h1 className="mt-2 font-serif text-4xl font-medium tracking-tight text-ink">
+            {ep.matiere}
+          </h1>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {ep.has_sujet && <span className="chip">Sujet référencé</span>}
+            {ep.has_rapport && <span className="chip chip--jury">Rapport de jury</span>}
+            {corrige && <span className="chip chip--marge">Corrigé disponible</span>}
+          </div>
+        </div>
+      </header>
+
+      {/* Bloc tuteur contextuel */}
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-rule bg-panel/50 px-5 py-4">
+        <div>
+          <p className="mono text-[0.78rem] font-medium text-ink">
+            Une question sur cette épreuve ?
+          </p>
+          <p className="mt-0.5 text-sm text-ink-2">
+            Ouvrez une conversation ancrée sur {titre}. 1 jeton par message.
+          </p>
+        </div>
         <TutorButton slug={ep.slug} titre={titre} />
       </div>
-      <div className="mt-10 rounded-xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+
+      {/* La copie */}
+      <div className="mt-10">
         <CopieSelector copies={ep.copies} />
       </div>
     </div>

@@ -17,8 +17,8 @@ export default function PageConversation() {
   const [erreur, setErreur] = useState(false);
 
   useEffect(() => {
-    if (!loading && !user) router.replace("/connexion");
-  }, [user, loading, router]);
+    if (!loading && !user) router.replace(`/connexion?suite=/tuteur/${id}`);
+  }, [user, loading, router, id]);
 
   useEffect(() => {
     if (!user || !Number.isFinite(pk)) return;
@@ -31,15 +31,18 @@ export default function PageConversation() {
   if (loading || !user) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-16">
-        <div className="h-96 animate-pulse rounded-lg bg-stone-100" />
+        <div className="h-96 animate-pulse rounded-lg bg-panel" />
       </div>
     );
   }
 
   if (erreur) {
     return (
-      <div className="mx-auto max-w-2xl px-4 py-16 text-center text-stone-600">
-        Conversation introuvable.
+      <div className="mx-auto max-w-2xl px-4 py-16 text-center">
+        <p className="font-serif text-lg text-ink">Conversation introuvable</p>
+        <Link href="/tuteur" className="link mono mt-4 inline-block text-sm">
+          ← Retour aux conversations
+        </Link>
       </div>
     );
   }
@@ -47,19 +50,24 @@ export default function PageConversation() {
   if (!conv) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-16">
-        <div className="h-96 animate-pulse rounded-lg bg-stone-100" />
+        <div className="h-96 animate-pulse rounded-lg bg-panel" />
       </div>
     );
   }
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-8">
-      <Link href="/tuteur" className="text-sm text-stone-500 hover:text-stone-800">
+      <Link href="/tuteur" className="mono text-xs text-ink-2 hover:text-ink">
         ← Conversations
       </Link>
-      <h1 className="mt-4 font-serif text-xl font-semibold text-stone-900">
+      <h1 className="mt-3 font-serif text-2xl font-medium text-ink">
         {conv.titre || `Conversation ${conv.id}`}
       </h1>
+      {conv.epreuve && (
+        <p className="mono mt-1 text-[0.72rem] text-ink-2">
+          ancrée sur {conv.epreuve}
+        </p>
+      )}
       <div className="mt-6">
         <TutorChat conversationId={conv.id} initialMessages={conv.messages} />
       </div>

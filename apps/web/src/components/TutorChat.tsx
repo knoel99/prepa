@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Message } from "@/lib/types";
 import { lireFluxTuteur } from "@/lib/sse";
+import { CopieViewer } from "./CopieViewer";
 import { JetonsBadgeControlled } from "./JetonsBadge";
 
 export function TutorChat({
@@ -85,47 +86,52 @@ export function TutorChat({
   }
 
   return (
-    <div className="flex h-[calc(100vh-12rem)] flex-col rounded-lg border border-stone-200 bg-white">
-      <div className="flex items-center justify-between border-b border-stone-100 px-4 py-2">
-        <span className="text-sm text-stone-500">Tuteur IA</span>
+    <div className="paper flex h-[calc(100vh-14rem)] flex-col rounded-lg">
+      <div className="flex items-center justify-between border-b border-rule px-4 py-2.5">
+        <span className="eyebrow">Tuteur IA</span>
         <JetonsBadgeControlled solde={jetons} />
       </div>
 
-      <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4">
-        {messages.map((m) => (
-          <div
-            key={m.id}
-            className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}
-          >
-            <div
-              className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
-                m.role === "user"
-                  ? "bg-stone-900 text-white"
-                  : "bg-stone-100 text-stone-800"
-              }`}
-            >
-              {m.contenu}
+      <div className="flex-1 space-y-5 overflow-y-auto px-4 py-5">
+        {messages.length === 0 && !streaming && (
+          <p className="mono mx-auto max-w-xs pt-10 text-center text-sm text-ink-2">
+            Posez une première question — sur une question précise du sujet, une
+            méthode, ou un point du programme.
+          </p>
+        )}
+        {messages.map((m) =>
+          m.role === "user" ? (
+            <div key={m.id} className="flex justify-end">
+              <p className="max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-sm bg-ink px-4 py-2.5 text-sm leading-relaxed text-paper">
+                {m.contenu}
+              </p>
             </div>
-          </div>
-        ))}
+          ) : (
+            <div key={m.id} className="flex justify-start">
+              <div className="max-w-[90%] rounded-2xl rounded-bl-sm bg-panel px-4 py-1 text-[0.95rem]">
+                <CopieViewer contenu={m.contenu} />
+              </div>
+            </div>
+          ),
+        )}
         {streaming && (
           <div className="flex justify-start">
-            <div className="max-w-[85%] rounded-2xl bg-stone-100 px-4 py-2.5 text-sm text-stone-800">
+            <p className="max-w-[90%] whitespace-pre-wrap rounded-2xl rounded-bl-sm bg-panel px-4 py-2.5 text-[0.95rem] leading-relaxed text-ink">
               {streaming}
-              <span className="ml-1 inline-block h-4 w-1 animate-pulse bg-stone-400" />
-            </div>
+              <span className="ml-0.5 inline-block h-4 w-1.5 animate-pulse bg-marge align-middle" />
+            </p>
           </div>
         )}
         <div ref={bas} />
       </div>
 
       {erreur && (
-        <div className="mx-4 mb-2 rounded-md bg-red-50 px-3 py-2 text-sm text-red-800">
+        <div className="mx-4 mb-2 rounded-md bg-marge-wash px-3 py-2 text-sm text-marge">
           {erreur}
           {erreur.includes("insuffisant") && (
             <>
               {" "}
-              <Link href="/tarifs" className="underline">
+              <Link href="/tarifs" className="link">
                 Voir les tarifs
               </Link>
             </>
@@ -133,19 +139,19 @@ export function TutorChat({
         </div>
       )}
 
-      <form onSubmit={envoyer} className="border-t border-stone-100 p-4 flex gap-2">
+      <form onSubmit={envoyer} className="flex gap-2 border-t border-rule p-3">
         <input
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Posez votre question…"
           disabled={busy}
-          className="flex-1 rounded-lg border border-stone-200 px-4 py-2.5 text-sm focus:border-stone-400 focus:outline-none"
+          className="field flex-1"
         />
         <button
           type="submit"
           disabled={busy || !input.trim()}
-          className="rounded-lg bg-stone-900 px-4 py-2.5 text-sm font-medium text-white disabled:opacity-50"
+          className="btn btn--primary"
         >
           Envoyer
         </button>

@@ -14,7 +14,7 @@ export default function PageCompte() {
   const [deco, setDeco] = useState(false);
 
   useEffect(() => {
-    if (!loading && !user) router.replace("/connexion");
+    if (!loading && !user) router.replace("/connexion?suite=/compte");
   }, [user, loading, router]);
 
   useEffect(() => {
@@ -35,75 +35,79 @@ export default function PageCompte() {
 
   if (loading || !user) {
     return (
-      <div className="mx-auto max-w-lg px-4 py-16">
-        <div className="h-8 w-40 animate-pulse rounded bg-stone-100" />
+      <div className="mx-auto max-w-3xl px-4 py-16">
+        <div className="h-8 w-40 animate-pulse rounded bg-panel" />
       </div>
     );
   }
 
+  const bas = plan !== null && plan.jetons <= 3;
+
   return (
-    <div className="mx-auto max-w-lg px-4 py-16">
-      <h1 className="font-serif text-2xl font-semibold text-stone-900">
-        Mon compte
+    <div className="mx-auto max-w-3xl px-4 py-14">
+      <p className="eyebrow">Compte</p>
+      <h1 className="mt-3 font-serif text-3xl font-medium text-ink">
+        Bonjour, {user.username}
       </h1>
-      <dl className="mt-8 space-y-4 rounded-lg border border-stone-200 bg-white p-6">
-        <div>
-          <dt className="text-sm text-stone-500">Identifiant</dt>
-          <dd className="font-medium">{user.username}</dd>
+
+      <div className="mt-8 grid gap-4 sm:grid-cols-2">
+        {/* Jetons */}
+        <div className="paper seyes flex flex-col justify-between rounded-lg p-6">
+          <p className="eyebrow">Jetons du tuteur</p>
+          <p
+            className={`mt-2 font-serif text-5xl font-semibold tabular-nums ${
+              bas ? "text-marge" : "text-ink"
+            }`}
+          >
+            {plan ? plan.jetons : "—"}
+          </p>
+          <Link href="/tarifs" className="mono mt-4 text-[0.78rem] text-ink-2 hover:text-ink">
+            {bas ? "Recharger →" : "Gérer mon offre →"}
+          </Link>
         </div>
-        {user.email && (
+
+        {/* Offre */}
+        <div className="paper flex flex-col gap-3 rounded-lg p-6">
           <div>
-            <dt className="text-sm text-stone-500">E-mail</dt>
-            <dd>{user.email}</dd>
+            <p className="eyebrow">Offre</p>
+            <p className="mt-1 font-serif text-xl text-ink">
+              {plan ? plan.offre.libelle : "—"}
+            </p>
           </div>
-        )}
-        {user.filiere && (
-          <div>
-            <dt className="text-sm text-stone-500">Filière</dt>
-            <dd>{user.filiere}</dd>
-          </div>
-        )}
-        {plan && (
-          <>
+          {user.filiere && (
             <div>
-              <dt className="text-sm text-stone-500">Offre</dt>
-              <dd className="font-medium">{plan.offre.libelle}</dd>
+              <p className="eyebrow">Filière</p>
+              <p className="mono mt-1 text-sm text-ink">{user.filiere}</p>
             </div>
+          )}
+          {plan?.periode_fin && (
             <div>
-              <dt className="text-sm text-stone-500">Jetons restants</dt>
-              <dd className="text-2xl font-semibold text-amber-800">{plan.jetons}</dd>
+              <p className="eyebrow">Renouvellement</p>
+              <p className="mono mt-1 text-sm text-ink">
+                {new Date(plan.periode_fin).toLocaleDateString("fr-FR")}
+              </p>
             </div>
-            {plan.periode_fin && (
-              <div>
-                <dt className="text-sm text-stone-500">Fin de période</dt>
-                <dd>
-                  {new Date(plan.periode_fin).toLocaleDateString("fr-FR")}
-                </dd>
-              </div>
-            )}
-          </>
-        )}
-      </dl>
+          )}
+        </div>
+      </div>
+
       <div className="mt-6 flex flex-wrap gap-3">
-        <Link
-          href="/tarifs"
-          className="rounded-md bg-stone-900 px-4 py-2 text-sm font-medium text-white"
-        >
-          Changer d&apos;offre
-        </Link>
-        <Link
-          href="/tuteur"
-          className="rounded-md border border-stone-300 px-4 py-2 text-sm font-medium"
-        >
+        <Link href="/tuteur" className="btn btn--primary">
           Mes conversations
+        </Link>
+        <Link href="/epreuves" className="btn btn--ghost">
+          Catalogue
+        </Link>
+        <Link href="/tarifs" className="btn btn--ghost">
+          Changer d&apos;offre
         </Link>
         <button
           type="button"
           onClick={logout}
           disabled={deco}
-          className="rounded-md px-4 py-2 text-sm text-stone-600 hover:text-stone-900"
+          className="mono ml-auto self-center text-sm text-ink-2 hover:text-marge"
         >
-          Déconnexion
+          {deco ? "…" : "Déconnexion"}
         </button>
       </div>
     </div>

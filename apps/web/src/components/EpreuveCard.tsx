@@ -2,35 +2,35 @@ import Link from "next/link";
 import type { EpreuveList } from "@/lib/types";
 
 export function EpreuveCard({ ep }: { ep: EpreuveList }) {
+  const corrige = ep.has_rapport && ep.nb_copies > 0;
   return (
     <Link
       href={`/epreuves/${ep.slug}`}
-      className="block rounded-lg border border-stone-200 bg-white p-4 shadow-sm transition hover:border-stone-300 hover:shadow-md"
+      className="paper group flex items-center gap-4 rounded-lg px-4 py-3.5 transition hover:-translate-y-0.5"
     >
-      <div className="flex items-start justify-between gap-2">
-        <div>
-          <p className="text-xs font-medium uppercase tracking-wide text-stone-500">
-            {ep.concours} · {ep.filiere}
-          </p>
-          <h2 className="mt-1 font-semibold text-stone-900">
-            {ep.matiere} — {ep.annee}
-          </h2>
-        </div>
-        <span className="shrink-0 rounded bg-stone-100 px-2 py-0.5 text-xs text-stone-600">
+      <span className="mono shrink-0 text-2xl font-semibold tabular-nums text-ink">
+        {ep.annee}
+      </span>
+      <span className="h-9 w-px bg-rule" aria-hidden />
+      <div className="min-w-0 flex-1">
+        <p className="eyebrow truncate">
+          {ep.concours} · {ep.filiere}
+        </p>
+        <p className="mt-0.5 truncate font-serif text-lg font-medium text-ink">
+          {ep.matiere}
+        </p>
+      </div>
+      <div className="flex shrink-0 flex-col items-end gap-1.5">
+        {corrige ? (
+          <span className="stamp !text-[0.6rem]">✓ Corrigé</span>
+        ) : ep.nb_copies > 0 ? (
+          <span className="chip !text-[0.62rem]">Copie IA</span>
+        ) : (
+          <span className="chip !text-[0.62rem] opacity-60">À venir</span>
+        )}
+        <span className="mono text-[0.65rem] text-ink-2">
           {ep.nb_copies} copie{ep.nb_copies > 1 ? "s" : ""}
         </span>
-      </div>
-      <div className="mt-3 flex gap-2">
-        {ep.has_sujet && (
-          <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs text-emerald-700">
-            Sujet
-          </span>
-        )}
-        {ep.has_rapport && (
-          <span className="rounded-full bg-sky-50 px-2 py-0.5 text-xs text-sky-700">
-            Rapport
-          </span>
-        )}
       </div>
     </Link>
   );

@@ -1,27 +1,30 @@
 import type { Metadata } from "next";
-import { DM_Sans, Source_Serif_4 } from "next/font/google";
-import Link from "next/link";
+import { Spectral, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/components/AuthProvider";
 import { NavBar } from "@/components/NavBar";
+import { Footer } from "@/components/Footer";
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
+const spectral = Spectral({
+  variable: "--font-spectral",
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  style: ["normal", "italic"],
 });
 
-const sourceSerif = Source_Serif_4({
-  variable: "--font-source-serif",
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "prepa — Copies IA de concours",
+    default: "prepa — copies IA de concours, corrigées par le jury",
     template: "%s — prepa",
   },
   description:
-    "Copies IA et corrigés de sujets X / X-ENS, ancrés sur les rapports de jury et les programmes officiels.",
+    "Copies IA et corrigés des épreuves X / X-ENS, écrits au programme officiel et calés sur les rapports de jury. Catalogue gratuit, tuteur conversationnel.",
 };
 
 export default function RootLayout({
@@ -32,23 +35,14 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${dmSans.variable} ${sourceSerif.variable} h-full antialiased`}
+      className={`${spectral.variable} ${plexMono.variable} h-full`}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col font-sans">
+      <body className="min-h-full flex flex-col">
         <AuthProvider>
           <NavBar />
           <main className="flex-1">{children}</main>
-          <footer className="border-t border-stone-200 bg-white py-8 text-center text-sm text-stone-500">
-            <p>
-              Copies IA générées à partir des rapports de jury et programmes officiels.
-            </p>
-            <p className="mt-1">
-              <Link href="/epreuves" className="underline hover:text-stone-700">
-                Catalogue gratuit
-              </Link>
-            </p>
-          </footer>
+          <Footer />
         </AuthProvider>
       </body>
     </html>
