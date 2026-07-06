@@ -78,7 +78,7 @@ async function ListeEpreuves({
               {liste.length} épreuve{liste.length > 1 ? "s" : ""}
             </span>
           </div>
-          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+          <div className="mt-5 grid gap-3">
             {liste
               .sort((a, b) => b.annee - a.annee)
               .map((ep) => (
