@@ -176,7 +176,7 @@ api-migrate: venv
 
 .PHONY: api-ingest
 api-ingest: venv
-	(cd $(API_DIR) && $(PYTHON) manage.py ingest_catalog)
+	(cd $(API_DIR) && $(PYTHON) manage.py ingest_catalog && $(PYTHON) manage.py ingest_annales)
 
 .PHONY: api-collectstatic
 api-collectstatic: venv

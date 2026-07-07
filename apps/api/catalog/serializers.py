@@ -16,6 +16,16 @@ class CopieDetailSerializer(serializers.ModelSerializer):
                   "cout_usd", "contenu", "analyse", "meta")
 
 
+def _a_un_corrige(obj: ExamContext) -> bool:
+    """Vrai ssi une copie publiée a été générée avec le rapport du jury (un corrigé).
+
+    C'est le signal « corrigé vérifié » : rapport disponible ET corrigé réellement
+    produit avec ce rapport en support.
+    """
+    # ponytail: .exists() par ligne (N+1) ; annoter par Exists() si le catalogue grossit.
+    return obj.copies.filter(published=True, avec_rapport_jury=True).exists()
+
+
 class ExamContextListSerializer(serializers.ModelSerializer):
     nb_copies = serializers.IntegerField(source="copies.count", read_only=True)
     has_corrige = serializers.SerializerMethodField()
@@ -23,26 +33,25 @@ class ExamContextListSerializer(serializers.ModelSerializer):
     class Meta:
         model = ExamContext
         fields = ("slug", "concours", "filiere", "matiere", "annee",
-                  "has_sujet", "has_rapport", "nb_copies", "has_corrige")
+                  "has_sujet", "has_rapport", "has_corrige", "nb_copies")
 
     def get_has_corrige(self, obj: ExamContext) -> bool:
-        """True si un corrigé (rapport de jury injecté) est publié pour l'épreuve.
-
-        Alimente le badge de confiance du catalogue ; ne compte que les copies
-        publiées, c.-à-d. réellement ouvrables par le client.
-        """
-        return obj.copies.filter(published=True, avec_rapport_jury=True).exists()
+        return _a_un_corrige(obj)
 
 
 class ExamContextDetailSerializer(serializers.ModelSerializer):
     """Détail d'une épreuve avec ses copies publiées (contenu inclus, gratuit)."""
 
     copies = serializers.SerializerMethodField()
+    has_corrige = serializers.SerializerMethodField()
 
     class Meta:
         model = ExamContext
         fields = ("slug", "concours", "filiere", "matiere", "annee",
-                  "has_sujet", "has_rapport", "copies")
+                  "has_sujet", "has_rapport", "has_corrige", "copies")
+
+    def get_has_corrige(self, obj: ExamContext) -> bool:
+        return _a_un_corrige(obj)
 
     def get_copies(self, obj: ExamContext):
         qs = obj.copies.filter(published=True)
