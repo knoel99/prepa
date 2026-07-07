@@ -18,11 +18,20 @@ class CopieDetailSerializer(serializers.ModelSerializer):
 
 class ExamContextListSerializer(serializers.ModelSerializer):
     nb_copies = serializers.IntegerField(source="copies.count", read_only=True)
+    has_corrige = serializers.SerializerMethodField()
 
     class Meta:
         model = ExamContext
         fields = ("slug", "concours", "filiere", "matiere", "annee",
-                  "has_sujet", "has_rapport", "nb_copies")
+                  "has_sujet", "has_rapport", "nb_copies", "has_corrige")
+
+    def get_has_corrige(self, obj: ExamContext) -> bool:
+        """True si un corrigé (rapport de jury injecté) est publié pour l'épreuve.
+
+        Alimente le badge de confiance du catalogue ; ne compte que les copies
+        publiées, c.-à-d. réellement ouvrables par le client.
+        """
+        return obj.copies.filter(published=True, avec_rapport_jury=True).exists()
 
 
 class ExamContextDetailSerializer(serializers.ModelSerializer):

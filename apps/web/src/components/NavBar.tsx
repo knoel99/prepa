@@ -37,6 +37,7 @@ export function NavBar() {
 
         <div className="flex items-center gap-5">
           <NavLink href="/epreuves" label="Catalogue" />
+          <NavLink href="/methode" label="Méthode" />
           {user && <NavLink href="/tuteur" label="Tuteur" />}
           <NavLink href="/tarifs" label="Tarifs" />
 

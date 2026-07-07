@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: "%s — prepa",
   },
   description:
-    "Copies IA et corrigés des épreuves X / X-ENS, écrits au programme officiel et calés sur les rapports de jury. Catalogue gratuit, tuteur conversationnel.",
+    "Pour chaque épreuve X / X-ENS, un corrigé rédigé au programme du bon millésime et relu à l'aune du rapport de jury. Catalogue en lecture libre, tuteur conversationnel.",
 };
 
 export default function RootLayout({

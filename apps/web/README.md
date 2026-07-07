@@ -44,6 +44,7 @@ proxifiées vers `API_ORIGIN` (défaut `http://127.0.0.1:8000`).
 | Route | Accès | Rôle |
 |-------|-------|------|
 | `/` | Public | Accueil |
+| `/methode` | Public | La méthode : paliers, banc d'essai interne, pare-feu doctrinal |
 | `/epreuves` | Public | Catalogue filtrable (SSR) |
 | `/epreuves/[slug]` | Public | Copie IA / corrigé (Markdown + KaTeX) |
 | `/tarifs` | Public | Offres et Checkout Stripe |
