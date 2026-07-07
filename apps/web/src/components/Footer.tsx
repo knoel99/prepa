@@ -22,6 +22,9 @@ export function Footer() {
           <Link href="/epreuves" className="text-ink-2 hover:text-ink">
             Catalogue
           </Link>
+          <Link href="/methode" className="text-ink-2 hover:text-ink">
+            Méthode
+          </Link>
           <Link href="/tuteur" className="text-ink-2 hover:text-ink">
             Tuteur IA
           </Link>

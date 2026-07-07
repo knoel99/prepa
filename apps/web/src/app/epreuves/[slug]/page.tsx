@@ -11,7 +11,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   try {
     const ep = await detailEpreuve(slug);
-    const label = ep.copies[0]?.type === "corrigé" ? "Corrigé" : "Copie IA";
+    const label = ep.copies.some((c) => c.type === "corrigé")
+      ? "Corrigé"
+      : "Copie IA";
     return {
       title: `${label} ${ep.matiere} ${ep.concours} ${ep.annee}`,
       description: `${label} ${ep.matiere}, filière ${ep.filiere}, session ${ep.annee}.`,

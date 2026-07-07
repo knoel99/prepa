@@ -7,6 +7,7 @@ export interface EpreuveList {
   has_sujet: boolean;
   has_rapport: boolean;
   nb_copies: number;
+  has_corrige: boolean;
 }
 
 export interface CopieDetail {

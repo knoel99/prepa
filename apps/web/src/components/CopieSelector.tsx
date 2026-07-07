@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import type { CopieDetail } from "@/lib/types";
 import { CopieViewer, ancre } from "./CopieViewer";
 
@@ -13,9 +13,23 @@ function sommaire(contenu: string): { id: string; titre: string }[] {
   return titres;
 }
 
+/**
+ * Choisit LA copie à exposer au client parmi celles publiées.
+ * Règle : un seul document par épreuve — le meilleur — sans jamais montrer
+ * le banc d'essai interne (modèle, provider, coût de génération). La sélection
+ * du modèle est un choix éditorial tranché en coulisse (cf. /methode) ;
+ * le client lit le résultat, pas la comparaison.
+ * Priorité : corrigé publié › copie IA publiée › premier document disponible.
+ */
+function choisirCopie(copies: CopieDetail[]): CopieDetail | undefined {
+  const publiees = copies.filter((c) => c.published);
+  const pool = publiees.length > 0 ? publiees : copies;
+  const rang = (c: CopieDetail) => (c.type === "corrigé" ? 0 : 1);
+  return [...pool].sort((a, b) => rang(a) - rang(b))[0];
+}
+
 export function CopieSelector({ copies }: { copies: CopieDetail[] }) {
-  const [idx, setIdx] = useState(0);
-  const copie = copies[idx];
+  const copie = useMemo(() => choisirCopie(copies), [copies]);
   const toc = useMemo(() => (copie ? sommaire(copie.contenu) : []), [copie]);
 
   if (!copie) {
@@ -25,7 +39,7 @@ export function CopieSelector({ copies }: { copies: CopieDetail[] }) {
           Aucune copie publiée pour cette épreuve
         </p>
         <p className="mt-2 text-sm text-ink-2">
-          Le sujet est référencé, mais la copie n&apos;est pas encore générée.
+          Le sujet est référencé, mais le corrigé n&apos;est pas encore publié.
         </p>
       </div>
     );
@@ -35,39 +49,24 @@ export function CopieSelector({ copies }: { copies: CopieDetail[] }) {
 
   return (
     <div>
-      {/* Sélecteur de provider */}
-      {copies.length > 1 && (
-        <div className="mb-5 flex flex-wrap items-center gap-2">
-          <span className="eyebrow mr-1">Modèle</span>
-          {copies.map((c, i) => (
-            <button
-              key={c.id}
-              type="button"
-              onClick={() => setIdx(i)}
-              className={`mono rounded-md px-3 py-1.5 text-[0.75rem] transition ${
-                i === idx
-                  ? "bg-ink text-paper"
-                  : "border border-rule bg-white text-ink-2 hover:text-ink"
-              }`}
-            >
-              {c.provider}
-            </button>
-          ))}
-        </div>
-      )}
-
-      {/* Bandeau méta de la copie */}
+      {/* Bandeau : la nature du document, sans jargon de modèle ni coût.
+          Le client sait s'il lit un corrigé (calé sur le jury) ou une copie IA. */}
       <div className="mb-6 flex flex-wrap items-center gap-3 border-b border-rule pb-4">
         {corrige ? (
-          <span className="stamp">✓ Vu — jury</span>
+          <>
+            <span className="stamp">✓ Vu — jury</span>
+            <span className="text-sm text-ink-2">
+              Corrigé relu à l&apos;aune du rapport de jury de l&apos;épreuve.
+            </span>
+          </>
         ) : (
-          <span className="chip">Copie IA</span>
-        )}
-        <span className="mono text-xs text-ink-2">{copie.model}</span>
-        {copie.cout_usd && (
-          <span className="mono text-xs text-ink-2">
-            génération {copie.cout_usd} $
-          </span>
+          <>
+            <span className="chip">Copie IA</span>
+            <span className="text-sm text-ink-2">
+              Copie au programme et sur annales — sans le rapport de cette
+              épreuve.
+            </span>
+          </>
         )}
       </div>
 
@@ -80,6 +79,9 @@ export function CopieSelector({ copies }: { copies: CopieDetail[] }) {
               <summary className="mono cursor-pointer text-[0.8rem] uppercase tracking-wide text-ink">
                 Audit question → rapport de jury
               </summary>
+              <p className="mt-2 text-sm text-ink-2">
+                Question par question : ce que le jury a valorisé ou sanctionné.
+              </p>
               <div className="mt-4">
                 <CopieViewer contenu={copie.analyse} />
               </div>
