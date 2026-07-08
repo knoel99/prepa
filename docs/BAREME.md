@@ -172,7 +172,7 @@ plate.
 
 Construit selon la doc Anthropic — [prompt engineering overview → best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)
 et [Prompting Claude Fable 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5)
-— dans la facture des prompts existants du projet (`src/prepa/prompts.py`) :
+— dans la facture des prompts existants du projet (`src/bellecopie/prompts.py`) :
 
 | Recommandation | Application |
 |---|---|

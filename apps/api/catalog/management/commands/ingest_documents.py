@@ -2,8 +2,8 @@
 
 Deuxième pont de la pipeline d'alimentation, après `ingest_catalog` (copies) :
 pour chaque épreuve du catalogue, résout les PDF sujet/rapport via l'index du moteur
-(`prepa.corpus.index.chemins_epreuve`), lit le `.md` jumeau s'il existe (sortie de
-`prepa convert`, mémoïsée à côté du PDF), et upsert `catalog.Document`.
+(`bellecopie.corpus.index.chemins_epreuve`), lit le `.md` jumeau s'il existe (sortie de
+`bellecopie convert`, mémoïsée à côté du PDF), et upsert `catalog.Document`.
 
 Le site ne dépend ensuite plus du filesystem : PDF et Markdown sont servis depuis
 Postgres. Réexécutable sans doublon (un même (épreuve, type) est mis à jour).
@@ -45,7 +45,7 @@ class Command(BaseCommand):
         if options["annee"]:
             epreuves = epreuves.filter(annee=options["annee"])
 
-        from prepa.corpus.index import chemins_epreuve  # dépend du package moteur installé
+        from bellecopie.corpus.index import chemins_epreuve  # dépend du package moteur installé
 
         crees = maj = ignores = 0
         for ep in epreuves:

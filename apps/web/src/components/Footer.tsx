@@ -6,7 +6,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-5xl gap-8 px-4 py-12 sm:grid-cols-[1.5fr_1fr]">
         <div>
           <div className="flex items-baseline gap-1.5">
-            <span className="font-serif text-lg font-semibold text-ink">prepa</span>
+            <span className="font-serif text-lg font-semibold text-ink">La Belle Copie</span>
             <span className="mono text-[0.55rem] uppercase tracking-[0.2em] text-marge">
               X·ENS
             </span>

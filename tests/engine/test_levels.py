@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import prepa.corpus
-from prepa.benchmark import levels
-from prepa.corpus.index import ExamPaths
-from prepa.generation import documents_programmes
+import bellecopie.corpus
+from bellecopie.benchmark import levels
+from bellecopie.corpus.index import ExamPaths
+from bellecopie.generation import documents_programmes
 
 
 def test_documents_programmes_cache_sur_le_dernier():
@@ -29,8 +29,8 @@ def test_annales_documents_cache_apres_la_derniere_annale(monkeypatch, tmp_path)
         ExamPaths(2020, tmp_path / "s2020.pdf", tmp_path / "r2020.pdf"),
         ExamPaths(2021, tmp_path / "s2021.pdf", tmp_path / "r2021.pdf"),
     ]
-    monkeypatch.setattr(prepa.corpus, "annales_anterieures", lambda m, a: annales)
-    monkeypatch.setattr(prepa.corpus, "copie_existante", lambda c, f, m, a: None)
+    monkeypatch.setattr(bellecopie.corpus, "annales_anterieures", lambda m, a: annales)
+    monkeypatch.setattr(bellecopie.corpus, "copie_existante", lambda c, f, m, a: None)
 
     programmes = [tmp_path / "prog.md"]
     docs = levels._annales_documents("X-ENS", "MP", "Maths A", 2022, programmes, tmp_path / "s.pdf")
@@ -46,8 +46,8 @@ def test_annales_documents_cache_apres_la_derniere_annale(monkeypatch, tmp_path)
 
 def test_annales_documents_sans_annales(monkeypatch, tmp_path):
     """Sans annale sur disque, aucun point de cache supplémentaire n'est posé."""
-    monkeypatch.setattr(prepa.corpus, "annales_anterieures", lambda m, a: [])
-    monkeypatch.setattr(prepa.corpus, "copie_existante", lambda c, f, m, a: None)
+    monkeypatch.setattr(bellecopie.corpus, "annales_anterieures", lambda m, a: [])
+    monkeypatch.setattr(bellecopie.corpus, "copie_existante", lambda c, f, m, a: None)
 
     programmes = [tmp_path / "prog.md"]
     docs = levels._annales_documents("X-ENS", "MP", "Maths A", 2022, programmes, tmp_path / "s.pdf")

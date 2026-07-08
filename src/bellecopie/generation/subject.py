@@ -323,7 +323,7 @@ def _dry_run(commande: SubjectRequest) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(
-        prog="prepa generer-sujet",
+        prog="bellecopie generer-sujet",
         description="Génère des sujets d'entraînement type X (Maths A, Maths B, ou les deux).",
     )
     p.add_argument(

@@ -16,7 +16,7 @@ from ..llm.common import relancer_api
 from .manifest import CORPUS
 
 # Certains hébergeurs du corpus refusent les requêtes sans User-Agent de navigateur.
-_USER_AGENT = "Mozilla/5.0 (compatible; prepa-corpus/1.0)"
+_USER_AGENT = "Mozilla/5.0 (compatible; bellecopie-corpus/1.0)"
 _TIMEOUT_S = 30
 
 
@@ -33,7 +33,7 @@ def _telecharger(url: str, dest) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="prepa corpus",
+        prog="bellecopie corpus",
         description="Télécharge (ou vérifie) le corpus PDF sous data/sources/.",
     )
     parser.add_argument(
@@ -108,7 +108,7 @@ def main(argv: list[str] | None = None) -> int:
             f"{missing_url} URL manquante(s), {errors} erreur(s)."
         )
         if missing_url:
-            print("→ Renseigner les URLs dans src/prepa/corpus/manifest.py (dictionnaire CORPUS).")
+            print("→ Renseigner les URLs dans src/bellecopie/corpus/manifest.py (dict CORPUS).")
     return 0 if errors == 0 else 1
 
 

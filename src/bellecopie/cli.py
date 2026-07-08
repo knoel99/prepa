@@ -1,22 +1,22 @@
 """Interface en ligne de commande — un dispatcher vers les 4 packages fonctionnels.
 
 Sous-commandes :
-  prepa corpus        — télécharge / vérifie le corpus (corpus.download)
-  prepa convert       — OCR PDF → Markdown (conversion.ocr)
-  prepa copie         — génère une copie IA (corrigé si rapport du jury injecté)
-  prepa generer-sujet — génère un sujet d'entraînement inédit (generation.subject)
-  prepa comparer      — juge et compare deux copies (benchmark.compare)
-  prepa evaluer       — note une copie sur le barème X (benchmark.grade)
-  prepa campagne      — benchmark modèle × niveau × effort (benchmark.campaign)
-  prepa capacite      — benchmark capacité, réponses fermées (benchmark.capacity)
-  prepa graphiques    — figures de campagne (benchmark.charts)
+  bellecopie corpus        — télécharge / vérifie le corpus (corpus.download)
+  bellecopie convert       — OCR PDF → Markdown (conversion.ocr)
+  bellecopie copie         — génère une copie IA (corrigé si rapport du jury injecté)
+  bellecopie generer-sujet — génère un sujet d'entraînement inédit (generation.subject)
+  bellecopie comparer      — juge et compare deux copies (benchmark.compare)
+  bellecopie evaluer       — note une copie sur le barème X (benchmark.grade)
+  bellecopie campagne      — benchmark modèle × niveau × effort (benchmark.campaign)
+  bellecopie capacite      — benchmark capacité, réponses fermées (benchmark.capacity)
+  bellecopie graphiques    — figures de campagne (benchmark.charts)
 
 Exemples :
 
-    prepa corpus --status
-    prepa copie --niveau jury --concours X-ENS --filiere MP --matiere "Maths A" \\
+    bellecopie corpus --status
+    bellecopie copie --niveau jury --concours X-ENS --filiere MP --matiere "Maths A" \\
         --annee 2022 --provider opus --effort medium
-    prepa evaluer --sujet … --rapport …x-ens… --copie … --concours X-ENS …
+    bellecopie evaluer --sujet … --rapport …x-ens… --copie … --concours X-ENS …
 """
 
 from __future__ import annotations
@@ -33,7 +33,7 @@ def _copie(argv: list[str]) -> int:
     from .generation import ExamContext, produce_copy
 
     p = argparse.ArgumentParser(
-        prog="prepa copie",
+        prog="bellecopie copie",
         description="Génère une copie IA (corrigé si le rapport du jury est injecté), "
         "ancrée sur les programmes.",
     )
@@ -130,7 +130,7 @@ def _copie(argv: list[str]) -> int:
 
 
 _USAGE = (
-    "prepa <commande> [options]\n\n"
+    "bellecopie <commande> [options]\n\n"
     "Commandes :\n"
     "  corpus         télécharge / vérifie le corpus PDF\n"
     "  convert        OCR PDF → Markdown\n"

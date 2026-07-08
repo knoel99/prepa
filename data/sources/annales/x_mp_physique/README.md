@@ -26,5 +26,5 @@ filière **MP** (et MP*).
 
 ## Dépendances avant génération
 
-Le prompt système actuel (`src/prepa/prompts.py`) est calibré pour les mathématiques.
+Le prompt système actuel (`src/bellecopie/prompts.py`) est calibré pour les mathématiques.
 Générer des corrigés de physique nécessite un prompt dédié (voir issue #3).

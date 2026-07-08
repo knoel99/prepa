@@ -1,6 +1,6 @@
 # Sujets d'entraînement générés
 
-Sorties du pipeline `prepa generer-sujet` / `scripts/generer_sujets_x.py` : pour chaque
+Sorties du pipeline `bellecopie generer-sujet` / `scripts/generer_sujets_x.py` : pour chaque
 run, un **sujet** inédit (`sujet_*.md`), son **corrigé** de référence
 (`corrige_sujet_*.md` — la preuve de résolubilité), une **notice** pédagogique
 (`notice_*.md` — pour qu'un professeur valide le sujet avant distribution), et le

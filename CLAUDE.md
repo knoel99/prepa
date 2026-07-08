@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Objet
 
-`prepa` génère des **copies IA de sujets de concours** (et des sujets d'entraînement), ancrées sur les **rapports de jury** et les **programmes officiels**, via l'API Claude, et les publie sur un **site de consultation** pur (sans comptes ni paiement). Principe central : on injecte au modèle le sujet, le rapport de jury de la même épreuve et le programme du bon millésime ; il rédige une copie qui suit la numérotation du sujet, n'emploie que des outils au programme, et tient compte des attentes du jury.
+**La Belle Copie** (slug technique `bellecopie`, anciennement `prepa`) génère des **copies IA de sujets de concours** (et des sujets d'entraînement), ancrées sur les **rapports de jury** et les **programmes officiels**, via l'API Claude, et les publie sur un **site de consultation** pur (sans comptes ni paiement). Principe central : on injecte au modèle le sujet, le rapport de jury de la même épreuve et le programme du bon millésime ; il rédige une copie qui suit la numérotation du sujet, n'emploie que des outils au programme, et tient compte des attentes du jury.
 
 **Trois briques découplées** : le **moteur** (CLI, génération hors-ligne) → la **pipeline d'ingestion** (commandes Django, `docs/PIPELINE.md`) → le **site** (API Django lecture seule + front Next.js). Le site ne génère jamais rien : il lit Postgres.
 
@@ -27,16 +27,16 @@ make ci               # ruff (src + apps/api) + pytest + tests Django + build we
 ruff check src apps/api
 ruff format src apps/api
 
-# CLI — un dispatcher unique `prepa <commande>` (voir src/prepa/cli.py)
-prepa corpus --status                          # inventaire du corpus sans télécharger
-prepa convert --batch                          # OCR tous les PDF programmes sans .md
-prepa copie --niveau jury --concours X-ENS --filiere MP --matiere "Maths A" \
+# CLI — un dispatcher unique `bellecopie <commande>` (voir src/bellecopie/cli.py)
+bellecopie corpus --status                          # inventaire du corpus sans télécharger
+bellecopie convert --batch                          # OCR tous les PDF programmes sans .md
+bellecopie copie --niveau jury --concours X-ENS --filiere MP --matiere "Maths A" \
     --annee 2022 --provider opus --effort high
-prepa generer-sujet --epreuve A --annee 2024 --theme "réduction des endomorphismes"
-prepa evaluer --copie c.md --sujet s.pdf --rapport r.pdf --concours X-ENS --filiere MP \
+bellecopie generer-sujet --epreuve A --annee 2024 --theme "réduction des endomorphismes"
+bellecopie evaluer --copie c.md --sujet s.pdf --rapport r.pdf --concours X-ENS --filiere MP \
     --matiere "Maths A" --annee 2022
-prepa campagne --plan                          # matrice modèle × niveau × effort
-prepa graphiques                               # figures dans data/generated/charts/
+bellecopie campagne --plan                          # matrice modèle × niveau × effort
+bellecopie graphiques                               # figures dans data/generated/charts/
 bash scripts/generer_copies_x.sh --matiere "Maths A"   # génération en lot
 ```
 
@@ -44,7 +44,7 @@ bash scripts/generer_copies_x.sh --matiere "Maths A"   # génération en lot
 
 ## Architecture
 
-Le dépôt est un monorepo en trois couches : **moteur** (`src/prepa/`), **API** (`apps/api/`), **web** (`apps/web/`). `scripts/` ne contient que des lanceurs minces. Quatre packages fonctionnels + deux couches partagées :
+Le dépôt est un monorepo en trois couches : **moteur** (`src/bellecopie/`), **API** (`apps/api/`), **web** (`apps/web/`). `scripts/` ne contient que des lanceurs minces. Quatre packages fonctionnels + deux couches partagées :
 
 | Package | Rôle |
 |---------|------|
@@ -82,7 +82,7 @@ Deux familles de fournisseurs derrière le même contrat `Provider` (`llm/base.p
 - **API PDF d'Anthropic plafonnée à 100 pages/requête** → les programmes (le MPSI seul fait 99 p.) sont envoyés en **bloc texte `.md`** (sortie OCR), hors quota de pages ; sujet et rapport restent en PDF (≤ 20 p.).
 
 **Compatibles OpenAI (`llm/openai_compat.py`, extra `providers`)**
-- **Une seule classe** `OpenAICompatibleProvider(variant)`, paramétrée par le registre `VARIANTES`, avec **3 paliers raisonneurs par distributeur** (`-small`/`-medium`/`-large`, le nom nu = `-large`), à la manière de Claude haiku/sonnet/opus : `openai` (gpt-5.4-nano/mini, gpt-5.5), `gemini` (3.1-flash-lite, 3.5-flash, 3.1-pro-preview), `mistral` (small-4, medium-3.5, magistral-medium), `deepseek` (v4-flash, v4-pro@high, v4-pro@max), `zai` (glm-5-turbo, glm-5.1, glm-5.2), `nvidia` (Nemotron-3 Nano/Super/Ultra), `kimi` (k2.5, k2.6, k2.7-code). Deux variantes en plus (façon opus-fast/fable) : `openai-pro` (gpt-5.5-pro, **API Responses non streamée** → `_generate_responses`) et `deepseek-r1` (R1 retiré de l'API DeepSeek → servi via **OpenRouter**, clé `OPENROUTER_API_KEY`). Tous parlent l'API *chat completions* d'OpenAI → atteints via le SDK `openai` en changeant `base_url` + clé (`OPENAI_API_KEY`, `GEMINI_API_KEY`, `MISTRAL_API_KEY`, `DEEPSEEK_API_KEY`, `ZAI_API_KEY`, `NVIDIA_API_KEY`, `MOONSHOT_API_KEY`). Modèles surchargeables par `.env` (`PREPA_MODEL_<FOURNISSEUR>_<PALIER>`) ; tarifs/plafonds/modes de réflexion dans le registre.
+- **Une seule classe** `OpenAICompatibleProvider(variant)`, paramétrée par le registre `VARIANTES`, avec **3 paliers raisonneurs par distributeur** (`-small`/`-medium`/`-large`, le nom nu = `-large`), à la manière de Claude haiku/sonnet/opus : `openai` (gpt-5.4-nano/mini, gpt-5.5), `gemini` (3.1-flash-lite, 3.5-flash, 3.1-pro-preview), `mistral` (small-4, medium-3.5, magistral-medium), `deepseek` (v4-flash, v4-pro@high, v4-pro@max), `zai` (glm-5-turbo, glm-5.1, glm-5.2), `nvidia` (Nemotron-3 Nano/Super/Ultra), `kimi` (k2.5, k2.6, k2.7-code). Deux variantes en plus (façon opus-fast/fable) : `openai-pro` (gpt-5.5-pro, **API Responses non streamée** → `_generate_responses`) et `deepseek-r1` (R1 retiré de l'API DeepSeek → servi via **OpenRouter**, clé `OPENROUTER_API_KEY`). Tous parlent l'API *chat completions* d'OpenAI → atteints via le SDK `openai` en changeant `base_url` + clé (`OPENAI_API_KEY`, `GEMINI_API_KEY`, `MISTRAL_API_KEY`, `DEEPSEEK_API_KEY`, `ZAI_API_KEY`, `NVIDIA_API_KEY`, `MOONSHOT_API_KEY`). Modèles surchargeables par `.env` (`BELLECOPIE_MODEL_<FOURNISSEUR>_<PALIER>`, ancien préfixe `PREPA_` accepté en repli) ; tarifs/plafonds/modes de réflexion dans le registre.
 - **Pas d'API PDF native universelle** → les PDF (sujet, rapport) sont **convertis en Markdown via Mistral OCR** (`conversion.to_markdown`, mémoïsé) puis injectés en texte ; les `.md`/`.txt` (programmes) passent tels quels. Aucune page PDF n'atteint ces modèles ⇒ extra `ocr` requis (clé `MISTRAL_API_KEY`).
 - **Réflexion** activée selon le fournisseur (champs `Variante`) : `reasoning_effort` borné par `max_effort` (OpenAI/Gemini ; le `-large` d'OpenAI monte à `xhigh`), `force_effort` imposé (paliers DeepSeek : pro@high vs pro@max), ou champ `thinking`/`chat_template_kwargs.enable_thinking` via `extra_body` (GLM, Kimi, Nemotron). `xhigh`/`max` du projet sont ramenés au plafond du modèle. **Pas de cache de prompt** (`cache_after` ignoré). Même **boucle de continuation** sur `finish_reason == "length"`. Coût `None` (affiché `n/d`) quand le tarif est inconnu (ex. nvidia, facturé en crédits).
 
@@ -95,4 +95,4 @@ Programme **2013** pour les sessions ≤ `config.MILLESIME_BASCULE` (2022), **20
 `data/sources/` = entrées (`annales/` sujets+rapports, `programmes/`, `capacity/`) ; `data/generated/` = sorties (`copies/`, `subjects/`, `evaluations/`, `charts/`). Les **PDF d'annales et les sorties générées ne sont pas versionnés** (`.gitignore`) ; les programmes officiels (publics), les README, et la doctrine (`docs/BAREME.md`, `docs/BILAN.md`) le sont. État détaillé du corpus : `INVENTAIRE.md`.
 
 ## Doctrine de notation
-`prepa evaluer` note sur une grille **6+1 critères /20** calée sur les rapports X/X-ENS (`docs/BAREME.md`), produit une note jury `/20` + un score qualité `/20`. Effet de plafond connu : les meilleurs modèles saturent tous ~20/20, l'axe qualité ne discrimine plus (cf. `benchmark/charts.py` et `docs/BILAN.md`).
+`bellecopie evaluer` note sur une grille **6+1 critères /20** calée sur les rapports X/X-ENS (`docs/BAREME.md`), produit une note jury `/20` + un score qualité `/20`. Effet de plafond connu : les meilleurs modèles saturent tous ~20/20, l'axe qualité ne discrimine plus (cf. `benchmark/charts.py` et `docs/BILAN.md`).

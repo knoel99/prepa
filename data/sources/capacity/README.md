@@ -1,9 +1,9 @@
 # Jeux de problèmes — benchmark de capacité
 
-Entrées de `prepa capacite` : des problèmes de maths **à réponse fermée**, corrigés de façon
-**déterministe** (vérité-terrain comparée par `src/prepa/benchmark/grader.py`, sans juge-LLM).
+Entrées de `bellecopie capacite` : des problèmes de maths **à réponse fermée**, corrigés de façon
+**déterministe** (vérité-terrain comparée par `src/bellecopie/benchmark/grader.py`, sans juge-LLM).
 C'est l'orientation « capacité du modèle » (façon *Humanity's Last Exam*), distincte de la
-« qualité de génération de corrigés » mesurée par `prepa campagne` (juge-LLM).
+« qualité de génération de corrigés » mesurée par `bellecopie campagne` (juge-LLM).
 
 ## Format (JSONL)
 
@@ -42,10 +42,10 @@ Le modèle est invité à conclure par `\boxed{...}` ; une réponse non balisée
 ## Lancer
 
 ```bash
-prepa capacite --jeu data/sources/capacity/echantillon.jsonl --plan          # plan, sans API
-prepa capacite --jeu data/sources/capacity/echantillon.jsonl \
+bellecopie capacite --jeu data/sources/capacity/echantillon.jsonl --plan          # plan, sans API
+bellecopie capacite --jeu data/sources/capacity/echantillon.jsonl \
   --provider opus --provider fable --effort low                              # exécute (API)
-prepa capacite --jeu data/sources/capacity/echantillon.jsonl --regrade       # re-corrige, 0 API
+bellecopie capacite --jeu data/sources/capacity/echantillon.jsonl --regrade       # re-corrige, 0 API
 ```
 
 Sorties sous `data/generated/capacity/<jeu>/` : `RAPPORT_CAPACITE.md` (leaderboard +

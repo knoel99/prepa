@@ -1,4 +1,4 @@
-# Jeu d'exemple pour le benchmark de capacité (prepa capacite).
+# Jeu d'exemple pour le benchmark de capacité (bellecopie capacite).
 # Problèmes neutres rédigés pour la démonstration — PAS de texte de concours sous droits.
 # Une ligne = un problème JSON. Champs : id, type, enonce, reponse, [tolerance, points, domaine, source].
 {"id": "alg01", "type": "numeric", "enonce": "Soit la suite definie par u_0 = 2 et u_{n+1} = (u_n + 6/u_n)/2. Donner la limite de la suite.", "reponse": "\\sqrt{6}", "tolerance": 1e-6, "domaine": "analyse", "source": "exemple"}

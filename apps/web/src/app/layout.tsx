@@ -19,8 +19,8 @@ const plexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "prepa — sujets, rapports de jury et corrigés IA",
-    template: "%s — prepa",
+    default: "La Belle Copie — sujets, rapports de jury et corrigés IA",
+    template: "%s — La Belle Copie",
   },
   description:
     "Pour chaque épreuve X / X-ENS : le sujet, le rapport de jury et un corrigé complet " +

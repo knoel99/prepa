@@ -8,9 +8,9 @@ n'en dépend jamais.
 ```
 ┌────────────────────── pipeline (hors ligne, clés API) ──────────────────────┐
 │                                                                             │
-│  prepa corpus            télécharge sujets/rapports PDF   → data/sources/   │
-│  prepa convert           OCR Mistral : PDF → .md jumeaux  → data/sources/   │
-│  prepa copie …           génère les copies IA / corrigés  → data/generated/ │
+│  bellecopie corpus            télécharge sujets/rapports PDF   → data/sources/   │
+│  bellecopie convert           OCR Mistral : PDF → .md jumeaux  → data/sources/   │
+│  bellecopie copie …           génère les copies IA / corrigés  → data/generated/ │
 │                                                                             │
 │  manage.py ingest_documents   PDF + .md  → catalog.Document (Postgres)      │
 │  manage.py ingest_catalog     copies     → catalog.GeneratedCopy            │
@@ -30,9 +30,9 @@ n'en dépend jamais.
 1. **Constituer le corpus** (une fois, puis à chaque nouvelle session de concours) :
 
    ```bash
-   prepa corpus                    # télécharge les PDF manquants (manifest)
-   prepa convert --batch           # OCR des programmes
-   prepa convert data/sources/annales/x-ens_mp_maths_2022/2022_MP_SUJET_MATHS_A_X.pdf
+   bellecopie corpus                    # télécharge les PDF manquants (manifest)
+   bellecopie convert --batch           # OCR des programmes
+   bellecopie convert data/sources/annales/x-ens_mp_maths_2022/2022_MP_SUJET_MATHS_A_X.pdf
    ```
 
    L'OCR écrit un `.md` **jumeau à côté de chaque PDF** ; `ingest_documents` le lit
@@ -41,7 +41,7 @@ n'en dépend jamais.
 2. **Générer les copies** (clé `ANTHROPIC_API_KEY` ou fournisseur compatible) :
 
    ```bash
-   prepa copie --niveau jury --concours X-ENS --filiere MP --matiere "Maths A" --annee 2022
+   bellecopie copie --niveau jury --concours X-ENS --filiere MP --matiere "Maths A" --annee 2022
    ```
 
 3. **Pousser en base** — cible unique :

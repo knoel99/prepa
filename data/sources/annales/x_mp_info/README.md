@@ -25,5 +25,5 @@ filière **MP** (option informatique).
 
 ## Dépendances avant génération
 
-Prompt informatique à créer dans `src/prepa/prompts.py` (voir issue #3).
+Prompt informatique à créer dans `src/bellecopie/prompts.py` (voir issue #3).
 Programme d'info MPSI/MP en `.md` à générer via `scripts/programme_ocr_mistral.py`.

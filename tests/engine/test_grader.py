@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import pytest
 
-from prepa.benchmark import grader
+from bellecopie.benchmark import grader
 
 
 # --- Extraction de la réponse finale -------------------------------------------------------

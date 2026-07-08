@@ -123,7 +123,7 @@ def _servir_pdf(request, slug: str, type_doc: str, libelle: str):
 
     # Repli filesystem (dev local avec corpus sur disque) — résolu par l'index du moteur
     # à partir de matière+année stockées en base, jamais depuis l'entrée utilisateur.
-    from prepa.corpus.index import chemins_epreuve
+    from bellecopie.corpus.index import chemins_epreuve
 
     try:
         chemins = chemins_epreuve(ep.matiere, ep.annee)

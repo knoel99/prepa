@@ -1,4 +1,6 @@
-# prepa
+# La Belle Copie
+
+> Anciennement `prepa` — le slug technique (package Python, CLI, services) est `bellecopie`.
 
 Génère des **copies IA** de sujets de concours, ancrées sur les **rapports de jury** et les
 **programmes officiels** — et les publie sur un **site de consultation** rapide : sujet,
@@ -13,7 +15,7 @@ rapport de jury et corrigé, lisibles en PDF comme en Markdown/LaTeX copiable.
 
 ## Les trois briques
 
-1. **Le moteur** (`src/prepa/`, CLI `prepa`) — génère copies et sujets, note, compare,
+1. **Le moteur** (`src/bellecopie/`, CLI `bellecopie`) — génère copies et sujets, note, compare,
    convertit les PDF en Markdown (OCR). Fonctionne hors-ligne du site.
 2. **La pipeline d'ingestion** (commandes Django, [`docs/PIPELINE.md`](docs/PIPELINE.md)) —
    pousse documents (PDF + Markdown) et copies dans Postgres. Indépendante du site.
@@ -34,18 +36,18 @@ Puis va sur **http://localhost:3000**. Ctrl+C pour arrêter.
 
 | Commande | Rôle |
 |----------|------|
-| `prepa corpus --status` | Inventaire du corpus (sans télécharger) |
-| `prepa convert --batch` | OCR des programmes PDF → `.md` |
-| `prepa copie` | Génère une copie IA (`corriger` = alias) |
-| `prepa generer-sujet` | Sujet d'entraînement inédit |
-| `prepa evaluer` | Note une copie sur le barème X |
-| `prepa campagne --plan` | Matrice modèle × niveau × effort |
-| `prepa graphiques` | Figures de campagne (extra `viz`) |
+| `bellecopie corpus --status` | Inventaire du corpus (sans télécharger) |
+| `bellecopie convert --batch` | OCR des programmes PDF → `.md` |
+| `bellecopie copie` | Génère une copie IA (`corriger` = alias) |
+| `bellecopie generer-sujet` | Sujet d'entraînement inédit |
+| `bellecopie evaluer` | Note une copie sur le barème X |
+| `bellecopie campagne --plan` | Matrice modèle × niveau × effort |
+| `bellecopie graphiques` | Figures de campagne (extra `viz`) |
 
 Exemple — corrigé Maths A 2022 :
 
 ```bash
-prepa copie --niveau jury --concours X-ENS --filiere MP --matiere "Maths A" \
+bellecopie copie --niveau jury --concours X-ENS --filiere MP --matiere "Maths A" \
     --annee 2022 --provider opus --effort high
 ```
 

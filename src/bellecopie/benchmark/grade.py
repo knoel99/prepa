@@ -364,7 +364,7 @@ def _concours_est_x(concours: str) -> bool:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(
-        prog="prepa evaluer",
+        prog="bellecopie evaluer",
         description="Note une copie comme le jury X (barème docs/BAREME.md).",
     )
     p.add_argument("--sujet", type=Path, required=True)

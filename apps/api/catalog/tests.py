@@ -238,7 +238,7 @@ class IngestDocumentsTests(TestCase):
         )
         with tempfile.TemporaryDirectory() as tmp:
             self._corpus_factice(Path(tmp))
-            with patch("prepa.config.ANNALES_DIR", Path(tmp)):
+            with patch("bellecopie.config.ANNALES_DIR", Path(tmp)):
                 call_command("ingest_documents")
 
         docs = {doc.type: doc for doc in ep.documents.all()}
@@ -252,7 +252,7 @@ class IngestDocumentsTests(TestCase):
         # Réexécution : mise à jour, pas de doublon.
         with tempfile.TemporaryDirectory() as tmp:
             self._corpus_factice(Path(tmp))
-            with patch("prepa.config.ANNALES_DIR", Path(tmp)):
+            with patch("bellecopie.config.ANNALES_DIR", Path(tmp)):
                 call_command("ingest_documents")
         self.assertEqual(ep.documents.count(), 2)
 
@@ -268,7 +268,7 @@ class IngestDocumentsTests(TestCase):
         )
         with tempfile.TemporaryDirectory() as tmp:
             self._corpus_factice(Path(tmp), taille_pdf=11 * 1024 * 1024)
-            with patch("prepa.config.ANNALES_DIR", Path(tmp)):
+            with patch("bellecopie.config.ANNALES_DIR", Path(tmp)):
                 call_command("ingest_documents")
         # Le sujet (11 Mo) est refusé ; le rapport (petit) passe.
         self.assertEqual(set(Document.objects.values_list("type", flat=True)), {Document.RAPPORT})

@@ -2,7 +2,7 @@
 
 Entièrement **piloté par les fichiers** : aucune donnée n'est codée en dur. On lit
   - `copies/copie_*.meta.json`         → un run par fichier (coût, durée, tokens, parties…)
-  - `evaluations/evaluation_*.json`    → notation absolue (barème 6+1 de `prepa evaluer`) :
+  - `evaluations/evaluation_*.json`    → notation absolue (barème 6+1 de `bellecopie evaluer`) :
        six critères /10, score qualité /20, note jury /20, fidélité au rapport /10.
 Ajouter une génération (un nouveau .meta.json) ou une évaluation (un nouveau .json)
 suffit : les points/barres correspondants apparaissent automatiquement au prochain run.
@@ -69,7 +69,7 @@ def _tag_du_meta(name: str, slug: str) -> str | None:
 
 CACHE = SORTIE / ".thinking_cache.json"
 
-# --- Dimensions : les six critères pondérés de `prepa evaluer` (libellé long = clé du
+# --- Dimensions : les six critères pondérés de `bellecopie evaluer` (libellé long = clé du
 # barème dans evaluer.py ; libellé court = affichage) ---------------------------------------
 DIMENSIONS = [
     ("Exactitude", "Exactitude"),
@@ -153,7 +153,7 @@ class Run:
 
     @property
     def score(self) -> float | None:
-        """Score qualité /20 (pondéré, calculé par `prepa evaluer`) ; None si non jugé."""
+        """Score qualité /20 (pondéré, calculé par `bellecopie evaluer`) ; None si non jugé."""
         return self.score_q20
 
 
@@ -260,7 +260,7 @@ def charger_runs() -> list[Run]:
 
 
 def charger_evaluations(runs: list[Run]) -> None:
-    """Remplit, depuis les `evaluation_*.json` de `prepa evaluer` (un fichier par copie
+    """Remplit, depuis les `evaluation_*.json` de `bellecopie evaluer` (un fichier par copie
     notée) : run.notes (6 critères /10), run.score_q20, run.note_jury, run.fidelite.
 
     L'évaluation est posée avec `--label = tag de la copie`, donc on relie par le tag ;
@@ -507,7 +507,7 @@ def _scatter_vs(runs, xkey, xlabel, titre, fig_path, xfmt=None, zone_label="perf
         )
         labels.append((x, r.score, r.label_complet))
     ax.set_xlabel(xlabel)
-    ax.set_ylabel("Score qualité /20 (pondéré — 6 critères du barème de prepa evaluer)")
+    ax.set_ylabel("Score qualité /20 (pondéré — 6 critères du barème de bellecopie evaluer)")
     ax.set_title(titre)
     ax.grid(True, alpha=0.3)
     if xfmt:

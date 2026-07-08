@@ -5,7 +5,7 @@ catalogue doit aussi lister les épreuves dont on a seulement le sujet (et le ra
 sur disque, pour qu'on puisse *consulter le sujet* avant qu'une copie existe.
 
 Cette commande énumère matières × années via l'index du moteur
-(`prepa.corpus.index`), et upsert une `ExamContext` pour chaque épreuve dont le PDF
+(`bellecopie.corpus.index`), et upsert une `ExamContext` pour chaque épreuve dont le PDF
 sujet est présent. Réexécutable ; n'écrase jamais une copie.
 
     python manage.py ingest_annales
@@ -36,9 +36,9 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options) -> None:
         # Imports différés : dépendent du package moteur installé.
-        from prepa import config
-        from prepa.corpus.index import ANNEE_MIN, chemins_epreuve
-        from prepa.corpus.index import slug as canonical_slug
+        from bellecopie import config
+        from bellecopie.corpus.index import ANNEE_MIN, chemins_epreuve
+        from bellecopie.corpus.index import slug as canonical_slug
 
         annee_max = getattr(config, "ANNEE_MAX", 2024)
         crees = maj = 0

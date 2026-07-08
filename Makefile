@@ -1,4 +1,4 @@
-# Makefile — point d'entrée unique pour build, test, développement et déploiement de prepa
+# Makefile — point d'entrée unique pour build, test, développement et déploiement de La Belle Copie
 #
 # Conventions :
 # - Tout se pilote depuis la racine du dépôt.
@@ -22,7 +22,7 @@ SHELL := /bin/bash
 VENV := .venv
 PYTHON := $(abspath $(VENV)/bin/python)
 PIP := $(abspath $(VENV)/bin/pip)
-PREPA := $(abspath $(VENV)/bin/prepa)
+BELLECOPIE := $(abspath $(VENV)/bin/bellecopie)
 RUFF := $(abspath $(VENV)/bin/ruff)
 
 # Sous-projets
@@ -36,7 +36,7 @@ WEB_DIR := apps/web
 .PHONY: help
 help:
 	@echo ""
-	@echo "prepa — Makefile (point d'entrée unique)"
+	@echo "La Belle Copie — Makefile (point d'entrée unique)"
 	@echo ""
 	@echo "  Setup & environnement"
 	@echo "    make setup                 Crée le venv et installe tout (dev + web + providers + ocr + viz)"
@@ -52,9 +52,9 @@ help:
 	@echo "    make check                 lint + test"
 	@echo "    make ci                    Reproduit la CI GitHub Actions en local"
 	@echo ""
-	@echo "  Moteur prepa (CLI)"
-	@echo "    make prepa ARGS=\"...\"      Lance prepa avec arguments (ex: make prepa ARGS=\"corpus --status\")"
-	@echo "    make corpus-status         Raccourci : prepa corpus --status"
+	@echo "  Moteur bellecopie (CLI)"
+	@echo "    make bellecopie ARGS=\"...\"  Lance la CLI avec arguments (ex: make bellecopie ARGS=\"corpus --status\")"
+	@echo "    make corpus-status         Raccourci : bellecopie corpus --status"
 	@echo "    make generer-copies        Lance scripts/generer_copies_x.sh (ARGS supportés)"
 	@echo ""
 	@echo "  API Django (apps/api)"
@@ -122,7 +122,7 @@ install: venv
 .PHONY: setup
 setup: venv copy-env install web-install
 	@echo ""
-	@echo "✅ Environnement prepa prêt."
+	@echo "✅ Environnement La Belle Copie prêt."
 	@echo "   Activez le venv : source $(VENV)/bin/activate"
 	@echo "   Ou utilisez directement les cibles (Makefile utilise les chemins absolus vers .venv/bin/*)."
 	@echo ""
@@ -161,19 +161,20 @@ ci: lint test test-api web-build
 	@echo "✓ CI locale verte (lint + pytest + tests Django + build web)"
 
 # =============================================================================
-# MOTEUR PREPA (CLI)
+# MOTEUR BELLECOPIE (CLI)
 # =============================================================================
 
 # Usage générique :
-#   make prepa ARGS="corpus --status"
-#   make prepa ARGS="copie --niveau jury --concours X-ENS --filiere MP --matiere 'Maths A' --annee 2022"
-.PHONY: prepa
-prepa:
-	$(PREPA) $(ARGS)
+#   make bellecopie ARGS="corpus --status"
+#   make bellecopie ARGS="copie --niveau jury --concours X-ENS --filiere MP --matiere 'Maths A' --annee 2022"
+.PHONY: bellecopie prepa
+# `prepa` conservé en alias de transition.
+bellecopie prepa:
+	$(BELLECOPIE) $(ARGS)
 
 .PHONY: corpus-status
 corpus-status:
-	$(PREPA) corpus --status
+	$(BELLECOPIE) corpus --status
 
 .PHONY: generer-copies
 generer-copies:
@@ -196,7 +197,7 @@ api-demo: venv
 	(cd $(API_DIR) && $(PYTHON) manage.py seed_demo)
 
 # Pipeline d'alimentation complète (indépendante du site) : documents (PDF+MD) puis
-# copies générées. Suppose le corpus sur disque (prepa corpus / prepa convert / prepa copie).
+# copies générées. Suppose le corpus sur disque (bellecopie corpus / bellecopie convert / bellecopie copie).
 .PHONY: pipeline
 pipeline: venv
 	(cd $(API_DIR) && $(PYTHON) manage.py migrate)
@@ -276,7 +277,7 @@ build-deploy: venv
 .PHONY: deploy
 deploy:
 	@echo ""
-	@echo "=== Déploiement prepa ==="
+	@echo "=== Déploiement La Belle Copie ==="
 	@echo ""
 	@echo "API + Postgres (render.yaml) :"
 	@echo "  - Push sur la branche master → déploiement automatique par Render."
@@ -314,8 +315,8 @@ check-frontend-deps:
 
 .PHONY: check-backend-deps
 check-backend-deps:
-	@if ! $(PYTHON) -c "import django, prepa" >/dev/null 2>&1; then \
-		echo "❌ Dépendances Python manquantes (Django / prepa non importables)."; \
+	@if ! $(PYTHON) -c "import django, bellecopie" >/dev/null 2>&1; then \
+		echo "❌ Dépendances Python manquantes (Django / bellecopie non importables)."; \
 		echo "   Le venv existe mais n'est pas installé. Lance : make setup"; \
 		exit 1; \
 	fi

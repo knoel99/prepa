@@ -7,7 +7,7 @@ rapport du jury de l'épreuve (`avec_rapport_jury`), c'est un **corrigé** ; sin
 copie IA. La distinction est exposée via la propriété `type`.
 
 Le `slug` d'une `ExamContext` est le même que celui produit par le moteur
-(`prepa.corpus.index.slug`) et par les noms de fichiers `copie_<slug>_<provider>.md`,
+(`bellecopie.corpus.index.slug`) et par les noms de fichiers `copie_<slug>_<provider>.md`,
 ce qui permet à `ingest_catalog` de rapprocher fichiers et lignes de base sans ambiguïté.
 
 Tout le contenu vit en base (Markdown des copies, PDF et Markdown des documents) :
@@ -27,7 +27,7 @@ class ExamContext(models.Model):
     filiere = models.CharField(max_length=16)  # ex. "MP"
     matiere = models.CharField(max_length=64)  # ex. "Maths A"
     annee = models.PositiveIntegerField()
-    slug = models.SlugField(max_length=160, unique=True)  # = prepa.corpus.index.slug(...)
+    slug = models.SlugField(max_length=160, unique=True)  # = bellecopie.corpus.index.slug(...)
     has_sujet = models.BooleanField(default=False)
     has_rapport = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)

@@ -18,9 +18,9 @@ Sorties sous `data/generated/capacity/<jeu>/` :
   RAPPORT_CAPACITE.md        — leaderboard + tableau par question
 
 Usage :
-  prepa capacite --jeu data/sources/capacity/echantillon.jsonl --provider opus --effort low
-  prepa capacite --jeu …/echantillon.jsonl --plan        # liste sans exécuter
-  prepa capacite --jeu …/echantillon.jsonl --regrade     # re-corrige les copies (zéro API)
+  bellecopie capacite --jeu data/sources/capacity/echantillon.jsonl --provider opus --effort low
+  bellecopie capacite --jeu …/echantillon.jsonl --plan        # liste sans exécuter
+  bellecopie capacite --jeu …/echantillon.jsonl --regrade     # re-corrige les copies (zéro API)
 """
 
 from __future__ import annotations
@@ -252,7 +252,7 @@ def ecrire_rapport(base: Path, jeu: Path, resultats: list[dict]) -> Path:
         "",
         "---",
         "",
-        "*Grader : `src/prepa/benchmark/grader.py` (fonctions pures, testées). "
+        "*Grader : `src/bellecopie/benchmark/grader.py` (fonctions pures, testées). "
         "Limites : (1) extraction stricte sur `\\boxed{}` — une réponse non balisée compte "
         "comme absente ; (2) `expr`/`numeric` dépendent du parsing sympy (sous-ensemble "
         "LaTeX) ; (3) jeu d'exemple réduit — élargir avant toute conclusion.*",
@@ -272,7 +272,7 @@ def ecrire_rapport(base: Path, jeu: Path, resultats: list[dict]) -> Path:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(
-        prog="prepa capacite",
+        prog="bellecopie capacite",
         description="Benchmark de capacité à réponse fermée, correction déterministe (N0 nu).",
     )
     p.add_argument("--jeu", type=Path, required=True, help="JSONL de problèmes (cf. format)")
