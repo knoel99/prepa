@@ -30,7 +30,9 @@ PY = sys.executable
 # Épreuve cible par défaut (modifiable en CLI).
 CONCOURS, FILIERE, MATIERE, ANNEE = "X-ENS", "MP", "Maths A", 2022
 
-MODELES = ("opus", "fable")
+# Fable écarté : son API de génération n'est plus disponible (cf. docs/BILAN.md) —
+# les campagnes par défaut comparent Opus et Sonnet, tous deux générables.
+MODELES = ("opus", "sonnet")
 EFFORTS_DEFAUT = ("medium", "high")
 MAXPAR_GEN = 5
 MAXPAR_CMP = 6
@@ -75,8 +77,8 @@ def comparaisons(efforts) -> list[dict]:
             "type": "croise",
             "juge": "opus",
             "effort_cmp": eff,
-            "A": ("opus-jury", _copie("opus", "jury", eff)),
-            "B": ("fable-jury", _copie("fable", "jury", eff)),
+            "A": (f"{MODELES[0]}-jury", _copie(MODELES[0], "jury", eff)),
+            "B": (f"{MODELES[1]}-jury", _copie(MODELES[1], "jury", eff)),
         }
     )
     return c

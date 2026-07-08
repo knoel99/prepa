@@ -22,6 +22,7 @@ from ..corpus import programme_pour_annee
 from ..corpus.index import _slugify
 from ..llm import Document, get_provider
 from .common import extract
+from .copy import documents_programmes
 
 _RJ = config.ANNALES_DIR
 
@@ -49,16 +50,7 @@ class SubjectRequest:
         l'autre) et après le dernier document de référence (préfixe complet, utile à la
         boucle de continuation). Avec le prompt système : 3 breakpoints sur 4 autorisés.
         """
-        docs: list[Document] = []
-        for n, prog in enumerate(self.programmes):
-            docs.append(
-                Document(
-                    label=f"programme_{prog.stem}",
-                    source=f"Programme officiel — {prog.stem}",
-                    path=prog,
-                    cache_after=(n == len(self.programmes) - 1),
-                )
-            )
+        docs = documents_programmes(self.programmes)
         for n, ref in enumerate(self.references):
             docs.append(
                 Document(

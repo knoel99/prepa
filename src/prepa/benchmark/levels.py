@@ -17,10 +17,10 @@ Programme : celui du millésime cible uniquement (les annales passées servent d
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from .. import corpus
-from ..generation import ExamContext, produce_copy
+from ..generation import ExamContext, documents_programmes, produce_copy
 from ..llm import Document
 
 LEVELS = ("touriste", "programme", "annales", "jury")
@@ -54,24 +54,16 @@ class Plan:
     brut: bool
 
 
-def _programmes_documents(programmes) -> list[Document]:
-    docs = []
-    for n, prog in enumerate(programmes):
-        docs.append(
-            Document(
-                label=f"programme_{prog.stem}",
-                source=f"Programme officiel — {prog.stem}",
-                path=prog,
-                cache_after=(n == len(programmes) - 1),
-            )
-        )
-    return docs
-
-
 def _annales_documents(concours, filiere, matiere, annee, programmes, sujet) -> list[Document]:
     """Socle cumulatif `annales` : programmes + annales antérieures (sujet, rapport,
-    notre copie IA) + sujet cible. Partagé par les niveaux `annales` et `jury`."""
-    docs = _programmes_documents(programmes)
+    notre copie IA) + sujet cible. Partagé par les niveaux `annales` et `jury`.
+
+    Deuxième point de cache posé après la dernière annale : ce bloc (le plus volumineux,
+    plusieurs centaines de milliers de jetons au niveau `jury`) est stable d'un run à
+    l'autre — il se relit en cache au lieu d'être repayé plein tarif.
+    """
+    docs = documents_programmes(programmes)
+    n_socle = len(docs)
     for ante in corpus.annales_anterieures(matiere, annee):
         ref = f"{matiere} {ante.annee}"
         docs.append(Document(f"sujet_{ante.annee}", f"Sujet antérieur — {ref}", ante.sujet))
@@ -79,6 +71,8 @@ def _annales_documents(concours, filiere, matiere, annee, programmes, sujet) -> 
         corr = corpus.copie_existante(concours, filiere, matiere, ante.annee)
         if corr is not None:
             docs.append(Document(f"copie_{ante.annee}", f"Copie IA antérieure — {ref}", corr))
+    if len(docs) > n_socle:
+        docs[-1] = replace(docs[-1], cache_after=True)
     docs.append(Document("sujet", f"Sujet — {concours} {matiere} {filiere} {annee}", sujet))
     return docs
 

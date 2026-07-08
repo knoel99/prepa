@@ -25,6 +25,24 @@ from ..llm import Document, get_provider
 from .common import extract
 
 
+def documents_programmes(programmes: list[Path]) -> list[Document]:
+    """Documents des programmes officiels, point de cache posé après le dernier.
+
+    Les programmes sont stables d'un sujet à l'autre : le point de cache évite de les
+    repayer à chaque copie de la filière. Factorisation unique (copie, niveaux du
+    benchmark, juges, génération de sujets).
+    """
+    return [
+        Document(
+            label=f"programme_{prog.stem}",
+            source=f"Programme officiel — {prog.stem}",
+            path=prog,
+            cache_after=(n == len(programmes) - 1),
+        )
+        for n, prog in enumerate(programmes)
+    ]
+
+
 @dataclass
 class ExamContext:
     """Une épreuve à traiter : ses métadonnées et ses documents."""
@@ -42,16 +60,7 @@ class ExamContext:
 
         Le point de cache est posé après le dernier programme.
         """
-        docs: list[Document] = []
-        for n, prog in enumerate(self.programmes):
-            docs.append(
-                Document(
-                    label=f"programme_{prog.stem}",
-                    source=f"Programme officiel — {prog.stem}",
-                    path=prog,
-                    cache_after=(n == len(self.programmes) - 1),
-                )
-            )
+        docs = documents_programmes(self.programmes)
         ref = f"{self.concours} {self.matiere} {self.filiere} {self.annee}"
         docs.append(Document("sujet", f"Sujet — {ref}", self.sujet))
         if self.rapport is not None:
