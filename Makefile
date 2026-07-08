@@ -290,7 +290,7 @@ deploy:
 	@echo "  - Sur l'API Django, ajouter DJANGO_CSRF_TRUSTED_ORIGINS avec l'origine du front."
 	@echo ""
 	@echo "Variables secrètes (dashboard Render) :"
-	@echo "  ANTHROPIC_API_KEY, DJANGO_SECRET_KEY, STRIPE_* (si billing), DATABASE_URL (géré par Render)"
+	@echo "  DJANGO_SECRET_KEY (générée), DJANGO_ALLOWED_HOSTS, DATABASE_URL (géré par Render)"
 	@echo ""
 	@echo "Pour forcer un déploiement via CLI Render (si installé) :"
 	@echo "  render deploy"

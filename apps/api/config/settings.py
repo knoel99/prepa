@@ -120,3 +120,6 @@ if not DEBUG:
     SECURE_SSL_REDIRECT = True
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
+    # HSTS prudent (1 h) : tout passe déjà en TLS chez Render. Monter la durée
+    # (et inclure les sous-domaines) une fois le domaine définitif stabilisé.
+    SECURE_HSTS_SECONDS = int(os.getenv("DJANGO_HSTS_SECONDS", "3600"))

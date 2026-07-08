@@ -1,9 +1,8 @@
 # prepa
 
 Génère des **copies IA** de sujets de concours, ancrées sur les **rapports de jury** et les
-**programmes officiels**. On injecte au modèle le sujet, le rapport de jury et le programme du
-bon millésime ; il rédige une copie qui suit la numérotation du sujet, n'emploie que des outils
-au programme et tient compte des attentes du jury.
+**programmes officiels** — et les publie sur un **site de consultation** rapide : sujet,
+rapport de jury et corrigé, lisibles en PDF comme en Markdown/LaTeX copiable.
 
 **Corpus** : X / X-ENS, filière MP, 2010–2024 (Maths A, Maths B, Physique, Informatique A).
 État détaillé : [`INVENTAIRE.md`](INVENTAIRE.md).
@@ -12,29 +11,26 @@ au programme et tient compte des attentes du jury.
 > l'épreuve (niveau `jury`), c'est un *corrigé*. Tous les fichiers sont préfixés `copie_` ;
 > la nature est portée par le `.meta.json` jumeau.
 
+## Les trois briques
+
+1. **Le moteur** (`src/prepa/`, CLI `prepa`) — génère copies et sujets, note, compare,
+   convertit les PDF en Markdown (OCR). Fonctionne hors-ligne du site.
+2. **La pipeline d'ingestion** (commandes Django, [`docs/PIPELINE.md`](docs/PIPELINE.md)) —
+   pousse documents (PDF + Markdown) et copies dans Postgres. Indépendante du site.
+3. **Le site** (`apps/api/` + `apps/web/`) — pure consultation, publique, sans comptes :
+   catalogue avec recherche, onglets Sujet / Rapport / Corrigé / Copie IA, source
+   Markdown copiable en un clic, PDF servis avec cache.
+
 ## Installation
 
 ```bash
 make setup     # crée le venv, installe tout (moteur + web + providers), copie les .env
-```
-
-Ou manuellement :
-
-```bash
-python3 -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev,ocr,viz,providers,web]"
-cp .env.example .env
-```
-
-Pour lancer l'API + le site web localement (et n'ouvrir que le navigateur) :
-
-```bash
-make dev
+make dev       # API + site en local, contenu de démonstration semé automatiquement
 ```
 
 Puis va sur **http://localhost:3000**. Ctrl+C pour arrêter.
 
-## Commandes
+## Commandes du moteur
 
 | Commande | Rôle |
 |----------|------|
@@ -54,6 +50,7 @@ prepa copie --niveau jury --concours X-ENS --filiere MP --matiere "Maths A" \
 ```
 
 Génération en lot : `bash scripts/generer_copies_x.sh --matiere "Maths A"`.
+Alimentation de la base : `make pipeline` (cf. [`docs/PIPELINE.md`](docs/PIPELINE.md)).
 
 ## Niveaux de préparation
 
@@ -66,14 +63,6 @@ Quatre paliers **cumulatifs** (levier expérimental du benchmark) :
 | `annales` | + les annales antérieures |
 | `jury` | + le rapport de jury de l'épreuve (*corrigé*) |
 
-## Sorties
-
-Fichiers dans `data/generated/copies/` :
-
-- `copie_<slug>_<provider>.md` — copie à publier
-- `analyse_<slug>_<provider>.md` — audit question → jury
-- `copie_*.meta.json` — métadonnées (`type` : `corrigé` ou `copie IA`)
-
 ## Modèles
 
 Défaut : `--provider opus` (`claude-opus-4-8`), `--effort high`. Variantes Claude :
@@ -82,14 +71,21 @@ Défaut : `--provider opus` (`claude-opus-4-8`), `--effort high`. Variantes Clau
 
 Registre complet, tarifs et clés `.env` : [`CLAUDE.md`](CLAUDE.md).
 
+## Qualité
+
+```bash
+make ci        # reproduit la CI GitHub Actions : ruff + pytest + tests Django + build web
+```
+
 ## Documentation
 
 | Fichier | Contenu |
 |---------|---------|
 | [`CLAUDE.md`](CLAUDE.md) | Architecture, couche LLM, flux de génération |
+| [`docs/PIPELINE.md`](docs/PIPELINE.md) | Pipeline d'alimentation de la base |
 | [`docs/BAREME.md`](docs/BAREME.md) | Grille de notation 6+1 critères /20 |
 | [`docs/BILAN.md`](docs/BILAN.md) | Synthèse des campagnes |
-| [`apps/api/README.md`](apps/api/README.md) | SaaS API Django (catalogue, auth, billing, tuteur) |
-| [`apps/web/README.md`](apps/web/README.md) | Interface Next.js (catalogue, auth, tuteur SSE) |
+| [`apps/api/README.md`](apps/api/README.md) | API de consultation Django |
+| [`apps/web/README.md`](apps/web/README.md) | Site Next.js (catalogue, onglets, copie Markdown) |
 
 > Réforme 2021 : programme 2013 pour les sessions ≤ 2022, 2021 au-delà (résolu automatiquement).
