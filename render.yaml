@@ -22,6 +22,8 @@ services:
     envVars:
       - key: DJANGO_DEBUG
         value: "false"
+      - key: PYTHON_VERSION                # fige la version Python (sinon défaut Render, mouvant)
+        value: "3.12.9"
       - key: DJANGO_SECRET_KEY
         generateValue: true
       - key: DJANGO_ALLOWED_HOSTS
@@ -38,7 +40,9 @@ services:
     region: frankfurt
     plan: starter
     rootDir: apps/web
-    buildCommand: "npm ci && npm run build"
+    # --include=dev : garantit typescript/tailwind/eslint-config-next (devDependencies requises
+    # par `next build`) même si Render pose NODE_ENV=production au build.
+    buildCommand: "npm ci --include=dev && npm run build"
     startCommand: "npm run start -- -p $PORT"
     healthCheckPath: /
     envVars:

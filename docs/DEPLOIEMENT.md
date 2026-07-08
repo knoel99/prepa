@@ -47,6 +47,7 @@ La plupart sont posées automatiquement par le Blueprint. Une seule est manuelle
 | `bellecopie-web` | `DJANGO_SECRET_KEY` | *(généré)* | auto |
 | `bellecopie-web` | `DATABASE_URL` | *(connexion Postgres)* | auto |
 | `bellecopie-web` | `DJANGO_DEBUG` | `false` | render.yaml |
+| `bellecopie-web` | `PYTHON_VERSION` | `3.12.9` | render.yaml |
 | `bellecopie-front` | `API_ORIGIN` | `https://bellecopie-web.onrender.com` | render.yaml |
 | `bellecopie-front` | `NODE_VERSION` | `22` | render.yaml |
 
