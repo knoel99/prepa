@@ -1,8 +1,13 @@
-# Déploiement Render du site de consultation La Belle Copie — région EU (RGPD).
-# Un service web (API Django lecture seule) + Postgres (catalogue, documents, copies).
+# Déploiement Render de La Belle Copie — région EU (RGPD).
+# Un seul Blueprint, trois ressources :
+#   bellecopie-web    API Django lecture seule (gunicorn)      — URL interne .onrender.com
+#   bellecopie-front  site Next.js (SSR, next start)           — porte le domaine perso
+#   bellecopie-db     Postgres (catalogue, documents, copies)
+# Le navigateur ne parle qu'au front ; le front (SSR + proxy /api) parle à l'API en interne.
 #
 # Variables secrètes à définir dans le dashboard Render (non versionnées) :
-#   DJANGO_SECRET_KEY (générée), DJANGO_ALLOWED_HOSTS
+#   bellecopie-web : DJANGO_ALLOWED_HOSTS = bellecopie-web.onrender.com
+#   (DJANGO_SECRET_KEY et DATABASE_URL sont générées automatiquement par le Blueprint)
 
 services:
   - type: web
@@ -17,6 +22,8 @@ services:
     envVars:
       - key: DJANGO_DEBUG
         value: "false"
+      - key: PYTHON_VERSION                # fige la version Python (sinon défaut Render, mouvant)
+        value: "3.12.9"
       - key: DJANGO_SECRET_KEY
         generateValue: true
       - key: DJANGO_ALLOWED_HOSTS
@@ -25,6 +32,24 @@ services:
         fromDatabase:
           name: bellecopie-db
           property: connectionString
+
+  # Front Next.js (App Router, SSR). Sert les pages et proxifie /api/* vers l'API interne.
+  - type: web
+    name: bellecopie-front
+    runtime: node
+    region: frankfurt
+    plan: starter
+    rootDir: apps/web
+    # --include=dev : garantit typescript/tailwind/eslint-config-next (devDependencies requises
+    # par `next build`) même si Render pose NODE_ENV=production au build.
+    buildCommand: "npm ci --include=dev && npm run build"
+    startCommand: "npm run start -- -p $PORT"
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"                       # aligné sur la CI (.github/workflows/ci.yml, job web)
+      - key: API_ORIGIN                    # SSR server-to-server vers l'API interne (jamais exposée au navigateur)
+        value: "https://bellecopie-web.onrender.com"
 
 databases:
   - name: bellecopie-db
