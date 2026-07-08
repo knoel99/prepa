@@ -2,7 +2,14 @@ from __future__ import annotations
 
 from django.urls import path
 
-from .views import ExamContextDetailView, ExamContextListView, rapport_pdf, sujet_pdf
+from .views import (
+    ExamContextDetailView,
+    ExamContextListView,
+    rapport_markdown,
+    rapport_pdf,
+    sujet_markdown,
+    sujet_pdf,
+)
 
 app_name = "catalog"
 
@@ -13,4 +20,6 @@ urlpatterns = [
     # (APPEND_SLASH le rajoute) pour une navigation navigateur via le proxy /api.
     path("epreuves/<slug:slug>/sujet", sujet_pdf, name="epreuve-sujet"),
     path("epreuves/<slug:slug>/rapport", rapport_pdf, name="epreuve-rapport"),
+    path("epreuves/<slug:slug>/sujet/markdown", sujet_markdown, name="epreuve-sujet-md"),
+    path("epreuves/<slug:slug>/rapport/markdown", rapport_markdown, name="epreuve-rapport-md"),
 ]
