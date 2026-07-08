@@ -108,8 +108,8 @@ Réponds en trois balises, sans aucun texte avant ni après :
 
 | Question | Point programme | Prérequis | Strate | Barème | Note pédagogique |
 |----------|----------------|-----------|--------|--------|------------------|
-| 1a | Stabilité d'un intervalle, sens de variation | Analyse réelle | Ouverture | 0,5 pt | Prise en main des notations ; presque toutes les copies doivent la réussir. |
-| 5b | Lemme des noyaux | Polynômes d'endomorphismes, réduction | Verrou | 2 pts | Question-clé : son résultat ouvre toute la partie III. |
+| 1a | Stabilité d'un intervalle | Analyse réelle | Ouverture | 0,5 pt | Prise en main. |
+| 5b | Lemme des noyaux | Réduction | Verrou | 2 pts | Question-clé : ouvre la partie III. |
 </example>"""
 
 _TACHE_SUJET = """\

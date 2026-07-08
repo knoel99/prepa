@@ -41,3 +41,14 @@ packages = ["src/prepa"]
 [tool.ruff]
 line-length = 100
 src = ["src"]
+
+[tool.ruff.lint]
+# E/F (défaut) + tri des imports, modernisation, pièges courants, simplifications.
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["prepa"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

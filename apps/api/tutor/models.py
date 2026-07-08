@@ -17,7 +17,10 @@ class Conversation(models.Model):
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="conversations"
     )
     epreuve = models.ForeignKey(
-        "catalog.ExamContext", on_delete=models.SET_NULL, null=True, blank=True,
+        "catalog.ExamContext",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
         related_name="conversations",
     )
     titre = models.CharField(max_length=120, blank=True)
@@ -41,7 +44,7 @@ class Message(models.Model):
     )
     role = models.CharField(max_length=16, choices=ROLES)
     contenu = models.TextField()
-    jetons = models.PositiveIntegerField(default=0)   # débit du tour (0 côté élève)
+    jetons = models.PositiveIntegerField(default=0)  # débit du tour (0 côté élève)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

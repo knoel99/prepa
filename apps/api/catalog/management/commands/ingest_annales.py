@@ -28,13 +28,17 @@ class Command(BaseCommand):
     help = "Ingère les annales sur disque (sujets/rapports) dans le catalogue."
 
     def add_arguments(self, parser) -> None:
-        parser.add_argument("--dry-run", action="store_true",
-                            help="n'écrit rien ; affiche seulement les épreuves trouvées")
+        parser.add_argument(
+            "--dry-run",
+            action="store_true",
+            help="n'écrit rien ; affiche seulement les épreuves trouvées",
+        )
 
     def handle(self, *args, **options) -> None:
         # Imports différés : dépendent du package moteur installé.
-        from prepa.corpus.index import ANNEE_MIN, chemins_epreuve, slug as canonical_slug
         from prepa import config
+        from prepa.corpus.index import ANNEE_MIN, chemins_epreuve
+        from prepa.corpus.index import slug as canonical_slug
 
         annee_max = getattr(config, "ANNEE_MAX", 2024)
         crees = maj = 0
@@ -51,9 +55,12 @@ class Command(BaseCommand):
                     _, created = ExamContext.objects.update_or_create(
                         slug=slug,
                         defaults=dict(
-                            concours=_CONCOURS, filiere=_FILIERE,
-                            matiere=matiere, annee=annee,
-                            has_sujet=True, has_rapport=chemins.rapport.exists(),
+                            concours=_CONCOURS,
+                            filiere=_FILIERE,
+                            matiere=matiere,
+                            annee=annee,
+                            has_sujet=True,
+                            has_rapport=chemins.rapport.exists(),
                         ),
                     )
                 crees += int(created)
@@ -61,6 +68,6 @@ class Command(BaseCommand):
 
         if options["dry_run"]:
             return
-        self.stdout.write(self.style.SUCCESS(
-            f"Annales ingérées : {crees} créée(s), {maj} mise(s) à jour."
-        ))
+        self.stdout.write(
+            self.style.SUCCESS(f"Annales ingérées : {crees} créée(s), {maj} mise(s) à jour.")
+        )

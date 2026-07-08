@@ -21,9 +21,9 @@ from django.db import models
 class ExamContext(models.Model):
     """Une épreuve de concours, indépendamment de toute copie."""
 
-    concours = models.CharField(max_length=64)            # ex. "X-ENS"
-    filiere = models.CharField(max_length=16)             # ex. "MP"
-    matiere = models.CharField(max_length=64)             # ex. "Maths A"
+    concours = models.CharField(max_length=64)  # ex. "X-ENS"
+    filiere = models.CharField(max_length=16)  # ex. "MP"
+    matiere = models.CharField(max_length=64)  # ex. "Maths A"
     annee = models.PositiveIntegerField()
     slug = models.SlugField(max_length=160, unique=True)  # = prepa.corpus.index.slug(...)
     has_sujet = models.BooleanField(default=False)
@@ -53,10 +53,10 @@ class GeneratedCopy(models.Model):
     """
 
     epreuve = models.ForeignKey(ExamContext, on_delete=models.CASCADE, related_name="copies")
-    provider = models.CharField(max_length=32)   # "opus", "sonnet", …
-    model = models.CharField(max_length=64)       # "claude-opus-4-8", …
-    contenu = models.TextField()                  # copie Markdown (LaTeX inline)
-    analyse = models.TextField(blank=True)        # audit question → rapport de jury
+    provider = models.CharField(max_length=32)  # "opus", "sonnet", …
+    model = models.CharField(max_length=64)  # "claude-opus-4-8", …
+    contenu = models.TextField()  # copie Markdown (LaTeX inline)
+    analyse = models.TextField(blank=True)  # audit question → rapport de jury
     avec_rapport_jury = models.BooleanField(default=False)  # True ⇒ c'est un corrigé
     meta = models.JSONField(default=dict, blank=True)
     cout_usd = models.DecimalField(max_digits=8, decimal_places=4, null=True, blank=True)

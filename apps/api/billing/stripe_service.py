@@ -100,7 +100,9 @@ def _appliquer_subscription(sub, *, statut: str, recharger: bool) -> None:
     if not user or not offre:
         return
     services.appliquer_offre(
-        user, offre, statut=statut,
+        user,
+        offre,
+        statut=statut,
         stripe_subscription_id=sub.get("id"),
         periode_fin=_fin_de_periode(sub),
         recharger=recharger,
@@ -126,9 +128,7 @@ def gerer_webhook(payload: bytes, sig_header: str) -> dict:
     if not settings.STRIPE_WEBHOOK_SECRET:
         raise StripeNonConfigure("STRIPE_WEBHOOK_SECRET n'est pas définie.")
     try:
-        event = stripe.Webhook.construct_event(
-            payload, sig_header, settings.STRIPE_WEBHOOK_SECRET
-        )
+        event = stripe.Webhook.construct_event(payload, sig_header, settings.STRIPE_WEBHOOK_SECRET)
     except Exception as exc:  # SignatureVerificationError, ValueError de parsing…
         raise ValueError(f"Webhook Stripe invalide : {exc}") from exc
 

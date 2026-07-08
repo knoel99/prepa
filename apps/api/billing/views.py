@@ -34,12 +34,14 @@ class MonPlanView(APIView):
     def get(self, request):
         abonnement = services.provisionner(request.user)  # idempotent : garantit l'existence
         portefeuille = request.user.portefeuille
-        data = MonPlanSerializer({
-            "offre": abonnement.offre,
-            "statut": abonnement.statut,
-            "periode_fin": abonnement.periode_fin,
-            "jetons": portefeuille.solde,
-        }).data
+        data = MonPlanSerializer(
+            {
+                "offre": abonnement.offre,
+                "statut": abonnement.statut,
+                "periode_fin": abonnement.periode_fin,
+                "jetons": portefeuille.solde,
+            }
+        ).data
         return Response(data)
 
 

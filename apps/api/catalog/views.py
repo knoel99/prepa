@@ -52,7 +52,7 @@ def _servir_pdf(slug: str, attribut: str, libelle: str):
     try:
         chemins = chemins_epreuve(ep.matiere, ep.annee)
     except ValueError:
-        raise Http404("matière hors index du corpus")
+        raise Http404("matière hors index du corpus") from None
     pdf = getattr(chemins, attribut)
     if not pdf.exists():
         raise Http404(f"{libelle} indisponible")

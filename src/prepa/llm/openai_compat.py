@@ -32,7 +32,7 @@ import time
 from dataclasses import dataclass
 
 from .. import config
-from .base import Document, GenerationResult, _MAX_PARTIES, _RELANCE
+from .base import _MAX_PARTIES, _RELANCE, Document, GenerationResult
 
 # Repérage des questions : en-têtes du corrigé et lignes du tableau d'audit
 # (identiques au fournisseur Anthropic — suivi en direct et comptage final).

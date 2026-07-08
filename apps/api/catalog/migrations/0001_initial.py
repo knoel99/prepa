@@ -5,7 +5,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
     dependencies = []
@@ -69,9 +68,7 @@ class Migration(migrations.Migration):
                 ("meta", models.JSONField(blank=True, default=dict)),
                 (
                     "cout_usd",
-                    models.DecimalField(
-                        blank=True, decimal_places=4, max_digits=8, null=True
-                    ),
+                    models.DecimalField(blank=True, decimal_places=4, max_digits=8, null=True),
                 ),
                 ("published", models.BooleanField(default=True)),
                 ("created_at", models.DateTimeField(auto_now_add=True)),

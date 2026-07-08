@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from rest_framework import serializers
 
-from .models import GeneratedCopy, ExamContext
+from .models import ExamContext, GeneratedCopy
 
 
 class CopieDetailSerializer(serializers.ModelSerializer):
@@ -12,8 +12,18 @@ class CopieDetailSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = GeneratedCopy
-        fields = ("id", "type", "avec_rapport_jury", "provider", "model", "published",
-                  "cout_usd", "contenu", "analyse", "meta")
+        fields = (
+            "id",
+            "type",
+            "avec_rapport_jury",
+            "provider",
+            "model",
+            "published",
+            "cout_usd",
+            "contenu",
+            "analyse",
+            "meta",
+        )
 
 
 def _a_un_corrige(obj: ExamContext) -> bool:
@@ -32,8 +42,17 @@ class ExamContextListSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = ExamContext
-        fields = ("slug", "concours", "filiere", "matiere", "annee",
-                  "has_sujet", "has_rapport", "has_corrige", "nb_copies")
+        fields = (
+            "slug",
+            "concours",
+            "filiere",
+            "matiere",
+            "annee",
+            "has_sujet",
+            "has_rapport",
+            "has_corrige",
+            "nb_copies",
+        )
 
     def get_has_corrige(self, obj: ExamContext) -> bool:
         return _a_un_corrige(obj)
@@ -47,8 +66,17 @@ class ExamContextDetailSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = ExamContext
-        fields = ("slug", "concours", "filiere", "matiere", "annee",
-                  "has_sujet", "has_rapport", "has_corrige", "copies")
+        fields = (
+            "slug",
+            "concours",
+            "filiere",
+            "matiere",
+            "annee",
+            "has_sujet",
+            "has_rapport",
+            "has_corrige",
+            "copies",
+        )
 
     def get_has_corrige(self, obj: ExamContext) -> bool:
         return _a_un_corrige(obj)

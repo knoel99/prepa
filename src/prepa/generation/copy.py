@@ -172,10 +172,9 @@ def produce_copy(
     slug = epreuve.slug()
     sortie = config.COPIES_DIR / f"copie_{slug}_{nom}.md"
     sortie.write_text(copie or texte, encoding="utf-8")
-    if not copie:
-        # En mode brut, le modèle ne pose pas de balises : le texte intégral EST la copie.
-        if not brut:
-            print(f"[{nom}] Balise <copie> introuvable : réponse brute écrite.")
+    # En mode brut, le modèle ne pose pas de balises : le texte intégral EST la copie.
+    if not copie and not brut:
+        print(f"[{nom}] Balise <copie> introuvable : réponse brute écrite.")
 
     audit = None
     if analyse:

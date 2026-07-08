@@ -9,11 +9,10 @@ from __future__ import annotations
 import json
 from unittest.mock import patch
 
-from django.contrib.auth.models import User
-from django.test import TestCase
-
 from billing import services
 from catalog.models import ExamContext
+from django.contrib.auth.models import User
+from django.test import TestCase
 
 from .models import Conversation, Message
 
@@ -38,7 +37,10 @@ class ConversationApiTests(TestCase):
         self.user = User.objects.create_user("ines", password="x")
         services.provisionner(self.user)
         self.ep = ExamContext.objects.create(
-            concours="X-ENS", filiere="MP", matiere="Maths A", annee=2022,
+            concours="X-ENS",
+            filiere="MP",
+            matiere="Maths A",
+            annee=2022,
             slug="x-ens_mp_maths-a_2022",
         )
 
@@ -47,9 +49,13 @@ class ConversationApiTests(TestCase):
 
     def test_creation_avec_epreuve(self):
         self.client.force_login(self.user)
-        r = self.client.post("/api/tutor/conversations/", {
-            "titre": "Réduction", "epreuve": self.ep.slug,
-        })
+        r = self.client.post(
+            "/api/tutor/conversations/",
+            {
+                "titre": "Réduction",
+                "epreuve": self.ep.slug,
+            },
+        )
         self.assertEqual(r.status_code, 201)
         conv = Conversation.objects.get()
         self.assertEqual(conv.user, self.user)
@@ -63,34 +69,48 @@ class MessageSseTests(TestCase):
         self.conv = Conversation.objects.create(user=self.user, titre="Q1")
 
     def test_non_connecte_401(self):
-        r = self.client.post(_msg_url(self.conv), data=json.dumps({"contenu": "salut"}),
-                             content_type="application/json")
+        r = self.client.post(
+            _msg_url(self.conv),
+            data=json.dumps({"contenu": "salut"}),
+            content_type="application/json",
+        )
         self.assertEqual(r.status_code, 401)
 
     def test_conversation_tierce_404(self):
         autre = User.objects.create_user("zoe", password="x")
         services.provisionner(autre)
         self.client.force_login(autre)
-        r = self.client.post(_msg_url(self.conv), data=json.dumps({"contenu": "salut"}),
-                             content_type="application/json")
+        r = self.client.post(
+            _msg_url(self.conv),
+            data=json.dumps({"contenu": "salut"}),
+            content_type="application/json",
+        )
         self.assertEqual(r.status_code, 404)
 
     @patch("tutor.views.AnthropicProvider", FauxProvider)
     def test_jetons_insuffisants_402(self):
-        services.consommer(self.user, 20, motif="vidage")   # solde → 0
+        services.consommer(self.user, 20, motif="vidage")  # solde → 0
         self.client.force_login(self.user)
-        r = self.client.post(_msg_url(self.conv), data=json.dumps({"contenu": "salut"}),
-                             content_type="application/json")
+        r = self.client.post(
+            _msg_url(self.conv),
+            data=json.dumps({"contenu": "salut"}),
+            content_type="application/json",
+        )
         self.assertEqual(r.status_code, 402)
 
     @patch("tutor.views.AnthropicProvider", FauxProvider)
     def test_flux_sse_persiste_et_debite(self):
         self.client.force_login(self.user)
-        r = self.client.post(_msg_url(self.conv), data=json.dumps({"contenu": "Explique Q1"}),
-                             content_type="application/json")
+        r = self.client.post(
+            _msg_url(self.conv),
+            data=json.dumps({"contenu": "Explique Q1"}),
+            content_type="application/json",
+        )
         self.assertEqual(r.status_code, 200)
         self.assertEqual(r["Content-Type"], "text/event-stream")
-        corps = b"".join(r.streaming_content).decode()   # consomme le flux (déclenche la persistance)
+        corps = b"".join(
+            r.streaming_content
+        ).decode()  # consomme le flux (déclenche la persistance)
         self.assertIn("définition", corps)
         # Un message élève + une réponse tuteur persistés.
         self.assertEqual(self.conv.messages.filter(role=Message.ELEVE).count(), 1)
@@ -104,6 +124,7 @@ class MessageSseTests(TestCase):
     @patch("tutor.views.AnthropicProvider", FauxProvider)
     def test_message_vide_400(self):
         self.client.force_login(self.user)
-        r = self.client.post(_msg_url(self.conv), data=json.dumps({"contenu": "  "}),
-                             content_type="application/json")
+        r = self.client.post(
+            _msg_url(self.conv), data=json.dumps({"contenu": "  "}), content_type="application/json"
+        )
         self.assertEqual(r.status_code, 400)

@@ -35,7 +35,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from .. import config
-from .levels import LEVELS, _LIBELLE as LIB_NIVEAU
+from .levels import _LIBELLE as LIB_NIVEAU
+from .levels import LEVELS
 
 RACINE = config.ROOT
 COPIES = config.COPIES_DIR
@@ -80,7 +81,7 @@ DIMENSIONS = [
 ]
 COURT = {long: court for long, court in DIMENSIONS}
 ORDRE_DIM = [court for _, court in DIMENSIONS]
-COULEUR_DIM = dict(zip(ORDRE_DIM, plt.cm.viridis([i / 5 for i in range(6)])))
+COULEUR_DIM = dict(zip(ORDRE_DIM, plt.cm.viridis([i / 5 for i in range(6)]), strict=False))
 
 # Ordre canonique de l'effort (= profondeur de réflexion), pour relier les séries.
 ORDRE_EFFORT = ["low", "medium", "high", "xhigh", "max"]
@@ -119,7 +120,8 @@ class Run:
     def label_cmp(self) -> str:
         """Étiquette de config : 'opus-xhigh', 'fable-xhigh-sansrap', 'opus-brut', 'haiku-annales'…
         Le niveau prime (sweep de connaissance) pour ne pas entrer en collision avec les runs
-        d'effort (p. ex. opus-touriste ≠ opus-brut, et haiku-programme/annales/jury distincts malgré le même effort)."""
+        d'effort (p. ex. opus-touriste ≠ opus-brut, et haiku-programme/annales/jury
+        distincts malgré le même effort)."""
         if self.niveau:
             return f"{self.modele}-{self.niveau}"
         if self.brut:
@@ -233,7 +235,8 @@ def charger_runs() -> list[Run]:
         brut = "brut" in tag or meta.get("mode") == "brut"
         m_niv = re.search(r"_(touriste|programme|annales|jury)$", tag)
         niveau = m_niv.group(1) if m_niv else None
-        # Rapport injecté seulement au niveau 'jury' (et dans les runs d'effort sans 'sansrap'/'brut').
+        # Rapport injecté seulement au niveau 'jury' (et dans les runs d'effort
+        # sans 'sansrap'/'brut').
         sans_rap = ("sansrap" in tag) or brut or (niveau is not None and niveau != "jury")
         run = Run(
             tag=tag,
@@ -386,7 +389,7 @@ def _placer_labels(ax, items, fontsize=8, couleur="#333333"):
             candidats.append(
                 (rayon * math.cos(math.radians(deg)), rayon * math.sin(math.radians(deg)))
             )
-    for (px, py), (x, y, txt) in zip(centres, items):
+    for (px, py), (x, y, txt) in zip(centres, items, strict=False):
         w = len(txt) * fontsize * 0.6 * ppx
         h = fontsize * 1.3 * ppx
         dx, dy, ha = candidats[0][0], candidats[0][1], "left"
@@ -475,7 +478,7 @@ def _scatter_vs(runs, xkey, xlabel, titre, fig_path, xfmt=None, zone_label="perf
         if getattr(r, "brut", False) or getattr(r, "niveau", None):
             continue  # brut isolé ; runs de niveau = autre expérience
         series.setdefault((r.modele, r.sans_rapport), []).append(r)
-    for (mod, sr), grp in series.items():
+    for (_mod, sr), grp in series.items():
         grp = sorted(
             [r for r in grp if r.effort in ORDRE_EFFORT], key=lambda r: ORDRE_EFFORT.index(r.effort)
         )
@@ -596,7 +599,7 @@ def fig_dimensions_empilees(runs, p):
     bas = [0.0] * len(notes_runs)
     for dim in ORDRE_DIM:
         vals = [r.notes.get(dim, 0) for r in notes_runs]
-        for i, (v, b) in enumerate(zip(vals, bas)):
+        for i, (v, b) in enumerate(zip(vals, bas, strict=False)):
             ax.bar(
                 i,
                 v,
@@ -606,7 +609,7 @@ def fig_dimensions_empilees(runs, p):
                 linewidth=0.5,
                 label=dim if i == 0 else None,
             )
-        bas = [b + v for b, v in zip(bas, vals)]
+        bas = [b + v for b, v in zip(bas, vals, strict=False)]
     # Fidélité au rapport /10 : segment hachuré au-dessus de la pile (hors score qualité).
     haut = list(bas)
     fid_lbl = True
@@ -772,7 +775,7 @@ def fig_ablation_radar(runs, p):
     return True
 
 
-# --- Figures « sweep de niveau » (capacité de modèle × touriste..jury) -----------------------------
+# --- Figures « sweep de niveau » (capacité de modèle × touriste..jury) ------------
 def _series_niveau(runs):
     """Pour chaque modèle, la liste de ses runs touriste..jury triés par niveau (≥1 point)."""
     out = {}
@@ -798,7 +801,7 @@ def fig_niveaux_score(runs, p):
         xs = [ORDRE_NIVEAU.index(r.niveau) for r in série]
         nom = NOM_MODELE.get(mod, mod)
         ax.plot(xs, [r.score for r in série], "-o", color=coul, lw=2, label=f"{nom} — qualité /20")
-        for r, x in zip(série, xs):
+        for r, x in zip(série, xs, strict=False):
             _annoter(ax, x, r.score, f"{r.score:.1f}")
         if all(r.note_jury is not None for r in série):
             ax.plot(
@@ -834,7 +837,7 @@ def fig_niveaux_cout(runs, p):
         coul = COULEUR_MODELE.get(mod, "gray")
         xs = [ORDRE_NIVEAU.index(r.niveau) for r in série]
         ax.plot(xs, [r.cout for r in série], "-o", color=coul, lw=2, label=NOM_MODELE.get(mod, mod))
-        for r, x in zip(série, xs):
+        for r, x in zip(série, xs, strict=False):
             ax.scatter(
                 x,
                 r.cout,
@@ -923,12 +926,13 @@ def _niveau_effectif(r) -> str:
 def _cadrans_scatter(runs, xkey, xlabel, titre, fig_path, xfmt=None):
     """Grille 2×2 : un cadran par niveau d'information touriste..jury (`_niveau_effectif`). Dans
     chacun, score /20 (y) vs `xkey` (x) pour le seul **effort de réflexion maximal** de chaque
-    modèle (un point par modèle). Axes partagés pour comparer les cadrans. False si rien à tracer."""
+    modèle (un point par modèle). Axes partagés pour comparer les cadrans.
+    False si rien à tracer."""
     pts = [r for r in runs if r.score is not None and getattr(r, xkey, None) is not None]
     if not pts:
         return False
     fig, axes = plt.subplots(2, 2, figsize=(13, 10), sharex=True, sharey=True)
-    for ax, niv in zip(axes.flat, ORDRE_NIVEAU):
+    for ax, niv in zip(axes.flat, ORDRE_NIVEAU, strict=False):
         sub = _effort_max_par_modele(
             _dedup_modele_effort([r for r in pts if _niveau_effectif(r) == niv])
         )
@@ -1028,7 +1032,7 @@ def fig_cadrans_cout_temps(runs, p):
         return False
     fig, axes = plt.subplots(2, 2, figsize=(13, 10), sharex=True, sharey=True)
     sc = None
-    for ax, niv in zip(axes.flat, ORDRE_NIVEAU):
+    for ax, niv in zip(axes.flat, ORDRE_NIVEAU, strict=False):
         sub = _effort_max_par_modele(
             _dedup_modele_effort([r for r in pts if _niveau_effectif(r) == niv])
         )
@@ -1086,7 +1090,7 @@ def fig_cadrans_dimensions(runs, p):
     if not notes_runs:
         return False
     fig, axes = plt.subplots(2, 2, figsize=(13, 10), sharey=True)
-    for ax, niv in zip(axes.flat, ORDRE_NIVEAU):
+    for ax, niv in zip(axes.flat, ORDRE_NIVEAU, strict=False):
         sub = sorted(
             _effort_max_par_modele(
                 _dedup_modele_effort([r for r in notes_runs if _niveau_effectif(r) == niv])
@@ -1097,9 +1101,9 @@ def fig_cadrans_dimensions(runs, p):
             ),
         )
         bas = [0.0] * len(sub)
-        for di, dim in enumerate(ORDRE_DIM):
+        for _di, dim in enumerate(ORDRE_DIM):
             vals = [r.notes.get(dim, 0) for r in sub]
-            for i, (v, b) in enumerate(zip(vals, bas)):
+            for i, (v, b) in enumerate(zip(vals, bas, strict=False)):
                 ax.bar(
                     i,
                     v,
@@ -1109,7 +1113,7 @@ def fig_cadrans_dimensions(runs, p):
                     linewidth=0.5,
                     label=dim if (i == 0 and ax is axes.flat[0]) else None,
                 )
-            bas = [b + v for b, v in zip(bas, vals)]
+            bas = [b + v for b, v in zip(bas, vals, strict=False)]
         for i, r in enumerate(sub):
             sc = f"{r.score:.1f}" if r.score is not None else "—"
             ax.text(i, bas[i] + 0.5, f"q {sc}", ha="center", fontsize=8, fontweight="bold")
@@ -1163,7 +1167,7 @@ def fig_cadrans_effort_score(runs, p):
     fig, axes = plt.subplots(2, 2, figsize=(13, 10), sharex=True, sharey=True)
     cmax = max((r.cout for r in pts if r.cout), default=1.0) or 1.0
     présents: set[int] = set()
-    for ax, niv in zip(axes.flat, ORDRE_NIVEAU):
+    for ax, niv in zip(axes.flat, ORDRE_NIVEAU, strict=False):
         sub = _dedup_modele_effort([r for r in pts if _niveau_effectif(r) == niv])
         for mod in sorted({r.modele for r in sub}):
             série = sorted(
@@ -1183,7 +1187,7 @@ def fig_cadrans_effort_score(runs, p):
                     zorder=2,
                     label=NOM_MODELE.get(mod, mod),
                 )
-            for r, x in zip(série, xs):
+            for r, x in zip(série, xs, strict=False):
                 ax.scatter(
                     x,
                     r.score,
@@ -1222,7 +1226,7 @@ def fig_cadrans_effort_score(runs, p):
     # Légende couleur=modèle, dédoublonnée (une entrée par modèle ayant tracé une courbe).
     handles, labels = [], []
     for ax in axes.flat:
-        for h, lab in zip(*ax.get_legend_handles_labels()):
+        for h, lab in zip(*ax.get_legend_handles_labels(), strict=False):
             if lab not in labels:
                 handles.append(h)
                 labels.append(lab)
@@ -1263,9 +1267,11 @@ CHARTS_NIVEAU = {
     "10_niveaux_dimensions.png": fig_dimensions_empilees,
 }
 
-# « 4 cadrans » : un cadran par niveau d'information (touriste..jury), et dans chacun **chaque niveau
+# « 4 cadrans » : un cadran par niveau d'information (touriste..jury), et dans
+# chacun **chaque niveau
 # de réflexion** (effort low→max). Reçoivent TOUS les runs (niveau + effort) : `_niveau_effectif`
-# range chaque run d'effort dans le bon cadran d'après ses documents (brut→touriste, ∅rap→annales, rap→jury).
+# range chaque run d'effort dans le bon cadran d'après ses documents
+# (brut→touriste, ∅rap→annales, rap→jury).
 CHARTS_CADRANS = {
     "11_cadrans_score_vs_cout.png": fig_cadrans_score_cout,
     "12_cadrans_score_vs_temps.png": fig_cadrans_score_temps,
@@ -1283,7 +1289,8 @@ DEF_QUALITE = [
         "Exactitude",
         "Exactitude mathématique",
         "démonstrations correctes ; théorèmes nommés et "
-        "hypothèses vérifiées au point d'emploi ; cas dégénérés traités ; interversions justifiées. "
+        "hypothèses vérifiées au point d'emploi ; cas dégénérés traités ; "
+        "interversions justifiées. "
         "**Critère prioritaire** : une erreur prime sur toute qualité de forme.",
     ),
     (
@@ -1349,7 +1356,8 @@ def _bloc_tableaux(runs: list[Run]) -> str:
     L += [
         "### Critères (réordonnés : qualité de la réponse, puis rapport)",
         "",
-        "**A. Qualité de la réponse** — évaluée pour *toutes* les configs, y compris `brut` et `∅rap` :",
+        "**A. Qualité de la réponse** — évaluée pour *toutes* les configs, "
+        "y compris `brut` et `∅rap` :",
         "",
     ]
     for i, (_, nom, deff) in enumerate(DEF_QUALITE, 1):
@@ -1357,10 +1365,12 @@ def _bloc_tableaux(runs: list[Run]) -> str:
     L += [
         "",
         "**B. Fidélité au rapport du jury** — **non évaluée** pour `brut`/`∅rap` (rapport non "
-        "injecté → critère inapplicable). Fusion des deux ex-critères du juge, fortement corrélés :",
+        "injecté → critère inapplicable). Fusion des deux ex-critères du juge, "
+        "fortement corrélés :",
         "",
         "5. **Fidélité au rapport (incl. commentaires du correcteur)** — statistiques, méthodes "
-        "et mises en garde attribuées au jury réellement traçables dans le rapport (non inventées), "
+        "et mises en garde attribuées au jury réellement traçables dans le "
+        "rapport (non inventées), "
         "et commentaires de correcteur utiles et fidèles. *= moyenne des ex-critères « Fidélité au "
         "rapport » et « Qualité des commentaires du correcteur ».*",
         "",
@@ -1370,7 +1380,8 @@ def _bloc_tableaux(runs: list[Run]) -> str:
     L += [
         "### Tableau détaillé",
         "",
-        "| Config | Exact. | Périm. | Complét. | Concis. | **Qualité /4** | Fidélité | Comment. | **Rapport /10** |",
+        "| Config | Exact. | Périm. | Complét. | Concis. | **Qualité /4** "
+        "| Fidélité | Comment. | **Rapport /10** |",
         "|---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|",
     ]
     for r in sorted(jugés, key=lambda r: (_q4(r.notes) or 0, _rapport(r) or 0), reverse=True):
@@ -1387,7 +1398,8 @@ def _bloc_tableaux(runs: list[Run]) -> str:
     L += [
         "",
         "*Qualité /4 = moyenne (Exactitude, Périmètre, Complétude, Concision). "
-        "Rapport /10 = moyenne (Fidélité, Commentaires) ; « — » = non évalué (rapport non injecté).*",
+        "Rapport /10 = moyenne (Fidélité, Commentaires) ; "
+        "« — » = non évalué (rapport non injecté).*",
         "",
     ]
 
@@ -1396,7 +1408,8 @@ def _bloc_tableaux(runs: list[Run]) -> str:
         "### Leaderboard — qualité de la réponse (base commune à tous les modèles)",
         "",
         "*Classement sur les **4 critères de qualité**, seuls applicables à `brut`/`∅rap`. La "
-        "colonne Rapport montre, à part, la valeur ajoutée par le rapport (réservée au `complet`).*",
+        "colonne Rapport montre, à part, la valeur ajoutée par le rapport "
+        "(réservée au `complet`).*",
         "",
         "| # | Config | **Qualité /4** | Rapport /10 |",
         "|:--:|---|:--:|:--:|",
@@ -1456,7 +1469,8 @@ def main(argv: list[str] | None = None) -> int:
             tp = f"{r.thinking_pct}%" if r.thinking_pct is not None else "—"
             print(
                 f"{r.label_cmp:24} score={s:>5}  coût=${r.cout:>5.2f}  "
-                f"{r.duree_s / 60:>5.1f}min  out={r.output:>6}  think={tp:>5}  notes={len(r.notes)}/6"
+                f"{r.duree_s / 60:>5.1f}min  out={r.output:>6}  "
+                f"think={tp:>5}  notes={len(r.notes)}/6"
             )
         return 0
 

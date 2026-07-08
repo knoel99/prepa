@@ -24,12 +24,12 @@ class JetonsTests(TestCase):
     def test_provision_dote_offre_gratuite_et_jetons(self):
         ab = self.user.abonnement
         self.assertEqual(ab.offre.code, "gratuit")
-        self.assertEqual(self.user.portefeuille.solde, 20)   # cf. seed
+        self.assertEqual(self.user.portefeuille.solde, 20)  # cf. seed
         # Un mouvement de crédit initial est journalisé.
         self.assertEqual(Mouvement.objects.filter(delta=20).count(), 1)
 
     def test_provision_idempotente(self):
-        services.provisionner(self.user)   # 2e appel : ne recharge pas
+        services.provisionner(self.user)  # 2e appel : ne recharge pas
         self.assertEqual(self.user.portefeuille.solde, 20)
         self.assertEqual(Portefeuille.objects.count(), 1)
 
@@ -48,12 +48,12 @@ class JetonsTests(TestCase):
         self.assertEqual(self.user.portefeuille.solde, 20)
 
     def test_appliquer_offre_reinitialise_le_solde_non_cumulable(self):
-        services.consommer(self.user, 5, motif="tuteur_message")   # 15
+        services.consommer(self.user, 5, motif="tuteur_message")  # 15
         pro = Offre.objects.get(code="pro")
         services.appliquer_offre(self.user, pro)
         self.user.portefeuille.refresh_from_db()
-        self.assertEqual(self.user.portefeuille.solde, pro.jetons_mensuels)   # 300, pas 315
-        ab = Abonnement.objects.get(user=self.user)   # lecture fraîche (cache OneToOne périmé)
+        self.assertEqual(self.user.portefeuille.solde, pro.jetons_mensuels)  # 300, pas 315
+        ab = Abonnement.objects.get(user=self.user)  # lecture fraîche (cache OneToOne périmé)
         self.assertEqual(ab.offre.code, "pro")
         self.assertEqual(ab.statut, Abonnement.ACTIF)
 
@@ -81,9 +81,7 @@ class WebhookEffetTests(TestCase):
         return sub
 
     def test_appliquer_subscription_active_le_palier_et_recharge(self):
-        stripe_service._appliquer_subscription(
-            self._sub(), statut=Abonnement.ACTIF, recharger=True
-        )
+        stripe_service._appliquer_subscription(self._sub(), statut=Abonnement.ACTIF, recharger=True)
         self.user.abonnement.refresh_from_db()
         self.user.portefeuille.refresh_from_db()
         self.assertEqual(self.user.abonnement.offre.code, "pro")
@@ -92,9 +90,7 @@ class WebhookEffetTests(TestCase):
         self.assertIsNotNone(self.user.abonnement.periode_fin)
 
     def test_resilier_revient_au_gratuit(self):
-        stripe_service._appliquer_subscription(
-            self._sub(), statut=Abonnement.ACTIF, recharger=True
-        )
+        stripe_service._appliquer_subscription(self._sub(), statut=Abonnement.ACTIF, recharger=True)
         stripe_service._resilier(self._sub())
         self.user.abonnement.refresh_from_db()
         self.assertEqual(self.user.abonnement.offre.code, "gratuit")

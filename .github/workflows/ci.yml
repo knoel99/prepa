@@ -1,0 +1,70 @@
+# Intégration continue — qualité Python (moteur + API Django) et build du front Next.js.
+# Tout tourne hors-ligne : aucune clé API n'est requise (les tests utilisent des faux providers).
+name: CI
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Moteur + API Django
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Installer les dépendances
+        run: pip install -e ".[dev,web,providers,ocr,capacite]"
+
+      - name: Lint (ruff check + format)
+        run: |
+          ruff check src apps/api
+          ruff format --check src apps/api
+
+      - name: Tests moteur (pytest)
+        run: pytest
+
+      - name: Tests API Django
+        working-directory: apps/api
+        run: python manage.py test
+
+      - name: Vérification de la config de déploiement
+        working-directory: apps/api
+        env:
+          DJANGO_DEBUG: "false"
+          DJANGO_SECRET_KEY: "cle-factice-ci-uniquement-jamais-en-production-0123456789abcdef"
+          DJANGO_ALLOWED_HOSTS: "ci.example"
+        run: python manage.py check --deploy --fail-level ERROR
+
+  web:
+    name: Front Next.js
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Lint (eslint)
+        run: npm run lint
+
+      - name: Build de production
+        run: npm run build

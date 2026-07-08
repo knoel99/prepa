@@ -12,12 +12,30 @@ import os
 from django.db import migrations
 
 OFFRES = [
-    {"code": "gratuit", "libelle": "Gratuit", "prix_eur": "0", "jetons_mensuels": 20,
-     "stripe_price_id": "", "ordre": 0},
-    {"code": "pro", "libelle": "Pro", "prix_eur": "9.90", "jetons_mensuels": 300,
-     "stripe_price_id": os.getenv("STRIPE_PRICE_PRO", ""), "ordre": 1},
-    {"code": "premium", "libelle": "Premium", "prix_eur": "19.90", "jetons_mensuels": 1000,
-     "stripe_price_id": os.getenv("STRIPE_PRICE_PREMIUM", ""), "ordre": 2},
+    {
+        "code": "gratuit",
+        "libelle": "Gratuit",
+        "prix_eur": "0",
+        "jetons_mensuels": 20,
+        "stripe_price_id": "",
+        "ordre": 0,
+    },
+    {
+        "code": "pro",
+        "libelle": "Pro",
+        "prix_eur": "9.90",
+        "jetons_mensuels": 300,
+        "stripe_price_id": os.getenv("STRIPE_PRICE_PRO", ""),
+        "ordre": 1,
+    },
+    {
+        "code": "premium",
+        "libelle": "Premium",
+        "prix_eur": "19.90",
+        "jetons_mensuels": 1000,
+        "stripe_price_id": os.getenv("STRIPE_PRICE_PREMIUM", ""),
+        "ordre": 2,
+    },
 ]
 
 
@@ -33,7 +51,6 @@ def desemer(apps, schema_editor):
 
 
 class Migration(migrations.Migration):
-
     dependencies = [("billing", "0001_initial")]
 
     operations = [migrations.RunPython(semer, desemer)]

@@ -13,9 +13,12 @@ from django.db import models
 
 class Profile(models.Model):
     FILIERES = [
-        ("MPSI", "MPSI"), ("MP", "MP"),
-        ("PCSI", "PCSI"), ("PC", "PC"),
-        ("PTSI", "PTSI"), ("PT", "PT"),
+        ("MPSI", "MPSI"),
+        ("MP", "MP"),
+        ("PCSI", "PCSI"),
+        ("PC", "PC"),
+        ("PTSI", "PTSI"),
+        ("PT", "PT"),
         ("PSI", "PSI"),
         ("BCPST", "BCPST"),
         ("autre", "Autre"),

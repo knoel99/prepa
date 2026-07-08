@@ -12,14 +12,14 @@ from __future__ import annotations
 
 import json
 
+from billing import services
+from billing.services import JetonsInsuffisants
 from django.conf import settings
 from django.http import JsonResponse, StreamingHttpResponse
 from django.views.decorators.http import require_POST
 from rest_framework import generics
 from rest_framework.permissions import IsAuthenticated
 
-from billing import services
-from billing.services import JetonsInsuffisants
 from prepa.llm import AnthropicProvider
 from prepa.prompts import tutor_system_prompt
 
@@ -64,9 +64,7 @@ def _flux_sse(provider, system, historique, conversation, cout, solde):
     morceaux: list[str] = []
     yield _sse({"type": "debut", "solde": solde})
     try:
-        for delta in provider.stream_chat(
-            historique, system=system, effort=settings.TUTEUR_EFFORT
-        ):
+        for delta in provider.stream_chat(historique, system=system, effort=settings.TUTEUR_EFFORT):
             morceaux.append(delta)
             yield _sse({"type": "delta", "texte": delta})
     except Exception:  # erreur réseau/modèle en cours de flux
@@ -129,5 +127,5 @@ def envoyer_message(request, pk: int):
         content_type="text/event-stream",
     )
     reponse["Cache-Control"] = "no-cache"
-    reponse["X-Accel-Buffering"] = "no"   # pas de tampon proxy → flux immédiat
+    reponse["X-Accel-Buffering"] = "no"  # pas de tampon proxy → flux immédiat
     return reponse

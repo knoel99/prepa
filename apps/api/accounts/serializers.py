@@ -7,13 +7,12 @@ le tout dans une transaction : pas de compte sans plan.
 
 from __future__ import annotations
 
+from billing import services
 from django.contrib.auth.models import User
 from django.contrib.auth.password_validation import validate_password
 from django.db import transaction
 from django.utils import timezone
 from rest_framework import serializers
-
-from billing import services
 
 from .models import Profile
 
@@ -41,7 +40,7 @@ class RegisterSerializer(serializers.Serializer):
             filiere=validated_data.get("filiere", ""),
             rgpd_consent_at=timezone.now(),
         )
-        services.provisionner(user)   # offre gratuite + portefeuille de jetons
+        services.provisionner(user)  # offre gratuite + portefeuille de jetons
         return user
 
 

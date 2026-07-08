@@ -23,13 +23,13 @@ class Offre(models.Model):
 
     GRATUIT = "gratuit"
 
-    code = models.SlugField(max_length=32, unique=True)        # "gratuit", "pro", "premium"
-    libelle = models.CharField(max_length=64)                  # "Pro"
+    code = models.SlugField(max_length=32, unique=True)  # "gratuit", "pro", "premium"
+    libelle = models.CharField(max_length=64)  # "Pro"
     prix_eur = models.DecimalField(max_digits=6, decimal_places=2, default=0)
     jetons_mensuels = models.PositiveIntegerField(default=0)
     stripe_price_id = models.CharField(max_length=64, blank=True)
     actif = models.BooleanField(default=True)
-    ordre = models.PositiveSmallIntegerField(default=0)        # tri d'affichage
+    ordre = models.PositiveSmallIntegerField(default=0)  # tri d'affichage
 
     class Meta:
         ordering = ["ordre", "prix_eur"]
@@ -52,12 +52,14 @@ class Abonnement(models.Model):
     """
 
     ACTIF = "actif"
-    EN_ATTENTE = "en_attente"   # Checkout ouvert, paiement non confirmé
-    IMPAYE = "impaye"           # échec de prélèvement (past_due/unpaid)
+    EN_ATTENTE = "en_attente"  # Checkout ouvert, paiement non confirmé
+    IMPAYE = "impaye"  # échec de prélèvement (past_due/unpaid)
     ANNULE = "annule"
     STATUTS = [
-        (ACTIF, "Actif"), (EN_ATTENTE, "En attente"),
-        (IMPAYE, "Impayé"), (ANNULE, "Annulé"),
+        (ACTIF, "Actif"),
+        (EN_ATTENTE, "En attente"),
+        (IMPAYE, "Impayé"),
+        (ANNULE, "Annulé"),
     ]
 
     user = models.OneToOneField(
@@ -82,7 +84,7 @@ class Portefeuille(models.Model):
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="portefeuille"
     )
     solde = models.PositiveIntegerField(default=0)
-    recharge_le = models.DateTimeField(null=True, blank=True)   # dernière recharge
+    recharge_le = models.DateTimeField(null=True, blank=True)  # dernière recharge
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -96,8 +98,8 @@ class Mouvement(models.Model):
     portefeuille = models.ForeignKey(
         Portefeuille, on_delete=models.CASCADE, related_name="mouvements"
     )
-    delta = models.IntegerField()                # négatif = consommation, positif = recharge
-    motif = models.CharField(max_length=64)      # "tuteur_message", "recharge_pro", …
+    delta = models.IntegerField()  # négatif = consommation, positif = recharge
+    motif = models.CharField(max_length=64)  # "tuteur_message", "recharge_pro", …
     solde_apres = models.PositiveIntegerField()
     created_at = models.DateTimeField(auto_now_add=True)
 

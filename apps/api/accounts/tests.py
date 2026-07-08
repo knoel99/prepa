@@ -11,10 +11,15 @@ from django.test import TestCase
 
 class AuthTests(TestCase):
     def test_inscription_cree_profil_et_dote_les_jetons(self):
-        r = self.client.post("/api/auth/register/", {
-            "username": "lea", "email": "lea@exemple.fr",
-            "password": "motdepasse-solide-42", "filiere": "MP",
-        })
+        r = self.client.post(
+            "/api/auth/register/",
+            {
+                "username": "lea",
+                "email": "lea@exemple.fr",
+                "password": "motdepasse-solide-42",
+                "filiere": "MP",
+            },
+        )
         self.assertEqual(r.status_code, 201)
         self.assertEqual(r.json()["filiere"], "MP")
         user = User.objects.get(username="lea")
@@ -33,7 +38,9 @@ class AuthTests(TestCase):
     def test_connexion_deconnexion(self):
         User.objects.create_user("max", password="motdepasse-solide-42")
         self.assertEqual(
-            self.client.post("/api/auth/login/", {"username": "max", "password": "faux"}).status_code,
+            self.client.post(
+                "/api/auth/login/", {"username": "max", "password": "faux"}
+            ).status_code,
             401,
         )
         r = self.client.post(

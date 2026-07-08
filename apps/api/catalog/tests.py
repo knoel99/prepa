@@ -12,7 +12,7 @@ from pathlib import Path
 from django.core.management import call_command
 from django.test import TestCase
 
-from catalog.models import GeneratedCopy, ExamContext
+from catalog.models import ExamContext, GeneratedCopy
 
 
 class ModelTests(TestCase):
@@ -56,7 +56,9 @@ class ApiTests(TestCase):
             has_sujet=True,
             has_rapport=True,
         )
-        GeneratedCopy.objects.create(epreuve=cls.ep_a, provider="opus", model="m", contenu="# copie")
+        GeneratedCopy.objects.create(
+            epreuve=cls.ep_a, provider="opus", model="m", contenu="# copie"
+        )
         # Copie non publiée : ne doit pas fuiter dans le détail.
         GeneratedCopy.objects.create(
             epreuve=cls.ep_a,

@@ -96,7 +96,8 @@ sera recalculé en aval à partir de tes six notes : ne le calcule pas toi-même
    télégraphique ; concis sans perdre en précision ; français correct.
 """
 
-_CRITERE_FIDELITE = r"""7. Fidélité au rapport du jury — notée À PART sur 10, hors score qualité : les attendus,
+_CRITERE_FIDELITE = r"""7. Fidélité au rapport du jury — notée À PART sur 10,
+   hors score qualité : les attendus,
    méthodes valorisées et mises en garde du rapport fourni sont repris et exacts ; toute
    statistique ou remarque attribuée au jury est traçable dans ce rapport, jamais
    inventée.

@@ -24,7 +24,7 @@ import time
 import anthropic
 
 from .. import config
-from .base import Document, GenerationResult, _MAX_PARTIES, _RELANCE
+from .base import _MAX_PARTIES, _RELANCE, Document, GenerationResult
 
 # Repérage des questions : en-têtes de la copie et lignes du tableau d'audit.
 _Q_COPIE = re.compile(r"##\s*Question\s+([0-9]+[a-zA-Z]?)")

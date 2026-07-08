@@ -242,7 +242,8 @@ def ecrire_rapport(agg: dict) -> Path:
         "",
         "## Tableau de bord (générations)",
         "",
-        "| modèle | niveau | effort | sortie (tok) | parties | stop | Q | coût | durée | qualité /10 |",
+        "| modèle | niveau | effort | sortie (tok) | parties | stop "
+        "| Q | coût | durée | qualité /10 |",
         "|---|---|---|--:|:--:|---|:--:|--:|--:|:--:|",
     ]
     for r in agg["runs"]:

@@ -45,10 +45,12 @@ help:
 	@echo "    make install               Installe/ met à jour les dépendances Python (éditable)"
 	@echo ""
 	@echo "  Qualité"
-	@echo "    make lint                  Ruff (check + format --check) + eslint web"
+	@echo "    make lint                  Ruff (check + format --check, src + apps/api) + eslint web"
 	@echo "    make format fmt            Ruff format (en place)"
 	@echo "    make test                  pytest (tests purs hors-ligne)"
+	@echo "    make test-api              Tests Django (apps/api)"
 	@echo "    make check                 lint + test"
+	@echo "    make ci                    Reproduit la CI GitHub Actions en local"
 	@echo ""
 	@echo "  Moteur prepa (CLI)"
 	@echo "    make prepa ARGS=\"...\"      Lance prepa avec arguments (ex: make prepa ARGS=\"corpus --status\")"
@@ -129,23 +131,32 @@ setup: venv copy-env install web-install
 
 .PHONY: lint
 lint:
-	$(RUFF) check src
-	$(RUFF) format --check src
-	@echo "✓ Ruff OK (src)"
-	@(cd $(WEB_DIR) && npm run lint) || true
+	$(RUFF) check src $(API_DIR)
+	$(RUFF) format --check src $(API_DIR)
+	@echo "✓ Ruff OK (src + apps/api)"
+	(cd $(WEB_DIR) && npm run lint)
 
 .PHONY: format fmt
 format fmt:
-	$(RUFF) format src
+	$(RUFF) format src $(API_DIR)
 	@echo "✓ Formatage appliqué"
 
 .PHONY: test
 test:
 	$(PYTHON) -m pytest -q
 
+.PHONY: test-api
+test-api:
+	(cd $(API_DIR) && $(PYTHON) manage.py test)
+
 .PHONY: check
 check: lint test
 	@echo "✓ check terminé"
+
+# Reproduit localement le workflow GitHub Actions (.github/workflows/ci.yml).
+.PHONY: ci
+ci: lint test test-api web-build
+	@echo "✓ CI locale verte (lint + pytest + tests Django + build web)"
 
 # =============================================================================
 # MOTEUR PREPA (CLI)
