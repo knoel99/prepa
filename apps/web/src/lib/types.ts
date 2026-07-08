@@ -6,8 +6,16 @@ export interface EpreuveList {
   annee: number;
   has_sujet: boolean;
   has_rapport: boolean;
+  has_sujet_markdown: boolean;
+  has_rapport_markdown: boolean;
   nb_copies: number;
   has_corrige: boolean;
+}
+
+export interface DocumentMarkdown {
+  nom: string;
+  type: "sujet" | "rapport" | "programme";
+  contenu: string;
 }
 
 export interface CopieDetail {
@@ -23,14 +31,7 @@ export interface CopieDetail {
   meta: Record<string, unknown>;
 }
 
-export interface EpreuveDetail {
-  slug: string;
-  concours: string;
-  filiere: string;
-  matiere: string;
-  annee: number;
-  has_sujet: boolean;
-  has_rapport: boolean;
+export interface EpreuveDetail extends EpreuveList {
   copies: CopieDetail[];
 }
 

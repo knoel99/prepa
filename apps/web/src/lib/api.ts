@@ -1,4 +1,4 @@
-import type { ApiError, EpreuveDetail, EpreuveList, Paginated } from "./types";
+import type { ApiError, DocumentMarkdown, EpreuveDetail, EpreuveList, Paginated } from "./types";
 
 function baseUrl(): string {
   if (typeof window !== "undefined") return "/api";
@@ -56,6 +56,27 @@ export async function detailEpreuve(slug: string): Promise<EpreuveDetail> {
     next: { revalidate: 60 },
   });
   return parseJson(r);
+}
+
+async function documentMarkdown(
+  slug: string,
+  type: "sujet" | "rapport",
+): Promise<DocumentMarkdown | null> {
+  const r = await fetch(`${baseUrl()}/catalog/epreuves/${slug}/${type}/markdown`, {
+    next: { revalidate: 300 },
+  });
+  if (r.status === 404) return null;
+  return parseJson(r);
+}
+
+/** Source Markdown/LaTeX du sujet (null si non ingérée — repli PDF côté page). */
+export function sujetMarkdown(slug: string): Promise<DocumentMarkdown | null> {
+  return documentMarkdown(slug, "sujet");
+}
+
+/** Source Markdown/LaTeX du rapport de jury (null si non ingérée). */
+export function rapportMarkdown(slug: string): Promise<DocumentMarkdown | null> {
+  return documentMarkdown(slug, "rapport");
 }
 
 export { ApiException };

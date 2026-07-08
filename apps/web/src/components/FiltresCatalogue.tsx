@@ -1,8 +1,9 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
-const CONCOURS = ["X-ENS", "X", "ENS"];
+const CONCOURS = ["X-ENS", "X", "ENS", "Démo"];
 const FILIERES = ["MP", "PC", "PT"];
 const MATIERES = ["Maths A", "Maths B", "Physique", "Informatique A"];
 
@@ -12,17 +13,39 @@ const selectClass =
 export function FiltresCatalogue() {
   const router = useRouter();
   const sp = useSearchParams();
-  const actifs = ["concours", "filiere", "matiere", "annee"].some((k) => sp.get(k));
+  const actifs = ["concours", "filiere", "matiere", "annee", "q"].some((k) => sp.get(k));
+
+  // Recherche libre, débouncée (300 ms) pour ne pas naviguer à chaque frappe.
+  const [recherche, setRecherche] = useState(sp.get("q") ?? "");
+  const debounce = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => {
+    if (debounce.current) clearTimeout(debounce.current);
+  }, []);
 
   function maj(cle: string, valeur: string) {
     const p = new URLSearchParams(sp.toString());
     if (valeur) p.set(cle, valeur);
     else p.delete(cle);
+    p.delete("page"); // tout changement de filtre revient à la première page
     router.push(`/epreuves?${p.toString()}`);
+  }
+
+  function majRecherche(valeur: string) {
+    setRecherche(valeur);
+    if (debounce.current) clearTimeout(debounce.current);
+    debounce.current = setTimeout(() => maj("q", valeur.trim()), 300);
   }
 
   return (
     <div className="flex flex-wrap items-center gap-3">
+      <input
+        type="search"
+        placeholder="Rechercher (matière, concours, année)…"
+        className={`${selectClass} w-64 max-w-full`}
+        value={recherche}
+        onChange={(e) => majRecherche(e.target.value)}
+        aria-label="Recherche"
+      />
       <span className="eyebrow mr-1">Filtrer</span>
       <select
         className={selectClass}
@@ -75,7 +98,10 @@ export function FiltresCatalogue() {
       {actifs && (
         <button
           type="button"
-          onClick={() => router.push("/epreuves")}
+          onClick={() => {
+            setRecherche("");
+            router.push("/epreuves");
+          }}
           className="mono text-[0.75rem] text-marge hover:underline"
         >
           Réinitialiser ✕

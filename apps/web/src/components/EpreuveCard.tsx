@@ -83,7 +83,7 @@ export function EpreuveCard({ ep }: { ep: EpreuveList }) {
         />
         <Piece
           label={labelCopie}
-          href={`/epreuves/${ep.slug}#corrige`}
+          href={`/epreuves/${ep.slug}`}
           fleche="→"
           accent={ep.has_corrige}
           disponible={aCopie}

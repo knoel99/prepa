@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { detailEpreuve } from "@/lib/api";
-import { CopieSelector } from "@/components/CopieSelector";
+import { detailEpreuve, rapportMarkdown, sujetMarkdown } from "@/lib/api";
+import { EpreuveTabs } from "@/components/EpreuveTabs";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -10,12 +10,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   try {
     const ep = await detailEpreuve(slug);
-    const label = ep.copies.some((c) => c.type === "corrigé")
-      ? "Corrigé"
-      : "Copie IA";
+    const label = ep.has_corrige ? "Corrigé" : "Sujet et copie IA";
     return {
       title: `${label} ${ep.matiere} ${ep.concours} ${ep.annee}`,
-      description: `${label} ${ep.matiere}, filière ${ep.filiere}, session ${ep.annee}.`,
+      description:
+        `${ep.matiere} ${ep.concours} ${ep.annee}, filière ${ep.filiere} : sujet, ` +
+        "rapport de jury et corrigé IA — en PDF et en Markdown/LaTeX copiable.",
       alternates: { canonical: `/epreuves/${slug}` },
     };
   } catch {
@@ -32,7 +32,12 @@ export default async function PageEpreuve({ params }: Props) {
     notFound();
   }
 
-  const corrige = ep.copies.some((c) => c.type === "corrigé");
+  // Les sources Markdown sont chargées côté serveur, en parallèle : la page arrive
+  // complète, les onglets basculent ensuite sans aucune requête.
+  const [sujetMd, rapportMd] = await Promise.all([
+    ep.has_sujet_markdown ? sujetMarkdown(slug) : Promise.resolve(null),
+    ep.has_rapport_markdown ? rapportMarkdown(slug) : Promise.resolve(null),
+  ]);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -54,7 +59,7 @@ export default async function PageEpreuve({ params }: Props) {
       </Link>
 
       {/* En-tête de l'épreuve */}
-      <header className="mt-4 flex flex-wrap items-end justify-between gap-6 border-b border-rule pb-6">
+      <header className="mt-4 flex flex-wrap items-end justify-between gap-6 pb-6">
         <div>
           <p className="eyebrow">
             {ep.concours} · {ep.filiere} · session {ep.annee}
@@ -62,18 +67,21 @@ export default async function PageEpreuve({ params }: Props) {
           <h1 className="mt-2 font-serif text-4xl font-medium tracking-tight text-ink">
             {ep.matiere}
           </h1>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {ep.has_sujet && <span className="chip">Sujet référencé</span>}
-            {ep.has_rapport && <span className="chip chip--jury">Rapport de jury</span>}
-            {corrige && <span className="chip chip--marge">Corrigé disponible</span>}
-          </div>
+          <p className="mt-2 max-w-xl text-sm text-ink-2">
+            Chaque document se lit dans la page (LaTeX rendu), se copie en Markdown en un
+            clic, et reste disponible en PDF.
+          </p>
         </div>
       </header>
 
-      {/* La copie */}
-      <div className="mt-10">
-        <CopieSelector copies={ep.copies} />
-      </div>
+      <EpreuveTabs
+        slug={ep.slug}
+        sujetMd={sujetMd?.contenu ?? null}
+        rapportMd={rapportMd?.contenu ?? null}
+        hasSujetPdf={ep.has_sujet}
+        hasRapportPdf={ep.has_rapport}
+        copies={ep.copies}
+      />
     </div>
   );
 }
