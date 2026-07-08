@@ -1,7 +1,7 @@
-# apps/api — API de consultation `prepa` (Django)
+# apps/api — API de consultation de La Belle Copie (Django)
 
-Surcouche web du moteur `prepa`, **en lecture seule et publique**. Le moteur
-(sous `src/prepa/`) génère les copies IA hors-ligne ; une pipeline d'ingestion
+Surcouche web du moteur `bellecopie`, **en lecture seule et publique**. Le moteur
+(sous `src/bellecopie/`) génère les copies IA hors-ligne ; une pipeline d'ingestion
 indépendante pousse documents et copies en base ; cette API les **sert**.
 Ni comptes, ni paiement, ni appel IA.
 
@@ -16,7 +16,7 @@ apps/api/
 
 - **`catalog`** — trois modèles. `ExamContext` = une épreuve (concours × filière ×
   matière × année), identifiée par le `slug` canonique du moteur
-  (`prepa.corpus.index.slug`). `GeneratedCopy` = une copie Markdown rattachée à une
+  (`bellecopie.corpus.index.slug`). `GeneratedCopy` = une copie Markdown rattachée à une
   épreuve ; `avec_rapport_jury=True` ⇒ c'est un *corrigé* (doctrine « deux termes » du
   CLAUDE.md racine). `Document` = sujet ou rapport de jury **stocké en base** : PDF
   (`BinaryField`, servi avec ETag/304) et Markdown (OCR) — plus de dépendance au

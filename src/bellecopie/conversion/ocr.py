@@ -74,7 +74,7 @@ def to_markdown(pdf: Path, force: bool = False, model: str | None = None) -> Pat
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
-        prog="prepa convert",
+        prog="bellecopie convert",
         description="OCR de PDF (programmes…) en Markdown via Mistral OCR.",
     )
     ap.add_argument("source", nargs="?", type=Path, help="PDF à convertir (mode fichier unique)")

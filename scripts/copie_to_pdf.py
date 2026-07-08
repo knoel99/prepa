@@ -86,7 +86,7 @@ def main() -> int:
         sources = args.sources
     else:
         # Copies courantes (copie_*) + héritées (corrige_*), hors fichiers d'audit (analyse_*).
-        from prepa.config import COPIES_DIR
+        from bellecopie.config import COPIES_DIR
         d = COPIES_DIR
         sources = sorted(p for pfx in ("copie_", "corrige_") for p in d.glob(f"{pfx}*.md"))
     if not sources:

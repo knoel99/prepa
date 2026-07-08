@@ -3,14 +3,14 @@
 *Mesures initiales 2026-06-13. **Révisé 2026-06-15** (voir bannière). Chiffres :
 `data/generated/copies/copie_*.meta.json` (génération) et
 `data/generated/evaluations/evaluation_*_juge-opus.json` (notation). Graphiques :
-`../data/generated/graphiques/*.png` (`prepa graphiques`). Barème détaillé : [`BAREME.md`](BAREME.md).*
+`../data/generated/graphiques/*.png` (`bellecopie graphiques`). Barème détaillé : [`BAREME.md`](BAREME.md).*
 
 > ## ⚠️ Révision 2026-06-15 — une partie des chiffres est à régénérer
 >
 > Deux changements de **base documentaire** invalident les résultats `annales` et `jury` ci-dessous :
 > 1. **Annales Maths A 2010–2021 téléchargées** (11 années, sujets + rapports). Le niveau `annales`
 >    n'est **plus ≡ `programme`** : il injecte désormais 11 ans d'annales antérieures (≈ 104 pages,
->    ~355 k tokens). Voir `prepa corpus --status --only annales/x-ens_mp_maths`.
+>    ~355 k tokens). Voir `bellecopie corpus --status --only annales/x-ens_mp_maths`.
 > 2. **Niveau `jury` rendu cumulatif** (`benchmark/levels.py`) : annales antérieures **+** rapport du
 >    jury, conformément à la légende de l'échelle (et non plus rapport seul).
 >
@@ -25,8 +25,8 @@
 
 ## Contexte
 
-- **Notation absolue** par `prepa evaluer` (**barème 6+1 /20**), copies **anonymisées** (le juge ne
-  voit ni le modèle ni la configuration). Remplace l'ancienne comparaison par paires (`prepa comparer`).
+- **Notation absolue** par `bellecopie evaluer` (**barème 6+1 /20**), copies **anonymisées** (le juge ne
+  voit ni le modèle ni la configuration). Remplace l'ancienne comparaison par paires (`bellecopie comparer`).
 - **Graphiques** rebranchés sur `evaluation_*.json` (score /20, fidélité en axe séparé). Deux
   expériences héritées : **sweep d'effort** (Opus, figures `01`–`07`) et **sweep de capacité × niveau**
   (Haiku/Sonnet/Opus × touriste–jury, figures `08`–`10`).
@@ -43,7 +43,7 @@
   Plus une **note jury /20** (note simulée au concours). Doctrine complète : [`BAREME.md`](BAREME.md).
 - **Juge** : `opus` (`claude-opus-4-8`), `--effort high`, copies anonymisées.
 - **Échelle de préparation de l'« IA-candidat »** : quatre paliers **cumulatifs** (chacun reprend le
-  précédent et ajoute un cran). Documents injectés à la **génération** (`prepa copie`) : **Sys** =
+  précédent et ajoute un cran). Documents injectés à la **génération** (`bellecopie copie`) : **Sys** =
   prompt système, **Prog** = programmes MPSI+MP, **Suj** = sujet, **Ann** = annales antérieures,
   **Rap** = rapport du jury.
 

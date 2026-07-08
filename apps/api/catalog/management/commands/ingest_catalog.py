@@ -2,13 +2,13 @@
 
 Pont entre le moteur (fichiers `data/generated/copies/`) et le SaaS (Postgres). Lit les
 métadonnées jumelles `copie_<slug>_<provider>.meta.json` (et l'ancien préfixe
-`corrige_…` pour rétro-compatibilité) écrites par `prepa.generation.copy._ecrire_meta`,
-rapproche chaque copie de son épreuve via le `slug` canonique (`prepa.corpus.index.slug`),
+`corrige_…` pour rétro-compatibilité) écrites par `bellecopie.generation.copy._ecrire_meta`,
+rapproche chaque copie de son épreuve via le `slug` canonique (`bellecopie.corpus.index.slug`),
 et upsert `ExamContext` + `GeneratedCopy`.
 
 Réexécutable : un même (épreuve, provider) est mis à jour, pas dupliqué.
 
-    python manage.py ingest_catalog                 # depuis prepa.config.COPIES_DIR
+    python manage.py ingest_catalog                 # depuis bellecopie.config.COPIES_DIR
     python manage.py ingest_catalog --dir /chemin   # répertoire explicite
     python manage.py ingest_catalog --dry-run       # n'écrit rien, affiche le plan
 """
@@ -32,7 +32,7 @@ class Command(BaseCommand):
             "--dir",
             type=Path,
             default=None,
-            help="répertoire des copies (défaut : prepa.config.COPIES_DIR)",
+            help="répertoire des copies (défaut : bellecopie.config.COPIES_DIR)",
         )
         parser.add_argument(
             "--dry-run",
@@ -43,13 +43,13 @@ class Command(BaseCommand):
     def handle(self, *args, **options) -> None:
         repertoire: Path | None = options["dir"]
         if repertoire is None:
-            from prepa import config  # import différé : dépend du package moteur installé
+            from bellecopie import config  # import différé : dépend du package moteur installé
 
             repertoire = config.COPIES_DIR
         if not repertoire.exists():
             raise CommandError(f"Répertoire introuvable : {repertoire}")
 
-        from prepa.corpus.index import slug as canonical_slug
+        from bellecopie.corpus.index import slug as canonical_slug
 
         # Préfixe courant « copie_ » + ancien « corrige_ » (rétro-compatibilité), sans doublon.
         metas, vus = [], set()

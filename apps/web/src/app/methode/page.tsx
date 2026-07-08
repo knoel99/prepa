@@ -3,7 +3,7 @@ import Link from "next/link";
 export const metadata = {
   title: "La méthode",
   description:
-    "Comment prepa choisit ce qu'il publie : quatre paliers de préparation, un banc d'essai qui départage les modèles d'IA, et un seul corrigé retenu par épreuve — le meilleur au coût le plus juste.",
+    "Comment La Belle Copie choisit ce qu'elle publie : quatre paliers de préparation, un banc d'essai qui départage les modèles d'IA, et un seul corrigé retenu par épreuve — le meilleur au coût le plus juste.",
   alternates: { canonical: "/methode" },
 };
 

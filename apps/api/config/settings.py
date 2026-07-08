@@ -1,4 +1,4 @@
-"""Configuration Django du site de consultation prepa.
+"""Configuration Django du site de consultation La Belle Copie.
 
 Lecture intégrale par variables d'environnement (12-factor), avec des replis sûrs pour
 le développement local (SQLite, SECRET_KEY de dev). En production sur Render, fournir

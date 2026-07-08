@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "prepa"
+name = "bellecopie"
 version = "0.1.0"
 description = "Génération de corrigés détaillés de sujets de concours, ancrés sur les rapports de jury et les programmes officiels."
 readme = "README.md"
@@ -17,8 +17,8 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["ruff>=0.6", "pytest>=8.0"]
-ocr = ["mistralai>=1.5", "pypdf>=4.0"]   # conversion PDF → MD (prepa.conversion)
-viz = ["matplotlib>=3.7"]                # figures de campagne (prepa.benchmark.graphiques)
+ocr = ["mistralai>=1.5", "pypdf>=4.0"]   # conversion PDF → MD (bellecopie.conversion)
+viz = ["matplotlib>=3.7"]                # figures de campagne (bellecopie.benchmark.graphiques)
 web = [                                  # site de consultation : apps/api/ (Django) sert le catalogue
     "django>=5.0",
     "djangorestframework>=3.15",
@@ -26,16 +26,18 @@ web = [                                  # site de consultation : apps/api/ (Dja
     "gunicorn>=22.0",
     "whitenoise>=6.7",
 ]
-capacite = ["sympy>=1.12"]               # grading symbolique/numérique (prepa.benchmark.capacite)
+capacite = ["sympy>=1.12"]               # grading symbolique/numérique (bellecopie.benchmark.capacite)
 # Fournisseurs compatibles OpenAI (openai, gemini, mistral, deepseek, zai, nvidia, kimi).
 # Le SDK `openai` les atteint tous via base_url ; les PDF passent par l'OCR (extra `ocr`).
 providers = ["openai>=1.66", "mistralai>=1.5", "pypdf>=4.0"]
 
 [project.scripts]
-prepa = "prepa.cli:main"
+bellecopie = "bellecopie.cli:main"
+# Alias de transition (anciennement `prepa`) — même CLI sous l'ancien nom.
+prepa = "bellecopie.cli:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/prepa"]
+packages = ["src/bellecopie"]
 
 [tool.ruff]
 line-length = 100
@@ -46,7 +48,7 @@ src = ["src"]
 select = ["E", "F", "I", "UP", "B", "SIM"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["prepa"]
+known-first-party = ["bellecopie"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

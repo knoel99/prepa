@@ -5,9 +5,9 @@ en dur**. Ajoutez une génération (`copies/copie_*.meta.json`) ou une comparais
 (`evaluations/comparaison_*.json`), relancez, les figures se mettent à jour toutes seules.
 
 ```bash
-prepa graphiques            # (re)génère toutes les figures ici
-prepa graphiques --list     # tableau texte des runs détectés
-prepa graphiques --no-api    # sans count_tokens (cache / campagne.json)
+bellecopie graphiques            # (re)génère toutes les figures ici
+bellecopie graphiques --list     # tableau texte des runs détectés
+bellecopie graphiques --no-api    # sans count_tokens (cache / campagne.json)
 ```
 
 ## Figures

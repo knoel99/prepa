@@ -14,7 +14,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# Racine du dépôt (deux niveaux au-dessus de ce fichier : src/prepa/config.py -> repo).
+# Racine du dépôt (deux niveaux au-dessus de ce fichier : src/bellecopie/config.py -> repo).
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -56,17 +56,23 @@ BAREME = DOCS_DIR / "BAREME.md"
 # Une épreuve d'année <= MILLESIME_BASCULE utilise le programme 2013 ; au-delà, le 2021.
 MILLESIME_BASCULE = 2022
 
+
+def env_projet(suffixe: str, defaut: str | None = None) -> str | None:
+    """Variable BELLECOPIE_<suffixe>, avec repli sur l'ancien préfixe PREPA_<suffixe>."""
+    return os.getenv(f"BELLECOPIE_{suffixe}") or os.getenv(f"PREPA_{suffixe}", defaut)
+
+
 # Modèles par défaut (surchargés par .env).
-ANTHROPIC_MODEL = os.getenv("PREPA_ANTHROPIC_MODEL", "claude-opus-4-8")
-FABLE_MODEL = os.getenv("PREPA_FABLE_MODEL", "claude-fable-5")
-SONNET_MODEL = os.getenv("PREPA_SONNET_MODEL", "claude-sonnet-4-6")
-HAIKU_MODEL = os.getenv("PREPA_HAIKU_MODEL", "claude-haiku-4-5")
-MISTRAL_OCR_MODEL = os.getenv("PREPA_MISTRAL_OCR_MODEL", "mistral-ocr-latest")
+ANTHROPIC_MODEL = env_projet("ANTHROPIC_MODEL", "claude-opus-4-8")
+FABLE_MODEL = env_projet("FABLE_MODEL", "claude-fable-5")
+SONNET_MODEL = env_projet("SONNET_MODEL", "claude-sonnet-4-6")
+HAIKU_MODEL = env_projet("HAIKU_MODEL", "claude-haiku-4-5")
+MISTRAL_OCR_MODEL = env_projet("MISTRAL_OCR_MODEL", "mistral-ocr-latest")
 
 # Fournisseurs compatibles OpenAI : trois paliers (small/medium/large) par distributeur,
-# définis dans le registre `src/prepa/llm/openai_compat.py` (base_url, clés, tarifs, modes
-# de réflexion). Chaque modèle de palier est surchargeable par PREPA_MODEL_<PROVIDER>_<TIER>
-# (ex. PREPA_MODEL_OPENAI_LARGE=gpt-5.5-pro).
+# définis dans le registre `src/bellecopie/llm/openai_compat.py` (base_url, clés, tarifs, modes
+# de réflexion). Chaque modèle de palier est surchargeable par BELLECOPIE_MODEL_<PROVIDER>_<TIER>
+# (ex. BELLECOPIE_MODEL_OPENAI_LARGE=gpt-5.5-pro ; ancien préfixe PREPA_ accepté en repli).
 
 
 def require_env(name: str) -> str:

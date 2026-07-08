@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Génère les copies IA (corrigés, rapport du jury injecté) des épreuves ENS (Maths C/D).
-# Prérequis : `prepa` installé (pip install -e .) et ANTHROPIC_API_KEY dans .env.
+# Prérequis : `bellecopie` installé (pip install -e .) et ANTHROPIC_API_KEY dans .env.
 # Usage : bash scripts/generer_copies_ens.sh [--provider opus] [--effort high]
 set -euo pipefail
 
@@ -37,7 +37,7 @@ run_ens() {
   fi
   echo
   echo "=== ENS $MATIERE $ANNEE ==="
-  prepa copie \
+  bellecopie copie \
     --sujet     "$SUJET_PATH" \
     --rapport   "$RAPPORT_PATH" \
     --programme "$PROG_MPSI" \

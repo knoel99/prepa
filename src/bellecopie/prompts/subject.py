@@ -143,7 +143,7 @@ def subject_user_instructions(
     """La tâche de génération de sujet, placée en fin de message utilisateur.
 
     consignes : lignes spécifiques à l'épreuve (statut, durée, thèmes à éviter…),
-    fournies par l'orchestrateur (prepa.generation.subject).
+    fournies par l'orchestrateur (bellecopie.generation.subject).
     """
     specs: list[str] = list(consignes or [])
     if themes:

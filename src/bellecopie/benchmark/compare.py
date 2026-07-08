@@ -233,7 +233,7 @@ def _parse_copie(valeur: str) -> tuple[str, Path]:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(
-        prog="prepa comparer",
+        prog="bellecopie comparer",
         description="Juge et compare deux copies d'une même épreuve (qualité des modèles).",
     )
     p.add_argument("--sujet", type=Path, required=True)

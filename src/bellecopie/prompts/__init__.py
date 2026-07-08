@@ -6,7 +6,7 @@
 - prompts.tutor  : tuteur conversationnel (plan payant du SaaS).
 
 Les symboles principaux sont ré-exportés ici pour un accès direct
-(`from prepa import prompts; prompts.system_prompt(...)`).
+(`from bellecopie import prompts; prompts.system_prompt(...)`).
 """
 
 from __future__ import annotations

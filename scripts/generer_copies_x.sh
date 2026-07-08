@@ -3,14 +3,14 @@
 #
 # Lanceur mince : il boucle sur années × matières et délègue TOUT au package —
 # résolution sujet/rapport/programme et sélection du millésime sont faites par
-# `prepa copie --niveau jury` (corpus.index + corpus.millesime). Les épreuves dont le
+# `bellecopie copie --niveau jury` (corpus.index + corpus.millesime). Les épreuves dont le
 # sujet ou le rapport manque sont sautées proprement (message [skip]).
 #
 # Au niveau « jury » (rapport du jury injecté), la copie produite est un corrigé ; aux
 # autres niveaux, c'est une copie IA. Le fichier est toujours préfixé « copie_ » ; sa
 # nature est portée par la méta (champ "type").
 #
-# Prérequis : `prepa` installé (pip install -e .) et ANTHROPIC_API_KEY dans .env.
+# Prérequis : `bellecopie` installé (pip install -e .) et ANTHROPIC_API_KEY dans .env.
 # Usage :
 #   bash scripts/generer_copies_x.sh                       # tout ce qui est disponible
 #   bash scripts/generer_copies_x.sh --matiere "Maths A"   # filtre par matière
@@ -44,7 +44,7 @@ for MATIERE in "${MATIERES[@]}"; do
     [[ -n "$FILTRE_ANNEE" && "$FILTRE_ANNEE" != "$ANNEE" ]] && continue
     echo
     echo "=== X $MATIERE $ANNEE (niveau $NIVEAU) ==="
-    prepa copie --niveau "$NIVEAU" \
+    bellecopie copie --niveau "$NIVEAU" \
       --concours "X-ENS" --filiere MP --matiere "$MATIERE" --annee "$ANNEE" \
       --provider "$PROVIDER" --effort "$EFFORT"
   done
@@ -52,4 +52,4 @@ done
 
 echo
 echo "Terminé. Copies dans data/generated/copies/."
-echo "Fichiers manquants : lancer d'abord  prepa corpus  puis  prepa convert --batch"
+echo "Fichiers manquants : lancer d'abord  bellecopie corpus  puis  bellecopie convert --batch"

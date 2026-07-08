@@ -24,7 +24,7 @@ export function NavBar() {
       <nav className="mx-auto flex max-w-5xl items-center justify-between gap-6 px-4 py-3">
         <Link href="/" className="group flex items-baseline gap-1.5">
           <span className="font-serif text-xl font-semibold tracking-tight text-ink">
-            prepa
+            La Belle Copie
           </span>
           <span className="mono text-[0.6rem] uppercase tracking-[0.2em] text-marge">
             X·ENS

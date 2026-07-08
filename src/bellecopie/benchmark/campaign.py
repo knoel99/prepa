@@ -1,6 +1,6 @@
 """Campagne de benchmark : matrice modèle × niveau de connaissance × effort.
 
-Pour une épreuve cible, génère une copie IA par configuration (via `prepa copie
+Pour une épreuve cible, génère une copie IA par configuration (via `bellecopie copie
 --niveau`), puis compare les niveaux entre eux (juge anonymisé) et agrège un rapport.
 
 Les générations indépendantes tournent en parallèle (vagues bornées par MAXPAR ; le SDK
@@ -8,9 +8,9 @@ retente les 429). Barrière entre génération et comparaison (les comparaisons 
 copies produites).
 
 Usage :
-  python -m prepa.benchmark.campaign            # lance la campagne (défaut : X-ENS Maths A 2022)
-  python -m prepa.benchmark.campaign --plan     # affiche la matrice sans rien exécuter
-  python -m prepa.benchmark.campaign --rapport-seul   # ré-agrège depuis les fichiers produits
+  python -m bellecopie.benchmark.campaign          # lance la campagne (défaut : X-ENS Maths A 2022)
+  python -m bellecopie.benchmark.campaign --plan     # affiche la matrice sans rien exécuter
+  python -m bellecopie.benchmark.campaign --rapport-seul   # ré-agrège depuis les fichiers produits
 """
 
 from __future__ import annotations
@@ -105,7 +105,7 @@ def lancer_generation(spec: dict) -> dict:
     cmd = [
         PY,
         "-m",
-        "prepa.cli",
+        "bellecopie.cli",
         "copie",
         "--niveau",
         spec["niveau"],
@@ -140,7 +140,7 @@ def lancer_comparaison(spec: dict) -> dict:
     cmd = [
         PY,
         "-m",
-        "prepa.cli",
+        "bellecopie.cli",
         "comparer",
         "--sujet",
         str(ce.sujet),
@@ -293,7 +293,7 @@ def ecrire_rapport(agg: dict) -> Path:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(
-        prog="prepa campagne", description="Benchmark modèle × niveau × effort."
+        prog="bellecopie campagne", description="Benchmark modèle × niveau × effort."
     )
     p.add_argument("--plan", action="store_true", help="affiche la matrice sans exécuter")
     p.add_argument(

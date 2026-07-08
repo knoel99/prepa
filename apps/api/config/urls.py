@@ -1,4 +1,4 @@
-"""URLs racine du site de consultation prepa."""
+"""URLs racine du site de consultation La Belle Copie."""
 
 from __future__ import annotations
 

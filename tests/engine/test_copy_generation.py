@@ -10,9 +10,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import prepa.generation.copy as mod
-from prepa.generation import GeneratedCopy, ExamContext, generate_copy
-from prepa.llm import Document, GenerationResult
+import bellecopie.generation.copy as mod
+from bellecopie.generation import GeneratedCopy, ExamContext, generate_copy
+from bellecopie.llm import Document, GenerationResult
 
 
 class _FakeProvider:

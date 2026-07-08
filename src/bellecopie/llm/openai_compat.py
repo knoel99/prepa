@@ -24,7 +24,6 @@ Différences avec Anthropic, gérées ici :
 
 from __future__ import annotations
 
-import os
 import sys
 import time
 from dataclasses import dataclass
@@ -71,8 +70,9 @@ class Variante:
 
 
 def _model(prov: str, tier: str, default: str) -> str:
-    """Modèle du palier, surchargeable par PREPA_MODEL_<PROVIDER>_<TIER>."""
-    return os.getenv(f"PREPA_MODEL_{prov}_{tier}".upper().replace("-", "_"), default)
+    """Modèle du palier, surchargeable par BELLECOPIE_MODEL_<PROVIDER>_<TIER> (repli PREPA_…)."""
+    suffixe = f"MODEL_{prov}_{tier}".upper().replace("-", "_")
+    return config.env_projet(suffixe, default)
 
 
 # Registre des paliers. Modèles = flagship raisonneur courant de chaque distributeur
@@ -193,7 +193,7 @@ def _registre() -> dict[str, Variante]:
     # Z.AI GLM — réflexion via champ thinking (activée) ; pas de reasoning_effort ni JSON
     # schema (json_object). Gamme GLM-5.x : turbo / 5.1 / 5.2 (flagship, sorti le 13/06/2026).
     # glm-5.2 est d'abord servi par l'endpoint Coding Plan ; sur l'API standard, repli possible
-    # via PREPA_MODEL_ZAI_LARGE=glm-5.1 (ou glm-5). Tarif 5.2 non publié → estimé ≈ 5.1.
+    # via BELLECOPIE_MODEL_ZAI_LARGE=glm-5.1 (ou glm-5). Tarif 5.2 non publié → estimé ≈ 5.1.
     add(
         "zai",
         "ZAI_API_KEY",

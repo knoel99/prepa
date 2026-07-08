@@ -1,4 +1,4 @@
-# apps/web — interface web prepa
+# apps/web — interface web de La Belle Copie
 
 Application Next.js (App Router) : le **site de consultation** des sujets, rapports de
 jury et corrigés IA. Entièrement public (pas de comptes) ; consomme l'API Django en
@@ -54,7 +54,7 @@ base avec ETag/304). Les onglets sont chargés côté serveur : la bascule est i
 Déployer Next (Vercel ou Render) avec :
 
 ```
-API_ORIGIN=https://prepa-web.onrender.com
+API_ORIGIN=https://bellecopie-web.onrender.com
 ```
 
 Aucune autre variable n'est requise : le site est public et sans état.

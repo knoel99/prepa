@@ -1,4 +1,4 @@
-"""Tests de la logique partagée des providers (prepa.llm.common) — hors-ligne.
+"""Tests de la logique partagée des providers (bellecopie.llm.common) — hors-ligne.
 
 Couvre le comptage des questions, la construction des métadonnées, le parsing de la
 sortie structurée, la relance sur erreur transitoire et la mémoïsation des PDF.
@@ -8,8 +8,8 @@ from __future__ import annotations
 
 import pytest
 
-from prepa.llm import anthropic_provider
-from prepa.llm.common import (
+from bellecopie.llm import anthropic_provider
+from bellecopie.llm.common import (
     compter_questions,
     construire_meta,
     est_transitoire,
