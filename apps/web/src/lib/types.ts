@@ -6,8 +6,16 @@ export interface EpreuveList {
   annee: number;
   has_sujet: boolean;
   has_rapport: boolean;
+  has_sujet_markdown: boolean;
+  has_rapport_markdown: boolean;
   nb_copies: number;
   has_corrige: boolean;
+}
+
+export interface DocumentMarkdown {
+  nom: string;
+  type: "sujet" | "rapport" | "programme";
+  contenu: string;
 }
 
 export interface CopieDetail {
@@ -23,14 +31,7 @@ export interface CopieDetail {
   meta: Record<string, unknown>;
 }
 
-export interface EpreuveDetail {
-  slug: string;
-  concours: string;
-  filiere: string;
-  matiere: string;
-  annee: number;
-  has_sujet: boolean;
-  has_rapport: boolean;
+export interface EpreuveDetail extends EpreuveList {
   copies: CopieDetail[];
 }
 
@@ -41,48 +42,7 @@ export interface Paginated<T> {
   results: T[];
 }
 
-export interface UserMe {
-  id: number;
-  username: string;
-  email: string;
-  filiere: string;
-}
-
-export interface Offre {
-  code: string;
-  libelle: string;
-  prix_eur: string;
-  jetons_mensuels: number;
-  est_gratuite: boolean;
-}
-
-export interface MonPlan {
-  offre: Offre;
-  statut: string;
-  periode_fin: string | null;
-  jetons: number;
-}
-
-export interface Message {
-  id: number;
-  role: "user" | "assistant";
-  contenu: string;
-  jetons: number;
-  created_at: string;
-}
-
-export interface Conversation {
-  id: number;
-  titre: string;
-  epreuve: string | null;
-  created_at: string;
-  updated_at: string;
-  messages: Message[];
-}
-
 export interface ApiError {
   detail?: string;
-  solde?: number;
-  requis?: number;
   [key: string]: unknown;
 }

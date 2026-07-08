@@ -1,87 +1,65 @@
-# apps/api — SaaS `prepa` (Django)
+# apps/api — API de consultation `prepa` (Django)
 
-Surcouche web du moteur `prepa`. Le moteur (sous `src/prepa/`) génère les **copies IA**
-hors-ligne ; cette API les **sert** (catalogue gratuit).
+Surcouche web du moteur `prepa`, **en lecture seule et publique**. Le moteur
+(sous `src/prepa/`) génère les copies IA hors-ligne ; une pipeline d'ingestion
+indépendante pousse documents et copies en base ; cette API les **sert**.
+Ni comptes, ni paiement, ni appel IA.
 
 ## Architecture
 
 ```
 apps/api/
 ├── config/        projet Django : settings, urls, wsgi
-├── accounts/      Profile étudiant (filière, consentement RGPD) — extension du User Django
-└── catalog/       matrice d'épreuves (ExamContext) + copies IA pré-générées (GeneratedCopy), API REST
+└── catalog/       épreuves (ExamContext), copies IA (GeneratedCopy),
+                   documents PDF+Markdown (Document), API REST lecture seule
 ```
 
-- **`catalog`** — deux modèles. `ExamContext` = une épreuve (concours × filière × matière ×
-  année), identifiée par le `slug` canonique du moteur (`prepa.corpus.index.slug`).
-  `GeneratedCopy` = une copie Markdown rattachée à une épreuve ; `avec_rapport_jury=True` ⇒
-  c'est un *corrigé* (cf. doctrine « deux termes » du CLAUDE.md racine). API **lecture
-  seule, publique** sous `/api/catalog/` (DRF, aucun appel IA — tout vient de Postgres).
-- **`accounts`** — `Profile` (auth via le `User` Django standard).
-- **`config`** — settings 12-factor (tout par variables d'env, replis SQLite + clé dev pour
-  le local) ; `/healthz` pour la sonde Render.
-- **Pont moteur → SaaS** : `manage.py ingest_catalog` lit `data/generated/copies/*.meta.json`
-  et upsert `ExamContext` + `GeneratedCopy`. Réexécutable (upsert, pas de doublon).
+- **`catalog`** — trois modèles. `ExamContext` = une épreuve (concours × filière ×
+  matière × année), identifiée par le `slug` canonique du moteur
+  (`prepa.corpus.index.slug`). `GeneratedCopy` = une copie Markdown rattachée à une
+  épreuve ; `avec_rapport_jury=True` ⇒ c'est un *corrigé* (doctrine « deux termes » du
+  CLAUDE.md racine). `Document` = sujet ou rapport de jury **stocké en base** : PDF
+  (`BinaryField`, servi avec ETag/304) et Markdown (OCR) — plus de dépendance au
+  filesystem en production.
+- **API** sous `/api/catalog/` (DRF) : liste paginée annotée (aucun N+1), recherche
+  `?q=`, détail avec copies publiées, `sujet`/`rapport` en PDF et en `…/markdown`.
+  `Cache-Control` public sur tous les GET.
+- **`config`** — settings 12-factor (variables d'env, repli SQLite en dev,
+  `DJANGO_SECRET_KEY` obligatoire hors DEBUG, throttling anonyme) ; `/healthz` pour la
+  sonde Render.
 
-Déploiement Render (web + Postgres, région Frankfurt) : `../../render.yaml`.
-
-## Frontend Next.js
-
-L'interface utilisateur vit dans [`../web/`](../web/) : catalogue SSR,
-auth session, tarifs Stripe, tuteur SSE. En dev, lancer les deux services :
+## Pipeline d'alimentation (indépendante du site)
 
 ```bash
-# Terminal 1 — API
-cd apps/api && python manage.py runserver
-
-# Terminal 2 — front (proxy /api → :8000)
-cd apps/web && npm run dev
+python manage.py ingest_documents   # PDF + .md jumeaux → Document
+python manage.py ingest_catalog     # copies générées   → GeneratedCopy
+python manage.py ingest_annales     # épreuves du corpus → ExamContext
+python manage.py seed_demo          # contenu de démonstration versionné (idempotent)
 ```
 
-Voir [`../web/README.md`](../web/README.md).
+Flux complet : [`../../docs/PIPELINE.md`](../../docs/PIPELINE.md).
+Déploiement Render (web + Postgres, région Frankfurt) : `../../render.yaml` —
+`seed_demo` tourne au build, le catalogue n'est jamais vide.
 
-## Déploiement local
+## Développement local
 
-Depuis la **racine du dépôt**, la façon la plus simple est :
+Depuis la **racine du dépôt** :
 
 ```bash
-make setup     # une seule fois (crée le venv + installe tout)
-make dev       # lance l'API + le frontend Next.js ensemble
+make setup     # une seule fois (venv + dépendances + npm)
+make dev       # migrations + seed démo + API :8000 + front :3000
 ```
 
-Puis ouvre simplement **http://localhost:3000** dans ton navigateur.
+Puis ouvrir **http://localhost:3000**. Ctrl+C pour tout arrêter.
 
-`make dev` fait automatiquement :
-- les migrations
-- l'ingestion du catalogue (`ingest_catalog`)
-- le démarrage de l'API sur le port 8000
-- le démarrage du frontend sur le port 3000 (avec proxy `/api` → Django)
-
-Appuie sur **Ctrl+C** pour arrêter les deux services d'un coup.
-
----
-
-Si tu préfères lancer manuellement :
-
-```bash
-make api-migrate
-make api-ingest
-make api-run
-```
-
-Puis dans un autre terminal :
-
-```bash
-make web-dev
-```
-
-Vérification :
+Vérification rapide :
 
 ```bash
 curl http://127.0.0.1:8000/healthz
-curl http://127.0.0.1:8000/api/catalog/epreuves/
-curl 'http://127.0.0.1:8000/api/catalog/epreuves/?filiere=MP&matiere=Maths%20A'
+curl 'http://127.0.0.1:8000/api/catalog/epreuves/?q=maths'
+curl http://127.0.0.1:8000/api/catalog/epreuves/demo_mp_maths-a_2024/sujet/markdown
 ```
 
 En local, SQLite et une `SECRET_KEY` de dev suffisent : **aucune variable d'env requise**.
 Pour reproduire la prod, exporter `DATABASE_URL` (Postgres) et `DJANGO_DEBUG=false`.
+Tests : `python manage.py test` (SQLite, hors-ligne, aucun réseau).

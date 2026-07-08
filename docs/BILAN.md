@@ -1,7 +1,7 @@
 # Bilan — notation des copies IA (barème 6+1 /20) — X-ENS Maths A MP 2022
 
 *Mesures initiales 2026-06-13. **Révisé 2026-06-15** (voir bannière). Chiffres :
-`data/generated/corriges/copie_*.meta.json` (génération) et
+`data/generated/copies/copie_*.meta.json` (génération) et
 `data/generated/evaluations/evaluation_*_juge-opus.json` (notation). Graphiques :
 `../data/generated/graphiques/*.png` (`prepa graphiques`). Barème détaillé : [`BAREME.md`](BAREME.md).*
 
@@ -11,7 +11,7 @@
 > 1. **Annales Maths A 2010–2021 téléchargées** (11 années, sujets + rapports). Le niveau `annales`
 >    n'est **plus ≡ `programme`** : il injecte désormais 11 ans d'annales antérieures (≈ 104 pages,
 >    ~355 k tokens). Voir `prepa corpus --status --only annales/x-ens_mp_maths`.
-> 2. **Niveau `jury` rendu cumulatif** (`benchmark/niveaux.py`) : annales antérieures **+** rapport du
+> 2. **Niveau `jury` rendu cumulatif** (`benchmark/levels.py`) : annales antérieures **+** rapport du
 >    jury, conformément à la légende de l'échelle (et non plus rapport seul).
 >
 > **Conséquence** : les tableaux **`annales`** et **`jury`**, le **sweep d'effort** et toutes les

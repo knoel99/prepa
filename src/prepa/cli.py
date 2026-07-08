@@ -148,7 +148,7 @@ def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else list(argv)
     if not argv or argv[0] in ("-h", "--help"):
         print(_USAGE)
-        return 0 if argv else 1
+        return 0
 
     cmd, rest = argv[0], argv[1:]
 

@@ -45,10 +45,12 @@ help:
 	@echo "    make install               Installe/ met à jour les dépendances Python (éditable)"
 	@echo ""
 	@echo "  Qualité"
-	@echo "    make lint                  Ruff (check + format --check) + eslint web"
+	@echo "    make lint                  Ruff (check + format --check, src + apps/api) + eslint web"
 	@echo "    make format fmt            Ruff format (en place)"
 	@echo "    make test                  pytest (tests purs hors-ligne)"
+	@echo "    make test-api              Tests Django (apps/api)"
 	@echo "    make check                 lint + test"
+	@echo "    make ci                    Reproduit la CI GitHub Actions en local"
 	@echo ""
 	@echo "  Moteur prepa (CLI)"
 	@echo "    make prepa ARGS=\"...\"      Lance prepa avec arguments (ex: make prepa ARGS=\"corpus --status\")"
@@ -58,6 +60,8 @@ help:
 	@echo "  API Django (apps/api)"
 	@echo "    make api-migrate           python manage.py migrate"
 	@echo "    make api-ingest            python manage.py ingest_catalog (charge data/generated/copies)"
+	@echo "    make api-demo              python manage.py seed_demo (contenu de démonstration)"
+	@echo "    make pipeline              migrate + ingest_documents + ingest_catalog/annales"
 	@echo "    make api-collectstatic     python manage.py collectstatic --noinput"
 	@echo "    make api-run  (ou api-dev) python manage.py runserver"
 	@echo "    make api-superuser         python manage.py createsuperuser"
@@ -129,23 +133,32 @@ setup: venv copy-env install web-install
 
 .PHONY: lint
 lint:
-	$(RUFF) check src
-	$(RUFF) format --check src
-	@echo "✓ Ruff OK (src)"
-	@(cd $(WEB_DIR) && npm run lint) || true
+	$(RUFF) check src $(API_DIR)
+	$(RUFF) format --check src $(API_DIR)
+	@echo "✓ Ruff OK (src + apps/api)"
+	(cd $(WEB_DIR) && npm run lint)
 
 .PHONY: format fmt
 format fmt:
-	$(RUFF) format src
+	$(RUFF) format src $(API_DIR)
 	@echo "✓ Formatage appliqué"
 
 .PHONY: test
 test:
 	$(PYTHON) -m pytest -q
 
+.PHONY: test-api
+test-api:
+	(cd $(API_DIR) && $(PYTHON) manage.py test)
+
 .PHONY: check
 check: lint test
 	@echo "✓ check terminé"
+
+# Reproduit localement le workflow GitHub Actions (.github/workflows/ci.yml).
+.PHONY: ci
+ci: lint test test-api web-build
+	@echo "✓ CI locale verte (lint + pytest + tests Django + build web)"
 
 # =============================================================================
 # MOTEUR PREPA (CLI)
@@ -177,6 +190,19 @@ api-migrate: venv
 .PHONY: api-ingest
 api-ingest: venv
 	(cd $(API_DIR) && $(PYTHON) manage.py ingest_catalog && $(PYTHON) manage.py ingest_annales)
+
+.PHONY: api-demo
+api-demo: venv
+	(cd $(API_DIR) && $(PYTHON) manage.py seed_demo)
+
+# Pipeline d'alimentation complète (indépendante du site) : documents (PDF+MD) puis
+# copies générées. Suppose le corpus sur disque (prepa corpus / prepa convert / prepa copie).
+.PHONY: pipeline
+pipeline: venv
+	(cd $(API_DIR) && $(PYTHON) manage.py migrate)
+	(cd $(API_DIR) && $(PYTHON) manage.py ingest_documents)
+	(cd $(API_DIR) && $(PYTHON) manage.py ingest_catalog && $(PYTHON) manage.py ingest_annales)
+	@echo "✅ Pipeline d'ingestion terminée (documents + copies en base)."
 
 .PHONY: api-collectstatic
 api-collectstatic: venv
@@ -264,7 +290,7 @@ deploy:
 	@echo "  - Sur l'API Django, ajouter DJANGO_CSRF_TRUSTED_ORIGINS avec l'origine du front."
 	@echo ""
 	@echo "Variables secrètes (dashboard Render) :"
-	@echo "  ANTHROPIC_API_KEY, DJANGO_SECRET_KEY, STRIPE_* (si billing), DATABASE_URL (géré par Render)"
+	@echo "  DJANGO_SECRET_KEY (générée), DJANGO_ALLOWED_HOSTS, DATABASE_URL (géré par Render)"
 	@echo ""
 	@echo "Pour forcer un déploiement via CLI Render (si installé) :"
 	@echo "  render deploy"
@@ -294,8 +320,10 @@ check-backend-deps:
 		exit 1; \
 	fi
 
+# Le dev local sème la démo (idempotent) : catalogue jamais vide, même sans corpus.
+# Pour charger de vraies copies/documents : make pipeline.
 .PHONY: dev
-dev: venv copy-env check-backend-deps api-migrate api-ingest check-frontend-deps
+dev: venv copy-env check-backend-deps api-migrate api-demo check-frontend-deps
 	@ $(MAKE) --silent stop 2>/dev/null || true
 	@echo ""
 	@echo "🚀 Lancement des services..."

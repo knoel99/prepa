@@ -17,6 +17,8 @@ from datetime import datetime
 from pathlib import Path
 
 from .. import config
+from ..corpus.index import slug as slug_epreuve
+from ..generation import documents_programmes
 from ..llm import Document, get_provider
 
 # --- Prompt système du juge ----------------------------------------------------------------
@@ -150,16 +152,7 @@ COMPARAISON_SCHEMA = {
 def _documents(
     programmes: list[Path], sujet: Path, rapport: Path, copie_A: Path, copie_B: Path
 ) -> list[Document]:
-    docs: list[Document] = []
-    for n, prog in enumerate(programmes):
-        docs.append(
-            Document(
-                f"programme_{prog.stem}",
-                f"Programme officiel — {prog.stem}",
-                prog,
-                cache_after=(n == len(programmes) - 1),
-            )
-        )
+    docs = documents_programmes(programmes)
     docs.append(Document("sujet", "Sujet de l'épreuve", sujet))
     docs.append(Document("rapport_jury", "Rapport du jury de l'épreuve", rapport))
     docs.append(Document("copie_A", "Copie A (anonymisée)", copie_A))
@@ -317,10 +310,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[erreur] sortie non-JSON. Réponse brute :\n{res.text[:2000]}", file=sys.stderr)
         return 1
 
-    slug = "_".join(
-        s.lower().replace(" ", "-")
-        for s in [args.concours, args.filiere, args.matiere, str(args.annee)]
-    )
+    slug = slug_epreuve(args.concours, args.filiere, args.matiere, args.annee)
     usage = res.meta.get("usage", {})
     meta = {
         "epreuve": f"{args.concours} {args.matiere} {args.filiere} {args.annee}",

@@ -19,13 +19,12 @@ dependencies = [
 dev = ["ruff>=0.6", "pytest>=8.0"]
 ocr = ["mistralai>=1.5", "pypdf>=4.0"]   # conversion PDF → MD (prepa.conversion)
 viz = ["matplotlib>=3.7"]                # figures de campagne (prepa.benchmark.graphiques)
-web = [                                  # SaaS : apps/api/ (Django) réutilise le moteur prepa
+web = [                                  # site de consultation : apps/api/ (Django) sert le catalogue
     "django>=5.0",
     "djangorestframework>=3.15",
     "dj-database-url>=2.1",
     "gunicorn>=22.0",
     "whitenoise>=6.7",
-    "stripe>=10.0",                      # abonnements à paliers (incrément 2)
 ]
 capacite = ["sympy>=1.12"]               # grading symbolique/numérique (prepa.benchmark.capacite)
 # Fournisseurs compatibles OpenAI (openai, gemini, mistral, deepseek, zai, nvidia, kimi).
@@ -41,3 +40,14 @@ packages = ["src/prepa"]
 [tool.ruff]
 line-length = 100
 src = ["src"]
+
+[tool.ruff.lint]
+# E/F (défaut) + tri des imports, modernisation, pièges courants, simplifications.
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["prepa"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

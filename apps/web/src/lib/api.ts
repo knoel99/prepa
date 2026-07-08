@@ -1,14 +1,4 @@
-import type {
-  ApiError,
-  Conversation,
-  EpreuveDetail,
-  EpreuveList,
-  MonPlan,
-  Offre,
-  Paginated,
-  UserMe,
-} from "./types";
-import { headersCsrf } from "./auth";
+import type { ApiError, DocumentMarkdown, EpreuveDetail, EpreuveList, Paginated } from "./types";
 
 function baseUrl(): string {
   if (typeof window !== "undefined") return "/api";
@@ -50,7 +40,7 @@ function qs(params: Record<string, string | number | undefined>): string {
   return s ? `?${s}` : "";
 }
 
-// --- Catalogue (public) -------------------------------------------------------
+// --- Catalogue (public, lecture seule) -----------------------------------------
 
 export async function listerEpreuves(
   filtres: Record<string, string | number | undefined> = {},
@@ -68,104 +58,25 @@ export async function detailEpreuve(slug: string): Promise<EpreuveDetail> {
   return parseJson(r);
 }
 
-// --- Auth (session + CSRF) ----------------------------------------------------
-
-export async function me(): Promise<UserMe | null> {
-  const r = await fetch(`${baseUrl()}/auth/me/`, { credentials: "include" });
-  if (r.status === 403 || r.status === 401) return null;
-  return parseJson(r);
-}
-
-export async function inscrire(data: {
-  username: string;
-  password: string;
-  email?: string;
-  filiere?: string;
-}): Promise<UserMe> {
-  const r = await fetch(`${baseUrl()}/auth/register/`, {
-    method: "POST",
-    credentials: "include",
-    headers: { "Content-Type": "application/json", ...headersCsrf() },
-    body: JSON.stringify(data),
+async function documentMarkdown(
+  slug: string,
+  type: "sujet" | "rapport",
+): Promise<DocumentMarkdown | null> {
+  const r = await fetch(`${baseUrl()}/catalog/epreuves/${slug}/${type}/markdown`, {
+    next: { revalidate: 300 },
   });
+  if (r.status === 404) return null;
   return parseJson(r);
 }
 
-export async function connecter(data: {
-  username: string;
-  password: string;
-}): Promise<UserMe> {
-  const r = await fetch(`${baseUrl()}/auth/login/`, {
-    method: "POST",
-    credentials: "include",
-    headers: { "Content-Type": "application/json", ...headersCsrf() },
-    body: JSON.stringify(data),
-  });
-  return parseJson(r);
+/** Source Markdown/LaTeX du sujet (null si non ingérée — repli PDF côté page). */
+export function sujetMarkdown(slug: string): Promise<DocumentMarkdown | null> {
+  return documentMarkdown(slug, "sujet");
 }
 
-export async function deconnecter(): Promise<void> {
-  const r = await fetch(`${baseUrl()}/auth/logout/`, {
-    method: "POST",
-    credentials: "include",
-    headers: headersCsrf(),
-  });
-  await parseJson(r);
-}
-
-/** Amorce le cookie csrftoken (appel avant tout POST). */
-export async function amorcerCsrf(): Promise<void> {
-  await fetch(`${baseUrl()}/auth/me/`, { credentials: "include" });
-}
-
-// --- Billing ------------------------------------------------------------------
-
-export async function listerOffres(): Promise<Offre[]> {
-  const r = await fetch(`${baseUrl()}/billing/offres/`, { next: { revalidate: 300 } });
-  return parseJson(r);
-}
-
-export async function monPlan(): Promise<MonPlan> {
-  const r = await fetch(`${baseUrl()}/billing/mon-plan/`, { credentials: "include" });
-  return parseJson(r);
-}
-
-export async function ouvrirCheckout(offre: string): Promise<{ url: string }> {
-  const r = await fetch(`${baseUrl()}/billing/checkout/`, {
-    method: "POST",
-    credentials: "include",
-    headers: { "Content-Type": "application/json", ...headersCsrf() },
-    body: JSON.stringify({ offre }),
-  });
-  return parseJson(r);
-}
-
-// --- Tuteur -------------------------------------------------------------------
-
-export async function listerConversations(): Promise<Conversation[]> {
-  const r = await fetch(`${baseUrl()}/tutor/conversations/`, { credentials: "include" });
-  const data = await parseJson<Paginated<Conversation> | Conversation[]>(r);
-  return Array.isArray(data) ? data : data.results;
-}
-
-export async function creerConversation(data: {
-  titre?: string;
-  epreuve?: string;
-}): Promise<Conversation> {
-  const r = await fetch(`${baseUrl()}/tutor/conversations/`, {
-    method: "POST",
-    credentials: "include",
-    headers: { "Content-Type": "application/json", ...headersCsrf() },
-    body: JSON.stringify(data),
-  });
-  return parseJson(r);
-}
-
-export async function detailConversation(id: number): Promise<Conversation> {
-  const r = await fetch(`${baseUrl()}/tutor/conversations/${id}/`, {
-    credentials: "include",
-  });
-  return parseJson(r);
+/** Source Markdown/LaTeX du rapport de jury (null si non ingérée). */
+export function rapportMarkdown(slug: string): Promise<DocumentMarkdown | null> {
+  return documentMarkdown(slug, "rapport");
 }
 
 export { ApiException };

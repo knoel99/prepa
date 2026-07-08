@@ -16,19 +16,22 @@ conserve que les blocs de type "text".
 from __future__ import annotations
 
 import base64
-import json
-import re
 import sys
 import time
+from pathlib import Path
 
 import anthropic
 
 from .. import config
-from .base import Document, GenerationResult, _MAX_PARTIES, _RELANCE
-
-# Repérage des questions : en-têtes de la copie et lignes du tableau d'audit.
-_Q_COPIE = re.compile(r"##\s*Question\s+([0-9]+[a-zA-Z]?)")
-_Q_AUDIT = re.compile(r"(?m)^\|\s*([0-9]+[a-zA-Z]?)\s*\|")
+from .base import _MAX_PARTIES, _RELANCE, Document, GenerationResult
+from .common import (
+    Q_AUDIT,
+    Q_COPIE,
+    construire_meta,
+    journal_fin,
+    parser_sortie_structuree,
+    relancer_api,
+)
 
 # Tarif USD par million de jetons (entrée, sortie). Cache : écriture 1,25×, lecture 0,1×.
 # « opus-fast » = Opus 4.8 en mode priorité (speed="fast"), facturé 2× le standard
@@ -65,6 +68,22 @@ _HAIKU_BUDGET = 16_000
 MAX_PDF_PAGES = 100
 MAX_PDF_BYTES = 32 * 1024 * 1024
 
+# Mémoïsation de la lecture + encodage base64 des PDF, invalidée sur (mtime, taille).
+# Les continuations et les campagnes multi-copies ne relisent/réencodent plus chaque PDF.
+_CACHE_PDF: dict[Path, tuple[float, int, str]] = {}
+
+
+def _pdf_b64(path: Path) -> str:
+    """Contenu base64 du PDF, mémoïsé tant que le fichier n'a pas changé."""
+    stat = path.stat()
+    cle = (stat.st_mtime, stat.st_size)
+    entree = _CACHE_PDF.get(path)
+    if entree is None or entree[:2] != cle:
+        donnees = base64.standard_b64encode(path.read_bytes()).decode()
+        _CACHE_PDF[path] = (*cle, donnees)
+        return donnees
+    return entree[2]
+
 
 class AnthropicProvider:
     def __init__(self, variant: str = "opus") -> None:
@@ -84,13 +103,13 @@ class AnthropicProvider:
         self._client = anthropic.Anthropic()
 
     @staticmethod
-    def _pdf_block(data: bytes) -> dict:
+    def _pdf_block(path: Path) -> dict:
         return {
             "type": "document",
             "source": {
                 "type": "base64",
                 "media_type": "application/pdf",
-                "data": base64.standard_b64encode(data).decode(),
+                "data": _pdf_b64(path),
             },
         }
 
@@ -104,7 +123,7 @@ class AnthropicProvider:
             # tout autre format (.txt/.md) -> bloc texte (hors plafond, bien moins cher).
             # Les programmes officiels, longs et sans figure, passent donc en texte.
             if doc.path.suffix.lower() == ".pdf":
-                content.append(self._pdf_block(doc.path.read_bytes()))
+                content.append(self._pdf_block(doc.path))
             else:
                 content.append(
                     {"type": "text", "text": doc.path.read_text(encoding="utf-8", errors="replace")}
@@ -147,8 +166,8 @@ class AnthropicProvider:
                 elif d.type == "text_delta":
                     buf.append(d.text)
                     txt = "".join(buf)
-                    total = len(set(_Q_AUDIT.findall(txt)))
-                    done = len(set(_Q_COPIE.findall(txt)))
+                    total = len(set(Q_AUDIT.findall(txt)))
+                    done = len(set(Q_COPIE.findall(txt)))
                     pct = f"{100 * done / total:.0f}%" if total else "—"
                     print(
                         f"\r[{self.name}] réponses {done}/{total or '?'} ({pct})        ",
@@ -257,9 +276,15 @@ class AnthropicProvider:
         debut = time.monotonic()
         while True:
             n_parties += 1
-            with self._ouvrir(dict(base_kwargs, messages=messages)) as stream:
-                self._suivre(stream)
-                message = stream.get_final_message()
+
+            def _une_partie():
+                with self._ouvrir(dict(base_kwargs, messages=messages)) as stream:
+                    self._suivre(stream)
+                    return stream.get_final_message()
+
+            # Relance sur erreur transitoire (429/5xx/529, coupure) : la partie entière
+            # est rejouée — la boucle de continuation recoud à partir du texte reçu.
+            message = relancer_api(_une_partie, nom=self.name)
             parts.append("".join(b.text for b in message.content if b.type == "text"))
             u = message.usage
             tot["input"] += getattr(u, "input_tokens", 0) or 0
@@ -279,54 +304,33 @@ class AnthropicProvider:
         duree = time.monotonic() - debut
 
         texte = "".join(parts)
-        # Recompte les questions sur le texte recousu (les comptes de _suivre sont par partie).
-        total = len(set(_Q_AUDIT.findall(texte)))
-        done = len(set(_Q_COPIE.findall(texte)))
-
         inp, cw, cr, out = (tot["input"], tot["cache_creation"], tot["cache_read"], tot["output"])
         p_in, p_out = _PRIX[self.name]
         cout = (inp * p_in + cw * p_in * 1.25 + cr * p_in * 0.1 + out * p_out) / 1_000_000
 
-        mn, sec = divmod(int(duree), 60)
-        print(
-            f"[{self.name}] stop={stop_reason} | {n_parties} partie(s) | "
-            f"entrée {inp}+{cw}cw+{cr}cr, sortie {out} jetons"
+        journal_fin(
+            self.name,
+            stop=stop_reason,
+            parties=n_parties,
+            entree_txt=f"{inp}+{cw}cw+{cr}cr",
+            sortie=out,
+            duree_s=duree,
+            cout_usd=cout,
+            tronque=(stop_reason == "max_tokens"),
+            max_parties=_MAX_PARTIES,
         )
-        print(f"[{self.name}] durée {mn} min {sec:02d} s — coût ≈ {cout:.2f} $")
-        if stop_reason == "max_tokens":
-            print(
-                f"[{self.name}] Attention : toujours tronqué après {n_parties} parties "
-                f"(garde-fou _MAX_PARTIES={_MAX_PARTIES})."
-            )
-
-        meta = {
-            "modele": {
-                "provider": self.name,
-                "model": self.model,
-                "speed": self.speed,
-                "effort": effort,
-                "max_tokens": max_tokens,
-            },
-            "parties": n_parties,
-            "duree_s": round(duree, 1),
-            "duree_hms": f"{mn} min {sec:02d} s",
-            "usage": {"input": inp, "cache_creation": cw, "cache_read": cr, "output": out},
-            "cout_usd": round(cout, 4),
-            "stop_reason": stop_reason,
-            "questions": {
-                "repondues": done,
-                "total": total,
-                "pourcentage": round(100 * done / total) if total else None,
-            },
-        }
-
-        data = None
-        if output_schema is not None:
-            try:
-                data = json.loads(texte)
-            except json.JSONDecodeError as exc:
-                print(
-                    f"[{self.name}] sortie structurée non-JSON ({exc}) : data=None.",
-                    file=sys.stderr,
-                )
+        meta = construire_meta(
+            provider=self.name,
+            model=self.model,
+            speed=self.speed,
+            effort=effort,
+            max_tokens=max_tokens,
+            parties=n_parties,
+            duree_s=duree,
+            usage=tot,
+            cout_usd=cout,
+            stop_reason=stop_reason,
+            texte=texte,
+        )
+        data = parser_sortie_structuree(texte, output_schema, self.name)
         return GenerationResult(texte, meta, data)

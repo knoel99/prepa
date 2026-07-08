@@ -1,8 +1,8 @@
-# Déploiement Render du SaaS prepa — région EU (RGPD).
-# Incrément 1 : service web + Postgres (catalogue gratuit, lecture seule).
+# Déploiement Render du site de consultation prepa — région EU (RGPD).
+# Un service web (API Django lecture seule) + Postgres (catalogue, documents, copies).
 #
 # Variables secrètes à définir dans le dashboard Render (non versionnées) :
-#   ANTHROPIC_API_KEY, DJANGO_SECRET_KEY
+#   DJANGO_SECRET_KEY (générée), DJANGO_ALLOWED_HOSTS
 
 services:
   - type: web
@@ -10,9 +10,9 @@ services:
     runtime: python
     region: frankfurt
     plan: starter
-    buildCommand: "pip install -e '.[web]' && python apps/api/manage.py collectstatic --noinput && python apps/api/manage.py migrate"
-    # --timeout 120 : le tuteur diffuse en SSE (flux longs) sur worker sync gunicorn.
-    startCommand: "cd apps/api && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --timeout 120"
+    # seed_demo est idempotent : garantit un catalogue jamais vide (contenu de démonstration).
+    buildCommand: "pip install -e '.[web]' && python apps/api/manage.py collectstatic --noinput && python apps/api/manage.py migrate && python apps/api/manage.py seed_demo"
+    startCommand: "cd apps/api && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 3 --timeout 60"
     healthCheckPath: /healthz
     envVars:
       - key: DJANGO_DEBUG
@@ -20,16 +20,6 @@ services:
       - key: DJANGO_SECRET_KEY
         generateValue: true
       - key: DJANGO_ALLOWED_HOSTS
-        sync: false
-      - key: ANTHROPIC_API_KEY
-        sync: false
-      - key: STRIPE_SECRET_KEY
-        sync: false
-      - key: STRIPE_WEBHOOK_SECRET
-        sync: false
-      - key: STRIPE_PRICE_PRO
-        sync: false
-      - key: STRIPE_PRICE_PREMIUM
         sync: false
       - key: DATABASE_URL
         fromDatabase:

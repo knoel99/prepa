@@ -24,20 +24,21 @@ Différences avec Anthropic, gérées ici :
 
 from __future__ import annotations
 
-import json
 import os
-import re
 import sys
 import time
 from dataclasses import dataclass
 
 from .. import config
-from .base import Document, GenerationResult, _MAX_PARTIES, _RELANCE
-
-# Repérage des questions : en-têtes du corrigé et lignes du tableau d'audit
-# (identiques au fournisseur Anthropic — suivi en direct et comptage final).
-_Q_CORRIGE = re.compile(r"##\s*Question\s+([0-9]+[a-zA-Z]?)")
-_Q_AUDIT = re.compile(r"(?m)^\|\s*([0-9]+[a-zA-Z]?)\s*\|")
+from .base import _MAX_PARTIES, _RELANCE, Document, GenerationResult
+from .common import (
+    Q_AUDIT,
+    Q_COPIE,
+    construire_meta,
+    journal_fin,
+    parser_sortie_structuree,
+    relancer_api,
+)
 
 # Échelle d'effort de réflexion (rang croissant) commune à l'API reasoning_effort.
 _RANG = {"minimal": 0, "low": 1, "medium": 2, "high": 3, "xhigh": 4}
@@ -380,8 +381,8 @@ class OpenAICompatibleProvider:
                             )
                         buf.append(delta.content)
                         txt = "".join(buf)
-                        total = len(set(_Q_AUDIT.findall(txt)))
-                        done = len(set(_Q_CORRIGE.findall(txt)))
+                        total = len(set(Q_AUDIT.findall(txt)))
+                        done = len(set(Q_COPIE.findall(txt)))
                         pct = f"{100 * done / total:.0f}%" if total else "—"
                         print(
                             f"\r[{self.name}] réponses {done}/{total or '?'} ({pct})        ",
@@ -453,7 +454,10 @@ class OpenAICompatibleProvider:
             if self.cfg.extra_body:
                 kwargs["extra_body"] = self.cfg.extra_body
             kwargs[tok_key] = max_tokens
-            texte, finish, usage = self._suivre(self._creer(kwargs))
+            # Relance sur erreur transitoire : la partie entière est rejouée.
+            texte, finish, usage = relancer_api(
+                lambda kw=kwargs: self._suivre(self._creer(kw)), nom=self.name
+            )
             parts.append(texte)
             if usage is not None:
                 tot["input"] += getattr(usage, "prompt_tokens", 0) or 0
@@ -529,7 +533,7 @@ class OpenAICompatibleProvider:
             else:
                 kwargs["previous_response_id"] = prev_id
                 kwargs["input"] = _RELANCE
-            resp = client.responses.create(**kwargs)
+            resp = relancer_api(lambda kw=kwargs: client.responses.create(**kw), nom=self.name)
             parts.append(getattr(resp, "output_text", "") or "")
             u = getattr(resp, "usage", None)
             if u is not None:
@@ -587,56 +591,35 @@ class OpenAICompatibleProvider:
         output_schema,
         tronque,
     ):
-        """Comptage des questions, coût, journal stderr, méta et sortie structurée."""
-        total = len(set(_Q_AUDIT.findall(texte)))
-        done = len(set(_Q_CORRIGE.findall(texte)))
-
+        """Coût, journal, méta (comptage des questions inclus) et sortie structurée."""
         cout = None
         if self.cfg.prix is not None and (inp or out):
             p_in, p_out = self.cfg.prix
             cout = (inp * p_in + out * p_out) / 1_000_000
 
-        mn, sec = divmod(int(duree), 60)
-        cout_txt = f"{cout:.2f} $" if cout is not None else "n/d"
-        print(
-            f"[{self.name}] stop={finish} | {n_parties} partie(s) | "
-            f"entrée {inp}, sortie {out} jetons"
+        journal_fin(
+            self.name,
+            stop=finish,
+            parties=n_parties,
+            entree_txt=str(inp),
+            sortie=out,
+            duree_s=duree,
+            cout_usd=cout,
+            tronque=tronque,
+            max_parties=_MAX_PARTIES,
         )
-        print(f"[{self.name}] durée {mn} min {sec:02d} s — coût ≈ {cout_txt}")
-        if tronque:
-            print(
-                f"[{self.name}] Attention : toujours tronqué après {n_parties} parties "
-                f"(garde-fou _MAX_PARTIES={_MAX_PARTIES})."
-            )
-
-        meta = {
-            "modele": {
-                "provider": self.name,
-                "model": self.model,
-                "speed": self.speed,
-                "effort": eff_used or effort,
-                "max_tokens": max_tokens,
-            },
-            "parties": n_parties,
-            "duree_s": round(duree, 1),
-            "duree_hms": f"{mn} min {sec:02d} s",
-            "usage": {"input": inp, "cache_creation": 0, "cache_read": 0, "output": out},
-            "cout_usd": round(cout, 4) if cout is not None else None,
-            "stop_reason": finish,
-            "questions": {
-                "repondues": done,
-                "total": total,
-                "pourcentage": round(100 * done / total) if total else None,
-            },
-        }
-
-        data = None
-        if output_schema is not None:
-            try:
-                data = json.loads(texte)
-            except json.JSONDecodeError as exc:
-                print(
-                    f"[{self.name}] sortie structurée non-JSON ({exc}) : data=None.",
-                    file=sys.stderr,
-                )
+        meta = construire_meta(
+            provider=self.name,
+            model=self.model,
+            speed=self.speed,
+            effort=eff_used or effort,
+            max_tokens=max_tokens,
+            parties=n_parties,
+            duree_s=duree,
+            usage={"input": inp, "output": out},
+            cout_usd=cout,
+            stop_reason=finish,
+            texte=texte,
+        )
+        data = parser_sortie_structuree(texte, output_schema, self.name)
         return GenerationResult(texte, meta, data)

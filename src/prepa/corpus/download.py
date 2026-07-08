@@ -8,10 +8,27 @@ sauf --force.
 from __future__ import annotations
 
 import argparse
+import shutil
 import urllib.request
 
 from .. import config
+from ..llm.common import relancer_api
 from .manifest import CORPUS
+
+# Certains hébergeurs du corpus refusent les requêtes sans User-Agent de navigateur.
+_USER_AGENT = "Mozilla/5.0 (compatible; prepa-corpus/1.0)"
+_TIMEOUT_S = 30
+
+
+def _telecharger(url: str, dest) -> None:
+    """Télécharge `url` vers `dest` (timeout, User-Agent, relance sur erreur transitoire)."""
+
+    def _essai() -> None:
+        req = urllib.request.Request(url, headers={"User-Agent": _USER_AGENT})
+        with urllib.request.urlopen(req, timeout=_TIMEOUT_S) as reponse, dest.open("wb") as f:
+            shutil.copyfileobj(reponse, f)
+
+    relancer_api(_essai, nom="corpus")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -76,7 +93,7 @@ def main(argv: list[str] | None = None) -> int:
         dest.parent.mkdir(parents=True, exist_ok=True)
         print(f"  [dl]  {rel} ...", end="", flush=True)
         try:
-            urllib.request.urlretrieve(url, dest)
+            _telecharger(url, dest)
             print(f"  OK ({dest.stat().st_size // 1024} ko)")
             ok += 1
         except Exception as exc:

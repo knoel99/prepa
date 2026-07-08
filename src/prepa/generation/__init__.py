@@ -11,12 +11,13 @@ décide seulement *comment produire*.
 
 from __future__ import annotations
 
-from .copy import ExamContext, GeneratedCopy, generate_copy, produce_copy
+from .copy import ExamContext, GeneratedCopy, documents_programmes, generate_copy, produce_copy
 from .subject import SubjectRequest, generate_subject
 
 __all__ = [
     "ExamContext",
     "GeneratedCopy",
+    "documents_programmes",
     "produce_copy",
     "generate_copy",
     "SubjectRequest",

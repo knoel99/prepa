@@ -1,4 +1,4 @@
-"""URLs racine du SaaS prepa."""
+"""URLs racine du site de consultation prepa."""
 
 from __future__ import annotations
 
@@ -15,8 +15,5 @@ def healthz(_request):
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("healthz", healthz),
-    path("api/auth/", include("accounts.urls")),
     path("api/catalog/", include("catalog.urls")),
-    path("api/billing/", include("billing.urls")),
-    path("api/tutor/", include("tutor.urls")),
 ]

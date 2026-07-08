@@ -21,7 +21,7 @@ from pathlib import Path
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
-from catalog.models import GeneratedCopy, ExamContext
+from catalog.models import ExamContext, GeneratedCopy
 
 
 class Command(BaseCommand):
@@ -29,11 +29,14 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser) -> None:
         parser.add_argument(
-            "--dir", type=Path, default=None,
+            "--dir",
+            type=Path,
+            default=None,
             help="répertoire des copies (défaut : prepa.config.COPIES_DIR)",
         )
         parser.add_argument(
-            "--dry-run", action="store_true",
+            "--dry-run",
+            action="store_true",
             help="n'écrit rien en base ; affiche seulement ce qui serait ingéré",
         )
 
@@ -41,6 +44,7 @@ class Command(BaseCommand):
         repertoire: Path | None = options["dir"]
         if repertoire is None:
             from prepa import config  # import différé : dépend du package moteur installé
+
             repertoire = config.COPIES_DIR
         if not repertoire.exists():
             raise CommandError(f"Répertoire introuvable : {repertoire}")
@@ -100,16 +104,22 @@ class Command(BaseCommand):
                 epreuve, _ = ExamContext.objects.update_or_create(
                     slug=slug,
                     defaults=dict(
-                        concours=ep["concours"], filiere=ep["filiere"],
-                        matiere=ep["matiere"], annee=ep["annee"],
-                        has_sujet=True, has_rapport=bool(audit_name),
+                        concours=ep["concours"],
+                        filiere=ep["filiere"],
+                        matiere=ep["matiere"],
+                        annee=ep["annee"],
+                        has_sujet=True,
+                        has_rapport=bool(audit_name),
                     ),
                 )
                 _, created = GeneratedCopy.objects.update_or_create(
-                    epreuve=epreuve, provider=provider,
+                    epreuve=epreuve,
+                    provider=provider,
                     defaults=dict(
                         model=modele.get("model", ""),
-                        contenu=contenu, analyse=analyse, meta=meta,
+                        contenu=contenu,
+                        analyse=analyse,
+                        meta=meta,
                         avec_rapport_jury=avec_rapport,
                         cout_usd=meta.get("cout_usd"),
                     ),
@@ -120,6 +130,8 @@ class Command(BaseCommand):
         if options["dry_run"]:
             self.stdout.write(self.style.SUCCESS(f"Dry-run : {len(metas)} méta(s) examinée(s)."))
             return
-        self.stdout.write(self.style.SUCCESS(
-            f"Ingestion terminée : {crees} créé(s), {maj} mis à jour, {ignores} ignoré(s)."
-        ))
+        self.stdout.write(
+            self.style.SUCCESS(
+                f"Ingestion terminée : {crees} créé(s), {maj} mis à jour, {ignores} ignoré(s)."
+            )
+        )

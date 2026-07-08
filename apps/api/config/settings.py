@@ -1,8 +1,8 @@
-"""Configuration Django du SaaS prepa.
+"""Configuration Django du site de consultation prepa.
 
 Lecture intégrale par variables d'environnement (12-factor), avec des replis sûrs pour
 le développement local (SQLite, SECRET_KEY de dev). En production sur Render, fournir
-DATABASE_URL, DJANGO_SECRET_KEY, DJANGO_ALLOWED_HOSTS, et les secrets IA/Stripe.
+DATABASE_URL, DJANGO_SECRET_KEY et DJANGO_ALLOWED_HOSTS.
 """
 
 from __future__ import annotations
@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 
 import dj_database_url
+from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -19,8 +20,10 @@ def _env_bool(name: str, default: bool = False) -> bool:
     return os.getenv(name, str(default)).lower() in ("1", "true", "yes", "on")
 
 
-SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "dev-insecure-key-change-in-prod")
 DEBUG = _env_bool("DJANGO_DEBUG", default=True)
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "dev-insecure-key-change-in-prod" if DEBUG else "")
+if not SECRET_KEY:
+    raise ImproperlyConfigured("DJANGO_SECRET_KEY est obligatoire hors mode DEBUG.")
 ALLOWED_HOSTS = [h for h in os.getenv("DJANGO_ALLOWED_HOSTS", "*").split(",") if h]
 _csrf_env = [o for o in os.getenv("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",") if o]
 # Front Next.js (proxy /api) : origine du navigateur en dev et en prod.
@@ -37,10 +40,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "rest_framework",
-    "accounts",
     "catalog",
-    "billing",
-    "tutor",
 ]
 
 MIDDLEWARE = [
@@ -102,34 +102,17 @@ STORAGES = {
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
+# Le site est un pur service de consultation : API en lecture seule, publique,
+# sans authentification. Le rythme est borné pour protéger le plan Render starter.
+# Plafond généreux : en SSR, toutes les requêtes du front partagent l'IP du serveur Next.
 REST_FRAMEWORK = {
-    "DEFAULT_AUTHENTICATION_CLASSES": [
-        "rest_framework.authentication.SessionAuthentication",
-    ],
+    "DEFAULT_AUTHENTICATION_CLASSES": [],
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.AllowAny"],
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
-    "PAGE_SIZE": 50,
+    "PAGE_SIZE": 24,
+    "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.AnonRateThrottle"],
+    "DEFAULT_THROTTLE_RATES": {"anon": os.getenv("API_THROTTLE_ANON", "600/min")},
 }
-
-# --- Plan payant : abonnements à paliers (Stripe) et jetons (monnaie d'usage) ---------
-# Stripe en mode clé secrète ; les identifiants de prix par offre sont injectés dans la
-# table `billing.Offre` (champ stripe_price_id), surchargeables par variables d'env au seed.
-STRIPE_SECRET_KEY = os.getenv("STRIPE_SECRET_KEY", "")
-STRIPE_WEBHOOK_SECRET = os.getenv("STRIPE_WEBHOOK_SECRET", "")
-# URLs de retour de Stripe Checkout (front). Repli local pour le dev.
-STRIPE_SUCCESS_URL = os.getenv("STRIPE_SUCCESS_URL", "http://localhost:8000/abonnement/succes")
-STRIPE_CANCEL_URL = os.getenv("STRIPE_CANCEL_URL", "http://localhost:8000/abonnement/annule")
-
-# Coût en jetons de chaque action métrée. Une seule action consomme en incrément 2 :
-# un message au tuteur. La génération perso (incrément 3) ajoutera sa propre clé.
-COUTS_JETONS = {
-    "tuteur_message": int(os.getenv("COUT_JETONS_TUTEUR", "1")),
-}
-
-# Variante Claude servant le tuteur conversationnel (cf. prepa.llm). Haiku par défaut :
-# rapide et bon marché, cohérent avec un coût de 1 jeton par message.
-TUTEUR_VARIANTE = os.getenv("TUTEUR_VARIANTE", "haiku")
-TUTEUR_EFFORT = os.getenv("TUTEUR_EFFORT", "medium")
 
 # Sécurité en prod (derrière le proxy TLS de Render).
 if not DEBUG:
@@ -137,3 +120,6 @@ if not DEBUG:
     SECURE_SSL_REDIRECT = True
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
+    # HSTS prudent (1 h) : tout passe déjà en TLS chez Render. Monter la durée
+    # (et inclure les sous-domaines) une fois le domaine définitif stabilisé.
+    SECURE_HSTS_SECONDS = int(os.getenv("DJANGO_HSTS_SECONDS", "3600"))

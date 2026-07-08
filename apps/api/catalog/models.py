@@ -1,5 +1,6 @@
-"""Catalogue : la matrice d'épreuves (concours × filière × matière × année) et les
-copies IA pré-générées qui leur sont rattachées.
+"""Catalogue : la matrice d'épreuves (concours × filière × matière × année), les
+copies IA pré-générées et les documents officiels (sujets, rapports) qui leur sont
+rattachés.
 
 Une **copie IA** est la production de l'IA-candidate. Quand elle a été générée avec le
 rapport du jury de l'épreuve (`avec_rapport_jury`), c'est un **corrigé** ; sinon, une
@@ -9,8 +10,9 @@ Le `slug` d'une `ExamContext` est le même que celui produit par le moteur
 (`prepa.corpus.index.slug`) et par les noms de fichiers `copie_<slug>_<provider>.md`,
 ce qui permet à `ingest_catalog` de rapprocher fichiers et lignes de base sans ambiguïté.
 
-Incrément 1 : le contenu Markdown de la copie est stocké directement en base (`contenu`),
-ce qui rend le service exploitable sans dépendance object storage.
+Tout le contenu vit en base (Markdown des copies, PDF et Markdown des documents) :
+le site se déploie sans filesystem de corpus ni object storage — Postgres suffit,
+et le disque éphémère de Render n'est plus un problème.
 """
 
 from __future__ import annotations
@@ -21,9 +23,9 @@ from django.db import models
 class ExamContext(models.Model):
     """Une épreuve de concours, indépendamment de toute copie."""
 
-    concours = models.CharField(max_length=64)            # ex. "X-ENS"
-    filiere = models.CharField(max_length=16)             # ex. "MP"
-    matiere = models.CharField(max_length=64)             # ex. "Maths A"
+    concours = models.CharField(max_length=64)  # ex. "X-ENS"
+    filiere = models.CharField(max_length=16)  # ex. "MP"
+    matiere = models.CharField(max_length=64)  # ex. "Maths A"
     annee = models.PositiveIntegerField()
     slug = models.SlugField(max_length=160, unique=True)  # = prepa.corpus.index.slug(...)
     has_sujet = models.BooleanField(default=False)
@@ -53,10 +55,10 @@ class GeneratedCopy(models.Model):
     """
 
     epreuve = models.ForeignKey(ExamContext, on_delete=models.CASCADE, related_name="copies")
-    provider = models.CharField(max_length=32)   # "opus", "sonnet", …
-    model = models.CharField(max_length=64)       # "claude-opus-4-8", …
-    contenu = models.TextField()                  # copie Markdown (LaTeX inline)
-    analyse = models.TextField(blank=True)        # audit question → rapport de jury
+    provider = models.CharField(max_length=32)  # "opus", "sonnet", …
+    model = models.CharField(max_length=64)  # "claude-opus-4-8", …
+    contenu = models.TextField()  # copie Markdown (LaTeX inline)
+    analyse = models.TextField(blank=True)  # audit question → rapport de jury
     avec_rapport_jury = models.BooleanField(default=False)  # True ⇒ c'est un corrigé
     meta = models.JSONField(default=dict, blank=True)
     cout_usd = models.DecimalField(max_digits=8, decimal_places=4, null=True, blank=True)
@@ -78,3 +80,55 @@ class GeneratedCopy(models.Model):
 
     def __str__(self) -> str:
         return f"{self.type.capitalize()} {self.provider} — {self.epreuve}"
+
+
+class Document(models.Model):
+    """Un document officiel stocké en base : PDF original et/ou Markdown (OCR).
+
+    Rattaché à une épreuve (sujet, rapport de jury) ou global (programme officiel,
+    `epreuve` nulle). Le PDF vit en `BinaryField` : un seul backend (Postgres, déjà
+    sauvegardé), pas de disque éphémère ni d'object storage. Les requêtes hors service
+    du PDF doivent poser `defer("fichier_pdf")` — les vues et l'admin le font.
+    """
+
+    SUJET = "sujet"
+    RAPPORT = "rapport"
+    PROGRAMME = "programme"
+    TYPES = [(SUJET, "sujet"), (RAPPORT, "rapport de jury"), (PROGRAMME, "programme officiel")]
+
+    epreuve = models.ForeignKey(
+        ExamContext,
+        on_delete=models.CASCADE,
+        related_name="documents",
+        null=True,
+        blank=True,  # nul ⇒ document global (programme officiel)
+    )
+    type = models.CharField(max_length=16, choices=TYPES)
+    nom = models.CharField(max_length=160)  # nom de fichier d'origine (traçabilité)
+    fichier_pdf = models.BinaryField(null=True, blank=True, editable=False)
+    contenu_markdown = models.TextField(blank=True)  # sortie OCR (ou rédigé main)
+    taille = models.PositiveIntegerField(default=0)  # octets du PDF (0 si Markdown seul)
+    sha256 = models.CharField(max_length=64, blank=True)  # empreinte du PDF (ETag)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        db_table = "catalogue_document"
+        constraints = [
+            models.UniqueConstraint(
+                fields=["epreuve", "type"],
+                condition=models.Q(epreuve__isnull=False),
+                name="document_epreuve_type_unique",
+            ),
+            models.UniqueConstraint(
+                fields=["type", "nom"],
+                condition=models.Q(epreuve__isnull=True),
+                name="document_global_nom_unique",
+            ),
+        ]
+        indexes = [models.Index(fields=["type"])]
+        verbose_name = "document"
+
+    def __str__(self) -> str:
+        cible = self.epreuve or "global"
+        return f"{self.get_type_display()} — {cible} ({self.nom})"
