@@ -60,6 +60,8 @@ help:
 	@echo "  API Django (apps/api)"
 	@echo "    make api-migrate           python manage.py migrate"
 	@echo "    make api-ingest            python manage.py ingest_catalog (charge data/generated/copies)"
+	@echo "    make api-demo              python manage.py seed_demo (contenu de démonstration)"
+	@echo "    make pipeline              migrate + ingest_documents + ingest_catalog/annales"
 	@echo "    make api-collectstatic     python manage.py collectstatic --noinput"
 	@echo "    make api-run  (ou api-dev) python manage.py runserver"
 	@echo "    make api-superuser         python manage.py createsuperuser"
@@ -189,6 +191,19 @@ api-migrate: venv
 api-ingest: venv
 	(cd $(API_DIR) && $(PYTHON) manage.py ingest_catalog && $(PYTHON) manage.py ingest_annales)
 
+.PHONY: api-demo
+api-demo: venv
+	(cd $(API_DIR) && $(PYTHON) manage.py seed_demo)
+
+# Pipeline d'alimentation complète (indépendante du site) : documents (PDF+MD) puis
+# copies générées. Suppose le corpus sur disque (prepa corpus / prepa convert / prepa copie).
+.PHONY: pipeline
+pipeline: venv
+	(cd $(API_DIR) && $(PYTHON) manage.py migrate)
+	(cd $(API_DIR) && $(PYTHON) manage.py ingest_documents)
+	(cd $(API_DIR) && $(PYTHON) manage.py ingest_catalog && $(PYTHON) manage.py ingest_annales)
+	@echo "✅ Pipeline d'ingestion terminée (documents + copies en base)."
+
 .PHONY: api-collectstatic
 api-collectstatic: venv
 	(cd $(API_DIR) && $(PYTHON) manage.py collectstatic --noinput)
@@ -305,8 +320,10 @@ check-backend-deps:
 		exit 1; \
 	fi
 
+# Le dev local sème la démo (idempotent) : catalogue jamais vide, même sans corpus.
+# Pour charger de vraies copies/documents : make pipeline.
 .PHONY: dev
-dev: venv copy-env check-backend-deps api-migrate api-ingest check-frontend-deps
+dev: venv copy-env check-backend-deps api-migrate api-demo check-frontend-deps
 	@ $(MAKE) --silent stop 2>/dev/null || true
 	@echo ""
 	@echo "🚀 Lancement des services..."

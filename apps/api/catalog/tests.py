@@ -181,6 +181,99 @@ class DocumentTests(TestCase):
         self.assertFalse(r.json()["has_rapport_markdown"])
 
 
+class SeedDemoTests(TestCase):
+    """Le contenu de démonstration versionné rend le site testable de bout en bout."""
+
+    def test_seed_puis_reseed_idempotent(self):
+        call_command("seed_demo")
+        self.assertEqual(ExamContext.objects.count(), 2)
+        self.assertEqual(GeneratedCopy.objects.count(), 2)
+        self.assertEqual(Document.objects.count(), 3)  # 2 sujets + 1 rapport
+
+        maths = ExamContext.objects.get(slug="demo_mp_maths-a_2024")
+        self.assertTrue(maths.has_sujet and maths.has_rapport)
+        types = {c.type for c in maths.copies.all()}
+        self.assertEqual(types, {"corrigé", "copie IA"})
+
+        # Réexécution : aucune duplication.
+        call_command("seed_demo")
+        self.assertEqual(ExamContext.objects.count(), 2)
+        self.assertEqual(GeneratedCopy.objects.count(), 2)
+        self.assertEqual(Document.objects.count(), 3)
+
+    def test_parcours_api_complet_sur_la_demo(self):
+        call_command("seed_demo")
+        detail = self.client.get("/api/catalog/epreuves/demo_mp_maths-a_2024/").json()
+        self.assertTrue(detail["has_corrige"])
+        self.assertTrue(detail["has_sujet_markdown"])
+        self.assertEqual(len(detail["copies"]), 2)
+
+        md = self.client.get("/api/catalog/epreuves/demo_mp_maths-a_2024/sujet/markdown")
+        self.assertIn("matrice de Gram", md.json()["contenu"])
+
+        pdf = self.client.get("/api/catalog/epreuves/demo_mp_maths-a_2024/sujet")
+        self.assertEqual(pdf["Content-Type"], "application/pdf")
+        self.assertTrue(pdf.content.startswith(b"%PDF"))
+
+
+class IngestDocumentsTests(TestCase):
+    """Ingestion des PDF/MD du corpus filesystem vers la base (pipeline indépendante)."""
+
+    def _corpus_factice(self, d: Path, *, taille_pdf: int = 100) -> None:
+        dossier = d / "x-ens_mp_maths_2022"
+        dossier.mkdir(parents=True)
+        (dossier / "2022_MP_SUJET_MATHS_A_X.pdf").write_bytes(b"%PDF-1.4 " + b"s" * taille_pdf)
+        (dossier / "2022_MP_SUJET_MATHS_A_X.md").write_text("# Sujet 2022", encoding="utf-8")
+        (dossier / "2022_MP_RAPPORT_MATHS_A_X.pdf").write_bytes(b"%PDF-1.4 rapport")
+
+    def test_ingestion_pdf_et_markdown(self):
+        from unittest.mock import patch
+
+        ep = ExamContext.objects.create(
+            concours="X-ENS",
+            filiere="MP",
+            matiere="Maths A",
+            annee=2022,
+            slug="x-ens_mp_maths-a_2022",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            self._corpus_factice(Path(tmp))
+            with patch("prepa.config.ANNALES_DIR", Path(tmp)):
+                call_command("ingest_documents")
+
+        docs = {doc.type: doc for doc in ep.documents.all()}
+        self.assertEqual(set(docs), {Document.SUJET, Document.RAPPORT})
+        self.assertEqual(docs[Document.SUJET].contenu_markdown, "# Sujet 2022")
+        self.assertTrue(bytes(docs[Document.SUJET].fichier_pdf).startswith(b"%PDF"))
+        self.assertEqual(len(docs[Document.SUJET].sha256), 64)
+        ep.refresh_from_db()
+        self.assertTrue(ep.has_sujet and ep.has_rapport)
+
+        # Réexécution : mise à jour, pas de doublon.
+        with tempfile.TemporaryDirectory() as tmp:
+            self._corpus_factice(Path(tmp))
+            with patch("prepa.config.ANNALES_DIR", Path(tmp)):
+                call_command("ingest_documents")
+        self.assertEqual(ep.documents.count(), 2)
+
+    def test_refuse_les_pdf_trop_gros(self):
+        from unittest.mock import patch
+
+        ExamContext.objects.create(
+            concours="X-ENS",
+            filiere="MP",
+            matiere="Maths A",
+            annee=2022,
+            slug="x-ens_mp_maths-a_2022",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            self._corpus_factice(Path(tmp), taille_pdf=11 * 1024 * 1024)
+            with patch("prepa.config.ANNALES_DIR", Path(tmp)):
+                call_command("ingest_documents")
+        # Le sujet (11 Mo) est refusé ; le rapport (petit) passe.
+        self.assertEqual(set(Document.objects.values_list("type", flat=True)), {Document.RAPPORT})
+
+
 class IngestCommandTests(TestCase):
     """Le pont moteur → SaaS : lit les .meta.json et upsert sans doublon."""
 
