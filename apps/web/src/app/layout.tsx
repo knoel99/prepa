@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Spectral, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
-import { AuthProvider } from "@/components/AuthProvider";
 import { NavBar } from "@/components/NavBar";
 import { Footer } from "@/components/Footer";
 
@@ -20,11 +19,13 @@ const plexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "prepa — copies IA de concours, corrigées par le jury",
+    default: "prepa — sujets, rapports de jury et corrigés IA",
     template: "%s — prepa",
   },
   description:
-    "Pour chaque épreuve X / X-ENS, un corrigé rédigé au programme du bon millésime et relu à l'aune du rapport de jury. Catalogue en lecture libre, tuteur conversationnel.",
+    "Pour chaque épreuve X / X-ENS : le sujet, le rapport de jury et un corrigé complet " +
+    "rédigé par IA au programme du bon millésime. Consultable en PDF et en Markdown/LaTeX, " +
+    "copiable en un clic.",
 };
 
 export default function RootLayout({
@@ -39,11 +40,9 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
-        <AuthProvider>
-          <NavBar />
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </AuthProvider>
+        <NavBar />
+        <main className="flex-1">{children}</main>
+        <Footer />
       </body>
     </html>
   );

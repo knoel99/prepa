@@ -3,7 +3,7 @@ import Link from "next/link";
 export function Footer() {
   return (
     <footer className="mt-24 border-t border-rule">
-      <div className="mx-auto grid max-w-5xl gap-8 px-4 py-12 sm:grid-cols-[1.5fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-5xl gap-8 px-4 py-12 sm:grid-cols-[1.5fr_1fr]">
         <div>
           <div className="flex items-baseline gap-1.5">
             <span className="font-serif text-lg font-semibold text-ink">prepa</span>
@@ -12,8 +12,9 @@ export function Footer() {
             </span>
           </div>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-ink-2">
-            Copies IA et corrigés d&apos;épreuves X / X-ENS, écrits au programme
-            officiel et calés sur les rapports de jury.
+            Sujets, rapports de jury et corrigés IA d&apos;épreuves X / X-ENS,
+            écrits au programme officiel et calés sur les rapports de jury.
+            Consultables en PDF et en Markdown/LaTeX.
           </p>
         </div>
 
@@ -24,22 +25,6 @@ export function Footer() {
           </Link>
           <Link href="/methode" className="text-ink-2 hover:text-ink">
             Méthode
-          </Link>
-          <Link href="/tuteur" className="text-ink-2 hover:text-ink">
-            Tuteur IA
-          </Link>
-          <Link href="/tarifs" className="text-ink-2 hover:text-ink">
-            Tarifs
-          </Link>
-        </nav>
-
-        <nav className="flex flex-col gap-2 text-sm">
-          <span className="eyebrow mb-1">Compte</span>
-          <Link href="/connexion" className="text-ink-2 hover:text-ink">
-            Connexion
-          </Link>
-          <Link href="/inscription" className="text-ink-2 hover:text-ink">
-            Inscription
           </Link>
         </nav>
       </div>

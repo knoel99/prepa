@@ -41,48 +41,7 @@ export interface Paginated<T> {
   results: T[];
 }
 
-export interface UserMe {
-  id: number;
-  username: string;
-  email: string;
-  filiere: string;
-}
-
-export interface Offre {
-  code: string;
-  libelle: string;
-  prix_eur: string;
-  jetons_mensuels: number;
-  est_gratuite: boolean;
-}
-
-export interface MonPlan {
-  offre: Offre;
-  statut: string;
-  periode_fin: string | null;
-  jetons: number;
-}
-
-export interface Message {
-  id: number;
-  role: "user" | "assistant";
-  contenu: string;
-  jetons: number;
-  created_at: string;
-}
-
-export interface Conversation {
-  id: number;
-  titre: string;
-  epreuve: string | null;
-  created_at: string;
-  updated_at: string;
-  messages: Message[];
-}
-
 export interface ApiError {
   detail?: string;
-  solde?: number;
-  requis?: number;
   [key: string]: unknown;
 }

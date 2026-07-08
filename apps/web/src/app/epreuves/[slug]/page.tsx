@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { detailEpreuve } from "@/lib/api";
 import { CopieSelector } from "@/components/CopieSelector";
-import { TutorButton } from "@/components/TutorButton";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -33,7 +32,6 @@ export default async function PageEpreuve({ params }: Props) {
     notFound();
   }
 
-  const titre = `${ep.matiere} ${ep.annee}`;
   const corrige = ep.copies.some((c) => c.type === "corrigé");
 
   const jsonLd = {
@@ -71,19 +69,6 @@ export default async function PageEpreuve({ params }: Props) {
           </div>
         </div>
       </header>
-
-      {/* Bloc tuteur contextuel */}
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-rule bg-panel/50 px-5 py-4">
-        <div>
-          <p className="mono text-[0.78rem] font-medium text-ink">
-            Une question sur cette épreuve ?
-          </p>
-          <p className="mt-0.5 text-sm text-ink-2">
-            Ouvrez une conversation ancrée sur {titre}. 1 jeton par message.
-          </p>
-        </div>
-        <TutorButton slug={ep.slug} titre={titre} />
-      </div>
 
       {/* La copie */}
       <div className="mt-10">

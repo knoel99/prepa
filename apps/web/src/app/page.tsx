@@ -39,7 +39,7 @@ const ETAPES = [
 const FAQ = [
   {
     q: "Pourquoi pas simplement demander à ChatGPT ?",
-    r: "Un modèle nu ne connaît ni le programme du bon millésime, ni les attentes du jury. Nos corrigés injectent les trois documents — sujet, programme, rapport — et sont relus question par question à l'aune du rapport.",
+    r: "Un modèle nu ne connaît ni le programme du bon millésime, ni les attentes du jury. Nos corrigés injectent les trois documents — sujet, programme, rapport — et sont relus question par question à l'aune du rapport. Et si vous voulez quand même interroger votre chatbot, chaque document se copie en Markdown en un clic pour lui donner le bon contexte.",
   },
   {
     q: "C'est un corrigé officiel ?",
@@ -47,7 +47,7 @@ const FAQ = [
   },
   {
     q: "Combien ça coûte de lire ?",
-    r: "Rien. Tout le catalogue — copies et corrigés — est en lecture libre, sans compte. Les jetons ne servent qu'au tuteur conversationnel.",
+    r: "Rien. Tout — sujets, rapports de jury, copies et corrigés — est en lecture libre, sans compte.",
   },
   {
     q: "Quelles épreuves sont couvertes ?",
@@ -69,9 +69,9 @@ export default function Accueil() {
               jury attendait.
             </h1>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-2">
-              Pour chaque épreuve, un corrigé rédigé au programme du bon
-              millésime, puis relu à l&apos;aune du rapport de jury. Vous lisez
-              ce qu&apos;il fallait écrire — et pourquoi vous perdiez des points.
+              Pour chaque épreuve : le sujet, le rapport de jury et un corrigé
+              complet rédigé au programme du bon millésime. Vous lisez ce
+              qu&apos;il fallait écrire — et pourquoi vous perdiez des points.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/epreuves" className="btn btn--primary">
@@ -162,9 +162,49 @@ export default function Accueil() {
         </div>
       </section>
 
-      {/* ── Sélection du modèle : la preuve, séparée du produit ─ */}
+      {/* ── Formats : PDF + Markdown copiable ───────────────── */}
       <section className="mx-auto max-w-5xl px-4 py-16">
         <div className="paper rounded-lg p-8 sm:p-10">
+          <div className="grid items-center gap-8 lg:grid-cols-[1fr_0.85fr]">
+            <div>
+              <p className="eyebrow">Deux formats, zéro friction</p>
+              <h2 className="mt-3 font-serif text-3xl font-medium leading-tight text-ink">
+                Le PDF original, et le texte prêt à coller
+              </h2>
+              <p className="mt-4 max-w-lg text-ink-2">
+                Chaque sujet, rapport et corrigé se lit en PDF ou en
+                Markdown/LaTeX rendu dans la page. Un clic copie la source
+                complète — idéale pour la coller dans votre chatbot préféré avec
+                le bon contexte, ou dans vos notes.
+              </p>
+              <Link
+                href="/epreuves"
+                className="link mono mt-6 inline-block text-sm"
+              >
+                Essayer sur une épreuve →
+              </Link>
+            </div>
+            <ul className="space-y-3 border-l border-rule pl-6 text-sm">
+              <li className="text-ink-2">
+                <span className="mono text-ink">Lire</span> — rendu LaTeX propre,
+                dans la page.
+              </li>
+              <li className="text-ink-2">
+                <span className="mono text-ink">Copier</span> — la source
+                Markdown, en un clic.
+              </li>
+              <li className="text-ink-2">
+                <span className="mono text-ink">Télécharger</span> — le PDF
+                original du concours.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Sélection du modèle : la preuve, séparée du produit ─ */}
+      <section className="border-t border-rule bg-panel/50">
+        <div className="mx-auto max-w-5xl px-4 py-16">
           <div className="grid items-center gap-8 lg:grid-cols-[1fr_0.85fr]">
             <div>
               <p className="eyebrow">Le banc d&apos;essai</p>
@@ -203,54 +243,8 @@ export default function Accueil() {
         </div>
       </section>
 
-      {/* ── Tuteur ──────────────────────────────────────────── */}
-      <section className="border-t border-rule">
-        <div className="mx-auto max-w-5xl px-4 py-20">
-          <div className="grid items-center gap-10 lg:grid-cols-[1fr_0.8fr]">
-            <div>
-              <p className="eyebrow">Sur abonnement</p>
-              <h2 className="mt-3 font-serif text-3xl font-medium leading-tight text-ink">
-                Un tuteur qui a lu le même corpus que vous
-              </h2>
-              <p className="mt-4 max-w-lg text-ink-2">
-                Ouvrez une conversation depuis n&apos;importe quelle épreuve. Le
-                tuteur connaît le programme et les attentes du jury, et répond en
-                streaming. Un jeton par message ; vingt jetons offerts à
-                l&apos;inscription.
-              </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Link href="/inscription" className="btn btn--marge">
-                  Essayer le tuteur — 20 jetons offerts
-                </Link>
-                <Link href="/tarifs" className="link mono self-center text-sm">
-                  Voir les tarifs
-                </Link>
-              </div>
-            </div>
-
-            <div className="paper rounded-lg p-5">
-              <div className="flex justify-end">
-                <p className="max-w-[80%] rounded-2xl rounded-br-sm bg-ink px-4 py-2.5 text-sm text-paper">
-                  Pourquoi la domination doit-elle être explicite à la question 4 ?
-                </p>
-              </div>
-              <div className="mt-3 flex justify-start">
-                <p className="max-w-[85%] rounded-2xl rounded-bl-sm bg-panel px-4 py-2.5 text-sm leading-relaxed text-ink">
-                  Parce que le jury 2021 a sanctionné les copies qui écrivaient «
-                  majoré » sans exhiber la borne. Il faut nommer la série de
-                  comparaison…
-                </p>
-              </div>
-              <p className="mono mt-4 text-right text-[0.7rem] text-ink-2">
-                1 jeton · streaming
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* ── FAQ / objections ────────────────────────────────── */}
-      <section className="border-t border-rule bg-panel/50">
+      <section className="border-t border-rule">
         <div className="mx-auto max-w-4xl px-4 py-16">
           <p className="eyebrow">Questions fréquentes</p>
           <h2 className="mt-3 font-serif text-3xl font-medium leading-tight text-ink">
@@ -273,7 +267,7 @@ export default function Accueil() {
       </section>
 
       {/* ── CTA final ───────────────────────────────────────── */}
-      <section className="border-t border-rule">
+      <section className="border-t border-rule bg-panel/50">
         <div className="mx-auto max-w-3xl px-4 py-20 text-center">
           <h2 className="font-serif text-3xl font-medium text-ink">
             Ouvrez une copie. Lisez le corrigé.
