@@ -1,0 +1,113 @@
+# Déploiement — La Belle Copie
+
+Mise en ligne du **site de consultation** sur Render, avec un nom de domaine
+personnalisé. Ce document est le runbook de référence ; la configuration vit dans
+[`../render.yaml`](../render.yaml).
+
+## Architecture déployée
+
+Un seul Blueprint Render (région Frankfurt / EU, RGPD) crée trois ressources :
+
+```
+Visiteur ──► bellecopie-front (Next.js, SSR)  ──► bellecopie-web (API Django)  ──► bellecopie-db
+             porte le domaine perso                URL interne .onrender.com        Postgres 256 Mo
+             tondomaine.fr                          (jamais vue du navigateur)
+```
+
+- **`bellecopie-front`** (runtime Node) : le site que voient les gens. Rend les pages
+  (`/`, `/methode`, `/epreuves`, `/epreuves/[slug]`) et proxifie `/api/*` vers l'API via
+  `API_ORIGIN`. C'est **ce** service qui porte le domaine perso.
+- **`bellecopie-web`** (runtime Python) : l'API Django lecture seule (`/api/catalog/...`).
+  Ne sert aucune page HTML au public ; le front l'appelle en server-to-server.
+- **`bellecopie-db`** : Postgres. Le runtime du site n'a **besoin d'aucune clé API LLM** —
+  il lit la base, il ne génère rien.
+
+Le contenu de démonstration (`seed_demo`, idempotent) est semé **au build** de l'API :
+le catalogue n'est jamais vide, même sans corpus.
+
+## Prérequis
+
+- Un compte Render connecté au dépôt GitHub `knoel99/prepa`.
+- Un registrar pour le domaine (Gandi, OVH, Cloudflare Registrar… ~10-15 €/an).
+
+## 1. Créer le Blueprint
+
+1. Render Dashboard → **New** → **Blueprint**.
+2. Connecter le dépôt `knoel99/prepa`, choisir la branche à déployer (`master`).
+3. Render lit `render.yaml` et propose de créer `bellecopie-web`, `bellecopie-front`
+   et `bellecopie-db`. Valider.
+
+## 2. Variables d'environnement
+
+La plupart sont posées automatiquement par le Blueprint. Une seule est manuelle :
+
+| Service | Variable | Valeur | Origine |
+|---|---|---|---|
+| `bellecopie-web` | `DJANGO_ALLOWED_HOSTS` | `bellecopie-web.onrender.com` | **à saisir** (dashboard) |
+| `bellecopie-web` | `DJANGO_SECRET_KEY` | *(généré)* | auto |
+| `bellecopie-web` | `DATABASE_URL` | *(connexion Postgres)* | auto |
+| `bellecopie-web` | `DJANGO_DEBUG` | `false` | render.yaml |
+| `bellecopie-front` | `API_ORIGIN` | `https://bellecopie-web.onrender.com` | render.yaml |
+| `bellecopie-front` | `NODE_VERSION` | `22` | render.yaml |
+
+> Si Render attribue un suffixe au sous-domaine (nom déjà pris), reporter l'URL réelle
+> de `bellecopie-web` dans **les deux** : `DJANGO_ALLOWED_HOSTS` (API) et `API_ORIGIN` (front).
+
+## 3. Premier déploiement
+
+Le build de `bellecopie-web` exécute `collectstatic + migrate + seed_demo`. Une fois vert :
+
+- `https://bellecopie-web.onrender.com/healthz` → `{"status": "ok"}`
+- `https://bellecopie-web.onrender.com/api/catalog/epreuves/` → 2 épreuves de démo
+
+Puis ouvrir l'URL du service **front** (`https://bellecopie-front.onrender.com`) : la home,
+`/epreuves` (2 épreuves), et une fiche épreuve avec ses onglets Sujet / Rapport / Corrigé / Copie IA.
+
+## 4. Domaine personnalisé
+
+1. Acheter le domaine chez le registrar.
+2. Service **`bellecopie-front`** → **Settings** → **Custom Domains** → ajouter
+   `tondomaine.fr` **et** `www.tondomaine.fr`.
+3. Render affiche les enregistrements DNS à créer chez le registrar (ALIAS/A pour l'apex,
+   CNAME pour `www`). Les créer.
+4. Après propagation DNS, Render émet le certificat TLS (Let's Encrypt) automatiquement.
+
+> Le domaine ne se pose **que** sur le front : l'API reste sur son URL `.onrender.com`
+> interne. Pas de `DJANGO_CSRF_TRUSTED_ORIGINS` à configurer pour l'usage public
+> (l'API est en lecture seule / GET) ; ne l'ajouter que si tu exposes l'admin Django
+> derrière un domaine.
+
+## 5. Coûts et option économique
+
+| Ressource | Plan | Prix indicatif |
+|---|---|---|
+| `bellecopie-web` + `bellecopie-front` | Starter (×2) | ~14 $/mois |
+| `bellecopie-db` | Basic-256 Mo | ~6 $/mois |
+| Domaine + TLS | inclus | 0 |
+
+**Version endormie** (~6 $/mois) : passer les deux services web en plan **Free** (réveil
+~30-50 s après inactivité) et garder Postgres en **Basic-256mb** (le Free Postgres est
+supprimé après 30 jours).
+
+## Passer de la démo au corpus réel
+
+`seed_demo` ne charge que 2 épreuves fictives. Pour publier le vrai corpus, exécuter la
+**pipeline d'ingestion** contre la base de prod (voir [`PIPELINE.md`](PIPELINE.md)) :
+`ingest_documents` + `ingest_catalog` + `ingest_annales` (`make pipeline`). Elle suppose
+le corpus + les copies générées sur disque et le moteur `bellecopie` installé — donc
+lancée depuis une machine disposant des données, avec `DATABASE_URL` pointant sur la
+base Render, pas au build.
+
+## Vérifier localement avant de pousser
+
+```bash
+# driver Postgres présent
+pip install -e '.[web]' && python -c "import psycopg; print(psycopg.__version__)"
+
+# config de prod saine (reproduit la garde CI)
+cd apps/api && DJANGO_DEBUG=false DJANGO_SECRET_KEY=x DJANGO_ALLOWED_HOSTS=example.com \
+  python manage.py check --deploy --fail-level ERROR
+
+# reproduit le buildCommand Render (API) + build du front
+make build-deploy
+```

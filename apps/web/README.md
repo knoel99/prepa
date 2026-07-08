@@ -51,10 +51,14 @@ base avec ETag/304). Les onglets sont chargés côté serveur : la bascule est i
 
 ## Production
 
-Déployer Next (Vercel ou Render) avec :
+Ce front est déployé comme service Node `bellecopie-front` du Blueprint Render
+(`../../render.yaml`) : `npm ci && npm run build`, puis `next start`. Il faut une
+seule variable, pointant vers l'API interne :
 
 ```
 API_ORIGIN=https://bellecopie-web.onrender.com
 ```
 
-Aucune autre variable n'est requise : le site est public et sans état.
+C'est cette variable (côté serveur uniquement, jamais exposée au navigateur) qui
+relie le front à l'API. Le domaine perso se pose sur **ce** service. Runbook
+complet : `../../docs/DEPLOIEMENT.md`. Le site est public et sans état.
