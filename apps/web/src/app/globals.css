@@ -2,13 +2,14 @@
 @import "katex/dist/katex.min.css";
 
 /* =========================================================================
-   La Belle Copie — charte graphique de l'X appliquée
-   Reprend l'identité du site polytechnique.edu : bleu École polytechnique
-   (#01426a) dominant, or de l'X (#a68b4e) en accent, serif Garamond.
-   On garde la métaphore « copie double d'examen » (papier Seyès, marge du
-   correcteur) mais recolorée aux couleurs de l'école : encre bleue, filet
-   de marge doré. Monospace (IBM Plex Mono) pour l'appareil technique.
-   Parti pris assumé : clair uniquement (la métaphore papier est lumineuse).
+   La Belle Copie — charte « copie double française »
+   La marque n'emprunte plus la charte d'une école (multi-banques) : elle
+   prend les couleurs de la copie elle-même. Papier chaud, réglure Seyès,
+   ENCRE BLEUE (le stylo de l'étudiant) pour toute action, ROUGE CORRECTEUR
+   pour les annotations et accents, vert pour le « ✓ Vu — jury ».
+   Serif : EB Garamond (héritage typographique français). Mono : IBM Plex.
+   Même API de classes et de tokens que la version précédente : les
+   composants existants sont restylés sans modification.
    ========================================================================= */
 
 @theme {
@@ -16,23 +17,33 @@
   --font-mono: var(--font-plex-mono);
   --font-sans: var(--font-garamond);
 
-  --color-paper: #fbfbf9;
-  --color-panel: #eef0f0;
-  --color-ink: #01426a; /* bleu École polytechnique */
-  --color-ink-2: #566572;
-  --color-rule: #dde1e3;
-  --color-seyes: #cdd9ea;
-  /* Or de l'X en deux tons : #a68b4e (filets décoratifs) et une teinte
-     assombrie et lisible sur blanc (AA) pour les textes et badges dorés. */
-  --color-marge: #8a6f2e;
-  --color-marge-wash: #f4efe0;
-  --color-jury: #8a6f2e;
-  --color-jury-wash: #f4efe0;
+  --color-paper: #faf9f4;
+  --color-panel: #f2f0e6;
+  --color-ink: #1d2233; /* texte — noir d'encre, sous-ton bleu */
+  --color-ink-2: #575b6b;
+  --color-rule: #e3e0d1;
+  --color-seyes: #c7cfec;
+
+  /* Encre bleue : la couleur d'action (liens, boutons, onglet actif). */
+  --color-encre: #1f3fb5;
+  --color-encre-dark: #16308f;
+  --color-encre-wash: #eaedf9;
+
+  /* Rouge correcteur : annotations, marge, accents, correction. */
+  --color-marge: #c22b1c;
+  --color-marge-wash: #faece8;
+
+  /* Vert « vu » : le cachet jury. */
+  --color-jury: #2e6b4c;
+  --color-jury-wash: #e7f0e8;
+
+  /* Encre nuit : panneaux sombres (Premium, footer). */
+  --color-nuit: #1b2030;
 }
 
 :root {
-  --seyes-line: rgba(1, 66, 106, 0.1);
-  --marge-line: rgba(166, 139, 78, 0.8); /* filet de marge : or vif de la charte X */
+  --seyes-line: rgba(31, 63, 181, 0.09);
+  --marge-line: rgba(194, 43, 28, 0.55); /* le filet de marge du correcteur */
 }
 
 @layer base {
@@ -49,12 +60,12 @@
   }
 
   ::selection {
-    background: var(--color-marge);
+    background: var(--color-encre);
     color: #fff;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-marge);
+    outline: 2px solid var(--color-encre);
     outline-offset: 2px;
     border-radius: 2px;
   }
@@ -73,13 +84,16 @@
 }
 
 @layer components {
-  /* — Appareil technique : eyebrows, labels, méta, données — */
+  /* — Appareil technique : eyebrows, labels, méta — */
   .eyebrow {
     font-family: var(--font-mono), ui-monospace, monospace;
     font-size: 0.72rem;
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: 0.16em;
     text-transform: uppercase;
+    color: var(--color-marge);
+  }
+  .eyebrow--muted {
     color: var(--color-ink-2);
   }
 
@@ -88,7 +102,7 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* — Réglure Seyès (fond papier) — */
+  /* — Réglure Seyès (fond papier, lignes bleu encre) — */
   .seyes {
     background-image: repeating-linear-gradient(
       to bottom,
@@ -99,7 +113,7 @@
     );
   }
 
-  /* — Marge rouge du correcteur (colonne de gauche des pages de lecture) — */
+  /* — Marge rouge du correcteur — */
   .marge {
     position: relative;
     padding-left: clamp(1.25rem, 5vw, 3.5rem);
@@ -110,20 +124,20 @@
     top: 0;
     bottom: 0;
     left: clamp(0.75rem, 3vw, 2rem);
-    width: 1px;
+    width: 1.5px;
     background: var(--marge-line);
   }
 
   /* — La copie surélevée (carte papier) — */
   .paper {
     background: #fff;
-    border: 1px solid var(--color-rule);
+    border: 1px solid #e4e1d3;
     box-shadow:
-      0 1px 0 rgba(1, 66, 106, 0.03),
-      0 18px 40px -32px rgba(1, 66, 106, 0.35);
+      0 1px 0 rgba(29, 34, 51, 0.03),
+      0 18px 40px -32px rgba(29, 34, 51, 0.35);
   }
 
-  /* — Cachet rouge du jury (« Vu ») — */
+  /* — Cachet du jury (« Vu ») : vert validation — */
   .stamp {
     display: inline-flex;
     align-items: center;
@@ -133,12 +147,26 @@
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--color-marge);
-    border: 1.5px solid var(--color-marge);
-    padding: 0.28rem 0.55rem;
-    border-radius: 3px;
-    background: var(--color-marge-wash);
+    color: var(--color-jury);
+    border: 1px solid #c4d8c8;
+    padding: 0.28rem 0.6rem;
+    border-radius: 999px;
+    background: var(--color-jury-wash);
     line-height: 1;
+  }
+
+  /* — Note du correcteur (tampon rouge, penché) — */
+  .note-stamp {
+    display: inline-block;
+    transform: rotate(-4deg);
+    border: 2px solid var(--color-marge);
+    color: var(--color-marge);
+    border-radius: 999px;
+    padding: 0.35rem 0.85rem;
+    font-family: var(--font-serif), serif;
+    font-style: italic;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.88);
   }
 
   /* — Puces / tags — */
@@ -152,20 +180,25 @@
     letter-spacing: 0.04em;
     padding: 0.2rem 0.55rem;
     border-radius: 999px;
-    border: 1px solid var(--color-rule);
-    background: var(--color-panel);
+    border: 1px solid #d5d1be;
+    background: transparent;
     color: var(--color-ink-2);
     white-space: nowrap;
   }
   .chip--jury {
-    border-color: color-mix(in srgb, var(--color-jury) 35%, transparent);
+    border-color: #c4d8c8;
     background: var(--color-jury-wash);
     color: var(--color-jury);
   }
   .chip--marge {
-    border-color: color-mix(in srgb, var(--color-marge) 35%, transparent);
+    border-color: #e7c0b6;
     background: var(--color-marge-wash);
     color: var(--color-marge);
+  }
+  .chip--encre {
+    border-color: #c7cfec;
+    background: var(--color-encre-wash);
+    color: var(--color-encre);
   }
 
   /* — Boutons (mono, façon en-tête d'examen) — */
@@ -175,45 +208,47 @@
     justify-content: center;
     gap: 0.5rem;
     font-family: var(--font-mono), ui-monospace, monospace;
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     font-weight: 500;
-    letter-spacing: 0.06em;
-    padding: 0.7rem 1.15rem;
-    border-radius: 4px;
+    letter-spacing: 0.03em;
+    padding: 0.7rem 1.3rem;
+    border-radius: 3px;
     border: 1px solid transparent;
     cursor: pointer;
     transition:
       background 0.15s ease,
       color 0.15s ease,
-      border-color 0.15s ease,
-      transform 0.15s ease;
+      border-color 0.15s ease;
   }
   .btn:disabled {
     opacity: 0.5;
     cursor: not-allowed;
   }
+  /* Primaire = encre bleue (l'action d'écrire) */
   .btn--primary {
-    background: var(--color-ink);
+    background: var(--color-encre);
+    border-color: var(--color-encre-dark);
     color: var(--color-paper);
   }
   .btn--primary:hover:not(:disabled) {
-    background: #0e1830;
+    background: var(--color-encre-dark);
   }
+  /* Marge = rouge correcteur (l'action de corriger) */
   .btn--marge {
     background: var(--color-marge);
+    border-color: #a02114;
     color: #fff;
   }
   .btn--marge:hover:not(:disabled) {
-    background: #a5271e;
+    background: #a02114;
   }
   .btn--ghost {
     background: transparent;
-    border-color: var(--color-ink);
+    border-color: #b9b5a2;
     color: var(--color-ink);
   }
   .btn--ghost:hover:not(:disabled) {
-    background: var(--color-ink);
-    color: var(--color-paper);
+    border-color: var(--color-ink);
   }
 
   /* — Champs de formulaire — */
@@ -229,8 +264,8 @@
   .field {
     width: 100%;
     background: #fff;
-    border: 1px solid var(--color-rule);
-    border-radius: 4px;
+    border: 1px solid #e4e1d3;
+    border-radius: 3px;
     padding: 0.6rem 0.75rem;
     font-family: var(--font-serif), serif;
     font-size: 0.95rem;
@@ -238,20 +273,21 @@
   }
   .field:focus {
     outline: none;
-    border-color: var(--color-ink);
-    box-shadow: 0 0 0 3px rgba(1, 66, 106, 0.1);
+    border-color: var(--color-encre);
+    box-shadow: 0 0 0 3px rgba(31, 63, 181, 0.12);
   }
 
-  /* — Lien souligné discret — */
+  /* — Lien : encre bleue, soulignement rouge (le trait du correcteur) — */
   .link {
-    color: var(--color-ink);
+    color: var(--color-encre);
     text-decoration: underline;
-    text-decoration-color: var(--color-marge);
+    text-decoration-color: rgba(194, 43, 28, 0.5);
     text-underline-offset: 3px;
     text-decoration-thickness: 1px;
   }
   .link:hover {
-    text-decoration-color: var(--color-ink);
+    color: var(--color-encre-dark);
+    text-decoration-color: var(--color-marge);
   }
 }
 

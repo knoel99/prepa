@@ -4,7 +4,7 @@ import "./globals.css";
 import { NavBar } from "@/components/NavBar";
 import { Footer } from "@/components/Footer";
 
-// Garamond : contrepartie libre de l'Adobe Garamond Pro de la charte de l'X.
+// Garamond : héritage typographique français — la voix de la marque.
 const garamond = EB_Garamond({
   variable: "--font-garamond",
   subsets: ["latin"],
@@ -24,9 +24,9 @@ export const metadata: Metadata = {
     template: "%s — La Belle Copie",
   },
   description:
-    "Pour chaque épreuve X / X-ENS : le sujet, le rapport de jury et un corrigé complet " +
-    "rédigé par IA au programme du bon millésime. Consultable en PDF et en Markdown/LaTeX, " +
-    "copiable en un clic.",
+    "Pour chaque épreuve de concours : le rapport du jury et un corrigé complet rédigé " +
+    "par IA au programme du bon millésime, relu à l'aune du rapport. Lecture libre, " +
+    "sans compte — Markdown/LaTeX copiable en un clic.",
 };
 
 export default function RootLayout({
