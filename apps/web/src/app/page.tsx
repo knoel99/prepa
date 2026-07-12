@@ -23,8 +23,10 @@ async function ListeEpreuves({
   const sp = await searchParams;
   const page = Math.max(1, Number(sp.page) || 1);
   const filtres = {
+    // Défaut X-ENS/MP seulement quand aucune banque n'est demandée. Si concours est posé
+    // (ex. HEC), ne pas forcer filiere=MP — sinon HEC (ECG) renverrait zéro épreuve.
     concours: sp.concours ?? "X-ENS",
-    filiere: sp.filiere ?? "MP",
+    filiere: sp.filiere ?? (sp.concours ? undefined : "MP"),
     matiere: sp.matiere,
     annee: sp.annee ? Number(sp.annee) : undefined,
     q: sp.q,
