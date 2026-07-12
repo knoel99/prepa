@@ -39,7 +39,7 @@ class Command(BaseCommand):
         # Imports différés : dépendent du package moteur installé.
         from bellecopie import config
         from bellecopie.corpus.banques import BANQUES_EXTERNES
-        from bellecopie.corpus.index import ANNEE_MIN, chemins_epreuve
+        from bellecopie.corpus.index import ANNEE_MIN
         from bellecopie.corpus.index import slug as canonical_slug
         from bellecopie.corpus.urls import urls_epreuve
 

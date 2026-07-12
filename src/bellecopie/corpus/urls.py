@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from .. import config
 from .banques import BANQUES_EXTERNES
-from .index import chemins_epreuve, slug as canonical_slug
+from .index import chemins_epreuve
+from .index import slug as canonical_slug
 from .manifest import CORPUS
 
 
@@ -13,7 +14,9 @@ def _url_manifest(chemin_relatif: str) -> str | None:
     return url or None
 
 
-def urls_epreuve(concours: str, filiere: str, matiere: str, annee: int) -> tuple[str | None, str | None]:
+def urls_epreuve(
+    concours: str, filiere: str, matiere: str, annee: int
+) -> tuple[str | None, str | None]:
     """Renvoie (url_sujet, url_rapport) officielles pour une épreuve, ou (None, None)."""
     sg = canonical_slug(concours, filiere, matiere, annee)
     for ep in BANQUES_EXTERNES:
