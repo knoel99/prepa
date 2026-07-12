@@ -56,6 +56,9 @@ BAREME = DOCS_DIR / "BAREME.md"
 # Une épreuve d'année <= MILLESIME_BASCULE utilise le programme 2013 ; au-delà, le 2021.
 MILLESIME_BASCULE = 2022
 
+# Dernière session d'annales ingérable (ingest_annales, campagnes). À mettre à jour chaque rentrée.
+ANNEE_MAX = 2025
+
 
 def env_projet(suffixe: str, defaut: str | None = None) -> str | None:
     """Variable BELLECOPIE_<suffixe>, avec repli sur l'ancien préfixe PREPA_<suffixe>."""

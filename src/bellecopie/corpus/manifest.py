@@ -183,3 +183,9 @@ CORPUS: dict[str, str] = {
     "programmes/programme_mpsi_info_2021.pdf": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/textes/cpge/cpge-mathematiques-physique-sciences-de-lingenieur-mpsi-mp/mp-cycle-complet-2021/18312-informatique-tronc-commun-2021.pdf",
     "programmes/programme_mp_info_2021.pdf": "https://prepas.org/ups.php?document=70",
 }
+
+# Banques externes (HEC/ECG…) : documents officiels téléchargeables, décrits dans
+# `banques.py`. Fusionnés ici pour que `bellecopie corpus` les traite comme le reste.
+from .banques import telechargements as _telechargements_externes  # noqa: E402
+
+CORPUS.update(_telechargements_externes())

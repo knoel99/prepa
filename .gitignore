@@ -224,6 +224,7 @@ __marimo__/
 # Programmes officiels (Bulletin officiel) : documents publics -> versionnés (pdf + md OCR).
 # Énoncés / rapports / corrigés : droit d'auteur des banques -> hors dépôt public.
 /data/sources/annales/**/*.pdf
+/data/sources/annales/**/*.md
 /data/generated/copies/*.md
 /data/generated/copies/*.pdf
 /data/generated/copies/*.json
