@@ -9,7 +9,7 @@ personnalisé. Ce document est le runbook de référence ; la configuration vit 
 Un seul Blueprint Render (région Frankfurt / EU, RGPD) crée trois ressources :
 
 ```
-Visiteur ──► bellecopie-front (Next.js, SSR)  ──► bellecopie-web (API Django)  ──► bellecopie-db
+Visiteur ──► bellecopie-front (Next.js, SSR)  ──► bellecopie-api (API Django)  ──► bellecopie-db
              porte le domaine perso                URL interne .onrender.com        Postgres 256 Mo
              tondomaine.fr                          (jamais vue du navigateur)
 ```
@@ -17,7 +17,7 @@ Visiteur ──► bellecopie-front (Next.js, SSR)  ──► bellecopie-web (AP
 - **`bellecopie-front`** (runtime Node) : le site que voient les gens. Rend les pages
   (`/`, `/methode`, `/epreuves`, `/epreuves/[slug]`) et proxifie `/api/*` vers l'API via
   `API_ORIGIN`. C'est **ce** service qui porte le domaine perso.
-- **`bellecopie-web`** (runtime Python) : l'API Django lecture seule (`/api/catalog/...`).
+- **`bellecopie-api`** (runtime Python) : l'API Django lecture seule (`/api/catalog/...`).
   Ne sert aucune page HTML au public ; le front l'appelle en server-to-server.
 - **`bellecopie-db`** : Postgres. Le runtime du site n'a **besoin d'aucune clé API LLM** —
   il lit la base, il ne génère rien.
@@ -34,7 +34,7 @@ le catalogue n'est jamais vide, même sans corpus.
 
 1. Render Dashboard → **New** → **Blueprint**.
 2. Connecter le dépôt `knoel99/prepa`, choisir la branche à déployer (`master`).
-3. Render lit `render.yaml` et propose de créer `bellecopie-web`, `bellecopie-front`
+3. Render lit `render.yaml` et propose de créer `bellecopie-api`, `bellecopie-front`
    et `bellecopie-db`. Valider.
 
 ## 2. Variables d'environnement
@@ -43,23 +43,23 @@ La plupart sont posées automatiquement par le Blueprint. Une seule est manuelle
 
 | Service | Variable | Valeur | Origine |
 |---|---|---|---|
-| `bellecopie-web` | `DJANGO_ALLOWED_HOSTS` | `bellecopie-web.onrender.com` | **à saisir** (dashboard) |
-| `bellecopie-web` | `DJANGO_SECRET_KEY` | *(généré)* | auto |
-| `bellecopie-web` | `DATABASE_URL` | *(connexion Postgres)* | auto |
-| `bellecopie-web` | `DJANGO_DEBUG` | `false` | render.yaml |
-| `bellecopie-web` | `PYTHON_VERSION` | `3.12.9` | render.yaml |
-| `bellecopie-front` | `API_ORIGIN` | `https://bellecopie-web.onrender.com` | render.yaml |
+| `bellecopie-api` | `DJANGO_ALLOWED_HOSTS` | `bellecopie-api.onrender.com` | **à saisir** (dashboard) |
+| `bellecopie-api` | `DJANGO_SECRET_KEY` | *(généré)* | auto |
+| `bellecopie-api` | `DATABASE_URL` | *(connexion Postgres)* | auto |
+| `bellecopie-api` | `DJANGO_DEBUG` | `false` | render.yaml |
+| `bellecopie-api` | `PYTHON_VERSION` | `3.12.9` | render.yaml |
+| `bellecopie-front` | `API_ORIGIN` | `https://bellecopie-api.onrender.com` | render.yaml |
 | `bellecopie-front` | `NODE_VERSION` | `22` | render.yaml |
 
 > Si Render attribue un suffixe au sous-domaine (nom déjà pris), reporter l'URL réelle
-> de `bellecopie-web` dans **les deux** : `DJANGO_ALLOWED_HOSTS` (API) et `API_ORIGIN` (front).
+> de `bellecopie-api` dans **les deux** : `DJANGO_ALLOWED_HOSTS` (API) et `API_ORIGIN` (front).
 
 ## 3. Premier déploiement
 
-Le build de `bellecopie-web` exécute `collectstatic + migrate + seed_demo`. Une fois vert :
+Le build de `bellecopie-api` exécute `collectstatic + migrate + seed_demo`. Une fois vert :
 
-- `https://bellecopie-web.onrender.com/healthz` → `{"status": "ok"}`
-- `https://bellecopie-web.onrender.com/api/catalog/epreuves/` → 2 épreuves de démo
+- `https://bellecopie-api.onrender.com/healthz` → `{"status": "ok"}`
+- `https://bellecopie-api.onrender.com/api/catalog/epreuves/` → 2 épreuves de démo
 
 Puis ouvrir l'URL du service **front** (`https://bellecopie-front.onrender.com`) : la home,
 `/epreuves` (2 épreuves), et une fiche épreuve avec ses onglets Sujet / Rapport / Corrigé / Copie IA.
@@ -82,7 +82,7 @@ Puis ouvrir l'URL du service **front** (`https://bellecopie-front.onrender.com`)
 
 | Ressource | Plan | Prix indicatif |
 |---|---|---|
-| `bellecopie-web` + `bellecopie-front` | Starter (×2) | ~14 $/mois |
+| `bellecopie-api` + `bellecopie-front` | Starter (×2) | ~14 $/mois |
 | `bellecopie-db` | Basic-256 Mo | ~6 $/mois |
 | Domaine + TLS | inclus | 0 |
 

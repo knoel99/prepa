@@ -2,7 +2,7 @@
 
 Extension du handoff : comment implémenter la gestion des comptes (étudiant /
 correcteur, vérification par email académique, Premium) **sur l'infrastructure
-Render existante** (`render.yaml` : `bellecopie-web` Django + `bellecopie-front`
+Render existante** (`render.yaml` : `bellecopie-api` Django + `bellecopie-front`
 Next.js + `bellecopie-db` Postgres, région Frankfurt — bon choix RGPD, à garder).
 
 ## Le design de référence
@@ -30,7 +30,7 @@ débloque » (gratuit / Premium ✦ / statut vérifié). Lecture = toujours sans
 ```
 bellecopie-front (Next.js SSR)  ← navigateur (cookies de session)
         │ proxy /api (API_ORIGIN interne — existant)
-bellecopie-web (Django + gunicorn)
+bellecopie-api (Django + gunicorn)
         │                    ├── bellecopie-db (Postgres — users, rôles, copies, fils, abonnements)
         │                    ├── bellecopie-kv (Render Key Value — sessions, rate-limit, cache)   [nouveau]
 bellecopie-worker (background worker Django-RQ)                                                    [nouveau]
@@ -55,7 +55,7 @@ Ce que Render fournit (et qu'on utilise) :
   pour les copies uploadées (**Cloudflare R2** ou S3 eu-central — Render n'a pas de
   stockage objet ; le disque persistant Render est mono-service, insuffisant ici).
 
-## Implémentation Django (bellecopie-web)
+## Implémentation Django (bellecopie-api)
 
 1. **Auth** : `django-allauth` (email + mot de passe, vérification obligatoire à
    l'inscription). Sessions cookies (`SESSION_ENGINE` → cache Redis), `HttpOnly`,
@@ -81,7 +81,7 @@ Ce que Render fournit (et qu'on utilise) :
 
 ```yaml
 services:
-  # … bellecopie-web : ajouter envVars REDIS_URL (fromService bellecopie-kv),
+  # … bellecopie-api : ajouter envVars REDIS_URL (fromService bellecopie-kv),
   #   RESEND_API_KEY / STRIPE_* / R2_* via env group « bellecopie-secrets »
 
   - type: keyvalue

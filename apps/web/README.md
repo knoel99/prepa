@@ -56,7 +56,7 @@ Ce front est déployé comme service Node `bellecopie-front` du Blueprint Render
 seule variable, pointant vers l'API interne :
 
 ```
-API_ORIGIN=https://bellecopie-web.onrender.com
+API_ORIGIN=https://bellecopie-api.onrender.com
 ```
 
 C'est cette variable (côté serveur uniquement, jamais exposée au navigateur) qui
