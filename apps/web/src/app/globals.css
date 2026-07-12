@@ -2,33 +2,37 @@
 @import "katex/dist/katex.min.css";
 
 /* =========================================================================
-   La Belle Copie — système design « La Copie »
-   Imaginaire : la copie double d'examen — papier Seyès, marge rouge du
-   correcteur, encre bleu-noir, maths en LaTeX. Serif français (Spectral)
-   pour la prose, monospace (IBM Plex Mono) pour l'appareil technique.
+   La Belle Copie — charte graphique de l'X appliquée
+   Reprend l'identité du site polytechnique.edu : bleu École polytechnique
+   (#01426a) dominant, or de l'X (#a68b4e) en accent, serif Garamond.
+   On garde la métaphore « copie double d'examen » (papier Seyès, marge du
+   correcteur) mais recolorée aux couleurs de l'école : encre bleue, filet
+   de marge doré. Monospace (IBM Plex Mono) pour l'appareil technique.
    Parti pris assumé : clair uniquement (la métaphore papier est lumineuse).
    ========================================================================= */
 
 @theme {
-  --font-serif: var(--font-spectral);
+  --font-serif: var(--font-garamond);
   --font-mono: var(--font-plex-mono);
-  --font-sans: var(--font-spectral);
+  --font-sans: var(--font-garamond);
 
-  --color-paper: #fbfaf6;
-  --color-panel: #f4f2ea;
-  --color-ink: #16233b;
-  --color-ink-2: #55606e;
-  --color-rule: #e4e2d6;
-  --color-seyes: #bfd0e8;
-  --color-marge: #c23127;
-  --color-marge-wash: #f4e2df;
-  --color-jury: #1b6b4c;
-  --color-jury-wash: #e2efe7;
+  --color-paper: #fbfbf9;
+  --color-panel: #eef0f0;
+  --color-ink: #01426a; /* bleu École polytechnique */
+  --color-ink-2: #566572;
+  --color-rule: #dde1e3;
+  --color-seyes: #cdd9ea;
+  /* Or de l'X en deux tons : #a68b4e (filets décoratifs) et une teinte
+     assombrie et lisible sur blanc (AA) pour les textes et badges dorés. */
+  --color-marge: #8a6f2e;
+  --color-marge-wash: #f4efe0;
+  --color-jury: #8a6f2e;
+  --color-jury-wash: #f4efe0;
 }
 
 :root {
-  --seyes-line: rgba(112, 148, 196, 0.16);
-  --marge-line: rgba(194, 49, 39, 0.55);
+  --seyes-line: rgba(1, 66, 106, 0.1);
+  --marge-line: rgba(166, 139, 78, 0.8); /* filet de marge : or vif de la charte X */
 }
 
 @layer base {
@@ -115,8 +119,8 @@
     background: #fff;
     border: 1px solid var(--color-rule);
     box-shadow:
-      0 1px 0 rgba(22, 35, 59, 0.02),
-      0 18px 40px -32px rgba(22, 35, 59, 0.35);
+      0 1px 0 rgba(1, 66, 106, 0.03),
+      0 18px 40px -32px rgba(1, 66, 106, 0.35);
   }
 
   /* — Cachet rouge du jury (« Vu ») — */
@@ -235,7 +239,7 @@
   .field:focus {
     outline: none;
     border-color: var(--color-ink);
-    box-shadow: 0 0 0 3px rgba(22, 35, 59, 0.08);
+    box-shadow: 0 0 0 3px rgba(1, 66, 106, 0.1);
   }
 
   /* — Lien souligné discret — */

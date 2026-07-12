@@ -10,7 +10,7 @@ $$\sum_{n=1}^{\infty} \frac{1}{n^{2}} = \frac{\pi^{2}}{6}.$$`;
 
 /**
  * Signature de la home : une copie corrigée, montrée littéralement.
- * Papier Seyès, marge rouge, question numérotée, réponse en LaTeX,
+ * Papier Seyès, marge dorée, question numérotée, réponse en LaTeX,
  * cachet et annotation du jury.
  */
 export function HeroCopie() {

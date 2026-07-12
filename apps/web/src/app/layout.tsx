@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { Spectral, IBM_Plex_Mono } from "next/font/google";
+import { EB_Garamond, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { NavBar } from "@/components/NavBar";
 import { Footer } from "@/components/Footer";
 
-const spectral = Spectral({
-  variable: "--font-spectral",
+// Garamond : contrepartie libre de l'Adobe Garamond Pro de la charte de l'X.
+const garamond = EB_Garamond({
+  variable: "--font-garamond",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
 });
 
@@ -36,7 +37,7 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${spectral.variable} ${plexMono.variable} h-full`}
+      className={`${garamond.variable} ${plexMono.variable} h-full`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
