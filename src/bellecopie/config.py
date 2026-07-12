@@ -57,7 +57,7 @@ BAREME = DOCS_DIR / "BAREME.md"
 MILLESIME_BASCULE = 2022
 
 # Dernière session d'annales ingérable (ingest_annales, campagnes). À mettre à jour chaque rentrée.
-ANNEE_MAX = 2025
+ANNEE_MAX = 2026
 
 
 def env_projet(suffixe: str, defaut: str | None = None) -> str | None:

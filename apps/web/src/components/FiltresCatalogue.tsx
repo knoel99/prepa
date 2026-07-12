@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
-const CONCOURS = ["X-ENS", "X", "ENS", "Démo"];
-const FILIERES = ["MP", "PC", "PT"];
+const CONCOURS = ["X-ENS", "HEC"];
+const FILIERES = ["MP", "ECG"];
 const MATIERES = ["Maths A", "Maths B", "Physique", "Informatique A"];
 
 const selectClass =
