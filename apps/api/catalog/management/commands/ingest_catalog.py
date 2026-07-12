@@ -2,7 +2,7 @@
 
 Pont entre le moteur (fichiers `data/generated/copies/`) et le SaaS (Postgres). Lit les
 métadonnées jumelles `copie_<slug>_<provider>.meta.json` (et l'ancien préfixe
-`corrige_…` pour rétro-compatibilité) écrites par `bellecopie.generation.copy._ecrire_meta`,
+`corrige_…` pour rétro-compatibilité) au format du contrat `bellecopie.generation.meta`,
 rapproche chaque copie de son épreuve via le `slug` canonique (`bellecopie.corpus.index.slug`),
 et upsert `ExamContext` + `GeneratedCopy`.
 
@@ -50,10 +50,11 @@ class Command(BaseCommand):
             raise CommandError(f"Répertoire introuvable : {repertoire}")
 
         from bellecopie.corpus.index import slug as canonical_slug
+        from bellecopie.generation.meta import PREFIXES, lire_meta
 
-        # Préfixe courant « copie_ » + ancien « corrige_ » (rétro-compatibilité), sans doublon.
+        # Préfixes courant + legacy définis par le contrat du format, sans doublon.
         metas, vus = [], set()
-        for pfx in ("copie_", "corrige_"):
+        for pfx in PREFIXES:
             for p in sorted(repertoire.glob(f"{pfx}*.meta.json")):
                 if p.name not in vus:
                     vus.add(p.name)
@@ -65,7 +66,7 @@ class Command(BaseCommand):
         crees = maj = ignores = 0
         for meta_path in metas:
             try:
-                meta = json.loads(meta_path.read_text(encoding="utf-8"))
+                meta = lire_meta(meta_path)  # normalise les variantes legacy du format
                 ep = meta["epreuve"]
                 sorties = meta["sorties"]
                 modele = meta.get("modele", {})
@@ -74,8 +75,7 @@ class Command(BaseCommand):
                 ignores += 1
                 continue
 
-            # Nom du fichier de copie : clé « copie » (courant) ou « corrige » (legacy).
-            copie_nom = sorties.get("copie") or sorties.get("corrige")
+            copie_nom = sorties.get("copie")
             copie_path = repertoire / copie_nom if copie_nom else None
             if not copie_path or not copie_path.exists():
                 self.stderr.write(f"  [skip] copie absente : {copie_nom}")
@@ -88,9 +88,8 @@ class Command(BaseCommand):
             if audit_name and (repertoire / audit_name).exists():
                 analyse = (repertoire / audit_name).read_text(encoding="utf-8")
 
-            # Corrigé ssi le rapport du jury a été injecté : champ meta « type » (courant) ;
-            # repli sur la présence de l'audit pour les métas antérieures au champ.
-            avec_rapport = meta.get("type") == "corrigé" if "type" in meta else bool(audit_name)
+            # Corrigé ssi le rapport du jury a été injecté (normalisé par lire_meta).
+            avec_rapport = meta["est_corrige"]
 
             slug = canonical_slug(ep["concours"], ep["filiere"], ep["matiere"], ep["annee"])
             provider = modele.get("provider", "opus")

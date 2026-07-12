@@ -155,7 +155,7 @@ test-api:
 check: lint test
 	@echo "✓ check terminé"
 
-# Reproduit localement le workflow GitHub Actions (.github/workflows/ci.yml).
+# Reproduit localement les workflows GitHub Actions (.github/workflows/{ci,web}.yml).
 .PHONY: ci
 ci: lint test test-api web-build
 	@echo "✓ CI locale verte (lint + pytest + tests Django + build web)"

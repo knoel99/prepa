@@ -16,13 +16,13 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass, field
-from datetime import datetime
 from pathlib import Path
 
 from .. import config, prompts
 from ..corpus.index import slug as _slug
 from ..llm import Document, get_provider
 from .common import extract
+from .meta import construire_meta
 
 
 def documents_programmes(programmes: list[Path]) -> list[Document]:
@@ -221,24 +221,20 @@ def _ecrire_meta(
     est_corrige: bool = False,
 ) -> None:
     """Écrit le .meta.json jumeau de la copie et (si ecrire_journal) empile dans runs.jsonl."""
-    meta = {
-        "horodatage": datetime.now().isoformat(timespec="seconds"),
-        "epreuve": {
+    meta = construire_meta(
+        epreuve={
             "concours": epreuve.concours,
             "filiere": epreuve.filiere,
             "matiere": epreuve.matiere,
             "annee": epreuve.annee,
         },
-        "mode": "brut" if brut else "complet",
-        # Distinction à deux termes : corrigé (rapport du jury injecté) vs copie IA.
-        "type": "corrigé" if est_corrige else "copie IA",
-        **meta_run,
-        "sorties": {
-            "copie": copie.name,
-            "audit": audit.name if audit else None,
-            "copie_caracteres": copie_caracteres,
-        },
-    }
+        meta_run=meta_run,
+        copie_nom=copie.name,
+        audit_nom=audit.name if audit else None,
+        copie_caracteres=copie_caracteres,
+        brut=brut,
+        est_corrige=est_corrige,
+    )
     jumeau = config.COPIES_DIR / f"copie_{slug}_{provider_name}.meta.json"
     jumeau.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

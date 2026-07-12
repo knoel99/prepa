@@ -22,7 +22,7 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev,ocr,viz,providers]"   # providers = fournisseurs compatibles OpenAI
 cp .env.example .env          # ANTHROPIC_API_KEY (+ MISTRAL_API_KEY pour l'OCR)
 
-# Qualité (reproduit la CI GitHub Actions : .github/workflows/ci.yml)
+# Qualité (reproduit la CI GitHub Actions : .github/workflows/{ci,web}.yml)
 make ci               # ruff (src + apps/api) + pytest + tests Django + build web
 ruff check src apps/api
 ruff format src apps/api
@@ -40,7 +40,7 @@ bellecopie graphiques                               # figures dans data/generate
 bash scripts/generer_copies_x.sh --matiere "Maths A"   # génération en lot
 ```
 
-> **Tests** : `pytest` (extra `dev`, sympy via extra `capacite`) couvre les fonctions pures hors-ligne — grader déterministe, génération en mémoire, `llm/common` (retries, meta, mémoïsation PDF), composeur de niveaux. L'API Django se teste via `cd apps/api && python manage.py test` (SQLite, zéro réseau — la démo `seed_demo` sert de jeu de données e2e). La CI GitHub Actions exécute tout à chaque push.
+> **Tests** : `pytest` (extra `dev`, sympy via extra `capacite`) couvre les fonctions pures hors-ligne — grader déterministe, génération en mémoire, `llm/common` (retries, meta, mémoïsation PDF), composeur de niveaux. L'API Django se teste via `cd apps/api && python manage.py test` (SQLite, zéro réseau — la démo `seed_demo` sert de jeu de données e2e). La CI GitHub Actions est filtrée par chemins : `ci.yml` (Python) et `web.yml` (front) ne tournent que si leurs fichiers changent.
 
 ## Architecture
 
@@ -59,8 +59,8 @@ Le dépôt est un monorepo en trois couches : **moteur** (`src/bellecopie/`), **
 
 ### Site de consultation (`apps/`)
 - **`apps/api/`** (Django) — une seule app métier `catalog` : `ExamContext` (épreuve), `GeneratedCopy` (copie/corrigé, Markdown en base), `Document` (**PDF en `BinaryField` + Markdown OCR en base** — poser `defer("fichier_pdf")` hors service ; PDF servis avec ETag/304). API lecture seule publique `/api/catalog/` : listes annotées (`views._annoter`, aucun N+1), recherche `?q=`, `Cache-Control` public. Pas de comptes/billing/tuteur (retirés — historique git si besoin ; archi de réintroduction sur Render dans `docs/COMPTES-ET-RENDER.md`). `DJANGO_SECRET_KEY` obligatoire hors DEBUG.
-- **Pipeline d'ingestion (indépendante)** : `manage.py ingest_documents` (PDF + `.md` jumeaux, refus > 10 Mo) · `ingest_catalog` (copies) · `ingest_annales` (épreuves : corpus X local **+ banques externes** métadonnées de `corpus/banques.py`, ex. HEC/ECG dont l'énoncé n'est pas réhébergé) · `seed_demo` (démo versionnée `catalog/fixtures/demo/`, idempotente, semée au build Render et par `make dev`). Cible : `make pipeline`. Doc : `docs/PIPELINE.md`.
-- **`apps/web/`** (Next.js App Router, cf. `apps/web/AGENTS.md`) — pages `/`, `/methode`, `/epreuves` (recherche débouncée, filtres, pagination 24 = `PAGE_SIZE` API), `/epreuves/[slug]` en **onglets** Sujet/Rapport/Corrigé/Copie IA (`EpreuveTabs`), chaque document en vue Lecture (KaTeX) ↔ Source (brute) + `CopierBouton` (presse-papiers) + PDF. Tout le contenu est chargé côté serveur (SSR + `revalidate`).
+- **Pipeline d'ingestion (indépendante)** : `manage.py ingest_documents` (PDF + `.md` jumeaux, refus > 10 Mo) · `ingest_catalog` (copies) · `ingest_annales` (épreuves : corpus X local **+ banques externes** métadonnées de `corpus/banques.py`, ex. HEC/ECG dont l'énoncé n'est pas réhébergé) · `seed_demo` (démo versionnée `catalog/fixtures/demo/`, idempotente, semée par `make dev` — jamais au build Render : données réelles uniquement). Cible : `make pipeline`. Doc : `docs/PIPELINE.md`.
+- **`apps/web/`** (Next.js App Router, cf. `apps/web/AGENTS.md`) — pages `/`, `/methode`, `/epreuves` (recherche débouncée, filtres, pagination 100 = `PAGE_SIZE` API), `/epreuves/[slug]` en **onglets** Sujet/Rapport/Corrigé/Copie IA (`EpreuveTabs`), chaque document en vue Lecture (KaTeX) ↔ Source (brute) + `CopierBouton` (presse-papiers) + PDF. Tout le contenu est chargé côté serveur (SSR + `revalidate`).
 
 ### Flux de génération d'une copie IA
 1. `--niveau` résout sujet/rapport/programmes via `corpus` (`benchmark.levels.composer` → un `Plan`) ; sinon les documents sont passés explicitement.

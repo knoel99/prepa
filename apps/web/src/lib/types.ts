@@ -1,3 +1,7 @@
+// Miroir manuel du schéma OpenAPI de l'API (source de vérité : /api/docs/, drf-spectacular).
+// À toute évolution des serializers Django, comparer avec /api/schema/ avant de modifier ici.
+// ponytail: types à la main, passer à openapi-typescript si le contrat bouge souvent.
+
 export interface EpreuveList {
   slug: string;
   concours: string;

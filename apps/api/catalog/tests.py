@@ -7,13 +7,26 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import tempfile
 from pathlib import Path
 
+from django.conf import settings
 from django.core.management import call_command
 from django.test import TestCase
 
 from catalog.models import Document, ExamContext, GeneratedCopy
+
+
+class PageSizeTests(TestCase):
+    def test_page_size_aligne_avec_le_front(self):
+        """PAGE_SIZE est recopié dans la pagination SSR du front : toute dérive casse ici."""
+        page_tsx = Path(__file__).resolve().parents[3] / "apps" / "web" / "src" / "app" / "page.tsx"
+        if not page_tsx.exists():  # API installée hors du monorepo : rien à vérifier
+            self.skipTest("front absent")
+        m = re.search(r"const PAGE_SIZE = (\d+);", page_tsx.read_text(encoding="utf-8"))
+        self.assertIsNotNone(m, "PAGE_SIZE introuvable dans page.tsx")
+        self.assertEqual(int(m.group(1)), settings.REST_FRAMEWORK["PAGE_SIZE"])
 
 
 class ModelTests(TestCase):
@@ -215,15 +228,20 @@ class IngestCommandTests(TestCase):
     """Le pont moteur → SaaS : lit les .meta.json et upsert sans doublon."""
 
     def _ecrire_copie(self, d: Path, *, type_: str):
+        # Le format vient du contrat du moteur, pas d'un dict reconstruit à la main :
+        # toute évolution de construire_meta est ainsi vue par les tests des deux côtés.
+        from bellecopie.generation.meta import construire_meta
+
         (d / "copie_x.md").write_text("# copie IA", encoding="utf-8")
         (d / "analyse_x.md").write_text("audit", encoding="utf-8")
-        meta = {
-            "epreuve": {"concours": "X-ENS", "filiere": "MP", "matiere": "Maths A", "annee": 2022},
-            "sorties": {"copie": "copie_x.md", "audit": "analyse_x.md"},
-            "modele": {"provider": "opus", "model": "claude-opus-4-8"},
-            "type": type_,
-            "cout_usd": 1.5,
-        }
+        meta = construire_meta(
+            epreuve={"concours": "X-ENS", "filiere": "MP", "matiere": "Maths A", "annee": 2022},
+            meta_run={"modele": {"provider": "opus", "model": "claude-opus-4-8"}, "cout_usd": 1.5},
+            copie_nom="copie_x.md",
+            audit_nom="analyse_x.md",
+            copie_caracteres=10,
+            est_corrige=(type_ == "corrigé"),
+        )
         (d / "copie_x.meta.json").write_text(json.dumps(meta), encoding="utf-8")
 
     def test_ingestion_puis_upsert_idempotent(self):

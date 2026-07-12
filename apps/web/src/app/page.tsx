@@ -13,6 +13,7 @@ export const metadata = {
     "Grille des écrits X-ENS MP : sujet et rapport sur polytechnique.edu, corrigés IA hébergés ici.",
 };
 
+// Miroir de PAGE_SIZE de l'API (apps/api/config/settings.py) — un test Django vérifie l'alignement.
 const PAGE_SIZE = 100;
 
 async function ListeEpreuves({
