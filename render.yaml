@@ -1,17 +1,17 @@
 # Déploiement Render de La Belle Copie — région EU (RGPD).
 # Un seul Blueprint, trois ressources :
-#   bellecopie-api    API Django lecture seule (gunicorn)      — URL interne .onrender.com
+#   bellecopie-web    API Django lecture seule (gunicorn)      — URL interne .onrender.com
 #   bellecopie-front  site Next.js (SSR, next start)           — porte le domaine perso
 #   bellecopie-db     Postgres (catalogue, documents, copies)
 # Le navigateur ne parle qu'au front ; le front (SSR + proxy /api) parle à l'API en interne.
 #
 # Variables secrètes à définir dans le dashboard Render (non versionnées) :
-#   bellecopie-api : DJANGO_ALLOWED_HOSTS = bellecopie-api.onrender.com
+#   bellecopie-web : DJANGO_ALLOWED_HOSTS = bellecopie-web.onrender.com
 #   (DJANGO_SECRET_KEY et DATABASE_URL sont générées automatiquement par le Blueprint)
 
 services:
   - type: web
-    name: bellecopie-api
+    name: bellecopie-web
     runtime: python
     region: frankfurt
     plan: starter
@@ -50,7 +50,7 @@ services:
       - key: NODE_VERSION
         value: "22"                       # aligné sur la CI (.github/workflows/ci.yml, job web)
       - key: API_ORIGIN                    # SSR server-to-server vers l'API interne (jamais exposée au navigateur)
-        value: "https://bellecopie-api.onrender.com"
+        value: "https://bellecopie-web.onrender.com"
 
 databases:
   - name: bellecopie-db
