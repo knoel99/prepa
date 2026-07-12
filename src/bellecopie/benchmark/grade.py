@@ -365,8 +365,7 @@ def main(argv: list[str] | None = None) -> int:
         "--rapport",
         type=Path,
         default=None,
-        help="rapport du jury de CETTE épreuve (active l'axe fidélité ; "
-        "toute banque)",
+        help="rapport du jury de CETTE épreuve (active l'axe fidélité ; toute banque)",
     )
     p.add_argument(
         "--programme",

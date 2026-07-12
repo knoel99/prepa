@@ -19,7 +19,8 @@ from django.db import transaction
 
 from catalog.models import ExamContext
 
-# Épreuves X-ENS MP couvertes par le corpus (noms d'affichage ; l'index normalise).
+# Corpus X-ENS MP : fichiers locaux (noms d'affichage ; l'index normalise). Les banques
+# externes (HEC/ECG…) viennent en plus, par métadonnées (cf. bellecopie.corpus.banques).
 _CONCOURS, _FILIERE = "X-ENS", "MP"
 _MATIERES = ["Maths A", "Maths B", "Physique", "Informatique A"]
 
@@ -37,34 +38,46 @@ class Command(BaseCommand):
     def handle(self, *args, **options) -> None:
         # Imports différés : dépendent du package moteur installé.
         from bellecopie import config
+        from bellecopie.corpus.banques import BANQUES_EXTERNES
         from bellecopie.corpus.index import ANNEE_MIN, chemins_epreuve
         from bellecopie.corpus.index import slug as canonical_slug
 
         annee_max = getattr(config, "ANNEE_MAX", 2024)
         crees = maj = 0
+
+        def upsert(concours, filiere, matiere, annee, has_sujet, has_rapport) -> None:
+            nonlocal crees, maj
+            slug = canonical_slug(concours, filiere, matiere, annee)
+            if options["dry_run"]:
+                self.stdout.write(f"  [dry] {slug} (rapport: {has_rapport})")
+                return
+            with transaction.atomic():
+                _, created = ExamContext.objects.update_or_create(
+                    slug=slug,
+                    defaults=dict(
+                        concours=concours,
+                        filiere=filiere,
+                        matiere=matiere,
+                        annee=annee,
+                        has_sujet=has_sujet,
+                        has_rapport=has_rapport,
+                    ),
+                )
+            crees += int(created)
+            maj += int(not created)
+
+        # 1. Corpus X / X-ENS : fichiers locaux résolus par l'index du moteur.
         for matiere in _MATIERES:
             for annee in range(ANNEE_MIN, annee_max + 1):
                 chemins = chemins_epreuve(matiere, annee)
                 if not chemins.sujet.exists():
                     continue
-                slug = canonical_slug(_CONCOURS, _FILIERE, matiere, annee)
-                if options["dry_run"]:
-                    self.stdout.write(f"  [dry] {slug} (rapport: {chemins.rapport.exists()})")
-                    continue
-                with transaction.atomic():
-                    _, created = ExamContext.objects.update_or_create(
-                        slug=slug,
-                        defaults=dict(
-                            concours=_CONCOURS,
-                            filiere=_FILIERE,
-                            matiere=matiere,
-                            annee=annee,
-                            has_sujet=True,
-                            has_rapport=chemins.rapport.exists(),
-                        ),
-                    )
-                crees += int(created)
-                maj += int(not created)
+                upsert(_CONCOURS, _FILIERE, matiere, annee, True, chemins.rapport.exists())
+
+        # 2. Banques externes (HEC/ECG…) : fiches par métadonnées, énoncé non réhébergé
+        #    (lien officiel). has_rapport reste faux tant qu'aucun rapport n'est ingéré.
+        for ep in BANQUES_EXTERNES:
+            upsert(ep.concours, ep.filiere, ep.matiere, ep.annee, True, False)
 
         if options["dry_run"]:
             return

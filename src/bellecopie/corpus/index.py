@@ -12,6 +12,7 @@ restée `MP`.
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -30,7 +31,12 @@ ANNEE_MIN = 2010
 
 
 def _slugify(part: str) -> str:
-    """Minuscules ; espaces et caractères non sûrs pour un nom de fichier -> tirets."""
+    """Minuscules ASCII ; accents dépliés, autres caractères non sûrs -> tirets.
+
+    Slug ASCII pur : le routeur Django (`<slug:...>`) ne matche pas les accents, donc
+    « Culture générale » -> « culture-generale » (et non « …générale », qui donnerait 404).
+    """
+    part = unicodedata.normalize("NFKD", part).encode("ascii", "ignore").decode()
     return re.sub(r"[^\w.-]+", "-", part.lower()).strip("-")
 
 

@@ -26,6 +26,10 @@ const SOURCES: Record<string, { domain: string; url: string; nom: string }> = {
     nom: "École polytechnique",
   },
   ENS: { domain: "ens.psl.eu", url: "https://www.ens.psl.eu", nom: "ENS — PSL" },
+  // Banque BCE (prépa ECG) : énoncés officiels, librement consultables.
+  HEC: { domain: "concours-bce.com", url: "https://www.concours-bce.com/annales", nom: "Concours BCE" },
+  ESSEC: { domain: "concours-bce.com", url: "https://www.concours-bce.com/annales", nom: "Concours BCE" },
+  ESCP: { domain: "concours-bce.com", url: "https://www.concours-bce.com/annales", nom: "Concours BCE" },
 };
 
 /**
