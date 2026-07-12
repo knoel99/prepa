@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { listerEpreuves } from "@/lib/api";
 import type { EpreuveList } from "@/lib/types";
+import { BasculeBanque } from "@/components/BasculeBanque";
 import { CatalogueVide } from "@/components/CatalogueVide";
 import { FiltresCatalogue } from "@/components/FiltresCatalogue";
 import { GrilleAnnales } from "@/components/GrilleAnnales";
@@ -83,13 +84,17 @@ export default function Accueil({
         Sujets et corrigés
       </h1>
       <p className="mt-3 max-w-2xl text-ink-2">
-        Même logique que la page officielle de l&apos;X : une grille par matière, les
-        colonnes sont les sessions. Le sujet et le rapport ouvrent le PDF sur{" "}
-        <span className="mono text-sm text-encre">polytechnique.edu</span> ; seul le
-        corrigé IA est lu ici.
+        Une grille par matière, les colonnes sont les sessions. Le sujet et le rapport
+        ouvrent le PDF officiel de la banque ; seul le corrigé IA est lu ici.
       </p>
 
-      <div className="mt-8">
+      <div className="mt-6">
+        <Suspense fallback={<div className="h-9 w-56 animate-pulse rounded-md bg-panel" />}>
+          <BasculeBanque />
+        </Suspense>
+      </div>
+
+      <div className="mt-6">
         <Suspense fallback={<div className="h-11 animate-pulse rounded-lg bg-panel" />}>
           <FiltresCatalogue />
         </Suspense>
