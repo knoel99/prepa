@@ -289,6 +289,133 @@
     color: var(--color-encre-dark);
     text-decoration-color: var(--color-marge);
   }
+
+  /* — Grille d'exploration (façon polytechnique.edu/sujets-et-rapports) — */
+  .grille-annales {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+  .grille-annales__section {
+    border-top: 2px solid var(--color-marge);
+    padding-top: 1.25rem;
+  }
+  .grille-annales__entete-matiere {
+    margin-bottom: 1rem;
+    padding-left: 0.75rem;
+    border-left: 3px solid var(--color-encre);
+  }
+  .grille-annales__titre-matiere {
+    font-family: var(--font-serif), serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .grille-annales__sous-titre {
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+    color: var(--color-ink-2);
+  }
+  .grille-annales__source {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.78rem;
+    color: var(--color-encre);
+  }
+  .grille-annales__scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .grille-annales__table {
+    width: 100%;
+    min-width: 28rem;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  .grille-annales__th-grille,
+  .grille-annales__th-ligne {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--color-ink-2);
+    padding: 0.55rem 0.75rem;
+    border-bottom: 1px solid var(--color-rule);
+    background: var(--color-panel);
+    white-space: nowrap;
+  }
+  .grille-annales__th-annee {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--color-ink);
+    padding: 0.55rem 0.5rem;
+    border-bottom: 1px solid var(--color-rule);
+    background: var(--color-panel);
+    min-width: 4.5rem;
+  }
+  .grille-annales__cell {
+    text-align: center;
+    padding: 0.5rem 0.4rem;
+    border-bottom: 1px solid var(--color-rule);
+    vertical-align: middle;
+  }
+  .grille-annales__lien-officiel {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.72rem;
+    color: var(--color-encre);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .grille-annales__lien-officiel:hover {
+    color: var(--color-encre-dark);
+  }
+  .grille-annales__lien-corrige {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--color-jury);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .grille-annales__lien-corrige:hover {
+    color: #1f4d36;
+  }
+  .grille-annales__absent {
+    color: var(--color-ink-2);
+    opacity: 0.35;
+  }
+
+  .liens-officiels {
+    border: 1px solid var(--color-rule);
+    border-radius: 3px;
+    background: #fff;
+    padding: 1.25rem 1.5rem;
+  }
+  .liens-officiels__legende {
+    font-size: 0.9rem;
+    color: var(--color-ink-2);
+  }
+  .liens-officiels__boutons {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .liens-officiels__indispo {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.75rem;
+    color: var(--color-ink-2);
+    opacity: 0.6;
+  }
+  .liens-officiels__source {
+    margin-top: 1rem;
+    font-size: 0.68rem;
+    color: var(--color-ink-2);
+    opacity: 0.85;
+  }
 }
 
 /* — Rendu des maths dans les copies — */

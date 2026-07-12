@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { detailEpreuve, rapportMarkdown } from "@/lib/api";
+import { detailEpreuve } from "@/lib/api";
 import { EpreuveTabs } from "@/components/EpreuveTabs";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -14,8 +14,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
       title: `${label} ${ep.matiere} ${ep.concours} ${ep.annee}`,
       description:
-        `${ep.matiere} ${ep.concours} ${ep.annee}, filière ${ep.filiere} : rapport ` +
-        "de jury et corrigé IA en Markdown/LaTeX copiable — énoncé consulté à la source officielle.",
+        `${ep.matiere} ${ep.concours} ${ep.annee}, filière ${ep.filiere} : corrigé IA ` +
+        "hébergé ici — sujet et rapport sur la banque d'origine.",
       alternates: { canonical: `/epreuves/${slug}` },
     };
   } catch {
@@ -32,10 +32,6 @@ export default async function PageEpreuve({ params }: Props) {
     notFound();
   }
 
-  // Ligne légale : le Markdown du SUJET n'est plus chargé ni rendu — l'énoncé
-  // n'est pas rehébergé (l'onglet Sujet renvoie au PDF officiel de la banque).
-  const rapportMd = ep.has_rapport_markdown ? await rapportMarkdown(slug) : null;
-
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "LearningResource",
@@ -51,11 +47,10 @@ export default async function PageEpreuve({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <Link href="/epreuves" className="mono text-xs text-encre hover:text-encre-dark">
+      <Link href="/" className="mono text-xs text-encre hover:text-encre-dark">
         ← Catalogue
       </Link>
 
-      {/* En-tête de l'épreuve */}
       <header className="mt-4 flex flex-wrap items-end justify-between gap-6 pb-6">
         <div>
           <p className="eyebrow">
@@ -66,19 +61,19 @@ export default async function PageEpreuve({ params }: Props) {
             {ep.matiere} <span className="font-medium text-ink-2/70">— {ep.annee}</span>
           </h1>
           <p className="mt-2 max-w-xl text-sm text-ink-2">
-            Rapport et corrigé se lisent dans la page (LaTeX rendu) et se copient en
-            Markdown en un clic. L&apos;énoncé se consulte à la source officielle.
+            Corrigé IA en lecture et copie Markdown. Sujet et rapport : lien direct vers la
+            banque.
           </p>
         </div>
       </header>
 
       <EpreuveTabs
-        slug={ep.slug}
         concours={ep.concours}
         annee={ep.annee}
-        rapportMd={rapportMd?.contenu ?? null}
-        hasSujetPdf={ep.has_sujet}
-        hasRapportPdf={ep.has_rapport}
+        sujetUrl={ep.sujet_url}
+        rapportUrl={ep.rapport_url}
+        hasSujet={ep.has_sujet}
+        hasRapport={ep.has_rapport}
         copies={ep.copies}
       />
     </div>

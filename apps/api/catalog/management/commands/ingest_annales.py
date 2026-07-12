@@ -41,6 +41,7 @@ class Command(BaseCommand):
         from bellecopie.corpus.banques import BANQUES_EXTERNES
         from bellecopie.corpus.index import ANNEE_MIN, chemins_epreuve
         from bellecopie.corpus.index import slug as canonical_slug
+        from bellecopie.corpus.urls import urls_epreuve
 
         annee_max = getattr(config, "ANNEE_MAX", 2024)
         crees = maj = 0
@@ -66,18 +67,24 @@ class Command(BaseCommand):
             crees += int(created)
             maj += int(not created)
 
-        # 1. Corpus X / X-ENS : fichiers locaux résolus par l'index du moteur.
+        # 1. Corpus X / X-ENS : présence déduite des URLs officielles du manifeste.
         for matiere in _MATIERES:
             for annee in range(ANNEE_MIN, annee_max + 1):
-                chemins = chemins_epreuve(matiere, annee)
-                if not chemins.sujet.exists():
+                sujet_url, rapport_url = urls_epreuve(_CONCOURS, _FILIERE, matiere, annee)
+                if not sujet_url:
                     continue
-                upsert(_CONCOURS, _FILIERE, matiere, annee, True, chemins.rapport.exists())
+                upsert(_CONCOURS, _FILIERE, matiere, annee, True, bool(rapport_url))
 
-        # 2. Banques externes (HEC/ECG…) : fiches par métadonnées, énoncé non réhébergé
-        #    (lien officiel). has_rapport reste faux tant qu'aucun rapport n'est ingéré.
+        # 2. Banques externes (HEC/ECG…) : fiches par métadonnées, liens vers la banque.
         for ep in BANQUES_EXTERNES:
-            upsert(ep.concours, ep.filiere, ep.matiere, ep.annee, True, False)
+            upsert(
+                ep.concours,
+                ep.filiere,
+                ep.matiere,
+                ep.annee,
+                bool(ep.sujet_url),
+                bool(ep.rapport_url),
+            )
 
         if options["dry_run"]:
             return

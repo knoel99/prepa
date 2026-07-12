@@ -34,6 +34,8 @@ class ExamContextListSerializer(serializers.ModelSerializer):
     has_corrige = serializers.BooleanField(source="has_corrige_annote", read_only=True)
     has_sujet_markdown = serializers.BooleanField(read_only=True)
     has_rapport_markdown = serializers.BooleanField(read_only=True)
+    sujet_url = serializers.SerializerMethodField()
+    rapport_url = serializers.SerializerMethodField()
 
     class Meta:
         model = ExamContext
@@ -48,8 +50,22 @@ class ExamContextListSerializer(serializers.ModelSerializer):
             "has_corrige",
             "has_sujet_markdown",
             "has_rapport_markdown",
+            "sujet_url",
+            "rapport_url",
             "nb_copies",
         )
+
+    def get_sujet_url(self, obj: ExamContext) -> str | None:
+        from bellecopie.corpus.urls import urls_epreuve
+
+        sujet, _ = urls_epreuve(obj.concours, obj.filiere, obj.matiere, obj.annee)
+        return sujet
+
+    def get_rapport_url(self, obj: ExamContext) -> str | None:
+        from bellecopie.corpus.urls import urls_epreuve
+
+        _, rapport = urls_epreuve(obj.concours, obj.filiere, obj.matiere, obj.annee)
+        return rapport
 
 
 class ExamContextDetailSerializer(ExamContextListSerializer):

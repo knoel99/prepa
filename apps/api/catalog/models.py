@@ -10,9 +10,8 @@ Le `slug` d'une `ExamContext` est le même que celui produit par le moteur
 (`bellecopie.corpus.index.slug`) et par les noms de fichiers `copie_<slug>_<provider>.md`,
 ce qui permet à `ingest_catalog` de rapprocher fichiers et lignes de base sans ambiguïté.
 
-Tout le contenu vit en base (Markdown des copies, PDF et Markdown des documents) :
-le site se déploie sans filesystem de corpus ni object storage — Postgres suffit,
-et le disque éphémère de Render n'est plus un problème.
+Seuls les corrigés IA vivent en base ; sujet et rapport pointent vers la banque
+(`bellecopie.corpus.urls.urls_epreuve`). Postgres ne stocke plus les PDF officiels.
 """
 
 from __future__ import annotations

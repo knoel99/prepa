@@ -12,7 +12,7 @@ export default function NotFound() {
         catalogue.
       </p>
       <div className="mt-8 flex justify-center gap-3">
-        <Link href="/epreuves" className="btn btn--primary">
+        <Link href="/" className="btn btn--primary">
           Catalogue
         </Link>
         <Link href="/" className="btn btn--ghost">

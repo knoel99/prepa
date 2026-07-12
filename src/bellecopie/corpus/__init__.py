@@ -8,19 +8,22 @@
 
 from __future__ import annotations
 
-from . import download, index, manifest, millesime
+from . import download, index, manifest, millesime, urls
 from .index import ExamPaths, annales_anterieures, chemins_epreuve, copie_existante, slug
 from .millesime import programme_pour_annee
+from .urls import urls_epreuve
 
 __all__ = [
     "download",
     "index",
     "manifest",
     "millesime",
+    "urls",
     "ExamPaths",
     "annales_anterieures",
     "chemins_epreuve",
     "copie_existante",
     "slug",
     "programme_pour_annee",
+    "urls_epreuve",
 ]

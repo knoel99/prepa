@@ -10,6 +10,8 @@ export interface EpreuveList {
   has_rapport_markdown: boolean;
   nb_copies: number;
   has_corrige: boolean;
+  sujet_url: string | null;
+  rapport_url: string | null;
 }
 
 export interface DocumentMarkdown {
