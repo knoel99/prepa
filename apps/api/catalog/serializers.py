@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
 from .models import ExamContext, GeneratedCopy
@@ -76,6 +77,7 @@ class ExamContextDetailSerializer(ExamContextListSerializer):
     class Meta(ExamContextListSerializer.Meta):
         fields = ExamContextListSerializer.Meta.fields + ("copies",)
 
+    @extend_schema_field(CopieDetailSerializer(many=True))
     def get_copies(self, obj: ExamContext):
         # `copies_publiees` est préchargé par la vue (Prefetch → to_attr) ; repli requête
         # directe si le serializer est utilisé hors de cette vue (tests, admin).

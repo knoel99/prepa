@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "rest_framework",
+    "drf_spectacular",
     "catalog",
 ]
 
@@ -112,6 +113,14 @@ REST_FRAMEWORK = {
     "PAGE_SIZE": 100,
     "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.AnonRateThrottle"],
     "DEFAULT_THROTTLE_RATES": {"anon": os.getenv("API_THROTTLE_ANON", "600/min")},
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+}
+
+# Schéma OpenAPI + Swagger UI (drf-spectacular) : introspection des vues DRF.
+SPECTACULAR_SETTINGS = {
+    "TITLE": "La Belle Copie — API catalogue",
+    "DESCRIPTION": "API publique en lecture seule : épreuves, copies/corrigés, documents.",
+    "VERSION": "1.0.0",
 }
 
 # Sécurité en prod (derrière le proxy TLS de Render).
