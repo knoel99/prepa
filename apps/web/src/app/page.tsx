@@ -40,7 +40,11 @@ async function ListeEpreuves({
   let epreuves: EpreuveList[] = [];
   try {
     const data = await listerEpreuves(filtres);
-    epreuves = data.results;
+    // Masque les fiches sans rien à consulter (ex. ligne d'épreuve périmée en base,
+    // sans sujet/rapport officiel ni corrigé) — elles n'ont pas de section à afficher.
+    epreuves = data.results.filter(
+      (e) => e.sujet_url || e.rapport_url || e.has_corrige || e.nb_copies > 0,
+    );
     count = data.count;
   } catch {
     return (
