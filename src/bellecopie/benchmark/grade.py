@@ -7,8 +7,9 @@ Implémente le barème de docs/BAREME.md en notation absolue :
 - **note jury /20** : la note simulée au concours ;
 - axe **fidélité au rapport /10**, séparé, uniquement si --rapport est fourni.
 
-Pare-feu : une copie de l'X se note uniquement avec un rapport X / X-ENS
-(data/sources/annales/x-ens_*) ; le script refuse tout autre rapport pour l'X.
+Multi-banques : le rapport passé à --rapport pilote l'axe fidélité, quelle que soit
+la banque (le pare-feu X / X-ENS a été retiré). À charge de l'appelant de fournir le
+rapport de la bonne épreuve — noter une copie hors de son barème n'a pas de sens.
 
 L'appel modèle passe par la couche llm (sortie structurée json_schema), comme la
 comparaison de copies — plus de client Anthropic dupliqué ici.
@@ -345,18 +346,10 @@ def _rapport_markdown(verdict: dict, score20: float, meta: dict) -> str:
         "",
         "*Avertissements : (1) le juge est lui-même un modèle, possiblement apparenté à "
         "l'auteur de la copie — notes à lire en relatif entre configurations plutôt qu'en "
-        "absolu ; (2) barème et doctrine : `docs/BAREME.md` (X / X-ENS uniquement).*",
+        "absolu ; (2) barème et doctrine : `docs/BAREME.md` (calé X / X-ENS, multi-banques).*",
         "",
     ]
     return "\n".join(lignes)
-
-
-# --- Pare-feu X / X-ENS --------------------------------------------------------------------
-
-
-def _concours_est_x(concours: str) -> bool:
-    c = concours.strip().lower().replace("/", "-").replace(" ", "-")
-    return c in {"x", "ens", "xens", "polytechnique"} or c.startswith("x-ens")
 
 
 # --- Point d'entrée ------------------------------------------------------------------------
@@ -373,7 +366,7 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         default=None,
         help="rapport du jury de CETTE épreuve (active l'axe fidélité ; "
-        "pour l'X : data/sources/annales/x-ens_* uniquement)",
+        "toute banque)",
     )
     p.add_argument(
         "--programme",
@@ -406,16 +399,6 @@ def main(argv: list[str] | None = None) -> int:
     for chemin in chemins:
         if not chemin.exists():
             p.error(f"Fichier introuvable : {chemin}")
-
-    if (
-        args.rapport is not None
-        and _concours_est_x(args.concours)
-        and "x-ens" not in args.rapport.as_posix().lower()
-    ):
-        p.error(
-            f"pare-feu : une copie de l'X se note uniquement avec un rapport X / X-ENS "
-            f"(data/sources/annales/x-ens_*), reçu : {args.rapport}"
-        )
 
     avec_rapport = args.rapport is not None
     label = (args.label or args.copie.stem).replace(" ", "-")

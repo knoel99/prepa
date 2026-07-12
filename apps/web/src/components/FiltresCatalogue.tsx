@@ -27,7 +27,7 @@ export function FiltresCatalogue() {
     if (valeur) p.set(cle, valeur);
     else p.delete(cle);
     p.delete("page"); // tout changement de filtre revient à la première page
-    router.push(`/epreuves?${p.toString()}`);
+    router.push(`/?${p.toString()}`);
   }
 
   function majRecherche(valeur: string) {
@@ -100,7 +100,7 @@ export function FiltresCatalogue() {
           type="button"
           onClick={() => {
             setRecherche("");
-            router.push("/epreuves");
+            router.push("/");
           }}
           className="mono text-[0.75rem] text-marge hover:underline"
         >

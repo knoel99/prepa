@@ -24,14 +24,8 @@ export function Footer() {
           <span className="mono mb-1 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-[#6b7288]">
             Explorer
           </span>
-          <Link href="/epreuves" className="text-[#e8eaf2] hover:text-[#e77b6d]">
+          <Link href="/" className="text-[#e8eaf2] hover:text-[#e77b6d]">
             Sujets et corrigés
-          </Link>
-          <Link href="/methode" className="text-[#e8eaf2] hover:text-[#e77b6d]">
-            Progresser avec l&apos;IA
-          </Link>
-          <Link href="/compte" className="text-[#e8eaf2] hover:text-[#e77b6d]">
-            Créer un compte
           </Link>
         </nav>
       </div>

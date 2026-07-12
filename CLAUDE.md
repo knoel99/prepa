@@ -12,7 +12,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **Deux termes (important).** Ce que produit le modèle est une **copie IA** (production d'une IA-candidate). Quand la génération s'appuie sur le **rapport du jury de l'épreuve courante** (niveau `jury`), la copie est un **corrigé** ; sinon, une copie IA. C'est un qualificatif *dérivé* (porté par `meta["type"]` / `GeneratedCopy.avec_rapport_jury` côté SaaS), pas un chemin de code séparé : tous les fichiers sont préfixés `copie_`. Le **verbe** « corriger » (noter/grader une copie, cf. `benchmark/grader.py`) garde son sens et n'est pas renommé.
 
-Corpus de référence : **X / X-ENS, filière MP, 2010–2024** (Maths A, Maths B, Physique, Informatique A). **Pare-feu doctrinal** : une copie/épreuve de l'X ne se note ou ne se référence qu'avec du matériau X / X-ENS — jamais une autre banque (Centrale, Mines…).
+Corpus de référence initial : **X / X-ENS, filière MP, 2010–2024** (Maths A, Maths B, Physique, Informatique A) ; ouverture multi-banques en cours. **Le pare-feu doctrinal X-only a été retiré** (2026-07) : on peut désormais ingérer et noter d'autres banques. Il reste de la responsabilité de l'appelant de garder chaque épreuve cohérente avec sa propre banque (un rapport de jury note la copie de la même épreuve).
 
 ## Commandes
 

@@ -1,8 +1,8 @@
 """Génère un sujet d'entraînement inédit, sa copie IA de référence et sa notice.
 
 Réunit le moteur de génération (assemblage des documents, appel modèle, découpage des
-balises, écriture) et les spécifications par épreuve type X (Maths A / Maths B), avec le
-pare-feu « on n'imite l'X qu'avec du matériau X / X-ENS ».
+balises, écriture) et les spécifications par épreuve type X (Maths A / Maths B). Le
+matériau de référence n'est plus restreint à l'X (pare-feu retiré) : toute banque passe.
 
 Le programme injecté est celui du MILLÉSIME de l'année cible (corpus.millesime) : un sujet
 2024 est calibré sur le programme 2021, un sujet 2020 sur le programme 2013.
@@ -296,13 +296,6 @@ def _verifier(commande: SubjectRequest, parser: argparse.ArgumentParser) -> None
     for chemin in [*commande.programmes, *commande.references, *commande.rapports_reference]:
         if not chemin.exists():
             parser.error(f"Fichier introuvable : {chemin}")
-    # Pare-feu : un sujet de l'X s'imite uniquement sur du matériau X / X-ENS.
-    for ref in [*commande.references, *commande.rapports_reference]:
-        if "x-ens" not in ref.as_posix().lower():
-            parser.error(
-                f"pare-feu : un sujet de l'X se calibre uniquement sur "
-                f"data/sources/annales/x-ens_*, reçu : {ref}"
-            )
 
 
 def _dry_run(commande: SubjectRequest) -> None:

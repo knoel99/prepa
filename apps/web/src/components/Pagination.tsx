@@ -25,7 +25,7 @@ export function Pagination({
     }
     if (p > 1) sp.set("page", String(p));
     const s = sp.toString();
-    return `/epreuves${s ? `?${s}` : ""}`;
+    return `/${s ? `?${s}` : ""}`;
   };
 
   const classe =

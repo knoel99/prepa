@@ -5,8 +5,9 @@
 > les jurys X / X-ENS. Remplace le jeu de 6 dimensions ad hoc actuel par un
 > barème calé sur les *rapports de jury*.
 >
-> **Pare-feu.** Une copie de l'X se note **uniquement** depuis la doctrine X /
-> X-ENS (`rapports-jury/x-ens_*`). Les rapports d'autres banques
+> **Multi-banques (pare-feu retiré, 2026-07).** Le barème est calé sur les rapports
+> X / X-ENS mais s'applique à toute banque ; l'appelant fournit le rapport de la bonne
+> épreuve. Les rapports d'autres banques
 > (`rapports-jury/_autres-banques/`) servent de **corroboration** à la conception
 > du barème — ils ne notent jamais une copie de l'X. Voir
 > `rapports-jury/_autres-banques/README.md`.
@@ -159,8 +160,8 @@ plate.
    /20** simulée, axe **fidélité /10** séparé si `--rapport` est fourni. Le prompt est
    documenté au §7. Sorties `comparaisons/evaluation_*.{json,md}` (gitignorées, comme
    les comparaisons). N'invalide pas la campagne : le pipeline comparatif est intact.
-2. **Pare-feu mécanique** : `evaluer_copie.py` refuse tout rapport hors
-   `rapports-jury/x-ens_*` quand `--concours` désigne l'X.
+2. **Pare-feu mécanique** : retiré (2026-07) — `bellecopie evaluer` accepte le
+   rapport de n'importe quelle banque.
 3. **`scripts/comparer_corriges.py`** (juge A/B) et **`scripts/graphiques.py`**
    (`DEF_QUALITE` 4→6, score /20) — migration **optionnelle, non faite** : changer les
    critères du juge comparatif invalide les notes de la campagne (re-juger les

@@ -15,8 +15,9 @@ services:
     runtime: python
     region: frankfurt
     plan: starter
-    # seed_demo est idempotent : garantit un catalogue jamais vide (contenu de démonstration).
-    buildCommand: "pip install -e '.[web]' && python apps/api/manage.py collectstatic --noinput && python apps/api/manage.py migrate && python apps/api/manage.py seed_demo"
+    # Pas de seed_demo : le catalogue ne contient que des données réelles (ingérées
+    # via la pipeline hors-ligne, cf. docs/PIPELINE.md). Catalogue vide → état CatalogueVide.
+    buildCommand: "pip install -e '.[web]' && python apps/api/manage.py collectstatic --noinput && python apps/api/manage.py migrate"
     startCommand: "cd apps/api && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 3 --timeout 60"
     healthCheckPath: /healthz
     envVars:
