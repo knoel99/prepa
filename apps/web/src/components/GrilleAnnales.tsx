@@ -69,11 +69,6 @@ export function GrilleAnnales({ epreuves }: { epreuves: EpreuveList[] }) {
           <section key={matiere} className="grille-annales__section">
             <header className="grille-annales__entete-matiere">
               <h2 className="grille-annales__titre-matiere">{matiere}</h2>
-              <p className="grille-annales__sous-titre">
-                Énoncé et rapport sur{" "}
-                <span className="grille-annales__source">polytechnique.edu</span> — corrigé
-                hébergé ici
-              </p>
             </header>
 
             <div className="grille-annales__scroll">
