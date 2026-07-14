@@ -44,6 +44,13 @@
 :root {
   --seyes-line: rgba(31, 63, 181, 0.09);
   --marge-line: rgba(194, 43, 28, 0.55); /* le filet de marge du correcteur */
+
+  /* — Grammaire de mouvement (l'encre qui se pose) — */
+  --duration-fast: 160ms;
+  --duration-base: 420ms;
+  --duration-slow: 720ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 @layer base {
@@ -57,6 +64,18 @@
     font-family: var(--font-serif), ui-serif, Georgia, serif;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+  }
+
+  /* — Grain du papier : voile de bruit fixe, très discret, en produit — */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.028;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   ::selection {
@@ -78,8 +97,54 @@
     *::before,
     *::after {
       animation-duration: 0.001ms !important;
+      animation-delay: 0ms !important;
       transition-duration: 0.001ms !important;
     }
+    /* Rien ne doit rester invisible : on rend l'état final tout de suite. */
+    .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .marge-trace::before {
+      transform: scaleY(1) !important;
+    }
+  }
+}
+
+/* =========================================================================
+   Entrée orchestrée — « l'encre qui se pose ». Une seule séquence au chargement :
+   la marge du correcteur se trace, puis eyebrow → titre → chapô → outils montent.
+   ========================================================================= */
+@keyframes bc-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes bc-draw {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes bc-stamp {
+  0% {
+    opacity: 0;
+    transform: rotate(-4deg) scale(0.82);
+  }
+  60% {
+    opacity: 1;
+    transform: rotate(-4deg) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-4deg) scale(1);
   }
 }
 
@@ -386,6 +451,185 @@
   .grille-annales__absent {
     color: var(--color-ink-2);
     opacity: 0.35;
+  }
+
+  /* — Séquence d'entrée : utilitaires de révélation (montée + fondu) — */
+  .reveal {
+    opacity: 0;
+    animation: bc-rise var(--duration-slow) var(--ease-out) both;
+  }
+  .reveal-1 {
+    animation-delay: 0.14s;
+  }
+  .reveal-2 {
+    animation-delay: 0.24s;
+  }
+  .reveal-3 {
+    animation-delay: 0.34s;
+  }
+  .reveal-4 {
+    animation-delay: 0.46s;
+  }
+
+  /* =======================================================================
+     SIGNATURE — la marge du correcteur. Un filet rouge qui se trace de haut
+     en bas, portant l'annotation manuscrite du jury. C'est la thèse du
+     produit rendue visible : une copie lue, dans la marge, par le jury.
+     ======================================================================= */
+  .bc-hero {
+    position: relative;
+  }
+  .marge-trace {
+    position: relative;
+    padding-left: clamp(1.5rem, 6vw, 4rem);
+  }
+  .marge-trace::before {
+    content: "";
+    position: absolute;
+    top: 0.15rem;
+    bottom: 0.15rem;
+    left: clamp(0.6rem, 3vw, 2rem);
+    width: 2px;
+    background: var(--marge-line);
+    transform-origin: top center;
+    transform: scaleY(0);
+    animation: bc-draw var(--duration-slow) var(--ease-out) 0.05s both;
+  }
+  /* L'annotation manuscrite « Vu. » posée dans la marge, penchée. */
+  .marge-note {
+    position: absolute;
+    left: clamp(-0.35rem, 1.2vw, 0.4rem);
+    top: clamp(4.75rem, 12vw, 6rem);
+    font-family: var(--font-serif), serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(1.1rem, 3.5vw, 1.6rem);
+    color: var(--color-marge);
+    transform: rotate(-8deg);
+    opacity: 0;
+    animation: bc-rise var(--duration-base) var(--ease-out) 0.7s both;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* — Titre éditorial : Garamond serré, accent italique encre/rouge — */
+  .bc-titre {
+    font-family: var(--font-serif), serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+    font-size: clamp(2.4rem, 7vw, 4.75rem);
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+  .bc-titre em {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--color-encre);
+  }
+  .bc-titre .corr {
+    color: var(--color-marge);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  /* — Légende du code couleur : ce que disent l'encre, le rouge, le vert — */
+  .bc-legende {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    align-items: center;
+  }
+  .bc-legende__item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--color-ink-2);
+  }
+  .bc-legende__pastille {
+    align-self: center;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 999px;
+    flex: none;
+  }
+  .bc-legende__cle {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+  }
+
+  /* — Bande d'outils (recherche/filtres) façon en-tête de copie — */
+  .bc-barre {
+    border: 1px solid var(--color-rule);
+    border-radius: 4px;
+    background: linear-gradient(180deg, #fff 0%, var(--color-panel) 100%);
+    box-shadow: 0 1px 0 rgba(29, 34, 51, 0.03);
+  }
+
+  /* — Cartouche « méthode » (page /methode) : les trois documents empilés — */
+  .methode-etape {
+    position: relative;
+    border-left: 2px solid var(--color-rule);
+    padding-left: 1.75rem;
+  }
+  .methode-etape::before {
+    content: "";
+    position: absolute;
+    left: -0.5rem;
+    top: 0.35rem;
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 999px;
+    background: var(--color-paper);
+    border: 2px solid var(--color-encre);
+  }
+  .methode-etape[data-jury]::before {
+    border-color: var(--color-jury);
+    background: var(--color-jury);
+  }
+  .methode-num {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-marge);
+  }
+
+  /* — Lien de navigation (nav) : soulignement rouge qui se déploie — */
+  .nav-lien {
+    position: relative;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    color: var(--color-ink-2);
+    transition: color var(--duration-fast) var(--ease-out);
+    padding-bottom: 2px;
+  }
+  .nav-lien::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1.5px;
+    background: var(--color-marge);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+  .nav-lien:hover,
+  .nav-lien[aria-current="page"] {
+    color: var(--color-ink);
+  }
+  .nav-lien:hover::after,
+  .nav-lien[aria-current="page"]::after {
+    transform: scaleX(1);
   }
 
   .liens-officiels {
