@@ -79,33 +79,68 @@ async function ListeEpreuves({
   );
 }
 
+/** Légende du code couleur — enseigne, en trois marques, la thèse du produit. */
+function Legende() {
+  const items = [
+    { cle: "Sujet", couleur: "var(--color-ink-2)", texte: "l'épreuve, telle que posée" },
+    { cle: "Copie", couleur: "var(--color-encre)", texte: "la main de l'IA-candidate" },
+    { cle: "Jury", couleur: "var(--color-jury)", texte: "relu à l'aune du rapport" },
+  ];
+  return (
+    <dl className="bc-legende reveal reveal-4" aria-label="Code couleur">
+      {items.map((it) => (
+        <div key={it.cle} className="bc-legende__item">
+          <span className="bc-legende__pastille" style={{ background: it.couleur }} aria-hidden />
+          <dt className="bc-legende__cle">{it.cle}</dt>
+          <dd className="text-ink-2">{it.texte}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 export default function Accueil({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | undefined>>;
 }) {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12">
-      <p className="eyebrow">Écrits · classes préparatoires</p>
-      <h1 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-ink">
-        Sujets et corrigés
-      </h1>
-      <p className="mt-3 max-w-2xl text-ink-2">
-        Une grille par matière, les colonnes sont les sessions. Le sujet et le rapport
-        ouvrent le PDF officiel de la banque ; seul le corrigé IA est lu ici.
-      </p>
+    <div className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:pt-14">
+      {/* Hero éditorial — la marge du correcteur se trace, l'annotation « Vu. »
+          se pose : la copie, lue par le jury, rendue visible. */}
+      <header className="bc-hero seyes marge-trace">
+        <span className="marge-note" aria-hidden>
+          Vu.
+        </span>
+        <p className="eyebrow reveal reveal-1">Écrits · classes préparatoires · X-ENS → toutes banques</p>
+        <h1 className="bc-titre reveal reveal-2 mt-4 max-w-4xl">
+          Le sujet, le rapport du jury,
+          <br />
+          <em>et la copie</em> qui va avec.
+        </h1>
+        <p className="reveal reveal-3 mt-6 max-w-2xl text-lg leading-relaxed text-ink-2">
+          Pour chaque épreuve, une <strong className="font-semibold text-ink">copie complète</strong>{" "}
+          rédigée au programme du bon millésime, qui suit la numérotation du sujet et n&apos;emploie
+          que des outils autorisés — <span className="text-marge">relue à l&apos;aune du rapport du jury</span>.
+          Lecture libre, sans compte, Markdown copiable en un clic.
+        </p>
+        <div className="mt-7">
+          <Legende />
+        </div>
+      </header>
 
-      <div className="mt-6">
+      {/* Bande d'outils : le sélecteur de banque et les filtres, façon en-tête de copie. */}
+      <section
+        aria-label="Explorer le catalogue"
+        className="bc-barre mt-12 flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+      >
         <Suspense fallback={<div className="h-9 w-56 animate-pulse rounded-md bg-panel" />}>
           <BasculeBanque />
         </Suspense>
-      </div>
-
-      <div className="mt-6">
-        <Suspense fallback={<div className="h-11 animate-pulse rounded-lg bg-panel" />}>
+        <Suspense fallback={<div className="h-11 flex-1 animate-pulse rounded-md bg-panel" />}>
           <FiltresCatalogue />
         </Suspense>
-      </div>
+      </section>
 
       <div className="mt-10">
         <Suspense
