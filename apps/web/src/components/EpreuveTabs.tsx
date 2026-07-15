@@ -35,33 +35,38 @@ function LiensOfficiels({
   const src = SOURCES[concours] ?? { domain: "la banque", nom: concours };
 
   return (
-    <div className="liens-officiels">
-      <p className="liens-officiels__legende">
-        Documents officiels sur <span className="mono">{src.domain}</span> — seul le corrigé
-        est hébergé ici.
+    <div className="verre p-5">
+      <p className="text-sm text-brume">
+        Documents officiels sur <span className="mono text-craie">{src.domain}</span>{" "}
+        — seul le corrigé est hébergé ici.
       </p>
-      <div className="liens-officiels__boutons">
+      <div className="mt-3 flex flex-wrap items-center gap-3">
         {(hasSujet || sujetUrl) && sujetUrl ? (
-          <a href={sujetUrl} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
+          <a
+            href={sujetUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn--verre btn--mini"
+          >
             Sujet ↗
           </a>
         ) : (
-          <span className="liens-officiels__indispo">Sujet indisponible</span>
+          <span className="mono text-xs text-brume/50">Sujet indisponible</span>
         )}
         {(hasRapport || rapportUrl) && rapportUrl ? (
           <a
             href={rapportUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn--ghost"
+            className="btn btn--verre btn--mini"
           >
             Rapport de jury ↗
           </a>
         ) : (
-          <span className="liens-officiels__indispo">Rapport indisponible</span>
+          <span className="mono text-xs text-brume/50">Rapport indisponible</span>
         )}
       </div>
-      <p className="mono liens-officiels__source">
+      <p className="mono mt-3 text-[0.65rem] text-brume/60">
         Source : {src.nom} — document administratif (CRPA, art. L321-1)
       </p>
     </div>
@@ -70,7 +75,6 @@ function LiensOfficiels({
 
 export function EpreuveTabs({
   concours,
-  annee,
   sujetUrl,
   rapportUrl,
   hasSujet,
@@ -78,7 +82,6 @@ export function EpreuveTabs({
   copies,
 }: {
   concours: string;
-  annee: number;
   sujetUrl?: string | null;
   rapportUrl?: string | null;
   hasSujet: boolean;
@@ -97,13 +100,14 @@ export function EpreuveTabs({
 
   const [actif, setActif] = useState<Onglet>(() => (corrige ? "corrige" : "copie-ia"));
 
+  // L'audit question → rapport, replié sous la copie, sur le même papier.
   const analyseDe = (copie: CopieDetail) =>
     copie.analyse ? (
-      <details className="mt-12 rounded-[3px] border border-rule bg-panel/60 p-5">
-        <summary className="mono cursor-pointer text-[0.8rem] uppercase tracking-wide text-ink">
+      <details className="mt-12 rounded-2xl border border-plume/15 bg-plume/5 p-5">
+        <summary className="mono cursor-pointer text-[0.78rem] uppercase tracking-wide text-plume">
           Audit question → rapport de jury
         </summary>
-        <p className="mt-2 text-sm text-ink-2">
+        <p className="mt-2 text-sm text-plume/70">
           Question par question : ce que le jury a valorisé ou sanctionné.
         </p>
         <div className="mt-4">
@@ -123,9 +127,9 @@ export function EpreuveTabs({
       />
 
       {onglets.length === 0 ? (
-        <div className="paper seyes mt-8 rounded-[3px] p-10 text-center">
-          <p className="font-serif text-lg text-ink">Corrigé pas encore publié</p>
-          <p className="mt-2 text-sm text-ink-2">
+        <div className="verre mt-8 p-10 text-center">
+          <p className="font-display text-xl text-craie">Corrigé pas encore publié</p>
+          <p className="mx-auto mt-2 max-w-md text-sm text-brume">
             Consultez le sujet et le rapport sur la banque ; revenez quand la copie IA sera
             ingérée.
           </p>
@@ -133,18 +137,14 @@ export function EpreuveTabs({
       ) : (
         <>
           {onglets.length > 1 && (
-            <div role="tablist" className="mt-8 flex flex-wrap gap-1 border-b border-rule">
+            <div role="tablist" aria-label="Documents" className="segments mt-8">
               {onglets.map((o) => (
                 <button
                   key={o.id}
                   role="tab"
                   aria-selected={actif === o.id}
                   onClick={() => setActif(o.id)}
-                  className={`-mb-px border-b-[3px] px-4 py-2.5 font-serif text-[1.02rem] transition ${
-                    actif === o.id
-                      ? "border-encre font-bold text-ink"
-                      : "border-transparent text-ink-2 hover:text-ink"
-                  }`}
+                  className="segments__btn"
                 >
                   {o.label}
                 </button>
@@ -158,8 +158,8 @@ export function EpreuveTabs({
                 contenu={corrige.contenu}
                 enTete={
                   <>
-                    <span className="stamp">✓ Vu — jury</span>
-                    <span className="text-sm text-ink-2">
+                    <span className="cachet">✓ Vu — jury</span>
+                    <span className="text-sm text-brume">
                       Répond au sujet sans le réénoncer — relu à l&apos;aune du rapport de
                       l&apos;épreuve.
                     </span>
@@ -174,8 +174,15 @@ export function EpreuveTabs({
                 contenu={copieIA.contenu}
                 enTete={
                   <>
-                    <span className="chip">Copie IA</span>
-                    <span className="text-sm text-ink-2">
+                    <span className="jeton">
+                      <span
+                        className="jeton__pastille"
+                        style={{ background: "var(--color-encre)", color: "var(--color-encre)" }}
+                        aria-hidden
+                      />
+                      Copie IA
+                    </span>
+                    <span className="text-sm text-brume">
                       Copie au programme et sur annales — sans le rapport de cette épreuve.
                     </span>
                   </>

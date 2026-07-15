@@ -28,23 +28,23 @@ export function Pagination({
     return `/${s ? `?${s}` : ""}`;
   };
 
-  const classe =
-    "mono rounded-md border border-rule px-3 py-1.5 text-[0.78rem] text-ink-2 transition hover:border-ink hover:text-ink";
-
   return (
-    <nav className="mt-10 flex items-center justify-between border-t border-rule pt-5" aria-label="Pagination">
+    <nav
+      className="mt-10 flex items-center justify-between border-t border-white/10 pt-5"
+      aria-label="Pagination"
+    >
       {page > 1 ? (
-        <Link href={lien(page - 1)} className={classe}>
+        <Link href={lien(page - 1)} className="btn btn--verre btn--mini">
           ← Précédent
         </Link>
       ) : (
         <span />
       )}
-      <span className="mono text-xs text-ink-2">
+      <span className="mono text-xs text-brume">
         Page {page} / {pages} · {count} épreuve{count > 1 ? "s" : ""}
       </span>
       {page < pages ? (
-        <Link href={lien(page + 1)} className={classe}>
+        <Link href={lien(page + 1)} className="btn btn--verre btn--mini">
           Suivant →
         </Link>
       ) : (

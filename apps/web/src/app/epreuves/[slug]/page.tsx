@@ -41,35 +41,32 @@ export default async function PageEpreuve({ params }: Props) {
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10">
+    <div className="mx-auto max-w-5xl px-4 pb-16 pt-4">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <Link href="/" className="mono text-xs text-encre hover:text-encre-dark">
+      <Link href="/" className="mono text-xs text-encre transition hover:text-craie">
         ← Catalogue
       </Link>
 
-      <header className="mt-4 flex flex-wrap items-end justify-between gap-6 pb-6">
-        <div>
-          <p className="eyebrow">
-            {ep.concours} · {ep.filiere} · session {ep.annee} ·{" "}
-            {ep.annee <= 2022 ? "programme 2013" : "programme 2021"}
-          </p>
-          <h1 className="mt-2 font-serif text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
-            {ep.matiere} <span className="font-medium text-ink-2/70">— {ep.annee}</span>
-          </h1>
-          <p className="mt-2 max-w-xl text-sm text-ink-2">
-            Corrigé IA en lecture et copie Markdown. Sujet et rapport : lien direct vers la
-            banque.
-          </p>
-        </div>
+      <header className="mt-5 pb-8">
+        <p className="eyebrow reveal reveal-1">
+          {ep.concours} · {ep.filiere} · session {ep.annee} ·{" "}
+          {ep.annee <= 2022 ? "programme 2013" : "programme 2021"}
+        </p>
+        <h1 className="reveal reveal-2 mt-3 font-display text-4xl font-semibold tracking-tight text-craie sm:text-5xl">
+          {ep.matiere} <span className="font-medium text-brume">— {ep.annee}</span>
+        </h1>
+        <p className="reveal reveal-3 mt-3 max-w-xl text-sm text-brume">
+          Corrigé IA en lecture sur papier, source Markdown copiable. Sujet et rapport :
+          lien direct vers la banque.
+        </p>
       </header>
 
       <EpreuveTabs
         concours={ep.concours}
-        annee={ep.annee}
         sujetUrl={ep.sujet_url}
         rapportUrl={ep.rapport_url}
         hasSujet={ep.has_sujet}

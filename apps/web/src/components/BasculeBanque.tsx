@@ -8,6 +8,7 @@ const BANQUES = [
   { concours: "HEC", filiere: "ECG", label: "HEC · ECG" },
 ];
 
+/** Contrôle segmenté de verre : le sélecteur de banque. */
 export function BasculeBanque() {
   const router = useRouter();
   const sp = useSearchParams();
@@ -23,23 +24,18 @@ export function BasculeBanque() {
   }
 
   return (
-    <div role="tablist" aria-label="Banque" className="inline-flex rounded-md border border-rule bg-panel p-0.5">
-      {BANQUES.map((b) => {
-        const actif = concoursActif === b.concours;
-        return (
-          <button
-            key={b.concours}
-            role="tab"
-            aria-selected={actif}
-            onClick={() => choisir(b.concours, b.filiere)}
-            className={`mono rounded-[5px] px-4 py-1.5 text-[0.8rem] transition ${
-              actif ? "bg-encre text-white" : "text-ink-2 hover:text-ink"
-            }`}
-          >
-            {b.label}
-          </button>
-        );
-      })}
+    <div role="tablist" aria-label="Banque" className="segments">
+      {BANQUES.map((b) => (
+        <button
+          key={b.concours}
+          role="tab"
+          aria-selected={concoursActif === b.concours}
+          onClick={() => choisir(b.concours, b.filiere)}
+          className="segments__btn mono !text-[0.78rem]"
+        >
+          {b.label}
+        </button>
+      ))}
     </div>
   );
 }
