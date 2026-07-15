@@ -12,19 +12,20 @@ export function ancre(texte: string): string {
     .replace(/^-|-$/g, "");
 }
 
+/** Rendu d'un document sur la feuille : encre plume sur papier, accents sanguine. */
 export function CopieViewer({ contenu }: { contenu: string }) {
   return (
-    <article className="copie-prose max-w-none text-[1.02rem] leading-relaxed text-ink">
+    <article className="copie-prose max-w-none text-[1rem] leading-relaxed text-plume">
       <ReactMarkdown
         remarkPlugins={[remarkMath]}
-        rehypePlugins={[rehypeKatex]}
+        rehypePlugins={[[rehypeKatex, { errorColor: "#b93a2b" }]]}
         components={{
           h2: ({ children, ...props }) => {
             const id = ancre(String(children));
             return (
               <h2
                 id={id}
-                className="scroll-mt-24 mt-10 border-t border-rule pt-6 font-serif text-xl font-semibold text-ink"
+                className="scroll-mt-24 mt-10 border-t border-plume/10 pt-6 font-display text-xl font-semibold text-plume"
                 {...props}
               >
                 {children}
@@ -32,23 +33,21 @@ export function CopieViewer({ contenu }: { contenu: string }) {
             );
           },
           h3: ({ children, ...props }) => (
-            <h3 className="mt-5 font-serif text-lg font-medium text-ink" {...props}>
+            <h3 className="mt-5 font-display text-lg font-medium text-plume" {...props}>
               {children}
             </h3>
           ),
           p: ({ ...props }) => <p className="my-3.5 leading-[1.75]" {...props} />,
           ul: ({ ...props }) => <ul className="my-3.5 list-disc pl-6" {...props} />,
           ol: ({ ...props }) => <ol className="my-3.5 list-decimal pl-6" {...props} />,
-          strong: ({ ...props }) => (
-            <strong className="font-semibold text-ink" {...props} />
-          ),
+          strong: ({ ...props }) => <strong className="font-semibold" {...props} />,
           blockquote: ({ ...props }) => (
             <blockquote
-              className="my-4 border-l-2 border-marge pl-4 italic text-ink-2"
+              className="my-4 border-l-2 border-sanguine pl-4 italic text-plume/70"
               {...props}
             />
           ),
-          hr: () => <hr className="my-8 border-rule" />,
+          hr: () => <hr className="my-8 border-plume/10" />,
         }}
       >
         {contenu}

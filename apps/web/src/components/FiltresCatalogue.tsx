@@ -7,9 +7,6 @@ const CONCOURS = ["X-ENS", "HEC"];
 const FILIERES = ["MP", "ECG"];
 const MATIERES = ["Maths A", "Maths B", "Physique", "Informatique A"];
 
-const selectClass =
-  "mono rounded-md border border-rule bg-white px-3 py-2 text-[0.8rem] text-ink focus:border-ink focus:outline-none";
-
 export function FiltresCatalogue() {
   const router = useRouter();
   const sp = useSearchParams();
@@ -41,14 +38,14 @@ export function FiltresCatalogue() {
       <input
         type="search"
         placeholder="Rechercher (matière, concours, année)…"
-        className={`${selectClass} w-64 max-w-full`}
+        className="champ w-64 max-w-full"
         value={recherche}
         onChange={(e) => majRecherche(e.target.value)}
         aria-label="Recherche"
       />
       <span className="eyebrow mr-1">Filtrer</span>
       <select
-        className={selectClass}
+        className="champ"
         value={sp.get("concours") ?? ""}
         onChange={(e) => maj("concours", e.target.value)}
         aria-label="Concours"
@@ -61,7 +58,7 @@ export function FiltresCatalogue() {
         ))}
       </select>
       <select
-        className={selectClass}
+        className="champ"
         value={sp.get("filiere") ?? ""}
         onChange={(e) => maj("filiere", e.target.value)}
         aria-label="Filière"
@@ -74,7 +71,7 @@ export function FiltresCatalogue() {
         ))}
       </select>
       <select
-        className={selectClass}
+        className="champ"
         value={sp.get("matiere") ?? ""}
         onChange={(e) => maj("matiere", e.target.value)}
         aria-label="Matière"
@@ -90,7 +87,7 @@ export function FiltresCatalogue() {
         type="number"
         inputMode="numeric"
         placeholder="Année"
-        className={`${selectClass} w-24`}
+        className="champ w-24"
         value={sp.get("annee") ?? ""}
         onChange={(e) => maj("annee", e.target.value)}
         aria-label="Année"
@@ -102,7 +99,7 @@ export function FiltresCatalogue() {
             setRecherche("");
             router.push("/");
           }}
-          className="mono text-[0.75rem] text-marge hover:underline"
+          className="mono text-[0.75rem] text-corail transition hover:text-craie"
         >
           Réinitialiser ✕
         </button>

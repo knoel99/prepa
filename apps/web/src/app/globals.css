@@ -2,53 +2,64 @@
 @import "katex/dist/katex.min.css";
 
 /* =========================================================================
-   La Belle Copie — charte « copie double française »
-   La marque n'emprunte plus la charte d'une école (multi-banques) : elle
-   prend les couleurs de la copie elle-même. Papier chaud, réglure Seyès,
-   ENCRE BLEUE (le stylo de l'étudiant) pour toute action, ROUGE CORRECTEUR
-   pour les annotations et accents, vert pour le « ✓ Vu — jury ».
-   Serif : EB Garamond (héritage typographique français). Mono : IBM Plex.
-   Même API de classes et de tokens que la version précédente : les
-   composants existants sont restylés sans modification.
+   La Belle Copie — charte « Sous verre »
+   Verre translucide (Liquid Glass) sur une salle d'archives nocturne :
+   fond nuit traversé de voiles d'aurore, panneaux de verre dépoli pour
+   toute la chrome. Dialectique matérielle : LE VERRE POUR L'INTERFACE,
+   LE PAPIER POUR LA COPIE — les documents se lisent sur des feuilles
+   opaques (.feuille), seules surfaces claires de l'écran.
+   Signature : « le reflet » — éclat spéculaire qui suit le pointeur sur
+   chaque panneau .verre (variables --lx/--ly posées par <Reflet/>).
+   Typo : Fraunces (display) · Schibsted Grotesk (UI) · Spline Sans Mono.
    ========================================================================= */
 
 @theme {
-  --font-serif: var(--font-garamond);
-  --font-mono: var(--font-plex-mono);
-  --font-sans: var(--font-garamond);
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-schibsted);
+  --font-mono: var(--font-spline-mono);
 
-  --color-paper: #faf9f4;
-  --color-panel: #f2f0e6;
-  --color-ink: #1d2233; /* texte — noir d'encre, sous-ton bleu */
-  --color-ink-2: #575b6b;
-  --color-rule: #e3e0d1;
-  --color-seyes: #c7cfec;
+  /* Nuit : les fonds. Craie/brume : le texte sur verre. */
+  --color-nuit: #070b18;
+  --color-abysse: #0d1330;
+  --color-craie: #f4f6fd;
+  --color-brume: #aab4d4;
 
-  /* Encre bleue : la couleur d'action (liens, boutons, onglet actif). */
-  --color-encre: #1f3fb5;
-  --color-encre-dark: #16308f;
-  --color-encre-wash: #eaedf9;
+  /* Encre lumineuse : la couleur d'action (liens, boutons, actif). */
+  --color-encre: #93acff;
+  --color-encre-2: #3b5bdc; /* encre profonde — remplissages, papier */
 
-  /* Rouge correcteur : annotations, marge, accents, correction. */
-  --color-marge: #c22b1c;
-  --color-marge-wash: #faece8;
+  /* Corail : correction, erreur. Menthe : jury, validé. Ambre : attente. */
+  --color-corail: #ff8a7a;
+  --color-menthe: #7fd8a4;
+  --color-ambre: #f2c46f;
 
-  /* Vert « vu » : le cachet jury. */
-  --color-jury: #2e6b4c;
-  --color-jury-wash: #e7f0e8;
-
-  /* Encre nuit : panneaux sombres (Premium, footer). */
-  --color-nuit: #1b2030;
+  /* Papier : la feuille de copie, seule surface claire. */
+  --color-papier: #fbfaf5;
+  --color-plume: #1a1f33; /* l'encre du texte sur papier */
+  --color-sanguine: #b93a2b; /* le rouge du correcteur, version papier */
 }
 
 :root {
-  --seyes-line: rgba(31, 63, 181, 0.09);
-  --marge-line: rgba(194, 43, 28, 0.55); /* le filet de marge du correcteur */
+  /* — Matériau verre — */
+  --verre-fond: rgba(10, 14, 31, 0.55);
+  --verre-teinte: rgba(148, 168, 255, 0.07);
+  --verre-bord: rgba(255, 255, 255, 0.14);
+  --verre-arete: rgba(255, 255, 255, 0.18);
 
-  /* — Grammaire de mouvement (l'encre qui se pose) — */
-  --duration-fast: 160ms;
-  --duration-base: 420ms;
-  --duration-slow: 720ms;
+  /* — Rayons : le verre est doux, capsule pour les commandes — */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-capsule: 999px;
+
+  /* — Ombres — */
+  --ombre-verre: 0 24px 60px -28px rgba(1, 4, 16, 0.85);
+  --ombre-feuille: 0 42px 90px -42px rgba(0, 0, 0, 0.7);
+
+  /* — Grammaire de mouvement : la condensation qui se dissipe — */
+  --duration-fast: 150ms;
+  --duration-base: 400ms;
+  --duration-slow: 800ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -56,37 +67,41 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    color-scheme: dark; /* contrôles natifs (selects, scrollbars) accordés à la nuit */
   }
 
   body {
-    background: var(--color-paper);
-    color: var(--color-ink);
-    font-family: var(--font-serif), ui-serif, Georgia, serif;
+    background: var(--color-nuit);
+    color: var(--color-craie);
+    font-family: var(--font-sans), ui-sans-serif, "Helvetica Neue", sans-serif;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
-  /* — Grain du papier : voile de bruit fixe, très discret, en produit — */
+  /* — Grain : voile de bruit fixe au-dessus de tout, très discret — */
   body::after {
     content: "";
     position: fixed;
     inset: 0;
-    z-index: 60;
+    z-index: 80;
     pointer-events: none;
-    opacity: 0.028;
-    mix-blend-mode: multiply;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   ::selection {
-    background: var(--color-encre);
+    background: var(--color-encre-2);
     color: #fff;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-encre);
+    outline: 2px solid rgba(191, 206, 255, 0.95);
     outline-offset: 2px;
-    border-radius: 2px;
+    border-radius: 6px;
+  }
+  .feuille :focus-visible {
+    outline-color: var(--color-encre-2);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -100,569 +115,504 @@
       animation-delay: 0ms !important;
       transition-duration: 0.001ms !important;
     }
-    /* Rien ne doit rester invisible : on rend l'état final tout de suite. */
+    /* Rien ne doit rester invisible ni flou : état final immédiat. */
     .reveal {
       opacity: 1 !important;
       transform: none !important;
+      filter: none !important;
     }
-    .marge-trace::before {
-      transform: scaleY(1) !important;
+    .scene__voile {
+      animation: none !important;
     }
   }
 }
 
 /* =========================================================================
-   Entrée orchestrée — « l'encre qui se pose ». Une seule séquence au chargement :
-   la marge du correcteur se trace, puis eyebrow → titre → chapô → outils montent.
+   La scène — fond fixe derrière tout : nuit + voiles d'aurore en dérive
+   lente. C'est elle que le verre réfracte.
    ========================================================================= */
-@keyframes bc-rise {
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 0%, var(--color-abysse) 0%, var(--color-nuit) 55%, #05070f 100%);
+}
+.scene__voile {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  will-change: transform;
+}
+.scene__voile--encre {
+  width: min(58vw, 760px);
+  height: min(58vw, 760px);
+  left: -12%;
+  top: -20%;
+  background: radial-gradient(circle, rgba(59, 91, 220, 0.6), transparent 65%);
+  animation: derive 44s var(--ease-out) infinite alternate;
+}
+.scene__voile--sarcelle {
+  width: min(46vw, 620px);
+  height: min(46vw, 620px);
+  right: -14%;
+  top: -8%;
+  background: radial-gradient(circle, rgba(28, 142, 148, 0.42), transparent 65%);
+  animation: derive 56s var(--ease-out) infinite alternate-reverse;
+}
+.scene__voile--sanguine {
+  width: min(62vw, 820px);
+  height: min(62vw, 820px);
+  left: 24%;
+  bottom: -32%;
+  background: radial-gradient(circle, rgba(185, 58, 74, 0.3), transparent 65%);
+  animation: derive 64s var(--ease-out) infinite alternate;
+}
+@keyframes derive {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(5%, 7%, 0) scale(1.1);
+  }
+}
+
+/* =========================================================================
+   Entrée orchestrée — « la condensation se dissipe » : flou → net + montée.
+   ========================================================================= */
+@keyframes condensation {
   from {
     opacity: 0;
     transform: translateY(16px);
+    filter: blur(12px);
   }
   to {
     opacity: 1;
     transform: none;
-  }
-}
-@keyframes bc-draw {
-  from {
-    transform: scaleY(0);
-  }
-  to {
-    transform: scaleY(1);
-  }
-}
-@keyframes bc-stamp {
-  0% {
-    opacity: 0;
-    transform: rotate(-4deg) scale(0.82);
-  }
-  60% {
-    opacity: 1;
-    transform: rotate(-4deg) scale(1.04);
-  }
-  100% {
-    opacity: 1;
-    transform: rotate(-4deg) scale(1);
+    filter: none;
   }
 }
 
 @layer components {
-  /* — Appareil technique : eyebrows, labels, méta — */
-  .eyebrow {
-    font-family: var(--font-mono), ui-monospace, monospace;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--color-marge);
+  .reveal {
+    opacity: 0;
+    animation: condensation var(--duration-slow) var(--ease-out) both;
   }
-  .eyebrow--muted {
-    color: var(--color-ink-2);
+  .reveal-1 {
+    animation-delay: 0.1s;
+  }
+  .reveal-2 {
+    animation-delay: 0.22s;
+  }
+  .reveal-3 {
+    animation-delay: 0.36s;
+  }
+  .reveal-4 {
+    animation-delay: 0.5s;
   }
 
+  /* =======================================================================
+     LE VERRE — panneau translucide. ::after porte le reflet spéculaire qui
+     suit le pointeur (--lx/--ly posés par le composant <Reflet/>).
+     ======================================================================= */
+  .verre {
+    position: relative;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--verre-bord);
+    background:
+      linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02) 42%),
+      linear-gradient(var(--verre-teinte), var(--verre-teinte)),
+      var(--verre-fond);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    backdrop-filter: blur(22px) saturate(150%);
+    box-shadow:
+      inset 0 1px 0 var(--verre-arete),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+      var(--ombre-verre);
+  }
+  .verre::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      240px circle at var(--lx, 50%) var(--ly, 0%),
+      rgba(255, 255, 255, 0.14),
+      transparent 65%
+    );
+    opacity: 0;
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+  .verre:hover::after {
+    opacity: 1;
+  }
+  @media (hover: none) {
+    .verre::after {
+      display: none;
+    }
+  }
+
+  /* =======================================================================
+     LA FEUILLE — le papier de la copie, seule surface claire. Les documents
+     (corrigés, copies IA, analyses) se lisent ici, jamais sur le verre.
+     ======================================================================= */
+  .feuille {
+    background: var(--color-papier);
+    color: var(--color-plume);
+    border-radius: var(--radius-lg);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.65),
+      var(--ombre-feuille);
+    color-scheme: light;
+  }
+
+  /* — Appareil technique : eyebrows, méta — */
+  .eyebrow {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-brume);
+  }
+  .eyebrow--corail {
+    color: var(--color-corail);
+  }
   .mono {
     font-family: var(--font-mono), ui-monospace, monospace;
     font-variant-numeric: tabular-nums;
   }
 
-  /* — Réglure Seyès (fond papier, lignes bleu encre) — */
-  .seyes {
-    background-image: repeating-linear-gradient(
-      to bottom,
-      transparent 0,
-      transparent 27px,
-      var(--seyes-line) 27px,
-      var(--seyes-line) 28px
-    );
+  /* — Titre display : Fraunces, accent italique encre lumineuse — */
+  .hero-titre {
+    font-family: var(--font-display), ui-serif, Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(2.6rem, 6.8vw, 5rem);
+    line-height: 1.03;
+    letter-spacing: -0.02em;
+    color: var(--color-craie);
+    text-wrap: balance;
+  }
+  .hero-titre em {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--color-encre);
   }
 
-  /* — Marge rouge du correcteur — */
-  .marge {
-    position: relative;
-    padding-left: clamp(1.25rem, 5vw, 3.5rem);
+  /* — Jetons (chips de verre) — */
+  .jeton {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: var(--radius-capsule);
+    border: 1px solid var(--verre-bord);
+    background: rgba(255, 255, 255, 0.05);
+    font-size: 0.78rem;
+    color: var(--color-brume);
+    white-space: nowrap;
   }
-  .marge::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: clamp(0.75rem, 3vw, 2rem);
-    width: 1.5px;
-    background: var(--marge-line);
-  }
-
-  /* — La copie surélevée (carte papier) — */
-  .paper {
-    background: #fff;
-    border: 1px solid #e4e1d3;
-    box-shadow:
-      0 1px 0 rgba(29, 34, 51, 0.03),
-      0 18px 40px -32px rgba(29, 34, 51, 0.35);
+  .jeton__pastille {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: var(--radius-capsule);
+    flex: none;
+    box-shadow: 0 0 10px 0 currentColor;
   }
 
-  /* — Cachet du jury (« Vu ») : vert validation — */
-  .stamp {
+  /* — Cachet du jury : menthe, halo de validation — */
+  .cachet {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
     font-family: var(--font-mono), ui-monospace, monospace;
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--color-jury);
-    border: 1px solid #c4d8c8;
-    padding: 0.28rem 0.6rem;
-    border-radius: 999px;
-    background: var(--color-jury-wash);
+    color: var(--color-menthe);
+    border: 1px solid rgba(127, 216, 164, 0.4);
+    background: rgba(127, 216, 164, 0.1);
+    padding: 0.3rem 0.65rem;
+    border-radius: var(--radius-capsule);
+    box-shadow: 0 0 18px -6px rgba(127, 216, 164, 0.55);
     line-height: 1;
-  }
-
-  /* — Note du correcteur (tampon rouge, penché) — */
-  .note-stamp {
-    display: inline-block;
-    transform: rotate(-4deg);
-    border: 2px solid var(--color-marge);
-    color: var(--color-marge);
-    border-radius: 999px;
-    padding: 0.35rem 0.85rem;
-    font-family: var(--font-serif), serif;
-    font-style: italic;
-    font-weight: 700;
-    background: rgba(255, 255, 255, 0.88);
-  }
-
-  /* — Puces / tags — */
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-family: var(--font-mono), ui-monospace, monospace;
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    padding: 0.2rem 0.55rem;
-    border-radius: 999px;
-    border: 1px solid #d5d1be;
-    background: transparent;
-    color: var(--color-ink-2);
     white-space: nowrap;
   }
-  .chip--jury {
-    border-color: #c4d8c8;
-    background: var(--color-jury-wash);
-    color: var(--color-jury);
-  }
-  .chip--marge {
-    border-color: #e7c0b6;
-    background: var(--color-marge-wash);
-    color: var(--color-marge);
-  }
-  .chip--encre {
-    border-color: #c7cfec;
-    background: var(--color-encre-wash);
-    color: var(--color-encre);
-  }
 
-  /* — Boutons (mono, façon en-tête d'examen) — */
+  /* — Boutons : capsules — */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    font-family: var(--font-mono), ui-monospace, monospace;
-    font-size: 0.8rem;
+    font-family: var(--font-sans), sans-serif;
+    font-size: 0.85rem;
     font-weight: 500;
-    letter-spacing: 0.03em;
-    padding: 0.7rem 1.3rem;
-    border-radius: 3px;
+    padding: 0.65rem 1.3rem;
+    border-radius: var(--radius-capsule);
     border: 1px solid transparent;
     cursor: pointer;
     transition:
-      background 0.15s ease,
-      color 0.15s ease,
-      border-color 0.15s ease;
+      background var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
   }
   .btn:disabled {
-    opacity: 0.5;
+    opacity: 0.45;
     cursor: not-allowed;
   }
-  /* Primaire = encre bleue (l'action d'écrire) */
-  .btn--primary {
-    background: var(--color-encre);
-    border-color: var(--color-encre-dark);
-    color: var(--color-paper);
+  .btn--mini {
+    padding: 0.4rem 0.85rem;
+    font-size: 0.78rem;
   }
-  .btn--primary:hover:not(:disabled) {
-    background: var(--color-encre-dark);
-  }
-  /* Marge = rouge correcteur (l'action de corriger) */
-  .btn--marge {
-    background: var(--color-marge);
-    border-color: #a02114;
+  /* Primaire : encre profonde, lueur portée. */
+  .btn--primaire {
+    background: linear-gradient(180deg, #5470f0, #3350d6);
+    border-color: rgba(255, 255, 255, 0.22);
     color: #fff;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      0 10px 30px -12px rgba(67, 97, 238, 0.8);
   }
-  .btn--marge:hover:not(:disabled) {
-    background: #a02114;
+  .btn--primaire:hover:not(:disabled) {
+    background: linear-gradient(180deg, #6480ff, #3f5ce6);
   }
-  .btn--ghost {
+  /* Verre : la commande translucide par défaut. */
+  .btn--verre {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: var(--verre-bord);
+    color: var(--color-craie);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+  .btn--verre:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.13);
+    border-color: rgba(255, 255, 255, 0.26);
+  }
+  /* Fantôme : contour seul. */
+  .btn--fantome {
     background: transparent;
-    border-color: #b9b5a2;
-    color: var(--color-ink);
+    border-color: rgba(255, 255, 255, 0.22);
+    color: var(--color-brume);
   }
-  .btn--ghost:hover:not(:disabled) {
-    border-color: var(--color-ink);
+  .btn--fantome:hover:not(:disabled) {
+    color: var(--color-craie);
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+  /* États de résultat (CopierBouton) : validé / erreur. */
+  .btn--valide {
+    border-color: rgba(127, 216, 164, 0.55);
+    color: var(--color-menthe);
+  }
+  .btn--erreur {
+    border-color: rgba(255, 138, 122, 0.55);
+    color: var(--color-corail);
+  }
+
+  /* — Contrôle segmenté (bascule banque, onglets, Lecture/Source) — */
+  .segments {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: var(--radius-capsule);
+    border: 1px solid var(--verre-bord);
+    background: rgba(9, 13, 30, 0.5);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
+  .segments__btn {
+    border-radius: var(--radius-capsule);
+    padding: 0.45rem 1rem;
+    font-family: var(--font-sans), sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--color-brume);
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      color var(--duration-fast) var(--ease-out),
+      background var(--duration-fast) var(--ease-out);
+  }
+  .segments__btn:hover {
+    color: var(--color-craie);
+  }
+  .segments__btn[aria-selected="true"],
+  .segments__btn[aria-pressed="true"] {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.08));
+    color: var(--color-craie);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.26),
+      0 6px 16px -8px rgba(0, 0, 0, 0.6);
+  }
+  .segments--mini {
+    padding: 2px;
+  }
+  .segments--mini .segments__btn {
+    padding: 0.32rem 0.75rem;
+    font-size: 0.74rem;
   }
 
   /* — Champs de formulaire — */
-  .field-label {
-    display: block;
-    font-family: var(--font-mono), ui-monospace, monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-ink-2);
-    margin-bottom: 0.4rem;
-  }
-  .field {
-    width: 100%;
-    background: #fff;
-    border: 1px solid #e4e1d3;
-    border-radius: 3px;
-    padding: 0.6rem 0.75rem;
-    font-family: var(--font-serif), serif;
-    font-size: 0.95rem;
-    color: var(--color-ink);
-  }
-  .field:focus {
-    outline: none;
-    border-color: var(--color-encre);
-    box-shadow: 0 0 0 3px rgba(31, 63, 181, 0.12);
-  }
-
-  /* — Lien : encre bleue, soulignement rouge (le trait du correcteur) — */
-  .link {
-    color: var(--color-encre);
-    text-decoration: underline;
-    text-decoration-color: rgba(194, 43, 28, 0.5);
-    text-underline-offset: 3px;
-    text-decoration-thickness: 1px;
-  }
-  .link:hover {
-    color: var(--color-encre-dark);
-    text-decoration-color: var(--color-marge);
-  }
-
-  /* — Grille d'exploration (façon polytechnique.edu/sujets-et-rapports) — */
-  .grille-annales {
-    display: flex;
-    flex-direction: column;
-    gap: 2.5rem;
-  }
-  .grille-annales__section {
-    border-top: 2px solid var(--color-marge);
-    padding-top: 1.25rem;
-  }
-  .grille-annales__entete-matiere {
-    margin-bottom: 1rem;
-    padding-left: 0.75rem;
-    border-left: 3px solid var(--color-encre);
-  }
-  .grille-annales__titre-matiere {
-    font-family: var(--font-serif), serif;
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: var(--color-ink);
-  }
-  .grille-annales__sous-titre {
-    margin-top: 0.35rem;
+  .champ {
+    background: rgba(7, 10, 24, 0.55);
+    border: 1px solid var(--verre-bord);
+    border-radius: 12px;
+    padding: 0.55rem 0.85rem;
+    font-family: var(--font-sans), sans-serif;
     font-size: 0.85rem;
-    color: var(--color-ink-2);
+    color: var(--color-craie);
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out);
   }
-  .grille-annales__source {
-    font-family: var(--font-mono), monospace;
-    font-size: 0.78rem;
-    color: var(--color-encre);
+  .champ::placeholder {
+    color: rgba(170, 180, 212, 0.55);
   }
-  .grille-annales__scroll {
+  .champ:focus {
+    outline: none;
+    border-color: #7f9bff;
+    box-shadow: 0 0 0 3px rgba(127, 155, 255, 0.22);
+  }
+
+  /* — Dock de navigation : capsule flottante — */
+  .dock-lien {
+    position: relative;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--color-brume);
+    padding: 0.3rem 0.15rem;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+  .dock-lien::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -5px;
+    width: 4px;
+    height: 4px;
+    border-radius: var(--radius-capsule);
+    background: var(--color-encre);
+    box-shadow: 0 0 8px var(--color-encre);
+    transform: translateX(-50%) scale(0);
+    transition: transform var(--duration-base) var(--ease-spring);
+  }
+  .dock-lien:hover {
+    color: var(--color-craie);
+  }
+  .dock-lien[aria-current="page"] {
+    color: var(--color-craie);
+  }
+  .dock-lien[aria-current="page"]::after {
+    transform: translateX(-50%) scale(1);
+  }
+
+  /* — Grille des annales (tableaux par matière, sur verre) — */
+  .grille__titre {
+    font-family: var(--font-display), serif;
+    font-size: 1.45rem;
+    font-weight: 600;
+    color: var(--color-craie);
+  }
+  .grille__scroll {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
-  .grille-annales__table {
+  .grille__table {
     width: 100%;
     min-width: 28rem;
     border-collapse: collapse;
-    font-size: 0.88rem;
+    font-size: 0.85rem;
   }
-  .grille-annales__th-grille,
-  .grille-annales__th-ligne {
+  .grille__th {
     font-family: var(--font-mono), monospace;
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    text-align: left;
-    color: var(--color-ink-2);
-    padding: 0.55rem 0.75rem;
-    border-bottom: 1px solid var(--color-rule);
-    background: var(--color-panel);
-    white-space: nowrap;
-  }
-  .grille-annales__th-annee {
-    font-family: var(--font-mono), monospace;
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-align: center;
-    color: var(--color-ink);
-    padding: 0.55rem 0.5rem;
-    border-bottom: 1px solid var(--color-rule);
-    background: var(--color-panel);
-    min-width: 4.5rem;
-  }
-  .grille-annales__cell {
-    text-align: center;
-    padding: 0.5rem 0.4rem;
-    border-bottom: 1px solid var(--color-rule);
-    vertical-align: middle;
-  }
-  .grille-annales__lien-officiel {
-    font-family: var(--font-mono), monospace;
-    font-size: 0.72rem;
-    color: var(--color-encre);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-  .grille-annales__lien-officiel:hover {
-    color: var(--color-encre-dark);
-  }
-  .grille-annales__lien-corrige {
-    font-family: var(--font-mono), monospace;
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: var(--color-jury);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-  .grille-annales__lien-corrige:hover {
-    color: #1f4d36;
-  }
-  .grille-annales__absent {
-    color: var(--color-ink-2);
-    opacity: 0.35;
-  }
-
-  /* — Séquence d'entrée : utilitaires de révélation (montée + fondu) — */
-  .reveal {
-    opacity: 0;
-    animation: bc-rise var(--duration-slow) var(--ease-out) both;
-  }
-  .reveal-1 {
-    animation-delay: 0.14s;
-  }
-  .reveal-2 {
-    animation-delay: 0.24s;
-  }
-  .reveal-3 {
-    animation-delay: 0.34s;
-  }
-  .reveal-4 {
-    animation-delay: 0.46s;
-  }
-
-  /* =======================================================================
-     SIGNATURE — la marge du correcteur. Un filet rouge qui se trace de haut
-     en bas, portant l'annotation manuscrite du jury. C'est la thèse du
-     produit rendue visible : une copie lue, dans la marge, par le jury.
-     ======================================================================= */
-  .bc-hero {
-    position: relative;
-  }
-  .marge-trace {
-    position: relative;
-    padding-left: clamp(1.5rem, 6vw, 4rem);
-  }
-  .marge-trace::before {
-    content: "";
-    position: absolute;
-    top: 0.15rem;
-    bottom: 0.15rem;
-    left: clamp(0.6rem, 3vw, 2rem);
-    width: 2px;
-    background: var(--marge-line);
-    transform-origin: top center;
-    transform: scaleY(0);
-    animation: bc-draw var(--duration-slow) var(--ease-out) 0.05s both;
-  }
-  /* L'annotation manuscrite « Vu. » posée dans la marge, penchée. */
-  .marge-note {
-    position: absolute;
-    left: clamp(-0.35rem, 1.2vw, 0.4rem);
-    top: clamp(4.75rem, 12vw, 6rem);
-    font-family: var(--font-serif), serif;
-    font-style: italic;
-    font-weight: 600;
-    font-size: clamp(1.1rem, 3.5vw, 1.6rem);
-    color: var(--color-marge);
-    transform: rotate(-8deg);
-    opacity: 0;
-    animation: bc-rise var(--duration-base) var(--ease-out) 0.7s both;
-    pointer-events: none;
-    user-select: none;
-  }
-
-  /* — Titre éditorial : Garamond serré, accent italique encre/rouge — */
-  .bc-titre {
-    font-family: var(--font-serif), serif;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1.02;
-    font-size: clamp(2.4rem, 7vw, 4.75rem);
-    color: var(--color-ink);
-    text-wrap: balance;
-  }
-  .bc-titre em {
-    font-style: italic;
-    font-weight: 500;
-    color: var(--color-encre);
-  }
-  .bc-titre .corr {
-    color: var(--color-marge);
-    font-style: italic;
-    font-weight: 500;
-  }
-
-  /* — Légende du code couleur : ce que disent l'encre, le rouge, le vert — */
-  .bc-legende {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
-    align-items: center;
-  }
-  .bc-legende__item {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.5rem;
-    font-size: 0.9rem;
-    color: var(--color-ink-2);
-  }
-  .bc-legende__pastille {
-    align-self: center;
-    width: 0.7rem;
-    height: 0.7rem;
-    border-radius: 999px;
-    flex: none;
-  }
-  .bc-legende__cle {
-    font-family: var(--font-mono), monospace;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-ink);
-  }
-
-  /* — Bande d'outils (recherche/filtres) façon en-tête de copie — */
-  .bc-barre {
-    border: 1px solid var(--color-rule);
-    border-radius: 4px;
-    background: linear-gradient(180deg, #fff 0%, var(--color-panel) 100%);
-    box-shadow: 0 1px 0 rgba(29, 34, 51, 0.03);
-  }
-
-  /* — Cartouche « méthode » (page /methode) : les trois documents empilés — */
-  .methode-etape {
-    position: relative;
-    border-left: 2px solid var(--color-rule);
-    padding-left: 1.75rem;
-  }
-  .methode-etape::before {
-    content: "";
-    position: absolute;
-    left: -0.5rem;
-    top: 0.35rem;
-    width: 0.85rem;
-    height: 0.85rem;
-    border-radius: 999px;
-    background: var(--color-paper);
-    border: 2px solid var(--color-encre);
-  }
-  .methode-etape[data-jury]::before {
-    border-color: var(--color-jury);
-    background: var(--color-jury);
-  }
-  .methode-num {
-    font-family: var(--font-mono), monospace;
-    font-size: 0.72rem;
+    font-size: 0.64rem;
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--color-marge);
+    text-align: left;
+    color: var(--color-brume);
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    white-space: nowrap;
+  }
+  .grille__th--annee {
+    font-size: 0.76rem;
+    letter-spacing: 0.02em;
+    text-align: center;
+    color: var(--color-craie);
+    min-width: 4.5rem;
+  }
+  .grille__cell {
+    text-align: center;
+    padding: 0.55rem 0.4rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    vertical-align: middle;
+  }
+  .grille__table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .grille__lien {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.72rem;
+    color: var(--color-encre);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+  .grille__lien:hover {
+    color: var(--color-craie);
+  }
+  .grille__lien--corrige {
+    font-weight: 600;
+    color: var(--color-menthe);
+  }
+  .grille__lien--corrige:hover {
+    color: #b1ecc9;
+  }
+  .grille__absent {
+    color: rgba(170, 180, 212, 0.28);
   }
 
-  /* — Lien de navigation (nav) : soulignement rouge qui se déploie — */
-  .nav-lien {
+  /* — Paliers de la méthode : rail vertical — */
+  .palier {
     position: relative;
-    font-family: var(--font-mono), monospace;
-    font-size: 0.78rem;
-    letter-spacing: 0.04em;
-    color: var(--color-ink-2);
-    transition: color var(--duration-fast) var(--ease-out);
-    padding-bottom: 2px;
+    border-left: 1px solid rgba(255, 255, 255, 0.16);
+    padding-left: 1.75rem;
   }
-  .nav-lien::after {
+  .palier::before {
     content: "";
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    height: 1.5px;
-    background: var(--color-marge);
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform var(--duration-base) var(--ease-out);
+    left: -6px;
+    top: 0.3rem;
+    width: 11px;
+    height: 11px;
+    border-radius: var(--radius-capsule);
+    border: 2px solid var(--color-encre);
+    background: var(--color-nuit);
   }
-  .nav-lien:hover,
-  .nav-lien[aria-current="page"] {
-    color: var(--color-ink);
+  .palier[data-jury]::before {
+    border-color: var(--color-menthe);
+    background: var(--color-menthe);
+    box-shadow: 0 0 14px -2px rgba(127, 216, 164, 0.8);
   }
-  .nav-lien:hover::after,
-  .nav-lien[aria-current="page"]::after {
-    transform: scaleX(1);
-  }
-
-  .liens-officiels {
-    border: 1px solid var(--color-rule);
-    border-radius: 3px;
-    background: #fff;
-    padding: 1.25rem 1.5rem;
-  }
-  .liens-officiels__legende {
-    font-size: 0.9rem;
-    color: var(--color-ink-2);
-  }
-  .liens-officiels__boutons {
-    margin-top: 1rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-  }
-  .liens-officiels__indispo {
+  .palier__num {
     font-family: var(--font-mono), monospace;
-    font-size: 0.75rem;
-    color: var(--color-ink-2);
-    opacity: 0.6;
-  }
-  .liens-officiels__source {
-    margin-top: 1rem;
     font-size: 0.68rem;
-    color: var(--color-ink-2);
-    opacity: 0.85;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--color-corail);
   }
 }
 
-/* — Rendu des maths dans les copies — */
+/* — Rendu des maths dans les copies (sur la feuille) — */
 .copie-prose .katex-display {
   margin: 1rem 0;
   overflow-x: auto;

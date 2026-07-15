@@ -1,25 +1,43 @@
-import Link from "next/link";
+"use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const LIENS = [
+  { href: "/", label: "Catalogue" },
+  { href: "/methode", label: "Méthode" },
+];
+
+/** Dock flottant : la capsule de verre qui porte la marque et la navigation. */
 export function NavBar() {
+  const pathname = usePathname();
+
   return (
-    <header className="sticky top-0 z-50 border-b border-rule bg-paper/90 backdrop-blur supports-[backdrop-filter]:bg-paper/75">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-3">
-        <Link href="/" className="group flex items-baseline gap-2" aria-label="La Belle Copie — accueil">
-          <span className="font-serif text-xl font-bold tracking-tight text-ink">
-            La <em className="font-semibold text-encre">Belle</em> Copie
+    <header className="fixed inset-x-0 top-3 z-50 flex justify-center px-3">
+      <nav
+        className="verre flex w-full max-w-5xl items-center justify-between gap-6 !rounded-full px-5 py-2.5"
+        aria-label="Navigation principale"
+      >
+        <Link href="/" className="flex items-baseline gap-2" aria-label="La Belle Copie — accueil">
+          <span className="font-display text-[1.05rem] font-semibold tracking-tight text-craie">
+            La <em className="font-medium text-encre not-italic sm:italic">Belle</em> Copie
           </span>
-          <span className="mono -translate-y-0.5 rounded-[3px] border border-[#c7cfec] px-1.5 py-0.5 text-[0.55rem] font-semibold uppercase tracking-[0.14em] text-encre">
+          <span className="mono hidden -translate-y-0.5 rounded-full border border-white/20 px-1.5 py-0.5 text-[0.52rem] font-semibold uppercase tracking-[0.16em] text-brume sm:inline">
             Bêta
           </span>
         </Link>
 
         <div className="flex items-center gap-5 sm:gap-7">
-          <Link href="/" className="nav-lien">
-            Catalogue
-          </Link>
-          <Link href="/methode" className="nav-lien">
-            Méthode
-          </Link>
+          {LIENS.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className="dock-lien"
+              aria-current={pathname === l.href ? "page" : undefined}
+            >
+              {l.label}
+            </Link>
+          ))}
         </div>
       </nav>
     </header>

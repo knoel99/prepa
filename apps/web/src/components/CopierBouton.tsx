@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 
 /**
  * Copie un texte (la source Markdown/LaTeX d'un document) dans le presse-papiers,
- * avec retour visuel. Pensé pour « coller dans un chatbot tiers » : un clic, tout
- * le document, aucune sélection manuelle.
+ * avec retour visuel : menthe si copié, corail si refus du navigateur. Pensé pour
+ * « coller dans un chatbot tiers » : un clic, tout le document, aucune sélection.
  */
 export function CopierBouton({ texte, label = "Copier le Markdown" }: { texte: string; label?: string }) {
   const [etat, setEtat] = useState<"repos" | "copie" | "erreur">("repos");
@@ -26,11 +26,14 @@ export function CopierBouton({ texte, label = "Copier le Markdown" }: { texte: s
     timer.current = setTimeout(() => setEtat("repos"), 2000);
   }
 
+  const variante =
+    etat === "copie" ? "btn--valide" : etat === "erreur" ? "btn--erreur" : "";
+
   return (
     <button
       type="button"
       onClick={copier}
-      className="mono inline-flex items-center gap-1.5 rounded-md border border-rule px-3 py-1.5 text-[0.75rem] text-ink-2 transition hover:border-ink hover:text-ink"
+      className={`btn btn--verre btn--mini mono ${variante}`}
       aria-live="polite"
     >
       {etat === "copie" ? "Copié ✓" : etat === "erreur" ? "Échec de la copie" : `${label} ⧉`}

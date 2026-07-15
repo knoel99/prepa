@@ -27,14 +27,14 @@ function LienOfficiel({
   disponible: boolean;
 }) {
   if (!disponible || !href) {
-    return <span className="grille-annales__absent">—</span>;
+    return <span className="grille__absent">—</span>;
   }
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="grille-annales__lien-officiel"
+      className="grille__lien"
       aria-label={`${label} (source officielle)`}
     >
       {label}
@@ -45,41 +45,45 @@ function LienOfficiel({
 
 function LienCorrige({ ep }: { ep: EpreuveList }) {
   if (!ep.has_corrige && ep.nb_copies === 0) {
-    return <span className="grille-annales__absent">—</span>;
+    return <span className="grille__absent">—</span>;
   }
   const label = ep.has_corrige ? "Corrigé" : "Copie IA";
   return (
-    <Link href={`/epreuves/${ep.slug}`} className="grille-annales__lien-corrige">
+    <Link href={`/epreuves/${ep.slug}`} className="grille__lien grille__lien--corrige">
       {label}
       <span aria-hidden> →</span>
     </Link>
   );
 }
 
+/** Une plaque de verre par matière ; colonnes = sessions, lignes = pièces du dossier. */
 export function GrilleAnnales({ epreuves }: { epreuves: EpreuveList[] }) {
   const groupes = grouper(epreuves);
 
   return (
-    <div className="grille-annales">
+    <div className="flex flex-col gap-7">
       {groupes.map(([matiere, liste]) => {
         const triees = [...liste].sort((a, b) => b.annee - a.annee);
         const annees = [...new Set(triees.map((e) => e.annee))].sort((a, b) => b - a);
 
         return (
-          <section key={matiere} className="grille-annales__section">
-            <header className="grille-annales__entete-matiere">
-              <h2 className="grille-annales__titre-matiere">{matiere}</h2>
+          <section key={matiere} className="verre p-5 sm:p-6">
+            <header className="mb-4 flex items-baseline justify-between gap-4">
+              <h2 className="grille__titre">{matiere}</h2>
+              <span className="mono text-[0.68rem] uppercase tracking-[0.14em] text-brume/70">
+                {annees.length} session{annees.length > 1 ? "s" : ""}
+              </span>
             </header>
 
-            <div className="grille-annales__scroll">
-              <table className="grille-annales__table">
+            <div className="grille__scroll">
+              <table className="grille__table">
                 <thead>
                   <tr>
-                    <th scope="col" className="grille-annales__th-grille">
+                    <th scope="col" className="grille__th">
                       Session
                     </th>
                     {annees.map((annee) => (
-                      <th key={annee} scope="col" className="grille-annales__th-annee">
+                      <th key={annee} scope="col" className="grille__th grille__th--annee">
                         {annee}
                       </th>
                     ))}
@@ -88,20 +92,20 @@ export function GrilleAnnales({ epreuves }: { epreuves: EpreuveList[] }) {
                 <tbody>
                   {(["Sujet", "Rapport", "Corrigé"] as const).map((ligne) => (
                     <tr key={ligne}>
-                      <th scope="row" className="grille-annales__th-ligne">
+                      <th scope="row" className="grille__th">
                         {ligne}
                       </th>
                       {annees.map((annee) => {
                         const ep = triees.find((e) => e.annee === annee);
                         if (!ep) {
                           return (
-                            <td key={annee} className="grille-annales__cell">
-                              <span className="grille-annales__absent">—</span>
+                            <td key={annee} className="grille__cell">
+                              <span className="grille__absent">—</span>
                             </td>
                           );
                         }
                         return (
-                          <td key={annee} className="grille-annales__cell">
+                          <td key={annee} className="grille__cell">
                             {ligne === "Sujet" && (
                               <LienOfficiel
                                 href={ep.sujet_url}
