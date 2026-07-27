@@ -170,6 +170,28 @@ CORPUS: dict[str, str] = {
     "annales/mines_mp_maths-1_2025/2025_MP_RAPPORT_MATHS-1_MINES.pdf": "",
     "annales/_autres-banques/ccinp/2023_MP_ECRIT_Maths_2.pdf": "",
     "annales/_autres-banques/ccinp/2024_MP_ECRIT_Maths_1.pdf": "",
+    # ------------------------------------------------------------------
+    # Session 2026, épreuves hors filière MP historique (MP Phys-SI, Info B
+    # commune MP-PC-PSI, MPI, PC). L'X ne stampe plus l'année dans l'URL : ces
+    # noms génériques désignent la session courante (vérifié 2026-07-27, chaque
+    # PDF contrôlé « CONCOURS D'ADMISSION 2026 » en page 1). Rapports non publiés.
+    # ------------------------------------------------------------------
+    "annales/x_mp_phys-si/2026_MP_SUJET_PHYS_SI_X.pdf": "https://www.polytechnique.edu/admission-cycle-ingenieur/sites/admission/files/content/Phys%20SI.pdf",
+    "annales/x_mp_phys-si/2026_MP_RAPPORT_PHYS_SI_X.pdf": "",
+    "annales/x_info-b/2026_MP-PC-PSI_SUJET_INFO_B_X.pdf": "https://www.polytechnique.edu/admission-cycle-ingenieur/sites/admission/files/content/Info%20B.pdf",
+    "annales/x_info-b/2026_MP-PC-PSI_RAPPORT_INFO_B_X.pdf": "",
+    "annales/x_mpi_info/2026_MPI_SUJET_INFO_C_X.pdf": "https://www.polytechnique.edu/admission-cycle-ingenieur/sites/admission/files/content/Info%20C.pdf",
+    "annales/x_mpi_info/2026_MPI_RAPPORT_INFO_C_X.pdf": "",
+    "annales/x_mpi_physique/2026_MPI_SUJET_PHYSIQUE_X.pdf": "https://www.polytechnique.edu/admission-cycle-ingenieur/sites/admission/files/content/Physique%20MPI_0.pdf",
+    "annales/x_mpi_physique/2026_MPI_RAPPORT_PHYSIQUE_X.pdf": "",
+    "annales/x-ens_pc_maths_2026/2026_PC_SUJET_MATHS_X.pdf": "https://www.polytechnique.edu/admission-cycle-ingenieur/sites/admission/files/content/Maths%20PC.pdf",
+    "annales/x-ens_pc_maths_2026/2026_PC_RAPPORT_MATHS_X.pdf": "",
+    "annales/x-ens_pc_physique_2026/2026_PC_SUJET_PHYSIQUE_A.pdf": "https://www.polytechnique.edu/admission-cycle-ingenieur/sites/admission/files/content/Physique%20A.pdf",
+    "annales/x-ens_pc_physique_2026/2026_PC_RAPPORT_PHYSIQUE_A.pdf": "",
+    "annales/x-ens_pc_physique_2026/2026_PC_SUJET_PHYSIQUE_B.pdf": "https://www.polytechnique.edu/admission-cycle-ingenieur/sites/admission/files/content/Physique%20B.pdf",
+    "annales/x-ens_pc_physique_2026/2026_PC_RAPPORT_PHYSIQUE_B.pdf": "",
+    "annales/x-ens_pc_chimie_2026/2026_PC_SUJET_CHIMIE_A.pdf": "https://www.polytechnique.edu/admission-cycle-ingenieur/sites/admission/files/content/Chimie%20A.pdf",
+    "annales/x-ens_pc_chimie_2026/2026_PC_RAPPORT_CHIMIE_A.pdf": "",
     "programmes/programme_mpsi_maths.pdf": "https://www.bibmath.net/ressources/mathsup/programme-MPSI.pdf",
     "programmes/programme_mp_maths.pdf": "https://www.louboutin.org/LeSite20182019/mathematiques/Ressources/programmeMP.pdf",
     "programmes/programme_mpsi_maths_2021.pdf": "https://prepas.org/index.php?document=69",
@@ -182,6 +204,20 @@ CORPUS: dict[str, str] = {
     "programmes/programme_mp_info.pdf": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/textes/973-programme-option-informatique-mpsi.pdf",
     "programmes/programme_mpsi_info_2021.pdf": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/textes/cpge/cpge-mathematiques-physique-sciences-de-lingenieur-mpsi-mp/mp-cycle-complet-2021/18312-informatique-tronc-commun-2021.pdf",
     "programmes/programme_mp_info_2021.pdf": "https://prepas.org/ups.php?document=70",
+    # Millésime 2021 des filières MPI et PC (identifiés un à un sur prepas.org, le
+    # titre discipline-filière est lu en page 1). Pas de programme 2013 : ces filières
+    # n'existaient pas (MPI) ou ne sont couvertes qu'à partir de la session 2023.
+    "programmes/programme_mp2i_maths_2021.pdf": "https://prepas.org/ups.php?document=69",
+    "programmes/programme_mp2i_physique_2021.pdf": "https://prepas.org/ups.php?document=74",
+    "programmes/programme_mpi_physique_2021.pdf": "https://prepas.org/ups.php?document=89",
+    "programmes/programme_mp2i_info_2021.pdf": "https://prepas.org/ups.php?document=88",
+    "programmes/programme_mpi_info_2021.pdf": "https://prepas.org/ups.php?document=88",
+    "programmes/programme_pcsi_maths_2021.pdf": "https://www.bibmath.net/ressources/mathsup/programme-PCSI.pdf",
+    "programmes/programme_pc_maths_2021.pdf": "https://prepas.org/ups.php?document=91",
+    "programmes/programme_pc_physique_2021.pdf": "https://prepas.org/ups.php?document=92",
+    "programmes/programme_pc_chimie_2021.pdf": "https://prepas.org/ups.php?document=90",
+    # Informatique « tronc commun » MP-PC-PSI-PT : le programme de l'épreuve Info B.
+    "programmes/programme_mp_info-tc_2021.pdf": "https://prepas.org/ups.php?document=72",
 }
 
 # Banques externes (HEC/ECG…) : documents officiels téléchargeables, décrits dans

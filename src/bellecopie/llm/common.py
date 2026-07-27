@@ -16,7 +16,8 @@ from collections.abc import Callable
 from typing import TypeVar
 
 # Repérage des questions : en-têtes de la copie et lignes du tableau d'audit.
-Q_COPIE = re.compile(r"##\s*Question\s+([0-9]+[a-zA-Z]?)")
+# Deux formats de copie : Markdown (« ## Question 3 ») et LaTeX (« \subsection*{Question 3} »).
+Q_COPIE = re.compile(r"(?:##\s*|\\(?:sub)*section\*?\{\s*)Question\s+([0-9]+[a-zA-Z]?)")
 Q_AUDIT = re.compile(r"(?m)^\|\s*([0-9]+[a-zA-Z]?)\s*\|")
 
 T = TypeVar("T")

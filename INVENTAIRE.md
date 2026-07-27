@@ -101,6 +101,49 @@ l'état local du corpus.
 
 ---
 
+## Session 2026 — X / X-ENS, toutes filières et toutes les épreuves scientifiques
+
+Les 12 épreuves écrites scientifiques de la session 2026, tous sujets vérifiés en page 1
+(« CONCOURS D'ADMISSION 2026 »). **Aucun rapport de jury 2026 n'est publié** (parution à
+l'automne 2026) : les copies produites le sont au niveau `programme`, ce sont donc des
+copies IA et non des corrigés au sens de la doctrine — à relancer au niveau `jury` à la
+parution. Les langues et le français, hors périmètre du moteur, ne figurent pas ici.
+
+La PSI ne compose à l'X que l'épreuve commune Informatique B ; il n'existe pas d'écrit
+de maths ni de physique PSI à l'X.
+
+Colonne « Copie » : 📗 = `.tex` + `.pdf` produits (`data/generated/copies/`, non versionnés).
+
+| Filière | Épreuve | Concours (page de garde) | Sujet | Rapport | Programme injecté | Copie |
+|---------|---------|--------------------------|-------|---------|-------------------|-------|
+| MP-MPI     | Mathématiques A          | X-ENS | ✅ | ❓ | mpsi + mp maths | 📗 15 p, 4 fig. |
+| MP-MPI     | Mathématiques B          | X     | ✅ | ❓ | mpsi + mp maths | 📗 13 p, 4 fig. |
+| MP         | Physique                 | X-ENS | ✅ | ❓ | mpsi + mp physique | 📗 20 p, 12 fig. |
+| MP         | Physique et SI           | X     | ✅ | ❓ | mpsi + mp physique | 📗 20 p, 5 fig. |
+| MP-MPI     | Informatique A           | X-ENS | ✅ | ❓ | mpsi + mp info | 📗 14 p, 4 fig. |
+| MP-PC-PSI  | Informatique B           | X-ENS | ✅ | ❓ | info tronc commun | 📗 9 p, 3 fig. |
+| MPI        | Physique MPI             | X-ENS | ✅ | ❓ | mp2i + mpi physique | 📗 13 p, 4 fig. |
+| MPI        | Informatique C           | X-ENS | ✅ | ❓ | mp2i + mpi info | 📗 13 p, 4 fig. |
+| PC         | Mathématiques            | X-ENS | ✅ | ❓ | pcsi + pc maths | 📗 17 p, 6 fig.³ |
+| PC         | Physique A               | X     | ✅ | ❓ | mpsi + pc physique¹ | 📗 16 p, 6 fig.³ |
+| PC         | Physique B               | X-ENS | ✅ | ❓ | mpsi + pc physique¹ | 📗 16 p, 8 fig.³ |
+| PC         | Chimie A                 | X-ENS | ✅ | ❓ | pc chimie² | 📗 21 p, 4 fig.³ |
+
+Total : **187 pages, 64 figures TikZ**, tous les PDF compilant sans débordement.
+
+³ Les quatre épreuves PC ont d'abord échoué sur un solde Anthropic épuisé (400 `credit
+balance is too low`), pas sur un défaut du corpus ni du moteur. Elles ont été rédigées
+directement par Claude Code (fichiers suffixés `_claude-code_latex`), sans passer par
+l'API — d'où l'absence de `.meta.json` jumeau pour ces quatre-là. Les huit autres portent
+le suffixe `_opus_latex` et leur méta habituelle.
+
+¹ Le programme de physique-chimie **PCSI** n'a pas d'URL stable connue : repli sur la MPSI
+pour la sup (le programme de spé PC, lui, est bien injecté). ² Idem, pas de chimie PCSI.
+
+Génération : `bash scripts/generer_corriges_2026.sh` (LaTeX + PDF, schémas TikZ).
+
+---
+
 ## ENS — filière MP (banque X-ENS)
 
 ### Mathématiques C

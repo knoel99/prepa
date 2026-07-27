@@ -35,9 +35,12 @@ bellecopie copie --niveau jury --concours X-ENS --filiere MP --matiere "Maths A"
 bellecopie generer-sujet --epreuve A --annee 2024 --theme "réduction des endomorphismes"
 bellecopie evaluer --copie c.md --sujet s.pdf --rapport r.pdf --concours X-ENS --filiere MP \
     --matiere "Maths A" --annee 2022
+bellecopie copie --niveau programme --concours X-ENS --filiere PC --matiere "Chimie A" \
+    --annee 2026 --format latex                     # .tex (schémas TikZ) + .pdf compilé
 bellecopie campagne --plan                          # matrice modèle × niveau × effort
 bellecopie graphiques                               # figures dans data/generated/charts/
 bash scripts/generer_copies_x.sh --matiere "Maths A"   # génération en lot
+bash scripts/generer_corriges_2026.sh                  # les 12 épreuves X/X-ENS 2026, LaTeX+PDF
 ```
 
 > **Tests** : `pytest` (extra `dev`, sympy via extra `capacite`) couvre les fonctions pures hors-ligne — grader déterministe, génération en mémoire, `llm/common` (retries, meta, mémoïsation PDF), composeur de niveaux. L'API Django se teste via `cd apps/api && python manage.py test` (SQLite, zéro réseau — la démo `seed_demo` sert de jeu de données e2e). La CI GitHub Actions est filtrée par chemins : `ci.yml` (Python) et `web.yml` (front) ne tournent que si leurs fichiers changent.
@@ -50,7 +53,7 @@ Le dépôt est un monorepo en trois couches : **moteur** (`src/bellecopie/`), **
 |---------|------|
 | `corpus/` | Scraping reproductible du corpus (timeout + relance), index, et résolution **millésime → programme** et **matière+année → sujet/rapport** |
 | `conversion/` | PDF → Markdown via **Mistral OCR**, mémoïsé, appelé à la volée si un `.md` manque |
-| `generation/` | Moteur de production : **copies IA** (`copy.py`, dont `documents_programmes()` partagé) **et sujets** (`subject.py`) |
+| `generation/` | Moteur de production : **copies IA** (`copy.py`, dont `documents_programmes()` partagé) **et sujets** (`subject.py`) ; `latex.py` = sortie `--format latex` (préambule imposé + compilation pdflatex) |
 | `benchmark/` | Mesure : échelle `touriste..jury` (`levels.py`), `compare`, `grade` (barème X), `campaign`, `charts` |
 | `llm/` | Couche d'appel — `AnthropicProvider` (Claude) **et** `OpenAICompatibleProvider` (7 distributeurs), contrat `Provider` commun + logique partagée dans `llm/common.py` (comptage questions, meta, `relancer_api` backoff sur 429/5xx) |
 | `prompts/` | Prompts de génération (`copy`, `subject`, `tutor` — ce dernier sans consommateur actif depuis le retrait du tuteur) |
@@ -67,6 +70,7 @@ Le dépôt est un monorepo en trois couches : **moteur** (`src/bellecopie/`), **
 2. `generation.produce_copy` construit un `ExamContext` et appelle le provider (cœur pur sans I/O : `generate_copy` → `GeneratedCopy`).
 3. Le provider met les **documents en tête** du message (`<document><source>…`), tâche après ; pose deux points de **cache** (système stable + après le dernier programme).
 4. Deux fichiers écrits dans `data/generated/copies/` : `copie_<slug>_<provider>.md` (à publier) et `analyse_<slug>_<provider>.md` (audit question→jury, pour relecture) ; plus un `.meta.json` jumeau dont `type` ∈ {`corrigé`, `copie IA`}.
+5. `--format latex` remplace le `.md` par un `.tex` **compilé en PDF** dans la foulée : le modèle recopie un préambule imposé (`prompts.copy.PREAMBULE_LATEX` — amsmath, TikZ, pgfplots) et n'écrit que le corps, schémas TikZ compris ; `generation.latex` enveloppe le corps si le préambule manque et compile en mode non-stop (une erreur isolée dans un schéma ne perd pas le PDF). Sans moteur LaTeX ou en cas d'échec, le `.tex` est conservé.
 
 ### Échelle de préparation de l'IA-candidat (benchmark)
 Quatre paliers **cumulatifs** : `touriste` sujet seul (modèle nu) · `programme` + le programme · `annales` + les annales antérieures (sujets, rapports, copies IA générées) · `jury` = le palier `annales` **+** le rapport du jury du sujet étudié (le seul palier qui produit un *corrigé*). C'est le levier expérimental principal. **Révision 2026-06-15** : annales Maths A 2010–2021 téléchargées et `jury` rendu réellement cumulatif (avant, faute d'annales sur disque, `annales`≡`programme` et `jury` ne portait que le rapport) → les conclusions `annales`/`jury` de `docs/BILAN.md` (dont « sonnet `jury` ≈ opus à ~60 % du coût ») sont **à régénérer** ; seuls `touriste`/`programme` sont à jour.

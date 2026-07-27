@@ -19,11 +19,68 @@ from pathlib import Path
 from .. import config
 
 # Spécification de nommage par matière (clé normalisée en minuscules).
+# `prefixe` fixe le segment filière du nom de fichier (sinon MP / MP-MPI selon l'année) ;
+# `suffixe` termine le nom (« _X » historique des épreuves MP, vide pour les codes déjà
+# lettrés comme PHYSIQUE_A).
 _EPREUVES: dict[str, dict] = {
+    # Filières MP / MPI (corpus historique).
     "maths a": {"sousdossier": "x-ens_mp_maths_{annee}", "code": "MATHS_A", "mpmpi": True},
     "maths b": {"sousdossier": "x-ens_mp_maths_{annee}", "code": "MATHS_B", "mpmpi": True},
     "physique": {"sousdossier": "x_mp_physique", "code": "PHYSIQUE", "mpmpi": False},
     "informatique a": {"sousdossier": "x_mp_info", "code": "INFO_A", "mpmpi": True},
+    "physique et si": {
+        "sousdossier": "x_mp_phys-si",
+        "code": "PHYS_SI",
+        "mpmpi": False,
+        "prefixe": "MP",
+    },
+    # Informatique B : épreuve commune aux filières MP, PC et PSI.
+    "informatique b": {
+        "sousdossier": "x_info-b",
+        "code": "INFO_B",
+        "mpmpi": False,
+        "prefixe": "MP-PC-PSI",
+    },
+    "informatique c": {
+        "sousdossier": "x_mpi_info",
+        "code": "INFO_C",
+        "mpmpi": False,
+        "prefixe": "MPI",
+    },
+    "physique mpi": {
+        "sousdossier": "x_mpi_physique",
+        "code": "PHYSIQUE",
+        "mpmpi": False,
+        "prefixe": "MPI",
+    },
+    # Filière PC (nommage repris des dossiers 2025 déjà présents sur disque).
+    "maths pc": {
+        "sousdossier": "x-ens_pc_maths_{annee}",
+        "code": "MATHS",
+        "mpmpi": False,
+        "prefixe": "PC",
+    },
+    "physique a": {
+        "sousdossier": "x-ens_pc_physique_{annee}",
+        "code": "PHYSIQUE_A",
+        "mpmpi": False,
+        "prefixe": "PC",
+        "suffixe": "",
+    },
+    "physique b": {
+        "sousdossier": "x-ens_pc_physique_{annee}",
+        "code": "PHYSIQUE_B",
+        "mpmpi": False,
+        "prefixe": "PC",
+        "suffixe": "",
+    },
+    "chimie a": {
+        "sousdossier": "x-ens_pc_chimie_{annee}",
+        "code": "CHIMIE_A",
+        "mpmpi": False,
+        "prefixe": "PC",
+        "suffixe": "",
+    },
 }
 
 # Première année couverte par le corpus (pour énumérer les annales antérieures).
@@ -73,10 +130,11 @@ def chemins_epreuve(matiere: str, annee: int) -> ExamPaths:
     """Chemins (sujet, rapport) d'une épreuve donnée — existants ou non."""
     spec = _spec(matiere)
     sousdossier = spec["sousdossier"].format(annee=annee)
-    pfx = _prefixe(annee, spec["mpmpi"])
+    pfx = spec.get("prefixe") or _prefixe(annee, spec["mpmpi"])
+    sfx = spec.get("suffixe", "_X")
     base = config.ANNALES_DIR / sousdossier
-    sujet = base / f"{annee}_{pfx}_SUJET_{spec['code']}_X.pdf"
-    rapport = base / f"{annee}_{pfx}_RAPPORT_{spec['code']}_X.pdf"
+    sujet = base / f"{annee}_{pfx}_SUJET_{spec['code']}{sfx}.pdf"
+    rapport = base / f"{annee}_{pfx}_RAPPORT_{spec['code']}{sfx}.pdf"
     return ExamPaths(annee, sujet, rapport)
 
 

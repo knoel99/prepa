@@ -28,6 +28,22 @@ _MATIERE_CODE = {
     "info": "info",
     "informatique": "info",
     "informatique a": "info",
+    # Info B est l'épreuve de tronc commun MP-PC-PSI : son programme n'est pas
+    # l'option informatique de la MP mais le tronc commun (fichier `info-tc`).
+    "informatique b": "info-tc",
+    "informatique c": "info",
+    "chimie": "chimie",
+}
+
+# Niveaux de programme (sup, spé) par filière — les fichiers sont nommés
+# `programme_<niveau>_<matiere>[_2021].pdf`. Repli MPSI/MP pour toute filière inconnue,
+# et repli filière par filière dans `programme_pour_annee` quand un niveau manque.
+_FILIERE_NIVEAUX = {
+    "MP": ("mpsi", "mp"),
+    "MPI": ("mp2i", "mpi"),
+    "PC": ("pcsi", "pc"),
+    "PSI": ("pcsi", "psi"),
+    "MP-PC-PSI": ("mpsi", "mp"),
 }
 
 
@@ -63,11 +79,14 @@ def programme_pour_annee(annee: int, matiere: str = "maths", filiere: str = "MP"
     """
     code = _normaliser_matiere(matiere)
     year2021 = annee > config.MILLESIME_BASCULE
+    niveaux = _FILIERE_NIVEAUX.get(filiere.strip().upper(), ("mpsi", "mp"))
     programmes: list[Path] = []
-    for level in ("mpsi", "mp"):
+    for level, repli in zip(niveaux, ("mpsi", "mp"), strict=True):
         p = _resoudre(level, code, year2021)
         if p is None and year2021:
-            p = _resoudre(level, code, False)  # repli 2013
+            p = _resoudre(level, code, False)  # repli millésime 2013
+        if p is None and level != repli:
+            p = _resoudre(repli, code, year2021)  # repli filière (MP fait foi)
         if p is not None:
             programmes.append(p)
     return programmes

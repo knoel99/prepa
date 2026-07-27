@@ -1,0 +1,224 @@
+![Logo of the French Republic, featuring the tricolor flag and the motto 'Liberté • Égalité • Fraternité' and 'RÉPUBLIQUE FRANÇAISE'.]()
+
+# Classes préparatoires aux grandes écoles
+
+## Filière scientifique
+
+Voies Mathématiques, physique et sciences de l'ingénieur (MPSI), Physique, chimie et sciences de l'ingénieur (PCSI), Physique, technologie et sciences de l'ingénieur (PTSI), Mathématiques et physique (MP), Physique et chimie (PC), Physique et sciences de l'ingénieur (PSI), Physique et technologie (PT)
+
+## Annexe
+
+### Programme d'informatique commune
+
+© Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
+http://www.enseignementsup-recherche.gouv.fr
+
+Informatique – Filières MP, PC, PSI, PT
+
+# Programme d'informatique
+Filières MP, PC, PSI, PT
+Tronc commun
+Première et deuxième années
+
+© Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
+https://www.enseignementsup-recherche.gouv.fr
+
+Informatique — Filières MP, PC, PSI, PT
+1/10
+
+# Table des matières
+
+[tbl-0.md](tbl-0.md)
+
+© Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
+https://www.enseignementsup-recherche.gouv.fr
+
+Informatique — Filières MP, PC, PSI, PT
+2/10
+
+## Introduction au programme
+
+**Les objectifs du programme** Le programme d'informatique de MPSI, PCSI, PTSI, MP, PC, PSI et PT s'inscrit en continuité en amont avec les programmes rénovés du lycée, et en aval avec les enseignements dispensés dans les grandes écoles, et plus généralement les poursuites d'études universitaires. Il a pour objectif la formation de futurs ingénieures et ingénieurs, enseignantes et enseignants, chercheuses et chercheurs et avant tout des personnes informées, capables de gouverner leur vie professionnelle et citoyenne nourrie par les pratiques de la démarche scientifique, en pleine connaissance et maîtrise des techniques et des enjeux de l'informatique.
+
+Le présent programme a pour ambition de poser les bases d'un enseignement cohérent et mesuré d'une science informatique encore jeune et dont les manifestations technologiques connaissent des cycles d'obsolescence rapide. On garde donc à l'esprit :
+
+- de privilégier la présentation de concepts fondamentaux pérennes sans s'attacher outre mesure à la description de technologies, protocoles ou normes actuels;
+- de donner aux futurs diplômées et diplômés les moyens de réussir dans un domaine en mutation rapide et dont les technologies qui en sont issues peuvent sauter brutalement d'un paradigme à un autre très différent;
+- de préparer les étudiantes et étudiants à tout un panel de professions et de situations de la vie professionnelle qui les amène à remplir tour à tour une mission d'expertise, de création ou d'invention, de prescription de méthodes ou de techniques, de contrôle critique des choix opérés ou encore de décision en interaction avec des spécialistes;
+- que les concepts à enseigner sont les mêmes dans toutes les filières mais que le professeur ou la professeure d'informatique de chaque classe peut adapter la façon de les transmettre et les exemples concrets sur lesquels il ou elle s'appuie au profil de ses étudiantes et étudiants et aux autres enseignements qu'ils suivent.
+
+**Compétences visées** Ce programme vise à développer les six grandes compétences suivantes :
+
+**analyser et modéliser** un problème ou une situation, notamment en utilisant les objets conceptuels de l'informatique pertinents (table relationnelle, graphe, dictionnaire, etc.);
+
+**imaginer et concevoir une solution**, décomposer en blocs, se ramener à des sous-problèmes simples et indépendants, adopter une stratégie appropriée, décrire une démarche, un algorithme ou une structure de données permettant de résoudre le problème;
+
+**décrire et spécifier** les caractéristiques d'un processus, les données d'un problème, ou celles manipulées par un algorithme ou une fonction;
+
+**mettre en œuvre une solution**, par la traduction d'un algorithme ou d'une structure de données dans un langage de programmation ou un langage de requête;
+
+**justifier et critiquer une solution**, que ce soit en démontrant un algorithme par une preuve mathématique ou en développant des processus d'évaluation, de contrôle, de validation d'un code que l'on a produit;
+
+**communiquer à l'écrit ou à l'oral**, présenter des travaux informatiques, une problématique et sa solution; défendre ses choix; documenter sa production et son implémentation.
+
+La pratique régulière de la résolution de problèmes par une approche algorithmique et des activités de programmation qui en résultent constitue un aspect essentiel de l'apprentissage de l'informatique. Les exemples ou les exercices d'application peuvent être choisis au sein de l'informatique elle-même ou en lien avec d'autres champs disciplinaires.
+
+**Sur les partis pris par le programme** Ce programme impose aussi souvent que possible des choix de vocabulaire ou de notation de certaines notions. Les choix opérés ne présumant pas la supériorité de l'option retenue. Ils ont été précisés dans l'unique but d'aligner les pratiques d'une classe à une autre et d'éviter l'introduction de longues définitions récapitulatives préliminaires à un exercice ou un problème. De même, ce programme nomme aussi souvent que possible l'un des algorithmes possibles parmi les classiques qui répondent à un problème donné. Là encore, le programme ne défend pas la prééminence d'un algorithme ou d'une méthode par rapport à un autre mais il invite à faire bien plutôt que beaucoup.
+
+© Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
+https://www.enseignementsup-recherche.gouv.fr
+
+Informatique — Filières MP, PC, PSI, PT
+3/10
+
+**Sur les langages et la programmation** L'enseignement du présent programme repose sur un langage de manipulation de données (SQL) ainsi que le langage de programmation Python, pour lequel une annexe liste de façon limitative les éléments qui sont exigibles des étudiants ainsi que ceux auxquels les étudiants sont familiarisés et qui peuvent être attendus à condition qu'ils soient accompagnés d'une documentation. La poursuite de l'apprentissage du langage Python est vue en particulier par les étudiants pour adopter immédiatement une bonne discipline de programmation tout en se concentrant sur le noyau du langage plutôt que sur une API pléthorique.
+
+**Mode d'emploi** Ce programme a été rédigé par semestre pour assurer une certaine homogénéité de la formation. Le premier semestre permet d'asseoir les bases de programmation vues au lycée et les concepts associés. L'organisation de la progression au sein des semestres relève de la responsabilité pédagogique de la professeure ou du professeur et le tissage de liens entre les thèmes contribue à la valeur de son enseignement. Les notions étudiées lors d'un semestre précédent sont régulièrement revisitées tout au long des deux années d'enseignement.
+
+© Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
+https://www.enseignementsup-recherche.gouv.fr
+
+Informatique — Filières MP, PC, PSI, PT
+4/10
+
+# 1 Programme du premier semestre
+
+Les séances de travaux pratiques du premier semestre poursuivent les objectifs suivants :
+
+- consolider l'apprentissage de la programmation en langage Python qui a été entrepris dans les classes du lycée;
+- mettre en place un environnement de travail;
+- mettre en place une discipline de programmation : spécification précise des fonctions et programmes, annotations et commentaires, jeux de tests;
+- introduire les premiers éléments de complexité des algorithmes : on ne présente que l'estimation asymptotique du coût dans le cas le pire;
+- introduire des outils de validation : variants et invariants.
+
+Le tableau ci-dessous présente les thèmes qui sont abordés lors de ces séances, et, en colonne de droite, une liste, sans aucun caractère impératif, d'exemples d'activités qui peuvent être proposées aux étudiants. L'ordre de ces thèmes n'est pas impératif.
+
+Aucune connaissance relative aux modules éventuellement rencontrés lors de ces séances n'est exigible des étudiants.
+
+[tbl-1.md](tbl-1.md)
+
+© Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
+https://www.enseignementsup-recherche.gouv.fr
+
+Informatique — Filières MP, PC, PSI, PT
+5/10
+
+## 2 Programme du second semestre
+
+### 2.1 Méthodes de programmation et analyse des algorithmes
+
+On formalise par des leçons et travaux pratiques le travail entrepris au premier semestre concernant la discipline et les méthodes de programmation.
+
+Même si on ne prouve pas systématiquement tous les algorithmes, on dégage l'idée qu'un algorithme doit se prouver et que sa programmation doit se tester.
+
+[tbl-2.md](tbl-2.md)
+
+### 2.2 Représentation des nombres
+
+On présente sans formalisation théorique les enjeux de la représentation en mémoire des nombres. Ces notions permettent d'expliquer certaines difficultés rencontrées et précautions à prendre lors de la programmation ou de l'utilisation d'algorithmes de calcul numérique dans les disciplines qui y recourent.
+
+[tbl-3.md](tbl-3.md)
+
+© Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
+https://www.enseignementsup-recherche.gouv.fr
+
+Informatique — Filières MP, PC, PSI, PT
+6/10
+
+[tbl-4.md](tbl-4.md)
+
+### 2.3 Bases des graphes, plus courts chemins
+
+Il s'agit de définir le modèle des graphes, leurs représentations et leurs manipulations.
+
+On s'efforce de mettre en avant des applications importantes et si possible modernes : réseau de transport, graphe du web, réseaux sociaux, bio-informatique. On précise autant que possible la taille typique de tels graphes.
+
+[tbl-5.md](tbl-5.md)
+
+© Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
+https://www.enseignementsup-recherche.gouv.fr
+
+Informatique — Filières MP, PC, PSI, PT
+7/10
+
+### 3 Programme du troisième semestre
+
+#### 3.1 Bases de données
+
+On se limite volontairement à une description applicative des bases de données en langage SQL. Il s'agit de permettre d'interroger une base présentant des données à travers plusieurs relations. On ne présente pas l'algèbre relationnelle ni le calcul relationnel.
+
+[tbl-6.md](tbl-6.md)
+
+© Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
+https://www.enseignementsup-recherche.gouv.fr
+
+Informatique — Filières MP, PC, PSI, PT
+8/10
+
+### 3.2 Dictionnaires et programmation dynamique
+
+Les dictionnaires sont utilisés en boîte noire dès la première année ; les principes de leur fonctionnement sont présentés en deuxième année. Ils peuvent être utilisés afin de mettre en mémoire des résultats intermédiaires quand on implémente une stratégie d'optimisation par programmation dynamique.
+
+[tbl-7.md](tbl-7.md)
+
+### 3.3 Algorithmique pour l'intelligence artificielle et l'étude des jeux
+
+Cette partie permet notamment de revisiter les notions de programmation et de représentation de données par un graphe, qui sont vues en première année, en les appliquant à des enjeux contemporains.
+
+[tbl-8.md](tbl-8.md)
+
+© Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
+https://www.enseignementsup-recherche.gouv.fr
+
+Informatique — Filières MP, PC, PSI, PT
+9/10
+
+## A Langage Python
+
+Cette annexe liste limitativement les éléments du langage Python (version 3 ou supérieure) dont la connaissance est exigible des étudiants. Aucun concept sous-jacent n'est exigible au titre de la présente annexe.
+
+Aucune connaissance sur un module particulier n'est exigible des étudiants.
+
+Toute utilisation d'autres éléments du langage que ceux que liste cette annexe, ou d'une fonction d'un module, doit obligatoirement être accompagnée de la documentation utile, sans que puisse être attendue une quelconque maîtrise par les étudiants de ces éléments.
+
+### Traits généraux
+
+- Typage dynamique : l'interpréteur détermine le type à la volée lors de l'exécution du code.
+- Principe d'indentation.
+- Portée lexicale : lorsqu'une expression fait référence à une variable à l'intérieur d'une fonction, Python cherche la valeur définie à l'intérieur de la fonction et à défaut la valeur dans l'espace global du module.
+- Appel de fonction par valeur : l'exécution de $f(x)$ évalue d'abord $x$ puis exécute $f$ avec la valeur calculée.
+
+### Types de base
+
+- Opérations sur les entiers (int) : +, -, *, //, **, % avec des opérandes positifs.
+- Opérations sur les flottants (float) : +, -, *, /, **.
+- Opérations sur les booléens (bool) : not, or, and (et leur caractère paresseux).
+- Comparaisons ==, !=, <, >, <=, >=.
+
+### Types structurés
+
+- Structures indicées immuables (chaînes, tuples) : len, accès par indice positif valide, concaténation +, répétition *, tranche.
+- Listes : création par compréhension [e for x in s], par [e] * n, par append successifs; len, accès par indice positif valide; concaténation +, extraction de tranche, copie (y compris son caractère superficiel); pop en dernière position.
+- Dictionnaires : création {c₁ : v₁, ..., cₙ : vₙ}, accès, insertion, présence d'une clé k in d, len, copy.
+
+### Structures de contrôle
+
+- Instruction d'affectation avec =. Dépaquetage de tuples.
+- Instruction conditionnelle : if, elif, else.
+- Boucle while (sans else), break, return dans un corps de boucle.
+- Boucle for (sans else) et itération sur range (a, b), une chaîne, un tuple, une liste, un dictionnaire au travers des méthodes keys et items.
+- Définition d'une fonction def f(p₁, ..., pₙ), return.
+
+### Divers
+
+- Introduction d'un commentaire avec #.
+- Utilisation simple de print, sans paramètre facultatif.
+- Importation de modules avec import module, import module as alias, from module import f, g, ...
+- Manipulation de fichiers texte (la documentation utile de ces fonctions doit être rappelée; tout problème relatif aux encodages est éludé) : open, read, readline, readlines, split, write, close.
+- Assertion : assert (sans message d'erreur).
+
+© Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
+https://www.enseignementsup-recherche.gouv.fr
+
+Informatique — Filières MP, PC, PSI, PT
+10/10

@@ -104,6 +104,8 @@ def generate_copy(
     effort: str = "high",
     documents: list[Document] | None = None,
     brut: bool = False,
+    style: str = "concours",
+    format: str = "md",
 ) -> GeneratedCopy:
     """Génère une copie IA et la renvoie en mémoire — sans écrire le moindre fichier.
 
@@ -122,8 +124,10 @@ def generate_copy(
         instructions = prompts.BRUT_PROMPT
         docs = [Document("sujet", f"Sujet — {epreuve.matiere} {epreuve.annee}", epreuve.sujet)]
     else:
-        system = prompts.system_prompt(epreuve.concours, epreuve.matiere, epreuve.filiere)
-        instructions = prompts.user_instructions()
+        system = prompts.system_prompt(
+            epreuve.concours, epreuve.matiere, epreuve.filiere, style=style, format=format
+        )
+        instructions = prompts.user_instructions(style=style)
         docs = documents if documents is not None else epreuve.documents()
 
     print(f"[{provider.name}] modèle={provider.model} effort={effort} — {epreuve.slug()}…")
@@ -148,6 +152,8 @@ def produce_copy(
     suffixe: str = "",
     documents: list[Document] | None = None,
     brut: bool = False,
+    style: str = "concours",
+    format: str = "md",
 ) -> Path:
     """Génère la copie IA d'une épreuve. Écrit la copie et l'audit. Renvoie la copie.
 
@@ -167,6 +173,8 @@ def produce_copy(
         effort=effort,
         documents=documents,
         brut=brut,
+        style=style,
+        format=format,
     )
     texte = gen.texte
     analyse = gen.analyse
@@ -179,8 +187,17 @@ def produce_copy(
 
     config.COPIES_DIR.mkdir(parents=True, exist_ok=True)
     slug = epreuve.slug()
-    sortie = config.COPIES_DIR / f"copie_{slug}_{nom}.md"
-    sortie.write_text(copie or texte, encoding="utf-8")
+    if format == "latex":
+        from .latex import compiler, document_complet
+
+        sortie = config.COPIES_DIR / f"copie_{slug}_{nom}.tex"
+        sortie.write_text(document_complet(copie or texte), encoding="utf-8")
+        pdf = compiler(sortie)
+        if pdf is not None:
+            print(f"[{nom}] PDF : {pdf}")
+    else:
+        sortie = config.COPIES_DIR / f"copie_{slug}_{nom}.md"
+        sortie.write_text(copie or texte, encoding="utf-8")
     # En mode brut, le modèle ne pose pas de balises : le texte intégral EST la copie.
     if not copie and not brut:
         print(f"[{nom}] Balise <copie> introuvable : réponse brute écrite.")

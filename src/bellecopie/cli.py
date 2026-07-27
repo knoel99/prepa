@@ -70,7 +70,24 @@ def _copie(argv: list[str]) -> int:
     p.add_argument("--effort", default="high", choices=["low", "medium", "high", "xhigh", "max"])
     p.add_argument("--max-tokens", type=int, default=128_000)
     p.add_argument("--suffixe", default="")
+    p.add_argument(
+        "--style",
+        default="concours",
+        choices=["concours", "cours"],
+        help="concours = corrigé style copie de concours (défaut) ; "
+        "cours = corrigé de cours détaillé et didactique",
+    )
+    p.add_argument(
+        "--format",
+        default="md",
+        choices=["md", "latex"],
+        help="md = Markdown (défaut) ; latex = document LaTeX complet avec schémas TikZ, "
+        "compilé en PDF dans la foulée",
+    )
     args = p.parse_args(argv)
+    # Le style « cours » écrit dans des fichiers distincts (suffixe _cours) pour ne pas
+    # écraser la version concours de la même épreuve.
+    style_suf = "_cours" if args.style == "cours" else ""
 
     # Mode niveau : tout est résolu via le corpus (échelle de connaissance du benchmark).
     if args.niveau:
@@ -82,7 +99,7 @@ def _copie(argv: list[str]) -> int:
         if args.niveau == "jury" and (ep.rapport is None or not ep.rapport.exists()):
             print(f"  [skip] rapport manquant pour le niveau « jury » : {ep.rapport}")
             return 0
-        suf = args.suffixe or f"_{args.niveau}"
+        suf = (args.suffixe or f"_{args.niveau}") + style_suf
         produce_copy(
             ep,
             provider_name=args.provider,
@@ -91,6 +108,8 @@ def _copie(argv: list[str]) -> int:
             suffixe=suf,
             documents=plan.documents,
             brut=plan.brut,
+            style=args.style,
+            format=args.format,
         )
         return 0
 
@@ -124,7 +143,9 @@ def _copie(argv: list[str]) -> int:
         provider_name=args.provider,
         max_tokens=args.max_tokens,
         effort=args.effort,
-        suffixe=args.suffixe,
+        suffixe=args.suffixe + style_suf,
+        style=args.style,
+        format=args.format,
     )
     return 0
 

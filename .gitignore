@@ -227,6 +227,7 @@ __marimo__/
 /data/sources/annales/**/*.md
 /data/generated/copies/*.md
 /data/generated/copies/*.pdf
+/data/generated/copies/*.tex
 /data/generated/copies/*.json
 /data/generated/copies/*.jsonl
 # Repli legacy (avant renommage corriges/ → copies/)
