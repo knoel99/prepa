@@ -16,7 +16,7 @@
 
 ## 1. Verdict global
 
-Neuf des douze corrigés sont publiables après des retouches ponctuelles ; trois ne le sont pas en l'état — **Chimie A PC** (une dizaine de questions du problème 2 sont fausses parce que les figures 7 à 14 n'ont pas été lues), **Informatique B** (la requête SQL de la Q16, seule réponse à la question terminale, est rejetée par tout moteur) et **Physique/SI X-ESPCI** (la Q27, un « montrer que », n'est pas démontrée). Le fond mathématique et numérique est, partout ailleurs, exact et intégralement couvert : aucune question esquivée sur les douze sujets, applications numériques vérifiées, et deux détections remarquables d'erreurs dans les énoncés eux-mêmes. Le défaut le plus systématique n'est pas scientifique mais éditorial : les 280 mentions « Le rapport ne commente pas cette question », qui contredisent l'avertissement liminaire de chaque document et affirment une confrontation à un rapport 2026 qui n'existe pas.
+Neuf des douze corrigés sont publiables après des retouches ponctuelles ; trois ne le sont pas en l'état — **Chimie A PC** (une dizaine de questions du problème 2 sont fausses parce que les figures 7 à 14 n'ont pas été lues), **Informatique B** (la requête SQL de la Q16, seule réponse à la question terminale, est rejetée par tout moteur) et **Physique/SI X-ESPCI** (la Q27, un « montrer que », n'est pas démontrée). Le fond mathématique et numérique est, partout ailleurs, exact et intégralement couvert : aucune question esquivée sur les douze sujets, applications numériques vérifiées, et deux détections remarquables d'erreurs dans les énoncés eux-mêmes. Le défaut le plus systématique n'est pas scientifique mais éditorial : les 311 mentions « Le rapport ne commente pas cette question », qui contredisent l'avertissement liminaire de chaque document et affirment une confrontation à un rapport 2026 qui n'existe pas.
 
 ## 2. Défauts à corriger en priorité
 
@@ -82,7 +82,7 @@ Le terme −Eα₃ de la forme (54) imposée est purement omis, E jamais identif
 - *Chimie Q47 et Q59* : « l'acétonide, labile en milieu acide (pH ⩽ 1 d'après la banque de données) » — l'acétonide ne figure pas dans la banque du sujet, qui ne liste que −CHO, −Ac, −Bn, −TMS, −TBS, −PMB.
 - *Chimie Q59* : déprotection d'un PMB qui a déjà été retiré en 9→10, et ouverture d'un acétonide que la cible conserve.
 
-**13. Scories éditoriales, sur onze des douze documents** (Maths B en est exempt). 280 occurrences de « Le rapport ne commente pas cette question » / « Le rapport n'est pas fourni », en contradiction frontale avec l'encadré liminaire de chaque corrigé (« aucun rapport de jury n'a été fourni ») et affirmant une connaissance d'un rapport 2026 qui ne paraîtra pas avant l'automne. À supprimer, pas à reformuler. Les « Cartes stratégiques » liminaires sont à revoir aussi : celle de Maths A désigne « les gisements de points sûrs » et cartographie les questions rentables, ce qui est exactement le comportement que l'énoncé 2026 et trois rapports consécutifs dénoncent sous le nom de « grappillage ».
+**13. Scories éditoriales, sur les douze documents.** 311 occurrences de « Le rapport ne commente pas cette question » / « Le rapport n'est pas fourni », en contradiction frontale avec l'encadré liminaire de chaque corrigé (« aucun rapport de jury n'a été fourni ») et affirmant une connaissance d'un rapport 2026 qui ne paraîtra pas avant l'automne. À supprimer, pas à reformuler. Les « Cartes stratégiques » liminaires sont à revoir aussi : celle de Maths A désigne « les gisements de points sûrs » et cartographie les questions rentables, ce qui est exactement le comportement que l'énoncé 2026 et trois rapports consécutifs dénoncent sous le nom de « grappillage ».
 
 ## 3. Attentes du jury mal respectées
 
@@ -117,3 +117,55 @@ Le terme −Eα₃ de la forme (54) imposée est purement omis, E jamais identif
 **Les passages exemplaires à conserver tels quels** : l'invariant de I.5(b) en Info A (c'est la norme que le reste du document aurait dû tenir) ; les preuves difficiles d'Info C (Q9 mise à part pour le hors-programme, puis Q19, Q21, Q23, Q24) et son contre-exemple à trois états en Q12 ; les parties I et II d'Info B ; tout le problème 1 de Chimie A (K° ≈ 1,5·10², DCO 492/504 = 97,6 %, DBO∞ = 200 mg·L⁻¹, Ea = 92 et 86 kJ·mol⁻¹) et surtout l'analyse RMN Q48-49, conforme point par point à ce que réclame le rapport 2025 ; toute la partie Physique de X-ESPCI SI (dispersion, L1/L4/L5, seuil 27μ_T(1−μ_T) ⩽ 1 sous forme fermée) ; les 34 questions de Maths A hors les trois emprunts et les deux passages fautifs ; la remarque de Physique MPI Q35 sur l'écart entre l'énoncé et la mesure réelle de DART, exacte et bienvenue.
 
 **Le périmètre programme est propre là où on l'attendait le moins** : Physique MP (56 questions, zéro hors-programme relevé), Physique MPI (zéro), Physique/SI X-ESPCI (zéro), Physique A PC (à deux glissements mineurs près).
+
+## 5. Suites données — corrections appliquées le 27 juillet 2026
+
+Tous les défauts ci-dessus ont été corrigés dans les `.tex`, et les douze PDF recompilés
+(193 pages, 74 figures, aucun débordement de page, `make ci` verte).
+
+**Les trois bloquants.**
+- *Chimie A PC* — Q35 à 38 et Q50 à 59 réécrites à partir des figures 7 à 14, désormais lues.
+  Le paquet `chemfig` a été ajouté à ce document : les structures et le mécanisme
+  d'aldolisation sont **dessinés**, ce que le rapport 2025 exige. Q37 : $N=8$ ; Q38 :
+  $(18R,19R)$, $E$ ; Q51 : réduction de Luche ; Q54 : les deux cations vinylique et allylique
+  tracés ; Q56 : isomérie $Z/E$, pas de carbone asymétrique ; Q57–59 : séquences reconstruites
+  (Red-Al, MnO₂, aldolisation ; MsCl/DBU ; TBAF puis DMP).
+- *Informatique B* — Q16 reformulée en **récursion linéaire** (propagation des chemins
+  étiquetés, comparaison des ensembles par `EXCEPT`/`NOT EXISTS`), avec invariant d'itération
+  et preuve de terminaison. La requête a été **exécutée sur SQLite 3.45.1** : elle passe et
+  répond correctement sur quatre graphes de test, là où l'ancienne était rejetée
+  (« multiple references to recursive table »).
+- *Physique/SI* — Q26/Q27 refaites en isolant le solide 2 **seul** en O₂, avec le produit
+  vectoriel $\overrightarrow{O_2O_3}\wedge m_3\vec a(G_3)$ écrit en toutes lettres : on
+  aboutit au gabarit (54) complet, terme $-E\alpha_3$ compris, avec $E=K_3$. Q19 : les
+  liaisons équivalentes redessinées en **pivot** d'axe $(J_iI_i)$.
+
+**Les six hors-programme** ont tous été traités : démonstration ajoutée (unicité de la racine
+carrée hermitienne positive en Maths A ; théorèmes des parenthèses et du chemin blanc en
+Info C), ou bascule sur la voie au programme (argument élémentaire pour $\partial S\neq\emptyset$
+et pour $\mathrm{Sp}(A^*A)=\mathrm{Sp}(AA^*)$ ; rédaction en $\varepsilon$ à la place de
+liminf/limsup en Maths PC et Maths B ; argument d'homogénéité à la place du laplacien
+sphérique en Physique A ; `downto`/`incr`/`decr` remplacés en Info A).
+
+**Les défauts ponctuels** : signe de Physique MP Q56, contradiction Q52, Q45 rendue à la
+question qu'elle traite, ordre de grandeur de $D$ en Q34 ; sens de l'arc et bilan de quantité
+de mouvement en Physique MPI, arrondi de Q2/Q3 recalé, notations définies et collision
+$r_{\max}$ levée ; largeur à mi-hauteur en Physique A Q20 ; cas dégénéré de Physique B Q13.4,
+$\nu=+1$ en Q19, hermiticité en Q32, motif de période 4 en Q21 ; auto-contradictions de
+Maths A Q6 et Q16 ; signe de la similitude et valeur frontière en Maths B ; spécification de
+`Found` en Info C Q11 ; justification de Q14 en Info B ; lecture de la figure 6 en SI Q29 et
+des courbes COT en Chimie Q33-34.
+
+**Le systématique** : les 311 scories supprimées, et un avertissement liminaire unique et
+exact posé sur les douze documents (le rapport 2026 paraît à l'automne ; ces documents sont
+des *copies IA*, pas des corrigés du jury). Les « cartes stratégiques » de Maths A et Info A,
+qui cartographiaient les questions rentables, ont été remplacées par une note de lecture qui
+dit l'inverse. Les figures de Physique MP Q39/Q52/Q55 portent désormais axes nommés, échelles
+et instants remarquables ; celle de Q52 a été retracée en vraie modulation de fréquence (la
+phase précédente contenait un terme parasite qui inversait la densité des oscillations).
+
+**Non corrigé, et assumé** : la numérotation des lignes de code d'Informatique A. Le rapport
+2024 demande que les analyses renvoient aux numéros de ligne ; le faire imposerait de
+remplacer `verbatim` par `listings` dans le préambule imposé de tous les corrigés. Les deux
+analyses réellement lacunaires (II.3(b) et II.4) ont en revanche été rédigées en récurrences
+complètes, avec cas de base et hérédité.

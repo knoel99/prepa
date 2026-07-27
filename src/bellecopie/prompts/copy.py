@@ -272,7 +272,10 @@ PREAMBULE_LATEX = r"""\documentclass[11pt,a4paper]{article}
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\K}{\mathbb{K}}
 \newcommand{\dd}{\mathrm{d}}
-\setlength{\parskip}{0.4em}"""
+\setlength{\parskip}{0.4em}
+% Les copies enchaînent de longues suites de math en ligne, insécables : sans marge de
+% dégagement, TeX préfère déborder dans la marge plutôt que couper la ligne.
+\setlength{\emergencystretch}{3em}"""
 
 _FORMAT_LATEX = (
     r"""<format_de_sortie_latex>
