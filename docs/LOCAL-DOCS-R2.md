@@ -37,8 +37,7 @@ servies : `.pdf`, `.md`, `.markdown` (casse ignorée pour l'extension, conservé
 dans la clé). Toute autre forme répond **404**, comme un objet absent — la
 réponse ne distingue pas une clé interdite d'un fichier manquant.
 
-Convention recommandée (le store accepte tout autre relatif valide ; il ne
-renomme pas le corpus historique du moteur) :
+Arbre publié (c'est aussi ce que sert `GET /api/catalog/documents/<clé>`) :
 
 ```
 annales/<slug>/sujet.pdf
@@ -51,11 +50,11 @@ programmes/<nom>.pdf
 programmes/<nom>.md
 ```
 
-`<slug>` est celui d'`ExamContext` (`x-ens_mp_maths-a_2022`). Pour publier
-l'arbre déjà rangé par le moteur, pointer la racine sur `data/sources` et
-utiliser les clés du manifeste (`annales/<dossier>/<fichier>.pdf`), ou sur
-`data` (`sources/annales/...`, `generated/copies/...`). `sync_docs_to_r2`
-recopie l'arbre tel quel.
+`<slug>` est celui d'`ExamContext` (`x-ens_mp_maths-a_2022`), produit par
+`bellecopie.corpus.index.slug`. Le store accepte tout autre relatif valide ;
+`sync_docs_to_r2 --canonique` écrit **cet** arbre, sans renommer les fichiers
+sur le disque. Le mode miroir (sans `--canonique`) recopie un arbre déjà
+rangé ainsi, tel quel.
 
 Les liens symboliques qui sortent de la racine sont refusés. La commande de
 sync n'envoie pas les liens symboliques.
@@ -120,11 +119,83 @@ La base (SQLite en dev, Postgres en prod) garde les métadonnées d'épreuve,
 les URL de banque et le Markdown des copies (`GeneratedCopy.contenu`). Aucune
 colonne blob n'est ajoutée. La migration `0004` a supprimé `catalogue_document`.
 
-`python manage.py sync_docs_to_r2` envoie l'arbre local vers R2 (clés
-identiques, `Content-Type` selon l'extension). `--dry-run` n'ouvre pas de
-session et n'exige pas de secret. `--dir` choisit la racine (défaut :
-`BELLECOPIE_DOCUMENTS_DIR`). `--prefix` préfixe les clés. La commande cible
-toujours R2, quel que soit `DOCUMENT_STORAGE` (c'est le sélecteur de **lecture**).
+`python manage.py sync_docs_to_r2` envoie vers R2 (`Content-Type` selon
+l'extension). `--dry-run` n'ouvre pas de session et n'exige pas de secret.
+La commande cible toujours R2, quel que soit `DOCUMENT_STORAGE` (sélecteur
+de **lecture**, pas d'écriture).
+
+- `--canonique` — lit le corpus du moteur et le projette vers l'arbre
+  ci-dessus. C'est le mode de l'ingestion de production.
+- sans `--canonique` — miroir : `--dir` (défaut `BELLECOPIE_DOCUMENTS_DIR`)
+  est recopié tel quel. `--prefix` préfixe les clés dans les deux modes.
+
+## Correspondance corpus → clés
+
+`catalog/publication.py` (`sync_docs_to_r2 --canonique`) fait le lien. Les
+fichiers du moteur restent à leur place.
+
+| Fichier local | Clé R2 |
+|---|---|
+| `data/sources/annales/x-ens_mp_maths_<année>/<année>_MP_SUJET_MATHS_A_X.pdf` (et le `.md` jumeau OCR) | `annales/x-ens_mp_maths-a_<année>/sujet.pdf` et `…/sujet.md` |
+| le rapport du même dossier (`…_RAPPORT_…`) | `annales/x-ens_mp_maths-a_<année>/rapport.pdf` et `…/rapport.md` |
+| mêmes motifs pour les autres matières de `IDENTITES_ANNALES` (page de garde de `scripts/generer_corriges_2026.sh` : Maths B est `X`, pas `X-ENS`) | `annales/<slug>/sujet.*` et `…/rapport.*` |
+| `data/sources/annales/<slug>/{sujet,rapport}.{pdf,md}` déjà nommés ainsi (banques externes) | la même clé |
+| copie retenue dans `data/generated/copies/` | `copies/<slug>.md` ; `copies/<slug>.pdf` si un PDF jumeau existe |
+| `data/sources/programmes/<fichier>.md` (ou `.pdf`) | `programmes/<fichier>.md` |
+
+Une seule clé `copies/<slug>.*` par épreuve. S'il y a plusieurs fournisseurs,
+on publie le **corrigé** (rapport de jury injecté) plutôt qu'une copie IA,
+puis le fournisseur `opus`, puis l'ordre lexicographique du provider. Les
+autres runs restent en base (`GeneratedCopy`, une ligne par provider) via
+`ingest_catalog`. Un `.tex` n'est pas servi : seul son `.pdf` compilé part.
+`README.md`, les liens symboliques et les extensions hors PDF / Markdown
+ne partent pas.
+
+Le Markdown des copies **en base** n'est pas remplacé par cet envoi :
+`GeneratedCopy.contenu` continue d'être rempli par `ingest_catalog`.
+
+## Ingestion locale (WSL / ARTIK)
+
+L'ingestion **ne tourne pas sur Render**. Elle tourne sur la machine qui a
+le corpus (`data/sources`, `data/generated`) — le poste WSL (ARTIK). Depuis
+la racine du clone :
+
+```bash
+source .venv/bin/activate
+
+# Postgres Render : URL *externe* (dashboard → base → External Database URL).
+# L'hôte interne ne répond pas depuis WSL.
+export DATABASE_URL='postgres://…@….render.com/…'
+export DJANGO_DEBUG=true
+
+# Mêmes noms que sur le service API. Ne pas les committer.
+export R2_BUCKET_NAME='…'          # ou R2_BUCKET
+export R2_ENDPOINT='…'             # ou R2_ENDPOINT_URL ; sinon R2_ACCOUNT_ID suffit
+export R2_ACCESS_KEY_ID='…'
+export R2_SECRET_ACCESS_KEY='…'
+
+# Aperçu des clés, sans secret et sans écriture
+(cd apps/api && python manage.py sync_docs_to_r2 --canonique --dry-run)
+
+# Base (métadonnées + Markdown) puis blobs R2
+make pipeline-r2
+```
+
+Équivalent, depuis `apps/api` :
+
+```bash
+python manage.py migrate
+python manage.py ingest_catalog          # Markdown des copies → GeneratedCopy
+python manage.py ingest_annales          # Maths A : ExamContext + URL banque
+python manage.py sync_docs_to_r2 --canonique
+# ou, pour l'envoi seul : python manage.py ingest_documents --r2
+```
+
+`make pipeline` s'arrête à la base (SQLite locale ou `DATABASE_URL`). Il
+n'envoie rien à R2. `DOCUMENT_STORAGE` n'est pas requis pour l'envoi.
+
+Chaque commande est idempotente : relancer met à jour les lignes et
+réécrit les objets (put).
 
 ## Lancer en local
 
@@ -164,17 +235,26 @@ de les renommer) :
 | `R2_ACCESS_KEY_ID` | *(identique)* | clé d'accès |
 | `R2_SECRET_ACCESS_KEY` | *(identique)* | secret |
 
-À ajouter : `DOCUMENT_STORAGE=r2`. `R2_PRESIGN_TTL_SECONDS` reste optionnel
-(défaut 3600). Si un nom canonique et son alias sont tous les deux définis,
-le canonique l'emporte.
+À ajouter si ce n'est pas déjà fait : `DOCUMENT_STORAGE=r2`.
+`R2_PRESIGN_TTL_SECONDS` reste optionnel (défaut 3600). Si un nom canonique
+et son alias sont tous les deux définis, le canonique l'emporte.
 
-Puis, depuis une machine qui a l'arbre et les mêmes variables :
+### Ce que fait Render, et ce que fait la machine locale
 
-```bash
-cd apps/api && python manage.py sync_docs_to_r2
-```
+| | Machine locale (WSL) | Service Render |
+|---|---|---|
+| Lit les PDF et Markdown du disque | oui (`data/sources`, `data/generated`) | non : le disque du service n'a pas le corpus |
+| Écrit la base | oui, si `DATABASE_URL` est l'URL **externe** Postgres | au build : `migrate` puis `ingest_annales` (URL du manifeste, pas les copies) |
+| Envoie les blobs vers R2 | oui (`make pipeline-r2`) | non |
+| Sert `GET /api/catalog/documents/<clé>` | disque si `DOCUMENT_STORAGE=local` | R2, car `DOCUMENT_STORAGE=r2` |
 
-Sans ces variables, laisser `DOCUMENT_STORAGE` absent ou `local` : l'API
+Le build Render ne peuple pas les copies ni le bucket. Après un Postgres
+vide, lancer `make pipeline-r2` depuis WSL : `ingest_annales` rafraîchit
+les lignes V1 (idempotent), `ingest_catalog` ajoute le Markdown,
+`sync_docs_to_r2 --canonique` remplit le bucket. Le site lit ensuite la
+base et R2 ; il n'a pas besoin du disque de la machine locale.
+
+Sans les variables R2, laisser `DOCUMENT_STORAGE` absent ou `local` : l'API
 démarre, les clés fichier répondent 404, le catalogue (URL banque + copies en
 base) continue de répondre.
 
@@ -183,5 +263,5 @@ base) continue de répondre.
 - Front Next (`apps/web`) : aucune route ni composant nouveau.
 - Upload par un visiteur, comptes, URLs signées côté navigateur au-delà du 302.
 - Réintroduction du modèle `Document` ou d'un `BinaryField` PDF.
-- Renommage automatique du corpus moteur vers la convention `<slug>`.
+- Renommage des fichiers du moteur sur le disque (la projection ne vaut qu'à l'envoi).
 - Bucket R2 réel dans la CI : tests locaux + client S3 simulé.
