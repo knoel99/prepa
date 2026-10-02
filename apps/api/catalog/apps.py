@@ -7,3 +7,6 @@ class CatalogConfig(AppConfig):
     default_auto_field = "django.db.models.BigAutoField"
     name = "catalog"
     verbose_name = "Catalogue d'annales et copies IA"
+
+    def ready(self) -> None:
+        from . import checks  # noqa: F401

@@ -113,6 +113,7 @@ make ci        # reproduit la CI GitHub Actions : ruff + pytest + tests Django +
 | [`docs/BAREME.md`](docs/BAREME.md) | Grille de notation 6+1 critères /20 |
 | [`docs/BILAN.md`](docs/BILAN.md) | Synthèse des campagnes |
 | [`apps/api/README.md`](apps/api/README.md) | API de consultation Django |
+| [`docs/LOCAL-DOCS-R2.md`](docs/LOCAL-DOCS-R2.md) | Documents fichiers : disque local ou Cloudflare R2 |
 | [`apps/web/README.md`](apps/web/README.md) | Site Next.js (catalogue, onglets, copie Markdown) |
 
 > Réforme 2021 : programme 2013 pour les sessions ≤ 2022, 2021 au-delà (résolu automatiquement).
