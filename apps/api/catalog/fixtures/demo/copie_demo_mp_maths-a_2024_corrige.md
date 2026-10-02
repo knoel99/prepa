@@ -10,9 +10,11 @@ produit scalaire : $\langle v_i, v_j \rangle = \langle v_j, v_i \rangle$.
 
 Pour la positivité, on développe — c'est le point que le jury demande de **démontrer** :
 
-$$x^\top G x = \sum_{i=1}^p \sum_{j=1}^p x_i x_j \langle v_i, v_j \rangle
+$$
+x^\top G x = \sum_{i=1}^p \sum_{j=1}^p x_i x_j \langle v_i, v_j \rangle
 = \Big\langle \sum_{i=1}^p x_i v_i, \; \sum_{j=1}^p x_j v_j \Big\rangle
-= \Big\lVert \sum_{i=1}^p x_i v_i \Big\rVert^2 \ge 0.$$
+= \Big\lVert \sum_{i=1}^p x_i v_i \Big\rVert^2 \ge 0.
+$$
 
 La bilinéarité du produit scalaire justifie l'interversion des sommes. $G$ est donc
 symétrique positive. $\blacksquare$
@@ -48,7 +50,9 @@ tel que $x - p_F(x) \in F^\perp$.
 Comme $F = \operatorname{Vect}(v_1, \dots, v_p)$, cette condition équivaut aux
 **équations normales**, attendues explicitement par le jury :
 
-$$\forall j \in \{1, \dots, p\}, \quad \langle x - p_F(x), \, v_j \rangle = 0.$$
+$$
+\forall j \in \{1, \dots, p\}, \quad \langle x - p_F(x), \, v_j \rangle = 0.
+$$
 
 ## Question 4
 
@@ -58,13 +62,17 @@ $G(v_1, \dots, v_p, x)$, remplaçons $x$ par $p_F(x) + h$ ; par multilinéarité
 déterminant en ses colonnes (puis en ses lignes), et parce que $p_F(x)$ est combinaison
 linéaire des $v_i$ (colonnes déjà présentes), il reste
 
-$$\det G(v_1, \dots, v_p, x) = \det \begin{pmatrix} G(v_1, \dots, v_p) & 0 \\ 0 & \lVert h \rVert^2 \end{pmatrix}
-= \lVert h \rVert^2 \, \det G(v_1, \dots, v_p),$$
+$$
+\det G(v_1, \dots, v_p, x) = \det \begin{pmatrix} G(v_1, \dots, v_p) & 0 \\ 0 & \lVert h \rVert^2 \end{pmatrix}
+= \lVert h \rVert^2 \, \det G(v_1, \dots, v_p),
+$$
 
 les termes croisés $\langle v_i, h \rangle$ étant nuls puisque $h \in F^\perp$. La
 famille étant libre, $\det G(v_1, \dots, v_p) \neq 0$ (question 2b), d'où
 
-$$d(x, F)^2 = \frac{\det G(v_1, \dots, v_p, x)}{\det G(v_1, \dots, v_p)}. \qquad \blacksquare$$
+$$
+d(x, F)^2 = \frac{\det G(v_1, \dots, v_p, x)}{\det G(v_1, \dots, v_p)}.
+$$
 
 ## Question 5
 
@@ -73,13 +81,17 @@ $\langle v_2, v_2 \rangle = 2$, $\langle v_1, v_2 \rangle = -1$,
 $\langle v_1, x \rangle = 2$, $\langle v_2, x \rangle = 0$,
 $\langle x, x \rangle = 3$. Donc
 
-$$\det G(v_1, v_2) = \begin{vmatrix} 2 & -1 \\ -1 & 2 \end{vmatrix} = 3, \qquad
-\det G(v_1, v_2, x) = \begin{vmatrix} 2 & -1 & 2 \\ -1 & 2 & 0 \\ 2 & 0 & 3 \end{vmatrix} = 1.$$
+$$
+\det G(v_1, v_2) = \begin{vmatrix} 2 & -1 \\ -1 & 2 \end{vmatrix} = 3, \qquad
+\det G(v_1, v_2, x) = \begin{vmatrix} 2 & -1 & 2 \\ -1 & 2 & 0 \\ 2 & 0 & 3 \end{vmatrix} = 1.
+$$
 
 (Développement selon la première ligne : $2 \times 6 - (-1) \times (-3) + 2 \times (-4) = 1$.)
 
 Par la formule de Gram :
 
-$$d(x, F)^2 = \frac{1}{3}, \qquad \boxed{d(x, F) = \frac{1}{\sqrt{3}} = \frac{\sqrt{3}}{3}.}$$
+$$
+d(x, F)^2 = \frac{1}{3}, \qquad d(x, F) = \frac{1}{\sqrt{3}} = \frac{\sqrt{3}}{3}.
+$$
 
 Conforme à la valeur attendue par le rapport du jury.

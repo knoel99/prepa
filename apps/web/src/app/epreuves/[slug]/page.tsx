@@ -1,77 +1,61 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { detailEpreuve } from "@/lib/api";
-import { EpreuveTabs } from "@/components/EpreuveTabs";
+import { ApiException, detailEpreuve } from "@/lib/api";
+import { EpreuveTabs, ongletActif, ongletDisponible } from "@/components/EpreuveTabs";
+import type { VueDocument } from "@/components/DocumentPanneau";
 
-type Props = { params: Promise<{ slug: string }> };
+type Props = {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   try {
     const ep = await detailEpreuve(slug);
-    const label = ep.has_corrige ? "Corrigé" : "Copie IA";
-    return {
-      title: `${label} ${ep.matiere} ${ep.concours} ${ep.annee}`,
-      description:
-        `${ep.matiere} ${ep.concours} ${ep.annee}, filière ${ep.filiere} : corrigé IA ` +
-        "hébergé ici — sujet et rapport sur la banque d'origine.",
-      alternates: { canonical: `/epreuves/${slug}` },
-    };
-  } catch {
+    return { title: `${ep.matiere} ${ep.annee}` };
+  } catch (error) {
+    if (error instanceof ApiException && error.status === 404) notFound();
     return { title: "Épreuve" };
   }
 }
 
-export default async function PageEpreuve({ params }: Props) {
+export default async function PageEpreuve({ params, searchParams }: Props) {
   const { slug } = await params;
+  const sp = await searchParams;
+  const demande = sp.doc;
+  const doc = Array.isArray(demande) ? demande[0] : demande;
+  const vueDemande = sp.vue;
+  const vueBrute = Array.isArray(vueDemande) ? vueDemande[0] : vueDemande;
+  const vue: VueDocument = vueBrute === "source" ? "source" : "lecture";
   let ep;
   try {
     ep = await detailEpreuve(slug);
-  } catch {
-    notFound();
+  } catch (error) {
+    if (error instanceof ApiException && error.status === 404) ep = undefined;
+    else throw error;
   }
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "LearningResource",
-    name: `${ep.concours} ${ep.filiere} ${ep.matiere} ${ep.annee}`,
-    educationalLevel: "preparatory class",
-    inLanguage: "fr",
-  };
+  if (!ep) notFound();
 
   return (
-    <div className="mx-auto max-w-5xl px-4 pb-16 pt-4">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-
-      <Link href="/" className="mono text-xs text-encre transition hover:text-craie">
-        ← Catalogue
+    <div className="mx-auto max-w-3xl px-6 py-12">
+      <Link href="/" className="text-sm text-neutral-500 underline">
+        Catalogue
       </Link>
-
-      <header className="mt-5 pb-8">
-        <p className="eyebrow reveal reveal-1">
-          {ep.concours} · {ep.filiere} · session {ep.annee} ·{" "}
-          {ep.annee <= 2022 ? "programme 2013" : "programme 2021"}
+      <header className="mt-6">
+        <p className="text-sm text-neutral-500">
+          {ep.concours} · {ep.filiere} · {ep.annee}
         </p>
-        <h1 className="reveal reveal-2 mt-3 font-display text-4xl font-semibold tracking-tight text-craie sm:text-5xl">
-          {ep.matiere} <span className="font-medium text-brume">— {ep.annee}</span>
-        </h1>
-        <p className="reveal reveal-3 mt-3 max-w-xl text-sm text-brume">
-          Corrigé IA en lecture sur papier, source Markdown copiable. Sujet et rapport :
-          lien direct vers la banque.
-        </p>
+        <h1 className="mt-1 font-serif text-3xl tracking-tight">{ep.matiere}</h1>
       </header>
-
       <EpreuveTabs
-        concours={ep.concours}
+        slug={ep.slug}
         sujetUrl={ep.sujet_url}
         rapportUrl={ep.rapport_url}
-        hasSujet={ep.has_sujet}
-        hasRapport={ep.has_rapport}
         copies={ep.copies}
+        actif={ongletActif(doc, ongletDisponible(ep.sujet_url, ep.rapport_url, ep.copies))}
+        vue={vue}
       />
     </div>
   );

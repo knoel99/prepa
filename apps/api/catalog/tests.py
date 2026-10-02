@@ -243,17 +243,16 @@ class SeedDemoTests(TestCase):
         self.assertEqual(GeneratedCopy.objects.count(), 2)
         self.assertEqual(Document.objects.count(), 0)
 
-    def test_demo_hors_surface_v1(self):
-        """Le semis de démo reste en base ; l'API publique ne sert que le corpus V1."""
+    def test_demo_lisible(self):
+        """Le semis de démo est consultable : c'est le catalogue local du front."""
         call_command("seed_demo")
-        self.assertEqual(
-            self.client.get("/api/catalog/epreuves/").json()["count"],
-            0,
-        )
-        self.assertEqual(
-            self.client.get("/api/catalog/epreuves/demo_mp_maths-a_2024/").status_code,
-            404,
-        )
+        liste = self.client.get("/api/catalog/epreuves/")
+        self.assertEqual(liste.json()["count"], 2)
+        detail = self.client.get("/api/catalog/epreuves/demo_mp_maths-a_2024/")
+        self.assertEqual(detail.status_code, 200)
+        corps = detail.json()
+        self.assertTrue(corps["has_corrige"])
+        self.assertEqual(len(corps["copies"]), 2)
 
 
 class IngestDocumentsTests(TestCase):

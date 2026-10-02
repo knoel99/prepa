@@ -6,19 +6,22 @@ Les URL stockées sur `ExamContext` priment. À défaut, repli sur le manifeste
 
 from __future__ import annotations
 
+from django.db.models import Q
+
 from bellecopie.corpus.urls import urls_epreuve
 from bellecopie.corpus.v1 import CONCOURS, FILIERE, MATIERE
 
-__all__ = ["CONCOURS", "FILIERE", "MATIERE", "filtrer_v1", "urls_officielles"]
+__all__ = ["CONCOURS", "CONCOURS_DEMO", "FILIERE", "MATIERE", "filtrer_v1", "urls_officielles"]
+
+# Semis local (`seed_demo`) : lisible sur le front, hors banques tierces.
+CONCOURS_DEMO = "Démo"
 
 
 def filtrer_v1(qs):
-    """Restreint un queryset `ExamContext` au corpus V1."""
-    return qs.filter(
-        concours__in=CONCOURS,
-        filiere__iexact=FILIERE,
-        matiere__iexact=MATIERE,
-    )
+    """Corpus V1 (Maths A, X / X-ENS, MP) plus le semis de démonstration."""
+    v1 = Q(concours__in=CONCOURS, filiere__iexact=FILIERE, matiere__iexact=MATIERE)
+    demo = Q(concours__iexact=CONCOURS_DEMO)
+    return qs.filter(v1 | demo)
 
 
 def urls_officielles(concours: str, filiere: str, matiere: str, annee: int) -> tuple[str, str]:

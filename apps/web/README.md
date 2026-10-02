@@ -40,14 +40,11 @@ proxifiées vers `API_ORIGIN` (défaut `http://127.0.0.1:8000`).
 
 | Route | Rôle |
 |-------|------|
-| `/` | Accueil (positionnement : corrigés calés sur les rapports de jury) |
-| `/methode` | La méthode : paliers, banc d'essai interne, pare-feu doctrinal |
-| `/epreuves` | Catalogue SSR : recherche libre débouncée, filtres, pagination |
-| `/epreuves/[slug]` | Consultation en onglets : Sujet / Rapport / Corrigé / Copie IA |
+| `/` | Catalogue : semis de démo et Maths A (X / X-ENS) |
+| `/epreuves/[slug]` | Fiche : onglets Sujet, Rapport, Corrigé, Copie lorsqu'ils existent |
 
-Chaque document se lit **rendu** (Markdown + KaTeX), en **source** (Markdown/LaTeX brut,
-bouton « Copier » pour le coller dans un chatbot tiers) et en **PDF** (servi depuis la
-base avec ETag/304). Les onglets sont chargés côté serveur : la bascule est instantanée.
+Le corrigé et la copie se lisent en Markdown (KaTeX) ou en source. Sujet et rapport
+ouvrent l'URL officielle de la banque.
 
 ## Production
 
