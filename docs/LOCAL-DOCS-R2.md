@@ -5,8 +5,8 @@ existante ne change pas : `sujet` / `rapport` redirigent toujours vers l'URL de
 la banque, le Markdown des corrigés reste dans `GeneratedCopy.contenu`.
 
 Ce service **sert le contenu** d'un arbre de fichiers identifié par une clé
-stable (chemin relatif). Il ne stocke pas de blob PDF en base et ne réactive
-pas `Document.fichier_pdf`.
+stable (chemin relatif). Il ne stocke pas de blob PDF en base. Le modèle
+`Document` a été retiré (migration `0004`) : on ne le réintroduit pas.
 
 ## Variables d'environnement
 
@@ -15,10 +15,10 @@ pas `Document.fichier_pdf`.
 | `DOCUMENT_STORAGE` | `local` | `local` (disque) ou `r2` (Cloudflare R2, API S3) |
 | `BELLECOPIE_DOCUMENTS_DIR` | `<repo>/data` | Racine locale du store. Les clés sont relatives à ce dossier |
 | `BELLECOPIE_ANNALES_DIR` | *(vide)* | Repli **seulement si** `BELLECOPIE_DOCUMENTS_DIR` est absente. Même sémantique : racine du store, pas le sous-dossier `data/sources/annales/` du moteur |
-| `R2_BUCKET` | *(vide)* | Nom du bucket. Obligatoire si `DOCUMENT_STORAGE=r2` ou pour `sync_docs_to_r2` hors `--dry-run` |
-| `R2_ENDPOINT_URL` | *(vide)* | Point de terminaison du compte, ex. `https://<accountid>.r2.cloudflarestorage.com` |
-| `R2_ACCESS_KEY_ID` | *(vide)* | Clé d'accès S3 du token R2 |
-| `R2_SECRET_ACCESS_KEY` | *(vide)* | Secret du token R2. Jamais versionné |
+| `R2_BUCKET` | *(vide)* | Nom du bucket. Alias Render accepté : `R2_BUCKET_NAME` (le nom canonique prime) |
+| `R2_ENDPOINT_URL` | *(vide)* | Point de terminaison, ex. `https://<accountid>.r2.cloudflarestorage.com`. Alias : `R2_ENDPOINT`. Sinon `R2_ACCOUNT_ID` construit cette URL |
+| `R2_ACCESS_KEY_ID` | *(vide)* | Clé d'accès S3 du token R2 (même nom sur Render) |
+| `R2_SECRET_ACCESS_KEY` | *(vide)* | Secret du token R2. Jamais versionné (même nom sur Render) |
 | `R2_PRESIGN_TTL_SECONDS` | `3600` | Durée de vie des URL pré-signées, entier de 1 à 604800 (7 jours) |
 
 `DOCUMENT_STORAGE` autre que `local` ou `r2` empêche le démarrage
@@ -118,8 +118,7 @@ externe). Le client R2 est `boto3` avec `endpoint_url=R2_ENDPOINT_URL`,
 
 La base (SQLite en dev, Postgres en prod) garde les métadonnées d'épreuve,
 les URL de banque et le Markdown des copies (`GeneratedCopy.contenu`). Aucune
-colonne blob n'est ajoutée. `Document.fichier_pdf` reste au schéma pour
-d'anciennes lignes ; l'API ne le lit pas.
+colonne blob n'est ajoutée. La migration `0004` a supprimé `catalogue_document`.
 
 `python manage.py sync_docs_to_r2` envoie l'arbre local vers R2 (clés
 identiques, `Content-Type` selon l'extension). `--dry-run` n'ouvre pas de
@@ -154,14 +153,20 @@ python manage.py sync_docs_to_r2 --dir "$BELLECOPIE_DOCUMENTS_DIR" --dry-run
 
 Sur le service API, dans le dashboard (ne pas committer les secrets) :
 
-| Variable | Exemple |
-|---|---|
-| `DOCUMENT_STORAGE` | `r2` |
-| `R2_BUCKET` | `bellecopie-docs` |
-| `R2_ENDPOINT_URL` | `https://<accountid>.r2.cloudflarestorage.com` |
-| `R2_ACCESS_KEY_ID` | *(token R2)* |
-| `R2_SECRET_ACCESS_KEY` | *(token R2)* |
-| `R2_PRESIGN_TTL_SECONDS` | `3600` |
+Les variables **déjà posées sur Render** sont lues telles quelles (pas besoin
+de les renommer) :
+
+| Déjà sur Render | Équivalent canonique | Rôle |
+|---|---|---|
+| `R2_BUCKET_NAME` | `R2_BUCKET` | nom du bucket |
+| `R2_ENDPOINT` | `R2_ENDPOINT_URL` | URL S3 du compte |
+| `R2_ACCOUNT_ID` | — | si aucun endpoint n'est posé : `https://<id>.r2.cloudflarestorage.com` |
+| `R2_ACCESS_KEY_ID` | *(identique)* | clé d'accès |
+| `R2_SECRET_ACCESS_KEY` | *(identique)* | secret |
+
+À ajouter : `DOCUMENT_STORAGE=r2`. `R2_PRESIGN_TTL_SECONDS` reste optionnel
+(défaut 3600). Si un nom canonique et son alias sont tous les deux définis,
+le canonique l'emporte.
 
 Puis, depuis une machine qui a l'arbre et les mêmes variables :
 
@@ -177,6 +182,6 @@ base) continue de répondre.
 
 - Front Next (`apps/web`) : aucune route ni composant nouveau.
 - Upload par un visiteur, comptes, URLs signées côté navigateur au-delà du 302.
-- Réintroduction de `BinaryField` / lecture de `Document.fichier_pdf`.
+- Réintroduction du modèle `Document` ou d'un `BinaryField` PDF.
 - Renommage automatique du corpus moteur vers la convention `<slug>`.
 - Bucket R2 réel dans la CI : tests locaux + client S3 simulé.

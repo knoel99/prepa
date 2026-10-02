@@ -34,6 +34,7 @@ class ExamContextListSerializer(serializers.ModelSerializer):
 
     nb_copies = serializers.IntegerField(source="nb_copies_annote", read_only=True)
     has_corrige = serializers.BooleanField(source="has_corrige_annote", read_only=True)
+    # Toujours faux : le Markdown sujet/rapport n'est pas réhébergé (annotation Value).
     has_sujet_markdown = serializers.BooleanField(read_only=True)
     has_rapport_markdown = serializers.BooleanField(read_only=True)
     sujet_url = serializers.SerializerMethodField()

@@ -94,7 +94,7 @@ supprimé après 30 jours).
 
 `seed_demo` ne charge que 2 épreuves fictives. Pour publier le vrai corpus, exécuter la
 **pipeline d'ingestion** contre la base de prod (voir [`PIPELINE.md`](PIPELINE.md)) :
-`ingest_documents` + `ingest_catalog` + `ingest_annales` (`make pipeline`). Elle suppose
+`ingest_catalog` + `ingest_annales` (`make pipeline` ; `ingest_documents` est un no-op). Elle suppose
 le corpus + les copies générées sur disque et le moteur `bellecopie` installé — donc
 lancée depuis une machine disposant des données, avec `DATABASE_URL` pointant sur la
 base Render, pas au build.

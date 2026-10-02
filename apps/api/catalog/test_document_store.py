@@ -8,6 +8,7 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 from urllib.parse import urlparse
 
+from config.settings import resoudre_config_r2
 from django.core.checks import run_checks
 from django.core.exceptions import ImproperlyConfigured
 from django.core.management import call_command
@@ -15,6 +16,7 @@ from django.core.management.base import CommandError
 from django.test import SimpleTestCase, TestCase, override_settings
 from django.test.utils import captured_stdout
 
+from catalog import models as catalog_models
 from catalog.document_store import (
     CleInvalide,
     DocumentIllisible,
@@ -26,7 +28,7 @@ from catalog.document_store import (
     get_document_store,
     normaliser_cle,
 )
-from catalog.models import Document, ExamContext, GeneratedCopy
+from catalog.models import ExamContext, GeneratedCopy
 
 
 class NormalisationTests(SimpleTestCase):
@@ -207,6 +209,47 @@ class SelectionStoreTests(SimpleTestCase):
             store = get_document_store()
         self.assertIsInstance(store, R2DocumentStore)
         self.assertEqual(store.presign_ttl, 90)
+
+    def test_alias_render(self):
+        cfg = resoudre_config_r2(
+            {
+                "R2_BUCKET_NAME": "bellecopie-docs",
+                "R2_ENDPOINT": "https://abc.r2.cloudflarestorage.com",
+                "R2_ACCOUNT_ID": "abc",
+                "R2_ACCESS_KEY_ID": "id",
+                "R2_SECRET_ACCESS_KEY": "sec",
+            }
+        )
+        self.assertEqual(cfg["bucket"], "bellecopie-docs")
+        self.assertEqual(cfg["endpoint_url"], "https://abc.r2.cloudflarestorage.com")
+        self.assertEqual(cfg["access_key_id"], "id")
+
+    def test_account_id_fabrique_l_endpoint(self):
+        cfg = resoudre_config_r2(
+            {
+                "R2_BUCKET_NAME": "b",
+                "R2_ACCOUNT_ID": "abc123",
+                "R2_ACCESS_KEY_ID": "id",
+                "R2_SECRET_ACCESS_KEY": "sec",
+            }
+        )
+        self.assertEqual(cfg["endpoint_url"], "https://abc123.r2.cloudflarestorage.com")
+        douteux = resoudre_config_r2({"R2_ACCOUNT_ID": "https://evil.example"})
+        self.assertEqual(douteux["endpoint_url"], "")
+
+    def test_canonique_prime_sur_alias(self):
+        cfg = resoudre_config_r2(
+            {
+                "R2_BUCKET": "canon",
+                "R2_BUCKET_NAME": "alias",
+                "R2_ENDPOINT_URL": "https://canon.example",
+                "R2_ENDPOINT": "https://alias.example",
+                "R2_ACCESS_KEY_ID": "id",
+                "R2_SECRET_ACCESS_KEY": "sec",
+            }
+        )
+        self.assertEqual(cfg["bucket"], "canon")
+        self.assertEqual(cfg["endpoint_url"], "https://canon.example")
 
     def test_mode_inconnu(self):
         with override_settings(DOCUMENT_STORAGE="s3"), self.assertRaises(ImproperlyConfigured):
@@ -445,14 +488,6 @@ class CoexistenceCatalogueTests(TestCase):
             contenu="# base",
             avec_rapport_jury=True,
         )
-        Document.objects.create(
-            epreuve=self.ep,
-            type=Document.SUJET,
-            nom="sujet.pdf",
-            fichier_pdf=b"%PDF-db",
-            contenu_markdown="# db",
-            taille=7,
-        )
 
     def test_banque_et_copie_en_base_restent_en_place(self):
         detail = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2022/")
@@ -475,10 +510,12 @@ class CoexistenceCatalogueTests(TestCase):
         copie = self.client.get("/api/catalog/documents/copies/x-ens_mp_maths-a_2022.md")
         self.assertEqual(copie.content.decode(), "# fichier\n")
 
-    def test_binaire_en_base_nest_pas_servi(self):
+    def test_modele_document_retire_et_cle_absente(self):
+        """La migration 0004 a supprimé Document : une clé absente reste un 404 fichier."""
+        self.assertFalse(hasattr(catalog_models, "Document"))
         r = self.client.get("/api/catalog/documents/annales/pas-sur-disque/sujet.pdf")
         self.assertEqual(r.status_code, 404)
-        self.assertNotIn(b"%PDF-db", r.content)
+        self.assertEqual(r.json()["detail"], "document introuvable")
 
 
 class SyncR2Tests(SimpleTestCase):

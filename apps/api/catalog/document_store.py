@@ -2,7 +2,7 @@
 
 Les clés sont des chemins relatifs POSIX sous la racine configurée
 (`BELLECOPIE_DOCUMENTS_DIR`). Le contrat HTTP est décrit dans
-`docs/LOCAL-DOCS-R2.md`. Aucun PDF n'est lu depuis `Document.fichier_pdf`.
+`docs/LOCAL-DOCS-R2.md`. Le modèle `Document` (PDF en base) a été retiré.
 """
 
 from __future__ import annotations
@@ -88,10 +88,10 @@ def content_type_pour(cle: str) -> str:
 
 
 def variables_r2_manquantes() -> list[str]:
-    """Noms des variables R2 obligatoires encore vides (hors TTL)."""
+    """Libellés des réglages R2 encore vides (hors TTL). Les alias Render comptent."""
     attendues = (
-        ("R2_BUCKET", settings.R2_BUCKET),
-        ("R2_ENDPOINT_URL", settings.R2_ENDPOINT_URL),
+        ("R2_BUCKET ou R2_BUCKET_NAME", settings.R2_BUCKET),
+        ("R2_ENDPOINT_URL ou R2_ENDPOINT ou R2_ACCOUNT_ID", settings.R2_ENDPOINT_URL),
         ("R2_ACCESS_KEY_ID", settings.R2_ACCESS_KEY_ID),
         ("R2_SECRET_ACCESS_KEY", settings.R2_SECRET_ACCESS_KEY),
     )

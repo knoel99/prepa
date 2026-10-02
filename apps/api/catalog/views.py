@@ -3,21 +3,25 @@
 Aucun appel IA ici : tout est servi depuis Postgres. C'est aussi la surface indexable
 par les moteurs de recherche (acquisition).
 
-Performance : les listes/détails sont annotés (pas de N+1), les PDF sont servis avec
-ETag + Cache-Control (revalidation 304), et les GET JSON publics portent un
-Cache-Control court (le contenu ne change qu'à l'ingestion).
+Performance : les listes/détails sont annotés (pas de N+1) et les GET JSON publics
+portent un Cache-Control court (le contenu ne change qu'à l'ingestion). Sujet et
+rapport redirigent vers l'URL de la banque ; leur Markdown n'est pas réhébergé.
 """
 
 from __future__ import annotations
 
-from django.db.models import Count, Exists, OuterRef, Prefetch, Q
+from django.db.models import BooleanField, Count, Exists, OuterRef, Prefetch, Q, Value
 from django.http import Http404, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from rest_framework import generics
 
 from .corpus_v1 import filtrer_v1, urls_officielles
-from .models import Document, ExamContext, GeneratedCopy
+from .models import ExamContext, GeneratedCopy
 from .serializers import ExamContextDetailSerializer, ExamContextListSerializer
+
+# Types d'URL officielle (le modèle Document PDF a été retiré).
+TYPE_SUJET = "sujet"
+TYPE_RAPPORT = "rapport"
 
 # Filtres acceptés en query string sur la liste (clé publique -> champ modèle).
 _FILTRES = {
@@ -41,16 +45,9 @@ def _annoter(qs):
                 avec_rapport_jury=True
             )
         ),
-        has_sujet_markdown=Exists(
-            Document.objects.filter(epreuve=OuterRef("pk"), type=Document.SUJET).exclude(
-                contenu_markdown=""
-            )
-        ),
-        has_rapport_markdown=Exists(
-            Document.objects.filter(epreuve=OuterRef("pk"), type=Document.RAPPORT).exclude(
-                contenu_markdown=""
-            )
-        ),
+        # Contrat JSON conservé : le Markdown sujet/rapport n'est plus en base.
+        has_sujet_markdown=Value(False, output_field=BooleanField()),
+        has_rapport_markdown=Value(False, output_field=BooleanField()),
     )
 
 
@@ -104,11 +101,11 @@ class ExamContextDetailView(_CachePublicMixin, generics.RetrieveAPIView):
 
 def _url_officielle(ep: ExamContext, type_doc: str) -> str:
     """URL stockée sur l'épreuve, sinon repli manifeste."""
-    stockee = ep.sujet_url if type_doc == Document.SUJET else ep.rapport_url
+    stockee = ep.sujet_url if type_doc == TYPE_SUJET else ep.rapport_url
     if stockee:
         return stockee
     sujet_url, rapport_url = urls_officielles(ep.concours, ep.filiere, ep.matiere, ep.annee)
-    return sujet_url if type_doc == Document.SUJET else rapport_url
+    return sujet_url if type_doc == TYPE_SUJET else rapport_url
 
 
 def _rediriger_officiel(request, slug: str, type_doc: str):
@@ -122,12 +119,12 @@ def _rediriger_officiel(request, slug: str, type_doc: str):
 
 def sujet_pdf(request, slug: str):
     """Redirection vers le PDF officiel du sujet (banque d'origine)."""
-    return _rediriger_officiel(request, slug, Document.SUJET)
+    return _rediriger_officiel(request, slug, TYPE_SUJET)
 
 
 def rapport_pdf(request, slug: str):
     """Redirection vers le PDF officiel du rapport de jury."""
-    return _rediriger_officiel(request, slug, Document.RAPPORT)
+    return _rediriger_officiel(request, slug, TYPE_RAPPORT)
 
 
 def sujet_markdown(request, slug: str):

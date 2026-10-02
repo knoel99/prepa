@@ -11,18 +11,18 @@ Ni comptes, ni paiement, ni appel IA.
 apps/api/
 ├── config/        projet Django : settings, urls, wsgi
 └── catalog/       épreuves (ExamContext), copies IA (GeneratedCopy),
-                   documents PDF+Markdown (Document), API REST lecture seule
+                   API REST lecture seule
 ```
 
-- **`catalog`** — trois modèles. `ExamContext` = une épreuve (concours × filière ×
+- **`catalog`** — deux modèles. `ExamContext` = une épreuve (concours × filière ×
   matière × année), identifiée par le `slug` canonique du moteur
   (`bellecopie.corpus.index.slug`). `GeneratedCopy` = une copie Markdown rattachée à une
   épreuve ; `avec_rapport_jury=True` ⇒ c'est un *corrigé* (doctrine « deux termes » du
   CLAUDE.md racine). Sujet et rapport : URL officielles `sujet_url` / `rapport_url`
-  (pas de PDF réhébergé). `Document.fichier_pdf` reste au schéma pour d'anciens
-  binaires ; la lecture ne le sert pas. Les fichiers hors base (PDF, Markdown) se
-  lisent par clé via `GET /api/catalog/documents/<clé>` — disque en dev, Cloudflare
-  R2 en prod ([`../../docs/LOCAL-DOCS-R2.md`](../../docs/LOCAL-DOCS-R2.md)).
+  (pas de PDF réhébergé). Le modèle `Document` (PDF `BinaryField`) a été retiré
+  (migration `0004`). Les fichiers hors base (PDF, Markdown) se lisent par clé via
+  `GET /api/catalog/documents/<clé>` — disque en dev, Cloudflare R2 en prod
+  ([`../../docs/LOCAL-DOCS-R2.md`](../../docs/LOCAL-DOCS-R2.md)).
 - **API** sous `/api/catalog/` (DRF), **corpus V1** (Maths A, concours X / X-ENS, filière MP) :
   liste paginée annotée (aucun N+1), recherche `?q=`, filtre `?corrige=1`, détail avec
   copies publiées. `sujet` et `rapport` redirigent vers l'URL officielle stockée en base
@@ -35,7 +35,7 @@ apps/api/
 ## Pipeline d'alimentation (indépendante du site)
 
 ```bash
-python manage.py ingest_documents   # PDF + .md jumeaux → Document
+python manage.py ingest_documents   # no-op (compatibilité ; plus de PDF en base)
 python manage.py ingest_catalog     # copies générées   → GeneratedCopy
 python manage.py ingest_annales     # épreuves du corpus → ExamContext
 python manage.py seed_demo          # contenu de démonstration versionné (idempotent)

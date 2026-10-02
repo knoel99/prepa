@@ -8,10 +8,15 @@ DATABASE_URL, DJANGO_SECRET_KEY et DJANGO_ALLOWED_HOSTS.
 from __future__ import annotations
 
 import os
+import re
+from collections.abc import Mapping
 from pathlib import Path
 
 import dj_database_url
 from django.core.exceptions import ImproperlyConfigured
+
+# Identifiant de compte Cloudflare : alphanumérique, jamais une URL.
+_COMPTE_R2 = re.compile(r"[A-Za-z0-9]+")
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -127,16 +132,48 @@ STORAGES = {
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
+
+def resoudre_config_r2(env: Mapping[str, str] | None = None) -> dict[str, str]:
+    """Lit le bucket et l'endpoint R2, noms canoniques ou alias déjà posés sur Render.
+
+    Canonique : `R2_BUCKET`, `R2_ENDPOINT_URL`.
+    Alias Render : `R2_BUCKET_NAME`, `R2_ENDPOINT`. Si aucun endpoint n'est posé,
+    `R2_ACCOUNT_ID` construit `https://<id>.r2.cloudflarestorage.com`.
+    Le nom canonique l'emporte quand les deux sont définis.
+    """
+    source = os.environ if env is None else env
+
+    def premier(*noms: str) -> str:
+        for nom in noms:
+            valeur = (source.get(nom) or "").strip()
+            if valeur:
+                return valeur
+        return ""
+
+    endpoint = premier("R2_ENDPOINT_URL", "R2_ENDPOINT")
+    if not endpoint:
+        compte = premier("R2_ACCOUNT_ID")
+        if compte and _COMPTE_R2.fullmatch(compte):
+            endpoint = f"https://{compte}.r2.cloudflarestorage.com"
+    return {
+        "bucket": premier("R2_BUCKET", "R2_BUCKET_NAME"),
+        "endpoint_url": endpoint,
+        "access_key_id": premier("R2_ACCESS_KEY_ID"),
+        "secret_access_key": premier("R2_SECRET_ACCESS_KEY"),
+    }
+
+
 # Documents hors base (PDF / Markdown). Défaut : disque local, aucun secret R2 requis.
-# Contrat : docs/LOCAL-DOCS-R2.md. `fichier_pdf` n'est pas lu.
+# Contrat : docs/LOCAL-DOCS-R2.md. Le modèle Document a été retiré (migration 0004).
 DOCUMENT_STORAGE = (os.getenv("DOCUMENT_STORAGE") or "local").strip().lower()
 if DOCUMENT_STORAGE not in {"local", "r2"}:
     raise ImproperlyConfigured("DOCUMENT_STORAGE doit valoir « local » ou « r2 ».")
 BELLECOPIE_DOCUMENTS_DIR = _chemin_documents()
-R2_BUCKET = (os.getenv("R2_BUCKET") or "").strip()
-R2_ENDPOINT_URL = (os.getenv("R2_ENDPOINT_URL") or "").strip()
-R2_ACCESS_KEY_ID = (os.getenv("R2_ACCESS_KEY_ID") or "").strip()
-R2_SECRET_ACCESS_KEY = (os.getenv("R2_SECRET_ACCESS_KEY") or "").strip()
+_config_r2 = resoudre_config_r2()
+R2_BUCKET = _config_r2["bucket"]
+R2_ENDPOINT_URL = _config_r2["endpoint_url"]
+R2_ACCESS_KEY_ID = _config_r2["access_key_id"]
+R2_SECRET_ACCESS_KEY = _config_r2["secret_access_key"]
 R2_PRESIGN_TTL_SECONDS = _env_int("R2_PRESIGN_TTL_SECONDS", 3600, minimum=1, maximum=604800)
 
 # Le site est un pur service de consultation : API en lecture seule, publique,

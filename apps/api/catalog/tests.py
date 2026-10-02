@@ -5,7 +5,6 @@ Lancer depuis `apps/api/` : `python manage.py test catalog`
 
 from __future__ import annotations
 
-import hashlib
 import json
 import re
 import tempfile
@@ -13,9 +12,11 @@ from pathlib import Path
 
 from django.conf import settings
 from django.core.management import call_command
+from django.db import connection, models
 from django.test import TestCase
 
-from catalog.models import Document, ExamContext, GeneratedCopy
+from catalog import models as catalog_models
+from catalog.models import ExamContext, GeneratedCopy
 
 
 class PageSizeTests(TestCase):
@@ -162,13 +163,37 @@ class ApiTests(TestCase):
         self.assertEqual(ligne["nb_copies"], 1)  # la copie non publiée ne compte pas
         self.assertFalse(ligne["has_corrige"])
         self.assertFalse(ligne["has_sujet_markdown"])
+        self.assertFalse(ligne["has_rapport_markdown"])
+
+    def test_markdown_officiel_toujours_absent(self):
+        """Le Markdown sujet/rapport n'est plus un champ de base : les drapeaux restent faux."""
+        detail = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2022/")
+        self.assertFalse(detail.json()["has_sujet_markdown"])
+        self.assertFalse(detail.json()["has_rapport_markdown"])
+        self.assertEqual(detail.json()["copies"][0]["contenu"], "# copie")
 
     def test_cache_control_public(self):
         r = self.client.get("/api/catalog/epreuves/")
         self.assertIn("public", r.headers.get("Cache-Control", ""))
 
 
-class DocumentTests(TestCase):
+class SchemaSansDocumentTests(TestCase):
+    """Le modèle Document (PDF BinaryField) ne fait plus partie du schéma."""
+
+    def test_table_catalogue_document_absente(self):
+        tables = set(connection.introspection.table_names())
+        self.assertNotIn("catalogue_document", tables)
+        self.assertIn("catalogue_epreuve", tables)
+        self.assertIn("catalogue_copieia", tables)
+
+    def test_aucun_binaryfield_ni_modele_document(self):
+        self.assertFalse(hasattr(catalog_models, "Document"))
+        for modele in (ExamContext, GeneratedCopy):
+            for field in modele._meta.get_fields():
+                self.assertNotIsInstance(field, models.BinaryField)
+
+
+class UrlsOfficiellesTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         cls.ep = ExamContext.objects.create(
@@ -232,7 +257,6 @@ class SeedDemoTests(TestCase):
         call_command("seed_demo")
         self.assertEqual(ExamContext.objects.count(), 2)
         self.assertEqual(GeneratedCopy.objects.count(), 2)
-        self.assertEqual(Document.objects.count(), 0)
 
         maths = ExamContext.objects.get(slug="demo_mp_maths-a_2024")
         types = {c.type for c in maths.copies.all()}
@@ -241,7 +265,6 @@ class SeedDemoTests(TestCase):
         call_command("seed_demo")
         self.assertEqual(ExamContext.objects.count(), 2)
         self.assertEqual(GeneratedCopy.objects.count(), 2)
-        self.assertEqual(Document.objects.count(), 0)
 
     def test_demo_lisible(self):
         """Le semis de démo est consultable : c'est le catalogue local du front."""
@@ -256,38 +279,36 @@ class SeedDemoTests(TestCase):
 
 
 class IngestDocumentsTests(TestCase):
-    """Sujets/rapports ne sont plus ingérés — seuls les corrigés le sont."""
+    """Les commandes PDF historiques sont des no-op : elles ne touchent pas le catalogue."""
 
     def test_ingest_documents_n_ajoute_rien(self):
-        ExamContext.objects.create(
-            concours="X-ENS",
-            filiere="MP",
-            matiere="Maths A",
-            annee=2022,
-            slug="x-ens_mp_maths-a_2022",
-        )
         call_command("ingest_documents")
-        self.assertEqual(Document.objects.count(), 0)
+        call_command("ingest_documents", "--dry-run")
+        self.assertEqual(ExamContext.objects.count(), 0)
+        self.assertEqual(GeneratedCopy.objects.count(), 0)
 
-    def test_vider_documents_officiels(self):
+    def test_vider_documents_officiels_preserve_copies_et_urls(self):
         ep = ExamContext.objects.create(
             concours="X-ENS",
             filiere="MP",
             matiere="Maths A",
             annee=2022,
             slug="x-ens_mp_maths-a_2022",
+            sujet_url="https://exemple.test/sujet.pdf",
+            rapport_url="https://exemple.test/rapport.pdf",
         )
-        Document.objects.create(
-            epreuve=ep,
-            type=Document.SUJET,
-            nom="sujet.pdf",
-            fichier_pdf=b"%PDF",
-            contenu_markdown="# sujet",
-            taille=4,
-            sha256=hashlib.sha256(b"%PDF").hexdigest(),
+        GeneratedCopy.objects.create(
+            epreuve=ep, provider="opus", model="m", contenu="# copie", avec_rapport_jury=True
         )
         call_command("vider_documents_officiels")
-        self.assertEqual(Document.objects.count(), 0)
+        call_command("vider_documents_officiels", "--dry-run")
+        self.assertEqual(ExamContext.objects.count(), 1)
+        copie = GeneratedCopy.objects.get()
+        self.assertEqual(copie.contenu, "# copie")
+        self.assertTrue(copie.avec_rapport_jury)
+        ep.refresh_from_db()
+        self.assertEqual(ep.sujet_url, "https://exemple.test/sujet.pdf")
+        self.assertEqual(ep.rapport_url, "https://exemple.test/rapport.pdf")
 
 
 class IngestCommandTests(TestCase):
