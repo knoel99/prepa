@@ -10,8 +10,9 @@ Le `slug` d'une `ExamContext` est le même que celui produit par le moteur
 (`bellecopie.corpus.index.slug`) et par les noms de fichiers `copie_<slug>_<provider>.md`,
 ce qui permet à `ingest_catalog` de rapprocher fichiers et lignes de base sans ambiguïté.
 
-Seuls les corrigés IA vivent en base ; sujet et rapport pointent vers la banque
-(`bellecopie.corpus.urls.urls_epreuve`). Postgres ne stocke plus les PDF officiels.
+Les corrigés IA vivent en base (`GeneratedCopy`). Sujet et rapport de jury ne sont
+pas réhébergés : `ExamContext` conserve leurs URL officielles (banque d'origine).
+Postgres ne stocke pas les PDF officiels.
 """
 
 from __future__ import annotations
@@ -29,6 +30,9 @@ class ExamContext(models.Model):
     slug = models.SlugField(max_length=160, unique=True)  # = bellecopie.corpus.index.slug(...)
     has_sujet = models.BooleanField(default=False)
     has_rapport = models.BooleanField(default=False)
+    # URL officielles de la banque (pas le PDF). Remplies par ingest_annales.
+    sujet_url = models.URLField(max_length=800, blank=True, default="")
+    rapport_url = models.URLField(max_length=800, blank=True, default="")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

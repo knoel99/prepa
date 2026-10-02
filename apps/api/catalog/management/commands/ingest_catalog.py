@@ -21,6 +21,7 @@ from pathlib import Path
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
+from catalog.corpus_v1 import urls_officielles
 from catalog.models import ExamContext, GeneratedCopy
 
 
@@ -93,6 +94,9 @@ class Command(BaseCommand):
 
             slug = canonical_slug(ep["concours"], ep["filiere"], ep["matiere"], ep["annee"])
             provider = modele.get("provider", "opus")
+            sujet_url, rapport_url = urls_officielles(
+                ep["concours"], ep["filiere"], ep["matiere"], ep["annee"]
+            )
 
             if options["dry_run"]:
                 kind = "corrigé" if avec_rapport else "copie IA"
@@ -107,8 +111,10 @@ class Command(BaseCommand):
                         filiere=ep["filiere"],
                         matiere=ep["matiere"],
                         annee=ep["annee"],
-                        has_sujet=True,
-                        has_rapport=bool(audit_name),
+                        has_sujet=bool(sujet_url),
+                        has_rapport=bool(rapport_url),
+                        sujet_url=sujet_url,
+                        rapport_url=rapport_url,
                     ),
                 )
                 _, created = GeneratedCopy.objects.update_or_create(

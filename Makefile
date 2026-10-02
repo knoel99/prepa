@@ -29,6 +29,12 @@ RUFF := $(abspath $(VENV)/bin/ruff)
 API_DIR := apps/api
 WEB_DIR := apps/web
 
+# Next.js 16 (apps/web) exige Node ≥ 20.9.0. La CI pin 22
+# (.github/workflows/web.yml) ; .nvmrc et .node-version aussi.
+NODE_MIN_MAJOR := 20
+NODE_MIN_MINOR := 9
+NODE_MIN_PATCH := 0
+
 # =============================================================================
 # AIDE
 # =============================================================================
@@ -59,7 +65,8 @@ help:
 	@echo ""
 	@echo "  API Django (apps/api)"
 	@echo "    make api-migrate           python manage.py migrate"
-	@echo "    make api-ingest            python manage.py ingest_catalog (charge data/generated/copies)"
+	@echo "    make api-annales           Catalogue V1 Maths A (URLs du manifeste, sans téléchargement)"
+	@echo "    make api-ingest            ingest_catalog (copies) puis ingest_annales"
 	@echo "    make api-demo              python manage.py seed_demo (contenu de démonstration)"
 	@echo "    make pipeline              migrate + ingest_documents + ingest_catalog/annales"
 	@echo "    make api-collectstatic     python manage.py collectstatic --noinput"
@@ -67,7 +74,7 @@ help:
 	@echo "    make api-superuser         python manage.py createsuperuser"
 	@echo "    make api-check             python manage.py check"
 	@echo ""
-	@echo "  Frontend Next.js (apps/web)"
+	@echo "  Frontend Next.js (apps/web) — Node ≥ 20.9 (CI et .nvmrc : 22)"
 	@echo "    make web-install           npm install"
 	@echo "    make web-dev               npm run dev (port 3000, proxy /api → API)"
 	@echo "    make web-build             npm run build (production)"
@@ -120,7 +127,7 @@ install: venv
 	@echo "✓ Installation Python éditable terminée"
 
 .PHONY: setup
-setup: venv copy-env install web-install
+setup: check-node venv copy-env install web-install
 	@echo ""
 	@echo "✅ Environnement La Belle Copie prêt."
 	@echo "   Activez le venv : source $(VENV)/bin/activate"
@@ -188,6 +195,10 @@ generer-copies:
 api-migrate: venv
 	(cd $(API_DIR) && $(PYTHON) manage.py migrate)
 
+.PHONY: api-annales
+api-annales: venv
+	(cd $(API_DIR) && $(PYTHON) manage.py ingest_annales)
+
 .PHONY: api-ingest
 api-ingest: venv
 	(cd $(API_DIR) && $(PYTHON) manage.py ingest_catalog && $(PYTHON) manage.py ingest_annales)
@@ -225,24 +236,55 @@ api-check: venv
 # FRONTEND NEXT.JS
 # =============================================================================
 
+# Refuse tôt si Node est absent ou < 20.9, avant le message cryptique de Next.
+# Compare les composantes de `node -v` (ex. v18.19.1). Succès silencieux.
+.PHONY: check-node
+check-node:
+	@if ! command -v node >/dev/null 2>&1; then \
+		echo "❌ Node.js introuvable."; \
+		echo "   Le front Next.js (apps/web) exige Node ≥ $(NODE_MIN_MAJOR).$(NODE_MIN_MINOR).$(NODE_MIN_PATCH)."; \
+		echo "   Installe Node 20 LTS ou 22 (fichier .nvmrc, CI en 22) : https://nodejs.org/"; \
+		exit 1; \
+	fi; \
+	raw=$$(node -v 2>/dev/null | head -n 1 | tr -d '[:space:]'); \
+	ver=$${raw#v}; \
+	IFS=. read -r major minor patch <<< "$$ver"; \
+	major=$${major%%[^0-9]*}; minor=$${minor%%[^0-9]*}; patch=$${patch%%[^0-9]*}; \
+	major=$${major:-0}; minor=$${minor:-0}; patch=$${patch:-0}; \
+	ok=0; \
+	if { [ "$$major" -gt $(NODE_MIN_MAJOR) ] \
+		|| { [ "$$major" -eq $(NODE_MIN_MAJOR) ] && [ "$$minor" -gt $(NODE_MIN_MINOR) ]; } \
+		|| { [ "$$major" -eq $(NODE_MIN_MAJOR) ] && [ "$$minor" -eq $(NODE_MIN_MINOR) ] && [ "$$patch" -ge $(NODE_MIN_PATCH) ]; }; } 2>/dev/null; then \
+		ok=1; \
+	fi; \
+	if [ "$$ok" -ne 1 ]; then \
+		echo "❌ Node $${raw:-inconnu} est trop ancien pour le front Next.js."; \
+		echo "   Requis : Node ≥ $(NODE_MIN_MAJOR).$(NODE_MIN_MINOR).$(NODE_MIN_PATCH) (Next.js 16, apps/web)."; \
+		echo "   La CI utilise Node 22 (.github/workflows/web.yml, .nvmrc)."; \
+		echo "   Passe à Node 20 LTS ou 22, par exemple :"; \
+		echo "     nvm install && nvm use"; \
+		echo "     fnm install && fnm use"; \
+		exit 1; \
+	fi
+
 .PHONY: web-install
-web-install:
+web-install: check-node
 	(cd $(WEB_DIR) && npm install)
 
 .PHONY: web-dev
-web-dev:
+web-dev: check-node
 	(cd $(WEB_DIR) && npm run dev)
 
 .PHONY: web-build
-web-build:
+web-build: check-node
 	(cd $(WEB_DIR) && npm run build)
 
 .PHONY: web-start
-web-start:
+web-start: check-node
 	(cd $(WEB_DIR) && npm run start)
 
 .PHONY: web-lint
-web-lint:
+web-lint: check-node
 	(cd $(WEB_DIR) && npm run lint)
 
 # =============================================================================
@@ -324,7 +366,7 @@ check-backend-deps:
 # Le dev local sème la démo (idempotent) : catalogue jamais vide, même sans corpus.
 # Pour charger de vraies copies/documents : make pipeline.
 .PHONY: dev
-dev: venv copy-env check-backend-deps api-migrate api-demo check-frontend-deps
+dev: check-node venv copy-env check-backend-deps api-migrate api-annales api-demo check-frontend-deps
 	@ $(MAKE) --silent stop 2>/dev/null || true
 	@echo ""
 	@echo "🚀 Lancement des services..."

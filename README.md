@@ -30,6 +30,9 @@ make setup     # crée le venv, installe tout (moteur + web + providers), copie 
 make dev       # API + site en local, contenu de démonstration semé automatiquement
 ```
 
+Le front (`apps/web`, Next.js 16) exige **Node.js ≥ 20.9**. La CI et `.nvmrc` utilisent Node 22.
+`make setup` et `make dev` s'arrêtent tout de suite si Node est absent ou trop ancien.
+
 Puis va sur **http://localhost:3000**. Ctrl+C pour arrêter.
 
 ## Commandes du moteur

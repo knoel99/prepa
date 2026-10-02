@@ -24,7 +24,7 @@ l'état local du corpus.
 | 2016  | ✅    | ✅      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
 | 2017  | ✅    | ✅      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
 | 2018  | ✅    | ✅      |                | Sujet : vmaths.fr — rapport : ens.psl.eu |
-| 2019  | 📝    | ❓      |                | Sujet : vmaths.fr — rapport sans URL au manifeste |
+| 2019  | ✅    | ✅      |                | Sujet : vmaths.fr — rapport : bibmath.net |
 | 2020  | ✅    | ✅      |                | polytechnique.edu |
 | 2021  | ✅    | ✅      |                | Sujet : vmaths.fr — rapport : polytechnique.edu |
 | 2022  | ✅    | ✅      | opus/sonnet/haiku | polytechnique.edu — cible des simulations |
@@ -33,9 +33,10 @@ l'état local du corpus.
 | 2025  | ✅    | ✅      |                | polytechnique.edu — rapport « Ecrits_MP…OK.pdf » |
 | 2026  | ✅    | ❓      |                | polytechnique.edu — rapport pas encore publié (automne 2026) |
 
-> Annales Maths A téléchargées le 2026-06-15 (`bellecopie corpus --only annales/x-ens_mp_maths`) :
-> 2010–2018, 2020–2025 complètes ; **2019** sujet seul (URL du rapport inconnue, `manifest.py`) ;
-> **2026** sujets seuls (rapports non encore publiés).
+> Couverture V1 (manifeste, sans téléchargement) : [`docs/COUVERTURE-V1.md`](docs/COUVERTURE-V1.md),
+> relevé `python manage.py couverture_v1` depuis `apps/api/`. Maths A 2010–2025 : sujet + rapport
+> au manifeste (2019 : rapport bibmath.net). **2026** : sujet seul, rapport non publié.
+> Les PDF et les corrigés générés ne sont pas dans le dépôt.
 
 ### Mathématiques B (X uniquement)
 

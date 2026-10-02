@@ -85,7 +85,9 @@ class ApiTests(TestCase):
     def test_liste(self):
         r = self.client.get("/api/catalog/epreuves/")
         self.assertEqual(r.status_code, 200)
-        self.assertEqual(r.json()["count"], 2)
+        # ENS Maths C est hors corpus V1 (Maths A, X / X-ENS).
+        self.assertEqual(r.json()["count"], 1)
+        self.assertEqual(r.json()["results"][0]["slug"], "x-ens_mp_maths-a_2022")
 
     def test_filtres(self):
         r = self.client.get("/api/catalog/epreuves/", {"filiere": "MP", "matiere": "Maths A"})
@@ -109,13 +111,45 @@ class ApiTests(TestCase):
         self.assertEqual(self.client.get("/api/catalog/epreuves/inexistant/").status_code, 404)
 
     def test_recherche_q(self):
-        r = self.client.get("/api/catalog/epreuves/", {"q": "maths c"})
+        r = self.client.get("/api/catalog/epreuves/", {"q": "maths a"})
         self.assertEqual(r.json()["count"], 1)
-        self.assertEqual(r.json()["results"][0]["slug"], "ens_mp_maths-c_2020")
+        self.assertEqual(r.json()["results"][0]["slug"], "x-ens_mp_maths-a_2022")
+        # Hors corpus : la recherche ne le fait pas réapparaître.
+        hors = self.client.get("/api/catalog/epreuves/", {"q": "maths c"})
+        self.assertEqual(hors.json()["count"], 0)
         # Une année en recherche libre matche aussi.
         r2022 = self.client.get("/api/catalog/epreuves/", {"q": "2022"})
         self.assertEqual(r2022.json()["count"], 1)
         self.assertEqual(self.client.get("/api/catalog/epreuves/", {"q": "zzz"}).json()["count"], 0)
+
+    def test_hors_corpus_masque(self):
+        ExamContext.objects.create(
+            concours="HEC",
+            filiere="ECG",
+            matiere="ESH",
+            annee=2025,
+            slug="hec_ecg_esh_2025",
+        )
+        slugs = [e["slug"] for e in self.client.get("/api/catalog/epreuves/").json()["results"]]
+        self.assertNotIn("hec_ecg_esh_2025", slugs)
+        hec = self.client.get("/api/catalog/epreuves/hec_ecg_esh_2025/")
+        ens = self.client.get("/api/catalog/epreuves/ens_mp_maths-c_2020/")
+        self.assertEqual(hec.status_code, 404)
+        self.assertEqual(ens.status_code, 404)
+
+    def test_filtre_corrige(self):
+        vide = self.client.get("/api/catalog/epreuves/", {"corrige": "1"})
+        self.assertEqual(vide.json()["count"], 0)
+        GeneratedCopy.objects.create(
+            epreuve=self.ep_a,
+            provider="sonnet",
+            model="m",
+            contenu="# corrigé",
+            avec_rapport_jury=True,
+        )
+        r = self.client.get("/api/catalog/epreuves/", {"corrige": "1"})
+        self.assertEqual(r.json()["count"], 1)
+        self.assertTrue(r.json()["results"][0]["has_corrige"])
 
     def test_liste_sans_n_plus_1(self):
         """Le nombre de requêtes ne dépend pas du nombre d'épreuves (annotations)."""
@@ -162,6 +196,34 @@ class DocumentTests(TestCase):
         self.assertIn("polytechnique.edu", ligne["sujet_url"])
         self.assertIn("polytechnique.edu", ligne["rapport_url"])
 
+    def test_url_stockee_prime_sur_le_manifeste(self):
+        self.ep.sujet_url = "https://exemple.test/sujet.pdf"
+        self.ep.rapport_url = "https://exemple.test/rapport.pdf"
+        self.ep.save(update_fields=["sujet_url", "rapport_url"])
+        liste = self.client.get("/api/catalog/epreuves/", {"matiere": "Maths A"})
+        ligne = liste.json()["results"][0]
+        self.assertEqual(ligne["sujet_url"], "https://exemple.test/sujet.pdf")
+        r = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2022/sujet")
+        self.assertEqual(r.status_code, 302)
+        self.assertEqual(r["Location"], "https://exemple.test/sujet.pdf")
+
+    def test_rapport_2026_sans_url(self):
+        ExamContext.objects.create(
+            concours="X-ENS",
+            filiere="MP",
+            matiere="Maths A",
+            annee=2026,
+            slug="x-ens_mp_maths-a_2026",
+            has_sujet=True,
+        )
+        self.assertEqual(
+            self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2026/rapport").status_code,
+            404,
+        )
+        sujet = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2026/sujet")
+        self.assertEqual(sujet.status_code, 302)
+        self.assertIn("polytechnique.edu", sujet["Location"])
+
 
 class SeedDemoTests(TestCase):
     """Le contenu de démonstration versionné rend le site testable de bout en bout."""
@@ -181,12 +243,16 @@ class SeedDemoTests(TestCase):
         self.assertEqual(GeneratedCopy.objects.count(), 2)
         self.assertEqual(Document.objects.count(), 0)
 
-    def test_parcours_api_complet_sur_la_demo(self):
+    def test_demo_lisible(self):
+        """Le semis de démo est consultable : c'est le catalogue local du front."""
         call_command("seed_demo")
-        detail = self.client.get("/api/catalog/epreuves/demo_mp_maths-a_2024/").json()
-        self.assertTrue(detail["has_corrige"])
-        self.assertEqual(len(detail["copies"]), 2)
-        self.assertIsNone(detail.get("sujet_url"))
+        liste = self.client.get("/api/catalog/epreuves/")
+        self.assertEqual(liste.json()["count"], 2)
+        detail = self.client.get("/api/catalog/epreuves/demo_mp_maths-a_2024/")
+        self.assertEqual(detail.status_code, 200)
+        corps = detail.json()
+        self.assertTrue(corps["has_corrige"])
+        self.assertEqual(len(corps["copies"]), 2)
 
 
 class IngestDocumentsTests(TestCase):
@@ -268,3 +334,56 @@ class IngestCommandTests(TestCase):
             self._ecrire_copie(d, type_="copie IA")
             call_command("ingest_catalog", "--dir", str(d), "--dry-run")
             self.assertEqual(ExamContext.objects.count(), 0)
+
+    def test_ingestion_enregistre_les_urls_du_manifeste(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            self._ecrire_copie(d, type_="corrigé")
+            call_command("ingest_catalog", "--dir", str(d))
+            ep = ExamContext.objects.get()
+            self.assertIn("polytechnique.edu", ep.sujet_url)
+            self.assertIn("polytechnique.edu", ep.rapport_url)
+            self.assertTrue(ep.has_sujet)
+            self.assertTrue(ep.has_rapport)
+
+
+class IngestAnnalesV1Tests(TestCase):
+    def test_uniquement_maths_a_x_ens(self):
+        call_command("ingest_annales")
+        self.assertGreater(ExamContext.objects.count(), 0)
+        self.assertFalse(ExamContext.objects.exclude(matiere="Maths A").exists())
+        self.assertFalse(ExamContext.objects.exclude(concours="X-ENS").exists())
+        self.assertFalse(ExamContext.objects.exclude(filiere="MP").exists())
+
+        y2022 = ExamContext.objects.get(slug="x-ens_mp_maths-a_2022")
+        self.assertTrue(y2022.has_sujet)
+        self.assertTrue(y2022.has_rapport)
+        self.assertIn("polytechnique.edu", y2022.sujet_url)
+        self.assertIn("polytechnique.edu", y2022.rapport_url)
+
+        y2026 = ExamContext.objects.get(slug="x-ens_mp_maths-a_2026")
+        self.assertTrue(y2026.has_sujet)
+        self.assertFalse(y2026.has_rapport)
+        self.assertEqual(y2026.rapport_url, "")
+
+        # Idempotent, et la lecture API sert l'URL stockée.
+        call_command("ingest_annales")
+        self.assertEqual(ExamContext.objects.filter(slug="x-ens_mp_maths-a_2022").count(), 1)
+        r = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2022/")
+        self.assertEqual(r.status_code, 200)
+        self.assertIn("polytechnique.edu", r.json()["sujet_url"])
+        self.assertEqual(r.json()["copies"], [])
+
+    def test_dry_run_n_ecrit_rien(self):
+        call_command("ingest_annales", "--dry-run")
+        self.assertEqual(ExamContext.objects.count(), 0)
+
+    def test_couverture_v1_affiche_le_releve(self):
+        from io import StringIO
+
+        out = StringIO()
+        call_command("couverture_v1", stdout=out)
+        texte = out.getvalue()
+        self.assertIn("x-ens_mp_maths-a_2022", texte)
+        self.assertIn("x-ens_mp_maths-a_2026", texte)
+        self.assertIn("polytechnique.edu", texte)

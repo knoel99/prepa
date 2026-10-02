@@ -1,12 +1,11 @@
-"""Épreuves de banques externes (hors X / X-ENS) — catalogue et téléchargement.
+"""Épreuves de banques externes (hors X / X-ENS) — métadonnées et téléchargement local.
 
 Contrairement à l'X (fichiers résolus par `index.py` avec la nomenclature X), ces
-épreuves sont décrites ici par métadonnées + URLs officielles. Deux usages :
+épreuves sont décrites ici par métadonnées + URLs officielles.
 
-- `BANQUES_EXTERNES` pilote `manage.py ingest_annales` : une `ExamContext` par entrée
-  (l'énoncé n'est **pas réhébergé** sur le site — l'onglet Sujet renvoie à la banque) ;
-- `telechargements()` est fusionné dans le manifest du corpus (`manifest.CORPUS`) pour que
-  `bellecopie corpus` télécharge les **PDF** en local (usage hors-ligne : génération, OCR).
+`telechargements()` est fusionné dans le manifest du corpus (`manifest.CORPUS`) pour
+un usage hors-ligne (génération, OCR). L'API de lecture V1 ne les publie pas :
+`manage.py ingest_annales` ne couvre que Maths A, X / X-ENS.
 
 Les documents restent chez leur banque ; le téléchargement local sert la fabrique de
 corrigés, pas la rediffusion.

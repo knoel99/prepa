@@ -15,8 +15,8 @@ services:
     runtime: python
     region: frankfurt
     plan: starter
-    # Pas de seed_demo : le catalogue ne contient que des données réelles (ingérées
-    # via la pipeline hors-ligne, cf. docs/PIPELINE.md). Catalogue vide → état CatalogueVide.
+    # ingest_annales au build : catalogue V1 Maths A (URL officielles, pas de PDF).
+    # Corrigés : pipeline hors-ligne (ingest_catalog). Pas de seed_demo.
     buildCommand: "pip install -e '.[web]' && python apps/api/manage.py collectstatic --noinput && python apps/api/manage.py migrate && python apps/api/manage.py ingest_annales"
     # Ne rebuild pas l'API pour un commit web-only ou docs-only.
     buildFilter:

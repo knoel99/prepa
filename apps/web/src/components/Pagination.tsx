@@ -30,7 +30,7 @@ export function Pagination({
 
   return (
     <nav
-      className="mt-10 flex items-center justify-between border-t border-white/10 pt-5"
+      className="mt-10 flex items-center justify-between border-t border-neutral-200 pt-5"
       aria-label="Pagination"
     >
       {page > 1 ? (
