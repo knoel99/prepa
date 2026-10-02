@@ -3,6 +3,7 @@ from __future__ import annotations
 from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
+from .corpus_v1 import urls_officielles
 from .models import ExamContext, GeneratedCopy
 
 
@@ -56,17 +57,20 @@ class ExamContextListSerializer(serializers.ModelSerializer):
             "nb_copies",
         )
 
-    def get_sujet_url(self, obj: ExamContext) -> str | None:
-        from bellecopie.corpus.urls import urls_epreuve
+    def _url(self, obj: ExamContext, champ: str) -> str | None:
+        """URL stockée en base, sinon repli manifeste (lignes antérieures à l'ingestion)."""
+        stockee = getattr(obj, champ, "") or ""
+        if stockee:
+            return stockee
+        sujet, rapport = urls_officielles(obj.concours, obj.filiere, obj.matiere, obj.annee)
+        valeur = sujet if champ == "sujet_url" else rapport
+        return valeur or None
 
-        sujet, _ = urls_epreuve(obj.concours, obj.filiere, obj.matiere, obj.annee)
-        return sujet
+    def get_sujet_url(self, obj: ExamContext) -> str | None:
+        return self._url(obj, "sujet_url")
 
     def get_rapport_url(self, obj: ExamContext) -> str | None:
-        from bellecopie.corpus.urls import urls_epreuve
-
-        _, rapport = urls_epreuve(obj.concours, obj.filiere, obj.matiere, obj.annee)
-        return rapport
+        return self._url(obj, "rapport_url")
 
 
 class ExamContextDetailSerializer(ExamContextListSerializer):

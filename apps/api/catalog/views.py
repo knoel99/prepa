@@ -15,6 +15,7 @@ from django.http import Http404, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from rest_framework import generics
 
+from .corpus_v1 import filtrer_v1, urls_officielles
 from .models import Document, ExamContext, GeneratedCopy
 from .serializers import ExamContextDetailSerializer, ExamContextListSerializer
 
@@ -64,10 +65,17 @@ class _CachePublicMixin:
 
 
 class ExamContextListView(_CachePublicMixin, generics.ListAPIView):
+    """Catalogue V1 : Maths A, X / X-ENS, filière MP.
+
+    `?corrige=1` ne garde que les épreuves qui ont un corrigé publié.
+    """
+
     serializer_class = ExamContextListSerializer
 
     def get_queryset(self):
-        qs = _annoter(ExamContext.objects.all())
+        qs = filtrer_v1(_annoter(ExamContext.objects.all()))
+        if self.request.query_params.get("corrige") == "1":
+            qs = qs.filter(has_corrige_annote=True)
         for param, lookup in _FILTRES.items():
             value = self.request.query_params.get(param)
             if value:
@@ -79,7 +87,8 @@ class ExamContextListView(_CachePublicMixin, generics.ListAPIView):
             if q.isdigit():
                 crit |= Q(annee=int(q))
             qs = qs.filter(crit)
-        return qs
+        # Le filtre sur l'annotation `has_corrige_annote` peut perdre le tri du modèle.
+        return qs.order_by("-annee", "concours", "filiere", "matiere")
 
 
 class ExamContextDetailView(_CachePublicMixin, generics.RetrieveAPIView):
@@ -88,18 +97,24 @@ class ExamContextDetailView(_CachePublicMixin, generics.RetrieveAPIView):
 
     def get_queryset(self):
         publiees = GeneratedCopy.objects.filter(published=True)
-        return _annoter(ExamContext.objects.all()).prefetch_related(
+        return filtrer_v1(_annoter(ExamContext.objects.all())).prefetch_related(
             Prefetch("copies", queryset=publiees, to_attr="copies_publiees")
         )
 
 
+def _url_officielle(ep: ExamContext, type_doc: str) -> str:
+    """URL stockée sur l'épreuve, sinon repli manifeste."""
+    stockee = ep.sujet_url if type_doc == Document.SUJET else ep.rapport_url
+    if stockee:
+        return stockee
+    sujet_url, rapport_url = urls_officielles(ep.concours, ep.filiere, ep.matiere, ep.annee)
+    return sujet_url if type_doc == Document.SUJET else rapport_url
+
+
 def _rediriger_officiel(request, slug: str, type_doc: str):
     """Redirige vers le PDF officiel de la banque — le site n'héberge pas sujet/rapport."""
-    ep = get_object_or_404(ExamContext, slug=slug)
-    from bellecopie.corpus.urls import urls_epreuve
-
-    sujet_url, rapport_url = urls_epreuve(ep.concours, ep.filiere, ep.matiere, ep.annee)
-    url = sujet_url if type_doc == Document.SUJET else rapport_url
+    ep = get_object_or_404(filtrer_v1(ExamContext.objects.all()), slug=slug)
+    url = _url_officielle(ep, type_doc)
     if not url:
         raise Http404("document officiel indisponible")
     return HttpResponseRedirect(url)

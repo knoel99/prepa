@@ -59,7 +59,8 @@ help:
 	@echo ""
 	@echo "  API Django (apps/api)"
 	@echo "    make api-migrate           python manage.py migrate"
-	@echo "    make api-ingest            python manage.py ingest_catalog (charge data/generated/copies)"
+	@echo "    make api-annales           Catalogue V1 Maths A (URLs du manifeste, sans téléchargement)"
+	@echo "    make api-ingest            ingest_catalog (copies) puis ingest_annales"
 	@echo "    make api-demo              python manage.py seed_demo (contenu de démonstration)"
 	@echo "    make pipeline              migrate + ingest_documents + ingest_catalog/annales"
 	@echo "    make api-collectstatic     python manage.py collectstatic --noinput"
@@ -187,6 +188,10 @@ generer-copies:
 .PHONY: api-migrate
 api-migrate: venv
 	(cd $(API_DIR) && $(PYTHON) manage.py migrate)
+
+.PHONY: api-annales
+api-annales: venv
+	(cd $(API_DIR) && $(PYTHON) manage.py ingest_annales)
 
 .PHONY: api-ingest
 api-ingest: venv
@@ -324,7 +329,7 @@ check-backend-deps:
 # Le dev local sème la démo (idempotent) : catalogue jamais vide, même sans corpus.
 # Pour charger de vraies copies/documents : make pipeline.
 .PHONY: dev
-dev: venv copy-env check-backend-deps api-migrate api-demo check-frontend-deps
+dev: venv copy-env check-backend-deps api-migrate api-annales api-demo check-frontend-deps
 	@ $(MAKE) --silent stop 2>/dev/null || true
 	@echo ""
 	@echo "🚀 Lancement des services..."

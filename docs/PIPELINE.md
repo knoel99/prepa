@@ -50,6 +50,11 @@ n'en dépend jamais.
    make pipeline        # migrate + ingest_documents + ingest_catalog + ingest_annales
    ```
 
+   `ingest_annales` (V1) n'écrit que **Maths A, X / X-ENS, filière MP**, à partir des URL
+   déjà dans le manifeste. Il ne télécharge pas les PDF et n'ajoute pas les autres matières
+   ni les banques hors prépa scientifique. Les URL sont stockées sur `ExamContext` ;
+   l'API de lecture les sert depuis Postgres.
+
    Pour viser la production, exporter d'abord `DATABASE_URL` (Postgres Render).
    Chaque commande est **idempotente** : réexécuter met à jour, ne duplique pas.
 

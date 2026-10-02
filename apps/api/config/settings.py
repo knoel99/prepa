@@ -119,7 +119,10 @@ REST_FRAMEWORK = {
 # Schéma OpenAPI + Swagger UI (drf-spectacular) : introspection des vues DRF.
 SPECTACULAR_SETTINGS = {
     "TITLE": "La Belle Copie — API catalogue",
-    "DESCRIPTION": "API publique en lecture seule : épreuves, copies/corrigés, documents.",
+    "DESCRIPTION": (
+        "API publique en lecture seule, corpus V1 (Maths A, X / X-ENS, filière MP) : "
+        "catalogue, détail, liens officiels sujet/rapport, corrigés hébergés."
+    ),
     "VERSION": "1.0.0",
 }
 
