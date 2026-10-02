@@ -1,7 +1,8 @@
-"""Supprime de la base les sujets et rapports rehébergés (PDF + Markdown).
+"""No-op : la table des documents officiels n'existe plus.
 
-Seuls les corrigés IA (`GeneratedCopy`) restent sur le site ; sujet et rapport
-pointent vers la banque d'origine (`bellecopie.corpus.urls.urls_epreuve`).
+La migration `0004_suppression_document` a supprimé `catalogue_document`
+(PDF BinaryField + Markdown OCR). Sujet et rapport pointent vers la banque
+(`sujet_url` / `rapport_url`) ; les copies restent dans `GeneratedCopy`.
 
     python manage.py vider_documents_officiels
     python manage.py vider_documents_officiels --dry-run
@@ -11,24 +12,21 @@ from __future__ import annotations
 
 from django.core.management.base import BaseCommand
 
-from catalog.models import Document
-
 
 class Command(BaseCommand):
-    help = "Vide les documents sujet/rapport de la base (non rehébergés sur le site)."
+    help = "No-op : la table catalogue_document a déjà été supprimée (migration 0004)."
 
     def add_arguments(self, parser) -> None:
         parser.add_argument(
             "--dry-run",
             action="store_true",
-            help="affiche le nombre de lignes sans supprimer",
+            help="n'écrit rien (la commande n'écrit jamais)",
         )
 
     def handle(self, *args, **options) -> None:
-        qs = Document.objects.filter(type__in=[Document.SUJET, Document.RAPPORT])
-        nb = qs.count()
-        if options["dry_run"]:
-            self.stdout.write(f"[dry] {nb} document(s) sujet/rapport à supprimer.")
-            return
-        qs.delete()
-        self.stdout.write(self.style.SUCCESS(f"Documents officiels retirés : {nb} supprimé(s)."))
+        self.stdout.write(
+            self.style.NOTICE(
+                "Rien à vider : le modèle Document a été retiré. "
+                "Les copies IA (GeneratedCopy) et les URL banque sont inchangées."
+            )
+        )

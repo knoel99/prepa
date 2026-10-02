@@ -68,7 +68,7 @@ help:
 	@echo "    make api-annales           Catalogue V1 Maths A (URLs du manifeste, sans téléchargement)"
 	@echo "    make api-ingest            ingest_catalog (copies) puis ingest_annales"
 	@echo "    make api-demo              python manage.py seed_demo (contenu de démonstration)"
-	@echo "    make pipeline              migrate + ingest_documents + ingest_catalog/annales"
+	@echo "    make pipeline              migrate + ingest_catalog/annales (ingest_documents = no-op)"
 	@echo "    make api-collectstatic     python manage.py collectstatic --noinput"
 	@echo "    make api-run  (ou api-dev) python manage.py runserver"
 	@echo "    make api-superuser         python manage.py createsuperuser"
@@ -207,14 +207,15 @@ api-ingest: venv
 api-demo: venv
 	(cd $(API_DIR) && $(PYTHON) manage.py seed_demo)
 
-# Pipeline d'alimentation complète (indépendante du site) : documents (PDF+MD) puis
-# copies générées. Suppose le corpus sur disque (bellecopie corpus / bellecopie convert / bellecopie copie).
+# Pipeline d'alimentation (indépendante du site) : URL banque + Markdown des copies.
+# ingest_documents est un no-op conservé (le modèle Document PDF a été retiré).
+# Suppose le corpus sur disque (bellecopie corpus / bellecopie convert / bellecopie copie).
 .PHONY: pipeline
 pipeline: venv
 	(cd $(API_DIR) && $(PYTHON) manage.py migrate)
 	(cd $(API_DIR) && $(PYTHON) manage.py ingest_documents)
 	(cd $(API_DIR) && $(PYTHON) manage.py ingest_catalog && $(PYTHON) manage.py ingest_annales)
-	@echo "✅ Pipeline d'ingestion terminée (documents + copies en base)."
+	@echo "✅ Pipeline d'ingestion terminée (URL banque + copies Markdown en base)."
 
 .PHONY: api-collectstatic
 api-collectstatic: venv
@@ -364,7 +365,7 @@ check-backend-deps:
 	fi
 
 # Le dev local sème la démo (idempotent) : catalogue jamais vide, même sans corpus.
-# Pour charger de vraies copies/documents : make pipeline.
+# Pour charger de vraies copies : make pipeline.
 .PHONY: dev
 dev: check-node venv copy-env check-backend-deps api-migrate api-annales api-demo check-frontend-deps
 	@ $(MAKE) --silent stop 2>/dev/null || true

@@ -1,6 +1,5 @@
-"""Catalogue : la matrice d'épreuves (concours × filière × matière × année), les
-copies IA pré-générées et les documents officiels (sujets, rapports) qui leur sont
-rattachés.
+"""Catalogue : la matrice d'épreuves (concours × filière × matière × année) et les
+copies IA pré-générées qui leur sont rattachées.
 
 Une **copie IA** est la production de l'IA-candidate. Quand elle a été générée avec le
 rapport du jury de l'épreuve (`avec_rapport_jury`), c'est un **corrigé** ; sinon, une
@@ -83,55 +82,3 @@ class GeneratedCopy(models.Model):
 
     def __str__(self) -> str:
         return f"{self.type.capitalize()} {self.provider} — {self.epreuve}"
-
-
-class Document(models.Model):
-    """Un document officiel stocké en base : PDF original et/ou Markdown (OCR).
-
-    Rattaché à une épreuve (sujet, rapport de jury) ou global (programme officiel,
-    `epreuve` nulle). Le PDF vit en `BinaryField` : un seul backend (Postgres, déjà
-    sauvegardé), pas de disque éphémère ni d'object storage. Les requêtes hors service
-    du PDF doivent poser `defer("fichier_pdf")` — les vues et l'admin le font.
-    """
-
-    SUJET = "sujet"
-    RAPPORT = "rapport"
-    PROGRAMME = "programme"
-    TYPES = [(SUJET, "sujet"), (RAPPORT, "rapport de jury"), (PROGRAMME, "programme officiel")]
-
-    epreuve = models.ForeignKey(
-        ExamContext,
-        on_delete=models.CASCADE,
-        related_name="documents",
-        null=True,
-        blank=True,  # nul ⇒ document global (programme officiel)
-    )
-    type = models.CharField(max_length=16, choices=TYPES)
-    nom = models.CharField(max_length=160)  # nom de fichier d'origine (traçabilité)
-    fichier_pdf = models.BinaryField(null=True, blank=True, editable=False)
-    contenu_markdown = models.TextField(blank=True)  # sortie OCR (ou rédigé main)
-    taille = models.PositiveIntegerField(default=0)  # octets du PDF (0 si Markdown seul)
-    sha256 = models.CharField(max_length=64, blank=True)  # empreinte du PDF (ETag)
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
-
-    class Meta:
-        db_table = "catalogue_document"
-        constraints = [
-            models.UniqueConstraint(
-                fields=["epreuve", "type"],
-                condition=models.Q(epreuve__isnull=False),
-                name="document_epreuve_type_unique",
-            ),
-            models.UniqueConstraint(
-                fields=["type", "nom"],
-                condition=models.Q(epreuve__isnull=True),
-                name="document_global_nom_unique",
-            ),
-        ]
-        indexes = [models.Index(fields=["type"])]
-        verbose_name = "document"
-
-    def __str__(self) -> str:
-        cible = self.epreuve or "global"
-        return f"{self.get_type_display()} — {cible} ({self.nom})"

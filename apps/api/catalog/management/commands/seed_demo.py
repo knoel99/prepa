@@ -17,7 +17,7 @@ from catalog.models import ExamContext, GeneratedCopy
 
 FIXTURES = Path(__file__).resolve().parents[2] / "fixtures" / "demo"
 
-# Épreuves de démo : (métadonnées, documents, copies). Les slugs sont posés à la main
+# Épreuves de démo : métadonnées et copies Markdown. Les slugs sont posés à la main
 # (sans accent) pour rester dans le convertisseur <slug:> des URLs.
 EPREUVES = [
     {
