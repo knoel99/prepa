@@ -12,9 +12,9 @@ n'en dépend jamais.
 │  bellecopie convert           OCR Mistral : PDF → .md jumeaux  → data/sources/   │
 │  bellecopie copie …           génère les copies IA / corrigés  → data/generated/ │
 │                                                                             │
-│  manage.py ingest_documents   PDF + .md  → catalog.Document (Postgres)      │
-│  manage.py ingest_catalog     copies     → catalog.GeneratedCopy            │
-│  manage.py ingest_annales     épreuves   → catalog.ExamContext              │
+│  manage.py ingest_documents   no-op (plus de PDF en base)                   │
+│  manage.py ingest_catalog     copies MD  → catalog.GeneratedCopy            │
+│  manage.py ingest_annales     épreuves   → catalog.ExamContext + URL banque │
 │                                                                             │
 └──────────────────────────────┬──────────────────────────────────────────────┘
                                │  (DATABASE_URL de production)
@@ -35,8 +35,9 @@ n'en dépend jamais.
    bellecopie convert data/sources/annales/x-ens_mp_maths_2022/2022_MP_SUJET_MATHS_A_X.pdf
    ```
 
-   L'OCR écrit un `.md` **jumeau à côté de chaque PDF** ; `ingest_documents` le lit
-   automatiquement (c'est lui qui alimente l'onglet « Sujet » rendu en LaTeX).
+   L'OCR écrit un `.md` **jumeau à côté de chaque PDF** (moteur hors-ligne). Le site
+   ne réhéberge ni le PDF ni ce Markdown : l'onglet Sujet/Rapport pointe vers l'URL
+   de la banque (`sujet_url` / `rapport_url`).
 
 2. **Générer les copies** (clé `ANTHROPIC_API_KEY` ou fournisseur compatible) :
 
@@ -47,7 +48,8 @@ n'en dépend jamais.
 3. **Pousser en base** — cible unique :
 
    ```bash
-   make pipeline        # migrate + ingest_documents + ingest_catalog + ingest_annales
+   make pipeline        # migrate + ingest_catalog + ingest_annales
+                        # (ingest_documents reste appelé : no-op, compatibilité)
    ```
 
    `ingest_annales` (V1) n'écrit que **Maths A, X / X-ENS, filière MP**, à partir des URL
@@ -60,10 +62,14 @@ n'en dépend jamais.
 
 ## Garde-fous
 
-- `ingest_documents` refuse un PDF **> 10 Mo** et avertit au-delà de 5 Mo : Postgres
-  (basic-256mb) n'est pas un object storage. Budget indicatif : ~150 Mo de PDF au total.
-- Les drapeaux `has_sujet` / `has_rapport` sont recalculés d'après ce qui est
-  réellement ingéré en base.
+- Aucun PDF en base. Le modèle `Document` (`BinaryField` + Markdown OCR, table
+  `catalogue_document`) a été supprimé par `0004_suppression_document`. Les blobs
+  éventuellement encore présents sont abandonnés à la migration ; les URL officielles
+  restent sur `ExamContext` (ajoutées en `0003`).
+- `ingest_documents` et `vider_documents_officiels` sont des no-op : elles n'écrivent
+  plus rien. `make pipeline` appelle encore la première pour ne pas casser les scripts.
+- Les drapeaux `has_sujet` / `has_rapport` reflètent la présence d'une URL dans le
+  manifeste, pas un fichier stocké.
 - Le contenu de **démonstration** (`manage.py seed_demo`, fixtures versionnées) est
   semé au build Render : le catalogue n'est jamais vide, même avant la première
   vraie ingestion.
