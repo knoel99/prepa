@@ -229,6 +229,11 @@ class SelectionStoreTests(SimpleTestCase):
         self.assertEqual(ids, [])
 
 
+def _flux(reponse) -> bytes:
+    """Corps d'une `FileResponse` (pas d'attribut `content` à partir de Django 6)."""
+    return b"".join(reponse.streaming_content)
+
+
 def _arbre(racine: Path) -> None:
     (racine / "annales" / "x-ens_mp_maths-a_2022").mkdir(parents=True)
     (racine / "copies").mkdir()
@@ -280,13 +285,13 @@ class VueDocumentsTests(SimpleTestCase):
         self.assertIn("inline", flux["Content-Disposition"])
         self.assertIn("sujet.pdf", flux["Content-Disposition"])
         self.assertNotIn(str(self.racine), flux["Content-Disposition"])
-        self.assertEqual(flux.content, b"%PDF-1.4 local")
+        self.assertEqual(_flux(flux), b"%PDF-1.4 local")
 
         meta = self.client.get(url + "?format=url")
         self.assertEqual(meta.status_code, 200)
         self.assertEqual(meta.json()["content_type"], "application/pdf")
         chemin = urlparse(meta.json()["url"]).path
-        self.assertEqual(self.client.get(chemin).content, b"%PDF-1.4 local")
+        self.assertEqual(_flux(self.client.get(chemin)), b"%PDF-1.4 local")
 
     def test_404_absent_invalide_et_methode(self):
         absent = self.client.get("/api/catalog/documents/copies/personne.md")
@@ -360,7 +365,7 @@ class VueDocumentsTests(SimpleTestCase):
                 "/api/catalog/documents/annales/x-ens_mp_maths-a_2022/sujet.pdf?format=stream"
             )
             self.assertEqual(flux.status_code, 200)
-            self.assertEqual(flux.content, b"%PDF-stream")
+            self.assertEqual(_flux(flux), b"%PDF-stream")
             self.assertEqual(flux["Content-Length"], "12")
 
             url = self.client.get(
@@ -466,7 +471,7 @@ class CoexistenceCatalogueTests(TestCase):
         )
 
         pdf = self.client.get("/api/catalog/documents/annales/x-ens_mp_maths-a_2022/sujet.pdf")
-        self.assertEqual(pdf.content, b"%PDF-1.4 local")
+        self.assertEqual(_flux(pdf), b"%PDF-1.4 local")
         copie = self.client.get("/api/catalog/documents/copies/x-ens_mp_maths-a_2022.md")
         self.assertEqual(copie.content.decode(), "# fichier\n")
 
