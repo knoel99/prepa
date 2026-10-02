@@ -86,12 +86,12 @@ class GeneratedCopy(models.Model):
 
 
 class Document(models.Model):
-    """Un document officiel stocké en base : PDF original et/ou Markdown (OCR).
+    """Schéma historique. La lecture V1 ne sert pas ce modèle.
 
-    Rattaché à une épreuve (sujet, rapport de jury) ou global (programme officiel,
-    `epreuve` nulle). Le PDF vit en `BinaryField` : un seul backend (Postgres, déjà
-    sauvegardé), pas de disque éphémère ni d'object storage. Les requêtes hors service
-    du PDF doivent poser `defer("fichier_pdf")` — les vues et l'admin le font.
+    Sujet et rapport passent par les URL de banque. Les PDF et Markdown fichiers
+    passent par `document_store` (disque ou R2, clé relative). `fichier_pdf` peut
+    encore contenir d'anciens binaires : l'API ne le lit pas et n'y écrit plus.
+    Les requêtes qui touchent le modèle posent `defer("fichier_pdf")`.
     """
 
     SUJET = "sujet"

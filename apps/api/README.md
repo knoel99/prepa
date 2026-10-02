@@ -19,8 +19,10 @@ apps/api/
   (`bellecopie.corpus.index.slug`). `GeneratedCopy` = une copie Markdown rattachée à une
   épreuve ; `avec_rapport_jury=True` ⇒ c'est un *corrigé* (doctrine « deux termes » du
   CLAUDE.md racine). Sujet et rapport : URL officielles `sujet_url` / `rapport_url`
-  (pas de PDF réhébergé). `Document` reste au schéma pour d'anciens binaires ; la
-  lecture V1 ne les sert pas.
+  (pas de PDF réhébergé). `Document.fichier_pdf` reste au schéma pour d'anciens
+  binaires ; la lecture ne le sert pas. Les fichiers hors base (PDF, Markdown) se
+  lisent par clé via `GET /api/catalog/documents/<clé>` — disque en dev, Cloudflare
+  R2 en prod ([`../../docs/LOCAL-DOCS-R2.md`](../../docs/LOCAL-DOCS-R2.md)).
 - **API** sous `/api/catalog/` (DRF), **corpus V1** (Maths A, concours X / X-ENS, filière MP) :
   liste paginée annotée (aucun N+1), recherche `?q=`, filtre `?corrige=1`, détail avec
   copies publiées. `sujet` et `rapport` redirigent vers l'URL officielle stockée en base

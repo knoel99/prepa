@@ -1,0 +1,566 @@
+"""Store fichiers (local / R2 simulé) et vue de lecture. Aucun bucket réel."""
+
+from __future__ import annotations
+
+import io
+import tempfile
+from pathlib import Path
+from unittest.mock import MagicMock, patch
+from urllib.parse import urlparse
+
+from django.core.checks import run_checks
+from django.core.exceptions import ImproperlyConfigured
+from django.core.management import call_command
+from django.core.management.base import CommandError
+from django.test import SimpleTestCase, TestCase, override_settings
+from django.test.utils import captured_stdout
+
+from catalog.document_store import (
+    CleInvalide,
+    DocumentIllisible,
+    DocumentIntrouvable,
+    LocalDocumentStore,
+    R2DocumentStore,
+    client_r2,
+    envoyer_arbre,
+    get_document_store,
+    normaliser_cle,
+)
+from catalog.models import Document, ExamContext, GeneratedCopy
+
+
+class NormalisationTests(SimpleTestCase):
+    def test_cle_relative_acceptee(self):
+        self.assertEqual(
+            normaliser_cle("annales/x-ens_mp_maths-a_2022/sujet.PDF"),
+            "annales/x-ens_mp_maths-a_2022/sujet.PDF",
+        )
+        self.assertEqual(normaliser_cle("copies/slug.markdown"), "copies/slug.markdown")
+
+    def test_rejets(self):
+        for cle in (
+            "",
+            "  ",
+            "/etc/passwd.pdf",
+            "C:/secret.pdf",
+            "../secret.pdf",
+            "annales/../../secret.pdf",
+            "annales/../secret.pdf",
+            "annales//sujet.pdf",
+            "annales/./sujet.pdf",
+            "annales/sujet.pdf\\..\\secret.pdf",
+            "notes.txt",
+            "annales/sujet.pdf\x00.md",
+            "copies/a.md\n",
+        ):
+            with self.subTest(cle=cle), self.assertRaises(CleInvalide):
+                normaliser_cle(cle)
+
+
+class LocalStoreTests(SimpleTestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.racine = Path(self.tmp.name) / "docs"
+        self.racine.mkdir()
+        self.copie = self.racine / "copies"
+        self.copie.mkdir()
+        (self.copie / "x.md").write_text("# Titre\n\nDéjà vu.\n", encoding="utf-8")
+        (self.racine / "sujet.pdf").write_bytes(b"%PDF-1.4\n")
+        self.store = LocalDocumentStore(self.racine)
+
+    def test_lit_markdown_et_pdf(self):
+        self.assertEqual(self.store.lire_texte("copies/x.md"), "# Titre\n\nDéjà vu.\n")
+        with self.store.ouvrir_binaire("sujet.pdf") as flux:
+            self.assertEqual(flux.read(), b"%PDF-1.4\n")
+        self.assertTrue(self.store.existe("copies/x.md"))
+        self.assertIsNone(self.store.url_lecture("sujet.pdf"))
+
+    def test_absent(self):
+        self.assertFalse(self.store.existe("copies/manquant.md"))
+        with self.assertRaises(DocumentIntrouvable):
+            self.store.lire_texte("copies/manquant.md")
+
+    def test_utf8_illisible(self):
+        (self.copie / "binaire.md").write_bytes(b"\xff\xfe")
+        with self.assertRaises(DocumentIllisible):
+            self.store.lire_texte("copies/binaire.md")
+
+    def test_lien_qui_sort_de_la_racine(self):
+        dehors = Path(self.tmp.name) / "dehors"
+        dehors.mkdir()
+        (dehors / "secret.pdf").write_bytes(b"%PDF-secret")
+        (self.racine / "lien").symlink_to(dehors, target_is_directory=True)
+        with self.assertRaises(CleInvalide):
+            self.store.ouvrir_binaire("lien/secret.pdf")
+        with self.assertRaises(CleInvalide):
+            self.store.existe("lien/secret.pdf")
+
+    def test_remontee_lexicale(self):
+        secret = Path(self.tmp.name) / "secret.md"
+        secret.write_text("SECRET", encoding="utf-8")
+        with self.assertRaises(CleInvalide):
+            self.store.lire_texte("../secret.md")
+
+
+class R2StoreTests(SimpleTestCase):
+    def _store(self, ttl=120):
+        return R2DocumentStore(
+            bucket="bucket",
+            endpoint_url="https://example.r2.cloudflarestorage.com",
+            access_key_id="id",
+            secret_access_key="secret",
+            presign_ttl=ttl,
+        )
+
+    def test_client_region_auto_signature_v4(self):
+        with (
+            override_settings(
+                R2_BUCKET="bucket",
+                R2_ENDPOINT_URL="https://example.r2.cloudflarestorage.com",
+                R2_ACCESS_KEY_ID="id",
+                R2_SECRET_ACCESS_KEY="secret",
+            ),
+            patch("boto3.client") as fabrique,
+        ):
+            client_r2()
+        self.assertEqual(fabrique.call_args.args[0], "s3")
+        kwargs = fabrique.call_args.kwargs
+        self.assertEqual(kwargs["region_name"], "auto")
+        self.assertEqual(kwargs["endpoint_url"], "https://example.r2.cloudflarestorage.com")
+        self.assertEqual(kwargs["aws_access_key_id"], "id")
+        self.assertEqual(kwargs["aws_secret_access_key"], "secret")
+        self.assertEqual(kwargs["config"].signature_version, "s3v4")
+
+    def test_url_presignee(self):
+        client = MagicMock()
+        client.head_object.return_value = {}
+        client.generate_presigned_url.return_value = "https://signed.example/sujet.pdf"
+        store = self._store()
+        with patch.object(store, "_client", return_value=client):
+            url = store.url_lecture("annales/x/sujet.pdf")
+        self.assertEqual(url, "https://signed.example/sujet.pdf")
+        client.head_object.assert_called_once_with(Bucket="bucket", Key="annales/x/sujet.pdf")
+        client.generate_presigned_url.assert_called_once_with(
+            "get_object",
+            Params={"Bucket": "bucket", "Key": "annales/x/sujet.pdf"},
+            ExpiresIn=120,
+        )
+
+    def test_absent_et_panne(self):
+        from botocore.exceptions import ClientError
+
+        def erreur(code, statut):
+            return ClientError(
+                {
+                    "Error": {"Code": code, "Message": "x"},
+                    "ResponseMetadata": {"HTTPStatusCode": statut},
+                },
+                "HeadObject",
+            )
+
+        store = self._store()
+        client = MagicMock()
+        client.head_object.side_effect = erreur("NoSuchKey", 404)
+        with patch.object(store, "_client", return_value=client):
+            self.assertFalse(store.existe("annales/x/sujet.pdf"))
+            client.generate_presigned_url.assert_not_called()
+        client.head_object.side_effect = erreur("InternalError", 500)
+        with patch.object(store, "_client", return_value=client):
+            from catalog.document_store import StockageIndisponible
+
+            with self.assertRaises(StockageIndisponible):
+                store.url_lecture("annales/x/sujet.pdf")
+
+    def test_secrets_vides(self):
+        with self.assertRaises(ImproperlyConfigured):
+            R2DocumentStore(
+                bucket="",
+                endpoint_url="",
+                access_key_id="",
+                secret_access_key="",
+            )
+
+    def test_cle_invalide_sans_reseau(self):
+        store = self._store()
+        with patch.object(store, "_client") as client, self.assertRaises(CleInvalide):
+            store.existe("../secret.pdf")
+        client.assert_not_called()
+
+
+class SelectionStoreTests(SimpleTestCase):
+    def test_defaut_local(self):
+        with override_settings(DOCUMENT_STORAGE="local", BELLECOPIE_DOCUMENTS_DIR="/tmp/docs"):
+            store = get_document_store()
+        self.assertIsInstance(store, LocalDocumentStore)
+        self.assertEqual(store.mode, "local")
+
+    def test_r2(self):
+        with override_settings(
+            DOCUMENT_STORAGE="r2",
+            R2_BUCKET="b",
+            R2_ENDPOINT_URL="https://e.example",
+            R2_ACCESS_KEY_ID="id",
+            R2_SECRET_ACCESS_KEY="sec",
+            R2_PRESIGN_TTL_SECONDS=90,
+        ):
+            store = get_document_store()
+        self.assertIsInstance(store, R2DocumentStore)
+        self.assertEqual(store.presign_ttl, 90)
+
+    def test_mode_inconnu(self):
+        with override_settings(DOCUMENT_STORAGE="s3"), self.assertRaises(ImproperlyConfigured):
+            get_document_store()
+
+    def test_check_r2_incomplet(self):
+        with override_settings(
+            DOCUMENT_STORAGE="r2",
+            R2_BUCKET="",
+            R2_ENDPOINT_URL="",
+            R2_ACCESS_KEY_ID="",
+            R2_SECRET_ACCESS_KEY="",
+        ):
+            ids = [e.id for e in run_checks() if e.id == "catalog.E001"]
+        self.assertEqual(ids, ["catalog.E001"])
+
+    def test_check_local_silencieux(self):
+        with override_settings(DOCUMENT_STORAGE="local"):
+            ids = [e.id for e in run_checks() if e.id == "catalog.E001"]
+        self.assertEqual(ids, [])
+
+
+def _arbre(racine: Path) -> None:
+    (racine / "annales" / "x-ens_mp_maths-a_2022").mkdir(parents=True)
+    (racine / "copies").mkdir()
+    (racine / "annales" / "x-ens_mp_maths-a_2022" / "sujet.pdf").write_bytes(b"%PDF-1.4 local")
+    (racine / "annales" / "x-ens_mp_maths-a_2022" / "sujet.md").write_text(
+        "# Sujet\n\nÉpreuve.\n", encoding="utf-8"
+    )
+    (racine / "copies" / "x-ens_mp_maths-a_2022.md").write_text("# fichier\n", encoding="utf-8")
+    (racine / "notes.txt").write_text("ignorer", encoding="utf-8")
+
+
+class VueDocumentsTests(SimpleTestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.racine = Path(self.tmp.name)
+        _arbre(self.racine)
+        self.ctx = override_settings(
+            DOCUMENT_STORAGE="local",
+            BELLECOPIE_DOCUMENTS_DIR=self.racine,
+        )
+        self.ctx.enable()
+        self.addCleanup(self.ctx.disable)
+
+    def test_markdown_texte_et_json(self):
+        url = "/api/catalog/documents/annales/x-ens_mp_maths-a_2022/sujet.md"
+        texte = self.client.get(url)
+        self.assertEqual(texte.status_code, 200)
+        self.assertTrue(texte["Content-Type"].startswith("text/markdown"))
+        self.assertIn("Épreuve", texte.content.decode())
+        self.assertIn("public", texte["Cache-Control"])
+
+        brut = self.client.get(url + "?format=json")
+        self.assertEqual(brut.status_code, 200)
+        self.assertEqual(brut.json()["cle"], "annales/x-ens_mp_maths-a_2022/sujet.md")
+        self.assertEqual(brut.json()["contenu"], "# Sujet\n\nÉpreuve.\n")
+        self.assertIn("Épreuve", brut.content.decode())
+
+        via_accept = self.client.get(url, HTTP_ACCEPT="application/json")
+        self.assertEqual(via_accept.json()["contenu"], "# Sujet\n\nÉpreuve.\n")
+        force_texte = self.client.get(url + "?format=text", HTTP_ACCEPT="application/json")
+        self.assertTrue(force_texte["Content-Type"].startswith("text/markdown"))
+
+    def test_pdf_local_flux_et_url(self):
+        url = "/api/catalog/documents/annales/x-ens_mp_maths-a_2022/sujet.pdf"
+        flux = self.client.get(url)
+        self.assertEqual(flux.status_code, 200)
+        self.assertEqual(flux["Content-Type"], "application/pdf")
+        self.assertIn("inline", flux["Content-Disposition"])
+        self.assertIn("sujet.pdf", flux["Content-Disposition"])
+        self.assertNotIn(str(self.racine), flux["Content-Disposition"])
+        self.assertEqual(flux.content, b"%PDF-1.4 local")
+
+        meta = self.client.get(url + "?format=url")
+        self.assertEqual(meta.status_code, 200)
+        self.assertEqual(meta.json()["content_type"], "application/pdf")
+        chemin = urlparse(meta.json()["url"]).path
+        self.assertEqual(self.client.get(chemin).content, b"%PDF-1.4 local")
+
+    def test_404_absent_invalide_et_methode(self):
+        absent = self.client.get("/api/catalog/documents/copies/personne.md")
+        self.assertEqual(absent.status_code, 404)
+        self.assertEqual(absent.json()["detail"], "document introuvable")
+        self.assertIn("no-store", absent["Cache-Control"])
+
+        for cle in (
+            "annales/%2e%2e/secret.md",
+            "notes.txt",
+            "annales/%5Csecret.pdf",
+        ):
+            with self.subTest(cle=cle):
+                r = self.client.get(f"/api/catalog/documents/{cle}")
+                self.assertEqual(r.status_code, 404)
+                self.assertNotIn(b"SECRET", r.content)
+
+        self.assertEqual(
+            self.client.post("/api/catalog/documents/copies/x-ens_mp_maths-a_2022.md").status_code,
+            405,
+        )
+        inconnu = self.client.get(
+            "/api/catalog/documents/copies/x-ens_mp_maths-a_2022.md?format=xml"
+        )
+        self.assertEqual(inconnu.status_code, 400)
+        self.assertEqual(inconnu.json()["detail"], "format inconnu")
+        texte_pdf = self.client.get(
+            "/api/catalog/documents/annales/x-ens_mp_maths-a_2022/sujet.pdf?format=text"
+        )
+        self.assertEqual(texte_pdf.status_code, 400)
+
+    def test_markdown_illisible(self):
+        (self.racine / "copies" / "binaire.md").write_bytes(b"\xff")
+        r = self.client.get("/api/catalog/documents/copies/binaire.md")
+        self.assertEqual(r.status_code, 415)
+        self.assertEqual(r.json()["detail"], "document illisible")
+
+    def test_r2_redirige_et_streame(self):
+        from botocore.exceptions import ClientError
+
+        client = MagicMock()
+        client.head_object.return_value = {}
+        client.generate_presigned_url.return_value = "https://signed.example/sujet.pdf?X-Amz=1"
+        client.get_object.return_value = {
+            "Body": io.BytesIO(b"%PDF-stream"),
+            "ContentLength": 12,
+        }
+        with (
+            override_settings(
+                DOCUMENT_STORAGE="r2",
+                R2_BUCKET="b",
+                R2_ENDPOINT_URL="https://e.example",
+                R2_ACCESS_KEY_ID="id",
+                R2_SECRET_ACCESS_KEY="sec",
+                R2_PRESIGN_TTL_SECONDS=90,
+            ),
+            patch("catalog.document_store.client_s3", return_value=client),
+        ):
+            redirection = self.client.get(
+                "/api/catalog/documents/annales/x-ens_mp_maths-a_2022/sujet.pdf"
+            )
+            self.assertEqual(redirection.status_code, 302)
+            self.assertEqual(redirection["Location"], "https://signed.example/sujet.pdf?X-Amz=1")
+            self.assertIn("no-store", redirection["Cache-Control"])
+            self.assertEqual(
+                client.generate_presigned_url.call_args.kwargs["ExpiresIn"],
+                90,
+            )
+
+            flux = self.client.get(
+                "/api/catalog/documents/annales/x-ens_mp_maths-a_2022/sujet.pdf?format=stream"
+            )
+            self.assertEqual(flux.status_code, 200)
+            self.assertEqual(flux.content, b"%PDF-stream")
+            self.assertEqual(flux["Content-Length"], "12")
+
+            url = self.client.get(
+                "/api/catalog/documents/annales/x-ens_mp_maths-a_2022/sujet.pdf?format=json"
+            )
+            self.assertEqual(url.status_code, 200)
+            self.assertEqual(url.json()["url"], "https://signed.example/sujet.pdf?X-Amz=1")
+
+            client.get_object.return_value = {
+                "Body": io.BytesIO(b"# depuis R2\n"),
+                "ContentLength": 12,
+            }
+            md = self.client.get("/api/catalog/documents/copies/x-ens_mp_maths-a_2022.md")
+            self.assertEqual(md.status_code, 200)
+            self.assertIn("depuis R2", md.content.decode())
+
+            client.get_object.side_effect = ClientError(
+                {
+                    "Error": {"Code": "NoSuchKey", "Message": "no"},
+                    "ResponseMetadata": {"HTTPStatusCode": 404},
+                },
+                "GetObject",
+            )
+            manquant = self.client.get("/api/catalog/documents/copies/absent.md")
+            self.assertEqual(manquant.status_code, 404)
+
+            client.get_object.side_effect = None
+            client.head_object.side_effect = ClientError(
+                {
+                    "Error": {"Code": "InternalError", "Message": "boom"},
+                    "ResponseMetadata": {"HTTPStatusCode": 500},
+                },
+                "HeadObject",
+            )
+            panne = self.client.get(
+                "/api/catalog/documents/annales/x-ens_mp_maths-a_2022/sujet.pdf"
+            )
+            self.assertEqual(panne.status_code, 502)
+            self.assertEqual(panne.json()["detail"], "stockage indisponible")
+            self.assertNotIn(b"boom", panne.content)
+
+    def test_r2_sans_secrets(self):
+        with override_settings(
+            DOCUMENT_STORAGE="r2",
+            R2_BUCKET="",
+            R2_ENDPOINT_URL="",
+            R2_ACCESS_KEY_ID="",
+            R2_SECRET_ACCESS_KEY="",
+        ):
+            r = self.client.get("/api/catalog/documents/annales/x-ens_mp_maths-a_2022/sujet.pdf")
+        self.assertEqual(r.status_code, 503)
+        self.assertEqual(r.json()["detail"], "stockage non configuré")
+
+
+class CoexistenceCatalogueTests(TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.racine = Path(self.tmp.name)
+        _arbre(self.racine)
+        ctx = override_settings(DOCUMENT_STORAGE="local", BELLECOPIE_DOCUMENTS_DIR=self.racine)
+        ctx.enable()
+        self.addCleanup(ctx.disable)
+        self.ep = ExamContext.objects.create(
+            concours="X-ENS",
+            filiere="MP",
+            matiere="Maths A",
+            annee=2022,
+            slug="x-ens_mp_maths-a_2022",
+            has_sujet=True,
+            has_rapport=True,
+        )
+        GeneratedCopy.objects.create(
+            epreuve=self.ep,
+            provider="opus",
+            model="m",
+            contenu="# base",
+            avec_rapport_jury=True,
+        )
+        Document.objects.create(
+            epreuve=self.ep,
+            type=Document.SUJET,
+            nom="sujet.pdf",
+            fichier_pdf=b"%PDF-db",
+            contenu_markdown="# db",
+            taille=7,
+        )
+
+    def test_banque_et_copie_en_base_restent_en_place(self):
+        detail = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2022/")
+        self.assertEqual(detail.status_code, 200)
+        self.assertEqual(detail.json()["copies"][0]["contenu"], "# base")
+        self.assertIn("polytechnique.edu", detail.json()["sujet_url"])
+
+        banque = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2022/sujet")
+        self.assertEqual(banque.status_code, 302)
+        self.assertIn("polytechnique.edu", banque["Location"])
+        self.assertEqual(
+            self.client.get(
+                "/api/catalog/epreuves/x-ens_mp_maths-a_2022/sujet/markdown"
+            ).status_code,
+            404,
+        )
+
+        pdf = self.client.get("/api/catalog/documents/annales/x-ens_mp_maths-a_2022/sujet.pdf")
+        self.assertEqual(pdf.content, b"%PDF-1.4 local")
+        copie = self.client.get("/api/catalog/documents/copies/x-ens_mp_maths-a_2022.md")
+        self.assertEqual(copie.content.decode(), "# fichier\n")
+
+    def test_binaire_en_base_nest_pas_servi(self):
+        r = self.client.get("/api/catalog/documents/annales/pas-sur-disque/sujet.pdf")
+        self.assertEqual(r.status_code, 404)
+        self.assertNotIn(b"%PDF-db", r.content)
+
+
+class SyncR2Tests(SimpleTestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.racine = Path(self.tmp.name)
+        _arbre(self.racine)
+        (self.racine / "lien.md").symlink_to(self.racine / "copies" / "x-ens_mp_maths-a_2022.md")
+
+    def test_dry_run_sans_secrets(self):
+        with (
+            override_settings(
+                R2_BUCKET="",
+                R2_ENDPOINT_URL="",
+                R2_ACCESS_KEY_ID="",
+                R2_SECRET_ACCESS_KEY="",
+            ),
+            patch("catalog.management.commands.sync_docs_to_r2.client_s3") as fabrique,
+            captured_stdout() as sortie,
+        ):
+            call_command("sync_docs_to_r2", "--dir", str(self.racine), "--dry-run")
+        fabrique.assert_not_called()
+        texte = sortie.getvalue()
+        self.assertIn("copies/x-ens_mp_maths-a_2022.md", texte)
+        self.assertIn("annales/x-ens_mp_maths-a_2022/sujet.pdf", texte)
+        self.assertNotIn("notes.txt", texte)
+        self.assertNotIn("lien.md", texte)
+        self.assertIn("ignoré", texte)
+
+    def test_prefixe_et_envoi(self):
+        client = MagicMock()
+        with (
+            override_settings(
+                R2_BUCKET="bucket-test",
+                R2_ENDPOINT_URL="https://e.example",
+                R2_ACCESS_KEY_ID="id",
+                R2_SECRET_ACCESS_KEY="sec",
+            ),
+            patch("catalog.management.commands.sync_docs_to_r2.client_s3", return_value=client),
+            captured_stdout() as sortie,
+        ):
+            call_command(
+                "sync_docs_to_r2",
+                "--dir",
+                str(self.racine),
+                "--prefix",
+                "backup",
+            )
+        self.assertIn("envoyé", sortie.getvalue())
+        cles = [appel.args[2] for appel in client.upload_file.call_args_list]
+        self.assertIn("backup/copies/x-ens_mp_maths-a_2022.md", cles)
+        self.assertNotIn("notes.txt", " ".join(cles))
+        md = next(a for a in client.upload_file.call_args_list if a.args[2].endswith(".md"))
+        pdf = next(a for a in client.upload_file.call_args_list if a.args[2].endswith(".pdf"))
+        self.assertEqual(md.kwargs["ExtraArgs"]["ContentType"], "text/markdown")
+        self.assertEqual(pdf.kwargs["ExtraArgs"]["ContentType"], "application/pdf")
+        self.assertEqual(pdf.args[1], "bucket-test")
+
+    def test_dossier_absent_et_prefixe_interdit(self):
+        with self.assertRaises(CommandError):
+            call_command("sync_docs_to_r2", "--dir", str(self.racine / "absent"), "--dry-run")
+        with self.assertRaises(CommandError):
+            call_command(
+                "sync_docs_to_r2",
+                "--dir",
+                str(self.racine),
+                "--prefix",
+                "..",
+                "--dry-run",
+            )
+
+    def test_envoi_sans_secrets(self):
+        with (
+            override_settings(
+                R2_BUCKET="",
+                R2_ENDPOINT_URL="",
+                R2_ACCESS_KEY_ID="",
+                R2_SECRET_ACCESS_KEY="",
+            ),
+            self.assertRaises(CommandError),
+        ):
+            call_command("sync_docs_to_r2", "--dir", str(self.racine))
+
+    def test_envoyer_arbre(self):
+        client = MagicMock()
+        cles = envoyer_arbre(self.racine, client=client, bucket="b", prefix="")
+        self.assertIn("copies/x-ens_mp_maths-a_2022.md", cles)
+        self.assertNotIn("lien.md", cles)
+        client.upload_file.assert_called()
