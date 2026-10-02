@@ -18,10 +18,32 @@ rapport de jury et corrigé, lisibles en PDF comme en Markdown/LaTeX copiable.
 1. **Le moteur** (`src/bellecopie/`, CLI `bellecopie`) — génère copies et sujets, note, compare,
    convertit les PDF en Markdown (OCR). Fonctionne hors-ligne du site.
 2. **La pipeline d'ingestion** (commandes Django, [`docs/PIPELINE.md`](docs/PIPELINE.md)) —
-   pousse documents (PDF + Markdown) et copies dans Postgres. Indépendante du site.
+   écrit en base les métadonnées, les URL officielles et le Markdown des copies.
+   Indépendante du site.
 3. **Le site** (`apps/api/` + `apps/web/`) — pure consultation, publique, sans comptes :
-   catalogue avec recherche, onglets Sujet / Rapport / Corrigé / Copie IA, source
-   Markdown copiable en un clic, PDF servis avec cache.
+   catalogue, onglets Sujet / Rapport / Corrigé / Copie IA. Le Markdown des copies
+   est servi par l'API ; sujet et rapport renvoient vers la banque.
+
+## Architecture
+
+Le front lit l'API. L'API lit la base. Les PDF n'y entrent pas.
+
+```mermaid
+flowchart LR
+  Web["Next.js<br/>apps/web"] -->|HTTP| API["API Django<br/>apps/api"]
+  API --> DB[("SQLite en local<br/>Postgres en prod<br/>métadonnées + Markdown")]
+  API -->|redirige sujet et rapport| PDF["PDF hors base<br/>disque, object storage<br/>ou URL de banque"]
+  Ingest["Ingestion"] -->|métadonnées, URL, Markdown seulement| DB
+```
+
+- **Front → API.** `apps/web` (Next.js) appelle `apps/api` (Django) en HTTP
+  (`API_ORIGIN`, proxy `/api`). Lecture seule, sans comptes.
+- **Base.** Métadonnées d'épreuve (`ExamContext`, dont `sujet_url` et `rapport_url`)
+  et Markdown des corrigés et copies (`GeneratedCopy.contenu`). SQLite en local,
+  Postgres en production. Aucun binaire PDF.
+- **Fichiers.** Sujets et rapports restent sur disque (`data/sources/`, hors dépôt),
+  en object storage, ou à l'URL de la banque. `ingest_annales` n'écrit que les
+  métadonnées et les URL ; `ingest_catalog` n'écrit que le Markdown.
 
 ## Installation
 
