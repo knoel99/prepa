@@ -68,7 +68,8 @@ help:
 	@echo "    make api-annales           Catalogue V1 Maths A (URLs du manifeste, sans téléchargement)"
 	@echo "    make api-ingest            ingest_catalog (copies) puis ingest_annales"
 	@echo "    make api-demo              python manage.py seed_demo (contenu de démonstration)"
-	@echo "    make pipeline              migrate + ingest_catalog/annales (ingest_documents = no-op)"
+	@echo "    make pipeline              migrate + métadonnées/Markdown en base (pas de blob)"
+	@echo "    make pipeline-r2           idem + envoi R2 (machine locale, corpus sur disque)"
 	@echo "    make api-collectstatic     python manage.py collectstatic --noinput"
 	@echo "    make api-run  (ou api-dev) python manage.py runserver"
 	@echo "    make api-superuser         python manage.py createsuperuser"
@@ -208,14 +209,23 @@ api-demo: venv
 	(cd $(API_DIR) && $(PYTHON) manage.py seed_demo)
 
 # Pipeline d'alimentation (indépendante du site) : URL banque + Markdown des copies.
-# ingest_documents est un no-op conservé (le modèle Document PDF a été retiré).
+# ingest_documents sans --r2 n'écrit rien (le modèle Document PDF a été retiré).
 # Suppose le corpus sur disque (bellecopie corpus / bellecopie convert / bellecopie copie).
+# L'envoi des blobs vers R2 est une étape séparée (machine qui a les fichiers) :
+# make pipeline-r2. Render ne lance pas cet envoi.
 .PHONY: pipeline
 pipeline: venv
 	(cd $(API_DIR) && $(PYTHON) manage.py migrate)
 	(cd $(API_DIR) && $(PYTHON) manage.py ingest_documents)
 	(cd $(API_DIR) && $(PYTHON) manage.py ingest_catalog && $(PYTHON) manage.py ingest_annales)
-	@echo "✅ Pipeline d'ingestion terminée (URL banque + copies Markdown en base)."
+	@echo "✅ Pipeline base terminée (URL banque + copies Markdown). Blobs R2 : make pipeline-r2."
+
+# À lancer sur la machine qui a le corpus (WSL), avec DATABASE_URL (Postgres
+# externe Render) et R2_* exportés. Pas sur le service Render.
+.PHONY: pipeline-r2
+pipeline-r2: pipeline
+	(cd $(API_DIR) && $(PYTHON) manage.py sync_docs_to_r2 --canonique)
+	@echo "✅ Documents envoyés vers R2 (clés annales/<slug>/, copies/<slug>, programmes/)."
 
 .PHONY: api-collectstatic
 api-collectstatic: venv

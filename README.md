@@ -33,7 +33,9 @@ flowchart LR
   Web["Next.js<br/>apps/web"] -->|HTTP| API["API Django<br/>apps/api"]
   API --> DB[("SQLite en local<br/>Postgres en prod<br/>métadonnées + Markdown")]
   API -->|redirige sujet et rapport| PDF["PDF hors base<br/>disque, object storage<br/>ou URL de banque"]
-  Ingest["Ingestion"] -->|métadonnées, URL, Markdown seulement| DB
+  Ingest["Ingestion locale"] -->|métadonnées, URL, Markdown| DB
+  Ingest -->|PDF et Markdown| R2["Cloudflare R2"]
+  API -->|DOCUMENT_STORAGE=r2| R2
 ```
 
 - **Front → API.** `apps/web` (Next.js) appelle `apps/api` (Django) en HTTP
@@ -41,9 +43,10 @@ flowchart LR
 - **Base.** Métadonnées d'épreuve (`ExamContext`, dont `sujet_url` et `rapport_url`)
   et Markdown des corrigés et copies (`GeneratedCopy.contenu`). SQLite en local,
   Postgres en production. Aucun binaire PDF.
-- **Fichiers.** Sujets et rapports restent sur disque (`data/sources/`, hors dépôt),
-  en object storage, ou à l'URL de la banque. `ingest_annales` n'écrit que les
-  métadonnées et les URL ; `ingest_catalog` n'écrit que le Markdown.
+- **Fichiers.** L'ingestion locale (`make pipeline-r2`, poste WSL) envoie les
+  PDF et Markdown vers Cloudflare R2 (`annales/<slug>/…`, `copies/<slug>.…`).
+  L'API Render les lit (`DOCUMENT_STORAGE=r2`). `ingest_annales` n'écrit en
+  base que les métadonnées et les URL ; `ingest_catalog` n'écrit que le Markdown.
 
 ## Installation
 
@@ -77,7 +80,9 @@ bellecopie copie --niveau jury --concours X-ENS --filiere MP --matiere "Maths A"
 ```
 
 Génération en lot : `bash scripts/generer_copies_x.sh --matiere "Maths A"`.
-Alimentation de la base : `make pipeline` (cf. [`docs/PIPELINE.md`](docs/PIPELINE.md)).
+Alimentation : `make pipeline` (base seule) ou `make pipeline-r2` (base + R2,
+depuis la machine qui a le corpus). Cf. [`docs/PIPELINE.md`](docs/PIPELINE.md)
+et [`docs/LOCAL-DOCS-R2.md`](docs/LOCAL-DOCS-R2.md).
 
 ## Niveaux de préparation
 

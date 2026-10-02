@@ -93,11 +93,17 @@ supprimé après 30 jours).
 ## Passer de la démo au corpus réel
 
 `seed_demo` ne charge que 2 épreuves fictives. Pour publier le vrai corpus, exécuter la
-**pipeline d'ingestion** contre la base de prod (voir [`PIPELINE.md`](PIPELINE.md)) :
-`ingest_catalog` + `ingest_annales` (`make pipeline` ; `ingest_documents` est un no-op). Elle suppose
-le corpus + les copies générées sur disque et le moteur `bellecopie` installé — donc
-lancée depuis une machine disposant des données, avec `DATABASE_URL` pointant sur la
-base Render, pas au build.
+**pipeline d'ingestion** depuis la machine qui a les fichiers (WSL), pas au build
+Render (voir [`PIPELINE.md`](PIPELINE.md) et [`LOCAL-DOCS-R2.md`](LOCAL-DOCS-R2.md)) :
+
+```bash
+export DATABASE_URL='…'   # URL externe du Postgres Render
+export R2_BUCKET_NAME='…' R2_ENDPOINT='…' R2_ACCESS_KEY_ID='…' R2_SECRET_ACCESS_KEY='…'
+make pipeline-r2          # base (métadonnées + Markdown) + blobs R2
+```
+
+Le build Render lance seulement `migrate` et `ingest_annales` (URL du manifeste).
+Avec `DOCUMENT_STORAGE=r2`, l'API **lit** le bucket ; elle n'y écrit pas.
 
 ## Vérifier localement avant de pousser
 

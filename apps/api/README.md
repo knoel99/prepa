@@ -35,10 +35,12 @@ apps/api/
 ## Pipeline d'alimentation (indépendante du site)
 
 ```bash
-python manage.py ingest_documents   # no-op (compatibilité ; plus de PDF en base)
-python manage.py ingest_catalog     # copies générées   → GeneratedCopy
-python manage.py ingest_annales     # épreuves du corpus → ExamContext
-python manage.py seed_demo          # contenu de démonstration versionné (idempotent)
+python manage.py ingest_documents          # n'écrit rien (compatibilité)
+python manage.py ingest_documents --r2      # corpus local → R2 (clés canoniques)
+python manage.py sync_docs_to_r2 --canonique
+python manage.py ingest_catalog             # copies générées   → GeneratedCopy
+python manage.py ingest_annales             # épreuves du corpus → ExamContext
+python manage.py seed_demo                  # contenu de démonstration versionné (idempotent)
 ```
 
 Flux complet : [`../../docs/PIPELINE.md`](../../docs/PIPELINE.md).
