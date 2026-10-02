@@ -16,6 +16,10 @@ make dev       # lance tout (API + frontend) → ouvre http://localhost:3000
 `make dev` s'occupe de tout (migrations, semis du contenu de démonstration, démarrage
 des deux services). Appuie sur Ctrl+C pour tout arrêter.
 
+**Node.js ≥ 20.9** est requis (Next.js 16). La CI et le `.nvmrc` à la racine pin Node 22.
+`make setup`, `make web-install`, `make web-dev` et `make dev` refusent immédiatement
+si la version est trop ancienne.
+
 ---
 
 Alternative manuelle (deux terminaux) :
