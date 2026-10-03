@@ -20,6 +20,8 @@ import {
 type Props = {
   options: OptionsFiltres;
   etat: EtatFiltres;
+  /** Nombre d'épreuves de la vue courante, affiché à droite des pastilles. */
+  nombre: number;
 };
 
 const ZONES: { cle: CleFiltre; label: string }[] = [
@@ -29,20 +31,37 @@ const ZONES: { cle: CleFiltre; label: string }[] = [
   { cle: "annee", label: "Année" },
 ];
 
-const champ =
-  "border border-neutral-300 bg-white px-2 py-1 text-sm text-neutral-900";
-
 function libelleRetrait(tag: TagFiltre): string {
   if (tag.cle === "q") return `Retirer la recherche ${tag.valeur}`;
   if (tag.cle === "corrige") return "Retirer le filtre avec corrigé";
   return `Retirer ${tag.libelle}`;
 }
 
+function Chevron({ ouvert }: { ouvert: boolean }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="12"
+      height="12"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={ouvert ? "rotate-180" : undefined}
+    >
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}
+
 /**
  * Filtres du catalogue. Une zone ouvre les valeurs publiées ; la validation
  * pose des tags. La croix d'un tag retire ce filtre tout de suite.
  */
-export function FiltresCatalogue({ options, etat }: Props) {
+export function FiltresCatalogue({ options, etat, nombre }: Props) {
   const router = useRouter();
   const titrePanneau = useId();
   const zone = useRef<HTMLDivElement>(null);
@@ -151,10 +170,13 @@ export function FiltresCatalogue({ options, etat }: Props) {
   const montrerTout = !estCatalogueEntier(etat, options.annees);
   const zoneOuverte = ZONES.find((zoneFiltre) => zoneFiltre.cle === panneau);
 
+  const compte =
+    nombre.toLocaleString("fr-FR") + " épreuve" + (nombre === 1 ? "" : "s");
+
   return (
-    <div className="mt-8" ref={zone}>
+    <div ref={zone}>
       <form
-        className="flex flex-wrap items-center gap-2"
+        className="flex flex-col gap-2"
         role="search"
         aria-label="Filtrer le catalogue"
         action="/"
@@ -165,66 +187,93 @@ export function FiltresCatalogue({ options, etat }: Props) {
           aller({ ...etatRef.current, q: recherche.trim() });
         }}
       >
-        <input
-          type="search"
-          name="q"
-          placeholder="Rechercher (matière, concours, année)…"
-          className={`${champ} w-full sm:w-64`}
-          value={recherche}
-          onChange={(event) => majRecherche(event.target.value)}
-          aria-label="Recherche"
-        />
-        {etat.concours.map((valeur) => (
-          <input key={`concours-${valeur}`} type="hidden" name="concours" value={valeur} />
-        ))}
-        {etat.filiere.map((valeur) => (
-          <input key={`filiere-${valeur}`} type="hidden" name="filiere" value={valeur} />
-        ))}
-        {etat.matiere.map((valeur) => (
-          <input key={`matiere-${valeur}`} type="hidden" name="matiere" value={valeur} />
-        ))}
-        {etat.annees.map((valeur) => (
-          <input key={`annee-${valeur}`} type="hidden" name="annee" value={valeur} />
-        ))}
-        {ZONES.map(({ cle, label }) => {
-          const publiees = publieesDe(cle);
-          const courant = cle === "annee" ? etat.annees : etat[cle];
-          if (publiees.length === 0 && courant.length === 0) return null;
-          return (
-            <button
-              key={cle}
-              type="button"
-              className={`${champ} cursor-pointer ${panneau === cle ? "border-neutral-900" : ""}`}
-              aria-expanded={panneau === cle}
-              aria-haspopup="dialog"
-              aria-controls={panneau === cle ? titrePanneau : undefined}
-              onClick={() => ouvrir(cle)}
-            >
-              {label}
-            </button>
-          );
-        })}
-        {montrerCorrige && (
-          <label className="flex items-center gap-1.5 text-sm text-neutral-600">
-            <input
-              type="checkbox"
-              name="corrige"
-              value="1"
-              checked={etat.corrige}
-              onChange={(event) => aller({ ...etatRef.current, corrige: event.target.checked })}
-            />
-            Avec corrigé
-          </label>
-        )}
-        {montrerTout && (
-          <button
-            type="button"
-            onClick={supprimerTout}
-            className="text-sm text-neutral-500 underline hover:text-neutral-900"
+        <label className="relative block w-full max-w-72">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-[#a3a3a3]"
           >
-            Tout supprimer
-          </button>
-        )}
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            type="search"
+            name="q"
+            placeholder="Rechercher (matière, concours, année)…"
+            className="h-[30px] w-full rounded-md border border-[#e0e0e0] bg-white pr-2.5 pl-8 text-[13px] text-[#0a0a0a] outline-none placeholder:text-[#a3a3a3] focus:border-[#168a49]"
+            value={recherche}
+            onChange={(event) => majRecherche(event.target.value)}
+            aria-label="Recherche"
+          />
+        </label>
+        <div className="flex flex-wrap items-center gap-1.5">
+          {etat.concours.map((valeur) => (
+            <input key={`concours-${valeur}`} type="hidden" name="concours" value={valeur} />
+          ))}
+          {etat.filiere.map((valeur) => (
+            <input key={`filiere-${valeur}`} type="hidden" name="filiere" value={valeur} />
+          ))}
+          {etat.matiere.map((valeur) => (
+            <input key={`matiere-${valeur}`} type="hidden" name="matiere" value={valeur} />
+          ))}
+          {etat.annees.map((valeur) => (
+            <input key={`annee-${valeur}`} type="hidden" name="annee" value={valeur} />
+          ))}
+          {ZONES.map(({ cle, label }) => {
+            const publiees = publieesDe(cle);
+            const courant = cle === "annee" ? etat.annees : etat[cle];
+            if (publiees.length === 0 && courant.length === 0) return null;
+            const ouvert = panneau === cle;
+            return (
+              <button
+                key={cle}
+                type="button"
+                className={`inline-flex min-h-[30px] cursor-pointer items-center gap-1.5 rounded-md border bg-white px-2.5 text-[12.5px] font-semibold hover:text-[#0a0a0a] ${
+                  ouvert ? "border-[#0a0a0a] text-[#0a0a0a]" : "border-[#e0e0e0] text-[#525252]"
+                }`}
+                aria-expanded={ouvert}
+                aria-haspopup="dialog"
+                aria-controls={ouvert ? titrePanneau : undefined}
+                onClick={() => ouvrir(cle)}
+              >
+                {label}
+                <Chevron ouvert={ouvert} />
+              </button>
+            );
+          })}
+          {montrerCorrige && (
+            <label className="flex items-center gap-1.5 text-[12.5px] text-[#525252]">
+              <input
+                type="checkbox"
+                name="corrige"
+                value="1"
+                checked={etat.corrige}
+                onChange={(event) => aller({ ...etatRef.current, corrige: event.target.checked })}
+              />
+              Avec corrigé
+            </label>
+          )}
+          {montrerTout && (
+            <button
+              type="button"
+              onClick={supprimerTout}
+              className="text-[12.5px] text-[#737373] underline hover:text-[#0a0a0a]"
+            >
+              Tout supprimer
+            </button>
+          )}
+          <span className="ml-auto font-mono text-[11px] whitespace-nowrap text-[#8a8a8a] tabular-nums">
+            {compte}
+          </span>
+        </div>
       </form>
 
       {zoneOuverte && (
@@ -233,9 +282,9 @@ export function FiltresCatalogue({ options, etat }: Props) {
           role="dialog"
           aria-modal="false"
           aria-label={zoneOuverte.label}
-          className="mt-2 border border-neutral-300 bg-white p-3"
+          className="mt-2 rounded-md border border-[#e0e0e0] bg-white p-3"
         >
-          <div className="flex flex-wrap gap-3 text-sm">
+          <div className="flex flex-wrap gap-3 text-[13px]">
             <button type="button" className="underline" onClick={() => setCochees(liste)}>
               Tout sélectionner
             </button>
@@ -244,12 +293,12 @@ export function FiltresCatalogue({ options, etat }: Props) {
             </button>
           </div>
           {liste.length === 0 ? (
-            <p className="mt-3 text-sm text-neutral-500">Aucune valeur publiée.</p>
+            <p className="mt-3 text-[13px] text-[#737373]">Aucune valeur publiée.</p>
           ) : (
             <ul className="mt-3 grid max-h-64 grid-cols-1 gap-1 overflow-y-auto sm:grid-cols-2">
               {liste.map((valeur) => (
                 <li key={valeur}>
-                  <label className="flex items-center gap-2 text-sm">
+                  <label className="flex items-center gap-2 text-[13px]">
                     <input
                       type="checkbox"
                       checked={cochees.includes(valeur)}
@@ -261,23 +310,23 @@ export function FiltresCatalogue({ options, etat }: Props) {
               ))}
             </ul>
           )}
-          <button type="button" className="btn mt-3" onClick={valider}>
+          <button type="button" className="capsule mt-3" onClick={valider}>
             Valider
           </button>
         </div>
       )}
 
       {tags.length > 0 && (
-        <ul className="mt-3 flex flex-wrap gap-2" aria-label="Filtres actifs">
+        <ul className="mt-2 flex flex-wrap gap-1.5" aria-label="Filtres actifs">
           {tags.map((tag) => (
             <li
               key={`${tag.cle}:${tag.valeur}`}
-              className="flex items-center gap-1 border border-neutral-300 bg-white px-2 py-0.5 text-sm"
+              className="flex items-center gap-1 rounded-md border border-[#e0e0e0] bg-white px-2 py-0.5 text-[12.5px]"
             >
               <span className="max-w-xs truncate">{tag.libelle}</span>
               <button
                 type="button"
-                className="px-0.5 text-base leading-none text-neutral-500 hover:text-neutral-900"
+                className="px-0.5 text-base leading-none text-[#737373] hover:text-[#0a0a0a]"
                 aria-label={libelleRetrait(tag)}
                 onClick={() => retirer(tag)}
               >
