@@ -92,11 +92,16 @@ export async function supprimerCompte(
   form: FormData,
 ): Promise<EtatFormulaire> {
   const password = String(form.get("password") ?? "");
-  if (!password) return { erreur: "Indiquez le mot de passe pour supprimer le compte." };
+  const confirmation = String(form.get("confirmation") ?? "");
   const access = await jetonAcces();
   if (!access) {
     await effacerCookie();
     redirect("/compte");
+  }
+  const corps =
+    confirmation === "supprimer" ? { confirmation: "supprimer" } : { password };
+  if (confirmation !== "supprimer" && !password) {
+    return { erreur: "Indiquez le mot de passe pour supprimer le compte." };
   }
   const reponse = await fetch(`${origineApi()}/api/auth/compte/`, {
     method: "DELETE",
@@ -104,7 +109,7 @@ export async function supprimerCompte(
       "Content-Type": "application/json",
       Authorization: `Bearer ${access}`,
     }),
-    body: JSON.stringify({ password }),
+    body: JSON.stringify(corps),
     cache: "no-store",
   });
   if (!reponse.ok) {

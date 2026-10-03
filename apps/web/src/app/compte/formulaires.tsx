@@ -85,8 +85,21 @@ export function FormulaireInscription() {
   );
 }
 
-export function FormulaireSuppression() {
+export function FormulaireSuppression({ motDePasse = true }: { motDePasse?: boolean }) {
   const [etat, action, enCours] = useActionState(supprimerCompte, vide);
+  if (!motDePasse) {
+    return (
+      <form action={action} className="mt-3 flex max-w-sm flex-col gap-3">
+        <p className="text-sm text-neutral-600">
+          Ce compte n&apos;a pas de mot de passe. La suppression demande une confirmation.
+        </p>
+        {etat.erreur ? <p className="text-sm text-[#6b2d2d]">{etat.erreur}</p> : null}
+        <button className="btn w-fit" type="submit" name="confirmation" value="supprimer" disabled={enCours}>
+          Supprimer le compte
+        </button>
+      </form>
+    );
+  }
   return (
     <form action={action} className="mt-3 flex max-w-sm flex-col gap-3">
       <Champ

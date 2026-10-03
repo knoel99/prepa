@@ -11,6 +11,7 @@ const DUREE_SECONDES = 60 * 60 * 24;
 export type SessionPublique = {
   id: number;
   role: string;
+  motDePasse: boolean;
 };
 
 type SessionScellee = SessionPublique & {
@@ -19,7 +20,7 @@ type SessionScellee = SessionPublique & {
   accessExp: number;
 };
 
-function secretSession(): string {
+export function secretChiffrement(): string {
   const pose = process.env.AUTH_SESSION_SECRET?.trim();
   if (pose) return pose;
   if (process.env.NODE_ENV !== "production") {
@@ -29,10 +30,10 @@ function secretSession(): string {
 }
 
 function cle(): Uint8Array {
-  return createHash("sha256").update(secretSession()).digest();
+  return createHash("sha256").update(secretChiffrement()).digest();
 }
 
-function optionsCookie() {
+export function optionsCookieSession() {
   return {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
@@ -58,6 +59,7 @@ async function ouvrir(jeton: string): Promise<SessionScellee | null> {
     const access = payload.access;
     const refresh = payload.refresh;
     const accessExp = payload.accessExp;
+    const motDePasse = payload.motDePasse;
     if (
       typeof id !== "number" ||
       typeof role !== "string" ||
@@ -67,7 +69,14 @@ async function ouvrir(jeton: string): Promise<SessionScellee | null> {
     ) {
       return null;
     }
-    return { id, role, access, refresh, accessExp };
+    return {
+      id,
+      role,
+      access,
+      refresh,
+      accessExp,
+      motDePasse: typeof motDePasse === "boolean" ? motDePasse : true,
+    };
   } catch {
     return null;
   }
@@ -94,20 +103,33 @@ function claimsAcces(jwt: string): { user_id: number; exp: number; role?: string
   };
 }
 
-export async function poserSession(jetons: { access: string; refresh: string }): Promise<void> {
+export async function valeurSession(jetons: {
+  access: string;
+  refresh: string;
+  motDePasse?: boolean;
+}): Promise<string> {
   const claims = claimsAcces(jetons.access);
-  const scelle = await sceller({
+  return sceller({
     id: claims.user_id,
     role: claims.role ?? "etudiant",
     access: jetons.access,
     refresh: jetons.refresh,
     accessExp: claims.exp,
+    motDePasse: jetons.motDePasse ?? true,
   });
-  (await cookies()).set(NOM_COOKIE, scelle, optionsCookie());
+}
+
+export async function poserSession(jetons: {
+  access: string;
+  refresh: string;
+  motDePasse?: boolean;
+}): Promise<void> {
+  const scelle = await valeurSession(jetons);
+  (await cookies()).set(NOM_COOKIE, scelle, optionsCookieSession());
 }
 
 export async function effacerCookie(): Promise<void> {
-  (await cookies()).set(NOM_COOKIE, "", { ...optionsCookie(), maxAge: 0 });
+  (await cookies()).set(NOM_COOKIE, "", { ...optionsCookieSession(), maxAge: 0 });
 }
 
 async function lireSessionScellee(): Promise<SessionScellee | null> {
@@ -120,7 +142,7 @@ async function lireSessionScellee(): Promise<SessionScellee | null> {
 export async function lireSessionPublique(): Promise<SessionPublique | null> {
   const session = await lireSessionScellee();
   if (!session) return null;
-  return { id: session.id, role: session.role };
+  return { id: session.id, role: session.role, motDePasse: session.motDePasse };
 }
 
 async function rafraichir(session: SessionScellee): Promise<string | null> {
@@ -139,7 +161,11 @@ async function rafraichir(session: SessionScellee): Promise<string | null> {
     await effacerCookie();
     return null;
   }
-  await poserSession({ access: corps.access, refresh: corps.refresh ?? session.refresh });
+  await poserSession({
+    access: corps.access,
+    refresh: corps.refresh ?? session.refresh,
+    motDePasse: session.motDePasse,
+  });
   return corps.access;
 }
 

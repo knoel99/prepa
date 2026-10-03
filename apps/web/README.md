@@ -46,7 +46,9 @@ proxifiées vers `API_ORIGIN` (défaut `http://127.0.0.1:8000`).
 | Route | Rôle |
 |-------|------|
 | `/` | Catalogue : semis de démo et Maths A (X / X-ENS) |
-| `/compte` | Connexion, inscription, export, suppression |
+| `/compte` | Visiteur : boutons Inscription et Connexion. Compte connecté : export, suppression |
+| `/compte/connexion` | E-mail et mot de passe, et les fournisseurs configurés |
+| `/compte/inscription` | E-mail et mot de passe, et les fournisseurs configurés |
 | `/epreuves/[slug]` | Fiche : onglets Sujet, Rapport, Corrigé, Copie lorsqu'ils existent |
 
 Le corrigé et la copie se lisent en Markdown (KaTeX) ou en source. Sujet et rapport
