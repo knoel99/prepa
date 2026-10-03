@@ -49,7 +49,7 @@ export function EpreuveTabs({
       ["sujet", "Sujet"],
       ["rapport", "Rapport"],
       ["corrige", "Corrigé"],
-      ["copie", "Copie"],
+      ["copie", "Copie commentée"],
     ] as const
   ).filter(([id]) => dispo[id]);
 
