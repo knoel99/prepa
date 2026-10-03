@@ -79,7 +79,7 @@ class ExamContextListSerializer(serializers.ModelSerializer):
 
     @extend_schema_field(serializers.IntegerField())
     def get_nb_copies(self, obj: ExamContext) -> int:
-        """Copies publiées en base. S'il n'y en a pas, un fichier `copies/<slug>.*` compte pour un."""
+        """Copies publiées en base, ou 1 si seul un fichier `copies/<slug>.*` existe."""
         n = getattr(obj, "nb_copies_annote", None)
         if n is None:
             n = obj.copies.filter(published=True).count()

@@ -324,8 +324,10 @@ class R2DocumentStore:
         prefix_s3 = f"{prefix_ok}/" if prefix_ok else ""
         boto_core, client_error = _erreurs_boto()
         try:
-            pages = self._client().get_paginator("list_objects_v2").paginate(
-                Bucket=self.bucket, Prefix=prefix_s3
+            pages = (
+                self._client()
+                .get_paginator("list_objects_v2")
+                .paginate(Bucket=self.bucket, Prefix=prefix_s3)
             )
             cles: set[str] = set()
             for page in pages:
