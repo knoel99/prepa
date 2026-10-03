@@ -38,5 +38,8 @@ jobs:
       - name: Lint (eslint)
         run: npm run lint
 
+      - name: Tests du filtre d'année
+        run: npm test
+
       - name: Build de production
         run: npm run build

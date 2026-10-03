@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
-import type { OptionsFiltres } from "@/lib/filtres";
+import { anneeLaPlusRecente, anneeRetenue, type OptionsFiltres } from "@/lib/filtres";
 
 type Props = {
   options: OptionsFiltres;
@@ -37,6 +37,7 @@ export function FiltresCatalogue({
   corrige,
 }: Props) {
   const router = useRouter();
+  const anneeVisible = anneeRetenue(annee, options.annees);
   const [recherche, setRecherche] = useState(q);
   // Recolle le champ à l'URL quand `q` change (retour arrière, réinitialisation).
   const [qVu, setQVu] = useState(q);
@@ -47,11 +48,11 @@ export function FiltresCatalogue({
   const debounce = useRef<ReturnType<typeof setTimeout> | null>(null);
   // État d'URL connu, mis à jour tout de suite dans `naviguer` pour qu'un
   // second changement (debounce de la recherche) ne perde pas le premier.
-  const courant = useRef({ concours, filiere, matiere, annee, q, corrige });
+  const courant = useRef({ concours, filiere, matiere, annee: anneeVisible, q, corrige });
 
   useEffect(() => {
-    courant.current = { concours, filiere, matiere, annee, q, corrige };
-  }, [concours, filiere, matiere, annee, q, corrige]);
+    courant.current = { concours, filiere, matiere, annee: anneeVisible, q, corrige };
+  }, [concours, filiere, matiere, anneeVisible, q, corrige]);
 
   useEffect(
     () => () => {
@@ -90,8 +91,17 @@ export function FiltresCatalogue({
   const concoursOpts = avecCourante(options.concours, concours);
   const filiereOpts = avecCourante(options.filieres, filiere);
   const matiereOpts = avecCourante(options.matieres, matiere);
-  const anneeOpts = avecCourante(options.annees.map(String), annee);
-  const actifs = Boolean(concours || filiere || matiere || annee || q || corrige);
+  const anneeOpts = avecCourante(options.annees.map(String), anneeVisible);
+  const anneeParDefaut = anneeLaPlusRecente(options.annees);
+  // L'année la plus récente est l'état de repos : elle ne compte pas comme un filtre posé.
+  const actifs = Boolean(
+    concours ||
+      filiere ||
+      matiere ||
+      q ||
+      corrige ||
+      (anneeVisible !== "" && anneeVisible !== anneeParDefaut),
+  );
   const montrerCorrige = options.avecCorrige || corrige;
 
   return (
@@ -169,11 +179,10 @@ export function FiltresCatalogue({
         <select
           name="annee"
           className={champ}
-          value={annee}
+          value={anneeVisible}
           onChange={(e) => naviguer("annee", e.target.value)}
           aria-label="Année"
         >
-          <option value="">Toutes les années</option>
           {anneeOpts.map((a) => (
             <option key={a} value={a}>
               {a}
@@ -203,10 +212,11 @@ export function FiltresCatalogue({
               concours: "",
               filiere: "",
               matiere: "",
-              annee: "",
+              annee: anneeParDefaut,
               q: "",
               corrige: false,
             };
+            // Sans année dans l'adresse, l'accueil se replace sur la plus récente.
             router.push("/");
           }}
           className="text-sm text-neutral-500 underline hover:text-neutral-900"

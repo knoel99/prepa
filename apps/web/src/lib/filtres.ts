@@ -44,6 +44,37 @@ export function optionsFiltres(epreuves: EpreuveList[]): OptionsFiltres {
   };
 }
 
+/** Plus récente des années publiées. Chaîne vide si le catalogue n'en a aucune. */
+export function anneeLaPlusRecente(annees: readonly number[]): string {
+  if (annees.length === 0) return "";
+  return String(Math.max(...annees));
+}
+
+/**
+ * Année affichée dans le filtre.
+ * Sans année dans l'adresse, la plus récente du catalogue.
+ * Une année déjà présente dans l'adresse est conservée, même si elle est illisible.
+ */
+export function anneeRetenue(demandee: string, annees: readonly number[]): string {
+  if (demandee !== "") return demandee;
+  return anneeLaPlusRecente(annees);
+}
+
+/**
+ * Année envoyée à la liste du catalogue.
+ * Sans année valide, la plus récente. Une année illisible ne retombe pas sur ce
+ * défaut : la liste reste vide. Catalogue sans année : pas de filtre.
+ */
+export function anneePourListe(
+  anneeUrl: string,
+  anneeInvalide: boolean,
+  annees: readonly number[],
+): string | undefined {
+  if (anneeInvalide) return undefined;
+  const retenue = anneeRetenue(anneeUrl, annees);
+  return retenue === "" ? undefined : retenue;
+}
+
 /** Lit la query string de l'accueil. Seul `corrige=1` active le filtre corrigé. */
 export function lireFiltres(
   sp: Record<string, string | string[] | undefined>,

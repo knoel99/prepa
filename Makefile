@@ -81,6 +81,7 @@ help:
 	@echo "    make web-build             npm run build (production)"
 	@echo "    make web-start             npm run start (production)"
 	@echo "    make web-lint              npm run lint"
+	@echo "    make web-test              npm test (année par défaut de l'accueil)"
 	@echo ""
 	@echo "  Build & déploiement"
 	@echo "    make build                 Build web (prod) + collectstatic Django (vérification locale)"
@@ -165,8 +166,8 @@ check: lint test
 
 # Reproduit localement les workflows GitHub Actions (.github/workflows/{ci,web}.yml).
 .PHONY: ci
-ci: lint test test-api web-build
-	@echo "✓ CI locale verte (lint + pytest + tests Django + build web)"
+ci: lint test test-api web-test web-build
+	@echo "✓ CI locale verte (lint + pytest + tests Django + tests web + build web)"
 
 # =============================================================================
 # MOTEUR BELLECOPIE (CLI)
@@ -297,6 +298,10 @@ web-start: check-node
 .PHONY: web-lint
 web-lint: check-node
 	(cd $(WEB_DIR) && npm run lint)
+
+.PHONY: web-test
+web-test: check-node
+	(cd $(WEB_DIR) && npm test)
 
 # =============================================================================
 # BUILD & DÉPLOIEMENT
