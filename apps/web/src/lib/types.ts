@@ -37,6 +37,10 @@ export interface CopieDetail {
 
 export interface EpreuveDetail extends EpreuveList {
   copies: CopieDetail[];
+  /** Corps lu côté serveur depuis le chemin stocké. Null : pas de bloc. */
+  sujet_markdown: string | null;
+  rapport_markdown: string | null;
+  copie_markdown: string | null;
 }
 
 export interface Paginated<T> {

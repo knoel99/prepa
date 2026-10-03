@@ -80,38 +80,4 @@ export function hrefDocument(cle: string): string {
   return `/api/catalog/documents/${cle}`;
 }
 
-/** Texte Markdown d'une clé du store. Null si la clé n'existe pas ou ne se lit pas. */
-export async function markdownStocke(cle: string): Promise<string | null> {
-  let r: Response;
-  try {
-    r = await fetch(`${baseUrl()}/catalog/documents/${cle}?format=json`, {
-      next: { revalidate: 60 },
-    });
-  } catch {
-    return null;
-  }
-  if (!r.ok) return null;
-  try {
-    const data = (await r.json()) as { contenu?: unknown };
-    return typeof data.contenu === "string" && data.contenu.trim() ? data.contenu : null;
-  } catch {
-    return null;
-  }
-}
-
-/**
- * Le drapeau annonce un `.md` ou un `.markdown`. On ne lit le second que si le
- * premier n'a pas de texte : un fichier absent ne produit pas de document.
- */
-export async function markdownStockeOuVariante(
-  cleMd: string,
-  present: boolean,
-): Promise<string | null> {
-  if (!present) return null;
-  const texte = await markdownStocke(cleMd);
-  if (texte !== null) return texte;
-  if (!cleMd.endsWith(".md")) return null;
-  return markdownStocke(`${cleMd.slice(0, -3)}.markdown`);
-}
-
 export { ApiException };
