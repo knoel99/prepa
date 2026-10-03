@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { listerEpreuves } from "@/lib/api";
+import { listerCatalogueComplet, listerEpreuves } from "@/lib/api";
+import { lireFiltres, optionsFiltres, type OptionsFiltres } from "@/lib/filtres";
 import { DESCRIPTION_SITE, donneesOrganisation, metaPage, numeroPage } from "@/lib/seo";
 import type { EpreuveList } from "@/lib/types";
+import { FiltresCatalogue } from "@/components/FiltresCatalogue";
 import { JsonLd } from "@/components/JsonLd";
 import { Pagination } from "@/components/Pagination";
 
@@ -57,20 +59,55 @@ export default async function Accueil({
 }) {
   const sp = await searchParams;
   const page = numeroPage(sp.page);
+  const lecture = lireFiltres(sp);
   const paramsPlats: Record<string, string | undefined> = {};
   for (const [cle, valeur] of Object.entries(sp)) {
     paramsPlats[cle] = Array.isArray(valeur) ? valeur[0] : valeur;
   }
 
   let count = 0;
+  let stockCount = 0;
   let epreuves: EpreuveList[] = [];
+  let options: OptionsFiltres = {
+    concours: [],
+    filieres: [],
+    matieres: [],
+    annees: [],
+    avecCorrige: false,
+  };
   let horsLigne = false;
   try {
-    const data = await listerEpreuves({
-      page: page > 1 ? page : undefined,
-    });
-    epreuves = trier(data.results);
-    count = data.count;
+    if (lecture.anneeInvalide) {
+      const stock = await listerCatalogueComplet();
+      stockCount = stock.count;
+      options = optionsFiltres(stock.epreuves);
+    } else if (!lecture.actifs) {
+      const data = await listerEpreuves({
+        page: page > 1 ? page : undefined,
+      });
+      epreuves = trier(data.results);
+      count = data.count;
+      if (page === 1 && data.results.length >= data.count) {
+        stockCount = data.count;
+        options = optionsFiltres(data.results);
+      } else {
+        const stock = await listerCatalogueComplet();
+        stockCount = stock.count;
+        options = optionsFiltres(stock.epreuves);
+      }
+    } else {
+      const [data, stock] = await Promise.all([
+        listerEpreuves({
+          ...lecture.api,
+          page: page > 1 ? page : undefined,
+        }),
+        listerCatalogueComplet(),
+      ]);
+      epreuves = trier(data.results);
+      count = data.count;
+      stockCount = stock.count;
+      options = optionsFiltres(stock.epreuves);
+    }
   } catch {
     horsLigne = true;
   }
@@ -88,31 +125,56 @@ export default async function Accueil({
           Le catalogue n&apos;a pas répondu. Lancez <code>make dev</code> (API sur le port 8000),
           puis rechargez.
         </p>
-      ) : epreuves.length === 0 ? (
+      ) : stockCount === 0 ? (
         <p className="mt-10 text-neutral-600">
           Aucune épreuve en base. <code>make dev</code> sème la démo et le catalogue Maths A.
         </p>
       ) : (
-        <div className="mt-10">
-          <ul className="divide-y divide-neutral-200 border-y border-neutral-200">
-            {epreuves.map((ep) => (
-              <li key={ep.slug}>
-                <Link href={`/epreuves/${ep.slug}`} className="block py-4 hover:bg-neutral-50">
-                  <span className="text-sm text-neutral-500">
-                    {ep.annee} · {ep.concours} · {ep.filiere}
-                  </span>
-                  <span className="mt-0.5 block text-xl">{ep.matiere}</span>
-                  <span className="text-sm text-neutral-500">
-                    {etiquettes(ep) || "Aucun document"}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          {count > PAGE_SIZE && (
-            <Pagination count={count} page={page} pageSize={PAGE_SIZE} searchParams={paramsPlats} />
+        <>
+          <FiltresCatalogue
+            options={options}
+            concours={lecture.concours}
+            filiere={lecture.filiere}
+            matiere={lecture.matiere}
+            annee={lecture.annee}
+            q={lecture.q}
+            corrige={lecture.corrige}
+          />
+          {epreuves.length === 0 ? (
+            <p className="mt-10 text-neutral-600">
+              Aucune épreuve ne correspond à ces critères.{" "}
+              <Link href="/" className="underline">
+                Réinitialiser les filtres
+              </Link>
+            </p>
+          ) : (
+            <div className="mt-10">
+              <ul className="divide-y divide-neutral-200 border-y border-neutral-200">
+                {epreuves.map((ep) => (
+                  <li key={ep.slug}>
+                    <Link href={`/epreuves/${ep.slug}`} className="block py-4 hover:bg-neutral-50">
+                      <span className="text-sm text-neutral-500">
+                        {ep.annee} · {ep.concours} · {ep.filiere}
+                      </span>
+                      <span className="mt-0.5 block text-xl">{ep.matiere}</span>
+                      <span className="text-sm text-neutral-500">
+                        {etiquettes(ep) || "Aucun document"}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              {count > PAGE_SIZE && (
+                <Pagination
+                  count={count}
+                  page={page}
+                  pageSize={PAGE_SIZE}
+                  searchParams={paramsPlats}
+                />
+              )}
+            </div>
           )}
-        </div>
+        </>
       )}
     </div>
   );
