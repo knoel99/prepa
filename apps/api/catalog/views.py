@@ -1,22 +1,25 @@
 """API du catalogue — lecture seule et publique (le catalogue est gratuit).
 
-Aucun appel IA ici : tout est servi depuis Postgres. C'est aussi la surface indexable
-par les moteurs de recherche (acquisition).
+Aucun appel IA ici. Les métadonnées et les copies publiées viennent de Postgres ;
+les PDF et Markdown stockés viennent du store fichiers (disque ou R2). Les GET
+JSON publics portent un Cache-Control court (le contenu ne change qu'à l'ingestion).
 
-Performance : les listes/détails sont annotés (pas de N+1) et les GET JSON publics
-portent un Cache-Control court (le contenu ne change qu'à l'ingestion). Sujet et
-rapport redirigent vers l'URL de la banque ; leur Markdown n'est pas réhébergé.
+Les listes sont annotées (pas de N+1 SQL). La présence des fichiers est un
+inventaire du store, pas une lecture par épreuve. Les routes historiques
+`sujet` / `rapport` redirigent vers la banque ; le fichier stocké est servi
+par `GET /api/catalog/documents/<clé>`.
 """
 
 from __future__ import annotations
 
-from django.db.models import BooleanField, Count, Exists, OuterRef, Prefetch, Q, Value
+from django.db.models import Count, Exists, OuterRef, Prefetch, Q
 from django.http import Http404, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from rest_framework import generics
 
 from .corpus_v1 import filtrer_v1, urls_officielles
 from .models import ExamContext, GeneratedCopy
+from .presence import cles_publiees
 from .serializers import ExamContextDetailSerializer, ExamContextListSerializer
 
 # Types d'URL officielle (le modèle Document PDF a été retiré).
@@ -36,7 +39,11 @@ _MAX_AGE_JSON = 60
 
 
 def _annoter(qs):
-    """Annotations communes liste/détail : compte de copies et présence d'un corrigé."""
+    """Annotations communes liste/détail : compte de copies et présence d'un corrigé.
+
+    Les drapeaux de fichiers (Markdown, PDF) ne sont pas des annotations SQL :
+    ils décrivent le store, via `cles_publiees` posé dans le contexte serializer.
+    """
     publiees = Q(copies__published=True)
     return qs.annotate(
         nb_copies_annote=Count("copies", filter=publiees),
@@ -45,9 +52,6 @@ def _annoter(qs):
                 avec_rapport_jury=True
             )
         ),
-        # Contrat JSON conservé : le Markdown sujet/rapport n'est plus en base.
-        has_sujet_markdown=Value(False, output_field=BooleanField()),
-        has_rapport_markdown=Value(False, output_field=BooleanField()),
     )
 
 
@@ -61,7 +65,16 @@ class _CachePublicMixin:
         return response
 
 
-class ExamContextListView(_CachePublicMixin, generics.ListAPIView):
+class _DocumentsMixin:
+    """Inventaire du store, une fois par requête, partagé par toutes les lignes."""
+
+    def get_serializer_context(self):
+        contexte = super().get_serializer_context()
+        contexte["cles_documents"] = cles_publiees()
+        return contexte
+
+
+class ExamContextListView(_CachePublicMixin, _DocumentsMixin, generics.ListAPIView):
     """Catalogue V1 : Maths A, X / X-ENS, filière MP.
 
     `?corrige=1` ne garde que les épreuves qui ont un corrigé publié.
@@ -88,7 +101,7 @@ class ExamContextListView(_CachePublicMixin, generics.ListAPIView):
         return qs.order_by("-annee", "concours", "filiere", "matiere")
 
 
-class ExamContextDetailView(_CachePublicMixin, generics.RetrieveAPIView):
+class ExamContextDetailView(_CachePublicMixin, _DocumentsMixin, generics.RetrieveAPIView):
     serializer_class = ExamContextDetailSerializer
     lookup_field = "slug"
 

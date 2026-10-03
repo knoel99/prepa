@@ -82,7 +82,9 @@ Render n'envoie pas les fichiers.
   `ingest_documents --r2` envoie les blobs (même effet que
   `sync_docs_to_r2 --canonique`) et n'écrit toujours pas en base.
 - Les drapeaux `has_sujet` / `has_rapport` reflètent la présence d'une URL dans le
-  manifeste, pas un fichier stocké.
+  manifeste, pas un fichier stocké. `has_sujet_markdown`, `has_rapport_markdown`
+  et les drapeaux PDF (`has_sujet_pdf`, `has_rapport_pdf`, `has_copie_markdown`,
+  `has_copie_pdf`) reflètent le store (`annales/<slug>/…`, `copies/<slug>.*`).
 - Le contenu de **démonstration** (`manage.py seed_demo`, fixtures versionnées) est
   semé au build Render : le catalogue n'est jamais vide, même avant la première
   vraie ingestion.

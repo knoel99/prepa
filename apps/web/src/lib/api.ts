@@ -1,5 +1,5 @@
 import { cache } from "react";
-import type { ApiError, DocumentMarkdown, EpreuveDetail, EpreuveList, Paginated } from "./types";
+import type { ApiError, EpreuveDetail, EpreuveList, Paginated } from "./types";
 import { origineApi } from "./origine";
 
 function baseUrl(): string {
@@ -75,25 +75,43 @@ export const detailEpreuve = cache(async (slug: string): Promise<EpreuveDetail> 
   return parseJson(r);
 });
 
-async function documentMarkdown(
-  slug: string,
-  type: "sujet" | "rapport",
-): Promise<DocumentMarkdown | null> {
-  const r = await fetch(`${baseUrl()}/catalog/epreuves/${slug}/${type}/markdown`, {
-    next: { revalidate: 300 },
-  });
-  if (r.status === 404) return null;
-  return parseJson(r);
+/** Lien same-origin vers un PDF du store. Le navigateur suit le 302 (fichier local ou URL signée). */
+export function hrefDocument(cle: string): string {
+  return `/api/catalog/documents/${cle}`;
 }
 
-/** Source Markdown/LaTeX du sujet (null si non ingérée — repli PDF côté page). */
-export function sujetMarkdown(slug: string): Promise<DocumentMarkdown | null> {
-  return documentMarkdown(slug, "sujet");
+/** Texte Markdown d'une clé du store. Null si la clé n'existe pas ou ne se lit pas. */
+export async function markdownStocke(cle: string): Promise<string | null> {
+  let r: Response;
+  try {
+    r = await fetch(`${baseUrl()}/catalog/documents/${cle}?format=json`, {
+      next: { revalidate: 60 },
+    });
+  } catch {
+    return null;
+  }
+  if (!r.ok) return null;
+  try {
+    const data = (await r.json()) as { contenu?: unknown };
+    return typeof data.contenu === "string" && data.contenu.trim() ? data.contenu : null;
+  } catch {
+    return null;
+  }
 }
 
-/** Source Markdown/LaTeX du rapport de jury (null si non ingérée). */
-export function rapportMarkdown(slug: string): Promise<DocumentMarkdown | null> {
-  return documentMarkdown(slug, "rapport");
+/**
+ * Le drapeau annonce un `.md` ou un `.markdown`. On ne lit le second que si le
+ * premier n'a pas de texte : un fichier absent ne produit pas de document.
+ */
+export async function markdownStockeOuVariante(
+  cleMd: string,
+  present: boolean,
+): Promise<string | null> {
+  if (!present) return null;
+  const texte = await markdownStocke(cleMd);
+  if (texte !== null) return texte;
+  if (!cleMd.endsWith(".md")) return null;
+  return markdownStocke(`${cleMd.slice(0, -3)}.markdown`);
 }
 
 export { ApiException };

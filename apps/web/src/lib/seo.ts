@@ -41,11 +41,13 @@ export function descriptionEpreuve(ep: {
 
 /** Présence des onglets à partir de la liste (sans le corps des copies). */
 export function dispoListe(ep: EpreuveList): Record<Onglet, boolean> {
+  const copieBase = ep.nb_copies > (ep.has_corrige ? 1 : 0);
+  const copieStock = ep.has_copie_markdown || ep.has_copie_pdf;
   return {
-    sujet: Boolean(ep.sujet_url),
-    rapport: Boolean(ep.rapport_url),
+    sujet: Boolean(ep.sujet_url) || ep.has_sujet_markdown || ep.has_sujet_pdf,
+    rapport: Boolean(ep.rapport_url) || ep.has_rapport_markdown || ep.has_rapport_pdf,
     corrige: ep.has_corrige,
-    copie: ep.nb_copies > (ep.has_corrige ? 1 : 0),
+    copie: copieBase || (copieStock && !ep.has_corrige),
   };
 }
 

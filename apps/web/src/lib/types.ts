@@ -12,16 +12,14 @@ export interface EpreuveList {
   has_rapport: boolean;
   has_sujet_markdown: boolean;
   has_rapport_markdown: boolean;
+  has_sujet_pdf: boolean;
+  has_rapport_pdf: boolean;
+  has_copie_markdown: boolean;
+  has_copie_pdf: boolean;
   nb_copies: number;
   has_corrige: boolean;
   sujet_url: string | null;
   rapport_url: string | null;
-}
-
-export interface DocumentMarkdown {
-  nom: string;
-  type: "sujet" | "rapport" | "programme";
-  contenu: string;
 }
 
 export interface CopieDetail {

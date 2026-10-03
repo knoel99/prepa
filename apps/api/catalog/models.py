@@ -9,9 +9,9 @@ Le `slug` d'une `ExamContext` est le même que celui produit par le moteur
 (`bellecopie.corpus.index.slug`) et par les noms de fichiers `copie_<slug>_<provider>.md`,
 ce qui permet à `ingest_catalog` de rapprocher fichiers et lignes de base sans ambiguïté.
 
-Les corrigés IA vivent en base (`GeneratedCopy`). Sujet et rapport de jury ne sont
-pas réhébergés : `ExamContext` conserve leurs URL officielles (banque d'origine).
-Postgres ne stocke pas les PDF officiels.
+Les copies publiées en base vivent dans `GeneratedCopy`. Les PDF et Markdown
+de sujet, de rapport et de copie sont servis depuis le store fichiers (R2 ou
+disque), pas depuis Postgres. `ExamContext` conserve les URL de la banque.
 """
 
 from __future__ import annotations

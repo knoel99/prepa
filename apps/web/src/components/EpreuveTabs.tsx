@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ongletDisponible, type Onglet } from "@/lib/onglets";
+import { hrefDocument } from "@/lib/api";
+import { ongletDisponible, type Onglet, type StockDocuments } from "@/lib/onglets";
 import type { CopieDetail } from "@/lib/types";
 import { DocumentPanneau, type VueDocument } from "./DocumentPanneau";
 
@@ -7,11 +8,11 @@ export type { Onglet } from "@/lib/onglets";
 export { ongletActif, ongletDisponible } from "@/lib/onglets";
 
 function choisir(copies: CopieDetail[], corrige: boolean): CopieDetail | undefined {
-  const dansCategorie = copies.filter((c) => c.avec_rapport_jury === corrige);
+  const dansCategorie = copies.filter((c) => c.avec_rapport_jury === corrige && c.contenu.trim());
   return dansCategorie.find((c) => c.published) ?? dansCategorie[0];
 }
 
-function LienOfficiel({ href, label }: { href: string; label: string }) {
+function LienDocument({ href, label }: { href: string; label: string }) {
   return (
     <p className="mt-8">
       <a href={href} target="_blank" rel="noopener noreferrer" className="underline">
@@ -26,6 +27,8 @@ export function EpreuveTabs({
   sujetUrl,
   rapportUrl,
   copies,
+  stock,
+  texteStocke,
   actif,
   vue,
 }: {
@@ -33,12 +36,14 @@ export function EpreuveTabs({
   sujetUrl?: string | null;
   rapportUrl?: string | null;
   copies: CopieDetail[];
+  stock: StockDocuments;
+  texteStocke: string | null;
   actif: Onglet | null;
   vue: VueDocument;
 }) {
   const corrige = choisir(copies, true);
   const copieIA = choisir(copies, false);
-  const dispo = ongletDisponible(sujetUrl, rapportUrl, copies);
+  const dispo = ongletDisponible(sujetUrl, rapportUrl, copies, stock);
   const onglets = (
     [
       ["sujet", "Sujet"],
@@ -53,6 +58,8 @@ export function EpreuveTabs({
   }
 
   const href = (id: Onglet) => `/epreuves/${slug}?doc=${id}`;
+  const pdfCopie = Boolean(stock.copiePdf);
+  const montrerPdfCopie = pdfCopie && !corrige;
 
   return (
     <div className="mt-8">
@@ -71,11 +78,40 @@ export function EpreuveTabs({
       </div>
 
       <div role="tabpanel" className="pt-2" data-doc={actif}>
-        {actif === "sujet" && sujetUrl && (
-          <LienOfficiel href={sujetUrl} label="Ouvrir le sujet (banque d'origine)" />
+        {actif === "sujet" && (
+          <>
+            {texteStocke && (
+              <DocumentPanneau contenu={texteStocke} baseHref={href("sujet")} vue={vue} />
+            )}
+            {stock.sujetPdf && (
+              <LienDocument
+                href={hrefDocument(`annales/${slug}/sujet.pdf`)}
+                label="Ouvrir le PDF du sujet"
+              />
+            )}
+            {sujetUrl && (
+              <LienDocument href={sujetUrl} label="Ouvrir le sujet (banque d'origine)" />
+            )}
+          </>
         )}
-        {actif === "rapport" && rapportUrl && (
-          <LienOfficiel href={rapportUrl} label="Ouvrir le rapport de jury (banque d'origine)" />
+        {actif === "rapport" && (
+          <>
+            {texteStocke && (
+              <DocumentPanneau contenu={texteStocke} baseHref={href("rapport")} vue={vue} />
+            )}
+            {stock.rapportPdf && (
+              <LienDocument
+                href={hrefDocument(`annales/${slug}/rapport.pdf`)}
+                label="Ouvrir le PDF du rapport"
+              />
+            )}
+            {rapportUrl && (
+              <LienDocument
+                href={rapportUrl}
+                label="Ouvrir le rapport de jury (banque d'origine)"
+              />
+            )}
+          </>
         )}
         {actif === "corrige" && corrige && (
           <DocumentPanneau
@@ -85,6 +121,9 @@ export function EpreuveTabs({
             vue={vue}
           />
         )}
+        {actif === "corrige" && pdfCopie && (
+          <LienDocument href={hrefDocument(`copies/${slug}.pdf`)} label="Ouvrir le PDF de la copie" />
+        )}
         {actif === "copie" && copieIA && (
           <DocumentPanneau
             key={copieIA.id}
@@ -92,6 +131,12 @@ export function EpreuveTabs({
             baseHref={href("copie")}
             vue={vue}
           />
+        )}
+        {actif === "copie" && !copieIA && texteStocke && (
+          <DocumentPanneau contenu={texteStocke} baseHref={href("copie")} vue={vue} />
+        )}
+        {actif === "copie" && montrerPdfCopie && (
+          <LienDocument href={hrefDocument(`copies/${slug}.pdf`)} label="Ouvrir le PDF de la copie" />
         )}
       </div>
     </div>

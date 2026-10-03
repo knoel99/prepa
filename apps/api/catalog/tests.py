@@ -9,13 +9,16 @@ import json
 import re
 import tempfile
 from pathlib import Path
+from unittest.mock import MagicMock, patch
 
 from django.conf import settings
+from django.core.cache import cache
 from django.core.management import call_command
 from django.db import connection, models
-from django.test import TestCase
+from django.test import TestCase, override_settings
 
 from catalog import models as catalog_models
+from catalog.document_store import StockageIndisponible
 from catalog.models import ExamContext, GeneratedCopy
 
 
@@ -164,9 +167,13 @@ class ApiTests(TestCase):
         self.assertFalse(ligne["has_corrige"])
         self.assertFalse(ligne["has_sujet_markdown"])
         self.assertFalse(ligne["has_rapport_markdown"])
+        self.assertFalse(ligne["has_sujet_pdf"])
+        self.assertFalse(ligne["has_rapport_pdf"])
+        self.assertFalse(ligne["has_copie_markdown"])
+        self.assertFalse(ligne["has_copie_pdf"])
 
-    def test_markdown_officiel_toujours_absent(self):
-        """Le Markdown sujet/rapport n'est plus un champ de base : les drapeaux restent faux."""
+    def test_markdown_absent_du_store(self):
+        """Sans fichier dans le store, les drapeaux restent faux. Le corps en base est intact."""
         detail = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2022/")
         self.assertFalse(detail.json()["has_sujet_markdown"])
         self.assertFalse(detail.json()["has_rapport_markdown"])
@@ -175,6 +182,111 @@ class ApiTests(TestCase):
     def test_cache_control_public(self):
         r = self.client.get("/api/catalog/epreuves/")
         self.assertIn("public", r.headers.get("Cache-Control", ""))
+
+
+class DrapeauxStoreTests(TestCase):
+    """Les drapeaux lisent le store. Un fichier absent ne devient pas un document."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.racine = Path(self.tmp.name)
+        self.ctx = override_settings(
+            DOCUMENT_STORAGE="local",
+            BELLECOPIE_DOCUMENTS_DIR=self.racine,
+        )
+        self.ctx.enable()
+        self.addCleanup(self.ctx.disable)
+        cache.clear()
+        self.ep = ExamContext.objects.create(
+            concours="X-ENS",
+            filiere="MP",
+            matiere="Maths A",
+            annee=2024,
+            slug="x-ens_mp_maths-a_2024",
+            sujet_url="https://banque.example/sujet-2024.pdf",
+            rapport_url="https://banque.example/rapport-2024.pdf",
+        )
+        ExamContext.objects.create(
+            concours="X-ENS",
+            filiere="MP",
+            matiere="Maths A",
+            annee=2025,
+            slug="x-ens_mp_maths-a_2025",
+            sujet_url="https://banque.example/sujet-2025.pdf",
+        )
+
+    def _ecrire(self, relatif: str, contenu: str) -> None:
+        chemin = self.racine / relatif
+        chemin.parent.mkdir(parents=True, exist_ok=True)
+        chemin.write_text(contenu, encoding="utf-8")
+
+    def test_fichiers_presents_levent_les_drapeaux_de_cette_epreuve(self):
+        self._ecrire("annales/x-ens_mp_maths-a_2024/sujet.pdf", "%PDF-1.4")
+        self._ecrire("annales/x-ens_mp_maths-a_2024/rapport.md", "# Rapport\n")
+        self._ecrire("annales/x-ens_mp_maths-a_2025/sujet.md", "# Sujet 2025\n")
+        self._ecrire("copies/x-ens_mp_maths-a_2024.md", "# Copie\n")
+        # Un autre slug, et une extension refusée, ne doivent rien inventer.
+        self._ecrire("annales/x-ens_mp_maths-a_2024/brouillon.txt", "non")
+        self._ecrire("copies/x-ens_mp_maths-a_1999.md", "# ailleurs\n")
+
+        detail = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2024/").json()
+        self.assertFalse(detail["has_sujet_markdown"])
+        self.assertTrue(detail["has_sujet_pdf"])
+        self.assertTrue(detail["has_rapport_markdown"])
+        self.assertFalse(detail["has_rapport_pdf"])
+        self.assertTrue(detail["has_copie_markdown"])
+        self.assertFalse(detail["has_copie_pdf"])
+        self.assertEqual(detail["nb_copies"], 1)
+        self.assertEqual(detail["copies"], [])
+        self.assertEqual(detail["sujet_url"], "https://banque.example/sujet-2024.pdf")
+
+        autre = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2025/").json()
+        self.assertTrue(autre["has_sujet_markdown"])
+        self.assertFalse(autre["has_sujet_pdf"])
+        self.assertFalse(autre["has_rapport_markdown"])
+        self.assertFalse(autre["has_copie_markdown"])
+        self.assertEqual(autre["nb_copies"], 0)
+
+    def test_copie_en_base_n_est_pas_comptee_deux_fois(self):
+        self._ecrire("copies/x-ens_mp_maths-a_2024.md", "# Copie\n")
+        self._ecrire("copies/x-ens_mp_maths-a_2024.pdf", "%PDF")
+        GeneratedCopy.objects.create(
+            epreuve=self.ep, provider="opus", model="m", contenu="# en base"
+        )
+        detail = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2024/").json()
+        self.assertEqual(detail["nb_copies"], 1)
+        self.assertEqual(detail["copies"][0]["contenu"], "# en base")
+        self.assertTrue(detail["has_copie_markdown"])
+        self.assertTrue(detail["has_copie_pdf"])
+
+    def test_extension_markdown(self):
+        self._ecrire("annales/x-ens_mp_maths-a_2024/sujet.markdown", "# Sujet\n")
+        detail = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2024/").json()
+        self.assertTrue(detail["has_sujet_markdown"])
+        self.assertFalse(detail["has_sujet_pdf"])
+
+    def test_store_indisponible_laisse_le_catalogue_en_ligne(self):
+        store = MagicMock()
+        store.lister.side_effect = StockageIndisponible("annales")
+        with patch("catalog.presence.get_document_store", return_value=store):
+            cache.clear()
+            r = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2024/")
+        self.assertEqual(r.status_code, 200)
+        self.assertFalse(r.json()["has_sujet_markdown"])
+        self.assertFalse(r.json()["has_sujet_pdf"])
+        self.assertEqual(r.json()["nb_copies"], 0)
+
+    def test_liste_ne_fait_pas_une_requete_sql_par_fichier(self):
+        self._ecrire("annales/x-ens_mp_maths-a_2024/sujet.md", "# Sujet\n")
+        self._ecrire("annales/x-ens_mp_maths-a_2025/sujet.pdf", "%PDF")
+        with self.assertNumQueries(2):
+            r = self.client.get("/api/catalog/epreuves/")
+        self.assertEqual(r.status_code, 200)
+        par_slug = {ligne["slug"]: ligne for ligne in r.json()["results"]}
+        self.assertTrue(par_slug["x-ens_mp_maths-a_2024"]["has_sujet_markdown"])
+        self.assertTrue(par_slug["x-ens_mp_maths-a_2025"]["has_sujet_pdf"])
+        self.assertFalse(par_slug["x-ens_mp_maths-a_2025"]["has_sujet_markdown"])
 
 
 class SchemaSansDocumentTests(TestCase):

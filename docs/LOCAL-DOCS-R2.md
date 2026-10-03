@@ -1,8 +1,16 @@
 # Documents fichiers — disque local et Cloudflare R2
 
-Contrat de lecture V1 pour les PDF et Markdown **hors base**. L'API catalogue
-existante ne change pas : `sujet` / `rapport` redirigent toujours vers l'URL de
-la banque, le Markdown des corrigés reste dans `GeneratedCopy.contenu`.
+Contrat de lecture V1 pour les PDF et Markdown **hors base**. Les routes
+`sujet` / `rapport` redirigent toujours vers l'URL de la banque. Le Markdown
+des copies publiées en base reste dans `GeneratedCopy.contenu`.
+
+Les drapeaux `has_sujet_markdown`, `has_rapport_markdown`, `has_sujet_pdf`,
+`has_rapport_pdf`, `has_copie_markdown` et `has_copie_pdf` décrivent les clés
+de ce store (un inventaire par préfixe, mis en cache 60 s — pas un HEAD par
+épreuve). S'il n'y a aucune copie publiée en base, un fichier
+`copies/<slug>.*` fait passer `nb_copies` à 1. La page d'épreuve s'en sert
+pour afficher le Markdown et lier le PDF, sans inventer un fichier absent.
+Le lien vers la banque reste.
 
 Ce service **sert le contenu** d'un arbre de fichiers identifié par une clé
 stable (chemin relatif). Il ne stocke pas de blob PDF en base. Le modèle
@@ -264,7 +272,6 @@ base) continue de répondre.
 
 ## Hors scope
 
-- Front Next (`apps/web`) : aucune route ni composant nouveau.
 - Upload par un visiteur, comptes, URLs signées côté navigateur au-delà du 302.
 - Réintroduction du modèle `Document` ou d'un `BinaryField` PDF.
 - Renommage des fichiers du moteur sur le disque (la projection ne vaut qu'à l'envoi).
