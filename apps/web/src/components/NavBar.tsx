@@ -9,7 +9,6 @@ export function NavBar() {
         </Link>
         <nav className="flex items-baseline gap-4 text-sm text-neutral-500">
           <Link href="/compte">Compte</Link>
-          <span>Sous verre</span>
         </nav>
       </div>
     </header>
