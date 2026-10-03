@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ApiException, detailEpreuve } from "@/lib/api";
+import { ApiException, detailEpreuve, listerEpreuvesToutes } from "@/lib/api";
+import { voisinesDansLaFamille } from "@/lib/groupesCatalogue";
 import { JsonLd } from "@/components/JsonLd";
 import { EpreuveTabs } from "@/components/EpreuveTabs";
+import { VoisinesEpreuve } from "@/components/VoisinesEpreuve";
 import type { VueDocument } from "@/components/DocumentPanneau";
 import { ongletDisponible, type Onglet, type StockDocuments } from "@/lib/onglets";
-import type { EpreuveDetail } from "@/lib/types";
+import type { EpreuveDetail, EpreuveList } from "@/lib/types";
 import {
   descriptionEpreuve,
   donneesFilAriane,
@@ -50,8 +52,8 @@ function dispoDe(ep: EpreuveDetail) {
 function texteActif(ep: EpreuveDetail, actif: Onglet | null): string | null {
   if (actif === "sujet") return texteOuRien(ep.sujet_markdown);
   if (actif === "rapport") return texteOuRien(ep.rapport_markdown);
-  if (actif === "copie" && ep.copies_commentees.length === 0) {
-    if (!ep.copies.some((c) => !c.avec_rapport_jury && c.contenu.trim())) {
+  if ((actif === "copie" || actif === "corrige") && ep.copies_commentees.length === 0) {
+    if (!ep.copies.some((c) => c.contenu.trim())) {
       return texteOuRien(ep.copie_markdown);
     }
   }
@@ -94,21 +96,33 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
 
   const ref = referencementEpreuve(ep.slug, doc, dispoDe(ep));
   const texteStocke = texteActif(ep, ref.actif);
+  let precedente: EpreuveList | null = null;
+  let suivante: EpreuveList | null = null;
+  try {
+    const famille = await listerEpreuvesToutes({ concours: ep.concours });
+    const voisines = voisinesDansLaFamille(famille, ep.slug);
+    precedente = voisines.precedente;
+    suivante = voisines.suivante;
+  } catch {
+    precedente = null;
+    suivante = null;
+  }
 
   return (
-    <div className="mx-auto max-w-3xl px-6 py-12">
+    <div className="mx-auto max-w-3xl px-4 py-4 text-[13px] sm:px-6 sm:py-5">
       {!ref.noindex && (
         <JsonLd data={donneesFilAriane(`${ep.matiere} ${ep.annee}`, ref.canonical)} />
       )}
-      <Link href="/" className="text-sm text-neutral-500 underline">
-        Catalogue
+      <Link href="/" className="text-[#737373] underline decoration-[#e0e0e0] underline-offset-2 hover:decoration-[#0a0a0a]">
+        ← Catalogue
       </Link>
-      <header className="mt-6">
-        <p className="text-sm text-neutral-500">
+      <header className="mt-3">
+        <p className="font-mono text-[10px] font-medium tracking-[0.12em] text-[#8a8a8a] uppercase">
           {ep.concours} · {ep.filiere} · {ep.annee}
         </p>
-        <h1 className="mt-1 font-serif text-3xl tracking-tight">{ep.matiere}</h1>
+        <h1 className="mt-1 text-[15px] font-medium tracking-tight">{ep.matiere}</h1>
       </header>
+      <VoisinesEpreuve precedente={precedente} suivante={suivante} />
       <EpreuveTabs
         slug={ep.slug}
         sujetUrl={ep.sujet_url}
@@ -119,6 +133,7 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
         texteStocke={texteStocke}
         actif={ref.actif}
         vue={vue}
+        variante={premierParam(sp.variante)}
       />
     </div>
   );

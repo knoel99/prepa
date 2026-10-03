@@ -1,5 +1,10 @@
+"use client";
+
 import Link from "next/link";
+import { useId, useState } from "react";
+
 import { etiquetteCopieCommentee } from "@/lib/copiesAffichage";
+import { grouperParFamille } from "@/lib/groupesCatalogue";
 import type { EpreuveList } from "@/lib/types";
 
 const COLONNES = ["Épreuve", "Année", "Sujet", "Rapport", "Copie commentée"] as const;
@@ -34,58 +39,107 @@ function CelluleCopie({ ep }: { ep: EpreuveList }) {
   );
 }
 
-/** Tableau dense du catalogue : une ligne par épreuve, filets fins, lignes blanches. */
+function Chevron({ ouvert }: { ouvert: boolean }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="12"
+      height="12"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={ouvert ? "rotate-0" : "-rotate-90"}
+    >
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}
+
+function LigneEpreuve({ ep }: { ep: EpreuveList }) {
+  return (
+    <tr className="border-b border-[#ededed] bg-white last:border-b-0 hover:bg-[#efefef]">
+      <td className="px-3 py-2 pl-4 align-middle">
+        <Link href={`/epreuves/${ep.slug}`} className="hover:underline">
+          <span className="font-medium text-[#0a0a0a]">{ep.matiere}</span>
+          <span className="ml-2 text-[#737373]">
+            {ep.concours} · {ep.filiere}
+          </span>
+        </Link>
+      </td>
+      <td className="px-3 py-2 align-middle whitespace-nowrap text-[#0a0a0a] tabular-nums">{ep.annee}</td>
+      <td className="px-3 py-2 align-middle whitespace-nowrap">
+        {sujetPresent(ep) ? <LienPiece href={`/epreuves/${ep.slug}?doc=sujet`} label="Sujet" /> : <Tiret />}
+      </td>
+      <td className="px-3 py-2 align-middle whitespace-nowrap">
+        {rapportPresent(ep) ? (
+          <LienPiece href={`/epreuves/${ep.slug}?doc=rapport`} label="Rapport" />
+        ) : (
+          <Tiret />
+        )}
+      </td>
+      <td className="px-3 py-2 pr-4 align-middle whitespace-nowrap">
+        <CelluleCopie ep={ep} />
+      </td>
+    </tr>
+  );
+}
+
+function GroupeFamille({ famille, epreuves }: { famille: string; epreuves: EpreuveList[] }) {
+  const [ouvert, setOuvert] = useState(true);
+  const corps = useId();
+  const nombre = epreuves.length;
+  return (
+    <tbody id={corps}>
+      <tr className="border-b border-[#ededed] bg-[#fafafa]">
+        <th colSpan={COLONNES.length} scope="rowgroup" className="p-0 text-left font-normal">
+          <button
+            type="button"
+            className="flex w-full items-center gap-2 px-4 py-2 text-left text-[13px] font-medium text-[#0a0a0a]"
+            aria-expanded={ouvert}
+            aria-controls={corps}
+            onClick={() => setOuvert((valeur) => !valeur)}
+          >
+            <Chevron ouvert={ouvert} />
+            <span>{famille}</span>
+            <span className="font-mono text-[11px] font-normal text-[#8a8a8a] tabular-nums">{nombre}</span>
+            <span className="sr-only">{nombre === 1 ? "épreuve" : "épreuves"}</span>
+          </button>
+        </th>
+      </tr>
+      {ouvert ? epreuves.map((ep) => <LigneEpreuve key={ep.slug} ep={ep} />) : null}
+    </tbody>
+  );
+}
+
+/**
+ * Tableau dense, groupé par concours. L'en-tête de colonnes reste visible
+ * au défilement. Chaque famille se replie ; le compteur est le nombre de lignes.
+ */
 export function TableauCatalogue({ epreuves }: { epreuves: EpreuveList[] }) {
+  const groupes = grouperParFamille(epreuves);
   return (
     <div className="mt-3 overflow-x-auto rounded-lg border border-[#ededed] bg-white">
       <table className="w-full min-w-[46rem] border-collapse text-[13px] leading-tight" aria-label="Catalogue">
-        <thead className="bg-white">
-          <tr className="border-b border-[#ededed]">
+        <thead className="sticky top-0 z-10 bg-white shadow-[0_1px_0_#ededed]">
+          <tr>
             {COLONNES.map((colonne) => (
               <th
                 key={colonne}
                 scope="col"
-                className="whitespace-nowrap px-3 py-2.5 text-left font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#8a8a8a] first:pl-4 last:pr-4"
+                className="px-3 py-2 text-left font-mono text-[10px] font-medium tracking-[0.12em] text-[#8a8a8a] uppercase first:pl-4 last:pr-4"
               >
                 {colonne}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody>
-          {epreuves.map((ep) => (
-            <tr key={ep.slug} className="border-b border-[#ededed] bg-white last:border-b-0 hover:bg-[#efefef]">
-              <td className="px-3 py-2.5 pl-4 align-middle">
-                <Link href={`/epreuves/${ep.slug}`} className="hover:underline">
-                  <span className="font-medium text-[#0a0a0a]">{ep.matiere}</span>
-                  <span className="ml-2 text-[#737373]">
-                    {ep.concours} · {ep.filiere}
-                  </span>
-                </Link>
-              </td>
-              <td className="whitespace-nowrap px-3 py-2.5 align-middle tabular-nums text-[#0a0a0a]">
-                {ep.annee}
-              </td>
-              <td className="whitespace-nowrap px-3 py-2.5 align-middle">
-                {sujetPresent(ep) ? (
-                  <LienPiece href={`/epreuves/${ep.slug}?doc=sujet`} label="Sujet" />
-                ) : (
-                  <Tiret />
-                )}
-              </td>
-              <td className="whitespace-nowrap px-3 py-2.5 align-middle">
-                {rapportPresent(ep) ? (
-                  <LienPiece href={`/epreuves/${ep.slug}?doc=rapport`} label="Rapport" />
-                ) : (
-                  <Tiret />
-                )}
-              </td>
-              <td className="whitespace-nowrap px-3 py-2.5 pr-4 align-middle">
-                <CelluleCopie ep={ep} />
-              </td>
-            </tr>
-          ))}
-        </tbody>
+        {groupes.map((groupe) => (
+          <GroupeFamille key={groupe.famille} famille={groupe.famille} epreuves={groupe.epreuves} />
+        ))}
       </table>
     </div>
   );

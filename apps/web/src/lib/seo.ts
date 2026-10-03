@@ -5,7 +5,7 @@ import type { EpreuveList } from "./types";
 export const SITE_URL = "https://labellecopie.fr";
 
 export const DESCRIPTION_SITE =
-  "Catalogue public des sujets de concours, des rapports de jury et des copies IA. Lecture seule, sans compte.";
+  "Catalogue public des sujets de concours, des rapports de jury et des copies commentées. Lecture seule, sans compte.";
 
 const OG = {
   type: "website" as const,

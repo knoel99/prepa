@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { etiquetteCopieCommentee, modeAffichageCopies } from "./copiesAffichage.ts";
+import { etiquetteCopieCommentee, modeAffichageCopies, varianteOuverte } from "./copiesAffichage.ts";
 import type { EpreuveList } from "./types.ts";
 
 function epreuve(partiel: Partial<EpreuveList> = {}): EpreuveList {
@@ -33,6 +33,11 @@ describe("affichage des copies commentées", () => {
     assert.equal(modeAffichageCopies(0), "aucune");
     assert.equal(modeAffichageCopies(1), "direct");
     assert.equal(modeAffichageCopies(3), "liste");
+    const trois = [{ variante: "haiku" }, { variante: "opus" }, { variante: "sonnet" }];
+    assert.equal(varianteOuverte([{ variante: "opus" }], undefined), "opus");
+    assert.equal(varianteOuverte(trois, undefined), null);
+    assert.equal(varianteOuverte(trois, "sonnet"), "sonnet");
+    assert.equal(varianteOuverte(trois, "absente"), null);
   });
 
   it("le catalogue ne pose qu'un lien, sans nommer une variante officielle", () => {

@@ -241,7 +241,7 @@ export function tagsActifs(etat: EtatFiltres, anneesPubliees: readonly number[])
     }
   }
   if (etat.q) tags.push({ cle: "q", valeur: etat.q, libelle: `Recherche : ${etat.q}` });
-  if (etat.corrige) tags.push({ cle: "corrige", valeur: "1", libelle: "Avec corrigé" });
+  if (etat.corrige) tags.push({ cle: "corrige", valeur: "1", libelle: "Avec copie commentée" });
   return tags;
 }
 
