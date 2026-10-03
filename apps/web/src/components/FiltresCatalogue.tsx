@@ -1,109 +1,219 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 
-const CONCOURS = ["X-ENS", "HEC"];
-const FILIERES = ["MP", "ECG"];
-const MATIERES = ["Maths A", "Maths B", "Physique", "Informatique A"];
+import type { OptionsFiltres } from "@/lib/filtres";
 
-export function FiltresCatalogue() {
+type Props = {
+  options: OptionsFiltres;
+  concours: string;
+  filiere: string;
+  matiere: string;
+  annee: string;
+  q: string;
+  corrige: boolean;
+};
+
+const champ =
+  "border border-neutral-300 bg-white px-2 py-1 text-sm text-neutral-900";
+
+function avecCourante(options: string[], courante: string): string[] {
+  if (courante && !options.includes(courante)) return [courante, ...options];
+  return options;
+}
+
+/**
+ * Filtres du catalogue. Les options viennent des épreuves publiées ;
+ * chaque changement met à jour la query string lue par la page d'accueil.
+ */
+export function FiltresCatalogue({
+  options,
+  concours,
+  filiere,
+  matiere,
+  annee,
+  q,
+  corrige,
+}: Props) {
   const router = useRouter();
-  const sp = useSearchParams();
-  const actifs = ["concours", "filiere", "matiere", "annee", "q"].some((k) => sp.get(k));
-
-  // Recherche libre, débouncée (300 ms) pour ne pas naviguer à chaque frappe.
-  const [recherche, setRecherche] = useState(sp.get("q") ?? "");
+  const [recherche, setRecherche] = useState(q);
+  // Recolle le champ à l'URL quand `q` change (retour arrière, réinitialisation).
+  const [qVu, setQVu] = useState(q);
+  if (q !== qVu) {
+    setQVu(q);
+    setRecherche(q);
+  }
   const debounce = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(() => () => {
-    if (debounce.current) clearTimeout(debounce.current);
-  }, []);
+  // État d'URL connu, mis à jour tout de suite dans `naviguer` pour qu'un
+  // second changement (debounce de la recherche) ne perde pas le premier.
+  const courant = useRef({ concours, filiere, matiere, annee, q, corrige });
 
-  function maj(cle: string, valeur: string) {
-    const p = new URLSearchParams(sp.toString());
-    if (valeur) p.set(cle, valeur);
-    else p.delete(cle);
-    p.delete("page"); // tout changement de filtre revient à la première page
-    router.push(`/?${p.toString()}`);
+  useEffect(() => {
+    courant.current = { concours, filiere, matiere, annee, q, corrige };
+  }, [concours, filiere, matiere, annee, q, corrige]);
+
+  useEffect(
+    () => () => {
+      if (debounce.current) clearTimeout(debounce.current);
+    },
+    [],
+  );
+
+  function naviguer(cle: string, valeur: string) {
+    const etat = { ...courant.current };
+    if (cle === "concours") etat.concours = valeur;
+    else if (cle === "filiere") etat.filiere = valeur;
+    else if (cle === "matiere") etat.matiere = valeur;
+    else if (cle === "annee") etat.annee = valeur;
+    else if (cle === "q") etat.q = valeur;
+    else if (cle === "corrige") etat.corrige = valeur === "1";
+    courant.current = etat;
+
+    const p = new URLSearchParams();
+    if (etat.concours) p.set("concours", etat.concours);
+    if (etat.filiere) p.set("filiere", etat.filiere);
+    if (etat.matiere) p.set("matiere", etat.matiere);
+    if (etat.annee) p.set("annee", etat.annee);
+    if (etat.q) p.set("q", etat.q);
+    if (etat.corrige) p.set("corrige", "1");
+    const s = p.toString();
+    router.push(s ? `/?${s}` : "/");
   }
 
   function majRecherche(valeur: string) {
     setRecherche(valeur);
     if (debounce.current) clearTimeout(debounce.current);
-    debounce.current = setTimeout(() => maj("q", valeur.trim()), 300);
+    debounce.current = setTimeout(() => naviguer("q", valeur.trim()), 300);
   }
 
+  const concoursOpts = avecCourante(options.concours, concours);
+  const filiereOpts = avecCourante(options.filieres, filiere);
+  const matiereOpts = avecCourante(options.matieres, matiere);
+  const anneeOpts = avecCourante(options.annees.map(String), annee);
+  const actifs = Boolean(concours || filiere || matiere || annee || q || corrige);
+  const montrerCorrige = options.avecCorrige || corrige;
+
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <form
+      className="mt-8 flex flex-wrap items-center gap-2"
+      role="search"
+      aria-label="Filtrer le catalogue"
+      action="/"
+      method="get"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (debounce.current) clearTimeout(debounce.current);
+        naviguer("q", recherche.trim());
+      }}
+    >
       <input
         type="search"
+        name="q"
         placeholder="Rechercher (matière, concours, année)…"
-        className="champ w-64 max-w-full"
+        className={`${champ} w-full sm:w-64`}
         value={recherche}
         onChange={(e) => majRecherche(e.target.value)}
         aria-label="Recherche"
       />
-      <span className="eyebrow mr-1">Filtrer</span>
-      <select
-        className="champ"
-        value={sp.get("concours") ?? ""}
-        onChange={(e) => maj("concours", e.target.value)}
-        aria-label="Concours"
-      >
-        <option value="">Tous concours</option>
-        {CONCOURS.map((c) => (
-          <option key={c} value={c}>
-            {c}
-          </option>
-        ))}
-      </select>
-      <select
-        className="champ"
-        value={sp.get("filiere") ?? ""}
-        onChange={(e) => maj("filiere", e.target.value)}
-        aria-label="Filière"
-      >
-        <option value="">Toutes filières</option>
-        {FILIERES.map((f) => (
-          <option key={f} value={f}>
-            {f}
-          </option>
-        ))}
-      </select>
-      <select
-        className="champ"
-        value={sp.get("matiere") ?? ""}
-        onChange={(e) => maj("matiere", e.target.value)}
-        aria-label="Matière"
-      >
-        <option value="">Toutes matières</option>
-        {MATIERES.map((m) => (
-          <option key={m} value={m}>
-            {m}
-          </option>
-        ))}
-      </select>
-      <input
-        type="number"
-        inputMode="numeric"
-        placeholder="Année"
-        className="champ w-24"
-        value={sp.get("annee") ?? ""}
-        onChange={(e) => maj("annee", e.target.value)}
-        aria-label="Année"
-      />
+      <span className="text-sm text-neutral-500">Filtrer</span>
+      {concoursOpts.length > 0 && (
+        <select
+          name="concours"
+          className={champ}
+          value={concours}
+          onChange={(e) => naviguer("concours", e.target.value)}
+          aria-label="Concours"
+        >
+          <option value="">Tous les concours</option>
+          {concoursOpts.map((c) => (
+            <option key={c} value={c}>
+              {c}
+            </option>
+          ))}
+        </select>
+      )}
+      {filiereOpts.length > 0 && (
+        <select
+          name="filiere"
+          className={champ}
+          value={filiere}
+          onChange={(e) => naviguer("filiere", e.target.value)}
+          aria-label="Filière"
+        >
+          <option value="">Toutes les filières</option>
+          {filiereOpts.map((f) => (
+            <option key={f} value={f}>
+              {f}
+            </option>
+          ))}
+        </select>
+      )}
+      {matiereOpts.length > 0 && (
+        <select
+          name="matiere"
+          className={champ}
+          value={matiere}
+          onChange={(e) => naviguer("matiere", e.target.value)}
+          aria-label="Matière"
+        >
+          <option value="">Toutes les matières</option>
+          {matiereOpts.map((m) => (
+            <option key={m} value={m}>
+              {m}
+            </option>
+          ))}
+        </select>
+      )}
+      {anneeOpts.length > 0 && (
+        <select
+          name="annee"
+          className={champ}
+          value={annee}
+          onChange={(e) => naviguer("annee", e.target.value)}
+          aria-label="Année"
+        >
+          <option value="">Toutes les années</option>
+          {anneeOpts.map((a) => (
+            <option key={a} value={a}>
+              {a}
+            </option>
+          ))}
+        </select>
+      )}
+      {montrerCorrige && (
+        <label className="flex items-center gap-1.5 text-sm text-neutral-600">
+          <input
+            type="checkbox"
+            name="corrige"
+            value="1"
+            checked={corrige}
+            onChange={(e) => naviguer("corrige", e.target.checked ? "1" : "")}
+          />
+          Avec corrigé
+        </label>
+      )}
       {actifs && (
         <button
           type="button"
           onClick={() => {
+            if (debounce.current) clearTimeout(debounce.current);
             setRecherche("");
+            courant.current = {
+              concours: "",
+              filiere: "",
+              matiere: "",
+              annee: "",
+              q: "",
+              corrige: false,
+            };
             router.push("/");
           }}
-          className="mono text-[0.75rem] text-corail transition hover:text-craie"
+          className="text-sm text-neutral-500 underline hover:text-neutral-900"
         >
-          Réinitialiser ✕
+          Réinitialiser
         </button>
       )}
-    </div>
+    </form>
   );
 }

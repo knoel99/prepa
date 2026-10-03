@@ -52,6 +52,22 @@ export async function listerEpreuves(
   return parseJson(r);
 }
 
+/** Catalogue sans filtre, pages suivies — sert à dériver les options de l'accueil. */
+export async function listerCatalogueComplet(): Promise<{
+  epreuves: EpreuveList[];
+  count: number;
+}> {
+  const epreuves: EpreuveList[] = [];
+  let count = 0;
+  for (let page = 1; page <= 50; page += 1) {
+    const data = await listerEpreuves(page > 1 ? { page } : {});
+    count = data.count;
+    epreuves.push(...data.results);
+    if (!data.next || epreuves.length >= data.count || data.results.length === 0) break;
+  }
+  return { epreuves, count };
+}
+
 export const detailEpreuve = cache(async (slug: string): Promise<EpreuveDetail> => {
   const r = await fetch(`${baseUrl()}/catalog/epreuves/${slug}/`, {
     next: { revalidate: 60 },
