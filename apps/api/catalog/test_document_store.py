@@ -98,6 +98,25 @@ class LocalStoreTests(SimpleTestCase):
         with self.assertRaises(CleInvalide):
             self.store.existe("lien/secret.pdf")
 
+    def test_lister_prefixe(self):
+        (self.racine / "annales" / "x-ens_mp_maths-a_2024").mkdir(parents=True)
+        (self.racine / "annales" / "x-ens_mp_maths-a_2024" / "sujet.md").write_text(
+            "# Sujet\n", encoding="utf-8"
+        )
+        (self.racine / "annales" / "x-ens_mp_maths-a_2024" / "note.txt").write_text(
+            "ignorer", encoding="utf-8"
+        )
+        (self.racine / "copies" / "x-ens_mp_maths-a_2024.md").write_text("# C\n", encoding="utf-8")
+        self.assertEqual(
+            self.store.lister("annales"),
+            {"annales/x-ens_mp_maths-a_2024/sujet.md"},
+        )
+        self.assertEqual(
+            self.store.lister("copies"),
+            {"copies/x.md", "copies/x-ens_mp_maths-a_2024.md"},
+        )
+        self.assertEqual(self.store.lister("absent"), set())
+
     def test_remontee_lexicale(self):
         secret = Path(self.tmp.name) / "secret.md"
         secret.write_text("SECRET", encoding="utf-8")
@@ -182,6 +201,31 @@ class R2StoreTests(SimpleTestCase):
                 access_key_id="",
                 secret_access_key="",
             )
+
+    def test_lister_ignore_les_cles_illicites(self):
+        store = self._store()
+        client = MagicMock()
+        paginator = MagicMock()
+        paginator.paginate.return_value = [
+            {
+                "Contents": [
+                    {"Key": "annales/x-ens_mp_maths-a_2024/sujet.pdf"},
+                    {"Key": "annales/notes.txt"},
+                ]
+            },
+            {"Contents": [{"Key": "annales/x-ens_mp_maths-a_2024/sujet.md"}]},
+        ]
+        client.get_paginator.return_value = paginator
+        with patch.object(store, "_client", return_value=client):
+            cles = store.lister("annales")
+        self.assertEqual(
+            cles,
+            {
+                "annales/x-ens_mp_maths-a_2024/sujet.pdf",
+                "annales/x-ens_mp_maths-a_2024/sujet.md",
+            },
+        )
+        paginator.paginate.assert_called_once_with(Bucket="bucket", Prefix="annales/")
 
     def test_cle_invalide_sans_reseau(self):
         store = self._store()

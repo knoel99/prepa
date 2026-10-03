@@ -198,6 +198,18 @@ class LocalDocumentStore:
             raise DocumentIntrouvable(cle)
         return None
 
+    def lister(self, prefix: str = "") -> set[str]:
+        """Clés servables sous `prefix`. Un dossier absent donne un ensemble vide."""
+        prefix_ok = normaliser_prefixe(prefix)
+        racine = self.racine.resolve()
+        base = racine if not prefix_ok else racine.joinpath(*prefix_ok.split("/"))
+        if base.is_symlink() or not base.is_dir():
+            return set()
+        if not base.resolve().is_relative_to(racine):
+            return set()
+        acceptes, _ignores = parcourir(base, prefix_ok)
+        return {fichier.cle for fichier in acceptes}
+
 
 class _CorpsDistant:
     """Flux R2 sans `seek` : FileResponse ne doit pas relire l'objet pour mesurer."""
@@ -305,6 +317,29 @@ class R2DocumentStore:
             Params={"Bucket": self.bucket, "Key": cle_ok},
             ExpiresIn=self.presign_ttl,
         )
+
+    def lister(self, prefix: str = "") -> set[str]:
+        """Clés servables sous `prefix` (pagination S3). Une clé illisible est ignorée."""
+        prefix_ok = normaliser_prefixe(prefix)
+        prefix_s3 = f"{prefix_ok}/" if prefix_ok else ""
+        boto_core, client_error = _erreurs_boto()
+        try:
+            pages = (
+                self._client()
+                .get_paginator("list_objects_v2")
+                .paginate(Bucket=self.bucket, Prefix=prefix_s3)
+            )
+            cles: set[str] = set()
+            for page in pages:
+                for objet in page.get("Contents") or []:
+                    cle = objet.get("Key") or ""
+                    try:
+                        cles.add(normaliser_cle(cle))
+                    except CleInvalide:
+                        continue
+            return cles
+        except (client_error, boto_core) as exc:
+            raise StockageIndisponible(prefix_ok or "/") from exc
 
 
 def get_document_store() -> LocalDocumentStore | R2DocumentStore:

@@ -5,6 +5,7 @@ from rest_framework import serializers
 
 from .corpus_v1 import urls_officielles
 from .models import ExamContext, GeneratedCopy
+from .presence import PresenceDocuments, cles_publiees, presence_pour
 
 
 class CopieDetailSerializer(serializers.ModelSerializer):
@@ -30,13 +31,17 @@ class CopieDetailSerializer(serializers.ModelSerializer):
 
 class ExamContextListSerializer(serializers.ModelSerializer):
     """Ligne du catalogue. Lit les annotations posées par les vues (`views._annoter`) —
-    aucune requête par ligne (pas de N+1)."""
+    aucune requête par ligne (pas de N+1). Les drapeaux de fichiers lisent l'inventaire
+    du store passé dans le contexte (`cles_documents`), pas une colonne."""
 
-    nb_copies = serializers.IntegerField(source="nb_copies_annote", read_only=True)
+    nb_copies = serializers.SerializerMethodField()
     has_corrige = serializers.BooleanField(source="has_corrige_annote", read_only=True)
-    # Toujours faux : le Markdown sujet/rapport n'est pas réhébergé (annotation Value).
-    has_sujet_markdown = serializers.BooleanField(read_only=True)
-    has_rapport_markdown = serializers.BooleanField(read_only=True)
+    has_sujet_markdown = serializers.SerializerMethodField()
+    has_rapport_markdown = serializers.SerializerMethodField()
+    has_sujet_pdf = serializers.SerializerMethodField()
+    has_rapport_pdf = serializers.SerializerMethodField()
+    has_copie_markdown = serializers.SerializerMethodField()
+    has_copie_pdf = serializers.SerializerMethodField()
     sujet_url = serializers.SerializerMethodField()
     rapport_url = serializers.SerializerMethodField()
 
@@ -53,10 +58,62 @@ class ExamContextListSerializer(serializers.ModelSerializer):
             "has_corrige",
             "has_sujet_markdown",
             "has_rapport_markdown",
+            "has_sujet_pdf",
+            "has_rapport_pdf",
+            "has_copie_markdown",
+            "has_copie_pdf",
             "sujet_url",
             "rapport_url",
             "nb_copies",
         )
+
+    def _presence(self, obj: ExamContext) -> PresenceDocuments:
+        memo = self.context.setdefault("_presences", {})
+        if obj.pk not in memo:
+            cles = self.context.get("cles_documents")
+            if cles is None:
+                cles = cles_publiees()
+                self.context["cles_documents"] = cles
+            memo[obj.pk] = presence_pour(obj.slug, cles)
+        return memo[obj.pk]
+
+    @extend_schema_field(serializers.IntegerField())
+    def get_nb_copies(self, obj: ExamContext) -> int:
+        """Copies publiées en base, ou 1 si seul un fichier `copies/<slug>.*` existe."""
+        n = getattr(obj, "nb_copies_annote", None)
+        if n is None:
+            n = obj.copies.filter(published=True).count()
+        n = int(n)
+        if n:
+            return n
+        presence = self._presence(obj)
+        if presence.copie_md or presence.copie_pdf:
+            return 1
+        return 0
+
+    @extend_schema_field(serializers.BooleanField())
+    def get_has_sujet_markdown(self, obj: ExamContext) -> bool:
+        return self._presence(obj).sujet_md
+
+    @extend_schema_field(serializers.BooleanField())
+    def get_has_rapport_markdown(self, obj: ExamContext) -> bool:
+        return self._presence(obj).rapport_md
+
+    @extend_schema_field(serializers.BooleanField())
+    def get_has_sujet_pdf(self, obj: ExamContext) -> bool:
+        return self._presence(obj).sujet_pdf
+
+    @extend_schema_field(serializers.BooleanField())
+    def get_has_rapport_pdf(self, obj: ExamContext) -> bool:
+        return self._presence(obj).rapport_pdf
+
+    @extend_schema_field(serializers.BooleanField())
+    def get_has_copie_markdown(self, obj: ExamContext) -> bool:
+        return self._presence(obj).copie_md
+
+    @extend_schema_field(serializers.BooleanField())
+    def get_has_copie_pdf(self, obj: ExamContext) -> bool:
+        return self._presence(obj).copie_pdf
 
     def _url(self, obj: ExamContext, champ: str) -> str | None:
         """URL stockée en base, sinon repli manifeste (lignes antérieures à l'ingestion)."""

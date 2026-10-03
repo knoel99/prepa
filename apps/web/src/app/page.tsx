@@ -36,8 +36,10 @@ const PAGE_SIZE = 100;
 
 function etiquettes(ep: EpreuveList): string {
   const docs: string[] = [];
-  if (ep.sujet_url || ep.has_sujet) docs.push("Sujet");
-  if (ep.rapport_url || ep.has_rapport) docs.push("Rapport");
+  if (ep.sujet_url || ep.has_sujet || ep.has_sujet_markdown || ep.has_sujet_pdf) docs.push("Sujet");
+  if (ep.rapport_url || ep.has_rapport || ep.has_rapport_markdown || ep.has_rapport_pdf) {
+    docs.push("Rapport");
+  }
   if (ep.has_corrige) docs.push("Corrigé");
   const autresCopies = ep.nb_copies - (ep.has_corrige ? 1 : 0);
   if (autresCopies > 0) docs.push("Copie");
