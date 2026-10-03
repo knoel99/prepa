@@ -13,7 +13,7 @@ export function Pagination({
   count: number;
   page: number;
   pageSize: number;
-  searchParams: Record<string, string | undefined>;
+  searchParams: Record<string, string | string[] | undefined>;
 }) {
   const pages = Math.max(1, Math.ceil(count / pageSize));
   if (pages <= 1) return null;
@@ -21,7 +21,11 @@ export function Pagination({
   const lien = (p: number) => {
     const sp = new URLSearchParams();
     for (const [k, v] of Object.entries(searchParams)) {
-      if (v && k !== "page") sp.set(k, v);
+      if (k === "page" || v === undefined) continue;
+      const valeurs = Array.isArray(v) ? v : [v];
+      for (const item of valeurs) {
+        if (item) sp.append(k, item);
+      }
     }
     if (p > 1) sp.set("page", String(p));
     const s = sp.toString();
