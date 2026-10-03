@@ -3,9 +3,13 @@ import Link from "next/link";
 import { listerCatalogueComplet, listerEpreuves } from "@/lib/api";
 import {
   anneePourListe,
-  anneeRetenue,
+  etatDesFiltres,
+  filtrerCatalogue,
+  hrefFiltres,
   lireFiltres,
   optionsFiltres,
+  plusieursValeurs,
+  toutSupprimer,
   type OptionsFiltres,
 } from "@/lib/filtres";
 import { DESCRIPTION_SITE, donneesOrganisation, metaPage, numeroPage } from "@/lib/seo";
@@ -68,10 +72,10 @@ export default async function Accueil({
   const sp = await searchParams;
   const page = numeroPage(sp.page);
   const lecture = lireFiltres(sp);
-  const paramsPlats: Record<string, string | undefined> = {};
-  for (const [cle, valeur] of Object.entries(sp)) {
-    paramsPlats[cle] = Array.isArray(valeur) ? valeur[0] : valeur;
-  }
+  const etat = etatDesFiltres(lecture);
+  // Plusieurs valeurs d'une même clé : on filtre le catalogue déjà chargé
+  // pour les options. Une seule valeur part vers l'API, comme avant.
+  const local = plusieursValeurs(lecture);
 
   let count = 0;
   let stockCount = 0;
@@ -83,32 +87,35 @@ export default async function Accueil({
     annees: [],
     avecCorrige: false,
   };
-  // Sans année dans l'adresse, le filtre se place sur la plus récente du catalogue.
-  let anneeSelect = anneeRetenue(lecture.annee, []);
   let horsLigne = false;
   try {
     const pageApi = page > 1 ? page : undefined;
-    if (!lecture.anneeInvalide && lecture.annee) {
-      const annee = anneePourListe(lecture.annee, false, []);
+    if (!lecture.anneeInvalide && !local && lecture.api.annee) {
       const [data, stock] = await Promise.all([
-        listerEpreuves({ ...lecture.api, annee, page: pageApi }),
+        listerEpreuves({ ...lecture.api, page: pageApi }),
         listerCatalogueComplet(),
       ]);
       epreuves = trier(data.results);
       count = data.count;
       stockCount = stock.count;
       options = optionsFiltres(stock.epreuves);
-      anneeSelect = anneeRetenue(lecture.annee, options.annees);
     } else {
       const stock = await listerCatalogueComplet();
       stockCount = stock.count;
       options = optionsFiltres(stock.epreuves);
-      anneeSelect = anneeRetenue(lecture.annee, options.annees);
-      const annee = anneePourListe(lecture.annee, lecture.anneeInvalide, options.annees);
-      if (annee !== undefined) {
-        const data = await listerEpreuves({ ...lecture.api, annee, page: pageApi });
-        epreuves = trier(data.results);
-        count = data.count;
+      if (!lecture.anneeInvalide && local) {
+        const tous = trier(filtrerCatalogue(stock.epreuves, etat, options.annees));
+        count = tous.length;
+        const debut = (page - 1) * PAGE_SIZE;
+        epreuves = tous.slice(debut, debut + PAGE_SIZE);
+      } else if (!lecture.anneeInvalide) {
+        // Sans année dans l'adresse, le filtre se place sur la plus récente.
+        const annee = anneePourListe(lecture.annee, false, options.annees);
+        if (annee !== undefined) {
+          const data = await listerEpreuves({ ...lecture.api, annee, page: pageApi });
+          epreuves = trier(data.results);
+          count = data.count;
+        }
       }
     }
   } catch {
@@ -134,20 +141,12 @@ export default async function Accueil({
         </p>
       ) : (
         <>
-          <FiltresCatalogue
-            options={options}
-            concours={lecture.concours}
-            filiere={lecture.filiere}
-            matiere={lecture.matiere}
-            annee={anneeSelect}
-            q={lecture.q}
-            corrige={lecture.corrige}
-          />
+          <FiltresCatalogue options={options} etat={etat} />
           {epreuves.length === 0 ? (
             <p className="mt-10 text-neutral-600">
               Aucune épreuve ne correspond à ces critères.{" "}
-              <Link href="/" className="underline">
-                Réinitialiser les filtres
+              <Link href={hrefFiltres(toutSupprimer(options.annees))} className="underline">
+                Tout supprimer
               </Link>
             </p>
           ) : (
@@ -172,7 +171,7 @@ export default async function Accueil({
                   count={count}
                   page={page}
                   pageSize={PAGE_SIZE}
-                  searchParams={paramsPlats}
+                  searchParams={sp}
                 />
               )}
             </div>
