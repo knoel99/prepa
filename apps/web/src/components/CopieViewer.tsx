@@ -1,55 +1,39 @@
-import ReactMarkdown from "react-markdown";
-import remarkMath from "remark-math";
-import rehypeKatex from "rehype-katex";
+"use client";
 
-/** Slug d'ancre partagé avec le sommaire (CopieSelector). */
-export function ancre(texte: string): string {
-  return texte
-    .toLowerCase()
-    .replace(/[^\wÀ-ɏ]+/g, "-")
-    .replace(/^-|-$/g, "");
-}
+import { useEffect, useState } from "react";
 
-/** Rendu d'un document sur la feuille : encre plume sur papier, accents sanguine. */
+export { ancre } from "@/lib/htmlCopie";
+
+/**
+ * La fiche envoie le Markdown. KaTeX ne tourne qu'ici, dans le navigateur :
+ * la réponse serveur n'embarque ni le HTML des formules, ni de MathML,
+ * ni l'arbre `node`, ni une description React des spans.
+ */
 export function CopieViewer({ contenu }: { contenu: string }) {
+  const [html, setHtml] = useState<string | null>(null);
+
+  useEffect(() => {
+    let ignore = false;
+    import("@/lib/htmlCopie").then(({ htmlCopie }) => {
+      const rendu = htmlCopie(contenu);
+      if (!ignore) setHtml(rendu);
+    });
+    return () => {
+      ignore = true;
+    };
+  }, [contenu]);
+
+  useEffect(() => {
+    if (!html) return;
+    const id = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+    if (!id) return;
+    document.getElementById(id)?.scrollIntoView();
+  }, [html]);
+
   return (
-    <article className="copie-prose max-w-none text-[1rem] leading-relaxed text-plume">
-      <ReactMarkdown
-        remarkPlugins={[remarkMath]}
-        rehypePlugins={[[rehypeKatex, { errorColor: "#b93a2b" }]]}
-        components={{
-          h2: ({ children, ...props }) => {
-            const id = ancre(String(children));
-            return (
-              <h2
-                id={id}
-                className="scroll-mt-24 mt-10 border-t border-plume/10 pt-6 font-display text-xl font-semibold text-plume"
-                {...props}
-              >
-                {children}
-              </h2>
-            );
-          },
-          h3: ({ children, ...props }) => (
-            <h3 className="mt-5 font-display text-lg font-medium text-plume" {...props}>
-              {children}
-            </h3>
-          ),
-          p: ({ ...props }) => <p className="my-3.5 leading-[1.75]" {...props} />,
-          ul: ({ ...props }) => <ul className="my-3.5 list-disc pl-6" {...props} />,
-          ol: ({ ...props }) => <ol className="my-3.5 list-decimal pl-6" {...props} />,
-          strong: ({ ...props }) => <strong className="font-semibold" {...props} />,
-          blockquote: ({ ...props }) => (
-            <blockquote
-              className="my-4 border-l-2 border-sanguine pl-4 italic text-plume/70"
-              {...props}
-            />
-          ),
-          hr: () => <hr className="my-8 border-plume/10" />,
-        }}
-      >
-        {contenu}
-      </ReactMarkdown>
-    </article>
+    <article
+      className="copie-prose max-w-none text-[1rem] leading-relaxed text-plume"
+      {...(html ? { dangerouslySetInnerHTML: { __html: html } } : {})}
+    />
   );
 }
