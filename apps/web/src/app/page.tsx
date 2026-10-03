@@ -1,12 +1,33 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { listerEpreuves } from "@/lib/api";
+import { DESCRIPTION_SITE, donneesOrganisation, metaPage, numeroPage } from "@/lib/seo";
 import type { EpreuveList } from "@/lib/types";
+import { JsonLd } from "@/components/JsonLd";
 import { Pagination } from "@/components/Pagination";
 
-export const metadata = {
-  title: "Catalogue",
-  description: "Sujets, rapports de jury, corrigés et copies.",
-};
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}): Promise<Metadata> {
+  const sp = await searchParams;
+  const page = numeroPage(sp.page);
+  if (page > 1) {
+    return metaPage({
+      titre: `Catalogue, page ${page} — La Belle Copie`,
+      titreAbsolu: true,
+      description: DESCRIPTION_SITE,
+      canonical: `/?page=${page}`,
+    });
+  }
+  return metaPage({
+    titre: "La Belle Copie",
+    titreAbsolu: true,
+    description: DESCRIPTION_SITE,
+    canonical: "/",
+  });
+}
 
 // Miroir de PAGE_SIZE de l'API (apps/api/config/settings.py) — un test Django vérifie l'alignement.
 const PAGE_SIZE = 100;
@@ -35,8 +56,7 @@ export default async function Accueil({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const sp = await searchParams;
-  const pageBrut = sp.page;
-  const page = Math.max(1, Number(Array.isArray(pageBrut) ? pageBrut[0] : pageBrut) || 1);
+  const page = numeroPage(sp.page);
   const paramsPlats: Record<string, string | undefined> = {};
   for (const [cle, valeur] of Object.entries(sp)) {
     paramsPlats[cle] = Array.isArray(valeur) ? valeur[0] : valeur;
@@ -57,6 +77,7 @@ export default async function Accueil({
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-12">
+      {page === 1 && <JsonLd data={donneesOrganisation()} />}
       <h1 className="font-serif text-3xl tracking-tight">Catalogue</h1>
       <p className="mt-3 max-w-xl text-neutral-600">
         Sujets, rapports de jury, corrigés et copies. Lecture seule.

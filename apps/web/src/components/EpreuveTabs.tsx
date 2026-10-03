@@ -1,34 +1,14 @@
 import Link from "next/link";
+import { ongletDisponible, type Onglet } from "@/lib/onglets";
 import type { CopieDetail } from "@/lib/types";
 import { DocumentPanneau, type VueDocument } from "./DocumentPanneau";
 
-export type Onglet = "sujet" | "rapport" | "corrige" | "copie";
+export type { Onglet } from "@/lib/onglets";
+export { ongletActif, ongletDisponible } from "@/lib/onglets";
 
 function choisir(copies: CopieDetail[], corrige: boolean): CopieDetail | undefined {
   const dansCategorie = copies.filter((c) => c.avec_rapport_jury === corrige);
   return dansCategorie.find((c) => c.published) ?? dansCategorie[0];
-}
-
-export function ongletDisponible(
-  sujetUrl: string | null | undefined,
-  rapportUrl: string | null | undefined,
-  copies: CopieDetail[],
-): Record<Onglet, boolean> {
-  return {
-    sujet: Boolean(sujetUrl),
-    rapport: Boolean(rapportUrl),
-    corrige: copies.some((c) => c.avec_rapport_jury),
-    copie: copies.some((c) => !c.avec_rapport_jury),
-  };
-}
-
-export function ongletActif(
-  demande: string | undefined,
-  dispo: Record<Onglet, boolean>,
-): Onglet | null {
-  const ordre: Onglet[] = ["corrige", "copie", "sujet", "rapport"];
-  if (demande && dispo[demande as Onglet]) return demande as Onglet;
-  return ordre.find((id) => dispo[id]) ?? null;
 }
 
 function LienOfficiel({ href, label }: { href: string; label: string }) {

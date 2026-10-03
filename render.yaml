@@ -46,6 +46,8 @@ services:
     name: bellecopie-front
     runtime: node
     region: frankfurt
+    # Plan payant requis : sur le plan Free, Render répond à /robots.txt
+    # par Disallow: / tant que le service dort, sans réveiller Next.
     plan: starter
     rootDir: apps/web
     # --include=dev : garantit typescript/tailwind/eslint-config-next (devDependencies requises

@@ -2,30 +2,50 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ApiException, detailEpreuve } from "@/lib/api";
-import { EpreuveTabs, ongletActif, ongletDisponible } from "@/components/EpreuveTabs";
+import { JsonLd } from "@/components/JsonLd";
+import { EpreuveTabs } from "@/components/EpreuveTabs";
 import type { VueDocument } from "@/components/DocumentPanneau";
+import { ongletDisponible } from "@/lib/onglets";
+import {
+  descriptionEpreuve,
+  donneesFilAriane,
+  metaPage,
+  premierParam,
+  referencementEpreuve,
+  titreEpreuve,
+} from "@/lib/seo";
 
 type Props = {
   params: Promise<{ slug: string }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { slug } = await params;
+  const sp = await searchParams;
   try {
     const ep = await detailEpreuve(slug);
-    return { title: `${ep.matiere} ${ep.annee}` };
+    const ref = referencementEpreuve(
+      slug,
+      premierParam(sp.doc),
+      ongletDisponible(ep.sujet_url, ep.rapport_url, ep.copies),
+    );
+    return metaPage({
+      titre: titreEpreuve(ep),
+      description: descriptionEpreuve(ep),
+      canonical: ref.canonical,
+      noindex: ref.noindex,
+    });
   } catch (error) {
     if (error instanceof ApiException && error.status === 404) notFound();
-    return { title: "Épreuve" };
+    return { title: "Épreuve", robots: { index: false, follow: false } };
   }
 }
 
 export default async function PageEpreuve({ params, searchParams }: Props) {
   const { slug } = await params;
   const sp = await searchParams;
-  const demande = sp.doc;
-  const doc = Array.isArray(demande) ? demande[0] : demande;
+  const doc = premierParam(sp.doc);
   const vueDemande = sp.vue;
   const vueBrute = Array.isArray(vueDemande) ? vueDemande[0] : vueDemande;
   const vue: VueDocument = vueBrute === "source" ? "source" : "lecture";
@@ -38,8 +58,17 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
   }
   if (!ep) notFound();
 
+  const ref = referencementEpreuve(
+    ep.slug,
+    doc,
+    ongletDisponible(ep.sujet_url, ep.rapport_url, ep.copies),
+  );
+
   return (
     <div className="mx-auto max-w-3xl px-6 py-12">
+      {!ref.noindex && (
+        <JsonLd data={donneesFilAriane(`${ep.matiere} ${ep.annee}`, ref.canonical)} />
+      )}
       <Link href="/" className="text-sm text-neutral-500 underline">
         Catalogue
       </Link>
@@ -54,7 +83,7 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
         sujetUrl={ep.sujet_url}
         rapportUrl={ep.rapport_url}
         copies={ep.copies}
-        actif={ongletActif(doc, ongletDisponible(ep.sujet_url, ep.rapport_url, ep.copies))}
+        actif={ref.actif}
         vue={vue}
       />
     </div>

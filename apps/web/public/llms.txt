@@ -1,0 +1,15 @@
+# La Belle Copie
+
+> Catalogue public de sujets de concours, de rapports de jury et de copies IA. Lecture seule, sans compte.
+
+Le site affiche des épreuves déjà publiées. L'énoncé et le rapport restent ceux de la banque d'origine ; la fiche renvoie vers ces PDF. Une copie rédigée avec le rapport du jury de l'épreuve est un corrigé : elle reste lisible et n'est pas proposée à l'indexation.
+
+L'adresse d'une épreuve est `/epreuves/{slug}`. Quand un énoncé est lié et que le corrigé est l'onglet affiché par défaut, la vue indexable est `/epreuves/{slug}?doc=sujet`.
+
+## Catalogue
+
+- [Accueil](https://labellecopie.fr/): liste des épreuves publiées
+
+## Optional
+
+- [Méthode](https://labellecopie.fr/methode): redirection vers le catalogue
