@@ -39,7 +39,7 @@ le catalogue n'est jamais vide, même sans corpus.
 
 ## 2. Variables d'environnement
 
-La plupart sont posées automatiquement par le Blueprint. Une seule est manuelle :
+La plupart sont posées automatiquement par le Blueprint. Deux sont manuelles :
 
 | Service | Variable | Valeur | Origine |
 |---|---|---|---|
@@ -48,8 +48,13 @@ La plupart sont posées automatiquement par le Blueprint. Une seule est manuelle
 | `bellecopie-api` | `DATABASE_URL` | *(connexion Postgres)* | auto |
 | `bellecopie-api` | `DJANGO_DEBUG` | `false` | render.yaml |
 | `bellecopie-api` | `PYTHON_VERSION` | `3.12.9` | render.yaml |
+| `bellecopie-api` et `bellecopie-front` | `BELLECOPIE_FRONT_SECRET` | *(identique, saisie au dashboard)* | `sync: false`, pas de `generateValue` |
 | `bellecopie-front` | `API_ORIGIN` | `https://bellecopie-api.onrender.com` | render.yaml |
 | `bellecopie-front` | `NODE_VERSION` | `22` | render.yaml |
+
+`BELLECOPIE_FRONT_SECRET` doit être **la même** sur les deux services avant de merger
+le garde-fou, sinon le catalogue en ligne s'éteint. Le Blueprint ne la génère pas :
+Render fabriquerait deux valeurs différentes.
 
 > Si Render attribue un suffixe au sous-domaine (nom déjà pris), reporter l'URL réelle
 > de `bellecopie-api` dans **les deux** : `DJANGO_ALLOWED_HOSTS` (API) et `API_ORIGIN` (front).
@@ -59,7 +64,9 @@ La plupart sont posées automatiquement par le Blueprint. Une seule est manuelle
 Le build de `bellecopie-api` exécute `collectstatic + migrate + seed_demo`. Une fois vert :
 
 - `https://bellecopie-api.onrender.com/healthz` → `{"status": "ok"}`
-- `https://bellecopie-api.onrender.com/api/catalog/epreuves/` → 2 épreuves de démo
+- `https://bellecopie-api.onrender.com/api/catalog/epreuves/` sans en-tête → refusé
+- le même appel avec `X-Bellecopie-Front: $BELLECOPIE_FRONT_SECRET` → le catalogue
+- le site front affiche le catalogue (le serveur Next pose l'en-tête, pas le navigateur)
 
 Puis ouvrir l'URL du service **front** (`https://bellecopie-front.onrender.com`) : la home,
 `/epreuves` (2 épreuves), et une fiche épreuve avec ses onglets Sujet / Rapport / Corrigé / Copie IA.

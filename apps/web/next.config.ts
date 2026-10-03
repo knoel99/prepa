@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       {
+        // `src/proxy.ts` pose X-Bellecopie-Front sur /api/catalog avant ce rewrite.
         source: "/api/:path*",
         destination: `${apiOrigin}/api/:path*`,
       },

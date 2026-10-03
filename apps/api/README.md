@@ -1,6 +1,7 @@
 # apps/api — API de consultation de La Belle Copie (Django)
 
-Surcouche web du moteur `bellecopie`. Le catalogue est **public et en lecture**.
+Surcouche web du moteur `bellecopie`. Le catalogue est en lecture, réservé au
+serveur Next (`X-Bellecopie-Front` / `BELLECOPIE_FRONT_SECRET`).
 Le moteur (sous `src/bellecopie/`) génère les copies IA hors-ligne ; une pipeline
 d'ingestion indépendante pousse documents et copies en base ; cette API les **sert**.
 Les comptes V1 (`/api/auth/`, mot de passe, SimpleJWT) sont appelés par le BFF Next,
@@ -30,7 +31,7 @@ apps/api/
   filtres `concours` / `filiere` / `matiere` / `annee`, filtre `?corrige=1`, détail avec
   copies publiées. `sujet` et `rapport` redirigent vers l'URL officielle stockée en base
   (repli manifeste). Le Markdown sujet/rapport n'est pas réhébergé (404). `Cache-Control`
-  public sur tous les GET.
+  public sur les GET réussis, avec `Vary: X-Bellecopie-Front`. Sans l'en-tête, 403.
 - **`config`** — settings 12-factor (variables d'env, repli SQLite en dev,
   `DJANGO_SECRET_KEY` obligatoire hors DEBUG, throttling anonyme) ; `/healthz` pour la
   sonde Render.
@@ -70,10 +71,14 @@ Puis :
 
 ```bash
 curl -s http://127.0.0.1:8000/healthz
-curl -s 'http://127.0.0.1:8000/api/catalog/epreuves/?matiere=Maths%20A' | head
-curl -s http://127.0.0.1:8000/api/catalog/epreuves/x-ens_mp_maths-a_2022/
-curl -sI http://127.0.0.1:8000/api/catalog/epreuves/x-ens_mp_maths-a_2022/sujet
-curl -s 'http://127.0.0.1:8000/api/catalog/epreuves/?corrige=1'
+curl -s -H "X-Bellecopie-Front: $BELLECOPIE_FRONT_SECRET" \
+  'http://127.0.0.1:8000/api/catalog/epreuves/?matiere=Maths%20A' | head
+curl -s -H "X-Bellecopie-Front: $BELLECOPIE_FRONT_SECRET" \
+  http://127.0.0.1:8000/api/catalog/epreuves/x-ens_mp_maths-a_2022/
+curl -sI -H "X-Bellecopie-Front: $BELLECOPIE_FRONT_SECRET" \
+  http://127.0.0.1:8000/api/catalog/epreuves/x-ens_mp_maths-a_2022/sujet
+curl -s -H "X-Bellecopie-Front: $BELLECOPIE_FRONT_SECRET" \
+  'http://127.0.0.1:8000/api/catalog/epreuves/?corrige=1'
 ```
 
 La liste, le détail et les redirections renvoient les épreuves en base (manifeste,

@@ -81,8 +81,13 @@ INSTALLED_APPS = [
     "comptes",
 ]
 
+# Même valeur que sur bellecopie-front. Vide : /api/catalog/ est refusé.
+# Pas de repli AllowAny, pas de generateValue (Render en fabriquerait deux).
+BELLECOPIE_FRONT_SECRET = (os.getenv("BELLECOPIE_FRONT_SECRET") or "").strip()
+
 MIDDLEWARE = [
     "comptes.middleware.ReseauPriveMiddleware",
+    "catalog.middleware.FrontSecretMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -197,9 +202,10 @@ R2_ACCESS_KEY_ID = _config_r2["access_key_id"]
 R2_SECRET_ACCESS_KEY = _config_r2["secret_access_key"]
 R2_PRESIGN_TTL_SECONDS = _env_int("R2_PRESIGN_TTL_SECONDS", 3600, minimum=1, maximum=604800)
 
-# Catalogue public, sans authentification par défaut (le front SSR partage l'IP
-# du serveur Next : plafond anonyme généreux). Les vues /api/auth/ posent leur
-# propre classe JWT et un plafond plus serré. Le navigateur n'envoie pas de JWT :
+# AllowAny reste le défaut DRF : /api/auth/ pose ses propres classes, et
+# /healthz n'est pas une vue DRF. /api/catalog/ est refusé sans
+# X-Bellecopie-Front (middleware), y compris si BELLECOPIE_FRONT_SECRET est vide.
+# Le plafond anonyme ne remplace pas ce secret. Le navigateur n'envoie pas de JWT :
 # Next les garde dans un cookie HttpOnly.
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [],

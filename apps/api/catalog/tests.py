@@ -18,6 +18,7 @@ from django.db import connection, models
 from django.test import SimpleTestCase, TestCase, override_settings
 
 from catalog import models as catalog_models
+from catalog.client_front import AvecFront
 from catalog.document_store import StockageIndisponible
 from catalog.models import ExamContext, GeneratedCopy
 
@@ -54,7 +55,7 @@ class ModelTests(TestCase):
         self.assertEqual(corrige.type, "corrigé")
 
 
-class ApiTests(TestCase):
+class ApiTests(AvecFront, TestCase):
     @classmethod
     def setUpTestData(cls):
         cls.ep_a = ExamContext.objects.create(
@@ -197,7 +198,7 @@ class ApiTests(TestCase):
         self.assertIn("public", r.headers.get("Cache-Control", ""))
 
 
-class DrapeauxStoreTests(TestCase):
+class DrapeauxStoreTests(AvecFront, TestCase):
     """Les drapeaux lisent le store. Un fichier absent ne devient pas un document."""
 
     def setUp(self):
@@ -318,7 +319,7 @@ class SchemaSansDocumentTests(TestCase):
                 self.assertNotIsInstance(field, models.BinaryField)
 
 
-class UrlsOfficiellesTests(TestCase):
+class UrlsOfficiellesTests(AvecFront, TestCase):
     @classmethod
     def setUpTestData(cls):
         cls.ep = ExamContext.objects.create(
@@ -375,7 +376,7 @@ class UrlsOfficiellesTests(TestCase):
         self.assertIn("polytechnique.edu", sujet["Location"])
 
 
-class SeedDemoTests(TestCase):
+class SeedDemoTests(AvecFront, TestCase):
     """Le contenu de démonstration versionné rend le site testable de bout en bout."""
 
     def test_seed_puis_reseed_idempotent(self):
@@ -493,7 +494,7 @@ class IngestCommandTests(TestCase):
             self.assertTrue(ep.has_rapport)
 
 
-class CatalogueVideTests(TestCase):
+class CatalogueVideTests(AvecFront, TestCase):
     def test_liste_vide(self):
         r = self.client.get("/api/catalog/epreuves/")
         self.assertEqual(r.status_code, 200)
@@ -599,7 +600,7 @@ class AnnalesDossiersTests(SimpleTestCase):
             self.assertTrue(lignes[0].has_rapport)
 
 
-class IngestAnnalesDossiersTests(TestCase):
+class IngestAnnalesDossiersTests(AvecFront, TestCase):
     def _poser(self, racine: Path) -> None:
         maths = racine / "x-ens_mp_maths_2022"
         maths.mkdir()
@@ -691,7 +692,7 @@ class IngestAnnalesDossiersTests(TestCase):
             call_command("ingest_annales", "--dir", "/tmp/bellecopie-annales-absentes")
 
 
-class IngestAnnalesV1Tests(TestCase):
+class IngestAnnalesV1Tests(AvecFront, TestCase):
     def test_uniquement_maths_a_x_ens(self):
         call_command("ingest_annales")
         self.assertGreater(ExamContext.objects.count(), 0)

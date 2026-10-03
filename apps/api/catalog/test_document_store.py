@@ -17,6 +17,7 @@ from django.test import SimpleTestCase, TestCase, override_settings
 from django.test.utils import captured_stdout
 
 from catalog import models as catalog_models
+from catalog.client_front import AvecFront
 from catalog.document_store import (
     CleInvalide,
     DocumentIllisible,
@@ -332,7 +333,7 @@ def _arbre(racine: Path) -> None:
     (racine / "notes.txt").write_text("ignorer", encoding="utf-8")
 
 
-class VueDocumentsTests(SimpleTestCase):
+class VueDocumentsTests(AvecFront, SimpleTestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
@@ -511,7 +512,7 @@ class VueDocumentsTests(SimpleTestCase):
         self.assertEqual(r.json()["detail"], "stockage non configuré")
 
 
-class CoexistenceCatalogueTests(TestCase):
+class CoexistenceCatalogueTests(AvecFront, TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)

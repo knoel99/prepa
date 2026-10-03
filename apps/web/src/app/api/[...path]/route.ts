@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 import { NOM_COOKIE } from "@/lib/cookie";
 import { origineApi } from "@/lib/origine";
+import { poserSecretFront } from "@/lib/secretFront";
 
 const METHODES_AVEC_CORPS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 
@@ -57,6 +58,7 @@ function entetesAmont(amont: Response): Headers {
     const valeur = amont.headers.get(cle);
     if (valeur) cible.set(cle, valeur);
   }
+  cible.delete("x-bellecopie-front");
   return cible;
 }
 
@@ -75,9 +77,11 @@ async function proxy(
   // la boucle 301 quand Next retire le slash en amont.
   const cible = `${origineApi()}/api/${suffixe}/${recherche}`;
 
+  const entetesRequete = nettoyerEntetes(request.headers);
+  if (path[0] === "catalog") poserSecretFront(entetesRequete);
   const init: RequestInit = {
     method: request.method,
-    headers: nettoyerEntetes(request.headers),
+    headers: entetesRequete,
     redirect: "manual",
   };
   if (METHODES_AVEC_CORPS.has(request.method)) {

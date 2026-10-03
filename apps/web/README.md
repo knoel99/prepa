@@ -62,7 +62,12 @@ Ce front est déployé comme service Node `bellecopie-front` du Blueprint Render
 ```
 API_ORIGIN=<hostport privé Render>   # le code préfixe http:// si le schéma manque
 AUTH_SESSION_SECRET=<généré par le Blueprint>
+BELLECOPIE_FRONT_SECRET=<même valeur que sur l'API, dashboard, pas dans git>
 ```
+
+`BELLECOPIE_FRONT_SECRET` est envoyé par le serveur dans `X-Bellecopie-Front` vers
+`/api/catalog/`. Il n'est pas préfixé `NEXT_PUBLIC_` et ne part pas dans le JS client.
+Les appels `/api/auth/` ne l'utilisent pas.
 
 `API_ORIGIN` relie le front à l'API sur le réseau privé. Le domaine perso se pose
 sur **ce** service. Runbook : `../../docs/DEPLOIEMENT.md`. Comptes :

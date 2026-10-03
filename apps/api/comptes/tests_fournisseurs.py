@@ -11,6 +11,7 @@ from urllib.parse import parse_qs, urlsplit
 import jwt
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ec
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
 from django.test import TestCase
@@ -155,7 +156,13 @@ class FournisseursApiTests(TestCase):
             format="json",
         )
         self.assertEqual(jeton.status_code, 200)
-        self.assertEqual(self.client.get("/api/catalog/epreuves/").status_code, 200)
+        self.assertEqual(
+            self.client.get(
+                "/api/catalog/epreuves/",
+                HTTP_X_BELLECOPIE_FRONT=settings.BELLECOPIE_FRONT_SECRET,
+            ).status_code,
+            200,
+        )
 
     def test_configuration_ne_renvoie_pas_le_secret(self):
         self._poser(
