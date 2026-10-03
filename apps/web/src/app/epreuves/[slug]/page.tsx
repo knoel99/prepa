@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ApiException, detailEpreuve, markdownStockeOuVariante } from "@/lib/api";
+import { ApiException, detailEpreuve } from "@/lib/api";
 import { JsonLd } from "@/components/JsonLd";
 import { EpreuveTabs } from "@/components/EpreuveTabs";
 import type { VueDocument } from "@/components/DocumentPanneau";
@@ -21,13 +21,18 @@ type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
+function texteOuRien(valeur: string | null | undefined): string | null {
+  if (typeof valeur !== "string" || !valeur.trim()) return null;
+  return valeur;
+}
+
 function stockDe(ep: EpreuveDetail): StockDocuments {
   return {
-    sujetMarkdown: ep.has_sujet_markdown,
-    rapportMarkdown: ep.has_rapport_markdown,
+    sujetMarkdown: ep.has_sujet_markdown || Boolean(texteOuRien(ep.sujet_markdown)),
+    rapportMarkdown: ep.has_rapport_markdown || Boolean(texteOuRien(ep.rapport_markdown)),
     sujetPdf: ep.has_sujet_pdf,
     rapportPdf: ep.has_rapport_pdf,
-    copieMarkdown: ep.has_copie_markdown,
+    copieMarkdown: ep.has_copie_markdown || Boolean(texteOuRien(ep.copie_markdown)),
     copiePdf: ep.has_copie_pdf,
   };
 }
@@ -36,15 +41,11 @@ function dispoDe(ep: EpreuveDetail) {
   return ongletDisponible(ep.sujet_url, ep.rapport_url, ep.copies, stockDe(ep));
 }
 
-async function texteActif(ep: EpreuveDetail, actif: Onglet | null): Promise<string | null> {
-  if (actif === "sujet") {
-    return markdownStockeOuVariante(`annales/${ep.slug}/sujet.md`, ep.has_sujet_markdown);
-  }
-  if (actif === "rapport") {
-    return markdownStockeOuVariante(`annales/${ep.slug}/rapport.md`, ep.has_rapport_markdown);
-  }
+function texteActif(ep: EpreuveDetail, actif: Onglet | null): string | null {
+  if (actif === "sujet") return texteOuRien(ep.sujet_markdown);
+  if (actif === "rapport") return texteOuRien(ep.rapport_markdown);
   if (actif === "copie" && !ep.copies.some((c) => !c.avec_rapport_jury && c.contenu.trim())) {
-    return markdownStockeOuVariante(`copies/${ep.slug}.md`, ep.has_copie_markdown);
+    return texteOuRien(ep.copie_markdown);
   }
   return null;
 }
@@ -84,7 +85,7 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
   if (!ep) notFound();
 
   const ref = referencementEpreuve(ep.slug, doc, dispoDe(ep));
-  const texteStocke = await texteActif(ep, ref.actif);
+  const texteStocke = texteActif(ep, ref.actif);
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-12">

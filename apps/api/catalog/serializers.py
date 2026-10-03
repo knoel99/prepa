@@ -4,6 +4,7 @@ from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
 from .corpus_v1 import urls_officielles
+from .markdown_fiche import lire_markdown
 from .models import ExamContext, GeneratedCopy
 from .presence import PresenceDocuments, cles_publiees, presence_pour
 
@@ -132,12 +133,25 @@ class ExamContextListSerializer(serializers.ModelSerializer):
 
 
 class ExamContextDetailSerializer(ExamContextListSerializer):
-    """Détail d'une épreuve avec ses copies publiées (contenu inclus, gratuit)."""
+    """Détail d'une épreuve avec ses copies publiées (contenu inclus, gratuit).
+
+    Le corps Markdown vient du chemin stocké sur la ligne (`chemin_*_md`), lu
+    côté serveur. La liste du catalogue ne porte pas ces champs : pas de lecture
+    de fichier par ligne.
+    """
 
     copies = serializers.SerializerMethodField()
+    sujet_markdown = serializers.SerializerMethodField()
+    rapport_markdown = serializers.SerializerMethodField()
+    copie_markdown = serializers.SerializerMethodField()
 
     class Meta(ExamContextListSerializer.Meta):
-        fields = ExamContextListSerializer.Meta.fields + ("copies",)
+        fields = ExamContextListSerializer.Meta.fields + (
+            "copies",
+            "sujet_markdown",
+            "rapport_markdown",
+            "copie_markdown",
+        )
 
     @extend_schema_field(CopieDetailSerializer(many=True))
     def get_copies(self, obj: ExamContext):
@@ -147,3 +161,15 @@ class ExamContextDetailSerializer(ExamContextListSerializer):
         if qs is None:
             qs = obj.copies.filter(published=True)
         return CopieDetailSerializer(qs, many=True).data
+
+    @extend_schema_field(serializers.CharField(allow_null=True))
+    def get_sujet_markdown(self, obj: ExamContext) -> str | None:
+        return lire_markdown(obj.chemin_sujet_md)
+
+    @extend_schema_field(serializers.CharField(allow_null=True))
+    def get_rapport_markdown(self, obj: ExamContext) -> str | None:
+        return lire_markdown(obj.chemin_rapport_md)
+
+    @extend_schema_field(serializers.CharField(allow_null=True))
+    def get_copie_markdown(self, obj: ExamContext) -> str | None:
+        return lire_markdown(obj.chemin_copie_md)

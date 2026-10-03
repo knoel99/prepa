@@ -11,7 +11,8 @@ ce qui permet à `ingest_catalog` de rapprocher fichiers et lignes de base sans 
 
 Les copies publiées en base vivent dans `GeneratedCopy`. Les PDF et Markdown
 de sujet, de rapport et de copie sont servis depuis le store fichiers (R2 ou
-disque), pas depuis Postgres. `ExamContext` conserve les URL de la banque.
+disque), pas depuis Postgres. `ExamContext` conserve les URL de la banque et,
+quand ils sont connus, les chemins Markdown du store (`chemin_*_md`).
 """
 
 from __future__ import annotations
@@ -32,6 +33,11 @@ class ExamContext(models.Model):
     # URL officielles de la banque (pas le PDF). Remplies par ingest_annales.
     sujet_url = models.URLField(max_length=800, blank=True, default="")
     rapport_url = models.URLField(max_length=800, blank=True, default="")
+    # Clé du store (chemin relatif POSIX). Vide : la fiche n'affiche pas de corps
+    # Markdown et ne devine pas un `.md` à côté du PDF.
+    chemin_sujet_md = models.CharField(max_length=1024, blank=True, default="")
+    chemin_rapport_md = models.CharField(max_length=1024, blank=True, default="")
+    chemin_copie_md = models.CharField(max_length=1024, blank=True, default="")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
