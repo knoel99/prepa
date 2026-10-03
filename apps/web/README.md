@@ -1,8 +1,9 @@
 # apps/web — interface web de La Belle Copie
 
 Application Next.js (App Router) : le **site de consultation** des sujets, rapports de
-jury et corrigés IA. Entièrement public (pas de comptes) ; consomme l'API Django en
-lecture seule via le proxy `/api`.
+jury et corrigés IA, et le **BFF** des comptes (`/compte`). La lecture reste publique.
+Le catalogue passe par le proxy `/api`. Les jetons Django ne sont pas proxifiés :
+Next les scelle dans un cookie HttpOnly.
 
 ## Développement local
 
@@ -45,6 +46,7 @@ proxifiées vers `API_ORIGIN` (défaut `http://127.0.0.1:8000`).
 | Route | Rôle |
 |-------|------|
 | `/` | Catalogue : semis de démo et Maths A (X / X-ENS) |
+| `/compte` | Connexion, inscription, export, suppression |
 | `/epreuves/[slug]` | Fiche : onglets Sujet, Rapport, Corrigé, Copie lorsqu'ils existent |
 
 Le corrigé et la copie se lisent en Markdown (KaTeX) ou en source. Sujet et rapport
@@ -53,13 +55,13 @@ ouvrent l'URL officielle de la banque.
 ## Production
 
 Ce front est déployé comme service Node `bellecopie-front` du Blueprint Render
-(`../../render.yaml`) : `npm ci && npm run build`, puis `next start`. Il faut une
-seule variable, pointant vers l'API interne :
+(`../../render.yaml`) : `npm ci && npm run build`, puis `next start`. Variables côté serveur (jamais exposées au navigateur) :
 
 ```
-API_ORIGIN=https://bellecopie-api.onrender.com
+API_ORIGIN=<hostport privé Render>   # le code préfixe http:// si le schéma manque
+AUTH_SESSION_SECRET=<généré par le Blueprint>
 ```
 
-C'est cette variable (côté serveur uniquement, jamais exposée au navigateur) qui
-relie le front à l'API. Le domaine perso se pose sur **ce** service. Runbook
-complet : `../../docs/DEPLOIEMENT.md`. Le site est public et sans état.
+`API_ORIGIN` relie le front à l'API sur le réseau privé. Le domaine perso se pose
+sur **ce** service. Runbook : `../../docs/DEPLOIEMENT.md`. Comptes :
+`../../docs/COMPTES-ET-RENDER.md`.

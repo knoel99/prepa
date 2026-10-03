@@ -74,9 +74,18 @@ Puis ouvrir l'URL du service **front** (`https://bellecopie-front.onrender.com`)
 4. Après propagation DNS, Render émet le certificat TLS (Let's Encrypt) automatiquement.
 
 > Le domaine ne se pose **que** sur le front : l'API reste sur son URL `.onrender.com`
-> interne. Pas de `DJANGO_CSRF_TRUSTED_ORIGINS` à configurer pour l'usage public
-> (l'API est en lecture seule / GET) ; ne l'ajouter que si tu exposes l'admin Django
-> derrière un domaine.
+> interne. Pas de `DJANGO_CSRF_TRUSTED_ORIGINS` à configurer pour le catalogue
+> public ; ne l'ajouter que si tu exposes l'admin Django derrière un domaine.
+
+## Comptes V1
+
+Le front est le BFF (`/compte`). `API_ORIGIN` vient du hostport privé de
+`bellecopie-web` (Blueprint). `AUTH_SESSION_SECRET` est généré par Render.
+Les schémas `auth` / `catalogue` et les rôles `bellecopie_runtime` /
+`bellecopie_lecture` s'appliquent au `migrate`. Le process web ne devient le rôle
+runtime que lorsque `DATABASE_URL_RUNTIME` est posée dans le dashboard — procédure
+et flux de login : [`COMPTES-ET-RENDER.md`](COMPTES-ET-RENDER.md). Pas de deuxième
+base, pas de secret dans le dépôt.
 
 ## 5. Coûts et option économique
 

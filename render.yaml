@@ -1,13 +1,18 @@
 # Déploiement Render de La Belle Copie — région EU (RGPD).
-# Un seul Blueprint, trois ressources :
-#   bellecopie-web    API Django lecture seule (gunicorn)      — URL interne .onrender.com
-#   bellecopie-front  site Next.js (SSR, next start)           — porte le domaine perso
-#   bellecopie-db     Postgres (catalogue, documents, copies)
-# Le navigateur ne parle qu'au front ; le front (SSR + proxy /api) parle à l'API en interne.
+# Un seul Blueprint, trois ressources, une seule base Postgres :
+#   bellecopie-web    API Django (gunicorn)                    — reçoit le réseau privé
+#   bellecopie-front  site Next.js (SSR, BFF, next start)      — porte le domaine perso
+#   bellecopie-db     Postgres Basic déjà en place (schémas auth + catalogue)
+# Le navigateur ne parle qu'au front. Le front appelle l'API sur le réseau privé
+# (hostport interne). Free ne peut pas recevoir ce trafic : les deux services web
+# restent payants. Pas de deuxième base, pas de secret dans ce fichier.
 #
-# Variables secrètes à définir dans le dashboard Render (non versionnées) :
-#   bellecopie-web : DJANGO_ALLOWED_HOSTS = bellecopie-web.onrender.com
-#   (DJANGO_SECRET_KEY et DATABASE_URL sont générées automatiquement par le Blueprint)
+# Variables à poser dans le dashboard (non versionnées) :
+#   bellecopie-web   : DJANGO_ALLOWED_HOSTS = <hôte public .onrender.com>
+#   bellecopie-web   : DATABASE_URL_RUNTIME = URL du rôle bellecopie_runtime
+#     (absente = le process web garde le propriétaire, le temps de lancer
+#      `configurer_roles_db` — voir docs/COMPTES-ET-RENDER.md). Ne pas commiter l'URL.
+#   (DJANGO_SECRET_KEY, DATABASE_URL et AUTH_SESSION_SECRET sont générés par le Blueprint)
 
 services:
   - type: web
@@ -25,7 +30,9 @@ services:
         - apps/api/**
         - pyproject.toml
         - render.yaml
-    startCommand: "cd apps/api && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 3 --timeout 60"
+    # BELLECOPIE_DB_RUNTIME seulement au démarrage : migrate (build) garde le
+    # propriétaire. Si DATABASE_URL_RUNTIME est vide, gunicorn reste sur DATABASE_URL.
+    startCommand: "cd apps/api && BELLECOPIE_DB_RUNTIME=1 gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 3 --timeout 60"
     healthCheckPath: /healthz
     envVars:
       - key: DJANGO_DEBUG
@@ -41,7 +48,7 @@ services:
           name: bellecopie-db
           property: connectionString
 
-  # Front Next.js (App Router, SSR). Sert les pages et proxifie /api/* vers l'API interne.
+  # Front Next.js (App Router, SSR). Sert les pages, le BFF /compte et proxifie /api/* vers l'API interne.
   - type: web
     name: bellecopie-front
     runtime: node
@@ -58,8 +65,13 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "22"                       # aligné sur la CI (.github/workflows/web.yml)
-      - key: API_ORIGIN                    # SSR server-to-server vers l'API interne (jamais exposée au navigateur)
-        value: "https://bellecopie-web.onrender.com"
+      - key: API_ORIGIN                    # host:port du réseau privé (le code préfixe http://)
+        fromService:
+          name: bellecopie-web
+          type: web
+          property: hostport
+      - key: AUTH_SESSION_SECRET           # sceau JWE du cookie HttpOnly (généré, pas dans git)
+        generateValue: true
 
 databases:
   - name: bellecopie-db

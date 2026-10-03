@@ -10,6 +10,7 @@ from __future__ import annotations
 import os
 import re
 from collections.abc import Mapping
+from datetime import timedelta
 from pathlib import Path
 
 import dj_database_url
@@ -53,7 +54,12 @@ DEBUG = _env_bool("DJANGO_DEBUG", default=True)
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "dev-insecure-key-change-in-prod" if DEBUG else "")
 if not SECRET_KEY:
     raise ImproperlyConfigured("DJANGO_SECRET_KEY est obligatoire hors mode DEBUG.")
-ALLOWED_HOSTS = [h for h in os.getenv("DJANGO_ALLOWED_HOSTS", "*").split(",") if h]
+ALLOWED_HOSTS = [h.strip() for h in os.getenv("DJANGO_ALLOWED_HOSTS", "*").split(",") if h.strip()]
+# Hôte public Render, en plus de la liste saisie au dashboard. Le réseau privé
+# est réécrit vers cet hôte par ReseauPriveMiddleware (nom interne hors liste).
+_hote_render = (os.getenv("RENDER_EXTERNAL_HOSTNAME") or "").strip()
+if _hote_render and _hote_render not in ALLOWED_HOSTS and "*" not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(_hote_render)
 _csrf_env = [o for o in os.getenv("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",") if o]
 # Front Next.js (proxy /api) : origine du navigateur en dev et en prod.
 CSRF_TRUSTED_ORIGINS = _csrf_env or (
@@ -69,11 +75,14 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "rest_framework",
+    "rest_framework_simplejwt.token_blacklist",
     "drf_spectacular",
     "catalog",
+    "comptes",
 ]
 
 MIDDLEWARE = [
+    "comptes.middleware.ReseauPriveMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -103,12 +112,24 @@ TEMPLATES = [
 ]
 
 # Postgres en prod (DATABASE_URL) ; repli SQLite pour le dev local.
-DATABASES = {
-    "default": dj_database_url.config(
-        default=os.getenv("DATABASE_URL", f"sqlite:///{BASE_DIR / 'db.sqlite3'}"),
-        conn_max_age=600,
-    )
-}
+# Une seule base, deux schémas : auth puis catalogue, public en dernier
+# (jamais devant auth). Le process web peut surcharger l'URL avec
+# DATABASE_URL_RUNTIME (rôle bellecopie_runtime, sans CREATE). migrate garde
+# DATABASE_URL, le propriétaire qui applique les schémas.
+_url_sqlite = f"sqlite:///{BASE_DIR / 'db.sqlite3'}"
+_url_runtime = (os.getenv("DATABASE_URL_RUNTIME") or "").strip()
+# `config()` lit toujours DATABASE_URL dans l'environnement. Le process web
+# (BELLECOPIE_DB_RUNTIME=1) doit parser l'URL runtime explicitement.
+if _url_runtime and os.getenv("BELLECOPIE_DB_RUNTIME") == "1":
+    _base_de_donnees = dj_database_url.parse(_url_runtime, conn_max_age=600)
+else:
+    _base_de_donnees = dj_database_url.config(default=_url_sqlite, conn_max_age=600)
+if (_base_de_donnees.get("ENGINE") or "").endswith("postgresql"):
+    _options = _base_de_donnees.setdefault("OPTIONS", {})
+    _libpq = _options.get("options") or ""
+    if "search_path" not in _libpq:
+        _options["options"] = f"{_libpq} -c search_path=auth,catalogue,public".strip()
+DATABASES = {"default": _base_de_donnees}
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
@@ -176,17 +197,32 @@ R2_ACCESS_KEY_ID = _config_r2["access_key_id"]
 R2_SECRET_ACCESS_KEY = _config_r2["secret_access_key"]
 R2_PRESIGN_TTL_SECONDS = _env_int("R2_PRESIGN_TTL_SECONDS", 3600, minimum=1, maximum=604800)
 
-# Le site est un pur service de consultation : API en lecture seule, publique,
-# sans authentification. Le rythme est borné pour protéger le plan Render starter.
-# Plafond généreux : en SSR, toutes les requêtes du front partagent l'IP du serveur Next.
+# Catalogue public, sans authentification par défaut (le front SSR partage l'IP
+# du serveur Next : plafond anonyme généreux). Les vues /api/auth/ posent leur
+# propre classe JWT et un plafond plus serré. Le navigateur n'envoie pas de JWT :
+# Next les garde dans un cookie HttpOnly.
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [],
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.AllowAny"],
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 100,  # miroir : apps/web/src/app/page.tsx (test catalog.tests.PageSizeTests)
     "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.AnonRateThrottle"],
-    "DEFAULT_THROTTLE_RATES": {"anon": os.getenv("API_THROTTLE_ANON", "600/min")},
+    "DEFAULT_THROTTLE_RATES": {
+        "anon": os.getenv("API_THROTTLE_ANON", "600/min"),
+        "auth": os.getenv("API_THROTTLE_AUTH", "30/min"),
+    },
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+}
+
+# Révocation réelle au logout : rotation + blacklist. Sans ça un refresh copié
+# resterait valide jusqu'à son exp. Durées : défauts SimpleJWT (5 min / 1 jour).
+SIMPLE_JWT = {
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=5),
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=1),
+    "ROTATE_REFRESH_TOKENS": True,
+    "BLACKLIST_AFTER_ROTATION": True,
+    "UPDATE_LAST_LOGIN": True,
+    "AUTH_HEADER_TYPES": ("Bearer",),
 }
 
 # Schéma OpenAPI + Swagger UI (drf-spectacular) : introspection des vues DRF.

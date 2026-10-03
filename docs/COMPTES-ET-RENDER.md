@@ -1,5 +1,82 @@
 # Comptes utilisateurs & architecture Render
 
+## V1 retenue (issue #44) — c'est ce qui est implémenté
+
+Une base Postgres (`bellecopie-db`, plan Basic déjà en place), deux schémas, deux
+rôles. Django est la source de vérité des comptes. Next est un BFF : le navigateur
+ne parle qu'à l'origine du front, et ne stocke pas les JWT.
+
+Le reste de ce document (allauth, Redis, worker, Stripe, dépôt de copies,
+e-mail académique) est un **horizon**. Il n'est pas la V1.
+
+### Schémas et rôles
+
+Appliqués par la migration `comptes.0001` (Postgres seulement ; SQLite no-op) et
+rejouables avec `python manage.py configurer_roles_db` :
+
+| Rôle | search_path | Droits |
+|---|---|---|
+| `bellecopie_runtime` | `auth, catalogue, public` | `USAGE` + `SELECT/INSERT/UPDATE/DELETE` sur `auth` et `catalogue`. Pas superuser, pas `CREATE`, pas `BYPASSRLS`. |
+| `bellecopie_lecture` | `catalogue` | `USAGE` + `SELECT` sur `catalogue` seulement. Aucun droit sur `auth`. |
+
+`public` n'est pas devant `auth`. Pas de RLS en V1. Next ne se connecte pas à
+Postgres. Les migrations restent sur le **propriétaire** déjà provisionné par
+Render (il a `CREATE`). Gunicorn ne doit pas être superuser : au démarrage,
+`BELLECOPIE_DB_RUNTIME=1` bascule sur `DATABASE_URL_RUNTIME` si cette variable est
+posée dans le dashboard (jamais dans le dépôt). Tant qu'elle est absente, le
+process garde `DATABASE_URL` pour ne pas couper le site.
+
+Mots de passe des rôles, sur la machine qui a l'URL **propriétaire** :
+
+```bash
+export DATABASE_URL='postgres://…'   # propriétaire, URL externe
+export BELLECOPIE_ROLE_RUNTIME_PASSWORD='…'
+export BELLECOPIE_ROLE_LECTURE_PASSWORD='…'
+cd apps/api && python manage.py configurer_roles_db
+```
+
+Puis, dans le dashboard du service `bellecopie-web`, poser `DATABASE_URL_RUNTIME`
+(URL interne du rôle `bellecopie_runtime`). Le build continue de migrer avec le
+propriétaire.
+
+### Comment on se connecte
+
+1. Page `/compte` (même origine que le site). Inscription : e-mail, mot de passe,
+   case « 15 ans et mention lue ». La mention (finalité, base contrat, données
+   minimales, Render / DPF, durée, droits, cookie dispensé de consentement) est
+   sur la page, avant le formulaire.
+2. Server Action Next → `POST` Django **interne** `/api/auth/inscription/` puis
+   `/api/auth/jeton/` (`API_ORIGIN` = hostport privé Render, préfixé `http://`).
+   Hors `DEBUG`, ces vues répondent 403 si `X-Forwarded-For` est présent : le
+   proxy public ne peut pas obtenir de JWT. Le proxy Next `/api/auth/*` répond 404.
+3. Django (`djangorestframework-simplejwt`) renvoie un access (5 min) et un
+   refresh (1 jour). Claims : `user_id` et `role` (`etudiant`). Pas d'e-mail, pas
+   de mot de passe. Rotation et blacklist sont actives.
+4. Next scelle `{id, role, access, refresh}` dans un cookie `bellecopie_session`
+   (`HttpOnly`, `Secure` en production, `SameSite=Lax`, `Path=/`, JWE `jose`).
+   L'interface ne lit que `id` et `role`. Le refresh est dans le sceau pour
+   pouvoir le révoquer sans store de session (pas de Redis, pas de deuxième base).
+5. Déconnexion : `POST /api/auth/jeton/revoquer/` (blacklist du refresh) **et**
+   effacement du cookie. Un refresh déjà révoqué reste un 204.
+6. Compte connecté : export JSON (`GET /compte/export` → `/api/auth/export/`) et
+   suppression immédiate (`DELETE /api/auth/compte/` avec le mot de passe), qui
+   blacklist les jetons encore en cours.
+
+Le catalogue `/api/catalog/` reste public, sans authentification.
+
+### Hors périmètre V1
+
+OAuth, magic link, vérification d'e-mail, dépôt ou notation de copies, rôles
+correcteur / Premium / Stripe, bannière cookies, RLS, deuxième base, SEO /
+`llms.txt`, cron de purge (la durée de deux ans est écrite dans la mention ;
+l'avertissement par e-mail attend un canal HTTPS, le SMTP Free étant bloqué).
+
+---
+
+# Horizon (non implémenté)
+
+# Comptes utilisateurs & architecture Render
+
 Extension du handoff : comment implémenter la gestion des comptes (étudiant /
 correcteur, vérification par email académique, Premium) **sur l'infrastructure
 Render existante** (`render.yaml` : `bellecopie-api` Django + `bellecopie-front`
