@@ -72,9 +72,20 @@ class FicheMarkdownTests(AvecFront, TestCase):
         """Le texte affiché par la fiche est celui du chemin, ou rien."""
         page = Path(__file__).resolve().parents[3] / "apps/web/src/app/epreuves/[slug]/page.tsx"
         source = page.read_text(encoding="utf-8")
+        onglets = (
+            Path(__file__).resolve().parents[3] / "apps/web/src/components/EpreuveTabs.tsx"
+        ).read_text(encoding="utf-8")
+        affichage = (
+            Path(__file__).resolve().parents[3] / "apps/web/src/lib/affichageFiche.ts"
+        ).read_text(encoding="utf-8")
         self.assertIn("ep.sujet_markdown", source)
         self.assertNotIn("markdownStocke", source)
         self.assertNotIn("annales/${ep.slug}/sujet.md", source)
+        self.assertNotIn("annales/${slug}/sujet.md", onglets)
+        self.assertEqual(onglets.count("<OptionsAffichage"), 3)
+        self.assertIn("liensAffichage", affichage)
+        self.assertNotIn("generate_presigned_url", affichage)
+        self.assertNotIn("annales/${slug}", affichage)
 
         with self.subTest("local"):
             slug = "fiche-md-local"
@@ -154,3 +165,18 @@ class FicheMarkdownTests(AvecFront, TestCase):
             self.assertEqual(reponse.status_code, 200)
             self.assertIsNone(detail["sujet_markdown"])
             self.assertTrue(detail["has_sujet_pdf"])
+
+        with self.subTest("fichier illisible"):
+            slug = "fiche-md-illisible"
+            cle = f"annales/{slug}/enonce.md"
+            self._ecrire(f"annales/{slug}/sujet.pdf", "%PDF-1.4")
+            (self.racine / "annales" / slug).mkdir(parents=True, exist_ok=True)
+            (self.racine / cle).write_bytes(b"\xff\xfe pas utf-8")
+            self._epreuve(slug, 2095, chemin_sujet_md=cle)
+            with patch("catalog.document_store.client_s3") as fabrique:
+                reponse, detail = self._detail(slug)
+            fabrique.assert_not_called()
+            self.assertEqual(reponse.status_code, 200)
+            self.assertIsNone(detail["sujet_markdown"])
+            self.assertTrue(detail["has_sujet_pdf"])
+            self.assertNotIn(b"\xff\xfe", reponse.content)

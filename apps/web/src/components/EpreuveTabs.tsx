@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { hrefDocument } from "@/lib/api";
+import { ANCRE_MARKDOWN } from "@/lib/affichageFiche";
 import { ongletDisponible, type Onglet, type StockDocuments } from "@/lib/onglets";
 import type { CopieDetail } from "@/lib/types";
 import { DocumentPanneau, type VueDocument } from "./DocumentPanneau";
+import { OptionsAffichage } from "./OptionsAffichage";
 
 export type { Onglet } from "@/lib/onglets";
 export { ongletActif, ongletDisponible } from "@/lib/onglets";
@@ -80,14 +82,21 @@ export function EpreuveTabs({
       <div role="tabpanel" className="pt-2" data-doc={actif}>
         {actif === "sujet" && (
           <>
+            <OptionsAffichage
+              corps={texteStocke}
+              pdf={
+                stock.sujetPdf
+                  ? {
+                      href: hrefDocument(`annales/${slug}/sujet.pdf`),
+                      label: "Ouvrir le PDF du sujet",
+                    }
+                  : null
+              }
+            />
             {texteStocke && (
-              <DocumentPanneau contenu={texteStocke} baseHref={href("sujet")} vue={vue} />
-            )}
-            {stock.sujetPdf && (
-              <LienDocument
-                href={hrefDocument(`annales/${slug}/sujet.pdf`)}
-                label="Ouvrir le PDF du sujet"
-              />
+              <div id={ANCRE_MARKDOWN}>
+                <DocumentPanneau contenu={texteStocke} baseHref={href("sujet")} vue={vue} />
+              </div>
             )}
             {sujetUrl && (
               <LienDocument href={sujetUrl} label="Ouvrir le sujet (banque d'origine)" />
@@ -96,14 +105,21 @@ export function EpreuveTabs({
         )}
         {actif === "rapport" && (
           <>
+            <OptionsAffichage
+              corps={texteStocke}
+              pdf={
+                stock.rapportPdf
+                  ? {
+                      href: hrefDocument(`annales/${slug}/rapport.pdf`),
+                      label: "Ouvrir le PDF du rapport",
+                    }
+                  : null
+              }
+            />
             {texteStocke && (
-              <DocumentPanneau contenu={texteStocke} baseHref={href("rapport")} vue={vue} />
-            )}
-            {stock.rapportPdf && (
-              <LienDocument
-                href={hrefDocument(`annales/${slug}/rapport.pdf`)}
-                label="Ouvrir le PDF du rapport"
-              />
+              <div id={ANCRE_MARKDOWN}>
+                <DocumentPanneau contenu={texteStocke} baseHref={href("rapport")} vue={vue} />
+              </div>
             )}
             {rapportUrl && (
               <LienDocument
@@ -124,6 +140,19 @@ export function EpreuveTabs({
         {actif === "corrige" && pdfCopie && (
           <LienDocument href={hrefDocument(`copies/${slug}.pdf`)} label="Ouvrir le PDF de la copie" />
         )}
+        {actif === "copie" && (
+          <OptionsAffichage
+            corps={texteStocke}
+            pdf={
+              montrerPdfCopie
+                ? {
+                    href: hrefDocument(`copies/${slug}.pdf`),
+                    label: "Ouvrir le PDF de la copie",
+                  }
+                : null
+            }
+          />
+        )}
         {actif === "copie" && copieIA && (
           <DocumentPanneau
             key={copieIA.id}
@@ -133,10 +162,9 @@ export function EpreuveTabs({
           />
         )}
         {actif === "copie" && !copieIA && texteStocke && (
-          <DocumentPanneau contenu={texteStocke} baseHref={href("copie")} vue={vue} />
-        )}
-        {actif === "copie" && montrerPdfCopie && (
-          <LienDocument href={hrefDocument(`copies/${slug}.pdf`)} label="Ouvrir le PDF de la copie" />
+          <div id={ANCRE_MARKDOWN}>
+            <DocumentPanneau contenu={texteStocke} baseHref={href("copie")} vue={vue} />
+          </div>
         )}
       </div>
     </div>
