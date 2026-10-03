@@ -1,22 +1,26 @@
 # Déploiement Render de La Belle Copie — région EU (RGPD).
-# Un seul Blueprint, trois ressources, une seule base Postgres :
-#   bellecopie-web    API Django (gunicorn)                    — reçoit le réseau privé
-#   bellecopie-front  site Next.js (SSR, BFF, next start)      — porte le domaine perso
+# Un seul Blueprint, trois ressources déjà en ligne, une seule base Postgres.
+# Le nom dashboard de l'API est bellecopie-api. Le slug, lui, est figé :
+# l'hôte public reste bellecopie-web.onrender.com (bellecopie-api.onrender.com
+# ne répond pas). Nommer le service bellecopie-web dans ce fichier ferait
+# créer un second web Starter au prochain Blueprint.
+#   bellecopie-api    API Django (gunicorn)                    — reçoit le réseau privé
+#   bellecopie-front  site Next.js (SSR, BFF, next start)      — labellecopie.fr
 #   bellecopie-db     Postgres Basic déjà en place (schémas auth + catalogue)
 # Le navigateur ne parle qu'au front. Le front appelle l'API sur le réseau privé
 # (hostport interne). Free ne peut pas recevoir ce trafic : les deux services web
-# restent payants. Pas de deuxième base, pas de secret dans ce fichier.
+# restent payants (Starter). Pas de deuxième base, pas de secret dans ce fichier.
 #
 # Variables à poser dans le dashboard (non versionnées) :
-#   bellecopie-web   : DJANGO_ALLOWED_HOSTS = <hôte public .onrender.com>
-#   bellecopie-web   : DATABASE_URL_RUNTIME = URL du rôle bellecopie_runtime
+#   bellecopie-api   : DJANGO_ALLOWED_HOSTS = bellecopie-web.onrender.com
+#   bellecopie-api   : DATABASE_URL_RUNTIME = URL du rôle bellecopie_runtime
 #     (absente = le process web garde le propriétaire, le temps de lancer
 #      `configurer_roles_db` — voir docs/COMPTES-ET-RENDER.md). Ne pas commiter l'URL.
 #   (DJANGO_SECRET_KEY, DATABASE_URL et AUTH_SESSION_SECRET sont générés par le Blueprint)
 
 services:
   - type: web
-    name: bellecopie-web
+    name: bellecopie-api
     runtime: python
     region: frankfurt
     plan: starter
@@ -62,12 +66,15 @@ services:
     buildCommand: "npm ci --include=dev && npm run build"
     startCommand: "npm run start -- -p $PORT"
     healthCheckPath: /
+    # Déjà en place sur le service. www.labellecopie.fr redirige vers l'apex.
+    domains:
+      - labellecopie.fr
     envVars:
       - key: NODE_VERSION
         value: "22"                       # aligné sur la CI (.github/workflows/web.yml)
       - key: API_ORIGIN                    # host:port du réseau privé (le code préfixe http://)
         fromService:
-          name: bellecopie-web
+          name: bellecopie-api
           type: web
           property: hostport
       - key: AUTH_SESSION_SECRET           # sceau JWE du cookie HttpOnly (généré, pas dans git)
