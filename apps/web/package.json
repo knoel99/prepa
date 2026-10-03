@@ -10,7 +10,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test src/lib/affichageFiche.test.ts src/lib/filtres.test.ts src/lib/transaction.test.ts src/lib/secretFront.test.ts"
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test src/lib/affichageFiche.test.ts src/lib/copiesAffichage.test.ts src/lib/filtres.test.ts src/lib/transaction.test.ts src/lib/secretFront.test.ts"
   },
   "dependencies": {
     "jose": "^6.2.12",

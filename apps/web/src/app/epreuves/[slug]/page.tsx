@@ -38,14 +38,22 @@ function stockDe(ep: EpreuveDetail): StockDocuments {
 }
 
 function dispoDe(ep: EpreuveDetail) {
-  return ongletDisponible(ep.sujet_url, ep.rapport_url, ep.copies, stockDe(ep));
+  return ongletDisponible(
+    ep.sujet_url,
+    ep.rapport_url,
+    ep.copies,
+    stockDe(ep),
+    ep.copies_commentees,
+  );
 }
 
 function texteActif(ep: EpreuveDetail, actif: Onglet | null): string | null {
   if (actif === "sujet") return texteOuRien(ep.sujet_markdown);
   if (actif === "rapport") return texteOuRien(ep.rapport_markdown);
-  if (actif === "copie" && !ep.copies.some((c) => !c.avec_rapport_jury && c.contenu.trim())) {
-    return texteOuRien(ep.copie_markdown);
+  if (actif === "copie" && ep.copies_commentees.length === 0) {
+    if (!ep.copies.some((c) => !c.avec_rapport_jury && c.contenu.trim())) {
+      return texteOuRien(ep.copie_markdown);
+    }
   }
   return null;
 }
@@ -106,6 +114,7 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
         sujetUrl={ep.sujet_url}
         rapportUrl={ep.rapport_url}
         copies={ep.copies}
+        copiesCommentees={ep.copies_commentees}
         stock={stockDe(ep)}
         texteStocke={texteStocke}
         actif={ref.actif}

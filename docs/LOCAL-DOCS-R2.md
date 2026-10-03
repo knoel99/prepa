@@ -58,6 +58,27 @@ programmes/<nom>.pdf
 programmes/<nom>.md
 ```
 
+La lecture reconnaît aussi les clés cibles, dont les quatre premiers segments
+sont les filtres du catalogue :
+
+```
+annales/<concours>/<filiere>/<matiere>/<annee>/sujet.pdf
+annales/<concours>/<filiere>/<matiere>/<annee>/sujet.md
+annales/<concours>/<filiere>/<matiere>/<annee>/rapport.pdf
+annales/<concours>/<filiere>/<matiere>/<annee>/rapport.md
+copies/<concours>/<filiere>/<matiere>/<annee>/<variante>.md
+copies/<concours>/<filiere>/<matiere>/<annee>/<variante>.pdf
+```
+
+`ExamContext.cles_copies` est la liste de ces clés de copies. Elle part vide :
+aucune ligne du catalogue n'est remplie ici. S'il y a plusieurs variantes, il
+n'y a pas de clé `copie.md`. `copie.md` ne vaut que pour l'ancienne clé plate
+`copies/<slug>.<ext>` quand elle est la seule copie de l'épreuve. Un PDF ne
+fait pas lire un `.md` voisin. La fiche ouvre l'unique variante directement et
+liste les autres, sans en marquer une officielle. Le catalogue garde un seul
+lien « Copie commentée ». Le déplacement vers ces clés n'est pas fait par
+cette lecture : `sync_docs_to_r2` n'est pas lancé.
+
 `<slug>` est celui d'`ExamContext` (`x-ens_mp_maths-a_2022`), produit par
 `bellecopie.corpus.index.slug`. Le store accepte tout autre relatif valide ;
 `sync_docs_to_r2 --canonique` écrit **cet** arbre, sans renommer les fichiers

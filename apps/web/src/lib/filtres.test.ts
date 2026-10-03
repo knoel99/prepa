@@ -34,6 +34,7 @@ function epreuve(annee: number): EpreuveList {
     has_rapport_pdf: false,
     has_copie_markdown: false,
     has_copie_pdf: false,
+    copies_commentees: [],
     nb_copies: 0,
     has_corrige: false,
     sujet_url: null,

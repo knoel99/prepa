@@ -16,10 +16,20 @@ export interface EpreuveList {
   has_rapport_pdf: boolean;
   has_copie_markdown: boolean;
   has_copie_pdf: boolean;
+  /** Variantes enregistrées. Le catalogue n'en fait qu'un lien, sans leur corps. */
+  copies_commentees: CopieCommentee[];
   nb_copies: number;
   has_corrige: boolean;
   sujet_url: string | null;
   rapport_url: string | null;
+}
+
+export interface CopieCommentee {
+  variante: string;
+  cle_md: string | null;
+  cle_pdf: string | null;
+  /** Présent sur la fiche seulement. Null si la clé n'est pas un Markdown. */
+  markdown?: string | null;
 }
 
 export interface CopieDetail {

@@ -1,4 +1,4 @@
-import type { CopieDetail } from "./types";
+import type { CopieCommentee, CopieDetail } from "./types";
 
 export type Onglet = "sujet" | "rapport" | "corrige" | "copie";
 
@@ -17,17 +17,19 @@ export function ongletDisponible(
   rapportUrl: string | null | undefined,
   copies: CopieDetail[],
   stock: StockDocuments = {},
+  copiesCommentees: Pick<CopieCommentee, "variante">[] = [],
 ): Record<Onglet, boolean> {
   const corrige = copies.some((c) => c.avec_rapport_jury);
   const copieBase = copies.some((c) => !c.avec_rapport_jury);
   const copieStock = Boolean(stock.copieMarkdown) || Boolean(stock.copiePdf);
+  const enregistrees = copiesCommentees.length > 0;
   return {
     sujet: Boolean(sujetUrl) || Boolean(stock.sujetMarkdown) || Boolean(stock.sujetPdf),
     rapport: Boolean(rapportUrl) || Boolean(stock.rapportMarkdown) || Boolean(stock.rapportPdf),
     corrige,
-    // Le fichier `copies/<slug>.*` ne dit pas s'il s'agit d'un corrigé.
-    // S'il y a déjà un corrigé en base, on ne fabrique pas un second onglet.
-    copie: copieBase || (copieStock && !corrige),
+    // La clé plate ne dit pas s'il s'agit d'un corrigé : pas de second onglet.
+    // Les variantes enregistrées, elles, s'affichent toutes sous Copie commentée.
+    copie: copieBase || enregistrees || (copieStock && !corrige),
   };
 }
 

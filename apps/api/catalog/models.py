@@ -38,6 +38,9 @@ class ExamContext(models.Model):
     chemin_sujet_md = models.CharField(max_length=1024, blank=True, default="")
     chemin_rapport_md = models.CharField(max_length=1024, blank=True, default="")
     chemin_copie_md = models.CharField(max_length=1024, blank=True, default="")
+    # Clés de copies, une par fichier déjà nommé. Vide : rien n'est inventé.
+    # Remplie plus tard ; cette migration n'écrit pas les lignes du catalogue.
+    cles_copies = models.JSONField(blank=True, default=list)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
