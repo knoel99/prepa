@@ -33,22 +33,19 @@ export function Pagination({
   };
 
   return (
-    <nav
-      className="mt-10 flex items-center justify-between border-t border-neutral-200 pt-5"
-      aria-label="Pagination"
-    >
+    <nav className="mt-3 flex items-center justify-between text-[13px] text-[#737373]" aria-label="Pagination">
       {page > 1 ? (
-        <Link href={lien(page - 1)} className="btn btn--verre btn--mini">
+        <Link href={lien(page - 1)} className="underline hover:text-[#0a0a0a]">
           ← Précédent
         </Link>
       ) : (
         <span />
       )}
-      <span className="mono text-xs text-brume">
-        Page {page} / {pages} · {count} épreuve{count > 1 ? "s" : ""}
+      <span className="font-mono text-[11px]">
+        Page {page} / {pages}
       </span>
       {page < pages ? (
-        <Link href={lien(page + 1)} className="btn btn--verre btn--mini">
+        <Link href={lien(page + 1)} className="underline hover:text-[#0a0a0a]">
           Suivant →
         </Link>
       ) : (

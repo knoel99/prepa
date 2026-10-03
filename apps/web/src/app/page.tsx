@@ -17,6 +17,7 @@ import type { EpreuveList } from "@/lib/types";
 import { FiltresCatalogue } from "@/components/FiltresCatalogue";
 import { JsonLd } from "@/components/JsonLd";
 import { Pagination } from "@/components/Pagination";
+import { TableauCatalogue } from "@/components/TableauCatalogue";
 
 export async function generateMetadata({
   searchParams,
@@ -43,18 +44,6 @@ export async function generateMetadata({
 
 // Miroir de PAGE_SIZE de l'API (apps/api/config/settings.py) — un test Django vérifie l'alignement.
 const PAGE_SIZE = 100;
-
-function etiquettes(ep: EpreuveList): string {
-  const docs: string[] = [];
-  if (ep.sujet_url || ep.has_sujet || ep.has_sujet_markdown || ep.has_sujet_pdf) docs.push("Sujet");
-  if (ep.rapport_url || ep.has_rapport || ep.has_rapport_markdown || ep.has_rapport_pdf) {
-    docs.push("Rapport");
-  }
-  if (ep.has_corrige) docs.push("Corrigé");
-  const autresCopies = ep.nb_copies - (ep.has_corrige ? 1 : 0);
-  if (autresCopies > 0) docs.push("Copie");
-  return docs.join(" · ");
-}
 
 function trier(epreuves: EpreuveList[]): EpreuveList[] {
   return [...epreuves].sort((a, b) => {
@@ -123,61 +112,50 @@ export default async function Accueil({
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-6 py-12">
+    <div className="flex min-h-[calc(100dvh-4.5rem)] flex-col bg-[#fafafa] sm:flex-row">
       {page === 1 && <JsonLd data={donneesOrganisation()} />}
-      <h1 className="font-serif text-3xl tracking-tight">Catalogue</h1>
-      <p className="mt-3 max-w-xl text-neutral-600">
-        Sujets, rapports de jury, corrigés et copies. Lecture seule.
-      </p>
-
-      {horsLigne ? (
-        <p className="mt-10 text-neutral-600">
-          Le catalogue n&apos;a pas répondu. Lancez <code>make dev</code> (API sur le port 8000),
-          puis rechargez.
-        </p>
-      ) : stockCount === 0 ? (
-        <p className="mt-10 text-neutral-600">
-          Aucune épreuve en base. <code>make dev</code> sème la démo et le catalogue Maths A.
-        </p>
-      ) : (
-        <>
-          <FiltresCatalogue options={options} etat={etat} />
-          {epreuves.length === 0 ? (
-            <p className="mt-10 text-neutral-600">
-              Aucune épreuve ne correspond à ces critères.{" "}
-              <Link href={hrefFiltres(toutSupprimer(options.annees))} className="underline">
-                Tout supprimer
-              </Link>
-            </p>
-          ) : (
-            <div className="mt-10">
-              <ul className="divide-y divide-neutral-200 border-y border-neutral-200">
-                {epreuves.map((ep) => (
-                  <li key={ep.slug}>
-                    <Link href={`/epreuves/${ep.slug}`} className="block py-4 hover:bg-neutral-50">
-                      <span className="text-sm text-neutral-500">
-                        {ep.annee} · {ep.concours} · {ep.filiere}
-                      </span>
-                      <span className="mt-0.5 block text-xl">{ep.matiere}</span>
-                      <span className="text-sm text-neutral-500">
-                        {etiquettes(ep) || "Aucun document"}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              {count > PAGE_SIZE && (
-                <Pagination
-                  count={count}
-                  page={page}
-                  pageSize={PAGE_SIZE}
-                  searchParams={sp}
-                />
-              )}
-            </div>
-          )}
-        </>
-      )}
+      <aside className="shrink-0 border-b border-[#ededed] px-4 py-3 sm:w-40 sm:border-r sm:border-b-0 sm:px-3 sm:py-4">
+        <h1 className="m-0 text-[13px] font-medium">
+          <Link
+            href="/"
+            aria-current="page"
+            className="inline-flex min-h-8 items-center rounded-md bg-[#eafaf0] px-2.5 text-[13px] font-medium text-[#168a49]"
+          >
+            Catalogue
+          </Link>
+        </h1>
+      </aside>
+      <div className="min-w-0 flex-1 px-4 py-4 text-[13px] leading-normal sm:px-6 sm:py-5">
+        {horsLigne ? (
+          <p className="text-[#737373]">
+            Le catalogue n&apos;a pas répondu. Lancez <code>make dev</code> (API sur le port 8000),
+            puis rechargez.
+          </p>
+        ) : stockCount === 0 ? (
+          <p className="text-[#737373]">
+            Aucune épreuve en base. <code>make dev</code> sème la démo et le catalogue Maths A.
+          </p>
+        ) : (
+          <>
+            <FiltresCatalogue options={options} etat={etat} nombre={count} />
+            {epreuves.length === 0 ? (
+              <p className="mt-6 text-[#737373]">
+                Aucune épreuve ne correspond à ces critères.{" "}
+                <Link href={hrefFiltres(toutSupprimer(options.annees))} className="underline">
+                  Tout supprimer
+                </Link>
+              </p>
+            ) : (
+              <>
+                <TableauCatalogue epreuves={epreuves} />
+                {count > PAGE_SIZE && (
+                  <Pagination count={count} page={page} pageSize={PAGE_SIZE} searchParams={sp} />
+                )}
+              </>
+            )}
+          </>
+        )}
+      </div>
     </div>
   );
 }
