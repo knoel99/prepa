@@ -96,6 +96,10 @@ Paramètre `format` : `json`, `text`, `url`, `stream`. Valeur inconnue : **400**
 Le flux local porte `Cache-Control: public, max-age=3600`. Le JSON d'URL est
 `private, no-store` en R2 (l'URL expire) et `public, max-age=60` en local.
 
+Le flux (local ou `?format=stream`) et la redirection 302 R2 envoient
+`X-Robots-Tag: noindex`. La fiche HTML du site est la page indexable ; le JSON
+d'URL n'est pas un PDF. L'objet dans le bucket n'est pas modifié.
+
 ### Erreurs communes
 
 | Cas | Statut | Corps |

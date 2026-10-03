@@ -42,6 +42,17 @@ def _erreur(status: int, detail: str) -> JsonResponse:
     return _json({"detail": detail}, status=status)
 
 
+def _hors_index(reponse):
+    """Le PDF n'est pas une page du catalogue.
+
+    En R2, la réponse par défaut est une redirection vers une URL pré-signée :
+    les en-têtes de l'objet ne sont pas les nôtres. `X-Robots-Tag` porte sur
+    cette réponse (302 ou flux), sans changer le stockage.
+    """
+    reponse["X-Robots-Tag"] = "noindex"
+    return reponse
+
+
 def _nom_fichier(cle: str) -> str:
     nom = cle.rsplit("/", 1)[-1]
     propre = "".join(caractere for caractere in nom if caractere not in '"\r\n\\')
@@ -75,7 +86,7 @@ def _servir_pdf(request, store, cle: str, fmt: str):
     if fmt == "" and store.mode == "r2":
         redirection = HttpResponseRedirect(store.url_lecture(cle))
         redirection["Cache-Control"] = "private, no-store"
-        return redirection
+        return _hors_index(redirection)
     flux = store.ouvrir_binaire(cle)
     try:
         reponse = FileResponse(
@@ -91,7 +102,7 @@ def _servir_pdf(request, store, cle: str, fmt: str):
     if taille is not None:
         reponse["Content-Length"] = str(taille)
     reponse["Cache-Control"] = "public, max-age=3600"
-    return reponse
+    return _hors_index(reponse)
 
 
 def _servir_markdown(request, store, cle: str, fmt: str):

@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type { ApiError, DocumentMarkdown, EpreuveDetail, EpreuveList, Paginated } from "./types";
 
 function baseUrl(): string {
@@ -51,12 +52,12 @@ export async function listerEpreuves(
   return parseJson(r);
 }
 
-export async function detailEpreuve(slug: string): Promise<EpreuveDetail> {
+export const detailEpreuve = cache(async (slug: string): Promise<EpreuveDetail> => {
   const r = await fetch(`${baseUrl()}/catalog/epreuves/${slug}/`, {
     next: { revalidate: 60 },
   });
   return parseJson(r);
-}
+});
 
 async function documentMarkdown(
   slug: string,

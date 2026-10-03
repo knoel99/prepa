@@ -1,0 +1,136 @@
+import type { Metadata } from "next";
+import { ongletActif, type Onglet } from "./onglets";
+import type { EpreuveList } from "./types";
+
+export const SITE_URL = "https://labellecopie.fr";
+
+export const DESCRIPTION_SITE =
+  "Catalogue public des sujets de concours, des rapports de jury et des copies IA. Lecture seule, sans compte.";
+
+const OG = {
+  type: "website" as const,
+  siteName: "La Belle Copie",
+  locale: "fr_FR",
+};
+
+export function premierParam(valeur: string | string[] | undefined): string | undefined {
+  return Array.isArray(valeur) ? valeur[0] : valeur;
+}
+
+export function numeroPage(valeur: string | string[] | undefined): number {
+  return Math.max(1, Number(premierParam(valeur)) || 1);
+}
+
+export function titreEpreuve(ep: {
+  concours: string;
+  filiere: string;
+  matiere: string;
+  annee: number;
+}): string {
+  return `${ep.concours} ${ep.filiere} ${ep.matiere} ${ep.annee}`;
+}
+
+export function descriptionEpreuve(ep: {
+  concours: string;
+  filiere: string;
+  matiere: string;
+  annee: number;
+}): string {
+  return `${titreEpreuve(ep)}. Énoncé, rapport de jury et documents du catalogue.`;
+}
+
+/** Présence des onglets à partir de la liste (sans le corps des copies). */
+export function dispoListe(ep: EpreuveList): Record<Onglet, boolean> {
+  return {
+    sujet: Boolean(ep.sujet_url),
+    rapport: Boolean(ep.rapport_url),
+    corrige: ep.has_corrige,
+    copie: ep.nb_copies > (ep.has_corrige ? 1 : 0),
+  };
+}
+
+/**
+ * URL indexable de l'épreuve. Le corrigé n'y figure pas : s'il est l'onglet
+ * par défaut, la fiche canonique est l'énoncé, le rapport ou la copie IA.
+ */
+export function urlFiche(slug: string, dispo: Record<Onglet, boolean>): string | null {
+  const defaut = ongletActif(undefined, dispo);
+  if (defaut && defaut !== "corrige") return `/epreuves/${slug}`;
+  for (const id of ["sujet", "rapport", "copie"] as const) {
+    if (dispo[id]) return `/epreuves/${slug}?doc=${id}`;
+  }
+  return null;
+}
+
+export function cheminCourant(
+  slug: string,
+  demande: string | undefined,
+  actif: Onglet | null,
+): string {
+  if (demande && actif && demande === actif) return `/epreuves/${slug}?doc=${actif}`;
+  return `/epreuves/${slug}`;
+}
+
+export function referencementEpreuve(
+  slug: string,
+  demande: string | undefined,
+  dispo: Record<Onglet, boolean>,
+): { noindex: boolean; canonical: string; actif: Onglet | null } {
+  const actif = ongletActif(demande, dispo);
+  const fiche = urlFiche(slug, dispo);
+  const noindex = actif === "corrige" || fiche === null;
+  const canonical = noindex || !fiche ? cheminCourant(slug, demande, actif) : fiche;
+  return { noindex, canonical, actif };
+}
+
+export function metaPage(opts: {
+  titre: string;
+  titreAbsolu?: boolean;
+  description: string;
+  canonical: string;
+  noindex?: boolean;
+}): Metadata {
+  return {
+    title: opts.titreAbsolu ? { absolute: opts.titre } : opts.titre,
+    description: opts.description,
+    alternates: { canonical: opts.canonical },
+    ...(opts.noindex ? { robots: { index: false, follow: true } } : {}),
+    openGraph: {
+      ...OG,
+      title: opts.titre,
+      description: opts.description,
+      url: opts.canonical,
+    },
+  };
+}
+
+export function donneesOrganisation() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "La Belle Copie",
+    url: SITE_URL,
+    description: DESCRIPTION_SITE,
+  };
+}
+
+export function donneesFilAriane(nom: string, chemin: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Catalogue",
+        item: `${SITE_URL}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: nom,
+        item: new URL(chemin, SITE_URL).href,
+      },
+    ],
+  };
+}

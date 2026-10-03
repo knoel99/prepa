@@ -325,6 +325,7 @@ class VueDocumentsTests(SimpleTestCase):
         flux = self.client.get(url)
         self.assertEqual(flux.status_code, 200)
         self.assertEqual(flux["Content-Type"], "application/pdf")
+        self.assertEqual(flux["X-Robots-Tag"], "noindex")
         self.assertIn("inline", flux["Content-Disposition"])
         self.assertIn("sujet.pdf", flux["Content-Disposition"])
         self.assertNotIn(str(self.racine), flux["Content-Disposition"])
@@ -399,6 +400,7 @@ class VueDocumentsTests(SimpleTestCase):
             self.assertEqual(redirection.status_code, 302)
             self.assertEqual(redirection["Location"], "https://signed.example/sujet.pdf?X-Amz=1")
             self.assertIn("no-store", redirection["Cache-Control"])
+            self.assertEqual(redirection["X-Robots-Tag"], "noindex")
             self.assertEqual(
                 client.generate_presigned_url.call_args.kwargs["ExpiresIn"],
                 90,
@@ -410,12 +412,14 @@ class VueDocumentsTests(SimpleTestCase):
             self.assertEqual(flux.status_code, 200)
             self.assertEqual(_flux(flux), b"%PDF-stream")
             self.assertEqual(flux["Content-Length"], "12")
+            self.assertEqual(flux["X-Robots-Tag"], "noindex")
 
             url = self.client.get(
                 "/api/catalog/documents/annales/x-ens_mp_maths-a_2022/sujet.pdf?format=json"
             )
             self.assertEqual(url.status_code, 200)
             self.assertEqual(url.json()["url"], "https://signed.example/sujet.pdf?X-Amz=1")
+            self.assertIsNone(url.get("X-Robots-Tag"))
 
             client.get_object.return_value = {
                 "Body": io.BytesIO(b"# depuis R2\n"),
