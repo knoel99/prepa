@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { listerCatalogueComplet, listerEpreuves } from "@/lib/api";
-import { lireFiltres, optionsFiltres, type OptionsFiltres } from "@/lib/filtres";
+import {
+  anneePourListe,
+  anneeRetenue,
+  lireFiltres,
+  optionsFiltres,
+  type OptionsFiltres,
+} from "@/lib/filtres";
 import { DESCRIPTION_SITE, donneesOrganisation, metaPage, numeroPage } from "@/lib/seo";
 import type { EpreuveList } from "@/lib/types";
 import { FiltresCatalogue } from "@/components/FiltresCatalogue";
@@ -77,38 +83,33 @@ export default async function Accueil({
     annees: [],
     avecCorrige: false,
   };
+  // Sans année dans l'adresse, le filtre se place sur la plus récente du catalogue.
+  let anneeSelect = anneeRetenue(lecture.annee, []);
   let horsLigne = false;
   try {
-    if (lecture.anneeInvalide) {
-      const stock = await listerCatalogueComplet();
-      stockCount = stock.count;
-      options = optionsFiltres(stock.epreuves);
-    } else if (!lecture.actifs) {
-      const data = await listerEpreuves({
-        page: page > 1 ? page : undefined,
-      });
-      epreuves = trier(data.results);
-      count = data.count;
-      if (page === 1 && data.results.length >= data.count) {
-        stockCount = data.count;
-        options = optionsFiltres(data.results);
-      } else {
-        const stock = await listerCatalogueComplet();
-        stockCount = stock.count;
-        options = optionsFiltres(stock.epreuves);
-      }
-    } else {
+    const pageApi = page > 1 ? page : undefined;
+    if (!lecture.anneeInvalide && lecture.annee) {
+      const annee = anneePourListe(lecture.annee, false, []);
       const [data, stock] = await Promise.all([
-        listerEpreuves({
-          ...lecture.api,
-          page: page > 1 ? page : undefined,
-        }),
+        listerEpreuves({ ...lecture.api, annee, page: pageApi }),
         listerCatalogueComplet(),
       ]);
       epreuves = trier(data.results);
       count = data.count;
       stockCount = stock.count;
       options = optionsFiltres(stock.epreuves);
+      anneeSelect = anneeRetenue(lecture.annee, options.annees);
+    } else {
+      const stock = await listerCatalogueComplet();
+      stockCount = stock.count;
+      options = optionsFiltres(stock.epreuves);
+      anneeSelect = anneeRetenue(lecture.annee, options.annees);
+      const annee = anneePourListe(lecture.annee, lecture.anneeInvalide, options.annees);
+      if (annee !== undefined) {
+        const data = await listerEpreuves({ ...lecture.api, annee, page: pageApi });
+        epreuves = trier(data.results);
+        count = data.count;
+      }
     }
   } catch {
     horsLigne = true;
@@ -138,7 +139,7 @@ export default async function Accueil({
             concours={lecture.concours}
             filiere={lecture.filiere}
             matiere={lecture.matiere}
-            annee={lecture.annee}
+            annee={anneeSelect}
             q={lecture.q}
             corrige={lecture.corrige}
           />
