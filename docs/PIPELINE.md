@@ -58,9 +58,14 @@ Render n'envoie pas les fichiers.
    make pipeline-r2     # la même chose, puis sync_docs_to_r2 --canonique
    ```
 
-   `ingest_annales` (V1) n'écrit que **Maths A, X / X-ENS, filière MP**, à partir des URL
-   déjà dans le manifeste. Il ne télécharge pas les PDF et n'ajoute pas les autres matières
-   ni les banques hors prépa scientifique. Les URL sont stockées sur `ExamContext` ;
+   `ingest_annales` sans option lit le **manifeste Maths A, X / X-ENS, filière MP**
+   (URL de banque, aucun téléchargement). C'est ce que lancent `make pipeline` et le
+   build Render. `ingest_annales --dir data/sources/annales` ne lit pas le manifeste :
+   il parcourt les dossiers locaux `<concours>_<filiere>_<matiere>_<année>`
+   (drapeaux sujet/rapport selon les fichiers présents, toujours sans téléchargement).
+   Cette option n'est pas branchée sur Render. Les URL déjà stockées ne sont pas
+   effacées. Le papier `x-ens_mp_maths_<année>` met à jour le slug canonique
+   `x-ens_mp_maths-a_<année>`. Les URL du manifeste sont stockées sur `ExamContext` ;
    l'API de lecture les sert depuis Postgres. Le Markdown des copies va dans
    `GeneratedCopy`. Les PDF et les `.md` fichiers partent vers R2 sous
    `annales/<slug>/…`, `copies/<slug>.…`, `programmes/…`

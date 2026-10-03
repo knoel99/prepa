@@ -4,8 +4,9 @@ Contrairement à l'X (fichiers résolus par `index.py` avec la nomenclature X), 
 épreuves sont décrites ici par métadonnées + URLs officielles.
 
 `telechargements()` est fusionné dans le manifest du corpus (`manifest.CORPUS`) pour
-un usage hors-ligne (génération, OCR). L'API de lecture V1 ne les publie pas :
-`manage.py ingest_annales` ne couvre que Maths A, X / X-ENS.
+un usage hors-ligne (génération, OCR). `manage.py ingest_annales` sans `--dir` ne
+couvre que Maths A, X / X-ENS (manifeste). `ingest_annales --dir` publie les dossiers
+locaux de toutes les banques ; l'API de lecture les sert alors comme le reste du catalogue.
 
 Les documents restent chez leur banque ; le téléchargement local sert la fabrique de
 corrigés, pas la rediffusion.

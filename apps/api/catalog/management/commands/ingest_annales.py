@@ -1,34 +1,61 @@
-"""Ingestion V1 des annales Maths A (X / X-ENS, filière MP).
+"""Ingestion des annales dans ``ExamContext``.
 
-Crée une `ExamContext` par année dont le manifeste connaît une URL de sujet, et
-enregistre les URL officielles en base. La lecture API sert ensuite ces colonnes.
+Deux modes, le même ``update_or_create`` idempotent, aucun téléchargement :
 
-Ne télécharge rien. N'ingère pas les autres matières ni les banques hors prépa
-scientifique. N'efface pas les lignes déjà présentes hors corpus.
+* sans ``--dir`` — manifeste Maths A (X / X-ENS, filière MP) et ses URL de banque.
+  C'est le mode du build Render et de ``make pipeline``. Il n'est pas modifié.
+* ``--dir`` — dossiers ``<concours>_<filiere>_<matiere>_<YYYY>`` d'une racine locale.
+  ``has_sujet`` / ``has_rapport`` suivent les fichiers présents. Les URL déjà en
+  base ne sont pas effacées. ``x-ens_mp_maths_<année>`` met à jour le slug
+  canonique ``x-ens_mp_maths-a_<année>`` (libellé Maths A).
+
+``--dry-run`` affiche le plan et n'écrit rien.
 
     python manage.py ingest_annales
     python manage.py ingest_annales --dry-run
+    python manage.py ingest_annales --dir data/sources/annales --dry-run
 """
 
 from __future__ import annotations
 
-from django.core.management.base import BaseCommand
+from pathlib import Path
+
+from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
 from catalog.models import ExamContext
 
 
 class Command(BaseCommand):
-    help = "Ingère le catalogue V1 Maths A (X / X-ENS) depuis le manifeste, sans téléchargement."
+    help = (
+        "Ingère des ExamContext : manifeste Maths A par défaut, "
+        "ou dossiers locaux avec --dir. Sans téléchargement."
+    )
 
     def add_arguments(self, parser) -> None:
         parser.add_argument(
+            "--dir",
+            type=Path,
+            default=None,
+            help=(
+                "racine de dossiers <concours>_<filiere>_<matiere>_<année> ; "
+                "sans cette option, seul le manifeste Maths A est lu"
+            ),
+        )
+        parser.add_argument(
             "--dry-run",
             action="store_true",
-            help="n'écrit rien ; affiche seulement les épreuves trouvées",
+            help="n'écrit rien ; affiche seulement le plan",
         )
 
     def handle(self, *args, **options) -> None:
+        racine: Path | None = options["dir"]
+        if racine is not None:
+            self._ingerer_dossiers(racine, options["dry_run"])
+            return
+        self._ingerer_manifeste(options["dry_run"])
+
+    def _ingerer_manifeste(self, dry_run: bool) -> None:
         from bellecopie import config
         from bellecopie.corpus.index import ANNEE_MIN
         from bellecopie.corpus.index import slug as canonical_slug
@@ -44,7 +71,7 @@ class Command(BaseCommand):
                 ignores += 1
                 continue
             slug = canonical_slug(CONCOURS_CANONIQUE, FILIERE, MATIERE, annee)
-            if options["dry_run"]:
+            if dry_run:
                 self.stdout.write(f"  [dry] {slug} (rapport: {bool(rapport_url)})")
                 continue
             with transaction.atomic():
@@ -64,12 +91,62 @@ class Command(BaseCommand):
             crees += int(created)
             maj += int(not created)
 
-        if options["dry_run"]:
-            self.stdout.write(self.style.SUCCESS("Dry-run terminé."))
+        if dry_run:
+            self.stdout.write(self.style.SUCCESS("Dry-run terminé. Rien n'a été écrit."))
             return
         self.stdout.write(
             self.style.SUCCESS(
                 f"Annales V1 ingérées : {crees} créée(s), {maj} mise(s) à jour, "
                 f"{ignores} année(s) sans sujet."
+            )
+        )
+
+    def _ingerer_dossiers(self, racine: Path, dry_run: bool) -> None:
+        from catalog.annales_dossiers import planifier
+
+        if not racine.is_dir():
+            raise CommandError(f"Répertoire introuvable : {racine}")
+
+        lignes, ignores = planifier(racine)
+        if dry_run:
+            for ligne in lignes:
+                drapeaux = (
+                    f"sujet={'oui' if ligne.has_sujet else 'non'}, "
+                    f"rapport={'oui' if ligne.has_rapport else 'non'}"
+                )
+                self.stdout.write(
+                    f"  [dry] {ligne.slug} — {ligne.concours} {ligne.filiere} "
+                    f"{ligne.matiere} {ligne.annee} — {drapeaux} — {', '.join(ligne.dossiers)}"
+                )
+            for nom in ignores:
+                self.stdout.write(f"  [skip] {nom}")
+            self.stdout.write(
+                self.style.SUCCESS(
+                    f"Dry-run terminé : {len(lignes)} épreuve(s), {len(ignores)} ignorée(s). "
+                    "Rien n'a été écrit."
+                )
+            )
+            return
+
+        crees = maj = 0
+        for ligne in lignes:
+            with transaction.atomic():
+                _, created = ExamContext.objects.update_or_create(
+                    slug=ligne.slug,
+                    defaults=dict(
+                        concours=ligne.concours,
+                        filiere=ligne.filiere,
+                        matiere=ligne.matiere,
+                        annee=ligne.annee,
+                        has_sujet=ligne.has_sujet,
+                        has_rapport=ligne.has_rapport,
+                    ),
+                )
+            crees += int(created)
+            maj += int(not created)
+        self.stdout.write(
+            self.style.SUCCESS(
+                f"Annales (dossiers) ingérées : {crees} créée(s), {maj} mise(s) à jour, "
+                f"{len(ignores)} ignorée(s)."
             )
         )

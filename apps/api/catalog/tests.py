@@ -15,7 +15,7 @@ from django.conf import settings
 from django.core.cache import cache
 from django.core.management import call_command
 from django.db import connection, models
-from django.test import TestCase, override_settings
+from django.test import SimpleTestCase, TestCase, override_settings
 
 from catalog import models as catalog_models
 from catalog.document_store import StockageIndisponible
@@ -89,9 +89,10 @@ class ApiTests(TestCase):
     def test_liste(self):
         r = self.client.get("/api/catalog/epreuves/")
         self.assertEqual(r.status_code, 200)
-        # ENS Maths C est hors corpus V1 (Maths A, X / X-ENS).
-        self.assertEqual(r.json()["count"], 1)
-        self.assertEqual(r.json()["results"][0]["slug"], "x-ens_mp_maths-a_2022")
+        self.assertEqual(r.json()["count"], 2)
+        slugs = [e["slug"] for e in r.json()["results"]]
+        self.assertEqual(slugs[0], "x-ens_mp_maths-a_2022")
+        self.assertIn("ens_mp_maths-c_2020", slugs)
 
     def test_filtres(self):
         r = self.client.get("/api/catalog/epreuves/", {"filiere": "MP", "matiere": "Maths A"})
@@ -118,28 +119,40 @@ class ApiTests(TestCase):
         r = self.client.get("/api/catalog/epreuves/", {"q": "maths a"})
         self.assertEqual(r.json()["count"], 1)
         self.assertEqual(r.json()["results"][0]["slug"], "x-ens_mp_maths-a_2022")
-        # Hors corpus : la recherche ne le fait pas réapparaître.
-        hors = self.client.get("/api/catalog/epreuves/", {"q": "maths c"})
-        self.assertEqual(hors.json()["count"], 0)
+        maths_c = self.client.get("/api/catalog/epreuves/", {"q": "maths c"})
+        self.assertEqual(maths_c.json()["count"], 1)
+        self.assertEqual(maths_c.json()["results"][0]["slug"], "ens_mp_maths-c_2020")
         # Une année en recherche libre matche aussi.
         r2022 = self.client.get("/api/catalog/epreuves/", {"q": "2022"})
         self.assertEqual(r2022.json()["count"], 1)
         self.assertEqual(self.client.get("/api/catalog/epreuves/", {"q": "zzz"}).json()["count"], 0)
 
-    def test_hors_corpus_masque(self):
+    def test_banques_visibles_liste_detail_redirection(self):
         ExamContext.objects.create(
             concours="HEC",
             filiere="ECG",
             matiere="ESH",
             annee=2025,
             slug="hec_ecg_esh_2025",
+            sujet_url="https://exemple.test/hec-sujet.pdf",
+            has_sujet=True,
         )
         slugs = [e["slug"] for e in self.client.get("/api/catalog/epreuves/").json()["results"]]
-        self.assertNotIn("hec_ecg_esh_2025", slugs)
+        self.assertIn("hec_ecg_esh_2025", slugs)
+        self.assertIn("ens_mp_maths-c_2020", slugs)
         hec = self.client.get("/api/catalog/epreuves/hec_ecg_esh_2025/")
-        ens = self.client.get("/api/catalog/epreuves/ens_mp_maths-c_2020/")
-        self.assertEqual(hec.status_code, 404)
-        self.assertEqual(ens.status_code, 404)
+        self.assertEqual(hec.status_code, 200)
+        self.assertEqual(
+            self.client.get("/api/catalog/epreuves/ens_mp_maths-c_2020/").status_code, 200
+        )
+        redir = self.client.get("/api/catalog/epreuves/hec_ecg_esh_2025/sujet")
+        self.assertEqual(redir.status_code, 302)
+        self.assertEqual(redir["Location"], "https://exemple.test/hec-sujet.pdf")
+        filtre = self.client.get(
+            "/api/catalog/epreuves/", {"concours": "hec", "filiere": "ECG", "annee": "2025"}
+        )
+        self.assertEqual(filtre.json()["count"], 1)
+        self.assertEqual(filtre.json()["results"][0]["slug"], "hec_ecg_esh_2025")
 
     def test_filtre_corrige(self):
         vide = self.client.get("/api/catalog/epreuves/", {"corrige": "1"})
@@ -478,6 +491,204 @@ class IngestCommandTests(TestCase):
             self.assertIn("polytechnique.edu", ep.rapport_url)
             self.assertTrue(ep.has_sujet)
             self.assertTrue(ep.has_rapport)
+
+
+class CatalogueVideTests(TestCase):
+    def test_liste_vide(self):
+        r = self.client.get("/api/catalog/epreuves/")
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r.json()["count"], 0)
+        self.assertEqual(r.json()["results"], [])
+
+
+class AnnalesDossiersTests(SimpleTestCase):
+    def test_libelles_stables(self):
+        from catalog.annales_dossiers import analyser_nom
+
+        attendu = {
+            "x-ens_mp_maths_2022": ("X-ENS", "MP", "Maths A", 2022, "x-ens_mp_maths-a_2022"),
+            "x-ens_mp_maths-a_2022": ("X-ENS", "MP", "Maths A", 2022, "x-ens_mp_maths-a_2022"),
+            "x_mp_physique_2018": ("X", "MP", "Physique", 2018, "x_mp_physique_2018"),
+            "ccinp_bcpst_physique_2019": (
+                "CCINP",
+                "BCPST",
+                "Physique",
+                2019,
+                "ccinp_bcpst_physique_2019",
+            ),
+            "centrale-supelec_mp_maths-1_2023": (
+                "CentraleSupélec",
+                "MP",
+                "Maths 1",
+                2023,
+                "centralesupelec_mp_maths-1_2023",
+            ),
+            "mines-ponts_pc_maths_2021": (
+                "Mines-Ponts",
+                "PC",
+                "Maths",
+                2021,
+                "mines-ponts_pc_maths_2021",
+            ),
+            "agro-veto_bcpst_physique_2016": (
+                "Agro-Véto",
+                "BCPST",
+                "Physique",
+                2016,
+                "agro-veto_bcpst_physique_2016",
+            ),
+            "banque-pt_pt_maths_2020": (
+                "Banque PT",
+                "PT",
+                "Maths",
+                2020,
+                "banque-pt_pt_maths_2020",
+            ),
+            "hec_ecg_esh_2025": ("HEC", "ECG", "Esh", 2025, "hec_ecg_esh_2025"),
+            "e3a-polytech_mp_info-a_2024": (
+                "e3a-Polytech",
+                "MP",
+                "Info A",
+                2024,
+                "e3a-polytech_mp_info-a_2024",
+            ),
+            "ats_ats_maths_2014": ("ATS", "ATS", "Maths", 2014, "ats_ats_maths_2014"),
+            "g2e_bcpst_maths_2017": ("G2E", "BCPST", "Maths", 2017, "g2e_bcpst_maths_2017"),
+            "centrale_mp_maths-1_2022": (
+                "Centrale",
+                "MP",
+                "Maths 1",
+                2022,
+                "centrale_mp_maths-1_2022",
+            ),
+            "mines_tb_physique_2015": ("Mines", "TB", "Physique", 2015, "mines_tb_physique_2015"),
+        }
+        for nom, identite in attendu.items():
+            self.assertEqual(analyser_nom(nom), identite, nom)
+
+    def test_noms_hors_motif(self):
+        from catalog.annales_dossiers import analyser_nom
+
+        hors = (
+            "_autres-banques",
+            "x-ens_inter-ens",
+            "x_mp_info",
+            "README.md",
+            "x-ens_mp_maths",
+        )
+        for nom in hors:
+            self.assertIsNone(analyser_nom(nom), nom)
+
+    def test_deux_orthographes_maths_a_une_seule_ligne(self):
+        from catalog.annales_dossiers import planifier
+
+        with tempfile.TemporaryDirectory() as tmp:
+            racine = Path(tmp)
+            brut = racine / "x-ens_mp_maths_2022"
+            canon = racine / "x-ens_mp_maths-a_2022"
+            brut.mkdir()
+            canon.mkdir()
+            (brut / "sujet.pdf").write_bytes(b"")
+            (canon / "rapport.md").write_bytes(b"")
+            lignes, ignores = planifier(racine)
+            self.assertEqual(ignores, [])
+            self.assertEqual(len(lignes), 1)
+            self.assertEqual(lignes[0].slug, "x-ens_mp_maths-a_2022")
+            self.assertEqual(lignes[0].matiere, "Maths A")
+            self.assertTrue(lignes[0].has_sujet)
+            self.assertTrue(lignes[0].has_rapport)
+
+
+class IngestAnnalesDossiersTests(TestCase):
+    def _poser(self, racine: Path) -> None:
+        maths = racine / "x-ens_mp_maths_2022"
+        maths.mkdir()
+        (maths / "README.md").write_text("pas un sujet", encoding="utf-8")
+        (maths / "2022_MP_SUJET_MATHS_A_X.pdf").write_bytes(b"")
+        ccinp = racine / "ccinp_mp_physique_2019"
+        ccinp.mkdir()
+        (ccinp / "rapport.pdf").write_bytes(b"")
+        (racine / "_autres-banques").mkdir()
+        (racine / "x-ens_inter-ens").mkdir()
+        (racine / "x_mp_info").mkdir()
+        (racine / "README.md").write_text("index", encoding="utf-8")
+
+    def test_dry_run_affiche_le_plan_sans_ecrire(self):
+        from io import StringIO
+
+        with tempfile.TemporaryDirectory() as tmp:
+            racine = Path(tmp)
+            self._poser(racine)
+            out = StringIO()
+            call_command("ingest_annales", "--dir", str(racine), "--dry-run", stdout=out)
+            texte = out.getvalue()
+            self.assertIn("x-ens_mp_maths-a_2022", texte)
+            self.assertIn("X-ENS MP Maths A 2022", texte)
+            self.assertIn("ccinp_mp_physique_2019", texte)
+            self.assertIn("CCINP MP Physique 2019", texte)
+            self.assertIn("[skip] x-ens_inter-ens", texte)
+            self.assertIn("[skip] _autres-banques", texte)
+            self.assertIn("Rien n'a été écrit.", texte)
+            self.assertEqual(ExamContext.objects.count(), 0)
+
+    def test_upsert_maths_a_et_ccinp_dans_la_liste(self):
+        from catalog.corpus_v1 import filtrer_v1
+
+        with tempfile.TemporaryDirectory() as tmp:
+            racine = Path(tmp)
+            self._poser(racine)
+            ExamContext.objects.create(
+                concours="X-ENS",
+                filiere="MP",
+                matiere="Maths A",
+                annee=2022,
+                slug="x-ens_mp_maths-a_2022",
+                sujet_url="https://exemple.test/sujet.pdf",
+                rapport_url="https://exemple.test/rapport.pdf",
+                has_sujet=True,
+                has_rapport=True,
+            )
+            call_command("ingest_annales", "--dir", str(racine))
+            self.assertEqual(ExamContext.objects.filter(annee=2022).count(), 1)
+            maths = ExamContext.objects.get(slug="x-ens_mp_maths-a_2022")
+            self.assertEqual(maths.concours, "X-ENS")
+            self.assertEqual(maths.filiere, "MP")
+            self.assertEqual(maths.matiere, "Maths A")
+            self.assertTrue(maths.has_sujet)
+            self.assertFalse(maths.has_rapport)
+            self.assertEqual(maths.sujet_url, "https://exemple.test/sujet.pdf")
+            self.assertEqual(maths.rapport_url, "https://exemple.test/rapport.pdf")
+            self.assertFalse(ExamContext.objects.filter(slug="x-ens_mp_maths_2022").exists())
+
+            ccinp = ExamContext.objects.get(slug="ccinp_mp_physique_2019")
+            self.assertEqual(ccinp.concours, "CCINP")
+            self.assertEqual(ccinp.filiere, "MP")
+            self.assertEqual(ccinp.matiere, "Physique")
+            self.assertFalse(ccinp.has_sujet)
+            self.assertTrue(ccinp.has_rapport)
+            self.assertEqual(ccinp.sujet_url, "")
+
+            call_command("ingest_annales", "--dir", str(racine))
+            self.assertEqual(ExamContext.objects.filter(slug="x-ens_mp_maths-a_2022").count(), 1)
+            self.assertEqual(ExamContext.objects.filter(slug="ccinp_mp_physique_2019").count(), 1)
+
+            slugs = set(filtrer_v1(ExamContext.objects.all()).values_list("slug", flat=True))
+            self.assertIn("ccinp_mp_physique_2019", slugs)
+            liste = self.client.get(
+                "/api/catalog/epreuves/",
+                {"concours": "ccinp", "filiere": "MP", "matiere": "Physique", "annee": "2019"},
+            )
+            self.assertEqual(liste.json()["count"], 1)
+            self.assertEqual(liste.json()["results"][0]["slug"], "ccinp_mp_physique_2019")
+            detail = self.client.get("/api/catalog/epreuves/ccinp_mp_physique_2019/")
+            self.assertEqual(detail.status_code, 200)
+            self.assertEqual(detail.json()["concours"], "CCINP")
+
+    def test_repertoire_absent(self):
+        from django.core.management.base import CommandError
+
+        with self.assertRaises(CommandError):
+            call_command("ingest_annales", "--dir", "/tmp/bellecopie-annales-absentes")
 
 
 class IngestAnnalesV1Tests(TestCase):
