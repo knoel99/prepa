@@ -80,6 +80,33 @@ a {
   border-color: #1a1a1a;
 }
 
+.btn-entete {
+  min-height: 2.75rem;
+  padding: 0.45rem 0.9rem;
+  white-space: nowrap;
+  color: #1a1a1a;
+}
+
+.entete-compte {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.entete-compte form {
+  margin: 0;
+}
+
+.fournisseurs {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
 .copie-prose h2 {
   font-family: var(--font-display);
 }

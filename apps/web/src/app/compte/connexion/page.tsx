@@ -1,0 +1,21 @@
+import type { Metadata } from "next";
+
+import { premierParam } from "@/lib/seo";
+
+import { Parcours } from "../parcours";
+
+export const metadata: Metadata = {
+  title: "Connexion",
+  description: "Connexion par e-mail ou par un fournisseur. La lecture du catalogue reste publique.",
+};
+
+export const dynamic = "force-dynamic";
+
+export default async function PageConnexion({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const params = await searchParams;
+  return <Parcours mode="connexion" erreur={premierParam(params.erreur)} />;
+}

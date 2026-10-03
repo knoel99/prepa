@@ -4,6 +4,13 @@ from . import vues
 
 urlpatterns = [
     path("inscription/", vues.InscriptionView.as_view(), name="auth-inscription"),
+    path("fournisseurs/", vues.ConfigFournisseursView.as_view(), name="auth-fournisseurs"),
+    path("google/", vues.GoogleView.as_view(), name="auth-google"),
+    path("apple/", vues.AppleView.as_view(), name="auth-apple"),
+    path("github/autoriser/", vues.GitHubAutoriserView.as_view(), name="auth-github-autoriser"),
+    path("github/", vues.GitHubView.as_view(), name="auth-github"),
+    path("openai/autoriser/", vues.OpenAIAutoriserView.as_view(), name="auth-openai-autoriser"),
+    path("openai/", vues.OpenAIView.as_view(), name="auth-openai"),
     path("jeton/", vues.JetonView.as_view(), name="auth-jeton"),
     path("jeton/rafraichir/", vues.RafraichirView.as_view(), name="auth-rafraichir"),
     path("jeton/revoquer/", vues.RevoquerView.as_view(), name="auth-revoquer"),

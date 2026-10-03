@@ -16,8 +16,31 @@ from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.views import TokenRefreshView
 
+from .config_fournisseurs import config_fournisseurs
+from .identite import (
+    EmailFournisseurAbsent,
+    FournisseurIndisponible,
+    RattachementNonImplemente,
+    VerificationFournisseurEchouee,
+    emettre_jetons,
+)
 from .role import ROLE_ETUDIANT
 from .serializers import InscriptionSerializer, JetonSerializer
+from .verification import (
+    terminer_apple,
+    terminer_github,
+    terminer_google,
+    terminer_openai,
+    url_autorisation_github,
+    url_autorisation_openai,
+)
+
+_ERREURS_FOURNISSEUR = (
+    FournisseurIndisponible,
+    VerificationFournisseurEchouee,
+    EmailFournisseurAbsent,
+    RattachementNonImplemente,
+)
 
 try:
     from rest_framework_simplejwt.token_blacklist.models import BlacklistedToken, OutstandingToken
@@ -102,6 +125,9 @@ class ExportView(_VueCompte):
                 "actif": user.is_active,
                 "date_inscription": user.date_joined,
                 "derniere_connexion": user.last_login,
+                "fournisseurs": sorted(
+                    user.identites_externes.values_list("fournisseur", flat=True)
+                ),
             }
         )
 
@@ -115,13 +141,157 @@ def _revoquer_tout(user) -> None:
 
 class SuppressionView(_VueCompte):
     def delete(self, request):
-        mot_de_passe = request.data.get("password") or ""
-        if not request.user.check_password(mot_de_passe):
+        user = request.user
+        if user.has_usable_password():
+            mot_de_passe = request.data.get("password") or ""
+            if not user.check_password(mot_de_passe):
+                return Response(
+                    {"detail": "Mot de passe incorrect."},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+        elif request.data.get("confirmation") != "supprimer":
             return Response(
-                {"detail": "Mot de passe incorrect."},
+                {"detail": "Confirmez la suppression du compte."},
                 status=status.HTTP_400_BAD_REQUEST,
             )
-        user = request.user
         _revoquer_tout(user)
         user.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+def _erreur_fournisseur(exc: Exception) -> Response:
+    if isinstance(exc, FournisseurIndisponible):
+        return Response(
+            {
+                "detail": "Ce fournisseur n'est pas configuré.",
+                "code": "fournisseur_absent",
+            },
+            status=status.HTTP_503_SERVICE_UNAVAILABLE,
+        )
+    if isinstance(exc, RattachementNonImplemente):
+        return Response(
+            {
+                "detail": (
+                    "Un compte existe déjà avec cette adresse. Le rattachement d'un "
+                    "fournisseur à un compte existant n'est pas implémenté."
+                ),
+                "code": "rattachement_non_implemente",
+            },
+            status=status.HTTP_409_CONFLICT,
+        )
+    if isinstance(exc, EmailFournisseurAbsent):
+        return Response(
+            {
+                "detail": (
+                    "Le fournisseur n'a pas transmis d'e-mail utilisable. "
+                    "Aucun compte n'est créé, et aucun rattachement n'est tenté."
+                ),
+                "code": "email_absent",
+            },
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+    if isinstance(exc, VerificationFournisseurEchouee):
+        return Response(
+            {
+                "detail": "La connexion avec ce fournisseur a échoué.",
+                "code": "verification",
+            },
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+    raise exc
+
+
+class ConfigFournisseursView(VueInterne):
+    """Quels boutons afficher. Jamais de secret dans cette réponse."""
+
+    def get(self, request):
+        cfg = config_fournisseurs()
+        return Response(
+            {
+                "google": {"client_id": cfg.google_client_id} if cfg.google_pret else None,
+                "apple": {"client_id": cfg.apple_client_id} if cfg.apple_pret else None,
+                "github": cfg.github_pret,
+                "openai": cfg.openai_pret,
+            }
+        )
+
+
+class _VueCode(VueInterne):
+    def _repondre(self, exc: Exception) -> Response:
+        return _erreur_fournisseur(exc)
+
+
+class GoogleView(_VueCode):
+    def post(self, request):
+        try:
+            user = terminer_google(request.data.get("credential") or "")
+        except _ERREURS_FOURNISSEUR as exc:
+            return self._repondre(exc)
+        return Response(emettre_jetons(user))
+
+
+class AppleView(_VueCode):
+    def post(self, request):
+        try:
+            user = terminer_apple(
+                request.data.get("code") or "",
+                request.data.get("redirect_uri") or "",
+                request.data.get("nonce") or "",
+            )
+        except _ERREURS_FOURNISSEUR as exc:
+            return self._repondre(exc)
+        return Response(emettre_jetons(user))
+
+
+class GitHubAutoriserView(_VueCode):
+    def post(self, request):
+        try:
+            url = url_autorisation_github(
+                request.data.get("state") or "",
+                request.data.get("code_challenge") or "",
+                request.data.get("redirect_uri") or "",
+            )
+        except _ERREURS_FOURNISSEUR as exc:
+            return self._repondre(exc)
+        return Response({"url": url})
+
+
+class GitHubView(_VueCode):
+    def post(self, request):
+        try:
+            user = terminer_github(
+                request.data.get("code") or "",
+                request.data.get("redirect_uri") or "",
+                request.data.get("code_verifier") or "",
+            )
+        except _ERREURS_FOURNISSEUR as exc:
+            return self._repondre(exc)
+        return Response(emettre_jetons(user))
+
+
+class OpenAIAutoriserView(_VueCode):
+    def post(self, request):
+        try:
+            url = url_autorisation_openai(
+                request.data.get("state") or "",
+                request.data.get("code_challenge") or "",
+                request.data.get("nonce") or "",
+                request.data.get("redirect_uri") or "",
+            )
+        except _ERREURS_FOURNISSEUR as exc:
+            return self._repondre(exc)
+        return Response({"url": url})
+
+
+class OpenAIView(_VueCode):
+    def post(self, request):
+        try:
+            user = terminer_openai(
+                request.data.get("code") or "",
+                request.data.get("redirect_uri") or "",
+                request.data.get("code_verifier") or "",
+                request.data.get("nonce") or "",
+            )
+        except _ERREURS_FOURNISSEUR as exc:
+            return self._repondre(exc)
+        return Response(emettre_jetons(user))
