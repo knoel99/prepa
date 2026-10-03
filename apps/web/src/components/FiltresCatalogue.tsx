@@ -33,7 +33,7 @@ const ZONES: { cle: CleFiltre; label: string }[] = [
 
 function libelleRetrait(tag: TagFiltre): string {
   if (tag.cle === "q") return `Retirer la recherche ${tag.valeur}`;
-  if (tag.cle === "corrige") return "Retirer le filtre avec corrigé";
+  if (tag.cle === "corrige") return "Retirer le filtre copie commentée";
   return `Retirer ${tag.libelle}`;
 }
 
@@ -258,7 +258,7 @@ export function FiltresCatalogue({ options, etat, nombre }: Props) {
                 checked={etat.corrige}
                 onChange={(event) => aller({ ...etatRef.current, corrige: event.target.checked })}
               />
-              Avec corrigé
+              Avec copie commentée
             </label>
           )}
           {montrerTout && (

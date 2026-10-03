@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { hrefDocument } from "@/lib/api";
-import { ANCRE_MARKDOWN } from "@/lib/affichageFiche";
+import { ANCRE_MARKDOWN, type LienPdf } from "@/lib/affichageFiche";
+import { modeAffichageCopies, varianteOuverte } from "@/lib/copiesAffichage";
 import { ongletDisponible, type Onglet, type StockDocuments } from "@/lib/onglets";
-import { modeAffichageCopies } from "@/lib/copiesAffichage";
 import type { CopieCommentee, CopieDetail } from "@/lib/types";
 import { DocumentPanneau, type VueDocument } from "./DocumentPanneau";
 import { OptionsAffichage } from "./OptionsAffichage";
@@ -10,19 +10,31 @@ import { OptionsAffichage } from "./OptionsAffichage";
 export type { Onglet } from "@/lib/onglets";
 export { ongletActif, ongletDisponible } from "@/lib/onglets";
 
-function choisir(copies: CopieDetail[], corrige: boolean): CopieDetail | undefined {
-  const dansCategorie = copies.filter((c) => c.avec_rapport_jury === corrige && c.contenu.trim());
-  return dansCategorie.find((c) => c.published) ?? dansCategorie[0];
-}
-
 function LienDocument({ href, label }: { href: string; label: string }) {
   return (
-    <p className="mt-8">
+    <p className="mt-4">
       <a href={href} target="_blank" rel="noopener noreferrer" className="underline">
         {label}
       </a>
     </p>
   );
+}
+
+function libellePublic(nom: string, index: number, total: number): string {
+  const bas = nom.trim().toLocaleLowerCase("fr");
+  if (!nom.trim() || bas.includes("corrig") || bas.includes("copie ia") || bas === "ia") {
+    return total === 1 ? "Copie commentée" : `Copie commentée ${index + 1}`;
+  }
+  return nom.trim();
+}
+
+function hrefVariante(slug: string, nom: string): string {
+  return `/epreuves/${slug}?doc=copie&variante=${encodeURIComponent(nom)}`;
+}
+
+function pdfDe(cle: string | null | undefined): LienPdf | null {
+  if (!cle) return null;
+  return { href: hrefDocument(cle), label: "Ouvrir le PDF" };
 }
 
 export function EpreuveTabs({
@@ -35,6 +47,7 @@ export function EpreuveTabs({
   texteStocke,
   actif,
   vue,
+  variante,
 }: {
   slug: string;
   sujetUrl?: string | null;
@@ -45,38 +58,43 @@ export function EpreuveTabs({
   texteStocke: string | null;
   actif: Onglet | null;
   vue: VueDocument;
+  variante?: string;
 }) {
-  const corrige = choisir(copies, true);
-  const copieIA = choisir(copies, false);
   const dispo = ongletDisponible(sujetUrl, rapportUrl, copies, stock, copiesCommentees);
   const modeCopies = modeAffichageCopies(copiesCommentees.length);
-  const directe = modeCopies === "direct" ? copiesCommentees[0] : null;
+  const voirCopie = dispo.copie || dispo.corrige;
   const onglets = (
     [
-      ["sujet", "Sujet"],
-      ["rapport", "Rapport"],
-      ["corrige", "Corrigé"],
-      ["copie", "Copie commentée"],
+      ["sujet", "Sujet", dispo.sujet, `/epreuves/${slug}?doc=sujet`],
+      ["rapport", "Rapport", dispo.rapport, `/epreuves/${slug}?doc=rapport`],
+      [
+        "copie",
+        "Copie commentée",
+        voirCopie,
+        dispo.copie ? `/epreuves/${slug}?doc=copie` : `/epreuves/${slug}?doc=corrige`,
+      ],
     ] as const
-  ).filter(([id]) => dispo[id]);
+  ).filter(([, , present]) => present);
 
   if (!actif || onglets.length === 0) {
-    return <p className="mt-10 text-neutral-600">Aucun document pour cette épreuve.</p>;
+    return <p className="mt-6 text-[13px] text-[#737373]">Aucun document pour cette épreuve.</p>;
   }
 
+  const sectionCopie = actif === "copie" || actif === "corrige";
   const href = (id: Onglet) => `/epreuves/${slug}?doc=${id}`;
-  const pdfCopie = Boolean(stock.copiePdf);
-  const montrerPdfCopie = pdfCopie && !corrige && modeCopies === "aucune";
+  const pdfStock: LienPdf | null = stock.copiePdf
+    ? { href: hrefDocument(`copies/${slug}.pdf`), label: "Ouvrir le PDF de la copie" }
+    : null;
 
   return (
-    <div className="mt-8">
+    <div className="mt-4">
       <div role="tablist" aria-label="Documents" className="segments">
-        {onglets.map(([id, label]) => (
+        {onglets.map(([id, label, , lien]) => (
           <Link
             key={id}
-            href={href(id)}
+            href={lien}
             role="tab"
-            aria-selected={actif === id}
+            aria-selected={id === "copie" ? sectionCopie : actif === id}
             className="segments__btn"
           >
             {label}
@@ -84,7 +102,7 @@ export function EpreuveTabs({
         ))}
       </div>
 
-      <div role="tabpanel" className="pt-2" data-doc={actif}>
+      <div role="tabpanel" className="pt-2" data-doc={sectionCopie ? "copie" : actif}>
         {actif === "sujet" && (
           <>
             <OptionsAffichage
@@ -103,9 +121,7 @@ export function EpreuveTabs({
                 <DocumentPanneau contenu={texteStocke} baseHref={href("sujet")} vue={vue} />
               </div>
             )}
-            {sujetUrl && (
-              <LienDocument href={sujetUrl} label="Ouvrir le sujet (banque d'origine)" />
-            )}
+            {sujetUrl && <LienDocument href={sujetUrl} label="Ouvrir le sujet (banque d'origine)" />}
           </>
         )}
         {actif === "rapport" && (
@@ -127,74 +143,193 @@ export function EpreuveTabs({
               </div>
             )}
             {rapportUrl && (
-              <LienDocument
-                href={rapportUrl}
-                label="Ouvrir le rapport de jury (banque d'origine)"
-              />
+              <LienDocument href={rapportUrl} label="Ouvrir le rapport de jury (banque d'origine)" />
             )}
           </>
         )}
-        {actif === "corrige" && corrige && (
-          <DocumentPanneau
-            key={corrige.id}
-            contenu={corrige.contenu}
-            baseHref={href("corrige")}
-            vue={vue}
-          />
-        )}
-        {actif === "corrige" && pdfCopie && modeCopies === "aucune" && (
-          <LienDocument href={hrefDocument(`copies/${slug}.pdf`)} label="Ouvrir le PDF de la copie" />
-        )}
-        {actif === "copie" && modeCopies !== "liste" && (
-          <OptionsAffichage
-            corps={directe?.markdown ?? texteStocke}
-            pdf={
-              directe?.cle_pdf
-                ? { href: hrefDocument(directe.cle_pdf), label: "Ouvrir le PDF" }
-                : montrerPdfCopie
-                  ? {
-                      href: hrefDocument(`copies/${slug}.pdf`),
-                      label: "Ouvrir le PDF de la copie",
-                    }
-                  : null
-            }
-          />
-        )}
-        {actif === "copie" && copieIA && (
-          <DocumentPanneau
-            key={copieIA.id}
-            contenu={copieIA.contenu}
+        {sectionCopie && modeCopies === "direct" && (
+          <VarianteDirecte
+            variante={copiesCommentees[0]}
             baseHref={href("copie")}
             vue={vue}
           />
         )}
-        {actif === "copie" && modeCopies === "direct" && directe?.markdown?.trim() && (
-          <div id={ANCRE_MARKDOWN}>
-            <DocumentPanneau contenu={directe.markdown} baseHref={href("copie")} vue={vue} />
-          </div>
+        {sectionCopie && modeCopies === "liste" && (
+          <ListeVariantes
+            slug={slug}
+            copiesCommentees={copiesCommentees}
+            demandee={variante}
+            vue={vue}
+          />
         )}
-        {actif === "copie" && modeCopies === "liste" &&
-          copiesCommentees.map((variante) => (
-            <section key={variante.variante} className="mt-10" data-variante={variante.variante}>
-              <h2 className="font-serif text-xl">{variante.variante}</h2>
-              {variante.markdown?.trim() ? (
-                <DocumentPanneau
-                  contenu={variante.markdown}
-                  baseHref={href("copie")}
-                  vue={vue}
-                />
-              ) : null}
-              {variante.cle_pdf ? (
-                <LienDocument href={hrefDocument(variante.cle_pdf)} label="Ouvrir le PDF" />
-              ) : null}
-            </section>
-          ))}
-        {actif === "copie" && modeCopies === "aucune" && !copieIA && texteStocke && (
-          <div id={ANCRE_MARKDOWN}>
-            <DocumentPanneau contenu={texteStocke} baseHref={href("copie")} vue={vue} />
-          </div>
+        {sectionCopie && modeCopies === "aucune" && (
+          <CopiesSansCle
+            slug={slug}
+            copies={copies}
+            texteStocke={texteStocke}
+            pdf={pdfStock}
+            demandee={variante}
+            baseHref={href(actif === "corrige" ? "corrige" : "copie")}
+            vue={vue}
+          />
         )}
       </div>
     </div>
+  );
+}
+
+function VarianteDirecte({
+  variante,
+  baseHref,
+  vue,
+}: {
+  variante: CopieCommentee | undefined;
+  baseHref: string;
+  vue: VueDocument;
+}) {
+  if (!variante) return null;
+  const corps = variante.markdown?.trim() ? variante.markdown : null;
+  const pdf = pdfDe(variante.cle_pdf);
+  return (
+    <>
+      <OptionsAffichage corps={corps} pdf={pdf} />
+      {corps && (
+        <div id={ANCRE_MARKDOWN}>
+          <DocumentPanneau contenu={corps} baseHref={baseHref} vue={vue} />
+        </div>
+      )}
+    </>
+  );
+}
+
+function ListeVariantes({
+  slug,
+  copiesCommentees,
+  demandee,
+  vue,
+}: {
+  slug: string;
+  copiesCommentees: CopieCommentee[];
+  demandee: string | undefined;
+  vue: VueDocument;
+}) {
+  const ouverte = varianteOuverte(copiesCommentees, demandee);
+  const choisie = copiesCommentees.find((item) => item.variante === ouverte) ?? null;
+  const corps = choisie?.markdown?.trim() ? choisie.markdown : null;
+  return (
+    <>
+      <ul
+        className="mt-4 divide-y divide-[#ededed] overflow-hidden rounded-lg border border-[#ededed] bg-white text-[13px]"
+        aria-label="Copies commentées"
+      >
+        {copiesCommentees.map((item, index) => {
+          const courante = item.variante === ouverte;
+          return (
+            <li key={item.variante}>
+              <Link
+                href={hrefVariante(slug, item.variante)}
+                aria-current={courante ? "true" : undefined}
+                className={`flex items-center justify-between gap-3 px-3 py-2 hover:bg-[#efefef] ${
+                  courante ? "bg-[#fafafa] font-medium" : ""
+                }`}
+              >
+                <span>{libellePublic(item.variante, index, copiesCommentees.length)}</span>
+                {item.cle_pdf ? <span className="text-[12px] text-[#737373]">PDF</span> : null}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+      {choisie && (
+        <>
+          <OptionsAffichage corps={corps} pdf={pdfDe(choisie.cle_pdf)} />
+          {corps && (
+            <div id={ANCRE_MARKDOWN}>
+              <DocumentPanneau
+                contenu={corps}
+                baseHref={hrefVariante(slug, choisie.variante)}
+                vue={vue}
+              />
+            </div>
+          )}
+        </>
+      )}
+    </>
+  );
+}
+
+function CopiesSansCle({
+  slug,
+  copies,
+  texteStocke,
+  pdf,
+  demandee,
+  baseHref,
+  vue,
+}: {
+  slug: string;
+  copies: CopieDetail[];
+  texteStocke: string | null;
+  pdf: LienPdf | null;
+  demandee: string | undefined;
+  baseHref: string;
+  vue: VueDocument;
+}) {
+  const avecTexte = copies.filter((copie) => copie.contenu.trim());
+  if (avecTexte.length > 1) {
+    const cles = avecTexte.map((copie) => ({ variante: String(copie.id) }));
+    const ouverte = varianteOuverte(cles, demandee);
+    const choisie = avecTexte.find((copie) => String(copie.id) === ouverte) ?? null;
+    return (
+      <>
+        <ul
+          className="mt-4 divide-y divide-[#ededed] overflow-hidden rounded-lg border border-[#ededed] bg-white text-[13px]"
+          aria-label="Copies commentées"
+        >
+          {avecTexte.map((copie, index) => {
+            const courante = String(copie.id) === ouverte;
+            return (
+              <li key={copie.id}>
+                <Link
+                  href={hrefVariante(slug, String(copie.id))}
+                  aria-current={courante ? "true" : undefined}
+                  className={`flex items-center px-3 py-2 hover:bg-[#efefef] ${
+                    courante ? "bg-[#fafafa] font-medium" : ""
+                  }`}
+                >
+                  {libellePublic(copie.provider, index, avecTexte.length)}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+        {choisie && (
+          <>
+            <OptionsAffichage corps={choisie.contenu} pdf={pdf} />
+            <div id={ANCRE_MARKDOWN}>
+              <DocumentPanneau
+                contenu={choisie.contenu}
+                baseHref={hrefVariante(slug, String(choisie.id))}
+                vue={vue}
+              />
+            </div>
+          </>
+        )}
+        {!choisie && pdf && <OptionsAffichage corps={null} pdf={pdf} />}
+      </>
+    );
+  }
+
+  const corps = avecTexte[0]?.contenu ?? texteStocke;
+  if (!corps && !pdf) return null;
+  return (
+    <>
+      <OptionsAffichage corps={corps} pdf={pdf} />
+      {corps && (
+        <div id={ANCRE_MARKDOWN}>
+          <DocumentPanneau contenu={corps} baseHref={baseHref} vue={vue} />
+        </div>
+      )}
+    </>
   );
 }

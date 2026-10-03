@@ -12,7 +12,7 @@ export function OptionsAffichage({
   if (liens.length === 0) return null;
   return (
     <div
-      className={liens.length > 1 ? "mt-8 flex flex-wrap gap-x-6 gap-y-2" : "mt-8"}
+      className={liens.length > 1 ? "mt-4 flex flex-wrap gap-x-6 gap-y-2" : "mt-4"}
       role="group"
       aria-label="Affichage"
     >

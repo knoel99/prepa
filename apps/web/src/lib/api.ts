@@ -60,6 +60,19 @@ export async function listerEpreuves(
   return parseJson(r);
 }
 
+/** Toutes les pages d'un filtre à valeur unique. Sert aux voisines d'une fiche. */
+export async function listerEpreuvesToutes(
+  filtres: Record<string, string | undefined> = {},
+): Promise<EpreuveList[]> {
+  const epreuves: EpreuveList[] = [];
+  for (let page = 1; page <= 50; page += 1) {
+    const data = await listerEpreuves({ ...filtres, ...(page > 1 ? { page } : {}) });
+    epreuves.push(...data.results);
+    if (!data.next || data.results.length === 0) break;
+  }
+  return epreuves;
+}
+
 /** Catalogue sans filtre, pages suivies — sert à dériver les options de l'accueil. */
 export async function listerCatalogueComplet(): Promise<{
   epreuves: EpreuveList[];

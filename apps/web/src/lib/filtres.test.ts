@@ -167,6 +167,7 @@ describe("filtres à plusieurs valeurs", () => {
     assert.ok(centrale);
     assert.ok(recherche);
     assert.ok(corrige);
+    assert.equal(corrige.libelle.toLocaleLowerCase("fr").includes("corrig"), false);
 
     const sansAnnee = retirerTag(etat, annee2023);
     assert.deepEqual(sansAnnee.annees, ["2024"]);
