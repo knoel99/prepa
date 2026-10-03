@@ -25,8 +25,9 @@ apps/api/
   (migration `0004`). Les fichiers hors base (PDF, Markdown) se lisent par clé via
   `GET /api/catalog/documents/<clé>` — disque en dev, Cloudflare R2 en prod
   ([`../../docs/LOCAL-DOCS-R2.md`](../../docs/LOCAL-DOCS-R2.md)).
-- **API** sous `/api/catalog/` (DRF), **corpus V1** (Maths A, concours X / X-ENS, filière MP) :
-  liste paginée annotée (aucun N+1), recherche `?q=`, filtre `?corrige=1`, détail avec
+- **API** sous `/api/catalog/` (DRF) : liste paginée annotée (aucun N+1) des épreuves
+  ingérées (Maths A comme les autres banques, et le semis Démo), recherche `?q=`,
+  filtres `concours` / `filiere` / `matiere` / `annee`, filtre `?corrige=1`, détail avec
   copies publiées. `sujet` et `rapport` redirigent vers l'URL officielle stockée en base
   (repli manifeste). Le Markdown sujet/rapport n'est pas réhébergé (404). `Cache-Control`
   public sur tous les GET.
@@ -41,7 +42,8 @@ python manage.py ingest_documents          # n'écrit rien (compatibilité)
 python manage.py ingest_documents --r2      # corpus local → R2 (clés canoniques)
 python manage.py sync_docs_to_r2 --canonique
 python manage.py ingest_catalog             # copies générées   → GeneratedCopy
-python manage.py ingest_annales             # épreuves du corpus → ExamContext
+python manage.py ingest_annales             # manifeste Maths A → ExamContext
+python manage.py ingest_annales --dir … --dry-run   # dossiers locaux, n'écrit rien
 python manage.py seed_demo                  # contenu de démonstration versionné (idempotent)
 ```
 
@@ -59,6 +61,7 @@ Depuis la **racine du dépôt**, avec le venv actif (`make setup` une fois) :
 cd apps/api
 python manage.py migrate
 python manage.py ingest_annales          # Maths A 2010–2026, URL du manifeste, aucun téléchargement
+# Dossiers locaux (dry-run, n'écrit rien) : python manage.py ingest_annales --dir ../../data/sources/annales --dry-run
 python manage.py couverture_v1           # relevé sujet / rapport / PDF / corrigés
 python manage.py runserver 127.0.0.1:8000
 ```
@@ -73,14 +76,15 @@ curl -sI http://127.0.0.1:8000/api/catalog/epreuves/x-ens_mp_maths-a_2022/sujet
 curl -s 'http://127.0.0.1:8000/api/catalog/epreuves/?corrige=1'
 ```
 
-La liste et le détail ne renvoient que Maths A, X / X-ENS, filière MP. Le corps d'un
-corrigé est le champ `copies[].contenu` (Markdown) une fois `ingest_catalog` passé sur
-`data/generated/copies/`. Sujet et rapport : en-tête `Location` vers la banque, pas de
-PDF en base. Postgres en local est optionnel : SQLite suffit (`DATABASE_URL` absent).
+La liste, le détail et les redirections renvoient les épreuves en base (manifeste,
+dossiers ingérés avec `--dir`, semis Démo). Les query params restent les filtres.
+Le corps d'un corrigé est le champ `copies[].contenu` (Markdown) une fois
+`ingest_catalog` passé sur `data/generated/copies/`. Sujet et rapport : en-tête
+`Location` vers la banque, pas de PDF en base. Postgres en local est optionnel :
+SQLite suffit (`DATABASE_URL` absent).
 
-`make dev` enchaîne migrate, `ingest_annales` et le semis de démo, puis l'API :8000 et
-le front :3000. Le semis « Démo » reste en base pour les fixtures ; il n'apparaît pas
-dans l'API publique.
+`make dev` enchaîne migrate, `ingest_annales` (manifeste, sans `--dir`) et le semis
+de démo, puis l'API :8000 et le front :3000. Le semis « Démo » reste lisible.
 
 Pour reproduire la prod, exporter `DATABASE_URL` (Postgres) et `DJANGO_DEBUG=false`.
 Tests : `python manage.py test` (SQLite, hors-ligne, aucun réseau).

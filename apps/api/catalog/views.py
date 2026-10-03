@@ -75,9 +75,10 @@ class _DocumentsMixin:
 
 
 class ExamContextListView(_CachePublicMixin, _DocumentsMixin, generics.ListAPIView):
-    """Catalogue V1 : Maths A, X / X-ENS, filière MP.
+    """Catalogue publié : épreuves ingérées, semis Démo compris.
 
-    `?corrige=1` ne garde que les épreuves qui ont un corrigé publié.
+    Filtres inchangés : ``concours``, ``filiere``, ``matiere``, ``annee``, ``q``,
+    ``corrige=1`` (épreuves qui ont un corrigé publié).
     """
 
     serializer_class = ExamContextListSerializer

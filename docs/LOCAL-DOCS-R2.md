@@ -198,7 +198,8 @@ make pipeline-r2
 ```bash
 python manage.py migrate
 python manage.py ingest_catalog          # Markdown des copies → GeneratedCopy
-python manage.py ingest_annales          # Maths A : ExamContext + URL banque
+python manage.py ingest_annales          # Maths A : ExamContext + URL banque (sans --dir)
+# python manage.py ingest_annales --dir ../../data/sources/annales --dry-run
 python manage.py sync_docs_to_r2 --canonique
 # ou, pour l'envoi seul : python manage.py ingest_documents --r2
 ```

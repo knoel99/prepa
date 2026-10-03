@@ -229,8 +229,8 @@ SIMPLE_JWT = {
 SPECTACULAR_SETTINGS = {
     "TITLE": "La Belle Copie — API catalogue",
     "DESCRIPTION": (
-        "API publique en lecture seule, corpus V1 (Maths A, X / X-ENS, filière MP) : "
-        "catalogue, détail, liens officiels sujet/rapport, corrigés hébergés, "
+        "API publique en lecture seule : catalogue des épreuves ingérées, détail, "
+        "liens officiels sujet/rapport, corrigés hébergés, "
         "documents fichiers (disque local ou Cloudflare R2)."
     ),
     "VERSION": "1.0.0",
