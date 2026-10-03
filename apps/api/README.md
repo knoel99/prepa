@@ -1,17 +1,19 @@
 # apps/api — API de consultation de La Belle Copie (Django)
 
-Surcouche web du moteur `bellecopie`, **en lecture seule et publique**. Le moteur
-(sous `src/bellecopie/`) génère les copies IA hors-ligne ; une pipeline d'ingestion
-indépendante pousse documents et copies en base ; cette API les **sert**.
-Ni comptes, ni paiement, ni appel IA.
+Surcouche web du moteur `bellecopie`. Le catalogue est **public et en lecture**.
+Le moteur (sous `src/bellecopie/`) génère les copies IA hors-ligne ; une pipeline
+d'ingestion indépendante pousse documents et copies en base ; cette API les **sert**.
+Les comptes V1 (`/api/auth/`, mot de passe, SimpleJWT) sont appelés par le BFF Next,
+pas par le navigateur. Pas de paiement, pas de dépôt de copie, pas d'appel IA.
 
 ## Architecture
 
 ```
 apps/api/
 ├── config/        projet Django : settings, urls, wsgi
-└── catalog/       épreuves (ExamContext), copies IA (GeneratedCopy),
-                   API REST lecture seule
+├── catalog/       épreuves (ExamContext), copies IA (GeneratedCopy),
+│                  API REST lecture seule
+└── comptes/       inscription, jetons, export, suppression, schémas Postgres
 ```
 
 - **`catalog`** — deux modèles. `ExamContext` = une épreuve (concours × filière ×

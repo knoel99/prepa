@@ -7,7 +7,10 @@ export function NavBar() {
         <Link href="/" className="text-lg tracking-tight">
           La Belle Copie
         </Link>
-        <span className="text-sm text-neutral-500">Sous verre</span>
+        <nav className="flex items-baseline gap-4 text-sm text-neutral-500">
+          <Link href="/compte">Compte</Link>
+          <span>Sous verre</span>
+        </nav>
       </div>
     </header>
   );

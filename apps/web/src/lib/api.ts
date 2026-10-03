@@ -1,10 +1,10 @@
 import { cache } from "react";
 import type { ApiError, DocumentMarkdown, EpreuveDetail, EpreuveList, Paginated } from "./types";
+import { origineApi } from "./origine";
 
 function baseUrl(): string {
   if (typeof window !== "undefined") return "/api";
-  const origin = process.env.API_ORIGIN ?? "http://127.0.0.1:8000";
-  return `${origin}/api`;
+  return `${origineApi()}/api`;
 }
 
 class ApiException extends Error {

@@ -1,0 +1,105 @@
+"use client";
+
+import { useActionState } from "react";
+
+import { connecter, inscrire, supprimerCompte, type EtatFormulaire } from "./actions";
+
+const vide: EtatFormulaire = {};
+
+function Champ({
+  id,
+  label,
+  type,
+  autoComplete,
+  name,
+}: {
+  id: string;
+  label: string;
+  type: string;
+  autoComplete: string;
+  name: string;
+}) {
+  return (
+    <label className="flex flex-col gap-1 text-sm" htmlFor={id}>
+      <span className="text-neutral-500">{label}</span>
+      <input
+        id={id}
+        name={name}
+        type={type}
+        autoComplete={autoComplete}
+        required
+        className="border border-neutral-300 px-2 py-1 text-base"
+      />
+    </label>
+  );
+}
+
+export function FormulaireConnexion() {
+  const [etat, action, enCours] = useActionState(connecter, vide);
+  return (
+    <form action={action} className="mt-4 flex max-w-sm flex-col gap-3">
+      <Champ id="login-email" name="email" label="E-mail" type="email" autoComplete="username" />
+      <Champ
+        id="login-password"
+        name="password"
+        label="Mot de passe"
+        type="password"
+        autoComplete="current-password"
+      />
+      {etat.erreur ? <p className="text-sm text-[#6b2d2d]">{etat.erreur}</p> : null}
+      <button className="btn w-fit" type="submit" disabled={enCours}>
+        Se connecter
+      </button>
+    </form>
+  );
+}
+
+export function FormulaireInscription() {
+  const [etat, action, enCours] = useActionState(inscrire, vide);
+  return (
+    <form action={action} className="mt-4 flex max-w-sm flex-col gap-3">
+      <Champ id="signup-email" name="email" label="E-mail" type="email" autoComplete="email" />
+      <Champ
+        id="signup-password"
+        name="password"
+        label="Mot de passe"
+        type="password"
+        autoComplete="new-password"
+      />
+      <Champ
+        id="signup-confirmation"
+        name="confirmation"
+        label="Confirmation"
+        type="password"
+        autoComplete="new-password"
+      />
+      <label className="flex items-start gap-2 text-sm" htmlFor="quinze">
+        <input id="quinze" name="quinze" type="checkbox" value="oui" className="mt-1" required />
+        <span>J&apos;ai au moins 15 ans et j&apos;ai lu la mention ci-dessus.</span>
+      </label>
+      {etat.erreur ? <p className="text-sm text-[#6b2d2d]">{etat.erreur}</p> : null}
+      <button className="btn w-fit" type="submit" disabled={enCours}>
+        Créer le compte
+      </button>
+    </form>
+  );
+}
+
+export function FormulaireSuppression() {
+  const [etat, action, enCours] = useActionState(supprimerCompte, vide);
+  return (
+    <form action={action} className="mt-3 flex max-w-sm flex-col gap-3">
+      <Champ
+        id="delete-password"
+        name="password"
+        label="Mot de passe"
+        type="password"
+        autoComplete="current-password"
+      />
+      {etat.erreur ? <p className="text-sm text-[#6b2d2d]">{etat.erreur}</p> : null}
+      <button className="btn w-fit" type="submit" disabled={enCours}>
+        Supprimer le compte
+      </button>
+    </form>
+  );
+}

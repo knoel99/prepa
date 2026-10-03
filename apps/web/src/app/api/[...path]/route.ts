@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const API_ORIGIN = process.env.API_ORIGIN ?? "http://127.0.0.1:8000";
+import { NOM_COOKIE } from "@/lib/cookie";
+import { origineApi } from "@/lib/origine";
 
 const METHODES_AVEC_CORPS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 
@@ -17,6 +18,17 @@ const HOP_BY_HOP = new Set([
   "host",
 ]);
 
+function retirerCookieSession(entetes: Headers) {
+  const cookie = entetes.get("cookie");
+  if (!cookie) return;
+  const garde = cookie
+    .split(";")
+    .map((morceau) => morceau.trim())
+    .filter((morceau) => morceau && !morceau.startsWith(`${NOM_COOKIE}=`));
+  if (garde.length) entetes.set("cookie", garde.join("; "));
+  else entetes.delete("cookie");
+}
+
 function nettoyerEntetes(source: Headers): Headers {
   const cible = new Headers();
   source.forEach((valeur, cle) => {
@@ -28,6 +40,7 @@ function nettoyerEntetes(source: Headers): Headers {
     }
     cible.set(cle, valeur);
   });
+  retirerCookieSession(cible);
   return cible;
 }
 
@@ -52,11 +65,15 @@ async function proxy(
   context: { params: Promise<{ path: string[] }> },
 ): Promise<NextResponse> {
   const { path } = await context.params;
+  // Les jetons ne sortent pas par le proxy : le BFF les pose dans le cookie.
+  if (path[0] === "auth") {
+    return NextResponse.json({ detail: "Cette voie n'est pas publique." }, { status: 404 });
+  }
   const suffixe = path.join("/");
   const recherche = request.nextUrl.search;
   // Django (APPEND_SLASH) exige le slash final ; on le force ici pour éviter
   // la boucle 301 quand Next retire le slash en amont.
-  const cible = `${API_ORIGIN}/api/${suffixe}/${recherche}`;
+  const cible = `${origineApi()}/api/${suffixe}/${recherche}`;
 
   const init: RequestInit = {
     method: request.method,

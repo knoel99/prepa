@@ -1,0 +1,115 @@
+"use server";
+
+import { redirect } from "next/navigation";
+
+import { entetesInternes, origineApi } from "@/lib/origine";
+import { effacerCookie, jetonAcces, poserSession, revoquerRefresh } from "@/lib/session";
+
+export type EtatFormulaire = { erreur?: string };
+
+async function messageErreur(reponse: Response, repli: string): Promise<string> {
+  try {
+    const corps: unknown = await reponse.json();
+    if (corps && typeof corps === "object") {
+      const obj = corps as Record<string, unknown>;
+      if (typeof obj.detail === "string" && obj.detail) return obj.detail;
+      for (const valeur of Object.values(obj)) {
+        if (typeof valeur === "string" && valeur) return valeur;
+        if (Array.isArray(valeur) && typeof valeur[0] === "string") return valeur[0];
+      }
+    }
+  } catch {
+    /* corps vide ou non JSON */
+  }
+  return repli;
+}
+
+async function obtenirJeton(email: string, password: string): Promise<EtatFormulaire | undefined> {
+  const reponse = await fetch(`${origineApi()}/api/auth/jeton/`, {
+    method: "POST",
+    headers: entetesInternes({ "Content-Type": "application/json" }),
+    body: JSON.stringify({ email, password }),
+    cache: "no-store",
+  });
+  if (!reponse.ok) {
+    return { erreur: "Identifiants invalides." };
+  }
+  const corps = (await reponse.json()) as { access?: string; refresh?: string };
+  if (!corps.access || !corps.refresh) return { erreur: "Réponse d'authentification incomplète." };
+  await poserSession({ access: corps.access, refresh: corps.refresh });
+  return undefined;
+}
+
+export async function connecter(
+  _etat: EtatFormulaire,
+  form: FormData,
+): Promise<EtatFormulaire> {
+  const email = String(form.get("email") ?? "").trim();
+  const password = String(form.get("password") ?? "");
+  if (!email || !password) return { erreur: "Indiquez l'e-mail et le mot de passe." };
+  const echec = await obtenirJeton(email, password);
+  if (echec) return echec;
+  redirect("/compte");
+}
+
+export async function inscrire(
+  _etat: EtatFormulaire,
+  form: FormData,
+): Promise<EtatFormulaire> {
+  const email = String(form.get("email") ?? "").trim();
+  const password = String(form.get("password") ?? "");
+  const confirmation = String(form.get("confirmation") ?? "");
+  if (form.get("quinze") !== "oui") {
+    return { erreur: "Le service ne s'adresse pas aux moins de 15 ans." };
+  }
+  if (!email || !password) return { erreur: "Indiquez l'e-mail et le mot de passe." };
+  if (password !== confirmation) return { erreur: "Les deux mots de passe diffèrent." };
+
+  const cree = await fetch(`${origineApi()}/api/auth/inscription/`, {
+    method: "POST",
+    headers: entetesInternes({ "Content-Type": "application/json" }),
+    body: JSON.stringify({ email, password }),
+    cache: "no-store",
+  });
+  if (!cree.ok) {
+    return { erreur: await messageErreur(cree, "Inscription impossible.") };
+  }
+  const echec = await obtenirJeton(email, password);
+  if (echec) {
+    return { erreur: "Compte créé. La connexion a échoué : réessayez depuis le formulaire." };
+  }
+  redirect("/compte");
+}
+
+export async function deconnecter(): Promise<void> {
+  await revoquerRefresh();
+  await effacerCookie();
+  redirect("/compte");
+}
+
+export async function supprimerCompte(
+  _etat: EtatFormulaire,
+  form: FormData,
+): Promise<EtatFormulaire> {
+  const password = String(form.get("password") ?? "");
+  if (!password) return { erreur: "Indiquez le mot de passe pour supprimer le compte." };
+  const access = await jetonAcces();
+  if (!access) {
+    await effacerCookie();
+    redirect("/compte");
+  }
+  const reponse = await fetch(`${origineApi()}/api/auth/compte/`, {
+    method: "DELETE",
+    headers: entetesInternes({
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${access}`,
+    }),
+    body: JSON.stringify({ password }),
+    cache: "no-store",
+  });
+  if (!reponse.ok) {
+    return { erreur: await messageErreur(reponse, "Suppression impossible.") };
+  }
+  await effacerCookie();
+  redirect("/compte");
+}
