@@ -222,9 +222,13 @@ printf '%s\n' '# Sujet' > "$BELLECOPIE_DOCUMENTS_DIR/annales/x-ens_mp_maths-a_20
 printf '%s\n' '# Copie' > "$BELLECOPIE_DOCUMENTS_DIR/copies/x-ens_mp_maths-a_2022.md"
 
 cd apps/api && python manage.py runserver 127.0.0.1:8000
-curl -s http://127.0.0.1:8000/api/catalog/documents/annales/x-ens_mp_maths-a_2022/sujet.md
-curl -s http://127.0.0.1:8000/api/catalog/documents/annales/x-ens_mp_maths-a_2022/sujet.md?format=json
-curl -sD- -o /dev/null http://127.0.0.1:8000/api/catalog/documents/annales/x-ens_mp_maths-a_2022/sujet.pdf
+# BELLECOPIE_FRONT_SECRET est celui de l'API (en-tête X-Bellecopie-Front).
+curl -s -H "X-Bellecopie-Front: $BELLECOPIE_FRONT_SECRET" \
+  http://127.0.0.1:8000/api/catalog/documents/annales/x-ens_mp_maths-a_2022/sujet.md
+curl -s -H "X-Bellecopie-Front: $BELLECOPIE_FRONT_SECRET" \
+  http://127.0.0.1:8000/api/catalog/documents/annales/x-ens_mp_maths-a_2022/sujet.md?format=json
+curl -sD- -o /dev/null -H "X-Bellecopie-Front: $BELLECOPIE_FRONT_SECRET" \
+  http://127.0.0.1:8000/api/catalog/documents/annales/x-ens_mp_maths-a_2022/sujet.pdf
 ```
 
 Aperçu d'un envoi (aucun secret requis) :

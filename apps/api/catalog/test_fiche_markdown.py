@@ -16,6 +16,7 @@ from botocore.exceptions import ClientError
 from django.core.cache import cache
 from django.test import TestCase, override_settings
 
+from catalog.client_front import AvecFront
 from catalog.models import ExamContext
 
 SECRET = "SECRET_R2_NE_DOIT_PAS_FUITER"
@@ -24,7 +25,7 @@ PHRASE_R2 = "Phrase distante du sujet."
 PHRASE_VOISINE = "Phrase voisine a ne pas montrer."
 
 
-class FicheMarkdownTests(TestCase):
+class FicheMarkdownTests(AvecFront, TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)

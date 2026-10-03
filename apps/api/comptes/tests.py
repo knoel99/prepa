@@ -200,10 +200,10 @@ class AuthApiTests(TestCase):
         self.client.credentials()
         self.assertEqual(self._jeton().status_code, 401)
 
-    def test_moi_anonyme_401_et_catalogue_public(self):
+    def test_moi_anonyme_401_et_catalogue_sans_entete_front(self):
         self.assertEqual(self.client.get("/api/auth/moi/").status_code, 401)
         catalogue = self.client.get("/api/catalog/epreuves/")
-        self.assertEqual(catalogue.status_code, 200)
+        self.assertEqual(catalogue.status_code, 403)
 
     @override_settings(DEBUG=False)
     def test_url_publique_refusee(self):

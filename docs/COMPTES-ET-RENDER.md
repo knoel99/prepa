@@ -62,7 +62,9 @@ propriétaire.
    suppression immédiate (`DELETE /api/auth/compte/` avec le mot de passe), qui
    blacklist les jetons encore en cours.
 
-Le catalogue `/api/catalog/` reste public, sans authentification.
+Le catalogue `/api/catalog/` exige l'en-tête `X-Bellecopie-Front`
+(`BELLECOPIE_FRONT_SECRET`, la même valeur sur l'API et le front). `/api/auth/`
+ne l'exige pas : le BFF reste celui décrit ci-dessus.
 
 ### Hors périmètre V1
 

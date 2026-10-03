@@ -1,8 +1,9 @@
-"""API du catalogue — lecture seule et publique (le catalogue est gratuit).
+"""API du catalogue — lecture seule, réservée au serveur Next.
 
 Aucun appel IA ici. Les métadonnées et les copies publiées viennent de Postgres ;
 les PDF et Markdown stockés viennent du store fichiers (disque ou R2). Les GET
-JSON publics portent un Cache-Control court (le contenu ne change qu'à l'ingestion).
+JSON réussis portent un Cache-Control court (le contenu ne change qu'à l'ingestion)
+et `Vary: X-Bellecopie-Front` (posé par le middleware, pour les caches partagés).
 
 Les listes sont annotées (pas de N+1 SQL). La présence des fichiers est un
 inventaire du store, pas une lecture par épreuve. Les routes historiques
@@ -56,7 +57,11 @@ def _annoter(qs):
 
 
 class _CachePublicMixin:
-    """Pose un Cache-Control public sur les GET réussis (proxy Next + navigateurs)."""
+    """Pose un Cache-Control public sur les GET réussis (proxy Next + navigateurs).
+
+    La fraîcheur ne change pas. Le middleware ajoute Vary sur l'en-tête du front
+    pour qu'un cache partagé ne serve pas ce corps sans le secret.
+    """
 
     def finalize_response(self, request, response, *args, **kwargs):
         response = super().finalize_response(request, response, *args, **kwargs)

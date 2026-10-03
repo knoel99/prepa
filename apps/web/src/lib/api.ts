@@ -1,6 +1,13 @@
 import { cache } from "react";
 import type { ApiError, EpreuveDetail, EpreuveList, Paginated } from "./types";
 import { origineApi } from "./origine";
+import { poserSecretFront } from "./secretFront";
+
+function entetesCatalogue(): Headers {
+  const entetes = new Headers();
+  poserSecretFront(entetes);
+  return entetes;
+}
 
 function baseUrl(): string {
   if (typeof window !== "undefined") return "/api";
@@ -41,12 +48,13 @@ function qs(params: Record<string, string | number | undefined>): string {
   return s ? `?${s}` : "";
 }
 
-// --- Catalogue (public, lecture seule) -----------------------------------------
+// --- Catalogue (lecture seule, en-tête posé côté serveur) ---------------------
 
 export async function listerEpreuves(
   filtres: Record<string, string | number | undefined> = {},
 ): Promise<Paginated<EpreuveList>> {
   const r = await fetch(`${baseUrl()}/catalog/epreuves/${qs(filtres)}`, {
+    headers: entetesCatalogue(),
     next: { revalidate: 60 },
   });
   return parseJson(r);
@@ -70,6 +78,7 @@ export async function listerCatalogueComplet(): Promise<{
 
 export const detailEpreuve = cache(async (slug: string): Promise<EpreuveDetail> => {
   const r = await fetch(`${baseUrl()}/catalog/epreuves/${slug}/`, {
+    headers: entetesCatalogue(),
     next: { revalidate: 60 },
   });
   return parseJson(r);
