@@ -3,10 +3,21 @@ from __future__ import annotations
 from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
+from .cles import assembler, segments_epreuve
 from .corpus_v1 import urls_officielles
 from .markdown_fiche import lire_markdown
 from .models import ExamContext, GeneratedCopy
 from .presence import PresenceDocuments, cles_publiees, presence_pour
+
+
+class _VarianteListeSerializer(serializers.Serializer):
+    variante = serializers.CharField()
+    cle_md = serializers.CharField(allow_null=True)
+    cle_pdf = serializers.CharField(allow_null=True)
+
+
+class _VarianteDetailSerializer(_VarianteListeSerializer):
+    markdown = serializers.CharField(allow_null=True)
 
 
 class CopieDetailSerializer(serializers.ModelSerializer):
@@ -43,6 +54,7 @@ class ExamContextListSerializer(serializers.ModelSerializer):
     has_rapport_pdf = serializers.SerializerMethodField()
     has_copie_markdown = serializers.SerializerMethodField()
     has_copie_pdf = serializers.SerializerMethodField()
+    copies_commentees = serializers.SerializerMethodField()
     sujet_url = serializers.SerializerMethodField()
     rapport_url = serializers.SerializerMethodField()
 
@@ -63,6 +75,7 @@ class ExamContextListSerializer(serializers.ModelSerializer):
             "has_rapport_pdf",
             "has_copie_markdown",
             "has_copie_pdf",
+            "copies_commentees",
             "sujet_url",
             "rapport_url",
             "nb_copies",
@@ -75,18 +88,33 @@ class ExamContextListSerializer(serializers.ModelSerializer):
             if cles is None:
                 cles = cles_publiees()
                 self.context["cles_documents"] = cles
-            memo[obj.pk] = presence_pour(obj.slug, cles)
+            memo[obj.pk] = presence_pour(
+                obj.slug,
+                cles,
+                segments=segments_epreuve(obj.concours, obj.filiere, obj.matiere, obj.annee),
+                cles_copies=list(obj.cles_copies or []),
+            )
         return memo[obj.pk]
+
+    def _variantes(self, obj: ExamContext) -> list[dict[str, str | None]]:
+        return assembler(list(obj.cles_copies or []))
 
     @extend_schema_field(serializers.IntegerField())
     def get_nb_copies(self, obj: ExamContext) -> int:
-        """Copies publiées en base, ou 1 si seul un fichier `copies/<slug>.*` existe."""
+        """Copies publiées en base, sinon le nombre de variantes enregistrées.
+
+        Sans ligne publiée et sans liste, un fichier plat ``copies/<slug>.*``
+        compte pour 1. La liste ne désigne pas de copie officielle.
+        """
         n = getattr(obj, "nb_copies_annote", None)
         if n is None:
             n = obj.copies.filter(published=True).count()
         n = int(n)
         if n:
             return n
+        variantes = self._variantes(obj)
+        if variantes:
+            return len(variantes)
         presence = self._presence(obj)
         if presence.copie_md or presence.copie_pdf:
             return 1
@@ -115,6 +143,11 @@ class ExamContextListSerializer(serializers.ModelSerializer):
     @extend_schema_field(serializers.BooleanField())
     def get_has_copie_pdf(self, obj: ExamContext) -> bool:
         return self._presence(obj).copie_pdf
+
+    @extend_schema_field(_VarianteListeSerializer(many=True))
+    def get_copies_commentees(self, obj: ExamContext) -> list[dict[str, str | None]]:
+        """Variantes enregistrées, sans leur corps : le catalogue ne lit pas les fichiers."""
+        return self._variantes(obj)
 
     def _url(self, obj: ExamContext, champ: str) -> str | None:
         """URL stockée en base, sinon repli manifeste (lignes antérieures à l'ingestion)."""
@@ -173,3 +206,13 @@ class ExamContextDetailSerializer(ExamContextListSerializer):
     @extend_schema_field(serializers.CharField(allow_null=True))
     def get_copie_markdown(self, obj: ExamContext) -> str | None:
         return lire_markdown(obj.chemin_copie_md)
+
+    @extend_schema_field(_VarianteDetailSerializer(many=True))
+    def get_copies_commentees(self, obj: ExamContext) -> list[dict[str, str | None]]:
+        """Chaque variante. Le Markdown n'est lu que si la clé elle-même est un .md."""
+        vues: list[dict[str, str | None]] = []
+        for variante in self._variantes(obj):
+            vue = dict(variante)
+            vue["markdown"] = lire_markdown(variante["cle_md"] or "")
+            vues.append(vue)
+        return vues

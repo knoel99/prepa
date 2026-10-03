@@ -2,7 +2,8 @@ import Link from "next/link";
 import { hrefDocument } from "@/lib/api";
 import { ANCRE_MARKDOWN } from "@/lib/affichageFiche";
 import { ongletDisponible, type Onglet, type StockDocuments } from "@/lib/onglets";
-import type { CopieDetail } from "@/lib/types";
+import { modeAffichageCopies } from "@/lib/copiesAffichage";
+import type { CopieCommentee, CopieDetail } from "@/lib/types";
 import { DocumentPanneau, type VueDocument } from "./DocumentPanneau";
 import { OptionsAffichage } from "./OptionsAffichage";
 
@@ -29,6 +30,7 @@ export function EpreuveTabs({
   sujetUrl,
   rapportUrl,
   copies,
+  copiesCommentees = [],
   stock,
   texteStocke,
   actif,
@@ -38,6 +40,7 @@ export function EpreuveTabs({
   sujetUrl?: string | null;
   rapportUrl?: string | null;
   copies: CopieDetail[];
+  copiesCommentees?: CopieCommentee[];
   stock: StockDocuments;
   texteStocke: string | null;
   actif: Onglet | null;
@@ -45,7 +48,9 @@ export function EpreuveTabs({
 }) {
   const corrige = choisir(copies, true);
   const copieIA = choisir(copies, false);
-  const dispo = ongletDisponible(sujetUrl, rapportUrl, copies, stock);
+  const dispo = ongletDisponible(sujetUrl, rapportUrl, copies, stock, copiesCommentees);
+  const modeCopies = modeAffichageCopies(copiesCommentees.length);
+  const directe = modeCopies === "direct" ? copiesCommentees[0] : null;
   const onglets = (
     [
       ["sujet", "Sujet"],
@@ -61,7 +66,7 @@ export function EpreuveTabs({
 
   const href = (id: Onglet) => `/epreuves/${slug}?doc=${id}`;
   const pdfCopie = Boolean(stock.copiePdf);
-  const montrerPdfCopie = pdfCopie && !corrige;
+  const montrerPdfCopie = pdfCopie && !corrige && modeCopies === "aucune";
 
   return (
     <div className="mt-8">
@@ -137,19 +142,21 @@ export function EpreuveTabs({
             vue={vue}
           />
         )}
-        {actif === "corrige" && pdfCopie && (
+        {actif === "corrige" && pdfCopie && modeCopies === "aucune" && (
           <LienDocument href={hrefDocument(`copies/${slug}.pdf`)} label="Ouvrir le PDF de la copie" />
         )}
-        {actif === "copie" && (
+        {actif === "copie" && modeCopies !== "liste" && (
           <OptionsAffichage
-            corps={texteStocke}
+            corps={directe?.markdown ?? texteStocke}
             pdf={
-              montrerPdfCopie
-                ? {
-                    href: hrefDocument(`copies/${slug}.pdf`),
-                    label: "Ouvrir le PDF de la copie",
-                  }
-                : null
+              directe?.cle_pdf
+                ? { href: hrefDocument(directe.cle_pdf), label: "Ouvrir le PDF" }
+                : montrerPdfCopie
+                  ? {
+                      href: hrefDocument(`copies/${slug}.pdf`),
+                      label: "Ouvrir le PDF de la copie",
+                    }
+                  : null
             }
           />
         )}
@@ -161,7 +168,28 @@ export function EpreuveTabs({
             vue={vue}
           />
         )}
-        {actif === "copie" && !copieIA && texteStocke && (
+        {actif === "copie" && modeCopies === "direct" && directe?.markdown?.trim() && (
+          <div id={ANCRE_MARKDOWN}>
+            <DocumentPanneau contenu={directe.markdown} baseHref={href("copie")} vue={vue} />
+          </div>
+        )}
+        {actif === "copie" && modeCopies === "liste" &&
+          copiesCommentees.map((variante) => (
+            <section key={variante.variante} className="mt-10" data-variante={variante.variante}>
+              <h2 className="font-serif text-xl">{variante.variante}</h2>
+              {variante.markdown?.trim() ? (
+                <DocumentPanneau
+                  contenu={variante.markdown}
+                  baseHref={href("copie")}
+                  vue={vue}
+                />
+              ) : null}
+              {variante.cle_pdf ? (
+                <LienDocument href={hrefDocument(variante.cle_pdf)} label="Ouvrir le PDF" />
+              ) : null}
+            </section>
+          ))}
+        {actif === "copie" && modeCopies === "aucune" && !copieIA && texteStocke && (
           <div id={ANCRE_MARKDOWN}>
             <DocumentPanneau contenu={texteStocke} baseHref={href("copie")} vue={vue} />
           </div>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { etiquetteCopieCommentee } from "@/lib/copiesAffichage";
 import type { EpreuveList } from "@/lib/types";
 
 const COLONNES = ["Épreuve", "Année", "Sujet", "Rapport", "Copie commentée"] as const;
@@ -11,10 +12,6 @@ function rapportPresent(ep: EpreuveList): boolean {
   return Boolean(ep.rapport_url || ep.has_rapport || ep.has_rapport_markdown || ep.has_rapport_pdf);
 }
 
-function copiePresente(ep: EpreuveList): boolean {
-  return ep.has_corrige || ep.nb_copies > 0 || ep.has_copie_markdown || ep.has_copie_pdf;
-}
-
 function Tiret() {
   return <span className="text-[#c4c4c4]">—</span>;
 }
@@ -22,6 +19,16 @@ function Tiret() {
 function LienPiece({ href, label }: { href: string; label: string }) {
   return (
     <Link href={href} className="underline decoration-[#e0e0e0] underline-offset-2 hover:decoration-[#0a0a0a]">
+      {label}
+    </Link>
+  );
+}
+
+function CelluleCopie({ ep }: { ep: EpreuveList }) {
+  const label = etiquetteCopieCommentee(ep);
+  if (!label) return <Tiret />;
+  return (
+    <Link href={`/epreuves/${ep.slug}`} className="capsule">
       {label}
     </Link>
   );
@@ -74,13 +81,7 @@ export function TableauCatalogue({ epreuves }: { epreuves: EpreuveList[] }) {
                 )}
               </td>
               <td className="whitespace-nowrap px-3 py-2.5 pr-4 align-middle">
-                {copiePresente(ep) ? (
-                  <Link href={`/epreuves/${ep.slug}`} className="capsule">
-                    Copie commentée
-                  </Link>
-                ) : (
-                  <Tiret />
-                )}
+                <CelluleCopie ep={ep} />
               </td>
             </tr>
           ))}

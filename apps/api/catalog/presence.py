@@ -66,20 +66,57 @@ def _present(cles: frozenset[str], *candidats: str) -> bool:
     return any(candidat in cles for candidat in candidats)
 
 
-def presence_pour(slug: str, cles: frozenset[str]) -> PresenceDocuments:
-    """Drapeaux d'une épreuve. Une clé d'une autre épreuve ne compte pas."""
+def presence_pour(
+    slug: str,
+    cles: frozenset[str],
+    *,
+    segments: tuple[str, str, str, str] | None = None,
+    cles_copies: list[str] | None = None,
+) -> PresenceDocuments:
+    """Drapeaux d'une épreuve. Une clé d'une autre épreuve ne compte pas.
 
-    def annale(role: str, ext: str) -> str:
-        return f"annales/{slug}/{role}.{ext}"
+    Sujet et rapport : l'ancienne clé ``annales/<slug>/…`` et la clé
+    ``annales/<concours>/<filiere>/<matiere>/<annee>/…``. Copies : les clés
+    stockées sur l'épreuve si la liste est remplie ; sinon la clé plate
+    ``copies/<slug>.<ext>``, tant que le déplacement n'a pas eu lieu.
+    """
 
-    def copie(ext: str) -> str:
-        return f"copies/{slug}.{ext}"
+    def annale(role: str, ext: str) -> tuple[str, ...]:
+        candidats = [f"annales/{slug}/{role}.{ext}"]
+        if segments is not None:
+            concours, filiere, matiere, annee = segments
+            candidats.append(f"annales/{concours}/{filiere}/{matiere}/{annee}/{role}.{ext}")
+        return tuple(candidats)
 
+    copie_md, copie_pdf = _copies(slug, cles, cles_copies)
     return PresenceDocuments(
-        sujet_md=_present(cles, annale("sujet", "md"), annale("sujet", "markdown")),
-        sujet_pdf=_present(cles, annale("sujet", "pdf")),
-        rapport_md=_present(cles, annale("rapport", "md"), annale("rapport", "markdown")),
-        rapport_pdf=_present(cles, annale("rapport", "pdf")),
-        copie_md=_present(cles, copie("md"), copie("markdown")),
-        copie_pdf=_present(cles, copie("pdf")),
+        sujet_md=_present(cles, *annale("sujet", "md"), *annale("sujet", "markdown")),
+        sujet_pdf=_present(cles, *annale("sujet", "pdf")),
+        rapport_md=_present(cles, *annale("rapport", "md"), *annale("rapport", "markdown")),
+        rapport_pdf=_present(cles, *annale("rapport", "pdf")),
+        copie_md=copie_md,
+        copie_pdf=copie_pdf,
+    )
+
+
+def _copies(
+    slug: str,
+    cles: frozenset[str],
+    cles_copies: list[str] | None,
+) -> tuple[bool, bool]:
+    """Présence Markdown et PDF. La liste stockée prime sur la clé plate."""
+    if cles_copies:
+        md = pdf = False
+        for cle in cles_copies:
+            if not isinstance(cle, str) or cle not in cles:
+                continue
+            suffixe = cle.rsplit(".", 1)[-1].lower()
+            if suffixe in {"md", "markdown"}:
+                md = True
+            elif suffixe == "pdf":
+                pdf = True
+        return md, pdf
+    return (
+        _present(cles, f"copies/{slug}.md", f"copies/{slug}.markdown"),
+        _present(cles, f"copies/{slug}.pdf"),
     )
