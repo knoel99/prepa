@@ -1,3 +1,4 @@
+import { comparerBanques, libelleBanque } from "./banques.ts";
 import { etiquetteCopieCommentee } from "./copiesAffichage.ts";
 import type { EpreuveList } from "./types";
 
@@ -21,26 +22,25 @@ function aUneCopieCommentee(ep: EpreuveList): boolean {
 }
 
 /**
- * Groupe les épreuves déjà filtrées par concours.
- * Démo en dernier. Dans un groupe : année décroissante, puis matière.
+ * Groupe les épreuves déjà filtrées par banque affichée.
+ * X et X-ENS forment un seul groupe « X-ENS ».
+ * Ordre fixe des têtes, puis alphabétique, Démo en dernier.
+ * Dans un groupe : année décroissante, puis matière.
  */
 export function grouperParFamille(epreuves: readonly EpreuveList[]): GroupeFamille[] {
   const groupes = new Map<string, EpreuveList[]>();
   for (const ep of epreuves) {
-    const liste = groupes.get(ep.concours) ?? [];
+    const famille = libelleBanque(ep.concours);
+    const liste = groupes.get(famille) ?? [];
     liste.push(ep);
-    groupes.set(ep.concours, liste);
+    groupes.set(famille, liste);
   }
   return [...groupes.entries()]
     .map(([famille, liste]) => ({
       famille,
       epreuves: [...liste].sort(comparerEpreuves),
     }))
-    .sort((a, b) => {
-      const demo = Number(a.famille === "Démo") - Number(b.famille === "Démo");
-      if (demo !== 0) return demo;
-      return a.famille.localeCompare(b.famille, "fr");
-    });
+    .sort((a, b) => comparerBanques(a.famille, b.famille));
 }
 
 /**
@@ -94,9 +94,10 @@ export function voisinesDansLaFamille(
 ): { precedente: EpreuveList | null; suivante: EpreuveList | null } {
   const courante = epreuves.find((ep) => ep.slug === slug);
   if (!courante) return { precedente: null, suivante: null };
+  const famille = libelleBanque(courante.concours);
   const liste =
-    grouperParFamille(epreuves.filter((ep) => ep.concours === courante.concours))[0]?.epreuves ??
-    [];
+    grouperParFamille(epreuves.filter((ep) => libelleBanque(ep.concours) === famille))[0]
+      ?.epreuves ?? [];
   const index = liste.findIndex((ep) => ep.slug === slug);
   if (index < 0) return { precedente: null, suivante: null };
   return {
