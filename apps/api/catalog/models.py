@@ -24,7 +24,9 @@ class ExamContext(models.Model):
     """Une épreuve de concours, indépendamment de toute copie."""
 
     concours = models.CharField(max_length=64)  # ex. "X-ENS"
-    filiere = models.CharField(max_length=16)  # ex. "MP"
+    # « MP », ou une filière composée (« mp-mpi-pc-psi-tpc-tsi », 21).
+    # 40 couvre les réunions du même genre (codes joints par des tirets).
+    filiere = models.CharField(max_length=40)
     matiere = models.CharField(max_length=64)  # ex. "Maths A"
     annee = models.PositiveIntegerField()
     slug = models.SlugField(max_length=160, unique=True)  # = bellecopie.corpus.index.slug(...)

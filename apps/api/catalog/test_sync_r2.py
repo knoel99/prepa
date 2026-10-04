@@ -2,13 +2,17 @@
 
 from __future__ import annotations
 
+import tempfile
 from io import StringIO
+from pathlib import Path
 from unittest.mock import MagicMock, patch
 
+from django.core.cache import cache
 from django.db import connection
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.test.utils import CaptureQueriesContext
 
+from catalog.client_front import ClientFront
 from catalog.management.commands.sync_catalog_from_r2 import Command
 from catalog.models import ExamContext
 from catalog.sync_periodique import (
@@ -29,6 +33,11 @@ COPIE_OPUS_PDF = "copies/x-ens/mp/maths-a/2024/opus.pdf"
 COPIE_SONNET = "copies/x-ens/mp/maths-a/2024/sonnet.md"
 PLATE = "copies/x-ens_mp_maths-a_2024.md"
 SLUG_MATHS_A = "x-ens_mp_maths-a_2024"
+FILIERE_CCINP = "mp-mpi-pc-psi-tpc-tsi"
+CLE_CCINP_MD = f"copies/ccinp/{FILIERE_CCINP}/francais-philosophie/2026/claude-code.md"
+CLE_CCINP_PDF = f"copies/ccinp/{FILIERE_CCINP}/francais-philosophie/2026/claude-code.pdf"
+SLUG_CCINP = f"ccinp_{FILIERE_CCINP}_francais-philosophie_2026"
+PHRASE_CCINP = "La dissertation de français-philosophie commence ici."
 
 
 def _commande(annales, copies, *, dry_run: bool = False) -> tuple[str, str]:
@@ -60,6 +69,34 @@ class DecoupageTests(TestCase):
         self.assertEqual(copie.concours, "centrale-supelec")
         self.assertEqual(copie.filiere, "mp-mpi")
         self.assertEqual(copie.matiere, "maths-1")
+
+    def test_accepte_la_filiere_composee_et_refuse_au_dela_de_la_colonne(self):
+        plafond = ExamContext._meta.get_field("filiere").max_length
+        self.assertEqual(len(FILIERE_CCINP), 21)
+        self.assertLessEqual(len(FILIERE_CCINP), plafond)
+
+        parse = decouper(CLE_CCINP_MD)
+        jumeau = decouper(CLE_CCINP_PDF)
+        self.assertIsNotNone(parse)
+        self.assertIsNotNone(jumeau)
+        assert parse is not None and jumeau is not None
+        self.assertEqual(parse.filiere, FILIERE_CCINP)
+        self.assertEqual(parse.slug, SLUG_CCINP)
+        self.assertEqual(parse.concours, "ccinp")
+        self.assertEqual(parse.matiere, "francais-philosophie")
+        self.assertEqual(parse.annee, 2026)
+        self.assertEqual((parse.nom, parse.ext), ("claude-code", "md"))
+        self.assertEqual(jumeau.slug, parse.slug)
+        self.assertEqual(jumeau.ext, "pdf")
+
+        pile = "m" * plafond
+        tenu = decouper(f"copies/ccinp/{pile}/francais-philosophie/2026/claude-code.md")
+        self.assertIsNotNone(tenu)
+        assert tenu is not None
+        self.assertEqual(tenu.filiere, pile)
+
+        trop = "m" * (plafond + 1)
+        self.assertIsNone(decouper(f"copies/ccinp/{trop}/francais-philosophie/2026/claude-code.md"))
 
     def test_ignore_plat_programmes_demo_et_suffixes(self):
         ignores = [
@@ -298,6 +335,76 @@ class SyncCatalogTests(TestCase):
             if requete["sql"].lstrip()[:6].upper() in {"INSERT", "UPDATE", "DELETE"}
         ]
         self.assertEqual(ecritures, [])
+
+    def test_cree_la_filiere_composee_sans_toucher_le_reste(self):
+        voisine = ExamContext.objects.create(
+            concours="x-ens",
+            filiere="mp",
+            matiere="maths-a",
+            annee=2024,
+            slug=SLUG_MATHS_A,
+            has_sujet=True,
+            chemin_sujet_md=SUJET_MD,
+            cles_copies=[COPIE_OPUS],
+        )
+        avant = voisine.updated_at
+        with tempfile.TemporaryDirectory() as racine:
+            dossier = Path(racine)
+            chemin = dossier / CLE_CCINP_MD
+            chemin.parent.mkdir(parents=True)
+            chemin.write_text(PHRASE_CCINP, encoding="utf-8")
+            (dossier / CLE_CCINP_PDF).write_bytes(b"%PDF-1.4")
+            with override_settings(DOCUMENT_STORAGE="local", BELLECOPIE_DOCUMENTS_DIR=racine):
+                cache.clear()
+                _commande({SUJET_MD}, {COPIE_OPUS, CLE_CCINP_MD, CLE_CCINP_PDF})
+
+                voisine.refresh_from_db()
+                self.assertEqual(voisine.updated_at, avant)
+                self.assertEqual(voisine.concours, "x-ens")
+                self.assertEqual(voisine.filiere, "mp")
+                self.assertEqual(voisine.chemin_sujet_md, SUJET_MD)
+                self.assertEqual(list(voisine.cles_copies), [COPIE_OPUS])
+
+                creee = ExamContext.objects.get(slug=SLUG_CCINP)
+                creee.full_clean()
+                self.assertEqual(creee.concours, "ccinp")
+                self.assertEqual(creee.filiere, FILIERE_CCINP)
+                self.assertEqual(creee.matiere, "francais-philosophie")
+                self.assertEqual(creee.annee, 2026)
+                self.assertEqual(list(creee.cles_copies), sorted([CLE_CCINP_MD, CLE_CCINP_PDF]))
+                self.assertEqual(creee.chemin_copie_md, "")
+                self.assertEqual(ExamContext.objects.count(), 2)
+                self.assertEqual(chemin.read_text(encoding="utf-8"), PHRASE_CCINP)
+                self.assertEqual((dossier / CLE_CCINP_PDF).read_bytes(), b"%PDF-1.4")
+
+                cache.clear()
+                detail = ClientFront().get(f"/api/catalog/epreuves/{SLUG_CCINP}/")
+                self.assertEqual(detail.status_code, 200, detail.content)
+                corps = detail.json()
+                self.assertEqual(len(corps["copies_commentees"]), 1)
+                self.assertEqual(corps["copies_commentees"][0]["variante"], "claude-code")
+                self.assertEqual(corps["copies_commentees"][0]["markdown"], PHRASE_CCINP)
+                self.assertEqual(corps["copies_commentees"][0]["cle_md"], CLE_CCINP_MD)
+                self.assertEqual(corps["copies_commentees"][0]["cle_pdf"], CLE_CCINP_PDF)
+                self.assertTrue(corps["has_copie_markdown"])
+                self.assertTrue(corps["has_copie_pdf"])
+
+                avant_creee = creee.updated_at
+                with CaptureQueriesContext(connection) as requetes:
+                    sortie, _erreur = _commande(
+                        {SUJET_MD}, {COPIE_OPUS, CLE_CCINP_MD, CLE_CCINP_PDF}
+                    )
+                creee.refresh_from_db()
+                voisine.refresh_from_db()
+                self.assertEqual(creee.updated_at, avant_creee)
+                self.assertEqual(voisine.updated_at, avant)
+                self.assertIn("aucun écart", sortie)
+                ecritures = [
+                    requete["sql"]
+                    for requete in requetes.captured_queries
+                    if requete["sql"].lstrip()[:6].upper() in {"INSERT", "UPDATE", "DELETE"}
+                ]
+                self.assertEqual(ecritures, [])
 
     def test_ecriture_en_echec_annule_le_passage(self):
         appels = {"n": 0}
