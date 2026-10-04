@@ -96,30 +96,30 @@ export default async function Accueil({
           </Link>
         </h1>
       </aside>
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col px-4 py-4 text-[13px] leading-normal sm:px-6 sm:py-5">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col px-0 py-4 text-[13px] leading-normal sm:px-6 sm:py-5">
         {horsLigne ? (
-          <p className="text-[#737373]">
+          <p className="px-4 text-[#737373] sm:px-0">
             Le catalogue n&apos;a pas répondu. Lancez <code>make dev</code> (API sur le port 8000),
             puis rechargez.
           </p>
         ) : stockCount === 0 ? (
-          <p className="text-[#737373]">
+          <p className="px-4 text-[#737373] sm:px-0">
             Aucune épreuve en base. <code>make dev</code> sème la démo et le catalogue Maths A.
           </p>
         ) : (
           <>
-            <div className="shrink-0">
+            <div className="shrink-0 px-4 sm:px-0">
               <FiltresCatalogue options={options} etat={etat} nombre={count} />
             </div>
             {epreuves.length === 0 ? (
-              <p className="mt-6 text-[#737373]">
+              <p className="mt-6 px-4 text-[#737373] sm:px-0">
                 Aucune épreuve ne correspond à ces critères.{" "}
                 <Link href={hrefFiltres(toutSupprimer())} className="underline">
                   Tout supprimer
                 </Link>
               </p>
             ) : (
-              <div className="mt-3 min-h-0 flex-1">
+              <div className="mt-3 min-h-0 w-full min-w-0 flex-1">
                 <TableauCatalogue
                   epreuves={epreuves}
                   annuaireEntier={estCatalogueEntier(etat, options.annees)}

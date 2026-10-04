@@ -143,3 +143,160 @@ a {
 .copie-prose a {
   text-decoration: underline;
 }
+
+/*
+ * Catalogue : un seul tableau. Les quatre premières colonnes restent dans
+ * le cadre pendant le défilement horizontal. Largeurs figées pour que,
+ * vers 390 px, titres et cellules tiennent sans être coupés.
+ */
+.catalogue {
+  --cat-annee: 50px;
+  --cat-sujet: 52px;
+  --cat-rapport: 66px;
+  --cat-copie: 154px;
+  overscroll-behavior-x: contain;
+}
+
+.catalogue__table {
+  width: 100%;
+  min-width: 46rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  font-size: 13px;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.catalogue__table th,
+.catalogue__table td {
+  box-sizing: border-box;
+  padding: 0.5rem 0.375rem;
+  vertical-align: middle;
+  border-bottom: 1px solid #ededed;
+  background-clip: padding-box;
+}
+
+col.catalogue__annee,
+.catalogue__annee {
+  width: var(--cat-annee);
+  min-width: var(--cat-annee);
+  max-width: var(--cat-annee);
+}
+
+col.catalogue__sujet,
+.catalogue__sujet {
+  width: var(--cat-sujet);
+  min-width: var(--cat-sujet);
+  max-width: var(--cat-sujet);
+}
+
+col.catalogue__rapport,
+.catalogue__rapport {
+  width: var(--cat-rapport);
+  min-width: var(--cat-rapport);
+  max-width: var(--cat-rapport);
+}
+
+col.catalogue__copie,
+.catalogue__copie {
+  width: var(--cat-copie);
+  min-width: var(--cat-copie);
+  max-width: var(--cat-copie);
+}
+
+.catalogue__fige {
+  position: sticky;
+  z-index: 1;
+  background-color: #fff;
+  white-space: nowrap;
+}
+
+.catalogue__annee {
+  left: 0;
+}
+
+.catalogue__sujet {
+  left: var(--cat-annee);
+}
+
+.catalogue__rapport {
+  left: calc(var(--cat-annee) + var(--cat-sujet));
+}
+
+.catalogue__copie {
+  left: calc(var(--cat-annee) + var(--cat-sujet) + var(--cat-rapport));
+  box-shadow: 1px 0 0 #ededed;
+}
+
+.catalogue__entete {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background-color: #fff;
+  box-shadow: 0 1px 0 #ededed;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a8a8a;
+  white-space: nowrap;
+}
+
+.catalogue__entete.catalogue__fige {
+  z-index: 4;
+}
+
+.catalogue__entete.catalogue__copie {
+  box-shadow: 1px 0 0 #ededed, 0 1px 0 #ededed;
+}
+
+.catalogue__epreuve {
+  white-space: nowrap;
+  padding-right: 1rem;
+}
+
+.catalogue__ligne {
+  background: #fff;
+}
+
+.catalogue__ligne:hover {
+  background: #efefef;
+}
+
+.catalogue__ligne:hover > .catalogue__fige {
+  background-color: #efefef;
+}
+
+td.catalogue__annee {
+  font-variant-numeric: tabular-nums;
+  color: #0a0a0a;
+}
+
+.catalogue__groupe-cellule {
+  padding: 0;
+  background: #fafafa;
+  font-weight: normal;
+}
+
+.catalogue__groupe--vive .catalogue__groupe-cellule {
+  background: #eafaf0;
+}
+
+.catalogue__groupe-label {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: max-content;
+  max-width: 100%;
+  padding: 0.5rem 1rem;
+  background: #fafafa;
+}
+
+.catalogue__groupe--vive .catalogue__groupe-label {
+  background: #eafaf0;
+}
