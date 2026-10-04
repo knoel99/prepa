@@ -112,6 +112,21 @@ class ApiTests(AvecFront, TestCase):
         self.assertEqual(len(copies), 1)
         self.assertEqual(copies[0]["provider"], "opus")
         self.assertEqual(copies[0]["contenu"], "# copie")
+        self.assertNotIn("meta", copies[0])
+
+    def test_detail_ne_publie_pas_la_meta_de_generation(self):
+        copie = GeneratedCopy.objects.get(epreuve=self.ep_a, provider="opus")
+        copie.meta = {
+            "usage": {"input": 12},
+            "stop_reason": "end_turn",
+            "modele": {"effort": "high"},
+        }
+        copie.save(update_fields=["meta"])
+        r = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2022/")
+        corps = r.json()["copies"][0]
+        self.assertNotIn("meta", corps)
+        self.assertEqual(corps["contenu"], "# copie")
+        self.assertEqual(corps["provider"], "opus")
 
     def test_404(self):
         self.assertEqual(self.client.get("/api/catalog/epreuves/inexistant/").status_code, 404)
