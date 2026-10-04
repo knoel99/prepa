@@ -7,6 +7,19 @@ export type GroupeFamille = {
   epreuves: EpreuveList[];
 };
 
+/** Année décroissante, puis matière, puis filière. */
+function comparerEpreuves(a: EpreuveList, b: EpreuveList): number {
+  return (
+    b.annee - a.annee ||
+    a.matiere.localeCompare(b.matiere, "fr") ||
+    a.filiere.localeCompare(b.filiere, "fr")
+  );
+}
+
+function aUneCopieCommentee(ep: EpreuveList): boolean {
+  return etiquetteCopieCommentee(ep) !== null;
+}
+
 /**
  * Groupe les épreuves déjà filtrées par concours.
  * Démo en dernier. Dans un groupe : année décroissante, puis matière.
@@ -21,12 +34,7 @@ export function grouperParFamille(epreuves: readonly EpreuveList[]): GroupeFamil
   return [...groupes.entries()]
     .map(([famille, liste]) => ({
       famille,
-      epreuves: [...liste].sort(
-        (a, b) =>
-          b.annee - a.annee ||
-          a.matiere.localeCompare(b.matiere, "fr") ||
-          a.filiere.localeCompare(b.filiere, "fr"),
-      ),
+      epreuves: [...liste].sort(comparerEpreuves),
     }))
     .sort((a, b) => {
       const demo = Number(a.famille === "Démo") - Number(b.famille === "Démo");
@@ -38,9 +46,45 @@ export function grouperParFamille(epreuves: readonly EpreuveList[]): GroupeFamil
 /**
  * Une famille s'ouvre si elle contient une copie commentée.
  * Les autres restent un en-tête et un effectif.
+ * L'annuaire entier ne s'en sert pas : ses concours partent repliés.
  */
 export function familleOuverte(epreuves: readonly EpreuveList[]): boolean {
-  return epreuves.some((ep) => etiquetteCopieCommentee(ep) !== null);
+  return epreuves.some(aUneCopieCommentee);
+}
+
+export type AnnuaireEntier = {
+  /** Épreuves qui ont une copie commentée. */
+  avecCopie: EpreuveList[];
+  /** Autres épreuves de l'année la plus récente du catalogue. */
+  recentes: EpreuveList[];
+  /** Chaque concours, y compris les épreuves déjà placées en surbrillance. */
+  familles: GroupeFamille[];
+};
+
+/**
+ * Annuaire sans filtre d'année.
+ * Deux surbrillances, puis les concours. Une épreuve mise en avant
+ * reste dans le concours replié.
+ * « Récentes » : l'année la plus récente du catalogue, hors premier bloc.
+ */
+export function organiserAnnuaireEntier(epreuves: readonly EpreuveList[]): AnnuaireEntier {
+  const avecCopie = epreuves.filter(aUneCopieCommentee).sort(comparerEpreuves);
+  const deja = new Set(avecCopie.map((ep) => ep.slug));
+  const anneeRecente = epreuves.reduce<number | null>(
+    (max, ep) => (max === null || ep.annee > max ? ep.annee : max),
+    null,
+  );
+  const recentes =
+    anneeRecente === null
+      ? []
+      : epreuves
+          .filter((ep) => ep.annee === anneeRecente && !deja.has(ep.slug))
+          .sort(comparerEpreuves);
+  return {
+    avecCopie,
+    recentes,
+    familles: grouperParFamille(epreuves),
+  };
 }
 
 /** Voisines dans la même famille, dans l'ordre du tableau groupé. */

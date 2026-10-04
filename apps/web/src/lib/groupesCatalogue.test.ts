@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { familleOuverte, grouperParFamille, voisinesDansLaFamille } from "./groupesCatalogue.ts";
+import {
+  familleOuverte,
+  grouperParFamille,
+  organiserAnnuaireEntier,
+  voisinesDansLaFamille,
+} from "./groupesCatalogue.ts";
 import type { EpreuveList } from "./types.ts";
 
 function epreuve(
@@ -86,5 +91,94 @@ describe("groupes du catalogue", () => {
     assert.equal(familleOuverte([avecNombre]), true);
     assert.equal(familleOuverte([avecListe]), true);
     assert.equal(familleOuverte([avecCorrige]), true);
+  });
+});
+
+describe("annuaire entier", () => {
+  function avecCopie(
+    concours: string,
+    matiere: string,
+    annee: number,
+    filiere = "MP",
+  ): EpreuveList {
+    return { ...epreuve(concours, matiere, annee, filiere), has_copie_markdown: true };
+  }
+
+  const epreuves = [
+    epreuve("X-ENS", "Physique", 2024),
+    avecCopie("X-ENS", "Maths A", 2026),
+    epreuve("Centrale", "Maths B", 2026, "PC"),
+    epreuve("Centrale", "Maths A", 2025),
+    avecCopie("Démo", "Maths A", 2024),
+    epreuve("X-ENS", "Maths A", 2024),
+  ];
+
+  it("ouvre les copies commentées, puis le reste de l'année la plus récente", () => {
+    const annuaire = organiserAnnuaireEntier(epreuves);
+    assert.deepEqual(
+      annuaire.avecCopie.map((ep) => ep.slug),
+      ["X-ENS-MP-Maths A-2026", "Démo-MP-Maths A-2024"],
+    );
+    assert.deepEqual(
+      annuaire.recentes.map((ep) => ep.slug),
+      ["Centrale-PC-Maths B-2026"],
+    );
+    assert.deepEqual(
+      annuaire.familles.map((groupe) => [groupe.famille, groupe.epreuves.map((ep) => ep.slug)]),
+      [
+        ["Centrale", ["Centrale-PC-Maths B-2026", "Centrale-MP-Maths A-2025"]],
+        [
+          "X-ENS",
+          ["X-ENS-MP-Maths A-2026", "X-ENS-MP-Maths A-2024", "X-ENS-MP-Physique-2024"],
+        ],
+        ["Démo", ["Démo-MP-Maths A-2024"]],
+      ],
+    );
+  });
+
+  it("laisse le second bloc vide quand l'année la plus récente est déjà en copie", () => {
+    const annuaire = organiserAnnuaireEntier([
+      avecCopie("X-ENS", "Maths A", 2026),
+      epreuve("Centrale", "Maths A", 2024),
+    ]);
+    assert.deepEqual(
+      annuaire.avecCopie.map((ep) => ep.slug),
+      ["X-ENS-MP-Maths A-2026"],
+    );
+    assert.deepEqual(annuaire.recentes, []);
+    assert.equal(
+      annuaire.familles.some((groupe) =>
+        groupe.epreuves.some((ep) => ep.slug === "X-ENS-MP-Maths A-2026"),
+      ),
+      true,
+    );
+  });
+
+  it("compte une copie commentée quelle que soit la trace publiée", () => {
+    const annuaire = organiserAnnuaireEntier([
+      { ...epreuve("X", "Physique", 2020), has_corrige: true },
+      { ...epreuve("Mines", "Informatique", 2026), nb_copies: 1 },
+      {
+        ...epreuve("CCINP", "Maths A", 2026),
+        copies_commentees: [{ variante: "opus", cle_md: "opus.md", cle_pdf: null }],
+      },
+      { ...epreuve("Centrale", "Maths B", 2026), has_copie_pdf: true },
+      epreuve("X-ENS", "Maths A", 2026),
+    ]);
+    assert.deepEqual(
+      annuaire.avecCopie.map((ep) => ep.concours),
+      ["Mines", "CCINP", "Centrale", "X"],
+    );
+    assert.deepEqual(
+      annuaire.recentes.map((ep) => ep.slug),
+      ["X-ENS-MP-Maths A-2026"],
+    );
+  });
+
+  it("ne pose aucune surbrillance sur un catalogue vide", () => {
+    const annuaire = organiserAnnuaireEntier([]);
+    assert.deepEqual(annuaire.avecCopie, []);
+    assert.deepEqual(annuaire.recentes, []);
+    assert.deepEqual(annuaire.familles, []);
   });
 });

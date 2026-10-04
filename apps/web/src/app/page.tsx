@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { listerCatalogueComplet } from "@/lib/api";
 import {
+  estCatalogueEntier,
   etatDesFiltres,
   filtrerCatalogue,
   hrefFiltres,
@@ -119,7 +120,10 @@ export default async function Accueil({
               </p>
             ) : (
               <div className="mt-3 min-h-0 flex-1">
-                <TableauCatalogue epreuves={epreuves} />
+                <TableauCatalogue
+                  epreuves={epreuves}
+                  annuaireEntier={estCatalogueEntier(etat, options.annees)}
+                />
               </div>
             )}
           </>
