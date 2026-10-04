@@ -4,7 +4,11 @@ import Link from "next/link";
 import { useId, useState } from "react";
 
 import { etiquetteCopieCommentee } from "@/lib/copiesAffichage";
-import { familleOuverte, grouperParFamille } from "@/lib/groupesCatalogue";
+import {
+  familleOuverte,
+  grouperParFamille,
+  organiserAnnuaireEntier,
+} from "@/lib/groupesCatalogue";
 import type { EpreuveList } from "@/lib/types";
 
 const COLONNES = ["Épreuve", "Année", "Sujet", "Rapport", "Copie commentée"] as const;
@@ -88,17 +92,29 @@ function LigneEpreuve({ ep }: { ep: EpreuveList }) {
   );
 }
 
-function GroupeFamille({ famille, epreuves }: { famille: string; epreuves: EpreuveList[] }) {
-  const [ouvert, setOuvert] = useState(() => familleOuverte(epreuves));
+function GroupeFamille({
+  famille,
+  epreuves,
+  ouvertParDefaut,
+  surbrillance = false,
+}: {
+  famille: string;
+  epreuves: EpreuveList[];
+  ouvertParDefaut: boolean;
+  surbrillance?: boolean;
+}) {
+  const [ouvert, setOuvert] = useState(ouvertParDefaut);
   const corps = useId();
   const nombre = epreuves.length;
   return (
     <tbody id={corps}>
-      <tr className="border-b border-[#ededed] bg-[#fafafa]">
+      <tr className={`border-b border-[#ededed] ${surbrillance ? "bg-[#eafaf0]" : "bg-[#fafafa]"}`}>
         <th colSpan={COLONNES.length} scope="rowgroup" className="p-0 text-left font-normal">
           <button
             type="button"
-            className="flex w-full items-center gap-2 px-4 py-2 text-left text-[13px] font-medium text-[#0a0a0a]"
+            className={`flex w-full items-center gap-2 px-4 py-2 text-left text-[13px] font-medium ${
+              surbrillance ? "text-[#168a49]" : "text-[#0a0a0a]"
+            }`}
             aria-expanded={ouvert}
             aria-controls={corps}
             onClick={() => setOuvert((valeur) => !valeur)}
@@ -115,13 +131,11 @@ function GroupeFamille({ famille, epreuves }: { famille: string; epreuves: Epreu
   );
 }
 
-/**
- * Annuaire dense, groupé par concours. Le tableau défile dans sa zone ;
- * l'en-tête de colonnes y reste visible. Une famille avec une copie
- * commentée est ouverte ; les autres ne montrent que leur nom et leur effectif.
- */
-export function TableauCatalogue({ epreuves }: { epreuves: EpreuveList[] }) {
-  const groupes = grouperParFamille(epreuves);
+function cleGroupe(famille: string, epreuves: EpreuveList[], ouvert: boolean): string {
+  return `${famille}:${ouvert ? "1" : "0"}:${epreuves.map((ep) => ep.slug).join("|")}`;
+}
+
+function CadreTableau({ children }: { children: React.ReactNode }) {
   return (
     <div className="h-full overflow-auto rounded-lg border border-[#ededed] bg-white">
       <table className="w-full min-w-[46rem] border-collapse text-[13px] leading-tight" aria-label="Catalogue">
@@ -138,14 +152,79 @@ export function TableauCatalogue({ epreuves }: { epreuves: EpreuveList[] }) {
             ))}
           </tr>
         </thead>
-        {groupes.map((groupe) => (
-          <GroupeFamille
-            key={`${groupe.famille}:${familleOuverte(groupe.epreuves) ? "1" : "0"}:${groupe.epreuves.map((ep) => ep.slug).join("|")}`}
-            famille={groupe.famille}
-            epreuves={groupe.epreuves}
-          />
-        ))}
+        {children}
       </table>
     </div>
+  );
+}
+
+/**
+ * Annuaire sans filtre d'année : deux blocs ouverts (copie commentée,
+ * puis les autres épreuves de l'année la plus récente), ensuite chaque
+ * concours replié. Une épreuve en surbrillance figure aussi dans son concours.
+ */
+function AnnuaireEntier({ epreuves }: { epreuves: EpreuveList[] }) {
+  const { avecCopie, recentes, familles } = organiserAnnuaireEntier(epreuves);
+  return (
+    <CadreTableau>
+      {avecCopie.length > 0 ? (
+        <GroupeFamille
+          key={cleGroupe("copie", avecCopie, true)}
+          famille="Copie commentée"
+          epreuves={avecCopie}
+          ouvertParDefaut
+          surbrillance
+        />
+      ) : null}
+      {recentes.length > 0 ? (
+        <GroupeFamille
+          key={cleGroupe("recentes", recentes, true)}
+          famille="Récentes"
+          epreuves={recentes}
+          ouvertParDefaut
+          surbrillance
+        />
+      ) : null}
+      {familles.map((groupe) => (
+        <GroupeFamille
+          key={cleGroupe(`concours:${groupe.famille}`, groupe.epreuves, false)}
+          famille={groupe.famille}
+          epreuves={groupe.epreuves}
+          ouvertParDefaut={false}
+        />
+      ))}
+    </CadreTableau>
+  );
+}
+
+/**
+ * Annuaire dense, groupé par concours. Le tableau défile dans sa zone ;
+ * l'en-tête de colonnes y reste visible. Sans filtre d'année, les
+ * surbrillances précèdent des concours repliés. Une année choisie garde
+ * l'ouverture d'une famille qui a une copie commentée.
+ */
+export function TableauCatalogue({
+  epreuves,
+  annuaireEntier = false,
+}: {
+  epreuves: EpreuveList[];
+  annuaireEntier?: boolean;
+}) {
+  if (annuaireEntier) return <AnnuaireEntier epreuves={epreuves} />;
+  const groupes = grouperParFamille(epreuves);
+  return (
+    <CadreTableau>
+      {groupes.map((groupe) => {
+        const ouvert = familleOuverte(groupe.epreuves);
+        return (
+          <GroupeFamille
+            key={cleGroupe(groupe.famille, groupe.epreuves, ouvert)}
+            famille={groupe.famille}
+            epreuves={groupe.epreuves}
+            ouvertParDefaut={ouvert}
+          />
+        );
+      })}
+    </CadreTableau>
   );
 }
