@@ -549,7 +549,7 @@ pas **R** $2$- **é** c **d** ol **a** o **c** r **t** a **i** b **o** l **n** e
 • Chaque appel à `valide` coûte $\Theta(n + m)$ ( **Q13**), soit $\Theta(2 (n + m))$ au total.
 • Le coût cumulé des appels à `suivante` est le nombre total de bits modifiés lors des incrémentations
 svuacuctessives $\bigl\lfloor$ d $2e_{n}0/2à_{j}\bigr\rfloor2^{n}\leq-2_{n}1_{+}._{1}$ L:eibl ietstd'einnd $O$ ic $($ e $2_{n}j)$ c,hnaénggliegeuanbelefodisevsaunrt $2l^{j}$ e ipnrcércéémdeenntt.ations, donc ce total
-$\sum^{n-1}_{j=0}$
+$\sum_{j=0}^{n-1}$
 
 D'où $C_{pire}($ `bicolnaif`$) = \Theta\bigl(2^{\vert S\vert} (\vert S\vert + \vert A\vert)\bigr) = O\bigl(2^{\vert S\vert} \vert S\vert^{2}\bigr).$
 
@@ -877,7 +877,7 @@ Au total : $C($ `bicol`$) = \Theta\bigl(\vert S\vert + \vert A\vert\bigr),$
 c $\vert A$'e $\vert$ s$)$ t$)$-àd-edi **Q** re **1** l **5** in.éaire en la taille du graphe donné par listes d'adjacence — à comparer au $\Theta(2^{\vert S\vert}(\vert S\vert+\square$
 
 **Commentaire du correcteur.** Le point à ne pas manquer est l'usage de la complexité amortie
-cdoorirteêcttreemécariistequ; ic'reastteell'leessqeunitijeulsteitfiemqausqeule'olnanlienépaaryietéc.hSaeqcuoenadrêptoeinqtue: dlaeubxorfnoeis. $\sum^{2}_{u}deg(u) = 2\vert A\vert$
+cdoorirteêcttreemécariistequ; ic'reastteell'leessqeunitijeulsteitfiemqausqeule'olnanlienépaaryietéc.hSaeqcuoenadrêptoeinqtue: dlaeubxorfnoeis. $\sum_{u}^{2}deg(u) = 2\vert A\vert$
 des opérations de file : majorer chaque `defile` par son pire cas $\Theta(n)$ donnerait $O(n )$, majoration
 
 **Q25**
@@ -1125,7 +1125,8 @@ majoration est atteinte à un facteur polynomial près, sur une famille explicit
 
 Majoration. L'arbre des appels de `explore` a pour nœuds les colorations partielles essayées : à
 la profondeur $s$ il y a au plus $3^{s}$ appels, donc au plus
-$\sum_{s=0}^{n s}3 = \frac{3^{n+1} - 1}{2} = O(3^{n})$
+$n$
+$\sum_{s=0}^{s}3 = \frac{3^{n+1} - 1}{2} = O(3^{n})$
 
 appels au total. Chaque appel effectue au plus trois tests `partial`, chacun en $\Theta(deg(s)) = O(\Delta) =$
 $O(n)$, plus un travail $\Theta(1)$. D'où
@@ -1412,7 +1413,7 @@ $\vert$ c $A$ ha $\vert$ qC $=$ uoem $OG$ p $(\vert$ l $S$ eex $\vert$ si$)$ tt.
 $i$
 • si $n_{i} \geq 3$ : $m_{i} \leq 3n_{i} - 6 \leq 3n_{i}$ par **Q34** ;
 • si $n_{i} = 1$ : $m_{i} = 0 \leq 3n_{i}$ ; si $n = 2$ : $m_{i} \leq 1 \leq 3n_{i}$.
-En sommant, $\vert A\vert = \sum_{i} m_{i} \leq 3\sum^{i}_{i} n_{i} = 3\vert S\vert$. Par conséquent
+En sommant, $\vert A\vert = \sum_{i} m_{i} \leq 3\sum_{i}^{i} n_{i} = 3\vert S\vert$. Par conséquent
 
 $\Theta(\vert S\vert + \vert A\vert) = \Theta(\vert S\vert) :$ Planar-2-COL se résout en temps linéaire en le nombre de sommets.
 

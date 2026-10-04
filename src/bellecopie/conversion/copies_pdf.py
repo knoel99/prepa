@@ -313,7 +313,12 @@ _GLYPHES: dict[str, str] = {
     "intersectiontext": r"\bigcap",
     "intersectiondisplay": r"\bigcap",
     "logicalandtext": r"\bigwedge",
+    "logicalanddisplay": r"\bigwedge",
     "logicalortext": r"\bigvee",
+    "logicalordisplay": r"\bigvee",
+    "precedesequal": r"\preceq",
+    "anticlockwise": r"\circlearrowleft",
+    "notbar": r"\nmid",
     "circleplustext": r"\bigoplus",
     "circleplusdisplay": r"\bigoplus",
     "square": r"\square",
@@ -347,7 +352,9 @@ _GROS = {
     "intersectiontext",
     "intersectiondisplay",
     "logicalandtext",
+    "logicalanddisplay",
     "logicalortext",
+    "logicalordisplay",
     "circleplustext",
     "circleplusdisplay",
 }
@@ -1059,7 +1066,9 @@ def _limite_operateur(
         def dans_bande(a: Atome) -> bool:
             return bas < a.base < haut
     else:
-        bas, haut = op.base + 0.4 * op.size, op.base + (2.5 if display else 1.8) * op.size
+        # En textstyle, x_A est à peine sous la ligne : 0,4 em le ratait.
+        marge = 0.4 if display else 0.2
+        bas, haut = op.base + marge * op.size, op.base + (2.5 if display else 1.8) * op.size
 
         def dans_bande(a: Atome) -> bool:
             return bas < a.base < haut
@@ -1087,7 +1096,11 @@ def _limite_operateur(
                     pris.add(j)
                     change = True
                     break
-    return sorted(pris)
+    if not pris:
+        return []
+    # Une seule rangée : la plus proche du signe. La ligne d'au-dessus reste dehors.
+    ref = max(reste[j].base for j in pris) if au_dessus else min(reste[j].base for j in pris)
+    return sorted(j for j in pris if abs(reste[j].base - ref) <= 5.2)
 
 
 def _sous_accent(a: Atome, atomes: list[Atome], utilises: set[int]) -> list[int]:

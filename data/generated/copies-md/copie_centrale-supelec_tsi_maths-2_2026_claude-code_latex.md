@@ -14,9 +14,9 @@ signalent les pièges intrinsèques de chaque question et les hypothèses que l'
 matrices de Pascal $U$ (triangulaire supérieure des $i$ ), $L = U$ et $S = LU$, et démontre qu'elles
 sont toutes semblables à leur inverse, la conjugaison se faisant par la matrice des signes alternés
 $D = diag((-1)^{i})$. La partie B étudie la suite $a_{0} = 1$, $a = 0$, $a_{n+1} = n(a_{n} + a_{n-1})$ : on montre
-$a_{n} = n!S_{n}$ où $S_{n} = \sum^{n}_{k=0} \frac{(-1)^{k}}{k!}$, puis, via la série entière $\sum^{1} \frac{an}{n!}x^{n}$ de somme $s(x) = \frac{e^{-x}}{1-x}$, la relation
+$a_{n} = n!S_{n}$ où $S_{n} = \sum_{k=0}^{n} \frac{(-1)^{k}}{k!}$, puis, via la série entière $\sum^{1} \frac{an}{n!}x^{n}$ de somme $s(x) = \frac{e^{-x}}{1-x}$, la relation
 
-lD $p$ e$!$ s $=$ cmal $\sum^{p}$ cau $t^{k}$ rle $i^{=}c^{0}$ eesn $\bigl(^{p k}$ fid $\bigr)$ ne $a^{k}$ lpa.eLprmraoupbtaaarbttiiiloeintCédqciuaog'duoennueanlpieseaprbmelreumstau:ttiacoteniostnoirnpétaereaxuuanchtgaersmaaperhndetnec'taeliplteasaruducenusenimnpvaootinlruitctefiio,xneest,.cdaLeruaaxcptfaéorriitssiee:
+lD $p$ e$!$ s $=$ cmal $\sum_{k=0}^{p}$ cautrleiceesn $\bigl(^{p k}$ fid $\bigr)$ ne $a^{k}$ lpa.eLprmraoupbtaaarbttiiiloeintCédqciuaog'duoennueanlpieseaprbmelreumstau:ttiacoteniostnoirnpétaereaxuuanchtgaersmaaperhndetnec'taeliplteasaruducenusenimnpvaootinlruitctefiio,xneest,.cdaLeruaaxcptfaéorriitssiee:
 
 par la série entière de la partie B, puis par une inversion du système triangulaire $LB = F$ écrit avec
 la matrice de Pascal de la partie A.
@@ -646,7 +646,7 @@ séries alternées seul (qui ne donne que la convergence) : on démontre que les
 sont adjacentes, ce qui livre l'encadrement pour tout rang.
 
 **Rédaction.** Convergence et limite. Le développement en série entière usuel de l'exponentielle,
-$e^{x} = \sum^{+\infty}_{k=0} \frac{x^{k}}{k!}$ de rayon de convergence infini, est valable pour tout $x \in \mathbb{R}$. En $x = -1$ :
+$e^{x} = \sum_{k=0}^{+\infty} \frac{x^{k}}{k!}$ de rayon de convergence infini, est valable pour tout $x \in \mathbb{R}$. En $x = -1$ :
 
 $\sum_{k=0}^{+\infty} \frac{(-1)^{k}}{k!}$ converge et $\sum_{k=0}^{+\infty} \frac{(-1)^{k}}{k!} = e^{-1} = \frac{1}{e}.$
 
@@ -690,7 +690,7 @@ $0$
 $0 1 2 3 4 5 6 7$
 $n$
 
-Figure 2: Les sommes partielles $S_{n} = \sum^{n}_{k=0} \frac{(-1)^{k}}{k!}$ encadrent alternativement $1/e \simeq 0,3679$ : les rangs
+Figure 2: Les sommes partielles $S_{n} = \sum_{k=0}^{n} \frac{(-1)^{k}}{k!}$ encadrent alternativement $1/e \simeq 0,3679$ : les rangs
 pceaiqrsuipraernadul-'deenscsaudsr,elmesenratnegxstriêmmpeamiresnptarraepnidde.essous. L'écart $\vert S_{n} - 1/e\vert$ est majoré par $1/(n + 1)!$,
 
 **Commentaire du correcteur.** Le piège est de croire que le théorème des séries alternées suffit
@@ -1390,10 +1390,10 @@ Posons $k = n - j$ : quand $j$ décrit $\left[0,n\right]$, $k$ aussi, et $\bigl(
 $\sum_{k=0}^{n}\bigl(nk\bigr)b_{k} = n!.$
 
 Généralisation. $\bigl(S_{0}\bigr)$ oit $p \in \left[0,n\right]$.
-• Si $p = 0$ : $\sum^{0}_{k=0} k b_{k} = b_{0} = 1 = 0!$ (convention de Q37) : la relation est vraie.
+• Si $p = 0$ : $\sum_{k=0}^{0} k b_{k} = b_{0} = 1 = 0!$ (convention de Q37) : la relation est vraie.
 • Si $p \geq 1$ : les entiers $b_{0},...,b_{p}$ sont définis indépendamment de $n$ ( $b_{m}$ est le nombre de
 permutations sans point fixe d'un ensemble à $m$ éléments). Le raisonnement ci-dessus, mené dans
-$\mathcal{S}_{p}$ au lieu de $\mathcal{S}_{n}$ — c'est licite puisque $p \in \mathbb{N}^{\ast}$ — donne exactement $\sum^{p}_{k=0} \bigl(_{k}^{p}\bigr)b_{k} = p!$.
+$\mathcal{S}_{p}$ au lieu de $\mathcal{S}_{n}$ — c'est licite puisque $p \in \mathbb{N}^{\ast}$ — donne exactement $\sum_{k=0}^{p} \bigl(_{k}^{p}\bigr)b_{k} = p!$.
 
 $\forall p \in \left[0,n\right], p! = \sum_{k=0}^{p}\bigl(kp\bigr)b_{k}.$
 
@@ -1409,7 +1409,7 @@ dans $\mathcal{S}_{p}$. Le cas $p = 0$ se traite séparément, la partie D suppo
 **Stratégie.** Dans la relation de Q38, isoler le terme $k = p$ : il fournit $b_{p}$ en fonction de $b_{0},...,b_{p-1}$.
 C'est un système triangulaire, donc résoluble de proche en proche.
 
-**R** $\bigl(_{p}\bigr)$ **éd** $=$ **ac** $1$ **t**: **ion.** Détermination. Pour $p \in \left[1,n\right]$, isolons le terme $k = p$ dans $\sum^{p}_{k=0} \bigl(_{k}^{p}\bigr)b_{k} = p!$, sachant
+**R** $\bigl(_{p}\bigr)$ **éd** $=$ **ac** $1$ **t**: **ion.** Détermination. Pour $p \in \left[1,n\right]$, isolons le terme $k = p$ dans $\sum_{k=0}^{p} \bigl(_{k}^{p}\bigr)b_{k} = p!$, sachant
 
 $p$
 $b_{p} = p! - \sum_{k=0}^{p-1}\bigl(kp\bigr)b_{k}.$

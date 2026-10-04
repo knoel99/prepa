@@ -67,7 +67,7 @@ $\frac{q}{4\pi\epsilon_{0}} \leftarrow\rightarrow -Gm$
 donne les analogues : $q \leftarrow\rightarrow m$ et $\epsilon \leftarrow\rightarrow -\frac{1}{4\pi G}$.
 $\frac{0}{\vec \vec}$
 
-Le théorème de Gauss électrostatique s'écrit $\int\int_{S} E\cdot dS_{ext} = Q_{int}/\epsilon_{0}$ ( $S$ fermée). En y substituant
+Le théorème de Gauss électrostatique s'écrit $\int_{S}\int E\cdot dS_{ext} = Q_{int}/\epsilon_{0}$ ( $S$ fermée). En y substituant
 les analogues précédents, on obtient l'énoncé gravitationnel : le flux du champ gravitationnel sortant
 d'une surface fermée $S$ est égal à $-4\pi G$ fois la masse contenue dans le volume $V$ délimité par $S$ :
 
@@ -1061,8 +1061,8 @@ gravitationnelle apportée est
 $dE_{pG} = -\frac{Gm(r)dm}{r} = -\frac{G}{r} \times \frac{4}{3}\pi r^{3}\mu \times 4\pi\mu r^{2} dr = -\frac{16\pi^{2}}{3}G\mu^{2} r^{4} dr.$
 
 L'énergie gravitationnelle de la distribution complète s'obtient en sommant sur toutes les coquilles,
-de $0$ à $R$ :
-$E_{pG}(R) = -\frac{16\pi^{2}}{3}G\mu\int_{0}^{R 2} r^{4}dr = -\frac{16\pi^{2}}{15}G\mu^{2}R^{5}.$
+de $0$ à $R$ : $R$
+$E_{pG}(R) = -\frac{16\pi^{2}}{3}G\mu\int_{0}^{2} r^{4}dr = -\frac{16\pi^{2}}{15}G\mu^{2}R^{5}.$
 
 Il reste à exprimer $\mu$ en fonction de la masse totale $M = \frac{4}{3}\pi R^{3}\mu$, soit $\mu = \frac{3M}{4\pi R^{3}}$ et $\mu^{2} = \frac{9M^{2}}{16\pi^{2}R^{6}}$ :
 

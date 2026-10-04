@@ -82,7 +82,7 @@ calculer, et non se contenter du calcul formel de la dérivée $k$-ième.
 $\sum x^{n}$, dont la somme est $f$ sur $]-1,1[$. Le théorème de dérivation terme à terme d'une série entière
 sur son intervalle ouvert de convergence, joint à la question **Q1**, conclut.
 **Rédaction.** La série entière $\sum_{n\geqslant0} x^{n}$ a pour rayon de convergence $R = 1$ et, pour $x \in] - 1,1[$,
-$\sum^{+\infty}_{n=0} x^{n} = \frac{1}{1 - x} = f(x)$.
+$\sum_{n=0}^{+\infty} x^{n} = \frac{1}{1 - x} = f(x)$.
 
 D'après le théorème du cours, la somme d'une série entière de la variable réelle est de classe $\mathcal{C}^{\infty}$
 sur l'intervalle ouvert de convergence $]-R,R[=]-1,1[$, et ses dérivées successives s'obtiennent par
@@ -194,11 +194,11 @@ d'indice $m = n - k$, c'est exactement la relation $(\star)$ déduite de **Q2**,
 
 **Rédaction.** Soit $k \in \mathbb{N}^{\ast}$. D'après **Q4**, les termes d'indice $n < k$ sont nuls; d'après **Q5**,
 
-$P(Y = k) = \sum_{n=k}^{+\infty} \bigl(nk\bigr)p^{k}(1 - p)^{n-k} \times p(1 - p)^{n-1} = p\sum_{n=k}^{+\infty k+1} \bigl(nk\bigr)(1 - p)^{2n-k-1}.$
+$P(Y = k) = \sum_{n=k}^{+\infty} \bigl(nk\bigr)p^{k}(1 - p)^{n-k} \times p(1 - p)^{n-1} = p\sum_{n=k}^{k+1}^{+\infty} \bigl(nk\bigr)(1 - p)^{2n-k-1}.$
 
 Posons $m = n - k$, de sorte que $n = m + k$ et $2n - k - 1 = 2m + k - 1$ :
 
-$P(Y = k) = p^{k+1}(1 - p)\sum_{m=0}^{+\infty k-1}\bigl(mk+ k\bigr)\bigl((1 - p)^{2}\bigr)^{m}.$
+$P(Y = k) = p^{k+1}(1 - p)\sum_{m=0}^{k-1}^{+\infty}\bigl(mk+ k\bigr)\bigl((1 - p)^{2}\bigr)^{m}.$
 
 Le réel $x = (1-p)^{2}$ appartient à $]0,1[\subset]-1,1[$, donc $(\star)$ s'applique : $\sum_{m\geqslant0} \bigl(_{k}^{m+k}\bigr)x^{m} = \frac{1}{(1 - x)^{k+1}}$.
 
@@ -265,9 +265,9 @@ Au voisinage de $+\infty$. Par croissance comparée, $t h_{x}(t) = t e -_{t}-_{\
 Comme $t \mapsto 1/t^{2}$ est intégrable sur $[1,+\infty[$ et que $h_{x} \geqslant 0$, $h_{x}$ est intégrable sur $[1,+\infty[$.
 Par recollement, $h_{x}$ est intégrable sur $\mathbb{R}_{+}^{\ast}$ : $\Gamma(x)$ est bien définie.
 
-Stricte positivité. $h_{x}$ est continue et positive sur $\mathbb{R}_{+}^{\ast}$, donc $\Gamma(x) = \int^{+\infty}_{0} h_{x} \geqslant \int^{2}_{1} h_{x}$. Sur le
+Stricte positivité. $h_{x}$ est continue et positive sur $\mathbb{R}_{+}^{\ast}$, donc $\Gamma(x) = \int_{0}^{+\infty} h_{x} \geqslant \int_{1}^{2} h_{x}$. Sur le
 segment $[1,2]$, $h_{x}$ est continue, positive et non identiquement nulle (elle est strictement positive),
-donc $\int^{2}_{1} h_{x} > 0$. Ainsi
+donc $\int_{1}^{2} h_{x} > 0$. Ainsi
 $\forall x \in \mathbb{R}_{+}^{\ast}, \Gamma(x)$ est définie et $\Gamma(x) > 0.$
 
 $\square$
@@ -289,13 +289,13 @@ $\int_{\epsilon}^{A} t^{x}e^{-t} dt = \Bigl[-t^{x}e^{-t}\Bigr]_{\epsilon}^{A} + 
 
 Or $\epsilon^{x}e^{-\epsilon} -_{\epsilon}-_{\rightarrow}-_{0}-\rightarrow_{+} 0$ car $x > 0$, et $A^{x}e^{-A} -_{A}-_{\rightarrow}--_{+}-_{\infty}\rightarrow 0$ par croissance comparée. Enfin, d'après **Q8**
 
-appliquée à $x + 1 > 0$ et à $x > 0$, les deux intégrales $\int^{A}_{\epsilon} t^{x}e^{-t}dt$ et $\int^{A}_{\epsilon} t^{x-1}e^{-t}dt$ admettent des
+appliquée à $x + 1 > 0$ et à $x > 0$, les deux intégrales $\int_{\epsilon}^{A} t^{x}e^{-t}dt$ et $\int_{\epsilon}^{A} t^{x-1}e^{-t}dt$ admettent des
 
 limites finies, égales respectivement à $\Gamma(x + 1)$ et $\Gamma(x)$. En passant à la limite :
 
 $\forall x \in \mathbb{R}_{+}^{\ast}, \Gamma(x + 1) = x\Gamma(x).$
 
-De plus $\Gamma(1) = \int^{+\infty}_{0} e^{-t}dt = \bigl[-e^{-t}\bigr]_{0}^{+\infty} = 1$. $\square$
+De plus $\Gamma(1) = \int_{0}^{+\infty} e^{-t}dt = \bigl[-e^{-t}\bigr]_{0}^{+\infty} = 1$. $\square$
 
 **Commentaire du correcteur.** On ne peut pas intégrer par parties directement sur $]0,+\infty[$
 sans précaution : il faut travailler sur un segment puis passer à la limite, ou justifier que le crochet
@@ -360,7 +360,7 @@ continue en $1$ : dire « continue » serait faux, il faut dire « continue par 
 questions **Q10** et **Q11** fournissent exactement les hypothèses de domination sur $[a,b]$, et tout segment
 de $\mathbb{R}_{+}^{\ast}$ est contenu dans un tel $[a,b]$.
 **Rédaction.** Posons, pour $(x,t) \in \mathbb{R}_{+}^{\ast} \times \mathbb{R}_{+}^{\ast}$, $F(x,t) = t^{x-1}e^{-t} = e^{(x-1)lnt}e^{-t}$, de sorte que
-$\Gamma(x) = \int_{+}_{\mathbb{R}}\ast F(x,t)dt$. Vérifions les hypothèses.
+$\Gamma(x) = \int_{\mathbb{R}_{+}}\ast F(x,t)dt$. Vérifions les hypothèses.
 
 — Pour tout $t \in \mathbb{R}_{+}^{\ast}$, $x \mapsto F(x,t)$ est de classe $\mathcal{C}^{2}$ (et même $\mathcal{C}^{\infty}$) sur $\mathbb{R}_{+}^{\ast}$, avec
 
@@ -399,9 +399,9 @@ qui repose sur le théorème « fonction continue, positive, d'intégrale nulle 
 dans $\mathbb{R}$, avec $0 < \alpha < \beta$. Soient $u,v,w \in \mathcal{C}^{0}([\alpha,\beta])$ et $\lambda \in \mathbb{R}$. Chaque produit $uv$ est continu sur le
 segment $[\alpha,\beta]$, donc intégrable : $\langle u,v\rangle$ est bien défini.
 Symétrie. $uv = vu$, donc $\langle u,v\rangle = \langle v,u\rangle$.
-Bilinéarité. Par linéarité de l'intégrale, $\langle\lambda u+w,v\rangle = \int^{\beta}_{\alpha}(\lambda u+w)v = \lambda\langle u,v\rangle+\langle w,v\rangle$; la linéarité
+Bilinéarité. Par linéarité de l'intégrale, $\langle\lambda u+w,v\rangle = \int_{\alpha}^{\beta}(\lambda u+w)v = \lambda\langle u,v\rangle+\langle w,v\rangle$; la linéarité
 à droite s'en déduit par symétrie.
-Positivité. $\langle u,u\rangle = \int^{\beta}_{\alpha} u^{2} \geqslant 0$ car $u^{2} \geqslant 0$ et $\alpha < \beta$.
+Positivité. $\langle u,u\rangle = \int_{\alpha}^{\beta} u^{2} \geqslant 0$ car $u^{2} \geqslant 0$ et $\alpha < \beta$.
 
 Caractère défini. Supposons $\langle u,u\rangle = 0$. La fonction $u^{2}$ est continue, positive sur le segment $[\alpha,\beta]$
 avec $\alpha < \beta$, et d'intégrale nulle : elle est donc identiquement nulle, d'où $u = 0$.
@@ -826,7 +826,7 @@ $E$ en somme directe de tels sous-espaces.
 **Stratégie.** On énumère les décompositions possibles de $n = 3$ sous la forme $p+2q$ et on montre
 que chacune est incompatible avec l'unicité obtenue en **Q25** et **Q26**.
 **Rédaction.** Supposons par l'absurde $v \in \mathcal{D}$. Il existe alors $(p,q) \in \mathbb{N}^{2}$ avec $p + 2q = 3$ et une
-$P$ d $é_{j}$ cdoemdpiomsietniosnion $E2=$. L $\bigoplus^{p}$ e $s^{i=}$ s $e^{1}$ u $D$ l $s^{i}$ c $\oplus$ ou $\bigoplus^{q}$ p $l^{j}e^{=}s^{1}$ p $Po^{j}$ sseinblseosusso-netsp $($ a $p$ c$,$ e $q$ s$)$ s $=$ ta $($ b $3$ l$,$ e $0$ s$)$ peatr $(vp$,$,$ l $q$ e$)$ s $=D(^{i}1$ d$,$ e $1)$ d.imension $1$ et les
+$P$ d $é_{j}$ cdoemdpiomsietniosnion $E2=$. L $\bigoplus_{i=1}^{p}$ es seu $D$ l $s^{i}$ c $\oplus$ ou $\bigoplus_{j=1}^{q}$ ples p $Po^{j}$ sseinblseosusso-netsp $($ a $p$ c$,$ e $q$ s$)$ s $=$ ta $($ b $3$ l$,$ e $0$ s$)$ peatr $(vp$,$,$ l $q$ e$)$ s $=D(^{i}1$ d$,$ e $1)$ d.imension $1$ et les
 
 Cas $(3,0)$. $E = D_{1} \oplus D_{2} \oplus D_{3}$ avec trois droites stables. Une somme directe de trois droites
 impose $D_{1} \cap D_{2} = \{0\}$, donc $D_{1} /= D_{2}$. Or, d'après **Q25**, il n'existe qu'une seule droite stable par
@@ -949,14 +949,14 @@ de **Q30**, qui en contient $k$ (de $u^{k-1}(x)$ à $u^{0}(x) = x$) et non $k - 
 de dimension $1$ ou $2$, les questions **Q29** et **Q31** donnent que le carré de la restriction est nul.
 **Rédaction.** Soit $u \in \mathcal{D} \cap \mathcal{N}$, nilpotent d'indice $k$. Comme $u \in \mathcal{D}$, il existe $(p,q) \in \mathbb{N}^{2}$ avec
 $p + 2q = n$ et des sous-espaces $D ,...,D_{p},P_{1},...,P_{q}$ de $E$, stables par $u$, avec $dimD_{i} = 1$ et
-$dimP_{j} = 2$, tels que $E = \bigoplus_{i} D_{i} \oplus \bigoplus^{1}_{j} P_{j}$.
+$dimP_{j} = 2$, tels que $E = \bigoplus_{i} D_{i} \oplus \bigoplus_{j}^{1} P_{j}$.
 
 Soit $F$ l'un de ces s $o_{k}$ us-es $p_{k}$ aces. Comme $F$ est stable par $u$, l'endomorphisme induit $u_{\vert F} \in \mathcal{L}(F)$
 est bien défini, et $(u_{\vert F}) = (u )_{\vert F} = 0$ : $u_{\vert F}$ est nilpotent. $2$
 —— SS $F$ ii ( $dd$ d $iimm$ e d $FF$ im $==$ en $21$ si::oodnu'a $2$ bp)ireeènts à **Q** $u_{\vert}l_{F}$ **2**'e **9** $=$ nda $0$ pompeltoiqrauploéhreissàm $(u$ le$'_{\vert}e_{F}$ ns$)$ ip $l^{2}$ pa $=$ coete $0F$ n;t,o $u$ n $u^{\vert}o^{F}$ bni $=$ ennu $0$ l $u$, $u_{\vert}d_{F}$ o$/=$ n,cd $0($ o $u$ en $t^{\vert}n^{F}$ e **Q**$)($ **3** $u=$ **1**, $0)$ a$._{2}$ pp $=$ li $0$ q.uée à l'espace
 
 $2 \vert F$
-Dlaasnosmtmouespleosrtcaanst $($ s $uu^{\vert}r^{F})$ les $=$ so $0$ u.sS-eosiptamceasindteenlaandté $x$ co $\in$ mp $E$ os:itiliosne.dPéacromstpaobsieliteén, $ux^{2}=(x\sum_{F}^{\vert F})^{F}=x(^{F}u_{\vert}a_{F}$ v$)e^{2}$ c $(xx_{F}^{F})\in=F0$,,
+Dlaasnosmtmouespleosrtcaanst $($ s $uu^{\vert}r^{F})$ les $=$ so $0$ u.sS-eosiptamceasindteenlaandté $x$ co $\in$ mp $E$ os:itiliosne.dPéacromstpaobsieliteén, $ux^{2}=(x\sum_{F}^{\vert F}_{F}) =x(^{F}u_{\vert}a_{F}$ v$)e^{2}$ c $(xx_{F}^{F})\in=F0$,,
 
 donc par linéarité $u^{2}(x) = \sum_{F} u^{2}(x_{F}) = 0$. Ainsi $u^{2} = 0$ et
 
@@ -1001,7 +1001,7 @@ Appliquons $u$. Pour $i \in \left[1,n - r\right]$, $e_{i} \in keru$ donc $u(e_{i
 $\sum_{j=1}^{r}\mu_{j}e_{j} = 0.$
 
 LLa'égfaamlitiéllein $($ i $e$ t $i_{1}$ a$,$ l$.$ e$..$ s$,$ e $e_{r}$ r$)$ édéutiatntalloirbsreà(c'est u $\lambda$ ne $e$ b $=$ ase $0$,deet $im$ la $u$ f)a,moinlleob $($ t $e$ ie$,$ n$.$ t$..\mu,_{j}e= 0)$ péotaunrttoliubtre $j$ ( $\in$ ba $\left[$ s $1$ e$,r$ d $\right]$ e.
-$\sum^{n-r}_{i=1} i i 1 n-r$
+$\sum_{i=1}^{n-r} i i 1 n-r$
 $keru$), $\lambda_{i} = 0$ pour tout $i$.
 Donc $\mathcal{F}$ est libre, de cardinal $n = dimE$ :
 
@@ -1158,12 +1158,12 @@ résultat de **Q40**.
 deux à deux distincts. On en redonne la démonstration par récurrence, car c'est exactement le schéma
 que **Q40** demande de généraliser.
 **Rédaction.** Montrons par récurrence sur $p \in \mathbb{N}$ la propriété : « pour toute famille $(\alpha_{1},...,\alpha_{p})$
-de scalaires deux à deux distincts, la somme $\sum^{p}_{i=1} ker(u - \alpha_{i} Id_{E})$ est directe ».
+de scalaires deux à deux distincts, la somme $\sum_{i=1}^{p} ker(u - \alpha_{i} Id_{E})$ est directe ».
 
 Initialisation. Pour $p = 0$ la somme est $\{0\}$, pour $p = 1$ il n'y a qu'un terme : rien à démontrer.
 Hérédité. Soit $p \geqslant 1$ tel que la propriété soit vraie au rang $p - 1$, et soient $\alpha_{1},...,\alpha_{p}$ deux à
-deux distincts. Soient $x_{i} \in ker(u - \alpha_{i} Id_{E})$ tels que $\sum_{i}^{p}_{i=1} x_{i} = 0$. Appliquons $u - \alpha_{p} Id_{E}$ : comme
-$u(x_{i}) = \alpha_{i}x_{i}$, il vient $(u - \alpha_{p} Id_{E})(x_{i}) = (\alpha_{i} - \alpha_{p})x$ , donc
+deux distincts. Soient $x_{i} \in ker(u - \alpha_{i} Id_{E})$ tels que $\sum_{i=1}^{p} x_{i} = 0$. Appliquons $u - \alpha_{p} Id_{E}$ : comme
+$u(x_{i}) = \alpha_{i}x_{i}$, il vient $(u - \alpha_{p} Id_{E})(x_{i}) = (\alpha_{i} - \alpha_{p})x_{i}$, donc
 
 $\sum_{i=1}^{p-1}(\alpha_{i} - \alpha_{p})x_{i} = 0.$
 
@@ -1190,7 +1190,7 @@ stables les autres noyaux, et l'hypothèse de récurrence conclut; la question *
 les termes restants.
 **Rédaction.** Pour $q \in \mathbb{N}$, notons $\mathcal{H}_{q}$ la propriété : « pour tout $p \in \mathbb{N}$ et toutes familles $(\alpha_{1},...,\alpha_{p})$
 et $(\beta_{1},...,\beta_{q})$ de scalaires tels que $\alpha_{1},...,\alpha_{p},\beta_{1},...,\beta_{q}$ soient deux à deux distincts, la somme
-$\sum^{p}_{i=1} ker(u - \alpha_{i} Id_{E}) + \sum^{q}_{j=1} ker(u - \beta_{j} Id_{E})^{2}$ est directe ».
+$\sum_{i=1}^{p} ker(u - \alpha_{i} Id_{E}) + \sum_{j=1}^{q} ker(u - \beta_{j} Id_{E})^{2}$ est directe ».
 
 Observation préliminaire. Pour tous $c,d \in \mathbb{K}$, le sous-espace $ker(u - dId_{E})^{2}$ est stable par $(u -$
 $0cI$ a $dl_{E}$ or$)s^{2} ($: $u$ ce$-$ s d $d$ e $I$ u $d$ x $)e_{2}$ n $\bigl($ d $($ o $u$ m$-$ or $c$ p $I$ h $d$ ism$)_{2}$ e $($ s $y)$ s $\bigr)$ on $=$ t d $(u$ es$-$ p $c$ ol $I$ y $d$ nô$)m_{2}\bigl($ e $($ s $u$ e$-$ n $ud$, $I$ d $d$ on$)c_{2}($ c $y$ o$)$ m $\bigr)$ m $=$ u $0$ t.ent, et si $(u-dId_{E})^{2}(y) =$
@@ -1246,8 +1246,8 @@ $\sum_{i=1}^{p}\lambda_{i}P_{i} + \sum_{j=1}^{q}\bigl(\mu_{j}Q_{j} + \nu_{j}R_{j
 
 $2$ Étape 1 : les $\lambda_{i}$. Fixons $i_{0} \in \left[1,p\right]$ et évaluons (L) en $\alpha_{i0}$. Pour $i /= i_{0}$, $P_{i} = \prod_{l/=i}(X -\alpha_{l})\prod_{j}(X -$
 $\beta_{j})$ contient le facteur $(X - \alpha_{i0})$, donc $P_{i}(\alpha_{i0}) = 0$; de même $Q_{j}$ et $R_{j}$ contiennent tous le facteur
-$(X - \alpha_{i0})$, donc s'annulent en $\alpha_{i0}$. Il reste $\lambda_{i} P_{i0}(\alpha_{i} ) = 0$ avec
-$P_{i0}(\alpha_{i0}) = \prod_{l/=i0}^{0}(\alpha_{i0} - \alpha_{l})\prod_{j=1}^{0 q}(\alpha_{i0} - \beta_{j})^{2} /= 0$
+$(X - \alpha_{i0})$, donc s'annulent en $\alpha_{i0}$. Il reste $\lambda_{i} P_{i0}(\alpha_{i0}) = 0$ avec
+$P_{i0}(\alpha_{i0}) = \prod_{l/=i0}^{0}(\alpha_{i0} - \alpha_{l})\prod_{j=1}^{q}(\alpha_{i0} - \beta_{j})^{2} /= 0$
 
 (les scalaires étant deux à deux distincts). Donc $\lambda_{i0} = 0$, et ceci pour tout $i_{0}$.
 Étape 2 : les $\nu_{j}$. (L) devient $\sum_{j}(\mu_{j}Q_{j} + \nu_{j}R_{j 2}) = 0$. Fixons $j_{0} \in \left[1,q\right]$ et évaluons en $\beta_{j0}$. Pour
@@ -1325,11 +1325,11 @@ $P = \prod_{i=1}^{p}(X - \alpha_{i})\prod_{j=1}^{q}(X - \beta_{j})^{2},$
 
 où $\alpha_{1},...,\alpha_{p}$ sont les racines simples et $\beta_{1},...,\beta_{q}$ les racines doubles, deux à deux distinctes. Comme
 $E /= \{0\}$, un polynôme constant non nul n'annule pas $u$; donc $deg P \geqslant 1$ et $(p,q) /= (0,0)$.
-(CaersgDuso'maupesnr-èetssdp **Q** eac **4Q** e **2** s **2**,s **2** o $E$)n.t $=$ sta $\bigoplus^{p}$ b $l^{i}e^{=}s^{1}$ p $Ea^{i}$ r $\oplus u\bigoplus^{q}$: $c^{j}e^{=}s^{1}$ o $Fn^{j}$ t adveescn $E$ o $y^{i}$ au $=$ x $k$ d $e$ e $r($ p $u$ ol$-$ yn $\alpha ô^{i}$ m $Ide^{E}$ s $)$ enet $u$, $Fq^{j}$ u $=$ i co $k$ m $er$ m $(u$ u$-$ ten $\beta t^{j}$ a $Id$ v $e^{E}$ c$)^{2}u$.
+(CaersgDuso'maupesnr-èetssdp **Q** eac **4Q** e **2** s **2**,s **2** o $E$)n.t $=$ sta $\bigoplus_{i=1}^{p}$ bles p $Ea^{i}$ r $\oplus u\bigoplus_{j=1}^{q}$: ce so $Fn^{j}$ t adveescn $E$ o $y^{i}$ au $=$ x $k$ d $e$ e $r($ p $u$ ol$-$ yn $\alpha ô^{i}$ m $Ide^{E}$ s $)$ enet $u$, $Fq^{j}$ u $=$ i co $k$ m $er$ m $(u$ u$-$ ten $\beta t^{j}$ a $Id$ v $e^{E}$ c$)^{2}u$.
 
 Découpage de $E_{i}$. Si $E_{i} /= \{0\}$, pour tout $x \in E_{i}$ on a $u(x) = \alpha_{i}x$ : l'endomorphisme induit est
-l'homothétie de rapport $\alpha$ , donc toute droite de $E_{i}$ est stable par $u$. En prenant une base $(v_{1},...,v_{d_{i}})$
-de $E_{i}$, on obtient $E_{i} = \bigoplus^{i d_{i}}_{l=1} Vect(v_{l})$, somme directe de droites stables par $u$.
+l'homothétie de rapport $\alpha_{i}$, donc toute droite de $E_{i}$ est stable par $u$. En prenant une base $(v_{1},...,v_{d_{i}})$
+de $E_{i}$, on obtient $E_{i} = \bigoplus_{l=1}^{d_{i}} Vect(v_{l})$, somme directe de droites stables par $u$.
 
 Découpage de $F_{j}$. Supposons $F_{j} /= \{0\}$ et notons $\theta_{j}$ l'endomorphisme de $F_{j}$ induit par $u-\beta_{j} Id_{E}$
 (bien défini car $F_{j}$ est stable par $u$, donc par $u - \beta_{j} Id_{E}$). Par définition de $F_{j}$, $\theta_{j}^{2} = 0$, c'est-àdire $\theta_{j} \in \mathcal{N}_{2}(F_{j})$. La question Q36, appliquée au $\mathbb{K}$-espace vectoriel $F_{j}$ (de dimension $\geqslant 1$) et à

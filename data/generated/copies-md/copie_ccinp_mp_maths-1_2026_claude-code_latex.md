@@ -196,7 +196,8 @@ le rayon de convergence est infini.
 
 Pour $t \in [-1,1]$ (et même pour tout $t$ réel) :
 
-$G_{X}(t) = \sum_{n=0}^{+\infty -\lambda}e \frac{\lambda^{n}}{n!} t^{n} = e\sum_{n=0}^{+\infty -\lambda} \frac{(\lambda t)^{n}}{n!} = e^{-\lambda} e^{\lambda t},$
+$+\infty +\infty$
+$G_{X}(t) = \sum_{n=0}^{-\lambda}e \frac{\lambda^{n}}{n!} t^{n} = e\sum_{n=0}^{-\lambda} \frac{(\lambda t)^{n}}{n!} = e^{-\lambda} e^{\lambda t},$
 
 la série exponentielle étant de rayon de convergence infini, ce qui légitime le calcul pour tout $t$. D'où
 
@@ -212,7 +213,7 @@ entière de l'exponentielle, ne répond qu'à la moitié de la question.
 ### Q7
 
 **Stratégie.** Sur $]-1,1[$, les deux séries entières $\sum P(X = n)t^{n}$ et $\sum P(Y = n)t^{n}$ convergent absolument : le théorème du produit de Cauchy s'applique et donne une série entière dont le coefficient
-d'indice $n$ est $\sum^{n}_{k=0} P(X = k)P(Y = n-k)$. Il reste à reconnaître dans ce coefficient $P(X +Y = n)$,
+d'indice $n$ est $\sum_{k=0}^{n} P(X = k)P(Y = n-k)$. Il reste à reconnaître dans ce coefficient $P(X +Y = n)$,
 ce qui se fait en deux temps : l'indépendance transforme le produit en probabilité d'une intersection,
 puis la décomposition de l'événement $(X + Y = n)$ en réunion disjointe finie permet de sommer.
 
@@ -266,7 +267,8 @@ $G_{Z}(t) = G_{X}(t)G_{Y} (t) = e^{\lambda(t-1)} e^{\mu(t-1)} = e^{(\lambda+\mu)
 
 Développons ce dernier membre en série entière :
 
-$e^{(\lambda+\mu)(t-1)} = e\sum_{n=0}^{+\infty -(\lambda+\mu)} \frac{(\lambda + \mu)^{n}}{n!} t^{n}.$
+$+\infty$
+$e^{(\lambda+\mu)(t-1)} = e\sum_{n=0}^{-(\lambda+\mu)} \frac{(\lambda + \mu)^{n}}{n!} t^{n}.$
 
 Ainsi les deux séries entières $\sum P(Z = n)t^{n}$ et $\sum^{-(\lambda+\mu)}e \frac{(\lambda+\mu)^{n}}{n!}t^{n}$ ont la même somme sur $]-1,1[$,
 donc sur un voisinage de $0$ : par unicité des coefficients d'un développement en série entière, elles
@@ -279,7 +281,7 @@ $\square$
 **Remarque.** Contrôle direct, sans fonction génératrice, par la formule de convolution obtenue au
 passage en Q7 : pour $n \in \mathbb{N}$,
 
-$P(Z = n) = \sum_{k=0}^{n -\lambda}e \frac{\lambda^{k}}{k!} e^{-\mu}\frac{\mu^{n-k}}{(n - k)!} = \frac{e^{-(\lambda+\mu)}}{n!} \sum_{k=0}^{n}\bigl(nk\bigr)\lambda^{k}\mu^{n-k} = e^{-(\lambda+\mu)}\frac{(\lambda + \mu)^{n}}{n!}$
+$P(Z = n) = \sum_{k=0}^{-\lambda}^{n}e \frac{\lambda^{k}}{k!} e^{-\mu}\frac{\mu^{n-k}}{(n - k)!} = \frac{e^{-(\lambda+\mu)}}{n!} \sum_{k=0}^{n}\bigl(nk\bigr)\lambda^{k}\mu^{n-k} = e^{-(\lambda+\mu)}\frac{(\lambda + \mu)^{n}}{n!}$
 
 par la formule du binôme de Newton. Les deux voies concordent.
 
@@ -581,7 +583,7 @@ $\frac{1}{1 + (x - n)^{2}}$ sont positifs, et
 
 $n^{2}f(x \pm n) = \frac{n^{2}}{1 + (x \pm n)^{2}} -_{n}-_{\rightarrow}--_{+}-_{\infty}\rightarrow 1,$ donc $f(x \pm n) n_{\rightarrow}\sim_{+\infty} \frac{1}{n^{2}}.$
 
-deux séries $\sum^{2}_{n\geqslant0} f(x + n)$ et $\sum_{n\geqslant1} f(x - n)$ convergent par équivalence de séries à termes positifs.
+deux séries $\sum_{n\geqslant0}^{2} f(x + n)$ et $\sum_{n\geqslant1} f(x - n)$ convergent par équivalence de séries à termes positifs.
 Comme $\sum1/n$ converge (série de Riemann d'exposant $2 > 1$) et que les termes sont positifs, les
 
 Donc $F(x)$ est bien définie pour tout $x \in \mathbb{R}$.
@@ -660,7 +662,7 @@ $2e^{-2\pi}$ près en valeur relative.
 ### Q17
 
 **Stratégie.** Écrire $c_{k}(F)$ comme l'intégrale sur $[0,1]$ de la série, intervertir somme et intégrale grâce
-à la convergence normale établie en Q16, puis recoller les intégrales $\int^{n+1}_{n}$ par la relation de Chasles.
+à la convergence normale établie en Q16, puis recoller les intégrales $\int_{n}^{n+1}$ par la relation de Chasles.
 Le facteur $e^{2i\pi kn} = 1$ est le point où la $1$-périodicité opère.
 
 **Rédaction.** Soit $k \in \mathbb{Z}$. La fonction $F$ est continue sur $\mathbb{R}$ (Q16) et $1$-périodique (Q15) : la définition
@@ -670,7 +672,7 @@ $c_{k}(F) = \int_{0}^{1} F(t)e^{-2i\pi kt} dt = \int_{0}^{1} \Bigl(\sum_{n=0}^{+
 
 Cqmuoéimmsmeonnett, $\vert e$ c $s^{-}$ o $u^{2}$ n $r^{i}t^{\pi}$ i $l^{k}$ n $e^{t}$ u $\vert$ se $=$ esg $1$ ms,uelrnest $[0$ m $[,01$ a$,]$ j $1$ o:$]$ r.alLetsieodnteshuédxoerèlsaémrQiee1sd6'divneatléfeognnrtactetiinoocnnosrteecropmnovueerràlgeetsnefrtomnnecotrdimo'nuasnlee $t$ m $\mapsto$ seénr $f$ tie, $(t$ dd $\pm$ oen $n$ fco$)e$ n $u^{-}$ c $n^{2}$ t $i^{i}$ i $f^{\pi}$ o $o^{k}$ n $r^{t}$ s-,
 
-uniformément convergente sur un segment s'applique (on peut aussi invoquer le théorème d'intégration terme à terme sur $I = [0,1]$, puisque $\sum_{n} \int^{1}_{0} \vert f(t \pm n)\vert dt \leqslant \sum_{n} \frac{1}{1+(n-1)^{2}} < +\infty$) :
+uniformément convergente sur un segment s'applique (on peut aussi invoquer le théorème d'intégration terme à terme sur $I = [0,1]$, puisque $\sum_{n} \int_{0}^{1} \vert f(t \pm n)\vert dt \leqslant \sum_{n} \frac{1}{1+(n-1)^{2}} < +\infty$) :
 
 $c_{k}(F) = \sum_{n=0 0}^{+\infty}\int^{1} f(t + n)e^{-2i\pi kt}dt + \sum_{n=1 0}^{+\infty}\int^{1} f(t - n)e^{-2i\pi kt}dt.$
 
@@ -685,7 +687,7 @@ $\int_{0}^{1} f(t - n)e^{-2i\pi kt}dt = \int_{-n}^{-n+1} f(s)e^{-2i\pi ks}ds.$
 
 Par ailleurs $s \mapsto f(s)e^{-2i\pi ks}$ est continue sur $\mathbb{R}$ et de module $\frac{1}{1 + s^{2}}$, intégrable sur $\mathbb{R}$ : l'inté-
 
-grale $\int^{+\infty}_{-\infty} f(s)e^{-2i\pi ks}ds$ converge absolument. Les sommes partielles se recollent par la relation de
+grale $\int_{-\infty}^{+\infty} f(s)e^{-2i\pi ks}ds$ converge absolument. Les sommes partielles se recollent par la relation de
 Chasles :
 $\sum_{n=0 n}^{N}\int^{n+1} f(s)e^{-2i\pi ks}ds = \int_{0}^{N+1} f(s)e^{-2i\pi ks}ds -_{N}-_{\rightarrow}--_{+}-_{\infty}\rightarrow \int_{0}^{+\infty} f(s)e^{-2i\pi ks}ds,$
 
@@ -853,7 +855,8 @@ réelle.
 
 **Rédaction.** D'après la Q21 et la Q19, pour tout $x \in \mathbb{R}$ :
 
-$F(x) = G(x) = \sum_{n=0}^{+\infty}\pi e^{-2\pi n}e^{2i\pi nx} + \sum_{n=1}^{+\infty}\pi e^{-2\pi n}e^{-2i\pi nx} = \pi + \pi \sum_{n=1}^{+\infty -2\pi n}e \bigl(e^{2i\pi nx} + e^{-2i\pi nx}\bigr),$
+$+\infty$
+$F(x) = G(x) = \sum_{n=0}^{+\infty}\pi e^{-2\pi n}e^{2i\pi nx} + \sum_{n=1}^{+\infty}\pi e^{-2\pi n}e^{-2i\pi nx} = \pi + \pi \sum_{n=1}^{-2\pi n}e \bigl(e^{2i\pi nx} + e^{-2i\pi nx}\bigr),$
 
 le terme $n = 0$ de la première série valant $\pi$ ; le regroupement des deux séries est licite car elles
 convergent toute $s_{-2}d_{\pi}$ eux (Q20). $2_{i\pi x} -_{2\pi n}\bigl( 2_{i\pi nx} -_{2i\pi nx}\bigr)$
@@ -885,9 +888,9 @@ $\square$
 est bien définie, strictement positive, et $1$-périodique — conforme aux Q15 et Q16.
 — Valeur en $0$. $F(0) = \pi\frac{1 - q^{2}}{(1 - q)^{2}} = \pi\frac{1 + q}{1 - q} = \pi \frac{e^{\pi} + e^{-\pi}}{e^{\pi} - e^{-\pi}}$ (après multiplication par $e^{\pi}$), c'est-à-dire
 
-$F(0) = \pi ch(\pi)/sh(\pi)$. On retrouve la formule classique $1 +\sum_{n=1 -3}^{+\infty}2 \frac{1}{1 + n^{2}} = \frac{\pi ch\pi}{sh\pi}$.
+$F(0) = \pi ch(\pi)/sh(\pi)$. On retrouve la formule classique $1 + 2\sum_{n=1}^{+\infty} \frac{1}{1 + n^{2}} = \frac{\pi ch\pi}{sh\pi}$.
 
-— A $\pi$ pr $\bigl($ mè $1$ sp, $+$ liatv $2$ ue $q$ dce $c$. $o$ u $s$ Cn $(2$ om $\pi$ ma $x$ mx$)$ ie $+$ m $q$ u $O$ m $=(q$ e $e^{2}n^{-})\bigr)^{2}x^{\pi}$: $\in$ e $F$ s $\mathbb{Z}$ tepsetettpuitrne(smdqeuinel'iomcroudnmrsetaednnet $x$ e $2$, $\in\cdot$ é $1$ g $0_{\frac{1}{2}}$ al $+$ e, $\mathbb{Z}$ àp. $\pi$ uis $=$ qu $ce_{0}(eF^{2\pi}) >$ à q $e^{6}$ ue $>$ lqu $4$ e $0$ s $0$)m, $F$ ill $($ iè $x$ m$)$ e $=$ s
+— A $\pi$ pr $\bigl($ mè $1$ sp, $+$ liatv $2$ ue $q$ dce $c$. $o$ u $s$ Cn $(2$ om $\pi$ ma $x$ mx$)$ ie $+$ m $q$ u $O$ m $=(q$ e $e^{2}n^{-})\bigr)^{2}x^{\pi}$: $\in$ e $F$ s $\mathbb{Z}$ tepsetettpuitrne(smdqeuinel'iomcroudnmrsetaednnet $x$ e $2$, $\in\cdot$ é $1$ g $0_{\frac{1}{2}}a^{-}$ l $+e^{3}$, $\mathbb{Z}$ àp. $\pi$ uis $=$ qu $ce_{0}(eF^{2\pi}) >$ à q $e^{6}$ ue $>$ lqu $4$ e $0$ s $0$)m, $F$ ill $($ iè $x$ m$)$ e $=$ s
 
 **Commentaire du correcteur.** Le regroupement en cosinus n'est pas cosmétique : il prépare la
 sommation géométrique et garantit que le résultat sera réel, ce qu'il doit être puisque $F$ est une

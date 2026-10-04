@@ -91,8 +91,8 @@ que grâce à la diagonalisabilité, qu'il faut donc citer (théorème spectral,
 forme quadratique associée en utilisant $J = u^{t}u$, qui la fait apparaître comme somme d'un carré
 scalaire et d'un carré de forme linéaire.
 **Rédaction.** $I_{n}$ et $J$ sont symétriques réelles, donc $I_{n}+J$ aussi. Soit $x = (x_{1},...,x_{n})^{t} \in \mathbb{R}^{n}$, non
-nul. Alors
-$tx(I_{n} + J)x =^{t}xx +^{t}x(u^{t}u)x = \Vert x\Vert^{2} + (^{t}ux)^{2} = \sum_{k=1}^{n 2}x_{k} + \Bigl(\sum_{k=1}^{n}x_{k}\Bigr)^{2}.$
+nul. Alors $n$
+$tx(I_{n} + J)x =^{t}xx +^{t}x(u^{t}u)x = \Vert x\Vert^{2} + (^{t}ux)^{2} = \sum_{k=1}^{2}x_{k} + \Bigl(\sum_{k=1}^{n}x_{k}\Bigr)^{2}.$
 
 Le premier terme $\Vert x\Vert^{2} > 0$ car $x /= 0$; le second terme est un carré, donc $\geq 0$. Par somme,
 
@@ -114,7 +114,7 @@ par les théorèmes usuels de régularité.
 Par somme, produit et composition de fonctions $\mathscr{C}^{\infty}$ (le carré et l'élévation au carré d'une somme
 sont polynomiales), la fonction
 
-$f(m) = \sum_{k=1}^{n 2}x_{k} + \Bigl(\sum_{k=1}^{n}x_{k}\Bigr)^{2} - \sum_{k=1}^{n}x_{k}$
+$f(m) = \sum_{k=1}^{2}^{n}x_{k} + \Bigl(\sum_{k=1}^{n}x_{k}\Bigr)^{2} - \sum_{k=1}^{n}x_{k}$
 
 est $\mathscr{C}^{\infty}$ sur $\mathbb{R}^{n}$, donc en particulier
 
@@ -126,9 +126,9 @@ nul besoin de calculer la moindre dérivée partielle à ce stade.
 
 **Question 4.1**
 
-**Stratégie.** Dérivation directe, terme à terme, en notant $S = \sum^{n}_{k=1} x_{k}$ pour alléger l'écriture —
+**Stratégie.** Dérivation directe, terme à terme, en notant $S = \sum_{k=1}^{n} x_{k}$ pour alléger l'écriture —
 cette notation sera systématique dans toute la suite de l'exercice.
-**Rédaction.** Notons $S = \sum^{n}_{k=1} x_{k}$, de sorte que $f(m) = \sum_{k} x_{k}^{2} + S^{2} - S$. Alors $\frac{\partial S}{\partial x_{1}} = 1$, donc
+**Rédaction.** Notons $S = \sum_{k=1}^{n} x_{k}$, de sorte que $f(m) = \sum_{k} x_{k}^{2} + S^{2} - S$. Alors $\frac{\partial S}{\partial x_{1}} = 1$, donc
 
 $\frac{\partial f}{\partial x_{1}}(m) = 2x_{1} + 2S - 1 \square$
 
@@ -262,8 +262,8 @@ tout $i$ et $S = \frac{n}{2n+2}$,
 
 $f(a) = n\Bigl(\frac{1}{2n + 2}\Bigr)^{2} +\Bigl(\frac{n}{2n + 2}\Bigr)^{2} - \frac{n}{2n + 2} = \frac{n + n^{2}}{4(n + 1)^{2}}-\frac{n}{2(n + 1)} = \frac{n}{4(n + 1)}-\frac{2n}{4(n + 1)} = -\frac{n}{4(n + 1)}.$
 
-$\{ \sum^{2}\}\{_{a} \} \{ \}_{S}\{_{2} \} \{ \}_{S}\{ \}$
-$i$
+$\{ \sum_{i}^{2}\}\{_{a} \} \{ \}_{S}\{_{2} \} \{ \}_{S}\{ \}$
+
 $f$ admet en $a$ un minimum global strict, de valeur $f(a) = -\frac{n}{4(n + 1)} \square$
 
 **Commentaire du correcteur.** Le raisonnement usuel « point critique + hessienne définie
@@ -424,7 +424,7 @@ $\forall n \geq 1, \forall x \in [-1,1], \vert u_{n}(x)\vert \leq k^{n-1}M$
 
 $\Vert u_{n}\Vert_{\infty,[-1,1]} =_{x\in}s_{[}u_{-}p_{1,1]}\vert u_{n}(x)\vert \leq k^{n-1}M.$
 
-La série numérique $\sum_{n \infty}_{n\geq1} k^{n-1}M$ est géométrique de raison $k \in]0,1[$, donc convergente. Par comparaison, $\sum_{n\geq1} \Vert u \Vert$ converge : la série de fonctions $\sum_{n\geq1} u_{n}$ converge normalement, donc uniformément, sur $[-1,1]$.
+La série numérique $\sum_{n\geq1} k^{n-1}M$ est géométrique de raison $k \in]0,1[$, donc convergente. Par comparaison, $\sum_{n\geq1} \Vert u_{n}\Vert_{\infty}$ converge : la série de fonctions $\sum_{n\geq1} u_{n}$ converge normalement, donc uniformément, sur $[-1,1]$.
 
 $\sum_{n\geq1}u_{n}$ converge uniformément sur $[-1,1] \square$
 
@@ -721,15 +721,14 @@ terme constant ni en $X^{2}$), ce qui réduit chaque calcul à la détermination
 
 **Stratégie.** Vérification des axiomes du produit scalaire : bilinéarité symétrique immédiate, positivité par positivité de l'intégrande, caractère défini par annulation d'une fonction continue positive
 sur un segment.
-**Rédaction.** L'application $(P,Q) \mapsto (P\vert Q) = \int^{1}_{-1}(1 - t^{2})P(t)Q(t)dt$ est :
+**Rédaction.** L'application $(P,Q) \mapsto (P\vert Q) = \int_{-1}^{1}(1 - t^{2})P(t)Q(t)dt$ est :
 
 bilinéaire : linéarité de l'intégrale en $P$ (à $Q$ fixé) et en $Q$ (à $P$ fixé), les applications $t \mapsto$
 $(1 - t^{2})P(t)Q(t)$ étant continues sur le segment $[-1,1]$ donc intégrables;
 symétrique : $(1 - t^{2})P(t)Q(t) =_{2} (1 - t^{2})Q(t_{2})P(t)$ pour tout $t$, donc $(P\vert Q) = (Q\vert P)$;
 
-d'oùpo $($ s $P$ it $\vert$ i $P$ ve$) =$: p $\int^{1}$ our $(t1\in-[t-_{2})1P,1(]t$,$)_{2}1d-tt\geq\geq0$; $0$ et $P(t) \geq 0$, donc l'intégrande de $(P\vert P)$ est $\geq 0$ sur $[-1,1]$,
+d'oùpo $($ s $P$ it $\vert$ i $P$ ve$) =$: p $\int_{-1}^{1}$ our $(t1\in-[t-_{2})1P,1(]t$,$)_{2}1d-tt\geq\geq0$; $0$ et $P(t) \geq 0$, donc l'intégrande de $(P\vert P)$ est $\geq 0$ sur $[-1,1]$,
 
-$-1$
 $[$ d$-$'i $1$ nd$,$ t $1$ éég$]$ fi,rndail'eeinnt:uésglulreapslpeuornsuuonlnlsese: $($ ge $P$ mll $\vert$ e $P$ ene$)$ stte $=$ dsto $0$ nn.uclLildeaesnuftorinqccueteisomengemn $t$ ten $\mapsto$ ntu)l.l $($ eP $1$ sou$-$ urr $t[t^{2}-)\in1P,](-1t])1^{2}$ ($,$ u $1$ en $[$ s,et $1$ fo$-$ cno $t$ n $c_{2}$ tti $>$ ionnu $0$ e,codenottnipcnuo $P$ sei $($ tp $t$ i$)$ o $v_{2}$ sei $=$ tsiuv $0$ er,
 
 i.e. $P(t) = 0$. Ainsi $P$ s'annule sur l'intervalle infini $] - 1,1[$ : un polynôme ayant une infinité de
@@ -813,7 +812,7 @@ résultats antérieurs qu'il faut citer explicitement, pas seulement réutiliser
 **Stratégie.** On décompose $S$ dans la base de $\mathbb{R}_{j-1}[X]$ fournie par la question 10, puis on utilise
 l'orthogonalité de la question 13.2 terme à terme.
 **Rédaction.** Soit $j \in \left[1,n\right]$ et $S \in \mathbb{R}_{j-1}[X]$. D'après la question 10 (appliquée à $k = j - 1$),
-$(Q_{0},...,Q_{j-1})$ est une base de $\mathbb{R}_{j-1}[X]$ : il existe des scalaires $\alpha_{0},...,\alpha_{j-1}$ tels que $S = \sum^{j-1}_{i=0} \alpha_{i}Q_{i}$.
+$(Q_{0},...,Q_{j-1})$ est une base de $\mathbb{R}_{j-1}[X]$ : il existe des scalaires $\alpha_{0},...,\alpha_{j-1}$ tels que $S = \sum_{i=0}^{j-1} \alpha_{i}Q_{i}$.
 Par bilinéarité du produit scalaire,
 
 $(S\vert Q_{j}) = \sum_{i=0}^{j-1}\alpha_{i} (Q_{i}\vert Q_{j}).$
@@ -874,21 +873,21 @@ il n'en manque donc aucune.
 
 **Question 3**
 
-**Stratégie.** On factorise $X^{11} - 1$ par $(X - 1)$ pour faire apparaître $\sum^{10}_{k=0} X^{k}$, puis on retire la
+**Stratégie.** On factorise $X^{11} - 1$ par $(X - 1)$ pour faire apparaître $\sum_{k=0}^{10} X^{k}$, puis on retire la
 racine $\omega_{0} = 1$ de la liste précédente; la non-réalité se lit sur l'argument $2k\pi/11$.
-**Rédaction.** Pour tout $X$ : $(X - 1)\sum_{11}^{10}_{k=0} X^{k} = X^{11} - 1$ (identité usuelle de factorisation, ou
-télescopage direct). Donc les racines de $X -1$ sont exactement $\{1\}\cup\{$ racines de $\sum_{10 k=0}^{10} X^{k}\}$, l'union
-étant disjointe si et seulement si $1$ n'est pas racine de $\sum_{k}X^{k}$ — ce qui est le cas car $\sum^{k=0} 1^{k} = 11 /= 0$.
-
+**Rédaction.** Pour tout $X$ : $(X - 1)\sum_{k=0}^{10} X^{k} = X^{11} - 1$ (identité usuelle de factorisation, ou
+télescopage direct). Donc les racines de $X^{11}-1$ sont exactement $\{1\}\cup\{$ racines de $\sum_{k=0}^{10} X^{k}\}$, l'union
+étant disjointe si et seulement si $1$ n'est pas racine de $\sum_{k}X^{k}$ — ce qui est le cas car $\sum_{k=0}^{10} 1^{k} = 11 /= 0$.
 D'après la question 2, les racines de $X^{11} - 1$ sont les $\omega = e^{2ik\pi/11}$, $k = 0,...,10$, et $\omega_{0} = 1$. Donc
 
-les racines de $\sum_{k=0}^{10 k}X$ sont $\omega_{k} = e^{2ik\pi/11}, k = 1,...,10$
+$10$
+les racines de $\sum_{k=0}^{k}X$ sont $\omega_{k} = e^{2ik\pi/11}, k = 1,...,10$
 
 (dix racines, simples, cohérent $a_{2}v_{i}e_{k}c_{\pi/}l_{1}e_{1}$ degré $10$ du polynôme). $\bigl( \bigr)$
 Aucune n'est réelle : $\omega_{k} = e$ est réel si et seulement si $sin \frac{2k\pi}{11} = 0$, i.e. $\frac{2k\pi}{11} \equiv 0 [\pi]$, i.e.
 d $11$ e $\vert112$. $k$.DCoonmc me $pgcd(2,11) = 1$, cela équivaut à $11 \vert k$. Pour $k \in \{1,...,10\}$, $k$ n'est jamais multiple
 
-aucune des dix racines de $\sum^{10}_{k=0} X^{k}$ n'est réelle $\square$
+aucune des dix racines de $\sum_{k=0}^{10} X^{k}$ n'est réelle $\square$
 
 **Commentaire du correcteur.** Le point technique est $pgcd(2,11) = 1$ (lemme de Gauss) qui
 pdeer $1$ m $1$ eptadremsiim $1,$ p$.$ l$.$ ifi$.,$ e $1$ r $01$. $1 \vert 2k$ en $11 \vert k$ : sans lui, on ne pourrait pas exclure directement les multiples
@@ -916,11 +915,13 @@ finie **S**, **t** d **r** o **a** n **t** c **ég** u **i** n **e.** p $S$ oly�
 
 don **R** c $P$ **éd** $(S$ **ac** $=$ **tio** $s$ **n**$)$ **.** $=$ S $o_{\frac{1}{11}}$ usplo'huyrptootuhtès $s$ e $\in$ en $\left[2$ ca$,1$ d $2$ r $\right]$ é.eP, $S$ arsudiétfilnaitloioinu,niforme sur $\left[2,12\right]$ (qui compte $11$ éléments),
 
-$G_{S}(t) = E(t^{S}) = \sum_{s=2}^{12}P(S = s)t^{s} = \frac{1}{11} \sum_{s=2}^{12 s}t ,$
+$12$
+$G_{S}(t) = E(t^{S}) = \sum_{s=2}^{12}P(S = s)t^{s} = \frac{1}{11} \sum_{s=2}^{s}t ,$
 
 somme finie de monômes : c'est bien une fonction polynomiale. En factorisant $t^{2}$ :
 
-$G_{S}(t) = \frac{t^{2}}{11} \sum_{k=0}^{10 k}t \square$
+$10$
+$G_{S}(t) = \frac{t^{2}}{11} \sum_{k=0}^{k}t \square$
 
 **Commentaire du correcteur.** La finitude du support de $S$ (question 4) est ce qui transforme
 la série génératrice, a priori une série entière, en un polynôme : c'est ce qu'il faut souligner, la
@@ -929,11 +930,11 @@ pas polynomiale.
 
 **Question 6**
 
-**Stratégie.** On factorise $G_{S}$ en un facteur $t^{2}$ (racine double en $0$) et le polynôme $\sum^{10}_{k=0} t^{k}$ dont
+**Stratégie.** On factorise $G_{S}$ en un facteur $t^{2}$ (racine double en $0$) et le polynôme $\sum_{k=0}^{10} t^{k}$ dont
 les racines ont été calculées en question 3.
-**Rédaction.** D'après la question 5, $G_{S}(t) = \frac{t^{2}}{11}\sum_{k}^{10}_{k=0} t^{k}$. Les racines de $G_{S}$ sont donc celles de $t^{2}$
+**Rédaction.** D'après la question 5, $G_{S}(t) = \frac{t^{2}}{11} \sum_{k=0}^{10} t^{k}$. Les racines de $G_{S}$ sont donc celles de $t^{2}$
 
-(à savoir $0$, avec multiplicité $2$) et celles de $\sum^{10}_{k=0} t$ , calculées en question 3 : $e^{2ik\pi/11}$, $k = 1,...,10$
+(à savoir $0$, avec multiplicité $2$) et celles de $\sum_{k=0}^{10} t^{k}$, calculées en question 3 : $e^{2ik\pi/11}$, $k = 1,...,10$
 (dix racines simples, non réelles). Donc
 
 les racines de $G_{S}$ dans $\mathbb{C}$ sont $0$ (double) et $e^{2ik\pi/11}, k = 1,...,10$ (simples)
@@ -948,7 +949,7 @@ $G_{S}$ est $0$ — c'est exactement ce fait, établi ici, qui armera la contrad
 cons **S** t **t** a **r** n **a** t **t**, **é** fa **g** c **ie** to**.** r $U$ isapbrleenpdarse $t$ s. valeurs dans $\left[1,6\right]$ : sa fonction génératrice est un polynôme sans terme
 
 non **R** n **é** u **d** lle **a**) **c**, **t** a **io** v **n** ec**.** Notons $pp_{k}==1$. $P$ A $(U$ lor $=$ s $k) > 0$ pour $k \in \left[1,6\right]$ (hypothèse : chaque face a une probabilité
-$\sum^{6}_{k=1} k$
+$\sum_{k=1}^{6} k$
 
 $G_{U}(t) = \sum_{k=1}^{6}p_{k}t^{k} = t\sum_{k=1}^{6}p_{k}t^{k-1} = tQ(t), Q(t) := \sum_{k=1}^{6}p_{k}t^{k-1} = p_{1}+p_{2}t+p_{3}t^{2}+p_{4}t^{3}+p_{5}t^{4}+p_{6}t^{5}.$
 
@@ -965,7 +966,7 @@ probabilité non nulle), et $Q(0) = p_{1} > 0$ (resp. $R(0) = q_{1} > 0$).
 **Question 8**
 
 **Stratégie.** $Q$ et $R$ sont de degré $5$, impair : la question préliminaire 1 s'applique directement.
-**Rédaction.** D'après la question 7, $Q(X) = \sum^{6}_{k=1} p_{k}X^{k-1}$ a pour coefficient de $X^{5}$ le réel $p_{6} > 0$
+**Rédaction.** D'après la question 7, $Q(X) = \sum_{k=1}^{6} p_{k}X^{k-1}$ a pour coefficient de $X^{5}$ le réel $p_{6} > 0$
 (hypothèse : chaque face du dé $U$ a une probabilité non nulle) : $Q$ est donc de degré exactement $5$,
 impair. D'après la question préliminaire 1, $Q$ possède au moins une racine réelle. De même, $R$ est
 de degré exactement $5$ (coefficient $q_{6} > 0$), donc possède au moins une racine réelle. Donc

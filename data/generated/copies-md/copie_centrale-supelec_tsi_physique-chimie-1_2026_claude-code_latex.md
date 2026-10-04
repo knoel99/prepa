@@ -130,9 +130,9 @@ mouvement. On l'exprime à partir de la pression, on intègre sur l'enfoncement,
 d'aire $S$ une force pressante dirigée vers le haut, $F\vec = p(\zeta)S \vec{e}_{z}$, où $p(\zeta)$ est la pression exercée par le
 sol. Le déplacement élémentaire de la pointe est $d\vec{r} = -d\zeta \vec{e}_{z}$ (elle descend). Le travail élémentaire
 vaut donc
-$\delta W = F\vec \cdot d\vec{r} = -p(\zeta)S d\zeta,$ d'où $W = -S \int_{0}^{e} p(\zeta)d\zeta = -S e \frac{1}{e} \int_{0 =q_{d}}^{e}p(\zeta)d\zeta .$
+$\delta W = F\vec \cdot d\vec{r} = -p(\zeta)S d\zeta,$ d'où $W = -S \int_{0}^{e} p(\zeta)d\zeta = -S e \frac{1}{e} \int_{0}^{e} p(\zeta)d\zeta .$
 
-$\{ \}\{ \}$
+$\{ =\}_{q}\{_{d} \}$
 
 Par définition, $q_{d}$ est la pression moyenne exercée par le sol sur la pointe au cours de l'enfoncement,
 c'est-à-dire exactement la moyenne ci-dessus. Donc

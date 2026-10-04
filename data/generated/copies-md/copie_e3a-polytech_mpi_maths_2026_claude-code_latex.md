@@ -69,7 +69,7 @@ seulement $\geq 0$) : c'est ce qui servira à la question 5.6.3 pour obtenir un 
 **Stratégie.** Il s'agit de recopier l'énoncé général de l'inégalité de Jensen pour une fonction
 convexe, sans démonstration (elle est de cours).
 **Rédaction.** Soit $\varphi$ une fonction convexe sur un intervalle $I$ de $\mathbb{R}$. Pour tout entier $m \geq 1$, tous
-réels $t_{1},...,t_{m} \in I$ et tous réels $\lambda_{1},...,\lambda_{m} \in [0,1]$ tels que $\sum^{m}_{i=1} \lambda_{i} = 1$, l'inégalité de convexité de
+réels $t_{1},...,t_{m} \in I$ et tous réels $\lambda_{1},...,\lambda_{m} \in [0,1]$ tels que $\sum_{i=1}^{m} \lambda_{i} = 1$, l'inégalité de convexité de
 Jensen s'écrit :
 $\varphi\Bigl(\sum_{i=1}^{m}\lambda_{i}t_{i}\Bigr) \leq \sum_{i=1}^{m}\lambda_{i} \varphi(t_{i})$
 
@@ -88,8 +88,9 @@ réutilisée à la question 5.6.3.
 
 **Stratégie.** $J$ étant la matrice « tout à $1$ », $J^{2}$ se calcule directement et fait apparaître un multiple
 de $J$ : c'est la voie la plus rapide vers un polynôme annulateur de degré $2$.
-**Rédaction.** Soit $p \geq 2$ et $J = (1) \in \mathscr{M} (\mathbb{R})$. Pour tous $i,j \in \left[1,p\right]$,
-$(J^{2})_{i,j} = \sum_{k=1}^{1\leq i,j\leq p p}J_{i,k}J_{k,j} =\sum_{k=1}^{p p}1 \times 1 = p = pJ_{i,j}.$
+**Rédaction.** Soit $p \geq 2$ et $J = (1)_{1\leq i,j\leq p} \in \mathscr{M}_{p}(\mathbb{R})$. Pour tous $i,j \in \left[1,p\right]$,
+
+$(J^{2})_{i,j} = \sum_{k=1}^{p}J_{i,k}J_{k,j} = \sum_{k=1}^{p}1 \times 1 = p = pJ_{i,j}.$
 
 Donc $J^{2} = pJ$, soit $J^{2}-pJ = 0_{p}$. Le polynôme $X^{2}-pX = X(X-p)$, de degré $2$, est donc annulateur
 de $J$.
@@ -140,7 +141,7 @@ valeurs propres.
 
 **Une expression de l'espérance de** $X$
 
-$n]$ O $0$ n$,$ f $1$ ofi $[i^{r}$ sxe(da $n$ evef $\geq$ ac,ç $2$ op,nu $r$ iis $\geq$ nqdu $3$ é'ipelensnt'aidegarinst,tdeue.nsPepoérpuorrbea $j$ ubv $\in$ ielia $\left[$ t $1$ élés$,$ a $r$ dt $\right]$ oe,si $X$ re $r$ àis $=r$ sur $1$ eésssudil't $\alpha$ uantesn $($ m'e $\alpha$ s $ê^{j}$ tm$)^{j}$ o $e^{\in}b^{\left[}$ é $t^{1}$ p $e^{,r}$ n $r^{\right]}$ euduevàepa,ruo $\sum^{r}$ cbu $a_{j}n_{=}$ b $e_{1}$ ili $x$ d $t_{j}$ éess $=(nx1^{j}$)é$)$, $p^{j}r^{\in}$ ré $e^{\left[}p^{1}u^{,}é^{r}v^{\right]}$ teés $\in$ e,
+$n]$ O $0$ n$,$ f $1$ ofi $[i^{r}$ sxe(da $n$ evef $\geq$ ac,ç $2$ op,nu $r$ iis $\geq$ nqdu $3$ é'ipelensnt'aidegarinst,tdeue.nsPepoérpuorrbea $j$ ubv $\in$ ielia $\left[$ t $1$ élés$,$ a $r$ dt $\right]$ oe,si $X$ re $r$ àis $=r$ sur $1$ eésssudil't $\alpha$ uantesn $($ m'e $\alpha$ s $ê^{j}$ tm$)^{j}$ o $e^{\in}b^{\left[}$ é $t^{1}$ p $e^{,r}$ n $r^{\right]}$ euduevàepa,ruo $\sum_{j=1}^{r}$ cbuanbeili $x$ d $t_{j}$ éess $=(nx1^{j}$)é$)$, $p^{j}r^{\in}$ ré $e^{\left[}p^{1}u^{,}é^{r}v^{\right]}$ teés $\in$ e,
 
 $j j$
 $X_{j} = 0$ sinon; et $X$ est le nombre de résultats jamais obtenus.
@@ -180,7 +181,7 @@ définitions.
 **Stratégie.** La linéarité de l'espérance permet de sommer les espérances des $X_{j}$ sans avoir besoin
 de leur indépendance mutuelle.
 **Rédaction.** Par linéarité de l'espérance (valable pour toute famille finie de variables aléatoires
-réelles, indépendantes ou non) appliquée à $X = \sum^{r}_{j=1} X_{j}$ (question 4.2), puis la question 4.1 :
+réelles, indépendantes ou non) appliquée à $X = \sum_{j=1}^{r} X_{j}$ (question 4.2), puis la question 4.1 :
 
 $\mathbb{E}(X) = \sum_{j=1}^{r}\mathbb{E}(X_{j}) = \sum_{j=1}^{r}(1 - x_{j})^{n}.$
 
@@ -195,7 +196,7 @@ l'espérance d'une somme.
 
 **Recherche du minimum de** $\mathbb{E}(X)$
 
-On cherche à minimiser $f : (x_{1},...,x_{r}) \mapsto \sum^{r}_{j=1}(1-x_{j})^{n}$ sous la contrainte $\forall k, x_{k} > 0$ et $\sum^{r}_{j=1} x_{j} =$
+On cherche à minimiser $f : (x_{1},...,x_{r}) \mapsto \sum_{j=1}^{r}(1-x_{j})^{n}$ sous la contrainte $\forall k, x_{k} > 0$ et $\sum_{j=1}^{r} x_{j} =$
 $1$, et l'on pose
 
 $U = \Bigl\{(x_{1},...,x_{r-1}) \in \mathbb{R}^{r-1} : \forall k \in \left[1,r - 1\right], x_{k} > 0$ et $\sum_{j=1}^{r-1}x_{j} < 1\Bigr\}.$
@@ -230,11 +231,11 @@ des fonctions continues (coordonnées, somme) : ouverture immédiate; le caract�
 majorant chaque coordonnée par $1$.
 $($ ti $x$ on$,$ **R**)$.$,$.$ **é** d$.$ **d**$,$ o **a** $x$ n **c** c **t** $\{$ **io** $x)n_{k}\mapsto$**.** $>$ O $0$ u $\}$ veerstt $x$. lP'ieomsutargc $k$ oen $\in$ rtéicn $\left[$ i $1$ up$,$ er $r$ o($-$ qliun $1$ eé $\right]$ a,direl'eal)'p,opdulovicnearctt $\{$ io$]0$ n$,+(xx\infty^{1}<,[.$:$.1.$ c $\},$'e $x$ es $s^{r}$ t $t^{-}$ u $u^{1})$ nn $\mapsto$ oouuvv $x$ e $e^{k}$ rrtte.sdt $U$ ece $\mathbb{R}$ os $n^{r}t^{-}$ tl $i^{1}$'ni.unDteee(rpsmercoêtmjieocen-,
 
-$1 r-1 \sum^{r-1}_{j=1} j \sum j$
+$1 r-1 \sum_{j=1}^{r-1} j \sum j$
 de ces $r$ ouverts (les $r - 1$ demi-espaces et l'ouvert de la somme), donc $U$ est un ouvert de $\mathbb{R}^{r-1}$.
 
 Borné. Soit $(x_{1},...,x_{r-1}) \in U$. Pour tout $k$, les autres coordonnées $x_{j}$ ( $j /= k$, $j \leq r - 1$) sont
-strictement positives, donc $x_{k} < x_{k} + \sum_{j/=k} x_{j} = \sum^{r-1}_{j=1} x_{j} < 1$. Avec $x_{k} > 0$, on obtient $0 < x_{k} < 1$
+strictement positives, donc $x_{k} < x_{k} + \sum_{j/=k} x_{j} = \sum_{j=1}^{r-1} x_{j} < 1$. Avec $x_{k} > 0$, on obtient $0 < x_{k} < 1$
 pour tout $k$, donc $U \subset]0,1[^{r-1}$ : $U$ est borné.
 
 $U$ est un ouvert borné de $\mathbb{R}^{r-1}$
@@ -247,10 +248,10 @@ prise isolément.
 
 **Question 5.3**
 
-**Stratégie.** On élimine $x_{r}$ grâce à la contrainte $\sum^{r}_{j=1} x_{j} = 1$ et on réinjecte dans $f$.
+**Stratégie.** On élimine $x_{r}$ grâce à la contrainte $\sum_{j=1}^{r} x_{j} = 1$ et on réinjecte dans $f$.
 
-**Rédaction.** Sur $U$, posons $x_{r} = 1-\sum_{r-1}^{r-1}_{j=1} x_{j}$ (qui appartient bien à $]0,1[$ puisque $\sum^{r-1}_{j=1} x_{j} \in]0,1[$
-sur $U$, d'après 5.2). Alors, pour $(x_{1},...,x ) \in U$,
+**Rédaction.** Sur $U$, posons $x_{r} = 1-\sum_{j=1}^{r-1} x_{j}$ (qui appartient bien à $]0,1[$ puisque $\sum_{j=1}^{r-1} x_{j} \in]0,1[$
+sur $U$, d'après 5.2). Alors, pour $(x_{1},...,x_{r-1}) \in U$,
 
 $h(x_{1},...,x_{r-1}) := \mathbb{E}(X) = \sum_{j=1}^{r-1}(1 - x_{j})^{n} + (1 - x_{r})^{n} = \sum_{j=1}^{r-1}(1 - x_{j})^{n} + \Bigl(\sum_{j=1}^{r-1}x_{j}\Bigr)^{n}.$
 
@@ -259,7 +260,7 @@ $h(x_{1},...,x_{r-1}) = \sum_{j=1}^{r-1}(1 - x_{j})^{n} + \Bigl(\sum_{j=1}^{r-1}
 $\square$
 
 **Commentaire du correcteur.** Ne pas oublier le terme d'indice $r$ : il ne disparaît pas, il se
-réexprime seulement en fonction des $r - 1$ autres variables via $1 - x_{r} = \sum^{r-1}_{j=1} x_{j}$.
+réexprime seulement en fonction des $r - 1$ autres variables via $1 - x_{r} = \sum_{j=1}^{r-1} x_{j}$.
 
 **Question 5.4**
 
@@ -267,7 +268,7 @@ réexprime seulement en fonction des $r - 1$ autres variables via $1 - x_{r} = \
 restriction de domaine) et d'applications affines : c'est immédiat.
 **Réda** $\surd$ **ction.** La fonction $t \mapsto t^{n}$ est polynomiale, donc de classe $C^{\infty}$ sur $\mathbb{R}$ — à la différence
 d $j$ e $\in t\left[1\mapsto,r-1t\right]$,olues $t$ a $\mapsto$ ppli $l$ c $n$ a $t$ t,ioenllse $(x$ ne$,.$ p$.$ o$.$ s$,$ e $x$ auc$)$ u $\mapsto$ ne $1$ c$-$ on $x$ diteiotn $(x$ de$,.$ s$.$ i$.$ g$,$ n $x$ e su$)$ r $\mapsto$ son argu $x$ mesnotn.tPaoffiunrecs,hdaqounec
-$1 r-1 j 1 r-1 \sum^{r-1}_{k=1} k$
+$1 r-1 j 1 r-1 \sum_{k=1}^{r-1} k$
 $C^{\infty}$ sur $\mathbb{R}^{r-1}$. Par composition de fonctions $C^{\infty}$, $h$, somme de $r$ termes tous $C^{\infty}$ sur $\mathbb{R}^{r-1}$, est de
 classe $C^{\infty}$ sur $\mathbb{R}^{r-1}$, donc en particulier de classe $C^{2}$ sur $U$.
 
@@ -284,7 +285,7 @@ entier.
 
 en $\bigl($ **Stra** $x$ **té** $\bigr)g_{n}$ **ie** (q**.** uOindédpéernivde dteermtoeusàlteesrm $x$ e) lcaonsotrmibmueendtéfiàn $\partial$ is $h$ s$/$ a $\partial$ n $x$ t $h$. ; seul le terme en $x_{j}$ isolé et le terme
 $\sum k i j$
-**Rédaction.** Notons $s = \sum^{r-1}_{k=1} x_{k}$. Pour $j \in \left[1,r - 1\right]$ et $m = (x_{1},...,x_{r-1}) \in U$,
+**Rédaction.** Notons $s = \sum_{k=1}^{r-1} x_{k}$. Pour $j \in \left[1,r - 1\right]$ et $m = (x_{1},...,x_{r-1}) \in U$,
 
 $\frac{\partial h}{\partial x_{j}}(m) = -n(1 - x_{j})^{n-1} + ns^{n-1} = n\Bigl[s^{n-1} - (1 - x_{j})^{n-1}\Bigr].$
 
@@ -308,7 +309,7 @@ injective sur $\mathbb{R}_{+}$. Ainsi, $\nabla h(m) = 0$ équivaut à
 
 $\forall j \in \left[1,r - 1\right], (1 - x_{j})^{n-1} = s^{n-1} \Leftarrow\Rightarrow 1 - x_{j} = s.$
 
-Tv $(r$ éor$-$ uifis $1$ el$)$ e $c$ bs,ie $x$ en $t^{j} 1s$ ( $j-=\in c(\left[r=1-,sr1=-)/1(rr\right]=$)$-$ s $1$ o $1$ n$)-c$ t $1$ dd$/$ oo $r$ nnnc $=$ eé $1$ g $1$ a$-=$ ux $xrc$ à,pusoonuietrv $c$ cah $=$ laequ $1$ ur$/$ e $r$ c.o $j$ mR:émcc'uiepsnrteouq $c$ nu $=$ epmo $1$ ei$-$ nntt $s$,c. $x$ rA $i_{1}$ til $=$ qours $\cdot$ e $\cdot$, $s\cdot$ e $==$ t l $x\sum_{r-1}^{r-1}$ e $s^{k}e^{=}u^{1}$ l $=$. $x^{k}1/=r$
+Tv $(r$ éor$-$ uifis $1$ el$)$ e $c$ bs,ie $x$ en $t^{j} 1s$ ( $j-=\in c(\left[r=1-,sr1=-)/1(rr\right]=$)$-$ s $1$ o $1$ n$)-c$ t $1$ dd$/$ oo $r$ nnnc $=$ eé $1$ g $1$ a$-=$ ux $xrc$ à,pusoonuietrv $c$ cah $=$ laequ $1$ ur$/$ e $r$ c.o $j$ mR:émcc'uiepsnrteouq $c$ nu $=$ epmo $1$ ei$-$ nntt $s$,c. $x$ rA $i_{1}$ til $=$ qours $\cdot$ e $\cdot$, $s\cdot$ e $==$ t l $x\sum_{k=1}^{r-1}e_{r}s_{-}e_{1}$ ul $=$. $x^{k}1/=r$
 
 $\frac{j}{\Bigl( \Bigr) r_{-1}}$
 $b = \frac{1}{r},..., \frac{1}{r} \in \mathbb{R}$ est l'unique point critique de $h$ sur $U$
@@ -323,7 +324,7 @@ silence.
 **Stratégie.** On dérive une seconde fois l'expression de $\partial h/\partial x_{j}$ obtenue en 5.5.1; la structure de
 la matrice hessienne va faire apparaître exactement la matrice $I_{r-1} + J_{r-1}$ de la question 3 — c'est
 l'articulation de tout l'exercice.
-**Rédaction.** En dérivant $\frac{\partial h}{\partial x_{j}} = ns^{n-1} - n(1 - x_{j})^{n-1}$ (avec $s = \sum^{r-1}_{k=1} x_{k}$) par rapport à $x_{i}$ :
+**Rédaction.** En dérivant $\frac{\partial h}{\partial x_{j}} = ns^{n-1} - n(1 - x_{j})^{n-1}$ (avec $s = \sum_{k=1}^{r-1} x_{k}$) par rapport à $x_{i}$ :
 
 $\frac{\partial^{2}h}{\partial x_{i}\partial x_{j}}(m) = n(n - 1)s^{n-2} + n(n - 1)(1 - x_{j})^{n-2} \delta_{i,j},$
 
@@ -369,11 +370,11 @@ comme telle est un gain de temps décisif.
 **Stratégie.** On applique l'inégalité de Jensen (question 2) à $\varphi : t \mapsto t^{n}$ (convexe stricte sur $]0,1[$,
 question 1), avec des poids égaux $1/r$ et les points $u_{j} = 1 - x_{j} \in]0,1[$ : cela donne directement une
 minoration globale de $\mathbb{E}(X)$, avec égalité si et seulement si tous les $u_{j}$ (donc tous les $x_{j}$) sont égaux.
-**Rédaction.** Soit $(x_{1},...,x_{r}) \in]0,1[^{r}$ avec $\sum^{r}_{j=1} x_{j} = 1$. Posons $u_{j} = 1 - x_{j} \in]0,1[$ pour tout $j$.
-D'après la question 2 (Jensen, appliquée avec $m = r$, $\lambda = 1/r$, $t_{j} = u_{j}$) :
-$\Bigl(\frac{1}{r} \sum_{j=1}^{r}u_{j}\Bigr)^{n} \leq \frac{1}{r} \sum_{j=1}^{j r n}u_{j} .$
+**Rédaction.** Soit $(x_{1},...,x_{r}) \in]0,1[^{r}$ avec $\sum_{j=1}^{r} x_{j} = 1$. Posons $u_{j} = 1 - x_{j} \in]0,1[$ pour tout $j$.
+D'après la question 2 (Jensen, appliquée avec $m = r$, $\lambda_{j} = 1/r$, $t_{j} = u_{j}$) :
+$\Bigl(\frac{1}{r} \sum_{j=1}^{r}u_{j}\Bigr)^{n} \leq \frac{1}{r} \sum_{j=1}^{n}^{r}u_{j} .$
 
-Or $\sum^{r}_{j=1} u_{j} = \sum^{r}_{j=1}(1 - x_{j}) = r - \sum^{r}_{j=1} x_{j} = r - 1$. D'où
+Or $\sum_{j=1}^{r} u_{j} = \sum_{j=1}^{r}(1 - x_{j}) = r - \sum_{j=1}^{r} x_{j} = r - 1$. D'où
 
 $\Bigl(\frac{r - 1}{r}\Bigr)^{n} \leq \frac{1}{r} \sum_{j=1}^{r}(1 - x_{j})^{n} = \frac{1}{r} \mathbb{E}(X),$
 
@@ -405,7 +406,7 @@ pas : le second, plus fort, confirme et prolonge le premier.
 **Rédaction.** Pour $x \in \mathbb{R}$, la série de Riemann $\sum_{n\geq1} \frac{1}{n^{x}}$ converge si et seulement si $x > 1$ (elle
 
 diverge pour $x \leq 1$, en particulier au sens grossier pour $x \leq 0$ et vers $+\infty$ par comparaison à
-l'intégrale de $t \mapsto t^{-x}$ pour $0 < x \leq 1$). Lorsque $x > 1$, on note $\zeta(x) = \sum^{+\infty}_{n=1} \frac{1}{n^{x}}$ sa somme.
+l'intégrale de $t \mapsto t^{-x}$ pour $0 < x \leq 1$). Lorsque $x > 1$, on note $\zeta(x) = \sum_{n=1}^{+\infty} \frac{1}{n^{x}}$ sa somme.
 
 $\sum_{n\geq1} \frac{1}{n^{x}}$ converge $\Leftarrow\Rightarrow x > 1$
 
@@ -418,7 +419,8 @@ précise) : seule la valeur du seuil ( $x = 1$, exclu) compte ici.
 
 **Rédaction.** La série entière $\sum_{n\geq0} t^{n}$ converge si et seulement si $\vert t\vert < 1$, c'est-à-dire sur l'intervalle ouvert $] - 1,1[$ (rayon de convergence $1$), et sa somme y vaut $\frac{1}{1 - t}$ :
 
-$\forall t \in] - 1,1[, \sum_{n=0}^{+\infty n}t = \frac{1}{1 - t}$
+$+\infty$
+$\forall t \in] - 1,1[, \sum_{n=0}^{n}t = \frac{1}{1 - t}$
 
 $\square$
 
@@ -459,7 +461,7 @@ Or, à $x$ fixé, $\frac{2x}{x^{2} - n^{2}} \sim \frac{-2x}{n^{2}}$, terme gén�
 de séries à termes de signe constant pour $\Bigl(n$ assez grand (o $\Bigr)$ u directement par équivalence de séries
 absolument convergentes), la série $\sum_{n\geq1} \frac{1}{x - n} + \frac{1}{x + n}$ converge absolument. Ainsi $E_{1}(x) =$
 
-$\frac{1}{x} + \sum^{+\infty}_{n=1} \Bigl(\frac{1}{x - n} + \frac{1}{x + n}\Bigr)$ existe pour tout $x \in \mathbb{R} \backslash \mathbb{Z}$.
+$\frac{1}{x} + \sum_{n=1}^{+\infty} \Bigl(\frac{1}{x - n} + \frac{1}{x + n}\Bigr)$ existe pour tout $x \in \mathbb{R} \backslash \mathbb{Z}$.
 
 $\frac{1}{x - n} + \frac{1}{x + n} = \frac{2x}{x^{2} - n^{2}} = O\Bigl(\frac{1}{n^{2}}\Bigr) =\Rightarrow E_{1}(x)$ existe $\forall x \in \mathbb{R} \backslash \mathbb{Z}$
 
@@ -511,7 +513,7 @@ de celle déjà réglée en 4.1.
 **Question 5.1**
 
 **Stratégie** $\Bigl($**.** La périodicité s'é $\Bigr)$ tablit sur les sommes partielles symétriques $S_{N}(x) =$
-$\frac{1}{x^{k}} + \sum^{N}_{n=1} \frac{1}{(x - n)^{k}} + \frac{1}{(x + n)^{k}}$ — c'est la seule manipulation légitime tant que $k = 1$
+$\frac{1}{x^{k}} + \sum_{n=1}^{N} \frac{1}{(x - n)^{k}} + \frac{1}{(x + n)^{k}}$ — c'est la seule manipulation légitime tant que $k = 1$
 
 (où les séries séparées divergent); un décalage d'indice fait apparaître deux termes de bord qui
 s'annulent à la limite.
@@ -524,13 +526,13 @@ $S_{N}(x) = \frac{1}{x^{k}} + \sum_{n=1}^{N}\Bigl(\frac{1}{(x - n)^{k}} + \frac{
 $S_{N}(x + 1) = \frac{1}{(x + 1)^{k}} + \sum_{n=1}^{N} \frac{1}{(x + 1 - n)^{k}} + \sum_{n=1}^{N} \frac{1}{(x + 1 + n)^{k}}.$
 
 Dans la première somme, le changement d'indice $m = n - 1$ (bijection $\left[1,N\right] \rightarrow \left[0,N - 1\right]$)
-donne $\sum^{N}_{n=1} \frac{1}{(x + 1 - n)^{k}} = \sum^{N-1}_{m=0} \frac{1}{(x - m)^{k}} = \frac{1}{x^{k}} + \sum^{N-1}_{m=1} \frac{1}{(x - m)^{k}} = \frac{1}{x^{k}} + \sum^{N}_{m=1} \frac{1}{(x - m)^{k}} -$
+donne $\sum_{n=1}^{N} \frac{1}{(x + 1 - n)^{k}} = \sum_{m=0}^{N-1} \frac{1}{(x - m)^{k}} = \frac{1}{x^{k}} + \sum_{m=1}^{N-1} \frac{1}{(x - m)^{k}} = \frac{1}{x^{k}} + \sum_{m=1}^{N} \frac{1}{(x - m)^{k}} -$
 
-$\frac{1}{(x - N)^{k}}$. Dans la seconde, $m = n + 1$ (bijection $\left[1,N\right] \rightarrow \left[2,N + 1\right]$) donne $\sum^{N}_{n=1} \frac{1}{(x + 1 + n)^{k}} =$
+$\frac{1}{(x - N)^{k}}$. Dans la seconde, $m = n + 1$ (bijection $\left[1,N\right] \rightarrow \left[2,N + 1\right]$) donne $\sum_{n=1}^{N} \frac{1}{(x + 1 + n)^{k}} =$
 
-$\sum^{N+1}_{m=2} \frac{1}{(x + m)^{k}} = \sum_{k}^{N}_{m=1} \frac{1}{(x + m)^{k}} - \frac{1}{(x + 1)^{k}} + \frac{1}{(x + N + 1)^{k}}$. En sommant ces deux réécritures
+$\sum_{m=2}^{N+1} \frac{1}{(x + m)^{k}} = \sum_{m=1}^{N} \frac{1}{(x + m)^{k}} - \frac{1}{(x + 1)^{k}} + \frac{1}{(x + N + 1)^{k}}$. En sommant ces deux réécritures
 
-et le terme $1/(x + 1)$ :
+et le terme $1/(x + 1)^{k}$ :
 
 $S_{N}(x+1) = \frac{1}{x^{k}}+\sum_{m=1}^{N}\Bigl(\frac{1}{(x - m)^{k}}+\frac{1}{(x + m)^{k}}\Bigr)-\frac{1}{(x - N)^{k}}+\frac{1}{(x + N + 1)^{k}} = S_{N}(x)-\frac{1}{(x - N)^{k}}+\frac{1}{(x + N + 1)^{k}}.$
 
@@ -541,7 +543,7 @@ $k k$
 $\forall k \in \mathbb{N}^{\ast}, \forall x \in \mathbb{R} \backslash \mathbb{Z}, E_{k}(x + 1) = E_{k}(x)$
 
 $\square$
-**Commentaire du correcteur.** L'erreur à ne pas commettre est de scinder $\sum^{N}_{n=1} 1/(x+1-n)^{k}$
+**Commentaire du correcteur.** L'erreur à ne pas commettre est de scinder $\sum_{n=1}^{N} 1/(x+1-n)^{k}$
 en deux séries infinies séparées avant de passer à la limite : pour $k = 1$, ces séries séparées divergent,
 
 et l'argument ne serait valable que sur des sommes partielles finies, exactement comme rédigé cidessus. Pour $k \geq 2$, la convergence absolue (question 4.1) permettrait un raccourci (réindexation
@@ -591,7 +593,7 @@ malement, donc uniformément, sur tout compact de $\mathbb{R} \backslash \mathbb
 terme (série de fonctions $C^{1}$, convergeant simplement — questions 3–4.2 — dont la série des dérivées
 converge normalement sur tout compact), $E_{k}$ est de classe $C^{1}$ sur $\mathbb{R} \backslash \mathbb{Z}$ et
 
-$E_{k}^{\prime}(x) = -k x^{-(k+1)} + \sum_{n=1}^{+\infty \prime}u_{n}(x) = -k\Bigl[\frac{1}{x^{k+1}} + \sum_{n=1}^{+\infty}\Bigl(\frac{1}{(x - n)^{k+1}} + \frac{1}{(x + n)^{k+1}}\Bigr)\Bigr] = -k E_{k+1}(x).$
+$E_{k}^{\prime}(x) = -k x^{-(k+1)} + \sum_{n=1}^{\prime}^{+\infty}u_{n}(x) = -k\Bigl[\frac{1}{x^{k+1}} + \sum_{n=1}^{+\infty}\Bigl(\frac{1}{(x - n)^{k+1}} + \frac{1}{(x + n)^{k+1}}\Bigr)\Bigr] = -k E_{k+1}(x).$
 
 $\forall x \in \mathbb{R} \backslash \mathbb{Z}, E_{k}^{\prime}(x) = -k E_{k+1}(x)$
 $\square$
@@ -706,7 +708,8 @@ $\frac{1}{x} - E_{1}(x) = \sum_{n=1 s=1}^{+\infty +\infty}\sum a_{n,s}, a_{n,s} 
 
 Vérification de la sommabilité de la famille $(a_{n,s})_{n\geq1,s\geq1}$. Pour $s \geq 1$ fixé, $\sum_{n=1}^{+\infty}\vert a_{n,s}\vert =$
 
-$2\vert x\vert\sum_{n=1}^{+\infty 2s-1} \frac{1}{n^{2s}} = 2\vert x\vert^{2s-1}\zeta(2s)$ (série convergente car $2s \geq 2 > 1$, question 1). Comme $\zeta$
+$+\infty$
+$2\vert x\vert\sum_{n=1}^{2s-1} \frac{1}{n^{2s}} = 2\vert x\vert^{2s-1}\zeta(2s)$ (série convergente car $2s \geq 2 > 1$, question 1). Comme $\zeta$
 
 est décroissante sur $]1,+\infty[$ (chaque terme $1/n^{2s}$ décroît quand $2s$ croît, pour $n \geq 2$), $\zeta(2s) \leq \zeta(2)$
 pour tout $s \geq 1$. Donc
@@ -720,7 +723,8 @@ $\sum_{n} \sum_{s} a_{n,s}$ et $\sum_{s} \sum_{n} a_{n,s}$ existent et sont éga
 (théorème de Fubini pour les séries doubles / sommation par paquets). Les hypothèses étant
 vérifiées ci-dessus, on peut donc intervertir l'ordre de sommation :
 
-$\frac{1}{x} - E_{1}(x) = \sum_{s=1 n=1}^{+\infty +\infty}\sum a_{n,s} = \sum_{s=1}^{+\infty}2x\sum_{n=1}^{+\infty 2s-1} \frac{1}{n^{2s}} = 2\sum_{s=1}^{+\infty}\zeta(2s)x^{2s-1}.$
+$\frac{1}{x} - E_{1}(x) = \sum_{s=1 n=1}^{+\infty +\infty}\sum a_{n,s} = \sum_{s=1}^{+\infty}2x\sum_{n=1}^{2s-1} \frac{1}{n^{2s}} = 2\sum_{s=1}^{+\infty}\zeta(2s)x^{2s-1}.$
+$+\infty$
 
 D'où, pour $x \in] - 1,1[$, $x /= 0$ :
 
@@ -732,7 +736,7 @@ $\square$
 est d'intervertir les deux sommes de la question 8 sans justification, ce qui donne le bon résultat
 par chance mais ne rapporte rien sans la vérification de sommabilité. Le point technique fin est de
 majorer $\zeta(2s)$ uniformément en $s \geq 1$ (par $\zeta(2)$) avant de sommer en $s$ : sans cette majoration, la
-c(coanlvceurlgdenescededuex $\sum m_{s}$ em $\vert x$ b $\vert^{2}r^{s}e^{-}s^{1}$ p $\zeta($ o $2$ u $s$ r$)$ urneestvearaleituràdéeta $x$ bfilixréseé,psaormémmeenstt.rUonnqeuvéeésrifiàcuantiognrannudmréarnigq)uecodnifirercmtee
+c(coanlvceurlgdenescededuex $\sum_{s}$ mem $\vert x$ b $\vert^{2}r^{s}e^{-}s^{1}$ p $\zeta($ o $2$ u $s$ r$)$ urneestvearaleituràdéeta $x$ bfilixréseé,psaormémmeenstt.rUonnqeuvéeésrifiàcuantiognrannudmréarnigq)uecodnifirercmtee
 
 l'identité obtenue.
 
@@ -744,7 +748,7 @@ $(k-1)$
 
 entière, à l'intérieur de son rayon de convergence, est licite à tout ordre.
 
-$1\zeta($ q $2$ u $s$ **R**$)a_{1}$ **é** $n_{/}$ **d** $d_{(2}a_{s}s_{-}$ **c** $\rightarrow t_{1}i_{)}$ **o** $\rightarrow+$ **n.** $\infty$ L $1$,a(ceshtéarpiqeaureenlttaeièrrrmèege $\sum$ le $d^{s}$ e $d^{\geq}$ e $l^{1}$ a $\zeta$ Cs $($ aé $2$ ur $s$ ic$)$ eh $x$ d $y^{2s}é^{-}$ lfi $e^{1}$ nirasasuyaonnntrad $\zeta$ y $($ eo $2$ nc $s$ o$)$ dnaevuce-ordgneevlnàecrdgeeudnpecere $R$ m $\zeta$ i $\geq$ e $($ r $21s$ t$)$ e: $x$ n $e_{2}$ d $n_{s-}$ e $v_{1}$ fferevsta $0\zeta$ u) $($ t, $2s1$ d$)$ o( $\rightarrow$ nlac
+$1\zeta($ q $2$ u $s$ **R**$)a_{1}$ **é** $n_{/}$ **d** $d_{(2}a_{s}s_{-}$ **c** $\rightarrow t_{1}i_{)}$ **o** $\rightarrow+$ **n.** $\infty$ L $1$,a(ceshtéarpiqeaureenlttaeièrrrmèege $\sum_{s\geq1}$ lededela $\zeta$ Cs $($ aé $2$ ur $s$ ic$)$ eh $x$ d $y^{2s}é^{-}$ lfi $e^{1}$ nirasasuyaonnntrad $\zeta$ y $($ eo $2$ nc $s$ o$)$ dnaevuce-ordgneevlnàecrdgeeudnpecere $R$ m $\zeta$ i $\geq$ e $($ r $21s$ t$)$ e: $x$ n $e_{2}$ d $n_{s-}$ e $v_{1}$ fferevsta $0\zeta$ u) $($ t, $2s1$ d$)$ o( $\rightarrow$ nlac
 
 $\sum$
 convergence sur $] - 1,1[$ tout entier, déjà utilisée à la question 9, le confirme). Une série entière est
@@ -769,11 +773,11 @@ $(k-1)$
 
 $E_{k}(x) = \frac{(-1)^{k-1}}{(k - 1)!}\Bigl[(-1)^{k-1}(k - 1)!x^{-k} - 2(k - 1)!\sum_{s\geq1}\zeta(2s)\bigl(2ks--11\bigr)x^{2s-k}\Bigr]$
 
-$= x^{-k} - 2(-1)\sum_{s=1 k}^{+\infty k-1}\zeta(2s)\bigl(2ks--11\bigr)x^{2s-k} = \frac{1}{x^{k}} + 2(-1)\sum_{s=1}^{+\infty k}\bigl(2ks--11\bigr)\zeta(2s)x^{2s-k}$
+$= x^{-k} - 2(-1)\sum_{s=1}^{k-1}^{+\infty}\zeta(2s)\bigl(2ks--11\bigr)x^{2s-k} = \frac{1}{x^{k}} + 2(-1)\sum_{s=1}^{k}^{+\infty}\bigl(2ks--11\bigr)\zeta(2s)x^{2s-k}$
 
-(en utilisant $-(-1)^{k-1} = (-1)$ ). Soit finalement :
+(en utilisant $-(-1)^{k-1} = (-1)^{k}$). Soit finalement :
 
-$\forall k \in \mathbb{N}^{\ast}, \forall x \in] - 1,1[\backslash\{0\}, E_{k}(x) = \frac{1}{x^{k}} + 2(-1)\sum_{s=1}^{+\infty k}\bigl(2ks--11\bigr)\zeta(2s)x^{2s-k}$
+$\forall k \in \mathbb{N}^{\ast}, \forall x \in] - 1,1[\backslash\{0\}, E_{k}(x) = \frac{1}{x^{k}} + 2(-1)\sum_{s=1}^{k}^{+\infty}\bigl(2ks--11\bigr)\zeta(2s)x^{2s-k}$
 
 $\square$
 pstarsic **C** ctoe **o** ms **m** me **m** éntti **e** qi **n** nu **t** feé **a** r: **i** i **r** ee **e** ullre **d** àe **u** n $k$ c **c** o$-$ **o** d **r** $1$ e **re** ee **c** xst **t** a **e** cn **u** tue **r** lml**.** ee.LnUatncleotnefavstietnntquiuomenélr $\bigl($ a $i^{m}q^{p}$ du $\bigr)$ éer $=$ i(vpé $0$ aers $($ ie $k$ x $p-$ em $>1$ p$)$ l- $m$ eièm $k$ foe $=$ udr $2$ n'ui:enlapmaforonrlmô'émunleoendrceeéddnoen'genrséet
@@ -883,12 +887,12 @@ $x_{n} = 0$ (car $a_{1} /= 0$), et la dernière ligne devient une unique équati
 coordonnées.
 sa'uétcor **R** mit **é** a **d** $at_{i}$ **a** i $x$ q $c_{n}$ u **t** e **i** $=$ **o** m **n** e $0$**.** n.tSCsooaimttism $x$ faei $=$ t $ae_{1}$ s $($,$/=xq^{1}$ u $0,$ e$.$,$.a$ c$.$ e$,$ ls $x$ a $o^{n}$ iit$)$ mnp $\in$ uols $\mathbb{R}$ oe $u^{n}x$. $n_{n}$ oP $=$ no)u. $0$ rL( $i$ adèd $\in$ ser $i\left[$ n $1=$ i$,$ èr $n1$ e;$-$ lilge $1$ ns $\right]$ e,asul'atérce $i$ rs-iitèlimgneesli,g $ai$ ne $\geq x$ d $2+$ e, $a$ s $M$ on $xx$ t a $==$ lor $00$ s,
 
-$i \sum^{n-1}_{j=1} j j n n$
-soit, avec $x_{n} = 0$ : $\sum^{n-1}_{j=1} a_{j}x_{j} = 0$. Donc
+$i \sum_{j=1}^{n-1} j j n n$
+soit, avec $x_{n} = 0$ : $\sum_{j=1}^{n-1} a_{j}x_{j} = 0$. Donc
 
 $kerM = \Bigl\{x \in \mathbb{R}^{n} : x_{n} = 0, \sum_{j=1}^{n-1}a_{j}x_{j} = 0\Bigr\}.$
 
-Puisque $a_{1} /= 0$, on paramètre par $x_{2},...,x_{n-1}$ libres et $x_{1} = -\frac{1}{a_{1}} \sum^{n-1}_{j=2} a_{j}x_{j}$ : une base de $kerM$
+Puisque $a_{1} /= 0$, on paramètre par $x_{2},...,x_{n-1}$ libres et $x_{1} = -\frac{1}{a_{1}} \sum_{j=2}^{n-1} a_{j}x_{j}$ : une base de $kerM$
 
 (de dimension $n - 2$, conforme à la question 1.3) est donnée par les $n - 2$ vecteurs
 $v_{k} = -\frac{a_{k}}{a_{1}} e_{1} + e_{k} (k = 2,...,n - 1),$
@@ -916,22 +920,24 @@ $i n i$
 $x_{i} = \frac{a_{i}x_{n}}{\lambda} (i = 1,...,n - 1).$
 
 Si $x_{n} = 0$, alors tous les $x_{i}$ ( $i < n$) seraient nuls aussi d'après cette relation, donc $X = 0$, exclu.
-Donc $x_{n} /= 0$. La dernière ligne de $MX = \lambda X$ s'écrit $\sum^{n-1}_{j=1} a_{j}x_{j} + a_{n}x_{n} = \lambda x_{n}$ ; en substituant
+Donc $x_{n} /= 0$. La dernière ligne de $MX = \lambda X$ s'écrit $\sum_{j=1}^{n-1} a_{j}x_{j} + a_{n}x_{n} = \lambda x_{n}$ ; en substituant
 $x_{j} = a_{j}x_{n}/\lambda$ :
 
-$\sum_{j=1}^{n-1}a_{j} \cdot \frac{a_{j}x_{n}}{\lambda} + a_{n}x_{n} = \lambda x_{n} \Leftarrow\Rightarrow x_{n}\Bigl[\frac{1}{\lambda} \sum_{j=1}^{n-1 2}a_{j} + a_{n} - \lambda\Bigr] = 0.$
+$\sum_{j=1}^{n-1}a_{j} \cdot \frac{a_{j}x_{n}}{\lambda} + a_{n}x_{n} = \lambda x_{n} \Leftarrow\Rightarrow x_{n}\Bigl[\frac{1}{\lambda}^{n}\sum_{j=1}^{2}^{-1}a_{j} + a_{n} - \lambda\Bigr] = 0.$
 
 Comme $x_{n} /= 0$, le crochet est nul; en multipliant par $\lambda /= 0$ :
 
-$\sum_{j=1}^{n-1 2}a_{j} + a_{n}\lambda - \lambda^{2} = 0,$ soit $\lambda^{2} - \lambda a_{n} - \sum_{j=1}^{n-1 2}a_{j} = 0.$
+$n-1 n-1$
+$\sum_{j=1}^{2}a_{j} + a_{n}\lambda - \lambda^{2} = 0,$ soit $\lambda^{2} - \lambda a_{n} - \sum_{j=1}^{2}a_{j} = 0.$
 
 Les deux valeurs propres non nulles $\lambda_{1},\lambda_{2}$ (question 1.4) sont donc racines de cette équation du
 second degré (qui en a au plus deux) :
 
-$\lambda_{1},\lambda_{2}$ sont solutions de $\lambda^{2} - \lambda a_{n} - \sum_{j=1}^{n-1 2}a_{j} = 0$
+$n-1$
+$\lambda_{1},\lambda_{2}$ sont solutions de $\lambda^{2} - \lambda a_{n} - \sum_{j=1}^{2}a_{j} = 0$
 
 $\square$
-**Commentaire du correcteur.** Le discriminant de cette équation vaut $\Delta = a^{2} 4\sum^{n-1}_{j=1} a_{j}^{2} \geq$
+**Commentaire du correcteur.** Le discriminant de cette équation vaut $\Delta = a^{2} 4\sum_{j=1}^{n-1} a_{j}^{2} \geq$
 pt $4$ o $a$ ru $o^{2 1}$ jpo $>$ ruers $0$ sa(dssistsorticicnitécestmessee.nrCot,netcpacorhian $a$ c $t^{1}$ u,$/=$ nnod $0$ n)ed:dedimmaanennsdsliéeoencxa $1$ ps.lricéietle,mleesndteicuix, ércalcaiinreesla $\lambda q^{1,}u^{2}$ e $=$ sti $\bigl($ o $an^{n}$ 1 $\pm$.7 $\surd:^{\frac{n +}{\Delta}}$ les $\bigr)$ d$/2$ eusxonetspdaocnecs
 
 **Question 1.7**
@@ -945,9 +951,8 @@ obtient $x_{i} = a_{i}$ pour $i < n$, soit le vecteur
 
 $w = (a_{1},...,a_{n-1},\lambda).$
 
-Vérifions $Mw = \lambda w$ : pour $i < n$, $(Mw)_{i} = a \lambda = \lambda a_{i} = \lambda w_{i}$ (bien); et $(Mw)_{n} =\sum_{n}^{n-1}_{j=1} a_{j}^{2} + a_{n}\lambda$,
-qui vaut $\lambda^{2}$ car $\lambda$ est racine de $\lambda^{2} - a_{n}\lambda - \sum^{i 2}a_{j} = 0$, donc $(Mw)_{n} = \lambda^{2} = \lambda w$ (bien). Comme
-
+Vérifions $Mw = \lambda w$ : pour $i < n$, $(Mw)_{i} = a_{i}\lambda = \lambda a_{i} = \lambda w_{i}$ (bien); et $(Mw)_{n} = \sum_{j=1}^{n-1} a_{j}^{2} + a_{n}\lambda$,
+qui vaut $\lambda^{2}$ car $\lambda$ est racine de $\lambda^{2} - a_{n}\lambda - \sum_{j}^{2}a = 0$, donc $(Mw)_{n} = \lambda^{2} = \lambda w_{n}$ (bien). Comme
 $\lambda_{1} /= \lambda_{2}$ (remarque de la question 1.6) et que les deux valeurs propres non nulles ont multiplicité
 totale $2$ (question 1.4), chacune des deux est simple : son sous-espace propre est de dimension $1$,
 engendré par le vecteur ci-dessus.
@@ -1000,42 +1005,42 @@ blocs $T$ où $b = (a_{1},...,a_{n-1})$ . La matrice $-X I_{n-1}$ est inversible
 $b a_{n} - X$
 d'inverse $-\frac{1}{X}I_{n-1}$ ; par la formule du complément de Schur,
 
-$det(M - XI_{n}) = det(-X I_{n-1}) \times \Bigl[(a_{n} - X) - b^{T}\bigl( - \frac{1}{X}I_{n-1}\bigr)b\Bigr] = (-X)^{n-1}\Bigl[(a_{n} - X) + \frac{1}{X} \sum_{j=1}^{n-1 2}a_{j}\Bigr].$
+$det(M - XI_{n}) = det(-X I_{n-1}) \times \Bigl[(a_{n} - X) - b^{T}\bigl( - \frac{1}{X}I_{n-1}\bigr)b\Bigr] = (-X)^{n-1}\Bigl[(a_{n} - X) + \frac{1}{X}^{n}\sum_{j=1}^{2}^{-1}a_{j}\Bigr].$
 
 En développant :
 
-$det(M -XI_{n}) = (-X)^{n-1}(a_{n}-X)+(-X)^{n-2}\times(-1)\times\sum_{j=1}^{n-1 2}a_{j} = (-1)^{n-2}X^{n-2}\Bigl(X^{2}-a_{n}X-\sum_{j=1}^{n-1 2}a_{j}\Bigr),$
+$det(M -XI_{n}) = (-X)^{n-1}(a_{n}-X)+(-X)^{n-2}\times(-1)\times^{n}\sum_{j=1}^{2}^{-1}a_{j} = (-1)^{n-2}X^{n-2}\Bigl(X^{2}-a_{n}X-^{n}\sum_{j=1}^{2}^{-1}a_{j}\Bigr),$
 
 (après factorisation, ce qui prolonge par continuité en $X = 0$, les deux membres étant polynomiaux).
 Le polynôme caractéristique $\chi_{M}(X) = det(XI_{n} - M) = (-1)^{n} det(M - XI_{n})$ vaut donc, puisque
 $(-1)^{n}(-1)^{n-2} = 1$,
-$\chi_{M}(X) = X^{n-2}\Bigl(X^{2} - a_{n}X - \sum_{j=1}^{n-1 2}a_{j}\Bigr).$
+$\chi_{M}(X) = X^{n-2}\Bigl(X^{2} - a_{n}X -^{n}\sum_{j=1}^{2}^{-1}a_{j}\Bigr).$
 
 Cette factorisation reste valable, telle quelle, sur $\mathbb{C}$ (l'analyse de la question 1.6 — résolution ligne
 par ligne — ne dépend pas non plus du corps, et redonne le même facteur quadratique).
 Multiplicités. La multiplicité géométrique de $0$ reste $dimkerM = n-2$ (question 1.5, valable sur
 $\mathbb{C}$ sans changement, puisque $a_{1} /= 0$ y suffit). La multiplicité algébrique de $0$, elle, dépend des racines
-du facteur quadratique $Q(X) = X^{2} - a_{n}X - \sum^{n-1}_{j=1} a_{j}^{2}$ :
+du facteur quadratique $Q(X) = X^{2} - a_{n}X - \sum_{j=1}^{n-1} a_{j}^{2}$ :
 
-— si $\sum^{n-1}_{j=1} a_{j}^{2} = 0$, alors $Q(X) = X(X -a_{n})$ admet $0$ comme racine supplémentaire : la multiplicité
+— si $\sum_{j=1}^{n-1} a_{j}^{2} = 0$, alors $Q(X) = X(X -a_{n})$ admet $0$ comme racine supplémentaire : la multiplicité
 algébrique de $0$ dans $\chi_{M}$ devient $n-2+1 = n-1 > n-2$, strictement supérieure à la multiplicité
 géométrique. $M$ n'est alors pas diagonalisable.
-— si $\sum^{n-1}_{j=1} a_{j}^{2} /= 0$ mais $\Delta := a_{n}^{2} + 4\sum^{n-1}_{j=1} a^{2} = 0$ : $Q$ a une racine double $\lambda = a_{n}/2$, qui est non
-nulle (sinon $a_{n} = 0$ et $\Delta = 0$ donneraient $\sum^{j 2}a_{j} = 0$, exclu dans ce cas). Cette racine double a
-
+— si $\sum_{j=1}^{n-1} a_{j}^{2} /= 0$ mais $\Delta := a_{n}^{2} + 4\sum_{j=1}^{n-1} a_{j}^{2} = 0$ : $Q$ a une racine double $\lambda = a_{n}/2$, qui est non
+nulle (sinon $a_{n} = 0$ et $\Delta = 0$ donneraient $\sum_{j}^{2}a = 0$, exclu dans ce cas). Cette racine double a
 multiplicité algébrique $2$ dans $\chi_{M}$. Or, exactement comme en question 1.7 (l'argument, valable
 sur tout corps où $\lambda /= 0$, ne dépend pas de $\lambda_{1} /= \lambda_{2}$), le sous-espace propre associé à $\lambda$ est de
 dimension $1$ (engendré par $(a_{1},...,a_{n-1},\lambda)$, seule solution à un scalaire près de $Mx = \lambda x$ avec
 $\lambda /= 0$) : multiplicité géométrique $1 <$ multiplicité algébrique $2$. $M$ n'est alors pas diagonalisable
 non plus.
-— si $\sum^{n-1}_{j=1} a_{j}^{2} /= 0$ et $\Delta /= 0$ : $0$ garde multiplicité algébrique exactement $n-2$ (égale à sa multiplicité
+— si $\sum_{j=1}^{n-1} a_{j}^{2} /= 0$ et $\Delta /= 0$ : $0$ garde multiplicité algébrique exactement $n-2$ (égale à sa multiplicité
 géométrique); $Q$ a deux racines distinctes $\lambda_{1} /= \lambda_{2}$, chacune de multiplicité algébrique $1$, donc
 automatiquement de multiplicité géométrique $1$ (toute valeur propre simple a un espace propre de
 dimension exactement $1$). Les dimensions des trois espaces propres totalisent $(n-2)+1+1 = n$ :
 $M$ est diagonalisable.
 En résumé, $M$ n'est pas diagonalisable exactement dans les deux premiers cas, c'est-à-dire :
 
-$M$ n'est pas diagonalisable $\Leftarrow\Rightarrow \sum_{j=1}^{n-1 2}a_{j} = 0$ ou $a_{n}^{2} + 4\sum_{j=1}^{n-1 2}a_{j} = 0$
+$n-1 n-1$
+$M$ n'est pas diagonalisable $\Leftarrow\Rightarrow \sum_{j=1}^{2}a_{j} = 0$ ou $a_{n}^{2} + 4\sum_{j=1}^{2}a_{j} = 0$
 
 $\square$
 
@@ -1044,19 +1049,19 @@ de calculer $\chi_{M}$ (le complément de Schur le donne mécaniquement) mais de
 multiplicité algébrique et multiplicité géométrique dans les deux scénarios distincts de dégénérescence
 — un facteur $X$ supplémentaire venu du terme quadratique (premier cas), ou une racine double du
 terme quadratique lui-même (second cas) — sans en oublier un. Le cas limite où les deux conditions
-sont simultanément vérifiées ( $a_{n} = 0$ et $\sum^{2}a_{j} = 0$, où $\chi_{M} = X^{n}$ et $M$ est nilpotente non nulle) est
+sont simultanément vérifiées ( $a_{n} = 0$ et $\sum_{j}^{2}a = 0$, où $\chi_{M} = X^{n}$ et $M$ est nilpotente non nulle) est
 absorbé sans difficulté par la première condition seule.
 
 **Question 2.2**
 
 **Stratégie.** On choisit $n = 3$ et des $a_{j}$ complexes vérifiant la condition la plus simple des deux,
-$\sum^{2}_{j=1} a_{j}^{2} = 0$, par exemple $a_{1} = 1$, $a_{2} = i$ (car $1^{2} + i^{2} = 0$), et $a_{3} = 0$.
+$\sum_{j=1}^{2} a_{j}^{2} = 0$, par exemple $a_{1} = 1$, $a_{2} = i$ (car $1^{2} + i^{2} = 0$), et $a_{3} = 0$.
 
 **Rédaction.** Prenons $n = 3$, $a_{1} = 1$, $a_{2} = i$, $a_{3} = 0$ (bien $a_{1} /= 0$). Alors
 
 $M = \left(\left(001 00i 01i\right)\right).$
 
-D'apr $è_{2}$ s la questio $n_{3}$ 2.1 (avec $\sum^{2}_{j=1} a_{j}^{2} = 1^{2} +i^{2} = 1-1 = 0$), $\chi_{M}(X) = X^{n-2}\bigl(X^{2} -a_{n}X -\sum^{2}a_{j}\bigr) =$
+D'apr $è_{2}$ s la questio $n_{3}$ 2.1 (avec $\sum_{j=1}^{2} a_{j}^{2} = 1^{2} +i^{2} = 1-1 = 0$), $\chi_{M}(X) = X^{n-2}\bigl(X^{2} -a_{n}X -\sum_{j}^{2}a \bigr) =$
 $X\cdot(X -0-0) = X$ : $M$ est nilpotente, et son unique valeur propre (complexe) est $0$, de multiplicité
 algébrique $3$. Or $M /= 0$ (par exemple $M_{1,3} = 1 /= 0$). Un calcul direct confirme la nilpotence : en
 notant $L_{1},L_{2},L_{3}$ les lignes de $M$,

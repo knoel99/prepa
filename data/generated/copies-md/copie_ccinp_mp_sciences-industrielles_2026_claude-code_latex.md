@@ -297,7 +297,7 @@ affectés des masses. Il faut donc relever sur la figure 5 les coordonnées de c
 repère d'origine $P$, ce qui exige de lire les appuis : châssis posé sur les stators, réservoir posé sur le
 châssis, faces arrière alignées sur $P$.
 **Rédaction.** Notons $m = 2m_{M} + m_{C} + m_{R}$ la masse totale du modèle. La définition du centre
-d'inertie donne $m_{1}-P-\rightarrow G = \sum^{1}_{i} m_{i}-P-G\rightarrow_{i}$.
+d'inertie donne $m_{1}-P-\rightarrow G = \sum_{i}^{1} m_{i}-P-G\rightarrow_{i}$.
 
 Positions des quatre centres (lues sur la figure 5) :
 — stators $M_{1}$ et $M_{2}$ : leur axe de révolution est $(P,\vec{y}_{1})$, donc leurs centres d'inertie sont sur cet axe :

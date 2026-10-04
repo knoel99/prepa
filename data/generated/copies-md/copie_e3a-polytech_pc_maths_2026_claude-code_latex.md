@@ -13,7 +13,7 @@ erreur de calcul classique — que révèle la lecture attentive de l'énoncé e
 schéma pédagogique : des questions préliminaires isolent un ou deux résultats généraux, puis un
 exemple concret les met en œuvre jusqu'à un résultat frappant. L'exercice 1 étudie un endomorphisme antisymétrique de $\mathbb{R}^{5}$ : on montre qu'il n'est pas diagonalisable, que son carré l'est (spectre
 $\{0,-1,-3\}$), et on construit explicitement une base adaptée à cette réduction. L'exercice 2 étudie la
-régularité et le comportement asymptotique en $0^{+}$ d'intégrales à paramètre $F(x) = \int^{1}_{0} f(t)/(x+t)dt$,
+régularité et le comportement asymptotique en $0^{+}$ d'intégrales à paramètre $F(x) = \int_{0}^{1} f(t)/(x+t)dt$,
 d'abord sur les monômes (où apparaît le polynôme de Taylor de $ln(1 + X)$), puis sur $f = exp$, où
 une combinaison bien choisie de primitives fait apparaître une fonction constante — le levier de
 tout l'exercice. L'exercice 3 ramène un problème de probabilités (extremums de la variance d'une
@@ -411,7 +411,7 @@ intégral).
 
 **Stratégie.** $H$ est une primitive de $h$ qui s'annule en $a$ : c'est le théorème fondamental de l'analyse.
 **Rédaction.** La fonction $h$ est continue sur $\mathbb{R}_{+}^{\ast}$. Le théorème fondamental de l'analyse (existence
-de primitives d'une fonction continue sur un intervalle) assure que $x \mapsto \int^{x}_{a} h(t)dt$ est l'unique
+de primitives d'une fonction continue sur un intervalle) assure que $x \mapsto \int_{a}^{x} h(t)dt$ est l'unique
 primitive de $h$ sur $\mathbb{R}_{+}^{\ast}$ qui s'annule en $a$; elle est donc de classe $\mathcal{C}^{1}$ sur $\mathbb{R}_{+}^{\ast}$, et
 
 $H^{\prime}(x) = h(x) .$
@@ -424,8 +424,8 @@ essentielle; sans elle, $H$ serait seulement continue, pas nécessairement $\mat
 
 **Stratégie.** On exprime $G$ comme différence de deux translatées de $H$ (indépendante du choix
 de $a$), puis on dérive une composée.
-**Rédaction.** Pour $a \in \mathbb{R}_{+}^{\ast}$ fixé, on a $G(x) = \int_{\ast +}^{x+1}_{a} h(t)dt - \int^{x}_{a} h(t)dt = H(x + 1) - H(x)$,
-expression indépendante de $a$. Comme $H$ est $\mathcal{C}^{1}$ sur $\mathbb{R}$ (question 2) et que $x \mapsto x+1$ est $\mathcal{C}^{1}$ (affine),
+**Rédaction.** Pour $a \in \mathbb{R}_{+}^{\ast}$ fixé, on a $G(x) = \int_{a}^{x+1} h(t)dt - \int_{a}^{x} h(t)dt = H(x + 1) - H(x)$,
+expression indépendante de $a$. Comme $H$ est $\mathcal{C}^{1}$ sur $\mathbb{R}_{+}^{\ast}$ (question 2) et que $x \mapsto x+1$ est $\mathcal{C}^{1}$ (affine),
 $G$ est $\mathcal{C}^{1}$ sur $\mathbb{R}_{+}^{\ast}$ par composition et différence, et
 
 $G^{\prime}(x) = H^{\prime}(x + 1) - H^{\prime}(x) = h(x + 1) - h(x) .$
@@ -444,7 +444,7 @@ $[0,1]$ et que le dénominateur ne s'annule pas.
 **Rédaction.** Soit $x > 0$ fixé. Pour $t \in [0,1]$, $x + t \geqslant x > 0$ : le dénominateur ne s'annule
 jamais sur $[0,1]$. La fonction $t \mapsto f(t)/(x + t)$ est donc continue sur le segment $[0,1]$ (quotient
 de fonctions continues à dénominateur ne s'annulant pas), donc intégrable sur $[0,1]$. Ainsi $F(x) =$
-$\int^{1}_{0} f(t)/(x + t)dt$ est bien définie, pour tout $x \in \mathbb{R}_{+}^{\ast}$ :
+$\int_{0}^{1} f(t)/(x + t)dt$ est bien définie, pour tout $x \in \mathbb{R}_{+}^{\ast}$ :
 
 $F$ est définie sur $\mathbb{R}_{+}^{\ast} .$
 
@@ -535,16 +535,17 @@ du calcul.
 
 **Stratégie.** Après le changement de variable indiqué, $G$ se réexprime avec une fonction de la
 forme étudiée à la question 3 des préliminaires.
-**Rédaction.** Posons $u = x + t$ dans $G(x) = \int^{1}_{0} \frac{e^{t}}{x + t} dt$ : pour $x > 0$ fixé, ce changement de
+**Rédaction.** Posons $u = x + t$ dans $G(x) = \int_{0}^{1} \frac{e^{t}}{x + t} dt$ : pour $x > 0$ fixé, ce changement de
 
 variable affine ( $t = u - x$, $dt = du$) envoie $t = 0$ sur $u = x$ et $t = 1$ sur $u = x + 1$, donc
 
-$G(x) = \int_{x}^{x+1} \frac{e^{u-x}}{u} du = e\int_{x}^{x+1 -x} \frac{e^{u}}{u} du.$
+$x+1$
+$G(x) = \int_{x}^{x+1} \frac{e^{u-x}}{u} du = e\int_{x}^{-x} \frac{e^{u}}{u} du.$
 
 La fonction $\varphi : u \mapsto e^{u}/u$ est continue sur $\mathbb{R}_{+}^{\ast}$. D'après la question 3 des préliminaires (appliquée à
-$h = \varphi$), $\Phi : x \mapsto \int_{-x}^{x+1}_{x} \varphi(u)du$ est de classe $\mathcal{C}^{1}$ sur $\mathbb{R}_{+}^{\ast}$, avec $\Phi^{\prime}(x) = \varphi(x + 1) - \varphi(x) = \frac{e^{x+1}}{x + 1} - \frac{e^{x}}{x}$.
+$h = \varphi$), $\Phi : x \mapsto \int_{x}^{x+1} \varphi(u)du$ est de classe $\mathcal{C}^{1}$ sur $\mathbb{R}_{+}^{\ast}$, avec $\Phi^{\prime}(x) = \varphi(x + 1) - \varphi(x) = \frac{e^{x+1}}{x + 1} - \frac{e^{x}}{x}$.
 
-Comme $G(x) = e \Phi(x)$ est un produit de deux fonctions $\mathcal{C}^{1}$ sur $\mathbb{R}_{+}^{\ast}$ ( $x \mapsto e^{-x}$ est $\mathcal{C}^{\infty}$),
+Comme $G(x) = e^{-x}\Phi(x)$ est un produit de deux fonctions $\mathcal{C}^{1}$ sur $\mathbb{R}_{+}^{\ast}$ ( $x \mapsto e^{-x}$ est $\mathcal{C}^{\infty}$),
 
 $G$ est de classe $\mathcal{C}^{1}$ sur $\mathbb{R}_{+}^{\ast} ,$
 
@@ -674,7 +675,8 @@ automatique si $X$ prenait des valeurs opposées).
 
 **Rédaction.** Par la formule de transfert,
 
-$\mathbb{E}(X^{2}) = \sum_{k=1}^{3 2}k p_{k} = p_{1} + 4p_{2} + 9p_{3}.$
+$3$
+$\mathbb{E}(X^{2}) = \sum_{k=1}^{2}k p_{k} = p_{1} + 4p_{2} + 9p_{3}.$
 
 $\mathbb{E}(X^{2}) = p_{1} + 4p_{2} + 9p_{3} .$
 

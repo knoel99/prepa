@@ -97,7 +97,7 @@ $a_{0} = \frac{1}{2\pi} \int_{-\pi}^{\pi} R_{e}, a_{k} = \frac{1}{\pi} \int_{-\p
 $\square$
 
 **Commentaire du correcteur.** Deux pièges de convention, tous deux sanctionnables. Le premier est le facteur de $a_{0}$ : le programme TSI le définit comme la valeur moyenne sur une période, donc
-$\frac{1}{T} \int^{T}_{0}$, alors que $a_{k}$ pour $k \geqslant 1$ porte un facteur $\frac{2}{T}$. Écrire $a_{0} = \frac{1}{\pi} \int^{2\pi}_{0} R_{e}$ double la valeur moyenne et
+$\frac{1}{T} \int_{0}^{T}$, alors que $a_{k}$ pour $k \geqslant 1$ porte un facteur $\frac{2}{T}$. Écrire $a_{0} = \frac{1}{\pi} \int_{0}^{2\pi} R_{e}$ double la valeur moyenne et
 fausse tout le reste de la sous-partie. Le second est la cohérence avec la somme partielle $S_{N}$ imposée
 par l'énoncé : c'est bien la convention ci-dessus qui rend $S_{N}$ égale à la projection orthogonale de $R_{e}$
 sur le sous-espace engendré par les $cos(k\theta),sin(k\theta)$. Signaler que le domaine d'intégration peut être
@@ -119,7 +119,7 @@ puisque $R_{e}$ est une fonction). D'où :
 le profil est symétrique par rapport à $(O,\vec{x}) \Leftarrow\Rightarrow R_{e}$ est paire.
 
 En conséquence immédiate, pour tout $k \in \mathbb{N}^{\ast}$, $\theta \mapsto R_{e}(\theta)sin(k\theta)$ est impaire et $2\pi$-périodique, donc
-$b_{k} = \frac{1}{\pi} \int^{\pi}_{-\pi} R_{e} sin(k\theta)d\theta = 0$. $\square$
+$b_{k} = \frac{1}{\pi} \int_{-\pi}^{\pi} R_{e} sin(k\theta)d\theta = 0$. $\square$
 
 **Commentaire du correcteur.** La difficulté est de ne pas confondre la symétrie de la courbe
 dans le plan avec une symétrie du graphe de $R_{e}$ vue comme fonction de $\theta$. La rédaction gagnante
@@ -242,7 +242,7 @@ r = evaluer_profil(c_ref, theta)
 print(identifier_profil(theta, r, 5)) # retrouve c_ref
 ```
 Variante. Si les $\theta_{i}$ sont régulièrement répartis sur une période, on peut aussi approcher directement
-les intégrales de Q2 par la méthode des rectangles : $a_{k} \simeq \frac{2}{m} \sum^{m}_{i=1} r_{i} cos(k\theta_{i})$ et $a_{0} \simeq \frac{1}{m} \sum_{i} r_{i}$ ; c'est
+les intégrales de Q2 par la méthode des rectangles : $a_{k} \simeq \frac{2}{m} \sum_{i=1}^{m} r_{i} cos(k\theta_{i})$ et $a_{0} \simeq \frac{1}{m} \sum_{i} r_{i}$ ; c'est
 la transformée de Fourier discrète, et on montre qu'elle coïncide alors exactement avec la solution
 des moindres carrés (les colonnes de $M$ sont orthogonales). $\square$
 
@@ -368,8 +368,8 @@ résultat au prix de deux fois plus de calculs.
 **Stratégie.** Lire les deux courbes ensemble : $GZ$ s'annule aux positions d'équilibre, $E_{p}$ y présente
 un extremum, et c'est la nature de cet extremum (minimum / maximum) qui tranche stable /
 instable.
-**Rédaction.** Puisque $E_{p}(\theta) = mg\int_{p}^{\theta}_{0} GZ(\alpha)d\alpha$, on a $E_{p}^{\prime}(\theta) = mg GZ(\theta)$ : les zéros de $GZ$ sont
-exactement les points critiques de $E$ , c'est-à-dire les positions d'équilibre (d'après Q8, l'équilibre
+**Rédaction.** Puisque $E_{p}(\theta) = mg \int_{0}^{\theta} GZ(\alpha)d\alpha$, on a $E_{p}^{\prime}(\theta) = mg GZ(\theta)$ : les zéros de $GZ$ sont
+exactement les points critiques de $E_{p}$, c'est-à-dire les positions d'équilibre (d'après Q8, l'équilibre
 équivaut à $GZ = 0$).
 — **Point** $A$ : $\theta = 0$, $GZ(0) = 0$ et $E_{p}$ y présente un minimum (local). C'est la **position d'équilibre**
 e **s** n **ta** g **b** en **le** drseuurnmceorupcalelmqeui:r $G$ ameètne $C$ vesorsnt $A$ s.ur la même verticale, et toute inclinaison $0 < \vert\theta\vert < \theta_{C}$
@@ -1557,7 +1557,7 @@ l'espace d'un produit scalaire (celui des séries de Fourier) et montrer que la 
 de vecteurs non nuls, donc libre. La plus élémentaire : évaluer une combinaison linéaire nulle et ses
 dérivées successives en $0$.
 **Rédaction.** Méthode 1 (orthogonalité). Posons $T = \frac{2\pi}{\omega}$ et, sur l'espace $\mathcal{C}(\mathbb{R},\mathbb{R})$ restreint aux
-fonctions $T$-périodiques, $\langle f,h\rangle = \frac{1}{T} \int^{T}_{0} f(t)h(t)dt$ : c'est un produit scalaire (bilinéaire, symétrique,
+fonctions $T$-périodiques, $\langle f,h\rangle = \frac{1}{T} \int_{0}^{T} f(t)h(t)dt$ : c'est un produit scalaire (bilinéaire, symétrique,
 positif, et défini par continuité). Les quatre fonctions $g_{1},g_{2},g_{3},g_{4}$ sont $T$-périodiques. Les calculs
 classiques de coefficients de Fourier donnent, pour $k,l \in \{1,3\}$ :
 

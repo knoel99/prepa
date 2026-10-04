@@ -18,7 +18,8 @@ d'ordre $n$ à coefficients constants, et tout le sujet consiste à l'exploiter 
 résolution explicite ( $n = 2$), réduction matricielle ( $n = 3$), fonction génératrice ( $n$ quelconque) —
 avant d'appliquer la même machinerie à la variante « au moins $n$ piles en $k$ lancers » de la partie D.
 Le polynôme
-$f(t) = t^{n} - q \sum_{i=1}^{n i-1}p t^{n-i}$
+$n$
+$f(t) = t^{n} - q \sum_{i=1}^{i-1}p t^{n-i}$
 
 défini dans l'introduction est le pivot caché du sujet : c'est exactement le polynôme caractéristique
 de la récurrence, et donc de la matrice compagnon de la partie B. C'est lui qu'on retrouve en Q31,
@@ -101,7 +102,8 @@ rayon vaut $1/q > 1$, donc $1$ est intérieur — et on utilise $E(X) = G_{X}^{\
 
 **R** ab **é** s **d** ol **a** u **c** m **ti** e **o** n **n** t**.** (séFrioengcétioomnégtréinqéureatdreicera.isPonou $\vert$ r $qzz\vert <\in 1\mathbb{C}$) eatvec $\vert z\vert < 1/q$, la série $\sum_{k\geqslant1} q^{k-1}pz^{k}$ converge
 
-$G_{X1}(z) = \sum_{k=1}^{+\infty k-1}q pz^{k} = pz \sum_{k=1}^{+\infty}(qz)^{k-1} = \frac{pz}{1 - qz}.$
+$G_{X1}(z) = \sum_{k=1}^{k-1}q pz^{k} = pz \sum_{k=1}^{+\infty}(qz)^{k-1} = \frac{pz}{1 - qz}.$
+$+\infty$
 
 Le rayon de convergence vaut donc $R = 1/q > 1$.
 Espérance. La série entière $\sum_{k\geqslant1} P(X_{1} = k)z^{k}$ a un rayon $1/q > 1$ ; la série dérivée
@@ -287,9 +289,9 @@ eéntacnatdreennt $x$ l $=$ es $q$ d$/$ e $2$ u $>$ x r $0$ a.cines $r_{2} < 0 <
 caossnovceirégsensocnetd $1$'u$/$ n $\vert re_{1}\vert$ soemt m $1/$ e $\vert rd_{2}$ e $\vert$,ddeiustxinscétrsieds'eanptrièèsrelsadqeureastyioonns7d.iffOérnenatpsp. lique la règle sur le rayon de
 
 **Rédaction.** Posons $a = r_{1}^{k-1} - r_{2}^{k-1}$ pour $k \geqslant 2$.
-La série entière $\sum_{k k+1 1}^{k}_{k\geqslant2} r_{1}^{k-1}z^{k}$ a pour rayon $1/r_{1}$ : pour $z /= 0$, le quotient de deux termes
+La série entière $\sum_{k\geqslant2}^{k} r_{1}^{k-1}z^{k}$ a pour rayon $1/r_{1}$ : pour $z /= 0$, le quotient de deux termes
 
-csion $\vert r$ sé $z$ c $\vert$ ut $<$ ifs $1$ veatutdi $\vert$ v $r$ er $z$ ge gr $\vert$ o$/$ s $\vert$ s $ri_{1}^{k}è^{-}$ r $e^{1}$ m $z^{k}$ e $\vert$ nt $=$ s $\vert$ i $r\vert_{1}rz\vert z$, $\vert$ d $>$ on $1$ c,:d'saopnrèrsayloanrèvgaluetd $1$ e$/$ d $\vert r$'A $\vert$ le $=$ m $1$ b$/$ e $r$ rt,(lcaarsé $r$ rie $>$ co $0$ n)v.erDgee
+csion $\vert r$ sé $z$ c $\vert$ ut $<$ ifs $1$ veatutdi $\vert$ v $re_{1}^{k}$ r $zg^{k}e^{+}g^{1}$ r $\vert$ o$/$ s $\vert$ s $ri_{1}^{k}è^{-}$ r $e^{1}$ m $z^{k}$ e $\vert$ nt $=$ s $\vert$ i $r\vert_{1}rz\vert z$, $\vert$ d $>$ on $1$ c,:d'saopnrèrsayloanrèvgaluetd $1$ e$/$ d $\vert r$'A $\vert$ le $=$ m $1$ b$/$ e $r$ rt,(lcaarsé $r$ rie $>$ co $0$ n)v.erDgee
 
 $1 k-1 1 1 1 1$
 même, $\sum_{k\geqslant2} r_{2} z^{k}$ a pour rayon $1/\vert r_{2}\vert$.
@@ -368,7 +370,7 @@ sous réserve que la série converge, ce que l'on vérifie maintenant. D'après 
 $j-1$
 $\vert r_{1}\vert < 1$ et $\vert r_{2}\vert < 1$ (question 7), les deux séries géométriques $\sum_{j\geqslant1} r_{i}$ convergent, et
 
-$\sum_{j=1}^{+\infty}P(X_{2} = j) = \frac{p^{2}}{r_{1} - r_{2}} \left(\left(\sum_{1 j\geqslant1}^{j-1}r - \sum_{2 j\geqslant1}^{j-1}r \right)\right) = \frac{p^{2}}{r_{1} - r_{2}} \bigl(\frac{1}{1 - r_{1}} - \frac{1}{1 - r_{2}}\bigr).$
+$\sum_{j=1}^{+\infty}P(X_{2} = j) = \frac{p^{2}}{r_{1} - r_{2}} \left(\left(\sum_{1}^{j-1}_{j\geqslant1}r - \sum_{2}^{j-1}_{j\geqslant1}r \right)\right) = \frac{p^{2}}{r_{1} - r_{2}} \bigl(\frac{1}{1 - r_{1}} - \frac{1}{1 - r_{2}}\bigr).$
 
 Or
 $\frac{1}{1 - r_{1}} - \frac{1}{1 - r_{2}} = \frac{(1 - r_{2}) - (1 - r_{1})}{(1 - r_{1})(1 - r_{2})} = \frac{r_{1} - r_{2}}{(1 - r_{1})(1 - r_{2})},$
@@ -396,13 +398,14 @@ géométriques et on reconnaît $(1 - r_{1}z)(1 - r_{2}z) = 1 - qz - pqz^{2}$.
 
 **R** sér **é** i **d** es **ac** g **t** é **i** o **o** m **n** é**.** triSqouiets $z$ ci $\in$-de $\mathbb{C}$ ssaovuescc $\vert$ o $z$ n $\vert$ v $<$ erg $R$ en $=$ t a $1$ b$/$ s $ro^{1}$ l.umAleonrts. $\vert$ D $r^{1}$' $z$ a $\vert$ pr $<$ ès $1$ laetqu $\vert re^{2}$ s $z$ t $\vert$ io $\leqslant$ n 9 $\vert r,^{1}z\vert < 1$, donc les deux
 
-$G_{X2}(z) = \sum_{k=1}^{+\infty}P(X_{2} = k)z^{k} = \frac{p^{2}}{r_{1} - r_{2}} \sum_{1 k=2}^{+\infty}\bigl(r^{k-1} - r_{2}^{k-1}\bigr)z^{k}$
+$G_{X2}(z) = \sum_{k=1}^{+\infty}P(X_{2} = k)z^{k} = \frac{p^{2}}{r_{1} - r_{2}} \sum_{1}^{+\infty}_{k=2}\bigl(r^{k-1} - r_{2}^{k-1}\bigr)z^{k}$
 
 (le terme $k = 1$ est nul). Pour $i \in \{1,2\}$,
 
-$\sum_{i k=2}^{+\infty k-1}r z = z \sum_{k=2}^{+\infty}(r_{i}z) = z \cdot \frac{r_{i}z}{1 - r_{i}z} = \frac{r_{i}z}{1 - r_{i}z}.$
-$k k-1 2$
+$\sum_{i}^{k-1}r z^{k} = z \sum_{k=2}^{+\infty}(r_{i}z)^{k-1} = z \cdot \frac{r_{i}z}{1 - r_{i}z} = \frac{r_{i}z}{1 - r_{i}z}.$
+$+\infty 2$
 
+$k=2$
 Donc
 $G_{X2}(z) = \frac{p^{2}z^{2}}{r_{1} - r_{2}} \bigl(\frac{r_{1}}{1 - r_{1}z} - \frac{r_{2}}{1 - r_{2}z}\bigr) = \frac{p^{2}z^{2}}{r_{1} - r_{2}} \cdot \frac{r_{1}(1 - r_{2}z) - r_{2}(1 - r_{1}z)}{(1 - r_{1}z)(1 - r_{2}z)} = \frac{p^{2}z^{2}}{(1 - r_{1}z)(1 - r_{2}z)},$
 
@@ -1094,13 +1097,15 @@ légitime.
 
 **Question 31**
 
-**Stratégie.** $f(1)$ se calcule par la somme géométrique $\sum^{n}_{i=1} p^{i-1}$. Le résultat $f(1) = p^{n} > 0$ et la
+**Stratégie.** $f(1)$ se calcule par la somme géométrique $\sum_{i=1}^{n} p^{i-1}$. Le résultat $f(1) = p^{n} > 0$ et la
 continuité de $f$ fournissent alors un voisinage de $1$ sur lequel $f > 0$ ; on y choisit $t$ en veillant à
 $t > p$.
 
-**Rédaction.** Calcul de $f(1)$. Comme $p /= 1$, $\sum_{i=1}^{n i-1}p = \frac{1 - p^{n}}{1 - p} = \frac{1 - p^{n}}{q}$, donc
+$n$
+**Rédaction.** Calcul de $f(1)$. Comme $p /= 1$, $\sum_{i=1}^{i-1}p = \frac{1 - p^{n}}{1 - p} = \frac{1 - p^{n}}{q}$, donc
 
-$f(1) = 1 - q \sum_{i=1}^{n i-1}p = 1 - q \cdot \frac{1 - p^{n}}{q} = 1 - (1 - p^{n}),$
+$n$
+$f(1) = 1 - q \sum_{i=1}^{i-1}p = 1 - q \cdot \frac{1 - p^{n}}{q} = 1 - (1 - p^{n}),$
 
 soit
 $f(1) = p^{n} > 0.$
@@ -1122,7 +1127,7 @@ $\square$
 c'est elle qu'il faut nommer, avec la traduction en $\epsilon$- $\delta$ (ou par le théorème des valeurs intermédiaires
 appliqué entre un point où $f < 0$ et $1$, si l'on préfère). Deux contraintes doivent être satisfaites
 simultanément : $f(t) \geqslant 0$ et $t > p$ strictement — la seconde servira en Q32 pour majorer $p^{n}$ par $t^{n}$.
-Réécrire l'inégalité $f(t) \geqslant 0$ sous la forme $q \sum^{n}_{i=1} p^{i-1}t^{n-i} \leqslant t^{n}$ est la clé de la question suivante ;
+Réécrire l'inégalité $f(t) \geqslant 0$ sous la forme $q \sum_{i=1}^{n} p^{i-1}t^{n-i} \leqslant t^{n}$ est la clé de la question suivante ;
 on a tout intérêt à le faire dès maintenant.
 
 $n f(t)$
@@ -1138,12 +1143,13 @@ continuité fournit tout un intervalle $]t_{\ast},1]$ sur lequel $f \geqslant 0$
 **Question 32**
 
 **Stratégie.** Récurrence forte. L'initialisation traite les rangs $1$ à $n$ grâce à la question 29 et à $p < t$
-; l'hérédité utilise la relation de la question 30 et l'inégalité $q \sum^{n}_{i=1} p^{i-1}t^{n-i} \leqslant t^{n}$, qui est exactement
+; l'hérédité utilise la relation de la question 30 et l'inégalité $q \sum_{i=1}^{n} p^{i-1}t^{n-i} \leqslant t^{n}$, qui est exactement
 $f(t) \geqslant 0$.
 
 **Rédaction.** Le réel $t \in]p,1[$ vérifie $f(t) \geqslant 0$, c'est-à-dire
 
-$q \sum_{i=1}^{n i-1}p t^{n-i} \leqslant t^{n}.$ ( $\ast$)
+$n$
+$q \sum_{i=1}^{i-1}p t^{n-i} \leqslant t^{n}.$ ( $\ast$)
 
 Montrons par récurrence forte la propriété $\mathcal{H}_{k}$ : « $P(X_{n} = k) \leqslant t^{k}$ », pour $k \in \mathbb{N}^{\ast}$.
 Initialisation ( $1 \leqslant k \leqslant n$). Si $k < n$, $P(X_{n} = k) = 0 \leqslant t^{k}$ car $t > 0$. Si $k = n$, $P(X_{n} = n) =$
@@ -1152,8 +1158,8 @@ $p^{n} \leqslant t^{n}$ car $0 < p < t$ et $x \mapsto x^{n}$ est croissante sur 
 Hérédité. Soit $k > n$ et supposons $\mathcal{H}_{j}$ vraie pour tout $j \in \{1,...,k - 1\}$. Comme $k > n$, la
 question 30 s'applique, et pour $i \in \{1,...,n\}$ on a $1 \leqslant k - i \leqslant k - 1$, donc $\mathcal{H}_{k-i}$ est disponible :
 
-$P(X_{n} = k) = \sum_{i=1}^{n}qp P(X_{n} = k - i) \leqslant \sum_{i=1}^{n}qp t = t \cdot q \sum_{i=1}^{n i-1}p t \leqslant t \cdot t = t ,$
-$i-1 i-1 k-i k-n n-i (\ast) k-n n k$
+$n (\ast)$
+$P(X_{n} = k) = \sum_{i=1}^{n}qp^{i-1}P(X_{n} = k - i) \leqslant \sum_{i=1}^{n}qp^{i-1}t^{k-i} = t^{k-n} \cdot q \sum_{i=1}^{i-1}p t^{n-i} \leqslant t^{k-n} \cdot t^{n} = t^{k},$
 
 la mise en facteur de $t^{k-n} > 0$ préservant les inégalités. D'où $\mathcal{H}_{k}$.
 
@@ -1175,32 +1181,34 @@ $Xn$
 
 c **R** $k$ o$)$ **é** m $zd^{k}$ p $\vert$ **a** a **c** $\leqslant$ r **t** a **i** i **o** s $($ o **n** $t\vert$ n**.** $z\vert$ d$)^{k}$ eD,soétmreiraemisneàe gtdeéernmdéréeafislnpidot'isuoinntie.fs,Sséolraiites $z$ égri $\in$ éeom $\mathbb{C}$ éatvr $P$ ieqc $($ u $X\vert$ e $z\vert$ c $=<$ on $k$ v $1)$ e$/z$ r $tg_{k}$.ecDnot'neavpperruègsiesqlaaubeqsuo $0$ elus $<$ tmioen $t$ n $\vert$ t $z$ 3. $\vert$ 2D, $<$ o $\vert P$ n $1$ c $($. $X^{n}$ Pa $=$ r
 
-$\sum_{+\infty}_{k} n$
+$\sum_{k} n$
 
-$G_{Xn}(z) = \sum_{k=1}P(X_{n} = k)z^{k}$
+$G_{Xn}(z) = \sum_{k=1}^{+\infty}P(X_{n} = k)z^{k}$
 
 est bien définie pour tout $z$ tel que $\vert z\vert < 1/t$ (et son rayon de convergence est $\geqslant 1/t > 1$).
 
 Calcul. Notons $u_{k} = P(X_{n} = k)$ et $G = G_{Xn}$. Par convergence absolue, on peut sommer
 et réordonner librement. D'après les questions 29 et 30, $u_{k} = 0$ pour $k < n$, $u_{n} = p^{n}$ et $u_{k} =$
-$\sum^{n}_{i=1} qp^{i-1}u_{k-i}$ pour $k > n$. Donc
+$\sum_{i=1}^{n} qp^{i-1}u_{k-i}$ pour $k > n$. Donc
 
 $G(z)-p^{n}z^{n} = \sum_{k>n}u_{k}z^{k} = \sum_{k>n i=1}^{n}\sum qp^{i-1}u_{k-i}z^{k} = \sum_{i=1}^{n}qp^{i-1}z\sum_{k>n}^{i}u_{k-i}z^{k-i} = \sum_{i=1}^{n}qp^{i-1}z^{i} \sum_{j>n-i}u_{j}z^{j},$
 
 l'interversion des deux sommations étant licite car la famille double est sommable (majoration
-$\vert$ d $q$ o $p$ nc $u z^{k}\vert u\leqslant z_{j}q(=t\vert z\vert)$ et $unz_{j}$ es $=$ t fi $G$ n $($ i $z$)$)$.. IOlrvipeonutr $i \geqslant 1$ on a $n - i < n$, et $u_{j} = 0$ pour $j < n$,
-$\sum^{i-1 k-i}_{j>n-i} j \sum^{k}_{j\geqslant n} j$
+$\vert$ d $q$ o $pn^{i-}c^{1}u z^{k}\vert u\leqslant z_{j}q(=t\vert z\vert)$ et $unz_{j}$ es $=$ t fi $G$ n $($ i $z$)$)$.. IOlrvipeonutr $i \geqslant 1$ on a $n - i < n$, et $u_{j} = 0$ pour $j < n$,
+$\sum_{j>n-i}^{k-i} j \sum_{j\geqslant n}^{k} j$
 
-$G(z) - p^{n}z^{n} = G(z) \cdot q \sum_{i=1}^{n i-1}p z^{i},$ soit $G(z)\Bigl(1 - q \sum_{i=1}^{n i-1}p z^{i}\Bigr) = p^{n}z^{n}.$
+$G(z) - p^{n}z^{n} = G(z) \cdot q \sum_{i=1}^{i-1}^{n}p z^{i},$ soit $G(z)\Bigl(1 - q \sum_{i=1}^{i-1}^{n}p z^{i}\Bigr) = p^{n}z^{n}.$
 
 Comme $\vert z\vert < 1/t < 1/p$, on a $pz /= 1$ et
 
-$q \sum_{i=1}^{n i-1}p z^{i} = qz \cdot \frac{1 - (pz)^{n}}{1 - pz},$
+$n$
+$q \sum_{i=1}^{i-1}p z^{i} = qz \cdot \frac{1 - (pz)^{n}}{1 - pz},$
 
 d'où
-$1 - q \sum_{i=1}^{n i-1}p z^{i} = \frac{(1 - pz) - qz\bigl(1 - (pz)^{n}\bigr)}{1 - pz} = \frac{1 - pz - qz + qp^{n}z^{n+1}}{1 - pz} = \frac{qp^{n}z^{n+1} - z + 1}{1 - pz},$
+$n$
+$1 - q \sum_{i=1}^{i-1}p z^{i} = \frac{(1 - pz) - qz\bigl(1 - (pz)^{n}\bigr)}{1 - pz} = \frac{1 - pz - qz + qp^{n}z^{n+1}}{1 - pz} = \frac{qp^{n}z^{n+1} - z + 1}{1 - pz},$
 
-e:fancs'tuieltuislr'iasvanannututl $p$ a $1z$ i.t $+$ Oen $q$ n $zzp_{0}=$ e,ul $z$ ta.droEenlnacfitindoinvleiscfeia-rdc:teesusurs $1$ d$-$ on $q$ n $\sum^{n}$ er $a^{i=}$ i $t^{1} pp^{i- n}z_{0}^{1 n}z^{i}=$ ne $0$,s'daonnncul $ze_{0}$ p $=$ as $0$ s,uarlolersdqisuq'uene $\vert zz\vert=<01$ c$/$ e $t$
+e:fancs'tuieltuislr'iasvanannututl $p$ a $1z$ i.t $+$ Oen $q$ n $zzp_{0}=$ e,ul $z$ ta.droEenlnacfitindoinvleiscfeia-rdc:teesusurs $1$ d$-$ on $q$ n $\sum_{i=1}^{n}$ erait $pp^{i- n}z_{0}^{1 n}z^{i}=$ ne $0$,s'daonnncul $ze_{0}$ p $=$ as $0$ s,uarlolersdqisuq'uene $\vert zz\vert=<01$ c$/$ e $t$
 
 $\forall z \in \mathbb{C}, \vert z\vert < \frac{1}{t}, G_{Xn}(z) = \frac{p^{n}z^{n}(1 - pz)}{qp^{n}z^{n+1} - z + 1}$
 
@@ -1220,8 +1228,8 @@ est « gratuit » et indispensable pour parler de $E(X_{n})$ à la question suiv
 **Stratégie.** Le rayon de convergence de $G_{Xn}$ est $\geqslant 1/t > 1$ : $1$ est intérieur, donc la série dérivée
 converge en $1$ et $E(X_{n}) = G_{Xn}^{\prime}(1)$. On dérive le quotient obtenu en Q33.
 
-**Rédaction.** Existence. D'après la question 33, la série entiè $\sum_{k-1}$ re $k P(X_{n} = k)z^{k}$ a un rayon de
-caobnsovleurmgeennctee $R$ n $z\geqslant=1/1t$: $>$ la $1$ f.amLiallesé $\bigl($ r $k$ ie $P$ d $(X$ é $r_{n}$ iv $=$ ée $k\sum_{k\geqslant1})\bigr)^{k} kP$ e $($ s $Xt^{n}$ so $=$ mm $k)$ a $z$ ble. Caolme mmeêm $Xe_{n}$ reasytopnr,esdqounecscûornevmeergnet
+**Rédaction.** Existence. D'après la question 33, la série entière $\sum_{k} P(X_{n} = k)z^{k}$ a un rayon de
+caobnsovleurmgeennctee $R$ n $z\geqslant=1/1t$: $>$ la $1$ f.amLiallesé $\bigl($ r $k$ ie $P$ d $(X$ é $r_{n}$ iv $=$ ée $k\sum_{k})\bigr)_{k\geqslant}k_{1}P$ e $($ s $Xt^{n}$ so $=$ mm $k)$ a $zb^{k}l^{-}$ e$.^{1}$ Caolme mmeêm $Xe_{n}$ reasytopnr,esdqounecscûornevmeergnet
 
 finie (question 33), $X_{n}$ est d'espérance finie et $E(X_{n}) = G_{Xn}^{\prime}(1)$.
 
@@ -1273,7 +1281,7 @@ stoéruiteesgécoems éetxrpiqaunesioanbssoslounmtevnatlicdoensveetrgl'eonntep.e
 
 $G_{Xn}(z) = a + \sum_{i=1}^{n} \frac{a_{i}}{z - \lambda_{i}} = \Bigl(a - \sum_{i=1}^{n} \frac{a_{i}}{\lambda_{i}}\Bigr) + \sum_{k=1}^{+\infty}\Bigl(-\sum_{i=1 i}^{n}\frac{a_{i}}{\lambda^{k+1}}\Bigr)z^{k}.$
 
-Pe(unantriiècariietlésleddueursr,daé $G$ yv $o^{X}$ en $l^{n}$ o $($ sp $z$ tpr$)$ iec $=$ mteem $\sum$ nt $e^{k}$ n $e^{\geqslant}$ t $n^{1}$ p $P$ soé $($ sr $X$ iite $i^{n}$ fenq $=$ tuiiè $k$ rc$)$ eo $z$) $ï^{k}$.nEcpinodueinrdte $\vert z$ ns $\vert$ utir $<$ fiaun $1$ nt$/$ v $t$ l,oesidsicononaecgffieacudiesesnit $0$ spoodnuetr $z$ le $\vert_{k}z$ s $\vert$ pmo $<$ uêmr $\rho$. $k$ es $\geqslant$ Dcoe $1$ ueffix: csiéernietss
+Pe(unantriiècariietlésleddueursr,daé $G$ yv $o^{X}$ en $l^{n}$ o $($ sp $z$ tpr$)$ iec $=$ mteem $\sum_{k\geqslant1}$ ntenetnp $P$ soé $($ sr $X$ iite $i^{n}$ fenq $=$ tuiiè $k$ rc$)$ eo $z$) $ï^{k}$.nEcpinodueinrdte $\vert z$ ns $\vert$ utir $<$ fiaun $1$ nt$/$ v $t$ l,oesidsicononaecgffieacudiesesnit $0$ spoodnuetr $z$ le $\vert_{k}z$ s $\vert$ pmo $<$ uêmr $\rho$. $k$ es $\geqslant$ Dcoe $1$ ueffix: csiéernietss
 
 $\forall k \in \mathbb{N}^{\ast}, P(X_{n} = k) = -\sum^{n} \frac{a_{i}}{\lambda^{k+1}}.$
 
@@ -1362,7 +1370,7 @@ proba.append(s)
 return proba
 ```
 Justification. Pour $l < n$ et $l = n$ on recopie la question 36. Pour $l > n$, la question 37 donne
-$P(A_{n,l}) = p^{n} + \sum^{n}_{i=1} qp^{i-1}P(A_{n,l-i})$, et $P(A_{n,l-i})$ est stocké dans `proba[l-i-1]`, indice compris
+$P(A_{n,l}) = p^{n} + \sum_{i=1}^{n} qp^{i-1}P(A_{n,l-i})$, et $P(A_{n,l-i})$ est stocké dans `proba[l-i-1]`, indice compris
 entre $l-n-1 \geqslant 0$ et $l-2$ : ces valeurs ont déjà été calculées. La fonction effectue $O(nk)$ opérations.
 
 Exécution. `probas_series(0.5, 100, 5)[99]` renvoie $0,8101...$ : sur $100$ lancers d'une pièce
@@ -1376,14 +1384,15 @@ initiales. Enfin, la fonction doit renvoyer la liste — l'énoncé demande une 
 
 **Question 39**
 
-**Stratégie.** On injecte $v = v$ constante dans la relation et on résout l'équation en $v$, en utilisant
-la somme géométrique $q \sum^{k n}_{i=1} p^{i-1} = 1 - p^{n}$.
+**Stratégie.** On injecte $v_{k} = v$ constante dans la relation et on résout l'équation en $v$, en utilisant
+la somme géométrique $q \sum_{i=1}^{n} p^{i-1} = 1 - p^{n}$.
 
 **Rédaction.** Cherchons $v \in \mathbb{R}$ tel que la suite constante $v_{k} = v$ vérifie, pour $k > n$,
 
-$v = p^{n} + q v + qpv + \cdot\cdot\cdot + qp^{n-1}v = p^{n} + v q \sum_{i=1}^{n i-1}p .$
+$n$
+$v = p^{n} + q v + qpv + \cdot\cdot\cdot + qp^{n-1}v = p^{n} + v q \sum_{i=1}^{i-1}p .$
 
-Or $q \sum^{n}_{i=1} p^{i-1} = q \cdot \frac{1 - p^{n}}{1 - p} = 1 - p^{n}$. L'équation devient
+Or $q \sum_{i=1}^{n} p^{i-1} = q \cdot \frac{1 - p^{n}}{1 - p} = 1 - p^{n}$. L'équation devient
 
 $v = p^{n} + v\bigl(1 - p^{n}\bigr) \Leftarrow\Rightarrow v p^{n} = p^{n} \Leftarrow\Rightarrow v = 1$
 
@@ -1393,7 +1402,7 @@ $\forall k \in \mathbb{N}^{\ast}, v_{k} = 1.$
 
 $\square$
 
-**Commentaire du correcteur.** La somme géométrique $q \sum^{n}_{i=1} p^{i-1} = 1-p^{n}$ est le calcul récurrent
+**Commentaire du correcteur.** La somme géométrique $q \sum_{i=1}^{n} p^{i-1} = 1-p^{n}$ est le calcul récurrent
 du sujet (déjà vu en Q18 et Q31) ; il faut l'avoir automatisé. La réponse $v = 1$ n'est pas une
 ccuoonïnencctluiedlrleeenpscuaerit:ela.erlléecitprraodquuiet (l«e lfaaistuqitueeco $P$ n $($ s $A$ t $a^{n}n^{,k}$ t$)$ e $\rightarrow1$ co $1$ n,vcieenqtu»e),lalaqquueessttiioonn 4d3emdaénmdoannttredrea.déPteernmseinreàr
 
@@ -1403,7 +1412,7 @@ ccuoonïnencctluiedlrleeenpscuaerit:ela.erlléecitprraodquuiet (l«e lfaaistuqit
 admise par l'énoncé permet alors d'identifier les conditions initiales $b_{i}$, données par la question 36.
 
 **Rédaction.** Posons $u_{k} = 1 - P(A_{n,k})$ pour $k \in \mathbb{N}^{\ast}$ et montrons que $(u_{k})$ vérifie $(\star)$.
-Relation de récurrence. Soit $k > n$. En utilisant $q \sum^{n}_{i=1} p^{i-1} = 1 - p^{n}$ (question 39) puis la
+Relation de récurrence. Soit $k > n$. En utilisant $q \sum_{i=1}^{n} p^{i-1} = 1 - p^{n}$ (question 39) puis la
 question 37 :
 
 $\sum_{i=1}^{n}qp^{i-1}u_{k-i} = \sum_{i=1}^{n}qp^{i-1}\bigl(1 - P(A_{n,k-i})\bigr) = \bigl(1 - p^{n}\bigr) - \sum_{i=1}^{n}qp^{i-1}P(A_{n,k-i})$
@@ -1470,7 +1479,7 @@ $\frac{: il n}{A_{n,k}}$
 
 **Stratégie.** On choisit $\alpha$ dans $[M,1[$ assez proche de $1$ pour que $f(\alpha) \geqslant 0$ — possible par continuité
 de $f$ et $f(1) = p^{n} > 0$ (question 31), à condition de vérifier $M < 1$. L'inégalité $f(\alpha) \geqslant 0$ s'écrit
-$q \sum^{n}_{i=1} p^{i-1}\alpha^{n-i} \leqslant \alpha^{n}$ : c'est exactement ce qui fait fonctionner l'hérédité, comme en Q32. Les $n$
+$q \sum_{i=1}^{n} p^{i-1}\alpha^{n-i} \leqslant \alpha^{n}$ : c'est exactement ce qui fait fonctionner l'hérédité, comme en Q32. Les $n$
 rangs $n + 1,...,2n$ sont initialisés par la définition même de $M$.
 
 **Rédaction.** Étape 1 : $M < 1$. Pour $i \in \{n,...,2n - 1\}$, montrons $u_{i+1} < u_{i}$, c'est-à-dire
@@ -1493,7 +1502,8 @@ que $f > 0$ sur $[1 - \delta,1]$. Posons $\alpha = max\bigl(M, 1 - \delta\bigr).
 
 Alors $\alpha \in [M,1[$ (car $M < 1$ et $1 - \delta < 1$) et $\alpha \in [1 - \delta,1[$, donc
 
-$f(\alpha) \geqslant 0,$ c'est-à-dire $q \sum_{i=1}^{n i-1}p \alpha^{n-i} \leqslant \alpha^{n}.$ ( $\ast\ast$)
+$n$
+$f(\alpha) \geqslant 0,$ c'est-à-dire $q \sum_{i=1}^{i-1}p \alpha^{n-i} \leqslant \alpha^{n}.$ ( $\ast\ast$)
 
 Étape 3 : récurrence d'ordre $n$ à partir du rang $n + 1$. Montrons $\mathcal{P}_{k}$ : « $u_{k} \leqslant \alpha^{k-n}$ » pour tout
 $k \geqslant n + 1$.
@@ -1506,10 +1516,10 @@ $u_{n+j} \leqslant \alpha^{j}u_{n} < \alpha^{j} = \alpha^{(n+j)-n},$
 ce qui établit $\mathcal{P}_{n+1},...,\mathcal{P}_{2n}$.
 Hérédité. Soit $k \geqslant 2n+1$ et supposons $\mathcal{P}_{j}$ vraie pour tout $j \in \{n+1,...,k -1\}$. Comme $k > n$,
 la relation $(\star)$ s'applique. Pour $i \in \{1,...,n\}$, on a $k - i \geqslant k - n \geqslant n + 1$ et $k - i \leqslant k - 1$ : les
-hypothèses $\mathcal{P}$ sont disponibles. Donc
-$u_{k} = \sum_{i=1}^{k-i n}qp u_{k-i} \leqslant \sum_{i=1}^{n}qp \alpha = \alpha \cdot q \sum_{i=1}^{n i-1}p \alpha \leqslant \alpha \cdot \alpha = \alpha ,$
+hypothèses $\mathcal{P}_{k-i}$ sont disponibles. Donc
 
-$i-1 i-1 k-i-n k-2n n-i (\ast\ast) k-2n n k-n$
+$n (\ast\ast)$
+$u_{k} = \sum_{i=1}^{n}qp^{i-1}u_{k-i} \leqslant \sum_{i=1}^{n}qp^{i-1}\alpha^{k-i-n} = \alpha^{k-2n} \cdot q \sum_{i=1}^{i-1}p \alpha^{n-i} \leqslant \alpha^{k-2n} \cdot \alpha^{n} = \alpha^{k-n},$
 
 la mise en facteur de $\alpha^{k-2n} > 0$ préservant les inégalités. D'où $\mathcal{P}_{k}$.
 
@@ -1544,7 +1554,7 @@ $k$
 $P \Bigl(\bigcup_{k=1}^{+\infty}A_{n,k}\Bigr) = 1.$
 
 Interprétation. Fixons $n = 10000$. L'événement « au cours de la suite infinie des lancers, on
-o:pbreetnmienieefftresàt,luaunnncmeerotsem.lleDen'tsaépurirneèe,sssciéereileqluedi'aappurpéamcrèaodîietn,,ssc $1$ ee $0$ tt $0$ eé $0$ rv $0$ ménipneimeleseàncutonnessrétacndugetiffipsnro»ib $k$ eas,btdileoitxnéacc $1$ tees:mt ieilnncetlsut $\bigcup$ sp $e^{k\geqslant}$ rd $e^{1}$ sa $A$ qn $u^{1}s^{0}$ e $l^{0}$ e $s^{0}$ s $û^{0,}$ r $k^{k}$.
+o:pbreetnmienieefftresàt,luaunnncmeerotsem.lleDen'tsaépurirneèe,sssciéereileqluedi'aappurpéamcrèaodîietn,,ssc $1$ ee $0$ tt $0$ eé $0$ rv $0$ ménipneimeleseàncutonnessrétacndugetiffipsnro»ib $k$ eas,btdileoitxnéacc $1$ tees:mt ieilnncetlsut $\bigcup_{k\geqslant1}$ sperdesa $A$ qn $u^{1}s^{0}$ e $l^{0}$ e $s^{0}$ s $û^{0,}$ r $k^{k}$.
 
 Ainsi, quelle que soit la valeur de $p \in]0,1[$ (même très petite), on obtiendra presque sûrement, à un
 moment, une série d'au moins $10000$ piles consécutifs. $\square$
@@ -1606,7 +1616,7 @@ le seuil $0,8$ juste avant $k = 100$, ce qui est exactement l'argument de la que
 
 **Rédaction.** Voici la démarche, en six étapes.
 **Étape 1 — se ramener à une récurrence linéaire.** On travaille sur $u_{k} = 1 - P(A_{n,k})$, qui
-vérifie la récurrence linéaire (sans second membre) $u_{k} = \sum^{n}_{i=1} qp^{i-1}u_{k-i}$ pour $k > n$, d'après la
+vérifie la récurrence linéaire (sans second membre) $u_{k} = \sum_{i=1}^{n} qp^{i-1}u_{k-i}$ pour $k > n$, d'après la
 question 40. C'est le gain décisif : le term $e_{t}\bigl($ affine $p^{n}$ de la question 37 $\bigr)$ a disparu.
 **Étape 2 — vectoriser.** Poser $V_{k} = u_{k+n-1}, u_{k+n-2}, ..., u_{k} \in \mathcal{M}_{n,1}(\mathbb{R})$. La récurrence
 s'écrit $V_{k+1} = NV_{k}$, où $N \in \mathcal{M}_{n}(\mathbb{R})$ est la matrice compagnon
@@ -1621,13 +1631,15 @@ $0 \cdot\cdot\cdot 0 1 0$
 **Étape 3 — calculer le polynôme caractéristique.** Le développement du déterminant
 $det(XI_{n} - N)$ (comme en question 17) donne
 
-$\chi_{N}(X) = X^{n} - q \sum_{i=1}^{n i-1}p X^{n-i} = f(X),$
+$n$
+$\chi_{N}(X) = X^{n} - q \sum_{i=1}^{i-1}p X^{n-i} = f(X),$
 
 c'est-à-dire exactement la fonction $f$ de l'introduction. On note $\mu_{1},...,\mu_{n}$ ses racines complexes
 (avec multiplicité).
 $\vert\mu\vert_{n}É_{-}t_{i}$ **a** $\leqslant$ **pe** $\vert\mu\vert4_{n-}—_{1}$ po **m** u **o** r **n** $i$ **t** $\geqslant$ **re** $1$ **r**, d **q** o **u** n **e** c $\vert\mu_{i}\vert < 1$**.** Soit $\mu$ une racine de $f$ et supposons $\vert\mu\vert \geqslant 1$. Alors
 
-$\vert\mu\vert^{n} = \vert q \sum_{i=1}^{n i-1}p \mu^{n-i}\vert \leqslant q \sum_{i=1}^{n i-1}p \vert\mu\vert^{n-i} \leqslant \vert\mu\vert^{n-1} q \sum_{i=1}^{n i-1}p = \vert\mu\vert^{n-1}\bigl(1 - p^{n}\bigr) < \vert\mu\vert^{n-1},$
+$n n n$
+$\vert\mu\vert^{n} = \vert q \sum_{i=1}^{i-1}p \mu^{n-i}\vert \leqslant q \sum_{i=1}^{i-1}p \vert\mu\vert^{n-i} \leqslant \vert\mu\vert^{n-1} q \sum_{i=1}^{i-1}p = \vert\mu\vert^{n-1}\bigl(1 - p^{n}\bigr) < \vert\mu\vert^{n-1},$
 
 dd'iomùen $\vert\mu$ si $\vert$ on $<n1$, d:e cl'oéntutrdaedidcetsioqnu.esDtioonncs 1t8ouettes24l.e)s racines vérifient $\vert\mu_{i}\vert < 1$. (C'est le pendant, en
 
@@ -1641,7 +1653,7 @@ $n$ ce$/($ q $n$ u' $+$ in $1$ te$)$ rd;itla $\Psi r_{\prime}a_{\prime}($ c $X$ 
 simples : $N$ possède $n$ valeurs propres distinctes et est diagonalisable dans $\mathcal{M}_{n}(\mathbb{C})$, $N = QDQ^{-1}$
 avec $D = diag(\mu_{1},...,\mu_{n})$.
 **Étape 6 — conclure.** On écrit $V_{k} = QD^{k-1}Q^{-1}V_{1}$ et l'on lit la dernière composante, qui vaut
-$u_{k}$ : comme en question 21, il existe $(\gamma_{1},...,\gamma_{n}) \in \mathbb{C}^{n}$ tel que $u_{k} = \sum^{n}_{i=1} \gamma_{i}\mu_{i}^{k-1}$ pour tout $k \geqslant 1$.
+$u_{k}$ : comme en question 21, il existe $(\gamma_{1},...,\gamma_{n}) \in \mathbb{C}^{n}$ tel que $u_{k} = \sum_{i=1}^{n} \gamma_{i}\mu_{i}^{k-1}$ pour tout $k \geqslant 1$.
 Enfin $\mu_{i} /= 0$ (car $f(0) = -qp^{n-1} /= 0$), donc en posant $c_{i} = \gamma_{i}/\mu_{i}$ on obtient
 
 $\forall k \in \mathbb{N}^{\ast}, P(A_{n,k}) = 1 - u_{k} = 1 - \sum_{i=1}^{n}c_{i} \mu_{i}^{k}, \vert\mu_{i}\vert < 1.$

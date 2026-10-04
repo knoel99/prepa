@@ -34,7 +34,7 @@ et Q22–Q24 (dimensionnement avec approximations à justifier) sont les endroit
 les écarts.
 
 **Points de vigilance repérables dès la lecture.** Le substrat occupe le demi-esp e $x > 0$ (figure
-1) : l'intégrale de normalisation de Q5 est sur $[0,+\infty[$, et la donnée $\int^{+\infty}_{0}e^{-u^{2}}du = \surd^{\frac{ac}{\pi}}/2$ le confirme.
+1) : l'intégrale de normalisation de Q5 est sur $[0,+\infty[$, et la donnée $\int_{0}^{+\infty}e^{-u^{2}}du = \surd^{\frac{ac}{\pi}}/2$ le confirme.
 
 Le hacheur de la figure 6 est un hacheur parallèle (élévateur) : $E > U$, donc $E = U/(1 - \alpha)$ et non
 $E = \alpha U$. Enfin les calculatrices sont interdites : toutes les données numériques sont calibrées pour
@@ -143,7 +143,7 @@ homogènes — le réflexe est de vérifier avec $[D] = m^{2} \cdot s^{-1}$ avan
 pour fixer $\alpha$ : à tout instant $t > 0$, tous les atomes initialement déposés sur le plan $x = 0$ se retrouvent
 
 dans le substrat, c'est-à-dire dans le demi-espace $x > 0$ (figure 1). On écrit donc que l'intégra de
-$C$ sur $[0,+\infty[$, par unité d'aire du plan $x = 0$, vaut $\sigma$, et on utilise la donnée $\int^{+\infty}_{0} e^{-u^{2}}du = \surd^{\frac{le}{\pi}}/2$.
+$C$ sur $[0,+\infty[$, par unité d'aire du plan $x = 0$, vaut $\sigma$, et on utilise la donnée $\int_{0}^{+\infty} e^{-u^{2}}du = \surd^{\frac{le}{\pi}}/2$.
 
 **Rédaction.** Considérons un cylindre de substrat de section droite unité, d'axe $(Ox)$, s'appuyant
 sur le plan $x = 0$. Il contient à $t = 0$ exactement $\sigma$ atomes de phosphore. Comme il n'y a ni apparition
@@ -169,7 +169,7 @@ est bien une concentration. $\square$
 **Commentaire du correcteur.** Le piège est le domaine d'intégration. $\surd$ Le profil $C(x,t)$ est une
 gaussienne, et le réflexe « gaussienne $\Rightarrow$ intégrale sur $\mathbb{R}$ » conduit à $\alpha = \sigma/(2 \pi D)$, faux d'un facteur
 2 : la figure 1 montre que le substrat n'existe que pour $x > 0$, et la donnée fournie par l'énoncé est
-justement $\int^{+\infty}_{0}$ et non $\int^{+\infty}_{-\infty}$. Deuxième point : il faut dire pourquoi l'intégrale vaut $\sigma$ (conservation)
+justement $\int_{0}^{+\infty}$ et non $\int_{-\infty}^{+\infty}$. Deuxième point : il faut dire pourquoi l'intégrale vaut $\sigma$ (conservation)
 et non l'affirmer; troisième point, la vérification que le résultat ne dépend pas de $t$ est la preuve que
 la démarche est cohérente, elle mérite une ligne.
 ### Q6.

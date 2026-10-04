@@ -58,7 +58,7 @@ Vérification. On exécute successivement :
 initialisé à **false**, et on rejette si l'on rencontre deux fois le même sommet — $O(n)$;
 (iii) chaque paire consécutive est une arête de $G$, c'est-à-dire $c(s_{i},s_{i+1}) /= +\infty$ pour $0 \leq i \leq n - 1$
 — $n$ lectures dans la matrice, $O(n)$;
-(iv) $\sum^{n-1}_{i=0} c(s_{i},s_{i+1}) \leq k$ — $n$ additions d'entiers écrits dans l'instance, donc $O(n)$ opérations
+(iv) $\sum_{i=0}^{n-1} c(s_{i},s_{i+1}) \leq k$ — $n$ additions d'entiers écrits dans l'instance, donc $O(n)$ opérations
 élémentaires.
 Le coût total est $O(n)$ opérations élémentaires, donc polynomial en la taille de l'instance.
 Correction du critère. Si $\sigma$ passe les quatre tests, alors $\sigma$ est bien un cycle qui passe une fois et
@@ -169,7 +169,7 @@ un c **R** yc **é** l **d** e **a** h **c** a **t** m **io** i **n** lt**.** on
 $0 n-1 0$
 $H^{\prime}$ emprunte exactement $n$ arêtes. D'après la règle (ii), chacune a un coût dans $\{1,2\}$, donc
 $c(H^{\prime}) \geq n$. Avec l'hypothèse $c(H^{\prime}) \leq n$, on obtient $c(H^{\prime}) = n$.
-Écrivons $c(H^{\prime}) = \sum^{n-1}_{i=0} c(s_{i},s_{i+1})$ avec $s_{n} = s_{0}$ et $c(s_{i},s_{i+1}) \geq 1$ pour tout $i$. Si l'une de ces $n$
+Écrivons $c(H^{\prime}) = \sum_{i=0}^{n-1} c(s_{i},s_{i+1})$ avec $s_{n} = s_{0}$ et $c(s_{i},s_{i+1}) \geq 1$ pour tout $i$. Si l'une de ces $n$
 v $i$ a $\in$ le $\left[$ u $0$ r$,$ s $n$ v$-$ ala $1$ i $\right]$ t. $2$, la somme serait au moins $n + 1 > n$ : c'est exclu. Donc $c(s_{i},s_{i+1}) = 1$ pour tout
 
 Par la règle (ii) lue en sens inverse, un coût $1$ signifie exactement que l'arête existe dans $G$ :
@@ -392,7 +392,7 @@ $O(n^{2} + p)$ opérations élémentaires : $G^{\prime}$ se construit en temps p
 
 $\square$
 
-qdu'oiu **C** ébv **o** lii **m** eter **m** lu'én **e** te **n** a **t** pm **a** ea **ir** (j **e** iovr)a **d**,t **u** qioun **c** i **o** eg **r** sr **r** to **e** sl **c** sai **t** èp **e** r **u** leu **r** sd**.** uvLotelyuplmeemin $\sum$ meu $e_{s}$ s $($ ed $d($ e( $s$ s $2)m$ p$-$ o $n$ i $1$ ga$)$ nréê $\leq$ etse $n$ sd) $\cdot$ ee $n$ tm.qaLuiani, fà(a $\sum$ uet $l^{s}$ lee $d$ l $($ sa $s$ eu$)$ pll $=$ eu,si $2$ mc $\vert$ o $A$ pû $\vert$ ot)seeeussltee lts'eeorrumatiietl
+qdu'oiu **C** ébv **o** lii **m** eter **m** lu'én **e** te **n** a **t** pm **a** ea **ir** (j **e** iovr)a **d**,t **u** qioun **c** i **o** eg **r** sr **r** to **e** sl **c** sai **t** èp **e** r **u** leu **r** sd**.** uvLotelyuplmeemin $\sum_{s}$ meues $($ ed $d($ e( $s$ s $2)m$ p$-$ o $n$ i $1$ ga$)$ nréê $\leq$ etse $n$ sd) $\cdot$ ee $n$ tm.qaLuiani, fà(a $\sum_{s}$ uetllee $d$ l $($ sa $s$ eu$)$ pll $=$ eu,si $2$ mc $\vert$ o $A$ pû $\vert$ ot)seeeussltee lts'eeorrumatiietl
 
 $n^{2}$. Comme en question 3, il ne suffit pas de compter les opérations : il faut aussi constater que la
 sortie est de taille polynomiale, sans quoi le reste de la chaîne de réductions s'effondrerait.
@@ -958,7 +958,7 @@ récurrence sur $n \in \mathbb{N}$ la propriété
 $\mathcal{P}(n) : \forall i \in \left[0,2^{n} - 1\right], t_{i}^{\prime} = t_{i}.$
 
 Initialisation. $\mathcal{P}(0)$ : les deux définitions posent $t_{0} = t_{0}^{\prime} = 0$.
-$\geq$ dan $n$ Lsse $\{$ om $0$ n$,$ tm $1$ ne $\}$ u.elSst.olAi'télco $i$ rri $\in$ stu $2\left[r^{n}0$ e$,+$ b $2^{n}$ i $i$ n $=-$ air $11$ e $\right]\cdot$.e $2$ s $É^{n}$ tc $+$ urin $\sum$ vio $q_{k}$ n $u_{<}$ s $e_{n}$) $i$. $d=$ D $\sum_{k k}2$ onc $e^{k}s^{<}t^{n}$ l' $dé^{k}$ c $2$ r $i^{k}$ tu; rceombimnaeir $i$ e $<$ de $22^{n n}$, $+$ to $i$ u(slelesschchiffiffrersessodn'itnbdiiecne
+$\geq$ dan $n$ Lsse $\{$ om $0$ n$,$ tm $1$ ne $\}$ u.elSst.olAi'télco $i$ rri $\in$ stu $2\left[r^{n}0$ e$,+$ b $2^{n}$ i $i$ n $=-$ air $11$ e $\right]\cdot$.e $2$ s $É^{n}$ tc $+$ urin $\sum_{k<n}$ vioqnuse) $i$. $d=D_{k}2$ o $\sum_{k<n}^{k}$ ncest l' $dé^{k}$ c $2$ r $i^{k}$ tu; rceombimnaeir $i$ e $<$ de $22^{n n}$, $+$ to $i$ u(slelesschchiffiffrersessodn'itnbdiiecne
 
 $b_{2}n_{+i} = b_{i} + 1.$
 

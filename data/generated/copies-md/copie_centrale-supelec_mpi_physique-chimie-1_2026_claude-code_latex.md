@@ -586,7 +586,7 @@ grossièrement divergente) et commentée physiquement, pas seulement constatée.
 l'origine du problème : le modèle attribue une énergie de point zéro à des modes de pulsation
 arbitrairement élevée, alors que la description « conducteur parfait » cesse d'être valide bien avant
 — argument que l'énoncé reprend d'ailleurs pour justifier la troncature à $n_{0}$. Contrôle : l'expression
-tronquée $\sum^{n0}_{n=1} n = n_{0}(n_{0} + 1)/2$ redonne bien $E(a) = \frac{\hslash\pi c}{4a}n_{0}(n_{0} + 1)$ fournie par l'énoncé.
+tronquée $\sum_{n=1}^{n0} n = n_{0}(n_{0} + 1)/2$ redonne bien $E(a) = \frac{\hslash\pi c}{4a}n_{0}(n_{0} + 1)$ fournie par l'énoncé.
 ### Q18
 
 **Stratégie.** La seule difficulté est d'identifier la densité de modes $\rho_{kz}$, que l'énoncé ne donne pas
@@ -1041,7 +1041,7 @@ $a_{eq} = \bigl(\frac{\pi^{2}\hslash c/240}{u(T)}\bigr)^{1/4} = \bigl(\frac{1,29
 Au-delà de quelques micromètres, la correction thermique devient donc essentielle — ce qui explique
 qu'elle soit un enjeu des expériences modernes de Casimir à grande distance. $\square$
 
-**Commentaire du correcteur.** L'énoncé fournit $\int^{\infty}_{0} x^{3}/(e^{x} - 1)dx = \pi^{4}/15$ : c'est le signal
+**Commentaire du correcteur.** L'énoncé fournit $\int_{0}^{\infty} x^{3}/(e^{x} - 1)dx = \pi^{4}/15$ : c'est le signal
 qu'il faut effectuer le changement de variable et non chercher une primitive. Le changement de
 variable doit être justifié ( $\mathcal{C}^{1}$, bijectif). Deux points de vigilance : les puissances lors de l'application
 numérique ( $\hslash^{3}$, $c^{3}$, $(k_{B}T)^{4}$) — on peut contrôler le résultat par la loi de Stefan sous sa forme

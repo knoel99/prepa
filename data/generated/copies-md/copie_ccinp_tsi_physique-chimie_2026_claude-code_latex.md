@@ -533,7 +533,7 @@ $\int_{a}^{b} f(x)dx \simeq h\sum_{k=0}^{n-1}f\bigl(a + \bigl(k + \frac{1}{2}\bi
 
 Ldé'acpropîrtoexnim $1$ a$/$ t $n$ io $2$ npoeustr cde'attuetavnatriamnetiel.leEunrereqmuepl $n$ açaenstt lgaracnodns:tasnite $f$ peasrt ldeesecglamsesnet $\mathcal{C}j^{2}$ o,igln'earnrteu $\bigl($ r $x_{k}$ c$,$ o $f$ m $($ m $x_{k}$ i$)$ s $\bigr)$ e
 
-à $\bigl(x_{k+1},f(x_{k+1})\bigr)$, on obtient la méthode des trapèzes, $\int^{b}_{a} f \simeq h\sum^{n-1}_{k=0} \frac{f(x_{k})+f(x_{k+1})}{2}$.
+à $\bigl(x_{k+1},f(x_{k+1})\bigr)$, on obtient la méthode des trapèzes, $\int_{a}^{b} f \simeq h\sum_{k=0}^{n-1} \frac{f(x_{k})+f(x_{k+1})}{2}$.
 
 En Python :
 
@@ -643,7 +643,7 @@ $P/(RT)$ s'exprime en mol $\cdot m^{-3}$, ce qui est bien une densité de quanti
 $\frac{n_{v}(40 km)}{n_{v}(0)} = e^{-5} \approx 6,7 \cdot 10^{-3},$
 
 soit moins de $1 \%$ de la densité au sol. Plus précisément, la quantité de matière contenue dans une
-colonne d'atmosphère est proportionnelle à $\int^{+\infty}_{0} n_{v}(z)dz = n_{v}(0)H$, et la fraction située au-dessus
+colonne d'atmosphère est proportionnelle à $\int_{0}^{+\infty} n_{v}(z)dz = n_{v}(0)H$, et la fraction située au-dessus
 de $40$ km vaut $+_{\infty} -_{z/H}$
 $\frac{\int_{5H} e dz}{+\infty -z/H} = e^{-5} \approx 0,7 \%.$
 $\int_{0} e dz$

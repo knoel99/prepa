@@ -95,8 +95,8 @@ val = 2 * val + bit_lst[n - 1 - i]
 return val
 ```
 
-L'invariant est le suivant : après le tour d'indice $i$, `val` vaut $\sum^{i}_{j=0} n_{n-1-j} 2^{i-j}$, c'est-à-dire l'entier
-codé par les $i + 1$ bits de poids les plus forts. À la sortie ( $i = n - 1$), `val` $= \sum^{n-1}_{j=0} n_{j}2^{j}$, la valeur
+L'invariant est le suivant : après le tour d'indice $i$, `val` vaut $\sum_{j=0}^{i} n_{n-1-j} 2^{i-j}$, c'est-à-dire l'entier
+codé par les $i + 1$ bits de poids les plus forts. À la sortie ( $i = n - 1$), `val` $= \sum_{j=0}^{n-1} n_{j}2^{j}$, la valeur
 cherchée. La boucle fait $n$ tours à coût constant : la complexité est bien linéaire en la taille de la
 liste. On vérifie sur l'exemple de l'énoncé : `bit_to_int([0,1,0,1,0,1])` $= 42$, et `bit_to_int([])`
 $= 0$.
@@ -155,7 +155,7 @@ retenue = s // 2
 `return res`
 
 Correction : notons $u = \sum_{i<n} u_{i}2^{i}$ et $v = \sum_{i<n} v_{i}2^{i}$. On montre par récurrence sur $i$ l'invariant :
-a $\bigl($ près le tour $i,_{j}\bigr)$ la liste `res` cod $e_{i+}l_{1}$ es $i + 1$ bits de poids faibles de $u + v$ et l'on a $\sum_{j}_{j\leq i}(_{n}u_{j} + v_{j})2^{j} =$
+a $\bigl($ près le tour $i,_{j}\bigr)$ la liste `res` cod $e_{i+}l_{1}$ es $i + 1$ bits de poids faibles de $u + v$ et l'on $a_{j}\sum_{j\leq i}(_{n}u_{j} + v_{j})2^{j} =$
 $\sum_{j\leq i}$ `res` $[j]2 +$ `retenue` $\cdot 2$ . À la sortie de boucle, $u + v = \sum_{j<n}$ `res` $[j]2 + r 2$ ; le dernier
 `append` ajoute le chiffre $r \in \{0,1\}$ de rang $n$, de sorte que `res` code exactement $u + v$. La fonction
 construit bien une nouvelle liste et ne modifie pas ses arguments. Elle est linéaire en $n$.
@@ -196,12 +196,12 @@ message.
 
 **Question 6**
 
-**Stratégie.** L'indication de l'énoncé donne l'algorithme : si $n = \sum^{k}_{i=0} n_{i}2^{i}$, alors $n mod 2 = n_{0}$
-et $n \div 2 = \sum^{k-1}_{i=0} n_{i+1}2^{i}$. On extrait donc les chiffres un à un, du poids faible vers le poids fort,
+**Stratégie.** L'indication de l'énoncé donne l'algorithme : si $n = \sum_{i=0}^{k} n_{i}2^{i}$, alors $n mod 2 = n_{0}$
+et $n \div 2 = \sum_{i=0}^{k-1} n_{i+1}2^{i}$. On extrait donc les chiffres un à un, du poids faible vers le poids fort,
 c'est-à-dire dans l'ordre même où on doit les ranger dans la liste.
-**Rédaction.** Écrivons $n = \sum^{k}_{i=0} n_{i}2^{i}$ avec $n_{i} \in \{0,1\}$. Alors $n = n_{0}+2\sum^{k}_{i=1} n_{i}2^{i-1}$, où la somme
+**Rédaction.** Écrivons $n = \sum_{i=0}^{k} n_{i}2^{i}$ avec $n_{i} \in \{0,1\}$. Alors $n = n_{0}+2\sum_{i=1}^{k} n_{i}2^{i-1}$, où la somme
 est un entier; comme $n_{0} \in \{0,1\}$, l'unicité de la division euclidienne par 2 donne $n_{0} = n mod 2$ et
-$n \div 2 = \sum^{k}_{i=1} n_{i}2^{i-1}$, dont les chiffres sont $n_{1},n_{2},...$ : une division entière par 2 « décale » la
+$n \div 2 = \sum_{i=1}^{k} n_{i}2^{i-1}$, dont les chiffres sont $n_{1},n_{2},...$ : une division entière par 2 « décale » la
 décomposition d'un cran vers les poids faibles. D'où la boucle :
 
 `def int_to_bit(n):`
@@ -259,7 +259,8 @@ $\frac{C(2^{p})}{4^{p}} = \frac{4C(2^{p-1})}{4^{p}} + \frac{\lambda2^{p}}{4^{p}}
 
 En sommant ces égalités pour $j = 1,...,p$ (télescopage) :
 
-$D_{p} = D_{0} + \lambda\sum_{j=1}^{p -j}2 = c_{0} + \lambda\bigl(1 - 2^{-p}\bigr) \leq c_{0} + \lambda.$
+$p$
+$D_{p} = D_{0} + \lambda\sum_{j=1}^{-j}2 = c_{0} + \lambda\bigl(1 - 2^{-p}\bigr) \leq c_{0} + \lambda.$
 
 Donc $C(2^{p}) = 4^{p}D_{p} \leq (c_{0} +\lambda)4^{p} = (c_{0} +\lambda)k^{2}$, d'où $C(k) = O(k^{2})$. Réciproquement, en ne gardant
 que le terme récursif, $C(2^{p}) \geq 4C(2^{p-1}) \geq \cdot\cdot\cdot \geq 4^{p} C(1) = c_{0}k^{2}$, donc $C(k) = \Omega(k^{2})$.
@@ -302,7 +303,7 @@ $k/2$ chiffres, décalages par $b^{k/2}$ et $b^{k}$, recollement — restent lin
 est donc $\bigl( \bigr)$
 $C(k) = 3C \frac{k}{2} + \lambda k.$
 
-(Le mê $m_{p}$ e télesco $p_{p}$ age qu $\bigl($' $e_{l}n_{og_{2}}Q_{3}$ 7 $\bigr)$, avec $D_{p} = C(2^{p})/3^{p}$, donne $D_{p} = c_{0} + \lambda\sum^{p}_{j=1}(2/3)^{j} \leq c_{0} + 2\lambda$,
+(Le mê $m_{p}$ e télesco $p_{p}$ age qu $\bigl($' $e_{l}n_{og_{2}}Q_{3}$ 7 $\bigr)$, avec $D_{p} = C(2^{p})/3^{p}$, donne $D_{p} = c_{0} + \lambda\sum_{j=1}^{p}(2/3)^{j} \leq c_{0} + 2\lambda$,
 
 d'où $C(2 ) = O(3 ) = O k$ , ce que l'énoncé admet.)
 $\square$
@@ -331,8 +332,8 @@ de feuilles, $4^{p} = k^{2}$ contre $3^{p} = k^{log_{2} 3} \simeq k^{1,585}$, qu
 
 **Stratégie.** On lit l'effet de la multiplication par $b^{i}$ sur la décomposition $n = \sum_{j} n_{j}b^{j}$, puis on le
 traduit sur la liste, en se rappelant que le rang dans la liste est l'exposant de $b$.
-**Rédaction.** Si $n = \sum^{k}_{j=0} n_{j}b^{j}$, alors $b^{i} n = \sum_{k}^{k}_{j=0} n_{j}b^{j+i} = \sum^{k+i}_{m=i} n_{m-i}b^{m}$ : les chiffres de $b^{i}n$
-sont $0$ pour les rangs $0$ à $i - 1$, puis $n_{0},n_{1},...,n$ pour les rangs $i$ à $k + i$. Autrement dit, la
+**Rédaction.** Si $n = \sum_{j=0}^{k} n_{j}b^{j}$, alors $b^{i} n = \sum_{j=0}^{k} n_{j}b^{j+i} = \sum_{m=i}^{k+i} n_{m-i}b^{m}$ : les chiffres de $b^{i}n$
+sont $0$ pour les rangs $0$ à $i - 1$, puis $n_{0},n_{1},...,n_{k}$ pour les rangs $i$ à $k + i$. Autrement dit, la
 multiplication par $b^{i}$ est un décalage de $i$ rangs vers les poids forts : chaque chiffre est déplacé du
 rang $j$ au rang $j + i$, et $i$ chiffres nuls apparaissent aux rangs les plus faibles. Sur la représentation
 en liste, les poids faibles étant en tête, cela revient à insérer $i$ zéros au début de la liste. Aucune

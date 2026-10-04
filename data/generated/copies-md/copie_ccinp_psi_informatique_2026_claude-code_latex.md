@@ -335,7 +335,9 @@ de la boucle `for i in range(N)` de `distance2` :
 **Invariant** $\mathcal{I}(i)$**.** Au moment d'entamer l'itération d'indice $i$ (pour $0 \leq i \leq N$, la valeur $i = N$
 correspondant à la sortie de boucle), la variable `d` vaut
 
-`d` $= \sum_{0\leq j<i j\in/A}\bigl($ `S1[j]` $-$ `S2[j]` $\bigr)^{2}.$
+`d` $= \sum_{0\leq j<i}\bigl($ `S1[j]` $-$ `S2[j]` $\bigr)^{2}.$
+
+$j\in/A$
 
 Cet invariant suffit à établir la correction : $\mathcal{I}(0)$ est vraie car la somme vide vaut $0$, ce qui est bien
 la valeur d'initialisation de `d`; et $\mathcal{I}(N)$ donne, en sortie de boucle, `d` $= \sum_{j\in/A}($ `S1[j]` $-$ `S2[j]`$)^{2}$, si

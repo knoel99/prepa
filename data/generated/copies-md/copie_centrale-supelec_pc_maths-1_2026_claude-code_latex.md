@@ -581,11 +581,11 @@ ce sont ces battements lents que Le Verrier a dû ajuster sur les observations d
 sommes doubles obtenues sont identiques à l'ordre de sommation près. Le cas de deux matrices
 semblables s'en déduit en groupant astucieusement le produit $P^{-1}AP$.
 **Rédaction.** Première partie. Soient $A = (a_{ij})$ et $B = (b_{ij})$ dans $M_{3}(\mathbb{R})$. Pour tout $i$, le
-coefficient diagonal $(i,i)$ de $AB$ vaut $\sum^{3}_{j=1} a_{ij}b_{ji}$, donc
+coefficient diagonal $(i,i)$ de $AB$ vaut $\sum_{j=1}^{3} a_{ij}b_{ji}$, donc
 
 $Tr(AB) = \sum_{i=1 j=1}^{3 3}\sum a_{ij}b_{ji}.$
 
-De même $Tr(BA) = \sum^{3}_{j=1} \sum^{3}_{i=1} b_{ji}a_{ij}$. Ces deux sommes portent sur le même ensemble fini d'indices
+De même $Tr(BA) = \sum_{j=1}^{3} \sum_{i=1}^{3} b_{ji}a_{ij}$. Ces deux sommes portent sur le même ensemble fini d'indices
 $\left[$ d $1$ é$,$ p $3$ e $\right]n^{2}$ deatnstupralsesdme lê'moredsretedrme esosm $a_{i}m_{j}ba_{j}t_{i}$ io(lne,produit de deux réels est commutatif) ; une somme finie ne
 
 $\forall(A,B) \in M_{3}(\mathbb{R})^{2}, Tr(AB) = Tr(BA).$

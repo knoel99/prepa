@@ -303,8 +303,8 @@ pas de temps constant. La moyenne temporelle se réduit alors à la moyenne arit
 
 relevées.
 **Rédaction.** Les instants de mesure étant régulièrement espacés d'un pas $\Delta t$ et couvrant
-une période $T = N\Delta t$, la moyenne temporelle $\frac{1}{T} \int^{T}_{0} q dt$ s'approche par la somme de Riemann
-$\frac{1}{N\Delta t} \sum^{N-1}_{k=0} q_{k}\Delta t = \frac{1}{N} \sum^{N-1}_{k=0} q_{k}$ :
+une période $T = N\Delta t$, la moyenne temporelle $\frac{1}{T} \int_{0}^{T} q dt$ s'approche par la somme de Riemann
+$\frac{1}{N\Delta t} \sum_{k=0}^{N-1} q_{k}\Delta t = \frac{1}{N} \sum_{k=0}^{N-1} q_{k}$ :
 
 `def moyenne(q):`
 ```

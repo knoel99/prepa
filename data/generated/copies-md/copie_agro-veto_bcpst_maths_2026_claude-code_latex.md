@@ -23,7 +23,7 @@ du sujet est le déploiement mathématique de ce contraste :
 — la **partie II** construit, par l'inégalité de Markov puis la méthode de Chernoff, deux bornes de
 queue et compare leur qualité : la loi de Poisson a une queue très légère;
 — la **partie III**, d'apparence purement algébrique, étudie l'opérateur $\sum a_{k}X^{k} \mapsto \sum k!a_{k}X^{k}$, qui
-n'est autre que la transformée $\nu \mapsto \frac{1}{\nu} \int^{+\infty}_{0} P(s)e^{-s/\nu}ds$ — la transformée de Laplace qui servira
+n'est autre que la transformée $\nu \mapsto \frac{1}{\nu} \int_{0}^{+\infty} P(s)e^{-s/\nu}ds$ — la transformée de Laplace qui servira
 à fabriquer la loi de la partie IV — complétée par une question de commutant matriciel;
 — la **partie IV** construit la loi de Yule–Simon, loi à queue lourde, comme mélange continu de lois
 géométriques;
@@ -195,14 +195,17 @@ $\mathbb{E}(X) = \sum_{x\in X(\Omega)}x\mathbb{P}(X = x),$
 
 la famille étant sommable par hypothèse. Séparons le support en deux :
 
-$\mathbb{E}(X) = \sum_{x\in X(\Omega) x\leq a}x\mathbb{P}(X = x)+\sum_{x\in X(\Omega) x>a}x\mathbb{P}(X = x) \geq \sum_{x\in X(\Omega) x>a}x\mathbb{P}(X = x).$
+$\mathbb{E}(X) = \sum_{x\in X(\Omega)}x\mathbb{P}(X = x)+\sum_{x\in X(\Omega)}x\mathbb{P}(X = x) \geq \sum_{x\in X(\Omega)}x\mathbb{P}(X = x).$
 
+$x\leq a x>a x>a$
 $\{ \geq_{0}$ c $\}_{a}\{_{r x\geq0} \}$
 
 La positivité de $X$ est ce qui rend la première somme positive, donc négligeable dans le bon sens.
 Sur la seconde somme, tous les $x$ vérifient $x > a$, donc $x\mathbb{P}(X = x) \geq a\mathbb{P}(X = x)$ et
 
-$\mathbb{E}(X) \geq a\sum_{x\in X(\Omega) x>a}\mathbb{P}(X = x) = a\mathbb{P}(X > a),$
+$\mathbb{E}(X) \geq a\sum_{x\in X(\Omega)}\mathbb{P}(X = x) = a\mathbb{P}(X > a),$
+
+$x>a$
 
 la dernière égalité étant la $\sigma$-additivité : l'événement $\{X > a\}$ est la réunion disjointe des $\{X = x\}$
 pour $x \in X(\Omega)$, $x > a$. Comme $a > 0$, on divise :
@@ -260,8 +263,8 @@ Psiaertlesetuhléeomrèemntesdielatrfaanmsfiellret $\bigl($ a $ep_{t}p_{k}$ l $e
 
 $k\in\mathbb{N} t$
 termes sont positifs et
-$k$
-$\sum_{k=0}^{+\infty tk}e e^{-\lambda}\frac{\lambda^{k}}{k!} = e\sum_{k=0}^{+\infty -\lambda} \frac{\bigl(\lambda e^{t}\bigr)}{k!}.$
+$+\infty +\infty k$
+$\sum_{k=0}^{tk}e e^{-\lambda}\frac{\lambda^{k}}{k!} = e\sum_{k=0}^{-\lambda} \frac{\bigl(\lambda e^{t}\bigr)}{k!}.$
 
 La série exponentielle $\sum_{k} u^{k}/k!$ converge pour tout réel $u$ et vaut $e^{u}$ ; ici $u = \lambda e^{t}$, réel bien défini.
 La série converge donc, la famille est sommable (termes positifs), $Z_{t}$ admet une espérance et
@@ -391,7 +394,7 @@ cceormt **S** api **t** an **r** r **a** a $M$ **t** is **é** o **g**—n **ie*
 $\vert P(s)\vert e^{-s/(2\nu)}$ pour $s \geq 0$.
 
 Existence de $M$. Comme $1/(2\nu) > 0$, le théorème des croissances comparées affirme que
-$s$ ed $x^{j}$ o $e$ in $s^{-}$ c $t^{s}e^{/}g^{(}M(^{2}s^{\nu})^{)}\geq\rightarrow\rightarrow000$ teqqluuqaaunnedd $ss \rightarrow\rightarrow ++\infty\infty$,ppaorucrotmobuitn $j$ ai $\in$ so $\mathbb{N}$ n.liOnéra $\vert$ i $P$ re $($. $s$ P$)\vert$ aersdtémfinaijtoiroénpdaer l $\sum^{n}$ a $l^{j}i^{=}m^{0}$ i $\vert$ t $ae^{j}$ ( $\vert sa^{j}$ vepcou $\epsilon$ r $=s1\geq$), $0$ il,
+$s$ ed $x^{j}$ o $e$ in $s^{-}$ c $t^{s}e^{/}g^{(}M(^{2}s^{\nu})^{)}\geq\rightarrow\rightarrow000$ teqqluuqaaunnedd $ss \rightarrow\rightarrow ++\infty\infty$,ppaorucrotmobuitn $j$ ai $\in$ so $\mathbb{N}$ n.liOnéra $\vert$ i $P$ re $($. $s$ P$)\vert$ aersdtémfinaijtoiroénpdaer l $\sum_{j=0}^{n}$ a limi $\vert$ t $ae^{j}$ ( $\vert sa^{j}$ vepcou $\epsilon$ r $=s1\geq$), $0$ il,
 
 $\forall s > M, g(s) = \vert P(s)\vert e^{-s/(2\nu)} \leq 1.$
 
@@ -400,15 +403,15 @@ En multipliant par $e^{-s/(2\nu)} > 0$ et en utilisant $e^{-s/(2\nu)} \cdot e^{-
 $\exists M \geq 0, \forall s > M, \vert P(s)\vert e^{-s/\nu} \leq e^{-s/(2\nu)}.$
 
 Convergence de l'intégrale. La fonction $s \mapsto P(s)e^{-s/\nu}$ est continue sur $[0,+\infty[$ (produit de
-fonctions continues), donc l'intégrale $\int^{M}_{0} P(s)e^{-s/\nu}ds$ est une intégrale de fonction continue sur un
+fonctions continues), donc l'intégrale $\int_{0}^{M} P(s)e^{-s/\nu}ds$ est une intégrale de fonction continue sur un
 
 segment : elle existe. Sur $[M,+\infty[$, la majoration ci-dessus donne $\vert P(s)e^{-s/\nu}\vert \leq e^{-s/(2\nu)}$, et
 
 $\int_{M}^{+\infty} e^{-s/(2\nu)}ds = \Bigl[-2\nu e^{-s/(2\nu)}\Bigr]_{M}^{+\infty} = 2\nu e^{-M/(2\nu)} < +\infty$
 
-converge. Par le théorème $d_{-}e_{s}c_{/}o_{\nu}$ mparaison pour les intégrales de fonctions positives, $\int^{+\infty}_{M} \vert P(s)e^{-s/\nu}\vert ds$
-converge, d $\int_{-s/\nu}^{+\infty}$ onc $M P(s)e ds$ converge absolument, donc converge. Par la relation de Chasles,
-$\int^{+\infty}_{0} P(s)e ds$ converge, et
+converge. Par le théorème $d_{-}e_{s}c_{/}o_{\nu}$ mparaison pour les intégrales de fonctions positives, $\int_{M}^{+\infty} \vert P(s)e^{-s/\nu}\vert ds$
+converge, donc $\int_{M}^{+\infty} P(s)e ds$ converge absolument, donc converge. Par la relation de Chasles,
+$\int_{0}^{+\infty} P(s)e^{-s/\nu}ds$ converge, et
 
 $L_{P}(\nu) = \frac{1}{\nu} \int_{0}^{+\infty} P(s)e^{-s/\nu}ds$ est bien défini pour tout $\nu > 0.$
 
@@ -443,7 +446,7 @@ arbitraire : n'importe quel $\theta \in]0,1[$ marcherait, l'essentiel étant de 
 **Question 9**
 
 **Stratégie.** Intégration par parties pour obtenir une relation de récurrence sur $J_{k} =$
-$\int^{+\infty}_{0} s^{k}e^{-s/\nu}ds$, puis récurrence. On conclut par linéarité de l'intégrale sur les coefficients de
+$\int_{0}^{+\infty} s^{k}e^{-s/\nu}ds$, puis récurrence. On conclut par linéarité de l'intégrale sur les coefficients de
 $P$.
 **Rédaction.** Soit $\nu > 0$. Pour $k \in \mathbb{N}$, posons $J_{k} = \int_{0}^{+\infty} s^{k}e^{-s/\nu}ds$; la convergence est acquise
 
@@ -467,7 +470,7 @@ $\frac{1}{\nu} \int^{+\infty} s^{k}e^{-s/\nu}ds = k!\nu^{k}.$
 
 $\frac{0}{n}$
 
-Expression de $L_{P}$. Écrivons $P = \sum_{k=0}a_{k}X^{k}$. Chacune des intégrales $\int^{+\infty}_{0} s^{k}e^{-s/\nu}ds$ converge; par
+Expression de $L_{P}$. Écrivons $P = \sum_{k=0}a_{k}X^{k}$. Chacune des intégrales $\int_{0}^{+\infty} s^{k}e^{-s/\nu}ds$ converge; par
 
 linéarité de l'intégrale (applicable puisqu'il s'agit d'une somme finie d'intégrales convergentes),
 
@@ -494,13 +497,12 @@ et un scalaire. Travailler sur les coefficients.
 
 $L\Bigl(\sum_{k=0}^{d}a_{k}X^{k}\Bigr) = \sum_{k=0}^{d}k!a_{k}X^{k}.$
 
-Cette définition a un sens : tout élément de $\mathbb{R}_{d}[X]$ s'écrit de manière unique sous la forme $\sum^{d}_{k=0} a_{k}X^{k}$
+Cette définition a un sens : tout élément de $\mathbb{R}_{d}[X]$ s'écrit de manière unique sous la forme $\sum_{k=0}^{d} a_{k}X^{k}$
 (la famille $(1,X,...,X^{d})$ est une base), donc $L$ est bien une application.
-Stabilité. L'image $\sum^{d}_{k=0} k!a_{k}X^{k}$ est une combinaison linéaire de $1,X,...,X^{d}$ : elle appartient à
-$\mathbb{R}_{d}[X]$. Donc $L : \mathbb{R}_{d}[X] \rightarrow \mathbb{R} [X]$. $k k$
-Linéarité. Soient $P = \sum_{k}^{d d}_{k=0} a_{k}X$ et $Q = \sum^{d}_{k=0} b_{k}X$ dans $\mathbb{R}_{d}[X]$ et $\mu \in \mathbb{R}$. Le polynôme $P +\mu Q$
-
-a pour coefficients $a_{k} + \mu b$ , donc
+Stabilité. L'image $\sum_{k=0}^{d} k!a_{k}X^{k}$ est une combinaison linéaire de $1,X,...,X^{d}$ : elle appartient à
+$\mathbb{R}_{d}[X]$. Donc $L : \mathbb{R}_{d}[X] \rightarrow \mathbb{R}_{d}[X]$. $k k$
+Linéarité. Soient $P = \sum_{k=0}^{d} a_{k}X$ et $Q = \sum_{k=0}^{d} b_{k}X$ dans $\mathbb{R}_{d}[X]$ et $\mu \in \mathbb{R}$. Le polynôme $P +\mu Q$
+a pour coefficients $a_{k} + \mu b_{k}$, donc
 
 $L(P + \mu Q) = \sum_{k=0}^{d}k!(a_{k} + \mu b_{k})X^{k} = \sum_{k=0}^{d}k!a_{k}X^{k} + \mu\sum_{k=0}^{d}k!b_{k}X^{k} = L(P) + \mu L(Q).$
 
@@ -539,7 +541,7 @@ coefficients — ce qui est immédiat puisque $k! /= 0$.
 $kerL = \bigl\{P \in \mathbb{R}_{d}[X] : L(P) = 0_{\mathbb{R}_{d}[X]}\bigr\},$
 
 c'est un sous-espace vectoriel de $\mathbb{R}_{d}[X]$.
-Détermination. Soit $P = \sum^{d}_{k=0} a_{k}X^{k} \in \mathbb{R}_{d}[X]$. Alors $L(P) = \sum^{d}_{k=0} k!a_{k}X^{k}$, et un polynôme est
+Détermination. Soit $P = \sum_{k=0}^{d} a_{k}X^{k} \in \mathbb{R}_{d}[X]$. Alors $L(P) = \sum_{k=0}^{d} k!a_{k}X^{k}$, et un polynôme est
 nul si et seulement si tous ses coefficients dans la base canonique sont nuls. Donc
 
 $L(P) = 0 \Leftarrow\Rightarrow \forall k \in \{0,...,d\}, k!a_{k} = 0 \Leftarrow\Rightarrow \forall k \in \{0,...,d\}, a_{k} = 0$
@@ -565,8 +567,8 @@ finie $d + 1$ (question 11). D'après la question 12, $kerL = \{0\}$, donc $L$ e
 Donc
 $L$ est surjectif (et même bijectif : c'est un automorphisme de $\mathbb{R}_{d}[X]).$
 
-Vérification directe (facultative mais rassurante) : soit $Q = \sum_{k}^{d}_{k=0} b_{k}X^{k} \in \mathbb{R}_{d}[X]$. Posons $P =$
-a $\sum^{d}$ d $m^{k=}e^{0}t^{\frac{b_{k}}{k!}}d_{k}$ o $Xn^{k}$ c,uqnuianesttécbéideenntd,acnesq $\mathbb{R}u^{d}$ i $[X$ red$]$.éAmloonrtsre $L($ la $P)$ su $=$ rje $\sum^{d}$ ct $i^{k}v^{=}i^{0}$ té $k!e^{\frac{b_{k}}{k!}}$ t d $X$ onn $=$ e $Q$ au. pTaosustagpeol $L$ y $n^{-}ô^{1}$ m $\bigl(\sum$ e d $be_{k}X\mathbb{R}^{d k}\bigr)[X=]$
+Vérification directe (facultative mais rassurante) : soit $Q = \sum_{k=0}^{d} b_{k}X^{k} \in \mathbb{R}_{d}[X]$. Posons $P =$
+a $\sum_{k=0}^{d}$ dme $t^{\frac{b_{k}}{k!}}d_{k}$ o $Xn^{k}$ c,uqnuianesttécbéideenntd,acnesq $\mathbb{R}u^{d}$ i $[X$ red$]$.éAmloonrtsre $L($ la $P)$ su $=$ rje $\sum_{k=0}^{d}$ ctivité $k!e^{\frac{b_{k}}{k!}}$ t d $Xo^{k}$ nn $=$ e $Q$ au. pTaosustagpeol $L$ y $n^{-}ô^{1}$ m $\bigl(\sum$ e d $be_{k}X\mathbb{R}^{d k}\bigr)[X=]$
 
 $\sum \frac{b_{k}}{k!}X$ . $\square$
 
@@ -620,7 +622,7 @@ strictement croissante sur $\{1,2,...\}$. Donc
 
 $Sp(L) = \{1,2!,3!,...,d!\} = \{1,2,6,24,...,d!\},$ de cardinal $d.$
 
-Sous-espaces propres. Soit $P = \sum^{d}_{k=0} a_{k}X^{k}$ et $\mu$ un réel. Alors
+Sous-espaces propres. Soit $P = \sum_{k=0}^{d} a_{k}X^{k}$ et $\mu$ un réel. Alors
 
 $L(P) = \mu P \Leftarrow\Rightarrow \forall k, k!a_{k} = \mu a_{k} \Leftarrow\Rightarrow \forall k, (k! - \mu)a_{k} = 0 \Leftarrow\Rightarrow \forall k$ tel que $k! /= \mu, a_{k} = 0.$
 
@@ -738,8 +740,8 @@ l$'_{2}$ ense $m_{2}$ ble des matrices diagonales par blocs selon cette décompo
 $2 + 1 = 5$ (question 17.c).
 
 **Commentaire du correcteur.** La faute la plus fréquente est d'inverser l'effet des deux produits : $AM$ agit sur les lignes de $M$, $MA$ sur ses colonnes. Le vérifier sur un seul coefficient suffit à
-se rassurer; on peut aussi poser $(AM)_{ij} =\sum_{ij}_{\ell} A_{i\ell}M_{\ell j} = A_{ii}M_{ij}$ et $(MA)_{ij} = \sum_{\ell} M_{i\ell}A_{\ell j} = M_{ij}A_{jj}$,
-d'où $AM = MA \Leftarrow\Rightarrow \forall i,j, (A_{ii} - A_{jj})M = 0$ : cette formule générale, valable pour toute $A$ diagonale, donne la réponse instantanément et se généralise. Seconde erreur : oublier que les coefficients
+se rassurer; on peut aussi poser $(AM)_{ij} = \sum_{\ell} A_{i\ell}M_{\ell j} = A_{ii}M_{ij}$ et $(MA)_{ij} = \sum_{\ell} M_{i\ell}A_{\ell j} = M_{ij}A_{jj}$,
+d'où $AM = MA \Leftarrow\Rightarrow \forall i,j, (A_{ii} - A_{jj})M_{ij} = 0$ : cette formule générale, valable pour toute $A$ diagonale, donne la réponse instantanément et se généralise. Seconde erreur : oublier que les coefficients
 $(1,1),(1,2),(2,1),(2,2)$ et $(3,3)$ ne donnent aucune contrainte, et écrire par exemple « $a = e$ ». Enfin l'énoncé demande une condition nécessaire et suffisante : il faut donc bien traiter l'équivalence,
 ce que fait la comparaison coefficient par coefficient (chaque étape est une équivalence).
 
@@ -832,7 +834,7 @@ Conclusion. Comme $\nu > 1 > 0$, on a $\nu + 1 > 0$ et
 
 $\int_{0}^{+\infty} e^{-(\nu+1)s}ds = \bigl[\frac{-1}{\nu + 1}e^{-(\nu+1)s}\bigr]_{0}^{+\infty} = \frac{1}{\nu + 1} < +\infty.$
 
-Par le théorème de comparaison des intégrales de fonctions positives, $\int^{+\infty}_{0} f_{k}(s)ds$ converge. Donc
+Par le théorème de comparaison des intégrales de fonctions positives, $\int_{0}^{+\infty} f_{k}(s)ds$ converge. Donc
 
 $\forall k \in \mathbb{N}, p_{k} = \nu \int_{0}^{+\infty} \bigl(1 - e^{-s}\bigr)^{k} e^{-(\nu+1)s}ds$ converge, et $0 \leq p_{k} \leq \frac{\nu}{\nu + 1}.$
 
@@ -860,10 +862,9 @@ $\int_{0}^{A} \bigl(1 - e^{-s}\bigr)^{k} e^{-(\nu+1)s}ds = \int_{t=1}^{t=e}^{-A}
 
 le signe $-$ étant absorbé par l'inversion des bornes.
 
-q $\int^{1}$ ui $tF_{\nu}$ c $($ ao $1$ insv$-$ oenr $t$ sg$)_{k}$ e $Ad$ d $t\rightarrow$'acop $+$ nr $\infty$ èvserl:gaealq—ouressd $e$ t'iaoinlle $\rightarrow$ 1u8r. $0$ sDc.'oeLnstec mmleêemmmeebmruebndreeeindgtaeéugdcrrhaoelietteedneaddfmovneecrtstiuo $\int^{+\infty}$ n $n^{0}$ ecloi $($ nm $1$ tii$-$ tneu, $e$ ecs'eu$)$ srt $e$-làe-dseirgemqe $d$ un $s$ et,
+q $\int_{0}^{1}$ ui $tF_{\nu}$ c $($ ao $1$ insv$-$ oenr $t$ sg$)_{k}$ e $Ad$ d $t\rightarrow$'acop $+$ nr $\infty$ èvserl:gaealq—ouressd $e$ t'iaoinlle $\rightarrow$ 1u8r. $0$ sDc.'oeLnstec mmleêemmmeebmruebndreeeindgtaeéugdcrrhaoelietteedneaddfmovneecrtstiuo $\int_{0}^{+\infty}$ nnecloi $($ nm $1$ tii$-$ tneu, $e$ ecs'eu$)$ srt $e$-làe-dseirgemqe $d$ un $s$ et,
 $-A + -s k -(\nu+1)s$
 
-$0$
 $[0,1]$ puisque $\nu > 1 > 0$ — et les deux limites sont égales. En multipliant par $\nu$ :
 
 $\forall k \in \mathbb{N}, p_{k} = \nu \int_{0}^{1} t^{\nu}(1 - t)^{k} dt.$
@@ -877,13 +878,13 @@ segment $[0,A]$ puis par passage à la limite, ou en invoquant le théorème de 
 pour les intégrales convergentes avec une bijection $\mathcal{C}^{1}$ strictement monotone : dans les deux cas il
 faut le dire. (ii) Ne pas se tromper sur $ds$ : de $t = e^{-s}$ on tire $s = -lnt$ et $ds = -dt/t$; oublier le $1/t$
 conduit à $t^{\nu+1}$ au lieu de $t^{\nu}$, et toute la partie V s'effondre. Un bon réflexe de contrôle : vérifier sur
-$k = 0$ que $p_{0} = \nu \int^{1}_{0} t^{\nu}dt = \frac{\nu}{\nu+1}$, ce qui coïncide bien avec le calcul direct $\nu \int^{+\infty}_{0} e^{-(\nu+1)s}ds = \frac{\nu}{\nu+1}$.
+$k = 0$ que $p_{0} = \nu \int_{0}^{1} t^{\nu}dt = \frac{\nu}{\nu+1}$, ce qui coïncide bien avec le calcul direct $\nu \int_{0}^{+\infty} e^{-(\nu+1)s}ds = \frac{\nu}{\nu+1}$.
 
 **Question 20.a**
 
 **Stratégie.** Somme géométrique de raison $q = 1 - t$ : distinguer $q = 1$ (c'est-à-dire $t = 0$) du cas
 général.
-**Rédaction.** Soit $t \in [0,1]$ et $N \in \mathbb{N}$. La somme $S_{N}(t) = \sum^{N}_{k=0}(1-t)^{k}$ est géométrique de raison
+**Rédaction.** Soit $t \in [0,1]$ et $N \in \mathbb{N}$. La somme $S_{N}(t) = \sum_{k=0}^{N}(1-t)^{k}$ est géométrique de raison
 $q = 1 - t \in [0,1]$.
 
 Cas $t = 0$ : la raison vaut $1$, chaque terme vaut $1$ et il y a $N + 1$ termes, donc $S_{N}(0) = N + 1$.
@@ -943,7 +944,7 @@ Les deux intégrales sont celles de fonctions continues sur $[0,1]$ (car $\nu - 
 est licite. La première vaut
 $\nu \int_{0}^{1} t^{\nu-1}dt = \nu \bigl[\frac{t^{\nu}}{\nu}\bigr]_{0}^{1} = 1.$
 
-Notons $R_{N} = \nu \int^{1}_{0} t^{\nu-1}(1 - t)^{N+1}dt$ le reste. Il est positif (intégrale d'une fonction positive) et,
+Notons $R_{N} = \nu \int_{0}^{1} t^{\nu-1}(1 - t)^{N+1}dt$ le reste. Il est positif (intégrale d'une fonction positive) et,
 d'après la question 20.b,
 $0 \leq R_{N} \leq \frac{\nu}{N + 2} -_{N}-_{\rightarrow}--_{+}-_{\infty}\rightarrow 0.$
 
@@ -951,8 +952,8 @@ Par encadrement, $R_{N} \rightarrow 0$, donc
 
 $\sum_{k=0}^{N}p_{k} = 1 - R_{N} -_{N}-_{\rightarrow}--_{+}-_{\infty}\rightarrow 1.$
 
-La série $\sum_{k k\in\mathbb{N}}_{k\geq0}p_{k}$ converge donc et vaut $1$. Comme de plus $p_{k} \geq 0$ pour tout $k$ (question 18), la
-famille $(p )$ est une distribution de probabilité sur $\mathbb{N}$ : il existe donc une variable aléatoire réelle
+La série $\sum_{k\geq0} p_{k}$ converge donc et vaut $1$. Comme de plus $p_{k} \geq 0$ pour tout $k$ (question 18), la
+famille $(p_{k})_{k\in\mathbb{N}}$ est une distribution de probabilité sur $\mathbb{N}$ : il existe donc une variable aléatoire réelle
 discrète $X$, à valeurs dans $\mathbb{N}$, telle que $\mathbb{P}(X = k) = p_{k}$ pour tout $k \in \mathbb{N}$.
 
 $p_{k} \geq 0$ et $\sum_{k=0}^{+\infty}p_{k} = 1 =\Rightarrow \exists X$ discrète telle que $\forall k \in \mathbb{N}, \mathbb{P}(X = k) = p_{k}.$
@@ -962,16 +963,16 @@ $\square$
 **Commentaire du correcteur.** La question demande une existence, et la justification tient en
 deux conditions à vérifier : positivité et somme égale à $1$. Beaucoup de copies calculent la somme
 et oublient de dire que les $p_{k}$ sont positifs — c'est pourtant la moitié du critère, et elle est gratuite
-(question 18). Le point technique est l'interversion $\sum^{N}_{k=0} \int = \int \sum^{N}_{k=0}$ : elle est licite car la somme
+(question 18). Le point technique est l'interversion $\sum_{k=0}^{N} \int = \int \sum_{k=0}^{N}$ : elle est licite car la somme
 est finie, ce qui doit être écrit; une interversion avec la somme infinie serait, elle, hors programme.
 Erreur de calcul classique : simplifier $t /t$ en $t^{\nu}$ au lieu de $t^{\nu-1}$. Enfin, on remarquera que le calcul
-donne gratuitement le reste de la série $\sum^{\nu}$: $k_{>N} p_{k} = R_{N} \leq \nu/(N + 2)$, décroissance en $1/N$ — c'est
+donne gratuitement le reste de la série $\sum_{k>N}^{\nu}$: $p_{k} = R_{N} \leq \nu/(N + 2)$, décroissance en $1/N$ — c'est
 
 déjà la signature d'une queue lourde, à comparer avec la décroissance en $e^{-alna}$ de la partie II.
 ## Partie V : Calculs de moments
 
 Dans cette partie, $\nu > 2$ et $X$ suit la loi de Yule–Simon de paramètre $\nu$ construite en partie IV :
-$\mathbb{P}(X = k) = p_{k} = \nu \int^{1}_{0} t^{\nu}(1 - t)^{k}dt$.
+$\mathbb{P}(X = k) = p_{k} = \nu \int_{0}^{1} t^{\nu}(1 - t)^{k}dt$.
 
 **Question 21.a**
 
@@ -1053,9 +1054,9 @@ $N_{\rightarrow}lim_{+\infty}(N + 1)\int_{0}^{1} t(1 - t)^{N}dt =_{N\rightarrow}
 
 $\square$
 
-**Commentaire du correcteur.** Question de vérification : elle teste seulement qu'on sait appliquer 21.b avec les bons indices. Erreur possible : lire $\int^{1}_{0} t(1 - t)^{N}$ comme $I_{N,1}$ au lieu de $I_{1,N}$ —
+**Commentaire du correcteur.** Question de vérification : elle teste seulement qu'on sait appliquer 21.b avec les bons indices. Erreur possible : lire $\int_{0}^{1} t(1 - t)^{N}$ comme $I_{N,1}$ au lieu de $I_{1,N}$ —
 la formule étant symétrique, cela ne change rien au résultat, mais l'écriture doit rester cohérente.
-Le résultat est le point clé de la question 22.c : il dit que $\int^{1}_{0} t(1 - t)^{N}dt$ est un $o(1/N)$, ce qui
+Le résultat est le point clé de la question 22.c : il dit que $\int_{0}^{1} t(1 - t)^{N}dt$ est un $o(1/N)$, ce qui
 permettra de tuer le terme en $(N + 1)$ de la question 22.a. Un candidat qui, en fin de 21.c, écrit «
 nous réutiliserons ce résultat en 22.c » a compris l'architecture de la partie.
 
@@ -1083,7 +1084,7 @@ En égalant les deux expressions et en multipliant par $-1$ :
 
 $\forall N \in \mathbb{N}, \forall t \in]0,1], \sum_{k=1}^{N}k(1 - t)^{k-1} = \frac{1}{t^{2}} - \frac{(1 - t)^{N+1}}{t^{2}} - \frac{(N + 1)(1 - t)^{N}}{t} .$
 
-Contrôle. Pour $t = 1$ : le membre de gauche vaut $\sum^{N}_{k=1} k \cdot 0^{k-1} = 1$ (seul le terme $k = 1$ survit,
+Contrôle. Pour $t = 1$ : le membre de gauche vaut $\sum_{k=1}^{N} k \cdot 0^{k-1} = 1$ (seul le terme $k = 1$ survit,
 avec $0^{0} = 1$), et le membre de droite vaut $1 - 0 - 0 = 1$. Pour $N = 1$ : à gauche $1$; à droite
 $\frac{1}{t^{2}} - \frac{(1-t)^{2}}{t^{2}} - \frac{2(1-t)}{t} = \frac{1-(1-t)^{2}-2t(1-t)}{t^{2}} = \frac{2t-t^{2}-2t+2t^{2}}{t^{2}} = 1$. $\checkmark \square$
 
@@ -1128,7 +1129,7 @@ suite.
 
 **Question 22.c**
 
-**Stratégie.** Écrire la somme partielle $\sum^{N}_{k=1} k p_{k}$, y injecter la formule de 22.a, identifier le terme
+**Stratégie.** Écrire la somme partielle $\sum_{k=1}^{N} k p_{k}$, y injecter la formule de 22.a, identifier le terme
 principal (22.b) et majorer les deux restes à l'aide de 20.b et 21.c. Les termes étant positifs, la
 convergence de la somme partielle suffit à conclure à l'existence de l'espérance.
 **Rédaction.** Par définition, $X$ admet une espérance si et seulement si la série $\sum_{k\geq0} k p_{k}$ converge
@@ -1184,7 +1185,7 @@ $\square$
 **Commentaire du correcteur.** C'est la question la plus longue du sujet et elle se joue sur la
 méthode : on ne peut pas manipuler directement la série infinie sous l'intégrale (interversion hors
 programme), il faut passer par les sommes partielles $\Sigma_{N}$, dont l'expression exacte est donnée par
-22.a, puis faire tendre $N$. Écrire d'emblée $\mathbb{E}(X) = \nu \int^{1}_{0} t^{\nu}(1 - t)/t^{2}dt$ sans passer par $\Sigma_{N}$ donne le
+22.a, puis faire tendre $N$. Écrire d'emblée $\mathbb{E}(X) = \nu \int_{0}^{1} t^{\nu}(1 - t)/t^{2}dt$ sans passer par $\Sigma_{N}$ donne le
 bon résultat mais ne démontre rien, et perd l'essentiel des points. Trois vigilances techniques. (i) La
 factorisation de $(1 - t)$ pour retrouver la somme $\sum k(1 - t)^{k-1}$ de 22.a. (ii) Pour le second reste,
 la majoration $t^{\nu-1} \leq t$ utilise $\nu - 1 \geq 1$, donc $\nu \geq 2$ : c'est là que sert l'hypothèse $\nu > 2$, et c'est
@@ -1199,7 +1200,7 @@ $0$ tient à $\nu - 3 > -1$, c'est-à-dire $\nu > 2$.
 $\nu t^{\nu}(1 - t)^{2}\frac{2}{t^{3}} = 2\nu t^{\nu-3} \bigl(1 - 2t + t^{2}\bigr) = 2\nu \bigl(t^{\nu-3} - 2t^{\nu-2} + t^{\nu-1}\bigr).$
 
 Comme $\nu > 2$, on a $\nu - 3 > -1$, donc $t \mapsto t^{\nu-3}$ est intégrable au voisinage de $0$ (intégrale de
-Riemann $\int^{1}_{0} t^{-\alpha}$ convergente pour $\alpha < 1$); les deux autres exposants sont plus grands, donc a
+Riemann $\int_{0}^{1} t^{-\alpha}$ convergente pour $\alpha < 1$); les deux autres exposants sont plus grands, donc a
 fortiori intégrables. Les trois intégrales convergent et
 
 $\int_{0}^{1} t^{\nu-3}dt = \frac{1}{\nu - 2}, \int_{0}^{1} t^{\nu-2}dt = \frac{1}{\nu - 1}, \int_{0}^{1} t^{\nu-1}dt = \frac{1}{\nu}.$
@@ -1380,9 +1381,8 @@ Question Objet Résultat
 14 matrice ( $d = 3$) $diag(1,1,2,6)$
 15–16 spectre $\{1,2!,...,d!\}$, $L$ toujours diagonalisable
 17 commutant de $diag(0,0,1) c = f = g = h = 0$, $dimC(A) = 5$
-18–19 loi de Yule–Simon $p_{k} = \nu \int_{k}^{1} t^{\nu}(1 - t)^{k}dt$
-20 somme des $p_{k} \sum^{0} p_{k} = 1$
-
+18–19 loi de Yule–Simon $p_{k} = \nu \int_{0}^{1} t^{\nu}(1 - t)^{k}dt$
+20 somme des $p_{k} \sum_{k} p_{k} = 1$
 21.b intégrale d'Euler $I_{n,p} = n!p!/(n + p + 1)!$
 222323...bca vemsaoprmiéarneancnetcefactoriel $\nu4_{2}\mathbb{E}//(\left(X\left(\nu\nu) --=111\right)/\left(_{2}\nu(\nu\nu---212\right))\bigr)$
 

@@ -327,7 +327,7 @@ $Y (\Omega) = \{x_{1},x_{2},x_{3}\}$). Par la formule des probabilités totales,
 
 $P(X = x_{i}) = \sum_{j=1}^{3}P(X = x_{i},Y = x_{j}) = \sum_{j=1}^{3}c_{i,j}.$
 
-Or $(CU)_{i} = \sum^{3}_{j=1} c_{i,j} \times 1 = \sum^{3}_{j=1} c_{i,j}$ : c'est exactement la même somme. Donc $CU$ est le vecteur
+Or $(CU)_{i} = \sum_{j=1}^{3} c_{i,j} \times 1 = \sum_{j=1}^{3} c_{i,j}$ : c'est exactement la même somme. Donc $CU$ est le vecteur
 colonne des $P(X = x_{i})$, $i = 1,2,\left(3$. $\right) \left( \right)$
 $1 + 1 + 2 4$
 Numériquement : $CU = \frac{1}{12} \left(21 ++ 21 ++ 11\right) = \frac{1}{12} \left(53\right)$.
@@ -628,7 +628,8 @@ puisque $C = -B$ suit $\mathcal{P}(\mu)$), puis on utilise l'indépendance et le
 loi sur $\mathbb{N}$ par sa fonction génératrice.
 **Rédaction.** Pour une variable aléatoire $Z \sim \mathcal{P}(\theta)$, la fonction génératrice est, pour $\vert t\vert \leqslant 1$,
 
-$G_{Z}(t) = E(t^{Z}) = \sum_{k=0}^{+\infty -\theta}e \frac{\theta^{k}}{k!}t^{k} = e\sum_{k=0}^{+\infty -\theta} \frac{(\theta t)^{k}}{k!} = e^{-\theta}e^{\theta t} = e^{\theta(t-1)}.$
+$+\infty +\infty$
+$G_{Z}(t) = E(t^{Z}) = \sum_{k=0}^{-\theta}e \frac{\theta^{k}}{k!}t^{k} = e\sum_{k=0}^{-\theta} \frac{(\theta t)^{k}}{k!} = e^{-\theta}e^{\theta t} = e^{\theta(t-1)}.$
 
 Ici $A \sim \mathcal{P}(\lambda)$ et $C = -B \sim \mathcal{P}(\mu)$, donc $G_{A}(t) = e^{\lambda(t-1)}$ et $G_{C}(t) = e^{\mu(t-1)}$. Comme $C = -B$ est
 fonction de $B$, l'indépendance de $A$ et $B$ entraîne celle de $A$ et $C$. Pour deux variables aléatoires
@@ -671,7 +672,8 @@ avec $H = \mathbb{N}$.
 **Rédaction.** Par la question 5 de la partie A, $M(A,B)$ non inversible $\Leftarrow\Rightarrow A = B$. Par la
 question 2 (avec $H = \mathbb{N} = A(\Omega) = B(\Omega)$),
 
-$P(A = B) = \sum_{k=0}^{+\infty}P(A = k)P(B = k) = \sum_{k=0}^{+\infty -\lambda}e \frac{\lambda^{k}}{k!} e^{-\mu}\frac{\mu^{k}}{k!} = e\sum_{k=0}^{+\infty -(\lambda+\mu)} \frac{(\lambda\mu)^{k}}{(k!)^{2}}.$
+$+\infty +\infty$
+$P(A = B) = \sum_{k=0}^{+\infty}P(A = k)P(B = k) = \sum_{k=0}^{-\lambda}e \frac{\lambda^{k}}{k!} e^{-\mu}\frac{\mu^{k}}{k!} = e\sum_{k=0}^{-(\lambda+\mu)} \frac{(\lambda\mu)^{k}}{(k!)^{2}}.$
 
 $P\bigl(M(A,B)$ non inversible $\bigr) = I = \sum_{k=0}^{+\infty} \frac{(\lambda\mu)^{k}}{(k!)^{2}}e^{-(\lambda+\mu)}$
 
@@ -879,7 +881,7 @@ donc toutes les lignes sont colinéaires entre elles.
 **Rédaction.** Sous l'hypothèse d'indépendance, $q_{i,j} = P(X = x_{i})P(Y = y_{j})$ pour tout $(i,j)$.
 Notons $\alpha_{i} = P(X = x_{i}) > 0$ (par hypothèse) et $\beta_{j} = P(Y = y_{j})$; alors $Q = \alpha\beta^{\top}$ où $\alpha =$
 $(\alpha_{1},...,\alpha_{n})^{\top}$ et $\beta = (\beta_{1},...,\beta_{n})^{\top}$ : la ligne $i$ de $Q$ est $\alpha_{i} \beta^{\top}$. Comme tous les $\alpha$ sont non nuls,
-toutes les lignes de $Q$ sont colinéaires à la même ligne non nulle $\beta^{\top}$ (non nulle car $\sum^{i}_{j} \beta_{j} = 1 /= 0$) :
+toutes les lignes de $Q$ sont colinéaires à la même ligne non nulle $\beta^{\top}$ (non nulle car $\sum_{j}^{i} \beta_{j} = 1 /= 0$) :
 
 l'espace engendré par les lignes de $Q$ est de dimension $1$, donc $rang(Q) = 1$ (et $Q /= 0$ puisque $\beta /= 0$
 et au moins un $\alpha_{i} /= 0$).
@@ -919,9 +921,9 @@ par hypothèse) et $v = \beta$ (probabilités de $Y$ ), on montre que $tr(Q) = \
 vecteur propre pour la valeur propre $tr(Q) /= 0$ hors du noyau, et on conclut par somme directe.
 **Rédaction.** On a montré $Q = \alpha\beta^{\top}$ (question 1.a), avec $\alpha_{i} = P(X = x_{i}) > 0$ pour tout $i$ et
 $\beta_{j} = P(Y = y_{j}) \geqslant 0$, $\sum_{j} \beta_{j} = 1$.
-Trace strictement positive. $tr(Q) = \sum^{n}_{i=1} q_{i,i} = \sum_{0}^{n}_{i=1} \alpha_{i}\beta_{i}$. Chaque terme $\alpha_{i}\beta_{i}$ est positif ou nul;
-comme $\sum_{i0}_{i} \beta_{i} = 1 > 0$, il existe (au moins) un indice $i$ avec $\beta_{i0} > 0$, et pour cet indice $\alpha_{i0}\beta_{i0} > 0$
-(car $\alpha > 0$ par hypothèse). Donc $tr(Q) = \sum_{i} \alpha_{i}\beta_{i} > 0$.
+Trace strictement positive. $tr(Q) = \sum_{i=1}^{n} q_{i,i} = \sum_{i=1}^{n} \alpha_{i}\beta_{i}$. Chaque terme $\alpha_{i}\beta_{i}$ est positif ou nul;
+comme $\sum_{i} \beta_{i} = 1 > 0$, il existe (au moins) un indice $i_{0}$ avec $\beta_{i0} > 0$, et pour cet indice $\alpha_{i0}\beta_{i0} > 0$
+(car $\alpha_{i0} > 0$ par hypothèse). Donc $tr(Q) = \sum_{i} \alpha_{i}\beta_{i} > 0$.
 
 Un vecteur propre hors du noyau. $Q\alpha = \alpha(\beta^{\top}\alpha) = tr(Q)\alpha$ (car $\beta^{\top}\alpha = \sum_{i} \beta_{i}\alpha_{i} = tr(Q)$, un
 scalaire) : $\alpha$ est un vecteur propre de $Q$ pour la valeur propre $tr(Q)$. Comme $tr(Q) /= 0$ (ci-dessus)
@@ -996,8 +998,8 @@ $v_{j0} > 0$ (car $v /= 0$ et $v \geqslant 0$, donc au moins une coordonnée est
 $q_{i,j0} = u_{i}v_{j0} \geqslant 0$ et $v_{j0} > 0$ donnent $u_{i} \geqslant 0$ pour tout $i$.
 
 Renormalisation. Comme à la question 1.(a) de la partie B, en sommant sur $j$ : $\alpha := P(X =$
-$x_{i}) = \sum_{j} q_{i,j} = u_{i} \sum_{j} v_{j} = u_{i} S$ où $S := \sum_{j} v_{j} \geqslant 0$. En sommant sur $i$ : $\sum \alpha = S \sum^{i}u = 1$, donc
-$S /= 0$ (donc $S > 0$, car $S \geqslant 0$), d'où $u_{i} = \frac{\alpha_{i}}{S}$. De même $\beta_{j} := P(Y = y_{j}) = \sum^{i i}_{i}q_{i,j} = v_{j} \sum^{i i}_{i} u_{i} = v_{j}\cdot\frac{1}{S}$
+$x_{i}) = \sum_{j} q_{i,j} = u_{i} \sum_{j} v_{j} = u_{i} S$ où $S := \sum_{j} v_{j} \geqslant 0$. En sommant sur $i$ : $\sum_{i} \alpha = S \sum_{i}^{i}u = 1$, donc
+$S /= 0$ (donc $S > 0$, car $S \geqslant 0$), d'où $u_{i} = \frac{\alpha_{i}}{S}$. De même $\beta_{j} := P(Y = y_{j}) = \sum_{i}^{i}q_{i,j} = v_{j} \sum_{i}^{i} u_{i} = v_{j}\cdot\frac{1}{S}$
 
 (car $\sum_{i} u_{i} = \sum_{i} \alpha_{i}/S = 1/S$), d'où $v_{j} = \beta_{j} S$. Enfin,
 

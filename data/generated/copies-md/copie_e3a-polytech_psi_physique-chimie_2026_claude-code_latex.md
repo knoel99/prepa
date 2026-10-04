@@ -168,9 +168,9 @@ barrage est $F\vec = -\int_{\Sigma}\int P dS\vec$. En écrivant $P = P_{0} +(P -
 uniforme sur une surface fermée), seule la surpression $P(z) - P_{0} = \mu_{e}gz$, non nulle uniquement sur
 la face immergée du barrage (rectangle de hauteur $H$ et de longueur $L$, normale $\vec{u}_{x}$), contribue à la
 résultante horizontale : $\bigl( \bigr) 2$
-$F\vec = \int_{0 3}^{H} \mu_{e}gz Ldz \vec{u}_{x} = \frac{1}{2}\mu_{e}gH L\vec{u}_{x}.$
+$F\vec = \int_{0}^{H} \mu_{e}gz Ldz \vec{u}_{x} = \frac{1}{2}\mu_{e}gH L\vec{u}_{x}.$
 
-Numériquement, avec $\mu_{e} = 1,0\cdot10 kg \cdot m^{-3}$, $g = 9,8 m \cdot s^{-2}$, $H = 15 m$, $L = 605 m = 6,05\cdot10^{2} m$,
+Numériquement, avec $\mu_{e} = 1,0\cdot10^{3} kg \cdot m^{-3}$, $g = 9,8 m \cdot s^{-2}$, $H = 15 m$, $L = 605 m = 6,05\cdot10^{2} m$,
 et l'aide au calcul $6,05 \times 15 \approx 9 \cdot 10^{1}$ (donc $L \times H \approx 6,05 \cdot 10^{2} \times 15 \approx 9,1 \cdot 10^{3} m^{2}$) :
 
 $\Vert F\vec\Vert = \frac{1}{2} \times 1,0 \cdot 10^{3} \times 9,8 \times 15 \times 9,1 \cdot 10^{3} \approx 6,7 \cdot 10^{8} N \sim 10^{9} N .$

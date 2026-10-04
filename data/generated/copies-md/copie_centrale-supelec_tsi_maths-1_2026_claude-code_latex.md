@@ -338,7 +338,7 @@ Le crochet vaut $f^{\prime}(2\pi)e^{-2in\pi} - f^{\prime}(0) = f^{\prime}(2\pi) 
 
 $\int_{0}^{2\pi} f^{\prime}(t)e^{-int}dt = \Bigl[f(t)e^{-int}\Bigr]_{0}^{2\pi} + in\int_{0}^{2\pi} f(t)e^{-int}dt = 0 + in \cdot 2\pi c_{n}(f).$
 
-En combinant : $\int^{2\pi}_{0} f^{\prime\prime}(t)e^{-int}dt = (in)^{2} 2\pi c_{n}(f) = -2\pi n^{2}c_{n}(f)$, d'où
+En combinant : $\int_{0}^{2\pi} f^{\prime\prime}(t)e^{-int}dt = (in)^{2} 2\pi c_{n}(f) = -2\pi n^{2}c_{n}(f)$, d'où
 
 $c_{n}(f^{\prime\prime}) = -n^{2}c_{n}(f).$
 
@@ -435,9 +435,8 @@ que $\Phi$ est surjective, l'unicité qu'elle est injective. Donc $\Phi$ est un 
 
 $dim_{\mathbb{C}} S = 2.$
 
-Existence d'une solution non $2\pi$-périodique. Notons $g_{0} : x \mapsto\sum_{inx}_{n\geq0} \frac{e^{inx}}{(n!)^{2}}$, dont l'énoncé admet
-
-que c'est une solution de $(\mathcal{E})$; elle est $2\pi$-périodique (chaque $e$ l'est) et non nulle car $g_{0}(0) =$
+Existence d'une solution non $2\pi$-périodique. Notons $g_{0} : x \mapsto \sum_{n\geq0} \frac{e^{inx}}{(n!)^{2}}$, dont l'énoncé admet
+que c'est une solution de $(\mathcal{E})$; elle est $2\pi$-périodique (chaque $e^{inx}$ l'est) et non nulle car $g_{0}(0) =$
 $\sum_{n\geq0} \frac{1}{(n!)^{2}} > 0$. Soit $P$ l'ensemble des solutions de $(\mathcal{E})$ qui sont $2\pi$-périodiques : c'est un sous-espace
 vectoriel de $S$. Toute $g \in P$ est de classe $\mathcal{C}^{2}$ (c'est une solution) et $2\pi$-périodique, donc les questions
 8 et 9 s'appliquent et donnent $g = c_{0}(g)g_{0}$. Ainsi $P \subset \mathbb{C}g_{0}$, et l'inclusion réciproque est claire :
@@ -471,7 +470,7 @@ $n,m \in \mathbb{N}$ avec $n /= m$; on linéarise :
 
 $\varphi(e_{n},e_{m}) = \frac{1}{2\pi} \int_{0}^{2\pi}cos(nx)cos(mx)dx = \frac{1}{4\pi} \int_{0}^{2\pi}\bigl[cos((n + m)x) + cos((n - m)x)\bigr]dx = 0,$
 
-car $n + m$ et $n - m$ sont des entiers non nuls (si $n /= m$ et $(n,m) /= (0,0)$) et $\int^{2\pi}_{0} cos(kx)dx = 0$
+car $n + m$ et $n - m$ sont des entiers non nuls (si $n /= m$ et $(n,m) /= (0,0)$) et $\int_{0}^{2\pi} cos(kx)dx = 0$
 pour $k \in \mathbb{Z}^{\ast}$. De même, pour $1 \leq n /= m$,
 
 $\varphi(f_{n},f_{m}) = \frac{1}{4\pi} \int_{0}^{2\pi} \bigl[cos((n - m)x) - cos((n + m)x)\bigr]dx = 0.$
@@ -480,10 +479,10 @@ Enfin, pour tous $n \in \left[0,N\right]$ et $m \in \left[1,N\right]$,
 
 $\varphi(e_{n},f_{m}) = \frac{1}{4\pi} \int_{0}^{2\pi} \bigl[sin((n + m)x) - sin((n - m)x)\bigr]dx = 0,$
 
-car $\int^{2\pi}_{0} sin(kx)dx = 0$ pour tout $k \in \mathbb{Z}$ (y compris $k = 0$). La famille $(e_{0},...,e_{N},f_{1},...,f_{N})$ est
+car $\int_{0}^{2\pi} sin(kx)dx = 0$ pour tout $k \in \mathbb{Z}$ (y compris $k = 0$). La famille $(e_{0},...,e_{N},f_{1},...,f_{N})$ est
 donc orthogonale pour $\varphi$.
 Elle n'est pas orthonormale : en effet $e_{0}$ est la fonction constante égale à $1$, donc $\Vert e_{0}\Vert^{2} =$
-$\frac{1}{2\pi} \int^{2\pi}_{0} 1dx = 1$, tandis que pour $n \geq 1$,
+$\frac{1}{2\pi} \int_{0}^{2\pi} 1dx = 1$, tandis que pour $n \geq 1$,
 
 $\Vert e_{n}\Vert^{2} = \frac{1}{2\pi} \int_{0}^{2\pi} cos^{2}(nx)dx = \frac{1}{4\pi} \int_{0}^{2\pi} \bigl[1 + cos(2nx)\bigr]dx = \frac{1}{2},$
 
@@ -755,13 +754,13 @@ $deg L_{i} = n$, information réutilisée aux questions 19 et 20.
 demande un argument : il repose sur le fait qu'un polynôme de degré $\leq n$ ayant $n + 1$ racines
 distinctes est nul.
 
-**Rédaction.** L'application $(P,Q) \mapsto \langle P,Q\rangle = \sum^{n}_{k=0} P(x_{k})Q(x_{k})$ est définie sur $\mathbb{R}_{n}[X] \times \mathbb{R}_{n}[X]$ et
+**Rédaction.** L'application $(P,Q) \mapsto \langle P,Q\rangle = \sum_{k=0}^{n} P(x_{k})Q(x_{k})$ est définie sur $\mathbb{R}_{n}[X] \times \mathbb{R}_{n}[X]$ et
 à valeurs réelles.
 Bilinéarité. Pour $P,P^{\prime},Q \in \mathbb{R}_{n}[X]$ et $\lambda \in \mathbb{R}$, $(\lambda P + P^{\prime})(x_{k}) = \lambda P(x_{k}) + P^{\prime}(x_{k})$, donc $\langle\lambda P +$
 $P^{\prime},Q\rangle = \lambda\langle P,Q\rangle + \langle P^{\prime},Q\rangle$ par linéarité de la somme; l'application est donc linéaire à gauche, et à
 droite par symétrie.
 Symétrie. Évidente puisque $P(x_{k})Q(x_{k}) = Q(x_{k})P(x_{k})$.
-Positivité. $\langle P,P\rangle = \sum^{n}_{k=0} P(x_{k})^{2} \geq 0$ comme somme de carrés.
+Positivité. $\langle P,P\rangle = \sum_{k=0}^{n} P(x_{k})^{2} \geq 0$ comme somme de carrés.
 
 chaqCuaeratcertèmree desétfinnui.l,Sduopnpcos $P$ o $($ n $x$ s $\langle)P=,P0\rangle$ p $=$ ou $0$ r.tUounte $k$ so $\in$ m $\left[$ m $0$ e$,n$ d $\right]$ e. cLaerrpéoslydneôrméeels $P$ esatdnmuellteasiinesit $n$ se $+$ ul $1$ emraecnintessi
 $k$
@@ -775,7 +774,7 @@ $\square$
 
 **Commentaire du correcteur.** Le cœur de la question est le caractère défini, et c'est là que
 l'hypothèse « $deg \leq n$ » est indispensable : sur $\mathbb{R}[X]$ tout entier, l'application ne serait pas un
-produit scalaire, puisque $\prod^{n}_{k=0}(X - x_{k})$ serait de « norme » nulle sans être nul. Une copie qui ne
+produit scalaire, puisque $\prod_{k=0}^{n}(X - x_{k})$ serait de « norme » nulle sans être nul. Une copie qui ne
 fait pas apparaître cet argument de degré n'a pas répondu à la question. Il faut aussi utiliser que les
 $x_{k}$ sont deux à deux distincts pour compter $n + 1$ racines distinctes.
 
@@ -822,7 +821,7 @@ $P = \sum_{i=0}^{n}\langle L_{i},P\rangle L_{i},$ c'est-à-dire $P = \sum_{i=0}^
 
 $\square$
 
-1c **R** e7 **e**)q **m**:uic **a**' **r** pe **q** rsét **u** cl **e** èe**.** dpeE.onClypenaôframtiitceusileniretterra $P$ p $u^{f}$ oxl $=$ aqtue $\sum^{n}$ ues $r^{i}t^{=}$ di $o^{0}$ en $ff$ s $(x$ 2 $a^{i}$ 1u$)L$ xe $t^{i}$ pv2oé3irn.ifitse $xP_{0}^{f},(.x.^{k}.),x=_{n}$, $f$ e $($ t $x^{k}$ c$)$'epstouler tsoeuultd $k$ a $\in$ ns $\left[0\mathbb{R},_{n}n[\right]X$ ($]$ qude'asptiroèns
+1c **R** e7 **e**)q **m**:uic **a**' **r** pe **q** rsét **u** cl **e** èe**.** dpeE.onClypenaôframtiitceusileniretterra $P$ p $u^{f}$ oxl $=$ aqtue $\sum_{i=0}^{n}$ uesrtdioen $ff$ s $(x$ 2 $a^{i}$ 1u$)L$ xe $t^{i}$ pv2oé3irn.ifitse $xP_{0}^{f},(.x.^{k}.),x=_{n}$, $f$ e $($ t $x^{k}$ c$)$'epstouler tsoeuultd $k$ a $\in$ ns $\left[0\mathbb{R},_{n}n[\right]X$ ($]$ qude'asptiroèns
 
 **Commentaire du correcteur.** L'égalité $\langle L_{i},P\rangle = P(x_{i})$ est le mécanisme central de la partie :
 elle dit que, pour ce produit scalaire, « projeter sur $L_{i}$ » et « évaluer en $x_{i}$ » sont la même opération.
@@ -841,7 +840,7 @@ de meilleure approximation fournit à la fois l'existence et l'unicité.
 donc
 $\langle P_{f} - Q, P_{f} - Q\rangle = \sum_{i=0}^{n}\bigl(P_{f}(x_{i}) - Q(x_{i})\bigr)^{2} = \sum_{i=0}^{n}\bigl(f(x_{i}) - Q(x_{i})\bigr)^{2} = \Vert P_{f} - Q\Vert^{2},$
 
-où $\Vert \cdot \Vert$ est la norme associée au produit scalaire de la question 18. Minimiser $\sum^{n}_{i=0}(f(x_{i}) - Q(x_{i}))^{2}$
+où $\Vert \cdot \Vert$ est la norme associée au produit scalaire de la question 18. Minimiser $\sum_{i=0}^{n}(f(x_{i}) - Q(x_{i}))^{2}$
 sur $Q \in \mathbb{R}_{m}[X]$ revient donc à minimiser $\Vert P_{f} -Q\Vert$ sur $Q \in \mathbb{R}_{m}[X]$ (la fonction $t \mapsto t^{2}$ est strictement
 croissante sur $\mathbb{R}^{+}$, donc les deux problèmes ont les mêmes solutions).
 
@@ -854,8 +853,8 @@ $\exists!R \in \mathbb{R}_{m}[X], \sum_{i=0}^{n}\bigl(f(x_{i}) - R(x_{i})\bigr)^
 $\square$
 
 **Remarque.** Concrètement, en notant $(\Pi_{0},...,\Pi_{m})$ une base orthonormée de $\mathbb{R}_{m}[X]$ pour ce produit
-scalaire, $R\sum_{0\leq i\leq n}^{m}= j_{=0}\langle\Pi_{j},P_{f}\rangle\Pi_{j}$. C'est exactement la régression polynomiale de degré $m$ sur les données
-$(x_{i},f(x_{i}))$ ; le cas $m = 1$ sera repris à la partie D.
+scalaire, $R = \sum_{j=0}^{m}\langle\Pi_{j},P_{f}\rangle\Pi_{j}$. C'est exactement la régression polynomiale de degré $m$ sur les données
+$(x_{i},f(x_{i}))_{0\leq i\leq n}$ ; le cas $m = 1$ sera repris à la partie D.
 
 **Commentaire du correcteur.** Toute la question consiste à reconnaître un carré de norme là
 où l'énoncé écrit une somme de carrés d'écarts — c'est le geste que le sujet répète de partie en
@@ -916,8 +915,8 @@ $x$ (par le choix de $K$) : cela fait $n + 2$ zéros. La question 22 donne alors
 $(n+1)$
 calcule cette dérivée en remarquant que $P_{f} = 0$ et que $\prod(t - x_{i})$ est unitaire de degré $n + 1$.
 
-**Rédaction.** Les $n+2$ zéros. Le réel $K$ est bien défini car $x /= x_{i}$ pour tout $i$, donc $\prod^{n}_{i=0}(x-x_{i}) /= 0$.
-La fonction $W : t \mapsto f(t) - P_{f}(t) - K \prod^{n}_{i=0}(t - x_{i})$ est de classe $\mathcal{C}^{n+1}$ sur $[a,b]$ (somme de $f \in \mathcal{C}^{n+1}$
+**Rédaction.** Les $n+2$ zéros. Le réel $K$ est bien défini car $x /= x_{i}$ pour tout $i$, donc $\prod_{i=0}^{n}(x-x_{i}) /= 0$.
+La fonction $W : t \mapsto f(t) - P_{f}(t) - K \prod_{i=0}^{n}(t - x_{i})$ est de classe $\mathcal{C}^{n+1}$ sur $[a,b]$ (somme de $f \in \mathcal{C}^{n+1}$
 et de fonctions polynomiales).
 le faPcoteuurr $k$ n $\in$ ul $\left[x0,n-\right]$ : $xP,_{f}$ d $(xo_{k}$ n$)$ c $=Wf((xx_{k}))=$ (r $0$ e.mPaarqruaeilldeeurlas,qpuaerstdioéfinn2it0i)onetdlee p $K$ ro, duit $\prod_{i}(x_{k} -x_{i})$ contient
 $k k k$
@@ -929,9 +928,8 @@ points deux à deux distincts de $[a,b]$ (les $x_{i}$ sont dans $]a,b[$ et $x \i
 Existence de $\xi_{x}$. La question 22 appliquée à $g = W$ (de classe $\mathcal{C}^{n+1}$ sur $[a,b]$, avec $n + 2$ zéros
 distincts) fournit $\xi_{x} \in [a,b]$ tel que $W^{(n+1)}(\xi_{x}) = 0$. Or :
 $(n+1)$
-— $P_{f} \in \mathbb{R} [X]$ (combinaison des $L_{i}$, tous de degré $n$), donc $P_{f} = 0$;
-— $t \mapsto \prod^{n n}_{i=0}(t-x_{i})$ est une fonction polynomiale unitaire de degré $n+1$, donc sa dérivée $(n+1)$-ième
-
+— $P_{f} \in \mathbb{R}_{n}[X]$ (combinaison des $L_{i}$, tous de degré $n$), donc $P_{f} = 0$;
+— $t \mapsto \prod_{i=0}^{n}(t-x_{i})$ est une fonction polynomiale unitaire de degré $n+1$, donc sa dérivée $(n+1)$-ième
 est la constante $(n + 1)!$.
 
 $(n+1) (n+1) (n+1)$
@@ -974,8 +972,9 @@ des accroissements finis.
 dvmeeicmntioamrniudemléed.seaLn'desinmasueemncusbinolencadfilécncurileit.dpeLaedrét $A$ rhi $\bigl($ v $é^{a b}$ éo $\bigr)$ ersèq,mueaetnsddaen $(a$ sm$,$ ae $b$ vi$)$ lolpeiruarràceoduaisprctpur $\mathbb{R}$ to $e^{2}$ xriemlsatacteoixomancptadecominteénn.et a $C$ l $o$ o $l$ r $($ s $A$ l$)$',exsoisutse-necsepadcue
 
 **Rédaction.** Notons $C_{1} = (1,...,1)^{T}$ et $C_{2} = (x_{1},...,x_{n})^{T}$ les deux colonnes de $A$. Pour $(a,b) \in$
-$\mathbb{R}^{2}$, la $i$-ième composante de $A\bigl(^{a}\bigr) - Y$ vaut $a + bx_{i} - y_{i}$, donc
-$\Vert A\bigl(ab\bigr) - Y \Vert_{2}^{2} =\sum_{i=1}^{b n}\bigl(a + bx_{i} - y_{i}\bigr)^{2} = \sum_{i=1}^{n}\bigl(y_{i} - a - bx_{i}\bigr)^{2} = E(a,b).$
+$\mathbb{R}^{2}$, la $i$-ième composante de $A\bigl(_{b}^{a}\bigr) - Y$ vaut $a + bx_{i} - y_{i}$, donc
+
+$\Vert A\bigl(ab\bigr) - Y \Vert_{2}^{2} = \sum_{i=1}^{n}\bigl(a + bx_{i} - y_{i}\bigr)^{2} = \sum_{i=1}^{n}\bigl(y_{i} - a - bx_{i}\bigr)^{2} = E(a,b).$
 
 Par ailleurs $A\bigl(_{b}^{a}\bigr) = aC_{1} + bC_{2}$, donc
 
@@ -1014,24 +1013,24 @@ et $(1,...,1)$ — d'où l'hypothèse de non-colinéarité de l'énoncé.
 
 **Rédaction.** On calcule
 
-$A_{T}A = \bigl(x1 x1 \cdot\cdot\cdot\cdot\cdot\cdot x1 \bigr)\left(\left(11$.. $xx$.. $2^{1}\right)\right) = \Bigl( n \sum_{n k=1}^{n} xk_{2}\Bigr),$
+$A_{T}A = \bigl(x1 x1 \cdot\cdot\cdot\cdot\cdot\cdot x1 \bigr)\left(\left(11$.. $xx$.. $2^{1}\right)\right) = \Bigl( n \sum_{k=1}^{n} xk_{2}\Bigr),$
 
-$1 2 n \left(1$. $x$. $\right) \sum^{n}_{k=1} xk \sum^{k=1} x_{k}$
+$1 2 n \left(1$. $x$. $\right) \sum_{k=1}^{n} xk \sum_{k=1}^{n} x_{k}$
 
 $n$
 
 d'où
-$det\bigl(A^{T}A\bigr) = n\Bigl(\sum_{k=1}^{n 2}x_{k}\Bigr) - \Bigl(\sum_{k=1}^{n}x_{k}\Bigr)^{2} .$
+$det\bigl(A^{T}A\bigr) = n\Bigl(\sum_{k=1}^{2}^{n}x_{k}\Bigr) - \Bigl(\sum_{k=1}^{n}x_{k}\Bigr)^{2} .$
 
 Munissons $\mathbb{R}^{n}$ (identifié à $\mathcal{M}_{n,1}(\mathbb{R})$) de son produit scalaire canonique et posons $X = (x_{1},...,x_{n})$
 et $U = (1,...,1)$. L'inégalité de Cauchy-Schwarz donne
 
-$\langle X,U\rangle^{2} \leq \Vert X\Vert_{2}^{2} \Vert U\Vert_{2}^{2},$ c'est-à-dire $\Bigl(\sum_{k=1}^{n}x_{k}\Bigr)^{2} \leq \Bigl(\sum_{k=1}^{n 2}x_{k}\Bigr) \cdot n,$
+$\langle X,U\rangle^{2} \leq \Vert X\Vert_{2}^{2} \Vert U\Vert_{2}^{2},$ c'est-à-dire $\Bigl(\sum_{k=1}^{n}x_{k}\Bigr)^{2} \leq \Bigl(\sum_{k=1}^{2}^{n}x_{k}\Bigr) \cdot n,$
 
 avec égalité si et seulement si la famille $(X,U)$ est liée. Or l'énoncé suppose que $(x_{1},...,x_{n})$ n'est pas
 colinéaire à $(1,...,1)$; comme $U /= 0$, la famille $(X,U)$ n'est donc pas liée et l'inégalité est stricte :
 
-$\Bigl(\sum_{k=1}^{n}x_{k}\Bigr)^{2} < n\sum_{k=1}^{n 2}x_{k},$ soit $det\bigl(A^{T}A\bigr) > 0.$
+$\Bigl(\sum_{k=1}^{n}x_{k}\Bigr)^{2} < n\sum_{k=1}^{2}^{n}x_{k},$ soit $det\bigl(A^{T}A\bigr) > 0.$
 
 $\square$
 
@@ -1055,12 +1054,12 @@ $\frac{\partial E}{\partial a}(a,b) = \sum_{i=1}^{n}2\bigl(y_{i} - a - bx_{i}\bi
 
 $\frac{\partial E}{\partial b}(a,b) = \sum_{i=1}^{n}2\bigl(y_{i} - a - bx_{i}\bigr) \times (-x_{i}) = -2\sum_{i=1}^{n}x_{i}\bigl(y_{i} - a - bx_{i}\bigr).$
 
-Or le vecteur $A^{T}\bigl(A\bigl(_{b}^{a}\bigr) - Y \bigr)$ a pour composantes $\sum^{n}_{i=1}(a + bx_{i} - y_{i})$ et $\sum^{n}_{i=1} x_{i}(a + bx_{i} - y_{i})$. Donc
+Or le vecteur $A^{T}\bigl(A\bigl(_{b}^{a}\bigr) - Y \bigr)$ a pour composantes $\sum_{i=1}^{n}(a + bx_{i} - y_{i})$ et $\sum_{i=1}^{n} x_{i}(a + bx_{i} - y_{i})$. Donc
 
-$\left(\left( \sum_{i=1 n}^{n}(y_{i} - a - bx_{i}) \right)\right) \bigl( T \bigl(a\bigr) T \bigr)$
+$\left(\left( \sum_{i=1}^{n}(y_{i} - a - bx_{i}) \right)\right) \bigl( T \bigl(a\bigr) T \bigr)$
 
 $\nabla E(a,b) = -2 = 2 A A - A Y .$
-$\left(\sum_{i=1}x_{i}(y_{i} - a - bx_{i})\right) b$
+$\left(\sum_{i=1}^{n}x_{i}(y_{i} - a - bx_{i})\right) b$
 
 Point critique. Si $(a_{0},b_{0})$ est un point critique de $E$, alors $\nabla E(a_{0},b_{0}) = 0$, c'est-à-dire, en divisant
 par $2$, $\bigl( \bigr)$
@@ -1499,7 +1498,7 @@ $Av_{j} = \surd u_{j}$ pour $j \leq r$ et $Av_{j} = 0$ pour $j > r$ (question 38
 $Im(A) = Vect(u_{1},...,u_{r}).$
 
 Identification de $A\tilde{A}$. Soit $x \in \mathcal{M}_{n,1}(\mathbb{R})$. La famille $(u_{1},...,u_{n})$ étant une base orthonormée,
-$x = \sum^{n}_{i=1} \alpha_{i}u_{i}$ avec $\alpha_{i} = \langle u_{i},x\rangle$. Comme la $i$-ième ligne de $U^{T}$ est $u_{i}^{T}$, on a $U^{T}x = (\alpha_{1},...,\alpha_{n})^{T}$.
+$x = \sum_{i=1}^{n} \alpha_{i}u_{i}$ avec $\alpha_{i} = \langle u_{i},x\rangle$. Comme la $i$-ième ligne de $U^{T}$ est $u_{i}^{T}$, on a $U^{T}x = (\alpha_{1},...,\alpha_{n})^{T}$.
 
 Puis $D\Delta U^{T}x = (\alpha_{1},...,\alpha_{r},0,...,0)^{T}$, et enfin
 
@@ -1593,8 +1592,8 @@ $\tilde{A}u_{j} = V \Delta U_{T}u_{j} = V \Delta\epsilon_{j} = \left\{\sqrt{\sur
 
 $\left\{0$ si $j > r.$
 
-Comme $(u_{1},...,u_{n})$ est une base de $\mathcal{M}_{n,1}(\mathbb{R})$, $Im(\tilde{A}) = Vect(\tilde{A}u_{1},...,\tilde{A}u ) = Vect(v_{1},...,v_{r})$.
-**Noyau de** $A$**.** Soit $x = \sum^{p}_{j} \beta_{j}v_{j}$. Alors, d'après la question 38, $Ax = \sum^{n r}_{j=1} \beta_{j} u_{j}$. La famille
+Comme $(u_{1},...,u_{n})$ est une base de $\mathcal{M}_{n,1}(\mathbb{R})$, $Im(\tilde{A}) = Vect(\tilde{A}u_{1},...,\tilde{A}u_{n}) = Vect(v_{1},...,v_{r})$.
+**Noyau de** $A$**.** Soit $x = \sum_{j}^{p} \beta_{j}v_{j}$. Alors, d'après la question 38, $Ax = \sum_{j=1}^{r} \beta_{j} u_{j}$. La famille
 $\sqrt{\lambda_{j}}$
 $\frac{=1}{\lambda_{j}}$
 $(u_{1},...,u_{r})$ étant libre et $\surd /= 0$ pour $j \leq r$, on a $Ax = 0$ si et seulement si $\beta_{j} = 0$ pour tout
@@ -1666,12 +1665,12 @@ de vecteurs propres associée : $A^{T}Ae_{i} = \lambda_{i}e_{i}$.
 **Stratégie.** $0$ n'est pas valeur propre de $A^{T}A$, donc cette matrice est inversible; le noyau de $A$
 s'obtient alors par la question 28.
 
-**R** est **éd** in **a** v **c** e **t** r **i** s **o** ib **n** l**.** e siPeatr sheyupleomtheènste,si $\lambda^{i}0>$ n' $0$ esptopuarstlo'uunte $i$ d $\in$ e $\left[$ s $1$ e$,$ s $p\right]$ v,aldeounrcs $0$ pr $\in/$ op $S$ r $p$ e $($ s $A:^{T}AA^{T})A$. Oesrtuinnevemrsaitbrliec.e carrée
+**R** est **éd** in **a** v **c** e **t** r **i** s **o** ib **n** l**.** e siPeatr sheyupleomtheènste,si $\lambda^{i}0>n_{T}$' $0$ esptopuarstlo'uunte $i$ d $\in$ e $\left[$ s $1$ e$,$ s $p\right]$ v,aldeounrcs $0$ pr $\in/$ op $S$ r $p$ e $($ s $A:^{T}AA^{T})A$. Oesrtuinnevemrsaitbrliec.e carrée
 
-$Diag_{p,p}(\lambda_{1},...,\lambda_{p})$, et $det(A^{T}A) =\prod_{T}^{T p}_{i=1} \lambda_{i} > 0$.)
 (De façon équivalente : $A A$ est symétrique réelle donc diagonalisable, semblable à
+$Diag_{p,p}(\lambda_{1},...,\lambda_{p})$, et $det(A^{T}A) = \prod_{i=1}^{p} \lambda_{i} > 0$.)
 
-Comme $A^{T}A$ est inversible, $ker(A A) = \{0\}$; d'après la question 28, $ker(A) = ker(A^{T}A)$, donc
+Comme $A^{T}A$ est inversible, $ker(A^{T}A) = \{0\}$; d'après la question 28, $ker(A) = ker(A^{T}A)$, donc
 
 $A^{T}A$ est inversible et $ker(A) = \{0\}.$
 
@@ -1720,13 +1719,13 @@ $\frac{1}{\lambda1} \sum\lambda_{i}v_{i} , \lambda_{p} \sum^{2}\frac{v_{i}}{\lam
 
 $\frac{1}{4}(\alpha + \beta)^{2} - \alpha\beta = \frac{\alpha^{2} + 2\alpha\beta + \beta^{2} - 4\alpha\beta}{4} = \frac{(\alpha - \beta)^{2}}{4} \geq 0,$ donc $\alpha\beta \leq \frac{1}{4}(\alpha + \beta)^{2}.$
 
-Expression des deux facteurs. Soit $v = \sum^{p}_{i=1} v_{i}e_{i}$. Comme $A^{T}Ae_{i} = \lambda_{i}e_{i}$, on a $A^{T}Av =$
-$\sum^{p}_{i=1} \lambda_{i}v_{i}e_{i}$, et la base $(e_{i})$ étant orthonormée,
+Expression des deux facteurs. Soit $v = \sum_{i=1}^{p} v_{i}e_{i}$. Comme $A^{T}Ae_{i} = \lambda_{i}e_{i}$, on a $A^{T}Av =$
+$\sum_{i=1}^{p} \lambda_{i}v_{i}e_{i}$, et la base $(e_{i})$ étant orthonormée,
 
 $\langle A^{T}Av,v\rangle = \sum_{i=1}^{p}\lambda_{i}v_{i}^{2}.$
 
 De même, comme $\lambda_{i} /= 0$, $(A^{T}A)^{-1}e_{i} = \frac{1}{\lambda_{i}}e_{i}$ (en appliquant $(A^{T}A)^{-1}$ à $A^{T}Ae_{i} = \lambda_{i}e_{i}$), donc
-$(A^{T}A)^{-1}v = \sum^{p}_{i=1} \frac{v_{i}}{\lambda_{i}}e_{i}$ et
+$(A^{T}A)^{-1}v = \sum_{i=1}^{p} \frac{v_{i}}{\lambda_{i}}e_{i}$ et
 $\bigl\langle(A^{T}A)^{-1}v,v\bigr\rangle = \sum_{i=1}^{p 2}\frac{v_{i}}{\lambda_{i}}.$
 
 Application. Posons
@@ -1803,14 +1802,14 @@ réduit à un point, et la formule reste valable ( $\psi(\lambda_{1}) = 2 = 1 + 
 **Question 48**
 
 **Stratégie.** Chaque $\lambda_{i}$ appartient à $[\lambda_{1},\lambda_{p}]$, donc $\frac{\lambda_{i}}{\lambda1} + \frac{\lambda p}{\lambda_{i}} = \psi(\lambda_{i})$ est majoré par $1+c(A)$ (question
-47). On reporte dans la question 46, en reconnaissant $\sum^{2}v_{i} = \Vert v\Vert_{2}^{2}$ grâce à l'orthonormalité de la
+47). On reporte dans la question 46, en reconnaissant $\sum_{i}^{2}v = \Vert v\Vert_{2}^{2}$ grâce à l'orthonormalité de la
 base.
 
 **Rédaction.** Pour tout $i \in \left[1,p\right]$, $\lambda_{1} \leq \lambda_{i} \leq \lambda_{p}$, donc $\lambda_{i} \in [\lambda_{1},\lambda_{p}]$ et, d'après la question 47,
 $\frac{\lambda_{i}}{\lambda_{1}} + \frac{\lambda_{p}}{\lambda_{i}} = \psi(\lambda_{i}) \leq 1 + \frac{\lambda_{p}}{\lambda_{1}} = 1 + c(A).$
 
 Comme $v_{i}^{2} \geq 0$, on peut sommer ces majorations pondérées :
-$\sum_{i=1}^{p}\bigl(\frac{\lambda_{i}}{\lambda_{1}} + \frac{\lambda_{p}}{\lambda_{i}}\bigr)v_{i}^{2} \leq \bigl(1 + c(A)\bigr)\sum_{i=1}^{p 2}v_{i} = \bigl(1 + c(A)\bigr)\Vert v\Vert_{2}^{2},$
+$\sum_{i=1}^{p}\bigl(\frac{\lambda_{i}}{\lambda_{1}} + \frac{\lambda_{p}}{\lambda_{i}}\bigr)v_{i}^{2} \leq \bigl(1 + c(A)\bigr)\sum_{i=1}^{2}^{p}v_{i} = \bigl(1 + c(A)\bigr)\Vert v\Vert_{2}^{2},$
 
 la dernière égalité venant de ce que $(e_{1},...,e_{p})$ est orthonormée. Les deux membres étant positifs,
 on peut élever au carré, puis reporter dans la question 46 :
@@ -1825,7 +1824,7 @@ $\square$
 
 **Commentaire du correcteur.** Question de conclusion, courte mais où deux justifications doivent
 apparaître : la positivité des $v_{i}^{2}$ (sans elle, on n'a pas le droit de sommer des majorations pondérées)
-et l'identité $\sum^{2}v_{i} = \Vert v\Vert_{2}^{2}$, qui n'est vraie que parce que la base est **orthonormée**. Le passage au carré
+et l'identité $\sum_{i}^{2}v = \Vert v\Vert_{2}^{2}$, qui n'est vraie que parce que la base est **orthonormée**. Le passage au carré
 demande aussi que les deux membres soient positifs, ce qui est le cas. Vérification : pour $c(A) = 1$
 (toutes les valeurs propres égales), l'inégalité devient $\langle A^{T}Av,v\rangle\langle(A^{T}A)^{-1}v,v\rangle \leq \Vert v\Vert_{2}^{4}$, avec en fait
 égalité — le cas le plus favorable, celui où la méthode du gradient converge en une étape.
@@ -1940,10 +1939,11 @@ dénominateur : sans elle, on obtient une formule correcte mais qui ne ressemble
 $\langle S(x_{k} -\ell),x_{k} -\ell\rangle$ en coordonnées. Celle de droite s'obtient en majorant le facteur de la question 50
 grâce à Kantorovich (question 48), puis par récurrence.
 
-**Rédaction.** Inégalité de gauche. Décomposons $x_{k} - \ell = \sum^{p}_{i=1} \gamma_{i}e_{i}$ dans la base orthonormée $(e_{i})$.
+**Rédaction.** Inégalité de gauche. Décomposons $x_{k} - \ell = \sum_{i=1}^{p} \gamma_{i}e_{i}$ dans la base orthonormée $(e_{i})$.
 Alors, comme à la question 46,
 
-$f(x_{k}) - f(\ell) = \bigl\langle A^{T}A(x_{k} - \ell),x_{k} - \ell\bigr\rangle = \sum_{i=1}^{p}\lambda_{i}\gamma_{i}^{2} \geq \lambda_{1} \sum_{i=1}^{p 2}\gamma_{i} = \lambda_{1}\Vert x_{k} - \ell\Vert_{2}^{2},$
+$p$
+$f(x_{k}) - f(\ell) = \bigl\langle A^{T}A(x_{k} - \ell),x_{k} - \ell\bigr\rangle = \sum_{i=1}^{p}\lambda_{i}\gamma_{i}^{2} \geq \lambda_{1} \sum_{i=1}^{2}\gamma_{i} = \lambda_{1}\Vert x_{k} - \ell\Vert_{2}^{2},$
 
 en utilisant $\lambda_{i} \geq \lambda_{1}$ et $\gamma_{i}^{2} \geq 0$, puis l'orthonormalité de la base.
 

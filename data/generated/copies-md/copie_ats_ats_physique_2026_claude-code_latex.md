@@ -409,8 +409,8 @@ ce courant induit vaut alors $I_{d}a(-\vec{e}_{x}) \wedge B_{0}\vec{e}_{y} = -\v
 mouvement descendant de la tige — l'induction freine la cause qui lui donne naissance, comme il se
 doit.
 **Commentaire du correcteur.** Deux méthodes sont légitimes : le flux (ci-dessus) ou le champ
-électromoteur $E\vec_{m} = \vec{v}\wedge B\vec$, avec $e =\int_{0 0}_{tige}(\vec{v}\wedge B\vec)\cdot d\vec\ell$. La seconde donne, avec $\vec{v}\wedge B\vec = v_{0}B_{0}(\vec{e}_{z} \wedge\vec{e}_{y}) =$
-$-v_{0}B_{0}\vec{e}_{x}$, la même valeur $e = -av B$ ; il est excellent de mentionner cette cohérence. Le piège de
+électromoteur $E\vec_{m} = \vec{v}\wedge B\vec$, avec $e = \int_{tige}(\vec{v}\wedge B\vec)\cdot d\vec\ell$. La seconde donne, avec $\vec{v}\wedge B\vec = v_{0}B_{0}(\vec{e}_{z} \wedge\vec{e}_{y}) =$
+$-v_{0}B_{0}\vec{e}_{x}$, la même valeur $e = -av_{0}B_{0}$ ; il est excellent de mentionner cette cohérence. Le piège de
 signe est celui de la dérivée : $L(t) = L_{0} - v_{0}t$ décroît (la tige descend vers la résistance), et une
 $\vert$ c $e$ o $\vert$ p $=$ ie $a$ q $B$ ui $v$ écr—it $L$ l' $($ é $t$ n$)$ o $=$ nc $L$ é$,_{0} +$ qu $vi_{0}$ d $t$ eombatinednet l $e$ e«sigennefoonpcptoiosén. dBeea $v$ u,co $a$ upets $B$'en »s,orst'eenntceonntdeonntenraantsasneusldemouetnet,
 $0 0 0 0$
@@ -588,7 +588,7 @@ $-E(-z)S_{c}$. Avec $E(-z) = -E(z)$ (question 13), les deux bases contribuent id
 $\int_{\Sigma}\int E\vec \cdot dS\vec = 2E(z)S_{c}.$
 
 La charge intérieure est celle portée par la portion de plan découpée par le cylindre, soit $Q_{int} = \sigma S_{c}$.
-Le théorème de Gauss $\int\int_{\Sigma} E\vec \cdot dS\vec = Q_{int}/\epsilon_{0}$ donne
+Le théorème de Gauss $\int_{\Sigma}\int E\vec \cdot dS\vec = Q_{int}/\epsilon_{0}$ donne
 
 $2E(z)S_{c} = \frac{\sigma S_{c}}{\epsilon_{0}} =\Rightarrow E(z) = \frac{\sigma}{2\epsilon_{0}} (z > 0),$
 

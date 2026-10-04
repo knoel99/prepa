@@ -54,7 +54,7 @@ directement.
 et
 $rg J = 1$
 
-Un calcul direct donne, pour tous $i,j$, $(J^{2})_{ij} = \sum^{3}_{k=1} 1 \cdot 1 = 3 = 3J_{ij}$, soit
+Un calcul direct donne, pour tous $i,j$, $(J^{2})_{ij} = \sum_{k=1}^{3} 1 \cdot 1 = 3 = 3J_{ij}$, soit
 
 $J^{2} = 3J,$ c'est-à-dire $Q(J) = 0$ avec $Q = X^{2} - 3X = X(X - 3).$
 
@@ -261,9 +261,8 @@ donne $detM = X^{3} - 1$.
 **Commentaire du correcteur.** Le piège est le signe : le cofacteur associé à la position $(n,1)$ vaut
 $(-1)^{n+1}$, et le coefficient lui-même vaut $-1$; c'est le produit des deux, multiplié par $\Delta_{n,1} = (-1)^{n-1}$,
 qui donne $-1$ pour toute parité de $n$. Une vérification sur $n = 2$ ou $n = 3$ coûte deux lignes et
-sécurise la réponse. Autre voie acceptable : constater que les $n$ vecteurs $V = (1,\omega_{k},...,\omega_{k}^{n-1})$ sont
-des vecteurs propres associés aux $n$ valeurs distinctes $\omega_{k}$, donc que $\chi_{J} =\prod^{t k n-1}_{k=0}(X - \omega_{k}) = X^{n} - 1$;
-
+sécurise la réponse. Autre voie acceptable : constater que les $n$ vecteurs $V_{k} =^{t}(1,\omega_{k},...,\omega_{k}^{n-1})$ sont
+des vecteurs propres associés aux $n$ valeurs distinctes $\omega_{k}$, donc que $\chi_{J} = \prod_{k=0}^{n-1}(X - \omega_{k}) = X^{n} - 1$;
 il faut alors justifier que ces valeurs propres épuisent le spectre, ce que fait leur nombre.
 ### Q7
 
@@ -317,7 +316,7 @@ linéarité $A = P(J) = QP(\Delta)Q^{-1}$, et $P(\Delta)$ est diagonale de coeff
 
 $Q^{-1}AQ = diag\bigl(P(\omega_{0}),P(\omega_{1}),...,P(\omega_{n-1})\bigr)$
 
-En particulier $A$ est diagonalisable dans $\mathcal{M}_{n}(\mathbb{C})$ et $\chi_{A} = \prod^{n-1}_{k=0} \bigl(X - P(\omega_{k})\bigr)$. $\square$
+En particulier $A$ est diagonalisable dans $\mathcal{M}_{n}(\mathbb{C})$ et $\chi_{A} = \prod_{k=0}^{n-1} \bigl(X - P(\omega_{k})\bigr)$. $\square$
 
 **Commentaire du correcteur.** Deux précautions. (i) La diagonalisation de $J$ a lieu dans
 $\mathcal{M}_{n}(\mathbb{C})$ et non dans $\mathcal{M}_{n}(\mathbb{R})$ : pour $n \geqslant 3$, $X^{n} - 1$ n'est pas scindé sur $\mathbb{R}$ et $J$ n'y est pas diagonalisable. (ii) Les $P(\omega_{k})$ ne sont pas nécessairement deux à deux distincts : $A$ est diagonalisable,
@@ -325,7 +324,7 @@ mais ses valeurs propres peuvent être multiples (par exemple $P = X^{n-1} + ...
 répétés.
 ### Q9
 
-**Stratégie.** Q8 donne $\chi_{A} = \prod^{n-1}_{k=0}(X - P(\omega_{k}))$, où le facteur $k = 0$ vaut $X - P(1)$. Pour isoler
+**Stratégie.** Q8 donne $\chi_{A} = \prod_{k=0}^{n-1}(X - P(\omega_{k}))$, où le facteur $k = 0$ vaut $X - P(1)$. Pour isoler
 le produit sur $k \geqslant 1$ en restant dans le réel, on ne divise pas par $P(1)$ (qui peut être nul) : on
 factorise géométriquement, en remarquant que $u =^{t}(1,...,1)$ est un vecteur propre réel de $A$ et que
 l'hyperplan $H = \{x \in \mathbb{R}^{n} : x_{1} + \cdot\cdot\cdot + x_{n} = 0\}$, lui aussi réel, est stable par $A$. Le déterminant de
@@ -351,13 +350,13 @@ blocs : $Mat_{\mathcal{B}}(A) = \bigl(P0(1) M0 \bigr), M \in \mathcal{M}_{n-1}(\
 
 Le polynôme caractéristique étant invariant par changement de base, $\chi_{A} = (X - P(1))\chi_{M}$, avec
 $\chi_{M} \in \mathbb{R}[X]$ car $M$ est réelle.
-Étape 4 : identification. D'après Q8, $\chi_{A} = \prod^{n-1}_{k=0}(X - P(\omega_{k}))$, et $\omega_{0} = 1$. Donc, dans $\mathbb{C}[X]$,
+Étape 4 : identification. D'après Q8, $\chi_{A} = \prod_{k=0}^{n-1}(X - P(\omega_{k}))$, et $\omega_{0} = 1$. Donc, dans $\mathbb{C}[X]$,
 
 $(X - P(1))\chi_{M} = (X - P(1))\prod_{k=1}^{n-1}\bigl(X - P(\omega_{k})\bigr).$
 
-$\mathbb{C}[X]$ est intègre et $X - P(1) /= 0$ : on peut simplifier, d'où $\chi_{M} = \prod^{n-1}_{k=1}(X - P(\omega_{k}))$. En évaluant
-en $0$ :
-$\chi_{M}(0) = \prod_{k=1}^{n-1}\bigl( - P(\omega_{k})\bigr) = (-1)\prod_{k=1}^{n-1 n-1}P(\omega_{k}),$
+$\mathbb{C}[X]$ est intègre et $X - P(1) /= 0$ : on peut simplifier, d'où $\chi_{M} = \prod_{k=1}^{n-1}(X - P(\omega_{k}))$. En évaluant
+en $0$ : $n_{-1}$
+$\chi_{M}(0) = \prod_{k=1}^{n-1}\bigl( - P(\omega_{k})\bigr) = (-1)\prod_{k=1}^{n-1} P(\omega_{k}),$
 
 et $\chi_{M}(0) \in \mathbb{R}$ puisque $\chi_{M} \in \mathbb{R}[X]$. Par conséquent
 
@@ -382,7 +381,7 @@ et exclut $\omega_{0} = 1$ (entouré). Les pointillés relient les couples conju
 par $P$ sont conjuguées : c'est cet appariement qui rend le produit réel. Pour $n$ pair, la racine réelle
 $\omega_{n/2} = -1$ est son propre conjugué, et $P(-1)$ est réel.
 
-**Commentaire du correcteur.** Le raccourci tentant est : « $detA = \prod^{n-1}_{k=0} P(\omega_{k})$ est réel car $A$
+**Commentaire du correcteur.** Le raccourci tentant est : « $detA = \prod_{k=0}^{n-1} P(\omega_{k})$ est réel car $A$
 est réelle, et $P(1)$ est réel, donc le quotient l'est aussi ». Il suppose $P(1) /= 0$, hypothèse que rien
 ne garantit — prendre $n = 3$ et $P = 1 + X - 2X^{2}$, pour lequel $P(1) = 0$ : le produit $P(j)P(j^{2})$
 vaut alors $9$, mais l'argument par quotient ne permet pas de le voir. Si l'on tient à cette voie, il faut
@@ -504,7 +503,7 @@ $\langle \vert \rangle$ est un produit scalaire. L'application est bien définie
 l $g$ e $\rangle$ s $+$ tr $\lambda$ o $\langle$ is $f$ fo $\vert$ n $g$ c $\rangle$ t;iolanslin $f_{1}$ é $g$ a $e$ r $i^{-}t^{t}$ é, à $f_{2}$ d $g$ r $eo^{-}$ i $t^{t}$ eest'e $($ n $fs_{1}$ u $+$ it p $\lambda$ a $fr_{2})$ s $g$ y $em^{-}é^{t}$ tsroien;t intégrables, et $\langle f_{1} + \lambda f_{2} \vert g\rangle = \langle f_{1} \vert$
 
 $2$
-—— pddoé'isfininttiéivegera::les $\langle$ i $f$ n $\langle$ u $\vert f$ l $f$ le $\rangle\vert$; $=f$ d' $\rangle$ a $\int^{+\infty}^{0}$ p $=$ rès $0f$,le $($ l $t$ at$)h^{2}$ éf $e$ o $o^{-}$ n $r^{t}$ èc $d$ mt $t$ ioe $\geqslant$ ndu $0t$ cc $\mapsto$ oaurr $f$ ls',i $($ n $t$ e$)$ t $l^{2}$ éle $eg^{-}$ rea $s^{t}$ tnedidsetenecstotiqnputioensmuiteei,fn;tpnousiltleivseuret $I$.inCtoémgrmabele $e_{-}s_{t}$ u $>$ r $I0$,,
+—— pddoé'isfininttiéivegera::les $\langle$ i $f$ n $\langle$ u $\vert f$ l $f$ le $\rangle\vert$; $=f$ d' $\rangle$ a $\int_{0}^{+\infty}$ p $=$ rès $0f$,le $($ l $t$ at$)h^{2}$ éf $e$ o $o^{-}$ n $r^{t}$ èc $d$ mt $t$ ioe $\geqslant$ ndu $0t$ cc $\mapsto$ oaurr $f$ ls',i $($ n $t$ e$)$ t $l^{2}$ éle $eg^{-}$ rea $s^{t}$ tnedidsetenecstotiqnputioensmuiteei,fn;tpnousiltleivseuret $I$.inCtoémgrmabele $e_{-}s_{t}$ u $>$ r $I0$,,
 
 on en déduit $f(t)^{2} = 0$ puis $f(t) = 0$ pour tout $t \in I$, soit $f = 0$.
 
@@ -553,7 +552,7 @@ $u^{(k)}(x) = \frac{n!}{(n - k)!} x^{n-k} (0 \leqslant k \leqslant n), v^{(m)}(x
 
 Soit $p \in \mathbb{N}$ avec $p \leqslant n$. La formule de Leibniz appliquée à $h_{n} = uv$ donne
 
-$\forall x \in \mathbb{R}, h_{n}^{(p)}(x) = \sum_{k=0}^{p}\bigl(kp\bigr)u^{(k)}(x)v^{(p-k)}(x) = e\sum_{k=0}^{p -x}(-1)^{p-k}\bigl(kp\bigr)\frac{n!}{(n - k)!} x^{n-k}$
+$\forall x \in \mathbb{R}, h_{n}^{(p)}(x) = \sum_{k=0}^{p}\bigl(kp\bigr)u^{(k)}(x)v^{(p-k)}(x) = e\sum_{k=0}^{-x}^{p}(-1)^{p-k}\bigl(kp\bigr)\frac{n!}{(n - k)!} x^{n-k}$
 
 (tous les termes ont un sens car $k \leqslant p \leqslant n$).
 Si $p < n$ : dans chaque terme de la somme, l'exposant $n-k$ vérifie $n-k \geqslant n-p \geqslant 1$, donc $x^{n-k}$
@@ -601,7 +600,7 @@ $-2 L_{3}$
 
 **Figure 4** – Les quatre premiers polynômes de Laguerre sur $[0,8]$. Tous valent $1$ en $0$ (remarque de
 Q14.a); on lit sur la figure que $L_{1}$, $L_{2}$ et $L_{3}$ ont respectivement $1$, $2$ et $3$ racines dans $]0,+\infty[$. C'est
-la famille dont Q16 et Q17 montrent qu'elle est orthonormale pour $\langle P \vert Q\rangle = \int^{+\infty}_{0} PQe^{-t}dt$.
+la famille dont Q16 et Q17 montrent qu'elle est orthonormale pour $\langle P \vert Q\rangle = \int_{0}^{+\infty} PQe^{-t}dt$.
 
 **Commentaire du correcteur.** Le calcul de $u^{(k)}$ est la source d'erreurs : $\frac{d^{k}}{dx^{k}}x^{n} = n(n -$
 $1)\cdot\cdot\cdot(n - k + 1)x^{n-k} = \frac{n!}{\left(^{n-k}\right)^{!}}x^{n-k}$, valable seulement pour $k \leqslant n$ (au-delà la dérivée est nulle).
@@ -611,9 +610,8 @@ que garantit $1/n! /= 0$.
 ### Q15
 
 **R** $e_{(}m_{n)}$ **arque préalable sur l'én** $o_{(}n_{n}c_{)}$ **é.** $L_{-}e_{t}$ crochet $\langle \vert \rangle$ défini en Q12 porte le poids $e^{-t}$. Pris à la lettre,
-$\langle g \vert hn \rangle$ désignerait $\int^{+\infty}_{0} g(t)h (t)e dt$, $e_{-}t_{2t}$ aucune relation du type demandé ne $\prime$ pourrait tenir :
-pour $n = 1$ et $g = 1$, on aurait $\int^{n +\infty}_{0}(1 - t)e dt = \frac{1}{2} - \frac{1}{4} = \frac{1}{4} /= 0$ alors que $\int^{+\infty}_{0} g (t)h_{1}(t)dt = 0$.
-
+$\langle g \vert hn \rangle$ désignerait $\int_{0}^{+\infty} g(t)hn (t)e dt$, $e_{-}t_{2t}$ aucune relation du type demandé ne $\prime$ pourrait tenir :
+pour $n = 1$ et $g = 1$, on aurait $\int_{0}^{+\infty}(1 - t)e dt = \frac{1}{2} - \frac{1}{4} = \frac{1}{4} /= 0$ alors que $\int_{0}^{+\infty} g (t)h_{1}(t)dt = 0$.
 La seule lecture compatible avec la seconde moitié de la question — et celle que nous adoptons, en
 le signalant — est l'intégrale **sans** poids
 
@@ -631,7 +629,8 @@ $R(t)e^{-t}$ avec $R$ polynomiale (Q14.a), donc toutes les intégrales écrites 
 de croissances comparées qu'en Q13).
 Montrons par récurrence sur $p \in \left[0,n\right]$ la propriété
 
-$\mathcal{P}(p) : \int_{0}^{+\infty} g(t)h_{n}^{(n)}(t)dt = (-1)\int_{0}^{+\infty p} g^{(p)}(t)h_{n}^{(n-p)}(t)dt.$
+$(n) +\infty (p) (n-p)$
+$\mathcal{P}(p) : \int_{0}^{+\infty} g(t)h_{n} (t)dt = (-1)\int_{0}^{p} g (t)h_{n} (t)dt.$
 
 $(p) (n-p-1)$
 $\mathcal{P}(0)$ est immédiate. Supposons $\mathcal{P}(p)$ vraie pour un $p \leqslant n-1$. Les fonctions $g$ et $hn$ sont de
@@ -649,14 +648,15 @@ $\int_{0}^{+\infty} g^{(p)}h_{n}^{(n-p)} = -\int_{0}^{+\infty} g^{(p+1)}h_{n}^{(
 
 d'où $\mathcal{P}(p + 1)$. La propriété $\mathcal{P}(n)$ s'écrit
 
-$\int_{0}^{+\infty} g(t)h_{n}^{(n)}(t)dt = (-1)\int_{0}^{+\infty n} g^{(n)}(t)h_{n}(t)dt$
+$(n) +\infty (n)$
+$\int_{0}^{+\infty} g(t)h_{n} (t)dt = (-1)\int_{0}^{n} g (t)h_{n}(t)dt$
 
 $(n)$
 Enfin, $L_{n}(t)e^{-t} = \frac{hn (t)}{n!}$ par définition de $L_{n}$, donc
 
-$\langle g \vert L_{n}\rangle = \int_{0 n}^{+\infty} g(t)L_{n}(t)e^{-t}dt = \frac{1}{n!} \int_{0}^{+\infty} g(t)h_{n}^{(n)}(t)dt = \frac{(-1)^{n}}{n!} \int_{0}^{+\infty} g^{(n)}(t)h_{n}(t)dt,$
+$\langle g \vert L_{n}\rangle = \int_{0}^{+\infty} g(t)L_{n}(t)e^{-t}dt = \frac{1}{n!} \int_{0}^{+\infty} g(t)h_{n}^{(n)}(t)dt = \frac{(-1)^{n}}{n!} \int_{0}^{+\infty} g^{(n)}(t)h_{n}(t)dt,$
 
-et comme $h_{n}(t) = t e^{-t}$ :
+et comme $h_{n}(t) = t^{n}e^{-t}$ :
 
 $\forall g \in \mathbb{R}[X], \langle g \vert L_{n}\rangle = \frac{(-1)^{n}}{n!} \int_{0}^{+\infty} g^{(n)}(t)t^{n}e^{-t} dt$
 
@@ -695,17 +695,18 @@ spyrmenéatnrtiq $g$ ue $=$ a $L$ u $t_{j}$ oertisle'incediccheo $i$ i,xo:nletod
 
 ### Q17
 
-**Stratégie.** L'intégrale $\int_{n}^{+\infty}_{0} t^{n}e^{-t}dt$ vérifie une relation de récurrence obtenue par intégration
-pdaegrrpéa $n$ rteiesst.laPocuorns $\langle$ t $L$ a $n_{n}$ te $\vert Ln! \times\rangle$, $($ ocnoeaffippcileiqnutedoQm15inaanvte$)$ c. $g = L_{n}$ : la dérivée $n$-ième d'un polynôme de
+**Stratégie.** L'intégrale $\int_{0}^{+\infty} t^{n}e^{-t}dt$ vérifie une relation de récurrence obtenue par intégration
+pdaegrrpéa $n$ rteiesst.laPocuorns $\langle$ t $L$ a $n_{n}$ te $\vert Ln!_{n}\times\rangle$, $($ ocnoeaffippcileiqnutedoQm15inaanvte$)$ c. $g = L_{n}$ : la dérivée $n$-ième d'un polynôme de
 
-**Rédaction.** Posons $I_{n} = \int_{0 +\infty 0}^{+\infty}t^{n}e^{-t}dt$ pour $n \in \mathbb{N}$; ces intégrales convergent (croissances
+**Rédaction.** Posons $I_{n} = \int_{0}^{+\infty} t^{n}e^{-t}dt$ pour $n \in \mathbb{N}$; ces intégrales convergent (croissances
 
-comparées, cf. Q13). On a $I_{0} = \int e^{-t}dt = 1$. Pour $n \geqslant 1$ et $A > 0$, une intégration par parties
+comparées, cf. Q13). On a $I_{0} = \int_{0}^{+\infty} e^{-t}dt = 1$. Pour $n \geqslant 1$ et $A > 0$, une intégration par parties
 avec $u(t) = t^{n}$ et $v^{\prime}(t) = e^{-t}$, toutes deux de classe $\mathcal{C}^{1}$ sur $[0,A]$, donne
 
-$\int_{0 n -A}^{A} t^{n}e^{-t}dt = \bigl[ - t^{n}e^{-t}\bigr]_{0}^{A} + n\int_{0}^{A} t^{n-1}e^{-t}dt = -A^{n}e^{-A} + n\int_{0}^{A} t^{n-1}e^{-t}dt.$
+$\int_{0}^{A} t^{n}e^{-t}dt = \bigl[ - t^{n}e^{-t}\bigr]_{0}^{A} + n\int_{0}^{A} t^{n-1}e^{-t}dt = -A^{n}e^{-A} + n\int_{0}^{A} t^{n-1}e^{-t}dt.$
 
-oCnomobmtieen $A$ t $Ie =\rightarrow nI0$ qu.aUndne $A$ ré $\rightarrow$ cu $+$ rr $\infty$ enc(ecrimoismsaédnicaetsecdoomnpnaeréaelos)rset que les deux intégrales convergent,
+oCnomobmtieen $At^{n}Ie^{-A}=\rightarrow nI0$ qu.aUndne $A$ ré $\rightarrow$ cu $+$ rr $\infty$ enc(ecrimoismsaédnicaetsecdoomnpnaeréaelos)rset que les deux intégrales convergent,
+
 $n n-1$
 $\forall n \in \mathbb{N}, \int_{0}^{+\infty} t^{n}e^{-t} dt = n!$
 
@@ -720,7 +721,7 @@ $\frac{0}{\forall n \in \mathbb{N}, \langle L_{n} \vert L_{n}\rangle = 1, soit \
 $\square$
 
 **Commentaire du correcteur.** Deux vérifications élémentaires évitent une erreur grossière :
-$I_{0} = 1_{(n)}$ (et non $0$), et $\langle L_{0} \vert L_{0}\rangle = \int_{n}^{+\infty}_{0} e^{-t}dt = 1$, cohérent avec le résultat général. Piège de calcul
+$I_{0} = 1_{(n)}$ (et non $0$), et $\langle L_{0} \vert L_{0}\rangle = \int_{0}^{+\infty}_{n} e^{-t}dt = 1$, cohérent avec le résultat général. Piège de calcul
 
 sur $Ln$ : la dérivée $n$-ième de $cX$ est $cn!$, et non $c$ — c'est ce facteur $n!$ qui compense le $1/n!$ de
 Q15 et rend la norme exactement égale à $1$.
@@ -758,7 +759,7 @@ L'inégalité de Q10.b) appliquée à $x = g$ et à cette base orthonormale donn
 
 $\sum_{k=0}^{N}\langle g \vert L_{k}\rangle^{2} \leqslant \Vert g\Vert^{2}.$
 
-piLnaadrésppéraeisnesda $\sum$ agn $e^{k}t^{\geqslant}$ à $d^{0}$ l $\langle$ ea $gN$ l $\vert$ im $L:^{k}$ iet $\rangle$ l $e^{2}$ l)ee:csotnàvetergrme.eEsnpopsaitsisfasnettàselas sliommitmee $N$ s p $\rightarrow$ art $+$ ie $\infty$ llesdsaonnstl'minaéjgoarléietés p(qaurileseréceoln $\Vert$ se $g$ r $\Vert v^{2}$ e,
+piLnaadrésppéraeisnesda $\sum_{k\geqslant0}$ agnetàdl $\langle$ ea $gN$ l $\vert$ im $L:^{k}$ iet $\rangle$ l $e^{2}$ l)ee:csotnàvetergrme.eEsnpopsaitsisfasnettàselas sliommitmee $N$ s p $\rightarrow$ art $+$ ie $\infty$ llesdsaonnstl'minaéjgoarléietés p(qaurileseréceoln $\Vert$ se $g$ r $\Vert v^{2}$ e,
 
 $\sum_{n=0}^{+\infty}\langle g \vert L_{n}\rangle^{2} \leqslant \Vert g\Vert^{2} = \int_{0}^{+\infty} g(t)^{2}e^{-t} dt$
 
@@ -790,7 +791,7 @@ $\int_{0}^{A} e^{-(2\alpha+1)t}dt = \left\{A -_{A}-_{\rightarrow}--_{+}-_{\infty
 
 $\right\}\left\{\frac{e^{(\vert2\alpha+1\vert)A} - 1}{\vert2\alpha + 1\vert} -_{A}-_{\rightarrow}--_{+}-_{\infty}\rightarrow +\infty$ si $2\alpha + 1 < 0.$
 
-L'intégrande étant positif, l'intégrabilité équivaut à la convergence de $\int^{A}_{0}$ :
+L'intégrande étant positif, l'intégrabilité équivaut à la convergence de $\int_{0}^{A}$ :
 
 $g_{\alpha} \in E \Leftarrow\Rightarrow \alpha > -\frac{1}{2},$ et alors $\Vert g_{\alpha}\Vert^{2} = \frac{1}{2\alpha + 1}$
 
@@ -798,13 +799,13 @@ $g_{\alpha} \in E \Leftarrow\Rightarrow \alpha > -\frac{1}{2},$ et alors $\Vert 
 d'abord que pour $m \in \mathbb{N}$ et $\beta > 0$, le changement de variable affine $u = \beta t$ (licite : $t \mapsto \beta t$ est une
 bijection de classe $\mathcal{C}^{1}$ strictement croissante de $[0,+\infty[$ sur lui-même) et Q17 donnent
 
-$\int_{0 n}^{+\infty} t^{m}e^{-\beta t}dt = \frac{1}{\beta^{m+1}} \int_{0}^{+\infty} u^{m}e^{-u}du = \frac{m!}{\beta^{m+1}}.$
+$\int_{0}^{+\infty} t^{m}e^{-\beta t}dt = \frac{1}{\beta^{m+1}} \int_{0}^{+\infty} u^{m}e^{-u}du = \frac{m!}{\beta^{m+1}}.$
 
-dAevsecfo $L$ n $c_{n}$ ti $=$ on $\sum^{n}$ s $i_{m}$ n $t_{=}é_{0}$ g $($ r$-$ ab $1$ l$)e^{m}$ s, $\bigl(_{m}$ au $\bigr)$ c $\frac{X^{m}}{m!}$ une(Qin1te4r.bve),rseiotnpusoismqumee/lainstoémgrmalee àesjtufistnifiieer()li:néarité de l'intégrale sur
+dAevsecfo $L$ n $c_{n}$ ti $=$ on $\sum_{m=0}^{n}$ s intég $($ r$-$ ab $1$ l$)e^{m}$ s, $\bigl(_{m}^{n}$ au $\bigr)$ c $\frac{X^{m}}{m!}$ une(Qin1te4r.bve),rseiotnpusoismqumee/lainstoémgrmalee àesjtufistnifiieer()li:néarité de l'intégrale sur
 
 $\langle g_{\alpha} \vert L_{n}\rangle = \int_{0}^{+\infty} L_{n}(t)e^{-\beta t}dt = \sum_{m=0}^{n} \frac{(-1)^{m}}{m!}\bigl(mn\bigr)\int_{0}^{+\infty} t^{m}e^{-\beta t}dt = \frac{1}{\beta} \sum_{m=0}^{n}\bigl(mn\bigr)\bigl(\frac{-1}{\beta}\bigr)^{m} .$
 
-La formule du binôme de Newton donne $\sum^{n}_{m=0} \bigl(_{m}^{n}\bigr)\Bigl(\frac{-1}{\beta}\Bigr)^{m} = \Bigl(1 - \frac{1}{\beta}\Bigr)^{n} = \Bigl(\frac{\beta-1}{\beta}\Bigr)^{n}$, et $\beta - 1 = \alpha$ :
+La formule du binôme de Newton donne $\sum_{m=0}^{n} \bigl(_{m}^{n}\bigr)\Bigl(\frac{-1}{\beta}\Bigr)^{m} = \Bigl(1 - \frac{1}{\beta}\Bigr)^{n} = \Bigl(\frac{\beta-1}{\beta}\Bigr)^{n}$, et $\beta - 1 = \alpha$ :
 
 $\forall n \in \mathbb{N}, \langle g_{\alpha} \vert L_{n}\rangle = \frac{\alpha^{n}}{(\alpha + 1)^{n+1}}$
 
@@ -813,7 +814,8 @@ $\forall n \in \mathbb{N}, \langle g_{\alpha} \vert L_{n}\rangle = \frac{\alpha^
 à $-\beta < \alpha < \beta$, c'est-à-dire à $-\alpha - 1 < \alpha$ et $\alpha < \alpha + 1$, soit $\alpha > -\frac{1}{2}$ — exactement l'hypothèse. La
 série géométrique de raison $q^{2} \in [0,1[$ converge donc, et
 
-$\sum_{n=0}^{+\infty}\langle g_{\alpha} \vert L_{n}\rangle^{2} = \frac{1}{\beta^{2}} \sum_{n=0}^{+\infty 2n}q = \frac{1}{\beta^{2}} \cdot \frac{1}{1 - q^{2}} = \frac{1}{\beta^{2} - \alpha^{2}} = \frac{1}{(\alpha + 1)^{2} - \alpha^{2}} = \frac{1}{2\alpha + 1}.$
+$+\infty$
+$\sum_{n=0}^{+\infty}\langle g_{\alpha} \vert L_{n}\rangle^{2} = \frac{1}{\beta^{2}} \sum_{n=0}^{2n}q = \frac{1}{\beta^{2}} \cdot \frac{1}{1 - q^{2}} = \frac{1}{\beta^{2} - \alpha^{2}} = \frac{1}{(\alpha + 1)^{2} - \alpha^{2}} = \frac{1}{2\alpha + 1}.$
 
 En comparant avec $\Vert g_{\alpha}\Vert^{2} = \frac{1}{2\alpha+1}$ obtenu en (i) :
 

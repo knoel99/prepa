@@ -21,7 +21,7 @@ d'inconnue $X \in \mathcal{M}_{2}(\mathbb{R})$. Le mécanisme est le classique �
 se découple entièrement coefficient par coefficient. La chute (question 6) est un exemple où
 l'équation n'a aucune solution : l'exercice est donc construit pour opposer un cas compatible et
 un cas incompatible, et il faut comprendre pourquoi avant de rédiger.
-— L' **exercice d'analyse** est une étude de suite d'intégrales $I_{n} = \int^{1}_{0} x^{n}e^{x} dx$, exercice de facture très
+— L' **exercice d'analyse** est une étude de suite d'intégrales $I_{n} = \int_{0}^{1} x^{n}e^{x} dx$, exercice de facture très
 classique dont toutes les étapes canoniques sont présentes et guidées : calcul des deux premiers
 termes, signe, monotonie, majoration, convergence par encadrement, relation de récurrence par
 intégration par parties, puis équivalent. Chaque question prépare littéralement la suivante; sauter
@@ -580,7 +580,7 @@ $\square$
 
 **Commentaire du correcteur.** Question courte mais qui exige les trois ingrédients : positivité
 de l'intégrande sur l'intervalle d'intégration, continuité, et ordre des bornes ( $a \leq b$). Oublier l'ordre
-des bornes est l'erreur classique : $\int^{0}_{1} x^{n}e^{x}dx$ serait négatif. Interprétation géométrique : $I_{n}$ est l'aire
+des bornes est l'erreur classique : $\int_{1}^{0} x^{n}e^{x}dx$ serait négatif. Interprétation géométrique : $I_{n}$ est l'aire
 (en unités d'aire) du domaine sous la courbe de la figure 4, donc positive. On peut même affirmer
 $I_{n} > 0$ strictement (l'intégrande est continue, positive et non identiquement nulle), mais l'énoncé ne
 demande que l'inégalité large.
@@ -705,7 +705,7 @@ làiecuil.arslilmimitieteds,anets pl'ainstéseguralelem»enstanécsrtirheéo«r�
 
 **Question 6 (a)**
 
-**Stratégie.** Intégration par parties sur $I_{n+1} = \int^{1}_{0} x^{n+1}e^{x} dx$. Le choix décisif est de dériver la
+**Stratégie.** Intégration par parties sur $I_{n+1} = \int_{0}^{1} x^{n+1}e^{x} dx$. Le choix décisif est de dériver la
 puissance et de primitiver l'exponentielle : c'est ce qui fait baisser le degré et fait apparaître $I_{n}$.
 **Rédaction.** Soit $n \in \mathbb{N}$. Posons, sur $[0,1]$,
 
@@ -714,9 +714,9 @@ $u(x) = x^{n+1}, v^{\prime}(x) = e^{x},$
 de sorte que $u^{\prime}(x) = (n+1)x^{n}$ et $v(x) = e^{x}$. Les fonctions $u$ et $v$ sont de classe $\mathcal{C}^{1}$ sur $[0,1]$ (fonction
 puissance et exponentielle), donc la formule d'intégration par parties s'applique :
 
-$I_{n+1} = \int_{0}^{1} u(x)v^{\prime}(x)dx = \bigl[u(x)v(x)\bigr]_{0}^{1} - \int_{0}^{1} u^{\prime}(x)v(x)dx = \bigl[x^{n+1}e^{x}\bigr]_{0}^{1} - \int_{0 n+1}^{1}(n + 1)x^{n}e^{x} dx.$
+$I_{n+1} = \int_{0}^{1} u(x)v^{\prime}(x)dx = \bigl[u(x)v(x)\bigr]_{0}^{1} - \int_{0}^{1} u^{\prime}(x)v(x)dx = \bigl[x^{n+1}e^{x}\bigr]_{0}^{1} - \int_{0}^{1}(n + 1)x^{n}e^{x} dx.$
 
-Le terme tout intégré vaut $1^{n+1}e^{1} - 0^{n+1}e^{0} = e - 0 = e$ (car $n + 1 \geq 1$, donc $0 = 0$). Le second
+Le terme tout intégré vaut $1^{n+1}e^{1} - 0^{n+1}e^{0} = e - 0 = e$ (car $n + 1 \geq 1$, donc $0^{n+1} = 0$). Le second
 terme se factorise par la constante $n + 1$ :
 
 $\int_{0}^{1}(n + 1)x^{n}e^{x} dx = (n + 1)\int_{0}^{1} x^{n}e^{x} dx = (n + 1)I_{n}.$

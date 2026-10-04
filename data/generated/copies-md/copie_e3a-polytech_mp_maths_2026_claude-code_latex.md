@@ -14,9 +14,9 @@ transforment un objet analytique en objet algébrique. L' **exercice 1** étudie
 $P \mapsto P(X + 1)$ sur $\mathbb{C}_{n-1}[X]$ : sa matrice est la matrice de Pascal, son spectre est réduit à $1$, et le
 fait que $u - Id$ abaisse le degré fournit à la fois sa nilpotence et, par la formule du binôme, une
 relation de récurrence linéaire universelle entre les $n + 1$ translatées d'un polynôme. L' **exercice 2**
-calcule $\int^{+\infty}_{0} \frac{sin(at)}{e^{t}-1} dt$ en développant $\frac{1}{e^{t}-1}$ en série géométrique, en tire le développement en série
+calcule $\int_{0}^{+\infty} \frac{sin(at)}{e^{t}-1} dt$ en développant $\frac{1}{e^{t}-1}$ en série géométrique, en tire le développement en série
 entière de cette fonction de $a$ — dont les coefficients sont les $\zeta(2n + 2)$ — puis recalcule $\zeta(2)$ par
-une seconde intégrale, $\int^{1}_{0} \frac{lnt}{t-1} dt$. L'outil est le même des deux côtés : le théorème d'intégration
+une seconde intégrale, $\int_{0}^{1} \frac{lnt}{t-1} dt$. L'outil est le même des deux côtés : le théorème d'intégration
 terme à terme. L' **exercice 3** introduit $\Phi_{X}(t) = \frac{1}{t} ln\mathbb{E}(e^{tX})$ pour une variable finie positive; un
 développement limité à l'ordre $1$ en $0$ y fait apparaître l'espérance puis la moitié de la variance, et
 les comportements à l'infini restituent le minimum et le maximum de $X$.
@@ -29,7 +29,7 @@ en découlent directement; la question 3, terminale, est la traduction de $\Delt
 du binôme.
 — Exercice 2. Deux blocs jumeaux. Q1–Q6 : convergence, série géométrique, intégration terme à
 terme, continuité d'une somme de série de fonctions. Q7 : passage au développement en série entière, qui exige une interversion de deux sommes (familles sommables). Q8–Q12 rejouent
-exactement le même schéma sur $\int^{1}_{0} \frac{lnt}{t-1}$ et concluent par $\zeta(2) = \pi^{2}/6$.
+exactement le même schéma sur $\int_{0}^{1} \frac{lnt}{t-1}$ et concluent par $\zeta(2) = \pi^{2}/6$.
 — Exercice 3. La question de cours (Q1) est l'outil des questions 2.2.2 et 3.1 : sans les deux développements limités demandés, rien ne se fait. Les questions 3.3 à 3.6 sont des lectures du
 développement limité de la Q3.1 ou des limites de la Q3.5; les questions 4 et 5 sont probabilistes
 et indépendantes de l'analyse qui précède.
@@ -41,8 +41,8 @@ $\ell-1$
 
 **Question 1.1**
 
-**Rédaction.** Soit $P \in E$, de degré $d \leqslant n - 1$, écrit $P = \sum^{d}_{j=0} c_{j}X^{j}$ avec $c_{d} /= 0$ si $P /= 0$. Alors
-$u(P) = \sum^{d}_{j=0} c_{j}(X + 1)^{j}$ est bien un polynôme, et comme $(X + 1)^{j} = X^{j} + \cdot\cdot\cdot$ est de degré $j$, le
+**Rédaction.** Soit $P \in E$, de degré $d \leqslant n - 1$, écrit $P = \sum_{j=0}^{d} c_{j}X^{j}$ avec $c_{d} /= 0$ si $P /= 0$. Alors
+$u(P) = \sum_{j=0}^{d} c_{j}(X + 1)^{j}$ est bien un polynôme, et comme $(X + 1)^{j} = X^{j} + \cdot\cdot\cdot$ est de degré $j$, le
 coefficient de $X^{d}$ dans $u(P)$ vaut $c_{d}$ : donc $deg u(P) = degP \leqslant n - 1$. Ainsi $u$ est une application
 de $E$ dans $E$.
 Linéarité : pour $\lambda,\mu \in \mathbb{C}$ et $P,Q \in E$, la fonction polynomiale associée à $u(\lambda P + \mu Q)$ vaut, en
@@ -224,12 +224,12 @@ $\leqslant n - 1$.
 **Rédaction.** Pour $P \in E$, $\Delta(P) = P(X + 1) - P(X)$.
 Lemme. Si $P \in E$ est de degré $d \geqslant 1$ et de coefficient dominant $c_{d}$, alors $\Delta(P)$ est de degré
 exactement $d - 1$, de coefficient dominant $dc_{d}$. Si $deg P \leqslant 0$ (c'est-à-dire $P$ constant), $\Delta(P) = 0$.
-Preuve du lemme. Si $P = c$ est constant, $\Delta(P) = c-c = 0$. Sinon, écrivons $P = \sum^{d}_{j=0} c_{j}X^{j}$ avec
+Preuve du lemme. Si $P = c$ est constant, $\Delta(P) = c-c = 0$. Sinon, écrivons $P = \sum_{j=0}^{d} c_{j}X^{j}$ avec
 $c_{d} /= 0$. Pour $j \geqslant 1$, la formule du binôme donne
 
 $(X + 1)^{j} - X^{j} = \sum_{i=0}^{j-1}\bigl(ji\bigr)X^{i} = j X^{j-1} + \bigl($ degré $\leqslant j - 2\bigr),$
 
-et pour $j = 0$ cette di $ff_{d}é_{-}$ r $e_{1}$ nce est nulle. Donc $\Delta(P) = \sum^{d}_{j=1} c_{j}\bigl((X +1)^{j} -X^{j}\bigr)$ est de degré $\leqslant d-1$,
+et pour $j = 0$ cette di $ff_{d}é_{-}$ r $e_{1}$ nce est nulle. Donc $\Delta(P) = \sum_{j=1}^{d} c_{j}\bigl((X +1)^{j} -X^{j}\bigr)$ est de degré $\leqslant d-1$,
 et son coefficient de $X$ vaut $dc_{d} /= 0$ (seul $j = d$ y contribue). D'où le lemme. $\square$
 Avec la convention $deg 0 = -\infty$, le lemme donne : $\forall P \in E$, $deg \Delta(P) \leqslant deg P -1$. Une récurrence
 immédiate sur $m$ fournit alors
@@ -301,7 +301,7 @@ $\forall P \in \mathbb{C}_{n-1}[X], P(X + n) + \sum_{k=0}^{n-1}(-1)^{n-k}\bigl(n
 $\square$
 
 Unicité. La famille $(a_{k})$ est de plus unique. En effet, si $(a_{k})$ et $(a_{k}^{\prime})$ conviennent toutes deux, la
-différence membre à membre donne $\sum^{n-1}_{k=0}(a_{k}-a_{k}^{\prime})u^{k} = 0$, donc le polynôme $A = \sum^{n-1}_{k=0}(a_{k}-a_{k}^{\prime})X^{k}$,
+différence membre à membre donne $\sum_{k=0}^{n-1}(a_{k}-a_{k}^{\prime})u^{k} = 0$, donc le polynôme $A = \sum_{k=0}^{n-1}(a_{k}-a_{k}^{\prime})X^{k}$,
 de degré $\leqslant n-1$, annule $u$; il est donc multiple du polynôme minimal $\mu_{u}$. Or $\mu_{u}$ divise $\chi_{u} = (X-1)^{n}$,
 donc $\mu_{u} = (X - 1)^{m}$ avec $m$ minimal tel que $\Delta^{m} = 0$; la question 2.1 donne $m = n$, donc $deg \mu_{u} =$
 $n > deg A$. Un multiple non nul de $\mu_{u}$ étant de degré $\geqslant n$, on a nécessairement $A = 0$, c'est-à-dire
@@ -383,10 +383,11 @@ ici $t \geqslant 1$.
 
 **Rédaction.** Soit $t > 0$. Alors $0 < e^{-t} < 1$, donc la série géométrique de raison $e^{-t}$ converge, et
 
-$\sum_{k=1}^{+\infty -kt}e = \sum_{k=1}^{+\infty -t}\bigl(e \bigr)^{k} = \frac{e^{-t}}{1 - e^{-t}} = \frac{e^{-t} e^{t}}{\bigl(1 - e^{-t}\bigr)e^{t}} = \frac{1}{e^{t} - 1}.$
+$\sum_{k=1}^{-kt}^{+\infty}e = \sum_{k=1}^{-t}^{+\infty}\bigl(e \bigr)^{k} = \frac{e^{-t}}{1 - e^{-t}} = \frac{e^{-t} e^{t}}{\bigl(1 - e^{-t}\bigr)e^{t}} = \frac{1}{e^{t} - 1}.$
 
 D'où
-$\forall t > 0, \frac{1}{e^{t} - 1} = \sum_{k=1}^{+\infty -kt}e .$
+$+\infty$
+$\forall t > 0, \frac{1}{e^{t} - 1} = \sum_{k=1}^{-kt}e .$
 
 $\square$
 **Commentaire du correcteur.** La somme commence à $k = 1$ : c'est $\frac{q}{1-q}$ et non $\frac{1}{1-q}$. Il faut
@@ -403,9 +404,9 @@ Posons $\lambda = ia - k$, de sorte que $Re\lambda = -k < 0$ et $\lambda /= 0$. 
 $\int_{0}^{A} e^{\lambda t} dt = \bigl[\frac{e^{\lambda t}}{\lambda}\bigr]_{0}^{A} = \frac{e^{\lambda A} - 1}{\lambda},$ avec $\vert e^{\lambda A}\vert = e^{-kA} -_{A}-_{\rightarrow}--_{+}-_{\infty}\rightarrow 0.$
 
 Donc
-$\int_{0 (ia-k)t}^{+\infty}e^{(ia-k)t} dt = \frac{-1}{ia - k} = \frac{1}{k - ia} = \frac{k + ia}{k^{2} + a^{2}}.$
+$\int_{0}^{+\infty} e^{(ia-k)t} dt = \frac{-1}{ia - k} = \frac{1}{k - ia} = \frac{k + ia}{k^{2} + a^{2}}.$
 
-Ctioonmmà eva $s$ l $i$ e $n$ u $($ r $a$ s $t)$ c $eo^{-}m^{k}p^{t}$ l $=$ ex $I$ e $m$ s $\bigl($ in $e$ tégrab $\bigr)$ le,etonquoebtlaienptartie imaginaire commute avec l'intégrale d'une fonc-
+Ctioonmmà eva $s$ l $i$ e $n$ u $($ r $a$ s $t)$ c $eo^{-}m^{k}p^{t}$ l $=$ ex $I$ e $m$ s $\bigl($ in $et^{(}é^{ia}g^{-}r^{k}a^{)}b^{t}\bigr)$ le,etonquoebtlaienptartie imaginaire commute avec l'intégrale d'une fonc-
 
 $\forall k \in \mathbb{N}^{\ast}, \int_{0}^{+\infty} sin(at)e^{-kt} dt = \frac{a}{a^{2} + k^{2}}.$
 
@@ -421,9 +422,8 @@ c $c_{\frac{a}{a^{2}+k^{2}}}$ r'eoscthel.àtsq. uAevescerlt'e $k$ xp $\geqslant$
 e $\vert$ t $sin$ in $x$ té $\vert$ g $\leqslant$ ra $\vert$ l $x$ e. $\vert$ Lpeertmhéeot,rèemnegadg'innaténgtruatniofnactteerumre $1/$ à $kt_{2}$ ersmome mdeamblaen—de dlaemmaajjoorraetrio $\int$ n $\vert fb_{k}$ r $\vert$ u,tcaeleq $\vert$ u $s$ e $in$ l' $($ i $a$ n $t$ é$)$ g $\vert$ a $\leqslant$ lit $1$ é
 
 ne donnerait que $1/k$, non sommable.
-$x \geqslant$ **R** $0$. **éd** P **a** o **c** u **t** r **io** $x$ **n** $\geqslant$**.** P $0$,re $s$ u $in$ ve $x$ d $=$ e $\int^{x}$ l'in $c$ é $o$ g $s$ a $u$ li $d$ té $u$., Ldaonfconction $sin$ est impaire et $\vert \cdot \vert$ paire : il suffit de traiter
+$x \geqslant$ **R** $0$. **éd** P **a** o **c** u **t** r **io** $x$ **n** $\geqslant$**.** P $0$,re $s$ u $in$ ve $x$ d $=$ e $\int_{0}^{x}$ l'in $c$ é $o$ g $s$ a $u$ li $d$ té $u$., Ldaonfconction $sin$ est impaire et $\vert \cdot \vert$ paire : il suffit de traiter
 
-$0$
 $\vert sinx\vert \leqslant \int_{0}^{x} \vert cosu\vert du \leqslant \int_{0}^{x} 1du = x = \vert x\vert.$
 
 Donc $\vert sinx\vert \leqslant \vert x\vert$ pour tout $x \in \mathbb{R}$. $\square$
@@ -432,7 +432,7 @@ Application du théorème d'intégration terme à terme. Posons, sur $I = ]0,+\i
 $sin(at)e^{-kt}$ pour $k \geqslant 1$. Vérifions les hypothèses du théorème (version « série de fonctions
 intégrables à somme des normes finie ») :
 — chaque $f$ est continue sur $I$ et intégrable sur $I$ (question 4);
-— la série $\sum^{k}_{k\geqslant1} f_{k}$ converge simplement sur $I$ : pour $t > 0$ fixé, la question 3 donne $\sum_{k\geqslant1} e^{-kt} =$
+— la série $\sum_{k\geqslant1}^{k} f_{k}$ converge simplement sur $I$ : pour $t > 0$ fixé, la question 3 donne $\sum_{k\geqslant1} e^{-kt} =$
 
 $\frac{1}{e^{t}-1}$, donc, en multipliant par le facteur constant $sin(at)$, $\sum_{k\geqslant1} f_{k}(t) = \frac{sin(at)}{e^{t}-1} = f(t)$;
 — la somme $f$ est continue sur $I$ (question 2);
@@ -467,11 +467,12 @@ $\forall a \in \mathbb{R}, 0 < g_{k}(a) \leqslant \frac{1}{k^{2}},$ donc $\Vert 
 
 (la borne est atteinte en $a = 0$). Comme $\sum_{k\geqslant1} \frac{1}{k^{2}}$ converge, la série $\sum g_{k}$ converge **normalement** sur
 $\mathbb{R}$, donc uniformément. Par le théorème de continuité de la somme d'une série de fonctions (série de
-fonctions continues convergeant uniformément sur $\mathbb{R}$), la somme $S : a \mapsto \sum^{+\infty}_{k=1} \frac{1}{a^{2}+k^{2}}$ est continue
+fonctions continues convergeant uniformément sur $\mathbb{R}$), la somme $S : a \mapsto \sum_{k=1}^{+\infty} \frac{1}{a^{2}+k^{2}}$ est continue
 sur $\mathbb{R}$. En particulier elle est continue en $0$, d'où
 
-$\sum_{a\rightarrow0 k=1}^{+\infty}lim \frac{1}{a^{2} + k^{2}} = S(0) = \sum_{k=1}^{+\infty} \frac{1}{k^{2}} = \zeta(2) = \frac{\pi^{2}}{6}.$
+$\sum_{a\rightarrow0}^{+\infty}lim \frac{1}{a^{2} + k^{2}} = S(0) = \sum_{k=1}^{+\infty} \frac{1}{k^{2}} = \zeta(2) = \frac{\pi^{2}}{6}.$
 
+$k=1$
 $\square$
 
 **Commentaire du correcteur.** Ici encore le théorème doit être nommé : c'est la continuité
@@ -488,7 +489,7 @@ $\vert q\vert = \frac{a^{2}}{k^{2}} \leqslant a^{2} < 1,$
 
 donc la série géométrique $\sum_{n\geqslant0} q^{n}$ converge, de somme $\frac{1}{1-q}$. Ainsi
 
-$\frac{1}{k^{2}} \sum_{n=0}^{+\infty}(-1)^{n} \Bigl(\frac{a}{k}\Bigr)^{2n} = \frac{1}{k^{2}} \sum_{n=0}^{+\infty n}q = \frac{1}{k^{2}} \cdot \frac{1}{1 +}_{\frac{a^{2}}{k^{2}}} = \frac{1}{k^{2} + a^{2}},$
+$\frac{1}{k^{2}} \sum_{n=0}^{+\infty}(-1)^{n} \Bigl(\frac{a}{k}\Bigr)^{2n} = \frac{1}{k^{2}} \sum_{n=0}^{n}^{+\infty}q = \frac{1}{k^{2}} \cdot \frac{1}{1 +}_{\frac{a^{2}}{k^{2}}} = \frac{1}{k^{2} + a^{2}},$
 
 c'est-à-dire
 $\forall a \in ]-1,1[, \forall k \geqslant 1, \frac{1}{a^{2} + k^{2}} = \frac{1}{k^{2}} \sum_{n=0}^{+\infty}(-1)^{n} \Bigl(\frac{a}{k}\Bigr)^{2n} .$
@@ -526,7 +527,8 @@ $\sum_{k=1 n=0}^{+\infty +\infty}\sum c_{k,n} = \sum_{n=0 k=1}^{+\infty +\infty}
 Le membre de gauche vaut, par la question 7.1, $\sum_{k\geqslant1} \frac{1}{a^{2}+k^{2}}$. Le membre de droite vaut, en sortant
 les facteurs indépendants de $k$ (licite, chaque série en $k$ étant convergente puisque $2n + 2 \geqslant 2 > 1$),
 
-$\sum_{n=0}^{+\infty}(-1)^{n}a\sum_{k=1}^{+\infty 2n} \frac{1}{k^{2n+2}} = \sum_{n=0}^{+\infty}(-1)^{n}\zeta(2n + 2)a^{2n}.$
+$+\infty$
+$\sum_{n=0}^{+\infty}(-1)^{n}a\sum_{k=1}^{2n} \frac{1}{k^{2n+2}} = \sum_{n=0}^{+\infty}(-1)^{n}\zeta(2n + 2)a^{2n}.$
 
 En multipliant par $a$ et en utilisant la question 5 :
 
@@ -576,7 +578,7 @@ $(p) (p) \frac{p-1}{2}$
 $\frac{H (0) = 0 si p est pair; H (0) = (-1) p! \zeta(p + 1) si p est impair.}{(2n+1) n (2n)}$
 
 Autrement dit, en posant $p = 2n + 1$, $H (0) = (-1) (2n + 1)!\zeta(2n + 2)$, et $H (0) = 0$. $\square$
-Contrôle. Pour $p = 0$ : $H(0) = 0$, ce qui est exact puisque $H(0) = \int^{+\infty}_{0} 0dt = 0$. Pour
+Contrôle. Pour $p = 0$ : $H(0) = 0$, ce qui est exact puisque $H(0) = \int_{0}^{+\infty} 0dt = 0$. Pour
 $p = 1$ : $H^{\prime}(0) = \zeta(2) = \frac{\pi^{2}}{6}$. On retrouve bien la question 6, car $H(a) = aS(a)$ donne $H^{\prime}(0) =$
 $lim_{a\rightarrow0} \frac{H(a)-H(0)}{a} = lim_{a\rightarrow0} S(a) = \frac{\pi^{2}}{6}$.
 
@@ -624,7 +626,7 @@ sous la courbe vaut $\pi^{2}/6 \simeq 1,645$ (questions 11 et 12).
 
 **Commentaire du correcteur.** La singularité en $1$ est **apparente** : c'est le premier point à
 établir, faute de quoi on cherche à traiter un faux problème. En $0$, la comparaison à $t^{-1/2}$ est plus
-sûre que l'affirmation « $\int^{1}_{0} \vert lnt\vert dt$ converge », qui est vraie mais qu'il faudrait alors justifier.
+sûre que l'affirmation « $\int_{0}^{1} \vert lnt\vert dt$ converge », qui est vraie mais qu'il faudrait alors justifier.
 
 **Question 9**
 
@@ -658,7 +660,7 @@ C9)o,monmepa $p$ ss $+$ e $1$ à $\geqslant$ la $1$ lim $>$ it $0$ e, : $\epsilo
 $I_{p} = -\frac{1}{(p + 1)^{2}} (p \in \mathbb{N}).$
 
 $\square$
-Contrôle. $I_{0} = \int^{1}_{0} lntdt = [tlnt - t]_{0}^{1} = -1 = -\frac{1}{1^{2}}$. Le signe est cohérent : $lnt \leqslant 0$ sur $]0,1]$,
+Contrôle. $I_{0} = \int_{0}^{1} lntdt = [tlnt - t]_{0}^{1} = -1 = -\frac{1}{1^{2}}$. Le signe est cohérent : $lnt \leqslant 0$ sur $]0,1]$,
 donc $I_{p} \leqslant 0$.
 
 **Commentaire du correcteur.** L'intégration par parties doit se faire sur un segment $[\epsilon,1]$ puis
@@ -673,9 +675,9 @@ vérification des hypothèses plus légère.
 **Rédaction.** Posons, sur $J = ]0,1[$, $g_{p}(t) = -t^{p} lnt$ pour $p \in \mathbb{N}$. Vérifions les hypothèses du
 théorème d'intégration terme à terme :
 — chaque $g_{p}$ est continue sur $J$, positive (car $lnt \leqslant 0$ sur $J$) et intégrable sur $J$ (question 9), avec
-$\int_{J p\geqslant0}g_{p} = -I_{p} = \frac{1}{(p + 1)^{2}}$ (question 10);
+$\int_{J} g_{p} = -I_{p} = \frac{1}{(p + 1)^{2}}$ (question 10);
 
-— $\sum$ multip $gl_{p}$ iancotnpvaerrglae csoimnsptlaenmteen$-$ t $l$ s $n$ u $t$ r, $J$ : pour $t \in ]0,1[$ fixé, $\vert t\vert < 1$ donc $\sum_{p\geqslant0} t^{p} = \frac{1}{1-t}$, et en
+— $\sum_{p\geqslant0}$ multip $gl_{p}$ iancotnpvaerrglae csoimnsptlaenmteen$-$ t $l$ s $n$ u $t$ r, $J$ : pour $t \in ]0,1[$ fixé, $\vert t\vert < 1$ donc $\sum_{p\geqslant0} t^{p} = \frac{1}{1-t}$, et en
 
 $\sum_{p=0}^{+\infty}g_{p}(t) = \frac{-lnt}{1 - t} = \frac{lnt}{t - 1} = \varphi(t);$
 
@@ -708,7 +710,7 @@ $\square$
 **Commentaire du correcteur.** La valeur $\zeta(2) = \frac{\pi^{2}}{6}$ est **donnée** par l'énoncé : il ne faut ni
 chercher à la redémontrer, ni feindre de l'ignorer. Le résultat est positif, cohérent avec la positivité
 de l'intégrande établie en question 8, et avec l'aire lue sur la figure. On notera que les deux moitiés
-de l'exercice se rejoignent : $H^{\prime}(0) = \zeta(2)$ (question 7.4) et $\int^{1}_{0} \frac{lnt}{t-1}dt = \zeta(2)$; deux intégrales sans
+de l'exercice se rejoignent : $H^{\prime}(0) = \zeta(2)$ (question 7.4) et $\int_{0}^{1} \frac{lnt}{t-1}dt = \zeta(2)$; deux intégrales sans
 rapport apparent valent la même constante.
 ## Exercice 3
 
@@ -867,7 +869,7 @@ indispensable : la question 3.1 ne dit rien de la dérivabilité ailleurs qu'en 
 
 $\Phi\widetilde_{X}(0) =_{t}l_{\rightarrow}im_{0}\Phi_{X}(t) =_{t}l_{\rightarrow}im_{0}\Bigl(\mathbb{E}(X) + \frac{V (X)}{2}t + o(t)\Bigr) = \mathbb{E}(X).$
 
-Rappelons que $X$ est finie, donc d'espérance finie, et que $\mathbb{E}(X) = \sum^{k}_{i=1} x_{i} \mathbb{P}(X = x_{i}) = \sum^{k}_{i=1} p_{i}x_{i}$.
+Rappelons que $X$ est finie, donc d'espérance finie, et que $\mathbb{E}(X) = \sum_{i=1}^{k} x_{i} \mathbb{P}(X = x_{i}) = \sum_{i=1}^{k} p_{i}x_{i}$.
 Donc
 $\Phi_{X}(0) = \mathbb{E}(X).$
 $\widetilde$
@@ -965,8 +967,8 @@ tomberait (l'imparité resterait néanmoins fausse en général, mais pour d'aut
 
 **Rédaction.** Soit $t \in \mathbb{R}^{\ast}$. La variable aléatoire $e^{tX}$ est l'image de $X$ par la fonction continue
 $x \mapsto e^{tx}$ : c'est une variable aléatoire discrète finie, donc d'espérance finie. La formule de transfert
-donne
-$\mathbb{E}\bigl(e^{tX}\bigr) = \sum_{i=1}^{k tx}e i \mathbb{P}(X = x_{i}) = \sum_{i=1}^{k}p_{i} e^{x_{i}t} = G(t) > 0.$
+donne $k$
+$\mathbb{E}\bigl(e^{tX}\bigr) = \sum_{i=1}^{tx}e i \mathbb{P}(X = x_{i}) = \sum_{i=1}^{k}p_{i} e^{x_{i}t} = G(t) > 0.$
 
 Par définition de $\Phi_{X}$ :
 

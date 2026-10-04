@@ -10,7 +10,7 @@ Aucune statistique de réussite, aucun barème et aucune remarque de jury n'y so
 commentaires signalent les pièges intrinsèques des questions, tels que le rédacteur les identifie.
 
 **Thème et fil directeur.** Le sujet est composé de deux problèmes indépendants.
-Le problème 1 calcule les intégrales $\int^{2\pi}_{0} \frac{cos(nt)}{a-cost} dt$ pour $\vert a\vert > 1$. La méthode est un raisonnement
+Le problème 1 calcule les intégrales $\int_{0}^{2\pi} \frac{cos(nt)}{a-cost} dt$ pour $\vert a\vert > 1$. La méthode est un raisonnement
 d'unicité : on développe la même fonction $f : t \mapsto \frac{1}{a-cost}$ de deux façons en série trigonométrique —
 par le théorème de Dirichlet d'un côté, par la décomposition en éléments simples et la série géométrique de l'autre — puis on identifie les deux développements. L'identification n'est pas gratuite :
 elle repose sur un théorème admis, dont l'énoncé exige la convergence absolue de $\sum u_{n}$ ; toute la
@@ -35,8 +35,8 @@ traitent immédiatement.
 (formule de Taylor avec reste intégral, à démontrer par récurrence) et Q39 (existence de $\mu$ par le
 théorème des valeurs intermédiaires).
 — Convention de l'énoncé et du programme TSI, à fixer une fois pour toutes en Q8 : pour
-une fonction $2\pi$-périodique continue par morceaux, $a_{0} = \frac{1}{2\pi} \int^{2\pi}_{0} f$, et pour $n \geq 1$,
-$a_{n} = \frac{1}{\pi} \int^{2\pi}_{0} f(t)cos(nt)dt$. Le facteur $2$ de $a_{n}$ est ce qui fait tomber la constante $\pi$ de la
+une fonction $2\pi$-périodique continue par morceaux, $a_{0} = \frac{1}{2\pi} \int_{0}^{2\pi} f$, et pour $n \geq 1$,
+$a_{n} = \frac{1}{\pi} \int_{0}^{2\pi} f(t)cos(nt)dt$. Le facteur $2$ de $a_{n}$ est ce qui fait tomber la constante $\pi$ de la
 majoration demandée en Q17d) et la formule de Q18.
 
 ## Problème 1 — Calcul d'une intégrale via les nombres complexes
@@ -251,9 +251,8 @@ $b_{n} = \frac{1}{\pi} \int_{0}^{2\pi} f(t)sin(nt)dt = \frac{1}{\pi} \int_{-\pi}
 
 $\square$
 
-**Commentaire du correcteur.** Deux facteurs à ne pas confondre : $\frac{1}{2\pi}$ pour $a$ , $\frac{1}{\pi}$ pour $a_{n}$ avec
-$n \geq 1$. C'est la convention du programme TSI ( $a_{0}$ = valeur moyenne, $a_{n} = \frac{2}{T} \int^{0 T}_{0} f cos(n\omega t)$), et
-
+**Commentaire du correcteur.** Deux facteurs à ne pas confondre : $\frac{1}{2\pi}$ pour $a_{0}$, $\frac{1}{\pi}$ pour $a_{n}$ avec
+$n \geq 1$. C'est la convention du programme TSI ( $a_{0}$ = valeur moyenne, $a_{n} = \frac{2}{T} \int_{0}^{T} f cos(n\omega t)$), et
 c'est elle qui rend cohérentes la majoration de Q17d) et la formule de Q18 — avec la convention «
 $a_{0} = \frac{1}{\pi} \int$ », le résultat de Q18 serait faux d'un facteur $2$ pour $n = 0$. Il vaut la peine d'écrire dès
 ici $b_{n} = 0$ : cela évite d'y revenir en Q9 et montre qu'on a lu la parité comme une information, pas
@@ -358,12 +357,13 @@ immédiatement une erreur de signe.
 
 **Stratégie.** Question de cours sur la série géométrique, cas particulier de série entière.
 
-e $($ **R** $z$ st $é_{n}$ **d**$)$ b **a** no **c** r'en **t** s **i** ét **o** e **n** pe**.** atslbaLoasrénsrééireei.ecSoeonnnvtierèrargeyeo $\sum$ n(s $é^{n}$ d $r^{\geq}$ e $i^{0}$ ec $z$ o $g^{n}$ névoaemrtgéoteurnsicqesueeessdtceoderoffianiccsioenntdseégmaoudxuàle $1<$. P $1$ o)u;rp $\vert$ o $z$ u $\vert$ r $<\vert z1\vert$ l $>$ a s $1$ uiltaes $($ u $zi^{n}$ te$)$
+e $($ **R** $z$ st $é_{n}$ **d**$)$ b **a** no **c** r'en **t** s **i** ét **o** e **n** pe**.** atslbaLoasrénsrééireei.ecSoeonnnvtierèrargeyeo $\sum_{n\geq0}$ n(sédreiec $z$ o $g^{n}$ névoaemrtgéoteurnsicqesueeessdtceoderoffianiccsioenntdseégmaoudxuàle $1<$. P $1$ o)u;rp $\vert$ o $z$ u $\vert$ r $<\vert z1\vert$ l $>$ a s $1$ uiltaes $($ u $zi^{n}$ te$)$
 
 $R = 1,$
 
-et pour tout $z \in \mathbb{C}$ tel que $\vert z\vert < 1$,
-$\sum_{n=0}^{+\infty n}z = \frac{1}{1 - z}.$
+et pour tout $z \in \mathbb{C}$ tel que $\vert z\vert < 1$, $+_{\infty}$
+
+$\sum_{n=0}^{n}z = \frac{1}{1 - z}.$
 
 $\square$
 
@@ -376,28 +376,34 @@ dmeoudxu:leo $\vert$ n $\alpha\vert$ so $<$ m $1$ m.ePuteisrmone ràegterromupee
 
 **Rédaction.** Soit $t \in \mathbb{R}$. On a $\vert\alpha e^{-it}\vert = \vert\alpha e^{it}\vert = \vert\alpha\vert < 1$, donc Q12 s'applique aux deux :
 
-$\frac{1}{1 - \alpha e^{-it}} = \sum_{n=0}^{+\infty n}\alpha e^{-int}$ et $\frac{1}{1 - \alpha e^{it}} = \sum_{n=0}^{+\infty n}\alpha e^{int},$
+$+\infty +\infty$
+$\frac{1}{1 - \alpha e^{-it}} = \sum_{n=0}^{n}\alpha e^{-int}$ et $\frac{1}{1 - \alpha e^{it}} = \sum_{n=0}^{n}\alpha e^{int},$
 
 lmesuldteipulxiasnétrileaspérteamntièarebséoglaulmitéenptacro $\alpha$ n $ev_{-}$ e $r_{it}$ ge:ntes (série géométrique de raison de module $\vert\alpha\vert < 1$). En
 
-$\frac{\alpha e^{-it}}{1 - \alpha e^{-it}} = \sum_{n=0}^{+\infty n+1}\alpha e^{-i(n+1)t}.$
+$+\infty$
+$\frac{\alpha e^{-it}}{1 - \alpha e^{-it}} = \sum_{n=0}^{n+1}\alpha e^{-i(n+1)t}.$
 
 D'où la première égalité demandée :
 
-$\frac{\alpha e^{-it}}{1 - \alpha e^{-it}} + \frac{1}{1 - \alpha e^{it}} = \sum_{n=0}^{+\infty n+1}\alpha e^{-i(n+1)t} + \sum_{n=0}^{+\infty n}\alpha e^{int}.$
+$+\infty +\infty$
+$\frac{\alpha e^{-it}}{1 - \alpha e^{-it}} + \frac{1}{1 - \alpha e^{it}} = \sum_{n=0}^{n+1}\alpha e^{-i(n+1)t} + \sum_{n=0}^{n}\alpha e^{int}.$
 
 Les deux séries convergent; leur somme est donc la limite de la somme des sommes partielles, et on
 peut réindexer la première par $m = n + 1$ :
 
-$\sum_{n=0}^{+\infty n+1}\alpha e^{-i(n+1)t} = \sum_{m=1}^{+\infty m}\alpha e^{-imt}, \sum_{n=0}^{+\infty n}\alpha e^{int} = 1 + \sum_{m=1}^{+\infty m}\alpha e^{imt}.$
+$+\infty +\infty +\infty +\infty$
+$\sum_{n=0}^{n+1}\alpha e^{-i(n+1)t} = \sum_{m=1}^{m}\alpha e^{-imt}, \sum_{n=0}^{n}\alpha e^{int} = 1 + \sum_{m=1}^{m}\alpha e^{imt}.$
 
 En additionnant (linéarité de la limite, les deux séries étant convergentes) :
 
-$\sum_{m=1}^{+\infty m}\alpha e^{-imt} + 1 + \sum_{m=1}^{+\infty m}\alpha e^{imt} = 1 + \sum_{m=1}^{+\infty m}\alpha \bigl(e^{imt} + e^{-imt}\bigr) = 1 + 2\sum_{m=1}^{+\infty m}\alpha cos(mt).$
+$+\infty +\infty +\infty +\infty$
+$\sum_{m=1}^{m}\alpha e^{-imt} + 1 + \sum_{m=1}^{m}\alpha e^{imt} = 1 + \sum_{m=1}^{m}\alpha \bigl(e^{imt} + e^{-imt}\bigr) = 1 + 2\sum_{m=1}^{m}\alpha cos(mt).$
 
 Finalement, pour tout $t \in \mathbb{R}$,
 
-$\frac{\alpha e^{-it}}{1 - \alpha e^{-it}} + \frac{1}{1 - \alpha e^{it}} = \sum_{n=0}^{+\infty n+1}\alpha e^{-i(n+1)t} + \sum_{n=0}^{+\infty n}\alpha e^{int} = 1 + 2\sum_{n=1}^{+\infty n}\alpha cos(nt).$
+$+\infty +\infty +\infty$
+$\frac{\alpha e^{-it}}{1 - \alpha e^{-it}} + \frac{1}{1 - \alpha e^{it}} = \sum_{n=0}^{n+1}\alpha e^{-i(n+1)t} + \sum_{n=0}^{n}\alpha e^{int} = 1 + 2\sum_{n=1}^{n}\alpha cos(nt).$
 
 $\square$
 
@@ -414,7 +420,7 @@ Enfin, $\alpha$ est réel : c'est ce qui permet d'écrire $\alpha^{m}(e^{imt} + 
 
 **Rédaction.** D'après Q11 puis Q13, pour tout $t \in \mathbb{R}$,
 
-$f(t) = \frac{1}{a - cost} = \frac{2\alpha}{1 - \alpha^{2}} \Bigl(1 + 2\sum_{n=1}^{+\infty n}\alpha cos(nt)\Bigr) = \frac{2\alpha}{1 - \alpha^{2}} + \sum_{n=1}^{+\infty} \frac{4\alpha^{n+1}}{1 - \alpha^{2}} cos(nt),$
+$f(t) = \frac{1}{a - cost} = \frac{2\alpha}{1 - \alpha^{2}} \Bigl(1 + 2\sum_{n=1}^{n}^{+\infty}\alpha cos(nt)\Bigr) = \frac{2\alpha}{1 - \alpha^{2}} + \sum_{n=1}^{+\infty} \frac{4\alpha^{n+1}}{1 - \alpha^{2}} cos(nt),$
 
 la multiplication d'une série convergente par une constante étant licite (linéarité). En posant
 
@@ -444,8 +450,8 @@ Q7 (moyenne entre $1/3$ et $1$).
 $\vert\gamma_{n}\vert = \frac{4\vert\alpha\vert^{n+1}}{1 - \alpha^{2}} = \frac{4\vert\alpha\vert}{1 - \alpha^{2}} \vert\alpha\vert^{n}.$
 
 La série $\sum_{n\geq1} \vert\alpha\vert^{n}$ est une série géométrique de raison $\vert\alpha\vert \in [0,1[$, donc convergente. Par produit
-pnaartulrae.coDnosntacnte $\frac{4\vert\alpha\vert}{1-\alpha^{2}}$, la série $\sum \vert\gamma \vert$ converge; l'ajout du terme $\vert\gamma_{0}\vert$ (un réel) ne change pas la
-$\sum_{n\geq0}^{n\geq1 n}\gamma_{n}$ converge absolument.
+pnaartulrae.coDnosntacnte $\frac{4\vert\alpha\vert}{1-\alpha^{2}}$, la série $\sum_{n\geq1} \vert\gamma \vert$ converge; l'ajout du terme $\vert\gamma_{0}\vert$ (un réel) ne change pas la
+$\sum_{n\geq0}^{n}\gamma_{n}$ converge absolument.
 
 $\square$
 
@@ -519,11 +525,11 @@ déduit de même; $f^{\prime\prime}$ est continue sur $\mathbb{R}$. $\square$
 
 **Commentaire du correcteur.** On demande $\mathcal{C}^{2}$ ; démontrer $\mathcal{C}^{\infty}$ ne coûte pas plus cher et évite
 d'avoir à dériver deux fois explicitement. L'argument repose entièrement sur Q6 : sans la nonannulation du dénominateur, $f$ ne serait même pas définie. La continuité de $f^{\prime\prime}$ (incluse dans « $\mathcal{C}^{2}$
-») sera utilisée en Q17e) pour affirmer que $\int^{2\pi}_{0} \vert f^{\prime\prime}\vert$ est un réel fini.
+») sera utilisée en Q17e) pour affirmer que $\int_{0}^{2\pi} \vert f^{\prime\prime}\vert$ est un réel fini.
 ### Q17 c)
 
-**Stratégie.** Deux intégrations par parties successives sur $\int_{\prime}^{2\pi}_{0} f^{\prime\prime}(t)cos(nt)dt$, en dérivant à chaque
-fois le facteur trigonométrique et en primitivant $f^{\prime\prime}$ puis $f$ . Les termes tout intégrés s'annulent grâce
+**Stratégie.** Deux intégrations par parties successives sur $\int_{0}^{2\pi} f^{\prime\prime}(t)cos(nt)dt$, en dérivant à chaque
+fois le facteur trigonométrique et en primitivant $f^{\prime\prime}$ puis $f^{\prime}$. Les termes tout intégrés s'annulent grâce
 à la $2\pi$-périodicité de $f$ et de $f^{\prime}$ (Q17a)). Le cas $n = 0$ se traite à part.
 
 **Rédaction.** La fonction $f$ est de classe $\mathcal{C}^{2}$ (Q17b)) et $2\pi$-périodique (Q7); d'après Q17a) appliqué
@@ -531,14 +537,14 @@ fois le facteur trigonométrique et en primitivant $f^{\prime\prime}$ puis $f$ .
 
 $f(2\pi) = f(0)$ et $f^{\prime}(2\pi) = f^{\prime}(0).$ ( $\ast$)
 
-Cas $n = 0$. Le membre de gauche est nul. Pour le membre de droite, $\int^{2\pi}_{0} f^{\prime\prime}(t)dt = f^{\prime}(2\pi) -$
+Cas $n = 0$. Le membre de gauche est nul. Pour le membre de droite, $\int_{0}^{2\pi} f^{\prime\prime}(t)dt = f^{\prime}(2\pi) -$
 $f^{\prime}(0) = 0$ d'après $(\ast)$. L'égalité est donc vérifiée.
 Cas $n \geq 1$. On part du membre de droite. Les fonctions $f^{\prime}$ et $t \mapsto cos(nt)$ sont de classe $\mathcal{C}^{1}$ sur
 le segment $[0,2\pi]$; l'intégration par parties avec $u = cos(nt)$, $u^{\prime} = -nsin(nt)$, $v^{\prime} = f^{\prime\prime}$, $v = f^{\prime}$ donne
 
-$\int_{0}^{2\pi} f^{\prime\prime}(t)cos(nt)dt = \Bigl[f^{\prime}(t)cos(nt)\Bigr]_{0}^{2\pi} + n\int_{0 \prime}^{2\pi} f^{\prime}(t)sin(nt)dt.$
+$\int_{0}^{2\pi} f^{\prime\prime}(t)cos(nt)dt = \Bigl[f^{\prime}(t)cos(nt)\Bigr]_{0}^{2\pi} + n\int_{0}^{2\pi} f^{\prime}(t)sin(nt)dt.$
 
-Le terme tout intégré vaut $f^{\prime}(2\pi)cos(2n\pi) - f^{\prime}(0)cos0 = f (2\pi) - f^{\prime}(0) = 0$ d'après $(\ast)$ (on utilise
+Le terme tout intégré vaut $f^{\prime}(2\pi)cos(2n\pi) - f^{\prime}(0)cos0 = f^{\prime}(2\pi) - f^{\prime}(0) = 0$ d'après $(\ast)$ (on utilise
 $cos(2n\pi) = 1$ car $n$ est entier). Une seconde intégration par parties, avec $u = sin(nt)$, $u^{\prime} = ncos(nt)$,
 $v^{\prime} = f^{\prime}$, $v = f$ (toutes deux $\mathcal{C}^{1}$ sur $[0,2\pi]$), donne
 
@@ -546,10 +552,12 @@ $\int_{0}^{2\pi} f^{\prime}(t)sin(nt)dt = \Bigl[f(t)sin(nt)\Bigr]_{0}^{2\pi} - n
 
 le terme tout intégré étant nul car $sin(2n\pi) = sin0 = 0$. En combinant,
 
-$\int_{0}^{2\pi} f^{\prime\prime}(t)cos(nt)dt = -n\int_{0}^{2\pi 2} f(t)cos(nt)dt,$
+$\prime\prime 2\pi$
+$\int_{0}^{2\pi} f (t)cos(nt)dt = -n\int_{0}^{2} f(t)cos(nt)dt,$
 
 c'est-à-dire
-$\forall n \in \mathbb{N}, n\int_{0}^{2\pi 2} f(t)cos(nt)dt = -\int_{0}^{2\pi} f^{\prime\prime}(t)cos(nt)dt.$
+$2\pi \prime\prime$
+$\forall n \in \mathbb{N}, n\int_{0}^{2} f(t)cos(nt)dt = -\int_{0}^{2\pi} f (t)cos(nt)dt.$
 
 $\square$
 
@@ -562,10 +570,10 @@ l'objet de la question précédente, et l'oublier rend la démonstration fausse.
 acquis par Q17b).
 ### Q17 d)
 
-**Stratégie.** On relie $\int^{2\pi}_{0} f cos(nt)dt$ au coefficient $a_{n}$ par Q8, puis on majore l'intégrale du membre
+**Stratégie.** On relie $\int_{0}^{2\pi} f cos(nt)dt$ au coefficient $a_{n}$ par Q8, puis on majore l'intégrale du membre
 de droite de Q17c) par l'inégalité triangulaire intégrale, en utilisant $\vert cos(nt)\vert \leq 1$.
 
-**Rédaction.** Soit $n \geq 1$. D'après Q8, $a_{n} = \frac{1}{\pi} \int^{2\pi}_{0} f(t)cos(nt)dt$, donc $\int^{2\pi}_{0} f(t)cos(nt)dt = \pi a_{n}$.
+**Rédaction.** Soit $n \geq 1$. D'après Q8, $a_{n} = \frac{1}{\pi} \int_{0}^{2\pi} f(t)cos(nt)dt$, donc $\int_{0}^{2\pi} f(t)cos(nt)dt = \pi a_{n}$.
 La relation de Q17c) s'écrit alors
 
 $n^{2}\pi a_{n} = -\int_{0}^{2\pi} f^{\prime\prime}(t)cos(nt)dt.$
@@ -581,7 +589,7 @@ $\forall n \geq 1, \vert a_{n}\vert \leq \frac{1}{n^{2}\pi} \int_{0}^{2\pi} \ver
 $\square$
 
 **Commentaire du correcteur.** Le facteur $\pi$ de la majoration est la signature de la convention
-$a_{n} = \frac{1}{\pi} \int^{2\pi}_{0} f cos(nt)$ : c'est le contrôle qui confirme qu'on a pris la bonne définition en Q8. Deux
+$a_{n} = \frac{1}{\pi} \int_{0}^{2\pi} f cos(nt)$ : c'est le contrôle qui confirme qu'on a pris la bonne définition en Q8. Deux
 ppaorin $n$ t $s_{2}$ dsueprpigouseeu $n$ r $\geq$: $\vert1co$— $s(n$ c $t$ e$)\vert$ q $\leq$ ue $1$ l'édnooitncêétrperééccrisite,(ce'tesqtuilaexspeulilqeume apjoourraqtuiooni ldaumcaajlcoural)t,ioent nlae ddiivtisriioenn
 
 de $a_{0}$.
@@ -590,12 +598,12 @@ de $a_{0}$.
 c **S** o **t** n **r** v **a** e **t** r **é** g **g** e **i** n **e** t**.** e. PLuaism $\vert$ a $u$ jo $\vert$ ra $\leq$ ti $\vert$ o $a$ n $\vert$ d $+$ e $\vert$ Q $\gamma$ 1 $\vert$ 7edt)Qco1m5 pcaornecl $\sum$ uen $\vert at_{n}$ p $\vert$ aàr uconme pséarriaeisdoen.Riemann d'exposant $2$, donc
 $n n n$
 
-**R** $M$ **éd** es **a** t **c** u **t** n **io** r **n** é**.** el pPoossiotnifsfi $M$ ni. $=$ D' $\int^{2\pi}a_{0}$ prè $\vert fs^{\prime}Q^{\prime}(t$ 1$)$ 7 $\vert d$ d $t$)., Lpaoufrontoctuiton $n\vert\geq f^{\prime\prime}1\vert$,est continue sur le segment $[0,2\pi]$, donc
+**R** $M$ **éd** es **a** t **c** u **t** n **io** r **n** é**.** el pPoossiotnifsfi $M$ ni. $=$ D' $\int_{0}^{2\pi}$ aprè $\vert fs^{\prime}Q^{\prime}(t$ 1$)$ 7 $\vert d$ d $t$)., Lpaoufrontoctuiton $n\vert\geq f^{\prime\prime}1\vert$,est continue sur le segment $[0,2\pi]$, donc
 
 $0 \leq \vert a_{n}\vert \leq \frac{M}{\pi} \cdot \frac{1}{n^{2}}.$
 
 La série $\sum_{n\geq1} \frac{1}{n^{2}}$ est une série de Riemann d'exposant $2 > 1$, donc convergente; par comparaison
-de séri $a$ es àcotnevremrgees apbossoitliufsm,e $\sum$ n $t_{n}._{\geq1} \vert a_{n}\vert$ converge. L'ajout du terme $\vert a_{0}\vert$ ne change rien à la nature :
+de séri $a$ es àcotnevremrgees apbossoitliufsm,e $\sum_{n\geq1}$ nt. $\vert a_{n}\vert$ converge. L'ajout du terme $\vert a_{0}\vert$ ne change rien à la nature :
 $\sum_{n\geq0} n$
 Enfin, pour tout $n \in \mathbb{N}$, $u_{n} = a_{n} - \gamma_{n}$ donc, par inégalité triangulaire,
 
@@ -623,11 +631,11 @@ $\sum_{n\geq0} u_{n} cos(nt) = 0$ pour tout réel $t$. Le théorème admis donne
 
 $\forall n \in \mathbb{N}, u_{n} = 0,$ c'est-à-dire $a_{n} = \gamma_{n}.$
 
-Cas $n \geq 1$. D'après Q8, $\int^{2\pi}_{0} \frac{cos(nt)}{a-cost} dt = \pi a_{n} = \pi\gamma_{n}$, et $\gamma_{n} = \frac{4\alpha^{n+1}}{1-\alpha^{2}}$ (Q14), d'où
+Cas $n \geq 1$. D'après Q8, $\int_{0}^{2\pi} \frac{cos(nt)}{a-cost} dt = \pi a_{n} = \pi\gamma_{n}$, et $\gamma_{n} = \frac{4\alpha^{n+1}}{1-\alpha^{2}}$ (Q14), d'où
 
 $\int_{0}^{2\pi} \frac{cos(nt)}{a - cost} dt = \frac{4\pi\alpha^{n+1}}{1 - \alpha^{2}}.$
 
-Cas $n = 0$. D'après Q8, $\int^{2\pi}_{0} \frac{dt}{a-cost} = 2\pi a_{0} = 2\pi\gamma_{0}$, et $\gamma_{0} = \frac{2\alpha}{1-\alpha^{2}}$ (Q14), d'où
+Cas $n = 0$. D'après Q8, $\int_{0}^{2\pi} \frac{dt}{a-cost} = 2\pi a_{0} = 2\pi\gamma_{0}$, et $\gamma_{0} = \frac{2\alpha}{1-\alpha^{2}}$ (Q14), d'où
 
 $\int_{0}^{2\pi} \frac{dt}{a - cost} = 2\pi \cdot \frac{2\alpha}{1 - \alpha^{2}} = \frac{4\pi\alpha}{1 - \alpha^{2}} = \frac{4\pi\alpha^{0+1}}{1 - \alpha^{2}},$
 
@@ -680,7 +688,7 @@ $\square$
 **Commentaire du correcteur.** Deux contrôles gratuits, à faire sur la copie. D'abord le signe :
 la fonction intégrée est comprise entre $\frac{1}{3}$ et $1$ (graphe de Q7), donc l'intégrale est comprise entre
 $\frac{2\pi}{3} \approx 2,1$ et $2\pi \approx 6,3$; la valeur $\surd^{2}\frac{\pi}{3} \approx 3,63$ est bien dans cet encadrement. Ensuite, la valeur
-moyenne $\frac{1}{2\pi} \int^{2\pi}_{0} f = \frac{1}{3} \approx 0,58$ redonne $\gamma_{0}$ calculé en Q14. L'erreur classique est ici arithmétique :
+moyenne $\frac{1}{2\pi} \int_{0}^{2\pi} f = \frac{1}{3} \approx 0,58$ redonne $\gamma_{0}$ calculé en Q14. L'erreur classique est ici arithmétique :
 $\sqrt{3} 2 \sqrt{3}\sqrt{3}\surd 2$
 $(2 - ) = 7 - 4$ (et non $7 - 2$ ), et le signe de $1 - \alpha$ doit être vérifié avant de conclure. Les
 calculatrices étant interdites, la rationalisation du dénominateur est le seul chemin propre.
@@ -722,15 +730,16 @@ caractère défini — sur l'expression en coordonnées obtenue en Q20, qui les 
 
 isomorphisme d'espaces vectoriels, et d'après Q20, $\langle A,B\rangle$ est le produit scalaire canonique de $\varphi(A)$
 et $\varphi(B)$ dans $\mathbb{R}^{4}$. Reprenons néanmoins les quatre points.
-— Symétrie. $\langle B,A\rangle = \sum_{\prime}^{4}_{k=1} b_{k}a_{k} = \sum^{4}_{k=1} a_{k}b_{k} = \langle A,B\rangle$ (commutativité du produit dans $\mathbb{R}$).
-— Bilinéarité. Pour $A,A ,B \in \mathcal{M}_{2}(\mathbb{R})$ et $\lambda \in \mathbb{R}$, en notant $a_{k}^{\prime}$ les coefficients de $A^{\prime}$, les coefficients
+— Symétrie. $\langle B,A\rangle = \sum_{k=1}^{4} b_{k}a_{k} = \sum_{k=1}^{4} a_{k}b_{k} = \langle A,B\rangle$ (commutativité du produit dans $\mathbb{R}$).
+— Bilinéarité. Pour $A,A^{\prime},B \in \mathcal{M}_{2}(\mathbb{R})$ et $\lambda \in \mathbb{R}$, en notant $a_{k}^{\prime}$ les coefficients de $A^{\prime}$, les coefficients
 de $A + \lambda A^{\prime}$ sont $a_{k} + \lambda a_{k}^{\prime}$, donc
 
-$\langle A + \lambda A^{\prime},B\rangle = \sum_{k=1}^{4}(a_{k} + \lambda a_{k}^{\prime})b_{k} = \sum_{k=1}^{4}a_{k}b_{k} + \lambda\sum_{k=1}^{4 \prime}a_{k}b_{k} = \langle A,B\rangle + \lambda\langle A^{\prime},B\rangle.$
+$4$
+$\langle A + \lambda A^{\prime},B\rangle = \sum_{k=1}^{4}(a_{k} + \lambda a_{k}^{\prime})b_{k} = \sum_{k=1}^{4}a_{k}b_{k} + \lambda\sum_{k=1}^{\prime}a_{k}b_{k} = \langle A,B\rangle + \lambda\langle A^{\prime},B\rangle.$
 
 L'application est donc linéaire à gauche; par symétrie, elle l'est aussi à droite : elle est bilinéaire.
-— Positivité. $\langle A,A\rangle = \sum^{4}_{k=1} a_{k}^{2} \geq 0$ comme somme de carrés de réels.
-— Caractère défini. Si $\langle A,A\rangle = 0$, alors $\sum^{4}_{k=1} a_{k}^{2} = 0$; une somme de réels positifs est nulle si et
+— Positivité. $\langle A,A\rangle = \sum_{k=1}^{4} a_{k}^{2} \geq 0$ comme somme de carrés de réels.
+— Caractère défini. Si $\langle A,A\rangle = 0$, alors $\sum_{k=1}^{4} a_{k}^{2} = 0$; une somme de réels positifs est nulle si et
 seulement si chacun l'est, donc $a_{k}^{2} = 0$ puis $a_{k} = 0$ pour tout $k$, c'est-à-dire $A = 0$. Réciproquement $\langle0,0\rangle = 0$.
 Ainsi $\langle\cdot,\cdot\rangle$ est une forme bilinéaire symétrique définie positive sur le $\mathbb{R}$-espace vectoriel $\mathcal{M}_{2}(\mathbb{R})$ :
 
@@ -1202,10 +1211,11 @@ $e^{-2\lambda}\frac{\lambda^{n}}{n!}$ et on reconnaît la formule du binôme de 
 
 **Rédaction.** Soit $n \in \mathbb{N}$. D'après Q34a),
 
-$P(T_{3} = n) = \sum_{k=0}^{n -\lambda}e \frac{\lambda^{k}}{k!} \times e^{-\lambda}\frac{\lambda^{n-k}}{(n - k)!} = e\sum_{k=0}^{n -2\lambda} \frac{\lambda^{n}}{k!(n - k)!} = e^{-2\lambda}\frac{\lambda^{n}}{n!} \sum_{k=0}^{n} \frac{n!}{k!(n - k)!},$
+$n n$
+$P(T_{3} = n) = \sum_{k=0}^{-\lambda}e \frac{\lambda^{k}}{k!} \times e^{-\lambda}\frac{\lambda^{n-k}}{(n - k)!} = e\sum_{k=0}^{-2\lambda} \frac{\lambda^{n}}{k!(n - k)!} = e^{-2\lambda}\frac{\lambda^{n}}{n!} \sum_{k=0}^{n} \frac{n!}{k!(n - k)!},$
 
 où l'on a utilisé $\lambda^{k}\lambda^{n-k} = \lambda^{n} \bigl(p_{n}$ u $\bigr)$ is multipli $é_{n}$ et d $i_{n}$ visé par $n!$. Or $\frac{n!}{k!(n-k)!} = \bigl(_{k}^{n}\bigr)$ et, d'après la formule
-du binôme de Newton, $\sum^{n}_{k=0} k = (1 + 1) = 2$ . Donc
+du binôme de Newton, $\sum_{k=0}^{n} k = (1 + 1) = 2$ . Donc
 
 $P(T_{3} = n) = e^{-2\lambda}\frac{\lambda^{n}}{n!} 2^{n} = e^{-2\lambda}\frac{(2\lambda)^{n}}{n!}.$
 
@@ -1333,11 +1343,12 @@ l'expression de la loi de Poisson.
 **Rédaction.** D'après Q36b), $D_{\lambda} = [X_{3} /= Y_{3}]$, événement contraire de $[X_{3} = Y_{3}]$; donc $P(D_{\lambda}) =$
 $1 - P(X_{3} = Y_{3})$. D'après Q36a),
 
-$P(X_{3} = Y_{3}) = \sum_{k=0}^{+\infty}P(X_{3} = k)^{2} = \sum_{k=0}^{+\infty}\bigl(e^{-\lambda}\frac{\lambda^{k}}{k!}\bigr)^{2} = \sum_{k=0}^{+\infty -2\lambda}e \frac{\lambda^{2k}}{(k!)^{2}} = e\sum_{k=0}^{+\infty -2\lambda} \frac{\lambda^{2k}}{(k!)^{2}},$
+$P(X_{3} = Y_{3}) = \sum_{k=0}^{+\infty}P(X_{3} = k)^{2} = \sum_{k=0}^{+\infty}\bigl(e^{-\lambda}\frac{\lambda^{k}}{k!}\bigr)^{2} = \sum_{k=0}^{-2\lambda}^{+\infty}e \frac{\lambda^{2k}}{(k!)^{2}} = e\sum_{k=0}^{-2\lambda}^{+\infty} \frac{\lambda^{2k}}{(k!)^{2}},$
 
 la constante $e^{-2\lambda}$ pouvant être sortie de la somme d'une série convergente. D'où
 
-$P(D_{\lambda}) = 1 - e\sum_{k=0}^{+\infty -2\lambda} \frac{\lambda^{2k}}{(k!)^{2}} .$
+$+\infty$
+$P(D_{\lambda}) = 1 - e\sum_{k=0}^{-2\lambda} \frac{\lambda^{2k}}{(k!)^{2}} .$
 
 $\square$
 
@@ -1385,19 +1396,19 @@ $R_{n} = \frac{1}{n!} \int_{0}^{x}(x - t)^{n} exp(t)dt$ et $\mathcal{P}(n) : exp
 
 Toutes les intégrales écrites portent sur des fonctions continues sur le segment $[0,x]$, donc sont bien
 définies.
-$e_{x} -$ In $1$ i.tiDaloisnacti $\mathcal{P}$ on $(0$ ($)n$ e $=$ st $0$ v)r.ai $R$ e$._{0} = \frac{1}{0!} \int^{x}_{0}(x-t)^{0}e^{t} dt = \int^{x}_{0} e^{t} dt = \bigl[e^{t}\bigr]_{0}^{x} = e^{x}-1$. Or $exp(x)-\sum^{0}_{k=0} \frac{x^{k}}{k!} =$
+$e_{x} -$ In $1$ i.tiDaloisnacti $\mathcal{P}$ on $(0$ ($)n$ e $=$ st $0$ v)r.ai $R$ e$._{0} = \frac{1}{0!} \int_{0}^{x}(x-t)^{0}e^{t} dt = \int_{0}^{x} e^{t} dt = \bigl[e^{t}\bigr]_{0}^{x} = e^{x}-1$. Or $exp(x)-\sum_{k=0}^{0} \frac{x^{k}}{k!} =$
 
 Hérédité. Soit $n \in \mathbb{N}$ tel que $\mathcal{P}(n)$ soit vraie. Les fonctions $t \mapsto (x-t)^{n+1}$ et $t \mapsto e^{t}$ sont de classe
 $\mathcal{C}^{1}$ sur $[0,x]$; l'intégration par parties avec $u(t) = (x - t)^{n+1}$, $u^{\prime}(t) = -(n + 1)(x - t)^{n}$, $v^{\prime}(t) = e^{t}$,
 $v(t) = e^{t}$ donne
 
-$\int_{0}^{x}(x - t)^{n+1}e^{t} dt = \Bigl[(x - t)^{n+1}e^{t}\Bigr]_{0}^{x} + (n + 1\int_{0 0}^{x}) (x - t)^{n}e^{t} dt = -x^{n+1} + (n + 1)\int_{0}^{x}(x - t)^{n}e^{t} dt,$
+$\int_{0}^{x}(x - t)^{n+1}e^{t} dt = \Bigl[(x - t)^{n+1}e^{t}\Bigr]_{0}^{x} + (n + 1)\int_{0}^{x}(x - t)^{n}e^{t} dt = -x^{n+1} + (n + 1)\int_{0}^{x}(x - t)^{n}e^{t} dt,$
 
-le terme tout intégré valant $0 \cdot e^{x} - x^{n+1} \cdot e = -x^{n+1}$. En divisant par $(n + 1)!$ et en utilisant
+le terme tout intégré valant $0 \cdot e^{x} - x^{n+1} \cdot e^{0} = -x^{n+1}$. En divisant par $(n + 1)!$ et en utilisant
 $\frac{n+1}{(n+1)!} = \frac{1}{n!}$ :
-$R_{n+1} = -\frac{x^{n+1}}{(n + 1)!} + \frac{1}{n!} \int_{0 n}^{x}(x - t)^{n}e^{t} dt = -\frac{x^{n+1}}{(n + 1)!} + R_{n}.$
+$R_{n+1} = -\frac{x^{n+1}}{(n + 1)!} + \frac{1}{n!} \int_{0}^{x}(x - t)^{n}e^{t} dt = -\frac{x^{n+1}}{(n + 1)!} + R_{n}.$
 
-Par hypothèse de récurrence, $R_{n} = exp(x) - \sum_{k=0} \frac{x^{k}}{k!}$, donc
+Par hypothèse de récurrence, $R_{n} = exp(x) - \sum_{k=0}^{n} \frac{x^{k}}{k!}$, donc
 
 $R_{n+1} = exp(x) - \sum_{k=0}^{n} \frac{x^{k}}{k!} - \frac{x^{n+1}}{(n + 1)!} = exp(x) - \sum_{k=0}^{n+1} \frac{x^{k}}{k!},$
 
@@ -1421,7 +1432,8 @@ restante, élémentaire.
 **Rédaction.** Soient $n \in \mathbb{N}$ et $x \geq 0$. Pour $t \in [0,x]$, on a $t \leq x$ donc $e^{t} \leq e^{x}$ (croissance de $exp$), et
 $(x - t)^{n} \geq 0$. Par croissance de l'intégrale sur $[0,x]$ (avec $0 \leq x$) :
 
-$0 \leq \int_{0}^{x}(x - t)^{n}e^{t} dt \leq e\int_{0}^{x x}(x - t)^{n} dt.$
+$n t x n$
+$0 \leq \int_{0}^{x}(x - t) e dt \leq e\int_{0}^{x} (x - t) dt.$
 
 Or une primitive de $t \mapsto (x - t)^{n}$ est $t \mapsto -\frac{(x-t)^{n+1}}{n+1}$, donc
 
@@ -1435,7 +1447,7 @@ $\square$
 
 **Commentaire du correcteur.** La minoration par $0$ n'est pas demandée mais elle est gratuite et
 sert en Q37e) : elle traduit que les sommes partielles de la série exponentielle sous-estiment $e^{x}$ pour
-$x \geq 0$. Attention au calcul de $\int^{x}_{0}(x - t)^{n} dt$ : la $\bigl($ dérivée $\bigr)$ de $t \mapsto (x - t)^{n+1}$ est $-(n + 1)(x - t)^{n}$, d'où
+$x \geq 0$. Attention au calcul de $\int_{0}^{x}(x - t)^{n} dt$ : la $\bigl($ dérivée $\bigr)$ de $t \mapsto (x - t)^{n+1}$ est $-(n + 1)(x - t)^{n}$, d'où
 le signe $-$ dans la primitive et l'évaluation $0 - -\frac{x^{n+1}}{n+1}$ aux bornes.
 ### Q37 d)
 
@@ -1443,11 +1455,11 @@ le signe $-$ dans la primitive et l'évaluation $0 - -\frac{x^{n+1}}{n+1}$ aux b
 exponentielle, dont on sait qu'elle converge vers $e$.
 
 **Rédaction.** La série entière $\sum_{k\geq0} \frac{x^{k}}{k!}$ a pour somme $exp(x)$ sur $\mathbb{R}$ (développement en série entière
-usuel); en $x = 1$, $\sum^{+\infty}_{k=0} \frac{1}{k!} = e$, série convergente. Pour $n \in \mathbb{N}$, le reste d'ordre $n$ vaut donc
+usuel); en $x = 1$, $\sum_{k=0}^{+\infty} \frac{1}{k!} = e$, série convergente. Pour $n \in \mathbb{N}$, le reste d'ordre $n$ vaut donc
 
 $\sum_{k=n+1}^{+\infty} \frac{1}{k!} = e - \sum_{k=0}^{n} \frac{1}{k!}.$
 
-Or Q37c) appliqué à $x = 1$ donne exactement $e - \sum^{n}_{k=0} \frac{1}{k!} \leq \frac{1^{n+1}}{(n+1)!}e = \frac{e}{(n+1)!}$. D'où
+Or Q37c) appliqué à $x = 1$ donne exactement $e - \sum_{k=0}^{n} \frac{1}{k!} \leq \frac{1^{n+1}}{(n+1)!}e = \frac{e}{(n+1)!}$. D'où
 
 $\forall n \in \mathbb{N}, \sum_{k=n+1}^{+\infty} \frac{1}{k!} \leq \frac{e}{(n + 1)!} .$
 
@@ -1487,7 +1499,7 @@ l'encadrement de $100e^{-1}$ fourni par l'énoncé.
 $\frac{e^{-1}}{(N0+1)!} \leq 10^{-2}$, soit $(N_{0} + 1)! \geq 100e^{-1}$. On utilise l'encadrement $100e^{-1} \in [36,37]$ et la table des
 factorielles.
 
-**Rédaction.** D'après Q37e), la quantité $\Delta_{n} = \sum^{+\infty}_{k=0} \frac{e^{-2}}{(k!)^{2}} - \sum^{n}_{k=0} \frac{e^{-2}}{(k!)^{2}}$ est positive, donc $\vert\Delta_{n}\vert =$
+**Rédaction.** D'après Q37e), la quantité $\Delta_{n} = \sum_{k=0}^{+\infty} \frac{e^{-2}}{(k!)^{2}} - \sum_{k=0}^{n} \frac{e^{-2}}{(k!)^{2}}$ est positive, donc $\vert\Delta_{n}\vert =$
 $\Delta_{n} \leq \frac{e^{-1}}{(n+1)!}$. Il suffit donc de trouver $n$ tel que
 
 $\frac{e^{-1}}{(n + 1)!} \leq 10^{-2} \Leftarrow\Rightarrow (n + 1)! \geq 100e^{-1}.$
@@ -1516,14 +1528,15 @@ et la borne inférieure $36$ si l'on veut affirmer que $N_{0} = 3$ ne convient p
 d'au plus $10^{-2}$ de Q37f). L'encadrement obtenu est assez fin pour donner une valeur à $10^{-1}$ près,
 puis on reporte dans Q36c) avec $\lambda = 1$.
 
-**Rédaction.** Notons $S = \sum^{+\infty}_{k=0} \frac{e^{-2}}{(k!)^{2}}$. D'après Q37e) et Q37f), $0 \leq S -$ `Approx_Sum` $(4) \leq 10^{-2}$, et
+**Rédaction.** Notons $S = \sum_{k=0}^{+\infty} \frac{e^{-2}}{(k!)^{2}}$. D'après Q37e) et Q37f), $0 \leq S -$ `Approx_Sum` $(4) \leq 10^{-2}$, et
 
 l'énoncé donne `Approx_Sum` $(4) \simeq 0,31$. Donc
 
 $0,31 \lesssim S \lesssim 0,32,$ d'où $S = \sum_{k=0}^{+\infty} \frac{e^{-2}}{(k!)^{2}} \approx 0,3$ à $10^{-1}$ près.
 
 D'après Q36c) avec $\lambda = 1$,
-$P(D_{1}) = 1 - e\sum_{k=0}^{+\infty -2} \frac{1^{2k}}{(k!)^{2}} = 1 - S,$
+$+\infty$
+$P(D_{1}) = 1 - e\sum_{k=0}^{-2} \frac{1^{2k}}{(k!)^{2}} = 1 - S,$
 
 donc $P(D_{1})$ appartient approximativement à $[0,68;0,69]$ et
 
@@ -1545,7 +1558,7 @@ paramètre $1$ est diagonalisable environ sept fois sur dix.
 la mise à jour incrémentale $k! = (k - 1)! \times k$. On conclut ensuite sur le cas particulier $N_{0} = 4$.
 
 **Rédaction.** Ce n'est pas judicieux en général. À chaque tour de boucle, `math.factorial(k)` recalcule le produit $1\times2\times\cdot\cdot\cdot\times k$ à partir de zéro, soit de l'ordre de $k$ multiplications; le coût total de la
-boucle est donc de l'ordre de $\sum^{N}_{k=0} k = \frac{N(N+1)}{2}$ multiplications, c'est-à-dire quadratique en $N$. Or les
+boucle est donc de l'ordre de $\sum_{k=0}^{N} k = \frac{N(N+1)}{2}$ multiplications, c'est-à-dire quadratique en $N$. Or les
 factorielles successives se déduisent l'une de l'autre par une seule multiplication ( $k! = (k -1)!\times k$) :
 en conservant la valeur précédente dans une variable, on ramène le coût à $N$ multiplications, donc
 à un coût linéaire. À cela s'ajoute que les entiers $k!$ deviennent très grands (Python les gère en
@@ -1625,7 +1638,8 @@ $S$ (Q38b)) et $\lambda \mapsto e^{-2\lambda}$.
 
 **Rédaction.** Avec $S$ définie comme en Q38b), on a pour tout $\lambda \geq 0$
 
-$g(\lambda) = 1 - e\sum_{k=0}^{+\infty -2\lambda} \frac{\lambda^{2k}}{(k!)^{2}} = 1 - e^{-2\lambda} S\bigl(\lambda^{2}\bigr),$
+$+\infty$
+$g(\lambda) = 1 - e\sum_{k=0}^{-2\lambda} \frac{\lambda^{2k}}{(k!)^{2}} = 1 - e^{-2\lambda} S\bigl(\lambda^{2}\bigr),$
 
 car $\lambda^{2k} = (\lambda^{2})^{k}$. Or :
 — $\lambda \mapsto \lambda^{2}$ est continue sur $[0,+\infty[$ (fonction polynomiale), à valeurs dans $\mathbb{R}$;
@@ -1635,7 +1649,8 @@ fonctions continues;
 
 Par produit et somme de fonctions continues,
 
-$g : \lambda \mapstochar-\rightarrow 1 - e\sum_{k=0}^{+\infty -2\lambda} \frac{\lambda^{2k}}{(k!)^{2}}$ est continue sur $[0,+\infty[.$
+$+\infty$
+$g : \lambda \mapstochar-\rightarrow 1 - e\sum_{k=0}^{-2\lambda} \frac{\lambda^{2k}}{(k!)^{2}}$ est continue sur $[0,+\infty[.$
 
 $\square$
 
@@ -1655,7 +1670,8 @@ $3$
 soit diagonalisable dans $\mathbb{R}$ vaut, d'après Q36c), $P(D_{\lambda}) = g(\lambda)$ avec
 $1 Y_{3}$
 
-$g(\lambda) = 1 - e\sum_{k=0}^{+\infty -2\lambda} \frac{\lambda^{2k}}{(k!)^{2}}.$
+$+\infty$
+$g(\lambda) = 1 - e\sum_{k=0}^{-2\lambda} \frac{\lambda^{2k}}{(k!)^{2}}.$
 
 Il s'agit donc de montrer qu'il existe $\mu > 0$ tel que $g(\mu) = \frac{1}{2}$.
 
@@ -1666,7 +1682,8 @@ Minoration en $1$. Pour tout $k \in \mathbb{N}$, $k! \geq 1$ donc $\frac{1}{(k!)
 $\sum_{k=0}^{+\infty} \frac{1}{(k!)^{2}} \leq \sum_{k=0}^{+\infty} \frac{1}{k!} = e,$
 
 et par conséquent
-$g(1) = 1 - e\sum_{k=0}^{+\infty -2} \frac{1}{(k!)^{2}} \geq 1 - e^{-2} \times e = 1 - e^{-1}.$
+$+\infty$
+$g(1) = 1 - e\sum_{k=0}^{-2} \frac{1}{(k!)^{2}} \geq 1 - e^{-2} \times e = 1 - e^{-1}.$
 
 L'énoncé donne $100e^{-1} \leq 37$, donc $e^{-1} \leq 0,37$ et
 
@@ -1739,9 +1756,10 @@ $\epsilon = 10^{-3}$.
 
 Évaluation de $h$. La valeur $g(m)$ est la somme d'une série : on la calcule en tronquant,
 
-$g(m) \simeq 1 - e\sum_{k=0}^{K -2m} \frac{m^{2k}}{(k!)^{2}},$
+$K$
+$g(m) \simeq 1 - e\sum_{k=0}^{-2m} \frac{m^{2k}}{(k!)^{2}},$
 
-l'erreur commise étant majorée, pour $m \in [0,1]$, par $e\sum^{-2m}_{k>K} \frac{m^{2k}}{(k!)^{2}} \leq \sum_{k>K} \frac{1}{k!} \leq \frac{e}{(K+1)!}$ (mêmes
+l'erreur commise étant majorée, pour $m \in [0,1]$, par $e\sum_{k>K}^{-2m} \frac{m^{2k}}{(k!)^{2}} \leq \sum_{k>K} \frac{1}{k!} \leq \frac{e}{(K+1)!}$ (mêmes
 arguments qu'en Q37d) et Q37e)). Prendre $K = 8$ donne une erreur inférieure à $\frac{e}{9!} < 10^{-5}$, largement
 ientfélericeaulrceuàl dlae lparéscoimsiomnevsieséfeai:tlceotmesmtedeensiQgn3e7hes)t, ednonmcefittaabnlet $k$ ta$!$ nàt jqouuer $\vert$ p $h$ a $($ r $m$ u$)$ n $\vert$ edmépualstsipelciceatttieoner.reur,
 

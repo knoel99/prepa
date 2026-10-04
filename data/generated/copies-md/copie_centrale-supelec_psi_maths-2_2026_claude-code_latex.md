@@ -117,12 +117,12 @@ il existe $M_{1} \geqslant 0$ tel que $\vert(1 + t)^{\beta}f(t)\vert \leqslant M
 
 $\forall t \in [0,1[, \vert h(t)\vert \leqslant \frac{M_{1}}{(1 - t)^{-\alpha}}.$
 
-Comme $\alpha > -1$, on a $-\alpha < 1$, et Q2 (avec $a = 1$ et $\delta = -\alpha$) assure la convergence de $\int^{1}_{0}(1 - t)^{\alpha}dt$.
-Par comparaison de fonctions positives, $\int^{1}_{0} \vert h\vert$ c $o_{\alpha}$ nverge.
+Comme $\alpha > -1$, on a $-\alpha < 1$, et Q2 (avec $a = 1$ et $\delta = -\alpha$) assure la convergence de $\int_{0}^{1}(1 - t)^{\alpha}dt$.
+Par comparaison de fonctions positives, $\int_{0}^{1} \vert h\vert$ c $o_{\alpha}$ nverge.
 
 Au voisinage de $-1$. De même, $t \mapsto (1 - t) f(t)$ est continue sur $[-1,0]$ donc bornée par un
-$M \geqslant 0$, d' $o_{\beta}$ ù $\vert h(t)\vert \leqslant M_{2}(1+t)^{\beta}$ sur $]-1,0]$. Le changement de variable $u = -t$ ramène $\int^{0}_{-1}(1+t)^{\beta}dt$
-à $\int^{2 1}_{0}(1 - u) du$, convergente par Q2 puisque $-\beta < 1$. Donc $\int^{0}_{-1} \vert h\vert$ converge.
+$M_{2} \geqslant 0$, d' $o_{\beta}$ ù $\vert h(t)\vert \leqslant M_{2}(1+t)^{\beta}$ sur $]-1,0]$. Le changement de variable $u = -t$ ramène $\int_{-1}^{0}(1+t)^{\beta}dt$
+à $\int_{0}^{1}(1 - u) du$, convergente par Q2 puisque $-\beta < 1$. Donc $\int_{-1}^{0} \vert h\vert$ converge.
 
 Ainsi $h$ est intégrable sur $] - 1,1[$ ; la convergence absolue entraînant la convergence, $\int_{-1}^{1}(1 -$
 
@@ -160,7 +160,7 @@ Caractère défini. Supposons $\langle P,P\rangle = 0$ et soit $[c,d] \subset] -
 positive sur $] - 1,1[$,
 $0 \leqslant \int_{c}^{d} w(t)P(t)^{2}dt \leqslant \int_{-1}^{1} w(t)P(t)^{2}dt = 0,$
 
-donc $\int^{d}_{c} w(t)P(t)^{2}dt = 0$. Or $t \mapsto w(t)P(t)^{2}$ est continue et positive sur le segment $[c,d]$ : elle y est
+donc $\int_{c}^{d} w(t)P(t)^{2}dt = 0$. Or $t \mapsto w(t)P(t)^{2}$ est continue et positive sur le segment $[c,d]$ : elle y est
 donc identiquement nulle. Comme $w(t) > 0$ sur $] - 1,1[$, on en déduit $P(t) = 0$ pour tout $t \in [c,d]$.
 Ceci valant pour tout segment $[c,d] \subset]-1,1[$, le polynôme $P$ admet une infinité de racines : $P = 0$.
 L'application $\langle\cdot,\cdot\rangle$ est donc une forme bilinéaire symétrique définie positive sur $\mathbb{R}[X]$ :
@@ -394,7 +394,7 @@ tue celles d'indice $\geqslant k + 1$.
 
 **Rédaction.** Soit $k \in \{1,...,n\}$ et $Q \in \mathbb{R}_{k-1}[X]^{\perp}$ (orthogonal pris dans $E$) avec $deg Q = k$.
 Comme $deg Q = k \leqslant n$, on a $Q \in \mathbb{R}_{k}[X]$, donc d'après $(i)$, $Q \in Vect(P_{0},...,P_{k})$ : il existe
-$(\lambda_{0},...,\lambda_{k}) \in \mathbb{R}^{k+1}$ tel que $Q = \sum^{k}_{j=0} \lambda_{j}P_{j}$.
+$(\lambda_{0},...,\lambda_{k}) \in \mathbb{R}^{k+1}$ tel que $Q = \sum_{j=0}^{k} \lambda_{j}P_{j}$.
 
 La famille $(P_{0},...,P_{k})$ étant orthonormale, $\lambda_{j} = \langle Q,P_{j}\rangle$ pour tout $j$. Or, pour $j \in \{0,...,k-1\}$,
 on a $deg P_{j} = j \leqslant k - 1$ (Q11), donc $P_{j} \in \mathbb{R}_{k-1}[X]$, et comme $Q \in \mathbb{R}_{k-1}[X]^{\perp}$, $\lambda_{j} = \langle Q,P_{j}\rangle = 0$.
@@ -506,7 +506,7 @@ intermédiaires il y garde un signe constant. Le produit $P_{k}S = S^{2} \times 
 étant continue sur l'intervalle $] - 1,1[$ et ne s'y annulant pas, elle y garde un signe constant strict
 d'après le théorème des valeurs intermédiaires.
 Supposons $m \geqslant 1$. Par définition de $\mathcal{R}$, les racines de $P_{k}$ appartenant à $]-1,1[$ sont exactement
-$x_{1},...,x_{m}$, répétées selon leur multiplicité. Donc $S = \prod^{m}_{i=1}(X -x_{i})$ divise $P_{k}$ dans $\mathbb{R}[X]$ et il existe
+$x_{1},...,x_{m}$, répétées selon leur multiplicité. Donc $S = \prod_{i=1}^{m}(X -x_{i})$ divise $P_{k}$ dans $\mathbb{R}[X]$ et il existe
 $T \in \mathbb{R}[X]$ tel que
 $P_{k} = S T,$
 
@@ -545,12 +545,11 @@ négatif, c'est celui de $T$.
 ne peut être nulle. On reprend l'argument de segment déjà utilisé en Q4.
 
 **Rédaction.** Notons $\epsilon \in \{-1,+1\}$ le signe constant de $T$ sur $] - 1,1[$ (Q17) et $\varphi(t) =$
-$\epsilon w(t)P_{k}(t)S(t) = \epsilon w(t)S(t) T(t)$, où $w(t) = (1 - t)^{\alpha}(1 + t)^{\beta} > 0$. Alors $\varphi$ est continue et positive
-sur $] - 1,1[$, et $\epsilon\langle P_{k},S\rangle = \int^{2 1}_{-1} \varphi(t)dt$, intégrale convergente d'après Q3.
+$\epsilon w(t)P_{k}(t)S(t) = \epsilon w(t)S(t)^{2}T(t)$, où $w(t) = (1 - t)^{\alpha}(1 + t)^{\beta} > 0$. Alors $\varphi$ est continue et positive
+sur $] - 1,1[$, et $\epsilon\langle P_{k},S\rangle = \int_{-1}^{1} \varphi(t)dt$, intégrale convergente d'après Q3.
 
-Supposons par l'absurde $\langle P ,S\rangle = 0$. Pour tout segment $[c,d] \subset]-1,1[$, la positivité de $\varphi$ donne
-$0 \leqslant \int^{d}_{c} \varphi \leqslant \int^{1}_{-1} \varphi = 0$, donc $\int^{k d}_{c}\varphi = 0$ ; comme $\varphi$ est continue et positive sur le segment $[c,d]$, elle y
-
+Supposons par l'absurde $\langle P_{k},S\rangle = 0$. Pour tout segment $[c,d] \subset]-1,1[$, la positivité de $\varphi$ donne
+$0 \leqslant \int_{c}^{d} \varphi \leqslant \int_{-1}^{1} \varphi = 0$, donc $\int_{c}^{d} \varphi = 0$ ; comme $\varphi$ est continue et positive sur le segment $[c,d]$, elle y
 est identiquement nulle. Ceci valant pour tout tel segment, $\varphi \equiv 0$ sur $]-1,1[$, donc, $w$ ne s'annulant
 pas, $P_{k}(t)S(t) = 0$ pour tout $t \in] - 1,1[$. Le polynôme $P_{k}S$ aurait alors une infinité de racines :
 $P_{k}S = 0$, donc $P_{k} = 0$ ( $\mathbb{R}[X]$ est intègre et $S /= 0$), ce qui contredit $deg P_{k} = k \geqslant 1$.
@@ -580,7 +579,7 @@ Autrement dit : toutes les racines de $P_{k}$ sont réelles et appartiennent à 
 $k$ en comptant les multiplicités. $\square$
 
 **Remarque.** On peut préciser que ces racines sont simples. Soient en effet $y_{1},...,y_{r}$ les racines
-distinctes de $P_{k}$ dans $] - 1,1[$ dont la multiplicité est impaire, et $U = \prod^{r}_{i=1}(X - y_{i})$ (avec $U = 1$ si
+distinctes de $P_{k}$ dans $] - 1,1[$ dont la multiplicité est impaire, et $U = \prod_{i=1}^{r}(X - y_{i})$ (avec $U = 1$ si
 $r = 0$). Alors $P_{k} = U V$ où $V$ garde un signe constant sur $] - 1,1[$ : ses racines dans cet intervalle
 sont toutes de multiplicité paire, et les facteurs restants n'y ont pas de racine. Le raisonnement de
 Q17 et Q18, appliqué à $U$ au lieu de $S$, donne $\langle P_{k},U\rangle =/ 0$, donc $r \geqslant k$ par Q12. Comme $r$ est un
@@ -695,8 +694,8 @@ Pour $i \in \{0,...,p\}$ on a $\alpha + k - i = (\alpha + k - p) + (p - i)$ et $
 permet de factoriser :
 
 $(p) \alpha+k-p \beta+k-p$
-$\forall p \in \{0,...,k\}, g (x) = (1 - x) (1 + x) h_{p}(x),$
-avec $h_{p}(x) = p!\sum_{i=0}^{k p}(-1)^{i}B_{i}^{\alpha+k}B_{p-i}^{\beta+k}(1 - x)^{p-i}(1 + x)^{i}$
+$\forall p \in \{0,...,k\}, g_{k} (x) = (1 - x) (1 + x) h_{p}(x),$
+avec $h_{p}(x) = p!\sum_{i=0}^{p}(-1)^{i}B_{i}^{\alpha+k}B_{p-i}^{\beta+k}(1 - x)^{p-i}(1 + x)^{i}$
 
 où $h_{p}$ est une fonction polynomiale de degré au plus $p$. En particulier, pour $p = k$ :
 
@@ -729,12 +728,16 @@ $J_{k}(x) = \frac{1}{2^{k}} \sum_{i=0}^{k}(-1)^{k+i}B_{i}^{\alpha+k}B_{k-i}^{\be
 Or $(-1)^{k+i} = (-1)^{k-i}$ (les entiers $k + i$ et $k - i$ ont même parité), donc $(-1)^{k+i}(1 - x)^{k-i} =$
 $\bigl( - (1 - x)\bigr)^{k-i} = (x - 1)^{k-i}$. Ainsi
 
-$J_{k}(x) = \frac{1}{2^{k}} \sum_{i i=0}^{k \alpha+k}B B_{k-i}^{\beta+k}(x - 1)^{k-i}(x + 1)^{i}.$
+$k$
+$J_{k}(x) = \frac{1}{2^{k}} \sum_{i}^{\alpha+k}B B_{k-i}^{\beta+k}(x - 1)^{k-i}(x + 1)^{i}.$
 
+$i=0$
 Le changement d'indice $i \mapsto k - i$ (bijection de $\{0,...,k\}$ sur lui-même) donne enfin
 
-$\forall x \in] - 1,1[, J_{k}(x) = \frac{1}{2^{k}} \sum_{k-i i=0}^{k k+\alpha}B B_{i}^{k+\beta} (x - 1)^{i}(x + 1)^{k-i}$
+$k$
+$\forall x \in] - 1,1[, J_{k}(x) = \frac{1}{2^{k}} \sum_{k-i}^{k+\alpha}B B_{i}^{k+\beta} (x - 1)^{i}(x + 1)^{k-i}$
 
+$i=0$
 $\square$
 
 $R_{1}e_{+}m_{\beta}$ **arque.** $\bigr]$ La fo $\bigl[$ rmule reste valable pou $\bigr]$ r $k = 0$ et $k = 1$ : pour $k = 1$ elle donne $\frac{1}{2}\bigl[B_{1}^{1+\alpha}(x + 1) +$
@@ -757,12 +760,14 @@ pas nul pour conclure au degré.
 **Rédaction.** Caractère polynomial et degré. Pour chaque $i \in \{0,...,k\}$, la fonction $x \mapsto (x -$
 $1)^{i}(x + 1)^{k-i}$ est polynomiale de degré $i + (k - i) = k$ et de coefficient dominant $1$. Donc, d'après
 Q23, $J_{k}$ coïncide sur $] - 1,1[$ avec une fonction polynomiale de degré au plus $k$, dont le coefficient
-de $X^{k}$ vaut
-$\lambda_{k} = \frac{1}{2^{k}} \sum_{k-i i=0}^{k k+\alpha}B B_{i}^{k+\beta}.$
+de $X^{k}$ vaut $k$
+$\lambda_{k} = \frac{1}{2^{k}} \sum_{k-i}^{k+\alpha}B B_{i}^{k+\beta}.$
+
+$i=0$
 
 Application de Vandermonde généralisée. On applique la formule admise avec $s = k + \alpha$ et
 $t = k + \beta$ ; l'hypothèse $k \leqslant s + t$ s'écrit $k \leqslant 2k + \alpha + \beta$, c'est-à-dire $k + \alpha + \beta \geqslant 0$, ce qui est vrai
-pour $k \geqslant 2$ puisque $\alpha + \beta > -2$. Alors $\sum^{k}_{i=0} B_{k-i}^{s}B_{i}^{t} = B_{k}^{s+t}$ et
+pour $k \geqslant 2$ puisque $\alpha + \beta > -2$. Alors $\sum_{i=0}^{k} B_{k-i}^{s}B_{i}^{t} = B_{k}^{s+t}$ et
 
 $\lambda_{k} = \frac{B_{k}}{2^{k}}^{2k+\alpha+\beta} = \frac{1}{2^{k} k!} \prod_{r=0}^{k-1}\bigl(2k + \alpha + \beta - r\bigr).$
 
@@ -794,12 +799,12 @@ bord tend vers $0$ parce que les exposants du poids ont été augmentés d'une u
 **Rédaction.** Soient $k \in \{1,...,n\}$ et $i \in \{0,...,k - 1\}$.
 
 $-1 (k-1)$
-Remarque préalable sur l'énoncé. Pour $i = 0$, la seconde intégrale s'écrit $\int^{1}_{-1} x g_{k} (x)dx$ ; or
+Remarque préalable sur l'énoncé. Pour $i = 0$, la seconde intégrale s'écrit $\int_{-1}^{1} x g_{k} (x)dx$ ; or
 $(k-1) (0)$
 $g_{k}$ ne s'annule pas en $0$ en général (pour $k = 1$, $g_{1} (0) = 1$), de sorte que l'intégrande est
 équivalent à $c/x$ en $0$ avec $c /= 0$ : cette intégrale diverge. Le facteur $-i$ qui la multiplie étant nul,
 $(k)$
-on traite le cas $i = 0$ séparément, où l'identité annoncée se réduit à $\int^{1}_{-1} g_{k} = 0$.
+on traite le cas $i = 0$ séparément, où l'identité annoncée se réduit à $\int_{-1}^{1} g_{k} = 0$.
 
 Convergence. D'après Q22 avec $p = k$ puis $p = k - 1$ :
 
@@ -808,12 +813,12 @@ $g_{k} (x) = (1 - x) (1 + x) h_{k}(x), g_{k} (x) = (1 - x) (1 + x) h_{k-1}(x),$
 
 avec $h_{k},h_{k-1}$ polynomiales. Donc :
 
-• $x \mapsto x^{i}g_{k}^{(k)}(x) = (1 - x)^{\alpha}(1 + x)^{\beta}\bigl[x^{i}h (x_{i})\bigr]_{(k}e_{)}$ st du type étudié en Q3, avec $f = X^{i}h_{k}$ continue
-sur $[-1,1]$ et $\alpha,\beta > -1$ : l'intégrale $\int^{k 1}_{-1} x g_{k} (x)dx$ converge ;
+• $x \mapsto x^{i}g_{k}^{(k)}(x) = (1 - x)^{\alpha}(1 + x)^{\beta}\bigl[x^{i}h_{k}(x_{i})\bigr]_{(k}e_{)}$ st du type étudié en Q3, avec $f = X^{i}h_{k}$ continue
+sur $[-1,1]$ et $\alpha,\beta > -1$ : l'intégrale $\int_{-1}^{1} x g_{k} (x)dx$ converge ;
 
 • apvoeucr $l_{i}ie_{-}\geqslant s_{1}$ e $1_{(}x_{k}$, $p_{-}xo_{1}s_{)}\mapsto$ ant $xs^{i-}\alpha^{1}g+^{(k k}1^{-1}>^{)}(x-)1=$ et $(1\beta-+x1)^{\alpha}>^{+1}-(11+$ e $x$ t$)f^{\beta+}=^{1}\bigl[Xx^{i-1 i-1}hh_{k-1}^{k-1}(x$ c$)$ o $\bigr]$ netsintuéegasluerm $[$ e$-$ n $1$ t$,$ d $1$ u$]$ :tylp'ientdéegrQa3le,
 
-$\int^{1}_{-1} x g_{k} (x)dx$ converge.
+$\int_{-1}^{1} x g_{k} (x)dx$ converge.
 
 $i (k-1) 1$
 Intégration par parties. Soit $[u,v] \subset] - 1,1[$. Les fonctions $x \mapsto x$ et $g_{k}$ sont de classe $\mathcal{C}$ sur
@@ -844,7 +849,7 @@ séparé du cas $i = 0$ est la seule lecture cohérente.
 
 **Stratégie.** Le poids de $\langle\cdot,\cdot\rangle$ se simplifie exactement avec celui du dénominateur de $J_{k}$ : $\langle J_{k},X^{i}\rangle$
 $i (k)$
-est proportionnel à $\int^{1}_{-1} x g_{k}$ . On itère alors Q25 jusqu'à faire disparaître la puissance de $x$, et l'on
+est proportionnel à $\int_{-1}^{1} x g_{k}$ . On itère alors Q25 jusqu'à faire disparaître la puissance de $x$, et l'on
 conclut par le cas $i = 0$.
 
 **Rédaction.** Soient $k \in \{1,...,n\}$ et $i \in \{0,...,k - 1\}$. Par définition de $J_{k}$, pour $t \in] - 1,1[$,
@@ -857,10 +862,11 @@ $i i (k)$
 
 Généralisation de Q25. Pour tous $p \in \{1,...,k\}$ et $j \geqslant 1$, le même raisonnement qu'en Q25 —
 intégration par parties sur $[u,v] \subset] - 1,1[$ puis passage à la limite — donne
-$\int_{-1}^{1} x g_{k} (x)dx = -j\int_{-1 (p-1)}^{1}x g_{k} (x)dx,$ ( $\star$)
+$\int_{-1}^{1} x g_{k} (x)dx = -j \int_{-1}^{1} x g_{k} (x)dx,$ ( $\star$)
 $j (p) j-1 (p-1)$
 
-les termes de bord s'annulant car, d'après Q22, $g_{k} (x) = (1 - x)^{\alpha+k-p+1}(1 + x)^{\beta+k-p+1}h_{p-1}(x)$
+$(p-1) \alpha+k-p+1 \beta+k-p+1$
+les termes de bord s'annulant car, d'après Q22, $g_{k} (x) = (1 - x) (1 + x) h_{p-1}(x)$
 avec $\alpha+k-p+1 \geqslant \alpha+1 > 0$ et $\beta+k-p+1 \geqslant \beta+1 > 0$, et car les intégrales concernées convergent
 (même argument qu'en Q25, les exposants du poids restant $> -1$).
 Itération. Une récurrence immédiate sur $r \in \{0,...,i\}$ à partir de $(\star)$ donne
@@ -875,7 +881,7 @@ $i (k) i (k-i)$
 
 Conclusion. Comme $i \leqslant k -1$, on a $k -i \geqslant 1$, et le cas $i = 0$ de Q25 appliqué à l'ordre $k -i$ (les
 mêmes termes de bord s'annulant, l'exposant du poids valant $\alpha + i + 1 > 0$ et $\beta + i + 1 > 0$) donne
-$\int^{1}_{-1} g_{k}^{(k-i)}(x)dx = \bigl[g_{k}^{(k-i-1)}\bigr]^{1} = 0$. Donc
+$\int_{-1}^{1} g_{k}^{(k-i)}(x)dx = \bigl[g_{k}^{(k-i-1)}\bigr]^{1} = 0$. Donc
 $\frac{-1}{\forall k \in \{1,...,n\}, \forall i \in \{0,...,k - 1\}, \langle J ,X^{i}\rangle = 0}$
 
 $k$
@@ -908,7 +914,7 @@ $(J_{0},...,J_{n})$ est une famille de polynômes non nuls de degrés deux à de
 en degré, donc libre. Elle compte $n + 1$ vecteurs de $E = \mathbb{R}_{n}[X]$, espace de dimension $n + 1$ : c'est
 une base de $E$.
 Elle est orthogonale. Soient $0 \leqslant i < k \leqslant n$. Le polynôme $J_{i}$ est de degré $i \leqslant k - 1$, donc s'écrit
-$J_{i} = \sum^{k-1}_{r=0} \mu_{r}X^{r}$. Par bilinéarité et d'après Q26,
+$J_{i} = \sum_{r=0}^{k-1} \mu_{r}X^{r}$. Par bilinéarité et d'après Q26,
 
 $\langle J_{k},J_{i}\rangle = \sum_{r=0}^{k-1}\mu_{r}\langle J_{k},X^{r}\rangle = 0.$
 
@@ -1041,7 +1047,7 @@ méritent d'être écrites : c'est ce qui prouve l'appartenance à $] - 1,1[$.
 dériver $k$ fois abaisse le degré de $k$. Le coefficient dominant se lit sur le seul monôme $X^{2k}$.
 
 **Rédaction.** Soit $k \in \{0,...,n\}$. Le polynôme $(X^{2}-1)^{k}$ est de degré $2k$ et de coefficient dominant
-$1$ ; écrivons $(X^{2} - 1)^{k} = X^{2k} + \sum^{2k-1}_{r=0} c_{r}X^{r}$. La dérivation $k$-ième d'un polynôme de degré $d \geqslant k$
+$1$ ; écrivons $(X^{2} - 1)^{k} = X^{2k} + \sum_{r=0}^{2k-1} c_{r}X^{r}$. La dérivation $k$-ième d'un polynôme de degré $d \geqslant k$
 produit un polynôme de degré $d - k$ ; appliquée à $X^{2k}$ elle donne
 
 $\bigl(X^{2k}\bigr)^{(k)} = 2k(2k - 1)\cdot\cdot\cdot(2k - k + 1)X^{k} = \frac{(2k)!}{k!}X^{k},$
@@ -1085,7 +1091,7 @@ Autrement dit, $L_{k}$ est pair si $k$ est pair, impair si $k$ est impair. $\squ
 **Commentaire du correcteur.** La récurrence est indispensable : « dériver change la parité » est
 vrai mais doit être écrit une fois, et le signe $-$ issu de la dérivation de $x \mapsto -x$ est exactement ce
 qui produit le facteur $(-1)^{p}$. Vérification sur Q29 : $L_{2}$ est pair, $L_{3}$ est impair. Conséquence utile
-pour Q39 : $\int^{1}_{-1} tL_{k}(t)^{2}dt = 0$, l'intégrande étant impair.
+pour Q39 : $\int_{-1}^{1} tL_{k}(t)^{2}dt = 0$, l'intégrande étant impair.
 
 ### Q33
 
@@ -1319,15 +1325,15 @@ non normée.
 $k$
 
 **Rédaction.** Fixons $x \in [-1,1]$ et notons $R_{x}$ le rayon de convergence de la série entière
-$\sum$ to $u_{k}t_{\geqslant0}kL\in_{k}(\mathbb{N}x$.$)t^{k}$. D'après Q37 (étendue à tout $k \in \mathbb{N}$ comme l'autorise l'énoncé), $\vert L_{k}(x)\vert \leqslant 1$ pour
+$\sum_{k\geqslant0}$ tout $kL\in_{k}(\mathbb{N}x$.$)t^{k}$. D'après Q37 (étendue à tout $k \in \mathbb{N}$ comme l'autorise l'énoncé), $\vert L_{k}(x)\vert \leqslant 1$ pour
 
 qrauyeoSn $($ o $a$ idt $r$ e $r_{k}$ c$)\in$ oens $[$ vt $0$ e$,$ br $1$ go $[$ er.nncéAeel,ocoronsm $\vert$ om $Lb^{k}$ et $($ ie $x$ bn$)$ ot $rr^{k}$ n $R\vert$ e $\leqslant$ s $\geqslant$ u $r$ p $r^{k}$ érp $\leqslant$ ieouu $1$ rre:tdoluaantss $r$ u $[$ i $<0$ te$,1+\bigl($, $\infty Ld^{k}$ o$]($ n $x$ dc$)$ e $r^{k}$ l' $\bigr)e^{k}$ nseesmtbbloerdneése.réPelasrpdoésfiitniiftsio $r$ ntdelus
 
 $k x$
 $R_{x} \geqslant 1$
 
-En particulier, pour tout $t \in]-1,1[$, la série $\sum_{k} L (x)t^{k}$ converge absolument (elle est dominée par
-la série géométrique convergente $\sum\vert t\vert^{k}$) et $S(t) =\sum^{k +\infty}_{k=0} L_{k}(x)t^{k}$ est bien définie. $\square$
+En particulier, pour tout $t \in]-1,1[$, la série $\sum_{k} L_{k}(x)t^{k}$ converge absolument (elle est dominée par
+la série géométrique convergente $\sum\vert t\vert^{k}$) et $S(t) = \sum_{k=0}^{+\infty} L_{k}(x)t^{k}$ est bien définie. $\square$
 
 **Commentaire du correcteur.** Il faut citer Q37, et signaler qu'on l'utilise pour tout $k \in \mathbb{N}$ —
 ce que l'énoncé autorise explicitement en prolongeant la définition des $L_{k}$. La conclusion correcte
@@ -1431,7 +1437,7 @@ paires de $t$, ce qui redonne $L_{k}(0) = 0$ pour $k$ impair, conforme à Q32.
 
 $S(t) = (1 - 2tx + t^{2})^{-1/2}$, $x = 1_{2}$
 $2 1 k$
-somme partielle $\sum^{3}_{k=0} L_{k}(_{2})t$
+somme partielle $\sum_{k=0}^{3} L_{k}(_{2})t$
 
 $1$
 

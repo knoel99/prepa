@@ -128,7 +128,7 @@ d'une série à termes positifs, dont la somme vaut $1 - P(X = 0)$ d'après la p
 On obtient donc que $P(E_{n})$ converge, de limite $P(X = 0)$ : l'équivalence demandée en découle
 immédiatement.
 **Rédaction.** La variable $X$ est à valeurs dans $\mathbb{N}$. La série $\sum_{k\geq0} P(X = k)$ est à termes positifs
-et, par hypothèse, $\sum^{+\infty}_{k=0} P(X = k) = 1$; elle converge donc, et
+et, par hypothèse, $\sum_{k=0}^{+\infty} P(X = k) = 1$; elle converge donc, et
 
 $\sum_{k=1}^{+\infty}P(X = k) = \Bigl(\sum_{k=0}^{+\infty}P(X = k)\Bigr) - P(X = 0) = 1 - P(X = 0).$
 
@@ -168,7 +168,7 @@ probabilités composées s'applique :
 
 $P(X = k) = P(N_{1})P_{N1}(N_{2})\cdot\cdot\cdot P_{E_{k-2}}(N_{k-1})P_{E_{k-1}}(B_{k}) = \Bigl(\frac{1}{2}\Bigr)^{k-1} \times \frac{1}{2} = \Bigl(\frac{1}{2}\Bigr)^{k}.$
 
-Ag $P$ éi $($ on $X$ msi,é $=$ tpr $k$ ioq$)$ uu,re $k$ td $\in$ oue $\mathbb{N}$ t $r_{\ast}$ a $k$ i:s $\in$ on $\mathbb{N}\frac{1}{2}^{\ast}$),, $P$ d $($ o $X$ nc $=P(kX) ==p0(1) -=p0)^{k-}$ e $t^{1}$ laavelcoi $p$ d $=$ e $X^{\frac{1}{2}}$. eDste epnltuisèr $\sum^{+\infty}$ e $m^{k}e^{=}n^{1}$ t $\bigl(d^{\frac{1}{2}}$ é $\bigr)c^{k}$ ri $=$ te $1$ pa(rsélreies
+Ag $P$ éi $($ on $X$ msi,é $=$ tpr $k$ ioq$)$ uu,re $k$ td $\in$ oue $\mathbb{N}$ t $r_{\ast}$ a $k$ i:s $\in$ on $\mathbb{N}\frac{1}{2}^{\ast}$),, $P$ d $($ o $X$ nc $=P(kX) ==p0(1) -=p0)^{k-}$ e $t^{1}$ laavelcoi $p$ d $=$ e $X^{\frac{1}{2}}$. eDste epnltuisèr $\sum_{k=1}^{+\infty}$ ement $\bigl(d^{\frac{1}{2}}$ é $\bigr)c^{k}$ ri $=$ te $1$ pa(rsélreies
 
 $X \hookleftarrow\rightarrow \mathscr{G}\bigl(\frac{1}{2}\bigr).$
 
@@ -184,7 +184,7 @@ conditionnements par des événements de probabilité non nulle : le signaler co
 
 **Stratégie.** Deux voies équivalentes : la somme des $P(X = k)$, ou le préliminaire Q1.c. On donne
 les deux, la seconde préparant les parties II et III.
-**Rédaction.** D'après Q2, $\sum^{+\infty}_{k=1} P(X = k) = \sum^{+\infty}_{k=1} \bigl(\frac{1}{2}\bigr)^{k} = \frac{1/2}{1 - 1/2} = 1$. Comme $\sum^{+\infty}_{k=0} P(X =$
+**Rédaction.** D'après Q2, $\sum_{k=1}^{+\infty} P(X = k) = \sum_{k=1}^{+\infty} \bigl(\frac{1}{2}\bigr)^{k} = \frac{1/2}{1 - 1/2} = 1$. Comme $\sum_{k=0}^{+\infty} P(X =$
 
 $k) = 1$, il reste
 $P(X = 0) = 0.$
@@ -444,8 +444,8 @@ Le tirage étant uniforme, on en déduit, pour tout $k \in \mathbb{N}^{\ast}$,
 $P_{E_{k-1}}(N_{k}) = \frac{1 + (k - 1)c}{2 + (k - 1)c} > 0.$
 
 Tous les $P(E_{k})$ sont donc strictement positifs, et la formule des probabilités composées appliquée à
-$E_{n} = \bigcap^{n}_{k=1} N_{k}$ donne
-$P(E_{n}) = \prod_{k=1}^{n} \frac{1 + (k - 1)c}{2 + (k - 1)c} \prod_{k=0}^{n-1 k =k-1}= \frac{1 + kc}{2 + kc},$
+$E_{n} = \bigcap_{k=1}^{n} N_{k}$ donne $n_{-1}$
+$P(E_{n}) = \prod_{k=1}^{n} \frac{1 + (k - 1)c}{2 + (k - 1)c} \prod_{k=0}^{k =k-1}= \frac{1 + kc}{2 + kc},$
 $\prime$
 
 soit
@@ -657,8 +657,8 @@ logarithme est licite : $P(E_{n}) > 0$ et $1 + kc > 0$.
 
 **Stratégie.** Série à termes positifs, équivalent en $\frac{1}{ck}$, comparaison à la série harmonique : divergence, donc $S_{n} \rightarrow +\infty$ et $P(E_{n}\Bigl() = e^{-Sn} \Bigr)\rightarrow 0$.
 
-**Rédaction.** Posons $t = ln 1 + \frac{1}{1+kc}$ pour $k \in \mathbb{N}$, de sorte que $S_{n} = \sum^{n-1}_{k=0} t_{k}$. Comme $\frac{1}{1+kc} > 0$,
-on a $t_{k} > 0$ : la série $\sum^{k}_{k\geq0} t_{k}$ est à termes strictement positifs.
+**Rédaction.** Posons $t = ln 1 + \frac{1}{1+kc}$ pour $k \in \mathbb{N}$, de sorte que $S_{n} = \sum_{k=0}^{n-1} t_{k}$. Comme $\frac{1}{1+kc} > 0$,
+on a $t_{k} > 0$ : la série $\sum_{k\geq0}^{k} t_{k}$ est à termes strictement positifs.
 
 Quand $k \rightarrow +\infty$, $\frac{1}{1+kc} \rightarrow 0$, donc par Q6.c.i
 
@@ -668,8 +668,8 @@ De plus $\frac{1/(1 + kc)}{1/(ck)} = \frac{ck}{1 + ck} -_{k}-_{\rightarrow}-_{+}
 
 $t_{k} k_{\rightarrow}\sim_{+\infty} \frac{1}{c} \cdot \frac{1}{k}.$
 
-La série $\sum_{k\geq1} \frac{1}{k}$ est la série de Riemann d'exposant $1$ : elle diverge, d $\sum_{k\geq0 k}$ onc $k_{\geq1} \frac{1}{ck}$ diverge aussi
-( $c > 0$). Par le théorème de comparaison des séries à termes positifs, $\sum t$ diverge. Ses sommes
+La série $\sum_{k\geq1} \frac{1}{k}$ est la série de Riemann d'exposant $1$ : elle diverge, donc $\sum_{k\geq1} \frac{1}{ck}$ diverge aussi
+( $c > 0$). Par le théorème de comparaison des séries à termes positifs, $\sum_{k\geq0} t_{k}$ diverge. Ses sommes
 partielles étant croissantes (termes positifs) et non majorées,
 
 $S_{n} -_{n}-_{\rightarrow}--_{+}-_{\infty}\rightarrow +\infty.$
@@ -795,8 +795,8 @@ $\frac{\pi}{2} - \frac{4}{\pi} \sum_{p\geq0} \frac{cos\bigl((2p + 1)x\bigr)}{(2p
 $\square$
 
 défin **C** it **om** $a$ **m** co **e** m **nt** m **ai** e **re** la **d** v **u** ale **c** u **o** r **rr** m **e** o **c** y **t** e **e** n **u** n **r** e**.** eLteppoosient $S$ à $($ s $f$ u$)$ r $($ v $t)$ ei $=$ lle $a$ r es $+$ t la conv $\bigl($ e $a$ nt $c$ i $o$ o $s$ n $(k$: $\omega$ le $t)$ p $+$ ro $b$ gra $si$ m $n$ m $(k$ e $\omega$ d $t)$ e $\bigr)$ T—PCil
-$0 n 0 \sum_{0}^{n}_{k=1} k k$
-n'y a donc pas de $a_{0}/2$ dans la somme. Avec la convention « $a /2$ » d'autres ouvrages, on obtiendrait
+$0 n 0 \sum_{k=1}^{n} k k$
+n'y a donc pas de $a_{0}/2$ dans la somme. Avec la convention « $a_{0}/2$ » d'autres ouvrages, on obtiendrait
 $a_{0} = \pi$ ; le développement final serait le même, mais mélanger les deux conventions fait une erreur
 d'un facteur $2$ sur le terme constant, et donc une valeur fausse pour $S$ en Q16.a. L'annulation des
 $b_{n}$ doit être justifiée par la parité, pas par un calcul.
@@ -937,12 +937,12 @@ $\square$
 
 **Commentaire du correcteur.** La convergence et le calcul se font d'un seul geste ici, mais il
 faut écrire la limite : « l'intégrale converge » n'est pas un préalable qu'on suppose, c'est la conclusion
-de l'existence de cette limite. Cas particulier utile plus loin : $x = 0$ donne $\int^{+\infty}_{0} e^{-kt}dt = \frac{1}{k}$.
+de l'existence de cette limite. Cas particulier utile plus loin : $x = 0$ donne $\int_{0}^{+\infty} e^{-kt}dt = \frac{1}{k}$.
 
 **Question Q17.b)**
 
 **Stratégie.** Fonction positive : théorème de comparaison. L'inégalité $ln(1 + u) \leq u$ ramène à
-l'intégrale de référence $\int^{+\infty}_{0} e^{-t}dt$.
+l'intégrale de référence $\int_{0}^{+\infty} e^{-t}dt$.
 
 cont **R** in **é** u **d** e **a** s, **ct** l' **i** a **o** r **n** gu**.** mLaenftodnuctiloonga $g$ rit$:$ h $t$ m $\mapsto$ e ét $ln$ an $\bigl(1$ t $+>e1^{-}>^{t}\bigr)0$ e)stetcopnotsiintiuvee,scuarr $[10,++e\infty_{-}[_{t} \geq$ (co $1$ m. posée de fonctions
 
@@ -953,7 +953,7 @@ Avec $u = e^{-t} \geq 0$, il vient
 
 $0 \leq ln\bigl(1 + e^{-t}\bigr) \leq e^{-t} (t \geq 0).$
 
-Or $\int^{+\infty}_{0} e^{-t} dt$ converge (intégrale de référence, ou Q17.a avec $k = 1$, $x = 0$). Par le théorème de
+Or $\int_{0}^{+\infty} e^{-t} dt$ converge (intégrale de référence, ou Q17.a avec $k = 1$, $x = 0$). Par le théorème de
 comparaison des intégrales de fonctions continues positives,
 
 $\int_{0}^{+\infty} ln\bigl(1 + e^{-t}\bigr)dt$ converge.
@@ -972,7 +972,8 @@ on réorganise pour obtenir la forme imposée.
 **Rédaction.** Soient $n \in \mathbb{N}^{\ast}$ et $t \in \mathbb{R}_{+}$. Posons $q = -e^{-t}$. Comme $e^{-t} \in]0,1]$, on a $q \in [-1,0[$,
 donc $q /= 1$ et la formule de la somme géométrique s'applique :
 
-$\sum_{k=1}^{n}(-1)^{k}e^{-kt} = \sum_{k=1}^{n k}q = q \frac{1 - q^{n}}{1 - q} = \frac{-e^{-t} \bigl(1 - (-1)^{n}e^{-nt}\bigr)}{1 + e^{-t}}.$
+$\sum_{k=1}^{n}(-1)^{k}e^{-kt} = \sum_{k=1}^{k}q = q \frac{1 - q^{n}}{1 - q} = \frac{-e^{-t} \bigl(1 - (-1)^{n}e^{-nt}\bigr)}{1 + e^{-t}}.$
+$n$
 
 En développant le numérateur :
 
@@ -1000,14 +1001,15 @@ des trois intégrales converge, pour pouvoir utiliser la linéarité de l'intég
 ensuite explicitement les deux premières.
 **Rédaction.** Fixons $x \in \mathbb{R}_{+}$ et $n \in \mathbb{N}^{\ast}$. Chacune des fonctions apparaissant dans l'égalité de
 Q18.a est continue sur $[x,+\infty[$, et :
-— pour $1 \leq k \leq n$, $\int_{-t}^{+\infty}_{x} e^{-kt}dt$ converge et vaut $\frac{e^{-kx}}{k}$ (Q17.a);
-— $0 \leq \frac{e^{-t}}{1 + e^{-t}} \leq e$ et $0 \leq \frac{e^{-(n+1)t}}{1 + e^{-t}} \leq e^{-(n+1)t}$ (car $1 + e^{-t} \geq 1$), et les intégrales majo-
+— pour $1 \leq k \leq n$, $\int_{x}^{+\infty} e^{-kt}dt$ converge et vaut $\frac{e^{-kx}}{k}$ (Q17.a);
+— $0 \leq \frac{e^{-t}}{1 + e^{-t}} \leq e^{-t}$ et $0 \leq \frac{e^{-(n+1)t}}{1 + e^{-t}} \leq e^{-(n+1)t}$ (car $1 + e^{-t} \geq 1$), et les intégrales majo-
 
 rantes convergent (Q17.a) : par comparaison de fonctions continues positives, ces deux intégrales
 convergent.
 La linéarité de l'intégrale généralisée s'applique donc. En intégrant l'égalité de Q18.a sur $[x,+\infty[$ :
 
-$\sum_{k=1}^{n}(-1)^{k}\frac{e^{-kx}}{k} = -\int_{x}^{+\infty} \frac{e^{-t}}{1 + e^{-t}} dt - (-1)\int_{x}^{+\infty n+1} \frac{e^{-(n+1)t}}{1 + e^{-t}} dt.$ ( $\ast$)
+$\sum_{k=1}^{n}(-1) \frac{e^{-kx}}{k} = -\int_{x}^{+\infty} \frac{e^{-t}}{1 + e^{-t}} dt - (-1)\int_{x}^{n+1} \frac{e^{-(n+1)t}}{1 + e^{-t}} dt.$ ( $\ast$)
+$k +\infty$
 
 Le membre de gauche vaut $-h_{n}(x)$, puisque
 
@@ -1022,7 +1024,7 @@ car $e^{-A} \rightarrow 0$ et $ln$ est continue en $1$.
 
 En reportant dans $(\ast)$ et en multipliant par $-1$ :
 
-$\forall x \in \mathbb{R}_{+}, h_{n}(x) = ln\bigl(1 + e^{-x}\bigr) + (-1)\int_{x}^{+\infty n+1} \frac{e^{-(n+1)t}}{1 + e^{-t}} dt.$
+$\forall x \in \mathbb{R}_{+}, h_{n}(x) = ln\bigl(1 + e^{-x}\bigr) + (-1)\int_{x}^{n+1}^{+\infty} \frac{e^{-(n+1)t}}{1 + e^{-t}} dt.$
 
 $\square$
 
@@ -1060,18 +1062,18 @@ faut dire. L'hypothèse $x \geq 0$ sert deux fois — sans elle, $e^{-(n+1)x} \l
 
 **Question Q18.d)**
 
-**Stratégie.** On intègre l'inégalité de Q18.c sur $[0,+\infty[$, après avoir calculé $\int^{+\infty}_{0} h_{n}$ à l'aide de
+**Stratégie.** On intègre l'inégalité de Q18.c sur $[0,+\infty[$, après avoir calculé $\int_{0}^{+\infty} h_{n}$ à l'aide de
 Q17.a. L'inégalité triangulaire intégrale conclut.
-**Rédaction.** Calcul de $\int^{+\infty}_{0} h_{n}$. $h_{n}$ est une combinaison linéaire finie des fonctions $x \mapsto e^{-kx}$,
+**Rédaction.** Calcul de $\int_{0}^{+\infty} h_{n}$. $h_{n}$ est une combinaison linéaire finie des fonctions $x \mapsto e^{-kx}$,
 $1 \leq k \leq n$, dont les intégrales sur $[0,+\infty[$ convergent (Q17.a avec $x = 0$) et valent $\frac{1}{k}$. Par linéarité,
-$\int^{+\infty}_{0} h_{n}(x)dx$ converge et
+$\int_{0}^{+\infty} h_{n}(x)dx$ converge et
 
 $\int_{0}^{+\infty} h_{n}(x)dx = \sum_{k=1}^{n} \frac{(-1)^{k-1}}{k} \times \frac{1}{k} = \sum_{k=1}^{n} \frac{(-1)^{k-1}}{k^{2}}.$
 
 Intégrabilité de la différence. Posons $\psi_{n}(x) = ln(1 + e^{-x}) - h_{n}(x)$, continue sur $[0,+\infty[$. D'après
-ciQno1tné8vg.ecrr,agl $\vert$ ee $\psi s^{n}$: $\int^{+\infty}($ l $x$'i$)$ n $\vert$ té $\leq l$ g $n$ r $(a^{\frac{e^{-nx}}{n}}1$ le $+$ d $e$, $e_{-}d_{x}\psi$ o$)n_{n}d$ t $x$ e,ls'tcinoatnbévgseorralguleemnsteuenrtd $[$'c $0$ ao$,$ pn $+$ rvè $\infty$ esrQg $[$ ec1no7tn.ebv,,edreogtne $\int^{+\infty}$ c(Qco1n7 $h$ v.aer)cg;oenpnvateerr.gcPoenamrtp)lai:nraéiasrointé, ( $\int^{+\infty}l^{0}$ es d $\vert$ e $\psi u^{n}$ x $\vert$
+ciQno1tné8vg.ecrr,agl $\vert$ ee $\psi s^{n}$: $\int_{0}^{+\infty}($ l $x$'i$)$ n $\vert$ té $\leq l$ g $n$ r $(a^{\frac{e^{-nx}}{n}}1$ le $+$ d $e$, $e_{-}d_{x}\psi$ o$)n_{n}d$ t $x$ e,ls'tcinoatnbévgseorralguleemnsteuenrtd $[$'c $0$ ao$,$ pn $+$ rvè $\infty$ esrQg $[$ ec1no7tn.ebv,,edreogtne $\int_{0}^{+\infty}$ c(Qco1n7 $h$ v.aer)cg;oenpnvateerr.gcPoenamrtp)lai:nraéiasrointé, ( $\int_{0}^{+\infty}$ les d $\vert$ e $\psi u^{n}$ x $\vert$
 
-$0 0 n$
+$n$
 
 $\int_{0}^{+\infty} \psi_{n}(x)dx = \int_{0}^{+\infty} ln\bigl(1 + e^{-x}\bigr)dx - \sum_{k=1}^{n} \frac{(-1)^{k-1}}{k^{2}}.$
 
@@ -1083,10 +1085,10 @@ soit
 $\forall n \in \mathbb{N}^{\ast}, \vert\int_{0}^{+\infty} ln\bigl(1 + e^{-x}\bigr)dx - \sum_{k=1}^{n} \frac{(-1)^{k-1}}{k^{2}}\vert \leq \frac{1}{n^{2}}.$
 
 $\square$
-**Commentaire du correcteur.** Le calcul $\int^{+\infty}_{0} h_{n}$ fait apparaître le carré $\frac{1}{k^{2}}$ : un facteur $\frac{1}{k}$ vient
+**Commentaire du correcteur.** Le calcul $\int_{0}^{+\infty} h_{n}$ fait apparaître le carré $\frac{1}{k^{2}}$ : un facteur $\frac{1}{k}$ vient
 du coefficient de $h_{n}$, l'autre de l'intégration de $e^{-kx}$. C'est là que la série $T$ de la partie I fait son
 apparition. Deux justifications à ne pas sauter : la convergence absolue de $\int \psi_{n}$ (sans quoi l'inégalité
-triangulaire intégrale ne s'applique pas) et le fait que $\int^{+\infty}_{0} \frac{e^{-nx}}{n}dx = \frac{1}{n^{2}}$, et non $\frac{1}{n}$.
+triangulaire intégrale ne s'applique pas) et le fait que $\int_{0}^{+\infty} \frac{e^{-nx}}{n}dx = \frac{1}{n^{2}}$, et non $\frac{1}{n}$.
 
 $ln(1 + e^{-x})$
 $0.6 h_{1}(x) = e^{-x}$
@@ -1108,7 +1110,7 @@ qui remplace, ici, tout théorème d'interversion.
 
 **Stratégie.** On fait tendre $n$ vers $+\infty$ dans Q18.d : la somme partielle tend vers $T$, calculée en
 Q16.c, et la majoration tend vers $0$.
-**Rédaction.** Notons $I = \int^{+\infty}_{0} ln(1 + e^{-x})dx$, qui existe d'après Q17.b, et $T_{n} = \sum^{n}_{k=1} \frac{(-1)^{k-1}}{k^{2}}$.
+**Rédaction.** Notons $I = \int_{0}^{+\infty} ln(1 + e^{-x})dx$, qui existe d'après Q17.b, et $T_{n} = \sum_{k=1}^{n} \frac{(-1)^{k-1}}{k^{2}}$.
 
 D'après Q18.d,
 $\forall n \in \mathbb{N}^{\ast}, \vert I - T_{n}\vert \leq \frac{1}{n^{2}}.$
@@ -1122,7 +1124,7 @@ $\square$
 
 **Commentaire du correcteur.** L'énoncé renvoie « aux résultats de différentes questions » : ce
 sont Q16.c (valeur de $T$), Q17.b (existence de $I$) et Q18.d (la majoration). Contrôle de vraisemblance :
-$I \leq \int^{+\infty}_{0} e^{-x}dx = 1$ (Q17.b) et $\pi^{2}/12 \approx 0,82$ : c'est compatible.
+$I \leq \int_{0}^{+\infty} e^{-x}dx = 1$ (Q17.b) et $\pi^{2}/12 \approx 0,82$ : c'est compatible.
 
 **Question Q19**
 
@@ -1134,10 +1136,10 @@ un intervalle quelconque : on travaille donc sur le segment $[0,A]$, puis on fai
 
 $G(x) \leq xe^{-x}$ car $1 + e^{-x} \geq 1$. Par croissances comparées, $xe^{-x} = xe^{-x/2} \cdot e^{-x/2} x_{\rightarrow}=_{+\infty} o\bigl(e^{-x/2}\bigr)$, et
 
-$\int^{+\infty}_{0} e^{-x/2}dx$ converge (Q17.a en adaptant, ou intégrale de référence $\int^{+\infty}_{0} e dx$ avec $\alpha = \frac{1}{2} > 0$).
-Par comparaison de fonctions continues positives, $\int^{+\infty}_{0} xe^{-x}dx$ converge, pu $\int_{-x}^{-\alpha x +\infty}$ is $0 G$ converge.
+$\int_{0}^{+\infty} e^{-x/2}dx$ converge (Q17.a en adaptant, ou intégrale de référence $\int_{0}^{+\infty} e^{-\alpha x}dx$ avec $\alpha = \frac{1}{2} > 0$).
+Par comparaison de fonctions continues positives, $\int_{0}^{+\infty} xe^{-x}dx$ converge, puis $\int_{0}^{+\infty} G$ converge.
 
-Intégration par parties sur un segment. Posons $u(x) = x$ et $v(x) = -ln(1 + e )$ : $u$ et $v$ sont de
+Intégration par parties sur un segment. Posons $u(x) = x$ et $v(x) = -ln(1 + e^{-x})$ : $u$ et $v$ sont de
 
 classe $\mathscr{C}^{1}$ sur $[0,A]$, avec $u^{\prime}(x) = 1$ et $v^{\prime}(x) = \frac{e^{-x}}{1 + e^{-x}}$ (Q18.b). Donc, pour $A > 0$,
 
@@ -1145,7 +1147,7 @@ $\int_{0}^{A} \frac{xe^{-x}}{1 + e^{-x}} dx = \Bigl[-xln\bigl(1 + e^{-x}\bigr)\B
 
 $A$ Pa $l$ s $n$ s $\bigl($ a $1$ g $+$ e à $e-$ l $A$ a $\bigr)$ li $\leq$ mi $A$ te $e$.$-$ D $A$'u$-_{A}-n_{\rightarrow}-$ e$-_{+}$ p$-_{\infty}\rightarrow$ art $0$, $0$ pa $\leq$ r c $l$ r $n$ o $\bigl($ i $1$ ss $+$ an $ec^{-}$ e $s^{A}\bigr)$ co $\leq$ mp $ea^{-}r^{A}$ ées(i:nélegaclriotéchéettabtelinedevnerQs1 $0$ 7..bD)',aduotrnecp $0$ ar $\leq$ t,
 
-$\int^{A}_{0} ln(1 + e^{-x})dx -_{A}-_{\rightarrow}--_{+}-_{\infty}\rightarrow \frac{\pi^{2}}{12}$ d'après Q18.e. Le membre de gauche converge donc, et
+$\int_{0}^{A} ln(1 + e^{-x})dx -_{A}-_{\rightarrow}--_{+}-_{\infty}\rightarrow \frac{\pi^{2}}{12}$ d'après Q18.e. Le membre de gauche converge donc, et
 
 $\int_{0}^{+\infty} \frac{xe^{-x}}{1 + e^{-x}} dx = \frac{\pi^{2}}{12}.$
 

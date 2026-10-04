@@ -257,12 +257,12 @@ $D^{k} = \bigl(OO_{n}^{n} (2OA^{n})_{k}\bigr)$
 (récurr $\bigl($ e $n_{I}$ c $e_{O}$ im $\bigr)$ médiate : $D^{k+1} = D^{k}D = \Bigl(_{On}^{On} (_{2A)}^{On}k \Bigr)\bigl(_{On}^{On} O_{2A}^{n} \bigr) = \Bigl(_{On}^{On} (_{2A)}^{On}k+1 \Bigr)$), tandis que $D^{0} =$
 
 $I_{2n} = O_{n}^{n} I_{n}^{n}$ .
-Étape 2 : polynôme en $D$. Soit $R = \sum^{d}_{k=0} r_{k}X^{k} \in \mathbb{R}[X]$. Alors
+Étape 2 : polynôme en $D$. Soit $R = \sum_{k=0}^{d} r_{k}X^{k} \in \mathbb{R}[X]$. Alors
 
-$R(D) = r_{0}I_{2n} + \sum_{k=1}^{d}r_{k}D^{k} = \bigl(rO^{0}I_{n}^{n} r_{0}I_{n} + \sum^{n d}O_{k=1} r_{k}(2A)_{k}\bigr) = \bigl(R(O0)_{n}I^{n} RO(2^{n}A)\bigr).$ ( $\star$)
+$R(D) = r_{0}I_{2n} + \sum_{k=1}^{d}r_{k}D^{k} = \bigl(rO^{0}I_{n}^{n} r_{0}I_{n} + \sum_{k=1}^{d}O^{n} r_{k}(2A)_{k}\bigr) = \bigl(R(O0)_{n}I^{n} RO(2^{n}A)\bigr).$ ( $\star$)
 
-Étape 3 : application à $R =_{k} Q(X/2)$. Po $s_{k}$ ons $R = Q\bigl(\frac{X}{2}\bigr) = \sum^{d}_{k=0} \frac{q_{k}}{2^{k}}X^{k} \in \mathbb{R}[X]$. On a $R(0) =$
-$Q(0)$ et $R(2A) = \sum^{d}_{k=0} \frac{q_{k}}{2^{k}}(2A) = \sum^{d}_{k=0} q_{k}A = Q(A)$. La relation $(\star)$ donne donc
+Étape 3 : application à $R =_{k} Q(X/2)$. Po $s_{k}$ ons $R = Q\bigl(\frac{X}{2}\bigr) = \sum_{k=0}^{d} \frac{q_{k}}{2^{k}}X^{k} \in \mathbb{R}[X]$. On a $R(0) =$
+$Q(0)$ et $R(2A) = \sum_{k=0}^{d} \frac{q_{k}}{2^{k}}(2A) = \sum_{k=0}^{d} q_{k}A = Q(A)$. La relation $(\star)$ donne donc
 
 $Q\bigl(\frac{X}{2}\bigr)(D) = \bigl(Q(O0)_{n}I^{n} QO(A^{n})\bigr).$
 
@@ -306,7 +306,7 @@ Donc $D$ est diagonalisable.
 Sens $\Rightarrow$. Supposons $D$ diagonalisable et posons $R = \prod_{\nu\in Sp(D)}(X - \nu)$ : polynôme annulateur
 de $D$, scindé à racines simples. Posons $Q = R(2X) \in \mathbb{R}[X]$, de sorte que $Q(X/2) = R(X)$ annule
 $D$ : l'assertion (ii) est vérifiée, donc par la Q7, $Q(A)\bigl(= O_{n}$. E $\bigr)$ nfin, si $R = c\prod_{j}(X - \nu_{j})$ avec les $\nu_{j}$
-deux à deux distincts, alors $Q = R(2X) = c2\prod^{degR}_{j} X - \frac{\nu_{j}}{2}$ est scindé à racines simples. Donc $A$
+deux à deux distincts, alors $Q = R(2X) = c2\prod_{j}^{degR} X - \frac{\nu_{j}}{2}$ est scindé à racines simples. Donc $A$
 admet un polynôme annulateur scindé à racines simples : $A$ est diagonalisable.
 
 $M$ est diagonalisable $\Leftarrow\Rightarrow A$ est diagonalisable.
@@ -360,14 +360,13 @@ propres puissances, mais on n'a le droit à aucune autre commutation.
 **Stratégie.** On somme la formule de la Q9 pondérée par les coefficients de $Q$, et on reconnaît
 $\sum_{k} kq_{k}A^{k} = AQ^{\prime}(A)$.
 
-**Rédaction.** Écrivons $Q = \sum^{d}_{k=0} q_{k}X^{k}$. Par linéarité de l'écriture par blocs et d'après la Q9 :
+**Rédaction.** Écrivons $Q = \sum_{k=0}^{d} q_{k}X^{k}$. Par linéarité de l'écriture par blocs et d'après la Q9 :
 
-$k \left(\left(\sum_{k=0}^{d}q_{k}A^{k} \sum_{k=0 d}^{d}kq_{k}A^{k}\right)\right) \left(Q(A) \sum_{k=1}^{d}kq_{k}A_{k}\right)$
+$k \left(\left(\sum_{k=0}^{d}q_{k}A^{k} \sum_{k=0}^{d}kq_{k}A^{k}\right)\right) \left(Q(A) \sum_{k=1}^{d}kq_{k}A_{k}\right)$
 $Q(M) = \sum_{k=0}^{d}q_{k}M = \left( k \right) = \left( \right).$
+$O_{n} \sum_{k=0}^{d}q_{k}A O_{n} Q(A)$
 
-$O_{n} \sum_{k=0}q_{k}A O_{n} Q(A)$
-
-Or $Q^{\prime} = \sum^{d}_{k=1} kq_{k}X^{k-1}$, donc $AQ^{\prime}(A) = \sum^{d}_{k=1} kq_{k} AA^{k-1} = \sum^{d}_{k=1} kq_{k}A^{k}$. D'où
+Or $Q^{\prime} = \sum_{k=1}^{d} kq_{k}X^{k-1}$, donc $AQ^{\prime}(A) = \sum_{k=1}^{d} kq_{k} AA^{k-1} = \sum_{k=1}^{d} kq_{k}A^{k}$. D'où
 
 $\forall Q \in \mathbb{R}[X], Q(M) = \bigl(QO(A_{n}) AQQ(^{\prime}A(A) )\bigr).$
 
@@ -417,7 +416,7 @@ Comme $Sp(A)$ est contenu dans l'ensemble des racines de $S$, le spectre de $S^{
 $S^{\prime}(A)$ est inversible. La relation $AS^{\prime}(A) = O_{n}$ force alors $A = O_{n}$, et la réciproque est immédiate.
 $O_{n}$ **R** (Q **é** 1 **d** 1 **a**) **c** o **t** n **io** t **n** ir**.** e $SS^{\prime}\left(AA\right)x$ es $=$ t i $0$ n,voerrs $S$ ib $($ l $A$ e.$)x$ So $=$ it $S\mu(\mu\in)xS$, $p$ d $(A$ on$)$ cet $S(x\mu/=) =0 0$ un: tvoeuctteeuvralperuorppreroapsrseocdieé. $A$ Deest $S$ r $($ a $A$ c$)$ in $=$ e
 
-de $S$. Comme $S$ est scindé à racines simples, écrivons $S = c\prod^{r}_{i=1}(X - \alpha_{i})$ avec $c /= 0$ et les $\alpha_{i}$ deux
+de $S$. Comme $S$ est scindé à racines simples, écrivons $S = c\prod_{i=1}^{r}(X - \alpha_{i})$ avec $c /= 0$ et les $\alpha_{i}$ deux
 à deux distincts. Pour $j$ fixé,
 $S^{\prime}(\alpha_{j}) = c\prod_{i/=j}(\alpha_{j} - \alpha_{i}) /= 0,$
 
@@ -467,7 +466,7 @@ $]$ **C** $0,$ **o** $1$ **n** $[$ **v**. **entions.** $X \hookleftarrow\rightar
 
 **Stratégie.** Double inclusion : la minoration $X_{k} \geqslant 1$ donne $S_{n} \geqslant n$, et tout entier $k \geqslant n$ est
 effectivement atteint avec probabilité strictement positive.
-**Rédaction.** Chaque $X_{k}$ est à valeurs dans $\mathbb{N}^{\ast}$, donc $S_{n} = \sum^{n}_{k=1} X_{k}$ est à valeurs entières et
+**Rédaction.** Chaque $X_{k}$ est à valeurs dans $\mathbb{N}^{\ast}$, donc $S_{n} = \sum_{k=1}^{n} X_{k}$ est à valeurs entières et
 $S_{n} \geqslant n$ : $S_{n}(\Omega) \subset \{k \in \mathbb{N} ; k \geqslant n\}$.
 Réciproquement, soit $k \geqslant n$. L'événement $(X_{1} = k - n + 1) \cap (X_{2} = 1) \cap \cdot\cdot\cdot \cap (X_{n} = 1)$ est
 inclus dans $(S_{n} = k)$ et, par indépendance, sa probabilité vaut $pq^{k-n} \times p^{n-1} = p^{n}q^{k-n} > 0$. Donc
@@ -534,7 +533,7 @@ $\mathbb{N}$ est le produit des fonctions génératrices; on l'étend à $n$ var
 sur le lemme des coalitions pour l'indépendance de $S_{n-1}$ et $X_{n}$. Reste à calculer $G_{X1}$, somme d'une
 série géométrique.
 **Rédaction.** Soit $t \in] - 1,1[$.
-Étape 1 : produit des fonctions génératrices. Montrons par récurrence sur $m$ que $G_{Sm} = \prod^{m}_{k=1} G_{X_{k}}$
+Étape 1 : produit des fonctions génératrices. Montrons par récurrence sur $m$ que $G_{Sm} = \prod_{k=1}^{m} G_{X_{k}}$
 sur $] - 1,1[$. Pour $m = 1$ c'est immédiat. Supposons la propriété au rang $m - 1$ ( $2 \leqslant m \leqslant n$).
 Les variables $X_{1},...,X_{n}$ étant mutuellement indépendantes, le lemme des coalitions assure que
 $S_{m-1} = X_{1} + \cdot\cdot\cdot + X_{m-1}$ et $X_{m}$ sont indépendantes. Comme elles sont à valeurs dans $\mathbb{N}$, le cours
@@ -581,7 +580,7 @@ obtiIednetntification. Posons $k = n + j$, c'est-à-dire $j = k - n$; comme $\bi
 
 $G_{Sn}(t) = \sum_{k=n}^{+\infty}\bigl(nk -- 11\bigr)p^{n}q^{k-n} t^{k}.$
 
-Par ailleurs $G_{Sn}(t) = \sum^{+\infty}_{k=0} P(S_{n} = k)t^{k}$ sur $] - 1,1[$ (Q15, $R \geqslant 1$). Deux séries entières de rayon
+Par ailleurs $G_{Sn}(t) = \sum_{k=0}^{+\infty} P(S_{n} = k)t^{k}$ sur $] - 1,1[$ (Q15, $R \geqslant 1$). Deux séries entières de rayon
 $\geqslant 1$ ayant la même somme sur $] - 1,1[$, l'unicité du développement en série entière donne l'égalité
 des coefficients : $\bigl(k - 1\bigr)$
 $\forall k \geqslant n, P(S_{n} = k) = p^{n} q^{k-n}$
@@ -619,7 +618,8 @@ $1$
 **Stratégie.** Somme d'une série géométrique, ou passage au complémentaire. On rédige la première.
 **Rédaction.** Soit $k \in \mathbb{N}^{\ast}$. La famille $(X_{1} = j)_{j\geqslant k+1}$ est constituée d'événements deux à deux
 incompatibles, donc, par $\sigma$-additivité,
-$P(X_{1} > k) = \sum_{j=k+1}^{+\infty}P(X_{1} = j) = \sum_{j=k+1}^{+\infty}pq^{j-1} = pq\sum_{i=0}^{+\infty k i}q = \frac{pq^{k}}{1 - q} = \frac{pq^{k}}{p} = q^{k},$
+$+\infty$
+$P(X_{1} > k) = \sum_{j=k+1}^{+\infty}P(X_{1} = j) = \sum_{j=k+1}^{+\infty}pq^{j-1} = pq\sum_{i=0}^{k i}q = \frac{pq^{k}}{1 - q} = \frac{pq^{k}}{p} = q^{k},$
 
 la série géométrique de raison $q \in]0,1[$ étant convergente.
 
@@ -665,7 +665,7 @@ donc $P(V_{n} \leqslant 0) = 0 = (1 - q^{0})^{n}$), on a pour tout $k \in \mathb
 
 $P(V_{n} > k) = 1 - P(V_{n} \leqslant k) = 1 - (1 - q^{k})^{n} = \varphi_{n}(k).$
 
-**Étape 1 : majoration.** Pour $u \in [0,1]$, $1-u^{n} = (1-u)\sum^{n-1}_{j=0} u^{j} \leqslant n(1-u)$. Avec $u = 1-q^{k} \in [0,1]$,
+**Étape 1 : majoration.** Pour $u \in [0,1]$, $1-u^{n} = (1-u)\sum_{j=0}^{n-1} u^{j} \leqslant n(1-u)$. Avec $u = 1-q^{k} \in [0,1]$,
 il vient
 $0 \leqslant \varphi_{n}(k) \leqslant nq^{k}.$ ( $\ast$)
 
@@ -680,7 +680,7 @@ $\sum_{k=1}^{N}k P(V_{n} = k) = \sum_{k=1 j=0}^{N k-1}\sum P(V_{n} = k) = \sum_{
 c'est-à-dire
 $\sum_{k=1}^{N}k P(V_{n} = k) = \sum_{j=0}^{N-1}\varphi_{n}(j) - N \varphi_{n}(N).$ ( $\ast\ast$)
 
-Comme $\varphi_{n}(N) \geqslant 0$, on en déduit $\sum^{N}_{k=1} kP(V_{n} = k) \leqslant \sum^{N-1}_{j=0} \varphi_{n}(j) \leqslant n/p$ : la séri $\bigl($ e à termes po $\bigr)$ sitifs
+Comme $\varphi_{n}(N) \geqslant 0$, on en déduit $\sum_{k=1}^{N} kP(V_{n} = k) \leqslant \sum_{j=0}^{N-1} \varphi_{n}(j) \leqslant n/p$ : la séri $\bigl($ e à termes po $\bigr)$ sitifs
 $\sum_{k} kP(V_{n} = k)$ a ses sommes partielles majorées, donc elle converge. La famille $kP(V_{n} = k) k_{\in\mathbb{N}^{\ast}}$
 est donc sommable : $V_{n}$ est d'espérance finie.
 (croÉistsaapnece3s:cpoamspsaagreéeàs,l $0$ a $<$ lim $q$ it $<$ e. $1$ D).'aEpnrèfsai $($ s $\ast$ a$)$ n,t $0N\leqslant\rightarrow N\varphi+^{n}\infty(N$ d$)$ a $\leqslant$ ns $n(N\ast\ast q),^{N}$ l,esetd $N$ eu $qx^{N}$ m $\rightarrow$ em $0$ brqeusacnodnv $N$ er $\rightarrow$ gen $+$ t $\infty$ et
@@ -730,8 +730,9 @@ $k$
 de raison $q$, ce qui explique que $E(V_{n})$ ne croisse que logarithmiquement en $n$ (Q25).
 
 **Commentaire du correcteur.** La faute serait d'écrire directement $P(V_{n} = k) = P(V_{n} \leqslant$
-$k$ fa$)$ u$-$ t a $P$ u $($ s $Vs^{n}$ i t $\leqslant$ ra $k$ ite$-$ r $1k)=$ sa $1$ ns(ljausctoifinevrenl'tiinocnlu $q$ sio $=$ n $1(Vd^{n}$ o $\leqslant$ nn $k$ e $-$ bi $1$ en$) \subset P\left(VV_{n}^{n} \leqslant\leqslant0k\right)$, $=$ qu $0$ i),aeuttocroinseclluaresoquusetrlaactfaiomni.llIel
-obtenue est bien une loi : on vérifie que $\sum^{0 K}_{k=1} P(V_{n} = k) = (1 - q^{K})^{n} \rightarrow 1$ par télescopage.
+$k$ fa$)$ u$-$ t a $P$ u $($ s $Vs^{n}$ i t $\leqslant$ ra $k$ ite$-$ r $1k)=$ sa $1$ ns(ljausctoifinevrenl'tiinocnlu $qs_{0}$ io $=$ n $1(Vd^{n}$ o $\leqslant$ nn $k$ e $-$ bi $1$ en$) \subset P\left(VV_{n}^{n} \leqslant\leqslant0k\right)$, $=$ qu $0$ i),aeuttocroinseclluaresoquusetrlaactfaiomni.llIel
+
+obtenue est bien une loi : on vérifie que $\sum_{k=1}^{K} P(V_{n} = k) = (1 - q^{K})^{n} \rightarrow 1$ par télescopage.
 
 **Partie III — Équivalent de l'espérance de** $V_{n}$
 
@@ -749,12 +750,12 @@ $\varphi_{n}^{\prime}(x) = -n\bigl(1 - q^{x}\bigr)^{n-1} \times \bigl( - q^{x} l
 Or $q \in]0,1[$ donc $lnq < 0$, tandis que $n > 0$, $q^{x} > 0$ et $(1 - q^{x})^{n-1} \geqslant 0$. Donc $\varphi_{n}^{\prime} \leqslant 0$ :
 $\varphi_{n}$ est décroissante sur $[0,+\infty[$ .
 
-Intégrabilité. $\varphi$ est continue et positive sur $[0,+\infty[$. Avec $u = 1 - q^{x} \in [0,1]$, la factorisation
-$1 - u^{n} = (1 - u)\sum^{n n-1}_{j=0} u^{j} \leqslant n(1 - u)$ donne
+Intégrabilité. $\varphi_{n}$ est continue et positive sur $[0,+\infty[$. Avec $u = 1 - q^{x} \in [0,1]$, la factorisation
+$1 - u^{n} = (1 - u)\sum_{j=0}^{n-1} u^{j} \leqslant n(1 - u)$ donne
 
 $\forall x \geqslant 0, 0 \leqslant \varphi_{n}(x) \leqslant nq^{x} = ne^{xlnq}.$
 
-La fonction $x \mapsto e^{xlnq}$ est intégrable sur $[0,+\infty[$ car $lnq < 0$ ( $\int^{+\infty}_{0} e^{xlnq}dx = -1/lnq$). Par le
+La fonction $x \mapsto e^{xlnq}$ est intégrable sur $[0,+\infty[$ car $lnq < 0$ ( $\int_{0}^{+\infty} e^{xlnq}dx = -1/lnq$). Par le
 théorème de comparaison des fonctions positives,
 
 $\varphi_{n}$ est intégrable sur $[0,+\infty[,$ et $0 \leqslant \int_{0}^{+\infty} \varphi_{n}(x)dx \leqslant \frac{-n}{lnq}.$
@@ -770,8 +771,8 @@ explicite.
 **Question 23**
 
 **Stratégie.** $\varphi_{n}$ est décroissante et positive : sur $[k,k+1]$, elle est encadrée par $\varphi_{n}(k+1)$ et $\varphi_{n}(k)$.
-On intègre, on somme, et on reconnaît $E(V )\sum_{+\infty}= k_{\geqslant0} \varphi_{n}(k)$ (Q20).
-**Rédaction.** D'après la Q20, $E(V_{n}) = \sum^{n}_{k=0} \varphi_{n}(k)$, la série étant convergente.
+On intègre, on somme, et on reconnaît $E(V_{n}) = \sum_{k\geqslant0} \varphi_{n}(k)$ (Q20).
+**Rédaction.** D'après la Q20, $E(V_{n}) = \sum_{k=0}^{+\infty} \varphi_{n}(k)$, la série étant convergente.
 
 **Minoration.** $\varphi_{n}$ étant décroissante, pour $k \in \mathbb{N}$ et $x \in [k,k + 1]$ on a $\varphi_{n}(x) \leqslant \varphi_{n}(k)$, donc en
 intégrant sur $[k,k + 1]$ (segment de longueur $1$) :
@@ -782,12 +783,12 @@ Econnvseormgemnat,nlt'inptoéugrra $k$ ledpear $0$ laà Q $K$ 22(,rlealastéiori
 
 $\int_{0}^{+\infty} \varphi_{n}(x)dx \leqslant \sum_{k=0}^{+\infty}\varphi_{n}(k) = E(V_{n}).$
 
-**Majoration.** De même, pour $k \geqslant 1$ et $x \in [k -1,k]$, $\varphi_{n}(k) \leqslant \varphi_{n}(x)$, donc $\varphi_{n}(k) \leqslant \int^{k}_{k-1} \varphi_{n}(x)dx$.
+**Majoration.** De même, pour $k \geqslant 1$ et $x \in [k -1,k]$, $\varphi_{n}(k) \leqslant \varphi_{n}(x)$, donc $\varphi_{n}(k) \leqslant \int_{k-1}^{k} \varphi_{n}(x)dx$.
 En sommant pour $k$ de $1$ à $K$ puis en passant à la limite :
 
 $\sum_{k=1}^{+\infty}\varphi_{n}(k) \leqslant \int_{0}^{+\infty} \varphi_{n}(x)dx.$
 
-Comme $\varphi_{n}(0) = 1 - (1 - q^{0})^{n} = 1$, on obtient $E(V_{n}) = 1 + \sum_{k\geqslant1} \varphi_{n}(k) \leqslant 1 + \int^{+\infty}_{0} \varphi_{n}$. Finalement
+Comme $\varphi_{n}(0) = 1 - (1 - q^{0})^{n} = 1$, on obtient $E(V_{n}) = 1 + \sum_{k\geqslant1} \varphi_{n}(k) \leqslant 1 + \int_{0}^{+\infty} \varphi_{n}$. Finalement
 
 $\int_{0}^{+\infty} \varphi_{n}(x)dx \leqslant E(V_{n}) \leqslant 1 + \int_{0}^{+\infty} \varphi_{n}(x)dx.$
 
@@ -796,8 +797,8 @@ $\square$
 $n = 3$, $q = 0,7$ : comparaison série–intégrale
 
 $x^{n}) 1$
-$q$ rectangles $\sum_{+\infty}$: $k_{\geqslant0} \varphi n(k) = E(Vn)$
-$- 0.75$ courbe : $\int_{0} \varphi n$
+$q$ rectangles : $\sum_{k\geqslant0} \varphi n(k) = E(Vn)$
+$- 0.75$ courbe : $\int_{0}^{+\infty} \varphi n$
 $1($
 $-$
 $1 0.5$
@@ -809,10 +810,9 @@ $0$
 $0 1 2 3 4 5 6 7 8 9 10 11 12$
 $x$
 
-**Figure 5** – Question 23 : la fonction $\varphi$ étant décroissante, le rectangle $[k,k+1]\times[0,\varphi_{n}(k)]$ recouvre
-l'aire sous la courbe sur $[k,k + 1]$, d'où $\int^{n +\infty}_{0} \varphi_{n} \leqslant E(V_{n})$. En décalant les rectangles d'un cran vers
-
-la gauche (et en isolant $\varphi_{n}(0) = 1$), on obtient la majoration $E(V_{n}) \leqslant 1 + \int^{+\infty}_{0} \varphi_{n}$.
+**Figure 5** – Question 23 : la fonction $\varphi_{n}$ étant décroissante, le rectangle $[k,k+1]\times[0,\varphi_{n}(k)]$ recouvre
+l'aire sous la courbe sur $[k,k + 1]$, d'où $\int_{0}^{+\infty} \varphi_{n} \leqslant E(V_{n})$. En décalant les rectangles d'un cran vers
+la gauche (et en isolant $\varphi_{n}(0) = 1$), on obtient la majoration $E(V_{n}) \leqslant 1 + \int_{0}^{+\infty} \varphi_{n}$.
 
 **Commentaire du correcteur.** La décroissance de $\varphi_{n}$ (Q22) est l'hypothèse cruciale : sans elle,
 aucun des deux encadrements n'a lieu. Deux vigilances : l'écart d'un cran entre les deux sommes (à
@@ -823,14 +823,15 @@ suppose la convergence des deux côtés — acquise en Q20 et Q22.
 **Question 24**
 
 **Stratégie.** On effectue le changement de variable sur un segment $[0,A]$, où tout est licite, puis
-on fait tendre $A$ vers $+\infty$ : cela établit simultanément la convergence de $\int^{1}_{0} \frac{1-u^{n}}{1-u}du$ et l'égalité
-demandée. On observe au passage que $\frac{1-u^{n}}{1-u} = \sum^{n-1}_{j=0} u^{j}$ est un polynôme, donc l'intégrale de gauche
+on fait tendre $A$ vers $+\infty$ : cela établit simultanément la convergence de $\int_{0}^{1} \frac{1-u^{n}}{1-u}du$ et l'égalité
+demandée. On observe au passage que $\frac{1-u^{n}}{1-u} = \sum_{j=0}^{n-1} u^{j}$ est un polynôme, donc l'intégrale de gauche
 est faussement impropre.
 **Rédaction.** Convergence. Pour $u \in [0,1[$,
 
-$\frac{1 - u^{n}}{1 - u} = \sum_{j=0}^{n-1 j}u ,$
+$n-1$
+$\frac{1 - u^{n}}{1 - u} = \sum_{j=0}^{j}u ,$
 
-qui est une fonction polynomiale, donc continue sur $[0,1]$ tout entier. L'intégrale $\int^{1}_{0} \frac{1-u^{n}}{1-u}du$ est donc
+qui est une fonction polynomiale, donc continue sur $[0,1]$ tout entier. L'intégrale $\int_{0}^{1} \frac{1-u^{n}}{1-u}du$ est donc
 faussement impropre en $1$ : elle converge, et
 
 $\int_{0}^{1} \frac{1 - u^{n}}{1 - u} du = \sum_{j=0 0}^{n-1}\int^{1} u^{j} du = \sum_{j=0}^{n-1} \frac{1}{j + 1} = \sum_{k=1}^{n} \frac{1}{k}.$ ( $\#$)
@@ -847,8 +848,8 @@ $\int_{0}^{A} \varphi_{n}(x)dx = \int_{0}^{1-q} \bigl(1 - u^{n}\bigr) \frac{du}{
 
 (Le changement de variable est licite : $\psi$ est une bijection de classe $\mathcal{C}^{1}$ de $[0,A]$ sur $[0,1-q^{A}] \subset [0,1[$,
 et l'intégrande est continue.)
-Quand $A \rightarrow +\infty$, $1 - q^{A} \rightarrow 1$; le me $m_{j}$ bre de droite tend vers $\frac{-1}{lnq} \int^{1}_{0} \frac{1-u^{n}}{1-u}du$ par continuité de
-l'intégrale de la fonction continue $\sum_{j<n} u$ sur $[0,1]$, et le membre de gauche tend vers $\int^{+\infty}_{0} \varphi_{n}$
+Quand $A \rightarrow +\infty$, $1 - q^{A} \rightarrow 1$; le me $m_{j}$ bre de droite tend vers $\frac{-1}{lnq} \int_{0}^{1} \frac{1-u^{n}}{1-u}du$ par continuité de
+l'intégrale de la fonction continue $\sum_{j<n} u$ sur $[0,1]$, et le membre de gauche tend vers $\int_{0}^{+\infty} \varphi_{n}$
 (Q22). D'où
 
 $\int_{0}^{+\infty} \varphi_{n}(x)dx = \frac{-1}{lnq} \int_{0}^{1} \frac{1 - u^{n}}{1 - u} du,$ soit $\int_{0}^{1} \frac{1 - u^{n}}{1 - u} du = -ln(q)\int_{0}^{+\infty} \varphi_{n}(x)dx.$
@@ -864,18 +865,18 @@ résultat négatif pour une intégrale de fonction positive signalerait une erre
 puis passer à la limite évite d'avoir à invoquer un théorème de changement de variable pour intégrale
 impropre; c'est la rédaction la plus sûre. (c) La reconnaissance de $\frac{1-u^{n}}{1-u}$ comme somme géométrique
 finie règle d'un coup la convergence et le calcul : c'est le cadeau de la question, et c'est elle qui fait
-apparaître $H_{n} = \sum^{n}_{k=1} 1/k$, dont l'énoncé vient de donner l'équivalent.
+apparaître $H_{n} = \sum_{k=1}^{n} 1/k$, dont l'énoncé vient de donner l'équivalent.
 
 **Question 25**
 
 **Stratégie.** La Q24 donne la valeur exacte de l'intégrale, la Q23 l'encadrement, et le résultat
 admis $H_{n} \sim lnn$ conclut : l'intégrale tendant vers $+\infty$, le « $+1$ » du membre de droite devient
 négligeable.
-**Rédaction.** Notons $I_{n} = \int^{+\infty}_{0} \varphi_{n}(x)dx$. D'après la Q24,
+**Rédaction.** Notons $I_{n} = \int_{0}^{+\infty} \varphi_{n}(x)dx$. D'après la Q24,
 
 $I_{n} = \frac{1}{-lnq} \sum_{k=1}^{n} \frac{1}{k},$
 
-et le résultat admis donne $\sum^{n}_{k=1} \frac{1}{k} \sim lnn$, donc $I_{n} \sim \frac{lnn}{-lnq}$. En particulier $I_{n} -_{n}-_{\rightarrow}--_{+}-_{\infty}\rightarrow +\infty$, et $I_{n} > 0$
+et le résultat admis donne $\sum_{k=1}^{n} \frac{1}{k} \sim lnn$, donc $I_{n} \sim \frac{lnn}{-lnq}$. En particulier $I_{n} -_{n}-_{\rightarrow}--_{+}-_{\infty}\rightarrow +\infty$, et $I_{n} > 0$
 
 pour tout $n \geqslant 1$.
 L'encadrement de la Q23 s'écrit $I_{n} \leqslant E(V_{n}) \leqslant 1 + I_{n}$, d'où, en divisant par $I_{n} > 0$ :
@@ -1063,8 +1064,8 @@ cette identité qui explique le choix, à première vue mystérieux, de l'exposa
 
 **Stratégie.** On écrit les deux membres de $(E_{\lambda})$ comme sommes de séries entières de rayon infini,
 puis on identifie les coefficients par unicité du développement en série entière.
-**Rédaction.** Supposons $f = \sum a x^{n}$ (rayon infini) solution de $(E_{\lambda})$. Par dérivation terme à
-$f^{\prime}(x) =\sum_{n\geqslant1}^{n\geqslant0 n}na_{n}x^{n-1} = \sum_{n\geqslant0}(n + 1)a_{n+1}x^{n},$
+**Rédaction.** Supposons $f = \sum_{n\geqslant0} a x^{n}$ (rayon infini) solution de $(E_{\lambda})$. Par dérivation terme à
+$f^{\prime}(x) = \sum_{n\geqslant1}^{n}na_{n}x^{n-1} = \sum_{n\geqslant0}(n + 1)a_{n+1}x^{n},$
 terme sur $\mathbb{R}$,
 
 série entière de rayon infini. D'autre part, pour tout $x \in \mathbb{R}$,
@@ -1189,7 +1190,7 @@ la seule dérivabilité sur $\mathbb{R}$ ne donne pas la bornitude sur $\mathbb{
 **Question 36**
 
 **Stratégie.** La formule de Taylor admise exprime l'écart entre $f(x)$ et sa somme de Taylor d'ordre
-$nf$ ecnomtomuet $\int^{x}p_{0}$ oi $gn_{n}$ t.. La Q35 majore cet écart par $\vert x\vert\Vert g_{n}\Vert_{\infty} \rightarrow 0$ : la série de Taylor converge donc vers
+$nf$ ecnomtomuet $\int_{0}^{x}$ poi $gn_{n}$ t.. La Q35 majore cet écart par $\vert x\vert\Vert g_{n}\Vert_{\infty} \rightarrow 0$ : la série de Taylor converge donc vers
 
 **Rédaction.** $f$ est de classe $\mathcal{C}^{\infty}$ sur $\mathbb{R}$ (Q34), donc la formule de Taylor admise s'applique : pour
 tout $x \in \mathbb{R}$ et tout $n \in \mathbb{N}$,
@@ -1213,9 +1214,9 @@ $f = f(0)\varphi.$
 $\square$
 
 **Commentaire du correcteur.** Le raisonnement doit être mené à $x$ fixé, en choisissant ensuite
-$a$ traevnafiollnecqtiuoensduer $x$ un(icsieg $a$ m $=$ en $\vert x$ t. $\vert+$ La $1$)m:acj'oersatticoenq $\vert$ u $\int^{x}$ i p $g$ erm $\vert \leqslant$ et $\vert$ d $x$ e $\vert\Vert$ c $g$ ou $\Vert$ vrirv $\mathbb{R}$ auttoauutsesnitpieoruarlo $x$ rs $<$ q $0$ ue(ll'ainQté3g5ranlee
+$a$ traevnafiollnecqtiuoensduer $x$ un(icsieg $a$ m $=$ en $\vert x$ t. $\vert+$ La $1$)m:acj'oersatticoenq $\vert$ u $\int_{0}^{x}$ i p $g$ erm $\vert \leqslant$ et $\vert$ d $x$ e $\vert\Vert$ c $g$ ou $\Vert$ vrirv $\mathbb{R}$ auttoauutsesnitpieoruarlo $x$ rs $<$ q $0$ ue(ll'ainQté3g5ranlee
 
-$0 n n \infty$
+$n n \infty$
 est alors orientée à l'envers), d'où la valeur absolue. Enfin, « la série de Taylor converge » ne suffit
 pas : il faut qu'elle converge vers $f$, et c'est exactement ce que dit la nullité de la limite du reste.
 

@@ -208,7 +208,7 @@ qui fait toute la partie A.
 exactement pour cela.
 
 **Rédaction.** La fonction $\rho_{\epsilon}$ est continue et nulle hors de $[-\epsilon,\epsilon]$, donc intégrable sur $\mathbb{R}$ avec $\int_{\mathbb{R}} \rho_{\epsilon} =$
-$\int^{\epsilon}_{-\epsilon} \rho_{\epsilon}$. Le changement de variable $x = \epsilon u$ ( $dx = \epsilon du$), bijection de classe $\mathcal{C}^{1}$ de $[-1,1]$ sur $[-\epsilon,\epsilon]$,
+$\int_{-\epsilon}^{\epsilon} \rho_{\epsilon}$. Le changement de variable $x = \epsilon u$ ( $dx = \epsilon du$), bijection de classe $\mathcal{C}^{1}$ de $[-1,1]$ sur $[-\epsilon,\epsilon]$,
 donne $\Bigl( \Bigr)$
 $\int_{-\epsilon}^{\epsilon} \rho_{\epsilon}(x)dx = \frac{1}{\epsilon I} \int^{\epsilon} \psi_{-1,1} \frac{x}{\epsilon} dx = \frac{1}{\epsilon I} \int^{1} \psi_{-1,1}(u)\epsilon du = \frac{\epsilon I}{\epsilon I} = 1.$
 
@@ -245,7 +245,7 @@ différence en exploitant deux faits : $\rho_{\epsilon} \geqslant 0$ et $\rho_{\
 suffit.
 
 **Rédaction.** Soit $\epsilon > 0$. La fonction $\rho_{\epsilon} g$ est continue sur $\mathbb{R}$ et nulle hors de $[-\epsilon,\epsilon]$, donc intégrable,
-et $\int_{\mathbb{R}} \rho_{\epsilon}g = \int^{\epsilon}_{-\epsilon} \rho_{\epsilon}g$. D'après **Q6**,
+et $\int_{\mathbb{R}} \rho_{\epsilon}g = \int_{-\epsilon}^{\epsilon} \rho_{\epsilon}g$. D'après **Q6**,
 
 $\int_{-\infty}^{+\infty} \rho_{\epsilon}(x)g(x)dx - g(0) = \int_{-\epsilon}^{\epsilon} \rho_{\epsilon}(x)\bigl(g(x) - g(0)\bigr)dx.$
 
@@ -350,7 +350,7 @@ copie qui le souligne montre qu'elle a compris la définition plutôt que de l'a
 ### Q10
 
 **Stratégie.** L'existence de l'intégrale ne vient pas d'une hypothèse sur $f$ (qui n'est même pas
-smsuoaiptjposortasréitceiotenimnste'éongbtrtapibeonlesti)taimvloera.sisavdeuc $C$ s $u_{K}$ ppcoorntstbruoirtnàé pdaert $\varphi$ ir d:e l $\int e_{K}$ p $\vert$ r $f$ o $\vert$ d—uitenesvteinlluanl thàorcse qdu'uencestetgemcoennts.tanLtae
+smsuoaiptjposortasréitceiotenimnste'éongbtrtapibeonlesti)taimvloera.sisavdeuc $C$ s $u_{K}$ ppcoorntstbruoirtnàé pdaert $\varphi$ ir d:e l $\int_{K}$ e p $\vert$ r $f$ o $\vert$ d—uitenesvteinlluanl thàorcse qdu'uencestetgemcoennts.tanLtae
 
 **R** fdo'nu **é** c **d** nte **a** io **c** fno **t** n **io** $f$ c **n** t $\varphi$ i**.** oens $T$ t $c^{f}$ ocnoetnsinttiunbeiu)eenetpdanérufilnmleieoh.rcoerSasouidtxe $\varphi$ s $[-$ u $\in$ r $A\mathbb{R},\mathcal{D}A($ ($]\mathbb{R}$ p;$)$ reoeldlteu $A$ ietstd $>$'duo $0$ nnectefilonnqtécugteiroa $\varphi$ nb $($ l $x$ ceo$)$ snu $=$ trin $\mathbb{R}0$ u,epaopvuaerrc $\vert$ m $x\vert$ or $>$ cea $A$ u.xLeat
 
@@ -367,7 +367,7 @@ Donc $T_{f} \in \mathcal{D} (\mathbb{R})$. $\square$
 
 **Commentaire du correcteur.** Trois pièges, tous évitables. Un : justifier la convergence de $\int_{\mathbb{R}} f\varphi$
 en invoquant une hypothèse d'intégrabilité de $f$ — il n'y en a pas, et il n'en faut pas : c'est $\varphi$ qui
-eqmsuoteràcle'ésanuuopxnp,codérotenxbciogqreuneé $C$. $f_{K}\varphi$ D $>$ elu'e $0$ xst;:aleupsr $1$ se $+$ ind—rrèegcl' $C$ ee $s^{K}$ ltas $=$ uquffi $\int e^{K}$ ssat $\vert$ ni $f$ otn $\vert$,p.qoTuuriropli'seinu:ttéogêurtarbebliienlirutélqus(useir $ff$ unne'ssetesgtnmuqluelneetsc.uornt $K$ in)uealpoarrs
+eqmsuoteràcle'ésanuuopxnp,codérotenxbciogqreuneé $C$. $f_{K}\varphi$ D $>$ elu'e $0$ xst;:aleupsr $1$ se $+$ ind—rrèegcl' $C$ ee $s^{K}$ ltas $=$ uquffi $\int_{K}$ essat $\vert$ ni $f$ otn $\vert$,p.qoTuuriropli'seinu:ttéogêurtarbebliienlirutélqus(useir $ff$ unne'ssetesgtnmuqluelneetsc.uornt $K$ in)uealpoarrs
 ### Q11
 
 **Stratégie.** Tout est déjà fait en **Q7** (b) : les fonctions $x \mapsto \rho_{\epsilon}(x - a)$ sont des fonctions test, et
@@ -432,7 +432,7 @@ $\vert\frac{\partial^{k}F}{\partial x^{k}}(x,t)\vert = \vert t^{k}\varphi^{(k+1)
 
 et la fonction constante $t \mapsto \Vert\varphi^{(k+1)}\Vert_{\infty}$ est intégrable sur le segment $[0,1]$. (Cette borne est finie
 : $\varphi^{(k+1)}$ est continue et nulle hors d'un segment.)
-Le théorème s'applique : $\psi$ est de classe $\mathcal{C}^{k}$ sur $\mathbb{R}$, avec $\psi^{(k)}(x) = \int^{1}_{0} t^{k}\varphi^{(k+1)}(tx)dt$. Ceci valant
+Le théorème s'applique : $\psi$ est de classe $\mathcal{C}^{k}$ sur $\mathbb{R}$, avec $\psi^{(k)}(x) = \int_{0}^{1} t^{k}\varphi^{(k+1)}(tx)dt$. Ceci valant
 pour tout $k \in \mathbb{N}^{\ast}$,
 $\psi \in \mathcal{C}^{\infty}(\mathbb{R}).$
 
@@ -471,7 +471,7 @@ dont la somme est nulle. Il reste donc
 
 $J(\epsilon) = \int_{-A}^{-\epsilon} \psi(x)dx + \int_{\epsilon}^{A} \psi(x)dx = \int_{-A}^{A} \psi(x)dx - \int_{-\epsilon}^{\epsilon} \psi(x)dx.$
 
-Or $\psi$ est continue sur $\mathbb{R}$ ( **Q12** (b)), donc bornée sur $[-A,A]$, d'où $\vert\int^{\epsilon}_{-\epsilon} \psi\vert \leqslant 2\epsilon sup_{[-A,A]} \vert\psi\vert -_{\epsilon}-_{\rightarrow}-_{0}-\rightarrow_{+} 0$.
+Or $\psi$ est continue sur $\mathbb{R}$ ( **Q12** (b)), donc bornée sur $[-A,A]$, d'où $\vert\int_{-\epsilon}^{\epsilon} \psi\vert \leqslant 2\epsilon sup_{[-A,A]} \vert\psi\vert -_{\epsilon}-_{\rightarrow}-_{0}-\rightarrow_{+} 0$.
 
 La limite existe donc, et
 
@@ -495,8 +495,8 @@ sFmuiagbiussirseetle3le:qsuVseaollneatucrooppnprtoirnisbcéueipstaioleent ddseee
 de la précision. Piège 1 : croire que $x \mapsto \varphi(x)/x$ est intégrable au voisinage de $0$. Elle ne l'est pas
 dès que $\varphi(0) /= 0$ ( $\varphi(x)/x \sim \varphi(0)/x$), et c'est précisément pourquoi l'énoncé passe par une limite
 symétrique. Piège 2 : traiter les deux logarithmes sans soin. C'est la symétrie de la découpe qui
-fait la compensation : avec $\int^{-2\epsilon}_{-\infty} +\int^{+\infty}_{\epsilon}$, la limite n'existerait plus (il resterait $\varphi(0)ln2$). Piège 3 :
-o $\psi$ dua,bndlsoienlrecds **Q** uej **1** eju **2** t.s,tqifiueirlequdeonlnese.inStaéngsra **Q** le **1** s **2** t,rolanqquuéeesstieoxnisnt'eenstt,peatsqfuaeisa $\int^{\epsilon}b^{-}l^{\epsilon}$ e $\psi$; c $\rightarrow$'es $0$ t l—e secn'esstdelasocnonptliancueimtéednet
+fait la compensation : avec $\int_{-\infty}^{-2\epsilon} +\int_{\epsilon}^{+\infty}$, la limite n'existerait plus (il resterait $\varphi(0)ln2$). Piège 3 :
+o $\psi$ dua,bndlsoienlrecds **Q** uej **1** eju **2** t.s,tqifiueirlequdeonlnese.inStaéngsra **Q** le **1** s **2** t,rolanqquuéeesstieoxnisnt'eenstt,peatsqfuaeisa $\int_{-\epsilon}^{\epsilon}$ ble $\psi$; c $\rightarrow$'es $0$ t l—e secn'esstdelasocnonptliancueimtéednet
 ### Q13 (b)
 
 **Stratégie.** La linéarité s'obtient en passant à la limite dans une expression déjà linéaire. Pour
@@ -504,7 +504,7 @@ lr'eepsrtéimseanttiaotni,ononinptaérgtradlee ldaefo **Q** rm **12** ul(ea)fe:r
 
 $K$
 
-**Rédaction.** Linéarité. Pour $\epsilon > 0$ fixé, l'application $\varphi \mapsto J_{\epsilon}(\varphi) = \int^{-\epsilon}_{-\infty} \frac{\varphi}{x} +\int^{+\infty}_{\epsilon} \frac{\varphi}{x}$ est linéaire sur
+**Rédaction.** Linéarité. Pour $\epsilon > 0$ fixé, l'application $\varphi \mapsto J_{\epsilon}(\varphi) = \int_{-\infty}^{-\epsilon} \frac{\varphi}{x} +\int_{\epsilon}^{+\infty} \frac{\varphi}{x}$ est linéaire sur
 $\varphi\mathcal{D}(\in\mathbb{R}\mathcal{D})$ p $(\mathbb{R}$ ar$)$ l;indéoanrci,tépoduerl' $\varphi$ int$,$ é $\varphi$ gra $\in$ le $\mathcal{D}$. $($ D $\mathbb{R}$'$)$ apertè $\lambda$ s l $\in$ e $\mathbb{R}$ (a,), $J_{\epsilon}(\varphi)$ admet une limite quand $\epsilon \rightarrow 0^{+}$ pour tout
 
 $1 2$
@@ -515,9 +515,9 @@ par linéarité de la limite. $V$ est une forme linéaire sur $\mathcal{D}(\math
 
 $K$ s'ap $\subset$ Epsl $[$ i$-$ tqimu $a$ e$,$ a $a$ ta$]$ iv.oenSc.o $A$ iSto $=\varphi$ it $a\in K$: $\mathcal{D}=(K[\alpha),$: $\beta\varphi]$ uenstsnegumlleenhtordsed $\mathbb{R}$ e $K$ et,pdoosnocnsnu $a$ ll $=$ e p $m$ ou $ax$ r $(\vert1x,\vert\vert\alpha>\vert,a\vert\beta$, $\vert$ e$)$ t $>$ la $0$ f,ordmeusloerdteuq(uae)
 
-$V (\varphi) =\int_{-a 1 \prime}^{a} \psi(x)dx.$
+$V (\varphi) = \int_{-a}^{a} \psi(x)dx.$
 
-Or, par **Q12** (a), pour tout $x \in \mathbb{R}$, $\vert\psi(x)\vert = \vert\int_{0} \varphi (tx)dt\vert \leqslant \int^{1}_{0} \vert\varphi^{\prime}(tx)\vert dt \leqslant \Vert\varphi^{\prime}\Vert_{\infty}$. Donc
+Or, par **Q12** (a), pour tout $x \in \mathbb{R}$, $\vert\psi(x)\vert = \vert\int_{0}^{1} \varphi^{\prime}(tx)dt\vert \leqslant \int_{0}^{1} \vert\varphi^{\prime}(tx)\vert dt \leqslant \Vert\varphi^{\prime}\Vert_{\infty}$. Donc
 
 $\vert V (\varphi)\vert \leqslant \int_{-a}^{a} \vert\psi(x)\vert dx \leqslant 2a\Vert\varphi^{\prime}\Vert_{\infty} \leqslant 2a_{0}m_{\leqslant i}a_{\leqslant}x_{1}\Vert\varphi^{(i)}\Vert_{\infty}.$
 
@@ -567,10 +567,10 @@ s'annulent, et le signe $-$ de la définition est exactement celui que produit l
 **Rédaction.** Soit $f \in \mathcal{C}^{1}(\mathbb{R},\mathbb{R})$ et $\varphi \in \mathcal{D}(\mathbb{R})$, nulle hors de $[-A,A]$. Les fonctions $f$ et $\varphi$ sont de
 classe $\mathcal{C}^{1}$ sur le segment $[-A,A]$, donc l'intégration par parties y est licite :
 
-$T_{f}^{\prime}(\varphi) = -T_{f}(\varphi^{\prime}) = -\int_{-A}^{A} f(t)\varphi^{\prime}(t)dt = -\Bigl(\bigl[f\varphi\bigr]_{-A}^{A} - \int_{-A}^{A} f^{\prime}(t)\varphi(t)dt\Bigr) = \int_{-A \prime}^{A} f^{\prime}(t)\varphi(t)dt,$
+$T_{f}^{\prime}(\varphi) = -T_{f}(\varphi^{\prime}) = -\int_{-A}^{A} f(t)\varphi^{\prime}(t)dt = -\Bigl(\bigl[f\varphi\bigr]_{-A}^{A} - \int_{-A}^{A} f^{\prime}(t)\varphi(t)dt\Bigr) = \int_{-A}^{A} f^{\prime}(t)\varphi(t)dt,$
 
-car $\varphi(A) = \varphi(-A) = 0$. Enfin $f^{\prime}$ est continue, donc continue par morceaux, et $f \varphi$ est nulle hors de
-$[-A,A]$ : la dernière intégrale vaut $\int^{+\infty}_{-\infty} f^{\prime}\varphi = T_{f}\prime(\varphi)$. Ceci valant pour toute $\varphi \in \mathcal{D}(\mathbb{R})$,
+car $\varphi(A) = \varphi(-A) = 0$. Enfin $f^{\prime}$ est continue, donc continue par morceaux, et $f^{\prime}\varphi$ est nulle hors de
+$[-A,A]$ : la dernière intégrale vaut $\int_{-\infty}^{+\infty} f^{\prime}\varphi = T_{f}\prime(\varphi)$. Ceci valant pour toute $\varphi \in \mathcal{D}(\mathbb{R})$,
 
 $T_{f}^{\prime} = T_{f}\prime.$
 
@@ -604,14 +604,15 @@ dp **C** éa **o** rsi **m** vdé **m** éeri **e** $s$ v $g$ **n** a $n$ **t** 
 en $0$, là où l'expression de $\vert x\vert$ change, pour intégrer par parties sur chaque morceau.
 
 **Rédaction.** Soit $\varphi \in \mathcal{D}(\mathbb{R})$, nulle hors de $[-A,A]$ avec $A > 0$. Par définition, $T_{f}^{\prime}(\varphi) =$
-$-\int^{A}_{-A} \vert x\vert\varphi^{\prime}(x)dx$, et l'on scinde en $0$ :
+$-\int_{-A}^{A} \vert x\vert\varphi^{\prime}(x)dx$, et l'on scinde en $0$ :
 
 $\int_{-A}^{A} \vert x\vert\varphi^{\prime}(x)dx = \int_{-A}^{0}(-x)\varphi^{\prime}(x)dx + \int_{0}^{A} x\varphi^{\prime}(x)dx.$
 
 Sur chacun des deux segments, $x \mapsto \pm x$ et $\varphi$ sont de classe $\mathcal{C}^{1}$ :
 
-$\int_{-A}^{0}(-x)\varphi^{\prime}(x)dx = \bigl[-x\varphi(x)\bigr]^{0} +\int_{-A A}^{0} \varphi(x)dx = \int_{-A A}^{0} \varphi,$
-$\int_{0}^{A} x\varphi^{\prime}(x)dx = \bigl[x\varphi(x)\bigr]_{0}^{A} \int_{0}^{-A}- \varphi(x)dx = -\int_{0} \varphi,$
+$\int_{-A}^{0}(-x)\varphi^{\prime}(x)dx = \bigl[-x\varphi(x)\bigr]_{-A}^{0} + \int_{-A}^{0} \varphi(x)dx = \int_{-A}^{0} \varphi,$
+
+$\int_{0}^{A} x\varphi^{\prime}(x)dx = \bigl[x\varphi(x)\bigr]_{0}^{A} - \int_{0}^{A} \varphi(x)dx = -\int_{0}^{A} \varphi,$
 
 les crochets étant nuls en $0$ (facteur $x$) et en $\pm A$ (car $\varphi(\pm A) = 0$). Donc
 
@@ -688,13 +689,13 @@ naturelle est celle qui part de $-\infty$ ; l'hypothèse $\int \varphi = 0$ sert
 nulle en $+\infty$, donc qu'elle est à support borné.
 
 **Rédaction.** Soit $\varphi \in \mathcal{D}(\mathbb{R})$ d'intégrale nulle et $A > 0$ tel que $\varphi = 0$ hors de $[-A,A]$. Posons,
-comme le suggère l'énoncé, $\psi(x) = \int^{x}_{-\infty} \varphi(t)dt$ ; cette intégrale existe car $\varphi$ est continue et nulle
+comme le suggère l'énoncé, $\psi(x) = \int_{-\infty}^{x} \varphi(t)dt$ ; cette intégrale existe car $\varphi$ est continue et nulle
 hors d'un segment.
-$\psi$ est de classe $\mathcal{C}^{\infty}$. Pour tout $x \in \mathbb{R}$, $\psi(x) = \int^{x}_{-A} \varphi(t)dt$ dès que $x \geqslant -A$, et $\psi$ est la primitive de
+$\psi$ est de classe $\mathcal{C}^{\infty}$. Pour tout $x \in \mathbb{R}$, $\psi(x) = \int_{-A}^{x} \varphi(t)dt$ dès que $x \geqslant -A$, et $\psi$ est la primitive de
 la fonction continue $\varphi$ qui s'annule en $-A$ : $\psi$ est dérivable sur $\mathbb{R}$ avec $\psi^{\prime} = \varphi$. Comme $\varphi \in \mathcal{C}^{\infty}(\mathbb{R})$,
 une récurrence immédiate donne $\psi \in \mathcal{C}^{\infty}(\mathbb{R})$.
 $\psi$ est à support borné. Si $x \leqslant -A$, l'intégrande est nulle sur $] - \infty,x]$, donc $\psi(x) = 0$. Si $x \geqslant A$,
-alors $\psi(x) = \int^{+\infty}_{-\infty} \varphi(t)dt = 0$ par hypothèse. Donc $\psi$ est nulle hors de $[-A,A]$ et $\psi \in \mathcal{D}(\mathbb{R})$.
+alors $\psi(x) = \int_{-\infty}^{+\infty} \varphi(t)dt = 0$ par hypothèse. Donc $\psi$ est nulle hors de $[-A,A]$ et $\psi \in \mathcal{D}(\mathbb{R})$.
 
 Ainsi $\varphi = \psi^{\prime}$ avec $\psi \in \mathcal{D}(\mathbb{R})$, et (a) donne
 
@@ -709,7 +710,7 @@ vrai point de la question.
 ### Q18 (c)
 
 **Rédaction.** La partie A fournit exactement une telle fonction : d'après **Q5**, $\rho_{1} \in \mathcal{D}(\mathbb{R})$, et d'après
-**Q6**, $\int^{+\infty}_{-\infty} \rho_{1}(t)dt = 1$. On peut donc poser
+**Q6**, $\int_{-\infty}^{+\infty} \rho_{1}(t)dt = 1$. On peut donc poser
 
 $\varphi_{0} = \rho_{1} \in \mathcal{D}(\mathbb{R}), \int_{-\infty}^{+\infty} \varphi_{0}(t)dt = 1.$
 
@@ -721,7 +722,7 @@ copie qui aurait « admis » l'existence de fonctions plateau se retrouve ici sa
 faut une fonction d'intégrale $1$, donc non nulle : la normalisation de **Q6** est faite pour cela.
 ### Q18 (d)
 
-**Rédaction.** Soit $\varphi \in \mathcal{D}(\mathbb{R})$. Posons $\alpha = \int^{+\infty}_{-\infty} \varphi(t)dt$ et $\chi = \varphi-\alpha\varphi_{0}$, de sorte que, conformément
+**Rédaction.** Soit $\varphi \in \mathcal{D}(\mathbb{R})$. Posons $\alpha = \int_{-\infty}^{+\infty} \varphi(t)dt$ et $\chi = \varphi-\alpha\varphi_{0}$, de sorte que, conformément
 à l'indication,
 $\varphi = \alpha\varphi_{0} + \chi.$
 La fonction $\chi$ appartient à $\mathcal{D}(\mathbb{R})$ (qui est un espace vectoriel) et
@@ -933,7 +934,7 @@ $n_{\rightarrow}lim_{+\infty}T_{fn} = T_{f}.$
 $\square$
 
 **Commentaire du correcteur.** C'est le support compact de $\varphi$ qui rend la majoration possible :
-s $\varphi$ u.rC $\mathbb{R}$'etsotulteesnetuielrr,élseupltraotddueitla $\Vert f$ p $n$ a$-$ rt $f$ ie $\Vert\infty$ D $\int u_{\mathbb{R}}$ ti $\vert$ l $\varphi$ is $\vert$ énd'aaunrsaliat ppaasrtdiee Esen(esnsa **Q** ns **31** hy),peotthilèsmeédr'iitnetédgornacbiulintéssouinr
+s $\varphi$ u.rC $\mathbb{R}$'etsotulteesnetuielrr,élseupltraotddueitla $\Vert f$ p $n$ a$-$ rt $f$ ie $\Vert\infty$ D $\int_{\mathbb{R}}$ uti $\vert$ l $\varphi$ is $\vert$ énd'aaunrsaliat ppaasrtdiee Esen(esnsa **Q** ns **31** hy),peotthilèsmeédr'iitnetédgornacbiulintéssouinr
 
 particulier.
 ### Q27
@@ -944,10 +945,10 @@ applique l'inégalité de Cauchy-Schwarz fournie par l'énoncé, sur le segment 
 **Rédaction.** Soit $\varphi \in \mathcal{D}(\mathbb{R})$, nulle hors de $[-A,A]$. Les fonctions $f_{n} - f$ et $\varphi$ sont continues sur le
 segment $[-A,A]$ : l'inégalité de Cauchy-Schwarz donnée par l'énoncé s'y applique et
 
-$\vert T_{fn}(\varphi) - T_{f}(\varphi)\vert \leqslant \int_{-A}^{A} \vert f_{n} - f\vert\vert\varphi\vert \leqslant \bigl(\int_{-A}^{A}(f_{n} - f)^{2}\bigr)^{1/2} \bigl(\int_{-A +\infty}^{A} \varphi^{2}\bigr)^{1/2} .$
+$\vert T_{fn}(\varphi) - T_{f}(\varphi)\vert \leqslant \int_{-A}^{A} \vert f_{n} - f\vert\vert\varphi\vert \leqslant \bigl(\int_{-A}^{A}(f_{n} - f)^{2}\bigr)^{1/2} \bigl(\int_{-A}^{A} \varphi^{2}\bigr)^{1/2} .$
 
-Comme $(f_{n}-f)^{2} \geqslant 0$ est intégrable sur $\mathbb{R}$ par hypothèse, $\int^{A}_{-A}(f_{n}-f)^{2} \leqslant \int_{-\infty} (f_{n}-f)^{2} = \Vert f_{n}-f\Vert_{2}^{2}$.
-En posant $M_{\varphi} = \bigl(\int^{A}_{-A} \varphi^{2}\bigr)^{1/2}$, constante finie indépendante de $n$,
+Comme $(f_{n}-f)^{2} \geqslant 0$ est intégrable sur $\mathbb{R}$ par hypothèse, $\int_{-A}^{A}(f_{n}-f)^{2} \leqslant \int_{-\infty}^{+\infty}(f_{n}-f)^{2} = \Vert f_{n}-f\Vert_{2}^{2}$.
+En posant $M_{\varphi} = \bigl(\int_{-A}^{A} \varphi^{2}\bigr)^{1/2}$, constante finie indépendante de $n$,
 
 $\vert T_{fn}(\varphi) - T_{f}(\varphi)\vert \leqslant M_{\varphi} \Vert f_{n} - f\Vert_{2} -_{n}-_{\rightarrow}--_{+}-_{\infty}\rightarrow 0,$ donc $n_{\rightarrow}lim_{+\infty}T_{fn} =^{\mathcal{D}} T_{f}.$
 
@@ -955,7 +956,7 @@ $\square$
 
 **Commentaire du correcteur.** Deux précautions. L'inégalité fournie porte sur un segment $[a,b]$
 : il faut s'y ramener grâce au support de $\varphi$, et non l'appliquer telle quelle sur $\mathbb{R}$. Et la majoration
-$\int^{A}_{-A}(f_{n} - f)^{2} \leqslant \Vert f_{n} - f\Vert_{2}^{2}$ utilise la positivité de l'intégrande, qu'il faut mentionner. Bilan de la
+$\int_{-A}^{A}(f_{n} - f)^{2} \leqslant \Vert f_{n} - f\Vert_{2}^{2}$ utilise la positivité de l'intégrande, qu'il faut mentionner. Bilan de la
 partie D : convergence uniforme ( **Q26**) et convergence en norme $2$ ( **Q27**) entraînent toutes deux
 la convergence au sens des distributions, tandis que la convergence simple ne l'entraîne pas et n'en
 découle pas ( **Q25**).
@@ -967,8 +968,8 @@ $u_{n}(x) = a_{n} cos(nx) + b_{n} sin(nx), S_{N}(x) = \sum_{n=1}^{N}u_{n}(x),$
 
 de sorte que l'hypothèse de l'énoncé s'écrit : pour tout $x \in \mathbb{R}$, $S_{N}(x) \rightarrow 0$ quand $N \rightarrow +\infty$.
 
-**Hypothèse :** $\sum un(x) = 0$ Q33 **:** $\int^{2\pi} F = 0 \Rightarrow F = 0$
-**pour tout** $x \in \mathbb{R} 0$
+**Hypothèse :** $\sum un(x) = 0$ Q33 **:** $\int_{0}^{2\pi} F = 0 \Rightarrow F = 0$
+**pour tout** $x \in \mathbb{R}$
 
 Q28 **(C:a** $a$ **n** $n$ **tor** $\rightarrow$**–L** $0$ **ebeetsg** $b$ **u** $n$ **e)** $\rightarrow 0$ Q32 **:** $F$ **bornée** Q **à** 34 $(a:_{n}/$ Q $n2_{2}$ 9$)$**, a** $(bp_{n}$ **p**$/$ **li** $nq_{2}$ **u**$)$ **ée**
 $\Rightarrow F$ **constante** $\Rightarrow a_{n} = b_{n} = 0$
@@ -1076,9 +1077,9 @@ $n_{\rightarrow}lim_{+\infty}a_{n} = 0$ et $n_{\rightarrow}lim_{+\infty}b_{n} = 
 $\square$
 
 **Commentaire du correcteur.** C'est le lemme de Cantor–Lebesgue. La chute repose sur un
-calcul d'une ligne, mais il doit être écrit : affirmer « $\int^{2\pi}_{0} sin^{2} /= 0$ » sans donner la valeur $\pi$ laisse
+calcul d'une ligne, mais il doit être écrit : affirmer « $\int_{0}^{2\pi} sin^{2} /= 0$ » sans donner la valeur $\pi$ laisse
 la contradiction en suspens. Noter que $\varphi(n) \in \mathbb{N}^{\ast}$ est essentiel : pour un réel $\lambda > 0$ quelconque,
-$\int^{2\pi}_{0} sin^{2}(\lambda x)dx$ ne vaut pas $\pi$ en général.
+$\int_{0}^{2\pi} sin^{2}(\lambda x)dx$ ne vaut pas $\pi$ en général.
 ### Q29
 
 **Stratégie.** Sous l'hypothèse de convergence absolue des coefficients, la série de fonctions converge
@@ -1087,15 +1088,15 @@ d'orthogonalité des fonctions trigonométriques font alors tomber tous les term
 
 $\Vert$ d **R** $u$ o **é** $n_{n}$ **d** $\Vert$ c $a_{\infty}$ u **c** n **t** $\leqslant$ i **i** f **o** o $\vert$ **n** $a$ rm$._{n}\vert$ é $+$ mC $\vert b$ e $o_{n}$ nn $\vert$ tv;,elsraugesrén $\mathbb{R}$ rciee. $\sum$ Snao $($ r $\vert$ sm $ao_{n}$ ma $\vert$ l $+$ em. $\vert$ e $bP_{n}$ e $\vert$ os$)$ tucrloantovfouenrtgc $n$ teiop $\in$ nar $\mathbb{N}$ nh $u^{\ast}$ ylpleeto,ttphoaèursteh, $x$ ydpo $\in$ ontc $\mathbb{R}$ h $\sum^{n}$ è,s $\vert$ e $uud_{n}($ ec $x$ ol$)$'n $\vert$ évn $\leqslant$ eorn $\vert$ g $a$ ce $é^{n}$ n. $\vert$ o $+$ rm $\vert ba^{n}$ l $\vert$ e,mdeonntc,
 
-Relations d'orthogonalité. Pour $m \in \mathbb{Z}$, $\int^{2\pi}_{0} cos(mx)dx = 2\pi$ si $m = 0$ et $0$ sinon, et
-$\int^{2\pi}_{0} sin(mx)dx = 0$ dans tous les cas. Les formules de linéarisation donnent alors, pour $n,k \in \mathbb{N}^{\ast}$
+Relations d'orthogonalité. Pour $m \in \mathbb{Z}$, $\int_{0}^{2\pi} cos(mx)dx = 2\pi$ si $m = 0$ et $0$ sinon, et
+$\int_{0}^{2\pi} sin(mx)dx = 0$ dans tous les cas. Les formules de linéarisation donnent alors, pour $n,k \in \mathbb{N}^{\ast}$
 (en remarquant que $n + k \geqslant 2$ ne s'annule jamais) :
 
-$\int_{0 2\pi}^{2\pi}cos(nx)cos(kx)dx = \frac{1}{2} \int_{0 2\pi}^{2\pi}\bigl(cos((n - k)x) + cos((n + k)x)\bigr)dx = \pi \delta_{n,k},$
+$\int_{0}^{2\pi} cos(nx)cos(kx)dx = \frac{1}{2} \int_{0}^{2\pi}\bigl(cos((n - k)x) + cos((n + k)x)\bigr)dx = \pi \delta_{n,k},$
 
-$\int_{0 2\pi}sin(nx)cos(kx)dx = \frac{1}{2} \int_{0 2\pi}\bigl(sin((n + k)x) + sin((n - k)x)\bigr)dx = 0,$
+$\int_{0}^{2\pi} sin(nx)cos(kx)dx = \frac{1}{2} \int_{0}^{2\pi}\bigl(sin((n + k)x) + sin((n - k)x)\bigr)dx = 0,$
 
-$\int_{0} sin(nx)sin(kx)dx = \frac{1}{2} \int_{0} \bigl(cos((n - k)x) - cos((n + k)x)\bigr)dx = \pi \delta_{n,k},$
+$\int_{0}^{2\pi} sin(nx)sin(kx)dx = \frac{1}{2} \int_{0}^{2\pi}\bigl(cos((n - k)x) - cos((n + k)x)\bigr)dx = \pi \delta_{n,k},$
 
 où $\delta_{n,k}$ vaut $1$ si $n = k$ et $0$ sinon.
 Conclusion. Soit $k \in \mathbb{N}^{\ast}$. La série $\sum u_{n}$ converge uniformément sur le segment $[0,2\pi]$ et $x \mapsto$
@@ -1140,9 +1141,9 @@ uniformément vers $F$ ( **Q30**). On transporte donc cette convergence au nivea
 
 $F$
 
-**Rédaction.** Posons $F_{N} = \sum_{n}^{N}_{n=1} f_{n}$ pour $N \in \mathbb{N}^{\ast}$.
+**Rédaction.** Posons $F_{N} = \sum_{n=1}^{N} f_{n}$ pour $N \in \mathbb{N}^{\ast}$.
 
-1. Calcul de $T_{F_{N}}^{\prime\prime}$. Chaque $f$ est de classe $\mathcal{C}^{\infty}$ sur $\mathbb{R}$, donc $F_{N}$ aussi, et
+1. Calcul de $T_{F_{N}}^{\prime\prime}$. Chaque $f_{n}$ est de classe $\mathcal{C}^{\infty}$ sur $\mathbb{R}$, donc $F_{N}$ aussi, et
 
 $F_{N}^{\prime\prime}(x) = \sum_{n=1}^{N}\bigl(-\frac{a_{n}}{n^{2}} n^{2} cos(nx) - \frac{b_{n}}{n^{2}} n^{2} sin(nx)\bigr) = -\sum_{n=1}^{N}u_{n}(x) = -S_{N}(x).$
 
@@ -1161,7 +1162,7 @@ $T_{F}^{\prime\prime}(\varphi) = -\int_{N\rightarrow+\infty -A}^{A}lim S_{N}(x)\
 $\mathbb{R}$, donc $(S_{N}\varphi)$ converge simplement vers $0$ sur le segment $[-A,A]$. En passant à la limite sous
 l'intégrale — c'est l'interversion que l'énoncé attend ici, licite par le théorème de convergence dominée
 appliqué aux sommes partielles dès que celles-ci sont majorées sur $[-A,A]$ par une fonction intégrable
-tinoduétepe $\varphi$ nd $\in$ an $\mathcal{D}$ t $($ e $\mathbb{R}$ d$)$ e, s $N$ oit; $T$ v $o_{\prime\prime}$ ir $=$ la $0$.remarque ci-dessous — on obtient $\int^{A}_{-A} S_{N}\varphi \rightarrow 0$, donc $T_{F}^{\prime\prime}(\varphi) = 0$ pour
+tinoduétepe $\varphi$ nd $\in$ an $\mathcal{D}$ t $($ e $\mathbb{R}$ d$)$ e, s $N$ oit; $T$ v $o_{\prime\prime}$ ir $=$ la $0$.remarque ci-dessous — on obtient $\int_{-A}^{A} S_{N}\varphi \rightarrow 0$, donc $T_{F}^{\prime\prime}(\varphi) = 0$ pour
 
 $F$
 4. Conclusion. $F$ est continue sur $\mathbb{R}$ ( **Q30**) et $T_{F}^{\prime\prime} = 0$ : la question **Q20** s'applique et
@@ -1186,8 +1187,8 @@ triviale.
 **Commentaire du correcteur.** La force de la méthode mérite d'être soulignée : on ne dérive
 jamais la série $\sum_{F}u_{n}$, dont rien ne garantit qu'elle définisse une fonction régulière ; on dérive la
 distribution $T$ , opération toujours licite ( **Q14**) et compatible avec les limites ( **Q24**). Deux erreurs
-de méthode à éviter : dériver terme à term $\sum_{\prime n}$ e $f_{n}$ au sens des fonctions — le théorème correspondant
-exigerait la convergence uniforme de $\sum f$ , dont on ne sait rien — et oublier de vérifier que $F$ est
+de méthode à éviter : dériver terme à term $\sum_{\prime}$ e $f_{n}$ au sens des fonctions — le théorème correspondant
+exigerait la convergence uniforme de $\sum f_{n}$, dont on ne sait rien — et oublier de vérifier que $F$ est
 continue avant d'invoquer **Q20**, qui ne s'applique qu'aux fonctions continues.
 ### Q32
 
@@ -1220,7 +1221,7 @@ $\int_{0}^{2\pi} f_{n}(x)dx = \frac{a_{n}}{n^{2}} \int_{0}^{2\pi} cos(nx)dx+\fra
 
 $\{ =\}\{_{0} \} \{ =\}\{_{0} \}$
 
-donc $\int_{0}^{2\pi} F(x)dx = \sum_{n=1 0}^{+\infty}\int^{2\pi} f_{n}(x)dx = 0$. Mais $F$ est la constante $d$ ( **Q32**), donc $\int^{2\pi}_{0} F = 2\pi d$.
+donc $\int_{0}^{2\pi} F(x)dx = \sum_{n=1 0}^{+\infty}\int^{2\pi} f_{n}(x)dx = 0$. Mais $F$ est la constante $d$ ( **Q32**), donc $\int_{0}^{2\pi} F = 2\pi d$.
 
 Ainsi $2\pi d = 0$, d'où $d = 0$ et
 $F = 0$ sur $\mathbb{R}.$
@@ -1229,7 +1230,7 @@ $\square$
 
 **Commentaire du correcteur.** La longueur $2\pi$ n'est pas un choix esthétique : c'est la seule pour
 laquelle toutes les fonctions $cos(n\cdot)$ et $sin(n\cdot)$, $n \geqslant 1$, ont simultanément une intégrale nulle. Sur
-$[0,\pi]$ par exemple, $\int^{\pi}_{0} sin(nx)dx /= 0$ pour $n$ impair, et l'argument s'effondre.
+$[0,\pi]$ par exemple, $\int_{0}^{\pi} sin(nx)dx /= 0$ pour $n$ impair, et l'argument s'effondre.
 ### Q34
 
 **Stratégie.** Après division par $n^{2}$, les coefficients sont devenus absolument sommables : la série
@@ -1238,7 +1239,7 @@ $\sum f_{n}$ relève donc de **Q29**, dont toutes les hypothèses sont maintenan
 **Rédaction.** Posons $\alpha_{n} = \frac{a_{n}}{n^{2}}$ et $\beta_{n} = \frac{b_{n}}{n^{2}}$ pour $n \in \mathbb{N}^{\ast}$, de sorte que $f_{n}(x) = \alpha_{n} cos(nx) +$
 
 $\beta_{n} sin(nx)$. Vérifi $\bigl($ ons que les suites $(\alpha_{n})$ e $\bigr)$ t $(\beta )$ satisfont les hypothèses de **Q29** :
-• la série $\sum_{n\geqslant1} \alpha_{n} cos(nx) + \beta_{n} sin(nx) =\sum^{n}_{n\geqslant1} f_{n}(x)$ converge pour tout réel $x$ ( **Q30**) et sa
+• la série $\sum_{n\geqslant1} \alpha_{n} cos(nx) + \beta_{n} sin(nx) =\sum_{n\geqslant1}^{n} f_{n}(x)$ converge pour tout réel $x$ ( **Q30**) et sa
 
 somme $F$ est la fonction nulle ( **Q33**) ;
 • acovnecvelreg $M$ entd.e **Q30**, $\vert\alpha_{n}\vert \leqslant M/n^{2}$ et $\vert\beta_{n}\vert \leqslant M/n^{2}$, et $\sum1/n^{2}$ converge : les séries $\sum\vert\alpha_{n}\vert$ et $\sum\vert\beta_{n}\vert$
@@ -1248,7 +1249,7 @@ $\beta_{n} = 0$ pour tout $n \in \mathbb{N}^{\ast}$. En multipliant par $n^{2} /
 
 $\forall n \in \mathbb{N}^{\ast}, a_{n} = b_{n} = 0.$
 
-$\sum_{n\geqslant}O_{1}$ n $\bigl(a_{n}$ a $co$ a $s$ i $($ n $n$ s $x$ i $)$ d $+$ ém $bo_{n}$ n $s$ t $i$ r $n$ é $(nx$ le$)\bigr)$ thcéoonrvèemrgee de'nuntiocuitté pdoeintCadneto $\mathbb{R}$ r v:erssi $0$,uanleorssétroieustrsiegsoncoomeffiétcriieqnutes
+$\sum_{n\geqslant1}$ On $\bigl(a_{n}$ a $co$ a $s$ i $($ n $n$ s $x$ i $)$ d $+$ ém $bo_{n}$ n $s$ t $i$ r $n$ é $(nx$ le$)\bigr)$ thcéoonrvèemrgee de'nuntiocuitté pdoeintCadneto $\mathbb{R}$ r v:erssi $0$,uanleorssétroieustrsiegsoncoomeffiétcriieqnutes
 
 sont nuls — sans aucune hypothèse de convergence absolue, ni même de convergence uniforme. En
 particulier, par différence, deux séries trigonométriques convergeant en tout point vers une même

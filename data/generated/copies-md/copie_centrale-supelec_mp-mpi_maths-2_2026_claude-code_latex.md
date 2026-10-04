@@ -15,7 +15,7 @@ s'annule pas dans le demi-plan $Re(s) > \frac{1}{2}$. La partie A rassemble les 
 sur $]1,+\infty[$, le produit eulérien par les familles sommables (qui donne déjà la non-annulation sur
 $R$ ét $e$ u $($ d $s$ i$)$ e, $>$ po $1$ u)r, $k$ un $\geqslant$ e $2$ i,nltaégfroanlcetidoen r $fé_{k}$ f $($ é $t$ r$)$ en $=$ c $e_{\frac{1}{k}}\lfloor e_{\frac{1}{t}}$ t $\rfloor$ u$-$ ne $\lfloor_{\frac{1}{kt}}$ fa $\rfloor$ m:ilslae tdreandsifsoqrumeéseddue Mplaelnlincovmauptl $e_{\frac{1}{s}}$ x $\bigl($ e$._{\frac{1}{k}} -$ L $a_{\frac{1}{k^{s}}}$ p $\bigr)\zeta$ a $($ r $s$ ti$)$ e, cBe
 
-qui fabrique un zéro de $\zeta$ en chaque $f_{k}$, et un prolongement de $\zeta$ à $Re(s) > 0$ donne $\int^{1}_{0} f_{k} = \frac{lnk}{k}$. La
+qui fabrique un zéro de $\zeta$ en chaque $f_{k}$, et un prolongement de $\zeta$ à $Re(s) > 0$ donne $\int_{0}^{1} f_{k} = \frac{lnk}{k}$. La
 partie C munit l'espace des fonctions de carré intégrable sur $]0,1]$ d'un produit scalaire, montre que
 la famille $(f_{k})_{k\geqslant2}$ est libre, et introduit la distance $d_{n}$ de la fonction constante $1$ à $Vect(f_{2},...,f_{n})$.
 La partie D fait la soudure : si $\zeta(s) = 0$ avec $Re(s) > \frac{1}{2}$, l'inégalité de Cauchy-Schwarz force
@@ -26,7 +26,7 @@ de commencer :
 • **A-I** (Q1–Q3) et **A-III** (Q11) sont des questions de cours autonomes ; **A-IV** (Q12–Q14) est un
 exercice de géométrie du plan complexe entièrement indépendant du reste, réutilisé seulement en
 **Q38**.
-• **A** $\rightarrow$**-I** Q **I** 9(Q $\rightarrow$ 4–QQ1100.)UensteuenrreeuchraeînneQ:6Qse6 p(sroompamgeabjiulistqéu)'à $\rightarrow$ QQ107.(limite) $\rightarrow$ Q8 (convergence de $\sum^{-x}p_{i}$ )
+• **A** $\rightarrow$**-I** Q **I** 9(Q $\rightarrow$ 4–QQ1100.)UensteuenrreeuchraeînneQ:6Qse6 p(sroompamgeabjiulistqéu)'à $\rightarrow$ QQ107.(limite) $\rightarrow$ Q8 (convergence de $\sum_{i}^{-x}p$ )
 
 • **B-I** repose sur un unique calcul, celui de Q20 ; Q21 s'en déduit par la même technique appliquée
 à $\lfloor1/(kt)\rfloor$. Q16 est la question technique de la partie : tout le reste de B et de C s'appuie sur
@@ -157,17 +157,19 @@ des sommes.
 **Rédaction.** Fixons $n \geqslant 1$ et $s$ avec $x = Re(s) > 1$. Pour $a,b > 0$, $e^{sln(ab)} = e^{slna}e^{slnb}$, donc
 $(ab)^{s} = a^{s}b^{s}$ ; de même $(p^{m})^{s} = e^{smlnp} = (p^{s})^{m}$. Par conséquent, en posant $q_{i} = p_{i}^{-s}$,
 
-$\frac{1}{(p^{m1} \cdot\cdot\cdot p^{mn})^{s}} = \prod_{i i=1}^{n m}q i$ pour tout $(m_{1},...,m_{n}) \in \mathbb{N}^{n}.$
+$n$
+$\frac{1}{(p^{m1} \cdot\cdot\cdot p^{mn})^{s}} = \prod_{i}^{m}q i$ pour tout $(m_{1},...,m_{n}) \in \mathbb{N}^{n}.$
 
-$1 n$
+$1 n i=1$
 
 gDé'oampréètsrilqaueQ $($ 4 $q,_{m}\vert q)_{i}\vert = pe_{i}^{-}$ s $t^{x}$,doentc $ps_{i}$ o $\geqslant$ mm $2$,ab $x$ le $>$, d $1$ e $>$ som $0$ mdeonnent $0 < \vert q_{i}\vert = p_{i}^{-x} \leqslant 2^{-x} < 1$. La famille
 
-$\sum_{m\in\mathbb{N}}^{m\in\mathbb{N} m}q_{i} = \frac{1}{1 - q_{i}} = \frac{1}{1 -}_{\frac{1}{p_{i}^{s}}} \Bigl($ car $\sum_{m} \vert q_{i}\vert^{m} = \frac{1}{1-p^{-x}}_{i} < +\infty\Bigr).$
-$i$
+$i m\in\mathbb{N}$
+
+$\sum_{m\in\mathbb{N}}^{m}q_{i} = \frac{1}{1 - q_{i}} = \frac{1}{1 -}_{\frac{1}{p_{i}^{s}}} \Bigl($ car $\sum_{m} \vert q_{i}\vert^{m} = \frac{1}{1-p^{-x}}_{i} < +\infty\Bigr).$
 
 Le théorème sur le produit d'un nombre fini de familles sommables (extension du cas de deux familles,
-au programme) s'applique : la famille $\bigl(\prod^{n}_{i=1} q_{i}^{m_{i}}\bigr)_{(m1,...,mn)\in\mathbb{N}^{n}}$ est sommable et
+au programme) s'applique : la famille $\bigl(\prod_{i=1}^{n} q_{i}^{m_{i}}\bigr)_{(m1,...,mn)\in\mathbb{N}^{n}}$ est sommable et
 
 $S_{n}(s) = \sum_{(m1,...,mn)\in\mathbb{N}^{n}} \frac{1}{(p^{m1} \cdot\cdot\cdot p^{mn})^{s}} = \prod_{i=1 m\in\mathbb{N}}^{n}\sum^{m}q_{i} = \prod_{i=1}^{n} \frac{1}{1 -} .$
 $1 n \frac{1}{p_{i}^{s}}$
@@ -223,7 +225,7 @@ traduit une confusion entre les deux indexations), et oublier de dire pourquoi t
 **Stratégie.** On travaille avec $s = x$ réel $> 1$. La suite $(S_{n}(x))$ converge vers $\zeta(x) > 0$ ; en passant
 au logarithme, on transforme le produit en une série à termes positifs convergente, puis on compare
 $-ln(1 - u)$ à $u$.
-**Rédaction.** D'après la Q6 appliquée à $s = x$ réel, $S_{n}(x) = \prod^{n}_{i=1}(1 - p_{i}^{-x})^{-1} > 0$, et d'après la
+**Rédaction.** D'après la Q6 appliquée à $s = x$ réel, $S_{n}(x) = \prod_{i=1}^{n}(1 - p_{i}^{-x})^{-1} > 0$, et d'après la
 Q7, $S_{n}(x) \rightarrow \zeta(x)$, avec $\zeta(x) \geqslant 1 > 0$ (Q3). La fonction $ln$ étant continue en $\zeta(x) > 0$,
 
 $lnS_{n}(x) -_{n}-_{\rightarrow}--_{+}-_{\infty}\rightarrow ln\zeta(x) \in \mathbb{R}.$
@@ -237,7 +239,7 @@ positifs, et cette suite de sommes partielles converge. Donc la série $\sum_{i}
 Enfin, pour $u \in [0,1[$, la fonction $\psi(u) = -ln(1 - u) - u$ vérifie $\psi(0) = 0$ et $\psi^{\prime}(u) = \frac{1}{1-u} - 1 =$
 $\frac{u}{1-u} \geqslant 0$, donc $\psi \geqslant 0$ :
 $0 \leqslant u \leqslant -ln(1 - u_{i}).$
-Par comparaison de séries à termes positifs, $\sum^{i}_{i} u_{i}$ converge :
+Par comparaison de séries à termes positifs, $\sum_{i}^{i} u_{i}$ converge :
 
 la série $\sum_{i\geqslant1 i}\frac{1}{p^{x}}$ converge (pour $x > 1).$
 
@@ -251,7 +253,7 @@ $ln$), pas assénée. Signalons que le résultat est spécifique à $x > 1$ : po
 **Question 9**
 
 **Stratégie.** Comme l'indique l'énoncé, on passe au logarithme : $lna_{n}$ est la somme partielle d'une
-série à termes de signe constant, dominée par $\sum^{-x}p_{i}$ , convergente d'après la Q8. La limite de $a_{n}$
+série à termes de signe constant, dominée par $\sum_{i}^{-x}p$ , convergente d'après la Q8. La limite de $a_{n}$
 s'obtient par continuité de $exp$ et est strictement positive car $lna_{n}$ converge dans $\mathbb{R}$.
 $x$
 **Rédaction.** Pour tout $i$, $\frac{p_{i}}{p_{i}^{x}+1} = \frac{1}{1+p^{-x}} \in]0,1[$, donc $a_{n} > 0$ et
@@ -263,7 +265,7 @@ $\frac{u}{1+u}$ est positive). Donc
 $0 \leqslant ln\bigl(1 + p_{i}^{-x}\bigr) \leqslant \frac{1}{p^{x}}_{i},$
 
 et la série $\sum_{i} p_{i}^{-x}$ converge (Q8) : par comparaison de séries à termes positifs, $\sum_{i} ln(1 + p_{i}^{-x})$
-cl'oenxvpeorngeen.tieNlleo,tons $L = \sum^{+\infty}_{i=1} ln(1 + p_{i}^{-x}) \in \mathbb{R}^{+}$. Alors $lna_{n} \rightarrow -L$, et par continuité de
+cl'oenxvpeorngeen.tieNlleo,tons $L = \sum_{i=1}^{+\infty} ln(1 + p_{i}^{-x}) \in \mathbb{R}^{+}$. Alors $lna_{n} \rightarrow -L$, et par continuité de
 
 $a_{n} -_{n}-_{\rightarrow}--_{+}-_{\infty}\rightarrow \ell = e^{-L} > 0 .$
 
@@ -310,7 +312,7 @@ la Q4 appliquée à l'exposant $2(s - 1)$, dont la partie réelle est $2(x - 1)$
 
 $\vert t^{2(s-1)}\vert = t^{2(x-1)}.$
 
-L'intégrale $\int^{1}_{0} t^{2(x-1)}dt$ est une intégrale de Riemann en $0$ d'exposant $\alpha = 2 - 2x$ ; elle converge si
+L'intégrale $\int_{0}^{1} t^{2(x-1)}dt$ est une intégrale de Riemann en $0$ d'exposant $\alpha = 2 - 2x$ ; elle converge si
 et seulement si $2 - 2x < 1$, c'est-à-dire $x > \frac{1}{2}$, ce qui est notre hypothèse. Donc $t \mapsto t^{2(s-1)}$ est
 intégrable sur $]0,1]$.
 De plus, toujours par la Q4, $\vert t^{s-1}\vert = t^{x-1}$, donc $\vert t^{s-1}\vert^{2} = t^{2(x-1)}$ et
@@ -396,9 +398,9 @@ gauche de $\mathcal{D}_{d}$, qui balaie $]\frac{1}{2},1[$ quand $d$ parcourt $]0
 **Stratégie.** La condition définissant $\Delta_{d}$ est linéaire en $d^{2}$ : en faisant tendre $d$ vers $0$ on obtient une
 condition nécessaire, et la réciproque est immédiate.
 **Rédaction.** Notons $\mathcal{H} = \{s \in \mathbb{C} : Re(s) \leqslant \frac{1}{2}\}$.
-pou $\bullet$ r t $\mathcal{H}$ ou $\subset$ t $d\bigcap$. $d \Delta_{d}$. Si $Re(s) \leqslant \frac{1}{2}$, alors $2Re(s) - 1 \leqslant 0 \leqslant d^{2}\vert s\vert^{2}$ pour tout $d \in]0,1[$, donc $s \in \Delta_{d}$
+pou $\bullet$ r t $\mathcal{H}$ ou $\subset$ t $d\bigcap_{d}$. $\Delta_{d}$. Si $Re(s) \leqslant \frac{1}{2}$, alors $2Re(s) - 1 \leqslant 0 \leqslant d^{2}\vert s\vert^{2}$ pour tout $d \in]0,1[$, donc $s \in \Delta_{d}$
 
-$\bullet \bigcap_{d} \Delta_{d} \subset \mathcal{H}$. Soit $s \in \bigcap_{d\in]0,1[ +} \Delta_{d}$. Pour tout $d \in]0,1[$, $2Re(s) - 1 \leqslant d^{2}\vert s\vert^{2}$. Le membre de
+$\bullet \bigcap_{d} \Delta_{d} \subset \mathcal{H}$. Soit $s \in \bigcap_{d\in]0,1[}_{+} \Delta_{d}$. Pour tout $d \in]0,1[$, $2Re(s) - 1 \leqslant d^{2}\vert s\vert^{2}$. Le membre de
 àdrloaitleimteitneddvaenrss u $0$ nleorinsqéugaeli $d$ té $\rightarrow$ la $0$ rge,( $\vert2s\vert R$ e $e$ s $($ t $s)$ fi$-$ xé $1$), $\leqslant$ et $0$ l,esmoitem $R$ b $e$ r $($ e $s)$ d $\leqslant$ e $g_{\frac{1}{2}}$ a.uche est constant : par passage
 
 Par double inclusion, $\Bigl\{ \Bigr\}$
@@ -521,9 +523,9 @@ $[a,1]$, et ils sont en nombre fini. Sur $[a,1]$, $f_{k}$ est donc une fonction 
 morceau d'une subdivision finie), en particulier continue par morceaux. Comme cela vaut pour tout
 segment $[a,1] \subset]0,1]$, $f_{k}$ est continue par morceaux sur $]0,1]$.
 Intégrabilité. D'après la Q16, $\vert f_{k}\vert \leqslant \frac{k-1}{k}$ sur $]0,1]$, et la fonction constante $\frac{k-1}{k}$ est intégrable sur
-l'intervalle borné $]0,1]$ (d'intégrale $\frac{k-1}{k}$). Par comparaison, $\int^{1}_{0} \vert f_{k}\vert$ converge :
+l'intervalle borné $]0,1]$ (d'intégrale $\frac{k-1}{k}$). Par comparaison, $\int_{0}^{1} \vert f_{k}\vert$ converge :
 
-$f_{k}$ est continue par morceaux et intégrable sur $]0,1],$ avec $\int^{1}_{0} \vert f_{k}\vert \leqslant \frac{k-1}{k} .$
+$f_{k}$ est continue par morceaux et intégrable sur $]0,1],$ avec $\int_{0}^{1} \vert f_{k}\vert \leqslant \frac{k-1}{k} .$
 
 $\square$
 
@@ -560,7 +562,7 @@ $]0,1]$.
 
 $0 \leqslant \phi(t) \leqslant \frac{1}{kt} t^{s-1} = \frac{1}{k} t^{s-2}.$
 
-L'intégrale $\int^{1}_{0} t^{s-2}dt$ est une intégrale de Riemann en $0$ d'exposant $2 - s < 1$ : elle converge. Par
+L'intégrale $\int_{0}^{1} t^{s-2}dt$ est une intégrale de Riemann en $0$ d'exposant $2 - s < 1$ : elle converge. Par
 comparaison de fonctions positives continues par morceaux,
 
 $\int_{0}^{1}\Bigl\lfloor\frac{1}{kt}\Bigr\rfloor t^{s-1}dt$ converge (et est positive), pour tout $k \geqslant 1, s > 1.$
@@ -581,25 +583,26 @@ se fait ensuite par une transformation d'Abel sur les sommes partielles.
 de Chasles,
 $\int_{1/(N+1)}^{1}\Bigl\lfloor\frac{1}{t}\Bigr\rfloor t^{s-1}dt = \sum_{j=1 1/(j+1)}^{N}\int^{1/j} j t^{s-1}dt.$
 
-D'après la Q19 ( $k = 1$), $\int^{1}_{0}\lfloor\frac{1}{t}\rfloor t^{s-1}dt$ converge, donc le membre de gauche tend vers $F(s)$ quand
+D'après la Q19 ( $k = 1$), $\int_{0}^{1}\lfloor\frac{1}{t}\rfloor t^{s-1}dt$ converge, donc le membre de gauche tend vers $F(s)$ quand
 $N \rightarrow +\infty$. La série de droite converge donc, de somme $F(s)$ :
 
 $F(s) = \sum_{j=1}^{+\infty}j \int_{1/(j+1)}^{1/j} t^{s-1}dt.$
 
-**(b) Calcul.** Comme $s > 1$, $\int^{1/j}_{1/(j+1)} t^{s-1}dt = \frac{1}{s}\Bigl(\frac{1}{j^{s}} - \frac{1}{(j+1)^{s}}\Bigr)$. Calculons la somme partielle
+**(b) Calcul.** Comme $s > 1$, $\int_{1/(j+1)}^{1/j} t^{s-1}dt = \frac{1}{s}\Bigl(\frac{1}{j^{s}} - \frac{1}{(j+1)^{s}}\Bigr)$. Calculons la somme partielle
 
-$T_{N} = \sum_{j=1}^{N}j\Bigl(\frac{1}{j^{s}} - \frac{1}{(j + 1)^{s}}\Bigr) = \sum_{j=1}^{N 1-s}j - \sum_{j=1}^{N} \frac{j}{(j + 1)^{s}} .$
+$T_{N} = \sum_{j=1}^{N}j\Bigl(\frac{1}{j^{s}} - \frac{1}{(j + 1)^{s}}\Bigr) = \sum_{j=1}^{1-s}^{N}j - \sum_{j=1}^{N} \frac{j}{(j + 1)^{s}} .$
 
 $\{ A\}_{N}\{ \} \{ B\}_{N}\{ \}$
 
 Le changement d'indice $i = j + 1$ donne
 
-$B_{N} = \sum_{i=2}^{N+1} \frac{i - 1}{i^{s}} = \sum_{i=2}^{N+1 1-s}i - \sum_{i=2}^{N+1} \frac{1}{i^{s}},$
+$N+1$
+$B_{N} = \sum_{i=2}^{N+1} \frac{i - 1}{i^{s}} = \sum_{i=2}^{1-s}i - \sum_{i=2}^{N+1} \frac{1}{i^{s}},$
 
-d'où $\Bigl( \Bigr)$
-$T_{N} = \sum_{j=1}^{N 1-s}j - \sum_{i=2}^{N+1 1-s}i + \sum_{i=2}^{N+1} \frac{1}{i^{s}} = 1 - (N + 1)^{1-s} + \sum_{i=2}^{N+1} \frac{1}{i^{s}}.$
+d'où $\Bigl( N N_{+1} \Bigr)$
+$T_{N} = \sum_{j=1}^{1-s}j - \sum_{i=2}^{1-s}i + \sum_{i=2}^{N+1} \frac{1}{i^{s}} = 1 - (N + 1)^{1-s} + \sum_{i=2}^{N+1} \frac{1}{i^{s}}.$
 
-Comme $s > 1$, $(N + 1)^{1-s} \rightarrow 0$ et $\sum^{N+1}_{i=2} i^{-s} \rightarrow \zeta(s) - 1$. Donc $T_{N} \rightarrow \zeta(s)$ et
+Comme $s > 1$, $(N + 1)^{1-s} \rightarrow 0$ et $\sum_{i=2}^{N+1} i^{-s} \rightarrow \zeta(s) - 1$. Donc $T_{N} \rightarrow \zeta(s)$ et
 
 $F(s) = \sum_{j=1}^{+\infty}j \int_{1/(j+1)}^{1/j} t^{s-1}dt = \frac{1}{s} \zeta(s) (s > 1).$
 
@@ -615,15 +618,15 @@ quand $s \rightarrow 1^{+}$, comme il se doit puisque $\lfloor\frac{1}{t}\rfloor
 
 **Question 21**
 
-**Stratégie.** Par linéarité, il suffit de calculer $\int^{1}_{0}\lfloor\frac{1}{kt}\rfloor t^{s-1}dt$. On refait le découpage de la Q20 : les
+**Stratégie.** Par linéarité, il suffit de calculer $\int_{0}^{1}\lfloor\frac{1}{kt}\rfloor t^{s-1}dt$. On refait le découpage de la Q20 : les
 paliers de $\lfloor\frac{1}{kt}\rfloor$ sont les $]\frac{1}{k(j+1)}, \frac{1}{kj}]$, et le calcul se ramène au même télescopage, au facteur $k^{-s}$ près.
 
-**Rédaction.** Soit $k \geqslant 2$ et $s > 1$. Les deux intégrales $\int^{1}_{0}\lfloor\frac{1}{t}\rfloor t^{s-1}dt$ et $\int^{1}_{0}\lfloor\frac{1}{kt}\rfloor t^{s-1}dt$ convergent
+**Rédaction.** Soit $k \geqslant 2$ et $s > 1$. Les deux intégrales $\int_{0}^{1}\lfloor\frac{1}{t}\rfloor t^{s-1}dt$ et $\int_{0}^{1}\lfloor\frac{1}{kt}\rfloor t^{s-1}dt$ convergent
 (Q19 avec $k = 1$ puis avec $k$), donc par linéarité des intégrales généralisées convergentes,
 
 $\int_{0}^{1} f_{k}(t)t^{s-1}dt = \frac{1}{k} \int_{0}^{1}\Bigl\lfloor\frac{1}{t}\Bigr\rfloor t^{s-1}dt - \int_{0}^{1}\Bigl\lfloor\frac{1}{kt}\Bigr\rfloor t^{s-1}dt = \frac{1}{k}F(s) - I_{k}(s),$
 
-où $I_{k}(s) = \int^{1}_{0}\lfloor\frac{1}{kt}\rfloor t^{s-1}dt$.
+où $I_{k}(s) = \int_{0}^{1}\lfloor\frac{1}{kt}\rfloor t^{s-1}dt$.
 
 Calcul de $I_{k}(s)$. Pour $t \in]\frac{1}{k},1]$ on a $0 < \frac{1}{kt} < 1$, donc $\lfloor\frac{1}{kt}\rfloor = 0$ : l'intégrande est nul sur $]\frac{1}{k},1]$.
 Pour $j \geqslant 1$, $\Bigl\lfloor \Bigr\rfloor \Bigr] \Bigr]$
@@ -673,9 +676,9 @@ Le résultat annonce déjà le rôle de $\zeta(s + 1)$ dans la question suivante
 
 **Stratégie.** Positivité par croissance de $t \mapsto t^{-s}$ ; majoration par l'inégalité des accroissements finis,
 avec la borne de la Q22 ; sommation. $\bigl( \bigr)$
-**Rédaction.** Soit $s > 0$ et $k \geqslant 1$. Notons $w_{k} =\int_{s}^{k+1}_{k} \frac{1}{k^{s}} - \frac{1}{t^{s}} dt$.
+**Rédaction.** Soit $s > 0$ et $k \geqslant 1$. Notons $w_{k} = \int_{k}^{k+1} \frac{1}{k^{s}} - \frac{1}{t^{s}} dt$.
 
-Positivité. Pour $t \in [k,k + 1]$, $t \geqslant k > 0$ donc $t \geqslant k^{s}$ (la fonction $u \mapsto u^{s}$ est croissante sur $\mathbb{R}^{+\ast}$
+Positivité. Pour $t \in [k,k + 1]$, $t \geqslant k > 0$ donc $t^{s} \geqslant k^{s}$ (la fonction $u \mapsto u^{s}$ est croissante sur $\mathbb{R}^{+\ast}$
 car $s > 0$), d'où $\frac{1}{t^{s}} \leqslant \frac{1}{k^{s}}$ : l'intégrande est positif, donc $w_{k} \geqslant 0$.
 
 Majoration. $h : t \mapsto t^{-s}$ est de classe $\mathcal{C}^{1}$ sur $[k,k + 1]$ ; l'inégalité des accroissements finis donne,
@@ -719,9 +722,9 @@ $\sum_{k=1 k}^{N}\int^{k+1}\Bigl(\frac{1}{k^{s}} - \frac{1}{t^{s}}\Bigr)dt = \su
 
 Or, $s /= 1$ :
 
-$\int_{1 N}^{N+1} \frac{dt}{t^{s}} = \bigl[\frac{t^{1-s}}{1 - s}\bigr]_{1}^{N+1} = \frac{1 - (N + 1)^{1-s}}{s - 1} -_{N}-_{\rightarrow}--_{+}-_{\infty}\rightarrow \frac{1}{s - 1} ($ car $1 - s < 0).$
+$\int_{1}^{N+1} \frac{dt}{t^{s}} = \bigl[\frac{t^{1-s}}{1 - s}\bigr]_{1}^{N+1} = \frac{1 - (N + 1)^{1-s}}{s - 1} -_{N}-_{\rightarrow}--_{+}-_{\infty}\rightarrow \frac{1}{s - 1} ($ car $1 - s < 0).$
 
-De plus $\sum_{k=1} k^{-s} \rightarrow \zeta(s)$. En passant à la limite :
+De plus $\sum_{k=1}^{N} k^{-s} \rightarrow \zeta(s)$. En passant à la limite :
 
 $G(s) = \zeta(s) - \frac{1}{s - 1},$ soit $\zeta(s) - G(s) = \frac{1}{s - 1} (s > 1).$
 
@@ -736,7 +739,7 @@ $\zeta(s) = \frac{1}{s - 1} + O(1)$ lorsque $s \rightarrow 1^{+}.$
 $\square$
 
 **Commentaire du correcteur.** L'égalité s'obtient sur les sommes partielles puis par passage à
-la limite : écrire directement $G(s) = \zeta(s) - \int^{+\infty}_{1} t^{-s}dt$ revient à séparer une série et une intégrale
+la limite : écrire directement $G(s) = \zeta(s) - \int_{1}^{+\infty} t^{-s}dt$ revient à séparer une série et une intégrale
 
 sans dire qu'elles convergent séparément — ce qui est vrai ici pour $s > 1$, mais faux pour $s \leqslant 1$,
 et c'est justement là que réside l'intérêt de $G$. Pour le $O(1)$, il faut produire une borne explicite
@@ -777,7 +780,7 @@ $s < 1$ la majoration s'inverserait.
 
 **Question 26**
 
-**Stratégie.** On fait tendre $s$ vers $1^{+}$ dans l'égalité de la Q21. Le membre de gauche tend vers $\int^{1}_{0} f_{k}$
+**Stratégie.** On fait tendre $s$ vers $1^{+}$ dans l'égalité de la Q21. Le membre de gauche tend vers $\int_{0}^{1} f_{k}$
 (Q25) ; à droite, le facteur $\frac{1}{k} - \frac{1}{k^{s}}$ s'annule en $s = 1$ et compense exactement le pôle de $\zeta$ mis en
 évidence en Q24.
 **Rédaction.** Soit $k \geqslant 2$ et $s \in]1,2]$. D'après la Q21 puis la Q24 ( $\zeta(s) = \frac{1}{s-1} + G(s)$) :
@@ -793,8 +796,8 @@ $\frac{-}{s - 1} = \frac{lnk}{k} \cdot \frac{1 - e^{-(s-1)lnk}}{(s - 1)lnk} -_{s
 
 et $\frac{1}{s}$ L $\rightarrow$ imi $1$ t,eledepr $($ o $II$ d$)$ u.itDt'aenpdrèsvelrasQ $0$.24, $0 \leqslant G(s) \leqslant 2\zeta(2)$ sur $]1,2]$ : $G$ est bornée. Comme $\frac{1}{k} - \frac{1}{k^{s}} \rightarrow 0$
 
-Donc $\int^{1}_{0} f_{k}(t)t^{s-1}dt \rightarrow \frac{lnk}{k}$ quand $s \rightarrow 1^{+}$. Or la Q25 affirme que cette même quantité tend vers
-$\int^{1}_{0} f_{k}(t)dt$. Par unicité de la limite,
+Donc $\int_{0}^{1} f_{k}(t)t^{s-1}dt \rightarrow \frac{lnk}{k}$ quand $s \rightarrow 1^{+}$. Or la Q25 affirme que cette même quantité tend vers
+$\int_{0}^{1} f_{k}(t)dt$. Par unicité de la limite,
 
 $\int_{0}^{1} f_{k}(t)dt = \frac{lnk}{k} (k \geqslant 2).$
 
@@ -804,7 +807,7 @@ $\square$
 en séparant le pôle $\frac{1}{s-1}$ (Q24) du reste borné, et non écrire « $\zeta(s) \sim \frac{1}{s-1}$ donc le produit tend vers...
 », ce qui n'est légitime qu'après avoir vérifié que le facteur restant a une limite finie non nulle. La
 borne de $G$ est indispensable : sans elle, le terme $(II)$ pourrait diverger. Contrôle : pour $k = 2$,
-$\int^{1}_{0} f_{2} = \frac{ln2}{2} \approx 0,347$, et $f_{2}$ ne prend que les valeurs $0$ et $\frac{1}{2}$ — la valeur trouvée est bien dans $[0, \frac{1}{2}]$,
+$\int_{0}^{1} f_{2} = \frac{ln2}{2} \approx 0,347$, et $f_{2}$ ne prend que les valeurs $0$ et $\frac{1}{2}$ — la valeur trouvée est bien dans $[0, \frac{1}{2}]$,
 comme l'impose la Q16.
 ## Partie C — Étude algébrique et géométrique
 
@@ -817,15 +820,14 @@ explicite, dont on vérifie les deux propriétés (appartenance à l'hypothèse,
 Toutes les fonctions considérées sont continues par morceaux sur $]0,1]$.
 
 **Rédaction.**
-petos $f$ i $a^{2}$ t)iv $\leqslant$ Vesr $M$,ai $\int^{2 1}$ e,. f $f$ So $($ on $t$ ic$)t_{2}$ ti $df$ o $t$ nbcocoornnnvéseetragsneutr:e$]f$ i $0$ n$,$ t $\in1$ é$]$ g $L$,r $d_{2}$ a.ibsloenssu $\vert$ r $f$ l $\vert$'i $\leqslant$ nt $M$ erv.aAllelobrosr $fn^{2}$ é e$]$ s $0$ t$,1$ c$]$ o.nPtianruceopmapramraoirscoenaudxe,fponoscittiiovn $\square$ es,
+petos $f$ i $a^{2}$ t)iv $\leqslant$ Vesr $M$,ai $\int_{0}^{1}^{2}$ e,. f $f$ So $($ on $t$ ic$)t_{2}$ ti $df$ o $t$ nbcocoornnnvéseetragsneutr:e$]f$ i $0$ n$,$ t $\in1$ é$]$ g $L$,r $d_{2}$ a.ibsloenssu $\vert$ r $f$ l $\vert$'i $\leqslant$ nt $M$ erv.aAllelobrosr $fn^{2}$ é e$]$ s $0$ t$,1$ c$]$ o.nPtianruceopmapramraoirscoenaudxe,fponoscittiiovn $\square$ es,
 
-$0$
 b) Fausse. La fonction $f : t \mapsto \frac{1}{t}$ est continue sur $]0,1]$, donc $f \in E$. Mais $f(t)^{2} = \frac{1}{t^{2}}$ et
-d $\int^{1}_{\epsilon}$ eu $\frac{dt}{t^{2}}$ x e $=$ ns $\frac{1}{\epsilon}$ em$-$ b $1$ les $\rightarrow$ ne $+$ s $\infty$ ontqupaansdég $\epsilon$ au $\rightarrow$ x. $0^{+}$ : l'intégrale $\int^{1}_{0} f^{2}$ diverge, donc $f \in/ L^{2}$. Ainsi $L^{2} \subsetneq E$ : le $\square$ s
+d $\int_{\epsilon}^{1}$ eu $\frac{dt}{t^{2}}$ x e $=$ ns $\frac{1}{\epsilon}$ em$-$ b $1$ les $\rightarrow$ ne $+$ s $\infty$ ontqupaansdég $\epsilon$ au $\rightarrow$ x. $0^{+}$ : l'intégrale $\int_{0}^{1} f^{2}$ diverge, donc $f \in/ L^{2}$. Ainsi $L^{2} \subsetneq E$ : le $\square$ s
 
-c) Fausse. La fonction $f : t \mapsto \surd\frac{1}{t}$ est continue sur $]0,1]$ et intégrable : $\int^{1}_{0} t^{-1/2}dt = 2$ converge
+c) Fausse. La fonction $f : t \mapsto \surd\frac{1}{t}$ est continue sur $]0,1]$ et intégrable : $\int_{0}^{1} t^{-1/2}dt = 2$ converge
 
-(inRtiéegmraabnlne,ne'xesptodsaonntc p $\frac{1}{2}$ a $<$ s n $1$ é)c.esMsaiariesm $f$ e $($ n $t$ t$)^{2}$ de $=$ ca $\frac{1}{t}$ rreétin $\int^{1}_{\epsilon}$ tég $\frac{dt}{t}$ ra $=$ ble$-$. $ln\epsilon \rightarrow +\infty$ : $f \in/ L^{2}$. Une fonctio $\square$ n
+(inRtiéegmraabnlne,ne'xesptodsaonntc p $\frac{1}{2}$ a $<$ s n $1$ é)c.esMsaiariesm $f$ e $($ n $t$ t$)^{2}$ de $=$ ca $\frac{1}{t}$ rreétin $\int_{\epsilon}^{1}$ tég $\frac{dt}{t}$ ra $=$ ble$-$. $ln\epsilon \rightarrow +\infty$ : $f \in/ L^{2}$. Une fonctio $\square$ n
 
 **R** (ca **e** s **m** $g$ **ar** $=$ **qu** $1$ **e** d**.** eLl''iinncélguasliiotné dréecilparoQq2u8e),deetcl)e, emllaej,oersatntvreasite isnutrég$]$ r $0$ a$,$ b $1$ l$]$ e:ssuir $f]0\in,1L]^{2}$;,daolonrcs $L\vert f_{2}\vert\subset\leqslant L\frac{1}{2}_{1}($. $1 +$ Ce $f$ t $t^{2}$ e$)$
 
@@ -849,15 +851,15 @@ $\vert f(t)g(t)\vert \leqslant \frac{1}{2}\bigl(f(t)^{2} + g(t)^{2}\bigr).$ ( $\
 
 sur ($]$ b $0$)$,1$ C$]$,onevtelregemncaejoarbasnotlu $e_{\frac{1}{2}}$. $(fS_{2}$ oi $+$ en $gt_{2}f),$ e $g$ s $\in$ t i $Ln^{2}$ té.gLraabfloenc(tsioomnm $\vert f$ e $g\vert$ deestdceounxtifnounectpiaornsmdorocnetaulexseitnptéogsriatilvees
 
-convergent, par définition de $L^{2}$). Par comparaison de fonctions positives, $\int^{1}_{0} \vert f(t)g(t)\vert dt$ converge :
-l'intégrale $\int^{1}_{0} f(t)g(t)dt$ converge absolument, donc converge.
+convergent, par définition de $L^{2}$). Par comparaison de fonctions positives, $\int_{0}^{1} \vert f(t)g(t)\vert dt$ converge :
+l'intégrale $\int_{0}^{1} f(t)g(t)dt$ converge absolument, donc converge.
 
 (c) Sous-espace vectoriel. $L^{2} \subset E$ par définition. La fonction nulle est dans $L^{2}$, donc $L^{2} /= \emptyset$.
 Soient $f,g \in L^{2}$ et $\lambda \in \mathbb{R}$ ; $f + \lambda g \in E$ (car $E$ est un espace vectoriel) et, pour tout $t$,
 
 $\bigl(f(t) + \lambda g(t)\bigr)^{2} = f(t)^{2} + 2\lambda f(t)g(t) + \lambda^{2}g(t)^{2}.$
 
-Les trois intégrales $\int^{1}_{0} f^{2}$, $\int^{1}_{0} fg$ (par (b)) et $\int^{1}_{0} g^{2}$ convergent, donc par linéarité $\int^{1}_{0}(f+\lambda g)^{2}$ converge
+Les trois intégrales $\int_{0}^{1} f^{2}$, $\int_{0}^{1} fg$ (par (b)) et $\int_{0}^{1} g^{2}$ convergent, donc par linéarité $\int_{0}^{1}(f+\lambda g)^{2}$ converge
 : $f + \lambda g \in L^{2}$. Ainsi
 
 $L^{2}$ est un sous-espace vectoriel de $E,$ et $\int_{0}^{1} fg$ converge absolument pour $f,g \in L^{2}.$
@@ -875,20 +877,20 @@ dsoismpmoneibeltepiacir,ppruoidsuquit'oenxtnerenseasitéppaarsémenencotrseanqsu
 de l'intégrale), symétrie, positivité. Pour le caractère non défini, on exhibe une fonction non nulle,
 continue par morceaux, dont le carré est d'intégrale nulle : une fonction nulle sauf en un point
 convient.
-défin **R** i. **édaction.** Bonne définition. Pour $f,g \in L^{2}$, $\int^{1}_{0} fg$ converge (Q28) : $(f\vert g)$ est un réel bien
+défin **R** i. **édaction.** Bonne définition. Pour $f,g \in L^{2}$, $\int_{0}^{1} fg$ converge (Q28) : $(f\vert g)$ est un réel bien
 
-Bilinéarité. Soient $f,g,h \in L^{2}$ et $\lambda \in \mathbb{R}$. Les intégrales $\int^{1}_{0} fh$ et $\int^{1}_{0} gh$ convergent, donc par
+Bilinéarité. Soient $f,g,h \in L^{2}$ et $\lambda \in \mathbb{R}$. Les intégrales $\int_{0}^{1} fh$ et $\int_{0}^{1} gh$ convergent, donc par
 linéarité de l'intégrale généralisée
 
 $(f + \lambda g \vert h) = \int_{0}^{1}\bigl(f + \lambda g\bigr)h = \int_{0}^{1} fh + \lambda\int_{0}^{1} gh = (f\vert h) + \lambda(g\vert h).$
 
 La linéarité par rapport à la seconde variable s'en déduit par symétrie.
 Symétrie. $fg = gf$, donc $(_{2}f\vert g) = (g\vert f)$.
-Positivité. $(f\vert f) = \int^{1}_{0} f(t) dt \geqslant 0$, par positivité de l'intégrale généralisée d'une fonction positive.
+Positivité. $(f\vert f) = \int_{0}^{1} f(t) dt \geqslant 0$, par positivité de l'intégrale généralisée d'une fonction positive.
 
 ppraernNmdoounrncdeeéavfiuanxlei.suurSrfio$]$ ni $0$ ti$,$ e $1u]$ en$:$ (s$]01$ u$,$)r $1$ et$]$ to $\rightarrow$ ubtors $\mathbb{R}$ negédemé,fiednnotine $[$ c $a$ p$,u$ a $1$ r $\in]$, $u$ e $L($ l $1_{2}$ le$)$ (eQ $=$ st27 $1$ coaen)tt)i. $u$ n $($ Eu $t$ el$)$ les $=$ uers $0$ t $[a$ np$,$ oo $1$ nu $[$,rndu $t$ el $<$ lleim( $1u$.it $($ e $1$ E$)$ fill $=$ neie $1$ es) $0$ t, epcnooun $1$ t $r^{-}$ itn,auneett
 
-$u^{2}$ est nulle sauf en un point, donc $\int^{1}_{0} u^{2} = 0$, c'est-à-dire $(u\vert u) = 0$. Ainsi
+$u^{2}$ est nulle sauf en un point, donc $\int_{0}^{1} u^{2} = 0$, c'est-à-dire $(u\vert u) = 0$. Ainsi
 
 $(\cdot\vert\cdot)$ est une forme bilinéaire symétrique positive sur $L^{2},$
 
@@ -912,7 +914,7 @@ palier du lemme de la Q18. La relation de liaison y devient une simple équation
 
 $f_{k}(t) = \frac{1}{k} - \Bigl\lfloor\frac{1}{k}\Bigr\rfloor = \frac{1}{k}$
 
-(car $0 < \frac{1}{k} < 1$ pour $k \geqslant 2$, donc $\lfloor\frac{1}{k}\rfloor = 0$). L'hypothèse $\sum^{n}_{k=2} \lambda_{k}f_{k} = 0$ sur $]0,1]$, évaluée en un tel
+(car $0 < \frac{1}{k} < 1$ pour $k \geqslant 2$, donc $\lfloor\frac{1}{k}\rfloor = 0$). L'hypothèse $\sum_{k=2}^{n} \lambda_{k}f_{k} = 0$ sur $]0,1]$, évaluée en un tel
 $t$ (par exemple $t = 1$), donne alors
 $\sum_{k=2}^{n} \frac{\lambda_{k}}{k} = 0.$
 
@@ -962,7 +964,7 @@ Annulation de $\lambda_{2}$. La Q31 avec $\ell = 2$ (licite car $2 \leqslant n-1
 
 $\sum_{k=3}^{n}\lambda_{k}\frac{2}{k} = 0,$ soit $\sum_{k=3}^{n} \frac{\lambda_{k}}{k} = 0.$
 
-En retranchant cette égalité de celle de la Q30, $\sum^{n}_{k=2} \frac{\lambda_{k}}{k} = 0$, il reste $\frac{\lambda2}{2} = 0$, d'où $\lambda_{2} = 0$.
+En retranchant cette égalité de celle de la Q30, $\sum_{k=2}^{n} \frac{\lambda_{k}}{k} = 0$, il reste $\frac{\lambda2}{2} = 0$, d'où $\lambda_{2} = 0$.
 
 Récurrence. Pour $2 \leqslant \ell \leqslant n$, considérons la propriété
 
@@ -970,9 +972,8 @@ $(\mathcal{H}_{\ell}) : \lambda_{2} = \cdot\cdot\cdot = \lambda_{\ell-1} = 0$ et
 
 $(\mathcal{H}_{2})$ est exactement la Q30 (la première condition étant vide).
 Soit $\ell$ avec $2 \leqslant \ell \leqslant n - 1$ et supposons $(\mathcal{H}_{\ell})$. Dans l'égalité de la Q31 au rang $\ell$, tous les
-$\lambda$ de la seconde somme sont d'indice $k \leqslant \ell - 1$, donc nuls par hypothèse de récurrence ; il reste
-$\ell\sum^{k n}_{k=\ell+1} \frac{\lambda_{k}}{k} = 0$, et comme $\ell /= 0$ :
-
+$\lambda_{k}$ de la seconde somme sont d'indice $k \leqslant \ell - 1$, donc nuls par hypothèse de récurrence ; il reste
+$\ell\sum_{k=\ell+1}^{n} \frac{\lambda_{k}}{k} = 0$, et comme $\ell /= 0$ :
 $\sum_{k=\ell+1}^{n} \frac{\lambda_{k}}{k} = 0.$
 
 En retranchant cette relation de celle de $(\mathcal{H}_{\ell})$, on obtient $\frac{\lambda_{\ell}}{\ell} = 0$, donc $\lambda_{\ell} = 0$ ; joint à la relation
@@ -1003,8 +1004,8 @@ fonction à être nulle partout.
 morceaux (Q18), donc appartient à $L^{2}$ (Q27 a)) ; de même $1 \in L^{2}$. Donc $F = Vect(1,f_{2},f_{3},...) \subset$
 $L^{2}$, et la restriction de $(\cdot\vert\cdot)$ à $F$ est encore une forme bilinéaire symétrique positive (Q29).
 $\lambda ,.$ C$.$ a$.$ r$,$ a $\lambda$ ctè $\in$ re $\mathbb{R}$ détfienlsi.quSeoi $f$ t $f=\in a1F+$ avec $(f\lambda\vert ff) =$. D $0$.'apPraèrs dleéfilenmitimone ddees $F$ p,aliileresxi(sQte18 $n$), $\geqslant$ ch $2$ a,q $a$ ue $\in f\mathbb{R}$ eestt
-$2 n \sum^{n}_{k=2} k k k$
-constante sur $]\frac{1}{m+1}, \frac{1}{m}]$, donc $f$ y est constante : notons $c_{m}$ cette valeur. Comme $f^{2} \geqslant 0$ et $\int^{1}_{0} f^{2} = 0$,
+$2 n \sum_{k=2}^{n} k k k$
+constante sur $]\frac{1}{m+1}, \frac{1}{m}]$, donc $f$ y est constante : notons $c_{m}$ cette valeur. Comme $f^{2} \geqslant 0$ et $\int_{0}^{1} f^{2} = 0$,
 la positivité de l'intégrale et la relation de Chasles donnent, pour tout $m \geqslant 1$,
 
 $0 \leqslant \int_{1/(m+1)}^{1/m} f(t)^{2}dt \leqslant \int_{0}^{1} f(t)^{2}dt = 0,$
@@ -1017,7 +1018,7 @@ $(\cdot\vert\cdot)$ est un produit scalaire sur $F,$ qui est ainsi un espace pr�
 
 $\square$
 
-**Remarque** (utile en Q38)**.** La famille $(1,f_{2},...,f_{n})$ est libre. En effet, si $a1 + \sum^{n}_{k=2} \lambda_{k}f_{k} = 0$,
+**Remarque** (utile en Q38)**.** La famille $(1,f_{2},...,f_{n})$ est libre. En effet, si $a1 + \sum_{k=2}^{n} \lambda_{k}f_{k} = 0$,
 prenons $L = ppcm(2,3,...,n)$ et évaluons en $t = \frac{1}{L} \in]0,1]$ : le lemme des paliers donne $f_{k}(\frac{1}{L}) =$
 $\frac{L}{k} - \lfloor\frac{L}{k}\rfloor = 0$ pour tout $k \in \{2,...,n\}$, car $k$ divise $L$. Il reste $a = 0$, puis $\lambda_{2} = \cdot\cdot\cdot = \lambda_{n} = 0$ par la
 Q32. En particulier $1 \in/ Vect(f_{2},...,f_{n})$.
@@ -1139,7 +1140,7 @@ $(d_{n})_{n\geqslant2}$ converge, vers un réel $d_{\infty} = in_{n}f d_{n} \geq
 $\square$
 
 **Commentaire du correcteur.** La décroissance peut aussi se lire sur la Q35 : la somme
-$\sum_{k}^{n}\sum^{k=2}$ préc $($ è $1$ d $\vert(e$ e $1_{k}\vert$ n$)e^{2}e^{k})\leqslant p^{2}$ ecr $1$ rm.oîettAatdvteeencdtéi $n$ ocnide,terla $ds^{2 n}$ iqu $=$ eellse $1$ tieo$-$ snt $\sum^{n}$ nne $u^{k=}$ lld $e^{2}$ e $($ m $1$: $\vert$ a $e$ c $n^{k}$'ed$)s^{2}$ et ;pparoésncilosaébmvtiaeelnnetturla'uhdyepplaoastshlaièmgseeitlec',oinneédtgiatrilioietnnénddeleelecBedeesqsuleail
+$\sum_{k=2}^{n}\sum_{k}$ préc $($ è $1$ d $\vert(e$ e $1_{k}\vert$ n$)e^{2}e^{k})\leqslant p^{2}$ ecr $1$ rm.oîettAatdvteeencdtéi $n$ ocnide,terla $ds^{2 n}$ iqu $=$ eellse $1$ tieo$-$ snt $\sum_{k=2}^{n}$ nneulldee $($ m $1$: $\vert$ a $e$ c $n^{k}$'ed$)s^{2}$ et ;pparoésncilosaébmvtiaeelnnetturla'uhdyepplaoastshlaièmgseeitlec',oinneédtgiatrilioietnnénddeleelecBedeesqsuleail
 
 partie D, et prétendre la démontrer serait démontrer l'hypothèse de Riemann.
 
@@ -1155,10 +1156,10 @@ carré intégrable pour chacune des deux fonctions — la seconde est exactement
 $u(t) = 1 - \sum_{k=2}^{n}\lambda_{k}f_{k}(t) \in \mathbb{R}, v(t) = t^{s-1} \in \mathbb{C}.$
 
 Hypothèses sur $u$. Chaque $f_{k}$ est continue par morceaux sur $]0,1]$ (Q18), donc $u$ l'est. De plus
-$0 \leqslant f_{k} \leqslant 1$ (Q16), donc $u$ est bornée : $\vert u\vert \leqslant 1 + \sum_{1 0}^{n} 2\vert\lambda_{k}\vert$. Une fonction bornée continue par
-morceaux sur $]0,1]$ est de carré intégrable (Q27 a)) : $\int_{2}^{k=2}u$ converge.
+$0 \leqslant f_{k} \leqslant 1$ (Q16), donc $u$ est bornée : $\vert u\vert \leqslant 1 + \sum_{k=2}^{n}_{2}\vert\lambda_{k}\vert$. Une fonction bornée continue par
+morceaux sur $]0,1]$ est de carré intégrable (Q27 a)) : $\int_{0}^{1} u$ converge.
 
-intéHgryapboltehèsusers$]0$ s$,$ u $1$ r$]v$ c.ar $vR$ e $e$ s $($ t $s$ c$)$ o $>$ nt $i_{\frac{1}{2}}$ nu(Qe 1s1u)r.$]0$ D$,$ o $1$ n$]$,ce $vt_{2}\vert v$ es $($ t $t)$ i $\vert$ nt $=$ égr $\vert ta^{s}b^{-}l^{1}$ e $\vert.^{2} = t^{2(Re(s)-1)} = \vert t^{2(s-1)}\vert$ (Q4) est
+intéHgryapboltehèsusers$]0$ s$,$ u $1$ r$]v$ c.ar $vR$ e $e$ s $($ t $s$ c$)$ o $>$ nt $i_{\frac{1}{2}}$ nu(Qe 1s1u)r.$]0$ D$,$ o $1$ n$]$,ce $vt_{2}\vert v$ es $($ t $t)$ i $\vert n^{2}$ t $=$ égr $\vert ta^{s}b^{-}l^{1}$ e $\vert.^{2} = t^{2(Re(s)-1)} = \vert t^{2(s-1)}\vert$ (Q4) est
 
 L'inégalité de Cauchy-Schwarz admise par l'énoncé s'applique alors au couple $(u,v)$ et donne
 
@@ -1175,9 +1176,9 @@ qinufiinriéceotnlc'iinliéeglaaliQté1v1idaveedcel'séecnrist.urOendenol'téenr
 **Question 38**
 
 **Stratégie.** Sous l'hypothèse $\zeta(s) = 0$, la Q21 (admise pour $s$ complexe) annule toutes les intégrales
-$\int_{k}^{1}_{0} f_{k}t^{s-1}dt$ : le membre de gauche de la Q37 se réduit à $\vert\int^{1}_{0} t^{s-1}dt\vert^{2} = \frac{1}{\vert s\vert^{2}}$, quels que soient les
+$\int_{0}^{1} f_{k}t^{s-1}dt$ : le membre de gauche de la Q37 se réduit à $\vert\int_{0}^{1} t^{s-1}dt\vert^{2} = \frac{1}{\vert s\vert^{2}}$, quels que soient les
 
-$\lambda$ . En choisissant les $\lambda_{k}$ qui réalisent le projeté orthogonal, le premier facteur du membre de droite
+$\lambda_{k}$. En choisissant les $\lambda_{k}$ qui réalisent le projeté orthogonal, le premier facteur du membre de droite
 vaut $d_{n}^{2}$, et la Q11 évalue le second. On conclut par passage à la limite.
 **Rédaction.** Soit $s \in \mathbb{C}\backslash\{1\}$ tel que $Re(s) > \frac{1}{2}$ et $\zeta(s) = 0$ (raisonnement par l'absurde). Notons
 $x = Re(s)$ ; noter que $s /= 0$ puisque $x > \frac{1}{2}$.
@@ -1228,14 +1229,14 @@ $\square$
 
 **Remarque** (lecture géométrique, parties A-IV et D)**.** L'inégalité encadrée en (d) dit exactement
 que $s \in \Delta_{dn}$, au sens de la Q12 — autrement dit que $s$ est hors du disque $\mathcal{D}_{dn}$. Or les $d_{n}$ sont bien
-dans $]0,1[$ : d'une part $d_{n} > 0$ car $1 \in/ G_{n}$ (remarque de la Q33) ; d'autre part, $f$ ne prenant que
-llaesQv2a6leu; rlsa $0$ Qe3t5 $\frac{1}{2}$ av(eQc1 $e$ 7), $=$ on $f$ a$/\Vert ff_{2}^{2} \Vert=$ d $\frac{1}{2}$ o $fn_{2}$ n,edonc $\Vert f_{2}\Vert^{2} = \frac{1}{2} \int^{1}_{0} f_{2} = \frac{ln2}{4}$ et $(1\vert f_{2}) = \int^{2 1}_{0}f_{2} = \frac{ln2}{2}$ d'après
+dans $]0,1[$ : d'une part $d_{n} > 0$ car $1 \in/ G_{n}$ (remarque de la Q33) ; d'autre part, $f_{2}$ ne prenant que
+llaesQv2a6leu; rlsa $0$ Qe3t5 $\frac{1}{2}$ av(eQc1 $e$ 7), $=$ on $f$ a$/\Vert ff_{2}^{2} \Vert=$ d $\frac{1}{2}$ o $fn_{2}$ n,edonc $\Vert f_{2}\Vert^{2} = \frac{1}{2} \int_{0}^{1} f_{2} = \frac{ln2}{4}$ et $(1\vert f_{2}) = \int_{0}^{1} f_{2} = \frac{ln2}{2}$ d'après
 
 $2 2 2$
 $2 2 \sqrt{1 - ln2}$
 $d_{2} = 1 - \frac{(1\vert f_{2})}{\Vert f_{2}\Vert^{2}} = 1 - ln2 \approx 0,307,$ donc $d_{n} \leqslant d_{2} = \approx 0,55 < 1.$
 
-Cdoonmcmàe $\bigcap^{d}\Delta_{d}\Delta\subset_{d}=\Delta\{^{d^{\prime}}R$ d $e$ è $\leqslant$ s q $\frac{1}{2}$ u $\}$ e(Q $d$ 1 $\leqslant$ 4) $d:^{\prime}$ ce'tesqtulea $dm^{n}$ ê $\rightarrow$ me $0$ c,olneclpuosiinotn, $s$ luaeppsuarrtliaenfitgàur $\Delta e^{d}$ deploaurpatrotuiet A $d$. $\in]0,1[$,
+Cdoonmcmàe $\bigcap_{d}^{d}\Delta\Delta\subset_{d}=\Delta\{^{d^{\prime}}R$ d $e$ è $\leqslant$ s q $\frac{1}{2}$ u $\}$ e(Q $d$ 1 $\leqslant$ 4) $d:^{\prime}$ ce'tesqtulea $dm^{n}$ ê $\rightarrow$ me $0$ c,olneclpuosiinotn, $s$ luaeppsuarrtliaenfitgàur $\Delta e^{d}$ deploaurpatrotuiet A $d$. $\in]0,1[$,
 
 $Im$
 
@@ -1254,7 +1255,7 @@ Figure 5: Synthèse : si $\zeta(s) = 0$ avec $Re(s) > \frac{1}{2}$, la Q38 impos
 dfiinsiqtupea $\mathcal{D}$ r $dy_{n}$ t,opmobuerrt,odu'toù $n$.laQcuoanntdra $dd_{n}$ ict $\rightarrow$ ion $0$.ces disques recouvrent le demi-plan $Re(s) > \frac{1}{2}$ : le point $s$
 
 **Commentaire du correcteur.** Le mécanisme est simple mais chaque maillon doit être écrit.
-Lete iclaelcxuigle $\int^{1}_{0}$ de $t^{s-}v^{1}$ é $d$ ri $t$ fie $=$ r $\frac{1}{s}\epsilon_{s}$ n' $\rightarrow$ est $0$ p,acs'eusnt-eà-fdorirmea $R$ lit $e$ é $(s$:$)$ c $>$'es $0$ t.luiIlqfuaiuitnternosduuitite liens $\vert s$ is $\vert t^{2}$ edresul'rinléegafaliitté qfiuneallea,
+Lete iclaelcxuigle $\int_{0}^{1}$ de $t^{s-}v^{1}$ é $d$ ri $t$ fie $=$ r $\frac{1}{s}\epsilon_{s}$ n' $\rightarrow$ est $0$ p,acs'eusnt-eà-fdorirmea $R$ lit $e$ é $(s$:$)$ c $>$'es $0$ t.luiIlqfuaiuitnternosduuitite liens $\vert s$ is $\vert t^{2}$ edresul'rinléegafaliitté qfiuneallea,
 
 minoration vaut pour toutes les familles $(\lambda_{k})$ : sans quoi le passage à $d_{n}$, qui est un minimum, n'est
 pas légitime — c'est le point de bascule de toute la partie. Enfin, la conclusion est conditionnelle :

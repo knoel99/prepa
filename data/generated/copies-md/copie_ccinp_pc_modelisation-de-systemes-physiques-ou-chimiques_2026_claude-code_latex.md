@@ -628,7 +628,7 @@ figure 7 de l'énoncé que le programme doit reproduire.
 
 **Question 24**
 
-**Stratégie.** La méthode des rectangles à gauche approche $\int^{b}_{a} f$ par $\sum_{i}(x_{i+1} -x_{i})f(x_{i})$. Ici le pas
+**Stratégie.** La méthode des rectangles à gauche approche $\int_{a}^{b} f$ par $\sum_{i}(x_{i+1} -x_{i})f(x_{i})$. Ici le pas
 est constant et vaut $dx$, la fonction à intégrer est $\varphi^{2}$, et la somme porte sur les $N - 1$ intervalles
 $[x_{i},x_{i+1}]$, donc sur les indices $i = 0,...,N - 2$ : le dernier point du tableau n'intervient pas.
 
@@ -659,7 +659,7 @@ $\int \varphi$), ou multiplier par $dx$ à l'intérieur et à l'extérieur de la
 $\square$
 
 **Commentaire du correcteur.** L'opération est vectorielle : `numpy` divise chaque élément du
-tableau par le scalaire, aucune boucle n'est nécessaire. Après cette division, $\int^{L}_{-L} \varphi^{2}dx = 1$ : la
+tableau par le scalaire, aucune boucle n'est nécessaire. Après cette division, $\int_{-L}^{L} \varphi^{2}dx = 1$ : la
 $\surd$
 particule est certaine de se trouver dans $[-L,L]$. Attention à diviser par norm et non par `norm` —
 c'est $\varphi^{2}$, pas $\varphi$, dont l'intégrale doit valoir 1.
@@ -1382,7 +1382,7 @@ avec 50 traits par millimètre.
 
 **Question 50**
 
-**Stratégie.** L'énoncé donn $e_{\frac{A}{r l}} = A_{0} \sum^{N-1}_{p=0} e^{-jp\varphi}$ et $I =_{\frac{A}{0}}\cdot_{\frac{A}{1}}^{\ast}$. On somme donc $N$ exponentielles
+**Stratégie.** L'énoncé donn $e_{\frac{A}{r l}} = A_{0} \sum_{p=0}^{N-1} e^{-jp\varphi}$ et $I =_{\frac{A}{0}}\cdot_{\frac{A}{1}}^{\ast}$. On somme donc $N$ exponentielles
 complexes puis on multiplie pa e conjugué. En prenant $A =$ , la fonction renvoie $I/I_{0}$, ce qui est
 exactement la grandeur tracée sur les figures 10 et 11.
 **Rédaction.** `instructions 7`, en utilisant les commandes `np.linspace` et `np.sum` de l'annexe

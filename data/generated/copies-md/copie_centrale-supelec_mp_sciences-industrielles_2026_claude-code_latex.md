@@ -862,7 +862,7 @@ donnerait $H_{stab} = K_{2}K_{3}/(J_{0}p^{2} + K_{1}p + K_{2})$, un système tou
 disparaître l'intérêt même de la question 24. Attention aussi à ne pas confondre le retour en vitesse
 ($-K_{1}\omega_{m}$, terme proportionnel) et le terme intégral, qui porte sur l'écart $\omega_{m} - K_{3}\omega_{mc}$ : c'est ce
 dernier, et lui seul, qui fait entrer la consigne. Enfin la variable muette $x$ de l'intégrale n'a pas à
-survivre dans la transformée : $\int^{t}_{0} f(x)dx \mapstochar-\rightarrow F(p)/p$.
+survivre dans la transformée : $\int_{0}^{t} f(x)dx \mapstochar-\rightarrow F(p)/p$.
 
 **Question 23**
 
@@ -1230,7 +1230,7 @@ reste constante pendant le palier panorama, puis décroît symétriquement pour 
 
 $E_{m}(t = 1200$ s$) \simeq 0$ J
 
-Interprétation. $E_{m}(t) = \int^{t}_{0} p_{em} dt$ est le travail fourni par l'actionneur depuis le début du cycle.
+Interprétation. $E_{m}(t) = \int_{0}^{t} p_{em} dt$ est le travail fourni par l'actionneur depuis le début du cycle.
 À $t = 1200$ s, la nacelle et le contrepoids sont revenus à leur position initiale et sont immobiles :
 l'énergie cinétique et l'énergie potentielle de pesanteur de $\Sigma$ ont retrouvé leurs valeurs de départ.
 Or, dans le modèle construit, toutes les liaisons sont parfaites, tous les contacts sans glissement,

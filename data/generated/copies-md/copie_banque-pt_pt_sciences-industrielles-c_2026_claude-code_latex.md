@@ -795,7 +795,7 @@ filtrage passe-haut du profil primaire à la longueur d'onde de coupure $\lambda
 $Ra = \frac{1}{\ell} \int_{0}^{\ell}\vert z(x)\vert dx$
 
 $Ra$ est donc la moyenne des valeurs absolues des ordonnées du profil par rapport à la ligne moyenne.
-En pratique, la mesure est discrétisée : $Ra \simeq \frac{1}{n} \sum^{n}_{i=1} \vert z_{i}\vert$.
+En pratique, la mesure est discrétisée : $Ra \simeq \frac{1}{n} \sum_{i=1}^{n} \vert z_{i}\vert$.
 
 Conditions par défaut à préciser :
 — l'absence de limite indiquée (« max ») signifie que s'applique la **règle des 16 %** : au plus 16 %

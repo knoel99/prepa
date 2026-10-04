@@ -408,7 +408,7 @@ et le calcul par blocs donne $R_{\theta_{i}}^{m} = R_{m\theta_{i}} = I_{2}$ pour
 
 $\theta_{i} \in \Bigl\{\frac{2k\pi}{m} ; k \in \mathbb{Z}\Bigr\} =\Rightarrow cos\theta_{i} \in C_{m} := \Bigl\{cos \frac{2k\pi}{m} ; 0 \leqslant k \leqslant m - 1\Bigr\},$
 
-ensemble de cardinal au plus $m$. Comme $trM = p - q + 2\sum^{r}_{i=1} cos\theta_{i}$ avec $p + q + 2r = n$, la trace
+ensemble de cardinal au plus $m$. Comme $trM = p - q + 2\sum_{i=1}^{r} cos\theta_{i}$ avec $p + q + 2r = n$, la trace
 de $M$ appartient à
 
 $T = \Bigl\{p - q + 2\sum_{i=1}^{r}c_{i} ; (p,q,r) \in \mathbb{N}^{3}, p + q + 2r = n, (c_{1},...,c_{r}) \in C_{m}^{r}\Bigr\}.$
@@ -499,7 +499,7 @@ famille libre pour un produit scalaire, donc inversible ; c'est le même argumen
 **Stratégie.** Il suffit de projeter la décomposition de $M$ sur chaque $A_{i}$ : on obtient un système
 linéaire de matrice $B$, inversible d'après la question 12.
 
-**R** va **é** ri **d** a **a** b **c** le **ti** d **o** o **n** n**.** neSoit $M = \sum^{d}_{j=1} x_{j}A_{j}$. Pour $i \in \left[1,d\right]$, la linéarité du produit scalaire en sa seconde
+**R** va **é** ri **d** a **a** b **c** le **ti** d **o** o **n** n**.** neSoit $M = \sum_{j=1}^{d} x_{j}A_{j}$. Pour $i \in \left[1,d\right]$, la linéarité du produit scalaire en sa seconde
 
 $(A_{i}\vert M) = \Bigl(A_{i} \vert \sum_{j=1}^{d}x_{j}A_{j}\Bigr) = \sum_{j=1}^{d}(A_{i}\vert A_{j})x_{j} = \sum_{j=1}^{d}B_{ij}x_{j} = (BX_{M})_{i}.$
 
@@ -652,8 +652,8 @@ Sens direct. Supposons $B \preccurlyeq A$. A $v_{-}e_{1}$ c les notations ci-des
 $(AX\vert X)$ et $(AX\vert X) > 0$. Donc $Sp(A B) \subset]0,1]$.
 
 Réciproque. Supposons $Sp(A^{-1}B) \subset]0,1]$. D'après la question 16, il existe une base $(\epsilon_{1},...,\epsilon_{n})$,
-orthonormée pour $\langle\cdot,\cdot\rangle$ , telle que $u(\epsilon_{i}) = \lambda_{i}\epsilon_{i}$ avec $\lambda_{i} \in]0,1]$. Soit $X = \sum^{n} x \epsilon_{i}$. Alors
-$(AX\vert X) = \langle X,X\rangle_{A} =\sum_{i=1}^{A n 2}x_{i}, (BX\vert X)^{(}=^{\ast)} \langle u(X),X\rangle_{A} = \Bigl\langle\sum_{i}\lambda_{i}x_{i}\epsilon_{i},\sum_{j}^{i=1 i}x_{j}\epsilon_{j}\Bigr\rangle_{A} = \sum_{i=1}^{n}\lambda_{i}x_{i}^{2}.$
+orthonormée pour $\langle\cdot,\cdot\rangle_{A}$, telle que $u(\epsilon_{i}) = \lambda_{i}\epsilon_{i}$ avec $\lambda_{i} \in]0,1]$. Soit $X = \sum_{i=1}^{n} x \epsilon_{i}$. Alors
+$(AX\vert X) = \langle X,X\rangle_{A} = \sum_{i=1}^{2}^{n}x_{i}, (BX\vert X)^{(}=^{\ast)} \langle u(X),X\rangle_{A} = \Bigl\langle\sum_{i}\lambda_{i}x_{i}\epsilon_{i},\sum_{j}^{i}x_{j}\epsilon_{j}\Bigr\rangle_{A} = \sum_{i=1}^{n}\lambda_{i}x_{i}^{2}.$
 
 C $B$ o $\preccurlyeq$ mm $A$ e. $\lambda_{i} \leqslant 1$ pour tout $i$, il vient $(BX\vert X) = \sum\lambda_{i}x_{i}^{2} \leqslant \sum x_{i}^{2} = (AX\vert X)$, et ce pour tout $X$ :
 
@@ -680,7 +680,7 @@ multiplicité. Alors
 $\frac{detB}{detA} = det(A^{-1}B) = \prod_{i=1}^{n}\lambda_{i},$
 
 et la question 18 donne $\lambda_{i} \in]0,1]$ pour tout $i$. Donc $\prod\lambda_{i} \leqslant 1$ et $detB \leqslant detA$.
-Cas d'égalité. Si $detB = detA$, alors $\prod^{n}_{i=1} \lambda_{i} = 1$ avec $0 < \lambda_{i} \leqslant 1$. S'il existait $i_{0}$ tel que $\lambda_{i0} < 1$,
+Cas d'égalité. Si $detB = detA$, alors $\prod_{i=1}^{n} \lambda_{i} = 1$ avec $0 < \lambda_{i} \leqslant 1$. S'il existait $i_{0}$ tel que $\lambda_{i0} < 1$,
 on aurait $\prod_{-1}\lambda_{i} \leqslant \lambda_{i0} < 1$ (les autres facteurs étant $\leqslant 1$ et $> 0$), ce qui est exclu. Donc $\lambda_{i} = 1$ pour
 tout $i$ ; $A B$ étant diagonalisable avec la seule valeur propre $1$, elle est semblable à $I_{n}$, donc égale
 à $I_{n}$, d'où $B = A$. Réciproquement $A = B$ donne évidemment $detA = detB$. Ainsi
@@ -742,7 +742,8 @@ $\mu_{i} = \mu_{i}\Vert e_{i}\Vert^{2} = (Ae_{i}\vert e_{i}) \leqslant \alpha\Ve
 donc $\mu_{i} \in [0,\alpha]$. Comme $A$ est orthogonalement semblable à $diag(\mu_{1},...,\mu_{n})$ et que $\Vert \cdot \Vert$ est
 invariante par similitude orthogonale,
 
-$\Vert A\Vert^{2} = tr(A^{\top}A) = tr(A^{2}) = \sum_{i=1}^{n 2}\mu_{i} \leqslant n\alpha^{2},$
+$n$
+$\Vert A\Vert^{2} = tr(A^{\top}A) = tr(A^{2}) = \sum_{i=1}^{2}\mu_{i} \leqslant n\alpha^{2},$
 
 $\sqrt{n}$
 donc $\Vert A\Vert \leqslant \alpha$ : $\mathcal{K}$ est bornée.
@@ -808,7 +809,7 @@ la seconde égalité venant de $(BY \vert X) = \langle u(Y ),X\rangle_{A}$ et de
 $P^{\top}AP = I_{n}, P^{\top}BP = D = diag(\lambda_{1},...,\lambda_{n}).$
 
 ci-dÉestsaupse :2 $c$: $d$ c $e$ a $t$ lc $A$ ul $=$ des $1$ tertois $cd$ d $e$ é $t$ te $B$ rm $=$ inants $\lambda$. .PoDsoenpsl $c$ us $=P(_{\top}de\bigl(ttAP)+^{2} >(10-$. E $t)$ n $B\bigr)$ p $P$ ren $=$ ant $tI$ les $+$ d $($ é $1$ te$-$ rm $t$ i$)$ n $D$ ant $=$ s
-$diag\bigl(t + (1 - t)\lambda_{i}\bigr)$, donc $\prod^{i} i n$
+$diag\bigl(t + (1 - t)\lambda_{i}\bigr)$, donc $\prod_{i} i n$
 
 $c det\bigl(tA + (1 - t)B\bigr) = \prod_{i=1}^{n}\bigl(t + (1 - t)\lambda_{i}\bigr).$
 
@@ -938,7 +939,7 @@ boule unité tout entière.
 **Rédaction.** Compacité. La boule fermée $\mathcal{B}$ est fermée et bornée dans $\mathcal{M}_{n,1}(\mathbb{R})$, espace de
 dimension finie : elle est compacte. Le produit d'une famille finie de compacts étant compact, $G\times\mathcal{B}$
 est une partie compacte de $\mathcal{M} (\mathbb{R}) \times \mathcal{M}_{n,1}(\mathbb{R})$. L'application $\Theta : (M,X) \mapsto MX$ est continue, car
-chacune de s $\bigl($ es coor $\bigr)$ données, $\sum^{n}_{j} m_{ij}x_{j}$, est une fonction polynomiale des coordonnées de $(M,X)$.
+chacune de s $\bigl($ es coor $\bigr)$ données, $\sum_{j}^{n} m_{ij}x_{j}$, est une fonction polynomiale des coordonnées de $(M,X)$.
 
 Donc $\mathcal{C} = \Theta G \times \mathcal{B}$ est compacte, comme image continue d'un compact.
 $0$ est intérieur à $\mathcal{C}$. $G$ est un sous-groupe de $GL_{n}(\mathbb{R})$, donc $I_{n} \in G$. Par conséquent
@@ -1074,7 +1075,7 @@ changeant les signes des exposants (même poids), et concaténer deux écritures
 produit (poids ajoutés). On conclut à chaque fois par la définition de $\ell_{\mathcal{S}}$ comme minimum.
 
 $a_{1} a_{k}$
-**R** $sa_{i}$ d **é** m $\in$ **d** e **a** $\mathcal{S}$ t **c** ue **t** t **i** n **o** $a$ **n** $p_{i}$ l**.** u $\in$ s $\mathbb{Z}$ Cp,oemteittmlé'eelén $\mathcal{S}$ mseeemnntbg,leednoddnreecs $G\ell$ po, $($ id $g$ to$)$ sue $\sum$ tst $g_{i}$ b $\vert\in a$ i $e_{i}\vert G$ ncdoaérdrfimensiept(oanavdueacmn $\ell$ tosi $($ ne $e$ ss$)$ tu $=$ unne $0$ eéppcararirttcuiorenenv $g$ oenn $=$ tivo $s$ in $d^{1}$)e. $\cdot$ d $\cdot$ e $\cdot s\mathbb{N}^{k}$ :aevlelec
+**R** $sa_{i}$ d **é** m $\in$ **d** e **a** $\mathcal{S}$ t **c** ue **t** t **i** n **o** $a$ **n** $p_{i}$ l**.** u $\in$ s $\mathbb{Z}$ Cp,oemteittmlé'eelén $\mathcal{S}$ mseeemnntbg,leednoddnreecs $G\ell$ po, $($ id $g$ to$)$ sue $\sum_{i}$ tst $g$ b $\vert\in a$ i $e_{i}\vert G$ ncdoaérdrfimensiept(oanavdueacmn $\ell$ tosi $($ ne $e$ ss$)$ tu $=$ unne $0$ eéppcararirttcuiorenenv $g$ oenn $=$ tivo $s$ in $d^{1}$)e. $\cdot$ d $\cdot$ e $\cdot s\mathbb{N}^{k}$ :aevlelec
 
 $\mathcal{S} \mathcal{S}$
 $a_{1} a_{k}$
@@ -1083,7 +1084,7 @@ Inverse. Soit $g = s_{1} \cdot\cdot\cdot s_{k}$ une écriture de poids $\sum_{-a
 $-1 -ak 1$
 $g = s_{k} \cdot\cdot\cdot s_{1}$
 
-ec $\ell$ sett $($ t $g$ ue$)$ n.ine(éPégcoaruliitrtué $g$ ràe $=gd^{-}ee^{1}$: $ge^{-}et_{-}^{1}e_{1}$ snu $=$ urt $e\mathcal{S}$ ili,estdanelatpc $($ o $g$ oi $\sum_{-1 -1}$ ndvs$)$ ent $i^{i}$ o $=\vert$ n$-g$ d, $a$ o $o^{i}$ n $\vert$ nn $=$ oeb $\sum0$ ti $=e^{i}$ n $\vert a0t^{i}$. $\ell\vert$)$._{\mathcal{S}}($ D $g$ o$)$ n $\leqslant$ c $\ell\ell_{\mathcal{S}}^{\mathcal{S}}\left(gg^{-1 -1}\right)$, $\leqslant$ d'o $\ell^{\mathcal{S}}$ ù $($ l $g$'é$)$ g. aElintéa $\ell p_{\mathcal{S}}$ p $($ l $g$ i $q^{-}u^{1})$ an $=$ t
+ec $\ell$ sett $($ t $g$ ue$)$ n.ine(éPégcoaruliitrtué $g$ ràe $=gd^{-}ee^{1}$: $ge^{-}et_{-}^{1}e_{1}$ snu $=$ urt $e\mathcal{S}$ ili,estdanelatpc $($ o $g$ o $i^{-}$ nd $v^{1}$ s$)$ e $\sum_{i}^{-}$ n $t^{1}$ io $=\vert$ n$-g$ d, $a$ o $o^{i}$ n $\vert$ nn $=$ oeb $\sum_{i}0$ ti $=$ en $\vert a0t^{i}$. $\ell\vert$)$._{\mathcal{S}}($ D $g$ o$)$ n $\leqslant$ c $\ell\ell_{\mathcal{S}}^{\mathcal{S}}\left(gg^{-1 -1}\right)$, $\leqslant$ d'o $\ell^{\mathcal{S}}$ ù $($ l $g$'é$)$ g. aElintéa $\ell p_{\mathcal{S}}$ p $($ l $g$ i $q^{-}u^{1})$ an $=$ t
 
 $\mathcal{S}$
 $a_{1} a_{k} b_{1} b_{\ell}$
@@ -1122,7 +1123,8 @@ q $\vert a$ u $\vert$ e $C$ s $t_{\prime}$.ion 30 (sous-additivité et invarianc
 $a_{1} a_{k}$
 Soit $g \in G$ et $g = s_{1} \cdot\cdot\cdot s_{k}$ une écriture minimale sur $\mathcal{S}$ ( $\sum_{i} \vert a_{i}\vert = \ell_{\mathcal{S}}(g)$). Par sous-additivité,
 
-$\ell_{\Sigma}(g) \leqslant \sum_{i=1}^{k}\ell_{\Sigma}\bigl(s_{i}^{a_{i}}\bigr) \leqslant C\sum_{i=1}^{k \prime}\vert a_{i}\vert = C^{\prime} \ell_{\mathcal{S}}(g).$
+$k$
+$\ell_{\Sigma}(g) \leqslant \sum_{i=1}^{k}\ell_{\Sigma}\bigl(s_{i}^{a_{i}}\bigr) \leqslant C\sum_{i=1}^{\prime}\vert a_{i}\vert = C^{\prime} \ell_{\mathcal{S}}(g).$
 
 En échangeant les rôles de $\mathcal{S}$ et $\Sigma$ : $\ell_{\mathcal{S}}(g) \leqslant D \ell_{\Sigma}(g)$, c'est-à-dire $\ell_{\Sigma}(g) \geqslant \frac{1}{D}\ell_{\mathcal{S}}(g)$. Avec $C = \frac{1}{D} > 0$
 :
@@ -1174,9 +1176,9 @@ Par la formule de Pascal, $\bigl(_{2}^{s+2}\bigr) = \bigl(_{3}^{s+3}\bigr) - \bi
 $N(p) := \#\{(x,y,z) \in \mathbb{N}^{3} ; x+y+z \leqslant p\} = \sum_{s=0}^{p}\bigl(s +2 2\bigr) = \bigl(p +3 3\bigr)-\bigl(23\bigr) = \frac{(p + 1)(p + 2)(p + 3)}{6} .$
 
 Croissance de $(\mathbb{Z}^{3},+)$. Prenons $\mathcal{S} = \{e_{1},e_{2},e_{3}\}$, base canonique de $\mathbb{Z}^{3}$ (en notation additive,
-r $s$ d $é^{a}$ ocnispcigr $\vert$ on $x$ qi $\vert$ fiu $+$ eem $\vert ay$ e $s\vert$ n) $+$.t, $\vert$ Ps $z$ i $\vert$ o $g\leqslant$ ur $=g\sum_{i i}^{k}=\vert a(\vert x$. $a,A_{i}ye,i_{j}$ n $z_{i}$,s$)$ i,allo'érscr $x$ ituesrte l $g$ a s $=$ om $x$ m $e^{1}$ e $+$ de $y$ s $ea_{i}^{2}+$ te $z$ ls $e^{3}$ qudeon $j_{i}$ n $=$ e $\ell1^{\mathcal{S}}$, $($ e $g$ t$)$ d $\leqslant$ e m $\vert x$ ê $\vert$ m $+$ e $\vert$ p $y$ o $\vert$ u $+$ r $y\vert z,\vert z$;,
+r $s$ d $é^{a}$ ocnispcigr $\vert$ on $x$ qi $\vert$ fiu $+$ eem $\vert ay$ e $s\vert$ n) $+$.t, $\vert$ Ps $z$ i $\vert$ o $g\leqslant$ ur $=g\sum_{i=1}^{k}=\vert a(\vert x$. $a,A_{i}ye,i_{j}$ n $z_{i}$,s$)$ i,allo'érscr $x$ ituesrte l $g$ a s $=$ om $x$ m $e^{1}$ e $+$ de $y$ s $ea_{i}^{2}+$ te $z$ ls $e^{3}$ qudeon $j_{i}$ n $=$ e $\ell1^{\mathcal{S}}$, $($ e $g$ t$)$ d $\leqslant$ e m $\vert x$ ê $\vert$ m $+$ e $\vert$ p $y$ o $\vert$ u $+$ r $y\vert z,\vert z$;,
 
-$\sum^{i=1}$
+$\sum_{i} i$
 
 $\ell_{\mathcal{S}}\bigl((x,y,z)\bigr) = \vert x\vert + \vert y\vert + \vert z\vert.$
 
@@ -1356,7 +1358,7 @@ paramètres de taille $p$ et un de taille $p^{2}$, soit $O(p^{4})$.
 $\prod_{\ell=1}^{r}M(i_{\ell},j_{\ell},k_{\ell}) = M\Bigl(\sum_{\ell}i_{\ell}, \sum_{\ell}j_{\ell}, \sum_{\ell}k_{\ell} + \sum_{1\leqslant\ell<\ell^{\prime}\leqslant r} j_{\ell} i_{\ell}\prime\Bigr).$
 
 Preuve. Récurrence sur $r$. Le cas $r = 1$ est trivial et le cas $r = 2$ est la question 34. Si la formule
-vaut au rang $r$, en notant $I = \sum_{\ell\leqslant r} i_{\ell}$, $J = \sum_{\ell\leqslant r} j_{\ell}$, $K = \sum_{\ell\leqslant r} k_{\ell} + \sum_{\ell<\ell}\prime_{\leqslant r} j_{\ell}i_{\ell}\prime$, la question 34
+vaut au rang $r$, en notant $I = \sum_{\ell\leqslant r} i_{\ell}$, $J = \sum_{\ell\leqslant r} j_{\ell}$, $K = \sum_{\ell\leqslant r} k_{\ell} + \sum_{\ell<\ell \leqslant r}\prime j_{\ell}i_{\ell}\prime$, la question 34
 donne $M(I,J,K)M(i_{r+1},j_{r+1},k_{r+1}) = M\bigl(I + i_{r+1}, J + j_{r+1}, K + k_{r+1} + J i_{r+1}\bigr),$
 
 et $J i_{r+1} = \sum_{\ell\leqslant r} j_{\ell}i_{r+1}$ est exactement la somme des nouveaux termes croisés $\ell < \ell^{\prime} = r + 1$. La
@@ -1409,7 +1411,7 @@ doit être introduite explicitement : la conclusion porte sur toutes les écritu
 **Question 39**
 
 **Stratégie.** Réciproque de la question 38 : il faut fabriquer, pour $k$ prescrit, un mot de poids
-$\vert$ be $i$ ul $\vert$ oc $+$ clisd $\vert j$ eie $\vert$ tnd $T$ no $e^{j}$ ntdenele $k$ dteepuraxmr,e $j$ lecsdroopniosnéseit $\sum$ ilo $e^{\ell}n^{<}$ d $s^{\ell}é^{\prime}$ rc $j$ e $o^{\ell}$ lua $i^{\ell}$ p $t^{\prime}$ iavvgeaesu.rtéegxlaancttefimneenmte $k$ n.t Olanvyalepuarrvdieuntteermn edéccroouispéa;ntun $Se^{i}$ deinvitsriooins
+$\vert$ be $i$ ul $\vert$ oc $+$ clisd $\vert j$ eie $\vert$ tnd $T$ no $e^{j}$ ntdenele $k$ dteepuraxmr,e $j$ lecsdroopniosnéseit $\sum_{\ell<\ell}$ iloends $é^{\prime}$ rc $j$ e $o^{\ell}$ lua $i^{\ell}$ p $t^{\prime}$ iavvgeaesu.rtéegxlaancttefimneenmte $k$ n.t Olanvyalepuarrvdieuntteermn edéccroouispéa;ntun $Se^{i}$ deinvitsriooins
 
 **Rédaction.** Traitons d'abord le cas $i,j,k \in \mathbb{N}$, avec $i + j \leqslant p$ et $k \leqslant ij$.
 Cas $j = 0$. Alors $ij = 0$ donc $k = 0$, et $S^{i}T^{0}U^{0} = S^{i}$ s'écrit avec le poids $i \leqslant p$.
@@ -1481,7 +1483,7 @@ $\mathcal{N}_{p} \geqslant \frac{1}{2} \sum_{i=0}^{p}i(p - i)^{2} = \frac{1}{2} 
 
 (pour $p \geqslant 1$, ce qui permet de diviser par $p$). $\Bigl( \Bigr)$
 
-Équivalent. Posons $f(t) = t(1 - t)^{2}$, continue sur $[0,1]$, et $\Sigma_{p} = \sum^{p}_{i=0} f \frac{i}{p}$ . Comme $f(1) = 0$,
+Équivalent. Posons $f(t) = t(1 - t)^{2}$, continue sur $[0,1]$, et $\Sigma_{p} = \sum_{i=0}^{p} f \frac{i}{p}$ . Comme $f(1) = 0$,
 
 $\frac{1}{p}\Sigma_{p} = \frac{1}{p} \sum_{i=0}^{p-1}f\bigl(\frac{i}{p}\bigr),$
 
@@ -1522,15 +1524,14 @@ $0$
 $0 0.2 0.4 0.6 0.8 1$
 $t = i/p$
 
-Figure 6: Question 40 : la somme $\frac{1}{p} \sum_{1}^{p-1}_{i=0} f(i/p)$ est une somme de Riemann de $f(t) = t(1 - t)^{2}$ sur
-
-$[0,1]$ (ici $p = 5$), qui converge vers $\int_{0} f = \frac{1}{12}$. Le facteur $p^{3}/2$ donne l'équivalent $p^{4}/24$.
+Figure 6: Question 40 : la somme $\frac{1}{p} \sum_{i=0}^{p-1} f(i/p)$ est une somme de Riemann de $f(t) = t(1 - t)^{2}$ sur
+$[0,1]$ (ici $p = 5$), qui converge vers $\int_{0}^{1} f = \frac{1}{12}$. Le facteur $p^{3}/2$ donne l'équivalent $p^{4}/24$.
 
 **Commentaire du correcteur.** L'inégalité $(p - i)(p - i + 1) \geqslant (p - i)^{2}$ n'est légitime que parce
 que $p-i \geqslant 0$ : il faut le dire. Pour l'équivalent, la somme proposée n'est **pas** exactement une somme
 de Riemann (elle comporte $p + 1$ termes et n'est pas divisée par $p$) : c'est en factorisant $\frac{1}{p}$ et en
 observant que le terme $i = p$ est nul que l'on tombe sur la somme de Riemann standard. Enfin, un
-équivalent s'énonce avec une constante non nulle — d'où la vérification $\int^{1}_{0} f = \frac{1}{12} /= 0$.
+équivalent s'énonce avec une constante non nulle — d'où la vérification $\int_{0}^{1} f = \frac{1}{12} /= 0$.
 
 **Question 41**
 

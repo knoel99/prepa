@@ -1379,9 +1379,10 @@ géométrique de raison $q = r e$ , d'
 
 $s_{k}(\vec{r},t) = s_{1}(\vec{r},t)\bigl(r^{2}e^{-i\varphi}\bigr)^{k-1}$
 
-**S** e $et_{i}o_{\omega}m_{t}$ v,a **m** oun **e** t**.** p $1$ C$/$ e $($ uo $1$ tm$-$ dmo $q$ en$)$ c $\vert$. $q$ s $\vert$ Po $=$ amrm $rl^{2}$ ien $<$ réale $1$ rsi(talé'médnpeolniltacuédsoiemmspcmooesme(p $0$ tloe $<$ uxse $r$ sl)e $<$ s: $1$ ra),yolanssépriaertgaégoemntétlreiqmueêm $\sum e^{k}f^{\geqslant}a^{1}$ ct $qe^{k}u^{-}r^{1}$ tceomnvpeorrgeel
+**S** e $et_{i}o_{\omega}m_{t}$ v,a **m** oun **e** t**.** p $1$ C$/$ e $($ uo $1$ tm$-$ dmo $q$ en$)$ c $\vert$. $q$ s $\vert$ Po $=$ amrm $rl^{2}$ ien $<$ réale $1$ rsi(talé'médnpeolniltacuédsoiemmspcmooesme(p $0$ tloe $<$ uxse $r$ sl)e $<$ s: $1$ ra),yolanssépriaertgaégoemntétlreiqmueêm $\sum_{k\geqslant1}$ e fact $qe^{k}u^{-}r^{1}$ tceomnvpeorrgeel
 
-$s = \sum_{k=1}^{\infty}s_{k} = s_{1} \sum_{k=1}^{\infty 2}\bigl(r e^{-i\varphi}\bigr)^{k-1} =\Rightarrow s = \frac{1}{1 - r^{2} p(-i\varphi)}\frac{s}{ex}$
+$\infty k-1$
+$s = \sum_{k=1}^{\infty}s_{k} = s_{1} \sum_{k=1}^{2}\bigl(r e^{-i\varphi}\bigr) =\Rightarrow s = \frac{1}{1 - r^{2} p(-i\varphi)}\frac{s}{ex}$
 
 soit la relation (15). $\square$
 

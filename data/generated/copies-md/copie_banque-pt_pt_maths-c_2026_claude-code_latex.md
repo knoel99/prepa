@@ -31,7 +31,7 @@ somme de deux morceaux (une intégrale trigonométrique et une intégrale de Rie
 sommant par télescopage. Les questions 3, 6 et 7 sont les plus denses : la question 3 est un
 calcul de primitive déguisé, la question 6 demande le bon développement limité, la question 7
 une récurrence soignée.
-— La **partie II** étudie $G_{n}(x) = \int^{+\infty}_{0} x^{-nt}t^{n} dt$ : convergence, régularité (continuité, dérivabilité
+— La **partie II** étudie $G_{n}(x) = \int_{0}^{+\infty} x^{-nt}t^{n} dt$ : convergence, régularité (continuité, dérivabilité
 sous le signe intégrale), relation de récurrence en $n$, forme close, série entière associée, puis un
 passage à la limite qui réutilise exactement le résultat de télescopage de la partie I via la suite
 $\Pi_{N}$.
@@ -228,7 +228,8 @@ et $g(0) = 1$. Par la formule de Taylor-Young (question 7) appliquée en $x_{0} 
 $\frac{1}{1 - t} = g(0) + \sum_{k=1}^{n} \frac{g^{(k)}(0)}{k!} t^{k} + o(t^{n}) = 1 + \sum_{k=1}^{n} \frac{k!}{k!} t^{k} + o(t^{n}),$
 
 soit
-$\frac{1}{1 - t} = \sum_{k=0}^{n k}t + o(t^{n}) (t \rightarrow 0).$
+$n$
+$\frac{1}{1 - t} = \sum_{k=0}^{k}t + o(t^{n}) (t \rightarrow 0).$
 
 $\square$
 
@@ -246,7 +247,8 @@ $n - 1$ à la dérivée de $ln(1 - t)$.
 **Rédaction.** La fonction $t \mapsto ln(1 - t)$ est définie sur $] - \infty,1[$ (il faut $1 - t > 0$). Sa dérivée
 est $t \mapsto -\frac{1}{1 - t}$, de classe $\mathscr{C}^{\infty}$ au voisinage de $0$. D'après la question 8, à l'ordre $n - 1$,
 
-$-\frac{1}{1 - t} = -\sum_{k=0}^{n-1 k}t + o(t^{n-1}).$
+$n-1$
+$-\frac{1}{1 - t} = -\sum_{k=0}^{k}t + o(t^{n-1}).$
 
 La primitive de $t \mapsto ln(1-t)$ qui s'annule en $0$ (car $ln(1-0) = 0$) est obtenue en primitivant terme à
 terme ce développement limité (résultat licite pour une fonction $\mathscr{C}^{\infty}$, la primitivation d'un $o$ d'ordre
@@ -257,7 +259,7 @@ $ln(1 - t) = -\sum_{k=1}^{n} \frac{t^{k}}{k} + o(t^{n}) (t \rightarrow 0).$
 $\square$
 
 **Commentaire du correcteur.** Erreur fréquente : oublier le signe global devant la somme, ou
-décaler l'indice (écrire $\sum^{n}_{k=0}$ au lieu de $\sum^{n}_{k=1}$ : le terme $k = 0$ de $-1/(1 - t)$ contribue, après
+décaler l'indice (écrire $\sum_{k=0}^{n}$ au lieu de $\sum_{k=1}^{n}$ : le terme $k = 0$ de $-1/(1 - t)$ contribue, après
 primitivation, au terme $k = 1$ de $ln(1 - t)$, pas au terme constant qui est nul). Le domaine $] - \infty,1[$
 (et non $\mathbb{R} \backslash \{1\}$) doit être justifié par la présence du logarithme.
 ## Partie I
@@ -285,7 +287,7 @@ primitive $H$.
 **Rédaction.** Pour $n \geq 2$ fixé, $h$ est continue et positive sur $[n,+\infty[$, et $h(t) = \frac{1}{t + t^{2}} t_{\rightarrow}\sim_{+\infty} \frac{1}{t^{2}}$. Or
 
 $t \mapsto 1/t^{2}$ est intégrable en $+\infty$ (intégrale de Riemann, exposant $2 > 1$). Par équivalence de fonctions
-positives, $h$ est donc intégrable sur $[n,+\infty[$ : l'intégrale $\int^{+\infty}_{n} h$ converge (absolument, $h \geq 0$).
+positives, $h$ est donc intégrable sur $[n,+\infty[$ : l'intégrale $\int_{n}^{+\infty} h$ converge (absolument, $h \geq 0$).
 
 Pour la valeur, d'après la question 1, pour tout $T > n$,
 
@@ -352,9 +354,9 @@ converge.
 **Question 5**
 
 **Stratégie.** Linéarité de la limite des sommes partielles.
-**Rédaction.** Notons, pour $N \geq 0$, $A_{N} = \sum_{N}^{N}_{n=0} a_{n}$ et $B_{N} = \sum^{N}_{n=0} b_{n}$ (en adaptant l'indice de
-départ si besoin). Par hypothèse, $(A_{N})$ et $(B )$ convergent, vers des réels $A$ et $B$ respectivement.
-Notons $C_{N} = \sum^{N}_{n=0}(a_{n} + \lambda b_{n})$. Par linéarité de la somme finie, $C_{N} = A_{N} + \lambda B_{N}$ pour tout $N$.
+**Rédaction.** Notons, pour $N \geq 0$, $A_{N} = \sum_{n=0}^{N} a_{n}$ et $B_{N} = \sum_{n=0}^{N} b_{n}$ (en adaptant l'indice de
+départ si besoin). Par hypothèse, $(A_{N})$ et $(B_{N})$ convergent, vers des réels $A$ et $B$ respectivement.
+Notons $C_{N} = \sum_{n=0}^{N}(a_{n} + \lambda b_{n})$. Par linéarité de la somme finie, $C_{N} = A_{N} + \lambda B_{N}$ pour tout $N$.
 P $N$ ar $\rightarrow$ op $+$ é $\infty$ ra.tiDonosncsu $($ r $C$ les$)$ lciomnivteersg(ec,ocm'ebstin-àa-idsoirne linéaire de suites convergentes), $C_{N} \rightarrow A + \lambda B$ quand
 $N$
 
@@ -442,7 +444,7 @@ $u_{2n+1} = -u_{2n}$ qui permet le télescopage complet utilisé au (c).
 
 **(c) Stratégie.** On regroupe les termes de $S_{2N-1}$ deux par deux, $u_{2n} + u_{2n+1}$, en utilisant le
 (b).
-**Rédaction.** Pour $N \geq 2$, la somme $S_{2N-1} = \sum^{2N-1}_{k=2} u_{k}$ comporte $2N - 2 = 2(N - 1)$ termes,
+**Rédaction.** Pour $N \geq 2$, la somme $S_{2N-1} = \sum_{k=2}^{2N-1} u_{k}$ comporte $2N - 2 = 2(N - 1)$ termes,
 d'indices $2,3,...,2N - 1$, que l'on regroupe en $N - 1$ paires consécutives $(u_{2n},u_{2n+1})$ pour $n =$
 $1,...,N - 1$ :
 $S_{2N-1} = \sum_{n=1}^{N-1}\bigl(u_{2n} + u_{2n+1}\bigr).$
@@ -476,7 +478,7 @@ pairs et impairs convergent vers une même limite converge vers cette limite), q
 implicite. Le résultat est remarquable : la série harmonique alternée « perturbée » $\sum ln(1+(-1)^{n}/n)$
 a une somme exactement nulle, pas seulement convergente.
 
-$SN = \sum^{N}_{k=2} uk$
+$SN = \sum_{k=2}^{N} uk$
 $0.4$
 
 $0.3$
@@ -573,16 +575,16 @@ dérivée/intégrale.
 **Stratégie.** On applique le changement de variable indiqué $u = (n+1)t/n$ à l'intégrale définissant
 $G_{n+1}(x)$, ce qui fait apparaître une intégrale en $u^{n+1}$ que l'on ramène à $G_{n}(x)$ par une intégration
 par parties.
-**Rédaction.** Fixons $x > 1$ et $n \geq 1$. Dans $G_{n+1}(x) = \int^{+\infty}_{0} x^{-(n+1)t}t^{n+1} dt$, posons $u = \frac{(n + 1)t}{n}$,
+**Rédaction.** Fixons $x > 1$ et $n \geq 1$. Dans $G_{n+1}(x) = \int_{0}^{+\infty} x^{-(n+1)t}t^{n+1} dt$, posons $u = \frac{(n + 1)t}{n}$,
 
 soit $t = \frac{nu}{n + 1}$ et $dt = \frac{n}{n + 1} du$; quand $t : 0 \rightarrow +\infty$, $u : 0 \rightarrow +\infty$. Alors $(n + 1)t = nu$, donc
 
 $x^{-(n+1)t} = x^{-nu}$, et $t^{n+1} = \Bigl(\frac{n}{n + 1}\Bigr)^{n+1}u^{n+1}$. D'où
 
-$G_{n+1}(x) = \bigl(\frac{n}{n + 1}\bigr)^{n+1} \frac{n}{n + 1} \int_{0 +\infty}^{+\infty} u^{n+1}x^{-nu} du = \bigl(\frac{n}{n + 1}\bigr)\int_{0}^{n+2 +\infty} u^{n+1}x^{-nu} du.$
+$G_{n+1}(x) = \bigl(\frac{n}{n + 1}\bigr)^{n+1} \frac{n}{n + 1} \int_{0}^{+\infty} u^{n+1}x^{-nu} du = \bigl(\frac{n}{n + 1}\bigr)\int_{0}^{n+2 +\infty} u^{n+1}x^{-nu} du.$
 
-Il reste à faire apparaître $G_{n}(x) = \int_{n}_{0} u^{n}x^{-nu} du$ dans l'intégrale restante, par intégration par
-parties : avec $w = u^{n+1}$ ( $dw = (n + 1)u du$) et $dv = x^{-nu} du$ (soit $v = -\frac{x^{-nu}}{nlnx}$),
+Il reste à faire apparaître $G_{n}(x) = \int_{0}^{+\infty} u^{n}x^{-nu} du$ dans l'intégrale restante, par intégration par
+parties : avec $w = u^{n+1}$ ( $dw = (n + 1)u^{n} du$) et $dv = x^{-nu} du$ (soit $v = -\frac{x^{-nu}}{nlnx}$),
 
 $\int_{0}^{+\infty} u^{n+1}x^{-nu} du = \Bigl[ - \frac{u^{n+1}x^{-nu}}{nlnx}\Bigr]_{0}^{+\infty} + \frac{n + 1}{nlnx} \int_{0}^{+\infty} u^{n}x^{-nu} du.$
 
@@ -609,10 +611,10 @@ la plus probable sur cette question.
 
 **Stratégie.** Calcul direct de $G_{1}(x)$ par une intégrale de référence (moment d'ordre $1$ d'une exponentielle).
 
-**Rédaction.** $G_{1}(x) = \int_{0}^{+\infty} tx^{-t} dt \int_{0 -ct}^{+\infty}= te^{-tlnx} dt$. Avec $c = lnx > 0$ (car $x > 1$), une
+**Rédaction.** $G_{1}(x) = \int_{0}^{+\infty} tx^{-t} dt = \int_{0}^{+\infty} te^{-tlnx} dt$. Avec $c = lnx > 0$ (car $x > 1$), une
 
-intégration par parties classique $\int_{+\infty}^{+\infty}$ ( $0 te dt$, primitive $-te^{-ct}/c$ puis $\int e^{-ct}/cdt = 1/c^{2}$, crochets
-nuls aux deux bornes) donne $\int_{0} te^{-ct}dt = \frac{1}{c^{2}}$. Donc
+intégration par parties classique ( $\int_{0}^{+\infty} te^{-ct}dt$, primitive $-te^{-ct}/c$ puis $\int e^{-ct}/cdt = 1/c^{2}$, crochets
+nuls aux deux bornes) donne $\int_{0}^{+\infty} te^{-ct}dt = \frac{1}{c^{2}}$. Donc
 
 $G_{1}(x) = \frac{1}{(lnx)^{2}} .$
 
@@ -660,9 +662,9 @@ qui fait apparaître une série géométrique.
 $n$
 $\frac{n G_{n}(x)}{(n - 1)!} = \frac{n^{n}}{(n - 1)!} \cdot \frac{n!}{n^{n+1}(lnx)^{n+1}} = \frac{n^{n} \cdot n}{n^{n+1}} \cdot \frac{1}{(lnx)^{n+1}} = \frac{1}{(lnx)^{n+1}},$
 
-en utilisant $n!/(n - 1)! = n$. La série $\sum_{n\geq1 2 3}\frac{1}{(lnx)^{n+1}}$ est une série géométrique de raison $r = \frac{1}{lnx}$ (les
+en utilisant $n!/(n - 1)! = n$. La série $\sum_{n\geq1} \frac{1}{(lnx)^{n+1}}$ est une série géométrique de raison $r = \frac{1}{lnx}$ (les
 
-t $x$ er $>$ m $1$ e,s $l$ v $n$ a $x$ la $>$ nt $0rd^{n+}$ o $n^{1}$ cp $r$ ou $>$ r $0n$, e $\geq$ t l $1$ a, cdoonndcit $r$ io$,$ n $r$ es$,$ t$...$); elle converge si et seulement si $\vert r\vert < 1$. Comme
+t $x$ er $>$ m $1$ e,s $l$ v $n$ a $x$ la $>$ nt $0rd^{n+}$ o $n^{1}$ cp $r$ ou $>$ r $0n$, e $\geq$ t l $1$ a, cdoonndcit $r$ i $o^{2},$ n $re^{3}$ s$,$ t$...$); elle converge si et seulement si $\vert r\vert < 1$. Comme
 
 $r = \frac{1}{lnx} < 1 \Leftarrow\Rightarrow lnx > 1 \Leftarrow\Rightarrow x > e .$
 
@@ -873,7 +875,7 @@ qu'elle définisse une série convergente ou divergente — un $O(N)$ est compat
 sommes partielles qui restent bornées (série absolument convergente) qu'avec des sommes partielles
 qui croissent comme $N$, ou moins vite. Il ne permet donc, par lui-même, de trancher ni la convergence ni la divergence de $\sum\vert u_{n}\vert$. Or on sait, par la question 6 de la partie I, que $\vert u_{n}\vert n_{\rightarrow}\sim_{\infty} \frac{1}{n}$ :
 
-llcoeegstatseroimtehsmmtimeiqsuapteia,ornbtiieefilnnleesp,l $\sum^{N}$ uob $s^{n}$ t $l^{=}$ ee $n^{2}$ nu $\vert$ t $u$ e $e^{n}$ pq $\vert$ uacrerodliesésv $O$ eenl $($ ot $N$ pep$)$ ne(mrléienanléitatéilriecm)oimtoébmteeenn $l$ u $n$ un $N$ pear(sseléuarlieemvhianarorimraabotlineoinq(pulaeor)ct,aiuelenIe)d,ecer $\varphi$ toi.nssCoan'necsleet
+llcoeegstatseroimtehsmmtimeiqsuapteia,ornbtiieefilnnleesp,l $\sum_{n=2}^{N}$ uobstleennu $\vert$ t $u$ e $e^{n}$ pq $\vert$ uacrerodliesésv $O$ eenl $($ ot $N$ pep$)$ ne(mrléienanléitatéilriecm)oimtoébmteeenn $l$ u $n$ un $N$ pear(sseléuarlieemvhianarorimraabotlineoinq(pulaeor)ct,aiuelenIe)d,ecer $\varphi$ toi.nssCoan'necsleet
 
 dDéotnocur par le calcul différentiel à deux variables, qui permet de conclure à la divergence de $\sum\vert u_{n}\vert$.
 

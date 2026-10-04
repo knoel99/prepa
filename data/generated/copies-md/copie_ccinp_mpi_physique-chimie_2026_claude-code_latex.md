@@ -70,7 +70,7 @@ $q \leftarrow\rightarrow m$ et $\frac{1}{4\pi\epsilon_{0}} \leftarrow\rightarrow
 
 Le signe $-$ traduit le fait que la gravitation est toujours attractive, alors que deux charges de même
 signe se repoussent.
-Le théorème de Gauss électrostatique s'écrit $\oint\oint_{S} E\vec \cdot dS\vec = \frac{Q_{int}}{\epsilon_{0}}$. En transposant :
+Le théorème de Gauss électrostatique s'écrit $\oint_{S}\oint E\vec \cdot dS\vec = \frac{Q_{int}}{\epsilon_{0}}$. En transposant :
 
 $\oint_{S}\oint G\vec(M) \cdot dS\vec = -4\pi G\int\int_{V}\int \mu(P)d\tau = -4\pi GM_{int}$
 
@@ -768,7 +768,7 @@ toujours une énergie potentielle négative.
 
 **Commentaire du correcteur.** L'erreur classique est de calculer l'intégrale sans voir que $m$ et
 $dm$ varient tous deux avec $r$ : il faut écrire les deux en fonction de $\mu$ et de $r$ avant d'intégrer. Le
-facteur $3/5$ n'est pas un coefficient magique, il vient de $\int^{R}_{0} r^{4}dr = R^{5}/5$ combiné à $\mu^{2} \propto M^{2}/R^{6}$ ;
+facteur $3/5$ n'est pas un coefficient magique, il vient de $\int_{0}^{R} r^{4}dr = R^{5}/5$ combiné à $\mu^{2} \propto M^{2}/R^{6}$ ;
 le retrouver est le cœur de la question. Enfin le commentaire du signe est explicitement demandé :
 il ne s'agit pas de dire « c'est négatif » mais d'en tirer que de l'énergie a été libérée, ce qui prépare
 Q18.

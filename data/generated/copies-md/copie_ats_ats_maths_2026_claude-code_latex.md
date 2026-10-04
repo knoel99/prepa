@@ -19,7 +19,7 @@ Gibbs, même si l'énoncé ne prononce jamais ce nom. L'exercice 2 est une rédu
 $J - I_{3}$ menée deux fois : par diagonalisation, puis par binôme de Newton, avant application à un
 système récurrent linéaire. L'exercice 3 étudie la rotation $z \mapsto \lambda z$ du plan complexe et oppose le
 cas rationnel (orbite périodique, racines de l'unité) au cas irrationnel (orbite dense, non périodique).
-L'exercice 4 construit $e$ par deux chemins — la série $\sum1/k!$ via des intégrales $\int^{1}_{0} t^{n}e^{-t}dt$, et la
+L'exercice 4 construit $e$ par deux chemins — la série $\sum1/k!$ via des intégrales $\int_{0}^{1} t^{n}e^{-t}dt$, et la
 suite $(1 + 1/n)^{n}$ via un développement limité — puis compare rigoureusement leurs vitesses de
 convergence.
 
@@ -52,7 +52,7 @@ On note $f$ la fonction $2\pi$-périodique impaire définie par $f(t) = \frac{\p
 
 $S(t) = a_{0} + \sum_{k=1}^{+\infty}\bigl(a_{k} cos(kt) + b_{k} sin(kt)\bigr), S_{n}(t) = a_{0} + \sum_{k=1}^{n}\bigl(a_{k} cos(kt) + b_{k} sin(kt)\bigr),$
 
-avec les conventions usuelles $a_{0} = \frac{1}{2\pi} \int^{\pi}_{-\pi} f(t)dt$, $a_{n} = \frac{1}{\pi} \int^{\pi}_{-\pi} f(t)cos(nt)dt$, $b_{n} = \frac{1}{\pi} \int^{\pi}_{-\pi} f(t)sin(nt)dt$
+avec les conventions usuelles $a_{0} = \frac{1}{2\pi} \int_{-\pi}^{\pi} f(t)dt$, $a_{n} = \frac{1}{\pi} \int_{-\pi}^{\pi} f(t)cos(nt)dt$, $b_{n} = \frac{1}{\pi} \int_{-\pi}^{\pi} f(t)sin(nt)dt$
 pour $n \geqslant 1$.
 
 **Question 1**
@@ -103,9 +103,10 @@ une preuve.
 impair, et l'intégrale d'une fonction impaire sur un segment symétrique est nulle.
 pcoanirt **R** ein, **é** u $g$ **d** $e_{n}$ **a** $($ p **c**$-$ a **t** r $t$ **io**$)$ m **n** $=$ o**.** rPc $f$ eo $($ au$-$ ur $t$ x$)nc$ e $o$ t $\in s$ b $(-\mathbb{N}$ o $r^{\ast}n$ n, $t$ é$)$ peo $=$ ssuor$-$ n $[$ s $f-(g\pi t^{n}),(\pi cto)]$, $s=(gntf)$ y $(t=$ e$)$ s $c$ t$-o$ i $s$ n $g(t_{n}n$ é $(t$ g $t\right)$ r.aC:blo $ge_{n}$ memteset $f$ imepsatiriem.pLaairefoentct $t$ io $\mapsto$ n $fco$ é $s$ t $($ a $n$ n $t$ t$)$
 
-$a_{n} = \frac{1}{\pi} \int_{-\pi}^{n \pi} g_{n}(t)dt = 0.$
+$n$
+$a_{n} = \frac{1}{\pi} \int_{-\pi}^{\pi} g_{n}(t)dt = 0.$
 
-Pour $n = 0$, le même argument appliqué à $f$ elle-même (impaire) donne $a_{0} = \frac{1}{2\pi} \int^{\pi}_{-\pi} f(t)dt = 0$.
+Pour $n = 0$, le même argument appliqué à $f$ elle-même (impaire) donne $a_{0} = \frac{1}{2\pi} \int_{-\pi}^{\pi} f(t)dt = 0$.
 
 $\forall n \in \mathbb{N}, a_{n} = 0.$
 
@@ -114,7 +115,7 @@ $\square$
 compris : oublier le cas $a_{0}$, dont la définition n'est pas la même que celle des $a_{n}$ ( $n \geqslant 1$) à cause
 du facteur $\frac{1}{2\pi}$, est l'omission la plus fréquente. Deuxième point de rigueur : l'argument de parité
 n'a de sens que si l'on intègre sur un intervalle symétrique $[-\pi,\pi]$; un candidat qui écrirait les
-coefficients sous la forme $\frac{1}{\pi} \int^{2\pi}_{0}$ (autre choix licite de période) ne pourrait plus invoquer la parité
+coefficients sous la forme $\frac{1}{\pi} \int_{0}^{2\pi}$ (autre choix licite de période) ne pourrait plus invoquer la parité
 directement. Enfin, la valeur $f(0) = 0$ en un point isolé ne change aucune intégrale : inutile de
 s'en préoccuper, mais le signaler d'une incise montre qu'on a compris que $f$ n'est définie qu'« à un
 ensemble négligeable près » pour ce calcul.
@@ -144,7 +145,7 @@ $b_{n} = \frac{1}{\pi} \pi \int_{0}^{\pi} sin(nt)dt - \int_{0}^{\pi} tsin(nt)dt 
 
 D'une part $\int_{0}^{\pi} sin(nt)dt = \Bigl[-\frac{cos(nt)}{n}\Bigr]_{0}^{\pi} = \frac{1 - (-1)^{n}}{n}$, d'autre part la question (a) donne
 
-$\int^{\pi}_{0} tsin(nt)dt = -\frac{\pi(-1)^{n}}{n}$. Donc
+$\int_{0}^{\pi} tsin(nt)dt = -\frac{\pi(-1)^{n}}{n}$. Donc
 
 $b_{n} = \frac{1}{\pi} \bigl(\pi \frac{1 - (-1)^{n}}{n} + \frac{\pi(-1)^{n}}{n}\bigr) = \frac{1}{n}\bigl(1 - (-1)^{n} + (-1)^{n}\bigr) = \frac{1}{n}.$
 
@@ -156,9 +157,8 @@ $\square$
 qui rend la question sélective : les deux termes $-(-1)^{n}$ et $+(-1)^{n}$ se détruisent exactement, si bien
 qu'une erreur de signe dans l'un des deux calculs produit $b_{n} = \frac{1-2(-1)^{n}}{n \pi}$, résultat non nul mais faux,
 que rien ne signale ensuite. Il faut donc vérifier : pour $n = 1$, $b_{1} = \frac{2}{\pi} \int_{0} \frac{\pi-t}{2} sintdt = \frac{1}{\pi}(\pi\cdot2-\pi) = 1$,
-conforme. Autre erreur classique : passer de $\int^{\pi}$ à $2\int^{\pi}_{0}$ sans justifier la parité de l'intégrande (et
-non de $f$). Enfin, la série de Fourier obtenue, $\sum^{-\pi}_{k\geqslant1} \frac{sin(kt)}{k}$, est l'exemple de référence de la série de
-
+conforme. Autre erreur classique : passer de $\int_{-\pi}^{\pi}$ à $2\int_{0}^{\pi}$ sans justifier la parité de l'intégrande (et
+non de $f$). Enfin, la série de Fourier obtenue, $\sum_{k\geqslant1} \frac{sin(kt)}{k}$, est l'exemple de référence de la série de
 Fourier d'une dent de scie : la reconnaître est un gage de confiance pour la suite.
 
 **Question 4**
@@ -237,7 +237,7 @@ se distingue nettement.
 **Question 6**
 
 **Stratégie.** Énoncer l'identité de Parseval avec la convention de coefficients du sujet, calculer
-$\frac{1}{2\pi} \int^{\pi}_{-\pi} f^{2}$, puis identifier.
+$\frac{1}{2\pi} \int_{-\pi}^{\pi} f^{2}$, puis identifier.
 
 **Rédaction.** Hypothèses de l'identité de Parseval. Il suffit que $f$ soit $2\pi$-périodique et continue
 par morceaux sur $\mathbb{R}$ (donc de carré intégrable sur une période). Aucune hypothèse de continuité
@@ -245,7 +245,8 @@ par morceaux sur $\mathbb{R}$ (donc de carré intégrable sur une période). Auc
 ni de dérivabilité n'est nécessaire : c'est ce qui distingue Parseval de Dirichlet. Avec la convention
 $S(t) = a_{0} + \sum_{k\geqslant1}(a_{k} cos(kt) + b_{k} sin(kt))$, l'identité s'écrit
 
-$\frac{1}{2\pi} \int_{-\pi}^{\pi} f(t)^{2} dt = a_{0}^{2} + \frac{1}{2} \sum_{n=1}^{+\infty 2}\bigl(a_{n} + b_{n}^{2}\bigr).$
+$+\infty$
+$\frac{1}{2\pi} \int_{-\pi}^{\pi} f(t)^{2} dt = a_{0}^{2} + \frac{1}{2} \sum_{n=1}^{2}\bigl(a_{n} + b_{n}^{2}\bigr).$
 
 $f$ est bien continue par morceaux et bornée, donc l'identité s'applique.
 Membre de gauche. $f^{2}$ est paire, et $f(t)^{2} = \frac{(\pi-t)^{2}}{4}$ sur $]0,\pi[$ :
@@ -265,7 +266,7 @@ et le préfacteur devant l'intégrale peut être $\frac{1}{2\pi}$ ou $\frac{1}{\
 obtient $\pi^{2}/12$ ou $\pi^{2}/3$ au lieu de $\pi^{2}/6$. Le réflexe qui sauve : le résultat $\sum1/n^{2} = \pi^{2}/6$ est connu,
 il sert de contrôle. La seconde exigence est de rappeler les hypothèses, comme demandé — et de
 noter que Parseval est plus faible en exigences que Dirichlet (continuité par morceaux seule), ce qui
-est exactement l'inverse de ce que beaucoup retiennent. Enfin, l'intégration $\int^{\pi}_{0}(\pi - t)^{2}dt = \pi^{3}/3$ se
+est exactement l'inverse de ce que beaucoup retiennent. Enfin, l'intégration $\int_{0}^{\pi}(\pi - t)^{2}dt = \pi^{3}/3$ se
 vérifie par le changement de variable $u = \pi - t$.
 
 **Question 7**
@@ -273,12 +274,12 @@ vérifie par le changement de variable $u = \pi - t$.
 **Stratégie.** (a) Dérouler la boucle à la main pour $n = 3$ et donner la fraction exacte. (b) Écrire
 une boucle « tant que » qui accumule les termes et s'arrête au premier $n$ vérifiant le critère; le test
 doit porter sur la valeur absolue de l'écart à $\pi^{2}/6$.
-**Rédaction (a).** Le pseudo-code calcule $f(n) = \sum^{n}_{k=1} \frac{1}{k^{2}}$. Pour $n = 3$ :
+**Rédaction (a).** Le pseudo-code calcule $f(n) = \sum_{k=1}^{n} \frac{1}{k^{2}}$. Pour $n = 3$ :
 
 $f(3) = \frac{1}{1} + \frac{1}{4} + \frac{1}{9} = \frac{36 + 9 + 4}{36} =\Rightarrow f(3) = \frac{49}{36}$
 
 $\square$
-**Rédaction (** $b_{2}$**).** On cherche le plus petit $n$ tel que $\vert\sum^{n}_{k=1} \frac{1}{k^{2}}-\frac{\pi^{2}}{6}\vert \leqslant \epsilon$. La somme étant croissante
+**Rédaction (** $b_{2}$**).** On cherche le plus petit $n$ tel que $\vert\sum_{k=1}^{n} \frac{1}{k^{2}}-\frac{\pi^{2}}{6}\vert \leqslant \epsilon$. La somme étant croissante
 et majorée par $\pi /6$, l'écart $\frac{\pi^{2}}{6} - S_{n}$ est positif et décroissant vers $0$ : la boucle termine.
 
 `from math import pi`
@@ -316,8 +317,8 @@ $\square$
 o(ini)sL'aerrtêetset dd'èasrrqêuted $\leqslant$ oit $\epsilon$ êt—re ilnav **n** er **é** s **g** e **a** r **ti** l **o**' **n** inédgualcitréitèorue udteimlisaenrd $<$ é :aounlcieountdineu $\leqslant$ e tdanéctaqleuele $\vert S$ ré$-$ sucltibatle $\vert$ d $>$'un $\epsilon$ e,
 
 unité sur les cas limites. (iii) Il faut incrémenter $n$ **avant** d'ajouter $1/n^{2}$, sans quoi on renvoie $n - 1$.
-Deux remarques de fond qu'une bonne copie ajoute : d'une part, le reste vaut $\sum_{-9}_{k>n} \frac{1}{k^{2}} \sim \frac{1}{n}$, donc
-l'algorithme effectue de l'ordre de $1/\epsilon$ itérations — il est irréaliste pour $\epsilon = 10$ ; d'autre part,
+Deux remarques de fond qu'une bonne copie ajoute : d'une part, le reste vaut $\sum_{k>n} \frac{1}{k^{2}} \sim \frac{1}{n}$, donc
+l'algorithme effectue de l'ordre de $1/\epsilon$ itérations — il est irréaliste pour $\epsilon = 10^{-9}$ ; d'autre part,
 si $\epsilon \geqslant \pi^{2}/6$ le code renvoie $n = 0$, valeur qu'on peut vouloir exclure en initialisant différemment.
 Signaler cette limite est valorisé; l'ignorer n'est pas sanctionné, mais l'inventer une majoration fausse
 du reste le serait.
@@ -331,7 +332,7 @@ $S_{n}(t) = \sum_{k=1}^{n} \frac{sin(kt)}{k}.$
 
 **Stratégie.** $S_{n}$ est une **somme finie** : la dérivabilité est immédiate et la dérivation se fait terme
 à terme, sans aucun théorème de dérivation de série.
-**Rédaction.** Comme $a_{0} = 0$, $a_{k} = 0$ et $b_{k} = \frac{1}{k}$ (partie A), $S_{n}(t) = \sum^{n}_{k=1} \frac{1}{k} sin(kt)$. Chaque
+**Rédaction.** Comme $a_{0} = 0$, $a_{k} = 0$ et $b_{k} = \frac{1}{k}$ (partie A), $S_{n}(t) = \sum_{k=1}^{n} \frac{1}{k} sin(kt)$. Chaque
 fonction $t \mapsto \frac{1}{k} sin(kt)$ est de classe $\mathcal{C}^{\infty}$ sur $\mathbb{R}$, de dérivée $t \mapsto cos(kt)$. Une somme finie de fonctions
 dérivables est dérivable et sa dérivée est la somme des dérivées, donc $S_{n}$ est dérivable (et même $\mathcal{C}^{\infty}$)
 sur $\mathbb{R}$ et
@@ -354,12 +355,12 @@ le quotient de sinus est réel.
 **Rédaction (a).** Pour tout $k$, $e^{ikt} = cos(kt) + isin(kt)$, donc $Re(e^{ikt}) = cos(kt)$. L'application
 $Re : \mathbb{C} \rightarrow \mathbb{R}$ est $\mathbb{R}$-linéaire, donc elle commute aux sommes finies :
 
-$\sum_{k=1}^{n}cos(kt) = \sum_{k=1}^{n}Re\bigl(e^{ikt}\bigr) = Re\Bigl(\sum_{k=1}^{n ikt}e \Bigr).$
+$\sum_{k=1}^{n}cos(kt) = \sum_{k=1}^{n}Re\bigl(e^{ikt}\bigr) = Re\Bigl(\sum_{k=1}^{ikt}^{n}e \Bigr).$
 
 $\square$
 **Rédaction (b).** Soit $t \in \mathbb{R} \backslash 2\pi\mathbb{Z}$. Alors $e^{it} /= 1$ et la somme géométrique de premier terme $e^{it}$,
-de raison $e^{it}$ et de $n$ termes vaut
-$\sum_{k=1}^{n ikt}e = e^{it} \frac{1 - e^{int}}{1 - e^{it}}.$
+de raison $e^{it}$ et de $n$ termes vaut $n$
+$\sum_{k=1}^{ikt}e = e^{it} \frac{1 - e^{int}}{1 - e^{it}}.$
 
 Factorisons numérateur et dénominateur par l'exponentielle de l'arc moitié :
 
@@ -367,8 +368,9 @@ $1 - e^{int} = e^{i\frac{nt}{2}}\Bigl(e^{-i\frac{nt}{2}} - e^{i\frac{nt}{2}}\Big
 
 Comme $t \in/ 2\pi\mathbb{Z}$, $\frac{t}{2} \in/ \pi\mathbb{Z}$ donc $sin\bigl(\frac{t}{2}\bigr) /= 0$ et la division est licite :
 
-$\sum_{k=1}^{n ikt}e = e \cdot e \cdot \frac{sin\bigl( \bigr)}{sin\bigl( \bigr)} = e \frac{sin\bigl( \bigr)}{sin\bigl( \bigr)}.$
+$n$
 $i_{t} i_{\frac{(n-1)t}{2}} \frac{nt}{2} i_{\frac{(n+1)t}{2}} \frac{nt}{2}$
+$\sum_{k=1}^{ikt}e = e \cdot e \cdot \frac{sin\bigl( \bigr)}{sin\bigl( \bigr)} = e \frac{sin\bigl( \bigr)}{sin\bigl( \bigr)}.$
 $\frac{t}{2} \frac{t}{2}$
 
 En prenant la partie réelle et en utilisant (a),
@@ -418,7 +420,7 @@ $cos\Bigl(\frac{(n + 1)t}{2}\Bigr) = 0 \Leftarrow\Rightarrow t \in \Bigl\{\frac{
 
 $\square$
 **Rédaction (c). Cas** $t \in 2\pi\mathbb{Z}$**.** Si $t = 2k\pi$ alors $cos(jt) = cos(2jk\pi) = 1$ pour tout $j$, donc
-$S_{n}^{\prime}(t) = \sum^{n}_{k=1} 1 = n > 0$ : **aucun** point de $2\pi\mathbb{Z}$ n'annule $S_{n}^{\prime}$.
+$S_{n}^{\prime}(t) = \sum_{k=1}^{n} 1 = n > 0$ : **aucun** point de $2\pi\mathbb{Z}$ n'annule $S_{n}^{\prime}$.
 
 $\prime \frac{(n+1)t}{2} \frac{nt}{2}$
 **Cas** $t \in/ 2\pi\mathbb{Z}$**.** La question 9(c) donne $S_{n}(t) = \frac{cos( )sin( )}{sin(^{t} )}$, dont le dénominateur est non nul.
@@ -664,8 +666,8 @@ en (b), les deux termes s'ajoutent en valeur absolue ( $n + \frac{1}{2} + \frac{
 retranchaient ( $n + \frac{1}{2} - \frac{1}{2} = n$) — d'où $n + 1$ ici et $n$ là-bas, différence qu'une recopie mécanique
 manque. Troisième point : l'encadrement $0 < x_{m} < \pi$ doit être établi, pas supposé; c'est lui qui
 autorise à dire $sin(x_{m}) > 0$, et il repose sur les bornes $0 \leqslant m \leqslant n$ de la question 11. Une copie
-r $t$ ema $=$ rq $u_{\frac{\pi}{n+1}}$ abl,etceonndclvuetrssu $0$ rtla'nendtirselqauceem $S$ en $\bigl(t_{\frac{\pi}{n+1}}$ de $\bigr)$ s tdeenudx vfearmsil $\int^{\pi}$ le $s_{\frac{sinu}{u}}$ et o $d$ b $u$ se $\simeq$ rve $1,$ q $8$ u $52$ e,lsetrpicretemmieerntmsauxpiméruiemur,
-$2,0 n 0$
+r $t$ ema $=$ rq $u_{\frac{\pi}{n+1}}$ abl,etceonndclvuetrssu $0$ rtla'nendtirselqauceem $S$ en $\bigl(t_{\frac{\pi}{n+1}}$ de $\bigr)$ s tdeenudx vfearmsil $\int_{0}^{\pi}$ le $s_{\frac{sinu}{u}}$ et o $d$ b $u$ se $\simeq$ rve $1,$ q $8$ u $52$ e,lsetrpicretemmieerntmsauxpiméruiemur,
+$2,0 n$
 à $f(0^{+}) = \frac{\pi}{2} \simeq 1,571$ : c'est le phénomène de Gibbs, qui explique pourquoi la convergence de la
 question 4 ne peut pas être uniforme. Cette dernière remarque n'est pas exigible, mais elle donne
 son sens à toute la partie B.
@@ -795,7 +797,7 @@ $A^{n} = \sum_{k=0}^{n}\bigl(nk\bigr)(-1)^{n-k}B^{k}$
 
 $\square$
 
-**Rédaction (c).** Calcul direct : chaque coefficient de $B^{2}$ vaut $\sum^{3}_{j=1} 1 \times 1 = 3$, donc
+**Rédaction (c).** Calcul direct : chaque coefficient de $B^{2}$ vaut $\sum_{j=1}^{3} 1 \times 1 = 3$, donc
 
 $B^{2} = \left(\left(333 333 333\right)\right) = 3B.$
 

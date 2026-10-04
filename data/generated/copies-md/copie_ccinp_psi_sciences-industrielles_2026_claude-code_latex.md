@@ -1160,7 +1160,7 @@ $\int^{L/2} y d(y)dy$
 $\Delta y_{C_{PA}} = \frac{-L/2}{L/2}.$
 $\int_{-L/2} d(y)dy$
 
-lvL'aaeuirdteénimommienragtéeeuerstvainucth $\int^{L/2}a^{-}n^{L}g^{/}é^{2}$ e, $\bigl(h$ c $e^{lm}$ qu $+$ i $e^{\frac{2z}{L}}$ st $y$ c $\bigr)$ o $d$ h $y$ ér $=$ en $ht^{l}a^{m}$ v $L$ ec(llaectoenrmseervlaintéioanirdeuesdtéipmlapcaeimr,edn'ti.nLtéegnraulme énrualtleeu)r:
+lvL'aaeuirdteénimommienragtéeeuerstvainucth $\int_{-L/2}^{L/2}$ angée, $\bigl(h$ c $e^{lm}$ qu $+$ i $e^{\frac{2z}{L}}$ st $y$ c $\bigr)$ o $d$ h $y$ ér $=$ en $ht^{l}a^{m}$ v $L$ ec(llaectoenrmseervlaintéioanirdeuesdtéipmlapcaeimr,edn'ti.nLtéegnraulme énrualtleeu)r:
 
 $\int_{-L/2}^{L/2} \bigl(h_{lm} y + \frac{2z}{L}y^{2}\bigr)dy = 0 + \frac{2z}{L} \times \frac{L^{3}}{12} = \frac{z L^{2}}{6}.$
 

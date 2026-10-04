@@ -17,7 +17,7 @@ génératrices par produit de Cauchy et en déduit la stabilité de la loi de Po
 problème calcule d'abord, par une équation différentielle, l'intégrale $\int_{\mathbb{R}} e^{ixu}/(1 + u^{2})du$ (partie I);
 il périodise ensuite $f : t \mapsto 1/(1 + t^{2})$ en $F(x) = \sum_{n\in\mathbb{Z}} f(x + n)$ (partie II); la partie III recolle les
 deux : les coefficients $c (F)$ sont exactement les valeurs de l'intégrale de la partie I, ce qui fournit la
-somme en forme close $\sum^{k}_{n\in\mathbb{Z}} \frac{1}{1+(x+n)^{2}}$. C'est la formule sommatoire de Poisson, démontrée ici sans
+somme en forme close $\sum_{n\in\mathbb{Z}}^{k} \frac{1}{1+(x+n)^{2}}$. C'est la formule sommatoire de Poisson, démontrée ici sans
 
 aucune théorie des séries de Fourier : le seul ingrédient extérieur est le résultat d'injectivité admis
 en fin d'énoncé.
@@ -195,9 +195,10 @@ infini.
 
 **Rédaction.** Si $X \hookleftarrow\rightarrow \mathcal{P}(\lambda)$ avec $\lambda > 0$, alors $P(X = n) = e^{-\lambda}\frac{\lambda^{n}}{n!}$ pour tout $n \in \mathbb{N}$. Soit $t \in \mathbb{R}$. Le
 
-développement en série entière de l'exponentielle, $e^{z} =\sum_{+\infty}_{n\geqslant0} \frac{z^{n}}{n!}$, valable sur $\mathbb{R}$ tout entier, donne
+développement en série entière de l'exponentielle, $e^{z} = \sum_{n\geqslant0} \frac{z^{n}}{n!}$, valable sur $\mathbb{R}$ tout entier, donne
 
-$G_{X}(t) = \sum_{n=0}^{+\infty -\lambda}e \frac{\lambda^{n}}{n!} t^{n} = e\sum_{n=0}^{-\lambda} \frac{(\lambda t)^{n}}{n!} = e^{-\lambda} e^{\lambda t}.$
+$+\infty +\infty$
+$G_{X}(t) = \sum_{n=0}^{-\lambda}e \frac{\lambda^{n}}{n!} t^{n} = e\sum_{n=0}^{-\lambda} \frac{(\lambda t)^{n}}{n!} = e^{-\lambda} e^{\lambda t}.$
 
 $\forall t \in \mathbb{R}, G_{X}(t) = e^{\lambda(t-1)} \square$
 
@@ -210,7 +211,7 @@ plus fort que ce qu'assure la Q5.
 
 **Stratégie.** L'énoncé impose la méthode : produit de Cauchy. Le travail se scinde en deux temps
 totalement distincts — un temps « analyse » (le théorème du produit de Cauchy de deux séries
-entières donne le coefficient $\sum^{n}_{k=0} a_{k}b_{n-k}$), un temps « probabilités » (ce coefficient est exactement
+entières donne le coefficient $\sum_{k=0}^{n} a_{k}b_{n-k}$), un temps « probabilités » (ce coefficient est exactement
 $P(X + Y = n)$, par système complet d'événements puis indépendance).
 
 $j$ (valeur de $Y$ )
@@ -284,7 +285,7 @@ $Z = X + Y$ suit la loi de Poisson de paramètre $\lambda + \mu$. $\square$
 $Z$ suit $\mathcal{P}(\lambda + \mu)$ » sans justification : ce pas repose sur un théorème d'unicité qu'il faut nommer
 (unicité du développement en série entière, ou de façon équivalente le fait que la fonction génératrice
 caractérise la loi d'une variable à valeurs dans $\mathbb{N}$). On peut aussi retrouver le résultat par le calcul
-dednuirfiebncitnq,ôuemene $\lambda$ d:é $+$ vlee $\mu$ lro $>$ épspu $0$ al,tnactto $\sum^{n}$ neds $t^{k}$ i $t^{=}$ li $e^{0}$ on $em^{-}$ d $ê^{\lambda}$'m $e^{\frac{\lambda^{k}}{k!}}$ xei $e$, $s^{-}$ te $e^{\mu}$ t $n^{\frac{\mu^{n-k}}{(n-k)!}}$ cceettde'uv $=$ néer $i^{\frac{e^{-(\lambda+\mu)}}{n!}}$ filociadtieonP $\sum^{n}$ oi $n^{k}$ i $s^{=}$ d $s^{0}$ éop $\bigl(n^{n}e^{k}$ dn $\bigr)\lambda$ e $d^{k}$ ac $\mu$ ne $t^{n}$ e $p^{-}a^{k}$ ersaetmtueènntrbeino.vnocqounatnrtôllea. Vfoérrmifiueler
+dednuirfiebncitnq,ôuemene $\lambda$ d:é $+$ vlee $\mu$ lro $>$ épspu $0$ al,tnactto $\sum_{k=0}^{n}$ nedstitlieon $em^{-}$ d $ê^{\lambda}$'m $e^{\frac{\lambda^{k}}{k!}}$ xei $e$, $s^{-}$ te $e^{\mu}$ t $n^{\frac{\mu^{n-k}}{(n-k)!}}$ cceettde'uv $=$ néer $i^{\frac{e^{-(\lambda+\mu)}}{n!}}$ filociadtieonP $\sum_{k=0}^{n}$ oinisdséop $\bigl(n^{n}e^{k}$ dn $\bigr)\lambda$ e $d^{k}$ ac $\mu$ ne $t^{n}$ e $p^{-}a^{k}$ ersaetmtueènntrbeino.vnocqounatnrtôllea. Vfoérrmifiueler
 
 ## Problème — Partie I : calcul d'une intégrale
 
@@ -467,9 +468,9 @@ $\psi_{x}(t) = \frac{x}{x^{2} + t^{2}} \sim \frac{x}{t^{2}}, \psi_{x}^{\prime}(t
 
 $A$ en $>$ pa $0$ r,tliecsulfioenrc $\psi$ t $i_{x}$ o $($ n $t$ s$)$ é $\rightarrow$ tan $0$ tedte $\psi c_{x}^{\prime}$ la $($ s $t)$ se $\rightarrow\mathcal{C}_{1}0$ suern $[\pm-\infty A,$, $A$ e$]$ t:les trois fonctions sont intégrables sur $\mathbb{R}$. Pour
 
-$\int_{-A A}^{A} \psi_{x}^{\prime\prime}(t)e^{it} dt = \Bigl[\psi_{x}^{\prime}(t)e^{it}\Bigr]_{-A}^{A} - i\int_{-A A}^{A} \psi_{x}^{\prime}(t)e^{it} dt,$
+$\int_{-A}^{A} \psi_{x}^{\prime\prime}(t)e^{it} dt = \Bigl[\psi_{x}^{\prime}(t)e^{it}\Bigr]_{-A}^{A} - i\int_{-A}^{A} \psi_{x}^{\prime}(t)e^{it} dt,$
 
-$\int_{-A} \psi_{x}^{\prime}(t)e^{it} dt = \Bigl[\psi_{x}(t)e^{it}\Bigr]_{-A}^{A} - i\int_{-A} \psi_{x}(t)e^{it} dt.$
+$\int_{-A}^{A} \psi_{x}^{\prime}(t)e^{it} dt = \Bigl[\psi_{x}(t)e^{it}\Bigr]_{-A}^{A} - i\int_{-A}^{A} \psi_{x}(t)e^{it} dt.$
 
 Fmdoaênimscoenspoteunrd $\psi$ r $e_{x}^{\prime}$. $A$ Lvesertsro $+$ is $\infty$ i.ntLéegsraclreoschcoentsvetregnednetnt(invteérgsr $0$ ancdaers $\vert$ i $\psi n^{x}$ té $(\pm$ gr $A$ ab$)e$ l $e^{\pm}s^{i})^{A}$. $\vert$ L $=$ a $\vert$ s $\psi$ e $c^{x}$ o $(\pm$ nd $A$ e$)\vert$ lig $\rightarrow$ ne $0$ deotnndee
 
@@ -562,7 +563,7 @@ positifs et
 $n^{2}f(x + n) = \frac{n^{2}}{1 + (x + n)^{2}} -_{n}-_{\rightarrow}--_{+}-_{\infty}\rightarrow 1,$ donc $f(x + n)_{n\rightarrow}\sim_{+\infty} \frac{1}{n^{2}}.$
 
 La série $\sum1/n^{2}$ est une série de Riemann convergente ( $\alpha = 2 > 1$); par comparaison de séries
-àcontevremrgeesnpceosdietif $\sum$ s, $\sum_{n\geqslant1}^{n}f^{\geqslant}(^{0}xf-(xn)+$. D $n)$ onccon $F$ v $($ e $x$ r$)$ gee.stLbeiemnêdméfienaier,guetmleenstd,eauvxecsér $ni^{2}$ e $f$ s $($ c $x$ on$-$ ve $n$ rg$)$ e $\rightarrow$ nt a $1$ b,sdolounmneenlta.
+àcontevremrgeesnpceosdietif $\sum_{n\geqslant1}$ s, $\sum_{n\geqslant0}f(xf-(xn)+$. D $n)$ onccon $F$ v $($ e $x$ r$)$ gee.stLbeiemnêdméfienaier,guetmleenstd,eauvxecsér $ni^{2}$ e $f$ s $($ c $x$ on$-$ ve $n$ rg$)$ e $\rightarrow$ nt a $1$ b,sdolounmneenlta.
 
 $1$-périodicité. Soit $x \in \mathbb{R}$. Les deux séries qui définissent $F(x + 1)$ convergent (d'après ce qui
 précède, appliqué au réel $x + 1$), et un décalage d'indice dans une série convergente ne change pas
@@ -572,8 +573,7 @@ $F(x + 1) = \sum_{n=0}^{+\infty}f(x + 1 + n) + \sum_{n=1}^{+\infty}f(x + 1 - n) 
 En isolant le terme $p = 0$ de la seconde somme, qui vaut $f(x)$ :
 $F(x + 1) = \sum_{m=1}^{+\infty}f(x + m) + f(x) + \sum_{p=1}^{+\infty}f(x - p) = \Bigl(f(x) + \sum_{m=1}^{+\infty}f(x + m)\Bigr)+\sum_{p=1}^{+\infty}f(x - p) = F(x).$
 
-$\{ =\sum \}\{_{f(x+n)} \}$
-$n\geqslant0$
+$\{ =\sum_{n\geqslant0}\}\{_{f(x+n)} \}$
 
 $F$ est bien définie sur $\mathbb{R}$ et $1$-périodique. $\square$
 
@@ -603,8 +603,8 @@ $\Vert u_{n}\Vert_{\infty,[0,1]} \leqslant 1/n^{2}$, terme général d'une séri
 
 $\frac{1}{1 + (n - 1)^{2}} \leqslant \frac{1}{(n - 1)^{2}}$, terme général d'une série convergente.
 
-Les séries $\sum_{n\geqslant1} u_{n}$ et $\sum_{1}_{n\geqslant2} v_{n}$ convergent donc normalement sur $[0,1]$, donc uniformément. Les
-termes restants $u_{0}$ et $v$ sont continus sur $[0,1]$ et n'affectent ni la nature ni la continuité. La somme
+Les séries $\sum_{n\geqslant1} u_{n}$ et $\sum_{n\geqslant2} v_{n}$ convergent donc normalement sur $[0,1]$, donc uniformément. Les
+termes restants $u_{0}$ et $v_{1}$ sont continus sur $[0,1]$ et n'affectent ni la nature ni la continuité. La somme
 d'une série uniformément convergente de fonctions continues sur $[0,1]$ étant continue sur $[0,1]$, on
 conclut que $F$ est continue sur $[0,1]$.
 Passage à $\mathbb{R}$. La Q15 et une récurrence immédiate donnent $F(y + k) = F(y)$ pour tout $y \in \mathbb{R}$ et
@@ -631,10 +631,10 @@ sur $[n,n + 1]$ ou $[-n,-n + 1]$, et la relation de Chasles recolle tous ces mor
 sur $\mathbb{R}$.
 
 **Rédaction.** Soit $k \in \mathbb{Z}$. D'après les Q15 et Q16, $F$ est continue sur $\mathbb{R}$ et $1$-périodique, donc
-$c_{k}(F) = \int^{1}_{0} F(t)e^{-2i\pi kt} dt$ a un sens.
+$c_{k}(F) = \int_{0}^{1} F(t)e^{-2i\pi kt} dt$ a un sens.
 
-Interversion. Avec les notations de la Q16, les s $\sum_{-2i\pi kt}$ éries $u$ e $\sum_{-2i\pi kt n}$ t $v_{n}$ convergent normalement
-sur $[0,1]$; comme $\vert e^{-2i\pi kt}\vert = 1$, les séries $\sum u_{n}(t)e$ et $\sum^{n}v (t)e$ convergent elles aussi
+Interversion. Avec les notations de la Q16, les s $\sum_{-2i\pi kt}$ éries $u$ et $\sum_{-2i\pi kt}v_{n}$ convergent normalement
+sur $[0,1]$; comme $\vert e^{-2i\pi kt}\vert = 1$, les séries $\sum u_{n}(t)e$ et $\sum^{n}v_{n}(t)e$ convergent elles aussi
 
 normalement, donc uniformément, sur le segment $[0,1]$, et leurs termes sont continus. Le théorème
 d'intégration terme à terme d'une série de fonctions uniformément convergente sur un segment
@@ -644,9 +644,10 @@ $c_{k}(F) = \sum_{n=0 0}^{+\infty}\int^{1} f(t + n)e^{-2i\pi kt} dt + \sum_{n=1 
 Translation. Dans la première famille d'intégrales, le changement de variable affine $s = t + n$
 donne, comme $e^{2i\pi kn} = 1$ (car $kn \in \mathbb{Z}$) :
 
-$\int_{0}^{1} f(t + n)e^{-2i\pi kt} dt = \int_{n n+1}^{n+1} f(s)e^{-2i\pi k(s-n)} ds = e\int_{n}^{n+1 2i\pi kn} f(s)e^{-2i\pi ks} ds$
+$-2i\pi kt -2i\pi k(s-n) n+1 -2i\pi ks$
+$\int_{0}^{1} f(t + n)e dt = \int_{n}^{n+1} f(s)e ds = e\int_{n}^{2i\pi kn} f(s)e ds$
 
-$= \int_{n} f(s)e^{-2i\pi ks} ds.$
+$= \int_{n}^{n+1} f(s)e^{-2i\pi ks} ds.$
 
 De même, avec $s = t - n$ : $\int_{0}^{1} f(t - n)e^{-2i\pi kt}dt = \int_{-n}^{-n+1} f(s)e^{-2i\pi ks} ds$.
 
@@ -665,7 +666,7 @@ celui d'intégration terme à terme d'une série uniformément convergente sur u
 version la moins coûteuse, puisque la convergence normale est déjà acquise en Q16. La subtilité
 $e^{2i\pi kn} = 1$ est le cœur de la question : c'est parce que $k$ et $n$ sont entiers que les translations d'une
 unité ne changent pas le facteur exponentiel; sans cela le recollement des intégrales serait faux.
-Dernier point souvent bâclé : la série des $\int^{n+1}_{n}$ ne converge pas « par définition » vers $\int^{+\infty}_{0}$ — il
+Dernier point souvent bâclé : la série des $\int_{n}^{n+1}$ ne converge pas « par définition » vers $\int_{0}^{+\infty}$ — il
 faut passer par les sommes partielles et invoquer la convergence de l'intégrale impropre, qui vient
 de l'intégrabilité de $f$.
 ### Q18.
@@ -673,9 +674,9 @@ de l'intégrabilité de $f$.
 **Stratégie.** Question de cours déguisée : la primitive de $t \mapsto e^{\alpha t}$ existe dès que $\alpha /= 0$, ce qui impose
 de traiter à part le cas $n + k = 0$, où l'intégrande est constant.
 
-**Rédaction.** Soient $k,n \in \mathbb{Z}$ et $I =\int_{0 0}^{1} e^{-2i\pi(n+k)t} dt$. Posons $m = n + k \in \mathbb{Z}$.
+**Rédaction.** Soient $k,n \in \mathbb{Z}$ et $I = \int_{0}^{1} e^{-2i\pi(n+k)t} dt$. Posons $m = n + k \in \mathbb{Z}$.
 
-Cas $m = 0$. L'intégrande vaut $e = 1$ sur $[0,1]$, donc $I = 1$.
+Cas $m = 0$. L'intégrande vaut $e^{0} = 1$ sur $[0,1]$, donc $I = 1$.
 Cas $m /= 0$. Alors $-2i\pi m /= 0$ et $t \mapsto \frac{e^{-2i\pi mt}}{-2i\pi m}$ est une primitive sur $[0,1]$ de l'intégrande. Donc
 
 $I = \bigl[\frac{e^{-2i\pi mt}}{-2i\pi m}\bigr]_{0}^{1} = \frac{e^{-2i\pi m} - 1}{-2i\pi m} = 0,$
@@ -688,9 +689,8 @@ $0$ si $n + k /= 0.$
 
 **Commentaire du correcteur.** Le cas dégénéré $n+k = 0$ n'est pas une coquetterie : c'est celui qui
 porte toute l'information, puisque c'est lui qui sélectionne un unique terme dans les séries de la Q21.
-Oublier de le distinguer conduit à diviser par zéro. Le résultat est le symbole de Kronecker $\delta$ ;
-il exprime l'orthogonalité des fonctions $t \mapsto e^{2i\pi nt}$ pour le produit scalaire hermitien $\langle u,v\rangle = \int^{n+k,0 1}_{0}uv$,
-
+Oublier de le distinguer conduit à diviser par zéro. Le résultat est le symbole de Kronecker $\delta_{n+k,0}$ ;
+il exprime l'orthogonalité des fonctions $t \mapsto e^{2i\pi nt}$ pour le produit scalaire hermitien $\langle u,v\rangle = \int_{0}^{1} uv$,
 mais l'énoncé n'a pas besoin de ce vocabulaire.
 ## Problème — Partie III : applications
 ### Q19.

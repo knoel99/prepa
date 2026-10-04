@@ -456,7 +456,7 @@ situations. En soustrayant :
 
 $\Delta U_{DC} = U_{ec} - U_{hc} = R_{0}I_{0} a\bigl(\langle\theta_{ec}\rangle - \langle\theta_{hc}\rangle\bigr).$
 
-La moyenne $\langle\cdot\rangle = \frac{1}{2L} \int^{L}_{-L}(\cdot)dx$ est linéaire, donc $\langle\theta_{ec}\rangle - \langle\theta_{hc}\rangle = \langle\theta_{ec} - \theta_{hc}\rangle = \langle\Delta\theta\rangle$ :
+La moyenne $\langle\cdot\rangle = \frac{1}{2L} \int_{-L}^{L}(\cdot)dx$ est linéaire, donc $\langle\theta_{ec}\rangle - \langle\theta_{hc}\rangle = \langle\theta_{ec} - \theta_{hc}\rangle = \langle\Delta\theta\rangle$ :
 
 $\Delta U_{DC} = aR_{0} I_{0} \langle\Delta\theta\rangle$
 

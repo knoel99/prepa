@@ -1203,7 +1203,7 @@ des forces que le capteur de la partie I doit mesurer. $\square$
 **Commentaire du correcteur.** Trois exigences : orienter correctement la normale (le fluide est
 du côté $x > 0$, donc il pousse l'armature vers les $x$ décroissants); ne pas oublier la contribution de
 la pression atmosphérique sur la face arrière, sans laquelle la résultante contient un terme $P_{0}\pi R^{2}$
-énorme et dépourvu de sens ici; et calculer l'intégrale $\int^{R}_{0}(R^{2} - r^{2})2\pi r dr = \pi R^{4}/2$ sans se tromper.
+énorme et dépourvu de sens ici; et calculer l'intégrale $\int_{0}^{R}(R^{2} - r^{2})2\pi r dr = \pi R^{4}/2$ sans se tromper.
 La dépendance en $R^{4}/\ell_{0}^{3}$ est le résultat le plus important du problème : c'est elle qui explique Q42.
 
 **Q42**

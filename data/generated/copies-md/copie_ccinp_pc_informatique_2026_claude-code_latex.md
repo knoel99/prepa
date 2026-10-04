@@ -239,7 +239,7 @@ for i in range(N):
 somme = somme + (S1[i] - S2[i]) ** 2
 return (somme / N) ** 0.5
 ```
-La boucle accumule $\sum^{N-1}_{i=0}(S_{1,i} - S_{2,i})^{2}$, la dernière ligne divise par $N$ et prend la racine. Le coût
+La boucle accumule $\sum_{i=0}^{N-1}(S_{1,i} - S_{2,i})^{2}$, la dernière ligne divise par $N$ et prend la racine. Le coût
 est $\Theta(N)$. $\square$
 
 **Commentaire du correcteur.** Trois vérifications avant $\surd$ d ourner la page : la division par $N$
@@ -313,7 +313,9 @@ et donc la correction de la fonction.
 **Rédaction.** Dans la fonction `distance2`, notons $A$ l'ensemble des indices contenus dans
 `a_rejeter`. La propriété suivante est un invariant de la boucle `for` :
 
-Au début de l'itération de compteur $i,$ `d` $= \sum_{0\leqslant j<i j\in/A}\bigl(S_{1}[j] - S_{2}[j]\bigr)^{2}$
+Au début de l'itération de compteur $i,$ `d` $= \sum_{0\leqslant j<i}\bigl(S_{1}[j] - S_{2}[j]\bigr)^{2}$
+
+$j\in/A$
 
 Cet énoncé est bien un invariant utile :
 — il est vrai à l'entrée ( $i = 0$) : la somme est vide et `d` vaut $0$;

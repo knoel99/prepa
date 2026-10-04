@@ -511,9 +511,9 @@ rapide des conditions initiales sur le résultat final est indispensable et coû
 
 **Rédaction.** En intégrant, avec $x(0) = y(0) = 0$ :
 
-$x(t) =\int_{0 t}^{t} v_{0} cos(\omega t^{\prime})dt^{\prime} = \frac{v_{0}}{\omega} sin(\omega t),$
+$x(t) = \int_{0}^{t} v_{0} cos(\omega t^{\prime})dt^{\prime} = \frac{v_{0}}{\omega} sin(\omega t),$
 
-$y(t) = \int -v_{0} sin(\omega t^{\prime})dt^{\prime} = \frac{v_{0}}{\omega}\bigl(cos(\omega t) - 1\bigr).$
+$y(t) = \int^{t} -v_{0} sin(\omega t^{\prime})dt^{\prime} = \frac{v_{0}}{\omega}\bigl(cos(\omega t) - 1\bigr).$
 
 $\frac{0}{x(t) = sin(\omega t), y(t) = \bigl(cos(\omega t) - 1\bigr)}$
 $\frac{v_{0}}{\omega} \frac{v_{0}}{\omega}$

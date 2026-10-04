@@ -158,8 +158,8 @@ Contrôles : pour $n = 0$ on trouve $A^{0} = I$, pour $n = 1$, $\alpha = 1$ et $
 **b) Par le binôme, après calcul de** $J^{k}$**. Stratégie.** $J$ est de rang $1$ et $J^{2} = 3J$ : ses puissances
 sont toutes proportionnelles à $J$. Comme $aJ$ et $bI$ commutent, la formule du binôme s'applique et
 la somme obtenue se resomme en un binôme complet.
-**Rédaction.** Pour tous $i,j$, $(J^{2})_{i,j} = \sum_{k+1}^{3}_{k=1}J_{i,k}J_{k,j} = 3$, donc $J^{2} = 3J$. Par récurrence
-immédiate, si $J^{k} = 3^{k-1}J$ pour un $k \geq 1$, alors $J = 3^{k-1}J^{2} = 3^{k}J$ ; ainsi
+**Rédaction.** Pour tous $i,j$, $(J^{2})_{i,j} = \sum_{k=1}^{3} J_{i,k}J_{k,j} = 3$, donc $J^{2} = 3J$. Par récurrence
+immédiate, si $J^{k} = 3^{k-1}J$ pour un $k \geq 1$, alors $J^{k+1} = 3^{k-1}J^{2} = 3^{k}J$ ; ainsi
 
 $\forall k \geq 1, J^{k} = 3^{k-1}J.$
 
@@ -167,7 +167,7 @@ Les matrices $aJ$ et $bI$ commutent, donc la formule du binôme de Newton s'appl
 
 $A^{n} = (aJ + bI)^{n} = \sum_{k=0}^{n}\bigl(nk\bigr)a^{k}b^{n-k}J^{k} = b^{n}I + \sum_{k=1}^{n}\bigl(nk\bigr)a^{k}b^{n-k}3^{k-1}J.$
 
-Or $\sum_{k=1}^{n}\bigl(nk\bigr)(3a)^{k}b^{n-k} = (3a + b)^{n} - b^{n} = \lambda^{n} - b^{n}$, donc $\sum^{n}_{k=1} \bigl(_{k}^{n}\bigr)a^{k}b^{n-k}3^{k-1} = \frac{\lambda^{n}-b^{n}}{3}$ et
+Or $\sum_{k=1}^{n}\bigl(nk\bigr)(3a)^{k}b^{n-k} = (3a + b)^{n} - b^{n} = \lambda^{n} - b^{n}$, donc $\sum_{k=1}^{n} \bigl(_{k}^{n}\bigr)a^{k}b^{n-k}3^{k-1} = \frac{\lambda^{n}-b^{n}}{3}$ et
 
 $\forall n \in \mathbb{N}, A^{n} = b^{n} I + \frac{\lambda^{n} - b^{n}}{3} J, \lambda = 3a + b.$
 
@@ -229,9 +229,9 @@ $\mu \cdot \mu^{i-1} = \mu(v_{\mu})_{i}$, et $(Jv_{\mu})_{n} = (v_{\mu})_{1} = 1
 $J v_{\mu} = \mu v_{\mu}.$
 
 Les $n$ nombres $\omega_{0},...,\omega_{n-1}$ sont deux à deux distincts et sont racines $n$-ièmes de l'unité : ce sont
-donc $n$ valeurs propres distinctes de $J$. Chacune est racine de $\chi_{J}$, donc $\prod_{n}^{n-1}_{k=0}(X-\omega_{k})$ divise $\chi_{J}$. Ces
-deux polynômes étant unitaires de degré $n$, ils sont égaux ; et comme $X - 1$ est unitaire de degré
-$n$ et admet exactement les $\omega_{k}$ pour racines (toutes simples), $\prod^{n-1}_{k=0}(X - \omega_{k}) = X^{n} - 1$. Finalement
+donc $n$ valeurs propres distinctes de $J$. Chacune est racine de $\chi_{J}$, donc $\prod_{k=0}^{n-1}(X-\omega_{k})$ divise $\chi_{J}$. Ces
+deux polynômes étant unitaires de degré $n$, ils sont égaux ; et comme $X^{n} - 1$ est unitaire de degré
+$n$ et admet exactement les $\omega_{k}$ pour racines (toutes simples), $\prod_{k=0}^{n-1}(X - \omega_{k}) = X^{n} - 1$. Finalement
 
 $\chi_{J} = X^{n} - 1.$
 
@@ -253,7 +253,7 @@ $m$ crans modulo $n$. La combinaiso $\sum^{m}$ n $a_{m}J^{m}$ reconstitue alors 
 
 $(J^{m})_{i,j} = 1 \Leftarrow\Rightarrow j \equiv i + m [n], (J^{m})_{i,j} = 0$ sinon$,$
 
-pour $0 \leq m \leq n - 1$ (et $J^{0} = I_{n}$, cas $m = 0$). Par linéarité, la matrice $P(J) = \sum^{n-1}_{m=0} a_{m}J^{m}$ a pour
+pour $0 \leq m \leq n - 1$ (et $J^{0} = I_{n}$, cas $m = 0$). Par linéarité, la matrice $P(J) = \sum_{m=0}^{n-1} a_{m}J^{m}$ a pour
 coefficient général $\bigl(P(J)\bigr) = a .$
 $i,j (j-i) mod n$
 C'est exactement la loi de formation décrite par l'énoncé : première ligne $a_{0},a_{1},...,a_{n-1}$ (cas $i = 1$),
@@ -297,10 +297,10 @@ matrice de passage est la même pour $J$ et pour $A$ : c'est le point de fond, e
 
 **Question 9**
 
-**Stratégie.** La Q8 donne $detA = \prod^{n-1}_{k=0} P(\omega_{k}) = P(1) \cdot Z$ où $Z$ est le produit cherché, et $detA \in \mathbb{R}$
+**Stratégie.** La Q8 donne $detA = \prod_{k=0}^{n-1} P(\omega_{k}) = P(1) \cdot Z$ où $Z$ est le produit cherché, et $detA \in \mathbb{R}$
 car $A$ est réelle : cela conclut dès que $P(1) /= 0$. Pour lever cette restriction, on montre directement
 que $Z$ est son propre conjugué, en appariant $\omega_{k}$ et $\omega_{n-k}$.
-**Rédaction.** Posons $Z = \prod^{n-1}_{k=1} P(\omega_{k})$.
+**Rédaction.** Posons $Z = \prod_{k=1}^{n-1} P(\omega_{k})$.
 
 **(i) Ce que donne la Q8.** Deux matrices semblables ont même déterminant, donc
 
@@ -358,9 +358,9 @@ $Z \geq 0$ » en général.
 **a) Expression du projeté orthogonal. Stratégie.** L'énoncé fournit la caractérisation : $p (x)$
 e $e$ to $s_{i}\rangle$ tu $e$ t $l_{i}$'ueannptipqieaurretsiv'eeennctstueàuit $F$ rpdeaetr $F$ qliunteeéla $x$ rqi$-$ utée. $yx$ e$-$ st $po^{F}$ r $($ t $x$ h$)$ o $\in$ go $F$ n $a^{\perp}$ l.àIlchsuaffiqutedvoenccteduervdéerifilaerbqasuee—le cla'onrdthidoagto $y$ na $=$ lit $\sum^{F}$ é à $\langle xF\vert$
 
-com **R** bi **é** n **d** a **a** is **c** o **t** n **io** li **n** n**.** éaSiroeitd $($ e $es^{0},ee,^{1},$ d$.$ o$.$ n$.$ c$,ey^{n})\in$ u $F$ n.e Pboauser o $j$ r $\in$ th $\{$ o $0$ n$,$ o$.$ r$.$ m$.,$ a $n$ le $\}$,dpea $F$ r beitlin $y$ é $=$ ari $\sum^{n}$ t $é^{i=}$ e $t^{0}\langle$ p $x$ ar $\vert e\langle e^{i}\rangle_{i}e\vert^{i}$. $e_{j}$ C $\rangle$' $=$ est $\delta_{i}u_{,j}$ n:e
+com **R** bi **é** n **d** a **a** is **c** o **t** n **io** li **n** n**.** éaSiroeitd $($ e $es^{0},ee_{i},^{1},$ d$.$ o$.$ n$.$ c$,ey^{n})\in$ u $F$ n.e Pboauser o $j$ r $\in$ th $\{$ o $0$ n$,$ o$.$ r$.$ m$.,$ a $n$ le $\}$,dpea $F$ r beitlin $y$ é $=$ ari $\sum_{i=0}^{n}$ té et $\langle$ p $x$ ar $\vert e\langle e^{i}\rangle_{i}e\vert^{i}$. $e_{j}$ C $\rangle$' $=$ est $\delta_{i}u_{,j}$ n:e
 
-$\langle y \vert e_{j}\rangle = \sum_{i=0}^{i n}\langle x \vert e_{i}\rangle\langle e_{i} \vert e_{j}\rangle = \langle x \vert e_{j}\rangle,$ donc $\langle x - y \vert e_{j}\rangle = 0.$
+$\langle y \vert e_{j}\rangle = \sum_{i=0}^{n}\langle x \vert e_{i}\rangle\langle e_{i} \vert e_{j}\rangle = \langle x \vert e_{j}\rangle,$ donc $\langle x - y \vert e_{j}\rangle = 0.$
 
 Tout élément de $F$ s' $é_{\perp}$ crivant $\sum_{j} \mu_{j}e_{j}$, la linéarité à droite donne $\langle x -_{\perp}y \vert z\rangle = 0$ pour tout $z \in F$,
 c'est-à-dire $x - y \in F$ . Ainsi $y$ est un vecteur de $F$ tel que $x - y \in F$ ; par unicité,
@@ -451,12 +451,12 @@ Les trois termes sont intégrables sur $I$ : les deux extrêmes par définition 
 d'après la Q11. Donc $t \mapsto (f + \mu g)^{2}(t)e^{-t}$ est intégrable et $f + \mu g \in E$.
 
 Ainsi $E$ est un sous-espace vectoriel de $\mathcal{C}(I,\mathbb{R})$, donc un $\mathbb{R}$-espace vectoriel.
-pou $\langle$ r $\cdot$ t $\vert$ o $\cdot$ u $\rangle$ se $f$ s$,$ t $g$ u $\in$ n $E$ pro:dlu'aitpspclaiclaatirioe.n Des'tapbrieèns ldaéfiQn1i1e,slu'irn $E$ tég $\times$ ra $E$ le. $\langle f \vert g\rangle = \int^{+\infty}_{0} f(t)g(t)e^{-t} dt$ converge
+pou $\langle$ r $\cdot$ t $\vert$ o $\cdot$ u $\rangle$ se $f$ s$,$ t $g$ u $\in$ n $E$ pro:dlu'aitpspclaiclaatirioe.n Des'tapbrieèns ldaéfiQn1i1e,slu'irn $E$ tég $\times$ ra $E$ le. $\langle f \vert g\rangle = \int_{0}^{+\infty} f(t)g(t)e^{-t} dt$ converge
 
 • Symétrie : évidente puisque $f(t)g(t) = g(t)f(t)$.
 • Bilinéarité : par symétrie il suffit de la linéarité à gauche, qui résulte de la linéarité de l'intégrale
 sur l'espace des fonctions i $\bigl($ ntégr $\bigr)a_{2}$ b $l_{-}$ e $s_{t}$ sur $I$ : $\langle f + \mu h \vert g\rangle = \langle f \vert g\rangle + \mu\langle h \vert g\rangle$.
-•• PC $I$ oaesrtaitdciv'tièintréteég:dré $\langle$ afi $f$ lne $\vert$ in $f$:u $\rangle$ lsl $=$ ei $\langle$; $\int^{+\infty}f^{0}$ el $\vert$ le $f$ e $\rangle f$ s $=$ t $(t$ d$)0$ o,n $e$ lcaifd $d$ oe $t$ nnc $\geq$ ttiiq $0$ ounceom $t$ m $\mapsto$ emnte $($ n $f$ iu $($ n $t$ lt$)$ lée$)g^{2}$ sr $e$ u $a^{-}$ r $l^{t}$ e $I$ ec.sotCnvcooemrngmteinneut $e$ e $e_{-}$, $d_{t}$ p' $>$ uonsi $0$ et,ifviolen,vciitneintoétng $f$ rpa $($ o $t$ bs$)$ l $i_{2}$ eti $=$ vsue $0$.r
+•• PC $I$ oaesrtaitdciv'tièintréteég:dré $\langle$ afi $f$ lne $\vert$ in $f$:u $\rangle$ lsl $=$ ei $\langle$; $\int_{0}^{+\infty}f$ el $\vert$ le $f$ e $\rangle f$ s $=$ t $(t$ d$)0$ o,n $e$ lcaifd $d$ oe $t$ nnc $\geq$ ttiiq $0$ ounceom $t$ m $\mapsto$ emnte $($ n $f$ iu $($ n $t$ lt$)$ lée$)g^{2}$ sr $e$ u $a^{-}$ r $l^{t}$ e $I$ ec.sotCnvcooemrngmteinneut $e$ e $e_{-}$, $d_{t}$ p' $>$ uonsi $0$ et,ifviolen,vciitneintoétng $f$ rpa $($ o $t$ bs$)$ l $i_{2}$ eti $=$ vsue $0$.r
 
 pour tout $t \in I$, soit $f = 0$.
 
@@ -506,7 +506,7 @@ exposants de $x$, tous strictement positifs.
 fonctions. Pour $k \leq n$, $(x^{n})^{(k)} = \frac{n!}{(n-k)!}x^{n-k}$ et $(e^{-x})^{(q)} = (-1)^{q}e^{-x}$. La formule de Leibniz donne,
 pour $0 \leq p \leq n$ :
 
-$h_{n}^{(p)}(x) = \sum_{k=0}^{p}\bigl(kp\bigr)\frac{n!}{(n - k)!} (-1)^{p-k} x^{n-k} e^{-x} = e\sum_{k=0}^{p -x}(-1)^{p-k}\bigl(kp\bigr)\frac{n!}{(n - k)!} x^{n-k}.$
+$h_{n}^{(p)}(x) = \sum_{k=0}^{p}\bigl(kp\bigr)\frac{n!}{(n - k)!} (-1)^{p-k} x^{n-k} e^{-x} = e\sum_{k=0}^{-x}^{p}(-1)^{p-k}\bigl(kp\bigr)\frac{n!}{(n - k)!} x^{n-k}.$
 
 (Tous les indices $k$ vérifient $k \leq p \leq n$, donc $\frac{n!}{(n-k)!}$ a bien un sens.)
 
@@ -523,7 +523,7 @@ coefficient dominant après changement d'indice.
 **Rédaction.** Par définition, $L_{n}(x) = \frac{e^{x}}{n!}hn (x)$. Avec $p = n$ dans le a) :
 $(n)$
 
-$L_{n}(x) = \frac{e^{x}}{n!} e\sum_{k=0}^{n -x}(-1)^{n-k}\bigl(nk\bigr)\frac{n!}{(n - k)!}x^{n-k} = \sum_{k=0}^{n}(-1)^{n-k}\bigl(nk\bigr)\frac{x^{n-k}}{(n - k)!}.$
+$L_{n}(x) = \frac{e^{x}}{n!} e\sum_{k=0}^{-x}^{n}(-1)^{n-k}\bigl(nk\bigr)\frac{n!}{(n - k)!}x^{n-k} = \sum_{k=0}^{n}(-1)^{n-k}\bigl(nk\bigr)\frac{x^{n-k}}{(n - k)!}.$
 
 Le changement d'indice $m = n-k$ (bijectif de $\{0,...,n\}$ sur lui-même), joint à $\bigl(_{n-m}^{n}\bigr) = \bigl(_{m}^{n}\bigr)$, donne
 
@@ -561,10 +561,10 @@ $L^{(}n^{n)} = (-1)^{n}$ à la Q17, donc la normalisation. Ne pas confondre $\fr
 **Question 15**
 
 $S_{-}$ **i** $g_{t}$ **nalement d'une imprécisio** $n_{(}d_{n)}$**'énoncé.** Le c $r_{(}o_{n}c_{)}$ het $-\langle\cdot_{t}\vert \cdot\rangle$ défini à la Q12 comporte le poids
-$e$ ; avec cette $(c_{n}o_{)}$ nvention, $\langle g \vert hn \rangle = \int^{+\infty}_{0} g(t)hn (t)e dt$, quantité qui ne s'exprime pas au
-moyen de $\int^{+\infty}_{0} g (t)h_{n}(t)dt$. La lecture qui rend la question cohérente — et qui est celle exigée
+$e$ ; avec cette $(c_{n}o_{)}$ nvention, $\langle g \vert hn \rangle = \int_{0}^{+\infty} g(t)hn (t)e dt$, quantité qui ne s'exprime pas au
+moyen de $\int_{0}^{+\infty} g (t)h_{n}(t)dt$. La lecture qui rend la question cohérente — et qui est celle exigée
 $(n)$
-par la seconde partie de l'énoncé — est l'intégrale **sans poids** $\int^{+\infty}_{0} g(t)hn (t)dt$ : c'est exactement
+par la seconde partie de l'énoncé — est l'intégrale **sans poids** $\int_{0}^{+\infty} g(t)hn (t)dt$ : c'est exactement
 pceoiqdusi $ea^{-}p^{t}$ p. aCra'eîsttdcaentste $\langle g$ lec $\vert$ t $Lu^{n}$ re $\rangle$,qpuueislq'oune aledofapcttee,uern $el^{x}$ e dsiegnlaaldanéfitnciotmionmedele $LN^{n}$.Bco.mdepeln'ésneopnrcéécyiséimnveintet.le
 
 **Stratégie.** On fait glisser les $n$ dérivations de $h_{n}$ vers $g$ par $n$ intégrations par parties successives.
@@ -578,8 +578,9 @@ $(j) (n-j-1) 1$
 Soit $j \in \{0,...,n - 1\}$. Les fonctions $g$ et $hn$ sont de classe $\mathcal{C}$ sur $I$. Pour $X > 0$,
 l'intégration par parties sur $[0,X]$ donne
 
-$\int_{0}^{X} g^{(j)}(t)h_{n}^{(n-j)}(t)dt = \Bigl[g^{(j)}(t)h_{n}^{(n-j-1)}(t)\Bigr]\int_{0 (n-j-1)}^{X}_{0}^{X}- g^{(j+1)}(t)h_{n}^{(n-j-1)}(t)dt.$
+$\int_{0}^{X} g^{(j)}(t)h_{n}^{(n-j)}(t)dt = \Bigl[g^{(j)}(t)h_{n}^{(n-j-1)}(t)\Bigr]_{0}^{X} - \int_{0}^{X} g^{(j+1)}(t)h_{n}^{(n-j-1)}(t)dt.$
 
+$(n-j-1)$
 Le terme de bord en $0$ est nul car $n-j -1 < n$, donc $hn (0) = 0$ (Q14.a). Le terme en $X$ tend
 $(j) (n-j-1) -X$
 vcleoernpsvre $0$ ordqgueuiaatnnted,st $X$ ond $\rightarrow$ epelau $+$ t $\infty$ fopram:ss $g$ eer(pàeosllatynpliôommlyitene)o $\times$:m $ei^{-}a^{X}$ le e $\rightarrow$ t $h0^{n}$ par cr $($ o $X$ is$)$ sa $=$ nc $R$ e $($ s $X$ c$)$ o $e$ mparaéveesc. $R$ Lepsoldyenuoxmiinatleé,gdraolnecs
@@ -588,7 +589,8 @@ $\int_{0}^{+\infty} g^{(j)}h_{n}^{(n-j)} dt = -\int_{0}^{+\infty} g^{(j+1)}h_{n}
 
 En enchaînant cette relation pour $j = 0,1,...,n - 1$ (soit $n$ intégrations par parties) :
 
-$\int_{0}^{+\infty} g(t)h_{n}^{(n)}(t)dt = (-1)\int_{0}^{+\infty n} g^{(n)}(t)h_{n}(t)dt.$
+$(n) +\infty (n)$
+$\int_{0}^{+\infty} g(t)h_{n} (t)dt = (-1)\int_{0}^{n} g (t)h_{n}(t)dt.$
 
 Enfin, $L_{n}(t)e = \frac{1}{n!}hn (t)$ par définition de $L_{n}$, donc
 $-t (n)$
@@ -608,8 +610,8 @@ sur un segment $[0,X]$ puis par passage à la limite, après s'être assuré de 
 directement entre $0$ et $+\infty$ sans contrôler les termes de bord est le défaut le plus coûteux ici. (ii) Les
 deux annulations de bord n'ont pas la même raison : en $0$ c'est la Q14.a (et c'est tout l'intérêt de cette
 sous-question), en $+\infty$ ce sont les croissances comparées. (iii) Le signe : $n$ intégrations par parties,
-donc $(-1)$ , et non $(-1)^{n-1}$ ; on peut le contrôler sur $n = 1$, $g = X$ : $\int^{+\infty}_{0} t(1-t)e^{-t}dt = 1-2 = -1$
-et $(-1)\int^{n 1 +\infty}_{0} 1 \cdot te^{-t}dt = -1$.
+donc $(-1)^{n}$, et non $(-1)^{n-1}$ ; on peut le contrôler sur $n = 1$, $g = X$ : $\int_{0}^{+\infty} t(1-t)e^{-t}dt = 1-2 = -1$
+et $(-1)\int_{0}^{1 +\infty} 1 \cdot te^{-t}dt = -1$.
 
 **Question 16**
 
@@ -638,11 +640,11 @@ est libre — fait réutilisé en Q18.
 
 **Question 17**
 
-**Stratégie.** L'intégrale $\int^{+\infty}_{0} t^{n}e^{-t}dt$ se calcule par récurrence, une intégration par parties abaissant
+**Stratégie.** L'intégrale $\int_{0}^{+\infty} t^{n}e^{-t}dt$ se calcule par récurrence, une intégration par parties abaissant
 pl'eoxlypnoôsmanetdde'udneegruén $n$ itée.stPloaucro $\langle$ n $Ls_{n}$ ta $\vert$ n $L$ t $e_{n}\rangle n$,$!$ o $\times$ n $($ rcéoaepffipcliiqenute dlaomQi1n5anatv$)$ e.c $g = L_{n}$ : la dérivée $n$-ième d'un
 
-**Rédaction.** Calcul de $I_{n} = \int^{+\infty}_{0} t^{n}e^{-t}dt$. L'intégrale converge (croissances comparées, cf. Q13).
-On a $I_{0} = \int^{+\infty}_{0} e^{-t}dt = 1$. Pour $n \geq 1$ et $X > 0$, une intégration par parties sur $[0,X]$ ( $u = t^{n}$,
+**Rédaction.** Calcul de $I_{n} = \int_{0}^{+\infty} t^{n}e^{-t}dt$. L'intégrale converge (croissances comparées, cf. Q13).
+On a $I_{0} = \int_{0}^{+\infty} e^{-t}dt = 1$. Pour $n \geq 1$ et $X > 0$, une intégration par parties sur $[0,X]$ ( $u = t^{n}$,
 $v^{\prime} = e^{-t}$) donne
 
 $\int_{0}^{X} t^{n}e^{-t}dt = \bigl[-t^{n}e^{-t}\bigr]_{0}^{X} + n\int_{0}^{X} t^{n-1}e^{-t}dt = -X^{n}e^{-X} + n\int_{0}^{X} t^{n-1}e^{-t}dt.$
@@ -662,7 +664,7 @@ $\langle L_{n} \vert L_{n}\rangle = \frac{(-1)^{n}}{n!} \int_{0}^{+\infty}(-1)^{
 $\forall n \in \mathbb{N}, \langle L_{n} \vert L_{n}\rangle = \Vert L_{n}\Vert^{2} = 1.$
 
 $\square$
-**Commentaire du correcteur.** Deux vérifications utiles : $I_{1} = 1$ et $\Vert L_{1}\Vert^{2} = \int^{+\infty}_{0}(1 -$
+**Commentaire du correcteur.** Deux vérifications utiles : $I_{1} = 1$ et $\Vert L_{1}\Vert^{2} = \int_{0}^{+\infty}(1 -$
 $t)^{2}e^{-t}dt = I_{0} - 2I_{1} + I_{2} = 1 - 2 + 2 = 1$, conforme. Comme en Q15, l'intégration par parties
 doit se faire sur un segment puis passer à la limite ; écrire directement $[-t^{n}e^{-t}]_{0}^{+\infty}$ sans justifier
 la limite en $+\infty$ est une facilité que la rigueur de l'épreuve ne permet pas. Enfin, $(-1)^{2n} = 1$ : le
@@ -725,15 +727,15 @@ La condition $\alpha > -\frac{1}{2}$ est en réalité nécessaire : pour $\alpha
 vers $0$ en $+\infty$ et n'est pas intégrable sur $I$. On lit donc, et l'on démontre, « pour tout $\alpha > -\frac{1}{2}$ ».
 
 **Stratégie.** L'appartenance à $E$ et le calcul de $\Vert g_{\alpha}\Vert^{2}$ sont deux intégrales d'exponentielles. Pour
-leexsplciocietffie cdieent $L$ s $\langle go_{\alpha}$ bt $\vert$ en $Lu_{n}$ e $\rangle$,enonQn1'4u.tbilieste lpaasfolramuQl1e5 $\int^{+\infty}$ (qui $t_{m}$ su $ep_{-}p_{c}o_{t}d$ se $t =g$ p $m$ ol$!$ y$/$ n $co_{m}m_{+1}$ ial:e)lamasoismlm'eexpfirnesiesiosne
-$n 0$
+leexsplciocietffie cdieent $L$ s $\langle go_{\alpha}$ bt $\vert$ en $Lu_{n}$ e $\rangle$,enonQn1'4u.tbilieste lpaasfolramuQl1e5 $\int_{0}^{+\infty}$ (qui $t_{m}$ su $ep_{-}p_{c}o_{t}d$ se $t =g$ p $m$ ol$!$ y$/$ n $co_{m}m_{+1}$ ial:e)lamasoismlm'eexpfirnesiesiosne
+$n$
 reconnaît alors comme un binôme. La somme des carrés est enfin une série géométrique, dont la
 raison est $< 1$ exactement lorsque $\alpha > -\frac{1}{2}$.
 **Rédaction.** (i) $g_{\alpha} \in E$ et calcul de $\Vert g_{\alpha}\Vert^{2}$. Soit $\alpha > -\frac{1}{2}$. La fonction $g_{\alpha} : t \mapsto e^{-\alpha t}$ est continue
 sur $I$ et $2$
 $\bigl(g_{\alpha}(t)\bigr) e^{-t} = e^{-(2\alpha+1)t}, 2\alpha + 1 > 0,$
 
-qui est intégrable sur $I$ avec $\int^{+\infty}_{0} e^{-(2\alpha+1)t}dt = \frac{1}{2\alpha + 1}$. Donc
+qui est intégrable sur $I$ avec $\int_{0}^{+\infty} e^{-(2\alpha+1)t}dt = \frac{1}{2\alpha + 1}$. Donc
 
 $g_{\alpha} \in E$ et $\Vert g_{\alpha}\Vert^{2} = \frac{1}{2\alpha + 1}.$
 
@@ -741,11 +743,11 @@ cehtalan(igiQe)m1C7eandltcoundlnedevenat $\langle$ r $g$ i $a^{\alpha}$ b $\vert
 
 $\int_{0}^{+\infty} t^{m}e^{-ct}dt = \frac{1}{c^{m+1}} \int_{0}^{+\infty} u^{m}e^{-u}du = \frac{m!}{c^{m+1}}.$
 
-(Esnomumtileisfianntiel'deexpforenscstiioonnsexinptliécgirtaeb $L$ l $e_{n}$ s $($) $t)$: $= \sum^{n}_{m=0}(-1)^{m}\bigl(_{m}^{n}\bigr)\frac{t^{m}}{m!}$ (Q14.b) et la linéarité de l'intégrale
+(Esnomumtileisfianntiel'deexpforenscstiioonnsexinptliécgirtaeb $L$ l $e_{n}$ s $($) $t)$: $= \sum_{m=0}^{n}(-1)^{m}\bigl(_{m}^{n}\bigr)\frac{t^{m}}{m!}$ (Q14.b) et la linéarité de l'intégrale
 
 $\langle g_{\alpha} \vert L_{n}\rangle = \int_{0}^{+\infty} e^{-\alpha t}L_{n}(t)e^{-t}dt = \sum_{m=0}^{n} \frac{(-1)^{m}}{m!}\bigl(mn\bigr)\int_{0}^{+\infty} t^{m}e^{-ct}dt = \frac{1}{c} \sum_{m=0}^{n}\bigl(mn\bigr)\bigl(\frac{-1}{c}\bigr)^{m} .$
 
-La formule du binôme donne $\sum^{n}_{m=0} \bigl(_{m}^{n}\bigr)(-1/c)^{m} = \bigl(1 - \frac{1}{c}\bigr)^{n} = \bigl(\frac{c-1}{c}\bigr)^{n} = \bigl(\frac{\alpha}{1+\alpha}\bigr)^{n}$, d'où
+La formule du binôme donne $\sum_{m=0}^{n} \bigl(_{m}^{n}\bigr)(-1/c)^{m} = \bigl(1 - \frac{1}{c}\bigr)^{n} = \bigl(\frac{c-1}{c}\bigr)^{n} = \bigl(\frac{\alpha}{1+\alpha}\bigr)^{n}$, d'où
 
 $\forall n \in \mathbb{N}, \langle g_{\alpha} \vert L_{n}\rangle = \frac{\alpha^{n}}{(1 + \alpha)^{n+1}}$
 
@@ -766,7 +768,7 @@ $\sum_{n=0}^{+\infty}\langle g_{\alpha} \vert L_{n}\rangle^{2} = \frac{1}{1 + 2\
 $\square$
 
 **Remarque.** L'inégalité de Bessel de la Q19 est donc une égalité pour les fonctions $g_{\alpha}$ : autrement
-dl $ee_{-}$ is $t_{t}$.p $\Vert$ r $g$ C $o^{\alpha}$'jee$-$ stté $P$ sl$'^{F}$ é $o^{N}$ grta $($ h $g$ li $o^{\alpha}$ tgé$)\Vert$ o $d^{2}$ nea $=$ uPxa $\Vert$ rd $g$ s $e^{\alpha}$ ev $\Vert ga_{\alpha}^{2}$ l$-$ psou $\sum^{N}$ ur $r^{k}$ l $e^{=}$ la $s^{0}\langle\mathbb{R}$ f $ga_{N}^{\alpha}$ m $[$ i $\vert X$ ll $L$ e$]^{k}$ dc $\rangle$ o $e^{2}$ nLv $\rightarrow$ aerggu $0$ ee,nrtlraev,delriissstiba $g$ l $n_{\alpha}$ eceiecnidsenuo $g$ r $r^{\alpha}$ muneà eq $\mathbb{R}$ x $u^{N}$ eamd $[X$ rpal$]$ teitqeeuxnepdldivceietrpeso;i $0$ dlas:
+dl $ee_{-}$ is $t_{t}$.p $\Vert$ r $g$ C $o^{\alpha}$'jee$-$ stté $P$ sl$'^{F}$ é $o^{N}$ grta $($ h $g$ li $o^{\alpha}$ tgé$)\Vert$ o $d^{2}$ nea $=$ uPxa $\Vert$ rd $g$ s $e^{\alpha}$ ev $\Vert ga_{\alpha}^{2}$ l$-$ psou $\sum_{k=0}^{N}$ urrlelas $\langle\mathbb{R}$ f $ga_{N}^{\alpha}$ m $[$ i $\vert X$ ll $L$ e$]^{k}$ dc $\rangle$ o $e^{2}$ nLv $\rightarrow$ aerggu $0$ ee,nrtlraev,delriissstiba $g$ l $n_{\alpha}$ eceiecnidsenuo $g$ r $r^{\alpha}$ muneà eq $\mathbb{R}$ x $u^{N}$ eamd $[X$ rpal$]$ teitqeeuxnepdldivceietrpeso;i $0$ dlas:
 
 condition $\alpha > -\frac{1}{2}$, qui assurait déjà $g_{\alpha} \in E$, est exactement celle qui rend la raison $q$ strictement
 inférieure à $1$.

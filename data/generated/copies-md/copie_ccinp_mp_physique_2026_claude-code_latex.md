@@ -343,7 +343,7 @@ Une copie qui trouve deux valeurs différentes et ne le remarque pas perd le bé
 
 **Stratégie.** Le champ de déplacement du ressort est donné : il est **affine en** $\tau$. L'énergie cinétique
 s'obtient en sommant celle des éléments de masse $\delta m$, c'est-à-dire en intégrant sur $\tau$ de $0$ à $\ell$; seule
-l'intégrale $\int^{\ell}_{0} \tau^{2}d\tau$ est à calculer.
+l'intégrale $\int_{0}^{\ell} \tau^{2}d\tau$ est à calculer.
 **Rédaction.** Le champ de déplacement est $\xi(\tau,t) = x_{o}\frac{\tau}{\ell} cos(\Gamma t)$. À $\tau$ fixé (l'énoncé précise que
 
 $\tau$ est « très lentement variable sur une durée $T = 2\pi/\Gamma$ », ce qui autorise à dériver à $\tau$ constant) :
