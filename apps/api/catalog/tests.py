@@ -6,7 +6,6 @@ Lancer depuis `apps/api/` : `python manage.py test catalog`
 from __future__ import annotations
 
 import json
-import re
 import tempfile
 from pathlib import Path
 from unittest.mock import MagicMock, patch
@@ -25,13 +24,18 @@ from catalog.models import ExamContext, GeneratedCopy
 
 class PageSizeTests(TestCase):
     def test_page_size_aligne_avec_le_front(self):
-        """PAGE_SIZE est recopié dans la pagination SSR du front : toute dérive casse ici."""
-        page_tsx = Path(__file__).resolve().parents[3] / "apps" / "web" / "src" / "app" / "page.tsx"
+        """L'accueil suit les pages de l'API. Il n'embarque plus une taille locale."""
+        racine = Path(__file__).resolve().parents[3]
+        page_tsx = racine / "apps" / "web" / "src" / "app" / "page.tsx"
+        api_ts = racine / "apps" / "web" / "src" / "lib" / "api.ts"
         if not page_tsx.exists():  # API installée hors du monorepo : rien à vérifier
             self.skipTest("front absent")
-        m = re.search(r"const PAGE_SIZE = (\d+);", page_tsx.read_text(encoding="utf-8"))
-        self.assertIsNotNone(m, "PAGE_SIZE introuvable dans page.tsx")
-        self.assertEqual(int(m.group(1)), settings.REST_FRAMEWORK["PAGE_SIZE"])
+        page = page_tsx.read_text(encoding="utf-8")
+        api = api_ts.read_text(encoding="utf-8")
+        self.assertIn("listerCatalogueComplet", page)
+        self.assertNotIn("const PAGE_SIZE", page)
+        self.assertIn("data.next", api)
+        self.assertEqual(settings.REST_FRAMEWORK["PAGE_SIZE"], 100)
 
 
 class ModelTests(TestCase):
@@ -112,6 +116,21 @@ class ApiTests(AvecFront, TestCase):
         self.assertEqual(len(copies), 1)
         self.assertEqual(copies[0]["provider"], "opus")
         self.assertEqual(copies[0]["contenu"], "# copie")
+        self.assertNotIn("meta", copies[0])
+
+    def test_detail_ne_publie_pas_la_meta_de_generation(self):
+        copie = GeneratedCopy.objects.get(epreuve=self.ep_a, provider="opus")
+        copie.meta = {
+            "usage": {"input": 12},
+            "stop_reason": "end_turn",
+            "modele": {"effort": "high"},
+        }
+        copie.save(update_fields=["meta"])
+        r = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2022/")
+        corps = r.json()["copies"][0]
+        self.assertNotIn("meta", corps)
+        self.assertEqual(corps["contenu"], "# copie")
+        self.assertEqual(corps["provider"], "opus")
 
     def test_404(self):
         self.assertEqual(self.client.get("/api/catalog/epreuves/inexistant/").status_code, 404)

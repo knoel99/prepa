@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useId, useState } from "react";
 
 import { etiquetteCopieCommentee } from "@/lib/copiesAffichage";
-import { grouperParFamille } from "@/lib/groupesCatalogue";
+import { familleOuverte, grouperParFamille } from "@/lib/groupesCatalogue";
 import type { EpreuveList } from "@/lib/types";
 
 const COLONNES = ["Épreuve", "Année", "Sujet", "Rapport", "Copie commentée"] as const;
@@ -89,7 +89,7 @@ function LigneEpreuve({ ep }: { ep: EpreuveList }) {
 }
 
 function GroupeFamille({ famille, epreuves }: { famille: string; epreuves: EpreuveList[] }) {
-  const [ouvert, setOuvert] = useState(true);
+  const [ouvert, setOuvert] = useState(() => familleOuverte(epreuves));
   const corps = useId();
   const nombre = epreuves.length;
   return (
@@ -116,13 +116,14 @@ function GroupeFamille({ famille, epreuves }: { famille: string; epreuves: Epreu
 }
 
 /**
- * Tableau dense, groupé par concours. L'en-tête de colonnes reste visible
- * au défilement. Chaque famille se replie ; le compteur est le nombre de lignes.
+ * Annuaire dense, groupé par concours. Le tableau défile dans sa zone ;
+ * l'en-tête de colonnes y reste visible. Une famille avec une copie
+ * commentée est ouverte ; les autres ne montrent que leur nom et leur effectif.
  */
 export function TableauCatalogue({ epreuves }: { epreuves: EpreuveList[] }) {
   const groupes = grouperParFamille(epreuves);
   return (
-    <div className="mt-3 overflow-x-auto rounded-lg border border-[#ededed] bg-white">
+    <div className="h-full overflow-auto rounded-lg border border-[#ededed] bg-white">
       <table className="w-full min-w-[46rem] border-collapse text-[13px] leading-tight" aria-label="Catalogue">
         <thead className="sticky top-0 z-10 bg-white shadow-[0_1px_0_#ededed]">
           <tr>
@@ -138,7 +139,11 @@ export function TableauCatalogue({ epreuves }: { epreuves: EpreuveList[] }) {
           </tr>
         </thead>
         {groupes.map((groupe) => (
-          <GroupeFamille key={groupe.famille} famille={groupe.famille} epreuves={groupe.epreuves} />
+          <GroupeFamille
+            key={`${groupe.famille}:${familleOuverte(groupe.epreuves) ? "1" : "0"}:${groupe.epreuves.map((ep) => ep.slug).join("|")}`}
+            famille={groupe.famille}
+            epreuves={groupe.epreuves}
+          />
         ))}
       </table>
     </div>

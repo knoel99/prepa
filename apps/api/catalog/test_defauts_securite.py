@@ -1,0 +1,70 @@
+"""Défauts de process quand les variables Django ne sont pas posées.
+
+Le client de test force DEBUG et `testserver` dans `manage.py`. Ces vérifications
+lancent un interpréteur neuf, sans hériter de cet environnement.
+"""
+
+from __future__ import annotations
+
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+from django.test import SimpleTestCase
+
+_API = Path(__file__).resolve().parents[1]
+
+
+def _environnement_nu(**extra: str) -> dict[str, str]:
+    env = {
+        "PATH": os.environ.get("PATH", ""),
+        "HOME": os.environ.get("HOME", ""),
+        "LANG": os.environ.get("LANG", "C.UTF-8"),
+        "DJANGO_SETTINGS_MODULE": "config.settings",
+    }
+    pythonpath = os.environ.get("PYTHONPATH")
+    if pythonpath:
+        env["PYTHONPATH"] = pythonpath
+    env.update(extra)
+    return env
+
+
+class DefautsSecuriteTests(SimpleTestCase):
+    def test_debug_eteint_et_hotes_locaux(self):
+        script = (
+            "import django\n"
+            "django.setup()\n"
+            "from django.conf import settings\n"
+            "assert settings.DEBUG is False, settings.DEBUG\n"
+            "assert settings.ALLOWED_HOSTS == ['localhost', '127.0.0.1'], settings.ALLOWED_HOSTS\n"
+            "assert settings.SECURE_SSL_REDIRECT is True\n"
+        )
+        resultat = subprocess.run(
+            [sys.executable, "-c", script],
+            cwd=_API,
+            env=_environnement_nu(DJANGO_SECRET_KEY="cle-de-test-uniquement"),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(resultat.returncode, 0, resultat.stderr)
+
+    def test_secret_obligatoire_hors_debug(self):
+        script = (
+            "try:\n"
+            "    import django\n"
+            "    django.setup()\n"
+            "except Exception as exc:\n"
+            "    raise SystemExit(0 if 'DJANGO_SECRET_KEY' in str(exc) else 1)\n"
+            "raise SystemExit(2)\n"
+        )
+        resultat = subprocess.run(
+            [sys.executable, "-c", script],
+            cwd=_API,
+            env=_environnement_nu(),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(resultat.returncode, 0, resultat.stderr)

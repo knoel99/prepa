@@ -157,7 +157,7 @@ export function FiltresCatalogue({ options, etat, nombre }: Props) {
   function supprimerTout() {
     if (debounce.current) clearTimeout(debounce.current);
     setRecherche("");
-    aller(toutSupprimer(options.annees));
+    aller(toutSupprimer());
   }
 
   function valider() {

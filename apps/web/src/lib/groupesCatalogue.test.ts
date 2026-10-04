@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { grouperParFamille, voisinesDansLaFamille } from "./groupesCatalogue.ts";
+import { familleOuverte, grouperParFamille, voisinesDansLaFamille } from "./groupesCatalogue.ts";
 import type { EpreuveList } from "./types.ts";
 
 function epreuve(
@@ -67,5 +67,24 @@ describe("groupes du catalogue", () => {
     assert.equal(debut.precedente, null);
     assert.equal(debut.suivante?.matiere, "Maths A");
     assert.equal(voisinesDansLaFamille(xens, "absente").precedente, null);
+  });
+
+  it("ouvre une famille qui a une copie commentée, et replie les autres", () => {
+    const nue = epreuve("X-ENS", "Maths A", 2024);
+    const avecMarkdown = { ...epreuve("X-ENS", "Physique", 2023), has_copie_markdown: true };
+    const avecPdf = { ...epreuve("Centrale", "Maths A", 2024), has_copie_pdf: true };
+    const avecNombre = { ...epreuve("Mines", "Informatique", 2022), nb_copies: 2 };
+    const avecListe = {
+      ...epreuve("CCINP", "Maths A", 2021),
+      copies_commentees: [{ variante: "opus", cle_md: "opus.md", cle_pdf: null }],
+    };
+    const avecCorrige = { ...epreuve("X", "Physique", 2020), has_corrige: true };
+    assert.equal(familleOuverte([]), false);
+    assert.equal(familleOuverte([nue]), false);
+    assert.equal(familleOuverte([nue, avecMarkdown]), true);
+    assert.equal(familleOuverte([avecPdf]), true);
+    assert.equal(familleOuverte([avecNombre]), true);
+    assert.equal(familleOuverte([avecListe]), true);
+    assert.equal(familleOuverte([avecCorrige]), true);
   });
 });
