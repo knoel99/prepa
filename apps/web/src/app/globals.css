@@ -146,16 +146,12 @@ a {
 
 /*
  * Catalogue : un seul tableau, au téléphone comme au bureau.
- * Filière est figée. Matière se fige à sa droite quand les deux colonnes
- * tiennent dans le cadre ; en dessous, seule Filière reste en place.
- * Année, sujet, rapport et copie commentée ne sont pas figés : leur largeur
- * minimale tient le libellé, le défilement horizontal les rejoint entières.
+ * Aucune colonne n'est figée : en-têtes et cellules défilent ensemble.
+ * Filière et Matière prennent la largeur de leur contenu (sigle MP, PC, PSI,
+ * nom de matière) et ne s'étirent pas. Année, sujet, rapport et copie
+ * commentée gardent au moins la largeur de leur libellé.
  */
 .catalogue {
-  container: catalogue / inline-size;
-  /* 12rem couvre MP-MPI-PC-PSI-TPC-TSI, padding compris. */
-  --cat-filiere: 12rem;
-  --cat-matiere: 148px;
   --cat-annee: 56px;
   --cat-sujet: 72px;
   --cat-rapport: 84px;
@@ -165,13 +161,9 @@ a {
 
 .catalogue__table {
   width: 100%;
-  min-width: calc(
-    var(--cat-filiere) + var(--cat-matiere) + var(--cat-annee) + var(--cat-sujet) + var(--cat-rapport) +
-      var(--cat-copie)
-  );
   border-collapse: separate;
   border-spacing: 0;
-  table-layout: fixed;
+  table-layout: auto;
   font-size: 13px;
   line-height: 1.25;
   text-align: left;
@@ -186,18 +178,17 @@ a {
   background-clip: padding-box;
 }
 
+/*
+ * width: 1% + nowrap : la colonne reste à la largeur du texte, même si
+ * le tableau occupe tout le cadre. Le surplus va aux colonnes suivantes.
+ */
 col.catalogue__filiere,
-.catalogue__filiere {
-  width: var(--cat-filiere);
-  min-width: var(--cat-filiere);
-  max-width: var(--cat-filiere);
-}
-
+.catalogue__filiere,
 col.catalogue__matiere,
 .catalogue__matiere {
-  width: var(--cat-matiere);
-  min-width: var(--cat-matiere);
-  max-width: var(--cat-matiere);
+  width: 1%;
+  max-width: max-content;
+  white-space: nowrap;
 }
 
 col.catalogue__annee,
@@ -225,31 +216,6 @@ col.catalogue__copie,
   min-width: var(--cat-copie);
 }
 
-.catalogue__fige {
-  position: sticky;
-  z-index: 1;
-  background-color: #fff;
-  white-space: nowrap;
-}
-
-.catalogue__filiere {
-  left: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  box-shadow: 1px 0 0 #ededed;
-}
-
-.catalogue__matiere {
-  overflow: hidden;
-}
-
-.catalogue__matiere-lien {
-  display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .catalogue__sujet,
 .catalogue__rapport,
 .catalogue__copie {
@@ -259,7 +225,7 @@ col.catalogue__copie,
 .catalogue__entete {
   position: sticky;
   top: 0;
-  z-index: 3;
+  z-index: 1;
   background-color: #fff;
   box-shadow: 0 1px 0 #ededed;
   font-family: var(--font-mono);
@@ -269,47 +235,6 @@ col.catalogue__copie,
   text-transform: uppercase;
   color: #8a8a8a;
   white-space: nowrap;
-}
-
-.catalogue__entete.catalogue__fige {
-  z-index: 4;
-}
-
-.catalogue__entete.catalogue__filiere {
-  box-shadow: 1px 0 0 #ededed, 0 1px 0 #ededed;
-}
-
-/*
- * Les deux premières colonnes tiennent : Matière se fige, le trait passe sur elle.
- * La condition ne peut pas lire --cat-filiere / --cat-matiere : elles sont
- * déclarées sur le conteneur lui-même, hors de portée de la requête.
- * 12rem + 148px, les mêmes largeurs que ces deux variables.
- */
-@container catalogue (min-width: calc(12rem + 148px)) {
-  .catalogue__filiere {
-    box-shadow: none;
-  }
-
-  .catalogue__entete.catalogue__filiere {
-    box-shadow: 0 1px 0 #ededed;
-  }
-
-  .catalogue__matiere {
-    position: sticky;
-    left: var(--cat-filiere);
-    z-index: 1;
-    background-color: #fff;
-    box-shadow: 1px 0 0 #ededed;
-  }
-
-  .catalogue__entete.catalogue__matiere {
-    z-index: 4;
-    box-shadow: 1px 0 0 #ededed, 0 1px 0 #ededed;
-  }
-
-  .catalogue__ligne:hover > .catalogue__matiere {
-    background-color: #efefef;
-  }
 }
 
 .catalogue__copie {
@@ -322,10 +247,6 @@ col.catalogue__copie,
 
 .catalogue__ligne:hover {
   background: #efefef;
-}
-
-.catalogue__ligne:hover > .catalogue__fige {
-  background-color: #efefef;
 }
 
 td.catalogue__annee {
@@ -344,9 +265,6 @@ td.catalogue__annee {
 }
 
 .catalogue__groupe-label {
-  position: sticky;
-  left: 0;
-  z-index: 2;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
