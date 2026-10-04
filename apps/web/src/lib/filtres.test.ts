@@ -12,6 +12,7 @@ import {
   hrefFiltres,
   lireFiltres,
   optionsFiltres,
+  optionsMenus,
   plusieursValeurs,
   retirerTag,
   serialiserFiltres,
@@ -360,6 +361,47 @@ describe("filtres à plusieurs valeurs", () => {
       retirerTag({ ...etat, concours: ["x", "x-ens", "mines-ponts"] }, { cle: "concours", valeur: "x" })
         .concours,
       ["mines-ponts"],
+    );
+  });
+
+  it("affiche MP une seule fois et croise concours et filière", () => {
+    const epreuves = [
+      fiche("X-ENS", "mp", "Maths A", 2026),
+      fiche("X-ENS", "MP", "Physique", 2026),
+      fiche("X-ENS", "mp-mpi", "Info", 2026),
+      fiche("X-ENS", "pc", "Chimie", 2026),
+      fiche("Centrale", "MP", "Maths", 2026),
+      fiche("HEC", "ecg", "Maths", 2026),
+    ];
+    const annees = [2026];
+    assert.deepEqual(optionsFiltres(epreuves).filieres, ["ECG", "MP", "MP-MPI", "PC"]);
+    const etatMp: EtatFiltres = { ...etatVide(), filiere: ["mp"] };
+    assert.equal(tagsActifs(etatMp, annees)[0]?.libelle, "MP");
+    assert.deepEqual(
+      filtrerCatalogue(epreuves, { ...etatVide(), filiere: ["MP"] }, annees).map((ep) => ep.slug).sort(),
+      ["Centrale-MP-Maths-2026", "X-ENS-MP-Physique-2026", "X-ENS-mp-Maths A-2026"].sort(),
+    );
+    const croise: EtatFiltres = { ...etatVide(), concours: ["X-ENS"], filiere: ["MP"] };
+    assert.deepEqual(
+      filtrerCatalogue(epreuves, croise, annees).map((ep) => ep.slug).sort(),
+      ["X-ENS-MP-Physique-2026", "X-ENS-mp-Maths A-2026"].sort(),
+    );
+    assert.deepEqual(optionsMenus(epreuves, { ...etatVide(), concours: ["X-ENS"] }).filieres, [
+      "MP",
+      "MP-MPI",
+      "PC",
+    ]);
+    assert.deepEqual(optionsMenus(epreuves, { ...etatVide(), filiere: ["MP"] }).concours, [
+      "X-ENS",
+      "Centrale",
+    ]);
+    assert.equal(
+      optionsMenus(epreuves, croise).filieres.includes("X-ENS"),
+      false,
+    );
+    assert.deepEqual(
+      retirerTag({ ...etatVide(), filiere: ["mp", "MP", "pc"] }, { cle: "filiere", valeur: "MP" }).filiere,
+      ["pc"],
     );
   });
 });
