@@ -16,7 +16,7 @@ export type EtatFiltres = {
   concours: string[];
   filiere: string[];
   matiere: string[];
-  /** Années explicites. Vide : l'accueil retombe sur la plus récente, sans tag. */
+  /** Années explicites. Vide : l'annuaire entier, sans tag d'année. */
   annees: string[];
   q: string;
   corrige: boolean;
@@ -109,34 +109,22 @@ export function optionsFiltres(epreuves: EpreuveList[]): OptionsFiltres {
   };
 }
 
-/** Plus récente des années publiées. Chaîne vide si le catalogue n'en a aucune. */
-export function anneeLaPlusRecente(annees: readonly number[]): string {
-  if (annees.length === 0) return "";
-  return String(Math.max(...annees));
+/**
+ * Année écrite dans l'adresse.
+ * Sans année, l'annuaire entier : on n'impose pas la plus récente.
+ * Une année déjà présente est conservée, même si elle est illisible.
+ */
+export function anneeRetenue(demandee: string): string {
+  return demandee;
 }
 
 /**
- * Année affichée quand une seule valeur est en jeu.
- * Sans année dans l'adresse, la plus récente du catalogue.
- * Une année déjà présente dans l'adresse est conservée, même si elle est illisible.
+ * Année envoyée à une liste quand l'adresse n'en répète pas plusieurs.
+ * Sans année, pas de filtre. Une année illisible ne devient pas « toutes ».
  */
-export function anneeRetenue(demandee: string, annees: readonly number[]): string {
-  if (demandee !== "") return demandee;
-  return anneeLaPlusRecente(annees);
-}
-
-/**
- * Année envoyée à la liste du catalogue quand l'adresse n'en répète pas plusieurs.
- * Sans année valide, la plus récente. Une année illisible ne retombe pas sur ce
- * défaut : la liste reste vide. Catalogue sans année : pas de filtre.
- */
-export function anneePourListe(
-  anneeUrl: string,
-  anneeInvalide: boolean,
-  annees: readonly number[],
-): string | undefined {
+export function anneePourListe(anneeUrl: string, anneeInvalide: boolean): string | undefined {
   if (anneeInvalide) return undefined;
-  const retenue = anneeRetenue(anneeUrl, annees);
+  const retenue = anneeRetenue(anneeUrl);
   return retenue === "" ? undefined : retenue;
 }
 
@@ -196,8 +184,8 @@ export function plusieursValeurs(lecture: LectureFiltres): boolean {
 }
 
 /**
- * L'adresse répète chaque année publiée. C'est l'état « tout le catalogue »,
- * distinct de l'accueil sans paramètre `annee` (année la plus récente).
+ * L'adresse répète chaque année publiée. Même ensemble que l'annuaire
+ * sans paramètre `annee` : pas de tag, pas de réduction.
  */
 function couvreToutesLesAnnees(
   demandees: readonly string[],
@@ -219,7 +207,7 @@ export function estCatalogueEntier(
     etat.matiere.length === 0 &&
     etat.q === "" &&
     !etat.corrige &&
-    couvreToutesLesAnnees(etat.annees, anneesPubliees)
+    (etat.annees.length === 0 || couvreToutesLesAnnees(etat.annees, anneesPubliees))
   );
 }
 
@@ -257,15 +245,15 @@ export function retirerTag(etat: EtatFiltres, tag: Pick<TagFiltre, "cle" | "vale
 }
 
 /**
- * Vide concours, filière, matière, recherche et corrigé, et répète chaque
- * année publiée. L'adresse nue reste, elle, l'année la plus récente.
+ * Vide concours, filière, matière, recherche, corrigé et année.
+ * L'adresse nue est l'annuaire entier, pas une seule année.
  */
-export function toutSupprimer(anneesPubliees: readonly number[]): EtatFiltres {
+export function toutSupprimer(): EtatFiltres {
   return {
     concours: [],
     filiere: [],
     matiere: [],
-    annees: anneesPubliees.map((annee) => String(annee)),
+    annees: [],
     q: "",
     corrige: false,
   };
@@ -273,8 +261,8 @@ export function toutSupprimer(anneesPubliees: readonly number[]): EtatFiltres {
 
 /**
  * Cases cochées à l'ouverture du panneau.
- * Sans année dans l'adresse, seule la plus récente est cochée : elle décrit
- * la liste, et la valider ne pose pas de tag.
+ * Sans année dans l'adresse, toutes les années publiées sont cochées :
+ * elles décrivent l'annuaire, et les valider ne pose pas de tag.
  */
 export function casesDuPanneau(
   etat: EtatFiltres,
@@ -282,17 +270,16 @@ export function casesDuPanneau(
   anneesPubliees: readonly number[],
 ): string[] {
   if (cle !== "annee") return [...etat[cle]];
-  if (etat.annees.length === 0) {
-    const recente = anneeLaPlusRecente(anneesPubliees);
-    return recente ? [recente] : [];
+  if (etat.annees.length === 0 || couvreToutesLesAnnees(etat.annees, anneesPubliees)) {
+    return anneesPubliees.map((annee) => String(annee));
   }
   return [...etat.annees];
 }
 
 /**
  * Valide le panneau. Aucune case : on retire les tags de ce filtre.
- * Pour l'année, cela revient au défaut (la plus récente, sans tag),
- * y compris si la seule case cochée est cette année-là.
+ * Pour l'année, aucune case ou toutes les années publiées reviennent
+ * à l'annuaire entier. Une sélection plus étroite réduit la liste.
  */
 export function validerPanneau(
   etat: EtatFiltres,
@@ -301,7 +288,7 @@ export function validerPanneau(
   anneesPubliees: readonly number[],
 ): EtatFiltres {
   const valeurs = uniques(cochees);
-  if (cle === "annee" && valeurs.length === 1 && valeurs[0] === anneeLaPlusRecente(anneesPubliees)) {
+  if (cle === "annee" && (valeurs.length === 0 || couvreToutesLesAnnees(valeurs, anneesPubliees))) {
     return { ...etat, annees: [] };
   }
   return avecValeurs(etat, cle, valeurs);
@@ -343,11 +330,7 @@ function contrainteAnnee(
   demandees: readonly string[],
   publiees: readonly number[],
 ): readonly string[] | null {
-  if (couvreToutesLesAnnees(demandees, publiees)) return null;
-  if (demandees.length === 0) {
-    const recente = anneeLaPlusRecente(publiees);
-    return recente ? [recente] : [];
-  }
+  if (demandees.length === 0 || couvreToutesLesAnnees(demandees, publiees)) return null;
   return demandees;
 }
 
