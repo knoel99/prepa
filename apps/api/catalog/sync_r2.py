@@ -156,7 +156,9 @@ def decouper(cle: str) -> CleHierarchique | None:
         return None
     if not _segment(concours) or not _segment(filiere) or not _segment(matiere):
         return None
-    if len(concours) > 64 or len(filiere) > 16 or len(matiere) > 64:
+    # Le plafond de filière est celui de la colonne : une composée
+    # (« mp-mpi-pc-psi-tpc-tsi ») tient, une plus longue est ignorée.
+    if len(concours) > 64 or len(filiere) > _plafond_filiere() or len(matiere) > 64:
         return None
     if not _ANNEE.fullmatch(annee_s):
         return None
@@ -306,6 +308,13 @@ def ecrire(plan: Plan) -> None:
         )
     for suppression in plan.suppressions:
         ExamContext.objects.filter(pk=suppression.pk).delete()
+
+
+def _plafond_filiere() -> int:
+    """Longueur stockable de ``ExamContext.filiere``. La découpe ne peut pas diverger."""
+    from catalog.models import ExamContext
+
+    return ExamContext._meta.get_field("filiere").max_length
 
 
 def _segment(valeur: str) -> bool:
