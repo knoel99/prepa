@@ -13,18 +13,19 @@ import {
 import type { EpreuveList } from "@/lib/types";
 
 /**
- * Filière, Matière, Année, Sujet, Rapport, Copie commentée.
+ * Filière, Matière, Année, Sujet, Corrigés, Rapport du jury.
  * Aucune colonne n'est figée : le tableau, en-têtes compris, défile
- * horizontalement d'un bloc. Filière et Matière prennent la largeur
- * de leur contenu (sigle, nom de matière).
+ * horizontalement d'un bloc. Filière serre le sigle. Matière serre le nom,
+ * avec un plafond : le slug modelisation-de-systemes-physiques-ou-chimiques
+ * est coupé, les noms courants restent entiers.
  */
 const COLONNES = [
   { id: "filiere", label: "Filière", classe: "catalogue__filiere" },
   { id: "matiere", label: "Matière", classe: "catalogue__matiere" },
   { id: "annee", label: "Année", classe: "catalogue__annee" },
   { id: "sujet", label: "Sujet", classe: "catalogue__sujet" },
-  { id: "rapport", label: "Rapport", classe: "catalogue__rapport" },
-  { id: "copie", label: "Copie commentée", classe: "catalogue__copie" },
+  { id: "copie", label: "Corrigés", classe: "catalogue__copie" },
+  { id: "rapport", label: "Rapport du jury", classe: "catalogue__rapport" },
 ] as const;
 
 function sujetPresent(ep: EpreuveList): boolean {
@@ -50,11 +51,7 @@ function LienPiece({ href, label }: { href: string; label: string }) {
 function CelluleCopie({ ep }: { ep: EpreuveList }) {
   const label = etiquetteCopieCommentee(ep);
   if (!label) return <Tiret />;
-  return (
-    <Link href={`/epreuves/${ep.slug}`} className="capsule">
-      {label}
-    </Link>
-  );
+  return <LienPiece href={`/epreuves/${ep.slug}`} label={label} />;
 }
 
 function Chevron({ ouvert }: { ouvert: boolean }) {
@@ -87,7 +84,7 @@ function LigneEpreuve({ ep }: { ep: EpreuveList }) {
       <td className="catalogue__matiere">
         <Link
           href={`/epreuves/${ep.slug}`}
-          className="font-medium text-[#0a0a0a] hover:underline"
+          className="catalogue__matiere-lien font-medium text-[#0a0a0a] hover:underline"
           title={ep.matiere}
         >
           {ep.matiere}
@@ -97,15 +94,15 @@ function LigneEpreuve({ ep }: { ep: EpreuveList }) {
       <td className="catalogue__sujet">
         {sujetPresent(ep) ? <LienPiece href={`/epreuves/${ep.slug}?doc=sujet`} label="Sujet" /> : <Tiret />}
       </td>
+      <td className="catalogue__copie">
+        <CelluleCopie ep={ep} />
+      </td>
       <td className="catalogue__rapport">
         {rapportPresent(ep) ? (
-          <LienPiece href={`/epreuves/${ep.slug}?doc=rapport`} label="Rapport" />
+          <LienPiece href={`/epreuves/${ep.slug}?doc=rapport`} label="Rapport du jury" />
         ) : (
           <Tiret />
         )}
-      </td>
-      <td className="catalogue__copie">
-        <CelluleCopie ep={ep} />
       </td>
     </tr>
   );
@@ -201,7 +198,7 @@ function CadreCatalogue({ blocs }: { blocs: Bloc[] }) {
 }
 
 /**
- * Annuaire sans filtre d'année : deux blocs ouverts (copie commentée,
+ * Annuaire sans filtre d'année : deux blocs ouverts (corrigés,
  * puis les autres épreuves de l'année la plus récente), ensuite chaque
  * concours replié. Une épreuve en surbrillance figure aussi dans son concours.
  */
@@ -211,7 +208,7 @@ function blocsAnnuaire(epreuves: EpreuveList[]): Bloc[] {
   if (avecCopie.length > 0) {
     blocs.push({
       cle: cleGroupe("copie", avecCopie, true),
-      famille: "Copie commentée",
+      famille: "Corrigés",
       epreuves: avecCopie,
       ouvertParDefaut: true,
       surbrillance: true,
@@ -240,11 +237,11 @@ function blocsAnnuaire(epreuves: EpreuveList[]): Bloc[] {
 /**
  * Annuaire groupé par banque affichée.
  * Le tableau est le même au téléphone et au bureau : pas de liste empilée,
- * pas de colonne figée. Filière et Matière serrent leur contenu ; le reste
- * du tableau, en-têtes compris, défile avec elles. L'en-tête de colonnes
- * reste visible au défilement vertical. L'accueil (année 2026) ouvre une
- * famille qui a une copie commentée. L'annuaire entier pose les
- * surbrillances puis replie les concours.
+ * pas de colonne figée. Filière serre le sigle ; Matière serre le nom jusqu'à
+ * un plafond. Le reste du tableau, en-têtes compris, défile avec elles.
+ * L'en-tête de colonnes reste visible au défilement vertical. L'accueil
+ * (année 2026) ouvre une famille qui a un corrigé. L'annuaire entier pose
+ * les surbrillances puis replie les concours.
  */
 export function TableauCatalogue({
   epreuves,
