@@ -3,6 +3,7 @@
 Sous-commandes :
   bellecopie corpus        — télécharge / vérifie le corpus (corpus.download)
   bellecopie convert       — OCR PDF → Markdown (conversion.ocr)
+  bellecopie convertir-copies — lit un PDF de copie LaTeX, sans API (conversion.copies_pdf)
   bellecopie copie         — génère une copie IA (corrigé si rapport du jury injecté)
   bellecopie generer-sujet — génère un sujet d'entraînement inédit (generation.subject)
   bellecopie comparer      — juge et compare deux copies (benchmark.compare)
@@ -155,6 +156,7 @@ _USAGE = (
     "Commandes :\n"
     "  corpus         télécharge / vérifie le corpus PDF\n"
     "  convert        OCR PDF → Markdown\n"
+    "  convertir-copies  lit des PDF de copies LaTeX → Markdown, sans API\n"
     "  copie          génère une copie IA (--niveau touriste..jury ou documents)\n"
     "  generer-sujet  génère un sujet d'entraînement inédit\n"
     "  comparer       juge et compare deux copies\n"
@@ -181,6 +183,10 @@ def main(argv: list[str] | None = None) -> int:
         from .conversion import ocr
 
         return ocr.main(rest)
+    if cmd == "convertir-copies":
+        from .conversion import copies_pdf
+
+        return copies_pdf.main(rest)
     if cmd == "copie":
         return _copie(rest)
     if cmd == "generer-sujet":
