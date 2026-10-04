@@ -38,9 +38,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr" className="h-full">
-      <body className="min-h-full" style={{ fontFamily: pileSysteme }}>
-        <NavBar />
-        <main>{children}</main>
+      <body className="flex h-dvh flex-col overflow-hidden" style={{ fontFamily: pileSysteme }}>
+        <div className="shrink-0">
+          <NavBar />
+        </div>
+        <main className="min-h-0 flex-1 overflow-y-auto">{children}</main>
       </body>
     </html>
   );

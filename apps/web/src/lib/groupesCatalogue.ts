@@ -1,3 +1,4 @@
+import { etiquetteCopieCommentee } from "./copiesAffichage.ts";
 import type { EpreuveList } from "./types";
 
 export type GroupeFamille = {
@@ -32,6 +33,14 @@ export function grouperParFamille(epreuves: readonly EpreuveList[]): GroupeFamil
       if (demo !== 0) return demo;
       return a.famille.localeCompare(b.famille, "fr");
     });
+}
+
+/**
+ * Une famille s'ouvre si elle contient une copie commentée.
+ * Les autres restent un en-tête et un effectif.
+ */
+export function familleOuverte(epreuves: readonly EpreuveList[]): boolean {
+  return epreuves.some((ep) => etiquetteCopieCommentee(ep) !== null);
 }
 
 /** Voisines dans la même famille, dans l'ordre du tableau groupé. */
