@@ -8,6 +8,7 @@ Les clés sont des chemins relatifs POSIX sous la racine configurée
 from __future__ import annotations
 
 import os
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -24,6 +25,21 @@ _EXTENSIONS = {
 
 # Plafond R2 (1024 octets UTF-8).
 _CLE_MAX_OCTETS = 1024
+
+# Formes servies par GET /api/catalog/documents/<clé> (docs/LOCAL-DOCS-R2.md).
+# Le store lui-même accepte tout relatif normalisé ; la vue publique, non.
+_SEGMENT = r"[A-Za-z0-9][A-Za-z0-9_.-]*"
+_EXT_PUBLIEE = r"(?:pdf|md|markdown)"
+_ROLE_ANNALE = r"(?:sujet|rapport)"
+_ANNEE = r"\d{4}"
+_CLE_PUBLIEE = re.compile(
+    rf"(?:annales/{_SEGMENT}/{_ROLE_ANNALE}\.{_EXT_PUBLIEE}"
+    rf"|annales/{_SEGMENT}/{_SEGMENT}/{_SEGMENT}/{_ANNEE}/{_ROLE_ANNALE}\.{_EXT_PUBLIEE}"
+    rf"|copies/{_SEGMENT}\.{_EXT_PUBLIEE}"
+    rf"|copies/{_SEGMENT}/{_SEGMENT}/{_SEGMENT}/{_ANNEE}/{_SEGMENT}\.{_EXT_PUBLIEE}"
+    rf"|programmes/{_SEGMENT}\.{_EXT_PUBLIEE})\Z",
+    re.IGNORECASE,
+)
 
 
 class CleInvalide(ValueError):
@@ -80,6 +96,18 @@ def normaliser_prefixe(prefix: str) -> str:
     if any(morceau in ("", ".", "..") for morceau in morceaux):
         raise CleInvalide("préfixe invalide")
     return "/".join(morceaux)
+
+
+def exiger_cle_publiee(cle: str) -> str:
+    """Clé normalisée limitée à l'arbre publié (annales, copies, programmes).
+
+    Une clé hors de ces formes lève `CleInvalide`, comme une traversée : la
+    vue HTTP répond alors 404, sans ouvrir le stockage.
+    """
+    cle_ok = normaliser_cle(cle)
+    if _CLE_PUBLIEE.fullmatch(cle_ok) is None:
+        raise CleInvalide("clé hors arbre publié")
+    return cle_ok
 
 
 def content_type_pour(cle: str) -> str:

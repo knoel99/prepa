@@ -26,6 +26,7 @@ from catalog.document_store import (
     R2DocumentStore,
     client_r2,
     envoyer_arbre,
+    exiger_cle_publiee,
     get_document_store,
     normaliser_cle,
 )
@@ -58,6 +59,29 @@ class NormalisationTests(SimpleTestCase):
         ):
             with self.subTest(cle=cle), self.assertRaises(CleInvalide):
                 normaliser_cle(cle)
+
+    def test_arbre_publie(self):
+        for cle in (
+            "annales/x-ens_mp_maths-a_2022/sujet.PDF",
+            "annales/x-ens/mp/maths-a/2022/rapport.md",
+            "copies/x-ens_mp_maths-a_2022.md",
+            "copies/x-ens/mp/maths-a/2022/opus-high.pdf",
+            "programmes/programme_mp_maths_2021.markdown",
+        ):
+            with self.subTest(cle=cle):
+                self.assertEqual(exiger_cle_publiee(cle), cle)
+
+    def test_hors_arbre_publie(self):
+        for cle in (
+            "generated/evaluations/note.md",
+            "sources/annales/x/sujet.pdf",
+            "annales/a/b/sujet.pdf",
+            "copies/a/b.md",
+            "programmes/sous/nom.pdf",
+            "backup/note.md",
+        ):
+            with self.subTest(cle=cle), self.assertRaises(CleInvalide):
+                exiger_cle_publiee(cle)
 
 
 class LocalStoreTests(SimpleTestCase):
@@ -411,6 +435,23 @@ class VueDocumentsTests(AvecFront, SimpleTestCase):
             "/api/catalog/documents/annales/x-ens_mp_maths-a_2022/sujet.pdf?format=text"
         )
         self.assertEqual(texte_pdf.status_code, 400)
+
+    def test_fichier_hors_arbre_reste_introuvable(self):
+        dossier = self.racine / "generated" / "evaluations"
+        dossier.mkdir(parents=True)
+        (dossier / "note.md").write_text("HORS-ARBRE", encoding="utf-8")
+        r = self.client.get("/api/catalog/documents/generated/evaluations/note.md")
+        self.assertEqual(r.status_code, 404)
+        self.assertEqual(r.json()["detail"], "document introuvable")
+        self.assertNotIn(b"HORS-ARBRE", r.content)
+
+        (self.racine / "programmes").mkdir()
+        (self.racine / "programmes" / "programme_mp_maths.md").write_text(
+            "# Prog\n", encoding="utf-8"
+        )
+        prog = self.client.get("/api/catalog/documents/programmes/programme_mp_maths.md")
+        self.assertEqual(prog.status_code, 200)
+        self.assertIn("Prog", prog.content.decode())
 
     def test_markdown_illisible(self):
         (self.racine / "copies" / "binaire.md").write_bytes(b"\xff")

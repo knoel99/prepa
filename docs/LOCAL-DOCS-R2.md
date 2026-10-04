@@ -80,7 +80,10 @@ lien « Copie commentée ». Le déplacement vers ces clés n'est pas fait par
 cette lecture : `sync_docs_to_r2` n'est pas lancé.
 
 `<slug>` est celui d'`ExamContext` (`x-ens_mp_maths-a_2022`), produit par
-`bellecopie.corpus.index.slug`. Le store accepte tout autre relatif valide ;
+`bellecopie.corpus.index.slug`. `GET /api/catalog/documents/<clé>` ne sert
+que les formes listées ci-dessus : toute autre clé, même un PDF ou un
+Markdown déjà normalisé, répond **404** comme un objet absent, sans lecture
+du stockage. Le store et la sync acceptent encore tout relatif valide ;
 `sync_docs_to_r2 --canonique` écrit **cet** arbre, sans renommer les fichiers
 sur le disque. Le mode miroir (sans `--canonique`) recopie un arbre déjà
 rangé ainsi, tel quel.
