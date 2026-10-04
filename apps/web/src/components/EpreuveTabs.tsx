@@ -41,6 +41,8 @@ export function EpreuveTabs({
   slug,
   sujetUrl,
   rapportUrl,
+  cleSujetPdf,
+  cleRapportPdf,
   copies,
   copiesCommentees = [],
   stock,
@@ -52,6 +54,8 @@ export function EpreuveTabs({
   slug: string;
   sujetUrl?: string | null;
   rapportUrl?: string | null;
+  cleSujetPdf?: string | null;
+  cleRapportPdf?: string | null;
   copies: CopieDetail[];
   copiesCommentees?: CopieCommentee[];
   stock: StockDocuments;
@@ -110,7 +114,7 @@ export function EpreuveTabs({
               pdf={
                 stock.sujetPdf
                   ? {
-                      href: hrefDocument(`annales/${slug}/sujet.pdf`),
+                      href: hrefDocument(cleSujetPdf || `annales/${slug}/sujet.pdf`),
                       label: "Ouvrir le PDF du sujet",
                     }
                   : null
@@ -131,7 +135,7 @@ export function EpreuveTabs({
               pdf={
                 stock.rapportPdf
                   ? {
-                      href: hrefDocument(`annales/${slug}/rapport.pdf`),
+                      href: hrefDocument(cleRapportPdf || `annales/${slug}/rapport.pdf`),
                       label: "Ouvrir le PDF du rapport",
                     }
                   : null

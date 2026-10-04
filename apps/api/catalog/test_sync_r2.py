@@ -13,17 +13,26 @@ from django.test import TestCase, override_settings
 from django.test.utils import CaptureQueriesContext
 
 from catalog.client_front import ClientFront
+from catalog.filieres import LIBELLES, decouper_liste
 from catalog.management.commands.sync_catalog_from_r2 import Command
-from catalog.models import ExamContext
+from catalog.models import ExamContext, GeneratedCopy
 from catalog.sync_periodique import (
     INTERVALLE_SECONDES,
     _prendre_verrou,
     est_processus_web,
     passer_une_fois,
 )
-from catalog.sync_r2 import ListeInutilisable, decouper, lire_prefixe
+from catalog.sync_r2 import (
+    Deplacement,
+    ListeInutilisable,
+    analyser_commune,
+    appliquer_deplacements,
+    decouper,
+    lire_prefixe,
+)
 
 CHARGEMENT = "catalog.management.commands.sync_catalog_from_r2.charger_listes"
+DEPLACER = "catalog.management.commands.sync_catalog_from_r2.deplacer_objets"
 
 SUJET_PDF = "annales/centrale-supelec/mp/maths-1/2026/sujet.pdf"
 SUJET_MD = "annales/x-ens/mp/maths-a/2024/sujet.md"
@@ -38,14 +47,35 @@ CLE_CCINP_MD = f"copies/ccinp/{FILIERE_CCINP}/francais-philosophie/2026/claude-c
 CLE_CCINP_PDF = f"copies/ccinp/{FILIERE_CCINP}/francais-philosophie/2026/claude-code.pdf"
 SLUG_CCINP = f"ccinp_{FILIERE_CCINP}_francais-philosophie_2026"
 PHRASE_CCINP = "La dissertation de français-philosophie commence ici."
+SIGLES_CCINP = ("mp", "mpi", "pc", "psi", "tpc", "tsi")
+CANON_CCINP_MD = "copies/ccinp/mp/francais-philosophie/2026/claude-code.md"
+CANON_CCINP_PDF = "copies/ccinp/mp/francais-philosophie/2026/claude-code.pdf"
+CANON_CCINP_SUJET = "annales/ccinp/mp/francais-philosophie/2026/sujet.pdf"
+CLE_CCINP_SUJET = f"annales/ccinp/{FILIERE_CCINP}/francais-philosophie/2026/sujet.pdf"
+
+
+def _slug_ccinp(sigle: str) -> str:
+    return f"ccinp_{sigle}_francais-philosophie_2026"
 
 
 def _commande(annales, copies, *, dry_run: bool = False) -> tuple[str, str]:
     sortie, erreur = StringIO(), StringIO()
-    with patch(CHARGEMENT, return_value=(set(annales), set(copies))):
+    with (
+        patch(CHARGEMENT, return_value=(set(annales), set(copies))),
+        patch(DEPLACER) as deplacer,
+    ):
         arguments = ["--dry-run"] if dry_run else []
         Command(stdout=sortie, stderr=erreur).handle(*arguments, dry_run=dry_run)
+        _commande.deplacer = deplacer
     return sortie.getvalue(), erreur.getvalue()
+
+
+def _ecritures(requetes) -> list[str]:
+    return [
+        requete["sql"]
+        for requete in requetes.captured_queries
+        if requete["sql"].lstrip()[:6].upper() in {"INSERT", "UPDATE", "DELETE"}
+    ]
 
 
 def _refuser(effet) -> str:
@@ -58,36 +88,46 @@ def _refuser(effet) -> str:
 class DecoupageTests(TestCase):
     def test_decoupe_les_deux_formes(self):
         annale = decouper("annales/x-ens/mp/maths-a/2024/rapport.pdf")
-        copie = decouper("copies/centrale-supelec/mp-mpi/maths-1/2026/claude-code.md")
         self.assertIsNotNone(annale)
-        self.assertIsNotNone(copie)
-        assert annale is not None and copie is not None
+        assert annale is not None
         self.assertEqual(annale.slug, "x-ens_mp_maths-a_2024")
         self.assertEqual((annale.nom, annale.ext), ("rapport", "pdf"))
-        self.assertEqual(copie.slug, "centrale-supelec_mp-mpi_maths-1_2026")
-        self.assertEqual(copie.nom, "claude-code")
-        self.assertEqual(copie.concours, "centrale-supelec")
-        self.assertEqual(copie.filiere, "mp-mpi")
-        self.assertEqual(copie.matiere, "maths-1")
+        self.assertEqual(annale.filiere, "mp")
 
-    def test_accepte_la_filiere_composee_et_refuse_au_dela_de_la_colonne(self):
+        # Une liste n'est pas une identité de catalogue : le fichier ira sous mp.
+        liste = "copies/centrale-supelec/mp-mpi/maths-1/2026/claude-code.md"
+        self.assertIsNone(decouper(liste))
+        info = analyser_commune(liste)
+        self.assertIsNotNone(info)
+        assert info is not None
+        parse, sigles = info
+        self.assertEqual(parse.filiere, "mp-mpi")
+        self.assertEqual(sigles, ("mp", "mpi"))
+        self.assertEqual(parse.concours, "centrale-supelec")
+        self.assertEqual(parse.matiere, "maths-1")
+        self.assertEqual(parse.nom, "claude-code")
+
+    def test_une_liste_n_est_pas_une_filiere_une_chaine_inconnue_reste_une(self):
         plafond = ExamContext._meta.get_field("filiere").max_length
         self.assertEqual(len(FILIERE_CCINP), 21)
         self.assertLessEqual(len(FILIERE_CCINP), plafond)
-
-        parse = decouper(CLE_CCINP_MD)
-        jumeau = decouper(CLE_CCINP_PDF)
-        self.assertIsNotNone(parse)
-        self.assertIsNotNone(jumeau)
-        assert parse is not None and jumeau is not None
+        self.assertIsNone(decouper(CLE_CCINP_MD))
+        self.assertIsNone(decouper(CLE_CCINP_PDF))
+        info = analyser_commune(CLE_CCINP_MD)
+        self.assertIsNotNone(info)
+        assert info is not None
+        parse, sigles = info
         self.assertEqual(parse.filiere, FILIERE_CCINP)
-        self.assertEqual(parse.slug, SLUG_CCINP)
+        self.assertEqual(sigles, SIGLES_CCINP)
         self.assertEqual(parse.concours, "ccinp")
         self.assertEqual(parse.matiere, "francais-philosophie")
         self.assertEqual(parse.annee, 2026)
         self.assertEqual((parse.nom, parse.ext), ("claude-code", "md"))
-        self.assertEqual(jumeau.slug, parse.slug)
-        self.assertEqual(jumeau.ext, "pdf")
+        self.assertIsNone(decouper_liste("mp-info"))
+        inconnu = decouper("copies/ccinp/mp-info/francais-philosophie/2026/claude-code.md")
+        self.assertIsNotNone(inconnu)
+        assert inconnu is not None
+        self.assertEqual(inconnu.filiere, "mp-info")
 
         pile = "m" * plafond
         tenu = decouper(f"copies/ccinp/{pile}/francais-philosophie/2026/claude-code.md")
@@ -97,6 +137,24 @@ class DecoupageTests(TestCase):
 
         trop = "m" * (plafond + 1)
         self.assertIsNone(decouper(f"copies/ccinp/{trop}/francais-philosophie/2026/claude-code.md"))
+
+    def test_libelles_des_filieres_simples(self):
+        self.assertEqual(
+            LIBELLES,
+            {
+                "mp": "MP",
+                "pc": "PC",
+                "psi": "PSI",
+                "mpi": "MPI",
+                "pt": "PT",
+                "tsi": "TSI",
+                "tpc": "TPC",
+                "tb": "TB",
+                "ats": "ATS",
+                "bcpst": "BCPST",
+                "ecg": "ECG",
+            },
+        )
 
     def test_ignore_plat_programmes_demo_et_suffixes(self):
         ignores = [
@@ -336,7 +394,7 @@ class SyncCatalogTests(TestCase):
         ]
         self.assertEqual(ecritures, [])
 
-    def test_cree_la_filiere_composee_sans_toucher_le_reste(self):
+    def test_epreuve_commune_une_cle_une_ligne_par_filiere(self):
         voisine = ExamContext.objects.create(
             concours="x-ens",
             filiere="mp",
@@ -348,63 +406,262 @@ class SyncCatalogTests(TestCase):
             cles_copies=[COPIE_OPUS],
         )
         avant = voisine.updated_at
+        cles = sorted([CANON_CCINP_MD, CANON_CCINP_PDF])
         with tempfile.TemporaryDirectory() as racine:
             dossier = Path(racine)
-            chemin = dossier / CLE_CCINP_MD
+            chemin = dossier / CANON_CCINP_MD
             chemin.parent.mkdir(parents=True)
             chemin.write_text(PHRASE_CCINP, encoding="utf-8")
-            (dossier / CLE_CCINP_PDF).write_bytes(b"%PDF-1.4")
+            (dossier / CANON_CCINP_PDF).write_bytes(b"%PDF-1.4")
             with override_settings(DOCUMENT_STORAGE="local", BELLECOPIE_DOCUMENTS_DIR=racine):
                 cache.clear()
-                _commande({SUJET_MD}, {COPIE_OPUS, CLE_CCINP_MD, CLE_CCINP_PDF})
+                sortie, _erreur = _commande({SUJET_MD}, {COPIE_OPUS, CLE_CCINP_MD, CLE_CCINP_PDF})
+                self.assertIn(f"déplacer {CLE_CCINP_MD} vers {CANON_CCINP_MD}", sortie)
+                self.assertIn(f"déplacer {CLE_CCINP_PDF} vers {CANON_CCINP_PDF}", sortie)
+                deplaces = _commande.deplacer.call_args[0][0]
+                self.assertEqual(
+                    {(move.source, move.destination) for move in deplaces},
+                    {(CLE_CCINP_MD, CANON_CCINP_MD), (CLE_CCINP_PDF, CANON_CCINP_PDF)},
+                )
+                self.assertEqual(len(deplaces), 2)
 
                 voisine.refresh_from_db()
                 self.assertEqual(voisine.updated_at, avant)
+                self.assertEqual(voisine.slug, SLUG_MATHS_A)
                 self.assertEqual(voisine.concours, "x-ens")
                 self.assertEqual(voisine.filiere, "mp")
                 self.assertEqual(voisine.chemin_sujet_md, SUJET_MD)
                 self.assertEqual(list(voisine.cles_copies), [COPIE_OPUS])
+                self.assertEqual(voisine.filieres_liees, [])
 
-                creee = ExamContext.objects.get(slug=SLUG_CCINP)
-                creee.full_clean()
-                self.assertEqual(creee.concours, "ccinp")
-                self.assertEqual(creee.filiere, FILIERE_CCINP)
-                self.assertEqual(creee.matiere, "francais-philosophie")
-                self.assertEqual(creee.annee, 2026)
-                self.assertEqual(list(creee.cles_copies), sorted([CLE_CCINP_MD, CLE_CCINP_PDF]))
-                self.assertEqual(creee.chemin_copie_md, "")
-                self.assertEqual(ExamContext.objects.count(), 2)
-                self.assertEqual(chemin.read_text(encoding="utf-8"), PHRASE_CCINP)
-                self.assertEqual((dossier / CLE_CCINP_PDF).read_bytes(), b"%PDF-1.4")
+                self.assertFalse(ExamContext.objects.filter(slug=SLUG_CCINP).exists())
+                self.assertFalse(ExamContext.objects.filter(filiere=FILIERE_CCINP).exists())
+                lignes = list(
+                    ExamContext.objects.filter(matiere="francais-philosophie", annee=2026)
+                )
+                self.assertEqual(len(lignes), len(SIGLES_CCINP))
+                self.assertEqual({ligne.filiere for ligne in lignes}, set(SIGLES_CCINP))
+                self.assertEqual(
+                    {ligne.slug for ligne in lignes},
+                    {_slug_ccinp(s) for s in SIGLES_CCINP},
+                )
+                for ligne in lignes:
+                    ligne.full_clean()
+                    self.assertIsNone(decouper_liste(ligne.filiere))
+                    self.assertEqual(list(ligne.cles_copies), cles)
+                    self.assertEqual(ligne.filieres_liees, list(SIGLES_CCINP))
+                    self.assertEqual(ligne.cles_annales, [])
+                    self.assertEqual(ligne.chemin_copie_md, "")
+                self.assertEqual(ExamContext.objects.count(), 1 + len(SIGLES_CCINP))
 
                 cache.clear()
                 detail = ClientFront().get(f"/api/catalog/epreuves/{SLUG_CCINP}/")
                 self.assertEqual(detail.status_code, 200, detail.content)
                 corps = detail.json()
-                self.assertEqual(len(corps["copies_commentees"]), 1)
-                self.assertEqual(corps["copies_commentees"][0]["variante"], "claude-code")
+                self.assertEqual(corps["slug"], _slug_ccinp("mp"))
+                self.assertEqual(corps["filiere"], "mp")
                 self.assertEqual(corps["copies_commentees"][0]["markdown"], PHRASE_CCINP)
-                self.assertEqual(corps["copies_commentees"][0]["cle_md"], CLE_CCINP_MD)
-                self.assertEqual(corps["copies_commentees"][0]["cle_pdf"], CLE_CCINP_PDF)
-                self.assertTrue(corps["has_copie_markdown"])
-                self.assertTrue(corps["has_copie_pdf"])
+                self.assertEqual(corps["copies_commentees"][0]["cle_md"], CANON_CCINP_MD)
+                self.assertEqual(corps["copies_commentees"][0]["cle_pdf"], CANON_CCINP_PDF)
+                mpi = ClientFront().get(f"/api/catalog/epreuves/{_slug_ccinp('mpi')}/")
+                self.assertEqual(mpi.status_code, 200)
+                self.assertEqual(mpi.json()["copies_commentees"][0]["cle_md"], CANON_CCINP_MD)
 
-                avant_creee = creee.updated_at
+                liste = ClientFront().get("/api/catalog/epreuves/", {"filiere": "MP"}).json()
+                slugs = [ligne["slug"] for ligne in liste["results"]]
+                self.assertIn(_slug_ccinp("mp"), slugs)
+                self.assertIn(SLUG_MATHS_A, slugs)
+                self.assertNotIn(SLUG_CCINP, slugs)
+                self.assertNotIn(_slug_ccinp("pc"), slugs)
+                self.assertTrue(
+                    all(decouper_liste(ligne["filiere"]) is None for ligne in liste["results"])
+                )
+
+                canon = ExamContext.objects.get(slug=_slug_ccinp("mp"))
+                avant_canon = canon.updated_at
                 with CaptureQueriesContext(connection) as requetes:
-                    sortie, _erreur = _commande(
-                        {SUJET_MD}, {COPIE_OPUS, CLE_CCINP_MD, CLE_CCINP_PDF}
+                    suite, _erreur = _commande(
+                        {SUJET_MD}, {COPIE_OPUS, CANON_CCINP_MD, CANON_CCINP_PDF}
                     )
-                creee.refresh_from_db()
+                canon.refresh_from_db()
                 voisine.refresh_from_db()
-                self.assertEqual(creee.updated_at, avant_creee)
+                self.assertEqual(canon.updated_at, avant_canon)
                 self.assertEqual(voisine.updated_at, avant)
-                self.assertIn("aucun écart", sortie)
-                ecritures = [
-                    requete["sql"]
-                    for requete in requetes.captured_queries
-                    if requete["sql"].lstrip()[:6].upper() in {"INSERT", "UPDATE", "DELETE"}
-                ]
-                self.assertEqual(ecritures, [])
+                self.assertEqual(voisine.slug, SLUG_MATHS_A)
+                self.assertIn("aucun écart", suite)
+                self.assertFalse(_commande.deplacer.called)
+                self.assertEqual(_ecritures(requetes), [])
+                self.assertEqual(ExamContext.objects.count(), 1 + len(SIGLES_CCINP))
+
+    def test_annale_commune_reste_un_seul_objet(self):
+        sortie, _erreur = _commande({CLE_CCINP_SUJET}, set(), dry_run=True)
+        self.assertIn(f"déplacer {CLE_CCINP_SUJET} vers {CANON_CCINP_SUJET}", sortie)
+        self.assertIn(f"créer {_slug_ccinp('mp')}", sortie)
+        self.assertIn(f"créer {_slug_ccinp('tsi')}", sortie)
+        self.assertIn("Rien n'a été écrit", sortie)
+        self.assertFalse(_commande.deplacer.called)
+        self.assertEqual(ExamContext.objects.count(), 0)
+
+        _commande({CLE_CCINP_SUJET}, set())
+        deplaces = _commande.deplacer.call_args[0][0]
+        self.assertEqual(deplaces, (Deplacement(CLE_CCINP_SUJET, CANON_CCINP_SUJET),))
+        lignes = list(ExamContext.objects.all())
+        self.assertEqual(len(lignes), len(SIGLES_CCINP))
+        for ligne in lignes:
+            self.assertEqual(list(ligne.cles_annales), [CANON_CCINP_SUJET])
+            self.assertEqual(list(ligne.cles_copies), [])
+            self.assertIsNone(decouper_liste(ligne.filiere))
+            self.assertNotIn(FILIERE_CCINP, ligne.slug)
+        self.assertFalse(ExamContext.objects.filter(filiere=FILIERE_CCINP).exists())
+
+        with CaptureQueriesContext(connection) as requetes:
+            suite, _erreur = _commande({CANON_CCINP_SUJET}, set())
+        self.assertIn("aucun écart", suite)
+        self.assertFalse(_commande.deplacer.called)
+        self.assertEqual(_ecritures(requetes), [])
+        self.assertEqual(ExamContext.objects.count(), len(SIGLES_CCINP))
+
+    def test_cle_plate_partagee_sans_deplacement(self):
+        filiere = "mp-pc-psi"
+        slug_liste = f"x-ens_{filiere}_informatique-b_2024"
+        cle = f"annales/{slug_liste}/sujet.pdf"
+        ExamContext.objects.create(
+            concours="X-ENS",
+            filiere="MP",
+            matiere="Informatique B",
+            annee=2024,
+            slug="x-ens_mp_informatique-b_2024",
+        )
+        ExamContext.objects.create(
+            concours="X-ENS",
+            filiere=filiere,
+            matiere="Informatique B",
+            annee=2024,
+            slug=slug_liste,
+            sujet_url="https://banque.example/info",
+        )
+        _commande({cle}, set())
+        self.assertFalse(_commande.deplacer.called)
+        self.assertFalse(ExamContext.objects.filter(slug=slug_liste).exists())
+        self.assertFalse(ExamContext.objects.filter(filiere=filiere).exists())
+        mp = ExamContext.objects.get(slug="x-ens_mp_informatique-b_2024")
+        self.assertEqual(mp.filiere, "MP")
+        self.assertEqual(mp.concours, "X-ENS")
+        self.assertEqual(mp.matiere, "Informatique B")
+        self.assertEqual(mp.sujet_url, "https://banque.example/info")
+        self.assertEqual(list(mp.cles_annales), [cle])
+        sigles = {"mp", "pc", "psi"}
+        lignes = ExamContext.objects.filter(annee=2024)
+        self.assertEqual(lignes.count(), 3)
+        self.assertEqual({ligne.filiere.lower() for ligne in lignes}, sigles)
+        for ligne in lignes:
+            self.assertEqual(ligne.concours, "X-ENS")
+            self.assertEqual(ligne.matiere, "Informatique B")
+            self.assertEqual(list(ligne.cles_annales), [cle])
+            self.assertEqual(ligne.filieres_liees, ["mp", "pc", "psi"])
+        detail = ClientFront().get(f"/api/catalog/epreuves/{slug_liste}/")
+        self.assertEqual(detail.status_code, 200, detail.content)
+        self.assertEqual(detail.json()["slug"], "x-ens_mp_informatique-b_2024")
+        self.assertEqual(detail.json()["cle_sujet_pdf"], cle)
+
+    def test_retire_la_ligne_liste_et_rattache_la_copie(self):
+        source = ExamContext.objects.create(
+            concours="ccinp",
+            filiere=FILIERE_CCINP,
+            matiere="francais-philosophie",
+            annee=2026,
+            slug=SLUG_CCINP,
+            sujet_url="https://banque.example/ccinp",
+        )
+        GeneratedCopy.objects.create(
+            epreuve=source,
+            provider="opus",
+            model="claude",
+            contenu="texte de la copie",
+            published=True,
+        )
+        _commande(set(), {CLE_CCINP_MD, CLE_CCINP_PDF})
+        self.assertFalse(ExamContext.objects.filter(pk=source.pk).exists())
+        self.assertFalse(ExamContext.objects.filter(filiere=FILIERE_CCINP).exists())
+        cible = ExamContext.objects.get(slug=_slug_ccinp("mp"))
+        self.assertEqual(cible.sujet_url, "https://banque.example/ccinp")
+        self.assertEqual(list(cible.cles_copies), sorted([CANON_CCINP_MD, CANON_CCINP_PDF]))
+        self.assertEqual(cible.copies.get().provider, "opus")
+        self.assertEqual(GeneratedCopy.objects.count(), 1)
+        for ligne in ExamContext.objects.exclude(pk=cible.pk):
+            self.assertEqual(ligne.sujet_url, "https://banque.example/ccinp")
+            self.assertEqual(ligne.copies.count(), 0)
+        redirection = ClientFront().get(f"/api/catalog/epreuves/{SLUG_CCINP}/sujet")
+        self.assertEqual(redirection.status_code, 302)
+        self.assertEqual(redirection["Location"], "https://banque.example/ccinp")
+
+    def test_ne_reecrit_pas_une_filiere_deja_simple(self):
+        existante = ExamContext.objects.create(
+            concours="ccinp",
+            filiere="MP",
+            matiere="francais-philosophie",
+            annee=2026,
+            slug=_slug_ccinp("mp"),
+        )
+        _commande(set(), {CLE_CCINP_MD})
+        existante.refresh_from_db()
+        self.assertEqual(existante.slug, _slug_ccinp("mp"))
+        self.assertEqual(existante.filiere, "MP")
+        self.assertEqual(existante.concours, "ccinp")
+        self.assertEqual(
+            ExamContext.objects.filter(
+                matiere="francais-philosophie", annee=2026, filiere__iexact="mp"
+            ).count(),
+            1,
+        )
+        self.assertEqual(ExamContext.objects.count(), len(SIGLES_CCINP))
+
+    def test_deplacement_copie_une_fois_puis_retire_la_source(self):
+        from botocore.exceptions import ClientError
+
+        absent = ClientError(
+            {"Error": {"Code": "404"}, "ResponseMetadata": {"HTTPStatusCode": 404}},
+            "HeadObject",
+        )
+
+        def tete(etat):
+            def head(Bucket, Key):
+                if Key not in etat:
+                    raise absent
+                return etat[Key]
+
+            return head
+
+        client = MagicMock()
+        etat = {CLE_CCINP_MD: {"ETag": '"a"', "ContentLength": 12}}
+        client.head_object.side_effect = tete(etat)
+        appliquer_deplacements(client, "seau", (Deplacement(CLE_CCINP_MD, CANON_CCINP_MD),))
+        client.copy_object.assert_called_once_with(
+            Bucket="seau",
+            Key=CANON_CCINP_MD,
+            CopySource={"Bucket": "seau", "Key": CLE_CCINP_MD},
+        )
+        client.delete_object.assert_called_once_with(Bucket="seau", Key=CLE_CCINP_MD)
+
+        client = MagicMock()
+        etat = {
+            CLE_CCINP_PDF: {"ETag": '"b"', "ContentLength": 4},
+            CANON_CCINP_PDF: {"ETag": '"b"', "ContentLength": 4},
+        }
+        client.head_object.side_effect = tete(etat)
+        appliquer_deplacements(client, "seau", (Deplacement(CLE_CCINP_PDF, CANON_CCINP_PDF),))
+        client.copy_object.assert_not_called()
+        client.delete_object.assert_called_once_with(Bucket="seau", Key=CLE_CCINP_PDF)
+
+        client = MagicMock()
+        etat = {
+            CLE_CCINP_SUJET: {"ETag": '"a"', "ContentLength": 1},
+            CANON_CCINP_SUJET: {"ETag": '"z"', "ContentLength": 9},
+        }
+        client.head_object.side_effect = tete(etat)
+        appliquer_deplacements(client, "seau", (Deplacement(CLE_CCINP_SUJET, CANON_CCINP_SUJET),))
+        client.copy_object.assert_not_called()
+        client.delete_object.assert_not_called()
 
     def test_ecriture_en_echec_annule_le_passage(self):
         appels = {"n": 0}

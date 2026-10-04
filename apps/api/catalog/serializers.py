@@ -96,6 +96,7 @@ class ExamContextListSerializer(serializers.ModelSerializer):
                 cles,
                 segments=segments_epreuve(obj.concours, obj.filiere, obj.matiere, obj.annee),
                 cles_copies=list(obj.cles_copies or []),
+                cles_annales=list(obj.cles_annales or []),
             )
         return memo[obj.pk]
 
@@ -168,6 +169,14 @@ class ExamContextListSerializer(serializers.ModelSerializer):
         return self._url(obj, "rapport_url")
 
 
+def _cle_annale(obj: ExamContext, role: str, ext: str) -> str | None:
+    suffixe = f"/{role}.{ext}"
+    for cle in obj.cles_annales or []:
+        if isinstance(cle, str) and cle.endswith(suffixe):
+            return cle
+    return None
+
+
 class ExamContextDetailSerializer(ExamContextListSerializer):
     """Détail d'une épreuve avec ses copies publiées (contenu inclus, gratuit).
 
@@ -180,6 +189,8 @@ class ExamContextDetailSerializer(ExamContextListSerializer):
     sujet_markdown = serializers.SerializerMethodField()
     rapport_markdown = serializers.SerializerMethodField()
     copie_markdown = serializers.SerializerMethodField()
+    cle_sujet_pdf = serializers.SerializerMethodField()
+    cle_rapport_pdf = serializers.SerializerMethodField()
 
     class Meta(ExamContextListSerializer.Meta):
         fields = ExamContextListSerializer.Meta.fields + (
@@ -187,6 +198,8 @@ class ExamContextDetailSerializer(ExamContextListSerializer):
             "sujet_markdown",
             "rapport_markdown",
             "copie_markdown",
+            "cle_sujet_pdf",
+            "cle_rapport_pdf",
         )
 
     @extend_schema_field(CopieDetailSerializer(many=True))
@@ -197,6 +210,14 @@ class ExamContextDetailSerializer(ExamContextListSerializer):
         if qs is None:
             qs = obj.copies.filter(published=True)
         return CopieDetailSerializer(qs, many=True).data
+
+    @extend_schema_field(serializers.CharField(allow_null=True))
+    def get_cle_sujet_pdf(self, obj: ExamContext) -> str | None:
+        return _cle_annale(obj, "sujet", "pdf")
+
+    @extend_schema_field(serializers.CharField(allow_null=True))
+    def get_cle_rapport_pdf(self, obj: ExamContext) -> str | None:
+        return _cle_annale(obj, "rapport", "pdf")
 
     @extend_schema_field(serializers.CharField(allow_null=True))
     def get_sujet_markdown(self, obj: ExamContext) -> str | None:

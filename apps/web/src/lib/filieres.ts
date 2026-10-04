@@ -1,16 +1,16 @@
 /**
  * Graphie affichée des filières.
- * La valeur stockée, le slug et la clé R2 ne changent pas.
- * mp et MP s'affichent MP. Une liste composée reste une seule filière,
- * distincte de chacun de ses sigles : mp-mpi s'affiche MP-MPI.
+ * Le slug d'une épreuve déjà simple ne change pas. mp et MP s'affichent MP.
+ * Une liste (mp-mpi, mp-mpi-pc-psi-tpc-tsi) n'est pas une filière du menu :
+ * chaque sigle connu s'affiche seul. Le titre peut encore joindre les sigles.
  * X-ENS n'est pas une filière. C'est un concours, voir libelleBanque.
  */
 
 const SEGMENTS: Readonly<Record<string, string>> = {
   mp: "MP",
-  mpi: "MPI",
   pc: "PC",
   psi: "PSI",
+  mpi: "MPI",
   pt: "PT",
   tsi: "TSI",
   tpc: "TPC",
@@ -19,6 +19,9 @@ const SEGMENTS: Readonly<Record<string, string>> = {
   bcpst: "BCPST",
   ecg: "ECG",
 };
+
+// Du plus long au plus court : « mpi » se lit avant « mp ».
+const SIGLES = Object.keys(SEGMENTS).sort((a, b) => b.length - a.length);
 
 /** Sigles séparés par des tirets, chacun dans sa graphie canonique. */
 export function libelleFiliere(filiere: string): string {
@@ -35,9 +38,41 @@ export function libelleFiliere(filiere: string): string {
     .join("-");
 }
 
-/** Une graphie par filière, en ordre alphabétique français. */
+/**
+ * Libellés simples si ``filiere`` n'est qu'une liste de sigles connus.
+ * ``mp`` et un morceau inconnu (``mp-info``) donnent ``null``.
+ */
+export function partiesSimples(filiere: string): string[] | null {
+  let reste = filiere.trim().toLocaleLowerCase("fr");
+  if (!reste) return null;
+  const trouvees: string[] = [];
+  while (reste.length > 0) {
+    if (reste.startsWith("-")) return null;
+    const match = SIGLES.find((sigle) => reste === sigle || reste.startsWith(`${sigle}-`));
+    if (!match) return null;
+    const libelle = SEGMENTS[match];
+    if (!libelle || trouvees.includes(libelle)) return null;
+    trouvees.push(libelle);
+    reste = reste.slice(match.length);
+    if (reste.startsWith("-")) {
+      reste = reste.slice(1);
+      if (!reste) return null;
+    }
+  }
+  if (trouvees.length < 2) return null;
+  return trouvees;
+}
+
+/** Une graphie par filière simple, en ordre alphabétique français. */
 export function filieresAffichees(filieres: readonly string[]): string[] {
-  return [...new Set(filieres.map((nom) => libelleFiliere(nom)))].sort((a, b) =>
-    a.localeCompare(b, "fr"),
-  );
+  const vues = new Set<string>();
+  for (const nom of filieres) {
+    const parties = partiesSimples(nom);
+    if (parties) {
+      for (const libelle of parties) vues.add(libelle);
+    } else {
+      vues.add(libelleFiliere(nom));
+    }
+  }
+  return [...vues].sort((a, b) => a.localeCompare(b, "fr"));
 }

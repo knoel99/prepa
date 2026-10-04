@@ -51,6 +51,9 @@ export interface EpreuveDetail extends EpreuveList {
   sujet_markdown: string | null;
   rapport_markdown: string | null;
   copie_markdown: string | null;
+  /** Clé unique du PDF quand plusieurs filières partagent le fichier. */
+  cle_sujet_pdf?: string | null;
+  cle_rapport_pdf?: string | null;
 }
 
 export interface Paginated<T> {

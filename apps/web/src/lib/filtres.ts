@@ -1,5 +1,5 @@
 import { banquesAffichees, libelleBanque } from "./banques.ts";
-import { filieresAffichees, libelleFiliere } from "./filieres.ts";
+import { filieresAffichees, libelleFiliere, partiesSimples } from "./filieres.ts";
 import type { EpreuveList } from "./types";
 
 /** Année de l'accueil quand l'adresse n'en donne pas. */
@@ -399,8 +399,8 @@ function respecteConcours(stockee: string, demandees: readonly string[]): boolea
 
 function respecteFiliere(stockee: string, demandees: readonly string[]): boolean {
   if (demandees.length === 0) return true;
-  const libelle = libelleFiliere(stockee);
-  return demandees.some((demande) => libelleFiliere(demande) === libelle);
+  const presentes = partiesSimples(stockee) ?? [libelleFiliere(stockee)];
+  return demandees.some((demande) => presentes.includes(libelleFiliere(demande)));
 }
 
 function respecte(valeur: string, demandees: readonly string[], mode: "exact" | "contient"): boolean {

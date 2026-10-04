@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { ApiException, detailEpreuve, listerEpreuvesToutes } from "@/lib/api";
+import { hrefAliasEpreuve } from "@/lib/adresseEpreuve";
 import { libelleBanque } from "@/lib/banques";
 import { libelleFiliere } from "@/lib/filieres";
 import { voisinesDansLaFamille } from "@/lib/groupesCatalogue";
@@ -67,7 +68,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const sp = await searchParams;
   try {
     const ep = await detailEpreuve(slug);
-    const ref = referencementEpreuve(slug, premierParam(sp.doc), dispoDe(ep));
+    const ref = referencementEpreuve(ep.slug, premierParam(sp.doc), dispoDe(ep));
     return metaPage({
       titre: titreEpreuve(ep),
       description: descriptionEpreuve(ep),
@@ -95,6 +96,8 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
     else throw error;
   }
   if (!ep) notFound();
+  const alias = hrefAliasEpreuve(slug, ep.slug, sp);
+  if (alias) redirect(alias);
 
   const ref = referencementEpreuve(ep.slug, doc, dispoDe(ep));
   const texteStocke = texteActif(ep, ref.actif);
@@ -129,6 +132,8 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
         slug={ep.slug}
         sujetUrl={ep.sujet_url}
         rapportUrl={ep.rapport_url}
+        cleSujetPdf={ep.cle_sujet_pdf}
+        cleRapportPdf={ep.cle_rapport_pdf}
         copies={ep.copies}
         copiesCommentees={ep.copies_commentees}
         stock={stockDe(ep)}

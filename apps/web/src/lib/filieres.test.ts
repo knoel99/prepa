@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { filieresAffichees, libelleFiliere } from "./filieres.ts";
+import { filieresAffichees, libelleFiliere, partiesSimples } from "./filieres.ts";
 import { titreEpreuve } from "./seo.ts";
 
 describe("graphie des filières", () => {
@@ -26,11 +26,21 @@ describe("graphie des filières", () => {
     }
   });
 
-  it("garde les listes comme des filières distinctes", () => {
+  it("affiche les listes comme des filières simples, une par sigle", () => {
     assert.equal(libelleFiliere("mp-mpi"), "MP-MPI");
     assert.equal(libelleFiliere("MP-PC-PSI"), "MP-PC-PSI");
-    assert.equal(libelleFiliere("mp-mpi-pc-psi"), "MP-MPI-PC-PSI");
-    assert.equal(libelleFiliere("mp-mpi-pc-psi-tpc-tsi"), "MP-MPI-PC-PSI-TPC-TSI");
+    assert.deepEqual(partiesSimples("mp-mpi"), ["MP", "MPI"]);
+    assert.deepEqual(partiesSimples("MP-PC-PSI"), ["MP", "PC", "PSI"]);
+    assert.deepEqual(partiesSimples("mp-mpi-pc-psi-tpc-tsi"), [
+      "MP",
+      "MPI",
+      "PC",
+      "PSI",
+      "TPC",
+      "TSI",
+    ]);
+    assert.equal(partiesSimples("mp"), null);
+    assert.equal(partiesSimples("mp-info"), null);
     const liste = filieresAffichees([
       "mp",
       "MP",
@@ -39,15 +49,30 @@ describe("graphie des filières", () => {
       "mp-pc-psi",
       "mp-mpi-pc-psi",
       "mp-mpi-pc-psi-tpc-tsi",
+      "pc",
+      "psi",
+      "pt",
+      "tsi",
+      "tpc",
+      "tb",
+      "ats",
+      "bcpst",
+      "ecg",
     ]);
     assert.deepEqual(liste, [
+      "ATS",
+      "BCPST",
+      "ECG",
       "MP",
-      "MP-MPI",
-      "MP-MPI-PC-PSI",
-      "MP-MPI-PC-PSI-TPC-TSI",
-      "MP-PC-PSI",
       "MPI",
+      "PC",
+      "PSI",
+      "PT",
+      "TB",
+      "TPC",
+      "TSI",
     ]);
+    assert.equal(liste.includes("MP-MPI"), false);
     assert.equal(liste.includes("X-ENS"), false);
   });
 
