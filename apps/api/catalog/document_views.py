@@ -2,6 +2,7 @@
 
 Ne remplace pas les routes d'épreuve : sujet/rapport restent des redirections
 vers la banque, et le Markdown des copies publiées reste `GeneratedCopy.contenu`.
+Seules les clés de l'arbre publié (annales, copies, programmes) sont lues.
 """
 
 from __future__ import annotations
@@ -19,8 +20,8 @@ from .document_store import (
     DocumentIntrouvable,
     StockageIndisponible,
     content_type_pour,
+    exiger_cle_publiee,
     get_document_store,
-    normaliser_cle,
 )
 
 logger = logging.getLogger(__name__)
@@ -119,12 +120,12 @@ def _servir_markdown(request, store, cle: str, fmt: str):
 
 @require_GET
 def document_contenu(request, cle: str):
-    """Sert une clé du store. 404 unique pour clé interdite et objet absent."""
+    """Sert une clé de l'arbre publié. 404 unique pour clé interdite et objet absent."""
     fmt = (request.GET.get("format") or "").strip().lower()
     if fmt not in _FORMATS:
         return _erreur(400, "format inconnu")
     try:
-        cle_ok = normaliser_cle(cle)
+        cle_ok = exiger_cle_publiee(cle)
         store = get_document_store()
         if content_type_pour(cle_ok) == "application/pdf":
             return _servir_pdf(request, store, cle_ok, fmt)
