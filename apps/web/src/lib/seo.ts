@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { libelleBanque } from "./banques";
 import { ongletActif, type Onglet } from "./onglets";
 import type { EpreuveList } from "./types";
 
@@ -27,7 +28,7 @@ export function titreEpreuve(ep: {
   matiere: string;
   annee: number;
 }): string {
-  return `${ep.concours} ${ep.filiere} ${ep.matiere} ${ep.annee}`;
+  return `${libelleBanque(ep.concours)} ${ep.filiere} ${ep.matiere} ${ep.annee}`;
 }
 
 export function descriptionEpreuve(ep: {

@@ -3,9 +3,10 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
+import { libelleBanque } from "@/lib/banques";
 import {
   casesDuPanneau,
-  estCatalogueEntier,
+  estVueDefaut,
   hrefFiltres,
   retirerTag,
   tagsActifs,
@@ -23,6 +24,20 @@ type Props = {
   /** Nombre d'épreuves de la vue courante, affiché à droite des pastilles. */
   nombre: number;
 };
+
+/** Le panneau concours parle en libellés, pas en segments stockés. */
+function valeursAffichees(cle: CleFiltre, valeurs: readonly string[]): string[] {
+  if (cle !== "concours") return [...valeurs];
+  const vus = new Set<string>();
+  const sortie: string[] = [];
+  for (const valeur of valeurs) {
+    const libelle = libelleBanque(valeur);
+    if (vus.has(libelle)) continue;
+    vus.add(libelle);
+    sortie.push(libelle);
+  }
+  return sortie;
+}
 
 const ZONES: { cle: CleFiltre; label: string }[] = [
   { cle: "concours", label: "Concours" },
@@ -128,8 +143,9 @@ export function FiltresCatalogue({ options, etat, nombre }: Props) {
     const publiees = publieesDe(cle);
     const deja = new Set(publiees);
     const courant = cle === "annee" ? etatRef.current.annees : etatRef.current[cle];
-    setListe([...courant.filter((valeur) => !deja.has(valeur)), ...publiees]);
-    setCochees(casesDuPanneau(etatRef.current, cle, options.annees));
+    const courantAffiche = valeursAffichees(cle, courant);
+    setListe([...courantAffiche.filter((valeur) => !deja.has(valeur)), ...publiees]);
+    setCochees(valeursAffichees(cle, casesDuPanneau(etatRef.current, cle, options.annees)));
     setPanneau(cle);
   }
 
@@ -167,7 +183,7 @@ export function FiltresCatalogue({ options, etat, nombre }: Props) {
 
   const tags = tagsActifs(etat, options.annees);
   const montrerCorrige = options.avecCorrige || etat.corrige;
-  const montrerTout = !estCatalogueEntier(etat, options.annees);
+  const montrerTout = !estVueDefaut(etat);
   const zoneOuverte = ZONES.find((zoneFiltre) => zoneFiltre.cle === panneau);
 
   const compte =

@@ -52,15 +52,42 @@ describe("groupes du catalogue", () => {
     assert.deepEqual(
       groupes.map((groupe) => [groupe.famille, groupe.epreuves.length]),
       [
-        ["Centrale", 2],
         ["X-ENS", 3],
+        ["Centrale", 2],
         ["Démo", 1],
       ],
     );
     assert.deepEqual(
-      groupes[1]?.epreuves.map((ep) => `${ep.annee} ${ep.matiere}`),
+      groupes[0]?.epreuves.map((ep) => `${ep.annee} ${ep.matiere}`),
       ["2026 Maths A", "2024 Maths A", "2024 Physique"],
     );
+  });
+
+  it("regroupe x, x-ens et X-ENS, puis Mines-Ponts, Centrale-Supélec, le reste", () => {
+    const groupes = grouperParFamille([
+      epreuve("ccinp", "Maths", 2026),
+      epreuve("centrale-supelec", "Maths", 2026),
+      epreuve("x", "Physique", 2026),
+      epreuve("Démo", "Maths A", 2024),
+      epreuve("mines-ponts", "Chimie", 2026),
+      epreuve("x-ens", "Informatique", 2026),
+      epreuve("X-ENS", "Maths A", 2026),
+      epreuve("agro-veto", "Biologie", 2026),
+    ]);
+    assert.deepEqual(
+      groupes.map((groupe) => [groupe.famille, groupe.epreuves.length]),
+      [
+        ["X-ENS", 3],
+        ["Mines-Ponts", 1],
+        ["Centrale-Supélec", 1],
+        ["agro-veto", 1],
+        ["ccinp", 1],
+        ["Démo", 1],
+      ],
+    );
+    const milieu = voisinesDansLaFamille(groupes[0]?.epreuves ?? [], "X-ENS-MP-Maths A-2026");
+    assert.equal(milieu.precedente?.concours, "x-ens");
+    assert.equal(milieu.suivante?.concours, "x");
   });
 
   it("passe à l'épreuve précédente ou suivante de la même famille", () => {
@@ -126,11 +153,11 @@ describe("annuaire entier", () => {
     assert.deepEqual(
       annuaire.familles.map((groupe) => [groupe.famille, groupe.epreuves.map((ep) => ep.slug)]),
       [
-        ["Centrale", ["Centrale-PC-Maths B-2026", "Centrale-MP-Maths A-2025"]],
         [
           "X-ENS",
           ["X-ENS-MP-Maths A-2026", "X-ENS-MP-Maths A-2024", "X-ENS-MP-Physique-2024"],
         ],
+        ["Centrale", ["Centrale-PC-Maths B-2026", "Centrale-MP-Maths A-2025"]],
         ["Démo", ["Démo-MP-Maths A-2024"]],
       ],
     );

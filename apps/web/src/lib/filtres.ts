@@ -1,4 +1,8 @@
+import { banquesAffichees, libelleBanque } from "./banques.ts";
 import type { EpreuveList } from "./types";
+
+/** Année de l'accueil quand l'adresse n'en donne pas. */
+export const ANNEE_DEFAUT = "2026";
 
 export type OptionsFiltres = {
   concours: string[];
@@ -11,12 +15,12 @@ export type OptionsFiltres = {
 
 export type CleFiltre = "concours" | "filiere" | "matiere" | "annee";
 
-/** État d'adresse des filtres. Les listes vides veulent dire « pas de contrainte ». */
+/** État d'adresse des filtres. Une liste vide n'ajoute pas de contrainte, sauf l'année : vide veut dire 2026. */
 export type EtatFiltres = {
   concours: string[];
   filiere: string[];
   matiere: string[];
-  /** Années explicites. Vide : l'annuaire entier, sans tag d'année. */
+  /** Années explicites. Vide : l'année 2026, sans tag. */
   annees: string[];
   q: string;
   corrige: boolean;
@@ -36,7 +40,7 @@ export type LectureFiltres = {
   matiere: string[];
   /**
    * Première année lue, ou chaîne vide.
-   * Le défaut d'accueil (aucun paramètre `annee`) s'appuie sur cette chaîne.
+   * Vide : l'accueil retient 2026 (`anneeRetenue`).
    * Toutes les valeurs répétées sont dans `annees`.
    */
   annee: string;
@@ -101,7 +105,7 @@ function avecValeurs(etat: EtatFiltres, cle: CleFiltre, valeurs: string[]): Etat
 /** Options des zones de filtre, dérivées des épreuves réellement publiées. */
 export function optionsFiltres(epreuves: EpreuveList[]): OptionsFiltres {
   return {
-    concours: uniquesTries(epreuves.map((ep) => ep.concours)),
+    concours: banquesAffichees(epreuves.map((ep) => ep.concours)),
     filieres: uniquesTries(epreuves.map((ep) => ep.filiere)),
     matieres: uniquesTries(epreuves.map((ep) => ep.matiere)),
     annees: [...new Set(epreuves.map((ep) => ep.annee))].sort((a, b) => b - a),
@@ -111,21 +115,24 @@ export function optionsFiltres(epreuves: EpreuveList[]): OptionsFiltres {
 
 /**
  * Année écrite dans l'adresse.
- * Sans année, l'annuaire entier : on n'impose pas la plus récente.
- * Une année déjà présente est conservée, même si elle est illisible.
+ * Sans année, 2026. Une année déjà présente est conservée, même si elle est illisible.
  */
 export function anneeRetenue(demandee: string): string {
-  return demandee;
+  return demandee === "" ? ANNEE_DEFAUT : demandee;
 }
 
 /**
  * Année envoyée à une liste quand l'adresse n'en répète pas plusieurs.
- * Sans année, pas de filtre. Une année illisible ne devient pas « toutes ».
+ * Sans année, 2026. Une année illisible ne devient pas ce défaut.
  */
 export function anneePourListe(anneeUrl: string, anneeInvalide: boolean): string | undefined {
   if (anneeInvalide) return undefined;
-  const retenue = anneeRetenue(anneeUrl);
-  return retenue === "" ? undefined : retenue;
+  return anneeRetenue(anneeUrl);
+}
+
+/** Vrai pour l'accueil : aucune année, ou seulement 2026. */
+export function anneeEstDefaut(annees: readonly string[]): boolean {
+  return annees.length === 0 || (annees.length === 1 && annees[0] === ANNEE_DEFAUT);
 }
 
 /** Lit la query string de l'accueil. Seul `corrige=1` active le filtre corrigé. */
@@ -207,7 +214,19 @@ export function estCatalogueEntier(
     etat.matiere.length === 0 &&
     etat.q === "" &&
     !etat.corrige &&
-    (etat.annees.length === 0 || couvreToutesLesAnnees(etat.annees, anneesPubliees))
+    couvreToutesLesAnnees(etat.annees, anneesPubliees)
+  );
+}
+
+/** Accueil : aucun autre filtre, et l'année 2026 (implicite ou écrite). */
+export function estVueDefaut(etat: EtatFiltres): boolean {
+  return (
+    etat.concours.length === 0 &&
+    etat.filiere.length === 0 &&
+    etat.matiere.length === 0 &&
+    etat.q === "" &&
+    !etat.corrige &&
+    anneeEstDefaut(etat.annees)
   );
 }
 
@@ -217,13 +236,20 @@ function comparerAnnee(a: string, b: string): number {
   return nb - na || a.localeCompare(b, "fr");
 }
 
-/** Tags de la ligne. L'année par défaut, et le catalogue entier, n'en posent pas. */
+/** Tags de la ligne. L'année 2026, et le catalogue entier, n'en posent pas. */
 export function tagsActifs(etat: EtatFiltres, anneesPubliees: readonly number[]): TagFiltre[] {
   const tags: TagFiltre[] = [];
-  for (const cle of ["concours", "filiere", "matiere"] as const) {
+  const banquesVues = new Set<string>();
+  for (const valeur of etat.concours) {
+    const libelle = libelleBanque(valeur);
+    if (banquesVues.has(libelle)) continue;
+    banquesVues.add(libelle);
+    tags.push({ cle: "concours", valeur, libelle });
+  }
+  for (const cle of ["filiere", "matiere"] as const) {
     for (const valeur of etat[cle]) tags.push({ cle, valeur, libelle: valeur });
   }
-  if (!couvreToutesLesAnnees(etat.annees, anneesPubliees)) {
+  if (!anneeEstDefaut(etat.annees) && !couvreToutesLesAnnees(etat.annees, anneesPubliees)) {
     for (const valeur of [...etat.annees].sort(comparerAnnee)) {
       tags.push({ cle: "annee", valeur, libelle: valeur });
     }
@@ -237,6 +263,13 @@ export function tagsActifs(etat: EtatFiltres, anneesPubliees: readonly number[])
 export function retirerTag(etat: EtatFiltres, tag: Pick<TagFiltre, "cle" | "valeur">): EtatFiltres {
   if (tag.cle === "q") return { ...etat, q: "" };
   if (tag.cle === "corrige") return { ...etat, corrige: false };
+  if (tag.cle === "concours") {
+    const libelle = libelleBanque(tag.valeur);
+    return {
+      ...etat,
+      concours: etat.concours.filter((valeur) => libelleBanque(valeur) !== libelle),
+    };
+  }
   return avecValeurs(
     etat,
     tag.cle,
@@ -246,7 +279,7 @@ export function retirerTag(etat: EtatFiltres, tag: Pick<TagFiltre, "cle" | "vale
 
 /**
  * Vide concours, filière, matière, recherche, corrigé et année.
- * L'adresse nue est l'annuaire entier, pas une seule année.
+ * L'adresse nue ouvre 2026.
  */
 export function toutSupprimer(): EtatFiltres {
   return {
@@ -261,8 +294,9 @@ export function toutSupprimer(): EtatFiltres {
 
 /**
  * Cases cochées à l'ouverture du panneau.
- * Sans année dans l'adresse, toutes les années publiées sont cochées :
- * elles décrivent l'annuaire, et les valider ne pose pas de tag.
+ * Sans année, ou avec seulement 2026, seule 2026 est cochée.
+ * Toutes les années publiées écrites dans l'adresse restent cochées :
+ * les valider ne pose pas de tag et ouvre l'annuaire entier.
  */
 export function casesDuPanneau(
   etat: EtatFiltres,
@@ -270,7 +304,8 @@ export function casesDuPanneau(
   anneesPubliees: readonly number[],
 ): string[] {
   if (cle !== "annee") return [...etat[cle]];
-  if (etat.annees.length === 0 || couvreToutesLesAnnees(etat.annees, anneesPubliees)) {
+  if (anneeEstDefaut(etat.annees)) return [ANNEE_DEFAUT];
+  if (couvreToutesLesAnnees(etat.annees, anneesPubliees)) {
     return anneesPubliees.map((annee) => String(annee));
   }
   return [...etat.annees];
@@ -278,8 +313,9 @@ export function casesDuPanneau(
 
 /**
  * Valide le panneau. Aucune case : on retire les tags de ce filtre.
- * Pour l'année, aucune case ou toutes les années publiées reviennent
- * à l'annuaire entier. Une sélection plus étroite réduit la liste.
+ * Pour l'année, aucune case ou seulement 2026 reviennent à l'accueil.
+ * Toutes les années publiées restent écrites : c'est l'annuaire entier.
+ * Une sélection plus étroite réduit la liste.
  */
 export function validerPanneau(
   etat: EtatFiltres,
@@ -288,8 +324,14 @@ export function validerPanneau(
   anneesPubliees: readonly number[],
 ): EtatFiltres {
   const valeurs = uniques(cochees);
-  if (cle === "annee" && (valeurs.length === 0 || couvreToutesLesAnnees(valeurs, anneesPubliees))) {
+  if (
+    cle === "annee" &&
+    (valeurs.length === 0 || (valeurs.length === 1 && valeurs[0] === ANNEE_DEFAUT))
+  ) {
     return { ...etat, annees: [] };
+  }
+  if (cle === "annee" && couvreToutesLesAnnees(valeurs, anneesPubliees)) {
+    return { ...etat, annees: anneesPubliees.map((annee) => String(annee)) };
   }
   return avecValeurs(etat, cle, valeurs);
 }
@@ -310,6 +352,12 @@ export function hrefFiltres(etat: EtatFiltres): string {
   return serie ? `/?${serie}` : "/";
 }
 
+function respecteConcours(stockee: string, demandees: readonly string[]): boolean {
+  if (demandees.length === 0) return true;
+  const libelle = libelleBanque(stockee);
+  return demandees.some((demande) => libelleBanque(demande) === libelle);
+}
+
 function respecte(valeur: string, demandees: readonly string[], mode: "exact" | "contient"): boolean {
   if (demandees.length === 0) return true;
   return demandees.some((demande) =>
@@ -318,19 +366,23 @@ function respecte(valeur: string, demandees: readonly string[], mode: "exact" | 
 }
 
 function correspondRecherche(ep: EpreuveList, q: string): boolean {
-  if (contient(ep.matiere, q) || contient(ep.concours, q)) return true;
+  if (contient(ep.matiere, q) || contient(ep.concours, q) || contient(libelleBanque(ep.concours), q)) {
+    return true;
+  }
   return /^\d+$/.test(q) && ep.annee === Number(q);
 }
 
 /**
  * Années qui restreignent la liste.
  * `null` : toutes les années publiées (pas de contrainte).
+ * Sans année, ou avec seulement 2026 : cette année-là.
  */
 function contrainteAnnee(
   demandees: readonly string[],
   publiees: readonly number[],
 ): readonly string[] | null {
-  if (demandees.length === 0 || couvreToutesLesAnnees(demandees, publiees)) return null;
+  if (anneeEstDefaut(demandees)) return [ANNEE_DEFAUT];
+  if (couvreToutesLesAnnees(demandees, publiees)) return null;
   return demandees;
 }
 
@@ -347,7 +399,7 @@ export function filtrerCatalogue(
   const annees = contrainteAnnee(etat.annees, anneesPubliees);
   return epreuves.filter((ep) => {
     if (annees && !annees.includes(String(ep.annee))) return false;
-    if (!respecte(ep.concours, etat.concours, "exact")) return false;
+    if (!respecteConcours(ep.concours, etat.concours)) return false;
     if (!respecte(ep.filiere, etat.filiere, "exact")) return false;
     if (!respecte(ep.matiere, etat.matiere, "contient")) return false;
     if (etat.corrige && !ep.has_corrige) return false;

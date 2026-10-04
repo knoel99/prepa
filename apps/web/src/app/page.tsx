@@ -70,7 +70,7 @@ export default async function Accueil({
   };
   let horsLigne = false;
   try {
-    // L'annuaire est le catalogue entier. Une année dans l'adresse le réduit.
+    // Sans année dans l'adresse, la liste est celle de 2026.
     const stock = await listerCatalogueComplet();
     stockCount = stock.count;
     options = optionsFiltres(stock.epreuves);
