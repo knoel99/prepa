@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useId, useState } from "react";
 
 import { etiquetteCopieCommentee } from "@/lib/copiesAffichage";
+import { libelleFiliere } from "@/lib/filieres";
 import {
   familleOuverte,
   grouperParFamille,
@@ -12,12 +13,15 @@ import {
 import type { EpreuveList } from "@/lib/types";
 
 /**
- * Matière et Année restent à gauche : elles tiennent dans une largeur fixe.
- * Sujet, Rapport et Copie commentée ne sont pas figés, pour garder leur largeur.
+ * Filière reste à gauche. Matière se fige aussi quand les deux colonnes
+ * tiennent dans le cadre (voir le conteneur `.catalogue`) ; sinon elle
+ * défile avec le reste. Année, Sujet, Rapport et Copie commentée gardent
+ * leur largeur.
  */
 const COLONNES = [
-  { id: "matiere", label: "Matière", classe: "catalogue__matiere", figee: true },
-  { id: "annee", label: "Année", classe: "catalogue__annee", figee: true },
+  { id: "filiere", label: "Filière", classe: "catalogue__filiere", figee: true },
+  { id: "matiere", label: "Matière", classe: "catalogue__matiere", figee: false },
+  { id: "annee", label: "Année", classe: "catalogue__annee", figee: false },
   { id: "sujet", label: "Sujet", classe: "catalogue__sujet", figee: false },
   { id: "rapport", label: "Rapport", classe: "catalogue__rapport", figee: false },
   { id: "copie", label: "Copie commentée", classe: "catalogue__copie", figee: false },
@@ -74,9 +78,13 @@ function Chevron({ ouvert }: { ouvert: boolean }) {
 }
 
 function LigneEpreuve({ ep }: { ep: EpreuveList }) {
+  const filiere = libelleFiliere(ep.filiere);
   return (
     <tr className="catalogue__ligne">
-      <td className="catalogue__fige catalogue__matiere">
+      <td className="catalogue__fige catalogue__filiere" title={filiere}>
+        {filiere}
+      </td>
+      <td className="catalogue__matiere">
         <Link
           href={`/epreuves/${ep.slug}`}
           className="catalogue__matiere-lien font-medium text-[#0a0a0a] hover:underline"
@@ -85,7 +93,7 @@ function LigneEpreuve({ ep }: { ep: EpreuveList }) {
           {ep.matiere}
         </Link>
       </td>
-      <td className="catalogue__fige catalogue__annee">{ep.annee}</td>
+      <td className="catalogue__annee">{ep.annee}</td>
       <td className="catalogue__sujet">
         {sujetPresent(ep) ? <LienPiece href={`/epreuves/${ep.slug}?doc=sujet`} label="Sujet" /> : <Tiret />}
       </td>
@@ -235,11 +243,12 @@ function blocsAnnuaire(epreuves: EpreuveList[]): Bloc[] {
 
 /**
  * Annuaire groupé par banque affichée.
- * Le tableau est le même au téléphone et au bureau. Matière et année restent
- * visibles à gauche. Sujet, rapport et copie commentée gardent leur largeur
- * et se rejoignent en défilant. L'en-tête de colonnes reste visible au
- * défilement vertical. L'accueil (année 2026) ouvre une famille qui a une
- * copie commentée. L'annuaire entier pose les surbrillances puis replie les concours.
+ * Le tableau est le même au téléphone et au bureau. Filière reste visible.
+ * Matière se fige à côté quand les deux tiennent dans le cadre. Année, sujet,
+ * rapport et copie commentée gardent leur largeur et se rejoignent en
+ * défilant. L'en-tête de colonnes reste visible au défilement vertical.
+ * L'accueil (année 2026) ouvre une famille qui a une copie commentée.
+ * L'annuaire entier pose les surbrillances puis replie les concours.
  */
 export function TableauCatalogue({
   epreuves,

@@ -146,11 +146,15 @@ a {
 
 /*
  * Catalogue : un seul tableau, au téléphone comme au bureau.
- * Matière et année sont figées, dans une largeur qui reste lisible.
- * Sujet, rapport et copie commentée ne sont pas figés : leur largeur
+ * Filière est figée. Matière se fige à sa droite quand les deux colonnes
+ * tiennent dans le cadre ; en dessous, seule Filière reste en place.
+ * Année, sujet, rapport et copie commentée ne sont pas figés : leur largeur
  * minimale tient le libellé, le défilement horizontal les rejoint entières.
  */
 .catalogue {
+  container: catalogue / inline-size;
+  /* 12rem couvre MP-MPI-PC-PSI-TPC-TSI, padding compris. */
+  --cat-filiere: 12rem;
   --cat-matiere: 148px;
   --cat-annee: 56px;
   --cat-sujet: 72px;
@@ -162,7 +166,8 @@ a {
 .catalogue__table {
   width: 100%;
   min-width: calc(
-    var(--cat-matiere) + var(--cat-annee) + var(--cat-sujet) + var(--cat-rapport) + var(--cat-copie)
+    var(--cat-filiere) + var(--cat-matiere) + var(--cat-annee) + var(--cat-sujet) + var(--cat-rapport) +
+      var(--cat-copie)
   );
   border-collapse: separate;
   border-spacing: 0;
@@ -179,6 +184,13 @@ a {
   vertical-align: middle;
   border-bottom: 1px solid #ededed;
   background-clip: padding-box;
+}
+
+col.catalogue__filiere,
+.catalogue__filiere {
+  width: var(--cat-filiere);
+  min-width: var(--cat-filiere);
+  max-width: var(--cat-filiere);
 }
 
 col.catalogue__matiere,
@@ -220,14 +232,15 @@ col.catalogue__copie,
   white-space: nowrap;
 }
 
-.catalogue__matiere {
+.catalogue__filiere {
   left: 0;
   overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 1px 0 0 #ededed;
 }
 
-.catalogue__annee {
-  left: var(--cat-matiere);
-  box-shadow: 1px 0 0 #ededed;
+.catalogue__matiere {
+  overflow: hidden;
 }
 
 .catalogue__matiere-lien {
@@ -262,8 +275,41 @@ col.catalogue__copie,
   z-index: 4;
 }
 
-.catalogue__entete.catalogue__annee {
+.catalogue__entete.catalogue__filiere {
   box-shadow: 1px 0 0 #ededed, 0 1px 0 #ededed;
+}
+
+/*
+ * Les deux premières colonnes tiennent : Matière se fige, le trait passe sur elle.
+ * La condition ne peut pas lire --cat-filiere / --cat-matiere : elles sont
+ * déclarées sur le conteneur lui-même, hors de portée de la requête.
+ * 12rem + 148px, les mêmes largeurs que ces deux variables.
+ */
+@container catalogue (min-width: calc(12rem + 148px)) {
+  .catalogue__filiere {
+    box-shadow: none;
+  }
+
+  .catalogue__entete.catalogue__filiere {
+    box-shadow: 0 1px 0 #ededed;
+  }
+
+  .catalogue__matiere {
+    position: sticky;
+    left: var(--cat-filiere);
+    z-index: 1;
+    background-color: #fff;
+    box-shadow: 1px 0 0 #ededed;
+  }
+
+  .catalogue__entete.catalogue__matiere {
+    z-index: 4;
+    box-shadow: 1px 0 0 #ededed, 0 1px 0 #ededed;
+  }
+
+  .catalogue__ligne:hover > .catalogue__matiere {
+    background-color: #efefef;
+  }
 }
 
 .catalogue__copie {
