@@ -21,7 +21,11 @@ class _VarianteDetailSerializer(_VarianteListeSerializer):
 
 
 class CopieDetailSerializer(serializers.ModelSerializer):
-    """Copie complète (contenu Markdown + audit) — pour la page d'une épreuve."""
+    """Copie publiée (contenu Markdown + audit) — pour la page d'une épreuve.
+
+    Le JSON `meta` (jetons, effort, noms de fichiers du run) reste en base et
+    dans l'admin. Il ne part pas sur le catalogue public.
+    """
 
     type = serializers.CharField(read_only=True)
 
@@ -37,7 +41,6 @@ class CopieDetailSerializer(serializers.ModelSerializer):
             "cout_usd",
             "contenu",
             "analyse",
-            "meta",
         )
 
 
