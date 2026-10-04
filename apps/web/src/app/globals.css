@@ -145,21 +145,25 @@ a {
 }
 
 /*
- * Catalogue : un seul tableau. Les quatre premières colonnes restent dans
- * le cadre pendant le défilement horizontal. Largeurs figées pour que,
- * vers 390 px, titres et cellules tiennent sans être coupés.
+ * Catalogue : un seul tableau, au téléphone comme au bureau.
+ * Matière et année sont figées, dans une largeur qui reste lisible.
+ * Sujet, rapport et copie commentée ne sont pas figés : leur largeur
+ * minimale tient le libellé, le défilement horizontal les rejoint entières.
  */
 .catalogue {
-  --cat-annee: 50px;
-  --cat-sujet: 52px;
-  --cat-rapport: 66px;
-  --cat-copie: 154px;
+  --cat-matiere: 148px;
+  --cat-annee: 56px;
+  --cat-sujet: 72px;
+  --cat-rapport: 84px;
+  --cat-copie: 168px;
   overscroll-behavior-x: contain;
 }
 
 .catalogue__table {
   width: 100%;
-  min-width: 46rem;
+  min-width: calc(
+    var(--cat-matiere) + var(--cat-annee) + var(--cat-sujet) + var(--cat-rapport) + var(--cat-copie)
+  );
   border-collapse: separate;
   border-spacing: 0;
   table-layout: fixed;
@@ -177,6 +181,13 @@ a {
   background-clip: padding-box;
 }
 
+col.catalogue__matiere,
+.catalogue__matiere {
+  width: var(--cat-matiere);
+  min-width: var(--cat-matiere);
+  max-width: var(--cat-matiere);
+}
+
 col.catalogue__annee,
 .catalogue__annee {
   width: var(--cat-annee);
@@ -188,21 +199,18 @@ col.catalogue__sujet,
 .catalogue__sujet {
   width: var(--cat-sujet);
   min-width: var(--cat-sujet);
-  max-width: var(--cat-sujet);
 }
 
 col.catalogue__rapport,
 .catalogue__rapport {
   width: var(--cat-rapport);
   min-width: var(--cat-rapport);
-  max-width: var(--cat-rapport);
 }
 
 col.catalogue__copie,
 .catalogue__copie {
-  width: var(--cat-copie);
+  width: auto;
   min-width: var(--cat-copie);
-  max-width: var(--cat-copie);
 }
 
 .catalogue__fige {
@@ -212,21 +220,27 @@ col.catalogue__copie,
   white-space: nowrap;
 }
 
-.catalogue__annee {
+.catalogue__matiere {
   left: 0;
+  overflow: hidden;
 }
 
-.catalogue__sujet {
-  left: var(--cat-annee);
-}
-
-.catalogue__rapport {
-  left: calc(var(--cat-annee) + var(--cat-sujet));
-}
-
-.catalogue__copie {
-  left: calc(var(--cat-annee) + var(--cat-sujet) + var(--cat-rapport));
+.catalogue__annee {
+  left: var(--cat-matiere);
   box-shadow: 1px 0 0 #ededed;
+}
+
+.catalogue__matiere-lien {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.catalogue__sujet,
+.catalogue__rapport,
+.catalogue__copie {
+  white-space: nowrap;
 }
 
 .catalogue__entete {
@@ -248,12 +262,11 @@ col.catalogue__copie,
   z-index: 4;
 }
 
-.catalogue__entete.catalogue__copie {
+.catalogue__entete.catalogue__annee {
   box-shadow: 1px 0 0 #ededed, 0 1px 0 #ededed;
 }
 
-.catalogue__epreuve {
-  white-space: nowrap;
+.catalogue__copie {
   padding-right: 1rem;
 }
 

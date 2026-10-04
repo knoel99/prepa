@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useId, useState } from "react";
 
-import { libelleBanque } from "@/lib/banques";
 import { etiquetteCopieCommentee } from "@/lib/copiesAffichage";
 import {
   familleOuverte,
@@ -13,15 +12,15 @@ import {
 import type { EpreuveList } from "@/lib/types";
 
 /**
- * Année, Sujet, Rapport et Copie commentée restent à gauche.
- * Épreuve défile horizontalement.
+ * Matière et Année restent à gauche : elles tiennent dans une largeur fixe.
+ * Sujet, Rapport et Copie commentée ne sont pas figés, pour garder leur largeur.
  */
 const COLONNES = [
-  { id: "annee", label: "Année", figee: "catalogue__annee" },
-  { id: "sujet", label: "Sujet", figee: "catalogue__sujet" },
-  { id: "rapport", label: "Rapport", figee: "catalogue__rapport" },
-  { id: "copie", label: "Copie commentée", figee: "catalogue__copie" },
-  { id: "epreuve", label: "Épreuve", figee: "" },
+  { id: "matiere", label: "Matière", classe: "catalogue__matiere", figee: true },
+  { id: "annee", label: "Année", classe: "catalogue__annee", figee: true },
+  { id: "sujet", label: "Sujet", classe: "catalogue__sujet", figee: false },
+  { id: "rapport", label: "Rapport", classe: "catalogue__rapport", figee: false },
+  { id: "copie", label: "Copie commentée", classe: "catalogue__copie", figee: false },
 ] as const;
 
 function sujetPresent(ep: EpreuveList): boolean {
@@ -77,27 +76,28 @@ function Chevron({ ouvert }: { ouvert: boolean }) {
 function LigneEpreuve({ ep }: { ep: EpreuveList }) {
   return (
     <tr className="catalogue__ligne">
+      <td className="catalogue__fige catalogue__matiere">
+        <Link
+          href={`/epreuves/${ep.slug}`}
+          className="catalogue__matiere-lien font-medium text-[#0a0a0a] hover:underline"
+          title={ep.matiere}
+        >
+          {ep.matiere}
+        </Link>
+      </td>
       <td className="catalogue__fige catalogue__annee">{ep.annee}</td>
-      <td className="catalogue__fige catalogue__sujet">
+      <td className="catalogue__sujet">
         {sujetPresent(ep) ? <LienPiece href={`/epreuves/${ep.slug}?doc=sujet`} label="Sujet" /> : <Tiret />}
       </td>
-      <td className="catalogue__fige catalogue__rapport">
+      <td className="catalogue__rapport">
         {rapportPresent(ep) ? (
           <LienPiece href={`/epreuves/${ep.slug}?doc=rapport`} label="Rapport" />
         ) : (
           <Tiret />
         )}
       </td>
-      <td className="catalogue__fige catalogue__copie">
+      <td className="catalogue__copie">
         <CelluleCopie ep={ep} />
-      </td>
-      <td className="catalogue__epreuve">
-        <Link href={`/epreuves/${ep.slug}`} className="hover:underline">
-          <span className="font-medium text-[#0a0a0a]">{ep.matiere}</span>
-          <span className="ml-2 text-[#737373]">
-            {libelleBanque(ep.concours)} · {ep.filiere}
-          </span>
-        </Link>
       </td>
     </tr>
   );
@@ -161,11 +161,9 @@ function CadreCatalogue({ blocs }: { blocs: Bloc[] }) {
     <div className="catalogue h-full w-full max-w-full overflow-auto border border-[#ededed] bg-white sm:rounded-lg">
       <table className="catalogue__table" aria-label="Catalogue">
         <colgroup>
-          <col className="catalogue__annee" />
-          <col className="catalogue__sujet" />
-          <col className="catalogue__rapport" />
-          <col className="catalogue__copie" />
-          <col />
+          {COLONNES.map((colonne) => (
+            <col key={colonne.id} className={colonne.classe} />
+          ))}
         </colgroup>
         <thead>
           <tr>
@@ -175,8 +173,8 @@ function CadreCatalogue({ blocs }: { blocs: Bloc[] }) {
                 scope="col"
                 className={
                   colonne.figee
-                    ? `catalogue__entete catalogue__fige ${colonne.figee}`
-                    : "catalogue__entete catalogue__epreuve"
+                    ? `catalogue__entete catalogue__fige ${colonne.classe}`
+                    : `catalogue__entete ${colonne.classe}`
                 }
               >
                 {colonne.label}
@@ -237,11 +235,11 @@ function blocsAnnuaire(epreuves: EpreuveList[]): Bloc[] {
 
 /**
  * Annuaire groupé par banque affichée.
- * Le tableau est le même au téléphone et au bureau : année, sujet, rapport
- * et copie commentée restent visibles à gauche, le reste se rejoint en
- * défilant horizontalement. L'en-tête de colonnes reste visible au défilement
- * vertical. L'accueil (année 2026) ouvre une famille qui a une copie
- * commentée. L'annuaire entier pose les surbrillances puis replie les concours.
+ * Le tableau est le même au téléphone et au bureau. Matière et année restent
+ * visibles à gauche. Sujet, rapport et copie commentée gardent leur largeur
+ * et se rejoignent en défilant. L'en-tête de colonnes reste visible au
+ * défilement vertical. L'accueil (année 2026) ouvre une famille qui a une
+ * copie commentée. L'annuaire entier pose les surbrillances puis replie les concours.
  */
 export function TableauCatalogue({
   epreuves,

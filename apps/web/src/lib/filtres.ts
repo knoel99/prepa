@@ -1,4 +1,5 @@
 import { banquesAffichees, libelleBanque } from "./banques.ts";
+import { filieresAffichees, libelleFiliere } from "./filieres.ts";
 import type { EpreuveList } from "./types";
 
 /** Année de l'accueil quand l'adresse n'en donne pas. */
@@ -103,13 +104,39 @@ function avecValeurs(etat: EtatFiltres, cle: CleFiltre, valeurs: string[]): Etat
 }
 
 /** Options des zones de filtre, dérivées des épreuves réellement publiées. */
-export function optionsFiltres(epreuves: EpreuveList[]): OptionsFiltres {
+export function optionsFiltres(epreuves: readonly EpreuveList[]): OptionsFiltres {
   return {
     concours: banquesAffichees(epreuves.map((ep) => ep.concours)),
-    filieres: uniquesTries(epreuves.map((ep) => ep.filiere)),
+    filieres: filieresAffichees(epreuves.map((ep) => ep.filiere)),
     matieres: uniquesTries(epreuves.map((ep) => ep.matiere)),
     annees: [...new Set(epreuves.map((ep) => ep.annee))].sort((a, b) => b - a),
     avecCorrige: epreuves.some((ep) => ep.has_corrige),
+  };
+}
+
+/**
+ * Menus concours et filière, croisés.
+ * Choisir un concours ne propose que les filières de ce concours.
+ * Choisir une filière ne propose que les concours qui l'ont.
+ * L'année, la matière et le corrigé restent ceux du stock entier.
+ */
+export function optionsMenus(
+  epreuves: readonly EpreuveList[],
+  etat: EtatFiltres,
+): OptionsFiltres {
+  const toutes = optionsFiltres(epreuves);
+  return {
+    ...toutes,
+    concours: banquesAffichees(
+      epreuves
+        .filter((ep) => respecteFiliere(ep.filiere, etat.filiere))
+        .map((ep) => ep.concours),
+    ),
+    filieres: filieresAffichees(
+      epreuves
+        .filter((ep) => respecteConcours(ep.concours, etat.concours))
+        .map((ep) => ep.filiere),
+    ),
   };
 }
 
@@ -246,9 +273,14 @@ export function tagsActifs(etat: EtatFiltres, anneesPubliees: readonly number[])
     banquesVues.add(libelle);
     tags.push({ cle: "concours", valeur, libelle });
   }
-  for (const cle of ["filiere", "matiere"] as const) {
-    for (const valeur of etat[cle]) tags.push({ cle, valeur, libelle: valeur });
+  const filieresVues = new Set<string>();
+  for (const valeur of etat.filiere) {
+    const libelle = libelleFiliere(valeur);
+    if (filieresVues.has(libelle)) continue;
+    filieresVues.add(libelle);
+    tags.push({ cle: "filiere", valeur, libelle });
   }
+  for (const valeur of etat.matiere) tags.push({ cle: "matiere", valeur, libelle: valeur });
   if (!anneeEstDefaut(etat.annees) && !couvreToutesLesAnnees(etat.annees, anneesPubliees)) {
     for (const valeur of [...etat.annees].sort(comparerAnnee)) {
       tags.push({ cle: "annee", valeur, libelle: valeur });
@@ -268,6 +300,13 @@ export function retirerTag(etat: EtatFiltres, tag: Pick<TagFiltre, "cle" | "vale
     return {
       ...etat,
       concours: etat.concours.filter((valeur) => libelleBanque(valeur) !== libelle),
+    };
+  }
+  if (tag.cle === "filiere") {
+    const libelle = libelleFiliere(tag.valeur);
+    return {
+      ...etat,
+      filiere: etat.filiere.filter((valeur) => libelleFiliere(valeur) !== libelle),
     };
   }
   return avecValeurs(
@@ -358,6 +397,12 @@ function respecteConcours(stockee: string, demandees: readonly string[]): boolea
   return demandees.some((demande) => libelleBanque(demande) === libelle);
 }
 
+function respecteFiliere(stockee: string, demandees: readonly string[]): boolean {
+  if (demandees.length === 0) return true;
+  const libelle = libelleFiliere(stockee);
+  return demandees.some((demande) => libelleFiliere(demande) === libelle);
+}
+
 function respecte(valeur: string, demandees: readonly string[], mode: "exact" | "contient"): boolean {
   if (demandees.length === 0) return true;
   return demandees.some((demande) =>
@@ -400,7 +445,7 @@ export function filtrerCatalogue(
   return epreuves.filter((ep) => {
     if (annees && !annees.includes(String(ep.annee))) return false;
     if (!respecteConcours(ep.concours, etat.concours)) return false;
-    if (!respecte(ep.filiere, etat.filiere, "exact")) return false;
+    if (!respecteFiliere(ep.filiere, etat.filiere)) return false;
     if (!respecte(ep.matiere, etat.matiere, "contient")) return false;
     if (etat.corrige && !ep.has_corrige) return false;
     if (etat.q && !correspondRecherche(ep, etat.q)) return false;

@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { libelleBanque } from "@/lib/banques";
+import { libelleFiliere } from "@/lib/filieres";
 import {
   casesDuPanneau,
   estVueDefaut,
@@ -25,13 +26,19 @@ type Props = {
   nombre: number;
 };
 
-/** Le panneau concours parle en libellés, pas en segments stockés. */
+function libelleZone(cle: CleFiltre, valeur: string): string {
+  if (cle === "concours") return libelleBanque(valeur);
+  if (cle === "filiere") return libelleFiliere(valeur);
+  return valeur;
+}
+
+/** Les panneaux concours et filière parlent en libellés, pas en segments stockés. */
 function valeursAffichees(cle: CleFiltre, valeurs: readonly string[]): string[] {
-  if (cle !== "concours") return [...valeurs];
+  if (cle !== "concours" && cle !== "filiere") return [...valeurs];
   const vus = new Set<string>();
   const sortie: string[] = [];
   for (const valeur of valeurs) {
-    const libelle = libelleBanque(valeur);
+    const libelle = libelleZone(cle, valeur);
     if (vus.has(libelle)) continue;
     vus.add(libelle);
     sortie.push(libelle);

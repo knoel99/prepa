@@ -7,7 +7,7 @@ import {
   filtrerCatalogue,
   hrefFiltres,
   lireFiltres,
-  optionsFiltres,
+  optionsMenus,
   toutSupprimer,
   type OptionsFiltres,
 } from "@/lib/filtres";
@@ -73,7 +73,7 @@ export default async function Accueil({
     // Sans année dans l'adresse, la liste est celle de 2026.
     const stock = await listerCatalogueComplet();
     stockCount = stock.count;
-    options = optionsFiltres(stock.epreuves);
+    options = optionsMenus(stock.epreuves, etat);
     if (!lecture.anneeInvalide) {
       epreuves = trier(filtrerCatalogue(stock.epreuves, etat, options.annees));
       count = epreuves.length;

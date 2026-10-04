@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ApiException, detailEpreuve, listerEpreuvesToutes } from "@/lib/api";
 import { libelleBanque } from "@/lib/banques";
+import { libelleFiliere } from "@/lib/filieres";
 import { voisinesDansLaFamille } from "@/lib/groupesCatalogue";
 import { JsonLd } from "@/components/JsonLd";
 import { EpreuveTabs } from "@/components/EpreuveTabs";
@@ -119,7 +120,7 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
       </Link>
       <header className="mt-3">
         <p className="font-mono text-[10px] font-medium tracking-[0.12em] text-[#8a8a8a] uppercase">
-          {libelleBanque(ep.concours)} · {ep.filiere} · {ep.annee}
+          {libelleBanque(ep.concours)} · {libelleFiliere(ep.filiere)} · {ep.annee}
         </p>
         <h1 className="mt-1 text-[15px] font-medium tracking-tight">{ep.matiere}</h1>
       </header>
