@@ -12,7 +12,17 @@ import {
 } from "@/lib/groupesCatalogue";
 import type { EpreuveList } from "@/lib/types";
 
-const COLONNES = ["Épreuve", "Année", "Sujet", "Rapport", "Copie commentée"] as const;
+/**
+ * Année, Sujet, Rapport et Copie commentée restent à gauche.
+ * Épreuve défile horizontalement.
+ */
+const COLONNES = [
+  { id: "annee", label: "Année", figee: "catalogue__annee" },
+  { id: "sujet", label: "Sujet", figee: "catalogue__sujet" },
+  { id: "rapport", label: "Rapport", figee: "catalogue__rapport" },
+  { id: "copie", label: "Copie commentée", figee: "catalogue__copie" },
+  { id: "epreuve", label: "Épreuve", figee: "" },
+] as const;
 
 function sujetPresent(ep: EpreuveList): boolean {
   return Boolean(ep.sujet_url || ep.has_sujet || ep.has_sujet_markdown || ep.has_sujet_pdf);
@@ -26,18 +36,13 @@ function Tiret() {
   return <span className="text-[#c4c4c4]">—</span>;
 }
 
-function LienPiece({ href, label, classe = "" }: { href: string; label: string; classe?: string }) {
+function LienPiece({ href, label }: { href: string; label: string }) {
   return (
-    <Link
-      href={href}
-      className={`underline decoration-[#e0e0e0] underline-offset-2 hover:decoration-[#0a0a0a] ${classe}`}
-    >
+    <Link href={href} className="underline decoration-[#e0e0e0] underline-offset-2 hover:decoration-[#0a0a0a]">
       {label}
     </Link>
   );
 }
-
-const LIEN_TOUCHE = "inline-flex min-h-8 items-center";
 
 function CelluleCopie({ ep }: { ep: EpreuveList }) {
   const label = etiquetteCopieCommentee(ep);
@@ -71,28 +76,28 @@ function Chevron({ ouvert }: { ouvert: boolean }) {
 
 function LigneEpreuve({ ep }: { ep: EpreuveList }) {
   return (
-    <tr className="border-b border-[#ededed] bg-white last:border-b-0 hover:bg-[#efefef]">
-      <td className="px-3 py-2 pl-4 align-middle">
-        <Link href={`/epreuves/${ep.slug}`} className="hover:underline">
-          <span className="font-medium text-[#0a0a0a]">{ep.matiere}</span>
-          <span className="ml-2 text-[#737373]">
-            {libelleBanque(ep.concours)} · {ep.filiere}
-          </span>
-        </Link>
-      </td>
-      <td className="px-3 py-2 align-middle whitespace-nowrap text-[#0a0a0a] tabular-nums">{ep.annee}</td>
-      <td className="px-3 py-2 align-middle whitespace-nowrap">
+    <tr className="catalogue__ligne">
+      <td className="catalogue__fige catalogue__annee">{ep.annee}</td>
+      <td className="catalogue__fige catalogue__sujet">
         {sujetPresent(ep) ? <LienPiece href={`/epreuves/${ep.slug}?doc=sujet`} label="Sujet" /> : <Tiret />}
       </td>
-      <td className="px-3 py-2 align-middle whitespace-nowrap">
+      <td className="catalogue__fige catalogue__rapport">
         {rapportPresent(ep) ? (
           <LienPiece href={`/epreuves/${ep.slug}?doc=rapport`} label="Rapport" />
         ) : (
           <Tiret />
         )}
       </td>
-      <td className="px-3 py-2 pr-4 align-middle whitespace-nowrap">
+      <td className="catalogue__fige catalogue__copie">
         <CelluleCopie ep={ep} />
+      </td>
+      <td className="catalogue__epreuve">
+        <Link href={`/epreuves/${ep.slug}`} className="hover:underline">
+          <span className="font-medium text-[#0a0a0a]">{ep.matiere}</span>
+          <span className="ml-2 text-[#737373]">
+            {libelleBanque(ep.concours)} · {ep.filiere}
+          </span>
+        </Link>
       </td>
     </tr>
   );
@@ -114,100 +119,28 @@ function GroupeFamille({
   const nombre = epreuves.length;
   return (
     <tbody id={corps}>
-      <tr className={`border-b border-[#ededed] ${surbrillance ? "bg-[#eafaf0]" : "bg-[#fafafa]"}`}>
-        <th colSpan={COLONNES.length} scope="rowgroup" className="p-0 text-left font-normal">
+      <tr className={surbrillance ? "catalogue__groupe catalogue__groupe--vive" : "catalogue__groupe"}>
+        <th colSpan={COLONNES.length} scope="rowgroup" className="catalogue__groupe-cellule">
           <button
             type="button"
-            className={`flex w-full items-center gap-2 px-4 py-2 text-left text-[13px] font-medium ${
+            className={`flex w-full text-left text-[13px] font-medium ${
               surbrillance ? "text-[#168a49]" : "text-[#0a0a0a]"
             }`}
             aria-expanded={ouvert}
             aria-controls={corps}
             onClick={() => setOuvert((valeur) => !valeur)}
           >
-            <Chevron ouvert={ouvert} />
-            <span>{famille}</span>
-            <span className="font-mono text-[11px] font-normal text-[#8a8a8a] tabular-nums">{nombre}</span>
-            <span className="sr-only">{nombre === 1 ? "épreuve" : "épreuves"}</span>
+            <span className="catalogue__groupe-label">
+              <Chevron ouvert={ouvert} />
+              <span>{famille}</span>
+              <span className="font-mono text-[11px] font-normal text-[#8a8a8a] tabular-nums">{nombre}</span>
+              <span className="sr-only">{nombre === 1 ? "épreuve" : "épreuves"}</span>
+            </span>
           </button>
         </th>
       </tr>
       {ouvert ? epreuves.map((ep) => <LigneEpreuve key={ep.slug} ep={ep} />) : null}
     </tbody>
-  );
-}
-
-function LigneTelephone({ ep }: { ep: EpreuveList }) {
-  return (
-    <li className="border-b border-[#ededed] bg-white px-4 py-2 last:border-b-0">
-      <Link href={`/epreuves/${ep.slug}`} className="break-words hover:underline">
-        <span className="font-medium text-[#0a0a0a]">{ep.matiere}</span>
-      </Link>
-      <p className="mt-0.5 break-words text-[#737373]">
-        {libelleBanque(ep.concours)} · {ep.filiere} ·{" "}
-        <span className="text-[#0a0a0a] tabular-nums">{ep.annee}</span>
-      </p>
-      <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
-        {sujetPresent(ep) ? (
-          <LienPiece href={`/epreuves/${ep.slug}?doc=sujet`} label="Sujet" classe={LIEN_TOUCHE} />
-        ) : (
-          <Tiret />
-        )}
-        {rapportPresent(ep) ? (
-          <LienPiece
-            href={`/epreuves/${ep.slug}?doc=rapport`}
-            label="Rapport"
-            classe={LIEN_TOUCHE}
-          />
-        ) : (
-          <Tiret />
-        )}
-        <CelluleCopie ep={ep} />
-      </div>
-    </li>
-  );
-}
-
-function GroupeTelephone({
-  famille,
-  epreuves,
-  ouvertParDefaut,
-  surbrillance = false,
-}: {
-  famille: string;
-  epreuves: EpreuveList[];
-  ouvertParDefaut: boolean;
-  surbrillance?: boolean;
-}) {
-  const [ouvert, setOuvert] = useState(ouvertParDefaut);
-  const corps = useId();
-  const nombre = epreuves.length;
-  return (
-    <section className="border-b border-[#ededed] last:border-b-0">
-      <h2 className="m-0">
-        <button
-          type="button"
-          className={`flex w-full items-center gap-2 px-4 py-2 text-left text-[13px] font-medium ${
-            surbrillance ? "bg-[#eafaf0] text-[#168a49]" : "bg-[#fafafa] text-[#0a0a0a]"
-          }`}
-          aria-expanded={ouvert}
-          aria-controls={corps}
-          onClick={() => setOuvert((valeur) => !valeur)}
-        >
-          <Chevron ouvert={ouvert} />
-          <span>{famille}</span>
-          <span className="font-mono text-[11px] font-normal text-[#8a8a8a] tabular-nums">{nombre}</span>
-          <span className="sr-only">{nombre === 1 ? "épreuve" : "épreuves"}</span>
-        </button>
-      </h2>
-      {ouvert ? (
-        <ul id={corps}>
-          {epreuves.map((ep) => (
-            <LigneTelephone key={ep.slug} ep={ep} />
-          ))}
-        </ul>
-      ) : null}
-    </section>
   );
 }
 
@@ -224,49 +157,42 @@ type Bloc = {
 };
 
 function CadreCatalogue({ blocs }: { blocs: Bloc[] }) {
-  const groupes = (telephone: boolean) =>
-    blocs.map((bloc) =>
-      telephone ? (
-        <GroupeTelephone
-          key={bloc.cle}
-          famille={bloc.famille}
-          epreuves={bloc.epreuves}
-          ouvertParDefaut={bloc.ouvertParDefaut}
-          surbrillance={bloc.surbrillance}
-        />
-      ) : (
-        <GroupeFamille
-          key={bloc.cle}
-          famille={bloc.famille}
-          epreuves={bloc.epreuves}
-          ouvertParDefaut={bloc.ouvertParDefaut}
-          surbrillance={bloc.surbrillance}
-        />
-      ),
-    );
   return (
-    <div className="h-full overflow-auto rounded-lg border border-[#ededed] bg-white">
-      <div className="sm:hidden" role="region" aria-label="Catalogue">
-        {groupes(true)}
-      </div>
-      <table
-        className="hidden w-full min-w-[46rem] border-collapse text-[13px] leading-tight sm:table"
-        aria-label="Catalogue"
-      >
-        <thead className="sticky top-0 z-10 bg-white shadow-[0_1px_0_#ededed]">
+    <div className="catalogue h-full w-full max-w-full overflow-auto border border-[#ededed] bg-white sm:rounded-lg">
+      <table className="catalogue__table" aria-label="Catalogue">
+        <colgroup>
+          <col className="catalogue__annee" />
+          <col className="catalogue__sujet" />
+          <col className="catalogue__rapport" />
+          <col className="catalogue__copie" />
+          <col />
+        </colgroup>
+        <thead>
           <tr>
             {COLONNES.map((colonne) => (
               <th
-                key={colonne}
+                key={colonne.id}
                 scope="col"
-                className="px-3 py-2 text-left font-mono text-[10px] font-medium tracking-[0.12em] text-[#8a8a8a] uppercase first:pl-4 last:pr-4"
+                className={
+                  colonne.figee
+                    ? `catalogue__entete catalogue__fige ${colonne.figee}`
+                    : "catalogue__entete catalogue__epreuve"
+                }
               >
-                {colonne}
+                {colonne.label}
               </th>
             ))}
           </tr>
         </thead>
-        {groupes(false)}
+        {blocs.map((bloc) => (
+          <GroupeFamille
+            key={bloc.cle}
+            famille={bloc.famille}
+            epreuves={bloc.epreuves}
+            ouvertParDefaut={bloc.ouvertParDefaut}
+            surbrillance={bloc.surbrillance}
+          />
+        ))}
       </table>
     </div>
   );
@@ -311,12 +237,11 @@ function blocsAnnuaire(epreuves: EpreuveList[]): Bloc[] {
 
 /**
  * Annuaire groupé par banque affichée.
- * Au bureau, le tableau défile dans sa zone et l'en-tête de colonnes y reste.
- * Sur un téléphone, chaque ligne empile le nom, la banque, l'année, puis
- * Sujet, Rapport et Copie commentée : rien ne demande un défilement horizontal.
- * L'accueil (année 2026) ouvre une famille qui a une copie commentée.
- * L'annuaire entier, toutes les années écrites dans l'adresse, pose les
- * surbrillances puis replie les concours.
+ * Le tableau est le même au téléphone et au bureau : année, sujet, rapport
+ * et copie commentée restent visibles à gauche, le reste se rejoint en
+ * défilant horizontalement. L'en-tête de colonnes reste visible au défilement
+ * vertical. L'accueil (année 2026) ouvre une famille qui a une copie
+ * commentée. L'annuaire entier pose les surbrillances puis replie les concours.
  */
 export function TableauCatalogue({
   epreuves,
