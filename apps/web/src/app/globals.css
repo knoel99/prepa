@@ -147,15 +147,18 @@ a {
 /*
  * Catalogue : un seul tableau, au téléphone comme au bureau.
  * Aucune colonne n'est figée : en-têtes et cellules défilent ensemble.
- * Filière et Matière prennent la largeur de leur contenu (sigle MP, PC, PSI,
- * nom de matière) et ne s'étirent pas. Année, sujet, rapport et copie
- * commentée gardent au moins la largeur de leur libellé.
+ * Filière serre le sigle. Matière serre le nom jusqu'à 224 px : les noms
+ * courants tiennent en entier, le slug
+ * modelisation-de-systemes-physiques-ou-chimiques (qui forçait ~325 px)
+ * est coupé. Année, Sujet, Corrigés et Rapport du jury gardent au moins
+ * la largeur de leur libellé.
  */
 .catalogue {
+  --cat-matiere: 224px;
   --cat-annee: 56px;
   --cat-sujet: 72px;
-  --cat-rapport: 84px;
-  --cat-copie: 168px;
+  --cat-copie: 88px;
+  --cat-rapport: 132px;
   overscroll-behavior-x: contain;
 }
 
@@ -179,16 +182,30 @@ a {
 }
 
 /*
- * width: 1% + nowrap : la colonne reste à la largeur du texte, même si
- * le tableau occupe tout le cadre. Le surplus va aux colonnes suivantes.
+ * width: 1% : Filière et Matière restent à la largeur du texte, même si
+ * le tableau occupe tout le cadre. Le surplus va à Rapport du jury,
+ * dernière colonne. Matière est plafonnée : au-delà, le lien est coupé.
  */
 col.catalogue__filiere,
-.catalogue__filiere,
-col.catalogue__matiere,
-.catalogue__matiere {
+.catalogue__filiere {
   width: 1%;
   max-width: max-content;
   white-space: nowrap;
+}
+
+col.catalogue__matiere,
+.catalogue__matiere {
+  width: 1%;
+  max-width: var(--cat-matiere);
+}
+
+.catalogue__matiere-lien {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
 }
 
 col.catalogue__annee,
@@ -204,16 +221,16 @@ col.catalogue__sujet,
   min-width: var(--cat-sujet);
 }
 
-col.catalogue__rapport,
-.catalogue__rapport {
-  width: var(--cat-rapport);
-  min-width: var(--cat-rapport);
-}
-
 col.catalogue__copie,
 .catalogue__copie {
-  width: auto;
+  width: var(--cat-copie);
   min-width: var(--cat-copie);
+}
+
+col.catalogue__rapport,
+.catalogue__rapport {
+  width: auto;
+  min-width: var(--cat-rapport);
 }
 
 .catalogue__sujet,
@@ -237,7 +254,8 @@ col.catalogue__copie,
   white-space: nowrap;
 }
 
-.catalogue__copie {
+.catalogue__table > thead th:last-child,
+.catalogue__ligne > td:last-child {
   padding-right: 1rem;
 }
 

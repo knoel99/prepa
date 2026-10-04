@@ -76,7 +76,7 @@ n'y a pas de clé `copie.md`. `copie.md` ne vaut que pour l'ancienne clé plate
 `copies/<slug>.<ext>` quand elle est la seule copie de l'épreuve. Un PDF ne
 fait pas lire un `.md` voisin. La fiche ouvre l'unique variante directement et
 liste les autres, sans en marquer une officielle. Le catalogue garde un seul
-lien « Copie commentée ». Le déplacement vers ces clés n'est pas fait par
+lien « Corrigés ». Le déplacement vers ces clés n'est pas fait par
 cette lecture : `sync_docs_to_r2` n'est pas lancé.
 
 `<slug>` est celui d'`ExamContext` (`x-ens_mp_maths-a_2022`), produit par

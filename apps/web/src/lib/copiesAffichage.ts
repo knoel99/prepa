@@ -33,12 +33,12 @@ export function etiquetteCopieCommentee(
     | "has_copie_markdown"
     | "has_copie_pdf"
   >,
-): "Copie commentée" | null {
+): "Corrigés" | null {
   const presente =
     ep.copies_commentees.length > 0 ||
     ep.has_corrige ||
     ep.nb_copies > 0 ||
     ep.has_copie_markdown ||
     ep.has_copie_pdf;
-  return presente ? "Copie commentée" : null;
+  return presente ? "Corrigés" : null;
 }

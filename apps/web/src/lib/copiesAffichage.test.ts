@@ -52,14 +52,13 @@ describe("affichage des copies commentées", () => {
         ],
       }),
     );
-    assert.equal(ligne, "Copie commentée");
+    assert.equal(ligne, "Corrigés");
     assert.equal(String(ligne).includes("opus"), false);
     assert.equal(String(ligne).includes("IA"), false);
-    assert.equal(String(ligne).includes("Corrigé"), false);
   });
 
   it("un corrigé seul reste le même lien, et une ligne vide n'en a pas", () => {
-    assert.equal(etiquetteCopieCommentee(epreuve({ has_corrige: true, nb_copies: 1 })), "Copie commentée");
+    assert.equal(etiquetteCopieCommentee(epreuve({ has_corrige: true, nb_copies: 1 })), "Corrigés");
     assert.equal(etiquetteCopieCommentee(epreuve()), null);
   });
 });
