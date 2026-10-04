@@ -6,7 +6,6 @@ Lancer depuis `apps/api/` : `python manage.py test catalog`
 from __future__ import annotations
 
 import json
-import re
 import tempfile
 from pathlib import Path
 from unittest.mock import MagicMock, patch
@@ -25,13 +24,18 @@ from catalog.models import ExamContext, GeneratedCopy
 
 class PageSizeTests(TestCase):
     def test_page_size_aligne_avec_le_front(self):
-        """PAGE_SIZE est recopié dans la pagination SSR du front : toute dérive casse ici."""
-        page_tsx = Path(__file__).resolve().parents[3] / "apps" / "web" / "src" / "app" / "page.tsx"
+        """L'accueil suit les pages de l'API. Il n'embarque plus une taille locale."""
+        racine = Path(__file__).resolve().parents[3]
+        page_tsx = racine / "apps" / "web" / "src" / "app" / "page.tsx"
+        api_ts = racine / "apps" / "web" / "src" / "lib" / "api.ts"
         if not page_tsx.exists():  # API installée hors du monorepo : rien à vérifier
             self.skipTest("front absent")
-        m = re.search(r"const PAGE_SIZE = (\d+);", page_tsx.read_text(encoding="utf-8"))
-        self.assertIsNotNone(m, "PAGE_SIZE introuvable dans page.tsx")
-        self.assertEqual(int(m.group(1)), settings.REST_FRAMEWORK["PAGE_SIZE"])
+        page = page_tsx.read_text(encoding="utf-8")
+        api = api_ts.read_text(encoding="utf-8")
+        self.assertIn("listerCatalogueComplet", page)
+        self.assertNotIn("const PAGE_SIZE", page)
+        self.assertIn("data.next", api)
+        self.assertEqual(settings.REST_FRAMEWORK["PAGE_SIZE"], 100)
 
 
 class ModelTests(TestCase):
