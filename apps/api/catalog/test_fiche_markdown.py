@@ -86,3 +86,97 @@ class FicheMarkdownTests(AvecFront, TestCase):
         self.assertIn("liensAffichage", affichage)
         self.assertNotIn("generate_presigned_url", affichage)
         self.assertNotIn("annales/${slug}", affichage)
+
+        with self.subTest("local"):
+            slug = "fiche-md-local"
+            self._ecrire(f"annales/{slug}/sujet.pdf", "%PDF-1.4")
+            self._ecrire(f"annales/{slug}/sujet.md", PHRASE_VOISINE)
+            self._ecrire(f"annales/{slug}/enonce.md", PHRASE_LOCALE + "\n")
+            self._epreuve(slug, 2091, chemin_sujet_md=f"annales/{slug}/enonce.md")
+            with patch("catalog.document_store.client_s3") as fabrique:
+                _reponse, detail = self._detail(slug)
+            fabrique.assert_not_called()
+            self.assertEqual(detail["sujet_markdown"], PHRASE_LOCALE + "\n")
+            self.assertNotIn(PHRASE_VOISINE, detail["sujet_markdown"])
+            self.assertTrue(detail["has_sujet_pdf"])
+            self.assertIsNone(detail["rapport_markdown"])
+            self.assertIsNone(detail["copie_markdown"])
+
+        with self.subTest("r2"):
+            slug = "fiche-md-r2"
+            cle = f"annales/{slug}/enonce.md"
+            self._ecrire(f"annales/{slug}/sujet.pdf", "%PDF-1.4")
+            self._ecrire(f"annales/{slug}/sujet.md", PHRASE_VOISINE)
+            self._epreuve(slug, 2092, chemin_sujet_md=cle)
+            client = MagicMock()
+            client.generate_presigned_url.return_value = "https://signed.example/enonce.md"
+
+            def get_object(Bucket, Key):
+                self.assertEqual(Bucket, "bucket-test")
+                self.assertEqual(Key, cle)
+                return {"Body": BytesIO(f"{PHRASE_R2}\n".encode())}
+
+            client.get_object.side_effect = get_object
+            with patch("catalog.document_store.client_s3", return_value=client):
+                _reponse, detail = self._detail(slug)
+            client.generate_presigned_url.assert_not_called()
+            self.assertEqual(detail["sujet_markdown"], PHRASE_R2 + "\n")
+            self.assertNotIn(PHRASE_VOISINE, detail["sujet_markdown"])
+            self.assertTrue(detail["has_sujet_pdf"])
+
+        with self.subTest("sans chemin"):
+            slug = "fiche-md-vide"
+            self._ecrire(f"annales/{slug}/sujet.pdf", "%PDF-1.4")
+            self._ecrire(f"annales/{slug}/sujet.md", PHRASE_VOISINE)
+            self._ecrire(f"annales/{slug}/rapport.md", PHRASE_VOISINE)
+            self._ecrire(f"copies/{slug}.md", PHRASE_VOISINE)
+            self._epreuve(slug, 2093)
+            with patch("catalog.document_store.client_s3") as fabrique:
+                reponse, detail = self._detail(slug)
+            fabrique.assert_not_called()
+            self.assertIsNone(detail["sujet_markdown"])
+            self.assertIsNone(detail["rapport_markdown"])
+            self.assertIsNone(detail["copie_markdown"])
+            self.assertNotIn(PHRASE_VOISINE, reponse.content.decode())
+            self.assertTrue(detail["has_sujet_pdf"])
+            self.assertEqual(reponse.status_code, 200)
+            liste = self.client.get("/api/catalog/epreuves/")
+            self.assertEqual(liste.status_code, 200)
+            self.assertTrue(liste.json()["results"])
+            self.assertNotIn("sujet_markdown", liste.json()["results"][0])
+
+        with self.subTest("fichier absent"):
+            slug = "fiche-md-absent"
+            cle = f"annales/{slug}/enonce.md"
+            self._ecrire(f"annales/{slug}/sujet.pdf", "%PDF-1.4")
+            self._epreuve(slug, 2094, chemin_sujet_md=cle)
+            client = MagicMock()
+            client.generate_presigned_url.return_value = "https://signed.example/enonce.md"
+            client.get_object.side_effect = ClientError(
+                {
+                    "Error": {"Code": "NoSuchKey", "Message": "absent"},
+                    "ResponseMetadata": {"HTTPStatusCode": 404},
+                },
+                "GetObject",
+            )
+            with patch("catalog.document_store.client_s3", return_value=client):
+                reponse, detail = self._detail(slug)
+            client.generate_presigned_url.assert_not_called()
+            self.assertEqual(reponse.status_code, 200)
+            self.assertIsNone(detail["sujet_markdown"])
+            self.assertTrue(detail["has_sujet_pdf"])
+
+        with self.subTest("fichier illisible"):
+            slug = "fiche-md-illisible"
+            cle = f"annales/{slug}/enonce.md"
+            self._ecrire(f"annales/{slug}/sujet.pdf", "%PDF-1.4")
+            (self.racine / "annales" / slug).mkdir(parents=True, exist_ok=True)
+            (self.racine / cle).write_bytes(b"\xff\xfe pas utf-8")
+            self._epreuve(slug, 2095, chemin_sujet_md=cle)
+            with patch("catalog.document_store.client_s3") as fabrique:
+                reponse, detail = self._detail(slug)
+            fabrique.assert_not_called()
+            self.assertEqual(reponse.status_code, 200)
+            self.assertIsNone(detail["sujet_markdown"])
+            self.assertTrue(detail["has_sujet_pdf"])
+            self.assertNotIn(b"\xff\xfe", reponse.content)
