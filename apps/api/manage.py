@@ -12,12 +12,17 @@ def _secret_de_test_si_absent(argv: list[str]) -> None:
     """Pose un secret aléatoire pour `manage.py test` s'il n'est pas déjà là.
 
     La valeur vit dans l'environnement du process, pas dans le dépôt.
+    Les tests historiques supposent DEBUG (pas de redirection TLS) et l'hôte
+    `testserver` du client Django. Ce repli ne s'applique qu'à la commande
+    `test` : gunicorn et runserver gardent le défaut fermé de settings.
     """
     if len(argv) < 2 or argv[1] != "test":
         return
-    if (os.environ.get("BELLECOPIE_FRONT_SECRET") or "").strip():
-        return
-    os.environ["BELLECOPIE_FRONT_SECRET"] = secrets.token_urlsafe(32)
+    if not (os.environ.get("BELLECOPIE_FRONT_SECRET") or "").strip():
+        os.environ["BELLECOPIE_FRONT_SECRET"] = secrets.token_urlsafe(32)
+    os.environ.setdefault("DJANGO_DEBUG", "true")
+    os.environ.setdefault("DJANGO_SECRET_KEY", "dev-insecure-key-change-in-prod")
+    os.environ.setdefault("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,testserver")
 
 
 def main() -> None:

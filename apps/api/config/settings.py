@@ -1,8 +1,10 @@
 """Configuration Django du site de consultation La Belle Copie.
 
-Lecture intégrale par variables d'environnement (12-factor), avec des replis sûrs pour
-le développement local (SQLite, SECRET_KEY de dev). En production sur Render, fournir
-DATABASE_URL, DJANGO_SECRET_KEY et DJANGO_ALLOWED_HOSTS.
+Lecture intégrale par variables d'environnement (12-factor). Sans variable,
+DEBUG est éteint et les hôtes se limitent à la boucle locale : un process
+oublié ne s'ouvre pas au monde. Le développement local exporte
+`DJANGO_DEBUG=true` (voir `apps/api/.env.example`). En production sur Render,
+fournir DATABASE_URL, DJANGO_SECRET_KEY et DJANGO_ALLOWED_HOSTS.
 """
 
 from __future__ import annotations
@@ -50,11 +52,17 @@ def _chemin_documents() -> Path:
     return BASE_DIR.parent.parent / "data"
 
 
-DEBUG = _env_bool("DJANGO_DEBUG", default=True)
+# Défaut fermé : Render pose DJANGO_DEBUG=false explicitement ; un oubli
+# d'environnement ne doit pas réouvrir les pages d'erreur ni l'hôte joker.
+DEBUG = _env_bool("DJANGO_DEBUG", default=False)
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "dev-insecure-key-change-in-prod" if DEBUG else "")
 if not SECRET_KEY:
     raise ImproperlyConfigured("DJANGO_SECRET_KEY est obligatoire hors mode DEBUG.")
-ALLOWED_HOSTS = [h.strip() for h in os.getenv("DJANGO_ALLOWED_HOSTS", "*").split(",") if h.strip()]
+ALLOWED_HOSTS = [
+    h.strip()
+    for h in os.getenv("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+    if h.strip()
+]
 # Hôte public Render, en plus de la liste saisie au dashboard. Le réseau privé
 # est réécrit vers cet hôte par ReseauPriveMiddleware (nom interne hors liste).
 _hote_render = (os.getenv("RENDER_EXTERNAL_HOSTNAME") or "").strip()
