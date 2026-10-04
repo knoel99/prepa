@@ -13,6 +13,10 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
+from bellecopie.corpus.index import _slugify
+from bellecopie.corpus.index import slug as slug_epreuve
+from catalog.filieres import decouper_liste, est_simple
+
 _EXT_PUBLIEES = frozenset({"pdf", "md", "markdown"})
 _EXT_MD = frozenset({"md", "markdown"})
 _ROLES_ANNALE = frozenset({"sujet", "rapport"})
@@ -71,6 +75,10 @@ class Creation:
     has_sujet: bool
     has_rapport: bool
     fichiers: Fichiers
+    filieres_liees: tuple[str, ...] = ()
+    cles_annales: tuple[str, ...] = ()
+    sujet_url: str = ""
+    rapport_url: str = ""
 
 
 @dataclass(frozen=True)
@@ -78,12 +86,26 @@ class MiseAJour:
     pk: int
     slug: str
     fichiers: Fichiers
+    filieres_liees: tuple[str, ...] = ()
+    cles_annales: tuple[str, ...] = ()
+    sujet_url: str = ""
+    rapport_url: str = ""
 
 
 @dataclass(frozen=True)
 class Suppression:
     pk: int
     slug: str
+    # Slug simple qui reprend les copies en base avant l'effacement.
+    slug_cible: str = ""
+
+
+@dataclass(frozen=True)
+class Deplacement:
+    """Un objet à déplacer. La destination est la seule clé qui reste."""
+
+    source: str
+    destination: str
 
 
 @dataclass(frozen=True)
@@ -135,6 +157,114 @@ def lire_prefixe(client, bucket: str, prefixe: str) -> set[str]:
 
 
 def decouper(cle: str) -> CleHierarchique | None:
+    """Identité d'une clé hiérarchique. Une liste de filières n'en est pas une."""
+    parse = _lire_cle(cle)
+    if parse is None or decouper_liste(parse.filiere):
+        return None
+    return parse
+
+
+def analyser_commune(cle: str) -> tuple[CleHierarchique, tuple[str, ...]] | None:
+    """Clé dont le segment filière est une liste, et les sigles dans l'ordre du chemin."""
+    parse = _lire_cle(cle)
+    if parse is None:
+        return None
+    liste = decouper_liste(parse.filiere)
+    if liste is None:
+        return None
+    return parse, liste
+
+
+def cle_sous_filiere(cle: str, filiere: str) -> str:
+    """Même objet, segment filière remplacé. Les cinq autres segments ne bougent pas."""
+    morceaux = cle.split("/")
+    morceaux[2] = filiere
+    return "/".join(morceaux)
+
+
+def deplacements(cles: set[str]) -> tuple[Deplacement, ...]:
+    """Un déplacement par objet dont la filière est une liste. Pas un par filière."""
+    prevus: list[Deplacement] = []
+    for cle in sorted(cles):
+        info = analyser_commune(cle)
+        if info is None:
+            continue
+        parse, liste = info
+        destination = cle_sous_filiere(cle, liste[0])
+        if destination != parse.cle:
+            prevus.append(Deplacement(parse.cle, destination))
+    return tuple(prevus)
+
+
+def jeu_canonique(cles: set[str], moves: tuple[Deplacement, ...]) -> set[str]:
+    """Clés après déplacement : la source sort, la destination entre, une fois."""
+    sorties = set(cles)
+    for move in moves:
+        sorties.discard(move.source)
+        sorties.add(move.destination)
+    return sorties
+
+
+def liens_effectifs(cles: set[str], epreuves) -> dict[tuple, tuple[str, ...]]:
+    """Filières qui partagent un fichier. Le chemin liste, s'il est encore là, prime."""
+    liens: dict[tuple, tuple[str, ...]] = {}
+    for epreuve in epreuves:
+        liees = _filieres_stockees(epreuve)
+        if len(liees) >= 2:
+            liens[_identite_stockee(epreuve, liees[0])] = liees
+        liste = decouper_liste(getattr(epreuve, "filiere", "") or "")
+        if liste:
+            liens[_identite_stockee(epreuve, liste[0])] = liste
+    for cle in cles:
+        info = analyser_commune(cle)
+        if info is None:
+            continue
+        parse, liste = info
+        liens[(parse.concours, liste[0], parse.matiere, parse.annee)] = liste
+    return liens
+
+
+def appliquer_deplacements(client, bucket: str, moves: tuple[Deplacement, ...]) -> None:
+    """Déplace chaque objet. Ne copie pas si la destination est déjà le même objet.
+
+    Destination absente : copie puis suppression de la source.
+    Destination identique (taille et ETag) : suppression de la source seule.
+    Destination différente : on n'écrase pas et on ne supprime pas.
+    """
+    from catalog.document_store import _erreurs_boto, _est_absent
+
+    erreur_coeur, erreur_client = _erreurs_boto()
+
+    def tete(cle: str):
+        try:
+            return client.head_object(Bucket=bucket, Key=cle)
+        except erreur_client as exc:
+            if _est_absent(exc):
+                return None
+            raise
+        except erreur_coeur:
+            raise
+
+    for move in moves:
+        if move.source == move.destination:
+            continue
+        source = tete(move.source)
+        if source is None:
+            continue
+        destination = tete(move.destination)
+        if destination is not None:
+            if _meme_objet(source, destination):
+                client.delete_object(Bucket=bucket, Key=move.source)
+            continue
+        client.copy_object(
+            Bucket=bucket,
+            Key=move.destination,
+            CopySource={"Bucket": bucket, "Key": move.source},
+        )
+        client.delete_object(Bucket=bucket, Key=move.source)
+
+
+def _lire_cle(cle: str) -> CleHierarchique | None:
     """Clé hiérarchique publiée, ou ``None`` si elle ne sert pas à créer.
 
     Formes retenues :
@@ -203,10 +333,16 @@ def garde_prefixes(annales: set[str], copies: set[str], epreuves) -> None:
         raise ListeInutilisable("préfixe copies vide")
 
 
-def preparer(annales: set[str], copies: set[str], epreuves) -> Plan:
-    """Plan d'écritures. Lève ``ListeInutilisable`` sans produire de plan applicable."""
+def preparer(annales: set[str], copies: set[str], epreuves, liens=None) -> Plan:
+    """Plan d'écritures. Lève ``ListeInutilisable`` sans produire de plan applicable.
+
+    ``liens`` associe l'identité canonique (concours, première filière, matière,
+    année) aux filières simples qui partagent le fichier. Une filière seule
+    suit le chemin, comme avant.
+    """
     garde_prefixes(annales, copies, epreuves)
     brut = set(annales) | set(copies)
+    liens = dict(liens or {})
     par_slug: dict[str, list[CleHierarchique]] = {}
     for cle in brut:
         parse = decouper(cle)
@@ -214,47 +350,72 @@ def preparer(annales: set[str], copies: set[str], epreuves) -> Plan:
             continue
         par_slug.setdefault(parse.slug, []).append(parse)
 
-    par_existant = {epreuve.slug: epreuve for epreuve in epreuves}
+    par_slug_existant, par_identite = _indexer(epreuves)
     creations: list[Creation] = []
     mises_a_jour: list[MiseAJour] = []
     suppressions: list[Suppression] = []
+    slugs_tenus: set[str] = set()
+    slug_par_identite: dict[tuple, str] = {}
 
     for slug in sorted(par_slug):
         cles = par_slug[slug]
-        epreuve = par_existant.get(slug)
-        fichiers = _fichiers(epreuve, cles, brut)
-        if epreuve is None:
-            premiere = cles[0]
-            creations.append(
-                Creation(
-                    concours=premiere.concours,
-                    filiere=premiere.filiere,
-                    matiere=premiere.matiere,
-                    annee=premiere.annee,
-                    slug=slug,
-                    has_sujet=any(cle.racine == "annales" and cle.nom == "sujet" for cle in cles),
-                    has_rapport=any(
-                        cle.racine == "annales" and cle.nom == "rapport" for cle in cles
-                    ),
-                    fichiers=fichiers,
-                )
-            )
-            continue
-        # Des clés hiérarchiques existent encore : on ne supprime pas la fiche,
-        # même si seul un PDF est listé (il ne remplit aucun chemin Markdown).
-        if not _fichiers_egaux(epreuve, fichiers):
-            mises_a_jour.append(MiseAJour(epreuve.pk, slug, fichiers))
+        premiere = cles[0]
+        identite = (premiere.concours, premiere.filiere, premiere.matiere, premiere.annee)
+        filieres = _filieres_du_groupe(identite, liens)
+        _poser_groupe(
+            identite,
+            filieres,
+            cles,
+            brut,
+            epreuves,
+            par_slug_existant,
+            par_identite,
+            creations,
+            mises_a_jour,
+            slugs_tenus,
+            slug_par_identite,
+        )
 
-    for slug in sorted(par_existant):
-        if slug in par_slug:
+    _poser_listes_plates(
+        brut,
+        epreuves,
+        par_slug_existant,
+        par_identite,
+        creations,
+        mises_a_jour,
+        slugs_tenus,
+        slug_par_identite,
+    )
+
+    for epreuve in epreuves:
+        liste = decouper_liste(getattr(epreuve, "filiere", "") or "")
+        if not liste:
             continue
-        epreuve = par_existant[slug]
+        identite = _identite_stockee(epreuve, liste[0])
+        cible = slug_par_identite.get(identite)
+        if not cible or epreuve.slug in slugs_tenus:
+            continue
+        suppressions.append(Suppression(epreuve.pk, epreuve.slug, cible))
+        slugs_tenus.add(epreuve.slug)
+
+    for slug in sorted(par_slug_existant):
+        if slug in slugs_tenus:
+            continue
+        epreuve = par_slug_existant[slug]
         fichiers = _fichiers(epreuve, [], brut)
-        if fichiers.vide() and _peut_supprimer(epreuve):
+        if fichiers.vide() and not _annales_encore_la(epreuve, brut) and _peut_supprimer(epreuve):
             suppressions.append(Suppression(epreuve.pk, slug))
             continue
-        if not _fichiers_egaux(epreuve, fichiers):
-            mises_a_jour.append(MiseAJour(epreuve.pk, slug, fichiers))
+        if not _aligne(epreuve, fichiers, _filieres_stockees(epreuve), _annales_stockees(epreuve)):
+            mises_a_jour.append(
+                MiseAJour(
+                    epreuve.pk,
+                    slug,
+                    fichiers,
+                    _filieres_stockees(epreuve),
+                    _annales_stockees(epreuve),
+                )
+            )
 
     return Plan(tuple(creations), tuple(mises_a_jour), tuple(suppressions))
 
@@ -286,10 +447,14 @@ def ecrire(plan: Plan) -> None:
             slug=creation.slug,
             has_sujet=creation.has_sujet,
             has_rapport=creation.has_rapport,
+            sujet_url=creation.sujet_url,
+            rapport_url=creation.rapport_url,
             chemin_sujet_md=creation.fichiers.chemin_sujet_md,
             chemin_rapport_md=creation.fichiers.chemin_rapport_md,
             chemin_copie_md=creation.fichiers.chemin_copie_md,
             cles_copies=list(creation.fichiers.cles_copies),
+            filieres_liees=list(creation.filieres_liees),
+            cles_annales=list(creation.cles_annales),
         )
     for maj in plan.mises_a_jour:
         epreuve = ExamContext.objects.get(pk=maj.pk)
@@ -297,17 +462,310 @@ def ecrire(plan: Plan) -> None:
         epreuve.chemin_rapport_md = maj.fichiers.chemin_rapport_md
         epreuve.chemin_copie_md = maj.fichiers.chemin_copie_md
         epreuve.cles_copies = list(maj.fichiers.cles_copies)
-        epreuve.save(
-            update_fields=[
-                "chemin_sujet_md",
-                "chemin_rapport_md",
-                "chemin_copie_md",
-                "cles_copies",
-                "updated_at",
-            ]
-        )
+        epreuve.filieres_liees = list(maj.filieres_liees)
+        epreuve.cles_annales = list(maj.cles_annales)
+        champs = [
+            "chemin_sujet_md",
+            "chemin_rapport_md",
+            "chemin_copie_md",
+            "cles_copies",
+            "filieres_liees",
+            "cles_annales",
+            "updated_at",
+        ]
+        if maj.sujet_url and not (epreuve.sujet_url or "").strip():
+            epreuve.sujet_url = maj.sujet_url
+            champs.append("sujet_url")
+        if maj.rapport_url and not (epreuve.rapport_url or "").strip():
+            epreuve.rapport_url = maj.rapport_url
+            champs.append("rapport_url")
+        epreuve.save(update_fields=champs)
     for suppression in plan.suppressions:
-        ExamContext.objects.filter(pk=suppression.pk).delete()
+        source = ExamContext.objects.filter(pk=suppression.pk).first()
+        if source is None:
+            continue
+        if suppression.slug_cible:
+            cible = ExamContext.objects.filter(slug=suppression.slug_cible).first()
+            if cible is not None:
+                for copie in list(source.copies.all()):
+                    if cible.copies.filter(provider=copie.provider).exists():
+                        continue
+                    copie.epreuve = cible
+                    copie.save(update_fields=["epreuve", "updated_at"])
+        source.delete()
+
+
+def _poser_groupe(
+    identite,
+    filieres,
+    cles,
+    brut,
+    epreuves,
+    par_slug,
+    par_identite,
+    creations,
+    mises_a_jour,
+    slugs_tenus,
+    slug_par_identite,
+) -> None:
+    """Une ligne par filière simple. Toutes pointent les mêmes clés."""
+    concours, _filiere, matiere, annee = identite
+    partage = len(filieres) > 1
+    liees = filieres if partage else ()
+    annale = tuple(sorted(cle.cle for cle in cles if cle.racine == "annales")) if partage else ()
+    sujet_url, rapport_url = _urls_liste(epreuves, concours, matiere, annee, filieres)
+    base = _trouver(par_slug, par_identite, concours, filieres[0], matiere, annee)
+    fichiers = _fichiers(base, cles, brut)
+    has_sujet = any(cle.racine == "annales" and cle.nom == "sujet" for cle in cles)
+    has_rapport = any(cle.racine == "annales" and cle.nom == "rapport" for cle in cles)
+    for filiere in filieres:
+        _poser_ligne(
+            concours,
+            filiere,
+            matiere,
+            annee,
+            fichiers,
+            liees,
+            annale,
+            has_sujet,
+            has_rapport,
+            sujet_url,
+            rapport_url,
+            par_slug,
+            par_identite,
+            creations,
+            mises_a_jour,
+            slugs_tenus,
+            slug_par_identite,
+        )
+
+
+def _poser_listes_plates(
+    brut,
+    epreuves,
+    par_slug,
+    par_identite,
+    creations,
+    mises_a_jour,
+    slugs_tenus,
+    slug_par_identite,
+) -> None:
+    """Liste dont le fichier est encore une clé plate : une ligne par filière, même clé."""
+    for epreuve in epreuves:
+        liste = decouper_liste(getattr(epreuve, "filiere", "") or "")
+        if not liste:
+            continue
+        identite = _identite_stockee(epreuve, liste[0])
+        if identite in slug_par_identite:
+            continue
+        cles = _cles_plates(epreuve, brut)
+        if not cles:
+            continue
+        _concours, _filiere, _matiere, annee = identite
+        fichiers, annale = _fichiers_plats(cles)
+        sujet_url, rapport_url = _urls_liste(epreuves, _concours, _matiere, annee, liste)
+        has_sujet = any("/sujet." in cle for cle in annale)
+        has_rapport = any("/rapport." in cle for cle in annale)
+        for simple in liste:
+            _poser_ligne(
+                epreuve.concours,
+                simple,
+                epreuve.matiere,
+                annee,
+                fichiers,
+                liste,
+                annale,
+                has_sujet,
+                has_rapport,
+                sujet_url,
+                rapport_url,
+                par_slug,
+                par_identite,
+                creations,
+                mises_a_jour,
+                slugs_tenus,
+                slug_par_identite,
+            )
+
+
+def _poser_ligne(
+    concours,
+    filiere,
+    matiere,
+    annee,
+    fichiers,
+    liees,
+    annale,
+    has_sujet,
+    has_rapport,
+    sujet_url,
+    rapport_url,
+    par_slug,
+    par_identite,
+    creations,
+    mises_a_jour,
+    slugs_tenus,
+    slug_par_identite,
+) -> None:
+    slug = slug_epreuve(concours, filiere, matiere, annee)
+    epreuve = _trouver(par_slug, par_identite, concours, filiere, matiere, annee)
+    cle_identite = _cle_identite(concours, filiere, matiere, annee)
+    if epreuve is None:
+        creations.append(
+            Creation(
+                concours=concours,
+                filiere=filiere,
+                matiere=matiere,
+                annee=annee,
+                slug=slug,
+                has_sujet=has_sujet,
+                has_rapport=has_rapport,
+                fichiers=fichiers,
+                filieres_liees=liees,
+                cles_annales=annale,
+                sujet_url=sujet_url,
+                rapport_url=rapport_url,
+            )
+        )
+        slugs_tenus.add(slug)
+        slug_par_identite[cle_identite] = slug
+        return
+    # Le slug d'une épreuve déjà simple ne bouge pas.
+    slugs_tenus.add(epreuve.slug)
+    slug_par_identite[cle_identite] = epreuve.slug
+    sujet = sujet_url if not (epreuve.sujet_url or "").strip() else ""
+    rapport = rapport_url if not (epreuve.rapport_url or "").strip() else ""
+    if not _aligne(epreuve, fichiers, liees, annale, sujet, rapport):
+        mises_a_jour.append(
+            MiseAJour(epreuve.pk, epreuve.slug, fichiers, liees, annale, sujet, rapport)
+        )
+
+
+def _filieres_du_groupe(identite, liens) -> tuple[str, ...]:
+    filieres = liens.get(identite) or (identite[1],)
+    if identite[1] not in filieres:
+        return (identite[1],) + tuple(filiere for filiere in filieres if filiere != identite[1])
+    return tuple(filieres)
+
+
+def _indexer(epreuves):
+    par_slug = {}
+    par_identite = {}
+    for epreuve in epreuves:
+        par_slug[epreuve.slug] = epreuve
+        cle = (
+            _slugify(epreuve.concours),
+            _slugify(epreuve.filiere),
+            _slugify(epreuve.matiere),
+            int(epreuve.annee),
+        )
+        par_identite.setdefault(cle, epreuve)
+    return par_slug, par_identite
+
+
+def _cle_identite(concours, filiere, matiere, annee) -> tuple:
+    return (_slugify(concours), _slugify(filiere), _slugify(matiere), int(annee))
+
+
+def _trouver(par_slug, par_identite, concours, filiere, matiere, annee):
+    trouve = par_slug.get(slug_epreuve(concours, filiere, matiere, annee))
+    if trouve is not None:
+        return trouve
+    return par_identite.get(_cle_identite(concours, filiere, matiere, annee))
+
+
+def _identite_stockee(epreuve, filiere: str) -> tuple:
+    return _cle_identite(
+        getattr(epreuve, "concours", "") or "",
+        filiere,
+        getattr(epreuve, "matiere", "") or "",
+        epreuve.annee,
+    )
+
+
+def _filieres_stockees(epreuve) -> tuple[str, ...]:
+    brut = getattr(epreuve, "filieres_liees", None)
+    if not isinstance(brut, list):
+        return ()
+    vues: list[str] = []
+    for item in brut:
+        if not isinstance(item, str):
+            continue
+        propre = item.strip().lower()
+        if est_simple(propre) and propre not in vues:
+            vues.append(propre)
+    return tuple(vues)
+
+
+def _annales_stockees(epreuve) -> tuple[str, ...]:
+    return _liste_triee(getattr(epreuve, "cles_annales", None))
+
+
+def _annales_encore_la(epreuve, brut: set[str]) -> bool:
+    return any(cle in brut for cle in _annales_stockees(epreuve))
+
+
+def _aligne(epreuve, fichiers, liees, annale, sujet_url="", rapport_url="") -> bool:
+    if not _fichiers_egaux(epreuve, fichiers):
+        return False
+    if _filieres_stockees(epreuve) != liees:
+        return False
+    if _annales_stockees(epreuve) != annale:
+        return False
+    if sujet_url and not (getattr(epreuve, "sujet_url", "") or "").strip():
+        return False
+    return not (rapport_url and not (getattr(epreuve, "rapport_url", "") or "").strip())
+
+
+def _urls_liste(epreuves, concours, matiere, annee, filieres) -> tuple[str, str]:
+    if len(filieres) < 2:
+        return "", ""
+    sujet = rapport = ""
+    for epreuve in epreuves:
+        liste = decouper_liste(getattr(epreuve, "filiere", "") or "")
+        if liste != filieres:
+            continue
+        if _identite_stockee(epreuve, liste[0]) != (concours, filieres[0], matiere, annee):
+            continue
+        sujet = sujet or (getattr(epreuve, "sujet_url", "") or "")
+        rapport = rapport or (getattr(epreuve, "rapport_url", "") or "")
+    return sujet, rapport
+
+
+def _cles_plates(epreuve, brut: set[str]) -> list[str]:
+    slug = epreuve.slug
+    candidats = [
+        f"annales/{slug}/{role}.{ext}"
+        for role in ("sujet", "rapport")
+        for ext in ("pdf", "md", "markdown")
+    ]
+    candidats.extend(f"copies/{slug}.{ext}" for ext in ("pdf", "md", "markdown"))
+    candidats.extend(cles_stockees(epreuve))
+    vues: list[str] = []
+    for cle in candidats:
+        if cle in brut and cle not in vues and analyser_commune(cle) is None:
+            vues.append(cle)
+    return vues
+
+
+def _fichiers_plats(cles: list[str]) -> tuple[Fichiers, tuple[str, ...]]:
+    annale = tuple(sorted(cle for cle in cles if cle.startswith("annales/")))
+    copies = tuple(sorted(cle for cle in cles if cle.startswith("copies/")))
+
+    def markdown(role: str) -> str:
+        for ext in ("md", "markdown"):
+            for cle in annale:
+                if cle.endswith(f"/{role}.{ext}"):
+                    return cle
+        return ""
+
+    return Fichiers(markdown("sujet"), markdown("rapport"), "", copies), annale
+
+
+def _meme_objet(source: dict, destination: dict) -> bool:
+    meme_etag = source.get("ETag") == destination.get("ETag")
+    meme_taille = source.get("ContentLength") == destination.get("ContentLength")
+    return meme_etag and meme_taille
 
 
 def _plafond_filiere() -> int:

@@ -38,14 +38,18 @@ class CorrespondanceTests(TestCase):
         )
         self.assertEqual(
             lignes["copie_centrale-supelec_mp-mpi_maths-1_2026_claude-code_latex.pdf"].cle,
-            "copies/centrale-supelec/mp-mpi/maths-1/2026/claude-code.pdf",
+            "copies/centrale-supelec/mp/maths-1/2026/claude-code.pdf",
         )
         # Même épreuve que la variante opus-high : la clé plate ne devient pas copie.md.
         plate = lignes["copies/x-ens_mp_maths-a_2022.md"]
         self.assertIsNone(plate.cle)
         self.assertIn("plusieurs", plate.motif)
         self.assertNotIn(
-            "copies/centrale-supelec/mp-mpi/maths-1/2026/claude-code.md",
+            "copies/centrale-supelec/mp/maths-1/2026/claude-code.md",
+            [ligne.cle for ligne in lignes.values()],
+        )
+        self.assertNotIn(
+            "copies/centrale-supelec/mp-mpi/maths-1/2026/claude-code.pdf",
             [ligne.cle for ligne in lignes.values()],
         )
 
@@ -65,6 +69,10 @@ class CorrespondanceTests(TestCase):
         segments = segments_epreuve("X-ENS", "MP", "Maths A", 2022)
         self.assertEqual(segments, ("x-ens", "mp", "maths-a", "2022"))
         self.assertEqual("_".join(segments), slug("X-ENS", "MP", "Maths A", 2022))
+        self.assertEqual(
+            segments_epreuve("Centrale-Supélec", "MP-MPI", "Maths 1", 2026),
+            ("centrale-supelec", "mp", "maths-1", "2026"),
+        )
 
     def test_fixtures_demo_reellement_presentes(self):
         depot = Path(__file__).resolve().parents[3]

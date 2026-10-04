@@ -13,6 +13,7 @@ import re
 from dataclasses import dataclass
 
 from bellecopie.corpus.index import _slugify
+from catalog.filieres import decouper_liste, filiere_canonique
 
 _ANNEE = re.compile(r"^\d{4}$")
 _EXT = ("md", "markdown", "pdf")
@@ -22,13 +23,25 @@ _EXT_MD = {"md", "markdown"}
 def segments_epreuve(
     concours: str, filiere: str, matiere: str, annee: int | str
 ) -> tuple[str, str, str, str]:
-    """Segments d'URL : mêmes règles que le slug, séparés."""
+    """Segments d'URL : mêmes règles que le slug, séparés.
+
+    Une liste de filières est rangée sous sa première filière simple.
+    Le slug d'une épreuve déjà simple ne change pas : ``MP`` reste ``mp``.
+    """
     return (
         _slugify(concours),
-        _slugify(filiere),
+        filiere_canonique(_slugify(filiere)),
         _slugify(matiere),
         _slugify(str(annee)),
     )
+
+
+def decouper_slug(slug: str) -> tuple[str, str, str, str] | None:
+    """``concours, filière, matière, année`` d'un slug, sans réécrire la filière."""
+    decoupe = _decouper(slug)
+    if decoupe is None or decoupe[1] != "":
+        return None
+    return decoupe[0]
 
 
 def cle_annale(segments: tuple[str, str, str, str], role: str, ext: str) -> str:
@@ -133,6 +146,7 @@ def _parser(chemin: str) -> _Brouillon | None:
         if decoupe is None or not decoupe[1]:
             return None
         segments, reste = decoupe
+        segments = _segments_canoniques(segments)
         variante = _normaliser_variante(reste)
         if not variante:
             return None
@@ -142,7 +156,7 @@ def _parser(chemin: str) -> _Brouillon | None:
         ext = plat.group(2).lower()
         decoupe = _decouper(plat.group(1))
         if decoupe is not None and decoupe[1] == "":
-            return _Brouillon(posix, "plat", decoupe[0], "copie", ext, "")
+            return _Brouillon(posix, "plat", _segments_canoniques(decoupe[0]), "copie", ext, "")
     annale = re.search(
         r"(?:^|/)annales/([^/]+)/(sujet|rapport)\.(md|markdown|pdf)$",
         posix,
@@ -154,7 +168,7 @@ def _parser(chemin: str) -> _Brouillon | None:
             return _Brouillon(
                 posix,
                 "annale",
-                decoupe[0],
+                _segments_canoniques(decoupe[0]),
                 "",
                 annale.group(3).lower(),
                 annale.group(2).lower(),
@@ -187,6 +201,16 @@ def _decouper(corps: str) -> tuple[tuple[str, str, str, str], str] | None:
         return None
     reste = "_".join(morceaux[index + 1 :])
     return (concours, filiere, matiere, annee), reste
+
+
+def _segments_canoniques(
+    segments: tuple[str, str, str, str],
+) -> tuple[str, str, str, str]:
+    """La clé de fichier d'une liste tient sous la première filière simple."""
+    concours, filiere, matiere, annee = segments
+    if decouper_liste(filiere) is None:
+        return segments
+    return (concours, filiere_canonique(filiere), matiere, annee)
 
 
 def _normaliser_variante(reste: str) -> str:

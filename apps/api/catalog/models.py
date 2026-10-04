@@ -24,8 +24,7 @@ class ExamContext(models.Model):
     """Une épreuve de concours, indépendamment de toute copie."""
 
     concours = models.CharField(max_length=64)  # ex. "X-ENS"
-    # « MP », ou une filière composée (« mp-mpi-pc-psi-tpc-tsi », 21).
-    # 40 couvre les réunions du même genre (codes joints par des tirets).
+    # Sigle simple (« mp », « MP »). Une liste n'est plus une filière de ligne.
     filiere = models.CharField(max_length=40)
     matiere = models.CharField(max_length=64)  # ex. "Maths A"
     annee = models.PositiveIntegerField()
@@ -43,6 +42,12 @@ class ExamContext(models.Model):
     # Clés de copies, une par fichier déjà nommé. Vide : rien n'est inventé.
     # Remplie plus tard ; cette migration n'écrit pas les lignes du catalogue.
     cles_copies = models.JSONField(blank=True, default=list)
+    # Épreuve commune : les sigles qui partagent le fichier, première = clé canonique.
+    # Vide pour une épreuve simple. Le sync du process web remplit ces listes.
+    filieres_liees = models.JSONField(blank=True, default=list)
+    # Clés d'annales réellement servies (souvent la filière canonique). Vide :
+    # la présence se déduit du chemin de la ligne.
+    cles_annales = models.JSONField(blank=True, default=list)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

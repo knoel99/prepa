@@ -19,7 +19,17 @@ from django.db import transaction
 
 from catalog.document_store import client_s3, parametres_r2
 from catalog.models import ExamContext
-from catalog.sync_r2 import ListeInutilisable, decrire, ecrire, lire_prefixe, preparer
+from catalog.sync_r2 import (
+    ListeInutilisable,
+    appliquer_deplacements,
+    decrire,
+    deplacements,
+    ecrire,
+    jeu_canonique,
+    liens_effectifs,
+    lire_prefixe,
+    preparer,
+)
 
 
 def charger_listes() -> tuple[set[str], set[str]]:
@@ -54,17 +64,42 @@ class Command(BaseCommand):
     def handle(self, *args, **options) -> None:
         try:
             annales, copies = charger_listes()
-            plan = preparer(annales, copies, ExamContext.objects.all())
+            brut = set(annales) | set(copies)
+            moves = deplacements(brut)
+            virtuel = jeu_canonique(brut, moves)
+            epreuves = list(ExamContext.objects.all())
+            plan = preparer(
+                {cle for cle in virtuel if cle.startswith("annales/")},
+                {cle for cle in virtuel if cle.startswith("copies/")},
+                epreuves,
+                liens_effectifs(brut, epreuves),
+            )
         except ListeInutilisable as exc:
             self.stderr.write(f"Liste inutilisable ({exc}). Aucune écriture.")
             return
 
+        for move in moves:
+            self.stdout.write(f"déplacer {move.source} vers {move.destination}")
         for ligne in decrire(plan):
             self.stdout.write(ligne)
         if options["dry_run"]:
             self.stdout.write("Dry-run terminé. Rien n'a été écrit.")
             return
-        if not plan.a_un_diff:
+        if not plan.a_un_diff and not moves:
             return
-        with transaction.atomic():
-            ecrire(plan)
+        if plan.a_un_diff:
+            with transaction.atomic():
+                ecrire(plan)
+        if moves:
+            deplacer_objets(moves)
+
+
+def deplacer_objets(moves) -> None:
+    """Déplace les objets du seau. Une liste incomplète n'arrive pas jusqu'ici."""
+    params = parametres_r2()
+    client = client_s3(
+        endpoint_url=params["endpoint_url"],
+        access_key_id=params["access_key_id"],
+        secret_access_key=params["secret_access_key"],
+    )
+    appliquer_deplacements(client, params["bucket"], moves)

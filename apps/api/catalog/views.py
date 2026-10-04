@@ -15,10 +15,13 @@ from __future__ import annotations
 
 from django.db.models import Count, Exists, OuterRef, Prefetch, Q
 from django.http import Http404, HttpResponseRedirect
-from django.shortcuts import get_object_or_404
 from rest_framework import generics
 
+from bellecopie.corpus.index import _slugify
+
+from .cles import decouper_slug
 from .corpus_v1 import filtrer_v1, urls_officielles
+from .filieres import decouper_liste
 from .models import ExamContext, GeneratedCopy
 from .presence import cles_publiees
 from .serializers import ExamContextDetailSerializer, ExamContextListSerializer
@@ -117,6 +120,12 @@ class ExamContextDetailView(_CachePublicMixin, _DocumentsMixin, generics.Retriev
             Prefetch("copies", queryset=publiees, to_attr="copies_publiees")
         )
 
+    def get_object(self):
+        epreuve = epreuve_par_slug(self.get_queryset(), self.kwargs[self.lookup_field])
+        if epreuve is None:
+            raise Http404
+        return epreuve
+
 
 def _url_officielle(ep: ExamContext, type_doc: str) -> str:
     """URL stockée sur l'épreuve, sinon repli manifeste."""
@@ -127,9 +136,50 @@ def _url_officielle(ep: ExamContext, type_doc: str) -> str:
     return sujet_url if type_doc == TYPE_SUJET else rapport_url
 
 
+def epreuve_par_slug(qs, slug: str):
+    """Ligne de slug, ou la filière canonique si l'adresse est encore celle de la liste.
+
+    L'ancienne adresse ne désigne plus une ligne : elle ouvre l'épreuve simple
+    qui porte le fichier. Une filière déjà simple se résout par son slug.
+    """
+    directe = qs.filter(slug=slug).first()
+    if directe is not None and decouper_liste(directe.filiere) is None:
+        return directe
+    alias = _identite_alias(slug)
+    if alias is not None:
+        concours, filiere, matiere, annee = alias
+        candidat = f"{concours}_{filiere}_{matiere}_{annee}"
+        trouve = qs.filter(slug=candidat).first()
+        if trouve is None:
+            for epreuve in qs.filter(annee=annee):
+                if (
+                    _slugify(epreuve.concours),
+                    _slugify(epreuve.filiere),
+                    _slugify(epreuve.matiere),
+                ) == (concours, filiere, matiere):
+                    trouve = epreuve
+                    break
+        if trouve is not None:
+            return trouve
+    return directe
+
+
+def _identite_alias(slug: str):
+    segments = decouper_slug(slug)
+    if segments is None:
+        return None
+    concours, filiere, matiere, annee = segments
+    liste = decouper_liste(filiere)
+    if liste is None:
+        return None
+    return concours, liste[0], matiere, int(annee)
+
+
 def _rediriger_officiel(request, slug: str, type_doc: str):
     """Redirige vers le PDF officiel de la banque — le site n'héberge pas sujet/rapport."""
-    ep = get_object_or_404(filtrer_v1(ExamContext.objects.all()), slug=slug)
+    ep = epreuve_par_slug(filtrer_v1(ExamContext.objects.all()), slug)
+    if ep is None:
+        raise Http404
     url = _url_officielle(ep, type_doc)
     if not url:
         raise Http404("document officiel indisponible")

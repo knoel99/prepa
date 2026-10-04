@@ -374,21 +374,44 @@ describe("filtres à plusieurs valeurs", () => {
       fiche("HEC", "ecg", "Maths", 2026),
     ];
     const annees = [2026];
-    assert.deepEqual(optionsFiltres(epreuves).filieres, ["ECG", "MP", "MP-MPI", "PC"]);
+    const avecCommune = [
+      ...epreuves,
+      fiche("ccinp", "mp", "français-philosophie", 2026),
+      fiche("ccinp", "mp-mpi-pc-psi-tpc-tsi", "français-philosophie", 2026),
+    ];
+    assert.deepEqual(optionsFiltres(avecCommune).filieres, [
+      "ECG",
+      "MP",
+      "MPI",
+      "PC",
+      "PSI",
+      "TPC",
+      "TSI",
+    ]);
+    assert.equal(optionsFiltres(avecCommune).filieres.includes("MP-MPI"), false);
     const etatMp: EtatFiltres = { ...etatVide(), filiere: ["mp"] };
     assert.equal(tagsActifs(etatMp, annees)[0]?.libelle, "MP");
     assert.deepEqual(
-      filtrerCatalogue(epreuves, { ...etatVide(), filiere: ["MP"] }, annees).map((ep) => ep.slug).sort(),
-      ["Centrale-MP-Maths-2026", "X-ENS-MP-Physique-2026", "X-ENS-mp-Maths A-2026"].sort(),
+      filtrerCatalogue(avecCommune, { ...etatVide(), filiere: ["MP"] }, annees)
+        .map((ep) => ep.slug)
+        .sort(),
+      [
+        "Centrale-MP-Maths-2026",
+        "X-ENS-MP-Physique-2026",
+        "X-ENS-mp-Maths A-2026",
+        "X-ENS-mp-mpi-Info-2026",
+        "ccinp-mp-français-philosophie-2026",
+        "ccinp-mp-mpi-pc-psi-tpc-tsi-français-philosophie-2026",
+      ].sort(),
     );
     const croise: EtatFiltres = { ...etatVide(), concours: ["X-ENS"], filiere: ["MP"] };
     assert.deepEqual(
-      filtrerCatalogue(epreuves, croise, annees).map((ep) => ep.slug).sort(),
-      ["X-ENS-MP-Physique-2026", "X-ENS-mp-Maths A-2026"].sort(),
+      filtrerCatalogue(avecCommune, croise, annees).map((ep) => ep.slug).sort(),
+      ["X-ENS-MP-Physique-2026", "X-ENS-mp-Maths A-2026", "X-ENS-mp-mpi-Info-2026"].sort(),
     );
-    assert.deepEqual(optionsMenus(epreuves, { ...etatVide(), concours: ["X-ENS"] }).filieres, [
+    assert.deepEqual(optionsMenus(avecCommune, { ...etatVide(), concours: ["X-ENS"] }).filieres, [
       "MP",
-      "MP-MPI",
+      "MPI",
       "PC",
     ]);
     assert.deepEqual(optionsMenus(epreuves, { ...etatVide(), filiere: ["MP"] }).concours, [

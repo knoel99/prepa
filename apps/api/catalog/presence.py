@@ -72,6 +72,7 @@ def presence_pour(
     *,
     segments: tuple[str, str, str, str] | None = None,
     cles_copies: list[str] | None = None,
+    cles_annales: list[str] | None = None,
 ) -> PresenceDocuments:
     """Drapeaux d'une épreuve. Une clé d'une autre épreuve ne compte pas.
 
@@ -81,11 +82,14 @@ def presence_pour(
     ``copies/<slug>.<ext>``, tant que le déplacement n'a pas eu lieu.
     """
 
+    stockees = tuple(cle for cle in (cles_annales or []) if isinstance(cle, str))
+
     def annale(role: str, ext: str) -> tuple[str, ...]:
         candidats = [f"annales/{slug}/{role}.{ext}"]
         if segments is not None:
             concours, filiere, matiere, annee = segments
             candidats.append(f"annales/{concours}/{filiere}/{matiere}/{annee}/{role}.{ext}")
+        candidats.extend(cle for cle in stockees if cle.endswith(f"/{role}.{ext}"))
         return tuple(candidats)
 
     copie_md, copie_pdf = _copies(slug, cles, cles_copies)
