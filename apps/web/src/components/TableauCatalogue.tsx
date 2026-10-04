@@ -13,18 +13,18 @@ import {
 import type { EpreuveList } from "@/lib/types";
 
 /**
- * Filière reste à gauche. Matière se fige aussi quand les deux colonnes
- * tiennent dans le cadre (voir le conteneur `.catalogue`) ; sinon elle
- * défile avec le reste. Année, Sujet, Rapport et Copie commentée gardent
- * leur largeur.
+ * Filière, Matière, Année, Sujet, Rapport, Copie commentée.
+ * Aucune colonne n'est figée : le tableau, en-têtes compris, défile
+ * horizontalement d'un bloc. Filière et Matière prennent la largeur
+ * de leur contenu (sigle, nom de matière).
  */
 const COLONNES = [
-  { id: "filiere", label: "Filière", classe: "catalogue__filiere", figee: true },
-  { id: "matiere", label: "Matière", classe: "catalogue__matiere", figee: false },
-  { id: "annee", label: "Année", classe: "catalogue__annee", figee: false },
-  { id: "sujet", label: "Sujet", classe: "catalogue__sujet", figee: false },
-  { id: "rapport", label: "Rapport", classe: "catalogue__rapport", figee: false },
-  { id: "copie", label: "Copie commentée", classe: "catalogue__copie", figee: false },
+  { id: "filiere", label: "Filière", classe: "catalogue__filiere" },
+  { id: "matiere", label: "Matière", classe: "catalogue__matiere" },
+  { id: "annee", label: "Année", classe: "catalogue__annee" },
+  { id: "sujet", label: "Sujet", classe: "catalogue__sujet" },
+  { id: "rapport", label: "Rapport", classe: "catalogue__rapport" },
+  { id: "copie", label: "Copie commentée", classe: "catalogue__copie" },
 ] as const;
 
 function sujetPresent(ep: EpreuveList): boolean {
@@ -81,13 +81,13 @@ function LigneEpreuve({ ep }: { ep: EpreuveList }) {
   const filiere = libelleFiliere(ep.filiere);
   return (
     <tr className="catalogue__ligne">
-      <td className="catalogue__fige catalogue__filiere" title={filiere}>
+      <td className="catalogue__filiere" title={filiere}>
         {filiere}
       </td>
       <td className="catalogue__matiere">
         <Link
           href={`/epreuves/${ep.slug}`}
-          className="catalogue__matiere-lien font-medium text-[#0a0a0a] hover:underline"
+          className="font-medium text-[#0a0a0a] hover:underline"
           title={ep.matiere}
         >
           {ep.matiere}
@@ -179,11 +179,7 @@ function CadreCatalogue({ blocs }: { blocs: Bloc[] }) {
               <th
                 key={colonne.id}
                 scope="col"
-                className={
-                  colonne.figee
-                    ? `catalogue__entete catalogue__fige ${colonne.classe}`
-                    : `catalogue__entete ${colonne.classe}`
-                }
+                className={`catalogue__entete ${colonne.classe}`}
               >
                 {colonne.label}
               </th>
@@ -243,12 +239,12 @@ function blocsAnnuaire(epreuves: EpreuveList[]): Bloc[] {
 
 /**
  * Annuaire groupé par banque affichée.
- * Le tableau est le même au téléphone et au bureau. Filière reste visible.
- * Matière se fige à côté quand les deux tiennent dans le cadre. Année, sujet,
- * rapport et copie commentée gardent leur largeur et se rejoignent en
- * défilant. L'en-tête de colonnes reste visible au défilement vertical.
- * L'accueil (année 2026) ouvre une famille qui a une copie commentée.
- * L'annuaire entier pose les surbrillances puis replie les concours.
+ * Le tableau est le même au téléphone et au bureau : pas de liste empilée,
+ * pas de colonne figée. Filière et Matière serrent leur contenu ; le reste
+ * du tableau, en-têtes compris, défile avec elles. L'en-tête de colonnes
+ * reste visible au défilement vertical. L'accueil (année 2026) ouvre une
+ * famille qui a une copie commentée. L'annuaire entier pose les
+ * surbrillances puis replie les concours.
  */
 export function TableauCatalogue({
   epreuves,
