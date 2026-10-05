@@ -19,7 +19,7 @@ export function slugValide(slug: string): boolean {
  * bloc Latin À-ɏ, segments séparés par un seul tiret.
  */
 export const ANCRE_QUESTION_MAX = 500;
-const ANCRE_QUESTION = /^[0-9a-z_\u00c0-\u024f]+(?:-[0-9a-z_\u00c0-\u024f]+)*$/u;
+const ANCRE_QUESTION = /^[0-9a-z_À-ɏ]+(?:-[0-9a-z_À-ɏ]+)*$/u;
 
 export function ancreQuestionValide(valeur: string): boolean {
   const propre = valeur.trim();
