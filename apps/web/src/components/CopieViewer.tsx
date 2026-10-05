@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { QuestionBlocs } from "@/components/QuestionBlocs";
+import { SommaireCopie } from "@/components/SommaireCopie";
 import { brancherSelectionBlocs } from "@/lib/selectionBlocs";
+import { extraireSommaire } from "@/lib/sommaireCopie";
 
 export { ancre } from "@/lib/htmlCopie";
 
@@ -15,6 +17,8 @@ export { ancre } from "@/lib/htmlCopie";
  * Sur une copie (`slug`), un clic sélectionne les `[data-bloc]`.
  * Les ids choisis se lisent sur l'article (`selectionBlocs.ts`).
  * `QuestionBlocs` pose une question de discussion sur cette sélection.
+ * `SommaireCopie` saute aux titres déjà ancrés (`id` / `data-ancre`),
+ * hors de l'article pour ne pas changer la sélection.
  */
 export function CopieViewer({
   contenu,
@@ -29,6 +33,7 @@ export function CopieViewer({
   const [html, setHtml] = useState<string | null>(null);
   const articleRef = useRef<HTMLElement>(null);
   const annonceRef = useRef<HTMLParagraphElement>(null);
+  const sommaire = useMemo(() => (html && slug ? extraireSommaire(html) : []), [html, slug]);
 
   useEffect(() => {
     let ignore = false;
@@ -71,6 +76,7 @@ export function CopieViewer({
         </p>
       ) : null}
       <p ref={annonceRef} className="copie-annonce" aria-live="polite" aria-atomic="true" />
+      {slug && sommaire.length > 0 ? <SommaireCopie entrees={sommaire} articleRef={articleRef} /> : null}
       <article
         ref={articleRef}
         className="copie-prose min-w-0 max-w-full text-[1rem] leading-relaxed text-plume"

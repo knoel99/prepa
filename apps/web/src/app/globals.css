@@ -707,3 +707,211 @@ td.catalogue__annee {
 .question-bloc-reserve--ouverte {
   height: min(70vh, 28rem);
 }
+
+/*
+ * Sommaire des titres (issue #157). Les liens visent les `id` déjà
+ * rendus. Sous 1280 px : tiroir fermé (translate hors écran), la copie
+ * reste lisible ; un bouton sticky l'ouvre. À partir de 1280 px : volet
+ * dans la marge gauche de la fiche (max-w-3xl), le bouton disparaît.
+ * z-index sous la barre de question (30) : elle reste cliquable.
+ */
+.sommaire-barre {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 0.15rem 0 0.65rem;
+  background: #fff;
+}
+
+.sommaire-bouton,
+.sommaire__fermer,
+.sommaire__lien {
+  font: inherit;
+}
+
+.sommaire-bouton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 999px;
+  background: #fff;
+  color: #1a1a1a;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sommaire-bouton:hover,
+.sommaire__fermer:hover {
+  border-color: #1a1a1a;
+}
+
+.sommaire-fond {
+  position: fixed;
+  z-index: 27;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  background: rgba(10, 10, 10, 0.28);
+  cursor: pointer;
+}
+
+.sommaire {
+  position: fixed;
+  z-index: 28;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(18.5rem, calc(100vw - 3rem));
+  max-width: 100%;
+  overflow: hidden;
+  border-right: 1px solid #e6e6e6;
+  background: #fff;
+  box-shadow: 8px 0 24px rgba(10, 10, 10, 0.08);
+  padding: 0.85rem 0.75rem 0.75rem;
+  pointer-events: none;
+  visibility: hidden;
+  transform: translateX(-105%);
+  transition: transform 180ms ease;
+}
+
+.sommaire[data-ouvert="true"] {
+  pointer-events: auto;
+  visibility: visible;
+  transform: none;
+}
+
+.sommaire:focus {
+  outline: none;
+}
+
+.sommaire__entete {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.sommaire__titre {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a8a8a;
+}
+
+.sommaire__fermer {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 0;
+  background: transparent;
+  padding: 0.35rem 0.5rem;
+  color: #3f3f3f;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.sommaire__corps {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  /* La barre de question recouvre le bas : les derniers liens restent joignables. */
+  padding-bottom: 6rem;
+}
+
+.sommaire__liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sommaire__liste .sommaire__liste {
+  padding-left: 0.7rem;
+}
+
+.sommaire__lien {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.45rem;
+  border-radius: 0.25rem;
+  color: #3f3f3f;
+  font-size: 13px;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.sommaire__item--h2 > .sommaire__lien {
+  color: #1a1a1a;
+  font-weight: 600;
+}
+
+.sommaire__item--h4 > .sommaire__lien {
+  color: #5f5f5f;
+}
+
+.sommaire__lien[aria-current="location"] {
+  color: #0a0a0a;
+  font-weight: 600;
+  background: #f7f4f4;
+  box-shadow: inset 2px 0 0 #6b2d2d;
+}
+
+@media (hover: hover) {
+  .sommaire__lien:hover {
+    background: #f7f7f7;
+  }
+}
+
+.sommaire-bouton:focus-visible,
+.sommaire__fermer:focus-visible,
+.sommaire__lien:focus-visible,
+.sommaire-fond:focus-visible {
+  outline: 2px solid #168a49;
+  outline-offset: 2px;
+}
+
+@media (min-width: 1280px) {
+  .sommaire-barre {
+    display: none;
+  }
+
+  .sommaire-fond {
+    display: none;
+  }
+
+  .sommaire__fermer {
+    display: none;
+  }
+
+  .sommaire {
+    top: 4.75rem;
+    bottom: 0.75rem;
+    left: max(0.75rem, calc((100% - 48rem) / 2 - 14.75rem));
+    width: 14rem;
+    border: 1px solid #ededed;
+    border-radius: 0.75rem;
+    box-shadow: none;
+    pointer-events: auto;
+    visibility: visible;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sommaire {
+    transition: none;
+  }
+}
