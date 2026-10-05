@@ -751,3 +751,83 @@ class IngestAnnalesV1Tests(AvecFront, TestCase):
         self.assertIn("x-ens_mp_maths-a_2022", texte)
         self.assertIn("x-ens_mp_maths-a_2026", texte)
         self.assertIn("polytechnique.edu", texte)
+
+
+class AliasSlugEpreuveTests(AvecFront, TestCase):
+    """Résolution des anciens slugs X/X-ENS vers la fiche canonique."""
+
+    def setUp(self):
+        self.maths_b = ExamContext.objects.create(
+            concours="x",
+            filiere="mp",
+            matiere="maths-b",
+            annee=2025,
+            slug="x_mp_maths-b_2025",
+            has_sujet=True,
+        )
+        # Orpheline encore en base (CdC : pas de delete avant redirects testés).
+        ExamContext.objects.create(
+            concours="x-ens",
+            filiere="mp",
+            matiere="maths-b",
+            annee=2025,
+            slug="x-ens_mp_maths-b_2025",
+        )
+        self.maths_pc = ExamContext.objects.create(
+            concours="x-ens",
+            filiere="pc",
+            matiere="maths-pc",
+            annee=2025,
+            slug="x-ens_pc_maths-pc_2025",
+            has_sujet=True,
+        )
+        ExamContext.objects.create(
+            concours="x-ens",
+            filiere="pc",
+            matiere="maths",
+            annee=2025,
+            slug="x-ens_pc_maths_2025",
+        )
+        self.phys_a = ExamContext.objects.create(
+            concours="x",
+            filiere="pc",
+            matiere="physique-a",
+            annee=2025,
+            slug="x_pc_physique-a_2025",
+            has_sujet=True,
+        )
+        ExamContext.objects.create(
+            concours="x-ens",
+            filiere="pc",
+            matiere="physique-a",
+            annee=2025,
+            slug="x-ens_pc_physique-a_2025",
+        )
+
+    def test_anciens_slugs_renvoient_la_fiche_canonique(self):
+        cas = [
+            ("x-ens_mp_maths-b_2025", "x_mp_maths-b_2025"),
+            ("x-ens_pc_maths_2025", "x-ens_pc_maths-pc_2025"),
+            ("x-ens_pc_physique-a_2025", "x_pc_physique-a_2025"),
+        ]
+        for ancien, canon in cas:
+            with self.subTest(ancien=ancien):
+                r = self.client.get(f"/api/catalog/epreuves/{ancien}/")
+                self.assertEqual(r.status_code, 200)
+                self.assertEqual(r.json()["slug"], canon)
+
+    def test_slug_canonique_reste_direct(self):
+        r = self.client.get("/api/catalog/epreuves/x_mp_maths-b_2025/")
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r.json()["slug"], "x_mp_maths-b_2025")
+
+    def test_epreuve_par_slug_resout_avant_la_ligne_orpheline(self):
+        from catalog.views import epreuve_par_slug
+
+        qs = ExamContext.objects.all()
+        self.assertEqual(epreuve_par_slug(qs, "x-ens_mp_maths-b_2025").slug, "x_mp_maths-b_2025")
+        self.assertEqual(epreuve_par_slug(qs, "x-ens_pc_maths_2025").slug, "x-ens_pc_maths-pc_2025")
+        self.assertEqual(
+            epreuve_par_slug(qs, "x-ens_pc_physique-a_2025").slug, "x_pc_physique-a_2025"
+        )
+        self.assertEqual(epreuve_par_slug(qs, "x_mp_maths-b_2025").slug, "x_mp_maths-b_2025")

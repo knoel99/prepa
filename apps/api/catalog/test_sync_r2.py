@@ -716,3 +716,125 @@ class SyncPeriodiqueTests(TestCase):
         ):
             passer_une_fois()
         relacher.assert_called_once()
+
+
+class AliasIdentiteTests(TestCase):
+    """Voie 2 : copies sous x-ens mal préfixées → fiche canonique, 0 delete."""
+
+    COPIE_MATHS_B = "copies/x-ens/mp/maths-b/2025/claude.md"
+    COPIE_MATHS_B_COURS = "copies/x-ens/mp/maths-b/2025/claude-cours.md"
+    ANNALE_MATHS_B = "annales/x/mp/maths-b/2025/sujet.pdf"
+    ANNALE_MATHS_B_MD = "annales/x/mp/maths-b/2025/sujet.md"
+    SLUG_CANON = "x_mp_maths-b_2025"
+    SLUG_ANCIEN = "x-ens_mp_maths-b_2025"
+
+    COPIE_MATHS_PC = "copies/x-ens/pc/maths/2025/claude.md"
+    ANNALE_MATHS_PC = "annales/x-ens/pc/maths-pc/2025/sujet.pdf"
+    SLUG_MATHS_PC = "x-ens_pc_maths-pc_2025"
+    SLUG_MATHS_ANCIEN = "x-ens_pc_maths_2025"
+
+    COPIE_PHYSA = "copies/x-ens/pc/physique-a/2025/claude.md"
+    ANNALE_PHYSA = "annales/x/pc/physique-a/2025/sujet.pdf"
+    SLUG_PHYSA = "x_pc_physique-a_2025"
+    SLUG_PHYSA_ANCIEN = "x-ens_pc_physique-a_2025"
+
+    def test_appliquer_alias_reecrit_l_identite_sans_toucher_la_cle(self):
+        from catalog.sync_r2 import appliquer_alias_identite, decouper
+
+        parse = decouper(self.COPIE_MATHS_B)
+        assert parse is not None
+        canon = appliquer_alias_identite(parse)
+        self.assertEqual(canon.cle, self.COPIE_MATHS_B)
+        self.assertEqual((canon.concours, canon.filiere, canon.matiere), ("x", "mp", "maths-b"))
+        self.assertEqual(canon.slug, self.SLUG_CANON)
+
+    def test_copies_x_ens_s_attachent_a_la_fiche_x_sans_recreer_l_ancienne(self):
+        ExamContext.objects.create(
+            concours="x",
+            filiere="mp",
+            matiere="maths-b",
+            annee=2025,
+            slug=self.SLUG_CANON,
+            chemin_sujet_md=self.ANNALE_MATHS_B_MD,
+        )
+        ancien = ExamContext.objects.create(
+            concours="x-ens",
+            filiere="mp",
+            matiere="maths-b",
+            annee=2025,
+            slug=self.SLUG_ANCIEN,
+            cles_copies=[self.COPIE_MATHS_B, self.COPIE_MATHS_B_COURS],
+        )
+        _commande(
+            {self.ANNALE_MATHS_B, self.ANNALE_MATHS_B_MD},
+            {self.COPIE_MATHS_B, self.COPIE_MATHS_B_COURS},
+        )
+        self.assertEqual(ExamContext.objects.filter(slug=self.SLUG_ANCIEN).count(), 1)
+        canon = ExamContext.objects.get(slug=self.SLUG_CANON)
+        self.assertEqual(
+            sorted(canon.cles_copies),
+            sorted([self.COPIE_MATHS_B, self.COPIE_MATHS_B_COURS]),
+        )
+        ancien.refresh_from_db()
+        self.assertEqual(ancien.cles_copies, [])
+        self.assertEqual(ancien.chemin_sujet_md, "")
+
+    def test_ne_supprime_pas_l_ancienne_fiche_alias(self):
+        ExamContext.objects.create(
+            concours="x",
+            filiere="mp",
+            matiere="maths-b",
+            annee=2025,
+            slug=self.SLUG_CANON,
+        )
+        ExamContext.objects.create(
+            concours="x-ens",
+            filiere="mp",
+            matiere="maths-b",
+            annee=2025,
+            slug=self.SLUG_ANCIEN,
+            cles_copies=[self.COPIE_MATHS_B],
+        )
+        _commande({self.ANNALE_MATHS_B}, {self.COPIE_MATHS_B})
+        self.assertTrue(ExamContext.objects.filter(slug=self.SLUG_ANCIEN).exists())
+        self.assertTrue(ExamContext.objects.filter(slug=self.SLUG_CANON).exists())
+
+    def test_les_trois_alias_maths_pc_et_physique_a(self):
+        ExamContext.objects.create(
+            concours="x-ens", filiere="pc", matiere="maths-pc", annee=2025, slug=self.SLUG_MATHS_PC
+        )
+        ExamContext.objects.create(
+            concours="x-ens",
+            filiere="pc",
+            matiere="maths",
+            annee=2025,
+            slug=self.SLUG_MATHS_ANCIEN,
+            cles_copies=[self.COPIE_MATHS_PC],
+        )
+        ExamContext.objects.create(
+            concours="x", filiere="pc", matiere="physique-a", annee=2025, slug=self.SLUG_PHYSA
+        )
+        ExamContext.objects.create(
+            concours="x-ens",
+            filiere="pc",
+            matiere="physique-a",
+            annee=2025,
+            slug=self.SLUG_PHYSA_ANCIEN,
+            cles_copies=[self.COPIE_PHYSA],
+        )
+        _commande(
+            {self.ANNALE_MATHS_PC, self.ANNALE_PHYSA},
+            {self.COPIE_MATHS_PC, self.COPIE_PHYSA},
+        )
+        self.assertEqual(
+            sorted(ExamContext.objects.get(slug=self.SLUG_MATHS_PC).cles_copies),
+            [self.COPIE_MATHS_PC],
+        )
+        self.assertEqual(
+            sorted(ExamContext.objects.get(slug=self.SLUG_PHYSA).cles_copies),
+            [self.COPIE_PHYSA],
+        )
+        self.assertEqual(ExamContext.objects.get(slug=self.SLUG_MATHS_ANCIEN).cles_copies, [])
+        self.assertEqual(ExamContext.objects.get(slug=self.SLUG_PHYSA_ANCIEN).cles_copies, [])
+        self.assertTrue(ExamContext.objects.filter(slug=self.SLUG_MATHS_ANCIEN).exists())
+        self.assertTrue(ExamContext.objects.filter(slug=self.SLUG_PHYSA_ANCIEN).exists())

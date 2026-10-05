@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 import { ApiException, detailEpreuve, listerEpreuvesToutes } from "@/lib/api";
 import { hrefAliasEpreuve } from "@/lib/adresseEpreuve";
@@ -97,7 +97,7 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
   }
   if (!ep) notFound();
   const alias = hrefAliasEpreuve(slug, ep.slug, sp);
-  if (alias) redirect(alias);
+  if (alias) permanentRedirect(alias);
 
   const ref = referencementEpreuve(ep.slug, doc, dispoDe(ep));
   const texteStocke = texteActif(ep, ref.actif);
