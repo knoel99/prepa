@@ -1,5 +1,6 @@
 "use server";
 
+import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { entetesInternes, origineApi } from "@/lib/origine";
@@ -144,7 +145,10 @@ export async function confirmerAdresse(
 export async function deconnecter(): Promise<void> {
   await revoquerRefresh();
   await effacerCookie();
-  redirect("/compte");
+  // Déjà sur /compte : redirect() vers la même adresse rejette l'action
+  // (NEXT_REDIRECT) et le routeur peut garder l'arbre connecté. Il faut alors
+  // un second clic. refresh() réapplique le rendu anonyme dans cette réponse.
+  refresh();
 }
 
 export async function supprimerCompte(

@@ -129,7 +129,16 @@ export async function poserSession(jetons: {
 }
 
 export async function effacerCookie(): Promise<void> {
-  (await cookies()).set(NOM_COOKIE, "", { ...optionsCookieSession(), maxAge: 0 });
+  const options = optionsCookieSession();
+  // delete() pose Expires à l'époque. maxAge: 0 est ignoré par le normaliseur
+  // de cookies (0 est falsy) et certains navigateurs ne retirent pas le cookie.
+  (await cookies()).delete({
+    name: NOM_COOKIE,
+    path: options.path,
+    httpOnly: options.httpOnly,
+    secure: options.secure,
+    sameSite: options.sameSite,
+  });
 }
 
 async function lireSessionScellee(): Promise<SessionScellee | null> {
