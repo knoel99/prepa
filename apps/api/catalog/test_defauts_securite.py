@@ -39,6 +39,8 @@ class DefautsSecuriteTests(SimpleTestCase):
             "assert settings.DEBUG is False, settings.DEBUG\n"
             "assert settings.ALLOWED_HOSTS == ['localhost', '127.0.0.1'], settings.ALLOWED_HOSTS\n"
             "assert settings.SECURE_SSL_REDIRECT is True\n"
+            "assert settings.SECURE_REDIRECT_EXEMPT == [r'^healthz$']\n"
+            "assert settings.DATABASES['default']['CONN_HEALTH_CHECKS'] is True\n"
         )
         resultat = subprocess.run(
             [sys.executable, "-c", script],

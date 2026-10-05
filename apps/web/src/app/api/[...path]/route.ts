@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 import { NOM_COOKIE } from "@/lib/cookie";
 import { origineApi } from "@/lib/origine";
+import { fetchAvecReprise } from "@/lib/reprise";
 import { poserSecretFront } from "@/lib/secretFront";
 
 const METHODES_AVEC_CORPS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
@@ -88,7 +89,17 @@ async function proxy(
     init.body = await request.arrayBuffer();
   }
 
-  const amont = await fetch(cible, init);
+  // GET/HEAD seulement : une écriture déjà appliquée ne se rejoue pas.
+  const tentatives = request.method === "GET" || request.method === "HEAD" ? 3 : 1;
+  let amont: Response;
+  try {
+    amont = await fetchAvecReprise(cible, init, { tentatives });
+  } catch {
+    return NextResponse.json(
+      { detail: "Service momentanément indisponible." },
+      { status: 503 },
+    );
+  }
   const entetes = entetesAmont(amont);
 
   return new NextResponse(amont.body, {

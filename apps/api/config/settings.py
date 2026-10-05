@@ -144,6 +144,10 @@ if (_base_de_donnees.get("ENGINE") or "").endswith("postgresql"):
     _libpq = _options.get("options") or ""
     if "search_path" not in _libpq:
         _options["options"] = f"{_libpq} -c search_path=auth,catalogue,public".strip()
+# conn_max_age garde la socket. Postgres (ou l'arrêt de l'instance précédente)
+# peut la fermer : sans ce contrôle, la requête suivante — souvent le login —
+# lève OperationalError et le BFF l'affichait comme un mot de passe faux.
+_base_de_donnees["CONN_HEALTH_CHECKS"] = True
 DATABASES = {"default": _base_de_donnees}
 
 AUTH_PASSWORD_VALIDATORS = [
@@ -260,6 +264,9 @@ SPECTACULAR_SETTINGS = {
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SECURE_SSL_REDIRECT = True
+    # La sonde Render est un GET HTTP direct. Un 301 compterait comme « sain »
+    # (2xx/3xx) sans jamais exécuter le SELECT 1.
+    SECURE_REDIRECT_EXEMPT = [r"^healthz$"]
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
     # HSTS prudent (1 h) : tout passe déjà en TLS chez Render. Monter la durée

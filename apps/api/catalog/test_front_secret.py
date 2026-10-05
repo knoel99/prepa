@@ -8,9 +8,13 @@ from __future__ import annotations
 
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 from django.conf import settings
-from django.test import TestCase, override_settings
+from django.db.utils import OperationalError
+from django.http import HttpResponse
+from django.middleware.security import SecurityMiddleware
+from django.test import RequestFactory, TestCase, override_settings
 
 from catalog.models import ExamContext
 
@@ -144,6 +148,27 @@ class FrontSecretTests(TestCase):
         r = self.client.get("/healthz")
         self.assertEqual(r.status_code, 200)
         self.assertEqual(r.json(), {"status": "ok"})
+
+    def test_healthz_503_sans_detail_si_base_coupee(self):
+        with (
+            patch("config.urls.connection.cursor", side_effect=OperationalError("base coupée")),
+            self.assertLogs("config.urls", level="WARNING"),
+        ):
+            r = self.client.get("/healthz")
+        self.assertEqual(r.status_code, 503)
+        self.assertEqual(r.json(), {"status": "indisponible"})
+        self.assertNotIn("coupée", r.content.decode())
+
+    def test_healthz_echappe_a_la_redirection_tls(self):
+        # Construit ici : le middleware lit l'exemption à l'initialisation.
+        # Un 301 compterait comme sonde réussie sans SELECT 1.
+        with override_settings(SECURE_SSL_REDIRECT=True, SECURE_REDIRECT_EXEMPT=[r"^healthz$"]):
+            sonde = SecurityMiddleware(lambda _requete: HttpResponse("ok"))
+            reponse = sonde(RequestFactory().get("/healthz"))
+            self.assertEqual(reponse.status_code, 200)
+            autre = SecurityMiddleware(lambda _requete: HttpResponse("ok"))
+            redirection = autre(RequestFactory().get("/compte"))
+        self.assertEqual(redirection.status_code, 301)
 
     def test_auth_sans_cet_entete(self):
         moi = self.client.get("/api/auth/moi/")

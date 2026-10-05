@@ -64,7 +64,8 @@ Render fabriquerait deux valeurs différentes.
 
 Le build de `bellecopie-api` exécute `collectstatic + migrate + seed_demo`. Une fois vert :
 
-- `https://bellecopie-api.onrender.com/healthz` → `{"status": "ok"}`
+- `https://bellecopie-api.onrender.com/healthz` → `{"status": "ok"}` (503 si Postgres ne répond pas : Render ne bascule pas le trafic)
+- `https://bellecopie-front.onrender.com/healthz` → `{"status": "ok"}` sans charger le catalogue (la sonde n'est pas `/`)
 - `https://bellecopie-api.onrender.com/api/catalog/epreuves/` sans en-tête → refusé
 - le même appel avec `X-Bellecopie-Front: $BELLECOPIE_FRONT_SECRET` → le catalogue
 - le site front affiche le catalogue (le serveur Next pose l'en-tête, pas le navigateur)
