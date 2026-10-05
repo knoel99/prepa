@@ -311,7 +311,7 @@ describe("calculs longs découpés au rendu", () => {
 
     // exclusions #107 : promo bloc seulement
     const defs =
-      "$(1) = CO_{2,(aq)},H_{2}O ; (2) = HCO_{3}^{-} ; (3) = CO_{3}^{2-}";
+      "$(1) = CO_{2,(aq)},H_{2}O ; (2) = HCO_{3}^{-} ; (3) = CO_{3}^{2-}$";
     const d = decouperCalculsLongs(defs);
     assert.equal(d.includes("aligned"), false);
     assert.match(d, /^\$\$\n/);
@@ -378,7 +378,7 @@ describe("symboles décomposés par la conversion PDF", () => {
   it("\\in/ devient \\notin et /= devient \\neq, dans les formules seulement", () => {
     assert.equal(reparerConversion("\\theta \\in/ \\{0,\\pi\\}"), "\\theta \\notin \\{0,\\pi\\}");
     assert.equal(reparerConversion("\\sum_{i/=j} p_{j}/=0"), "\\sum_{i\\neq j} p_{j}\\neq 0");
-    assert.equal(reparerConversion("/=",), "\\neq ");
+    assert.equal(reparerConversion("/="), "\\neq ");
     // `\\pi/2`, `a/b`, `a //= b` : intacts.
     for (const tex of ["\\pi/2", "\\frac{a}{b}/c", "a //= b", "x \\in [0,1]"]) {
       assert.equal(reparerConversion(tex), tex);
