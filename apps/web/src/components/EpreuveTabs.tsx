@@ -1,7 +1,9 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { hrefDocument } from "@/lib/api";
 import { ANCRE_MARKDOWN, type LienPdf } from "@/lib/affichageFiche";
 import { modeAffichageCopies, varianteOuverte } from "@/lib/copiesAffichage";
+import { hrefDiscussions } from "@/lib/discussions";
 import { ongletDisponible, type Onglet, type StockDocuments } from "@/lib/onglets";
 import type { CopieCommentee, CopieDetail } from "@/lib/types";
 import { DocumentPanneau, type VueDocument } from "./DocumentPanneau";
@@ -50,6 +52,8 @@ export function EpreuveTabs({
   actif,
   vue,
   variante,
+  nbFils = null,
+  discussions = null,
 }: {
   slug: string;
   sujetUrl?: string | null;
@@ -63,7 +67,12 @@ export function EpreuveTabs({
   actif: Onglet | null;
   vue: VueDocument;
   variante?: string;
+  /** Nombre de fils de l'épreuve, affiché dans l'onglet. Null : inconnu (API muette). */
+  nbFils?: number | null;
+  /** Panneau Discussions quand `?doc=discussions` est demandé, sinon null. */
+  discussions?: ReactNode;
 }) {
+  const discussionsOuvertes = discussions !== null && discussions !== undefined;
   const dispo = ongletDisponible(sujetUrl, rapportUrl, copies, stock, copiesCommentees);
   const modeCopies = modeAffichageCopies(copiesCommentees.length);
   const voirCopie = dispo.copie || dispo.corrige;
@@ -79,12 +88,9 @@ export function EpreuveTabs({
       ],
     ] as const
   ).filter(([, , present]) => present);
+  const libelleDiscussions = nbFils ? `Discussions ${nbFils}` : "Discussions";
 
-  if (!actif || onglets.length === 0) {
-    return <p className="mt-6 text-[13px] text-[#737373]">Aucun document pour cette épreuve.</p>;
-  }
-
-  const sectionCopie = actif === "copie" || actif === "corrige";
+  const sectionCopie = !discussionsOuvertes && (actif === "copie" || actif === "corrige");
   const href = (id: Onglet) => `/epreuves/${slug}?doc=${id}`;
   const pdfStock: LienPdf | null = stock.copiePdf
     ? { href: hrefDocument(`copies/${slug}.pdf`), label: "Ouvrir le PDF de la copie" }
@@ -98,14 +104,29 @@ export function EpreuveTabs({
             key={id}
             href={lien}
             role="tab"
-            aria-selected={id === "copie" ? sectionCopie : actif === id}
+            aria-selected={!discussionsOuvertes && (id === "copie" ? sectionCopie : actif === id)}
             className="segments__btn"
           >
             {label}
           </Link>
         ))}
+        <Link
+          href={hrefDiscussions(slug)}
+          role="tab"
+          aria-selected={discussionsOuvertes}
+          className="segments__btn"
+        >
+          {libelleDiscussions}
+        </Link>
       </div>
 
+      {discussionsOuvertes ? (
+        <div role="tabpanel" className="pt-2" data-doc="discussions">
+          {discussions}
+        </div>
+      ) : !actif || onglets.length === 0 ? (
+        <p className="mt-6 text-[13px] text-[#737373]">Aucun document pour cette épreuve.</p>
+      ) : (
       <div role="tabpanel" className="pt-2" data-doc={sectionCopie ? "copie" : actif}>
         {actif === "sujet" && (
           <>
@@ -178,6 +199,7 @@ export function EpreuveTabs({
           />
         )}
       </div>
+      )}
     </div>
   );
 }

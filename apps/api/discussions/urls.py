@@ -9,11 +9,19 @@ from __future__ import annotations
 
 from django.urls import path
 
-from .views import FilsEpreuveView, FilView, MessagesFilView, MessagesSignalesView, MessageView
+from .views import (
+    CompteursView,
+    FilsEpreuveView,
+    FilView,
+    MessagesFilView,
+    MessagesSignalesView,
+    MessageView,
+)
 
 app_name = "discussions"
 
 urlpatterns = [
+    path("compteurs/", CompteursView.as_view(), name="compteurs"),
     path("epreuves/<slug:slug>/", FilsEpreuveView.as_view(), name="fils-epreuve"),
     path("fils/<int:pk>/", FilView.as_view(), name="fil"),
     path("fils/<int:pk>/messages/", MessagesFilView.as_view(), name="fil-messages"),

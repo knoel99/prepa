@@ -1,11 +1,14 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
-import { ApiException, detailEpreuve, listerEpreuvesToutes } from "@/lib/api";
+import { ApiException, detailEpreuve, listerEpreuvesToutes, listerFils } from "@/lib/api";
 import { hrefAliasEpreuve } from "@/lib/adresseEpreuve";
 import { libelleBanque } from "@/lib/banques";
 import { libelleFiliere } from "@/lib/filieres";
 import { voisinesDansLaFamille } from "@/lib/groupesCatalogue";
+import { DOC_DISCUSSIONS, hrefDiscussions, lireIdFil } from "@/lib/discussions";
+import { lireSessionPublique } from "@/lib/session";
+import { Discussions } from "@/components/Discussions";
 import { JsonLd } from "@/components/JsonLd";
 import { EpreuveTabs } from "@/components/EpreuveTabs";
 import { VoisinesEpreuve } from "@/components/VoisinesEpreuve";
@@ -68,6 +71,15 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const sp = await searchParams;
   try {
     const ep = await detailEpreuve(slug);
+    if (premierParam(sp.doc) === DOC_DISCUSSIONS) {
+      // Contenu des membres, vivant et non modéré a priori : pas d'indexation.
+      return metaPage({
+        titre: `Discussions — ${titreEpreuve(ep)}`,
+        description: `Questions et échanges sur ${titreEpreuve(ep)}.`,
+        canonical: hrefDiscussions(ep.slug, lireIdFil(sp.thread)),
+        noindex: true,
+      });
+    }
     const ref = referencementEpreuve(ep.slug, premierParam(sp.doc), dispoDe(ep));
     return metaPage({
       titre: titreEpreuve(ep),
@@ -100,7 +112,15 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
   if (alias) redirect(alias);
 
   const ref = referencementEpreuve(ep.slug, doc, dispoDe(ep));
-  const texteStocke = texteActif(ep, ref.actif);
+  const ongletDiscussions = doc === DOC_DISCUSSIONS;
+  const texteStocke = ongletDiscussions ? null : texteActif(ep, ref.actif);
+  const session = ongletDiscussions ? await lireSessionPublique() : null;
+  let nbFils: number | null = null;
+  try {
+    nbFils = (await listerFils(ep.slug)).count;
+  } catch {
+    nbFils = null;
+  }
   let precedente: EpreuveList | null = null;
   let suivante: EpreuveList | null = null;
   try {
@@ -115,7 +135,7 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-4 text-[13px] sm:px-6 sm:py-5">
-      {!ref.noindex && (
+      {!ref.noindex && !ongletDiscussions && (
         <JsonLd data={donneesFilAriane(`${ep.matiere} ${ep.annee}`, ref.canonical)} />
       )}
       <Link href="/" className="text-[#737373] underline decoration-[#e0e0e0] underline-offset-2 hover:decoration-[#0a0a0a]">
@@ -141,6 +161,12 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
         actif={ref.actif}
         vue={vue}
         variante={premierParam(sp.variante)}
+        nbFils={nbFils}
+        discussions={
+          ongletDiscussions ? (
+            <Discussions slug={ep.slug} fil={lireIdFil(sp.thread)} session={session} />
+          ) : null
+        }
       />
     </div>
   );

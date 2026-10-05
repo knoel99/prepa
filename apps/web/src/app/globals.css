@@ -246,8 +246,8 @@ a {
  * Filière serre le sigle. Matière serre le nom jusqu'à 224 px : les noms
  * courants tiennent en entier, le slug
  * modelisation-de-systemes-physiques-ou-chimiques (qui forçait ~325 px)
- * est coupé. Année, Sujet, Corrigés et Rapport du jury gardent au moins
- * la largeur de leur libellé.
+ * est coupé. Année, Sujet, Corrigés, Rapport du jury et Discussions gardent
+ * au moins la largeur de leur libellé.
  */
 .catalogue {
   --cat-matiere: 224px;
@@ -255,6 +255,7 @@ a {
   --cat-sujet: 72px;
   --cat-copie: 88px;
   --cat-rapport: 132px;
+  --cat-discussions: 104px;
   overscroll-behavior-x: contain;
 }
 
@@ -279,8 +280,9 @@ a {
 
 /*
  * width: 1% : Filière et Matière restent à la largeur du texte, même si
- * le tableau occupe tout le cadre. Le surplus va à Rapport du jury,
- * dernière colonne. Matière est plafonnée : au-delà, le lien est coupé.
+ * le tableau occupe tout le cadre. Le surplus va à Rapport du jury (largeur
+ * auto) ; Discussions, en dernier, garde une largeur fixe.
+ * Matière est plafonnée : au-delà, le lien est coupé.
  */
 col.catalogue__filiere,
 .catalogue__filiere {
@@ -329,9 +331,16 @@ col.catalogue__rapport,
   min-width: var(--cat-rapport);
 }
 
+col.catalogue__discussions,
+.catalogue__discussions {
+  width: var(--cat-discussions);
+  min-width: var(--cat-discussions);
+}
+
 .catalogue__sujet,
 .catalogue__rapport,
-.catalogue__copie {
+.catalogue__copie,
+.catalogue__discussions {
   white-space: nowrap;
 }
 
