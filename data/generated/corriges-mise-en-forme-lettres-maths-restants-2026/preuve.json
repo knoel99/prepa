@@ -1,0 +1,784 @@
+{
+  "echec": null,
+  "n": 36,
+  "preuves": [
+    {
+      "cle": "copies/agro-veto/bcpst/humanites/2026/claude-code.md",
+      "md5_avant": "e12afbac4d685c09fa150c6665f6643a",
+      "md5_apres": "2d78e4eabac72eeb591d0f234a29388e",
+      "etag": "2d78e4eabac72eeb591d0f234a29388e",
+      "ctype_avant": "text/markdown",
+      "ctype_apres": "text/markdown",
+      "questions": 0,
+      "box": 0,
+      "d": 0,
+      "si": 0,
+      "ordre": true,
+      "sans": [],
+      "restes": [],
+      "inchange": false,
+      "pdf": {
+        "etag": "507d6cc2f003a71400b60a52fe675546",
+        "len": 241255,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/agro-veto/bcpst/maths/2026/claude-code.md",
+      "md5_avant": "3c68ff2574125d849bba8cae763befc4",
+      "md5_apres": "87f12f438e5ec596658961526578857b",
+      "etag": "87f12f438e5ec596658961526578857b",
+      "ctype_avant": "text/markdown; charset=utf-8",
+      "ctype_apres": "text/markdown",
+      "questions": 37,
+      "box": 37,
+      "d": 80,
+      "si": 36,
+      "ordre": true,
+      "sans": [],
+      "restes": [],
+      "inchange": false,
+      "pdf": {
+        "etag": "298426ebc3bca361e7d147e8174c9099",
+        "len": 428805,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/agro-veto/tb/composition-francaise/2026/claude-code.md",
+      "md5_avant": "97d4274dcb6f6b1422b2d623b291b936",
+      "md5_apres": "16173828e50a7289b0c3518e52c869ab",
+      "etag": "16173828e50a7289b0c3518e52c869ab",
+      "ctype_avant": "text/markdown",
+      "ctype_apres": "text/markdown",
+      "questions": 0,
+      "box": 0,
+      "d": 3,
+      "si": 1,
+      "ordre": true,
+      "sans": [],
+      "restes": [
+        "**Question de vocabulaire**"
+      ],
+      "inchange": false,
+      "pdf": {
+        "etag": "028cf855974ccce210285553e990f507",
+        "len": 293777,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/agro-veto/tb/methodes-de-calcul-et-raisonnement/2026/claude-code.md",
+      "md5_avant": "25eec9031d8a04d39393f69fe55add0a",
+      "md5_apres": "395b628295374f7e6fcfea231f99fb2d",
+      "etag": "395b628295374f7e6fcfea231f99fb2d",
+      "ctype_avant": "text/markdown; charset=utf-8",
+      "ctype_apres": "text/markdown",
+      "questions": 33,
+      "box": 31,
+      "d": 21,
+      "si": 59,
+      "ordre": false,
+      "sans": [],
+      "restes": [],
+      "inchange": false,
+      "pdf": {
+        "etag": "7a444171f18548ddaaedd8c328f41f16",
+        "len": 400602,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/ats/ats/francais/2026/claude-code.md",
+      "md5_avant": "c8d4d2b4d4ca8c1c2825d0610f420c1a",
+      "md5_apres": "fb8938a3d67239d528396bca7b8c436e",
+      "etag": "fb8938a3d67239d528396bca7b8c436e",
+      "ctype_avant": "text/markdown",
+      "ctype_apres": "text/markdown",
+      "questions": 0,
+      "box": 0,
+      "d": 0,
+      "si": 0,
+      "ordre": true,
+      "sans": [],
+      "restes": [],
+      "inchange": false,
+      "pdf": {
+        "etag": "e4fd52ed8ea4d956f06d73626e443cab",
+        "len": 307072,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/ats/ats/genie-civil/2026/claude-code.md",
+      "md5_avant": "c52c941530ae3a6adb1333a5091b2d90",
+      "md5_apres": "e0e5621a3dbf78e0f6ef69c177fe1e02",
+      "etag": "e0e5621a3dbf78e0f6ef69c177fe1e02",
+      "ctype_avant": "text/markdown; charset=utf-8",
+      "ctype_apres": "text/markdown",
+      "questions": 50,
+      "box": 46,
+      "d": 55,
+      "si": 714,
+      "ordre": true,
+      "sans": [],
+      "restes": [],
+      "inchange": false,
+      "pdf": {
+        "etag": "e6d2aa9f7b6225bd4818e3fc3f431af9",
+        "len": 642500,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/ats/ats/maths/2026/claude-code.md",
+      "md5_avant": "ffe8f689de015b400f2f4aea9719e0f2",
+      "md5_apres": "db4a48018af465b4b06697d3cb4c5b90",
+      "etag": "db4a48018af465b4b06697d3cb4c5b90",
+      "ctype_avant": "text/markdown; charset=utf-8",
+      "ctype_apres": "text/markdown",
+      "questions": 43,
+      "box": 43,
+      "d": 28,
+      "si": 27,
+      "ordre": false,
+      "sans": [],
+      "restes": [],
+      "inchange": false,
+      "pdf": {
+        "etag": "aec1a3b30e502a4cf67bae937d334494",
+        "len": 406761,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/banque-pt/pt/francais-a/2026/claude-code.md",
+      "md5_avant": "0d8eaf1a65b7021943f01e1a9c1abd25",
+      "md5_apres": "ad61e5853cad7a180f2bdd30f8445789",
+      "etag": "ad61e5853cad7a180f2bdd30f8445789",
+      "ctype_avant": "text/markdown",
+      "ctype_apres": "text/markdown",
+      "questions": 0,
+      "box": 0,
+      "d": 0,
+      "si": 0,
+      "ordre": true,
+      "sans": [],
+      "restes": [],
+      "inchange": false,
+      "pdf": {
+        "etag": "0c2cca33a40f786d964b1e45e5721a5d",
+        "len": 82770,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/banque-pt/pt/francais-b/2026/claude-code.md",
+      "md5_avant": "c6917f8adc8e7329d8effc980b06efbd",
+      "md5_apres": "c6917f8adc8e7329d8effc980b06efbd",
+      "etag": "c6917f8adc8e7329d8effc980b06efbd",
+      "ctype_avant": "text/markdown",
+      "ctype_apres": "text/markdown",
+      "questions": 0,
+      "box": 0,
+      "d": 0,
+      "si": 0,
+      "ordre": true,
+      "sans": [],
+      "restes": [],
+      "inchange": true,
+      "pdf": {
+        "etag": "237d11f245bbc0c43e6c488e4f07d91d",
+        "len": 247370,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/ccinp/mp/francais-philosophie/2026/claude-code.md",
+      "md5_avant": "8e4840a7c7ca3b3cde327deb7aa6a67d",
+      "md5_apres": "1b6989d2971b402c35a0d00b24e91478",
+      "etag": "1b6989d2971b402c35a0d00b24e91478",
+      "ctype_avant": "text/markdown",
+      "ctype_apres": "text/markdown",
+      "questions": 0,
+      "box": 0,
+      "d": 0,
+      "si": 0,
+      "ordre": true,
+      "sans": [],
+      "restes": [],
+      "inchange": false,
+      "pdf": {
+        "etag": "d93eeb4e87c63ff581a38fde0ec142d6",
+        "len": 197211,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/ccinp/mpi/maths-1/2026/claude-code.md",
+      "md5_avant": "1820884e4a8a6f2a5cb423a7902d21e9",
+      "md5_apres": "29f3703cb0d8d97b75ba5910aa295e12",
+      "etag": "29f3703cb0d8d97b75ba5910aa295e12",
+      "ctype_avant": "text/markdown; charset=utf-8",
+      "ctype_apres": "text/markdown",
+      "questions": 22,
+      "box": 18,
+      "d": 51,
+      "si": 24,
+      "ordre": true,
+      "sans": [],
+      "restes": [],
+      "inchange": false,
+      "pdf": {
+        "etag": "99a66b2d39adb1d355894c47caeaff09",
+        "len": 414417,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/ccinp/mpi/maths-2/2026/claude-code.md",
+      "md5_avant": "8973693cca750d38b6f84a69ce8299fc",
+      "md5_apres": "b4a684f4782c95d20276f2a009074758",
+      "etag": "b4a684f4782c95d20276f2a009074758",
+      "ctype_avant": "text/markdown; charset=utf-8",
+      "ctype_apres": "text/markdown",
+      "questions": 20,
+      "box": 20,
+      "d": 36,
+      "si": 2,
+      "ordre": true,
+      "sans": [],
+      "restes": [],
+      "inchange": false,
+      "pdf": {
+        "etag": "74e5b76bec5f5b065fd140255d81a7a2",
+        "len": 329175,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/ccinp/psi/maths/2026/claude-code.md",
+      "md5_avant": "d87c41ad48d95b2858f8006316de03c8",
+      "md5_apres": "3317c6bf68b7fbf40abcda2d983d7ce4",
+      "etag": "3317c6bf68b7fbf40abcda2d983d7ce4",
+      "ctype_avant": "text/markdown; charset=utf-8",
+      "ctype_apres": "text/markdown",
+      "questions": 43,
+      "box": 43,
+      "d": 17,
+      "si": 19,
+      "ordre": true,
+      "sans": [],
+      "restes": [
+        "**Q15** qu'il faut invoquer, et le produit compte $n + 1$ facteurs, de $x$ à $x + n$. La stricte positivité de",
+        "**Q17**, multiplié par $x > 0$, devient donc",
+        "**Q41**, il existe des scalaires $\\lambda_{i},\\mu_{j},\\nu_{j}$ tels que"
+      ],
+      "inchange": false,
+      "pdf": {
+        "etag": "5d5d8e4b809175763b7c7145d8d3450e",
+        "len": 420961,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/ccinp/tpc/maths/2026/claude-code.md",
+      "md5_avant": "16570cf02155a79277fd1ca1cd309a19",
+      "md5_apres": "313a46eae077ea043c125af4b708361e",
+      "etag": "313a46eae077ea043c125af4b708361e",
+      "ctype_avant": "text/markdown; charset=utf-8",
+      "ctype_apres": "text/markdown",
+      "questions": 57,
+      "box": 57,
+      "d": 43,
+      "si": 15,
+      "ordre": true,
+      "sans": [],
+      "restes": [
+        "**Q9** conditionne tout ce qui suit dans la partie III, **Q14.b**– **Q15** conditionnent Q16, et **Q16.c**"
+      ],
+      "inchange": false,
+      "pdf": {
+        "etag": "3ce29cefe36b10b9f4da1efcceee18af",
+        "len": 435455,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/ccinp/tsi/maths/2026/claude-code.md",
+      "md5_avant": "495f72ea861a65604585caee6671bfb9",
+      "md5_apres": "75eff5704467185ac1ca0af409436021",
+      "etag": "75eff5704467185ac1ca0af409436021",
+      "ctype_avant": "text/markdown; charset=utf-8",
+      "ctype_apres": "text/markdown",
+      "questions": 60,
+      "box": 60,
+      "d": 46,
+      "si": 43,
+      "ordre": true,
+      "sans": [],
+      "restes": [],
+      "inchange": false,
+      "pdf": {
+        "etag": "9545d9f57d5830f26ac097eaf53939d7",
+        "len": 455133,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/centrale-supelec/mp/redaction/2026/claude-code.md",
+      "md5_avant": "5929f55a1e942dae5c26d87ddedf54a8",
+      "md5_apres": "5929f55a1e942dae5c26d87ddedf54a8",
+      "etag": "5929f55a1e942dae5c26d87ddedf54a8",
+      "ctype_avant": "text/markdown",
+      "ctype_apres": "text/markdown",
+      "questions": 0,
+      "box": 0,
+      "d": 0,
+      "si": 0,
+      "ordre": true,
+      "sans": [],
+      "restes": [],
+      "inchange": true,
+      "pdf": {
+        "etag": "d001794f25939e1a118a8ee52f803410",
+        "len": 134919,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/centrale-supelec/pc/maths-1/2026/claude-code.md",
+      "md5_avant": "3c25f301b534b7481fa28fbca9beed60",
+      "md5_apres": "00d7f21881b3c2ae2c27320504606da2",
+      "etag": "00d7f21881b3c2ae2c27320504606da2",
+      "ctype_avant": "text/markdown; charset=utf-8",
+      "ctype_apres": "text/markdown",
+      "questions": 34,
+      "box": 33,
+      "d": 0,
+      "si": 9,
+      "ordre": true,
+      "sans": [],
+      "restes": [],
+      "inchange": false,
+      "pdf": {
+        "etag": "f7c5f6a3767ef23596b5c132d1fd71b1",
+        "len": 418113,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/centrale-supelec/pc/maths-2/2026/claude-code.md",
+      "md5_avant": "72e8b2296cf7ba6c7a604875e223dcd9",
+      "md5_apres": "fbd0e711c29f949d7578231e0d4e7ce1",
+      "etag": "fbd0e711c29f949d7578231e0d4e7ce1",
+      "ctype_avant": "text/markdown; charset=utf-8",
+      "ctype_apres": "text/markdown",
+      "questions": 46,
+      "box": 45,
+      "d": 97,
+      "si": 36,
+      "ordre": true,
+      "sans": [],
+      "restes": [
+        "**Q6**, $\\int_{-\\infty}^{+\\infty} \\rho_{1}(t)\\, \\mathrm{d}t = 1$. On peut donc poser",
+        "**Q26**, on dérive deux fois grâce à **Q24** — c'est tout l'intérêt de la théorie — et l'hypothèse $S_{N} \\rightarrow 0$",
+        "**Q30**) et les $f_{n}$ y sont continues : le théorème d'intégration terme à terme sur un segment s'applique."
+      ],
+      "inchange": false,
+      "pdf": {
+        "etag": "50b9d41b94e0f3157b4af194b43b5928",
+        "len": 387155,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/centrale-supelec/psi/maths-1/2026/claude-code.md",
+      "md5_avant": "b5fb4c7375140efa8118c04b9b1c44ed",
+      "md5_apres": "971d11bbc9bff7c30f7138cc2388f79a",
+      "etag": "971d11bbc9bff7c30f7138cc2388f79a",
+      "ctype_avant": "text/markdown; charset=utf-8",
+      "ctype_apres": "text/markdown",
+      "questions": 45,
+      "box": 45,
+      "d": 0,
+      "si": 31,
+      "ordre": true,
+      "sans": [],
+      "restes": [],
+      "inchange": false,
+      "pdf": {
+        "etag": "cd7cf2a499b813d99440a6b33fb0309d",
+        "len": 429331,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/centrale-supelec/psi/maths-2/2026/claude-code.md",
+      "md5_avant": "45f91d671344cc201b6402d6d355ced0",
+      "md5_apres": "081c6e5e2fb377ccba0c83690a6b710f",
+      "etag": "081c6e5e2fb377ccba0c83690a6b710f",
+      "ctype_avant": "text/markdown; charset=utf-8",
+      "ctype_apres": "text/markdown",
+      "questions": 42,
+      "box": 42,
+      "d": 50,
+      "si": 133,
+      "ordre": true,
+      "sans": [],
+      "restes": [],
+      "inchange": false,
+      "pdf": {
+        "etag": "95f342a48be680787e32a8ff41bf179b",
+        "len": 441296,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/centrale-supelec/tsi/maths-1/2026/claude-code.md",
+      "md5_avant": "064fd195ad628f86d0c5c88c3b751d8c",
+      "md5_apres": "9f49d0903909b3e6ef2612a010db16ac",
+      "etag": "9f49d0903909b3e6ef2612a010db16ac",
+      "ctype_avant": "text/markdown; charset=utf-8",
+      "ctype_apres": "text/markdown",
+      "questions": 52,
+      "box": 52,
+      "d": 32,
+      "si": 26,
+      "ordre": true,
+      "sans": [],
+      "restes": [
+        "**Q49**– **Q50**."
+      ],
+      "inchange": false,
+      "pdf": {
+        "etag": "e485523863b2b01272934deed787aff8",
+        "len": 469813,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/centrale-supelec/tsi/maths-2/2026/claude-code.md",
+      "md5_avant": "2ea757129145f34b269b9e1f40cd70bc",
+      "md5_apres": "e479bae7645f232e839900ffd96e3c41",
+      "etag": "e479bae7645f232e839900ffd96e3c41",
+      "ctype_avant": "text/markdown; charset=utf-8",
+      "ctype_apres": "text/markdown",
+      "questions": 41,
+      "box": 41,
+      "d": 0,
+      "si": 43,
+      "ordre": true,
+      "sans": [],
+      "restes": [],
+      "inchange": false,
+      "pdf": {
+        "etag": "3e4f5294d8abc7ee07f48b322138e580",
+        "len": 440789,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/centrale-supelec/tsi/redaction/2026/claude-code.md",
+      "md5_avant": "48a249f3f167e0300774e25a385339a0",
+      "md5_apres": "48a249f3f167e0300774e25a385339a0",
+      "etag": "48a249f3f167e0300774e25a385339a0",
+      "ctype_avant": "text/markdown",
+      "ctype_apres": "text/markdown",
+      "questions": 0,
+      "box": 0,
+      "d": 0,
+      "si": 0,
+      "ordre": true,
+      "sans": [],
+      "restes": [
+        "**Question** — « Pourquoi ? » : parce qu'on y recouvre"
+      ],
+      "inchange": true,
+      "pdf": {
+        "etag": "9903443dae74c9e6dcda7f82dbb4bf06",
+        "len": 163382,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/e3a-polytech/mpi/maths/2026/claude-code.md",
+      "md5_avant": "c4e67685d2a58c16f2f7e6a182594752",
+      "md5_apres": "9446008d98f1464114e708b817aacec4",
+      "etag": "9446008d98f1464114e708b817aacec4",
+      "ctype_avant": "text/markdown; charset=utf-8",
+      "ctype_apres": "text/markdown",
+      "questions": 40,
+      "box": 40,
+      "d": 2,
+      "si": 15,
+      "ordre": false,
+      "sans": [],
+      "restes": [
+        "**Question de cours**"
+      ],
+      "inchange": false,
+      "pdf": {
+        "etag": "6859b08d8046ba1df5ae700b73227b25",
+        "len": 318742,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/e3a-polytech/pc/maths/2026/claude-code.md",
+      "md5_avant": "66ba0c9dee24074a63ae602335e83b0b",
+      "md5_apres": "6daca398e8bdaedeec5eb706eace7969",
+      "etag": "6daca398e8bdaedeec5eb706eace7969",
+      "ctype_avant": "text/markdown",
+      "ctype_apres": "text/markdown",
+      "questions": 42,
+      "box": 40,
+      "d": 15,
+      "si": 8,
+      "ordre": false,
+      "sans": [],
+      "restes": [],
+      "inchange": false,
+      "pdf": {
+        "etag": "f7adca995f8d849c709c4b0a948e7f17",
+        "len": 256661,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/e3a-polytech/psi/maths/2026/claude-code.md",
+      "md5_avant": "1eb7731a93a587d894c1f19a4cab0ad6",
+      "md5_apres": "ae3d4fcd00ec3784f35707fb6f1ba9a8",
+      "etag": "ae3d4fcd00ec3784f35707fb6f1ba9a8",
+      "ctype_avant": "text/markdown; charset=utf-8",
+      "ctype_apres": "text/markdown",
+      "questions": 47,
+      "box": 46,
+      "d": 12,
+      "si": 60,
+      "ordre": false,
+      "sans": [],
+      "restes": [],
+      "inchange": false,
+      "pdf": {
+        "etag": "5975221b4796cade1a60838906a9bb94",
+        "len": 322189,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/g2e/bcpst/composition-francaise/2026/claude-code.md",
+      "md5_avant": "afa20d5cad87aeffa475b1891343a209",
+      "md5_apres": "afa20d5cad87aeffa475b1891343a209",
+      "etag": "afa20d5cad87aeffa475b1891343a209",
+      "ctype_avant": "text/markdown",
+      "ctype_apres": "text/markdown",
+      "questions": 0,
+      "box": 0,
+      "d": 0,
+      "si": 0,
+      "ordre": true,
+      "sans": [],
+      "restes": [],
+      "inchange": true,
+      "pdf": {
+        "etag": "7a21362785541fef50b8146ef63bd929",
+        "len": 193568,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/g2e/bcpst/geologie/2026/claude-code.md",
+      "md5_avant": "ee5f4ffe64590f0e637f3042313c1e71",
+      "md5_apres": "e52de1d8e349ce57df7fd3a502e33551",
+      "etag": "e52de1d8e349ce57df7fd3a502e33551",
+      "ctype_avant": "text/markdown; charset=utf-8",
+      "ctype_apres": "text/markdown",
+      "questions": 47,
+      "box": 10,
+      "d": 1,
+      "si": 112,
+      "ordre": true,
+      "sans": [],
+      "restes": [],
+      "inchange": false,
+      "pdf": {
+        "etag": "e72c06dcd7292f8094d318fca66bb784",
+        "len": 490675,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/g2e/bcpst/maths/2026/claude-code.md",
+      "md5_avant": "93fcc636a6948fc841360a7543234cef",
+      "md5_apres": "5a1becbcc73c565677ed72796e72c5d0",
+      "etag": "5a1becbcc73c565677ed72796e72c5d0",
+      "ctype_avant": "text/markdown; charset=utf-8",
+      "ctype_apres": "text/markdown",
+      "questions": 19,
+      "box": 19,
+      "d": 26,
+      "si": 61,
+      "ordre": false,
+      "sans": [],
+      "restes": [],
+      "inchange": false,
+      "pdf": {
+        "etag": "33f38fa92c872ed1afe4b64dfa2e6b40",
+        "len": 399862,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/mines-ponts/mp/francais/2026/claude-code.md",
+      "md5_avant": "2f7c796135372bc228a60ac5120329c6",
+      "md5_apres": "3ab58a30f665ec643213efb69acc2e53",
+      "etag": "3ab58a30f665ec643213efb69acc2e53",
+      "ctype_avant": "text/markdown",
+      "ctype_apres": "text/markdown",
+      "questions": 0,
+      "box": 0,
+      "d": 1,
+      "si": 0,
+      "ordre": true,
+      "sans": [],
+      "restes": [],
+      "inchange": false,
+      "pdf": {
+        "etag": "7fa9b3ad5a5381813575e2b520e4897e",
+        "len": 293869,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/mines-ponts/mp/langue-vivante/2026/claude-code.md",
+      "md5_avant": "151ec85d768ae36c77ebe2fe3e7f0df0",
+      "md5_apres": "1d366c5dfd062b60e63ae64d46a49422",
+      "etag": "1d366c5dfd062b60e63ae64d46a49422",
+      "ctype_avant": "text/markdown; charset=utf-8",
+      "ctype_apres": "text/markdown",
+      "questions": 9,
+      "box": 3,
+      "d": 0,
+      "si": 0,
+      "ordre": false,
+      "sans": [],
+      "restes": [],
+      "inchange": false,
+      "pdf": {
+        "etag": "bd26c0e127c14da95bfb260846af581f",
+        "len": 422734,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/mines-ponts/mpi/maths-1/2026/claude-code.md",
+      "md5_avant": "e9195c376ac997e4a1851726fd9bee95",
+      "md5_apres": "ebbd800a70f3d80fbf4bc62e04bfc29d",
+      "etag": "ebbd800a70f3d80fbf4bc62e04bfc29d",
+      "ctype_avant": "text/markdown; charset=utf-8",
+      "ctype_apres": "text/markdown",
+      "questions": 18,
+      "box": 18,
+      "d": 28,
+      "si": 2,
+      "ordre": true,
+      "sans": [],
+      "restes": [],
+      "inchange": false,
+      "pdf": {
+        "etag": "0b711c9f8003fbf600f1d520f475c8af",
+        "len": 387555,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/mines-ponts/mpi/maths-2/2026/claude-code.md",
+      "md5_avant": "09273e2daa73cd7fd31bd8509571b4f5",
+      "md5_apres": "eb55a5e8ff4bc78159bad31d08112a0a",
+      "etag": "eb55a5e8ff4bc78159bad31d08112a0a",
+      "ctype_avant": "text/markdown; charset=utf-8",
+      "ctype_apres": "text/markdown",
+      "questions": 30,
+      "box": 30,
+      "d": 16,
+      "si": 29,
+      "ordre": true,
+      "sans": [],
+      "restes": [],
+      "inchange": false,
+      "pdf": {
+        "etag": "f67ce20694db1c17262e12025c7b1e5e",
+        "len": 407150,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/mines-ponts/pc/maths-2/2026/claude-code.md",
+      "md5_avant": "cca389b1957a398b2be7427a3906563e",
+      "md5_apres": "a651579241a2856e3aad9a102722c8fe",
+      "etag": "a651579241a2856e3aad9a102722c8fe",
+      "ctype_avant": "text/markdown; charset=utf-8",
+      "ctype_apres": "text/markdown",
+      "questions": 25,
+      "box": 25,
+      "d": 5,
+      "si": 3,
+      "ordre": true,
+      "sans": [],
+      "restes": [],
+      "inchange": false,
+      "pdf": {
+        "etag": "7b658467e9173cdb2bd02284f2802be3",
+        "len": 349408,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/mines-ponts/psi/maths-1/2026/claude-code.md",
+      "md5_avant": "8788251fa9970d48327bee4d6b51c865",
+      "md5_apres": "07b654c49ef5d7a69e122f8f7134c011",
+      "etag": "07b654c49ef5d7a69e122f8f7134c011",
+      "ctype_avant": "text/markdown; charset=utf-8",
+      "ctype_apres": "text/markdown",
+      "questions": 25,
+      "box": 25,
+      "d": 0,
+      "si": 8,
+      "ordre": true,
+      "sans": [],
+      "restes": [
+        "**Questions discriminantes (analyse personnelle).** 14 (découpage par blocs de la sous-matrice),"
+      ],
+      "inchange": false,
+      "pdf": {
+        "etag": "5b8f3a33a0f7ff9e0bb0630c2024c027",
+        "len": 398911,
+        "ctype": "application/pdf"
+      }
+    },
+    {
+      "cle": "copies/mines-ponts/psi/maths-2/2026/claude-code.md",
+      "md5_avant": "59b42698ecc4fb05d525a046056a17aa",
+      "md5_apres": "4b09cbb47d4ba07b6a0440d4b2857b38",
+      "etag": "4b09cbb47d4ba07b6a0440d4b2857b38",
+      "ctype_avant": "text/markdown; charset=utf-8",
+      "ctype_apres": "text/markdown",
+      "questions": 25,
+      "box": 25,
+      "d": 19,
+      "si": 1,
+      "ordre": true,
+      "sans": [],
+      "restes": [
+        "**Questions discriminantes (analyse du correcteur).**"
+      ],
+      "inchange": false,
+      "pdf": {
+        "etag": "2c00b7d091db10a8699a1a66fae3d313",
+        "len": 431496,
+        "ctype": "application/pdf"
+      }
+    }
+  ]
+}
