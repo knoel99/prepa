@@ -165,12 +165,65 @@ def test_question_libelle_point_et_sous_numero():
     )
     resultat = appliquer(md)
     assert "### Question 1. Nombre d'électrons de valence" in resultat.markdown
-    assert "### Question 1.(a)" in resultat.markdown
+    assert "#### Question 1.(a)" in resultat.markdown
     assert "### Question 1 Stratégie." in resultat.markdown
     assert "Question de culture scientifique récente." in resultat.markdown
     assert "### Question 1 Stratégie. Question de culture" not in resultat.markdown
     assert "**Question" not in resultat.markdown
     assert "**Q1." not in resultat.markdown
+
+
+def test_hierarchie_partie_question_sous_question():
+    md = (
+        "# Titre\n\n"
+        "**Partie I — Deux exemples**\n\n"
+        "**I — Équation réduite de** $\\mathscr{E}$\n\n"
+        "**Question 2**\n\n"
+        "On rédige une justification assez longue pour la question principale.\n\n"
+        "**Question 2 (a)**\n\n"
+        "On rédige une justification assez longue pour la sous-question a.\n\n"
+        "**Question 3.1**\n\n"
+        "On rédige une justification assez longue pour la sous-question numérotée.\n\n"
+        "Partie 1 — Question 4\n\n"
+        "On rédige une justification assez longue pour la question préfacée.\n\n"
+        "**Partie 1 — Question 4 (b)**\n\n"
+        "On rédige une justification assez longue pour la sous-question préfacée.\n\n"
+        "# Question 5\n\n"
+        "On rédige une justification assez longue qui ne doit pas rester en titre 1.\n\n"
+        "I. L'expérience de la nature commence bien par une révélation d'ordre et continue.\n\n"
+        "Partie Grandeur Valeur\n\n"
+        "**II. Une nature qui échappe : l'épreuve de l'énigme.** Si la nature n'était pas là.\n\n"
+        "**I. Apparte-** Autarcie du Nautilus, cellule de tableau à laisser.\n"
+    )
+    resultat = appliquer(md)
+    texte = resultat.markdown
+    assert "## Partie I — Deux exemples" in texte
+    assert r"## I — Équation réduite de $\mathscr{E}$" in texte
+    assert "\n### Question 2\n" in texte
+    assert "#### Question 2 (a)" in texte
+    assert "#### Question 3.1" in texte
+    assert "### Partie 1 — Question 4" in texte
+    assert "#### Partie 1 — Question 4 (b)" in texte
+    assert "### Question 5" in texte
+    assert "\n# Question 5\n" not in texte
+    assert "I. L'expérience de la nature commence" in texte
+    assert "## I. L'expérience" not in texte
+    assert "Partie Grandeur Valeur" in texte
+    assert "## Partie Grandeur" not in texte
+    assert "## II. Une nature qui échappe : l'épreuve de l'énigme." in texte
+    assert "Si la nature n'était pas là." in texte
+    assert "## II. Une nature qui échappe : l'épreuve de l'énigme. Si la nature" not in texte
+    assert "## I. Apparte-" not in texte
+    assert "**I. Apparte-** Autarcie du Nautilus" in texte
+    deuxieme = appliquer(texte)
+    assert deuxieme.markdown == texte
+    decimal = appliquer(
+        "# Titre\n\n**Question 1.10**\n\n"
+        "On rédige une justification assez longue pour la question 1.10.\n"
+    )
+    assert "#### Question 1.10" in decimal.markdown
+    assert "#### Question 1,10" not in decimal.markdown
+    assert appliquer(decimal.markdown).markdown == decimal.markdown
 
 
 def test_titres_h1_recolles():
@@ -261,7 +314,7 @@ def test_nombres_si_pas_la_numerotation():
     assert "100\u00a0000" in texte
     assert "question 2.2 n'est" in texte
     assert "Partie 2.3" in texte
-    assert "### Question 7.1" in texte
+    assert "#### Question 7.1" in texte
     assert r"$0 0{,}5 1 1{,}5$" in texte
     assert r"en $2.2$" in texte
     assert "`1.5 dx`" in texte

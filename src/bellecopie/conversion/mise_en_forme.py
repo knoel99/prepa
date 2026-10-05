@@ -3,7 +3,12 @@
 Les règles préparent le Markdown déjà présent sous une clé ``copies/`` pour
 un rendu Pandoc (gabarit ``pandoc/corrige.latex``) :
 
-- un titre, puis les questions en ``### Question …``, dans l'ordre du fichier
+- un titre, puis une hiérarchie stable : ``##`` pour une partie, un exercice
+  ou un ``I.`` / ``II.`` au-dessus des questions ; ``### Question …`` pour la
+  question ; ``####`` pour une sous-question ``(a)`` / ``(b)`` ou ``1.1``.
+  On n'aplatit pas tout au même niveau, et une question ne devient jamais
+  un titre ``#``. La ligne de titre est un seul heading ATX : la phrase qui
+  suit reste dans le corps. Les questions restent dans l'ordre du fichier
   (l'ordre du sujet tel qu'il a été rédigé ; on ne réordonne pas).
   ``**Question Q1**`` devient ``### Question Q1`` : le ``Q`` déjà écrit devant
   le numéro est conservé, aucun numéro n'est inventé.
@@ -66,7 +71,11 @@ _SOUS_QUESTION = (
 # astérisque échappé (\*) ou non. Il est recopié, pas réécrit.
 _MARQUEUR_ETOILE = re.compile(r"^\([ \t]*\\?\*[ \t]*\)$")
 _LIGNE_TITRE = re.compile(
-    rf"^(?P<hashes>#{{2,4}})[ \t]+(?P<corps>[^\n]+)$"
+    rf"^(?P<hashes>#{{1,4}})[ \t]+(?P<corps>[^\n]+)$"
+)
+# Bloc question, y compris « ### Partie 1 — Question 2 » et « #### Question 1.1 ».
+_BLOC_QUESTION = re.compile(
+    r"^#{3,4} (?:Partie[ \t]+.+?[—–-][ \t]+)?Question "
 )
 _LIGNE_GRAS_BRUTE = re.compile(
     r"^(?P<indent>[ \t]*)\*\*(?P<body>.*?)\*\*(?P<apres>[^\n]*)$"
@@ -444,6 +453,10 @@ def _titres_questions(markdown: str) -> tuple[str, list[str]]:
         if identifiant:
             lignes[i] = nouvelle
             ids.append(identifiant)
+            continue
+        partie = _ligne_partie(ligne)
+        if partie is not None:
+            lignes[i] = partie
     return "\n".join(lignes), ids
 
 
@@ -499,10 +512,142 @@ def _classe_apres(apres: str) -> tuple[str, str]:
     return "phrase", brut
 
 
+def _est_sous_question(identifiant: str) -> bool:
+    """``(a)``, ``1.a``, ``26-a``, ``4.a)`` ou ``1.1``. ``I.1`` et ``A1.1`` restent des questions."""
+    idn = identifiant.strip()
+    if re.search(r"\([ \t]*[a-zA-Z][ \t]*\)\s*$", idn):
+        return True
+    if re.search(r"\d[ \t]*[.\-][ \t]*[a-zA-Z]\)?\s*$", idn):
+        return True
+    return bool(re.fullmatch(r"\d+(?:\.\d+)+", idn))
+
+
+def _niveau_question(identifiant: str) -> str:
+    """``####`` sous la question, ``###`` pour la question. Jamais ``#``."""
+    if _est_sous_question(identifiant):
+        return "####"
+    return "###"
+
+
 def _rendre_titre(mot: str, identifiant: str, suffixe: str, extras: list[str]) -> str:
-    base = f"### {mot} {identifiant}{suffixe}".rstrip()
+    base = f"{_niveau_question(identifiant)} {mot} {identifiant}{suffixe}".rstrip()
     suite = [extra.strip() for extra in extras if extra.strip()]
     return " ".join([base, *suite])
+
+
+def _phrase_hors_maths(texte: str) -> bool:
+    nu = re.sub(r"\$\$[\s\S]*?\$\$|\$[^$\n]*\$", "", texte)
+    return ". " in nu
+
+
+def _est_entete_partie(texte: str) -> bool:
+    """Partie, exercice ou ``I —`` / ``II.1 —``, pas une phrase ni un tableau."""
+    if not texte or len(texte) > 200 or re.search(r"\bQuestions?\b", texte):
+        return False
+    if re.match(
+        r"(?i)^partie[ \t]+(?:principale|[A-Z](?![A-Za-zÀ-ÿ])|\d+|" + _ROMAIN + r")\b",
+        texte,
+    ):
+        if "—" not in texte and "–" not in texte:
+            return bool(re.match(r"(?i)^partie[ \t]+(?:principale|[A-Z]|\d+|" + _ROMAIN + r")$", texte))
+        return not _phrase_hors_maths(texte)
+    if re.match(r"(?i)^exercice[ \t]+(?:\d+|d['’]|\S+[ \t]*[—–-])", texte):
+        return not _phrase_hors_maths(texte)
+    if re.match(r"(?i)^problème[ \t]+(?:\d+|[A-Z]|" + _ROMAIN + r")\b", texte):
+        return not _phrase_hors_maths(texte)
+    if re.match(rf"^(?:{_ROMAIN})(?:\.\d+)?[ \t]*[—–][ \t]+\S", texte):
+        return not _phrase_hors_maths(texte)
+    return False
+
+
+def _est_romain_point(texte: str) -> bool:
+    """``I. Libellé`` court, sans seconde phrase. Réservé au gras (plan), pas à la prose."""
+    morceau = re.match(rf"^(?:{_ROMAIN})\.[ \t]+(\S.*)$", texte)
+    if not morceau or len(texte) > 140:
+        return False
+    reste = morceau.group(1).strip()
+    # Un intitulé de plan, pas une cellule de tableau (« I. Apparte- », « II. Altérité »).
+    if len(reste) < 25 or reste.endswith("-"):
+        return False
+    if re.search(r"\.\s+\S", reste):
+        return False
+    return True
+
+
+def _ligne_question_prefacee(ligne: str) -> tuple[str, str | None]:
+    """``Partie 1 — Question 2 (a)`` : le texte reste, le niveau suit la sous-question."""
+    brut = re.sub(r"^#{1,4}[ \t]+", "", ligne.strip())
+    gras = _LIGNE_GRAS_BRUTE.match(brut)
+    suite = ""
+    extras: list[str] = []
+    if gras and gras.group("indent") == "":
+        genre, charge = _classe_apres(gras.group("apres"))
+        body = gras.group("body").strip()
+        if genre == "phrase":
+            suite = charge
+        elif genre in {"etoile", "paren", "math"}:
+            extras.append(charge)
+    elif brut.startswith("**"):
+        return ligne, None
+    else:
+        body = brut
+    q = re.match(r"^Partie[ \t]+\S.+?[—–-][ \t]+(?P<q>Question[ \t]+.+)$", body)
+    if not q:
+        return ligne, None
+    analyse = _analyser_corps(q.group("q"), phrase_apres=False)
+    if not analyse:
+        return ligne, None
+    _mot, identifiant, _suffixe = analyse
+    titre = " ".join([f"{_niveau_question(identifiant)} {body}", *[e.strip() for e in extras if e.strip()]])
+    if suite:
+        return f"{titre}\n\n{suite}", identifiant
+    return titre, identifiant
+
+
+def _ligne_partie(ligne: str) -> str | None:
+    """Ramène une partie, un exercice ou un ``I —`` au niveau ``##``. ``None`` si rien à faire."""
+    brut = ligne.strip()
+    if not brut or brut.startswith("## ") or brut.startswith("##\t"):
+        return None
+    corps = re.sub(r"^#{1,6}[ \t]+", "", brut)
+    if re.match(r"(?:Questions|Question|question|Q)(?:[ \t]|\d)", corps.replace("**", "").lstrip()):
+        return None
+    gras = _LIGNE_GRAS_BRUTE.match(corps)
+    if gras and gras.group("indent") == "" and gras.group("apres").count("**") >= 2:
+        # Titre coupé par une formule (« I — … ** $S$ ** suite »). Deux plans
+        # romains sur la même ligne sont un tableau, pas une partie.
+        tout = corps.replace("**", "").strip()
+        if _est_entete_partie(tout) and not _phrase_hors_maths(tout):
+            rendu = f"## {tout}"
+            return None if rendu == brut else rendu
+        return None
+    titre, suite = _separer_partie(corps)
+    if titre is None:
+        return None
+    rendu = f"## {titre}"
+    if suite:
+        rendu = f"{rendu}\n\n{suite}"
+    return None if rendu == brut else rendu
+
+
+def _separer_partie(corps: str) -> tuple[str | None, str]:
+    gras = _LIGNE_GRAS_BRUTE.match(corps)
+    if gras and gras.group("indent") == "":
+        genre, charge = _classe_apres(gras.group("apres"))
+        body = gras.group("body").strip()
+        if genre == "math":
+            candidat = f"{body} {charge}".strip()
+            if _est_entete_partie(candidat) or _est_entete_partie(body):
+                return (candidat if _est_entete_partie(candidat) else body), ""
+        if genre == "phrase":
+            if _est_entete_partie(body) or _est_romain_point(body):
+                return body, charge
+        if genre in {"vide", "point"} and (_est_entete_partie(body) or _est_romain_point(body)):
+            return body, ""
+        return None, ""
+    if _est_entete_partie(corps.strip()):
+        return corps.strip(), ""
+    return None, ""
 
 
 def _analyser_corps(corps: str, *, phrase_apres: bool) -> tuple[str, str, str] | None:
@@ -537,7 +682,11 @@ def _analyser_corps(corps: str, *, phrase_apres: bool) -> tuple[str, str, str] |
 def _ligne_question(ligne: str) -> tuple[str, str | None]:
     nue = _LIGNE_ROMAINE_NUE.match(ligne.strip())
     if nue and not ligne.lstrip().startswith("#"):
-        return f"### Question {nue.group('id')}", nue.group("id")
+        identifiant = nue.group("id")
+        return f"{_niveau_question(identifiant)} Question {identifiant}", identifiant
+    prefacee, identifiant = _ligne_question_prefacee(ligne)
+    if identifiant:
+        return prefacee, identifiant
     gras = _LIGNE_GRAS_BRUTE.match(ligne)
     if gras and gras.group("indent") == ligne[: len(gras.group("indent"))]:
         genre, charge = _classe_apres(gras.group("apres"))
@@ -712,6 +861,12 @@ def _nombres_dans_commande_texte(commande: str) -> tuple[str, int]:
     return commande[: ouverture + 1] + interieur + "}", n
 
 
+def _dans_titre(texte: str, debut: int) -> bool:
+    """Un nombre dans un heading ATX est une numérotation, pas une mesure."""
+    debut_ligne = texte.rfind("\n", 0, debut) + 1
+    return bool(re.match(r"#{1,6}[ \t]", texte[debut_ligne:]))
+
+
 def _nombres(texte: str, genre: str, *, renvoi: bool) -> tuple[str, int]:
     if renvoi:
         return texte, 0
@@ -719,6 +874,8 @@ def _nombres(texte: str, genre: str, *, renvoi: bool) -> tuple[str, int]:
 
     def repl(m: re.Match[str]) -> str:
         nonlocal compte
+        if _dans_titre(texte, m.start()):
+            return m.group(0)
         entier, sep, frac = m.group(1), m.group(2), m.group(3)
         suite = texte[m.end() :]
         if sep == "," and _est_separateur(texte, m.start(), m.end()):
@@ -776,13 +933,16 @@ def _questions(markdown: str, ids: list[str]) -> tuple[str, int, list[str]]:
     """Encadre le dernier résultat de chaque question et note l'absence de prose."""
     if not ids:
         return markdown, 0, []
-    parties = re.split(r"(?m)(?=^### Question )", markdown)
+    parties = re.split(
+        r"(?m)(?=^#{3,4} (?:Partie[ \t]+.+?[—–-][ \t]+)?Question )",
+        markdown,
+    )
     cadres = 0
     sans: list[str] = []
     rang = 0
     sortie: list[str] = []
     for partie in parties:
-        if not partie.startswith("### Question "):
+        if not _BLOC_QUESTION.match(partie):
             sortie.append(partie)
             continue
         identifiant = ids[rang] if rang < len(ids) else "?"
