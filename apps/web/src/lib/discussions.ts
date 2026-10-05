@@ -14,10 +14,40 @@ export function slugValide(slug: string): boolean {
   return slug.length <= 160 && SLUG.test(slug);
 }
 
-/** Lien vers l'onglet Discussions d'une fiche, ou vers un fil précis. */
-export function hrefDiscussions(slug: string, fil?: number | null): string {
-  const base = `/epreuves/${slug}?doc=${DOC_DISCUSSIONS}`;
-  return fil ? `${base}&thread=${fil}` : base;
+/**
+ * Identifiant de titre produit par `ancre()` : minuscules, chiffres, `_`,
+ * bloc Latin À-ɏ, segments séparés par un seul tiret.
+ */
+export const ANCRE_QUESTION_MAX = 500;
+const ANCRE_QUESTION = /^[0-9a-z_\u00c0-\u024f]+(?:-[0-9a-z_\u00c0-\u024f]+)*$/u;
+
+export function ancreQuestionValide(valeur: string): boolean {
+  const propre = valeur.trim();
+  return propre.length > 0 && propre.length <= ANCRE_QUESTION_MAX && ANCRE_QUESTION.test(propre);
+}
+
+/** Ancre lue dans l'adresse. Invalide ou absente : null (on n'accroche rien). */
+export function lireAncreQuestion(valeur: string | string[] | undefined | null): string | null {
+  const brut = (Array.isArray(valeur) ? valeur[0] : valeur)?.trim() ?? "";
+  return ancreQuestionValide(brut) ? brut : null;
+}
+
+/** Lien vers l'onglet Discussions d'une fiche, un fil, ou le titre visé. */
+export function hrefDiscussions(
+  slug: string,
+  fil?: number | null,
+  ancreQuestion?: string | null,
+): string {
+  const params = new URLSearchParams();
+  params.set("doc", DOC_DISCUSSIONS);
+  if (fil) params.set("thread", String(fil));
+  if (ancreQuestion) params.set("ancre_question", ancreQuestion);
+  return `/epreuves/${slug}?${params}`;
+}
+
+/** Le titre de la copie, pour revenir du fil vers le bloc commenté. */
+export function hrefAncreCopie(slug: string, ancreQuestion: string): string {
+  return `/epreuves/${slug}?doc=copie#${encodeURIComponent(ancreQuestion)}`;
 }
 
 /** Identifiant de fil lu dans l'adresse : entier positif, sinon null. */
@@ -63,13 +93,15 @@ export function dateCourte(iso: string): string {
   }).format(date);
 }
 
-export type SaisieFil = { titre: string; corps: string };
+export type SaisieFil = { titre: string; corps: string; ancreQuestion?: string };
 
 /** Contrôle avant l'appel à l'API. L'API refait la même validation. */
 export function erreurSaisieFil(saisie: SaisieFil): string | null {
   const titre = saisie.titre.trim();
   if (titre.length < TITRE_MIN) return "Titre trop court.";
   if (titre.length > TITRE_MAX) return `Titre trop long (${TITRE_MAX} caractères au plus).`;
+  const ancre = (saisie.ancreQuestion ?? "").trim();
+  if (ancre && !ancreQuestionValide(ancre)) return "Ancre de question invalide.";
   return erreurCorps(saisie.corps);
 }
 
