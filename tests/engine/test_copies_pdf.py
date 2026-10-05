@@ -87,7 +87,7 @@ def test_lignes_ne_fusionnent_pas_avec_vert_ni_left():
     Reproduit le bug qui produisait ``lpuoilyanpopmliqiaulev`` à partir de
     ``lui applique`` + ``polynomial``.
     """
-    from bellecopie.conversion.copies_pdf import _lignes, _rendre_ligne, _attacher
+    from bellecopie.conversion.copies_pdf import _attacher, _lignes, _rendre_ligne
 
     def ligne(y: float, texte: str, *, nom: str = "texte") -> list[Atome]:
         x = 62.4
@@ -112,3 +112,53 @@ def test_lignes_ne_fusionnent_pas_avec_vert_ni_left():
     assert "lpuoily" not in joint
     assert "lui" in rendu1 and "applique" in rendu1
     assert "polynomial" in rendu2
+
+
+def _mot(x: float, base: float, texte: str, taille: float, genre: str = "texte") -> list[Atome]:
+    out = []
+    for ch in texte:
+        largeur = 0.5 * taille
+        haut, bas = base - 0.7 * taille, base + 0.2 * taille
+        out.append(Atome(x, haut, x + largeur, bas, base, taille, ch, genre, ch))
+        x += largeur
+    return out
+
+
+def test_petit_texte_de_figure_ne_s_entrelace_pas():
+    """Deux lignes d'étiquette TikZ (6 pt, 7 pt d'écart) restent deux lignes.
+
+    Reproduit « éAleRcNtroapffihonrsèpseur » (Agro-Véto TB biotechnologies, fig. 8) :
+    la tolérance des indices (7 pt) les fusionnait, puis le tri par x mêlait les lettres.
+    """
+    from bellecopie.conversion.copies_pdf import _attacher, _lignes, _rendre_ligne
+
+    corps = _mot(60, 100, "Texte courant de la page qui fixe le corps.", 10.9)
+    haut = _mot(200, 263.5, "ARN affins purifiés", 6.0, "gras")
+    bas = _mot(195, 270.5, "électrophorèse (doc. 7)", 6.0, "gras")
+    groupes = _lignes(corps + haut + bas)
+    rendus = [_rendre_ligne(_attacher(sorted(g, key=lambda a: a.x0)))[0] for g in groupes]
+    assert len(groupes) == 3, rendus
+    assert "ARN" in rendus[1] and "électrophorèse" in rendus[2]
+
+
+def test_petit_texte_decale_de_deux_encadres():
+    """Deux encadrés côte à côte, lignes décalées de 3,3 pt : une ligne par base."""
+    from bellecopie.conversion.copies_pdf import _lignes
+
+    corps = _mot(60, 100, "Texte courant de la page qui fixe le corps, assez long.", 10.9)
+    gauche = _mot(100, 276.1, "cytoplasme de l'ovocyte", 5.6)
+    droite = _mot(300, 279.4, "chez des genres libres", 5.6)
+    groupes = _lignes(corps + gauche + droite)
+    textes = sorted("".join(a.texte for a in sorted(g, key=lambda a: a.x0)) for g in groupes)
+    assert "cytoplasmedel'ovocyte" in [t.replace(" ", "") for t in textes]
+    assert "chezdesgenreslibres" in [t.replace(" ", "") for t in textes]
+
+
+def test_indices_restent_sur_leur_ligne():
+    """Une ligne de taille courante garde ses indices et exposants (7 pt d'écart)."""
+    from bellecopie.conversion.copies_pdf import _lignes
+
+    ligne = _mot(60, 200, "Soit x tel que", 10.9)
+    exposant = _mot(140, 195.5, "2", 7.6, "maths")
+    indice = _mot(150, 203, "max", 7.6)
+    assert len(_lignes(ligne + exposant + indice)) == 1
