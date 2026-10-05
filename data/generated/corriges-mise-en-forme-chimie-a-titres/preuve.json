@@ -1,0 +1,33 @@
+{
+  "regles": "5dad233a7ab895ad5078fd07a1ef3a1f1c92645e",
+  "regles_precedentes": "fedd2a39d6c15b74e2f4669434cb7a1242eac196",
+  "cle": "copies/x-ens/pc/chimie-a/2026/claude-code.md",
+  "statut": "ecrit",
+  "md5_avant": "b5d04eee7d681f314a816c24991404f1",
+  "md5_apres": "d9f7e87fbc0da2c8aff16f0f56fb99e2",
+  "octets_avant": 66278,
+  "octets_apres": 66334,
+  "content_type": "text/markdown",
+  "etag_est_md5": true,
+  "questions": 56,
+  "encadres_ce_passage": 7,
+  "differentiels": 0,
+  "nombres_si": 0,
+  "sans_justification": [],
+  "titres_etoile": [
+    "6",
+    "7",
+    "12",
+    "16",
+    "22",
+    "33",
+    "41",
+    "54",
+    "56",
+    "57"
+  ],
+  "gras_question_restant": 0,
+  "pdf": "present_non_reecrit",
+  "pdf_etag": "5d7b3f5a995a3072de59d0a9ed88bae7",
+  "echecs_md5": 0
+}
