@@ -13,7 +13,9 @@ import { SKIP, visit } from "unist-util-visit";
  * Le HTML ne dépend pas du viewport. L'`id` d'un titre (PR #137) reste
  * sur le `h2` / `h3` / `h4` ; `data-ancre` reprend cet id.
  *
- * Issue #85 : écouter `article.copie-prose [data-bloc]`.
+ * Issue #85 : la sélection vit dans `selectionBlocs.ts`.
+ * Lire `article.dataset.blocsSelectionnes` ou l'événement
+ * `bellecopie:selection-blocs` (`detail.ids`).
  * - `data-bloc` — `l12` ou `l13-17`, unique dans la copie
  * - `data-ligne` — première ligne d'origine
  * - `data-ligne-fin` — dernière, seulement si la plage dépasse une ligne

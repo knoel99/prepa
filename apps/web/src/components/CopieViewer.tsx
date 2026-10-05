@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+import { brancherSelectionBlocs } from "@/lib/selectionBlocs";
 
 export { ancre } from "@/lib/htmlCopie";
 
@@ -8,9 +10,14 @@ export { ancre } from "@/lib/htmlCopie";
  * La fiche envoie le Markdown. KaTeX ne tourne qu'ici, dans le navigateur :
  * la réponse serveur n'embarque ni le HTML des formules, ni de MathML,
  * ni l'arbre `node`, ni une description React des spans.
+ *
+ * Sur une copie (`slug`), un clic sélectionne les `[data-bloc]`.
+ * Les ids choisis se lisent sur l'article : `selectionBlocs.ts` (#86).
  */
 export function CopieViewer({ contenu, slug }: { contenu: string; slug?: string }) {
   const [html, setHtml] = useState<string | null>(null);
+  const articleRef = useRef<HTMLElement>(null);
+  const annonceRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
     let ignore = false;
@@ -31,10 +38,30 @@ export function CopieViewer({ contenu, slug }: { contenu: string; slug?: string 
     document.getElementById(id)?.scrollIntoView();
   }, [html]);
 
+  useEffect(() => {
+    const article = articleRef.current;
+    if (!article || !html || !slug) return;
+    return brancherSelectionBlocs(article, {
+      annoncer: (message) => {
+        if (annonceRef.current) annonceRef.current.textContent = message;
+      },
+    });
+  }, [html, slug]);
+
   return (
-    <article
-      className="copie-prose min-w-0 max-w-full text-[1rem] leading-relaxed text-plume"
-      {...(html ? { dangerouslySetInnerHTML: { __html: html } } : {})}
-    />
+    <>
+      {slug ? (
+        <p className="copie-annonce">
+          Sélection des blocs : clic, majuscule et clic pour une plage, commande ou contrôle et clic pour
+          ajouter. Échap efface.
+        </p>
+      ) : null}
+      <p ref={annonceRef} className="copie-annonce" aria-live="polite" aria-atomic="true" />
+      <article
+        ref={articleRef}
+        className="copie-prose min-w-0 max-w-full text-[1rem] leading-relaxed text-plume"
+        {...(html ? { dangerouslySetInnerHTML: { __html: html } } : {})}
+      />
+    </>
   );
 }
