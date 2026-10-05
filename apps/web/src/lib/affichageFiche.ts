@@ -1,4 +1,4 @@
-/** Options d'affichage d'un onglet Sujet, Rapport ou Copie commentée.
+/** Options d'affichage d'un onglet Sujet, Rapport ou Corrigés.
 
 Le corps est déjà lu côté serveur depuis le chemin stocké. Ici on ne fabrique
 aucun chemin de fichier : pas de `.md` deviné, pas d'URL pré-signée.

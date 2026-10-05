@@ -28,7 +28,7 @@ export function ongletDisponible(
     rapport: Boolean(rapportUrl) || Boolean(stock.rapportMarkdown) || Boolean(stock.rapportPdf),
     corrige,
     // La clé plate ne dit pas s'il s'agit d'un corrigé : pas de second onglet.
-    // Les variantes enregistrées, elles, s'affichent toutes sous Copie commentée.
+    // Les variantes enregistrées, elles, s'affichent toutes sous l'onglet Corrigés.
     copie: copieBase || enregistrees || (copieStock && !corrige),
   };
 }
