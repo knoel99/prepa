@@ -157,6 +157,62 @@ const INDICE_VIDE = /([_^])(?=\s*(?:$|[}\]),=&_^]))/g;
 const LEFT_RIGHT = /\\(?:left|right)(?![A-Za-z])\s*\.?/g;
 const SUSPECT = new RegExp(String.raw`\\(?:${ACCENTS}|left|right)(?![A-Za-z])|[_^]\s*(?:$|[}\]),=&_^])`);
 
+/**
+ * Symboles que la conversion PDF → Markdown a décomposés. KaTeX les accepte,
+ * mais les affiche de travers ; seule la suite complète est remplacée :
+ * - flèche « tend vers » dont la limite écrite dessous a été entrelacée :
+ *   `-_{n}-_{\rightarrow}-_{\infty}\rightarrow` (« ──→ » et « n → ∞ »).
+ *   Variantes relevées : `--_{+}-_{\infty}\rightarrow` (n → +∞),
+ *   `-\rightarrow_{0}`, `-_{1}-\rightarrow_{+}` (s → 1⁺),
+ *   `-_{k}-_{\prime\rightarrow}` (k′ → ∞). Devient `\xrightarrow[n\to\infty]{}`.
+ *   Limite faite d'autre chose que signes, nombres, \infty et une lettre
+ *   (`-_{G}-_{e}-_{n}`…) : laissée telle quelle ;
+ * - barre de négation écrite après le symbole : `\in/` (∉) devient `\notin`,
+ *   `/=` (≠) devient `\neq`. Seulement dans les formules : le code
+ *   (`x /= 2`) n'est jamais touché ;
+ * - deux termes empilés entre parenthèses (coefficient binomial, petit
+ *   vecteur colonne) écrits en indice et exposant d'une base vide :
+ *   `\bigl(_{m}^{2m}\bigr)` devient `\genfrac(){0pt}{}{2m}{m}`, le
+ *   même dessin que le PDF, sans décider s'il s'agit d'un binomial.
+ */
+const FLECHE_LIMITE =
+  /-+\s*_\{([^{}]+)\}\s*-+\s*_\{((?:\\prime\s*)*)\\rightarrow\}((?:\s*-*\s*_\{[^{}]+\})*)\s*-*\s*\\rightarrow(?![A-Za-z])((?:\s*_\{[^{}]+\})*)/g;
+/** Morceaux admis dans la limite : signe, nombre, \infty, une lettre. */
+const MORCEAU_LIMITE = /^(?:[+-]|\d+|\\infty|[a-z]|\\[a-zA-Z]+)$/;
+
+function flecheLimite(tout: string, variable: string, primes: string, avant: string, apres: string): string {
+  const morceaux = [...`${avant}${apres}`.matchAll(/_\{([^{}]+)\}/g)].map((m) => m[1]!.trim());
+  const lettres = morceaux.filter((m) => /^(?:[a-z]|\\(?!infty)[a-zA-Z]+)$/.test(m)).length;
+  if (morceaux.length === 0 || lettres > 1 || !morceaux.every((m) => MORCEAU_LIMITE.test(m))) return tout;
+  // `1` puis `+` : limite à droite, 1⁺.
+  const dernier = morceaux[morceaux.length - 1]!;
+  const cible =
+    morceaux.length > 1 && /^[+-]$/.test(dernier)
+      ? `${morceaux.slice(0, -1).join(" ")}^{${dernier}}`
+      : morceaux.join(" ");
+  const prime = "'".repeat((primes.match(/\\prime/g) ?? []).length);
+  return `\\xrightarrow[${variable.trim()}${prime}\\to ${cible}]{}`;
+}
+
+const NON_APPARTIENT = /\\in\s*\/(?!=)\s*/g;
+const EMPILES =
+  /\\([Bb]igg?)l\(\s*(?:_\{([^{}]+)\}\s*\^\{([^{}]+)\}|\^\{([^{}]+)\}\s*_\{([^{}]+)\})\s*\\\1r\)/g;
+const DIFFERENT = /(?<![/<>!=:])\/=(?!=)\s*/g;
+
+export function reparerConversion(tex: string): string {
+  let r = tex;
+  if (r.includes("\\rightarrow}")) r = r.replace(FLECHE_LIMITE, flecheLimite);
+  if (/\\[Bb]igg?l\(\s*[_^]/.test(r)) {
+    r = r.replace(EMPILES, (_, _taille, bas1?: string, haut1?: string, haut2?: string, bas2?: string) =>
+      `\\genfrac(){0pt}{}{${(haut1 ?? haut2 ?? "").trim()}}{${(bas1 ?? bas2 ?? "").trim()}}`,
+    );
+  }
+  if (r.includes("/")) {
+    r = r.replace(NON_APPARTIENT, "\\notin ").replace(DIFFERENT, "\\neq ");
+  }
+  return r;
+}
+
 function passe(tex: string, displayMode: boolean): boolean {
   try {
     katex.renderToString(tex, { ...optionsKatex(), displayMode, throwOnError: true });
@@ -189,9 +245,10 @@ export function reparerFormule(tex: string, displayMode = false): string | null 
  *  encore (ex. tsi maths-2, 47–70 car. après #107). */
 export const SEUIL_CALCUL_LONG = 45;
 
-/** Flèches et inégalités TeX (noms longs avant les courts pour le match). */
+/** Flèches et inégalités TeX (noms longs avant les courts pour le match).
+ *  `\xrightarrow[…]{…}` est pris avec ses arguments. */
 const RELATIONS =
-  String.raw`\\(?:implies|Leftrightarrow|Rightarrow|Leftarrow|iff|Longrightarrow|Longleftrightarrow|leqslant|geqslant|leq|geq|neq|ne|approx|equiv|simeq|sim)(?![A-Za-z])`;
+  String.raw`\\xrightarrow(?:\[[^\]]*\])?\{[^{}]*\}|\\(?:implies|Leftrightarrow|Rightarrow|Leftarrow|iff|Longrightarrow|Longleftrightarrow|leqslant|geqslant|leq|geq|neq|ne|approx|equiv|simeq|sim)(?![A-Za-z])`;
 const OUVRANT =
   String.raw`\\(?:left|[Bb]igg?l)(?![A-Za-z])`;
 const FERMANT =
@@ -386,7 +443,8 @@ const LIGNE_FORMULE = /^([ \t]*)\$([^\$\n]+)\$$/gm;
 function decouperTexte(texte: string): string {
   const codes: string[] = [];
   let t = texte.replace(/(`+)[^`]*?\1/g, (code) => `\u0000${codes.push(code) - 1}\u0000`);
-  t = t.replace(LIGNE_FORMULE, (tout, retrait: string, tex: string) => {
+  t = t.replace(LIGNE_FORMULE, (tout, retrait: string, brut: string) => {
+    const tex = reparerConversion(brut);
     if (tex.length < SEUIL_CALCUL_LONG) return tout;
     const ops = relationsNiveau0(tex);
     const aligned = enAligned(tex, ops);
@@ -405,6 +463,7 @@ const classesDe = (noeud: Element): string[] =>
  * - `$$ … $$` écrit dans un paragraphe (remark-math en fait une formule
  *   en ligne) redevient une formule centrée ; seule dans son paragraphe,
  *   elle remplace le paragraphe ;
+ * - les symboles décomposés par la conversion passent par `reparerConversion` ;
  * - les formules refusées passent par `reparerFormule`.
  */
 function preparerFormules() {
@@ -428,8 +487,9 @@ function preparerFormules() {
           parent.children = [noeud];
         }
       }
-      const tex = toText(noeud, { whitespace: "pre" });
-      const repare = reparerFormule(tex, display);
+      const brut = toText(noeud, { whitespace: "pre" });
+      const tex = reparerConversion(brut);
+      const repare = reparerFormule(tex, display) ?? (tex !== brut ? tex : null);
       if (repare !== null) noeud.children = [{ type: "text", value: repare }];
       return SKIP;
     });

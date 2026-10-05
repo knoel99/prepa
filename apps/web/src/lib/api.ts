@@ -1,5 +1,13 @@
 import { cache } from "react";
-import type { ApiError, EpreuveDetail, EpreuveList, Paginated } from "./types";
+import type {
+  ApiError,
+  CompteursDiscussions,
+  DiscussionFil,
+  DiscussionMessage,
+  EpreuveDetail,
+  EpreuveList,
+  Paginated,
+} from "./types";
 import { origineApi } from "./origine";
 import { poserSecretFront } from "./secretFront";
 
@@ -96,6 +104,50 @@ export const detailEpreuve = cache(async (slug: string): Promise<EpreuveDetail> 
   });
   return parseJson(r);
 });
+
+// --- Discussions (lecture publique, contenu vivant : jamais de cache) ----------
+// Les écritures passent par les Server Actions (app/epreuves/[slug]/actionsDiscussions.ts),
+// qui ajoutent le jeton du compte lu dans le cookie scellé.
+
+const DISCUSSIONS = "catalog/discussions";
+
+async function lireDiscussions<T>(chemin: string): Promise<T> {
+  const r = await fetch(`${baseUrl()}/${DISCUSSIONS}/${chemin}`, {
+    headers: entetesCatalogue(),
+    cache: "no-store",
+  });
+  return parseJson(r);
+}
+
+/**
+ * Fils visibles d'une épreuve, le plus actif d'abord (première page : 100 fils).
+ * `cache` : l'onglet (compteur) et la liste partagent un seul appel par rendu.
+ */
+export const listerFils = cache(async (slug: string): Promise<Paginated<DiscussionFil>> => {
+  return lireDiscussions(`epreuves/${encodeURIComponent(slug)}/`);
+});
+
+export async function detailFil(id: number): Promise<DiscussionFil> {
+  return lireDiscussions(`fils/${id}/`);
+}
+
+/** Messages visibles d'un fil, du plus ancien au plus récent, pages suivies (plafond 20). */
+export async function listerMessages(id: number): Promise<DiscussionMessage[]> {
+  const messages: DiscussionMessage[] = [];
+  for (let page = 1; page <= 20; page += 1) {
+    const data = await lireDiscussions<Paginated<DiscussionMessage>>(
+      `fils/${id}/messages/${page > 1 ? `?page=${page}` : ""}`,
+    );
+    messages.push(...data.results);
+    if (!data.next || data.results.length === 0) break;
+  }
+  return messages;
+}
+
+/** Nombre de fils visibles par épreuve, pour la colonne de l'accueil. */
+export async function compteursDiscussions(): Promise<CompteursDiscussions> {
+  return lireDiscussions("compteurs/");
+}
 
 /** Lien same-origin vers un PDF du store. Le navigateur suit le 302 (fichier local ou URL signée). */
 export function hrefDocument(cle: string): string {

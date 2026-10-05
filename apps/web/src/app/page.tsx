@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { listerCatalogueComplet } from "@/lib/api";
+import { compteursDiscussions, listerCatalogueComplet } from "@/lib/api";
 import {
   estCatalogueEntier,
   etatDesFiltres,
@@ -12,7 +12,7 @@ import {
   type OptionsFiltres,
 } from "@/lib/filtres";
 import { DESCRIPTION_SITE, donneesOrganisation, metaPage, numeroPage } from "@/lib/seo";
-import type { EpreuveList } from "@/lib/types";
+import type { CompteursDiscussions, EpreuveList } from "@/lib/types";
 import { FiltresCatalogue } from "@/components/FiltresCatalogue";
 import { JsonLd } from "@/components/JsonLd";
 import { TableauCatalogue } from "@/components/TableauCatalogue";
@@ -69,6 +69,8 @@ export default async function Accueil({
     avecCorrige: false,
   };
   let horsLigne = false;
+  // Colonne Discussions : un seul appel agrégé. Muet, il laisse des tirets.
+  const fils: Promise<CompteursDiscussions> = compteursDiscussions().catch(() => ({}));
   try {
     // Sans année dans l'adresse, la liste est celle de 2026.
     const stock = await listerCatalogueComplet();
@@ -81,6 +83,7 @@ export default async function Accueil({
   } catch {
     horsLigne = true;
   }
+  const nbFils = await fils;
 
   return (
     <div className="flex h-full min-h-0 flex-col bg-[#fafafa] sm:flex-row">
@@ -119,9 +122,10 @@ export default async function Accueil({
                 </Link>
               </p>
             ) : (
-              <div className="mt-3 min-h-0 w-full min-w-0 flex-1">
+              <div className="mt-2 min-h-0 w-full min-w-0 flex-1">
                 <TableauCatalogue
                   epreuves={epreuves}
+                  nbFils={nbFils}
                   annuaireEntier={estCatalogueEntier(etat, options.annees)}
                 />
               </div>

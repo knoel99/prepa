@@ -2,7 +2,16 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
-import { GRIS_ERREUR, SEUIL_CALCUL_LONG, ancre, decouperCalculsLongs, htmlCopie, normaliserMaths, reparerFormule } from "./htmlCopie.ts";
+import {
+  GRIS_ERREUR,
+  SEUIL_CALCUL_LONG,
+  ancre,
+  decouperCalculsLongs,
+  htmlCopie,
+  normaliserMaths,
+  reparerConversion,
+  reparerFormule,
+} from "./htmlCopie.ts";
 
 describe("html d'une copie", () => {
   it("ancre, MathML, et aucun nœud hast dans le HTML", () => {
@@ -306,5 +315,93 @@ describe("calculs longs découpés au rendu", () => {
     const d = decouperCalculsLongs(defs);
     assert.equal(d.includes("aligned"), false);
     assert.match(d, /^\$\$\n/);
+  });
+});
+
+describe("symboles décomposés par la conversion PDF", () => {
+  it("-_{n}-_{\\rightarrow}-_{\\infty}\\rightarrow redevient \\xrightarrow[n\\to\\infty]{}", () => {
+    // x_mp_maths-b_2026 (opus), Q4 et Q16 : « ──→ » avec « n → ∞ » dessous.
+    assert.equal(
+      reparerConversion("P(Z_{n} < y) -_{n}-_{\\rightarrow}-_{\\infty}\\rightarrow I(1)"),
+      "P(Z_{n} < y) \\xrightarrow[n\\to \\infty]{} I(1)",
+    );
+    assert.equal(reparerConversion("f(x) -_{x}-_{\\rightarrow}--_{0}\\rightarrow 0"), "f(x) \\xrightarrow[x\\to 0]{} 0");
+    assert.equal(reparerConversion("I -_{\\eta}-_{\\rightarrow}-\\rightarrow_{0} 0."), "I \\xrightarrow[\\eta\\to 0]{} 0.");
+    assert.equal(
+      reparerConversion("q^{k^{\\prime}} -_{k}-_{\\prime\\rightarrow}--_{\\infty}\\rightarrow 0"),
+      "q^{k^{\\prime}} \\xrightarrow[k'\\to \\infty]{} 0",
+    );
+  });
+
+  it("limite à ±∞ ou d'un côté : n → +∞, s → 1⁺", () => {
+    assert.equal(
+      reparerConversion("u_{n} -_{n}-_{\\rightarrow}--_{+}-_{\\infty}\\rightarrow 0"),
+      "u_{n} \\xrightarrow[n\\to + \\infty]{} 0",
+    );
+    assert.equal(
+      reparerConversion("\\zeta(s) -_{s}-_{\\rightarrow}-_{1}-\\rightarrow_{+} \\frac{1}{s-1}"),
+      "\\zeta(s) \\xrightarrow[s\\to 1^{+}]{} \\frac{1}{s-1}",
+    );
+    assert.equal(reparerConversion("-_{t}-_{\\rightarrow}-_{-}-_{\\infty}\\rightarrow x"), "\\xrightarrow[t\\to - \\infty]{} x");
+  });
+
+  it("ne touche ni une flèche ordinaire, ni un indice isolé, ni une étiquette inconnue", () => {
+    for (const tex of [
+      "a - b \\rightarrow c",
+      "x_{n} -_{n} y",
+      "u_{n} \\rightarrow_{n} 0",
+      "-_{n}-_{\\rightarrow}",
+      // Étiquette (« Gen1 ») et non limite : on ne devine pas.
+      "-_{C}-_{\\rightarrow}-_{G}-_{e}-_{n}-_{1}\\rightarrow",
+    ]) {
+      assert.equal(reparerConversion(tex), tex);
+    }
+  });
+
+  it("au rendu : plus de tirets indicés, et la chaîne se coupe à la flèche", () => {
+    const md =
+      "$Var(S_{n}(f_{k})) = E(S_{n}(f_{k})^{2}) - E(S_{n}(f_{k}))^{2} -_{n}-_{\\rightarrow}-_{\\infty}\\rightarrow \\Sigma(f_{k})^{2} - \\Sigma(f_{k})^{2} = 0.$";
+    const norme = decouperCalculsLongs(md);
+    assert.match(norme, /\\begin\{aligned\}/);
+    assert.match(norme, /^&\\xrightarrow\[n\\to \\infty\]\{\} \\Sigma/m);
+    assert.match(norme, /^&= 0\.$/m);
+    const html = htmlCopie(md);
+    assert.equal(html.includes("katex-error"), false);
+    assert.match(html, /\\xrightarrow\[n\\to \\infty\]\{\}/);
+    assert.equal(html.includes("-_{n}-_"), false);
+
+    const enPhrase = htmlCopie("on a $u_{n} -_{n}-_{\\rightarrow}-_{\\infty}\\rightarrow 0$ donc");
+    assert.match(enPhrase, /\\xrightarrow\[n\\to \\infty\]\{\} 0/);
+    assert.equal(enPhrase.includes("katex-display"), false);
+  });
+
+  it("\\in/ devient \\notin et /= devient \\neq, dans les formules seulement", () => {
+    assert.equal(reparerConversion("\\theta \\in/ \\{0,\\pi\\}"), "\\theta \\notin \\{0,\\pi\\}");
+    assert.equal(reparerConversion("\\sum_{i/=j} p_{j}/=0"), "\\sum_{i\\neq j} p_{j}\\neq 0");
+    assert.equal(reparerConversion("/="), "\\neq ");
+    // `\\pi/2`, `a/b`, `a //= b` : intacts.
+    for (const tex of ["\\pi/2", "\\frac{a}{b}/c", "a //= b", "x \\in [0,1]"]) {
+      assert.equal(reparerConversion(tex), tex);
+    }
+    const html = htmlCopie("Si $c /= 0$ et $t \\in/ \\mathbb{Z}$ :\n\n```python\nx /= 2\n```\n\n`y /= 3`");
+    assert.equal(html.includes("katex-error"), false);
+    assert.match(html, /c \\neq 0/);
+    assert.match(html, /t \\notin/);
+    assert.match(html, /x \/= 2/);
+    assert.match(html, /y \/= 3/);
+  });
+
+  it("deux termes empilés entre \\bigl( \\bigr) redeviennent une pile", () => {
+    // Catalan : C_m = binom(2m, m), écrit `\\bigl(_{m}^{2m}\\bigr)` par la conversion.
+    assert.equal(
+      reparerConversion("C_{m} = \\frac{1}{m+1}\\bigl(_{m}^{2m}\\bigr)"),
+      "C_{m} = \\frac{1}{m+1}\\genfrac(){0pt}{}{2m}{m}",
+    );
+    assert.equal(reparerConversion("\\Bigl(^{n} _{k}\\Bigr)"), "\\genfrac(){0pt}{}{n}{k}");
+    // Contenu entrelacé (`2nj++11`) ou terme en trop : intacts.
+    for (const tex of ["\\bigl(2nj++11\\bigr)", "\\bigl(_{k}^{2k}\\prime^{\\prime}\\bigr)", "\\bigl(_{a}^{b}\\Bigr)", "f\\bigl(x_{i}^{2}\\bigr)"]) {
+      assert.equal(reparerConversion(tex), tex);
+    }
+    assert.equal(htmlCopie("$\\bigl(_{m}^{n-m}\\bigr)$").includes("katex-error"), false);
   });
 });

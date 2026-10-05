@@ -45,14 +45,22 @@ proxifiées vers `API_ORIGIN` (défaut `http://127.0.0.1:8000`).
 
 | Route | Rôle |
 |-------|------|
-| `/` | Catalogue : semis de démo et Maths A (X / X-ENS) |
+| `/` | Catalogue : semis de démo et Maths A (X / X-ENS), colonne Discussions (nombre de fils) |
 | `/compte` | Visiteur : boutons Inscription et Connexion. Compte connecté : export, suppression |
 | `/compte/connexion` | E-mail et mot de passe, et les fournisseurs configurés |
 | `/compte/inscription` | E-mail et mot de passe, et les fournisseurs configurés |
-| `/epreuves/[slug]` | Fiche : onglets Sujet, Rapport, Corrigé, Copie lorsqu'ils existent |
+| `/epreuves/[slug]` | Fiche : onglets Sujet, Rapport, Corrigé, Copie lorsqu'ils existent, et Discussions |
+| `/epreuves/[slug]?doc=discussions` | Fils de l'épreuve ; `&thread=<id>` ouvre un fil (non indexé) |
 
 Le corrigé et la copie se lisent en Markdown (KaTeX) ou en source. Sujet et rapport
 ouvrent l'URL officielle de la banque.
+
+Discussions : lecture publique, rendue côté serveur (`/api/catalog/discussions/`, sans
+cache). Écrire demande un compte : les Server Actions de
+`src/app/epreuves/[slug]/actionsDiscussions.ts` posent le jeton du cookie scellé en
+`Authorization: Bearer`. Le navigateur n'appelle pas Django pour écrire. Suppression
+(soft-delete) par l'auteur ou le staff ; « Signaler » réservé au staff, détecté par un
+appel à `messages/signales/` (le jeton ne porte pas `is_staff`).
 
 ## Production
 
