@@ -49,4 +49,33 @@ describe("html d'une copie", () => {
     assert.match(source, /import\("@\/lib\/htmlCopie"\)/);
     assert.equal(source.includes("__html: htmlCopie"), false);
   });
+
+  it("au téléphone, la copie reste à la largeur de l'écran", () => {
+    const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
+    const regle = (selecteur: string): string => {
+      const debut = css.indexOf(`\n${selecteur} {`);
+      assert.ok(debut >= 0, `règle absente : ${selecteur}`);
+      return css.slice(debut, css.indexOf("}", debut));
+    };
+
+    const prose = regle(".copie-prose");
+    assert.match(prose, /overflow-wrap: anywhere;/);
+    assert.match(prose, /word-break: break-word;/);
+    assert.match(prose, /min-width: 0;/);
+    for (const selecteur of [".copie-prose pre", ".copie-prose .katex-display", ".copie-prose table"]) {
+      assert.match(regle(selecteur), /overflow-x: auto;/);
+      assert.match(regle(selecteur), /max-width: 100%;/);
+    }
+    assert.match(regle(".copie-prose .katex-display"), /overflow-y: hidden;/);
+    assert.match(regle(".copie-prose table"), /display: block;/);
+
+    const viewer = readFileSync(new URL("../components/CopieViewer.tsx", import.meta.url), "utf8");
+    assert.match(viewer, /className="copie-prose min-w-0 max-w-full /);
+    const layout = readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8");
+    assert.match(layout, /<main className="[^"]*\bmin-w-0\b[^"]*"/);
+
+    const html = htmlCopie(["```", "x".repeat(200), "```", "", "$$", "a+b", "$$"].join("\n"));
+    assert.match(html, /<pre>/);
+    assert.match(html, /class="katex-display"/);
+  });
 });

@@ -145,6 +145,42 @@ a {
 }
 
 /*
+ * Copie (vue Lecture) au téléphone : rien ne doit élargir <main>.
+ * Texte et liens coupent n'importe où (chaînes sans espace, longues URL).
+ * Blocs de code, formules display et tableaux défilent dans leur cadre.
+ * Dans KaTeX, on garde la coupure normale : une formule ne se casse
+ * pas au milieu d'un symbole.
+ */
+.copie-prose {
+  min-width: 0;
+  max-width: 100%;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.copie-prose .katex {
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.copie-prose pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.copie-prose .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.copie-prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/*
  * Catalogue : un seul tableau, au téléphone comme au bureau.
  * Aucune colonne n'est figée : en-têtes et cellules défilent ensemble.
  * Filière serre le sigle. Matière serre le nom jusqu'à 224 px : les noms
