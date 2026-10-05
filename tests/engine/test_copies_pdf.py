@@ -195,3 +195,18 @@ def test_point_sur_la_ligne_de_base_de_sa_lettre():
     voisin = Atome(106.0, 92.0, 111.0, 101.0, 100.0, 10.9, "e", "maths", "e")
     textes = sorted(a.texte for a in _accents([r, point, voisin]))
     assert textes == [r"\dot{r}", "e"]
+
+
+def test_fleche_de_vecteur_sur_une_majuscule():
+    """``\\vec{E}`` : sur une lettre haute, la flèche est remontée de ~2,8 pt.
+
+    Mesuré sur Mines-Ponts PC physique 2. Avant : ``E\\vec(M)``, que KaTeX rend
+    avec la flèche sur la parenthèse.
+    """
+    from bellecopie.conversion.copies_pdf import _accents
+
+    e = Atome(100.0, 90.0, 107.0, 101.0, 100.0, 10.9, "E", "maths", "E")
+    fleche = Atome(101.5, 88.0, 107.0, 97.0, 97.2, 10.9, r"\vec", "maths", "vector")
+    parenthese = Atome(108.0, 90.0, 112.0, 103.0, 100.0, 10.9, "(", "maths", "parenleft")
+    textes = sorted(a.texte for a in _accents([e, fleche, parenthese]))
+    assert textes == ["(", r"\vec{E}"]

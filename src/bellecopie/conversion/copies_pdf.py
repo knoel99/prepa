@@ -1126,7 +1126,11 @@ def _sous_accent(a: Atome, atomes: list[Atome], utilises: set[int]) -> list[int]
         if b.cx < a.x0 - 1.2 or b.cx > a.x1 + 1.2:
             continue
         if a.nom == "vector":
-            if abs(b.base - a.base) > 1.8 or b.size < a.size * 0.65:
+            # Sur une lettre haute (majuscule, k, f, \delta, chiffre), TeX remonte la
+            # flèche de la hauteur au-dessus de l'x (~2,8 pt à 10,9 pt) : sa base PDF
+            # est alors au-dessus de celle de la lettre. Sans ce cas, la flèche restait
+            # après la lettre (« E\vec(M) »), et KaTeX la posait sur le « ( ».
+            if not (-1.8 <= b.base - a.base <= 0.35 * a.size) or b.size < a.size * 0.65:
                 continue
         elif a.nom in _ACCENTS_POINTS and abs(b.base - a.base) <= 0.15 * a.size:
             # \dot, \ddot, \bar en mode maths : TeX laisse souvent l'accent sur la
