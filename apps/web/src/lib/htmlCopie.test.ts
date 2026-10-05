@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
-import { GRIS_ERREUR, ancre, htmlCopie, normaliserMaths, reparerFormule } from "./htmlCopie.ts";
+import { GRIS_ERREUR, SEUIL_CALCUL_LONG, ancre, decouperCalculsLongs, htmlCopie, normaliserMaths, reparerFormule } from "./htmlCopie.ts";
 
 describe("html d'une copie", () => {
   it("ancre, MathML, et aucun nœud hast dans le HTML", () => {
@@ -200,5 +200,54 @@ describe("formules KaTeX lisibles", () => {
 
     const html = htmlCopie("Champ $E\\vec_{r}$ et $\\left(a$ puis $b\\right)$.");
     assert.equal(html.includes("katex-error"), false);
+  });
+});
+
+describe("calculs longs découpés au rendu", () => {
+  it("une chaîne d'égalités seule sur sa ligne passe en aligned", () => {
+    const md =
+      "$\\Delta_r S^{\\circ} = S_m^{\\circ}(CaO) + S_m^{\\circ}(CO_2) - S_m^{\\circ}(CaCO_3) = 38,1 + 213,7 - 92,9 = +158,9$";
+    assert.ok(md.length - 2 >= SEUIL_CALCUL_LONG);
+    const norme = decouperCalculsLongs(md);
+    assert.match(norme, /\\begin\{aligned\}/);
+    assert.match(norme, /\\Delta_r S\^\{\\circ\} &= S_m/);
+    assert.match(norme, /&= 38,1 \+ 213/);
+    assert.match(norme, /&= \+158,9/);
+    const html = htmlCopie(md);
+    assert.equal(html.includes("katex-error"), false);
+    assert.match(html, /class="katex-display"/);
+  });
+
+  it("ne coupe pas P(X = x_i) ni les définitions séparées par des virgules", () => {
+    const proba =
+      "$q_{i,j} = u_i v_j = \\frac{\\alpha_i}{S} \\times \\beta_j S = \\alpha_i\\beta_j = P(X = x_i)P(Y = y_j)$";
+    const norme = decouperCalculsLongs(proba);
+    assert.match(norme, /&= P\(X = x_i\)P\(Y = y_j\)/);
+    assert.equal(norme.includes("&= x_i"), false);
+
+    const defs =
+      "$v = \\frac{v_{max} [S]}{K_M + [S]} , K_M = \\frac{k_{-1} + k_{cat}}{k_{+1}}, v_{max} = k_{cat} [E]_{tot}$";
+    const d = decouperCalculsLongs(defs);
+    assert.equal(d.includes("aligned"), false);
+    assert.match(d, /^\$\$\n/);
+  });
+
+  it("laisse intactes les formules courtes, en phrase, et le code", () => {
+    assert.equal(decouperCalculsLongs("$a = b = c$"), "$a = b = c$");
+    const phrase = "Or $A = B = C = D = E = F = G = H = I$ ici.";
+    assert.equal(decouperCalculsLongs(phrase), phrase);
+    const code = ["```", "$a = b = c = d = e = f = g = h = i = j = k = l$", "```"].join("\n");
+    assert.equal(decouperCalculsLongs(code), code);
+    assert.equal(decouperCalculsLongs("`x == y == z == w == v == u == t == s`"), "`x == y == z == w == v == u == t == s`");
+  });
+
+  it("une longue formule seule sans chaîne d'égalités passe seulement en bloc", () => {
+    const md =
+      "$\\int_0^{2\\pi} \\sqrt{a^2\\cos^2\\theta + b^2\\sin^2\\theta}\\,d\\theta \\leqslant 2\\pi \\max(a,b)$";
+    assert.ok(md.length - 2 >= SEUIL_CALCUL_LONG);
+    const norme = decouperCalculsLongs(md);
+    assert.equal(norme.includes("aligned"), false);
+    assert.match(norme, /^\$\$\n/);
+    assert.equal(htmlCopie(md).includes("katex-error"), false);
   });
 });

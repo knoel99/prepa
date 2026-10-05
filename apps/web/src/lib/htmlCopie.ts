@@ -181,6 +181,206 @@ export function reparerFormule(tex: string, displayMode = false): string | null 
   return r !== tex && passe(r, displayMode) ? r : null;
 }
 
+
+/** Longueur TeX au-delà de laquelle une formule en ligne seule sur sa ligne
+ *  est passée en bloc (et découpée si c'est une chaîne d'égalités propre). */
+export const SEUIL_CALCUL_LONG = 72;
+
+const FLECHES =
+  String.raw`\\(?:implies|Leftrightarrow|Rightarrow|Leftarrow|iff|Longrightarrow|Longleftrightarrow)(?![A-Za-z])`;
+const OUVRANT =
+  String.raw`\\(?:left|[Bb]igg?l)(?![A-Za-z])`;
+const FERMANT =
+  String.raw`\\(?:right|[Bb]igg?r)(?![A-Za-z])`;
+
+type OpRel = { debut: number; fin: number; tex: string };
+
+/**
+ * Relations `=` / flèches au niveau 0 : hors `{}`, `()`, `[]`, et hors
+ * `\left…\right` / `\bigl…\bigr`. Ne coupe pas `P(X = x_i)` ni `a_{i=1}`.
+ */
+function relationsNiveau0(tex: string): OpRel[] {
+  const ops: OpRel[] = [];
+  let b = 0;
+  let p = 0;
+  let k = 0;
+  let i = 0;
+  while (i < tex.length) {
+    if (tex[i] === "\\") {
+      const reste = tex.slice(i);
+      const fleche = reste.match(new RegExp(`^(?:${FLECHES})`));
+      if (fleche && b === 0 && p === 0 && k === 0) {
+        ops.push({ debut: i, fin: i + fleche[0].length, tex: fleche[0] });
+        i += fleche[0].length;
+        continue;
+      }
+      const ouv = reste.match(new RegExp(`^(?:${OUVRANT})`));
+      if (ouv) {
+        p += 1;
+        i += ouv[0].length;
+        continue;
+      }
+      const fer = reste.match(new RegExp(`^(?:${FERMANT})`));
+      if (fer) {
+        p = Math.max(0, p - 1);
+        i += fer[0].length;
+        continue;
+      }
+      i += 1;
+      if (i < tex.length && /[A-Za-z]/.test(tex[i]!)) {
+        while (i < tex.length && /[A-Za-z]/.test(tex[i]!)) i += 1;
+      } else if (i < tex.length) {
+        i += 1;
+      }
+      continue;
+    }
+    const c = tex[i]!;
+    if (c === "{") {
+      b += 1;
+      i += 1;
+      continue;
+    }
+    if (c === "}") {
+      b = Math.max(0, b - 1);
+      i += 1;
+      continue;
+    }
+    if (c === "(") {
+      p += 1;
+      i += 1;
+      continue;
+    }
+    if (c === ")") {
+      p = Math.max(0, p - 1);
+      i += 1;
+      continue;
+    }
+    if (c === "[") {
+      k += 1;
+      i += 1;
+      continue;
+    }
+    if (c === "]") {
+      k = Math.max(0, k - 1);
+      i += 1;
+      continue;
+    }
+    if (c === "=" && b === 0 && p === 0 && k === 0) {
+      const prev = i > 0 ? tex[i - 1]! : "";
+      const next = i + 1 < tex.length ? tex[i + 1]! : "";
+      if (!"=<>:!~".includes(prev) && !"=:".includes(next)) {
+        ops.push({ debut: i, fin: i + 1, tex: "=" });
+      }
+    }
+    i += 1;
+  }
+  return ops;
+}
+
+/** Virgule de niveau 0 qui n'est pas une décimale française (`1,5`). */
+function virguleAmbigueEntre(tex: string, debut: number, fin: number): boolean {
+  let b = 0;
+  let p = 0;
+  let k = 0;
+  let i = debut;
+  while (i < fin) {
+    if (tex[i] === "\\") {
+      const reste = tex.slice(i);
+      const ouv = reste.match(new RegExp(`^(?:${OUVRANT})`));
+      if (ouv) {
+        p += 1;
+        i += ouv[0].length;
+        continue;
+      }
+      const fer = reste.match(new RegExp(`^(?:${FERMANT})`));
+      if (fer) {
+        p = Math.max(0, p - 1);
+        i += fer[0].length;
+        continue;
+      }
+      i += 1;
+      if (i < tex.length && /[A-Za-z]/.test(tex[i]!)) {
+        while (i < tex.length && /[A-Za-z]/.test(tex[i]!)) i += 1;
+      } else if (i < tex.length) {
+        i += 1;
+      }
+      continue;
+    }
+    const c = tex[i]!;
+    if (c === "{") b += 1;
+    else if (c === "}") b = Math.max(0, b - 1);
+    else if (c === "(") p += 1;
+    else if (c === ")") p = Math.max(0, p - 1);
+    else if (c === "[") k += 1;
+    else if (c === "]") k = Math.max(0, k - 1);
+    else if (c === "," && b === 0 && p === 0 && k === 0) {
+      const prev = i > 0 ? tex[i - 1]! : "";
+      const next = i + 1 < tex.length ? tex[i + 1]! : "";
+      if (!/\d/.test(prev) || !/\d/.test(next)) return true;
+    }
+    i += 1;
+  }
+  return false;
+}
+
+function enAligned(tex: string, ops: OpRel[]): string | null {
+  if (ops.length < 2) return null;
+  if (/\\begin\{/.test(tex) || /(?<!\\)&/.test(tex)) return null;
+  if (virguleAmbigueEntre(tex, ops[0]!.debut, ops[ops.length - 1]!.debut)) return null;
+  const membres: string[] = [];
+  let curseur = 0;
+  for (const op of ops) {
+    membres.push(tex.slice(curseur, op.debut).trim());
+    curseur = op.fin;
+  }
+  membres.push(tex.slice(curseur).trim());
+  // membres[0] op0 membres[1] op1 membres[2] …
+  if (membres.some((m) => !m)) return null;
+  const relAt = (i: number) => (ops[i]!.tex === "=" ? "&=" : `&${ops[i]!.tex}`);
+  const lignes = [`${membres[0]} ${relAt(0)} ${membres[1]}`];
+  for (let i = 1; i < ops.length; i++) {
+    lignes.push(`${relAt(i)} ${membres[i + 1]}`);
+  }
+  const aligned = `\\begin{aligned}\n${lignes.join(" \\\\\n")}\n\\end{aligned}`;
+  return passe(aligned, true) ? aligned : null;
+}
+
+/**
+ * Formules en ligne trop longues, seules sur leur ligne :
+ * - chaîne d'égalités / flèches propre (≥ 2 relations, sans virgule
+ *   ambiguë de niveau 0) → `$$` + `aligned` (chaque étape à la ligne) ;
+ * - sinon → `$$…$$` centré, sans inventer de coupures.
+ * Jamais au milieu d'une phrase, ni dans un bloc / code en ligne.
+ * Les `==` hors maths, les égalités narratives, et les définitions
+ * juxtaposées (`A = …, B = …`) ne sont pas découpées.
+ */
+export function decouperCalculsLongs(contenu: string): string {
+  if (!contenu.includes("$") || contenu.length < SEUIL_CALCUL_LONG + 2) return contenu;
+  const morceaux = contenu.split(/(^[ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?^[ \t]*\2[ \t]*$)/m);
+  let sortie = "";
+  for (let i = 0; i < morceaux.length; i += 3) {
+    sortie += decouperTexte(morceaux[i] ?? "");
+    if (i + 1 < morceaux.length) sortie += morceaux[i + 1];
+  }
+  return sortie;
+}
+
+const LIGNE_FORMULE = /^([ \t]*)\$([^\$\n]+)\$$/gm;
+
+function decouperTexte(texte: string): string {
+  const codes: string[] = [];
+  let t = texte.replace(/(`+)[^`]*?\1/g, (code) => `\u0000${codes.push(code) - 1}\u0000`);
+  t = t.replace(LIGNE_FORMULE, (tout, retrait: string, tex: string) => {
+    if (tex.length < SEUIL_CALCUL_LONG) return tout;
+    const ops = relationsNiveau0(tex);
+    const aligned = enAligned(tex, ops);
+    if (aligned) return `${retrait}$$\n${aligned}\n${retrait}$$`;
+    return `${retrait}$$\n${retrait}${tex}\n${retrait}$$`;
+  });
+  return t.replace(/\u0000(\d+)\u0000/g, (_, n: string) => codes[Number(n)]);
+}
+
+
 const classesDe = (noeud: Element): string[] =>
   Array.isArray(noeud.properties.className) ? noeud.properties.className.map(String) : [];
 
@@ -234,7 +434,7 @@ export function htmlCopie(contenu: string): string {
     .use(rehypeKatex, optionsKatex())
     .use(preparerCopie)
     .use(rehypeStringify)
-    .processSync(normaliserMaths(contenu));
+    .processSync(decouperCalculsLongs(normaliserMaths(contenu)));
 
   return String(fichier);
 }
