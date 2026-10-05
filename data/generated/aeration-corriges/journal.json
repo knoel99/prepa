@@ -1,0 +1,1282 @@
+{
+  "scannes": 185,
+  "changes": 172,
+  "inchanges": 7,
+  "proteges": 6,
+  "echecs": 0,
+  "cles": [
+    {
+      "cle": "copies/agro-veto/bcpst/biologie/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "666bd10db44d08275b599ac972451ddd",
+      "md5_apres": "eb7ee4e73b975b27a6f3c7460e5c64fe",
+      "etag": "eb7ee4e73b975b27a6f3c7460e5c64fe"
+    },
+    {
+      "cle": "copies/agro-veto/bcpst/chimie/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "f952a379dc7318908fcb6dd78d33f4a4",
+      "md5_apres": "062d203811eaa9de5dac40d33b02c1d9",
+      "etag": "062d203811eaa9de5dac40d33b02c1d9"
+    },
+    {
+      "cle": "copies/agro-veto/bcpst/humanites/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "2d78e4eabac72eeb591d0f234a29388e",
+      "md5_apres": "7ba4b24bf9d9e7943da5e81df2385c96",
+      "etag": "7ba4b24bf9d9e7943da5e81df2385c96"
+    },
+    {
+      "cle": "copies/agro-veto/bcpst/maths/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "87f12f438e5ec596658961526578857b",
+      "md5_apres": "b2a0db565cae3889f54c511b822d2854",
+      "etag": "b2a0db565cae3889f54c511b822d2854"
+    },
+    {
+      "cle": "copies/agro-veto/bcpst/modelisation-mathematique-et-informatique/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "afe4bc071ed859ae322fce2ee2431163",
+      "md5_apres": "b16f69c6fd6d7637935d59cfb7e182e5",
+      "etag": "b16f69c6fd6d7637935d59cfb7e182e5"
+    },
+    {
+      "cle": "copies/agro-veto/bcpst/physique/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "20a749806c3635027efa02c73caa427f",
+      "md5_apres": "5d0ec7c066c37f59f8e58f0160afd958",
+      "etag": "5d0ec7c066c37f59f8e58f0160afd958"
+    },
+    {
+      "cle": "copies/agro-veto/bcpst/svt/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "3b302585e273f86c56ce7816344eab74",
+      "md5_apres": "f1cd9aa3c9fe039d5607831788eee1b7",
+      "etag": "f1cd9aa3c9fe039d5607831788eee1b7"
+    },
+    {
+      "cle": "copies/agro-veto/tb/algorithmique-et-informatique/2026/claude-code.md",
+      "statut": "protege"
+    },
+    {
+      "cle": "copies/agro-veto/tb/biotechnologies/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "72457045d5d319399d4e332cadb043f6",
+      "md5_apres": "902a214ae0d1f249d73b6a59716b0d46",
+      "etag": "902a214ae0d1f249d73b6a59716b0d46"
+    },
+    {
+      "cle": "copies/agro-veto/tb/composition-francaise/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "16173828e50a7289b0c3518e52c869ab",
+      "md5_apres": "8c82a368526580ed3f6b6d48da22d4a7",
+      "etag": "8c82a368526580ed3f6b6d48da22d4a7"
+    },
+    {
+      "cle": "copies/agro-veto/tb/methodes-de-calcul-et-raisonnement/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "395b628295374f7e6fcfea231f99fb2d",
+      "md5_apres": "c98cf90b6670b1f8aa236ed48132d77b",
+      "etag": "c98cf90b6670b1f8aa236ed48132d77b"
+    },
+    {
+      "cle": "copies/agro-veto/tb/physique-chimie/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "ff521dd9462207b0b74b9eaad2a8e735",
+      "md5_apres": "d80303a202a50d45fa101ea6bbe320c9",
+      "etag": "d80303a202a50d45fa101ea6bbe320c9"
+    },
+    {
+      "cle": "copies/agro-veto/tb/svt/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "9e472ef00106ca9da2bd424a86f2a2be",
+      "md5_apres": "d34fa533218b15e83a7f7a7e1a9e6a8b",
+      "etag": "d34fa533218b15e83a7f7a7e1a9e6a8b"
+    },
+    {
+      "cle": "copies/ats/ats/francais/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "fb8938a3d67239d528396bca7b8c436e",
+      "md5_apres": "6684e8ff670aa86dc6678ad8e45009c0",
+      "etag": "6684e8ff670aa86dc6678ad8e45009c0"
+    },
+    {
+      "cle": "copies/ats/ats/genie-civil/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "e0e5621a3dbf78e0f6ef69c177fe1e02",
+      "md5_apres": "d6df8993131d4f22559b73c566402975",
+      "etag": "d6df8993131d4f22559b73c566402975"
+    },
+    {
+      "cle": "copies/ats/ats/maths/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "db4a48018af465b4b06697d3cb4c5b90",
+      "md5_apres": "7427da5089bd5bd4217201146daf7692",
+      "etag": "7427da5089bd5bd4217201146daf7692"
+    },
+    {
+      "cle": "copies/ats/ats/physique/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "55677cd4a013f2b25a5b45526f92f20a",
+      "md5_apres": "45601f733047ecd76dad797b9aeab0d6",
+      "etag": "45601f733047ecd76dad797b9aeab0d6"
+    },
+    {
+      "cle": "copies/ats/ats/sciences-industrielles/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "34d59eeb4a2c8f197a6e8daf04a33389",
+      "md5_apres": "986dbd865a1bff931c6379d9686b144d",
+      "etag": "986dbd865a1bff931c6379d9686b144d"
+    },
+    {
+      "cle": "copies/banque-pt/pt/francais-a/2026/claude-code.md",
+      "statut": "inchange",
+      "md5": "ad61e5853cad7a180f2bdd30f8445789"
+    },
+    {
+      "cle": "copies/banque-pt/pt/francais-b/2026/claude-code.md",
+      "statut": "inchange",
+      "md5": "c6917f8adc8e7329d8effc980b06efbd"
+    },
+    {
+      "cle": "copies/banque-pt/pt/informatique-et-modelisation/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "e1eccec0eab555f56397cedb23df765f",
+      "md5_apres": "1727085944201686c0c7cef4578cda55",
+      "etag": "1727085944201686c0c7cef4578cda55"
+    },
+    {
+      "cle": "copies/banque-pt/pt/maths-a/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "07a963d1c2a19b6a2446fca15d9e7b16",
+      "md5_apres": "c9cc8e367d0c7759c23b692f21211a59",
+      "etag": "c9cc8e367d0c7759c23b692f21211a59"
+    },
+    {
+      "cle": "copies/banque-pt/pt/maths-b/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "2ca2059f0f51b593e8ce195b9830f090",
+      "md5_apres": "1dc61034c89679bc9fc0e604251c8166",
+      "etag": "1dc61034c89679bc9fc0e604251c8166"
+    },
+    {
+      "cle": "copies/banque-pt/pt/maths-c/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "c0a7faf057746236ddd5296c256b9afb",
+      "md5_apres": "6377101150f7185c8cf7a57e7ad71b15",
+      "etag": "6377101150f7185c8cf7a57e7ad71b15"
+    },
+    {
+      "cle": "copies/banque-pt/pt/physique-a/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "776bd14114f69b29bbf59f72519c5c91",
+      "md5_apres": "0f70955d09e06db3f5460a8e99371853",
+      "etag": "0f70955d09e06db3f5460a8e99371853"
+    },
+    {
+      "cle": "copies/banque-pt/pt/physique-b---chimie/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "66292b94348b8e560119e7a39a863658",
+      "md5_apres": "4a597ff3a3be617713bec6d553cdce5e",
+      "etag": "4a597ff3a3be617713bec6d553cdce5e"
+    },
+    {
+      "cle": "copies/banque-pt/pt/physique-b---thermodynamique/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "af9922762787e11c36ebc07559d987e6",
+      "md5_apres": "35722451bc1271c8a4e47042813c0131",
+      "etag": "35722451bc1271c8a4e47042813c0131"
+    },
+    {
+      "cle": "copies/banque-pt/pt/sciences-industrielles-a/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "30ee2a17a091c3e467cab1becefa835d",
+      "md5_apres": "f15339ae76534d7dd98cf23ad0903682",
+      "etag": "f15339ae76534d7dd98cf23ad0903682"
+    },
+    {
+      "cle": "copies/banque-pt/pt/sciences-industrielles-b/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "780f550a68b6dd55498a481fff1d9735",
+      "md5_apres": "b6f578c5eba5adaabdb5160393a30276",
+      "etag": "b6f578c5eba5adaabdb5160393a30276"
+    },
+    {
+      "cle": "copies/banque-pt/pt/sciences-industrielles-c/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "10066eb8bd30cffb929c3267b0ebd202",
+      "md5_apres": "62cdbc67ed54f454590bd67a3e4500ec",
+      "etag": "62cdbc67ed54f454590bd67a3e4500ec"
+    },
+    {
+      "cle": "copies/ccinp/mp/francais-philosophie/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "1b6989d2971b402c35a0d00b24e91478",
+      "md5_apres": "f852299435e63153c0973e417dcae723",
+      "etag": "f852299435e63153c0973e417dcae723"
+    },
+    {
+      "cle": "copies/ccinp/mp/informatique/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "647093e70836cc77ee5ee1a90459cee8",
+      "md5_apres": "ced4f40b72d19bb24f4b9a08a4186669",
+      "etag": "ced4f40b72d19bb24f4b9a08a4186669"
+    },
+    {
+      "cle": "copies/ccinp/mp/maths-1/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "fefcab729f47454073d197dd7af15153",
+      "md5_apres": "2265293047558e84fa99227e9e2559cc",
+      "etag": "2265293047558e84fa99227e9e2559cc"
+    },
+    {
+      "cle": "copies/ccinp/mp/maths-2/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "12310472850f76647998116e671802e0",
+      "md5_apres": "8c117a4262f3d94aa6f45a6b6b3c1153",
+      "etag": "8c117a4262f3d94aa6f45a6b6b3c1153"
+    },
+    {
+      "cle": "copies/ccinp/mp/physique-chimie/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "bfe242082750db2b4180a64d8c9228ab",
+      "md5_apres": "af360d2fc93932152bee60d36be324c8",
+      "etag": "af360d2fc93932152bee60d36be324c8"
+    },
+    {
+      "cle": "copies/ccinp/mp/physique/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "11962c2ebd2a007362f781706dab0f04",
+      "md5_apres": "0f170e23581186f95ef48c22469f983e",
+      "etag": "0f170e23581186f95ef48c22469f983e"
+    },
+    {
+      "cle": "copies/ccinp/mp/sciences-industrielles/2026/claude-code.md",
+      "statut": "protege"
+    },
+    {
+      "cle": "copies/ccinp/mpi/informatique/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "c1ec308827862f83ab5e8e40b3a6352f",
+      "md5_apres": "58ca26547f40634e5c4aa7d3467ccf71",
+      "etag": "58ca26547f40634e5c4aa7d3467ccf71"
+    },
+    {
+      "cle": "copies/ccinp/mpi/maths-1/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "29f3703cb0d8d97b75ba5910aa295e12",
+      "md5_apres": "c8de3e056d3520034557d3966a6412b0",
+      "etag": "c8de3e056d3520034557d3966a6412b0"
+    },
+    {
+      "cle": "copies/ccinp/mpi/maths-2/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "b4a684f4782c95d20276f2a009074758",
+      "md5_apres": "6081e9bf77adead4d9cfb18011cd60d1",
+      "etag": "6081e9bf77adead4d9cfb18011cd60d1"
+    },
+    {
+      "cle": "copies/ccinp/mpi/physique-chimie/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "71b61161da392ed076f85520702c0c25",
+      "md5_apres": "bb63868e07ec103f43a13998e200f0fc",
+      "etag": "bb63868e07ec103f43a13998e200f0fc"
+    },
+    {
+      "cle": "copies/ccinp/pc/chimie/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "bd23dcdf41f5d454cd1a9479864736de",
+      "md5_apres": "5355f3042ba8af33332f231ccf6bf3b1",
+      "etag": "5355f3042ba8af33332f231ccf6bf3b1"
+    },
+    {
+      "cle": "copies/ccinp/pc/informatique/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "ae62e62f8c1ee57b6cceaf5a50db6a4e",
+      "md5_apres": "e2e80bbb900ac6264e3fdfb3986e54b1",
+      "etag": "e2e80bbb900ac6264e3fdfb3986e54b1"
+    },
+    {
+      "cle": "copies/ccinp/pc/maths/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "b43054245e022f8754ac9452f2cec494",
+      "md5_apres": "ddda14b1a83e6d346810a8f54186e3d3",
+      "etag": "ddda14b1a83e6d346810a8f54186e3d3"
+    },
+    {
+      "cle": "copies/ccinp/pc/modelisation-de-systemes-physiques-ou-chimiques/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "86eb4943a4cfd699e7ba337a3f73cda8",
+      "md5_apres": "1ffbeed31007227424792ec7047262ed",
+      "etag": "1ffbeed31007227424792ec7047262ed"
+    },
+    {
+      "cle": "copies/ccinp/pc/physique/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "8314c27abedb80e514d9f305959baf42",
+      "md5_apres": "73b1a26a56832c105cf842d64e22fad4",
+      "etag": "73b1a26a56832c105cf842d64e22fad4"
+    },
+    {
+      "cle": "copies/ccinp/psi/informatique/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "148de4b3a5348eca8473e3123661fb50",
+      "md5_apres": "e16c7c53c426071d2e7fd196828fec9f",
+      "etag": "e16c7c53c426071d2e7fd196828fec9f"
+    },
+    {
+      "cle": "copies/ccinp/psi/maths/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "3317c6bf68b7fbf40abcda2d983d7ce4",
+      "md5_apres": "96be89fb638e1048eea11f5df63c1265",
+      "etag": "96be89fb638e1048eea11f5df63c1265"
+    },
+    {
+      "cle": "copies/ccinp/psi/modelisation-et-ingenierie-numerique/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "90b35ae8ae533f8fcca4c9802b8b744a",
+      "md5_apres": "474cbe4c0df6f79ba3628d045a3b84fd",
+      "etag": "474cbe4c0df6f79ba3628d045a3b84fd"
+    },
+    {
+      "cle": "copies/ccinp/psi/physique-chimie/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "4d60d682407d53dbc5cbce4c6bbf6796",
+      "md5_apres": "634517042e603f251de42a1b223fcaaf",
+      "etag": "634517042e603f251de42a1b223fcaaf"
+    },
+    {
+      "cle": "copies/ccinp/psi/sciences-industrielles/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "a5a4f55d72c9e7e2fe975516655832cd",
+      "md5_apres": "286e7c2ec230fb0e4b73e2b161b28597",
+      "etag": "286e7c2ec230fb0e4b73e2b161b28597"
+    },
+    {
+      "cle": "copies/ccinp/tpc/chimie/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "2b7a6125a8685b299a12af3a9df7205a",
+      "md5_apres": "1c913ba23baab26811942e55c72b80af",
+      "etag": "1c913ba23baab26811942e55c72b80af"
+    },
+    {
+      "cle": "copies/ccinp/tpc/informatique/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "cebb32f6be7af26136da1c71e918e3d7",
+      "md5_apres": "90dc85c49bb09ccbdb69d63b1d24fdae",
+      "etag": "90dc85c49bb09ccbdb69d63b1d24fdae"
+    },
+    {
+      "cle": "copies/ccinp/tpc/maths/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "313a46eae077ea043c125af4b708361e",
+      "md5_apres": "78df32397484223da37a3c8973fad533",
+      "etag": "78df32397484223da37a3c8973fad533"
+    },
+    {
+      "cle": "copies/ccinp/tpc/modelisation-de-systemes-physiques-ou-chimiques/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "771c955e6ec39492c368d98ecd2b4f3d",
+      "md5_apres": "5c3a8dd990a3bd147d44d689e16bda51",
+      "etag": "5c3a8dd990a3bd147d44d689e16bda51"
+    },
+    {
+      "cle": "copies/ccinp/tpc/physique/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "16ae81a954e8de24194c4227457a1cea",
+      "md5_apres": "92d6ecb5ad5443626e1d949d7e7edff4",
+      "etag": "92d6ecb5ad5443626e1d949d7e7edff4"
+    },
+    {
+      "cle": "copies/ccinp/tsi/informatique/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "f9dd2bb5510b582a94bf94f289fe3807",
+      "md5_apres": "571c67fc962810b15562d0547995a1ae",
+      "etag": "571c67fc962810b15562d0547995a1ae"
+    },
+    {
+      "cle": "copies/ccinp/tsi/maths/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "75eff5704467185ac1ca0af409436021",
+      "md5_apres": "9a6f163ae3b0379e97aa6c313d22d417",
+      "etag": "9a6f163ae3b0379e97aa6c313d22d417"
+    },
+    {
+      "cle": "copies/ccinp/tsi/modelisation/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "36a2e2dab53e5aebb2d6bd98d427e3b2",
+      "md5_apres": "befc49b0551e18cceffdc2cfe727fca2",
+      "etag": "befc49b0551e18cceffdc2cfe727fca2"
+    },
+    {
+      "cle": "copies/ccinp/tsi/physique-chimie/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "e9810a06d0566bc3e9af278cb2be53cb",
+      "md5_apres": "8df6921ed28dbc54c993bf6ddb6d4bf3",
+      "etag": "8df6921ed28dbc54c993bf6ddb6d4bf3"
+    },
+    {
+      "cle": "copies/ccinp/tsi/sciences-industrielles/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "9172f9f31a4ba31b8ec8451b2c1e7af5",
+      "md5_apres": "15710421550eef8ffbc93dd09b8ad8d7",
+      "etag": "15710421550eef8ffbc93dd09b8ad8d7"
+    },
+    {
+      "cle": "copies/centrale-supelec/mp/informatique/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "85d576965edc488696df4fc46f0a0c7a",
+      "md5_apres": "1bf4f2f797fd1fe68fc01183a32fcf04",
+      "etag": "1bf4f2f797fd1fe68fc01183a32fcf04"
+    },
+    {
+      "cle": "copies/centrale-supelec/mp/maths-1/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "a25ae997b3f6306dd47ba1498d0a6f90",
+      "md5_apres": "684e392352b520db5bf2cdf6c0c552e2",
+      "etag": "684e392352b520db5bf2cdf6c0c552e2"
+    },
+    {
+      "cle": "copies/centrale-supelec/mp/maths-2/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "7411f73ea97638818714ed02f8c4c779",
+      "md5_apres": "6844adfe4bb7297ff95df15e1b65e8ac",
+      "etag": "6844adfe4bb7297ff95df15e1b65e8ac"
+    },
+    {
+      "cle": "copies/centrale-supelec/mp/physique-chimie-1/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "04efa4f919a28c3ef04292f150e1bb26",
+      "md5_apres": "748dfae216d4e8dba4992d1ab7c250c3",
+      "etag": "748dfae216d4e8dba4992d1ab7c250c3"
+    },
+    {
+      "cle": "copies/centrale-supelec/mp/physique-chimie-2/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "5cb7ba3767372bc14cce3223f6db4d85",
+      "md5_apres": "add14495767013606f341a6dfa8cd9a4",
+      "etag": "add14495767013606f341a6dfa8cd9a4"
+    },
+    {
+      "cle": "copies/centrale-supelec/mp/redaction/2026/claude-code.md",
+      "statut": "inchange",
+      "md5": "5929f55a1e942dae5c26d87ddedf54a8"
+    },
+    {
+      "cle": "copies/centrale-supelec/mp/sciences-industrielles/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "bc87f5f3b52021fdebd7ac6d1ac36e04",
+      "md5_apres": "fa234d345f9b9915aa43a10414c691bc",
+      "etag": "fa234d345f9b9915aa43a10414c691bc"
+    },
+    {
+      "cle": "copies/centrale-supelec/mpi/informatique/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "cb673b02d32890fc5aac48f21a99f360",
+      "md5_apres": "aaff1422f50631bfde8a4ad4336feab6",
+      "etag": "aaff1422f50631bfde8a4ad4336feab6"
+    },
+    {
+      "cle": "copies/centrale-supelec/mpi/physique-chimie-1/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "7797340022914dc77be9734a274cd1b3",
+      "md5_apres": "cb69555182221c44e18f5f4b2cbf0756",
+      "etag": "cb69555182221c44e18f5f4b2cbf0756"
+    },
+    {
+      "cle": "copies/centrale-supelec/mpi/physique-chimie-2/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "e0b259a5ebb9cd315c20d9add7cfdcad",
+      "md5_apres": "aaf0daba184ba75cb6d73c3cc457a522",
+      "etag": "aaf0daba184ba75cb6d73c3cc457a522"
+    },
+    {
+      "cle": "copies/centrale-supelec/pc/chimie/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "6f92fdf707edcf5fdc85fa23848c5669",
+      "md5_apres": "bdf00ccd8ade7ae3f399802591bb3f0e",
+      "etag": "bdf00ccd8ade7ae3f399802591bb3f0e"
+    },
+    {
+      "cle": "copies/centrale-supelec/pc/maths-1/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "00d7f21881b3c2ae2c27320504606da2",
+      "md5_apres": "aaa1b764b167d24407ca2b479c46faa8",
+      "etag": "aaa1b764b167d24407ca2b479c46faa8"
+    },
+    {
+      "cle": "copies/centrale-supelec/pc/maths-2/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "fbd0e711c29f949d7578231e0d4e7ce1",
+      "md5_apres": "1a10b5ec7c02331c9af3e8a6ea1f0d55",
+      "etag": "1a10b5ec7c02331c9af3e8a6ea1f0d55"
+    },
+    {
+      "cle": "copies/centrale-supelec/pc/physique-1/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "7745257ceae8de8a54034bf87263b8cf",
+      "md5_apres": "c52104eb8058a7121f0d8f6c355b3745",
+      "etag": "c52104eb8058a7121f0d8f6c355b3745"
+    },
+    {
+      "cle": "copies/centrale-supelec/pc/physique-2/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "4002cf503add51e1be0c3e840d44ce66",
+      "md5_apres": "603480af159e3a365d2dd1fc98acfacb",
+      "etag": "603480af159e3a365d2dd1fc98acfacb"
+    },
+    {
+      "cle": "copies/centrale-supelec/psi/maths-1/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "971d11bbc9bff7c30f7138cc2388f79a",
+      "md5_apres": "4938d0f89e095a8320d76e678e0ac333",
+      "etag": "4938d0f89e095a8320d76e678e0ac333"
+    },
+    {
+      "cle": "copies/centrale-supelec/psi/maths-2/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "081c6e5e2fb377ccba0c83690a6b710f",
+      "md5_apres": "1758e0913ac9be14ae2d2437ba028dc8",
+      "etag": "1758e0913ac9be14ae2d2437ba028dc8"
+    },
+    {
+      "cle": "copies/centrale-supelec/psi/physique-chimie-1/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "f8caa0c27692e217f599dc29f52dc3b1",
+      "md5_apres": "756a60716688e0b13b55ab45dbcfafd0",
+      "etag": "756a60716688e0b13b55ab45dbcfafd0"
+    },
+    {
+      "cle": "copies/centrale-supelec/psi/physique-chimie-2/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "9ec8c39ab7cc8c8d857ed094bda92857",
+      "md5_apres": "e158a798e2b58251b2a6b94ddb7ababe",
+      "etag": "e158a798e2b58251b2a6b94ddb7ababe"
+    },
+    {
+      "cle": "copies/centrale-supelec/psi/sciences-industrielles/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "e892bbb5858b827905fc8b2f4ff0d227",
+      "md5_apres": "c53581426171f26834daf049a46c8b50",
+      "etag": "c53581426171f26834daf049a46c8b50"
+    },
+    {
+      "cle": "copies/centrale-supelec/tsi/maths-1/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "9f49d0903909b3e6ef2612a010db16ac",
+      "md5_apres": "c7255243af761c0451b61d46331b751e",
+      "etag": "c7255243af761c0451b61d46331b751e"
+    },
+    {
+      "cle": "copies/centrale-supelec/tsi/maths-2/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "e479bae7645f232e839900ffd96e3c41",
+      "md5_apres": "634c49b437efcfdbc198dd806d90e5f0",
+      "etag": "634c49b437efcfdbc198dd806d90e5f0"
+    },
+    {
+      "cle": "copies/centrale-supelec/tsi/physique-chimie-1/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "25ef8f8680898e3f3457e69d48122230",
+      "md5_apres": "6a374618fe10b4cfcb3b8baf4d1e510a",
+      "etag": "6a374618fe10b4cfcb3b8baf4d1e510a"
+    },
+    {
+      "cle": "copies/centrale-supelec/tsi/physique-chimie-2/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "729a664ee6338c0c6aa8e24031456bc2",
+      "md5_apres": "e8dfc316d58dec60ab7e2084a592dcf6",
+      "etag": "e8dfc316d58dec60ab7e2084a592dcf6"
+    },
+    {
+      "cle": "copies/centrale-supelec/tsi/redaction/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "48a249f3f167e0300774e25a385339a0",
+      "md5_apres": "e9ec5188463871cda5168682b26cc87a",
+      "etag": "e9ec5188463871cda5168682b26cc87a"
+    },
+    {
+      "cle": "copies/centrale-supelec/tsi/sciences-industrielles/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "27fa84876d8c96b9027ec01598edeed7",
+      "md5_apres": "06fff8382a5d354d839d1184ecb2194e",
+      "etag": "06fff8382a5d354d839d1184ecb2194e"
+    },
+    {
+      "cle": "copies/e3a-polytech/mp/maths/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "060b0c300c33e70db4496cdfb40dbb08",
+      "md5_apres": "1a16919b83c3316ffbe1e156f1915116",
+      "etag": "1a16919b83c3316ffbe1e156f1915116"
+    },
+    {
+      "cle": "copies/e3a-polytech/mp/physique-chimie/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "88c61e38cd62a96b9c3578232b5e4a6a",
+      "md5_apres": "4c1027907d0cbe5e87a767ff53da61ed",
+      "etag": "4c1027907d0cbe5e87a767ff53da61ed"
+    },
+    {
+      "cle": "copies/e3a-polytech/mpi/maths/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "9446008d98f1464114e708b817aacec4",
+      "md5_apres": "0983ce56371fb6090440b85dcca73221",
+      "etag": "0983ce56371fb6090440b85dcca73221"
+    },
+    {
+      "cle": "copies/e3a-polytech/mpi/physique-chimie/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "7808d69cc31e0922d9497a3a94e84f8c",
+      "md5_apres": "7c5d215f5d951df55a57565e942aa0e1",
+      "etag": "7c5d215f5d951df55a57565e942aa0e1"
+    },
+    {
+      "cle": "copies/e3a-polytech/pc/maths/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "6daca398e8bdaedeec5eb706eace7969",
+      "md5_apres": "f6834db19d55b49eaa80dc08e35963c2",
+      "etag": "f6834db19d55b49eaa80dc08e35963c2"
+    },
+    {
+      "cle": "copies/e3a-polytech/pc/physique-chimie/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "195997176334fbb7ab615bc90d300a06",
+      "md5_apres": "73ddb56e60ecd8e9e6a7eb7f29d99a7c",
+      "etag": "73ddb56e60ecd8e9e6a7eb7f29d99a7c"
+    },
+    {
+      "cle": "copies/e3a-polytech/psi/maths/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "ae3d4fcd00ec3784f35707fb6f1ba9a8",
+      "md5_apres": "e17d707fa1034ec45109907c0edccef2",
+      "etag": "e17d707fa1034ec45109907c0edccef2"
+    },
+    {
+      "cle": "copies/e3a-polytech/psi/physique-chimie/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "7f1e48f4fdc3f56e688ef2e8ab342fc5",
+      "md5_apres": "d88d1b78879ab1ba723a2946c246ad8f",
+      "etag": "d88d1b78879ab1ba723a2946c246ad8f"
+    },
+    {
+      "cle": "copies/ens/mp/maths-c/2020/opus.md",
+      "statut": "change",
+      "md5_avant": "5e06213205f36ff8392011a11e080e64",
+      "md5_apres": "a8b64e18f1d82ed5920ddff16b3e29ea",
+      "etag": "a8b64e18f1d82ed5920ddff16b3e29ea"
+    },
+    {
+      "cle": "copies/ens_mp_maths-c_2020.md",
+      "statut": "change",
+      "md5_avant": "5e06213205f36ff8392011a11e080e64",
+      "md5_apres": "a8b64e18f1d82ed5920ddff16b3e29ea",
+      "etag": "a8b64e18f1d82ed5920ddff16b3e29ea"
+    },
+    {
+      "cle": "copies/g2e/bcpst/biologie/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "d032d38519f412c83d63defbe4d4d6b7",
+      "md5_apres": "04f2edcfa5abe610801cdcb1ae0dd834",
+      "etag": "04f2edcfa5abe610801cdcb1ae0dd834"
+    },
+    {
+      "cle": "copies/g2e/bcpst/chimie/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "6a7aec8f1b3568e02690df81152f12cd",
+      "md5_apres": "a25a42380b002b1915db6d24b1884b6b",
+      "etag": "a25a42380b002b1915db6d24b1884b6b"
+    },
+    {
+      "cle": "copies/g2e/bcpst/composition-francaise/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "afa20d5cad87aeffa475b1891343a209",
+      "md5_apres": "991c7e8d9600a787049f39b26d655097",
+      "etag": "991c7e8d9600a787049f39b26d655097"
+    },
+    {
+      "cle": "copies/g2e/bcpst/geologie/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "e52de1d8e349ce57df7fd3a502e33551",
+      "md5_apres": "b177e1e6defa5289b235020052eca639",
+      "etag": "b177e1e6defa5289b235020052eca639"
+    },
+    {
+      "cle": "copies/g2e/bcpst/maths/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "5a1becbcc73c565677ed72796e72c5d0",
+      "md5_apres": "723d5739e432b8181a735d27f9e42ca1",
+      "etag": "723d5739e432b8181a735d27f9e42ca1"
+    },
+    {
+      "cle": "copies/g2e/bcpst/physique/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "d7e5c1d130a443b3a2c3030ff930e847",
+      "md5_apres": "61a50e2e5d06f263769f7c3132dd15c3",
+      "etag": "61a50e2e5d06f263769f7c3132dd15c3"
+    },
+    {
+      "cle": "copies/mines-ponts/mp/chimie/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "e335095f4cef455907ff50a219724ec1",
+      "md5_apres": "6435819f7cd00493455424e31225a8c4",
+      "etag": "6435819f7cd00493455424e31225a8c4"
+    },
+    {
+      "cle": "copies/mines-ponts/mp/francais/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "3ab58a30f665ec643213efb69acc2e53",
+      "md5_apres": "90945065793a002521ec63923c15d2c5",
+      "etag": "90945065793a002521ec63923c15d2c5"
+    },
+    {
+      "cle": "copies/mines-ponts/mp/informatique-commune/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "9035a6768d98c2f0f9342c5259f316b4",
+      "md5_apres": "7d76f6f13bac22af7d41433c4e365309",
+      "etag": "7d76f6f13bac22af7d41433c4e365309"
+    },
+    {
+      "cle": "copies/mines-ponts/mp/informatique/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "ecd187925100b566c8677ff6916595b0",
+      "md5_apres": "e1a53b602abb87590c98615445836c94",
+      "etag": "e1a53b602abb87590c98615445836c94"
+    },
+    {
+      "cle": "copies/mines-ponts/mp/langue-vivante/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "1d366c5dfd062b60e63ae64d46a49422",
+      "md5_apres": "2631726839215090012ac6cfe8e79440",
+      "etag": "2631726839215090012ac6cfe8e79440"
+    },
+    {
+      "cle": "copies/mines-ponts/mp/maths-1/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "d0b17bfb7b7e95561a05c090e3f0cf54",
+      "md5_apres": "4c8b9b0887e7b20bf153dd3282413aab",
+      "etag": "4c8b9b0887e7b20bf153dd3282413aab"
+    },
+    {
+      "cle": "copies/mines-ponts/mp/maths-2/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "7920fd836b951dd561b55a20ccbdaea9",
+      "md5_apres": "7362b2580419a77208702553987d96db",
+      "etag": "7362b2580419a77208702553987d96db"
+    },
+    {
+      "cle": "copies/mines-ponts/mp/physique-1/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "a1454fbc0b700186c218e6ca7c61aebe",
+      "md5_apres": "8e341ab3e9b3772a7bdd062037fb8b77",
+      "etag": "8e341ab3e9b3772a7bdd062037fb8b77"
+    },
+    {
+      "cle": "copies/mines-ponts/mp/physique-2/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "f487cf9724f295a7ac9a0e374bcab00a",
+      "md5_apres": "c0ca55f89b247fef6df3f18549940cba",
+      "etag": "c0ca55f89b247fef6df3f18549940cba"
+    },
+    {
+      "cle": "copies/mines-ponts/mp/sciences-industrielles/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "cbae1cc550f88371f31efa066d3f475f",
+      "md5_apres": "6f540250c2031ad9f33a6d09bbd02fb0",
+      "etag": "6f540250c2031ad9f33a6d09bbd02fb0"
+    },
+    {
+      "cle": "copies/mines-ponts/mpi/informatique-1/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "5146bd2e5661bb6de5c64d91b1374614",
+      "md5_apres": "acde6f67660bb6c14510f0e17254cc00",
+      "etag": "acde6f67660bb6c14510f0e17254cc00"
+    },
+    {
+      "cle": "copies/mines-ponts/mpi/informatique-2/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "f49b9088ed5b1fa7ba03d76cbfa8f310",
+      "md5_apres": "9bc45bd86a4d14d0c04d5f7b9956ae5d",
+      "etag": "9bc45bd86a4d14d0c04d5f7b9956ae5d"
+    },
+    {
+      "cle": "copies/mines-ponts/mpi/maths-1/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "ebbd800a70f3d80fbf4bc62e04bfc29d",
+      "md5_apres": "cd0d72251a450514dfdc2da8234467c4",
+      "etag": "cd0d72251a450514dfdc2da8234467c4"
+    },
+    {
+      "cle": "copies/mines-ponts/mpi/maths-2/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "eb55a5e8ff4bc78159bad31d08112a0a",
+      "md5_apres": "9c1342635a5f408ffc76214bb8086607",
+      "etag": "9c1342635a5f408ffc76214bb8086607"
+    },
+    {
+      "cle": "copies/mines-ponts/mpi/physique-1/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "7a92c14f65a3673dfec0c4f6d407b5dd",
+      "md5_apres": "bea659226ad5883bdc11315d25e007c0",
+      "etag": "bea659226ad5883bdc11315d25e007c0"
+    },
+    {
+      "cle": "copies/mines-ponts/mpi/physique-2/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "c548962a7b0184fae87a0bf9a14a1b4a",
+      "md5_apres": "59ad2eeaaf6336ec35991a15a0ae2b91",
+      "etag": "59ad2eeaaf6336ec35991a15a0ae2b91"
+    },
+    {
+      "cle": "copies/mines-ponts/pc/chimie/2026/claude-code.md",
+      "statut": "protege"
+    },
+    {
+      "cle": "copies/mines-ponts/pc/maths-1/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "6d86e43c9831cde819071406c8306846",
+      "md5_apres": "a4df678e1ba45815036ae51c5d6558d4",
+      "etag": "a4df678e1ba45815036ae51c5d6558d4"
+    },
+    {
+      "cle": "copies/mines-ponts/pc/maths-2/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "a651579241a2856e3aad9a102722c8fe",
+      "md5_apres": "15dd1aa2e9f3d5e383807d8abe53802d",
+      "etag": "15dd1aa2e9f3d5e383807d8abe53802d"
+    },
+    {
+      "cle": "copies/mines-ponts/pc/physique-1/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "230ec5abdda730eda2f4f054cd8e3666",
+      "md5_apres": "58ede7e441cd1de2fb56721cda7ad172",
+      "etag": "58ede7e441cd1de2fb56721cda7ad172"
+    },
+    {
+      "cle": "copies/mines-ponts/pc/physique-2/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "9d1a51849ff29b96f109dd34255066f3",
+      "md5_apres": "d6f872d4c2432f0933cf9a501f7c5f4c",
+      "etag": "d6f872d4c2432f0933cf9a501f7c5f4c"
+    },
+    {
+      "cle": "copies/mines-ponts/psi/chimie/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "b3553086af8635763fe1f0c493d81403",
+      "md5_apres": "1e6a749e89058c2161c9bc058d467337",
+      "etag": "1e6a749e89058c2161c9bc058d467337"
+    },
+    {
+      "cle": "copies/mines-ponts/psi/maths-1/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "07b654c49ef5d7a69e122f8f7134c011",
+      "md5_apres": "1de33a940776675d58a0e065142c1534",
+      "etag": "1de33a940776675d58a0e065142c1534"
+    },
+    {
+      "cle": "copies/mines-ponts/psi/maths-2/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "4b09cbb47d4ba07b6a0440d4b2857b38",
+      "md5_apres": "0134a395e61e26b1975db81ec376aed6",
+      "etag": "0134a395e61e26b1975db81ec376aed6"
+    },
+    {
+      "cle": "copies/mines-ponts/psi/physique-1/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "da278a27878e26c98d4f284b4f0c67e8",
+      "md5_apres": "3c16d5beaa7f4ee9447cf6ed3c9a417f",
+      "etag": "3c16d5beaa7f4ee9447cf6ed3c9a417f"
+    },
+    {
+      "cle": "copies/mines-ponts/psi/physique-2/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "38e55e27491e12e41b1b80d8f2293519",
+      "md5_apres": "58269192f4e7b97e08f9f766bb8ae455",
+      "etag": "58269192f4e7b97e08f9f766bb8ae455"
+    },
+    {
+      "cle": "copies/mines-ponts/psi/sciences-industrielles/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "b01cc3f44b7d54a77c63a8ce9630e9be",
+      "md5_apres": "cdba7458e827bbbd98ccfe9cae9dfd43",
+      "etag": "cdba7458e827bbbd98ccfe9cae9dfd43"
+    },
+    {
+      "cle": "copies/test-demo_mp_maths-a_2019.md",
+      "statut": "inchange",
+      "md5": "b59aa5322ac084695361e39f5cea1dd3"
+    },
+    {
+      "cle": "copies/test-demo_mp_maths-a_2020.md",
+      "statut": "inchange",
+      "md5": "675071a00d603cd0a5133c665fbd0d31"
+    },
+    {
+      "cle": "copies/test-demo_x-ens_mp_maths-a_2021.md",
+      "statut": "inchange",
+      "md5": "8595cb3765fcccdfc16daaaa2604a77a"
+    },
+    {
+      "cle": "copies/x-ens/mp/informatique-a/2025/claude-cours.md",
+      "statut": "change",
+      "md5_avant": "30ee2bd51a60ad36b421765f5480cc9b",
+      "md5_apres": "6a77fde4a696496d28dbaf9f9df5ddd5",
+      "etag": "6a77fde4a696496d28dbaf9f9df5ddd5"
+    },
+    {
+      "cle": "copies/x-ens/mp/informatique-a/2025/claude.md",
+      "statut": "change",
+      "md5_avant": "f97986d00d0487e4ae860c0edf18a5e3",
+      "md5_apres": "abc45712d121478483091d7bbf804394",
+      "etag": "abc45712d121478483091d7bbf804394"
+    },
+    {
+      "cle": "copies/x-ens/mp/informatique-a/2026/opus.md",
+      "statut": "change",
+      "md5_avant": "12f267045f4b68f258f3662c01108ce5",
+      "md5_apres": "cf28e7c903664312e4ccc6127c447e4e",
+      "etag": "cf28e7c903664312e4ccc6127c447e4e"
+    },
+    {
+      "cle": "copies/x-ens/mp/informatique-b/2026/opus.md",
+      "statut": "change",
+      "md5_avant": "0548506bdca90301d25ce657cb35416f",
+      "md5_apres": "e3b50689b7a039a711c747079b522d14",
+      "etag": "e3b50689b7a039a711c747079b522d14"
+    },
+    {
+      "cle": "copies/x-ens/mp/maths-a/2022/copie-opus-cours.md",
+      "statut": "change",
+      "md5_avant": "fe1be49672d8cd92c15c13b753c59210",
+      "md5_apres": "d74c9ca7d84f0f39503538aa566f86ad",
+      "etag": "d74c9ca7d84f0f39503538aa566f86ad"
+    },
+    {
+      "cle": "copies/x-ens/mp/maths-a/2022/copie-opus.md",
+      "statut": "change",
+      "md5_avant": "26ba8baaa9defb4857ad685cf8818785",
+      "md5_apres": "c7c409f2e68f6f472818c79441e85c83",
+      "etag": "c7c409f2e68f6f472818c79441e85c83"
+    },
+    {
+      "cle": "copies/x-ens/mp/maths-a/2022/haiku-annales.md",
+      "statut": "protege"
+    },
+    {
+      "cle": "copies/x-ens/mp/maths-a/2022/haiku-jury.md",
+      "statut": "change",
+      "md5_avant": "69705eee41a50dc10b37c5dca3650af6",
+      "md5_apres": "eb38e55b2a998c778ff7f0fb059902a7",
+      "etag": "eb38e55b2a998c778ff7f0fb059902a7"
+    },
+    {
+      "cle": "copies/x-ens/mp/maths-a/2022/haiku-programme.md",
+      "statut": "change",
+      "md5_avant": "77388623d70340f766211972369b0f1e",
+      "md5_apres": "f83f75c80c2670de95c6885710df4847",
+      "etag": "f83f75c80c2670de95c6885710df4847"
+    },
+    {
+      "cle": "copies/x-ens/mp/maths-a/2022/haiku-touriste.md",
+      "statut": "inchange",
+      "md5": "3b913609402b1cbc19100cb5ac7772f8"
+    },
+    {
+      "cle": "copies/x-ens/mp/maths-a/2022/opus-annales.md",
+      "statut": "change",
+      "md5_avant": "9e1e04762d69860ffefdfdd8deb6fd64",
+      "md5_apres": "3b6c00f320023f36c77d27996947eb88",
+      "etag": "3b6c00f320023f36c77d27996947eb88"
+    },
+    {
+      "cle": "copies/x-ens/mp/maths-a/2022/opus-brut.md",
+      "statut": "change",
+      "md5_avant": "7b75b8216b457467de41cc22b23b0df8",
+      "md5_apres": "0b6b4a9c25e48c577382beb8020feb01",
+      "etag": "0b6b4a9c25e48c577382beb8020feb01"
+    },
+    {
+      "cle": "copies/x-ens/mp/maths-a/2022/opus-high.md",
+      "statut": "change",
+      "md5_avant": "893dd6a0fda4914c6ea0fa9ffc4ceaea",
+      "md5_apres": "5ae3391e69d6c14953b32750a2a3fb19",
+      "etag": "5ae3391e69d6c14953b32750a2a3fb19"
+    },
+    {
+      "cle": "copies/x-ens/mp/maths-a/2022/opus-jury.md",
+      "statut": "change",
+      "md5_avant": "826252b33f433c08cb1e32cb6c2930f6",
+      "md5_apres": "5c3fc9a53749ecc94a496d8b0ade8cfc",
+      "etag": "5c3fc9a53749ecc94a496d8b0ade8cfc"
+    },
+    {
+      "cle": "copies/x-ens/mp/maths-a/2022/opus-low.md",
+      "statut": "change",
+      "md5_avant": "1bc081d1f7cd6968a42aa4ec8a0c49fc",
+      "md5_apres": "595c41bcfa9dfb29e6b87f18e4adfe7f",
+      "etag": "595c41bcfa9dfb29e6b87f18e4adfe7f"
+    },
+    {
+      "cle": "copies/x-ens/mp/maths-a/2022/opus-max-sansrapport.md",
+      "statut": "change",
+      "md5_avant": "8f2367d1269e47bd301008b5f657d4a6",
+      "md5_apres": "35e28d4d5c97c485312b58d1dd0c5a54",
+      "etag": "35e28d4d5c97c485312b58d1dd0c5a54"
+    },
+    {
+      "cle": "copies/x-ens/mp/maths-a/2022/opus-medium.md",
+      "statut": "change",
+      "md5_avant": "bdf788c58fabfdff50f0d6066fde1f7c",
+      "md5_apres": "dff9b469bdb9bf624034bbb55accaa0c",
+      "etag": "dff9b469bdb9bf624034bbb55accaa0c"
+    },
+    {
+      "cle": "copies/x-ens/mp/maths-a/2022/opus-programme.md",
+      "statut": "change",
+      "md5_avant": "1e872c08fc7cc07710da0277d34b5bfe",
+      "md5_apres": "0b78039880cabcdddd45dee61427d67e",
+      "etag": "0b78039880cabcdddd45dee61427d67e"
+    },
+    {
+      "cle": "copies/x-ens/mp/maths-a/2022/opus-touriste.md",
+      "statut": "change",
+      "md5_avant": "5f0b572c8c4281b76298fb391c78a751",
+      "md5_apres": "672183741c13c90b972e8d2d9f2c49b9",
+      "etag": "672183741c13c90b972e8d2d9f2c49b9"
+    },
+    {
+      "cle": "copies/x-ens/mp/maths-a/2022/opus-xhigh-sansrapport.md",
+      "statut": "change",
+      "md5_avant": "fe1f2231461efb1204b2efe0e0da0403",
+      "md5_apres": "d7fe0320bdc48200080ee1854b582318",
+      "etag": "d7fe0320bdc48200080ee1854b582318"
+    },
+    {
+      "cle": "copies/x-ens/mp/maths-a/2022/opus-xhigh.md",
+      "statut": "change",
+      "md5_avant": "733335eaedd6939a21dd66aeca5efabd",
+      "md5_apres": "c2536fe6570b510953418025922ddb2d",
+      "etag": "c2536fe6570b510953418025922ddb2d"
+    },
+    {
+      "cle": "copies/x-ens/mp/maths-a/2022/opus.md",
+      "statut": "change",
+      "md5_avant": "ecfc013f1d34cec8927057b694c70663",
+      "md5_apres": "c0cfbbe1a340b821c6182af9032963c7",
+      "etag": "c0cfbbe1a340b821c6182af9032963c7"
+    },
+    {
+      "cle": "copies/x-ens/mp/maths-a/2022/sonnet-annales.md",
+      "statut": "change",
+      "md5_avant": "c2d730ec88a131ab94ea9c2d3ca6b582",
+      "md5_apres": "42428fd5e0a0b75c038ace8485dd7368",
+      "etag": "42428fd5e0a0b75c038ace8485dd7368"
+    },
+    {
+      "cle": "copies/x-ens/mp/maths-a/2022/sonnet-jury.md",
+      "statut": "change",
+      "md5_avant": "e67f4bc9df270220557c6ec72e62d694",
+      "md5_apres": "793ba8081e5d8bbb235befd7eab274a5",
+      "etag": "793ba8081e5d8bbb235befd7eab274a5"
+    },
+    {
+      "cle": "copies/x-ens/mp/maths-a/2022/sonnet-programme.md",
+      "statut": "protege"
+    },
+    {
+      "cle": "copies/x-ens/mp/maths-a/2022/sonnet-touriste.md",
+      "statut": "change",
+      "md5_avant": "383faa7438733803bd3b16738129c0f6",
+      "md5_apres": "ed537eea4647034aaf1d7ab10458ec96",
+      "etag": "ed537eea4647034aaf1d7ab10458ec96"
+    },
+    {
+      "cle": "copies/x-ens/mp/maths-a/2025/claude-cours.md",
+      "statut": "change",
+      "md5_avant": "e8f1e0066d6dda4f4b74ae70750e7824",
+      "md5_apres": "c2e129dd95d1d3fc728ba7ab1f4c27bf",
+      "etag": "c2e129dd95d1d3fc728ba7ab1f4c27bf"
+    },
+    {
+      "cle": "copies/x-ens/mp/maths-a/2025/claude.md",
+      "statut": "change",
+      "md5_avant": "2411c306a748151eab85315b3976bbcb",
+      "md5_apres": "d67b609352dfb95da3d891b0f2b6d405",
+      "etag": "d67b609352dfb95da3d891b0f2b6d405"
+    },
+    {
+      "cle": "copies/x-ens/mp/maths-a/2026/opus.md",
+      "statut": "change",
+      "md5_avant": "809599100496c64e21ae165cab1e3a82",
+      "md5_apres": "be3cd685a6689a1a6671e9fa291a1dd1",
+      "etag": "be3cd685a6689a1a6671e9fa291a1dd1"
+    },
+    {
+      "cle": "copies/x-ens/mp/maths-b/2025/claude-cours.md",
+      "statut": "change",
+      "md5_avant": "2e8ef6cc82ddc285d166d529e6a9422c",
+      "md5_apres": "4871c10aef7a06176c374a8c8c0724b0",
+      "etag": "4871c10aef7a06176c374a8c8c0724b0"
+    },
+    {
+      "cle": "copies/x-ens/mp/maths-b/2025/claude.md",
+      "statut": "change",
+      "md5_avant": "41f19c70a6f2f1a60eaf4abc90703ea0",
+      "md5_apres": "1c75cf4a3c91e788168cf6e97df20bd4",
+      "etag": "1c75cf4a3c91e788168cf6e97df20bd4"
+    },
+    {
+      "cle": "copies/x-ens/mp/physique/2025/claude-cours.md",
+      "statut": "change",
+      "md5_avant": "796304d58b9d92293060adc606db8df1",
+      "md5_apres": "9579617376e40a653214dc1667f36fd4",
+      "etag": "9579617376e40a653214dc1667f36fd4"
+    },
+    {
+      "cle": "copies/x-ens/mp/physique/2025/claude.md",
+      "statut": "change",
+      "md5_avant": "62487ff5a6dda311ab315f2b6a6e2e86",
+      "md5_apres": "e0bbdcfb568d7d947eb032649316b0df",
+      "etag": "e0bbdcfb568d7d947eb032649316b0df"
+    },
+    {
+      "cle": "copies/x-ens/mp/physique/2026/opus.md",
+      "statut": "change",
+      "md5_avant": "5cfbc9c38968b9b13141c6b9bb5cdb48",
+      "md5_apres": "830382489c8a1347765337fdd3d87775",
+      "etag": "830382489c8a1347765337fdd3d87775"
+    },
+    {
+      "cle": "copies/x-ens/mpi/informatique-c/2026/opus.md",
+      "statut": "protege"
+    },
+    {
+      "cle": "copies/x-ens/mpi/physique-mpi/2026/opus.md",
+      "statut": "change",
+      "md5_avant": "d94de5d98a656c23062f4dfd17e703b7",
+      "md5_apres": "d5077bcd8e25c6b75cb554616b487c04",
+      "etag": "d5077bcd8e25c6b75cb554616b487c04"
+    },
+    {
+      "cle": "copies/x-ens/pc/chimie-a/2025/claude-cours.md",
+      "statut": "change",
+      "md5_avant": "de853751c1464a3f2a5482d1773acc25",
+      "md5_apres": "3114b124fb783c43ca079b44a9cd9487",
+      "etag": "3114b124fb783c43ca079b44a9cd9487"
+    },
+    {
+      "cle": "copies/x-ens/pc/chimie-a/2025/claude.md",
+      "statut": "change",
+      "md5_avant": "9c0651124d9af44705e636e3594888de",
+      "md5_apres": "bbc6062bcc1ef9d3cf0ec3a1f7c56f09",
+      "etag": "bbc6062bcc1ef9d3cf0ec3a1f7c56f09"
+    },
+    {
+      "cle": "copies/x-ens/pc/chimie-a/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "c5ccd99bb8408a6c03167d1734984d18",
+      "md5_apres": "a64210c3371daa9eaab413d521a9a073",
+      "etag": "a64210c3371daa9eaab413d521a9a073"
+    },
+    {
+      "cle": "copies/x-ens/pc/maths-pc/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "be7895ac496717dd38ff4d9df460b288",
+      "md5_apres": "0779daaff4d2b932fd696ee151134e68",
+      "etag": "0779daaff4d2b932fd696ee151134e68"
+    },
+    {
+      "cle": "copies/x-ens/pc/maths/2025/claude-cours.md",
+      "statut": "change",
+      "md5_avant": "5c92cd095c1c6c9f10fd65b1ba80886f",
+      "md5_apres": "b696d0830b5ecf470962b37152f757c6",
+      "etag": "b696d0830b5ecf470962b37152f757c6"
+    },
+    {
+      "cle": "copies/x-ens/pc/maths/2025/claude.md",
+      "statut": "change",
+      "md5_avant": "9710e40da3eab77b17af2d129263e4fb",
+      "md5_apres": "5db6a1ab70de3b9123d0e508019d4f19",
+      "etag": "5db6a1ab70de3b9123d0e508019d4f19"
+    },
+    {
+      "cle": "copies/x-ens/pc/physique-a/2025/claude-cours.md",
+      "statut": "change",
+      "md5_avant": "562c90416a5a25813dbea34344ff7c5e",
+      "md5_apres": "051bf77c1f4cb333594001c4b1955802",
+      "etag": "051bf77c1f4cb333594001c4b1955802"
+    },
+    {
+      "cle": "copies/x-ens/pc/physique-a/2025/claude.md",
+      "statut": "change",
+      "md5_avant": "66b7558bcfeb83bb7375bf6c6e4a866e",
+      "md5_apres": "d0c754d4049d7d8fddcb40c3e1f76d2b",
+      "etag": "d0c754d4049d7d8fddcb40c3e1f76d2b"
+    },
+    {
+      "cle": "copies/x-ens/pc/physique-b/2025/claude-cours.md",
+      "statut": "change",
+      "md5_avant": "6af408447c5f2da64da12046c2d68dd2",
+      "md5_apres": "9f9e99ed55ab9a5646e7d082de91341e",
+      "etag": "9f9e99ed55ab9a5646e7d082de91341e"
+    },
+    {
+      "cle": "copies/x-ens/pc/physique-b/2025/claude.md",
+      "statut": "change",
+      "md5_avant": "00d880db2bcb5af7c1e26adc9a71c6c3",
+      "md5_apres": "9bca89c4b0ede737f7b69a6fc001d7f3",
+      "etag": "9bca89c4b0ede737f7b69a6fc001d7f3"
+    },
+    {
+      "cle": "copies/x-ens/pc/physique-b/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "2a7169f2abc7e1212e9dfd2895ad88ff",
+      "md5_apres": "b17d9cc5360289e28a6f61989acc3647",
+      "etag": "b17d9cc5360289e28a6f61989acc3647"
+    },
+    {
+      "cle": "copies/x-ens/pc/physique-c/2025/claude-cours.md",
+      "statut": "change",
+      "md5_avant": "096ff1cfcacd70a4f0fa3743fb00840c",
+      "md5_apres": "8588778f047e9d39ad2a23727e7a2ddd",
+      "etag": "8588778f047e9d39ad2a23727e7a2ddd"
+    },
+    {
+      "cle": "copies/x-ens/pc/physique-c/2025/claude.md",
+      "statut": "change",
+      "md5_avant": "cd6813fb1a865ccf472f8ebb1a388d20",
+      "md5_apres": "5636c5fc34199231d112f198d414ca3f",
+      "etag": "5636c5fc34199231d112f198d414ca3f"
+    },
+    {
+      "cle": "copies/x/mp/maths-b/2026/opus.md",
+      "statut": "change",
+      "md5_avant": "dd14ad73c7a7006d833fcf62c6e1dc09",
+      "md5_apres": "530f5dadea9b98f60e70d536d85482d8",
+      "etag": "530f5dadea9b98f60e70d536d85482d8"
+    },
+    {
+      "cle": "copies/x/mp/physique-et-si/2026/opus.md",
+      "statut": "change",
+      "md5_avant": "78605b6c5ea03a946eb15544f1558c9d",
+      "md5_apres": "1c6b8c48a92f83c05e34d85fe28506b2",
+      "etag": "1c6b8c48a92f83c05e34d85fe28506b2"
+    },
+    {
+      "cle": "copies/x/pc/physique-a/2026/claude-code.md",
+      "statut": "change",
+      "md5_avant": "07220e96550e2f2af5310261b5cd9cde",
+      "md5_apres": "9515a56d949aae0e536b0e4856c22d3a",
+      "etag": "9515a56d949aae0e536b0e4856c22d3a"
+    }
+  ],
+  "extraits": [
+    {
+      "cle": "copies/x-ens/mp/maths-a/2026/opus.md",
+      "diff": "@@ -12,9 +12,13 @@\n antérieures de la même épreuve.\n-**Thème et fil directeur.** Le sujet mesure la distance entre une matrice $A$ et les polynômes qu'on\n-lui applique, à travers la norme subordonnée $\\vert\\vert\\vert \\cdot \\vert\\vert\\vert$. La partie **A** établit un principe du maximum\n+**Thème et fil directeur.**\n+\n+Le sujet mesure la distance entre une matrice $A$ et les polynômes qu'on lui applique, à travers la norme subordonnée $\\vert\\vert\\vert \\cdot \\vert\\vert\\vert$.\n+\n+La partie **A** établit un principe du maximum\n polynomial via une matrice unitaire compagnon. La partie **B** en tire l'inégalité de Von Neumann :\n-pour une contraction, $\\vert\\vert\\vert p(A)\\vert\\vert\\vert \\leq \\Vert p\\Vert_{\\mathbb{D}}$, obtenue par une dilatation unitaire par blocs. La partie **C**\n-introduit le Hausdorffien $\\mathcal{H}(A)$ et le rayon numérique $r(A)$, et démontre la sous-multiplicativité des\n-puissances $r(A^{k}) \\leq r(A)^{k}$. La partie **D** assemble le tout vers la conjecture de Crouzeix $\\vert\\vert\\vert p(A)\\vert\\vert\\vert \\leq$\n-$2\\Vert p\\Vert_{\\mathcal{H}(A)}$.\n+pour une contraction, $\\vert\\vert\\vert p(A)\\vert\\vert\\vert \\leq \\Vert p\\Vert_{\\mathbb{D}}$, obtenue par une dilatation unitaire par blocs.\n+\n+La partie **C** introduit le Hausdorffien $\\mathcal{H}(A)$ et le rayon numérique $r(A)$, et démontre la sous-multiplicativité des puissances $r(A^{k}) \\leq r(A)^{k}$.\n+\n+La partie **D** assemble le tout vers la conjecture de Crouzeix $\\vert\\vert\\vert p(A)\\vert\\vert\\vert \\leq$ $2\\Vert p\\Vert_{\\mathcal{H}(A)}$.\n \n@@ -37,7 +41,10 @@\n \n-**Rédaction.** L'application $f : x \\mapsto \\Vert Ax\\Vert$ est continue sur $\\mathbb{C}^{n}$ (composée de l'application linéaire\n-$x \\mapsto Ax$, continue en dimension finie, et de la norme $\\Vert\\cdot\\Vert$, continue). La sphère $S = \\{x \\in \\mathbb{C}^{n} : \\Vert x\\Vert =$\n-$1\\}$ est fermée et bornée dans l'espace de dimension finie $\\mathbb{C}^{n}$, donc compacte, et non vide car $n \\geq 1$.\n-D'après le théorème des bornes atteintes, $f$ y atteint sa borne supérieure : $\\vert\\vert\\vert A\\vert\\vert\\vert = sup_{\\Vert x\\Vert=1} \\Vert Ax\\Vert$\n-existe (est finie) et est un maximum.\n+**Rédaction.**"
+    },
+    {
+      "cle": "copies/x-ens/pc/physique-b/2025/claude.md",
+      "diff": "@@ -18,3 +18,5 @@\n \n-> Convention de l'énoncé : \\(q^2 = e^2/(4\\pi\\epsilon_0)\\), \\(e>0\\). A.N. avec **un seul chiffre significatif** (consigne de l'énoncé).\n+> Convention de l'énoncé : \\(q^2 = e^2/(4\\pi\\epsilon_0)\\), \\(e>0\\).\n+\n+A.N. avec **un seul chiffre significatif** (consigne de l'énoncé).\n \n@@ -26,5 +28,11 @@\n \n-**Stratégie.** Modèle de Bohr : équilibre force de Coulomb / force centripète + quantification du moment cinétique \\(mvr=n\\hbar\\) avec \\(n=1\\).\n-\n-**Rédaction.** Orbite circulaire de rayon \\(r\\), vitesse \\(v\\). La force de Coulomb noyau–électron est centripète :\n+**Stratégie.**\n+\n+Modèle de Bohr : équilibre force de Coulomb / force centripète + quantification du moment cinétique \\(mvr=n\\hbar\\) avec \\(n=1\\).\n+\n+**Rédaction.**\n+\n+Orbite circulaire de rayon \\(r\\), vitesse \\(v\\).\n+\n+La force de Coulomb noyau–électron est centripète :\n \\[\n@@ -32,3 +40,6 @@\n \\]\n-Quantification (niveau fondamental) : \\(m v r = \\hbar\\), soit \\(v=\\hbar/(mr)\\). En reportant :\n+\n+Quantification (niveau fondamental) : \\(m v r = \\hbar\\), soit \\(v=\\hbar/(mr)\\).\n+"
+    }
+  ]
+}
