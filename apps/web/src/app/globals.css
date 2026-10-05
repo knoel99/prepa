@@ -248,14 +248,19 @@ a {
  * modelisation-de-systemes-physiques-ou-chimiques (qui forçait ~325 px)
  * est coupé. Année, Sujet, Corrigés, Rapport du jury et Discussions gardent
  * au moins la largeur de leur libellé.
+ * Compact : lignes et en-têtes de groupe à ~27 px (33 et 49 avant),
+ * colonnes de pièces serrées sur leur libellé. Les liens restent des
+ * cibles d'au moins 24 px (WCAG 2.5.8).
  */
 .catalogue {
   --cat-matiere: 224px;
-  --cat-annee: 56px;
-  --cat-sujet: 72px;
-  --cat-copie: 88px;
-  --cat-rapport: 132px;
+  --cat-annee: 48px;
+  --cat-sujet: 56px;
+  --cat-copie: 76px;
+  --cat-rapport: 124px;
   --cat-discussions: 104px;
+  --cat-pad-y: 0.3125rem;
+  --cat-pad-x: 0.375rem;
   overscroll-behavior-x: contain;
 }
 
@@ -265,14 +270,14 @@ a {
   border-spacing: 0;
   table-layout: auto;
   font-size: 13px;
-  line-height: 1.25;
+  line-height: 1.2;
   text-align: left;
 }
 
 .catalogue__table th,
 .catalogue__table td {
   box-sizing: border-box;
-  padding: 0.5rem 0.375rem;
+  padding: var(--cat-pad-y) var(--cat-pad-x);
   vertical-align: middle;
   border-bottom: 1px solid #ededed;
   background-clip: padding-box;
@@ -377,7 +382,9 @@ td.catalogue__annee {
   color: #0a0a0a;
 }
 
-.catalogue__groupe-cellule {
+/* Spécificité de `.catalogue__table th` : sans elle, le padding des cellules
+ * s'ajoutait à celui du libellé (ligne de groupe à 49 px). */
+.catalogue__table .catalogue__groupe-cellule {
   padding: 0;
   background: #fafafa;
   font-weight: normal;
@@ -393,7 +400,7 @@ td.catalogue__annee {
   gap: 0.5rem;
   width: max-content;
   max-width: 100%;
-  padding: 0.5rem 1rem;
+  padding: var(--cat-pad-y) 0.75rem;
   background: #fafafa;
 }
 

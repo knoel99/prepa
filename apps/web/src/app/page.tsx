@@ -122,7 +122,7 @@ export default async function Accueil({
                 </Link>
               </p>
             ) : (
-              <div className="mt-3 min-h-0 w-full min-w-0 flex-1">
+              <div className="mt-2 min-h-0 w-full min-w-0 flex-1">
                 <TableauCatalogue
                   epreuves={epreuves}
                   nbFils={nbFils}
