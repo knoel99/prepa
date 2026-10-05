@@ -80,10 +80,13 @@ describe("rewrite et lectures SSR", () => {
   });
 });
 
-describe("le secret ne part pas avec les appels compte", () => {
-  it("le BFF et la session ne lisent pas la variable", () => {
+describe("le secret du BFF compte", () => {
+  it("origine.ts pose le secret ; les autres modules compte ne le lisent pas", () => {
+    const origine = readFileSync(new URL("./origine.ts", import.meta.url), "utf8");
+    assert.match(origine, /poserSecretFront\(entetes\)/);
+    assert.match(origine, /x-forwarded-for/);
+
     const fichiers = [
-      "../lib/origine.ts",
       "../lib/session.ts",
       "../app/compte/actions.ts",
       "../app/compte/actions-fournisseurs.ts",

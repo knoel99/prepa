@@ -47,8 +47,10 @@ propriétaire.
    sur la page, avant le formulaire.
 2. Server Action Next → `POST` Django **interne** `/api/auth/inscription/` puis
    `/api/auth/jeton/` (`API_ORIGIN` = hostport privé Render, préfixé `http://`).
-   Hors `DEBUG`, ces vues répondent 403 si `X-Forwarded-For` est présent : le
-   proxy public ne peut pas obtenir de JWT. Le proxy Next `/api/auth/*` répond 404.
+   Hors `DEBUG`, ces vues répondent 403 si `X-Forwarded-For` est présent **sans**
+   `X-Bellecopie-Front` valide : le proxy public ne peut pas obtenir de JWT. Le
+   BFF pose le secret (comme pour le catalogue) pour couvrir un hairpin si
+   `API_ORIGIN` pointe encore l'URL publique. Le proxy Next `/api/auth/*` répond 404.
 3. Django (`djangorestframework-simplejwt`) renvoie un access (5 min) et un
    refresh (1 jour). Claims : `user_id` et `role` (`etudiant`). Pas d'e-mail, pas
    de mot de passe. Rotation et blacklist sont actives.
@@ -64,7 +66,8 @@ propriétaire.
 
 Le catalogue `/api/catalog/` exige l'en-tête `X-Bellecopie-Front`
 (`BELLECOPIE_FRONT_SECRET`, la même valeur sur l'API et le front). `/api/auth/`
-ne l'exige pas : le BFF reste celui décrit ci-dessus.
+l'exige seulement si `X-Forwarded-For` est présent (hairpin / URL publique) ;
+sur le réseau privé sans cet en-tête, le secret reste optionnel.
 
 ### Hors périmètre V1
 
