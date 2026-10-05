@@ -24,7 +24,7 @@ class DiscussionThreadAdmin(admin.ModelAdmin):
         "soft_deleted",
     )
     list_filter = ("soft_deleted",)
-    search_fields = ("epreuve_slug", "titre", "ancre_question")
+    search_fields = ("epreuve_slug", "titre", "ancre_question", "blocs")
     readonly_fields = ("auteur", "cree_a")
     inlines = [MessageInline]
 

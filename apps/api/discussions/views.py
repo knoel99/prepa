@@ -142,6 +142,7 @@ class FilsEpreuveView(_VueDiscussion, generics.ListCreateAPIView):
                 epreuve_slug=epreuve.slug,
                 titre=saisie.validated_data["titre"],
                 ancre_question=saisie.validated_data.get("ancre_question") or "",
+                blocs=saisie.validated_data.get("blocs") or "",
                 auteur=request.user,
                 cree_a=maintenant,
                 dernier_message_a=maintenant,

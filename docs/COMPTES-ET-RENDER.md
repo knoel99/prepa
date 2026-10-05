@@ -151,8 +151,10 @@ Ce que Render fournit (et qu'on utilise) :
    - `Commentaire(user, epreuve, ancre_question, contenu, parent)` — les fils.
      Réalisé par `DiscussionThread` : `ancre_question` (optionnel, vide si le fil
      porte sur l'épreuve) est l'id stable du titre (`h2`, `h3` ou `h4`) produit
-     par le rendu de la copie. Les messages du fil sont le `contenu` ; le fil
-     est le `parent`.
+     par le rendu de la copie. `blocs` (optionnel) est la sélection visée par
+     une question étudiante : ids `data-bloc` (`l12`, `l13-17`), ordre du
+     document, séparés par un espace. Les messages du fil sont le `contenu` ;
+     le fil est le `parent`.
 3. **Vérification académique** : à la confirmation d'email, si le domaine matche →
    `verifie=True`. Re-vérification si changement d'email. Badge « ✓ vérifié »
    uniquement sur cette base.

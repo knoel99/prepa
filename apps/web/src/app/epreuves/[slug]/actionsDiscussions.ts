@@ -10,6 +10,7 @@ import {
   messageErreurApi,
   slugValide,
 } from "@/lib/discussions";
+import { normaliserBlocs } from "@/lib/questionBlocs";
 import { entetesInternes, origineApi } from "@/lib/origine";
 import { poserSecretFront } from "@/lib/secretFront";
 import { jetonAcces } from "@/lib/session";
@@ -25,7 +26,7 @@ export type EtatDiscussion = {
   erreur?: string;
   info?: string;
   /** Saisie renvoyée après un refus : React vide le formulaire à chaque envoi. */
-  saisie?: { titre?: string; corps?: string; ancre_question?: string };
+  saisie?: { titre?: string; corps?: string; ancre_question?: string; blocs?: string };
 };
 
 const NON_CONNECTE = "Connectez-vous pour écrire dans les discussions.";
@@ -78,18 +79,23 @@ export async function creerFil(
     titre: String(form.get("titre") ?? ""),
     corps: String(form.get("corps") ?? ""),
     ancre_question: String(form.get("ancre_question") ?? ""),
+    blocs: String(form.get("blocs") ?? ""),
   };
   const invalide = erreurSaisieFil({
     titre: saisie.titre,
     corps: saisie.corps,
     ancreQuestion: saisie.ancre_question,
+    blocs: saisie.blocs,
   });
   if (invalide) return { erreur: invalide, saisie };
   const ancre = saisie.ancre_question.trim();
+  const blocs = normaliserBlocs(saisie.blocs);
+  if (!blocs.ok) return { erreur: blocs.erreur, saisie };
   const resultat = await appeler(`epreuves/${encodeURIComponent(slug)}/`, "POST", {
     titre: saisie.titre.trim(),
     corps: saisie.corps.trim(),
     ...(ancre ? { ancre_question: ancre } : {}),
+    ...(blocs.ids.length > 0 ? { blocs: blocs.ids } : {}),
   });
   if (!resultat.ok) return { erreur: resultat.erreur, saisie };
   const id = (resultat.donnees as { id?: unknown } | null)?.id;

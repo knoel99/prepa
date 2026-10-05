@@ -4,11 +4,13 @@ import { ApiException, detailFil, listerFils, listerMessages } from "@/lib/api";
 import {
   dateCourte,
   hrefAncreCopie,
+  hrefBlocCopie,
   hrefDiscussions,
   libelleAuteur,
   libelleNbFils,
   libelleNbMessages,
 } from "@/lib/discussions";
+import { blocsDuFil, libelleBlocs } from "@/lib/questionBlocs";
 import { estModerateur } from "@/lib/moderation";
 import type { SessionPublique } from "@/lib/session";
 import type { DiscussionFil, DiscussionMessage } from "@/lib/types";
@@ -26,6 +28,17 @@ const DISCRET = "text-[12px] text-[#737373]";
 
 function Indisponible() {
   return <p className={`mt-4 ${DISCRET}`}>Les discussions n&apos;ont pas répondu. Rechargez la page.</p>;
+}
+
+function LienBlocs({ slug, blocs }: { slug: string; blocs: string[] }) {
+  if (blocs.length === 0) return null;
+  const premier = blocs[0];
+  if (!premier) return null;
+  return (
+    <Link href={hrefBlocCopie(slug, premier)} className={LIEN}>
+      {libelleBlocs(blocs)}
+    </Link>
+  );
 }
 
 function InviteConnexion({ action }: { action: string }) {
@@ -119,6 +132,11 @@ async function ListeFils({
                       {f.ancre_question}
                     </span>
                   ) : null}
+                  {blocsDuFil(f.blocs).length > 0 ? (
+                    <span className="block truncate text-[11px] text-[#8a8a8a]">
+                      {libelleBlocs(blocsDuFil(f.blocs))}
+                    </span>
+                  ) : null}
                 </span>
                 <span className="shrink-0 font-mono text-[11px] text-[#8a8a8a] tabular-nums">
                   {libelleNbMessages(f.nb_messages)} · {dateCourte(f.dernier_message_a)}
@@ -210,6 +228,12 @@ async function FilOuvert({
             <Link href={hrefAncreCopie(slug, fil.ancre_question)} className={LIEN}>
               {fil.ancre_question}
             </Link>
+          </>
+        ) : null}
+        {blocsDuFil(fil.blocs).length > 0 ? (
+          <>
+            {" "}
+            · <LienBlocs slug={slug} blocs={blocsDuFil(fil.blocs)} />
           </>
         ) : null}
       </p>

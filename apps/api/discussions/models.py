@@ -16,6 +16,11 @@ les range dans le schéma Postgres `catalogue` (voir `comptes.postgres`).
 `ancre_question` est l'id stable du titre commenté (`h2`, `h3` ou `h4`).
 Vide : le fil porte sur l'épreuve entière. C'est le champ `ancre_question`
 du modèle `Commentaire` décrit dans `docs/COMPTES-ET-RENDER.md`.
+
+`blocs` vise la sélection de la copie (issue #88) : ids `data-bloc`
+(`l12`, `l13-17`), ordre du document, séparés par un espace. Vide si
+la question ne part pas d'une sélection. L'ancre de titre, quand la
+sélection en a une, reste dans `ancre_question`.
 """
 
 from __future__ import annotations
@@ -30,12 +35,81 @@ TITRE_MAX = 200
 CORPS_MAX = 10_000
 # Même alphabet que `ancre()` côté front : le id d'un h2, h3 ou h4.
 ANCRE_MAX = 500
+# Ids `data-bloc` stockés en une chaîne. 400 blocs tiennent largement
+# dans une copie ; au-delà, la saisie est refusée plutôt que tronquée.
+BLOCS_MAX = 8_000
+BLOCS_MAX_NOMBRE = 400
+LIGNE_BLOC_MAX = 1_000_000
 _ANCRE = re.compile(r"^[0-9a-z_À-ɏ]+(?:-[0-9a-z_À-ɏ]+)*\Z")
+_BLOC = re.compile(r"^l([1-9]\d*)(?:-([1-9]\d*))?\Z")
 
 
 def ancre_question_valide(valeur: str) -> bool:
     """Vrai si `valeur` est un id de titre produit par le rendu de la copie."""
     return bool(valeur) and len(valeur) <= ANCRE_MAX and _ANCRE.fullmatch(valeur) is not None
+
+
+class BlocsInvalides(ValueError):
+    """Saisie de `blocs` refusée. Le message est montré à l'étudiant."""
+
+
+def _ligne_bloc(texte: str) -> int | None:
+    if len(texte) > 7:
+        return None
+    valeur = int(texte)
+    if valeur > LIGNE_BLOC_MAX:
+        return None
+    return valeur
+
+
+def bloc_valide(jeton: str) -> bool:
+    """Vrai pour `l12` ou `l13-17` (fin strictement après le début, sans zéro de tête)."""
+    m = _BLOC.fullmatch(jeton)
+    if not m:
+        return False
+    debut = _ligne_bloc(m.group(1))
+    if debut is None:
+        return False
+    if m.group(2) is None:
+        return True
+    fin = _ligne_bloc(m.group(2))
+    return fin is not None and fin > debut
+
+
+def normaliser_blocs(valeur: str | list | tuple) -> str:
+    """Chaîne canonique `l12 l15-18`. Doublons retirés, ordre conservé.
+
+    Lève `BlocsInvalides` si un jeton n'est pas un id de bloc.
+    """
+    if isinstance(valeur, str):
+        jetons = valeur.split()
+    elif isinstance(valeur, (list, tuple)):
+        jetons = []
+        for item in valeur:
+            if not isinstance(item, str):
+                raise BlocsInvalides("Identifiant de bloc invalide.")
+            jetons.extend(item.split())
+    else:
+        raise BlocsInvalides("Identifiant de bloc invalide.")
+    vus: list[str] = []
+    for jeton in jetons:
+        if not bloc_valide(jeton):
+            raise BlocsInvalides("Identifiant de bloc invalide.")
+        if jeton not in vus:
+            vus.append(jeton)
+    if len(vus) > BLOCS_MAX_NOMBRE:
+        raise BlocsInvalides(f"Trop de blocs ({BLOCS_MAX_NOMBRE} au plus).")
+    stocke = " ".join(vus)
+    if len(stocke) > BLOCS_MAX:
+        raise BlocsInvalides(f"Référence de blocs trop longue ({BLOCS_MAX} caractères au plus).")
+    return stocke
+
+
+def blocs_liste(valeur: str) -> list[str]:
+    """Ids stockés, dans l'ordre. Chaîne vide : liste vide."""
+    if not valeur or not valeur.strip():
+        return []
+    return valeur.split()
 
 
 class DiscussionThread(models.Model):
@@ -45,6 +119,8 @@ class DiscussionThread(models.Model):
     titre = models.CharField(max_length=TITRE_MAX)
     # Vide : le fil porte sur l'épreuve. Sinon, id stable du titre (h2, h3 ou h4).
     ancre_question = models.CharField(max_length=ANCRE_MAX, blank=True, default="")
+    # Ids `data-bloc` visés, ordre du document, séparés par un espace.
+    blocs = models.CharField(max_length=BLOCS_MAX, blank=True, default="")
     auteur = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.SET_NULL,

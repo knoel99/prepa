@@ -8,9 +8,12 @@ from .models import (
     ANCRE_MAX,
     CORPS_MAX,
     TITRE_MAX,
+    BlocsInvalides,
     DiscussionMessage,
     DiscussionThread,
     ancre_question_valide,
+    blocs_liste,
+    normaliser_blocs,
 )
 
 TITRE_MIN = 3
@@ -25,11 +28,29 @@ def _texte(valeur: str, *, nom: str, minimum: int, maximum: int) -> str:
     return propre
 
 
+class BlocsField(serializers.Field):
+    """Ids `data-bloc` : liste à la lecture, liste ou chaîne à l'écriture."""
+
+    def to_internal_value(self, data):
+        if data is None or data == "" or data == []:
+            return ""
+        try:
+            return normaliser_blocs(data)
+        except BlocsInvalides as exc:
+            raise serializers.ValidationError(str(exc)) from exc
+
+    def to_representation(self, value):
+        if isinstance(value, list):
+            return value
+        return blocs_liste(value or "")
+
+
 class ThreadSerializer(serializers.ModelSerializer):
     """Lecture publique d'un fil. `nb_messages` ne compte que les messages visibles."""
 
     auteur_id = serializers.IntegerField(read_only=True, allow_null=True)
     nb_messages = serializers.IntegerField(read_only=True)
+    blocs = BlocsField(read_only=True)
 
     class Meta:
         model = DiscussionThread
@@ -38,6 +59,7 @@ class ThreadSerializer(serializers.ModelSerializer):
             "epreuve_slug",
             "titre",
             "ancre_question",
+            "blocs",
             "auteur_id",
             "cree_a",
             "dernier_message_a",
@@ -54,6 +76,7 @@ class ThreadCreationSerializer(serializers.Serializer):
     ancre_question = serializers.CharField(
         required=False, allow_blank=True, trim_whitespace=True, max_length=ANCRE_MAX + 100
     )
+    blocs = BlocsField(required=False, default="")
 
     def validate_titre(self, valeur: str) -> str:
         return _texte(valeur, nom="Titre", minimum=TITRE_MIN, maximum=TITRE_MAX)

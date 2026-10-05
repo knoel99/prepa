@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { QuestionBlocs } from "@/components/QuestionBlocs";
 import { brancherSelectionBlocs } from "@/lib/selectionBlocs";
 
 export { ancre } from "@/lib/htmlCopie";
@@ -12,9 +13,19 @@ export { ancre } from "@/lib/htmlCopie";
  * ni l'arbre `node`, ni une description React des spans.
  *
  * Sur une copie (`slug`), un clic sélectionne les `[data-bloc]`.
- * Les ids choisis se lisent sur l'article : `selectionBlocs.ts` (#86).
+ * Les ids choisis se lisent sur l'article (`selectionBlocs.ts`).
+ * `QuestionBlocs` pose une question de discussion sur cette sélection.
  */
-export function CopieViewer({ contenu, slug }: { contenu: string; slug?: string }) {
+export function CopieViewer({
+  contenu,
+  slug,
+  connecte = false,
+}: {
+  contenu: string;
+  slug?: string;
+  /** Compte ouvert : le formulaire de question s'affiche. Sinon, l'invite. */
+  connecte?: boolean;
+}) {
   const [html, setHtml] = useState<string | null>(null);
   const articleRef = useRef<HTMLElement>(null);
   const annonceRef = useRef<HTMLParagraphElement>(null);
@@ -35,7 +46,10 @@ export function CopieViewer({ contenu, slug }: { contenu: string; slug?: string 
     if (!html) return;
     const id = decodeURIComponent(window.location.hash.replace(/^#/, ""));
     if (!id) return;
-    document.getElementById(id)?.scrollIntoView();
+    const vise =
+      document.getElementById(id) ??
+      articleRef.current?.querySelector<HTMLElement>(`[data-bloc="${CSS.escape(id)}"]`);
+    vise?.scrollIntoView({ block: "center" });
   }, [html]);
 
   useEffect(() => {
@@ -62,6 +76,15 @@ export function CopieViewer({ contenu, slug }: { contenu: string; slug?: string 
         className="copie-prose min-w-0 max-w-full text-[1rem] leading-relaxed text-plume"
         {...(html ? { dangerouslySetInnerHTML: { __html: html } } : {})}
       />
+      {slug ? (
+        <QuestionBlocs
+          key={html ?? "vide"}
+          articleRef={articleRef}
+          slug={slug}
+          connecte={connecte}
+          pret={html}
+        />
+      ) : null}
     </>
   );
 }
