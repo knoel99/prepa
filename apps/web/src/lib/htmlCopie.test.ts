@@ -250,4 +250,52 @@ describe("calculs longs découpés au rendu", () => {
     assert.match(norme, /^\$\$\n/);
     assert.equal(htmlCopie(md).includes("katex-error"), false);
   });
+
+  it("tsi maths-2 : chaîne sous l'ancien seuil 72 passe en aligned (∘, bigl, virgule finale)", () => {
+    const md =
+      "$(u \\circ v)(P) = u\\bigl(P(X - 1)\\bigr) = P\\bigl((X + 1) - 1\\bigr) = P,$";
+    assert.ok(md.length - 2 < 72);
+    assert.ok(md.length - 2 >= SEUIL_CALCUL_LONG);
+    const norme = decouperCalculsLongs(md);
+    assert.match(norme, /\\begin\{aligned\}/);
+    assert.match(norme, /\(u \\circ v\)\(P\) &= u\\bigl/);
+    assert.match(norme, /&= P\\bigl/);
+    assert.match(norme, /&= P,/);
+    assert.equal(htmlCopie(md).includes("katex-error"), false);
+    assert.match(htmlCopie(md), /class="katex-display"/);
+  });
+
+  it("chimie : chaîne qui commence par = (suite de calcul) passe en aligned", () => {
+    const md =
+      "$= 66 \\times 342 - (52 - 92) \\times 180 = 2,98 \\times 10^{4} > 0$";
+    assert.ok(md.length - 2 >= SEUIL_CALCUL_LONG);
+    const norme = decouperCalculsLongs(md);
+    assert.match(norme, /\\begin\{aligned\}/);
+    assert.match(norme, /^\$\$\n\\begin\{aligned\}\n&= 66 \\times 342/);
+    assert.match(norme, /&= 2,98 \\times 10\^\{4\} > 0/);
+    assert.equal(htmlCopie(md).includes("katex-error"), false);
+  });
+
+  it("inégalité \\leq comptée comme relation ; définitions à virgules restent hors aligned", () => {
+    const ineq =
+      "$a_{n+2} \\leq (n + 1)n!(n + 2) = (n + 1)!(n + 2) = (n + 2)!.$";
+    assert.ok(ineq.length - 2 >= SEUIL_CALCUL_LONG);
+    const n = decouperCalculsLongs(ineq);
+    assert.match(n, /\\begin\{aligned\}/);
+    assert.match(n, /a_\{n\+2\} &\\leq /);
+    assert.match(n, /&= \(n \+ 1\)!/);
+    assert.equal(htmlCopie(ineq).includes("katex-error"), false);
+
+    const du =
+      "$(DU)S (DU)^{-1} = (DU)(LU)U^{-1}D^{-1} = D U LD$";
+    assert.ok(du.length - 2 >= SEUIL_CALCUL_LONG);
+    assert.match(decouperCalculsLongs(du), /\\begin\{aligned\}/);
+
+    // exclusions #107 : promo bloc seulement
+    const defs =
+      "$(1) = CO_{2,(aq)},H_{2}O ; (2) = HCO_{3}^{-} ; (3) = CO_{3}^{2-}$";
+    const d = decouperCalculsLongs(defs);
+    assert.equal(d.includes("aligned"), false);
+    assert.match(d, /^\$\$\n/);
+  });
 });
