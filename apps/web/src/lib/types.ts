@@ -43,6 +43,8 @@ export interface CopieDetail {
   contenu: string;
   analyse: string;
   meta: Record<string, unknown>;
+  /** Date de la validation active. Null ou absent : pas de badge. */
+  validation?: { validee_le: string } | null;
 }
 
 export interface EpreuveDetail extends EpreuveList {

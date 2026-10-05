@@ -15,6 +15,16 @@ urlpatterns = [
     path("jeton/rafraichir/", vues.RafraichirView.as_view(), name="auth-rafraichir"),
     path("jeton/revoquer/", vues.RevoquerView.as_view(), name="auth-revoquer"),
     path("moi/", vues.MoiView.as_view(), name="auth-moi"),
+    path(
+        "verification-email/",
+        vues.DemanderVerificationEmailView.as_view(),
+        name="auth-verification-email",
+    ),
+    path(
+        "verification-email/confirmer/",
+        vues.ConfirmerEmailView.as_view(),
+        name="auth-verification-email-confirmer",
+    ),
     path("export/", vues.ExportView.as_view(), name="auth-export"),
     path("compte/", vues.SuppressionView.as_view(), name="auth-suppression"),
 ]

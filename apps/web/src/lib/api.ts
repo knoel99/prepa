@@ -97,6 +97,18 @@ export async function listerCatalogueComplet(): Promise<{
   return { epreuves, count };
 }
 
+/** Validations actives, sans cache : le badge suit l'annulation. */
+export async function lireValidations(
+  slug: string,
+): Promise<{ copie_id: number; validee_le: string }[]> {
+  const r = await fetch(`${baseUrl()}/catalog/epreuves/${encodeURIComponent(slug)}/validations/`, {
+    headers: entetesCatalogue(),
+    cache: "no-store",
+  });
+  const corps = await parseJson<{ copies: { copie_id: number; validee_le: string }[] }>(r);
+  return corps.copies;
+}
+
 export const detailEpreuve = cache(async (slug: string): Promise<EpreuveDetail> => {
   const r = await fetch(`${baseUrl()}/catalog/epreuves/${slug}/`, {
     headers: entetesCatalogue(),

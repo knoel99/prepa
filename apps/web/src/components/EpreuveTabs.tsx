@@ -5,7 +5,9 @@ import { ANCRE_MARKDOWN, type LienPdf } from "@/lib/affichageFiche";
 import { corrigeOuvert, hrefCorrige, modeAffichageCopies } from "@/lib/copiesAffichage";
 import { hrefDiscussions } from "@/lib/discussions";
 import { ongletDisponible, type Onglet, type StockDocuments } from "@/lib/onglets";
+import type { SessionPublique } from "@/lib/session";
 import type { CopieCommentee, CopieDetail } from "@/lib/types";
+import { PanneauValidation } from "./ValidationCorrige";
 import { DocumentPanneau, type VueDocument } from "./DocumentPanneau";
 import { OptionsAffichage } from "./OptionsAffichage";
 
@@ -88,6 +90,7 @@ export function EpreuveTabs({
   corrige,
   nbFils = null,
   discussions = null,
+  session = null,
 }: {
   slug: string;
   sujetUrl?: string | null;
@@ -106,6 +109,8 @@ export function EpreuveTabs({
   nbFils?: number | null;
   /** Panneau Discussions quand `?doc=discussions` est demandé, sinon null. */
   discussions?: ReactNode;
+  /** Session publique : le bouton de validation ne s'affiche que pour le rôle vérifié. */
+  session?: SessionPublique | null;
 }) {
   const discussionsOuvertes = discussions !== null && discussions !== undefined;
   const dispo = ongletDisponible(sujetUrl, rapportUrl, copies, stock, copiesCommentees);
@@ -206,6 +211,9 @@ export function EpreuveTabs({
               <LienDocument href={rapportUrl} label="Ouvrir le rapport de jury (banque d'origine)" />
             )}
           </>
+        )}
+        {sectionCopie && (
+          <PanneauValidation slug={slug} copies={copies} role={session?.role ?? null} />
         )}
         {sectionCopie && modeCopies === "direct" && (
           <VarianteDirecte

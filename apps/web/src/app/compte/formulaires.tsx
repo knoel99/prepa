@@ -2,7 +2,14 @@
 
 import { useActionState } from "react";
 
-import { connecter, inscrire, supprimerCompte, type EtatFormulaire } from "./actions";
+import {
+  confirmerAdresse,
+  connecter,
+  demanderVerification,
+  inscrire,
+  supprimerCompte,
+  type EtatFormulaire,
+} from "./actions";
 
 const vide: EtatFormulaire = {};
 
@@ -80,6 +87,43 @@ export function FormulaireInscription() {
       {etat.erreur ? <p className="text-sm text-[#6b2d2d]">{etat.erreur}</p> : null}
       <button className="btn w-fit" type="submit" disabled={enCours}>
         Créer le compte
+      </button>
+    </form>
+  );
+}
+
+export function FormulaireVerification() {
+  const [etat, action, enCours] = useActionState(demanderVerification, vide);
+  return (
+    <form action={action} className="mt-3 flex max-w-sm flex-col gap-3">
+      <p className="text-sm text-neutral-600">
+        Le rôle vérifié est attribué après confirmation d&apos;une adresse d&apos;un domaine
+        autorisé : académie (ac-*.fr), éducation nationale, enseignement supérieur, CNRS, Inria,
+        Inserm ou CEA.
+      </p>
+      {etat.erreur ? <p className="text-sm text-[#6b2d2d]">{etat.erreur}</p> : null}
+      {etat.info ? <p className="text-sm text-neutral-800">{etat.info}</p> : null}
+      <button className="btn w-fit" type="submit" disabled={enCours}>
+        Recevoir le lien de confirmation
+      </button>
+    </form>
+  );
+}
+
+export function FormulaireConfirmation({ jeton }: { jeton: string }) {
+  const [etat, action, enCours] = useActionState(confirmerAdresse, vide);
+  if (!jeton) {
+    return <p className="mt-4 text-sm text-[#6b2d2d]">Ce lien de confirmation est incomplet.</p>;
+  }
+  return (
+    <form action={action} className="mt-4 flex max-w-sm flex-col gap-3">
+      <input type="hidden" name="jeton" value={jeton} />
+      <p className="text-sm text-neutral-600">
+        Confirmez que cette adresse est la vôtre. Le lien ne sert qu&apos;une fois.
+      </p>
+      {etat.erreur ? <p className="text-sm text-[#6b2d2d]">{etat.erreur}</p> : null}
+      <button className="btn w-fit" type="submit" disabled={enCours}>
+        Confirmer cette adresse
       </button>
     </form>
   );

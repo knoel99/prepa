@@ -14,6 +14,7 @@ import re
 from collections.abc import Mapping
 from datetime import timedelta
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import dj_database_url
 from django.core.exceptions import ImproperlyConfigured
@@ -227,6 +228,8 @@ REST_FRAMEWORK = {
         "auth": os.getenv("API_THROTTLE_AUTH", "30/min"),
         # Écritures des discussions, par compte (le BFF partage une seule IP).
         "discussion": os.getenv("API_THROTTLE_DISCUSSION", "20/min"),
+        # Validation ou annulation d'un corrigé, par compte vérifié.
+        "validation": os.getenv("API_THROTTLE_VALIDATION", "30/min"),
     },
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
 }
@@ -262,3 +265,79 @@ if not DEBUG:
     # HSTS prudent (1 h) : tout passe déjà en TLS chez Render. Monter la durée
     # (et inclure les sous-domaines) une fois le domaine définitif stabilisé.
     SECURE_HSTS_SECONDS = int(os.getenv("DJANGO_HSTS_SECONDS", "3600"))
+
+
+# Domaines dont la confirmation d'adresse attribue le rôle « verifie ».
+# `ac-*.fr` : une académie et ses sous-domaines (`ac-paris.fr`, `lycee.ac-paris.fr`).
+# Pour compléter sans retirer les défauts :
+#   BELLECOPIE_DOMAINES_EMAIL_VERIFIE=+ens.psl.eu,polytechnique.edu
+# Pour remplacer toute la liste : la même variable, sans « + ».
+_DOMAINES_EMAIL_VERIFIE_DEFAUT = (
+    "ac-*.fr",
+    "education.gouv.fr",
+    "enseignementsup-recherche.gouv.fr",
+    "cnrs.fr",
+    "inria.fr",
+    "inserm.fr",
+    "cea.fr",
+)
+
+
+def _liste_domaines(brut: str) -> list[str]:
+    texte = brut.strip()
+    if not texte:
+        return list(_DOMAINES_EMAIL_VERIFIE_DEFAUT)
+    if texte.startswith("+"):
+        extra = [motif.strip().lower() for motif in texte[1:].split(",") if motif.strip()]
+        return [*_DOMAINES_EMAIL_VERIFIE_DEFAUT, *extra]
+    return [motif.strip().lower() for motif in texte.split(",") if motif.strip()]
+
+
+DOMAINES_EMAIL_VERIFIE = _liste_domaines(os.getenv("BELLECOPIE_DOMAINES_EMAIL_VERIFIE") or "")
+
+# Durée de vie du lien de confirmation (signature et colonne `expire_le`).
+VERIFICATION_EMAIL_MAX_AGE_SECONDS = _env_int(
+    "VERIFICATION_EMAIL_MAX_AGE_SECONDS",
+    86_400,
+    minimum=60,
+    maximum=604_800,
+)
+
+
+def _origine_publique() -> str:
+    """Origine du lien envoyé par e-mail. Jamais lue dans la requête (pas d'URL ouverte)."""
+    brut = (os.getenv("BELLECOPIE_ORIGINE_PUBLIQUE") or "").strip().rstrip("/")
+    if not brut:
+        brut = "http://127.0.0.1:3000" if DEBUG else "https://labellecopie.fr"
+    morceaux = urlsplit(brut)
+    if morceaux.scheme not in {"http", "https"} or not morceaux.hostname:
+        raise ImproperlyConfigured("BELLECOPIE_ORIGINE_PUBLIQUE doit être une origine http(s).")
+    if morceaux.username or morceaux.password or morceaux.query or morceaux.fragment:
+        raise ImproperlyConfigured("BELLECOPIE_ORIGINE_PUBLIQUE ne porte ni secret ni requête.")
+    if morceaux.path not in {"", "/"}:
+        raise ImproperlyConfigured("BELLECOPIE_ORIGINE_PUBLIQUE est une origine, pas un chemin.")
+    return brut
+
+
+BELLECOPIE_ORIGINE_PUBLIQUE = _origine_publique()
+
+# Envoi : console en DEBUG si rien n'est posé (le lien s'affiche dans le terminal).
+# Hors DEBUG, SMTP Django. Render n'a pas de service d'e-mail : sans EMAIL_HOST,
+# l'envoi échoue et le rôle n'est pas attribué. Aucun compte tiers n'est créé ici.
+_backend_email = (os.getenv("DJANGO_EMAIL_BACKEND") or "").strip()
+if not _backend_email:
+    _backend_email = (
+        "django.core.mail.backends.console.EmailBackend"
+        if DEBUG
+        else "django.core.mail.backends.smtp.EmailBackend"
+    )
+EMAIL_BACKEND = _backend_email
+EMAIL_HOST = (os.getenv("EMAIL_HOST") or "").strip()
+EMAIL_PORT = _env_int("EMAIL_PORT", 587, minimum=1, maximum=65535)
+EMAIL_HOST_USER = (os.getenv("EMAIL_HOST_USER") or "").strip()
+EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD") or ""
+EMAIL_USE_TLS = _env_bool("EMAIL_USE_TLS", default=True)
+EMAIL_TIMEOUT = _env_int("EMAIL_TIMEOUT", 10, minimum=1, maximum=120)
+DEFAULT_FROM_EMAIL = (
+    os.getenv("DEFAULT_FROM_EMAIL") or "La Belle Copie <ne-pas-repondre@labellecopie.fr>"
+).strip()

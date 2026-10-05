@@ -20,14 +20,20 @@ class _VarianteDetailSerializer(_VarianteListeSerializer):
     markdown = serializers.CharField(allow_null=True)
 
 
+class _ValidationActiveSerializer(serializers.Serializer):
+    validee_le = serializers.DateTimeField()
+
+
 class CopieDetailSerializer(serializers.ModelSerializer):
     """Copie publiée (contenu Markdown + audit) — pour la page d'une épreuve.
 
     Le JSON `meta` (jetons, effort, noms de fichiers du run) reste en base et
-    dans l'admin. Il ne part pas sur le catalogue public.
+    dans l'admin. Il ne part pas sur le catalogue public. `validation` est
+    nulle sans validation active : pas de nom de relecteur dans la réponse.
     """
 
     type = serializers.CharField(read_only=True)
+    validation = serializers.SerializerMethodField()
 
     class Meta:
         model = GeneratedCopy
@@ -41,7 +47,19 @@ class CopieDetailSerializer(serializers.ModelSerializer):
             "cout_usd",
             "contenu",
             "analyse",
+            "validation",
         )
+
+    @extend_schema_field(_ValidationActiveSerializer(allow_null=True))
+    def get_validation(self, obj: GeneratedCopy) -> dict | None:
+        actives = getattr(obj, "validations_actives", None)
+        if actives is None:
+            active = obj.validations.filter(annulee_le__isnull=True).order_by("-validee_le").first()
+        else:
+            active = actives[0] if actives else None
+        if active is None:
+            return None
+        return {"validee_le": active.validee_le}
 
 
 class ExamContextListSerializer(serializers.ModelSerializer):

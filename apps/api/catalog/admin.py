@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from django.contrib import admin
 
-from .models import ExamContext, GeneratedCopy
+from .models import ExamContext, GeneratedCopy, ValidationCorrige
 
 
 class CopieInline(admin.TabularInline):
@@ -31,3 +31,11 @@ class GeneratedCopyAdmin(admin.ModelAdmin):
     @admin.display(description="type")
     def type(self, obj: GeneratedCopy) -> str:
         return obj.type
+
+
+@admin.register(ValidationCorrige)
+class ValidationCorrigeAdmin(admin.ModelAdmin):
+    list_display = ("copie", "validateur", "validee_le", "annulee_le", "annulee_par")
+    list_filter = ("annulee_le",)
+    search_fields = ("copie__epreuve__slug", "validateur__email")
+    readonly_fields = ("validee_le",)

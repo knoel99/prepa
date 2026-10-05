@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import logging
 from contextlib import suppress
 
 from django.conf import settings
+from django.utils import timezone
 from rest_framework import status
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.permissions import AllowAny, IsAuthenticated
@@ -17,6 +19,8 @@ from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.views import TokenRefreshView
 
 from .config_fournisseurs import config_fournisseurs
+from .courriel import envoyer_lien_confirmation
+from .domaines import DomaineRefuse
 from .identite import (
     EmailFournisseurAbsent,
     FournisseurIndisponible,
@@ -24,7 +28,9 @@ from .identite import (
     VerificationFournisseurEchouee,
     emettre_jetons,
 )
-from .role import ROLE_ETUDIANT
+from .jeton_email import JetonInvalide, consommer_jeton, emettre_jeton
+from .models import JetonVerificationEmail, VerificationEmail
+from .role import ROLE_ETUDIANT, ROLE_VERIFIE, role_de
 from .serializers import InscriptionSerializer, JetonSerializer
 from .verification import (
     terminer_apple,
@@ -34,6 +40,8 @@ from .verification import (
     url_autorisation_github,
     url_autorisation_openai,
 )
+
+log = logging.getLogger(__name__)
 
 _ERREURS_FOURNISSEUR = (
     FournisseurIndisponible,
@@ -83,7 +91,7 @@ class InscriptionView(VueInterne):
         serializer = InscriptionSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         user = serializer.save()
-        return Response({"id": user.pk, "role": ROLE_ETUDIANT}, status=status.HTTP_201_CREATED)
+        return Response({"id": user.pk, "role": role_de(user)}, status=status.HTTP_201_CREATED)
 
 
 class JetonView(VueInterne):
@@ -116,20 +124,25 @@ class MoiView(_VueCompte):
     """Session lisible par le BFF : identifiant et rôle, pas l'e-mail."""
 
     def get(self, request):
-        return Response({"id": request.user.pk, "role": ROLE_ETUDIANT})
+        return Response({"id": request.user.pk, "role": role_de(request.user)})
 
 
 class ExportView(_VueCompte):
     def get(self, request):
         user = request.user
+        verification = VerificationEmail.objects.filter(user=user).first()
+        confirmee = None
+        if verification is not None and verification.email == (user.email or "").strip().lower():
+            confirmee = verification.confirmee_le
         return Response(
             {
                 "id": user.pk,
                 "email": user.email,
-                "role": ROLE_ETUDIANT,
+                "role": role_de(user),
                 "actif": user.is_active,
                 "date_inscription": user.date_joined,
                 "derniere_connexion": user.last_login,
+                "email_confirmee_le": confirmee,
                 "fournisseurs": sorted(
                     user.identites_externes.values_list("fournisseur", flat=True)
                 ),
@@ -162,6 +175,100 @@ class SuppressionView(_VueCompte):
         _revoquer_tout(user)
         user.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+def _utilisateur_si_jeton(request):
+    """Compte du Bearer s'il est valide. Un jeton absent ou illisible n'échoue pas."""
+    entete = request.META.get("HTTP_AUTHORIZATION") or ""
+    if not entete:
+        return None
+    try:
+        couple = JWTAuthentication().authenticate(request)
+    except Exception:
+        return None
+    if couple is None:
+        return None
+    user, _jeton = couple
+    return user if user.is_active else None
+
+
+class DemanderVerificationEmailView(_VueCompte):
+    """Envoie le lien. Un domaine hors liste est refusé, sans e-mail."""
+
+    throttle_classes = [PorteeAuth]
+
+    def post(self, request):
+        user = request.user
+        email = (user.email or "").strip().lower()
+        if not email:
+            return Response(
+                {"detail": "Ce compte n'a pas d'adresse à confirmer.", "code": "email_absent"},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        if role_de(user) == ROLE_VERIFIE:
+            return Response(
+                {"detail": "Cette adresse est déjà confirmée.", "role": ROLE_VERIFIE},
+                status=status.HTTP_200_OK,
+            )
+        try:
+            jeton = emettre_jeton(user)
+        except DomaineRefuse as exc:
+            return Response(
+                {"detail": str(exc), "code": "domaine_refuse"},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        try:
+            envoyer_lien_confirmation(user, jeton)
+        except Exception:
+            log.exception("Envoi du lien de confirmation impossible.")
+            JetonVerificationEmail.objects.filter(user=user, utilise_le__isnull=True).update(
+                utilise_le=timezone.now()
+            )
+            return Response(
+                {
+                    "detail": "L'envoi du lien a échoué. Réessayez plus tard.",
+                    "code": "envoi_echoue",
+                },
+                status=status.HTTP_503_SERVICE_UNAVAILABLE,
+            )
+        return Response(
+            {
+                "detail": "Un lien de confirmation a été envoyé à votre adresse.",
+                "role": ROLE_ETUDIANT,
+            },
+            status=status.HTTP_200_OK,
+        )
+
+
+class ConfirmerEmailView(VueInterne):
+    """Le clic sur le lien : le jeton est la preuve, le compte n'a pas à être ouvert."""
+
+    def post(self, request):
+        try:
+            user = consommer_jeton(request.data.get("jeton"))
+        except DomaineRefuse as exc:
+            return Response(
+                {"detail": str(exc), "code": "domaine_refuse"},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        except JetonInvalide:
+            return Response(
+                {
+                    "detail": (
+                        "Ce lien de confirmation n'est plus valable. "
+                        "Demandez-en un nouveau depuis votre compte."
+                    ),
+                    "code": "jeton_invalide",
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        corps = {"id": user.pk, "role": role_de(user)}
+        if _utilisateur_si_jeton(request) is not None and request.user.pk == user.pk:
+            emis = emettre_jetons(user)
+            corps["access"] = emis["access"]
+            corps["refresh"] = emis["refresh"]
+            corps["mot_de_passe"] = emis["mot_de_passe"]
+        return Response(corps, status=status.HTTP_200_OK)
 
 
 def _erreur_fournisseur(exc: Exception) -> Response:

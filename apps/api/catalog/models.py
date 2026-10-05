@@ -17,6 +17,7 @@ quand ils sont connus, les chemins Markdown du store (`chemin_*_md`).
 
 from __future__ import annotations
 
+from django.conf import settings
 from django.db import models
 
 
@@ -98,3 +99,50 @@ class GeneratedCopy(models.Model):
 
     def __str__(self) -> str:
         return f"{self.type.capitalize()} {self.provider} — {self.epreuve}"
+
+
+class ValidationCorrige(models.Model):
+    """Validation humaine d'un corrigé : qui, quand, et l'annulation éventuelle.
+
+    Une seule validation active par copie (`annulee_le` vide). L'annulation
+    garde la ligne et retire le badge. Le compte qui valide peut disparaître :
+    la validation reste, sans nom public.
+    """
+
+    copie = models.ForeignKey(
+        GeneratedCopy,
+        on_delete=models.CASCADE,
+        related_name="validations",
+    )
+    validateur = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="validations_corrige",
+    )
+    validee_le = models.DateTimeField()
+    annulee_le = models.DateTimeField(null=True, blank=True)
+    annulee_par = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="annulations_corrige",
+    )
+
+    class Meta:
+        db_table = "catalogue_validation_corrige"
+        constraints = [
+            models.UniqueConstraint(
+                fields=["copie"],
+                condition=models.Q(annulee_le__isnull=True),
+                name="catalogue_validation_corrige_active",
+            )
+        ]
+        verbose_name = "validation de corrigé"
+        verbose_name_plural = "validations de corrigés"
+
+    def __str__(self) -> str:
+        etat = "annulée" if self.annulee_le else "active"
+        return f"Validation {etat} — {self.copie_id}"
