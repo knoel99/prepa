@@ -15,7 +15,8 @@ export function CopieViewer({ contenu, slug }: { contenu: string; slug?: string 
   useEffect(() => {
     let ignore = false;
     import("@/lib/htmlCopie").then(({ htmlCopie }) => {
-      const rendu = htmlCopie(contenu, slug ? { slug } : undefined);
+      // `blocs` seulement sur une copie : sujet et rapport n'ont pas de slug.
+      const rendu = htmlCopie(contenu, slug ? { slug, blocs: true } : undefined);
       if (!ignore) setHtml(rendu);
     });
     return () => {
