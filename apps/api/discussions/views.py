@@ -23,13 +23,14 @@ from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from drf_spectacular.utils import extend_schema
 from rest_framework import generics, status
+from rest_framework.exceptions import ValidationError
 from rest_framework.permissions import SAFE_METHODS
 from rest_framework.response import Response
 from rest_framework.throttling import AnonRateThrottle, UserRateThrottle
 from rest_framework.views import APIView
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
-from .models import DiscussionMessage, DiscussionThread
+from .models import DiscussionMessage, DiscussionThread, ancre_question_valide
 from .permissions import AuteurOuStaff, LectureOuverteEcritureCompte, StaffSeulement
 from .serializers import (
     MessageCreationSerializer,
@@ -81,6 +82,17 @@ def _fils_visibles():
     )
 
 
+def _ancre_demandee(request) -> str | None:
+    """Filtre `?ancre_question=`. Absent ou vide : tous les fils. Invalide : 400."""
+    brut = request.query_params.get("ancre_question")
+    if brut is None or not str(brut).strip():
+        return None
+    propre = str(brut).strip()
+    if not ancre_question_valide(propre):
+        raise ValidationError({"ancre_question": "Ancre de question invalide."})
+    return propre
+
+
 def _epreuve(slug: str) -> ExamContext:
     epreuve = epreuve_par_slug(filtrer_v1(ExamContext.objects.all()), slug)
     if epreuve is None:
@@ -113,7 +125,11 @@ class FilsEpreuveView(_VueDiscussion, generics.ListCreateAPIView):
 
     def get_queryset(self):
         epreuve = _epreuve(self.kwargs["slug"])
-        return _fils_visibles().filter(epreuve_slug=epreuve.slug)
+        fils = _fils_visibles().filter(epreuve_slug=epreuve.slug)
+        ancre = _ancre_demandee(self.request)
+        if ancre is not None:
+            fils = fils.filter(ancre_question=ancre)
+        return fils
 
     @extend_schema(request=ThreadCreationSerializer, responses={201: ThreadSerializer})
     def post(self, request, slug: str):
@@ -125,6 +141,7 @@ class FilsEpreuveView(_VueDiscussion, generics.ListCreateAPIView):
             fil = DiscussionThread.objects.create(
                 epreuve_slug=epreuve.slug,
                 titre=saisie.validated_data["titre"],
+                ancre_question=saisie.validated_data.get("ancre_question") or "",
                 auteur=request.user,
                 cree_a=maintenant,
                 dernier_message_a=maintenant,
