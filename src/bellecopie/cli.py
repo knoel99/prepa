@@ -162,6 +162,7 @@ _USAGE = (
     "  campagne       benchmark modèle × niveau × effort\n"
     "  capacite       benchmark capacité (réponses fermées, correction déterministe)\n"
     "  graphiques     figures de campagne\n"
+    "  aerer          ligne vide autour d'une phrase à deux notations mathématiques\n"
 )
 
 
@@ -207,6 +208,10 @@ def main(argv: list[str] | None = None) -> int:
         from .benchmark import charts
 
         return charts.main(rest)
+    if cmd == "aerer":
+        from .conversion.aeration import main as aerer
+
+        return aerer(rest)
 
     print(f"Commande inconnue : {cmd!r}\n\n{_USAGE}", file=sys.stderr)
     return 1
