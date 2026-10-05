@@ -4,13 +4,14 @@
  * Les ids sont ceux de #85 : `l12` ou `l13-17`, ordre du document,
  * même chaîne que `article.dataset.blocsSelectionnes`.
  *
- * Note pour #86 et #87
- * -------------------
- * La barre `QuestionBlocs` est le point d'accroche visible. Elle lit
- * `bellecopie:selection-blocs` (`detail.ids`). Un mode humain ou IA
- * s'ajoute à côté de « Poser une question », avec ces mêmes ids.
- * Rien n'est mis dans l'URL. Le fil enregistré porte `blocs` et, si un
- * titre (`data-ancre`) précède le premier bloc choisi, `ancre_question`.
+ * Note pour #87
+ * ------------
+ * La barre `QuestionBlocs` est le point d'accroche. Elle lit
+ * `bellecopie:selection-blocs` (`detail.ids`). #86 pose « Modifier »
+ * à côté de « Poser une question », avec ces mêmes ids, hors URL.
+ * #87 s'ajoute encore à côté, troisième action, mêmes ids.
+ * Le fil de question porte `blocs` et `ancre_question` : une rédaction
+ * IA ne les réécrit pas, et ne réécrit pas non plus le Markdown source.
  */
 
 export const BLOCS_MAX_NOMBRE = 400;

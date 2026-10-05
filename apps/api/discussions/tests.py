@@ -16,7 +16,13 @@ from django.test import TestCase
 from rest_framework.test import APIClient
 from rest_framework_simplejwt.tokens import AccessToken
 
-from discussions.models import CORPS_MAX, DiscussionMessage, DiscussionThread
+from discussions.models import (
+    CONTENU_MAX,
+    CORPS_MAX,
+    DiscussionMessage,
+    DiscussionThread,
+    ModificationHumaine,
+)
 from discussions.views import EcritureDiscussion
 
 User = get_user_model()
@@ -453,9 +459,136 @@ class SignalementTests(_Base):
         self.assertEqual(lignes[0]["epreuve_slug"], SLUG)
 
 
+class ModificationHumaineTests(_Base):
+    """Issue #86 : soumettre un nouveau contenu, sans toucher aux fils."""
+
+    CHEMIN = f"{BASE}/epreuves/{SLUG}/modifications/"
+
+    def test_soumettre_le_contenu_des_blocs(self):
+        reponse = self.post(
+            self.CHEMIN,
+            {"blocs": [" l15 ", "l12", "l15", "l13-17"], "contenu": "  Symétrique.  "},
+            self.ada,
+        )
+        self.assertEqual(reponse.status_code, 201, reponse.content)
+        self.assertEqual(reponse["Cache-Control"], "no-store")
+        corps = reponse.json()
+        self.assertEqual(
+            set(corps),
+            {"id", "epreuve_slug", "blocs", "contenu", "auteur_id", "cree_a"},
+        )
+        self.assertNotIn("ancre_question", corps)
+        self.assertEqual(corps["epreuve_slug"], SLUG)
+        self.assertEqual(corps["blocs"], ["l15", "l12", "l13-17"])
+        self.assertEqual(corps["contenu"], "Symétrique.")
+        self.assertEqual(corps["auteur_id"], self.ada.pk)
+        objet = ModificationHumaine.objects.get()
+        self.assertEqual(objet.blocs, "l15 l12 l13-17")
+        self.assertEqual(objet.contenu, "Symétrique.")
+        self.assertEqual(objet.auteur, self.ada)
+        self.assertFalse(DiscussionThread.objects.exists())
+        self.assertFalse(DiscussionMessage.objects.exists())
+
+    def test_chaine_comme_dataset_blocs_selectionnes(self):
+        reponse = self.post(self.CHEMIN, {"blocs": "  l20 l12  ", "contenu": "neuf"}, self.ada)
+        self.assertEqual(reponse.status_code, 201, reponse.content)
+        self.assertEqual(reponse.json()["blocs"], ["l20", "l12"])
+
+    def test_ne_reecrit_ni_blocs_ni_ancre_du_fil(self):
+        fil = self.creer_fil()
+        self.post(
+            f"{BASE}/epreuves/{SLUG}/",
+            {
+                "titre": "Question",
+                "corps": "Pourquoi ?",
+                "ancre_question": "question-1",
+                "blocs": ["l12"],
+            },
+            self.ada,
+        )
+        avant = list(
+            DiscussionThread.objects.order_by("id").values_list("id", "blocs", "ancre_question")
+        )
+        messages = DiscussionMessage.objects.count()
+        reponse = self.post(
+            self.CHEMIN,
+            {
+                "blocs": ["l12", "l15"],
+                "contenu": "Autre rédaction.",
+                "ancre_question": "question-9",
+                "auteur_id": self.bob.pk,
+            },
+            self.ada,
+        )
+        self.assertEqual(reponse.status_code, 201, reponse.content)
+        self.assertEqual(ModificationHumaine.objects.get().auteur, self.ada)
+        self.assertEqual(
+            list(
+                DiscussionThread.objects.order_by("id").values_list("id", "blocs", "ancre_question")
+            ),
+            avant,
+        )
+        self.assertEqual(DiscussionMessage.objects.count(), messages)
+        self.assertEqual(DiscussionThread.objects.get(pk=fil["id"]).blocs, "")
+        self.assertEqual(DiscussionThread.objects.get(pk=fil["id"]).ancre_question, "")
+
+    def test_ecriture_sans_compte_refusee(self):
+        reponse = self.post(self.CHEMIN, {"blocs": ["l12"], "contenu": "x"})
+        self.assertEqual(reponse.status_code, 401)
+        self.assertFalse(ModificationHumaine.objects.exists())
+
+    def test_compte_inactif_refuse(self):
+        jeton = AccessToken.for_user(self.bob)
+        User.objects.filter(pk=self.bob.pk).update(is_active=False)
+        reponse = self.client.post(
+            self.CHEMIN,
+            {"blocs": ["l12"], "contenu": "x"},
+            format="json",
+            HTTP_X_BELLECOPIE_FRONT=settings.BELLECOPIE_FRONT_SECRET,
+            HTTP_AUTHORIZATION=f"Bearer {jeton}",
+        )
+        self.assertEqual(reponse.status_code, 401)
+        self.assertFalse(ModificationHumaine.objects.exists())
+
+    def test_secret_du_front_exige(self):
+        reponse = self.post(self.CHEMIN, {"blocs": ["l12"], "contenu": "x"}, self.ada, secret=False)
+        self.assertEqual(reponse.status_code, 403)
+        self.assertFalse(ModificationHumaine.objects.exists())
+
+    def test_epreuve_inconnue(self):
+        reponse = self.post(
+            f"{BASE}/epreuves/x-ens_mp_maths-a_1900/modifications/",
+            {"blocs": ["l12"], "contenu": "x"},
+            self.ada,
+        )
+        self.assertEqual(reponse.status_code, 404)
+        self.assertFalse(ModificationHumaine.objects.exists())
+
+    def test_pas_de_lecture_publique(self):
+        self.post(self.CHEMIN, {"blocs": ["l12"], "contenu": "x"}, self.ada)
+        self.assertEqual(self.get(self.CHEMIN).status_code, 405)
+        self.assertNotIn(b"contenu", self.get(self.CHEMIN).content)
+
+    def test_validation(self):
+        for donnees in (
+            {"blocs": [], "contenu": "x"},
+            {"blocs": "", "contenu": "x"},
+            {"contenu": "x"},
+            {"blocs": ["l12"], "contenu": "   "},
+            {"blocs": ["l0"], "contenu": "x"},
+            {"blocs": ["l12", "pas-un-bloc"], "contenu": "x"},
+            {"blocs": ["l12"], "contenu": "x" * (CONTENU_MAX + 1)},
+            {"blocs": [f"l{i}" for i in range(1, 402)], "contenu": "x"},
+        ):
+            reponse = self.post(self.CHEMIN, donnees, self.ada)
+            self.assertEqual(reponse.status_code, 400, donnees)
+        self.assertFalse(ModificationHumaine.objects.exists())
+
+
 class SchemaTests(TestCase):
     def test_tables_dans_le_schema_catalogue(self):
-        for modele in (DiscussionThread, DiscussionMessage):
+        for modele in (DiscussionThread, DiscussionMessage, ModificationHumaine):
             self.assertEqual(schema_pour_table(modele._meta.db_table), SCHEMA_CATALOGUE)
         self.assertEqual(DiscussionThread._meta.db_table, "discussion_thread")
         self.assertEqual(DiscussionMessage._meta.db_table, "discussion_message")
+        self.assertEqual(ModificationHumaine._meta.db_table, "discussion_modification")

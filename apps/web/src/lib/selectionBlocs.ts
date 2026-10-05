@@ -31,8 +31,9 @@
  * Les ids sont ceux de #84 : `l12` (ligne 12) ou `l13-17` (lignes 13 à 17).
  *
  * #88 (`QuestionBlocs`) écoute l'événement et enregistre ces ids sur le
- * fil (`DiscussionThread.blocs`). #86 et #87 s'ajoutent à la même barre,
- * avec les mêmes ids : pas une seconde sélection, pas l'URL.
+ * fil (`DiscussionThread.blocs`). #86 (« Modifier ») enregistre une
+ * modification humaine, pas un fil. #87 s'ajoutera à la même barre.
+ * Mêmes ids : pas une seconde sélection, pas l'URL.
  */
 
 export const EVENEMENT_SELECTION_BLOCS = "bellecopie:selection-blocs";

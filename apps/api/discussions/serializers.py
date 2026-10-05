@@ -6,11 +6,13 @@ from rest_framework import serializers
 
 from .models import (
     ANCRE_MAX,
+    CONTENU_MAX,
     CORPS_MAX,
     TITRE_MAX,
     BlocsInvalides,
     DiscussionMessage,
     DiscussionThread,
+    ModificationHumaine,
     ancre_question_valide,
     blocs_liste,
     normaliser_blocs,
@@ -124,3 +126,37 @@ class MessageStaffSerializer(MessageSerializer):
 
 class SignalementSerializer(serializers.Serializer):
     signale = serializers.BooleanField()
+
+
+class ModificationSerializer(serializers.ModelSerializer):
+    """Lecture de la modification qui vient d'être soumise. Pas de fil."""
+
+    auteur_id = serializers.IntegerField(read_only=True, allow_null=True)
+    blocs = BlocsField(read_only=True)
+
+    class Meta:
+        model = ModificationHumaine
+        fields = ["id", "epreuve_slug", "blocs", "contenu", "auteur_id", "cree_a"]
+        read_only_fields = fields
+
+
+class ModificationCreationSerializer(serializers.Serializer):
+    """Contenu rédigé par la personne sur les blocs choisis. Au moins un bloc."""
+
+    blocs = BlocsField()
+    contenu = serializers.CharField(trim_whitespace=False, max_length=CONTENU_MAX + 100)
+
+    def validate_blocs(self, valeur: str) -> str:
+        if not valeur:
+            raise serializers.ValidationError("Sélectionnez au moins un bloc.")
+        return valeur
+
+    def validate_contenu(self, valeur: str) -> str:
+        propre = (valeur or "").strip()
+        if not propre:
+            raise serializers.ValidationError("Le contenu est vide.")
+        if len(propre) > CONTENU_MAX:
+            raise serializers.ValidationError(
+                f"Contenu trop long ({CONTENU_MAX} caractères au plus)."
+            )
+        return propre

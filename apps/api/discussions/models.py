@@ -10,8 +10,9 @@ le contenu reste en base pour la modération. `signale` est réservé au staff.
 Si un compte est supprimé, ses fils et messages restent, sans auteur
 (`auteur_id` à NULL).
 
-Tables `discussion_thread` et `discussion_message` : le préfixe `discussion_`
-les range dans le schéma Postgres `catalogue` (voir `comptes.postgres`).
+Tables `discussion_thread`, `discussion_message` et `discussion_modification` :
+le préfixe `discussion_` les range dans le schéma Postgres `catalogue`
+(voir `comptes.postgres`).
 
 `ancre_question` est l'id stable du titre commenté (`h2`, `h3` ou `h4`).
 Vide : le fil porte sur l'épreuve entière. C'est le champ `ancre_question`
@@ -21,6 +22,10 @@ du modèle `Commentaire` décrit dans `docs/COMPTES-ET-RENDER.md`.
 (`l12`, `l13-17`), ordre du document, séparés par un espace. Vide si
 la question ne part pas d'une sélection. L'ancre de titre, quand la
 sélection en a une, reste dans `ancre_question`.
+
+`ModificationHumaine` (issue #86) est un autre objet : le nouveau contenu
+des blocs choisis, rédigé par la personne. Elle ne remplit pas `blocs`
+ni `ancre_question` d'un fil, et le Markdown source n'est pas réécrit.
 """
 
 from __future__ import annotations
@@ -40,6 +45,9 @@ ANCRE_MAX = 500
 BLOCS_MAX = 8_000
 BLOCS_MAX_NOMBRE = 400
 LIGNE_BLOC_MAX = 1_000_000
+# Un corrigé entier tient dans cette borne : la personne peut soumettre
+# plusieurs blocs d'un coup. Au-delà, refus plutôt que troncature.
+CONTENU_MAX = 100_000
 _ANCRE = re.compile(r"^[0-9a-z_À-ɏ]+(?:-[0-9a-z_À-ɏ]+)*\Z")
 _BLOC = re.compile(r"^l([1-9]\d*)(?:-([1-9]\d*))?\Z")
 
@@ -186,3 +194,40 @@ class DiscussionMessage(models.Model):
 
     def __str__(self) -> str:
         return f"Message {self.pk} du fil {self.thread_id}"
+
+
+class ModificationHumaine(models.Model):
+    """Nouveau contenu de blocs, rédigé par la personne (issue #86).
+
+    Distincte d'une question étudiante : on n'écrit ni `DiscussionThread.blocs`
+    ni `ancre_question`. Le Markdown d'origine (R2, issue #92) n'est pas
+    réécrit. Votes et liste publique : issue #91. Rédaction par une IA : #87.
+    """
+
+    epreuve_slug = models.SlugField(max_length=160)
+    # Ids `data-bloc`, ordre du document, séparés par un espace. Jamais vide.
+    blocs = models.CharField(max_length=BLOCS_MAX)
+    contenu = models.TextField()
+    auteur = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="modifications_humaines",
+    )
+    cree_a = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        db_table = "discussion_modification"
+        ordering = ["-cree_a", "-id"]
+        indexes = [
+            models.Index(
+                fields=["epreuve_slug", "-cree_a"],
+                name="discussion_modif_epreuve",
+            ),
+        ]
+        verbose_name = "modification humaine"
+        verbose_name_plural = "modifications humaines"
+
+    def __str__(self) -> str:
+        return f"{self.epreuve_slug} — {self.blocs}"

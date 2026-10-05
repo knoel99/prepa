@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from django.contrib import admin
 
-from .models import DiscussionMessage, DiscussionThread
+from .models import DiscussionMessage, DiscussionThread, ModificationHumaine
 
 
 class MessageInline(admin.TabularInline):
@@ -27,6 +27,13 @@ class DiscussionThreadAdmin(admin.ModelAdmin):
     search_fields = ("epreuve_slug", "titre", "ancre_question", "blocs")
     readonly_fields = ("auteur", "cree_a")
     inlines = [MessageInline]
+
+
+@admin.register(ModificationHumaine)
+class ModificationHumaineAdmin(admin.ModelAdmin):
+    list_display = ("id", "epreuve_slug", "blocs", "auteur", "cree_a")
+    search_fields = ("epreuve_slug", "blocs", "contenu")
+    readonly_fields = ("epreuve_slug", "blocs", "contenu", "auteur", "cree_a")
 
 
 @admin.register(DiscussionMessage)

@@ -155,6 +155,10 @@ Ce que Render fournit (et qu'on utilise) :
      une question étudiante : ids `data-bloc` (`l12`, `l13-17`), ordre du
      document, séparés par un espace. Les messages du fil sont le `contenu` ;
      le fil est le `parent`.
+   - `ModificationHumaine(user, epreuve, blocs, contenu)` — mode humain
+     (issue #86). Mêmes ids de blocs, nouveau texte rédigé par la personne.
+     Table `discussion_modification`. Elle ne remplit pas `blocs` ni
+     `ancre_question` d'un fil, et ne réécrit pas le Markdown source.
 3. **Vérification académique** : à la confirmation d'email, si le domaine matche →
    `verifie=True`. Re-vérification si changement d'email. Badge « ✓ vérifié »
    uniquement sur cette base.
