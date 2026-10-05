@@ -97,7 +97,8 @@ INSTRUCTIONS_ROLES = (
 
 def schema_pour_table(nom: str) -> str | None:
     """Schéma cible d'une table Django, ou None si elle ne nous appartient pas."""
-    if nom.startswith("catalogue_"):
+    # discussion_* : contenu public d'épreuve, rangé avec le catalogue.
+    if nom.startswith(("catalogue_", "discussion_")):
         return SCHEMA_CATALOGUE
     if nom.startswith(("auth_", "django_", "token_blacklist_")):
         return SCHEMA_AUTH

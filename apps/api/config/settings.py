@@ -87,6 +87,7 @@ INSTALLED_APPS = [
     "drf_spectacular",
     "catalog",
     "comptes",
+    "discussions",
 ]
 
 # Même valeur que sur bellecopie-front. Vide : /api/catalog/ est refusé.
@@ -224,6 +225,8 @@ REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_RATES": {
         "anon": os.getenv("API_THROTTLE_ANON", "600/min"),
         "auth": os.getenv("API_THROTTLE_AUTH", "30/min"),
+        # Écritures des discussions, par compte (le BFF partage une seule IP).
+        "discussion": os.getenv("API_THROTTLE_DISCUSSION", "20/min"),
     },
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
 }

@@ -14,7 +14,8 @@ apps/api/
 ├── config/        projet Django : settings, urls, wsgi
 ├── catalog/       épreuves (ExamContext), copies IA (GeneratedCopy),
 │                  API REST lecture seule
-└── comptes/       inscription, jetons, export, suppression, schémas Postgres
+├── comptes/       inscription, jetons, export, suppression, schémas Postgres
+└── discussions/   fils et messages par épreuve (lecture publique, écriture par compte)
 ```
 
 - **`catalog`** — deux modèles. `ExamContext` = une épreuve (concours × filière ×
@@ -32,6 +33,17 @@ apps/api/
   copies publiées. `sujet` et `rapport` redirigent vers l'URL officielle stockée en base
   (repli manifeste). Le Markdown sujet/rapport n'est pas réhébergé (404). `Cache-Control`
   public sur les GET réussis, avec `Vary: X-Bellecopie-Front`. Sans l'en-tête, 403.
+- **`discussions`** — `DiscussionThread` (table `discussion_thread`) et
+  `DiscussionMessage` (`discussion_message`), schéma Postgres `catalogue`. Un fil
+  vise une épreuve par `epreuve_slug` (slug canonique, vérifié à la création).
+  Routes sous `/api/catalog/discussions/`, donc derrière le secret du front :
+  `GET|POST epreuves/<slug>/` (fils, le plus actif d'abord ; création avec le premier
+  message), `GET|DELETE fils/<id>/`, `GET|POST fils/<id>/messages/`,
+  `DELETE|PATCH messages/<id>/`, `GET messages/signales/`. Lecture sans compte ;
+  écriture avec le jeton d'accès du compte (`Authorization: Bearer`, posé par le BFF).
+  DELETE = soft-delete par l'auteur ou le staff ; `signale` lu et écrit par le staff
+  seulement (`is_staff`), jamais exposé au public. `Cache-Control: no-store`.
+  Plafond d'écriture par compte : `API_THROTTLE_DISCUSSION` (défaut `20/min`).
 - **`config`** — settings 12-factor (variables d'env, repli SQLite en dev,
   `DJANGO_SECRET_KEY` obligatoire hors DEBUG, throttling anonyme) ; `/healthz` pour la
   sonde Render.

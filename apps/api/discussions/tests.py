@@ -1,0 +1,345 @@
+"""Discussions : lecture publique, écriture par compte, soft-delete, signalement staff.
+
+SQLite, zéro réseau. Le secret du front est celui de `manage.py test`.
+"""
+
+from __future__ import annotations
+
+from unittest import mock
+
+from catalog.models import ExamContext
+from comptes.postgres import SCHEMA_CATALOGUE, schema_pour_table
+from django.conf import settings
+from django.contrib.auth import get_user_model
+from django.core.cache import cache
+from django.test import TestCase
+from rest_framework.test import APIClient
+from rest_framework_simplejwt.tokens import AccessToken
+
+from discussions.models import CORPS_MAX, DiscussionMessage, DiscussionThread
+from discussions.views import EcritureDiscussion
+
+User = get_user_model()
+
+SLUG = "x-ens_mp_maths-a_2022"
+BASE = "/api/catalog/discussions"
+
+
+class _Base(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        ExamContext.objects.create(
+            concours="X-ENS", filiere="MP", matiere="Maths A", annee=2022, slug=SLUG
+        )
+        cls.ada = User.objects.create_user("ada@example.com", "ada@example.com", "x" * 12)
+        cls.bob = User.objects.create_user("bob@example.com", "bob@example.com", "x" * 12)
+        cls.staff = User.objects.create_user(
+            "modo@example.com", "modo@example.com", "x" * 12, is_staff=True
+        )
+
+    def setUp(self):
+        cache.clear()  # compteurs de throttling
+        self.client = APIClient()
+
+    def _entetes(self, user=None, *, secret=True) -> dict:
+        entetes = {}
+        if secret:
+            entetes["HTTP_X_BELLECOPIE_FRONT"] = settings.BELLECOPIE_FRONT_SECRET
+        if user is not None:
+            entetes["HTTP_AUTHORIZATION"] = f"Bearer {AccessToken.for_user(user)}"
+        return entetes
+
+    def get(self, chemin, user=None, **kw):
+        return self.client.get(chemin, **self._entetes(user, **kw))
+
+    def post(self, chemin, donnees, user=None, **kw):
+        return self.client.post(chemin, donnees, format="json", **self._entetes(user, **kw))
+
+    def delete(self, chemin, user=None):
+        return self.client.delete(chemin, **self._entetes(user))
+
+    def patch(self, chemin, donnees, user=None):
+        return self.client.patch(chemin, donnees, format="json", **self._entetes(user))
+
+    def creer_fil(self, user=None, titre="Question 3 : convergence", corps="Pourquoi ?"):
+        reponse = self.post(
+            f"{BASE}/epreuves/{SLUG}/", {"titre": titre, "corps": corps}, user or self.ada
+        )
+        self.assertEqual(reponse.status_code, 201, reponse.content)
+        return reponse.json()
+
+
+class LecturePubliqueTests(_Base):
+    def test_lecture_sans_compte(self):
+        fil = self.creer_fil()
+        liste = self.get(f"{BASE}/epreuves/{SLUG}/")
+        self.assertEqual(liste.status_code, 200)
+        self.assertEqual(liste["Cache-Control"], "no-store")
+        self.assertEqual(liste.json()["count"], 1)
+        ligne = liste.json()["results"][0]
+        self.assertEqual(ligne["id"], fil["id"])
+        self.assertEqual(ligne["epreuve_slug"], SLUG)
+        self.assertEqual(ligne["auteur_id"], self.ada.pk)
+        self.assertEqual(ligne["nb_messages"], 1)
+
+        detail = self.get(f"{BASE}/fils/{fil['id']}/")
+        self.assertEqual(detail.status_code, 200)
+        self.assertEqual(detail.json()["titre"], "Question 3 : convergence")
+
+        messages = self.get(f"{BASE}/fils/{fil['id']}/messages/")
+        self.assertEqual(messages.status_code, 200)
+        corps = messages.json()["results"][0]
+        self.assertEqual(corps["corps"], "Pourquoi ?")
+        self.assertEqual(set(corps), {"id", "thread_id", "auteur_id", "corps", "cree_a"})
+
+    def test_drapeaux_de_moderation_jamais_publics(self):
+        fil = self.creer_fil()
+        DiscussionMessage.objects.update(signale=True)
+        for chemin in (
+            f"{BASE}/epreuves/{SLUG}/",
+            f"{BASE}/fils/{fil['id']}/",
+            f"{BASE}/fils/{fil['id']}/messages/",
+        ):
+            reponse = self.get(chemin)
+            self.assertEqual(reponse.status_code, 200)
+            self.assertNotIn(b"signale", reponse.content)
+            self.assertNotIn(b"soft_deleted", reponse.content)
+
+    def test_jeton_expire_ne_bloque_pas_la_lecture(self):
+        self.creer_fil()
+        reponse = self.client.get(
+            f"{BASE}/epreuves/{SLUG}/",
+            HTTP_X_BELLECOPIE_FRONT=settings.BELLECOPIE_FRONT_SECRET,
+            HTTP_AUTHORIZATION="Bearer pas-un-jeton",
+        )
+        self.assertEqual(reponse.status_code, 200)
+
+    def test_secret_du_front_exige(self):
+        self.creer_fil()
+        reponse = self.get(f"{BASE}/epreuves/{SLUG}/", secret=False)
+        self.assertEqual(reponse.status_code, 403)
+        ecrit = self.post(
+            f"{BASE}/epreuves/{SLUG}/", {"titre": "Titre", "corps": "x"}, self.ada, secret=False
+        )
+        self.assertEqual(ecrit.status_code, 403)
+        self.assertEqual(DiscussionThread.objects.count(), 1)
+
+    def test_epreuve_inconnue(self):
+        self.assertEqual(self.get(f"{BASE}/epreuves/x-ens_mp_maths-a_1900/").status_code, 404)
+        reponse = self.post(
+            f"{BASE}/epreuves/x-ens_mp_maths-a_1900/", {"titre": "Titre", "corps": "x"}, self.ada
+        )
+        self.assertEqual(reponse.status_code, 404)
+        self.assertFalse(DiscussionThread.objects.exists())
+
+    def test_tri_par_activite(self):
+        ancien = self.creer_fil(titre="Ancien fil")
+        self.creer_fil(titre="Fil récent")
+        self.post(f"{BASE}/fils/{ancien['id']}/messages/", {"corps": "Relance"}, self.bob)
+        titres = [f["titre"] for f in self.get(f"{BASE}/epreuves/{SLUG}/").json()["results"]]
+        self.assertEqual(titres, ["Ancien fil", "Fil récent"])
+
+
+class EcritureTests(_Base):
+    def test_ecriture_sans_compte_refusee(self):
+        reponse = self.post(f"{BASE}/epreuves/{SLUG}/", {"titre": "Titre", "corps": "x"})
+        self.assertEqual(reponse.status_code, 401)
+        fil = self.creer_fil()
+        reponse = self.post(f"{BASE}/fils/{fil['id']}/messages/", {"corps": "x"})
+        self.assertEqual(reponse.status_code, 401)
+        self.assertEqual(DiscussionMessage.objects.count(), 1)
+
+    def test_jeton_invalide_en_ecriture(self):
+        reponse = self.client.post(
+            f"{BASE}/epreuves/{SLUG}/",
+            {"titre": "Titre", "corps": "x"},
+            format="json",
+            HTTP_X_BELLECOPIE_FRONT=settings.BELLECOPIE_FRONT_SECRET,
+            HTTP_AUTHORIZATION="Bearer pas-un-jeton",
+        )
+        self.assertEqual(reponse.status_code, 401)
+
+    def test_compte_inactif_refuse(self):
+        jeton = AccessToken.for_user(self.bob)
+        User.objects.filter(pk=self.bob.pk).update(is_active=False)
+        reponse = self.client.post(
+            f"{BASE}/epreuves/{SLUG}/",
+            {"titre": "Titre", "corps": "x"},
+            format="json",
+            HTTP_X_BELLECOPIE_FRONT=settings.BELLECOPIE_FRONT_SECRET,
+            HTTP_AUTHORIZATION=f"Bearer {jeton}",
+        )
+        self.assertEqual(reponse.status_code, 401)
+
+    def test_creation_fil_avec_premier_message(self):
+        fil = self.creer_fil(titre="  Question 2  ", corps="  Indice ?  ")
+        self.assertEqual(fil["titre"], "Question 2")
+        self.assertEqual(fil["nb_messages"], 1)
+        objet = DiscussionThread.objects.get(pk=fil["id"])
+        self.assertEqual(objet.auteur, self.ada)
+        message = objet.messages.get()
+        self.assertEqual(message.corps, "Indice ?")
+        self.assertEqual(message.auteur, self.ada)
+        self.assertEqual(objet.dernier_message_a, message.cree_a)
+
+    def test_auteur_impose_par_le_jeton(self):
+        reponse = self.post(
+            f"{BASE}/epreuves/{SLUG}/",
+            {"titre": "Titre", "corps": "x", "auteur_id": self.bob.pk, "signale": True},
+            self.ada,
+        )
+        self.assertEqual(reponse.status_code, 201)
+        fil = DiscussionThread.objects.get()
+        self.assertEqual(fil.auteur, self.ada)
+        self.assertFalse(fil.messages.get().signale)
+
+    def test_reponse_met_a_jour_le_fil(self):
+        fil = self.creer_fil()
+        avant = DiscussionThread.objects.get(pk=fil["id"]).dernier_message_a
+        reponse = self.post(f"{BASE}/fils/{fil['id']}/messages/", {"corps": "Voir Q2"}, self.bob)
+        self.assertEqual(reponse.status_code, 201)
+        self.assertEqual(reponse.json()["auteur_id"], self.bob.pk)
+        self.assertEqual(reponse.json()["thread_id"], fil["id"])
+        apres = DiscussionThread.objects.get(pk=fil["id"]).dernier_message_a
+        self.assertGreaterEqual(apres, avant)
+        self.assertEqual(self.get(f"{BASE}/fils/{fil['id']}/").json()["nb_messages"], 2)
+
+    def test_validation(self):
+        for donnees in (
+            {"titre": "ab", "corps": "x"},
+            {"titre": "Titre correct", "corps": "   "},
+            {"titre": "T" * 201, "corps": "x"},
+            {"titre": "Titre correct", "corps": "x" * (CORPS_MAX + 1)},
+            {"corps": "x"},
+        ):
+            reponse = self.post(f"{BASE}/epreuves/{SLUG}/", donnees, self.ada)
+            self.assertEqual(reponse.status_code, 400, donnees)
+        self.assertFalse(DiscussionThread.objects.exists())
+
+    def test_alias_de_slug_range_sous_le_slug_canonique(self):
+        ExamContext.objects.create(
+            concours="CCINP",
+            filiere="mp",
+            matiere="Maths 1",
+            annee=2024,
+            slug="ccinp_mp_maths-1_2024",
+        )
+        reponse = self.post(
+            f"{BASE}/epreuves/ccinp_mp-mpi_maths-1_2024/",
+            {"titre": "Titre", "corps": "x"},
+            self.ada,
+        )
+        self.assertEqual(reponse.status_code, 201, reponse.content)
+        self.assertEqual(reponse.json()["epreuve_slug"], "ccinp_mp_maths-1_2024")
+
+
+class PlafondTests(_Base):
+    def test_plafond_decriture_par_compte(self):
+        fil = self.creer_fil()
+        chemin = f"{BASE}/fils/{fil['id']}/messages/"
+        with mock.patch.object(EcritureDiscussion, "THROTTLE_RATES", {"discussion": "2/min"}):
+            cache.clear()
+            for _ in range(2):
+                self.assertEqual(self.post(chemin, {"corps": "x"}, self.bob).status_code, 201)
+            self.assertEqual(self.post(chemin, {"corps": "x"}, self.bob).status_code, 429)
+            # Un autre compte derrière la même IP (le BFF) n'est pas bloqué.
+            self.assertEqual(self.post(chemin, {"corps": "x"}, self.ada).status_code, 201)
+            # La lecture ne consomme pas ce plafond.
+            self.assertEqual(self.get(chemin).status_code, 200)
+
+
+class SoftDeleteTests(_Base):
+    def test_auteur_supprime_son_message(self):
+        fil = self.creer_fil()
+        reponse = self.post(f"{BASE}/fils/{fil['id']}/messages/", {"corps": "Oups"}, self.bob)
+        message_id = reponse.json()["id"]
+        self.assertEqual(self.delete(f"{BASE}/messages/{message_id}/", self.ada).status_code, 403)
+        self.assertEqual(self.delete(f"{BASE}/messages/{message_id}/").status_code, 401)
+        self.assertEqual(self.delete(f"{BASE}/messages/{message_id}/", self.bob).status_code, 204)
+        message = DiscussionMessage.objects.get(pk=message_id)
+        self.assertTrue(message.soft_deleted)
+        self.assertEqual(message.corps, "Oups")  # conservé pour la modération
+        corps = [
+            m["corps"] for m in self.get(f"{BASE}/fils/{fil['id']}/messages/").json()["results"]
+        ]
+        self.assertEqual(corps, ["Pourquoi ?"])
+        self.assertEqual(self.get(f"{BASE}/fils/{fil['id']}/").json()["nb_messages"], 1)
+        self.assertEqual(self.delete(f"{BASE}/messages/{message_id}/", self.bob).status_code, 404)
+
+    def test_staff_supprime_le_message_dun_autre(self):
+        fil = self.creer_fil()
+        message_id = DiscussionMessage.objects.get(thread_id=fil["id"]).pk
+        self.assertEqual(self.delete(f"{BASE}/messages/{message_id}/", self.staff).status_code, 204)
+        self.assertTrue(DiscussionMessage.objects.get(pk=message_id).soft_deleted)
+
+    def test_suppression_dun_fil(self):
+        fil = self.creer_fil()
+        chemin = f"{BASE}/fils/{fil['id']}/"
+        self.assertEqual(self.delete(chemin, self.bob).status_code, 403)
+        self.assertEqual(self.delete(chemin).status_code, 401)
+        self.assertEqual(self.delete(chemin, self.ada).status_code, 204)
+        self.assertTrue(DiscussionThread.objects.get(pk=fil["id"]).soft_deleted)
+        self.assertEqual(DiscussionMessage.objects.count(), 1)  # rien n'est effacé
+        self.assertEqual(self.get(chemin).status_code, 404)
+        self.assertEqual(self.get(f"{chemin}messages/").status_code, 404)
+        self.assertEqual(self.get(f"{BASE}/epreuves/{SLUG}/").json()["count"], 0)
+        reponse = self.post(f"{chemin}messages/", {"corps": "Encore là ?"}, self.bob)
+        self.assertEqual(reponse.status_code, 404)
+
+    def test_staff_supprime_un_fil(self):
+        fil = self.creer_fil()
+        self.assertEqual(self.delete(f"{BASE}/fils/{fil['id']}/", self.staff).status_code, 204)
+        self.assertTrue(DiscussionThread.objects.get(pk=fil["id"]).soft_deleted)
+
+    def test_compte_supprime_garde_le_contenu_sans_auteur(self):
+        fil = self.creer_fil(user=self.bob)
+        self.bob.delete()
+        ligne = self.get(f"{BASE}/fils/{fil['id']}/").json()
+        self.assertIsNone(ligne["auteur_id"])
+        message = self.get(f"{BASE}/fils/{fil['id']}/messages/").json()["results"][0]
+        self.assertIsNone(message["auteur_id"])
+        message_id = message["id"]
+        self.assertEqual(self.delete(f"{BASE}/messages/{message_id}/", self.ada).status_code, 403)
+
+
+class SignalementTests(_Base):
+    def test_signalement_reserve_au_staff(self):
+        fil = self.creer_fil()
+        message_id = DiscussionMessage.objects.get(thread_id=fil["id"]).pk
+        chemin = f"{BASE}/messages/{message_id}/"
+        self.assertEqual(self.patch(chemin, {"signale": True}).status_code, 401)
+        self.assertEqual(self.patch(chemin, {"signale": True}, self.ada).status_code, 403)
+        self.assertEqual(self.patch(chemin, {"signale": True}, self.bob).status_code, 403)
+        self.assertFalse(DiscussionMessage.objects.get(pk=message_id).signale)
+
+        reponse = self.patch(chemin, {"signale": True}, self.staff)
+        self.assertEqual(reponse.status_code, 200)
+        self.assertTrue(reponse.json()["signale"])
+        self.assertTrue(DiscussionMessage.objects.get(pk=message_id).signale)
+        self.assertEqual(self.patch(chemin, {}, self.staff).status_code, 400)
+        self.assertFalse(self.patch(chemin, {"signale": False}, self.staff).json()["signale"])
+
+    def test_liste_des_signales_staff_seulement(self):
+        fil = self.creer_fil()
+        reponse = self.post(f"{BASE}/fils/{fil['id']}/messages/", {"corps": "Spam"}, self.bob)
+        message_id = reponse.json()["id"]
+        DiscussionMessage.objects.filter(pk=message_id).update(signale=True, soft_deleted=True)
+        chemin = f"{BASE}/messages/signales/"
+        self.assertEqual(self.get(chemin).status_code, 401)
+        self.assertEqual(self.get(chemin, self.ada).status_code, 403)
+        liste = self.get(chemin, self.staff)
+        self.assertEqual(liste.status_code, 200)
+        self.assertEqual(liste["Cache-Control"], "no-store")
+        lignes = liste.json()["results"]
+        self.assertEqual([m["id"] for m in lignes], [message_id])
+        self.assertTrue(lignes[0]["signale"])
+        self.assertTrue(lignes[0]["soft_deleted"])
+        self.assertEqual(lignes[0]["epreuve_slug"], SLUG)
+
+
+class SchemaTests(TestCase):
+    def test_tables_dans_le_schema_catalogue(self):
+        for modele in (DiscussionThread, DiscussionMessage):
+            self.assertEqual(schema_pour_table(modele._meta.db_table), SCHEMA_CATALOGUE)
+        self.assertEqual(DiscussionThread._meta.db_table, "discussion_thread")
+        self.assertEqual(DiscussionMessage._meta.db_table, "discussion_message")
