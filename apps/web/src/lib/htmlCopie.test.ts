@@ -96,13 +96,22 @@ describe("html d'une copie", () => {
       /vertical-align: middle;/,
       /padding-block: 0\.5em;/,
       /margin-block: -0\.5em;/,
+      /scrollbar-width: none;/,
     ]) {
       assert.match(enLigne, decl);
     }
+    assert.match(css, /\.copie-prose \.katex::-webkit-scrollbar \{[\s\S]*?display: none;/);
     const centree = regle(".copie-prose .katex-display > .katex");
     assert.match(centree, /display: block;/);
     assert.match(centree, /overflow: visible;/);
     assert.match(centree, /text-align: center;/);
+    const display = regle(".copie-prose .katex-display");
+    assert.match(display, /font-size: 0\.92em;/);
+    assert.match(display, /scrollbar-width: none;/);
+    assert.match(css, /\.copie-prose \.katex-display::-webkit-scrollbar \{[\s\S]*?display: none;/);
+    const pre = regle(".copie-prose pre");
+    assert.match(pre, /scrollbar-width: none;/);
+    assert.match(css, /\.copie-prose pre::-webkit-scrollbar \{[\s\S]*?display: none;/);
     const erreur = regle(".copie-prose .katex-error");
     assert.match(erreur, /color: #6b6b6b;/);
     assert.match(erreur, /background: transparent;/);
