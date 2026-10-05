@@ -1162,7 +1162,14 @@ def _maths_de(atomes: list[Atome]) -> str:
 
 
 def _est_delim(a: Atome) -> bool:
-    return a.texte.startswith(("\\big", "\\Big", "\\left", "\\right", "\\vert"))
+    """Vrai pour une pièce empilée de grand délimiteur (CMEX), pas pour une barre.
+
+    ``\\vert`` (norme ``|||·|||``) et ``\\left``/``\\right``/``\\big`` élargissaient
+    le seuil de ligne à 14 pt. L'interligne corps (~13,5 pt) passait alors sous le
+    seuil : deux lignes fusionnaient, triées par ``x0``, et les lettres s'entrelacaient.
+    Les grands délimiteurs multi-morceaux restent couverts via ``_PIECES_DELIM``.
+    """
+    return any(a.nom.startswith(p) for p in _PIECES_DELIM)
 
 
 def _lignes(atomes: list[Atome]) -> list[list[Atome]]:
