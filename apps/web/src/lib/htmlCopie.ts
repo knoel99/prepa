@@ -183,11 +183,15 @@ export function reparerFormule(tex: string, displayMode = false): string | null 
 
 
 /** Longueur TeX au-delà de laquelle une formule en ligne seule sur sa ligne
- *  est passée en bloc (et découpée si c'est une chaîne d'égalités propre). */
-export const SEUIL_CALCUL_LONG = 72;
+ *  est passée en bloc (et découpée si c'est une chaîne d'égalités / relations
+ *  propre). 45 : au-dessous, les chaînes réelles tiennent encore en une ligne
+ *  sur ~358 px ; au-dessus, les glyphes larges (`\circ`, `\bigl`) s'enroulent
+ *  encore (ex. tsi maths-2, 47–70 car. après #107). */
+export const SEUIL_CALCUL_LONG = 45;
 
-const FLECHES =
-  String.raw`\\(?:implies|Leftrightarrow|Rightarrow|Leftarrow|iff|Longrightarrow|Longleftrightarrow)(?![A-Za-z])`;
+/** Flèches et inégalités TeX (noms longs avant les courts pour le match). */
+const RELATIONS =
+  String.raw`\\(?:implies|Leftrightarrow|Rightarrow|Leftarrow|iff|Longrightarrow|Longleftrightarrow|leqslant|geqslant|leq|geq|neq|ne|approx|equiv|simeq|sim)(?![A-Za-z])`;
 const OUVRANT =
   String.raw`\\(?:left|[Bb]igg?l)(?![A-Za-z])`;
 const FERMANT =
@@ -196,8 +200,9 @@ const FERMANT =
 type OpRel = { debut: number; fin: number; tex: string };
 
 /**
- * Relations `=` / flèches au niveau 0 : hors `{}`, `()`, `[]`, et hors
- * `\left…\right` / `\bigl…\bigr`. Ne coupe pas `P(X = x_i)` ni `a_{i=1}`.
+ * Relations `=` / flèches / inégalités au niveau 0 : hors `{}`, `()`, `[]`,
+ * et hors `\left…\right` / `\bigl…\bigr`. Ne coupe pas `P(X = x_i)` ni
+ * `a_{i=1}`.
  */
 function relationsNiveau0(tex: string): OpRel[] {
   const ops: OpRel[] = [];
@@ -208,10 +213,10 @@ function relationsNiveau0(tex: string): OpRel[] {
   while (i < tex.length) {
     if (tex[i] === "\\") {
       const reste = tex.slice(i);
-      const fleche = reste.match(new RegExp(`^(?:${FLECHES})`));
-      if (fleche && b === 0 && p === 0 && k === 0) {
-        ops.push({ debut: i, fin: i + fleche[0].length, tex: fleche[0] });
-        i += fleche[0].length;
+      const rel = reste.match(new RegExp(`^(?:${RELATIONS})`));
+      if (rel && b === 0 && p === 0 && k === 0) {
+        ops.push({ debut: i, fin: i + rel[0].length, tex: rel[0] });
+        i += rel[0].length;
         continue;
       }
       const ouv = reste.match(new RegExp(`^(?:${OUVRANT})`));
@@ -268,7 +273,10 @@ function relationsNiveau0(tex: string): OpRel[] {
     if (c === "=" && b === 0 && p === 0 && k === 0) {
       const prev = i > 0 ? tex[i - 1]! : "";
       const next = i + 1 < tex.length ? tex[i + 1]! : "";
-      if (!"=<>:!~".includes(prev) && !"=:".includes(next)) {
+      // Attention : `"…".includes("")` est vrai en JS — ne pas exclure un `=` en tête.
+      const composeGauche = prev !== "" && "=<>:!~".includes(prev);
+      const composeDroite = next !== "" && "=:".includes(next);
+      if (!composeGauche && !composeDroite) {
         ops.push({ debut: i, fin: i + 1, tex: "=" });
       }
     }
@@ -334,12 +342,20 @@ function enAligned(tex: string, ops: OpRel[]): string | null {
     curseur = op.fin;
   }
   membres.push(tex.slice(curseur).trim());
-  // membres[0] op0 membres[1] op1 membres[2] …
-  if (membres.some((m) => !m)) return null;
+  // membres[0] peut être vide : chaîne qui commence par une relation (`= … = …`).
+  if (membres.slice(1).some((m) => !m)) return null;
+  if (!membres[0] && tex.slice(0, ops[0]!.debut).trim() !== "") return null;
   const relAt = (i: number) => (ops[i]!.tex === "=" ? "&=" : `&${ops[i]!.tex}`);
-  const lignes = [`${membres[0]} ${relAt(0)} ${membres[1]}`];
-  for (let i = 1; i < ops.length; i++) {
-    lignes.push(`${relAt(i)} ${membres[i + 1]}`);
+  const lignes: string[] = [];
+  if (membres[0]) {
+    lignes.push(`${membres[0]} ${relAt(0)} ${membres[1]}`);
+    for (let i = 1; i < ops.length; i++) {
+      lignes.push(`${relAt(i)} ${membres[i + 1]}`);
+    }
+  } else {
+    for (let i = 0; i < ops.length; i++) {
+      lignes.push(`${relAt(i)} ${membres[i + 1]}`);
+    }
   }
   const aligned = `\\begin{aligned}\n${lignes.join(" \\\\\n")}\n\\end{aligned}`;
   return passe(aligned, true) ? aligned : null;
@@ -347,8 +363,8 @@ function enAligned(tex: string, ops: OpRel[]): string | null {
 
 /**
  * Formules en ligne trop longues, seules sur leur ligne :
- * - chaîne d'égalités / flèches propre (≥ 2 relations, sans virgule
- *   ambiguë de niveau 0) → `$$` + `aligned` (chaque étape à la ligne) ;
+ * - chaîne d'égalités / flèches / inégalités propre (≥ 2 relations, sans
+ *   virgule ambiguë de niveau 0) → `$$` + `aligned` (chaque étape à la ligne) ;
  * - sinon → `$$…$$` centré, sans inventer de coupures.
  * Jamais au milieu d'une phrase, ni dans un bloc / code en ligne.
  * Les `==` hors maths, les égalités narratives, et les définitions
