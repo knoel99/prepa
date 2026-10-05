@@ -1104,6 +1104,8 @@ def _limite_operateur(
 
 
 _ACCENTS_LARGES = ("hatwide", "tildewide")
+# Préfixe du nom d'une lettre déjà coiffée : elle peut recevoir un second accent.
+_ACCENTUE = "accentue:"
 _ACCENTS_POINTS = frozenset({"dotaccent", "dieresis", "macron"})
 
 
@@ -1147,6 +1149,17 @@ def _sous_accent(a: Atome, atomes: list[Atome], utilises: set[int]) -> list[int]
 
 
 def _accents(atomes: list[Atome]) -> list[Atome]:
+    """Coiffe les lettres de leurs accents. Deux passes : un accent posé sur une
+    lettre déjà accentuée (``\\vec{\\dot{v}}``) trouve sa cible à la seconde."""
+    for _ in range(2):
+        avant = len(atomes)
+        atomes = _passe_accents(atomes)
+        if len(atomes) == avant:
+            break
+    return atomes
+
+
+def _passe_accents(atomes: list[Atome]) -> list[Atome]:
     utilises: set[int] = set()
     produits: list[Atome] = []
     for i, a in enumerate(atomes):
@@ -1167,7 +1180,7 @@ def _accents(atomes: list[Atome]) -> list[Atome]:
                 max(atomes[j].size for j in dessous),
                 _ACCENTS[a.nom] + "{" + corps + "}",
                 "maths",
-                a.nom,
+                _ACCENTUE + a.nom,
             )
         )
         utilises.add(i)
