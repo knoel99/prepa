@@ -162,3 +162,22 @@ def test_indices_restent_sur_leur_ligne():
     exposant = _mot(140, 195.5, "2", 7.6, "maths")
     indice = _mot(150, 203, "max", 7.6)
     assert len(_lignes(ligne + exposant + indice)) == 1
+
+
+def test_accent_large_coiffe_la_lettre_au_dessus_de_sa_base():
+    """``\\widehat`` CMEX : sa base PDF est ~0,8 em sous la lettre qu'il coiffe.
+
+    Mesuré sur Mines-Ponts PC physique 2 : chapeau base 188,4, ``e`` base 179,4,
+    ligne suivante (« origine ») base 192,9. L'ancienne règle coiffait ``gi``.
+    """
+    from bellecopie.conversion.copies_pdf import _accents
+
+    chapeau = Atome(273.4, 178.7, 279.5, 189.6, 188.4, 10.9, r"\widehat", "maths", "hatwide")
+    e = Atome(273.3, 170.8, 278.4, 181.8, 179.4, 10.9, "e", "maths", "e")
+    indice = Atome(278.4, 174.8, 282.3, 182.7, 181.0, 8.0, "z", "maths", "z")
+    g = Atome(273.6, 184.4, 279.0, 195.3, 192.9, 10.9, "g", "texte", "g")
+    i = Atome(279.0, 184.4, 282.0, 195.3, 192.9, 10.9, "i", "texte", "i")
+    sortie = _accents([chapeau, e, indice, g, i])
+    textes = sorted(a.texte for a in sortie)
+    assert r"\widehat{e}" in textes
+    assert "g" in textes and "i" in textes and "z" in textes
