@@ -23,3 +23,20 @@ describe("ancienne adresse d'une épreuve commune", () => {
     assert.equal(hrefAliasEpreuve("x-ens_mp_maths-a_2024", "x-ens_mp_maths-a_2024", {}), null);
   });
 });
+
+describe("alias d'identité X / X-ENS", () => {
+  const cas: [string, string][] = [
+    ["x-ens_mp_maths-b_2025", "x_mp_maths-b_2025"],
+    ["x-ens_pc_maths_2025", "x-ens_pc_maths-pc_2025"],
+    ["x-ens_pc_physique-a_2025", "x_pc_physique-a_2025"],
+  ];
+
+  for (const [ancien, canon] of cas) {
+    it(`redirige ${ancien} vers ${canon} en gardant ?doc=`, () => {
+      assert.equal(
+        hrefAliasEpreuve(ancien, canon, { doc: "copie" }),
+        `/epreuves/${canon}?doc=copie`,
+      );
+    });
+  }
+});

@@ -15,6 +15,7 @@ from dataclasses import dataclass
 
 from bellecopie.corpus.index import _slugify
 from bellecopie.corpus.index import slug as slug_epreuve
+from catalog.alias_identite import est_source_alias, identite_canonique
 from catalog.filieres import decouper_liste, est_simple
 
 _EXT_PUBLIEES = frozenset({"pdf", "md", "markdown"})
@@ -162,6 +163,24 @@ def decouper(cle: str) -> CleHierarchique | None:
     if parse is None or decouper_liste(parse.filiere):
         return None
     return parse
+
+
+
+def appliquer_alias_identite(parse: CleHierarchique) -> CleHierarchique:
+    """Réécrit concours/filière/matière selon ``ALIAS_IDENTITE``. La clé R2 ne bouge pas."""
+    concours, filiere, matiere = identite_canonique(parse.concours, parse.filiere, parse.matiere)
+    if (concours, filiere, matiere) == (parse.concours, parse.filiere, parse.matiere):
+        return parse
+    return CleHierarchique(
+        parse.cle,
+        parse.racine,
+        concours,
+        filiere,
+        matiere,
+        parse.annee,
+        parse.nom,
+        parse.ext,
+    )
 
 
 def analyser_commune(cle: str) -> tuple[CleHierarchique, tuple[str, ...]] | None:
@@ -348,6 +367,7 @@ def preparer(annales: set[str], copies: set[str], epreuves, liens=None) -> Plan:
         parse = decouper(cle)
         if parse is None:
             continue
+        parse = appliquer_alias_identite(parse)
         par_slug.setdefault(parse.slug, []).append(parse)
 
     par_slug_existant, par_identite = _indexer(epreuves)
@@ -402,6 +422,18 @@ def preparer(annales: set[str], copies: set[str], epreuves, liens=None) -> Plan:
         if slug in slugs_tenus:
             continue
         epreuve = par_slug_existant[slug]
+        # Ancienne identité aliasée : vider les pointeurs (les clés vont à la
+        # fiche canonique) mais ne pas supprimer la ligne tant que les redirects
+        # 308 n'ont pas été validés en ligne (CdC : 0 delete dans cette PR).
+        if est_source_alias(
+            _slugify(getattr(epreuve, "concours", "") or ""),
+            _slugify(getattr(epreuve, "filiere", "") or ""),
+            _slugify(getattr(epreuve, "matiere", "") or ""),
+        ):
+            fichiers_vides = Fichiers()
+            if not _aligne(epreuve, fichiers_vides, (), ()):
+                mises_a_jour.append(MiseAJour(epreuve.pk, slug, fichiers_vides, (), ()))
+            continue
         fichiers = _fichiers(epreuve, [], brut)
         if fichiers.vide() and not _annales_encore_la(epreuve, brut) and _peut_supprimer(epreuve):
             suppressions.append(Suppression(epreuve.pk, slug))

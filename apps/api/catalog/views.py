@@ -19,6 +19,7 @@ from rest_framework import generics
 
 from bellecopie.corpus.index import _slugify
 
+from .alias_identite import identite_canonique
 from .cles import decouper_slug
 from .corpus_v1 import filtrer_v1, urls_officielles
 from .filieres import decouper_liste
@@ -137,14 +138,13 @@ def _url_officielle(ep: ExamContext, type_doc: str) -> str:
 
 
 def epreuve_par_slug(qs, slug: str):
-    """Ligne de slug, ou la filière canonique si l'adresse est encore celle de la liste.
+    """Ligne de slug, ou la fiche canonique si l'adresse est un alias.
 
-    L'ancienne adresse ne désigne plus une ligne : elle ouvre l'épreuve simple
-    qui porte le fichier. Une filière déjà simple se résout par son slug.
+    Deux alias : identité X/X-ENS (``ALIAS_IDENTITE``) et ancienne filière
+    composée. L'alias est résolu avant la ligne directe pour qu'une fiche
+    orpheline du même slug ne masque pas le canonique. Une filière déjà
+    simple, sans alias, se résout par son slug.
     """
-    directe = qs.filter(slug=slug).first()
-    if directe is not None and decouper_liste(directe.filiere) is None:
-        return directe
     alias = _identite_alias(slug)
     if alias is not None:
         concours, filiere, matiere, annee = alias
@@ -161,14 +161,21 @@ def epreuve_par_slug(qs, slug: str):
                     break
         if trouve is not None:
             return trouve
+    directe = qs.filter(slug=slug).first()
+    if directe is not None and decouper_liste(directe.filiere) is None:
+        return directe
     return directe
 
 
 def _identite_alias(slug: str):
+    """Identité canonique d'un ancien slug, ou ``None`` si le slug n'est pas un alias."""
     segments = decouper_slug(slug)
     if segments is None:
         return None
     concours, filiere, matiere, annee = segments
+    canon_c, canon_f, canon_m = identite_canonique(concours, filiere, matiere)
+    if (canon_c, canon_f, canon_m) != (concours, filiere, matiere):
+        return canon_c, canon_f, canon_m, int(annee)
     liste = decouper_liste(filiere)
     if liste is None:
         return None
