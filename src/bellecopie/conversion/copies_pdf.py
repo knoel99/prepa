@@ -1103,11 +1103,24 @@ def _limite_operateur(
     return sorted(j for j in pris if abs(reste[j].base - ref) <= 5.2)
 
 
+_ACCENTS_LARGES = ("hatwide", "tildewide")
+
+
 def _sous_accent(a: Atome, atomes: list[Atome], utilises: set[int]) -> list[int]:
     """Lettre(s) que coiffe l'accent. Le vecteur partage souvent la boîte de la lettre."""
     trouves: list[int] = []
     for j, b in enumerate(atomes):
         if j in utilises or b.nom in _ACCENTS or b.nom.startswith("radical"):
+            continue
+        if a.nom.startswith(_ACCENTS_LARGES):
+            # Accent extensible CMEX (\widehat, \widetilde) : sa ligne de base PDF est
+            # *sous* la lettre coiffée (0,4 à 0,85 em). L'ancienne règle cherchait la
+            # lettre plus bas et coiffait la ligne suivante (« l'ori $\widehat{gi}$ ne »).
+            if not (a.x0 <= b.cx <= a.x1) or b.size < 0.8 * a.size:
+                continue
+            if not (-0.95 * a.size < b.base - a.base < -0.3 * a.size):
+                continue
+            trouves.append(j)
             continue
         if b.cx < a.x0 - 1.2 or b.cx > a.x1 + 1.2:
             continue
