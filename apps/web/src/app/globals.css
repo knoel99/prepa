@@ -198,12 +198,52 @@ a {
   margin-top: 1rem;
 }
 
+/*
+ * Hiérarchie figée, hors de toute media query.
+ * h2 = 1.25rem (text-xl), h3 = 1.125rem (text-lg), h4 = 1.0625rem.
+ * Un h4 sans taille explicite héritait du corps : sur un viewport étroit
+ * il n'était plus lu comme un titre, et la sous-question semblait un h3.
+ * text-size-adjust empêche le navigateur d'enfler le texte au téléphone.
+ */
 .copie-prose h2 {
   font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.copie-prose h3 {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.copie-prose h4 {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .copie-prose a {
   text-decoration: underline;
+}
+
+.copie-prose a.ancre-titre {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+}
+
+.copie-prose a.ancre-titre:hover {
+  text-decoration: underline;
+}
+
+.copie-prose a.ancre-commentaire {
+  margin-left: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 /*
@@ -219,6 +259,8 @@ a {
   word-break: break-word;
   overflow-wrap: anywhere;
   line-height: 1.75;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
 }
 
 /*
