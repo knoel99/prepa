@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
-import { ancre, htmlCopie } from "./htmlCopie.ts";
+import { GRIS_ERREUR, ancre, htmlCopie, normaliserMaths, reparerFormule } from "./htmlCopie.ts";
 
 describe("html d'une copie", () => {
   it("ancre, MathML, et aucun nœud hast dans le HTML", () => {
@@ -85,5 +85,120 @@ describe("html d'une copie", () => {
     const html = htmlCopie(["```", "x".repeat(200), "```", "", "$$", "a+b", "$$"].join("\n"));
     assert.match(html, /<pre>/);
     assert.match(html, /class="katex-display"/);
+
+    // Formule en ligne trop large : elle défile dans son cadre.
+    const enLigne = regle(".copie-prose .katex");
+    for (const decl of [
+      /display: inline-block;/,
+      /max-width: 100%;/,
+      /overflow-x: auto;/,
+      /overflow-y: hidden;/,
+      /vertical-align: middle;/,
+      /padding-block: 0\.5em;/,
+      /margin-block: -0\.5em;/,
+    ]) {
+      assert.match(enLigne, decl);
+    }
+    const centree = regle(".copie-prose .katex-display > .katex");
+    assert.match(centree, /display: block;/);
+    assert.match(centree, /overflow: visible;/);
+    assert.match(centree, /text-align: center;/);
+    const erreur = regle(".copie-prose .katex-error");
+    assert.match(erreur, /color: #6b6b6b;/);
+    assert.match(erreur, /background: transparent;/);
+  });
+});
+
+describe("formules KaTeX lisibles", () => {
+  it("une formule illisible reste en source grise, sans rouge ni exception", () => {
+    const html = htmlCopie("Avant $\\frac{a$ après, et $\\inconnue x$.");
+    assert.equal(GRIS_ERREUR, "#6b6b6b");
+    assert.match(html, /class="katex-error"[^>]*style="color:#6b6b6b"/);
+    assert.match(html, /style="color:#6b6b6b;?">\\inconnue/);
+    assert.equal(html.includes("#b93a2b"), false);
+    assert.match(html, /Avant /);
+    assert.match(html, /après/);
+  });
+
+  it("macros : \\C, \\Q, \\abs, \\norm, et celles relevées dans les copies", () => {
+    const html = htmlCopie(
+      "$\\R \\N \\Z \\C \\Q$, $\\abs{x}$, $\\norm{u}$, $x \\mapstochar-\\rightarrow x^2$, $\\lambdabar_C$, $\\pi^\\*$",
+    );
+    assert.equal(html.includes("katex-error"), false);
+    assert.equal(html.includes("color:#6b6b6b"), false);
+    assert.match(html, /mathbb/);
+    assert.match(html, /∥/);
+  });
+
+  it("\\( \\) et \\[ \\] deviennent des formules, le code et \\\\[2pt] restent", () => {
+    const md = [
+      "Soit \\(x^2\\) un carré.",
+      "",
+      "\\[",
+      "E = mc^2",
+      "\\]",
+      "",
+      "`\\(code\\)` et $\\begin{pmatrix}a\\\\[2pt]b\\end{pmatrix}$",
+      "",
+      "```",
+      "\\(brut\\)",
+      "```",
+    ].join("\n");
+    const norme = normaliserMaths(md);
+    assert.match(norme, /Soit \$x\^2\$ un carré\./);
+    assert.match(norme, /^\$\$\nE = mc\^2\n\$\$$/m);
+    assert.match(norme, /`\\\(code\\\)`/);
+    assert.match(norme, /a\\\\\[2pt\]b/);
+    assert.match(norme, /```\n\\\(brut\\\)\n```/);
+
+    const html = htmlCopie(md);
+    assert.equal(html.includes("katex-error"), false);
+    assert.equal((html.match(/class="katex-display"/g) ?? []).length, 1);
+    assert.match(html, /<code>\\\(code\\\)<\/code>/);
+  });
+
+  it("$$ … $$ dans un paragraphe s'affiche centré (\\tag compris)", () => {
+    const html = htmlCopie("Or\n$$a = b \\tag{1}$$\nDonc $$c = d$$ ici.");
+    assert.equal((html.match(/class="katex-display"/g) ?? []).length, 2);
+    assert.equal(html.includes("katex-error"), false);
+    assert.match(html, /Or/);
+    assert.match(html, /ici\./);
+
+    const seule = htmlCopie("$$x = 1$$");
+    assert.match(seule, /^<div><span class="katex-display">/);
+  });
+
+  it("$$ ouvert en début de ligne et fermé plus bas n'avale plus la suite", () => {
+    const md = ["Or", "$$a", "= b.$$", "Le reste $\\alpha$ suit.", "$$c = d.$$"].join("\n");
+    const html = htmlCopie(md);
+    assert.equal(html.includes("katex-error"), false);
+    assert.equal((html.match(/class="katex-display"/g) ?? []).length, 2);
+    assert.match(html, /Le reste /);
+  });
+
+  it("\\begin{align} hors formule est rendu en bloc", () => {
+    const html = htmlCopie(["On a", "\\begin{align}", "a &= b \\\\", "&= c", "\\end{align}", "(fin)"].join("\n"));
+    assert.equal(html.includes("katex-error"), false);
+    assert.match(html, /class="katex-display"/);
+    assert.match(html, /\(fin\)/);
+  });
+
+  it("réparations sûres seulement quand KaTeX refuse la formule", () => {
+    assert.equal(reparerFormule("B\\vec"), "{\\vec{B}}");
+    assert.equal(reparerFormule("u\\hat_{r}"), "{\\hat{u}}_{r}");
+    assert.equal(reparerFormule("\\nu\\tilde"), "{\\tilde{\\nu}}");
+    assert.equal(reparerFormule("x_{\\ddot} = 1"), "x_{\\ddot{}} = 1");
+    assert.equal(reparerFormule("\\left[0, 1"), "[0, 1");
+    assert.equal(reparerFormule("a\\right)"), "a)");
+    assert.equal(reparerFormule("x_"), "x_{}");
+    assert.equal(reparerFormule("\\right\\}\\left\\{N + 1"), "\\}\\{N + 1");
+    assert.equal(reparerFormule("\\right\\}\\left\\{N + 1"), "\\}\\{N + 1");
+    // Formule valide : on n'y touche pas.
+    assert.equal(reparerFormule("\\vec{u}\\cdot\\left(\\hat{v}\\right)"), null);
+    // Rien de sûr : la source reste (en gris).
+    assert.equal(reparerFormule("\\dot \\dot"), null);
+
+    const html = htmlCopie("Champ $E\\vec_{r}$ et $\\left(a$ puis $b\\right)$.");
+    assert.equal(html.includes("katex-error"), false);
   });
 });

@@ -159,9 +159,44 @@ a {
   line-height: 1.75;
 }
 
+/*
+ * Formule en ligne plus large que la colonne : elle défile dans son
+ * propre cadre au lieu d'élargir <main>. overflow-y: hidden rognerait
+ * fractions, exposants et accents : le padding vertical leur laisse la
+ * place, et la marge négative égale garde l'interligne d'origine.
+ */
 .copie-prose .katex {
   word-break: normal;
   overflow-wrap: normal;
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: middle;
+  padding-block: 0.5em;
+  margin-block: -0.5em;
+}
+
+/* Formule centrée : c'est .katex-display qui défile, la formule reste un bloc. */
+.copie-prose .katex-display > .katex {
+  display: block;
+  max-width: none;
+  overflow: visible;
+  padding-block: 0;
+  margin-block: 0;
+  text-align: center;
+}
+
+/*
+ * Formule que KaTeX ne sait pas lire : la source reste affichée,
+ * en gris moyen sur fond blanc, sans rouge.
+ */
+.copie-prose .katex-error {
+  color: #6b6b6b;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  white-space: pre-wrap;
 }
 
 .copie-prose pre {
