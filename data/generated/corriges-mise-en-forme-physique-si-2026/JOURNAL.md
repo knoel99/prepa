@@ -311,4 +311,5 @@ Aucun. Dix-huit clés écrites, zéro absente, zéro échec MD5.
 La clé protégée `copies/ccinp/mp/sciences-industrielles/2026/claude-code.md` n'a pas été écrite.
 
 Le batch 2 (36 clés restantes, hors protégée) est journalisé dans `batch2/JOURNAL.md`.
+La repasse des deux clés `**Question Q1**` est dans `repasse-question-q/JOURNAL.md`.
 
