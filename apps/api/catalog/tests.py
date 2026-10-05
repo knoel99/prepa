@@ -831,4 +831,3 @@ class AliasSlugEpreuveTests(AvecFront, TestCase):
             epreuve_par_slug(qs, "x-ens_pc_physique-a_2025").slug, "x_pc_physique-a_2025"
         )
         self.assertEqual(epreuve_par_slug(qs, "x_mp_maths-b_2025").slug, "x_mp_maths-b_2025")
-

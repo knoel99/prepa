@@ -165,7 +165,6 @@ def decouper(cle: str) -> CleHierarchique | None:
     return parse
 
 
-
 def appliquer_alias_identite(parse: CleHierarchique) -> CleHierarchique:
     """Réécrit concours/filière/matière selon ``ALIAS_IDENTITE``. La clé R2 ne bouge pas."""
     concours, filiere, matiere = identite_canonique(parse.concours, parse.filiere, parse.matiere)
