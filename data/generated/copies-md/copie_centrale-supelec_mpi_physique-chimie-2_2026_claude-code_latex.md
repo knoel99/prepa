@@ -62,7 +62,9 @@ $t_{1} = \frac{0 0 0}{g}$
 
 puis, en reportant dans $x$ :
 
-$L_{1} = v_{0} cos\alpha t_{1} = \frac{v_{0} cos\alpha}{g}\Bigl(v_{0} sin\alpha + \sqrt{v^{2} sin^{2} \alpha + 2gH}_{0 0}\Bigr)$
+$L_{1} = v_{0} cos\alpha t_{1} = \frac{v_{0} cos\alpha}{g} v_{0} sin\alpha + 0 0$
+$\sqrt{v^{2} sin^{2} \alpha + 2gH}$
+$\Bigl( \Bigr)$
 
 Contrôle. Pour $H_{0} = 0$ on retrouve $t_{1} = 2v_{0} sin\alpha/g$ et $L_{1} = v_{0}^{2} sin2\alpha/g$, la portée classique d'un tir
 depuis le sol. Les deux expressions sont homogènes à un temps et à une longueur. $\square$
@@ -156,15 +158,16 @@ prolonger la phase aérienne puis la coulée.
 
 **Q4**
 
-**S** L' **t** é **r** n **a** o **t** n **é** c **g** é **ie** i**.** mLp'oasnegluende'eenxtprréeesesisotnceelnuifdouncvteicotneudrev $L$ ites(seetavneocnl'dheor $t$ iz)on:taoleneénlim $E$ i:ne $tatn\beta$ p $=$ ar $\vert$ l $va_{z}($ r $te_{1}$ l$)$ a $\vert/$ ti $vo_{x}$ n.
-$1 1 1$
+**Stratégie.** L'angle d'entrée est celui du vecteur vitesse avec l'horizontale en $E$ : $tan\beta = \vert v_{z}(t_{1})\vert/v_{x}$.
+L'énoncé impose une expression en fonction de $L_{1}$ (et non de $t_{1}$) : on élimine $t_{1}$ par la relation
 $L_{1} = v_{0} cos\alpha t_{1}$.
 **Rédaction.** En $E$ : $v_{x} = v_{0} cos\alpha > 0$ et $v_{z}(t_{1}) = v_{0} sin\alpha - gt_{1}$, négatif puisque le nageur
 descend. L'angle $\beta$ étant pris en valeur absolue,
 
 $tan\beta = \frac{-v_{z}(t_{1})}{v_{x}} = \frac{gt_{1} - v_{0} sin\alpha}{v_{0} cos\alpha}$ avec $t_{1} = \frac{L_{1}}{v_{0} cos\alpha},$
 
-d'où $\bigl( \bigr)$
+d'où
+$\bigl( \bigr)$
 $\beta = arctan \frac{gL_{1}}{v^{2} cos^{2} \alpha} - tan\alpha$
 
 $\frac{0}{2}$
@@ -174,9 +177,11 @@ $tan\beta = \frac{9,81 \times 3,62}{25,0 \times 0,672} - 0,699 = 2,12 - 0,70 = 1
 
 Contrôle. $cos\beta = v_{x}/v_{E} = 4,10/7,11 = 0,576$, soit $\beta = 54,8^{\circ}$ : cohérent avec Q3.
 
-avanLceesr,deesutxpeexrtdrêume,ees.t lSein $\beta$ ag $\rightarrow$ eur $\pi$ p$/2$ iq,ule'enentréperoefsotndveerutric—aleil: dleavvraitersesmeohnotreirz,ocnetaqleu,i sceouûlteeudtuiletepmopusr
-
-es(ratisdlqoeunlegaudedeuisrbt,laelnascssueu.rreSf,aigc $\beta$ eerf $\rightarrow$ breon $0$ dt,'aella'eeuno)tffreeétretileesnàt'ylr'aeasaapunluteesst:dmeleacxcooiumrlpéaeslefs,roaluapspdleé'eclaéaulés.ruartfiaocneedtel'pimlepinacfotuseotntsuvriotloeuntt $\square$ es
+Les deux extrêmes. Si $\beta \rightarrow \pi/2$, l'entrée est verticale : la vitesse horizontale, seule utile pour
+avancer, est perdue, et le nageur pique en profondeur — il devra remonter, ce qui coûte du temps
+et de la distance. Si $\beta \rightarrow 0$, l'entrée est rasante : le corps frappe la surface de plein fouet sur toute
+sa longueur, la surface frontale offerte à l'eau est maximale, la décélération et l'impact sont violents
+(risque de blessure, gerbe d'eau) et il n'y a plus de coulée sous l'eau. $\square$
 
 **Commentaire du correcteur.** Trois occasions de perdre des points. (i) Le signe : $v_{z}(t_{1}) < 0$,
 et $\beta$ est absolu — l'énoncé le précise dans la légende de la figure 2 ; écrire $tan\beta = v_{z}/v_{x}$ donne un
@@ -346,8 +351,8 @@ constante d'équilibre.
 **Rédaction.** Dans l'étape 1, l'oxydant qui réagit est $H_{2}O$, du couple de potentiel $E_{1}^{\circ} = -0,83$ V,
 et le réducteur est $Cl^{-}$, du couple de potentiel $E_{3}^{\circ} = 1,36$ V. On a $E_{1}^{\circ} < E_{3}^{\circ}$ : l'oxydant mis en jeu
 est le plus faible des deux et le réducteur le plus faible aussi. C'est exactement l'inverse de la règle
-dLua «réagcatmiomnad»e l;'élatarpéeac1tieosnt ndaotnucrethlleeremsotdlyanraémacitqiuoenmiennvtertsreès( $H$ d $é_{2}$ f $+$ av $C$ or $li_{2}$ sé $\rightarrow$ e. $2HCl$, violente et connue).
-
+du « gamma » ; la réaction naturelle est la réaction inverse ( $H_{2} + Cl_{2} \rightarrow 2HCl$, violente et connue).
+La réaction de l'étape 1 est donc thermodynamiquement très défavorisée.
 Quantitativement, avec $n = 2$ électrons échangés et à $25^{\circ}$ C :
 $\circ \circ \circ \circ -73$
 $log K = \frac{n(E_{1} - E_{3})}{0,06} = \frac{2 \times (-0,83 - 1,36)}{0,06} = -73 =\Rightarrow K \simeq 10 \ll 1$
@@ -378,8 +383,9 @@ La différence $(1)-(2)$ redonne exactement l'équation de l'étape 2 : $Cl_{2(g
 $H_{2}O$, avec $n = 1$ électron échangé. Sa constante d'équilibre s'écrit
 
 $\circ \frac{[Cl^{-}]}{c^{\circ}} \cdot \frac{[ClO^{-}]}{c^{\circ}} \circ \circ \circ$
-$K = \bigl( \bigr)_{2}$ et $log K = \frac{n(E_{3} - E_{4})}{0,06} = \frac{1,36 - 0,42}{0,06} = 15,7.$
+$K = 2$ et $log K = \frac{n(E_{3} - E_{4})}{0,06} = \frac{1,36 - 0,42}{0,06} = 15,7.$
 $\frac{P_{Cl2}}{P^{\circ}} \cdot \frac{[HO^{-}]}{c^{\circ}}$
+$\bigl( \bigr)$
 
 $K^{\circ} \simeq 5 \times 10^{15} \gg 1$
 
@@ -401,8 +407,8 @@ par la constante de Faraday ; la stœchiométrie des étapes 1 puis 2 fait le re
 
 $n(e^{-}) = \frac{I t}{F} = \frac{7,2 \times 10^{4}}{96485} =\Rightarrow n(e^{-}) = 0,75 mol$
 
-$n$ L $($'é $et_{-}$ a$)$ p$/$ e $2$ 1 $=$ é $0$ c$,$ h $3$ a $7$ nmgeol. $2$ Eéllleectprroondsuiptasrimmuolltéacnuélme ednet d $n$ i $($ c $H$ hl $O$ o $r_{-}$ e$)$ f $=$ orm $n($ é $ee_{-})$ ( $2=Cl0^{-},75\rightarrow$ mo $C$ l $l._{2} + 2e^{-}$) : $n(Cl_{2}) =$
-
+L'étape 1 échange $2$ électrons par molécule de dichlore formée ( $2Cl^{-} \rightarrow Cl_{2} + 2e^{-}$) : $n(Cl_{2}) =$
+$n(e^{-})/2 = 0,37$ mol. Elle produit simultanément $n(HO^{-}) = n(e^{-}) = 0,75$ mol.
 L'étape 2, totale, consomme $1 Cl_{2}$ et $2 HO^{-}$ pour former $1 ClO^{-}$. Les deux réactifs sont ici en
 proportions exactement stœchiométriques ( $0,37$ et $0,75$ mol), donc
 
@@ -411,7 +417,9 @@ $n(ClO^{-}) = n(Cl_{2}) = 0,37 mol par heure$
 $\square$
 
 **Commentaire du correcteur.** Le facteur $2$ est le seul vrai piège : il apparaît une fois (électrons
-ve $\rightarrow$ xéraidcfitiecerhmlaoeurnept),aecssteanqgueeiqseeusetrélp'piroèéntceihspyéamdsreoànxtyl'dléeetasnpe'neess2td,puoaùs«llicemycritaleapnpfteor—rmtéi $C$ l» $ln^{2}$ ev$:$ al $C$'ne $l$ ts $O$ é $t^{-}$ ppaavsra,ull'etésn $1$ do$:$ en $1$ uc.xé.Iéltavpaeustsl'aempbeionîetednet
+$\rightarrow$ dichlore) et ne se répète pas à l'étape 2, où le rapport $Cl_{2} :ClO^{-}$ vaut $1:1$. Il vaut la peine de
+vérifier au passage que l'ion hydroxyde n'est pas limitant — il ne l'est pas, les deux étapes s'emboîtent
+exactement, ce qui est précisément le sens du « cycle fermé » vanté par l'énoncé.
 
 **Q12**
 
@@ -443,8 +451,9 @@ par heure) : le traitement fonctionne en permanence, en circuit fermé, et non p
 
 **Q13**
 
-**S** $l$ d $o$ i **t** $g$ m **r** $\bigl($ **a** i $[$ n $C$ **t** u **é** $l$ e $O$ **gi** $l^{-}$ **e** e$]$**.**$/$ ra $[H$ pL $C$ peo $lO$ rrta$]$,p $\bigr)$ d.pooOnrntc lrdeeegpmaHrad.nedéalosres lcite qsuure flaaitrle'laajtoiount dd'u'énquaicliibdreefoarctid:oi-lbparsoiqtounee $p$ la $H$ ba $=$ se $pCKlO^{a -}+$,
-
+**Stratégie.** Le rapport demandé se lit sur la relation d'équilibre acido-basique $pH = pK_{a} +$
+$log\bigl([ClO^{-}]/[HClO]\bigr)$. On regarde alors ce que fait l'ajout d'un acide fort : il protone la base $ClO^{-}$,
+diminue le rapport, donc le pH.
 **Rédaction.** Pour le couple $HClO/ClO^{-}$ de $pK_{a} = 7,5$ :
 
 $[ClO^{-} ] p_{H-pKa}$
@@ -452,8 +461,8 @@ $\frac{(aq)}{[HClO_{(aq)}]} = 10 .$
 
 À $pH = 8,0$ ce rapport vaut $10^{0,5} = 3,2$ : l'ion hypochlorite prédomine nettement.
 
-$2H$ L $O$' $a_{+}$ ci $+$ de $SO$ s $u_{2}l_{-}$ fu.rLiqeuseioensts $H$ un $Od_{+}$ iaaciidnesifaoprtpo:rtdéisssroéuags,isislenlitbaèvreecqluaabnatisteatmivaejmoreintatir $He_{2}$ d $S$ u $Om_{4}$ i $+$ lie $2$ u $H$, $C_{2}OlO\rightarrow_{-}$,
-$3 4 3$
+L'acide sulfurique est un diacide fort : dissous, il libère quantitativement $H_{2}SO_{4} + 2H_{2}O \rightarrow$
+$2H_{3}O^{+} + SO_{4}^{2-}$. Les ions $H_{3}O^{+}$ ainsi apportés réagissent avec la base majoritaire du milieu, $ClO^{-}$,
 selon
 $H_{3}O^{+} + ClO^{-} = HClO + H_{2}O, K^{\circ} = 10^{pKa} = 10^{7,5} \gg 1 ($ réaction totale$).$
 
@@ -511,9 +520,11 @@ $\square$
 **Rédaction.** Le rayon marginal, incident à la hauteur $h = d_{0}/2$, coupe l'axe en $F_{1}^{\prime}$ après $\mathcal{L}_{1}$ : sa
 pente entre les deux lentilles vaut $-h/f_{1}^{\prime}$. Il parcourt ensuite la distance $f_{2}^{\prime}$ entre $F_{1}^{\prime}$ et $\mathcal{L}_{2}$, où il
 arrive donc à la hauteur $\prime$
-$h^{\prime} = -\frac{h}{f^{\prime}}_{1} \times f_{2}^{\prime},$ soit $\vert h^{\prime}\vert = h \frac{f_{2}}{f^{\prime}}_{1}.$
+$h^{\prime} = -\frac{h}{f^{\prime}} \times f_{2}^{\prime},$ soit $\vert h^{\prime}\vert = h \frac{f_{2}}{f^{\prime}}.$
 
-Comme $d_{0}^{\prime} = 2\vert h^{\prime}\vert$ et $d_{0} = 2h$ : $\prime \prime$
+$1 1$
+Comme $d_{0}^{\prime} = 2\vert h^{\prime}\vert$ et $d_{0} = 2h$ :
+$\prime \prime$
 $\tau = \frac{d_{0}}{d_{0}} = \frac{f_{2}}{f^{\prime}}$
 
 $1$
@@ -544,30 +555,29 @@ $d\frac{\prime}{0 0}d$ **axe optique**
 $F_{3}^{\prime} \equiv F_{1} F_{1}^{\prime}$
 
 $\frac{\prime}{1}f$
-$\frac{\prime}{3}\vert f \vert D\frac{\prime \prime}{1 3}= f - \vert f \vert$
+$\frac{\prime}{3}\vert f \vert$
+$D\frac{\prime \prime}{1 3}= f - \vert f \vert$
 
 Figure 5: Q16 — expanseur galiléen : la divergente $\mathcal{L}_{3}$ précède la convergente $\mathcal{L}_{1}$, avec $F_{3}^{\prime} \equiv F_{1}$.
-Tl'ernaccéompboruerm $\vert$ e $fn_{3}^{\prime}\vert$ t $=D f=_{1}^{\prime}/f2_{\prime}$,$-$ so $\vert$ i $ft_{\prime}\vert\tau e^{\prime}$ s $=$ t in $2$ f.érLieeurfaàisc $fe_{\prime}$ a.u n'est jamais focalisé à l'intérieur du système, et
-
-$1 3 1$
+Tracé pour $\vert f_{3}^{\prime}\vert = f_{1}^{\prime}/2$, soit $\tau^{\prime} = 2$. Le faisceau n'est jamais focalisé à l'intérieur du système, et
+l'encombrement $D = f_{1}^{\prime} - \vert f_{3}^{\prime}\vert$ est inférieur à $f_{1}^{\prime}$.
 
 $\square$
 
 **Q17**
 
 **Rédaction.** Le rayon marginal, incident à la hauteur $h = d_{0}/2$, semble issu de $F_{3}^{\prime}$ situé à la distance
-$\vert$ e $ft_{3}^{\prime}$ y $\vert$ eanrraivmeoàntladhea $\mathcal{L}u_{3}$ te:usra $hp_{\prime}$ e $=$ nt $h$ e $fa_{\prime}$ p$/$ r $\vert$ è $fs_{\prime}\vert\mathcal{L}$. $3$ Dv'oaùut $h/\vert f_{3}^{\prime}\vert$. Il parcourt la distance $f_{1}^{\prime}$ entre $F_{1} \equiv F_{3}^{\prime}$ et $\mathcal{L}_{1}$,
-
-$1 3$
+$\vert f_{3}^{\prime}\vert$ en amont de $\mathcal{L}_{3}$ : sa pente après $\mathcal{L}_{3}$ vaut $h/\vert f_{3}^{\prime}\vert$. Il parcourt la distance $f_{1}^{\prime}$ entre $F_{1} \equiv F_{3}^{\prime}$ et $\mathcal{L}_{1}$,
+et y arrive à la hauteur $h^{\prime} = hf_{1}^{\prime}/\vert f_{3}^{\prime}\vert$. D'où
 
 $\prime \prime \prime \prime$
 $\tau = \frac{d_{0}}{d_{0}} = \frac{f_{1}}{\vert f^{\prime}\vert} = -\frac{f_{1}}{f^{\prime}}$
 
 $3 3$
 
-( $f_{3}^{\prime} < 0$, donc $\tau^{\prime} > 0$ ; la condition $\tau^{\prime} > 1$ s'écrit $f_{1}^{\prime} > \vert f_{3}^{\prime}\vert$). $\prime \square$
+( $f_{3}^{\prime} < 0$, donc $\tau^{\prime} > 0$ ; la condition $\tau^{\prime} > 1$ s'écrit $f_{1}^{\prime} > \vert f_{3}^{\prime}\vert$). $\square$
 
-**Commentaire du correcteur.** La valeur absolue n'est pas une coquetterie : $f_{3}$ est négatif
+**Commentaire du correcteur.** La valeur absolue n'est pas une coquetterie : $f_{3}^{\prime}$ est négatif
 pour une divergente, et écrire $\tau^{\prime} = f_{1}^{\prime}/f_{3}^{\prime}$ sans commentaire donne un taux d'expansion négatif.
 Contrairement au montage képlérien, le faisceau n'est pas inversé ici (les deux rayons marginaux
 restent du même côté de l'axe), ce que le tracé doit montrer.
@@ -577,9 +587,11 @@ restent du même côté de l'axe), ce que le tracé doit montrer.
 **Rédaction.** L'afocalité impose dans les deux cas que la distance entre lentilles soit la somme
 algébrique des distances focales images :
 
-képlérien : $D = f_{1}^{\prime} + f_{2}^{\prime} = f_{1}^{\prime} (1 + \tau);$ galiléen : $D^{\prime} = f_{1}^{\prime} + f_{3}^{\prime} = f_{1}^{\prime}\Bigl(1 - \frac{1}{\tau^{\prime}}\Bigr).$
+képlérien : $D = f_{1} + f_{2} = f_{1} (1 + \tau);$ galiléen : $D = f_{1} + f_{3} = f_{1} 1 - \frac{1}{\tau^{\prime}} .$
+$\prime \prime \prime \prime \prime \prime \prime\Bigl( \Bigr)$
 
-$D_{kep} = f_{1}^{\prime}(1 + \tau) ; D_{gal} = f_{1}^{\prime} \bigl(1 - \frac{1}{\tau^{\prime}}\bigr)$
+$\prime \prime \bigl( \bigr)$
+$D_{kep} = f_{1}(1 + \tau) ; D_{gal} = f_{1} 1 - \frac{1}{\tau^{\prime}}$
 
 À $f_{1}^{\prime}$ et taux d'expansion identiques ( $\tau = \tau^{\prime} > 1$), on a $D_{gal} < f_{1}^{\prime} < D_{kep}$, et plus précisément
 
@@ -594,9 +606,8 @@ $\square$
 
 **Commentaire du correcteur.** L'erreur à éviter est d'écrire $D = f_{1}^{\prime} - f_{3}^{\prime}$ pour le galiléen «
 parce que la lentille est divergente » : la relation d'afocalité est toujours $D = f_{1}^{\prime} + f_{3}^{\prime}$, c'est le signe
-ldaeq $fu_{1}^{\prime}$ esqtuioinfaditemleatnrdaevauinl.e Lcoemrapcacroauisrocni $D$ « à $=ff_{1 \prime}^{\prime}$ et$-$ t $\vert$ a $fu_{3}^{\prime}$ x $\vert$ eds'texcpoarnresciot,nmdoanisniélsf»au:tlla'acvoomirpjaursatiisfioén. dEonitfisne,
-
-$1$
+de $f_{1}^{\prime}$ qui fait le travail. Le raccourci $D = f_{1}^{\prime} - \vert f_{3}^{\prime}\vert$ est correct, mais il faut l'avoir justifié. Enfin,
+la question demande une comparaison « à $f_{1}^{\prime}$ et taux d'expansion donnés » : la comparaison doit se
 faire à paramètres égaux, pas entre deux systèmes quelconques.
 
 **II — Division du faisceau**
@@ -639,8 +650,9 @@ $\frac{\prime}{0}d$ axe
 $d_{f}$
 
 Figure 6: Q19 — figure 11 complétée. Chaque demi-faisceau est réfracté par une face de gauche
-(le' $i$ natx $=$ ree $4$ ole $5$ p $s^{\circ}$ tidq $\rightarrow$ euuex $r$ etf $=$ atcr $2$ eas $8$ n$,$ s: $1l^{\circ}$ ac)t',eéstdtrealvu $0$ ei$,$ r $3$ qs $3$ ue $c$ iled( $c$ ivv:eisrcerôelteéetfdauriseccseasoarrruét.)p.LaLerseltraraayfiaotcsnepapoxaiinraatl,illlqlèéluseigforrpaispposposeénelt',alredêsotnnec,oerpmsatarpalealslrètlaaeugxàé
-
+( $i = 45^{\circ} \rightarrow r = 28,1^{\circ}$), traverse le verre et ressort par la face parallèle opposée, donc parallèle à
+l'axe optique et translaté de $0,33c$ ( $c$ : côté du carré). Le rayon axial, qui frappe l'arête, est partagé
+entre les deux faces : c'est lui qui divise le faisceau. Les traits pointillés gris sont les normales aux
 faces d'entrée.
 
 **Remarque.** Le tracé suppose le prisme grand devant le faisceau. Un rayon qui entrerait trop haut
@@ -699,21 +711,25 @@ le déphasage.
 **Q22**
 
 **Stratégie.** Deux ondes planes de même amplitude, cohérentes : on somme les amplitudes complexes
-det'éocnrirperepnrodplreemmeondtulleesadueucaxrrvée.ctTeouurst dle'ocnadlceuàl spearrtéidrudite àlacfielguuirede12 $(\vec k._{2} -\vec k_{1}) \cdot -O-M\rightarrow$, ce qui demande
-
-**Rédaction.** L'indice de l'eau étant pris égal à $1$, $\Vert\vec k_{1}\Vert = \Vert\vec k_{2}\Vert = k = 2\pi/\lambda_{0}$. D'après la figure
+$--\rightarrow$
+et on prend le module au carré. Tout le calcul se réduit à celui de $(\vec{k}_{2} -\vec{k}_{1}) \cdot OM$, ce qui demande
+d'écrire proprement les deux vecteurs d'onde à partir de la figure 12.
+**Rédaction.** L'indice de l'eau étant pris égal à $1$, $\Vert\vec{k}_{1}\Vert = \Vert\vec{k}_{2}\Vert = k = 2\pi/\lambda_{0}$. D'après la figure
 12, les deux faisceaux se propagent vers les $x$ croissants, symétriquement de part et d'autre de l'axe
 $(Ox)$, à $\pm\alpha$ :
 
-$\vec k_{1} = k(cos\alpha\vec{u}_{x} - sin\alpha\vec{u}_{y}), \vec k_{2} = k(cos\alpha\vec{u}_{x} + sin\alpha\vec{u}_{y}), \vec k_{2} -\vec k_{1} = 2k sin\alpha \vec{u}_{y}.$
+$\vec{k}_{1} = k(cos\alpha\vec{u}_{x} - sin\alpha\vec{u}_{y}), \vec{k}_{2} = k(cos\alpha\vec{u}_{x} + sin\alpha\vec{u}_{y}), \vec{k}_{2} -\vec{k}_{1} = 2k sin\alpha \vec{u}_{y}.$
 
-En $M(x,y,z)$, l'amplitude totale vaut $s = s_{1} + s_{2} = s_{0}e^{j\omega t}\bigl(e^{-j\vec k1\cdot-O-M\rightarrow} + e^{-j\vec k2\cdot-O-M\rightarrow}\bigr)$, d'où
+$--\rightarrow --\rightarrow$
+En $M(x,y,z)$, l'amplitude totale vaut $s = s_{1} + s_{2} = s_{0}e^{j\omega t}\bigl(e^{-j\vec{k}1\cdot OM} + e^{-j\vec{k}2\cdot OM}\bigr)$, d'où
 
-$I = \vert s\vert^{2} \propto 2s_{0}^{2}\Bigl[1 + cos\bigl((\vec k_{2} -\vec k_{1}) \cdot -O-M\rightarrow\bigr)\Bigr],$
+$2 2\Bigl[ \bigl( --\rightarrow\bigr)\Bigr]$
+$I = \vert s\vert \propto 2s_{0} 1 + cos (\vec{k}_{2} -\vec{k}_{1}) \cdot OM ,$
 
 et comme chaque onde seule produirait l'intensité $I_{0}$ :
 
-$I(x,y,z) = 2I_{0} \bigl[1 + cos\bigl(\frac{4\pi sin\alpha}{\lambda_{0}} y\bigr)\bigr] = 4I_{0} cos^{2} \bigl(\frac{2\pi sin\alpha}{\lambda_{0}} y\bigr)$
+$\bigl[ \bigl( \bigr)\bigr] 2 \bigl( \bigr)$
+$I(x,y,z) = 2I_{0} 1 + cos \frac{4\pi sin\alpha}{\lambda_{0}} y = 4I_{0} cos \frac{2\pi sin\alpha}{\lambda_{0}} y$
 
 Description. $I$ ne dépend ni de $x$ ni de $z$ : les surfaces d'égale intensité sont les plans $y = cte$. Dans
 le plan de la figure, on observe donc des franges rectilignes, parallèles à $(Ox)$, également espacées,
@@ -746,14 +762,14 @@ $\square$
 $y$
 
 $d_{f}$
-$\vec k_{1}$
+$\vec{k}_{1}$
 
 $\frac{\alpha}{O} x$
 $\frac{\Delta}{\alpha}$
 
-$\vec k_{2}$
+$\vec{k}_{2}$
 
-écoulement de l'eau, $V\vec = V \vec{u}_{y}$
+écoulement de l'eau, $\vec{V} = V \vec{u}_{y}$
 
 Figure 7: Q22, Q23 et Q25 — champ d'interférence. Les franges brillantes (traits clairs) sont les
 plans $y = cte$, espacés de $i = \lambda_{0}/(2sin\alpha)$ ; la zone de recouvrement est le losange de diagonale
@@ -765,8 +781,8 @@ est cinq fois plus allongé selon $x$. Une particule entraînée selon $\vec{u}_
 **Stratégie.** Une particule qui se déplace selon $(Oy)$ à la vitesse $V$ passe d'une frange sombre à
 une frange brillante une fois par interfrange parcouru : la fréquence de clignotement est $f = V/i$.
 L'incertitude se compose ensuite avec la formule fournie, appliquée deux fois.
-d'où **R** $f$ **éd** $=$ **ac** $V$ **t**$/$ **i** $i$ **on** et**.** La particule parcourt la distance $i$ entre deux passages successifs sombre $\rightarrow$ brillant,
-
+**Rédaction.** La particule parcourt la distance $i$ entre deux passages successifs sombre $\rightarrow$ brillant,
+d'où $f = V/i$ et
 $V = if = \frac{\lambda_{0} f}{2sin\alpha}$
 
 $V = \frac{514 \times 10^{-9} \times 1,200 \times 10^{6}}{2 \times 0,1045} = 2,95 m \cdot s^{-1}.$
@@ -802,8 +818,8 @@ d'un nageur.
 diagonale portée par $(Oy)$ : on l'obtient en écrivant qu'un faisceau de largeur $d_{f}$ incliné de $\alpha$
 intercepte sur l'axe $(Oy)$ un segment de longueur $d_{f}/cos\alpha$.
 **Rédaction.** Le faisceau $1$ occupe la bande de demi-largeur $d_{f}/2$ autour de sa droite moyenne,
-cd'eesstp-oài-ndtirsetel'lesnqsueem $\vert$ b $x$ le $si$ d $n$ e $\alpha$ s$-$ po $y$ in $co$ ts $s\alpha$ te $\vert$ l $\leq$ s q $d$ ue$/2\vert x$. $s$ S $in$ ur $\alpha$ l' $+$ ax $y$ e $c(oOsy\alpha)\vert$ ( $\leq xd=_{f}/02$),;leles fdaeiuscxeacuon $2$ d,itsiyomnsétsreiqruéde,uicseelnuti
-$f$
+c'est-à-dire l'ensemble des points tels que $\vert xsin\alpha + y cos\alpha\vert \leq d_{f}/2$ ; le faisceau $2$, symétrique, celui
+des points tels que $\vert xsin\alpha-y cos\alpha\vert \leq d_{f}/2$. Sur l'axe $(Oy)$ ( $x = 0$), les deux conditions se réduisent
 à $\vert y\vert cos\alpha \leq d_{f}/2$, soit un segment de longueur
 
 $\Delta = \frac{d_{f}}{cos\alpha}$
@@ -812,8 +828,8 @@ Numériquement, pour $d_{f} = 0,65$ mm : $\Delta = 0,654$ mm. $\square$
 
 **Commentaire du correcteur.** La faute naturelle est d'écrire $\Delta = d_{f}/sin\alpha$ (l'autre diagonale
 du losange, celle portée par $(Ox)$, qui vaut ici $6,2$ mm, dix fois plus). Le contrôle est immédiat :
-lqaualanrdge $\alpha$ ur $\rightarrow d0$ sleeslodneu $y$ x—faics'ceesatubxiesne $\Delta$ sup $\rightarrow$ er $d$ posqeunet,ll'aonzodnoeitdoevbiteenntiri,nefitninmonen $\Delta$ t lo $\rightarrow$ ng $\infty$ ue. selon $x$ mais garde
-$f f$
+quand $\alpha \rightarrow 0$ les deux faisceaux se superposent, la zone devient infiniment longue selon $x$ mais garde
+la largeur $d_{f}$ selon $y$ — c'est bien $\Delta \rightarrow d_{f}$ que l'on doit obtenir, et non $\Delta \rightarrow \infty$.
 
 **Q26**
 
@@ -858,17 +874,18 @@ $\vec{v} = v \vec{u}_{z}\prime$ avec $v > 0$. Forces :
 • le poids $mg \vec{u}_{z}\prime$ ;
 • la poussée d'Archimède $-\rho V g \vec{u}_{z}\prime = -\rho\frac{m}{\rho_{h}}g \vec{u}_{z}\prime$ ;
 
-• la traînée $f\vec = -k v\vec{v} = -kv^{2} \vec{u}_{z}\prime$ (opposée au mouvement).
+• la traînée $\vec{f} = -k v\vec{v} = -kv^{2} \vec{u}_{z}\prime$ (opposée au mouvement).
 
 La deuxième loi de Newton projetée sur $\vec{u}_{z}\prime$ donne $m\frac{dv}{dt} = mg - \rho\frac{m}{\rho_{h}}g - kv^{2}$, soit
 
-$\frac{dv}{dt} = g \bigl(1 - \frac{\rho}{\rho_{h}}\bigr) - \frac{k}{m} v^{2}$
+$\bigl( \bigr) 2$
+$\frac{dv}{dt} = g 1 - \frac{\rho}{\rho_{h}} - \frac{k}{m} v$
 
 $\square$
 
 surface
-$P\vec_{A}$
-$f\vec$
+$\vec{P}_{A}$
+$\vec{f}$
 
 $\vec{u}_{z}\prime$
 
@@ -876,8 +893,8 @@ $\vec{v}$
 
 eau, $\rho m\vec{g}$
 
-Figure 8: Q27 — bilan des forces sur le plongeur immergé : poids $m\vec{g}$, poussée d'Archimède $P\vec_{A} =$
-$-\rho V g \vec{u}_{z}\prime$ avec $V = m/\rho_{h}$, et traînée $f\vec = -kv\vec{v}$. La poussée d'Archimède compense $93\%$ du poids
+Figure 8: Q27 — bilan des forces sur le plongeur immergé : poids $m\vec{g}$, poussée d'Archimède $\vec{P}_{A} =$
+$-\rho V g \vec{u}_{z}\prime$ avec $V = m/\rho_{h}$, et traînée $\vec{f} = -kv\vec{v}$. La poussée d'Archimède compense $93\%$ du poids
 ( $\rho/\rho_{h} = 0,93$) : le poids apparent ne vaut que $mg(1 - \rho/\rho_{h}) = 52$ N, ce qui explique la très faible
 vitesse limite trouvée en Q28.
 
@@ -895,9 +912,8 @@ second membre, fonction strictement décroissante de $v$ ; pour l'application nu
 $k = \frac{1}{2}\rho C_{x}S$, donc choisir un modèle géométrique dans le tableau 2 et estimer la surface frontale sur
 la figure 14.
 **Rédaction.** Existence. Posons $\varphi(v) = B - Av^{2}$ avec $A = k/m > 0$ et $B = g(1 - \rho/\rho_{h}) > 0$ (car
-s $\rho'_{h}$ an $>$ nu $\rho$ l)e. e $\varphi$ neusntecounntiiqnuuee veatlesturric $v$ teme $>$ nt $0$,décroissante sur $\mathbb{R}_{+}$, avec $\varphi(0) = B > 0$ et $\varphi(v) \rightarrow -\infty$ : elle
-
-$lim$
+$\rho_{h} > \rho$). $\varphi$ est continue et strictement décroissante sur $\mathbb{R}_{+}$, avec $\varphi(0) = B > 0$ et $\varphi(v) \rightarrow -\infty$ : elle
+s'annule en une unique valeur $v_{lim} > 0$,
 
 $\sqrt{\bigl( \bigr)}\sqrt{\bigl( \bigr)}$
 $\surd$
@@ -906,8 +922,8 @@ $v_{lim} = \frac{B}{A} = \frac{mg}{k} 1 - \frac{\rho}{\rho_{h}} = \frac{2mg}{\rh
 La fonction constante $v \equiv v_{lim}$ est solution de l'équation différentielle ; par unicité de la solution du
 problème de Cauchy (le second membre est de classe $\mathcal{C}^{1}$), aucune autre solution ne peut la croiser.
 Partant de $v_{0} > v_{lim}$, on a donc $v(t) > v_{lim}$ pour tout $t$, et $dv/dt = \varphi(v) < 0$ : $v$ est décroissante et
-mlaincoonrévee,rgdeonncce cdoenv $v$ eqrguee vsier $\varphi$ s $($ u $\ell)$ ne $=$ li $0$ m, idtoen $\ell$ c $\geq\ell =v_{li}v_{m}$. A. lors $dv/dt \rightarrow \varphi(\ell)$, ce qui n'est compatible avec
-$lim$
+minorée, donc converge vers une limite $\ell \geq v_{lim}$. Alors $dv/dt \rightarrow \varphi(\ell)$, ce qui n'est compatible avec
+la convergence de $v$ que si $\varphi(\ell) = 0$, donc $\ell = v_{lim}$.
 Application numérique. Il faut estimer $C_{x}$ et $S$, que l'énoncé ne donne pas.
 • Choix de $C_{x}$. Le plongeur, bras tendus et corps gainé, est bien plus proche d'un cylindre allongé
 que d'une sphère ou d'un ellipsoïde parfait : pour une taille $L = 1,75$ m et une « épaisseur »
@@ -917,7 +933,8 @@ $C_{x} = 0,35$.
 $0,6$ m de haut, avec un contour arrondi, soit $S \simeq 0,5 \times 0,6 \times 0,8 \simeq 0,3m^{2}$.
 D'où $k = \frac{1}{2} \times 1000 \times 0,35 \times 0,30 = 53$ kg $\cdot m^{-1}$ et
 
-$mg \bigl(1 - \frac{\rho}{\rho_{h}}\bigr) = 75 \times 9,81 \times \bigl(1 - \frac{1000}{1076}\bigr) = 735 \times 0,0706 = 52 N,$
+$\bigl( \bigr) \bigl( \bigr)$
+$mg 1 - \frac{\rho}{\rho_{h}} = 75 \times 9,81 \times 1 - \frac{1000}{1076} = 735 \times 0,0706 = 52 N,$
 
 $\sqrt{v \simeq 1,0 m \cdot s^{-1}}$
 $v_{lim} = \frac{52}{53} =\Rightarrow l_{im}$
@@ -944,13 +961,15 @@ proposée dans l'équation. Il est plus rapide de poser $u = exp(-2t/\tau + k_{2
 $k_{1}(1 + u)/(1 - u)$ que de dériver l'expression brute.
 **Rédaction.** La comparaison de $dv/dt = -Av^{2} + B$ avec Q27 donne immédiatement
 
-$A = \frac{k}{m}$ et $B = g \bigl(1 - \frac{\rho}{\rho_{h}}\bigr)$
+$\bigl( \bigr)$
+$A = \frac{k}{m}$ et $B = g 1 - \frac{\rho}{\rho_{h}}$
 
-Posons $u(t) = exp(-2t/\tau + k_{2})$, de sorte que $u\dot = -\frac{2}{\tau}u$ et $v = k_{1}\frac{1 + u}{1 - u}$ (l'expression a bien un sens
+Posons $u(t) = exp(-2t/\tau + k_{2})$, de sorte que $\dot{u} = -\frac{2}{\tau}u$ et $v = k_{1}\frac{1 + u}{1 - u}$ (l'expression a bien un sens
 
 tant que $u /= 1$). Alors
 
-$\frac{dv}{dt} = k_{1} \frac{(1 - u) + (1 + u)}{(1 - u)^{2}} u\dot = \frac{2k_{1}}{(1 - u)^{2}} \times \bigl(-\frac{2u}{\tau}\bigr) = -\frac{4k_{1} u}{\tau (1 - u)^{2}},$
+$\bigl( \bigr)$
+$\frac{dv}{dt} = k_{1} \frac{(1 - u) + (1 + u)}{(1 - u)^{2}} \dot{u} = \frac{2k_{1}}{(1 - u)^{2}} \times -\frac{2u}{\tau} = -\frac{4k_{1} u}{\tau (1 - u)^{2}},$
 
 tandis que
 $-Av^{2} + B = -Ak_{1}^{2}\frac{(1 + u)^{2}}{(1 - u)^{2}} + B.$
@@ -966,7 +985,8 @@ $k_{1} = \frac{B}{A} (= v_{lim})$ et $\tau = \frac{k_{1}}{B} = \surd_{\frac{1}{A
 
 Enfin, la condition initiale $v(0) = v_{0}$ avec $u(0) = e^{k2}$ donne $v_{0}(1 - e^{k2}) = k_{1}(1 + e^{k2})$, soit
 
-$k_{2} = ln\bigl(\frac{v_{0} - k_{1}}{v_{0} + k_{1}}\bigr) = ln\Bigl(\frac{v_{0} -}{v_{0} +}\sqrt{B/A}\sqrt{B/A}\Bigr)$
+$\bigl( \bigr) \Bigl( \sqrt{B/A}\Bigr)$
+$k_{2} = ln \frac{v_{0} - k_{1}}{v_{0} + k_{1}} = ln \frac{v_{0} -}{v_{0} +}\sqrt{B/A}$
 
 qui est bien défini puisque $v_{0} > v_{lim} = k_{1}$ (le plongeur entre dans l'eau bien plus vite que sa vitesse
 limite), et négatif, donc $u(0) < 1$ : le dénominateur $1 - u$ ne s'annule jamais pour $t \geq 0$.
@@ -975,9 +995,9 @@ Valeurs numériques (avec $k = 53$ kg $\cdot m^{-1}$, $m = 75$ kg, $v_{0} = 13,9
 $0,70m^{-1}$, $B = 0,69$ m $\cdot s^{-2}$, $k_{1} = 1,0$ m $\cdot s^{-1}$, $\tau = 1,4$ s, $k_{2} = -0,14$. $\square$
 
 **Commentaire du correcteur.** L'identification $k_{1} = v_{lim}$ peut aussi s'obtenir en une ligne, par
-lvpaiagsvisélaargnifiecceàastl:iaolnleimqsuiigtenelea $t$ d $\rightarrow$ foen $k+$ ct $\infty$ i(oinl( $u$ epsr $\rightarrow$ topn $0$ oégsdaéoetinfe,csts $v$ abn $\rightarrow$ isenq $k$ u $s^{1}$ o)oliu:ltcei'oednsét,npuounmisbiqnouanetecluaornqtsur'aôensletn,ioumnleardiaesimtilaennnedudeniastpuesemsnisp $\tau$ es.pfiDanseiudexet
-
-$2$
+passage à la limite $t \rightarrow +\infty$ ( $u \rightarrow 0$ donc $v \rightarrow k_{1}$) : c'est un bon contrôle, mais il ne dispense pas de
+la vérification que la fonction proposée est bien solution, puisque la question demande aussi $\tau$. Deux
+vigilances : le signe de $k_{2}$ (il est négatif, sans quoi le dénominateur s'annulerait en un temps fini et
 la v $\surd$ itesse divergerait) et l'homogénéité, à contrôler systématiquement : $[A] = m^{-1}$, $[B] = m \cdot s^{-2}$,
 $[1/ AB] = s$.
 
@@ -1084,7 +1104,8 @@ $T_{1} - T_{2} = \int_{0}^{ee} \frac{\Phi}{\lambda_{e}S} dx = \frac{e_{e}}{\lamb
 Association. Les trois couches sont traversées par le même flux $\Phi$ et leurs écarts de température
 s'ajoutent : elles sont en série, donc
 
-$R_{peau} = \frac{1}{S} \bigl(\frac{e_{e}}{\lambda_{e}} + \frac{e_{d}}{\lambda_{d}} + \frac{e_{g}}{\lambda_{g}}\bigr)$
+$\bigl( \bigr)$
+$R$ **peau** $= \frac{1}{S} \frac{e_{e}}{\lambda_{e}} + \frac{e_{d}}{\lambda_{d}} + \frac{e_{g}}{\lambda_{g}}$
 
 Application numérique. La surface vaut $S = 0,007184 \times 75^{0,425} \times 175^{0,725} = 1,90m^{2}$, et
 
@@ -1171,7 +1192,9 @@ $R_{rad}$
 
 $\Phi_{rad}$
 
-rpFéaisgriuastlrlaeènl1ec0e(:.mQêPm3e5aeu—éceatsrctchodémmebtaienméalepiscéotrrnaiqtsuuorenetéaqeuunxivsbaéolrerinnete.(sm)A.ênmaleogfliuex:) $\Delta$; $T$ co $\leftrightarrow$ nvetcetniosinone,t $\Phi$ ra $\leftrightarrow$ yoninnteemnesnitté,so $Rn^{t}t^{h}$ e $\leftrightarrow$ n
+Figure 10: Q35 — schéma électrique équivalent. Analogie : $\Delta T \leftrightarrow$ tension, $\Phi \leftrightarrow$ intensité, $R_{th} \leftrightarrow$
+résistance. Peau et combinaison sont en série (même flux) ; convection et rayonnement sont en
+parallèle (même écart de température aux bornes).
 
 $R_{tot} = R_{peau} + R_{combi} + \frac{R_{cc} R_{rad}}{R_{cc} + R_{rad}}$ et $\Phi_{tot} = \frac{T - T_{0}}{R_{tot}}$
 
@@ -1225,7 +1248,8 @@ $\frac{dT}{dt} + \frac{T}{mcR_{tot}} = \frac{\mathcal{P}_{h}}{mc} + \frac{T_{0}}
 
 C'est bien la forme demandée, avec
 
-$\tau = mcR_{tot}$ et $\xi = \frac{\mathcal{P}_{h}}{mc} + \frac{T_{0}}{mcR_{tot}} = \frac{1}{mc} \bigl(\mathcal{P}_{h} + \frac{T_{0}}{R_{tot}}\bigr)$
+$\bigl( \bigr)$
+$\tau = mcR_{tot}$ et $\xi = \frac{\mathcal{P}_{h}}{mc} + \frac{T_{0}}{mcR_{tot}} = \frac{1}{mc} \mathcal{P}_{h} + \frac{T_{0}}{R_{tot}}$
 
 Numériquement $\tau = 75 \times 3,5 \times 10^{3} \times 7,4 \times 10^{-2} = 1,95 \times 10^{4}$ s, soit $5,4$ h. $\square$
 
@@ -1286,16 +1310,19 @@ sans ( $R_{peau}+R_{cc}$), le rayonnement étant négligé et $h$ inchangé comm
 ensuite la loi de refroidissement pour trouver l'instant où $T = 35^{\circ}$ C.
 **Rédaction.** De $T(t) = T_{\infty} + (T_{c} - T_{\infty})e^{-t/\tau}$ on tire
 
-$t_{hypo} = \tau ln\bigl(\frac{T_{c} - T_{\infty}}{T_{hypo} - T_{\infty}}\bigr) , T_{hypo} = 35,0 \circ C.$
+$\bigl( \bigr) \circ$
+$t_{hypo} = \tau ln \frac{T_{c} - T_{\infty}}{T_{hypo} - T_{\infty}} , T_{hypo} = 35,0 C.$
 
 Avec combinaison. $R_{tot} = 7,43 \times 10^{-2}$ K $\cdot W^{-1}$, $\tau = 1,95 \times 10^{4}$ s, $T_{\infty} = 34,6^{\circ}$ C :
 
-$t_{hypo} = 1,95 \times 10^{4} \times ln\bigl(\frac{37,0 - 34,6}{35,0 - 34,6}\bigr) = 1,95 \times 10^{4} \times ln(6,0) = 3,4 \times 10^{4} s =\Rightarrow t_{hypo} \simeq 9,5 h$
+$4 \bigl( \bigr) 4 4$
+$t_{hypo} = 1,95 \times 10 \times ln \frac{37,0 - 34,6}{35,0 - 34,6} = 1,95 \times 10 \times ln(6,0) = 3,4 \times 10 s =\Rightarrow t_{hypo} \simeq 9,5 h$
 
 Sans combinaison. $R_{tot}^{\prime} = R_{peau} + R_{cc} = 3,0 \times 10^{-2} + 1,2 \times 10^{-3} = 3,13 \times 10^{-2}$ K $\cdot W^{-1}$, d'où
 $\tau^{\prime} = mcR_{tot}^{\prime} = 8,2 \times 10^{3}$ s $= 2,3$ h et $T_{\infty}^{\prime} = 16,0 + 3,13 \times 10^{-2} \times 250 = 23,8^{\circ}$ C :
 
-$t_{hypo}^{\prime} = 8,2 \times 10^{3} \times ln\bigl(\frac{37,0 - 23,8}{35,0 - 23,8}\bigr) = 8,2 \times 10^{3} \times ln(1,18) = 1,4 \times 10^{3} s =\Rightarrow t_{hypo}^{\prime} \simeq 23 min$
+$\prime 3 \bigl( \bigr) 3 3 \prime$
+$t_{hypo} = 8,2 \times 10 \times ln \frac{37,0 - 23,8}{35,0 - 23,8} = 8,2 \times 10 \times ln(1,18) = 1,4 \times 10 s =\Rightarrow t_{hypo} \simeq 23 min$
 
 Conclusion. Le champion nage le marathon en « un peu plus de deux heures » :
 • avec combinaison, l'hypothermie surviendrait au bout de $9,5$ h, soit plus de quatre fois la durée

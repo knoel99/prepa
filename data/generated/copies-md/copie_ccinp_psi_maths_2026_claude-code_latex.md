@@ -35,8 +35,9 @@ ce qui supprime la seule vraie difficulté. Q15–Q20 (unicité) forme une chaî
 consomme la précédente, et Q18 est le verrou du sujet — c'est là que l'encadrement de Q17 se
 transforme en limite.
 — **Problème (Q21–Q43)**. La partie I est calculatoire et concrète en dimension $3$. La partie II
-elp'séotnuolranlacbésro(iqrméucmeuetrerdecinhrcneeciqtseuu,erQ $q$ (4Qe1n3 $\rightarrow$ 5QQf4a40b2,rripqeonuuverolilaaàbsQua3rsj6ee)ce.tniLvQait4ép3,a)ertstoiQen4tI3IdIersercéioninlslvteeruastvcietticotQnosu3,t6p.:aLsQeds3e7isn $\rightarrow$ sduiQcga3gt8eis $\rightarrow$ otniQosnd4s0e.
-
+est la brique technique (Q35 fabrique la base). La partie III réinvestit tout : Q37 $\rightarrow$ Q38 $\rightarrow$ Q40
+pour la somme directe, Q41 $\rightarrow$ Q42 pour la surjectivité, et Q43 recolle avec Q36. Les indications de
+l'énoncé (récurrence sur $q$ en Q40, renvoi à Q36 en Q43) sont des instructions, pas des suggestions.
 — **Deux réflexes transverses**. Un sous-espace de la forme $kerQ(u)$ ou $imQ(u)$ est toujours stable
 par $u$ (les polynômes en $u$ commutent) : cet argument sert en Q22, Q40, Q42 et Q43. Et une
 famille libre de cardinal égal à la dimension est une base : cet argument sert en Q23, Q34, Q37
@@ -99,7 +100,9 @@ $\square$
 
 Conséquence utile pour la suite. En divisant par $k!$ et en posant $m = n - k$ :
 
-$\forall k \in \mathbb{N}, \forall x \in] - 1,1[, \sum_{m=0}^{+\infty}\bigl(mk+ k\bigr)x^{m} = \frac{1}{(1 - x)^{k+1}}.$ ( $\star$)
+$\forall k \in \mathbb{N}, \forall x \in] - 1,1[, \sum_{m=0}^{+\infty} x = \frac{1}{(1 - x)^{k+1}}.$ ( $\star$)
+$\bigl(m + k\bigr) m$
+$k$
 
 **Commentaire du correcteur.** La justification attendue est nommée : dérivation terme à terme
 d'une série entière sur l'intervalle ouvert de convergence. Invoquer un théorème de dérivation de
@@ -133,19 +136,23 @@ aussi que $p /= 0$ et $p /= 1$ garantissent $P(X = n) > 0$ pour tout $n$ : ce po
 **Stratégie.** Conditionnellement à $\{X = n\}$, le joueur 2 effectue $n$ lancers indépendants de même
 paramètre $p$; $Y$ compte les succès, donc suit la loi binomiale $\mathcal{B}(n,p)$.
 **Rédaction.** Soit $n \in \mathbb{N}^{\ast}$. On a $P(X = n) = p(1 - p)^{n-1} > 0$, la probabilité conditionnelle
-$P$ i $p$ n. $($ d $\cdot$ Lépe $\vert$ e $X$ nnodm $=$ anbt $n$ rse$)$ e $Y$ ensttrdedeeouPnxcileebtioedbneteldanéusfiusniiteees.tdSedasocnlhacannclteer $\{$ ns $X$ odmu $=$ bjore $n$ u $\}$ edu,erle1su,jocccuhèeasucurdna2ndesoffnuenncatnusctehPeéximlaeacatvdeemeceBlnaetrpn $n$ rooublalalnibciàelirts $n$ é,
-
+$P(\cdot \vert X = n)$ est donc bien définie. Sachant $\{X = n\}$, le joueur 2 effectue exactement $n$ lancers,
+indépendants entre eux et de la suite des lancers du joueur 1, chacun donnant Pile avec la probabilité
+$p$. Le nombre $Y$ de Pile obtenus est donc le nombre de succès dans un schéma de Bernoulli à $n$
 répétitions : la loi conditionnelle de $Y$ sachant $\{X = n\}$ est la loi binomiale $\mathcal{B}(n,p)$. En particulier
 $Y$ ne peut dépasser $n$. Ainsi, pour $k \in \mathbb{N}$ :
 
-$P(Y = k \vert X = n) = \left\{\bigl(nk\bigr)p^{k}(1 - p)^{n-k}$ si $0 \leqslant k \leqslant n,$
-
+$\bigl(n\bigr) k n_{-k}$
+$\left\{ p (1 - p)$ si $0 \leqslant k \leqslant n,$
+$P(Y = k \vert X = n) = k$
 $\left\{0$ si $k > n.$
 
 $\square$
 
 **Commentaire du correcteur.** Il faut traiter le cas $k > n$ : c'est lui qui, en **Q7**, fera démarrer
-l $k$ dae $>$ ssol $n$ ma,nmàceecrosànd $n$ dui $=$ tjioo $k$ nu.eduOernl2epdleaiuristes.deU'lan'ihleylejpuuorststhifiuècnsaeifitcieorrunlcepisauldreeemiumxepnllitigccniateelsc.uelnataodiroeptsaannts mlaecnotniovnennteiroln'in $\bigl(d^{n k}\bigr)$ ép $=$ en $0$ dpanoucer
+la somme à $n = k$. On peut d'ailleurs unifier les deux lignes en adoptant la convention $\bigl(_{k}^{n}\bigr) = 0$ pour
+$k > n$, à condition de le dire. Une justification purement calculatoire sans mentionner l'indépendance
+des lancers du joueur 2 laisse l'hypothèse cruciale implicite.
 
 **Question 5**
 
@@ -170,8 +177,8 @@ prend pas la valeur $0$.
 
 **Stratégie.** On applique **Q5** avec $k = 0$ : la probabilité conditionnelle vaut $(1 - p)^{n}$, et la série
 obtenue est géométrique de raison $(1 - p)^{2} \in]0,1[$.
-Don **R** c, **é** p **d** a **a** r **ctQio5n**, **.** Pour $n \in \mathbb{N}^{\ast}$, **Q4** avec $k = 0$ donne $P(Y = 0 \vert X = n) = \bigl(_{0}^{n}\bigr)p^{0}(1 - p)^{n} = (1 - p)^{n}$.
-
+**Rédaction.** Pour $n \in \mathbb{N}^{\ast}$, **Q4** avec $k = 0$ donne $P(Y = 0 \vert X = n) = \bigl(_{0}^{n}\bigr)p^{0}(1 - p)^{n} = (1 - p)^{n}$.
+Donc, par **Q5**,
 $P(Y = 0) = \sum_{n=1}^{+\infty}(1 - p)^{n} p(1 - p)^{n-1} = \frac{p}{1 - p} \sum_{n=1}^{+\infty}\bigl((1 - p)^{2}\bigr)^{n}.$
 
 Comme $p \in]0,1[$, on a $1 - p \in]0,1[$ donc $q := (1 - p)^{2} \in]0,1[$ : la série géométrique converge et
@@ -183,8 +190,8 @@ $\square$
 
 **Commentaire du correcteur.** La simplification $1 - (1 - p)^{2} = p(2 - p)$ est le pivot de tout
 l'exercice : elle réapparaît à la puissance $k + 1$ en **Q7**. La division par $1 - p$ est licite car $p /= 1$;
-c $P$'e $($ s $Y$ t l $=$ e g $0$ e$)$ n $\rightarrow$ re $0$ de(lperjéocuaeuutrio1nsq'aurerêl'toenaduopitreemxpielirciltaenrc.eCroenttlreôljeoudeeucro2héorbetniceentimPmileédpiraetsq: upeousûrr $p$ em $\rightarrow$ en $1t^{-}$),,
-
+c'est le genre de précaution que l'on doit expliciter. Contrôle de cohérence immédiat : pour $p \rightarrow 1^{-}$,
+$P(Y = 0) \rightarrow 0$ (le joueur 1 s'arrête au premier lancer et le joueur 2 obtient Pile presque sûrement),
 et pour $p \rightarrow 0^{+}$, $P(Y = 0) \rightarrow 1/2$.
 
 **Question 7**
@@ -194,11 +201,16 @@ d'indice $m = n - k$, c'est exactement la relation $(\star)$ déduite de **Q2**,
 
 **Rédaction.** Soit $k \in \mathbb{N}^{\ast}$. D'après **Q4**, les termes d'indice $n < k$ sont nuls; d'après **Q5**,
 
-$P(Y = k) = \sum_{n=k}^{+\infty} \bigl(nk\bigr)p^{k}(1 - p)^{n-k} \times p(1 - p)^{n-1} = p\sum_{n=k}^{k+1}^{+\infty} \bigl(nk\bigr)(1 - p)^{2n-k-1}.$
+$\bigl(n\bigr) k n_{-k} n_{-1} +^{\infty} \bigl(n\bigr) 2_{n-k-1}$
+$P(Y = k) = \sum_{n=k}^{+\infty} p (1 - p) \times p(1 - p) = p\sum_{n=k}^{k+1} (1 - p) .$
+
+$k k$
 
 Posons $m = n - k$, de sorte que $n = m + k$ et $2n - k - 1 = 2m + k - 1$ :
 
-$P(Y = k) = p^{k+1}(1 - p)\sum_{m=0}^{k-1}^{+\infty}\bigl(mk+ k\bigr)\bigl((1 - p)^{2}\bigr)^{m}.$
+$k_{+1} +^{\infty} \bigl(m + k\bigr)\bigl( 2\bigr)m$
+$P(Y = k) = p (1 - p)\sum_{m=0}^{k-1} (1 - p) .$
+$k$
 
 Le réel $x = (1-p)^{2}$ appartient à $]0,1[\subset]-1,1[$, donc $(\star)$ s'applique : $\sum_{m\geqslant0} \bigl(_{k}^{m+k}\bigr)x^{m} = \frac{1}{(1 - x)^{k+1}}$.
 
@@ -210,14 +222,16 @@ $\square$
 
 Contrôle. On vérifie que l'on a bien décrit une loi de probabilité :
 
-$\sum_{k=0}^{+\infty}P(Y = k) = \frac{1 - p}{2 - p} + \frac{1}{(2 - p)^{2}} \sum_{k=1}^{+\infty}\bigl(\frac{1 - p}{2 - p}\bigr)^{k-1} = \frac{1 - p}{2 - p} + \frac{1}{(2 - p)^{2}} \cdot \frac{1}{1 -}_{\frac{1-p}{2-p}} = \frac{1 - p}{2 - p} + \frac{1}{2 - p} = 1,$
+$\sum_{k=0}^{+\infty}P(Y = k) = \frac{1 - p}{2 - p} + \frac{1}{(2 - p)^{2}} \sum_{k=1}^{+\infty} \frac{1 - p}{2 - p} = \frac{1 - p}{2 - p} + \frac{1}{(2 - p)^{2}} \cdot \frac{1}{1 -} = \frac{1 - p}{2 - p} + \frac{1}{2 - p} = 1,$
+$\bigl( \bigr)^{k-1}$
+$\frac{1-p}{2-p}$
 
 car $1 - \frac{1-p}{2-p} = \frac{1}{2-p}$ et $\frac{1-p}{2-p} \in]0,1[$.
 
 **Commentaire du correcteur.** C'est la question terminale et la seule qui utilise les préliminaires : il faut citer Q2 explicitement et vérifier son hypothèse $x \in] - 1,1[$, ce qui suppose de
 remarquer que $(1 - p)^{2} < 1$. Trois écueils de calcul : oublier que la somme démarre à $n = k$ (les
-binomiaux $\bigl(_{k}^{n}\bigr)$ sont n $\bigl(u_{n}$ l $\bigr)$ s avant); se tromper sur l'exposant $2n - k - 1$ en additionnant $(n - k)$ et
-$(n-1)$; et confondre $k$ avec $\frac{n!}{(n-k)!}$, qui diffèrent du facteur $k!$ — c'est justement ce $k!$ qui disparaît
+binomiaux $\bigl(_{k}^{n}\bigr)$ sont nuls avant); se tromper sur l'exposant $2n - k - 1$ en additionnant $(n - k)$ et
+$(n-1)$; et confondre $\bigl(_{k}^{n}\bigr)$ avec $\frac{n!}{(n-k)!}$, qui diffèrent du facteur $k!$ — c'est justement ce $k!$ qui disparaît
 entre **Q2** et $(\star)$. Enfin, la formule n'est valable que pour $k \geqslant 1$ : en $k = 0$ elle donnerait $\frac{1}{(1-p)(2-p)}$,
 en contradiction avec **Q6**. Le cas $k = 0$ est bien un cas à part, l'énoncé le sépare pour cette raison.
 
@@ -256,11 +270,11 @@ l'intervalle. On étudie les deux bords séparément, par comparaison aux intég
 **Rédaction.** Soit $x > 0$ et $h_{x} : t \mapsto t^{x-1}e^{-t} = e^{(x-1)lnt}e^{-t}$. La fonction $h_{x}$ est continue et
 strictement positive sur $\mathbb{R}_{+}^{\ast}$.
 
-Au voisinage de $0$. Comme $e^{-t} \rightarrow 1$, on a $h_{x}(t) t_{\rightarrow}\sim_{0^{+}} t^{x-1} = \frac{1}{t^{1-x}}$. Les deux fonctions étant
-
+Au voisinage de $0$. Comme $e^{-t} \rightarrow 1$, on a $h_{x}(t) \sim_{+} t^{x-1} = \frac{1}{t^{1-x}}$. Les deux fonctions étant
+$t\rightarrow0$
 positives, l'intégrabilité de $h_{x}$ sur $]0,1]$ équivaut à celle de $t \mapsto t^{-(1-x)}$, c'est-à-dire à $1 - x < 1$, soit
-$x > 0$ : vraie par hypothèse. $2 x_{+1} -_{t} \bigl( \bigr)$
-Au voisinage de $+\infty$. Par croissance comparée, $t h_{x}(t) = t e -_{t}-_{\rightarrow}-_{+}-_{\infty}\rightarrow 0$, donc $h_{x}(t) = o \frac{1}{t^{2}}$ .
+$x > 0$ : vraie par hypothèse.
+Au voisinage de $+\infty$. Par croissance comparée, $t^{2}h_{x}(t) = t^{x+1}e^{-t} -_{t}-_{\rightarrow}-_{+}-_{\infty}\rightarrow 0$, donc $h_{x}(t) = o\bigl(\frac{1}{t^{2}}\bigr)$.
 
 Comme $t \mapsto 1/t^{2}$ est intégrable sur $[1,+\infty[$ et que $h_{x} \geqslant 0$, $h_{x}$ est intégrable sur $[1,+\infty[$.
 Par recollement, $h_{x}$ est intégrable sur $\mathbb{R}_{+}^{\ast}$ : $\Gamma(x)$ est bien définie.
@@ -280,15 +294,16 @@ un segment $\Rightarrow$ fonction nulle ».
 
 **Question 9**
 
-$A \rightarrow$ **St** $+$ **r** $\infty$ **até**: **g** l **i** e **e** s**.** dIenutéxgirnattéiognrapleasrepnarjetiuescosnuvreurngesnetgmd'eanptrè $[$ s $\epsilon,$ **Q** $A$ **8**$] \subset$ (a $\mathbb{R}$ p $p_{+}^{\ast}$ l,iqpuuéies epnas $x$ saegteeànl $x$ a $+$ lim $1$ i)t.e $\epsilon \rightarrow 0^{+}$,
-
+**Stratégie.** Intégration par parties sur un segment $[\epsilon,A] \subset \mathbb{R}_{+}^{\ast}$, puis passage à la limite $\epsilon \rightarrow 0^{+}$,
+$A \rightarrow +\infty$ : les deux intégrales en jeu convergent d'après **Q8** (appliquée en $x$ et en $x + 1$).
 **Rédaction.** Soit $x > 0$. Les fonctions $t \mapsto t^{x}$ et $t \mapsto -e^{-t}$ sont de classe $\mathcal{C}^{1}$ sur $\mathbb{R}_{+}^{\ast}$. Pour
 $0 < \epsilon < A$, l'intégration par parties sur le segment $[\epsilon,A]$ donne
 
-$\int_{\epsilon}^{A} t^{x}e^{-t} dt = \Bigl[-t^{x}e^{-t}\Bigr]_{\epsilon}^{A} + x\int_{\epsilon}^{A} t^{x-1}e^{-t} dt = -A^{x}e^{-A} + \epsilon^{x}e^{-\epsilon} + x\int_{\epsilon}^{A} t^{x-1}e^{-t} dt.$
+$\int_{\epsilon}^{A} t e dt = -t e \epsilon + x\int_{\epsilon}^{A} t e dt = -A e + \epsilon e + x\int_{\epsilon}^{A} t e dt.$
+$x -_{t} \Bigl[ x -_{t}\Bigr]^{A} x_{-1} -_{t} x -_{A} x -_{\epsilon} x_{-1} -_{t}$
 
-Or $\epsilon^{x}e^{-\epsilon} -_{\epsilon}-_{\rightarrow}-_{0}-\rightarrow_{+} 0$ car $x > 0$, et $A^{x}e^{-A} -_{A}-_{\rightarrow}--_{+}-_{\infty}\rightarrow 0$ par croissance comparée. Enfin, d'après **Q8**
-
+Or $\epsilon^{x}e^{-\epsilon} ----\rightarrow_{+} 0$ car $x > 0$, et $A^{x}e^{-A} -_{A}-_{\rightarrow}--_{+}-_{\infty}\rightarrow 0$ par croissance comparée. Enfin, d'après **Q8**
+$\epsilon\rightarrow0$
 appliquée à $x + 1 > 0$ et à $x > 0$, les deux intégrales $\int_{\epsilon}^{A} t^{x}e^{-t}dt$ et $\int_{\epsilon}^{A} t^{x-1}e^{-t}dt$ admettent des
 
 limites finies, égales respectivement à $\Gamma(x + 1)$ et $\Gamma(x)$. En passant à la limite :
@@ -332,16 +347,17 @@ n'admet au plus qu'un point de discontinuité, $t = 1$, où elle admet des limit
 à droite ( $e^{-1}$). Elle est de plus positive.
 Intégrabilité sur $]0,1]$. Ici $\psi_{k}(t) = \vert lnt\vert^{k} t^{a-1}$. Comme $0 < a < 1$, posons $s = 1- \frac{a}{2} \in]\frac{1}{2},1[$. Alors
 
-$t^{s}\psi_{k}(t) = \vert lnt\vert^{k} t^{a-1+1-\frac{a}{2}} = \vert lnt\vert^{k} t^{a/2} -_{t\rightarrow}--_{0}\rightarrow_{+} 0$
+$t^{s}\psi_{k}(t) = \vert lnt\vert^{k} t^{a-1+1-\frac{a}{2}} = \vert lnt\vert^{k} t^{a/2} ---\rightarrow_{+} 0$
+$t\rightarrow0$
 
-pinatrégcrraobislseasnucre$]$ c $0$ o$,$ m $1]$ p(aRréieem(a $a$ n$/2$ n) $>$, d $0$ o)n.cD $\psi$ oncl'e $\psi s_{k}$ t $($ a $t)$ us $=$ si $o$ ( $\bigl($ fo $\frac{1}{t^{s}}$ n $\bigr)$ cteinon $0s^{+}$ p,oasviteicve $s$ s) $<$. $1$ : la fonction $t \mapsto t^{-s}$ est
-
-$k$
+par croissance comparée ( $a/2 > 0$). Donc $\psi_{k}(t) = o\bigl(\frac{1}{t^{s}}\bigr)$ en $0^{+}$, avec $s < 1$ : la fonction $t \mapsto t^{-s}$ est
+intégrable sur $]0,1]$ (Riemann), donc $\psi_{k}$ l'est aussi (fonctions positives).
 Intégrabilité sur $[1,+\infty[$. Ici $\psi_{k}(t) = (lnt)^{k} t^{b-1}e^{-t}$ et
 
 $t^{2}\psi_{k}(t) = (lnt)^{k} t^{b+1}e^{-t} -_{t}-_{\rightarrow}-_{+}-_{\infty}\rightarrow 0$
 
-apuasrsic.roissance comparée. Donc $\psi_{k}(t) = o\bigl(\frac{1}{t^{2}}\bigr)$, et $t \mapsto 1/t^{2}$ étant intégrable sur $[1,+\infty[$, $\psi_{k}$ l'est
+par croissance comparée. Donc $\psi_{k}(t) = o\bigl(\frac{1}{t^{2}}\bigr)$, et $t \mapsto 1/t^{2}$ étant intégrable sur $[1,+\infty[$, $\psi_{k}$ l'est
+aussi.
 
 Par recollement :
 pour $k \in \{0,1,2\}, \psi_{k}$ est intégrable sur $\mathbb{R}_{+}^{\ast}.$
@@ -349,8 +365,8 @@ pour $k \in \{0,1,2\}, \psi_{k}$ est intégrable sur $\mathbb{R}_{+}^{\ast}.$
 $\square$
 
 **Commentaire du correcteur.** On ne peut pas se contenter de $\psi_{k}(t) \sim t^{a-1}$ en $0$ : le facteur
-$\vert$ l' $l$ a $n$ b $t$ s $\vert o^{k}$ rbn'eers,tdp'oaùs lbeocrhnoéixetdf'auint dexivpeorsgaenrtl' $s$ éqsutrivicatleemnte.nItl cfaoumtp«rispaeynetrre» $1$ u$-$ ne $a$ peett $1$ it.eLpeucihssoainxc $s$ e $=$ de $1t-$ p $a$ o$/$ u $2$ r
-
+$\vert lnt\vert^{k}$ n'est pas borné et fait diverger l'équivalent. Il faut « payer » une petite puissance de $t$ pour
+l'absorber, d'où le choix d'un exposant $s$ strictement compris entre $1 - a$ et $1$. Le choix $s = 1 - a/2$
 est le plus simple; $s = (2 - a)/2$ en est une écriture équivalente. Noter enfin que $\varphi = \psi_{0}$ n'est pas
 continue en $1$ : dire « continue » serait faux, il faut dire « continue par morceaux ».
 
@@ -367,9 +383,10 @@ $\Gamma(x) = \int_{\mathbb{R}_{+}}\ast F(x,t)dt$. Vérifions les hypothèses.
 $\frac{\partial F}{\partial x}(x,t) = lnt \cdot t^{x-1}e^{-t}, \frac{\partial^{2}F}{\partial x^{2}}(x,t) = (lnt)^{2} t^{x-1}e^{-t}.$
 
 — Pour tout $x \in \mathbb{R}_{+}^{\ast}$, les fonctions $t \mapsto \frac{\partial^{j}F}{\partial x^{j}}(x,t)$, $j \in \{0,1,2\}$, sont continues sur $\mathbb{R}_{+}^{\ast}$, donc continues
-— p **D** $0$ a **o** $<$ r **m** m $a$ **in** o $<$ **a** r **t** c $1$ **i** e **o** a $<$ **n** u**.** x $b$ S.eotit $[c[,cd,d] ]\subset$ u $[$ n $a,$ s $b$ e$]$ g.mPoenutr d $(x$ e$,\mathbb{R}t)_{+}^{\ast}\in$. $[$ P $c$ o$,d$ so$]$ n $\times$ s $\mathbb{R}a_{\ast}=$ et $mjin\in\bigl(c\{,0\frac{1}{2},\bigr)1,$ e $2$ t $\}$, $b$ la $=$ q $m$ ue $a$ s $x$ t $($ io $d$ n$,2$ **Q**$)$ **1**: **0** ondoanbnieen
+par morceaux.
+— **Domination.** Soit $[c,d]$ un segment de $\mathbb{R}_{+}^{\ast}$. Posons $a = min\bigl(c, \frac{1}{2}\bigr)$ et $b = max(d,2)$ : on a bien
+$0 < a < 1 < b$ et $[c,d] \subset [a,b]$. Pour $(x,t) \in [c,d] \times \mathbb{R}_{+}^{\ast}$ et $j \in \{0,1,2\}$, la question **Q10** donne
 
-$+$
 $\vert\frac{\partial^{j}F}{\partial x^{j}}(x,t)\vert = \vert lnt\vert^{j} t^{x-1}e^{-t} \leqslant \vert lnt\vert^{j}\varphi(t) = \psi_{j}(t),$
 
 et $\psi_{j}$ est intégrable sur $\mathbb{R}_{+}^{\ast}$ d'après **Q11**, indépendamment de $x$. En particulier, pour $j \in \{0,1\}$,
@@ -419,8 +436,8 @@ aussi ce qui légitime l'application de Cauchy–Schwarz en **Q14**.
 
 **Stratégie.** On fabrique deux fonctions $u,v$ continues sur un segment $[\alpha,\beta] \subset \mathbb{R}_{+}^{\ast}$ dont les trois
 produits scalaires sont les intégrales tronquées de $\Gamma$, $\Gamma^{\prime}$ et $\Gamma^{\prime\prime}$. Cauchy–Schwarz sur $[\alpha,\beta]$, puis passage
-à la limite $\alpha \rightarrow 0^{+}$, $\beta \rightarrow +\infty$. La convexit $é_{\ast}$ de $ln\circ\Gamma$ s'en déduit par le signe de sa dérivée seconde.
-**Rédaction.** (a) L'inégalité. Soit $x \in \mathbb{R}_{+}$ fixé. Pour $0 < \alpha < \beta$, posons, pour $t \in [\alpha,\beta]$,
+à la limite $\alpha \rightarrow 0^{+}$, $\beta \rightarrow +\infty$. La convexité de $ln\circ\Gamma$ s'en déduit par le signe de sa dérivée seconde.
+**Rédaction.** (a) L'inégalité. Soit $x \in \mathbb{R}_{+}^{\ast}$ fixé. Pour $0 < \alpha < \beta$, posons, pour $t \in [\alpha,\beta]$,
 
 $u(t) = t^{\frac{x-1}{2}}e^{-t/2}, v(t) = lnt \cdot t^{\frac{x-1}{2}}e^{-t/2}.$
 
@@ -429,9 +446,11 @@ On calcule
 
 $\langle u,u\rangle = \int_{\alpha}^{\beta} t^{x-1}e^{-t}dt, \langle u,v\rangle = \int_{\alpha}^{\beta} lnt t^{x-1}e^{-t}dt, \langle v,v\rangle = \int_{\alpha}^{\beta}(lnt)^{2}t^{x-1}e^{-t}dt.$
 
-D $\langle u$'$,$ a $v$ p $\rangle r_{2}$ ès $\leqslant$ **Q** $\langle u$ **1**$,$ **3** $u$, $\rangle\left\langle v\cdot,,\cdot v\rangle\rangle$,essotitun produit scalaire sur $\mathcal{C}^{0}([\alpha,\beta])$; l'inégalité de Cauchy–Schwarz donne
+D'après **Q13**, $\left\langle\cdot,\cdot\rangle$ est un produit scalaire sur $\mathcal{C}^{0}([\alpha,\beta])$; l'inégalité de Cauchy–Schwarz donne
+$\langle u,v\rangle^{2} \leqslant \langle u,u\rangle v,v\rangle$, soit
 
-$\bigl(\int_{\alpha}^{\beta} lnt t^{x-1}e^{-t}dt\bigr)^{2} \leqslant \bigl(\int_{\alpha}^{\beta} t^{x-1}e^{-t}dt\bigr)\bigl(\int_{\alpha}^{\beta}(lnt)^{2}t^{x-1}e^{-t}dt\bigr).$
+$\bigl( x_{-1} -_{t} \bigr)^{2} \bigl( x_{-1} -_{t} \bigr)\bigl( 2 x_{-1} -_{t} \bigr)$
+$\int_{\alpha}^{\beta} lnt t e dt \leqslant \int_{\alpha}^{\beta} t e dt \int_{\alpha}^{\beta}(lnt) t e dt .$
 
 Prenons $\alpha = 1/m$ et $\beta = m$, puis faisons tendre $m$ vers $+\infty$. Les trois intégrandes sont intégrables
 sur $\mathbb{R}_{+}^{\ast}$ ( **Q8** et **Q11**– **Q12**, la domination par $\psi_{1}$ et $\psi_{2}$ garantissant la convergence), donc les trois
@@ -455,8 +474,8 @@ $G(z) - G(x) = \int_{x}^{z} G^{\prime}(t)dt \leqslant (z - x)G^{\prime}(z), G(y)
 
 Par conséquent
 
-$\lambda G(x) + (1 - \lambda)G(y) - G(z) = -\lambda\bigl(G(z) - G_{\prime}(x)\bigr) + (1 - \lambda)\bigl(G(y) -_{\prime} G(z)\bigr)$
-$\geqslant -\lambda(z - x)G (z) + (1 - \lambda)(y - z)G (z)$
+$\lambda G(x) + (1 - \lambda)G(y) - G(z) = -\lambda\bigl(G(z) - G(x)\bigr) + (1 - \lambda)\bigl(G(y) - G(z)\bigr)$
+$\geqslant -\lambda(z - x)G^{\prime}(z) + (1 - \lambda)(y - z)G^{\prime}(z)$
 $= G^{\prime}(z)\bigl[-\lambda(1 - \lambda)(y - x) + (1 - \lambda)\lambda(y - x)\bigr] = 0.$
 
 Donc $G(\lambda x + (1 - \lambda)y) \leqslant \lambda G(x) + (1 - \lambda)G(y)$; les cas $\lambda = 0$, $\lambda = 1$ et $x = y$ étant triviaux, $G$ est
@@ -468,8 +487,9 @@ $\Gamma$ vérifie $(S).$
 $\square$
 
 **Commentaire du correcteur.** Trois points de rigueur. Primo, Cauchy–Schwarz ne s'applique
-qaimvuo'pàioruscénopnpasrtrorldu'éuitnitounsnccapélraeoindreu **Q**,itd **1** os **3** cn.acSlaesicururenusdunor,suelegnmpeaessnpstaacg:eeodnàelnafeolnpimcetuiitotenpscaoisnntsl'éeégrcvrraeirbleleesdsiirn—eécgtdae'lmoitùeénsletladsruégtreos$]$ u $0$ sr$,$ e $+$ pua $\infty$ lerm $\left[\alpha$ sean$,$ n $\beta$ ts;$]$
-
+qu'à un produit scalaire, donc sur un segment : on ne peut pas l'écrire directement sur $]0,+\infty\left[$ sans
+avoir construit un produit scalaire sur un espace de fonctions intégrables — d'où le détour par $\alpha,\beta]$
+imposé par l'énoncé en **Q13**. Secundo, le passage à la limite conserve les inégalités larges seulement;
 c'est bien ce qui est demandé. Tertio, l'implication « $G^{\prime\prime} \geqslant 0 \Rightarrow G$ convexe » n'appartient pas au
 programme PSI : l'utiliser sans la démontrer serait employer un résultat hors programme sur un point
 pivot. La démonstration ci-dessus n'utilise que la croissance de $G^{\prime}$ et la croissance de l'intégrale.
@@ -485,7 +505,8 @@ $x(x + 1)\cdot\cdot\cdot(x + n - 1)f(x)$ », le produit $x(x + 1)\cdot\cdot\cdot
 $n = 0$.
 Initialisation. $\mathcal{P}(0)$ s'écrit $f(x) = 1 \cdot f(x)$ : vraie.
 Hérédité. Soit $n \in \mathbb{N}$ tel que $\mathcal{P}(n)$ soit vraie. Le réel $y = x + n$ est strictement positif, donc $(S)$
-d $1)$ o $f$ n $($ n $x$ e$)f=(yx+(x1+) =1)y\cdot\cdot f\cdot\left(yx)$, $+$ c' $n$ e$)$ s $f$ t- $($ à $x$-$)$ d,irseoi $f$ t $(\mathcal{P}x(+nn++1)1$.$) = (x + n)f(x + n) = (x + n)x(x + 1)\cdot\cdot\cdot(x + n -$
+donne $f(y + 1) = y f\left(y)$, c'est-à-dire $f(x + n + 1) = (x + n)f(x + n) = (x + n)x(x + 1)\cdot\cdot\cdot(x + n -$
+$1)f(x) = x(x + 1)\cdot\cdot\cdot x + n)f(x)$, soit $\mathcal{P}(n + 1)$.
 
 Ainsi
 $\forall x \in \mathbb{R}_{+}^{\ast}, \forall n \in \mathbb{N}, f(x + n) = x(x + 1)\cdot\cdot\cdot(x + n - 1)f(x).$
@@ -519,7 +540,8 @@ $\square$
 
 **Commentaire du correcteur.** Le seul risque est un décalage d'indice : c'est bien $\mathcal{P}(n + 1)$ de
 **Q15** qu'il faut invoquer, et le produit compte $n + 1$ facteurs, de $x$ à $x + n$. La stricte positivité de
-p $f$ a,squuineauétvoirdiesenclee glorgaaturiitthem. e, fait partie de l'énoncé de $(S)$ ( $f : \mathbb{R}_{+}^{\ast} \rightarrow \mathbb{R}_{+}^{\ast}$) : il faut la citer, ce n'est
+$f$, qui autorise le logarithme, fait partie de l'énoncé de $(S)$ ( $f : \mathbb{R}_{+}^{\ast} \rightarrow \mathbb{R}_{+}^{\ast}$) : il faut la citer, ce n'est
+pas une évidence gratuite.
 
 **Question 17**
 
@@ -573,19 +595,24 @@ inégalité devenant une égalité.
 
 **Stratégie.** On explicite les trois membres de **Q17** grâce à **Q15** et **Q16** : l'encadrement devient
 $lnu_{n}(x) \leqslant g(x) \leqslant lnu_{n}(x) + xln(1 + 1/n)$, où $u_{n}(x)$ est la quantité de l'énoncé. Le théorème
-d'encadrement, puis la continuité de l'ex $p_{\ast}$ onentielle, concluent. $\bigl( \bigr)$
-$g(n$ **R** $+$ **é** $2$ **d**$)$ **a** $=$ **ct** $l$ **i** $n$ **o** $\bigl($ **n** $($**.** $n$ S $+$ oi $1$ e$)$ n$!$ t $\bigr)$, $x$ d $\in$'o$]$ ù $0,1]$ et $n \in \mathbb{N}$ . D'après **Q15**, $g(n) = ln (n - 1)!$ , $g(n + 1) = ln(n!)$ et
+d'encadrement, puis la continuité de l'exponentielle, concluent.
+**Rédaction.** Soient $x \in]0,1]$ et $n \in \mathbb{N}^{\ast}$. D'après **Q15**, $g(n) = ln\bigl((n - 1)!\bigr)$, $g(n + 1) = ln(n!)$ et
+$g(n + 2) = ln\bigl((n + 1)!\bigr)$, d'où
 
 $g(n + 1) - g(n) = ln \frac{n!}{(n - 1)!} = lnn, g(n + 2) - g(n + 1) = ln \frac{(n + 1)!}{n!} = ln(n + 1).$
 
-D **Q**' **1** a **7** p,rèmsu **Q** lt **1** ip **6** l,ié $g($ p $x$ ar $+xn>+01$,$)$ d$-$ ev $g$ ie $($ n $n$ t $+$ do $1$ n$)$ c $= g(x) + ln\bigl(x(x + 1)\cdot\cdot\cdot(x + n)\bigr) - ln(n!)$. L'encadrement de
+D'après **Q16**, $g(x + n + 1) - g(n + 1) = g(x) + ln\bigl(x(x + 1)\cdot\cdot\cdot(x + n)\bigr) - ln(n!)$. L'encadrement de
+**Q17**, multiplié par $x > 0$, devient donc
 
-$xlnn \leqslant g(x) + ln\bigl(\frac{x(x + 1)\cdot\cdot\cdot(x + n)}{n!}\bigr) \leqslant xln(n + 1).$
+$\bigl( \bigr)$
+$xlnn \leqslant g(x) + ln \frac{x(x + 1)\cdot\cdot\cdot(x + n)}{n!} \leqslant xln(n + 1).$
 
-Posons $\bigl( \bigr)$
+Posons
 $u_{n}(x) = \frac{n^{x} n!}{x(x + 1)\cdot\cdot\cdot(x + n)} > 0,$ de sorte que $lnu_{n}(x) = xlnn - ln \frac{x(x + 1)\cdot\cdot\cdot(x + n)}{n!} .$
+$\bigl( \bigr)$
 
-L'encadrement se réécrit $\bigl( \bigr)$
+L'encadrement se réécrit
+$\bigl( \bigr)$
 $lnu_{n}(x) \leqslant g(x) \leqslant lnu_{n}(x) + xln \frac{n + 1}{n},$ soit $0 \leqslant g(x) - lnu_{n}(x) \leqslant xln 1 + \frac{1}{n} .$
 
 Comme $0 < x \leqslant 1$, on a $0 \leqslant g(x) - lnu_{n}(x) \leqslant ln\bigl(1 + \frac{1}{n}\bigr) -_{n}-_{\rightarrow}--_{+}-_{\infty}\rightarrow 0$. Par le théorème d'encadrement,
@@ -666,7 +693,9 @@ $u(1) = 0, u(X) = X^{2} \cdot 0 + 1 = 1, u(X^{2}) = X^{2} \cdot 2 + 2X = 2X^{2} 
 
 En notant $\mathcal{B}_{0} = (1,X,X^{2})$ la base canonique de $\mathbb{K}_{2}[X]$ :
 
-$A := Mat_{\mathcal{B}0}(u) = \left(\left(000 100 022\right)\right).$
+$\left(0 1 0\right)$
+$A := Mat_{\mathcal{B}0}(u) = \left(0 0 2\right).$
+$0 0 2$
 
 La matrice $A$ est triangulaire supérieure, de coefficients diagonaux $0,0,2$ : son polynôme caractéristique est $\chi_{A} = X^{2}(X - 2)$ (au signe près selon la convention), les valeurs propres de $u$ sont $0$, de
 multiplicité algébrique $2$, et $2$, de multiplicité algébrique $1$.
@@ -699,7 +728,8 @@ $u^{2}(P) = 0 \Leftarrow\Rightarrow c = 0 \Leftarrow\Rightarrow P \in \mathbb{K}
 d'où
 $keru^{2} = \mathbb{K}_{1}[X] = Vect(1,X), dimkeru^{2} = 2.$
 
-$k$ si $erPu\in^{2}$ e $k$ s $e$ t $r$ u $un_{2}$,saoluorss-e,s $u$ paccoemvmecuttoarniteladveec $Eu_{2}$ c,o $um_{2}$ m $\bigl(u$ e $(P$ no$)$ y $\bigr)$ a $=$ u $u$ d $\bigl($ e $ul_{2}$'e $($ n $P$ d$)$ o $\bigr)$ m $=$ or $u$ p $($ h $0$ i$)$ sm $=$ e $0$, $ud^{2}$.onIlce $u$ s $($ t $P$ st$)$ a $\in$ bl $k$ e $e$ p $r$ a $ur_{2}$. $u\square$:
+$keru^{2}$ est un sous-espace vectoriel de $E$ comme noyau de l'endomorphisme $u^{2}$. Il est stable par $u$ :
+si $P \in keru^{2}$, alors, $u$ commutant avec $u^{2}$, $u^{2}\bigl(u(P)\bigr) = u\bigl(u^{2}(P)\bigr) = u(0) = 0$, donc $u(P) \in keru^{2}$. $\square$
 
 **Commentaire du correcteur.** L'argument de stabilité « $kerQ(u)$ est stable par $u$ car $u$ commute avec $Q(u)$ » est un réflexe à installer : il resservira en Q40, Q42 et Q43. On peut aussi ici
 vérifier la stabilité à la main ( $u(a + bX) = b \in \mathbb{K}_{1}[X]$), mais l'argument général est plus court et
@@ -716,18 +746,23 @@ $u(P_{1}) = 2P_{1}, u(P_{2}) = 0, u(P_{3}) = P_{2}.$
 
 Posons $P_{1} = 1 + 2X + 2X^{2}$, $P_{2} = 1$, $P_{3} = X$. Vérifions :
 — $P_{1}^{\prime} = 2 + 4X$, $P_{1}^{\prime\prime} = 4$, donc $u(P_{1}) = 4X^{2} + 2 + 4X = 2(1 + 2X + 2X^{2}) = 2P_{1}$ ;
-—— $uu\left(PP_{3}^{2}\right) == uu\left(X1))==01$; $= P_{2}$.
-
-La famille $\mathcal{B}$ est libre : la matrice de ses coordonnées dans la base canonique est $\left(\left(122 100 010\right)\right)$, de
-
-déterminant $2\times\vert10 01\vert = 2 /= 0$ (développement selon la troisième ligne). Comme $card\mathcal{B} = 3 = dimE$,
-
+— $u\left(P_{2}\right) = u\left(1) = 0$;
+— $u P_{3} = u X) = 1 = P_{2}$.
+$\left(1 1 0\right)$
+La famille $\mathcal{B}$ est libre : la matrice de ses coordonnées dans la base canonique est $\left(2 0 1\right)$, de
+$2 0 0$
+déterminant $2\times\vert \vert = 2 /= 0$ (développement selon la troisième ligne). Comme $card\mathcal{B} = 3 = dimE$,
+$1 0$
+$0 1$
 $\mathcal{B}$ est une base de $E$, et
 
-$\mathcal{B} = (1 + 2X + 2X^{2}, 1, X)$ vérifie $Mat_{\mathcal{B}}(u) = \left(\left(200 000 010\right)\right).$
+$\left(2 0 0\right)$
+$\mathcal{B} = (1 + 2X + 2X^{2}, 1, X)$ vérifie $Mat_{\mathcal{B}}(u) = \left(0 0 1\right).$
+$0 0 0$
 
-Cette matrice est diagonale par blocs, avec un bloc $\lambda_{1} = (2)$ de taille $1$ et un bloc $M_{1} = \bigl(00 10\bigr)$ de
-
+$\bigl(0 1\bigr)$
+Cette matrice est diagonale par blocs, avec un bloc $\lambda_{1} = (2)$ de taille $1$ et un bloc $M_{1} =$ de
+$0 0$
 taille $2$; avec $p = 1$, $q = 1$, on a $p + 2q = 3 = n$. L'assertion (ii) est donc vérifiée :
 
 $u \in \mathcal{D}.$
@@ -746,7 +781,9 @@ l'énoncé de (ii) demande.
 **Stratégie.** Calcul direct des images de la base canonique.
 **Rédaction.** $v(1) = 0$, $v(X) = 1$, $v(X^{2}) = 2X$. D'où
 
-$Mat_{\mathcal{B}0}(v) = \left(\left(000 100 020\right)\right).$
+$\left(0 1 0\right)$
+$Mat_{\mathcal{B}0}(v) = \left(0 0 2\right).$
+$0 0 0$
 
 $\square$
 
@@ -787,8 +824,9 @@ second vecteur de degré $2$.
 **Rédaction.** $\mathbb{K}_{1}[X]$ convient. Si $P \in \mathbb{K}_{1}[X]$, $deg P^{\prime} \leqslant 0$, donc $v(P) \in \mathbb{K}_{1}[X]$ : $\mathbb{K}_{1}[X]$ est stable
 par $v$, et $dim\mathbb{K}_{1}[X] = 2$.
 
-bl'iejnedUctonimfic(oi $F$ trép.hdieSsomditiem $F$ ienndusuinoitn.soCfiunosim-ee)ms,pedaoc $v$ n $e^{3}$ cd $=w$ e $0_{3}E$,loendseearda $w$ iim $t^{3}$ ae $=$ nuss $0$ isoi:,n $w$ c $2$ eeqsstutainbcilolepnopttraeerndti $v$ t.,S $w$ ei $t_{3}w=$ soéit $0$ taie $w$ tti $F$ n $=$ je$/=$ c $vt^{\vert F}$ i $\{$ f, $0\in\}$ il. sD $\mathcal{L}$ e $($ roa $F$ nict$)$
-
+Unicité. Soit $F$ un sous-espace de $E$ de dimension $2$ stable par $v$, et soit $w = v_{\vert F} \in \mathcal{L}(F)$
+l'endomorphisme induit. Comme $v^{3} = 0$, on a $w^{3} = 0$ : $w$ est nilpotent. Si $w$ était injectif, il serait
+bijectif ( $F$ de dimension finie), donc $w^{3}$ le serait aussi, ce qui contredit $w^{3} = 0$ et $F /= \{0\}$. Donc
 $kerw /= \{0\}$.
 Or $kerw = F \cap kerv$ et, d'après **Q25**, $kerv = Vect(1)$, qui est de dimension $1$. Donc $kerw =$
 $Vect(1)$, et en particulier $1 \in F$.
@@ -804,8 +842,9 @@ $\mathbb{K}_{1}[X]$ est le seul sous-espace de dimension $2$ stable par $v.$
 $\square$
 
 **Commentaire du correcteur.** Deux points fréquemment escamotés. Primo, la question demande une unicité : montrer que $\mathbb{K}_{1}[X]$ est stable ne répond qu'à la moitié. Secundo, l'endomorphisme
-il $k$ n' $e$ ud $r$ tui $v$ li,itsed $v$. $o^{\vert F}$ Lncan'cceolsentftdsieétnrfiutnciltaquurdeerllopeiaterescte $V$ qq $e$ u $c$ u $t$ ee $(1kF)e$. $r$ e $v$ Cst'eessstttabuclneee:qdcur'ieosirtteenl'd:hytlopeusottshsoèoususes-,-eeislsppfaaacuceteslsasttacabibtleleersnaodunemn $v$ oumltoretenantlceoomùnetonrnet
-
+induit $v_{\vert F}$ n'est défini que parce que $F$ est stable : c'est l'hypothèse, il faut la citer au moment où on
+l'utilise. La clef structurelle est que $kerv$ est une droite : tout sous-espace stable non nul rencontre
+$kerv$, donc contient la droite $Vect(1)$. C'est ce qui rend les sous-espaces stables de $v$ totalement
 emboîtés — et c'est exactement l'obstruction à l'appartenance à $\mathcal{D}$.
 
 $2 v v$
@@ -826,8 +865,8 @@ $E$ en somme directe de tels sous-espaces.
 **Stratégie.** On énumère les décompositions possibles de $n = 3$ sous la forme $p+2q$ et on montre
 que chacune est incompatible avec l'unicité obtenue en **Q25** et **Q26**.
 **Rédaction.** Supposons par l'absurde $v \in \mathcal{D}$. Il existe alors $(p,q) \in \mathbb{N}^{2}$ avec $p + 2q = 3$ et une
-$P$ d $é_{j}$ cdoemdpiomsietniosnion $E2=$. L $\bigoplus_{i=1}^{p}$ es seu $D$ l $s^{i}$ c $\oplus$ ou $\bigoplus_{j=1}^{q}$ ples p $Po^{j}$ sseinblseosusso-netsp $($ a $p$ c$,$ e $q$ s$)$ s $=$ ta $($ b $3$ l$,$ e $0$ s$)$ peatr $(vp$,$,$ l $q$ e$)$ s $=D(^{i}1$ d$,$ e $1)$ d.imension $1$ et les
-
+décomposition $E = \bigoplus_{i=1}^{p} D_{i} \oplus \bigoplus_{j=1}^{q} P_{j}$ en sous-espaces stables par $v$, les $D_{i}$ de dimension $1$ et les
+$P_{j}$ de dimension $2$. Les seuls couples possibles sont $(p,q) = (3,0)$ et $(p,q) = (1,1)$.
 Cas $(3,0)$. $E = D_{1} \oplus D_{2} \oplus D_{3}$ avec trois droites stables. Une somme directe de trois droites
 impose $D_{1} \cap D_{2} = \{0\}$, donc $D_{1} /= D_{2}$. Or, d'après **Q25**, il n'existe qu'une seule droite stable par
 $v$ : contradiction.
@@ -899,13 +938,13 @@ pas une preuve.
 
 **Stratégie.** Combinaison linéaire nulle, puis application de la bonne puissance de $u$ pour ne
 conserver que le premier coefficient non nul.
-$uk-$ **R** $1 /=$ **éd** $0$ **a**) **c**. **t** C **io** o **n** n**.** siSdoéirto $x$ ns $\in$ u $E$ netceolmqubein $ua^{k}i^{-}$ s $o^{1}$ n $(x$ l$)$ in$/=$ éa $0$ ir(eunnutlelel $x$ deexlaistfeampuililsequ $\bigl(u$ e, $k-$ p $1$ a $($ r $x$ m$),$ i $u$ n $k$ im$-2$ a $($ l $x$ it$)$ é$,.$ d$.$ e$.$ l$,$' $u$ in $($ d $x$ i$)$ c$,$ e $xk\bigr)$,,
-
+**Rédaction.** Soit $x \in E$ tel que $u^{k-1}(x) /= 0$ (un tel $x$ existe puisque, par minimalité de l'indice $k$,
+$u^{k-1} /= 0$). Considérons une combinaison linéaire nulle de la famille $\bigl(u^{k-1}(x),u^{k-2}(x),...,u(x),x\bigr)$,
 que l'on écrit
 $\sum_{i=0}^{k-1}\lambda_{i} u^{i}(x) = 0, (\lambda_{0},...,\lambda_{k-1}) \in \mathbb{K}^{k}.$
 
-SAupppplioqsuoonnssp $u$ a $r_{k-}$ l$'_{1}a_{-}b_{i}s_{0}$ u(rldiceitqeu,e $k$ le$-$ s $1\lambda_{i}-$ n $i$ e s $\geqslant$ oie $0$ n)tàpal'ségtoaulisténu: ls et posons $i_{0} = min\{i \in \left[0,k-1\right] : \lambda_{i} /= 0\}$.
-$0$
+Supposons par l'absurde que les $\lambda_{i}$ ne soient pas tous nuls et posons $i_{0} = min\{i \in \left[0,k-1\right] : \lambda_{i} /= 0\}$.
+Appliquons $u^{k-1-i0}$ (licite, $k - 1 - i_{0} \geqslant 0$) à l'égalité :
 
 $\sum_{i=i0}^{k-1} \lambda_{i} u^{k-1-i0+i}(x) = 0.$
 
@@ -951,12 +990,14 @@ de dimension $1$ ou $2$, les questions **Q29** et **Q31** donnent que le carré 
 $p + 2q = n$ et des sous-espaces $D ,...,D_{p},P_{1},...,P_{q}$ de $E$, stables par $u$, avec $dimD_{i} = 1$ et
 $dimP_{j} = 2$, tels que $E = \bigoplus_{i} D_{i} \oplus \bigoplus_{j}^{1} P_{j}$.
 
-Soit $F$ l'un de ces s $o_{k}$ us-es $p_{k}$ aces. Comme $F$ est stable par $u$, l'endomorphisme induit $u_{\vert F} \in \mathcal{L}(F)$
-est bien défini, et $(u_{\vert F}) = (u )_{\vert F} = 0$ : $u_{\vert F}$ est nilpotent. $2$
-—— SS $F$ ii ( $dd$ d $iimm$ e d $FF$ im $==$ en $21$ si::oodnu'a $2$ bp)ireeènts à **Q** $u_{\vert}l_{F}$ **2**'e **9** $=$ nda $0$ pompeltoiqrauploéhreissàm $(u$ le$'_{\vert}e_{F}$ ns$)$ ip $l^{2}$ pa $=$ coete $0F$ n;t,o $u$ n $u^{\vert}o^{F}$ bni $=$ ennu $0$ l $u$, $u_{\vert}d_{F}$ o$/=$ n,cd $0($ o $u$ en $t^{\vert}n^{F}$ e **Q**$)($ **3** $u=$ **1**, $0)$ a$._{2}$ pp $=$ li $0$ q.uée à l'espace
+Soit $F$ l'un de ces sous-espaces. Comme $F$ est stable par $u$, l'endomorphisme induit $u_{\vert F} \in \mathcal{L}(F)$
+est bien défini, et $(u_{\vert F})^{k} = (u^{k})_{\vert F} = 0$ : $u_{\vert F}$ est nilpotent.
+— Si $dimF = 1$ : d'après **Q29** appliquée à l'espace $F$, $u_{\vert F} = 0$, donc $(u_{\vert F})^{2} = 0$.
+— Si $dimF = 2$ : ou bien $u_{\vert F} = 0$ et alors $(u_{\vert F})^{2} = 0$; ou bien $u_{\vert F} /= 0$ et **Q31**, appliquée à l'espace
+$F$ (de dimension $2$) et à l'endomorphisme nilpotent non nul $u_{\vert F}$, donne $(u )^{2} = 0$.
+Dans tous les cas $(u_{\vert F})^{2} = 0$. Soit maintenant $x \in E$ : il se décompose en $x =\sum_{F}^{\vert F} x_{F}$ avec $x_{F} \in F$,
 
-$2 \vert F$
-Dlaasnosmtmouespleosrtcaanst $($ s $uu^{\vert}r^{F})$ les $=$ so $0$ u.sS-eosiptamceasindteenlaandté $x$ co $\in$ mp $E$ os:itiliosne.dPéacromstpaobsieliteén, $ux^{2}=(x\sum_{F}^{\vert F}_{F}) =x(^{F}u_{\vert}a_{F}$ v$)e^{2}$ c $(xx_{F}^{F})\in=F0$,,
+la somme portant sur les sous-espaces de la décomposition. Par stabilité, $u^{2}(x_{F}) = (u_{\vert F})^{2}(x_{F}) = 0$,
 
 donc par linéarité $u^{2}(x) = \sum_{F} u^{2}(x_{F}) = 0$. Ainsi $u^{2} = 0$ et
 
@@ -966,8 +1007,9 @@ $\square$
 
 **Commentaire du correcteur.** Le mécanisme est : une propriété vraie sur chaque facteur d'une
 somme directe de sous-espaces stables est vraie globalement. Deux vérifications sont indispensables
-et souvent omises $:_{k}$ que $u_{\vert F}$ es $t_{k}$ bien un endomorphisme de $F$ (il faut la stabilité), et que $u_{\vert F}$ est
-ln'eilnpdootemnotr(pihl ifsamuet $($ n $u$ on$)_{\vert}n_{F}$ u $=$ l. $(u_{\vert F})$ ). Le cas $u_{\vert F} = 0$ en dimension $2$ doit être isolé, car **Q31** suppose
+et souvent omises : que $u_{\vert F}$ est bien un endomorphisme de $F$ (il faut la stabilité), et que $u_{\vert F}$ est
+nilpotent (il faut $(u^{k})_{\vert F} = (u_{\vert F})^{k}$). Le cas $u_{\vert F} = 0$ en dimension $2$ doit être isolé, car **Q31** suppose
+l'endomorphisme non nul.
 
 **Question 33**
 
@@ -990,8 +1032,8 @@ proprement, et non l'admettre plus loin.
 **Stratégie.** La famille a $n$ éléments : il suffit de montrer qu'elle est libre. On applique $u$ à une
 combinaison nulle, ce qui isole les $\mu_{j}$, puis on conclut sur les $\lambda_{i}$.
 **Rédaction.** La construction est licite : $(e_{1},...,e_{r})$ est une base de $imu$ (de dimension $r$); comme
-$i$ p $m$ ar $u$ le $\subset$ th $k$ é $e$ o $r$ r $u$ èm( **Q** e **3** d **3** u),raonng)p;euett clahacqoumep $el_{i}$ é,te $i$ r $\in$ e $\left[$ n $1,$ u $r$ n $\right]$ e, abpapsear $($ t $ee^{1}$ n$,$ a$.$ n$.$ t$.,$ à $e^{n}im^{-r}u)$,daedm $ke$ e $r$ t $u$ u(ndeandtiémcéednesniotn $f_{i}n$. $- r$
-
+$imu \subset keru$ ( **Q33**), on peut la compléter en une base $(e_{1},...,e_{n-r})$ de $keru$ (de dimension $n - r$
+par le théorème du rang); et chaque $e_{i}$, $i \in \left[1,r\right]$, appartenant à $imu$, admet un antécédent $f_{i}$.
 La famille $\mathcal{F} = (e_{1},...,e_{n-r},f_{1},...,f_{r})$ a $(n-r)+r = n = dimE$ éléments : il suffit de montrer
 qu'elle est libre. Soit donc
 $\sum_{i=1}^{n-r}\lambda_{i}e_{i} + \sum_{j=1}^{r}\mu_{j}f_{j} = 0.$
@@ -1000,8 +1042,8 @@ Appliquons $u$. Pour $i \in \left[1,n - r\right]$, $e_{i} \in keru$ donc $u(e_{i
 
 $\sum_{j=1}^{r}\mu_{j}e_{j} = 0.$
 
-LLa'égfaamlitiéllein $($ i $e$ t $i_{1}$ a$,$ l$.$ e$..$ s$,$ e $e_{r}$ r$)$ édéutiatntalloirbsreà(c'est u $\lambda$ ne $e$ b $=$ ase $0$,deet $im$ la $u$ f)a,moinlleob $($ t $e$ ie$,$ n$.$ t$..\mu,_{j}e= 0)$ péotaunrttoliubtre $j$ ( $\in$ ba $\left[$ s $1$ e$,r$ d $\right]$ e.
-$\sum_{i=1}^{n-r} i i 1 n-r$
+La famille $(e_{1},...,e_{r})$ étant libre (c'est une base de $imu$), on obtient $\mu_{j} = 0$ pour tout $j \in \left[1,r\right]$.
+L'égalité initiale se réduit alors à $\sum_{i=1}^{n-r} \lambda_{i}e_{i} = 0$, et la famille $(e_{1},...,e_{n-r})$ étant libre (base de
 $keru$), $\lambda_{i} = 0$ pour tout $i$.
 Donc $\mathcal{F}$ est libre, de cardinal $n = dimE$ :
 
@@ -1026,9 +1068,10 @@ C'est bien une base de $E$ : c'est la base de **Q34** à l'ordre près des vecte
 $n - 2r$ vecteurs en tête (nombre positif ou nul d'après **Q33**), puis $r$ paires.
 
 Calculons les images.
-—— PPoouurr $ii \in\in \left[r1,+r\right]1$:$,ne -\in ri\right]m$: $ue_{i}\subset\in kkeerruu$,,ddoonncc $uu((ee)_{i})==00$;.eLte $u$ s $(nf-) =2re$ p.remières colonnes sont nulles.
-Ainsi, pour chaque $i^{i} \in \left[1,r\right]$, le sous-espace $\Pi^{i}\bigl(_{i}0=1V\bigr)ect(e_{i},^{i}f_{i})$ e $s^{i}$ t stable par $u$, et la matrice de
-
+— Pour $i \in \left[r + 1,n - r\right]$ : $e_{i} \in keru$, donc $u(e_{i}) = 0$. Les $n - 2r$ premières colonnes sont nulles.
+— Pour $i \in 1,r\right]$ : $e_{i} \in imu \subset keru$, donc $u(e_{i}) = 0$; et $u(f_{i}) = e_{i}$.
+Ainsi, pour chaque $i \in \left[1,r\right]$, le sous-espace $\Pi_{i} = Vect(e_{i},f_{i})$ est stable par $u$, et la matrice de
+$\bigl(0 1\bigr)$
 l'endomorphisme induit dans la base $(e_{i},f_{i})$ est $= J$ (première colonne : $u(e_{i}) = 0$; deuxième
 $0 0$
 colonne : $u(f_{i}) = e_{i}$, premier vecteur de la paire). De même, chaque droite $Vect(e_{i})$, $i \geqslant r + 1$, est
@@ -1036,8 +1079,9 @@ stable et l'endomorphisme induit y est nul. Comme la matrice de $u$ dans $\mathc
 à partir de ces images, elle est diagonale par blocs :
 
 $\left(0_{n-2r} \right)$
-$Mat_{\mathcal{B}}(u) = \left(\left( (J0)$ ... $(0)\right)\right), r$ blocs $J.$
-
+$J (0)$
+$Mat_{\mathcal{B}}(u) = \left($ . $\right), r$ blocs $J.$
+$\left( (0)$ .. $\right)$
 $J$
 
 $\square$
@@ -1060,7 +1104,8 @@ des blocs $1 \times 1$ nuls; chaque paire $(e_{i},f_{i})$ avec $u(f_{i}) = e_{i}
 tailles vaut bien $(n - 2r) + 2r = n$.
 
 **Commentaire du correcteur.** La réussite tient à l'ordre choisi : il faut intercaler $e_{i}$ et $f_{i}$
-consécutivement pour former les blocs $2 \times 2$. Garder l'ordre de **Q34** donnerait une m $\bigl($ a $0$ tric $1$ e $\bigr)$ correcte
+consécutivement pour former les blocs $2 \times 2$. Garder l'ordre de **Q34** donnerait une matrice correcte
+$\bigl(0 1\bigr)$
 mais non diagonale par blocs de taille $\leqslant 2$. Attention également au sens de $J =$ : c'est
 $0 0$
 $u(f_{i}) = e_{i}$ qui place le $1$ en haut à droite, donc $e_{i}$ doit précéder $f_{i}$. Les cas dégénérés méritent une
@@ -1092,11 +1137,10 @@ par blocs $\leqslant 2$ » sont ceux d'indice au plus $2$.
 **Question 37**
 
 **Stratégie.** $\varphi$ est linéaire entre deux espaces de même dimension $4$ : il suffit de prouver l'injectivité. Un polynôme de $\mathbb{K}_{1}[X]$ annulé ainsi que sa dérivée en un point est nul, ce qui évite tout recours
-à l'arithmétique des polynômes. $2 \bigl( 2 \bigr)$
-**Rédaction.** $\varphi$ est bien définie et linéaire. Pour $(A,B) \in \mathbb{K}_{1}[X]$ , $deg (X-a) A \leqslant 2+1 = 3$ et de
-m $\mathbb{K}$ ê $[$ m $X$ e$]_{2}$ poeutr $\lambda$ l' $\in$ au $\mathbb{K}$ tr,e $\varphi$ te $\bigl($ r $\lambda$ m $(A$ e,$,$ d $B$ o$)$ n $+$ c $\varphi(A(A_{\prime},,BB_{\prime}\right)\bigr)\in=\mathbb{K}(_{3}X[X-]$. L $a)a_{2}($ li $\lambda$ n $A$ éa $+$ rit $Aé_{\prime}$ e$)$ s $+$ t im $(X$ m$-$ éd $b$ ia$)t_{2}$ e $(\lambda$: $B$ po $+$ ur $B(_{\prime}A),=B)\lambda,\varphi(A(A^{\prime},,BB^{\prime}\right)+\in$
-
-$1$
+à l'arithmétique des polynômes.
+**Rédaction.** $\varphi$ est bien définie et linéaire. Pour $(A,B) \in \mathbb{K}_{1}[X]^{2}$, $deg\bigl((X-a)^{2}A\bigr) \leqslant 2+1 = 3$ et de
+même pour l'autre terme, donc $\varphi(A,B\right) \in \mathbb{K}_{3}[X]$. La linéarité est immédiate : pour $(A,B),(A^{\prime},B^{\prime}\right) \in$
+$\mathbb{K}_{1}[X]^{2}$ et $\lambda \in \mathbb{K}$, $\varphi\bigl(\lambda(A,B) + (A^{\prime},B^{\prime} \bigr) = (X - a)^{2}(\lambda A + A^{\prime}) + (X - b)^{2}(\lambda B + B^{\prime}) = \lambda\varphi(A,B +$
 $\varphi(A^{\prime},B^{\prime})$.
 Dimensions. $dim\mathbb{K}_{1}[X]^{2} = 2 + 2 = 4$ et $dim\mathbb{K}_{3}[X] = 4$.
 
@@ -1138,7 +1182,8 @@ $(u - aId_{E})^{2} \circ A(u) + (u - bId_{E})^{2} \circ B(u) = Id_{E}.$
 Les polynômes en $u$ commutent deux à deux, donc on peut aussi écrire $A(u) \circ (u - aId_{E})^{2} + B(u) \circ$
 $(u - bId_{E})^{2} = Id_{E}$. En appliquant à $x$ :
 
-$x = A(u)\Bigl((u - aId_{E})^{2}(x)\Bigr) + B(u)\Bigl((u - bId_{E})^{2}(x)\Bigr) = A(u)(0) + B(u)(0) = 0.$
+$\Bigl( 2 \Bigr) \Bigl( 2 \Bigr)$
+$x = A(u) (u - aId_{E}) (x) + B(u) (u - bId_{E}) (x) = A(u)(0) + B(u)(0) = 0.$
 
 Donc l'intersection est réduite à $\{0\}$ :
 
@@ -1193,9 +1238,9 @@ et $(\beta_{1},...,\beta_{q})$ de scalaires tels que $\alpha_{1},...,\alpha_{p},
 $\sum_{i=1}^{p} ker(u - \alpha_{i} Id_{E}) + \sum_{j=1}^{q} ker(u - \beta_{j} Id_{E})^{2}$ est directe ».
 
 Observation préliminaire. Pour tous $c,d \in \mathbb{K}$, le sous-espace $ker(u - dId_{E})^{2}$ est stable par $(u -$
-$0cI$ a $dl_{E}$ or$)s^{2} ($: $u$ ce$-$ s d $d$ e $I$ u $d$ x $)e_{2}$ n $\bigl($ d $($ o $u$ m$-$ or $c$ p $I$ h $d$ ism$)_{2}$ e $($ s $y)$ s $\bigr)$ on $=$ t d $(u$ es$-$ p $c$ ol $I$ y $d$ nô$)m_{2}\bigl($ e $($ s $u$ e$-$ n $ud$, $I$ d $d$ on$)c_{2}($ c $y$ o$)$ m $\bigr)$ m $=$ u $0$ t.ent, et si $(u-dId_{E})^{2}(y) =$
+$cId_{E})^{2}$ : ces deux endomorphismes sont des polynômes en $u$, donc commutent, et si $(u-dId_{E})^{2}(y) =$
+$0$ alors $(u - dId_{E})^{2}\bigl((u - cId_{E})^{2}(y)\bigr) = (u - cId_{E})^{2}\bigl((u - dId_{E})^{2}(y)\bigr) = 0$.
 
-$E E E E$
 Initialisation. $\mathcal{H}_{0}$ est exactement **Q39**.
 Hérédité. Soit $q \in \mathbb{N}$ tel que $\mathcal{H}_{q}$ soit vraie. Soient $p \in \mathbb{N}$ et $\alpha_{1},...,\alpha_{p},\beta_{1},...,\beta_{q+1}$ deux à deux
 distincts. Posons $b = \beta_{q+1}$ et considérons $x_{i} \in ker(u - \alpha_{i} Id_{E})$ et $y_{j} \in ker(u - \beta_{j} Id_{E})^{2}$ tels que
@@ -1204,9 +1249,10 @@ $\sum_{i=1}^{p}x_{i} + \sum_{j=1}^{q+1}y_{j} = 0.$
 
 Appliquons $w = (u - bId_{E})^{2}$ à cette égalité.
 
-——— P $ww$ o $\left(yxu^{q}r_{i}^{+})j^{1}=)\leqslant=(\alpha q$, $0_{i}-w$ p $($ a $by$ r$)^{2})$ d $x$ é $\in_{i}$ fi, n $k$ c $e$ iat $r$ ri $($ o $uu$ n $(-xd_{i}$ e $\beta)y=^{q}Id^{+}\alpha_{i}^{1}$.$)x_{i 2}$ den'atprarèînsel' $($ o $u$ bs$-$ er $b$ va $Id$ t $i_{E}$ o$)$ n $(xp_{i}$ r$)$ é $=$ lim $($ i $\alpha n_{i}$ a$-$ ire $b$.$)x_{i}$, puis en réitérant.
+— $w\left(y_{q+1}) = 0$ par définition de $y_{q+1}$.
+— $w x_{i}) = (\alpha_{i} - b)^{2}x_{i}$, car $u(x_{i}) = \alpha_{i}x_{i}$ entraîne $(u - bId_{E})(x_{i}) = (\alpha_{i} - b)x_{i}$, puis en réitérant.
+— Pour $j \leqslant q$, $w(y_{j}) \in ker(u - \beta_{j} Id_{E})^{2}$ d'après l'observation préliminaire.
 
-$j j E$
 Il vient
 $\sum_{i=1}^{p}(\alpha_{i} - b)^{2}x_{i} + \sum_{j=1}^{q}w(y_{j}) = 0,$
 
@@ -1244,14 +1290,14 @@ Liberté. Soient $\lambda_{1},...,\lambda_{p},\mu_{1},...,\mu_{q},\nu_{1},...,\n
 
 $\sum_{i=1}^{p}\lambda_{i}P_{i} + \sum_{j=1}^{q}\bigl(\mu_{j}Q_{j} + \nu_{j}R_{j}\bigr) = 0.$ (L)
 
-$2$ Étape 1 : les $\lambda_{i}$. Fixons $i_{0} \in \left[1,p\right]$ et évaluons (L) en $\alpha_{i0}$. Pour $i /= i_{0}$, $P_{i} = \prod_{l/=i}(X -\alpha_{l})\prod_{j}(X -$
-$\beta_{j})$ contient le facteur $(X - \alpha_{i0})$, donc $P_{i}(\alpha_{i0}) = 0$; de même $Q_{j}$ et $R_{j}$ contiennent tous le facteur
+Étape 1 : les $\lambda_{i}$. Fixons $i_{0} \in \left[1,p\right]$ et évaluons (L) en $\alpha_{i0}$. Pour $i /= i_{0}$, $P_{i} = \prod_{l/=i}(X -\alpha_{l})\prod_{j}(X -$
+$\beta_{j})^{2}$ contient le facteur $(X - \alpha_{i0})$, donc $P_{i}(\alpha_{i0}) = 0$; de même $Q_{j}$ et $R_{j}$ contiennent tous le facteur
 $(X - \alpha_{i0})$, donc s'annulent en $\alpha_{i0}$. Il reste $\lambda_{i} P_{i0}(\alpha_{i0}) = 0$ avec
 $P_{i0}(\alpha_{i0}) = \prod_{l/=i0}^{0}(\alpha_{i0} - \alpha_{l})\prod_{j=1}^{q}(\alpha_{i0} - \beta_{j})^{2} /= 0$
 
 (les scalaires étant deux à deux distincts). Donc $\lambda_{i0} = 0$, et ceci pour tout $i_{0}$.
-Étape 2 : les $\nu_{j}$. (L) devient $\sum_{j}(\mu_{j}Q_{j} + \nu_{j}R_{j 2}) = 0$. Fixons $j_{0} \in \left[1,q\right]$ et évaluons en $\beta_{j0}$. Pour
-$j /= j_{0}$, $Q_{j}$ et $R_{j}$ contiennent le facteur $(X-\beta_{j0})$ , donc s'annulent en $\beta_{j0}$. De plus $Q_{j0} = (X-\beta_{j0})R_{j0}$
+Étape 2 : les $\nu_{j}$. (L) devient $\sum_{j}(\mu_{j}Q_{j} + \nu_{j}R_{j}) = 0$. Fixons $j_{0} \in \left[1,q\right]$ et évaluons en $\beta_{j0}$. Pour
+$j /= j_{0}$, $Q_{j}$ et $R_{j}$ contiennent le facteur $(X-\beta_{j0})^{2}$, donc s'annulent en $\beta_{j0}$. De plus $Q_{j0} = (X-\beta_{j0})R_{j0}$
 s'annule aussi en $\beta_{j0}$. Il reste $\nu_{j0}R_{j0}(\beta_{j0}) = 0$ avec
 
 $R_{j0}(\beta_{j0}) = \prod_{i=1}^{p}(\beta_{j0} - \alpha_{i})\prod_{l/=j0}(\beta_{j0} - \beta_{l})^{2} /= 0,$
@@ -1292,12 +1338,12 @@ Soit $x \in E$. En appliquant à $x$ :
 $x = \sum_{i=1}^{p}\lambda_{i}P_{i}(u)(x) + \sum_{j=1}^{q}\bigl(\mu_{j}Q_{j}(u)(x) + \nu_{j}R_{j}(u)(x)\bigr).$
 
 Identifions les sous-espaces auxquels appartiennent ces vecteurs. On rappelle que $P(u) = 0$ par
-hypothèse. $\bigl( \bigr) \bigl[ \bigr]$
-—— $\left(uu--\beta\alpha_{j}^{i}IIdd_{E}^{E}\right)_{2}\bigl(PQ^{i}(_{j}u\left(u)(\right)x(x))\bigr)==(\bigl[X(X--\alpha\beta_{j}^{i}))P_{2}^{i}Q(_{j}u\bigr])((ux))(x=) =P(\bigl[u()X(x-) =\beta_{j})0P$, $\bigr]$ d $($ o $u$ n$)$ c $(x\lambda)^{i}P=^{i}\left(uu)-(x\beta)_{j}\in Idk_{E}er)\left(uP-(u\alpha)(^{i}xI)d\bigr)^{E}=)$.
-
-— $\beta(0u$, d $I-d$ on $\beta)c_{j 2}I\mu$. $d_{E}^{j}Q)^{j 2}\left(uR)_{j}x(u)\in(xk)e\bigr)r(=u -\bigl[(X\beta^{j} I-d^{E}\beta)_{j}^{2}).^{2}R_{j}\bigr](u)(x) = P(u)(x) = 0$, donc $\nu_{j}R_{j}(u)(x) \in ker(u -$
-
-$j E$
+hypothèse.
+— $\left(u - \alpha_{i} Id_{E}\right)\bigl(P_{i}(u)(x)\bigr) = \bigl[(X - \alpha_{i})P_{i}\bigr](u)(x) = P(u)(x) = 0$, donc $\lambda_{i}P_{i}\left(u)(x) \in ker\left(u - \alpha_{i} Id_{E})$.
+— $u-\beta_{j} Id_{E} 2\bigl(Q_{j}\left(u\right)(x)\bigr) = \bigl[(X -\beta_{j})^{2}Q_{j}\bigr](u)(x) = \bigl[(X -\beta_{j})P\bigr](u)(x) = u-\beta_{j} Id_{E}) P(u)(x)\bigr) =$
+$0$, donc $\mu_{j}Q_{j}\left(u) x \in ker(u - \beta_{j} Id_{E})^{2}$.
+— $(u - \beta_{j} Id_{E})^{2} R_{j}(u)(x)\bigr) = \bigl[(X - \beta_{j})^{2}R_{j}\bigr](u)(x) = P(u)(x) = 0$, donc $\nu_{j}R_{j}(u)(x) \in ker(u -$
+$\beta_{j} Id_{E})^{2}$.
 Ainsi $x \in \sum_{i} ker(u - \alpha_{i} Id_{E}) + \sum_{j} ker(u - \beta_{j} Id_{E})^{2}$. Ceci valant pour tout $x \in E$, et l'inclusion
 réciproque étant évidente (ces noyaux sont des sous-espaces de $E$), on a l'égalité des ensembles; la
 somme étant directe d'après **Q40** :
@@ -1325,8 +1371,9 @@ $P = \prod_{i=1}^{p}(X - \alpha_{i})\prod_{j=1}^{q}(X - \beta_{j})^{2},$
 
 où $\alpha_{1},...,\alpha_{p}$ sont les racines simples et $\beta_{1},...,\beta_{q}$ les racines doubles, deux à deux distinctes. Comme
 $E /= \{0\}$, un polynôme constant non nul n'annule pas $u$; donc $deg P \geqslant 1$ et $(p,q) /= (0,0)$.
-(CaersgDuso'maupesnr-èetssdp **Q** eac **4Q** e **2** s **2**,s **2** o $E$)n.t $=$ sta $\bigoplus_{i=1}^{p}$ bles p $Ea^{i}$ r $\oplus u\bigoplus_{j=1}^{q}$: ce so $Fn^{j}$ t adveescn $E$ o $y^{i}$ au $=$ x $k$ d $e$ e $r($ p $u$ ol$-$ yn $\alpha ô^{i}$ m $Ide^{E}$ s $)$ enet $u$, $Fq^{j}$ u $=$ i co $k$ m $er$ m $(u$ u$-$ ten $\beta t^{j}$ a $Id$ v $e^{E}$ c$)^{2}u$.
-
+D'après **Q42**, $E = \bigoplus_{i=1}^{p} E_{i} \oplus \bigoplus_{j=1}^{q} F_{j}$ avec $E_{i} = ker(u - \alpha_{i} Id_{E})$ et $F_{j} = ker(u - \beta_{j} Id_{E})^{2}$.
+Ces sous-espaces sont stables par $u$ : ce sont des noyaux de polynômes en $u$, qui commutent avec $u$
+(argument de **Q22**).
 Découpage de $E_{i}$. Si $E_{i} /= \{0\}$, pour tout $x \in E_{i}$ on a $u(x) = \alpha_{i}x$ : l'endomorphisme induit est
 l'homothétie de rapport $\alpha_{i}$, donc toute droite de $E_{i}$ est stable par $u$. En prenant une base $(v_{1},...,v_{d_{i}})$
 de $E_{i}$, on obtient $E_{i} = \bigoplus_{l=1}^{d_{i}} Vect(v_{l})$, somme directe de droites stables par $u$.
@@ -1352,14 +1399,15 @@ $E = E_{1} = ker(u - \alpha_{1}Id) \oplus \cdot\cdot\cdot \oplus F_{1} = ker(u -
 
 $\alpha^{i} (0)$
 
-**...** $\Bigl(_{\beta_{j}} 1 \Bigr)$
-
+**...**
+$\Bigl(_{\beta_{j}} 1 \Bigr)$
 $0 \beta_{j}$
 
 **...**
 $(0) \beta_{j}\prime$
 
-**Figure 5** – Structure obtenue en **Q43**. La décomposition de **Q42** do $\Bigl($ n $n_{\beta}e_{j} u_{1}$ n $\Bigr)$ e matrice diagonale par
+**Figure 5** – Structure obtenue en **Q43**. La décomposition de **Q42** donne une matrice diagonale par
+$\Bigl(\beta_{j} 1 \Bigr)$
 blocs : blocs $1 \times 1$ égaux à $\alpha_{i}$ sur les $E_{i}$, et sur chaque $F_{j}$ des blocs $0 \beta_{j}$ (paires de **Q35**) ainsi
 que des blocs $1 \times 1$ égaux à $\beta_{j}$ (vecteurs du noyau de $\theta_{j}$ hors de son image).
 

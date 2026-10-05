@@ -30,8 +30,8 @@ démarche doit être explicitée et illustrée, et non les seules qui « rapport
 structure, sans aucun barème chiffré — il n'y en a pas de public :
 • les trois parties sont réellement indépendantes ; A II ne suppose que $E_{J}$ (donné), A I ne sert pas
 à B ; on peut donc commencer par n'importe laquelle ;
-• d $\rightarrow$ euéxnebrlgoicessednechvaibînréastimoné)riettenQt2d2'–êtQre28tr(aailtléesr-dr'eutnoutrradiatnssanlas ecrarveiutér d $\rightarrow$'alfignèebsrsee):.QU6n–eQe8rr(eSuchrrdöedisniggneer
-
+• deux blocs enchaînés méritent d'être traités d'un trait sans erreur d'algèbre : Q6–Q8 (Schrödinger
+$\rightarrow$ énergies de vibration) et Q22–Q28 (aller-retour dans la cavité $\rightarrow$ finesse). Une erreur de signe
 ou de facteur $2$ au début s'y propage jusqu'au bout ;
 • les questions Q13, Q43 et Q44 s'appuient sur la lecture des figures 3 et 6 : les valeurs doivent être
 relevées sur les axes, pas devinées.
@@ -51,9 +51,9 @@ de rappel élastique, sous la forme canonique de l'oscillateur harmonique, puis 
 générale de cette équation différentielle linéaire du second ordre à coefficients constants.
 **Rédaction.** La force de rappel s'écrit $F_{x} = -\mu\omega_{0}^{2} x$ (elle dérive de $E_{p} = \frac{1}{2}\mu\omega_{0}^{2}x^{2}$ par $F_{x} =$
 $-dE_{p}/dx$). Le principe fondamental de la dynamique appliqué à la particule de masse $\mu$ dans le
-référentiel d'étude, supposé galiléen, projeté sur $(Ox)$, donne $\mu x\ddot = -\mu\omega_{0}^{2}x$, soit
+référentiel d'étude, supposé galiléen, projeté sur $(Ox)$, donne $\mu\ddot{x} = -\mu\omega_{0}^{2}x$, soit
 
-$x\ddot(t) + \omega_{0}^{2} x(t) = 0$
+$\ddot{x}(t) + \omega_{0}^{2} x(t) = 0$
 
 Son équation caractéristique $r^{2} + \omega_{0}^{2} = 0$ a pour racines $\pm j\omega_{0}$ ( $\omega_{0} > 0$) : les solutions réelles sont
 
@@ -74,7 +74,7 @@ $\frac{x co}{k/\mu}$
 possible — c'est ce point qui sera contredit par le modèle quantique en Q4.
 **Rédaction.** Avec $x(t) = X_{m} cos(\omega_{0}t + \varphi)$ :
 
-$E_{c}(t) = \frac{1}{2}\mu x\dot^{2} = \frac{1}{2}\mu\omega_{0}^{2}X_{m}^{2} sin^{2}(\omega_{0}t + \varphi), E_{p}(t) = \frac{1}{2}\mu\omega_{0}^{2}x^{2} = \frac{1}{2}\mu\omega_{0}^{2}X_{m}^{2} cos^{2}(\omega_{0}t + \varphi).$
+$E_{c}(t) = \frac{1}{2}\mu\dot{x}^{2} = \frac{1}{2}\mu\omega_{0}^{2}X_{m}^{2} sin^{2}(\omega_{0}t + \varphi), E_{p}(t) = \frac{1}{2}\mu\omega_{0}^{2}x^{2} = \frac{1}{2}\mu\omega_{0}^{2}X_{m}^{2} cos^{2}(\omega_{0}t + \varphi).$
 
 Les valeurs moyennes temporelles sur une période valent, puisque $\langle cos^{2}\rangle = \langle sin^{2}\rangle = \frac{1}{2}$ :
 
@@ -83,7 +83,7 @@ $\langle E_{c}\rangle = \langle E_{p}\rangle = \frac{1}{4}\mu\omega_{0}^{2}X_{m}
 Ces trois quantités sont proportionnelles à $X_{m}^{2} \geq 0$ : elles sont positives ou nulles, et elles s'annulent
 toutes les trois simultanément pour $X_{m} = 0$, c'est-à-dire pour la particule immobile en $x = 0$ — état
 parfaitement autorisé en mécanique classique (c'est la solution de l'équation de Q1 avec $x(0) = 0$ et
-$x\dot(0) = 0$). Donc
+$\dot{x}(0) = 0$). Donc
 
 $\langle E_{c}\rangle_{min} = \langle E_{p}\rangle_{min} = \langle E_{m}\rangle_{min} = 0$ (valeurs atteintes, pour $X_{m} = 0).$
 
@@ -102,11 +102,12 @@ classique est le point de comparaison de Q4 — le noter dès maintenant fait ga
 définition même de la variance : $\Delta x^{2} = \langle x^{2}\rangle - \langle x\rangle^{2}$. Il faut donc établir que $\langle x\rangle = 0$ et $\langle p_{x}\rangle = 0$
 dans un état stationnaire de ce puits.
 **Rédaction.** L'état considéré est un état stationnaire lié, de fonction d'onde $\Psi(x,t) = \varphi(x)\chi(t)$
-avec $\vert\Psi\vert^{2} = \vert\varphi\vert^{2}$ indépendant du temps et $\varphi \rightarrow 0$ e $n_{2} \pm_{2}\infty$ (état lié, normalisable).
-(i) $\langle x\rangle = 0$. L'énergie potentielle $E_{p}(x) = \frac{1}{2}\mu\omega_{0}x$ est paire. Si $\varphi(x)$ est solution de l'équation
+avec $\vert\Psi\vert^{2} = \vert\varphi\vert^{2}$ indépendant du temps et $\varphi \rightarrow 0$ en $\pm\infty$ (état lié, normalisable).
+(i) $\langle x\rangle = 0$. L'énergie potentielle $E_{p}(x) = \frac{1}{2}\mu\omega_{0}^{2}x^{2}$ est paire. Si $\varphi(x)$ est solution de l'équation
 de Schrödinger stationnaire d'énergie $E$, alors $x \mapsto \varphi(-x)$ l'est aussi, avec la même énergie ; les
 états liés d'un puits à une dimension n'étant pas dégénérés (résultat admis), $\varphi(-x) = \pm\varphi(x)$. Dans
-lfeosncdteiounx icmaspalairedecnosnivtéerdgeenptreo).baDb'ioliùté $\vert\varphi\vert^{2}$ est paire, donc $\langle x\rangle = \int_{\mathbb{R}} x\vert\varphi(x)\vert^{2}dx = 0$ (intégrale d'une
+les deux cas la densité de probabilité $\vert\varphi\vert^{2}$ est paire, donc $\langle x\rangle = \int_{\mathbb{R}} x\vert\varphi(x)\vert^{2}dx = 0$ (intégrale d'une
+fonction impaire convergente). D'où
 
 $\Delta x^{2} = \langle x^{2}\rangle - \langle x\rangle^{2} = \langle x^{2}\rangle.$
 
@@ -114,7 +115,8 @@ $\Delta x^{2} = \langle x^{2}\rangle - \langle x\rangle^{2} = \langle x^{2}\rang
 réels et $E$ est réelle : on peut choisir $\varphi$ réelle (à un facteur de phase global près, sans effet sur les
 moyennes). Alors
 
-$\langle p_{x}\rangle = \int_{\mathbb{R}} \varphi^{\ast}\Bigl( - j\hslash\frac{d\varphi}{dx}\Bigr)dx = -j\hslash\int_{\mathbb{R}} \varphi\varphi^{\prime} dx = -j\hslash\Bigl[\frac{\varphi^{2}}{2}\Bigr]_{-\infty}^{+\infty} = 0,$
+$\langle p_{x}\rangle = \int_{\mathbb{R}} \varphi - j\hslash\frac{d\varphi}{dx} dx = -j\hslash\int_{\mathbb{R}} \varphi\varphi dx = -j\hslash \frac{\varphi^{2}}{2} -_{\infty} = 0,$
+$\ast\Bigl( \Bigr) \prime \Bigl[ \Bigr]^{+\infty}$
 
 puisque $\varphi \rightarrow 0$ à l'infini. D'où $\Delta p_{x}^{2} = \langle p_{x}^{2}\rangle$.
 
@@ -237,8 +239,8 @@ $\epsilon = E/(\hslash\omega_{0})$.
 donne, en séparant les variables,
 $\chi(t) = \chi_{0} e^{-jEt/\hslash}$
 
-(s $\chi$ t $a_{0}$ tioconnnsatiaren)t.e ; $\vert\chi\vert^{2} = \vert\chi_{0}\vert^{2}$ est bien indépendant du temps, comme il se doit pour un état
-
+( $\chi_{0}$ constante ; $\vert\chi\vert^{2} = \vert\chi_{0}\vert^{2}$ est bien indépendant du temps, comme il se doit pour un état
+stationnaire).
 La partie spatiale vérifie l'équation de Schrödinger indépendante du temps :
 
 $-\frac{\hslash^{2}}{2\mu} \frac{d^{2}\varphi}{dx^{2}} + \frac{1}{2}\mu\omega_{0}^{2}x^{2} \varphi = E \varphi.$
@@ -269,15 +271,17 @@ de Q6, et on simplifie par l'exponentielle qui ne s'annule jamais.
 $-u^{2}/2$
 **Rédaction.** Avec $\varphi(u) = \mathcal{H}(u)e$ :
 
-$\varphi^{\prime}(u) = \bigl(\mathcal{H}^{\prime}(u) - u\mathcal{H}(u)\bigr)e^{-u^{2}/2}, 2 2$
+$\varphi^{\prime}(u) = \bigl(\mathcal{H}^{\prime}(u) - u\mathcal{H}(u)\bigr)e^{-u^{2}/2},$
 
-$\varphi^{\prime\prime}(u) = \Bigl(\bigl(\mathcal{H}^{\prime\prime}(u) - \mathcal{H}(u) - u\mathcal{H}^{\prime}(u)\bigr)e^{-u} /^{2} - u\Bigr)\bigl(\mathcal{H}^{\prime}(_{2}u) - u\mathcal{H}(u)\bigr)e^{-u} /^{2}$
+$\varphi^{\prime\prime}(u) = \bigl(\mathcal{H}^{\prime\prime}(u) - \mathcal{H}(u) - u\mathcal{H}^{\prime}(u)\bigr)e^{-u^{2}/2} - u\bigl(\mathcal{H}^{\prime}(u) - u\mathcal{H}(u)\bigr)e^{-u^{2}/2}$
 
-$= \mathcal{H}^{\prime\prime}(u) - 2u\mathcal{H}^{\prime}(u) + (u^{2} - 1)\mathcal{H}(u) e^{-u} /^{2}.$
+$\Bigl( \prime_{\prime} \prime 2 \Bigr) -_{u}2_{/2}$
+$= \mathcal{H} (u) - 2u\mathcal{H} (u) + (u - 1)\mathcal{H}(u) e .$
 
 En reportant dans $\varphi^{\prime\prime} + (2\epsilon - u^{2})\varphi = 0$ :
 
-$\Bigl(\mathcal{H}^{\prime\prime} - 2u\mathcal{H}^{\prime} + (u^{2} - 1)\mathcal{H} + (2\epsilon - u^{2})\mathcal{H}\Bigr)e^{-u^{2}/2} = 0.$
+$\Bigl( \prime_{\prime} \prime 2 2 \Bigr) -_{u}2_{/2}$
+$\mathcal{H} - 2u\mathcal{H} + (u - 1)\mathcal{H} + (2\epsilon - u )\mathcal{H} e = 0.$
 
 $-u^{2}/2 2$
 L'exponentielle $e$ ne s'annule pour aucun $u$ réel : on peut simplifier. Les termes en $u \mathcal{H}$ se
@@ -306,11 +310,14 @@ $-2nc_{n} + (2\epsilon - 1)c_{n} = 0 \Leftarrow_{c /=}\Rightarrow_{0} 2\epsilon 
 $n$
 Comme $\epsilon = E/(\hslash\omega_{0})$, les énergies de vibration de la molécule sont
 
-$E_{n} = \Bigl(n + \frac{1}{2}\Bigr)\hslash\omega_{0}, n \in \mathbb{N}$
+$E_{n} = n + \frac{1}{2} \hslash\omega_{0}, n \in \mathbb{N}$
+$\Bigl( \Bigr)$
 
 Deux conséquences à noter. (i) $E_{0} = \hslash\omega_{0}/2 /= 0$ : la borne de Q4 est exactement atteinte par
 le niveau fondamental — le modèle quantique et l'inégalité de Heisenberg sont cohérents. (ii) Les
-snqtuirviueceatxuupxrléisqeounseteuqélqueuemidleeinststappneactrst,rleasédrpoeatrvaétisbiordnae.ti $\hslash$ o $\omega n^{0}$ d:etloautfiegsulrees3trsaonistitcieonntsré $n$ s $\rightarrow$ ur $n$ un $+$ e $1$ uonniqtulea fmréêqmueenécneer $\omega g_{0}$ ie$/$, $2$ c $\pi\square$ e,
+niveaux sont équidistants, séparés de $\hslash\omega_{0}$ : toutes les transitions $n \rightarrow n + 1$ ont la même énergie, ce
+qui explique que le spectre de vibration de la figure 3 soit centré sur une unique fréquence $\omega_{0}/2\pi$,
+structurée seulement par la rotation. $\square$
 
 **Commentaire du correcteur.** Il faut dire pourquoi $\mathcal{H}^{\prime\prime}$ ne contribue pas (son degré est
 $n - 2 < n$) et pourquoi on peut diviser par $c_{n}$ (coefficient dominant, non nul par définition du
@@ -344,7 +351,9 @@ c'est lui qui donne l'espacement $2B$ entre raies consécutives d'une même bran
 **Stratégie.** On calcule l'énergie d'une transition rovibrationnelle dans les deux cas $\Delta J = +1$ et
 $\Delta J = -1$, on compare au centre de bande, puis on lit la figure 3 en repérant l'anomalie d'espacement
 qui marque ce centre.
-négivael **R** easu **é**,x **da** v **c** ib **ti** r **o** a **n** ti**.** onLn'eélnserégtaientabsséoprabréées ldoers $\hslash$ d $\omega'_{0}$ un(eQt8r)anestitlieosnc $($ o $n$ ns $=$ tan $0$ t$,$ e $Js^{\prime\prime})$ ro $\rightarrow$ tat $($ i $n$ on $=$ nel $1$ l$,$ e $Js^{\prime}$ é$)$ tvaanutts,ulpespodseéuexs
+**Rédaction.** L'énergie absorbée lors d'une transition $(n = 0,J^{\prime\prime}) \rightarrow (n = 1,J^{\prime})$ vaut, les deux
+niveaux vibrationnels étant séparés de $\hslash\omega_{0}$ (Q8) et les constantes rotationnelles étant supposées
+égales,
 
 $\Delta E = \hslash\omega_{0} + B\bigl[J^{\prime}(J^{\prime} + 1) - J^{\prime\prime}(J^{\prime\prime} + 1)\bigr],$ soit $hc\nu\tilde = \hslash\omega_{0} + B\bigl[J^{\prime}(J^{\prime} + 1) - J^{\prime\prime}(J^{\prime\prime} + 1)\bigr].$
 
@@ -399,9 +408,12 @@ le trou central : $2906$ et $2926$ sont les deux premières de la branche R, $28
 de la branche P. D'où :
 
 $-1 \prime\prime \prime$
-$\frac{\nu\tilde (cm ) J J branche transition}{2926 1 2 R n = 0,J^{\prime\prime} = 1 \rightarrow n = 1,J^{\prime} = 2}22980665 01 10$ RP $\left(nn == 00,,JJ_{\prime\prime}^{\prime\prime} == 01\right) \rightarrow\rightarrow \left(nn == 11,,JJ_{\prime}^{\prime} == 10\right)$
+$\frac{\nu\tilde (cm ) J J branche transition}{2926 1 2 R n = 0,J^{\prime\prime} = 1 \rightarrow n = 1,J^{\prime} = 2}$
 
-$2844 2 1$ P $\left(n = 0,J^{\prime\prime} = 2\right) \rightarrow \left(n = 1,J^{\prime} = 1\right)$
+$\left( \prime_{\prime} \right) \left( \prime \right)$
+$2906 0 1$ R $n = 0,J = 0 \rightarrow n = 1,J = 1$
+$2865 1 0$ P $\left(n = 0,J^{\prime\prime} = 1\right) \rightarrow \left(n = 1,J^{\prime} = 0\right)$
+$2844 2 1$ P $n = 0,J^{\prime\prime} = 2 \rightarrow n = 1,J^{\prime} = 1$
 
 Vérification. Avec $\nu\tilde_{0} = 2885,5$ et $\tilde{B} = 10,25 cm^{-1}$ (Q13), le modèle prévoit $R(0) = \nu\tilde_{0} + 2\tilde{B} =$
 $2906$, $R(1) = \nu\tilde_{0} + 4\tilde{B} = 2926,5$, $P(1) = \nu\tilde_{0} - 2\tilde{B} = 2865$ et $P(2) = \nu\tilde_{0} - 4\tilde{B} = 2844,5$ : les quatre
@@ -427,16 +439,18 @@ avec $\Delta J = \pm1$. D'après Q10, leurs nombres d'onde valent $\nu\tilde_{0}
 (branche P) : elles se répartissent donc symétriquement autour de $\nu\tilde_{0} \simeq 2886 cm^{-1}$, d'autant plus
 loin du centre que $J^{\prime\prime}$ est grand. Les autres transitions de la molécule tombent hors de la fenêtre : les
 transitions purement rotationnelles ( $n$ inchangé) ont des énergies $\Delta E_{J} = 2B(J + 1)$, soit quelques
-ednizvairinoens $5$ d $8$ e $00cmcm_{-1}^{-1}$ (.infrarouge lointain), et une transition $n = 0 \rightarrow n = 2$ demanderait $2\hslash\omega_{0}$, soit
-
+dizaines de $cm^{-1}$ (infrarouge lointain), et une transition $n = 0 \rightarrow n = 2$ demanderait $2\hslash\omega_{0}$, soit
+environ $5800 cm^{-1}$.
 (ii) Les grands $J^{\prime\prime}$ ne sont pas peuplés. L'intensité d'une raie d'absorption est proportionnelle
-pauopnuolamtbiorne ddeu mniovleéacuule $Js_{\prime\prime}$ deasntsploenndiévreéaeupdaer dleépfaarctt.euÀr dl'eéqBuoillitbzrmeatnhnerm $ex$ i $p$ q $\bigl($ u$-$ e $E$ à $l_{\prime}a_{\prime}/k$ tem $T$ p $\bigr)$ éraavteucre $ET_{\prime\prime}$, $=$ la
-$J B J$
+au nombre de molécules dans le niveau de départ. À l'équilibre thermique à la température $T$, la
+population du niveau $J^{\prime\prime}$ est pondérée par le facteur de Boltzmann $exp\bigl(-E_{J}\prime\prime/k_{B}T\bigr)$ avec $E_{J}\prime\prime =$
 $BJ^{\prime\prime}(J^{\prime\prime} + 1)$. Exprimé en $cm^{-1}$, à $T \simeq 300 K$ :
 
 $\frac{k_{B}T}{hc} = \frac{1,38 \times 10^{-23} \times 300}{1,9863 \times 10^{-23}} \simeq 2,1 \times 10^{2} cm^{-1}, \tilde{B} \simeq 10,25 cm^{-1}.$
 
-Làcoe $5$ rrf $\times$ aescp $1$ te $0$ o $u^{-}$ n $r^{4}$ dadpneotuBesroli $J$ tn $z^{\prime}o^{\prime}$ mb $=$ saen $1$ rn $2$ v.avbLalueesst.n $e$ O $x$ iv $p$ re $\bigl[$ ac$-$ ue $\tilde{B}$ sx r $JJa^{\prime \prime}i^{\prime \prime}$ e $(\gtrsim Js^{\prime}s^{\prime}1$ e $+2$ ra $1$ sieo$)$ n$/$ n $($ tt $k$ s $d^{B}$ iot $T$ un$/$ éce $h$ vs $c$ i$)$ ad $\bigr]$ ue:-sdiàellclà'héducehteelàle $5$ d $\times$ e l $1$ a $0^{-}m^{3}$ espuoruer, e $Jt^{\prime\prime}$ l $=$ es $1$ r $0$ aieest
+Le facteur de Boltzmann vaut $exp\bigl[-\tilde{B}J^{\prime\prime}(J^{\prime\prime} + 1)/(k_{B}T/hc)\bigr]$ : il chute à $5 \times 10^{-3}$ pour $J^{\prime\prime} = 10$ et
+à $5 \times 10^{-4}$ pour $J^{\prime\prime} = 12$. Les niveaux $J^{\prime\prime} \gtrsim 12$ sont donc vides à l'échelle de la mesure, et les raies
+correspondantes inobservables. Or ces raies seraient situées au-delà de
 
 $\nu\tilde_{0} \pm 2\tilde{B} \times 12 \simeq 2886 \pm 246 cm^{-1},$ soit hors de $[2640;3130] cm^{-1}.$
 
@@ -459,7 +473,9 @@ est mentionnée pour cohérence avec la figure, pas utilisée dans la démonstra
 **Commentaire du correcteur.** La réponse « parce que les règles de sélection l'interdisent » est
 incomplète : les règles de sélection autorisent des raies pour tout $J^{\prime\prime}$, aussi grand soit-il ; ce qui les
 éteint, c'est la population du niveau de départ. Inversement, invoquer seulement Boltzmann sans
-dmdeiêremlapeqouuunersiqttuéioo—ni isllaann'dsyornaépnpoéaenss«ed. $1$'aPu $c$ i $m$ tèr $g_{-}$ ee $s_{1}$ nb $\leftrightarrow$ uamn $1$ dé$,9$ eris $8$ q $6$ (u $3$ reo $\times$ tcal $1$ at $0$ iso $s_{-}$ n $i_{2}q_{3}$ upe $J$ ur:»e,cdohemalrp'méanrooennricq $k$ é $u_{B}$ ee $T$ s $n$ tàl $=$ à $\tilde{B}$ p $0$ os $\rightarrow$ aunrs $2$ cce)olalna.visesretilradmanositliaé
+dire pourquoi il n'y a pas d'autres bandes (rotation pure, harmonique $n = 0 \rightarrow 2$) laisse la moitié
+de la question sans réponse. Piège numérique classique : comparer $k_{B}T$ à $\tilde{B}$ sans convertir dans la
+même unité — la donnée « $1 cm^{-1} \leftrightarrow 1,9863 \times 10^{-23} J$ » de l'énoncé est là pour cela.
 
 **Question Q13**
 
@@ -484,8 +500,8 @@ $\sqrt{2}\surd$
 $u(\nu\tilde_{0}) = \frac{2}{2} u(\nu\tilde) = 0,71 cm^{-1}, u(\tilde{B}) = u(\nu\tilde) = 0,35 cm^{-1}.$
 $4$
 
-$10_{-}(_{2}b_{3}$) $J$ L)o:ngueur de liaison $d_{0}$. On a $B = hc\tilde{B}$, avec la conversion de l'énoncé ( $1 cm^{-1} \leftrightarrow 1,9863 \times$
-
+(b) Longueur de liaison $d_{0}$. On a $B = hc\tilde{B}$, avec la conversion de l'énoncé ( $1 cm^{-1} \leftrightarrow 1,9863 \times$
+$10^{-23} J$) :
 $B = 10,25 \times 1,9863 \times 10^{-23} = 2,036 \times 10^{-22} J.$
 
 La masse réduite est celle du couple $1H–^{35}Cl$ (isotope majoritaire, $76 \%$) :
@@ -530,7 +546,8 @@ incertitudes — que l'énoncé demande explicitement. Trois erreurs guettent. (
 l'écart n'est que de $3 \%$ sur $\mu$, donc $1,5 \%$ sur $d_{0}$, mais c'est une faute de modèle, la masse réduite
 étant définie par l'énoncé. (ii) Confondre $\tilde{B}$ et $2\tilde{B}$ : l'espacement entre raies voisines d'une même
 branche vaut $2\tilde{B}$, et l'écart entre les deux raies centrales vaut $4\tilde{B}$. (iii) Oublier la division par deux
-dsaenls'icnhcieffrrteitsusdiegnriefilcaatitvifes lcoorhsédreuntpsa(siscaigtero $\tilde{B}$ is $\rightarrow$ au $dp_{0}$ lu(sr)ancienevacuatrrpéaes).grEannfidn-c,huosne.résultat sans unité ou
+de l'incertitude relative lors du passage $\tilde{B} \rightarrow d_{0}$ (racine carrée). Enfin, un résultat sans unité ou
+sans chiffres significatifs cohérents (ici trois au plus) ne vaut pas grand-chose.
 
 **Question Q14**
 
@@ -573,57 +590,65 @@ I — Cavité sans pertes
 
 **Question Q15**
 
-**Stratégie.** Question de cours ; on écrit les quatre équations locales avec $\rho = 0$ et $\vec{\jmath} = \vec0$ (vide).
+**Stratégie.** Question de cours ; on écrit les quatre équations locales avec $\rho = 0$ et $\vec{\jmath} = \vec{0}$ (vide).
 
 **Rédaction.** Dans le vide, sans charge ni courant :
 
-$div E\vec = 0 ; div B\vec = 0 ; -r\rightarrow otE\vec = -\frac{\partial B\vec}{\partial t} ; -r\rightarrow otB\vec = \mu_{0}\epsilon_{0}\frac{\partial E\vec}{\partial t}$
+$div \vec{E} = 0 ; div \vec{B} = 0 ; rot\vec{E} = -\frac{\partial B\vec}{\partial t} ; rot\vec{B} = \mu_{0}\epsilon_{0}\frac{\partial E\vec}{\partial t}$
+$-\rightarrow -\rightarrow$
 
 (respectivement : Maxwell-Gauss, Maxwell-flux (ou Maxwell-Thomson), Maxwell-Faraday, Maxwell-
 Ampère). $\square$
 
 **Commentaire du correcteur.** Deux fautes fréquentes : oublier de préciser que $\rho = 0$ et
-$\vec{\jmath} = \vec0$ (l'énoncé demande les équations dans le vide, il faut donc dire ce qu'on a annulé), et écrire
-$-r$ li $\rightarrow o$ g $t$ n $B$ e $\vec$ e $=$ t n $\mu e_{0}\vec{\jmath}$ p $+$ eu $\mu t_{0}$ p $\epsilon_{0}$ a $\partial s_{t}$ n $E\vec$ uisraen.s supprimer le terme de courant. Nommer les quatre équations coûte une
+$\vec{\jmath} = \vec{0}$ (l'énoncé demande les équations dans le vide, il faut donc dire ce qu'on a annulé), et écrire
+$-\rightarrow$
+$rot\vec{B} = \mu_{0}\vec{\jmath}+\mu_{0}\epsilon_{0}\partial_{t}\vec{E}$ sans supprimer le terme de courant. Nommer les quatre équations coûte une
+ligne et ne peut pas nuire.
 
 **Question Q16**
 
 **Stratégie.** On prend le rotationnel de Maxwell-Faraday et on utilise l'identité du formulaire, en
-exploitant $div E\vec = 0$.
+exploitant $div \vec{E} = 0$.
 
 **Rédaction.** Prenons le rotationnel de Maxwell-Faraday :
 
-$-r\rightarrow ot\bigl(-r\rightarrow otE\vec\bigr) = -\frac{\partial}{\partial t}\bigl(-r\rightarrow otB\vec\bigr) = -\mu_{0}\epsilon_{0}\frac{\partial^{2}E\vec}{\partial t^{2}},$
+$rot rot\vec{E} = -\frac{\partial}{\partial t} rot\vec{B} = -\mu_{0}\epsilon_{0}\frac{\partial^{2}E\vec}{\partial t^{2}},$
+$-\rightarrow\bigl(-\rightarrow \bigr) \bigl(-\rightarrow \bigr)$
 
 l'interversion des dérivations spatiale et temporelle étant licite pour des champs de classe $\mathcal{C}^{2}$. Le
-Dfo'romùulaire donne $-r\rightarrow ot(-r\rightarrow otE\vec) = -g-ra\rightarrow d(divE\vec) - \Delta E\vec = -\Delta E\vec$, puisque $div E\vec = 0$ dans le vide (Q15).
-
-$\Delta E\vec - \frac{1}{c^{2}} \frac{\partial^{2}E\vec}{\partial t^{2}} = \vec0$ avec $c = \sqrt{0 0}\frac{1}{\mu \epsilon}$
+$-\rightarrow -\rightarrow --\rightarrow$
+formulaire donne $rot(rot\vec{E}) = grad(div\vec{E}) - \Delta\vec{E} = -\Delta\vec{E}$, puisque $div \vec{E} = 0$ dans le vide (Q15).
+D'où
+$\Delta\vec{E} - \frac{1}{c^{2}} \frac{\partial^{2}E\vec}{\partial t^{2}} = \vec{0}$ avec $c = \sqrt{0 0}\frac{1}{\mu \epsilon}$
 
 qui est l'équation de d'Alembert à trois dimensions, de célérité $c = 2,998 \times 10^{8} m \cdot s^{-1}$ : la célérité
 de la lumière dans le vide. $\square$
 
 **Commentaire du correcteur.** Le point à ne pas escamoter est l'annulation du terme
-$-g$ L$-r$ e $a\rightarrow d$ se $($ c $d$ o $iv$ nd $E\vec$ p$)$ o:ineltleesrtepdoese«spurréMcisaexrwleallc-éGléaruitsés d»,ancsomlemveidde,emetaenldleés:erdaoitnfnaeurss $c$ e $=$ en $1/$ p $\surd$ ré $\mu$ sen $\epsilon$ ceedtescahvaarlgeeusr.
-
-$0 0$
+$--\rightarrow$
+$grad(div\vec{E})$ : elle repose sur Maxwell-Gauss dans le vide, et elle serait fausse en présence de charges.
+$\surd$
+Le second point est de « préciser la célérité », comme demandé : donner $c = 1/ \mu_{0}\epsilon_{0}$ et sa valeur
 numérique.
 
 **Question Q17**
 
 **Stratégie.** On injecte l'onde plane progressive harmonique dans l'équation de d'Alembert, en
 notation complexe.
-$j(\omega t-\vec k\vec{\cdot r}) 2 2 2$
-L'éq **R** u **é** at **d** i **a** on **ct** d **io** e **n** d**.**'APleomur $b_{\frac{E\vec}{er}}$ t $=d_{\frac{E_{0}}{e Q}}$ 1 $e$ 6 donne $\vec{u}_{y}$, les opérateurs se réduisent à $\Delta \rightarrow -k$ et $\partial_{t} \rightarrow -\omega$ .
+**Rédaction.** Pour $\frac{E\vec}{er} = e^{j(\omega t-\vec{k}\vec{\cdot r})} \vec{u}_{y}$, les opérateurs se réduisent à $\Delta \rightarrow -k^{2}$ et $\partial_{t}^{2} \rightarrow -\omega^{2}$.
+$\frac{E_{0}}{e Q}$
+L'équation de d'Alemb t d 16 donne
 
-$\Bigl(-k^{2} + \frac{\omega^{2}}{c^{2}}\Bigr)E\vec = \vec0.$
+$-k + \frac{\omega^{2}}{c^{2}} \vec{E} = \vec{0}.$
+$\Bigl( 2 \Bigr)$
 
 Cette égalité doit valoir pour un champ non identiquement nul, d'où la relation de dispersion
 
 $k^{2} = \frac{\omega^{2}}{c^{2}}$ soit $k = \frac{\omega}{c} (k > 0)$
 
 Le vide n'est pas dispersif : les vitesses de phase $\omega/k$ et de groupe $d\omega/dk$ valent toutes deux $c$. $\square$
-**Commentaire du correcteur.** Il faut justifier qu'on peut simplifier par $E\vec$ (champ non nul),
+**Commentaire du correcteur.** Il faut justifier qu'on peut simplifier par $\vec{E}$ (champ non nul),
 sans quoi on divise par zéro. Attention également à ne pas confondre la relation de dispersion
 (relation entre $\omega$ et $k$) avec la structure de l'onde (transversalité), qui n'est pas demandée ici.
 
@@ -631,19 +656,19 @@ sans quoi on divise par zéro. Attention également à ne pas confondre la relat
 
 **Stratégie.** Sur un conducteur parfait, le champ est nul à l'intérieur du métal ; la relation de
 passage fournie ne permet de discontinuité que sur la composante **normale** du champ électrique,
-donc la composante tangentielle s'annule à la surface. Le champ $E\vec$ étant selon $\vec{u}_{y}$, il est tangentiel
+donc la composante tangentielle s'annule à la surface. Le champ $\vec{E}$ étant selon $\vec{u}_{y}$, il est tangentiel
 aux deux miroirs.
 **Rédaction.** Le champ total dans la cavité s'écrit
 
-$E\vec (x,t) = \bigl(E_{0+} e^{-jkx} + E_{0-} e^{+jkx}\bigr)e^{j\omega t} \vec{u}_{y}.$
+$\vec{E}(x,t) = \bigl(E_{0+} e^{-jkx} + E_{0-} e^{+jkx}\bigr)e^{j\omega t} \vec{u}_{y}.$
 
 Dans un conducteur parfait, le champ électromagnétique est nul. Appliquons la relation de passage
 du formulaire en un point du miroir $M_{1}$ ( $x = 0$), en prenant le milieu $1$ = le conducteur et le milieu
 $2$ = le vide de la cavité, de sorte que $\vec{n}_{12} = \vec{u}_{x}$ :
 
-$E\vec(M_{2},t) - E\vec(M_{1},t) = \frac{\sigma(M,t)}{\epsilon_{0}} \vec{u}_{x}.$
+$\vec{E}(M_{2},t) - \vec{E}\{ (M\}\{_{1},t\}) = \frac{\sigma(M,t)}{\epsilon_{0}} \vec{u}_{x}.$
 
-$\{ =\}\{_{\vec{0}} \}$
+$=\vec{0}$
 
 Le second membre est porté par $\vec{u}_{x}$ : la composante selon $\vec{u}_{y}$ du champ dans la cavité est donc nulle
 en $x = 0$. Le même raisonnement en $x = L$ (avec $\vec{n}_{12} = -\vec{u}_{x}$) donne l'annulation en $x = L$. Comme
@@ -654,9 +679,9 @@ $\square$
 
 **Commentaire du correcteur.** L'énoncé renvoie explicitement au formulaire : il faut donc
 s'en servir, et non asséner « la composante tangentielle est continue ». Le raisonnement en une
-ligne est : le saut de $E\vec$ est **normal** à l'interface, donc la composante tangentielle est continue, donc
+ligne est : le saut de $\vec{E}$ est **normal** à l'interface, donc la composante tangentielle est continue, donc
 nulle puisqu'elle est nulle dans le métal. Attention aussi à ne pas écrire la condition sur le champ
-magnétique (qui, lui, est discontinu par les courants surfaciques) : la question porte sur $E\vec$.
+magnétique (qui, lui, est discontinu par les courants surfaciques) : la question porte sur $\vec{E}$.
 
 **Question Q19**
 
@@ -679,8 +704,8 @@ $\nu = m \times FSR$ avec $FSR = \frac{c}{2L}, m \in \mathbb{N}^{\ast}$
 $\frac{m \nu \nu}{\ast}$
 
 La restriction $m \in \mathbb{N}$ s'impose : $m = 0$ donne $k = 0$ donc un champ nul, et $m < 0$ redonne les
-mêmes ondes stationnaires (le changement $m \rightarrow -m$ revient à échanger les rôles de $E_{0+}$ et $\frac{E_{0-}}{E_{0+}}$). $\square$
-
+mêmes ondes stationnaires (le changement $m \rightarrow -m$ revient à échanger les rôles de $E_{0+}$ et ). $\square$
+$\frac{E_{0-}}{E_{0+}}$
 **Commentaire du correcteur.** Deux exigences. (i) Justifier l'exclusion de la solution $= 0$
 : sans cela, la quantification n'est pas démontrée, elle est postulée. (ii) Justifier $m \geq 1$, que l'énoncé
 impose (« entier naturel non nul ») : le mode $m = 0$ correspond à un champ nul, ce n'est pas
@@ -758,8 +783,8 @@ une réflexion externe.
 **Question Q22**
 
 **Stratégie.** L'onde qui va vers la gauche est celle qui a été réfléchie sur $M_{2}$, resté un conducteur
-parfait : on applique la condition aux limites de Q18 en $x = L$. $\bigl( -_{jkx} +_{jkx}\bigr) j_{\omega t}$
-**Rédaction.** Dans la cavité, le champ s'écrit $\frac{E\vec}{ir}(x,t) = E_{D}e + E_{G}e e \vec{u}_{y}$, les
+parfait : on applique la condition aux limites de Q18 en $x = L$.
+**Rédaction.** Dans la cavité, le champ s'écrit $\frac{E\vec}{ir}(x,t) = \bigl(E_{D}e^{-jkx} + E_{G}e^{+jkx}\bigr)e^{j\omega t}\vec{u}_{y}$, les
 amplitudes $E_{D}$ et étant définies en $x = 0$. Le m oir $M_{2}$ est inchangé (conducteur parfait) :
 $\frac{E_{G}}{mp}$
 d'après Q18, le cha électrique tangentiel s'y annule, soit en $x = L$
@@ -783,8 +808,8 @@ des modes en $kL = (m + \frac{1}{2})\pi$, en contradiction avec Q19.
 **Rédaction.** En reportant $E_{G} = - e^{-2jkL}$ (Q22) dans $E_{D} = \tau + rE_{G}$ (Q21) :
 $\frac{E_{D}}{2jkL} \frac{E_{p}}{2jk}$
 
-$\sqrt{T}E_{D} =\sqrt{1 - R}\tau E_{p} -\surd r E_{D} e^{-} \Leftarrow\Rightarrow E_{D}\bigl(1 + r e^{-} L\bigr) = \tau E_{p}.$
-
+$E_{D} = \tau E_{p} - r E_{D} e^{-} \Leftarrow\Rightarrow E_{D}\bigl(1 + r e^{-} L\bigr) = \tau E_{p}.$
+$\sqrt{T}\sqrt{1 - R}\surd$
 Avec $r = - R$ et $\tau = =$ :
 $\sqrt{R}$
 $\frac{E_{D}}{E_{p}} = \surd_{\frac{1 -}{R}_{-2jkL}}$
@@ -807,13 +832,16 @@ $\vert1 - e \vert$ et on fait apparaître $sin (kL)$ à l'aide de $1 - cos2\thet
 $I \propto \vert E\vert^{2}$ avec le même coefficient de proportionnalité :
 
 $2$
-$\frac{I_{D}}{I_{p}} = \vert\frac{E_{D}}{E_{p}}\vert = \frac{1 - R}{\vert -^{2jkL}\vert^{2}}1 - \sqrt{R}e .$
+$\frac{I_{D}}{I_{p}} = \vert\frac{E_{D}}{E_{p}}\vert = \frac{1 - R}{\vert -^{2jkL}\vert^{2}}\sqrt{R} .$
 
-Or $\vert1 - \sqrt{R}e^{-2jkL}\vert^{2} = \bigl(1 - \sqrt{R}cos2kL\bigr)^{2} + Rsin^{2} 2kL = 1 + R - 2\sqrt{R}cos(2kL),$
+$1 - e$
+
+Or $\sqrt{R} -_{2jkL} 2 \sqrt{R} 2 2 \sqrt{R}$
+$\vert1 - e \vert = \bigl(1 - cos2kL\bigr) + Rsin 2kL = 1 + R - 2 cos(2kL),$
 
 et, avec $1 - cos(2kL) = 2sin^{2}(kL)$ :
-$1 + R - 2\sqrt{R}cos(2kL) = \bigl(1 - \sqrt{R}\bigr)^{2} + 2\sqrt{R}\bigl(1 - cos2kL\bigr) = \bigl(1 - \sqrt{R}\bigr)^{2} + 4\sqrt{R} sin^{2}(kL).$
-
+$\sqrt{R} \sqrt{R} 2 \sqrt{R} \sqrt{R} 2 \sqrt{R} 2$
+$1 + R - 2 cos(2kL) = \bigl(1 - \bigr) + 2 \bigl(1 - cos2kL\bigr) = \bigl(1 - \bigr) + 4 sin (kL).$
 $\sqrt{R} 2$
 En factorisant par $(1 - )$ :
 
@@ -833,8 +861,9 @@ $\square$
 $\sqrt{R} \sqrt{R}$
 **Commen** $\surd$ **t e du correcteur.** La forme factorisée $g = (1 + )/(1 - )$ est préférable à
 $\frac{air}{R}_{2}$
-$($ é $1$ cr$-$ ire $R\vert)1/-(1\sqrt{R}- e_{-2})_{jkL}$: $\vert_{2}$ ell $=$ e s $1$ e $+$ ca $R$ lcu$-$ le $2\surd d_{\frac{e t}{R}}c$ ê $o$ te $s($ e $2$ t $kL$ m$)$ ondtermeaqnudee $g$ de $\rightarrow$ n $\infty$ e pqasuaonudbl $R$ ier $\rightarrow$ le $1$ d.ouPbièlegepdroedcuailtcu; lle:
-
+$(1 - R)/(1\sqrt{R}- )$ : elle se calcule $\surd$ d ête et montre que $g \rightarrow \infty$ quand $R \rightarrow 1$. Piège de calcul :
+$-_{2jkL} 2 \frac{e t}{R}$
+écrire $\vert1 - e \vert = 1 + R - 2 cos(2kL)$ demande de ne pas oublier le double produit ; le
 contrôle est $R = 0$ (miroir transparent) $\Rightarrow g = 1$ et $I_{D} = I_{p}$, ce qui est bien le résultat attendu.
 
 **Question Q25**
@@ -850,9 +879,8 @@ $1 - 2,02 \times 10$
 Le rapport s'écrit $\frac{I_{D}}{I_{p}} = \frac{g}{1 + \mathcal{M}sin^{2}(kL)}$ avec $\mathcal{M} \gg 1$.
 
 $\sqrt{\mathcal{M}} -_{2}$
-• **H** $\mathcal{M}$ **o** $s$ **r** $i$ **s** $n_{2}$ **r** $($ **é** $k$ **s** $L$ **o**$)$ **n** e **a** t **n** $I$ **ce.**$/I$ Dè $\simeq$ s q $g$ u$/$ e $(\mathcal{M}\vert sisnin(k_{2}Lk)L\vert)\gg\ll1g/$. Pou $=$ r u $1$ n$,0$ e $\times$ va $1$ le $0$ ur ,tylepidquéneo $s$ m $in$ i $n_{2}($ a $k$ t $L$ eu$)$ r $=$ es $t_{\frac{1}{2}}$,doonmionbétipenart
-
-$D p$
+• **Hors résonance.** Dès que $\vert sin(kL)\vert \gg 1/ = 1,0 \times 10$ , le dénominateur est dominé par
+$\mathcal{M}sin^{2}(kL)$ et $I_{D}/I_{p} \simeq g/(\mathcal{M}sin^{2} kL) \ll g$. Pour une valeur typique $sin^{2}(kL) = \frac{1}{2}$, on obtient
 $I_{D}/I_{p} = 98,0/(1 + 4,8 \times 10^{3}) = 2,0 \times 10^{-2}$, soit près de $5000$ fois moins qu'au maximum : le
 rayonnement de pompe ne pénètre pratiquement pas dans la cavité.
 • **À la résonance.** Le rapport est maximal quand $sin^{2}(kL) = 0$, et il vaut alors $g = 98,0$ : l'intensité
@@ -975,9 +1003,9 @@ $\square$
 **Comment** $\surd$ **a du correcteur.** Trois points de rigueur. (i) L'approximation $sin\delta \simeq \delta$ doit être
 $\frac{ire}{\mathcal{M}}$
 justifiée par $1/ \ll 1$, ce qui est vrai ici mai $\surd$ s faux pour un miroir médiocre ; sans cette hypothèse
-lc(eieiicq)auIliclupflaeuremxtaevctétrdidfieoetnrrnalenarsacpioothr $\Delta$ téer $($ re $k$ nl $L$ ace$)$ laa $=$ rvge $2$ ecu $a$ rl $r$' $c$ hs $s$ ay $i$ n $n$ ps $($ o $1$ tr$/$ hecèas $\mathcal{M}$ elcud$)$ le., el('tiéin)co'Lensactécleo(n $\Delta$ mv $\nu$ êemrsnieoénagrlg $k$ igu $L$ ema $\leftrightarrow$ benlet $\nu$ dqeeusvitasnleitnrvéli'arIiaSreLe)n: :Qcu'4en4set.
-
-$c$
+le calcul exact donnerait $\Delta(kL) = 2arcsin(1/ \mathcal{M})$. (ii) La conversion $kL \leftrightarrow \nu$ est linéaire : c'est
+ce qui permet de transporter la largeur sans recalcul, et c'est le même argument qui servira en Q44.
+(iii) Il faut vérifier la cohérence avec l'hypothèse de l'énoncé ( $\Delta\nu_{c}$ négligeable devant l'ISL) : une
 finesse de $1,5$ l'aurait invalidée.
 
 **Question Q29**
@@ -1002,8 +1030,8 @@ de très grande sensibilité (mesure de petits déplacements, métrologie des lo
 haute résolution). $\square$
 
 **Commentaire du correcteur.** La réponse « la raie est plus fine » est vraie mais n'est pas
-edneccoorheéurennacvea $\rightarrow$ ntadgiefféproeunrcel'idnetemrfaérrcohmeéatcrciees:siibllfea.uCt'feasitreexleacliteenmfiennetslseec $\rightarrow$ hemlairngeduurcsopuercstrsaulrel $\rightarrow$ a colohnégrueneucer
-
+encore un avantage pour l'interférométrie : il faut faire le lien finesse $\rightarrow$ largeur spectrale $\rightarrow$ longueur
+de cohérence $\rightarrow$ différence de marche accessible. C'est exactement le chemin du cours sur la cohérence
 temporelle. À l'inverse, invoquer la « puissance » ou la « directivité » du laser répond à côté : ces
 qualités ne dépendent pas de la finesse.
 ## Partie C — Milieu amplificateur d'un laser
@@ -1014,15 +1042,17 @@ qualités ne dépendent pas de la finesse.
 
 **Stratégie.** Chaque processus est une « réaction » d'ordre 1 par rapport à l'espèce qui disparaît :
 sa vitesse volumique est le produit de la constante de vitesse par la population de l'état de départ.
-$v =$ **R** $k$ **é** $[X$ **da**$]$. **c** E **ti** n **on** id**.** ePntoiufiranutn,eproéuarctcihoanqude'oprdrorece1ss $X$ us $\rightarrow$, l'e $Y$ spdèececoqnusitdainstpeardaeîtv:itesse $k$, la loi de vitesse est
+**Rédaction.** Pour une réaction d'ordre 1 $X \rightarrow Y$ de constante de vitesse $k$, la loi de vitesse est
+$v = k [X]$. En identifiant, pour chaque processus, l'espèce qui disparaît :
 
 processus réaction constante loi de vitesse
 
-pompage $M_{\ast}\rightarrow_{\ast} M_{\ast}^{\ast\ast} \Gamma v_{pomp} = \Gamma n_{1}$
-
-désexcitation non radiative $M \rightarrow M_{\ast} k_{nr} \frac{v_{nr} = k_{nr} n_{3}}{v_{abs} = \beta n_{1}}$
-absorption $M_{\ast}\rightarrow M \beta$
-émission stimulée $M_{\ast} \rightarrow M \beta \frac{v_{stim} = \beta n_{2}}{v_{spont} = An_{2}}$
+pompage $M \rightarrow M^{\ast\ast} \Gamma v_{pomp} = \Gamma n_{1}$
+désexcitation non radiative $M^{\ast\ast} \rightarrow M^{\ast} k_{nr}$
+$\ast \frac{v_{nr} = k_{nr} n_{3}}{v_{abs} = \beta n_{1}}$
+absorption $M \rightarrow M \beta$
+émission stimulée $M^{\ast} \rightarrow M \beta$
+$\ast \frac{v_{stim} = \beta n_{2}}{v_{spont} = An_{2}}$
 émission spontanée $M \rightarrow M A$
 
 $\square$
@@ -1038,12 +1068,10 @@ $dn_{3}/dt$ en dépend.
 **Stratégie.** On recense les processus qui font varier $n_{1}$ (population de l'état fondamental $M$) et on
 affecte à chacun le signe correspondant à sa consommation ou sa production.
 **Rédaction.** L'état fondamental $M$ intervient dans quatre des cinq processus :
-• (ilteersmt e **co**$-$ **ns** $v$ **omm** $=$ **é**$-$ p $\beta$ a $n$ r le) ;pompage $M \rightarrow M^{\ast\ast}$ (terme $-v_{pomp} = -\Gamma n_{1}$) et par l'absorption $M \rightarrow M^{\ast}$
-
-$abs 1$
-• i $M$ l $e_{\ast}$ s $\rightarrow$ t **pr** $M$ **odu** (t **i** e **t** rpmaer l $+$'é $v$ missi $=$ on $+$ sp $\beta$ o $n$ nt)a;née $M^{\ast} \rightarrow M$ (terme $+v_{spont} = +An_{2}$) et par l'émission stimulée
-
-$stim 2$
+• il est **consommé** par le pompage $M \rightarrow M^{\ast\ast}$ (terme $-v_{pomp} = -\Gamma n_{1}$) et par l'absorption $M \rightarrow M^{\ast}$
+(terme $-v_{abs} = -\beta n_{1}$) ;
+• il est **produit** par l'émission spontanée $M^{\ast} \rightarrow M$ (terme $+v_{spont} = +An_{2}$) et par l'émission stimulée
+$M^{\ast} \rightarrow M$ (terme $+v_{stim} = +\beta n_{2}$) ;
 • il n'intervient pas dans la désexcitation non radiative $M^{\ast\ast} \rightarrow M^{\ast}$.
 
 La vitesse de variation de $n_{1}$ est la somme algébrique de ces contributions :
@@ -1118,7 +1146,8 @@ $(\Gamma + \beta)n_{1} = (\beta + A)n_{2} =\Rightarrow n_{2} = \frac{\Gamma + \b
 ( $\beta + A > 0$, les constantes de vitesse étant positives).
 (iii) Par différence :
 
-$\Delta n = n_{2} - n_{1} = \frac{k_{nr}n_{3}}{\Gamma} \bigl(\frac{\Gamma + \beta}{\beta + A} - 1\bigr) = \frac{k_{nr}n_{3}}{\Gamma} \cdot \frac{\Gamma + \beta - \beta - A}{\beta + A},$
+$\bigl( \bigr)$
+$\Delta n = n_{2} - n_{1} = \frac{k_{nr}n_{3}}{\Gamma} \frac{\Gamma + \beta}{\beta + A} - 1 = \frac{k_{nr}n_{3}}{\Gamma} \cdot \frac{\Gamma + \beta - \beta - A}{\beta + A},$
 
 soit
 $\Delta n = \frac{k_{nr} (\Gamma - A)}{\Gamma(\beta + A)} n_{3}$
@@ -1165,18 +1194,20 @@ changer le signe.
 **Stratégie.** Passer les cinq processus en revue et se demander, pour chacun, s'il échange de l'énergie
 avec l'onde laser — c'est-à-dire avec le mode cohérent qui se propage selon $+\vec{u}_{x}$.
 **Rédaction.**
-• é **P** cole **o** nc **m** ttrri **p** ibq **a** uu **g** ee **e**,par(sé $M$ aacut $\rightarrow$ iboinl $M$ an $c^{\ast}h^{\ast}$ di)me :li'qolun'éedn)e,erlàagsiueernpe;roialvunite'rynetinfdrté'euqrnvueieennsctoeuqrqucu'eienedcxiertleélcertieedumureefna(til,sacesenearfiuxdaelanspteorlemséptpueo,dpiduéé.lachtIiaolrnngsee.
+• **Pompage** ( $M \rightarrow M^{\ast\ast}$) : l'énergie provient d'une source extérieure (laser de pompe, décharge
+électrique, réaction chimique), à une autre fréquence que celle du faisceau laser étudié. Il ne
+contribue pas au bilan de l'onde laser ; il n'y intervient qu'indirectement, en fixant les populations.
+• **Désexcitation non radiative** ( $M^{\ast\ast} \rightarrow M^{\ast}$) : sans émission de photon, l'énergie part en agitation
+thermique par collisions. Ne contribue pas.
+• **Absorption** ( $M \rightarrow M^{\ast}$) : chaque événement retire un photon $\hslash\omega$ à l'onde. Perte pour l'onde
+laser, de puissance volumique $\hslash\omega \beta n_{1}$.
 
-• **D** th **é** er **s** m **ex** iq **c** u **it** e **a** p **ti** a **o** r **n** co **n** l **o** lis **n** io **r** n **a** s **d**. **i** N **at** e **iv** co **e** n(t $M$ ri $b^{\ast\ast}$ ue $\rightarrow$ pa $M$ s$.^{\ast}$) : sans émission de photon, l'énergie part en agitation
-
-• **A** las **b** e **s** r **o**, **r** d **p** e **t** p **io** u **n** iss(a $M$ nce $\rightarrow$ vo $M$ l $u^{\ast}$ m)iq: uceha $\hslash$ q $\omega$ u $\beta$ e $n$ év.énement retire un photon $\hslash\omega$ à l'onde. Perte pour l'onde
-
-$1$
-
-• d $\hslash$ **É** $\omega$ i **m** re $\beta$ c **i** $n$ **s** t **s** io **i**. **o** n **n**, m **st** ê **i** m **m** e **u** p **lé** h **e** as(e $M$, $\ast$ m $\rightarrow$ ême $M$ é)n:erlgeiep)h:otoilns'éamjoisuteestàcol'hoénrdeen.t aGveacinl,e dpehoptuoinssainncciedevnotlu(mmiêqmuee
-
-$2$
-• ed **É** se **m** tpp **i** h **s** ra **s** és **i** le **o** ev **n**;éei **s** l **p** snu **o**'ra **n** pl **t** ep **a** a **n** mr **é** tili **e** ieen(u $M$ t e $p^{\ast}$ ta $\rightarrow$ sraay $M$ uon)fan:iésleceehpaouhrosltaodsneure.msLto'édémenei:srgedilaelen $\hslash$ se $\omega$ su $A$ tnp $n$ e $e_{2}$ drdipruaeerctpuioonnuitraélld'éoaentvodoierleulamesteesrae.tnsderetlaemtiopns
+• **Émission stimulée** ( $M^{\ast} \rightarrow M$) : le photon émis est cohérent avec le photon incident (même
+direction, même phase, même énergie) : il s'ajoute à l'onde. Gain, de puissance volumique
+$\hslash\omega \beta n_{2}$.
+• **Émission spontanée** ( $M^{\ast} \rightarrow M$) : le photon est émis dans une direction aléatoire et sans relation
+de phase ; il n'appartient pas au faisceau laser. L'énergie $\hslash\omega An_{2}$ par unité de volume et de temps
+est prélevée sur le milieu et rayonnée hors du mode : elle est perdue pour l'onde laser.
 
 Gain : émission stimulée.
 Pertes : absorption, et émission spontanée (rayonnée hors du faisceau).
@@ -1272,7 +1303,8 @@ C'est une équation linéaire du premier ordre à coefficients constants. Sa sol
 somme de la solution générale de l'équation homogène, $\Pi_{h}(x) = Ke^{\gamma x}$, et de la solution particulière
 constante $\Pi_{p} = p/\gamma$ (pour $\gamma /= 0$). Avec $\Pi(0) = \Pi_{0}$ :
 
-$\Pi(x) = \Bigl(\Pi_{0} - \frac{p(\omega)}{\gamma(\omega)}\Bigr)e^{\gamma(\omega)x} + \frac{p(\omega)}{\gamma(\omega)}.$
+$\Pi(x) = \Pi_{0} - \frac{p(\omega)}{\gamma(\omega)} e + \frac{p(\omega)}{\gamma(\omega)}.$
+$\Bigl( \Bigr) \gamma_{(\omega)x}$
 
 La condition admise $p \ll \gamma\Pi$ signifie précisément $p/\gamma \ll \Pi$ : le terme constant est négligeable devant
 les deux autres, et
@@ -1295,14 +1327,14 @@ donnent tout.
 
 D'après Q39, $\Pi(x) = \Pi_{0}e^{\gamma x}$ : $\gamma$ est le coefficient de gain linéique du milieu amplificateur, c'est-àdire le taux de variation relatif de l'intensité par unité de longueur parcourue, $\gamma = \frac{1}{\Pi} \frac{d\Pi}{dx}$. Sa valeur
 
-apbasro $e$ lu. e définit une longueur caractéristique $1/\vert\gamma\vert$ sur laquelle l'intensité est multipliée (ou divisée)
-
+absolue définit une longueur caractéristique $1/\vert\gamma\vert$ sur laquelle l'intensité est multipliée (ou divisée)
+par $e$.
 Discussion du signe. Comme $b$, $\hslash\omega$ et $c$ sont positifs, $\gamma$ a le signe de $\Delta n = n_{2} - n_{1}$ :
 • $\Delta n > 0$ (inversion de population) : $\gamma > 0$, l'intensité croît exponentiellement avec $x$. L'émission
 stimulée ( $\propto n_{2}$) l'emporte sur l'absorption ( $\propto n_{1}$) : le milieu amplifie l'onde — c'est l'effet laser.
 • $\Delta n < 0$ (situation ordinaire, le niveau bas plus peuplé que le haut) : $\gamma < 0$ et $\Pi(x) =$
-$\Pi$ d$'_{0}$ a $eb^{-}s^{\vert}o^{\gamma}r^{\vert x}$ ptdioécnro $\vert\gamma$ ît $\vert$ e:xlpeomneinliteiuelaletmtéennute. lO'onnrdeet.rouve la loi d'absorption de Beer-Lambert, de coefficient
-
+$\Pi_{0}e^{-\vert\gamma\vert x}$ décroît exponentiellement. On retrouve la loi d'absorption de Beer-Lambert, de coefficient
+d'absorption $\vert\gamma\vert$ : le milieu atténue l'onde.
 • $\Delta n = 0$ (populations égales, milieu saturé) : $\gamma = 0$, le milieu est transparent.
 
 Lien avec Q35. L'amplification exige $\gamma > 0$, donc $\Delta n > 0$, donc — d'après Q34 et Q35, en
@@ -1327,7 +1359,8 @@ $x$ (longueur parcourue dans le milieu)
 
 Figure 5: Évolution spatiale du flux d'énergie en régime stationnaire, $\Pi(x) = \Pi_{0}e^{\gamma x}$ (Q39). Le signe
 de $\gamma$, donc celui de l'inversion de population $\Delta n$, décide entre amplification (courbe rouge, effet
-llaosnegru)eeutr asuttrélnauqauteiollne ld'ientBeneesrit-éLavmarbieerdt'u(ncofuarcbteeubrle $e$ u.e). L'abscisse est graduée en unités de $1/\vert\gamma\vert$,
+laser) et atténuation de Beer-Lambert (courbe bleue). L'abscisse est graduée en unités de $1/\vert\gamma\vert$,
+longueur sur laquelle l'intensité varie d'un facteur $e$.
 
 **Commentaire du correcteur.** La question demande trois choses : interpréter $\gamma$, discuter son
 signe, et faire le lien avec Q35 — les trois doivent apparaître. L'interprétation « gain linéique » n'est
@@ -1379,11 +1412,13 @@ Ce n'est autre que le résultat de Q19 où l'on a remplacé $c$ par $c/n$.
 (b) Passage aux longueurs d'onde. La longueur d'onde dans le vide du mode $m$ est $\lambda_{m} = c/\nu_{m} =$
 $\frac{2nL}{m}$. L'intervalle spectral libre en longueur d'onde est l'écart entre deux modes consécutifs :
 
-$FSR_{\lambda} = \lambda_{m} - \lambda_{m+1} = 2nL\bigl(\frac{1}{m} - \frac{1}{m + 1}\bigr) = \frac{2nL}{m(m + 1)}.$
+$\bigl( \bigr)$
+$FSR_{\lambda} = \lambda_{m} - \lambda_{m+1} = 2nL \frac{1}{m} - \frac{1}{m + 1} = \frac{2nL}{m(m + 1)}.$
 
 Or les numéros de mode valent ici $m \simeq 650$ (figure 6) : $m + 1 \simeq m$ à $0,15 \%$ près, et $\frac{2nL}{m^{2}} =$
 
-$\frac{1}{2nL} \bigl(\frac{2nL}{m}\bigr)^{2} = \frac{\lambda_{m}}{2nL}^{2}$. D'où
+$\bigl( \bigr)^{2} 2$
+$\frac{1}{2nL} \frac{2nL}{m} = \frac{\lambda_{m}}{2nL}$. D'où
 
 $FSR_{\lambda} \simeq \frac{\lambda^{2}}{2nL}$
 
@@ -1393,7 +1428,8 @@ qui est bien la formule de l'article. $\square$
 contient $n$ précisément parce que la cavité est remplie de colorant ; en oubliant l'indice, on se
 trompe de $36 \%$ sur $L$ en Q43. (ii) L'approximation $m(m + 1) \simeq m^{2}$ doit être justifiée par $m \gg 1$,
 ce que la figure 6 fournit ( $m \simeq 650$). On peut aussi obtenir le résultat en différentiant $\lambda = c/\nu$
-(p $\vert$ e $d$ t $\lambda$ it $\vert$ e $=$ sse $\lambda^{2}$ su $\vert d$ p $\nu$ p $\vert$ l$/$ é $c$ m),emntaaiisrel.e calcul exact ci-dessus est plus court et ne demande aucune hypothèse de
+( $\vert d\lambda\vert = \lambda^{2}\vert d\nu\vert/c$), mais le calcul exact ci-dessus est plus court et ne demande aucune hypothèse de
+petitesse supplémentaire.
 
 **Question Q43**
 
@@ -1431,8 +1467,8 @@ qui concordent valident à la fois la lecture et le modèle.
 **Question Q44**
 
 **Stratégie.** La finesse est un rapport de deux écarts de fréquence pris au même endroit du spectre
-:dénlaomcionnavteerusrio,nqufirésqeuseimncpelifi $\rightarrow$ e. longueur d'onde introduit le même facteur au numérateur et au
-
+: la conversion fréquence $\rightarrow$ longueur d'onde introduit le même facteur au numérateur et au
+dénominateur, qui se simplifie.
 **Rédaction.** La relation $\nu = c/\lambda$ donne, pour un petit écart autour de $\lambda$,
 $\vert\Delta\nu\vert = \frac{c}{\lambda^{2}} \vert\Delta\lambda\vert,$
 
@@ -1525,7 +1561,8 @@ celle de la courbe de gain du colorant.
 (a) microcavité, $L = 0,17$ mm (b) cavité traditionnelle, $L = 1$ m
 
 $FSR\lambda = 1,06$ **nm** $FSR_{\lambda} = 1,8 \times 10^{-4}$ **nm**
-$\simeq 16$ **modes résolus** $\simeq 10^{5}$ **modes non résolus**
+$\simeq 16$ **modes résolus** $5$
+$\simeq 10$ **modes non résolus**
 ). ).
 a. a.
 u( u(

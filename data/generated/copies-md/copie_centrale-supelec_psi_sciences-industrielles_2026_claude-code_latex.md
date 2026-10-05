@@ -44,8 +44,9 @@ de courbes (Q21, Q24–Q28).
 E Q29–Q30 Synthèse argumentée ; sans calcul mais notée sur
 la précision des renvois aux exigences.
 
-aquuteos **O** tni **r** oo **d** mn **r** se **e** Qe1l **d** l7e **e** àa **t** uQ **r** s **a** s2i **i** 0, **te** sle' **m** enp **e** ca **n** hr **t** aamîn **c** ée **o** tn **n** rta **s**:g **e** e **i** u **l** n **l** d **é** eu**.** egryrAeruors(cadouepteosingeonsmteeien,nd4Qép1qe7unedsseatnipotrnodspeacgBoeu)jru $\rightarrow$ tessq)uB' $\rightarrow$ à $\rightarrow$ QC2C0..I,IIil(Q $\rightarrow$ fa1u1Dt–.dQoL1ne4cs,
-
+**Ordre de traitement conseillé.** A (autonome, 4 questions courtes) $\rightarrow$ C.I (Q11–Q14,
+autonome elle aussi, le paramétrage du gyroscope est indépendant de B) $\rightarrow$ B $\rightarrow$ C.II $\rightarrow$ D. Les
+questions Q17 à Q20 s'enchaînent : une erreur de signe en Q17 se propage jusqu'à Q20, il faut donc
 contrôler Q17 sur les équations (1) et (2) fournies avant de continuer. Les questions de lecture
 (Q21, Q26, Q27, Q28) sont accessibles même si le calcul précédent a échoué et ne doivent jamais
 être sautées : elles demandent des valeurs relevées sur les axes, pas des résultats calculés.
@@ -56,7 +57,7 @@ programme), Q17 (boucle imbriquée à trois retours), Q22 et Q25 (valeurs numér
 d'une figure).
 ## Partie A — Temps de stabilisation maximal
 
-$\vec\Gamma_{G\in1/0} = -\gamma\vec{y}_{0}$
+$\vec{\Gamma}_{G\in1/0} = -\gamma\vec{y}_{0}$
 $G \vec{x}0$
 
 $\vec{y}_{0}$
@@ -81,21 +82,23 @@ l'axe de la pivot, ce qui élimine l'inconnue de liaison.
 **Rédaction.** On isole la roue arrière (4). Bilan des actions mécaniques extérieures à (4) :
 • action de l'ensemble (1) par la liaison pivot d'axe $(O_{4},\vec{z}_{1})$, supposée parfaite : son moment en
 $O_{4}$ n'a pas de composante sur $\vec{z}_{1}$ ;
-• action du moteur : nulle, $\Bigl\{$ « le moteur ne fo $\Bigr\}$ urnit aucun couple sur la roue arrière » ;
-
+• action du moteur : nulle, « le moteur ne fournit aucun couple sur la roue arrière » ;
+$\Bigl\{ \Bigr\}$
 $N_{B}\vec{x}_{0} - T_{B}\vec{y}_{0}$
-• action du sol : $\mathcal{T}_{sol\rightarrow4} = \vec0$ .
+• action du sol : $\mathcal{T}_{sol\rightarrow4} =$ .
+$\vec{0} B$
 
-$B$
 La masse et l'inertie de (4) étant négligées, son torseur dynamique est nul ; le théorème du moment
 dynamique appliqué à (4) dans le référentiel galiléen lié au sol donne, en $O_{4}$ et en projection sur
 $\vec{z}_{1} = \vec{z}_{0}$ :
-$0 = \{M\vec (O_{4},1\}\{\rightarrow 4) \cdot \vec{z}\}_{1}+\bigl[-O-_{4}\rightarrow B \wedge (N_{B}\vec{x}_{0} - T_{B}\vec{y}_{0})\bigr] \cdot \vec{z}_{0}.$
+$\bigl[--\rightarrow \bigr]$
+$0 = \{\vec{M}(O_{4},1\}\{\rightarrow 4) \cdot \vec{z}\}_{1}+ O_{4}B \wedge (N_{B}\vec{x}_{0} - T_{B}\vec{y}_{0}) \cdot \vec{z}_{0}.$
 
 $=0$ (pivot parfaite)
-Or $-O-_{4}\rightarrow B = -R\vec{x}_{0}$, donc
-
-$-O-_{4}\rightarrow B \wedge (N_{B}\vec{x}_{0} - T_{B}\vec{y}_{0}) = (-R\vec{x}_{0}) \wedge (-T_{B}\vec{y}_{0}) = RT_{B} (\vec{x}_{0} \wedge \vec{y}_{0}) = RT_{B} \vec{z}_{0}.$
+$--\rightarrow$
+Or $O_{4}B = -R\vec{x}_{0}$, donc
+$--\rightarrow$
+$O_{4}B \wedge (N_{B}\vec{x}_{0} - T_{B}\vec{y}_{0}) = (-R\vec{x}_{0}) \wedge (-T_{B}\vec{y}_{0}) = RT_{B} (\vec{x}_{0} \wedge \vec{y}_{0}) = RT_{B} \vec{z}_{0}.$
 
 Il vient $RT_{B} = 0$ avec $R = 240$ mm $/= 0$, d'où
 
@@ -103,8 +106,9 @@ $T_{B} = 0$
 
 $\square$
 
-$\vec N_{B}\vec{x}_{0}$
-$R^{1\rightarrow4} O_{4}$
+$N_{B}\vec{x}_{0}$
+$\vec{R}_{1\rightarrow4}$
+$O_{4}$
 
 $R$
 
@@ -124,14 +128,14 @@ roue « folle ».
 
 **Question 2**
 
-**Stratégie.** $\Sigma$ est en translation rectiligne : son torseur dynamique se réduit à $\{M\vec\Gamma_{G} ; \vec0\}_{G}$ (les
-inerties des roues sont négligées et $\Omega\vec (1/0) = \vec0$). Deux équations de résultante donnent $N_{A} + N_{B}$
+**Stratégie.** $\Sigma$ est en translation rectiligne : son torseur dynamique se réduit à $\{M\vec{\Gamma}_{G} ; \vec{0}\}_{G}$ (les
+inerties des roues sont négligées et $\vec{\Omega}(1/0) = \vec{0}$). Deux équations de résultante donnent $N_{A} + N_{B}$
 et $T_{A}$ ; une équation de moment, écrite en $G$ pour ne faire apparaître que les actions de contact,
 fournit la troisième relation.
 
 **Rédaction.** Actions extérieures à $\Sigma$ : le poids $-Mg\vec{x}_{0}$ en $G$, l'action du sol en $A$ de résultante
 $N_{A}\vec{x}_{0} - T_{A}\vec{y}_{0}$, l'action du sol en $B$ de résultante $N_{B}\vec{x}_{0}$ (Q1). Le mouvement étant une translation,
-$\vec\Gamma_{G\in1/0} = -\gamma\vec{y}_{0}$ et le moment dynamique en $G$ est nul.
+$\vec{\Gamma}_{G\in1/0} = -\gamma\vec{y}_{0}$ et le moment dynamique en $G$ est nul.
 
 Théorème de la résultante dynamique. Sur $\vec{x}_{0}$ : $N_{A} + N_{B} - Mg = 0$, soit
 
@@ -140,12 +144,14 @@ $N_{A} + N_{B} = Mg.$
 Sur $\vec{y}_{0}$ : $-T_{A} = M(-\gamma)$, soit
 $T_{A} = M\gamma$
 
-$--\rightarrow$ Théorème du moment dynamique en $G$, projeté sur $\vec{z}_{0}$. Avec $-G\rightarrow A = (L - a_{4})\vec{y}_{0} - (R + h)\vec{x}_{0}$ et
-
+$-\rightarrow$
+Théorème du moment dynamique en $G$, projeté sur $\vec{z}_{0}$. Avec $GA = (L - a_{4})\vec{y}_{0} - (R + h)\vec{x}_{0}$ et
+$--\rightarrow$
 $GB = -a_{4}\vec{y}_{0} - (R + h)\vec{x}_{0}$ :
-$\bigl[-G\rightarrow A \wedge (N_{A}--\vec{x}\rightarrow_{0}- T_{A}\vec{y}_{0})\bigr] \cdot \vec{z}_{0} = -(L - a_{4})N_{A} + (R + h)T_{A},$
+$\bigl[-G\rightarrow A \wedge (N_{A}\vec{x}_{0} - T_{A}\vec{y}_{0})\bigr] \cdot \vec{z}_{0} = -(L - a_{4})N_{A} + (R + h)T_{A},$
 
-$\bigl[GB \wedge N_{B}\vec{x}_{0}\bigr] \cdot \vec{z}_{0} = a_{4}N_{B}.$
+$\bigl[--\rightarrow \bigr]$
+$GB \wedge N_{B}\vec{x}_{0} \cdot \vec{z}_{0} = a_{4}N_{B}.$
 
 La somme est nulle :
 $-(L - a_{4})N_{A} + (R + h)T_{A} + a_{4}N_{B} = 0.$
@@ -154,7 +160,9 @@ En y reportant $N_{B} = Mg - N_{A}$ et $T_{A} = M\gamma$, les termes en $a_{4}N_
 
 $-LN_{A} + a_{4}Mg + (R + h)M\gamma = 0,$
 
-d'où $N_{A} = \frac{M a_{4} g + (R + h)\gamma}{L}\bigl[ \bigr] , N_{B} = \frac{M (L - a_{4})g - (R + h)\gamma}{L}\bigl[ \bigr] .$
+d'où
+$\bigl[ \bigr] \bigl[ \bigr]$
+$N_{A} = \frac{M a_{4} g + (R + h)\gamma}{L} , N_{B} = \frac{M (L - a_{4})g - (R + h)\gamma}{L} .$
 
 $\square$
 
@@ -165,8 +173,10 @@ centre de gravité situé à $405$ mm de l'essieu arrière. Le freinage transfè
 **Commentaire du correcteur.** Le piège est le point d'écriture du moment : en $A$ ou en $B$, on
 fait apparaître le moment du poids et le moment dynamique de transport, ce qui allonge le calcul
 sans l'invalider ; en $G$, le poids disparaît et le moment dynamique est nul, c'est le choix économique.
-Dal'uéen-udoxenisècsméused)e,pmcièeagnqedue:i dséucerspipreerxipm$-G$ r $\rightarrow$ ee $A$ slseeiontnrsoaunebsnfleifarotnntdctelaiocnhhaadruegtee $\gamma$ uerett $R$ re $g$ n $+$:d $h$ glaa(rlsdeueiprtoeliendstud $A$ epureoxsb,tlsèaamnuessasoanl,ntis $G$ ciopbeesjrtetlàa. $R$ Evanl $+$ fieun $h$ r,
-
+$-\rightarrow$
+Deuxième piège : écrire $GA$ en oubliant la hauteur $R + h$ (le point $A$ est au sol, $G$ est à $R + h$
+au-dessus), ce qui supprime le transfert de charge et rend la suite du problème sans objet. Enfin,
+l'énoncé demande des expressions en fonction de $\gamma$ et $g$ : garder les deux, sans anticiper la valeur
 numérique de $\gamma$ de la Q4.
 
 **Question 3**
@@ -205,7 +215,8 @@ $N_{A}$ dépendant elle-même de $\gamma$ (transfert de charge). On obtient une 
 $\gamma$. Le temps de freinage se déduit ensuite par intégration d'un mouvement uniformément décéléré.
 **Rédaction.** La limite d'adhérence à l'avant s'écrit $T_{A} = f N_{A}$. Avec les résultats de la Q2 :
 
-$M\gamma_{max} = f \frac{M a_{4}g + (R + h)\gamma_{max}}{L}\bigl[ \bigr] \Leftarrow\Rightarrow \gamma_{max}\bigl[L - f(R + h)\bigr] = f a_{4} g,$
+$\bigl[ \bigr]$
+$M\gamma_{max} = f \frac{M a_{4}g + (R + h)\gamma_{max}}{L} \Leftarrow\Rightarrow \gamma_{max}\bigl[L - f(R + h)\bigr] = f a_{4} g,$
 
 soit
 $\gamma_{max} = \frac{f a_{4} g}{L - f (R + h)} = \frac{0,6 \times 0,405 \times 9,81}{1,350 - 0,6 \times 0,810} = \frac{2,384}{0,864} = 2,76$ m $\cdot s^{-2}.$
@@ -242,19 +253,25 @@ ne s'applique qu'en $G$.
 **Rédaction.** Trois actions mécaniques extérieures s'appliquent à $\Sigma = \{1 + 2 + 3 + 4\}$ :
 1. Pesanteur (action de la Terre sur $\Sigma$), de résultante $-Mg\vec{x}_{0}$ appliquée au centre de gravité $G$ :
 
-$\mathcal{T}_{pes\rightarrow\Sigma} = \Bigl\{ -Mg \vec{x}_{0} \Bigr\} .$
-$\vec0 G$
+$\Bigl\{ \Bigr\}$
+$-Mg \vec{x}_{0}$
+$\mathcal{T}_{pes\rightarrow\Sigma} = .$
+$\vec{0} G$
 
 2. Action du sol (0) sur la roue avant (3), modélisée par une liaison sphère-plan avec frottement
 au point de contact $A$ : le torseur se réduit à une résultante, son moment est nul au point de contact :
 
-$\mathcal{T}_{0\rightarrow3} = \Bigl\{ X_{A}\vec{x}_{0} + Y_{A}\vec{y}_{0} + Z_{A}\vec{z}_{0} \Bigr\} .$
-$\vec0 A$
+$\Bigl\{ \Bigr\}$
+$X_{A}\vec{x}_{0} + Y_{A}\vec{y}_{0} + Z_{A}\vec{z}_{0}$
+$\mathcal{T}_{0\rightarrow3} = .$
+$\vec{0} A$
 
 3. Action du sol (0) sur la roue arrière (4) au point de contact $B$ :
 
-$\mathcal{T}_{0\rightarrow4} = \Bigl\{ X_{B}\vec{x}_{0} + Y_{B}\vec{y}_{0} + Z_{B}\vec{z}_{0} \Bigr\} .$
-$\vec0 B$
+$\Bigl\{ \Bigr\}$
+$X_{B}\vec{x}_{0} + Y_{B}\vec{y}_{0} + Z_{B}\vec{z}_{0}$
+$\mathcal{T}_{0\rightarrow4} = .$
+$\vec{0} B$
 
 Les actions aérodynamiques sont négligées, et les liaisons pivots $(O_{2},\vec{x}_{2})$, $(O_{3},\vec{z}_{2})$, $(O_{4},\vec{z}_{1})$ sont
 intérieures à $\Sigma$ : elles n'apparaissent pas. $\square$
@@ -269,73 +286,82 @@ $A$ et de l'axe $\vec{y}_{1}$, seule combinaison qui les élimine toutes.
 **Question 6**
 
 **Stratégie.** On repère $G$ à partir du point de contact arrière $B$, qui décrit la droite de la trajectoire à
-ldaavniste $\mathcal{B}$ ssesu $v($ ffi $t)$ s $\vec{y}e_{0}$ nt:,$-B$ e$-\rightarrow$ n $G$ uetsitlisaalonrts $\Omega\vec$ u $($ n $1/$ v $0$ ec$)$ t $=$ eu $\dot{\beta}$ r d $\vec{y}$ e.norme constante lié à (1). Deux dérivations vectorielles
-
-$0 1$
-**Rédaction.** D'après le paramétrage, $-B-O\rightarrow_{4} = R\vec{x}_{1}$ et $-O-_{4}\rightarrow G = h\vec{x}_{1} + a_{4}\vec{y}_{1}$, donc
-
-$-O-_{0}\rightarrow G = -O-_{0}\rightarrow B + (R + h)\vec{x}_{1} + a_{4} \vec{y}_{1},$
+$--\rightarrow$
+la vitesse $v(t)\vec{y}_{0}$ : $BG$ est alors un vecteur de norme constante lié à (1). Deux dérivations vectorielles
+dans $\mathcal{B}_{0}$ suffisent, en utilisant $\vec{\Omega}(1/0) = \dot{\beta} \vec{y}_{1}$.
+$--\rightarrow --\rightarrow$
+**Rédaction.** D'après le paramétrage, $BO_{4} = R\vec{x}_{1}$ et $O_{4}G = h\vec{x}_{1} + a_{4}\vec{y}_{1}$, donc
+$--\rightarrow --\rightarrow$
+$O_{0}G = O_{0}B + (R + h)\vec{x}_{1} + a_{4} \vec{y}_{1},$
 
 le point $B$ décrivant la droite de la trajectoire rectiligne à la vitesse $v(t)\vec{y}_{0}$. Le paramétrage $\beta =$
 $(\vec{x}_{0},\vec{x}_{1})$ autour de $\vec{y}_{1} = \vec{y}_{0}$ donne
 
-$\Omega\vec (1/0) = \dot{\beta} \vec{y}_{1}, \frac{d\vec x_{1}}{dt}\vert_{\mathcal{B}0} = \dot{\beta} \vec{y}_{1} \wedge \vec{x}_{1} = -\dot{\beta} \vec{z}_{1}, \frac{d\vec z_{1}}{dt}\vert_{\mathcal{B}0} = \dot{\beta} \vec{y}_{1} \wedge \vec{z}_{1} = \dot{\beta} \vec{x}_{1}.$
+$\vec{\Omega}(1/0) = \dot{\beta} \vec{y}_{1}, \frac{d\vec x_{1}}{dt}\vert = \dot{\beta} \vec{y}_{1} \wedge \vec{x}_{1} = -\dot{\beta} \vec{z}_{1}, \frac{d\vec z_{1}}{dt}\vert = \dot{\beta} \vec{y}_{1} \wedge \vec{z}_{1} = \dot{\beta} \vec{x}_{1}.$
+
+$\mathcal{B}0 \mathcal{B}0$
 
 Comme $\vec{y}_{1} = \vec{y}_{0}$ est fixe dans $\mathcal{B}_{0}$, une première dérivation donne
 
-$V\vec (G \in 1/0) = v \vec{y}_{1} - (R + h)\dot{\beta} \vec{z}_{1},$
+$\vec{V} (G \in 1/0) = v \vec{y}_{1} - (R + h)\dot{\beta} \vec{z}_{1},$
 
 et une seconde
-$\vec\Gamma_{G,1/0} = v\dot \vec{y}_{1} - (R + h)\ddot{\beta}\vec{z}_{1} - (R + h)\dot{\beta} \frac{d\vec z_{1}}{dt}\vert_{\mathcal{B}0} ,$
+$\vec{\Gamma}_{G,1/0} = \dot{v} \vec{y}_{1} - (R + h)\ddot{\beta}\vec{z}_{1} - (R + h)\dot{\beta} \frac{d\vec z_{1}}{dt}\vert ,$
 
+$\mathcal{B}0$
 d'où le résultat, exprimé dans $\mathcal{B}_{1}$ :
 
-$\vec\Gamma_{G,1/0} = -(R + h)\dot{\beta}^{2} \vec{x}_{1} + v\dot \vec{y}_{1} - (R + h)\ddot{\beta}\vec{z}_{1}$
+$\vec{\Gamma}_{G,1/0} = -(R + h)\dot{\beta}^{2} \vec{x}_{1} + \dot{v} \vec{y}_{1} - (R + h)\ddot{\beta}\vec{z}_{1}$
 
 $\square$
 
 Lecture physique. On reconnaît le mouvement d'un pendule de longueur $R + h$ pivotant autour
 de la droite de contact : terme centripète $-(R + h)\dot{\beta}^{2}\vec{x}_{1}$ dirigé de $G$ vers le sol, terme orthoradial
-$-(R + h)\ddot{\beta}\vec{z}_{1}$, et l'accélération de translation $v\dot \vec{y}_{1}$ qui s'ajoute sans se mélanger puisque $\vec{y}_{1}$ est l'axe
+$-(R + h)\ddot{\beta}\vec{z}_{1}$, et l'accélération de translation $\dot{v} \vec{y}_{1}$ qui s'ajoute sans se mélanger puisque $\vec{y}_{1}$ est l'axe
 de rotation.
 **Commentaire du correcteur.** L'erreur la plus coûteuse est d'oublier le terme centripète en
 $\dot{\beta}^{2}$, c'est-à-dire de dériver $\vec{x}_{1}$ une fois et pas deux. La deuxième est de faire porter le déport $a_{4}\vec{y}_{1}$
 dans la dérivation : $\vec{y}_{1} = \vec{y}_{0}$ est fixe, ce terme ne produit rien, et le dire vaut mieux que le taire. Il
 faut par ailleurs énoncer l'hypothèse utilisée sur le point $B$ (contact décrivant la trajectoire rectiligne
-à la vitesse $v$) : sans elle, $v\dot$ ne peut pas apparaître dans le résultat, alors que l'énoncé l'exige.
+à la vitesse $v$) : sans elle, $\dot{v}$ ne peut pas apparaître dans le résultat, alors que l'énoncé l'exige.
 
 **Question 7**
 
 **Stratégie.** Le moment cinétique en $G$ se calcule par la matrice d'inertie, puis se dérive dans $\mathcal{B}_{0}$ par
 la formule de dérivation en base mobile. Le transport de $G$ vers $A$ se fait par la formule du champ
-duen mpooimntenfitxsed. u torseur dynamique, $\vec\delta(A) = \vec\delta(G) + -A\rightarrow G \wedge M\vec\Gamma_{G}$, qui est valable même si $A$ n'est pas
-
+$-\rightarrow$
+de moments du torseur dynamique, $\vec{\delta}(A) = \vec{\delta}(G) + AG \wedge M\vec{\Gamma}_{G}$, qui est valable même si $A$ n'est pas
+un point fixe.
 **Rédaction.** Les masses des roues et de la fourche étant négligées, seul le solide (1), de masse
-$M$ et de centre d'inertie $G$, contribue. Avec $\Omega\vec (1/0) = \dot{\beta} \vec{y}_{1}$ :
+$M$ et de centre d'inertie $G$, contribue. Avec $\vec{\Omega}(1/0) = \dot{\beta} \vec{y}_{1}$ :
 
-$\vec{\sigma}(G,1/0) = I_{G,1} \cdot \Omega\vec (1/0) = \left(\left(-A0F_{1}^{1} -B0F_{1}^{1} C00 \right)\right)\left(\left(\dot{\beta}00\right)\right) = -F_{1}\dot{\beta} \vec{x}_{1} + B_{1}\dot{\beta} \vec{y}_{1}.$
+$\left( A_{1} -F_{1} 0 \right)\left(0\right)$
+$\vec{\sigma}(G,1/0) = I_{G,1} \cdot \vec{\Omega}(1/0) = \left(-F_{1} B_{1} 0 \right)\left(\dot{\beta}\right) = -F_{1}\dot{\beta} \vec{x}_{1} + B_{1}\dot{\beta} \vec{y}_{1}.$
+$0 0 C_{1} 0 \mathcal{B}_{1}$
 
-$1 \mathcal{B}_{1}$
+Le point $G$ étant le centre d'inertie, $\vec{\delta}(G,1/0) = \frac{d\vec\sigma(G,1/0)}{dt}\vert$ , et par dérivation en base mobile
 
-Le point $G$ étant le centre d'inertie, $\vec\delta(G,1/0) = \frac{d\vec\sigma(G,1/0)}{dt}\vert_{\mathcal{B}0}$, et par dérivation en base mobile
+$\mathcal{B}0$
 
-$\vec\delta(G,1/0) = \frac{d\vec\sigma}{dt}\vert_{\mathcal{B}1} + \Omega\vec (1/0) \wedge \vec{\sigma} = -F_{1}\ddot{\beta}\vec{x}_{1} + B_{1}\ddot{\beta}\vec{y}_{1} + \dot{\beta}\vec{y}_{1} \wedge (-F_{1}\dot{\beta}\vec{x}_{1}),$
+$\vec{\delta}(G,1/0) = \frac{d\vec\sigma}{dt}\vert + \vec{\Omega}(1/0) \wedge \vec{\sigma} = -F_{1}\ddot{\beta}\vec{x}_{1} + B_{1}\ddot{\beta}\vec{y}_{1} + \dot{\beta}\vec{y}_{1} \wedge (-F_{1}\dot{\beta}\vec{x}_{1}),$
 
+$\mathcal{B}1$
 soit
 $\vec \ddot \ddot \dot^{2}$
 $\frac{\delta(G,1/0) = -F_{1}\beta \vec x_{1} + B_{1}\beta \vec y_{1} + F_{1}\beta \vec z_{1}}{-\rightarrow}$
 
-Transport en $A$ : $\vec\delta(A,1/0) = \vec\delta(G,1/0) + AG \wedge M\vec\Gamma_{G,1/0}$. Comme $A$ et $B$ sont tous deux sur le sol
-eptarqu $\vec{y}$ e,$-B$ d$-\rightarrow$ o $G$ nt $=$ la $(R$ va $+$ leu $h$ r$)\vec{x}n_{1}$'i $+$ nte $ar_{4}$ v $\vec{y}i_{1}$ e,nodnraap$-A$ a $\rightarrow$ s $G$). $=$ Av $($ e $R$ c $+$ le $h$ ré$)\vec{x}$ s $u_{1}$ lt $+$ at $\mu$ d $\vec{y}e_{1}$ laavQec6 $\mu$: $= a_{4} - L$ (composante portée
+Transport en $A$ : $\vec{\delta}(A,1/0) = \vec{\delta}(G,1/0) + AG \wedge M\vec{\Gamma}_{G,1/0}$. Comme $A$ et $B$ sont tous deux sur le sol
+$--\rightarrow -\rightarrow$
+et que $BG = (R + h)\vec{x}_{1} + a_{4}\vec{y}_{1}$, on a $AG = (R + h)\vec{x}_{1} + \mu\vec{y}_{1}$ avec $\mu = a_{4} - L$ (composante portée
+par $\vec{y}_{1}$, dont la valeur n'interviendra pas). Avec le résultat de la Q6 :
 
-$1$
-$-A\rightarrow G \wedge \vec\Gamma_{G,1/0} = \bigl[(R + h)\vec{x}_{1} + \mu\vec{y}_{1}\bigr] \wedge \bigl[_{2}- (R + h)\dot{\beta}^{2}\vec{x}_{1} + v_{2}\dot \vec{y}_{1} - (R + h)\ddot{\beta}\vec{z}_{1}\bigr]$
+$-A\rightarrow G \wedge \vec{\Gamma}_{G,1/0} = \bigl[(R + h)\vec{x}_{1} + \mu\vec{y}_{1}\bigr] \wedge \bigl[ - (R + h)\dot{\beta}^{2}\vec{x}_{1} + \dot{v} \vec{y}_{1} - (R + h)\ddot{\beta}\vec{z}_{1}\bigr]$
 
-$= (R + h)v\dot \vec{z}_{1} + (R + h) \ddot{\beta}\vec{y}_{1} + \mu(R + h)\dot{\beta} \vec{z}_{1} - \mu(R + h)\ddot{\beta}\vec{x}_{1}.$
+$= (R + h)\dot{v} \vec{z}_{1} + (R + h)^{2}\ddot{\beta}\vec{y}_{1} + \mu(R + h)\dot{\beta}^{2} \vec{z}_{1} - \mu(R + h)\ddot{\beta}\vec{x}_{1}.$
 
 Seule la composante sur $\vec{y}_{1}$ nous intéresse :
 
-$\vec\delta(A,1/0) \cdot \vec{y}_{1} = \bigl[B_{1} + M(R + h)^{2}\bigr]\ddot{\beta}$
+$\vec{\delta}(A,1/0) \cdot \vec{y}_{1} = \bigl[B_{1} + M(R + h)^{2}\bigr]\ddot{\beta}$
 
 $\square$
 
@@ -343,27 +369,30 @@ Contrôle. On reconnaît le théorème de Huygens : $B_{1} + M(R + h)^{2}$ est l
 (1) autour de l'axe $(A,\vec{y}_{1})$, à la distance $R + h$ de $G$. Les produits d'inertie $F_{1}$ et les termes en $\dot{\beta}^{2}$
 ont disparu de la projection : c'est le signe que le choix de l'axe est le bon.
 **Commentaire du correcteur.** Trois points sont sanctionnés ailleurs qu'ici mais se jouent ici.
-$\vec$ e $\delta$ Dn $($' $A$ atb$)$ oou $=$ rtde $d$,s $\vec{\sigma}\vec\delta$ l $\left($ e $A$ t $A$ t $\right)$ r$/$ e $d$ s $=t$:e $\vec\delta$ sc $($ t' $G$ efs$)$ atu $+$ lxà,$-A$ q $A\rightarrow G$ uen $\wedge$'sée $M$ talon $\vec\Gamma$ g $t^{G}$ epnaetssltefislxaeerfdroearunmrssu $\mathcal{R}$ lde $e_{0}$ d.seiEgtnnrseau,nietsept,oulrnet prdéruosudtluotiartstevauenrcntdooyrninceaélmdsoiaqintuseêlte;recéaéclcrcirurietl
-
+$-\rightarrow$
+D'abord, $\vec{\delta}\left(A\right) = \vec{\delta}(G) + AG \wedge M\vec{\Gamma}_{G}$ est la formule de transport du torseur dynamique ; écrire
+$\vec{\delta}(A) = d\vec{\sigma} A /dt$ est faux, $A$ n'étant pas fixe dans $\mathcal{R}_{0}$. Ensuite, le produit vectoriel doit être écrit
+en toutes lettres : c'est là que se logent les erreurs de signe, et un résultat annoncé sans le calcul
 ne vaut rien. Enfin, la matrice d'inertie n'est pas diagonale : le terme $-F_{1}$ produit une composante
 sur $\vec{x}_{1}$ qu'on ne peut pas « oublier » d'écrire, même si elle disparaît en projection.
 
 **Question 8**
 
 **Stratégie.** Le point $A$ et l'axe $\vec{y}_{1}$ sont choisis pour éliminer toutes les inconnues de liaison : l'action
-ceonli $A$ néaairuenàm $\vec{y}$ om. Ielnntenruelsteenq $A$ u,eelte lp'aocidtiso.n en $B$ a un moment en $A$ orthogonal à $\vec{y}_{1}$ puisque $-A-\rightarrow B$ est
-
-$1$
+$--\rightarrow$
+en $A$ a un moment nul en $A$, et l'action en $B$ a un moment en $A$ orthogonal à $\vec{y}_{1}$ puisque $AB$ est
+colinéaire à $\vec{y}_{1}$. Il ne reste que le poids.
 **Rédaction.** On isole $\Sigma$ et on applique le théorème du moment dynamique en $A$ dans le référentiel
 galiléen lié au sol, en projection sur $\vec{y}_{1}$.
 Moment de l'action du sol sur (3). Nul en $A$ (torseur à résultante, moment nul au point de
 contact).
-Moment de l'action du sol sur (4). En $A$, il vaut $-A-\rightarrow B \wedge R\vec_{0\rightarrow4}$ av$--$ e $\rightarrow$ c $-A-\rightarrow\vec B = -L\vec{y}_{1}$ (les deux $-$ p$-\rightarrow$ oints
-
-$\vec{y}$ de scoonnttaccotlisnoénatirseusr: lsaadprrooitjeecdtieonlasturraj $\vec{y}$ ecteositren)u.llLee. produit mixte $(AB,R_{0\rightarrow4},\vec{y}_{1})$ est nul car $AB$ et
-$1 1$
-Moment du poids. Avec $\vec{x}_{0} = cos\beta \vec{x}_{1} + sin\beta \vec{z}_{1}$ et $-A\rightarrow G = (R + h)\vec{x}_{1} + \mu\vec{y}_{1}$ :
-
+$--\rightarrow --\rightarrow$
+Moment de l'action du sol sur (4). En $A$, il vaut $AB \wedge \vec{R}_{0\rightarrow4}$ avec $AB = -L\vec{y}_{1}$ (les deux points
+$--\rightarrow --\rightarrow$
+de contact sont sur la droite de la trajectoire). Le produit mixte $(AB,\vec{R}_{0\rightarrow4},\vec{y}_{1})$ est nul car $AB$ et
+$\vec{y}_{1}$ sont colinéaires : sa projection sur $\vec{y}_{1}$ est nulle.
+$-\rightarrow$
+Moment du poids. Avec $\vec{x}_{0} = cos\beta \vec{x}_{1} + sin\beta \vec{z}_{1}$ et $AG = (R + h)\vec{x}_{1} + \mu\vec{y}_{1}$ :
 $\bigl[-A\rightarrow G \wedge (-Mg\vec{x}_{0})\bigr] \cdot \vec{y}_{1} = -Mg\bigl[(R + h)sin\beta (\vec{x}_{1} \wedge \vec{z}_{1})\bigr] \cdot \vec{y}_{1} = +Mg (R + h)sin\beta.$
 
 En égalant au moment dynamique de la Q7 :
@@ -474,13 +503,17 @@ liaison qui autorise le seul paramètre $\psi = (\vec{x}_{1},\vec{x}_{S})$ — e
 $(O_{V} ,\vec{x}_{S})$ avec $(S)$, de vitesse de rotation $\omega_{v}$ constante. S'y ajoutent l'action de la machine électrique
 sur $(S)$ et, pour mémoire, la pesanteur, négligée.
 
-machine électrique : $\mathcal{T}_{m\rightarrow S} = \Bigl\{ C_{m}\vec0\vec{z}_{S} \Bigr\}$ pesanteur négligée
+$\Bigl\{ \Bigr\}$
+$\vec{0}$
+machine électrique : $\mathcal{T}_{m\rightarrow S} =$ pesanteur négligée
+$C_{m}\vec{z}_{S} \forall_{P}$
 
-$\forall P$
+$1 \frac{Pivot (O_{V} ,\vec z_{1})}{\Bigl\{ \vec} S \frac{Pivot (O_{V} ,\vec x_{S})}{\mathcal{T}_{S\rightarrow V}} V$
 
-$1 \frac{Pivot (O_{V} ,\vec z_{1})}{\Bigl\{ \vec}F_{1S} \Bigr\}S \frac{Pivot (O_{V} ,\vec x_{S})}{\mathcal{T}_{S\rightarrow V}} V$
-
-$\mathcal{T}1\rightarrow S = L_{1S}\vec{x}_{S} + M_{1S}\vec{y}_{S} O_{V} \omega_{v} =$ cte
+$\Bigr\}$
+$F_{1S}$
+$\mathcal{T}1\rightarrow S = \omega_{v} =$ cte
+$L_{1S}\vec{x}_{S} + M_{1S}\vec{y}_{S} O_{V}$
 
 reste du scooter
 
@@ -498,21 +531,22 @@ orthogonaux, c'est ce qui rend l'effet gyroscopique utilisable.
 **Question 12**
 
 **Stratégie.** On cherche $C_{m}$ seul : il faut donc un isolement et une projection qui éliminent toutes les
-àincchonoinsuire.s de liaison. La liaison pivot $1 \rightarrow S$ n'a pas de moment sur son axe $\vec{z}_{S}$ : c'est la projection
-
+inconnues de liaison. La liaison pivot $1 \rightarrow S$ n'a pas de moment sur son axe $\vec{z}_{S}$ : c'est la projection
+à choisir.
 **Rédaction.** Démarche proposée :
 1. **Isoler** l'ensemble $\{S + V \}$ : la liaison pivot $(O_{V} ,\vec{x}_{S})$ entre $(S)$ et $(V )$ devient intérieure et
 disparaît du bilan.
-2. **B** emn **i** o **l** $O$ m **a** $n_{V}$ en **d** (ta **e** $C$ u **s** c **a** u $\vec{z}$ **c** n **t** e. **io** cLo **n** am **s** pp **e** eo **x** ss **t** aa **é** nn **r** tt **i** ee **e** u **u** sru **r** er **e** s **s** $\vec{z}t_{S}$ àn:é $\{$ g $S$ llai $+$ gpéi $V$ ev.o $\}$ t:els'tacptaiorfnaidtue)c,aedtrle'a $\mathcal{T}c^{1}t^{\rightarrow}$ i $o^{S}$ n,ddeelma ommaecnhtin $Le^{1}é^{S}$ l $\vec{x}$ e $c^{S}$ t $+$ riq $M$ u $e^{1},^{S}\vec{y}d^{S}$ e
-
-$m S$
+2. **Bilan des actions extérieures** à $\{S +V \}$ : l'action du cadre $\mathcal{T}_{1\rightarrow S}$, de moment $L_{1S}\vec{x}_{S} +M_{1S}\vec{y}_{S}$
+en $O_{V}$ (aucune composante sur $\vec{z}_{S}$ : la pivot est parfaite), et l'action de la machine électrique, de
+moment $C_{m}\vec{z}_{S}$. La pesanteur est négligée.
 3. **Appliquer le théorème du moment dynamique** en $O_{V}$ dans le repère $\mathcal{R}_{1}$ supposé galiléen,
-puis **projeter sur** $\vec{z}_{S}$ : les deux inconnues $L_{1S}$ et $M_{1S}$ disparaissent et il vient $C_{m} = \vec\delta(O_{V} ,\{S +$
+puis **projeter sur** $\vec{z}_{S}$ : les deux inconnues $L_{1S}$ et $M_{1S}$ disparaissent et il vient $C_{m} = \vec{\delta}(O_{V} ,\{S +$
 $V \}/1) \cdot \vec{z}_{S}$.
-4. Le moment dynamique du support étant négligé devant celui du volant, $C_{m} \simeq \vec\delta(O_{V} ,V/1) \cdot \vec{z}_{S}$.
-Comme $O_{V}$ est à la fois le centre d'inertie de $(V )$ et un point fixe de $\mathcal{R}_{1}$, on a $\vec\delta(O_{V} ,V/1) =$
-$\frac{d\vec\sigma(O_{V} ,V/1)}{dt}\vert_{\mathcal{R}1}$ : il reste à calculer $\vec{\sigma}(O_{V} ,V/1)$ (Q13) puis à le dériver en base mobile (Q14).
+4. Le moment dynamique du support étant négligé devant celui du volant, $C_{m} \simeq \vec{\delta}(O_{V} ,V/1) \cdot \vec{z}_{S}$.
+Comme $O_{V}$ est à la fois le centre d'inertie de $(V )$ et un point fixe de $\mathcal{R}_{1}$, on a $\vec{\delta}(O_{V} ,V/1) =$
+$\frac{d\vec\sigma(O_{V} ,V/1)}{dt}\vert$ : il reste à calculer $\vec{\sigma}(O_{V} ,V/1)$ (Q13) puis à le dériver en base mobile (Q14).
 
+$\mathcal{R}1$
 $\square$
 
 **Commentaire du correcteur.** L'énoncé demande une démarche, pas un résultat : la réponse
@@ -528,13 +562,13 @@ la base $\mathcal{B}_{S}$ où elle est donnée.
 
 **Rédaction.** Par composition des mouvements,
 
-$\Omega\vec (V/1) = \Omega\vec (V/S) + \Omega\vec (S/1) = \omega_{v} \vec{x}_{S} + \dot{\psi} \vec{z}_{S}.$
+$\vec{\Omega}(V/1) = \vec{\Omega}(V/S) + \vec{\Omega}(S/1) = \omega_{v} \vec{x}_{S} + \dot{\psi} \vec{z}_{S}.$
 
 Le point $O_{V}$ étant le centre d'inertie du volant,
 
-$\vec{\sigma}(O_{V} ,V/1) = I_{O_{V} ,V} \cdot \Omega\vec (V/1) = \left(\left(A00^{V} B00_{V} B00 \right)\right)\left(\left(\omega\dot{\psi}0^{v}\right)\right) ,$
-
-$V \mathcal{B}_{S}$
+$\left(A_{V} 0 0 \right)\left(\omega_{v}\right)$
+$\vec{\sigma}(O_{V} ,V/1) = I_{O_{V} ,V} \cdot \vec{\Omega}(V/1) = \left( 0 B_{V} 0 \right)\left( 0 \right) ,$
+$0 0 B_{V} \dot{\psi} \mathcal{B}_{S}$
 
 soit
 $\vec{\sigma}(O_{V} ,V/1) = A_{V} \omega_{v} \vec{x}_{S} + B_{V} \dot{\psi} \vec{z}_{S}$
@@ -545,7 +579,7 @@ Remarque. La matrice d'inertie du volant est donnée dans $\mathcal{B}_{S}$ et n
 car le volant est un solide de révolution d'axe $\vec{x}_{V} = \vec{x}_{S}$, sa matrice d'inertie est donc invariante
 par rotation propre et garde la même forme dans $\mathcal{B}_{S}$. C'est ce qui permet de ne jamais avoir à
 paramétrer l'angle de rotation propre.
-**Commentaire du correcteur.** Deux fautes se rencontrent : prendre $\Omega\vec (V/1) = \omega_{v}\vec{x}_{S}$ seul (on
+**Commentaire du correcteur.** Deux fautes se rencontrent : prendre $\vec{\Omega}(V/1) = \omega_{v}\vec{x}_{S}$ seul (on
 oublie l'entraînement $\dot{\psi}\vec{z}_{S}$ du support, alors que c'est lui qui pilote le système), et utiliser la matrice
 d'inertie dans une base où elle n'est pas donnée. Justifier l'invariance par révolution est un point de
 rigueur qui distingue une bonne copie ; le programme mentionne explicitement la matrice d'inertie
@@ -557,17 +591,19 @@ parmi les connaissances exigibles, mais pas les calculs intégraux, on se conten
 puis projection sur $\vec{z}_{S}$ selon la démarche de la Q12.
 **Rédaction.** $O_{V}$ est fixe dans $\mathcal{R}_{1}$ et est le centre d'inertie de $(V )$, donc
 
-$\vec\delta(O_{V} ,V/1) = \frac{d\vec\sigma(O_{V} ,V/1)}{dt}\vert_{\mathcal{R}1} = \frac{d\vec\sigma}{dt}\vert_{\mathcal{R}_{S}} + \Omega\vec (S/1) \wedge \vec{\sigma}(O_{V} ,V/1).$
+$\vec{\delta}(O_{V} ,V/1) = \frac{d\vec\sigma(O_{V} ,V/1)}{dt}\vert = \frac{d\vec\sigma}{dt}\vert + \vec{\Omega}(S/1) \wedge \vec{\sigma}(O_{V} ,V/1).$
 
+$\mathcal{R}1 \mathcal{R}_{S}$
 Comme $\omega_{v}$ est constante et $A_{V}$ , $B_{V}$ le sont aussi :
 
-$\frac{d\vec\sigma}{dt}\vert_{\mathcal{R}_{S}} = B_{V} \ddot{\psi}\vec{z}_{S}, \dot{\psi}\vec{z}_{S} \wedge \bigl(A_{V} \omega_{v}\vec{x}_{S} + B_{V} \dot{\psi}\vec{z}_{S}\bigr) = A_{V} \omega_{v}\dot{\psi} \vec{y}_{S}.$
+$\frac{d\vec\sigma}{dt}\vert = B_{V} \ddot{\psi}\vec{z}_{S}, \dot{\psi}\vec{z}_{S} \wedge \bigl(A_{V} \omega_{v}\vec{x}_{S} + B_{V} \dot{\psi}\vec{z}_{S}\bigr) = A_{V} \omega_{v}\dot{\psi} \vec{y}_{S}.$
 
+$\mathcal{R}_{S}$
 D'où
-$\vec\delta(O_{V} ,V/1) = A_{V} \omega_{v} \dot{\psi} \vec{y}_{S} + B_{V} \ddot{\psi}\vec{z}_{S}.$
+$\vec{\delta}(O_{V} ,V/1) = A_{V} \omega_{v} \dot{\psi} \vec{y}_{S} + B_{V} \ddot{\psi}\vec{z}_{S}.$
 
-L(deémthaérocrhèemdeedlua Qm1o2m),endtondnyena $\vec\delta$ m $(O$ iqu$,$ e $V/$ en $1)O\cdot \vec{z}_{V}$ a $=$ pp $C$ liqu $+$ é $\bigl($ à $L\{S\vec{x}++V \}M$ da $\vec{y}$ ns $\bigr)\mathcal{R}\cdot_{1}\vec{z}$ g $=$ ali $C$ léen,,spoirtojeté sur $\vec{z}_{S}$
-$V S m 1S S 1S S S m$
+Le théorème du moment dynamique en $O_{V}$ appliqué à $\{S + V \}$ dans $\mathcal{R}_{1}$ galiléen, projeté sur $\vec{z}_{S}$
+(démarche de la Q12), donne $\vec{\delta}(O_{V} ,V/1) \cdot \vec{z}_{S} = C_{m} + \bigl(L_{1S}\vec{x}_{S} + M_{1S}\vec{y}_{S}\bigr) \cdot \vec{z}_{S} = C_{m}$, soit
 
 $C_{m} = B_{V} \ddot{\psi}$
 
@@ -575,7 +611,7 @@ $\square$
 
 $\vec{z}_{S} = \vec{z}_{1}$
 
-$\dot{\psi} \vec{z}_{S}$ **(pr** $\dot{\psi}$ **é** $\vec{z}c_{S}$ **es** $\wedge$ **sion pilotée)**
+$\dot{\psi} \vec{z}_{S}$ **(pr** $\dot{\psi é}\vec{z}c_{S}$ **es** $\wedge$ **sion pilotée)**
 
 $O_{V}$
 $\vec{x}_{S}$
@@ -594,7 +630,7 @@ n'a à vaincre que l'inertie transverse $B_{V}$ du volant, le terme gyroscopique
 donc repris par la liaison ( $M_{1S}$) et transmis au cadre. C'est exactement le principe de l'actionneur :
 un couple de commande faible produit sur le cadre un couple de redressement grand.
 Il faut noter que l'hypothèse « $\mathcal{R}_{1}$ galiléen » est ici essentielle. Si l'on tient compte du roulis,
-$\Omega\vec (V/0)$ contient en plus $\dot{\beta}\vec{y}_{1}$ et le même calcul, mené dans $\mathcal{R}_{0}$ avec $\psi \simeq 0$, fait apparaître un
+$\vec{\Omega}(V/0)$ contient en plus $\dot{\beta}\vec{y}_{1}$ et le même calcul, mené dans $\mathcal{R}_{0}$ avec $\psi \simeq 0$, fait apparaître un
 terme supplémentaire $-A_{V} \omega_{v}\dot{\beta}$ : on retrouve alors exactement l'équation (2) de la partie C.II,
 $C_{m} + A_{V} \omega_{v}\dot{\beta} = B_{V} \ddot{\psi}$. Vérifier cette cohérence avec l'équation fournie est le meilleur contrôle
 possible du résultat.
@@ -619,7 +655,8 @@ $\Lambda C_{m} = \bigl[bmp - abp^{3} - \Lambda^{2}p\bigr]\beta.$
 
 Avec $C_{m} = K_{cor}\bigl(\beta_{c} - \beta\bigr)$ :
 
-$\Lambda K_{cor}\beta_{c} = \Bigl[abp^{3} + (\Lambda^{2} - mb)p - \Lambda K_{cor}\Bigr]\Bigl( - \beta\Bigr) =\Rightarrow \frac{\beta(p)}{\beta_{c}(p)} = \frac{\Lambda K_{cor}}{\Lambda K_{cor} - (\Lambda^{2} - mb)p - abp^{3}}.$
+$\Lambda K_{cor}\beta_{c} = abp + (\Lambda - mb)p - \Lambda K_{cor} - \beta =\Rightarrow \frac{\beta(p)}{\beta_{c}(p)} = \frac{\Lambda K_{cor}}{\Lambda K_{cor} - (\Lambda^{2} - mb)p - abp^{3}}.$
+$\Bigl[ 3 2 \Bigr]\Bigl( \Bigr)$
 
 Sous forme canonique (gain statique factorisé) :
 
@@ -734,9 +771,8 @@ $A B C$
 
 Le regroupement par gain donne la forme (4) avec
 
-$E_{0}(p_{i}) = \bigl[B_{V} Mgh_{2} - (A_{V} \omega_{v})^{2}\bigr]p_{i} - B_{V} (I_{1y} + B_{V} )p_{i}^{3}, 2$
-
-$E_{1}(p_{i}) = A_{V} \omega_{v}, E_{2}(p_{i}) = A_{V} \omega_{v} p_{i}, E_{3}(p_{i}) = Mgh_{2} - (I_{1y} + B_{V} )p_{i}.$
+$E_{0}(p_{i}) = \bigl[B_{V} Mgh_{2} - (A_{V} \omega_{v})^{2}\bigr]p_{i} - B_{V} (I_{1y} + B_{V} )p_{i}^{3},$
+$E_{1}(p_{i}) = A_{V} \omega_{v}, E_{2}(p_{i}) = A_{V} \omega_{v} p_{i}, E_{3}(p_{i}) = Mgh_{2} - (I_{1y} + B_{V} )p_{i}^{2}.$
 
 $\square$
 
@@ -890,7 +926,8 @@ $\beta(p) = K_{g}H(p)\beta^{\ast}(p), \epsilon_{z}(p) = \beta_{ref} - \beta = -\
 
 puis, au second comparateur,
 
-$S(p) = \frac{K_{i}}{T_{i}p} \epsilon_{z}(p) - K_{i} \beta(p) = -K_{i} \bigl(\frac{1}{T_{i}p} + 1\bigr)\beta(p) = -K_{i} \frac{1 + T_{i}p}{T_{i}p} K_{g}H(p)\beta^{\ast}(p).$
+$\bigl( \bigr) \ast$
+$S(p) = \frac{K_{i}}{T_{i}p} \epsilon_{z}(p) - K_{i} \beta(p) = -K_{i} \frac{1}{T_{i}p} + 1 \beta(p) = -K_{i} \frac{1 + T_{i}p}{T_{i}p} K_{g}H(p)\beta (p).$
 
 D'où
 $H_{bo}(p) = -\frac{S(p)}{\beta^{\ast}(p)} = K_{i} \frac{1 + T_{i} p}{T_{i} p} K_{g} H(p)$
@@ -950,12 +987,14 @@ $H_{bo}$ vaille exactement $0$ dB à $4$ rad $\cdot s^{-1}$, ce qui détermine $
 **Rédaction.** Le module s'écrit
 
 $\sqrt{1 + (T_{i}\omega)^{2}}$
-$\vert H_{bo}(j\omega)\vert = K_{i} T_{i}\omega \vert K_{g}H(j\omega)\vert.$
+$\vert H_{bo}(j\omega)\vert = K_{i} \vert K_{g}H(j\omega)\vert.$
+$T_{i}\omega$
 
 À $\omega = 4$ rad $\cdot s^{-1}$ avec $T_{i} = 0,3$ s : $T_{i}\omega = 1,2$ et
 
 $\sqrt{1 + 1,2^{2}}$
-$1,2 = \frac{1,562}{1,2} = 1,30 (+2,3$ dB$), \vert K_{g}H(j4)\vert = 10^{-2,5/20} = 0,75 (-2,5$ dB$).$
+$= \frac{1,562}{1,2} = 1,30 (+2,3$ dB$), \vert K_{g}H(j4)\vert = 10^{-2,5/20} = 0,75 (-2,5$ dB$).$
+$1,2$
 
 La condition $\vert H_{bo}(j4)\vert = 1$ donne
 
@@ -1013,8 +1052,8 @@ chaque relevé à l'exigence correspondante.
 **Rédaction.**
 Figure 19 — retour à l'équilibre après une perturbation de $0,1$ rad ( $5,7^{\circ}$), consigne nulle. L'angle
 décroît, s'annule vers $t \simeq 0,3$ s, passe par un dépassement négatif de $-3,8\cdot10^{-2}$ rad (soit $38 \%$ de la
-pdeerltaurpbearttiuornbaintiitoinalae,u-oduel $2$ à$,2d^{\circ}$ ed $t$ e $\simeq$ l'a $0$ u$,$ t $9$ res,ceôtté $\vert$) $\beta\vert$ ve $<$ rs $5t\cdot\simeq100_{-},_{4}5$ rsa,dpuàis $2$ rse.vi **L** en **a** t **f**: **o** $\vert$ **n** $\beta$ **c** $\vert$ **t** r **i** e **o** s **n** te **a** i **n** nf **t** é **i** r**-** i **c** e **h** u **u** r **t** à **e** $5$ **es** $\%$ **t**
-
+perturbation initiale, ou $2,2^{\circ}$ de l'autre côté) vers $t \simeq 0,5$ s, puis revient : $\vert\beta\vert$ reste inférieur à $5 \%$
+de la perturbation au-delà de $t \simeq 0,9$ s, et $\vert\beta\vert < 5 \cdot 10^{-4}$ rad à $2$ s. **La fonction anti-chute est**
 **assurée** : le scooter est ramené à l'équilibre en environ une seconde, sans oscillation entretenue. Le
 dépassement de $38 \%$ reste acceptable en valeur absolue (l'inclinaison inverse ne dépasse pas $2,2^{\circ}$)
 mais indique un amortissement effectif nettement inférieur à $0,9$.
@@ -1077,16 +1116,15 @@ de fausser $t_{5\%}$ ; et la figure 19 n'est pas une réponse à un échelon mai
 
 **Question 28**
 
-**S** le **t** s **ra** d **t** ro **é** i **g** t **i** e **e** s**.** isUon-almieourtdisesepmôleenstse(almitoarvteiscsetmroeisntg)rielltesla: plaosdiitsitoanncreelaàtli'vaexedeims apgôilneasir(edo(mraipniadnitcée,). $\vert Re$ O $\vert$)n,
-
+**Stratégie.** Un lieu de pôles se lit avec trois grilles : la distance à l'axe imaginaire (rapidité, $\vert Re\vert$),
+les droites iso-amortissement (amortissement) et la position relative des pôles (dominance). On
 compare ensuite les deux figures.
 
 $6$
 
 $4$
-erian $2 M0 = 280$ kg $\rightarrow M = 420$ kg
-
-i
+eri $M0 = 280$ kg $\rightarrow$
+ani $2 M = 420$ kg
 g
 a
 mi $0$
@@ -1127,9 +1165,9 @@ Enfin, les figures 14 et 15 ont montré que le gain statique dérive de $-18 \%$
 mêmes plages : sans action intégrale, la précision n'est pas robuste.
 
 $M = 260$ **kg** $\rightarrow$
-er $5 \leftarrow M = 420$ **kg**
-
-i
+$5$
+$\leftarrow M = 420$ **kg**
+eri
 a
 ni
 g
@@ -1166,9 +1204,10 @@ devient dominante.
 **assurée partout**, ce qui n'était pas acquis. En revanche, l'amortissement des pôles complexes
 tombe entre $0,46$ et $0,56$ : **l'exigence** $\xi \geq 0,9$ **n'est respectée nulle part** au sens littéral. Les
 réponses des figures 20 et 21 restent pourtant sans dépassement parce que, sur la plage du cahier
-r$-$ dée $2$ esl$,$. $4$ c $0$ hO,andrgovenéscr,i $t$ ficeesd $\simeq$ p'aôi $3$ lle$/$ lse $2$ u$,$ nr $4$ es $0$ ls $=$ aonc $1$ to$,2$ hp $5$ éarsse,ndàcoemcoeimnntaprneatrsleers: ad $\vert$ u $R$ exu $e$ x $\vert1$ y$,$ l $4$ ecvstauruerteles $3$ v$,$:é $8$ spàsouu $4$ rr$,0$ la $M$ cfiong $=$ utrr $2$ ee $802$ 2$,$ 1 $2$ k.gà, l $2$ e$,6$ pôploeurréelel vpaôulet
+des charges, ces pôles ne sont pas dominants : $\vert Re\vert$ y vaut $3,8$ à $4,0$ contre $2,2$ à $2,6$ pour le pôle
+réel. On vérifie d'ailleurs la cohérence entre les deux lectures : pour $M = 280$ kg, le pôle réel vaut
+$-2,40$, donc $t_{5\%} \simeq 3/2,40 = 1,25$ s, à comparer aux $1,4$ s relevés sur la figure 21.
 
-$5\%$
 3. Performances vis-à-vis du cahier des charges.
 
 Exigence sans action intégrale avec action intégrale

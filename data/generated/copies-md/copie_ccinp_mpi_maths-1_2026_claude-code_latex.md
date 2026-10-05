@@ -27,8 +27,9 @@ ne désigne aucune question à « grappiller » : le sujet se traite dans l'ordr
 — **Exercice I (Q1–Q4)** : indépendant de tout le reste. Le programme MPI fixe une liste limitative
 de constructions SQL ( `SELECT/WHERE/AS`, `DISTINCT`, `ORDER BY`, `UNION/INTERSECT/EXCEPT`,
 `JOIN`/ `LEFT JOIN`, agrégats avec `GROUP BY`, `HAVING`); on s'y tient strictement.
-—— m **PExr** é **o** t **e** h **br** o **cl** d **èic** e **me** ( **e** p **I,** r **I** o **p** d **(a** u **Qr** i **t** t **5ie–** d **Q** e **I** C **8()** a **Q** u: **9** cih**–** ny **Q** d)é, **1** pl **4** ae**)** nQd: 8acnhetax.îingCeehsla'euîrnnreéiceli.itnLééaadiubreodréQnve5el $\rightarrow$ oobptQpee6nmu $\rightarrow$ eenQetn7eQ $\rightarrow$ n 1sQ0ér8eiet; ellaantlQiièmr7ei.tiemdpeosQe 1l1a
-
+— **Exercice II (Q5–Q8)** : indépendant. Chaîne linéaire Q5 $\rightarrow$ Q6 $\rightarrow$ Q7 $\rightarrow$ Q8; la Q7 impose la
+méthode (produit de Cauchy), la Q8 exige l'unicité du développement en série entière.
+— **Problème, partie I (Q9–Q14)** : chaîne serrée. La borne obtenue en Q10 et la limite de Q11
 ne servent qu'à la toute fin (Q14), pour éliminer $e^{x}$ et calibrer la constante; la Q13 est le cœur
 technique (harmonicité + double intégration par parties).
 — **Problème, partie II (Q15–Q18)** : indépendante de la partie I. La convergence normale sur
@@ -44,8 +45,12 @@ des constructions de la liste limitative du programme.
 
 **ELEVES**
 clé étrangère **PAIEMENTS**
-$\frac{id}{no}$ `permmeaniolm` $1 P^{AIEMENTS.id_eleve} -^{\rightarrow} E_{\ast}^{LEVES.id} \frac{id}{id}$ `mo_netlaenvte`
-
+$\frac{id}{no}$ `PAIEMENTS.id_eleve` $-\rightarrow$ `ELEVES.id`
+`m` $\frac{id}{id}$
+`_eleve`
+`prenom` $1 \ast$
+`montant`
+`email`
 `date_paiement`
 `promo`
 
@@ -163,11 +168,12 @@ toutes le résultat attendu.
 ## Exercice II — Fonctions génératrices
 ### Q5.
 
-**S** $n$ de$)$ **t**$)$ **r** $s_{n}$ **a** $é_{\in}$ **t** $r_{\mathbb{N}}$ **é** ie **g** sé **i** t **e** àa**.** ntterOcmenlelsedpidso'pusonitsiesfsydsc'tuoènnmceelumcto.amjopralettiodn'égvréanteumiteen:ts $\vert$, $t\vert$ sa $\leqslant$ s $1$ érieentcroanînveerg $\vert te^{n}\vert$ et $\leqslant$ va $1$ u. tL $1$ a;falamcilolme p $(P$ ar $($ a $X$ iso $=$ n
+**Stratégie.** On dispose d'une majoration gratuite : $\vert t\vert \leqslant 1$ entraîne $\vert t^{n}\vert \leqslant 1$. La famille $(P(X =$
+$n))_{n\in\mathbb{N}}$ étant celle d'un système complet d'événements, sa série converge et vaut $1$; la comparaison
+de séries à termes positifs conclut.
 
-$\bigl($ **R** $(X$ **éda** $=$ **ct** $n$ **i**$)$ **o** $\bigr)$ **n.** Pesotsounnss $py_{n}$ stè $=$ me $P$ c $($ o $X$ mp $=$ let $n$ d$)$'épvoéunrem $n$ e $\in$ nts $\mathbb{N}$, .doCnocmme $X$ est à valeurs dans $\mathbb{N}$, la famille
-
-$n\in\mathbb{N}$
+**Rédaction.** Posons $p_{n} = P(X = n)$ pour $n \in \mathbb{N}$. Comme $X$ est à valeurs dans $\mathbb{N}$, la famille
+$\bigl((X = n)\bigr)_{n\in\mathbb{N}}$ est un système complet d'événements, donc
 
 $\forall n \in \mathbb{N}, p_{n} \geqslant 0$ et $\sum_{n=0}^{+\infty}p_{n} = 1;$
 
@@ -175,9 +181,8 @@ en particulier la série $\sum p_{n}$ converge. Soit $t \in [-1,1]$. Pour tout $
 
 $\vert p_{n} t^{n}\vert = p_{n} \vert t\vert^{n} \leqslant p_{n},$
 
-claarsé $\vert$ r $t\vert$ ie $\leqslant\sum1p$ do $tn_{n}$ nceon $\vert t$ v $\vert^{n}$ er $\leqslant$ ge $1$ a.bPsoalrumcoemntp,adraoinsconcodnevesérgriee.sAàintseirm $G$ es $($ p $t)$ oseisttifsd,éfilaniseérpieou $\sum$ r t $\vert$ o $p$ u $n$ t $t^{n}t\vert\in$ co $[$ n$-$ v $1$ e$,$ r $1$ g$]$ e. :
-
-$n X$
+car $\vert t\vert \leqslant 1$ donne $\vert t\vert^{n} \leqslant 1$. Par comparaison de séries à termes positifs, la série $\sum\vert p_{n}t^{n}\vert$ converge :
+la série $\sum p_{n}t^{n}$ converge absolument, donc converge. Ainsi $G_{X}(t)$ est définie pour tout $t \in [-1,1]$.
 
 $G_{X}$ est bien définie sur $[-1,1]$; le rayon de convergence de la série entière $\sum p_{n}t^{n}$ vérifie
 $\square$
@@ -187,7 +192,8 @@ $R \geqslant 1$, et $G_{X}(1) = 1$.
 la série majorante, et il vient du système complet d'événements, pas d'une évidence. Attention à ne
 pas conclure « $R \geqslant 1$ donc $G_{X}$ est définie sur $[-1,1]$ » sans un mot de plus : la seule inégalité $R \geqslant 1$
 ne dit rien du comportement **aux** bornes $t = \pm1$; c'est bien la convergence absolue, valable jusqu'en
-s $\vert t$ é $\vert$ r $=$ ie e $1$ n,tqièurier)è.gle la question. Enfin $t = 0$ ne pose aucun problème ( $0^{0} = 1$ par convention dans une
+$\vert t\vert = 1$, qui règle la question. Enfin $t = 0$ ne pose aucun problème ( $0^{0} = 1$ par convention dans une
+série entière).
 ### Q6.
 
 **Stratégie.** On reconnaît, après avoir sorti $e^{-\lambda}$, la série exponentielle en $\lambda t$, de rayon de convergence
@@ -241,7 +247,8 @@ $c_{n} = \sum_{k=0}^{n}a_{k} b_{n-k},$
 
 converge absolument pour $\vert t\vert < 1$ et
 
-$\Bigl(\sum_{n=0}^{+\infty}a_{n}t^{n}\Bigr)\Bigl(\sum_{n=0}^{+\infty}b_{n}t^{n}\Bigr) = \sum_{n=0}^{+\infty}c_{n} t^{n},$ c'est-à-dire $G_{X}(t)G_{Y} (t) = \sum_{n=0}^{+\infty}c_{n} t^{n}.$
+$\sum_{n=0}^{+\infty}a_{n}t^{n} \sum_{n=0}^{+\infty}b_{n}t^{n} = \sum_{n=0}^{+\infty}c_{n} t^{n},$ c'est-à-dire $G_{X}(t)G_{Y} (t) = \sum_{n=0}^{+\infty}c_{n} t^{n}.$
+$\Bigl( \Bigr)\Bigl( \Bigr)$
 
 Identification de $c_{n}$. Soit $n \in \mathbb{N}$. Comme $X$ et $Y$ sont à valeurs dans $\mathbb{N}$, l'événement $(X +Y = n)$
 est la réunion des événements $(X = k) \cap (Y = n - k)$ pour $0 \leqslant k \leqslant n$ : si $X + Y = n$ alors $X \leqslant n$,
@@ -255,8 +262,9 @@ $\sum_{n\geqslant0} P(X + Y = n)t^{n} = \sum_{n\geqslant0} c_{n}t^{n} = G_{X}(t)
 
 $\forall t \in] - 1,1[, G_{X+Y} (t) = G_{X}(t)G_{Y} (t) \square$
 
-**C** $k$ qu$)$ **o** e $\cap$ **m** $X($ **m** $Y$ e **e** $=$ t **n** $Y$ **t** $n$ **a**$-$ **i** s **r** o **e** $k$ ie$)$ **d** n $\bigr)$ t **u** eàn **co** vpa **r** r **r** loe **e** du **c** ur **t** is **e** td **u**:a **r** inl**.** sfa $\mathbb{N}$ Lut'ienlsedtédtpioreuentàdaacunesctseiesneesdrsrteonuittnieeplrsé—ecuislec,'efeotsitps,lauasiueqnmuipormbéoaernmntebdu $k$ eleceanvsatsrgeeure $0P$. eL $\bigl($ t $($ e $Xn$ fae $=$ itt
-
+**Commentaire du correcteur.** L'indépendance sert une seule fois, au moment de casser $P\bigl((X =$
+$k) \cap (Y = n - k)\bigr)$ en produit : il faut le dire à cet endroit précis, et pas en préambule vague. Le fait
+que $X$ et $Y$ soient à valeurs dans $\mathbb{N}$ est tout aussi essentiel — c'est lui qui borne $k$ entre $0$ et $n$ et
 rend la somme finie ; pour des variables à valeurs dans $\mathbb{Z}$, l'antidiagonale de la figure serait infinie
 et le produit de Cauchy des séries entières ne s'appliquerait plus. Enfin l'énoncé restreint à $] - 1,1[$
 (intervalle ouvert) : c'est exactement le domaine où le théorème du produit de Cauchy est garanti
@@ -285,7 +293,9 @@ $Z = X + Y$ suit la loi de Poisson de paramètre $\lambda + \mu$. $\square$
 $Z$ suit $\mathcal{P}(\lambda + \mu)$ » sans justification : ce pas repose sur un théorème d'unicité qu'il faut nommer
 (unicité du développement en série entière, ou de façon équivalente le fait que la fonction génératrice
 caractérise la loi d'une variable à valeurs dans $\mathbb{N}$). On peut aussi retrouver le résultat par le calcul
-dednuirfiebncitnq,ôuemene $\lambda$ d:é $+$ vlee $\mu$ lro $>$ épspu $0$ al,tnactto $\sum_{k=0}^{n}$ nedstitlieon $em^{-}$ d $ê^{\lambda}$'m $e^{\frac{\lambda^{k}}{k!}}$ xei $e$, $s^{-}$ te $e^{\mu}$ t $n^{\frac{\mu^{n-k}}{(n-k)!}}$ cceettde'uv $=$ néer $i^{\frac{e^{-(\lambda+\mu)}}{n!}}$ filociadtieonP $\sum_{k=0}^{n}$ oinisdséop $\bigl(n^{n}e^{k}$ dn $\bigr)\lambda$ e $d^{k}$ ac $\mu$ ne $t^{n}$ e $p^{-}a^{k}$ ersaetmtueènntrbeino.vnocqounatnrtôllea. Vfoérrmifiueler
+direct, en développant $\sum_{k=0}^{n} e^{-\lambda}\frac{\lambda^{k}}{k!}e^{-\mu}\frac{\mu^{n-k}}{(n-k)!} = \frac{e^{-(\lambda+\mu)}}{n!} \sum_{k=0}^{n} \bigl(_{k}^{n}\bigr)\lambda^{k}\mu^{n-k}$ et en invoquant la formule
+du binôme : le résultat est le même, et cette vérification indépendante est un bon contrôle. Vérifier
+enfin que $\lambda + \mu > 0$, condition d'existence d'une loi de Poisson de ce paramètre.
 
 ## Problème — Partie I : calcul d'une intégrale
 
@@ -302,18 +312,21 @@ Continuité. Comme $x > 0$, on a $x^{2} + t^{2} \geqslant x^{2} > 0$ pour tout $
 et $\varphi_{x}$ est continue sur $\mathbb{R}$, à valeurs complexes.
 Intégrabilité. Pour tout $t \in \mathbb{R}$, $\vert e^{it}\vert = 1$, donc
 
-$\vert\varphi_{x}(t)\vert = \frac{x}{x^{2} + t^{2}} \vert_{t\vert\rightarrow}\sim_{+\infty} \frac{x}{t^{2}}.$
+$\vert\varphi_{x}(t)\vert = \frac{x}{x^{2} + t^{2}} \sim \frac{x}{t^{2}}.$
+$\vert t\vert\rightarrow+\infty$
 
 Or $t \mapsto 1/t^{2}$ est intégrable sur $[1,+\infty[$ et sur $] - \infty,-1]$ (intégrale de Riemann d'exposant $2 > 1$),
-$\vert$ e $\varphi$ t $\vert\vert\varphi e_{x}$ s $\vert$ teisnttécgornatbinleuesudron $\mathbb{R}$ c. intégrable sur le segment $[-1,1]$. Par comparaison de fonctions positives,
-$x$
+et $\vert\varphi_{x}\vert$ est continue donc intégrable sur le segment $[-1,1]$. Par comparaison de fonctions positives,
+$\vert\varphi_{x}\vert$ est intégrable sur $\mathbb{R}$.
 Donc $\varphi_{x}$ est intégrable sur $\mathbb{R}$ et l'intégrale définissant $g(x)$ converge absolument.
 
 $g$ est bien définie sur $]0,+\infty[$. $\square$
 
 **Commentaire du correcteur.** Le rôle de l'hypothèse $x > 0$ doit être écrit : c'est elle qui empêche
 l'annulation du dénominateur en $t = 0$ (pour $x = 0$ l'intégrande vaut $0$ hors de l'origine mais n'est
-ppesaatsrsadauénfitsrnepieechretones.e $0$,qeute $g1($, $0$ o$)$ un'la'ouurbailtiepra; sicdie $t$ seesntsrédeal,ndsocnecttleeémcroitduurlee)v. aÉuctueexiladcteermédenatct $1$ ioent:lammajaojroerrat $\vert$ i $eo^{it}$ n $\vert$
+pas définie en $0$, et $g(0)$ n'aurait pas de sens dans cette écriture). Écueil de rédaction : majorer $\vert e^{it}\vert$
+par autre chose que $1$, ou l'oublier; ici $t$ est réel, donc le module vaut exactement $1$ et la majoration
+est sans perte.
 ### Q10.
 
 **Stratégie.** Le changement de variable $t = xu$ est dicté par la forme homogène de l'intégrande.
@@ -344,7 +357,8 @@ $\forall x > 0, g(x) = \int_{-\infty}^{+\infty} \frac{e^{ixu}}{1 + u^{2}} du$
 
 Bornitude. Pour tout $x > 0$, en majorant le module de l'intégrale par l'intégrale du module :
 
-$\vert g(x)\vert \leqslant \int_{-\infty}^{+\infty} \frac{e^{ixu}}{1 + u^{2}}\vert \vert du = \int_{-\infty}^{+\infty} \frac{du}{1 + u^{2}} =_{A\rightarrow}lim_{+\infty}\bigl[arctanu\bigr]_{-A}^{A} = \frac{\pi}{2} - \Bigl(-\frac{\pi}{2}\Bigr) = \pi.$
+$\vert g(x)\vert \leqslant \int_{-\infty}^{+\infty} \frac{e^{ixu}}{1 + u^{2}} du = \int_{-\infty}^{+\infty} \frac{du}{1 + u^{2}} =_{A\rightarrow}lim_{+\infty} arctanu -_{A} = \frac{\pi}{2} - -\frac{\pi}{2} = \pi.$
+$\vert \vert \bigl[ \bigr]A \Bigl( \Bigr)$
 
 $g$ est bornée sur $]0,+\infty[$, avec $\vert g(x)\vert \leqslant \pi$ pour tout $x > 0$. $\square$
 
@@ -352,7 +366,8 @@ $g$ est bornée sur $]0,+\infty[$, avec $\vert g(x)\vert \leqslant \pi$ pour tou
 $x^{2}$ qui se simplifie exactement avec le $x^{2}$ du dénominateur : une erreur d'un facteur $x$ ici propage une
 fausse dépendance en $x$ jusqu'à la Q14. La majoration finale doit faire apparaître explicitement que
 la borne $\pi$ ne dépend pas de $x$ — c'est le sens de « bornée sur $]0,+\infty[$ ». Écueil de vocabulaire : « $g$
-eestteblloernneéel'»estn'de'satilpleausr«s p $\vert g$ a $\vert$ sa(dlamQet14undomnanxeirmau $\vert g$ m $(x$ »$)\vert$; $=$ on $\pi$ n $e'_{-}a_{x}$ p $<$ as $\pi$ b).esoin ici que la borne soit atteinte,
+est bornée » n'est pas « $\vert g\vert$ admet un maximum »; on n'a pas besoin ici que la borne soit atteinte,
+et elle ne l'est d'ailleurs pas (la Q14 donnera $\vert g(x)\vert = \pi e^{-x} < \pi$).
 ### Q11.
 
 **Stratégie.** Sous la forme obtenue en Q10, la variable $x$ n'apparaît plus que dans $e^{ixu}$, dont le
@@ -381,9 +396,9 @@ $lim_{+} g(x) = \pi \square$
 $x\rightarrow0$
 
 **Commentaire du correcteur.** L'erreur de méthode consiste à travailler sur l'expression initiale
-$\int$ ld'ion $x$ mt $e$ é $i^{i}$ n $g^{t}/$ ra $($ at $x$ ni $o^{2}$ dne $+$ uyn $t^{2}$ ei$)$ fsot $d$ r $t$ mlaeetfoeànnc« $x$ tionpn'aessnstuedrllieàsp(lpoanouilbirmle $t$ its$/=$ eous $0$ so)u,csectelt'eqinuftoiérdgmroaenl,nepe»uraisqitquu $0$ aena $s$ du $upx$ lie $\rightarrow\vert$ u $x/$ d $0($ e $x^{+}\pi_{2}+$:—l $ta_{2}$ e$)$ l $\vert$ tim $=$ diet $1$ ef$/$ a $x$ siitmeaxpuplcleousndeee.
-
-$t$
+$\int xe^{it}/(x^{2} + t^{2})dt$ et à « passer à la limite sous l'intégrale » quand $x \rightarrow 0^{+}$ : la limite simple de
+l'intégrande y est la fonction nulle (pour $t /= 0$), ce qui donnerait $0$ au lieu de $\pi$ — et de fait aucune
+domination uniforme en $x$ n'est disponible sous cette forme, puisque $sup_{t} \vert x/(x^{2}+t^{2})\vert = 1/x$ explose.
 C'est le changement de variable de la Q10 qui rend la domination possible : il faut donc partir de
 la forme en $u$. Second point de rigueur : le théorème s'applique sur un intervalle, et l'on prend soin
 d'inclure $x = 0$ dans cet intervalle, faute de quoi on obtient la continuité sur $]0,+\infty[$ — qui ne dit
@@ -433,7 +448,9 @@ La domination doit être établie sur un segment $[a,b]$ inclus dans $]0,+\infty
 la borne $\phi_{2}$ contient un facteur $b$ et un $a$ au dénominateur, elle explose si l'on fait tendre $a$ vers
 $0$. Il faut ensuite dire explicitement pourquoi le recollement local donne le résultat global. (ii) Le
 théorème $\mathcal{C}^{k}$ demande, outre la domination de la dérivée d'ordre $k$, l'intégrabilité des dérivées d'ordre
-t $tj_{2}$ r $<$ i$-$ an $kxg_{2}$ u: llcaeoisrmem)paleijsqoturaleetiigonenussttie $\phi$ l $e^{0}$ qmueeitnr $\phi$ te$.^{1}$ ndnelasopnrtempaièsrdeédcoomraitnivaetiso.n(iiimi)mLéedpiaatsesa;gcehe $\vert tr^{2}$ ch$-$ e $xr^{2}$ à $\vert$ d $\leqslant$ is $tc^{2}$ u $+$ te $xr^{2}$ le(isnigégnaelidteé
+$j < k$ : les majorations $\phi_{0}$ et $\phi_{1}$ ne sont pas décoratives. (iii) Le passage $\vert t^{2}-x^{2}\vert \leqslant t^{2}+x^{2}$ (inégalité
+triangulaire) est le geste qui rend la première domination immédiate; chercher à discuter le signe de
+$t^{2} - x^{2}$ complique inutilement.
 ### Q13.
 
 **Stratégie.** Le calcul demandé révèle que $(x,t) \mapsto x/(x^{2} +t^{2})$ est harmonique : la somme des deux
@@ -454,7 +471,8 @@ Dérivées en $t$. De même $\frac{\partial\psi}{\partial t} = \frac{-2xt}{(x^{2
 
 $\frac{\partial^{2}\psi}{\partial t^{2}} = \frac{-2x(x^{2} + t^{2})^{2} + 2xt \cdot 4t(x^{2} + t^{2})}{(x^{2} + t^{2})^{4}} = \frac{-2x(x^{2} + t^{2}) + 8xt^{2}}{(x^{2} + t^{2})^{3}} = \frac{-2x(x^{2} - 3t^{2})}{(x^{2} + t^{2})^{3}}.$
 
-$\frac{\partial^{2}}{\partial x^{2}}\bigl(\frac{x}{x^{2} + t^{2}}\bigr) + \frac{\partial^{2}}{\partial t^{2}}\bigl(\frac{x}{x^{2} + t^{2}}\bigr) = 0$ pour tout $(x,t) \in]0,+\infty[\times\mathbb{R}.$
+$\frac{\partial^{2}}{\partial x^{2}} \frac{x}{x^{2} + t^{2}} + \frac{\partial^{2}}{\partial t^{2}} \frac{x}{x^{2} + t^{2}} = 0$ pour tout $(x,t) \in]0,+\infty[\times\mathbb{R}.$
+$\bigl( \bigr) \bigl( \bigr)$
 
 Équation différentielle. Fixons $x > 0$ et notons $\psi_{x} : t \mapsto \psi(x,t)$, de classe $\mathcal{C}^{\infty}$ sur $\mathbb{R}$. D'après la
 Q12 puis l'identité ci-dessus,
@@ -466,14 +484,18 @@ continues sur $\mathbb{R}$ et vérifient, quand $\vert t\vert \rightarrow +\inft
 
 $\psi_{x}(t) = \frac{x}{x^{2} + t^{2}} \sim \frac{x}{t^{2}}, \psi_{x}^{\prime}(t) = \frac{-2xt}{(x^{2} + t^{2})^{2}} \sim \frac{-2x}{t^{3}}, \psi_{x}^{\prime\prime}(t) = \frac{-2x(x^{2} - 3t^{2})}{(x^{2} + t^{2})^{3}} \sim \frac{6x}{t^{4}};$
 
-$A$ en $>$ pa $0$ r,tliecsulfioenrc $\psi$ t $i_{x}$ o $($ n $t$ s$)$ é $\rightarrow$ tan $0$ tedte $\psi c_{x}^{\prime}$ la $($ s $t)$ se $\rightarrow\mathcal{C}_{1}0$ suern $[\pm-\infty A,$, $A$ e$]$ t:les trois fonctions sont intégrables sur $\mathbb{R}$. Pour
+en particulier $\psi_{x}(t) \rightarrow 0$ et $\psi_{x}^{\prime}(t) \rightarrow 0$ en $\pm\infty$, et les trois fonctions sont intégrables sur $\mathbb{R}$. Pour
+$A > 0$, les fonctions étant de classe $\mathcal{C}^{1}$ sur $[-A,A]$ :
 
-$\int_{-A}^{A} \psi_{x}^{\prime\prime}(t)e^{it} dt = \Bigl[\psi_{x}^{\prime}(t)e^{it}\Bigr]_{-A}^{A} - i\int_{-A}^{A} \psi_{x}^{\prime}(t)e^{it} dt,$
+$\int_{-A}^{A} \psi_{x}(t)e dt = \psi_{x}(t)e -_{A} - i\int_{-A}^{A} \psi_{x}(t)e dt,$
+$\prime_{\prime} i_{t} \Bigl[ \prime i_{t}\Bigr]^{A} \prime i_{t}$
 
-$\int_{-A}^{A} \psi_{x}^{\prime}(t)e^{it} dt = \Bigl[\psi_{x}(t)e^{it}\Bigr]_{-A}^{A} - i\int_{-A}^{A} \psi_{x}(t)e^{it} dt.$
+$\int_{-A}^{A} \psi_{x}(t)e dt = \psi_{x}(t)e -_{A} - i\int_{-A}^{A} \psi_{x}(t)e dt.$
+$\prime i_{t} \Bigl[ i_{t}\Bigr]^{A} i_{t}$
 
-Fmdoaênimscoenspoteunrd $\psi$ r $e_{x}^{\prime}$. $A$ Lvesertsro $+$ is $\infty$ i.ntLéegsraclreoschcoentsvetregnednetnt(invteérgsr $0$ ancdaers $\vert$ i $\psi n^{x}$ té $(\pm$ gr $A$ ab$)e$ l $e^{\pm}s^{i})^{A}$. $\vert$ L $=$ a $\vert$ s $\psi$ e $c^{x}$ o $(\pm$ nd $A$ e$)\vert$ lig $\rightarrow$ ne $0$ deotnndee
-
+Faisons tendre $A$ vers $+\infty$. Les crochets tendent vers $0$ car $\vert\psi_{x}(\pm A)e^{\pm iA}\vert = \vert\psi_{x}(\pm A)\vert \rightarrow 0$ et de
+même pour $\psi_{x}^{\prime}$. Les trois intégrales convergent (intégrandes intégrables). La seconde ligne donne
+donc
 $K := \int_{\mathbb{R}} \psi_{x}^{\prime}(t)e^{it} dt = -ig(x),$
 
 puis la première
@@ -489,7 +511,9 @@ en testant l'identité sur une valeur numérique — par exemple $x = 1$, $t = 1
 $-1/2$ et $\partial_{t}^{2}\psi = +1/2$. Deux exigences dans la seconde partie : (i) l'intégration par parties se fait sur
 un segment $[-A,A]$ puis on passe à la limite — l'écrire directement entre $-\infty$ et $+\infty$ suppose sans le
 dire la convergence des trois morceaux; (ii) il faut justifier que les termes de bord s'annulent, ce qui
-prreeadproopnseanrestui $+$ ers $g\psi(f^{x}x$ a$,)$ it $\psi—^{\prime x}$ so $\rightarrow$ rct'ei $0$ rs,t$-$-eàt $i$-,dneiortenl $y$ es $u_{\prime\prime}$ pr$-$ rloe $y$ dsu $=$ eiut $0$ l $($ ce$-$ at $i$ r$)$ n $a^{2}$ octn $=$ èr $ye_{\prime}-_{\prime}$ b $+1$ or $y$ cno $=$ émdb $0$ ei.n $eé^{it}$.auPisèiggenede$-$ sigvnenea:ncthdaqeule'hianrtmégornaitciiotné
+repose sur $\psi_{x},\psi_{x}^{\prime} \rightarrow 0$, et non sur le seul caractère borné de $e^{it}$. Piège de signe : chaque intégration
+par parties fait sortir $-i$, et le produit $(-i)^{2} = -1$ combiné au signe $-$ venant de l'harmonicité
+redonne $+g(x)$ — c'est-à-dire $y^{\prime\prime} - y = 0$ et non $y^{\prime\prime} + y = 0$.
 ### Q14.
 
 **Stratégie.** On résout l'équation linéaire d'ordre $2$ à coefficients constants, ce qui laisse deux
@@ -498,23 +522,26 @@ $0^{+}$ (Q11) fixe la constante restante.
 
 **Rédaction.** L'équation $y^{\prime\prime} - y = 0$ est une équation différentielle linéaire homogène d'ordre $2$ à
 coefficients constants; son équation caractéristique $r^{2} - 1 = 0$ a pour racines $1$ et $-1$, distinctes.
-vCeocmtomrieel $g$ coemstplàexveal $\bigl\{$ e $x$ ur $\mapsto$ s c $A$ om $e_{x}$ p $+$ lex $B$ es $e,_{-x}$ l'e$;$ ns $($ e $A$ m$,B$ bl$)$ e $\in$ de $\mathbb{C}_{2}$ se $\bigr\}$ s. solutions sur l'intervalle $]0,+\infty[$ est le plan
-
+Comme $g$ est à valeurs complexes, l'ensemble de ses solutions sur l'intervalle $]0,+\infty[$ est le plan
+vectoriel complexe $\bigl\{x \mapsto Ae^{x} + Be^{-x} ; (A,B) \in \mathbb{C}^{2}\bigr\}$.
 D'après la Q13, il existe donc $(A,B) \in \mathbb{C}^{2}$ tel que
 
 $\forall x > 0, g(x) = Ae^{x} + B e^{-x}.$
 
 Élimination de $A$. D'après la Q10, $g$ est bornée sur $]0,+\infty[$. Or $e^{-x}g(x) = A+Be^{-2x} -_{x}-_{\rightarrow}-_{+}-_{\infty}\rightarrow A$.
 
-Spiou $A$ r $/=$ tou $0$ t, $x$ alo $>$ rs $0$. $\vert g(x)\vert \sim \vert A\vert e^{x} \rightarrow +\infty$, ce qui contredit la bornitude. Donc $A = 0$ et $g(x) = Be^{-x}$
+Si $A /= 0$, alors $\vert g(x)\vert \sim \vert A\vert e^{x} \rightarrow +\infty$, ce qui contredit la bornitude. Donc $A = 0$ et $g(x) = Be^{-x}$
+pour tout $x > 0$.
 
-unicDitéétedremlianalitmiointe,de $BB=$. $\pi$ D.'après la Q11, $g(x) \rightarrow \pi$ quand $x \rightarrow 0^{+}$ ; par ailleurs $Be^{-x} \rightarrow B$. Par
+Détermination de $B$. D'après la Q11, $g(x) \rightarrow \pi$ quand $x \rightarrow 0^{+}$ ; par ailleurs $Be^{-x} \rightarrow B$. Par
+unicité de la limite, $B = \pi$.
 
 $\forall x > 0, g(x) = \int_{-\infty}^{+\infty} \frac{e^{ixu}}{1 + u^{2}} du = \pi e^{-x} \square$
 
 **Remarque.** Contrôle : $g$ est à valeurs réelles positives, ce que confirme la formule. On le voit
 directement sur la forme de la Q10, où la partie imaginaire $\int_{\mathbb{R}} sin(xu)/(1 + u^{2})du$ est nulle par
-$\pi$ im $e_{-}p_{x}$ ar $\leqslant$ ité $\pi$ daevelc'inlatéQgr1a0n.de. La valeur « limite » $\pi e^{-0} = \pi$ est cohérente avec la Q11, et $\vert g(x)\vert =$
+imparité de l'intégrande. La valeur « limite » $\pi e^{-0} = \pi$ est cohérente avec la Q11, et $\vert g(x)\vert =$
+$\pi e^{-x} \leqslant \pi$ avec la Q10.
 
 $3 g(x) = \pi e^{-x}$
 $y = \pi$ **(borne de la Q10)**
@@ -563,15 +590,16 @@ positifs et
 $n^{2}f(x + n) = \frac{n^{2}}{1 + (x + n)^{2}} -_{n}-_{\rightarrow}--_{+}-_{\infty}\rightarrow 1,$ donc $f(x + n)_{n\rightarrow}\sim_{+\infty} \frac{1}{n^{2}}.$
 
 La série $\sum1/n^{2}$ est une série de Riemann convergente ( $\alpha = 2 > 1$); par comparaison de séries
-àcontevremrgeesnpceosdietif $\sum_{n\geqslant1}$ s, $\sum_{n\geqslant0}f(xf-(xn)+$. D $n)$ onccon $F$ v $($ e $x$ r$)$ gee.stLbeiemnêdméfienaier,guetmleenstd,eauvxecsér $ni^{2}$ e $f$ s $($ c $x$ on$-$ ve $n$ rg$)$ e $\rightarrow$ nt a $1$ b,sdolounmneenlta.
-
+à termes positifs, $\sum_{n\geqslant0} f(x + n)$ converge. Le même argument, avec $n^{2}f(x - n) \rightarrow 1$, donne la
+convergence de $\sum_{n\geqslant1} f(x-n)$. Donc $F(x)$ est bien définie, et les deux séries convergent absolument.
 $1$-périodicité. Soit $x \in \mathbb{R}$. Les deux séries qui définissent $F(x + 1)$ convergent (d'après ce qui
 précède, appliqué au réel $x + 1$), et un décalage d'indice dans une série convergente ne change pas
 sa somme. Avec $m = n + 1$ dans la première et $p = n - 1$ dans la seconde :
 $F(x + 1) = \sum_{n=0}^{+\infty}f(x + 1 + n) + \sum_{n=1}^{+\infty}f(x + 1 - n) = \sum_{m=1}^{+\infty}f(x + m) + \sum_{p=0}^{+\infty}f(x - p).$
 
 En isolant le terme $p = 0$ de la seconde somme, qui vaut $f(x)$ :
-$F(x + 1) = \sum_{m=1}^{+\infty}f(x + m) + f(x) + \sum_{p=1}^{+\infty}f(x - p) = \Bigl(f(x) + \sum_{m=1}^{+\infty}f(x + m)\Bigr)+\sum_{p=1}^{+\infty}f(x - p) = F(x).$
+$F(x + 1) = \sum_{m=1}^{+\infty}f(x + m) + f(x) + \sum_{p=1}^{+\infty}f(x - p) = f(x) + \sum_{m=1}^{+\infty}f(x + m) +\sum_{p=1}^{+\infty}f(x - p) = F(x).$
+$\Bigl( \Bigr)$
 
 $\{ =\sum_{n\geqslant0}\}\{_{f(x+n)} \}$
 
@@ -608,8 +636,8 @@ termes restants $u_{0}$ et $v_{1}$ sont continus sur $[0,1]$ et n'affectent ni l
 d'une série uniformément convergente de fonctions continues sur $[0,1]$ étant continue sur $[0,1]$, on
 conclut que $F$ est continue sur $[0,1]$.
 Passage à $\mathbb{R}$. La Q15 et une récurrence immédiate donnent $F(y + k) = F(y)$ pour tout $y \in \mathbb{R}$ et
-ltaouctom $k$ p $\in$ o $\mathbb{Z}$ sé.eSdoeitla $k$ t $\in$ ra $\mathbb{Z}$ ns:laptoiuonr $x$ co $\in$ nt $[$ i $k$ n$,$ u $k$ e $+x1\mapsto]$ o $x$ n$-$ a $xk -$ et $k$ d $\in$ e $F[0_{\vert[},_{0}1_{,1}]_{]}$,etel $F$ le $($ e $x$ s$)$ t $=$ do $F$ n $($ c $x$ c$-$ on $k$ t$)$ in;uaeinssuir $F[k^{\vert[k},^{,}k^{k+}+^{1]}1$ e$]$ s.t
-
+tout $k \in \mathbb{Z}$. Soit $k \in \mathbb{Z}$ : pour $x \in [k,k + 1]$ on a $x - k \in [0,1]$ et $F(x) = F(x - k)$; ainsi $F_{\vert[k,k+1]}$ est
+la composée de la translation continue $x \mapsto x - k$ et de $F_{\vert[0,1]}$, elle est donc continue sur $[k,k + 1]$.
 Soit maintenant $x_{0} \in \mathbb{R}$ et $k = \lfloor x_{0}\rfloor$, de sorte que $x_{0} \in [k,k + 1[$. La fonction $F$ est continue sur
 $[k - 1,k]$ et sur $[k,k + 1]$, et ces deux restrictions prennent la même valeur $F(k)$ au point commun
 $k$ : par recollement, $F$ est continue sur $[k - 1,k + 1]$. Comme $x_{0} \in]k - 1,k + 1[$, $F$ est continue en
@@ -618,8 +646,9 @@ $x_{0}$. Ceci valant pour tout $x_{0}$ :
 $F$ est continue sur $[0,1]$, et continue sur $\mathbb{R}$. $\square$
 
 **Commentaire du correcteur.** Le décalage d'indice dans la majoration de $v_{n}$ est le piège
-cqfiaunlaicnudtleaittétoeinrrmoene:spdnoéfiuenrcih $x$ ea $\in$—ng $[0$ eil$,$ p $1$ faa$]$ suettla $n$ trna $=$ aitt $1$ eur,r $x$ e $n-$ d $=$'u $n1$ npeàasrpécraoiruet.r,tSc $[$ ue$-$ rq $1$ lu$,$ e $0$ i$]$ peaesttss $\vert$ sa $v$ a $g^{1}$ ne $\vert$ snàc'eo $\mathbb{R}$ snts:épqdauisreemnc«aejo $F$ pruéeispstqaurc'o $1$ un$/$ nt $($ i $n$ nnuo$-$ me $1$ bs$)$ u $r^{2}$ er,
-
+calculatoire : pour $x \in [0,1]$ et $n = 1$, $x - n$ parcourt $[-1,0]$ et $\vert v_{1}\vert$ n'est pas majoré par $1/(n - 1)^{2}$,
+quantité non définie — il faut traiter $n = 1$ à part, ce qui est sans conséquence puisqu'un nombre
+fini de termes ne change pas la nature d'une série. Sur le passage à $\mathbb{R}$ : dire « $F$ est continue sur
 $[0,1]$ et $1$-périodique donc continue sur $\mathbb{R}$ » sans un mot de plus laisse de côté exactement le point
 délicat, la continuité aux entiers, où il faut recoller deux morceaux. Enfin, la convergence normale
 établie ici est réutilisée telle quelle en Q17 : il est rentable de l'énoncer proprement.
@@ -651,7 +680,9 @@ $= \int_{n}^{n+1} f(s)e^{-2i\pi ks} ds.$
 
 De même, avec $s = t - n$ : $\int_{0}^{1} f(t - n)e^{-2i\pi kt}dt = \int_{-n}^{-n+1} f(s)e^{-2i\pi ks} ds$.
 
-det'o $f$ rRd $(s$ er$)$ ceo $\sim N$ lle $1$ md$/$ e $s$ e $n^{2}$ late.npNr $\pm$ eomt $\infty$ oinè)sr,e $\Phi$ dso $($ én $s$ r$)$ cie $=\Phi$ va $f$ eus $($ t $s$ t$)$ i $en^{-}t^{2}é^{i}g^{\pi}r^{k}a^{s}$ b;loensuar $\vert\Phi\mathbb{R}\vert$. $=$ Pa $f$ r,lqaurieelasttioinntédgeraCbhleassluers, $\mathbb{R}$ la(esollme emste cpoanrttiinelulee
+Recollement. Notons $\Phi(s) = f(s)e^{-2i\pi ks}$ ; on a $\vert\Phi\vert = f$, qui est intégrable sur $\mathbb{R}$ (elle est continue
+et $f(s) \sim 1/s^{2}$ en $\pm\infty$), donc $\Phi$ est intégrable sur $\mathbb{R}$. Par la relation de Chasles, la somme partielle
+d'ordre $N$ de la première série vaut
 
 $\sum_{n=0 n}^{N}\int^{n+1} \Phi(s)ds = \int_{0}^{N+1} \Phi(s)ds -_{N}-_{\rightarrow}--_{+}-_{\infty}\rightarrow \int_{0}^{+\infty} \Phi(s)ds,$
 
@@ -679,11 +710,16 @@ de traiter à part le cas $n + k = 0$, où l'intégrande est constant.
 Cas $m = 0$. L'intégrande vaut $e^{0} = 1$ sur $[0,1]$, donc $I = 1$.
 Cas $m /= 0$. Alors $-2i\pi m /= 0$ et $t \mapsto \frac{e^{-2i\pi mt}}{-2i\pi m}$ est une primitive sur $[0,1]$ de l'intégrande. Donc
 
-$I = \bigl[\frac{e^{-2i\pi mt}}{-2i\pi m}\bigr]_{0}^{1} = \frac{e^{-2i\pi m} - 1}{-2i\pi m} = 0,$
+$\bigl[ \bigr]^{1}$
+$I = \frac{e^{-2i\pi mt}}{-2i\pi m} = \frac{e^{-2i\pi m} - 1}{-2i\pi m} = 0,$
+
+$0$
 
 car $e^{-2i\pi m} = 1$ pour $m \in \mathbb{Z}$.
 
-$\int_{0}^{1} e_{-2i\pi(n+k)t} dt = \Bigl\{1$ si $n + k = 0, \square$
+$\Bigl\{$
+$\int_{0}^{1} e dt = \square$
+$-_{2i\pi(n+k)t} 1$ si $n + k = 0,$
 
 $0$ si $n + k /= 0.$
 
@@ -707,7 +743,8 @@ Calcul de $c_{k}(F)$ pour $k > 0$. Soit $k$ un entier strictement positif. Toujo
 
 $c_{k}(F) = \int_{-\infty}^{+\infty} \frac{e^{-2i\pi kt}}{1 + t^{2}} dt.$
 
-L( $u$'in $\mapsto$ té$-$ gr $u$ aleesctounnveerbgiejeacbtisoonludmeecnltas(s $\vert$ ein $\mathcal{C}$ t $é_{1}$ gdraen $\mathbb{R}$ des $\vert$ u $=$ r $\mathbb{R}f$), idnotnéngrea,belne)u.tLileisachnatn $1$ g $+$ em $($ e$-$ n $u$ t$)d_{2}$ e $=$ va $1$ r $+$ iab $ul_{2}$ e: $t = -u$
+L'intégrale converge absolument ( $\vert$ intégrande $\vert = f$, intégrable). Le changement de variable $t = -u$
+( $u \mapsto -u$ est une bijection de classe $\mathcal{C}^{1}$ de $\mathbb{R}$ sur $\mathbb{R}$) donne, en utilisant $1 + (-u)^{2} = 1 + u^{2}$ :
 
 $c_{k}(F) = \int_{-\infty}^{+\infty} \frac{e^{2i\pi ku}}{1 + u^{2}} du.$
 
@@ -724,9 +761,8 @@ avec la relation admise $c_{-k}(F) = c_{k}(F)$, on obtient $c_{k}(F) = \pi e^{-2
 calcule $\int e^{+ixu}/(1+u^{2})du$ pour $x > 0$, alors que $c_{k}(F)$ fait apparaître $e^{-2i\pi kt}$. Appliquer directement
 la Q14 avec $x = -2\pi k < 0$ serait une faute : la formule $g(x) = \pi e^{-x}$ n'a été établie que pour $x > 0$,
 et elle est fausse pour $x < 0$ (elle donnerait une valeur $> \pi$, incompatible avec la borne de la Q10;
-lla'exbpoonsnaentfodrmanusleleesbto $\pi$ n $es^{-}e^{\vert}n^{x\vert}$ s)..CLoencthrôalnegedme ecnothédreenvcaeria: b $c$ le $(Ft =)$ d$-$ éc $u$ r,olîitcittreèsgrvâictee à( $el_{-}a_{2\pi}$ pa $\approx$ rit $1$ é$,9$ de $\cdot 1f0,_{-}r_{3}$ e)m, ceet
-
-$k$
+la bonne formule est $\pi e^{-\vert x\vert}$). Le changement de variable $t = -u$, licite grâce à la parité de $f$, remet
+l'exposant dans le bon sens. Contrôle de cohérence : $c_{k}(F)$ décroît très vite ( $e^{-2\pi} \approx 1,9 \cdot 10^{-3}$), ce
 qui annonce que $F$ est presque constante, égale à $c_{0}(F) = \pi$ à $10^{-2}$ près.
 
 ### Q20.
@@ -737,14 +773,13 @@ terme à terme.
 
 **Rédaction.** D'après la Q19, $c_{n}(F) = \pi e^{-2\pi n}$ pour $n \geqslant 0$ et, par la relation admise, $c_{-n}(F) =$
 $c_{n}(F) = \pi e^{-2\pi n}$ pour $n \geqslant 1$.
-Convergence normale sur $\mathbb{R}$. Posons $w_{n} : x \mapsto c_{n}(F)e^{2i\pi nx}$ pour $n \geqslant 0$ et $w_{n} : x \mapsto c_{-n}(F)e^{-2i\pi nx}$
-pour $n \geqslant 1$. Ces fonctions sont continues sur $\mathbb{R}$ et, les exponentielles imagin $\widetilde{ai}$ res étant de module $1$,
+Convergence normale sur $\mathbb{R}$. Posons $w_{n} : x \mapsto c_{n}(F)e^{2i\pi nx}$ pour $n \geqslant 0$ et $\widetilde{w}_{n} : x \mapsto c_{-n}(F)e^{-2i\pi nx}$
+pour $n \geqslant 1$. Ces fonctions sont continues sur $\mathbb{R}$ et, les exponentielles imaginaires étant de module $1$,
 
-$\Vert w_{n}\Vert_{\infty,\mathbb{R}} = \pi e^{-2\pi n} = \pi \bigl(e^{-2\pi}\bigr)^{n}, \Vert w\widetilde_{n}\Vert_{\infty,\mathbb{R}} = \pi \bigl(e^{-2\pi}\bigr)^{n}.$
+$\Vert w_{n}\Vert_{\infty,\mathbb{R}} = \pi e^{-2\pi n} = \pi \bigl(e^{-2\pi}\bigr)^{n}, \Vert\widetilde{w}_{n}\Vert_{\infty,\mathbb{R}} = \pi \bigl(e^{-2\pi}\bigr)^{n}.$
 
-Comme $0 < e^{-2\pi} < 1$, la série géométrique $\sum\pi(e^{-2\pi})^{n}$ converge. Les deux séries $\sum w_{n}$ et $\sum w_{n}$
-convergent donc normalement sur $\mathbb{R}$; en particulier $G$ est bien définie sur $\mathbb{R}$. La convergence norm $\widetilde{al}$ e
-
+Comme $0 < e^{-2\pi} < 1$, la série géométrique $\sum\pi(e^{-2\pi})^{n}$ converge. Les deux séries $\sum w_{n}$ et $\sum\widetilde{w}_{n}$
+convergent donc normalement sur $\mathbb{R}$; en particulier $G$ est bien définie sur $\mathbb{R}$. La convergence normale
 entraîne la convergence uniforme, et la somme d'une série uniformément convergente de fonctions
 continues sur $\mathbb{R}$ est continue sur $\mathbb{R}$ : $G$ est continue sur $\mathbb{R}$.
 $1$-périodicité. Pour $n \in \mathbb{N}$ et $x \in \mathbb{R}$, $e^{2i\pi n(x+1)} = e^{2i\pi nx} e^{2i\pi n} = e^{2i\pi nx}$ car $n \in \mathbb{Z}$; de même
@@ -756,7 +791,9 @@ $G$ est bien définie et continue sur $\mathbb{R}$, et $1$-périodique. $\square
 **Commentaire du correcteur.** La question ne se traite pas « en général » : elle utilise de
 façon décisive la valeur des $c_{n}(F)$ obtenue en Q19. Pour des coefficients quelconques, une série
 trigonométrique n'a aucune raison de converger normalement, ni même de converger. Il faut donc
-c(deiattnersnol$]$ a $0$ n$,$ Q $1$ l' $[$ a1.d9mexetptlricei)t,emetednto.nDneeruxlarréafliesxoens $ed^{-}e^{2\pi}$ réddaecltaiosnér:iejugstéiofimerét $\Vert$ r $w$ i $q^{n}$ u $\Vert e^{\infty}$ en $=$ v $\vert$ é $cr^{n}$ i $($ fi $F$ an$)\vert$ t pqaur'e $\vert$ l $e$ l $e^{2i\pi}e^{n}s^{x}$ t $\vert$ b $=$ ien $1$
+citer la Q19 explicitement. Deux réflexes de rédaction : justifier $\Vert w_{n}\Vert_{\infty} = \vert c_{n}(F)\vert$ par $\vert e^{2i\pi nx}\vert = 1$
+(et non l'admettre), et donner la raison $e^{-2\pi}$ de la série géométrique en vérifiant qu'elle est bien
+dans $]0,1[$.
 ### Q21.
 
 **Stratégie.** Le résultat admis réduit l'égalité $F = G$ à l'égalité de tous les coefficients. On calcule
@@ -765,10 +802,9 @@ survivre qu'un terme — mais pas le même selon le signe de $k$ : la discussion
 
 **Rédaction.** $F$ et $G$ sont continues sur $\mathbb{R}$ et $1$-périodiques (Q15, Q16, Q20). D'après le résultat
 admis, il suffit de montrer que $c (G) = c_{k}(F)$ pour tout $k \in \mathbb{Z}$.
-Soit $k \in \mathbb{Z}$. Les séries $\sum w_{n}$ et $\sum^{k}w_{n}$ de la Q20 convergent normalement sur $\mathbb{R}$, donc sur le segment
+Soit $k \in \mathbb{Z}$. Les séries $\sum w_{n}$ et $\sum^{k}\widetilde{w}_{n}$ de la Q20 convergent normalement sur $\mathbb{R}$, donc sur le segment
 
-$[0,1]$; la multiplication par la foncti $\widetilde{o}$ n continue $t \mapsto e^{-2i\pi kt}$, de module $1$, préserve la convergence
-
+$[0,1]$; la multiplication par la fonction continue $t \mapsto e^{-2i\pi kt}$, de module $1$, préserve la convergence
 normale. Par intégration terme à terme d'une série uniformément convergente de fonctions continues
 sur le segment $[0,1]$ :
 
@@ -805,8 +841,8 @@ un théorème d'unicité qui, dans le cadre du programme, n'est pas disponible.
 séries géométriques de raison de module $e^{-2\pi} < 1$, puis à réduire au même dénominateur. Le conjugué
 apparaît naturellement, ce qui fait sortir un cosinus.
 
-**R** $z +$ **éd** $z$ **a** $=$ **cti** $2$ **o** $c$ **n** $o$**.** $s(2$ P $\pi$ o $x$ s$)$ o.ns $q = e^{-2\pi} \in]0,1[$ et, pour $x \in \mathbb{R}$, $z = e^{2i\pi x}$, de sorte que $\vert z\vert = 1$, $z = z^{-1}$ et
-
+**Rédaction.** Posons $q = e^{-2\pi} \in]0,1[$ et, pour $x \in \mathbb{R}$, $z = e^{2i\pi x}$, de sorte que $\vert z\vert = 1$, $z = z^{-1}$ et
+$z + z = 2cos(2\pi x)$.
 D'après les Q19 et Q21, pour tout $x \in \mathbb{R}$,
 
 $F(x) = G(x) = \sum_{n=0}^{+\infty}\pi q^{n}z^{n} + \sum_{n=1}^{+\infty}\pi q^{n}z^{n} = \pi \sum_{n=0}^{+\infty}(qz)^{n} + \pi \sum_{n=1}^{+\infty}(qz)^{n}.$
@@ -815,10 +851,13 @@ Comme $\vert qz\vert = \vert qz\vert = q < 1$, les deux séries géométriques c
 
 $\sum_{n=0}^{+\infty}(qz)^{n} = \frac{1}{1 - qz}, \sum_{n=1}^{+\infty}(qz)^{n} = \frac{qz}{1 - qz}.$
 
-D'où $\bigl( \bigr)$
+D'où
+$\bigl( \bigr)$
 $F(x) = \pi \frac{1}{1 - qz} + \frac{qz}{1 - qz} = \pi \frac{(1 - qz) + qz(1 - qz)}{(1 - qz)(1 - qz)}.$
 
-L $z1)$ e$-+$ n $2$ u $qqm^{2}+z$ é $z$ r $qa_{2}=$ te $=$ u $1$ r $(1-$ va$-2$ u $q$ t $q)c1_{2}o-s>(2q0\pi z$. $x+$ D$)$ o $+q$ n $z$ c $q-^{2}$. $qC^{2}z$ e $z$ d $=$ én $1$ om$-$ i $qn^{2}$ at(ecuarr n $z$ e $z =$ s'a $\vert$ n $z$ n $\vert^{2}$ ul $=$ e j $1$ a)m, eatisle: d $1$ é$-$ no $2$ m $q$ in $co$ a $s$ t $($ e $2$ u $\pi$ r $x1)-+qq(^{2}z +\geqslant$
+Le numérateur vaut $1 - qz + qz - q^{2}zz = 1 - q^{2}$ (car $zz = \vert z\vert^{2} = 1$), et le dénominateur $1 - q(z +$
+$z) + q^{2}zz = 1 - 2q cos(2\pi x) + q^{2}$. Ce dénominateur ne s'annule jamais : $1 - 2q cos(2\pi x) + q^{2} \geqslant$
+$1 - 2q + q^{2} = (1 - q)^{2} > 0$. Donc
 
 $F(x) = \frac{\pi (1 - q^{2})}{1 - 2q cos(2\pi x) + q^{2}}, q = e^{-2\pi}.$
 
@@ -860,8 +899,8 @@ $n = 0$ : sa somme est $qz/(1 - qz)$ et non $1/(1 - qz)$; l'oublier ajoute un $\
 (ii) La mise au même dénominateur produit $zz$, qui vaut $1$ parce que $x$ est réel — c'est ce qui fait
 disparaître toute trace de $z$ du numérateur et garantit que $F$ est réelle, comme elle doit l'être. (iii)
 Il faut vérifier que le dénominateur ne s'annule pas avant de présenter la formule comme valable sur
-$\mathbb{R}$ fontcotuitonesnthieyrp;elrabomliiqnuoersa,tisoonuspalar $($ fo $1$ r$-$ m $q$ e$)^{2}F$ l $($ e $x$ f$)$ a $=$ it e $\pi$ n $(1$ un$-$ e $el_{-}$ i $g_{4}n_{\pi}$ e$)$.$/$ O $\bigl(1$ n$-$ pe $2$ u $e_{-}t_{2}e_{\pi}$ n $c$ fi $o$ n $s($ e $2$ x $\pi$ p $x$ ri$)$ m $+$ er $e_{-}$ l $e_{4\pi}$ ré $\bigr)$ su: llteastdseaunxs
-
+$\mathbb{R}$ tout entier; la minoration par $(1-q)^{2}$ le fait en une ligne. On peut enfin exprimer le résultat sans
+fonctions hyperboliques, sous la forme $F(x) = \pi(1 - e^{-4\pi})/\bigl(1 - 2e^{-2\pi} cos(2\pi x) + e^{-4\pi}\bigr)$ : les deux
 écritures sont équivalentes.
 
 **FIN**

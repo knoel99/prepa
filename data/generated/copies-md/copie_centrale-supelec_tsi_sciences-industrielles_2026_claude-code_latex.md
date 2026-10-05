@@ -130,9 +130,9 @@ $k_{tp} = \frac{v_{n}}{\omega_{mnom}} = \frac{5,08}{132,7} = 3,83 \times 10^{-2}
 
 $\square$
 
-f $k$ acti **C** enut **o** re **m** revs **m** ite $\pi$ n **e** t **n**$/3$ **t** a $0$ **a** u **i** $\simeq$ **r** c **e** a $0$ rr **d**$,1$ é **u** $0$ d $4$ a **c** $7$ n **o**,s **r** p **r** ta **e** os **c** u $1$ **t** t$/$ **e** e $6$ s **u** $0$ **r** le**.** nsiLi $2$ n'u $\pi$ enr.tiUqieunseeéeqdruirffiievucaurlelitncétieseses.tpLlreaoprcéaosgnuevltejaurstsiqoeusnt'à $t$ h $r$ loa $\cdot$ m $m$ qou $i$ g $n$ eè $s^{-}$ n $t^{1}$ ieo $\rightarrow$ nà uQ $r$ n $a$ 3e $d$ 7,l $\cdot$ op $s$ n $u^{-}$ g $i^{1}$ usqe:uuleer
-
-$tp$
+**Commentaire du correcteur.** L'unique difficulté est la conversion $tr \cdot min^{-1} \rightarrow rad \cdot s^{-1}$ : le
+facteur est $\pi/30 \simeq 0,1047$, pas $1/60$ ni $2\pi$. Une erreur ici se propage jusqu'à la question Q37, puisque
+$k_{tp}$ intervient au carré dans toutes les inerties équivalentes. Le résultat est homogène à une longueur
 par radian, c'est-à-dire à une longueur : l'ordre de grandeur attendu est celui du rayon de poulie
 divisé par le rapport de réduction, soit quelques centimètres par radian.
 ### Q3
@@ -150,8 +150,9 @@ Puissance Moduler la puissance Variateur à thyristors `(donné)`
 Puissance **Convertir** la puissance **Moteur électrique** (machine à courant continu)
 Puissance **Adapter** la puissance **Réducteur à engrenages**
 Puissance **Transmettre** la puissance **Poulie motrice** (gare haute)
-PIInnuffooisrrsmmanaactteiioonn TE **A** rff **c** ae **q** ict **u** tee **é** ru **r** lr **i**' **r** inlf'oirnmfoartmioantion UC **G** ân **é** bi **n** tlée **ér** d+ **a** e **t** nt **r** ra **i** a **c** ci **e** etlel **(** em **d** se **y** `(` n **n** `d` t `o` **a** `(n` **m** `dno` **o** `én)`**)** `n`: **t** `é` **a**`)` al **c** t **h** it **y** u **m** de **ét** $yr^{1}$ **iq** $\rightarrow$ **ue** $y^{2}$
-
+Puissance Effecteur Câble + nacelles `(donné)` : altitude $y_{1} \rightarrow y_{2}$
+Information **Acquérir** l'information **Génératrice (dynamo) tachymétrique**
+Information Traiter l'information Unité de traitement `(donné)`
 Information Communiquer Interface homme-machine `(donné)`
 
 La grandeur d'entrée de la chaîne de puissance est la source d'énergie électrique triphasée; la
@@ -160,18 +161,25 @@ se referme sur la chaîne de puissance : la génératrice tachymétrique prélè
 l'arbre moteur (entre « convertir » et « adapter ») et la transmet à l'unité de traitement, qui pilote
 le variateur — c'est cette boucle qui fait de l'ensemble un asservissement de vitesse. $\square$
 
-Communiquer Traiter Acquérir
-Interface Unité de Génératrice
+Communiquer
+Traiter
+Acquérir
+Interface
+Unité de Génératrice
 homme- traitement tachymétrique
 machine
 
-énergie altitude $y1 \rightarrow y2$
-triphasée Armoire Variateur à Moteur Réducteur à Poulie Câble +
+altitude $y1 \rightarrow y2$
+énergie
+triphasée
+Armoire Variateur à Moteur Réducteur à Poulie Câble +
 électrique thyristors électrique engrenages motrice nacelles
-Distribuer Moduler Convertir Adapter Transmettre
+Convertir Adapter Transmettre
+Distribuer Moduler
 
 **Figure 2** – Document réponse DR1 complété : en grisé, les trois constituants de la chaîne de
-$\rightarrow$ puimssoatnecuere $\rightarrow$ t legcéanpétreautrridcee l $\rightarrow$ a cuhnaîintée dde'intrfoaritmemateionnt àesptlal'caesrs.erLvaisbsoemucelnetudneitévidteestsrea.itement $\rightarrow$ variateur
+puissance et le capteur de la chaîne d'information à placer. La boucle unité de traitement $\rightarrow$ variateur
+$\rightarrow$ moteur $\rightarrow$ génératrice $\rightarrow$ unité de traitement est l'asservissement de vitesse.
 
 **Commentaire du correcteur.** L'erreur la plus fréquente sur ce type de document est d'échanger « adapter » et « transmettre » : adapter désigne la modification du couple et de la vitesse (le
 réducteur), transmettre le report du mouvement jusqu'à l'effecteur (la poulie motrice, puis le câble).
@@ -210,8 +218,8 @@ chiffrée, pas se contenter de deux résultats voisins posés côte à côte.
 **Stratégie.** La chaîne de secours ajoute un réducteur dédié et un coupleur de rapport $1$ en amont
 du réducteur principal. Le rapport global entre vitesse du câble et vitesse du moteur thermique est
 donc le produit des rapports, et l'on remonte à $N_{s}$ par la vitesse imposée $v_{s}$.
-$k \rightarrow$ **Ré** c **d** o **a** u **c** p **t** le **io** u **n** r **.** dEenracpopnofirgtu $1$ ra $\rightarrow$ tionréddeucsteecuorurpsr,inlacipchaalîdnee reastpp:omrtot $k$ eur d $\rightarrow$ iespeolu $\rightarrow$ liermédoutcrticeeurddeedriaamppèotrret
-$r$ **réd**
+**Rédaction.** En configuration de secours, la chaîne est : moteur diesel $\rightarrow$ réducteur de rapport
+$k_{r} \rightarrow$ coupleur de rapport $1 \rightarrow$ réducteur principal de rapport $k_{réd} \rightarrow$ poulie motrice de diamètre
 $D_{h}$. La vitesse du câble vaut donc
 
 $v_{s} = k_{r} k_{réd} \frac{D_{h}}{2} \omega_{s} = k_{r} k_{tp} \omega_{s} =\Rightarrow \omega_{s} = \frac{v_{s}}{k_{r} k_{tp}}.$
@@ -264,10 +272,12 @@ $\omega_{b} = \frac{D_{h}}{D_{b}} \omega_{h} = \frac{D_{h}}{D_{b}} k_{réd} \ome
 
 La somme des deux énergies cinétiques s'écrit alors
 
-$E_{c}(bas/0) + E_{c}(haut/0) = \frac{1}{2} k_{réd}^{2} \bigl[J_{h} + \Bigl(\frac{D_{h}}{D_{b}}\Bigr)^{2} J_{b}\bigr]\omega_{m}^{2} \equiv \frac{1}{2} J_{éq-poulies} \omega_{m}^{2},$
+$2 \bigl[ \Bigl( \Bigr)2 \bigr] 2 2$
+$E_{c}(bas/0) + E_{c}(haut/0) = \frac{1}{2} k_{réd} J_{h} + \frac{D_{h}}{D_{b}} J_{b} \omega_{m} \equiv \frac{1}{2} J_{éq-poulies} \omega_{m},$
 
-d'où, par identification, $\Bigl[ 2 \Bigr]$
-$J_{éq-poulies} = k_{réd}^{2} J_{h} + \bigl(\frac{D_{h}}{D_{b}}\bigr) J_{b} .$
+d'où, par identification,
+$2 \Bigl[ \bigl( \bigr)2 \Bigr]$
+$J_{éq-poulies} = k_{réd} J_{h} + \frac{D_{h}}{D_{b}} J_{b} .$
 
 Application numérique : $k_{réd}^{2} = 2,771 \times 10^{-4}$, $(D_{h}/D_{b})^{2} = (4,6/4,1)^{2} = 1,259$, donc $J_{éq-poulies} =$
 $2,771 \times 10^{-4} \times [25700 + 1,259 \times 16200] = 2,771 \times 10^{-4} \times 46092 = 12,8 kg \cdot m^{2}$. $\square$
@@ -319,7 +329,8 @@ En sommant et en substituant $v = k_{tp} \omega_{m}$ :
 
 $E_{c}(nacelles/0) = \frac{1}{2} \bigl(\frac{N}{2} - 3\bigr)(2M_{n} + M_{c})k_{tp}^{2} \omega_{m}^{2} \equiv \frac{1}{2} J_{éq-nacelles} \omega_{m}^{2},$
 
-$J_{éq-nacelles} = \bigl(\frac{N}{2} - 3\bigr)(2M_{n} + M_{c})k_{tp}^{2} .$
+$\bigl( \bigr) 2$
+$J_{éq-nacelles} = \frac{N}{2} - 3 (2M_{n} + M_{c})k_{tp} .$
 
 Application numérique : $33\times(2\times110+650)\times1,466\times10^{-3} = 33\times870\times1,466\times10^{-3} = 42,1 kg \cdot m^{2}$,
 dont $10,6 kg \cdot m^{2}$ pour les nacelles nues et $31,4 kg \cdot m^{2}$ pour la charge. $\square$
@@ -347,11 +358,13 @@ $J_{éq} = J_{m} + J_{éq-poulies} + J_{éq-câble} + J_{éq-nacelles}.$
 
 En reportant Q7, Q8, Q9 et en substituant $k_{tp}^{2} = k_{réd}^{2} D_{h}^{2}/4$ :
 
-$J_{éq} = J_{m} + k_{réd}^{2} \Bigl[J_{h} + \bigl(\frac{D_{h}}{D_{b}}\bigr)^{2}J_{b} + \frac{D_{h}}{2}^{2} \lambda L_{p} + (N - 6)\frac{D_{h}}{4}^{2} M_{n} + (N - 6)\frac{D_{h}}{8}^{2} M_{c}\Bigr].$
+$2 \Bigl[ \bigl( \bigr)2 2 2 2 \Bigr]$
+$J_{éq} = J_{m} + k_{réd} J_{h} + \frac{D_{h}}{D_{b}} J_{b} + \frac{D_{h}}{2} \lambda L_{p} + (N - 6)\frac{D_{h}}{4} M_{n} + (N - 6)\frac{D_{h}}{8} M_{c} .$
 
 Par identification avec la forme $J_{éq} = J_{m} + \beta_{1}(J_{h} + \beta_{2}J_{b} + \mu_{1}\lambda L_{p} + \mu_{2}M_{n} + \mu_{3}M_{c})$ :
 
-$\beta_{1} = k_{réd}^{2} , \beta_{2} = \bigl(\frac{D_{h}}{D_{b}}\bigr)^{2} , \mu_{1} = \frac{D_{h}}{2}^{2} , \mu_{2} = (N - 6) \frac{D_{h}}{4}^{2} , \mu_{3} = (N - 6) \frac{D_{h}}{8}^{2} .$
+$2 \bigl( \bigr)^{2} 2 2 2$
+$\beta_{1} = k_{réd} , \beta_{2} = \frac{D_{h}}{D_{b}} , \mu_{1} = \frac{D_{h}}{2} , \mu_{2} = (N - 6) \frac{D_{h}}{4} , \mu_{3} = (N - 6) \frac{D_{h}}{8} .$
 
 Application numérique : $\beta_{1} = 2,771 \times 10^{-4}$, $\beta_{2} = 1,2588$, $\mu_{1} = 10,58 m^{2}$, $\mu_{2} = 349,1 m^{2}$, $\mu_{3} =$
 $174,6 m^{2}$. Le crochet vaut
@@ -417,7 +430,8 @@ $\mathcal{P}(pes \rightarrow nacelles/0) = \bigl(\frac{N}{2} - 3\bigr)g v sin\al
 La masse à vide $M_{n}$ disparaît, exactement comme la masse du câble en Q11 : seule la dissymétrie
 de charge entre les deux brins consomme de la puissance. Avec $v = k_{tp} \omega_{m}$ :
 
-$\mathcal{P}(pes \rightarrow nacelles/0) = C \omega_{m}, C = -\bigl(\frac{N}{2} - 3\bigr)M_{c} g k_{tp} sin\alpha .$
+$\bigl( \bigr)$
+$\mathcal{P}(pes \rightarrow nacelles/0) = C \omega_{m}, C = - \frac{N}{2} - 3 M_{c} g k_{tp} sin\alpha .$
 
 Application numérique, avec $sin(12,9^{\circ}) = 0,2233$ :
 
@@ -522,7 +536,8 @@ Le schéma-bloc du document réponse se complète donc ainsi : premier sommateur
 bloc $1/(J_{éq}p)$, et bloc $k$ sur la voie de retour.
 Résolution. En substituant,
 
-$J_{éq} p\Omega_{m} = \frac{k}{R}\bigl(U_{m} - k \Omega_{m}\bigr) + C_{r} =\Rightarrow \bigl(J_{éq} p + \frac{k^{2}}{R}\bigr)\Omega_{m} = \frac{k}{R} U_{m} + C_{r}.$
+$J_{éq} p\Omega_{m} = \frac{k}{R}\bigl(U_{m} - k \Omega_{m}\bigr) + C_{r} =\Rightarrow J_{éq} p + \frac{k^{2}}{R} \Omega_{m} = \frac{k}{R} U_{m} + C_{r}.$
+$\bigl( \bigr)$
 
 D'où, par identification avec $\Omega_{m}(p) = H_{m}(p)U_{m}(p) + H_{r}(p)C_{r}(p)$ et mise sous forme canonique :
 
@@ -563,11 +578,16 @@ convertir les vitesses en $rad \cdot s^{-1}$ pour rester cohérent avec l'unité
 
 **Rédaction.** En régime permanent, $di/dt = 0$ et $(E_{1})$, $(E_{3})$ donnent $u_{m} = Ri + k \omega_{m}$. Les deux
 essais fournissent
-$\Bigl\{422894,,79RR ++ \omega\omega_{2}^{1} kk == 246050,,20$ avec $\omega_{1} = \frac{\pi}{30}\times840 = 87,96 rad \cdot s^{-1}, \omega_{2} = \frac{\pi}{30}\times1267 = 132,68 rad \cdot s^{-1}.$
+$\Bigl\{$
+$284,9R + \omega_{1} k = 265,2 -_{1} -_{1}$
+avec $\omega_{1} = \frac{\pi}{30}\times840 = 87,96 rad \cdot s , \omega_{2} = \frac{\pi}{30}\times1267 = 132,68 rad \cdot s .$
+$429,7R + \omega_{2} k = 400,0$
 
 D'où, sous la forme $AX = B$ demandée :
 
-$A = \bigl(248249,,97 18372,,9668\bigr), X = \bigl(Rk\bigr), B = \bigl(246050,,20\bigr)$
+$\bigl(284,9 87,96 \bigr) \bigl(R\bigr) \bigl(265,2\bigr)$
+$A = , X = , B =$
+$429,7 132,68 k 400,0$
 
 soit $a_{11} = 284,9$, $a_{12} = 87,96$, $a_{21} = 429,7$, $a_{22} = 132,68$, $b_{1} = 265,2$ et $b_{2} = 400,0$.
 
@@ -612,7 +632,8 @@ simplification de $(E_{2})$.
 **Rédaction.** Sur $[0;t_{f}]$, la courbe de la figure 4 est un segment de droite joignant $(0;N_{0})$ à
 $(t_{f} ;0)$. La vitesse angulaire décroît donc linéairement :
 
-$\omega_{m}(t) = \omega_{0} \bigl(1 - \frac{t}{t_{f}}\bigr)$ avec $\omega_{0} = \frac{\pi}{30}N_{0},$
+$\bigl( \bigr)$
+$\omega_{m}(t) = \omega_{0} 1 - \frac{t}{t_{f}}$ avec $\omega_{0} = \frac{\pi}{30}N_{0},$
 
 d'où
 $\frac{d\omega_{m}}{dt} = -\frac{\omega_{0}}{t_{f}} = -\frac{\pi N_{0}}{30t_{f}}$ (constante sur $[0;t_{f}]) .$
@@ -751,8 +772,9 @@ Fluctuation relative. La chaîne cinématique étant de gain constant, $v = k_{t
 
 $\vert\frac{\Delta v}{v}\vert = \frac{\Delta N_{m}}{N_{m}} = \frac{217}{1267} = 17 \% .$
 
-bcârubtlCeeoqenusftirofl **t** nu **r** t **è** cat **s** tuio **l** e **o** nà **in** àcedl'peeoxliiagnetsna:ctueisn.faLciâ'rebexlie—gdenedc' $9$ eu$,$ n $5$ idtfoa=nctn«eeus1r.e2 $3$ n»ternaimvînipraoonnste. $1$ C $\vert0\Delta6$ e $vk$ n$/g$' $v$ e $\vert\cdot$ st $m<c_{2}5$ erpa $\%$ emn:deanavnéestcàp $1$ al $7$'sax $\%$ lae,mvlaiotemtseseuesrudnruee
-
+Confrontation à l'exigence. L'exigence id = « 1.2 » impose $\vert\Delta v/v\vert < 5 \%$ : avec $17 \%$, la mesure
+brute est **très loin** de la satisfaire — d'un facteur $3$ environ. Ce n'est cependant pas la vitesse du
+câble qui fluctue à ce point : un câble de $9,5$ tonnes entraînant $106 kg \cdot m^{2}$ ramenés à l'axe moteur ne
 peut pas varier de $17 \%$ en quelques dixièmes de seconde. Ce qui fluctue, c'est la mesure : le signal
 est bruité (commutation du collecteur de la dynamo, parasites électromagnétiques de l'armoire de
 puissance voisine, quantification de l'oscilloscope). C'est pourquoi l'énoncé enchaîne sur un filtrage :
@@ -778,7 +800,7 @@ $U^{\ast}(p)\bigl(1 + 2\tau p + \tau^{2}p^{2}\bigr) = U(p).$
 
 $p$ correspondant à la dérivation temporelle (conditions initiales nulles), il vient
 
-$\tau^{2} u\ddot^{\ast}(t) + 2\tau u\dot^{\ast}(t) + u^{\ast}(t) = u(t) .$
+$\tau^{2} \ddot{u}^{\ast}(t) + 2\tau \dot{u}^{\ast}(t) + u^{\ast}(t) = u(t) .$
 
 On reconnaît un second ordre de pulsation propre $\omega_{0} = 1/\tau$ et de coefficient d'amortissement $\xi = 1$,
 c'est-à-dire le régime critique annoncé (double pôle réel en $p = -1/\tau$) : le filtre est le plus rapide
@@ -787,7 +809,7 @@ possible sans dépassement. $\square$
 **Commentaire du correcteur.** L'oubli du double produit $2\tau p$ dans le développement de $(1 +$
 $\tau p)^{2}$ est l'erreur la plus fréquente et elle est fatale pour Q23. Vérification immédiate : en régime
 permanent constant, toutes les dérivées s'annulent et il reste $u^{\ast} = u$, ce qui traduit bien le gain
-unitaire annoncé par l'énoncé. Rattacher la forme obtenue à $u\ddot^{\ast}/\omega_{0}^{2} + 2\xi u\dot^{\ast}/\omega_{0} + u^{\ast} = u$ et constater
+unitaire annoncé par l'énoncé. Rattacher la forme obtenue à $\ddot{u}^{\ast}/\omega_{0}^{2} + 2\xi\dot{u}^{\ast}/\omega_{0} + u^{\ast} = u$ et constater
 $\xi = 1$ n'est pas exigé mais justifie l'appellation « régime critique ».
 ### Q23
 
@@ -796,7 +818,7 @@ appliqué deux fois pour la dérivée seconde, puis on isole $u_{i}^{\ast}$ et l
 **Rédaction.** Le schéma arrière appliqué à $u^{\ast}$ donne
 
 $\ast \ast \ast \ast \ast \ast \ast \ast \ast$
-$u\dot (t_{i}) = \frac{u_{i} - u_{i-1}}{T_{e}}, u\ddot (t_{i}) = \frac{u\dot (t_{i}) - u\dot (t_{i-1})}{T_{e}} = \frac{u_{i} - 2u_{i-1} + u_{i-2}}{T^{2}}.$
+$\dot{u} (t_{i}) = \frac{u_{i} - u_{i-1}}{T_{e}}, \ddot{u} (t_{i}) = \frac{u\dot (t_{i}) - u\dot (t_{i-1})}{T_{e}} = \frac{u_{i} - 2u_{i-1} + u_{i-2}}{T^{2}}.$
 
 $e$
 En reportant dans l'équation de Q22 écrite à l'instant $t_{i}$ :
@@ -823,7 +845,9 @@ constante sans l'atténuer (gain statique unitaire) :
 
 $a_{0} + a_{1} + a_{2} = \frac{1 + 2x(1 + x) - x^{2}}{(1 + x)^{2}} = \frac{1 + 2x + x^{2}}{(1 + x)^{2}} = 1. \checkmark$
 
-ssOoérlredtcireteifed.set gdroamndineéuerp:a $Tr^{e}$ s $=$ on $1$ p $0$ r $0$ op $\mu$ r $s$ eepta $T$ s $s^{e}$ é $\ll$, ce $\tau$ qduoinensetnbti $x$ en $\gg$ le $1$ c,odmopnocrt $ae^{0}$ m $\rightarrow$ ent $0$,d $a$' $u^{1}$ n $\rightarrow$ fil $2$ treetp $aa^{2}$ ss $\rightarrow$ e-b$-$ as $1$ t:rè $\square$ las
+Ordre de grandeur : $T_{e} = 100 \mu s$ et $T_{e} \ll \tau$ donnent $x \gg 1$, donc $a_{0} \rightarrow 0$, $a_{1} \rightarrow 2$ et $a_{2} \rightarrow -1$ : la
+sortie est dominée par son propre passé, ce qui est bien le comportement d'un filtre passe-bas très
+sélectif. $\square$
 
 **Commentaire du correcteur.** Deux pièges de calcul. (i) La dérivée seconde s'obtient en appliquant deux fois le schéma arrière, ce qui fait apparaître $u_{i-2}^{\ast}$ ; utiliser un schéma centré donnerait
 $u_{i+1}^{\ast}$, c'est-à-dire un filtre non causal, irréalisable en temps réel — l'énoncé impose d'ailleurs l'écriture « à gauche ». (ii) Le signe de $a_{2}$ est négatif; l'annoncer positif casse le contrôle de somme. Ce
@@ -971,7 +995,8 @@ $\Omega_{m-rp} = \frac{\langle U_{m}\rangle - RI}{k} = \frac{max}{k}.$
 
 En passant en tours par minute, $N = \frac{30}{\pi}\Omega$ :
 
-$N_{m-rp} = \frac{30}{\pi k} \bigl(\frac{3}{\pi} U_{max} cos\psi - RI\bigr) .$
+$\bigl( \bigr)$
+$N_{m-rp} = \frac{30}{\pi k} \frac{3}{\pi} U_{max} cos\psi - RI .$
 
 Lecture physique. La vitesse est réglée par $\psi$ (terme dominant) et chute légèrement avec la charge
 à travers $RI$ : c'est la caractéristique classique d'une machine à courant continu à excitation indépendante. La chute de vitesse en charge reste faible ici : pour $I = 600 A$, $RI = 9 V$, soit $2,3 \%$ de
@@ -994,9 +1019,10 @@ Courbe A. Suite d'arches de sinusoïde toutes positives, s'annulant périodiquem
 voisine de $340 V$; on compte huit arches sur $80 ms$, soit une période d'ondulation de $10 ms = T/2$.
 Une tension toujours positive, formée d'arcs de la sinusoïde du réseau, sans aucun retard entre le
 passage par zéro et le début de conduction, caractérise un **redressement monophasé double**
-**a** pte **l** é **t** r **e** ioi **r** od **n** ne **an** a $T$ l **c** t$/$ **e** e $2$ r.n **n** aL **o** ta **n** ivve **c** a **o** dle **m**'uenr **m** vc **a** irr **n** oêtn **d** e **é**, $24$ d(p $0$ eo $V$ ln'otreddffierecGadcreease, $3$ t $4$ zl' $0$ oPr $V$ dDr,2ecàdoerdriegosrdpaeonsnd)de:ubrlaiednteenàlasiloatnenvdsaieloenusorsritmmieapxeliesmtda $\vert$ u $v$ le $($ r $t$ d$)$ é $\vert$ s',ueanduee
-
-$\surd\frac{ns}{2}$
+**alternance non commandé** (pont de Graetz PD2 à diodes) : la tension de sortie est $\vert v(t)\vert$, de
+période $T/2$. La valeur crête, de l'ordre de $340 V$, correspond bien à la valeur maximale d'une
+te $\surd$ ion alternative d'environ $240 V$ efficaces, l'ordre de grandeur de la tension simple du réseau
+$\frac{ns}{2}$
 ( $\times 226 = 320 V$).
 
 Courbe C. Ondulation résiduelle faible autour d'une valeur moyenne élevée : la tension oscille
@@ -1202,29 +1228,33 @@ d'intégrateurs situés en amont du point d'injection de la perturbation). On ap
 la valeur finale à chaque correcteur.
 **Rédaction.** Notons $\zeta = v_{c} - v$ l'erreur en vitesse. Comme $k_{ad} = k_{dt}/k_{tp}$ (Q32), on a $\epsilon = k_{ad} \zeta$
 et
-$\zeta(p) = \frac{V_{c}(p)}{1 + H_{bo}(p)}\vert_{Cr=0}, V (p)\vert_{Vc=0} = \frac{k_{tp} H_{r}(p)}{1 + H_{bo}(p)} C_{r}(p), H_{bo} = C H_{var} H_{m} k_{dt}.$
+$\zeta(p) = \frac{V_{c}(p)}{1 + H_{bo}(p)}\vert_{C} =_{0}, V (p)\vert_{V} =_{0} = \frac{k_{tp} H_{r}(p)}{1 + H_{bo}(p)} C_{r}(p), H_{bo} = C H_{var} H_{m} k_{dt}.$
 
+$r c$
 Classe des trois candidats. $H_{bo}$ sans correction est de classe $0$ (Q33), donc
 
-$C_{1} = K_{p} \Rightarrow$ classe $0; C_{2} = K_{p}\frac{1 + T_{i}p}{T_{i} p} \Rightarrow$ classe $1; C_{3} = \frac{K_{p}}{p} \bigl(1 + \frac{T_{d}p}{1 + T_{f}p}\bigr) \Rightarrow$ classe $1.$
+$\bigl( \bigr)$
+$C_{1} = K_{p} \Rightarrow$ classe $0; C_{2} = K_{p}\frac{1 + T_{i}p}{T_{i} p} \Rightarrow$ classe $1; C_{3} = \frac{K_{p}}{p} 1 + \frac{T_{d}p}{1 + T_{f}p} \Rightarrow$ classe $1.$
 
 Insensibilité à une perturbation constante $C_{r}(p) = c_{0}/p$. Le théorème de la valeur finale donne
 
-$tl_{\rightarrow}im_{\infty}v(t)\vert_{Vc=0} =_{p}li_{\rightarrow}m_{0} p \frac{k_{tp}H_{r}(p)}{1 + H_{bo}(p)} \frac{c_{0}}{p} =_{p}li_{\rightarrow}m_{0} \frac{k_{tp}K_{r} c_{0}}{1 + H_{bo}(p)}.$
+$tl_{\rightarrow}im_{\infty}v(t)\vert_{V} =_{0} =_{p}li_{\rightarrow}m_{0} p \frac{k_{tp}H_{r}(p)}{1 + H_{bo}(p)} \frac{c_{0}}{p} =_{p}li_{\rightarrow}m_{0} \frac{k_{tp}K_{r} c_{0}}{1 + H_{bo}(p)}.$
 
+$c$
 Le point d'injection de $C_{r}$ est situé en aval du correcteur : si $H_{bo}$ possède au moins un intégrateur,
 $H_{bo}(p) \rightarrow \infty$ quand $p \rightarrow 0$ et la limite est nulle.
 
 $C_{1} : \frac{k_{tp}K_{r}c_{0}}{1 + K_{p}K_{v}k_{dt}/k} /= 0$ (sensible)$; C_{2}$ et $C_{3} : 0$ (insensibles)$. \checkmark$
 
-$H$ c' $e_{b}s_{o}$ tP$)$-,ràné-cudilisrdieoènsunlvaeiscr-laàam-svspiese $1$ d;de $C$ el $a_{1}$ viéctcoehnsosseuige $V$ n,e $C$. $=_{2}$ Pe $a$ ot$/$ u $Cpr_{3 2}$ ucanoveneccvoi $a$ enns $=$ ingen $\gamma$ net:.ePnoéucrheulnoenc $Vo^{c}$ ns $=$ ig $vn^{0}$ e$/$ à $p$ a:c $\zeta c^{\infty}$ élé $=$ ra $l$ t $i$ i $m$ o $n^{p\rightarrow}$ c $o^{0}$ n $vs^{0}$ t$/$ a $($ n $1$ t $+$ e,
+Précision vis-à-vis de la consigne. Pour une consigne en échelon $V_{c} = v_{0}/p$ : $\zeta_{\infty} = lim_{p\rightarrow0} v_{0}/(1+$
+$H_{bo})$, nul dès la classe $1$; $C_{1}$ échoue, $C_{2}$ et $C_{3}$ conviennent. Pour une consigne à accélération constante,
+c'est-à-dire une rampe de vitesse $V_{c} = a/p^{2}$ avec $a = \gamma$ :
 
-$c$
 $\zeta_{\infty} =_{p}li_{\rightarrow}m_{0} p \frac{a/p^{2}}{1 + H_{bo}(p)} =_{p}li_{\rightarrow}m_{0} \frac{a}{pH_{bo}(p)}.$
 
-Pnoroonu $C$ rnuucnlo.emAbmnouneuc $C$ lleeronuce'vetenrétcaeapdrpteoecrxltaeigsnseteraq $1$ iu,t' $p$ uu $H$ nn $e^{b}s^{o}$ eb $($ u $p$ ol$)$ u,c $\rightarrow$ elte $HK$ ouvfiennrioteentdnceoorncrliangsuéslee:n $2$ l'',éeccn'aerastpt-dpàeo-rdttrieraeîanduaecguuexnv.ainuttég $\zeta^{\infty}$ rat $=$ eu $a$ rs$/K$—,
-
-$2 3 bo$
+Pour une boucle ouverte de classe $1$, $pH_{bo}(p) \rightarrow K$ fini et non nul : l'écart de traînage vaut $\zeta_{\infty} = a/K$,
+non nul. Annuler cet écart exigerait une boucle ouverte de classe $2$, c'est-à-dire deux intégrateurs —
+or $C_{2}$ comme $C_{3}$ n'en apportent qu'un seul, et $H_{bo}$ non corrigée n'en apporte aucun.
 Conclusion. Aucun des trois correcteurs proposés ne rend l'écart rigoureusement nul pour une
 consigne à accélération constante; il faudrait pour cela un double intégrateur, dont aucun candidat
 ne dispose. En revanche, au regard des deux exigences effectivement écrites au cahier des charges
@@ -1233,8 +1263,8 @@ perturbations constantes » —
 
 $C_{2}$ et $C_{3}$ conviennent, $C_{1}$ est à rejeter,
 
-e $3$ t$,5$ l)'éectarutndeeatcrcaéîlnéaragteiornési $a$ du $=$ el $0$ d$,5$ e $mC_{2}\cdot so_{-}u_{2}C$, $i_{3}$ l rveasutet f $\zeta$ aib $=$ le $0$: $,$ a $5$ v$/$ e $3$ c$,5$ le $=$ ré $0$ g$,$ l $1$ a $4$ ge $m$ re $\cdot$ t $se_{-}n_{1}$ u, esonitQ $2$ 3$,$ 5 $8$ ( $\%K$ d $=$ e $pvH—_{bo}\rightarrow$ et
-$\infty n$
+et l'écart de traînage résiduel de $C_{2}$ ou $C_{3}$ reste faible : avec le réglage retenu en Q35 ( $K = pH_{bo} \rightarrow$
+$3,5$) et une accélération $a = 0,5 m \cdot s^{-2}$, il vaut $\zeta_{\infty} = 0,5/3,5 = 0,14 m \cdot s^{-1}$, soit $2,8 \%$ de $v_{n}$ — et
 il ne subsiste que pendant les dix secondes de la phase d'accélération. La suite de l'énoncé retient
 $C_{2}$. $\square$
 
@@ -1464,10 +1494,13 @@ minimal, à rendement et facteur de puissance maximaux — lorsque le télésiè
 d'exploitation, le variateur de fréquence ne servant plus qu'aux phases transitoires (accélération,
 freinage) et au mode à vitesse réduite. $\square$
 
-réseau poulie $D_{h}$
+poulie $D$
+réseau $h$
 $226/391$ V $vn = 5,08$ m/s
-Redresseur Bus continu Onduleur MAS 400 kW Réducteur
-triphasé (condensateur) triphasé MLI 1490 tr/min $k_{réd}^{\prime} = 1/70,7$
+Redresseur MAS 400 kW
+Bus continu Onduleur Réducteur
+triphasé 1490 tr/min $\prime$
+(condensateur) triphasé MLI $k_{réd} = 1/70,7$
 à diodes couplage $\Delta$
 
 commande scalaire

@@ -30,8 +30,9 @@ proche du cours (Gauss, Ampère, Faraday, filtres du premier ordre) et contient 
 questions courtes; c'est un point d'entrée sûr.
 — Trois chaînes de calcul à ne pas casser. (i) Q5–Q9 : toute la résistance thermique découle du
 signe choisi en Q5; (ii) Q19–Q22 : les trois équations (1), (2), (3) se combinent en une ligne, mais
-u—lanveialelferaruuerut $\tau$ rs'd $\simeq$ een $4$ ssi $\cdot$ eg $1$ rn $0$ v $e^{2}$ irescndooQmn2mn0éeeodup'uaQnr2lc1'éondnoéttrnrôculéeit.enl'éQq4u3atvioénrifide'oanpdeos;t(eiriiio)rQi l3a2le $\rightarrow$ ctuQr4e1gr $\rightarrow$ apQhi4q2ue $\rightarrow$ deQQ4332:
-
+une erreur de signe en Q20 ou Q21 détruit l'équation d'onde; (iii) Q32 $\rightarrow$ Q41 $\rightarrow$ Q42 $\rightarrow$ Q43 :
+la valeur $\tau \simeq 4\cdot10^{2}$ s donnée par l'énoncé en Q43 vérifie a posteriori la lecture graphique de Q32
+— il faut s'en servir comme d'un contrôle.
 — Neuf questions sont des lectures de figures (Q13, Q14, Q24, Q25, Q31, Q32, Q33, Q39, Q40, Q49,
 Q52). Elles ne demandent aucun calcul mais exigent des valeurs relevées avec leur unité et leur
 précision, et une phrase de commentaire. Ce sont les questions les plus rentables du sujet et les
@@ -143,7 +144,8 @@ invariances de sa source : $T$ ne dépend donc ni de $\theta$ ni de $\varphi$, e
 de la question 4, $T = T(r,t)$, le temps n'étant qu'un paramètre). Le gradient en sphériques donné
 en fin d'énoncé se réduit alors à son terme radial :
 
-$-g-ra\rightarrow dT = \frac{\partial T}{\partial r}\vec{e}_{r} + \frac{1}{r} \frac{\partial T}{\partial\theta}\vec{e}_{\theta} + \frac{1}{rsin\theta} \frac{\partial T}{\partial\varphi}\vec{e}_{\varphi} = \frac{dT}{dr} \vec{e}_{r},$
+$--\rightarrow$
+$gradT = \frac{\partial T}{\partial r}\vec{e}_{r} + \frac{1}{r} \frac{\partial T}{\partial\theta}\vec{e}_{\theta} + \frac{1}{rsin\theta} \frac{\partial T}{\partial\varphi}\vec{e}_{\varphi} = \frac{dT}{dr} \vec{e}_{r},$
 
 d'où, par la loi de Fourier,
 $\vec{\jmath_{t}}_{h}(M) = -\lambda\frac{dT}{dr} \vec{e}_{r} = j_{th}(r)\vec{e}_{r}$
@@ -256,11 +258,13 @@ la forme d'une résistance de mur plan grâce au fait que l'épaisseur de l'enve
 devant le rayon du grain.
 **Rédaction.** D'après la question 7,
 
-$\Delta T = T(R_{2}) - T(R_{1}) = -\frac{\Phi_{th}}{4\pi\lambda} \bigl(\frac{1}{R_{2}} - \frac{1}{R_{1}}\bigr) = \frac{\Phi_{th}}{4\pi\lambda} \bigl(\frac{1}{R_{1}} - \frac{1}{R_{2}}\bigr),$
+$\bigl( \bigr) \bigl( \bigr)$
+$\Delta T = T(R_{2}) - T(R_{1}) = -\frac{\Phi_{th}}{4\pi\lambda} \frac{1}{R_{2}} - \frac{1}{R_{1}} = \frac{\Phi_{th}}{4\pi\lambda} \frac{1}{R_{1}} - \frac{1}{R_{2}} ,$
 
 d'où, avec la définition de la question 8 :
 
-$R_{th} = \frac{1}{4\pi\lambda} \bigl(\frac{1}{R_{1}} - \frac{1}{R_{2}}\bigr) = \frac{R_{2} - R_{1}}{4\pi\lambda R_{1}R_{2}}$
+$\bigl( \bigr)$
+$Rth = \frac{1}{4\pi\lambda} \frac{1}{R_{1}} - \frac{1}{R_{2}} = \frac{R_{2} - R_{1}}{4\pi\lambda R_{1}R_{2}}$
 
 Cette quantité est positive puisque $R_{1} < R_{2}$, ce qui est cohérent avec $\Delta T > 0$ et $\Phi_{th} > 0$.
 Le tableau 1 donne l'épaisseur de l'enveloppe, $e = R_{2} - R_{1} = 0,1$ mm, pour un grain de rayon
@@ -307,13 +311,14 @@ dérivation.
 l'enveloppe : il n'y a ni accumulation ni dérivation entre les deux (régime quasi-stationnaire, Q6).
 Les deux écarts de température s'additionnent :
 
-$T_{ext} - T(R_{1}) = [T_{ext} - T_{S}]+[T_{S} - T(R_{1})] = (R_{cc} + R_{th})\Phi_{th}.$
-$\{ R_{c}\}_{c\Phi}\{_{th} \} \{ R_{t}\}_{h}\{_{\Phi_{th}} \}$
+$T_{ext} - T(R_{1}) = \{[T_{ext}\}-\{ T_{S}\}]+\{[T_{S} -\}T\{(R_{1})\}] = (R_{cc} + R_{th})\Phi_{th}.$
 
+$Rcc\Phi_{th} R_{th}\Phi_{th}$
 Les deux résistances sont donc en série, exactement comme deux résistors parcourus par la même
 intensité. Avec $S \simeq S_{S} = 4\pi a^{2}$ (question 9, l'enveloppe étant mince) :
 
-$R_{eq} = R_{cc} + R_{th} \simeq \frac{1}{hS_{S}} + \frac{e}{\lambda S_{S}} = \frac{1}{S_{S}} \bigl(\frac{1}{h} + \frac{e}{\lambda}\bigr)$
+$\bigl( \bigr)$
+$R_{eq} = R_{cc} + R_{th} \simeq \frac{1}{hS_{S}} + \frac{e}{\lambda S_{S}} = \frac{1}{S_{S}} \frac{1}{h} + \frac{e}{\lambda}$
 
 $\square$
 
@@ -322,7 +327,8 @@ $R_{cc} = \frac{1}{hS_{S}} Rth = \frac{e}{\lambda S_{S}}$
 
 $Text TS T(R_{1})$
 
-**F** su **i** r **g** fa **u** c **r** e **e** p **2** uis– cSocnhdéumcatioénlecdtarniqsule'eénqvueilvoaplpeen,ttdraevle'ércséheasnpgearhlueilme ê $\rightarrow$ meinfltuérxi,eudrondcuegnrasiénrie:.convection à la
+**Figure 2** – Schéma électrique équivalent de l'échange huile $\rightarrow$ intérieur du grain : convection à la
+surface puis conduction dans l'enveloppe, traversées par le même flux, donc en série.
 
 **Commentaire du correcteur.** La justification série/dérivation est la moitié de la question : il
 faut dire pourquoi (même flux, écarts de température qui s'ajoutent), pas seulement « c'est en série
@@ -336,7 +342,8 @@ capacité thermique $C = mc$ chargée à travers la résistance $R_{eq}$, de con
 suffit alors de montrer que $R_{eq}$ n'est pas la même d'un grain à l'autre.
 **Rédaction.** D'après la question 11,
 
-$R_{eq} \simeq \frac{1}{S_{S}} \bigl(\frac{1}{h} + \frac{e}{\lambda}\bigr).$
+$\bigl( \bigr)$
+$R_{eq} \simeq \frac{1}{S_{S}} \frac{1}{h} + \frac{e}{\lambda} .$
 
 Cette résistance dépend de deux grandeurs individuelles du grain : l'épaisseur $e$ de son enveloppe et
 sa surface $S_{S} = 4\pi a^{2}$. Or ces deux grandeurs sont des caractéristiques biologiques, dispersées d'un
@@ -420,12 +427,14 @@ Non : seules l'enveloppe et l'amande vitreuse ont atteint le régime permanent
 du premier ordre, $T(t) = T_{\infty} - (T_{\infty} - T_{0})e^{-t/\tau_{diff}}$, où $T_{0}$ est la température initiale et où $T_{\infty}$ croît
 avec la température du bain. La date $t_{r}$ à laquelle le seuil $T_{r}$ est franchi vérifie
 
-$t_{r} = \tau_{diff} ln\bigl(\frac{T_{\infty} - T_{0}}{T_{\infty} - T_{r}}\bigr).$
+$\bigl( \bigr)$
+$t_{r} = \tau_{diff} ln \frac{T_{\infty} - T_{0}}{T_{\infty} - T_{r}} .$
 
 La durée $\tau_{diff} = \ell^{2}/D_{th}$ (où $\ell$ est l'épaisseur de la zone considérée) ne dépend pas de la température
 du bain : élever $T_{ext}$ élève seulement $T_{\infty}$. Or
 
-$\frac{dt_{r}}{dT_{\infty}} = \tau_{diff} \bigl(\frac{1}{T_{\infty} - T_{0}} - \frac{1}{T_{\infty} - T_{r}}\bigr) < 0$ car $T_{r} > T_{0} =\Rightarrow T_{\infty} - T_{r} < T_{\infty} - T_{0}.$
+$\bigl( \bigr)$
+$\frac{dt_{r}}{dT_{\infty}} = \tau_{diff} \frac{1}{T_{\infty} - T_{0}} - \frac{1}{T_{\infty} - T_{r}} < 0$ car $T_{r} > T_{0} =\Rightarrow T_{\infty} - T_{r} < T_{\infty} - T_{0}.$
 
 La date d'éclatement est donc une fonction **décroissante** de la température de l'huile :
 
@@ -477,7 +486,8 @@ détente comme quasi-statique et isotherme à $T_{r}$ (la vapeur reste au contac
 l'amidon, qui jouent le rôle de thermostat pendant la détente), la pression du gaz vaut $P = nRT_{r}/V$
 à chaque instant, et
 
-$W = -\int_{V0}^{5V0} P dV = -\int_{V0}^{5V0} \frac{nRT_{r}}{V} dV = -nRT_{r} ln\bigl(\frac{5V_{0}}{V_{0}}\bigr) =\Rightarrow W = -P_{r}V_{0} ln5$
+$W = -\int_{V0}^{5V0} P dV = -\int_{V0}^{5V0} \frac{nRT_{r}}{V} dV = -nRT_{r} ln \frac{5V_{0}}{V_{0}} =\Rightarrow W = -P_{r}V_{0} ln5$
+$\bigl( \bigr)$
 
 en utilisant $nRT_{r} = P_{r}V_{0}$. Numériquement, avec $ln5 = ln10 - ln2 \simeq 2,30 - 0,69 = 1,61$ :
 
@@ -489,9 +499,9 @@ bien le sens physique de l'éclatement. $\square$
 **Commentaire du correcteur.** Trois points de vigilance. (i) Le signe : « travail reçu par la
 vapeur » lors d'une détente est négatif; encadrer une valeur positive est une faute de convention,
 même si c'est la valeur absolue qui servira en Q17. (ii) Le modèle doit être annoncé. Une détente
-rf $\vert W$ oéiesl $\vert$ lem $=$ moei $P$ nnts, $\times$ bmr $4$ ua $V$ tiaslel $=$ ecmo $3$ n$,$ ê $6$ tmr $\cdot$ ee $10$ lo $a_{-}r_{1}$ dsreJeulsedeeraatgimrtaotnshdpeehrumèrroeedtdyonlananmmeirêqamuiteem $\vert$ c $W$ eonn $\vert$ tc $=$ liunsc $P$ ioo $n^{a}n^{t}s^{m}$ iesnt $\times$ anQ $4$ t $V$ 1, $7^{0}$ c.a $\simeq$ rEnc $4$ elr $\cdot$ ae $1$ vf $0$ a $e^{-}$ nr $a^{2}$ chitJe,fo:éuctrrrnoiriiers
-
-$r 0$
+réellement brutale contre la seule atmosphère donnerait $\vert W\vert = P_{atm} \times 4V_{0} \simeq 4 \cdot 10^{-2}$ J : trois
+fois moins, mais le même ordre de grandeur et la même conclusion en Q17. En revanche, écrire
+$\vert W\vert = P_{r} \times 4V_{0} = 3,6 \cdot 10^{-1}$ J serait thermodynamiquement inconsistant, car cela ferait fournir
 au gaz plus que le travail réversible, ce qui est impossible. (iii) $ln5$ se calcule sans calculatrice par
 $ln10 - ln2$.
 
@@ -508,7 +518,8 @@ $h \simeq 1,4 \cdot 10^{2} m$
 Commentaire. Un pop-corn réel saute de quelques centimètres à quelques dizaines de centimètres,
 soit $10^{-1}$ m environ : l'estimation surestime la hauteur de trois ordres de grandeur. L'hypothèse «
 tout le travail est converti en énergie mécanique du grain » est donc massivement fausse; elle fournit
-udnonenbeorranite esnucpoérreie $h$ ur $\simeq$ e, $4$ ri $0$ enmd:elpalucso.n(cLluesmioondnèeledléeppelnuds dpéafsavdouramboleddèleelachqouiseis.t)ion 16, $\vert W\vert \simeq 4\cdot10^{-2}$ J,
+une borne supérieure, rien de plus. (Le modèle le plus défavorable de la question 16, $\vert W\vert \simeq 4\cdot10^{-2}$ J,
+donnerait encore $h \simeq 40$ m : la conclusion ne dépend pas du modèle choisi.)
 
 Autres formes d'énergie. Le travail fourni par la vapeur se répartit essentiellement en :
 — énergie cinétique de la vapeur elle-même, éjectée à grande vitesse par la brèche — c'est le poste
@@ -525,7 +536,8 @@ $\square$
 **Commentaire du correcteur.** La question demande trois choses — l'expression, la valeur, le
 commentaire — et la troisième est celle qui distingue les copies : un résultat de $10^{2}$ m doit être signalé
 comme aberrant et confronté à l'observation courante. Attention à l'AN : $m = 100$ mg $= 1\cdot10^{-4}$ kg.
-Uinncoeheérrreenutr. de conversion (mg $\rightarrow$ kg) déplace le résultat de trois décades et rend le commentaire
+Une erreur de conversion (mg $\rightarrow$ kg) déplace le résultat de trois décades et rend le commentaire
+incohérent.
 
 **Partie III — Étude du « pop » du pop-corn**
 
@@ -558,7 +570,8 @@ Sa longueur est donc
 $\ell(t) = \bigl[x + dx + \xi(x + dx,t)\bigr] - \bigl[x + \xi(x,t)\bigr] = dx + \bigl[\xi(x + dx,t) - \xi(x,t)\bigr] = dx + \frac{\partial\xi}{\partial x} dx + o(dx),$
 
 par développement de Taylor au premier ordre en $dx$. La section $S$ étant inchangée (mouvement
-purement unidimensionnel) : $\bigl( \bigr)$
+purement unidimensionnel) :
+$\bigl( \bigr)$
 $d\tau = S \ell(t) \simeq S dx 1 + \frac{\partial\xi}{\partial x}$
 
 $\square$
@@ -574,7 +587,8 @@ $d\tau <> Sdx$ selon le signe de $\partial\xi/\partial x$ : le fluide est locale
 au repos et en mouvement. Au repos, $dm = \mu_{0} S dx$; en mouvement, $dm = \mu(x,t)d\tau$. En utilisant
 la question 19 :
 
-$\mu_{0} S dx = \bigl(\mu_{0} + \mu_{1}\bigr)S dx\bigl(1 + \frac{\partial\xi}{\partial x}\bigr) \Leftarrow\Rightarrow \mu_{0} = \mu_{0} + \mu_{1} + \mu_{0}\frac{\partial\xi}{\partial x} + \mu_{1}\frac{\partial\xi}{\partial x} .$
+$\bigl( \bigr)$
+$\mu_{0} S dx = \bigl(\mu_{0} + \mu_{1}\bigr)S dx 1 + \frac{\partial\xi}{\partial x} \Leftarrow\Rightarrow \mu_{0} = \mu_{0} + \mu_{1} + \mu_{0}\frac{\partial\xi}{\partial x} + \mu_{1}\frac{\partial\xi}{\partial x} .$
 
 o $\{_{rd}\}_{r}\{_{e} \}_{2}$
 
@@ -597,8 +611,8 @@ fermé de masse constante $dm = \mu_{0}S dx$, dans le référentiel terrestre su
 retenues sont les forces de pression exercées sur les deux faces (le poids est négligé par hypothèse; il
 n'y a pas de viscosité dans ce modèle).
 **Rédaction.** L'accélération de la particule de fluide, repérée par son étiquette $x$, est $\partial^{2}\xi/\partial t^{2}$. Les
-ffaocrceessddeegparuecshseioentqdueidsr'yoiteexesrocnetntrevsapleecnttiv $+$ em $P$ e $\bigl($ n $x$ t $+$ sit $\xi$ u$,$ é $t\bigr)$ e $S$ s e $\vec{e}$ n $x$ et $+-\xi P(x\bigl(x,t+)$ e $d$ t $xx++\xi d,xt\bigr)+S \vec{e}\xi($. $x$ L $+$ e $d$ t $x$ h$,$ é $t$ o$)$ r;èmlees
-$x x$
+faces de gauche et de droite sont respectivement situées en $x + \xi(x,t)$ et $x + dx + \xi(x + dx,t)$; les
+forces de pression qui s'y exercent valent $+P\bigl(x + \xi,t\bigr)S \vec{e}_{x}$ et $-P\bigl(x + dx + \xi,t\bigr)S \vec{e}_{x}$. Le théorème
 de la quantité de mouvement projeté sur $\vec{e}_{x}$ donne
 
 $\mu_{0}S dx \frac{\partial^{2}\xi}{\partial t^{2}} = S\Bigl[P\bigl(x + \xi,t\bigr) - P\bigl(x + dx + \xi,t\bigr)\Bigr] = -S \frac{\partial P}{\partial x} dx + o(dx).$
@@ -638,7 +652,8 @@ $-\mu_{0}\frac{\partial\xi}{\partial x} = \mu_{0}\chi_{s} p_{1} \Leftarrow\Right
 Dérivons (2) par rapport à $x$. Les fonctions étant supposées de classe $\mathcal{C}^{2}$, le théorème de Schwarz
 permet d'intervertir les dérivations $\partial^{2}/\partial t^{2}$ et $\partial/\partial x$ :
 
-$\mu_{0} \frac{\partial^{2}}{\partial t^{2}}\bigl(\frac{\partial\xi}{\partial x}\bigr) = -\frac{\partial p_{1}}{\partial x^{2}}^{2}.$
+$\mu_{0} \frac{\partial^{2}}{\partial t^{2}} \frac{\partial\xi}{\partial x} = -\frac{\partial p_{1}}{\partial x^{2}}.$
+$\bigl( \bigr) 2$
 
 En y reportant $\partial\xi/\partial x = -\chi_{s}p_{1}$, avec $\chi_{s}$ et $\mu_{0}$ constants :
 
@@ -665,7 +680,8 @@ $g(t + x/c)$.
 Homogénéité. La relation (3), $\mu_{1} = \mu_{0}\chi_{s}p_{1}$, montre que $\chi_{s}$ est l'inverse d'une pression, puisque
 $\mu_{1}/\mu_{0}$ est sans dimension : $[\chi_{s}] = Pa^{-1} = kg^{-1} \cdot m \cdot s^{2}$. Alors
 
-$[\mu_{0}\chi_{s}] = kg \cdot m^{-3} \times kg^{-1} \cdot m \cdot s^{2} = s^{2} \cdot m^{-2} =\Rightarrow \bigl[\sqrt{0 s}\frac{1}{\mu \chi}\bigr] = m \cdot s^{-1}.$
+$-_{3} -_{1} 2 2 -_{2} \bigl[ \bigr] -_{1}$
+$[\mu_{0}\chi_{s}] = kg \cdot m \times kg \cdot m \cdot s = s \cdot m =\Rightarrow \sqrt{0 s}\frac{1}{\mu \chi} = m \cdot s .$
 
 $c$ est bien homogène à une vitesse.
 Valeur. Dans l'air, dans les conditions usuelles (1 bar, $20 \circ$ C) :
@@ -793,12 +809,12 @@ vrai vecteur »).
 **Rédaction.** Invariances. La distribution est constituée de deux sphères concentriques uniformément chargées, de centre $O$. Elle est donc invariante par toute rotation autour de $O$. En coordonnées
 sphériques, aucune des composantes du champ ne peut dépendre de $\theta$ ni de $\varphi$ :
 
-$E\vec(M) = E\vec(r).$
+$\vec{E}(M) = \vec{E}(r).$
 
 Symétries. Soit $\Pi$ un plan quelconque contenant $O$ et $M$. C'est un plan de symétrie de la distribution
 de charges (une sphère uniformément chargée est symétrique par rapport à tout plan diamétral). Le
-champ électrique étant un vecteur polaire, $E\vec(M)$ appartient à tout plan de symétrie passant par
-$M$ : $E\vec(M)$ appartient donc à l'intersection de tous les plans contenant la droite $(OM)$, c'est-à-dire
+champ électrique étant un vecteur polaire, $\vec{E}(M)$ appartient à tout plan de symétrie passant par
+$M$ : $\vec{E}(M)$ appartient donc à l'intersection de tous les plans contenant la droite $(OM)$, c'est-à-dire
 à la droite $(OM)$ elle-même. D'où
 $\vec$
 $\frac{E(M) = E(r)\vec e_{r}}{e rayon r (R \leq r \leq}$
@@ -812,16 +828,16 @@ $\square$
 
 **Commentaire du correcteur.** La rédaction attendue distingue nettement les deux arguments :
 les invariances disent de quelles variables le champ dépend, les symétries disent quelle est sa direction.
-Les mélanger est l'erreur la plus fréquente. Il faut aussi préciser que $E\vec$ est un vrai vecteur (il
-appartient aux plans de symétrie) — le raisonnement sera exactement inverse en Q44 pour $B\vec$, qui
+Les mélanger est l'erreur la plus fréquente. Il faut aussi préciser que $\vec{E}$ est un vrai vecteur (il
+appartient aux plans de symétrie) — le raisonnement sera exactement inverse en Q44 pour $\vec{B}$, qui
 est un pseudo-vecteur.
 
 **Question 30**
 
 **Rédaction.** Surface de Gauss. On choisit la sphère $\Sigma$ de centre $O$ et de rayon $r$, avec $R_{T} \leq$
-$r \leq R_{T} + h$, orientée vers l'extérieur. Ce choix est dicté par la question 29 : sur $\Sigma$, $E\vec = E(r)\vec{e}_{r}$ est
+$r \leq R_{T} + h$, orientée vers l'extérieur. Ce choix est dicté par la question 29 : sur $\Sigma$, $\vec{E} = E(r)\vec{e}_{r}$ est
 normal à la surface et de norme constante.
-Flux. $\int_{\Sigma}\int E\vec \cdot dS\vec = E(r) \times 4\pi r^{2}$ (surface fermée).
+Flux. $\int_{\Sigma}\int \vec{E} \cdot d\vec{S} = E(r) \times 4\pi r^{2}$ (surface fermée).
 
 Charge intérieure. $\Sigma$ n'englobe que la Terre : $Q_{int} = -Q$.
 
@@ -833,7 +849,7 @@ On retrouve bien $E(r) < 0$, conformément à la question 29. $\square$
 
 ionosphère $+Q$
 
-$E\vec$
+$\vec{E}$
 
 Terre
 $-Q$
@@ -859,33 +875,36 @@ $log(-E)$ en fonction de $z$ à partir du résultat de Q30, puis on développe a
 pour obtenir la relation entre les deux grandeurs effectivement portées sur le graphe.
 **Rédaction.** Au point d'altitude $z$, $r = R_{T} + z$ et, d'après la question 30,
 
-$-E = \frac{Q}{4\pi\epsilon_{0}(R_{T} + z)^{2}} = \frac{Q}{4\pi\epsilon_{0}R^{2}}_{T} \bigl(1 + \frac{z}{R_{T}}\bigr)^{-2} ,$
+$\bigl( \bigr)^{-2}$
+$-E = \frac{Q}{4\pi\epsilon_{0}(R_{T} + z)^{2}} = \frac{Q}{4\pi\epsilon_{0}R^{2}} 1 + \frac{z}{R_{T}} ,$
 
-$\{_{= -}\}_{E}\{_{0 >}\}_{0}$
+$\{_{= -}\}_{E}\{_{0 >}^{T}\}_{0}$
 
 où $-E_{0}$ est la valeur au sol. En prenant le logarithme décimal :
 
-$log(-E) = log(-E_{0}) - 2log\bigl(1 + \frac{z}{R_{T}}\bigr) = log(-E_{0}) - \frac{2}{ln10} ln\bigl(1 + \frac{z}{R_{T}}\bigr).$
+$\bigl( \bigr) \bigl( \bigr)$
+$log(-E) = log(-E_{0}) - 2log 1 + \frac{z}{R_{T}} = log(-E_{0}) - \frac{2}{ln10} ln 1 + \frac{z}{R_{T}} .$
 
 Le développement limité fourni, $ln(1 + x) = x + o(x)$, donne au premier ordre en $z/R_{T}$ :
 
-$log(-E) \simeq log(-E_{0}) - \frac{2}{ln10} \frac{z}{R_{T}} \Leftarrow\Rightarrow z \simeq \frac{R_{T} ln10}{2}\Bigl[log(-E_{0}) - log(-E)\Bigr]$
+$log(-E) \simeq log(-E_{0}) - \frac{2}{ln10} \frac{z}{R_{T}} \Leftarrow\Rightarrow z \simeq \frac{R_{T} ln10}{2} log(-E_{0}) - log(-E)$
+$\Bigl[ \Bigr]$
 
 Le modèle prévoit donc que $z$ est une fonction affine et décroissante de $log(-E)$ : dans le plan semilogarithmique de la figure 11a, les points doivent se répartir le long d'une droite de pente négative,
-amuetsruermese,nqtudiipta $\vert$ s $E$ se $\vert$ ddoei$-$ t $E$ dim $\simeq$ in $4$ u $0$ e $V$ r q $\cdot$ u $ma_{-}n_{1}$ dvle'arlsti $z$ tu $=$ de $1,$ a $5$ ukgmmeàn$-$ te $E$. C $\simeq$'e $5$ st $V$ bi $\cdot$ e $mn_{-}c_{1}$ evqeurse $z$ m $=$ on $1$ t $0$ reklme,ndueagfaeçodne
-
+autrement dit $\vert E\vert$ doit diminuer quand l'altitude augmente. C'est bien ce que montre le nuage de
+mesures, qui passe de $-E \simeq 40 V \cdot m^{-1}$ vers $z = 1,5$ km à $-E \simeq 5 V \cdot m^{-1}$ vers $z = 10$ km, de façon
 globalement monotone et alignée. Le modèle est donc globalement compatible avec l'allure observée.
 $\square$
 
 **Commentaire du correcteur.** L'énoncé écrit « globalement compatible », et le mot est choisi :
 la compatibilité porte sur le sens de variation et sur le caractère affine, pas sur la pente. Un candidat
 
-attentif remarquera d'ailleurs que la pente prédite, $R_{T} ln10/2 \simeq 7 \cdot 10^{3}$ km par décade, est gigantseositqu $0$ e$,3$: $\%$ le smuord1è0lekpmur,eamloernst qguéoemlaétmriqeusuerperémvoonittrueneunveardiaétciroonisrsealnacteived'duen $\vert E$ fa $\vert$ ctdeeur $2z$ 8$/$. $RL_{T}$ a $\simeq$ gé $3$ o $\cdot$ m $1$ é $0t^{-}$ r $i^{3}$ e,
-
+attentif remarquera d'ailleurs que la pente prédite, $R_{T} ln10/2 \simeq 7 \cdot 10^{3}$ km par décade, est gigantesque : le modèle purement géométrique prévoit une variation relative de $\vert E\vert$ de $2z/R_{T} \simeq 3 \cdot 10^{-3}$,
+soit $0,3\%$ sur 10 km, alors que la mesure montre une décroissance d'un facteur 8. La géométrie
 sphérique n'explique donc pas l'amplitude de la décroissance. La partie II du problème en donne la
 vraie cause : l'atmosphère est conductrice et traversée par une densité de courant $j$ pratiquement
-i(nfidgéupreen1d2aan)t.eCd'eeslt'aaltuistsuidcee, sqiubiiernécqounecil $\vert$ i $E$ e $\vert$ le $=$ s $j2/\cdot\gamma1$ d $0é_{2}$ cr $V$ oî $\cdot$ t $m$ e $x_{-}a_{1}$ cmteemsuenrétscoamu msoel l(aqucoesntdiouncti3v2i)téav $\gamma$ eccroleîst
-
+indépendante de l'altitude, si bien que $\vert E\vert = j/\gamma$ décroît exactement comme la conductivité $\gamma$ croît
+(figure 12a). C'est aussi ce qui réconcilie les $2 \cdot 10^{2} V \cdot m^{-1}$ mesurés au sol (question 32) avec les
 $40 V \cdot m^{-1}$ relevés dès $1,5$ km d'altitude : la décroissance est réelle, mais elle n'est pas d'origine
 géométrique. Signaler cet écart est un plus; l'ignorer n'est pas sanctionnable puisque la question ne
 demande qu'une compatibilité d'allure.
@@ -900,7 +919,9 @@ $-E(R_{T}) \simeq 0,2 kV \cdot m^{-1} = 2 \cdot 10^{2} V \cdot m^{-1}$ soit $E(R
 Le champ est dirigé vers le sol, conformément à la question 29.
 Charge de la Terre. La question 30 appliquée en $r = R_{T}$ donne $\vert E(R_{T})\vert = Q/(4\pi\epsilon_{0}R_{T}^{2})$, soit
 
-$Q = 4\pi\epsilon_{0}R_{T}^{2} \vert E(R_{T})\vert = R^{2 T} \frac{1}{4\pi\epsilon_{0}}\vert E(R^{T})\vert = \frac{(6 \cdot 10^{6})^{2} \times 2 \cdot 10^{2}}{9 \cdot 10^{9}} = \frac{3,6 \cdot 10^{13} \times 2 \cdot 10^{2}}{9 \cdot 10^{9}} = \frac{7,2 \cdot 10^{15}}{9 \cdot 10^{9}},$
+$2 R_{T}^{2} \vert E(R_{T})\vert$
+$Q = 4\pi\epsilon_{0}R_{T} \vert E(R_{T})\vert = = \frac{(6 \cdot 10^{6})^{2} \times 2 \cdot 10^{2}}{9 \cdot 10^{9}} = \frac{3,6 \cdot 10^{13} \times 2 \cdot 10^{2}}{9 \cdot 10^{9}} = \frac{7,2 \cdot 10^{15}}{9 \cdot 10^{9}},$
+$\frac{1}{4\pi\epsilon_{0}}$
 
 $Q \simeq 8 \cdot 10^{5} C$ soit une charge de la Terre $- Q \simeq -8 \cdot 10^{5} C$
 $\square$
@@ -919,7 +940,7 @@ $+0,2 kV/m > 0$, donc $E < 0$ : le champ est dirigé vers le sol ($-\vec{e}_{r}$
 condensateur chargé négativement en surface.
 À partir de $t \simeq 2$ min la courbe décroît régulièrement, s'annule vers $t \simeq 4$ min, puis devient
 négative et le reste, atteignant $-E \simeq -2,5 kV/m$ pendant l'orage. Or
-$-E < 0 \Leftarrow\Rightarrow E > 0 \Leftarrow\Rightarrow E\vec$ dirigé selon $+ \vec{e}_{r},$ c'est-à-dire vers le haut.
+$-E < 0 \Leftarrow\Rightarrow E > 0 \Leftarrow\Rightarrow \vec{E}$ dirigé selon $+ \vec{e}_{r},$ c'est-à-dire vers le haut.
 
 Le vecteur champ électrique a donc bien changé de sens :
 
@@ -937,7 +958,7 @@ qui, à l'échelle globale, va recharger le condensateur (parties IV et V).
 
 **Question 34**
 
-**Rédaction.** La force de frottement fluide $F\vec_{f} = -\lambda\vec{v}$ est une force, donc
+**Rédaction.** La force de frottement fluide $\vec{F}_{f} = -\lambda\vec{v}$ est une force, donc
 
 $[\lambda] = \frac{[F]}{[v]} = \frac{N}{m \cdot s^{-1}} = \frac{kg \cdot m \cdot s^{-2}}{m \cdot s^{-1}} =\Rightarrow \lambda$ s'exprime en $kg \cdot s^{-1}$
 
@@ -950,10 +971,10 @@ constante de temps de la question 35.
 **Question 35**
 
 **Rédaction.** Système : un ion de masse $m$ et de charge $+e$. Référentiel : terrestre, supposé
-galiléen. Forces : la force électrique $eE\vec$ et le frottement $-\lambda\vec{v}$ (le poids et la force magnétique sont
+galiléen. Forces : la force électrique $e\vec{E}$ et le frottement $-\lambda\vec{v}$ (le poids et la force magnétique sont
 négligés par hypothèse). La deuxième loi de Newton s'écrit
 
-$m\frac{d\vec v}{dt} = eE\vec - \lambda\vec{v} =\Rightarrow \frac{d\vec v}{dt} + \frac{\lambda}{m}\vec{v} = \frac{e}{m}E\vec$
+$m\frac{d\vec v}{dt} = e\vec{E} - \lambda\vec{v} =\Rightarrow \frac{d\vec v}{dt} + \frac{\lambda}{m}\vec{v} = \frac{e}{m}\vec{E}$
 
 C'est une équation différentielle linéaire du premier ordre, de constante de temps $\tau_{ion} = m/\lambda$. $\square$
 
@@ -963,11 +984,11 @@ charge : l'énoncé étudie ici un ion positif ( $+e$); le cas de l'anion sera t
 
 **Question 36**
 
-**Rédaction.** Le champ $E\vec$ étant supposé stationnaire, la solution générale est la somme d'une
+**Rédaction.** Le champ $\vec{E}$ étant supposé stationnaire, la solution générale est la somme d'une
 exponentielle décroissante $\propto e^{-t/\tau_{ion}}$ et de la solution particulière constante. Après quelques $\tau_{ion} =$
-$m/\lambda$, le régime permanent est atteint : $d\vec{v}/dt = \vec0$, d'où
+$m/\lambda$, le régime permanent est atteint : $d\vec{v}/dt = \vec{0}$, d'où
 
-$\vec{v}_{\ell} = \frac{e}{\lambda} E\vec$
+$\vec{v}_{\ell} = \frac{e}{\lambda} \vec{E}$
 
 La vitesse limite est colinéaire au champ et de même sens (l'ion est positif). $\square$
 
@@ -980,10 +1001,10 @@ hypothèse que l'énoncé formule ensuite (« on suppose que les ions se déplac
 **Rédaction.** Les cations, de densité particulaire $n$ et de charge $+e$, transportent une densité
 volumique de courant $\vec{\jmath_{c}} = n(+e)\vec{v}_{\ell}$. Avec la question 36 :
 
-$\vec{\jmath_{c}} = ne \frac{e}{\lambda}E\vec = \frac{ne^{2}}{\lambda} E\vec$
+$\vec{\jmath_{c}} = ne \frac{e}{\lambda}\vec{E} = \frac{ne^{2}}{\lambda} \vec{E}$
 
 $\square$
-**Commentaire du correcteur.** On reconnaît la loi d'Ohm locale $\vec{\jmath} = \gamma E\vec$ avec la conductivité
+**Commentaire du correcteur.** On reconnaît la loi d'Ohm locale $\vec{\jmath} = \gamma\vec{E}$ avec la conductivité
 cationique $\gamma_{c} = ne^{2}/\lambda$ : c'est cette identification qui servira aux questions 39 et 40, et il vaut la
 peine de l'écrire dès maintenant.
 
@@ -991,29 +1012,29 @@ peine de l'écrire dès maintenant.
 
 **Rédaction.** Pour un anion, de charge $-e$ et de même coefficient de frottement, la question 36
 donne la vitesse limite
-$\vec{v}_{\ell,a} = \frac{-e}{\lambda} E\vec,$
+$\vec{v}_{\ell,a} = \frac{-e}{\lambda} \vec{E},$
 
 opposée à celle des cations : les anions montent quand les cations descendent. La densité de courant
 associée vaut
-$\vec{\jmath}_{a} = n(-e)\vec{v}_{\ell,a} = n(-e) \times \frac{-e}{\lambda}E\vec = \frac{ne^{2}}{\lambda} E\vec = \vec{\jmath_{c}}.$
+$\vec{\jmath}_{a} = n(-e)\vec{v}_{\ell,a} = n(-e) \times \frac{-e}{\lambda}\vec{E} = \frac{ne^{2}}{\lambda} \vec{E} = \vec{\jmath_{c}}.$
 
 Les deux contributions sont donc identiques, et non opposées : charge et vitesse changent toutes
 deux de signe. En sommant :
-$\vec{\jmath} = \vec{\jmath}_{a} +\vec{\jmath_{c}} = 2 \frac{ne^{2}}{\lambda} E\vec$
+$\vec{\jmath} = \vec{\jmath}_{a} +\vec{\jmath_{c}} = 2 \frac{ne^{2}}{\lambda} \vec{E}$
 
 $\square$
 
 **Commentaire du correcteur.** C'est le point de physique de la question : deux porteurs de
-charges opposées se déplaçant en sens opposés produisent des courants de même sens. Écrire $\vec{\jmath} = \vec0$
+charges opposées se déplaçant en sens opposés produisent des courants de même sens. Écrire $\vec{\jmath} = \vec{0}$
 est l'erreur attendue. Le résultat s'interprète comme une loi d'Ohm locale de conductivité totale
-$\gamma = \gamma_{a} + \gamma_{c} = 2ne^{2}/\lambda$. Comme $E\vec$ est descendant ( $E(z) < 0$ selon $\vec{e}_{z}$), le courant l'est aussi : c'est
+$\gamma = \gamma_{a} + \gamma_{c} = 2ne^{2}/\lambda$. Comme $\vec{E}$ est descendant ( $E(z) < 0$ selon $\vec{e}_{z}$), le courant l'est aussi : c'est
 bien le « courant descendant de l'ionosphère vers la Terre par beau temps » annoncé en introduction.
 
 **Question 39**
 
 **Rédaction.** La question 38 montre que chaque famille d'ions obéit à la loi d'Ohm locale :
 
-$\vec{\jmath}_{a} = \gamma_{a}E\vec, \vec{\jmath_{c}} = \gamma_{c}E\vec,$ avec $\gamma_{a} = \gamma_{c} = \frac{ne^{2}}{\lambda}.$
+$\vec{\jmath}_{a} = \gamma_{a}\vec{E}, \vec{\jmath_{c}} = \gamma_{c}\vec{E},$ avec $\gamma_{a} = \gamma_{c} = \frac{ne^{2}}{\lambda}.$
 
 Les auteurs ont donc, à chaque altitude, multiplié la conductivité mesurée par la valeur du champ
 mesurée à la même altitude, toutes deux portées sur la figure 12a :
@@ -1021,14 +1042,16 @@ mesurée à la même altitude, toutes deux portées sur la figure 12a :
 $j_{a}(z) = \gamma_{a}(z)\vert E(z)\vert$ et $j_{c}(z) = \gamma_{c}(z)\vert E(z)\vert$
 
 Vérification sur deux altitudes (figure 12a, échelles logarithmiques, $\gamma$ en unités de $10^{-14} S \cdot m^{-1}$) :
-—— $zz == 310$ kkmm: : $\gamma\gamma_{a}^{a}\simeq\simeq84\cdot 1\cdot 100_{-13}^{-14}SS\cdot m\cdot m_{-1}^{-1}$ etet $\vert E\vert E\vert \vert\simeq\simeq255 VV \cdot\cdot mm_{-1}^{-1}$,, dd''ooùù $jj_{a}^{a} \simeq\simeq 22 \cdot\cdot 1100_{-12}^{-12} AA \cdot\cdot mm_{-2}^{-2}$.;
-
+— $z = 3$ km : $\gamma_{a} \simeq 8 \cdot 10^{-14} S \cdot m^{-1}$ et $\vert E\vert \simeq 25 V \cdot m^{-1}$, d'où $j_{a} \simeq 2 \cdot 10^{-12} A \cdot m^{-2}$ ;
+— $z = 10$ km : $\gamma_{a} \simeq 4 \cdot 10^{-13} S \cdot m^{-1}$ et $\vert E\vert \simeq 5 V \cdot m^{-1}$, d'où $j_{a} \simeq 2 \cdot 10^{-12} A \cdot m^{-2}$.
 On retrouve dans les deux cas la valeur de la figure 12b. $\square$
 
 **Commentaire du correcteur.** La question demande d'expliquer comment, donc de nommer la
 loi utilisée (loi d'Ohm locale) et de dire que le produit est fait altitude par altitude. La vérification
 chiffrée sur deux points n'est pas exigée mais elle est décisive : elle montre que $\gamma$ est multipliée par 5
-plqeuocainontudsrad $\vert E$ net $\vert$ laeqsufitigdturirvaeivse1ér2spbearsl''a5at,limgdnoeesspnothrètseruerqsuueenceloevnpesrreotrivdceua.ilte. $j$ Creesnte'esctonpsatsanutn—hacsa'ersdt :exeancrtéegmimenetsptoautiroqnunoaiirlees,
+quand $\vert E\vert$ est divisé par 5, de sorte que le produit $j$ reste constant — c'est exactement pourquoi les
+points de la figure 12b s'alignent sur une verticale. Ce n'est pas un hasard : en régime stationnaire,
+le courant qui traverse l'atmosphère se conserve.
 
 **Question 40**
 
@@ -1118,15 +1141,15 @@ est un pseudo-vecteur, il est donc orthogonal aux plans de symétrie de la distr
 L'ARQS, invoquée par l'énoncé, permet d'appliquer à chaque instant les résultats de la magnétostatique, le temps n'intervenant que comme un paramètre.
 **Rédaction.** Invariances. La distribution est un fil rectiligne infini d'axe $Oz$ parcouru par $i(t)$ :
 elle est invariante par translation le long de $Oz$ et par rotation autour de $Oz$. En coordonnées
-cylindriques, les composantes de $B\vec$ ne dépendent donc ni de $z$ ni de $\theta$ :
+cylindriques, les composantes de $\vec{B}$ ne dépendent donc ni de $z$ ni de $\theta$ :
 
-$B\vec = B\vec(d,t).$
+$\vec{B} = \vec{B}(d,t).$
 
 Symétries. Soit $\Pi$ le plan contenant le point $M$ et l'axe $Oz$, c'est-à-dire le plan $(M,\vec{e}_{r},\vec{e}_{z})$. Le courant
 est entièrement contenu dans $\Pi$ : c'est un plan de symétrie de la distribution de courants. Le champ
 magnétique étant un pseudo-vecteur, il est orthogonal en tout point de $\Pi$ à ce plan de symétrie.
-Donc $B\vec(M)$ est porté par $\vec{e}_{\theta}$ :
-$B\vec = B(d,t)\vec{e}_{\theta}$
+Donc $\vec{B}(M)$ est porté par $\vec{e}_{\theta}$ :
+$\vec{B} = B(d,t)\vec{e}_{\theta}$
 
 $\square$
 
@@ -1141,12 +1164,13 @@ l'échelle du dispositif).
 **Rédaction.** On applique le théorème d'Ampère, valable dans l'ARQS, au contour $\mathcal{C}$ circulaire
 de rayon $d$, centré sur le fil, contenu dans un plan perpendiculaire à $Oz$, orienté selon $+\vec{e}_{\theta}$ (le vecteur
 normal associé par la règle de la main droite est alors $+\vec{e}_{z}$, dans le sens du courant ascendant).
-D'après la question 44, $B\vec$ est tangent à $\mathcal{C}$ et de norme constante sur $\mathcal{C}$ :
+D'après la question 44, $\vec{B}$ est tangent à $\mathcal{C}$ et de norme constante sur $\mathcal{C}$ :
 
-$\oint_{\mathcal{C}} B\vec \cdot d\vec\ell = B(d,t) \times 2\pi d = \mu_{0} I_{enlacé} = \mu_{0} i(t),$
+$\oint_{\mathcal{C}}$
+$\vec{B} \cdot d\vec{\ell} = B(d,t) \times 2\pi d = \mu_{0} I_{enlacé} = \mu_{0} i(t),$
 
 d'où
-$B\vec = \frac{\mu_{0} i(t)}{2\pi d} \vec{e}_{\theta}$
+$\vec{B} = \frac{\mu_{0} i(t)}{2\pi d} \vec{e}_{\theta}$
 
 $\square$
 
@@ -1163,9 +1187,9 @@ $\alpha$, $d$) étant fixe. On calcule le flux, puis on applique la loi de Farad
 **Rédaction.** Le champ étant supposé uniforme sur la (petite) surface du détecteur, le flux à
 travers les $N$ spires vaut
 
-$\Phi(t) = N B\vec \cdot S\vec_{1} = N B(d,t)S_{1} cos\alpha = N S_{1} \frac{\mu_{0} i(t)}{2\pi d} cos\alpha,$
+$\Phi(t) = N \vec{B} \cdot \vec{S}_{1} = N B(d,t)S_{1} cos\alpha = N S_{1} \frac{\mu_{0} i(t)}{2\pi d} cos\alpha,$
 
-$\alpha$ étant l'angle entre $S\vec_{1}$ et $B\vec$ (porté par $\vec{e}_{\theta}$). La loi de Faraday-Lenz donne alors, $N$, $S_{1}$, $d$ et $\alpha$ étant
+$\alpha$ étant l'angle entre $\vec{S}_{1}$ et $\vec{B}$ (porté par $\vec{e}_{\theta}$). La loi de Faraday-Lenz donne alors, $N$, $S_{1}$, $d$ et $\alpha$ étant
 constants :
 $e_{1}(t) = -\frac{d\Phi}{dt} = -N S_{1} \frac{\mu_{0}}{2\pi d} cos\alpha \frac{di(t)}{dt}$
 
@@ -1191,8 +1215,8 @@ $\frac{1}{jC\omega}$
 $H_{A} = \frac{C}{R Z_{C}}\frac{Z}{+} = = \frac{1}{1 + jRC\omega}.$
 $R + \frac{1}{jC\omega}$
 
-Adasnysm $R$ ptoettiq $v$ ue $=$ me $v$ nt(:gàainba $1$ s)se; fàréhqauuetnecefr$,_{\frac{Z}{éq}}u_{C}$ en $\rightarrow$ ce $\infty$, $Z$, au $\rightarrow$ cun $0$,coleurcaonntdnenescaitrecuurle,coauurctu-ncierctueintseiolna nsoerctiheuteet
-$s e C$
+Asymptotiquement : à basse fréquence$,_{\frac{Z}{éq}^{C}} \rightarrow \infty$, aucun courant ne circule, aucune tension ne chute
+dans $R$ et $v_{s} = v_{e}$ (gain $1$); à haute fr uence, $Z_{C} \rightarrow 0$, le condensateur court-circuite la sortie et
 $v_{s} \rightarrow 0$. C'est un passe-bas.
 
 Filtre $B$ (condensateur en série, résistance en dérivation, sortie aux bornes de $R$) :
@@ -1200,11 +1224,11 @@ Filtre $B$ (condensateur en série, résistance en dérivation, sortie aux borne
 $H_{B} = \frac{R}{R +} = \frac{jRC\omega}{1 + jRC\omega}.$
 $\frac{1}{jC\omega}$
 
-Àcombamsseeufrnéqfiuleentce $v$ le $\rightarrow$ co $v$ nd.eCns'eastteuurnbploaqssuee-hleaucot.urant continu, $v_{s} \rightarrow 0$; à haute fréquence il se comporte
-$s e$
+À basse fréquence le condensateur bloque le courant continu, $v_{s} \rightarrow 0$; à haute fréquence il se comporte
+comme un fil et $v_{s} \rightarrow v_{e}$. C'est un passe-haut.
 
-$\omega \rightarrow$ C $\infty$ om:me $\vert H_{1}\vert \rightarrow 1$ en $\omega \rightarrow 0$ et $\rightarrow 0$ en $\omega \rightarrow \infty$, tandis que $\vert H_{2}\vert \rightarrow 0$ en $\omega \rightarrow 0$ et $\rightarrow 1$ en
-
+Comme $\vert H_{1}\vert \rightarrow 1$ en $\omega \rightarrow 0$ et $\rightarrow 0$ en $\omega \rightarrow \infty$, tandis que $\vert H_{2}\vert \rightarrow 0$ en $\omega \rightarrow 0$ et $\rightarrow 1$ en
+$\omega \rightarrow \infty$ :
 $H_{1} = \frac{1}{1 + jRC\omega} \leftarrow\rightarrow$ filtre $A ; H_{2} = \frac{jRC\omega}{1 + jRC\omega} \leftarrow\rightarrow$ filtre $B$
 
 $\square$
@@ -1232,9 +1256,8 @@ $H = \frac{1}{jK\omega}$ (l'intégration divise par $j\omega$).
 Or, pour $RC\omega \gg 1$,
 $H_{1} = \frac{1}{1 + jRC\omega} R_{C}\simeq_{\omega\gg1} \frac{1}{jRC\omega},$
 
-tdaénridviastequure, $\frac{H}{H}_{2} \simeq\rightarrow j1RC$ (le $\omega$)fi.ltre $B$ est alors un simple suiveur; c'est en basse fréquence qu'il devient
-
-$2$
+tandis que $\frac{H}{H}_{2} \rightarrow 1$ (le filtre $B$ est alors un simple suiveur; c'est en basse fréquence qu'il devient
+dérivateur, $2 \simeq jRC\omega$).
 
 Le filtre $A ($ passe-bas$, H_{1})$ est intégrateur pour $\omega \gg \frac{1}{RC},$ c'est-à-dire $f \gg f_{c} = \frac{1}{2\pi RC}$
 
@@ -1263,19 +1286,19 @@ $tan\alpha = \frac{e_{2}}{e_{1}} \simeq \frac{2,1}{2,3} \simeq 0,9 =\Rightarrow 
 
 (l'incertitude de lecture, de l'ordre de $0,1$ V sur chaque amplitude, se traduit par quelques degrés
 sur $\alpha$).
-Direction du champ. Par définition, $\alpha$ est l'angle entre le vecteur surface $S\vec_{1}$ de la première bobine
-— dont l'orientation dans le repère du sol est connue, le détecteur étant fixe — et le champ $B\vec$ :
+Direction du champ. Par définition, $\alpha$ est l'angle entre le vecteur surface $\vec{S}_{1}$ de la première bobine
+— dont l'orientation dans le repère du sol est connue, le détecteur étant fixe — et le champ $\vec{B}$ :
 
-$B\vec$ est dans le plan $(S\vec_{1},S\vec_{2})$ et fait un angle $\alpha \simeq 42^{\circ}$ avec $S\vec_{1}$
+$\vec{B}$ est dans le plan $(\vec{S}_{1},\vec{S}_{2})$ et fait un angle $\alpha \simeq 42^{\circ}$ avec $\vec{S}_{1}$
 
-c'est-à-dire, à quelques degrés près, la bissectrice des deux bobines. Comme $B\vec$ est porté par $\vec{e}_{\theta}$
-(question 44), la direction de l'éclair, portée par $\vec{e}_{r}$, est perpendiculaire à $B\vec$ : le détecteur fournit
+c'est-à-dire, à quelques degrés près, la bissectrice des deux bobines. Comme $\vec{B}$ est porté par $\vec{e}_{\theta}$
+(question 44), la direction de l'éclair, portée par $\vec{e}_{r}$, est perpendiculaire à $\vec{B}$ : le détecteur fournit
 ainsi l'azimut de l'éclair, à $180^{\circ}$ près. $\square$
 
 **Commentaire du correcteur.** Le rapport $e_{2}/e_{1}$ est indépendant de $d$ et de $di/dt$ : c'est
 précisément ce qui rend la mesure de direction possible, et c'est cette remarque qui prépare la
 question 50. Deux erreurs à éviter : conclure $\alpha = 45^{\circ}$ exactement sans relever les amplitudes (les
-deux courbes ne sont pas confondues, $e_{1} > e_{2}$), et confondre la direction de $B\vec$ avec celle de l'éclair
+deux courbes ne sont pas confondues, $e_{1} > e_{2}$), et confondre la direction de $\vec{B}$ avec celle de l'éclair
 — elles sont perpendiculaires.
 
 **Question 50**
@@ -1310,9 +1333,9 @@ Deux réserves pratiques : la construction est dégénérée si l'éclair est si
 les deux détecteurs (les deux droites sont alors confondues), et la précision est d'autant plus mauvaise que l'intersection est rasante. C'est pourquoi les réseaux réels en utilisent un troisième (voire
 davantage), qui lève l'ambiguïté et réduit l'incertitude. $\square$
 
-$\vec{e}_{\theta} \Vert B\vec$
+$\vec{e}_{\theta} \Vert \vec{B}$
 éclair
-$S\vec_{2} S\vec1$
+$\vec{S}_{2} \vec{S}1$
 $\alpha$
 
 $\vec{e}_{r}$
@@ -1321,7 +1344,7 @@ $\circ D_{1} D_{2}$
 (a) repère du détecteur, $\alpha \simeq 42$ (b) triangulation : 2 droites, 1 point
 
 **Figure 7** – À gauche : orientation relative des bobines et du champ au niveau du détecteur (question
-49); l'éclair est vu dans la direction $\vec{e}_{r}$, perpendiculaire à $B\vec$. À droite : deux détecteurs fournissent
+49); l'éclair est vu dans la direction $\vec{e}_{r}$, perpendiculaire à $\vec{B}$. À droite : deux détecteurs fournissent
 deux droites de visée dont l'intersection localise le point d'impact (question 51).
 
 **Commentaire du correcteur.** L'énoncé suggère une figure : elle vaut mieux qu'un paragraphe.

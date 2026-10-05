@@ -58,16 +58,17 @@ proportions (loin devant tout autre constituant) importe plus que la troisième 
 **Rédaction.** La loi de gravitation universelle donne, pour le point $P$ de masse $m$ situé à la
 distance $r$ du centre $O$ de la Terre :
 
-$F\vec = -\frac{GM_{T}m}{r^{2}} \vec{e}_{r}$
+$\vec{F} = -\frac{GM_{T}m}{r^{2}} \vec{e}_{r}$
 
 force centrale, attractive, dirigée de $P$ vers $O$. Elle dérive de l'énergie potentielle $E_{p}(r)$ telle que
-$F\vec = --g-ra\rightarrow dE_{p}$, soit $\frac{dE_{p}}{dr} = \frac{GM_{T}m}{r^{2}}$, d'où $E_{p}(r) = -\frac{GM_{T}m}{r} +$ cste. La condition $E_{p}(r \rightarrow \infty) = 0$
+$--\rightarrow$
+$\vec{F} = -gradE_{p}$, soit $\frac{dE_{p}}{dr} = \frac{GM_{T}m}{r^{2}}$, d'où $E_{p}(r) = -\frac{GM_{T}m}{r} +$ cste. La condition $E_{p}(r \rightarrow \infty) = 0$
 
 impose la constante nulle :
 $E_{p}(r) = -\frac{GM_{T}m}{r}$
 
 $\square$
-**Commentaire du correcteur.** Piège classique : oublier le signe $-$ dans $F\vec$ (force attractive) ou
+**Commentaire du correcteur.** Piège classique : oublier le signe $-$ dans $\vec{F}$ (force attractive) ou
 dans $E_{p}$ (qui doit tendre vers $0^{-}$ en croissant avec $r$, jamais vers $0^{+}$).
 
 **Question 3**
@@ -76,7 +77,7 @@ dans $E_{p}$ (qui doit tendre vers $0^{-}$ en croissant avec $r$, jamais vers $0
 
 $E_{m} = \frac{1}{2}mv^{2} - \frac{GM_{T}m}{r}$
 
-Le point $P$ n'est soumis qu'à la force gravitationnelle $F\vec$, qui est conservative (elle dérive
+Le point $P$ n'est soumis qu'à la force gravitationnelle $\vec{F}$, qui est conservative (elle dérive
 de $E_{p}$) : dans le référentiel géocentrique galiléen, le théorème de l'énergie mécanique donne
 $\frac{dE_{m}}{dt} = \mathcal{P}($ forces non conservatives$) = 0$. L'énergie mécanique se conserve donc au cours du
 
@@ -88,38 +89,41 @@ comme un postulat.
 **Question 4**
 
 **Stratégie.** La force étant centrale (dirigée selon $\vec{e}_{r}$), son moment par rapport à $O$ est nul : le
-moment cinétique $L\vec_{O}$ se conserve, ce qui donne à la fois la planéité et la constante $C$.
+moment cinétique $\vec{L}_{O}$ se conserve, ce qui donne à la fois la planéité et la constante $C$.
 
-**Rédaction.** Le moment de $F\vec$ en $O$ vaut $-\mathcal{M}\rightarrow_{O}(F\vec) = -O-\rightarrow P \wedge F\vec = r\vec{e}_{r} \wedge\bigl(-\frac{GM_{T}m}{r^{2}}\vec{e}_{r}\bigr) = \vec0$ (produit
+$-\rightarrow --\rightarrow \bigl( \bigr)$
+**Rédaction.** Le moment de $\vec{F}$ en $O$ vaut $\mathcal{M}_{O}(\vec{F}) = OP \wedge\vec{F} = r\vec{e}_{r} \wedge -\frac{GM_{T}m}{r^{2}}\vec{e}_{r} = \vec{0}$ (produit
 
-vectoriel d'un vect$-$ e$-\rightarrow$ ur par lui-même). Le théorème du moment cinétique en $O$, $\frac{dL\vec_{O}}{dt} = -\mathcal{M}\rightarrow_{O}(F\vec)$,
+vectoriel d'un vecteur par lui-même). Le théorème du moment cinétique en $O$, $\frac{dL\vec_{O}}{dt} = \mathcal{M}_{O}(\vec{F})$,
+$-\rightarrow$
 
-donne alors $L\vec_{O} = OP \wedge m\vec{v} =$ constante (vecteur fixe).
-le pOoirnt$-O-\rightarrow PP$ r $\cdot$ e $L\vec s_{O}$ te $=$ do$-O$ n$-\rightarrow$ c $P$ t $\cdot$ o $($ u$-O-$ j $\rightarrow$ o $P$ ur $\wedge$ s $m$ da $\vec{v}$ n$)$ s $=$ le $0$ pàlatnoufitxeinpsatassnatn(tpproadru $O$ it emtioxrttehàogdoenuaxl vàe $L\vec$ cteu. rLseidmeonutivqeumese)nt:
-
-$O$
+$--\rightarrow$
+donne alors $\vec{L}_{O} = OP \wedge m\vec{v} =$ constante (vecteur fixe).
+$--\rightarrow --\rightarrow --\rightarrow$
+Or $OP \cdot \vec{L}_{O} = OP \cdot (OP \wedge m\vec{v}) = 0$ à tout instant (produit mixte à deux vecteurs identiques) :
+le point $P$ reste donc toujours dans le plan fixe passant par $O$ et orthogonal à $\vec{L}_{O}$. Le mouvement
 est plan.
-Dans ce plan, en coordonnées polaires $(r,\theta)$ de centre $O$, $\vec{v} = r\dot\vec{e}_{r} + r\dot{\theta}\vec{e}_{\theta}$, donc $L\vec_{O} = mr\vec{e}_{r} \wedge$
-$(r\dot\vec{e}_{r} + r\dot{\theta}\vec{e}_{\theta}) = mr^{2}\dot{\theta}\vec{e}_{z}$ (avec $\vec{e}_{z} = \vec{e}_{r} \wedge \vec{e}_{\theta}$). Puisque $L\vec_{O}$ est constant, sa norme l'est aussi :
+Dans ce plan, en coordonnées polaires $(r,\theta)$ de centre $O$, $\vec{v} = \dot{r}\vec{e}_{r} + r\dot{\theta}\vec{e}_{\theta}$, donc $\vec{L}_{O} = mr\vec{e}_{r} \wedge$
+$(\dot{r}\vec{e}_{r} + r\dot{\theta}\vec{e}_{\theta}) = mr^{2}\dot{\theta}\vec{e}_{z}$ (avec $\vec{e}_{z} = \vec{e}_{r} \wedge \vec{e}_{\theta}$). Puisque $\vec{L}_{O}$ est constant, sa norme l'est aussi :
 
 $r^{2}\dot{\theta} = C =$ constante
 
 $\square$
 
 **Commentaire du correcteur.** C'est l'analogue de la loi des aires de Kepler. Bien distinguer
-les deux conséquences de $L\vec_{O}$ constant : la direction fixe donne la planéité, la norme fixe donne
+les deux conséquences de $\vec{L}_{O}$ constant : la direction fixe donne la planéité, la norme fixe donne
 la constante $C$ — une rédaction qui saute l'argument du produit mixte nul perd la moitié de la
 démonstration.
 
 **Question 5**
 
-**Rédaction.** Avec $\vec{v} = r\dot\vec{e}_{r} + r\dot{\theta}\vec{e}_{\theta}$, $v^{2} = r\dot^{2} + r^{2}\dot{\theta}^{2}$, donc
+**Rédaction.** Avec $\vec{v} = \dot{r}\vec{e}_{r} + r\dot{\theta}\vec{e}_{\theta}$, $v^{2} = \dot{r}^{2} + r^{2}\dot{\theta}^{2}$, donc
 
-$E_{m} = \frac{1}{2}mr\dot^{2} + \frac{1}{2}mr^{2}\dot{\theta}^{2} - \frac{GM_{T}m}{r}.$
+$E_{m} = \frac{1}{2}m\dot{r}^{2} + \frac{1}{2}mr^{2}\dot{\theta}^{2} - \frac{GM_{T}m}{r}.$
 
 D'après la question précédente, $r^{2}\dot{\theta} = C$, donc $r^{2}\dot{\theta}^{2} = C^{2}/r^{2}$ :
 
-$E_{m} = \frac{1}{2}mr\dot^{2} + \frac{mC^{2}}{2r^{2}} - \frac{GM_{T}m}{r}, E_{p,eff}(r) = \frac{mC^{2}}{2r^{2}} - \frac{GM_{T}m}{r}$
+$E_{m} = \frac{1}{2}m\dot{r}^{2} + \frac{mC^{2}}{2r^{2}} - \frac{GM_{T}m}{r}, E_{p,eff}(r) = \frac{mC^{2}}{2r^{2}} - \frac{GM_{T}m}{r}$
 
 $\{ E_{p,}\}_{e}\{_{ff(r)} \}$
 
@@ -133,9 +137,9 @@ $r$, formellement identique à un problème rectiligne.
 
 **Stratégie.** Étudier les limites de $E_{p,eff}$ en $0$ et en $+\infty$, chercher son minimum, puis lire la condition d'échappement sur le graphe comme une comparaison entre $E_{m}$ (horizontale) et l'asymptote de
 $E_{p,eff}$.
-(taertmt **R** rae **é** ce **d** tni **a** f, **c** $1$ **t** e$/$ **i** n $ro_{2}$ **n** $1$)$/$**.**: $r$ Q $E$)u:an $E$ d $(_{p}r_{,e}r)_{ff}\rightarrow\rightarrow(r)00\rightarrow_{-}^{+}$., l $+$ e $\infty$ ter.mQeu $m$ an $Cd^{2}/r(2\rightarrow r^{2})+$ ( $\infty$ ré,pucl'seisft, el'nin $1$ v$/$ e $rr^{2}$ se) d(olemtienremlee teenrm $1$ e$/r-$ d $G$ o $Mm^{T}$ in $m$ e$/$ l $r$ e
-
-$p,$ `eff`
+**Rédaction.** Quand $r \rightarrow 0^{+}$, le terme $mC^{2}/(2r^{2})$ (répulsif, en $1/r^{2}$) domine le terme $-GM_{T}m/r$
+(attractif, en $1/r$) : $E_{p,eff}(r) \rightarrow +\infty$. Quand $r \rightarrow +\infty$, c'est l'inverse (le terme en $1/r$ domine le
+terme en $1/r^{2}$) : $E_{p,eff}(r) \rightarrow 0^{-}$.
 La dérivée $E_{p,eff}^{\prime}(r) = -mC^{2}/r^{3} + GM_{T}m/r^{2}$ s'annule en $r_{0} = C^{2}/(GM_{T})$, seul extremum,
 $2$
 négatif avant, positif après : c'est un minimum, de valeur $E_{p,eff}(r_{0}) = -\frac{m(GM_{T})}{2C^{2}} < 0$. La fonction
@@ -155,8 +159,8 @@ $E_{p,eff}(r_{0})$
 **Figure 1** – Allure de l'énergie potentielle effective $E_{p,eff}(r)$ : minimum négatif en $r_{0}$, asymptote
 horizontale $0$ à l'infini.
 
-Le mouvement radial équivaut à celui d'un point fictif d'énergie $\frac{1}{2}mr\dot^{2} + E_{p,eff}(r) = E_{m}$ dans
-ce puits effectif : $r\dot^{2} \geqslant 0$ impose $E_{m} \geqslant E_{p,eff}(r)$ pour tout $r$ atteint. Si $E_{m} < 0$, le point $P$ reste
+Le mouvement radial équivaut à celui d'un point fictif d'énergie $\frac{1}{2}m\dot{r}^{2} + E_{p,eff}(r) = E_{m}$ dans
+ce puits effectif : $\dot{r}^{2} \geqslant 0$ impose $E_{m} \geqslant E_{p,eff}(r)$ pour tout $r$ atteint. Si $E_{m} < 0$, le point $P$ reste
 confiné entre deux valeurs de $r$ où $E_{p,eff}(r) = E_{m}$ (état lié). Si $E_{m} \geqslant 0$, la droite horizontale $E_{m}$
 reste au-dessus de l'asymptote $0^{-}$ pour tout $r$ au-delà du premier point de rebroussement : $r$ peut
 croître indéfiniment, $P$ s'échappe à l'infini.
@@ -256,11 +260,12 @@ inutile d'en développer davantage.
 
 **Question 12**
 
-vnoolnu **R** mn **é** uiq **d** l,u **a** le **c** a **t** d **i** loi **o** si **n** sid**.** p'UéOenhpmcaornlodecffuaeclette $\vec{\jmath}$ Juor $=$ upl $\sigma$ ear $E\vec\vec{\jmath}$ fa $\cdot$ ii $E$ mt $\vec$ ap $=$ ousne $\sigma$ er $E$ ac $i_{2}$ otniundnfiuenctideievn:itscéi'te $\sigma$ éstd $\rightarrow$ eph $\infty$ cyos.uirqSauineltemicenhnfiatnmiienp,aédclcoeencptctraiuqbnuleeep( $E\vec$ lu'éiysnseéartngaciieet
-
+**Rédaction.** Un conducteur parfait a une conductivité $\sigma \rightarrow \infty$. Si le champ électrique $\vec{E}$ y était
+non nul, la loi d'Ohm locale $\vec{\jmath} = \sigma\vec{E}$ imposerait une densité de courant infinie, donc une puissance
+volumique dissipée par effet Joule $\vec{\jmath} \cdot \vec{E} = \sigma E^{2}$ infinie : c'est physiquement inacceptable (l'énergie
 dissipée resterait finie en temps fini). La seule possibilité compatible avec une énergie finie est
 
-$E\vec = \vec0$ à l'intérieur d'un conducteur parfait
+$\vec{E} = \vec{0}$ à l'intérieur d'un conducteur parfait
 
 $\square$
 
@@ -269,22 +274,26 @@ celui-ci (dissipation Joule infinie); un simple « c'est le cas d'un conducteur 
 
 **Question 13**
 
-**Stratégie.** Combiner les deux équations de Maxwell qui font intervenir $E\vec$ sans charge ni courant
+**Stratégie.** Combiner les deux équations de Maxwell qui font intervenir $\vec{E}$ sans charge ni courant
 (Maxwell-Faraday et Maxwell-Ampère), à l'aide de l'identité vectorielle fournie.
 **Rédaction.** En l'absence de charges et de courants, les équations de Maxwell donnent
 
-$-r\rightarrow otE\vec = -\frac{\partial B\vec}{\partial t}, -r\rightarrow otB\vec = \mu_{0}\epsilon_{0}\frac{\partial E\vec}{\partial t}, div E\vec = 0.$
+$rot\vec{E} = -\frac{\partial B\vec}{\partial t}, rot\vec{B} = \mu_{0}\epsilon_{0}\frac{\partial E\vec}{\partial t}, div \vec{E} = 0.$
+$-\rightarrow -\rightarrow$
 
 En prenant le rotationnel de la première équation :
 
-$-r\rightarrow ot\bigl(-r\rightarrow otE\vec\bigr) = -\frac{\partial}{\partial t}-r\rightarrow otB\vec = -\mu_{0}\epsilon_{0}\frac{\partial^{2}E\vec}{\partial t^{2}}.$
+$rot rot\vec{E} = -\frac{\partial}{\partial t}rot\vec{B} = -\mu_{0}\epsilon_{0}\frac{\partial^{2}E\vec}{\partial t^{2}}.$
+$-\rightarrow\bigl(-\rightarrow \bigr) -\rightarrow$
 
-OD'rolù'i,deenntpitoésavnetct $c$ or $=$ ie $1$ ll$/$ e $\surd$ d $\mu$ on $\epsilon$ née: s'écrit $-r\rightarrow ot(-r\rightarrow otE\vec) = -g-ra\rightarrow d(divE\vec) - \Delta E\vec = -\Delta E\vec$ (puisque $div E\vec = 0$).
+$-\rightarrow -\rightarrow --\rightarrow$
+Or l'identité vectorielle donnée s'écrit $rot(rot\vec{E}) = grad(div\vec{E}) - \Delta\vec{E} = -\Delta\vec{E}$ (puisque $div \vec{E} = 0$).
+$\surd$
+D'où, en posant $c = 1/ \mu_{0}\epsilon_{0}$ :
+$\Delta\vec{E} - \frac{1}{c^{2}} \frac{\partial^{2}E\vec}{\partial t^{2}} = \vec{0}$
 
-$0 0$
-$\Delta E\vec - \frac{1}{c^{2}} \frac{\partial^{2}E\vec}{\partial t^{2}} = \vec0$
-
-P $\partial_{2}$ o $E$ u $\vec$ r$/\partial E\vec t(_{2}x=,t)-=\omega_{2}ff\left(xx\right)ssiinn\left(\omega\omega tt\right)\vec{u}$, d('oonùd,eanperèdséspimenpdlaifinctaqtiuoendpea $x$ r) $s$, $in$ le $(\omega$ la $t$ p$)$ l:acien se réduit à $f^{\prime\prime}(x)sin(\omega t)$ et
+Pour $\vec{E}(x,t) = f\left(x\right)sin\left(\omega t\right)\vec{u}$ (onde ne dépendant que de $x$), le laplacien se réduit à $f^{\prime\prime}(x)sin(\omega t)$ et
+$\partial^{2}\vec{E}/\partial t^{2} = -\omega^{2}f x sin \omega t$ , d'où, après simplification par $sin(\omega t)$ :
 
 $f^{\prime\prime}(x) + \frac{\omega^{2}}{c^{2}}f(x) = 0$
 
@@ -299,7 +308,8 @@ l'identité fournie qui permet l'étape clé (élimination du double rotationnel
 **Rédaction.** La solution générale de $f^{\prime\prime} + k^{2}f = 0$ (avec $k = \omega/c$) est $f(x) = Acos(kx) +$
 $B sin(kx)$. La continuité de $E$ et la nullité du champ dans les miroirs parfaits (question 12) imposent
 $f(0) = 0$ et $f(L) = 0$ :
-—— $ff\left(L0\right)==00\Rightarrow\Rightarrow AB=sin0($; $kL) = 0 \Rightarrow kL = n\pi, n \in \mathbb{N}^{\ast}$ (le cas $B = 0$ est exclu, sinon $f \equiv 0$).
+— $f\left(0\right)= 0 \Rightarrow A = 0$;
+— $f L = 0 \Rightarrow B sin(kL) = 0 \Rightarrow kL = n\pi, n \in \mathbb{N}^{\ast}$ (le cas $B = 0$ est exclu, sinon $f \equiv 0$).
 
 D'où $k_{n} = n\pi/L$, $\omega_{n} = ck_{n}$, et
 $\nu_{n} = \frac{\omega_{n}}{2\pi} = \frac{nc}{2L}$
@@ -362,15 +372,15 @@ parcouru deux fois.
 
 **Question 17**
 
-**Stratégie.** $\lambda$ s'exprimant comme un produit/quotient de $V_{0}$, $\tau\bar$ et $k$, les incertitudes relatives
+**Stratégie.** $\lambda$ s'exprimant comme un produit/quotient de $V_{0}$, $\bar{\tau}$ et $k$, les incertitudes relatives
 s'ajoutent en quadrature.
-**Rédaction.** Avec $\lambda = 2V_{0}\tau\bar/k$, la loi de propagation des incertitudes (variables indépendantes)
+**Rédaction.** Avec $\lambda = 2V_{0}\bar{\tau}/k$, la loi de propagation des incertitudes (variables indépendantes)
 donne
 $\sqrt{\bigl( \bigr)^{2} \bigl( \bigr)^{2} \bigl( \bigr)^{2}}$
 $u(\lambda) = \lambda \frac{u(V_{0})}{V_{0}} + \frac{u(\tau\bar)}{\tau\bar} + \frac{u(k)}{k}$
 
 $\sqrt{n} \sqrt{20}$
-avec $u(\tau\bar) = s_{\tau}/ = 1,9/ \approx 0,42$ s. Numériquement,
+avec $u(\bar{\tau}) = s_{\tau}/ = 1,9/ \approx 0,42$ s. Numériquement,
 
 $\frac{u(V_{0})}{V_{0}} \approx 1,5 \cdot 10^{-3}, \frac{u(\tau\bar)}{\tau\bar} \approx 8,9 \cdot 10^{-3}, \frac{u(k)}{k} = 10^{-2},$
 
@@ -393,7 +403,8 @@ $\square$
 **Rédaction.** Pour une radiation unique de longueur d'onde $\lambda_{i} = c/\nu_{i}$, l'intensité au centre s'écrit
 $I_{i}(\delta) \propto 1 + cos(2\pi\delta/\lambda_{i})$. Avec les deux modes d'intensités égales, l'intensité totale est
 
-$I(\delta) \propto 2 + cos\bigl(\frac{2\pi\delta\nu_{1}}{c}\bigr) + cos\bigl(\frac{2\pi\delta\nu_{2}}{c}\bigr) = 2 + 2cos\bigl(\frac{\pi\delta(\nu_{1} + \nu_{2})}{c}\bigr)cos\bigl(\frac{\pi\delta ISL}{c}\bigr),$
+$\bigl( \bigr) \bigl( \bigr) \bigl( \bigr) \bigl( \bigr)$
+$I(\delta) \propto 2 + cos \frac{2\pi\delta\nu_{1}}{c} + cos \frac{2\pi\delta\nu_{2}}{c} = 2 + 2cos \frac{\pi\delta(\nu_{1} + \nu_{2})}{c} cos \frac{\pi\delta ISL}{c} ,$
 
 en posant $\nu_{2} - \nu_{1} = ISL$. Le facteur rapide (fréquence moyenne) porte les franges; le facteur
 lent $cos(\pi\delta ISL/c)$ est l'enveloppe qui module leur contraste. Le premier brouillage (annulation du
@@ -430,7 +441,7 @@ millimètre.
 **Question 20**
 
 **Rédaction.** Le principe fondamental de la dynamique appliqué à l'ion dans le référentiel galiléen
-donne $m\frac{d\vec v}{dt} = e\vec{v} \wedge B\vec$, avec $B\vec = B\vec{e}_{z}$. En projection :
+donne $m\frac{d\vec v}{dt} = e\vec{v} \wedge \vec{B}$, avec $\vec{B} = B\vec{e}_{z}$. En projection :
 
 $\frac{dv_{x}}{dt} = \frac{eB}{m}v_{y}, \frac{dv_{y}}{dt} = -\frac{eB}{m}v_{x}, \frac{dv_{z}}{dt} = 0.$
 
@@ -441,13 +452,14 @@ la trajectoire de l'ion reste dans le plan $(O,\vec{e}_{x},\vec{e}_{y})$
 $\square$
 
 **Commentaire du correcteur.** Il faut bien projeter les trois équations avant de conclure sur
-$v_{z}$ : c'est la seule composante non couplée aux deux autres, ce qui est spécifique à un champ $B\vec$ selon
+$v_{z}$ : c'est la seule composante non couplée aux deux autres, ce qui est spécifique à un champ $\vec{B}$ selon
 $\vec{e}_{z}$.
 
 **Question 21**
 
-**Rédaction.** La force de Lorentz magnétique $e\vec{v} \wedge B\vec$ est à tout instant or $\bigl($ thogona $\bigr)$ le à $\vec{v}$ : sa
-puissance $\mathcal{P} = e(\vec{v}\wedge B\vec)\cdot\vec{v} = 0$. Le théorème de l'énergie cinétique donne alors $\frac{d}{dt} \frac{1}{2}mv^{2} = \mathcal{P} = 0$,
+**Rédaction.** La force de Lorentz magnétique $e\vec{v} \wedge \vec{B}$ est à tout instant orthogonale à $\vec{v}$ : sa
+$\bigl( 2\bigr)$
+puissance $\mathcal{P} = e(\vec{v}\wedge\vec{B})\cdot\vec{v} = 0$. Le théorème de l'énergie cinétique donne alors $\frac{d}{dt} \frac{1}{2}mv = \mathcal{P} = 0$,
 
 donc $\Vert\vec{v}\Vert = v_{0}$ constante :
 
@@ -455,13 +467,13 @@ le mouvement est uniforme (vitesse de norme constante $v_{0}$)
 
 D'après le repère de la figure 2 (axe $\vec{e}_{z}$ sortant du plan de la figure vers l'observateur), et puisque
 l'ion doit s'incurver de $\vec{e}_{x}$ vers $-\vec{e}_{y}$ (du point $O$ vers le détecteur, situé en dessous), la force initiale
-doit valoir $F\vec(0) = -ev_{0}B\vec{e}_{y}$ : or $F\vec(0) = ev_{0}\vec{e}_{x} \wedge B\vec = ev_{0}B (\vec{e}_{x} \wedge\vec{e}_{z}) = -ev_{0}B\vec{e}_{y}$ (car $\vec{e}_{x} \wedge\vec{e}_{z} = -\vec{e}_{y}$)
+doit valoir $\vec{F}(0) = -ev_{0}B\vec{e}_{y}$ : or $\vec{F}(0) = ev_{0}\vec{e}_{x} \wedge\vec{B} = ev_{0}B (\vec{e}_{x} \wedge\vec{e}_{z}) = -ev_{0}B\vec{e}_{y}$ (car $\vec{e}_{x} \wedge\vec{e}_{z} = -\vec{e}_{y}$)
 est bien orienté selon $-\vec{e}_{y}$ dès que $B > 0$ :
 
-$B\vec$ est dirigé selon $+ \vec{e}_{z}$ (sortant du plan de la figure)
+$\vec{B}$ est dirigé selon $+ \vec{e}_{z}$ (sortant du plan de la figure)
 
 $\square$
-**Commentaire du correcteur.** Le sens de $B\vec$ n'est pas donné a priori par l'énoncé (seule la
+**Commentaire du correcteur.** Le sens de $\vec{B}$ n'est pas donné a priori par l'énoncé (seule la
 norme $B$ l'est) : il faut le déterminer par cohérence avec le sens de courbure dessiné sur la figure 2,
 ce que l'énoncé demande explicitement.
 
@@ -528,7 +540,8 @@ question suivante.
 
 **Rédaction.** Calculons $x(t)^{2} + \bigl(y(t) + v_{0}/\omega\bigr)^{2}$ :
 
-$x^{2} + \Bigl(y + \frac{v_{0}}{\omega}\Bigr)^{2} = \frac{v_{0}}{\omega^{2}}^{2} sin^{2}(\omega t) + \frac{v_{0}}{\omega^{2}}^{2} cos^{2}(\omega t) = \frac{v_{0}}{\omega^{2}}^{2} =$ constante$.$
+$2 \Bigl( \Bigr)^{2} 2 2 2 2 2$
+$x + y + \frac{v_{0}}{\omega} = \frac{v_{0}}{\omega^{2}} sin (\omega t) + \frac{v_{0}}{\omega^{2}} cos (\omega t) = \frac{v_{0}}{\omega^{2}} =$ constante$.$
 
 La trajectoire est donc le cercle de centre $\Omega = (0,-v_{0}/\omega)$ et de rayon $R = v_{0}/\omega$. Avec $\omega = eB/m$ :
 
@@ -541,12 +554,12 @@ de la trajectoire (celui où l'ion entre dans le champ), pas son centre.
 
 $\vec{e}^{y} O \vec{v}_{0}$
 $\vec{e}_{x}$
-$B\vec$ (sortant)
+$\vec{B}$ (sortant)
 $R$
 
 $\Omega(0,-R)$
 
-**Figure 3** – Trajectoire circulaire de l'ion dans le champ $B\vec = B\vec{e}_{z}$ : centre en $(0,-R)$, rayon
+**Figure 3** – Trajectoire circulaire de l'ion dans le champ $\vec{B} = B\vec{e}_{z}$ : centre en $(0,-R)$, rayon
 $R = mv_{0}/(eB)$.
 
 **Question 27**
@@ -609,22 +622,28 @@ a priori, et cette question le confirme a posteriori.
 
 **Question 30**
 
-**Rédaction.** Pour la sphère de rayon $r$ : $V_{0} = \frac{4}{3}\pi r^{3}$ donc $r = \bigl(\frac{3V_{0}}{4\pi}\bigr)^{1/3}$, et $S_{s} = 4\pi r^{2} =$
+$3 \bigl( \bigr)^{1/3} 2$
+**Rédaction.** Pour la sphère de rayon $r$ : $V_{0} = \frac{4}{3}\pi r$ donc $r = \frac{3V_{0}}{4\pi}$ , et $S_{s} = 4\pi r =$
 
-$4\pi \bigl(\frac{3V_{0}}{4\pi}\bigr)^{2/3}$. Pour le cube d'arête $a$ : $V_{0} = a^{3}$ donc $a = V_{0}^{1/3}$, et $S_{c} = 6a^{2} = 6V_{0}^{2/3}$. Le rapport (à
+$\bigl( \bigr)^{2/3} 3 1_{/3} 2 2_{/3}$
+$4\pi \frac{3V_{0}}{4\pi}$ . Pour le cube d'arête $a$ : $V_{0} = a$ donc $a = V_{0}$ , et $S_{c} = 6a = 6V_{0}$ . Le rapport (à
 
 $2/3$
 $V_{0}$ fixé, les puissances de $V_{0}$ se simplifient) :
 
-$\frac{S_{s}}{S_{c}} = \frac{4\pi}{6} \bigl(\frac{3}{4\pi}\bigr)^{2/3} = \frac{2\pi}{3} \bigl(\frac{3}{4\pi}\bigr)^{2/3} .$
+$\bigl( \bigr)^{2/3} \bigl( \bigr)^{2/3}$
+$\frac{S_{s}}{S_{c}} = \frac{4\pi}{6} \frac{3}{4\pi} = \frac{2\pi}{3} \frac{3}{4\pi} .$
 
 Élevons ce rapport au cube pour vérifier qu'il vaut bien $\pi/6$ :
 
-$\bigl(\frac{2\pi}{3}\bigr)^{3} \bigl(\frac{3}{4\pi}\bigr)^{2} = \frac{8\pi^{3}}{27} \times \frac{9}{16\pi^{2}} = \frac{72\pi^{3}}{432\pi^{2}} = \frac{\pi}{6}.$
+$\bigl( \bigr)^{3} \bigl( \bigr)^{2}$
+$\frac{2\pi}{3} \frac{3}{4\pi} = \frac{8\pi^{3}}{27} \times \frac{9}{16\pi^{2}} = \frac{72\pi^{3}}{432\pi^{2}} = \frac{\pi}{6}.$
 
-Donc $\frac{S_{s}}{S_{c}} = \Bigl(\frac{\pi}{6}\Bigr)^{1/3}$, et puisque $\pi/6 \approx 0,52 < 1$ :
+Donc $\frac{S_{s}}{S_{c}} = \frac{\pi}{6}$ , et puisque $\pi/6 \approx 0,52 < 1$ :
+$\Bigl( \Bigr)^{1/3}$
 
-$\frac{S_{s}}{S_{c}} = \Bigl(\frac{\pi}{6}\Bigr)^{1/3} \approx 0,81 < 1$
+$\frac{S_{s}}{S_{c}} = \frac{\pi}{6} \approx 0,81 < 1$
+$\Bigl( \Bigr)^{1/3}$
 
 À volume égal, la sphère a une surface strictement plus petite que le cube : parmi tous les solides,
 la sphère minimise la surface à volume fixé. C'est cette minimisation de l'énergie de surface (tension
@@ -689,7 +708,8 @@ $\varphi = \frac{4\pi n_{\ell}e}{\lambda} cosi_{2} - \pi = \frac{\alpha}{\lambda
 $\square$
 
 **Commentaire du correcteur.** Le point délicat est le décompte des sauts de phase : seul le
-arauycounn((1s)aernéflaecxcuiomnuslee ufanit( $\pi$ liq, uàildaer $\rightarrow$ éfleaxiiro,ninadiric $\rightarrow$ e dliéqcuroidises,ainntd)ic—e cdro'oisùsalent$-$), $\pi$ leisroalyéonet(n2)onn'$-$ en $2\pi$ acocuum $0$ u. le
+rayon (1) en accumule un ( $\pi$, à la réflexion air $\rightarrow$ liquide, indice croissant), le rayon (2) n'en accumule
+aucun (sa réflexion se fait liquide $\rightarrow$ air, indice décroissant) — d'où le $-\pi$ isolé et non $-2\pi$ ou $0$.
 
 **Question 33**
 
@@ -718,7 +738,8 @@ successifs (constructifs, alternant régulièrement avec les minima éteints) : 
 $395$, $427$, $464$, $507$, $560$, $622$ et $697$ nm. En portant $1000/\lambda$ (en $\mu m^{-1}$) pour chacun, l'écart entre
 deux extrema consécutifs est remarquablement constant, de valeur moyenne
 
-$\Delta\bigl(\frac{1}{\lambda}\bigr) \approx 0,183 \mu m^{-1}.$
+$\bigl( \bigr) -_{1}$
+$\Delta \frac{1}{\lambda} \approx 0,183 \mu m .$
 
 Or cet écart vaut, d'après la question précédente (deux ordres $k$ consécutifs), $1/(2n_{\ell}e)$ :
 
@@ -794,9 +815,8 @@ sans calcul de poussée détaillé.
 **Question 37**
 
 **Rédaction.** Une base forte est une espèce qui réagit totalement (transformation quantitative,
-n $N$ o $an_{+}$ éq $+$ uil $H$ ib $O$ r $é_{-}$ e) aevsetculn'eeasuimppoluerdliisbséorleurtidoenstiootnasleh(yld'iroonxy $H$ d $Oe_{-}$: pesotudrélj'àhypdrréosxeyndtedadnessloedsioulmid,e $N$ io $a$ n $O$ iq $H$ ue $\rightarrow$),
-
-$(aq) (aq)$
+non équilibrée) avec l'eau pour libérer des ions hydroxyde : pour l'hydroxyde de sodium, $NaOH \rightarrow$
+$Na_{(aq)}^{+} +HO_{(aq)}^{-}$ est une simple dissolution totale (l'ion $HO^{-}$ est déjà présent dans le solide ionique),
 par opposition à une base faible qui ne se protonerait que partiellement.
 Pour $c = 0,1$ mol $\cdot L^{-1}$, la dissociation étant totale, $[HO^{-}] = c$ (l'autoprotolyse de l'eau est
 négligeable car $c \gg 10^{-7}$ mol $\cdot L^{-1}$). D'où $pOH = -log c = 1$, et
@@ -816,7 +836,8 @@ horizontales/obliques (redox), tandis que les frontières verticales séparent l
 (acido-basique).
 **Rédaction.** Nombres d'oxydation :
 — $A\ell_{(s)}$ : corps simple, n.o. $= 0$.
-— $A\ell^{3}\left(_{aq)}^{+}$ : ion monoatomique, n.o. $= +III$.
+— $A\ell_{aq)}^{3+}$ : ion monoatomique, n.o. $= +III$.
+$\left($
 — $A\ell OH)_{3(s)}$ : neutralité, $n.o.(A\ell) + 3(-II) + 3(+I) = 0 \Rightarrow n.o.(A\ell) = +III$.
 — $A\ell(OH)_{4}^{-}$ : charge $-1$, $n.o.(A\ell) + 4(-II) + 4(+I) = -1 \Rightarrow n.o.(A\ell) = +III$.
 
@@ -840,9 +861,9 @@ correspond à une dissolution effective et durable.
 
 **Question 39**
 
-Ndaenr **S** nss **t** lt' **r** é **a** dq **t** uu **é** i **g** clio **i** b **e** ur**.** peSldeue $A$ rp $\ell$ la $r_{3}é_{+}$ fcr$/$ iop $A$ ni $\ell$ ttaiètrioeanv $A$.ec $\vert$ S $C$ ular(vmlaeêrftmricoeanlcteoi,ènr $p$ ve $H$ e $A$ nt $=\vert$ i $B$ o $4$ n().h, ourtiizloisnetrallae,c $E$ on $=$ ven$-$ t $1$ io$,7$ n $5$ dVe)t,rauctéili $[$ s $A$ er $\ell^{3}l^{+}$ a$]$ lo $=$ i $cd^{T}$ e
-
-$(s)$
+**Stratégie.** Sur la frontière $A\vert C$ (verticale, $pH = 4$), utiliser la convention de tracé $[A\ell^{3+}] = c_{T}$
+dans l'équilibre de précipitation. Sur la frontière $A\vert B$ (horizontale, $E = -1,75$ V), utiliser la loi de
+Nernst du couple $A\ell^{3+}/A\ell_{(s)}$ avec la même convention.
 **Rédaction.** Estimation de $E^{\circ}(A\ell^{3+}/A\ell)$. Sur la frontière $A\vert B$, le couple $A\ell^{3+} + 3e^{-} \leftrightharpoons A\ell_{(s)}$
 obéit à la loi de Nernst $E = E^{\circ} + \frac{0,06}{3} log[A\ell^{3+}]$. À la frontière, $[A\ell^{3+}] = c_{T} = 10^{-3}$ mol $\cdot L^{-1}$, et la
 
@@ -852,8 +873,9 @@ $-1,75 = E^{\circ} + 0,02log(10^{-3}) = E^{\circ} - 0,06 =\Rightarrow E^{\circ} 
 
 Comparable à la valeur fournie $E^{\circ} = -1,66 V ($ écart $0,03 V)$
 
-appEarsatiîtmqautiaonndd $[$ e $Ap\ell K_{s 3+}]([AH\ell O(O_{-}]H_{3})=_{3})K$. À,laavferco,nàtièlaref $A$ ro $\vert$ n $C$ ti(è $p$ re $H$, $=[A\ell4_{3},_{+}$ lu$]$ e $=$ su $c$ r laetfi $[$ g $H$ u $O$ r $e_{-}$),$]$ l $=$ e p $1$ r $0é_{p}c_{H}$ i $p_{-}i_{1}t_{4}$ é : $A\ell(OH)_{3}$
-$s T$
+Estimation de $pK_{s}(A\ell(OH)_{3})$. À la frontière $A\vert C$ ( $pH = 4$, lue sur la figure), le précipité $A\ell(OH)_{3}$
+apparaît quand $[A\ell^{3+}][HO^{-}]^{3} = K_{s}$, avec, à la frontière, $[A\ell^{3+}] = c_{T}$ et $[HO^{-}] = 10^{pH-14}$ :
+
 $K_{s} = c_{T} \times 10^{3(pH-14)} =\Rightarrow pK_{s} = -log c_{T} - 3(pH - 14) = 3 - 3 \times (4 - 14) = 3 + 30$
 
 $pK_{s} \approx 33$
@@ -868,9 +890,10 @@ par l'énoncé : c'est un bon test de cohérence de la lecture graphique.
 
 **Question 40**
 
-**Stratégie.** Écrire la de $m_{-}$ i-équation du couple $A\ell(OH)_{4}^{-}/A\ell_{(s)}$ (frontière $B\vert D$), ap $p_{-}$ liquer Nernst
-avec la convention $[A\ell(OH)_{4} ] = c_{T}$, et faire apparaître la dépendance en pH via $[HO ]$.
-atom **R** e **é** s **d**: **a**$-$ **ct** $1$ **io**$-$ **n** $3$**.** L $=$ e$-$ c $4$ ouàplgeaus'céhcer,it $4A\times\ell\left(O-H1\right)_{4}^{-}=+-34eà^{-}$ d $\leftrightharpoons$ roi $A$ te $\ell)_{(s}._{)}$ L $+$ a $4$ lo $H$ i $O$ d $e^{-}$ N(derénjàstédqounilniberé en charge et en
+**Stratégie.** Écrire la demi-équation du couple $A\ell(OH)_{4}^{-}/A\ell_{(s)}$ (frontière $B\vert D$), appliquer Nernst
+avec la convention $[A\ell(OH)_{4}^{-}] = c_{T}$, et faire apparaître la dépendance en pH via $[HO^{-}]$.
+**Rédaction.** Le couple s'écrit $A\ell\left(OH\right)_{4}^{-} + 3e^{-} \leftrightharpoons A\ell_{(s)} + 4HO^{-}$ (déjà équilibré en charge et en
+atomes : $-1 - 3 = -4$ à gauche, $4 \times -1 = -4$ à droite). La loi de Nernst donne
 
 $\circ\prime - \circ\prime - -$
 $E = E + \frac{0,06}{3} log \frac{[A\ell(OH)_{4} ]}{[HO^{-}]^{4}} = E + 0,02log[A\ell(OH)_{4} ] - 0,08log[HO ].$

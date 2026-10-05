@@ -23,12 +23,12 @@ valide? ».
 pour la partie I, 29 pour la partie II). La partie II se traite en trois blocs eux-mêmes assez indépendants : électrochimie du chlore (Q18 à Q27), chaîne de mesure du pH (Q28-Q29), puis photolyse et
 modèle numérique (Q30 à Q46). Trois enchaînements portent l'essentiel du sujet et ne se grappillent
 pas :
-— Qla2va $\rightarrow$ lidQat5io $\rightarrow$ n dQu7m $\rightarrow$ odQèl9e.:UlanfeeremrreetuurrdeegésiogmneéterniquQe5asleimpernotpealgaevjuitseqsuse'e,npuQis9.le débit moyen, puis
-
-— Qto1u4t $\rightarrow$ le rQég1l6ag $\rightarrow$ e enQ1d7éc:olualec.ompensation de pôle ramène la boucle ouverte à un intégrateur pur;
-
-— Qdi3ff1ére $\rightarrow$ ntiQel3le2, p $\rightarrow$ uisQà36sa $\rightarrow$ disQcr3é7tis $\rightarrow$ atioQn3. 9 $\rightarrow$ Q41 : la loi de Beer-Lambert conduit à l'équation
-
+— Q2 $\rightarrow$ Q5 $\rightarrow$ Q7 $\rightarrow$ Q9 : la fermeture géométrique alimente la vitesse, puis le débit moyen, puis
+la validation du modèle. Une erreur de signe en Q5 se propage jusqu'en Q9.
+— Q14 $\rightarrow$ Q16 $\rightarrow$ Q17 : la compensation de pôle ramène la boucle ouverte à un intégrateur pur;
+tout le réglage en découle.
+— Q31 $\rightarrow$ Q32 $\rightarrow$ Q36 $\rightarrow$ Q37 $\rightarrow$ Q39 $\rightarrow$ Q41 : la loi de Beer-Lambert conduit à l'équation
+différentielle, puis à sa discrétisation.
 L'énoncé demande de signaler ce qui semble être une erreur d'énoncé : deux points sont relevés ici,
 en Q26 (coefficient de la relation de Nernst) et en Q41 (homogénéité du volume dans le programme
 Python). Ils sont traités là où ils se posent.
@@ -88,23 +88,25 @@ Les liaisons en $O$, $A$ et $B$ sont des pivots d'axe $\vec{z}_{0}$.
 
 **Question 2**
 
-slaurfe **S** $\vec{y}$ r **t** m **r** ée **a** lt **t** ium **é** r **g** ein **ie** ge**.** éo $x$ Lmeéemttréidqcuaonneinssemur $\theta$ ecceoetnmtepfobonorctuetcilouenneetdseoenu $\theta$ llea;blpaoruopcjrleeottjceeicnstéuiomrnaletssiuqdruee $\vec{x}$ u $0$ xd $\rightarrow$ aoxne $1$ ns $\rightarrow$ edua $2$ lop $\rightarrow$ rlasn $3x$. $\rightarrow$ L.aL $0$ par:looejnveécéetciordinet
-
-$0 3 2 1 0 3$
+**Stratégie.** Le mécanisme comporte une seule boucle cinématique $0 \rightarrow 1 \rightarrow 2 \rightarrow 3 \rightarrow 0$ : on écrit
+la fermeture géométrique sur cette boucle et on la projette sur les deux axes du plan. La projection
+sur $\vec{y}_{0}$ élimine $x_{3}$ et donne $\theta_{2}$ en fonction de $\theta_{1}$ ; la projection sur $\vec{x}_{0}$ donne alors $x_{3}$. La levée de
 l'ambiguïté de signe vient d'un argument de continuité, à valider sur la configuration initiale.
 
-**Rédaction.** La fermeture géométrique de la chaîne s'écrit $-O\rightarrow A + -A-\rightarrow B = -O-\rightarrow B$, soit
+$-\rightarrow --\rightarrow --\rightarrow$
+**Rédaction.** La fermeture géométrique de la chaîne s'écrit $OA + AB = OB$, soit
 
 $R\vec{x}_{1} + L\vec{x}_{2} = x_{3} \vec{x}_{0}.$
 
 Avec $\vec{x}_{1} = cos\theta_{1} \vec{x}_{0} + sin\theta_{1} \vec{y}_{0}$ et $\vec{x}_{2} = cos\theta_{2} \vec{x}_{0} + sin\theta_{2} \vec{y}_{0}$, la projection sur la base $(\vec{x}_{0},\vec{y}_{0})$ donne le
-système $\Bigl\{Rcos\theta_{1} + Lcos\theta_{2} = x_{3} ($ projection sur $\vec{x}_{0})$
-
+système
+$\Bigl\{$
+$Rcos\theta_{1} + Lcos\theta_{2} = x_{3} ($ projection sur $\vec{x}_{0})$
 $Rsin\theta_{1} + Lsin\theta_{2} = 0 ($ projection sur $\vec{y}_{0})$
 
-La seconde équation donne $sin\theta_{2} = -\frac{R}{L} sin\theta_{1}$. Comme $R < L$, on $a_{2} \vert sin\theta_{2}\vert \leq R_{2}/L < 1$ : l'angle $\theta_{2}$
+La seconde équation donne $sin\theta_{2} = -\frac{R}{L} sin\theta_{1}$. Comme $R < L$, on a $\vert sin\theta_{2}\vert \leq R/L < 1$ : l'angle $\theta_{2}$
 
-ne peut jamais valoir $\pm\pi/2$, donc $cos\theta_{2}$ ne s'annule jamais. De $cos \theta_{2} = 1 - sin \theta_{2}$ on tire
+ne peut jamais valoir $\pm\pi/2$, donc $cos\theta_{2}$ ne s'annule jamais. De $cos^{2} \theta_{2} = 1 - sin^{2} \theta_{2}$ on tire
 
 $\sqrt{L^{2} - R^{2} sin^{2} \theta} \sqrt{L^{2} - (Rsin\theta_{1})^{2}}$
 $Lcos\theta_{2} = \pm 1,$ d'où $x_{3} = Rcos\theta_{1} \pm .$
@@ -151,7 +153,8 @@ $\frac{\theta_{1} = 0 et cos\theta_{1} = 1, donc x_{3}}{x_{3}/L(\pi) = -1/2 + 1 
 
 $sin\theta_{1} = 0$, donc . Ce sont respectivement le maximum et le minimum,
 comme le montre l'inégalité triangulaire appliquée au triangle $OAB$ : puisque $x_{3} = OB$, $OA = R$ et
-$AB = L$, $L - R = \vert AB - OA\vert \leq OB \leq OA + AB = L + R.$
+$AB = L$,
+$L - R = \vert AB - OA\vert \leq OB \leq OA + AB = L + R.$
 
 Les deux bornes sont atteintes, et seulement lorsque $O$, $A$ et $B$ sont alignés : $x_{3}^{max} = L+R$ en $\theta_{1} = 0$
 (bielle et manivelle dans le prolongement l'une de l'autre) et $x_{3}^{min} = L - R$ en $\theta_{1} = \pi$ (manivelle
@@ -204,7 +207,7 @@ cohérence de la réponse.
 
 **Question 5**
 
-**Stratégie.** Le piston est en translation rectiligne par rapport au bâti : $\vec{v}(3/0) = x\dot_{3} \vec{x}_{0}$. Il suffit
+**Stratégie.** Le piston est en translation rectiligne par rapport au bâti : $\vec{v}(3/0) = \dot{x}_{3} \vec{x}_{0}$. Il suffit
 donc de dériver la relation entrée-sortie de Q2 par rapport au temps, via $\dot{\theta}_{1} = \Omega_{m}$ constante.
 
 **Rédaction.** Le mouvement de $3$ par rapport à $0$ est une translation rectiligne de direction $\vec{x}_{0}$, de
@@ -217,13 +220,15 @@ ne s'annule pas puisque $R < L$) vaut
 $\frac{d}{d\theta_{1}} 1 = \frac{-2 2}{2\surd 1}\frac{R sin\theta_{1} cos\theta_{1}}{L^{2} - R^{2} sin^{2} \theta} = \frac{- 2}{\surd 1}\frac{R sin\theta_{1} cos\theta_{1}}{L^{2} - R^{2} sin^{2} \theta}.$
 $\sqrt{L^{2} - R^{2} sin^{2} \theta}$
 
-D'où $\Bigl( \Bigr)$
+D'où
+$\Bigl( \Bigr)$
 $v_{3} = -R\Omega_{m} sin\theta_{1} 1 + \frac{Rcos\theta_{1}}{L^{2} - (Rsin\theta_{1})^{2}}$
 $\surd$
 
 **Contrôles.** $v_{3}$ s'annule en $\theta_{1} = 0$ et $\theta_{1} = \pi$, c'est-à-dire aux deux points morts où $x_{3}$ est
-extrémal : cohérent. Le facteur entre parenthèses est strictement positif, car $\vert\surd_{\frac{Rcos\theta_{1}}{L^{2} - R^{2} sin^{2} \theta} 1}\vert \leq$
+extrémal : cohérent. Le facteur entre parenthèses est strictement positif, car $\vert \frac{Rcos\theta_{1}}{L^{2} - R^{2} sin^{2} \theta}\vert \leq$
 
+$\surd 1$
 $\surd_{\frac{R}{L^{2} - R^{2}}}$, qui vaut $0,58 < 1$ pour $R = 0,04$ m et $L = 0,08$ m. Le signe de $v_{3}$ est donc l'opposé de
 
 celui de $sin\theta_{1}$ : $v_{3} < 0$ (le piston recule) sur $]0,\pi[$, $v_{3} > 0$ (le piston avance) sur $]\pi,2\pi[$.
@@ -235,14 +240,16 @@ hypothèse explicite de l'énoncé, et il faut le dire.
 
 **Question 6**
 
-pen **S** da **t** n **ra** t **t** l **é** a **g** p **ie** h**.** asLeeddeérbeiftourleefmouelnét,esntullepednédbaitntvolalupmhiaqsueedc'ahsapsisréatpioanr,laphfaasceesdquuepli'sétnoonnc:é $q$ p $=$ réc $S$ i $s^{p}$ e. $\vert v^{3}\vert$
-
+**Stratégie.** Le débit refoulé est le débit volumique chassé par la face du piston : $q = S_{p} \vert v_{3}\vert$
+pendant la phase de refoulement, nul pendant la phase d'aspiration, phases que l'énoncé précise.
 **Rédaction.** L'énoncé impose que le refoulement n'a lieu que sur $\theta_{1} \in [\pi,2\pi]$. Sur cet intervalle
 $sin\theta_{1} \leq 0$, donc $v_{3} \geq 0$ d'après Q5. Le volume chassé pendant $dt$ est $S_{p} v_{3} dt$ avec $S_{p} = \pi d_{p}^{2}/4$, d'où
 
-$\left\{\right\}\left\{0$ si $\theta_{1} \in [0,\pi] ($ phase d'aspiration$),$
+$\left\{$
+$\right\}\left\{0$ si $\theta_{1} \in [0,\pi] ($ phase d'aspiration$),$
 
-$q(\theta^{1}) = \right\}\left\{\frac{\pi d_{p}}{4}^{2} v_{3} = -\frac{\pi d_{p}}{4}^{2}R\Omega_{m} sin\theta_{1} \Bigl(1 + \surd_{\frac{Rcos\theta_{1}}{L^{2} - (Rsin\theta_{1})^{2}}}\Bigr)$ si $\theta_{1} \in [\pi,2\pi].$
+$q(\theta_{1}) = 2 2 \Bigl( \Bigr)$
+$\right\}\left\{\frac{\pi d_{p}}{4} v_{3} = -\frac{\pi d_{p}}{4}R\Omega_{m} sin\theta_{1} 1 + \surd_{\frac{Rcos\theta_{1}}{L^{2} - (Rsin\theta_{1})^{2}}}$ si $\theta_{1} \in [\pi,2\pi].$
 
 Le débit ainsi défini est bien positif ou nul sur tout le cycle.
 
@@ -279,8 +286,10 @@ l'intégrale du débit sur la phase de refoulement est le volume balayé, c'est-
 Le débit moyen est ce volume divisé par la période.
 **Rédaction.** La période de rotation vaut $T = 2\pi/\Omega_{m}$. Par définition de la moyenne temporelle
 sur un tour,
-$q_{moy} = \frac{1}{T} \int_{0}^{T} q(t)dt = \frac{1}{T} \int_{t(\pi)}^{t(2\pi)} \frac{\pi d_{p}}{4}^{2} \frac{dx_{3}}{dt} dt = \frac{1}{T} \frac{\pi d_{p}}{4}^{2}\Bigl[x_{3}\Bigr]_{\theta1=\pi}^{\theta1=2\pi}.$
-
+$2 2 \theta1=2\pi$
+$q_{moy} = \frac{1}{T} \int_{0}^{T} q(t)dt = \frac{1}{T} \int_{t(\pi)}^{t(2\pi)} \frac{\pi d_{p}}{4} \frac{dx_{3}}{dt} dt = \frac{1}{T} \frac{\pi d_{p}}{4} x_{3} \theta =_{\pi} .$
+$\Bigl[ \Bigr]$
+$1$
 Le changement de variable est licite : $t \mapsto x_{3}(t)$ est de classe $\mathcal{C}^{1}$ sur l'intervalle considéré. Or
 $x_{3}(2\pi)-x_{3}(\pi) = (L+R)-(L-R) = 2R$, donc l'intégrale vaut exactement la cylindrée $C = \pi Rd_{p}^{2}/2$
 de la question 4, et
@@ -288,8 +297,10 @@ de la question 4, et
 $2 2$
 $q_{moy} = \frac{C}{T} = \frac{\pi Rd_{p}}{2} \cdot \frac{\Omega_{m}}{2\pi} =\Rightarrow q_{moy} = \frac{Rd_{p} \Omega_{m}}{4} (m^{3} \cdot s^{-1})$
 
-**Commentaire du correcteur.** Chercher à intégrer littéralement $-sin\theta_{1} \Bigl(1 + \surd_{\frac{Rcos\theta_{1}}{L^{2} - R^{2} sin^{2} \theta}}\square_{1}\Bigr)$
-
+$\square$
+$\Bigl( \Bigr)$
+**Commentaire du correcteur.** Chercher à intégrer littéralement $-sin\theta_{1} 1 + \frac{Rcos\theta_{1}}{L^{2} - R^{2} sin^{2} \theta}$
+$\surd 1$
 est possible mais coûteux et sans intérêt : le passage par $q dt = S_{p} dx_{3}$ transforme l'intégrale en une
 simple différence de valeurs aux bornes. Ce réflexe — reconnaître une dérivée exacte sous l'intégrale
 — est ce qui distingue une copie rapide d'une copie qui s'enlise. Piège d'unité : la moyenne est prise
@@ -423,7 +434,9 @@ $H_{1}(p) = \frac{K_{a} G(p)}{1 + K_{q} G(p)}, H_{2}(p) = \frac{-1}{1 + K_{q} G(
 
 Avec $C(p) = 1$, en posant $K \equiv K_{q}K_{v}K_{m}K_{pom}$ (gain statique de boucle ouverte) :
 
-$H_{1}(p) = \frac{K_{a}K_{v}K_{m}K_{pom}}{1 + \tau_{m}p + K} = \frac{K_{a}K_{v}K_{m}K_{pom}}{1 + K}1 + \frac{\tau_{m}}{1 + K} p , H_{2}(p) = -\frac{m}{1 + p}_{\frac{\tau_{m}}{1 + K}}^{\frac{1}{1 + K}}\bigl(1 + \tau p\bigr)$
+$\frac{K_{a}K_{v}K_{m}K_{pom}}{1 + K} -\frac{1}{1 + K} \bigl(1 + \tau p\bigr)$
+$H_{1}(p) = \frac{K_{a}K_{v}K_{m}K_{pom}}{1 + \tau_{m}p + K} = , H_{2}(p) = \frac{m}{1 + p}$
+$1 + \frac{\tau_{m}}{1 + K} p \frac{\tau_{m}}{1 + K}$
 
 Applications numériques : $K = 1 \times 10 \times 10 \times 9 \cdot 10^{-6} = 9,0 \cdot 10^{-4}$, donc $1 + K = 1,0009$ et
 
@@ -534,8 +547,9 @@ immédiat : la valeur $K_{BO} = 9 \cdot 10^{-4}K_{p}$ redonnée par l'énoncé c
 **Stratégie.** Les marges se lisent sur la boucle ouverte. $H_{BO}$ étant un intégrateur pur, sa phase
 est constante à $-90^{\circ}$ : les deux marges se déterminent sans aucun calcul, une fois les définitions
 posées.
-et $\omega$ **Réda** l **c** a **t** p **io** u **n** ls**.** aDtioénfinpitoiuornsla.qSuoeiltle $\omega a_{c0}rg$ la $H$ puls $($ a $j\omega$ tion d$)$ e $=$ co$-$ up $18$ u $0$ r $e_{\circ}$.àA $0$ lodrsB, définie par $\vert H_{BO}(j\omega_{c0})\vert = 1$,
-$-180 BO -180$
+**Rédaction.** Définitions. Soit $\omega_{c0}$ la pulsation de coupure à $0$ dB, définie par $\vert H_{BO}(j\omega_{c0})\vert = 1$,
+et $\omega_{-180}$ la pulsation pour laquelle $arg H_{BO}(j\omega_{-180}) = -180^{\circ}$. Alors
+
 $MP = 180^{\circ} + arg H_{BO}(j\omega_{c0}), MG = -20log_{10} \vert H_{BO}(j\omega_{-180})\vert (dB).$
 
 Application. Ici $H_{BO}(j\omega) = \frac{K_{BO}}{j\omega} = -j\frac{K_{BO}}{\omega}$, donc pour tout $\omega > 0$
@@ -554,11 +568,13 @@ $K_{p} > 0$ : le gain n'a aucune influence sur les marges d'un intégrateur pur.
 
 $30 -45$
 $B 20 \circ$)(
-$\vert_{O}d 100 O_{B} -90$
-
-$B -10 \omega_{c0} = K_{BO} H -135 MP = 90^{\circ}$
-$\vert H --2300 gra -180$
-
+$d 10 -90$
+$\vert_{O} O$
+$B 0 B \circ$
+$-10 \omega_{c0} = K_{BO} H -135 MP = 90$
+$\vert H gr$
+$-20 a -180$
+$-30$
 $10^{-1} 10^{0} 10^{1} 10^{-1} 10^{0} 10^{1}$
 $\omega$ (rad $\cdot s^{-1}$) $\omega$ (rad $\cdot s^{-1}$)
 
@@ -592,8 +608,9 @@ $H_{BF}(p) = \frac{1}{1 +} = \frac{1}{1 + \tau_{BF} p}$ avec $\tau_{BF} = \frac{
 $\frac{p}{K_{BO}}$
 
 Amortissement. Le système bouclé est du premier ordre, de gain statique $1$ et de constante de temps
-ds $\tau a^{B}$ é $p^{F}$ raésp $>$ soemn $0$ s.eenStion.ndLiecuineclrilqietuèe $qr_{s}$ e $($ p $t$ «ô$)$ lpe $=$ a $p$ s $Q$ d $=_{c}e_{0}\bigl($ d$-1$ é $K$ p$-a^{B}$ s $e^{O}s^{-}e^{t}$ m $e^{/}s^{\tau}$ e $t^{B}n^{F}$ tr $\bigr)$ é»eeldsetetsltasrtirtciatcbetmeleme1nentetsctrnoréiegssaspateinfctte:é,,ledeotsnyccsetmèpmoouneroettsootnuestteeavtbalselaeunerts
-
+$\tau_{BF} > 0$. Son unique pôle $p = -K_{BO}$ est réel et strictement négatif : le système est stable et
+sa réponse indicielle $q_{s}(t) = Q_{c0}\bigl(1 - e^{-t/\tau_{BF}}\bigr)$ est strictement croissante, donc monotone et sans
+dépassement. Le critère « pas de dépassement » de la table 1 est respecté, et ce pour toute valeur
 $K_{p} > 0$. $\square$
 
 $0,951$
@@ -612,8 +629,8 @@ consigne, sans dépassement; la bande à $\pm5 \%$ est atteinte en $3\tau_{BF}$.
 
 **Commentaire du correcteur.** Le passage $K_{a}/K_{q} = 1$ n'est pas cosmétique : sans l'adaptateur
 de la question 10, le gain statique de la boucle fermée vaudrait $K_{a}/K_{q} /= 1$ et le débit ne rejoindrait
-pPaièsgleafcroéqnusiegnnte:, tarlaoirtsermlêambeouqculee $\epsilon$ co $\rightarrow$ mm $0$.eIsliflaeurtedtoounrcéctiateitruenxiptlaicirieteemteénctrilrae q $H$ uesti $=$ on $H$ 10 à$/$ c $($ e $1$ t $+$ en $H$ droi$)$ t.;
-$BF BO BO$
+pas la consigne, alors même que $\epsilon \rightarrow 0$. Il faut donc citer explicitement la question 10 à cet endroit.
+Piège fréquent : traiter la boucle comme si le retour était unitaire et écrire $H_{BF} = H_{BO}/(1+H_{BO})$;
 c'est faux dès que $K_{q} /= 1$ en valeur numérique, et cela masque le rôle de $K_{a}$. Enfin, « justifier le
 critère d'amortissement » demande d'établir la monotonie de la réponse, pas seulement de dire «
 premier ordre donc pas de dépassement » sans argument.
@@ -877,13 +894,15 @@ Le couple $HClO/Cl^{-}$ a pour demi-équation, équilibrée en milieu acide :
 $HClO + H^{+} + 2e^{-} = Cl^{-} + H_{2}O, n = 2$ électrons échangés$.$
 
 La relation de Nernst, à $25 \circ$ C et avec la concentration de référence $c^{\circ} = 1 mol \cdot L^{-1}$ sous-entendue,
-s'écrit $\circ \bigl( \bigr)$
+s'écrit
 $E_{Pt} = E + \frac{0,06}{2} log \frac{[HClO][H^{+}]}{[Cl^{-}] c^{\circ}} .$
+$\circ \bigl( \bigr)$
 
 En utilisant $log[H^{+}] = -pH$ et $[Cl^{-}] = c_{0}$ (le chlorure est en très large excès, sa concentration est
 constante — cf. Q43) :
 
-$U = E^{\circ} - E_{ref} - \frac{0,06}{2} pH + \frac{0,06}{2} log\bigl(\frac{[HClO]}{c_{0}}\bigr)$
+$\circ \bigl( \bigr)$
+$U = E - E_{ref} - \frac{0,06}{2} pH + \frac{0,06}{2} log \frac{[HClO]}{c_{0}}$
 
 Application numérique. Avec $E^{\circ} = 1,49$ V, $E_{ref} = 0,199$ V, $pH = 7,2$ et $c_{0} = 8,5 \cdot 10^{-2} mol \cdot L^{-1}$ :
 
@@ -930,15 +949,17 @@ mesure et de la pompe péristaltique décrites ensuite.
 
 **Commentaire du correcteur.** Piège de périmètre : si l'on écrit le bilan global de l'électrolyseur
 (anode et cathode), la réduction de l'eau à la cathode, $2H_{2}O + 2e^{-} = H_{2} + 2OH^{-}$, libère autant de
-$O$ asuu $H$ r $c^{-}$ lo'énqttuarpeaielraeadnbioasdsmiiqquuuteae.teiLotansaqnuedeilssitbmièournetapdtoeior $H$ nt $e^{+}$:e,lx'eeptfflielcetitbeeismltaenbnitceonsmuarpcl«iedtilfia $C$ ap $ln^{-}$ rto. $+$ dSu $2$ uc $H$ rt $i^{2}$ loe $O$ nfo $\rightarrow$ dned $H$ d,i $C$ cche $lO$ lqoru $+$ e'i $H$ l»$,^{2}$ fac $+$ u'et $O$ str $H$-eà $t^{-}$-edneiirsret,
-
+$OH^{-}$ que la dismutation ne libère de $H^{+}$, et le bilan complet $Cl^{-} + 2H_{2}O \rightarrow HClO + H_{2} + OH^{-}$ est
+au contraire basique. La question porte explicitement sur « la production de dichlore », c'est-à-dire
+sur l'étape anodique et sa dismutation : l'effet est bien acidifiant. Sur le fond, ce qu'il faut retenir,
 et qui est vrai dans les deux lectures, est que le pH dérive et doit être asservi.
 
 **Question 28**
 
 **pH** $Kcap = 0,71 V/pH \frac{U}{0 à 10 V} K_{CAN} = 4,1 \cdot 10^{2} V^{-1} N$
 
-$\rightarrow$ **grtaenndsieounr acnhaimloigqiuqeue** $\rightarrow$ **tennsoiomnbarena(l1o2gibqiutse)**
+**grandeur chimique tension analogique**
+$\rightarrow$ **tension analogique** $\rightarrow$ **nombre (12 bits)**
 
 **Figure 8** – Chaîne de mesure du pH (figure 6 de l'énoncé) : le capteur convertit une grandeur
 chimique en tension, le convertisseur analogique-numérique convertit cette tension en un entier codé
@@ -993,7 +1014,8 @@ valorise cette nuance.
 
 **Rédaction.** Pour une solution diluée, non diffusante, éclairée par un rayonnement monochromatique de longueur d'onde $\lambda$ et traversant une épaisseur $\ell$, la loi de Beer-Lambert s'écrit
 
-$A = log_{10}\bigl(\frac{I_{0}}{I}\bigr) = \epsilon(\lambda) \ell c$
+$\bigl( \bigr)$
+$A = log_{10} \frac{I_{0}}{I} = \epsilon(\lambda) \ell c$
 
 avec :
 — $A$ : absorbance (ou densité optique), **sans unité** ;
@@ -1043,7 +1065,8 @@ L'équilibre acido-basique $HClO = ClO^{-} + H^{+}$ de constante $K_{a} = \frac{
 
 $\frac{K_{a}}{[H^{+}]}[HClO]$. En reportant :
 
-$A = \bigl(\epsilon_{HClO} + \epsilon_{ClO}- \frac{K_{a}}{[H^{+}]}\bigr)[HClO]z =\Rightarrow \alpha_{t} = \epsilon_{HClO} + \epsilon_{ClO}- \frac{K_{a}}{[H^{+}]}$
+$\bigl( \bigr)$
+$A = \epsilon_{HClO} + \epsilon_{ClO}- \frac{K_{a}}{[H^{+}]} [HClO]z =\Rightarrow \alpha_{t} = \epsilon_{HClO} + \epsilon_{ClO}- \frac{K_{a}}{[H^{+}]}$
 
 Vérification numérique. $K_{a}/[H^{+}] = 10^{pH-pKa} = 10^{-0,3} = 0,5$, d'où avec les lectures de la question 31
 
@@ -1088,15 +1111,17 @@ ordre de grandeur : la conclusion (quelques $10 \%$, non négligeable) est robus
 **Question 34**
 
 **Rédaction.** À la profondeur $z$, l'absorbance totale cumule les contributions de l'eau et du chlore
-libre : $\bigl( \bigr) \bigl( \bigr)$
-$A(z) = log_{10} \frac{I_{0}}{I(z)} = \alpha_{e}z +\alpha_{t}[HClO]z = \alpha_{e} + \alpha_{t}[HClO] z,$
+libre :
+$\bigl( \bigr)$
+$A(z) = log_{10} \frac{I_{0}}{I(z)} = \{\alpha\}_{e}\{z\}+\{\alpha_{t}[H\}C\{lO]z\} = \bigl(\alpha_{e} + \alpha_{t}[HClO]\bigr)z,$
 
-$\{_{e}\}_{a}\{_{u}\} \{_{chlor}\}_{e}\{_{libre}\}$
+eau chlore libre
 d'où, en inversant le logarithme décimal,
 
 $I(z) = I_{0} 10^{-(\alpha e+\alpha t[HClO])z} = I_{0} e^{-ln(10)(\alpha e+\alpha t[HClO])z}$
 
-$0$ L$,$' $5$ atmténpuoautrio $[$ n $HC$ es $l$ t $O]$ ex $=$ po $3$ n$,3$ en $\cdot$ t $1$ i $0e_{-}$ l $l_{5}$ e $m$ en $ol$ p $\cdot$ r $L$ o $f_{-}o_{1}$ n.deur, de longueur caractéristique $1/\bigl(ln10(\alpha_{e} + \alpha_{t}c)\bigr) \simeq$
+L'atténuation est exponentielle en profondeur, de longueur caractéristique $1/\bigl(ln10(\alpha_{e} + \alpha_{t}c)\bigr) \simeq$
+$0,5$ m pour $[HClO] = 3,3 \cdot 10^{-5} mol \cdot L^{-1}$.
 
 $1$
 
@@ -1135,7 +1160,7 @@ soit environ $4$ eV — de l'ordre d'une énergie de liaison covalente, ce qui r
 photochimique de la liaison $Cl - O$.
 
 **Commentaire du correcteur.** Question de cours d'une ligne; l'ordre de grandeur ajouté cidessus n'est pas demandé mais coûte peu et montre que la relation est comprise, et non récitée. On
-veillera à ne pas confondre $\nu$ (fréquence, $Hz$) et $\nu\bar$ (nombre d'onde, $m^{-1}$).
+veillera à ne pas confondre $\nu$ (fréquence, $Hz$) et $\bar{\nu}$ (nombre d'onde, $m^{-1}$).
 
 **Question 36**
 
@@ -1170,15 +1195,16 @@ absorbée dans toute la colonne d'eau est
 
 $\mathcal{P}_{abs} = S_{e}\bigl(I(0) - I(L)\bigr) (W).$
 
-D $\tau S$'ap $\bigl($ r $I$ è $($ s $0)$ la$-$ q $I$ u $($ e $L$ st$)$ i $\bigr)$ o.n 36, la fraction $\tau$ de cette puissance est absorbée par le chlore libre : $\mathcal{P}_{chlore} =$
-$e$
+D'après la question 36, la fraction $\tau$ de cette puissance est absorbée par le chlore libre : $\mathcal{P}_{chlore} =$
+$\tau S_{e}\bigl(I(0) - I(L)\bigr)$.
 
 Chaque photon transporte l'énergie $hc/\lambda$ (question 35). Le nombre de photons absorbés par le
 chlore et par unité de temps vaut donc $\mathcal{P}_{chlore} \lambda/(hc)$. Le rendement photochimique valant $1$, chaque
 photon absorbé provoque une réaction, donc détruit une molécule de chlore libre. En divisant par le
 nombre d'Avogadro pour passer en moles :
 
-$v_{d} = \frac{\tau S_{e} I(0) - I(L) \lambda}{hc\mathcal{N}_{A}}\bigl( \bigr) = \tau K_{d} \bigl(I(0) - I(L)\bigr)$ avec $K_{d} = \frac{S_{e} \lambda}{hc\mathcal{N}_{A}}$
+$\bigl( \bigr)$
+$v_{d} = \frac{\tau S_{e} I(0) - I(L) \lambda}{hc\mathcal{N}_{A}} = \tau K_{d} \bigl(I(0) - I(L)\bigr)$ avec $K_{d} = \frac{S_{e} \lambda}{hc\mathcal{N}_{A}}$
 
 Homogénéité. $[K_{d}] = \frac{m^{2} \cdot m}{(J \cdot s)(m \cdot s^{-1})(mol^{-1})} = \frac{m^{2} \cdot mol}{J}$, et $[I] = W \cdot m^{-2}$, donc $[K_{d} I] = mol \cdot s^{-1}$ :
 
@@ -1202,16 +1228,15 @@ l'énoncé, est l'hypothèse qui fait « une molécule détruite par photon » :
 **Question 38**
 
 **Rédaction.** D'après la question 20, l'électrolyseur produit le dichlore à la vitesse $I/(2F)$. Ce
-d $Hi_{+}$ ch:locrheasqeudeismmouletedient $C$ ég $l$ radleomnneentuanue pmHoldeedlea p $H$ i $C$ sc $l$ i $O$ ne. L(qauvesitteiossne2d4e) sperloodnu $C$ ct $li_{2}$ o $+$ n $Hd_{2}$'a $O$ ci $\rightarrow$ de $H$ hy $C$ p $lO$ oc $+$ hl $C$ or $le^{-}$ u $+$ x
-
-$2$
+dichlore se dismute intégralement au pH de la piscine (question 24) selon $Cl_{2}+H_{2}O \rightarrow HClO+Cl^{-}+$
+$H^{+}$ : chaque mole de $Cl_{2}$ donne une mole de $HClO$. La vitesse de production d'acide hypochloreux
 due au seul électrolyseur vaut donc
 
 $v_{p} = \frac{I}{2F} = \frac{j S}{2F} = 4,1 \cdot 10^{-5} mol \cdot s^{-1} (= 0,15 mol \cdot h^{-1})$
 
-iqluree **C** pleo **o** ss **m** eim **m** sup **e** rle **n** la **t** re **a** dp **i** i **r** os **e** mrt **d** udt **u** eat **c** lia **o** on **r** v **r** itt **e** oe **c** ts **t** as **e** ele **u** d **r** ée**.** taQLbe2li0re.aecPncioèQrgd2e4 $C$ d,' $l$ e $u^{2}$ tn $\rightarrow$ ict'ée $H$ s:t $Cv$ c $lO$ etetasetvjeuucnsuteinfivcirtaaetpsiposenordqteu $1$ ip$:1$ erosntd'ueastcttteiponandsuegenrpamtluuotiltôets:
-
-$p$
+**Commentaire du correcteur.** Le raccord $Cl_{2} \rightarrow HClO$ avec un rapport $1:1$ n'est pas gratuit :
+il repose sur la dismutation totale établie en Q24, et c'est cette justification qui est attendue plutôt
+que le simple report de la vitesse de Q20. Piège d'unité : $v_{p}$ est une vitesse de production en moles
 par seconde, pas une vitesse volumique en $mol \cdot L^{-1} \cdot s^{-1}$ — la division par le volume interviendra
 à la question suivante. La ligne 7 du programme ( **v\_p = I/(2\*F)\*3600**) confirme ce choix, avec
 conversion en $mol \cdot h^{-1}$.
@@ -1224,13 +1249,16 @@ qui est produit et ce qui disparaît.
 **Rédaction.** Notons $n(t) = c(t)V$ la quantité d'acide hypochloreux du bassin ( $V$ constant,
 contenu uniforme). Entre $t$ et $t + dt$ :
 
-$dn = e(t)v_{p} dt - v_{d} dt ,$
-$p_{roductio}\{_{n pa}\}_{r}\{_{l'éle}\}_{ctrolyseur} p_{hot}\{_{o}\}_{ly}\{_{se}\}_{UV}$
+$dn = e\{(t)\}v\{_{p} d\}t - v\{_{d}\}\{d\}t ,$
+
+photolyse UV
+production par l'électrolyseur
 
 où $e(t) \in \{0,1\}$ vaut $1$ quand l'électrolyseur fonctionne et $0$ sinon (figure 12 de l'énoncé). En divisant
 par $V dt$ et en reportant $v_{d}$ (question 37), $\tau$ (question 36) et $I(L)$ (question 34) :
 
-$V \frac{dc}{dt} = e(t) \frac{I}{2F} - \frac{\alpha_{t} c}{\alpha_{e} + \alpha_{t} c} K_{d} I_{0}(t)\Bigl[1 - 10^{-(\alpha e+\alpha tc)L}\Bigr]$ (1)
+$V \frac{dc}{dt} = e(t) \frac{I}{2F} - \frac{\alpha_{t} c}{\alpha_{e} + \alpha_{t} c} K_{d} I_{0}(t) 1 - 10$ (1)
+$\Bigl[ -_{(\alpha e+\alpha tc)L}\Bigr]$
 
 C'est une équation différentielle du premier ordre, **non linéaire** en $c$ (par le facteur $\tau$ et par l'exponentielle) et non autonome (par $e(t)$ et $I_{0}(t)$) : elle ne se résout pas analytiquement, d'où le recours
 à la méthode d'Euler en question 41.
@@ -1279,7 +1307,8 @@ tirée de l'équation (1). La liste **c** s'allonge par concaténation, ce qu'au
 
 **Rédaction.** L'équation (1) se met sous la forme $\frac{dc}{dt} = F(t,c)$ avec
 
-$F(t,c) = \frac{1}{V} \bigl(e(t)v_{p} - \frac{\alpha_{t}c}{\alpha_{e} + \alpha_{t}c} K_{d} I_{0}(t)\Bigl[1 - 10^{-(\alpha e+\alpha tc)L}\Bigr]\bigr),$
+$\bigl( \Bigl[ -_{(\alpha e+\alpha tc)L}\Bigr]\bigr)$
+$F(t,c) = \frac{1}{V} e(t)v_{p} - \frac{\alpha_{t}c}{\alpha_{e} + \alpha_{t}c} K_{d} I_{0}(t) 1 - 10 ,$
 
 et le schéma d'Euler explicite s'écrit $c_{k+1} = c_{k} + \Delta tF(t_{k},c_{k})$. En reprenant les noms de variables
 du programme ( `electrolyseur(T[k])` pour $e(t_{k})$ et `phi(T[k])` pour $I_{0}(t_{k})$) :
@@ -1435,12 +1464,15 @@ ce que montre la courbe.
 **Stratégie.** Sur les courbes intensité-potentiel, la tension à imposer à l'électrolyseur est la différence des potentiels de fonctionnement des deux électrodes, lus à la densité de courant de travail, la
 chute ohmique étant négligée. On identifie d'abord les couples effectivement mis en jeu.
 **Rédaction.** Réactions retenues. À l'anode (oxydation, $j > 0$), deux vagues sont disponibles :
-c $C$ h $ll^{-}$ ore $\rightarrow$ ay $C$ a $ln^{2}$ t àleppaortteirntdieel $E$ de $\simeq$ seu $+$ il $1$ l$,$ e $45$ plVusebtas $O$, $H$ c$'^{-}$ est $\rightarrow$ l'o $O$ x $y^{2}$ dàatpioanrtdiresdeion $E$ s c $\simeq$ hlo $+$ ru $1,$ r $7$ e $5$ qVui. sLeaprvoadguuiet d—u
+$Cl^{-} \rightarrow Cl_{2}$ à partir de $E \simeq +1,45$ V et $OH^{-} \rightarrow O_{2}$ à partir de $E \simeq +1,75$ V. La vague du
+chlore ayant le potentiel de seuil le plus bas, c'est l'oxydation des ions chlorure qui se produit —
 
 le dégagement de dioxygène est retardé par sa forte surtension. À la cathode (réduction, $j < 0$),
-lnla''éiqnvutaeagrtuvieoienan-ctbciqleasuns'iabdulee-dleeaslàtqucdeeesllte$-$ io $2$ dn$,$ e $5$ 2l0V'.eaeut, n $H$' $e^{2}$ s $O$ t j $\rightarrow$ am $H$ a $i^{2}$ s, aàttpeainrttier. dCees $E$ de $\simeq$ ux$-$ r $0$ é$,$ a $9$ ctVio;nlsasroéndtubctieionncdelele $N$ s $ad^{+}$ e
-
-l'énoLnecctéu(rdeodnet ulanetegnrsaidouna.tÀionlavaduetn $0$ si$,$ t $2$ éVdeencoaubrsacnistsedeett $1$ ra $k$ v $A$ ail $\cdot m\vert j_{-}\vert 2=$ en $4,$ o $0$ rd $k$ o $A$ nn $\cdot$ é $m$ e$)^{-2}$ d,onlanefigure 13 de
+la vague accessible est celle de l'eau, $H_{2}O \rightarrow H_{2}$, à partir de $E \simeq -0,9$ V; la réduction de $Na^{+}$
+n'intervient qu'au-delà de $-2,5$ V et n'est jamais atteinte. Ces deux réactions sont bien celles de
+l'équation-bilan de la question 20.
+Lecture de la tension. À la densité de courant de travail $\vert j\vert = 4,0 kA \cdot m^{-2}$, la figure 13 de
+l'énoncé (dont une graduation vaut $0,2$ V en abscisse et $1 kA \cdot m^{-2}$ en ordonnée) donne
 
 $E_{anode} \simeq +1,6 V$ (vague $Cl^{-}/Cl_{2}$)$, E_{cathode} \simeq -1,3 V$ (vague $H_{2}O/H_{2}$)$.$
 
@@ -1453,7 +1485,8 @@ $6 Cl^{-}\rightarrow Cl_{2}$
 $j = +4$
 $4$
 
-$U2 \simeq 2,9$ V $OH^{-}\rightarrow O^{2}$
+$2 OH^{-}\rightarrow O_{2}$
+$U \simeq 2,9$ V
 
 $-2 -1 1 2 E$ (V)
 $H_{2}O\rightarrow H_{2} -2$
@@ -1463,9 +1496,8 @@ $j = -4$
 $Na^{+}\rightarrow Na -6$
 
 **Figure 12** – Lecture de la tension d'électrolyse sur les courbes intensité-potentiel (figure 13 de
-lc'aétnhoondceé,àr$-$ ed $1$ e$,$ s $3$ siVnéseu).r Àla v $\vert j$ a $\vert$ gu $=$ e $4HkOA/\cdot Hm^{-}:^{2}U$, l $=$'an $E$ ode se$-$ p $E$ lace à $+\simeq1,26,9$ VVs.ur la vague $Cl^{-}/Cl_{2}$ et la
-
-$2 2 anode cathode$
+l'énoncé, redessinée). À $\vert j\vert = 4 kA \cdot m^{-2}$, l'anode se place à $+1,6$ V sur la vague $Cl^{-}/Cl_{2}$ et la
+cathode à $-1,3$ V sur la vague $H_{2}O/H_{2}$ : $U = E_{anode} - E_{cathode} \simeq 2,9$ V.
 
 Énergie consommée sur une journée. L'intensité vaut $I = jS = 8,0$ A (question 20). La puissance
 électrique consommée pendant le fonctionnement est
@@ -1493,8 +1525,7 @@ de fonctionnement effectif, ce qui surestime l'énergie de $60 \%$.
 **Rédaction.** Le volet roulant immergé recouvre la surface du bassin et l'occulte. Son intérêt en
 pleine journée est direct au vu de tout ce qui précède :
 
-— p **Il** al **s** e **u** m **p** e **p** n **r** t **im** du **e** e **l** à **e** la **te** d **r** é **m** gr **e** ad **d** a **e** ti **d** on **is** d **p** e **a** s **ri** e **t** s **i** p **o** è **n** ce **d** s **u** ch **c** lo **h** r **l** é **o** e **r** s **e** p**.** aLraledséUgrVad»ateitonvaduut c $v$ hlo $=$ re $\tau$ l $K$ ibr $\bigl($ e $I$ e $($ s $0$ t$)$ «$-$ p $I$ r $($ i $L$ n$)$ c $\bigr)$ i-.
-$d d$
+— **Il supprime le terme de disparition du chlore.** La dégradation du chlore libre est « principalement due à la dégradation des espèces chlorées par les UV » et vaut $v_{d} = \tau K_{d}\bigl(I(0)-I(L)\bigr)$.
 En annulant $I_{0}$, le volet annule $v_{d}$ : le chlore actif cesse d'être détruit. Sur la figure 11 de l'énoncé,
 c'est toute la chute de $665$ à $634$ mV entre $8$ h et $17$ h qui disparaît.
 — **Il réduit la consommation électrique et de sel.** Puisque le chlore n'est plus détruit, l'électrolyseur n'a plus à le régénérer : sa durée de fonctionnement journalière, de $15$ h (question 44),

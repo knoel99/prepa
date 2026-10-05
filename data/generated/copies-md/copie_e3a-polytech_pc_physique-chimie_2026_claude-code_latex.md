@@ -27,7 +27,7 @@ structure du sujet.
 — **Physique, partie I** (Q1 à Q8) : les questions 1 à 3 sont du cours pur (Maxwell, lignes de champ,
 théorème d'Ampère) et doivent être expédiées sans hésitation. Les questions 4 et 5 (projection
 dans la base sphérique, analyse dimensionnelle) sont le cœur technique de la partie : une erreur
-de projection de $M\vec$ s'y propage jusqu'à la question 8. Les questions 7 et 8 réutilisent le résultat
+de projection de $\vec{M}$ s'y propage jusqu'à la question 8. Les questions 7 et 8 réutilisent le résultat
 de la question 4 : la valeur numérique fournie ( $B(A) = 1,4 \cdot 10^{-7}$ T) permet de valider sa propre
 expression avant de poursuivre.
 — **Physique, partie II** (Q9 à Q14) : enchaînement classique (moment cinétique, PFD, quantification) qui se déroule sans accroc jusqu'à la question 13; la question 14 est une question de
@@ -57,19 +57,21 @@ Partie I — Magnétisme terrestre et aurores polaires
 **Stratégie.** Question de restitution : les quatre équations de Maxwell sous forme locale, avec leur
 nom.
 **Rédaction.**
-Maxwell–Gauss : $div E\vec = \frac{\rho}{\epsilon_{0}}$
+Maxwell–Gauss : $div \vec{E} = \frac{\rho}{\epsilon_{0}}$
 
-Maxwell–flux (Maxwell–Thomson) : $div B\vec = 0$
+Maxwell–flux (Maxwell–Thomson) : $div \vec{B} = 0$
 
-Maxwell–Faraday : $-r\rightarrow otE\vec = -\frac{\partial B\vec}{\partial t}$
+Maxwell–Faraday : $rot\vec{E} = -\frac{\partial B\vec}{\partial t}$
+$-\rightarrow$
 
-Maxwell–Ampère : $-r\rightarrow otB\vec = \mu_{0}\vec{\jmath}+ \mu_{0}\epsilon_{0}\frac{\partial E\vec}{\partial t}$
+Maxwell–Ampère : $rot\vec{B} = \mu_{0}\vec{\jmath}+ \mu_{0}\epsilon_{0}\frac{\partial E\vec}{\partial t}$
+$-\rightarrow$
 
 $\square$
 
 **Commentaire du correcteur.** Question de cours strict : les quatre équations doivent être sues
 avec leur nom, comme le demande l'énoncé — une équation juste mais non nommée est incomplète.
-Piège classique : oublier le courant de déplacement $\mu_{0}\epsilon_{0} \partial E\vec/\partial t$ dans Maxwell–Ampère, seul terme
+Piège classique : oublier le courant de déplacement $\mu_{0}\epsilon_{0} \partial\vec{E}/\partial t$ dans Maxwell–Ampère, seul terme
 qui distingue le régime variable du régime stationnaire.
 
 **Question 2**
@@ -77,8 +79,8 @@ qui distingue le régime variable du régime stationnaire.
 **Stratégie.** Rappeler la définition d'une ligne de champ, puis appliquer la règle de la main droite
 aux trois géométries classiques de première année.
 **Rédaction.** Une ligne de champ magnétique est une courbe orientée telle qu'en chacun de ses
-points $M$, le champ $B\vec(M)$ lui soit tangent : si $d\vec\ell$ désigne un déplacement élémentaire le long de la
-courbe, $d\vec\ell \wedge B\vec(M) = \vec0$.
+points $M$, le champ $\vec{B}(M)$ lui soit tangent : si $\vec{d\ell}$ désigne un déplacement élémentaire le long de la
+courbe, $\vec{d\ell} \wedge \vec{B}(M) = \vec{0}$.
 
 $I$
 
@@ -104,7 +106,7 @@ aimanté.
 $\square$
 
 **Commentaire du correcteur.** Piège usuel : oublier que les lignes de champ magnétique sont
-toujours fermées (conséquence de $div B\vec = 0$, absence de charge magnétique) — contrairement aux
+toujours fermées (conséquence de $div \vec{B} = 0$, absence de charge magnétique) — contrairement aux
 lignes de champ électrique, qui partent des charges positives et n'ont pas besoin de se refermer.
 Deuxième piège : appliquer la règle de la main droite au mauvais vecteur directeur (c'est le sens de
 $I$ le long du conducteur, jamais le sens de circulation dans un plan arbitraire, qui oriente le pouce).
@@ -113,44 +115,48 @@ $I$ le long du conducteur, jamais le sens de circulation dans un plan arbitraire
 
 **Stratégie.** Invariances et symétries du problème, puis théorème d'Ampère sur un contour circulaire entourant le fil.
 **Rédaction.** Le système « fil infini parcouru par $I$ » est invariant par translation selon $(Oz)$
-et par rotation autour de $(Oz)$ : $B\vec$ ne dépend donc que de $r$. Le plan contenant $M$ et le fil (plan
-$(M,\vec{e}_{r},\vec{e}_{z})$) est plan de symétrie des courants, donc $B\vec(M)$, qui est un pseudovecteur (champ créé
-par des courants), lui est perpendiculaire : $B\vec(M) = B(r)\vec{e}_{\theta}$.
+et par rotation autour de $(Oz)$ : $\vec{B}$ ne dépend donc que de $r$. Le plan contenant $M$ et le fil (plan
+$(M,\vec{e}_{r},\vec{e}_{z})$) est plan de symétrie des courants, donc $\vec{B}(M)$, qui est un pseudovecteur (champ créé
+par des courants), lui est perpendiculaire : $\vec{B}(M) = B(r)\vec{e}_{\theta}$.
 
 On applique le théorème d'Ampère sur un cercle $\mathcal{C}$ de rayon $r$, centré sur le fil, dans un plan
 perpendiculaire à $(Oz)$, orienté par $\vec{e}_{\theta}$ (cohérent avec $\vec{e}_{z}$ via la règle de la main droite) :
 
-$\oint_{\mathcal{C}} B\vec \cdot d\vec\ell = B(r) \times 2\pi r = \mu_{0}I_{enlacé} = \mu_{0}I.$
+$\oint_{\mathcal{C}}$
+$\vec{B} \cdot \vec{d\ell} = B(r) \times 2\pi r = \mu_{0}I_{enlacé} = \mu_{0}I.$
 
 D'où, en tout point de l'espace (hors du fil) :
 
-$B\vec(M) = \frac{\mu_{0}I}{2\pi r} \vec{e}_{\theta}$
+$\vec{B}(M) = \frac{\mu_{0}I}{2\pi r} \vec{e}_{\theta}$
 
 $\square$
 
 **Commentaire du correcteur.** L'étape qui rapporte le plus de points est la justification de la
-direction de $B\vec$ par argument de symétrie avant d'invoquer Ampère : citer Ampère sans avoir établi
+direction de $\vec{B}$ par argument de symétrie avant d'invoquer Ampère : citer Ampère sans avoir établi
 
-que $B\vec = B(r)\vec{e}_{\theta}$ ne permet pas de sortir $B(r)$ de l'intégrale. Piège classique : oublier de vérifier que
+que $\vec{B} = B(r)\vec{e}_{\theta}$ ne permet pas de sortir $B(r)$ de l'intégrale. Piège classique : oublier de vérifier que
 le contour d'Ampère enlace bien tout le courant $I$ (ici trivial, un seul fil, mais le réflexe doit être
 systématique).
 
 **Question 4**
 
-**Stratégie.** Projeter $M\vec = -M\vec{e}_{z}$ dans la base sphérique locale $(\vec{e}_{r},\vec{e}_{\theta},\vec{e}_{\varphi})$, l'injecter dans la
+**Stratégie.** Projeter $\vec{M} = -M\vec{e}_{z}$ dans la base sphérique locale $(\vec{e}_{r},\vec{e}_{\theta},\vec{e}_{\varphi})$, l'injecter dans la
 formule du dipôle fournie, puis identifier le préfacteur numérique à $\theta = 0$ (pôle Nord géographique)
 pour retrouver $M$.
-**Rédaction.** Dans la base sphérique, $\vec{e}_{z} = cos\theta\vec{e}_{r} - sin\theta\vec{e}_{\theta}$, donc $M\vec = -M\vec{e}_{z} = -M cos\theta\vec{e}_{r} +$
-$M sin\theta\vec{e}_{\theta}$, et $M\vec \cdot \vec{e}_{r} = -M cos\theta$. En reportant dans la formule fournie, au point $P$ de la surface
+**Rédaction.** Dans la base sphérique, $\vec{e}_{z} = cos\theta\vec{e}_{r} - sin\theta\vec{e}_{\theta}$, donc $\vec{M} = -M\vec{e}_{z} = -M cos\theta\vec{e}_{r} +$
+$M sin\theta\vec{e}_{\theta}$, et $\vec{M} \cdot \vec{e}_{r} = -M cos\theta$. En reportant dans la formule fournie, au point $P$ de la surface
 terrestre ( $r = R_{T}$) :
 
-$B\vec(P) = \frac{\mu_{0}}{4\pi R^{3}}_{T}\Bigl[3(-M cos\theta)\vec{e}_{r} - (-M cos\theta\vec{e}_{r} + M sin\theta\vec{e}_{\theta})\Bigr] = \frac{\mu_{0}}{4\pi R^{3}}_{T}\Bigl[ - 2M cos\theta\vec{e}_{r} - M sin\theta\vec{e}_{\theta}\Bigr].$
+$\vec{B}(P) = \frac{\mu_{0}}{4\pi R^{3}} 3(-M cos\theta)\vec{e}_{r} - (-M cos\theta\vec{e}_{r} + M sin\theta\vec{e}_{\theta}) = \frac{\mu_{0}}{4\pi R^{3}} - 2M cos\theta\vec{e}_{r} - M sin\theta\vec{e}_{\theta} .$
+$\Bigl[ \Bigr] \Bigl[ \Bigr]$
+$T T$
 
 $B_{r}(P) = -\frac{\mu_{0}M cos\theta}{2\pi R^{3}}, B_{\theta}(P) = -\frac{\mu_{0}M sin\theta}{4\pi R^{3}}, B_{\varphi}(P) = 0$
 
 $T T$
-Au pôle Nord géographique, $\theta = 0$ : $B_{\theta} = 0$ et $\vert B_{r}(\theta = 0)\vert = \frac{\mu_{0}M}{2\pi R^{3}}_{T} = B_{0}$, d'où
+Au pôle Nord géographique, $\theta = 0$ : $B_{\theta} = 0$ et $\vert B_{r}(\theta = 0)\vert = \frac{\mu_{0}M}{2\pi R^{3}} = B_{0}$, d'où
 
+$T$
 $3 22 2$
 $M = \frac{2\pi R_{T}B_{0}}{\mu_{0}} = \frac{2\pi \times (6,4 \cdot 10^{6})^{3} \times 6,0 \cdot 10^{-5}}{4\pi \cdot 10^{-7}} \approx 7,9 \cdot 10$ A $\cdot$ m $,$
 
@@ -160,7 +166,7 @@ valeur bien conforme à celle du tableau 1. $\square$
 sphérique locale (elle-même fonction de $\theta$ et $\varphi$, mais $\vec{e}_{\varphi}$ n'intervient pas ici par symétrie azimutale) :
 une erreur de signe dans $\vec{e}_{z} = cos\theta\vec{e}_{r} - sin\theta\vec{e}_{\theta}$ change le signe de $B_{\theta}$ et rend incohérente la suite
 (Q6, Q7). Deuxième piège : oublier que $M$ dans l'énoncé du tableau 1 est une valeur positive, alors
-que le vecteur $M\vec$ pointe vers le Sud — il faut raisonner sur les normes à l'instant de l'application
+que le vecteur $\vec{M}$ pointe vers le Sud — il faut raisonner sur les normes à l'instant de l'application
 numérique.
 
 **Question 5**
@@ -196,19 +202,19 @@ seul) — l'analyse dimensionnelle rigoureuse est la seule protection contre cet
 
 **Question 6**
 
-**Stratégie.** Dessiner le dipôle géomagnétique dans le plan méridien $(yOz)$ à partir de $M\vec = -M\vec{e}_{z}$,
+**Stratégie.** Dessiner le dipôle géomagnétique dans le plan méridien $(yOz)$ à partir de $\vec{M} = -M\vec{e}_{z}$,
 puis comparer à la figure 2 (magnétosphère réelle, déformée par le vent solaire).
 **Rédaction.**
 
 $z$ (Nord)
 
-$M\vec$
+$\vec{M}$
 $y$
 
 Terre
 
-**Figure 2** – Lignes de champ du dipôle géomagnétique dans le plan méridien $(yOz)$. Comme $M\vec =$
-$-M\vec{e}_{z}$, les lignes émergent au voisinage du pôle Sud géographique (là où pointe $M\vec$ ) et entrent au
+**Figure 2** – Lignes de champ du dipôle géomagnétique dans le plan méridien $(yOz)$. Comme $\vec{M} =$
+$-M\vec{e}_{z}$, les lignes émergent au voisinage du pôle Sud géographique (là où pointe $\vec{M}$) et entrent au
 voisinage du pôle Nord géographique — orientation opposée à celle d'un barreau aimanté dont le
 pôle nord magnétique serait au nord géographique.
 
@@ -227,7 +233,7 @@ $\square$
 **Commentaire du correcteur.** Le modèle dipolaire statique de cette partie est une idéalisation
 utile pour un calcul de champ, mais ne rend absolument pas compte de la dynamique du vent solaire :
 le confondre avec la réalité observée en figure 2 est l'erreur conceptuelle principale de la partie I.
-Piège de dessin : plusieurs candidats orientent les lignes en sens inverse en oubliant que $M\vec$ pointe
+Piège de dessin : plusieurs candidats orientent les lignes en sens inverse en oubliant que $\vec{M}$ pointe
 vers le Sud et non vers le Nord.
 
 **Question 7**
@@ -240,7 +246,7 @@ $\theta = \frac{\pi}{2}$
 
 D'après la question 4, avec $cos\theta = 0$ et $sin\theta = 1$ :
 
-$B\vec(A) = -\frac{\mu_{0}M}{4\pi d^{3}} \vec{e}_{\theta}, B_{r} = B_{\varphi} = 0$
+$\vec{B}(A) = -\frac{\mu_{0}M}{4\pi d^{3}} \vec{e}_{\theta}, B_{r} = B_{\varphi} = 0$
 
 Numériquement, en réutilisant $B_{0} = \mu_{0}M/(2\pi R_{T}^{3})$ :
 
@@ -257,20 +263,20 @@ question 4.
 
 **Question 8**
 
-**Stratégie.** Mouvement d'une particule chargée dans un champ uniforme $B\vec = B\vec{e}_{z}$ : force de
-Lorentz purement magnétique, trajectoire circulaire dans le plan perpendiculaire à $B\vec$ ; déterminer
+**Stratégie.** Mouvement d'une particule chargée dans un champ uniforme $\vec{B} = B\vec{e}_{z}$ : force de
+Lorentz purement magnétique, trajectoire circulaire dans le plan perpendiculaire à $\vec{B}$ ; déterminer
 le sens de rotation pour proton et électron par la loi de la quantité de mouvement, puis le rayon par
 le PFD.
-**Rédaction.** Le poids est négligeable devant la force magnétique (particule chargée, vitesse élevée) : $m\frac{d\vec v}{dt} = q\vec{v} \wedge B\vec$. Pour $B\vec = B\vec{e}_{z}$ et un mouvement initial dans le plan $(xOy)$, la trajectoire
+**Rédaction.** Le poids est négligeable devant la force magnétique (particule chargée, vitesse élevée) : $m\frac{d\vec v}{dt} = q\vec{v} \wedge \vec{B}$. Pour $\vec{B} = B\vec{e}_{z}$ et un mouvement initial dans le plan $(xOy)$, la trajectoire
 
-reste dans ce plan (force toujours perpendiculaire à $B\vec$) et est circulaire uniforme (force purement
+reste dans ce plan (force toujours perpendiculaire à $\vec{B}$) et est circulaire uniforme (force purement
 centripète, de norme constante puisque $v$ est constante : le champ magnétique ne travaille pas). En
 projetant sur la base cylindrique locale $(\vec{e}_{r},\vec{e}_{\theta},\vec{e}_{z})$ associée à la trajectoire circulaire de rayon $r_{c}$,
-l'accélération centripète $-\frac{v^{2}}{r_{c}}\vec{e}_{r}$ est fournie par $q\vec{v} \wedge B\vec$ :
+l'accélération centripète $-\frac{v^{2}}{r_{c}}\vec{e}_{r}$ est fournie par $q\vec{v} \wedge \vec{B}$ :
 
 $-m\frac{v^{2}}{r_{c}} = q v B ($ projection radiale, avec $\vec{v} = v\vec{e}_{\theta}) =\Rightarrow r_{c} = \frac{mv}{\vert q\vert B}.$
 
-Le sens de rotation dépend du signe de $q$ : pour le proton ( $q = +e$), $F\vec = q\vec{v}\wedge B\vec$ courbe la trajectoire
+Le sens de rotation dépend du signe de $q$ : pour le proton ( $q = +e$), $\vec{F} = q\vec{v}\wedge\vec{B}$ courbe la trajectoire
 dans le sens horaire vu depuis $+\vec{e}_{z}$ ; pour l'électron ( $q = -e$), c'est le sens antihoraire. Sur la figure 5,
 les deux particules incidentes, arrivant avec des vitesses obliques dans le plan $(xOy)$ depuis la région
 de vent solaire, sont donc déviées en sens opposés dès qu'elles pénètrent dans la magnétosphère :
@@ -280,7 +286,7 @@ incidente, qui constitue le « bouclier » magnétique.
 
 **magnétopause**
 
-**vent solaire** $B\vec = B\vec{e}_{z}$ **(magnétosphère)**
+**vent solaire** $\vec{B} = B\vec{e}_{z}$ **(magnétosphère)**
 $\vec{v}^{i}(p)$ **proton**
 
 $\vec{v}_{i}(e^{-})$
@@ -316,24 +322,28 @@ préciser le sens de rotation opposé des deux particules, qui est la clef quali
 **Stratégie.** Utiliser la conservation du moment cinétique (force centrale) pour montrer la planéité,
 puis le théorème du moment cinétique projeté pour l'uniformité du mouvement circulaire.
 **Rédaction.** La seule force subie par l'électron est la force de Coulomb exercée par le proton
-fixe en $O$ : $F\vec = -\frac{e^{2}}{4\pi\epsilon_{0}r^{2}}\vec{e}_{r}$, une force centrale (toujours dirigée vers $O$). Le moment cinétique en $O$
+fixe en $O$ : $\vec{F} = -\frac{e^{2}}{4\pi\epsilon_{0}r^{2}}\vec{e}_{r}$, une force centrale (toujours dirigée vers $O$). Le moment cinétique en $O$
 
 vérifie
-$\frac{dL\vec_{O}}{dt} = -O-M\rightarrow \wedge F\vec = -\frac{e^{2}}{4\pi\epsilon_{0}r^{2}} \vec{r} \wedge \vec{e}_{r} = \vec0$
+$\frac{dL\vec_{O}}{dt} = OM \wedge \vec{F} = -\frac{e^{2}}{4\pi\epsilon_{0}r^{2}} \vec{r} \wedge \vec{e}_{r} = \vec{0}$
+$--\rightarrow$
 
-(puisque $\vec{r} = r\vec{e}_{r}$ est colinéaire à $\vec{e}_{r}$) : $L\vec_{O}$ est donc un vecteur constant, en norme et en direction.
-Sc$--$ oi $\rightarrow$ làiné $t$ a $=$ ire $0\vec$,à$-O\vec{e}-_{z}M\rightarrow$; $($ p $0$ a$)$ r$--$ ec $\rightarrow$ ton $\vec{v}$ s $($ e $0$ r$)$ vas $\bigl($ ot$-$ in$-$ o $\rightarrow$ tnt,o $L\vec u_{O}$ s $($ d $t)$ eu $=$ x $Ld_{0}$ a $\bigr)$ n $\vec{e}_{z}$ s pleouprlatnou $(x$ t $Ot$. $y$ O$)$,r,alpoarrs d $L\vec é^{O}$ fi $($ n $0$ i$)$ tio $=$ n $m$ d $u^{e}-O$ p$-$ r $M\rightarrow$ od $($ u $0)$ it $\wedge$ ve $\vec{v}$ c $($ t $0$ o$)$ rieeslt,
+(puisque $\vec{r} = r\vec{e}_{r}$ est colinéaire à $\vec{e}_{r}$) : $\vec{L}_{O}$ est donc un vecteur constant, en norme et en direction.
+$--\rightarrow --\rightarrow$
+Si à $t = 0$, $OM(0)$ et $\vec{v}(0)$ sont tous deux dans le plan $(xOy)$, alors $\vec{L}_{O}(0) = m_{e} OM(0) \wedge \vec{v}(0)$ est
+colinéaire à $\vec{e}_{z}$ ; par conservation, $\vec{L}_{O}(t) = L_{0}\vec{e}_{z}$ pour tout $t$. Or, par définition du produit vectoriel,
+$--\rightarrow --\rightarrow \bigl(--\rightarrow \bigr)$
+$OM(t) \cdot \vec{L}_{O}(t) = OM(t) \cdot OM(t) \wedge m_{e}\vec{v}(t) = 0$ (produit mixte avec un vecteur répété) : donc
+$--\rightarrow$
+$OM(t) \cdot \vec{e}_{z} = 0$ à tout instant, c'est-à-dire $z(t) = 0$ : la trajectoire reste dans le plan $(xOy)$. $\square$
 
-$OM(t) \cdot L_{O}(t) = OM(t) \cdot OM(t) \wedge m_{e}\vec{v}(t) = 0$ (produit mixte avec un vecteur répété) : donc
-$-O-M\rightarrow(t) \cdot \vec{e}_{z} = 0$ à tout instant, c'est-à-dire $z(t) = 0$ : la trajectoire reste dans le plan $(xOy)$. $\square$
+Pour l'uniformité, on décompose l'accélération en coordonnées polaires dans ce plan : la composante orthoradiale du PFD s'écrit $m_{e}(r\ddot{\theta}+ 2\dot{r}\dot{\theta}) = F_{\theta} = 0$ (la force est purement radiale). Sur une
 
-Pour l'uniformité, on décompose l'accélération en coordonnées polaires dans ce plan : la composante orthoradiale du PFD s'écrit $m_{e}(r\ddot{\theta}+ 2r\dot\dot{\theta}) = F_{\theta} = 0$ (la force est purement radiale). Sur une
-
-orbite circulaire, $r = r_{n}$ est constant donc $r\dot = 0$, d'où $m_{e}r_{n}\ddot{\theta} = 0$, soit $\ddot{\theta} = 0$ : la vitesse angulaire $\dot{\theta}$
+orbite circulaire, $r = r_{n}$ est constant donc $\dot{r} = 0$, d'où $m_{e}r_{n}\ddot{\theta} = 0$, soit $\ddot{\theta} = 0$ : la vitesse angulaire $\dot{\theta}$
 est constante, donc $v = r_{n}\dot{\theta}$ aussi. Le mouvement circulaire est bien uniforme. $\square$
 
 **Commentaire du correcteur.** L'argument le plus solide (et le plus rapide) pour la planéité
-est la conservation vectorielle de $L\vec_{O}$, pas un argument de symétrie vague : il faut explicitement
+est la conservation vectorielle de $\vec{L}_{O}$, pas un argument de symétrie vague : il faut explicitement
 écrire le produit mixte nul $\vec{r} \cdot (\vec{r} \wedge \vec{v}) = 0$. Piège classique : confondre « la force est centrale donc
 le mouvement est plan » (vrai mais non justifié) avec la démonstration rigoureuse demandée par
 l'énoncé (« montrer que »).
@@ -393,8 +403,9 @@ Deux conséquences physiques :
 pas s'effondrer continûment (contrairement à la prédiction de l'électromagnétisme classique, qui
 imposerait un rayonnement continu et une chute en spirale vers le noyau) — la distance minimale
 est $a_{0}$ (rayon de Bohr, $n = 1$).
-— Ldp'leiusotnônitisvaqetuaiou'unxn)d:s'pcéenecceitrrgeeixepcoslionqntuitnequlu'.eaxnisttifienésc,endé'guantisfpse(céttraetsdeliérsa)ieestdtiesncrdeetnetnvéemrsis $0$ siqounaentde $n$ n $\rightarrow$ abs $\infty$ orp(tsieouni,l
-
+— Les niveaux d'énergie sont quantifiés, négatifs (états liés) et tendent vers $0$ quand $n \rightarrow \infty$ (seuil
+d'ionisation) : ceci explique l'existence d'un spectre de raies discret en émission et en absorption,
+plutôt qu'un spectre continu.
 $\square$
 
 **Commentaire du correcteur.** Le piège de calcul le plus fréquent est de perdre un facteur lors
@@ -405,14 +416,17 @@ que le calcul apporte (stabilité de l'atome, spectre discret).
 
 **Question 13**
 
-$E -$ **St** $E$ **ra**, **té** à **g** r **i** é **e** e**.** xPphriomtoenr eénm $1$ is$/\lambda$ lo.rs de la transition $p \rightarrow n$ ( $p > n$) : conservation de l'énergie, $h\nu =$
-$p n$
+**Stratégie.** Photon émis lors de la transition $p \rightarrow n$ ( $p > n$) : conservation de l'énergie, $h\nu =$
+$E_{p} - E_{n}$, à réexprimer en $1/\lambda$.
+
 **Rédaction.** Lors du passage du niveau $p$ (moins lié) au niveau $n$ ( $n < p$, plus lié), le photon
 émis emporte l'énergie
 
-$h\nu = E_{p} - E_{n} = -\frac{E_{0}}{p^{2}} - \Bigl( - \frac{E_{0}}{n^{2}}\Bigr) = E_{0} \bigl(\frac{1}{n^{2}} - \frac{1}{p^{2}}\bigr) > 0 ($ car $p > n).$
+$\Bigl( \Bigr) \bigl( \bigr)$
+$h\nu = E_{p} - E_{n} = -\frac{E_{0}}{p^{2}} - - \frac{E_{0}}{n^{2}} = E_{0} \frac{1}{n^{2}} - \frac{1}{p^{2}} > 0 ($ car $p > n).$
 
-Avec $\nu = c/\lambda_{p\rightarrow n}$ : $\bigl( \bigr)$
+Avec $\nu = c/\lambda_{p\rightarrow n}$ :
+$\bigl( \bigr)$
 $\frac{1}{\lambda_{p\rightarrow n}} = \frac{E_{0}}{hc} \frac{1}{n^{2}} - \frac{1}{p^{2}} =\Rightarrow R_{\infty} = \frac{E_{0}}{hc}$
 
 $\square$
@@ -426,8 +440,8 @@ d'une erreur.
 
 **Stratégie.** Comparer 557,7 nm aux deux raies de Balmer données; discuter les limites du modèle
 de Bohr; interpréter $\psi(x,t)$.
-rlaiqsué **R** ermi **é** e **d** edn **a** et **ct** B5 **i** 5 **o** a7l **n** m,7**.** eLnremess,tdmeuuanxiesrsaauuiietcseunfdoeiuscrtnrraèietness,idt $\lambda$ ie $o^{3}n^{\rightarrow}$ l $o^{2}$ ndge $=$ uBe $6$ ua $5$ rl $6$ ms$,3$ der'on(nm $p$ de $\rightarrow$ etqu $\lambda ni^{4\rightarrow}$ d $=é^{2}$ c $2$ r $=$)oînt $4$ e $8$ d $6$ et$,$ o $2$ fmançbmoen,smeunrocnacoedttroteennetvaanlvueeumcré $p$-:
-
+**Rédaction.** Les deux raies fournies, $\lambda_{3\rightarrow2} = 656,3$ nm et $\lambda_{4\rightarrow2} = 486,2$ nm, encadrent numériquement 557,7 nm, mais aucune transition de Balmer ( $p \rightarrow n = 2$) ne tombe sur cette valeur :
+la série de Balmer est une suite discrète de longueurs d'onde qui décroît de façon monotone avec $p$
 (656,3 nm pour $p = 3$, 486,2 nm pour $p = 4$, puis des valeurs de plus en plus rapprochées et toutes
 inférieures à 486,2 nm pour $p \geqslant 5$) : il n'existe donc aucune valeur entière de $p$ donnant $\lambda = 557,7$
 nm dans cet intervalle.
@@ -457,7 +471,8 @@ $\square$
 **Commentaire du correcteur.** La conclusion « pas de Balmer possible » doit être justifiée par
 la **monotonie décroissante** de la série (les raies se resserrent en dessous de 486,2 nm sans jamais
 remonter), pas seulement par le constat numérique brut que 557,7 diffère des deux valeurs fournies.
-Sduenrsliatéddiempenrosbioanbidlieté $\psi$—: dle'opùièlg'eexpesotsadn'tou$-$ b $1$ li$/$ e $2$ r eqtuneocn'e$-$ st $1$. $\vert\psi\vert^{2}$, et non $\psi$, qui a la dimension d'une
+Sur la dimension de $\psi$ : le piège est d'oublier que c'est $\vert\psi\vert^{2}$, et non $\psi$, qui a la dimension d'une
+densité de probabilité — d'où l'exposant $-1/2$ et non $-1$.
 
 **Partie III — Ondes de gravité dans un fjord norvégien**
 
@@ -467,7 +482,8 @@ Sduenrsliatéddiempenrosbioanbidlieté $\psi$—: dle'opùièlg'eexpesotsadn'tou
 visqueux par analyse d'ordres de grandeur.
 **Rédaction.** Avec une vitesse caractéristique $U$ et une longueur caractéristique $L$ :
 
-$\Vert\rho(\vec{v} \cdot -$ g$-$ ra $\rightarrow$ d$)\vec{v}\Vert \sim \rho\frac{U^{2}}{L}, \Vert\eta\Delta\vec{v}\Vert \sim \eta\frac{U}{L^{2}}.$
+$\Vert\rho(\vec{v} \cdot$ grad$)\vec{v}\Vert \sim \rho\frac{U^{2}}{L}, \Vert\eta\Delta\vec{v}\Vert \sim \eta\frac{U}{L^{2}}.$
+$--\rightarrow$
 
 Le nombre de Reynolds est le rapport de ces deux ordres de grandeur :
 
@@ -479,9 +495,9 @@ Ce nombre sans dimension compare l'importance des forces d'inertie à celle des 
 $R_{e} \ll 1$ signale un écoulement dominé par la viscosité (laminaire, réversible), $R_{e} \gg 1$ un écoulement
 dominé par l'inertie (généralement turbulent).
 **Commentaire du correcteur.** L'erreur la plus fréquente est de comparer le terme instationnaire $\rho\partial\vec{v}/\partial t$ (qui donne un autre nombre sans dimension, le nombre de Strouhal, hors de propos ici)
-apuoulrieoubdteuntirer $R$ me. convectif $\rho(\vec{v} \cdot -$ g$-$ ra $\rightarrow$ d$)\vec{v}$ : c'est bien ce dernier qu'il faut comparer au terme visqueux
-
-$e$
+$--\rightarrow$
+au lieu du terme convectif $\rho(\vec{v} \cdot$ grad$)\vec{v}$ : c'est bien ce dernier qu'il faut comparer au terme visqueux
+pour obtenir $R_{e}$.
 
 **Question 16**
 
@@ -489,7 +505,8 @@ $e$
 
 **Rédaction.**
 
-$\rho\bigl(\frac{\partial\vec v}{\partial t} + (\vec{v} \cdot -$ g$-$ ra $\rightarrow$ d$)\vec{v}\bigr) = \rho\vec{g} - -$ g$-$ ra $\rightarrow$ d $P$ (équation d'Euler)
+$\bigl( --\rightarrow \bigr) --\rightarrow$
+$\rho \frac{\partial\vec v}{\partial t} + (\vec{v} \cdot$ grad$)\vec{v} = \rho\vec{g} -$ grad $P$ (équation d'Euler)
 
 $\square$
 
@@ -501,10 +518,11 @@ si l'énoncé les combine toutes deux dans la suite du problème.
 
 **Stratégie.** Écoulement à l'équilibre : vitesse nulle et stationnaire, l'équation d'Euler se réduit à
 l'équilibre hydrostatique.
-**Rédaction.** À l'équilibre, $\vec{v} = \vec0$ (donc les deux termes du membre de gauche de l'équation
+**Rédaction.** À l'équilibre, $\vec{v} = \vec{0}$ (donc les deux termes du membre de gauche de l'équation
 d'Euler s'annulent) :
 
-$\vec0 = \rho\vec{g} - -$ g$-$ ra $\rightarrow$ d $P_{e} =\Rightarrow -$ g$-$ ra $\rightarrow$ d $P_{e} = \rho\vec{g} = -\rho g\vec{e}_{z} =\Rightarrow \frac{dP_{e}}{dz} = -\rho g.$
+$--\rightarrow --\rightarrow$
+$\vec{0} = \rho\vec{g} -$ grad $P_{e} =\Rightarrow$ grad $P_{e} = \rho\vec{g} = -\rho g\vec{e}_{z} =\Rightarrow \frac{dP_{e}}{dz} = -\rho g.$
 
 En intégrant, avec $P_{e}(0) = P_{0}$ (pression atmosphérique à la surface non perturbée) :
 
@@ -521,13 +539,17 @@ erreur de signe ici se propage jusqu'à la relation de dispersion finale (Q20).
 **Stratégie.** Linéariser l'équation d'Euler autour de l'équilibre en négligeant le terme convectif
 (hypothèse de l'énoncé), et utiliser le résultat de Q17 pour simplifier le terme de pression.
 **Rédaction.** On écrit $P = P_{e}(z) + p(x,z,t)$ et $\vec{v}$ la perturbation de vitesse (nulle à l'équilibre).
-En négligeant $(\vec{v} \cdot -$ g$-$ ra $\rightarrow$ d$)\vec{v}$ dans l'équation d'Euler :
+$--\rightarrow$
+En négligeant $(\vec{v} \cdot$ grad$)\vec{v}$ dans l'équation d'Euler :
 
-$\rho\frac{\partial\vec v}{\partial t} = \rho\vec{g} - -$ g$-$ ra $\rightarrow$ d $P = \rho\vec{g} - -$ g$-$ ra $\rightarrow$ d $P_{e} - -$ g$-$ ra $\rightarrow$ d $p.$
+$--\rightarrow --\rightarrow --\rightarrow$
+$\rho\frac{\partial\vec v}{\partial t} = \rho\vec{g} -$ grad $P = \rho\vec{g} -$ grad $P_{e} -$ grad $p.$
 
-Or $-$ g$-$ ra $\rightarrow$ d $P_{e} = \rho\vec{g}$ (question 17), donc les deux premiers termes se compensent exactement :
+$--\rightarrow$
+Or grad $P_{e} = \rho\vec{g}$ (question 17), donc les deux premiers termes se compensent exactement :
 
-$\rho\frac{\partial\vec v}{\partial t} = --$ g$-$ ra $\rightarrow$ d $p (2)$
+$--\rightarrow$
+$\rho\frac{\partial\vec v}{\partial t} = -$ grad $p (2)$
 
 $\square$
 
@@ -560,8 +582,9 @@ $-\frac{f^{\prime\prime}(z)}{j\omega\rho} = \frac{jk^{2}}{\omega\rho}f(z) =\Righ
 
 $\square$
 
-$f$ fin $(z$ a$)$ **C** lee **o** s— **m** t l **m** roent **e** go **n** me **t** t **a** bi **i** el **r** re **e** sstu **d** rf **u** auc **c** ni **o** lee **r** é **r** dq **e** eu **c** pa **t** e **e** tri **u** od **r** nr**.** erLéue'nelnlfecahcetaneînu $f$ er,m $j$ sae(nnrstapc $j$ pormeélsp $j$ id $l^{2}$ eut $=$ e(l2$-$—) $1\rightarrow$)eseitnnucconomutrepssrtdesedseirbociuolithteéér: $\rightarrow$ elnacéveqéurriaafiptciioadnteioeennt
-
+**Commentaire du correcteur.** L'enchaînement complet (2) $\rightarrow$ incompressibilité $\rightarrow$ équation en
+$f(z)$ est long et il est facile de perdre un facteur $j$ (rappel $j^{2} = -1$) en cours de route : la vérification
+finale — retomber sur une équation réelle en $f$, sans $j$ résiduel — est un test de cohérence rapide et
 fiable.
 
 **Question 19**
@@ -570,8 +593,8 @@ fiable.
 en profondeur ( $H \gg \lambda$, fjord profond), puis utiliser la continuité de la pression en $z = 0$ pour fixer
 la constante, et enfin exploiter (2) pour obtenir $\psi(z)$.
 **Rédaction.** La solution générale de $f^{\prime\prime} - k^{2}f = 0$ est $f(z) = C_{1}e^{kz} + C_{2}e^{-kz}$. Le fjord étant
-tprrèosfopnrdoefounrd: (le $H$ te $\gg$ rm $\lambda$ e, $eo_{-}n_{kz}$ p,equuticdoinvseirdgéereqru $z$ an $\rightarrow$ d $z-\rightarrow\infty$)$-$, $\infty$ la p(ceartru $k$ rb $>$ at $0$ io)n, ddoeitpêrtersesieoxnclduo,itdorenscte $C$ r fi $=$ nie $0$.eInl
-$2$
+très profond ( $H \gg \lambda$, on peut considérer $z \rightarrow -\infty$), la perturbation de pression doit rester finie en
+profondeur : le terme $e^{-kz}$, qui diverge quand $z \rightarrow -\infty$ (car $k > 0$), doit être exclu, donc $C_{2} = 0$. Il
 reste $f(z) = Ae^{kz}$ (avec $A = C_{1}$), et la perturbation réelle de pression s'écrit
 
 $p(x,z,t) = Ae^{kz} cos(\omega t - kx)$
@@ -597,7 +620,8 @@ $\square$
 
 Enfin, d'après (2) projetée sur $\vec{e}_{z}$ en notation complexe, $\rho j\omega V_{z}(z) = -f^{\prime}(z) = -Ak e^{kz}$, soit
 
-$v(x,z,t) \cdot \vec{e}_{z} = V_{z}(z)e^{j(\omega t-kx)} = -\frac{Ak}{j\omega\rho}e^{kz} e^{j(\omega t-kx)} = -\frac{1}{j\omega\rho}\Bigl(Ak e^{kz}\Bigr)e^{j(\omega t-kx)},$
+$v(x,z,t) \cdot \vec{e}_{z} = V_{z}(z)e = -\frac{Ak}{j\omega\rho}e e = -\frac{1}{j\omega\rho} Ak e e ,$
+$j_{(\omega t-kx)} k_{z} j_{(\omega t-kx)} \Bigl( k_{z}\Bigr) j_{(\omega t-kx)}$
 
 ce qui, comparé à la forme demandée $v \cdot \vec{e}_{z} = -\frac{1}{j\omega\rho}\psi(z)e^{j(\omega t-kx)}$, identifie
 
@@ -622,8 +646,8 @@ $0$
 $-3 -2.5 -2 -1.5 -1 -0.5 0$
 $z$ (profondeur, $z \leq 0$)
 
-**F** $\vert z$ **i** $\vert$ **g**: **u** p **r** l **e** us **4** $k$– Desétcrgoriassnadnc(eloenxgpuoenuerntdi'eollneddeeclo'aumrtpel)i,tupdluesdelalahpoeurlteurebstatcioonnfi(n $p$ éeet $vp_{z}$ r)èsavdeec llaa psruorffoancdee—ur
-
+**Figure 4** – Décroissance exponentielle de l'amplitude de la perturbation ( $p$ et $v_{z}$) avec la profondeur
+$\vert z\vert$ : plus $k$ est grand (longueur d'onde courte), plus la houle est confinée près de la surface —
 comportement caractéristique de l'eau profonde ( $H \gg \lambda$).
 
 **Commentaire du correcteur.** Le point le plus subtil de cette question est le rôle de $e^{ka} \approx 1$ :
@@ -693,8 +717,8 @@ stilbène triacétylé (produit encore protégé, avant déprotection en resvér
 
 $AcO$- $C_{6}H_{4}$- $I + CH_{2}=CH$- $C_{6}H_{3}(OAc)_{2}$
 $Pd(0), cat. + -$
-$----_{E}-_{t3}-_{N}--\rightarrow AcO$- $C_{6}H_{4}$- $CH=CH$- $C_{6}H_{3}(OAc)_{2} (E) + Et_{3}NH I$
-
+$----_{E}-_{t}-_{N}--\rightarrow AcO$- $C_{6}H_{4}$- $CH=CH$- $C_{6}H_{3}(OAc)_{2} (E) + Et_{3}NH I$
+$3$
 $\square$
 
 **Commentaire du correcteur.** La sélectivité $E$ (trans) de la double liaison formée est une
@@ -951,7 +975,8 @@ grand coefficient de la HO en valeur absolue, car c'est lui qui assure le meille
 donc l'interaction stabilisante la plus forte.
 D'après le tableau du document 7, les coefficients de la HO valent en valeur absolue $0,08$; $0,13$;
 $0,51$; $0,67$; $0,38$; $0,24$; $0,24$ pour les atomes 1 à 7 respectivement : le maximum est atteint sur
-al'c **a** i **t** d **o** e **m**. **e 4** ( $\vert c\vert = 0,67$), c'est-à-dire précisément le carbone $\alpha$ central, commun aux deux fonctions
+l' **atome 4** ( $\vert c\vert = 0,67$), c'est-à-dire précisément le carbone $\alpha$ central, commun aux deux fonctions
+acide.
 
 L'attaque électrophile de B $r_{2}$ a lieu préférentiellement sur l'atome 4 (le carbone $\alpha$), en accord
 avec la monobromation observée en position $\alpha$.
@@ -968,14 +993,15 @@ coefficients, pas au constat final seul.
 **Stratégie.** Situer chaque étape dans la logique d'ensemble de la synthèse malonique d'un acide
 aminé (protection/activation avant alkylation, puis saponification avant décarboxylation finale).
 **Rédaction.**
-— **É** F **pr** i **t** s **oa** c **tp** h **é** e **eg** r **é5** p **e** a **s** (rEslo'é $\rightarrow$ utshaFfon)roml: (er2éd-éa'qecusidtiveifiarslceanétttihso,ynulindquupeadsr,iaffoconirdcmetieoanmnéaicnceoisdmsea)ailr:oelnepisqoduueeru(xgHéfn $o^{3}$ Onér $c^{+}$ etri)oenpnsusicusairtebestouéxrnyifilcicqaaurtbeisoannsoiodnnet
-
+— **Étape 5** (E $\rightarrow$ F) : ré-acidification du diacide aminomalonique ( $H_{3}O^{+}$) puis estérification de
+Fischer par l'éthanol (2 équivalents, un par fonction acide) : les deux fonctions carboxyliques sont
+**protégées** sous forme d'esters éthyliques, forme nécessaire pour générer ensuite un carbanion
 stabilisé (alkylation malonique) sans que les acides libres n'interfèrent.
-— **Ététgaépee** s **6** ou(sFf $\rightarrow$ ormGe)d:eaccyalrabtaiomnadtee l('NamHi–nCeOpaEr tle),ccheloqruofiolr'memapteêcdh'éetdhy'ilnete:rlaféfroenrc(tcioomn mameinnuecelsétop **p** h **r** i **o** le**-**
-$2$
+— **Étape 6** (F $\rightarrow$ G) : acylation de l'amine par le chloroformate d'éthyle : la fonction amine est **pro-**tégée sous forme de carbamate (NH–C $O_{2}$ Et), ce qui l'empêche d'interférer (comme nucléophile
 ou comme base) lors de l'alkylation basique de l'étape 7.
-— **É** rfien **t** sa **a** tla **p** en **e** tdse **9** (le'(étItan $\rightarrow$ peeuJt1r)0a.:lis **s** a **a** t **p** io **o** n **ni** d **fi** e **ca** l' **t** a **i** c **o** id **n** ebliabsriqeuiess(uNdaeOHl'o,z3onéoqluyisvea),leqnutsi)pdreéspadreeuxlaedsétecrasrbéotxhyyllaiqtuioens
-
+— **Étape 9** (I $\rightarrow$ J) : **saponification** basique (NaOH, 3 équivalents) des deux esters éthyliques
+restants (et neutralisation de l'acide libre issu de l'ozonolyse), qui prépare la décarboxylation
+finale de l'étape 10.
 $\square$
 
 **Commentaire du correcteur.** Cette synthèse est une variante de la synthèse malonique classique des acides aminés (habituellement via le malonate d'acétamido) : reconnaître ce schéma général
@@ -1025,8 +1051,9 @@ chlore, bon groupe partant, active fortement le carbonyle) : il réagit rapideme
 l'amine nucléophile de F, même à basse température, sans nécessiter d'activation supplémentaire
 — un choix classique pour acyler une amine dans des conditions douces (chimie de type Schotten-
 Baumann). NaHC $O_{3}$ joue le rôle de **base faible** : elle neutralise l'acide chlorhydrique libéré au
-cntrououcprlésfoadpiebhlli'elaepclyoilbuarrteisoa(nnpo(o $R$ nn-ipfi $N$ re $H$ or $t^{2}$ loe $+$ nsée $C$ es) $l$ t $C$ eer $O$ t $s^{2}$ dé $E$ éthp $t$ yl $\rightarrow$ alicqe $R$ ule-as $N$ rd $H$ ééa $C$ jcà $O$ tp $i^{2}$ or $E$ né $t$ sve $+$ nert $H$ ss $C$ dlaa $l$)nf,oscreFmq,auctioiomnntaradiniurteiepmnreotndl'tuaiàmt;uinnmeeasboisausseelfloeformertseet
-
+cours de l'acylation ( $R$- $NH_{2} + ClCO_{2}Et \rightarrow R$- $NHCO_{2}Et + HCl$), ce qui maintient l'amine sous forme
+nucléophile libre (non protonée) et déplace la réaction vers la formation du produit; mais elle est
+trop faible pour saponifier les esters éthyliques déjà présents dans F, contrairement à une base forte
 comme NaOH qui les hydrolyserait également.
 
 $ClCO_{2}Et$ : électrophile puissant, réagit sans activation; NaHC $O_{3}$ : neutralise HCl sans attaquer les esters de F.
@@ -1064,7 +1091,9 @@ H (4)
 **Figure 7** – Carbone asymétrique de l'acide L-aspartique et priorités CIP (H en arrière, sur le
 pointillé).
 
-pnootuaErbnllaepdlcaoeçnalfiangtLuH-rcay(tpsitoréinoinrLiet)é,(n4ca)etàsuelr'neaslrlerdi)èeruleesceutteulelrneeldeisesatntaotnuletsihsleoensrasai $1$ rcei $\rightarrow$.des $2$ a $\rightarrow$ mi $3$ n(éNs Hp $r^{2}$ o $\rightarrow$ téiCnOogOènHe $\rightarrow$ s (CàHl$'^{2}$ eCxOceOptHio)n:
+En plaçant H (priorité 4) à l'arrière et en lisant le sens $1 \rightarrow 2 \rightarrow 3$ (N $H_{2} \rightarrow$ COOH $\rightarrow$ C $H_{2}$ COOH) :
+pour la configuration L (naturelle) usuelle de tous les acides aminés protéinogènes (à l'exception
+notable de la L-cystéine), ce sens de lecture est antihoraire.
 
 L'acide (L)-aspartique est de configuration $(S).$
 
@@ -1106,8 +1135,8 @@ suite du problème (Q41) exploite précisément l'écart entre $[L](t)$ et $[L]_
 
 **Question 40**
 
-de l **S** a **t** q **r** u **a** e **t** s **é** t **g** io **i** n **e.** 3É9.crire la condition d'équilibre ( $d[L]/dt = 0$ à $t \rightarrow \infty$) et l'exploiter avec le résultat
-
+**Stratégie.** Écrire la condition d'équilibre ( $d[L]/dt = 0$ à $t \rightarrow \infty$) et l'exploiter avec le résultat
+de la question 39.
 **Rédaction.** À l'équilibre, $d[L]/dt = 0$, donc d'après la question 38 :
 
 $-k_{1}[L]_{\infty} + k_{-1}[D]_{\infty} = 0 =\Rightarrow k_{1}[L]_{\infty} = k_{-1}[D]_{\infty}.$
@@ -1142,11 +1171,12 @@ menée sans erreur de signe.
 
 **Question 42**
 
-l4'1a.id **S** e **t** d **ra** e **t** l **é**'a **g** n **i** n **e.** exCea1lc)ueltervé $y$ ri $=$ fie $l$ r $n\bigl($ l$'^{\frac{1-r}{1+r}}$ alig $\bigr)$ nepmouenrtc,hcaoqnufeorpmoeinàt ldauredloactuiomne $y$ nt $=$ 8 $y,_{0}$ tr$-$ ac $2$ e $k$ r $ty$ éteanblfioenàctliaonqudeest $t$ io(nà
-
-qcouueps **R** tlie **é** o **d** n $(t$ **a** 4 **c**$,$ 1 $r$ **ti** s$)$ **o**' **n** édc**.** uriAdtvo $y$ ec $($ cu $t)$ m $r^{0}=$ en $=$ t$-$ 8 $20k$ (( $t$ vaa(cldiedruoeristpeluupreasLsssuaànrt $t$ lep $=$ garr $0$ a,lp'oharveiagdninetelm)'.aonCrntaelxdcueel1ld',oeirng $y$ t $a_{i}$ enr $=$ visam $l$ l $n$ lee $\bigl($) $\frac{1-r_{i}}{1+r_{i}}]$, $0$ l$;$ a $2\bigr)]$ r)ep:laotuironchdaequlae
-
-$i i$
+**Stratégie.** Calculer $y = ln\bigl(\frac{1-r}{1+r}\bigr)$ pour chaque point du document 8, tracer $y$ en fonction de $t$ (à
+l'aide de l'annexe 1) et vérifier l'alignement, conforme à la relation $y = y_{0} -2kt$ établie à la question
+41.
+**Rédaction.** Avec $r_{0} = 0$ (acide pur L à $t = 0$, avant mort de l'organisme), la relation de la
+question 41 s'écrit $y(t) = -2kt$ (droite passant par l'origine). Calcul de $y_{i} = ln\bigl(\frac{1-r_{i}}{1+r_{i}}\bigr)$ pour chaque
+couple $(t_{i},r_{i})$ du document 8 (valeurs lues sur le graphe de l'annexe 1, intervalle $]0;2]$) :
 
 $t$ (h) 24 48 108 240 432 672 864 936
 $r$ 0,052 0,063 0,088 0,184 0,165 0,255 0,267 0,348
@@ -1156,10 +1186,11 @@ $y -0,10 -0,13 -0,18 -0,37 -0,33 -0,52 -0,55 -0,73$
 
 $0$
 
-$\Bigr)_{rr} -0.2$
-
-$\Bigl(^{-1}nl^{+1} -0.4$
-
+$\Bigr) -0.2$
+$-rr+$
+$\Bigl(^{11}$
+$n -0.4$
+$l$
 $=$
 $y$
 $-0.6$
@@ -1169,7 +1200,9 @@ $-0.8 \frac{ajustement}{0 200 400 600 800 1,000 1,200}$
 
 $t$ (h)
 
-**F** rdae **i** in **g** sto **u** sn **r** nf **e** oasbs **8** liele–ms)eV,néctresifiuqcruaiutnvioaenldidrdeoeilt'leh'oyprpadosrsteahnè1tse:pad $y$ r'o $=$ lr'odrr $l$ i $n$ eg $\bigl($ i1 $n^{\frac{1-r}{1+r}}$.e (d $\bigr)$ isepnerfsoinonctnioonrmdauletpemouprs.deLsedsopnoniénetssdse'atleigrrnaeinnt,
+**Figure 8** – Vérification de l'ordre 1 : $y = ln\bigl(\frac{1-r}{1+r}\bigr)$ en fonction du temps. Les points s'alignent
+raisonnablement sur une droite passant par l'origine (dispersion normale pour des données de terrain,
+dents fossiles), ce qui valide l'hypothèse d'ordre 1.
 
 L'alignement des points sur une droite passant par l'origine, malgré la dispersion expérimentale
 attendue pour des mesures anciennes sur dents fossiles, confirme la compatibilité avec un ordre 1.
@@ -1193,7 +1226,8 @@ proche de sa valeur d'équilibre $r_{\infty} = 1$), et l'annexe 1 pour évaluer 
 **Rédaction.** « Racémisé à 99 % » signifie que le rapport $r = [D]/[L]$ a atteint 99 % de sa valeur
 d'équilibre $r_{\infty} = 1$ (question 39), soit $r = 0,99$. D'après la relation de la question 41 (avec $r_{0} = 0$) :
 
-$ln\bigl(\frac{1 - r}{1 + r}\bigr) = -2kt =\Rightarrow t = -\frac{1}{2k} ln\bigl(\frac{1 - 0,99}{1 + 0,99}\bigr) = -\frac{1}{2k} ln\bigl(\frac{0,01}{1,99}\bigr) \approx -\frac{1}{2k} ln(0,005).$
+$\bigl( \bigr) \bigl( \bigr) \bigl( \bigr)$
+$ln \frac{1 - r}{1 + r} = -2kt =\Rightarrow t = -\frac{1}{2k} ln \frac{1 - 0,99}{1 + 0,99} = -\frac{1}{2k} ln \frac{0,01}{1,99} \approx -\frac{1}{2k} ln(0,005).$
 
 Sur le graphe de l'annexe 1 (intervalle $]0;0,1]$), on lit $ln(0,005) \approx -5,3$. Avec $k = k_{65} \approx 2,5 \cdot 10^{-4}$
 $h^{-1}$ :

@@ -14,10 +14,11 @@ remarque de jury.
 **Thème et fil directeur.** Les trois exercices sont indépendants et tiennent en quatre heures sans
 calculatrice.
 — L' **exercice 1** étudie la diagonalisabilité de matrices $2n\times2n$ écrites par blocs à partir d'une même
-smcaintdriécseà $A$ r $\in$ ac $\mathcal{M}$ in $e_{n}$ s $($ s $\mathbb{R}$ im$)$.pLleesfi:lldairpeacrtteiuerIersatmleènlieen $\bigl(e_{A}n_{A}$ tr $\bigr)$ e dàia $\bigl(g_{O}$ o $n_{O}$ al $\bigr)$ isapbairliuténeetcopnojluyngaôimsoens aexnpnluiclaittee,urlas
-
-— LpLa'a **e** r **x** stoi **e** em **r** I **c** mI **ic** me **e** soe **2** nttérrteauiqtdeuieepla $\bigl($ a $r^{A O}$ sfo $o^{A A}$ mn $\bigr)$ cmtnieo'en $S$ s $t_{n}$ gédenitaélgreaotmnraiaclxiesiamebtuled $m^{A}$ éqv $Vu^{A}$ e $e_{n}$ loddpaepne $n$ s $m^{O}$ vle $e^{2}$ a $n^{A}$ rctiaaesbnlteossétargiléeeomemneétntitèrirdqeéu(geoésnniénrredétérp $A$ oeun $=$ vde $O$ aln $a^{n}$ t.elosi.
-
+matrice $A \in \mathcal{M}_{n}(\mathbb{R})$. Le fil directeur est le lien entre diagonalisabilité et polynômes annulateurs
+scindés à racines simples : la partie I ramène $\bigl(_{A A}^{A A}\bigr)$ à $\bigl(_{O}^{O} 2_{A}^{O}\bigr)$ par une conjugaison explicite, la
+partie II montre que $\bigl(_{O}^{A} A^{A}\bigr)$ n'est diagonalisable que dans le cas totalement dégénéré $A = O_{n}$.
+— L' **exercice 2** étudie la somme $S_{n}$ et le maximum $V_{n}$ de $n$ variables géométriques indépendantes.
+La somme se traite par fonction génératrice et développement en série entière (on retrouve la loi
 de Pascal); le maximum se traite par sa fonction de répartition, et la partie III en tire l'équivalent
 $ln(n)/ln(1/q)$ de $E(V_{n})$ par comparaison série–intégrale.
 — L' **exercice 3** résout l'équation fonctionnelle $f^{\prime}(x) = f(\lambda x)$ pour $\lambda \in [-1,1]$ : cas particuliers
@@ -51,15 +52,18 @@ $(-1)^{n}$ parasite apparaîtrait). $Sp$ désigne le spectre réel.
 **Stratégie.** $A = diag(1,2)$ est symétrique, donc $M$ l'est aussi : le théorème spectral conclut sans
 aucun calcul. C'est la seule justification à donner ici — chercher les valeurs propres à ce stade serait
 répondre à la Q2.
-**Rédaction.** Ici $\left(1 0 1 0\right)$
-
-$M = \bigl(AA AA\bigr) = \left(01 20 01 20\right) \in \mathcal{M}_{4}(\mathbb{R}).$
-
+**Rédaction.** Ici
+$\left(1 0 1 0\right)$
+$\bigl(A A\bigr) 0 2 0 2$
+$M = = \left( \right) \in \mathcal{M}_{4}(\mathbb{R}).$
+$A A 1 0 1 0$
 $0 2 0 2$
 
 La matrice $A$ est diagonale donc symétrique : $A^{\top} = A$. Par conséquent
 
-$M^{\top} = \bigl(AA_{\top}^{\top} AA_{\top}^{\top}\bigr) = M,$
+$\top \bigl(A^{\top} A^{\top}\bigr)$
+$M = \top \top = M,$
+$A A$
 
 donc $M$ est une matrice symétrique réelle. D'après la forme matricielle du théorème spectral, toute
 matrice symétrique réelle est diagonalisable dans une base orthonormée, en particulier :
@@ -81,7 +85,9 @@ et comme l'application nulle, et $\mathbb{R}^{4} = F \oplus G$ pour des raisons 
 exactement la Q5.
 **Rédaction.** Pour $x,y \in \mathbb{R}^{2}$, en écrivant les vecteurs de $\mathbb{R}^{4}$ par blocs,
 
-$M \bigl(xy\bigr) = \bigl(AA\left(xx ++ yy\right)\bigr).$
+$\bigl(x\bigr) \bigl(A\left(x + y\right)\bigr)$
+$M = .$
+$y A x + y$
 
 (i) Si $y = -x$, ce vecteur est nul : $G = \{(x,-x)\}$, de dimension $2$, est contenu dans $kerM$. Comme
 $rg(M) = 2$ (les colonnes $1$ et $3$ de $M$ sont égales, de même que les colonnes $2$ et $4$, et les colonnes $1$
@@ -126,12 +132,14 @@ propres. Le facteur $2$ (et non $1$) devant $A$ est le point de vigilance numér
 
 **Stratégie.** On peut conclure par la caractérisation spectrale (les valeurs propres trouvées en Q2
 sont positives, l'une est nulle), mais le calcul direct de la forme quadratique est plus court et donne
-du même coup le vecteur qui met en défaut le carac $\bigl($ tèr $\bigr)$ e défini.
-$x 2 \top$
+du même coup le vecteur qui met en défaut le caractère défini.
+$\bigl(x\bigr) 2 \top$
 **Rédaction.** $M$ est symétrique (Q1). Soit $X =$ avec $x,y \in \mathbb{R}$ . En utilisant $A = A$ :
 $y$
 
-$X^{\top}MX = \bigl(x^{\top} y^{\top}\bigr)\bigl(AA\left(xx ++ yy\right)\bigr) = x^{\top}A(x + y) + y^{\top}A(x + y) = (x + y)^{\top}A(x + y).$
+$\top \bigl( \top \top\bigr)\bigl(A\left(x + y\right)\bigr) \top \top \top$
+$X MX = x y = x A(x + y) + y A(x + y) = (x + y) A(x + y).$
+$A x + y$
 
 En posant $z = x + y = (z_{1},z_{2})$ et puisque $A = diag(1,2)$ :
 
@@ -139,8 +147,9 @@ $X^{\top}MX = z_{1}^{2} + 2z_{2}^{2} \geqslant 0.$
 
 Ceci vaut pour tout $X \in \mathbb{R}^{4}$, donc $M$ est symétrique positive : $M \in \mathcal{S}_{4}^{+}(\mathbb{R})$ .
 
-En revanche, $M$ n'est pas définie positive : pour $X_{0} = \bigl(-xx\bigr)$ avec $x = (1,0) /= 0$, on a $X_{0} /= 0$
-
+$\bigl( x \bigr)$
+En revanche, $M$ n'est pas définie positive : pour $X_{0} =$ avec $x = (1,0) /= 0$, on a $X_{0} /= 0$
+$-x$
 et $z = x + (-x) = 0$, donc $X_{0}^{\top}MX_{0} = 0$.
 
 $M$ est positive mais non définie positive ( $kerM /= \{0\}$).
@@ -158,19 +167,23 @@ $X_{0}$ sans vérifier qu'il est non nul, et confondre « positive » et « à c
 
 **Stratégie.** Pour établir qu'une matrice est inversible d'inverse donné, le plus sûr est de vérifier
 le produit. En dimension finie, une seule des deux égalités $PQ = I$ ou $QP = I$ suffit; on donne les
-deux, le calcul par blocs coûtant $\bigl($ deux lign $\bigr)$ es.
+deux, le calcul par blocs coûtant deux lignes.
+$\bigl(I_{n} -I_{n}\bigr)$
 **Rédaction.** Posons $Q = \frac{1}{2}$ . Les blocs sont tous dans $\mathcal{M}_{n}(\mathbb{R})$, donc les tailles sont
-$I_{n} -I_{n}$
 $I_{n} I_{n}$
 compatibles et le produit par blocs est licite. On calcule :
 
-$QP = \frac{1}{2} \bigl(II_{n}^{n} -II_{n}^{n}\bigr)\bigl(-II_{n}^{n} II_{n}^{n}\bigr) = \frac{1}{2} \bigl(II_{n}^{n} +- II_{n}^{n} II_{n}^{n} -+ II_{n}^{n}\bigr) = \frac{1}{2} \bigl(2OI_{n}^{n} 2OI_{n}^{n}\bigr) = I_{2n},$
+$\bigl(I_{n} -I_{n}\bigr)\bigl( I_{n} I_{n}\bigr) \bigl(I_{n} + I_{n} I_{n} - I_{n}\bigr) \bigl(2I_{n} O_{n}\bigr)$
+$QP = \frac{1}{2} = \frac{1}{2} = \frac{1}{2} = I_{2n},$
+$I_{n} I_{n} -I_{n} I_{n} I_{n} - I_{n} I_{n} + I_{n} O_{n} 2I_{n}$
 
-$PQ = \frac{1}{2} \bigl(-II_{n}^{n} II_{n}^{n}\bigr)\bigl(II_{n}^{n} -II_{n}^{n}\bigr) = \frac{1}{2} \bigl(-II_{n}^{n}++II_{n}^{n} -II_{n}^{n}++II_{n}^{n}\bigr) = I_{2n}.$
+$\bigl( I_{n} I_{n}\bigr)\bigl(I_{n} -I_{n}\bigr) \bigl( I_{n} + I_{n} -I_{n} + I_{n}\bigr)$
+$PQ = \frac{1}{2} = \frac{1}{2} = I_{2n}.$
+$-I_{n} I_{n} I_{n} I_{n} -I_{n} + I_{n} I_{n} + I_{n}$
 
-Donc $P$ est inversible et $\bigl(I -I \bigr)$
+Donc $P$ est inversible et
+$-_{1} \bigl(I_{n} -I_{n}\bigr)$
 $P = \frac{1}{2} .$
-$-1 n n$
 $I_{n} I_{n}$
 
 $\square$
@@ -188,15 +201,20 @@ par $P^{-1}$ : c'est plus court que de calculer $PD$ et de comparer.
 
 **Rédaction.** D'abord
 
-$MP = \bigl(AA AA\bigr)\bigl(-II_{n} II_{n}\bigr) = \bigl(AA -- AA AA ++ AA\bigr) = \bigl(OO_{n} 22AA\bigr).$
+$\bigl(A A\bigr)\bigl( I_{n} I_{n}\bigr) \bigl(A - A A + A\bigr) \bigl(O_{n} 2A\bigr)$
+$MP = = = .$
+$A A -I_{n} I_{n} A - A A + A O_{n} 2A$
 
-$n n n$
-
-Puis $P^{-1}(MP) = \frac{1}{2} \bigl(II_{n}^{n} -II_{n}^{n}\bigr)\bigl(OO_{n}^{n} 22AA\bigr) = \frac{1}{2} \bigl(OO_{n}^{n} 22AA +- 22AA\bigr) = \bigl(OO_{n}^{n} O2A^{n}\bigr) = D.$
+Puis
+$-_{1} \bigl(I_{n} -I_{n}\bigr)\bigl(O_{n} 2A\bigr) \bigl(O_{n} 2A - 2A\bigr) \bigl(O_{n} O_{n}\bigr)$
+$P (MP) = \frac{1}{2} = \frac{1}{2} = = D.$
+$I_{n} I_{n} O_{n} 2A O_{n} 2A + 2A O_{n} 2A$
 
 Comme $P$ est inversible (Q4), on a bien $M = PDP^{-1}$ :
 
-$P^{-1}MP = D = \bigl(OO_{n}^{n} O2A^{n}\bigr),$ donc $M$ est semblable à $D.$
+$-_{1} \bigl(O_{n} O_{n}\bigr)$
+$P MP = D = ,$ donc $M$ est semblable à $D.$
+$O_{n} 2A$
 
 $\square$
 
@@ -216,17 +234,20 @@ $\chi_{D}$ plutôt que $\chi_{M}$. La matrice $\lambda I_{2n} - D$ est diagonale
 développements successifs par rapport à la première colonne font sortir $\lambda^{n}$.
 **Rédaction.** Comme $M$ et $D$ sont semblables (Q5), $\chi_{M} = \chi_{D}$. Soit $\lambda \in \mathbb{R}$ :
 
-$\lambda I_{2n} - D = \bigl(\lambda OI_{n}^{n} \lambda I_{n}O-^{n}2A\bigr).$
+$\bigl(\lambda I_{n} O_{n} \bigr)$
+$\lambda I_{2n} - D = .$
+$O_{n} \lambda I_{n} - 2A$
 
 Chacune des $n$ premières colonnes de cette matrice n'a qu'un coefficient non nul, le coefficient
 diagonal $\lambda$. En développant successivement le déterminant par rapport à sa première colonne, $n$ fois
 de suite, on obtient
 $\chi_{M}(\lambda) = det(\lambda I_{2n} - D) = \lambda^{n} det(\lambda I_{n} - 2A).$
 
-Or $\lambda I_{n}-2A = 2\bigl(\frac{\lambda}{2}I_{n} - A\bigr)$, et le dé $t_{n}$ ermi $\bigl($ nant est h $\bigr)$ omo $g_{n}$ ène $\bigl($ de $\bigr)$ degré $n$ en les colonnes d'une matrice
-de $\mathcal{M}_{n}(\mathbb{R})$, donc $det(\lambda I_{n} - 2A) = 2 det \frac{\lambda}{2}I_{n} - A = 2 \chi_{A} \frac{\lambda}{2}$ . Finalement
+Or $\lambda I_{n}-2A = 2\bigl(\frac{\lambda}{2}I_{n} - A\bigr)$, et le déterminant est homogène de degré $n$ en les colonnes d'une matrice
+de $\mathcal{M}_{n}(\mathbb{R})$, donc $det(\lambda I_{n} - 2A) = 2^{n} det\bigl(\frac{\lambda}{2}I_{n} - A\bigr) = 2^{n}\chi_{A}\bigl(\frac{\lambda}{2}\bigr)$. Finalement
 
-$\forall\lambda \in \mathbb{R}, \chi_{M}(\lambda) = \lambda^{n} 2^{n} \chi_{A}\bigl(\frac{\lambda}{2}\bigr).$
+$n n \bigl( \bigr)$
+$\forall\lambda \in \mathbb{R}, \chi_{M}(\lambda) = \lambda 2 \chi_{A} \frac{\lambda}{2} .$
 
 Spectre. Un réel $\lambda$ est valeur propre de $M$ si et seulement si $\chi_{M}(\lambda) = 0$, c'est-à-dire (puisque
 $2^{n} /= 0$) si et seulement si $\lambda = 0$ ou $\chi_{A}(\lambda/2) = 0$, soit $\lambda/2 \in Sp(A)$. Comme $n \geqslant 1$, le facteur $\lambda^{n}$ est
@@ -245,31 +266,40 @@ disjointe, mais $0$ y figure toujours.
 
 **Question 7**
 
-**Stratégie.** Tout repose sur une seule identité : pour $R \in \mathbb{R}[X]$, $R(D) = \Bigl(_{On}^{R(0)In} R_{(2A)}^{On}\Bigr)$, car $D$
+$\Bigl(_{R(0)In} O_{n} \Bigr)$
+**Stratégie.** Tout repose sur une seule identité : pour $R \in \mathbb{R}[X]$, $R(D) = O_{n} R_{(2A)}$ , car $D$
 
 est diagonale par blocs avec un bloc nul. On l'applique à $R = Q(X/2)$, ce qui traduit $R(D) = O_{2n}$
 en exactement les deux conditions de (i). Chaque étape étant une équivalence, les deux implications
 sont établies simultanément.
 **Rédaction.** Étape 1 : puissances de $D$. Pour $k \geqslant 1$,
 
-$D^{k} = \bigl(OO_{n}^{n} (2OA^{n})_{k}\bigr)$
+$k \bigl(O_{n} O_{n} \bigr)$
+$D = k$
+$O_{n} (2A)$
 
-(récurr $\bigl($ e $n_{I}$ c $e_{O}$ im $\bigr)$ médiate : $D^{k+1} = D^{k}D = \Bigl(_{On}^{On} (_{2A)}^{On}k \Bigr)\bigl(_{On}^{On} O_{2A}^{n} \bigr) = \Bigl(_{On}^{On} (_{2A)}^{On}k+1 \Bigr)$), tandis que $D^{0} =$
+$k_{+1} k \Bigl(_{On} O_{n} \Bigr)\bigl(_{On} O_{n} \bigr) \Bigl(_{On} O_{n} \Bigr) 0$
+(récurrence immédiate : $D = D D = O_{n} (_{2A)}k O_{n} 2_{A} = O_{n} (_{2A)}k+1$ ), tandis que $D =$
+$I_{2n} = \bigl(_{On}^{In} O_{In}^{n} \bigr)$.
 
-$I_{2n} = O_{n}^{n} I_{n}^{n}$ .
 Étape 2 : polynôme en $D$. Soit $R = \sum_{k=0}^{d} r_{k}X^{k} \in \mathbb{R}[X]$. Alors
 
-$R(D) = r_{0}I_{2n} + \sum_{k=1}^{d}r_{k}D^{k} = \bigl(rO^{0}I_{n}^{n} r_{0}I_{n} + \sum_{k=1}^{d}O^{n} r_{k}(2A)_{k}\bigr) = \bigl(R(O0)_{n}I^{n} RO(2^{n}A)\bigr).$ ( $\star$)
+$R(D) = r_{0}I_{2n} + \sum_{k=1}^{d}r_{k}D = k = .$ ( $\star$)
+$k \bigl(r_{0}I_{n} O_{n} \bigr) \bigl(R(0)I_{n} O_{n} \bigr)$
+$O_{n} r_{0}I_{n} + \sum_{k=1}^{d} r_{k}(2A) On R(2A)$
 
-Étape 3 : application à $R =_{k} Q(X/2)$. Po $s_{k}$ ons $R = Q\bigl(\frac{X}{2}\bigr) = \sum_{k=0}^{d} \frac{q_{k}}{2^{k}}X^{k} \in \mathbb{R}[X]$. On a $R(0) =$
-$Q(0)$ et $R(2A) = \sum_{k=0}^{d} \frac{q_{k}}{2^{k}}(2A) = \sum_{k=0}^{d} q_{k}A = Q(A)$. La relation $(\star)$ donne donc
+Étape 3 : application à $R = Q(X/2)$. Posons $R = Q\bigl(\frac{X}{2}\bigr) = \sum_{k=0}^{d} \frac{q_{k}}{2^{k}}X^{k} \in \mathbb{R}[X]$. On a $R(0) =$
+$Q(0)$ et $R(2A) = \sum_{k=0}^{d} \frac{q_{k}}{2^{k}}(2A)^{k} = \sum_{k=0}^{d} q_{k}A^{k} = Q(A)$. La relation $(\star)$ donne donc
 
-$Q\bigl(\frac{X}{2}\bigr)(D) = \bigl(Q(O0)_{n}I^{n} QO(A^{n})\bigr).$
+$\bigl( \bigr) \bigl(Q(0)I_{n} O_{n} \bigr)$
+$Q \frac{X}{2} (D) = .$
+$O_{n} Q(A)$
 
 Une matrice par blocs est nulle si et seulement si tous ses blocs le sont, et comme $n \geqslant 1$, $Q(0)I_{n} =$
 $O_{n} \Leftarrow\Rightarrow Q(0) = 0$. Par conséquent
 
-(ii) $\Leftarrow\Rightarrow \Bigl(Q(0) = 0$ et $Q(A) = O_{n}\Bigr) \Leftarrow\Rightarrow$ (i)$.$
+$\Bigl( \Bigr)$
+(ii) $\Leftarrow\Rightarrow Q(0) = 0$ et $Q(A) = O_{n} \Leftarrow\Rightarrow$ (i)$.$
 
 Chacune de ces deux étapes est une équivalence, donc (i) $\Rightarrow$ (ii) et (ii) $\Rightarrow$ (i) sont toutes deux établies.
 
@@ -277,8 +307,9 @@ Chacune de ces deux étapes est une équivalence, donc (i) $\Rightarrow$ (ii) et
 
 $\square$
 
-eqtuin **C** porn **o** o **m** d $\bigl(u_{O}^{O}$ **m** i $t_{I}^{O}$ **e** l **n** a $\bigr)$, **t** c **a** co **i** en **r** d **e** qiut **d** iio **u** fnai **c** $Q$ t **o** $($ a **r** $0$ p **r**$)$ **e** p **c** $=$ a **t** r **e** a $0$ î **u**,t **r** rsea**.** nL $R$ sa $($ l $0$ af$)$ aq $I$ u $u_{n}$ teeldledanel'séfqoleunidbvalsoleecrnasciutepdtéo'romiuebuberli.egIral ulfeacuhtteeram—uesscci'oetsnrtasitptaernrétclie:séc $D$ m $a^{0}$ se $=$ n $k$ t $=Il^{2}u^{n}0$ i
-
+**Commentaire du correcteur.** La faute de fond serait d'oublier le terme constant : $D^{0} = I_{2n}$
+et non $\bigl(_{O}^{O} O_{I} \bigr)$, ce qui fait apparaître $R(0)I_{n}$ dans le bloc supérieur gauche — c'est précisément lui
+qui produit la condition $Q(0) = 0$, sans laquelle l'équivalence tombe. Il faut aussi traiter le cas $k = 0$
 à part dans la récurrence de l'étape 1, et ne pas écrire « $Q(X/2)$ est un polynôme » sans le vérifier :
 la substitution $X \mapsto X/2$ envoie bien $\mathbb{R}[X]$ dans $\mathbb{R}[X]$.
 
@@ -294,8 +325,9 @@ suffit donc de montrer : $D$ diagonalisable $\Leftarrow\Rightarrow A$ diagonalis
 Sens $\Leftarrow$. Supposons $A$ diagonalisable et posons $\pi = \prod_{\mu\in Sp(A)}(X - \mu)$ : c'est un polynôme
 annulateur de $A$, scindé à racines simples (caractérisation de la diagonalisabilité). Posons
 
-$Q = \Bigl\{\pi$ si $0 \in Sp(A),$
-
+$\Bigl\{$
+$\pi$ si $0 \in Sp(A),$
+$Q =$
 $X \pi$ sinon.
 
 Dans les deux cas $Q$ est scindé à racines simples (dans le second, $0$ n'est pas racine de $\pi$, donc la
@@ -305,8 +337,8 @@ alors $Q(X/2) = \frac{c}{2^{deg Q}} \prod_{i}(X - 2\alpha_{i})$ est scindé à r
 Donc $D$ est diagonalisable.
 Sens $\Rightarrow$. Supposons $D$ diagonalisable et posons $R = \prod_{\nu\in Sp(D)}(X - \nu)$ : polynôme annulateur
 de $D$, scindé à racines simples. Posons $Q = R(2X) \in \mathbb{R}[X]$, de sorte que $Q(X/2) = R(X)$ annule
-$D$ : l'assertion (ii) est vérifiée, donc par la Q7, $Q(A)\bigl(= O_{n}$. E $\bigr)$ nfin, si $R = c\prod_{j}(X - \nu_{j})$ avec les $\nu_{j}$
-deux à deux distincts, alors $Q = R(2X) = c2\prod_{j}^{degR} X - \frac{\nu_{j}}{2}$ est scindé à racines simples. Donc $A$
+$D$ : l'assertion (ii) est vérifiée, donc par la Q7, $Q(A) = O_{n}$. Enfin, si $R = c\prod_{j}(X - \nu_{j})$ avec les $\nu_{j}$
+deux à deux distincts, alors $Q = R(2X) = c2\prod_{j}^{degR}\bigl(X - \frac{\nu_{j}}{2}\bigr)$ est scindé à racines simples. Donc $A$
 admet un polynôme annulateur scindé à racines simples : $A$ est diagonalisable.
 
 $M$ est diagonalisable $\Leftarrow\Rightarrow A$ est diagonalisable.
@@ -328,26 +360,32 @@ manipule, et c'est la similitude de la Q5 qui autorise le transfert.
 **Question 9**
 
 **Stratégie.** Récurrence sur $k$, en utilisant le produit par blocs. Le seul point délicat est l'initialisation : la formule doit être vraie pour $k = 0$, avec la convention $A^{0} = I_{n}$.
-**Rédaction.** Notons $\mathcal{P}(k)$ : « $M^{k} = \bigl(OA_{n}^{k} kAA_{k}^{k}\bigr)$ ».
-
-Initialisation. Pour $k = 0$ : $M^{0} = I_{2n} = \bigl(OI_{n}^{n} OI_{n}^{n}\bigr)$ et la formule donne $\bigl(OA_{n}^{0} 0A\cdot A_{0}^{0}\bigr) =$
-
-$\bigl(OI_{n}^{n} OI_{n}^{n}\bigr)$ : $\mathcal{P}(0)$ est vraie.
-
+$k \bigl(A^{k} kA^{k}\bigr)$
+**Rédaction.** Notons $\mathcal{P}(k)$ : « $M = k$ ».
+$O_{n} A$
+$0 \bigl(I_{n} O_{n}\bigr) \bigl(A^{0} 0 \cdot A^{0}\bigr)$
+Initialisation. Pour $k = 0$ : $M = I_{2n} =$ et la formule donne $0 =$
+$O_{n} I_{n} O_{n} A$
+$\bigl(I_{n} O_{n}\bigr)$
+: $\mathcal{P}(0)$ est vraie.
+$O_{n} I_{n}$
 Hérédité. Soit $k \in \mathbb{N}$ tel que $\mathcal{P}(k)$ soit vraie. Alors
 
-$M_{k+1} = M_{k}M = \bigl(OA^{k} kAA_{k}^{k}\bigr)\bigl(OA AA\bigr) = \bigl(AO^{k}AA++kAA_{k}^{k}OO_{n} AO^{k}AA++kAA_{k}^{k}AA\bigr),$
+$k_{+1} k \bigl(A^{k} kA^{k}\bigr)\bigl( A A\bigr) \bigl(A^{k}A + kA^{k}O_{n} A^{k}A + kA^{k}A\bigr)$
+$M = M M = k = k k ,$
+$O_{n} A O_{n} A O_{n}A + A O_{n} O_{n}A + A A$
 
-$n n n n n$
-
-c'est-à-dire $k_{+1} \bigl(A_{k+1} (k + 1)A_{k+1}\bigr)$
+c'est-à-dire $k_{+1} k_{+1}$
+$k_{+1} \bigl(A (k + 1)A \bigr)$
 $M = k_{+1} ,$
 $O_{n} A$
 
 ce qui est $\mathcal{P}(k + 1)$.
 
 Par récurrence :
-$\forall k \in \mathbb{N}, M^{k} = \bigl(OA_{n}^{k} kAA_{k}^{k}\bigr).$
+$k \bigl(A^{k} kA^{k}\bigr)$
+$\forall k \in \mathbb{N}, M = k .$
+$O_{n} A$
 
 $\square$
 
@@ -362,19 +400,25 @@ $\sum_{k} kq_{k}A^{k} = AQ^{\prime}(A)$.
 
 **Rédaction.** Écrivons $Q = \sum_{k=0}^{d} q_{k}X^{k}$. Par linéarité de l'écriture par blocs et d'après la Q9 :
 
-$k \left(\left(\sum_{k=0}^{d}q_{k}A^{k} \sum_{k=0}^{d}kq_{k}A^{k}\right)\right) \left(Q(A) \sum_{k=1}^{d}kq_{k}A_{k}\right)$
-$Q(M) = \sum_{k=0}^{d}q_{k}M = \left( k \right) = \left( \right).$
-$O_{n} \sum_{k=0}^{d}q_{k}A O_{n} Q(A)$
+$\sum_{k=0}^{d}q_{k}A^{k} \sum_{k=0}^{d}kq_{k}A^{k} \left( k\right)$
+$\left( \right)$
+$k \left( \right) Q(A) \sum_{k=1}^{d}kq_{k}A$
+$Q(M) = \sum_{k=0}^{d}q_{k}M = = \left( \right).$
+$\left( \sum_{k=0}^{d} k \right)$
+$O_{n} q_{k}A O_{n} Q(A)$
 
 Or $Q^{\prime} = \sum_{k=1}^{d} kq_{k}X^{k-1}$, donc $AQ^{\prime}(A) = \sum_{k=1}^{d} kq_{k} AA^{k-1} = \sum_{k=1}^{d} kq_{k}A^{k}$. D'où
 
-$\forall Q \in \mathbb{R}[X], Q(M) = \bigl(QO(A_{n}) AQQ(^{\prime}A(A) )\bigr).$
+$\bigl(Q(A) AQ^{\prime}(A)\bigr)$
+$\forall Q \in \mathbb{R}[X], Q(M) = .$
+$O_{n} Q(A)$
 
 $\square$
 
 **Commentaire du correcteur.** Le terme $k = 0$ disparaît de la somme de droite (il est nul) mais
 pas de celles de gauche et du bas : c'est là qu'on se trompe en décalant les indices. Noter aussi que
-$AAQQ_{\prime}^{\prime}\left(AA\right)$, $=$ on $Q$ l $a^{\prime}($ c $A$ o$)$ n $A$ serivcei,. puisque $A$ commute avec tout polynôme en $A$; l'énoncé impose l'écriture
+$AQ^{\prime}\left(A\right) = Q^{\prime}(A)A$ ici, puisque $A$ commute avec tout polynôme en $A$; l'énoncé impose l'écriture
+$AQ^{\prime} A$ , on la conserve.
 
 **Question 11**
 
@@ -384,14 +428,15 @@ servira en Q12). Une fois $A$ diagonalisable, tout polynôme en $A$ est diagonal
 s'obtient en composant.
 **Rédaction.** Par hypothèse $S(M) = O_{2n}$ ; d'après la Q10,
 
-$\bigl(SO(A_{n}) ASS(^{\prime}A(A) )\bigr) = O_{2n} =\Rightarrow S(A) = O_{n}$ et $AS^{\prime}(A) = O_{n}.$ ( $\dagger$)
+$\bigl(S(A) AS^{\prime}(A)\bigr) \prime$
+$= O_{2n} =\Rightarrow S(A) = O_{n}$ et $AS (A) = O_{n}.$ ( $\dagger$)
+$O_{n} S(A)$
 
 Ainsi $S$ est un polynôme annulateur de $A$, scindé à racines simples sur $\mathbb{R}$ : $A$ est diagonalisable.
 Il existe donc $P \in GL_{n}(\mathbb{R})$ et $\Delta = diag(\mu_{1},...,\mu_{n})$, où $\mu_{1},...,\mu_{n}$ sont les valeurs propres de $A$
 répétées avec multiplicité, telles que $A = P\Delta P^{-1}$.
-avecP $T$ ou $($ r $\Delta$ t$)$ o $=$ ut $dkia\in g\bigl(\mathbb{N}T$, $(\mu A^{k}),=..P.,\Delta T^{k}(\mu P^{-})^{1}\bigr)$,. dAopnpclipqaurélàin $T$ éa $=$ rit $S$ é$,_{\prime}$ p:our tout $T \in \mathbb{R}[X]$, $T(A) = P T(\Delta)P^{-1}$
-
-$1 n$
+Pour tout $k \in \mathbb{N}$, $A^{k} = P\Delta^{k}P^{-1}$, donc par linéarité, pour tout $T \in \mathbb{R}[X]$, $T(A) = P T(\Delta)P^{-1}$
+avec $T(\Delta) = diag\bigl(T(\mu_{1}),...,T(\mu_{n})\bigr)$. Appliqué à $T = S^{\prime}$ :
 
 $S^{\prime}(A) = P diag\bigl(S^{\prime}(\mu_{1}),...,S^{\prime}(\mu_{n})\bigr)P^{-1}.$
 
@@ -405,8 +450,8 @@ $\square$
 **Commentaire du correcteur.** Deux précautions. (a) L'implication $(\dagger)$ utilise le fait qu'une
 matrice par blocs est nulle si et seulement si chacun de ses blocs l'est; c'est immédiat, mais il faut
 l'écrire, car c'est de là que sortent les deux relations dont la Q12 a besoin. (b) Le spectre de $T(A)$
-e $T$ s $($ t $STp\left(ASp))(A\subset))S$ p $p$ a $($ r $T$ c $($ e $A$ q$)$ u$)$ ed $A$ anesstundisaegnosneatlisl'aébglael;itséapnesudtiatgoomnbaelirsaebnilditééfaount nsu'ar e $\mathbb{R}$ n. gIcéinélaradliqaguoenla'ilniscalubsiliiotné
-
+est $T\left(Sp(A))$ parce que $A$ est diagonalisable; sans diagonalisabilité on n'a en général que l'inclusion
+$T(Sp A)) \subset Sp(T(A))$ dans un sens et l'égalité peut tomber en défaut sur $\mathbb{R}$. Ici la diagonalisabilité
 de $A$ vient d'être démontrée : on peut s'en servir.
 
 **Question 12**
@@ -414,8 +459,8 @@ de $A$ vient d'être démontrée : on peut s'en servir.
 **Stratégie.** $S$ est scindé à racines simples : en une racine simple, la dérivée ne s'annule pas.
 Comme $Sp(A)$ est contenu dans l'ensemble des racines de $S$, le spectre de $S^{\prime}(A)$ ne contient pas $0$ :
 $S^{\prime}(A)$ est inversible. La relation $AS^{\prime}(A) = O_{n}$ force alors $A = O_{n}$, et la réciproque est immédiate.
-$O_{n}$ **R** (Q **é** 1 **d** 1 **a**) **c** o **t** n **io** t **n** ir**.** e $SS^{\prime}\left(AA\right)x$ es $=$ t i $0$ n,voerrs $S$ ib $($ l $A$ e.$)x$ So $=$ it $S\mu(\mu\in)xS$, $p$ d $(A$ on$)$ cet $S(x\mu/=) =0 0$ un: tvoeuctteeuvralperuorppreroapsrseocdieé. $A$ Deest $S$ r $($ a $A$ c$)$ in $=$ e
-
+**Rédaction.** $S^{\prime}\left(A\right)$ est inversible. Soit $\mu \in Sp(A)$ et $x /= 0$ un vecteur propre associé. De $S(A) =$
+$O_{n}$ (Q11) on tire $S A x = 0$, or $S(A)x = S(\mu)x$, donc $S(\mu) = 0$ : toute valeur propre de $A$ est racine
 de $S$. Comme $S$ est scindé à racines simples, écrivons $S = c\prod_{i=1}^{r}(X - \alpha_{i})$ avec $c /= 0$ et les $\alpha_{i}$ deux
 à deux distincts. Pour $j$ fixé,
 $S^{\prime}(\alpha_{j}) = c\prod_{i/=j}(\alpha_{j} - \alpha_{i}) /= 0,$
@@ -428,14 +473,18 @@ Condition nécessaire et suffisante. Supposons $M$ diagonalisable. La relation $
 la Q11 donne, en multipliant à droite par $S^{\prime}(A)^{-1}$ : $A = O_{n}$. Réciproquement, si $A = O_{n}$ alors
 $M = \bigl(_{On}^{On} O_{On}^{n} \bigr) = O_{2n}$, qui est diagonale donc diagonalisable. D'où
 
-$M = \bigl(OA_{n} AA\bigr)$ est diagonalisable $\Leftarrow\Rightarrow A = O_{n}.$
+$\bigl( A A\bigr)$
+$M =$ est diagonalisable $\Leftarrow\Rightarrow A = O_{n}.$
+$O_{n} A$
 
 $\square$
 
 $M$ diagonalisable
 $\exists S$ scindé à racines simples, $S(M) = O_{2n}$
 
-Q10 : $S(M) = \bigl(SO(A_{n}) ASS(^{\prime}A(A) )\bigr)$
+$\bigl(S(A) AS^{\prime}(A)\bigr)$
+Q10 : $S(M) =$
+$O_{n} S(A)$
 
 $S(A) = O_{n} \prime$
 $AS (A) = O_{n}$
@@ -458,7 +507,8 @@ notera que le résultat est cohérent avec l'intuition : pour $A /= O_{n}$, la m
 de Jordan » $\bigl(_{0 \mu}^{\mu \ast}\bigr)$ qui interdit la diagonalisabilité.
 ## Exercice 2 — Autour de la loi géométrique
 
-$]$ **C** $0,$ **o** $1$ **n** $[$ **v**. **entions.** $X \hookleftarrow\rightarrow \mathcal{G}(p)$ signifie $X(\Omega) = \mathbb{N}^{\ast}$ et $P(X = k) = pq^{k-1}$ pour $k \in \mathbb{N}^{\ast}$, avec $q = 1 - p \in$
+**Conventions.** $X \hookleftarrow\rightarrow \mathcal{G}(p)$ signifie $X(\Omega) = \mathbb{N}^{\ast}$ et $P(X = k) = pq^{k-1}$ pour $k \in \mathbb{N}^{\ast}$, avec $q = 1 - p \in$
+$]0,1[$.
 
 **Partie I — Étude de la variable aléatoire** $S_{n}$
 
@@ -501,8 +551,8 @@ $V (S_{n}) = \sum_{k=1}^{n}V (X_{k}) = V (S_{n}) = \frac{nq}{p^{2}} = \frac{n(1 
 $\square$
 
 **Commentaire du correcteur.** L'erreur récurrente est d'écrire $V (S_{n}) = nV (X_{1})$ sans mentionner l'indépendance — c'est précisément l'hypothèse qui fait tomber les covariances. À l'inverse,
-i $S$ nvo $\rightarrow$ qu $n$ erplr'einsqduéepesnûdreamnceentp,oeutrl'lo'enspréertaronucveee $E$ st $($ i $S$ nu$)$ ti $\rightarrow$ le. $n$ C,o $V$ n $($ t $S$ rôl$)$ e $\rightarrow$ de $0$ c.ohérence : avec $p \rightarrow 1$ ( $q \rightarrow 0$),
-$n n n$
+invoquer l'indépendance pour l'espérance est inutile. Contrôle de cohérence : avec $p \rightarrow 1$ ( $q \rightarrow 0$),
+$S_{n} \rightarrow n$ presque sûrement, et l'on retrouve $E(S_{n}) \rightarrow n$, $V (S_{n}) \rightarrow 0$.
 
 **Question 15**
 
@@ -542,20 +592,21 @@ donne $G_{Sm} = G_{Sm-1+Xm} = G_{Sm-1}G_{Xm}$, d'où le résultat. Ainsi
 $G_{Sn}(t) = \prod_{k=1}^{n}G_{X_{k}}(t) = \bigl(G_{X1}(t)\bigr)^{n}$
 
 (la dernière égalité car les $X_{k}$ ont toutes la même loi, donc la même fonction génératrice).
-convÉetragpeee2t : calcul de $G_{X1}$. Pour $\vert t\vert < 1$, on a $\vert qt\vert \leqslant \vert t\vert < 1$, donc la série géométrique de raison $qt$
-
+Étape 2 : calcul de $G_{X1}$. Pour $\vert t\vert < 1$, on a $\vert qt\vert \leqslant \vert t\vert < 1$, donc la série géométrique de raison $qt$
+converge et
 $G_{X1}(t) = \sum_{k=1}^{+\infty}P(X_{1} = k)t^{k} = \sum_{k=1}^{+\infty}pq^{k-1}t^{k} = pt\sum_{k=1}^{+\infty}(qt)^{k-1} = \frac{pt}{1 - qt}.$
 
 (Le terme $k = 0$ est nul puisque $P(X_{1} = 0) = 0$.) En reportant :
 
-$\forall t \in] - 1,1[, G_{Sn}(t) = \bigl(\frac{pt}{1 - qt}\bigr)^{n} .$
+$\bigl( \bigr)^{n}$
+$\forall t \in] - 1,1[, G_{Sn}(t) = \frac{pt}{1 - qt} .$
 
 $\square$
 
 **Commentaire du correcteur.** Trois points. (a) L'indépendance de $S_{m-1}$ et $X_{m}$ n'est pas
 donnée par l'énoncé : elle se déduit de l'indépendance mutuelle par le lemme des coalitions, qu'il
-feasuttancqoumismeecr.ar(b $0$) $<$ La $q$ co $<$ nd $1$ itieotn $\vert t\vert\vert qt<\vert <1$. $1$ (dco)itLêetrfaecvtéeruirfié $t$ eaauvannutmdéerasotemumr evrielnatsdéruiedgéécoamlaégteri $X$ que $\geqslant$; el $1$ le;
-$1$
+faut nommer. (b) La condition $\vert qt\vert < 1$ doit être vérifiée avant de sommer la série géométrique; elle
+est acquise car $0 < q < 1$ et $\vert t\vert < 1$. (c) Le facteur $t$ au numérateur vient du décalage $X_{1} \geqslant 1$;
 avec la convention « nombre d'échecs » ( $X \geqslant 0$) on trouverait $p/(1 - qt)$. Un contrôle immédiat :
 $G_{Sn}(1) = (p/(1 - q))^{n} = 1$.
 
@@ -570,20 +621,27 @@ $(1 + x)^{\alpha} = \sum_{j=0}^{+\infty} \frac{\alpha(\alpha - 1)\cdot\cdot\cdot
 
 Prenons $\alpha = -n$ et $x = -qt$, licite car $\vert qt\vert < 1$ pour $t \in] - 1,1[$. Le coefficient d'indice $j$ vaut
 
-$\frac{(-n)(-n - 1)\cdot\cdot\cdot(-n - j + 1)}{j!}(-q)^{j} = \frac{(-1)^{j} n(n + 1)\cdot\cdot\cdot(n + j - 1)}{j!}(-1)^{j}q^{j} = \bigl(n +jj - 1\bigr)q^{j},$
+$\frac{(-n)(-n - 1)\cdot\cdot\cdot(-n - j + 1)}{j!}(-q) = \frac{(-1)^{j} n(n + 1)\cdot\cdot\cdot(n + j - 1)}{j!}(-1) q = q ,$
+$j j j \bigl(n + j - 1\bigr) j$
+$j$
 
 car $n(n + 1)\cdot\cdot\cdot(n + j - 1) = \frac{(n + j - 1)!}{(n - 1)!}$. Donc, pour $t \in] - 1,1[$,
 
-$(1 - qt)^{-n} = \sum_{j=0}^{+\infty}\bigl(n +jj - 1\bigr)q^{j}t^{j},$ puis $(pt)^{n}(1 - qt)^{-n} = \sum_{j=0}^{+\infty}\bigl(n +jj - 1\bigr)p^{n}q^{j} t^{n+j}.$
+$(1 - qt) = \sum_{j=0}^{+\infty} q t ,$ puis $(pt) (1 - qt) = \sum_{j=0}^{+\infty} p q t .$
+$-_{n} \bigl(n + j - 1\bigr) j j n -_{n} \bigl(n + j - 1\bigr) n j n_{+j}$
+$j j$
 
-obtiIednetntification. Posons $k = n + j$, c'est-à-dire $j = k - n$; comme $\bigl(_{j}^{n+j-1}\bigr) = \bigl(_{k-n}^{k-1}\bigr) = \bigl(_{n-1}^{k-1}\bigr)$, on
-
-$G_{Sn}(t) = \sum_{k=n}^{+\infty}\bigl(nk -- 11\bigr)p^{n}q^{k-n} t^{k}.$
+Identification. Posons $k = n + j$, c'est-à-dire $j = k - n$; comme $\bigl(_{j}^{n+j-1}\bigr) = \bigl(_{k-n}^{k-1}\bigr) = \bigl(_{n-1}^{k-1}\bigr)$, on
+obtient
+$G_{Sn}(t) = \sum_{k=n}^{+\infty} p q t .$
+$\bigl(k - 1\bigr) n k_{-n} k$
+$n - 1$
 
 Par ailleurs $G_{Sn}(t) = \sum_{k=0}^{+\infty} P(S_{n} = k)t^{k}$ sur $] - 1,1[$ (Q15, $R \geqslant 1$). Deux séries entières de rayon
 $\geqslant 1$ ayant la même somme sur $] - 1,1[$, l'unicité du développement en série entière donne l'égalité
-des coefficients : $\bigl(k - 1\bigr)$
-$\forall k \geqslant n, P(S_{n} = k) = p^{n} q^{k-n}$
+des coefficients :
+$\bigl(k - 1\bigr) n k_{-n}$
+$\forall k \geqslant n, P(S_{n} = k) = p q$
 $n - 1$
 (et $P(S_{n} = k) = 0$ pour $k < n$, conformément à la Q13). $\square$
 
@@ -602,14 +660,15 @@ $0$
 $3 4 5 6 7 8 9 10 11 12 13 14 15$
 $k$
 
-$k$ **F** po **i** $=$ **g** ly **u** n $7$ **r** o, **e** mesi **3** palé–rpaLrnèocsi.ed $n$ e$/Sp^{n}=$ po $1$ u $0$ r(Q $n$ 1 $=$ 4) $3$. Leta $p$ dé $=$ cr $0$ o$,$ i $3$ ss:ansuceppeostrtg $\left[$ éo $3$ m$,+$ é $\infty$ tri $\left[$ qu(eQ1d3e),ramisaoxnim $q$ u $=$ m $0$ a$,7$ u àvouisninfaagceteduer
+**Figure 3** – Loi de $S_{n}$ pour $n = 3$ et $p = 0,3$ : support $\left[3,+\infty\left[$ (Q13), maximum au voisinage de
+$k = 7$, espérance $n/p = 10$ (Q14). La décroissance est géométrique de raison $q = 0,7$ à un facteur
+polynomial près.
 
-$\bigl(_{n+j}$ **C** $\bigr)$ **ommentaire du correcteur.** Le point technique est le coefficient binomial : $\bigl(_{j}^{n+j-1}\bigr)\bigl(_{k}e_{-}t_{1}$ n $\bigr)$ on
-
-$j$ , et il faut opérer proprement le changement d'indice $k = n + j$ ainsi que la symétrie $k_{-n} =$
-$\bigl($ a $C^{k n}$ u $o^{- -}$ tn $o^{1 1}$ t $\bigr)$ rri.ôsLeleeà:pipdooeinuntrtidfi $n$ ee $=$ rrilge $1$ usoecunorerffieestctriole'unuvtnesic— $P$ it $($ é $S$ ladsu $=$ imd $k$ ép$)$ vlee $=$ loég $p$ pa $q$ p $l_{k}$ e $i_{-}$ tm $é_{1}$ e,dnleatselsonoimsgéémroieemseénntteriièsqruueffie:.rca'ietstpalessseaunlsacreguthméeonrtèmque.i
-
-$1$
+**Commentaire du correcteur.** Le point technique est le coefficient binomial : $\bigl(_{j}^{n+j-1}\bigr)$ et non
+$\bigl(_{j}^{n+j}\bigr)$, et il faut opérer proprement le changement d'indice $k = n + j$ ainsi que la symétrie $\bigl(_{k-n}^{k-1}\bigr) =$
+$\bigl(_{n-1}^{k-1}\bigr)$. Le point de rigueur est l'unicité du développement en série entière : c'est le seul argument qui
+autorise à identifier les coefficients — la simple égalité des sommes ne suffirait pas sans ce théorème.
+Contrôle : pour $n = 1$ on retrouve $P(S_{1} = k) = pq^{k-1}$, la loi géométrique.
 
 **Partie II — Loi de la variable aléatoire** $V_{n}$
 
@@ -647,12 +706,13 @@ $P(V_{n} \leqslant k) = \prod_{i=1}^{n}P(X_{i} \leqslant k) = \bigl(P(X_{1} \leq
 
 D'après la Q18, $P(X_{1} > k) = q^{k}$, d'où
 
-$\forall k \in \mathbb{N}^{\ast}, P(V_{n} \leqslant k) = \Bigl(1 - q^{k}\Bigr)^{n} .$
+$\ast \Bigl( k\Bigr)^{n}$
+$\forall k \in \mathbb{N} , P(V_{n} \leqslant k) = 1 - q .$
 
 $\square$
-luaneq **C** uine **o** ts **m** etiros **m** nec **e** t: **n** ioi **t** ln **a**.f **i** a **r** Lu **e**'tin **d** ld **u**'éécp **c** rei **o** rn **r** ed **r**,a **e** en **c** tc **t** e **e** n **u** ees **r** pt**.** aiLns'déliagsapcleiotnnésfaodbn'éldevrépenoeaumvreecfnatclasto $($ rr $V$ eis $l^{n}$ aetr $\leqslant$ i;ont $k$ o$)$ up $=$ toeus $\bigcap$ rle $\left($ s $XV_{n}X^{i}\leqslant\geqslant$ a $k$ y $k$ a $\right)$ n,etsqtmuliêemnc'eœeslutori **p**,d **a** lee **s**
-
-$i$
+**Commentaire du correcteur.** L'égalité d'événements $(V_{n} \leqslant k) = \bigcap\left(X_{i} \leqslant k\right)$ est le cœur de
+la question : il faut l'écrire, et ne pas la confondre avec la relation pour $V_{n} \geqslant k$ , qui n'est **pas**
+une intersection. L'indépendance est indispensable pour factoriser; toutes les $X_{i}$ ayant même loi, le
 produit devient une puissance $n$-ième.
 
 **Question 20**
@@ -675,15 +735,17 @@ par $n/(1 - q) = n/p$.
 Étape 2 : espérance finie. $V_{n}$ est à valeurs dans $\mathbb{N}^{\ast}$. Pour $N \geqslant 1$, en échangeant deux sommes
 finies :
 
-$\sum_{k=1}^{N}k P(V_{n} = k) = \sum_{k=1 j=0}^{N k-1}\sum P(V_{n} = k) = \sum_{j=0 k=j+1}^{N-1}\sum^{N} P(V_{n} = k) = \sum_{j=0}^{N-1}\Bigl(P(V_{n} > j) - P(V_{n} > N)\Bigr),$
+$\sum_{k=1}^{N}k P(V_{n} = k) = \sum_{k=1 j=0}^{N k-1}\sum P(V_{n} = k) = \sum_{j=0 k=j+1}^{N-1}\sum^{N} P(V_{n} = k) = \sum_{j=0}^{N-1} P(V_{n} > j) - P(V_{n} > N) ,$
+$\Bigl( \Bigr)$
 
 c'est-à-dire
 $\sum_{k=1}^{N}k P(V_{n} = k) = \sum_{j=0}^{N-1}\varphi_{n}(j) - N \varphi_{n}(N).$ ( $\ast\ast$)
 
-Comme $\varphi_{n}(N) \geqslant 0$, on en déduit $\sum_{k=1}^{N} kP(V_{n} = k) \leqslant \sum_{j=0}^{N-1} \varphi_{n}(j) \leqslant n/p$ : la séri $\bigl($ e à termes po $\bigr)$ sitifs
-$\sum_{k} kP(V_{n} = k)$ a ses sommes partielles majorées, donc elle converge. La famille $kP(V_{n} = k) k_{\in\mathbb{N}^{\ast}}$
+Comme $\varphi_{n}(N) \geqslant 0$, on en déduit $\sum_{k=1}^{N} kP(V_{n} = k) \leqslant \sum_{j=0}^{N-1} \varphi_{n}(j) \leqslant n/p$ : la série à termes positifs
+$\sum_{k} kP(V_{n} = k)$ a ses sommes partielles majorées, donc elle converge. La famille $\bigl(kP(V_{n} = k)\bigr)_{k\in\mathbb{N}^{\ast}}$
 est donc sommable : $V_{n}$ est d'espérance finie.
-(croÉistsaapnece3s:cpoamspsaagreéeàs,l $0$ a $<$ lim $q$ it $<$ e. $1$ D).'aEpnrèfsai $($ s $\ast$ a$)$ n,t $0N\leqslant\rightarrow N\varphi+^{n}\infty(N$ d$)$ a $\leqslant$ ns $n(N\ast\ast q),^{N}$ l,esetd $N$ eu $qx^{N}$ m $\rightarrow$ em $0$ brqeusacnodnv $N$ er $\rightarrow$ gen $+$ t $\infty$ et
+Étape 3 : passage à la limite. D'après $(\ast)$, $0 \leqslant N\varphi_{n}(N) \leqslant nNq^{N}$, et $Nq^{N} \rightarrow 0$ quand $N \rightarrow +\infty$
+(croissances comparées, $0 < q < 1$). En faisant $N \rightarrow +\infty$ dans $(\ast\ast)$, les deux membres convergent et
 
 $V_{n}$ est d'espérance finie et $E(V_{n}) = \sum_{k=0}^{+\infty}\Bigl(1 - \bigl(1 - q^{k}\bigr)^{n}\Bigr).$
 
@@ -730,8 +792,8 @@ $k$
 de raison $q$, ce qui explique que $E(V_{n})$ ne croisse que logarithmiquement en $n$ (Q25).
 
 **Commentaire du correcteur.** La faute serait d'écrire directement $P(V_{n} = k) = P(V_{n} \leqslant$
-$k$ fa$)$ u$-$ t a $P$ u $($ s $Vs^{n}$ i t $\leqslant$ ra $k$ ite$-$ r $1k)=$ sa $1$ ns(ljausctoifinevrenl'tiinocnlu $qs_{0}$ io $=$ n $1(Vd^{n}$ o $\leqslant$ nn $k$ e $-$ bi $1$ en$) \subset P\left(VV_{n}^{n} \leqslant\leqslant0k\right)$, $=$ qu $0$ i),aeuttocroinseclluaresoquusetrlaactfaiomni.llIel
-
+$k) - P(V_{n} \leqslant k - 1)$ sans justifier l'inclusion $(V_{n} \leqslant k - 1) \subset\left(V_{n} \leqslant k\right)$, qui autorise la soustraction. Il
+faut aussi traiter $k = 1$ (la convention $q^{0} = 1$ donne bien $P V_{n} \leqslant 0 = 0$), et conclure que la famille
 obtenue est bien une loi : on vérifie que $\sum_{k=1}^{K} P(V_{n} = k) = (1 - q^{K})^{n} \rightarrow 1$ par télescopage.
 
 **Partie III — Équivalent de l'espérance de** $V_{n}$
@@ -779,7 +841,8 @@ intégrant sur $[k,k + 1]$ (segment de longueur $1$) :
 
 $\int_{k}^{k+1} \varphi_{n}(x)dx \leqslant \varphi_{n}(k).$
 
-Econnvseormgemnat,nlt'inptoéugrra $k$ ledpear $0$ laà Q $K$ 22(,rlealastéiorine pdaerClahaQsl2e0s)) :puis en faisant $K \rightarrow +\infty$ (les deux suites
+En sommant pour $k$ de $0$ à $K$ (relation de Chasles) puis en faisant $K \rightarrow +\infty$ (les deux suites
+convergent, l'intégrale par la Q22, la série par la Q20) :
 
 $\int_{0}^{+\infty} \varphi_{n}(x)dx \leqslant \sum_{k=0}^{+\infty}\varphi_{n}(k) = E(V_{n}).$
 
@@ -848,8 +911,8 @@ $\int_{0}^{A} \varphi_{n}(x)dx = \int_{0}^{1-q} \bigl(1 - u^{n}\bigr) \frac{du}{
 
 (Le changement de variable est licite : $\psi$ est une bijection de classe $\mathcal{C}^{1}$ de $[0,A]$ sur $[0,1-q^{A}] \subset [0,1[$,
 et l'intégrande est continue.)
-Quand $A \rightarrow +\infty$, $1 - q^{A} \rightarrow 1$; le me $m_{j}$ bre de droite tend vers $\frac{-1}{lnq} \int_{0}^{1} \frac{1-u^{n}}{1-u}du$ par continuité de
-l'intégrale de la fonction continue $\sum_{j<n} u$ sur $[0,1]$, et le membre de gauche tend vers $\int_{0}^{+\infty} \varphi_{n}$
+Quand $A \rightarrow +\infty$, $1 - q^{A} \rightarrow 1$; le membre de droite tend vers $\frac{-1}{lnq} \int_{0}^{1} \frac{1-u^{n}}{1-u}du$ par continuité de
+l'intégrale de la fonction continue $\sum_{j<n} u^{j}$ sur $[0,1]$, et le membre de gauche tend vers $\int_{0}^{+\infty} \varphi_{n}$
 (Q22). D'où
 
 $\int_{0}^{+\infty} \varphi_{n}(x)dx = \frac{-1}{lnq} \int_{0}^{1} \frac{1 - u^{n}}{1 - u} du,$ soit $\int_{0}^{1} \frac{1 - u^{n}}{1 - u} du = -ln(q)\int_{0}^{+\infty} \varphi_{n}(x)dx.$
@@ -897,13 +960,15 @@ maximum de $n$ variables à queue géométrique ne croît que logarithmiquement,
 $S_{n}$ croît linéairement (Q14).
 
 **Commentaire du correcteur.** L'erreur de méthode consiste à conclure « $E(V_{n}) \sim I_{n}$ car
-éé $E$ qc $($ ru $V$ ii $r^{n}$ vea$)E$ l$-$ en $(V$ t $Ie^{n}$ s$)$ q $\leqslant\sim$ ue $l1n$ si $n$ »e$/$ ls $l$ la $n$ ens $q$ st,eqdnuidrieesneqtruaveietr $I$ s $n^{n}$ lé'gi $\rightarrow$ nafitinf $+$.i. $\infty$ ELn'efi:rnrdee«uur $\sim$ xd $l$ se $n$ uci $n$ atel»csusdlaocnnosntlsaliastceodniàffstéoaruenbntleciee $1$ r$/$ eles $l$ t $n$ s $($ ib $1$ go$/$ nr $q$ en$)$ déneee $l$ n $n$ reé $q$ pseootnndàt
-
-$n$
+$E(V_{n}) - I_{n} \leqslant 1$ » sans dire que $I_{n} \rightarrow +\infty$ : deux suites dont la différence est bornée ne sont
+équivalentes que si elles tendent vers l'infini. L'erreur de calcul consiste à oublier le signe de $lnq$ et à
+écrire $E(V_{n}) \sim lnn/lnq$, qui serait négatif. Enfin « $\sim lnn$ » sans la constante $1/ln(1/q)$ ne répond
 pas : l'énoncé demande un équivalent simple, pas un ordre de grandeur.
 ## Exercice 3 — Résolution d'une équation différentielle non ordinaire
 
-Rn $\lambda$' $x$ ae.pstpepladseuln'éenéoqnucaét:io $\lambda$ n $\in$ di $[$ ff$-$ é $1$ r$,$ e $1$ n$]$ t,ieeltle $S^{\lambda}$ or $=$ din $\{$ a $f$ ir$:$ e $\mathbb{R}$: $\rightarrow f^{\prime}(\mathbb{R}x)$ dyéreisvtabrelelié$;$ e $\forall$ à $x$ l $\in$ a $\mathbb{R}$ va$,$ le $fu^{\prime}$ r $(x$ d$)$ e $=ff$ e $($ n $\lambda x$ u$)$ n $\}$.auLt'réequpaotiinotn,
+Rappel de l'énoncé : $\lambda \in [-1,1]$, et $S_{\lambda} = \{f : \mathbb{R} \rightarrow \mathbb{R}$ dérivable $; \forall x \in \mathbb{R}, f^{\prime}(x) = f(\lambda x)\}$. L'équation
+n'est pas une équation différentielle ordinaire : $f^{\prime}(x)$ y est reliée à la valeur de $f$ en un autre point,
+$\lambda x$.
 
 Partie I — Généralités
 
@@ -913,10 +978,8 @@ Partie I — Généralités
 nulle) et stable par combinaison linéaire.
 **Rédaction.** Inclusion. Par définition, $S_{\lambda} \subset \mathcal{D}(\mathbb{R},\mathbb{R})$.
 
-Non-vacuité. La fonction nulle $0$ est dérivable et vérifie $0^{\prime}(x) = 0 = 0(\lambda x)$ pour tout $x$, donc
-$\widetilde \widetilde \widetilde$
-$0 \in S_{\lambda}$.
-$\widetilde$
+Non-vacuité. La fonction nulle $\widetilde{0}$ est dérivable et vérifie $\widetilde{0}^{\prime}(x) = 0 = \widetilde{0}(\lambda x)$ pour tout $x$, donc
+$\widetilde{0} \in S_{\lambda}$.
 
 Stabilité. Soient $f,g \in S_{\lambda}$ et $(\alpha,\beta) \in \mathbb{R}^{2}$. La fonction $h = \alpha f+\beta g$ est dérivable sur $\mathbb{R}$ (combinaison
 linéaire de fonctions dérivables) et, pour tout $x \in \mathbb{R}$,
@@ -1016,7 +1079,8 @@ directement, et le rapport tend vers $0$.
 $\frac{n(n-1)}{2}$
 **Rédaction.** Posons $a_{n} = \frac{\lambda}{n!}$ pour $n \in \mathbb{N}$. Comme $\lambda /= 0$, on a $a_{n} /= 0$ pour tout $n$. Alors
 
-$\vert\frac{a_{n+1}}{a_{n}}\vert = \frac{\vert\lambda\vert}{(n + 1)!}^{\frac{(n+1)n}{2}} \times \frac{n!}{\vert\lambda\vert}_{\frac{n(n-1)}{2}} = \frac{\vert\lambda\vert}{n + 1}^{\frac{n(n+1)-n(n-1)}{2}} = \frac{\vert\lambda\vert^{n}}{n + 1},$
+$\frac{(n+1)n}{2} \frac{n(n+1)-n(n-1)}{2}$
+$\vert\frac{a_{n+1}}{a_{n}}\vert = \frac{\vert\lambda\vert}{(n + 1)!} \times \frac{n!}{\vert\lambda\vert}_{\frac{n(n-1)}{2}} = \frac{\vert\lambda\vert}{n + 1} = \frac{\vert\lambda\vert^{n}}{n + 1},$
 
 puisque $\frac{n(n+1)}{2} - \frac{n(n-1)}{2} = n$. Or $\vert\lambda\vert \leqslant 1$, donc $0 \leqslant \frac{\vert\lambda\vert^{n}}{n+1} \leqslant \frac{1}{n+1} \rightarrow 0$.
 
@@ -1143,7 +1207,8 @@ $\mathcal{P}(n + 1)$ est vraie.
 
 Par récurrence :
 
-$\frac{\forall n \in , f est de classe \mathcal{C} sur et \forall t \in , f (t) = \lambda f \lambda t .}{\infty}\mathbb{N} n \mathbb{R} \mathbb{R} (^{n)} \frac{n(n-1)}{2} \bigl( n \bigr)$
+$\mathbb{N} n \mathbb{R} \mathbb{R} (^{n)} \frac{n(n-1)}{2} \bigl( n \bigr)$
+$\frac{\forall n \in , f est de classe \mathcal{C} sur et \forall t \in , f (t) = \lambda f \lambda t .}{\infty}$
 
 En particulier $f$ est de classe $\mathcal{C}$ sur $\mathbb{R}$, ce qui autorise l'emploi de la formule de Taylor admise par
 l'énoncé. $\square$
@@ -1156,14 +1221,14 @@ constitue pas une preuve.
 
 **Question 35**
 
-cpoamr **S** $s$ p $u$ **t** a **r** $p$ r **a** $é_{[-}$ e **t** $s_{a}$ **é**$._{,}g_{a]}$ **ie** $\vert f$**.** $\vert$ O(cnarm $\vert$ a $\lambda$ j $\vert$ o $\leqslant$ re $1\Vert gr^{n}$ a $\Vert m^{\infty}$ è $n^{,[-}e^{a}\lambda^{,a] n+}$ i $n^{1}t$ dédpaennsd $[$ a$-$ m $a$ m$,a$ e$]$ n),tedte $\vert xt -$: l $t$ a $\vert$ f $\leqslant$ or $2$ m $a$ u.lOe ndecolancQlu3t4pbaorrcnreoi $\vert$ s $fs^{(}a^{n}n^{+}c^{1}e^{)}$ s $\vert$
-
+**Stratégie.** On majore $\Vert g_{n}\Vert_{\infty,[-a,a]}$ indépendamment de $t$ : la formule de la Q34 borne $\vert f^{(n+1)}\vert$
+par $sup_{[-a,a]} \vert f\vert$ (car $\vert\lambda\vert \leqslant 1$ ramène $\lambda^{n+1}t$ dans $[-a,a]$), et $\vert x - t\vert \leqslant 2a$. On conclut par croissances
+comparées.
 **Rédaction.** Soient $a > 0$ et $x \in [-a,a]$ fixés. La fonction $f$ est continue sur le segment $[-a,a]$
-(imQp34o)r,ted)o.nc y est bornée : posons $M_{a} = sup_{[-a,a]} \vert f\vert < +\infty$ (le sup est atteint, mais seule la finitude
-
-$n_{+}S_{1}$ oit $t \in [-a,a]$ et $n_{n}\in_{+1}\mathbb{N}$. D'après la Q3 $4_{n},_{+}f_{1}^{(n+1)}(t) = \lambda^{\frac{(n+1)n}{2}}f(\lambda_{\frac{(n+1)n}{2}}^{n+1}t)$. Comme $\vert\lambda\vert \leqslant 1$, on a
-
-$\vert\lambda t\vert \leqslant \vert t\vert \leqslant a$, donc $\lambda t \in [-a,a]$ et $\vert f(\lambda t)\vert \leqslant M_{a}$ ; de plus $\vert\lambda \vert \leqslant 1$. Donc
+(Q34), donc y est bornée : posons $M_{a} = sup_{[-a,a]} \vert f\vert < +\infty$ (le sup est atteint, mais seule la finitude
+importe).
+Soit $t \in [-a,a]$ et $n \in \mathbb{N}$. D'après la Q34, $f^{(n+1)}(t) = \lambda^{\frac{(n+1)n}{2}}f(\lambda^{n+1}t)$. Comme $\vert\lambda\vert \leqslant 1$, on a
+$\vert\lambda^{n+1}t\vert \leqslant \vert t\vert \leqslant a$, donc $\lambda^{n+1}t \in [-a,a]$ et $\vert f(\lambda^{n+1}t)\vert \leqslant M_{a}$ ; de plus $\vert\lambda^{\frac{(n+1)n}{2}}\vert \leqslant 1$. Donc
 
 $\vert f^{(n+1)}(t)\vert \leqslant M_{a}.$
 
@@ -1182,22 +1247,24 @@ $(g_{n})_{n\in\mathbb{N}}$ converge uniformément vers la fonction nulle sur $[-
 
 $\square$
 
-$n$ bo:rn **C** cé' **o** ee.s **m** tS **m** la'nh **e** sy **n** p **t** co **a** ett **i** h **r** te **e** èshe **d** y **u** $\vert$ p $\lambda$ o **c** $\vert$ t **o** $\leqslant$ h **r** è **r** s $1$ **e** e **c** q( **t** pu **e** a **u** ir **r** la**.** exLdeeomnppnoleien, t $\lambda$ encl $=$ écoe $2$ ns)tfi,nqlauanetdléa $\lambda m^{n}$ m $o^{+}$ n $a^{1}$ sj $t$ otrrdaaattniioosnnleds'eceoff $\vert$ m $fo^{(}$ n $p^{n}$ d $a^{+}$ r $c^{1}$ e $t^{)}\vert$— $[$ e$-$ st $a$ e$,$ tu $a$ nl$]$ eifoorùréms $f$ uelteeasntt
-
+**Commentaire du correcteur.** Le point clé est que la majoration de $\vert f^{(n+1)}\vert$ est uniforme en
+$n$ : c'est l'hypothèse $\vert\lambda\vert \leqslant 1$ qui la donne, en confinant $\lambda^{n+1}t$ dans le compact $[-a,a]$ où $f$ est
+bornée. Sans cette hypothèse (par exemple $\lambda = 2$), la démonstration s'effondre — et le résultat
 aussi. Deuxième point : la borne $M_{a}$ existe parce que $f$ est continue sur un segment ; il faut le dire,
 la seule dérivabilité sur $\mathbb{R}$ ne donne pas la bornitude sur $\mathbb{R}$.
 
 **Question 36**
 
 **Stratégie.** La formule de Taylor admise exprime l'écart entre $f(x)$ et sa somme de Taylor d'ordre
-$nf$ ecnomtomuet $\int_{0}^{x}$ poi $gn_{n}$ t.. La Q35 majore cet écart par $\vert x\vert\Vert g_{n}\Vert_{\infty} \rightarrow 0$ : la série de Taylor converge donc vers
-
+$n$ comme $\int_{0}^{x} g_{n}$. La Q35 majore cet écart par $\vert x\vert\Vert g_{n}\Vert_{\infty} \rightarrow 0$ : la série de Taylor converge donc vers
+$f$ en tout point.
 **Rédaction.** $f$ est de classe $\mathcal{C}^{\infty}$ sur $\mathbb{R}$ (Q34), donc la formule de Taylor admise s'applique : pour
 tout $x \in \mathbb{R}$ et tout $n \in \mathbb{N}$,
 
 $f(x) - \sum_{k=0}^{n} \frac{f^{(k)}(0)}{k!}x^{k} = \int_{0}^{x} \frac{(x - t)^{n}}{n!}f^{(n+1)}(t)dt = \int_{0}^{x} g_{n}(t)dt.$
 
-Fapixpoanrtsie $x$ nt $\in$ à $\mathbb{R}[-$ e $a$ t$,a$ p$]$ o,sdoonnsc, $a$ d $=$'ap $\vert x$ rè $\vert$ s $+$ la $1$ Q $>$ 35 $0$,, de sorte que $x \in [-a,a]$. Tout $t$ compris entre $0$ et $x$
+Fixons $x \in \mathbb{R}$ et posons $a = \vert x\vert + 1 > 0$, de sorte que $x \in [-a,a]$. Tout $t$ compris entre $0$ et $x$
+appartient à $[-a,a]$, donc, d'après la Q35,
 
 $\vert\int_{0}^{x} g_{n}(t)dt\vert \leqslant \vert x\vert \times \Vert g_{n}\Vert_{\infty,[-a,a]} \leqslant \vert x\vert \frac{(2a)^{n}}{n!}M_{a} -_{n}-_{\rightarrow}--_{+}-_{\infty}\rightarrow 0.$
 
@@ -1214,9 +1281,8 @@ $f = f(0)\varphi.$
 $\square$
 
 **Commentaire du correcteur.** Le raisonnement doit être mené à $x$ fixé, en choisissant ensuite
-$a$ traevnafiollnecqtiuoensduer $x$ un(icsieg $a$ m $=$ en $\vert x$ t. $\vert+$ La $1$)m:acj'oersatticoenq $\vert$ u $\int_{0}^{x}$ i p $g$ erm $\vert \leqslant$ et $\vert$ d $x$ e $\vert\Vert$ c $g$ ou $\Vert$ vrirv $\mathbb{R}$ auttoauutsesnitpieoruarlo $x$ rs $<$ q $0$ ue(ll'ainQté3g5ranlee
-
-$n n \infty$
+$a$ en fonction de $x$ (ici $a = \vert x\vert+1$) : c'est ce qui permet de couvrir $\mathbb{R}$ tout entier alors que la Q35 ne
+travaille que sur un segment. La majoration $\vert\int_{0}^{x} g_{n}\vert \leqslant \vert x\vert\Vert g_{n}\Vert_{\infty}$ vaut aussi pour $x < 0$ (l'intégrale
 est alors orientée à l'envers), d'où la valeur absolue. Enfin, « la série de Taylor converge » ne suffit
 pas : il faut qu'elle converge vers $f$, et c'est exactement ce que dit la nullité de la limite du reste.
 

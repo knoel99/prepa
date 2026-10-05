@@ -46,8 +46,8 @@ beaucoup. Ne pas les garder pour la fin.
 ## Partie I. Notion de fonction génératrice
 
 Dans toute cette partie, $X$ est une variable aléatoire à valeurs dans $\mathbb{N}$, et on adopte la convention
-ufasmueillllee $\bigl(t^{0}(X==1 n$ p$)$ o $\bigr)$ ur toeustt $t$ un $\in$ s $\mathbb{R}$ ys(tyèmceomcopmripsl $t$ et $=$ d' $0$ é)v,énquemi eesnttsa,udsosinccelle de $P$ P $($ y $X$ tho $=$ n $n$ ($)$ 0\* $=$ \*0 $1$.vaut $1$). La
-$n_{\in\mathbb{N}} \sum_{n\geq0}$
+usuelle $t^{0} = 1$ pour tout $t \in \mathbb{R}$ (y compris $t = 0$), qui est aussi celle de Python (0\*\*0 vaut $1$). La
+famille $\bigl((X = n)\bigr)_{n\in\mathbb{N}}$ est un système complet d'événements, donc $\sum_{n\geq0} P(X = n) = 1$.
 
 **Question 1.1**
 
@@ -56,8 +56,8 @@ $n_{\in\mathbb{N}} \sum_{n\geq0}$
 
 $0 \leq P(X = n)t^{n} \leq P(X = n).$
 
-La $\bigr)$ série $\sum_{n\geq0} P(X = n)$ est une série à termes positifs convergente (de somme $1$, puisque $\bigl((X =$
-$n) n_{\in\mathbb{N}}$ est un système complet d'événements). Par le théorème de comparaison des séries à termes
+La série $\sum_{n\geq0} P(X = n)$ est une série à termes positifs convergente (de somme $1$, puisque $\bigl((X =$
+$n)\bigr)_{n\in\mathbb{N}}$ est un système complet d'événements). Par le théorème de comparaison des séries à termes
 positifs, la série $\sum_{n\geq0} P(X = n)t^{n}$ converge. Ceci valant pour tout $t \in [0,1]$, la fonction $G_{X}$ est
 bien définie en tout point du segment $[0,1]$ :
 
@@ -78,8 +78,8 @@ positifs », ce qui est parfaitement suffisant ici.
 **Stratégie.** Évaluer la série en $t = 0$ (tous les termes s'annulent sauf le premier) puis en $t = 1$
 (système complet d'événements).
 **Rédaction.** Pour $t = 0$ : $0^{0} = 1$ et $0^{n} = 0$ pour $n \geq 1$, donc $G_{X}(0) = P(X = 0)\cdot1+\sum_{n\geq1} P(X =$
-$n\bigl() \cdot 0 = P\bigr) (X = 0)$. Pour $t = 1$ : $1^{n} = 1$ pour tout $n$, donc $G_{X}(1) = \sum_{n\geq0} P(X = n) = 1$ car
-$(X = n) n_{\in\mathbb{N}}$ est un système complet d'événements.
+$n) \cdot 0 = P(X = 0)$. Pour $t = 1$ : $1^{n} = 1$ pour tout $n$, donc $G_{X}(1) = \sum_{n\geq0} P(X = n) = 1$ car
+$\bigl((X = n)\bigr)_{n\in\mathbb{N}}$ est un système complet d'événements.
 
 $G_{X}(0) = P(X = 0)$ et $G_{X}(1) = 1$
 
@@ -133,8 +133,8 @@ $a_{j+1} = G_{D}(a_{j})$ de la partie III est bien définie grâce à cette stab
 dont l'hypothèse de convergence absolue est exactement ce qu'a établi la question 1.1.
 **Rédaction.** Soit $t \in [0,1]$. La variable aléatoire $t^{X}$ est l'image de $X$ par la fonction $\varphi : n \mapsto t^{n}$ ;
 elle est discrète, à valeurs dans $\{t^{n}, n \in \mathbb{N}\}$. Le théorème de transfert affirme que $t^{X} = \varphi(X)$ admet
-une espérance $\bigl($ si et $\bigr)$ seulement si la série $\sum_{n\geq0} \vert\varphi(n)\vert P(X = n) = \sum_{n\geq0} t^{n}P(X = n)$ converge,
-et qu'alors $E \varphi(X) = \sum_{n\geq0} \varphi(n)P(X = n)$. Or cette série converge d'après la question 1.1 (ses
+une espérance si et seulement si la série $\sum_{n\geq0} \vert\varphi(n)\vert P(X = n) = \sum_{n\geq0} t^{n}P(X = n)$ converge,
+et qu'alors $E\bigl(\varphi(X)\bigr) = \sum_{n\geq0} \varphi(n)P(X = n)$. Or cette série converge d'après la question 1.1 (ses
 termes sont positifs, la valeur absolue est superflue). Donc $t^{X}$ admet une espérance et
 
 $\forall t \in [0,1], E\bigl(t^{X}\bigr) = \sum_{n=0}^{+\infty}P(X = n)t^{n} = G_{X}(t)$
@@ -179,12 +179,15 @@ résultat est hors programme et la majoration par $1$ suffit.
 
 **Stratégie.** Écrire la somme sur le support fini $\{0,...,n\}$ et reconnaître la formule du binôme
 de Newton.
-r $\{$ é $0$ d$,$ u $1$ **R** i$,$ t$.$ **é**$.$ à **d**$.$ **a**$,$ u **c** $n$ n **t** $\}$ e **i**, **o** sd **n** oom**.** nmScoe $P$ itfi $(X$ n $X$ ie $=\hookleftarrow$: $\rightarrow k)\mathcal{B}=(n0,p$ p$)$ ouavre $k$ c $>(nn,p$ e$)$ t, $\in$ po $\mathbb{N}u^{\ast}$ r $\times$ tou $[0$ t$,1t]\in$. L $[0$ a$,1$ v$]$ a,rliaabsléerie $X$ déefistniàssavnatle $G$ u $r_{X}$ s $($ d $t)$ anses
+**Rédaction.** Soit $X \hookleftarrow\rightarrow \mathcal{B}(n,p)$ avec $(n,p) \in \mathbb{N}^{\ast} \times [0,1]$. La variable $X$ est à valeurs dans
+$\{0,1,...,n\}$, donc $P(X = k) = 0$ pour $k > n$ et, pour tout $t \in [0,1]$, la série définissant $G_{X}(t)$ se
+réduit à une somme finie :
+$G_{X}(t) = \sum_{k=0}^{n}P(X = k)t = \sum_{k=0}^{n} p (1 - p) t = \sum_{k=0}^{n} (pt) (1 - p) .$
+$k \bigl(n\bigr) k n_{-k} k \bigl(n\bigr) k n_{-k}$
+$k k$
 
-$G_{X}(t) = \sum_{k=0}^{n}P(X = k)t^{k} = \sum_{k=0}^{n}\bigl(nk\bigr)p^{k}(1 - p)^{n-k}t^{k} = \sum_{k=0}^{n}\bigl(nk\bigr)(pt)^{k}(1 - p)^{n-k}.$
-
-L $(a$ a $+$ fo $b$ r$)m_{n}$ u, lde'odùu binôme de Newton, appliquée aux réels $a = pt$ et $b = 1-p$, donne $\sum_{k=0}^{n} \bigl(_{k}^{n}\bigr)a^{k}b^{n-k} =$
-
+La formule du binôme de Newton, appliquée aux réels $a = pt$ et $b = 1-p$, donne $\sum_{k=0}^{n} \bigl(_{k}^{n}\bigr)a^{k}b^{n-k} =$
+$(a + b)^{n}$, d'où
 $\forall t \in [0,1], G_{X}(t) = (pt + 1 - p)^{n}$
 $\square$
 
@@ -202,11 +205,13 @@ loi de $J_{2}$) et pour toute vérification de la partie II.
 
 **Stratégie.** Sens direct : si $P(X \leq m) = 1$, montrer que $P(X = n) = 0$ pour $n > m$ par un
 argument de somme d'une série à termes positifs valant $1$. Sens réciproque : raisonner par l'absurde
-edn'uncoemsépraieraennttilèersec(rhooisrssapnrcoegsrqaumamnde). $t \rightarrow +\infty$, ce qui évite tout recours à l'unicité des coefficients
+en comparant les croissances quand $t \rightarrow +\infty$, ce qui évite tout recours à l'unicité des coefficients
+d'une série entière (hors programme).
 
 **Rédaction.**
-$nn\right) =$ e $($ s $i$ t$)1$ u $\Rightarrow$ éngea $($ l $i$ re $i$ ém$)$ u.neSinoutnp, pddoo'ésnovcnénseqmue'inltesxdisetuex $m$ à $\in$ de $\mathbb{N}$ uxteinl cqoumep $P$ a $($ t $X$ ibl $\leq$ es, $m\sum_{n=0}^{m}) = 1$. $P$ C $(X$ om $=$ m $n$ e$)(X= 1\leq$. O $m$ r$)\sum_{n=0}^{+\infty}= \bigcup_{n=0}^{m}P\left(XX ==$
-
+$(i) \Rightarrow (ii)$. Supposons qu'il existe $m \in \mathbb{N}$ tel que $P(X \leq m) = 1$. Comme $(X \leq m) = \bigcup_{n=0}^{m}\left(X =$
+$n\right)$ est une réunion d'événements deux à deux incompatibles, $\sum_{n=0}^{m} P(X = n) = 1$. Or $\sum_{n=0}^{+\infty} P X =$
+$n = 1$ également, donc
 $\sum_{n=m+1}^{+\infty}P(X = n) = 1 - 1 = 0.$
 
 Cette série est à termes positifs et de somme nulle : tous ses termes sont nuls, donc $P(X = n) = 0$
@@ -215,16 +220,16 @@ de termes non nuls et
 $G_{X}(t) = \sum_{n=0}^{m}P(X = n)t^{n},$
 
 qui est bien définie sur $\mathbb{R}$ tout entier et est une fonction polynomiale (de degré au plus $m$).
-tel q $(i$ u $i$ e$) G\Rightarrow_{X}\left(it\right)$. $=$ Su $Q$ pp $(t$ o$)$ sopnosur $Gt^{X}$ oudtéfi $t$ n $\in$ ie $\mathbb{R}$ su(lre $\mathbb{R}$ deegtrépoelsytnboimeniadleéfi:niliecxairst $Ge_{X}$ un $(1$ p$)$ o $=$ ly $1$ nô$/=$ m $0$ e, $Q$ dodnecd $Q$ egnr'ées $d$ t $\in$ pa $\mathbb{N}$ s
-
+$(ii) \Rightarrow \left(i\right)$. Supposons $G_{X}$ définie sur $\mathbb{R}$ et polynomiale : il existe un polynôme $Q$ de degré $d \in \mathbb{N}$
+tel que $G_{X} t = Q(t)$ pour tout $t \in \mathbb{R}$ (le degré est bien défini car $G_{X}(1) = 1 /= 0$, donc $Q$ n'est pas
 le polynôme nul). Notons $c /= 0$ son coefficient dominant. Raisonnons par l'absurde en supposant
 qu'il existe $n_{0} > d$ tel que $P(X = n_{0}) > 0$. Alors, pour tout $t > 1$, tous les termes de la série étant
 positifs,
 
 $G_{X}(t) \geq P(X = n_{0})t^{n0}$ donc $\frac{G_{X}(t)}{t^{d}} \geq P(X = n_{0})t^{n0-d} -_{t}-_{\rightarrow}-_{+}-_{\infty}\rightarrow +\infty$
 
-$P$ pu $($ i $X$ squ $=$ e $nn)_{0}-=d0\geq$ po $1$ u.rMtaoiust $Gn_{X}>(t)d/$, $t^{d}$ et $=PQ(X(t)\leq/t^{d}d)\rightarrow=c$, limite $P$ fi $($ n $X$ ie $=$, qu $n$ a$)$ n $=$ d $t \rightarrow +P\infty(X$: co $=$ nt $n$ ra$)$ d $=$ ict $1$ i.onL.'eDnotinecr
-$\sum_{n=0}^{d} \sum_{n=0}^{+\infty}$
+puisque $n_{0}-d \geq 1$. Mais $G_{X}(t)/t^{d} = Q(t)/t^{d} \rightarrow c$, limite finie, quand $t \rightarrow +\infty$ : contradiction. Donc
+$P(X = n) = 0$ pour tout $n > d$, et $P(X \leq d) = \sum_{n=0}^{d} P(X = n) = \sum_{n=0}^{+\infty} P(X = n) = 1$. L'entier
 $m = d$ convient.
 
 $\bigl(\exists m \in \mathbb{N}, P(X \leq m) = 1\bigr) \Leftarrow\Rightarrow \bigl(G_{X}$ est définie sur $\mathbb{R}$ et polynomiale $\bigr)$
@@ -276,7 +281,9 @@ $\leq m$ qui s'annule sur l'ensemble infini $[0,1]$ : il est nul, donc tous ses 
 $(i) \Rightarrow (ii)$. Si $X$ et $Y$ ont même loi, alors $P(X = n) = P(Y = n)$ pour tout $n \in \mathbb{N}$, donc les deux
 séries définissant $G_{X}(t)$ et $G_{Y} (t)$ ont les mêmes termes : elles ont même somme, et $G_{X}(t) = G_{Y} (t)$
 pour tout $t \in [0,1]$.
-$\{\mathbb{R}0,$ a$.$ v $(.i$ e $i.$ c$),m$ l $\Rightarrow$ es $\}$,f $($ o $i$ o$)$ nn.ctSaiuo $P$ pnps $(X$ opsoo $\leq$ lnysn $m$ o $G)m^{X}=$ ia $(t$ l $P)$ es $(=Y G\leq^{Y}m(t\right) =$ po $1$ urett,oudt'a $t$ pr $\in$ ès $[0$ la$,1$ q$]$.ueCsotimonme3.1 $X$, $G$ e $t_{X}Y$ etso $Gn_{Y}$ t àcovïanlceiudresntdasnusr
+$(ii) \Rightarrow (i)$. Supposons $G_{X}(t) = G_{Y} (t\right)$ pour tout $t \in [0,1]$. Comme $X$ et $Y$ sont à valeurs dans
+$\{0,...,m\}$, on a $P(X \leq m) = P(Y \leq m = 1$ et, d'après la question 3.1, $G_{X}$ et $G_{Y}$ coïncident sur
+$\mathbb{R}$ avec les fonctions polynomiales
 
 $A(t) = \sum_{n=0}^{m}P(X = n)t^{n}, B(t) = \sum_{n=0}^{m}P(Y = n)t^{n}.$
 
@@ -320,7 +327,9 @@ sont indépendantes. La variable $J_{1} = \sum_{i=1}^{n} H_{i}$ compte donc le n
 tion de $n$ épreuves de Bernoulli identiques et indépendantes de paramètre $p_{1}$ : c'est un schéma de
 Bernoulli. Par conséquent
 
-$J_{1} \hookleftarrow\rightarrow \mathcal{B}(n,p_{1}), \forall i \in \{0,...,n\}, P(J_{1} = i) = \bigl(ni\bigr)p_{1}^{i}(1 - p_{1})^{n-i}$
+$\bigl(n\bigr) i n_{-i}$
+$J_{1} \hookleftarrow\rightarrow \mathcal{B}(n,p_{1}), \forall i \in \{0,...,n\}, P(J_{1} = i) = p_{1}(1 - p_{1})$
+$i$
 
 Hypothèses utilisées : $(A_{1})$ pour la valeur du paramètre, $(A_{3})$ pour l'indépendance. $\square$
 
@@ -338,8 +347,8 @@ loi conditionnelle de $J_{2}$ sachant $(J_{1} = i)$ étant binomiale $\mathcal{B
 $P(J_{1} = 0) = \frac{1}{9}, P(J_{1} = 1) = 2 \cdot \frac{2}{3} \cdot \frac{1}{3} = \frac{4}{9}, P(J_{1} = 2) = \frac{4}{9}.$
 
 Sachant que $i$ plantes ont été retenues, chacune fleurit avec probabilité $p_{2} = \frac{3}{4}$, indépendamment
-d $J$ essaacuhtarenst $\left(AJ_{2},=A_{3}i\right)$ eetstin $\mathcal{B}$ d $($ é $i$ p$, e_{\frac{3}{4}}$ n$)$.daCmommmenet $($ d $J$ e l $=$ a p $i)$ hase de cersotisusnanscyest $($ è $Am_{4}$ e$)$ c:olmaplloeitcdo'nédviétnioenmneenltles ddee
-$2 1 1 i\in\{0,1,2\}$
+des autres $\left(A_{2},A_{3}\right)$ et indépendamment de la phase de croissance $(A_{4})$ : la loi conditionnelle de
+$J_{2}$ sachant $J_{1} = i$ est $\mathcal{B}(i, \frac{3}{4})$. Comme $(J_{1} = i)_{i\in\{0,1,2\}}$ est un système complet d'événements de
 probabilités non nulles, la formule des probabilités totales donne, pour $\ell \in \{0,1,2\}$ :
 
 $P(J_{2} = \ell) = \sum_{i=0}^{2}P(J_{1} = i)P_{(J1=i)}(J_{2} = \ell).$
@@ -354,7 +363,8 @@ $P(J_{2} = 2) = \frac{4}{9} \cdot \bigl(\frac{3}{4}\bigr)^{2} = \frac{4}{9} \cdo
 
 La somme vaut bien $\frac{1}{4} + \frac{1}{2} + \frac{1}{4} = 1$. On reconnaît la loi binomiale de paramètres $2$ et $\frac{1}{2} = p_{1}p_{2}$ :
 
-$J_{2} \hookleftarrow\rightarrow \mathcal{B}\Bigl(2, \frac{1}{2}\Bigr) = \mathcal{B}(n,p_{1}p_{2})$
+$\Bigl( \Bigr)$
+$J_{2} \hookleftarrow\rightarrow \mathcal{B} 2, \frac{1}{2} = \mathcal{B}(n,p_{1}p_{2})$
 
 $\square$
 
@@ -363,9 +373,8 @@ $\frac{\ell 0 1 2}{P(J_{2} = \ell) 1/4 1/2 1/4}$
 **Commentaire du correcteur.** Question de mise en jambes qui annonce le résultat de toute
 la partie : un candidat attentif remarque immédiatement $\frac{1}{2} = \frac{2}{3} \cdot \frac{3}{4} = p_{1}p_{2}$ et sait dès lors ce qu'il
 devra démontrer en 8.5, 10.3 et 11.2. Deux erreurs classiques : oublier le cas $i = 0$ (qui contribue
-p $P$ o $($ u $J$ rta $=$ nt $1$ à $\vert JP(=J_{2}2=)$. $0$ L$)$ a),veétriofiucabtliieornl«e claoesffiomcimenet fbaiinto $1$ m»iaels $\bigl(t_{1}^{2}$ g $\bigr)$ r $=$ atu $2$ itdeaentsdleoictafilcguulredres $P$ ur $(J$ l $a_{1} =$ cop $1$ i$)$ e.ou de
-
-$2 1$
+pourtant à $P(J_{2} = 0)$), et oublier le coefficient binomial $\bigl(_{1}^{2}\bigr) = 2$ dans le calcul de $P(J_{1} = 1)$ ou de
+$P(J_{2} = 1 \vert J_{1} = 2)$. La vérification « la somme fait $1$ » est gratuite et doit figurer sur la copie.
 
 **Question 7.1**
 
@@ -412,8 +421,8 @@ indices $i$ tels que `l[i] == 1`, et le compteur `aux` est incrémenté à chaqu
 $\square$
 
 **Commentaire du correcteur.** La réponse attendue n'est pas une paraphrase du code (« on
-petarvcaoruiartbllea $J$ lis,tese»c)omndaeisbuonuecltera $\leftrightarrow$ ducsteipotnièdmaensselemmaiondeèleet :vaprrieamblieère $J$ b.oUucnleca $\leftrightarrow$ ndsiidxaptrreimgoièurreesuxsemsiganinaeles
-$1 2$
+parcourt la liste ») mais une traduction dans le modèle : première boucle $\leftrightarrow$ six premières semaines
+et variable $J_{1}$, seconde boucle $\leftrightarrow$ septième semaine et variable $J_{2}$. Un candidat rigoureux signale
 au passage que la seconde boucle ne teste la floraison que sur les plantes retenues, ce qui est la
 traduction exacte du protocole (« on observe la floraison des plantes ainsi retenues »), et non de la
 question 11 où toutes les plantes sont observées.
@@ -440,9 +449,8 @@ un sens.
 **Question 8.2**
 
 **Stratégie.** Positivité : $p_{1} \in]0,1[$ rend chaque terme binomial strictement positif. Loi conditionnelle : sachant $(J_{1} = i)$, on répète $i$ épreuves de Bernoulli indépendantes de paramètre $p_{2}$.
-$p \in$ **R**$]0$ **é**$,$ **d** $1$ **a** $[$ **c**, **t** o **i** n **on** a**.** $pS_{i}$ oi $>$ t $i0\in$ et $\{(01,.-..p,n)\}_{n}._{-}D_{i}>$'ap $0$ r,èsetla $\bigl(_{n}$ q $\bigr)$ ue $\geq$ st $1$ ion $>$ 5 $0$, : $P$ d $($ o $Jn_{1}$ c $=Pi()J==\bigl(_{i}^{n}i\bigr))p>_{1}^{i}(10-$, e $pt_{1}$ l$)a^{n-}p^{i}$ r.oCbaobmilmitée
-
-$1 1 1 i 1$
+**Rédaction.** Soit $i \in \{0,...,n\}$. D'après la question 5, $P(J_{1} = i) = \bigl(_{i}^{n}\bigr)p_{1}^{i}(1 - p_{1})^{n-i}$. Comme
+$p_{1} \in]0,1[$, on a $p_{1}^{i} > 0$ et $(1 - p_{1})^{n-i} > 0$, et $\bigl(_{i}^{n}\bigr) \geq 1 > 0$ : donc $P(J_{1} = i) > 0$, et la probabilité
 conditionnelle sachant $(J_{1} = i)$ est bien définie.
 Plaçons-nous sachant $(J_{1} = i)$ : exactement $i$ plantes ont été retenues à l'issue de la première
 phase. Chacune d'elles fleurit avec probabilité $p_{2}$ d'après $(A_{2})$, ces floraisons sont indépendantes
@@ -452,7 +460,9 @@ porte que sur les hauteurs, ne modifie pas la loi des floraisons. On répète do
 
 identiques et indépendantes de paramètre $p_{2}$, et $J_{2}$ compte les succès :
 
-$P(J_{1} = i) > 0$ et $\bigl(J_{2} \vert (J_{1} = i)\bigr) \hookleftarrow\rightarrow \mathcal{B}(i,p_{2}) : P_{(J1=i)}(J_{2} = \ell) = \bigl(\ell i\bigr)p_{2}^{\ell}(1 - p_{2})^{i-\ell}$
+$\bigl(i\bigr) \ell i_{-\ell}$
+$P(J_{1} = i) > 0$ et $\bigl(J_{2} \vert (J_{1} = i)\bigr) \hookleftarrow\rightarrow \mathcal{B}(i,p_{2}) : P_{(J1=i)}(J_{2} = \ell) = p_{2}(1 - p_{2})$
+$\ell$
 
 pour $\ell \in \{0,...,i\}$, et $P_{(J1=i)}(J_{2} = \ell) = 0$ si $\ell > i$. $\square$
 
@@ -466,8 +476,8 @@ n'est pas dégénéré : $\mathcal{B}(0,p_{2})$ est la loi de la variable nulle.
 **Question 8.3**
 
 **Stratégie.** Formule des probabilités totales avec le système complet de 8.1, puis suppression des
-termes nuls. $\bigl( \bigr)$
-**Rédaction.** Soit $\ell \in \{0,...,n\}$. Le système $(J_{1} = i) 0_{\leq i\leq n}$ est complet (question 8.1) et tous
+termes nuls.
+**Rédaction.** Soit $\ell \in \{0,...,n\}$. Le système $\bigl((J_{1} = i)\bigr)_{0\leq i\leq n}$ est complet (question 8.1) et tous
 ses événements sont de probabilité non nulle (question 8.2) : la formule des probabilités totales
 s'applique et donne
 $P(J_{2} = \ell) = \sum_{i=0}^{n}P(J_{1} = i)P_{(J1=i)}(J_{2} = \ell).$
@@ -475,7 +485,9 @@ $P(J_{2} = \ell) = \sum_{i=0}^{n}P(J_{1} = i)P_{(J1=i)}(J_{2} = \ell).$
 Or $P_{(J1=i)}(J_{2} = \ell) = 0$ dès que $i < \ell$ (on ne peut pas avoir plus de plantes fleuries que de plantes
 retenues) : les termes d'indice $i < \ell$ sont nuls. En reportant les expressions des questions 5 et 8.2
 pour $i \geq \ell$ :
-$P(J_{2} = \ell) = \sum_{i=\ell}^{n}\bigl(\ell i\bigr)p_{2}^{\ell}(1 - p_{2})^{i-\ell}\bigl(ni\bigr)p_{1}^{i}(1 - p_{1})^{n-i}$
+$P(J_{2} = \ell) = \sum_{i=\ell}^{n} p_{2}(1 - p_{2}) p_{1}(1 - p_{1})$
+$\bigl(i\bigr) \ell i_{-\ell}\bigl(n\bigr) i n_{-i}$
+$\ell i$
 
 $\square$
 
@@ -489,16 +501,20 @@ considérée comme ayant recopié.
 **Rédaction.** Soient $\ell \in \{0,...,n\}$ et $i \in \{\ell,...,n\}$. Alors $0 \leq \ell \leq i \leq n$ et tous les coefficients
 binomiaux écrits ont un sens. D'une part
 
-$\bigl(\ell i\bigr)\bigl(ni\bigr) = \frac{i!}{\ell!(i - \ell)!} \cdot \frac{n!}{i!(n - i)!} = \frac{n!}{\ell!(i - \ell)!(n - i)!},$
+$\bigl(i\bigr)\bigl(n\bigr)$
+$= \frac{i!}{\ell!(i - \ell)!} \cdot \frac{n!}{i!(n - i)!} = \frac{n!}{\ell!(i - \ell)!(n - i)!},$
+$\ell i$
 
 d'autre part, comme $0 \leq i - \ell \leq n - \ell$,
 
-$\bigl(n\bigr)\bigl(n - \ell\bigr) = \frac{n!}{\ell!(n - \ell)!} \cdot \frac{(n - \ell)!}{(i - \ell)!\bigl((n - \ell) - (i - \ell)\bigr)!} = \frac{n!}{\ell!(i - \ell)!(n - i)!}.$
+$\bigl(n\bigr)\bigl(n - \ell\bigr)$
+$= \frac{n!}{\ell!(n - \ell)!} \cdot \frac{(n - \ell)!}{(i - \ell)!\bigl((n - \ell) - (i - \ell)\bigr)!} = \frac{n!}{\ell!(i - \ell)!(n - i)!}.$
 $\ell i - \ell$
 
 Les deux expressions sont égales :
 
-$\bigl(i\bigr)\bigl(n\bigr) = \bigl(n\bigr)\bigl(n - \ell\bigr)$
+$\bigl(i\bigr)\bigl(n\bigr) \bigl(n\bigr)\bigl(n - \ell\bigr)$
+$=$
 $\ell i \ell i - \ell$
 
 $\square$
@@ -519,18 +535,27 @@ franchi le seuil.
 changement d'indice $j = i - \ell$ et reconnaître un binôme de Newton.
 **Rédaction.** Soit $\ell \in \{0,...,n\}$. En reportant l'identité de 8.4 dans 8.3 :
 
-$P(J_{2} = \ell) = \sum_{i=\ell}^{n}\bigl(n\ell\bigr)\bigl(ni --\ell\ell\bigr)p_{2}^{\ell}(1 - p_{2})^{i-\ell} p_{1}^{i}(1 - p_{1})^{n-i}.$
+$P(J_{2} = \ell) = \sum_{i=\ell}^{n} p_{2}(1 - p_{2}) p_{1}(1 - p_{1}) .$
+$\bigl(n\bigr)\bigl(n - \ell\bigr) \ell i_{-\ell} i n_{-i}$
+$\ell i - \ell$
 
 On écrit $p_{1}^{i} = p_{1}^{\ell} p_{1}^{i-\ell}$ et l'on sort de la somme les facteurs indépendants de $i$ :
 
-$P(J_{2} = \ell) = \bigl(n\ell\bigr)(p_{1}p_{2})\sum_{i=\ell}^{\ell}^{n}\bigl(ni --\ell\ell\bigr)\bigl(p_{1}(1 - p_{2})\bigr)^{i-\ell}(1 - p_{1})^{n-i}.$
+$\bigl(n\bigr) n \bigl(n - \ell\bigr)\bigl( \bigr)i-\ell n_{-i}$
+$P(J_{2} = \ell) = (p_{1}p_{2})\sum_{i=\ell}^{\ell} p_{1}(1 - p_{2}) (1 - p_{1}) .$
+$\ell i - \ell$
 
 Posons $j = i-\ell$ (donc $i = j +\ell$, et $j$ décrit $\{0,...,n-\ell\}$) et notons $N = n-\ell$; on a $n-i = N -j$,
-d'où $\sum_{j=0}^{N}\bigl(Nj \bigr)\bigl(p_{1}(1 - p_{2})\bigr)^{j}(1 - p_{1})^{N-j} = \Bigl(p_{1}(1 - p_{2}) + 1 - p_{1}\Bigr)^{N} = \bigl(1 - p_{1}p_{2}\bigr)^{n-\ell},$
+d'où
+$\sum_{j=0}^{N} p_{1}(1 - p_{2}) (1 - p_{1}) = p_{1}(1 - p_{2}) + 1 - p_{1} = 1 - p_{1}p_{2} ,$
+$\bigl(N\bigr)\bigl( \bigr)j N_{-j} \Bigl( \Bigr)^{N} \bigl( \bigr)n-\ell$
+$j$
 
 par la formule du binôme de Newton, puisque $p_{1}(1 - p_{2}) + 1 - p_{1} = 1 - p_{1}p_{2}$. Finalement
 
-$\forall\ell \in \{0,...,n\}, P(J_{2} = \ell) = \bigl(n\ell\bigr)(p_{1}p_{2})^{\ell}(1 - p_{1}p_{2})^{n-\ell},$ c'est-à-dire $J_{2} \hookleftarrow\rightarrow \mathcal{B}(n,p_{1}p_{2})$
+$\bigl(n\bigr) \ell n_{-\ell}$
+$\forall\ell \in \{0,...,n\}, P(J_{2} = \ell) = (p_{1}p_{2}) (1 - p_{1}p_{2}) ,$ c'est-à-dire $J_{2} \hookleftarrow\rightarrow \mathcal{B}(n,p_{1}p_{2})$
+$\ell$
 
 $\square$
 
@@ -553,10 +578,12 @@ par la formule des probabilités totales.
 3 renvoie ensuite une réalisation d'une loi $\mathcal{B}($ `i`$,p_{2})$, qui est exactement la loi conditionnelle de $J_{2}$
 sachant $(J_{1} =$ `i`$)$ obtenue en 8.2.
 Notons $M$ la variable aléatoire renvoyée par `mystere1(n, p1, p2)`. Par construction, $P(M =$
-a $\ell$ u $\vert$ `i` sy $=$ stè $i$ m$) =$ e c $\bigl(o_{\ell}^{i}$ m $\bigr)pp_{2}^{\ell}$ l $($ e $1$ t$-($ `i` $p=_{2})^{i}i^{-})^{\ell}$ pour, $M0 \leq$ a $\ell$ la $\leq$ m $i$,êmdoenlco,ipqaurela $J$ fo:rmule des probabilités totales appliquée
+$\ell \vert$ `i` $= i) = \bigl(_{\ell}^{i}\bigr)p_{2}^{\ell}(1 - p_{2})^{i-\ell}$ pour $0 \leq \ell \leq i$, donc, par la formule des probabilités totales appliquée
+au système complet $($ `i` $= i)_{0\leq i\leq n}$, $M$ a la même loi que $J_{2}$ :
 
-$0\leq i\leq n 2$
-$P(M = \ell) = \sum_{i=\ell}^{n}\bigl(ni\bigr)p_{1}^{i}(1 - p_{1})^{n-i}\bigl(\ell i\bigr)p_{2}^{\ell}(1 - p_{2})^{i-\ell} = P(J_{2} = \ell).$
+$P(M = \ell) = \sum_{i=\ell}^{n} p_{1}(1 - p_{1}) p_{2}(1 - p_{2}) = P(J_{2} = \ell).$
+$\bigl(n\bigr) i n_{-i}\bigl(i\bigr) \ell i_{-\ell}$
+$i \ell$
 
 `mystere1(n,p1,p2)` simule et renvoie $J_{2} \hookleftarrow\rightarrow \mathcal{B}(n,p_{1}p_{2})$
 $\square$
@@ -573,9 +600,9 @@ le mécanisme de la « somme aléatoire » étudiée dans tout le sujet.
 **Stratégie.** Construire explicitement le modèle avec $2n$ variables de Bernoulli indépendantes,
 puis réordonner les floraisons selon un ordre qui ne dépend que des hauteurs; l'indépendance des
 deux blocs fait le reste.
-**Rédaction.** Modélisons l'expérience par $2n$ variables aléatoires $H_{1},...,H_{n},F_{1},...,F_{n}$ mutuell $F$ de $a_{i}$ mn $\hookleftarrow\rightarrow$ ecnet $\mathcal{B}$ eni $($ n $p$ td $r_{2}$ e$)$ éplienendbdilqoauncetdeqesu,s'oehlùaleu $H$ tee $s^{i}$ ut $\hookleftarrow\rightarrow$ raspet $\mathcal{B}$ te $($ c $p$ à $e^{1}$ lfl$)$ ueiiundrdeirisq $($ ufl $A$ e $o_{2}$ rq$)$ aui;selo'nilnasdepéspltaenn $($ t $A$ dea $i)$ n.cfrAealdnoecrshsi $n$ t plelasnetueisl edset h $(A$ a $u_{3}$ t$)$ e,ul'rin $($ d $Aé^{1}$ p$)$ enet-
+**Rédaction.** Modélisons l'expérience par $2n$ variables aléatoires $H_{1},...,H_{n},F_{1},...,F_{n}$ mutuellement indépendantes, où $H_{i} \hookleftarrow\rightarrow \mathcal{B}(p_{1})$ indique que la plante $i$ franchit le seuil de hauteur $(A_{1})$ et
+$F_{i} \hookleftarrow\rightarrow \mathcal{B}(p_{2})$ indique qu'elle est apte à fleurir $(A_{2})$; l'indépendance des $n$ plantes est $(A_{3})$, l'indépendance entre le bloc des hauteurs et celui des floraisons est $(A_{4})$. Alors
 
-$4$
 $J_{1} = \sum_{i=1}^{n}H_{i}, J_{2} = \sum_{i=1}^{n}H_{i}F_{i}.$
 
 Réindexation. Pour $\omega \in \Omega$, notons $\sigma_{\omega}$ la permutation de $\{1,...,n\}$ qui range d'abord, par ordre croissant d'indice, les plantes telles que $H_{i}(\omega) = 1$, puis les autres. Ainsi $\sigma_{\omega}(1),...,\sigma_{\omega}(J_{1}(\omega))$ énumère
@@ -591,12 +618,12 @@ la somme étant vide (donc nulle) si $J_{1}(\omega) = 0$, conformément à la co
 $J_{2} = \sum_{k=1}^{J1} X_{k}$.
 
 Loi et indépendance. La permutation $\sigma_{\omega}$ ne dépend que de $(H_{1}(\omega),...,H_{n}(\omega))$. Fixons $h =$
-$($ tmi $h$ o $e^{1}$ nn$,$ t$.\sigma.$ fi$.$ ex$,$ sé $ht^{n}$ du$)$ un $\in$ evpe $\{$ ce $0$ tr$,$ em $1$ u $\}$ u $r^{n}$ t $($ a $F$ tteilo$,$ n$.$ q$.$ ud$.$ eé$,$ t $FP$ er $($ m$)H$,ilne $=$ iqsut $h$ ee$)$ l $\sigma>e_{h}$ s,t $0$ eitn: d $($ c $X$ éop $n_{1}$ ed$,$ ni$.$ td$.$ i$.$ ao$,$ nn $X$ tn $e_{n}$ dl$)$ ule $=$ mble $($ on $F$ c $t_{\sigma}d_{h}$ à $e_{(1}$ s $(_{)}H,H.^{1}.,$.$..,$ D$.F.o_{\sigma},n_{h}Hc_{(n},_{)}^{n}$ c $\right)$ o $=$ ensdt $h$ itu,inolanrnépeaelrrlremamnuegtnaet--
-
-$1 n i$
+$(h_{1},...,h_{n}) \in \{0,1\}^{n}$ tel que $P(H = h) > 0$ : conditionnellement à $(H_{1},...,H_{n}\right) = h$, la permutation $\sigma$ est une permutation déterministe $\sigma_{h}$, et $(X_{1},...,X_{n}) = (F_{\sigma_{h}(1)},...,F_{\sigma_{h}(n)}$ est un réarrangement fixé du vecteur $(F_{1},...,F_{n})$, lequel est indépendant du bloc des $H_{i}$. Donc, conditionnellement
 à $(H_{1},...,H_{n}) = h$, les variables $X_{1},...,X_{n}$ sont indépendantes de loi $\mathcal{B}(p_{2})$ — et cette loi conditionnelle ne dépend pas de $h$. Par la formule des probabilités totales, pour tout $(x_{1},...,x_{n}) \in \{0,1\}^{n}$
 et tout $i$ : $n$
-$P\bigl(X_{1} = x_{1},...,X_{n} = x_{n}, J_{1} = i\bigr) = P(J_{1} = i)_{k}\prod_{2}^{x}_{=1}p k(1 - p_{2})^{1-x_{k}}.$
+$P\bigl(X_{1} = x_{1},...,X_{n} = x_{n}, J_{1} = i\bigr) = P(J_{1} = i) \prod_{2}^{x}p k(1 - p_{2})^{1-x_{k}}.$
+
+$k=1$
 
 Autrement dit $X_{1},...,X_{n}$ sont indépendantes, de loi $\mathcal{B}(p_{2})$, et les $n + 1$ variables $X_{1},...,X_{n},J_{1}$
 sont indépendantes.
@@ -633,9 +660,9 @@ $\forall t \in [0,1], G_{J2}(t) = \bigl(p_{1}p_{2} t + 1 - p_{1}p_{2}\bigr)^{n}$
 
 $\square$
 
-l'esp **V** ér **é** a **r** n **ifi** ce **ca** d **t**' **i** u **o** n **n** e**.** lo $Gi_{J}\mathcal{B}_{2}\left(1n),p=p(p)._{1}p_{2} + 1 - p_{1}p_{2})^{n} = 1$, et $G_{J2}^{\prime}(1) = np_{1}p_{2} = E(J_{2})$, cohérent avec
+**Vérification.** $G_{J2}\left(1) = (p_{1}p_{2} + 1 - p_{1}p_{2})^{n} = 1$, et $G_{J2}^{\prime}(1) = np_{1}p_{2} = E(J_{2})$, cohérent avec
+l'espérance d'une loi $\mathcal{B} n,p_{1}p_{2})$.
 
-$1 2$
 **Commentaire du correcteur.** Le calcul est court; le point à ne pas manquer est la simplification $p_{1} - p_{1}p_{2} + 1 - p_{1} = 1 - p_{1}p_{2}$. On peut ajouter une remarque de méthode : la formule
 $G_{J2} = G_{J1} \circ G_{X1}$, admise ici, est le théorème de composition des fonctions génératrices pour une
 somme aléatoire, et c'est le mécanisme réutilisé en partie III sous la forme $a_{j+1} = G_{D}(a_{j})$ (question
@@ -680,8 +707,8 @@ cherche à débusquer.
 **Question 11.2**
 
 **Stratégie.** Nouveau schéma de Bernoulli, cette fois à $n$ épreuves de paramètre $p_{1}p_{2}$.
-**Rédaction.** Pour $i \in \{1,...,n\}$, notons $R_{i}$ l'indicatrice de l'événement « la plante $i$ est finalem $(A$ en$)$ t, rleetsevnaureia»bl:eds' $R$ apr$,$ è$.$ s$..$ 1$,$ 1 $R$.1, $R$ s $o_{i}$ n $\hookleftarrow\rightarrow$ t in $\mathcal{B}$ d $($ é $pp_{1}$ e $pn_{2}$ d$)$.anLteess.coOmrp $J$ ort $=$ ements d $R$ es c $n$ omplpantetelseéntoamntbirneddépeepnldaanntetss
-$3 1 n 2 \sum_{i=1}^{n} i$
+**Rédaction.** Pour $i \in \{1,...,n\}$, notons $R_{i}$ l'indicatrice de l'événement « la plante $i$ est finalement retenue » : d'après 11.1, $R_{i} \hookleftarrow\rightarrow \mathcal{B}(p_{1}p_{2})$. Les comportements des $n$ plantes étant indépendants
+$(A_{3})$, les variables $R_{1},...,R_{n}$ sont indépendantes. Or $J_{2} = \sum_{i=1}^{n} R_{i}$ compte le nombre de plantes
 retenues : c'est le nombre de succès dans un schéma de $n$ épreuves de Bernoulli identiques et indépendantes de paramètre $p_{1}p_{2}$. Donc
 $J_{2} \hookleftarrow\rightarrow \mathcal{B}(n,p_{1}p_{2})$
 $\square$
@@ -698,8 +725,8 @@ partie III où le nombre de « plantes » n'est plus fixé à $n$.
 deux tirages par plante, comptage des doubles succès.
 **Rédaction.** À chaque tour de la boucle (ligne 3), la fonction traite une plante et effectue deux
 tirages indépendants : `hauteur_i` est une réalisation d'une loi $\mathcal{B}(p_{1})$ (indicatrice de « la plante atteint
-v«inlagtplcaenntteimflèeturreist »»,, hhyyppootthhèèssee $\left(AA_{2}^{1}\right)$));etce `f` s `l` d `o` e `r` u `a` x `is` a `o` p `n` p `_` e `i` lsusnueccreésasliifssatàio `r` n `d.` d `b`'u `i` n `n` e `om` lo `i` i `al` $\mathcal{B}($ s $po^{2}$ n$)$ t(iinnddéipcaetnrdicaentdse,
-
+vingt centimètres », hypothèse $\left(A_{1}\right)$) et `floraison_i` une réalisation d'une loi $\mathcal{B}(p_{2})$ (indicatrice de
+« la plante fleurit », hypothèse $A_{2}$ ); ces deux appels successifs à `rd.binomial` sont indépendants,
 ce qui traduit $(A_{4})$. Le test de la ligne 6 incrémente `aux` si et seulement si les deux indicatrices valent
 $1$, c'est-à-dire si la plante est finalement retenue, événement de probabilité $p_{1}p_{2}$ (question 11.1). Les
 $n$ tours de boucle sont indépendants, ce qui traduit $(A_{3})$.
@@ -797,8 +824,8 @@ Cette somme comporte $N_{j}(\omega)$ termes, tous compris entre $0$ et $m$ d'apr
 et
 $N_{j+1}(\omega) \leq N_{j}(\omega) \times m \leq m^{j} \times m = m^{j+1},$
 
-lDaecponluvsen $N$ tion $($ d $\omega$ e$)$ s $\in$ om $\mathbb{N}$ mcoemvmidee sdoomnnmaentd' $N$ e $n_{j}t_{+}$ i $e_{1}$ r $($ s $\omega$.$)$ D $=$ on $0$ cs $\mathcal{P}$ i $(Nj_{j}+(\omega1\right)=$ est $0$,vcraeieq.ui est bien dans l'intervalle.
-$j+1$
+la convention de somme vide donnant $N_{j+1}(\omega) = 0$ si $N_{j}(\omega\right)= 0$, ce qui est bien dans l'intervalle.
+De plus $N_{j+1}(\omega) \in \mathbb{N}$ comme somme d'entiers. Donc $\mathcal{P}(j + 1$ est vraie.
 
 $\forall j \in \mathbb{N}, N_{j}$ est à valeurs dans $\{0,1,...,m^{j}\}$
 
@@ -881,7 +908,9 @@ $P(A_{1}) = p_{0}^{2}p_{1}p_{2}p_{4} > 0$ et $P(A_{2}) = p_{0}^{3}p_{3} > 0$
 $\square$
 
 **Commentaire du correcteur.** Question à une ligne, mais indispensable : c'est elle qui rend
-ilpmiceirptmeosseetle $m$ ls'apr $\geq$ grou $4$ bmapebanirltiltadés'quucnoeicnsitdtiéoitnidoe1n6n1.e7l.l4e.s O $P$ n $(E$ r $e^{0}$ m $\vert$ a $A$ r $q^{1})$ ueerta $P$ a $($ u $Ep^{0}$ a $\vert$ ss $Aa^{2}$ g$)$ e dqeuelal'qhuyepsottiohnès2e0 $\{$, $0$ e$,$ t $1,$ c $2$'e$,$ s $3$ t$,$ e $4$ l $\}$ le $\subset$ qu $S$ i
+licites les probabilités conditionnelles $P(E_{0} \vert A_{1})$ et $P(E_{0} \vert A_{2})$ de la question 20, et c'est elle qui
+permet l'argument d'unicité de 17.4. On remarquera au passage que l'hypothèse $\{0,1,2,3,4\} \subset S$
+impose $m \geq 4$ par la question 16.
 
 **Question 17.4**
 
@@ -942,8 +971,8 @@ probabilité non nulle d'un événement précis.
 
 **Stratégie.** Montrer que $N_{j}$ est une fonction des $D_{i,k}$ pour $i < j$ uniquement, puis appliquer le
 lemme des coalitions à la famille indépendante $(H_{6})$.
-une **R** fo **é** n **d** c **a** ti **c** o **t** n **io** ( **n** d**.** étÉertampieni1ste:) $Nd_{j}$ e nlae fdaémpeilnledfiqnuiee $\bigl($ d $D$ u pa $\bigr)$ ssé. Montrons p.aCr 'reésctuvrrraeni cpeousurr $jj=$ q $0$ ue( $NN_{j}=$ es $1$ t
-$i,k 0\leq i\leq j-1,1\leq k\leq m^{i} 0$
+**Rédaction.** Étape 1 : $N_{j}$ ne dépend que du passé. Montrons par récurrence sur $j$ que $N_{j}$ est
+une fonction (déterministe) de la famille finie $\bigl(D_{i,k}\bigr)_{0\leq i\leq j-1,1\leq k\leq m^{i}}$. C'est vrai pour $j = 0$ ( $N_{0} = 1$
 est constante, la famille étant vide). Si c'est vrai au rang $j$, alors, d'après la question 15, $N_{j}$ est à
 valeurs dans $\{0,...,m^{j}\}$ et
 
@@ -974,24 +1003,25 @@ est de nommer le lemme des coalitions. Attention enfin à ne pas confondre indé
 
 **Stratégie.** Probabilités totales avec le système complet $(N_{j} = \ell)_{0\leq\ell\leq m}j$, puis usage de 18.1 pour
 « oublier » le conditionnement.
-$\{0,.$ **R**$..$ **é**$,$ **d** $ma^{j}$ **c** $\}$ **t**, **io** d **n** o**.** ncSo $\bigl($ i $($ e $N$ n $t_{j} =j \in\ell)\bigr)\mathbb{N}_{0\leq}e_{\ell}t_{\leq m}n_{j}\in$ es $\{$ t $0$ u$,.$ n$..$ sy$,m$ st $è^{j+}m^{1}$ e $\}$.coDm'applerètsdl'aévqéuneesmtieonnts1.5L,a $Nf^{j}$ oremstulàe vdaelseuprrsobdaabnis-
-
+**Rédaction.** Soient $j \in \mathbb{N}$ et $n \in \{0,...,m^{j+1}\}$. D'après la question 15, $N_{j}$ est à valeurs dans
+$\{0,...,m^{j}\}$, donc $\bigl((N_{j} = \ell)\bigr)_{0\leq\ell\leq m^{j}}$ est un système complet d'événements. La formule des probabi-
 lités totales (les termes pour lesquels $P(N_{j} = \ell) = 0$ étant comptés comme nuls) donne
 
 $P(N_{j+1} = n) = \sum_{\ell=0}^{m^{j}}P(N_{j} = \ell)P_{(N_{j}=\ell)}(N_{j+1} = n).$
 
 Fixons $\ell$ tel que $P(N_{j} = \ell) > 0$. Sur l'événement $(N_{j} = \ell)$, on a $N_{j+1} = \sum_{k=1}^{\ell} D_{j,k}$, donc
 
-$P_{(N} =_{\ell)}(N_{j+1} = n) = \frac{k=1 j,k j}{P(N_{j} = \ell)}P\Bigl(\bigl(\sum^{\ell} D = n\bigr) \cap (N = \ell)\Bigr).$
-
-$j$
+$P\Bigl(\bigl(\sum^{\ell} D = n\bigr) \cap (N = \ell)\Bigr)$
+$P_{(N_{j}=\ell)}(N_{j+1} = n) = \frac{k=1 j,k j}{P(N_{j} = \ell)}.$
 
 Or la variable $\sum_{k=1}^{\ell} D_{j,k}$ est une fonction de $D_{j,1},...,D_{j,\ell}$, qui sont indépendantes de $N_{j}$ d'après la
 question 18.1 (lemme des coalitions à nouveau) : les deux événements ci-dessus sont donc indépendants, et
-$P_{(N_{j}=\ell)}(N_{j+1} = n) = P\Bigl(\sum_{k=1}^{\ell}D_{j,k} = n\Bigr).$
+$P_{(N_{j}=\ell)}(N_{j+1} = n) = P \sum_{k=1}^{\ell}D_{j,k} = n .$
+$\Bigl( \Bigr)$
 
 En reportant :
-$P(N_{j+1} = n) = \sum_{\ell=0}^{m^{j}}P(N_{j} = \ell)P\Bigl(\sum_{k=1}^{\ell}D_{j,k} = n\Bigr)$
+$P(N_{j+1} = n) = \sum_{\ell=0}^{m^{j}}P(N_{j} = \ell)P \sum_{k=1}^{\ell}D_{j,k} = n$
+$\Bigl( \Bigr)$
 
 $\square$
 
@@ -1012,7 +1042,8 @@ Les trois espérances existent.
 Calcul. En multipliant la relation de 18.2 par $n$ et en sommant pour $n$ de $0$ à $m^{j+1}$ (sommes
 finies, l'interversion est licite) :
 
-$E(N_{j+1}) = \sum_{n=0}^{m^{j+1}} nP(N_{j+1} = n) = \sum_{n=0}^{m^{j+1}} n\sum_{\ell=0}^{m^{j}}P(N_{j} = \ell)P\Bigl(\sum_{k=1}^{\ell}D_{j,k} = n\Bigr) = \sum_{\ell=0}^{m^{j}}P(N_{j} = \ell)\sum_{n=0}^{m^{j+1}} nP\Bigl(\sum_{k=1}^{\ell}D_{j,k} = n\Bigr).$
+$E(N_{j+1}) = \sum_{n=0}^{m^{j+1}} nP(N_{j+1} = n) = \sum_{n=0}^{m^{j+1}} n\sum_{\ell=0}^{m^{j}}P(N_{j} = \ell)P \sum_{k=1}^{\ell}D_{j,k} = n = \sum_{\ell=0}^{m^{j}}P(N_{j} = \ell)\sum_{n=0}^{m^{j+1}} nP \sum_{k=1}^{\ell}D_{j,k} = n .$
+$\Bigl( \Bigr) \Bigl( \Bigr)$
 
 Pour $\ell$ fixé, la variable $T_{\ell} = \sum_{k=1}^{\ell} D_{j,k}$ est à valeurs dans $\{0,...,\ell m\} \subset \{0,...,m^{j+1}\}$, donc la
 somme intérieure vaut exactement $E(T_{\ell})$. Par linéarité de l'espérance et puisque $E(D_{j,k}) = E(D)$
@@ -1036,8 +1067,8 @@ Ce résultat est l'équation de croissance de Malthus en version stochastique.
 
 **Question 18.4**
 
-**Stratégie.** Suite géomé $\bigl($ trique $\bigr)$: récurrence immédiate à partir de 18.3.
-**Rédaction.** La suite $E(N_{j}) j_{\in\mathbb{N}}$ est géométrique de raison $E(D)$ d'après 18.3, de premier
+**Stratégie.** Suite géométrique : récurrence immédiate à partir de 18.3.
+**Rédaction.** La suite $\bigl(E(N_{j})\bigr)_{j\in\mathbb{N}}$ est géométrique de raison $E(D)$ d'après 18.3, de premier
 terme $E(N_{0}) = E(1) = 1$. Montrons la formule par récurrence. $E(N_{0}) = 1 = E(D)^{0}$ (avec la
 convention $x^{0} = 1$, valable même si $E(D) = 0$). Si $E(N_{j}) = E(D)^{j}$, alors $E(N_{j+1}) = E(D)E(N_{j}) =$
 $E(D) \cdot E(D)^{j} = E(D)^{j+1}$.
@@ -1045,16 +1076,18 @@ $\forall j \in \mathbb{N}, E(N_{j}) = E(D)^{j}$
 
 $\square$
 
-((rréégg **I** ii **n** mm **t** ee **e** s **r** suo **p** ru **r**-s **é** c-r **t** ci **a** rti **t** itq **i** i **o** uq **n** eu)e**.**,)Lr.eeLsteneopcmaorbnarsmetaèmnttroeyége $E$ na $($ l $D$ dà'e$)1$,usgnilo $E$ èmn $($ eb $D$ sr$)$ eév $=$ molo $1$ uye(erngégédoimemdeéetcsrrciiqetinuqdeumaen)et,nsettp:taeirlniednxdvpielvorissde $0$ us,siie $EE$ st $\left($ d $DD$ o $\right)$ n $><$ c l $11$ e
-
+**Interprétation.** Le nombre moyen d'euglènes évolue géométriquement : il explose si $E\left(D\right) > 1$
+(régime sur-critique), reste constant égal à $1$ si $E(D) = 1$ (régime critique), et tend vers $0$ si $E D < 1$
+(régime sous-critique). Le paramètre $E(D)$, nombre moyen de descendants par individu, est donc le
 paramètre de contrôle du modèle — c'est lui qui départagera les questions 28 et 29.
 
 **Question 19**
 
-biol **S** og **t** i **r** q **a** u **t** e **ég** d **i**' **e** u**.** nCmoinliferounfitenri.la conclusion mathématique ( $E(N_{j}) \rightarrow +\infty$ géométriquement) à la réalité
-
-ggéroamn **R** dé **é** etu **d** rir **a** q, **c** ua **t** e **i** v **o** e: **n** cle**.** $E$ nS $($ oi $D$ m $E)$ b $($ r $D=$ e$)$ m $2>$,oyoe $1$ nn, ddaél'oepurasgssl $E$ èen $($ e $1N$ s $0_{9}^{j}$ e$)$ sitn $=$ dmi $E$ vuil $($ dt $D$ iups$)$ l $i^{j}$ éen $\rightarrow$ pamr $+$ o $E$ y $\infty$ e $(D$ nnq$)$ eucaahnuadqbu $j$ oeu $\rightarrow$ jtoud $+$ r'.u $\infty$ Àn,mteittoriesc.edU'donerdefrateçeoldlnee
-
+**Stratégie.** Confronter la conclusion mathématique ( $E(N_{j}) \rightarrow +\infty$ géométriquement) à la réalité
+biologique d'un milieu fini.
+**Rédaction.** Si $E(D) > 1$, alors $E(N_{j}) = E(D)^{j} \rightarrow +\infty$ quand $j \rightarrow +\infty$, et ce de façon
+géométrique : le nombre moyen d'euglènes est multiplié par $E(D)$ chaque jour. À titre d'ordre de
+grandeur, avec $E(D) = 2$, on dépasse $10^{9}$ individus en moyenne au bout d'un mois. Une telle
 croissance est biologiquement intenable : les euglènes vivent dans un milieu de volume fini, où la
 lumière, la matière organique et l'espace sont limités.
 C'est l'hypothèse $(H_{6})$ qui est la première à devenir irréaliste : en supposant que toutes les variables $D_{j,k}$ sont indépendantes, on interdit toute interaction entre individus, donc toute compétition
@@ -1065,16 +1098,16 @@ indépendante de $j$ et de la taille de la population).
 Conclusion : le modèle n'est pertinent que sur une phase initiale, tant que la population reste
 petite devant la capacité d'accueil du milieu; au-delà, il faudrait le remplacer par un modèle à
 
-f—cé'ecsoctnodnceicteéqrundieesnjausuisttvéee-mdléaepnsetunlidetesantdtrueaj(seducejteottiy,replaseoqloùugelisasttipioqonupedu)el,aolt'ùieoxn $E$ tir $($ ne $D$ cst $t^{j}i^{,}$ e $o^{k}$ np $\vert$ e $N$—t $i^{j}$ t$)$ eétd:uésdcuriéroeîcteàallvpeesa-crltà $N$ i, $r^{j}$ lde.seEhlnayrpqeouvteahsnètcsihoenes,d2eu0t
-
+fécondité densité-dépendante (de type logistique), où $E(D_{j,k} \vert N_{j})$ décroît avec $N_{j}$. En revanche, et
+c'est ce qui sauve la suite du sujet, la question de l'extinction — étudiée à partir de la question 20
+— concerne justement les trajectoires où la population reste petite : sur celles-là, les hypothèses du
 modèle restent défendables. $\square$
 
 **Commentaire du correcteur.** Question ouverte, donc question où l'on récolte des points en
-égdtééaopnmetnédptrariénqccuiese).),Iel(tifi(a)iuinit)omd(ii)mreeexprpolleuicrpiqthueéroniloacm'ecèsontnec $($ b $H$ luiosi$)$ looqnguiqmiupaeètohchuéemb.laiUétin(qceuoerme(mp $E$ éat $($ ri $N$ qti $u^{j}$ o$)$ en, $=$ dree $E$ sfis $($ no $D$ ud$)$ r$'^{j}$ caer $\rightarrow$ sgulim $+$ me $\infty$ itnét,escb,rioedniesnsvasuintecée-:
-
-$6$
-$E$ teex $($ mt $N$ in $e^{j}$ nc$)$ tti $\rightarrow$ olans $+$ ciet $\infty$ rutaatniino'eenmndpeeêscolhanetqpnuuaessllteciomonnetn2rta9d,l'ioecùxtot $\alpha$ iinrec $>$ sti:o $0$ lnaaplmorroesysqequnueneeslûaesrtmepodoy'êrettnérneeeppeaoxrspsuilbonsleéev.—éEnsepcm'éeersantntmcreaêrmienefidneeixetarèecst-
-
+étant précis. Il faut (i) expliciter la conclusion mathématique ( $E(N_{j}) = E(D)^{j} \rightarrow +\infty$, croissance
+géométrique), (ii) nommer le phénomène biologique oublié (compétition, ressources limitées, densitédépendance) et (iii) dire pourquoi c'est $(H_{6})$ qui pèche. Une remarque de fin d'argument bien vue :
+$E(N_{j}) \rightarrow +\infty$ n'empêche nullement l'extinction presque sûre d'être possible — c'est même exactement la situation de la question 29, où $\alpha > 0$ alors que la moyenne explose. Espérance infinie et
+extinction certaine ne sont pas contradictoires : la moyenne est portée par un événement rare de très
 grande population.
 ## III.C. Calcul de la probabilité d'extinction : étude d'exemples
 
@@ -1096,9 +1129,10 @@ lignée issue de la $k$-ième euglène présente au jour $2$ finit par s'éteind
 s'éteint si et seulement si les trois lignées s'éteignent : $E_{0} \cap A_{1} = E^{(1)} \cap E^{(2)} \cap E^{(3)} \cap A_{1}$. Or,
 d'après $(H_{3})$ et $(H_{6})$, chacune de ces trois lignées est un processus de branchement de même loi
 que le processus initial issu d'une euglène unique, ces trois processus sont indépendants entre eux et
-ientdépendants de $A_{1}$ (qui ne porte que sur les variables $D_{0,1}$ et $D_{1,k}$). Donc $P(E^{(k)} \vert A_{1}) = P(E_{0}) = \alpha$
-
-$P(E_{\frac{0 1 1 1 1}{P(E \vert A ) = \alpha^{3} et P(E \vert A ) = 1 = \alpha^{0}}}\vert A ) = P(E^{(1)} \vert A )P(E^{(2)} \vert A )P(E^{(3)} \vert A ) = \alpha^{3}.$
+indépendants de $A_{1}$ (qui ne porte que sur les variables $D_{0,1}$ et $D_{1,k}$). Donc $P(E^{(k)} \vert A_{1}) = P(E_{0}) = \alpha$
+et
+$P(E \vert A ) = P(E^{(1)} \vert A )P(E^{(2)} \vert A )P(E^{(3)} \vert A ) = \alpha^{3}.$
+$\frac{0 1 1 1 1}{P(E \vert A ) = \alpha^{3} et P(E \vert A ) = 1 = \alpha^{0}}$
 
 $0 1 0 2$
 $\square$
@@ -1147,9 +1181,9 @@ $\frac{1 - p}{p} \leq 1 \Leftarrow\Rightarrow 1 - p \leq p \Leftarrow\Rightarrow
 — Si $p < \frac{1}{2}$ : $\frac{1-p}{p} > 1$, la seule solution appartenant à $[0,1]$ est $1$, donc $\alpha_{p} = 1$.
 — Si $p \geq \frac{1}{2}$ : $\frac{1-p}{p} \in [0,1]$ et $\frac{1-p}{p} \leq 1$; la plus petite solution dans $[0,1]$ est $\frac{1-p}{p}$, donc $\alpha_{p} = \frac{1-p}{p}$.
 
-$\alpha = \left\{1$ si $0 < p \leq \frac{1}{2},$
+$\left\{1$ si $0 < p \leq \frac{1}{2},$
+$\alpha_{p} =$
 $\left\{\frac{1 - p}{p} = \frac{1}{p} - 1$ si $\frac{1}{2} \leq p \leq 1.$
-$p$
 
 (Les deux expressions coïncident en $p = \frac{1}{2}$, où elles valent $1$.) $\square$
 
@@ -1401,10 +1435,10 @@ est infini (question 23.3) : c'est un exemple, rare et instructif, d'algorithme 
 de durée diverge.
 ## III.D. Calcul de la probabilité d'extinction : étude générale
 
-**U** $j_{\prime}$ **n** $\geq$ **l** $j$ **em**: u **m** ne **e** p **p** o **r** p **é** u **l** l **i** a **m** ti **i** o **n** n **a** é **ir** te **e** i**,** n **u** te **ti** le **lis** r **é** es **à** te. **p** E **lu** n **si** e **e** ff **u** et **r**, **s** s **r** i **e** $N$ **pr** $($ **i** $\omega$ **se**$)$ **s** $=$**.** S $0$ i, $N$ l $a_{j}$ s $($ o $\omega$ m$)$ m $=$ e $0$ alors $DN_{j}\prime\left(\omega\omega\right)=$ est $0$ vpioduerdtoonuct
-$j \sum_{k=1}^{0} j,k$
-$N$ d $o_{j}n_{+}c_{1}($ l $\omega$ a$)$ su $=$ it $0$ e, $($ e $a$ t u$)$ ne rdécéufirnrieenpcearim $a$ m $=$ éd $P$ ia $($ t $N$ e co $=$ nc $0$ l$)$ ute.sOt cnroenissdaéndtuei,telt'in $a$ clu $=$ si $P$ on $(N(N=_{j}=0)0=) \subset P\left(N\varnothing_{j})_{+}=_{1} =0$. $0)$,
-$j j\in\mathbb{N} j j 0 0$
+**Un lemme préliminaire, utilisé à plusieurs reprises.** Si $N_{j}(\omega) = 0$ alors $N_{j}\prime\left(\omega\right)= 0$ pour tout
+$j^{\prime} \geq j$ : une population éteinte le reste. En effet, si $N_{j}(\omega) = 0$, la somme $\sum_{k=1}^{0} D_{j,k} \omega$ est vide donc
+$N_{j+1}(\omega) = 0$, et une récurrence immédiate conclut. On en déduit l'inclusion $(N_{j} = 0) \subset \left(N_{j+1} = 0)$,
+donc la suite $(a_{j})_{j\in\mathbb{N}}$ définie par $a_{j} = P(N_{j} = 0)$ est croissante, et $a_{0} = P(N_{0} = 0) = P \varnothing) = 0$.
 
 **Question 24.1**
 
@@ -1424,8 +1458,8 @@ au terme d'indice $j$, alors $N_{j+1}(\omega) = 0$, donc $N_{j}\prime(\omega) = 
 ce qui contredit $N_{j}\prime(\omega) /= 0$ exigé par le terme d'indice $j^{\prime}$. $\square$
 **Commentaire du correcteur.** L'argument central est le principe du bon ordre sur $\mathbb{N}$ : toute
 partie non vide de $\mathbb{N}$ admet un plus petit élément. C'est lui qui permet de « découper » la réunion
-cadrdeodsisietsniavsn.ittLée)'é. $\bigcup$ nIlo $(N$ nfa $c^{j}$ uét $=$ naeu $0$ ds$)$ seimeunatniuldinseeerpra $N$ és $u_{0}$ nl' $=$ iionnc $1$ odpmiospujaortiginbatierla,itncéte,imrd $j$ a $o_{0}$ ins $\geq$ tell $1$ ale, qfeausutetsientiddoienspq2eu4no.s3ialb'ailneadbeincseo2l $j$ u $4_{0}$.m3$-$ e: $1$ nltan'bdaéeumsroaoiinnttp(r $\sigma$ aers-
-
+croissante $\bigcup(N_{j} = 0)$ en une réunion disjointe, ce dont la question 24.3 a absolument besoin ( $\sigma$additivité). Il faut aussi utiliser $N_{0} = 1$ pour garantir $j_{0} \geq 1$, faute de quoi l'indice $j_{0}-1$ n'aurait pas
+de sens. L'énoncé ne demande pas l'incompatibilité, mais elle est indispensable en 24.3 : la démontrer
 ici est un bon investissement.
 
 **Question 24.2**
@@ -1438,7 +1472,8 @@ $B = (N_{j} = 0)$. Appliquée à $A = (N_{j+1} = 0)$ :
 $(N_{j+1} = 0) = \bigl(N_{j+1} = 0, N_{j} = 0\bigr) \cup \bigl(N_{j+1} = 0, N_{j} /= 0\bigr).$
 
 Or, d'après le lemme préliminaire, $(N_{j} = 0) \subset (N_{j+1} = 0)$, donc $(N_{j+1} = 0) \cap (N_{j} = 0) = (N_{j} = 0)$.
-D'où $(N_{j+1} = 0) = \bigl(N_{j+1} = 0, N_{j} /= 0\bigr) \cup (N_{j} = 0)$
+D'où
+$(N_{j+1} = 0) = \bigl(N_{j+1} = 0, N_{j} /= 0\bigr) \cup (N_{j} = 0)$
 
 cette réunion étant de plus disjointe (les deux événements imposent des conditions contradictoires
 sur $N_{j}$). $\square$
@@ -1498,9 +1533,8 @@ suivre.
 
 **Stratégie.** Probabilités totales avec le système complet $(N_{1} = n)_{0\leq n\leq m}$, en ne gardant que les
 termes de probabilité non nulle, c'est-à-dire $n \in S$.
-dan **R** s $\{$ **é** $0$ **d**$,$ **a**$.$ **c**$.$ **t**$.$ **i**$,$ **o** $m$ **n** $\}$**.** aSvoeitc $jP(\in N\mathbb{N}=$. D $n$'$)$ ap $=$ rè $p$ s l.aLqaufeasmtioilnle 1 $\bigl($ 4 $($, $NN_{1}=$ s $n$ u$)$ it $\bigr)$ la loi deest $D$ do, ndconucn $N$ s $y_{1}$ steèsmteàcvoamlepulerts
-
-$1 n 1 0\leq n\leq m$
+**Rédaction.** Soit $j \in \mathbb{N}$. D'après la question 14, $N_{1}$ suit la loi de $D$, donc $N_{1}$ est à valeurs
+dans $\{0,...,m\}$ avec $P(N_{1} = n) = p_{n}$. La famille $\bigl((N_{1} = n)\bigr)_{0\leq n\leq m}$ est donc un système complet
 d'événements, et la formule des probabilités totales donne
 
 $a_{j+1} = P(N_{j+1} = 0) = \sum_{n=0}^{m}P(N_{1} = n)P\bigl(N_{j+1} = 0 \vert N_{1} = n\bigr),$
@@ -1514,8 +1548,9 @@ $\forall j \in \mathbb{N}, a_{j+1} = \sum_{n\in S} p_{n} P\bigl(N_{j+1} = 0 \ver
 $\square$
 
 **Commentaire du correcteur.** La finesse de rédaction consiste à traiter honnêtement les termes
-l«d'éelneposrnotcebéramfbaieilstitséhoonmrusmlldeeer: $S$ s $P$ urs $($ o $NSn^{j}t^{+}$ et $n^{1}$ un $=$ losn $0$ »s $\vert$ us $N$ ar $n^{1}\{$ s $0=$ a$,$ v$.n.$ o$.)$ ir$,$ n $m$ r'ea $\}$ m. **p** aU **a** r **s** nqeudéecoqspueineeslqesuifia $p$ é $c^{n}$ ctre $=$ iutr $0$ la,coscno'edmsittmipoenrésncueirlsé $\{$ nm $0$'e$,$ es$.$ nt$.$ t$.$ p$,$ pa $m$ osu $\}$ drqépfiuunoisii
-
+de probabilité nulle : $P(N_{j+1} = 0 \vert N_{1} = n)$ n'a **pas** de sens si $p_{n} = 0$, c'est précisément pourquoi
+l'énoncé fait sommer sur $S$ et non sur $\{0,...,m\}$. Une copie qui écrit la somme sur $\{0,...,m\}$ puis
+« les termes hors de $S$ sont nuls » sans avoir remarqué que le facteur conditionnel n'est pas défini
 commet une faute légère mais réelle. Bien citer aussi la question 14, qui identifie la loi de $N_{1}$.
 
 **Question 25.2**
@@ -1539,8 +1574,9 @@ $(N_{j+1} = 0) \cap (N_{1} = n) = \bigcap_{k=1}^{n}\bigl(N_{j}^{(k)} = 0\bigr) \
 
 Or la lignée numéro $k$ est engendrée par les variables $D_{i,\cdot}$ pour $i \geq 1$ attachées à ses propres
 descendants : d'après $(H_{3})$ (même loi $D$ pour toutes) et $(H_{6})$ (indépendance de toute la famille), les
-p $n$ laaprmtrioêcmcuelesieslurosi $\bigl($ q $N$ u $e^{(k i}l^{)}$ e $\bigr)^{i}p^{\in}r^{\mathbb{N}}$ o,c $k$ es $=$ sus $1,$ in$..$ it$.$ i$,$ a $n$ l, $(N$ s $o_{i}$ n$)t_{i\in}i_{\mathbb{N}}$ nd(éilppenardtandt'usneenturneiqeuuxe,eiungdléèpneenaduan«tsjoduer $N0^{1}$ », ertelcahtiafc)u. nEna
-
+$n$ processus $\bigl(N_{i}^{(k)}\bigr)_{i\in\mathbb{N}}$, $k = 1,...,n$, sont indépendants entre eux, indépendants de $N_{1}$, et chacun a
+la même loi que le processus initial $(N_{i})_{i\in\mathbb{N}}$ (il part d'une unique euglène au « jour $0$ » relatif). En
+particulier
 $P\bigl(N_{j}^{(k)} = 0\bigr) = P(N_{j} = 0) = a_{j}.$
 
 Par indépendance,
@@ -1593,8 +1629,9 @@ composition $G_{J2} = G_{J1} \circ G_{X1}$ de la partie II.
 son caractère polynomial.
 **Rédaction.** La variable $D$ vérifie $P(D \leq m) = 1$ (hypothèse $(H_{4})$), donc, d'après la question
 3.1, $G_{D}$ est définie sur $\mathbb{R}$ et polynomiale : elle est en particulier continue sur $[0,1]$. D'après 24.4,
-p $a_{j}$ as $\rightarrow$ san $\alpha$ t aàvleac l $a$ i $m_{j}\in$ ite $[0$ q$,$ u $1$ a$]$ npdou $j$ r $\rightarrow$ tou $+$ t $\infty j$, ddaonnsc l $\alpha$'ég $\in$ a $[$ l $0$ it$,$ é $1a]$ (pas $=$ sa $G$ ge à $(a$ la$)$ li:mite dans une inégalité large). En
-$j+1 D j$
+$a_{j} \rightarrow \alpha$ avec $a_{j} \in [0,1]$ pour tout $j$, donc $\alpha \in [0,1]$ (passage à la limite dans une inégalité large). En
+passant à la limite quand $j \rightarrow +\infty$ dans l'égalité $a_{j+1} = G_{D}(a_{j})$ :
+
 — le membre de gauche $a_{j+1}$ tend vers $\alpha$ (suite extraite de $(a_{j})$);
 — le membre de droite $G_{D}(a_{j})$ tend vers $G_{D}(\alpha)$ par continuité de $G_{D}$ en $\alpha$ (théorème de composition
 des limites).
@@ -1633,7 +1670,8 @@ vrai, mais 1.3 est disponible et gratuite.
 
 **Stratégie.** Combiner « $\alpha \in \mathcal{F}$ » (25.4) et « $\alpha \leq t$ pour tout $t \in \mathcal{F}$ » (25.5 + passage à la limite).
 **Rédaction.** D'une part, $\alpha \in [0,1]$ et $G_{D}(\alpha) = \alpha$ d'après 25.4, donc $\alpha \in \mathcal{F}$ : $\mathcal{F}$ est non vide.
-(Dl''ianuétgraeliptéarlta,rgsoeitse $t$ c $\in$ on $\mathcal{F}$ ser:vde')aeptrèesn2u5t.5il,is $aa^{j}$ nt $\leq$ 24 $t$.4p,ou $\alpha$ r $\leq$ to $t$ u.tA $j$ in;sein $\alpha$ paapsspaanrttieànltaàli $\mathcal{F}$ mietet mquinanorde $j\mathcal{F}\rightarrow$: $+\infty$
+D'autre part, soit $t \in \mathcal{F}$ : d'après 25.5, $a_{j} \leq t$ pour tout $j$ ; en passant à la limite quand $j \rightarrow +\infty$
+(l'inégalité large se conserve) et en utilisant 24.4, $\alpha \leq t$. Ainsi $\alpha$ appartient à $\mathcal{F}$ et minore $\mathcal{F}$ :
 
 $\alpha = min\mathcal{F} : \alpha$ est la plus petite solution dans $[0,1]$ de l'équation $G_{D}(t) = t$
 
@@ -1842,8 +1880,8 @@ signe de $f^{\prime}$, ce qui prépare le théorème des valeurs intermédiaires
 
 **Stratégie.** Théorème de la bijection appliqué à $f^{\prime}$, continue et strictement croissante, qui change
 de signe entre $0$ et $1$.
-**Rédaction.** La fonction $f^{\prime}$ est polynomiale (question 27.1), donc continue sur $[0,1]$, et strictem(qeunetstciroonis2sa7n.3t)ee(tqu $fe_{\prime}$ s $($ t $1$ i$)$ on $>$ 2 $0$ 7.(2q)u.eEsltlieonréa2l9i.s1e)d, odnocncun $0$ e $\in$ b$]$ i $f$ j $e_{\prime}$ c $($ t $0$ i$)$ o$,$ n $fd_{\prime}($ e $1)\left[0,$: $1$ i$]$ l seuxris $[$ t $fe^{\prime}($ u $0$ n$),$ u $fn^{\prime}($ i $1$ q$)$ u$]$ e. O $\beta$ r $\in f]^{\prime}0(0,)1[<$ te $0$ l
-
+**Rédaction.** La fonction $f^{\prime}$ est polynomiale (question 27.1), donc continue sur $[0,1]$, et strictement croissante (question 27.2). Elle réalise donc une bijection de $\left[0,1]$ sur $[f^{\prime}(0),f^{\prime}(1)]$. Or $f^{\prime}(0) < 0$
+(question 27.3) et $f^{\prime}(1) > 0$ (question 29.1), donc $0 \in]f^{\prime}(0),f^{\prime}(1)$ : il existe un unique $\beta \in]0,1[$ tel
 que $f^{\prime}(\beta) = 0$ (l'unicité vient de l'injectivité, et $\beta /= 0$, $\beta /= 1$ car $f^{\prime}(0) /= 0 /= f^{\prime}(1)$).
 
 $\exists!\beta \in]0,1[$ tel que $f^{\prime}(\beta) = 0$
@@ -1975,11 +2013,11 @@ et, les $Y_{j}$ étant indépendantes (donc la variance de la somme est la somme
 $V (M_{n}) = \frac{1}{n^{2}} \sum_{j=0}^{n-1}V (Y_{j}) = \frac{1}{n^{2}} \cdot nV (t^{X}) = \frac{V (t^{X})}{n} \leq \frac{1}{n}.$
 
 L'inégalité de Bienaymé-Tchebychev appliquée à $M_{n}$ (qui admet une variance) donne, pour tout
-$\epsilon > 0$ : $\bigl( \bigr)$
-$P \vert M_{n} - E(M_{n})\vert \geq \epsilon \leq \frac{V (M_{n})}{\epsilon^{2}} \leq \frac{1}{n\epsilon^{2}}.$
+$\epsilon > 0$ :
+$P\bigl(\vert M_{n} - E(M_{n})\vert \geq \epsilon\bigr) \leq \frac{V (M_{n})}{\epsilon^{2}} \leq \frac{1}{n\epsilon^{2}}.$
 
-$P \left(\vert\frac{1}{n} \sum_{j=0}^{X}t - G_{X}(t)\vert \geq \epsilon\right) \leq \frac{1}{n\epsilon^{2}}$
-$\left( n_{-1} j \right)$
+$P \left(\vert\frac{1}{n} \sum_{j=0}^{X}t j - G_{X}(t)\vert \geq \epsilon\right) \leq \frac{1}{n\epsilon^{2}}$
+$\left( n_{-1} \right)$
 
 $\square$
 
@@ -1997,8 +2035,10 @@ indépendante de la loi de $X$, ce qui rend la méthode utilisable alors même q
 probabilités (sous-additivité).
 **Rédaction.** Pour $i \in \{0,...,p\}$, posons $t_{i} = \frac{i}{p} \in [0,1]$. L'événement $A_{i}$ s'écrit
 
-$A_{i} = \left(\vert\frac{1}{n} \sum_{i}^{X_{j}}_{j=0}t - G_{X}(t_{i})\vert < \epsilon\right),$ donc $A_{i} = \left(\vert\frac{1}{n} \sum_{i}^{X_{j}}_{j=0}t - G_{X}(t_{i})\vert \geq \epsilon\right).$
+$A_{i} = \left(\vert\frac{1}{n} \sum_{i}^{X_{j}}t - G_{X}(t_{i})\vert < \epsilon\right),$ donc $A_{i} = \left(\vert\frac{1}{n} \sum_{i}^{X_{j}}t - G_{X}(t_{i})\vert \geq \epsilon\right).$
 $\left( n_{-1} \right) \left( n_{-1} \right)$
+
+$j=0 j=0$
 
 D'après la question 31.1 appliquée à $t = t_{i}$, $P\bigl(A_{i}\bigr) \leq \frac{1}{n\epsilon^{2}}$. Or, par les lois de De Morgan,
 
@@ -2006,19 +2046,21 @@ $\bigcap_{i=0}^{p}A_{i} = \bigcup_{i=0}^{p}A_{i},$
 
 et la sous-additivité de la probabilité donne
 
-$P \Bigl(\bigcup_{i=0}^{p}A_{i}\Bigr) \leq \sum_{i=0}^{p}P\bigl(A_{i}\bigr) \leq \frac{p + 1}{n\epsilon^{2}}$
+$P \bigcup_{i=0}^{p}A_{i} \leq \sum_{i=0}^{p}P\bigl(A_{i}\bigr) \leq \frac{p + 1}{n\epsilon^{2}}$
+$\Bigl( \Bigr)$
 
 (il y a $p + 1$ termes, pour $i$ de $0$ à $p$). En passant au complémentaire :
 
-$P \Bigl(\bigcap_{i=0}^{p}A_{i}\Bigr) = 1 - P \Bigl(\bigcup_{i=0}^{p}A_{i}\Bigr) \geq 1 - \frac{p + 1}{n\epsilon^{2}}$
+$P \bigcap_{i=0}^{p}A_{i} = 1 - P \bigcup_{i=0}^{p}A_{i} \geq 1 - \frac{p + 1}{n\epsilon^{2}}$
+$\Bigl( \Bigr) \Bigl( \Bigr)$
 
 $\square$
 
 **Commentaire du correcteur.** Deux points de vigilance. Le premier : le nombre de termes
 est $p + 1$ et non $p$ — c'est l'origine du $(p + 1)$ au numérateur et l'erreur d'unité la plus fréquente.
-Ldéc'eihnasdneéctpoilenlondnda: $X$ nocn$,$ e$.$;$.$ uc$.$ t'$,$ iel $X$ sistehseeu)u.rleUeumnxee,ncctoaprlialeesqsou $A$ u $i_{i}$ sm-nauedldtsiioptnilviteitrpéaaist $P$ iln $($ e $\bigcup$ sdép $B$ pro $e^{i})$ nbda $\leq$ banil $\sum$ titsé(s $P$ ilc $($ so $B$ m $s^{i}$ o$)$ mn,tevtcatolrnaabsittlreuunsitaesnfssauuhrtyeleploomuthêrdmèseee.
-
-$0 n-1$
+Le second : on utilise seulement la sous-additivité $P(\bigcup B_{i}) \leq \sum P(B_{i})$, valable sans hypothèse
+d'indépendance; c'est heureux, car les $A_{i}$ ne sont pas indépendants (ils sont construits sur le même
+échantillon $X_{0},...,X_{n-1}$). Une copie qui multiplierait les probabilités commettrait une faute lourde.
 Noter enfin que l'inégalité n'a d'intérêt que si $n\epsilon^{2} > p+1$, sans quoi le minorant est négatif et l'énoncé
 est vide.
 
@@ -2030,7 +2072,8 @@ est vide.
 
 les termes étant strictement positifs)
 
-$n \geq \frac{p + 1}{\eta \epsilon^{2}} =\Rightarrow P \Bigl(\bigcap_{i=0}^{p}A_{i}\Bigr) \geq 1 - \eta$
+$n \geq \frac{p + 1}{\eta \epsilon^{2}} =\Rightarrow P \bigcap_{i=0}^{p}A_{i} \geq 1 - \eta$
+$\Bigl( \Bigr)$
 
 $\square$
 
@@ -2073,10 +2116,11 @@ on parcourt tout l'échantillon et l'on accumule dans `y_empir[i]` les quantité
 
 Comme `y_empir[i]` était initialisée à $0$ (ligne 3), on obtient à la sortie de la boucle interne
 
-`y_empir[i]` $= \frac{1}{n} \sum_{j=0}^{n-1}\bigl(\frac{i}{p}\bigr)^{X_{j}} ,$
+`y_empir[i]` $= \frac{1}{n} \sum_{j=0}^{n-1} \frac{i}{p} ,$
+$\bigl( \bigr)^{X}j$
 
-cl''eesstti-mà-adtieruerldae **m** M **o** o **y** n **e** t **n** e **n**-C **e** a **e** r **m** lo **p** d **ir** e **iq** $G$ **u** $e_{X}\bigl(a_{\frac{i}{p}}$ p $\bigr)$ p. aAruaitsrseamnetndtadnits, ll'aévdéonuebmleenbtou $Ac^{i}$ ledceallcaulqeuleesst $p$ io $+$ n $1$ 31o.r2do:ncn'éeesst
-
+c'est-à-dire la **moyenne empirique** apparaissant dans l'événement $A_{i}$ de la question 31.2 : c'est
+l'estimateur de Monte-Carlo de $G_{X}\bigl(\frac{i}{p}\bigr)$. Autrement dit, la double boucle calcule les $p + 1$ ordonnées
 de la courbe empirique aux abscisses $0, \frac{1}{p},...,1$. $\square$
 
 **Commentaire du correcteur.** Il faut faire apparaître la formule mathématique, pas seulement
@@ -2094,8 +2138,9 @@ et $0$ sinon : la moyenne empirique estime alors $P(X = 0) = G_{X}(0)$, conform�
 
 `ymax[i]` $=$ `y_empir[i]` $+ \epsilon,$ `ymin[i]` $=$ `y_empir[i]` $- \epsilon.$
 
-Cq `ym` ue `a` e `x` ssoeentttrcoleeuusvxeddeleuax `y` v `m` ae `i` lxe `n` tu)rrédmeéxliitamécsitteedne $Gt_{X}$ ld' $\bigl($ ion $\frac{i}{p}$ nt $\bigr)$ ec.rvuLanelesle **b** d **a** $\bigr]$ e **n** u $Y$ **d** $x^{i}$ **e**$-$ c **d** o **e** u $\epsilon,$ r **c** b **o** $Y$ e **n** $s^{i}$ **fi** $+$ **a** tr **n** a $\epsilon$ **c** c **e** $\bigl[$ éeddseaanluasrxgleeliqugurneeclsonl1'sé1tvaéennttee1m2 $2$ e $\epsilon$ (nltaesu $A$ tp $o^{i}$ ouairnffitdsremdlaee
-
+Ce sont les deux extrémités de l'intervalle $\bigr]Y_{i} - \epsilon, Y_{i} + \epsilon\bigl[$ dans lequel l'événement $A_{i}$ affirme
+que se trouve la valeur exacte $G_{X}\bigl(\frac{i}{p}\bigr)$. Les deux courbes tracées aux lignes 11 et 12 (les points de
+`ymax` et ceux de `ymin`) délimitent donc une **bande de confiance** de largeur constante $2\epsilon$ autour de la
 courbe empirique, à l'intérieur de laquelle le graphe de $G_{X}$ se trouve avec probabilité au moins $1-\eta$
 (questions 31.2 et 31.3, grâce au choix de $n$ à la ligne 4). $\square$
 
@@ -2129,24 +2174,27 @@ $N_{i} = ($ `x[i]`$,$ `ymin[i]`$)$ ont la même abscisse : le segment $[M_{i},N_
 
 `ymax[i]` $-$ `ymin[i]` $= \bigl($ `y_empir[i]` $+ \epsilon\bigr) - \bigl($ `y_empir[i]` $- \epsilon\bigr) = 2\epsilon.$
 
-d'abIsnctiesrsseec `x` t `[` io `i` n`]` a $=$ v $e_{\frac{i}{p}}$ c ldeegcreapghrea.pLhee,gàraspahveoidre $\bigl(G_{\frac{i}{p}}^{X},Gc_{X}$ ou $(p_{\frac{i}{p}})$ e $\bigr)$ l,easesgomneonrtd $[$ o $M$ n $n^{i},$ é $Ne^{i}$ c$]$ osmi eptrisseeuelenmtreent `ym` si `in` le `[` p `i]` oinett
-
+Intersection avec le graphe. Le graphe de $G_{X}$ coupe le segment $[M_{i},N_{i}]$ si et seulement si le point
+d'abscisse `x[i]` $= \frac{i}{p}$ de ce graphe, à savoir $\bigl(\frac{i}{p},G_{X}(\frac{i}{p})\bigr)$, a son ordonnée comprise entre `ymin[i]` et
 `ymax[i]`, c'est-à-dire si et seulement si
 
-`y_empir[i]` $- \epsilon < G_{X}\bigl(\frac{i}{p}\bigr) <$ `y_empir[i]` $+ \epsilon,$
+$\bigl( \bigr)$
+`y_empir[i]` $- \epsilon < G_{X} \frac{i}{p} <$ `y_empir[i]` $+ \epsilon,$
 
 ce qui, d'après la question 32.2, est exactement la réalisation de l'événement $A_{i}$ de la question 31.2.
 Par conséquent, l'événement « le graphe de $G_{X}$ coupe les $p + 1$ segments » est $\bigcap_{i=0}^{p} A_{i}$. Comme la
 ligne 4 impose $n \geq \frac{p + 1}{\eta\epsilon^{2}}$ (question 32.1), les questions 31.2 et 31.3 donnent
 
-chaque segment $[M_{i},N_{i}]$ est de longueur $2\epsilon, P\Bigl($ la courbe de $G_{X}$ coupe les $p + 1$ segments $\Bigr) = P\Bigl(\bigcap_{i=0}^{p}A_{i}\Bigr) \geq 1 - \eta$
+chaque segment $[M_{i},N_{i}]$ est de longueur $2\epsilon, P$ la courbe de $G_{X}$ coupe les $p + 1$ segments $= P \bigcap_{i=0}^{p}A_{i} \geq 1 - \eta$
+$\Bigl( \Bigr) \Bigl( \Bigr)$
 
 $\square$
 
 **Commentaire du correcteur.** Le calcul de la longueur est immédiat; le point à soigner est la
 traduction géométrique de l'événement $A_{i}$ — c'est là que se joue la question. Attention à la logique :
-oqdnues'idl $p$ él $+$ me o $1$ cnostnertgeimeqneutn.etUsl'énsivmédneuerlntmaieenrnétmp«oeinnltat,(ccso'oeuusrtvbeuennttermabvaaenlrsdfeoerldmeesuc $p$ léo $+$ n:fi $1$ laanspecgeromgbleoanbbtaislliet»,éde $1$ istt$-$ e $\bigcap$ s $\eta$ im $A$ p $u^{i}$ o,lrtetatennéseuo)nr, les'teeunnlsoeenmmesbunlert
-
+on démontre que l'événement « la courbe traverse les $p + 1$ segments » est $\bigcap A_{i}$, et non seulement
+qu'il le contient. Un dernier point, souvent mal formulé : la probabilité $1 - \eta$ porte sur l'ensemble
+des $p+1$ segments simultanément (c'est une bande de confiance globale, dite simultanée), et non sur
 chaque segment séparément — c'est tout l'intérêt du facteur $(p + 1)$ payé en 31.2.
 
 **Question 33**

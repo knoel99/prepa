@@ -34,8 +34,9 @@ normes de tracé, 1.2.3 optimisation du parcours). Une réponse qui ne revient p
 répond qu'à la moitié de la question.
 
 **Carte stratégique.** Le sujet annonce cinq parties « toutes indépendantes »; c'est vrai au niveau des
-dmpoaênrmtnieeessl,eafsnarsuéQxsu1àl7tl)a',tinslatiénprtaieerrutmireé:IdIliaIaeiprnaecsrht(aiQeîn1Ie7eQsets2t6us $\rightarrow$ nueiQvci2he7adîmnueasiy(sQslt'1èém $\rightarrow$ noeQnrc2éé $\rightarrow$ sorelQuc,3aQ $\rightarrow$ le1eQ8n4seutpiQutei1sl9aQsfo7on $\rightarrow$ ntcQtdioo8nn),cdlaaectcpreaasrnstisibfeelerIstI
-
+parties, faux à l'intérieur : la partie I est une chaîne (Q1 $\rightarrow$ Q2 $\rightarrow$ Q3 $\rightarrow$ Q4 puis Q7 $\rightarrow$ Q8), la partie II
+donne les résultats intermédiaires (Q17 est suivie du système résolu, Q18 et Q19 sont donc accessibles
+même sans Q17), la partie III enchaîne Q26 $\rightarrow$ Q27 mais l'énoncé recale ensuite la fonction de transfert
 (« quel que soit le résultat trouvé précédemment »), ce qui rend Q30 à Q33 indépendantes du reste.
 — **Socle à expédier sans faute** (environ la moitié des points) : Q1 à Q9 (cinématique du roulement
 sans glissement), Q10 à Q14 (barycentre, matrice d'inertie, Huygens), Q17, Q21 à Q23, Q39, Q42.
@@ -46,7 +47,7 @@ rigoureux de $P_{B}$ et $P_{A}$), Q41 et Q45 (lecture fine du code).
 
 — **Ordre conseillé** : I, puis III (la plus longue et la plus rentable, et la seule qui donne les exigences
 chiffrées), puis V (l'ITC est courte et sûre), puis II, puis IV.
-— **Pièges de rédaction récurrents** : ne jamais confondre $V\vec_{I_{d}\in2/0}$ (point du solide 2 coïncidant
+— **Pièges de rédaction récurrents** : ne jamais confondre $\vec{V}_{I_{d}\in2/0}$ (point du solide 2 coïncidant
 avec $I_{d}$) et la vitesse du point géométrique $I_{d}$ ; ne pas dériver un vecteur de la base $\mathcal{B}_{1}$ comme
 s'il était fixe; ne pas oublier que $\vec{z}_{1} = \vec{z}_{0}$, ce qui simplifie tout le sujet.
 ## Partie I — Étude du déplacement de Bering
@@ -54,7 +55,7 @@ s'il était fixe; ne pas oublier que $\vec{z}_{1} = \vec{z}_{0}$, ce qui simplif
 $\vec{y}_{1}$
 $Cg$ roue 3 (gauche) : extérieure
 $a$
-$\times V\vec_{P\in1/0} = V \vec{x}_{1}$
+$\times \vec{V}_{P\in1/0} = V \vec{x}_{1}$
 $a P \vec{x}1$
 $C_{d}$ roue 2 (droite) : intérieure au virage
 
@@ -65,21 +66,25 @@ $O$ (centre du virage)
 
 $\vec{x}_{0}$
 
-**F** csiôg **i** t **g** né **u** e$-$ s **r** d **e** $\vec{y}_{1}$ e **1** lvau–pVdaeurte $P$ ied,eIce'detesstqs-uàui-sd.dié $O$ rseigednsute,cleeôntcéeQndt1er8e,ladlaurorvuoieureadgqreou,iit$-O$ e$-$ d $\rightarrow P$ é2c.o $=$ Clle' $R$ e.s $\vec{y}t^{1}$ c:etleteceonriternetadtuiovnirqaugei fiexste dtoonucs ldeus
+$--\rightarrow$
+**Figure 1** – Vue de dessus. $O$ est le centre du virage, $OP = R\vec{y}_{1}$ : le centre du virage est donc du
+côté $-\vec{y}_{1}$ vu de $P$, c'est-à-dire du côté de la roue droite 2. C'est cette orientation qui fixe tous les
+signes de la partie I et qui désigne, en Q18, la roue qui décolle.
 
 **Question Q1**
 
 **Stratégie.** Chaque roue est en liaison pivot d'axe $(P,\vec{y}_{1})$ avec le châssis. Le torseur cinématique
 d'une liaison pivot d'axe $(A,\vec{u})$ se réduit, en tout point $A$ de l'axe, à une résultante $\dot{\theta} \vec{u}$ et à un
-mcoolimnéeanitrensuàl. $\vec{y}$ Le.s centres $C_{d}$ et $C_{g}$ appartiennent à cet axe puisque $-P-C\rightarrow_{d} = -a\vec{y}_{1}$ et $-P-C\rightarrow_{g} = a\vec{y}_{1}$ sont
-
-$1$
+$--\rightarrow --\rightarrow$
+moment nul. Les centres $C_{d}$ et $C_{g}$ appartiennent à cet axe puisque $PC_{d} = -a\vec{y}_{1}$ et $PC_{g} = a\vec{y}_{1}$ sont
+colinéaires à $\vec{y}_{1}$.
 **Rédaction.** La liaison pivot d'axe $(P,\vec{y}_{1})$ entre la roue 2 et le châssis 1 autorise la seule rotation
-$\theta_{21}$ autour de $\vec{y}_{1}$ et interdit tout mouvement des points de l'axe; comme $C_{d} \in (P,\vec{y}_{1})$, on a $V\vec_{C_{d}\in2/1} =$
-$\vec0$, d'où $\Bigl\{ \Bigr\} \Bigl\{ \Bigr\}$
+$\theta_{21}$ autour de $\vec{y}_{1}$ et interdit tout mouvement des points de l'axe; comme $C_{d} \in (P,\vec{y}_{1})$, on a $\vec{V}_{C_{d}\in2/1} =$
+$\vec{0}$, d'où
+$\Bigl\{ \Bigr\} \Bigl\{ \Bigr\}$
 $\omega_{21} \vec{y}_{1} \omega_{31} \vec{y}_{1}$
 $\{\mathcal{V}_{2/1}\} = , \{\mathcal{V}_{3/1}\} = .$
-$\vec0 C_{d} \vec0 C_{g}$
+$\vec{0} C_{d} \vec{0} C_{g}$
 
 $\square$
 
@@ -90,24 +95,28 @@ torseur doit toujours être écrit avec le point où il est réduit.
 
 **Question Q2**
 
-**Stratégie.** Composition des mouvements : $V\vec_{I_{d}\in2/0} = V\vec_{I_{d}\in2/1} +V\vec_{I_{d}\in1/0}$. Chacun des deux termes
+**Stratégie.** Composition des mouvements : $\vec{V}_{I_{d}\in2/0} = \vec{V}_{I_{d}\in2/1} +\vec{V}_{I_{d}\in1/0}$. Chacun des deux termes
 s'obtient par la formule de transport du champ des vitesses (formule de Varignon), à partir des
 points où le torseur est connu : $C_{d}$ pour le mouvement $2/1$, $P$ pour le mouvement $1/0$.
 **Rédaction. Mouvement de 2 par rapport à 1.** La formule de transport donne
-$V\vec_{I_{d}\in2/1} = V\vec_{C_{d}\in2/1} + -I_{d}-C\rightarrow_{d} \wedge \Omega\vec_{2/1} = \vec0 + r\vec{z}_{1} \wedge \omega_{21}\vec{y}_{1} = -r \omega_{21} \vec{x}_{1},$
+$--\rightarrow$
+$\vec{V}_{I_{d}\in2/1} = \vec{V}_{C_{d}\in2/1} + I_{d}C_{d} \wedge \vec{\Omega}_{2/1} = \vec{0} + r\vec{z}_{1} \wedge \omega_{21}\vec{y}_{1} = -r \omega_{21} \vec{x}_{1},$
 
 car $\vec{z}_{1} \wedge \vec{y}_{1} = -\vec{x}_{1}$.
-**Mouvement de 1 par rapport à 0.** Avec $-I-_{d}\rightarrow P = -I_{d}-C\rightarrow_{d}+-C-_{d}\rightarrow P = r\vec{z}_{1} +a\vec{y}_{1}$ et $\Omega\vec_{1/0} = \omega_{10}\vec{z}_{0} = \omega_{10}\vec{z}_{1}$ :
+$--\rightarrow --\rightarrow --\rightarrow$
+**Mouvement de 1 par rapport à 0.** Avec $I_{d}P = I_{d}C_{d} +C_{d}P = r\vec{z}_{1} +a\vec{y}_{1}$ et $\vec{\Omega}_{1/0} = \omega_{10}\vec{z}_{0} = \omega_{10}\vec{z}_{1}$ :
 
-$V\vec_{I_{d}\in1/0} = V\vec_{P\in1/0} + -I-_{d}\rightarrow P \wedge \Omega\vec_{1/0} = V \vec{x}_{1} + \bigl(r\vec{z}_{1} + a\vec{y}_{1}\bigr) \wedge \omega_{10}\vec{z}_{1} = V \vec{x}_{1} + a\omega_{10} \vec{x}_{1},$
+$--\rightarrow \bigl( \bigr)$
+$\vec{V}_{I_{d}\in1/0} = \vec{V}_{P\in1/0} + I_{d}P \wedge \vec{\Omega}_{1/0} = V \vec{x}_{1} + r\vec{z}_{1} + a\vec{y}_{1} \wedge \omega_{10}\vec{z}_{1} = V \vec{x}_{1} + a\omega_{10} \vec{x}_{1},$
 
-puisque $\vec{z}_{1} \wedge \vec{z}_{1} = \vec0$ et $\vec{y}_{1} \wedge \vec{z}_{1} = \vec{x}_{1}$. En sommant :
+puisque $\vec{z}_{1} \wedge \vec{z}_{1} = \vec{0}$ et $\vec{y}_{1} \wedge \vec{z}_{1} = \vec{x}_{1}$. En sommant :
 
-$V\vec_{I_{d}\in2/0} = \bigl(V + a\omega_{10} - r \omega_{21}\bigr)\vec{x}_{1}$
+$\vec{V}_{I_{d}\in2/0} = \bigl(V + a\omega_{10} - r \omega_{21}\bigr)\vec{x}_{1}$
 
 $\square$
-**Commenta**$-$ **i**$-$ **r** $\rightarrow$ **e du correcteur.** Le piège est le sens du vecteur $-I_{d}-C\rightarrow_{d}$ : l'énoncé donne $-I_{d}-C\rightarrow_{d} = r\vec{z}_{1}$,
-
+$--\rightarrow --\rightarrow$
+**Commentaire du correcteur.** Le piège est le sens du vecteur $I_{d}C_{d}$ : l'énoncé donne $I_{d}C_{d} = r\vec{z}_{1}$,
+$--\rightarrow$
 donc c'est bien $I_{d}P = r\vec{z}_{1} + a\vec{y}_{1}$ et non l'opposé — une erreur de signe ici change le signe de $a\omega_{10}$
 et casse les questions Q3 à Q9. Second point de vigilance : $\vec{z}_{0} = \vec{z}_{1}$, ce qui autorise à tout exprimer
 dans $\mathcal{B}_{1}$ ; il faut le dire une fois, explicitement.
@@ -115,13 +124,13 @@ dans $\mathcal{B}_{1}$ ; il faut le dire une fois, explicitement.
 **Question Q3**
 
 **Stratégie.** L'hypothèse de roulement sans glissement en $I_{d}$ entre 2 et 0 se traduit par la nullité
-de la vitesse de glissement, c'est-à-dire de $V\vec_{I_{d}\in2/0}$. Il ne reste qu'à annuler le résultat de Q2.
+de la vitesse de glissement, c'est-à-dire de $\vec{V}_{I_{d}\in2/0}$. Il ne reste qu'à annuler le résultat de Q2.
 
 **Rédaction.** L'énoncé pose que les roues 2 et 3 roulent sans glisser sur le sol aux points de contact
 $I_{d}$ et $I_{g}$. Le roulement sans glissement d'un solide $S$ sur un solide $S^{\prime}$ au point de contact $I$ signifie
-que la vitesse de glissement $V\vec_{I\in S/S}\prime$ est nulle. Il faut donc retenir
+que la vitesse de glissement $\vec{V}_{I\in S/S}\prime$ est nulle. Il faut donc retenir
 
-$V\vec_{I_{d}\in2/0} = \vec0.$
+$\vec{V}_{I_{d}\in2/0} = \vec{0}.$
 
 D'après Q2, cela impose $V + a\omega_{10} - r\omega_{21} = 0$, et comme le rayon des roues $r$ est non nul :
 
@@ -131,27 +140,30 @@ $\square$
 
 **Commentaire du correcteur.** « Justifier la valeur à retenir » attend une phrase, pas un
 symbole : c'est l'hypothèse de roulement sans glissement, énoncée dans le paragraphe Hypothèses,
-qui annule ce vecteur. Écrire $V\vec_{I_{d}\in2/0} = \vec0$ sans le dire, ou invoquer « le point $I_{d}$ est fixe » (faux : le
+qui annule ce vecteur. Écrire $\vec{V}_{I_{d}\in2/0} = \vec{0}$ sans le dire, ou invoquer « le point $I_{d}$ est fixe » (faux : le
 point **géométrique** de contact se déplace sur le sol), ne vaut rien. La division par $r$ suppose $r /= 0$, ce
 qui est acquis.
 
 **Question Q4**
 
-seul **S** l **t** e **r** s **a** i **t** g **é** n **g** e **ie** d**.** uLteercmaelceunl e $a$ stchleanmgêem. e en remplaçant $C_{d}$ par $C_{g}$ et $-P-C\rightarrow_{d} = -a\vec{y}_{1}$ par $-P-C\rightarrow_{g} = +a\vec{y}_{1}$ :
+$--\rightarrow --\rightarrow$
+**Stratégie.** Le calcul est le même en remplaçant $C_{d}$ par $C_{g}$ et $PC_{d} = -a\vec{y}_{1}$ par $PC_{g} = +a\vec{y}_{1}$ :
+seul le signe du terme en $a$ change.
+$--\rightarrow --\rightarrow --\rightarrow$
+**Rédaction.** Ici $I_{g}P = I_{g}C_{g} + C_{g}P = r\vec{z}_{1} - a\vec{y}_{1}$, donc
 
-**Rédaction.** Ici $-I-_{g}\rightarrow P = -I_{g}-C\rightarrow_{g} + -C-_{g}\rightarrow P = r\vec{z}_{1} - a\vec{y}_{1}$, donc
+$\vec{V}_{Ig\in1/0} = V \vec{x}_{1} + \bigl(r\vec{z}_{1} - a\vec{y}_{1}\bigr) \wedge \omega_{10}\vec{z}_{1} = \bigl(V - a\omega_{10}\bigr)\vec{x}_{1}, \vec{V}_{Ig\in3/1} = -r \omega_{31} \vec{x}_{1}.$
 
-$V\vec_{Ig\in1/0} = V \vec{x}_{1} + \bigl(r\vec{z}_{1} - a\vec{y}_{1}\bigr) \wedge \omega_{10}\vec{z}_{1} = \bigl(V - a\omega_{10}\bigr)\vec{x}_{1}, V\vec_{Ig\in3/1} = -r \omega_{31} \vec{x}_{1}.$
-
-Le roulement sans glissement en $I_{g}$ donne $V\vec_{Ig\in3/0} = \vec0$, soit
+Le roulement sans glissement en $I_{g}$ donne $\vec{V}_{Ig\in3/0} = \vec{0}$, soit
 
 $\omega_{31} = \frac{V - a\omega_{10}}{r}$
 
 $\square$
 
-**Commentaire du correcteur.** La symétrie du problème dispense de refaire les produits vectorlaielssu,itmea:is $\omega$ pas$-$ d $\omega$'écri $=$ re $2$ l $a$ e $\omega$ vec$/$ t $r$ e,ulra$-I-d_{g}\rightarrow P$ iffé:rce'necset ldàesquveitseessjeosudeelerosiugense.esCtopnrtorpôloertdioencnoehlélereànclae uvtitileesspeoduer
-
-$21 31 10$
+**Commentaire du correcteur.** La symétrie du problème dispense de refaire les produits vecto-
+$--\rightarrow$
+riels, mais pas d'écrire le vecteur $I_{g}P$ : c'est là que se joue le signe. Contrôle de cohérence utile pour
+la suite : $\omega_{21} - \omega_{31} = 2a\omega_{10}/r$, la différence des vitesses de roues est proportionnelle à la vitesse de
 lacet — c'est exactement la relation qu'exploite le schéma-bloc de la partie III.
 
 **Question Q5**
@@ -163,9 +175,11 @@ translation.
 $\omega_{10} = \dot{\theta}_{10} = 0$. Le mouvement de 1 par rapport à 0 est donc une **translation rectiligne** de direction
 $\vec{x}_{1}$ (fixe), uniforme si $V$ est constante. Le torseur cinématique devient un torseur de résultante nulle :
 
-$\{\mathcal{V}_{1/0}\} = \Bigl\{ V\vec0\vec{x}_{1} \Bigr\} ,$
+$\Bigl\{ \Bigr\}$
+$\vec{0}$
+$\{\mathcal{V}_{1/0}\} = ,$
+$V \vec{x}_{1} \forall_{M}$
 
-$\forall M$
 son champ des vitesses est uniforme : tous les points du châssis ont la même vitesse $V \vec{x}_{1}$, et le point
 de réduction n'a plus d'importance. $\square$
 
@@ -190,20 +204,25 @@ III.
 **Question Q7**
 
 **Stratégie.** $P$ décrit un cercle de centre $O$ fixe et de rayon $R$ constant. La vitesse de $P$ s'obtient
-en dérivant $-O-\rightarrow P = R\vec{y}_{1}$ dans $\mathcal{R}_{0}$, en utilisant la dérivée des vecteurs de la base tournante : $\frac{d\vec y_{1}}{dt}\vert_{\mathcal{R}0} =$
+$--\rightarrow$
+en dérivant $OP = R\vec{y}_{1}$ dans $\mathcal{R}_{0}$, en utilisant la dérivée des vecteurs de la base tournante : $\frac{d\vec y_{1}}{dt}\vert_{\mathcal{R}} =$
 
-$\Omega\vec_{1/0} \wedge \vec{y}_{1}$.
+$0$
+$\vec{\Omega}_{1/0} \wedge \vec{y}_{1}$.
 
 **Rédaction.** $O$ est fixe dans $\mathcal{R}_{0}$ et $R$ est constant, donc
-$V\vec_{P\in1/0} = \frac{dOP}{dt}--\rightarrow\vert_{\mathcal{R}0} = R \frac{d\vec y_{1}}{dt}\vert_{\mathcal{R}0} = R\bigl(\omega_{10}\vec{z}_{1} \wedge \vec{y}_{1}\bigr) = -R\omega_{10} \vec{x}_{1}.$
+$--\rightarrow$
+$\vec{V}_{P\in1/0} = \frac{dOP}{dt}\vert = R \frac{d\vec y_{1}}{dt}\vert = R\bigl(\omega_{10}\vec{z}_{1} \wedge \vec{y}_{1}\bigr) = -R\omega_{10} \vec{x}_{1}.$
 
-En identifiant avec $V\vec_{P\in1/0} = V \vec{x}_{1}$ :
+$\mathcal{R}0 \mathcal{R}0$
+
+En identifiant avec $\vec{V}_{P\in1/0} = V \vec{x}_{1}$ :
 
 $V = -R\omega_{10}$ soit $\vert V \vert = R\vert\omega_{10}\vert,$
 
-lreelcaetniotnreqduue lv'éirnaognecéesrtapdpuelclôeteén$-$ p $\vec{y}$ artdieuIIr.oLboets,igdnoentcraàdsuaitdlr'ooritieen;tpaotiuornucnheoimsiear:cchoemamvaen$-O$ t$-\rightarrow P$ ( $V=>+0R$) $\vec{y}e_{1}$ t,
-
-$1$
+$--\rightarrow$
+relation que l'énoncé rappelle en partie II. Le signe traduit l'orientation choisie : comme $OP = +R\vec{y}_{1}$,
+le centre du virage est du côté $-\vec{y}_{1}$ du robot, donc à sa droite; pour une marche avant ( $V > 0$) et
 $R > 0$, le robot tourne à droite et $\omega_{10} = -V/R < 0$. $\square$
 
 **Commentaire du correcteur.** C'est la question où le signe se perd. Deux garde-fous : (i)
@@ -218,22 +237,23 @@ que l'extérieure, ce qui est physiquement faux.
 Q4.
 **Rédaction.** Avec $\omega_{10} = -\frac{V}{R}$ :
 
-$\omega_{21} = \frac{V + a\omega_{10}}{r} = \frac{1}{r}\Bigl(V - \frac{aV}{R}\Bigr) = \frac{V (R - a)}{rR}, \omega_{31} = \frac{V - a\omega_{10}}{r} = \frac{V (R + a)}{rR}.$
+$\omega_{21} = \frac{V + a\omega_{10}}{r} = \frac{1}{r} V - \frac{aV}{R} = \frac{V (R - a)}{rR}, \omega_{31} = \frac{V - a\omega_{10}}{r} = \frac{V (R + a)}{rR}.$
+$\Bigl( \Bigr)$
 
-$\omega_{21} = \frac{V}{r}\Bigl(1 - \frac{a}{R}\Bigr) , \omega_{31} = \frac{V}{r}\Bigl(1 + \frac{a}{R}\Bigr)$
+$\omega_{21} = \frac{V}{r} 1 - \frac{a}{R} , \omega_{31} = \frac{V}{r} 1 + \frac{a}{R}$
+$\Bigl( \Bigr) \Bigl( \Bigr)$
 
 $\square$
 
 **Commentaire du correcteur.** Trois contrôles à faire figurer sur la copie, ils coûtent deux
-rliegdnoensneet $\omega$ sécu $=$ rise $\omega$ nt l $=$ a q $V$ u$/$ e $r$ st,iolan.liHgnoemdogroénitéeitdée:Q $a/$ 6 $R$. Csaonhsérdeinmceenpshioynsi,q $V$ u$/$ e $r$:elne rcaedn $\cdot$ ts $r^{-}e^{1}$.dLuimviritaege: $R$ éta $\rightarrow$ nt $\infty$ à
-
-$21 31$
+lignes et sécurisent la question. Homogénéité : $a/R$ sans dimension, $V/r$ en rad $\cdot s^{-1}$. Limite : $R \rightarrow \infty$
+redonne $\omega_{21} = \omega_{31} = V/r$, la ligne droite de Q6. Cohérence physique : le centre du virage étant à
 droite, $\omega_{21} < \omega_{31}$, la roue intérieure tourne moins vite. Cas dégénéré à signaler : si $R = a$, la roue
 droite est immobile ( $\omega_{21} = 0$), le robot pivote autour de $C_{d}$ ; si $R < a$, elle tourne en sens inverse.
 
 **Question Q9**
 
-**Stratégie.** « Sans modification de la position du point $P$ » signifie $V\vec_{P\in1/0} = \vec0$, donc $V = 0$,
+**Stratégie.** « Sans modification de la position du point $P$ » signifie $\vec{V}_{P\in1/0} = \vec{0}$, donc $V = 0$,
 tandis que $\omega_{10} /= 0$. On reporte dans Q3 et Q4.
 **Rédaction.** La rotation autour de $P$ sans déplacement de $P$ impose $V = 0$ et $\omega_{10} /= 0$. Alors :
 
@@ -297,7 +317,8 @@ affectés des masses. Il faut donc relever sur la figure 5 les coordonnées de c
 repère d'origine $P$, ce qui exige de lire les appuis : châssis posé sur les stators, réservoir posé sur le
 châssis, faces arrière alignées sur $P$.
 **Rédaction.** Notons $m = 2m_{M} + m_{C} + m_{R}$ la masse totale du modèle. La définition du centre
-d'inertie donne $m_{1}-P-\rightarrow G = \sum_{i}^{1} m_{i}-P-G\rightarrow_{i}$.
+d'inertie donne $m_{1}PG = \sum_{i}^{1} m_{i}PG_{i}$.
+$--\rightarrow --\rightarrow$
 
 Positions des quatre centres (lues sur la figure 5) :
 — stators $M_{1}$ et $M_{2}$ : leur axe de révolution est $(P,\vec{y}_{1})$, donc leurs centres d'inertie sont sur cet axe :
@@ -329,40 +350,52 @@ que $z_{G}$ ; la partie II.2 n'utilise que $x_{G}$ et $z_{G}$ : une erreur ici s
 **Stratégie.** Adapter la matrice fournie, écrite pour un cylindre d'axe $(G_{cyl},\vec{z})$, à un cylindre
 d'axe $(G_{M1},\vec{y}_{1})$ : on permute les rôles de $\vec{z}$ et de $\vec{y}_{1}$. Le rayon vaut $R = d_{M}/2$ et la hauteur $h = h_{M}$.
 **Rédaction.** Pour le cylindre de révolution d'axe $\vec{y}_{1}$, de rayon $d_{M}/2$, de hauteur $h_{M}$ et de
-masse $m_{M}$, le moment d'inertie autour de l'axe de révolution est $\frac{1}{2}m_{M} \Bigl(\frac{d_{M}}{2}\Bigr)\bigl[^{2} = \frac{m_{M}d_{M}}{8}^{2}$, e $\bigr]$ t le
+$\Bigl( \Bigr)^{2} 2$
+masse $m_{M}$, le moment d'inertie autour de l'axe de révolution est $\frac{1}{2}m_{M} \frac{d_{M}}{2} = \frac{m_{M}d_{M}}{8}$, et le
 
-moment d'inertie autour de tout axe transverse passant par $G_{M1}$ vaut $m_{M} \frac{1}{4} \Bigl(\frac{d_{M}}{2}\Bigr)^{2} + \frac{h_{M}}{12}^{2} =$
+$\bigl[ \Bigl( \Bigr)2 2 \bigr]$
+moment d'inertie autour de tout axe transverse passant par $G_{M1}$ vaut $m_{M} \frac{1}{4} \frac{d_{M}}{2} + \frac{h_{M}}{12} =$
 
-$m_{M}\bigl[\frac{d_{M}}{16}^{2} + \frac{h_{M}}{12}^{2}\bigr]$. Par symétrie de révolution autour de $\vec{y}_{1}$, tout trièdre orthonormé contenant $\vec{y}_{1}$ est
+$\bigl[ 2 2 \bigr]$
+$m_{M} \frac{d_{M}}{16} + \frac{h_{M}}{12}$ . Par symétrie de révolution autour de $\vec{y}_{1}$, tout trièdre orthonormé contenant $\vec{y}_{1}$ est
 
 principal d'inertie : la matrice est diagonale dans $\mathcal{B}_{1}$ et
 
-$\left(m_{M}\bigl(\frac{d_{M}}{16}^{2} + \frac{h_{M}}{12}^{2}\bigr) 0 0 \right)$
+$\left( \bigl( 2 2 \bigr) \right)$
+$m_{M} \frac{d_{M}}{16} + \frac{h_{M}}{12} 0 0$
 
-$I\bigl(G_{M1},M_{1}\bigr) = \left(\left( 0 \frac{m_{M}d_{M}}{8}^{2} 0 \right)\right)$
+$\left( 2 \right)$
+$I\bigl(G_{M1},M_{1}\bigr) = 0 \frac{m_{M}d_{M}}{8} 0$
+$\left( \right)$
 
-$\left( 0 0 m_{M}\bigl(\frac{d_{M}}{16}^{2} + \frac{h_{M}}{12}^{2}\bigr)\right)_{\mathcal{B}1}$
+$\left( \bigl( 2 2 \bigr)\right)$
+$0 0 m_{M} \frac{d_{M}}{16} + \frac{h_{M}}{12}$
+
+$\mathcal{B}1$
 
 $\square$
 
 **Commentaire du correcteur.** L'énoncé donne un **rayon** $R$, la figure 5 donne un **diamètre** $d_{M}$ :
-Dlaesuuxbièsmtiteutpiooinnt $R$: $\rightarrow$ le $d$ t $e_{M}$ rm$/2$ e e«st $m$ le $Rs_{2}$ e$/$ u $2$ l »vradioiptièagtetedrerirlasuqruelsaticoonm, petoseallnetese $\vec{y}$ p,aipeadsesuuxr f $\vec{z}$ ois. J(auusticfiaerrrél)a.
-$1 1$
+la substitution $R \rightarrow d_{M}/2$ est le seul vrai piège de la question, et elle se paie deux fois (au carré).
+Deuxième point : le terme « $mR^{2}/2$ » doit atterrir sur la composante $\vec{y}_{1}$, pas sur $\vec{z}_{1}$. Justifier la
 diagonalité par la symétrie de révolution évite d'avoir à discuter les produits d'inertie.
 
 **Question Q13**
 
-**Stratégie.** Dé$-$ c$-$ o$-$ m$-\rightarrow$ poser par la relation de Chasles : $-G-G--_{M}\rightarrow_{1} = -G-\rightarrow P + -P-G--_{M}\rightarrow_{1}$, avec $-G-\rightarrow P = --P-\rightarrow G$
-
+$----\rightarrow --\rightarrow ----\rightarrow --\rightarrow --\rightarrow$
+**Stratégie.** Décomposer par la relation de Chasles : $GG_{M1} = GP + PG_{M1}$, avec $GP = -PG$
+$----\rightarrow$
 connu de Q11, et $PG_{M1}$ lu sur la figure 5.
 
 **Rédaction.** Le stator $M_{1}$ est un cylindre d'axe $(P,\vec{y}_{1})$, de hauteur $h_{M}$, dont la section extrême
 coïncide avec le plan du châssis de normale $\vec{y}_{1}$, situé en $y = b_{C}/2$ (énoncé : « les plans du châssis de
 normale $\vec{y}_{1}$ sont les mêmes que les sections extrêmes des stators »). Son centre d'inertie est donc à
 mi-hauteur du cylindre :
-$-P-G--_{M}\rightarrow_{1} = \Bigl(\frac{b_{C}}{2} - \frac{h_{M}}{2}\Bigr)\vec{y}_{1} = \frac{b_{C} - h_{M}}{2} \vec{y}_{1}.$
+$----\rightarrow \Bigl( \Bigr)$
+$PG_{M1} = \frac{b_{C}}{2} - \frac{h_{M}}{2} \vec{y}_{1} = \frac{b_{C} - h_{M}}{2} \vec{y}_{1}.$
 
-Avec $-P-\rightarrow G = x_{G}\vec{x}_{1} + z_{G}\vec{z}_{1}$ (car $y = 0$ d'après Q10) :
+$--\rightarrow$
+Avec $PG = x_{G}\vec{x}_{1} + z_{G}\vec{z}_{1}$ (car $y = 0$ d'après Q10) :
 $\frac{G}{----\rightarrow}$
 $GG_{M1} = -x_{G} \vec{x}_{1} + \frac{b_{C} - h_{M}}{2} \vec{y}_{1} - z_{G} \vec{z}_{1}$
 
@@ -378,15 +411,21 @@ tout court (centre confondu avec la face) est l'erreur classique.
 **Stratégie.** Transporter le moment d'inertie de $G_{M1}$ vers $G$ le long d'un axe parallèle à $\vec{x}_{1}$ : c'est
 le théorème de Huygens (théorème des axes parallèles). Comme il n'est pas nommé explicitement au
 programme de SII, on le redémontre en deux lignes avant de l'appliquer.
-$\alpha$ da $\vec{x}n_{1}$ **R** s $+$ l **é** e **d** $\beta$ p $\vec{y}$ **a** $l_{1}$ **c** a **t** n $+$ **io** t $\gamma$ **n** r $\vec{z}$ a$._{1}$ n.TsvPreaornusserp,oulrant.dpiSosotinaientnctceo $\Delta$ uàr $\Delta$ a $=$ ntv $($ a $GM$ u$,$ t $\vec{x}$ d $(^{1}y$ u$)_{\prime} +$ esotl $\beta$ i $\Delta$ d$)_{2}e^{\prime}$, $+=$ d $($ e $(zGc_{\prime}$ o $+^{M}o^{1}$ r $\gamma,$ d$)\vec{x}o_{2}^{1}$ n,$)$ ndéd'oeeùsux $(ya^{\prime},$ x $ze^{\prime}$ s$)$ prealraatlilvèelems,en$-G$ t$-G-$ à$-^{M}\rightarrow G_{M}^{1}=_{1}$
+$\prime ----\rightarrow$
+**Rédaction.** Transport. Soient $\Delta = (G,\vec{x}_{1})$ et $\Delta = (G_{M1},\vec{x}_{1})$ deux axes parallèles, $GG_{M1} =$
+$\alpha\vec{x}_{1} + \beta\vec{y}_{1} + \gamma\vec{z}_{1}$. Pour un point courant $M$ du solide, de coordonnées $(y^{\prime},z^{\prime})$ relativement à $G_{M1}$
+dans le plan transverse, la distance à $\Delta$ vaut $(y^{\prime} + \beta)^{2} + (z^{\prime} + \gamma)^{2}$, d'où
 
 $I_{\Delta} = \int \bigl[(y^{\prime} + \beta)^{2} + (z^{\prime} + \gamma)^{2}\bigr]dm = I_{\Delta}\prime + (\beta^{2} + \gamma^{2})m + 2\beta\int^{\prime}y dm + 2\gamma\int^{\prime}z dm.$
 
 Les deux dernières intégrales sont nulles car $G_{M1}$ est le centre d'inertie du solide considéré. Donc
 $I_{\Delta} = I_{\Delta}\prime + md^{2}$ avec $d^{2} = \beta^{2} + \gamma^{2}$, distance entre les deux axes.
-Application. D'après Q13, $\beta = \frac{b_{C} - h_{M}}{2}$ et $\gamma = -z_{G}$, et d'après Q12, $I_{\Delta}\prime = m_{M}\bigl(\frac{d_{M}}{16}^{2} + \frac{h_{M}}{12}^{2}\bigr)$.
+$\bigl( 2 2 \bigr)$
+Application. D'après Q13, $\beta = \frac{b_{C} - h_{M}}{2}$ et $\gamma = -z_{G}$, et d'après Q12, $I_{\Delta}\prime = m_{M} \frac{d_{M}}{16} + \frac{h_{M}}{12}$ .
 
-D'où $I_{Gx1} = m_{M} \Bigl[\frac{d_{M}}{16}^{2} + \frac{h_{M}}{12}^{2} + \bigl(\frac{b_{C} - h_{M}}{2}\bigr)^{2} + z_{G}^{2}\Bigr]$
+D'où
+$\Bigl[ 2 2 \bigl( \bigr)2 2\Bigr]$
+$I_{Gx1} = m_{M} \frac{d_{M}}{16} + \frac{h_{M}}{12} + \frac{b_{C} - h_{M}}{2} + z_{G}$
 
 $\square$
 
@@ -395,23 +434,25 @@ la composante du vecteur selon l'axe ne joue aucun rôle dans le transport d'un 
 autour de cet axe, ce qui explique que l'énoncé de Q13 mentionne $x_{G}$ (pour le vecteur complet) alors
 que la réponse de Q14 ne le contient pas. La seconde : additionner les distances au lieu de leurs
 carrés. Le résultat s'interprète bien : le stator, petit et lourd, contribue surtout par son éloignement
-$\Bigl(\frac{b_{C}-h_{M}}{2}\Bigr)^{2} + z_{G}^{2}$, pas par sa forme.
+$\Bigl( \Bigr)^{2} 2$
+$\frac{b_{C}-h_{M}}{2} + z_{G}$, pas par sa forme.
 
 **Question Q15**
 
-$\mathcal{R}$ **S** en **tr** t **a** e **t** n **é** a **g** n **i** t **e.** coLmaprtéesudletalnaterodtyantiaomnidqeuelavabuatse $m\mathcal{B}_{1}\vec{a}$, $(G$ av$,$ e $1$ c$/\omega0)$. Oetn $R$ caclcounlseta$-O-$ n $\rightarrow G$ ts,.on dérive deux fois dans
+$--\rightarrow$
+**Stratégie.** La résultante dynamique vaut $m_{1}\vec{a}(G,1/0)$. On calcule $OG$, on dérive deux fois dans
+$\mathcal{R}_{0}$ en tenant compte de la rotation de la base $\mathcal{B}_{1}$, avec $\omega_{10}$ et $R$ constants.
+$--\rightarrow --\rightarrow --\rightarrow$
+**Rédaction.** On a $OG = OP +PG = R\vec{y}_{1}+x_{G}\vec{x}_{1}+z_{G}\vec{z}_{1}$, où $R$, $x_{G}$, $z_{G}$ sont constants et $\vec{z}_{1} = \vec{z}_{0}$
+est fixe. Avec $\vec{\dot{x}}_{1} = \omega_{10}\vec{y}_{1}$ et $\vec{\dot{y}}_{1} = -\omega_{10}\vec{x}_{1}$ (dérivées dans $\mathcal{R}_{0}$) :
 
-$0 1 10$
-est fi **R** x **é** e **d**. **a** A **c** v **t** e **i** c **on** $\vec\dot{x}$**.** O $=$ n $\omega$ a $-O\vec{y}-\rightarrow G$ e $=$ t $\vec\dot{y}-O-\rightarrow P=+--P\omega-\rightarrow G\vec{x}= R$ (d $\vec{y}é_{1}$ ri $+$ vé $xe_{G}$ s $\vec{x}d_{1}$ a $+$ ns $z_{G}\mathcal{R}\vec{z}_{1}$), :où $R$, $x_{G}$, $z_{G}$ sont constants et $\vec{z}_{1} = \vec{z}_{0}$
-
-$1 10 1 1 10 1 0$
-$V\vec (G,1/0) = -R\omega_{10}\vec{x}_{1} + x_{G} \omega_{10}\vec{y}_{1},$
+$\vec{V} (G,1/0) = -R\omega_{10}\vec{x}_{1} + x_{G} \omega_{10}\vec{y}_{1},$
 
 puis, $\omega_{10}$ étant constant,
-$\vec{a}(G,1/0) = -R\omega_{10} \vec\dot{x}_{1} + x_{G} \omega_{10} \vec\dot{y}_{1} = -R\omega_{10}^{2} \vec{y}_{1} - x_{G} \omega_{10}^{2} \vec{x}_{1}.$
+$\vec{a}(G,1/0) = -R\omega_{10} \vec{\dot{x}}_{1} + x_{G} \omega_{10} \vec{\dot{y}}_{1} = -R\omega_{10}^{2} \vec{y}_{1} - x_{G} \omega_{10}^{2} \vec{x}_{1}.$
 
 D'où
-$R\vec_{d}(1/0) = m_{1}\vec{a}(G,1/0) = -m_{1} \omega_{10}^{2}\bigl(x_{G} \vec{x}_{1} + R\vec{y}_{1}\bigr)$
+$\vec{R}_{d}(1/0) = m_{1}\vec{a}(G,1/0) = -m_{1} \omega_{10}^{2}\bigl(x_{G} \vec{x}_{1} + R\vec{y}_{1}\bigr)$
 
 $\square$
 
@@ -420,34 +461,36 @@ $\frac{Comm}{R^{2} + x^{2}}$
 $\sqrt{R^{2} + x^{2}}$
 $G$ autour de l'axe vertical passant par $O$, et son accélération est purement centripète, de
 norme $m_{1}\omega_{10}^{2}\surd G$, dirigée de $G$ vers cet axe. Vérifier ce sens sur la copie est le meilleur garde-
-fou. Erreur classique : dériver $-O-\rightarrow G$ composante par composante en oubliant que $\vec{x}_{1}$ et $\vec{y}_{1}$ tournent.
+$--\rightarrow$
+fou. Erreur classique : dériver $OG$ composante par composante en oubliant que $\vec{x}_{1}$ et $\vec{y}_{1}$ tournent.
 
 **Question Q16**
 
-**Stratégie.** Passer par le moment cinétique en $G$, $\vec{\sigma}(G,1/0) = I(G,1)\Omega\vec_{1/0}$ (valable en $G$, $\vert$ centre
-d'inertie), puis dériver dans $\mathcal{R}_{0}$ à l'aide de la formule de dérivation en base mobile : $\frac{d\vec u}{dt} \mathcal{R}_{0} =$
-$\frac{d\vec u}{dt}\vert_{\mathcal{B}1} + \Omega\vec_{1/0} \wedge \vec{u}$.
+**Stratégie.** Passer par le moment cinétique en $G$, $\vec{\sigma}(G,1/0) = I(G,1)\vec{\Omega}_{1/0}$ (valable en $G$, centre
+d'inertie), puis dériver dans $\mathcal{R}_{0}$ à l'aide de la formule de dérivation en base mobile : $\frac{d\vec u}{dt}\vert_{\mathcal{R}0} =$
+$\frac{d\vec u}{dt}\vert_{\mathcal{B}1} + \vec{\Omega}_{1/0} \wedge \vec{u}$.
 
-**Rédaction.** Avec $\Omega\vec_{1/0} = \omega_{10}\vec{z}_{1}$ et la matrice d'inertie donnée :
+**Rédaction.** Avec $\vec{\Omega}_{1/0} = \omega_{10}\vec{z}_{1}$ et la matrice d'inertie donnée :
 
-$\vec{\sigma}(G,1/0) = \left(\left(-A0E B00 -C0E\right)\right) \left(\left(\omega00 \right)\right) = -E \omega_{10} \vec{x}_{1} + C \omega_{10} \vec{z}_{1}.$
+$\left( A 0 -E\right) \left( 0 \right)$
+$\vec{\sigma}(G,1/0) = \left( 0 B 0 \right) \left( 0 \right) = -E \omega_{10} \vec{x}_{1} + C \omega_{10} \vec{z}_{1}.$
+$-E 0 C \mathcal{B}_{1} \omega_{10} \mathcal{B}_{1}$
 
-$\mathcal{B}_{1} 10 \mathcal{B}_{1}$
+Comme $G$ est le centre d'inertie, $\vec{\delta}(G,1/0) = \frac{d\vec\sigma(G,1/0)}{dt}\vert_{\mathcal{R}}$ . Les coefficients $A,B,C,E$ sont
 
-Comme $G$ est le centre d'inertie, $\vec\delta(G,1/0) = \frac{d\vec\sigma(G,1/0)}{dt}\vert_{\mathcal{R}0}$. Les coefficients $A,B,C,E$ sont
-
+$0$
 constants (le robot est indéformable et la matrice est exprimée dans $\mathcal{B}_{1}$, liée au solide) et $\omega_{10}$ est
 constant, donc la dérivée dans $\mathcal{B}_{1}$ est nulle et il reste le seul terme de transport :
 
-$\vec\delta(G,1/0) = \Omega\vec_{1/0} \wedge \vec{\sigma}(G,1/0) = \omega_{10}\vec{z}_{1} \wedge \bigl(-E\omega_{10}\vec{x}_{1} + C\omega_{10}\vec{z}_{1}\bigr) = -E \omega_{10}^{2} \vec{y}_{1}.$
+$\vec{\delta}(G,1/0) = \vec{\Omega}_{1/0} \wedge \vec{\sigma}(G,1/0) = \omega_{10}\vec{z}_{1} \wedge \bigl(-E\omega_{10}\vec{x}_{1} + C\omega_{10}\vec{z}_{1}\bigr) = -E \omega_{10}^{2} \vec{y}_{1}.$
 
-$\vec\delta(G,1/0) = -E \omega_{10}^{2} \vec{y}_{1}$
+$\vec{\delta}(G,1/0) = -E \omega_{10}^{2} \vec{y}_{1}$
 
 $\square$
 
 **Commentaire du correcteur.** C'est la question la plus sélective de la partie. Trois exigences :
-(i) écrire $\vec\delta(G) = d\vec{\sigma}(G)/dt$ sans terme complémentaire — c'est une propriété du centre d'inertie,
-à citer; (ii) ne pas confondre dérivée dans $\mathcal{B}_{1}$ et dérivée dans $\mathcal{R}_{0}$, sans quoi on trouve $\vec0$; (iii) ne
+(i) écrire $\vec{\delta}(G) = d\vec{\sigma}(G)/dt$ sans terme complémentaire — c'est une propriété du centre d'inertie,
+à citer; (ii) ne pas confondre dérivée dans $\mathcal{B}_{1}$ et dérivée dans $\mathcal{R}_{0}$, sans quoi on trouve $\vec{0}$; (iii) ne
 pas oublier le produit d'inertie $-E$ : sans lui, $\vec{\sigma}$ serait porté par $\vec{z}_{1}$ et le moment dynamique serait
 nul, ce qui viderait la Q17 et le système donné de leur sens. Interprétation : $-E\omega_{10}^{2}\vec{y}_{1}$ est le couple
 gyroscopique de renversement dû au déport avant du centre d'inertie du robot; c'est lui qui apparaît
@@ -456,7 +499,7 @@ dans les expressions de $Z_{2}$, $Z_{3}$, $Z_{4}$ fournies par l'énoncé.
 **Question Q17**
 
 **Stratégie.** Théorème de la résultante dynamique appliqué à l'ensemble $\{$ robot $\}$ dans le référentiel
-galiléen $\mathcal{R}_{0}$ : la somme des résultantes des actions mécaniques extérieures égale $R\vec_{d}(1/0)$ calculée en
+galiléen $\mathcal{R}_{0}$ : la somme des résultantes des actions mécaniques extérieures égale $\vec{R}_{d}(1/0)$ calculée en
 Q15. Les actions extérieures sont la pesanteur et les trois actions du sol.
 **Rédaction.** Bilan des actions extérieures au robot : le poids $-m_{1}g \vec{z}_{1}$ (l'énoncé pose $\vec{g} = -g\vec{z}_{1}$),
 et les actions du sol sur les roues 2, 3 et 4, de résultantes $X_{i}\vec{x}_{1} + Y_{i}\vec{y}_{1} + Z_{i}\vec{z}_{1}$ pour $i = 2,3,4$. Le
@@ -484,14 +527,16 @@ $Z_{2}$, $Z_{3}$, $Z_{4}$ données plus bas : leur somme vaut bien $m_{1}g$.
 **Stratégie.** Repérer géométriquement le côté du virage, en déduire quelle roue est à l'intérieur,
 et confirmer par la comparaison des expressions fournies de $Z_{2}$ et $Z_{3}$. À la limite du basculement,
 la roue qui décolle n'exerce plus d'action : son $Z_{i}$ s'annule.
-**Rédaction.** Géométrie. $-O-\rightarrow P = R\vec{y}_{1}$ donc $-P-\rightarrow O = -R-\vec{y}-_{1}\rightarrow$: pour $R > 0$, le centre du virage est
-
+$--\rightarrow --\rightarrow$
+**Rédaction.** Géométrie. $OP = R\vec{y}_{1}$ donc $PO = -R\vec{y}_{1}$ : pour $R > 0$, le centre du virage est
+$--\rightarrow$
 du côté $-\vec{y}_{1}$, c'est-à-dire du côté de la roue 2 (rappel : $PC_{d} = -a\vec{y}_{1}$). La roue 2 est donc la roue
 intérieure au virage. L'accélération de $G$ étant centripète (Q15), le transfert de charge se fait vers
 l'extérieur : ce sont les roues intérieures qui se délestent.
 Confirmation analytique. Les expressions fournies donnent
 
-$Z_{3} - Z_{2} = \frac{-m_{1}\omega_{10}(z_{G} + r) (x_{G}a - Rb) - (x_{G}a + Rb)}{2ab}^{2}\bigl[ \bigr] = \frac{m_{1} \omega_{10} (z_{G} + r)R}{a}^{2} > 0,$
+$2 \bigl[ \bigr] 2$
+$Z_{3} - Z_{2} = \frac{-m_{1}\omega_{10}(z_{G} + r) (x_{G}a - Rb) - (x_{G}a + Rb)}{2ab} = \frac{m_{1} \omega_{10} (z_{G} + r)R}{a} > 0,$
 
 puisque $m_{1}$, $R$, $a$, $z_{G} +r$ sont positifs. Donc $Z_{2} < Z_{3}$ : c'est bien $Z_{2}$ qui s'annule en premier lorsque
 $\vert\omega_{10}\vert$ croît (et $Z_{4}$ croît avec $\omega_{10}^{2}$, la roue avant se charge). La roue qui décolle est donc
@@ -502,9 +547,9 @@ $\square$
 
 **Commentaire du correcteur.** La réponse « la roue extérieure décolle » est la faute de bon
 sens la plus fréquente : c'est l'inverse, l'effet d'inertie centrifuge écrase l'extérieur. Le second écueil
-edsut cdôetéchdoeisilralaroruoeue2.saEnnsfilnir,eillefapuatracmoéntcrlaugree :sucr'eslat bviaelneu$-O$ r$-\rightarrow P$ de $=$ m $+$ an $R$ d $\vec{y}é_{1}$ e,q $Z$ ui p $=$ lac $0$ e,lequcie,nitnrjeecdtuéevidraanges
-
-$2$
+$--\rightarrow$
+est de choisir la roue sans lire le paramétrage : c'est bien $OP = +R\vec{y}_{1}$ qui place le centre du virage
+du côté de la roue 2. Enfin, il faut conclure sur la valeur demandée, $Z_{2} = 0$, qui, injectée dans
 l'expression fournie, donnerait $\omega_{10}$ puis $V = R\vert\omega_{10}\vert$ : c'est cette vitesse que trace la figure 8.
 
 **Question Q19**
@@ -515,19 +560,22 @@ parallèle à $\vec{x}_{1}$. Appliquer le théorème du moment dynamique en proj
 d'obtenir $V_{max}$ sans résoudre le système complet.
 **Rédaction.** Soit $\Delta$ l'axe de basculement : la droite passant par les points de contact du côté
 extérieur au virage (côté $+\vec{y}_{1}$), de direction $\vec{x}_{1}$, au niveau du sol. Soit $J$ un point de $\Delta$, tel que
-$-P\rightarrow J = a\vec{y}_{1} - r\vec{z}_{1}$ ; alors $-\rightarrow$
-
+$-\rightarrow$
+$PJ = a\vec{y}_{1} - r\vec{z}_{1}$ ; alors
+$-\rightarrow$
 $JG = x_{G}\vec{x}_{1} - a\vec{y}_{1} + (z_{G} + r)\vec{z}_{1}.$
 
 À la limite du basculement, les deux roues intérieures ont décollé : les seules actions extérieures sont
 le poids et les actions du sol appliquées en des points de $\Delta$, dont le moment par rapport à l'axe $\Delta$
 est nul. Le théorème du moment dynamique en $J$, projeté sur $\vec{x}_{1}$, s'écrit donc
 
-$\vec\delta(J,1/0) \cdot \vec{x}_{1} = \Bigl[-J\rightarrow G \wedge (-m_{1}g\vec{z}_{1})\Bigr] \cdot \vec{x}_{1} = m_{1} g a.$
+$\Bigl[-\rightarrow \Bigr]$
+$\vec{\delta}(J,1/0) \cdot \vec{x}_{1} = JG \wedge (-m_{1}g\vec{z}_{1}) \cdot \vec{x}_{1} = m_{1} g a.$
 
-Or $\vec\delta(J,1/0) = \vec\delta(G,1/0) + -J\rightarrow G \wedge m_{1}\vec{a}(G,1/0)$, et avec les résultats des Q15 et Q16 :
+$-\rightarrow$
+Or $\vec{\delta}(J,1/0) = \vec{\delta}(G,1/0) + JG \wedge m_{1}\vec{a}(G,1/0)$, et avec les résultats des Q15 et Q16 :
 
-$\vec\delta(J,1/0) \cdot \vec{x}_{1} = \bigl(\{-E\omega_{1}^{2}\}_{0}\{\vec{y}_{1}\bigr) \cdot \vec{x}\}_{1}+\Bigl[-J\rightarrow G \wedge \bigl(-m_{1}\omega_{10}^{2}(x_{G}\vec{x}_{1} + R\vec{y}_{1})\bigr)\Bigr] \cdot \vec{x}_{1} = m_{1} \omega_{10}^{2} (z_{G} + r)R.$
+$\vec{\delta}(J,1/0) \cdot \vec{x}_{1} = \bigl(\{-E\omega_{1}^{2}\}_{0}\{\vec{y}_{1}\bigr) \cdot \vec{x}\}_{1}+\Bigl[-J\rightarrow G \wedge \bigl(-m_{1}\omega_{10}^{2}(x_{G}\vec{x}_{1} + R\vec{y}_{1})\bigr)\Bigr] \cdot \vec{x}_{1} = m_{1} \omega_{10}^{2} (z_{G} + r)R.$
 
 $=0$
 
@@ -546,11 +594,11 @@ $\square$
 **Commentaire du correcteur.** La question ne demande qu'un sens de variation, mais une
 réponse assénée sans support vaut peu : l'équation des moments par rapport à l'axe de basculement
 tient en cinq lignes et donne les deux réponses d'un coup. Deux remarques de contrôle. D'une part
-le produit d'inertie $E$ disparaît, car $\vec\delta(G)$ est porté par $\vec{y}_{1}$ : le cas à deux roues folles est plus simple
+le produit d'inertie $E$ disparaît, car $\vec{\delta}(G)$ est porté par $\vec{y}_{1}$ : le cas à deux roues folles est plus simple
 que celui à une roue folle, où $E$ subsiste (voir l'expression de $Z_{2}$ fournie). D'autre part la loi obtenue,
 $V_{max}^{2} (z_{G} + r) = cte$, reproduit exactement l'allure hyperbolique de la courbe « deux roues folles »
-ddeonlnaefidguerme ê8m—e $V$ c$'_{2}$ est $($ l $z$ e m $+$ ei $c$ ll$)$ eu $=$ r $c$ c $t$ o $e$ n,tarôvleecd $c$ is $=$ po $r$ n $+$ ibl $a$ e. $E$ ($/$ P $\bigl[$ o $m$ ur $(x$ une $a$ s $+$ eu $R$ le $b)$ r $\bigr]$ ouléegfèorlelme,eln'atnsnuupléartiieounrdàe $rZà_{2}$
-$max G 1 G$
+de la figure 8 — c'est le meilleur contrôle disponible. (Pour une seule roue folle, l'annulation de $Z_{2}$
+donne de même $V_{max}^{2} (z_{G} + c) = cte$, avec $c = r + aE/\bigl[m_{1}(x_{G}a + Rb)\bigr]$ légèrement supérieur à $r$ à
 cause du produit d'inertie.)
 
 **Question Q20**
@@ -603,7 +651,7 @@ $V = 1,5$ m $\cdot s^{-1}$).
 
 **Convention de notation.** Dans cette partie, $b$ désigne la voie du robot, c'est-à-dire la distance
 entre les points $I_{g}$ et $I_{d}$ : $b = 2a$ avec les notations de la partie I. C'est ce que confirme le calcul de
-la Q26 (la partie I donne $V\vec_{I_{d}\in1/0} \cdot \vec{x}_{1} - V\vec_{Ig\in1/0} \cdot \vec{x}_{1} = 2a\omega_{10}$, donc $d_{d} - d_{g} = 2a\beta$). Le symbole $b$ de
+la Q26 (la partie I donne $\vec{V}_{I_{d}\in1/0} \cdot \vec{x}_{1} - \vec{V}_{Ig\in1/0} \cdot \vec{x}_{1} = 2a\omega_{10}$, donc $d_{d} - d_{g} = 2a\beta$). Le symbole $b$ de
 la partie II (empattement $I_{d}I_{a}$) n'a rien à voir : les parties sont indépendantes.
 
 **Question Q21**
@@ -638,7 +686,7 @@ $\square$
 **Commentaire du correcteur.** Le bloc de retour $k_{e}$ est la clé : oublier la boucle de f.c.é.m.
 transforme le moteur en système du premier ordre pur et fausse toute la Q22. Deux points de rigueur :
 préciser que les conditions de Heaviside autorisent $\mathcal{L}[\dot{f}] = pF$ sans terme initial, et respecter le signe
-de $C_{r}$ tel que l'énoncé le donne — l'équation mécanique s'écrit $J_{e}\omega\dot_{m} = c_{m} + c_{r}$, le couple résistant
+de $C_{r}$ tel que l'énoncé le donne — l'équation mécanique s'écrit $J_{e}\dot{\omega}_{m} = c_{m} + c_{r}$, le couple résistant
 entre donc avec un $+$ (sa valeur sera négative en pratique).
 
 **Question Q22**
@@ -652,9 +700,10 @@ $J_{e} p\Omega_{m} = k_{c} \frac{U_{m} - k_{e}\Omega_{m}}{R + Lp} + C_{r} =\Righ
 
 Par superposition :
 
-$H_{m}(p) = \frac{\Omega_{m}}{U_{m}}\vert_{Cr=0} = 1 + p^{\frac{1}{k_{e}}}+ p_{2} H_{pert}(p) = \frac{\Omega_{m}}{C_{r}}\vert_{Um=0} = 1 +^{\frac{R}{k_{c}k_{e}}}\Bigl(1p++ \frac{L}{R}p\Bigr) p_{2}$
-
-$\frac{J_{e}R}{k_{c}k_{e}} \frac{J_{e}L}{k_{c}k_{e}} \frac{J_{e}R}{k_{c}k_{e}} \frac{J_{e}L}{k_{c}k_{e}}$
+$\frac{1}{k_{e}} \frac{R}{k_{c}k_{e}} 1 + \frac{L}{R}p$
+$\Bigl( \Bigr)$
+$H_{m}(p) = \frac{\Omega_{m}}{U_{m}}\vert = H_{pert}(p) = \frac{\Omega_{m}}{C_{r}}\vert =$
+$C^{r=0} 1 + \frac{J_{e}R}{k_{c}k_{e}} p + \frac{J_{e}L}{k_{c}k_{e}} p^{2} U^{m=0} 1 + \frac{J_{e}R}{k_{c}k_{e}} p + \frac{J_{e}L}{k_{c}k_{e}} p^{2}$
 
 $H_{m}$ est du second ordre; par identification avec la forme canonique $\frac{K}{1 + p +}$ :
 $\frac{2\xi}{\omega0} \frac{p^{2}}{\omega_{0}^{2}}$
@@ -778,7 +827,8 @@ $\Omega_{mg} = H_{m}(p)\bigl(\Omega_{c} - \Delta\Omega_{c}\bigr), \Omega_{md} = 
 
 puis $\beta = \frac{d_{d} - d_{g}}{b}$ (signes $-$ sur $d_{g}$ et $+$ sur $d_{d}$, figure 11). Donc
 
-$\beta = \frac{T(p)H_{m}(p) (\Omega_{c} + \Delta\Omega_{c}) - (\Omega_{c} - \Delta\Omega_{c})}{b}\bigl[ \bigr] = \frac{2T(p)H_{m}(p)}{b} \Delta\Omega_{c},$
+$\bigl[ \bigr]$
+$\beta = \frac{T(p)H_{m}(p) (\Omega_{c} + \Delta\Omega_{c}) - (\Omega_{c} - \Delta\Omega_{c})}{b} = \frac{2T(p)H_{m}(p)}{b} \Delta\Omega_{c},$
 
 soit
 $H_{1}(p) = \frac{\beta(p)}{\Delta\Omega_{c}(p)} = \frac{2H_{m}(p)T(p)}{b}$
@@ -919,8 +969,9 @@ jusqu'à $20$ rad $\cdot s^{-1}$, $+20$ dB/décade entre $20$ et $200$, puis $20
 atteinte.
 **Rédaction.** Valeurs remarquables.
 $\sqrt{2}$
-$\vert C(j20)\vert = \frac{\vert1 + j\vert}{\vert1 + 0,1j\vert} = 1,005 = 1,41 \Rightarrow 3,0$ dB$, \vert C(j200)\vert = \frac{\vert1 + 10j\vert}{\vert1 + j\vert} = \surd_{\frac{0}{2}} = 7,11 \Rightarrow 17,0$ dB$,$
+$\vert C(j20)\vert = \frac{\vert1 + j\vert}{\vert1 + 0,1j\vert} = = 1,41 \Rightarrow 3,0$ dB$, \vert C(j200)\vert = \frac{\vert1 + 10j\vert}{\vert1 + j\vert} = \surd_{\frac{0}{2}} = 7,11 \Rightarrow 17,0$ dB$,$
 $10, 5$
+$1,005$
 
 soit $3$ dB au-dessus de l'asymptote basse et $3$ dB en dessous de l'asymptote haute, comme attendu.
 La phase vaut $\varphi(\omega) = arctan(0,05\omega)-arctan(0,005\omega)$; elle est nulle aux deux extrémités du spectre
@@ -935,8 +986,8 @@ $20loga = 20$ **dB**
 $20$
 
 **)B** $15 17,0$ **dB en** $\omega = 200$
-$\vert\vert C$ **d(** $10$
-
+$\vert$ **d(** $10$
+$\vert C$
 $5$
 $0 3,0$ **dB en** $\omega = 20$
 
@@ -962,9 +1013,9 @@ sur $\omega_{m} = 63,2$ rad $\cdot s^{-1}$, à mi-chemin en échelle logarithmiq
 $\square$
 
 **Commentaire du correcteur.** Le tracé asymptotique de phase d'un correcteur à avance n'est
-pednaeushxuaucnatespssluafrtreeésaquu( $2$ e: $0$ niceletsfa $2$ (u $0$ lte $0$ crreoaprdrr $\cdot$ eésc $s_{-}$ t $e_{1}$ en)ut,erlrenl'gaeasitrnepmaasosynmutnépetdopétruiiqivsuaeltaehurareudpteuesrcf)re.énqLtueee,sneactnenf(ao $2$ itr $0$ aetdiaoBpn)ps,a $\varphi$ artatîetrnedeutqeu $\omega$ ses $\varphi$.onP $\rightarrow$ tièlge $0$ es
-
-$max m$
+pas un plateau : il faut représenter la remontée puis la redescente, et faire apparaître que $\varphi \rightarrow 0$
+en hautes fréquences (le correcteur n'est pas un dérivateur pur). Les annotations attendues sont les
+deux cassures ( $20$ et $200$ rad $\cdot s^{-1}$), le gain asymptotique haute fréquence ( $20$ dB), $\varphi_{max}$ et $\omega_{m}$. Piège
 classique : placer $\omega_{m}$ à la moyenne arithmétique $110$ rad $\cdot s^{-1}$ au lieu de la moyenne géométrique $63,2$.
 
 **Question Q32**
@@ -982,8 +1033,7 @@ satisfaite pour tout $K_{p}$.
 $100$ rad $\cdot s^{-1} < \omega_{c} < 200$ rad $\cdot s^{-1}.$
 
 $c_{orr} \sqrt{1 + (0,005\omega_{c})^{2}}$
-m **Tr** e **a** n **d** t **u** c **c** r **ti** o **o** is **n** sa **e** n **n** te $Kd_{p}$ e**.** L $\omega$ a c:ondition $\vert H_{BO} (j\omega_{c})\vert = 1$ s'écrit $5K_{p} = \omega_{c}$ , fonction stricte-
-$c$
+**Traduction en** $K_{p}$**.** La condition $\vert H_{BO} (j\omega_{c})\vert = 1$ s'écrit $5K_{p} = \omega_{c}$ , fonction strictement croissante de $\omega_{c}$ :
 
 $\sqrt{1,25} 1_{,35}$
 $\omega_{c} = 100 : 5K_{p} = 100 = 111,8 \Rightarrow K_{p} = 22,4 = 10 ,$
@@ -1024,8 +1074,9 @@ $\xi$ 0,67 0,59 0,42
 dépassement $D_{1}$ 5,9 % 10,0 % 23,2 %
 $t_{5\%} 3,3 \cdot 10^{-2}$ s $3,1 \cdot 10^{-2}$ s $3,1 \cdot 10^{-2}$ s
 
-$(_{\frac{1}{100}}D_{1}ln=\surd exp\bigl(-\simeq\pi\xi3/\cdot\sqrt{1 - \xi^{2}}10_{-2}$ s.) $\bigr)$; le temps de réponse se déduit de l'enveloppe $e^{-\xi\omega0t}/\sqrt{1 - \xi^{2}}$ : $t_{5\%} \simeq$
-$\frac{20}{1-\xi^{2}}$
+$\sqrt{1 - \xi^{2}} \sqrt{1 - \xi^{2}}$
+( $D_{1} = exp\bigl(-\pi\xi/ \bigr)$; le temps de réponse se déduit de l'enveloppe $e^{-\xi\omega0t}/$ : $t_{5\%} \simeq$
+$\frac{1}{100} ln \surd\frac{20}{1-\xi^{2}} \simeq 3 \cdot 10^{-2}$ s.)
 
 **Conclusion sur l'exigence 1.1.3.2.**
 — **1.1.3.2.1 (erreur statique nulle)** : satisfaite, la boucle ouverte reste de classe 1 (le correcteur
@@ -1139,7 +1190,8 @@ $[x_{B},L/2]\times[-L/2,0]$. La figure 15(c) montre un recouvrement occupant tou
 carré de coin, c'est-à-dire $[-L/2,L/2]\times[-L/2,0]$ : cela impose $x_{B} = -L/2$. C'est aussi la condition
 pour que la réunion des deux bandes couvre entièrement le carré de coin, donc pour que l'angle
 extérieur soit franc.
-$-P-_{i}-P\rightarrow_{B} = -\frac{l}{2} \vec{u}_{2}$
+$---\rightarrow$
+$P_{i}P_{B} = -\frac{l}{2} \vec{u}_{2}$
 
 Autrement dit : $P_{B}$ est le point de la droite $(P_{i}P_{i+1})$ situé à la distance $l/2$ de $P_{i}$, du côté opposé
 à $P_{i+1}$ ; c'est exactement l'intersection de la trajectoire sortante avec le bord extérieur de la bande
@@ -1163,7 +1215,8 @@ produit cette séquence.
 $[-l/2,+\infty[\times[-l/2,l/2]$ (Q35) : elle recouvre à elle seule tout le carré de coin. Pour qu'il n'y
 ait aucun recouvrement, la première passe doit s'arrêter au bord inférieur de cette bande, en
 $y = -l/2$ :
-$-P-_{i}-P\rightarrow_{A} = -\frac{l}{2} \vec{u}_{1}$
+$---\rightarrow$
+$P_{i}P_{A} = -\frac{l}{2} \vec{u}_{1}$
 
 $P_{A}$ est le point de la droite $(P_{i-1}P_{i})$ situé à la distance $l/2$ avant $P_{i}$. La réunion des deux bandes
 est alors exactement le tracé en équerre, à angle franc, sans surépaisseur : c'est bien la figure 15(d).
@@ -1277,7 +1330,7 @@ de deux `tuple`, conformément à la spécification (et non une liste de listes 
 `0.0), (1.0, 0.0)], 1: [(0.0, 0.0), (0.0, 1.0)], ...}`. $\square$
 
 **Commentaire du correcteur.** Trois fautes classiques : écrire `traces[k]` (décalage d'une unité
-dû à l'en-tête); utiliser `split("` $\$ `t")`, correct ici mais fragile si des espaces s'ajoutent; oublier les
+dû à l'en-tête); utiliser `split("\t")`, correct ici mais fragile si des espaces s'ajoutent; oublier les
 conversions `float`, ce qui donnerait un dictionnaire de chaînes et ferait échouer tous les calculs de
 distance de la suite.
 
@@ -1428,8 +1481,8 @@ dont son résultat a besoin.
 **Stratégie.** Examiner ce que copie `copy` et ce que `trajet` modifie.
 **Rédaction. Oui**, à condition d'avoir importé la fonction ( `from copy import copy`) et d'utiliser
 ensuite `traces1` comme sauvegarde. `copy(traces)` réalise une copie superficielle : elle crée un nouvel
-roebsjteetndtipctairotnangaéeirse,avaevcecl'soersigpinroapl.res associations clé $\rightarrow$ valeur, mais les valeurs (les listes de $2$-uplets)
-
+objet dictionnaire, avec ses propres associations clé $\rightarrow$ valeur, mais les valeurs (les listes de $2$-uplets)
+restent partagées avec l'original.
 Cela suffit ici, car `trajet` ne modifie jamais les listes elles-mêmes : la seule mutation est `del`
 `traces[cle]`, qui retire une association du dictionnaire passé en argument, sans toucher à l'objet
 liste. Le dictionnaire `traces1` conserve donc toutes ses associations et reste exploitable après l'appel.
@@ -1489,11 +1542,12 @@ son sens de parcours et le déplacement à vide qui précède.
 
 Étape Position de départ Ligne tracée (clé, indice) Sens Trajet à vide préalable
 
-12 $\left(01;;00\right)$ lliiggnnee 14 ((03,,01)) $\left(01;;00\right) \rightarrow\rightarrow \left(11;;01\right) 00$
-
-34 $\left(10;;11\right)$ lliiggnnee 32 ((21,,01)) $\left(10;;11\right) \rightarrow\rightarrow \left(00;;10\right) 00$
-
-65 $\left(00,;50;)1)$ lliiggnnee 65 ((54,,00)) $\left(00,;50;,50\right) \rightarrow\rightarrow \left(01,;50;,51\right) 00,,5701$ mm
+1 $\left(0;0\right)$ ligne 1 (0,0) $\left(0;0\right) \rightarrow \left(1;0\right) 0$
+2 $1;0$ ligne 4 (3,1) $1;0 \rightarrow 1;1 0$
+3 $\left(1;1\right)$ ligne 3 (2,0) $\left(1;1\right) \rightarrow \left(0;1\right) 0$
+4 $0;1$ ligne 2 (1,1) $0;1 \rightarrow 0;0 0$
+5 $\left(0;0)$ ligne 5 (4,0) $\left(0,5;0\right) \rightarrow \left(0,5;1\right) 0,50$ m
+6 $0,5;1)$ ligne 6 (5,0) $0;0,5 \rightarrow 1;0,5 0,71$ m
 
 Le robot fait donc d'abord le tour extérieur du carré dans le sens horaire, puis trace les deux
 médianes; il ne parcourt à vide que $1,21$ m au total, contre $4$ m de lignes peintes.

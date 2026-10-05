@@ -57,7 +57,7 @@ alors par simple substitution dans le théorème de Gauss électrostatique, dont
 précise qu'il est admis.
 **Rédaction.** Une masse ponctuelle $m$ placée en $O$ crée en $M$, avec $O\vec M = r \vec{u}_{r}$ :
 
-$G\vec(M) = - \frac{Gm}{r^{2}} \vec{u}_{r},$ tandis qu'une charge ponctuelle $q$ crée $E\vec(M) = \frac{q}{4\pi\epsilon_{0}r^{2}} \vec{u}_{r}.$
+$\vec{G}(M) = - \frac{Gm}{r^{2}} \vec{u}_{r},$ tandis qu'une charge ponctuelle $q$ crée $\vec{E}(M) = \frac{q}{4\pi\epsilon_{0}r^{2}} \vec{u}_{r}.$
 
 Le champ gravitationnel est toujours attractif (signe $-$), le champ électrostatique est répulsif pour
 $q > 0$ : c'est la seule différence de structure. L'identification
@@ -71,14 +71,15 @@ Le théorème de Gauss électrostatique s'écrit $\int_{S}\int E\cdot dS_{ext} =
 les analogues précédents, on obtient l'énoncé gravitationnel : le flux du champ gravitationnel sortant
 d'une surface fermée $S$ est égal à $-4\pi G$ fois la masse contenue dans le volume $V$ délimité par $S$ :
 
-$\int_{S}\int_{fermée} G\vec(P) \cdot dS\vec_{ext} = -4\pi G\int\int_{V}\int \mu(P)d\tau$
+$\int_{S}\int_{fermée} \vec{G}(P) \cdot d\vec{S}_{ext} = -4\pi G\int\int_{V}\int \mu(P)d\tau$
 
-$dS\vec_{ext}$ étant orienté vers l'extérieur de $S$. $\square$
+$d\vec{S}_{ext}$ étant orienté vers l'extérieur de $S$. $\square$
 
 **Commentaire du correcteur.** Trois fautes guettent. (i) Oublier le signe $-$ : il porte toute la
 physique (la gravitation est attractive, donc le flux sortant est négatif autour d'une masse) et il se
-pnferérogmaptaéiegf,eectdeaoqnruiseinteotsétuetpvrléeecrssisuélj'meetxe.tné(tiriil)eauÉtrrca:ricureend $\epsilon$ t $e^{0}$ hlé $\leftrightarrow$'aotrtè $1$ rm$/$ a $($ ce $4$ t $\pi$ dioe $G$ nG$)$. (asiauiins)ssÉslneaonsnsigcsneurerlf:ealct'heanéfoearrlomèmgéueeesnda'enessltapprpaéescriusmenrittqthiuvéeiotr $S$ éèmeessett
-
+propage dans tout le sujet. (ii) Écrire $\epsilon_{0} \leftrightarrow 1/(4\pi G)$ sans le signe : l'analogue de la permittivité est
+négatif, ce qui est précisément la trace de l'attraction. (iii) Énoncer le théorème sans préciser que $S$ est
+fermée et orientée vers l'extérieur : un théorème de Gauss sans surface fermée n'est pas un théorème
 de Gauss. Le programme MP mentionne explicitement que « les analogies avec la gravitation sont
 centrées sur l'application du théorème de Gauss » : cette question est donc du cours strict.
 
@@ -88,27 +89,27 @@ centrées sur l'application du théorème de Gauss » : cette question est donc 
 sphère centrée en $O$, après avoir justifié la forme du champ par les symétries. Deux domaines à
 distinguer, l'extérieur et l'intérieur — c'est un cas dégénéré classique, oublier l'intérieur, c'est ne
 traiter que la moitié de la question.
-**Rédaction.** Symétries et invariances. La distribution (boule homogène de centre $O$) est invariante par toute rotation autour de $O$ : $G\vec$ ne dépend que de $r$. Tout plan contenant $O$ et $M$ est
-plan de symétrie de la distribution, donc $G\vec(M)$ appartient à leur intersection, la droite $(OM)$ :
-$G\vec(M) = G(r)\vec{u}_{r}$.
+**Rédaction.** Symétries et invariances. La distribution (boule homogène de centre $O$) est invariante par toute rotation autour de $O$ : $\vec{G}$ ne dépend que de $r$. Tout plan contenant $O$ et $M$ est
+plan de symétrie de la distribution, donc $\vec{G}(M)$ appartient à leur intersection, la droite $(OM)$ :
+$\vec{G}(M) = G(r)\vec{u}_{r}$.
 
 Théorème de Gauss sur la sphère $S_{r}$ de centre $O$ et de rayon $r$, de surface $4\pi r^{2}$, sur laquelle $G(r)$
 est uniforme :
-$\int_{Sr}\int G\vec \cdot dS\vec_{ext} = 4\pi r^{2}G(r) = -4\pi GM_{int}(r).$
+$\int_{Sr}\int \vec{G} \cdot d\vec{S}_{ext} = 4\pi r^{2}G(r) = -4\pi GM_{int}(r).$
 
 À l'extérieur ( $r \geq R_{T}$) : $M_{int} = M_{T} = \frac{4}{3}\pi R_{T}^{3}\mu_{T}$, d'où
 
 $3$
-$G\vec_{T}(M) = -\frac{GM_{T}}{r^{2}}\vec{u}_{r} = -\frac{4\pi G\mu_{T}R_{T}}{3r^{2}} \vec{u}_{r} (r \geq R_{T}).$
+$\vec{G}_{T}(M) = -\frac{GM_{T}}{r^{2}}\vec{u}_{r} = -\frac{4\pi G\mu_{T}R_{T}}{3r^{2}} \vec{u}_{r} (r \geq R_{T}).$
 
 Une sphère homogène crée donc à l'extérieur le même champ que toute sa masse concentrée en son
 centre.
 À l'intérieur ( $r \leq R_{T}$) : $M_{int} = \frac{4}{3}\pi r^{3}\mu_{T}$, d'où
 
-$G\vec_{T}(M) = -\frac{4\pi G\mu_{T}}{3} r \vec{u}_{r} (r \leq R_{T}),$
+$\vec{G}_{T}(M) = -\frac{4\pi G\mu_{T}}{3} r \vec{u}_{r} (r \leq R_{T}),$
 
 champ nul au centre et croissant linéairement en norme jusqu'à la surface. Les deux expressions se
-raccordent bien en $r = R_{T}$, où $\Vert G\vec_{T}\Vert = \frac{4}{3}\pi G\mu_{T}R_{T} = GM_{T}/R_{T}^{2}$. $\square$
+raccordent bien en $r = R_{T}$, où $\Vert\vec{G}_{T}\Vert = \frac{4}{3}\pi G\mu_{T}R_{T} = GM_{T}/R_{T}^{2}$. $\square$
 
 **Commentaire du correcteur.** L'énoncé demande le champ « en tout point de l'espace » : ne
 traiter que $r > R_{T}$ ampute la réponse de moitié. Le raccordement en $r = R_{T}$ est le contrôle gratuit
@@ -125,30 +126,32 @@ cette sphère fictive se calcule par Q2, car $M$ lui est extérieur ( $d > r^{\p
 
 **Rédaction.** Le point $M$ est à la surface de la Terre, sur la verticale $OCZ$ : on y a $\vec{u}_{r} = \vec{u}_{z}$, et
 $C\vec M = d\vec{u}_{z}$.
-Terre sans poche (Q2, $r = R_{T}$) : $G\vec_{T}(M) = -\frac{4\pi G\mu_{T}R_{T}}{3} \vec{u}_{z}$.
+Terre sans poche (Q2, $r = R_{T}$) : $\vec{G}_{T}(M) = -\frac{4\pi G\mu_{T}R_{T}}{3} \vec{u}_{z}$.
 
 Sphère correctrice de centre $C$, de rayon $r^{\prime}$ et de masse volumique $\mu_{p} - \mu_{T}$ : sa masse est
 $m^{\prime} = \frac{4}{3}\pi r^{\prime3}(\mu_{p} - \mu_{T})$ et $M$ lui est extérieur, donc
 
 $\prime3 \prime3$
-$G\vec_{corr}(M) = -\frac{Gm^{\prime}}{d^{2}} \vec{u}_{z} = -\frac{4\pi Gr (\mu_{p} - \mu_{T})}{3d^{2}} \vec{u}_{z} = +\frac{4\pi Gr (\mu_{T} - \mu_{p})}{3d^{2}} \vec{u}_{z}.$
+$\vec{G}_{corr}(M) = -\frac{Gm^{\prime}}{d^{2}} \vec{u}_{z} = -\frac{4\pi Gr (\mu_{p} - \mu_{T})}{3d^{2}} \vec{u}_{z} = +\frac{4\pi Gr (\mu_{T} - \mu_{p})}{3d^{2}} \vec{u}_{z}.$
 
 Par superposition :
 
-$G\vec_{Tp}(M) = G_{Tp}(M)\vec{u}_{z} = -\frac{4\pi G}{3} \bigl[\mu_{T}R_{T} - \frac{r (\mu_{T} - \mu_{p})}{d^{2}}^{\prime3}\bigr]\vec{u}_{z}.$
+$\bigl[ \prime3 \bigr]$
+$\vec{G}_{Tp}(M) = G_{Tp}(M)\vec{u}_{z} = -\frac{4\pi G}{3} \mu_{T}R_{T} - \frac{r (\mu_{T} - \mu_{p})}{d^{2}} \vec{u}_{z}.$
 
 La variation relative demandée vaut alors
 
 $\prime3$
-$\epsilon = \frac{G_{T}(M) - G_{Tp}(M)}{G_{T}(M)} = -^{\frac{4\pi G}{3}}- \frac{r (\mu_{T} - \mu_{p})}{d^{2}}\mu R =\Rightarrow \epsilon = \bigl(1 - \frac{\mu_{p}}{\mu_{T}}\bigr)\bigl(\frac{r^{\prime}}{d}\bigr)^{2} \frac{r^{\prime}}{R_{T}}$
+$-\frac{4\pi G}{3} \frac{r (\mu_{T} - \mu_{p})}{d^{2}} \bigl( \bigr)\bigl( \bigr)^{2}$
+$\epsilon = \frac{G_{T}(M) - G_{Tp}(M)}{G_{T}(M)} = =\Rightarrow \epsilon = 1 - \frac{\mu_{p}}{\mu_{T}} \frac{r^{\prime}}{d} \frac{r^{\prime}}{R_{T}}$
+$-\frac{4\pi G}{3}\mu_{T}R_{T}$
 
-$\frac{4\pi G}{3} T T$
-
-(on a écrit $\frac{r^{\prime3}}{d^{2}R_{T}} = \bigl(\frac{r^{\prime}}{d}\bigr)^{2} \frac{r^{\prime}}{R_{T}}$ pour faire apparaître les rapports fournis).
+$\bigl( \bigr)^{2}$
+(on a écrit $\frac{r^{\prime3}}{d^{2}R_{T}} = \frac{r^{\prime}}{d} \frac{r^{\prime}}{R_{T}}$ pour faire apparaître les rapports fournis).
 
 Sens de la variation. Comme $\mu_{p} < \mu_{T}$, la masse $m^{\prime}$ ajoutée est négative : la poche de pétrole
 revient à retirer de la masse sous le point $M$. Le champ correcteur est dirigé selon $+\vec{u}_{z}$, c'est-àdire vers le haut, en sens contraire du champ terrestre : les deux composantes algébriques vérifient
-$G_{Tp} > G_{T}$ alors qu'elles sont toutes deux négatives, donc $\Vert G\vec_{Tp}\Vert < \Vert G\vec_{T}\Vert$. **En présence de pétrole,**
+$G_{Tp} > G_{T}$ alors qu'elles sont toutes deux négatives, donc $\Vert\vec{G}_{Tp}\Vert < \Vert\vec{G}_{T}\Vert$. **En présence de pétrole,**
 **le champ gravitationnel est moins intense.** C'est bien ce qu'on attend : on a remplacé de la
 roche dense par un fluide léger.
 Application numérique. Avec $\mu_{p}/\mu_{T} = 1/6$, $r^{\prime}/d = 1/2$ et $r^{\prime}/R_{T} = 10^{-3}/4 = 2,5 \cdot 10^{-4}$ :
@@ -188,23 +191,24 @@ de l'axe des pôles : il est non galiléen. Pour un point matériel au repos dan
 est nulle, et le poids apparaît comme la somme de l'attraction gravitationnelle et de la force d'inertie
 d'entraînement. C'est exactement la situation du programme MP (§1.1, rotation uniforme autour
 d'un axe fixe).
-**Rédaction.** Dans $\mathcal{R}^{\prime}$ en rotation uniforme $\Omega\vec = \Omega\vec{u}_{z}$ par rapport au référentiel géocentrique
+**Rédaction.** Dans $\mathcal{R}^{\prime}$ en rotation uniforme $\vec{\Omega} = \Omega\vec{u}_{z}$ par rapport au référentiel géocentrique
 
 supposé galiléen, le principe fondamental de la dynamique appliqué à un point $M$ de masse $m$ s'écrit
 
-$m\vec{a}_{\mathcal{R}}\prime(M) = F\vec_{grav} + F\vec_{autres} + F\vec_{ie} + F\vec_{ic},$
+$m\vec{a}_{\mathcal{R}}\prime(M) = \vec{F}_{grav} + \vec{F}_{autres} + \vec{F}_{ie} + \vec{F}_{ic},$
 
 avec, pour une rotation uniforme autour de l'axe fixe $Oz$,
 
-$F\vec_{ie} = -m\vec{a}_{e} = -m\Bigl(-\Omega^{2}H\vec M\Bigr) = +m\Omega^{2}H\vec M, F\vec_{ic} = -2m\Omega\vec \wedge \vec{v}_{\mathcal{R}}\prime.$
+$\vec{F}_{ie} = -m\vec{a}_{e} = -m\Bigl(-\Omega^{2}H\vec M\Bigr) = +m\Omega^{2}H\vec M, \vec{F}_{ic} = -2m\vec{\Omega} \wedge \vec{v}_{\mathcal{R}}\prime.$
 
 En effet, l'entraînement est un mouvement circulaire uniforme de rayon $HM$ autour de l'axe : son
 accélération est centripète, $\vec{a}_{e} = -\Omega^{2}H\vec M$, donc la force d'inertie d'entraînement est axifuge.
 
 Le poids est par définition la force que mesure un dynamomètre pour un corps au repos dans
-$\mathcal{R}^{\prime}$ : pour un tel corps $\vec{v}_{\mathcal{R}}\prime = \vec0$, donc $F\vec_{ic} = \vec0$, et
+$\mathcal{R}^{\prime}$ : pour un tel corps $\vec{v}_{\mathcal{R}}\prime = \vec{0}$, donc $\vec{F}_{ic} = \vec{0}$, et
 
-$P\vec = m\vec{g}(M) = m\bigl(-\frac{GM_{T}}{r^{2}}\vec{u}_{r} + \Omega^{2}H\vec M\bigr).$
+$\bigl( 2 \bigr)$
+$\vec{P} = m\vec{g}(M) = m -\frac{GM_{T}}{r^{2}}\vec{u}_{r} + \Omega H\vec M .$
 
 **Le terme** $-GM_{T}\vec{u}_{r}/r^{2}$ **est le terme gravitationnel** (champ de la Terre, Q2) **et** $\Omega^{2}H\vec M$ **le terme**
 **d'inertie d'entraînement** (axifuge).
@@ -225,8 +229,8 @@ Enfin, $H\vec M$ est le vecteur qui joint l'axe au point, de norme $r sin\theta$
 **Question Q5**
 
 **Stratégie.** Il s'agit de comparer deux normes. On majore la force de Coriolis par sa valeur
-maximale $2m\Omega v$ (atteinte quand $\vec{v} \perp \Omega\vec$ ), puis on forme le rapport au poids.
-**Rédaction.** La force d'inertie de Coriolis vaut $F\vec_{ic} = -2m\Omega\vec \wedge\vec{v}_{\mathcal{R}}\prime$, de norme majorée par $\Vert F\vec_{ic}\Vert \leq$
+maximale $2m\Omega v$ (atteinte quand $\vec{v} \perp \vec{\Omega}$), puis on forme le rapport au poids.
+**Rédaction.** La force d'inertie de Coriolis vaut $\vec{F}_{ic} = -2m\vec{\Omega}\wedge\vec{v}_{\mathcal{R}}\prime$, de norme majorée par $\Vert\vec{F}_{ic}\Vert \leq$
 $2m\Omega v$. Pour le TGV, $v = 100$ m $\cdot s^{-1}$ :
 
 $\frac{\Vert F\vec_{ic}\Vert}{\Vert P\vec\Vert} \leq \frac{2\Omega v}{g} = \frac{2 \times 7,3 \cdot 10^{-5} \times 100}{9,8} = \frac{1,5 \cdot 10^{-2}}{9,8} \approx 1,5 \cdot 10^{-3} .$
@@ -234,7 +238,7 @@ $\frac{\Vert F\vec_{ic}\Vert}{\Vert P\vec\Vert} \leq \frac{2\Omega v}{g} = \frac
 La force de Coriolis représente donc au plus $0,15\%$ du poids : elle est négligeable devant lui. $\square$
 
 **Commentaire du correcteur.** Deux précisions valent des points. D'une part, la majoration
-$\Vert\Omega\vec \wedge\vec{v}\Vert \leq \Omega v$ doit être annoncée comme telle (le produit vectoriel dépend de l'angle entre $\vec{v}$ et l'axe
+$\Vert\vec{\Omega}\wedge\vec{v}\Vert \leq \Omega v$ doit être annoncée comme telle (le produit vectoriel dépend de l'angle entre $\vec{v}$ et l'axe
 des pôles; le cas le plus défavorable est le déplacement dans un plan perpendiculaire à l'axe). D'autre
 part, « négligeable » ne signifie pas « sans effet » : cette force, bien que mille fois plus faible que le
 poids, s'exerce en permanence dans le même sens et provoque l'usure dissymétrique des rails — une
@@ -277,26 +281,28 @@ numérique. Erreur d'exposant fréquente : $log(\Omega^{2}) = 2log \Omega = -8,2
 
 **Stratégie.** Trois énergies potentielles, obtenues chacune par la relation $\delta W = -dE_{p}$. Pour (b),
 on paramètre par la distance à l'axe $\rho = HM$, seule variable dont dépend la force axifuge.
-**Rédaction. a)** La force gravitationnelle exercée sur $m$ par la Terre, $F\vec_{G} = -\frac{GM_{T}m}{r^{2}}\vec{u}_{r}$, est
+**Rédaction. a)** La force gravitationnelle exercée sur $m$ par la Terre, $\vec{F}_{G} = -\frac{GM_{T}m}{r^{2}}\vec{u}_{r}$, est
 
-radiale et ne dépend que de $r$ ; avec $d\vec\ell = dr \vec{u}_{r} + rd\theta \vec{u}_{\theta} + r sin\theta d\varphi\vec{u}_{\varphi}$,
+radiale et ne dépend que de $r$ ; avec $d\vec{\ell} = dr \vec{u}_{r} + rd\theta \vec{u}_{\theta} + r sin\theta d\varphi\vec{u}_{\varphi}$,
 
-$\delta W = F\vec_{G} \cdot d\vec\ell = -\frac{GM_{T}m}{r^{2}}dr = -d\bigl(\frac{GM_{T}m}{r}\bigr) =\Rightarrow E_{pG}(M) = -\frac{GM_{T}m}{r} +$ cte$.$
+$\bigl( \bigr)$
+$\delta W = \vec{F}_{G} \cdot d\vec{\ell} = -\frac{GM_{T}m}{r^{2}}dr = -d \frac{GM_{T}m}{r} =\Rightarrow E_{pG}(M) = -\frac{GM_{T}m}{r} +$ cte$.$
 
 La constante est nulle si l'on impose $E_{pG} \rightarrow 0$ quand $r \rightarrow +\infty$ :
 
 $E_{pG}(M) = -\frac{GM_{T}m}{r}$
 
 **b)** Posons $\rho = \Vert H\vec M\Vert = r sin\theta$ la distance de $M$ à l'axe des pôles, et $\vec{u}_{\rho}$ le vecteur unitaire axifuge,
-de sorte que $H\vec M = \rho\vec{u}_{\rho}$. La force d'inertie d'entraînement est $F\vec_{e} = m\Omega^{2}\rho\vec{u}_{\rho}$. Un déplacement
-élémentaire quelconque se décompose en $d\vec\ell = d\rho\vec{u}_{\rho}+(...)$, les autres composantes étant orthogonales
+de sorte que $H\vec M = \rho\vec{u}_{\rho}$. La force d'inertie d'entraînement est $\vec{F}_{e} = m\Omega^{2}\rho\vec{u}_{\rho}$. Un déplacement
+élémentaire quelconque se décompose en $d\vec{\ell} = d\rho\vec{u}_{\rho}+(...)$, les autres composantes étant orthogonales
 à $\vec{u}_{\rho}$ ; il vient
-$\delta W = F\vec_{e} \cdot d\vec\ell = m\Omega^{2}\rho d\rho = -d\bigl(-\frac{1}{2}m\Omega^{2}\rho^{2}\bigr).$
+$\delta W = \vec{F}_{e} \cdot d\vec{\ell} = m\Omega^{2}\rho d\rho = -d\bigl(-\frac{1}{2}m\Omega^{2}\rho^{2}\bigr).$
 
 Le travail élémentaire est bien une différentielle exacte : la force dérive d'une énergie potentielle,
 $E_{pe} = -\frac{1}{2}m\Omega^{2}\rho^{2} +$ cte. En $r = 0$ on a $\rho = 0$ et la constante est nulle :
 
-$E_{pe}(M) = -\frac{1}{2}m\Omega^{2} \Bigl(H\vec M\Bigr)^{2} = -\frac{1}{2}m\Omega^{2}r^{2} sin^{2} \theta$
+$E_{pe}(M) = -\frac{1}{2}m\Omega HM = -\frac{1}{2}m\Omega r sin \theta$
+$2 \Bigl( \vec \Bigr)^{2} 2 2 2$
 
 $\square$
 
@@ -305,8 +311,8 @@ la somme des deux énergies potentielles :
 
 $E_{pp}(M) = -\frac{GM_{T}m}{r} - \frac{1}{2}m\Omega^{2}r^{2} sin^{2} \theta$
 
-**Commentaire du correcteur.** En (b), la faute classique consiste à écrire $\delta W = F\vec_{e} \cdot d\vec\ell$ en
-oubliant que $d\vec\ell$ a des composantes hors de $\vec{u}_{\rho}$ : elles ne contribuent pas car $F\vec_{e}$ est colinéaire à
+**Commentaire du correcteur.** En (b), la faute classique consiste à écrire $\delta W = \vec{F}_{e} \cdot d\vec{\ell}$ en
+oubliant que $d\vec{\ell}$ a des composantes hors de $\vec{u}_{\rho}$ : elles ne contribuent pas car $\vec{F}_{e}$ est colinéaire à
 $\vec{u}_{\rho}$, mais c'est cette orthogonalité qui fait la démonstration, il faut l'écrire. Le signe est l'autre
 écueil : l'énergie potentielle centrifuge est négative et décroissante avec la distance à l'axe (la force
 est axifuge, elle « pousse » vers les $\rho$ croissants). Enfin, en (c), la conversion $\rho^{2} = r^{2} sin^{2} \theta$ est
@@ -331,7 +337,8 @@ Le terme soustrait au dénominateur est de l'ordre de $\Omega^{2}r_{n}^{3}/(2GM_
 peut donc développer au premier ordre, $(1-u)^{-1} \approx 1+u$, et, dans ce terme correctif déjà d'ordre 1,
 remplacer $r$ par $r_{n}$ (l'erreur commise est d'ordre 2) :
 
-$r(\theta) \approx r_{n} \bigl(1 + \epsilon sin^{2} \theta\bigr), \epsilon = \frac{\Omega r_{n}}{2GM_{T}}^{2 3} = \frac{\eta}{2} \bigl(\frac{r_{n}}{R_{T}}\bigr)^{3} .$
+$2 2 3 \bigl( \bigr)^{3}$
+$r(\theta) \approx r_{n} \bigl(1 + \epsilon sin \theta\bigr), \epsilon = \frac{\Omega r_{n}}{2GM_{T}} = \frac{\eta}{2} \frac{r_{n}}{R_{T}} .$
 
 Comme $r_{n} \approx R_{T}$, numériquement $\epsilon \approx \eta/2 \approx 1,7 \cdot 10^{-3}$.
 
@@ -340,7 +347,8 @@ Allure. $r(\theta)$ est minimal aux pôles ( $\theta = 0$ ou $\pi$, $r = r_{n}$)
 l'équateur (un ellipsoïde de révolution, à cet ordre).
 Aplatissement. Par définition $r_{e} = r(\pi/2) = r_{n}(1 + \epsilon)$, donc
 
-$\epsilon^{\prime} = \frac{r_{e} - r_{n}}{r_{n}} = \epsilon = \frac{\eta}{2} \bigl(\frac{r_{n}}{R_{T}}\bigr)^{3} \approx \frac{\eta}{2} \approx 1,7 \cdot 10^{-3} \approx \frac{1}{600}.$
+$\prime \bigl( \bigr)^{3} -_{3}$
+$\epsilon = \frac{r_{e} - r_{n}}{r_{n}} = \epsilon = \frac{\eta}{2} \frac{r_{n}}{R_{T}} \approx \frac{\eta}{2} \approx 1,7 \cdot 10 \approx \frac{1}{600}.$
 
 $\square$
 
@@ -377,14 +385,16 @@ vitesse initiale est le mouvement uniformément accéléré du cours de MPSI.
 **Rédaction.** a) En négligeant le terme centrifuge (Q6), la norme du champ à l'altitude $h$ vaut
 $g(h) = GM_{T}/(R_{T} + h)^{2}$, donc
 
-$\frac{g(h) - g(0)}{g(0)} = \bigl(1 + \frac{h}{R_{T}}\bigr)^{-2} - 1_{h\ll}\approx_{R_{T}} -\frac{2h}{R_{T}} = -\frac{2 \times 1}{6,4 \cdot 10^{6}} \approx -3 \cdot 10^{-7} .$
+$\bigl( \bigr)^{-2} -_{7}$
+$\frac{g(h) - g(0)}{g(0)} = 1 + \frac{h}{R_{T}} - 1_{h\ll}\approx_{R} -\frac{2h}{R_{T}} = -\frac{2 \times 1}{6,4 \cdot 10^{6}} \approx -3 \cdot 10 .$
 
+$T$
 Sur une chute de $1$ m, $g$ varie de trois dix-millionièmes : le champ peut être considéré comme
 uniforme, ce qui légitime le modèle de chute libre à accélération constante.
 b) Dans la chambre vide, la seule force est le poids : le mouvement est rectiligne uniformément
 accéléré. Sur l'axe vertical descendant d'origine $O_{1,0}$, la projection du principe fondamental donne
 
-$z_{\ddot{1}} = g$, avec les conditions initiales $z_{1}(0) = 0$ et $z\dot_{1}(0) = 0$ :
+$\ddot{z_{1}} = g$, avec les conditions initiales $z_{1}(0) = 0$ et $\dot{z}_{1}(0) = 0$ :
 
 $z_{1}(t) = \frac{1}{2} g t^{2}$
 
@@ -411,7 +421,8 @@ Rayon 1 (référence), transmis en $S_{p1}$ : trajet $O \rightarrow J \rightarro
 
 Rayon 2, réfléchi en $S_{p1}$ : il monte de $O$ jusqu'au coin $O_{1}$ puis redescend jusqu'à $S_{p1}$, soit
 $2(Z_{O1} - Z_{O})$; il descend de $O$ à $K$, soit $Z_{O} - Z_{K}$ ; il plonge de $K$ jusqu'au coin $O_{2}$ et remonte,
-shooirtiz $2$ o $($ n $Zt_{K}$ au$-$ x é $Zt_{O}a_{2}$ n$)$ t;diilstpaanrtcsoudretla $K$ m $\rightarrow$ êm $H$ e h(a $L$ u)t,epuur)is, e $H$ nfi $\rightarrow$ n $JJ \rightarrow$ ( $ZP_{J}$.$-$ A $Zu_{H}$ to $=$ ta $Z$ l $:_{O} - Z_{K}$, les deux tronçons
+soit $2(Z_{K} - Z_{O2})$; il parcourt $K \rightarrow H$ ( $L$), puis $H \rightarrow J$ ( $Z_{J} - Z_{H} = Z_{O} - Z_{K}$, les deux tronçons
+horizontaux étant distants de la même hauteur), enfin $J \rightarrow P$. Au total :
 
 $($ rayon 2$) = 2(Z_{O1} - Z_{O}) + 2(Z_{K} - Z_{O2}) + 2(Z_{O} - Z_{K}) + L + JP.$
 
@@ -533,7 +544,8 @@ $lnK_{1}(T) = -\frac{\Delta_{r}G_{1}(T)}{RT} = -\frac{177400 - 158,9T}{RT} = \fr
 
 soit, avec $R = 8,31$ J $\cdot K^{-1}\cdot$ mo $l^{-1}$,
 
-$K_{1}^{0}(T) = exp\bigl(\frac{\Delta_{r}S_{1}}{R}^{0}\bigr)exp\bigl(-\frac{\Delta_{r}H_{1}}{RT}^{0}\bigr) = e^{19,1} e^{-21350/T}$
+$0 \bigl( 0\bigr) \bigl( 0\bigr) 1_{9,1} -_{21350/T}$
+$K_{1}(T) = exp \frac{\Delta_{r}S_{1}}{R} exp -\frac{\Delta_{r}H_{1}}{RT} = e e$
 
 ( $K^{0}$ croît avec $T$, ce qui est cohérent avec le caractère endothermique : loi de van't Hoff.) La constante
 vaut $1$ lorsque $lnK^{0} = 0$, c'est-à-dire $\Delta_{r}G_{1}^{0}(T) = 0$ :
@@ -551,8 +563,9 @@ $\square$
 
 **Commentaire du correcteur.** Question de cours, à traiter vite et sans faute. Les erreurs
 typiques : confondre le signe de $\Delta_{r}H^{0}$ avec celui de la pente (c'est l'ordonnée à l'origine qui donne
-nél'ceernidtréhepa $Q$ elp $n_{r}$ idea,vqleuacepldeeesntclaeondpcohenannsteerag$-$ taio $\Delta$ ze $n^{r}$ us $S$ sd $e^{0}$ e):s;cso'oeuslbitdliceeesr.qlUaunicroéenqnvudeilrlisabirosenuhiktéeJté( $\rightarrow$ rQo1gJ2è)ndepaoansssuilnb'eleqx.upEootnnieefinnntt,ierll'éléaenc;otneiotcnésnuderoltnoqnuueti
-
+l'enthalpie, la pente donne $-\Delta_{r}S^{0}$); oublier la conversion kJ $\rightarrow$ J dans l'exponentielle; et surtout
+écrire $Q_{r}$ avec les concentrations des solides. Un équilibre hétérogène a un quotient réactionnel qui
+ne dépend que de la phase gazeuse : c'est ce qui rend la suite (Q12) possible. Enfin, l'énoncé donne
 déjà la forme factorisée $0,1589(T - 1116)$ : lire $T_{1,i}$ dessus est légitime, mais il faut dire pourquoi
 $K^{0} = 1 \Leftrightarrow \Delta_{r}G^{0} = 0$.
 
@@ -654,11 +667,11 @@ $p_{4} = \frac{M_{4}}{M_{8}}p_{8} (Fe_{2}O_{3})$
 
 soit `oxy` $=$ `gob` $\cdot$ `cim` avec
 
-$\left(3MM_{1}//MM_{5} 2MM_{1}//MM_{6} 3M_{1}0/M_{7} 4M_{1}0/M_{8}\right)$
-$2 5 2 6$
-`gob` $= \left( 00 00 M_{3}0/M_{7} MM_{3}//MM_{8} \right)$
-
-$4 8$
+$\left(3M_{1}/M_{5} 2M_{1}/M_{6} 3M_{1}/M_{7} 4M_{1}/M_{8}\right)$
+$M_{2}/M_{5} M_{2}/M_{6} 0 0$
+`gob` $= \left( \right)$
+$0 0 M_{3}/M_{7} M_{3}/M_{8}$
+$0 0 0 M_{4}/M_{8}$
 
 La ligne 5 du script s'écrit donc :
 ```
@@ -707,7 +720,8 @@ de matière, on multiplie par le nombre de moles d'eau consommées, on repasse e
 **Rédaction.** Considérons $m_{c}$ grammes de ciment, contenant $p_{5},...,p_{8}$ pour cent en masse des
 composants A, B, C, D — soit $m_{c}p_{j}/100$ grammes de chacun, donc $m_{c}p_{j}/(100M_{j})$ moles. Chaque
 mole de A, B, C, D consomme respectivement $3$, $2$, $6$ et $10$ moles d'eau. La quantité d'eau nécessaire
-est donc $\bigl( \bigr)$
+est donc
+$\bigl( \bigr)$
 $n_{e} = \frac{m_{c}}{100} \frac{3p_{5}}{M_{5}} + \frac{2p_{6}}{M_{6}} + \frac{6p_{7}}{M_{7}} + \frac{10p_{8}}{M_{8}} , m_{e} = M_{0} n_{e},$
 
 d'où le rapport eau-ciment
@@ -742,11 +756,13 @@ dissout.
 
 $Ca(OH)_{2,(s)} = Ca_{(aq)}^{2+} + 2OH_{(aq)}^{-}, K_{s} = \bigl[Ca^{2+}\bigr]\bigl[OH^{-}\bigr]^{2} = 10^{-5,2}$
 
-e $[O$ st $Hr_{-}$ éa$]$ l $=$ isé $2$. $s$ Si(o $s$ ndénséigglnigeelalesso $O$ lu $H$ b $i_{-}$ litiéss(uesndmeoll' $\cdot$ aL $u^{-}t^{1}$ o)p,rloatocloynsseerdveatl'ieoanud,ecelaqmuiatsieèrraecdoonnfinrem $\bigl[$ é $C$ a $a^{2}p^{+}$ o $\bigr]$ st $=$ er $s$ ioerti
+est réalisé. Si $s$ désigne la solubilité (en mol $\cdot L^{-1}$), la conservation de la matière donne $\bigl[Ca^{2+}\bigr] = s$ et
+$[OH^{-}] = 2s$ (on néglige les $OH^{-}$ issus de l'autoprotolyse de l'eau, ce qui sera confirmé a posteriori
 
 par $[OH^{-}] \gg 10^{-7}$). D'où
 
-$K_{s} = s(2s)^{2} = 4s^{3} =\Rightarrow s = \bigl(\frac{K_{s}}{4}\bigr)^{1/3} = \bigl(\frac{10^{-5,2}}{4}\bigr)^{1/3} = 1,2 \cdot 10^{-2}$ mol $\cdot L^{-1},$
+$2 3 \bigl( \bigr)^{1/3} \bigl( \bigr)^{1/3} -_{2} -_{1}$
+$K_{s} = s(2s) = 4s =\Rightarrow s = \frac{K_{s}}{4} = \frac{10^{-5,2}}{4} = 1,2 \cdot 10$ mol $\cdot$ L $,$
 
 en effet $log s = \frac{1}{3}(-5,2 - log 4) = \frac{1}{3}(-5,80) = -1,93$. Alors $[OH^{-}] = 2s = 2,3 \cdot 10^{-2}$ mol $\cdot L^{-1}$,
 $pOH = 1,6$ et
@@ -770,9 +786,10 @@ maximum, chute à une valeur résiduelle très faible et y reste sur tout un dom
 de passivité : la fine couche d'hydroxyde/oxyde formée protège les armatures, et le béton armé est
 durable tant que cette couche subsiste.
 c) En milieu acide, la couche passivante est détruite : l'hydroxyde de fer(III) est une base qui
-ndseeisudstoirsuassoliuseétt,dp $F$ ea $e$ rm $(O$ lêems $H$ i$)$ e $o^{3}$. $n^{,}L^{(}s^{s)}$ e $H+$ fer $O3$ s $H_{+}e^{3}$ re $O$ eu $t^{+}$ xro-m $\rightarrow$ uvêem $F$ d $ee^{3}$ a $s^{+}$ n, s $+$ so $6$ n $Hd^{2}$ o $O$ m,aeitnel'hdyedcroorxryodsieonde: iclaelsctiuamttaqquuiéimpaprolseedlieoxpyHgèenset
+se dissout, $Fe(OH)_{3,(s)} + 3H_{3}O^{+} \rightarrow Fe^{3+} + 6H_{2}O$, et l'hydroxyde de calcium qui impose le pH est
+neutralisé de même. Le fer se retrouve dans son domaine de corrosion : il est attaqué par le dioxygène
+dissous et par les ions $H_{3}O^{+}$ eux-mêmes,
 
-$3$
 $Fe_{(s)} + 2H_{3}O^{+} -\rightarrow Fe^{2+} + H_{2,(g)} + 2H_{2}O.$
 
 La corrosion reprend; comme les produits de corrosion (rouille) occupent un volume plusieurs fois
@@ -801,7 +818,8 @@ Le chauffage vers $550 \circ$ C provoque le départ de l'eau de constitution : l
 la fraction massique en eau du minéral. La seconde analyse donne la fraction massique en silice. Le
 système demandé est donc
 
-$\left\{\right\}\left\{\frac{18y}{102 + 60x + 18y} = 0,140 ($ perte de masse à $550 \circ$ C$)$
+$\right\}\left\{\frac{18y}{102 + 60x + 18y} = 0,140 ($ perte de masse à $550$ C$)$
+$\left\{ \circ$
 
 $\right\}\left\{\frac{60x}{102 + 60x + 18y} = 0,465 ($ teneur en $SiO_{2})$
 
@@ -830,10 +848,13 @@ acide domine à bas pH, la plus basique à haut pH. (c) Les points d'intersectio
 définition, les points où deux espèces conjuguées ont même concentration, donc où $pH = pK_{a}$.
 **Rédaction.** a) Les deux équilibres acido-basiques du diacide $H_{2}CO_{3,(aq)}$ (notation conventionnelle pour $(CO_{2,(aq)},H_{2}O)$) sont
 
-$H_{2}CO_{3,(aq)} + H_{2}O = HCO_{3,(aq)}^{-} + H_{3}O_{(aq)}^{+}, Q_{r,1} = \bigl[\frac{HCO_{3} [H_{3}O ]}{[H_{2}CO_{3}] c^{0}}^{-}\bigr] +$
+$- + \bigl[ -\bigr] +$
+$H_{2}CO_{3,(aq)} + H_{2}O = HCO_{3,(aq)} + H_{3}O_{(aq)}, Q_{r,1} = \frac{HCO_{3} [H_{3}O ]}{[H_{2}CO_{3}] c^{0}}$
 
-$HCO_{3,(aq)}^{-} + H_{2}O = CO_{3,(aq)}^{2-} + H_{3}O_{(aq)}^{+}, Q_{r,2} = \bigl[\frac{CO_{3} [H_{3}O ]}{\bigl[HCO^{-}\bigr] c^{0}}^{2-}\bigr]_{3} +$
+$- 2_{-} + \bigl[ 2-\bigr] +$
+$HCO_{3,(aq)} + H_{2}O = CO_{3,(aq)} + H_{3}O_{(aq)}, Q_{r,2} = \frac{CO_{3} [H_{3}O ]}{\bigl[HCO^{-}\bigr] c^{0}}$
 
+$3$
 les concentrations étant exprimées en mol $\cdot L^{-1}$ et $c^{0} = 1$ mol $\cdot L^{-1}$ (l'eau, solvant, a une activité
 égale à $1$; les solutés sont assez dilués pour confondre activité et concentration rapportée à $c^{0}$). À
 l'équilibre, $Q_{r,i} = K_{ai}$.
@@ -845,7 +866,8 @@ $\frac{3}{(1) = H CO ; (2) = HCO^{-} ; (3) = CO^{2-}}$
 
 $2 3,(aq) 3,(aq) 3,(aq)$
 
-c) Pour le couple $H_{2}CO_{3}/HCO_{3}^{-}$, $pH = pK_{a1} + log \left[\frac{HCO_{3}}{H2CO3}^{-\right]}$ : les deux espèces sont en concentra-
+$- \left[ -\right]$
+c) Pour le couple $H_{2}CO_{3}/HCO_{3}$ , $pH = pK_{a1} + log \frac{HCO_{3}}{H2CO3}$ : les deux espèces sont en concentra-
 
 tions égales (courbes se croisant à $50\%$) lorsque $pH = pK_{a1}$. Le graphe donne, pour l'intersection
 
@@ -919,9 +941,8 @@ $\frac{pH \approx 5,6}{Toutes} -_{1}$
 
 les concentrations (en mol $\cdot$ L ) :
 
-$[H_{2}C_{-}O_{3}] = c = 1,1 \cdot 10_{-9}^{-5} [\bigl[H_{3}O_{2-}^{+}]\bigr]= 2,3 \cdot 10^{-6} -\bigl[HCO_{3}^{-}\bigr] \approx h = 2,3_{-}\cdot_{1}1_{1}0^{-6}$
-
-$[OH ] = K_{e}/h = 4,3 \cdot 10 CO_{3} = K_{a2}[HCO_{3} ]/h = K_{a2} = 5 \cdot 10$
+$[H_{2}CO_{3}] = c = 1,1 \cdot 10^{-5} [H_{3}O^{+}] = 2,3 \cdot 10^{-6} \bigl[HCO_{3}^{-}\bigr] \approx h = 2,3 \cdot 10^{-6}$
+$[OH^{-}] = K_{e}/h = 4,3 \cdot 10^{-9} \bigl[CO_{3}^{2-}\bigr] = K_{a2}[HCO_{3}^{-}]/h = K_{a2} = 5 \cdot 10^{-11}$
 
 Vérification des approximations : $[OH^{-}] = 4,3 \cdot 10^{-9} \ll h$ et $2[CO_{3}^{2-}] = 10^{-10} \ll h$ : l'électroneutralité simplifiée était légitime. On note le résultat remarquable $[CO_{3}^{2-}] = K_{a2}$, conséquence directe
 de $[HCO_{3}^{-}] = h$.
@@ -986,11 +1007,13 @@ $T_{c} - T_{1} = \Phi \frac{\ell}{\lambda_{l} s}.$
 
 Entre $T_{1}$ et $T_{2}$, on traverse le contact 1, la roche et le contact 2 :
 
-$T_{1} - T_{2} = \Phi\bigl(\frac{e_{1}}{\lambda_{1}s} + \frac{d}{\lambda s} + \frac{e_{2}}{\lambda_{2}s}\bigr).$
+$\bigl( \bigr)$
+$T_{1} - T_{2} = \Phi \frac{e_{1}}{\lambda_{1}s} + \frac{d}{\lambda s} + \frac{e_{2}}{\lambda_{2}s} .$
 
 En divisant membre à membre, $\Phi$ et $s$ se simplifient :
 
-$\frac{T_{1} - T_{2}}{T_{c} - T_{1}} = \frac{\lambda_{l}}{\ell} \bigl(\frac{d}{\lambda} + \frac{e_{1}}{\lambda_{1}} + \frac{e_{2}}{\lambda_{2}}\bigr)$
+$\bigl( \bigr)$
+$\frac{T_{1} - T_{2}}{T_{c} - T_{1}} = \frac{\lambda_{l}}{\ell} \frac{d}{\lambda} + \frac{e_{1}}{\lambda_{1}} + \frac{e_{2}}{\lambda_{2}}$
 
 $\square$
 
@@ -998,10 +1021,10 @@ Détermination expérimentale de $\lambda$. Les résistances de contact $e_{1}/\
 non reproductibles : il faut les éliminer. On note que le membre de droite est une fonction affine de
 l'épaisseur $d$ de l'échantillon :
 
-$\frac{T_{1} - T_{2}}{T_{c} - T_{1}} = \frac{\lambda_{l}}{\ell\lambda} d + \frac{\lambda_{l}}{\ell} \bigl(\frac{e_{1}}{\lambda_{1}} + \frac{e_{2}}{\lambda_{2}}\bigr).$
+$\bigl( \bigr)$
+$\frac{T_{1} - T_{2}}{T_{c} - T_{1}} = \frac{\lambda_{l}}{\ell\lambda} d + \frac{\lambda_{l}}{\ell} \frac{e_{1}}{\lambda_{1}} + \frac{e_{2}}{\lambda_{2}} .$
 
-$\{ \}y\{ \} \{\}a\{\} \{ \}\{ \}$
-$b$
+$\{ \}y\{ \} \{\}a\{\} \{ \}b\{ \}$
 
 On réalise donc la mesure avec plusieurs échantillons de la même roche d'épaisseurs $d$ différentes,
 en conservant rigoureusement le même montage (même serrage, mêmes contacts). On trace $y$ en
@@ -1120,7 +1143,8 @@ séparables.
 
 $-\frac{ln2}{\tau_{i}}dt$, d'où $lnN_{i}(t) = -\frac{ln2}{\tau_{i}}t +$ cte et
 
-$N_{i}(t) = N_{i0} exp\bigl(-\frac{ln2}{\tau_{i}} t\bigr) = N_{i0} 2^{-t/\tau_{i}}$
+$\bigl( \bigr) -_{t/\tau_{i}}$
+$N_{i}(t) = N_{i0} exp -\frac{ln2}{\tau_{i}} t = N_{i0} 2$
 
 La seconde écriture rend évidente la signification de $\tau_{i}$ : $N_{i}(\tau_{i}) = N_{i0}/2$, le nombre de noyaux est
 réduit de moitié au bout d'une demi-vie, conformément à la définition de l'énoncé. $\square$
@@ -1137,7 +1161,8 @@ $N_{i0}$ à partir de la fraction massique et de la masse volumique de la roche.
 **Rédaction.** Pendant $dt$, le nombre de noyaux de l'espèce $i$ qui se désintègrent par unité de
 volume est $-dN_{i} = \frac{ln2}{\tau_{i}}N_{i}(t)dt$; chacun libère l'énergie $\epsilon_{i}$. La puissance volumique est donc
 
-$p_{v,i}(t) = \epsilon_{i} \bigl(-\frac{dN_{i}}{dt}\bigr) = \epsilon_{i} \frac{ln2}{\tau_{i}} N_{i0} e^{-ln2t/\tau_{i}}.$
+$\bigl( \bigr) -_{ln2t/\tau_{i}}$
+$p_{v,i}(t) = \epsilon_{i} -\frac{dN_{i}}{dt} = \epsilon_{i} \frac{ln2}{\tau_{i}} N_{i0} e .$
 
 Le nombre initial de noyaux par unité de volume se calcule à partir de la fraction massique $x_{i}$ (masse
 de l'isotope rapportée à la masse de roche) et de la masse volumique $\mu$ du manteau : un mètre cube
@@ -1314,7 +1339,8 @@ $d\bigl(4\pi r^{2}j\bigr) = p_{v}^{\prime} 4\pi r^{2}dr \Leftarrow\Rightarrow \f
 La loi de Fourier donne $j = -\lambda\frac{dT}{dr}$ (la conductivité $\lambda$ est uniforme), d'où l'équation différentielle
 
 vérifiée par $T(r)$ :
-$\frac{1}{r^{2}} \frac{d}{dr}\bigl(r^{2}\frac{dT}{dr}\bigr) = -\frac{p_{v}}{\lambda}^{\prime}$
+$\bigl( 2 \bigr) \prime$
+$\frac{1}{r^{2}} \frac{d}{dr} r \frac{dT}{dr} = -\frac{p_{v}}{\lambda}$
 
 b) Une première intégration donne
 
@@ -1329,13 +1355,15 @@ $A /= 0$ correspondrait à une source ponctuelle placée en $O$). La condition d
 $\prime 2$
 donne alors $B = T_{s} + \frac{p_{v}R_{T}}{6\lambda}$, d'où
 
-$T(r) = T_{s} + \frac{p_{v}}{6\lambda}^{\prime} \bigl(R_{T}^{2} - r^{2}\bigr)$
+$\prime 2 2$
+$T(r) = T_{s} + \frac{p_{v}}{6\lambda} \bigl(R_{T} - r \bigr)$
 
 Le profil est parabolique, maximal au centre et décroissant vers la surface : la chaleur est produite
 partout et évacuée vers l'extérieur, ce qui est bien le sens physique attendu.
 c) Avec $A = 0$ :
 
-$j(r) = -\lambda\frac{dT}{dr} = -\lambda \times \bigl(-\frac{p_{v}}{3\lambda}^{\prime}r\bigr) =\Rightarrow j(r) = \frac{p_{v} r}{3}^{\prime}$
+$\bigl( \prime \bigr) \prime$
+$j(r) = -\lambda\frac{dT}{dr} = -\lambda \times -\frac{p_{v}}{3\lambda}r =\Rightarrow j(r) = \frac{p_{v} r}{3}$
 
 Contrôle : la puissance totale traversant la sphère de rayon $r$ vaut $4\pi r^{2}j(r) = \frac{4}{3}\pi r^{3}p_{v}^{\prime}$, c'est-à-dire
 exactement la puissance produite à l'intérieur de cette sphère. En régime stationnaire, tout ce qui
@@ -1380,8 +1408,8 @@ de source ponctuelle centrale).
 
 **Commentaire du correcteur.** Trois points de vigilance. (i) La constante $A$ : la condition
 « température finie au centre » n'est pas décorative, c'est elle qui l'annule, et il faut dire pourquoi
-(le$-$ c $A$ a$/$ lc $r$ u $\rightarrow$ l. ( $\infty$ iii)).L(iei)cLoma mcoehnétraeinreceddee(d $j($) $r)$ esatveexcplleicbitielamnengltobdaeml, acnondtérô«lecodm'upnteeltigenneu qduei Qga2r6an»ti:t itlonuet
-
+($-A/r \rightarrow \infty$). (ii) La cohérence de $j(r)$ avec le bilan global, contrôle d'une ligne qui garantit tout
+le calcul. (iii) Le commentaire de (d) est explicitement demandé « compte tenu de Q26 » : il ne
 s'agit donc pas de commenter l'ordre de grandeur dans l'absolu, mais de comparer $33$ nW $\cdot m^{-3}$ aux
 $12,5$ nW $\cdot m^{-3}$ de la radioactivité et d'en tirer la conclusion physique — la Terre se refroidit encore.
 Une copie qui donne la valeur numérique sans cette comparaison laisse l'essentiel de côté.
@@ -1398,7 +1426,7 @@ $\vec{m} = -m\vec{u}_{z} = -mcos\theta \vec{u}_{r} + msin\theta \vec{u}_{\theta}
 
 En reportant dans l'expression intrinsèque :
 
-$B\vec(M) = \frac{\mu_{0}}{4\pi} \frac{3(m\vec \cdot\vec r)\vec r - r^{2}m\vec}{r^{5}} = \frac{\mu_{0}}{4\pi r^{3}} [3(-mcos\theta)\vec{u}_{r} - (-mcos\theta \vec{u}_{r} + msin\theta \vec{u}_{\theta})],$
+$\vec{B}(M) = \frac{\mu_{0}}{4\pi} \frac{3(m\vec \cdot\vec r)\vec r - r^{2}m\vec}{r^{5}} = \frac{\mu_{0}}{4\pi r^{3}} [3(-mcos\theta)\vec{u}_{r} - (-mcos\theta \vec{u}_{r} + msin\theta \vec{u}_{\theta})],$
 
 soit après réduction
 
@@ -1423,11 +1451,11 @@ $-r^{2}\vec{m}$, et l'expression finale doit vérifier $B_{r}/B_{\theta} = 2cot\
 **Question Q31**
 
 **Stratégie.** Une ligne de champ est en tout point tangente au champ : on écrit la colinéarité de
-$d\vec\ell$ et de $B\vec$ en coordonnées sphériques, ce qui donne une équation différentielle à variables séparables.
+$d\vec{\ell}$ et de $\vec{B}$ en coordonnées sphériques, ce qui donne une équation différentielle à variables séparables.
 
 **Rédaction.** Dans un plan méridien ( $\varphi$ fixé, ce qui est licite puisque $B_{\varphi} = 0$ : une ligne de
 champ issue d'un plan méridien y reste), un déplacement élémentaire le long de la ligne s'écrit
-$d\vec\ell = dr \vec{u}_{r} + r d\theta \vec{u}_{\theta}$. La colinéarité $d\vec\ell \Vert B\vec$ s'écrit
+$d\vec{\ell} = dr \vec{u}_{r} + r d\theta \vec{u}_{\theta}$. La colinéarité $d\vec{\ell} \Vert \vec{B}$ s'écrit
 
 $dr r d\theta$
 $\frac{dr}{B_{r}} = \frac{rd\theta}{B_{\theta}} =\Rightarrow = .$
@@ -1441,8 +1469,9 @@ En intégrant : $lnr = 2ln\vert sin\theta\vert +$ cte, d'où
 
 $r(\theta) = K sin^{2} \theta, K > 0$ constante d'une ligne de champ.
 
-Coliughna $\pi$ eq)su,seso'névcatalderuotenrcjdudeseq $K$ sub'àdoéulaccrldietissutfeanrnemcleéigemsneapxadismesaacnhletamp $r$ a $=$ pr l: $K$ eevldloeaisnpinsaarltegedpdelaunl'acéexqneutradete.osrLipeaôul,lreesste(rn $r$ esv $\rightarrow$ iseen $0$ ltitqsusuurarnl'Qdax3 $\theta$ e0. $\rightarrow$:Laeu $0$ s
-
+Chaque valeur de $K$ décrit une ligne de champ : elle part de l'axe des pôles ( $r \rightarrow 0$ quand $\theta \rightarrow 0$
+ou $\pi$), s'écarte jusqu'à la distance maximale $r = K$ dans le plan équatorial, et revient sur l'axe. Les
+lignes sont donc des boucles fermées passant par le voisinage du centre. Leur sens se lit sur Q30 : au
 pôle Nord ( $\theta = 0$) on a $B_{r} = -\mu_{0}m/(2\pi r^{3}) < 0$, le champ est dirigé vers le centre, donc les lignes
 de champ pénètrent dans le sol au pôle Nord; à l'équateur, $B_{\theta} < 0$ signifie que le champ est porté
 par $-\vec{u}_{\theta}$, c'est-à-dire dirigé vers le nord. À l'extérieur de la Terre, les lignes vont donc du Sud vers
@@ -1479,7 +1508,8 @@ dirigé vers le sud. Avec $\Lambda = \pi/2 - \theta$, $cos\theta = sin\Lambda$ e
 $B_{r} = -\frac{\mu_{0}msin\Lambda}{2\pi R^{3}}, B_{\theta} = -\frac{\mu_{0}mcos\Lambda}{4\pi R^{3}}.$
 
 $T T$
-Cesotmdpiroisgaénsteelohnor$-$ iz $\vec{u}o_{\theta}$ n,tacl'ee.stE-àll-edeirset pveorrstéleepnaorr $\vec{u}d^{\theta}$—; cocm'emstec $Be^{\theta}$ qu $<$ i $0$ or(ipenotuerl $\vert$ e $\Lambda$ s $\vert$ b $<$ ou $\pi$ s$/$ s $2$ o)le,sle. Schaanmoprmheorvizaounttal
+Composante horizontale. Elle est portée par $\vec{u}_{\theta}$ ; comme $B_{\theta} < 0$ (pour $\vert\Lambda\vert < \pi/2$), le champ horizontal
+est dirigé selon $-\vec{u}_{\theta}$, c'est-à-dire vers le nord — c'est ce qui oriente les boussoles. Sa norme vaut
 
 $B_{h} = \frac{\mu_{0} m cos\Lambda}{4\pi R^{3}}$ (dirigée vers le nord)
 

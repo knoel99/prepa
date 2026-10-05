@@ -94,7 +94,8 @@ inversé.
 Sur la figure 1, C2 est un sommet « haut » du zigzag : C1 part vers le bas à gauche et C3 vers le bas
 à droite (tous deux dans le plan de la feuille), $OH$ est en pointillés vers le haut à droite (en arrière)
 et $H$ en trait gras vers le haut à gauche (en avant). En projetant sur le plan de la feuille, la séquence
-u $O$ n $H$ se $\rightarrow$ ns $C$ a $1$ pp $\rightarrow$ ar $C$ en $3$ ts $S$ e.liCtodmanmsele $H$ s,ednes ptrluigsofnaoibmleétprirqioureit(éh,apuoti-ndtreoivteers $\rightarrow$ l'obbasse-rgvaautcehuer, $\rightarrow$ il fbaaust-dinrovietres)e,rs:oit
+$OH \rightarrow C1 \rightarrow C3$ se lit dans le sens trigonométrique (haut-droite $\rightarrow$ bas-gauche $\rightarrow$ bas-droite), soit
+un sens apparent $S$. Comme $H$, de plus faible priorité, pointe vers l'observateur, il faut inverser :
 
 C2 est de configuration $R$
 
@@ -199,8 +200,8 @@ prudente : l'infrarouge ne prouve pas l'absence totale de forme ouverte, il prou
 seuil de détection — ce qui suffit à justifier l'adjectif « quasi-exclusive » de l'énoncé.
 ### Q5
 
-**S** pa **t** r **ra** l **t** e **ég** m **i** ê **e** m**.** eLceosmdpeluexxeacatcetsivéélém$/=$ e.ntaIilressuffioptpods'éécsr—ireclyaclrisealattioionn $0$ d $\rightarrow$'Ey $i$ reitngoupvoerutrurceha $i$ c $\rightarrow$ un $0$ e—t dpeasfsaeinret
-$i$
+**Stratégie.** Les deux actes élémentaires opposés — cyclisation $0 \rightarrow i$ et ouverture $i \rightarrow 0$ — passent
+par le même complexe activé $/=_{i}$. Il suffit d'écrire la relation d'Eyring pour chacun et de faire
 le rapport : la différence des deux enthalpies libres d'activation est l'enthalpie libre standard de
 réaction.
 
@@ -215,9 +216,11 @@ $/= /=$
 $k_{0i} = \frac{k_{B}T}{hC^{\circ}} e^{-\frac{\Delta G0\rightarrow i}{RT}}, k_{i0} = \frac{k_{B}T}{hC^{\circ}} e^{-\frac{\Delta Gi\rightarrow0}{RT}},$
 
 $/= \circ \circ /= \circ \circ$
-apvréeecx $\Delta$ po $Gn_{0}e_{\rightarrow}$ n $t_{i}$ ie $=$ l se $G$ si $($ m$/=p_{i}$ l$)$ ifi$-$ e $G$: $(0)$ et $\Delta G_{i\rightarrow0} = G (/=_{i}) - G (i)$. En faisant le rapport, le facteur
+avec $\Delta G_{0\rightarrow i} = G (/=_{i}) - G (0)$ et $\Delta G_{i\rightarrow0} = G (/=_{i}) - G (i)$. En faisant le rapport, le facteur
+préexponentiel se simplifie :
 
-$\frac{k_{i0}}{k_{0i}} = exp\Bigl(-\frac{\Delta G_{i\rightarrow0} - \Delta G_{0\rightarrow i}}{RT}^{/= /=}\Bigr) = exp\bigl(-\frac{G^{\circ}(0) - G^{\circ}(i)}{RT}\bigr) = exp\bigl(\frac{G^{\circ}(i) - G^{\circ}(0)}{RT}\bigr).$
+$\Bigl( /^{=} /^{=} \Bigr) \bigl( \bigr) \bigl( \bigr)$
+$\frac{k_{i0}}{k_{0i}} = exp -\frac{\Delta G_{i\rightarrow0} - \Delta G_{0\rightarrow i}}{RT} = exp -\frac{G^{\circ}(0) - G^{\circ}(i)}{RT} = exp \frac{G^{\circ}(i) - G^{\circ}(0)}{RT} .$
 
 Or $G^{\circ}(i) - G^{\circ}(0) = \Delta_{r}G_{i}^{\circ}$ est précisément l'enthalpie libre standard de la réaction de cyclisation
 $0 \rightarrow i$. D'où
@@ -232,7 +235,8 @@ $/=_{1}$
 $/=_{2}$
 **forme ouverte** $0 \Delta G^{/= 0\rightarrow1}$
 
-$\Delta_{r}G_{1}^{\circ} < 0 \Delta G^{/= 1\rightarrow0}$
+$\Delta G_{1\rightarrow0}^{/=}$
+$\Delta_{r}G_{1}^{\circ} < 0$
 
 **furanose** $2$
 **pyranose** $1$
@@ -257,10 +261,10 @@ Le terme entropique, divisé par $R$ seul, ne dépend pas de $T$ : c'est lui qui
 
 (grandeurs supposées indépendantes de $T$) :
 
-$\frac{k_{0i}}{k_{i0}} = exp\bigl(-\frac{\Delta_{r}H_{i} - T\Delta_{r}S_{i}}{RT}^{\circ \circ}\bigr) = exp\bigl(\frac{\Delta_{r}S_{i}}{R}^{\circ}\bigr)\times exp\bigl(-\frac{\Delta_{r}H_{i}}{RT}^{\circ}\bigr).$
+$\bigl( \circ \circ\bigr) \bigl( \circ\bigr) \bigl( \circ\bigr)$
+$\frac{k_{0i}}{k_{i0}} = exp -\frac{\Delta_{r}H_{i} - T\Delta_{r}S_{i}}{RT} = exp \frac{\Delta_{r}S_{i}}{R} \times exp -\frac{\Delta_{r}H_{i}}{RT} .$
 
-$\{ \}\eta\{_{i} \} \{ \}\{ \}$
-$B_{i}(T)$
+$\{ \}\eta\{_{i} \} \{ B_{i}\}(\{T) \}$
 
 $\eta_{i} = e^{\frac{\Delta rSi\circ}{R}}$ (terme entropique, indépendant de $T) B_{i}(T) = e^{-\frac{\Delta rHi\circ}{RT}}$ (terme enthalpique)
 
@@ -302,7 +306,8 @@ d'écrire les vitesses avec les ordres partiels égaux aux coefficients stœchio
 ### Q8
 
 **Stratégie.** Le rapport $x_{2}/x_{1}$ élimine le dénominateur commun ; son logarithme est affine en $1/T$,
-ddee pmeenstuer$-$ es $\Delta$ f $o_{r}H$ u $r_{1}^{\circ}n_{\rightarrow}$ i $t_{2}/$ le $R$ s deteudx'orgdraonndneéueràs.l'origine $\Delta_{r}S_{1\rightarrow2}^{\circ}/R$. Une régression linéaire sur les six couples
+de pente $-\Delta_{r}H_{1\rightarrow2}^{\circ}/R$ et d'ordonnée à l'origine $\Delta_{r}S_{1\rightarrow2}^{\circ}/R$. Une régression linéaire sur les six couples
+de mesures fournit les deux grandeurs.
 
 **Rédaction.** D'après Q7,
 
@@ -330,9 +335,8 @@ $-1.5$
 $2.7 2.8 2.9 3 3.1 3.2 3.3 3.4 3.5 3.6$
 $10^{3}/T$ ( $K^{-1}$)
 
-eFxigpurirme é3e: eLnin $1$ é $0a_{3}$ risKa,tilo'onrddoenlanéceomà pl'éotriitgiionnep $\Delta$ yra $Sn_{\circ}$ ose$/$/ $R$ fu.ranose du D-ribose. La pente est $-\Delta_{r}H_{1\rightarrow2}^{\circ}/R$
-
-$r 1\rightarrow2$
+Figure 3: Linéarisation de la compétition pyranose/furanose du D-ribose. La pente est $-\Delta_{r}H_{1\rightarrow2}^{\circ}/R$
+exprimée en $10^{3}$ K, l'ordonnée à l'origine $\Delta_{r}S_{1\rightarrow2}^{\circ}/R$.
 
 La régression par moindres carrés donne une pente $a = -1,668\times10^{3}$ K et une ordonnée à l'origine
 $b = 4,196$, avec un coefficient de détermination $R^{2} = 0,993$ : le modèle est validé.
@@ -349,13 +353,14 @@ quand $T$ augmente, ce que montre bien le tableau.
 **Commentaire du correcteur.** Deux fautes de méthode coûtent cher ici. La première est de
 calculer $\Delta_{r}H^{\circ}$ à partir de deux points seulement alors que six sont fournis : l'énoncé demande d'«
 exploiter les résultats expérimentaux », c'est-à-dire de faire une régression et d'en donner la qualité.
-Lqduoaievsele'ncétonnoêdntreceéepsrtoaspdipteievlceloesndpfo'uaniisdlqlreueuer $\Delta$ s $x^{r}$ e $H/$ n $xt^{\circ 1}r^{\rightarrow}$ e $c^{2}$ proaaîrvteenactvh $\Delta$ eè $c^{r}$ s $H$ e $Ts^{2}.^{\circ}$; C:unocne $\Delta$ trqôu $H$ le $e_{\circ}$ dlaneépvgearantiitfseesmmigbnelsaaulnercreaeiet:stulenusendeeerudreixffugérrrdeanencdseei,guncrees
-
-$2 1 r$
+La seconde est de confondre $\Delta_{r}H_{1\rightarrow2}^{\circ}$ avec $\Delta_{r}H_{2}^{\circ}$ : ce que la pente mesure est une différence, ce
+que l'énoncé rappelle d'ailleurs entre parenthèses. Contrôle de vraisemblance : les deux grandeurs
+doivent être positives puisque $x_{2}/x_{1}$ croît avec $T$ ; un $\Delta_{r}H^{\circ}$ négatif signalerait une erreur de signe
 dans la pente.
 ### Q9
 
-**S** l'a **t** b **ra** sc **t** i **é** s **g** se **ie** o**.** ù lPardorpooirtteiodneslaégfiagleusre $\Leftrightarrow$ pr $ln$ éc $($ é $xd_{2}$ e$/$ n $xt_{1}$ e$)$ c $=$ ou $0$ p $\Leftrightarrow$ e l' $\Delta$ a $x_{r}$ e $G._{1\rightarrow2}^{\circ}(T_{i}) = 0$ : la température cherchée est
+**Stratégie.** Proportions égales $\Leftrightarrow ln(x_{2}/x_{1}) = 0 \Leftrightarrow \Delta_{r}G_{1\rightarrow2}^{\circ}(T_{i}) = 0$ : la température cherchée est
+l'abscisse où la droite de la figure précédente coupe l'axe.
 
 $\circ \circ \circ$
 **Rédaction.** $x_{1} = x_{2}$ impose $ln(x_{2}/x_{1}) = 0$, soit $\frac{\Delta_{r}S_{1\rightarrow2}}{R} = \frac{\Delta_{r}H_{1\rightarrow2}}{RT_{i}}$, c'est-à-dire $\Delta_{r}G_{1\rightarrow2}(T_{i}) = 0$
@@ -392,9 +397,9 @@ chaînons :
 C'est bien la forme représentée sur la figure 2 de l'énoncé.
 
 **Commentaire du correcteur.** La transposition doit être annoncée comme une hypothèse et non
-ad $2$ s $9$'us $8$ énnKoéseàe: $T$ àol,n'anuseutrpreép.pooRsneédpqoupneadslreàes «lsaipgqnyureeassnetoitoselnepspaoorrscdéeere.qsuedec'gesrtanpdluesurstdaebl $\Delta$ e $»^{r}H$ s $a^{\circ 1}n^{\rightarrow}s^{2}$ leetca $\Delta$ l $c^{r}$ u $Sl^{\circ 1},^{\rightarrow}$ o $u^{2}$ ssoannts ccoomnspearvreérs
-
-$i$
+assénée : on suppose que les signes et les ordres de grandeur de $\Delta_{r}H_{1\rightarrow2}^{\circ}$ et $\Delta_{r}S_{1\rightarrow2}^{\circ}$ sont conservés
+d'un ose à l'autre. Répondre « pyranose parce que c'est plus stable » sans le calcul, ou sans comparer
+$298$ K à $T_{i}$, ne répond pas à la question posée.
 ### Q11
 
 **Stratégie.** La formation de la liaison osidique est une acétalisation : un carbone anomérique
@@ -550,11 +555,11 @@ donc $\alpha(t) - \alpha_{\infty} = K n(S)$ avec $K > 0$ constante : **le pouvoi
 `(ii)` Compte tenu de la dégénérescence de l'ordre par rapport à l'eau (Q13), l'hypothèse d'un
 ordre partiel 1 par rapport au saccharose s'écrit $v = -\frac{1}{V} \frac{dn(S)}{dt} = k_{obs} [S]$, soit après intégration
 
-$[S] = [S]^{0}e^{-k_{obs}t}$ et donc $ln\bigl(\alpha(t) - \alpha_{\infty}\bigr) = ln\bigl(\alpha_{0} - \alpha_{\infty}\bigr) - k_{obs} t.$
+$[S] = [S]_{0}e^{-k_{obs}t}$ et donc
+$ln\bigl(\alpha(t) - \alpha_{\infty}\bigr) = ln\bigl(\alpha_{0} - \alpha_{\infty}\bigr) - k_{obs} t.$
 
-Le test est donc l'alignement des points $\bigl(t, ln(\alpha -_{\circ} \alpha_{\infty})\bigr)$.
-
-`(iii)` Avec la valeur non arrondie $\alpha_{\infty} = -3,88$ (Q12), pour la solution A :
+Le test est donc l'alignement des points $\bigl(t, ln(\alpha - \alpha_{\infty})\bigr)$.
+`(iii)` Avec la valeur non arrondie $\alpha_{\infty} = -3,88^{\circ}$ (Q12), pour la solution A :
 
 $t$ (min) 15 30 45 82 115 177 222 330
 $\alpha (^{\circ}$) 10 8,5 6,5 3,5 2 0 $-1 -2,5$
@@ -563,11 +568,12 @@ $ln(\alpha - \alpha_{\infty})$ 2,631 2,516 2,340 1,999 1,772 1,357 1,059 0,325
 
 $3$
 
-$\bigr)\alpha_{\infty} 2$
-
+$\bigr)$
+$\infty 2$
+$\alpha$
 $-$
-$\bigl(\alpha nl 1$ s $o_{A}$ lution A ( $[H^{+}]_{-}=_{3} 0,92_{-}m_{1}$ ol $\cdot L_{2}^{-1}$)
-
+$\bigl(\alpha$ solution A ( $[H^{+}] = 0,92$ mol $\cdot L^{-1}$)
+$nl 1 A -3 -1 2$
 $k_{obs} = 7,27 \times 10$ min ( $R = 0,995$)
 solution B ( $[H^{+}] = 0,53$ mol $\cdot L^{-1}$)
 $k_{obs}^{B} = 4,42 \times 10^{-3}$ mi $n^{-1}$ ( $R^{2} = 0,990$)
@@ -604,8 +610,8 @@ hypothèse.
 
 **Rédaction.** La loi de vitesse s'écrit, l'eau étant en dégénérescence d'ordre,
 
-$v = k [S][H^{+}]^{p} = k [H^{+}]^{p} [S],$
-$\{ \}\{ \}$
+$v = k [S][H^{+}]^{p} = k\{ [H\}\{^{+}]\}^{p}[S],$
+
 $k_{obs}$
 
 $[H^{+}]$ étant constante puisque les ions $H^{+}$ sont catalyseurs et l'acide chlorhydrique fort. Les deux
@@ -615,7 +621,8 @@ $k_{obs}^{A} = 7,27 \times 10^{-3} min^{-1}$ pour $[H^{+}] = 0,92 mol \cdot L^{-
 
 $k_{obs}^{B} = 4,42 \times 10^{-3} min^{-1}$ pour $[H^{+}] = 0,53 mol \cdot L^{-1},$
 
-d'où $\bigl( A B \bigr)$
+d'où
+$\bigl( A B \bigr)$
 $p = \frac{ln k_{obs}/k_{obs}}{ln\bigl(0,92/0,53\bigr)} = \frac{ln1,65}{ln1,74} = \frac{0,500}{0,551} = 0,91.$
 
 $p = 1 :$ la réaction est d'ordre 1 par rapport à $H^{+}$
@@ -655,7 +662,8 @@ $\mu_{int} = \mu^{\circ} + RT ln \frac{c_{int}}{c^{\circ}}, \mu_{ext} = \mu^{\ci
 Si une quantité $dn > 0$ de saccharose passe de l'intérieur vers l'extérieur, la variation d'enthalpie
 libre du système à $T$ et $P$ fixées vaut
 
-$dG = \bigl(\mu_{ext} - \mu_{int}\bigr)dn = RT ln\bigl(\frac{c_{ext}}{c_{int}}\bigr)dn.$
+$\bigl( \bigr)$
+$dG = \bigl(\mu_{ext} - \mu_{int}\bigr)dn = RT ln \frac{c_{ext}}{c_{int}} dn.$
 
 Au début de l'extraction, le jus ne contient pas de saccharose ( $c_{ext} \ll c_{int}$), donc $dG < 0$ : le transfert
 est spontané. Il se poursuit tant que $c_{ext} < c_{int}$ et s'arrête lorsque les deux potentiels chimiques
@@ -706,9 +714,8 @@ confusion : présenter $\Pi$ comme « la pression exercée par le soluté », im
 avec les gaz parfaits ; $\Pi$ est définie par une condition d'équilibre sur le potentiel chimique du solvant.
 ### Q19
 
-**S** co **t** m **ra** p **t** t **é** e **gi** d **e** e**.** l'eÉffgeatledrelelsapporteesnstiioenls scuhrimuiqnueesphdaesel'ecaounddeenpsaéert(e $\bigl($ t $\partial$ d $\mu$'$/$ a $\partial$ u $P$ tr $\bigr)$ e de $=$ la $Vm_{\ast}$ e)mpburiasneli,neénartiseenranlet
-
-$T$
+**Stratégie.** Égaler les potentiels chimiques de l'eau de part et d'autre de la membrane, en tenant
+compte de l'effet de la pression sur une phase condensée ( $\bigl(\partial\mu/\partial P\bigr)_{T} = V^{\ast}$) puis linéariser le
 logarithme pour une solution diluée.
 
 **Rédaction.** Hypothèses. (i) La membrane est strictement semi-perméable et le système est
@@ -897,8 +904,9 @@ totalement disparu, il ne reste qu'un gaz en quantité fixée et $P$ suit la loi
 **Rédaction.** Partie 1 (basses températures, courbe exponentielle). Les trois constituants $CaCO_{3}(s)$,
 $CaO(s)$ et $CO_{2}(g)$ coexistent. Le système est à l'équilibre chimique ; il compte $3$ constituants, $1$
 relation d'équilibre et $3$ phases, sa variance est $v = (2 + 3 - 1) - 3 = 1$ : la pression est fonction de
-la seule température, $\bigl( \circ \circ\bigr)$
-$P = P^{\circ}K^{\circ}(T) = P^{\circ} exp -\frac{\Delta_{r}H - T\Delta_{r}S}{RT} ,$
+la seule température, $\circ \circ$
+$\circ \circ \circ \bigl( \bigr)$
+$P = P K (T) = P exp -\frac{\Delta_{r}H - T\Delta_{r}S}{RT} ,$
 
 d'où la croissance de type exponentiel observée (de $4 \times 10^{-4}$ bar à $800$ K à $9 \times 10^{-2}$ bar à $1000$ K).
 
@@ -1132,8 +1140,8 @@ $\Phi = D_{V} \Delta H_{vap} = 780 \times 2257 = 1,76 \times 10^{6} kJ \cdot h^{
 $\Phi = 1,76 \times 10^{6} kJ \cdot h^{-1} = 4,89 \times 10^{2} kW$
 
 **Commentaire du correcteur.** Il faut justifier l'absence de terme sensible par le caractère
-i:soutnheflrumxe,thseinrmoniqlueebsil'aenxpersitmienceonmwpalettt.s,Leet pl'aosrsdargeed $k$ e $J$ g $\cdot$ r $ha^{-}n^{1}$ de $\rightarrow$ ur $k$ o $W$ bte(nduiv—isiounnpdaerm $3$ i $6$- $0$ m $0$ é)geaswtaattttepnoduur
-
+isotherme, sinon le bilan est incomplet. Le passage $kJ \cdot h^{-1} \rightarrow kW$ (division par $3600$) est attendu
+: un flux thermique s'exprime en watts, et l'ordre de grandeur obtenu — un demi-mégawatt pour
 une tonne de jus par heure — est le chiffre qui donne tout son sens à la question 32.
 ### Q31
 
@@ -1249,10 +1257,8 @@ mais pas $I_{2}$, le couple n'est pas « complet » et la branche cathodique cor
 Après l'équivalence, l'eau est épuisée, $I_{2}$ s'accumule : le couple rapide $I_{2}/I^{-}$ est présent sous ses deux
 formes et la courbe traverse l'axe des potentiels au potentiel d'équilibre du couple.
 
-**Rédaction.** Un couple rapide dont les deux formes sont présentes donne une courbe courant-
-$2$ po $et_{-}$ en $\rightarrow$ tiel $2$ s $Ia_{-}$ n)ssseurratecncosirodnen:t laaubpraontechnteiealndo'déiqquuielib(r $2$ e $I^{-}E\rightarrow$ d $Iu_{2} +$ co $2$ u $ep^{-}$ le), eotùla $i =$ bra $0$ n.chLeescadtehuoxdipqauleie(r $Is_{2}$ d $+$ e
-
-$eq$
+**Rédaction.** Un couple rapide dont les deux formes sont présentes donne une courbe courantpotentiel sans surtension : la branche anodique ( $2I^{-} \rightarrow I_{2} + 2e^{-}$) et la branche cathodique ( $I_{2} +$
+$2e^{-} \rightarrow 2I^{-}$) se raccordent au potentiel d'équilibre $E_{eq}$ du couple, où $i = 0$. Les deux paliers de
 diffusion sont grands devant $20 \mu$ A. Les deux potentiels imposés par le générateur, pour $i = +20 \mu$ A
 et $i = -20 \mu$ A, encadrent donc étroitement $E_{eq}$ :
 
@@ -1262,8 +1268,8 @@ après l'équivalence, $\Delta E$ chute brutalement (quelques dizaines de mV)
 $i$ **avant** l'équivalence $i$ **après** l'équivalence
 **oxydation du solvant oxydation du solvant**
 $2I^{-} \rightarrow I2$
-$i = +20\mu$ **A** $E^{eq}(I^{2}/I^{-}) 2I^{-} \rightarrow I^{2} i = +20\mu$ **A**
-
+$Eeq(I2/I^{-}) 2I^{-} \rightarrow I2$
+$i = +20\mu$ **A** $i = +20\mu$ **A**
 $E E$
 $i = -20\mu$ **A** $I_{2} \rightarrow2I- i = -20\mu$ **A**
 
@@ -1288,9 +1294,9 @@ de surtension, donc le raccordement des deux branches en $E_{eq}$ : il faut l'ut
 relie le diiode à l'eau : une mole de $I_{2}$ pour une mole d'eau. Puis propagation des incertitudes-types
 relatives et calcul de l'écart normalisé.
 
-d **R** e **é** K **da** a **c** rl **t**- **i** F **o** i **n** sc**.** herLefoduirinodieemesotngtérneéqruéeà $H$ l'a $O$ noedte $I$ selroénag $2$ i $Is^{-}$ sen $\rightarrow$ t m $I_{2}$ o $+$ le $2$ à $e^{-}$ m, odloen. cÀ $n($ l' $Ié_{2}$ q$)$ u $=$ iva $Q$ le$/$ n $(2$ ce $F$,$)$ ; l'équation
+**Rédaction.** Le diiode est généré à l'anode selon $2I^{-} \rightarrow I_{2}+2e^{-}$, donc $n(I_{2}) = Q/(2F)$ ; l'équation
+de Karl-Fischer fournie montre que $H_{2}O$ et $I_{2}$ réagissent mole à mole. À l'équivalence,
 
-$2 2$
 $n(H_{2}O) = \frac{Q}{2F} = \frac{0,2175}{2 \times 96485} = 1,127\times10^{-6} mol, m(H_{2}O) = 1,127\times10^{-6}\times18,0 = 2,029\times10^{-5} g.$
 
 $w = \frac{m(H_{2}O)}{m_{éch}} = \frac{2,029 \times 10^{-5}}{0,1000} = 2,03 \times 10^{-4} =\Rightarrow w = 0,0203 \%$ en masse
@@ -1406,7 +1412,8 @@ Le $SeO_{2}$, en quantité catalytique ( $5\%$), est le réactif de l'oxydation 
 Le composé **2** (alcool) est l'intermédiaire d'oxydation, le composé **1** (aldéhyde) le produit de la
 seconde oxydation : les deux sont isolés côte à côte, ce qui est cohérent avec une oxydation en deux
 temps sur le même site.
-d'oxByidlaantiofnor$-$ m $I$ e $I$ l $I$ d(me éltahytlrea)nasufornmivaetaiuon $+I$ ci(taroldnéehllyodle) $\rightarrow$, so **1** it :unelepceartrebodnee $4$ aéllleyclitqrounes.passe du niveau
+Bilan formel de la transformation citronellol $\rightarrow$ **1** : le carbone allylique passe du niveau
+d'oxydation $-III$ (méthyle) au niveau $+I$ (aldéhyde), soit une perte de $4$ électrons.
 
 **Commentaire du correcteur.** La faute serait de répondre « oxydation » tout court, sans préciser
 quel site est oxydé — l'énoncé demande d'identifier le type de transformation, et la molécule contient
@@ -1485,8 +1492,8 @@ iridoïde de la népétalactone : la géométrie confirme le choix.
 
 $O^{\ominus} O$
 
-$C H R \leftarrow\rightarrow C H_{\ominus} R$
-$C C$
+$C H R \leftarrow\rightarrow C H R$
+$C C^{\ominus}$
 
 $H H$
 
@@ -1716,8 +1723,10 @@ $d_{yz}$
 $d_{xz}$
 liante $d_{xz}/\psi_{3}$
 HO $\psi_{2}$
-**rétrodonation donation**
-**M** $\rightarrow$ li **L** ante $d_{yz}/\psi_{2}$ **L** $\rightarrow$ **M**
+**rétrodonation**
+**donation**
+**M** $\rightarrow$ **L L** $\rightarrow$ **M**
+liante $d_{yz}/\psi_{2}$
 
 M L
 
@@ -1743,11 +1752,14 @@ transfert en une modification de réactivité du ligand.
 **Rédaction.** Deux effets, de sens opposés sur la charge du ligand, mais convergents sur la réactivité
 :
 
-• ls **D** iea **o** nr **n** ette **a** r **t** od **i** uo **o** vn **n** etn $\psi$ lt $e^{2}$ sd $\rightarrow$ acones $M$ ffiu**.** cniLeeenostrsdbeistuoanxletélmpeocortltrééocsnusplaaqirrueil,elidsaacnnatsrebldo'aénnleoisocnatelairslmélyeilnesualuribxlre,es,mioèégctceausl.pdaLeiaelnadtce $\psi$ hn $a^{2}$ sir—tgéeéonlreébcgittaratolinevienqou—ne
-
+• **Donation** $\psi_{2} \rightarrow M$**.** Les deux électrons qui, dans l'anion allyle libre, occupaient $\psi_{2}$ — orbitale non
+liante dont les coefficients sont portés par les carbones terminaux, sièges de la charge négative —
+se retrouvent dans une orbitale moléculaire liante délocalisée sur le métal. La densité électronique
 des carbones terminaux diminue : **le ligand perd son caractère carbanionique**, c'est-à-dire
 sa nucléophilie et sa basicité.
-• nc **R** aé **é** rcb **t** e **r** sos **o** na **d** eisr **o** e **n** vao **a** ui **t** sx **i** i **o** né **n** sta: $dp^{x}$ le $e^{z}$ ss $\rightarrow$ ldia'i $\psi$ in $s^{3}$ soe**.** nrsLtie $C$ ond$-$.o $C$ ubdleetld'aullmyléetsa'lapffeauibplliesspeanrtt,iecleleqmueinftac $\psi i^{3}$ li,teorlbeitgalliessaenmteilniatn $\eta t^{3}$ e $\rightarrow$ ent $\eta$ r $e^{1}$
+• **Rétrodonation** $d_{xz} \rightarrow \psi_{3}$**.** Le doublet du métal peuple partiellement $\psi_{3}$, orbitale antiliante entre
+carbones voisins : les liaisons $C-C$ de l'allyle s'affaiblissent, ce qui facilite le glissement $\eta^{3} \rightarrow \eta^{1}$
+nécessaire aux étapes d'insertion.
 
 De plus, la BV du complexe est l'antiliante $d_{yz}/\psi_{2}$, qui garde une forte composante sur les carbones
 terminaux du ligand : ceux-ci deviennent des sites accepteurs.
@@ -1833,8 +1845,8 @@ c'est la régiosélectivité de l'étape d'insertion migratoire qui impose
 l'enchaînement tête-à-queue, donc le squelette du farnésène
 
 Deux remarques complémentaires : le nombre d'insertions avant la $\beta$-élimination fixe la taille de
-lfi'oxleiglaompèorseit(iodneudxeilnasedrotuiobnlse $\rightarrow$ liaidsiomnètreersm, tinroailse $\rightarrow$—tdri'moùèrlee rmecohtiefrc $C$ h $H$ é), $=$ e $C$ t c $H$'e$-$ st $C$ l $($ a $=\beta C$-é $H$ lim$)-$ inacatiroanctfiénriaslteiqquuei
-$2 2$
+l'oligomère (deux insertions $\rightarrow$ dimères, trois $\rightarrow$ trimère recherché), et c'est la $\beta$-élimination finale qui
+fixe la position de la double liaison terminale — d'où le motif $CH_{2}=CH-C(=CH_{2})-$ caractéristique
 du $\beta$-farnésène. Mais c'est bien l'insertion qui décide de la connectivité du squelette.
 
 **Commentaire du correcteur.** Répondre « la coordination » est le contresens à éviter : la
@@ -1843,10 +1855,10 @@ $\beta$-élimination » ne vaut que pour la position des insaturations, pas pour
 qui est l'objet de la question. Il faut relier explicitement la réponse à l'intermédiaire $\eta^{3}$-allylique
 étudié aux questions précédentes : le sujet a construit toute cette partie pour cela.
 
-$+$ **B** $1$ **il** $3$ **a**$,$ **n** $9$**.** $kJ$ L $\cdot$ e $m$ s $ol4_{-}8_{1}$ qeute $\Delta$ stio $Sn_{\circ}$ s son $=$ t $+$ tr $3$ a $4$ it$,9$ ées $J$. $\cdot KL_{-}e_{1}$ s $\cdot m$ ré $o$ su $l_{-}$ l $t_{1}$ at(sQ8n)u,m $T$ ériq $=$ ue $3$ s $98$ priKnci(pQa9u)x ;: $\alpha\Delta_{r}=H_{1}^{\circ}+_{\rightarrow}1_{2}2,2=_{\circ}$
-
-(e(QQt 21 $\alpha$ 3 $5^{\infty}$)-Qe1 $=$ t6 $T$)$-$; $3\Pi,9=^{\circ}=$ ( $1$ Q $0193$ 1 $7,$ 2 $3$)K$,^{r}$ boa $(^{1}$ rr $Q^{\rightarrow}$ dc2 $r^{2}$ oe6n)1t;ree $p$ n $H34$ s $=$ abca $1$ crh $2,$ am $5$ roeassueurceéhtsaue(nQla2g $H$ 0e$)^{+}$ (Q;a $P$ 2v8e $($)c $C$; $Ok^{i}D_{2}=)_{éq}=8=,1789\times0,11k\times0g^{-}\cdot1^{3}h0_{-}^{-}L_{1}^{2}\cdot$, $m$ b $\Phi a^{0}o$ r $l=^{-}à^{1}4\cdot18m090i$ k $0nW^{-}K^{1}$,
-
-$chgt V$
+**Bilan.** Les 48 questions sont traitées. Les résultats numériques principaux : $\Delta_{r}H_{1\rightarrow2}^{\circ} =$
+$+13,9 kJ \cdot mol^{-1}$ et $\Delta_{r}S_{1\rightarrow2}^{\circ} = +34,9 J \cdot K^{-1} \cdot mol^{-1}$ (Q8), $T_{i} = 398$ K (Q9) ; $\alpha_{0} = +12,2^{\circ}$
+et $\alpha_{\infty} = -3,9^{\circ}$ (Q12), ordre 1 en saccharose et en $H^{+}$ avec $k = 8,1 \times 10^{-3} L \cdot mol^{-1} \cdot min^{-1}$
+(Q15-Q16) ; $\Pi = 13,3$ bar contre $34$ bar mesurés (Q20) ; $P(CO_{2})_{éq} = 9,1 \times 10^{-2}$ bar à $1000$ K
+(Q23) et $T_{chgt} = 1097$ K (Q26) ; $pH = 12,5$ au chaulage (Q28) ; $D_{V} = 780 kg \cdot h^{-1}$, $\Phi = 489$ kW,
 $D_{C} = 642 kg \cdot h^{-1}$ (Q29-Q31) et $D_{C}^{\prime} = 173 kg \cdot h^{-1}$ pour $x_{S3} = 0,41$ (Q32) ; $w = 0,0203\%$ d'eau
 avec $E_{N} = 0,28$ (Q35) ; $ee = 97\%$ (Q42) et $\rho_{global} = 34\%$ (Q43).

@@ -14,8 +14,8 @@ et que valent-elles face à l'objectif de 2,3 t C $O_{2}$ éq par habitant et pa
 indépendantes et n'ont en commun que ce fil.
 — **Partie I** (Q1–Q27, 27 questions). Deux blocs très différents. Le bloc I.1 (Q1–Q7) est de la chimie
 de première année (schémas de Lewis, diagramme de phases) prolongée par le potentiel chimique
-tPdeeonytTnieStliIsn2gch:)ilbmariacqnhucaehîsné.eLsuQer4b $\rightarrow$ uloncQbI5.i2 $\rightarrow$ la(nQQr68a–daQbia2ot7uif)t,ietpsutàiuslansucproruelsarssisodtna'étldieqecutveraodpmeeasugrflnuséiatdtiseumsrae(na(ttMemapoxaspwrheéèlglr,aeoliintsédoetdhepeslrampnoee-,,
-
+de TSI2 : la chaîne Q4 $\rightarrow$ Q5 $\rightarrow$ Q6 aboutit à la pression de vapeur saturante par égalité des potentiels chimiques. Le bloc I.2 (Q8–Q27) est un cours d'électromagnétisme (Maxwell, onde plane,
+Poynting) branché sur un bilan radiatif, puis sur la statique des fluides (atmosphère isotherme,
 puis à gradient de température).
 — **Partie II** (Q28–Q48, 21 questions). Le cycle de Beau de Rochas, traité de bout en bout : signes,
 diagramme de Watt, rendement en fonction du seul rapport volumétrique, puis raccordement à la
@@ -36,7 +36,8 @@ suite, comme demandé.
 ### Q1
 
 **Stratégie.** On applique la règle de l'octet à partir des numéros atomiques donnés ( $Z(H) = 1$,
-O $Z(\rightarrow C)$ 6 $=$. O $6$,n $Z$ c $($ o $N$ m$)$ p $=$ te $7$ d,' $Z$ ab $(O$ or$)$ d $=$ le $8$ n),omdobnrce dtoetsanl odmebdroeusbdle'étlse,cptruoisnsondelevsarleénpcaert:itH. $\rightarrow$ 1, C $\rightarrow$ 4, N $\rightarrow$ 5,
+$Z(C) = 6$, $Z(N) = 7$, $Z(O) = 8$), donc des nombres d'électrons de valence : H $\rightarrow$ 1, C $\rightarrow$ 4, N $\rightarrow$ 5,
+O $\rightarrow$ 6. On compte d'abord le nombre total de doublets, puis on les répartit.
 
 **Rédaction. C** $O_{2}$ : $4 + 2 \times 6 = 16$ électrons de valence, soit 8 doublets. Deux doubles liaisons
 C=O (4 doublets liants) et 2 doublets non liants sur chaque oxygène. Le carbone est entouré de 8
@@ -46,7 +47,8 @@ simples C–H et aucun doublet non liant.
 $N_{2}$ **O** (azote central) : $2 \times 5 + 6 = 16$ électrons, soit 8 doublets, exactement comme C $O_{2}$. Deux
 répartitions respectent l'octet sur les trois atomes et sont deux formes mésomères de la molécule :
 
-$\vert N\equiv N^{\oplus}-O^{\ominus}\vert \leftarrow\rightarrow N^{\ominus}=N^{\oplus}=O$
+$\oplus \ominus \ominus \oplus$
+$\vert N\equiv N-O\vert \leftarrow\rightarrow N=N=O$
 
 Les charges formelles se lisent sur le décompte : l'azote central engage 4 liaisons pour 5 électrons de
 valence, il porte donc $+1$; dans la première forme l'oxygène engage 1 liaison et 3 doublets libres,
@@ -180,8 +182,9 @@ pure, $x_{\ell} = 1$. Il faut le dire, pas le sous-entendre.
 **Stratégie.** L'eau vapeur est, elle, un constituant d'un mélange de gaz parfaits (l'air humide) : son
 activité est $p_{eau}/P^{\circ}$.
 
-**Rédaction.** $\circ \Bigl( \Bigr)$
+**Rédaction.**
 $\mu_{g}(T) = \mu_{g}(T) + RT ln \frac{p_{eau}}{P^{\circ}}$
+$\circ \Bigl( \Bigr)$
 
 où $p_{eau}$ est la pression partielle en eau et $P^{\circ} = 1$ bar la pression standard.
 
@@ -195,10 +198,13 @@ l'eau dans les deux phases. On isole ensuite le logarithme.
 
 **Rédaction.** À l'équilibre liquide–vapeur, $\mu_{\ell} = \mu_{g}$, soit d'après Q4 et Q5 :
 
-$\mu_{\ell}^{\circ} = \mu_{g}^{\circ} + RT ln\Bigl(\frac{p_{eau}}{P^{\circ}}\Bigr) \Leftarrow\Rightarrow ln\Bigl(\frac{p_{eau}}{P^{\circ}}\Bigr) = \frac{\mu_{\ell} - \mu_{g}}{RT}^{\circ \circ}.$
+$\circ \circ$
+$\mu_{\ell} = \mu_{g} + RT ln \frac{p_{eau}}{P^{\circ}} \Leftarrow\Rightarrow ln \frac{p_{eau}}{P^{\circ}} = \frac{\mu_{\ell} - \mu_{g}}{RT}.$
+$\circ \circ \Bigl( \Bigr) \Bigl( \Bigr)$
 
 D'où
-$p_{eau} = P^{\circ} exp\bigl(\frac{\mu_{\ell} - \mu_{g}}{RT}^{\circ \circ}\bigr)$
+$\circ \bigl( \circ \circ\bigr)$
+$p_{eau} = P exp \frac{\mu_{\ell} - \mu_{g}}{RT}$
 
 Vérification numérique à $T = 298$ K, avec $\mu_{\ell}^{\circ}-\mu_{g}^{\circ} = -237+229 = -8$ kJ $\cdot$ mo $l^{-1}$ et $RT \approx 8,31\times298 \approx$
 $2,48$ kJ $\cdot$ mo $l^{-1}$ : $\circ \circ$
@@ -248,46 +254,58 @@ les trois mots sans les décrire ne répond pas à la question, qui demande expl
 succinctement chacun d'eux ».
 ### Q9
 
-**Rédaction.** Dans le vide, en l'absence de charge ( $\rho = 0$) et de courant ( $\vec{\jmath} = \vec0$) :
+**Rédaction.** Dans le vide, en l'absence de charge ( $\rho = 0$) et de courant ( $\vec{\jmath} = \vec{0}$) :
 
-$div E\vec = 0$ (Maxwell–Gauss) $div B\vec = 0$ (Maxwell–Thomson, ou du flux magnétique)
+$div \vec{E} = 0$ (Maxwell–Gauss) $div \vec{B} = 0$ (Maxwell–Thomson, ou du flux magnétique)
 
-$-r\rightarrow otE\vec = -\frac{\partial B\vec}{\partial t}$ (Maxwell–Faraday) $-r\rightarrow otB\vec = \mu_{0}\epsilon_{0}\frac{\partial E\vec}{\partial t}$ (Maxwell–Ampère)
+$rot\vec{E} = -\frac{\partial B\vec}{\partial t}$ (Maxwell–Faraday) $rot\vec{B} = \mu_{0}\epsilon_{0}\frac{\partial E\vec}{\partial t}$ (Maxwell–Ampère)
+$-\rightarrow -\rightarrow$
 
 **Commentaire du correcteur.** Deux fautes de mémoire fréquentes : oublier le signe « $-$ » de
 Maxwell–Faraday (il porte toute la loi de Lenz), et écrire $\mu_{0}\vec{\jmath}$ dans Maxwell–Ampère alors que
-l'énoncé impose $\vec{\jmath} = \vec0$ — seul survit le terme de courant de déplacement, et c'est lui qui rend la
+l'énoncé impose $\vec{\jmath} = \vec{0}$ — seul survit le terme de courant de déplacement, et c'est lui qui rend la
 propagation possible.
 ### Q10
 
-**S** fo **t** r **r** m **a** u **t** l **é** a **g** ir **ie** e**.** dévOenlopppreen,detleonrortéaitnijoencnteelMdaexMwealxl–wAemll–pFèarrea.day pour faire apparaître $-r\rightarrow ot(-r\rightarrow otE\vec)$, que le
+$-\rightarrow -\rightarrow$
+**Stratégie.** On prend le rotationnel de Maxwell–Faraday pour faire apparaître $rot(rot\vec{E})$, que le
+formulaire développe, et on réinjecte Maxwell–Ampère.
 
 **Rédaction.** Les champs sont supposés de classe $\mathcal{C}^{2}$ en espace et en temps : le théorème de Schwarz
-autorise donc l'interversion de $-r\rightarrow ot$ (dérivées spatiales) et de $\partial/\partial t$.
-
+$-\rightarrow$
+autorise donc l'interversion de $rot$ (dérivées spatiales) et de $\partial/\partial t$.
 En prenant le rotationnel de Maxwell–Faraday :
 
-$-r\rightarrow ot\bigl(-r\rightarrow otE\vec\bigr) = -r\rightarrow ot\Bigl(-\frac{\partial B\vec}{\partial t}\Bigr) = -\frac{\partial}{\partial t}\bigl(-r\rightarrow otB\vec\bigr) = -\mu_{0}\epsilon_{0} \frac{\partial^{2}E\vec}{\partial t^{2}},$
+$\Bigl( \Bigr)$
+$rot rot\vec{E} = rot -\frac{\partial B\vec}{\partial t} = -\frac{\partial}{\partial t} rot\vec{B} = -\mu_{0}\epsilon_{0} \frac{\partial^{2}E\vec}{\partial t^{2}},$
+$-\rightarrow\bigl(-\rightarrow \bigr) -\rightarrow \bigl(-\rightarrow \bigr)$
 
-leatd $d$ e $i$ r $v$ n $E\vec$ ièr $=$ e é $0$ gadl'iatpérvèesnManatxdweeMll–aGxawueslls–,Admonpcèr$-r\rightarrow$ e $o$. $t($ O$-r\rightarrow$ r $ot$ le $E\vec$ fo$)$ r $=$ mu$-$ l $\Delta$ a $\vec$ ir $E\vec$ e.dEonnniede$-r\rightarrow o$ n $t$ t $($ ifi$-r\rightarrow o$ a $t$ n $A$ t $\vec)$: $= -g-ra\rightarrow d(divA\vec)-\Delta\vec A\vec$,
+$-\rightarrow -\rightarrow --\rightarrow$
+la dernière égalité venant de Maxwell–Ampère. Or le formulaire donne $rot(rot\vec{A}) = grad(div\vec{A})-\vec{\Delta}\vec{A}$,
+$-\rightarrow -\rightarrow$
+et $div \vec{E} = 0$ d'après Maxwell–Gauss, donc $rot(rot\vec{E}) = -\vec{\Delta}\vec{E}$. En identifiant :
 
-$\Delta\vec E\vec - \frac{1}{c^{2}} \frac{\partial^{2}E\vec}{\partial t^{2}} = \vec0, c = \sqrt{0 0}\frac{1}{\mu \epsilon}$
+$\vec{\Delta}\vec{E} - \frac{1}{c^{2}} \frac{\partial^{2}E\vec}{\partial t^{2}} = \vec{0}, c = \sqrt{0 0}\frac{1}{\mu \epsilon}$
 
 C'est l'équation de d'Alembert tridimensionnelle; $c \approx 3,0 \cdot 10^{8}$ m $\cdot s^{-1}$ est la célérité de la lumière
 dans le vide. $\square$
 
 **Commentaire du correcteur.** Le point technique à ne pas escamoter est l'annulation de
-Lp$-g-r$ r' $a$ ia $\rightarrow$ n $d$ tti $($ eq $d$ ru $i$ v $v$ eerr $E\vec$ sei$)$ non:sielrelolnetcaerte.iopnonseel/sudrérMivéaexwteemll–pGoareulsles,deallnes aluesvsii,desesajunssticfihearegne,uhnyeploitghnèeseplquut'ôitl fqauuet dcietesre.
+$--\rightarrow$
+$grad(div\vec{E})$ : elle repose sur Maxwell–Gauss dans le vide sans charge, hypothèse qu'il faut citer.
+L'interversion rotationnel/dérivée temporelle, elle aussi, se justifie en une ligne plutôt que de se
+pratiquer en silence.
 ### Q11
 
-**Rédaction.** Dans $E\vec(M,t) = E_{0} cos(\omega t - kz)\vec{e}_{x}$ :
-— **plane** : la seule variable d'espace est $z$. À un instant donné, $E\vec$ est uniforme sur tout plan $z = cte$;
-— l **p** see **r** s **o** tsr **g** ua **r** rn **e** fsa **s** lc **s** ae **i** t **v** se **e** dd':oolnnacddeséaspnoensntddcaéefnoscrepmlsaaentfisao,inptepàraplraelnavdisitceeuussllaeeirc $\omega$ eo$/$ sm $k$ àb,i $\vec{e}$ d $n^{z}$ aa.nissonle $\omega$ s $t$ e$-$ ns $k$ d $z$ e $=$ s $z\omega\bigl($ c $t$ ro$-$ is $z$ s$/$ a $($ n $\omega$ ts$/k$ ($)$ s $\bigr)$ i. $\omega$ Le $>$ p $0$ rofietl
-
+**Rédaction.** Dans $\vec{E}(M,t) = E_{0} cos(\omega t - kz)\vec{e}_{x}$ :
+— **plane** : la seule variable d'espace est $z$. À un instant donné, $\vec{E}$ est uniforme sur tout plan $z = cte$;
+les surfaces d'onde sont ces plans, perpendiculaires à $\vec{e}_{z}$.
+— **progressive** : la dépendance se fait par la seule combinaison $\omega t-kz = \omega\bigl(t-z/(\omega/k)\bigr)$. Le profil
+se translate donc sans déformation à la vitesse $\omega/k$, dans le sens des $z$ croissants (si $\omega > 0$ et
 $k > 0$).
 — **monochromatique** : une seule pulsation $\omega$ intervient; le champ est sinusoïdal du temps, de
 fréquence unique $\nu = \omega/2\pi$.
-— **polarisée rectilignement** : la direction de $E\vec$ est fixe, $\vec{e}_{x}$, en tout point et à tout instant; seule
+— **polarisée rectilignement** : la direction de $\vec{E}$ est fixe, $\vec{e}_{x}$, en tout point et à tout instant; seule
 son amplitude algébrique varie.
 
 **Commentaire du correcteur.** Le mot le plus mal associé est « progressive » : ce n'est pas le
@@ -296,64 +314,69 @@ seule variable $t-z/v$. Écrire $cos(\omega t)cos(kz)$ donnerait une onde plane,
 rectilignement — mais stationnaire.
 ### Q12
 
-**Stratégie.** Maxwell–Faraday donne $B\vec$ par intégration en temps du rotationnel de $E\vec$. On élimine
+**Stratégie.** Maxwell–Faraday donne $\vec{B}$ par intégration en temps du rotationnel de $\vec{E}$. On élimine
 la constante d'intégration en remarquant qu'un champ statique superposé n'appartient pas à l'onde.
 
-**Rédaction.** Avec $E\vec = E_{x}(z,t)\vec{e}_{x}$ et $E_{x} = E_{0} cos(\omega t - kz)$ :
+**Rédaction.** Avec $\vec{E} = E_{x}(z,t)\vec{e}_{x}$ et $E_{x} = E_{0} cos(\omega t - kz)$ :
 
-$-r\rightarrow otE\vec = \frac{\partial E_{x}}{\partial z} (\vec{e}_{z} \wedge \vec{e}_{x}) = E_{0}k sin(\omega t - kz)\vec{e}_{y}.$
+$rot\vec{E} = \frac{\partial E_{x}}{\partial z} (\vec{e}_{z} \wedge \vec{e}_{x}) = E_{0}k sin(\omega t - kz)\vec{e}_{y}.$
+$-\rightarrow$
 
 Maxwell–Faraday donne alors $\frac{\partial B\vec}{\partial t} = -E_{0}k sin(\omega t - kz)\vec{e}_{y}$, d'où par intégration en temps (la
 
 constante, champ statique, est nulle pour l'onde) :
 
-$B\vec(M,t) = \frac{E_{0}k}{\omega} cos(\omega t - kz)\vec{e}_{y}.$
+$\vec{B}(M,t) = \frac{E_{0}k}{\omega} cos(\omega t - kz)\vec{e}_{y}.$
 
 Le report de (1) dans l'équation de d'Alembert impose $k^{2} = \omega^{2}/c^{2}$, donc $\omega/k = c$ pour une onde
 progressive vers les $z > 0$ :
-$B\vec(M,t) = \frac{E_{0}}{c} cos(\omega t - kz)\vec{e}$
+$\vec{B}(M,t) = \frac{E_{0}}{c} cos(\omega t - kz)\vec{e}$
 $\frac{y}{\vec \vec}$
 
-La structure attendue est bien vérifiée : $(E,B,\vec{e}_{z})$ forme un trièdre direct ( $\vec{e}_{x} \wedge \vec{e}_{y} = \vec{e}_{z}$), $E\vec \perp B\vec$,
-tous deux transverses, et $\Vert B\vec\Vert = \Vert E\vec\Vert/c$. $\square$
+La structure attendue est bien vérifiée : $(E,B,\vec{e}_{z})$ forme un trièdre direct ( $\vec{e}_{x} \wedge \vec{e}_{y} = \vec{e}_{z}$), $\vec{E} \perp \vec{B}$,
+tous deux transverses, et $\Vert\vec{B}\Vert = \Vert\vec{E}\Vert/c$. $\square$
 
-**Commentaire du correcteur.** Le calcul du rotationnel d'un champ dirigé selon $\vec{e}_{x}$ et ne dépend(geaatrndnteoq-nfuoe$-$ u.d $\vec{e}e_{y}$) $z$, eset fleai«t s$-$ an»s cdoeoMrdaoxnwnéeells–F: a$-r\rightarrow o$ ra $t$ d $(f$ a $\vec{e}y^{x}$. $)$ L $=$ e c$-g$ o$-r$ n $a\rightarrow$ t $d$ r $f$ ôl $\wedge$ e $\vec{e}fi^{x}$ n.aDl peuaxr lpeiètgrieèsddree dsiigrnecet:e $\vec{e}s^{z}$ t $\wedge$ le $\vec{e}^{x}$ m $=$ eil $+$ leu $\vec{e}^{y}$ r
+**Commentaire du correcteur.** Le calcul du rotationnel d'un champ dirigé selon $\vec{e}_{x}$ et ne dépen-
+$-\rightarrow --\rightarrow$
+dant que de $z$ se fait sans coordonnées : $rot(f\vec{e}_{x}) = gradf \wedge\vec{e}_{x}$. Deux pièges de signe : $\vec{e}_{z} \wedge\vec{e}_{x} = +\vec{e}_{y}$
+(et non $-\vec{e}_{y}$), et le « $-$ » de Maxwell–Faraday. Le contrôle final par le trièdre direct est le meilleur
+garde-fou.
 
 ### Q13
 
-**Stratégie.** Application directe de la définition $\Pi\vec = \frac{E\vec \wedge B\vec}{\mu_{0}}$, puis $\langle cos^{2}\rangle = 1/2$.
+**Stratégie.** Application directe de la définition $\vec{\Pi} = \frac{E\vec \wedge B\vec}{\mu_{0}}$, puis $\langle cos^{2}\rangle = 1/2$.
 
 **Rédaction.**
-$\Pi\vec (M,t) = \frac{E\vec \wedge B\vec}{\mu_{0}} = \frac{1}{\mu_{0}} E_{0} cos(\omega t - kz) \frac{E_{0}}{c} cos(\omega t - kz)(\vec{e}_{x} \wedge \vec{e}_{y})$
+$\vec{\Pi}(M,t) = \frac{E\vec \wedge B\vec}{\mu_{0}} = \frac{1}{\mu_{0}} E_{0} cos(\omega t - kz) \frac{E_{0}}{c} cos(\omega t - kz)(\vec{e}_{x} \wedge \vec{e}_{y})$
 
 $2 2$
-$\Pi\vec (M,t) = \frac{E_{0}}{\mu_{0}c} cos (\omega t - kz)\vec{e}_{z}$
+$\vec{\Pi}(M,t) = \frac{E_{0}}{\mu_{0}c} cos (\omega t - kz)\vec{e}_{z}$
 
 Le vecteur de Poynting est dirigé selon $\vec{e}_{z}$ : l'énergie se propage bien dans le sens de propagation de
-l'onde, et $\Pi\vec \cdot \vec{e}_{z} \geq 0$ à tout instant.
+l'onde, et $\vec{\Pi} \cdot \vec{e}_{z} \geq 0$ à tout instant.
 
 La valeur moyenne temporelle de $cos^{2}$ sur une période vaut $1/2$, donc
 
 $2 2$
-$\langle\Pi\vec \rangle = \frac{E_{0}}{2\mu_{0}c} \vec{e}_{z} = \frac{\epsilon_{0}cE_{0}}{2} \vec{e}_{z}$
+$\langle\vec{\Pi}\rangle = \frac{E_{0}}{2\mu_{0}c} \vec{e}_{z} = \frac{\epsilon_{0}cE_{0}}{2} \vec{e}_{z}$
 
 $\sqrt{0 0}$
 (l'égalité des deux formes vient de $c = 1/ \mu \epsilon$ ).
 
 $x$
 
-$E\vec \Vert \vec{e}_{x}$
+$\vec{E} \Vert \vec{e}_{x}$
 
 $z$
-$B\vec \Vert \vec{e}_{y}$
+$\vec{B} \Vert \vec{e}_{y}$
 $y$
 
-$\Pi\vec = \frac{E\vec \wedge B\vec}{\mu_{0}} \Vert \vec{e}_{z}$
+$\vec{\Pi} = \frac{E\vec \wedge B\vec}{\mu_{0}} \Vert \vec{e}_{z}$
 
-**Figure 4** – Structure de l'onde plane progressive monochromatique polarisée rectilignement : $E\vec$
-selon $\vec{e}_{x}$, $B\vec$ selon $\vec{e}_{y}$, $\Pi\vec = E\vec \wedge B\vec/\mu_{0}$ selon $\vec{e}_{z}$. Le trièdre $(E\vec,B\vec,\vec{e}_{z})$ est direct et $\Vert B\vec\Vert = \Vert E\vec\Vert/c$.
+**Figure 4** – Structure de l'onde plane progressive monochromatique polarisée rectilignement : $\vec{E}$
+selon $\vec{e}_{x}$, $\vec{B}$ selon $\vec{e}_{y}$, $\vec{\Pi} = \vec{E} \wedge \vec{B}/\mu_{0}$ selon $\vec{e}_{z}$. Le trièdre $(\vec{E},\vec{B},\vec{e}_{z})$ est direct et $\Vert\vec{B}\Vert = \Vert\vec{E}\Vert/c$.
 
-**Commentaire du correcteur.** L'oubli du facteur $1/\mu_{0}$ dans la définition de $\Pi\vec$ est la faute la
+**Commentaire du correcteur.** L'oubli du facteur $1/\mu_{0}$ dans la définition de $\vec{\Pi}$ est la faute la
 plus coûteuse, car elle se propage ensuite dans tout bilan énergétique. Le contrôle d'homogénéité
 est immédiat : $[E] \cdot [B]/\mu_{0}$ s'exprime en W $\cdot m^{-2}$, ce qui est bien l'unité de la constante solaire $\Pi_{m,s}$
 utilisée juste après.
@@ -418,7 +441,8 @@ c'est le contrôle de cohérence de la question.
 
 $\sigma T_{S}^{4} 4\pi R_{T}^{2} = 0,70\Pi_{m,s} \pi R_{T}^{2} =\Rightarrow T_{S}^{4} = \frac{0,70\Pi_{m,s}}{4\sigma}.$
 
-$T_{S} = \bigl(\frac{0,70 \Pi_{m,s}}{4\sigma}\bigr)^{1/4}$
+$\bigl( \bigr)^{1/4}$
+$T_{S} = \frac{0,70 \Pi_{m,s}}{4\sigma}$
 
 $R_{T}$ s'élimine, comme attendu : la température d'équilibre d'une planète noire ne dépend que du flux
 reçu, pas de sa taille.
@@ -531,8 +555,8 @@ précise des trois variantes) :
 
 $\int_{a}^{b} f(x)dx \simeq h\sum_{k=0}^{n-1}f\bigl(a + \bigl(k + \frac{1}{2}\bigr)h\bigr).$
 
-Ldé'acpropîrtoexnim $1$ a$/$ t $n$ io $2$ npoeustr cde'attuetavnatriamnetiel.leEunrereqmuepl $n$ açaenstt lgaracnodns:tasnite $f$ peasrt ldeesecglamsesnet $\mathcal{C}j^{2}$ o,igln'earnrteu $\bigl($ r $x_{k}$ c$,$ o $f$ m $($ m $x_{k}$ i$)$ s $\bigr)$ e
-
+L'approximation est d'autant meilleure que $n$ est grand : si $f$ est de classe $\mathcal{C}^{2}$, l'erreur commise
+décroît en $1/n^{2}$ pour cette variante. En remplaçant la constante par le segment joignant $\bigl(x_{k},f(x_{k})\bigr)$
 à $\bigl(x_{k+1},f(x_{k+1})\bigr)$, on obtient la méthode des trapèzes, $\int_{a}^{b} f \simeq h\sum_{k=0}^{n-1} \frac{f(x_{k})+f(x_{k+1})}{2}$.
 
 En Python :
@@ -592,7 +616,8 @@ d'homogénéité, puis d'ordre de grandeur, l'aurait détecté.
 **Rédaction.** L'équation $P^{\prime} + P/H = 0$ est linéaire du premier ordre à coefficients constants; sa
 solution générale est $P(z) = K exp(-z/H)$. La condition au sol $P(0) = P_{atm}$ fixe $K = P_{atm}$ :
 
-$P(z) = P_{atm} exp\Bigl(-\frac{z}{H}\Bigr)$
+$P(z) = P_{atm} exp -\frac{z}{H}$
+$\Bigl( \Bigr)$
 
 $1 e_{-^{z/H},} H = 8 k_{m}$
 
@@ -627,7 +652,8 @@ $n_{v}(z) = \frac{1}{M_{air}} \cdot \frac{M_{air}P(z)}{RT_{0}} = \frac{P(z)}{RT_
 
 En reportant $P(z)$ obtenue en Q22 :
 
-$n_{v}(z) = \frac{P_{atm}}{RT_{0}} exp\Bigl(-\frac{z}{H}\Bigr)$
+$n_{v}(z) = \frac{P_{atm}}{RT_{0}} exp -\frac{z}{H}$
+$\Bigl( \Bigr)$
 
 ce qui est exactement l'expression (4). $\square$
 
@@ -695,12 +721,14 @@ La densité de quantité de matière vaut $n_{v}(z) = \mu(z)/M_{air} = P(z)/\big
 
 $n_{v}(z) = \frac{P_{atm}}{RT_{0}} (1 - \alpha z)^{\frac{1}{\alpha H}-1}$
 
-$(1 -$ C $\alpha$ o $z$ n$)t_{-}$ r $ô_{1}$ le $\rightarrow$. Q $1$ u:anond r $\alpha$ et $\rightarrow$ rou $0$ v(eabtmienoslp'ehxèprereisssoitohner(m4)ed),e $ln$ Q $\bigl[$ 2 $($ 3 $1$. $- \alpha z)^{1/(\alpha H)}\bigr] = \frac{1}{\alpha H} ln(1 - \alpha z) \sim -\frac{z}{H}$, et
+Contrôle. Quand $\alpha \rightarrow 0$ (atmosphère isotherme), $ln\bigl[(1 - \alpha z)^{1/(\alpha H)}\bigr] = \frac{1}{\alpha H} ln(1 - \alpha z) \sim -\frac{z}{H}$, et
+$(1 - \alpha z)^{-1} \rightarrow 1$ : on retrouve bien l'expression (4) de Q23.
 
 **Commentaire du correcteur.** Le piège central est d'écrire $n_{v} = P/(RT_{0})$ en oubliant que la
 température dépend maintenant de $z$ : c'est cet oubli qui fait disparaître l'exposant « $-1$ » du
 résultat. Deuxième piège : la primitive de $1/(1 - \alpha z)$ vaut $-\frac{1}{\alpha} ln(1 - \alpha z)$ et non $\frac{1}{\alpha} ln(1 - \alpha z)$; la
-ddéeruixv.ée intérieure vaut $-\alpha$. Le passage à la limite $\alpha \rightarrow 0$ est le contrôle le moins cher qui détecte les
+dérivée intérieure vaut $-\alpha$. Le passage à la limite $\alpha \rightarrow 0$ est le contrôle le moins cher qui détecte les
+deux.
 ### Q27
 
 **Rédaction.** La valeur $T_{S}^{\prime\prime} = 290$ K est à comparer à la température moyenne réellement observée,
@@ -728,13 +756,15 @@ visée, hypothèses physiques néanmoins grossières.
 **II.1 — Fonctionnement de la voiture thermique**
 
 **Remarque.** L'énoncé pose $\delta = V_{h}/V_{b}$ et annonce, dans le document 1, un rapport de compression
-$9$ db$,$ ei $5$ enl$:$ a $1$ udn:éecn'oceomstmindpaortenisocsni $V$ o $u^{h}$ nsq(u $V$ u $e_{h}$ lilee $\rightarrow$ sdte $V$ ls $e_{b}$)pg,orcianontndsfomvrmoolruétmms,eeensetttàc $V$ e $l^{b}$ alleldedepsucertsiiuptj,teiatovneetcdsu $\delta$ erc $=$ aycs $9$ lue$,$ i $5$.vCi $>$ eept $1$ ta.erLtcoaounptv.heansteio $1$ n, $\rightarrow$ inv $2$ eresset
+$9,5:1$ : c'est donc $V_{h}$ qui est le grand volume et $V_{b}$ le petit, avec $\delta = 9,5 > 1$. La phase $1 \rightarrow 2$ est
+bien une compression ( $V_{h} \rightarrow V_{b}$), conformément à la description du cycle. Cette convention, inverse
+de la dénomination usuelle des points morts, est celle du sujet et sera suivie partout.
 ### Q28
 
 **Rédaction.** Les seuls transferts thermiques du cycle ont lieu lors des deux transformations isochores; les deux autres sont adiabatiques.
 — **Source chaude** : les gaz de combustion du mélange air–essence, qui cèdent $Q_{c} = Q_{23}$ au système
-clohrasuddee.l'étape $2 \rightarrow 3$. Le système atteint alors $T_{3} = 1800$ K : c'est la température de la source
-
+lors de l'étape $2 \rightarrow 3$. Le système atteint alors $T_{3} = 1800$ K : c'est la température de la source
+chaude.
 — **Source froide** : l'atmosphère ambiante, vers laquelle est évacué $Q_{f} = Q_{41}$ à l'ouverture de la
 soupape ( $4 \rightarrow 1$), le mélange redescendant à la température ambiante $T_{1} = 300$ K.
 
@@ -750,18 +780,18 @@ $Q = \Delta U = C_{v}\Delta T$, et le signe suit celui de $\Delta T$. Pour $W$, 
 
 **Rédaction.** Sur une isochore, le travail des forces de pression est nul, donc $Q = \Delta U = C_{v} \Delta T$
 avec $C_{v} > 0$.
-— d $2$ e $\rightarrow$ la $3$ so: u $T$ rcpeascsheauddee $6$. $14$ K à $1800$ K, $\Delta T > 0$, donc $Q_{c} = Q_{23} > 0$ : le système reçoit de l'énergie
-
+— $2 \rightarrow 3$ : $T$ passe de $614$ K à $1800$ K, $\Delta T > 0$, donc $Q_{c} = Q_{23} > 0$ : le système reçoit de l'énergie
+de la source chaude.
 — $4 \rightarrow 1$ : $T$ passe de $879$ K à $300$ K, $\Delta T < 0$, donc $Q_{f} = Q_{41} < 0$ : le système cède de l'énergie
 à la source froide.
-— Sur un c $\propto$ ycl $($ e $T$, $\Delta-UT=)0=$, d $5$ o $7$ n $9$ c $W$ K, $+$ a $Q$ v $e_{c}$ c $+$ l $Qa_{f}$ m $=$ êm $0$ e, scooitn $W$ stan $=$ te$-C(Q_{c}$: $+\vert QQ_{f}\vert)$. $>$ O $\vert$ r $Q\vert Q\vert_{c}$, $\vert$ d $\propto$ on $($ c $T_{3}Q-T+_{2})Q= 1>1806$ eKt
+— Sur un cycle, $\Delta U = 0$, donc $W+Q_{c}+Q_{f} = 0$, soit $W = -(Q_{c}+Q_{f})$. Or $\vert Q_{c}\vert \propto (T_{3}-T_{2}) = 1186$ K
+$\propto (T_{4} - T_{1}) = 579$ K, avec la même constante $C_{v}$ : $\vert Q_{c}\vert > \vert Q_{f}\vert$, donc $Q_{c} + Q_{f} > 0$ et
 $\frac{et \vert Q_{f}\vert}{W < 0}$
-$4 1 v c f c f$
 : le système fournit du travail au rotor. C'est bien un moteur.
 
 **Commentaire du correcteur.** Justifier le signe de $W$ par « c'est un moteur, donc $W < 0$ »
-e $\vert Q$ st $\vert$ un $>$ ra $\vert Q$ ison $\vert$ nne'mesetnlticciitrecuqluaeirepa:rcc'eesqtulee claalcmulêmquei cdaopitacéittaébltihrelremciaqruaect $C$ ère imntoetrevuire.ntLadacnoms pleasradiesounx
-$c f v$
+est un raisonnement circulaire : c'est le calcul qui doit établir le caractère moteur. La comparaison
+$\vert Q_{c}\vert > \vert Q_{f}\vert$ n'est licite que parce que la même capacité thermique $C_{v}$ intervient dans les deux
 isochores — il faut le dire.
 
 ### Q30
@@ -772,8 +802,8 @@ $-\oint P dV$ établi en Q29.
 
 **Rédaction.** Les états $1$ et $4$ sont au volume $V_{h}$, les états $2$ et $3$ au volume $V_{b} < V_{h}$. Les adiabatiques
 réversibles suivent $PV^{\gamma} = cte$ : elles sont plus pentues que les isothermes, et celle qui passe par $3$ est
-daueu-dxesàsu $P$ s deectelslee squupieprpasosseenptar: e $1$ l.leLsens'eéntafepremsedn'tadamuciussnioenai $0$ re $\rightarrow$. $1$ et d'éjection $1 \rightarrow 0$ se font toutes
-$atm$
+au-dessus de celle qui passe par $1$. Les étapes d'admission $0 \rightarrow 1$ et d'éjection $1 \rightarrow 0$ se font toutes
+deux à $P_{atm}$ et se superposent : elles n'enferment aucune aire.
 Le travail reçu sur le cycle vaut $W = -\oint P dV$ . On a montré $W < 0$ (Q29), donc $\oint P dV > 0$ :
 le cycle est décrit dans le **sens horaire** dans le diagramme de Watt. C'est le sens de parcours
 caractéristique d'un cycle **moteur** ; l'aire enfermée représente le travail fourni par le gaz à l'extérieur
@@ -794,7 +824,9 @@ $P_{1} = P_{atm} \frac{1}{V_{b} V_{h}}$
 $V$ (en unités de $V_{b}$)
 
 **Figure 9** – Cycle de Beau de Rochas dans le diagramme de Watt, tracé pour $\gamma = 1,4$ et $\delta =$
-$V$ dh' $o^{h}$ ar$/$ da $V$ m $i^{b}$ rei $=$ s:sico $9$ yn$,5$ c/.léeDjemecutoitxoenuardp.iaarbcaotuiqruueesd(e $1$ ux $\rightarrow$ fo $2$ iseten $3$ s $\rightarrow$ ens $4$)o,pdpeousxésis(oeclhleorne'sen( $2$ fer $\rightarrow$ me $3$ aeutc $4$ un $\rightarrow$ e a $1$ i)r,e)e.tPl'aisrocbouarres
+$V_{h}/V_{b} = 9,5$. Deux adiabatiques ( $1 \rightarrow 2$ et $3 \rightarrow 4$), deux isochores ( $2 \rightarrow 3$ et $4 \rightarrow 1$), et l'isobare
+d'admission/éjection parcourue deux fois en sens opposés (elle n'enferme aucune aire). Parcours
+horaire : cycle moteur.
 
 **Commentaire du correcteur.** Trois erreurs de tracé usuelles : dessiner les adiabatiques comme
 des droites, les tracer moins pentues que des isothermes, et surtout parcourir le cycle dans le sens
@@ -824,8 +856,8 @@ en revanche garder $\gamma$ littéral tant que l'énoncé ne demande pas de vale
 expression en $\delta$ et $\gamma$.
 ### Q33
 
-**R** pr **é** e **d** m **a** ie **c** r **ti** p **o** r **n** in**.** cipLeadtorannnsefo $Q$ rma $=$ tio $\Delta$ n $U2 \rightarrow$ . $3$ Peosturisoucnhgoarez :plaerftaraitva(pilrdemesièforercleosiddeepJroeussleio),n $\Delta$ es $U$ t n $=$ ul $C$, do $\Delta$ n $T$ c l:e
-$23 2\rightarrow3 v$
+**Rédaction.** La transformation $2 \rightarrow 3$ est isochore : le travail des forces de pression est nul, donc le
+premier principe donne $Q_{23} = \Delta U_{2\rightarrow3}$. Pour un gaz parfait (première loi de Joule), $\Delta U = C_{v} \Delta T$ :
 
 $Q_{23} = C_{v} (T_{3} - T_{2}) = \frac{n_{e}R}{\gamma - 1} (T_{3} - T_{2})$
 
@@ -853,23 +885,26 @@ $\eta = \frac{-W}{Q_{23}} = \frac{Q_{23} + Q_{41}}{Q_{23}} = 1 + \frac{Q_{41}}{Q
 soit, après simplification de $C_{v}$ :
 $\eta = 1 - \frac{T_{4} - T_{1}}{T_{3} - T_{2}}$
 
-Oinnféraiebuireenà $0$ 1 $<$. $\eta < 1$ : $T_{4} > T_{1}$ et $T_{3} > T_{2}$ rendent la fraction positive, et $\vert Q_{41}\vert < Q_{23}$ (Q29) la rend
+On a bien $0 < \eta < 1$ : $T_{4} > T_{1}$ et $T_{3} > T_{2}$ rendent la fraction positive, et $\vert Q_{41}\vert < Q_{23}$ (Q29) la rend
+inférieure à 1.
 
 **Commentaire du correcteur.** Un rendement est par construction positif et sans dimension :
 écrire $\eta = W/Q_{23}$ (avec $W < 0$) donnerait un nombre négatif. Le signe « $-$ » devant $W$ n'est pas
 cosmétique, il traduit le fait qu'on rapporte le travail fourni à l'extérieur.
 ### Q36
 
-**R** c $V$ o **é** n) **d** s:t **a** a **c** n **t** t **io**: **n** la**.** loLiadedéLtaepnltaece $3 T\rightarrow V 4^{\gamma-}e^{1}$ st $=$ a $c$ d $t$ i $e$ absa'atpiqpuliequete.rEévnetrrseibl'léetaptou $3$ r(uvonlugmaze p $Va_{b}$ r)faeittld'éetactoe $4$ ffi(vcioelnutm $\gamma$ e
-
-$h$
-$T_{3}V_{b}^{\gamma-1} = T_{4}V_{h}^{\gamma-1} =\Rightarrow T_{4} = T_{3} \bigl(\frac{V_{b}}{V_{h}}\bigr)^{\gamma-1}$
+**Rédaction.** La détente $3 \rightarrow 4$ est adiabatique et réversible pour un gaz parfait de coefficient $\gamma$
+constant : la loi de Laplace $TV^{\gamma-1} = cte$ s'applique. Entre l'état $3$ (volume $V_{b}$) et l'état $4$ (volume
+$V_{h}$) :
+$\gamma_{-1} \gamma_{-1} \bigl( \bigr)^{\gamma-1}$
+$T_{3}V_{b} = T_{4}V_{h} =\Rightarrow T_{4} = T_{3} \frac{V_{b}}{V_{h}}$
 ### Q37
 
-**R** l'é **é** t **d** at **ac** $2$ **t** ( **i** v **o** o **n** l**.** umLea $V$ c)om: pression $1 \rightarrow 2$ est elle aussi adiabatique réversible, de l'état $1$ (volume $V_{h}$) à
-$b$
+**Rédaction.** La compression $1 \rightarrow 2$ est elle aussi adiabatique réversible, de l'état $1$ (volume $V_{h}$) à
+l'état $2$ (volume $V_{b}$) :
 
-$T_{1}V_{h}^{\gamma-1} = T_{2}V_{b}^{\gamma-1} =\Rightarrow T_{1} = T_{2} \bigl(\frac{V_{b}}{V_{h}}\bigr)^{\gamma-1}$
+$\gamma_{-1} \gamma_{-1} \bigl( \bigr)^{\gamma-1}$
+$T_{1}V_{h} = T_{2}V_{b} =\Rightarrow T_{1} = T_{2} \frac{V_{b}}{V_{h}}$
 
 **Commentaire du correcteur.** La loi de Laplace n'est valable que pour une transformation adiabatique et réversible d'un gaz parfait à $\gamma$ constant : les trois hypothèses doivent être citées, elles sont
 toutes les trois données par l'énoncé. C'est le genre de vérification que l'on ne peut pas se permettre
@@ -930,7 +965,7 @@ un $\eta_{c}$ inférieur à $\eta$, ce qui violerait le second principe — le c
 ### Q40
 
 $2 \vec$
-**Rédaction.** La relation (7) donne $\Vert f\vec\Vert = \kappa v_{0}$, donc $\kappa = \frac{\Vert f\Vert}{v^{2}}$. En unités de base du Système
+**Rédaction.** La relation (7) donne $\Vert\vec{f}\Vert = \kappa v_{0}$, donc $\kappa = \frac{\Vert f\Vert}{v^{2}}$. En unités de base du Système
 
 $-2 0 2 -2$
 International, une force s'exprime en kg $\cdot$ m $\cdot$ s et une vitesse au carré en m $\cdot$ s :
@@ -948,20 +983,21 @@ kg, m et s.
 **Stratégie.** Mouvement rectiligne uniforme $\Rightarrow$ accélération nulle $\Rightarrow$ somme des forces nulle (principe fondamental de la dynamique appliqué à la voiture, dans le référentiel terrestre supposé galiléen).
 
 **Rédaction.** Le système est la voiture, de masse $m$, dans le référentiel terrestre supposé galiléen.
-Les forces extérieures sont : le poids $m\vec{g}$, la réaction normale du sol $N\vec$ , la force de propulsion $F\vec_{p}$ et
-la traînée $f\vec = -\kappa v_{0}\vec{v}_{0} = -\kappa v_{0}^{2}\vec{e}_{x}$.
+Les forces extérieures sont : le poids $m\vec{g}$, la réaction normale du sol $\vec{N}$, la force de propulsion $\vec{F}_{p}$ et
+la traînée $\vec{f} = -\kappa v_{0}\vec{v}_{0} = -\kappa v_{0}^{2}\vec{e}_{x}$.
 
-Le mouvement étant rectiligne uniforme, $\vec{a} = \vec0$, et le PFD donne $m\vec{g} + N\vec + F\vec_{p} + f\vec = \vec0$. La
-projection sur la verticale donne $N\vec = -m\vec{g}$ ; la projection sur $\vec{e}_{x}$ donne
+Le mouvement étant rectiligne uniforme, $\vec{a} = \vec{0}$, et le PFD donne $m\vec{g} + \vec{N} + \vec{F}_{p} + \vec{f} = \vec{0}$. La
+projection sur la verticale donne $\vec{N} = -m\vec{g}$ ; la projection sur $\vec{e}_{x}$ donne
 
-$F\vec_{p} = -f\vec = \kappa v_{0}^{2}\vec{e}_{x}$
+$\vec{F}_{p} = -\vec{f} = \kappa v_{0}^{2}\vec{e}_{x}$
 
 La force de propulsion est dirigée dans le sens du mouvement et compense exactement la traînée.
 
-$N\vec$
+$\vec{N}$
 $\vec{v}_{0} = v_{0}\vec{e}_{x}$
 $\vec{e}_{x}$
-$f\vec = -\kappa v_{0}^{2}\vec{e}_{x} G F\vec_{p} = \kappa v_{0}^{2}\vec{e}_{x}$
+$2 G 2$
+$\vec{f} = -\kappa v_{0}\vec{e}_{x} \vec{F}p = \kappa v_{0}\vec{e}x$
 
 $m\vec{g}$
 
@@ -970,13 +1006,13 @@ nulle, la propulsion compense exactement la traînée quadratique.
 
 **Commentaire du correcteur.** Il faut définir le système, le référentiel et le caractère galiléen
 avant d'écrire le PFD — trois mots qui ne coûtent rien et sans lesquels l'écriture n'a pas de statut.
-Autre point : $f\vec = -\kappa v_{0}\vec{v}_{0}$ vaut bien $-\kappa v_{0}^{2}\vec{e}_{x}$ ici parce que $\vec{v}_{0} = v_{0}\vec{e}_{x}$ avec $v_{0} > 0$.
+Autre point : $\vec{f} = -\kappa v_{0}\vec{v}_{0}$ vaut bien $-\kappa v_{0}^{2}\vec{e}_{x}$ ici parce que $\vec{v}_{0} = v_{0}\vec{e}_{x}$ avec $v_{0} > 0$.
 ### Q42
 
 **Rédaction.** La puissance de la force de propulsion, seule force motrice (le poids et la réaction
 normale ne travaillent pas, leur direction étant orthogonale à $\vec{v}_{0}$), vaut
 
-$\mathcal{P} = F\vec_{p} \cdot \vec{v}_{0} = \kappa v_{0}^{2}\vec{e}_{x} \cdot v_{0}\vec{e}_{x},$ soit $\mathcal{P} = \kappa v_{0}^{3}$
+$\mathcal{P} = \vec{F}_{p} \cdot \vec{v}_{0} = \kappa v_{0}^{2}\vec{e}_{x} \cdot v_{0}\vec{e}_{x},$ soit $\mathcal{P} = \kappa v_{0}^{3}$
 
 La dépendance en $v_{0}^{3}$ (et non en $v_{0}^{2}$) explique qu'une augmentation modeste de vitesse coûte très cher
 en consommation : passer de $90$ à $130$ km $\cdot h^{-1}$ multiplie la puissance de traînée par $(130/90)^{3} \approx 3,0$.
@@ -1122,8 +1158,8 @@ convention : $Q$ reçu par le milieu réactionnel est négatif; annoncer « $+5,
 s'agit de l'énergie cédée est une source de confusion.
 ### Q48
 
-**S** $10$ **t** $0$ **ra** k **t** m **ég** $\rightarrow$ **ie.** chaClehuarîn $Q$ e éàneforguértniiqruaeuccoymcplel,ètveia: $\eta$ pu $\rightarrow$ issqaunacnetmitéécdaenmiqauteièàrefodu'roncitran $\rightarrow$ e,évniear $\Delta$ gie $Hm_{\circ}$ éc $\rightarrow$ anqiquuaentsiutér
-$c r$
+**Stratégie.** Chaîne énergétique complète : puissance mécanique à fournir $\rightarrow$ énergie mécanique sur
+$100$ km $\rightarrow$ chaleur $Q_{c}$ à fournir au cycle, via $\eta \rightarrow$ quantité de matière d'octane, via $\Delta_{r}H^{\circ} \rightarrow$ quantité
 de matière puis masse de C $O_{2}$, via la stœchiométrie de Q45.
 
 **Rédaction.** À $v_{0} = 100$ km $\cdot h^{-1}$, parcourir $100$ km demande une durée $\Delta t = 1$ h $= 3600$ s. La
@@ -1194,20 +1230,26 @@ d'une courbe fermée orientée $\mathcal{C}$ est égale à $\mu_{0}$ fois l'inte
 
 densité de courant à travers une surface $\Sigma$ quelconque s'appuyant sur $\mathcal{C}$ et orientée en accord avec
 elle :
-$\oint_{\mathcal{C}} B\vec \cdot -\rightarrow d\ell = \mu_{0} I_{enlac}, I_{enlac} = \int_{\Sigma}\int \vec{\jmath}\cdot -d\rightarrow S.$
+$\oint_{\mathcal{C}} -\rightarrow -\rightarrow$
+$\vec{B} \cdot d\ell = \mu_{0} I_{enlac}, I_{enlac} = \int_{\Sigma}\int \vec{\jmath}\cdot dS.$
 
-**Démonstration.** En régime stationnaire, $\partial E\vec/\partial t = \vec0$, donc l'équation de Maxwell–Ampère se
-réduit à $-r\rightarrow otB\vec = \mu_{0}\vec{\jmath.}$ On prend le flux des deux membres à travers $\Sigma$ :
+**Démonstration.** En régime stationnaire, $\partial\vec{E}/\partial t = \vec{0}$, donc l'équation de Maxwell–Ampère se
+$-\rightarrow$
+réduit à $rot\vec{B} = \mu_{0}\vec{\jmath.}$ On prend le flux des deux membres à travers $\Sigma$ :
 
-$\int_{\Sigma}\int -r\rightarrow otB\vec \cdot -d\rightarrow S = \mu_{0} \int_{\Sigma}\int \vec{\jmath}\cdot -d\rightarrow S = \mu_{0}I_{enlac}.$
+$-\rightarrow -\rightarrow -\rightarrow$
+$\int_{\Sigma}\int rot\vec{B} \cdot dS = \mu_{0} \int_{\Sigma}\int \vec{\jmath}\cdot dS = \mu_{0}I_{enlac}.$
 
 Le théorème de Stokes, rappelé dans le formulaire, transforme le membre de gauche en la circulation
-de $B\vec$ sur le contour $\mathcal{C}$ sur lequel $\Sigma$ s'appuie :
+de $\vec{B}$ sur le contour $\mathcal{C}$ sur lequel $\Sigma$ s'appuie :
 
-$\int_{\Sigma}\int -r\rightarrow otB\vec \cdot -d\rightarrow S = \oint_{\mathcal{C}} B\vec \cdot -\rightarrow d\ell.$
+$-\rightarrow -\rightarrow \oint_{\mathcal{C}} -\rightarrow$
+$\int_{\Sigma}\int rot\vec{B} \cdot dS = \vec{B} \cdot d\ell.$
 
 D'où le théorème d'Ampère. $\square$
-donRc edmealarqcuoen.sLeervraétsiuonltadtenlea dchéparegnedepnarsédgiumcehsotiaxtidoenn $\Sigma$ ai:rec,'e $d$ st $iv$ u $\vec{\jmath}$ n $=$ e c $0$ o.nséquence de $div(-r\rightarrow otB\vec) = 0$,
+$-\rightarrow$
+Remarque. Le résultat ne dépend pas du choix de $\Sigma$ : c'est une conséquence de $div(rot\vec{B}) = 0$,
+donc de la conservation de la charge en régime stationnaire, $div\vec{\jmath} = 0$.
 
 **Commentaire du correcteur.** L'hypothèse « régime stationnaire » est ce qui autorise à supprimer le courant de déplacement : sans elle, le théorème d'Ampère est faux (c'est le théorème
 d'Ampère–Maxwell qu'il faudrait écrire). L'orientation « en accord » de $\mathcal{C}$ et $\Sigma$ (règle du tirebouchon) doit être mentionnée, sinon $I_{enlac}$ n'a pas de signe défini.
@@ -1216,22 +1258,24 @@ d'Ampère–Maxwell qu'il faudrait écrire). L'orientation « en accord » de $\
 **Stratégie.** Symétries et invariances pour réduire la forme du champ, puis contour d'Ampère rectangulaire à cheval sur la nappe de courant, en utilisant la nullité du champ à l'extérieur.
 
 **Rédaction. Symétries et invariances.** La distribution de courant du solénoïde infini est invariante par toute translation le long de $(Ox)$ et par toute rotation autour de $(Ox)$ : en coordonnées
-cylindriques d'axe $(Ox)$, $B\vec$ ne dépend donc que de la distance $r$ à l'axe. De plus, tout plan per-
+cylindriques d'axe $(Ox)$, $\vec{B}$ ne dépend donc que de la distance $r$ à l'axe. De plus, tout plan per-
 pendiculaire à $(Ox)$ est plan de symétrie de la distribution de courants; le champ magnétique,
 pseudo-vecteur, est donc orthogonal à ce plan en chacun de ses points, c'est-à-dire dirigé selon $\vec{e}_{x}$.
 Finalement
-$B\vec_{S}(M) = B(r)\vec{e}_{x}.$
+$\vec{B}_{S}(M) = B(r)\vec{e}_{x}.$
 
 **Contour d'Ampère.** On choisit le rectangle $ABCD$ de la figure ci-dessous : $AB$ est parallèle
 à $(Ox)$, de longueur $\ell$, situé à l'intérieur (à la distance $r < R$ de l'axe); $CD$ lui est parallèle et situé
 à l'extérieur; $BC$ et $DA$ sont radiaux. On l'oriente de sorte que $AB$ soit parcouru dans le sens de
 $+\vec{e}_{x}$.
-— sur $CD$ (extérieur), $B\vec = \vec0$ par hypothèse : contribution nulle;
-— sur $BC$ et $DA$, $-\rightarrow d-\rightarrow\ell$ est radial donc orthogonal à $B\vec \Vert \vec{e}_{x}$ : contributions nulles;
+— sur $CD$ (extérieur), $\vec{B} = \vec{0}$ par hypothèse : contribution nulle;
+$-\rightarrow$
+— sur $BC$ et $DA$, $d\ell$ est radial donc orthogonal à $\vec{B} \Vert \vec{e}_{x}$ : contributions nulles;
+— sur $AB$ : $\int_{A}^{B} \vec{B} \cdot d\ell = B(r)\ell$.
+$-\rightarrow$
 
-— sur $AB$ : $\int_{A}^{B} B\vec \cdot d\ell = B(r)\ell$.
-
-Donc $\oint B\vec \cdot -\rightarrow d\ell = B(r)\ell$.
+$-\rightarrow$
+Donc $\oint \vec{B} \cdot d\ell = B(r)\ell$.
 
 **Courant enlacé.** La portion de solénoïde de longueur $\ell$ contient $n\ell$ spires, chacune parcourue
 par $I_{s}$. La figure 5 montre que le courant $i_{s}$ sort du plan de coupe du côté $z > 0$ et y entre du côté
@@ -1239,12 +1283,12 @@ $z < 0$ : le moment magnétique équivalent du solénoïde est donc dirigé selo
 
 choisie pour le contour, l'intensité enlacée algébrique vaut $I_{enlac} = -n\ell I_{s}$. Le théorème d'Ampère
 donne alors
-$B(r)\ell = -\mu_{0} n\ell I_{s} =\Rightarrow B\vec_{S}(M) = -\mu_{0} nI_{s}\vec{e}_{x}$
+$B(r)\ell = -\mu_{0} n\ell I_{s} =\Rightarrow \vec{B}_{S}(M) = -\mu_{0} nI_{s}\vec{e}_{x}$
 
 Le champ est uniforme à l'intérieur (il ne dépend pas de $r$), ce qui est essentiel pour la suite : le
 rotor, de rayon $a$, y baigne dans un champ homogène. $\square$
 
-$B\vec = \vec0$ à l'extérieur
+$\vec{B} = \vec{0}$ à l'extérieur
 $D C$
 
 $\otimes is$
@@ -1259,7 +1303,7 @@ $z$
 
 **Figure 12** – Coupe du solénoïde par le plan $(xOz)$ et contour d'Ampère $ABCD$. Seul le côté $AB$,
 intérieur et parallèle à l'axe, contribue à la circulation. Le sens du bobinage lu sur la figure 5 impose
-$B\vec_{S}$ selon $-\vec{e}_{x}$.
+$\vec{B}_{S}$ selon $-\vec{e}_{x}$.
 
 **Commentaire du correcteur.** Il faut vraiment annuler les trois autres côtés, chacun pour sa
 raison propre (champ nul dehors, orthogonalité sur les côtés radiaux) : c'est là qu'est le travail.
@@ -1282,7 +1326,7 @@ qui est exactement la direction repérée par $\theta$ sur la figure. D'où
 $\vec{m} = I_{r} \pi a^{2} \bigl(cos\theta\vec{e}_{x} - sin\theta\vec{e}_{z}\bigr)$
 
 Contrôle : pour $\theta = 0$, la spire est dans le plan $(yOz)$ et $\vec{m} = I_{r}\pi a^{2}\vec{e}_{x}$, dirigé selon l'axe du
-solénoïde — position d'alignement (au signe près) avec $B\vec_{S}$, donc de couple nul, ce que confirmera
+solénoïde — position d'alignement (au signe près) avec $\vec{B}_{S}$, donc de couple nul, ce que confirmera
 Q54.
 
 $v_{ue} s_{elon} +_{\vec{e}y,} \vec{m}$
@@ -1294,13 +1338,13 @@ $\frac{O}{y} x$
 
 $ir$ entrant
 
-$B\vec_{S}(t) = -\mu0nis(t)\vec{e}x$
+$\vec{B}_{S}(t) = -\mu0nis(t)\vec{e}x$
 
 $z$
 
 **Figure 13** – Géométrie du rotor dans le plan $(xOz)$ : trace de la spire (tirets), moment magnétique
-$\vec{m}$ porté par la normale repérée par $\theta$ depuis $\vec{e}_{x}$, et champ statorique $B\vec_{S}$ colinéaire à $-\vec{e}_{x}$. Le couple
-$\vec\Gamma = \vec{m} \wedge B\vec_{S}$ est porté par $\vec{e}_{y}$, axe de rotation.
+$\vec{m}$ porté par la normale repérée par $\theta$ depuis $\vec{e}_{x}$, et champ statorique $\vec{B}_{S}$ colinéaire à $-\vec{e}_{x}$. Le couple
+$\vec{\Gamma} = \vec{m} \wedge \vec{B}_{S}$ est porté par $\vec{e}_{y}$, axe de rotation.
 
 **Commentaire du correcteur.** L'erreur la plus fréquente est d'écrire $\vec{m}$ dans le plan de la spire
 au lieu de sa normale. La seconde est d'oublier de lire la figure pour orienter $\vec{n}$ : les deux normales
@@ -1313,21 +1357,21 @@ constante. En intégrant $\dot{\theta} = \omega_{s}$ et en notant $\theta_{0} = 
 $\theta(t) = \omega_{s} t + \theta_{0}$
 ### Q54
 
-**Stratégie.** Reporter $\vec{m}(t)$ (Q52, avec $\theta(t)$ de Q53) et $B\vec_{S}(t)$ (Q51 avec $i_{s}(t) = I_{s} cos\omega t$) dans la
+**Stratégie.** Reporter $\vec{m}(t)$ (Q52, avec $\theta(t)$ de Q53) et $\vec{B}_{S}(t)$ (Q51 avec $i_{s}(t) = I_{s} cos\omega t$) dans la
 formule (8). Le produit vectoriel se réduit à un seul terme, celui en $\vec{e}_{z} \wedge \vec{e}_{x} = \vec{e}_{y}$.
 
-**Rédaction.** L'énoncé autorise à remplacer $I_{s}$ par $i_{s}(t)$ dans (9), donc $B\vec_{S}(t) = -\mu_{0}nI_{s} cos(\omega t)\vec{e}_{x}$.
+**Rédaction.** L'énoncé autorise à remplacer $I_{s}$ par $i_{s}(t)$ dans (9), donc $\vec{B}_{S}(t) = -\mu_{0}nI_{s} cos(\omega t)\vec{e}_{x}$.
 Le champ étant uniforme sur toute la spire (Q51), la formule (8) s'applique :
 
-$\vec\Gamma = \vec{m} \wedge B\vec_{S} = I_{r}\pi a^{2}\bigl(cos\theta\vec{e}_{x} - sin\theta\vec{e}_{z}\bigr) \wedge \bigl( - \mu_{0}nI_{s} cos(\omega t)\vec{e}_{x}\bigr).$
+$\vec{\Gamma} = \vec{m} \wedge \vec{B}_{S} = I_{r}\pi a^{2}\bigl(cos\theta\vec{e}_{x} - sin\theta\vec{e}_{z}\bigr) \wedge \bigl( - \mu_{0}nI_{s} cos(\omega t)\vec{e}_{x}\bigr).$
 
-Or $\vec{e}_{x} \wedge \vec{e}_{x} = \vec0$ et $\vec{e}_{z} \wedge \vec{e}_{x} = \vec{e}_{y}$, donc
+Or $\vec{e}_{x} \wedge \vec{e}_{x} = \vec{0}$ et $\vec{e}_{z} \wedge \vec{e}_{x} = \vec{e}_{y}$, donc
 
-$\vec\Gamma = -\mu_{0}nI_{s}I_{r}\pi a^{2} cos(\omega t) \times \bigl( - sin\theta\bigr)\vec{e}_{y} = \mu_{0}nI_{s}I_{r}\pi a^{2} cos(\omega t)sin\theta\vec{e}_{y}.$
+$\vec{\Gamma} = -\mu_{0}nI_{s}I_{r}\pi a^{2} cos(\omega t) \times \bigl( - sin\theta\bigr)\vec{e}_{y} = \mu_{0}nI_{s}I_{r}\pi a^{2} cos(\omega t)sin\theta\vec{e}_{y}.$
 
 Avec $\theta(t) = \omega_{s}t + \theta_{0}$ :
 
-$\vec\Gamma(t) = \mu_{0} nI_{s} I_{r} \pi a^{2} cos(\omega t) sin(\omega_{s}t + \theta_{0}) \vec{e}_{y}$
+$\vec{\Gamma}(t) = \mu_{0} nI_{s} I_{r} \pi a^{2} cos(\omega t) sin(\omega_{s}t + \theta_{0}) \vec{e}_{y}$
 
 Le couple est bien porté par $\vec{e}_{y}$, l'axe de rotation : c'est cohérent, seule cette composante peut mettre
 le rotor en mouvement.
@@ -1351,7 +1395,7 @@ Si $\omega /= \omega_{s}$, les deux fonctions du membre de droite sont des sinus
 et $\omega - \omega_{s} /= 0$ : chacune est périodique de moyenne nulle sur sa période, donc de valeur moyenne
 temporelle nulle. Par linéarité de la moyenne,
 
-$\omega /= \omega_{s} =\Rightarrow \langle\vec\Gamma\rangle = \vec0$
+$\omega /= \omega_{s} =\Rightarrow \langle\vec{\Gamma}\rangle = \vec{0}$
 
 $\square$
 
@@ -1368,15 +1412,16 @@ annule aussi $\omega+\omega_{s}$ ; la conclusion est la même à ceci près qu'i
 ### Q56
 
 **Stratégie.** La puissance d'un couple appliqué à un solide en rotation autour d'un axe fixe est
-$\mathcal{P} = \vec\Gamma \cdot \Omega\vec$ , avec $\Omega\vec = \omega_{s}\vec{e}_{y}$. On réutilise la linéarisation de Q55 dans le cas $\omega = \omega_{s}$.
+$\mathcal{P} = \vec{\Gamma} \cdot \vec{\Omega}$, avec $\vec{\Omega} = \omega_{s}\vec{e}_{y}$. On réutilise la linéarisation de Q55 dans le cas $\omega = \omega_{s}$.
 
-**Rédaction.** Le rotor tourne autour de $(Oy)$ à $\omega_{s}$, donc $\Omega\vec = \omega_{s}\vec{e}_{y}$ et
+**Rédaction.** Le rotor tourne autour de $(Oy)$ à $\omega_{s}$, donc $\vec{\Omega} = \omega_{s}\vec{e}_{y}$ et
 
-$\mathcal{P}_{L}(t) = \vec\Gamma \cdot \Omega\vec = \mu_{0} nI_{s}I_{r}\pi a^{2} \omega_{s} cos(\omega_{s}t)sin(\omega_{s}t + \theta_{0}).$
+$\mathcal{P}_{L}(t) = \vec{\Gamma} \cdot \vec{\Omega} = \mu_{0} nI_{s}I_{r}\pi a^{2} \omega_{s} cos(\omega_{s}t)sin(\omega_{s}t + \theta_{0}).$
 
 La linéarisation de Q55 avec $\omega = \omega_{s}$ donne
 
-$cos(\omega_{s}t)sin(\omega_{s}t + \theta_{0}) = \frac{1}{2}\Bigl[sin(2\omega_{s}t + \theta_{0}) - sin(-\theta_{0})\Bigr] = \frac{1}{2} sin(2\omega_{s}t + \theta_{0}) + \frac{1}{2} sin\theta_{0}.$
+$cos(\omega_{s}t)sin(\omega_{s}t + \theta_{0}) = \frac{1}{2} sin(2\omega_{s}t + \theta_{0}) - sin(-\theta_{0}) = \frac{1}{2} sin(2\omega_{s}t + \theta_{0}) + \frac{1}{2} sin\theta_{0}.$
+$\Bigl[ \Bigr]$
 
 Le premier terme est une sinusoïde de pulsation $2\omega_{s} /= 0$, de moyenne nulle; le second est constant.
 Donc
@@ -1396,7 +1441,7 @@ exactement (11), signe « $-$ » compris. Aucune des deux conventions n'est phys
 elles décrivent la même machine, l'angle $\theta_{0}$ étant simplement changé en $-\theta_{0}$. Pour rester cohérent
 avec la suite du sujet, c'est la relation (11) telle qu'elle est imprimée qui sera utilisée en Q57.
 
-**Commentaire du correcteur.** Le point de méthode est $\mathcal{P} = \vec\Gamma\cdot\Omega\vec$ : la puissance d'un couple n'est
+**Commentaire du correcteur.** Le point de méthode est $\mathcal{P} = \vec{\Gamma}\cdot\vec{\Omega}$ : la puissance d'un couple n'est
 pas $\Gamma\times$ vitesse linéaire, et le produit scalaire ne retient que la composante du couple sur l'axe. Piège
 de calcul : $-sin(-\theta_{0}) = +sin\theta_{0}$ ; une erreur de signe ici change la nature de la machine, moteur ou
 génératrice.
@@ -1513,7 +1558,8 @@ définition invariante, puis seulement ensuite discuter des signes.
 
 **Rédaction.** L'équation de fonctionnement en décharge s'obtient en additionnant les deux demiéquations, chacune à un électron, de sorte que les électrons et les ions L $i^{+}$ se simplifient :
 
-$Li^{+} + e^{-} + CLoiOC_{2}^{6}\left(ss\right) == LLii^{+}Co+OC_{2}(^{6}s()s) + e^{-}$
+$LiC_{6}\left(s\right) = Li^{+} + C_{6}(s) + e^{-}$
+$Li^{+} + e^{-} + CoO_{2} s = LiCoO_{2}(s)$
 
 $LiC_{6}(s) + CoO_{2}(s) -\rightarrow C_{6}(s) + LiCoO_{2}(s)$
 
@@ -1548,9 +1594,11 @@ fonctionnement en pile, c'est le sens spontané.
 **Rédaction.** La formule de Nernst, appliquée à chaque couple à $T = 298$ K, les solides étant purs
 (activité $1$) :
 
-couple L $i^{+}/$ Li $C_{6} ($ 1 électron$) : E_{1} = E_{1}^{\circ} + \frac{RT}{\mathcal{F}} ln\bigl(\frac{[Li^{+}]}{c^{\circ}}\bigr) = E_{1}^{\circ} + 0,06 log\bigl(\frac{[Li^{+}]}{c^{\circ}}\bigr), E_{1}^{\circ} = -3,05 V,$
+couple Li $/$ Li $C_{6} ($ 1 électron$) : E_{1} = E_{1} + \frac{RT}{\mathcal{F}} ln \frac{[Li^{+}]}{c^{\circ}} = E_{1} + 0,06 log \frac{[Li^{+}]}{c^{\circ}} , E_{1} = -3,05 V,$
+$+ \circ \bigl( \bigr) \circ \bigl( \bigr) \circ$
 
-couple Co $O_{2}/$ LiCo $O_{2} ($ 1 électron$) : E_{2} = E_{2}^{\circ} + \frac{RT}{\mathcal{F}} ln\bigl(\frac{[Li^{+}]}{c^{\circ}}\bigr) = E_{2}^{\circ} + 0,06 log\bigl(\frac{[Li^{+}]}{c^{\circ}}\bigr), E_{2}^{\circ} = 0,65 V.$
+couple Co $O_{2}/$ LiCo $O_{2} ($ 1 électron$) : E_{2} = E_{2} + \frac{RT}{\mathcal{F}} ln \frac{[Li^{+}]}{c^{\circ}} = E_{2} + 0,06 log \frac{[Li^{+}]}{c^{\circ}} , E_{2} = 0,65 V.$
+$\circ \bigl( \bigr) \circ \bigl( \bigr) \circ$
 
 Les deux potentiels comportent le même terme de Nernst, puisque les deux demi-équations échangent
 un électron et font intervenir le même ion L $i^{+}$, à la même activité dans la cellule. C'est cette
@@ -1564,7 +1612,8 @@ couples — le préfacteur $0,06/n$ vaudrait $0,03$ pour deux électrons.
 **Rédaction.** La tension à vide d'une cellule est la différence des potentiels des deux électrodes,
 celui de la cathode (pôle $+$) moins celui de l'anode (pôle $-$) :
 
-$U = E_{2} - E_{1} = \bigl(E_{2}^{\circ} - E_{1}^{\circ}\bigr) + \Bigl[0,06log\Bigl(\frac{[Li^{+}]}{c^{\circ}}\Bigr) - 0,06log\Bigl(\frac{[Li^{+}]}{c^{\circ}}\Bigr)\Bigr] = E_{2}^{\circ} - E_{1}^{\circ}.$
+$U = E_{2} - E_{1} = E_{2} - E_{1} + 0,06log \frac{[Li^{+}]}{c^{\circ}} - 0,06log \frac{[Li^{+}]}{c^{\circ}} = E_{2} - E_{1}.$
+$\bigl( \circ \circ\bigr) \Bigl[ \Bigl( \Bigr) \Bigl( \Bigr)\Bigr] \circ \circ$
 
 $\{ =\}\{_{0} \}$
 

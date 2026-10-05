@@ -54,9 +54,9 @@ $3 \cdot 10^{-3}/24 \approx 1,3 \cdot 10^{-4}$) :
 $\frac{P_{moy}}{N} = \frac{E}{N \Delta t} \approx \frac{49,6 \cdot 10^{12} \times 1,3 \cdot 10^{-4}}{4,0 \cdot 10^{7}} W \approx 1,4 \cdot 10^{2} W$ par client $.$
 
 **Commentaire du correcteur.** Le piège classique d'une question d'ordre de grandeur est de
-ecpneenrWtdariehneupnudeiespwduaiivtstisssaenprcaperadcrleiuednnitex,dsduearlnéitsecleaonmchomenuevrelerass,iposunaisnTssaWnrechpea $\rightarrow$ mssoeWyrepnhan $\rightarrow$ reldeW'susne:ecmoanmiedpuexos.uvlLeaeu—trécsuounnltvoaertrd,triurenlde'éenpgeerrtagintiee-
-
-deur qu'il faut savoir commenter (l'hydroélectricité ne couvre qu'une fraction de la consommation
+perdre une puissance de dix dans la conversion TWh $\rightarrow$ Wh $\rightarrow$ W : mieux vaut convertir l'énergie
+en Wh puis diviser par une durée en heures, sans repasser par les secondes. Le résultat, une petite
+centaine de watts par client, se lit comme la puissance moyenne d'une ampoule — un ordre de grandeur qu'il faut savoir commenter (l'hydroélectricité ne couvre qu'une fraction de la consommation
 électrique par foyer, le reste venant des autres moyens de production).
 ## Partie I – Convertir l'énergie hydraulique en énergie électrique
 
@@ -70,37 +70,37 @@ régime stationnaire ») au champ de gravitation, en identifiant la correspondan
 interactions en $1/r^{2}$.
 
 **Rédaction.** Force électrostatique exercée par $q_{2}$ sur $q_{1}$, distants de $r$, dans le vide :
-$F\vec_{2\rightarrow1} = \frac{q_{1}q_{2}}{4\pi\epsilon_{0}r^{2}} \vec{u}_{21},$
+$\vec{F}_{2\rightarrow1} = \frac{q_{1}q_{2}}{4\pi\epsilon_{0}r^{2}} \vec{u}_{21},$
 
 où $\vec{u}_{21}$ est le vecteur unitaire dirigé de $2$ vers $1$. Force gravitationnelle exercée par $m_{2}$ sur $m_{1}$ (loi de
 Newton) :
-$F\vec_{2\rightarrow1} = -\frac{\mathcal{G} m_{1}m_{2}}{r^{2}} \vec{u}_{21}.$
+$\vec{F}_{2\rightarrow1} = -\frac{\mathcal{G} m_{1}m_{2}}{r^{2}} \vec{u}_{21}.$
 
 Les deux lois ont la même structure en $1/r^{2} \vec{u}_{21}$ ; l'analogie formelle s'obtient par la correspondance
 
 $q \leftarrow\rightarrow m, \frac{1}{4\pi\epsilon_{0}} \leftarrow\rightarrow -\mathcal{G},$ soit $\frac{1}{\epsilon_{0}} \leftarrow\rightarrow -4\pi\mathcal{G}.$
 
-Le théorème de Gauss électrostatique s'écrit $\int_{\Sigma}\int E\vec \cdot dS\vec = \frac{Q_{int}}{\epsilon_{0}}$ pour toute surface fermée $\Sigma$. Par
+Le théorème de Gauss électrostatique s'écrit $\int_{\Sigma}\int \vec{E} \cdot d\vec{S} = \frac{Q_{int}}{\epsilon_{0}}$ pour toute surface fermée $\Sigma$. Par
 
 l'analogie ci-dessus, le théorème de Gauss gravitationnel s'écrit
 
-$\int_{\Sigma}\int G\vec \cdot dS\vec = -4\pi\mathcal{G} M_{int}.$
+$\int_{\Sigma}\int \vec{G} \cdot d\vec{S} = -4\pi\mathcal{G} M_{int}.$
 
 Pour un point $M$ extérieur à la Terre (masse $M_{T}$, symétrie sphérique, masse volumique $\mu_{T}$ uniforme),
 on choisit $\Sigma$ = sphère de centre $O$ (centre de la Terre) et de rayon $r = OM > R_{T}$. Par symétrie
-sphérique, $G\vec(M) = G(r)\vec{u}_{r}$ est uniforme sur $\Sigma$ et normal à $\Sigma$ en tout point. Le théorème donne
+sphérique, $\vec{G}(M) = G(r)\vec{u}_{r}$ est uniforme sur $\Sigma$ et normal à $\Sigma$ en tout point. Le théorème donne
 $G(r) \times 4\pi r^{2} = -4\pi\mathcal{G}M_{T}$, soit
-$G\vec(M) = -\frac{\mathcal{G}M_{T}}{r^{2}} \vec{u}_{r}$
+$\vec{G}(M) = -\frac{\mathcal{G}M_{T}}{r^{2}} \vec{u}_{r}$
 
 ( $\vec{u}_{r}$ dirigé de $O$ vers $M$) : le champ est bien attractif, dirigé vers le centre de la Terre.
 **Commentaire du correcteur.** Le piège est de se tromper de signe dans l'analogie : la force
 électrostatique entre deux charges de même signe est répulsive alors que la force gravitationnelle
 entre deux masses est toujours attractive, d'où le signe $-$ qui doit apparaître dans la correspondance
-$1/\epsilon_{0} \leftrightarrow -4\pi\mathcal{G}$, faute de quoi le champ $G\vec$ obtenu serait, à tort, répulsif.
+$1/\epsilon_{0} \leftrightarrow -4\pi\mathcal{G}$, faute de quoi le champ $\vec{G}$ obtenu serait, à tort, répulsif.
 
 **Question 3**
 
-**Stratégie.** Il suffit d'assimiler $\vec{g} = G\vec(M)$ à la surface, puis de faire un développement limité au
+**Stratégie.** Il suffit d'assimiler $\vec{g} = \vec{G}(M)$ à la surface, puis de faire un développement limité au
 premier ordre en $h/R_{T}$ pour obtenir la variation relative du champ avec l'altitude.
 **Rédaction.** Au niveau du sol ( $r = R_{T}$), $g_{T} = \frac{\mathcal{G}M_{T}}{R^{2}}$. Numériquement, avec $\mathcal{G} = 6,7 \cdot 10^{-11}$,
 
@@ -112,8 +112,10 @@ $g_{T} = \frac{6,7 \cdot 10^{-11} \times 6,0 \cdot 10^{24}}{(6,4 \cdot 10^{6})^{
 cohérent avec la valeur tabulée du document 2.
 À l'altitude $h \ll R_{T}$ :
 
-$g(h) = \frac{\mathcal{G}M_{T}}{(R_{T} + h)^{2}} = \frac{g_{T}}{\bigl( \bigr)^{2}} h_{/R}=_{T\rightarrow0} g_{T} \bigl(1 - \frac{2h}{R_{T}} + o\bigl(\frac{h}{R_{T}}\bigr)\bigr).$
+$\bigl( \bigl( \bigr)\bigr)$
+$g(h) = \frac{\mathcal{G}M_{T}}{(R_{T} + h)^{2}} = \frac{g_{T}}{\bigl( \bigr)^{2}} = g_{T} 1 - \frac{2h}{R_{T}} + o \frac{h}{R_{T}} .$
 $1 + \frac{h}{R_{T}}$
+$h/R_{T} \rightarrow0$
 
 La variation relative est donc $\frac{g_{T} - g(h)}{g_{T}} \approx \frac{2h}{R_{T}}$. Elle est inférieure à $0,1\% = 10^{-3}$ tant que
 
@@ -144,7 +146,7 @@ on applique la relation fondamentale de la statique des fluides, au programme de
 Statique des fluides dans un référentiel galiléen »).
 
 **Rédaction.** Dans un fluide au repos, en l'absence d'autre force volumique que le poids, la
-relation fondamentale de la statique des fluides s'écrit gr $\vec$ ad $P = \mu_{e}\vec{g}$. Avec l'axe $(Oz)$ orienté vers le
+relation fondamentale de la statique des fluides s'écrit g $\vec{ra}$ d $P = \mu_{e}\vec{g}$. Avec l'axe $(Oz)$ orienté vers le
 bas (dans le sens de $\vec{g}$) et origine à l'interface air/eau, $\vec{g} = g \vec{u}_{z}$, d'où $\frac{dP}{dz} = \mu_{e}g$. Par intégration,
 
 avec la condition à l'interface $P(0) = P_{0}$ (continuité de la pression à l'interface, air au repos de
@@ -163,17 +165,18 @@ pression sur la face mouillée verticale (figure 1); on retranche la contributio
 s'exerce aussi sur les autres faces du barrage exposées à l'atmosphère et ne contribue donc pas à la
 résultante nette sur un solide fermé.
 **Rédaction.** La résultante des forces de pression sur une surface fermée entourant entièrement le
-barrage est $F\vec = -\int_{\Sigma}\int P dS\vec$. En écrivant $P = P_{0} +(P -P_{0})$ et en utilisant $\int_{\Sigma}\int P_{0} dS\vec = \vec0$ (pression
+barrage est $\vec{F} = -\int_{\Sigma}\int P d\vec{S}$. En écrivant $P = P_{0} +(P -P_{0})$ et en utilisant $\int_{\Sigma}\int P_{0} d\vec{S} = \vec{0}$ (pression
 
 uniforme sur une surface fermée), seule la surpression $P(z) - P_{0} = \mu_{e}gz$, non nulle uniquement sur
 la face immergée du barrage (rectangle de hauteur $H$ et de longueur $L$, normale $\vec{u}_{x}$), contribue à la
-résultante horizontale : $\bigl( \bigr) 2$
-$F\vec = \int_{0}^{H} \mu_{e}gz Ldz \vec{u}_{x} = \frac{1}{2}\mu_{e}gH L\vec{u}_{x}.$
+résultante horizontale :
+$\vec{F} = \int_{0}^{H} \mu_{e}gz Ldz \vec{u}_{x} = \frac{1}{2}\mu_{e}gH L\vec{u}_{x}.$
+$\bigl( \bigr) 2$
 
 Numériquement, avec $\mu_{e} = 1,0\cdot10^{3} kg \cdot m^{-3}$, $g = 9,8 m \cdot s^{-2}$, $H = 15 m$, $L = 605 m = 6,05\cdot10^{2} m$,
 et l'aide au calcul $6,05 \times 15 \approx 9 \cdot 10^{1}$ (donc $L \times H \approx 6,05 \cdot 10^{2} \times 15 \approx 9,1 \cdot 10^{3} m^{2}$) :
 
-$\Vert F\vec\Vert = \frac{1}{2} \times 1,0 \cdot 10^{3} \times 9,8 \times 15 \times 9,1 \cdot 10^{3} \approx 6,7 \cdot 10^{8} N \sim 10^{9} N .$
+$\Vert\vec{F}\Vert = \frac{1}{2} \times 1,0 \cdot 10^{3} \times 9,8 \times 15 \times 9,1 \cdot 10^{3} \approx 6,7 \cdot 10^{8} N \sim 10^{9} N .$
 
 **Commentaire du correcteur.** Oublier de retrancher $P_{0}$ conduirait à un résultat dépendant
 arbitrairement de la convention de zéro de pression choisie, ce qui n'a pas de sens physique pour une
@@ -223,8 +226,10 @@ temporelle, qui reste le cœur de l'équation.
 
 **Question 10**
 
-**Rédaction.** Par définition $\chi_{s} = \frac{1}{\varrho} \bigl(\frac{\partial\varrho}{\partial P}\bigr)_{S}$. Au voisinage de l'état de repos $(\varrho_{0},P_{0},T_{0})$, à l'ordre
+$\bigl( \bigr)$
+**Rédaction.** Par définition $\chi_{s} = \frac{1}{\varrho} \frac{\partial\varrho}{\partial P}$ . Au voisinage de l'état de repos $(\varrho_{0},P_{0},T_{0})$, à l'ordre
 
+$S$
 1 en perturbations, $\chi_{s}$ est évalué en $(\varrho_{0},P_{0})$ et
 
 $d\varrho = \varrho_{0} \chi_{s} dP =\Rightarrow \varrho\tilde = \varrho_{0} \chi_{s} p\tilde.$
@@ -298,8 +303,10 @@ $\surd$
 on reporte dans $c_{s} = 1/ \varrho_{0}\chi_{s}$ avec l'expression de $\varrho_{0}$ de la question 13.
 **Rédaction.** En différenciant logarithmiquement $P\varrho^{-\gamma} =$ cste : $\frac{dP}{P} = \gamma\frac{d\varrho}{\varrho}$, soit au point de
 
-repos $\bigl(\frac{\partial\varrho}{\partial P}\bigr)_{S} = \frac{\varrho_{0}}{\gamma P_{0}}$, d'où
+$\bigl( \bigr)$
+repos $\frac{\partial\varrho}{\partial P} = \frac{\varrho_{0}}{\gamma P_{0}}$, d'où
 
+$S$
 $\chi_{s} = \frac{1}{\varrho_{0}} \times \frac{\varrho_{0}}{\gamma P_{0}} = \frac{1}{\gamma P_{0}}.$
 
 Alors $\sqrt{\surd}$
@@ -375,7 +382,8 @@ bassin au-dessus de la turbine, plus sa propre cote $z$ au sein de la colonne d'
 où toute l'énergie potentielle de pesanteur ainsi libérée est intégralement convertie (sans perte),
 l'énergie maximale convertible est
 
-$E_{max} = \int_{0}^{h0} \mu_{e}S g (H + z)dz = \mu_{e}gS \bigl[Hh_{0} + \frac{h_{0}}{2}^{2}\bigr] = \mu_{e}gS h_{0} \bigl(H + \frac{h_{0}}{2}\bigr).$
+$E_{max} = \int_{0}^{h0} \mu_{e}S g (H + z)dz = \mu_{e}gS Hh_{0} + \frac{h_{0}}{2} = \mu_{e}gS h_{0} H + \frac{h_{0}}{2} .$
+$\bigl[ 2\bigr] \bigl( \bigr)$
 
 Il s'agit d'une énergie maximale car ce calcul suppose une conversion parfaite, sans aucune perte : ni
 frottements visqueux de l'eau dans la conduite forcée et la turbine, ni pertes mécaniques de la turbine,
@@ -445,8 +453,9 @@ est nul (bras de levier porté par $\vec{u}_{r}$, force portée par $\vec{u}_{r}
 $\mu_{e}D_{v}\bigl(R_{s}V_{\theta,s} - R_{e}V_{\theta,e}\bigr) = \mathscr{M}_{\Delta}($ roue $\rightarrow$ fluide$) + \Gamma_{inertie}.$
 
 Par le principe des actions réciproques, le couple utile $\Gamma_{i}$ exercé par le fluide sur la roue (transmis
-àenl'raerpborert)aenstt $\Gamma$ l'oppos $=$ é d$-$ u $\mu$ m $\mathcal{D}$ om $\omega$ e $($ n $Rt_{2}$ e$-$ xe $R$ r $c_{2}$ é$)$ pdaornlnaérpoaurels'éunrolnecfléu:ide : $\Gamma_{i} = -\mathscr{M}_{\Delta}($ roue $\rightarrow$ fluide$)$, soit,
-inertie $e v s e$
+à l'arbre) est l'opposé du moment exercé par la roue sur le fluide : $\Gamma_{i} = -\mathscr{M}_{\Delta}($ roue $\rightarrow$ fluide$)$, soit,
+en reportant $\Gamma_{inertie} = -\mu_{e}\mathcal{D}_{v}\omega(R_{s}^{2} - R_{e}^{2})$ donné par l'énoncé :
+
 $\Gamma_{i} = \mu_{e}D_{v}\bigl(R_{e}V_{\theta,e} - R_{s}V_{\theta,s}\bigr) + \Gamma_{inertie}.$
 
 On admet, comme l'indique l'énoncé, que le moment des forces d'inertie ainsi introduit compense
@@ -467,36 +476,36 @@ imposée (3) après report des relations de la question 18.
 
 **Question 21**
 
-**Stratégie.** $U\vec (M)$ est la vitesse d'entraînement d'un point de la roue en rotation; on projette la
+**Stratégie.** $\vec{U}(M)$ est la vitesse d'entraînement d'un point de la roue en rotation; on projette la
 relation de composition des vitesses sur les directions orthoradiale et radiale du triangle des vitesses.
 **Rédaction.** Un point $M$ de la roue, à la distance $r$ de l'axe $(\Delta)$, est animé d'un mouvement
 circulaire de vitesse angulaire $\omega$ : sa vitesse d'entraînement est
 
-$U\vec (M) = \omega r \vec{u}_{\theta}.$
+$\vec{U}(M) = \omega r \vec{u}_{\theta}.$
 
-$U\vec$ est purement orthoradial. La relation de composition des vitesses $V\vec = U\vec + W\vec$ , projetée sur
+$\vec{U}$ est purement orthoradial. La relation de composition des vitesses $\vec{V} = \vec{U} + \vec{W}$, projetée sur
 $\vec{u}_{\theta}$, donne $V_{\theta} = U + W_{\theta}$ (puisque $U_{\theta} = U$). Sur le triangle des vitesses (figure 6), l'angle $\beta$ entre
-$W\vec_{//}$ et $U\vec$ est tel que la composante radiale $W_{r}$ et la composante orthoradiale $W_{\theta}$ de $W\vec$ forment
-un triangle rectangle d'angle $\beta$ à l'origine : $tan\beta = W_{r}/W_{\theta}$, soit $W_{\theta} = W_{r}/tan\beta$. Comme $U\vec$ est
-purement orthoradial, la composante radiale de $V\vec$ est entièrement portée par $W\vec$ : $V_{r} = W_{r}$. D'où
+$\vec{W}_{//}$ et $\vec{U}$ est tel que la composante radiale $W_{r}$ et la composante orthoradiale $W_{\theta}$ de $\vec{W}$ forment
+un triangle rectangle d'angle $\beta$ à l'origine : $tan\beta = W_{r}/W_{\theta}$, soit $W_{\theta} = W_{r}/tan\beta$. Comme $\vec{U}$ est
+purement orthoradial, la composante radiale de $\vec{V}$ est entièrement portée par $\vec{W}$ : $V_{r} = W_{r}$. D'où
 $W_{\theta} = V_{r}/tan\beta$, et finalement
 $V_{\theta} = U + W_{\theta} = U + \frac{V_{r}}{tan\beta}.$
 
 **Commentaire du correcteur.** La lecture du triangle des vitesses de la figure 6 (angle $\beta$ entre
-$W\vec_{//}$ et $U\vec$ , et non entre $W\vec_{//}$ et $V\vec_{r}$) conditionne le signe du terme en $tan\beta$ : une confusion entre $\alpha$ et
-$\beta$, ou entre la composante portée par $U\vec$ et celle portée par $V\vec_{r}$, inverse le résultat.
+$\vec{W}_{//}$ et $\vec{U}$, et non entre $\vec{W}_{//}$ et $\vec{V}_{r}$) conditionne le signe du terme en $tan\beta$ : une confusion entre $\alpha$ et
+$\beta$, ou entre la composante portée par $\vec{U}$ et celle portée par $\vec{V}_{r}$, inverse le résultat.
 
 roue
-$U\vec (M)$
+$\vec{U}(M)$
 $\alpha$
 
-$V\vec_{\theta} - U\vec$
+$\vec{V}_{\theta} - \vec{U}$
 $\beta$
-$W\vec (M) V\vec (M)$
-$V\vec_{r}$
+$\vec{W}(M) \vec{V} (M)$
+$\vec{V}_{r}$
 
-**Figure 1** – Triangle des vitesses en un point $M$ de la roue : $V\vec = U\vec + W\vec$ , avec $\alpha$ entre $V\vec_{//}$ et $U\vec$ , $\beta$
-entre $W\vec_{//}$ et $U\vec$ .
+**Figure 1** – Triangle des vitesses en un point $M$ de la roue : $\vec{V} = \vec{U} + \vec{W}$, avec $\alpha$ entre $\vec{V}_{//}$ et $\vec{U}$, $\beta$
+entre $\vec{W}_{//}$ et $\vec{U}$.
 
 **Question 22**
 
@@ -505,14 +514,17 @@ $\Gamma_{i} = \mu_{e}D_{v}(R_{e}V_{\theta,e} - R_{s}V_{\theta,s})$, en exprimant
 
 **Rédaction.** Avec $V_{r,e} = D_{v}/(2\pi R_{e}e_{e})$ et $V_{r,s} = D_{v}/(2\pi R_{s}e_{s})$ :
 
-$R_{e}V_{\theta,e} - R_{s}V_{\theta,s} = \omega(R_{e}^{2} - R_{s}^{2}) + \frac{D_{v}}{2\pi} \bigl(\frac{1}{e_{e} tan\beta_{e}} - \frac{1}{e_{s} tan\beta_{s}}\bigr),$
+$2 2 \bigl( \bigr)$
+$R_{e}V_{\theta,e} - R_{s}V_{\theta,s} = \omega(R_{e} - R_{s}) + \frac{D_{v}}{2\pi} \frac{1}{e_{e} tan\beta_{e}} - \frac{1}{e_{s} tan\beta_{s}} ,$
 
 d'où
-$\Gamma_{i} = \mu_{e}D_{v} \omega (R_{e}^{2} - R_{s}^{2}) + \frac{\mu_{e}D_{v}}{2\pi}^{2} \bigl(\frac{1}{e_{e} tan\beta_{e}} - \frac{1}{e_{s} tan\beta_{s}}\bigr)$
+$2 2 2 \bigl( \bigr)$
+$\Gamma_{i} = \mu_{e}D_{v} \omega (R_{e} - R_{s}) + \frac{\mu_{e}D_{v}}{2\pi} \frac{1}{e_{e} tan\beta_{e}} - \frac{1}{e_{s} tan\beta_{s}}$
 
 et la puissance indiquée $\mathcal{P}_{i} = \Gamma_{i} \omega$ :
 
-$\mathcal{P}_{i} = \mu_{e}D_{v} \omega^{2} (R_{e}^{2} - R_{s}^{2}) + \frac{\mu_{e}D_{v} \omega}{2\pi}^{2} \bigl(\frac{1}{e_{e} tan\beta_{e}} - \frac{1}{e_{s} tan\beta_{s}}\bigr).$
+$2 2 2 2 \bigl( \bigr)$
+$\mathcal{P}_{i} = \mu_{e}D_{v} \omega (R_{e} - R_{s}) + \frac{\mu_{e}D_{v} \omega}{2\pi} \frac{1}{e_{e} tan\beta_{e}} - \frac{1}{e_{s} tan\beta_{s}} .$
 
 Le couple disponible en sortie d'arbre $\Gamma$ est inférieur au couple indiqué $\Gamma_{i}$ car une partie de la
 puissance indiquée est dissipée par des **pertes mécaniques internes** à la turbine : frottements
@@ -542,27 +554,27 @@ justification soit complète.
 
 **Rédaction.** L'équation de Maxwell-Thomson (Maxwell-flux) s'écrit
 
-d $\vec$ iv $B\vec = 0.$
+$\vec{di}$ v $\vec{B} = 0.$
 
 Le circuit magnétique torique canalise les lignes de champ (perméabilité relative $\mu_{r}$ suffisamment
 grande pour négliger les fuites) : le champ magnétique constitue un tube de champ fermé sur luimême le long du tore. En appliquant le théorème de Green-Ostrogradsky à la portion de tube de
 
 champ comprise entre deux sections droites quelconques du circuit (les parois latérales du tube étant,
-par définition d'un tube de champ, tangentes à $B\vec$, sans flux sortant), d $\vec$ iv $B\vec = 0$ implique que le flux
-de $B\vec$ sortant de cette portion est nul, donc que le flux entrant par une section égale le flux sortant
+par définition d'un tube de champ, tangentes à $\vec{B}$, sans flux sortant), $\vec{di}$ v $\vec{B} = 0$ implique que le flux
+de $\vec{B}$ sortant de cette portion est nul, donc que le flux entrant par une section égale le flux sortant
 par l'autre : **le flux magnétique** $\Phi$ **est le même à travers chaque section droite du circuit**
 **magnétique.**
 **Commentaire du correcteur.** La conservation du flux le long du circuit magnétique n'est pas
-une hypothèse supplémentaire mais une conséquence directe de d $\vec$ iv $B\vec = 0$ appliquée à un tube de
+une hypothèse supplémentaire mais une conséquence directe de $\vec{di}$ v $\vec{B} = 0$ appliquée à un tube de
 champ : c'est ce lien qu'il faut expliciter, pas seulement énoncer le résultat.
 
 **Question 25**
 
 **Rédaction.** L'équation de Maxwell-Faraday s'écrit
 
-r $\vec$ ot $E\vec = -\frac{\partial B\vec}{\partial t}.$
+r $\vec{o}$ t $\vec{E} = -\frac{\partial B\vec}{\partial t}.$
 
-En intégrant sur une spire du circuit primaire (théorème de Stokes), la circulation de $E\vec$ le long d'une
+En intégrant sur une spire du circuit primaire (théorème de Stokes), la circulation de $\vec{E}$ le long d'une
 spire vaut $-d\Phi/dt$; sommée sur les $N_{1}$ spires (montées en série, mêmes conventions d'orientation
 que la figure 7), la tension aux bornes du primaire est $u_{1} = N_{1} d\Phi/dt$. De même, au secondaire,
 $u_{2} = N_{2} d\Phi/dt$ (même flux $\Phi$ par spire, cf. question 24). En divisant membre à membre :
@@ -578,9 +590,10 @@ du problème.
 **Question 26**
 
 **Rédaction.** Dans un milieu magnétique linéaire, homogène et isotrope, en l'ARQS magnétique,
-le théorème d'Ampère s'écrit pour l'excitation magnétique $H\vec = B\vec/(\mu_{0}\mu_{r})$ :
+le théorème d'Ampère s'écrit pour l'excitation magnétique $\vec{H} = \vec{B}/(\mu_{0}\mu_{r})$ :
 
-$\oint_{\mathcal{C}} H\vec \cdot d\vec\ell = I_{enlacé}.$
+$\oint_{\mathcal{C}}$
+$\vec{H} \cdot d\vec{\ell} = I_{enlacé}.$
 
 En choisissant $\mathcal{C}$ le cercle moyen du tore (rayon $a$), et compte tenu du sens des enroulements (conventions des points de la figure 7 : les ampères-tours du primaire et du secondaire s'opposent) :
 
@@ -655,13 +668,13 @@ entrant dans cette résistance $R$ depuis $u_{e}$ vaut donc $i = (u_{e} - 0)/R =
 
 $Z_{e} = -\frac{u_{e}}{i} = -\frac{u_{e}}{u_{e}/R} = -R.$
 
-Ldàu'AorsLdeIcr,oenpddoeauirgrreuandneudettuernrasndisoefno $\vert$ r $Z$ d $m^{e}$'ea $\vert$ nt $=$ etrué $R$ rev $u=$ i $a_{e} 4$ ld' $7$ é' $0$ atam $k$ gp $\Omega$ eli1teus:tdieltrerèsastisgdoronannncadb **r** l: **a** e **i** l, **s** ee **o** sc **n** to **n** ud **a** roa **b** nn **l** ct **e** f $i$ **d** a $($ i $t$ **e** b$)$ l **s** ea **u**.p **p** Cp **p** eel **o** éc **s** op **e** u **r** arra $i$ nle $($ t $t$ m$)$ pr $\approx$ oonv $0$ tiae(gnleet
-
-$2$
+L'ordre de grandeur de $\vert Z_{e}\vert = R = 470 k\Omega$ est très grand : le courant $i(t)$ appelé par le montage
+à ALI, pour une tension d'entrée $u_{e}$ d'amplitude raisonnable, est donc faible. Ce courant provient
+du secondaire du transformateur via l'étage 1 : il est donc **raisonnable de supposer** $i_{2}(t) \approx 0$ (le
 secondaire n'est chargé que par une impédance très élevée, il fonctionne quasiment à vide).
-cneétgtlSeigofeuoasinscte—tletecthe'erysmptoejtuehsnètse $i$ em, le:anltoiled'rAégmimpèereno(tnhélionréèamireedd'Aummpaètréer,iaquuerséteiolnqu26e,ls'aonnssfoanirdeeteicnid)rse'é $\mu c^{r}$ ri $\rightarrow$ t, e $\infty$ n
-
-$2$
+Sous cette hypothèse, la loi d'Ampère (théorème d'Ampère, question 26, sans faire tendre $\mu_{r} \rightarrow \infty$
+cette fois — c'est justement le régime non linéaire du matériau réel que l'on sonde ici) s'écrit, en
+négligeant le terme en $i_{2}$ :
 $H(t) \times 2\pi a \approx N_{1} i_{1}(t).$
 
 Or $i_{2}(t) \approx 0$ implique, par la loi de transformation des intensités (question 26, valable indépendamment du régime linéaire ou non du noyau, tant que l'ARQS magnétique est vérifiée), que le courant
@@ -672,8 +685,9 @@ primaire est donc
 $u_{r}(t) = r i_{1}(t) = r \times \frac{2\pi a}{N_{1}} H(t) = K \cdot H(t) , K = \frac{2\pi ar}{N_{1}}.$
 
 **Commentaire du correcteur.** Le point délicat est de bien distinguer les deux usages du
-iptdhréééacolirsè(émdm'eoeùndt' $H$ Asmo $\approx$ np $0$ ècr)ye;cldiecain $B$, sa $($ uc $H$ ec$)$ sounnjoternta:ilriàen,élaaoinqrueneeqsutfiaeointl'oa2nu6,cvuoennueftahtiytrpatceoentrhd)èr,seee $\mu$ t $d^{r}H$ e $\rightarrow$ lirne $\infty$ ésaterpitouéunrseuugrnrlaemnmadteaéutrériarniuaoulnin(nécau'eilrsleet
-
+théorème d'Ampère dans ce sujet : à la question 26, on fait tendre $\mu_{r} \rightarrow \infty$ pour un matériau linéaire
+idéal (d'où $H \approx 0$); ici, au contraire, on ne fait aucune hypothèse de linéarité sur le matériau (c'est
+précisément son cycle $B(H)$ non linéaire que l'on veut tracer), et $H$ reste une grandeur non nulle
 directement proportionnelle à $i_{1}(t)$ grâce à l'hypothèse $i_{2} \approx 0$.
 
 **Question 30**
@@ -842,18 +856,18 @@ n'invalide pas la conclusion d'instabilité thermodynamique du fer métallique.
 électriquement, en superposant la branche anodique de $Mg$ à celles de $Fe$ et de $H^{+}$ sur les courbes
 intensité-potentiel (figure 11).
 
-**Rédaction.** Sur la figure 11, la branche anodique $Mg_{(s)} \rightarrow Mg_{(aq) 2+}^{2+}$ démarre à un potentiel très
-
-npcoélungsadtufiaift,cenileeetmnteefmnetre,noltxeisyndfdaéerbuilexeurqmàuéecteallueuxifdesreo.nlaEtbnimrarpnelocihsaéenstaanéuoledcmitqrêuimqeue $F$ e $e$ m $p^{(s}$ o $e^{)}$ tne $\rightarrow$ tntu $F$ ien $e$ l $e^{(a}(^{q}$ l $é^{)}$ elue:crlterpmoodainegtndédeseiumfmoangecnstétisobinuenameumcàoeunlpat
-
+**Rédaction.** Sur la figure 11, la branche anodique $Mg_{(s)} \rightarrow Mg_{(aq)}^{2+}$ démarre à un potentiel très
+négatif, nettement inférieur à celui de la branche anodique $Fe_{(s)} \rightarrow Fe_{(aq)}^{2+}$ : le magnésium est beaucoup
+plus facilement oxydable que le fer. En reliant électriquement une électrode de magnésium à la
+conduite en fer, les deux métaux sont imposés au même potentiel (leur point de fonctionnement
 commun, ou « potentiel mixte » $E_{mixte}$), déterminé par l'égalité entre le courant anodique total et
 le courant cathodique total (réduction de $H^{+}$, ou de $O_{2}$ en milieu aéré) sur l'ensemble de la surface
 métallique connectée.
 
 $i$ **(mA)**
 
-$2_{+} Fe \rightarrow Fe^{2+}$
-$Mg \rightarrow Mg$
+$Fe \rightarrow Fe^{2+}$
+$Mg \rightarrow Mg^{2+}$
 
 $E$**/ENH (V)**
 
@@ -866,8 +880,9 @@ de corrosion du fer seul $E_{corr,Fe seul}$, et se situe sous le seuil d'oxydati
 protégé, le magnésium se dissout à sa place.
 
 Le point de fonctionnement du système couplé se situe, sur la figure 11, à un potentiel inférieur
-as **le** uur **f** p **e** loe **r** tfe **p** enr **a** t **r** eies **d** ltd **e** n **s** eud **b** l é( **lo** poua **c** r **s** nt **d** édg **e** eli **m** lgae **a** ab **g** br **n** laen **é**)c, **s** h **i** l **u** ee **m** faenr:ondce'ieqssuteelce $F$ o $e$ prrr $\rightarrow$ oindce $F$ ip $ep^{2}$ e $a^{+}$ sd.:e **O** dlaa **u** n **pi** s**,r** c **iol** e **t** s **ees** c **ct** o **t** n **ieo** d **nn** it **v** i **ci** o **sa** n **at** s **gh**, **eo** le **adb** c **i** o **qle** u **u** r **ed** an **ep** t **ap** a **rr** n **oa** o **tn** d **é** i **og** q **d** u **eer** e
-
+au potentiel de départ de la branche anodique $Fe \rightarrow Fe^{2+}$ : dans ces conditions, le courant anodique
+sur le fer est nul (ou négligeable), le fer ne se corrode pas. **Oui, il est envisageable de protéger**
+**le fer par des blocs de magnésium** : c'est le principe de la **protection cathodique par anode**
 **sacrificielle**, le magnésium jouant le rôle d'anode (il se dissout) tandis que la conduite en fer,
 polarisée cathodiquement, est protégée.
 **Commentaire du correcteur.** La construction graphique doit explicitement placer le potentiel
@@ -938,7 +953,8 @@ dans une formule inventée.
 **Stratégie.** La réaction cherchée, réduction de $Fe_{2}O_{3}$ en $Fe_{3}O_{4}$ par $CO$, s'obtient en combinant
 l'inverse de la réaction [4] (qui produit $Fe_{2}O_{3}$ à partir de $Fe_{3}O_{4}$) avec la réaction [5] (oxydation de
 $CO$), de manière à éliminer $O_{2}$, absent de l'équation-bilan recherchée.
-de [ **R** 4] **é** e **d** t **a** [ **c** 5 **t**] **i**: **on.** La réaction $3Fe_{2}O_{3(s)}+CO_{(g)} \leftrightharpoons 2Fe_{3}O_{4(s)}+CO_{2(g)}$ s'obtient en sommant l'inverse
+**Rédaction.** La réaction $3Fe_{2}O_{3(s)}+CO_{(g)} \leftrightharpoons 2Fe_{3}O_{4(s)}+CO_{2(g)}$ s'obtient en sommant l'inverse
+de [4] et [5] :
 
 $\Delta_{r}G^{\circ}(T) = \Delta_{r}G_{5}^{\circ}(T) - \Delta_{r}G_{4}^{\circ}(T) = \bigl( - 282,1 + 86,70 \cdot 10^{-3}T\bigr) - \bigl( - 250,0 + 140,50 \cdot 10^{-3}T\bigr)$
 
@@ -981,7 +997,8 @@ séparément les deux solides comme des degrés de liberté compositionnels.
 
 **Stratégie.** La réaction $[a]$ s'obtient en combinant [5] et [2] pour éliminer $O_{2}$ ; on relie ensuite
 $\Delta_{r}G_{a}^{\circ}(T)$ à $K_{a}^{\circ}(T)$ par $\Delta_{r}G^{\circ} = -RT lnK^{\circ}$.
-à [5 **R**] : **édaction.** La réaction [a], $\frac{1}{4}Fe_{3}O_{4(s)} + CO_{(g)} \leftrightharpoons \frac{3}{4}Fe_{(s)} + CO_{2(g)}$, s'obtient en retranchant [2]
+**Rédaction.** La réaction [a], $\frac{1}{4}Fe_{3}O_{4(s)} + CO_{(g)} \leftrightharpoons \frac{3}{4}Fe_{(s)} + CO_{2(g)}$, s'obtient en retranchant [2]
+à [5] :
 
 $\bigl(CO + \frac{1}{2}O_{2} \leftrightharpoons CO_{2}\bigr) - \bigl(\frac{3}{4}Fe + \frac{1}{2}O_{2} \leftrightharpoons \frac{1}{4}Fe_{3}O_{4}\bigr) : CO + \frac{1}{4}Fe_{3}O_{4} \leftrightharpoons CO_{2} + \frac{3}{4}Fe,$
 
@@ -1043,14 +1060,16 @@ $CO CO$
 les activités des phases condensées pures ( $Fe_{3}O_{4(s)}$, $Fe_{(s)}$) valant $1$ et ne contribuant donc pas au
 quotient. D'où, avec le résultat de la question 39 :
 
-$r_{eq}(T) = K_{a}^{\circ}(T) = exp\bigl(\frac{1155}{T} - 1,03\bigr).$
+$\circ \bigl( \bigr)$
+$r_{eq}(T) = K_{a}(T) = exp \frac{1155}{T} - 1,03 .$
 
 Si, à un instant $t$, le rapport des pressions partielles $r = P_{CO2}/P_{CO}$ (quotient réactionnel $Q_{r,a}$)
 est **supérieur** à $r_{eq}(T)$, alors $Q_{r,a} > K_{a}^{\circ}(T)$ : d'après le critère d'évolution spontanée (signe de
 
 $-\Delta_{r}G = RT ln(K^{\circ}/Q_{r})$, négatif dans ce cas), le système évolue dans le **sens indirect** (sens $2$,
-lreétdroiogxryaddee)d:e $C$ ca $Or_{2}$ boente $F$) $e,_{(}j_{s}u_{)}$ srqéua'gàiscseenqtupeo $r$ urdirmefionrumeeert $C$ r $O$ ejoeitgn $F$ e $e_{3}rO_{4}\left(T_{s)})$ (.réoxydation partielle du fer par
-**eq**
+rétrograde) : $CO_{2}$ et $Fe_{(s)}$ réagissent pour reformer $CO$ et $Fe_{3}O_{4} s_{)}$ (réoxydation partielle du fer par
+$\left($
+le dioxyde de carbone), jusqu'à ce que $r$ diminue et rejoigne $r_{eq} T)$.
 **Commentaire du correcteur.** Le critère d'évolution ( $Q_{r}$ comparé à $K^{\circ}$, et non l'inverse) doit
 être manié avec la convention de sens cohérente avec l'écriture de la réaction [a] telle que donnée
 dans l'énoncé (sens direct = réduction du fer) : une inversion du sens de comparaison conduirait à la

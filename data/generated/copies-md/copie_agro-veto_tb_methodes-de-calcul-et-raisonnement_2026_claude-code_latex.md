@@ -10,8 +10,8 @@ réussite n'est avancé, aucune formule du type « le jury observe que...» n'es
 
 **Thème et fil directeur.** L'énoncé annonce lui-même sa structure : « trois exercices totalement
 indépendants », pour deux heures d'épreuve. Il n'y a donc pas de fil narratif unique mais trois blocs
-autonomes qui balaient les trois piliers du program $\bigl($ me de la $\bigr)$ filière.
-$-3 -4$
+autonomes qui balaient les trois piliers du programme de la filière.
+$\bigl(-3 -4\bigr)$
 — L' **exercice d'algèbre** part d'une matrice $A =$ de taille $2\times2$, la diagonalise à la main
 $2 3$
 (valeurs propres $-1$ et $1$, vecteurs propres imposés par l'énoncé sous une forme normalisée), puis
@@ -57,7 +57,8 @@ question 6 de l'algèbre (dont la justification de la non-existence doit être r
 constatée).
 ## Exercice d'Algèbre
 
-On travaille avec $\bigl(-3 -4\bigr)$
+On travaille avec
+$\bigl(-3 -4\bigr)$
 $A = \in \mathcal{M}_{2}(\mathbb{R}).$
 $2 3$
 
@@ -69,8 +70,8 @@ $-3 + 3 = 0$ et $det(A) = (-3) \times 3 - (-4) \times 2 = -9 + 8 = -1$.
 **Stratégie.** L'énoncé dit « montrer que les valeurs propres sont $-1$ et $1$ » : il suffit donc de
 calculer le polynôme caractéristique et de le factoriser. Pour une matrice $2 \times 2$, la formule $\chi_{A}(\lambda) =$
 $\lambda^{2} - tr(A)\lambda + det(A)$ évite tout développement de déterminant.
-**Rédaction.** Pour $\lambda \in \mathbb{R}$, $\bigl(-3 - \lambda -4 \bigr)$
-
+**Rédaction.** Pour $\lambda \in \mathbb{R}$,
+$\bigl(-3 - \lambda -4 \bigr)$
 $A - \lambda I_{2} = ,$
 $2 3 - \lambda$
 
@@ -100,9 +101,13 @@ d'écrire « $det = 0$ donc $\lambda = \pm1$ ».
 **Stratégie.** Vérifier qu'un vecteur est propre ne demande aucune résolution de système : on
 calcule $AU$ et on regarde si le résultat est colinéaire à $U$.
 
-**Rédaction.** Avec $U = \bigl(-11\bigr)$,
+$\bigl(-1\bigr)$
+**Rédaction.** Avec $U =$ ,
+$1$
 
-$AU = \bigl(-23 -34\bigr)\bigl(-11\bigr) = \bigl((-32) \times\times \left(--11\right) ++ 3(-\times4)1\times 1\bigr) = \bigl(-32-+43\bigr) = \bigl(-11\bigr) = U.$
+$\bigl(-3 -4\bigr)\bigl(-1\bigr) \bigl((-3) \times \left(-1\right) + (-4) \times 1\bigr) \bigl( 3 - 4 \bigr) \bigl(-1\bigr)$
+$AU = = = = = U.$
+$2 3 1 2 \times -1 + 3 \times 1 -2 + 3 1$
 
 Comme $U /= 0$ et $AU = 1 \cdot U$, le vecteur $U$ est un vecteur propre de $A$ associé à la valeur propre $1$.
 
@@ -119,27 +124,33 @@ qui sera utile pour l'interprétation géométrique (figure 1).
 **Question 2 (b)**
 
 **Stratégie.** L'énoncé dispense de justification, mais il faut tout de même trouver le bon $m$ : on
-écrit $AV = -V$ et on identifie une seule coordon $\bigl($ née, $\bigr)$ la seconde servant de contrôle.
-$m$
+écrit $AV = -V$ et on identifie une seule coordonnée, la seconde servant de contrôle.
+$\bigl(m\bigr)$
 **Rédaction.** On cherche $m \in \mathbb{R}$ tel que $V =$ vérifie $AV = -V$ . Or
 $1$
 
-$AV = \bigl(-23mm+-34\bigr), -V = \bigl(--m1 \bigr).$
+$\bigl(-3m - 4\bigr) \bigl(-m\bigr)$
+$AV = , -V = .$
+$2m + 3 -1$
 
 La première ligne donne $-3m - 4 = -m$, soit $-2m = 4$, soit $m = -2$; la seconde ligne fournit la
 vérification $2 \times (-2) + 3 = -1$, qui est bien $-1$. Donc
 
-$m = -2, V = \bigl(-12\bigr)$ vecteur propre associé à $\lambda = -1$
+$\bigl(-2\bigr)$
+$m = -2, V =$ vecteur propre associé à $\lambda = -1$
+$1$
 
 $\square$
 
 **Commentaire du correcteur.** Deux réflexes distinguent une bonne copie. D'abord, même
 lorsque « aucune justification n'est demandée », écrire la vérification sur la seconde ligne coûte une
-demi-ligne et protège d'une erreur de signe. Ensuite, $\bigl($ on$-$ p $2$ eu$-$ t t $4$ r $\bigr)$ ouver $m$ sans calcul : le sous-espace
-
+demi-ligne et protège d'une erreur de signe. Ensuite, on peut trouver $m$ sans calcul : le sous-espace
+$\bigl(-2 -4\bigr)$
 propre associé à $-1$ est $ker(A + I_{2})$ avec $A + I_{2} =$ , matrice de rang $1$ dont le noyau
-est l'ensemble des $(x,y)$ tels que $x + 2y = 0$, donc engen $2$ dré p $4$ ar $\bigl(-12\bigr)$. Le piège serait de proposer
-
+$2 4$
+$\bigl(-2\bigr)$
+est l'ensemble des $(x,y)$ tels que $x + 2y = 0$, donc engendré par . Le piège serait de proposer
+$1$
 $m = 2$ (colinéaire à $(1,-1)$, qui n'annule pas $x + 2y$) ou de confondre les deux valeurs propres : $U$
 va avec $+1$, $V$ avec $-1$, et l'énoncé ordonnera plus loin les colonnes de $P$ selon $D$ croissante, ce qui
 échange l'ordre naturel.
@@ -169,61 +180,80 @@ $V$ (associé à $-1$) en première colonne.
 **Rédaction.** Les valeurs propres $-1$ et $1$ de $A$ sont réelles et distinctes, et $A$ est de taille $2 \times 2$ :
 $A$ possède donc $2$ valeurs propres distinctes en dimension $2$, elle est diagonalisable dans $\mathcal{M}_{2}(\mathbb{R})$. Une
 matrice de passage se construit en mettant en colonnes une base de vecteurs propres, dans l'ordre
-où l'on veut voir apparaître les vale $\bigl($ urs prop $\bigr)$ res sur la diagonale de $D$.
-$-1 0$
+où l'on veut voir apparaître les valeurs propres sur la diagonale de $D$.
+$\bigl(-1 0\bigr)$
 L'ordre croissant impose $D =$ , donc la première colonne de $P$ doit être un vecteur
-propre pour $-1$ et la seconde un ve $0$ cteu $1$ r propre pour $1$. Avec $V = \bigl(-12\bigr)$ et $U = \bigl(-11\bigr)$, les
-
+$0 1$
+$\bigl(-2\bigr) \bigl(-1\bigr)$
+propre pour $-1$ et la seconde un vecteur propre pour $1$. Avec $V =$ et $U =$ , les
+$1 1$
 coefficients de la deuxième ligne sont bien tous deux égaux à $1$. On pose donc
 
-$P = \bigl(-12 -11\bigr), D = \bigl(-01 01\bigr).$
+$\bigl(-2 -1\bigr) \bigl(-1 0\bigr)$
+$P = , D = .$
+$1 1 0 1$
 
 Cette matrice $P$ est inversible car $det(P) = (-2) \times 1 - (-1) \times 1 = -2 + 1 = -1 /= 0$ (ce qui redit
 simplement que $(V,U)$ est une base de $\mathbb{R}^{2}$). Vérification directe :
 
-$PD = \bigl(-12 -11\bigr)\bigl(-01 01\bigr) = \bigl(-21 -11\bigr),$
+$\bigl(-2 -1\bigr)\bigl(-1 0\bigr) \bigl( 2 -1\bigr)$
+$PD = = ,$
+$1 1 0 1 -1 1$
 
 et l'on vérifiera à la question suivante que $(PD)P^{-1} = A$.
 
-$P = \bigl(-12 -11\bigr), D = \bigl(-01 01\bigr), A = PDP^{-1}$
+$\bigl(-2 -1\bigr) \bigl(-1 0\bigr) -_{1}$
+$P = , D = , A = PDP$
+$1 1 0 1$
 
 $\square$
 
-**Commentaire du correcteur.** C'est la question où l'on perd $\bigl(-$ de $1$ s p$-$ oi $2$ n $\bigr)$ ts sans s'en apercevoir.
-
+**Commentaire du correcteur.** C'est la question où l'on perd des points sans s'en apercevoir.
+$\bigl(-1 -2\bigr)$
 L'énoncé impose deux normalisations, et une copie qui écrit $P =$ avec $D = diag(1,-1)$
 $1 1$
 répond à une autre question : l'ordre croissant n'est pas respecté. L'erreur la plus fréquente est
 
 l'inversion du rôle des colonnes : la $i$-ième colonne de $P$ doit être un vecteur propre associé au $i$-ième
-coefficient diagonal de $D$, $\bigl($ p $(-$ as $3)$ l'i$-$ nv $2$ er $+$ se. $(-$ U $4$ n$)($ c $1$ o$)$ ntr $($ ô$-$ le $3)$ im$-$ p $1$ ara $+$ b $($ le$-$, $4$ q$)$ u $(1$ i $)$ t $\bigr)$ ient $\bigl($ en $2$ une$-$ li $1$ g $\bigr)$ ne : $AP$ et $PD$
-doivent coïncider, $AP = 2\left(-2\right) + 3(1) 2\left(-1\right) + 3(1) = -1 1 = PD$. Enfin,
-
+coefficient diagonal de $D$, pas l'inverse. Un contrôle imparable, qui tient en une ligne : $AP$ et $PD$
+$\bigl((-3)\left(-2\right) + (-4)(1) (-3)\left(-1\right) + (-4)(1)\bigr) \bigl( 2 -1\bigr)$
+doivent coïncider, $AP = = = PD$. Enfin,
+$2 -2 + 3(1) 2 -1 + 3(1) -1 1$
 justifier la diagonalisabilité par « $2$ valeurs propres distinctes en dimension $2$ » est plus rapide et
 plus sûr que de calculer les dimensions des sous-espaces propres.
 
 **Question 3 (b)**
 
-**Stratégie.** Pour une matrice $2 \times 2$, la formule $\bigl(ac db\bigr)^{-1} = \frac{1}{ad-bc} \bigl(-dc -ab\bigr)$ est immédiate; le
-
+$\bigl(a b\bigr)^{-1} \bigl( d -b\bigr)$
+**Stratégie.** Pour une matrice $2 \times 2$, la formule $= \frac{1}{ad-bc}$ est immédiate; le
+$c d -c a$
 calcul est d'autant plus court que $det(P) = -1$.
 **Rédaction.** On a $det(P) = -1$, donc
 
-$P^{-1} = \frac{1}{-1} \bigl(-11 -12\bigr) = \bigl(-11 -21\bigr).$
+$-_{1} \bigl( 1 1 \bigr) \bigl(-1 -1\bigr)$
+$P = \frac{1}{-1} = .$
+$-1 -2 1 2$
 
 Vérification :
 
-$PP_{-1} = \bigl(-12 -11\bigr)\bigl(-11 -21\bigr) = \bigl(-21-+11 -21-+22\bigr) = \bigl(10 01\bigr) = I_{2}.$
+$-_{1} \bigl(-2 -1\bigr)\bigl(-1 -1\bigr) \bigl( 2 - 1 2 - 2 \bigr) \bigl(1 0\bigr)$
+$PP = = = = I_{2}.$
+$1 1 1 2 -1 + 1 -1 + 2 0 1$
 
 On en profite pour confirmer la question précédente :
 
-$PDP_{-1} = \bigl(-21 -11\bigr)\bigl(-11 -21\bigr) = \bigl(-12+-11 -12+-22\bigr) = \bigl(-23 -34\bigr) = A.$
+$-_{1} \bigl( 2 -1\bigr)\bigl(-1 -1\bigr) \bigl(-2 - 1 -2 - 2\bigr) \bigl(-3 -4\bigr)$
+$PDP = = = = A.$
+$-1 1 1 2 1 + 1 1 + 2 2 3$
 
-$P_{-1} = \bigl(-11 -21\bigr)$
+$-_{1} \bigl(-1 -1\bigr)$
+$P =$
+$1 2$
 
 $\square$
 
-**Commentaire du correcteur.** La fo $\bigl($ rm $a$ ule$-$ de $b\bigr)$ l'inverse $2 \times 2$ échange $a$ et $d$ et change le signe
+**Commentaire du correcteur.** La formule de l'inverse $2 \times 2$ échange $a$ et $d$ et change le signe
+$\bigl( a -b\bigr)$
 de $b$ et $c$ : oublier l'échange (écrire $\frac{1}{ad-bc}$ ) est l'erreur la plus courante. Le déterminant
 $-c d$
 valant $-1$, le facteur $1/det$ change tous les signes d'un coup, ce qui double le risque. La vérification
@@ -259,9 +289,9 @@ $P^{-1}(AX + XA)P = P^{-1}BP = C.$
 
 Le membre de gauche se développe par distributivité :
 
-$P^{-1}AXP + P^{-1}XAP = P^{-1}A PP^{-1} XP + P^{-1}X PP^{-1} AP$
-$\{_{=}\}_{I}\{_{2} \} \{_{=}\}_{I}\{_{2} \}$
+$P^{-1}AXP + P^{-1}XAP = P^{-1}A P\{ P\}\{^{-}\}^{1} XP + P^{-1}X \{PP\}\{^{-}\}^{1} AP$
 
+$=I2 =I2$
 $= (P^{-1}AP)(P^{-1}XP) + (P^{-1}XP)(P^{-1}AP).$
 
 Or $P^{-1}AP = P^{-1}(PDP^{-1})P = (P^{-1}P)D(P^{-1}P) = D$, et $P^{-1}XP = Y$ par définition. Donc
@@ -308,19 +338,27 @@ double. Une copie qui ne traite que le sens direct répond à moitié.
 **Question 5 (a)**
 
 **Stratégie.** Pur calcul : $C = P^{-1}BP$, deux produits $2 \times 2$ successifs. On calcule d'abord $P^{-1}B$,
-puis on multiplie par $P$. $\bigl( \bigr) \bigl( \bigr)$
-$4 4 -_{1} -1 -1$
+puis on multiplie par $P$.
+$\bigl( 4 4 \bigr) -_{1} \bigl(-1 -1\bigr)$
 **Rédaction.** Avec $B =$ et $P =$ :
 $-2 -2 1 2$
 
-$P-1B = \bigl(-11 -21\bigr)\bigl(-42 -42\bigr) = \bigl((-(11\right)\left(44\right) ++ \left(-2)1(-)(2-)2) (-(11\right)\left(44\right) ++ \left(-2)1(-)(2-)2)\bigr) = \bigl(-02 -02\bigr).$
+$-_{1} \bigl(-1 -1\bigr)\bigl( 4 4 \bigr) \bigl((-1\right)\left(4\right) + \left(-1)(-2) (-1\right)\left(4\right) + \left(-1)(-2)\bigr) \bigl(-2 -2\bigr)$
+$P B = = = .$
+$1 2 -2 -2 (1 4 + 2)(-2) (1 4 + 2)(-2) 0 0$
 
 Puis
-$C = (P-1B)P = \bigl(-02 -02\bigr)\bigl(-12 -11\bigr)$
+$-_{1} \bigl(-2 -2\bigr)\bigl(-2 -1\bigr)$
+$C = (P B)P =$
+$0 0 1 1$
 
-$= \bigl((-2)(-2)0+ (-2)(1) (-2)(-1)0+ (-2)(1)\bigr) = \bigl(4 -0 2 2 -0 2\bigr).$
+$\bigl((-2)(-2) + (-2)(1) (-2)(-1) + (-2)(1)\bigr) \bigl(4 - 2 2 - 2\bigr)$
+$= = .$
+$0 0 0 0$
 
-$C = P^{-1}BP = \bigl(20 00\bigr)$
+$-_{1} \bigl(2 0\bigr)$
+$C = P BP =$
+$0 0$
 
 $\square$
 
@@ -333,21 +371,29 @@ Retenir le sens : $Y = P^{-1}XP$ et $C = P^{-1}BP$, avec $P^{-1}$ à gauche dans
 
 **Question 5 (b)**
 
-**Stratégie.** On pose $Y = \bigl(ac db\bigr)$ comme le suggère l'énoncé et on calcule $DY + Y D$ avec
-
+$\bigl(a b\bigr)$
+**Stratégie.** On pose $Y =$ comme le suggère l'énoncé et on calcule $DY + Y D$ avec
+$c d$
 $D = diag(-1,1)$. La multiplication par une matrice diagonale à gauche multiplie les lignes, à droite
-les colonnes : le système ob $\bigl($ tenu est $\bigr)$ diagonal, $\bigl($ chaqu $\bigr)$ e coefficient de $Y$ est traité séparément.
-$-1 0 a b$
+les colonnes : le système obtenu est diagonal, chaque coefficient de $Y$ est traité séparément.
+$\bigl(-1 0\bigr) \bigl(a b\bigr)$
 **Rédaction.** Avec $D =$ et $Y =$ :
 $0 1 c d$
 
-$DY = \bigl(-01 01\bigr)\bigl(ac db\bigr) = \bigl(-ca -db\bigr), Y D = \bigl(ac db\bigr)\bigl(-01 01\bigr) = \bigl(--ac db\bigr).$
+$\bigl(-1 0\bigr)\bigl(a b\bigr) \bigl(-a -b\bigr) \bigl(a b\bigr)\bigl(-1 0\bigr) \bigl(-a b\bigr)$
+$DY = = , Y D = = .$
+$0 1 c d c d c d 0 1 -c d$
 
-Donc $DY + Y D = \bigl(-02a 20d\bigr).$
+Donc
+$\bigl(-2a 0 \bigr)$
+$DY + Y D = .$
+$0 2d$
 
-L'équation $DY + Y D = C = \bigl(20 00\bigr)$ équivaut donc, par identification des quatre coefficients, au
-
-système $\left\{$
+$\bigl(2 0\bigr)$
+L'équation $DY + Y D = C =$ équivaut donc, par identification des quatre coefficients, au
+$0 0$
+système
+$\left\{$
 $\right\}\left\{0-2=a0= 2 \left\{\right\}a = -1$
 
 $\Leftarrow\Rightarrow d = 0$
@@ -355,7 +401,9 @@ $\right\}\left\{02d==00 \right\}\left\{b$ et $c$ quelconques.
 
 L'ensemble des solutions est donc
 
-$\mathcal{S}_{Y} = \bigl\{\bigl(-c1 0b\bigr) ; (b,c) \in \mathbb{R}^{2}\bigr\}$
+$\bigl\{\bigl(-1 b\bigr) 2\bigr\}$
+$\mathcal{S}_{Y} = ; (b,c) \in \mathbb{R}$
+$c 0$
 
 $\square$
 
@@ -366,8 +414,8 @@ deux non nuls. L'image de $\Phi_{D}$ est donc exactement l'ensemble des matrices
 exactement celui des matrices de diagonale nulle : c'est la clef de la question 6.
 
 **Commentaire du correcteur.** Trois choses distinguent une réponse complète. D'abord, le
-calcul de $Y D$ : la multiplication à droite par $diag(-1,1)$ agit sur les colonnes (p $\bigl($ re$-$ m $2$ i $a$ ère $0$ co $\bigr)$ lonne
-
+calcul de $Y D$ : la multiplication à droite par $diag(-1,1)$ agit sur les colonnes (première colonne
+$\bigl(-2a 0 \bigr)$
 multipliée par $-1$), pas sur les lignes; échanger les deux rôles donne $DY + Y D =$ par
 $0 2d$
 chance dans ce cas, mais un raisonnement faux. Ensuite, il faut voir que $b$ et $c$ sont libres et le dire :
@@ -381,17 +429,22 @@ peut ajouter, en une ligne, que $\mathcal{S}_{Y}$ est un sous-espace affine de d
 **Stratégie.** La question 4 dit que $X$ est solution de (E) si et seulement si $Y = P^{-1}XP$ est
 solution de $DY + Y D = C$. On remonte donc par $X = PY P^{-1}$, en gardant les deux paramètres $b$
 et $c$ jusqu'au bout. On calcule $PY$ puis $(PY )P^{-1}$.
-**Rédaction.** D'après les q $\bigl($ u$-$ es $1$ tion $b$ s $\bigr)$ 4 et 5(b), l'ensemble des solutions de (E) est $\{PY P^{-1} ; Y \in$
-
-$\mathcal{S}_{Y} \}$. Soit $(b,c) \in \mathbb{R}^{2}$ et $Y =$ . Alors
+**Rédaction.** D'après les questions 4 et 5(b), l'ensemble des solutions de (E) est $\{PY P^{-1} ; Y \in$
+$2 \bigl(-1 b\bigr)$
+$\mathcal{S}_{Y} \}$. Soit $(b,c) \in \mathbb{R}$ et $Y =$ . Alors
 $c 0$
 
-$PY = \bigl(-12 -11\bigr)\bigl(-c1 0b\bigr) = \bigl((-(21\right)\left(--11\right) ++ \left(-1)1c)c (-(21\right)bb ++ \left(-1)1\cdot)0\cdot 0\bigr) = \bigl(c2--1c -b2b\bigr),$
+$\bigl(-2 -1\bigr)\bigl(-1 b\bigr) \bigl((-2\right)\left(-1\right) + \left(-1)c (-2\right)b + \left(-1) \cdot 0\bigr) \bigl(2 - c -2b\bigr)$
+$PY = = = ,$
+$1 1 c 0 (1 -1 + 1)c (1 b + 1) \cdot 0 c - 1 b$
 
-puis $X = (PY )P_{-1} = \bigl(2c --1c -b2b\bigr)\bigl(-11 -21\bigr) = \bigl(--\left(2c--c1\right)-+2bb --\left(c2--1c\right) +- 24bb\bigr).$
+puis
+$-_{1} \bigl(2 - c -2b\bigr)\bigl(-1 -1\bigr) \bigl(-\left(2 - c\right)- 2b -\left(2 - c\right) - 4b\bigr)$
+$X = (PY )P = = .$
+$c - 1 b 1 2 - c - 1 + b - c - 1 + 2b$
 
-En développant : $\bigl\{\bigl( \bigr) \bigr\}$
-$c - 2b - 2 c - 4b - 2 2$
+En développant :
+$\bigl\{\bigl(c - 2b - 2 c - 4b - 2 \bigr) 2\bigr\}$
 $\mathcal{S}_{X} = ; (b,c) \in \mathbb{R}$
 $-c + b + 1 -c + 2b + 1$
 
@@ -399,16 +452,23 @@ $\square$
 
 On peut présenter ce résultat sous forme affine, ce qui est plus lisible :
 
-$X = X_{0} + bM_{b} + cM_{c}, X_{0} = \bigl(-12 -12\bigr), M_{b} = \bigl(-12 -24\bigr), M_{c} = \bigl(-11 -11\bigr).$
+$\bigl(-2 -2\bigr) \bigl(-2 -4\bigr) \bigl( 1 1 \bigr)$
+$X = X_{0} + bM_{b} + cM_{c}, X_{0} = , M_{b} = , M_{c} = .$
+$1 1 1 2 -1 -1$
 
 Vérification (indispensable) sur la solution particulière $X_{0}$ (cas $b = c = 0$) :
 
-$AX_{0} = \bigl(-23 -34\bigr)\bigl(-12 -12\bigr) = \bigl(-64-+43 -64-+43\bigr) = \bigl(-21 -21\bigr),$
+$\bigl(-3 -4\bigr)\bigl(-2 -2\bigr) \bigl( 6 - 4 6 - 4 \bigr) \bigl( 2 2 \bigr)$
+$AX_{0} = = = ,$
+$2 3 1 1 -4 + 3 -4 + 3 -1 -1$
 
-$X_{0}A = \bigl(-12 -12\bigr)\bigl(-23 -34\bigr) = \bigl(-63-+42 -84-+63\bigr) = \bigl(-21 -21\bigr),$
+$\bigl(-2 -2\bigr)\bigl(-3 -4\bigr) \bigl( 6 - 4 8 - 6 \bigr) \bigl( 2 2 \bigr)$
+$X_{0}A = = = ,$
+$1 1 2 3 -3 + 2 -4 + 3 -1 -1$
 
-d'où $AX_{0} + X_{0}A = \bigl(-42 -42\bigr) = B$. On vérifie de même que $M_{b}$ et $M_{c}$ sont dans le noyau :
-
+$\bigl( 4 4 \bigr)$
+d'où $AX_{0} + X_{0}A = = B$. On vérifie de même que $M_{b}$ et $M_{c}$ sont dans le noyau :
+$-2 -2$
 $AM_{b} + M_{b}A = 0$ et $AM_{c} + M_{c}A = 0$.
 
 $X = X\mathcal{S}_{X0}+ bM_{b} + cM_{c}$
@@ -436,29 +496,40 @@ $X_{0} + Vect(M_{b},M_{c})$ n'est pas exigée mais montre qu'on a compris la nat
 
 **Stratégie.** Même méthode : calculer $C = P^{-1}BP$ pour le nouveau $B$, puis regarder si l'équation
 $DY + Y D = C$ est compatible. La remarque de la question 5(b) permet de prévoir la réponse :
-$DY + Y D$ est toujours **d** $\bigl($ **iagonale**, d $\bigr)$ onc l'équation n'a de solution que si $C$ l'est.
-$1 1$
+$DY + Y D$ est toujours **diagonale**, donc l'équation n'a de solution que si $C$ l'est.
+$\bigl( 1 1 \bigr)$
 **Rédaction.** Ici $B =$ . On calcule
 $-1 -1$
 
-$P_{-1}B = \bigl(-11 -21\bigr)\bigl(-11 -11\bigr) = \bigl(-11-+21 -11-+21\bigr) = \bigl(-01 -01\bigr),$
+$-_{1} \bigl(-1 -1\bigr)\bigl( 1 1 \bigr) \bigl(-1 + 1 -1 + 1\bigr) \bigl( 0 0 \bigr)$
+$P B = = = ,$
+$1 2 -1 -1 1 - 2 1 - 2 -1 -1$
 
-puis $C = (P-1B)P = \bigl(-01 -01\bigr)\bigl(-12 -11\bigr)$
+puis
+$-_{1} \bigl( 0 0 \bigr)\bigl(-2 -1\bigr)$
+$C = (P B)P =$
+$-1 -1 1 1$
 
-$= \bigl((-1)(-2)0+ (-1)(1) (-1)(-1)0+ (-1)(1)\bigr) = \bigl(01 00\bigr).$
+$\bigl( 0 0 \bigr) \bigl(0 0\bigr)$
+$= = .$
+$(-1)(-2) + (-1)(1) (-1)(-1) + (-1)(1) 1 0$
 
-D'après la que $\bigl($ st $a$ ion $b$ 4 $\bigr)$, $X$ est solution de (E) si et seulement si $Y = P^{-1}XP$ vérifie $DY + Y D = C$.
-
+D'après la question 4, $X$ est solution de (E) si et seulement si $Y = P^{-1}XP$ vérifie $DY + Y D = C$.
+$\bigl(a b\bigr)$
 Or, avec $Y =$ , le calcul de la question 5(b) donne
 $c d$
 
-$DY + Y D = \bigl(-02a 20d\bigr).$
+$\bigl(-2a 0 \bigr)$
+$DY + Y D = .$
+$0 2d$
 
 Cette matrice est **toujours diagonale**, quels que soient $a,b,c,d$. Or $C$ possède le coefficient $1$ en
 position $(2,1)$ : l'égalité $DY +Y D = C$ imposerait $0 = 1$, ce qui est absurde. Il n'existe donc aucune
 matrice $Y$ solution, donc aucune matrice $X$ solution.
 
-Pour $B = \bigl(-11 -11\bigr),$ l'équation (E) n'admet aucune solution.
+$\bigl( 1 1 \bigr)$
+Pour $B = ,$ l'équation (E) n'admet aucune solution.
+$-1 -1$
 
 $\square$
 
@@ -524,7 +595,8 @@ seul est une réponse, pas un calcul. On peut noter au passage que $I_{0} > 0$, 
 **Question 2 (a)**
 
 **Stratégie.** Dérivée d'un produit puis simplification. L'énoncé fabrique volontairement une fonction dont la dérivée est exactement l'intégrande de $I_{1}$.
-déri **R** va **é** t **d** io **a** n **ct** d **i** u **on** p**.** roSdouitit $gx:\mapsto\mathbb{R}x\rightarrow\cdot e\mathbb{R}_{x}$,: $g(x) = xe^{x} - e^{x}$. L'énoncé admet la dérivabilité de $g$ sur $\mathbb{R}$. Par
+**Rédaction.** Soit $g : \mathbb{R} \rightarrow \mathbb{R}$, $g(x) = xe^{x} - e^{x}$. L'énoncé admet la dérivabilité de $g$ sur $\mathbb{R}$. Par
+dérivation du produit $x \mapsto x \cdot e^{x}$ :
 
 $g^{\prime}(x) = \bigl(1 \times e^{x} + x \times e^{x}\bigr) - e^{x} = e^{x} + xe^{x} - e^{x}.$
 
@@ -661,8 +733,10 @@ $I_{n} = \int_{0}^{1} x^{n}e^{x} dx \leq \int_{0}^{1} ex^{n} dx = e\int_{0}^{1} 
 Or, une primitive de $x \mapsto x^{n}$ sur $[0,1]$ est $x \mapsto \frac{x^{n+1}}{n + 1}$ (le dénominateur $n + 1$ ne s'annule jamais
 
 puisque $n \in \mathbb{N}$), donc
-$\int_{0}^{1} x^{n} dx = \bigl[\frac{x^{n+1}}{n + 1}\bigr]_{0}^{1} = \frac{1}{n + 1} - 0 = \frac{1}{n + 1}.$
+$n \bigl[ \bigr]^{1}$
+$\int_{0}^{1} x dx = \frac{x^{n+1}}{n + 1} = \frac{1}{n + 1} - 0 = \frac{1}{n + 1}.$
 
+$0$
 Finalement :
 $\forall n \in \mathbb{N}, 0 \leq I_{n} \leq \frac{e}{n + 1}$
 
@@ -701,7 +775,9 @@ sa limite ») : l'encadrement fait le travail en une seule fois.
 **Commentaire du correcteur.** Le piège est de croire que la décroissance suffit à prouver que
 la limite est nulle : une suite décroissante minorée par $0$ peut très bien converger vers $0,5$. Il faut
 la majoration. Symétriquement, une copie qui invoque l'encadrement doit citer les deux bornes et
-làiecuil.arslilmimitieteds,anets pl'ainstéseguralelem»enstanécsrtirheéo«rè $Im^{n}$ e $\rightarrow$ ad $0$ appatér :lelsagveonideapramrels'e»n.cEadnrfienm,eonnt nesetplaeusteuplaesa«ttpenasdsueer
+leurs limites, et pas seulement écrire « $I_{n} \rightarrow 0$ par les gendarmes ». Enfin, on ne peut pas « passer
+à la limite dans l'intégrale » sans théorème adapté : la voie par l'encadrement est la seule attendue
+ici.
 
 **Question 6 (a)**
 
@@ -770,17 +846,18 @@ limite, mais elle reste une faute.
 **Question 6 (c)**
 
 **Stratégie.** On multiplie l'expression de 6(b) par $n$ et on fait apparaître le quotient $\frac{n}{n+1}$, dont la
-limite est $1$, puis on utilis $e_{\ast}I_{n+1} \rightarrow 0$ (question 5(c)). L'équivalent s'en déduit par définition.
-**Rédaction.** Soit $n \in \mathbb{N}$ . D'après la question 6(b),
+limite est $1$, puis on utilise $I_{n+1} \rightarrow 0$ (question 5(c)). L'équivalent s'en déduit par définition.
+**Rédaction.** Soit $n \in \mathbb{N}^{\ast}$. D'après la question 6(b),
 
 $nI_{n} = \frac{n}{n + 1}\bigl(e - I_{n+1}\bigr).$
 
 Étudions séparément les deux facteurs quand $n \rightarrow +\infty$ :
 
-$\frac{n}{n + 1} = \frac{1}{1 +}_{\frac{1}{n}} -_{n}-_{\rightarrow}--_{+}-_{\infty}\rightarrow 1, e - I_{n+1} -_{n}-_{\rightarrow}--_{+}-_{\infty}\rightarrow e - 0 = e,$
+$\frac{n}{n + 1} = \frac{1}{1 +} -_{n}-_{\rightarrow}--_{+}-_{\infty}\rightarrow 1, e - I_{n+1} -_{n}-_{\rightarrow}--_{+}-_{\infty}\rightarrow e - 0 = e,$
+$\frac{1}{n}$
 
-lPaasrepcoronddueitlimdeitleimveitneasn:t de la question 5(c) (si $I_{n} \rightarrow 0$ alors la suite extraite $I_{n+1} \rightarrow 0$ également).
-
+la seconde limite venant de la question 5(c) (si $I_{n} \rightarrow 0$ alors la suite extraite $I_{n+1} \rightarrow 0$ également).
+Par produit de limites :
 $n_{\rightarrow}lim_{+\infty}nI_{n} = 1 \times e = e.$
 
 Comme $e /= 0$, cela signifie exactement que $\frac{I_{n}}{e/n} = \frac{nI_{n}}{e} \rightarrow 1$, c'est-à-dire
@@ -806,14 +883,14 @@ propre d'un équivalent, qui ne garantit qu'un quotient tendant vers $1$, pas un
 les premiers rangs.
 
 **Commentaire du correcteur.** C'est la question la plus délicate de l'exercice, pour deux raisons.
-Dé $I$ t'aai $\sim$ bto $n_{\frac{e}{n+1}}$ rudl,lel,eàoppnaasnrsteairgpeoduedrelraa $n$ imt $I^{n}$ raije $\rightarrow$ onrac $e$ toinàonc $I$ l $u^{n}$ dree $\sim$.5E( $e$ b$/$ n) $n$ su:ditueenm,eialmnfdaaeujotdrreaétsdiioisrnteenrqeàudelao $e$ ntn$/=$ enet $0$ jaat:miosaniislda'uélncimréiriqteuedivdiaruelecpntretom(dpeunaitrt
-
-$n$
+D'abord, le passage de $nI_{n} \rightarrow e$ à $I_{n} \sim e/n$ demande de dire que $e /= 0$ : si la limite du produit
+était nulle, on ne pourrait rien conclure. Ensuite, il faut résister à la tentation d'écrire directement
+$I_{n} \sim \frac{e}{n+1}$ à partir de la majoration de 5(b) : une majoration ne donne jamais un équivalent (par
 exemple $I_{n} \leq e/(n + 1)$ serait aussi vraie pour la suite nulle). L'équivalent $e/n$ et le majorant
 $e/(n + 1)$ sont d'ailleurs eux-mêmes équivalents entre eux, mais cela ne se déduit pas de l'inégalité
-etsaexubtrlleea.it1Aemudto'runentereerrsequuuitreeplcaoosncsovibnelrvegeer:ngcterenocicreoendqveuere $n$ g $IIe^{n}v^{+}$ v $e^{1}$ errs $\rightarrow$ sla $e0$ medsêtemmleeanntlideme(i $7$ uten $\times$,ei $0$ ln$,$ s $3$ ou $0$ uffi $5$ v $5$ etll $\approx$ deed $2$ él$,$ e $1$ m $4$ monpesontutriraotn $e$ ino $\approx$ ner;. $2$ u$,$ E $7$ nn $2$ efi)sn:u,iutlnae
-
-$n$
+seule. Autre erreur possible : croire que $I_{n+1} \rightarrow 0$ demande une nouvelle démonstration; une suite
+extraite d'une suite convergente converge vers la même limite, il suffit de le mentionner. Enfin, la
+table 1 montre que la convergence de $nI_{n}$ vers $e$ est lente ( $7 \times 0,3055 \approx 2,14$ pour $e \approx 2,72$) : un
 contrôle numérique sur les premiers rangs ne « prouve » rien mais ne doit pas non plus faire douter
 du résultat.
 ## Exercice de Probabilités
@@ -966,8 +1043,9 @@ $P(X = 1) = P(R_{1}) = \frac{1}{3}.$
 d'où, par la question 2(b),
 $P(X = 2) = P(V_{1} \cap R_{2}) = \frac{1}{3}.$
 
-— $\left(XX ==33))=$ si $V$ gn $\cap$ ifi $V$ e q $\cap$ ue $R$ le,sd'doeùu,xpaprrelma iqeursesttiiorang3es, donnent des vertes et le troisième la rouge :
-$1 2 3$
+— $\left(X = 3)$ signifie que les deux premiers tirages donnent des vertes et le troisième la rouge :
+$X = 3) = V_{1} \cap V_{2} \cap R_{3}$, d'où, par la question 3,
+
 $P(X = 3) = P(V_{1} \cap V_{2} \cap R_{3}) = \frac{1}{3}.$
 
 Contrôle. Les trois événements $(X = 1)$, $(X = 2)$, $(X = 3)$ forment un système complet d'événements
@@ -1078,8 +1156,8 @@ $P(Y = 3) = \frac{N - 1}{N^{2}}$
 $\square$
 
 Contrôle. Pour $N = 3$ : $P(Y = 3) = \frac{2}{9} \approx 0,222$, valeur bien comprise entre $0$ et $1$. Pour $N$ grand,
-$P$ de $(Y$ vo $=$ ir $3$ la$)$ r $\approx$ ou $\frac{1}{N}$ ge $\rightarrow$, do $0$ n:cc $Y$'estesltoggirqauned,.car avec beaucoup de vertes il faut typiquement longtemps avant
-
+$P(Y = 3) \approx \frac{1}{N} \rightarrow 0$ : c'est logique, car avec beaucoup de vertes il faut typiquement longtemps avant
+de voir la rouge, donc $Y$ est grand.
 **Commentaire du correcteur.** L'énoncé demande de calculer « soigneusement », ce qui désigne
 précisément les deux justifications à ne pas escamoter : incompatibilité pour avoir le droit d'additionner, indépendance pour avoir le droit de multiplier. Une copie qui enchaîne les fractions sans ces
 deux mots répond à moitié. Piège de calcul : le terme $p^{2}q$ correspond à « rouge, rouge, verte » et vaut
@@ -1114,14 +1192,17 @@ $\bullet$ Indépendance. Les tirages sont effectués avec remise, donc les évé
 distincts sont mutuellement indépendants. Chaque scénario est une intersection de $k-1$ événements
 de même nature suivis d'un dernier :
 
-$P\bigl(R_{1} \cap \cdot\cdot\cdot \cap R_{k-1} \cap V_{k}\bigr) = p^{k-1}q = \bigl(\frac{1}{N}\bigr)^{k-1} \frac{N - 1}{N} = \frac{N - 1}{N^{k}},$
+$k_{-1} \bigl( \bigr)^{k-1}$
+$P\bigl(R_{1} \cap \cdot\cdot\cdot \cap R_{k-1} \cap V_{k}\bigr) = p q = \frac{1}{N} \frac{N - 1}{N} = \frac{N - 1}{N^{k}},$
 
-$P\bigl(V_{1} \cap \cdot\cdot\cdot \cap V_{k-1} \cap R_{k}\bigr) = q^{k-1}p = \bigl(\frac{N - 1}{N}\bigr)^{k-1} \frac{1}{N} = \frac{(N - 1)^{k-1}}{N^{k}}.$
+$k_{-1} \bigl( \bigr)^{k-1}$
+$P\bigl(V_{1} \cap \cdot\cdot\cdot \cap V_{k-1} \cap R_{k}\bigr) = q p = \frac{N - 1}{N} \frac{1}{N} = \frac{(N - 1)^{k-1}}{N^{k}}.$
 
 $\bullet$ Conclusion.
 $P(Y = k) = \frac{N - 1}{N^{k}} + \frac{(N - 1)^{k-1}}{N^{k}}.$
 
-$\forall k \geq 2, P(Y = k) = \frac{(N - 1) + (N - 1)^{k-1}}{N^{k}} = \frac{N - 1}{N^{k}} + \bigl(\frac{N - 1}{N}\bigr)^{k-1} \frac{1}{N}$
+$\bigl( \bigr)^{k-1}$
+$\forall k \geq 2, P(Y = k) = \frac{(N - 1) + (N - 1)^{k-1}}{N^{k}} = \frac{N - 1}{N^{k}} + \frac{N - 1}{N} \frac{1}{N}$
 
 $\square$
 Contrôles. Pour $k = 2$ : $P(Y = 2) = \frac{(N-1)+(N-1)}{N^{2}} = \frac{2(N-1)}{N^{2}}$, ce qui est bien $P(R_{1} \cap V_{2})+P(V_{1} \cap$
@@ -1147,7 +1228,11 @@ $k - 1$ tirages « verte », probabilité $q^{k-1}$
 puis un basculement au $k$-ième. Ils sont incompatibles (ils diffèrent dès le premier tirage), ce qui
 autorise l'addition des probabilités.
 
-$PP^{\frac{k 2 3 4 5 6}{P Y = k pour N = 3 0,4444 0,2222 0,1235 0,0741 0,0466}}\left((YY == kk\right))$ ppoouurr $NN == 410 00,,31785000 00,,10897050 00,,10177327 00,,00862506 00,,00650910$
+$\frac{k 2 3 4 5 6}{P Y = k pour N = 3 0,4444 0,2222 0,1235 0,0741 0,0466}$
+
+$\left( \right)$
+$P Y = k$ pour $N = 4 0,3750 0,1875 0,1172 0,0820 0,0601$
+$P(Y = k)$ pour $N = 10 0,1800 0,0900 0,0737 0,0656 0,0590$
 
 **Table 3** – Valeurs approchées de $P(Y = k) = \frac{(N - 1) + (N - 1)^{k-1}}{N^{k}}$. Plus $N$ est grand, plus la
 
@@ -1166,7 +1251,8 @@ $2 3 4 5 6 7 8$
 $k$
 
 **Figure 8** – Diagramme en bâtons de la loi de $Y$ pour trois valeurs de $N$. La décroissance est
-qdu'aeudtaunvteprltu»s,lednotmeiqnueee $N$ t deésctrogîrtadned p:lluesteernmpelu $\bigl($ s $\frac{N-1}{N}$ lent $\bigr)e^{k}m^{-1}$ en $\frac{1}{N}$ t., qui correspond au scénario « on ne voit
+d'autant plus lente que $N$ est grand : le terme $\bigl(\frac{N-1}{N}\bigr)^{k-1} \frac{1}{N}$, qui correspond au scénario « on ne voit
+que du vert », domine et décroît de plus en plus lentement.
 
 **Remarque.** Hors question, mais éclairant pour vérifier la cohérence : le scénario « vertes puis
 rouge » signifie que le rang de la première rouge suit une loi géométrique de paramètre $p = \frac{1}{N}$,

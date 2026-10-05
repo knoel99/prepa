@@ -18,9 +18,9 @@ Le problème est composé de deux parties totalement indépendantes.
 La première, Synthèse de la cyrnéine A, suit la synthèse totale décrite par l'équipe de Gademann
 d'un diterpène tricyclique 5-6-7 à partir de la $(-)$- $(R)$-carvone, molécule du « réservoir de chiralité
 ». Le fil conducteur est la **construction contrôlée des cycles** : contraction de cycle par ozonolyse
-esutiveniefind'upnaer amldigorlaistaiotinon1,i2ntsruarmuonléccualrabiréeno(ï6de $\rightarrow$ (65) $\rightarrow$, pu7i)s. **e** O **x** n **pa** y **n** v **s** i **i** s **o** i **n** te plaarsrtééaréroracnhgimemiee,nlta dReMCNla $i_{1}$ sHen,
-
-l'analyse orbitalaire (cycloaddition 1,3-dipolaire), les mécanismes ioniques classiques (aldolisationcrotonisation, alkylation d'énolate, addition conjuguée) et la catalyse organométallique (formylation
+suivie d'une aldolisation intramoléculaire (6 $\rightarrow$ 5), puis **expansion** par réarrangement de Claisen
+et enfin par migration 1,2 sur un carbénoïde (6 $\rightarrow$ 7). On y visite la stéréochimie, la RMN $1$ H,
+l'analyse orbitalaire (cycloaddition 1,3-dipolaire), les mécanismes ioniques classiques (aldolisation-crotonisation, alkylation d'énolate, addition conjuguée) et la catalyse organométallique (formylation
 de Stille).
 La seconde, Recyclage des batteries lithium-ion, est un problème de chimie inorganique et physique. On part de la structure cristalline de $LiCoO_{2}$, on modélise la cinétique de lixiviation par le
 modèle à cœur rétractant, on sépare $Mn^{2+}$ et $Co^{2+}$ par précipitation oxydante à l'aide de diagrammes
@@ -191,9 +191,10 @@ par un carbone : on explore le rang suivant.
 
 Substituant Atomes portés (hors C9), par ordre décroissant Rang
 
-CCC418 $\left(COC,,,CHC,,,CHH\right)$ ——— $s$ Cil $p$ 7 $p^{2}$ oe:trCtde3e,OuCxH3,HdCu2pelitqHué, C5 **bac**
-
-$CH_{3} \left(H,H,H\right)$ **d**
+C1 $\left(O,C,H\right)$ — il porte OH, C2 et H **a**
+C4 $C,C,C$ — $sp^{2}$ : C3, C3 dupliqué, C5 **b**
+C8 $\left(C,H,H\right)$ — C7 et deux H **c**
+$CH_{3} H,H,H$ **d**
 
 Le classement se lit sur la première différence : $O > C$ place C1 devant C4 (la duplication de C3
 ne compense pas l'absence d'oxygène); puis $(C,C,C) > (C,H,H) > (H,H,H)$. D'où
@@ -202,7 +203,9 @@ C1 $>$ C4 $>$ C8 $> CH_{3}.$
 
 Sur le Schéma 1, le méthyle (priorité $d$) est représenté par une liaison grasse, donc dirigé vers
 l'observateur. Les trois autres substituants apparaissent, dans le plan de la figure, dans les directions :
-q $\rightarrow$ Cu1iCvc4eorr $\rightarrow$ srelsaCpgo8an(udgcrahaueitc,hàCe4 $S\rightarrow$ vseibraslesles $\rightarrow$ ubbahssat,iutCtu-8adnrvtoei $d$ rtseé)ltesaeihtafaàuittl'dàaradrnirèsorilete.es.CeLonems **t** pm **r** ae **i** r **g** ci **o** ol **n** uers **o** st **m** $a$ e **é** n $\rightarrow$ **t** a **r** v **i** $b$ **q** an **u** $\rightarrow$ t **e**, $c$ (o,anncti'nei-svhte-oràrs-aediri:ree),Cc1e
+C1 vers la gauche, C4 vers le bas, C8 vers le haut à droite. Le parcours $a \rightarrow b \rightarrow c$, c'est-à-dire C1
+$\rightarrow$ C4 $\rightarrow$ C8 (gauche $\rightarrow$ bas $\rightarrow$ haut-droite) se fait dans le sens **trigonométrique** (anti-horaire), ce
+qui correspondrait à $S$ si le substituant $d$ était à l'arrière. Comme il est en avant, on inverse :
 
 C9 est de configuration $R.$
 
@@ -210,9 +213,10 @@ C9 est de configuration $R.$
 
 Substituant Atomes portés (hors C6) Rang
 
-CCC7154 $\left(COC,,,HCC,,,CHH\right)$ —— $s$ O $pH^{2}$,: CC1130,, HC10 dupliqué, C4 **bac**
-
-$CH_{3} \left(H,H,H\right)$ **d**
+C14 $\left(O,C,H\right)$ — OH, C13, H **a**
+C5 $C,C,C$ — $sp^{2}$ : C10, C10 dupliqué, C4 **b**
+C7 $\left(C,H,H\right)$ **c**
+$CH_{3} H,H,H$ **d**
 
 Ici le méthyle (priorité $d$) est représenté par une liaison hachurée, donc dirigé vers l'arrière : le
 sens se lit directement. Sur la figure, C14 pointe vers le bas à droite, C5 vers le bas à gauche et C7
@@ -266,36 +270,40 @@ allyliques du cycle, $H_{c}$ le méthine porteur du groupe isopropényle.
 
 **Attribution, signal par signal.**
 
-ilnatcéo $\delta$ gnr $=$ ejurg $6$ pa$,$ o $7$ isu $4$ ornp1pH $C$ m $=$ d( $C$ a1n$-$ Hs $C$,la $=t$,z $O$ o $J$ nae $=$ pdp $6$ eas$,$ u $1$ pvrHroitzt)ocne$-$ sc $\rightarrow$ éatrhb $H$ y $o^{a}$ lné.enCieq'neuseétsle.dc $H$ et $r_{a}$ looenisnst(lpefoorsrmitgénepamalrélesCop3m,luècsraerd $b_{+}$ éob $C$ nl $3$ ien$-\beta$ d $C$ éd, $2$' $=$ eutn $C$ el $1$ eé$-$ nse $O$ ou $n_{-}$ le)à:,
-
+$\delta = 6,74$ ppm (1H, $t$, $J = 6,1$ Hz) $-\rightarrow H_{a}$. C'est de loin le signal le plus déblindé, et le seul à
+intégrer pour 1H dans la zone des protons éthyléniques. $H_{a}$ est porté par C3, carbone $\beta$ d'une énone :
+la conjugaison $C=C-C=O$ appauvrit ce carbone en électrons (forme mésomère $+C3-C2=C1-O^{-}$),
 d'où un déblindage bien supérieur à celui d'un proton éthylénique ordinaire (Annexe 8 : 4,5–7,2 ppm
 pour $H-C=C$, ici en haut de la fourchette). La multiplicité confirme : $H_{a}$ n'a pour voisins que les
 **deux** protons $H_{b}$ portés par C4, d'où un **triplet** $(2 + 1 = 3$ raies$)$ avec $3J \approx 6$ Hz, valeur cohérente
 avec l'Annexe 9 (couplage vicinal 6–8 Hz).
 
-lcéanriq $\delta$ cue $=$ tetse $4$ t$,$ e $7$ dr $9$ omuebitnl $4$ ea$,$ u $7$ lxi $4$ aidpsuopnmgrno('1ueHpstecpihsaaoscpucrnoopn, éjsuningyguleuéle(e)At.snIlnlaserxgaeepsp8)a:$-$ ra4 $\rightarrow$ i,s5s– $H$ e7 $n^{g}$,t2eàpt p $H$ dm $e^{g}u^{\prime}$;.xiClsdeésspoolnnatcteelmnesebdnaetssudxdeipslratoinftoocutnsrscphéatehrtcytee-
-
+$\delta = 4,79$ et $4,74$ ppm (1H chacun, singulets larges) $-\rightarrow H_{g}$ et $H_{g}\prime$. Ce sont les deux protons éthyléniques terminaux du groupe isopropényle (Annexe 8 : 4,5–7,2 ppm; ils sont en bas de la fourchette
+car cette double liaison n'est pas conjuguée). Ils apparaissent à deux déplacements distincts parce
 qu'ils sont **diastéréotopes** : ils sont géminés sur un carbone $sp^{2}$ voisin du centre asymétrique C5,
 donc non échangeables par symétrie. Leur multiplicité (singulet large) s'explique par le fait qu'ils
 n'ont pas de voisin vicinal : ne restent que le couplage géminé sur carbone $sp^{2}$ (0–3 Hz, Annexe 9)
 et les couplages allyliques à longue distance (0–1 Hz), trop faibles pour être résolus à 300 MHz.
 
-ddo'unn $\delta$ t c $=$ laar $2$ fbo$,8$ ou $1$ nr–yc $2$ hle$,$ e $9$ t( $8$ t $R$ ep$-$ pa $C$ mtt $O$ e(i$-$ n2tH $C$,2 $H$, $m$ 9)8)esp$-$ tp $\rightarrow$ 1m,9,l–els3e,sd1eppurpxomt $H$ o $n^{d}$:s.cLa'eallsytfloiluqaurcsehesuetéletteacndatetéllig'mAorintieénsedxàee 2p8,r4optopoupnrmsu.dneLp'liarnottméogonrlaéetcniuol $\alpha$ ne
-
+$\delta = 2,81$– $2,98$ ppm (2H, $m$) $-\rightarrow$ les deux $H_{d}$. La fourchette de l'Annexe 8 pour un proton en $\alpha$
+d'un carbonyle ( $R-CO-CH$) est 1,9–3,1 ppm : c'est la seule catégorie de protons de la molécule
+dont la fourchette atteint 2,98 ppm, les protons allyliques étant limités à 2,4 ppm. L'intégration
 pour 2H confirme : C6 est le seul $CH_{2}$ en $\alpha$ du carbonyle. Le multiplet non résolu provient de la
 diastéréotopie des deux protons (couplage géminé $2J \approx 13$– $18$ Hz, Annexe 9) et de leur couplage
 avec $H_{c}$.
 
-Cen5.h $\delta$ Ial $=$ uets $2$ td$,3$ ea $2$ lcl–ye $2$ lti$,$ tq $4$ eu $3$ feoppupmarcrh(re1atHptep,op $m$ rat)ràc$-$ e $\rightarrow$ laqud $H$'o $i^{c}$ lu.ebCslte'edlsieatilsseuonrsceriusoloîptprreoontpoépnnoyrsleietsito(aAnnnt $\beta$ nqeduxuieicn8atrè:bg1ro,e5n–yp2loe,u4. rMp1puHmlt:)ipleeltemtse:étislhitieunseet
-
+$\delta = 2,32$– $2,43$ ppm (1H, $m$) $-\rightarrow H_{c}$. C'est le seul proton restant qui intègre pour 1H : le méthine
+C5. Il est allylique par rapport à la double liaison isopropényle (Annexe 8 : 1,5–2,4 ppm) et se situe
+en haut de cette fourchette parce qu'il est de surcroît en position $\beta$ du carbonyle. Multiplet : il est
 couplé à quatre voisins inéquivalents ( $2H_{b}$ et $2H_{d}$).
 
-psurobti $\delta$ sosn $=$ esnt $1$ a$,$ lp $7$ lya $9$ ls–iq $2$ lu'$,$ e $0$ eff $1$ setpdpuamtctry(ac2clHete,(u1 $m$ r,5d)–u2$-$,c $\rightarrow$ 4arpblpeosmnyd),leeul.exMs $H$ m $u^{b}$ lo.tiipPnlsaertdééplboimluinrindlaéesstiomdneê,smiplersnoetroarniesssotndesuqqucuyeecllceei- $C$ dpeu $H$ sis $s^{2}$ uqeusn'(ildCsia4nse-:
+$\delta = 1,79$– $2,01$ ppm (2H, $m$) $-\rightarrow$ les deux $H_{b}$. Par élimination, il ne reste que le $CH_{2}$ en C4 :
+protons allyliques du cycle (1,5–2,4 ppm), les moins déblindés des protons du cycle puisqu'ils ne
+subissent pas l'effet attracteur du carbonyle. Multiplet pour les mêmes raisons que ci-dessus (diastéréotopie et couplages avec $H_{a}$ et $H_{c}$).
 
-téréotopie et couplages avec $H_{a}$ et $H_{c}$).
-
-sno'onnt $\delta$ tle $=$ asudc $1$ ue$,7$ un $7$ xvopmipsémitnhy(v3liecHsin.,aT $s$ lo):uc$-$ se $\rightarrow$ dseoun $H$ x $t^{e}$ ds;oe $\delta$ nst **s** $=$ p **in** o $1$ **g** r$,$ t **u** $7$ é **l** $3$ s **e** p **t** p **s** ap,rmleusn(3ccHoau,rpb $s$ loa)ng$-$ ees $\rightarrow s$ a $pl^{2}$ l $H$ y( $l^{f}$ di.qounLecessa(l $d_{4}$ l $J$ yelui $=$ qxu $0$ see–su $1$,l1sH,5zs–i)g2nn,4'aéutpaxpnmàt )p3aeHts
-
+$\delta = 1,77$ ppm (3H, $s$) $-\rightarrow H_{e}$ ; $\delta = 1,73$ ppm (3H, $s$) $-\rightarrow H_{f}$. Les deux seuls signaux à 3H
+sont les deux méthyles. Tous deux sont portés par un carbone $sp^{2}$ (donc allyliques, 1,5–2,4 ppm) et
+n'ont aucun voisin vicinal : ce sont des **singulets**, les couplages allyliques $(^{4}J = 0$– $1$ Hz) n'étant pas
 résolus. Pour les départager : $H_{e}$ est porté par C2, carbone $\alpha$ d'une énone conjuguée, donc soumis
 en plus à l'effet attracteur et à l'anisotropie du carbonyle voisin; $H_{f}$ est porté par une double liaison
 isolée. On attribue donc le signal le plus déblindé, $\delta = 1,77$ ppm, à $H_{e}$, et $\delta = 1,73$ ppm à $H_{f}$.
@@ -332,28 +340,30 @@ protège d'une erreur de lecture.
 3. La méthode est de raisonner par comparaison de structures encadrantes : entre deux structures
 connues, on identifie les modifications de squelette et de fonctions, puis on les répartit en autant
 d'étapes qu'il y a de flèches, en n'employant que le Document 1 et les réactions du cours. La difficulté
-dleesutreDcfoeonrccmuemenrterenénte 1csuincraqlpacahsbaélqîenudoenenscreoems $6$ tp $\rightarrow$ urnee $7$ lea $\rightarrow$ lcdyo $8$ cll,iesoaeùtsitolenl'-cocyzrcooltneoopnlyaisssasete,ioedtnelsianixtsreàaumcleionlrqéécacuchltaaiîoinrneo.ndsu:cloausresucleapraéabcletiodne
+est concentrée sur la séquence $6 \rightarrow 7 \rightarrow 8$, où le cycle passe de six à cinq chaînons : la seule réaction
+du Document 1 capable de rompre le cycle est l'ozonolyse, et la seule réaction du cours capable de
+le refermer en cinq chaînons est une aldolisation-crotonisation intramoléculaire.
 
-**R** OtéTt **é** r **d** Ba **a** hS **c** y **t** dà **i** r **o** ul **n** aro**.** pbloa **É** rca **t** et **a** ed **p** ed **e** el **1** aso**:** cdé $2$ ituo $\rightarrow$ mnee $4$ nd**—** eprléa **r** s **é** ec **d** na **u** cre **c** vo **t** d **i** ne **o** ec **n** h:l **1** oi**,** lr **2** ufar **d** eu **e** td **l** e**'** d **é** co **n** énr **o** ciu **n** rm **e** é**.** d(LIuIieIr)eco(c $C$ mo $=$ pndo $O$ sitéieo6nnpsaoldrcetoeoLluu.ncOhgenr)o,uu $N$ tpi $a$ eli $B$ mse $H$ enlet**,**
-
-$4$
+**Rédaction. Étape 1 :** $2 \rightarrow 4$ **— réduction 1,2 de l'énone.** Le composé 6 porte un groupement
+OTBS à la place de la cétone de la carvone : il faut donc réduire $C=O$ en alcool. On utilise le
+tétrahydruroborate de sodium en présence de chlorure de cérium(III) (conditions de Luche), $NaBH_{4}$**,**
 $CeCl_{3}$**, MeOH,** $0^{\circ}$ **C**, qui assure l'addition 1,2 sur le carbonyle et non l'addition 1,4 conjuguée.
 
 $4 =$ 2-méthyl-5-(prop-1-én-2-yl)cyclohex-2-én-1-ol (le « carvéol »)
 
-pliraoisp **É** oyn **t** l **a** et, **p** rei **e** stun **2** bosn**:** tit $4$ iusoé $\rightarrow$ perdo $5$ upéc**—** nyyclle **h** e. **y**:O **d** il **r** nf **o** au **g** ut **é** til **n** ihs **a** ye **t** d **i** $H$ r **o** o **n** g **(** é **c1** n **h** e **é** r **imq** la **uioi** d **vs** o **aé** u **lle** b **en** l **c** e **tt)i** li **v,** a **e** i **P** s**.** o **d** Ln**/** e **C** tec**,** romm **à** ipn **b** ao **a** ls **s** eé **s** e **e** 6n **p** pc **r** oo **e** rn **s** tse **s** e **i** r **o** uv **n** nan.gtLrloaaucpdhoeimuibsioole--
-
-$2$
-sélectivité repose sur l'encombrement : l'alcène 1,1-disubstitué exocyclique s'adsorbe beaucoup plus
+**Étape 2 :** $4 \rightarrow 5$ **— hydrogénation chimiosélective.** Le composé 6 porte un groupe isopropyle, et non isopropényle : il faut hydrogéner la double liaison terminale en conservant la double
+liaison trisubstituée du cycle. On utilise $H_{2}$ **(1 équivalent), Pd/C, à basse pression**. La chimiosélectivité repose sur l'encombrement : l'alcène 1,1-disubstitué exocyclique s'adsorbe beaucoup plus
 facilement sur le catalyseur hétérogène que l'alcène trisubstitué du cycle.
 
 $5 =$ 5-isopropyl-2-méthylcyclohex-2-én-1-ol
 
-**i** in **m** e **i** r **Éd** te **ataz** v **op** is **le**- **e** à-( **3** vdias**:** nds $5$ esle $\rightarrow$ bDasM $6$ esF**—** eotud **p** lees **r** d **o** ni **t** uc **e** hc **c** lléo **t** o **i** r **o** po **n** mhiéle **d** tsh **e** aenm **l'** e **a** p) **l**.lo **c** Ly **o**'é **o** asl **l** c**.** poaDorlelsraencisèournietdeal.iigrOenneesodtbuttrieaDnnotscfbouirmemneén6te.n1ét:h **T** er **B** si **S** ly **C** lé **l,**,
+**Étape 3 :** $5 \rightarrow 6$ **— protection de l'alcool.** Dernière ligne du Document 1 : **TBSCl,**
+**imidazole** (dans le DMF ou le dichlorométhane). L'alcool secondaire est transformé en éther silylé,
+inerte vis-à-vis des bases et des nucléophiles employés par la suite. On obtient bien 6.
 
-sliiaxisc **É** ohn **t** a **a** î $C$ n **p** o $2$ **e** n $=$ s **4** $C$ (**:** $3$ 6) $6$ dàu $\rightarrow$ ucny $7$ ccl**—** yecplea **o** àr **zo** $O$ c **n** in **o** q **lpy** c **us** h **ie** a **s** în **r** $M$ **é** o **d** n $e$ s **u** $S$ **c** (8 **t** () **r** D **i** n **c** oe **e** cup **(** me **o** ue **u** tn **v** tp **e** a1 **r** s **t**, **u** sae **r** v **e** afan **d** itr- **u** edde **c** ri **y** rne **c** icè **l** tr **e** ee**)** m**.** lieLgnnete.pO:ascnsoacugopeuupdree'ulonaxcydydocaulnbetlàee
-
-$3 2$
+**Étape 4 :** $6 \rightarrow 7$ **— ozonolyse réductrice (ouverture du cycle).** Le passage d'un cycle à
+six chaînons (6) à un cycle à cinq chaînons (8) ne peut pas se faire directement. On coupe la double
+liaison $C2=C3$ du cycle par $O_{3}$ **puis** $Me_{2}S$ (Document 1, avant-dernière ligne : coupure oxydante
 donnant un aldéhyde du côté $CH$ et une cétone du côté disubstitué). Le cycle s'ouvre en une chaîne
 portant, à une extrémité, une méthylcétone (issue de C2, qui portait le méthyle) et, à l'autre, un
 aldéhyde (issu de C3, qui portait un H) :
@@ -362,8 +372,8 @@ $7 = CH_{3}-CO-CH(OTBS)-CH_{2}-CH(iPr)-CH_{2}-CHO$
 
 C'est un composé **1,6-dicarbonylé**.
 
-( $KO$ **É** $H$ **taopue 5** $Na$**:** $O7H\rightarrow$ **d** $8$ **ilu—é,aEldtoOliHsa**, **t** o **io** u **n** u**-c** n **r** e **ot** a **o** m **n** i **i** n **s** e **at** s **i** e **o** c **n** on **i** d **n** a **t** i **r** r **a** e) **m**, **o** l' **l** é **é** n **c** o **u** la **la** te **ire** fo**.** rEmné menilie $\alpha$ u dbeasli'qauldeédhoyudxe
-
+**Étape 5 :** $7 \rightarrow 8$ **— aldolisation-crotonisation intramoléculaire.** En milieu basique doux
+( $KOH$ **ou** $NaOH$ **dilué, EtOH**, ou une amine secondaire), l'énolate formé en $\alpha$ de l'aldéhyde
 attaque intramoléculairement le carbone de la méthylcétone : le cycle refermé compte cinq chaînons.
 La crotonisation (déshydratation en milieu basique) conjugue ensuite la double liaison formée avec
 l'aldéhyde et donne 8, ce qui est bien la structure de l'énoncé (aldéhyde $\alpha,\beta$-insaturé, méthyle sur
@@ -380,26 +390,30 @@ OTBS
 
 6 7 **(1,6-dicarbonylé)** 8
 
-**F** sleix **ig** rec **u** fhe **r** ar **e** îmnoe **4** ne–sneLcneyucclnœecuàormcdinpeqolsacéhq1au,î6ne-sodtniiocsa.nrb5o:nlyaléco7n;tlr'aacldtioolnisadteiocnyicnletr $6$ am $\rightarrow$ olé $8$ c.uLla'oirzeonsuoliyvsiee doeuvcrreotloencisyactlieonà
+**Figure 4** – Le cœur de la question 5 : la contraction de cycle $6 \rightarrow 8$. L'ozonolyse ouvre le cycle à
+six chaînons en un composé 1,6-dicarbonylé 7; l'aldolisation intramoléculaire suivie de crotonisation
+le referme en cycle à cinq chaînons.
 
-$C\alpha,H\beta_{2}$ **É**-$-$ i **t** n $O$ **a** sa **p**$-$ t **e** u $C$ r $H$ é **6** $=$ en**:** $CH$ 1 $8,_{2}$ 2 $\rightarrow$:pairl $9N$ fa**—** $a$ u $B$ t $H$ **r** d **é** o**,d** n $C$ **u** c $e$ **c** $C$ d **ti** $l$' **o** a**,** b **n** o **M** r **d** d **eeO** u **H** n **l'a** (a **ld** olcu **é** o **h** op **y** la **d** rp **e** $D$ r**.** im $IB$ Lae $A$ ir $L$ ec$-$ oma $H$ llpydolaisqénuse3l.epOtoonrltueèrénudenuàitg$-$ rlo $7$'au $8$ lp $d_{\circ}$ eCémh)y,ednceet
-
-$4 3$
+**Étape 6 :** $8 \rightarrow 9$ **— réduction de l'aldéhyde.** Le composé 3 porte un groupement
+$CH_{2}-O-CH=CH_{2}$ : il faut donc d'abord un alcool primaire allylique. On réduit l'aldéhyde
+$\alpha,\beta$-insaturé en 1,2 par $NaBH_{4}$**,** $CeCl_{3}$**, MeOH** (ou par $DIBAL-H$ dans le toluène à $-78^{\circ}$ C), ce
 qui laisse intacte la double liaison du cycle.
 
 $9 =$ le même cyclopentène que 8, avec $CH_{2}OH$ à la place de $CHO$
 
-e **c** n **at** é **aÉ** t **l** h **ty** e **at** r **piq** v **e** i **u** n **7e** yl**:e** iq $9$ **t** u **é** $\rightarrow$ e **t**, **h** c $3$ e **er—** qu **é** i **tfh** d **o** o **yr** n **mlv** n **ai** e **nt** 3 **yio**, **ln** u **iq** n **udéeethl** $E$**'eé** $tO$ **rth**$-$ **de'** $C$ **ra** $H$ **ldly** $=$**'él** $C$ **eno** $H$ **el** $t_{2}$**.** D **dene** eu **ve** x **xi** i **n** è **c** m **yèls** e **e**.lL—ig'naelecxodaoucltDepmroicemunamtirleeensteus1tb:sttr $H$ raa $g$ nt $($ s $O$ rvei $A$ nq $c$ yu$)$ li $é^{2}$ s
-
+**Étape 7 :** $9 \rightarrow 3$ **— formation de l'éther d'énol.** Deuxième ligne du Document 1 : $Hg(OAc)_{2}$
+**catalytique et éther éthylvinylique** $EtO-CH=CH_{2}$ **en excès**. L'alcool primaire est transvinylé
+en éther vinylique, ce qui donne 3, un **éther d'allyle et de vinyle** — exactement le substrat requis
 pour le réarrangement de Claisen de la question suivante. $\square$
 
 Étape Transformation Réactifs proposés Origine
 
-21 $42 \rightarrow\rightarrow 54 HNaB$ (1 $H_{4}$ é,q. $C$), $eC$ P $ld_{3}$/,CMeOH ccoouurrss ((hréyddurcotgiéonna1ti,o2n))
-$2$
-3456 $5678 \rightarrow\rightarrow\rightarrow\rightarrow 6789$ T $OHN$ B $Oa^{3}BS^{-}$ p $H$ Cu(ilcs,,aI $MC$ tm. $e$) $e$, $C^{2}S\Delta l$ , MeOH DcDcoooouuccrruussmm((raeeélnnddttou11lcitsiaotnio1n,-2c)rotonisation)
-
-$4 3$
+1 $2 \rightarrow 4 NaBH_{4}$, $CeCl_{3}$, MeOH cours (réduction 1,2)
+2 $4 \rightarrow 5 H_{2}$ (1 éq.), Pd/C cours (hydrogénation)
+3 $5 \rightarrow 6$ TBSCl, Im Document 1
+4 $6 \rightarrow 7 O_{3}$ puis $Me_{2}S$ Document 1
+5 $7 \rightarrow 8 HO^{-}$ (cat.), $\Delta$ cours (aldolisation-crotonisation)
+6 $8 \rightarrow 9 NaBH_{4}$, $CeCl_{3}$, MeOH cours (réduction 1,2)
 7 $9 \rightarrow 3 Hg(OAc)_{2}$, $EtOCH=CH_{2}$ Document 1
 
 **Remarque.** Pourquoi l'aldolisation ferme un cycle à cinq et non à sept chaînons? Les deux énolates
@@ -494,7 +508,8 @@ $C_{c}$
 rompues : $C_{a}-O$ et $\pi(C_{b}=C_{c})$ formées : $C_{c}-C_{e}$ et $\pi(C_{d}=O)$
 
 **Figure 5** – Réarrangement de Claisen [3,3] : l'état de transition cyclique à six centres et le décompte
-ddeéstrluiaitiseo,nusnreée $\pi$ llCem=eCntcmréoéde)ifi. ées. Le glissement $C_{b}=C_{c} \rightarrow C_{a}=C_{b}$ ne change pas le bilan (une $\pi$ C=C
+des liaisons réellement modifiées. Le glissement $C_{b}=C_{c} \rightarrow C_{a}=C_{b}$ ne change pas le bilan (une $\pi$ C=C
+détruite, une $\pi$ C=C créée).
 
 **Bilan de liaisons.** Recensons toutes les liaisons du motif réactif, avant et après.
 
@@ -591,9 +606,10 @@ $pK_{a} \approx 9$) : on régénère un carbanion stabilisé;
 — ce carbanion expulse l'ion hydroxyde porté par le carbone voisin ( $\beta$-élimination), ce qui crée la
 double liaison $C=C$.
 $HO^{-}, \Delta$
-$R-CH(OH)-D-H --_{-}-_{H}-_{2}-_{O}-\rightarrow R-CH=D = 11.$
-
-(il e **B** st **il** c **a** o **n** ns**:** om $1$ m $0$ é $+$ àcyl'céltoahpeexa1neet-1r,é3g-dénioénrée $-$ à $\rightarrow$ l'ét $1$ a $1$ p $+$ e 3 $H$)$._{2}O$, l'ion hydroxyde jouant le rôle de catalyseur
+$R-CH(OH)-D-H --_{-}-_{H}--_{O}-\rightarrow R-CH=D = 11.$
+$2$
+**Bilan :** $10 +$ cyclohexane-1,3-dione $-\rightarrow 11 + H_{2}O$, l'ion hydroxyde jouant le rôle de catalyseur
+(il est consommé à l'étape 1 et régénéré à l'étape 3).
 
 **Pourquoi la crotonisation est-elle ici spontanée ?** Parce que la double liaison créée est
 **conjuguée avec les deux carbonyles** de la dione : l'ène-dione formée est particulièrement stabilisée par délocalisation, ce qui déplace totalement l'équilibre de déshydratation. Le chauffage à reflux
@@ -891,7 +907,8 @@ O
 O O
 O
 alcène 1,1-disubstitué $O_{3}$ O
-(HO haute) molozonide
+(HO haute)
+molozonide
 (1,2,3-trioxolane)
 
 **Figure 9** – Formation concertée du molozonide : cycloaddition 1,3-dipolaire [3+2] de l'ozone (électrophile, BV basse) sur l'alcène (nucléophile, HO haute). Le cycle à cinq chaînons comporte trois
@@ -964,7 +981,8 @@ O $R_{2}C=O-O$ O
 O $\mathbf{Z}$ **: oxyde de carbonyle** O
 O
 $+ CH^{2}=O$ **ozonide**
-**molozonide (1,2,4-trioxolane)**
+**molozonide**
+**(1,2,4-trioxolane)**
 
 **Figure 10** – Du molozonide à l'ozonide : rétro-cycloaddition 1,3-dipolaire libérant le méthanal
 et l'oxyde de carbonyle $\mathbf{Z}$, puis nouvelle cycloaddition [3+2] entre $\mathbf{Z}$ (1,3-dipôle) et le méthanal
@@ -1198,7 +1216,9 @@ n'est exigible, mais les étapes d'un cycle fourni doivent être reconnues ». L
 parfaitement calibrée, et le seul risque est de ne pas prendre le temps de lire le schéma. Le piège que
 j'identifie : chercher une espèce exotique pour $\mathbf{D}$, alors qu'il s'agit simplement d'une phosphine qui
 vient combler le site laissé libre par l'insertion. Point de vigilance : ne pas oublier que $\mathbf{A}$ correspond
-àEd'nadfiteonum,xueénsq;cutoiovnuatltreeônlletestttrdrèees $P$ rma $P$ ap $h$ li $d^{3}$ aet(te $4$ rtib $\rightarrow$ turèé $2$ serlseiegnatvnaobditlse)im;: vrméépréidofiineadrtreqemu«eenc $P$ th $P$ asuq $h$ r $u^{3}$ ec»eflèsdacéhncesomdleupctcoey.ecffileccieonntseersvteilnecnomompblerte.
+à deux équivalents de $PPh_{3}$ ( $4 \rightarrow 2$ ligands); répondre « $PPh_{3}$ » sans le coefficient est incomplet.
+Enfin, un contrôle très rapide et très rentable : vérifier que chaque flèche du cycle conserve le nombre
+d'atomes; toute lettre mal attribuée se voit immédiatement sur ce décompte.
 
 **Question 19**
 
@@ -1209,13 +1229,14 @@ vient combler le site laissé libre par l'insertion. Point de vigilance : ne pas
 
 Étape Nom Variation Justification
 
-1 **Addition oxydante** $Pd(0) \rightarrow Pd(II)$ lraemlipailsaocnée $R$ p$-$ ar $XP$ e $d$ st$-$ r $R$ ometpu $P$ e $d-$ et $X$
-
-2 ( **S** é **u** ch **b** a **s** n **ti** g **t** e **u** d **ti** e **o** l **n** iga **d** n **e** d **l**, **i** c **g** o **a** o **n** r **d** dination de CO) $Pd(II) \rightarrow Pd(II)$ l $C$ e $O$ dergermépdl'aocxeyd $P$ a $P$ t $h$ i $o^{3}$ n; ne change pas
-
-3 **I** d **n** an **se** s **r** l **t** a **io** li **n** ais **m** on **ig** $P$ **ra** $d$ **t**$-$ **o** $C$ **ire** du CO $Pd(II) \rightarrow Pd(II)$ f $R$ ormmiagtrieonsudrulelicgaarnbdonaceydleu $R$ C$-$ O $C$; $O-$
-
-5 **Élimination réductrice** $Pd(II) \rightarrow Pd(0)$ lceosulpigleanntdestalcibylèereentth $R$ yd$-$ r $C$ ur $H$ e $O$ se
+1 **Addition oxydante** $Pd(0) \rightarrow Pd(II)$ la liaison $R-X$ est rompue et
+remplacée par $Pd-R$ et $Pd-X$
+2 **Substitution de ligand** $Pd(II) \rightarrow Pd(II) CO$ remplace $PPh_{3}$ ;
+(échange de ligand, coordination de CO) le degré d'oxydation ne change pas
+3 **Insertion migratoire** du CO $Pd(II) \rightarrow Pd(II) R$ migre sur le carbone du CO;
+dans la liaison $Pd-C$ formation du ligand acyle $R-CO-$
+5 **Élimination réductrice** $Pd(II) \rightarrow Pd(0)$ les ligands acyle et hydrure se
+couplent et libèrent $R-CHO$
 
 **Détail des variations de degré d'oxydation.**
 — Étape 1. Le palladium passe de $Pd(0)$ à $Pd(+II)$ : il perd formellement deux électrons en formant
@@ -1581,15 +1602,18 @@ $\frac{4}{3}$
 $X = \frac{V_{0} - V}{V_{0}} = 1 - \frac{V}{V_{0}} = 1 - \frac{\pi r^{3}}{\pi r^{3}}$
 $\frac{4}{3} 0$
 
-$X = 1 - \bigl(\frac{r}{r_{0}}\bigr)^{3}$
+$\bigl( \bigr)^{3}$
+$X = 1 - \frac{r}{r_{0}}$
 
 En reportant $r = r_{0} - kt$ (question 26) :
 
-$X(t) = 1 - \bigl(1 - \frac{kt}{r_{0}}\bigr)^{3}$
+$\bigl( \bigr)^{3}$
+$X(t) = 1 - 1 - \frac{kt}{r_{0}}$
 
 **Forme linéarisée.** Isolons la quantité tracée en ordonnée sur la Figure 2 :
 
-$1 - X = \bigl(1 - \frac{kt}{r_{0}}\bigr)^{3} =\Rightarrow (1 - X)^{1/3} = 1 - \frac{kt}{r_{0}} =\Rightarrow 1 - (1 - X)^{1/3} = \frac{k}{r_{0}} t$
+$\bigl( \bigr)^{3} 1_{/3} 1_{/3}$
+$1 - X = 1 - \frac{kt}{r_{0}} =\Rightarrow (1 - X) = 1 - \frac{kt}{r_{0}} =\Rightarrow 1 - (1 - X) = \frac{k}{r_{0}} t$
 
 (le passage à la racine cubique est licite sans discussion de signe, la fonction $u \mapsto u^{1/3}$ étant
 bijective sur $\mathbb{R}$, et $1 - kt/r_{0} \geq 0$ sur le domaine de validité du modèle).
@@ -1666,12 +1690,14 @@ $f(1/T)$. Attention à ne pas oublier que $r_{0}$, indépendant de $T$, ne contr
 
 **Rédaction.** La loi d'Arrhenius s'écrit
 
-$k(T) = Aexp\bigl(-\frac{E_{a}}{RT}\bigr),$
+$\bigl( \bigr)$
+$k(T) = Aexp -\frac{E_{a}}{RT} ,$
 
 où $E_{a}$ est l'énergie d'activation et $A$ le facteur pré-exponentiel, tous deux supposés indépendants de
 la température. En divisant par $r_{0}$ (indépendant de $T$) et en prenant le logarithme népérien :
 
-$ln\bigl(\frac{k}{r_{0}}\bigr) = ln\bigl(\frac{A}{r_{0}}\bigr) - \frac{E_{a}}{R} \cdot \frac{1}{T}.$
+$\bigl( \bigr) \bigl( \bigr)$
+$ln \frac{k}{r_{0}} = ln \frac{A}{r_{0}} - \frac{E_{a}}{R} \cdot \frac{1}{T}.$
 
 $o_{rdon}\{_{née}\}_{à}\{_{l'o}\}_{rigine}$
 
@@ -1792,7 +1818,8 @@ $3 2 s 2 3$
 avec $E_{2}^{\circ} = E^{\circ}(Co^{3+}/Co^{2+}) = 1,9$ V (Annexe 2) et $K_{s} = 10^{-45}$ (Annexe 4).
 Pour une demi-équation à $n = 1$ électron, $E^{\circ} = 0,06log K$, d'où :
 
-$E^{\circ}(Co(OH)_{3}/Co^{2+}) = 0,06\bigl(log K_{s} + \frac{E_{2}}{0,06}^{\circ} + 42\bigr) = E_{2}^{\circ} + 0,06\bigl(log K_{s} + 42\bigr)$
+$\circ 2_{+} \bigl( \circ \bigr) \circ$
+$E (Co(OH)_{3}/Co ) = 0,06 log K_{s} + \frac{E_{2}}{0,06} + 42 = E_{2} + 0,06\bigl(log K_{s} + 42\bigr)$
 
 $= 1,9 + 0,06 \times (-45 + 42) = 1,9 - 0,18$
 
@@ -1986,8 +2013,9 @@ Seul l'ordre de grandeur importe ici, et il est sans ambiguïté : **la vitesse 
 
 **(c) Le compromis.** Les deux exigences tirent en sens contraires :
 
-$pH < 3,2$ contre $pH$ le plus élevé possible
-$s_{électivité}\{_{(the}\}_{r}\{_{mod}\}_{ynamique)} \{ r_{apidité} \}_{(c}\{_{inétique)} \}$
+$p\{H \}<\{ 3,2\}$ contre $p\{H$ le plus é $\}$ l $\{$ evé possible $\}$
+
+sélectivité (thermodynamique) rapidité (cinétique)
 
 Il faut donc se placer **juste en dessous de la limite thermodynamique**, c'est-à-dire dans la
 zone
@@ -2047,9 +2075,12 @@ $\frac{po}{c^{\circ}}$ est la concentration standard dans le dodécane;
 
 — pour l' **eau**, qui est le solvant de la phase aqueuse et non un soluté : $a_{H2O} = 1$ (solution diluée).
 D'où
-$[_{\frac{Ni}{c^{\circ}}}] \bigl(_{\frac{[H^{+}]}{c^{\circ}}}\bigr)^{2n}$
+$[ ] \bigl( \bigr)^{2n}$
+$\circ \frac{Ni}{c^{\circ}} \frac{[H^{+}]}{c^{\circ}}$
 
-$K^{\circ 1} = \bigl(_{\frac{[Ni^{2+}]}{c^{\circ}}}\bigr)^{n} \bigl([H_{\frac{O}{c^{\circ}}}x]\bigr)^{p}$
+$K_{1} = n p$
+$\frac{[Ni^{2+}]}{c^{\circ}} \frac{O}{c^{\circ}}$
+$\bigl( \bigr) \bigl([H x]\bigr)$
 
 $K_{1}^{\circ}$ est bien sans dimension, comme toute constante thermodynamique d'équilibre. $\square$
 
@@ -2068,16 +2099,19 @@ ensuite présenter le résultat sous une forme logarithmique, car c'est elle qui
 
 **Rédaction.** De la question 35 on tire
 
-$[_{\frac{Ni}{c^{\circ}}}] = K_{\circ 1} \bigl(_{\frac{[Ni^{2+}]}{c^{\circ}}}\bigr)^{n} \bigl([H_{\frac{O}{c^{\circ}}}x]\bigr)^{p} \bigl(_{\frac{c^{\circ}}{[H^{+}]}}\bigr)^{2n} .$
+$[ ] \circ \bigl( \bigr)^{n} \bigl([H x]\bigr)^{p} \bigl( \bigr)^{2n}$
+$\frac{Ni}{c^{\circ}} = K_{1} \frac{[Ni^{2+}]}{c^{\circ}} \frac{O}{c^{\circ}} \frac{c^{\circ}}{[H^{+}]} .$
 
 En divisant par $[Ni^{2+}] = c^{\circ} \times \frac{[Ni^{2+}]}{c^{\circ}}$, il vient
 
-$P = \frac{[Ni]}{[Ni^{2+}]} = \frac{c^{\circ}}{c^{\circ}} K_{\circ 1} \bigl(_{\frac{[Ni^{2+}]}{c^{\circ}}}\bigr)^{n-1} \bigl([H_{\frac{O}{c^{\circ}}}x]\bigr)^{p} \bigl(_{\frac{c^{\circ}}{[H^{+}]}}\bigr)^{2n}$
+$\circ \bigl( \bigr)^{n-1} \bigl([H x]\bigr)^{p} \bigl( \bigr)^{2n}$
+$P = \frac{[Ni]}{[Ni^{2+}]} = \frac{c^{\circ}}{c^{\circ}} K_{1} \frac{[Ni^{2+}]}{c^{\circ}} \frac{O}{c^{\circ}} \frac{c^{\circ}}{[H^{+}]}$
 
 **Forme logarithmique** (celle qu'exploitent les Figures 5). En prenant le logarithme décimal, et
 en notant que $pH = -log ([H^{+}]/c^{\circ})$ :
 
-$log P = log\bigl(\frac{c^{\circ}}{c^{\circ}}K_{1}^{\circ}\bigr) + (n - 1) log \frac{[Ni^{2+}]}{c^{\circ}} + p log [H_{\frac{O}{c^{\circ}}}x] + 2npH$
+$log P = log \frac{c^{\circ}}{c^{\circ}}K_{1} + (n - 1) log \frac{[Ni^{2+}]}{c^{\circ}} + p log \frac{O}{c^{\circ}} + 2npH$
+$\bigl( \circ\bigr) [H x]$
 
 $\{ c_{on}\}_{st}\{_{ante} \}$
 
@@ -2199,7 +2233,8 @@ directement l'opposé de $\Delta_{r}H^{\circ}$ exprimé en $kJ \cdot mol^{-1}$. 
 **Conséquence pratique.** $\Delta_{r}H^{\circ} < 0$ : d'après la loi de van't Hoff, $K_{1}^{\circ}$ et donc $P$ **diminuent**
 quand la température augmente. L'extraction du nickel doit donc être conduite à basse température
 pour maximiser le rendement — ce qui est industriellement favorable (économie d'énergie). L'effet
-lr'eosrtderetoduete $0$ fo$,3$ is, smoiotduenstefa:ctaevuerc $1\vert\Delta,3_{r}$ s $H$ u $r^{\circ}\vert P\approx$. $9 kJ \cdot mol^{-1}$, l'écart de $lnP$ entre $25$ et $50^{\circ}$ C n'est que d $\square$ e
+reste toutefois modeste : avec $\vert\Delta_{r}H^{\circ}\vert \approx 9 kJ \cdot mol^{-1}$, l'écart de $lnP$ entre $25$ et $50^{\circ}$ C n'est que de
+l'ordre de $0,3$, soit un facteur $1,3$ sur $P$. $\square$
 
 **Commentaire du correcteur.** Le piège que j'identifie est double, et il tient tout entier dans
 le facteur 1000 et dans le signe. Le signe : la relation est $lnK^{\circ} = -\Delta_{r}H^{\circ}/(RT) + cste$, donc une
@@ -2279,8 +2314,8 @@ $0$
 $-0,02$
 
 $-0,04$
-**)A** $-0,06 NCoi^{2}2^{+}+++22ee^{-}-\rightarrow\rightarrow NCio(s(s))$
-
+**)** $Ni^{2+} + 2e^{-} \rightarrow Ni(s)$
+**A** $-0,06 Co2+ + 2e- \rightarrow Co(s)$
 **m(**
 $I -0,08$ Ni
 paliers
@@ -2298,8 +2333,8 @@ de l'eau. La courbe de la solution A (nickel) est en trait plein, celle de la so
 tirets.
 
 Branche Domaine de potentiel Réaction cathodique
-CNoi ((ttriareittsp)lein) vvaagguuee vveerrss $--00,,4420$ VV,, ppuuiiss ppaalliieerr $CNoi_{2+}^{2+}++22ee_{-}^{-}\rightarrow\rightarrow NCio((ss))$
-
+Ni (trait plein) vague vers $-0,40$ V, puis palier $Ni^{2+} + 2e^{-} \rightarrow Ni(s)$
+Co (tirets) vague vers $-0,42$ V, puis palier $Co^{2+} + 2e^{-} \rightarrow Co(s)$
 $H_{2}O$ mur au-delà de $-0,65$ V, sans palier $2H_{2}O + 2e^{-} \rightarrow H_{2}(g) + 2HO^{-}$
 
 **Identification argumentée.**
@@ -2333,8 +2368,9 @@ une surtension notable, il est lent. (ii) Un palier signale une limitation par l
 Couples $Ni^{2+}/Ni$ et $Co^{2+}/Co$ : systèmes rapides. Le potentiel d'équilibre calculé en Q39 vaut
 $E_{éq} = -0,36$ V pour les deux couples. Or, sur la Figure 6, le courant cathodique apparaît dès
 $E \approx -0,35$ à $-0,40$ V pour les deux courbes : la surtension cathodique est nulle ou négligeable
-d(n $\vert$'o $\eta$ ét $\vert$ qa $\lesssim$ ubille $0$ ib.$,0$ r $4$ e eVst, duen l **s**' **y** or **s** d **tè** re **m** d **e** e **r** l **a** a **p** p **i** r **d** é **e** ci:siloancidneétlieqcutuerdee).tUrannssfyesrttèémleectdroonntiqluaevna'goupepodséemaaurcruenaeurépsoitsetannticeel
-
+( $\vert\eta\vert \lesssim 0,04$ V, de l'ordre de la précision de lecture). Un système dont la vague démarre au potentiel
+d'équilibre est un **système rapide** : la cinétique de transfert électronique n'oppose aucune résistance
+notable.
 Couple $H_{2}O/H_{2}$ : système lent. Le potentiel d'équilibre vaut $-0,42$ V à pH $\approx 7$. Or le courant
 n'apparaît qu'à partir de $E \approx -0,65$ V : il faut donc appliquer une **surtension cathodique**
 
@@ -2471,7 +2507,8 @@ $\vert I\vert = n\mathcal{F} \frac{d\xi}{dt} = n\mathcal{F} v = 2\mathcal{F} v$
 où $v = d\xi/dt$ est la vitesse de la réaction électrochimique (en $mol \cdot s^{-1}$).
 
 **Convention de signe.** On oriente le courant positivement dans le sens anodique :
-—— **roéxdyudcattiioonn** ((caantohdoed)e): $M$: $M\rightarrow^{2+}M+^{2+}2e+^{-} 2\rightarrow e^{-}M$, $I$, $I><00$; , soit $I = -n\mathcal{F} v$.
+— **oxydation** (anode) : $M \rightarrow M^{2+} + 2e^{-}$, $I > 0$;
+— **réduction** (cathode) : $M^{2+} + 2e^{-} \rightarrow M$, $I < 0$, soit $I = -n\mathcal{F} v$.
 
 C'est la convention utilisée sur la Figure 6, où toutes les branches sont négatives.
 
@@ -2485,10 +2522,11 @@ $\frac{n(Co)}{n(Ni)} = \frac{\vert I_{Co}\vert}{\vert I_{Ni}\vert}$
 d'interpréter en Q44 les rapports molaires $Co/Ni$ mesurés. $\square$
 
 **Commentaire du correcteur.** Question de cours en trois lignes, mais deux précisions la valorisent
-ndpae'irtntttieeemrlspern:étct.'eeLrstalalpeFrpeiomgnuitrèervee6re,ssotlùalaqleuceocsontuvioernannt4ito4ne,setdtenuésngiegancteoifp.:iLesaaqnusseicle'olélnned,oenlaceesrteicllaiatgicoaongnn $\vert$ se $I$ é $\vert$ dqu $=$ uetn $n$ ecm $\mathcal{F}$ ep $v$ ssuneretlpedseerclmaouectrlaapnrattéss
-
-eénchsuanitgeé.sLeestpiiècgie2q,ueet jl'aideqnuteisfiteio:nopurbélcieisrelejufsatcetmeuernt $n$,«enpoéucrriuvanntco $\vert$ u $I$ p $\vert$ l $=$ e $M\mathcal{F}v_{2+}$;$/$ l $M$ e n»o,mcberequdi'éilnecvtirtoenàs
-
+nettement. La première est la convention de signe : sans elle, la relation $\vert I\vert = n\mathcal{F}v$ ne permet pas
+d'interpréter la Figure 6, où le courant est négatif. La seconde est la conséquence sur les courants
+partiels : c'est le pont vers la question 44, et une copie qui l'énonce ici gagne du temps et de la clarté
+ensuite. Le piège que j'identifie : oublier le facteur $n$, en écrivant $\vert I\vert = \mathcal{F}v$ ; le nombre d'électrons
+échangés est ici 2, et la question précise justement « pour un couple $M^{2+}/M$ », ce qui invite à
 l'expliciter. Enfin, définir clairement ce qu'est $v$ (vitesse en $mol \cdot s^{-1}$, dérivée de l'avancement) évite
 l'ambiguïté avec une vitesse volumique.
 
@@ -2538,10 +2576,11 @@ $\frac{n(Co)}{n(Ni)} = \frac{\vert I_{Co}\vert}{\vert I_{Ni}\vert}.$
 
 Potentiel imposé Mesure Contrainte sur les courbes
 
-$E = -0,35$ V $Co/Ni = 0,3 \vert$ n $I'_{C}$ e $s_{o}$ t $\vert =$ pa $0$ s$,3$ nu $\vert Il_{N}\Rightarrow_{i}\vert$ :lalevnaigcukeeldduomNiindeé,mmaarirse,lececlolebadlut Co
-
+$E = -0,35$ V $Co/Ni = 0,3 \vert I_{Co}\vert = 0,3\vert I_{Ni}\vert$ : le nickel domine, mais le cobalt
+n'est pas nul $\Rightarrow$ la vague du Ni démarre, celle du Co
 est à peine amorcée (« pied de vague »)
-$E = -0,55$ V $Co/Ni = 3 \vert$ c $Ie_{C}$ l $u_{o}$ i $\vert =$ du $3$ n $\vert I$ i $c_{N}k_{i}$ e $\vert$ l: $\Rightarrow$ le cleosurdaenutxdcuoucrobbeasltseasdoénptacsrsoéisées
+$E = -0,55$ V $Co/Ni = 3 \vert I_{Co}\vert = 3\vert I_{Ni}\vert$ : le courant du cobalt a dépassé
+celui du nickel $\Rightarrow$ les deux courbes se sont croisées
 
 **(c) Allure proposée et justification.** Pour que ces deux contraintes soient satisfaites simultanément, il faut que :
 (i) la vague du **nickel** démarre la première (à $-0,35$ V), puis **sature** : son courant ne peut pas
@@ -2555,18 +2594,23 @@ le renversement du rapport $Co/Ni$ entre les deux potentiels étudiés.
 
 $-0,35$ **V** $-0,55$ **V**
 
-`)eri` $\vert Id^{C}é^{o}$ **p** $\vert$ **ô** $\ll$ **t d** $\vert$ **e** $I^{N}N^{i}$ **i** $\vert \vert$ **d** $Ié^{C}p^{o}$ **ô** $\vert$ **t** $>$ **de** $\vert IC^{Ni}$ **o** $\vert$
-`art`
-`ibra` $[Ni(H^{2}O)_{2}^{5}C_{-}l]^{+} +_{-}2e^{-} \rightarrow Ni$
-`éti` $[CoCl^{4}] + 2e \rightarrow Co$ **croissance rapide (Co)**
+`)e` $\vert I_{Co}\vert \ll \vert I_{Ni}\vert \vert I_{Co}\vert > \vert I_{Ni}\vert$
+`ria` **dépôt de Ni dépôt de Co**
+`rti` $+ -$
+`br` $[Ni(H^{2}O)^{5}Cl] + 2e \rightarrow Ni$
+`a` $[CoCl_{4}]2- + 2e- \rightarrow Co$ **croissance rapide (Co)**
+`éti`
 `nu`
-$\vert\vert I$ `(` **palier de diffusion (Ni)**
+$\vert$ `(` **palier de diffusion (Ni)**
+$\vert I$
 
 $-0.25 -0.3 -0.35 -0.4 -0.45 -0.5 -0.55 -0.6 -0.65 -0.7$
 $E$ `(V)`
 
 **Figure 20** – Allure proposée pour les courbes courant-potentiel en présence de $LiCl$ à $10 mol \cdot L^{-1}$
-e(eaxtxpselaiqtduuereselp;eocrteeelnlnevtiederulssecomorebienantlttédduvéemrrasaprlpraoergvtaeu $C$ rcs $o$ h$/-$ e $N$, $0i\vert,I5$ o $\vert5$ besVnerovertéd.cornonîtéet)r.èsLavivtea.guLee dcuronisiecmkeelndtédmeasrdreeuàx$-$ co $0$ u$,3$ r $5$ beVs
+(axe des potentiels orienté vers la gauche, $\vert I\vert$ en ordonnée). La vague du nickel démarre à $-0,35$ V
+et sature; celle du cobalt démarre vers $-0,55$ V et croît très vite. Le croisement des deux courbes
+explique le renversement du rapport $Co/Ni$ observé.
 
 **(d) Interprétation des deux expériences.**
 À $E = -0,35$ V. On se trouve au pied de la vague du nickel, et très loin (0,20 V) du potentiel

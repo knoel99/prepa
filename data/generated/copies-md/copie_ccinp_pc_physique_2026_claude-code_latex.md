@@ -36,7 +36,7 @@ la suite en dépend :
 $\frac{H}{c}$
 — Q16 (forme canonique de $m$) commande Q17 à Q21; les lectures graphiques Q19–Q21 ne sont
 exploitables qu'avec $\omega_{0}$, $Q$ orrectement définis;
-— Q22–Q24 (symétries, invariances, Maxwell) donnent $E\vec = (U/\ell)\vec{u}_{x}$, d'où la capacité, la fréquence
+— Q22–Q24 (symétries, invariances, Maxwell) donnent $\vec{E} = (U/\ell)\vec{u}_{x}$, d'où la capacité, la fréquence
 $f_{LC}$ et la sensibilité Q29;
 
 — Q32 (débit nul à travers une surface fermée) est le pivot de Q34, et Q34 fournit $u(r,t)$ dont Q39
@@ -62,7 +62,7 @@ parallèles; leur différence de marche à l'infini se calcule en projetant $C$ 
 plan d'onde $CH$ leur est commun) :
 
 $\delta = (AB + BC) - AH.$
-Comme $(AB\widehat{,norm}$ ale$) = i$ et $AB = BC = \frac{e}{cosi}$, et comme $AC = 2etani$ donc $AH = AC sini =$
+Comme $(AB,\widehat$ normale$) = i$ et $AB = BC = \frac{e}{cosi}$, et comme $AC = 2etani$ donc $AH = AC sini =$
 
 $\frac{2esin^{2} i}{cosi}$, il vient
 
@@ -122,8 +122,9 @@ d'existence de la figure, puisqu'un unique angle d'incidence ne balaie qu'un seu
 
 **Stratégie.** Écrire le rayon angulaire des anneaux en fonction de $e$ par un développement limité
 de $cosi$ aux petits angles, puis faire tendre $e$ vers $0$.
-$\bigl($ **Rédac** $\bigr)$ **tion.** Le contact optique correspond à $e = 0$. Pour de petites incidences, $\delta = 2ecosi \simeq$
+**Rédaction.** Le contact optique correspond à $e = 0$. Pour de petites incidences, $\delta = 2ecosi \simeq$
 $2e 1 - \frac{i^{2}}{2}$ , et l'ordre d'interférences vaut
+$\bigl( \bigr)$
 
 $p(i) = \frac{\delta}{\lambda} = \frac{2e}{\lambda} - \frac{ei^{2}}{\lambda} = p_{0} - \frac{ei^{2}}{\lambda}, p_{0} = \frac{2e}{\lambda}.$
 
@@ -157,9 +158,8 @@ $d + d_{1} = d_{2}$
 $\square$
 
 **Commentaire du correcteur.** Question de lecture de figure, à traiter en deux lignes. La seule
-ampaplaardtrieesnstebpeolsestibbleienestaud'boruabsli1er: olenséecgrmiraenittavloerrtsic $d$ al $=d d$ (le, cteraqjueti essétpafarautxr.ice $\rightarrow$ miroir à $45^{\circ}$), qui
-
-$1 2$
+maladresse possible est d'oublier le segment vertical $d$ (le trajet séparatrice $\rightarrow$ miroir à $45^{\circ}$), qui
+appartient bel et bien au bras 1 : on écrirait alors $d_{1} = d_{2}$, ce qui est faux.
 
 **Q5**
 
@@ -248,11 +248,13 @@ $\sqrt{\mathcal{E}_{1}\mathcal{E}_{2}}$
 
 Ici les deux rayons ont même amplitude, donc $\mathcal{E}_{1} = \mathcal{E}_{2} = \mathcal{E}_{0}$ et
 
-$\mathcal{E} = 2\mathcal{E}_{0} \bigl[1 + cos\bigl(\frac{2\pi\delta(x)}{\lambda}\bigr)\bigr].$
+$\bigl[ \bigl( \bigr)\bigr]$
+$\mathcal{E} = 2\mathcal{E}_{0} 1 + cos \frac{2\pi\delta(x)}{\lambda} .$
 
 En reportant $\delta(x) = \delta_{0} + 2x$ : $\frac{2\pi\delta(x)}{\lambda} = \frac{4\pi x}{\lambda} + \frac{2\pi\delta_{0}}{\lambda}$, d'où
 
-$\mathcal{E} = 2\mathcal{E}_{0} \bigl[1 + cos\bigl(\frac{4\pi x}{\lambda} + \Psi\bigr)\bigr] = \frac{\mathcal{E}_{max}}{2} \bigl[1 + cos\bigl(\frac{4\pi x}{\lambda} + \Psi\bigr)\bigr],$
+$\bigl[ \bigl( \bigr)\bigr] \bigl[ \bigl( \bigr)\bigr]$
+$\mathcal{E} = 2\mathcal{E}_{0} 1 + cos \frac{4\pi x}{\lambda} + \Psi = \frac{\mathcal{E}_{max}}{2} 1 + cos \frac{4\pi x}{\lambda} + \Psi ,$
 
 $\mathcal{E}_{max} = 4\mathcal{E}_{0}$ et $\Psi = \frac{2\pi\delta_{0}}{\lambda}$
 
@@ -266,10 +268,12 @@ d'amplitude, donc le quadruplement d'éclairement, en interférence constructive
 **Q9**
 
 **Stratégie.** Dériver l'expression de Q8 par rapport à $x$, puis maximiser en $x = 0$ le module
-obtenu, vu comme fonction de $\Psi$. $\bigl[ \bigl( \bigr)\bigr]$
+obtenu, vu comme fonction de $\Psi$.
+$\bigl[ \bigl( \bigr)\bigr]$
 **Rédaction.** De $\mathcal{E}(x) = \frac{\mathcal{E}_{max}}{2} 1 + cos \frac{4\pi x}{\lambda} + \Psi$ on tire
 
-$\frac{d\mathcal{E}}{dx} = -\frac{\mathcal{E}_{max}}{2} \cdot \frac{4\pi}{\lambda} sin\bigl(\frac{4\pi x}{\lambda} + \Psi\bigr),$ soit $S = \frac{2\pi \mathcal{E}_{max}}{\lambda} \vert sin\bigl(\frac{4\pi x}{\lambda} + \Psi\bigr)\vert$
+$\frac{d\mathcal{E}}{dx} = -\frac{\mathcal{E}_{max}}{2} \cdot \frac{4\pi}{\lambda} sin \frac{4\pi x}{\lambda} + \Psi ,$ soit $S = \frac{2\pi \mathcal{E}_{max}}{\lambda} \vert sin \frac{4\pi x}{\lambda} + \Psi \vert$
+$\bigl( \bigr) \bigl( \bigr)$
 
 Au voisinage de $x = 0$, $S(0) = \frac{2\pi\mathcal{E}_{max}}{\lambda} \vert sin\Psi\vert$, maximale lorsque $\vert sin\Psi\vert = 1$ :
 
@@ -278,7 +282,9 @@ $\Psi = \frac{\pi}{2} + k\pi, k \in \mathbb{Z}, S_{max} = \frac{2\pi \mathcal{E}
 Ces valeurs correspondent à $\mathcal{E} = \mathcal{E}_{max}/2$ : on travaille à mi-frange, là où la pente de la sinusoïde est
 la plus raide. $\square$
 
-vsealpe **C** ular **o** cd **m** erea **m** $\Psi$ it **e** a **n** all **t** oo **a** rrs **i** s **r** sq **e** uur **d** e **u** ulan **c** eq **o** uf **r** re **r** as **e** nt **c** igo **t** en **e**,b **u** re **r** it**.** llsaDunrettueo,xultàfaluoaùtseuslaitfresée(qnduseiebunixtlietpséh:oemsttoadnxiuoimldleeiss)e);r,ee $\mathcal{E}$ txinageue dllaioenufanmdereilql $\vert$ e $d$ u $\mathcal{E}$' $\pi$ u$//$ n $d2$ e $x+$ s $\vert$ e( $k$ uo $\pi$ lne.
+**Commentaire du correcteur.** Deux fautes fréquentes : maximiser $\mathcal{E}$ au lieu de $\vert d\mathcal{E}/dx\vert$ (on
+se placerait alors sur une frange brillante, là où la sensibilité est nulle); et ne donner qu'une seule
+valeur de $\Psi$ alors que la question, et surtout la suite (deux photodiodes), exige la famille $\pi/2 + k\pi$.
 
 $1 \Psi = \pi/2$ **(photodiode 1)**
 $\Psi = 3\pi/2$ **(photodiode 2)**
@@ -303,9 +309,12 @@ cosinus au premier ordre en $x/\lambda$.
 diffèrent de $\pi$, donc les deux points de l'écran sont séparés d'une demi-interfrange). Pour $x \ll \lambda$,
 l'argument $4\pi x/\lambda \ll 1$ et l'on peut écrire $sinu \simeq u$ :
 
-$cos\bigl(\frac{4\pi x}{\lambda} + \frac{\pi}{2}\bigr) = -sin\bigl(\frac{4\pi x}{\lambda}\bigr) \simeq -\frac{4\pi x}{\lambda}, cos\bigl(\frac{4\pi x}{\lambda} + \frac{3\pi}{2}\bigr) = +sin\bigl(\frac{4\pi x}{\lambda}\bigr) \simeq +\frac{4\pi x}{\lambda}.$
+$\bigl( \bigr) \bigl( \bigr) \bigl( \bigr) \bigl( \bigr)$
+$cos \frac{4\pi x}{\lambda} + \frac{\pi}{2} = -sin \frac{4\pi x}{\lambda} \simeq -\frac{4\pi x}{\lambda}, cos \frac{4\pi x}{\lambda} + \frac{3\pi}{2} = +sin \frac{4\pi x}{\lambda} \simeq +\frac{4\pi x}{\lambda}.$
 
-D'où $\mathcal{E}_{1} = \frac{\mathcal{E}_{max}}{2} \bigl(1 - \frac{4\pi x}{\lambda}\bigr), \mathcal{E}_{2} = \frac{\mathcal{E}_{max}}{2} \bigl(1 + \frac{4\pi x}{\lambda}\bigr).$
+D'où
+$\bigl( \bigr) \bigl( \bigr)$
+$\mathcal{E}_{1} = \frac{\mathcal{E}_{max}}{2} 1 - \frac{4\pi x}{\lambda} , \mathcal{E}_{2} = \frac{\mathcal{E}_{max}}{2} 1 + \frac{4\pi x}{\lambda} .$
 
 La condition $x \ll \lambda$ est très largement satisfaite : on verra en Q13 que $x$ se compte en picomètres,
 contre $\lambda = 633$ nm, soit $4\pi x/\lambda \sim 2 \cdot 10^{-5}$. $\square$
@@ -378,17 +387,17 @@ un déplacement picométrique, mille fois plus petit qu'un atome, doit surprendr
 
 **Stratégie.** Rattacher chaque terme du modèle à un phénomène physique concret du dispositif
 de la figure 1.
-**Rédaction.** $F\vec_{r} = -kx\vec{u}_{x}$ traduit l' **élasticité du cantilever** $L_{2}$ : la lame, déformée en flexion
+**Rédaction.** $\vec{F}_{r} = -kx\vec{u}_{x}$ traduit l' **élasticité du cantilever** $L_{2}$ : la lame, déformée en flexion
 par le déplacement du porte-plan, exerce sur celui-ci une force de rappel vers sa position d'équilibre;
 pour de petites déformations, la réponse élastique est linéaire (loi de Hooke), d'où la constante de
 raideur $k$.
-$f\vec_{v} = -\mu\vec{v}$ traduit la **dissipation visqueuse** : frottement de l'air (et du fluide) sur le plan et
+$\vec{f}_{v} = -\mu\vec{v}$ traduit la **dissipation visqueuse** : frottement de l'air (et du fluide) sur le plan et
 le porte-plan en mouvement, auquel s'ajoute le frottement interne (viscoélasticité) du matériau du
 cantilever. Pour un mouvement lent — écoulement à petit nombre de Reynolds autour de l'objet —
 cette force est proportionnelle et opposée à la vitesse. $\square$
 
 **Commentaire du correcteur.** Question qualitative de deux lignes, à ne pas transformer en
-dissertation. Il faut nommer les deux origines (élasticité de la lame, frottement fluide) et non paraphraser les formules (« $F\vec_{r}$ est une force de rappel » n'est pas une origine physique).
+dissertation. Il faut nommer les deux origines (élasticité de la lame, frottement fluide) et non paraphraser les formules (« $\vec{F}_{r}$ est une force de rappel » n'est pas une origine physique).
 
 **Q15**
 
@@ -410,11 +419,11 @@ au réel.
 **Stratégie.** PFD appliqué au solide « plan + porte-plan » dans le référentiel du bâti, supposé
 galiléen; passage en complexes; mise sous forme canonique du second ordre.
 **Rédaction.** Le système est le solide de masse $m$ en translation selon $\vec{u}_{x}$, dans le référentiel du
-bâti fixe supposé galiléen. Il subit la force de rappel $-kx\vec{u}_{x}$, la force visqueuse $-\mu x\dot \vec{u}_{x}$ et la force
-$F\vec = F(t)\vec{u}_{x}$ ; le poids et la réaction normale se compensent selon $\vec{u}_{x}$ puisque le mouvement est
+bâti fixe supposé galiléen. Il subit la force de rappel $-kx\vec{u}_{x}$, la force visqueuse $-\mu\dot{x}\vec{u}_{x}$ et la force
+$\vec{F} = F(t)\vec{u}_{x}$ ; le poids et la réaction normale se compensent selon $\vec{u}_{x}$ puisque le mouvement est
 horizontal. Le PFD projeté sur $\vec{u}_{x}$ donne
 
-$mx\ddot = -kx - \mu x\dot + F(t).$
+$m\ddot{x} = -kx - \mu\dot{x} + F(t).$
 
 En régime sinusoïdal forcé établi, avec les notations de Q15 ( $d/dt \rightarrow j\omega$) :
 
@@ -445,12 +454,14 @@ demande explicitement la signification physique des deux grandeurs : l'omettre, 
 **Rédaction.** Avec $\xi = \omega/\omega_{0}$, $H_{m} = \frac{1}{2}$, donc
 $1 - \xi + \frac{j\xi}{Q}$
 
-$\vert H_{m}\vert = \surd_{\frac{1}{2}}$
+$\vert H_{m}\vert = \frac{1}{2}$
+$\surd$
 $(1 - \xi^{2}) + \frac{\xi^{2}}{Q^{2}}$
 
-O $\vert H$ n v $\vert$ é $\sim$ rifi $1$ e$/\xi$ l $e_{2}$ sqcuoamnpdo $\xi$ rt $\rightarrow$ em $\infty$ ent(sl'liinmeirtteies :l$'_{\frac{H}{em}}\vert m$ po $\vert$ r $\rightarrow$ te) $1$. quand $\xi \rightarrow 0$ (réponse quasi statique $F_{1} = kx_{1}$) e $\square$ t
+On vérifie les comportements limites : $\vert m\vert \rightarrow 1$ quand $\xi \rightarrow 0$ (réponse quasi statique $F_{1} = kx_{1}$) et
+$2 \frac{H}{em}$
+$\vert H_{m}\vert \sim 1/\xi$ quand $\xi \rightarrow \infty$ (l'inertie l' porte). $\square$
 
-$m$
 **Commentaire du correcteur.** Question de calcul immédiate; le seul écueil est d'oublier d'élever $\xi/Q$ au carré. Les deux comportements asymptotiques sont à donner : ils serviront directement
 à lire la figure 6 (plateau à $1$ à basse fréquence, décroissance en $f^{-2}$).
 
@@ -473,7 +484,8 @@ $\sqrt{2} +$
 (si $Q \leqslant 1/$ , $D$ est croissante sur $\mathbb{R}$ et $\vert H_{m}\vert$ décroît monotonement : pas de résonance).
 Enfin $\omega_{r} \simeq \omega_{0}$ dès que $\frac{1}{2Q^{2}} \ll 1$, soit
 
-$Q \gg \sqrt{2}1$ , en pratique $Q \gtrsim 5 \bigl($ alors $\frac{\omega_{0} - \omega_{r}}{\omega_{0}} \simeq \frac{1}{4Q^{2}} \leqslant 1\%\bigr).$
+$1 \bigl( \bigr)$
+$Q \gg \sqrt{2}$ , en pratique $Q \gtrsim 5$ alors $\frac{\omega_{0} - \omega_{r}}{\omega_{0}} \simeq \frac{1}{4Q^{2}} \leqslant 1\% .$
 
 $\square$
 
@@ -500,7 +512,8 @@ Facteur de qualité. En $\xi = \xi_{r}$, l'expression de Q17 donne
 $\vert H_{m}\vert_{max} = \sqrt{\surd}_{\frac{1}{\bigl( \bigr)}}= \frac{Q}{1 -} \simeq Q (Q \gg 1).$
 $\frac{1}{4Q^{4}} + \frac{1}{Q^{2}} 1 - \frac{1}{2Q^{2}} \frac{1}{4Q^{2}}$
 
-bOirenle $1$ so(cmomnfeotrmdue àpiQc 1a7tt,ecient $q_{\frac{H}{ui}}\vert v_{m}$ a $\vert$ li $\simeq$ de $1$ l $0$ a $0$ lesuctrulrae)fi:gure 6, tandis que le plateau basse fréquence vaut
+Or le sommet du pic atteint $\frac{H}{ui}\vert m\vert \simeq 100$ sur la figure 6, tandis que le plateau basse fréquence vaut
+bien $1$ (conforme à Q17, ce q valide la lecture) :
 
 $Q \simeq 1 \cdot 10^{2}$
 
@@ -509,10 +522,10 @@ $\square$
 $10^{2}$
 $f_{0} \simeq 35$ Hz, $\vert H\vert_{max} \simeq Q \simeq 100$
 
-$\vert_{m} 10^{1}$
-
-$\vert H 0$ plateau $\vert H\vert = 1 \vert H\vert(40Hz) \simeq 3$
-
+$\vert 10^{1}$
+$m$
+$\vert H \vert H\vert(40Hz) \simeq 3$
+$0$ plateau $\vert H\vert = 1$
 $10$
 
 $10^{-1}$
@@ -581,24 +594,28 @@ grandeur » — est souvent oubliée alors qu'elle vaut autant que la première.
 **Q21**
 
 **Stratégie.** La relation $= kx_{1}/_{\frac{H}{on}^{m}}$ n'est pas la relation statique $F_{1} = kx_{1}$ : à $40$ Hz on est
-proche de la résonance et l$'^{\frac{F_{1}}{am}}$ plificati dynamique $\vert H_{m}\vert$ doit être lue sur la figure 6.
-
+$\frac{F_{1}}{am}$
+proche de la résonance et l' plificati dynamique $\vert H_{m}\vert$ doit être lue sur la figure 6.
 **Rédaction.** En module, $F_{1} = \frac{kx_{1}}{\vert H_{m}\vert(\omega)}$, donc
 
 $k = \frac{F_{1} \vert H_{m}\vert(40 Hz)}{x_{1}}.$
 
-L $2$ a $\cdot 1$ fi $0g_{-}u_{6}$ reN6etd $x$ onn $=$ e $2\vert_{\frac{H}{n}^{m}}$ m $\vert=\simeq2 3\cdot 1$ à $0_{-}f_{9} =$ m : $40$ Hz (juste au-dessus de la résonance). Avec $F_{1} = 2 \mu N =$
-$1$
+La figure 6 donne $\vert m\vert \simeq 3$ à $f = 40$ Hz (juste au-dessus de la résonance). Avec $F_{1} = 2 \mu N =$
+$-_{6} \frac{H}{n} -_{9}$
+$2 \cdot 10$ N et $x_{1} = 2$ m $= 2 \cdot 10$ m :
+
 $k = \frac{2 \cdot 10^{-6} \times 3}{2 \cdot 10^{-9}} =\Rightarrow k \simeq 3 \cdot 10^{3} N \cdot m^{-1}$
 
 Commentaire demandé. Cette valeur coïncide avec celle obtenue par la méthode de Cleveland
 en Q20 : la constante de raideur implémentée dans l'appareil est bien celle qui a été mesurée indépendamment, ce qui valide la cohérence de la chaîne de mesure. Noter au passage qu'ignorer
-stl'roaaumist-péeelsifitcicomamtéimodne'uqdnuyfanasacimtestiuqaruti3equ:(ceà'.e $4$ s $0$ t-Hà-zd,irsei pproèsserde $\vert^{\frac{H}{f_{0}}^{m}}=\vert =351$ Hetz, $F$ l $a^{1}$ r $=$ ép $k$ o $xn^{1}$ s)eddounncaenratiiltev $k$ e $\simeq$ r n $1$ e $\cdot$ p $1$ e $0u^{3}$ t $N$ pa $\cdot$ s $mê^{-}$ tr $\square^{1}$ e,
+l'amplification dynamique (c'est-à-dire poser $\vert_{\frac{H}{f_{0}}^{m}}\vert = 1$ et $F_{1} = kx_{1}$) donnerait $k \simeq 1 \cdot 10^{3} N \cdot m^{-1}$,
+sous-estimé d'un facteur 3 : à $40$ Hz, si près de $= 35$ Hz, la réponse du cantilever ne peut pas être
+traitée comme quasi statique. $\square$
 
 **Commentaire du correcteur.** C'est la question qui exige le plus de recul de toute la partie I : il
-fdaeuttrcaovmaipl.reDnedurxe qerureeul'rasppguareetitlenintv:erusteilliasefronlactrieolnatdioentrsatnastfieqrute, e(tfadcotneucra3lledr'léicraer $\vert$ t $H$)$,_{m}$ o $\vert$ uàlilraefr $\vert$ éque $\vert$ nacue
-$5 \frac{H}{en}^{m}$
-sommet du pic ( $\simeq 100$, soit $k \simeq 10$ , valeur absurde au regard de Q20). Le mot « Comm ter »
+faut comprendre que l'appareil inverse la fonction de transfert, et donc aller lire $\vert H_{m}\vert$ à la fréquence
+de travail. Deux erreurs guettent : utiliser la relation statique (facteur 3 d'écart), ou lire $\vert_{\frac{H}{en}^{m}}\vert$ au
+sommet du pic ( $\simeq 100$, soit $k \simeq 10^{5}$, valeur absurde au regard de Q20). Le mot « Comm ter »
 appelle explicitement la comparaison avec Q20 : la donner est indispensable.
 
 ## Partie II — Mesure du déplacement relatif entre la sphère et le plan
@@ -621,15 +638,15 @@ soit une fraction $\sim 2\ell/R \sim 10^{-3}$ de la surface : partout ailleurs, 
 Direction. Soit $M$ un point entre les armatures, de coordonnées $(r,\theta,x)$. Le plan $\mathcal{P}_{1} = (M,\vec{u}_{r},\vec{u}_{x})$
 et le plan $\mathcal{P}_{2} = (M,\vec{u}_{\theta},\vec{u}_{x})$ sont tous deux des plans de symétrie de la distribution de charges
 (deux plans uniformément chargés, invariants par toute symétrie plane d'axe orthogonal à eux).
-L $E\vec$ e $(M$ ch$)$ am $\in$ p $\mathcal{P}$ él $\cap$ ec $\mathcal{P}$ tro $=$ sta $\bigl($ t $M$ iqu$,\vec{u}$ e a $\bigr)$ p:partient à tout plan de symétrie passant par le point considéré, donc
-$1 2 x$
-$E\vec(M) = E(r,\theta,x)\vec{u}_{x}.$
+Le champ électrostatique appartient à tout plan de symétrie passant par le point considéré, donc
+$\vec{E}(M) \in \mathcal{P}_{1} \cap \mathcal{P}_{2} = \bigl(M,\vec{u}_{x}\bigr)$ :
+$\vec{E}(M) = E(r,\theta,x)\vec{u}_{x}.$
 
 Invariances. La distribution (deux plans infinis uniformément chargés) est invariante par toute
 translation parallèle aux armatures et par toute rotation autour de $(Ox)$. Le champ possède les
 mêmes invariances : il ne dépend ni de $r$, ni de $\theta$.
 
-$E\vec = E(x)\vec{u}_{x} :$ le champ est porté par $\vec{u}_{x}$ et ne dépend que de $x.$
+$\vec{E} = E(x)\vec{u}_{x} :$ le champ est porté par $\vec{u}_{x}$ et ne dépend que de $x.$
 
 $\square$
 
@@ -637,24 +654,24 @@ $\square$
 situations de haute symétrie » : la rédaction des symétries et invariances est donc attendue comme
 telle, avec les deux plans nommés. Confusion classique : invoquer un plan d'antisymétrie (ici il n'y
 en a pas d'utile, les deux armatures portant des charges opposées mais placées en des positions
-différentes), ou conclure « $E\vec$ ne dépend que de $x$ » à partir des seules symétries planes, alors que ce
+différentes), ou conclure « $\vec{E}$ ne dépend que de $x$ » à partir des seules symétries planes, alors que ce
 sont les invariances qui le disent.
 
 **Q23**
 
 **Stratégie.** Entre les armatures il n'y a pas de charge : l'équation de Maxwell-Gauss se réduit à
-$div E\vec = 0$, ce qui, sur un champ ne dépendant que de $x$, impose l'uniformité.
+$div \vec{E} = 0$, ce qui, sur un champ ne dépendant que de $x$, impose l'uniformité.
 
 **Rédaction.** Entre les armatures, le milieu est vide de charges : $\rho = 0$. L'équation de Maxwell-
 Gauss s'écrit
-$div E\vec = \frac{\rho}{\epsilon_{0}} = 0.$
+$div \vec{E} = \frac{\rho}{\epsilon_{0}} = 0.$
 
-Avec $E\vec = E(x)\vec{u}_{x}$, la formule de la divergence en coordonnées cylindriques (formulaire de l'énoncé,
+Avec $\vec{E} = E(x)\vec{u}_{x}$, la formule de la divergence en coordonnées cylindriques (formulaire de l'énoncé,
 avec $b_{r} = b_{\theta} = 0$ et $b_{x} = E(x)$) donne
 
-$div E\vec = \frac{\partial E}{\partial x} = 0 =\Rightarrow E = cste.$
+$div \vec{E} = \frac{\partial E}{\partial x} = 0 =\Rightarrow E = cste.$
 
-$E\vec = E \vec{u}_{x}$ est uniforme entre les armatures.
+$\vec{E} = E \vec{u}_{x}$ est uniforme entre les armatures.
 
 $\square$
 
@@ -665,13 +682,13 @@ précision, l'annulation de la divergence n'est pas justifiée.
 **Q24**
 
 **Stratégie.** L'« autre équation de Maxwell » est Maxwell-Faraday; en régime électrostatique
-elle donne $r\vec otE\vec = \vec0$, condition d'existence d'un potentiel. Il reste à intégrer sur l'épaisseur du
+elle donne $r\vec{o}t\vec{E} = \vec{0}$, condition d'existence d'un potentiel. Il reste à intégrer sur l'épaisseur du
 condensateur.
-**Rédaction.** L'équation de Maxwell-Faraday s'écrit $r\vec otE\vec = -\frac{\partial B\vec}{\partial t}$ ; en électrostatique (cadre
+**Rédaction.** L'équation de Maxwell-Faraday s'écrit $r\vec{o}t\vec{E} = -\frac{\partial B\vec}{\partial t}$ ; en électrostatique (cadre
 
-admis par l'énoncé), le second membre est nul : $r\vec otE\vec = \vec0$. Un champ de rotationnel nul dérive d'un
+admis par l'énoncé), le second membre est nul : $r\vec{o}t\vec{E} = \vec{0}$. Un champ de rotationnel nul dérive d'un
 potentiel scalaire : il existe $V$ tel que
-$E\vec = -gr\vec adV$
+$\vec{E} = -g\vec{ra}dV$
 
 (le signe est conventionnel : les lignes de champ vont vers les potentiels décroissants).
 Projection sur $\vec{u}_{x}$ : $E = -\frac{dV}{dx}$, avec $E$ uniforme (Q23), donc $V (x) = -Ex+cste$. L'armature de
@@ -680,13 +697,13 @@ centre $O$ est en $x = 0$ (potentiel $V_{O}$) et celle de centre $A$ en $x = \el
 
 $V_{A} - V_{O} = -E\ell =\Rightarrow E = \frac{V_{O} - V_{A}}{\ell} = \frac{U}{\ell},$
 
-$E\vec = \frac{U}{\ell} \vec{u}_{x}$
+$\vec{E} = \frac{U}{\ell} \vec{u}_{x}$
 
 Le champ est donc dirigé de l'armature positive ( $O$, chargée $+Q$, à potentiel plus élevé) vers l'armature négative ( $A$), conformément à l'orientation de $\vec{u}_{x}$ sur la figure 8. $\square$
 
 $\vec{u}_{x}$
 
-$R$ (rayon) $E\vec = \frac{U}{\ell}\vec{u}_{x}$
+$R$ (rayon) $\vec{E} = \frac{U}{\ell}\vec{u}_{x}$
 
 $\frac{, V_{O} A : -}{\ell}$
 $O$ : $+Q Q$, $V_{A}$
@@ -695,8 +712,8 @@ $O$ : $+Q Q$, $V_{A}$
 ( $\ell \ll R$), le champ est uniforme, porté par $\vec{u}_{x}$, et vaut $U/\ell$ en norme.
 
 **Commentaire du correcteur.** La question demande d'énoncer en la justifiant la relation entre
-$V$ et $E\vec$ : il faut donc partir de Maxwell-Faraday et non asséner $E\vec = -gr\vec adV$ comme un dogme.
-Piège de signe : avec $x$ orienté de $O$ vers $A$ (figure 8) et $U = V_{O}-V_{A}$, on obtient bien $E\vec = +(U/\ell)\vec{u}_{x}$ ;
+$V$ et $\vec{E}$ : il faut donc partir de Maxwell-Faraday et non asséner $\vec{E} = -g\vec{ra}dV$ comme un dogme.
+Piège de signe : avec $x$ orienté de $O$ vers $A$ (figure 8) et $U = V_{O}-V_{A}$, on obtient bien $\vec{E} = +(U/\ell)\vec{u}_{x}$ ;
 inverser l'orientation donnerait un signe $-$ et fausserait la suite.
 
 **Q25**
@@ -707,7 +724,8 @@ un produit par le volume.
 **Rédaction.** Le champ est uniforme dans le volume compris entre les armatures, cylindre de
 rayon $R$ et de hauteur $\ell$, de volume $\pi R^{2}\ell$. Comme $u_{e}$ est uniforme,
 
-$E_{e} = \int\int\int u_{e} d\tau = \frac{\epsilon_{0}E}{2}^{2} \times \pi R^{2}\ell = \frac{\epsilon_{0}}{2} \bigl(\frac{U}{\ell}\bigr)^{2} \pi R^{2}\ell,$
+$2 2 \bigl( \bigr)^{2} 2$
+$E_{e} = \int\int\int u_{e} d\tau = \frac{\epsilon_{0}E}{2} \times \pi R \ell = \frac{\epsilon_{0}}{2} \frac{U}{\ell} \pi R \ell,$
 
 $2 2$
 $E_{e} = \frac{\epsilon_{0} \pi R U}{2\ell}$
@@ -764,7 +782,7 @@ $\square$
 **Commentaire du correcteur.** Circuit idéal, sans résistance : les oscillations sont entretenues
 indéfiniment, ce qui est une idéalisation — c'est justement pour cela que la fréquence est mesurable
 avec une grande précision. Erreur de convention fréquente : écrire $u_{c} = u_{L}$ (au lieu de $u_{c} + u_{L} = 0$)
-conduit à $u\ddot_{c} = +u_{c}/LC$ et à des solutions exponentielles, résultat manifestement absurde qu'il faut
+conduit à $\ddot{u}_{c} = +u_{c}/LC$ et à des solutions exponentielles, résultat manifestement absurde qu'il faut
 savoir rejeter.
 
 **Q28**
@@ -824,7 +842,8 @@ Sa masse à l'instant $t$ vaut $dm(t) = \rho(x,t)S dx$. Pendant $dt$, elle reço
 la masse $\rho(x,t)v_{x}(x,t)S dt$ et perd par la face $x + dx$ la masse $\rho(x + dx,t)v_{x}(x + dx,t)S dt$. Le
 bilan s'écrit
 
-$\frac{\partial\rho}{\partial t}(x,t)S dxdt = \Bigl[\rho v_{x}(x,t) - \rho v_{x}(x + dx,t)\Bigr]S dt = -\frac{\partial(\rho v_{x})}{\partial x} S dxdt.$
+$\frac{\partial\rho}{\partial t}(x,t)S dxdt = \rho v_{x}(x,t) - \rho v_{x}(x + dx,t) S dt = -\frac{\partial(\rho v_{x})}{\partial x} S dxdt.$
+$\Bigl[ \Bigr]$
 
 En simplifiant par $S dxdt /= 0$ :
 $\frac{\partial\rho}{\partial t} + \frac{\partial(\rho v_{x})}{\partial x} = 0$
@@ -838,17 +857,18 @@ oublier que le flux fait intervenir $\rho v_{x}$, et non $v_{x}$ seul : c'est un
 
 **Q31**
 
-**Stratégie.** Utiliser l'identité $div(a\vec b) = adiv\vec b +\vec b \cdot gr\vec ada$ fournie par le formulaire pour faire
+**Stratégie.** Utiliser l'identité $div(a\vec{b}) = adiv\vec{b} +\vec{b} \cdot g\vec{ra}da$ fournie par le formulaire pour faire
 apparaître la dérivée particulaire.
 **Rédaction.** La dérivée particulaire de la masse volumique est
 
-$\frac{D\rho}{Dt} = \frac{\partial\rho}{\partial t} + \Bigl(\vec{v} \cdot gr\vec ad\Bigr)\rho = \frac{\partial\rho}{\partial t} + \vec{v} \cdot gr\vec ad\rho$
+$\frac{D\rho}{Dt} = \frac{\partial\rho}{\partial t} + \vec{v} \cdot g\vec{ra}d \rho = \frac{\partial\rho}{\partial t} + \vec{v} \cdot g\vec{ra}d\rho$
+$\Bigl( \Bigr)$
 
 c'est-à-dire le taux de variation de $\rho$ pour la particule de fluide qu'on suit dans son mouvement.
-Avec l'identité du formulaire appliquée à $a = \rho$, $\vec b = \vec{v}$ : $div(\rho\vec{v}) = \rho div\vec{v} + \vec{v} \cdot gr\vec ad\rho$, l'équation
+Avec l'identité du formulaire appliquée à $a = \rho$, $\vec{b} = \vec{v}$ : $div(\rho\vec{v}) = \rho div\vec{v} + \vec{v} \cdot g\vec{ra}d\rho$, l'équation
 de conservation de la masse devient
 
-$\frac{\partial\rho}{\partial t} + \vec{v} \cdot gr\vec ad\rho + \rho div\vec{v} = 0$ soit $\frac{D\rho}{Dt} + \rho div\vec{v} = 0.$
+$\frac{\partial\rho}{\partial t} + \vec{v} \cdot g\vec{ra}d\rho + \rho div\vec{v} = 0$ soit $\frac{D\rho}{Dt} + \rho div\vec{v} = 0.$
 
 Un écoulement est incompressible lorsque la masse volumique d'une particule de fluide ne varie pas
 au cours de son mouvement, c'est-à-dire $\frac{D\rho}{Dt} = 0$. Comme $\rho /= 0$, cela équivaut à
@@ -858,7 +878,7 @@ $div\vec{v} = 0$
 $\square$
 
 **Commentaire du correcteur.** Il faut absolument distinguer « incompressible » ( $D\rho/Dt = 0$,
-la particule garde son volume) de « homogène » ( $gr\vec ad\rho = \vec0$) et de « stationnaire » ( $\partial\rho/\partial t = 0$) : ce
+la particule garde son volume) de « homogène » ( $g\vec{ra}d\rho = \vec{0}$) et de « stationnaire » ( $\partial\rho/\partial t = 0$) : ce
 sont trois hypothèses indépendantes, et seule la première est en jeu ici. L'équivalence avec $div\vec{v} = 0$
 exige de mentionner $\rho /= 0$.
 
@@ -869,11 +889,11 @@ fermée.
 **Rédaction.** Soit $\Sigma$ une surface fermée fixe, orientée vers l'extérieur, délimitant le volume $\mathcal{V}$. Le
 débit volumique sortant vaut, par le théorème de Green-Ostrogradski (applicable, $\vec{v}$ étant de classe
 $C^{1}$ sur $\mathcal{V}$),
-$D_{V} = \int_{\Sigma}\int \vec{v} \cdot dS\vec = \int\int_{\mathcal{V}}\int div\vec{v} d\tau = 0$
+$D_{V} = \int_{\Sigma}\int \vec{v} \cdot d\vec{S} = \int\int_{\mathcal{V}}\int div\vec{v} d\tau = 0$
 
 puisque $div\vec{v} = 0$ en tout point (Q31).
 
-$D_{V} = \int_{\Sigma}\int \vec{v} \cdot dS\vec = 0$ pour toute surface fermée fixe.
+$D_{V} = \int_{\Sigma}\int \vec{v} \cdot d\vec{S} = 0$ pour toute surface fermée fixe.
 
 Autrement dit, il entre autant de volume de fluide qu'il en sort : le volume ne peut ni s'accumuler
 ni disparaître. $\square$
@@ -929,7 +949,8 @@ l'extérieur.
 Ordre de grandeur de $u(R)$. Avec $\ell(t) = \ell_{0} + \ell_{1} cos(\omega t)$, l'amplitude de $\dot{\ell}$ est $\ell_{1}\omega$. On retient
 $\ell_{1} \sim 1 \cdot 10^{-9}$ m (« quelques nanomètres ») et $f \sim 30$ Hz, donc $\omega \sim 2 \cdot 10^{2}$ rad $\cdot s^{-1}$ :
 
-$\vert\dot{\ell\vert} \sim 1 \cdot 10^{-9} \times 2 \cdot 10^{2} \sim 2 \cdot 10^{-7} m \cdot s^{-1}, \vert u(R)\vert \sim \frac{R\vert\ell\vert}{2\ell_{0}}\dot \sim \frac{3 \cdot 10^{-2} \times 2 \cdot 10^{-7}}{2 \times 5 \cdot 10^{-5}} \sim 6 \cdot 10^{-5} m \cdot s^{-1}.$
+$-_{9} 2 -_{7} -_{1} \dot -_{5} -_{1}$
+$\vert\dot{\ell\vert} \sim 1 \cdot 10 \times 2 \cdot 10 \sim 2 \cdot 10 m \cdot s , \vert u(R)\vert \sim \frac{R\vert\ell\vert}{2\ell_{0}} \sim \frac{3 \cdot 10^{-2} \times 2 \cdot 10^{-7}}{2 \times 5 \cdot 10^{-5}} \sim 6 \cdot 10 m \cdot s .$
 
 $-4 -1$
 $\frac{\vert u(R)\vert \sim 10 m \cdot s}{étrique R/(2\ell ) \simeq 3 \cdot 10}$
@@ -963,13 +984,16 @@ sans le calcul intermédiaire ne prouve rien.
 **Stratégie.** Le nombre de Reynolds est le rapport du terme convectif au terme diffusif de l'équation de Navier-Stokes; on l'estime par les échelles caractéristiques imposées par l'énoncé.
 **Rédaction.** Avec $U \sim u(R) \sim 10^{-4}$ m $\cdot s^{-1}$ comme échelle de vitesse et $\ell_{0}$ comme échelle spatiale :
 
-$\Vert_{\frac{a}{\Vert\eta_{a}\Delta\vec v\Vert}}\rho \Bigl(\vec{v} \cdot gr\vec ad\Bigr)\vec{v}\Vert \sim \frac{\rho_{a} U /\ell_{0}}{\eta_{a} U/\ell^{2}}2 = \frac{\rho_{a} U \ell_{0}}{\eta_{a}} = Re.$
+$\Vert\rho \vec{v} \cdot g\vec{ra}d \vec{v}\Vert 2$
+$\Bigl( \Bigr)$
+$\frac{a}{\Vert\eta_{a}\Delta\vec v\Vert} \sim \frac{\rho_{a} U /\ell_{0}}{\eta_{a} U/\ell^{2}} = \frac{\rho_{a} U \ell_{0}}{\eta_{a}} = Re.$
 
 $0$
 Numériquement,
 $Re \sim \frac{1 \times 10^{-4} \times 5 \cdot 10^{-5}}{2 \cdot 10^{-5}} = \frac{5 \cdot 10^{-9}}{2 \cdot 10^{-5}} \sim 10^{-4}.$
 
-$Re \sim 10^{-4} \ll 1 =\Rightarrow$ le terme convectif $\rho_{a} \Bigl(\vec{v} \cdot gr\vec ad\Bigr)\vec{v}$ est négligeable
+$-_{4} \Bigl( \Bigr)$
+$Re \sim 10 \ll 1 =\Rightarrow$ le terme convectif $\rho_{a} \vec{v} \cdot g\vec{ra}d \vec{v}$ est négligeable
 
 devant le terme visqueux : l'écoulement est dominé par la viscosité (régime « rampant »). $\square$
 
@@ -1001,7 +1025,7 @@ $\frac{\rho_{a} \omega \ell_{0}}{\eta_{a}} \sim 10 \ll 1 =\Rightarrow$ le terme 
 
 Compte tenu de Q35, l'équation de Navier-Stokes se réduit donc à l'équation de Stokes quasi-statique
 
-$\vec0 = -gr\vec adP + \eta_{a}\Delta\vec{v}.$
+$\vec{0} = -g\vec{ra}dP + \eta_{a}\Delta\vec{v}.$
 
 $\square$
 
@@ -1019,7 +1043,8 @@ avec $\vec{v} = v_{r}(r,x,t)\vec{u}_{r}$. La comparaison d'échelles $\ell_{0} \
 les dérivées selon $x$.
 **Rédaction.** Avec $\vec{v} = v_{r}(r,x,t)\vec{u}_{r}$ ( $v_{\theta} = v_{x} = 0$), le formulaire donne
 
-$\Delta\vec{v} = \Bigl(\Delta v_{r} - \frac{v_{r}}{r^{2}}\Bigr)\vec{u}_{r}, \Delta v_{r} = \frac{1}{r} \frac{\partial}{\partial r} \bigl(r\frac{\partial v_{r}}{\partial r}\bigr) + \frac{\partial v_{r}}{\partial x^{2}}^{2}$
+$\Bigl( \Bigr) \bigl( \bigr) 2$
+$\Delta\vec{v} = \Delta v_{r} - \frac{v_{r}}{r^{2}} \vec{u}_{r}, \Delta v_{r} = \frac{1}{r} \frac{\partial}{\partial r} r\frac{\partial v_{r}}{\partial r} + \frac{\partial v_{r}}{\partial x^{2}}$
 
 (les termes en $\partial/\partial\theta$ sont nuls par symétrie de révolution). Le laplacien vectoriel n'a donc aucune
 composante selon $\vec{u}_{x}$ ni selon $\vec{u}_{\theta}$.
@@ -1031,13 +1056,16 @@ $\frac{\partial P}{\partial x} = 0 : P = P(r,t)$ ne dépend pas de $x.$
 (La projection sur $\vec{u}_{\theta}$ donne de même $\partial P/\partial\theta = 0$, cohérent avec la symétrie de révolution.)
 $\bullet$ Projection sur $\vec{u}_{r}$ :
 
-$0 = -\frac{\partial P}{\partial r} + \eta_{a} \bigl[\frac{1}{r} \frac{\partial}{\partial r} \bigl(r\frac{\partial v_{r}}{\partial r}\bigr) - \frac{v_{r}}{r^{2}} + \frac{\partial v_{r}}{\partial x^{2}}^{2}\bigr].$
+$\bigl[ \bigl( \bigr) 2 \bigr]$
+$0 = -\frac{\partial P}{\partial r} + \eta_{a} \frac{1}{r} \frac{\partial}{\partial r} r\frac{\partial v_{r}}{\partial r} - \frac{v_{r}}{r^{2}} + \frac{\partial v_{r}}{\partial x^{2}} .$
 
 Comparons les échelles : $v_{r}$ varie selon $r$ sur la distance caractéristique $R$, et selon $x$ sur la distance
 $\ell_{0}$. Donc
 
-$\vert\frac{1}{r} \frac{\partial}{\partial r} \bigl(r\frac{\partial v_{r}}{\partial r}\bigr)\vert \sim \vert\frac{v_{r}}{r^{2}}\vert \sim \frac{U}{R^{2}}, \vert\frac{\partial v_{r}}{\partial x^{2}}^{2}\vert \sim \frac{U}{\ell^{2}}_{0}, \frac{U/R^{2}}{U/\ell^{2}}_{0} = \bigl(\frac{\ell_{0}}{R}\bigr)^{2} \sim \bigl(2 \cdot 10^{-3}\bigr)^{2} \sim 10^{-6} \ll 1.$
+$\bigl( \bigr) 2 \bigl( \bigr)^{2} -_{3} 2 -_{6}$
+$\vert\frac{1}{r} \frac{\partial}{\partial r} r\frac{\partial v_{r}}{\partial r} \vert \sim \vert\frac{v_{r}}{r^{2}}\vert \sim \frac{U}{R^{2}}, \vert\frac{\partial v_{r}}{\partial x^{2}}\vert \sim \frac{U}{\ell^{2}}, \frac{U/R^{2}}{U/\ell^{2}} = \frac{\ell_{0}}{R} \sim \bigl(2 \cdot 10 \bigr) \sim 10 \ll 1.$
 
+$0 0$
 Les dérivées radiales sont donc totalement négligeables devant la dérivée seconde selon $x$, et il reste
 
 $2$
@@ -1095,11 +1123,16 @@ Ainsi $v_{r} = ax(x - \ell_{0}) = -ax(\ell_{0} - x)$.
 
 Élimination de $a$. La moyenne vaut
 
-$u = \frac{1}{\ell_{0}} \int_{0}^{\ell0}(-a)x(\ell_{0} - x)dx = -\frac{a}{\ell_{0}} \bigl[\frac{\ell_{0}x}{2}^{2} - \frac{x^{3}}{3}\bigr]_{0}^{\ell0} = -\frac{a}{\ell_{0}} \cdot \frac{\ell_{0}}{6}^{3} = -\frac{a\ell_{0}}{6}^{2},$ donc $a = -\frac{6u}{\ell^{2}}_{0}.$
+$\bigl[ 2 \bigr]^{\ell0} 3 2$
+$u = \frac{1}{\ell_{0}} \int_{0}^{\ell0}(-a)x(\ell_{0} - x)dx = -\frac{a}{\ell_{0}} \frac{\ell_{0}x}{2} - \frac{x^{3}}{3} = -\frac{a}{\ell_{0}} \cdot \frac{\ell_{0}}{6} = -\frac{a\ell_{0}}{6},$ donc $a = -\frac{6u}{\ell^{2}}.$
 
+$0 0$
 En reportant :
 
-$v_{r}(r,x,t) = \frac{6u(r,t)}{\ell^{2}}_{0} x(\ell_{0} - x) =\Rightarrow v_{r}(r,x,t) = \frac{6u(r,t)}{\ell_{0}} x\bigl(1 - \frac{x}{\ell_{0}}\bigr)$
+$\bigl( \bigr)$
+$v_{r}(r,x,t) = \frac{6u(r,t)}{\ell^{2}} x(\ell_{0} - x) =\Rightarrow v_{r}(r,x,t) = \frac{6u(r,t)}{\ell_{0}} x 1 - \frac{x}{\ell_{0}}$
+
+$0$
 
 On vérifie que la vitesse maximale, atteinte au milieu ( $x = \ell_{0}/2$), vaut $3u/2$ : c'est le rapport bien
 connu du profil de Poiseuille plan. $\square$
@@ -1107,7 +1140,8 @@ connu du profil de Poiseuille plan. $\square$
 $x$
 $x = \ell_{0}$
 
-$v_{r} = \frac{6u}{\ell_{0}} x\bigl(1 - \frac{x}{\ell_{0}}\bigr)$
+$\bigl( \bigr)$
+$v_{r} = \frac{6u}{\ell_{0}} x 1 - \frac{x}{\ell_{0}}$
 
 $v_{r}^{max} = \frac{3}{2} u$ **en** $x = \ell_{0}/2$
 
@@ -1144,10 +1178,13 @@ $0 0$
 La pression est continue au bord des armatures, où elle vaut la pression extérieure : $P(R,t) = P_{0}$.
 En intégrant de $r$ à $R$ à $t$ fixé :
 
-$P(R,t) - P(r,t) = \int_{r}^{R} \frac{6\eta_{a}\ell}{\ell^{3}}_{0}\dot r^{\prime} dr^{\prime} = \frac{6\eta_{a}\ell}{\ell^{3}}_{0}\dot \cdot \frac{R^{2} - r^{2}}{2} = \frac{3\eta_{a}\ell}{\ell^{3}}_{0}\dot \bigl(R^{2} - r^{2}\bigr),$
+$\dot \prime \prime \dot \dot 2 2$
+$P(R,t) - P(r,t) = \int_{r}^{R} \frac{6\eta_{a}\ell}{\ell^{3}} r dr = \frac{6\eta_{a}\ell}{\ell^{3}} \cdot \frac{R^{2} - r^{2}}{2} = \frac{3\eta_{a}\ell}{\ell^{3}} \bigl(R - r \bigr),$
 
+$0 0 0$
 soit
-$P(r,t) = P_{0} - \frac{3\eta_{a} \ell(t)}{\ell^{3}}\dot \bigl(R^{2} - r^{2}\bigr)$
+$\dot 2 2$
+$P(r,t) = P_{0} - \frac{3\eta_{a} \ell(t)}{\ell^{3}} \bigl(R - r \bigr)$
 
 $\frac{0}{\dot}$
 Interprétation : lorsque les armatures se rapprochent ( $\ell < 0$), $P > P_{0}$ partout à l'intérieur — l'air
@@ -1164,14 +1201,17 @@ physique immédiat ( $\dot{\ell} < 0$ doit donner une surpression) permet de le 
 **Stratégie.** Intégrer la force de pression élémentaire sur le disque de rayon $R$, sans oublier que
 la face arrière de l'armature est soumise à $P_{0}$ : c'est la résultante nette qui a un sens physique.
 **Rédaction.** L'armature de centre $O$ occupe le plan $x = 0$; le fluide confiné est du côté $x > 0$,
-donc la force de pression qu'il exerce sur un élément $dS = 2\pi r dr$ de la face intérieure est $dF\vec =$
+donc la force de pression qu'il exerce sur un élément $dS = 2\pi r dr$ de la face intérieure est $d\vec{F} =$
 $P(r,t)dS (-\vec{u}_{x})$. En intégrant :
 
-$F\vec_{int} = -\bigl[\int_{0}^{R} P(r,t)2\pi r dr\bigr]\vec{u}_{x}.$
+$\vec{F}_{int} = - \int_{0}^{R} P(r,t)2\pi r dr \vec{u}_{x}.$
+$\bigl[ \bigr]$
 
 Or
-$\int_{0}^{R} P 2\pi r dr = P_{0}\pi R^{2} - \frac{3\eta_{a}\ell}{\ell^{3}}_{0}\dot \int_{0}^{R} \bigl(R^{2} - r^{2}\bigr)2\pi r dr = P_{0}\pi R^{2} - \frac{3\eta_{a}\ell}{\ell^{3}}_{0}\dot \cdot 2\pi \bigl[\frac{R^{2}r^{2}}{2} - \frac{r^{4}}{4}\bigr]_{0}^{R} ,$
+$2 \dot 2 2 2 \dot \bigl[ \bigr]^{R}$
+$\int_{0}^{R} P 2\pi r dr = P_{0}\pi R - \frac{3\eta_{a}\ell}{\ell^{3}} \int_{0}^{R} \bigl(R - r \bigr)2\pi r dr = P_{0}\pi R - \frac{3\eta_{a}\ell}{\ell^{3}} \cdot 2\pi \frac{R^{2}r^{2}}{2} - \frac{r^{4}}{4} ,$
 
+$0 0 0$
 et le crochet vaut $R^{4}/4$, d'où
 
 $2 \dot 4$
@@ -1182,19 +1222,18 @@ La face arrière de l'armature (aire $\pi R^{2}$) est soumise à la pression atm
 exerce $+P_{0}\pi R^{2} \vec{u}_{x}$. La résultante des forces de pression est donc
 
 $4$
-$F\vec_{v} = \frac{3\pi \eta_{a} R}{2\ell^{3}} \dot{\ell}(t) \vec{u}_{x}$
+$\vec{F}_{v} = \frac{3\pi \eta_{a} R}{2\ell^{3}} \dot{\ell}(t) \vec{u}_{x}$
 
 $0$
 
 Cette force est proportionnelle à la vitesse $\dot{\ell}$ : c'est une force de frottement visqueux (amortissement
-par film écrasé). L'armature $A$, par symétrie, subit la force opposée $-F\vec_{v}$ ; c'est celle-là qui s'ajoute
+par film écrasé). L'armature $A$, par symétrie, subit la force opposée $-\vec{F}_{v}$ ; c'est celle-là qui s'ajoute
 au bilan de la sous-partie I.2 et perturbe le capteur de force.
-( $\ell \sim$ Co $1$ ntnrmôle, $\omega$ d' $\sim$ ord $2$ r $\cdot$ e $10d_{2}$ e rgarda $\cdot$ ns $d_{-}e_{1}$ u)r:. Avec les mêmes valeurs qu'en Q34, $\vert\dot{\ell\vert} = \ell_{1}\omega \sim 2 \cdot 10^{-7}$ m $\cdot s^{-1}$
-
-$1$
+Contrôle d'ordre de grandeur. Avec les mêmes valeurs qu'en Q34, $\vert\dot{\ell\vert} = \ell_{1}\omega \sim 2 \cdot 10^{-7}$ m $\cdot s^{-1}$
+( $\ell_{1} \sim 1$ nm, $\omega \sim 2 \cdot 10^{2}$ rad $\cdot s^{-1}$) :
 
 $4$
-$\Vert F\vec_{v}\Vert \sim \frac{3\pi \times 2 \cdot 10^{-5} \times \bigl(3 \cdot 10^{-2}\bigr)}{-5 3 2 \times (5 \cdot 10 )} \times 2 \cdot 10^{-7} \sim \frac{1,5 \cdot 10^{-10}}{2,5 \cdot 10^{-13}} \times 2 \cdot 10^{-7} \sim 10^{-4} N,$
+$\Vert\vec{F}_{v}\Vert \sim \frac{3\pi \times 2 \cdot 10^{-5} \times \bigl(3 \cdot 10^{-2}\bigr)}{-5 3 2 \times (5 \cdot 10 )} \times 2 \cdot 10^{-7} \sim \frac{1,5 \cdot 10^{-10}}{2,5 \cdot 10^{-13}} \times 2 \cdot 10^{-7} \sim 10^{-4} N,$
 
 soit de l'ordre de la centaine de $\mu$ N. C'est bien l'ordre de grandeur annoncé par l'énoncé (« plusieurs
 dizaines de $\mu$ N » — l'écart d'un facteur 2 tient à l'imprécision sur $\ell_{1}$ et sur $f$), et c'est aussi celui
@@ -1211,7 +1250,7 @@ La dépendance en $R^{4}/\ell_{0}^{3}$ est le résultat le plus important du pro
 **Stratégie.** Exploiter la dépendance en $R^{4}/\ell_{0}^{3}$ obtenue en Q41 : la force parasite est fixée par la
 distance que l'air doit parcourir avant de s'échapper. Percer les armatures raccourcit brutalement ce
 trajet.
-**Rédaction.** La force parasite $F\vec_{v} \propto R^{4}/\ell_{0}^{3}$ est du même ordre de grandeur que la force $F\vec$ que
+**Rédaction.** La force parasite $\vec{F}_{v} \propto R^{4}/\ell_{0}^{3}$ est du même ordre de grandeur que la force $\vec{F}$ que
 le capteur doit mesurer : elle rendrait la mesure inexploitable. Sa valeur est fixée par le trajet de
 drainage de l'air, c'est-à-dire par la distance qu'une particule de fluide doit parcourir avant de sortir
 de l'entrefer : sur une armature pleine, cette distance vaut jusqu'à $R$.
@@ -1220,7 +1259,10 @@ ne doit plus parcourir que la distance $a$ qui sépare un point du trou le plus 
 modélisant l'armature comme la juxtaposition de $N \simeq R^{2}/a^{2}$ cellules de rayon effectif $a$, chacune
 produisant une force $\propto a^{4}/\ell_{0}^{3}$, la résultante devient
 
-$\Vert F\vec_{v}^{percée}\Vert \sim N \times \frac{a^{4}}{\ell^{3}}_{0} \sim \frac{R^{2}a^{2}}{\ell^{3}}_{0} =\Rightarrow \frac{\Vert F\vec v \Vert}{\Vert F\vec_{v}\Vert}^{percée} \sim \Bigl(\frac{a}{R}\Bigr)^{2} .$
+percée $2$
+$\Vert\vec{F}_{v} \Vert \sim N \times \frac{a^{4}}{\ell^{3}} \sim \frac{R^{2}a^{2}}{\ell^{3}} =\Rightarrow \frac{\Vert F\vec v \Vert}{\Vert F\vec_{v}\Vert} \sim \frac{a}{R} .$
+$p_{ercée} \Bigl( \Bigr)$
+$0 0$
 
 Avec $a \sim 1$ mm et $R = 3$ cm, la réduction est d'un facteur $\sim 10^{-3}$ : la force parasite tombe de la
 centaine de $\mu$ N à la centaine de nN, donc bien au-dessous du seuil de mesure.
@@ -1231,7 +1273,7 @@ de drainage, donc la force visqueuse parasite.
 $\square$
 
 **Commentaire du correcteur.** La réponse purement qualitative (« pour laisser passer l'air »)
-est incomplète : ce qui est demandé, c'est la raison, et elle réside dans la sensibilité extrême de $F\vec_{v}$
+est incomplète : ce qui est demandé, c'est la raison, et elle réside dans la sensibilité extrême de $\vec{F}_{v}$
 à la longueur de drainage ( $R^{4}$ !). Il ne faut pas invoquer un effet sur la capacité : les trous réduisent
 légèrement la surface utile, donc $C$, ce qui est un inconvénient accepté en échange de la suppression
 de la force parasite.
@@ -1252,7 +1294,7 @@ $h_{1}$ croît, donc $\dot{h} = -\dot{h}_{1}$. La dérivation temporelle devient
 **Rédaction.** On a $h(t) = h_{0} - h_{1}(t)$ avec $h_{1}(t) = h_{1} cos(\omega t)$, donc $\dot{h}(t) = -\dot{h}_{1}(t)$. La force de
 Reynolds s'écrit
 $2 2$
-$F\vec = -\frac{6\pi\eta R_{0}}{h_{0}} \dot{h} \vec{u}_{x} = +\frac{6\pi\eta R_{0}}{h_{0}} \dot{h}_{1} \vec{u}_{x}.$
+$\vec{F} = -\frac{6\pi\eta R_{0}}{h_{0}} \dot{h} \vec{u}_{x} = +\frac{6\pi\eta R_{0}}{h_{0}} \dot{h}_{1} \vec{u}_{x}.$
 
 En notation complexe, $h_{1}(t) = h_{1}e^{j\omega t}$ donne $\dot{h}_{1}(t) = j\omega h_{1}e^{j\omega t}$, d'où l'amplitude complexe de la
 force
@@ -1301,8 +1343,8 @@ cette échelle, les hypothèses du modèle tombent une à une :
 nanomètre, si bien que la distance $h_{0}$ nominale n'est plus définie à mieux que quelques nanomètres
 près, et l'origine même de $h_{0}$ (le contact) est incertaine;
 — **Surfaces non indéformables** : la surpression du film varie comme $\eta\dot{h}R_{0}/h_{0}^{2}$ et devient énorme
-qduisasnipdat $h$ i $o_{0}$ n $\rightarrow$; $0$; elle déforme élastiquement le Pyrex, ce qui écarte les surfaces et donc limite la
-
+quand $h_{0} \rightarrow 0$; elle déforme élastiquement le Pyrex, ce qui écarte les surfaces et donc limite la
+dissipation;
 — **Adhérence non parfaite** : une vitesse de glissement non nulle à la paroi revient, comme le
 montre la question suivante, à un entrefer effectif plus grand que $h_{0}$, et donc, là encore, à une
 dissipation plus faible.

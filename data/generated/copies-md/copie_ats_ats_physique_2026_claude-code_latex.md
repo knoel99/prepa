@@ -19,8 +19,8 @@ le poids) puis en mode dynamique (induction dans le même circuit), le produit $
 à mesurer directement, s'éliminant entre les deux modes pour donner $m = Iu_{R}/(gv_{0})$; c'est de
 l'électromagnétisme en régime quasi-stationnaire, dans sa version la plus canonique. La partie III,
 de très loin la plus longue (questions 12 à 37), construit la balance électrostatique des petites masses :
-éfolerccteroensttaretiqaurme adtuurpelsaentisnofinnéicertitduurecéonnedrgenétsiaqtueeur $F\vec$ pl $=$ a $n_{\frac{d}{dz}}$ (t $\bigl(h_{\frac{1}{2}}$ é $C$ or $U$ è $m_{2}\bigr)$ e $\vec{e}$ d,epGuiasudsse,uxtromisétzhoondeess, dceapmaceistuér)e,
-$e z$
+électrostatique du plan infini et du condensateur plan (théorème de Gauss, trois zones, capacité),
+force entre armatures et son écriture énergétique $\vec{F}_{e} = \frac{d}{dz}\bigl(\frac{1}{2}CU^{2}\bigr)\vec{e}_{z}$, puis deux méthodes de mesure
 de capacité — charge d'un circuit $RC$ confrontée à l'expérience (modèle enrichi par la résistance
 d'entrée de l'oscilloscope, régression linéaire, incertitudes) et étude en régime sinusoïdal forcé —
 avant la pesée elle-même. La partie IV mesure enfin le $g$ dont toutes les balances précédentes ont
@@ -48,8 +48,8 @@ la laisser de côté par manque de temps : c'est l'erreur de gestion la plus co�
 — **Garder pour la fin III.2** (questions 21 à 35) : c'est le bloc le plus long et le plus technique. Les questions 21 à 23 et 31 à 34 sont classiques; les questions 24 à 30 (confrontation
 modèle/expérience, résistance d'entrée de l'oscilloscope, résistance de sortie du générateur, incertitudes) et la question 29, explicitement signalée « résolution de problème », sont les plus
 coûteuses de toute l'épreuve.
-— **D** pe **é** s **p** ée **en** fi **d** na **a** l **n** e) **c**, **e** $1$ **s** $7$ **ré** $\rightarrow$ **ell** $2$ **e** $0$ **s**, ( $2$ p $1$ e–u $23$ no $\rightarrow$ mb $2$ r $4$ e–u $3$ s $0$ e,s) $31$:– $2304\rightarrow\rightarrow3365$ (,la $40$ fo $\rightarrow$ rm $4$ u $4$ le. éTnoeurtgéletiqruesetedepelautfoêrtcreesaetrttaàqulaé
-
+— **Dépendances réelles** (peu nombreuses) : $20 \rightarrow 36$ (la formule énergétique de la force sert à la
+pesée finale), $17 \rightarrow 20$, $21$– $23 \rightarrow 24$– $30$, $31$– $34 \rightarrow 35$, $40 \rightarrow 44$. Tout le reste peut être attaqué
 isolément; en particulier, une question de calcul ratée n'interdit pas la suivante si l'on prend soin
 de réécrire le résultat admis.
 — **Trois schémas sont explicitement exigés** (questions 8, 14 et 41) et un relevé graphique l'est
@@ -171,7 +171,7 @@ du comparateur » anticipe la question suivante et montre que l'on a compris l'e
 sur le plateau, c'est-à-dire $mg - \Pi$ et non $mg$. Comparer ensuite l'écart de masse ainsi introduit à
 l'incertitude-type annoncée du comparateur ( $1$ à $10 \mu$ g).
 **Rédaction.** Dans l'air, l'étalon posé sur le plateau est soumis à son poids $m\vec{g}$ (vers le bas), à la
-poussée d'Archimède $\Pi\vec$ (vers le haut, intensité $\rho_{air}V g$) et à la réaction $N\vec$ du plateau. À l'équilibre,
+poussée d'Archimède $\vec{\Pi}$ (vers le haut, intensité $\rho_{air}V g$) et à la réaction $\vec{N}$ du plateau. À l'équilibre,
 
 $N = mg - \Pi = mg - \rho_{air}V g = \bigl(m - \rho_{air}V \bigr)g.$
 
@@ -219,13 +219,14 @@ davantage.
 $F(R_{T} + a)$, à partir de $(1 + x)^{-2} \simeq 1 - 2x$.
 **Rédaction.** On a $F(R_{T}) = mgR_{T}^{2}/R_{T}^{2} = mg$ et
 
-$F(R_{T} + a) = \frac{mgR_{T}}{(R_{T} + a)^{2}}^{2} = \frac{mgR_{T}}{\bigl( \bigr)^{2}}_{2}^{2} = mg \bigl(1 + \frac{a}{R_{T}}\bigr)^{-2} .$
-
-$R_{T} 1 + \frac{a}{R_{T}}$
+$2 2 \bigl( \bigr)^{-2}$
+$F(R_{T} + a) = \frac{mgR_{T}}{(R_{T} + a)^{2}} = \frac{mgR_{T}}{\bigl( \bigr)^{2}} = mg 1 + \frac{a}{R_{T}} .$
+$R_{T}^{2} 1 + \frac{a}{R_{T}}$
 
 Comme $a \ll R_{T}$, le développement limité au premier ordre $(1 + x)^{-2} = 1 - 2x + o(x)$ donne
 
-$F(R_{T} + a) \simeq mg \bigl(1 - \frac{2a}{R_{T}}\bigr).$
+$\bigl( \bigr)$
+$F(R_{T} + a) \simeq mg 1 - \frac{2a}{R_{T}} .$
 
 Par différence,
 $F(R_{T}) - F(R_{T} + a) \simeq mg - mg + \frac{2mga}{R_{T}},$
@@ -304,36 +305,36 @@ repose sur ce point; le vérifier une fois pour toutes évite trois erreurs de s
 
 **Question 7**
 
-**Stratégie.** Appliquer la loi de Laplace $dF\vec = I d\vec\ell\wedge B\vec$ à la tige rectiligne de longueur $a$ parcourue
-par le courant $I$ constant et plongée dans le champ uniforme $B\vec = B_{0}\vec{e}_{y}$. Le champ étant uniforme
+**Stratégie.** Appliquer la loi de Laplace $d\vec{F} = I d\vec{\ell}\wedge\vec{B}$ à la tige rectiligne de longueur $a$ parcourue
+par le courant $I$ constant et plongée dans le champ uniforme $\vec{B} = B_{0}\vec{e}_{y}$. Le champ étant uniforme
 et la tige rectiligne, l'intégration est immédiate.
 **Rédaction.** Orientons le courant dans la tige selon $+\vec{e}_{x}$ (sens indiqué figure II.1). Un élément
-de tige s'écrit $d\vec\ell = dx\vec{e}_{x}$ et subit
+de tige s'écrit $d\vec{\ell} = dx\vec{e}_{x}$ et subit
 
-$dF\vec_{L} = I dx\vec{e}_{x} \wedge B_{0}\vec{e}_{y} = IB_{0} dx (\vec{e}_{x} \wedge \vec{e}_{y}) = IB_{0} dx \vec{e}_{z}.$
+$d\vec{F}_{L} = I dx\vec{e}_{x} \wedge B_{0}\vec{e}_{y} = IB_{0} dx (\vec{e}_{x} \wedge \vec{e}_{y}) = IB_{0} dx \vec{e}_{z}.$
 
 Le champ étant uniforme et $I$ constant le long de la tige, la résultante s'obtient en intégrant sur la
 longueur $a$ de tige comprise entre les deux rails :
 
-$F\vec_{L} = \int_{0}^{a} IB_{0} dx \vec{e}_{z} = IaB_{0}\vec{e}_{z}.$
+$\vec{F}_{L} = \int_{0}^{a} IB_{0} dx \vec{e}_{z} = IaB_{0}\vec{e}_{z}.$
 
-$F\vec_{L} = I aB_{0}\vec{e}_{z}, \Vert F\vec_{L}\Vert = \vert I\vert aB_{0}$
+$\vec{F}_{L} = I aB_{0}\vec{e}_{z}, \Vert\vec{F}_{L}\Vert = \vert I\vert aB_{0}$
 
 $\square$
 
 $a$ (écartement des rails)
 $I$ rails fixes
 tige
-$y \vec F\vec_{L} = IaB_{0}\vec{e}_{z}$
-$x B$
+$y \vec{F}_{L} = IaB_{0}\vec{e}_{z}$
+$x \vec{B}$
 
 $z$
 
 générateur de courant ( $I$ imposé)
 
-**Commentaire du correcteur.** La formule $F\vec = I\vec\ell \wedge B\vec$ n'est licite que parce que le champ est
+**Commentaire du correcteur.** La formule $\vec{F} = I\vec{\ell}\wedge \vec{B}$ n'est licite que parce que le champ est
 uniforme et le conducteur rectiligne : l'écrire directement sans le justifier est acceptable, mais partir
-de l'élément $dF\vec$ est plus sûr et coûte deux lignes. L'erreur la plus fréquente est le produit vectoriel
+de l'élément $d\vec{F}$ est plus sûr et coûte deux lignes. L'erreur la plus fréquente est le produit vectoriel
 $\vec{e}_{x} \wedge \vec{e}_{y}$ : avec un axe $z$ descendant, il vaut bien $+\vec{e}_{z}$, et non $-\vec{e}_{z}$ comme le suggérerait le réflexe
 « $z$ vers le haut ». Le contrôle physique est immédiat : sur la figure II.1, la masse pend d'un côté
 du fléau et la tige est de l'autre; pour équilibrer, la force de Laplace doit être descendante sur la
@@ -354,7 +355,7 @@ $\frac{a}{d}I > 0$ rails fixes
 
 tige
 $\vec{v} = v_{0}\vec{e}_{z}$
-$y x B\vec = B_{0}\vec{e}_{y}$
+$y x \vec{B} = B_{0}\vec{e}_{y}$
 $L(t) = L_{0} - v_{0}t$
 $\vec{n} = -\vec{e}_{y}$ (rentrante)
 $z$
@@ -365,7 +366,8 @@ Le contour orienté ci-dessus est parcouru, tel qu'on le voit sur la figure (ave
 la tige « en haut » du dessin), dans le sens horaire. La règle de la main droite associe alors à ce
 contour une normale rentrante dans la feuille. Formellement, en notant $A(0,z)$, $B(a,z)$, $C(a,z + L)$
 les sommets successifs du contour,
-$\vec{n} \Vert -A-\rightarrow B \wedge -B-\rightarrow C = a\vec{e}_{x} \wedge L\vec{e}_{z} = aL(\vec{e}_{x} \wedge \vec{e}_{z}) = -aL\vec{e}_{y}.$
+$--\rightarrow --\rightarrow$
+$\vec{n} \Vert AB \wedge BC = a\vec{e}_{x} \wedge L\vec{e}_{z} = aL(\vec{e}_{x} \wedge \vec{e}_{z}) = -aL\vec{e}_{y}.$
 
 $I_{d}$ orienté selon $+ \vec{e}_{x}$ dans la tige $=\Rightarrow \vec{n} = -\vec{e}_{y}$
 
@@ -377,12 +379,12 @@ mais il doit être dessiné et tenu jusqu'à la question 10; changer impliciteme
 de route est la faute qui coûte le plus cher. Ensuite, la normale : elle n'est pas « choisie », elle est
 déduite du sens de parcours par la règle de la main droite. Ici, l'axe $z$ descendant inverse l'intuition
 habituelle ( $\vec{e}_{x} \wedge \vec{e}_{z} = -\vec{e}_{y}$, alors que le réflexe scolaire donne $\vec{e}_{x} \wedge \vec{e}_{y} = \vec{e}_{z}$). Enfin, un schéma de
-concours doit porter : les deux rails, la tige, $R$, le sens de $I_{d}$, le vecteur $B\vec$ (symbole $\odot$), le vecteur
+concours doit porter : les deux rails, la tige, $R$, le sens de $I_{d}$, le vecteur $\vec{B}$ (symbole $\odot$), le vecteur
 $\vec{v}$, la normale et le repère. Un schéma nu, sans flèches nommées, ne peut pas être noté.
 
 **Question 9**
 
-**Stratégie.** Calculer le flux de $B\vec$ à travers le circuit orienté, dont l'aire varie parce que la tige se
+**Stratégie.** Calculer le flux de $\vec{B}$ à travers le circuit orienté, dont l'aire varie parce que la tige se
 déplace, puis appliquer la loi de Faraday $e = -d\Phi/dt$. La constante $L_{0}$ disparaîtra à la dérivation :
 c'est justement pourquoi l'énoncé autorise à l'introduire librement.
 **Rédaction.** La tige est initialement en $z = 0$ et se déplace à $\vec{v} = v_{0}\vec{e}_{z}$ ; sa position à l'instant $t$
@@ -390,14 +392,15 @@ est donc $z(t) = v_{0}t$. Le bas du circuit (la résistance $R$) est fixe; la ha
 
 $L(t) = L_{0} - v_{0}t,$
 
-et l'aire du circuit est $S(t) = aL(t)$. Le champ $B\vec = B_{0}\vec{e}_{y}$ étant uniforme, le flux à travers le circuit
+et l'aire du circuit est $S(t) = aL(t)$. Le champ $\vec{B} = B_{0}\vec{e}_{y}$ étant uniforme, le flux à travers le circuit
 orienté par $\vec{n} = -\vec{e}_{y}$ vaut
 
-$\Phi(t) = B\vec \cdot \vec{n} S(t) = B_{0}\vec{e}_{y} \cdot (-\vec{e}_{y})a(L_{0} - v_{0}t) = -aB_{0} (L_{0} - v_{0}t).$
+$\Phi(t) = \vec{B} \cdot \vec{n} S(t) = B_{0}\vec{e}_{y} \cdot (-\vec{e}_{y})a(L_{0} - v_{0}t) = -aB_{0} (L_{0} - v_{0}t).$
 
 La loi de Faraday donne alors
 
-$e = -\frac{d\Phi}{dt} = -\Bigl( - aB_{0} \times (-v_{0})\Bigr) = -aB_{0} v_{0}.$
+$e = -\frac{d\Phi}{dt} = - - aB_{0} \times (-v_{0}) = -aB_{0} v_{0}.$
+$\Bigl( \Bigr)$
 
 $e = -aB_{0} v_{0}, \vert e\vert = aB_{0} v_{0}$
 $\square$
@@ -409,11 +412,11 @@ ce courant induit vaut alors $I_{d}a(-\vec{e}_{x}) \wedge B_{0}\vec{e}_{y} = -\v
 mouvement descendant de la tige — l'induction freine la cause qui lui donne naissance, comme il se
 doit.
 **Commentaire du correcteur.** Deux méthodes sont légitimes : le flux (ci-dessus) ou le champ
-électromoteur $E\vec_{m} = \vec{v}\wedge B\vec$, avec $e = \int_{tige}(\vec{v}\wedge B\vec)\cdot d\vec\ell$. La seconde donne, avec $\vec{v}\wedge B\vec = v_{0}B_{0}(\vec{e}_{z} \wedge\vec{e}_{y}) =$
+électromoteur $\vec{E}_{m} = \vec{v}\wedge\vec{B}$, avec $e = \int_{tige}(\vec{v}\wedge\vec{B})\cdot d\vec{\ell.}$ La seconde donne, avec $\vec{v}\wedge\vec{B} = v_{0}B_{0}(\vec{e}_{z} \wedge\vec{e}_{y}) =$
 $-v_{0}B_{0}\vec{e}_{x}$, la même valeur $e = -av_{0}B_{0}$ ; il est excellent de mentionner cette cohérence. Le piège de
 signe est celui de la dérivée : $L(t) = L_{0} - v_{0}t$ décroît (la tige descend vers la résistance), et une
-$\vert$ c $e$ o $\vert$ p $=$ ie $a$ q $B$ ui $v$ écr—it $L$ l' $($ é $t$ n$)$ o $=$ nc $L$ é$,_{0} +$ qu $vi_{0}$ d $t$ eombatinednet l $e$ e«sigennefoonpcptoiosén. dBeea $v$ u,co $a$ upets $B$'en »s,orst'eenntceonntdeonntenraantsasneusldemouetnet,
-$0 0 0 0$
+copie qui écrit $L(t) = L_{0} +v_{0}t$ obtient le signe opposé. Beaucoup s'en sortent en donnant seulement
+$\vert e\vert = aB_{0}v_{0}$ — l'énoncé, qui demande $e$ « en fonction de $v_{0}$, $a$ et $B_{0}$ », s'en contentera sans doute,
 mais une copie qui justifie son signe par la loi de Lenz se distingue. Dernier point : $L_{0}$ ne doit pas
 apparaître dans le résultat final, et c'est normal — une force électromotrice ne dépend que du taux
 de variation du flux.
@@ -448,7 +451,7 @@ faut donc raisonner en valeurs absolues et le dire.
 suffit d'éliminer $aB_{0}$ entre les deux, ce qui est tout le principe de la balance.
 **Rédaction.** En mode statique, l'équilibre du fléau impose (énoncé, sous la figure II.1)
 
-$\Vert F\vec_{L}\Vert = mg$ avec $\Vert F\vec_{L}\Vert = I aB_{0} =\Rightarrow mg = I aB_{0}.$
+$\Vert\vec{F}_{L}\Vert = mg$ avec $\Vert\vec{F}_{L}\Vert = I aB_{0} =\Rightarrow mg = I aB_{0}.$
 
 En reportant $aB_{0} = u_{R}/v_{0}$ obtenu en mode dynamique :
 
@@ -487,14 +490,14 @@ $\sigma$.
 Invariances. La distribution est invariante par toute translation parallèle au plan, c'est-à-dire
 selon $\vec{e}_{x}$ et selon $\vec{e}_{y}$. Le champ ne peut donc dépendre ni de $x$ ni de $y$ :
 
-$E\vec(M) = E\vec(z).$
+$\vec{E}(M) = \vec{E}(z).$
 
 Symétries. Soit $M$ un point quelconque de coordonnée $z$. Le plan $\Pi_{1} = (M,\vec{e}_{x},\vec{e}_{z})$ contient $M$ et
 laisse la distribution invariante : c'est un plan de symétrie. Il en va de même du plan $\Pi_{2} = (M,\vec{e}_{y},\vec{e}_{z})$.
 Le champ électrostatique, vrai vecteur (polaire), appartient à tout plan de symétrie passant par le
 point considéré : il appartient donc à $\Pi_{1} \cap \Pi_{2} = (M,\vec{e}_{z})$.
 
-$E\vec(M) = E(z)\vec{e}_{z} :$ champ dirigé selon $\vec{e}_{z},$ ne dépendant que de $z$
+$\vec{E}(M) = E(z)\vec{e}_{z} :$ champ dirigé selon $\vec{e}_{z},$ ne dépendant que de $z$
 
 $\square$
 
@@ -502,7 +505,7 @@ $\square$
 direction « par symétrie » sans exhiber les deux plans dont on prend l'intersection : un seul plan de
 symétrie ne donne qu'un plan, pas une droite. Deuxième point, souvent oublié : dire que le champ
 appartient au plan de symétrie et passant par $M$ — un plan de symétrie qui ne contient pas $M$ ne
-dit rien sur $E\vec(M)$. Troisième point : ne pas confondre plan de symétrie (le champ y est contenu)
+dit rien sur $\vec{E}(M)$. Troisième point : ne pas confondre plan de symétrie (le champ y est contenu)
 et plan d'antisymétrie (le champ y est orthogonal); ici le plan $z = 0$ est un plan de symétrie de la
 distribution, et l'on en tirera la relation de la question 13, pas la direction. Enfin, l'énoncé demande
 « les variables cartésiennes dont il dépend » : répondre « il ne dépend que de $z$ » est indispensable,
@@ -516,14 +519,14 @@ au point image se déduit du champ au point source par la symétrie correspondan
 Ce plan est un plan de symétrie de la distribution de charges (la densité $\sigma$ est uniforme et le plan est
 confondu avec lui-même). Le champ électrostatique se transforme donc, pour un plan de symétrie
 $\Pi$, selon
-$E\vec(M^{\prime}) = sym_{\Pi}\bigl(E\vec(M)\bigr).$
+$\vec{E}(M^{\prime}) = sym_{\Pi}\bigl(\vec{E}(M)\bigr).$
 
-Or $E\vec(M) = E(z)\vec{e}_{z}$ d'après la question 12, et la symétrie par rapport au plan $z = 0$ change $\vec{e}_{z}$ en
+Or $\vec{E}(M) = E(z)\vec{e}_{z}$ d'après la question 12, et la symétrie par rapport au plan $z = 0$ change $\vec{e}_{z}$ en
 $-\vec{e}_{z}$ (composante normale au plan). Il vient donc
 
-$E\vec(-z) = E(z)(-\vec{e}_{z}) = -E\vec(z)$ soit $E(-z) = -E(z).$
+$\vec{E}(-z) = E(z)(-\vec{e}_{z}) = -\vec{E}(z)$ soit $E(-z) = -E(z).$
 
-$E\vec(-z) = -E\vec(z) : E$ est une fonction impaire de $z$
+$\vec{E}(-z) = -\vec{E}(z) : E$ est une fonction impaire de $z$
 
 $\square$
 
@@ -546,20 +549,20 @@ un cylindre d'axe $\vec{e}_{z}$, de section $S_{c}$, fermé par deux disques pla
 droite $S_{c}$, dont les deux bases sont les disques d'altitudes $+z$ et $-z$ ; il est donc « à cheval » sur le
 plan chargé et symétrique par rapport à lui.
 
-$E\vec(z) = E(z)\vec{e}_{z}$
+$\vec{E}(z) = E(z)\vec{e}_{z}$
 $z$
-$dS\vec$
+$d\vec{S}$
 
 $M \sigma$
 
 $O$
-$dS\vec \perp E\vec$
+$d\vec{S} \perp \vec{E}$
 section $S_{c}$, hauteur $2z$
-$dS\vec$
-$E\vec(-z) = -E\vec(z)$
+$d\vec{S}$
+$\vec{E}(-z) = -\vec{E}(z)$
 
-Justification du choix : sur la surface latérale, $E\vec = E(z)\vec{e}_{z}$ est tangent à la surface (la normale y est
-radiale, orthogonale à $\vec{e}_{z}$), donc le flux latéral est nul; sur chaque base, $E\vec$ est normal à la surface et
+Justification du choix : sur la surface latérale, $\vec{E} = E(z)\vec{e}_{z}$ est tangent à la surface (la normale y est
+radiale, orthogonale à $\vec{e}_{z}$), donc le flux latéral est nul; sur chaque base, $\vec{E}$ est normal à la surface et
 de norme uniforme (puisque $E$ ne dépend que de $z$, constant sur un disque d'altitude fixée). $\square$
 
 **Commentaire du correcteur.** L'énoncé demande explicitement le schéma « sur votre copie
@@ -576,25 +579,25 @@ deux flux de base égaux grâce à la question 13.
 **Stratégie.** Appliquer le théorème de Gauss à la surface fermée précédente, en utilisant l'imparité
 de $E$ pour ajouter les deux flux de base.
 **Rédaction.** Notons $\Sigma$ la surface fermée construite à la question 14 (le cylindre symétrique). Le
-flux de $E\vec$ à travers $\Sigma$ se décompose en trois termes :
+flux de $\vec{E}$ à travers $\Sigma$ se décompose en trois termes :
 
-$\int_{\Sigma}\int E\vec \cdot dS\vec = E\{ (\}z\{)S\}_{c}+\bigl(\{ - E(\}-\{ z)\bigr)S\}_{c}+ \{\}0\{\} .$
+$\int_{\Sigma}\int \vec{E} \cdot d\vec{S} = E\{ (\}z\{)S\}_{c}+\bigl(\{ - E(\}-\{ z)\bigr)S\}_{c}+ \{\}0\{\} .$
 
 base $+z$ base $-z$ latéral
 
 Sur la base inférieure, la normale sortante est $-\vec{e}_{z}$ et le champ vaut $E(-z)\vec{e}_{z}$, d'où la contribution
 $-E(-z)S_{c}$. Avec $E(-z) = -E(z)$ (question 13), les deux bases contribuent identiquement :
 
-$\int_{\Sigma}\int E\vec \cdot dS\vec = 2E(z)S_{c}.$
+$\int_{\Sigma}\int \vec{E} \cdot d\vec{S} = 2E(z)S_{c}.$
 
 La charge intérieure est celle portée par la portion de plan découpée par le cylindre, soit $Q_{int} = \sigma S_{c}$.
-Le théorème de Gauss $\int_{\Sigma}\int E\vec \cdot dS\vec = Q_{int}/\epsilon_{0}$ donne
+Le théorème de Gauss $\int_{\Sigma}\int \vec{E} \cdot d\vec{S} = Q_{int}/\epsilon_{0}$ donne
 
 $2E(z)S_{c} = \frac{\sigma S_{c}}{\epsilon_{0}} =\Rightarrow E(z) = \frac{\sigma}{2\epsilon_{0}} (z > 0),$
 
 et par imparité $E(z) = -\sigma/(2\epsilon_{0})$ pour $z < 0$. Finalement :
 
-$E\vec(M) = \frac{\sigma}{2\epsilon_{0}} \vec{e}_{z} (z > 0), E\vec(M) = -\frac{\sigma}{2\epsilon_{0}} \vec{e}_{z} (z < 0)$
+$\vec{E}(M) = \frac{\sigma}{2\epsilon_{0}} \vec{e}_{z} (z > 0), \vec{E}(M) = -\frac{\sigma}{2\epsilon_{0}} \vec{e}_{z} (z < 0)$
 
 $\square$
 
@@ -616,29 +619,29 @@ porte $+\sigma$). On distingue les trois zones $z < 0$, $0 < z < d$, $z > d$.
 
 **Rédaction.** Le plan $z = 0$, de densité $-\sigma$, crée
 
-$E\vec_{1}(M) = -\frac{\sigma}{2\epsilon_{0}} sgn(z)\vec{e}_{z},$
+$\vec{E}_{1}(M) = -\frac{\sigma}{2\epsilon_{0}} sgn(z)\vec{e}_{z},$
 
 et le plan $z = d$, de densité $+\sigma$, crée
 
-$E\vec_{2}(M) = +\frac{\sigma}{2\epsilon_{0}} sgn(z - d)\vec{e}_{z}.$
+$\vec{E}_{2}(M) = +\frac{\sigma}{2\epsilon_{0}} sgn(z - d)\vec{e}_{z}.$
 
-Par superposition, $E\vec = E\vec_{1} + E\vec_{2}$ :
-— Zone 1, $z < 0$ (au-dessus des deux plans) : $E\vec = +\frac{\sigma}{2\epsilon0}\vec{e}_{z} - \frac{\sigma}{2\epsilon0}\vec{e}_{z} = \vec0$.
-— Zone 2, $0 < z < d$ (entre les armatures) : $E\vec = -\frac{\sigma}{2\epsilon0}\vec{e}_{z} - \frac{\sigma}{2\epsilon0}\vec{e}_{z} = -\frac{\sigma}{\epsilon_{0}}\vec{e}_{z}$.
+Par superposition, $\vec{E} = \vec{E}_{1} + \vec{E}_{2}$ :
+— Zone 1, $z < 0$ (au-dessus des deux plans) : $\vec{E} = +\frac{\sigma}{2\epsilon0}\vec{e}_{z} - \frac{\sigma}{2\epsilon0}\vec{e}_{z} = \vec{0}$.
+— Zone 2, $0 < z < d$ (entre les armatures) : $\vec{E} = -\frac{\sigma}{2\epsilon0}\vec{e}_{z} - \frac{\sigma}{2\epsilon0}\vec{e}_{z} = -\frac{\sigma}{\epsilon_{0}}\vec{e}_{z}$.
 
-— Zone 3, $z > d$ (au-delà) : $E\vec = -\frac{\sigma}{2\epsilon0}\vec{e} + \frac{\sigma}{2\epsilon0}\vec{e} = \vec0$.
+— Zone 3, $z > d$ (au-delà) : $\vec{E} = -\frac{\sigma}{2\epsilon0}\vec{e} + \frac{\sigma}{2\epsilon0}\vec{e} = \vec{0}$.
 $\frac{z z}{E\vec = \vec0 (z < 0 et z > d), E\vec = - \vec e (0 < z < d)}$
 $\frac{\sigma}{\epsilon_{0}} z$
 
 $\square$
 
-$E\vec = \vec0$
+$\vec{E} = \vec{0}$
 $z = 0 -\sigma$
 
-**axe descendant** $E\vec = -\frac{\sigma}{\epsilon_{0}}\vec{e}z$
+**axe descendant** $\vec{E} = -\frac{\sigma}{\epsilon_{0}}\vec{e}z$
 
 $z = d +\sigma$
-$E\vec = \vec0$
+$\vec{E} = \vec{0}$
 $z$
 
 **Commentaire du correcteur.** Le seul obstacle est le signe, et l'énoncé le rend volontairement
@@ -652,9 +655,10 @@ qui expliquera la question 37.
 
 **Question 17**
 
-$C =$ **S** $Q$ **tr**$/$ **a** $U$ **té** a **g** v **i** e **e** c**.** $Q$ Rellaierch $U$ arg $=$ e d $V$ e $(d$ l'$)$ ar$-$ m $V$ at $($ u $0$ r$)$ eaeun c $z$ h $=$ am $d$ p. par $E\vec = --g-ra\rightarrow dV$ , puis appliquer la définition
-
-**Rédaction.** Entre les armatures, $E\vec = -\frac{\sigma}{\epsilon0}\vec{e}_{z}$ et $E\vec = -\frac{dV}{dz}\vec{e}_{z}$, d'où
+$--\rightarrow$
+**Stratégie.** Relier $U = V (d) - V (0)$ au champ par $\vec{E} = -gradV$ , puis appliquer la définition
+$C = Q/U$ avec $Q$ la charge de l'armature en $z = d$.
+**Rédaction.** Entre les armatures, $\vec{E} = -\frac{\sigma}{\epsilon0}\vec{e}_{z}$ et $\vec{E} = -\frac{dV}{dz}\vec{e}_{z}$, d'où
 
 $\frac{dV}{dz} = \frac{\sigma}{\epsilon_{0}} =\Rightarrow U = V (d) - V (0) = \int_{0}^{d} \frac{dV}{dz} dz = \frac{\sigma d}{\epsilon_{0}}.$
 
@@ -668,8 +672,9 @@ Contrôle : $C > 0$, comme il se doit; la capacité croît avec la surface en re
 écarte les armatures — c'est cette dépendance en $1/d$ qui rend la force de la question 20 utilisable
 comme instrument de pesée.
 **Commentaire du correcteur.** Deux erreurs de signe se compensent souvent par chance :
-opurobplireermleen$-$ t edtev $E\vec$ éri $=$ fier$-$ à$-g-ra$ l $\rightarrow$ a $dV$ finetqusee t $U$ rometp $Q$ er ssounrtledesigmnêemdeuscighnaemp—. Icl'evsatutcemqieuuixgamraennetirtle $C$ ca $>$ lcu $0$ l.
-
+$--\rightarrow$
+oublier le $-$ de $\vec{E} = -gradV$ et se tromper sur le signe du champ. Il vaut mieux mener le calcul
+proprement et vérifier à la fin que $U$ et $Q$ sont de même signe — c'est ce qui garantit $C > 0$.
 Autre point : l'énoncé définit $Q$ comme « la charge portée par le plan situé en $z = d$ »; prendre
 l'autre armature donne $C < 0$, résultat absurde qu'il faut savoir détecter. Enfin, il est bon de vérifier
 l'homogénéité : $[\epsilon_{0}] = F \cdot m^{-1}$, donc $\epsilon_{0}S/d$ est bien en farads. Avec $S \simeq$ quelques $cm^{2}$ et $d \simeq 70 \mu$ m,
@@ -678,19 +683,20 @@ on retrouve les quelques dizaines de picofarads de la figure III.12 : c'est ce c
 
 **Question 18**
 
-**Stratégie.** La force sur un élément de surface chargé est $dF\vec = dq E\vec_{ext}$, où $E\vec_{ext}$ est le champ
+**Stratégie.** La force sur un élément de surface chargé est $d\vec{F} = dq \vec{E}_{ext}$, où $\vec{E}_{ext}$ est le champ
 créé par tout ce qui n'est pas l'élément lui-même — ici, le champ de la plaque du haut, donné par
 l'énoncé.
 **Rédaction.** L'élément de surface $dS$ entourant $M$, situé sur la plaque du bas (de densité $+\sigma$),
 porte la charge
 $dq = \sigma dS.$
-Il est plongé dans le champ créé par la plaque du haut, admis par l'énoncé : $E\vec_{haut}(M) = -\frac{\sigma}{2\epsilon_{0}}\vec{e}_{z}$.
+Il est plongé dans le champ créé par la plaque du haut, admis par l'énoncé : $\vec{E}_{haut}(M) = -\frac{\sigma}{2\epsilon_{0}}\vec{e}_{z}$.
 
 La force électrostatique élémentaire subie est donc
 
-$dF\vec = dq E\vec_{haut}(M) = \sigma dS \times \bigl(-\frac{\sigma}{2\epsilon_{0}}\vec{e}_{z}\bigr),$
+$\bigl( \bigr)$
+$d\vec{F} = dq \vec{E}_{haut}(M) = \sigma dS \times -\frac{\sigma}{2\epsilon_{0}}\vec{e}_{z} ,$
 
-$dF\vec = -\frac{\sigma^{2}}{2\epsilon_{0}} dS \vec{e}_{z}$
+$d\vec{F} = -\frac{\sigma^{2}}{2\epsilon_{0}} dS \vec{e}_{z}$
 
 $\square$
 
@@ -699,20 +705,20 @@ plaque du bas est attiré vers la plaque du haut.
 **Commentaire du correcteur.** Le piège conceptuel, et il est majeur, est d'utiliser le champ
 total $-\sigma/\epsilon_{0}\vec{e}_{z}$ au lieu du champ créé par l'autre plaque : on obtiendrait une force deux fois trop
 grande. Une charge ne subit pas son propre champ; c'est pourquoi l'énoncé prend soin d'admettre
-l'expression de $E\vec_{haut}$ seule. Second piège, plus discret : la densité de la plaque du bas est $+\sigma$ (c'est
+l'expression de $\vec{E}_{haut}$ seule. Second piège, plus discret : la densité de la plaque du bas est $+\sigma$ (c'est
 celle en $z = d$), donc $dq = +\sigma dS$ ; utiliser $-\sigma$ inverse le sens de la force et conduit, à la question 19,
 à conclure à une répulsion — ce qui contredirait le fonctionnement même de la balance.
 
 **Question 19**
 
-**Stratégie.** Intégrer $dF\vec$ sur toute la plaque du bas; le champ étant uniforme et $\sigma$ aussi, l'inté-
+**Stratégie.** Intégrer $d\vec{F}$ sur toute la plaque du bas; le champ étant uniforme et $\sigma$ aussi, l'inté-
 gration se réduit à multiplier par l'aire $S$.
-**Rédaction.** La densité $\sigma$ est uniforme et le champ $E\vec_{haut}$ ne dépend pas de la position de $M$ sur
+**Rédaction.** La densité $\sigma$ est uniforme et le champ $\vec{E}_{haut}$ ne dépend pas de la position de $M$ sur
 la plaque du bas. Donc
 
-$F\vec_{e} = \int_{plaque}\int dF\vec = -\frac{\sigma^{2}}{2\epsilon_{0}}\vec{e}_{z} \int_{plaque}\int dS = -\frac{\sigma^{2}S}{2\epsilon_{0}} \vec{e}_{z}.$
+$\vec{F}_{e} = \int_{plaque}\int d\vec{F} = -\frac{\sigma^{2}}{2\epsilon_{0}}\vec{e}_{z} \int_{plaque}\int dS = -\frac{\sigma^{2}S}{2\epsilon_{0}} \vec{e}_{z}.$
 
-$F\vec_{e} = -\frac{\sigma^{2}S}{2\epsilon_{0}} \vec{e}_{z}$
+$\vec{F}_{e} = -\frac{\sigma^{2}S}{2\epsilon_{0}} \vec{e}_{z}$
 
 Comme $\sigma^{2}S/(2\epsilon_{0}) > 0$, la force est portée par $-\vec{e}_{z}$ : elle est dirigée de la plaque du bas vers la plaque
 du haut. La force est donc attractive, ce qui était prévisible puisque les deux armatures portent des
@@ -728,7 +734,8 @@ l'erreur conceptuelle la plus coûteuse de la sous-partie.
 
 **Question 20**
 
-ques **S** t **t** io **r** n **at** 1 **é** 9 **g**, **ie** p**.** uiEsxcparlcimuleerr $\sigma$ indenépfeonndcatmiomn ednet $U\frac{d}{dz}$ e $\bigl($ t $\frac{1}{2}zC($ v $z$ ia$)UQ^{2}\bigr)=$ à $UC($ c $z$ o$)$ n $U$ s,tarneptoerttecrondsatnastelrel'réégsaullittaét. de la
+**Stratégie.** Exprimer $\sigma$ en fonction de $U$ et $z$ via $Q = C(z)U$, reporter dans le résultat de la
+question 19, puis calculer indépendamment $\frac{d}{dz} \bigl(\frac{1}{2}C(z)U^{2}\bigr)$ à $U$ constant et constater l'égalité.
 
 **Rédaction.** La distance entre les plaques est désormais notée $z$, et $C(z) = \epsilon_{0}S/z$. La charge de
 la plaque du bas vaut $Q = \sigma S$ et, par définition de la capacité, $Q = C(z)U$, d'où
@@ -737,15 +744,18 @@ $\sigma = \frac{Q}{S} = \frac{C(z)U}{S} = \frac{\epsilon_{0}U}{z}.$
 
 En reportant dans le résultat de la question 19 :
 
-$F\vec_{e} = -\frac{\sigma^{2}S}{2\epsilon_{0}}\vec{e}_{z} = -\frac{S}{2\epsilon_{0}} \bigl(\frac{\epsilon_{0}U}{z}\bigr)^{2}\vec{e}_{z} = -\frac{\epsilon_{0}SU}{2z^{2}}^{2} \vec{e}_{z}.$
+$\bigl( \bigr)^{2} 2$
+$\vec{F}_{e} = -\frac{\sigma^{2}S}{2\epsilon_{0}}\vec{e}_{z} = -\frac{S}{2\epsilon_{0}} \frac{\epsilon_{0}U}{z} \vec{e}_{z} = -\frac{\epsilon_{0}SU}{2z^{2}} \vec{e}_{z}.$
 
 Calculons par ailleurs, à $U$ constant,
 
-$\frac{d}{dz} \bigl(\frac{1}{2}C(z)U^{2}\bigr) = \frac{U^{2}}{2} \frac{d}{dz}\bigl(\frac{\epsilon_{0}S}{z}\bigr) = \frac{U^{2}}{2} \times \bigl(-\frac{\epsilon_{0}S}{z^{2}}\bigr) = -\frac{\epsilon_{0}SU}{2z^{2}}^{2}.$
+$\bigl( 2\bigr) \bigl( \bigr) \bigl( \bigr) 2$
+$\frac{d}{dz} \frac{1}{2}C(z)U = \frac{U^{2}}{2} \frac{d}{dz} \frac{\epsilon_{0}S}{z} = \frac{U^{2}}{2} \times -\frac{\epsilon_{0}S}{z^{2}} = -\frac{\epsilon_{0}SU}{2z^{2}}.$
 
 Les deux expressions coïncident, d'où
 
-$F\vec_{e} = \frac{d}{dz} \bigl(\frac{1}{2}C(z)U^{2}\bigr)\vec{e}_{z} = -\frac{\epsilon_{0}SU}{2z^{2}}^{2} \vec{e}_{z}$
+$\bigl( 2\bigr) 2$
+$\vec{F}_{e} = \frac{d}{dz} \frac{1}{2}C(z)U \vec{e}_{z} = -\frac{\epsilon_{0}SU}{2z^{2}} \vec{e}_{z}$
 
 $\square$
 
@@ -814,7 +824,8 @@ Donc $u(t) = E + Ae^{-t/\tau}$. La tension aux bornes d'un condensateur est cont
 exigerait un courant infini) et le condensateur est déchargé pour $t < 0$, donc $u(0^{+}) = u(0^{-}) = 0$,
 d'où $0 = E + A$ et $A = -E$ :
 
-$u(t) = E \Bigl(1 - e^{-t/\tau}\Bigr), \tau = RC, t \geq 0$
+$\Bigl( -_{t/\tau}\Bigr)$
+$u(t) = E 1 - e , \tau = RC, t \geq 0$
 
 $\square$
 
@@ -887,8 +898,9 @@ $\tau = RC = 5 \times 10^{5} \times 10^{-7} = 50 ms,$
 alors que la mesure donne $\simeq 33$ ms : l'écart, de $50\%$, est très supérieur aux incertitudes-types («
 à peine visibles » selon la légende). La courbure du nuage est donc un désaccord systématique, pas
 une dispersion statistique.
-rceejlouGiinrddaerpeh $u$ il $($ qe $t$ u$)$ nerivedesetaeudvrdoiseiitbelal.emLteeennsmtiooendnèddlueesgpséronéudésritadte $u$ eu $($ c $t$ re$)$.luO $\rightarrow$ i rdul $E$'agc:éqnuaéiusrxiattietoeunmrmp(dso'neltonrnvegirsdo,enulaxuncpoldauetrmebaeiu-cx $u$ a $($ rd $t$ r$)$ iesatdiune,vcsrtosaiitt:
-
+Graphique de droite. Le modèle prédit $u(t) \rightarrow E$ : aux temps longs, la courbe $u(t)$ devrait
+rejoindre le niveau de la tension du générateur. Or l'acquisition montre deux plateaux distincts :
+celui de $u(t)$ reste visiblement en dessous de celui du générateur (d'environ un demi-carreau, soit
 $\simeq 1$ V pour un calibre de $2$ V/carreau). La tension finale n'est donc pas $E$, ce que le premier modèle
 est incapable d'expliquer. $\square$
 
@@ -916,7 +928,8 @@ $i_{1} = C \frac{du}{dt}$
 $i_{2} = \frac{u}{R_{e}}$
 
 — La loi des nœuds au point de jonction donne le courant dans $R$ : $i = i_{1} + i_{2}$. La loi d'Ohm aux
-bornes de $R$ s'écrit donc $\bigl( \bigr)$
+bornes de $R$ s'écrit donc
+$\bigl( \bigr)$
 $u_{R} = R(i_{1} + i_{2}) = R C \frac{du}{dt} + \frac{u}{R_{e}}$
 
 $\square$
@@ -935,7 +948,8 @@ en parallèle (donc soumis à la **même** tension $u$), et que c'est la somme $
 classique est d'écrire $u_{R} = Ri_{1}$, ce qui revient à oublier que l'oscilloscope « pompe » du courant.
 Autre point : l'énoncé impose les variables autorisées (« en fonction de $u$ et/ou de sa dérivée, et de
 grandeurs parmi $R$, $R_{e}$ et $C$ »); faire apparaître $E$, $i$ ou $u_{R}$ dans l'expression de $i_{1}$ est hors consigne.
-E—nfic'ne,stunbieranplp'heyl ppohtyhsèiqseueimqpuliicviateutdud'êptrreeméicerritm:oudnèleo,sceitllco'secsotpeelliedqéaul'oanurlèavite $R$ i $c_{e}$ i. $\rightarrow \infty$, donc $i_{2} = 0$
+Enfin, un rappel physique qui vaut d'être écrit : un oscilloscope idéal aurait $R_{e} \rightarrow \infty$, donc $i_{2} = 0$
+— c'est bien l'hypothèse implicite du premier modèle, et c'est elle qu'on lève ici.
 
 **Question 26**
 
@@ -947,7 +961,8 @@ $E = RC \frac{du}{dt} + \frac{R}{R_{e}} u + u.$
 
 On divise membre à membre par $RC$ :
 
-$\frac{E}{RC} = \frac{du}{dt} + \frac{u}{R_{e}C} + \frac{u}{RC} = \frac{du}{dt} + u\bigl(\frac{1}{RC} + \frac{1}{R_{e}C}\bigr),$
+$\bigl( \bigr)$
+$\frac{E}{RC} = \frac{du}{dt} + \frac{u}{R_{e}C} + \frac{u}{RC} = \frac{du}{dt} + u \frac{1}{RC} + \frac{1}{R_{e}C} ,$
 
 ce qui est bien la forme annoncée
 
@@ -959,9 +974,9 @@ $\square$
 
 Interprétation : le condensateur se décharge dans la résistance équivalente vue de ses bornes, c'està-dire l'association parallèle de $R$ et $R_{e}$ (théorème de Thévenin appliqué au dipôle vu par $C$). On
 vérifie les deux limites : si $R \ll R_{e}$, $\tau^{\prime} \simeq RC = \tau$ (on retrouve le premier modèle); si $R \gg R_{e}$,
-$\tau C$ a $u^{\prime}$ t $\simeq\rightarrow$ ou $1$ r $R0$ d $0^{e}$ e $C$ n $3$,F $3$,comcnesstttaceonvrtraeeles—uprondlid'moùsitimelapvlaseaumttuer $R$ na $t_{e}$ t $C$ iaoun $=$ foa $1$ bit $0s^{6}$ eqr $\times$ uvée $1$ ep $0fi^{-}$ og $u^{7}$ ur $=$ re $R0$ I$,=$ I $1$ I.7s $5$. $0$.( $0$ g. am $k$ u $\Omega$ ach,ise $R$)l.a $\Vert$ Asav $R$ teucr $=$ a $Rt^{e}$ i $3$ o $3$ n $=3$ a $1k$ p $\Omega$ p $M$ a,r $\Omega$ den'oteùet
-
-$e$
+$\tau^{\prime} \rightarrow R_{e}C$, constante — d'où la saturation observée figure III.7 (gauche). Avec $R_{e} = 1 M\Omega$ et
+$C \simeq 100$ nF, cette valeur limite vaut $R_{e}C = 10^{6} \times 10^{-7} = 0,1$ s... mais la saturation apparente
+autour de $33$ ms correspond simplement au fait que pour $R = 500 k\Omega$, $R \Vert R_{e} = 333 k\Omega$, d'où
 $\tau^{\prime} = 333 \times 10^{3} \times 10^{-7} \simeq 33$ ms, en excellent accord avec la mesure.
 
 **Commentaire du correcteur.** La question dit « montrer que » : le point d'arrivée est imposé,
@@ -974,8 +989,8 @@ contente de $\tau^{\prime} = RR_{e}C/(R + R_{e})$ répond correctement mais sans
 
 **Question 27**
 
-ce q **S** u **t** i **r** d **a** o **t** n **é** n **g** e **ie** i**.** mAmuéxditaetmempsenlotnlagsv,alleeurérgliimmeitep.ermanent est atteint : $du/dt \rightarrow 0$ dans l'équation (1),
-
+**Stratégie.** Aux temps longs, le régime permanent est atteint : $du/dt \rightarrow 0$ dans l'équation (1),
+ce qui donne immédiatement la valeur limite.
 **Rédaction.** Le régime permanent (temps longs, $t \gg \tau^{\prime}$) est caractérisé par $du/dt = 0$. L'équation
 (1) devient alors
 $\frac{E}{RC} = \frac{u_{\infty}}{\tau^{\prime}} =\Rightarrow u_{\infty} = \frac{\tau^{\prime} E}{RC} = \frac{E}{RC} \times \frac{RR_{e}C}{R + R_{e}},$
@@ -996,9 +1011,9 @@ est donc entièrement rendu par la présence de $R_{e}$. $\square$
 **Commentaire du correcteur.** Deux voies mènent au résultat : la limite de l'équation différentielle (demandée : « en partant de l'équation (1) ») ou le pont diviseur en régime permanent.
 La première est celle qu'exige l'énoncé, la seconde est un excellent contrôle — il est bon de citer
 les deux. L'erreur de calcul typique est d'oublier de simplifier $RC$ et de conclure à $u_{\infty} = E$ (ce qui
-ndex'eaprdlrirqiovuietereaài(tplaqarufoe $u$ ispol)au.rcLo $R$ e $u^{e}$ rdbi $\rightarrow$ ureree $\infty$ xdpu).ligcSriuaterpmhleieqnfutoeneddn,eulganaeuqcuphehesrta(iopsenarebs $\tau$ o $t^{\prime}$ u)cceelteqlleua'dapétrtfiéeccniétdddelenatpecloa:ntseleiagunseedcuo«ngderxampplhoiqidquèueleer
-
-$\infty$
+n'arriverait que pour $R_{e} \rightarrow \infty$). Sur le fond, la question boucle la précédente : le second modèle
+explique à la fois la courbure du graphique de gauche (par $\tau^{\prime}$) et le déficit de plateau du graphique
+de droite (par $u_{\infty}$). Le dire explicitement en une phrase est ce qu'attend la consigne « expliquer
 cette figure ».
 
 **Question 28**
@@ -1062,8 +1077,8 @@ $E_{N} = \frac{\vert4,8 - 0\vert}{0,4} = 12 \gg 2,$
 donc $b$ est incompatible avec une valeur nulle. Il manque au modèle une résistance en série, constante,
 qui s'ajoute à $R$ dans la constante de temps :
 
-$\tau = (R + r)C = C R + rC .$
-$\{\}_{a}\{\} \{\}_{b}\{\}$
+$\tau = (R + r)C = \{\}C_{a}\{\} R + \{r\}C\{\}.$
+$b$
 
 L'élément négligé est donc la **résistance de sortie (résistance interne) du générateur** — à
 laquelle s'ajoutent, marginalement, les résistances des fils de liaison et la résistance série équivalente
@@ -1077,7 +1092,8 @@ Cette valeur est remarquable : $50 \Omega$ est précisément l'impédance de sor
 l'identification. Une propagation d'incertitude sur un quotient donne d'ailleurs
 
 $\sqrt{\bigl( \bigr)^{2} \bigl( \bigr)^{2}}$
-$\frac{u(r)}{r} = \bigl(\frac{u(b)}{b}\bigr)^{2} + \bigl(\frac{u(a)}{a}\bigr)^{2} = \sqrt{(8,3 \times 10^{-2})^{2} + (1,0 \times 10^{-2})^{2}}\frac{0,4}{4,8} + \frac{1}{97} \simeq \surd ,$
+$\bigl( \bigr)^{2} \bigl( \bigr)^{2} \sqrt{(8,3 \times 10^{-2})^{2} + (1,0 \times 10^{-2})^{2}}$
+$\frac{u(r)}{r} = \frac{u(b)}{b} + \frac{u(a)}{a} = \frac{0,4}{4,8} + \frac{1}{97} \simeq \surd ,$
 
 soit $u(r)/r \simeq 8,4 \times 10^{-2}$, c'est-à-dire $u(r) \simeq 4 \Omega$ : le résultat s'écrit $r = (50 \pm 4) \Omega$, parfaitement
 compatible avec les $50 \Omega$ attendus. $\square$
@@ -1143,7 +1159,8 @@ $\omega_{c} = 1/(RC)$ et de gain statique unité.
 que le problème de la question 25 — la résistance d'entrée de l'appareil de mesure — se poserait tout
 autant ici, et l'énoncé choisit de l'ignorer). Erreur classique : inverser le rôle de $R$ et $C$ et obtenir
 un passe-haut $jRC\omega/(1 + jRC\omega)$, ce qui conduirait à des conclusions opposées à la question 33. Le
-rceotnrtoruôvlee eàstseismbmoérndeiast, d:oànc $\omega u\rightarrow\rightarrow0$, $e$ l—e cocendqeunesadtoenunreebstieunnlainftoerrmruupleteeunrcaodurvéeer.t et toute la tension se
+contrôle est immédiat : à $\omega \rightarrow 0$, le condensateur est un interrupteur ouvert et toute la tension se
+retrouve à ses bornes, donc $u \rightarrow e$ — ce que donne bien la formule encadrée.
 
 **Question 32**
 
@@ -1152,16 +1169,17 @@ est le quotient des modules.
 $j\omega t$
 **Rédaction.** On a $u = \frac{E_{0}e}{1 + jRC\omega}$, donc l'amplitude de $u(t)$ vaut
 
-$U_{0} = \vert\frac{E_{0}}{1 + jRC\omega}\vert = \frac{\vert E_{0}\vert}{\vert1 + jRC\omega\vert} = \surd_{\frac{E_{0}}{1^{2} + (RC\omega)^{2}}}.$
+$U_{0} = \vert\frac{E_{0}}{1 + jRC\omega}\vert = \frac{\vert E_{0}\vert}{\vert1 + jRC\omega\vert} = \frac{E_{0}}{1^{2} + (RC\omega)^{2}}.$
+$\surd$
 
 $U_{0} = \frac{E_{0}}{1 + (RC\omega)^{2}}$
 $\surd$
 
 $\square$
 
-p $U$ as $\rightarrow$ **C** ad **o** $0$ d **m** iàt **m** ihf) **e** au **n** ett **t** e **a** o **i** fu **r** rbé **e** qli **d** uer **u** enq **c** cue **o** e, **r** c **r** $\vert e$ e $e^{j}c^{\omega}$ q $t^{t}$ u $\vert$ **e** i **u** $=$ c **r** o**.** $1$ n.DfiIrelmuexestflaebuoctnaersadrceétcèvuréerrripefinaetrseslsee-:sbéalcismr.iriSteieg $\vert$ sn $1$:a $+$ l $U$ o $j$ n $x_{0}$ s $\vert\rightarrow=$ en $E1$ fin $+_{0}$ àq $x$ ub(elaes $U$ smeodfdrééusqilgeunenen'ecisect,i
-
-$0 0$
+**Commentaire du correcteur.** Deux fautes récurrentes : écrire $\vert1+jx\vert = 1+x$ (le module n'est
+pas additif) et oublier que $\vert e^{j\omega t}\vert = 1$. Il est bon de vérifier les limites : $U_{0} \rightarrow E_{0}$ à basse fréquence,
+$U_{0} \rightarrow 0$ à haute fréquence, ce qui confirme le caractère passe-bas. Signalons enfin que $U_{0}$ désigne ici
 une amplitude ; si l'énoncé avait $\surd$ p rlé de la valeur mesurée par un voltmètre en position alternatif, il
 $\frac{a}{2}$
 aurait fallu discuter du facteur des valeurs efficaces — ici les deux se simplifient dans le rapport
@@ -1236,8 +1254,8 @@ leurs incertitudes, la même capacité.
 
 $E_{N} \simeq 1,7 < 2 =\Rightarrow$ compatibilité de $C_{1} = (97 \pm 1) nF$ et $C_{2} = 98,7 nF$
 
-$100\vert$ R$/$ ô $1$ le $=$ de $3$ l' $>$ app $2$ r,oixnicmoamtipoant.ibIllee.nLi'reaxiptlaicuattrieomneensttaqvueacnltaitvaatlievuer. aApvpercoc $C$ hé $\simeq$ e d $1$ e $0l_{-}a_{7}$ qFu,es $R$ tio $=$ n 3 $1$ 4 $0:_{4} \vert\Omega97$ e$-$ t
-
+Rôle de l'approximation. Il en irait autrement avec la valeur approchée de la question 34 : $\vert97 -$
+$100\vert/1 = 3 > 2$, incompatible. L'explication est quantitative. Avec $C \simeq 10^{-7}$ F, $R = 10^{4} \Omega$ et
 $\omega = 2\pi \times 10^{3}$,
 $RC\omega = 10^{4} \times 10^{-7} \times 6,28 \times 10^{3} \simeq 6,3,$
 
@@ -1284,12 +1302,13 @@ de la formule dans le cas réel.
 le bilan des forces sur le système {électrode du bas + masse $m$} se réduit donc au poids $m\vec{g} = mg\vec{e}_{z}$
 de la masse à peser et à la force électrostatique
 
-$F\vec_{e} = \frac{d}{dz} \bigl(\frac{1}{2}CU^{2}\bigr)\vec{e}_{z} = \frac{U^{2}}{2} \frac{dC}{dz} \vec{e}_{z}.$
+$\vec{F}_{e} = \frac{d}{dz} \frac{1}{2}CU \vec{e}_{z} = \frac{U^{2}}{2} \frac{dC}{dz} \vec{e}_{z}.$
+$\bigl( 2\bigr)$
 
 Comme $dC/dz < 0$, cette force est bien dirigée selon $-\vec{e}_{z}$, c'est-à-dire vers le haut : elle est attractive,
 conformément à la question 19. L'équilibre s'écrit
 
-$mg\vec{e}_{z} + \frac{U^{2}}{2} \frac{dC}{dz}\vec{e}_{z} = \vec0 =\Rightarrow m = \frac{U^{2}}{2g} \vert\frac{dC}{dz}\vert.$
+$mg\vec{e}_{z} + \frac{U^{2}}{2} \frac{dC}{dz}\vec{e}_{z} = \vec{0} =\Rightarrow m = \frac{U^{2}}{2g} \vert\frac{dC}{dz}\vert.$
 
 Lecture graphique. Sur la figure III.12 (droite), à $z = d_{0} = 70 \mu$ m, on lit
 
@@ -1306,7 +1325,7 @@ $\square$
 L'ordre de grandeur est cohérent avec l'objet annoncé de la balance électrostatique : « pesées primaires à l'échelle du milligramme ». Contrôle de cohérence supplémentaire : le modèle du condensateur plan donnerait $dC/dz = -C/z$, soit avec $C(70 \mu m) \simeq 63$ pF lu sur la figure de gauche,
 $-63/70 \simeq -0,9 pF \cdot \mu m^{-1}$ — du même ordre que la valeur lue, l'écart étant précisément l'objet de
 la question 37.
-**Commentaire du correcteur.** Trois pièges. (i) Utiliser $F\vec_{e} = -\epsilon_{0}SU^{2}/(2z^{2})\vec{e}_{z}$ : c'est impos-
+**Commentaire du correcteur.** Trois pièges. (i) Utiliser $\vec{F}_{e} = -\epsilon_{0}SU^{2}/(2z^{2})\vec{e}_{z}$ : c'est impos-
 sible, on ne connaît ni $S$ ni la validité du modèle infini — il faut passer par la mesure de $dC/dz$,
 et c'est tout le sens de la figure III.12 (droite), qui serait sinon inutile. (ii) L'unité de la pente :
 $pF/\mu m$, soit $10^{-12}/10^{-6} = 10^{-6} F \cdot m^{-1}$ ; oublier une des deux conversions donne un résultat faux
@@ -1326,10 +1345,9 @@ de bord : le champ y est strictement confiné entre les armatures et rigoureusem
 débordent » et s'épanouissent dans l'espace extérieur. Cette région périphérique stocke de la charge
 supplémentaire à tension donnée, ce qui augmente la capacité :
 
-$C_{exp} = \frac{\epsilon_{0}S}{z} +C_{bords} > \frac{\epsilon_{0}S}{z}$
+$Cexp = \frac{\epsilon_{0}S}{z} +C\{ b\}o\{rd\}s > \frac{\epsilon_{0}S}{z}$
 
-$\{ >\}\{_{0} \}$
-$m_{od}\{_{è}\}_{le}\{\}_{infini}$
+$m_{od}\{_{è}\}_{le}\{\}_{infini} >0$
 
 La raison principale est donc l'effet de bord (le caractère fini des électrodes), auquel s'ajoutent,
 secondairement, les capacités parasites du montage : câbles de liaison, supports isolants, anneau de
@@ -1366,7 +1384,7 @@ $\vec{v}$
 $d_{2}$ bobine de détection ( $z = d2$, $t2$)
 
 $z$
-Chute libre sans vitesse initiale : $z(0) = 0$, $z\dot(0) = 0$, frottements négligés.
+Chute libre sans vitesse initiale : $z(0) = 0$, $\dot{z}(0) = 0$, frottements négligés.
 
 **Modélisation**
 
@@ -1378,9 +1396,10 @@ pour seule force, puis double intégration avec les conditions initiales.
 galiléen. Les frottements de l'air étant négligés, la seule force est le poids $m\vec{g} = mg\vec{e}_{z}$ ( $\vec{e}_{z}$ étant
 orienté vers le bas, sens de la chute). La deuxième loi de Newton donne
 
-$m\vec{a} = m\vec{g} =\Rightarrow z\ddot(t) = g.$
+$m\vec{a} = m\vec{g} =\Rightarrow \ddot{z}(t) = g.$
 
-U $z\dot($ n $t)$ e $=$ pr $g$ e $t$ m. iUèrneeinsetcéognradteioinntdégornanteio $z$ n $\dot($ d $t)$ on $=$ ne $g tz(+t)z\dot=(0)_{\frac{1}{2}}$, $g$ a $t_{2}$ ve $+$ c $zz\dot\left(00\right)$, $=$ ave $0$ c( $z$ lâ $(0$ ch$)$ é $=$ s $0$ an:s vitesse initiale), donc
+Une première intégration donne $\dot{z}(t) = g t + \dot{z}(0)$, avec $\dot{z}\left(0\right) = 0$ (lâché sans vitesse initiale), donc
+$\dot{z}(t) = gt$. Une seconde intégration donne $z(t) = \frac{1}{2}gt^{2} + z 0$ , avec $z(0) = 0$ :
 
 $z(t) = \frac{1}{2} g t^{2}$
 
@@ -1416,13 +1435,15 @@ $\sqrt{2/g}$
 
 **Rédaction.** Par différence,
 
-$\Delta t = t_{2} - t_{1} = \sqrt{d_{2}}\frac{2d_{2}}{g} - \sqrt{d_{1}}\frac{2d_{1}}{g} = \surd\frac{2}{g} \Bigl(\surd - \surd \Bigr).$
+$\sqrt{d_{2}}\sqrt{d_{1}}\surd \Bigl( \Bigr)$
+$\Delta t = t_{2} - t_{1} = \frac{2d_{2}}{g} - \frac{2d_{1}}{g} = \frac{2}{g} \surd - \surd .$
 
 $\sqrt{d_{2}} \sqrt{d_{1}}$
 Comme $d_{2} > d_{1}$, le facteur $-$ est positif; on peut élever au carré :
 
 $\sqrt{d_{2}} \sqrt{d_{1}} 2$
-$\Delta t^{2} = \frac{2}{g} \Bigl(\sqrt{d_{1}}d_{2} - \surd \Bigr)^{2} =\Rightarrow g = \frac{2\bigl( - \bigr)}{\Delta t^{2}}$
+$\Delta t = \frac{2}{g} d_{2} - \surd =\Rightarrow g = \frac{2\bigl( - \bigr)}{\Delta t^{2}}$
+$2 \Bigl(\sqrt{d_{1}}\Bigr)^{2}$
 
 $\square$
 
@@ -1452,18 +1473,18 @@ champ d'un dipôle magnétique. Le phénomène en jeu dans les bobines est l'ind
 vers le pôle Nord à l'intérieur de l'aimant. Les lignes de champ magnétostatique sont des courbes
 fermées : à l'extérieur, elles sortent par le pôle Nord et rentrent par le pôle Sud; à l'intérieur de
 l'aimant, elles vont du Sud vers le Nord. Le champ n'a ni source ni puits (le flux magnétique est
-conservatif, $divB\vec = 0$).
+conservatif, $div\vec{B} = 0$).
 
 **N**
 
-$B\vec$
+$\vec{B}$
 $\vec{v}$ **S**
 
 bobine de détection
 
 N : pôle nord, S : pôle sud. Les lignes de champ sont fermées : elles sortent par le pôle Nord,
 rentrent par le pôle Sud, et vont du Sud vers le Nord à l'intérieur de l'aimant.
-Le flux de $B\vec$ à travers la bobine varie au passage de l'aimant : une f.é.m. induite apparaît.
+Le flux de $\vec{B}$ à travers la bobine varie au passage de l'aimant : une f.é.m. induite apparaît.
 
 Loi invoquée. Lorsque l'aimant tombe, le flux du champ magnétique à travers chaque spire de
 la bobine de détection varie au cours du temps. Il apparaît alors aux bornes du bobinage une force
@@ -1484,7 +1505,7 @@ ni indication des pôles, il est ininterprétable — et l'énoncé demande expl
 les pôles Nord et Sud. Trois fautes de tracé sont rédhibitoires : des lignes de champ qui s'arrêtent
 aux pôles (elles sont fermées, elles se referment dans l'aimant), des lignes qui se croisent (le champ
 serait bi-valué en un point), et un champ intérieur dirigé du Nord vers le Sud (c'est l'inverse; à
-l'intérieur d'un aimant, $B\vec$ va du Sud vers le Nord). Sur le nom de la loi : « loi de Faraday » est la
+l'intérieur d'un aimant, $\vec{B}$ va du Sud vers le Nord). Sur le nom de la loi : « loi de Faraday » est la
 réponse attendue; « loi de Lenz » seule est insuffisante puisqu'elle ne donne que le sens de l'effet,
 non son existence quantitative; « loi de Lenz-Faraday » est acceptable.
 

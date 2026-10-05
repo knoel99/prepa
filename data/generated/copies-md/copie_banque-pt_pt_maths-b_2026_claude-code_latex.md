@@ -38,7 +38,8 @@ plus difficiles : aucun « ordre de traitement conseillé » ne peut donc être 
 seulement de la structure logique rappelée ci-dessus.
 ## Premier exercice
 
-façoOnnuntriqauvaeil $P$ le $=$ da $a$ n $+$ s $b\mathbb{R}X_{3}[+Xc]$, $Xm_{2}$ u $+$ n $d$ i $X$ d $e_{3}$ asvaebca $($ s $a$ e$,b$ c$,$ a $c$ n$,$ o $d$ n$)$ iq $\in$ u $\mathbb{R}e_{4}($, $1$ e$,$ t $X$ a$,$ l $X$ o $r^{2}$ s$,PX(^{3}0\right)$ : $=$ to $a$ u,t $PP_{\prime}(0\in) =\mathbb{R}_{3}[X]$ s'é$)$ cr $=$ it $2$ d $c$ e,
+On travaille dans $\mathbb{R}_{3}[X]$, muni de sa base canonique $(1,X,X^{2},X^{3}\right)$ : tout $P \in \mathbb{R}_{3}[X]$ s'écrit de
+façon unique $P = a+bX+cX^{2}+dX^{3}$ avec $(a,b,c,d) \in \mathbb{R}^{4}$, et alors $P(0 = a$, $P^{\prime}(0) = ) = 2c$,
 $(_{3)} (_{3)} \frac{b, P^{\prime\prime}(0}{a = d}$
 $P (0) = 6d$. L'ensemble $H$ est défini par $6P(0) = P (0)$, soit $6a = 6d$, c'est-à-dire : c'est
 la seule contrainte sur les coefficients.
@@ -50,9 +51,9 @@ Partie A
 **Stratégie.** $H$ est le noyau d'une forme linéaire sur $\mathbb{R}_{3}[X]$; on en tire à la fois la structure
 d'espace vectoriel et la dimension par le théorème du rang, puis on exhibe une base explicite pour
 être totalement convaincant.
-fi $P$ xé $\mapsto$) **R**, **é** d $P$ **d** $o^{(}$ n $a^{3)}$ c **c** $($ **t** $0\varphi$ **i**$)$ **o**, **n** soc**.** noSmtobliitinn $\varphi$ éa $a^{0}$ iis$:$ roe $\mathbb{R}$ n $s^{3}$ l( $[$ i $X$ énvé$]$ aal $\rightarrow$ iurae $\mathbb{R}$ tdio,en $P$ ced $\mapsto$ s'udn $6$ ee $P$ uxf $($ o $0$ ar$)$ pm$-$ pel $P$ ic $l^{(}$ i $a^{3}n^{)}$ té $($ ioa $0$ ni$)$ r.se,L—e'astplplailnidcéaaétririiovena. tP $P$ ioanr $\mapsto$ dité $P$ éfir $($ né $0$ iet$)$ i—oetn,le' $H$ anpup $=$ nlic $k$ pa $e$ ot $r$ ii $\varphi$ onnt
-
-$0 0$
+**Rédaction.** Soit $\varphi_{0} : \mathbb{R}_{3}[X] \rightarrow \mathbb{R}$, $P \mapsto 6P(0)-P^{(3)}(0)$. L'application $P \mapsto P(0)$ et l'application
+$P \mapsto P^{(3)}(0)$ sont linéaires (évaluation d'une forme linéaire — la dérivation itérée — en un point
+fixé), donc $\varphi_{0}$, combinaison linéaire de ces deux applications, est linéaire. Par définition, $H = ker\varphi_{0}$
 est donc un sous-espace vectoriel de $\mathbb{R}_{3}[X]$, donc lui-même un $\mathbb{R}$-espace vectoriel.
 
 D'après ce qui précède, $P = a + bX + cX^{2} + dX^{3} \in H \Leftarrow\Rightarrow a = d$, donc
@@ -107,7 +108,8 @@ $f(P) = (X + X^{2})a - \frac{1}{2}\bigl(X^{3} + X^{2} - X + 1\bigr)b - \frac{1}{
 
 En développant et en regroupant par degré :
 
-$f(P) = -\frac{b+c}{2} + \Bigl(a + \frac{b-c}{2}\Bigr)X + \Bigl(a - \frac{b-c}{2}\Bigr)X^{2} - \frac{b+c}{2}X^{3}.$
+$\Bigl( \Bigr) \Bigl( \Bigr) 2 3$
+$f(P) = -\frac{b+c}{2} + a + \frac{b-c}{2} X + a - \frac{b-c}{2} X - \frac{b+c}{2}X .$
 
 Le terme constant et le coefficient de $X^{3}$ sont tous deux égaux à $-\frac{b+c}{2}$ : la relation « terme constant
 = coefficient de $X^{3}$ » caractérisant $H$ est automatiquement vérifiée, quels que soient $a,b,c$. Donc
@@ -196,8 +198,8 @@ Les deux vérifient $a = d = 0$, donc $X,X^{2} \in H$.
 
 $\varphi(X,X) = \frac{0^{2}}{(0!)^{2}} + \frac{1^{2}}{(1!)^{2}} + \frac{0^{2}}{(2!)^{2}} + \frac{0^{2}}{(3!)^{2}} = 1, \varphi(X^{2},X^{2}) = 0 + 0 + \frac{2^{2}}{(2!)^{2}} + 0 = \frac{4}{4} = 1.$
 
-$\varphi(X,X^{2}) = 0 \cdot 0 + 1 \cdot 0 + 0 \cdot 2 + 0 \cdot 0 = 0.$
-$\{\}\{\} \{\}\{\} \{\}\{\} \{\}\{\}$
+$\varphi(X,X^{2}) = \{0\}\cdot\{0\}+\{1\}\cdot\{0\}+\{0\}\cdot\{2\}+\{0\}\cdot\{0\} = 0.$
+
 $\frac{k=0 k=1 k=2 k=3}{X,X^{2} \in H, \Vert X\Vert = \Vert X^{2}\Vert = 1, \varphi(X,X^{2}) = 0.}$
 
 $X$ et $X^{2}$ sont donc deux vecteurs orthogonaux et unitaires de $H$. $\square$
@@ -229,7 +231,8 @@ La famille $\bigl(^{1+}\surd\frac{X}{2}^{3}, X^{2}, X\bigr)$ est donc une famill
 
 $3$) : c'est une base orthonormée de $H$, classée par degré décroissant ( $3,2,1$) :
 
-$\mathcal{B} = \Bigl(e_{1} = 1^{+}\surd\frac{X}{2}^{3}, e_{2} = X^{2}, e_{3} = X \Bigr).$
+$\Bigl( 1_{+\surd} 3 2 \Bigr)$
+$\mathcal{B} = e_{1} = \frac{X}{2} , e_{2} = X , e_{3} = X .$
 
 **Commentaire du correcteur.** Le piège est de se lancer dans un procédé de Gram-Schmidt
 complet sur $(1 + X^{3},X,X^{2})$ sans remarquer d'abord que le produit scalaire $\varphi$, défini terme à terme
@@ -247,7 +250,8 @@ fournit une base dès qu'il est non nul.
 **Rédaction.**
 (a) Pour $P = 1$ : $(P(0),P^{\prime}(0),P^{\prime\prime}(0),P^{(3)}(0)) = (1,0,0,0)$.
 
-$\varphi(1,e_{1}) = \varphi\Bigl(1,^{1+}\sqrt{2}\frac{X}{2}^{3}\Bigr) = 1\frac{\surd}{1}\cdot \frac{1}{2} + 0 + 0 + 0 = \surd1 ,$
+$\Bigl( 1_{+\sqrt{2}}3\Bigr) 1 \cdot \frac{1}{2} 1$
+$\varphi(1,e_{1}) = \varphi 1, \frac{X}{2} = \frac{\surd}{1} + 0 + 0 + 0 = \surd ,$
 
 $\varphi(1,e_{2}) = \varphi(1,X^{2}) = 1 \cdot 0 + 0 = 0,$
 
@@ -270,7 +274,8 @@ constitue donc, à lui seul, une base.
 
 $H^{\perp} = Vect(1 - X^{3}).$
 
-V $k$ éqruifi'ecnatQio8n),deirte $\varphi$ ct $($ e $1$:$-\varphi X(1_{3}-,1X+^{3},XX_{3}\right)==01$, $\cdot\varphi1(+1-0X+^{3}0,X+^{2}()-=6)0\cdot 6$ (m$/3$ ê $6$ m $=$ es $1$ r$-$ ais $1$ on $=$ s $0$ d.e disjonction des ordre $\square$ s
+Vérification directe : $\varphi(1-X^{3},X\right)= 0$, $\varphi(1-X^{3},X^{2}) = 0$ (mêmes raisons de disjonction des ordres
+$k$ qu'en Q8), et $\varphi(1 - X^{3},1 + X^{3} = 1 \cdot 1 + 0 + 0 + (-6) \cdot 6/36 = 1 - 1 = 0$. $\square$
 
 **Commentaire du correcteur.** Le piège en (b) est de chercher $H^{\perp}$ à l'intérieur de $H$ (ce qui
 donnerait $\{0\}$) au lieu de le chercher dans $\mathbb{R}_{3}[X]$ tout entier, comme l'exige la donnée de $\varphi$ sur $\mathbb{R}_{3}[X]$
@@ -279,8 +284,8 @@ projeté d'un vecteur hors de $H$, à savoir la constante $1$.
 
 Partie C
 
-On munit $\mathbb{R}^{3}$ de sa structure euclidienne usuelle orientée et de la base canonique $(\vec i,\vec j,\vec k)$. On
-considère la rotation $r$ d'axe $\Delta$ dirigé et orienté par $\vec{u} = \vec j -\vec k$ et d'angle $\theta = -\frac{\pi}{2}$.
+On munit $\mathbb{R}^{3}$ de sa structure euclidienne usuelle orientée et de la base canonique $\vec{(i},\vec{j},\vec{k})$. On
+considère la rotation $r$ d'axe $\Delta$ dirigé et orienté par $\vec{u} = \vec{j} -\vec{k}$ et d'angle $\theta = -\frac{\pi}{2}$.
 
 **Question 10**
 
@@ -289,14 +294,15 @@ base orthonormée directe par un vecteur $\vec{v}^{\prime}$ orthogonal à $\vec{
 assure le caractère direct. La matrice $R^{\prime}$ dans une telle base « adaptée » à l'axe est le résultat de
 cours sur les rotations vectorielles en dimension 3.
 $\sqrt{2}$
-**Rédaction.** $\Vert\vec{u}\Vert = \Vert\vec j -\vec k\Vert =$ , donc
+**Rédaction.** $\Vert\vec{u}\Vert = \Vert\vec{j} -\vec{k}\Vert =$ , donc
 
-$\vec{u}^{\prime} = \sqrt{2}\vec{u} = \sqrt{2}1 (\vec j -\vec k).$
+$\prime \vec{u} 1$
+$\vec{u} = \sqrt{2} = \sqrt{2}\vec{(j} -\vec{k}).$
 
-Le vecteur $\vec i$ est orthogonal à $\vec{u}$ (car $\vec i \cdot \vec j = \vec i \cdot \vec k = 0$) et unitaire : on choisit $\vec{v}^{\prime} = \vec i$. Pour que
+Le vecteur $\vec{i}$ est orthogonal à $\vec{u}$ (car $\vec{i} \cdot \vec{j} = \vec{i} \cdot \vec{k} = 0$) et unitaire : on choisit $\vec{v}^{\prime} = \vec{i}$. Pour que
 $(\vec{u}^{\prime},\vec{v}^{\prime},\vec{w}^{\prime})$ soit directe, on pose $\vec{w}^{\prime} = \vec{u}^{\prime} \wedge \vec{v}^{\prime}$ :
 
-$\vec{w}^{\prime} = \sqrt{2}\frac{1}{2}(\vec j -\vec k) \wedge\vec i = \sqrt{2}\frac{1}{2}\bigl(\vec j \wedge\vec i -\vec k \wedge\vec i\bigr) = \surd1 (-\vec k -\vec j) = -\surd1 (\vec j +\vec k).$
+$\vec{w}^{\prime} = \sqrt{2}\frac{1}{2}\vec{(j} -\vec{k}) \wedge\vec{i} = \sqrt{2}\frac{1}{2}\bigl(\vec{j} \wedge\vec{i} -\vec{k} \wedge\vec{i}\bigr) = \surd1 (-\vec{k} -\vec{j}) = -\surd1 \vec{(j} +\vec{k}).$
 
 On vérifie $\Vert\vec{w}^{\prime}\Vert = 1$ et $\vec{w}^{\prime} \cdot \vec{u}^{\prime} = \vec{w}^{\prime} \cdot\vec{v}^{\prime} = 0$ : la base $\mathcal{B}^{\prime} = (\vec{u}^{\prime},\vec{v}^{\prime},\vec{w}^{\prime})$ est bien orthonormée, directe
 par construction ( $\vec{w}^{\prime} = \vec{u}^{\prime} \wedge \vec{v}^{\prime}$).
@@ -304,11 +310,15 @@ par construction ( $\vec{w}^{\prime} = \vec{u}^{\prime} \wedge \vec{v}^{\prime}$
 D'après le cours sur les rotations vectorielles d'axe orienté et d'angle donnés, dans une base
 orthonormée directe $(\vec{u}^{\prime},\vec{v}^{\prime},\vec{w}^{\prime})$ dont le premier vecteur dirige et oriente l'axe, la matrice de $r$ est
 
-$R^{\prime} = \left(\left(100 csoin0s\theta\theta -cos0isn\theta\theta\right)\right).$
+$\left(1 0 0 \right)$
+$R^{\prime} = \left(0 cos\theta -sin\theta\right).$
+$0 sin\theta cos\theta$
 
 Avec $\theta = -\frac{\pi}{2}$ : $cos\theta = 0$, $sin\theta = -1$, donc
 
-$R^{\prime} = \left(\left(100 -001 010\right)\right).$
+$\left(1 0 0\right)$
+$R^{\prime} = \left(0 0 1\right).$
+$0 -1 0$
 
 $\vec{w}^{\prime}$
 
@@ -322,7 +332,7 @@ $r(\vec{v}^{\prime}) = -\vec{w}^{\prime}$
 donc $r(\vec{v}^{\prime}) = cos\theta\vec{v}^{\prime} + sin\theta \vec{w}^{\prime} = -\vec{w}^{\prime}$.
 
 **Commentaire du correcteur.** Le choix de $\vec{v}^{\prime}$ n'est pas unique : n'importe quel vecteur unitaire
-orthogonal à $\vec{u}$ convient, et un autre choix (par exemple $-\vec i$, ou une combinaison de $\vec j + \vec k$ normée)
+orthogonal à $\vec{u}$ convient, et un autre choix (par exemple $-\vec{i}$, ou une combinaison de $\vec{j} + \vec{k}$ normée)
 donnerait une matrice $R^{\prime}$ identique à cette forme près, mais des vecteurs $\vec{v}^{\prime},\vec{w}^{\prime}$ différents. Le piège
 est d'oublier de vérifier le caractère direct de la base obtenue (ne pas se contenter d'une famille
 orthonormée quelconque) : c'est cette condition qui fixe le signe de $sin\theta$ dans la matrice $R^{\prime}$ rappelée
@@ -337,21 +347,22 @@ indépendant ( $R\vec{u}^{\prime} = \vec{u}^{\prime}$, axe fixe).
 **Rédaction.** La formule de Rodrigues donne, pour une rotation d'angle $\theta$ autour de l'axe unitaire
 $\vec{n} = (n_{1},n_{2},n_{3})$ :
 
-$R = cos\theta I_{3} + sin\theta [\vec{n}]_{\times} + (1 - cos\theta)\vec{n}\vec{n}^{\top}, [\vec{n}]_{\times} = \left(\left(-n0n_{3} -n0n^{3} -n0n_{1}^{2}\right)\right).$
-
-$2 1$
+$\left( 0 -n_{3} n_{2} \right)$
+$R = cos\theta I_{3} + sin\theta [\vec{n}]_{\times} + (1 - cos\theta)\vec{n}\vec{n}^{\top}, [\vec{n}]_{\times} = \left( n_{3} 0 -n_{1}\right).$
+$-n_{2} n_{1} 0$
 
 Ici $\vec{n} = \vec{u}^{\prime} = (0, \surd\frac{1}{2},-\surd\frac{1}{2})$, $cos\theta = 0$, $sin\theta = -1$, $1 - cos\theta = 1$. Donc $R = -[\vec{n}]_{\times} + \vec{n}\vec{n}^{\top}$, avec
 
-$\left( 0_{\surd} \surd\frac{1}{2} \surd\frac{1}{2}\right) \top \left(0 0 0 \right)$
-$[\vec{n}]_{\times} = \left(-_{\surd}\frac{1}{2} 0 0 \right), \vec{n}\vec{n} = \left(00 -\frac{1}{2}_{\frac{1}{2}} -_{\frac{1}{2}}\frac{1}{2}\right).$
-$- \frac{1}{2} 0 0$
+$\left( 0 \surd\frac{1}{2} \surd\frac{1}{2}\right) \left(0 0 0 \right)$
+$[\vec{n}]_{\times} = \left(-^{\surd}\frac{1}{2} 0 0 \right), \vec{n}\vec{n}^{\top} = \left(0 \frac{1}{2} -\frac{1}{2}\right).$
+$-\surd\frac{1}{2} 0 0 0 -\frac{1}{2} \frac{1}{2}$
 
-En sommant : $\left( \sqrt{2} \sqrt{2}\right)$
+En sommant : $\sqrt{2} \sqrt{2}$
+$\left( \right)$
 $- 2 - 2$
 $\frac{0}{2}$
-$R = \left(\frac{\surd}{\surd}_{\frac{2}{2}} \frac{1}{2} -\frac{1}{2} \right).$
-
+$R = \left(\frac{\surd}{\surd} \frac{1}{2} -\frac{1}{2} \right).$
+$\frac{2}{2}$
 $-\frac{1}{2} \frac{1}{2}$
 $\frac{2}{\prime \prime} \sqrt{2} \sqrt{2}$
 Vérification. L'axe doit être fixe : $R\vec{u}$ doit valoir $\vec{u}$ . Calcul direct : première ligne, $- 2 \cdot \frac{1}{2} - \frac{\surd}{2} \cdot$
@@ -390,10 +401,9 @@ distinctes de ce même endomorphisme :
 $\pi$ fixe les vecteurs de $\Delta$ et envoie tout vecteur orthogonal à $\Delta$ sur son opposé — exactement la
 définition de la symétrie (le « retournement ») par rapport à la droite $\Delta$.
 
-$R_{202}^{\top}\leftrightarrow_{5} r^{-1} ($ rotation d'angle $\pi/2,$ d'axe $\Delta),$
-
-$R_{2026} = R 2\leftrightarrow r,$
-$R \leftrightarrow r =$ demi-tour d'axe $\Delta =$ symétrie par rapport à la droite $\Delta.$
+$R^{\top} \leftrightarrow r^{-1} ($ rotation d'angle $\pi/2,$ d'axe $\Delta),$
+$R^{2025} = R \leftrightarrow r,$
+$R^{2026} \leftrightarrow r^{2} =$ demi-tour d'axe $\Delta =$ symétrie par rapport à la droite $\Delta.$
 
 **Commentaire du correcteur.** L'erreur la plus probable est d'oublier de réduire l'exposant
 modulo l'ordre de la rotation (ici $4$, et non $2$ ou $3$) : $2025$ et $2026$ sont de grands entiers, mais la
@@ -431,9 +441,11 @@ $f(X) = -\frac{1}{2}(X + X - X + 1) = -\frac{1}{2} - \frac{1}{2}X - \frac{1}{2}X
 
 D'où la matrice de $f$ dans la base $\mathcal{B} = (e_{1},e_{2},e_{3})$ (colonnes = images de $e_{1},e_{2},e_{3}$) :
 
-$\left(_{\frac{0}{2}}^{\sqrt{2}}-^{\sqrt{2}} -_{2}^{\sqrt{2}}\right)$
-
-$Mat_{\mathcal{B}}(f) = \left( \frac{2}{2} \frac{1}{2} -\frac{1}{2} \right).$
+$\left(_{\sqrt{2}}^{\sqrt{2}} \sqrt{2}\right)$
+$- - 2$
+$\frac{0}{2}$
+$Mat_{\mathcal{B}}(f) = \left( \frac{1}{2} -\frac{1}{2} \right).$
+$\frac{2}{2}$
 $\frac{\surd}{2} -\frac{1}{2} \frac{1}{2}$
 
 **Commentaire du correcteur.** On observe que cette matrice coïncide, terme à terme, avec
@@ -454,7 +466,8 @@ matrice — la construction explicite est la meilleure justification d'existence
 **Rédaction.** Reprenons les coordonnées $(a,b,c)$ de la question 3 (avec $g_{1} = 1+X^{3},g_{2} = X,g_{3} =$
 $X^{2}$) : pour $P = ag_{1} + bg_{2} + cg_{3}$,
 
-$f(P) = -\frac{b+c}{2} g_{1} + \Bigl(a + \frac{b-c}{2}\Bigr)g_{2} + \Bigl(a - \frac{b-c}{2}\Bigr)g_{3}.$
+$\Bigl( \Bigr) \Bigl( \Bigr)$
+$f(P) = -\frac{b+c}{2} g_{1} + a + \frac{b-c}{2} g_{2} + a - \frac{b-c}{2} g_{3}.$
 
 Vecteur propre. Cherchons $P = bg_{2} - bg_{3} = b(X - X^{2})$ (soit $a = 0$, $b - c = 2b$ avec $c = -b$) : alors
 $\frac{b-c}{2} = b$, et $f(P) = -\frac{b-b}{2}g_{1} + (0 + b)g_{2} + (0 - b)g_{3} = bg_{2} - bg_{3} = P$. Ainsi
@@ -465,17 +478,17 @@ Plan complémentaire. Posons $h_{2} := g_{1} = 1+X^{3}$ (i.e. $a = 1,b = c = 0$)
 $g_{2} + g_{3} = X + X^{2}$. Posons
 $h_{3} := -f(h_{2}) = -(X + X^{2}).$
 
-dAolonrcs $ff\left(hh_{3}\right)==--(f-(gg_{2})+=g_{3}g)$. O $=$ r $h$, p.our $Q = g_{2}+g_{3}$ ( $a = 0,b = 1,c = 1$), $f(Q) = -\frac{1+1}{2}g_{1}+0+0 = -g_{1}$,
-
-$3 1 1 2$
+Alors $f\left(h_{3}\right) = -f(g_{2}+g_{3})$. Or, pour $Q = g_{2}+g_{3}$ ( $a = 0,b = 1,c = 1$), $f(Q) = -\frac{1+1}{2}g_{1}+0+0 = -g_{1}$,
+donc $f h_{3} = -(-g_{1}) = g_{1} = h_{2}$.
 
 En résumé, dans la base $\mathcal{B}^{\prime\prime} = (h_{1},h_{2},h_{3}) = \bigl(X - X^{2}, 1 + X^{3}, -(X + X^{2})\bigr)$ :
 
 $f(h_{1}) = h_{1}, f(h_{2}) = -h_{3}, f(h_{3}) = h_{2},$
 
-soit exactement $\left(1 0 0\right)$
-
-$Mat_{\mathcal{B}}\prime\prime(f) = \left(00 -01 10\right).$
+soit exactement
+$\left(1 0 0\right)$
+$Mat_{\mathcal{B}}\prime\prime(f) = \left(0 0 1\right).$
+$0 -1 0$
 
 $\mathcal{B}^{\prime\prime}$ est bien une base de $H$ (les coordonnées de $h_{1},h_{2},h_{3}$ dans $(g_{1},g_{2},g_{3})$ sont $(0,1,-1)$, $(1,0,0)$,
 $(0,-1,-1)$ : le déterminant de ces trois colonnes vaut $2 /= 0$, la famille est libre, donc c'est une base
@@ -569,7 +582,8 @@ complexe des isométries du plan, la
 
 rotation de centre $O$ et d'angle $\theta.$
 
-E$-$ n$-\rightarrow$ effe$--$ t$-\rightarrow\vert e_{\prime}^{i\theta}z\vert = \vert z\vert$ (donc $OM^{\prime} = OM$) et $arg(z^{\prime}) \equiv arg(z) + \theta [2\pi]$ lorsque $z /= 0$ (donc l'angle
+En effet $\vert e^{i\theta}z\vert = \vert z\vert$ (donc $OM^{\prime} = OM$) et $arg(z^{\prime}) \equiv arg(z) + \theta [2\pi]$ lorsque $z /= 0$ (donc l'angle
+$--\rightarrow ---\rightarrow_{\prime}$
 $(OM,OM ) \equiv \theta [2\pi]$), ce qui caractérise la rotation de centre $O$ et d'angle $\theta$. $\square$
 
 **Commentaire du correcteur.** Piège à éviter : ne pas confondre avec une translation (qui
@@ -579,7 +593,7 @@ rotation.
 
 Partie B
 
-On considère $\mathcal{C} = \{M(z) : \vert z\vert = \vert z + z\bar e^{i\pi/3} - 3e^{i\pi/6}\vert\}$.
+On considère $\mathcal{C} = \{M(z) : \vert z\vert = \vert z + \bar{z}e^{i\pi/3} - 3e^{i\pi/6}\vert\}$.
 
 **Question 4**
 $\prime \sqrt{3}$
@@ -587,8 +601,9 @@ $\prime \sqrt{3}$
 formule usuelle utilisant un vecteur normal à $\mathcal{D}$, puis on traduit en écriture complexe.
 $\sqrt{3} \sqrt{3}$
 **Rédaction.** (a) Un vecteur normal à $\mathcal{D} : x + y - 3 = 0$ est $\vec{n} = ( ,1)$, de norme $\Vert\vec{n}\Vert = 2$.
-La formule du projeté orthogona $\sqrt{3}$ l sur une droite d'équation $\vec{n} \cdot -O-M\rightarrow = k$ (ici $k = 3$) est
-
+$--\rightarrow$
+La formule du projeté orthogonal sur une droite d'équation $\vec{n} \cdot OM = k$ (ici $k = 3$) est
+$\sqrt{3}$
 $\prime \sqrt{3}\surd$
 $M = M - \frac{3x + y - 3}{\Vert\vec n\Vert^{2}} \vec{n} = (x,y) - \frac{x + y - 3}{4}( ,1).$
 
@@ -599,17 +614,21 @@ $x^{\prime} = \frac{x - 3y + 3}{4}, y^{\prime} = \frac{- x + 3y + 3}{4}.$
 $\sqrt{3} \prime \prime$
 (Vérification : si $(x,y) \in \mathcal{D}$, $x + y - 3 = 0$ et $(x ,y ) = (x,y)$, comme il se doit.)
 $i\pi/3 \sqrt{3} i\pi/6 \sqrt{3}$
-(b) Avec $z = x + iy$, $z\bar = x - iy$, $e = \frac{1}{2} + i 2$ , $e = 2 + i\frac{1}{2}$ :
-$z\bar e^{i\pi/3} = \Bigl(\frac{x}{2} + \sqrt{3}2 y\Bigr) + i\Bigl(\sqrt{3}2 x - \frac{y}{2}\Bigr),$
-
-donc $i_{\pi/3} i_{\pi/6} \Bigl( \sqrt{3} \sqrt{3}\Bigr) \Bigl( \sqrt{3} \Bigr)$
-$z - z\bar e + 3e = \frac{x}{2} - y + \frac{3}{2} + i \frac{3y}{2} - x + \frac{3}{2} .$
+(b) Avec $z = x + iy$, $\bar{z} = x - iy$, $e = \frac{1}{2} + i 2$ , $e = 2 + i\frac{1}{2}$ :
+$\sqrt{3} \sqrt{3}$
+$\bar{z}e = \frac{x}{2} + y + i x - \frac{y}{2} ,$
+$i_{\pi/3} \Bigl( \Bigr) \Bigl( \Bigr)$
+$2 2$
+donc $\sqrt{3} \sqrt{3} \sqrt{3}$
+$z - \bar{z}e + 3e = \frac{x}{2} - y + \frac{3}{2} + i \frac{3y}{2} - x + \frac{3}{2} .$
+$i_{\pi/3} i_{\pi/6} \Bigl( \Bigr) \Bigl( \Bigr)$
 $2 2$
 $\sqrt{3} \sqrt{3} \sqrt{3}$
 En divisant par $2$, la partie réelle vaut $\frac{x - y + 3}{4} = x^{\prime}$ et la partie imaginaire $\frac{- x + 3y + 3}{4} =$
 
-$y^{\prime}$, ce qui donne exactement $\Bigl( \Bigr)$
-$z^{\prime} = \frac{1}{2} z - z\bar e^{i\pi/3} + 3e^{i\pi/6} .$
+$y^{\prime}$, ce qui donne exactement
+$z = \frac{1}{2} z - \bar{z}e + 3e .$
+$\prime \Bigl( i_{\pi/3} i_{\pi/6}\Bigr)$
 
 $\square$
 
@@ -623,10 +642,12 @@ $\mathcal{D}$ doit être fixe par la projection), comme fait ci-dessus.
 **Stratégie.** Soustraire les expressions de $z$ et $z^{\prime}$ obtenues en Q4(b).
 
 **Rédaction.**
-$z - z^{\prime} = z - \frac{1}{2}\Bigl(z - z\bar e^{i\pi/3} + 3e^{i\pi/6}\Bigr) = \frac{1}{2}z + \frac{1}{2}z\bar e^{i\pi/3} - \frac{3}{2}e^{i\pi/6},$
+$z - z = z - \frac{1}{2} z - \bar{z}e + 3e = \frac{1}{2}z + \frac{1}{2}\bar{z}e - \frac{3}{2}e ,$
+$\prime \Bigl( i_{\pi/3} i_{\pi/6}\Bigr) i_{\pi/3} i_{\pi/6}$
 
-soit $\Bigl( \Bigr)$
-$z - z^{\prime} = \frac{1}{2} z + z\bar e^{i\pi/3} - 3e^{i\pi/6} .$
+soit
+$z - z = \frac{1}{2} z + \bar{z}e - 3e .$
+$\prime \Bigl( i_{\pi/3} i_{\pi/6}\Bigr)$
 
 **Commentaire du correcteur.** On remarque que le membre de droite est, au facteur $\frac{1}{2}$ près,
 exactement l'expression qui figure dans la définition de $\mathcal{C}$ : c'est précisément ce rapprochement
@@ -636,12 +657,12 @@ qu'exploite la question suivante, et il n'est pas fortuit — c'est le fil direc
 
 **Stratégie.** Traduire l'équation de $\mathcal{C}$ à l'aide du résultat de la question 5 en une relation $MF =$
 $\epsilon \cdot d(M,\mathcal{D})$, puis appliquer la Question 2.
-**Rédaction.** D'après la question 5, $z + z\bar e^{i\pi/3} - 3e^{i\pi/6} = 2(z - z^{\prime})$, donc
+**Rédaction.** D'après la question 5, $z + \bar{z}e^{i\pi/3} - 3e^{i\pi/6} = 2(z - z^{\prime})$, donc
 
-$\vert z + z\bar e^{i\pi/3} - 3e^{i\pi/6}\vert = 2\vert z - z^{\prime}\vert = 2MM^{\prime},$
+$\vert z + \bar{z}e^{i\pi/3} - 3e^{i\pi/6}\vert = 2\vert z - z^{\prime}\vert = 2MM^{\prime},$
 
 où $M^{\prime}$ est le projeté orthogonal de $M$ sur $\mathcal{D}$ (question 4), donc $MM^{\prime} = d(M,\mathcal{D})$. Par ailleurs
-$\vert z\vert = OM$. L'équation définissant $\mathcal{C}$, $\vert z\vert = \vert z + z\bar e^{i\pi/3} - 3e^{i\pi/6}\vert$, devient donc
+$\vert z\vert = OM$. L'équation définissant $\mathcal{C}$, $\vert z\vert = \vert z + \bar{z}e^{i\pi/3} - 3e^{i\pi/6}\vert$, devient donc
 
 $OM = 2 \cdot d(M,\mathcal{D}).$
 
@@ -652,7 +673,9 @@ $\frac{c}{3}$
 $\sqrt{3}$
 $\mathcal{C}$ est une hyperbole de foyer $O,$ de directrice $\mathcal{D} : x + y = 3,$ d'excentricité $\epsilon = 2.$
 
-dceisqta **C** uni **o** cp **m** ee **m** $M$ rm **e** $M$ e **n** t $t^{\prime}$ d **a** (' **i** mi **r** d **e** oend **d** tui **u** lfiee **c** rd **o**' $2$ u **r** $\vert$ n **r** $z$ **e**$-$ a **c** ffi **t** $z$ **e** $x_{\prime}$ **u** $\vert$ e **r** à=**.** $2$ Ln $d$ eo $(M$ rpmo$,$ ie $\mathcal{D}$ ntd$)$ utseavcnhescntideqiuusrceuaessssstioocdnieéd)be,ieestingnnroeen.counnneaîqtrueanqtuieté $\vert z$ sig$-$ né $ze^{\prime}\vert$:ecst'eslat
+**Commentaire du correcteur.** Le point technique est de bien reconnaître que $\vert z - z^{\prime}\vert$ est la
+distance $MM^{\prime}$ (module d'un affixe = norme du vecteur associé), et non une quantité signée : c'est
+ce qui permet d'identifier $2\vert z - z^{\prime}\vert$ à $2d(M,\mathcal{D})$ sans discussion de signe.
 
 Partie C
 
@@ -662,8 +685,9 @@ Soit $\vec{u}$ un vecteur normal à $\mathcal{D}$ d'abscisse positive.
 $\sqrt{3}\sqrt{3}\surd$
 **Stratégie.** Le vecteur $( 3,1)$ est normal à $\mathcal{D} : x + y = 3$ et son abscisse est positive :
 c'est (à un facteur positif près, qui ne change pas l'angle) le vecteur $\vec{u}$ cherché.
-**Rédaction.** Normalisons $\sqrt{3}$: $\vec{u} = \Vert(\sqrt{3}_{\frac{1}{3}},1)\Vert(\sqrt{3}3,1) = \bigl(\frac{\surd}{2}, \frac{1}{2}\bigr) = (cos \frac{\pi}{6},sin \frac{\pi}{6})$. L'abscisse $\frac{\surd}{2} > 0$
-
+$\sqrt{3}\sqrt{3}$
+**Rédaction.** Normalisons : $\vec{u} = \frac{1}{3} ( 3,1) = \bigl(\frac{\surd}{2}, \frac{1}{2}\bigr) = (cos \frac{\pi}{6},sin \frac{\pi}{6})$. L'abscisse $\frac{\surd}{2} > 0$
+$\sqrt{3} \Vert( ,1)\Vert$
 convient (le choix opposé $-( ,1)$ aurait une abscisse négative, exclu). Donc
 
 $\alpha = (\vec{e}_{1},\vec{u}) = \frac{\pi}{6} [2\pi].$
@@ -674,29 +698,30 @@ inhérente à tout vecteur normal (défini à un scalaire non nul près).
 
 **Question 8**
 
-**Stratégie.** (a) On calcule $z + z\bar e^{i\pi/3} - 3e^{i\pi/6}$ en fonction de $Z$ via $z = e^{i\alpha}Z$, en factorisant par
+**Stratégie.** (a) On calcule $z + \bar{z}e^{i\pi/3} - 3e^{i\pi/6}$ en fonction de $Z$ via $z = e^{i\alpha}Z$, en factorisant par
 $e^{i\alpha}$ ; le module s'en déduit immédiatement. (b) On pose $Z = x + iy$ et on développe le module au
 carré. (c) On met l'équation sous forme canonique par complétion du carré. (d) On utilise la règle
 de dédoublement des termes pour la tangente à une conique en un point de la conique.
 
 **Rédaction.**
 
-(a) Avec $\alpha = \pi/6$ (réel), $z = e^{i\alpha}Z$ entraîne $z\bar = e^{-i\alpha}\bar{Z}$. Donc
+(a) Avec $\alpha = \pi/6$ (réel), $z = e^{i\alpha}Z$ entraîne $\bar{z} = e^{-i\alpha}\bar{Z}$. Donc
 
-$z + z\bar e^{i\pi/3} - 3e^{i\pi/6} = e^{i\pi/6}Z + e^{-i\pi/6}e^{i\pi/3}\bar{Z} - 3e^{i\pi/6} = e^{i\pi/6}Z + e^{i(\pi/3-\pi/6)}\bar{Z} - 3e^{i\pi/6}.$
+$z + \bar{z}e^{i\pi/3} - 3e^{i\pi/6} = e^{i\pi/6}Z + e^{-i\pi/6}e^{i\pi/3}\bar{Z} - 3e^{i\pi/6} = e^{i\pi/6}Z + e^{i(\pi/3-\pi/6)}\bar{Z} - 3e^{i\pi/6}.$
 
 Or $\pi/3 - \pi/6 = \pi/6$, donc
 
-$z + z\bar e^{i\pi/3} - 3e^{i\pi/6} = e^{i\pi/6}\bigl(Z + \bar{Z} - 3\bigr).$
+$z + \bar{z}e^{i\pi/3} - 3e^{i\pi/6} = e^{i\pi/6}\bigl(Z + \bar{Z} - 3\bigr).$
 
-Cà o $\vert Z$ m $\vert$ m $=$ e $\vert\vert Ze^{i\pi}+^{/6}\bar{Z}\vert =-13\vert$ e.tD $\vert z$ o $\vert$ n $=$ c $\vert e^{i\pi/6}Z\vert = \vert Z\vert$, l'équation $\vert z\vert = \vert z+z\bar e^{i\pi/3}-3e^{i\pi/6}\vert$ définissant $\mathcal{C}$ équivaut
-
+Comme $\vert e^{i\pi/6}\vert = 1$ et $\vert z\vert = \vert e^{i\pi/6}Z\vert = \vert Z\vert$, l'équation $\vert z\vert = \vert z+\bar{z}e^{i\pi/3}-3e^{i\pi/6}\vert$ définissant $\mathcal{C}$ équivaut
+à $\vert Z\vert = \vert Z + \bar{Z} - 3\vert$. Donc
 $N \in \mathcal{C}^{\prime} \Leftarrow\Rightarrow \vert Z\vert = \vert Z + \bar{Z} - 3\vert.$
 
 $\square$
-$4$ L $x$' $é_{2}$ q($-$ ub)a $1$ tP $2$ io $x$ ons $+$ o $\vert$ n $Z9$ s, $\vert Z$ s $=$ o $=$ it $\vert Zx++i\bar{Z}y$.$-$ A $3$ lo $\vert$ résq $Z$ ui $+$ va $\bar{Z}$ ut$-$, l $3$ es $=$ d $2$ e $x$ ux$-$ m $3$ e(rmébelr)e,s $\vert Z$ ét $+$ an $\bar{Z}$ t $-$ po $3$ s $\vert$ it $=$ ifs $\vert$, $2x$ à$-x^{2}3\vert+$ et $y^{2}\vert Z=\vert =(2x - 3)^{2} =$.
+(b) Posons $Z = x+iy$. Alors $Z +\bar{Z} -3 = 2x-3$ (réel), $\vert Z +\bar{Z} -3\vert = \vert2x-3\vert$ et $\vert Z\vert =$ .
 $\sqrt{x^{2} + y^{2}}$
-
+L'équation $\vert Z\vert = \vert Z + \bar{Z} - 3\vert$ équivaut, les deux membres étant positifs, à $x^{2} + y^{2} = (2x - 3)^{2} =$
+$4x^{2} - 12x + 9$, soit
 $3x^{2} - 12x - y^{2} + 9 = 0.$
 
 (c) $3x^{2} - 12x = 3(x - 2)^{2} - 12$, donc l'équation devient $3(x - 2)^{2} - 12 - y^{2} + 9 = 0$, soit
@@ -710,7 +735,8 @@ $\sqrt{3}$
 centre $(2,0),$ sommets $(1,0)$ et $(3,0),$ asymptotes $y = \pm (x - 2).$
 
 (d) La tangente en un point $(x_{0},y_{0})$ de la conique $Ax^{2} + Cy^{2} + Dx + Ey + F = 0$ s'obtient
-p $0,$ a $F$ r d $=$ éd $9$ o,uebtle $G$ m $=$ en $($ t $0$ ($,x3^{2}) \rightarrow$ (on $x$ v $xé_{0}$ r,ifi $ye^{2} 3\rightarrow\cdot 0yy-_{0}$, $1x2 \cdot\rightarrow0 -\frac{x+x0}{2}9 +$, $9y=\rightarrow0 \frac{y+y0}{2}$: $G \in$). $\mathcal{C}$ I $c_{\prime}$)i : $A = 3,C = -1,D = -12,E =$
+par dédoublement ( $x^{2} \rightarrow xx_{0}$, $y^{2} \rightarrow yy_{0}$, $x \rightarrow \frac{x+x0}{2}$, $y \rightarrow \frac{y+y0}{2}$). Ici $A = 3,C = -1,D = -12,E =$
+$0,F = 9$, et $G = (0,3)$ (on vérifie $3 \cdot 0 - 12 \cdot 0 - 9 + 9 = 0$ : $G \in \mathcal{C}^{\prime}$) :
 
 $3 \cdot x \cdot 0 - y \cdot 3 - 12 \cdot \frac{x + 0}{2} + 9 = 0 \Leftarrow\Rightarrow -3y - 6x + 9 = 0,$
 
@@ -790,13 +816,13 @@ la valeur fixée $z = 1$ et de laisser $z$ comme variable libre dans le calcul.
 **Question 11**
 
 **Stratégie.** (a) Les points réguliers de $S = \{F = 0\}$ (avec $F(x,y,z) = -3x^{2} + y^{2} + 3z^{2}$) sont
-ceux où $\nabla F /= \vec0$; on cherche donc les zéros du gradient et on vérifie s'ils appartiennent à $S$. (b) Le
+ceux où $\nabla F /= \vec{0}$; on cherche donc les zéros du gradient et on vérifie s'ils appartiennent à $S$. (b) Le
 
 plan tangent en un point régulier a pour vecteur normal $\nabla F$ en ce point (ou, plus rapidement, par
 dédoublement).
 
 **Rédaction.**
-**(a)** $\nabla F(x,y,z) = (-6x, 2y, 6z)$. $\nabla F = \vec0 \Leftarrow\Rightarrow x = y = z = 0$. Le point $(0,0,0)$ vérifie
+**(a)** $\nabla F(x,y,z) = (-6x, 2y, 6z)$. $\nabla F = \vec{0} \Leftarrow\Rightarrow x = y = z = 0$. Le point $(0,0,0)$ vérifie
 $F(0,0,0) = 0$ : il appartient à $S$ — c'est le sommet du cône (équation homogène de degré $2$, donc
 $S$ est réunion de droites vectorielles passant par $O$). Tout autre point de $S$ a un gradient non nul,
 donc est régulier :
@@ -840,16 +866,19 @@ $x - 2\lambda x + y + z + \lambda z = 0.$
 
 En complétant les carrés en $x$ et en $z$ :
 
-$(x - \lambda)^{2} - \lambda^{2} + y^{2} + \Bigl(z + \sqrt{2}\lambda \Bigr)^{2} - \frac{\lambda^{2}}{2} = 0,$
+$(x - \lambda) - \lambda + y + z + \sqrt{2} - \frac{\lambda^{2}}{2} = 0,$
+$2 2 2 \Bigl( \lambda \Bigr)^{2}$
 
 soit $2$
-$(x - \lambda)^{2} + y^{2} + \Bigl(z + \sqrt{2}\lambda \Bigr) = \frac{3}{2}\lambda^{2}.$
+$2 2 \Bigl( \lambda \Bigr) 2$
+$(x - \lambda) + y + z + \sqrt{2} = \frac{3}{2}\lambda .$
 
-C'est l'équation d'une sphère de centre $\Omega_{\lambda} = \bigl(\lambda, 0, -^{\sqrt{3/2}}\frac{\lambda}{2}\bigr)$ et de rayon $R_{\lambda} = \vert\lambda\vert\surd$ (si $\lambda /= 0$; si
+C'est l'équation d'une sphère de centre $\Omega_{\lambda} = \bigl(\lambda, 0, - \frac{\lambda}{2}\bigr)$ et de rayon $R_{\lambda} = \vert\lambda\vert\surd$ (si $\lambda /= 0$; si
+$\sqrt{3/2}$
 $\lambda = 0$, la « sphère » est réduite au point $O$).
 
-Le point $\Omega_{\lambda}$ appartient-il à $P_{\lambda}$ ? On calcule $2\lambda + \sqrt{2}\bigl( - \surd\frac{\lambda}{2}\bigr) = 2\lambda - \lambda = \lambda$ : oui, pour **tout** $\lambda$,
-
+$\sqrt{2}$
+Le point $\Omega_{\lambda}$ appartient-il à $P_{\lambda}$ ? On calcule $2\lambda + \bigl( - \surd\frac{\lambda}{2}\bigr) = 2\lambda - \lambda = \lambda$ : oui, pour **tout** $\lambda$,
 $\Omega_{\lambda} \in P_{\lambda}$.
 Ainsi $C_{\lambda} = S \cap P_{\lambda}$ est l'intersection de la sphère de centre $\Omega_{\lambda}$ et de rayon $R_{\lambda}$ avec un plan
 passant par son centre : c'est donc, par définition, un **grand cercle** de cette sphère, de rayon $R_{\lambda}$,

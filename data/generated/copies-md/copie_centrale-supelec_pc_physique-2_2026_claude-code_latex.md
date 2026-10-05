@@ -72,18 +72,22 @@ de sphéricité et de la coma ; c'est l'aberration chromatique qui disparaît.
 **Question 2**
 
 **Stratégie.** Source et détecteur sont tous deux à l'infini : les surfaces d'onde sont des plans. On
-cparlocpualegadtioonncinlaciddeiffnétreeentcedidfferamctaérec.he géométriquement, en projetant $-M--_{1}M-\rightarrow_{2}$ sur les directions de
-
+$----\rightarrow$
+calcule donc la différence de marche géométriquement, en projetant $M_{1}M_{2}$ sur les directions de
+propagation incidente et diffractée.
 **Rédaction.** Notons $\vec{u}_{i}$ le vecteur unitaire de propagation de l'onde incidente et $\vec{u}_{d}$ celui de l'onde
 diffractée vers $P$. L'incidence est normale aux miroirs, donc $\vec{u}_{i} = -\vec{u}_{y}$, et $\vec{u}_{d} = sin\theta \vec{u}_{x} + cos\theta \vec{u}_{y}$.
-Pour une onde plane incidente, le chemin optique jusqu'à un point $M$ vau$-$ t$-(\rightarrow SM) = (SO)+\vec{u}_{i}\cdot-O-M\rightarrow$
-
+$--\rightarrow$
+Pour une onde plane incidente, le chemin optique jusqu'à un point $M$ vaut $(SM) = (SO)+\vec{u}_{i}\cdot OM$
+$--\rightarrow$
 ; pour une observation à l'infini dans la direction $\vec{u}_{d}$, $(MP) = (OP) - \vec{u}_{d} \cdot OM$. Donc
 
-$(SMP) =$ cte $+ (\vec{u}_{i} - \vec{u}_{d}) \cdot -O-M\rightarrow,$ d'où $\delta = (SM_{1}P) - (SM_{2}P) = (\vec{u}_{d} - \vec{u}_{i}) \cdot -M--_{1}M-\rightarrow_{2}.$
+$--\rightarrow ----\rightarrow$
+$(SMP) =$ cte $+ (\vec{u}_{i} - \vec{u}_{d}) \cdot OM,$ d'où $\delta = (SM_{1}P) - (SM_{2}P) = (\vec{u}_{d} - \vec{u}_{i}) \cdot M_{1}M_{2}.$
 
-IIcliv$-M$ i$-$ en$-_{1}M$ t$-\rightarrow_{2} = a\vec{u}_{x}$ (les deux miroirs sont à la même hauteur, $h = 0$), et $\vec{u}_{d}-\vec{u}_{i} = sin\theta \vec{u}_{x}+(1+cos\theta)\vec{u}_{y}$.
-
+$----\rightarrow$
+Ici $M_{1}M_{2} = a\vec{u}_{x}$ (les deux miroirs sont à la même hauteur, $h = 0$), et $\vec{u}_{d}-\vec{u}_{i} = sin\theta \vec{u}_{x}+(1+cos\theta)\vec{u}_{y}$.
+Il vient
 $\delta = asin\theta$ et $\phi = \frac{2\pi\delta}{\lambda} = \frac{2\pi asin\theta}{\lambda}$
 
 Contrôle. Pour $\theta > 0$, $P$ est du côté de $M_{2}$ : le rayon issu de $M_{2}$ est « en avance » sur celui issu de
@@ -116,14 +120,16 @@ raisonne bien avec $h = 0$ : la marche n'intervient qu'en Q14.
 **Question 3**
 
 **Stratégie.** Deux ondes de même amplitude : on somme les amplitudes complexes et on prend le
-module au carré ; la normalisation se lit sur le maximum, atteint $\bigl($ en in $t_{i}e_{\phi}$ r $\bigr)$ férences constructives.
-**Rédaction.** En prenant $M_{1}$ pour référence de phase, $s = A_{0} 1 + e$ , donc
+module au carré ; la normalisation se lit sur le maximum, atteint en interférences constructives.
+**Rédaction.** En prenant $M_{1}$ pour référence de phase, $s = A_{0} \bigl(1 + e^{i\phi}\bigr)$, donc
 
-$I_{2}(\phi) = \vert s\vert^{2} = A_{0}^{2} \vert1 + e^{i\phi}\vert^{2} = A_{0}^{2} \vert e^{i\phi/2}\vert^{2} \vert e^{-i\phi/2} + e^{i\phi/2}\vert^{2} = 4A_{0}^{2} cos^{2}\bigl(\frac{\phi}{2}\bigr).$
+$2 2 i_{\phi} 2 2 i_{\phi/2} 2 -_{i\phi/2} i_{\phi/2} 2 2 2\bigl( \bigr)$
+$I_{2}(\phi) = \vert s\vert = A_{0} \vert1 + e \vert = A_{0} \vert e \vert \vert e + e \vert = 4A_{0} cos \frac{\phi}{2} .$
 
 Le maximum $4A_{0}^{2}$ est atteint pour $\phi \in 2\pi\mathbb{Z}$ (interférences constructives), donc $max(I_{2}) = 4A_{0}^{2}$ et
 
-$I_{n,2}(\phi) = cos^{2}\bigl(\frac{\phi}{2}\bigr) = \frac{1 + cos\phi}{2}$
+$2\bigl( \bigr)$
+$I_{n,2}(\phi) = cos \frac{\phi}{2} = \frac{1 + cos\phi}{2}$
 
 $\square$
 
@@ -143,8 +149,8 @@ Figure 2: Intensité normalisée à deux ondes : sinusoïde de période $4\pi$ e
 $\phi = 2p\pi$, minima nuls en $\phi = (2p + 1)\pi$.
 
 **Commentaire du correcteur.** La faute la plus fréquente sur ce type de tracé est la période :
-$c$ et $osI_{n}^{2}(_{,}\phi_{2}(/\pi2\right) =$ a p $0$ o.uPrapréariiolldeeur $4$ s $\pi$ leenm $\phi$ in,iemtunmones $2$ t $\pi$ n. uLle(rleespèdreeusxûornedstesdoenvtérlaifimerêdmeeuxamvaplleiutursde:) $I:^{n,}u^{2}($ n $0)$ tr $=$ ac $1$ é
-
+$cos^{2}(\phi/2\right)$ a pour période $4\pi$ en $\phi$, et non $2\pi$. Le repère sûr est de vérifier deux valeurs : $I_{n,2}(0) = 1$
+et $I_{n,2}(\pi = 0$. Par ailleurs le minimum est nul (les deux ondes ont la même amplitude) : un tracé
 qui ne redescend pas à zéro est faux.
 
 **Interférences à** $N$ **ondes**
@@ -153,9 +159,11 @@ qui ne redescend pas à zéro est faux.
 
 **Stratégie.** Les miroirs sont régulièrement espacés : la différence de marche s'additionne de proche
 en proche, ce qui donne une suite arithmétique de déphasages.
-**Rédaction.** Avec $-M--_{1}M-\rightarrow_{k} = (k - 1)a\vec{u}_{x}$, le calcul de Q2 donne directement
+$----\rightarrow$
+**Rédaction.** Avec $M_{1}M_{k} = (k - 1)a\vec{u}_{x}$, le calcul de Q2 donne directement
 
-$\delta_{k} = (SM_{1}P) - (SM_{k}P) = (\vec{u}_{d} - \vec{u}_{i}) \cdot -M--_{1}M-\rightarrow_{k} = (k - 1)asin\theta,$ soit $\delta_{k} = (k - 1)\delta$
+$----\rightarrow$
+$\delta_{k} = (SM_{1}P) - (SM_{k}P) = (\vec{u}_{d} - \vec{u}_{i}) \cdot M_{1}M_{k} = (k - 1)asin\theta,$ soit $\delta_{k} = (k - 1)\delta$
 
 et, en divisant par $\lambda$ et en multipliant par $2\pi$,
 
@@ -175,7 +183,8 @@ l'angle moitié. Le point délicat, que l'énoncé souligne (« justifier soigne
 du maximum de $I_{N}$, qui n'est pas atteint là où la formule est définie.
 **Rédaction.** L'amplitude totale vaut, pour $\phi \in/ 2\pi\mathbb{Z}$,
 
-$s = \sum_{k=1}^{N}A_{0} e^{i(k-1)\phi} = A_{0} \sum_{m=0}^{N-1}\Bigl(e^{i\phi}\Bigr)^{m} = A_{0} \frac{1 - e^{iN\phi}}{1 - e^{i\phi}},$
+$s = \sum_{k=1}^{N}A_{0} e = A_{0} \sum_{m=0}^{N-1} e = A_{0} \frac{1 - e^{iN\phi}}{1 - e^{i\phi}},$
+$i_{(k-1)\phi} \Bigl( i_{\phi}\Bigr)^{m}$
 
 (formulaire, licite car $e^{i\phi} /= 1$). En factorisant numérateur et dénominateur par l'exponentielle de
 l'angle moitié, $1 - e^{i\alpha} = -2ie^{i\alpha/2} sin(\alpha/2)$, d'où
@@ -190,22 +199,24 @@ avec égalité si et seulement si les $N$ complexes de module $A_{0}$ sont tous 
 c'est-à-dire $e^{i\phi} = 1$, soit $\phi \in 2\pi\mathbb{Z}$. Cette valeur est atteinte : $\theta = 0$ donne $\phi = 0$. Donc $I_{N} \leqslant N^{2}A_{0}^{2}$
 et $max(I_{N}) = N^{2}A_{0}^{2}$.
 
-$sin($ C $p\pi$ o $+$ hé $u$ re$/$ n $2)$ ce $=$ a $($ v$-$ ec $1)l^{p}$ a $s$ f $i$ o $n$ r $($ m $u/$ u $2$ le$)$. $\sim$ P $($ o$-$ u $1$ r$)^{p}\phi u/\rightarrow2$ e $2$ t $ps\pi in$, $($ e $N$ n $\phi$ p$/$ o $2$ s$)$ a $=$ nt $s\phi in(=N2pp\pi\pi++Nuu/$ a $2$ v$)$ e $=$ c $u(-\rightarrow1)^{N}0^{p}$: $sinsi(nN(\phi u//22\right) \sim=$
+Cohérence avec la formule. Pour $\phi \rightarrow 2p\pi$, en posant $\phi = 2p\pi + u$ avec $u \rightarrow 0$ : $sin(\phi/2\right) =$
+$sin(p\pi+u/2) = (-1)^{p} sin(u/2) \sim (-1)^{p}u/2$ et $sin(N\phi/2) = sin(Np\pi+Nu/2) = (-1)^{Np} sin(Nu/2 \sim$
 
-$($ e$-$ t s $1$ o$)n^{Np}$ s $N$ up $u$ r$/$ e $2$ m;ulme qvuaouttiebnitente $N$ n $d_{2}A$ d $o_{2}$ n. cFvinearsle $\pm$ m $N$ entet $I_{N} \rightarrow N^{2}A_{0}^{2}$. La formule se prolonge par continuité
+$(-1)^{Np}Nu/2$ ; le quotient tend donc vers $\pm N$ et $I_{N} \rightarrow N^{2}A_{0}^{2}$. La formule se prolonge par continuité
+et son supremum vaut bien $N^{2}A_{0}^{2}$. Finalement
 
-$0$
-
-$I_{n,N}(\phi) = \bigl(\frac{sin(N\phi/2)}{N sin(\phi/2)}\bigr)^{2}$
+$\bigl( \bigr)^{2}$
+$I_{n,N}(\phi) = \frac{sin(N\phi/2)}{N sin(\phi/2)}$
 
 $\square$
 
 **Commentaire du correcteur.** C'est la question de la partie A : « justifier soigneusement »
 signifie qu'écrire $max(I_{N}) = N^{2}A_{0}^{2}$ sans preuve ne vaut rien. Deux justifications sont recevables —
-ll'ainféogrmaluitlée.trDiaenugxulpaiièrgeeasv:eclasofonrmcausled'déugafloitrém(ulalapirleussucpopuortsee), $q$ o$/=$ u $1$ le, pilafsasuatgedoànlca élicmaritteer $\phi\phi\rightarrow\in 22p\pi\pi\mathbb{Z}$ dpauniss
-
+l'inégalité triangulaire avec son cas d'égalité (la plus courte), ou le passage à la limite $\phi \rightarrow 2p\pi$ dans
+la formule. Deux pièges : la formule du formulaire suppose $q /= 1$, il faut donc écarter $\phi \in 2\pi\mathbb{Z}$ puis
 traiter ce cas séparément ; et la factorisation par l'angle moitié doit être menée au numérateur et
-apuhadséengolmobinaaleteduirs,pafaruaîtte, dilenq'auoaiulceumneodimulpeonrteasnecesimphpylsifiiqeupe.as. Enfin $\vert e^{i(N-1)\phi/2}\vert = 1$ : ce facteur de
+au dénominateur, faute de quoi le module ne se simplifie pas. Enfin $\vert e^{i(N-1)\phi/2}\vert = 1$ : ce facteur de
+phase globale disparaît, il n'a aucune importance physique.
 
 **Question 6**
 
@@ -219,9 +230,8 @@ $\frac{2\pi asin\theta_{p}}{\lambda} = 2p\pi \Leftarrow\Rightarrow sin\theta_{p}
 Comme $\theta_{p} \in [-\pi/2;\pi/2]$, seuls les ordres vérifiant $\vert p\vert \leqslant a/\lambda$ existent. $\square$
 
 **Commentaire du correcteur.** Cette relation est la formule des réseaux, au programme de
-PfinCi.dL'eorsderuels.vrÉaicrpiirèege $\theta$ es $=$ t d $p$' $\lambda$ o$/$ u $a$ bl(iesranlas cleonsdinituiso)neds'texuinsteeanpcepr $\vert$ o $p$ x $\lambda$ i$/$ m $a$ a $\vert$ t $\leqslant$ ion $1$ :deusnpreétsietasuann'galeqsuq'uunenroiemnbircei
-
-$p$
+PC. Le seul vrai piège est d'oublier la condition d'existence $\vert p\lambda/a\vert \leqslant 1$ : un réseau n'a qu'un nombre
+fini d'ordres. Écrire $\theta_{p} = p\lambda/a$ (sans le sinus) est une approximation des petits angles que rien ici
 n'autorise, l'énoncé travaillant sur tout $[-\pi/2;\pi/2]$.
 
 **Question 7**
@@ -328,7 +338,8 @@ disjoints.
 **Rédaction.** À l'ordre $p > 0$, la longueur d'onde $\lambda$ est envoyée en $sin\theta = p\lambda/a$ (Q6). Quand $\lambda$
 décrit $[\lambda_{min} ;\lambda_{max}]$, le spectre d'ordre $p$ occupe donc l'intervalle
 
-$S_{p} = \bigl[\frac{p\lambda_{min}}{a} ; \frac{p\lambda_{max}}{a}\bigr]$ en $sin\theta.$
+$\bigl[ \bigr]$
+$S_{p} = \frac{p\lambda_{min}}{a} ; \frac{p\lambda_{max}}{a}$ en $sin\theta.$
 
 Comme $\theta \mapsto sin\theta$ est strictement croissante sur $[-\pi/2;\pi/2]$, deux spectres sont disjoints en $\theta$ si et
 seulement s'ils le sont en $sin\theta$. Les bornes inférieures croissant avec $p$, la non-superposition de $S_{p}$ et
@@ -395,8 +406,9 @@ Figure 4: Figure de diffraction d'un miroir unique de largeur $a$ : lobe princip
 en $\phi$ (deux fois la largeur des lobes secondaires), zéros aux multiples non nuls de $2\pi$.
 
 Cas $a \gg \lambda$. Avec $\phi = 2\pi asin\theta/\lambda$, le premier zéro $\phi = 2\pi$ correspond à $sin\theta = \lambda/a$, soit
-$\theta$ ni $n^{1}$ écgi $\simeq$ ldigene $\lambda$ ac$/$ be $a$ l.enoQarumutaaonluedr. $a$ dO$/$ en $\lambda\theta$ r $\rightarrow$ e $=$ tr $\infty$ o $0$ u,,vec $\theta'^{1}$ edso $\rightarrow$ tn-àc- $0$ d **le** i:r **s** et **l** od **o** ua **is** tnes **d** lla **e** a l **l** ud **a** mir **r** ei **é** ècr **fl** tei **e** o **x** nes **io** td **n** uren **d** rav **e** yooy **l** n**'** é **o** e **p** rdé **t** fla **iq** énc **u** sh **e** ui n **g** p **é** ac **o** rô **m** nlee **ét** md **r**'io **i** r **q** uo **u** vire **e** rst:ouurlaes
-
+$\theta_{1} \simeq \lambda/a$. Quand $a/\lambda \rightarrow \infty$, $\theta_{1} \rightarrow 0$ : toute la lumière est renvoyée dans un cône d'ouverture
+négligeable autour de $\theta = 0$, c'est-à-dire dans la direction du rayon réfléchi par le miroir sous
+incidence normale. On retrouve donc **les lois de la réflexion de l'optique géométrique** : la
 diffraction devient imperceptible dès que l'obstacle est très grand devant la longueur d'onde. $\square$
 
 **Commentaire du correcteur.** Le tracé doit faire apparaître que le lobe central est deux fois
@@ -412,7 +424,9 @@ d'y évaluer le facteur de diffraction.
 **Rédaction.** $I_{n,\infty}(\phi)$ est nulle sauf en $\phi = 2p\pi$, $p \in \mathbb{Z}$, où elle vaut $1$. L'intensité totale est donc
 nulle partout sauf en ces points, où
 
-$I_{n,tot}(2p\pi) = I_{n,diff}(2p\pi) = \bigl(\frac{sin(p\pi)}{p\pi}\bigr)^{2} = \Bigl\{10$ ssii $pp =\in \mathbb{Z}0,_{\ast}.$
+$\bigl( \bigr)^{2} \Bigl\{1$ si $p = 0,$
+$I_{n,tot}(2p\pi) = I_{n,diff}(2p\pi) = \frac{sin(p\pi)}{p\pi} = \ast$
+$0$ si $p \in \mathbb{Z} .$
 
 En effet $sin(p\pi) = 0$ pour tout entier $p$, et seul le cas $p = 0$ échappe à la conclusion puisque le quotient
 s'y prolonge par continuité en $1$. Autrement dit : les zéros de diffraction tombent exactement sur les
@@ -452,13 +466,16 @@ que le réseau échelette va résoudre.
 
 **Question 14**
 
-**S** le **t** c **r** a **a** l **t** c **é** u **g** l **i** s **e** e**.** rMamêmèneefoàrmunulperqoud'ueint Qsc2a,lamiraei.s $-M--_{k}-M-_{k}-_{+}\rightarrow_{1}$ a maintenant une composante verticale $h$. Tout
-
+$------\rightarrow$
+**Stratégie.** Même formule qu'en Q2, mais $M_{k}M_{k+1}$ a maintenant une composante verticale $h$. Tout
+le calcul se ramène à un produit scalaire.
 **Rédaction.** D'après la figure 2, les centres de deux miroirs adjacents sont séparés de
-$-M--_{k}-M-_{k}-_{+}\rightarrow_{1} = a\vec{u}_{x} + h\vec{u}_{y}.$
+$------\rightarrow$
+$M_{k}M_{k+1} = a\vec{u}_{x} + h\vec{u}_{y}.$
 
 Avec $\vec{u}_{i} = -\vec{u}_{y}$ et $\vec{u}_{d} = sin\theta \vec{u}_{x} + cos\theta \vec{u}_{y}$, le résultat général établi en Q2 donne
-$\delta_{e} = (SM_{k}P) - (SM_{k+1}P) = (\vec{u}_{d} - \vec{u}_{i}) \cdot -M--_{k}-M-_{k}-_{+}\rightarrow_{1} = \bigl[sin\theta \vec{u}_{x} + (1 + cos\theta)\vec{u}_{y}\bigr] \cdot \bigl[a\vec{u}_{x} + h\vec{u}_{y}\bigr],$
+$------\rightarrow \bigl[ \bigr] \bigl[ \bigr]$
+$\delta_{e} = (SM_{k}P) - (SM_{k+1}P) = (\vec{u}_{d} - \vec{u}_{i}) \cdot M_{k}M_{k+1} = sin\theta \vec{u}_{x} + (1 + cos\theta)\vec{u}_{y} \cdot a\vec{u}_{x} + h\vec{u}_{y} ,$
 
 soit
 $\delta_{e} = asin\theta + h(1 + cos\theta)$
@@ -559,7 +576,7 @@ vrai bénéfice : mettre l'énergie dans un ordre dispersif, pas « augmenter la
 projeté sur $\vec{e}_{x}$ ; la variable naturelle est $\ell$, l'abscisse de la masse comptée depuis le point d'attache
 fixe.
 **Rédaction.** Le système est la masse ponctuelle $\mu$, dans le référentiel d'étude supposé galiléen.
-La seule force est le rappel élastique $F\vec = -k (\ell - \ell_{0})\vec{e}_{x}$, le point d'attache étant fixe et l'abscisse de
+La seule force est le rappel élastique $\vec{F} = -k (\ell - \ell_{0})\vec{e}_{x}$, le point d'attache étant fixe et l'abscisse de
 
 la masse valant $\ell(t)$ (figure 5). Le PFD projeté sur $\vec{e}_{x}$ donne $\mu\ddot{\ell}= -k(\ell - \ell_{0})$, soit
 
@@ -582,11 +599,12 @@ puis on soustrait les deux équations pour faire apparaître $\ell = x_{B} - x_{
 longueur $\ell = x_{B} -x_{A}$ (avec $x_{B} > x_{A}$, figure 6). S'il est allongé ( $\ell > \ell_{0}$), il tire $A$ vers les $x$ croissants
 et $B$ vers les $x$ décroissants :
 
-$m_{A} x\ddot_{A} = +k (\ell - \ell_{0}), m_{B} x\ddot_{B} = -k (\ell - \ell_{0}).$
+$m_{A} \ddot{x}_{A} = +k (\ell - \ell_{0}), m_{B} \ddot{x}_{B} = -k (\ell - \ell_{0}).$
 
 En divisant chaque équation par la masse correspondante puis en soustrayant :
 
-$\ddot{\ell}= x\ddot_{B} - x\ddot_{A} = -k (\ell - \ell_{0})\bigl(\frac{1}{m_{B}} + \frac{1}{m_{A}}\bigr) = -\frac{k}{\mu} (\ell - \ell_{0}),$
+$\bigl( \bigr)$
+$\ddot{\ell}= \ddot{x}_{B} - \ddot{x}_{A} = -k (\ell - \ell_{0}) \frac{1}{m_{B}} + \frac{1}{m_{A}} = -\frac{k}{\mu} (\ell - \ell_{0}),$
 
 soit exactement l'équation de Q16, $\ddot{\ell}+ \omega_{0}(\ell - \ell_{0}) = 0$ avec $\omega_{0} =$ , à condition de poser
 $2 \sqrt{k/\mu}$
@@ -598,7 +616,8 @@ fixe : c'est ce qui justifie a posteriori le modèle de la figure 5. $\square$
 
 **Commentaire du correcteur.** Le signe des deux forces est le seul vrai risque : il faut les
 prendre opposées (principe des actions réciproques), sinon on obtient $1/\mu = 1/m_{A}-1/m_{B}$, absurde.
-Cmounrt,roônlerdeterocouhveérleancfieguàrefa5ir.eEfitgu $\mu$ reerst: tsoiu $m$ j $o^{B}$ ur $\gg$ s in $m$ f $é^{A}$ r,ieaulroersà $\mu$ la $\rightarrow$ pl $m$ u $s^{A}$ p—etilt'eatdoems edelouuxrdmajosusees.le rôle du
+Contrôle de cohérence à faire figurer : si $m_{B} \gg m_{A}$, alors $\mu \rightarrow m_{A}$ — l'atome lourd joue le rôle du
+mur, on retrouve la figure 5. Et $\mu$ est toujours inférieure à la plus petite des deux masses.
 
 **Question 18**
 
@@ -606,7 +625,8 @@ Cmounrt,roônlerdeterocouhveérleancfieguàrefa5ir.eEfitgu $\mu$ reerst: tsoiu $
 
 **Rédaction.** La pulsation associée à la longueur d'onde $\lambda$ est $\omega_{0} = 2\pi c/\lambda$, donc
 
-$k = \mu\omega_{0}^{2} = \mu\bigl(\frac{2\pi c}{\lambda}\bigr)^{2} .$
+$2 \bigl( \bigr)^{2}$
+$k = \mu\omega_{0} = \mu \frac{2\pi c}{\lambda} .$
 
 Application numérique avec $\mu = 1,14 \times 10^{-26}$ kg, $c = 3,00 \times 10^{8}$ m $\cdot s^{-1}$ et $\lambda = 4,67 \mu$ m :
 
@@ -649,8 +669,9 @@ $V_{0} = \frac{1,86 \times 10^{3}}{10 2 2 \times (2,27 \times 10 )} = \frac{1,86
 
 soit, par mole, $V_{0} \mathcal{N}_{A} \simeq 1,08 \times 10^{3}$ kJ $\cdot$ mo $l^{-1}$.
 
-suénpamCrioelrmlielmersedndeteakuiJxr $\cdot$ ematdooel $m_{-}l_{1}$ ae,sv,easctl'eeeusxtr-a.àc-Qtdeiumraeennld't **én** $\ell$ l'o **e** $\rightarrow$ r **r** d **g** r $+$ **i** e **e** $\infty$ d **d** e, **e** g $V$ **d** ra **i** $\rightarrow$ **s** n **s** d **o** e $V$ **c** $u^{0}$ **i** r **a**:a **t** t **i** $V$ **o** $t^{0}$ e **n** neddsute llp'aéonulierarigusioneneq.luiUa'iinlseofnaduicztoavfioanuleernndti'ereVfpo,oroutuer
-
+Commentaire de la valeur. Quand $\ell \rightarrow +\infty$, $V \rightarrow V_{0}$ : $V_{0}$ est l'énergie qu'il faut fournir pour
+séparer les deux atomes, c'est-à-dire l' **énergie de dissociation** de la liaison. Une dizaine d'eV, ou
+un millier de kJ $\cdot$ mo $l^{-1}$, est exactement l'ordre de grandeur attendu pour une liaison covalente forte
 (les énergies de liaison tabulées vont de $\sim 150$ à $\sim 1100$ kJ $\cdot$ mo $l^{-1}$) ; la valeur trouvée place C $\equiv$ O
 tout en haut de cette échelle, ce qui est cohérent avec la raideur trouvée en Q18. $\square$
 
@@ -716,10 +737,9 @@ $-\frac{\hslash^{2}}{2\mu} \phi^{\prime\prime}(x)f(t) + V_{app}(x)\phi(x)f(t) = 
 
 En divisant par $\phi(x)f(t)$, non nul sur le domaine considéré,
 
-$\frac{1}{(x)} \bigl[-\frac{\hslash^{2}}{2\mu} \phi^{\prime\prime}(x) + V_{app}(x)\phi(x)\bigr] = i\hslash \frac{f^{\prime}}{f}\frac{(t)}{(t)} .$
-
-$\frac{\phi}{\{}$
-$f_{onction}\}_{d}\{_{e x seul} \} f_{onc}\{_{tion}\}\{_{de t}\}_{seul}$
+$\frac{1}{(x)} -\frac{\hslash^{2}}{2\mu} \phi (x) + V_{app}(x)\phi(x) = i\hslash \frac{f^{\prime}}{f}\frac{(t)}{(t)} .$
+$\bigl[ \prime_{\prime} \bigr]$
+$\frac{\phi}{\{} f_{onction}\}_{d}\{_{e x seul} \} f_{onc}\{_{tion}\}\{_{de t}\}_{seul}$
 
 Une fonction de $x$ seul égale à une fonction de $t$ seul, pour tout $x$ et tout $t$, est nécessairement une
 constante $A$ (fixer $t$ montre que le membre de gauche ne dépend pas de $x$, et réciproquement). D'où
@@ -733,10 +753,12 @@ $\frac{\phi}{on}\frac{\phi}{d}$
 Intégration. Avec $A = E$, $/ = -iE/\hslash$, équati ifférentielle linéaire du premier ordre à
 $\frac{f^{\prime}}{ol} \frac{f}{ti}$
 coefficients constants, dont les s u ons sont $f(t) = C exp(-iEt/\hslash)$. La constante étant prise égale
-à $1$ : $\bigl( \bigr)$
+à $1$ :
+$\bigl( \bigr)$
 $f(t) = exp -\frac{iEt}{\hslash}$
 
-Lstaatidoennnsaitiére.de probabilité $\vert\psi\vert^{2} = \vert\phi(x)\vert^{2}$ est alors indépendante du temps : c'est bien un éta $\square$ t
+La densité de probabilité $\vert\psi\vert^{2} = \vert\phi(x)\vert^{2}$ est alors indépendante du temps : c'est bien un état
+stationnaire. $\square$
 
 **Commentaire du correcteur.** L'argument « fonction de $x$ = fonction de $t$ donc constante
 » doit être écrit, pas sous-entendu : c'est lui qui fait la séparation des variables. Il faut aussi
@@ -769,7 +791,9 @@ $\phi_{2}(x) = \alpha cos(Kx) + \beta sin(Kx) (\alpha,\beta) \in \mathbb{C}^{2}.
 Zone $V = V_{0}$). L'équation s'écrit $\prime - \frac{2\mu(V0-E)}{\hslash^{2}} = 0$, soit $\prime - K^{\prime2}\phi = 0$ avec
 $\prime \frac{3 (x > L,}{2\mu(V_{0} - E)} \frac{\phi^{\prime}}{.} \frac{\phi}{s} \frac{\phi^{\prime}}{xp}$
 $K = \surd \prime /\hslash r_{\prime}$ éel positif puisqu $e_{\prime}E < V_{0}$ Les solution sont des e onentielles réelles :
-$\frac{\phi}{(l}_{3}$ a $(x$ p$)$ ar $=$ tic $\gamma$ u $e$ l $e^{-K}$ e $s^{x}$ t $+$ da $\delta$ n $es^{+}u^{K}n^{x}$ é.tLate ltieér)m:eoenni $em^{+}p^{K}$ o $s^{x}$ ed $\delta$ iv $=$ erg $0$ e, dq'uoaùnd $x \rightarrow +\infty$ et rendrait $\vert\phi\vert^{2}$ non intégrable
+$3(x) = \gamma e^{-K} x+\delta e^{+K} x$. Le terme en $e^{+K} x$ diverge quand $x \rightarrow +\infty$ et rendrait $\vert\phi\vert^{2}$ non intégrable
+$\frac{\phi}{(l}$
+a particule est dans un état lié) : on impose $\delta = 0$, d'où
 
 $-K^{\prime}x$
 $\phi_{3}(x) = \gamma e$
@@ -912,12 +936,13 @@ $\sqrt{2\mu V_{0}}$
 $R = \frac{L}{\hslash} = \frac{1,8 \times 10^{-11} \times 2,03 \times 10^{-22}}{1,05 \times 10^{-34}} \simeq 35.$
 
 $R \simeq 35 \gg \pi$ : le puits contient une dizaine d'états liés et les deux premiers sont très proches de
-ceux du puits infini. (En reprenant le calcul exact, $z_{n} \simeq n\pi \Bigl[1 - 1/\surd R^{2} - n^{2}\pi^{2}\Bigr]$ donne $z_{1} = 3,05$
-
+$\Bigl[ \surd 2 2 2\Bigr]$
+ceux du puits infini. (En reprenant le calcul exact, $z_{n} \simeq n\pi 1 - 1/ R - n \pi$ donne $z_{1} = 3,05$
 et $z_{2} = 6,10$, soit $\Delta E$ inférieur de $6 \%$ à la valeur du puits infini et $L \simeq 17,8$ pm : l'estimation à $18$
 pm est confirmée.)
-En Qréusaollivtaéntde $V$ l $($'a $\ell)$ pp $=$ rox $E$ im, act'ieosnt-à $V$-di $\rightarrow$ re $1V_{a}-_{pp}e._{-a}C_{(\ell}o_{-}m_{\ell0}p_{)}$ a $=$ ron $\pm$ s $\surd L_{\frac{à la}{E/V_{0}}}$,laorngeoubrtireénetlleladluarpgeuuitrs ddee lMa ozrosnee.
-
+Qualité de l'approximation $V \rightarrow V_{app}$. Comparons $L$ largeur réelle du puits de Morse.
+$-_{a(\ell-\ell0)} \frac{à la}{E/V_{0}}$
+En résolvant $V (\ell) = E$, c'est-à-dire $1 - e = \pm\surd$ , on obtient la largeur de la zone
 classiquement permise :
 
 $E/V_{0}$ largeur permise
@@ -933,8 +958,8 @@ au fond et de pente finie à gauche. Les niveaux d'un puits carré varient en $n
 $E_{n+1} - E_{n}$ croissent avec $n$ ; ceux d'un potentiel de Morse sont quasi équidistants près du fond
 (approximation harmonique) et leurs écarts décroissent ensuite à l'approche de la dissociation.
 Les deux modèles divergent qualitativement dès le troisième niveau.
-• pLaermamodètèrlee $L$ a ént'éesctalpibarséusnuervlaalitdraatnisointi.on $1 \rightarrow 2$ : reproduire une donnée qu'on a servi à ajuster le
-
+• Le modèle a été calibré sur la transition $1 \rightarrow 2$ : reproduire une donnée qu'on a servi à ajuster le
+paramètre $L$ n'est pas une validation.
 $V_{app}$ est donc un modèle pédagogique utile — il montre d'où vient la quantification et donne la
 bonne échelle de longueur — mais il ne prédit pas le spectre de vibration de CO. $\square$
 
@@ -964,7 +989,9 @@ En régime stationnaire et en négligeant l'absorption dans le vide interplanét
 
 traverse toute sphère de rayon $d$ centrée sur le Soleil. L'éclairement à la distance $d$ vaut donc
 
-$\varphi = \frac{P_{tot}}{4\pi d^{2}} = \sigma T_{sol}^{4} \bigl(Rd^{sol}\bigr)^{2} .$
+$4 \bigl(R_{sol}\bigr)^{2}$
+$\varphi = \frac{P_{tot}}{4\pi d^{2}} = \sigma T_{sol} .$
+$d$
 
 Application numérique : $\sigma T_{sol}^{4} = 5,67 \times 10^{-8} \times (5,77 \times 10^{3})^{4} = 6,28 \times 10^{7}$ W $\cdot m^{-2}$, et $R_{sol}/d =$
 $6,96 \times 10^{8}/1,51 \times 10^{11} = 4,61 \times 10^{-3}$, donc
@@ -1018,7 +1045,8 @@ dimensionnelle : $b$ est en K $\cdot s^{-1}$, il suffit donc de le diviser dans 
 
 **Rédaction.** Régime permanent. $dT/dt = 0$ donne $aT_{\infty}^{4} = b$, soit
 
-$T_{\infty} = \bigl(\frac{b}{a}\bigr)^{1/4} = \bigl(\frac{P_{t}}{\sigma S}\bigr)^{1/4}$
+$\bigl( \bigr)^{1/4} \bigl( \bigr)^{1/4}$
+$T_{\infty} = \frac{b}{a} = \frac{P_{t}}{\sigma S}$
 
 (la solution positive est la seule physiquement acceptable).
 Temps caractéristique. Dans l'équation $dT/dt = b - aT^{4}$, le terme $b$ est homogène à K $\cdot s^{-1}$. Le
@@ -1048,14 +1076,17 @@ refroidissement est lent : la puissance rayonnée varie comme $T^{4}$, si bien q
 $\sigma ST^{4} \simeq 69$ kW, soit $3 \times 10^{6}$ fois $P_{t}$, et chute très vite. C'est seulement l'approche finale de $T_{\infty}$ qui
 est interminable, la puissance nette $b - aT^{4}$ devenant infinitésimale. Un calcul direct confirme : en
 négligeant $P_{t}$ devant le rayonnement, on intègre $mcdT = -\sigma ST^{4}dt$ et l'on obtient un temps de $300$
-K à $50$ K de $\bigl( \bigr) 6$
+K à $50$ K de
+$\bigl( \bigr) 6$
 $t = \frac{mc}{3\sigma S} \frac{1}{50^{3}} - \frac{1}{300^{3}} \simeq 3,0 \times 10$ s $\simeq 35$ jours$,$
 
 ce qui est bien l'ordre de grandeur observé sur la figure 11. $\square$
 
 **Commentaire du correcteur.** Le raisonnement dimensionnel demandé doit être conduit, pas
 deviné : on part de $[b] =$ K $\cdot s^{-1}$ et on écrit $\tau = T_{\infty}/b$. Piège numérique : la racine quatrième — on
-cepolrlneen-cmlduêrdmeeue«xqleufoitiéselseltascfrooarpcteienmmeeecntatr9rn5éoean,nelstinà $\bigl($ é $2$ as$,$ ei $7$ rer $\times$ e,fer $1$ to $0i^{3}\tau$ d $\bigr)$ i $n^{1}r^{/}$' $»^{4}$ esvetasptuatfas $7$ uu$,$ x $2$ n,etpteamcsop $7$ ns$,$ t $2$ rde $\times$ edi $1$ rte $0$ l $l^{0}$ a $a^{,7}$ x $fi^{5}$ a.gtuiPorineèg1eex1pd;o'icnn'eetnsetrtpile'rléélqet.autaitoinon:
+prend deux fois la racine carrée, et $\bigl(2,7 \times 10^{3}\bigr)^{1/4}$ vaut $7,2$, pas $7,2 \times 10^{0,75}$. Piège d'interprétation :
+conclure « le télescope met 95 ans à se refroidir » est faux et contredit la figure 11 ; c'est l'équation
+elle-même qui est fortement non linéaire, et $\tau$ n'est pas un temps de relaxation exponentielle.
 
 **Question 29**
 
@@ -1160,9 +1191,10 @@ précisant les hypothèses (fluide parfait, c'est-à-dire sans viscosité).
 l'écoulement étant supposé parfait (l'énoncé néglige la viscosité). Elle traduit le principe fondamental
 de la dynamique appliqué à une particule de fluide :
 
-$\mu\bigl[\frac{\partial\vec v}{\partial t} + \Bigl(\vec{v} \cdot -$ g$-$ ra $\rightarrow$ d $\Bigr)\vec{v}\bigr] = --$ g$-$ ra $\rightarrow$ d $p + \mu f\vec_{v}$
+$\bigl[ \Bigl( --\rightarrow\Bigr) \bigr] --\rightarrow$
+$\mu \frac{\partial\vec v}{\partial t} + \vec{v} \cdot$ grad $\vec{v} = -$ grad $p + \mu\vec{f}_{v}$
 
-où $\mu f\vec_{v}$ désigne l'éventuelle densité volumique de force extérieure (pesanteur). On la négligera ici :
+où $\mu\vec{f}_{v}$ désigne l'éventuelle densité volumique de force extérieure (pesanteur). On la négligera ici :
 le gaz est confiné dans une enceinte horizontale et les effets de pesanteur sont sans rapport avec la
 propagation acoustique.
 Équation locale de conservation de la masse :
@@ -1170,7 +1202,9 @@ propagation acoustique.
 $\frac{\partial\mu}{\partial t} +$ div $(\mu\vec{v}) = 0$
 
 $\square$
-« le **C** c **o** as **m** le **m** p **e** l **n** u **t** s **a** g **i** é **r** n **e** é **d** ra **u** l » **c**. **o** E **rr** r **e** re **c** u **te** r **u** c **r** la**.** ssLiqeuteer:méecrciorenvdeicvt $($ i $\vec{v}$ f$)(\vec{v}=\cdot0-$ g$-$ rda $\rightarrow$ adn$)\vec{v}$ s ld'éoqituafitgiounredre: cl'oénnsoenrvcaétdioenmdaendlae
+$--\rightarrow$
+**Commentaire du correcteur.** Le terme convectif $(\vec{v} \cdot$ grad$)\vec{v}$ doit figurer : l'énoncé demande
+« le cas le plus général ». Erreur classique : écrire div $(\vec{v}) = 0$ dans l'équation de conservation de la
 
 masse, ce qui suppose l'écoulement incompressible — hypothèse rigoureusement incompatible avec
 la propagation du son, qui n'existe que par la compressibilité du fluide.
@@ -1182,8 +1216,9 @@ que les termes du premier ordre dans chaque équation. Un produit de deux grande
 d'ordre 2 et se néglige.
 **Rédaction.** On pose $\mu = \mu_{0} + \mu_{1}$, $p = p_{0} + p_{1}$, $\vec{v} = \vec{v}_{1}$, avec $\mu_{1} \ll \mu_{0}$, $p_{1} \ll p_{0}$, et $\mu_{0}$, $p_{0}$
 uniformes et constants.
-Euler. Le terme convectif $(\vec{v}_{1} \cdot -$ g$-$ ra $\rightarrow$ d$)-\vec{v}-_{1}\rightarrow$ est d'o$-$ r$-$ d $\rightarrow$ re 2 : on le néglige. De plus $\mu\partial\vec{v}_{1}/\partial t =$
-
+$--\rightarrow$
+Euler. Le terme convectif $(\vec{v}_{1} \cdot$ grad$)\vec{v}_{1}$ est d'ordre 2 : on le néglige. De plus $\mu\partial\vec{v}_{1}/\partial t =$
+$--\rightarrow --\rightarrow$
 $(\mu_{0} + \mu_{1})\partial\vec{v}_{1}/\partial t = \mu_{0} \partial\vec{v}_{1}/\partial t + O(2)$. Et grad $p =$ grad $p_{1}$ puisque $p_{0}$ est uniforme. En géométrie
 unidimensionnelle ( $\vec{v}_{1} = v_{1}(x,t)\vec{u}_{x}$) :
 
@@ -1198,7 +1233,10 @@ Compressibilité isentropique. L'écoulement est isentropique (ni viscosité ni 
 thermique) : chaque particule de fluide évolue sur une isentropique, le long de laquelle $\mu$ est fonction
 de la seule pression $P$. Un développement à l'ordre 1 autour de l'état de repos donne
 
-$\mu_{1} = \bigl(\frac{\partial\mu}{\partial P}\bigr)_{S,0} p_{1} = \mu_{0} \chi_{S} p_{1},$
+$\bigl( \bigr)$
+$\mu_{1} = \frac{\partial\mu}{\partial P} p_{1} = \mu_{0} \chi_{S} p_{1},$
+
+$S,0$
 
 en reconnaissant la définition $\chi_{S} = \frac{1}{\mu} (\partial\mu/\partial P)_{S}$ évaluée en $(\mu_{0},p_{0})$ :
 
@@ -1208,10 +1246,12 @@ Les trois relations (1), (2), (3) forment un système fermé de trois équations
 $\mu_{1}$, $v_{1}$. $\square$
 
 **Commentaire du correcteur.** Chaque terme négligé doit être nommé et son ordre justifié :
-«po $($ i $\vec{v}n_{1}$ t $\cdot$:$-$ g$-\mu$ ra $\rightarrow$ de$)\vec{v}t_{1}p$ esstodn'tosrdurpepo2s»ésnuencifooûrtmeeqsue—sicx'emstotcsetettech'eysptoetxhaècsete,metenetllecesequulie,esqtuéivpaelrumé eicti.d'Aécurtirree
-
-$0 0$
-$-$ gd$-$ r'éa $\rightarrow$ tda $p$ t l $=$ iné$-$ ga$-$ rra $\rightarrow$ isdé $pe_{1}$, p;aesnunperéésqenucaetiodne dpieffséarnetnetuierlleell:e ct'oemstbeelrleaiqt.uiEfenrfimnelalerseylasttèiomne.(3) est une relation
+$--\rightarrow$
+« $(\vec{v}_{1} \cdot$ grad$)\vec{v}_{1}$ est d'ordre 2 » ne coûte que six mots et c'est exactement ce qui est évalué ici. Autre
+point : $\mu_{0}$ et $p_{0}$ sont supposés uniformes — c'est cette hypothèse, et elle seule, qui permet d'écrire
+$--\rightarrow --\rightarrow$
+grad $p =$ grad $p_{1}$ ; en présence de pesanteur elle tomberait. Enfin la relation (3) est une relation
+d'état linéarisée, pas une équation différentielle : c'est elle qui ferme le système.
 
 **Question 34**
 
@@ -1258,9 +1298,9 @@ l'équation d'Euler linéarisée (1) :
 
 $\mu_{0} (i\omega)\bigl(iv_{1}(x)\bigr) = -p_{1}^{\prime}(x) \Leftarrow\Rightarrow p_{1}^{\prime}(x) = \mu_{0} \omega v_{1}(x).$ (4)
 
-$p$ L $\vert p_{1}$ a $(\vert x$,c$)$ oant $=$ tdeiit $\alpha$ niot $c$ n $o$ e $s$ n $v(k^{1}x(x0=\right)$, $=0$ et) $0$: $\vert\alpha$ é $\vert$ qeusitvapuatrddoénficniàtio $pn^{\prime 1}(0$ l'$)$ am $=$ p $0$ li,tusdoiet $p\beta_{a}k$ d $=$ e l $0$'o,ndd'oeùde $\beta$ s $=$ urp $0$ r(ecsasiron $k$ ($/=$ ma $0$ x).imIul mresdtee
-
-$1$
+La condition $v_{1}(0\right) = 0$ équivaut donc à $p_{1}^{\prime}(0) = 0$, soit $\beta k = 0$, d'où $\beta = 0$ (car $k /= 0$). Il reste
+$p_{1}(x) = \alpha cos(kx$ , et $\vert\alpha\vert$ est par définition l'amplitude $p_{a}$ de l'onde de surpression (maximum de
+$\vert p_{1}\vert$, atteint en $x = 0$) :
 $p_{1}(x) = p_{a} cos(kx)$
 $\square$
 
@@ -1382,8 +1422,8 @@ adiabatiquement un gaz l'échauffe.
 **Stratégie.** Identifier avec quoi la particule échange de la chaleur (la plaque, aux deux extrémités
 de son excursion) et d'où vient l'énergie mécanique (l'onde sonore).
 **Rédaction.** Les sources. La particule de fluide n'échange de chaleur avec la plaque que pendant
-l $x$ es d $+$ eu $x$ x éetta $x$ pes$-$ is $x$ ob.arLeess $[2$ «$]$ s $\rightarrow$ ou $[$ r $3$ c$]$ eset» $[4$ s$]$ on $\rightarrow$ t d $[1$ o$]$ n, cc'desetu-xà-pdoirretiaounxs ddeeulax pexlatqruéme,itdéosndtelasotnemexpcéurarstiuorne,eesnt
-**m** $a$ **m** $a$
+les deux étapes isobares $[2] \rightarrow [3]$ et $[4] \rightarrow [1]$, c'est-à-dire aux deux extrémités de son excursion, en
+$x_{m} + x_{a}$ et $x_{m} - x_{a}$. Les « sources » sont donc deux portions de la plaque, dont la température est
 maintenue stationnaire par un dispositif extérieur :
 • la **source chaude** est la plaque en $x = x_{m} + x_{a}$, à la température $T_{m}(1 + \epsilon_{T})$, puisque $T_{m}^{\prime} > 0$ :
 la température de la plaque croît avec $x$ ;
@@ -1394,8 +1434,9 @@ Les deux sources sont donc distantes de $2x_{a}$ seulement : chaque particule ne
 que sur une distance microscopique, mais toutes les particules alignées le long de la plaque se relaient,
 ce qui produit un flux thermique macroscopique de l'extrémité froide vers l'extrémité chaude de la
 plaque.
-dpéutiesLnd'toéertsieganiddniealabdaputaiqtrrutaiecvsuapliela.rcolL'noesnsidddeéersuéoexn.oaLrueetr:tercsa'veéasttialplneeeflst,uri $[$ de $1$ çe$]$ uv $\rightarrow$ opias $[$ ri $2$ n$]$ laqeutpia, $[$ r $3$ pt$]$ aicr $\rightarrow$ ullees $[4$ af$]$ ou,rcsceoosnudtrseddpe'rsuenscsoicmoynpc,lreceospsmrioopvnrisiemneett
-
+L'origine du travail. Les deux autres étapes, $[1] \rightarrow [2]$ et $[3] \rightarrow [4]$, sont des compressions et
+détentes adiabatiques par l'onde sonore : c'est le fluide voisin qui, par les forces de pression, comprime
+puis détend la particule considérée. Le travail net reçu par la particule au cours d'un cycle provient
 donc de l' **onde acoustique** elle-même, entretenue par un transducteur extérieur (haut-parleur,
 membrane piézoélectrique) qui joue le rôle du compresseur d'un réfrigérateur classique. C'est l'onde
 sonore qui « paie » le transfert de chaleur du froid vers le chaud, comme l'exige le second principe.
@@ -1432,7 +1473,8 @@ qui viole le second principe.
 **Question 40**
 
 **Stratégie.** On place les quatre points dans le plan $(v,p)$ en calculant les volumes massiques par la
-leoti $3$ d $\rightarrow$ es g $4$ a,zhoprairzfoanittsal $v$ es $=$ (i $r$ so $T$ b$/$ a $p$ redsé)vpeloouprp $2$ ée $\rightarrow$ au $3$ perte $4$ m $\rightarrow$ ier $1$ o.rdre, puis on relie : adiabatiques pour $1 \rightarrow 2$
+loi des gaz parfaits $v = rT/p$ développée au premier ordre, puis on relie : adiabatiques pour $1 \rightarrow 2$
+et $3 \rightarrow 4$, horizontales (isobares) pour $2 \rightarrow 3$ et $4 \rightarrow 1$.
 
 **Rédaction.** Pour un gaz parfait de constante massique $r$, $v = rT/p$. En posant $v_{0} = rT_{m}/p_{m}$
 et en développant au premier ordre :
@@ -1445,9 +1487,9 @@ Comme $\epsilon_{p}^{\prime} = \frac{\gamma-1}{\gamma}\epsilon_{p} < \epsilon_{p
 
 $v_{1} - v_{2} = v_{4} - v_{3} = \frac{2\epsilon_{p}}{\gamma} v_{0} > 0$ (compression sur les adiabatiques)$,$
 
-$v_{1} - v_{4} = v_{2} - v_{3} = 2\bigl(\epsilon_{p}^{\prime} - \epsilon_{T}\bigr)v_{0} > 0$ ( $d_{\prime}$ ilatation sur les isobares)$,$
+$v_{1} - v_{4} = v_{2} - v_{3} = 2\bigl(\epsilon_{p}^{\prime} - \epsilon_{T}\bigr)v_{0} > 0$ (dilatation sur les isobares)$,$
 
-la dernière inégalité résultant de la condition frigorifique $\epsilon_{p} > \epsilon_{T}$ (Q41). Le cycle est donc parcouru
+la dernière inégalité résultant de la condition frigorifique $\epsilon_{p}^{\prime} > \epsilon_{T}$ (Q41). Le cycle est donc parcouru
 dans le **sens trigonométrique** (anti-horaire) dans le diagramme de Clapeyron, ce qui est la
 signature d'un cycle récepteur : l'aire enclose vaut $-\oint pdv = w_{cycle} > 0$, cohérent avec Q42.
 $\square$
@@ -1467,8 +1509,8 @@ sens trigonométrique $\Rightarrow$ cycle récepteur
 $v$ (volume massique)
 
 Figure 13: Cycle frigorifique de la particule de fluide en diagramme de Clapeyron (échelles
-trreèfrsoiddiilsasteémesen:t liessobéacraertasusocnotntdaecst idnefinliamepnlatqpueetictsh)a.ud $1$ e, $\rightarrow3 2\rightarrow$ co $4$ mdpéretessnitoen aaddiiaabbaattiiqquuee,, $42 \rightarrow\rightarrow 31$
-
+très dilatées : les écarts sont des infiniment petits). $1 \rightarrow 2$ compression adiabatique, $2 \rightarrow 3$
+refroidissement isobare au contact de la plaque chaude, $3 \rightarrow 4$ détente adiabatique, $4 \rightarrow 1$
 échauffement isobare au contact de la plaque froide. L'aire du cycle vaut $w_{cycle} > 0$.
 
 **Commentaire du correcteur.** Le sens de parcours est la seule chose vraiment discriminante
@@ -1484,12 +1526,10 @@ est à échelle dilatée, sans quoi le tracé est trompeur.
 ces deux exigences en inégalités sur les températures aux étapes isobares, puis on remplace par les
 expressions du tableau.
 **Rédaction.** Traduction des exigences.
-• tÉetmappeér $[$ a $2$ t$]$ u $\rightarrow$ re d $[3$ o$]$ i,tabuaicsosenrta:ct $T$ de $<$ la $T$ p.laque chaude : la particule doit céder de la chaleur, donc sa
-
-$3 2$
-• tÉetmappeér $[$ a $4$ t$]$ u $\rightarrow$ re $[$ d $1$ o$]$,itamuocnotnetrac:t $T$ de $>$ la $T$ pl.aque froide : la particule doit recevoir de la chaleur, donc sa
-
-$1 4$
+• Étape $[2] \rightarrow [3]$, au contact de la plaque chaude : la particule doit céder de la chaleur, donc sa
+température doit baisser : $T_{3} < T_{2}$.
+• Étape $[4] \rightarrow [1]$, au contact de la plaque froide : la particule doit recevoir de la chaleur, donc sa
+température doit monter : $T_{1} > T_{4}$.
 Calcul. D'après le tableau de l'énoncé,
 
 $T_{2} - T_{3} = T_{m}\bigl[\bigl(1 - \epsilon_{T} + 2\epsilon_{p}^{\prime} - 2\epsilon_{p}^{\prime}\epsilon_{T} + 2\epsilon_{p}^{\prime2}\bigr) - (1 + \epsilon_{T})\bigr] = 2T_{m} \bigl(\epsilon_{p}^{\prime} - \epsilon_{T}\bigr)\bigl(1 + \epsilon_{p}^{\prime}\bigr),$
@@ -1531,8 +1571,8 @@ cycle entier.
 
 $q_{12} = 0, q_{34} = 0$
 
-L $dh$ es $=$ éta $c$ pe $d$ s $T[$, $2]$ et $\rightarrow$ le $[3$ p$]$ reemt $[$ i $4$ er$] \rightarrow$ prin $[1$ c$]$ ipseonetnissoybstaèrmese. fPeromuré usnougsafzorpmarefaeint,thl'aelnptihqualepideomnnaess $\delta$ iq $q$ ue $=$ vé $d$ r $h$ ifiàe
-$p$
+Les étapes $[2] \rightarrow [3]$ et $[4] \rightarrow [1]$ sont isobares. Pour un gaz parfait, l'enthalpie massique vérifie
+$dh = c_{p} dT$, et le premier principe en système fermé sous forme enthalpique donne $\delta q = dh$ à
 pression constante. Donc
 
 $q_{23} = c_{p} (T_{3} - T_{2}), q_{41} = c_{p} (T_{1} - T_{4})$
@@ -1581,7 +1621,10 @@ $w_{cycle} w_{cycle}$
 
 Avec les expressions de Q42,
 
-$e = \frac{2c_{p}T_{m} \epsilon_{p} - \epsilon_{T} 1 - \epsilon_{p}}{4c T \epsilon^{\prime} \bigl(\epsilon^{\prime} - \epsilon \bigr)}_{p}\bigl(_{m}^{\prime} p p\bigr)\bigl( T \prime \bigr) = \frac{1 - \epsilon_{p}}{2\epsilon^{\prime}}_{p}^{\prime} =\Rightarrow e \simeq \frac{1}{2\epsilon^{\prime}}_{p}$
+$\bigl( \prime \bigr)\bigl( \prime \bigr) \prime$
+$e = \frac{2c_{p}T_{m} \epsilon_{p} - \epsilon_{T} 1 - \epsilon_{p}}{4c T \epsilon^{\prime} \bigl(\epsilon^{\prime} - \epsilon \bigr)} = \frac{1 - \epsilon_{p}}{2\epsilon^{\prime}} =\Rightarrow e \simeq \frac{1}{2\epsilon^{\prime}}$
+
+$p$ m $p p T p p$
 
 (la simplification par $\epsilon_{p}^{\prime} - \epsilon_{T}$ est licite car cette quantité est strictement positive d'après Q41).
 
@@ -1593,8 +1636,10 @@ $e_{C} = \frac{T_{m} (1 - \epsilon_{T})}{T_{m} (1 + \epsilon_{T}) - T_{m} (1 - \
 
 Cohérence avec le second principe. Le rapport des deux efficacités vaut
 
-$\frac{e}{e_{C}} = \frac{\epsilon_{T} 1 - \epsilon_{p}}{\epsilon^{\prime} (1 - \epsilon_{T})}_{p}\bigl( \prime \bigr) \simeq \frac{\epsilon_{T}}{\epsilon^{\prime}}_{p} < 1$
+$\bigl( \prime \bigr)$
+$\frac{e}{e_{C}} = \frac{\epsilon_{T} 1 - \epsilon_{p}}{\epsilon^{\prime} (1 - \epsilon_{T})} \simeq \frac{\epsilon_{T}}{\epsilon^{\prime}} < 1$
 
+$p p$
 puisque $\epsilon_{T} < \epsilon_{p}^{\prime}$ (Q41). L'inégalité $e < e_{C}$ est donc équivalente à la condition de fonctionnement
 frigorifique : la machine ne peut fonctionner qu'en restant sous l'efficacité de Carnot, et elle s'en
 approche d'autant plus que le gradient de la plaque se rapproche du gradient critique — au prix,
@@ -1607,9 +1652,9 @@ faire travailler un très grand nombre de particules en relais. $\square$
 **Commentaire du correcteur.** Trois attendus. D'abord définir l'efficacité avant de la calculer
 : l'énoncé le demande explicitement, et une efficacité de réfrigérateur n'est pas un rendement (elle
 peut dépasser $1$). Ensuite ne pas se tromper de chaleur au numérateur : c'est $q_{41}$, la chaleur prise
-saaouuuxrfrcpoeoisdinà,tpfsaai2sree $\vert q$ t $fi^{2}g^{3}$ 4u $\vert$,r(qeqruuidi andneosnsCnoneartranpiotatsl'sedoffinestcacsceoilutléerscded'sue.nleLaeppolcamoqnupteer,ôàl $Te_{m}$ cfih $(1$ naal $\pm$ elu $\epsilon er_{T}$) $<$.$)$,Ee $e$ tnfindnoo,niltceesêltltereesmdfpaeiétlraa:tpuialrreftseicrdumelees
-
-**C**
+au froid, pas $\vert q_{23}\vert$ (qui donnerait l'efficacité d'une pompe à chaleur). Enfin, les températures des
+sources à faire figurer dans Carnot sont celles de la plaque, $T_{m}(1 \pm \epsilon_{T})$, et non celles de la particule
+aux points 2 et 4, qui ne sont pas des sources. Le contrôle final $e < e_{C}$ doit être fait : il ferme
 le problème en montrant que la condition mécanique de Q41 et le second principe disent la même
 chose.
 

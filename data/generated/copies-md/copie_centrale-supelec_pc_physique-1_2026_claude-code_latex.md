@@ -31,8 +31,9 @@ laquelle sans rien perdre.
 • **Les questions à numéro souligné** — Q18, Q22 et Q50 — demandent de l'initiative : l'énoncé
 annonce explicitement qu'elles sont valorisées et que le temps qu'elles coûtent est pris en compte.
 Ce sont les seules qui ne se traitent pas « en suivant ».
-• mm **Pa** aa **r** isss **t** e **i** c **e**/hcah **A** qaul:eeulerm)ba;liolllceosnQr1eé–sstuQlc9taoetussrtt(.4u)nL,ee(c5bh),laoî(cn8e)Qsé1et0rar–néQte1d(8oFniecnsktés $\rightarrow$ l,eucAnœeRueQrrSrpehu $\rightarrow$ yrsnibqeiulasenedpdureopmpraoagbseslèepm $\rightarrow$ aes :(locooinuepnplae $d$ g $u^{2}$ et)
-
+• **Partie A** : le bloc Q1–Q9 est une chaîne serrée (Fick $\rightarrow$ ARQS $\rightarrow$ bilan de masse $\rightarrow$ loi en $d^{2}$)
+mais chaque maillon est court. Le bloc Q10–Q18 est le cœur physique du problème (couplage
+masse/chaleur) ; les résultats (4), (5), (8) étant donnés, une erreur ne se propage pas : on peut
 repartir de l'énoncé à chaque question.
 • **Partie B** : Q23–Q29 est un chapelet de justifications d'ordre de grandeur qui conduisent toutes à
 la même équation simplifiée (12), elle aussi donnée. Q30–Q36 est en revanche une véritable chaîne
@@ -82,7 +83,8 @@ par toute rotation autour de $O$.
 Par conséquent le champ scalaire $c$ est invariant par ces rotations : en coordonnées sphériques
 $(r,\theta,\varphi)$ de centre $O$, $c(\vec{r},t) = c(r,t)$. La loi de Fick (question suivante) donne alors
 
-$\vec{\jmath}_{m} = -D -$ g$-$ ra $\rightarrow$ d $c = -D \frac{\partial c}{\partial r} \vec{e}_{r},$
+$--\rightarrow$
+$\vec{\jmath}_{m} = -D$ grad $c = -D \frac{\partial c}{\partial r} \vec{e}_{r},$
 
 en utilisant le gradient sphérique du formulaire : le vecteur densité de courant est radial et de norme
 ne dépendant que de $r$ et $t$ — le flux diffusif est bien à symétrie sphérique. $\square$
@@ -181,7 +183,7 @@ centrée en $O$ est le même. On l'utilise comme constante d'intégration : c'es
 résoudre $\Delta c = 0$.
 **Rédaction.** Soit $\phi_{m}$ le flux de masse d'eau sortant à travers la sphère de rayon $r > r_{g}$ :
 
-$\phi_{m} = \int\int \vec{\jmath}_{m} \cdot dS\vec = 4\pi r^{2} j_{m}(r) = -4\pi r^{2}D \frac{dc}{dr}.$
+$\phi_{m} = \int\int \vec{\jmath}_{m} \cdot d\vec{S} = 4\pi r^{2} j_{m}(r) = -4\pi r^{2}D \frac{dc}{dr}.$
 
 $\vec{\jmath}_{m}$ étant à flux conservatif (admis par l'énoncé, en l'absence de création ou de disparition de molécules
 d'eau entre $r_{g}$ et l'infini), $\phi_{m}$ ne dépend pas de $r$. On sépare les variables :
@@ -201,7 +203,7 @@ ce qui est bien la relation (2). Le flux est positif : la goutte perd effectivem
 **Commentaire du correcteur.** Le résultat est remarquable : le flux varie comme $r_{g}$ et non comme
 $r_{g}^{2}$, alors que la surface d'échange varie comme $r_{g}^{2}$ — c'est le gradient de concentration à la surface,
 en $1/r_{g}$, qui compense. Cette non-évidence est le point que la question teste. Attention aussi à
-l'orientation : $\phi_{m}$ est sortant, donc $\vec{\jmath}_{m} \cdot dS\vec$ avec $dS\vec = dS \vec{e}_{r}$ ; un signe inversé ici donne une goutte
+l'orientation : $\phi_{m}$ est sortant, donc $\vec{\jmath}_{m} \cdot d\vec{S}$ avec $d\vec{S} = dS \vec{e}_{r}$ ; un signe inversé ici donne une goutte
 qui grossit.
 
 **Question 7**
@@ -234,7 +236,7 @@ parcours moyen).
 
 **Question 8**
 
-**Stratégie.** Le membre de gauche est une dérivée exacte : $r_{g}r\dot_{g} = \frac{1}{2} d(r_{g}^{2})/dt$. C'est $r_{g}^{2}$, et non $r_{g}$,
+**Stratégie.** Le membre de gauche est une dérivée exacte : $r_{g}\dot{r}_{g} = \frac{1}{2} d(r_{g}^{2})/dt$. C'est $r_{g}^{2}$, et non $r_{g}$,
 qui est affine en $t$.
 $2$
 **Rédaction.** Posons $\kappa = \frac{M_{eau}Dp_{sat}(T)}{\mu_{eau}RT}(1 - \mathcal{R}_{H}) > 0$. L'équation (3) s'écrit $\frac{1}{2} \frac{d(r_{g})}{dt} = -\kappa$, d'où,
@@ -265,7 +267,8 @@ tangente verticale en $t = t_{0}$ : la fin de vie de la goutte est brutale.
 
 **Commentaire du correcteur.** L'erreur à éviter est de traiter (3) comme une équation linéaire du
 premier ordre et d'annoncer une décroissance exponentielle : ce n'est pas le cas, la disparition se fait
-qenu'toenmapscofimnpi.riMs leantsitornuncteurrleadteanlagesnotleutvioernti—caleetesnig $tn_{0}$ a(leviltaeslsime idt'eévdaupomroatdièolne c $\vert d$ o $rn_{g}$ t$/$ in $d$ u $t\vert$. $\rightarrow \infty$) montre
+en temps fini. Mentionner la tangente verticale en $t_{0}$ (vitesse d'évaporation $\vert dr_{g}/dt\vert \rightarrow \infty$) montre
+qu'on a compris la structure de la solution — et signale la limite du modèle continu.
 
 **Question 9**
 
@@ -345,9 +348,10 @@ détecte en revenant ici.
 **Question 12**
 
 **Stratégie.** La diffusion thermique dans l'air, en régime quasi-stationnaire et à symétrie sphérique,
-e $\phi$ st f $\rightarrow$ orm $\phi$ el.lement identique à la diffusion de matière de Q6 : on transpose, avec $c \rightarrow T$, $D \rightarrow \lambda_{air}$ et
-$m$ **th**
-s **R** ta **é** t **d** io **a** n **c** n **ti** a **o** ir **n** e**.**;Denanls'alb'asiern,clee dtreansosuferrcte,eslte pfluurxemtheenrtmdiqiffuuesiefst(locoindseerFvoautriife.rL $\vec{\jmath_{t}}e^{h}$ ca $=$ lc$-$ ul $\lambda d^{ai}e^{r}-$ gQ$-$ ra $\rightarrow$ 6ds $T$ e)treatnqsupaossie-
+est formellement identique à la diffusion de matière de Q6 : on transpose, avec $c \rightarrow T$, $D \rightarrow \lambda_{air}$ et
+$\phi_{m} \rightarrow \phi_{th}$.
+$--\rightarrow$
+**Rédaction.** Dans l'air, le transfert est purement diffusif (loi de Fourier $\vec{\jmath_{t}}_{h} = -\lambda_{air}$ grad $T$) et quasistationnaire ; en l'absence de source, le flux thermique est conservatif. Le calcul de Q6 se transpose
 
 mot pour mot : $T(r) = T_{\infty} + (T_{g} - T_{\infty})\frac{r_{g}}{r}$ et le flux thermique reçu par la goutte (donc entrant,
 
@@ -378,19 +382,23 @@ $\phi_{th,d} = \Delta h_{vap} \phi_{m}.$
 
 Avec Q12 et l'expression (4) fournie :
 
-$4\pi\lambda_{air}r_{g} (T_{\infty} - T_{g}) = \Delta h_{vap} \times 4\pi r_{g} \frac{M_{eau}D}{R} \bigl[\frac{p_{sat}(T_{g})}{T_{g}} - \frac{p_{\infty}(T_{\infty})}{T_{\infty}}\bigr].$
+$\bigl[ \bigr]$
+$4\pi\lambda_{air}r_{g} (T_{\infty} - T_{g}) = \Delta h_{vap} \times 4\pi r_{g} \frac{M_{eau}D}{R} \frac{p_{sat}(T_{g})}{T_{g}} - \frac{p_{\infty}(T_{\infty})}{T_{\infty}} .$
 
 Le facteur $4\pi r_{g}$ se simplifie (le résultat ne dépend pas du rayon, point capital pour la suite) :
 
-$T_{\infty} - T_{g} = \frac{\Delta h_{vap}M_{eau}D}{\lambda_{air}R} \bigl[\frac{p_{sat}(T_{g})}{T_{g}} - \frac{p_{\infty}(T_{\infty})}{T_{\infty}}\bigr].$
+$\bigl[ \bigr]$
+$T_{\infty} - T_{g} = \frac{\Delta h_{vap}M_{eau}D}{\lambda_{air}R} \frac{p_{sat}(T_{g})}{T_{g}} - \frac{p_{\infty}(T_{\infty})}{T_{\infty}} .$
 
 On met enfin $\frac{p_{sat}(T_{\infty})}{T_{\infty}}$ en facteur dans le crochet :
 
-$[ \cdot\cdot\cdot ] = \frac{p_{sat}(T_{\infty})}{T_{\infty}} \bigl[\frac{p_{sat}(T_{g})}{T_{g}} \cdot \frac{T_{\infty}}{p_{sat}(T_{\infty})} - \frac{p_{\infty}(T_{\infty})}{p_{sat}(T_{\infty})}\bigr],$
+$\bigl[ \bigr]$
+$[ \cdot\cdot\cdot ] = \frac{p_{sat}(T_{\infty})}{T_{\infty}} \frac{p_{sat}(T_{g})}{T_{g}} \cdot \frac{T_{\infty}}{p_{sat}(T_{\infty})} - \frac{p_{\infty}(T_{\infty})}{p_{sat}(T_{\infty})} ,$
 
 et en reconnaissant $\mathcal{R}_{H} = p_{\infty}(T_{\infty})/p_{sat}(T_{\infty})$ :
 
-$T_{\infty} - T_{g} = \frac{\Delta h_{vap}M_{eau}Dp_{sat}(T_{\infty})}{\lambda_{air}RT_{\infty}} \bigl[\frac{p_{sat}(T_{g})}{T_{g}} \frac{T_{\infty}}{p_{sat}(T_{\infty})} - \mathcal{R}_{H}\bigr]$
+$\bigl[ \bigr]$
+$T_{\infty} - T_{g} = \frac{\Delta h_{vap}M_{eau}Dp_{sat}(T_{\infty})}{\lambda_{air}RT_{\infty}} \frac{p_{sat}(T_{g})}{T_{g}} \frac{T_{\infty}}{p_{sat}(T_{\infty})} - \mathcal{R}_{H}$
 
 C'est la relation (5). $\square$
 
@@ -427,7 +435,8 @@ $C_{1} = \frac{\Delta h_{vap} DM_{eau} p_{sat}(T_{\infty})}{\lambda_{air}RT_{\in
 
 la relation (5) s'écrit, avec $x = T_{g}$ :
 
-$T_{\infty} - x = C_{1} \bigl[\frac{T_{\infty}}{x} exp\bigl(C_{2}\Bigl(\frac{1}{T_{\infty}} - \frac{1}{x}\Bigr)\bigr) - \mathcal{R}_{H}\bigr].$
+$\bigl[ \bigl( \Bigl( \Bigr)\bigr) \bigr]$
+$T_{\infty} - x = C_{1} \frac{T_{\infty}}{x} exp C_{2} \frac{1}{T_{\infty}} - \frac{1}{x} - \mathcal{R}_{H} .$
 
 On pose donc
 
@@ -470,7 +479,8 @@ En écrivant (7) en $T = T_{fus}$ :
 
 $\frac{c_{sat}(T_{fus})}{c_{sat}(T_{\infty})} = \frac{p_{sat}(T_{fus})}{p_{sat}(T_{\infty})} \cdot \frac{T_{\infty}}{T_{fus}} = 1 - \alpha(T_{\infty} - T_{fus}),$
 
-d'où $\bigl[ \bigr]$
+d'où
+$\bigl[ \bigr]$
 $\alpha = \frac{1}{T_{\infty} - T_{fus}} 1 - \frac{p_{sat}(T_{fus})}{p_{sat}(T_{\infty})} \cdot \frac{T_{\infty}}{T_{fus}}$
 
 Application numérique. $\frac{6,1 \times 10^{2}}{2,3 \times 10^{3}} = 0,265$ et $\frac{293,15}{273,15} = 1,073$, donc le crochet vaut $1-0,265\times1,073 =$
@@ -492,7 +502,8 @@ devient alors linéaire en $\Delta T = T_{\infty} - T_{g}$, et l'équation impli
 
 **Rédaction.** Le flux de masse (4) s'écrit exactement, avec $c = M_{eau}p/(RT)$ :
 
-$\phi_{m} = 4\pi r_{g} \frac{M_{eau}D}{R} \bigl[\frac{p_{sat}(T_{g})}{T_{g}} - \frac{p_{\infty}(T_{\infty})}{T_{\infty}}\bigr] = 4\pi r_{g}D \bigl[c_{sat}(T_{g}) - c_{\infty}\bigr].$
+$\bigl[ \bigr]$
+$\phi_{m} = 4\pi r_{g} \frac{M_{eau}D}{R} \frac{p_{sat}(T_{g})}{T_{g}} - \frac{p_{\infty}(T_{\infty})}{T_{\infty}} = 4\pi r_{g}D \bigl[c_{sat}(T_{g}) - c_{\infty}\bigr].$
 
 Le bilan d'énergie de Q13, $\phi_{th,d} = \Delta h_{vap}\phi_{m}$, devient donc, après simplification par $4\pi r_{g}$ :
 
@@ -502,7 +513,8 @@ Or (7) donne $c_{sat}(T_{g}) = c_{sat}(T_{\infty})[1 - \alpha\Delta T]$, et Q4 d
 
 $K \equiv \frac{\Delta h_{vap} Dc_{sat}(T_{\infty})}{\lambda_{air}} = \frac{\Delta h_{vap} DM_{eau} p_{sat}(T_{\infty})}{\lambda_{air} RT_{\infty}} ($ homogène à une température$),$
 
-il vient $\Delta T = K\bigl[1 - \alpha\Delta T - \mathcal{R}_{H}\bigr] \Leftarrow\Rightarrow \Delta T (1 + K\alpha) = K (1 - \mathcal{R}_{H}),$
+il vient
+$\Delta T = K\bigl[1 - \alpha\Delta T - \mathcal{R}_{H}\bigr] \Leftarrow\Rightarrow \Delta T (1 + K\alpha) = K (1 - \mathcal{R}_{H}),$
 
 soit exactement la relation (8) :
 
@@ -510,8 +522,8 @@ $T_{\infty} - T_{g} = \frac{K}{1 + K\alpha} (1 - \mathcal{R}_{H}), K = \frac{\De
 
 $\square$
 
-**C** l'é **o** n **m** on **m** cé **en** so **t** u **a** ffl **ir** e **e** e **d** n **u** é **c** c **o** ri **r** v **r** a **e** n **c** t **t** l **e** e **u** m **r.** oLdèaleclé(7e)stsuler c $c$ hang: esmanenstludie, voanrigaabrledepruensesioénqu $\rightarrow$ aticoonncternantrsacteinodna,nqtuee.
-sat
+**Commentaire du correcteur.** La clé est le changement de variable pression $\rightarrow$ concentration, que
+l'énoncé souffle en écrivant le modèle (7) sur $c_{sat}$ : sans lui, on garde une équation transcendante.
 Deux vérifications à faire figurer : $K$ est bien homogène à une température (c'est la constante $C_{1}$
 du programme de Q14, soit $K \simeq 38$ K), et la formule redonne $\Delta T = 0$ pour $\mathcal{R}_{H} = 1$ (atmosphère
 saturée : pas d'évaporation, donc pas de refroidissement) — contrôle de cohérence gratuit.
@@ -551,7 +563,8 @@ l'évaporation, $c_{sat}(T_{\infty}) - c_{\infty}$ devenant $c_{sat}(T_{g}) - c_
 survit, ce qui tient au fait que $\Delta T$ ne dépend pas de $r_{g}$.
 **Rédaction.** Reprenons Q7 avec le flux corrigé (4) :
 
-$\mu_{eau} 4\pi r_{g}^{2} \frac{dr_{g}}{dt} = -4\pi r_{g}D\bigl[c_{sat}(T_{g}) - c_{\infty}\bigr] =\Rightarrow r_{g} \frac{dr_{g}}{dt} = -\mu D_{eau}\bigl[c_{sat}(T_{g}) - c_{\infty}\bigr].$
+$\mu_{eau} 4\pi r_{g}^{2} \frac{dr_{g}}{dt} = -4\pi r_{g}D\bigl[c_{sat}(T_{g}) - c_{\infty}\bigr] =\Rightarrow r_{g} \frac{dr_{g}}{dt} = - D \bigl[c_{sat}(T_{g}) - c_{\infty}\bigr].$
+$\mu_{eau}$
 
 D'après Q13, l'écart $\Delta T = T_{\infty} - T_{g}$ est **indépendant de** $r_{g}$ : le second membre est donc encore
 une constante, et toute l'analyse de Q8 reste valable. Le nouveau temps d'évaporation s'obtient en
@@ -573,8 +586,8 @@ une bonne approximation : négliger le couplage thermique fait une erreur d'un f
 de vie.
 
 **Remarque.** Contrôle indépendant : en utilisant non plus le modèle affine mais la valeur exacte
-$eTx_{g}p\bigl[=C2(717/,7T$ K$-$ de $1/$ Q $T$ 14$)\bigr]$ e $\times$ t l $T$ a r$/$ el $T$ ati $=$ on $0$ d$,3$ e $9$ C $5$,ladu'soiùus $t-_{\prime}$ Cl $=$ ap $t$ ey$/$ r $0$ o$,$ n $39$ ( $5$ 6) $=$, l $3$ e$,1$ ra $\times$ pp $1$ o $0r_{3}$ t sd.esLecsondceeunxtreasttioimnsatviaounts
-$2 \infty g \infty g 0 0$
+$T_{g} = 277,7$ K de Q14 et la relation de Clausius-Clapeyron (6), le rapport des concentrations vaut
+$exp\bigl[C_{2}(1/T_{\infty} - 1/T_{g})\bigr] \times T_{\infty}/T_{g} = 0,395$, d'où $t_{0}^{\prime} = t_{0}/0,395 = 3,1 \times 10^{3}$ s. Les deux estimations
 diffèrent de $7\%$ : la conclusion (un facteur compris entre $2,3$ et $2,5$ sur la durée de vie) est robuste.
 
 $\square$
@@ -691,7 +704,8 @@ $f_{h} \phi_{th,d} = \Delta h_{vap} f_{ev} \phi_{m}.$
 Comme $f_{ev} = f_{h}$ (hypothèse de l'énoncé), les coefficients de ventilation se simplifient et l'on retrouve
 le même bilan qu'en Q13 :
 
-$4\pi\lambda_{air}r_{g}(T_{\infty} - T_{g}) = \Delta h_{vap} 4\pi r_{g} \frac{M_{eau}D}{R} \bigl[\frac{p_{sat}(T_{g})}{T_{g}} - \frac{p_{\infty}(T_{\infty})}{T_{\infty}}\bigr].$
+$\bigl[ \bigr]$
+$4\pi\lambda_{air}r_{g}(T_{\infty} - T_{g}) = \Delta h_{vap} 4\pi r_{g} \frac{M_{eau}D}{R} \frac{p_{sat}(T_{g})}{T_{g}} - \frac{p_{\infty}(T_{\infty})}{T_{\infty}} .$
 
 Linéarisation. Les deux températures ne diffèrent que de uelques kelvins devant $\sim 290$ K ( $\Delta T/T \simeq$
 $-_{2} \frac{q}{T}$
@@ -733,7 +747,7 @@ l'existence même d'un coefficient psychrométrique tabulé. L'introduction de ,
 doit être justifiée (petitesse de $\Delta T/T$) et non posée sans commentaire.
 
 L'évaporation refroidit la mèche : $\Delta T = T_{sec} - T_{hum}$ mesure la sécheresse de l'air
-$U\vec$
+$\vec{U}$
 
 coton humide
 
@@ -748,11 +762,12 @@ le coefficient $\mathcal{A}$, donne l'humidité relative.
 
 **Question 23**
 
-**Stratégie.** Question de cours : nommer chaque terme de l'équation fournie en annexe et, pour $f\vec_{vol}$,
+**Stratégie.** Question de cours : nommer chaque terme de l'équation fournie en annexe et, pour $\vec{f}_{vol}$,
 énumérer les forces volumiques dans le référentiel non galiléen lié au plateau (programme PC §4.2).
 **Rédaction.** L'équation de Navier-Stokes rappelée en annexe s'écrit
 
-$\mu\frac{\partial\vec v}{\partial t} +\mu\{ (\vec{v} \cdot\}-$ g $\{-$ ra $\rightarrow$ d$)\vec{v}\} = f\vec_{vol} -\{ -$ g $\}-$ ra $\{\rightarrow$ d $p\}+\eta\{\}\Delta\{\vec{v}\}.$
+$--\rightarrow --\rightarrow$
+$\mu\frac{\partial\vec v}{\partial t} +\mu\{ (\vec{v} \cdot\}$ g $\{$ rad$)\vec{v}\} = \vec{f}_{vol} -\{$ g $\}$ ra $\{$ d $p\}+\eta\{\}\Delta\{\vec{v}\}.$
 
 $\{_{(}\}_{1}\{_{)}\}$ (2) (3) (4)
 
@@ -766,16 +781,18 @@ dynamique $\eta$ ; c'est le terme dissipatif.
 Forces volumiques dans le référentiel tournant. Le référentiel $\mathcal{R}^{\prime}$ lié au plateau tourne à $\vec{\omega} = \omega\vec{e}_{z}$
 constante par rapport au référentiel du laboratoire supposé galiléen ; il est donc non galiléen, et
 
-$f\vec_{vol} = \mu\vec{g} + \mu\omega^{2}r\vec{e}_{r} -2\mu\vec{\omega} \wedge \vec{v}$
-$p_{e}\{_{sa}\}_{n}\{_{t}\}_{eur} i_{nertie} d_{'entr}\{_{aîn}\}_{em}\{_{en}\}_{t (centrifuge) ine}\{_{rtie d}\}_{e}\{_{Cori}\}_{olis}$
+$\vec{f}_{vol} = \{\mu\}\{\vec{g}\} + \{\mu\omega\}^{2}\{r\vec{e}\}_{r} -\{ 2\mu\}\vec{\omega}\{ \wedge \vec{v}\}$
+
+pesanteur inertie d'entraînement (centrifuge) inertie de Coriolis
 
 (la force d'entraînement se réduit à la force centrifuge $\mu\omega^{2}r\vec{e}_{r}$ car le mouvement d'entraînement est
-une rotation uniforme autour d'un axe fixe : $\dot{\omega}\vec = \vec0$).
+une rotation uniforme autour d'un axe fixe : $\vec{\dot{\omega}} = \vec{0}$).
 
 **Commentaire du correcteur.** L'oubli le plus coûteux est celui de la force de Coriolis : c'est elle
 que la question suivante demande d'évaluer, et l'énoncé ne la nommera pas deux fois. Second point
-: $\omega\dot = 0$ en régime stationnaire — l'énoncé précise bien que l'étude porte sur l'étape (3) de la figure
-4, pas sur l'accélération de l'étape (2), sinon un terme $-\mu\dot{\omega}\vec \wedge -O-M\rightarrow$ s'ajouterait.
+: $\dot{\omega} = 0$ en régime stationnaire — l'énoncé précise bien que l'étude porte sur l'étape (3) de la figure
+$--\rightarrow$
+4, pas sur l'accélération de l'étape (2), sinon un terme $-\mu\vec{\dot{\omega}} \wedge OM$ s'ajouterait.
 
 **Question 24**
 
@@ -784,7 +801,7 @@ par une donnée macroscopique de l'énoncé : la goutte s'étale de $R_{0} = 5$ 
 plus en $T = 30$ s.
 **Rédaction.** Les deux forces volumiques d'inertie ont pour normes
 
-$\Vert f\vec_{cf}\Vert = \mu\omega^{2}r, \Vert f\vec_{Cor}\Vert = 2\mu\Vert\vec{\omega} \wedge \vec{v}\Vert \leqslant 2\mu\omega v,$
+$\Vert\vec{f}_{cf}\Vert = \mu\omega^{2}r, \Vert\vec{f}_{Cor}\Vert = 2\mu\Vert\vec{\omega} \wedge \vec{v}\Vert \leqslant 2\mu\omega v,$
 
 d'où
 $\vec$
@@ -804,7 +821,7 @@ $\frac{\Vert f_{cf}\Vert}{\Vert f\vec_{Cor}\Vert} \sim \frac{2,09 \times 10^{2} 
 et le rapport atteint $\sim 3\times10^{3}$ au bord du substrat. **Le terme centrifuge est donc prépondérant**
 et la force de Coriolis sera négligée dans toute la suite. $\square$
 
-**Remarque.** Vérification a posteriori (une fois (13) et Q39 établis). Avec la vitesse débitante $v\bar =$
+**Remarque.** Vérification a posteriori (une fois (13) et Q39 établis). Avec la vitesse débitante $\bar{v} =$
 $Q/(2\pi rh) = \mu\omega^{2}rh^{2}/(3\eta)$, le rapport ci-dessus s'écrit exactement $\frac{\omega r}{2v\bar} = \frac{3\eta}{2\mu\omega h^{2}}$ : la condition ne
 
 dépend que de l'épaisseur,
@@ -833,16 +850,19 @@ autour de $(Oz)$, et il en va de même de ses champs scalaires : $\Vert\vec{v}\V
 $\partial/\partial\theta = 0$ pour toute composante.
 
 (b) $v_{\theta} = 0$. La force de Coriolis étant négligée (Q24), aucune des forces volumiques n'a de
-composante selon $\vec{e}_{\theta}$, et $-\bigl(-$ g$-$ ra $\rightarrow$ d $p\bigr)_{\theta} = -\frac{1}{r} \frac{\partial p}{\partial\theta} = 0$ d'après (a). La projection de Navier-Stokes sur $\vec{e}_{\theta}$
+$\bigl(--\rightarrow \bigr)$
+composante selon $\vec{e}_{\theta}$, et $-$ grad $p \theta = -\frac{1}{r} \frac{\partial p}{\partial\theta} = 0$ d'après (a). La projection de Navier-Stokes sur $\vec{e}_{\theta}$
 
 se réduit donc à une équation d'évolution homogène pour $v_{\theta}$ :
 
-$\mu\bigl[\frac{\partial v_{\theta}}{\partial t} + (\vec{v} \cdot -$ g$-$ ra $\rightarrow$ d$)v_{\theta} + \frac{v_{r}v_{\theta}}{r}\bigr] = \eta (\Delta\vec{v})_{\theta}.$
+$\bigl[ --\rightarrow \bigr]$
+$\mu \frac{\partial v_{\theta}}{\partial t} + (\vec{v} \cdot$ grad$)v_{\theta} + \frac{v_{r}v_{\theta}}{r} = \eta (\Delta\vec{v})_{\theta}.$
 
 Cette équation admet la solution $v_{\theta} \equiv 0$, qui satisfait les conditions aux limites (adhérence sur le
 plateau : $v_{\theta}(z = 0) = 0$ dans le référentiel tournant, où le plateau est immobile ; surface libre :
-b $\partial$ l $vo_{\theta}$ c$/\partial$ p $z$ a $\vert r_{z=}$ l $e_{h}$ p $=$ la $0$ te)aeut. lCa'ceostnddiotniocnlainsitoilaulteiodnu:ré $v$ gim $=$ e $0$.stationnaire étudié, où le liquide est entraîné e $\square$ n
-$\theta$
+$\partial v_{\theta}/\partial z\vert_{z=h} = 0$) et la condition initiale du régime stationnaire étudié, où le liquide est entraîné en
+bloc par le plateau. C'est donc la solution : $v_{\theta} = 0$. $\square$
+
 **Commentaire du correcteur.** La faute classique est de confondre les deux affirmations : dire
 « par symétrie, $v_{\theta} = 0$ » est incorrect, car un champ orthoradial uniforme en $\theta$ est parfaitement
 compatible avec la symétrie de révolution (une rotation d'ensemble en est un). C'est l'absence de
@@ -879,7 +899,8 @@ de la partie II le prend en compte, sous la forme intégrée $\partial h/\partia
 
 **Rédaction.** Le formulaire donne
 
-$(\Delta\vec{v}) \cdot \vec{e}_{r} = \frac{1}{r} \frac{\partial}{\partial r}\Bigl(r\frac{\partial v_{r}}{\partial r}\Bigr)-\frac{v_{r}}{r^{2}} + \frac{1}{r^{2}} \frac{\partial v_{r}}{\partial\theta^{2}}^{2} -\frac{2}{r^{2}} \frac{\partial v_{\theta}}{\partial\theta} + \frac{\partial v_{r}}{\partial z^{2}}^{2} .$
+$\Bigl( \Bigr) 2 2$
+$(\Delta\vec{v}) \cdot \vec{e}_{r} = \frac{1}{r} \frac{\partial}{\partial r} r\frac{\partial v_{r}}{\partial r} -\frac{v_{r}}{r^{2}} + \frac{1}{r^{2}} \frac{\partial v_{r}}{\partial\theta^{2}} -\frac{2}{r^{2}} \frac{\partial v_{\theta}}{\partial\theta} + \frac{\partial v_{r}}{\partial z^{2}} .$
 
 $\{ (\}_{a}\{_{)} \}\{_{(}\}_{b}\{_{)}\} \{ (\}_{c}\{_{)} \}\{ (\}_{d}\{_{)} \} \{_{(}\}_{e}\{_{)}\}$
 
@@ -890,7 +911,8 @@ $(a) \sim \frac{v_{r}}{R^{2}}, (b) \sim \frac{v_{r}}{R^{2}}, (e) \sim \frac{v_{r
 puisque $v_{r}$ varie sur l'échelle $R$ selon $r$ et sur l'échelle $h$ selon $z$ (il passe de $0$ en $z = 0$ à sa valeur
 maximale en $z = h$). Le rapport vaut
 
-$\frac{(e)}{(a)} \sim \bigl(\frac{R}{h}\bigr)^{2} \gg 1,$
+$\bigl( \bigr)^{2}$
+$\frac{(e)}{(a)} \sim \frac{R}{h} \gg 1,$
 
 soit $10^{2}$ à l'instant initial ( $R_{0}/h_{0} = 10$) et $1,5 \times 10^{8}$ à $t = 30$ s ( $r/h = 1,2 \times 10^{4}$, Q39). Donc
 
@@ -924,9 +946,11 @@ Re $= \frac{1,06 \times 10^{3} \times 3 \times 10^{-3} \times 5 \times 10^{-4}}{
 visqueux $\eta v/h^{2}$, de rapport Re $\times h/R \simeq 5 \times 10^{-3}$ ; et Re chute encore quand le film s'amincit.)
 
 Conséquence. L'écoulement est dominé par la viscosité : on néglige le terme d'inertie convective
-$\mu$ **d** $($ **e** $\vec{v}$ **S** $\cdot-$ g **t**$-$ r **o** a $\rightarrow$ **k** d **e**$)$ **s** $\vec{v}$ :devant $\eta\Delta\vec{v}$. Joint à Q29 (qui élimine $\mu\partial\vec{v}/\partial t$), cela ramène Navier-Stokes à l' **équation**
-
-$\vec0 = f\vec_{vol} - -$ g$-$ ra $\rightarrow$ d $p + \eta \Delta\vec{v}$
+$--\rightarrow$
+$\mu(\vec{v}\cdot$ grad$)\vec{v}$ devant $\eta\Delta\vec{v}$. Joint à Q29 (qui élimine $\mu\partial\vec{v}/\partial t$), cela ramène Navier-Stokes à l' **équation**
+**de Stokes** :
+$--\rightarrow$
+$\vec{0} = \vec{f}_{vol} -$ grad $p + \eta \Delta\vec{v}$
 
 $\square$
 
@@ -950,7 +974,8 @@ vitesse s'adapte instantanément à l'épaisseur courante : l'écoulement est **
 l'on néglige $\mu\partial\vec{v}/\partial t$. $\square$
 
 **Remarque.** Précisément, en comparant $\tau_{visq} = \mu h^{2}/\eta$ au temps propre d'évolution de l'épaisseur
-$\tau_{h} = h/\vert dh/d_{\frac{t\vert = 3\eta/}{3\eta/(2\mu\omega)}}(2\mu\omega^{2}h^{2})$ (Q37), on obtient $\tau_{visq}/\tau_{h} = \frac{2}{3}\bigl(\mu\omega h^{2}/\eta\bigr)^{2}$, c'est-à-dire le même
+$\tau_{h} = h/\vert dh/d (2\mu\omega^{2}h^{2})$ (Q37), on obtient $\tau_{visq}/\tau_{h} = \frac{2}{3}\bigl(\mu\omega h^{2}/\eta\bigr)^{2}$, c'est-à-dire le même
+$\frac{t\vert = 3\eta/}{3\eta/(2\mu\omega)}$
 critère $h \ll \surd \simeq 0,5$ mm qu'en Q24. Les deux approximations (Coriolis négligeable, quasistationnarité) sont donc valides ensemble, marginalement à $t = 0$ et très largement dès $t \gtrsim \tau \simeq 2$ ms.
 Cela n'a aucune conséquence sur le résultat final : on verra en Q39 que $h(t)$ oublie complètement
 $h_{0}$ dès que $t \gg \tau$.
@@ -965,9 +990,10 @@ de temps d'évolution. Le temps pertinent est celui sur lequel varie l'épaisseu
 Stokes sur $\vec{e}_{r}$.
 **Rédaction.** Bilan des simplifications :
 • $\mu\partial\vec{v}/\partial t$ négligé (Q29, quasi-stationnarité) ;
-• $-\mu-(\rightarrow\vec{v} \cdot -$ g$-$ ra $\rightarrow$ d $\vec)\vec{v}$ négligé (Q28, Re $\ll 1$) ;
-
-• grad $p = 0$ (pression uniforme, admis par l'énoncé) ;
+$--\rightarrow$
+• $\mu(\vec{v} \cdot$ grad$)\vec{v}$ négligé (Q28, Re $\ll 1$) ;
+$--\rightarrow$
+• grad $p = \vec{0}$ (pression uniforme, admis par l'énoncé) ;
 • $\mu\vec{g}$ négligé (admis par l'énoncé), Coriolis négligé (Q24) ;
 • $(\Delta\vec{v}) \cdot \vec{e}_{r} \simeq \partial^{2}v_{r}/\partial z^{2}$ (Q27).
 
@@ -998,8 +1024,10 @@ contrainte visqueuse tangentielle exercée par l'air sur le liquide est $\eta_{a
 le liquide est $\eta (\partial v_{r}/\partial z)_{z=h}$. Comme $\eta_{air} \simeq 1,8\times10^{-5}$ Pa $\cdot$ s est négligeable devant $\eta = 3,6\times10^{-2}$ Pa $\cdot$ s
 (rapport $5 \times 10^{-4}$), l'air n'exerce aucune contrainte tangentielle appréciable et
 
-$\eta \bigl(\frac{\partial v_{r}}{\partial z}\bigr)_{z=h} = 0 =\Rightarrow \bigl(\frac{\partial v_{r}}{\partial z}\bigr)_{z=h} = 0$
+$\bigl( \bigr) \bigl( \bigr)$
+$\eta \frac{\partial v_{r}}{\partial z} = 0 =\Rightarrow \frac{\partial v_{r}}{\partial z} = 0$
 
+$z=h z=h$
 On utilise ici l'hypothèse de l'énoncé selon laquelle l'interface reste de pente très faible, ce qui permet
 de confondre la normale à l'interface avec $\vec{e}_{z}$ et la tangente avec $\vec{e}_{r}$. $\square$
 
@@ -1016,7 +1044,8 @@ $\frac{\partial v_{r}}{\partial z} = -\frac{\mu\omega^{2}r}{\eta} z + C_{1}(r,t)
 
 et la condition en $z = h$ (Q31) impose $C_{1} = \frac{\mu\omega^{2}r}{\eta}h$. Une seconde intégration donne
 
-$v_{r} = \frac{\mu\omega^{2}r}{\eta} \bigl(hz - \frac{z^{2}}{2}\bigr) + C_{2}(r,t),$
+$v_{r} = \frac{\mu\omega^{2}r}{\eta} hz - \frac{z^{2}}{2} + C_{2}(r,t),$
+$\bigl( \bigr)$
 
 et l'adhérence en $z = 0$ impose $C = 0$. Finalement
 $\frac{2}{\bigl( \bigr)}$
@@ -1031,7 +1060,7 @@ surface libre $v_{r}^{max} = \frac{\mu\omega^{2}rh^{2}}{2\eta}$
 $(\partial v_{r}/\partial z)_{z=h} = 0$
 $h$
 
-$f\vec_{cf} = \mu\omega^{2}r\vec{e}_{r}$
+$\vec{f}_{cf} = \mu\omega^{2}r\vec{e}_{r}$
 
 substrat en rotation ( $\omega$) — adhérence : $v_{r}(z = 0) = 0$
 
@@ -1049,11 +1078,13 @@ bien vers l'extérieur.
 **Rédaction.** Le débit volumique traversant le cylindre de rayon $r$ et de hauteur $h(r,t)$ s'obtient en
 intégrant $v_{r}$ sur cette surface latérale, d'élément $dS = r d\theta dz$ :
 
-$Q(r,t) = \int_{0}^{2\pi}\int_{0}^{h} v_{r}(r,z,t) r dz d\theta = 2\pi r \int_{0}^{h} \frac{\mu\omega^{2}r}{\eta} \bigl(hz - \frac{z^{2}}{2}\bigr)dz$
+$Q(r,t) = \int_{0}^{2\pi}\int_{0}^{h} v_{r}(r,z,t) r dz d\theta = 2\pi r \int_{0}^{h} \frac{\mu\omega^{2}r}{\eta} hz - \frac{z^{2}}{2} dz$
+$\bigl( \bigr)$
 
 (l'intégration sur $\theta$ donne simplement $2\pi$ car $v_{r}$ n'en dépend pas, Q25). Or
 
-$\int_{0}^{h} \bigl(hz - \frac{z^{2}}{2}\bigr)dz = \frac{h^{3}}{2} - \frac{h^{3}}{6} = \frac{h^{3}}{3},$
+$\int_{0}^{h} hz - \frac{z^{2}}{2} dz = \frac{h^{3}}{2} - \frac{h^{3}}{6} = \frac{h^{3}}{3},$
+$\bigl( \bigr)$
 
 d'où
 $Q(r,t) = \frac{2\pi \mu\omega^{2} r^{2}}{3\eta} h(r,t)^{3}$
@@ -1121,14 +1152,17 @@ $2\pi r \frac{\partial h}{\partial t} = -\frac{\partial Q}{\partial r}.$
 
 Avec (13), $Q = \frac{2\pi\mu\omega^{2}}{3\eta} r^{2}h^{3}$, où $\mu$, $\omega$ et $\eta$ sont des constantes :
 
-$\frac{\partial Q}{\partial r} = \frac{2\pi\mu\omega^{2}}{3\eta} \frac{\partial}{\partial r}\bigl(r^{2}h^{3}\bigr) = \frac{2\pi\mu\omega^{2}}{3\eta} \bigl(2r h^{3} + 3r^{2}h^{2}\frac{\partial h}{\partial r}\bigr).$
+$\frac{\partial Q}{\partial r} = \frac{2\pi\mu\omega^{2}}{3\eta} \frac{\partial}{\partial r}\bigl(r h \bigr) = \frac{2\pi\mu\omega^{2}}{3\eta} 2r h + 3r h \frac{\partial h}{\partial r} .$
+$2 3 \bigl( 3 2 2 \bigr)$
 
 En reportant et en divisant par $2\pi r$ (licite pour $r > 0$) :
 
-$\frac{\partial h}{\partial t} = -\frac{\mu\omega^{2}}{3\eta} \bigl(2h^{3} + 3r h^{2}\frac{\partial h}{\partial r}\bigr),$
+$\frac{\partial h}{\partial t} = -\frac{\mu\omega^{2}}{3\eta} 2h + 3r h \frac{\partial h}{\partial r} ,$
+$\bigl( 3 2 \bigr)$
 
-c'est-à-dire $\bigl[ \bigr]$
-$\frac{\partial h}{\partial t} = -\frac{\mu\omega^{2}}{\eta} \frac{2}{3} h^{3} + r h^{2} \frac{\partial h}{\partial r}$
+c'est-à-dire
+$\frac{\partial h}{\partial t} = -\frac{\mu\omega^{2}}{\eta} \frac{2}{3} h + r h \frac{\partial h}{\partial r}$
+$\bigl[ 3 2 \bigr]$
 
 soit exactement l'équation-bilan (14). $\square$
 
@@ -1154,8 +1188,10 @@ $\frac{dh}{dt} = -\frac{2\mu\omega^{2}}{3\eta} h^{3}.$
 
 Comme $h > 0$ tant que la goutte existe, on peut diviser par $h^{3}$ :
 
-$\frac{dh}{h^{3}} = -\frac{2\mu\omega^{2}}{3\eta} dt =\Rightarrow -\frac{1}{2} \bigl[\frac{1}{h^{2}}\bigr]_{h0}^{h(t)} = -\frac{2\mu\omega^{2}}{3\eta} t =\Rightarrow \frac{1}{h(t)^{2}} = \frac{1}{h^{2}}_{0} + \frac{4\mu\omega^{2}}{3\eta} t.$
+$\bigl[ \bigr]^{h(t)}$
+$\frac{dh}{h^{3}} = -\frac{2\mu\omega^{2}}{3\eta} dt =\Rightarrow -\frac{1}{2} \frac{1}{h^{2}} = -\frac{2\mu\omega^{2}}{3\eta} t =\Rightarrow \frac{1}{h(t)^{2}} = \frac{1}{h^{2}} + \frac{4\mu\omega^{2}}{3\eta} t.$
 
+$h_{0} 0$
 En factorisant $1/h_{0}^{2}$ et en posant
 
 $\tau = \frac{3\eta}{4\mu\omega^{2} h^{2}} ,$ il vient $h(t) = \frac{h_{0}}{\surd}$
@@ -1179,7 +1215,8 @@ $2 2 \surd$
 $\pi r(t) h(t) = \pi R_{0} h_{0} =\Rightarrow r(t) = R_{0} \frac{h_{0}}{h(t)}.$
 
 Avec $h(t) = h_{0}(1 + t/\tau)^{-1/2}$ :
-$r(t) = R_{0} \bigl(1 + \frac{t}{\tau}\bigr)^{1/4}$
+$\bigl( \bigr)^{1/4}$
+$r(t) = R_{0} 1 + \frac{t}{\tau}$
 
 La croissance du rayon est très lente (exposant $1/4$) : c'est l'épaisseur qui s'ajuste, pas l'extension
 latérale. $\square$
@@ -1297,8 +1334,8 @@ La lumière pénètre-t-elle toujours ? Oui, quel que soit $\alpha \in [0;90^{\c
 moins réfringent vers un milieu plus réfringent, cas où la loi $sin\beta = sin\alpha/n$ admet toujours une
 solution puisque $sin\alpha/n \leqslant 1/n < 1$. Il n'y a jamais de réflexion totale à l'entrée ; l'angle réfracté est
 borné par $\beta_{max} = arcsin(1/n) = 45,6^{\circ}$. (Ce qui interdit la mesure en incidence rasante n'est donc
-1p3as: ul'ninetreénflseitxéiotnratnostmalies,ems'aainsnluelefa.)it que le coefficient de réflexion $R \rightarrow 1$ quand $\alpha \rightarrow 90^{\circ}$ — figure
-
+pas une réflexion totale, mais le fait que le coefficient de réflexion $R \rightarrow 1$ quand $\alpha \rightarrow 90^{\circ}$ — figure
+13 : l'intensité transmise s'annule.)
 Angle d'émergence. À la face de sortie, la normale est la même (faces parallèles) et l'angle
 d'incidence interne vaut $\beta$ ; la loi de Snell-Descartes donne $nsin\beta = sin\alpha^{\prime}$, soit $sin\alpha^{\prime} = sin\alpha$ :
 
@@ -1338,8 +1375,8 @@ en ayant utilisé $sin\alpha = nsin\beta$ (Q41). D'où le résultat classique
 $\delta = 2nh cos\beta =\Rightarrow \varphi = \varphi_{k+1} - \varphi_{k} = \frac{2\pi}{\lambda} \delta = \frac{4\pi nh cos\beta}{\lambda}$
 
 Aucun terme supplémentaire de $\pi$ n'intervient : les deux réflexions responsables du retard
-s $r$ urpépellémpoesnittaifir—e onletsldieéuphtoausatgesesdéevuexntsuuerlslaàmlaêmréeflienxtieornfacseonltiqiudiednet $\rightarrow$ iqauiers, eett ls'eéncoonmcépepnosseentd'daailnlesulras
-
+supplémentaire ont lieu toutes deux sur la même interface liquide $\rightarrow$ air, et l'énoncé pose d'ailleurs
+$r$ réel positif — les déphasages éventuels à la réflexion sont identiques et se compensent dans la
 différence $\varphi_{k+1} - \varphi_{k}$. $\square$
 
 $\delta = \frac{2nh}{cos\beta} - \ell sin\alpha = 2nhcos\beta$
@@ -1379,7 +1416,9 @@ géométrique de raison $q = r e$ , d'
 
 $s_{k}(\vec{r},t) = s_{1}(\vec{r},t)\bigl(r^{2}e^{-i\varphi}\bigr)^{k-1}$
 
-**S** e $et_{i}o_{\omega}m_{t}$ v,a **m** oun **e** t**.** p $1$ C$/$ e $($ uo $1$ tm$-$ dmo $q$ en$)$ c $\vert$. $q$ s $\vert$ Po $=$ amrm $rl^{2}$ ien $<$ réale $1$ rsi(talé'médnpeolniltacuédsoiemmspcmooesme(p $0$ tloe $<$ uxse $r$ sl)e $<$ s: $1$ ra),yolanssépriaertgaégoemntétlreiqmueêm $\sum_{k\geqslant1}$ e fact $qe^{k}u^{-}r^{1}$ tceomnvpeorrgeel
+**Somme.** Comme $\vert q\vert = r^{2} < 1$ (l'énoncé impose $0 < r < 1$), la série géométrique $\sum_{k\geqslant1} q^{k-1}$ converge
+et vaut $1/(1 - q)$. Par linéarité de la somme (tous les rayons partagent le même facteur temporel
+$e^{i\omega t}$, on peut donc sommer les amplitudes complexes) :
 
 $\infty k-1$
 $s = \sum_{k=1}^{\infty}s_{k} = s_{1} \sum_{k=1}^{2}\bigl(r e^{-i\varphi}\bigr) =\Rightarrow s = \frac{1}{1 - r^{2} p(-i\varphi)}\frac{s}{ex}$
@@ -1387,12 +1426,14 @@ $s = \sum_{k=1}^{\infty}s_{k} = s_{1} \sum_{k=1}^{2}\bigl(r e^{-i\varphi}\bigr) 
 soit la relation (15). $\square$
 
 **Commentaire du correcteur.** Deux justifications à ne pas escamoter : le facteur $r^{2}$ (et non $r$)
-pldaa'orsmoamilslsmeiroe-nredqteouuilarcos—ûértieiel.dyeSsaopm **d** om **e** in **u** et **x** sr ;ruéincfleielxsaiéorvniéesrigifinécotaemtrinéotenrsitqpiueanertsteaonnusrcivn—éqrimefiteortlas $\vert q$ pc $\vert$ uo $<$ nisdq $1$ iutieeoslnt'ée $\vert$ n $q$ xo $\vert$ an $<$ cctée $1$ mimqepnuotislleeég $r$ gite $<$ inmr $1$ ee.
+par aller-retour — il y a **deux** réflexions internes par tour — et la condition $\vert q\vert < 1$ qui légitime
+la somme de la série. Sommer une série géométrique sans vérifier $\vert q\vert < 1$ est exactement le genre
+d'omission qui coûte des points ; ici la vérification tient en cinq mots puisque l'énoncé impose $r < 1$.
 
 **Question 44**
 
-a **S** u **tr** n **a** u **t** m **ég** é **i** r **e** a**.** teCuar.lculer $\vert s\vert^{2}$, puis exprimer $\vert s_{1}\vert^{2}$ en fonction de $\mathcal{I}_{0}$ pour faire apparaître exactement $\mathcal{I}_{0}$
-
+**Stratégie.** Calculer $\vert s\vert^{2}$, puis exprimer $\vert s_{1}\vert^{2}$ en fonction de $\mathcal{I}_{0}$ pour faire apparaître exactement $\mathcal{I}_{0}$
+au numérateur.
 **Rédaction. Module carré du dénominateur.**
 
 $\vert1 - r^{2}e^{-i\varphi}\vert^{2} = \bigl(1 - r^{2} cos\varphi\bigr)^{2} + \bigl(r^{2} sin\varphi\bigr)^{2} = 1 - 2r^{2} cos\varphi + r^{4} = (1 - r^{2})^{2} + 2r^{2} (1 - cos\varphi).$
@@ -1507,8 +1548,8 @@ $0,30) = 0,85$ : contraste excellent. Au centre de l'image ( $\alpha \simeq 0$, 
 sont invisibles. $\square$
 
 **Commentaire du correcteur.** L'énoncé demande de définir puis d'exprimer : la définition doit
-fi $r$ g $\rightarrow$ ure $1$ r.etL $\mathcal{C}$ a $\rightarrow$ for $0$ mqeu $\mathcal{C}$ an $=$ d $2rr^{2}\rightarrow/(10$. $+$ L $re^{4})$ caelsctuplldues $($ p $1$ a$-$ rla $rn_{2}$ t$)e_{2} +$ qu $2$ e $rm_{2}\cdot/.(.m.$ d $+$ oi $2$ t$)$ êctarre emlleenmé opnrtorpereqmueen $\mathcal{C}$ t $\rightarrow$: l' $1$ idqeunatintdé
-
+figurer. La forme $\mathcal{C} = 2r^{2}/(1+r^{4})$ est plus parlante que $m/(m+2)$ car elle montre que $\mathcal{C} \rightarrow 1$ quand
+$r \rightarrow 1$ et $\mathcal{C} \rightarrow 0$ quand $r \rightarrow 0$. Le calcul de $(1-r^{2})^{2} +2r^{2} \cdot...$ doit être mené proprement : l'identité
 $4r^{2} + 2(1 - r^{2})^{2} = 2(1 + r^{4})$ est le seul passage technique.
 
 **Question 48**
@@ -1552,12 +1593,15 @@ normale ( $\alpha = 0$), le bord à l'incidence rasante ( $\alpha \rightarrow 90
 $\alpha 0^{\circ} 45^{\circ} 60^{\circ} 75^{\circ} 84,2^{\circ} \rightarrow 90^{\circ}$
 $\frac{d/r_{0} 0 0,71 0,87 0,97 0,995 1}{R = r^{2} (fig. 13) 0,03 0,04 0,07 0,23 0,55 1}$
 
-$m\mathcal{C} ==24RR//((11+-RR^{2}\right)^{2} 00,,1026 00,,1068 00,,3134 01,,454 01,815 \rightarrow1\infty$
+$m = 4R/(1 - R\right)^{2} 0,12 0,16 0,33 1,5 11 \rightarrow \infty$
+$\mathcal{C} = 2R/(1 + R^{2} 0,06 0,08 0,14 0,44 0,85 1$
 
 Le contraste ne devient appréciable que pour $\alpha \gtrsim 75^{\circ}$, c'est-à-dire $d \gtrsim 0,97r_{0}$ : **seuls les** $3\%$
 **extérieurs du rayon de l'image portent des franges visibles**, ce que montre exactement la
 figure 8 (fine couronne de franges le long du contour, intérieur uniformément orange). Et tout au
-blcaoomrbdup,lrlo $\alpha$ ems $\rightarrow$ uisre $9$ lne $0$ t $s^{\circ}$ reidmouanngneceson $R$ 1t2rc $\rightarrow$ a–s1te $1$ 2eéd.loeCvnéc'e(su $\mathcal{C}$ tnpe $=$ otu $0$ r$,$ ra $8$ qn $5$ us)moieitsl'suéinonnoentncruéalnliemsm:pioscss'eeiosdnteleanmcmeosriunercemerebssauunrrdalbe'alrenc.oi $d$ re $=$ qu $0$ i$,9$ b $9$ o $5$ r $rd_{0}$ e,
+bord, $\alpha \rightarrow 90^{\circ}$ donne $R \rightarrow 1$ donc une transmission nulle : c'est la mince bande noire qui borde
+la bulle sur les images 12c–12e. C'est pourquoi l'énoncé impose de mesurer sur l'arc $d = 0,995r_{0}$,
+compromis entre un contraste élevé ( $\mathcal{C} = 0,85$) et une transmission encore mesurable.
 
 (b) Forme et orientation des franges. Les franges sont des franges d'égale épaisseur : chacune
 correspond à une valeur $h_{p} = p\Delta h$ (Q46). Par symétrie de révolution du drainage autour de l'axe
@@ -1631,7 +1675,8 @@ $h_{k} = k \Delta h,$ et en particulier $h_{0} \equiv h(\theta = 0) = \Delta h.$
 Ainsi $h_{k}/h_{0} = k$ : le numéro de la frange est directement le rapport d'épaisseur.
 Étape 2 — linéarisation. La loi (17) $h(\theta) = h_{0} cos^{-\ell}(\theta)$ équivaut à
 
-$ln\bigl(\frac{h}{h_{0}}\bigr) = -\ell ln\bigl(cos\theta\bigr) \Leftarrow\Rightarrow lnk = \ell \times \bigl[-ln(cos\theta_{k})\bigr].$
+$\bigl( \bigr)$
+$ln \frac{h}{h_{0}} = -\ell ln\bigl(cos\theta\bigr) \Leftarrow\Rightarrow lnk = \ell \times \bigl[-ln(cos\theta_{k})\bigr].$
 
 On doit donc obtenir une droite passant par l'origine, de pente $\ell$, en portant $lnk$ en fonction de
 $-lncos\theta_{k}$.

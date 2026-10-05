@@ -108,14 +108,19 @@ Le schéma d'ensemble est celui d'un texte à **thèse annoncée puis défendue 
 **Constat**
 dégâts d'une industrialisation sans garde-fous
 
-**Alternative Choix de l'auteur Déplacement**
-supprimer la cause l'éco-industrie, « in- le vrai problème
-ou corriger les effets dustrie de l'industrie » est la représentation de la nature
+**Déplacement**
+**Alternative Choix de l'auteur**
+le vrai problème
+supprimer la cause l'éco-industrie, « inest la représentaou corriger les effets dustrie de l'industrie »
+tion de la nature
 
 **Diagnostic Preuves Cause**
-une « religio- publicité du refus de l'imitation
-sité naïve » « naturel » (Kant, le faux
-de l'incréé et ski de fond rossignol)
+une « religio- publicité du
+refus de l'imitation
+sité naïve » « naturel »
+(Kant, le faux
+de l'incréé et ski de fond
+rossignol)
 du sauvage
 
 **Réfutation et conclusion** : l'eau de source et
@@ -295,14 +300,21 @@ contente de confirmer par un exemple ce que l'on vient d'affirmer.
 
 Architecture d'ensemble retenue :
 
-**I. Oui, la religio- II. Mais elle n'est pas III. La vraie ques-**sité naïve est là $m^{ais}$ le rapport premier $a^{lors}$ tion n'est pas l'origine
-et Dagognet a rai- celui-ci est technique et cognitif mais la norme vitale
+**I. Oui, la religio-**
+**II. Mais elle n'est pas III. La vraie ques-**mais alors
+**sité naïve est là**
+**le rapport premier tion n'est pas l'origine**
+et Dagognet a raicelui-ci est technique et cognitif mais la norme vitale
 son de la débusquer
 
-A. Le prestige de l'incréé A. Connaître : analyser, classer A. Ce que la religiosité vise
-B. L'oubli des médiations B. Transformer : la technique, sans le voir
-C. L'illusion d'une nature bien- fait vital B. Du naturel à la norme
-veillante C. Habiter : le vivant fait son C. La violence vient de
+A. Connaître : analyser, classer A. Ce que la religiosité vise
+A. Le prestige de l'incréé
+B. Transformer : la technique, sans le voir
+B. L'oubli des médiations
+fait vital B. Du naturel à la norme
+C. L'illusion d'une nature bien-
+C. Habiter : le vivant fait son C. La violence vient de
+veillante
 milieu l'homme
 
 **Introduction**

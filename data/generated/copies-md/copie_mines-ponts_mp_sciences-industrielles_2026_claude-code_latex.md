@@ -65,33 +65,33 @@ inducteurs Y1 et Y2 + rails Y1 et Y2 (tous rigidement liés au carter);
 — $E_{X}$ = induit X + miroir de découpe;
 — $E_{Y}$ = induits Y1 et Y2 + plaque guide (rigidement liés entre eux).
 Les liaisons sont alors :
-— une **glissière de direction** $X\vec$ entre $0$ et $E_{X}$, réalisée par le rail X;
-— **deux glissières de direction** $Y\vec$ , en parallèle, entre $0$ et $E_{Y}$ , réalisées par les rails Y1 et Y2.
+— une **glissière de direction** $\vec{X}$ entre $0$ et $E_{X}$, réalisée par le rail X;
+— **deux glissières de direction** $\vec{Y}$ , en parallèle, entre $0$ et $E_{Y}$ , réalisées par les rails Y1 et Y2.
 
 Il n'existe **aucune** liaison mécanique entre $E_{X}$ et $E_{Y}$ : le faisceau laser assure un couplage optique,
 pas cinématique. Le schéma retenu est celui de la figure 1 : deux branches indépendantes issues du
-bâti, l'une à une glissière $X\vec$ , l'autre à deux glissières $Y\vec$ en parallèle. $\square$
+bâti, l'une à une glissière $\vec{X}$, l'autre à deux glissières $\vec{Y}$ en parallèle. $\square$
 
-$Z\vec$
+$\vec{Z}$
 
-$X\vec$
+$\vec{X}$
 
 $E_{X}$ : induit X $l^{aser} E_{Y}$ : induits Y1 et Y2
 + miroir de découpe + plaque guide
 
-$X\vec Y\vec Y\vec$
+$\vec{X} \vec{Y} \vec{Y}$
 
 $0$ : carter machine (référentiel galiléen)
 
-**Figure 1** – Schéma cinématique retenu : une glissière d'axe $X\vec$ pour l'ensemble (induit X + miroir),
-deux glissières d'axe $Y\vec$ en parallèle pour l'ensemble (induits Y1, Y2 + plaque guide), les deux
+**Figure 1** – Schéma cinématique retenu : une glissière d'axe $\vec{X}$ pour l'ensemble (induit X + miroir),
+deux glissières d'axe $\vec{Y}$ en parallèle pour l'ensemble (induits Y1, Y2 + plaque guide), les deux
 branches étant montées directement sur le carter. Le faisceau laser (tirets) n'est pas une liaison
 mécanique.
 
 **Commentaire du correcteur.** Trois pièges, et un seul est réellement discriminant. Premier
 piège : monter l'axe X sur l'axe Y (chaîne en série, comme sur une table croisée classique). L'énoncé
 l'interdit explicitement — « la machine permet la mise en mouvement de translation indépendante
-par rapport au carter machine selon $X\vec$ et $Y\vec$ » — et l'Annexe 2 le confirme : la poutre rigide portant
+par rapport au carter machine selon $\vec{X}$ et $\vec{Y}$ » — et l'Annexe 2 le confirme : la poutre rigide portant
 l'axe X est encastrée sur le carter, la plaque guide repose sur ses propres rails. Deuxième piège : faire
 apparaître une liaison au niveau du moteur. Un MLS travaille par entrefer; il transmet un effort,
 pas une liaison. Un schéma qui dessine une glissière « moteur » en plus de la glissière « rail » double
@@ -107,12 +107,13 @@ degré d'hyperstatisme n'est pas au programme MPSI-MP : la remarque reste techno
 
 **Stratégie.** La loi trapézoïdale est donnée en vitesse; l'accélération s'obtient en dérivant (fonction
 en escalier) et la position en intégrant (raccordement parabole–droite–parabole). Le seul point de
-rédaction qui compte est la continuité : $x$ et $x\dot$ sont continues, $x\ddot$ ne l'est pas.
+rédaction qui compte est la continuité : $x$ et $\dot{x}$ sont continues, $\ddot{x}$ ne l'est pas.
 
 **Rédaction.** Sur $[0,t_{1}]$ l'accélération vaut $+a_{max}$, sur $[t_{1},t_{2}]$ elle est nulle, sur $[t_{2},t_{f}]$ elle vaut
 $-a_{max}$ (profil en créneaux, discontinu en $t_{1}$ et $t_{2}$). En intégrant, la position est :
 
-$\left\{\right\}\left\{\frac{1}{2}a_{max} t^{2}$ sur $[0,t_{1}],$
+$\left\{ 2$
+$\right\}\left\{\frac{1}{2}a_{max} t$ sur $[0,t_{1}],$
 
 $x(t) = \right\}x(t_{1}) + V_{max} (t - t_{1})$ sur $[t_{1},t_{2}],$
 $\left\{d - \frac{1}{2}a_{max} (t_{f} - t)^{2}$ sur $[t_{2},t_{f}].$
@@ -122,7 +123,7 @@ C'est une parabole croissante à concavité vers le haut, puis un segment de dro
 en $t_{f}$. La position est continue et de dérivée continue; l'accélération présente trois discontinuités
 (figure 2). $\square$
 
-$x\ddot$ (m $\cdot s^{-2}$)
+$\ddot{x}$ (m $\cdot s^{-2}$)
 
 $20$
 
@@ -131,7 +132,7 @@ $0$
 $-20$
 $0 t_{1} t_{2} t_{f}$
 
-$x\dot$ (m $\cdot s^{-1}$)
+$\dot{x}$ (m $\cdot s^{-1}$)
 
 $1$
 
@@ -173,10 +174,9 @@ $V_{max}^{2}/(2a_{max})$; la phase de décélération est symétrique et couvre 
 du trapèze de vitesse vaut donc
 
 $2 2$
-$d = \frac{V_{max}}{2a_{max}} +V_{max} (t_{2} - t_{1})+ \frac{V_{max}}{2a_{max}} ,$ avec $t_{f} = t_{2} + t_{1}.$
+$d = \frac{V_{max}}{2a_{max}} +V\{_{max} (\}t\{_{2} - t_{1}\})+ \frac{V_{max}}{2a_{max}} ,$ avec $t_{f} = t_{2} + t_{1}.$
 
-$\{ p_{a}\}_{l}\{_{ier} \}$
-$a_{c}\{_{cél}\}_{ér}\{_{at}\}_{ion} d_{é}\{_{cél}\}_{ér}\{_{at}\}_{ion}$
+$a_{c}\{_{cél}\}_{ér}\{_{at}\}_{ion}$ palier $d_{é}\{_{cél}\}_{ér}\{_{at}\}_{ion}$
 
 En éliminant $t_{2}$ il vient
 $t_{f} = \frac{d}{V_{max}} + \frac{V_{max}}{a_{max}}$
@@ -230,8 +230,8 @@ rotation grâce à la loi entrée-sortie du transmetteur vis-écrou, $V = \frac{
 Le facteur $(2\pi/p)^{2}$ qui en résulte est tout le contenu de la question.
 
 **Rédaction.** On note $(1)$ l'ensemble tournant (rotor du moteur + vis), de moment d'inertie $J_{1}$
-aduetmouarssdee $m$ son. aLxeemdoeurvoetmateinont,deet $\left(12\right)$ pl'aernsreampbploertenàt $0$ raensstlautnioenr(oétcartoioun+d'cahxaerifiotxep,ocretlaunitdlee m $(2$ i$)$ rouirn)e,
-$2$
+autour de son axe de rotation, et $\left(2\right)$ l'ensemble en translation (écrou + chariot portant le miroir),
+de masse $m_{2}$. Le mouvement de $1$ par rapport à $0$ est une rotation d'axe fixe, celui de $(2)$ une
 translation; l'énergie cinétique d'un ensemble étant additive :
 
 $E_{c}(1 + 2/0) = \frac{1}{2}J_{1} \omega^{2} + \frac{1}{2}m_{2} V^{2}.$
@@ -239,7 +239,8 @@ $E_{c}(1 + 2/0) = \frac{1}{2}J_{1} \omega^{2} + \frac{1}{2}m_{2} V^{2}.$
 La loi entrée-sortie de la liaison hélicoïdale (vis-écrou de pas $p$, une rotation d'un tour avance l'écrou
 de $p$) s'écrit $V = \frac{p}{2\pi}\omega$, soit $\omega = \frac{2\pi}{p}V$ (avec $p /= 0$). D'où
 
-$E_{c}(1 + 2/0) = \frac{1}{2} \Bigl[m_{2} + J_{1} \bigl(\frac{2\pi}{p}\bigr)^{2}\Bigr]V^{2}$ c'est-à-dire $m_{eq1} = m_{2} + J_{1} \bigl(\frac{2\pi}{p}\bigr)^{2}$
+$\Bigl[ \bigl( \bigr)^{2}\Bigr] 2 \bigl( \bigr)^{2}$
+$E_{c}(1 + 2/0) = \frac{1}{2} m_{2} + J_{1} \frac{2\pi}{p} V$ c'est-à-dire $m_{eq1} = m_{2} + J_{1} \frac{2\pi}{p}$
 
 L'exigence 1.2.1 fixe la masse utile en translation à $m_{2} = 6$ kg. Le second terme est l'inertie de la
 partie tournante **ramenée** à la translation; il est d'autant plus grand que le pas est petit. $\square$
@@ -263,7 +264,7 @@ qu'elle sort d'une énergie et non d'un effort. Enfin, on n'oublie pas d'exclure
 se fait alors sans aucune donnée nouvelle.
 
 **Rédaction.** L'ensemble $(1 + 2)$ = induit X + miroir de découpe est en translation rectiligne de
-vitesse $V = x\dot$ par rapport à $0$ : tous ses points ont la même vitesse, donc
+vitesse $V = \dot{x}$ par rapport à $0$ : tous ses points ont la même vitesse, donc
 
 $E_{c}(1 + 2/0) = \frac{1}{2}(m_{1} + m_{2})V^{2} =\Rightarrow m_{eq2} = m_{1} + m_{2} = 4 + 6 = 10$ kg
 
@@ -271,7 +272,8 @@ $E_{c}(1 + 2/0) = \frac{1}{2}(m_{1} + m_{2})V^{2} =\Rightarrow m_{eq2} = m_{1} +
 mise en mouvement est $10$ kg : la motorisation n'ajoute que $4$ kg, soit $+67\%$. Avec la solution rotative,
 la masse équivalente vaut $m_{eq1} = 6 + J_{1}(2\pi/p)^{2}$ : pour qu'elle reste inférieure à $10$ kg, il faudrait
 
-$J_{1} \leqslant 4\Bigl(\frac{p}{2\pi}\Bigr)^{2} = 4 \times \bigl(\frac{10 \cdot 10^{-3}}{6,28}\bigr)^{2} \approx 1,0 \cdot 10^{-5}$ kg $\cdot m^{2} ($ pour $p = 10$ mm$),$
+$\Bigl( \Bigr)2 \bigl( \bigr)^{2} -_{5} 2$
+$J_{1} \leqslant 4 \frac{p}{2\pi} = 4 \times \frac{10 \cdot 10^{-3}}{6,28} \approx 1,0 \cdot 10$ kg $\cdot$ m $($ pour $p = 10$ mm$),$
 
 c'est-à-dire une vis et un rotor d'inertie inférieure d'un ordre de grandeur à ce que l'on sait fabriquer
 pour une course de 50 cm. La solution rotative alourdit donc fortement l'inertie vue par le moteur;
@@ -290,7 +292,8 @@ M
 écrou inducteur (aimants, lié au carter)
 $V$
 $\omega$, $J_{1}$
-$m_{eq1} = m_{2} + J_{1} \Bigl(\frac{2\pi}{p}\Bigr)^{2} m_{eq2} = m_{1} + m_{2} = 10$ kg
+$\Bigl( \Bigr)^{2}$
+$m_{eq1} = m_{2} + J_{1} \frac{2\pi}{p} m_{eq2} = m_{1} + m_{2} = 10$ kg
 
 **Figure 3** – Les deux architectures comparées. En (a) l'inertie de la partie tournante est ramenée à
 la translation avec le facteur $(2\pi/p)^{2}$, très grand; en (b) il n'y a aucune pièce en rotation, la masse
@@ -306,35 +309,37 @@ schéma-blocs de la partie 7, cohérence qu'il vaut mieux vérifier au passage.
 **Question 6**
 
 **Stratégie.** Le bilan se fait sur l'ensemble $E = \{1,2\}$ isolé. Trois actions extérieures agissent sur
-O $E$ n(pcaeslcaunlteeucrh,agquuiedapgueiss $0$ an $\rightarrow$ ce $1$ c,ommmoteeuler)ceotmuondeulasenutle(plrioaidsuoint)edstuintotrésreieuurred'(alc'etinocnasptraermleenttor $1$ s–e $2$ u)r.
-
+$E$ (pesanteur, guidage $0 \rightarrow 1$, moteur) et une seule liaison est intérieure (l'encastrement $1$– $2$).
+On calcule chaque puissance comme le comodulant (produit) du torseur d'action par le torseur
 cinématique correspondant, en exploitant deux faits : le mouvement est une translation de direction
-$X\vec$ , et toutes les liaisons sont parfaites.
+$\vec{X}$, et toutes les liaisons sont parfaites.
 
 **Rédaction.** Le mouvement de $1$ (et donc de $2$, encastré sur $1$) par rapport à $0$ est une translation
-rectiligne : $\Omega\vec (1/0) = \vec0$ et tout point $P$ de $E$ a la vitesse $V\vec (P \in E/0) = x\dot X\vec$ .
+rectiligne : $\vec{\Omega}(1/0) = \vec{0}$ et tout point $P$ de $E$ a la vitesse $\vec{V} (P \in E/0) = \dot{x}\vec{X}$.
 
-Puissances extérieures (dans le $\Bigl($ mouveme $\Bigr)$ nt de $E\Bigl($ par rapp $\Bigr)$ ort au repère galiléen $R$) :
-— **Pesanteur** : $\mathcal{P}($ pes $\rightarrow E/R) = -m_{1}gZ\vec \cdot x\dot X\vec + -m_{2}gZ\vec \cdot x\dot X\vec = 0$, car $Z\vec \cdot X\vec = 0$. La pesanteur
+Puissances extérieures (dans le mouvement de $E$ par rapport au repère galiléen $R$) :
+$\Bigl( \Bigr) \Bigl( \Bigr)$
+— **Pesanteur** : $\mathcal{P}($ pes $\rightarrow E/R) = -m_{1}g\vec{Z} \cdot\dot{x}\vec{X}+ -m_{2}g\vec{Z} \cdot\dot{x}\vec{X} = 0$, car $\vec{Z}\cdot\vec{X} = 0$. La pesanteur
 
 ne travaille pas : le mouvement est horizontal.
-— d **G** a **u** n **i** s **d** l **a** e **g** m **e** o $0$ u $\rightarrow$ vem $1$ e:nltarleilaaitsiofndgeli $1$ ssipèarre reastpppoarrtfaàite $0$, edsotnncupllaer:d $\mathcal{P}$ éfi $($ n $0$ it $\rightarrow$ ion $1)$ la $=$ pu $\{$ i $T$ ssanc $\}$ e $\otimes$ qu $\{$' $V$ ell $($ e $1/$ d $0$ is$)$ s $\}$ ip $=$ e
-$R\vec_{0\rightarrow1} \cdot x\dot X\vec + M\vec_{M,0\rightarrow1} \cdot\vec0 = X_{0}\vec_{1} x\dot =\vec0$. $\vec \vec 0^{\rightarrow1}$
-
-— **Moteur** : $\mathcal{P}($ mot $\rightarrow E/R) = F_{m} \cdot V (G_{1} \in 1/R) + 0 \cdot \Omega(1/R) = F_{m} x\dot$.
+— **Guidage** $0 \rightarrow 1$ : la liaison glissière est parfaite, donc par définition la puissance qu'elle dissipe
+dans le mouvement relatif de $1$ par rapport à $0$ est nulle : $\mathcal{P}(0 \rightarrow 1) = \{T_{0\rightarrow1}\} \otimes \{V (1/0)\} =$
+$\vec{R}_{0\rightarrow1} \cdot \dot{x}\vec{X} + \vec{M}_{M,0\rightarrow1} \cdot\vec{0} = X_{01} \dot{x} = 0$.
+— **Moteur** : $\mathcal{P}($ mot $\rightarrow E/R) = \vec{F}_{m} \cdot \vec{V} (G_{1} \in 1/R) +\vec{0} \cdot \vec{\Omega}(1/R) = F_{m} \dot{x}$.
 
 (L'action du moteur est bien extérieure à $E$ : l'inducteur est lié au carter $0$.)
 Puissance intérieure : elle se réduit à celle de la liaison encastrement entre $1$ et $2$. Le mouvement
-reeffloarttifs dinet $2$ érpieaurrsraàppchoartquàe $1$ soeslitdneuilnd( $\{$ é $V$ fo $($ r $2$ m$/$ a $1$ b$)\}$ le $=$ ne $\{0$ d $\}$ é)v,edloopnpce $\mathcal{P}$ n $t^{in}p^{t}($ a $E$ r $)$ ai $=$ lle $\{$ u $Tr^{2}s^{\rightarrow}a^{1}$ u $\}$ cu $\otimes$ n $\{$ e $V$ p $($ u $2$ i$/$ ss $1$ a$)$ n $\}$ c $=$ e.) $0$. (Les
+relatif de $2$ par rapport à $1$ est nul ( $\{V (2/1)\} = \{0\}$), donc $\mathcal{P}_{int}(E) = \{T_{2\rightarrow1}\} \otimes \{V (2/1)\} = 0$. (Les
+efforts intérieurs à chaque solide indéformable ne développent par ailleurs aucune puissance.)
 
-$\mathcal{P}_{ext}(\bar{E} \rightarrow E/R) = F_{m} x\dot$ et $\mathcal{P}_{int}(E) = 0$
+$\mathcal{P}_{ext}(\bar{E} \rightarrow E/R) = F_{m} \dot{x}$ et $\mathcal{P}_{int}(E) = 0$
 
 $\square$
 
 **Commentaire du correcteur.** Le mot « bilan » appelle une liste exhaustive : il faut citer les trois
 actions extérieures, y compris celles de puissance nulle, en disant **pourquoi** elles sont nulles. Deux
 justifications doivent être écrites explicitement : « la pesanteur ne travaille pas car le déplacement
-est orthogonal à $Z\vec$ » et « la liaison est parfaite donc sa puissance est nulle » — cette dernière n'est
+est orthogonal à $\vec{Z}$ » et « la liaison est parfaite donc sa puissance est nulle » — cette dernière n'est
 pas une évidence, c'est la définition même d'une liaison parfaite, et c'est elle qui donnera $X_{01} = 0$
 à la Q9. Enfin, la puissance intérieure d'un ensemble de solides ne se confond pas avec la puissance
 des actions extérieures : ici elle est nulle parce que le mouvement relatif est nul, pas parce que la
@@ -343,29 +348,29 @@ liaison est parfaite.
 **Question 7**
 
 **Stratégie.** Le théorème de l'énergie cinétique (dit ici « théorème de l'énergie puissance ») transforme le bilan précédent en équation différentielle du mouvement. Il faut d'abord écrire $E_{c}$ — déjà
-obtenue à la Q5 — puis dériver, puis simplifier par $x\dot$ en traitant à part le cas $x\dot = 0$.
+obtenue à la Q5 — puis dériver, puis simplifier par $\dot{x}$ en traitant à part le cas $\dot{x} = 0$.
 
 **Rédaction. Énoncé du théorème.** Pour un ensemble matériel $E$ de masse conservative, en mouvement par rapport à un référentiel galiléen $R$ :
 
 $\frac{dE_{c}(E/R)}{dt} = \mathcal{P}_{ext}(\bar{E} \rightarrow E/R) + \mathcal{P}_{int}(E).$
 
-Ici $R(O,X\vec ,Y\vec ,Z\vec)$ est supposé galiléen (Annexe 3) et l'ensemble $E = \{1,2\}$ est de masse constante :
+Ici $R(O,\vec{X},\vec{Y} ,\vec{Z})$ est supposé galiléen (Annexe 3) et l'ensemble $E = \{1,2\}$ est de masse constante :
 le théorème s'applique.
-D'après la Q5, $E_{c}(1 + 2/R) = \frac{1}{2}(m_{1} + m_{2})x\dot^{2}$, donc $\frac{dE_{c}}{dt} = (m_{1} + m_{2})x\dot x\ddot$. D'après la Q6, le
+D'après la Q5, $E_{c}(1 + 2/R) = \frac{1}{2}(m_{1} + m_{2})\dot{x}^{2}$, donc $\frac{dE_{c}}{dt} = (m_{1} + m_{2})\dot{x}\ddot{x}$. D'après la Q6, le
 
-second membre vaut $F_{m}x\dot$. Ainsi
-$(m_{1} + m_{2})x\dot x\ddot = F_{m} x\dot.$
+second membre vaut $F_{m}\dot{x}$. Ainsi
+$(m_{1} + m_{2})\dot{x}\ddot{x} = F_{m} \dot{x}.$
 
-Pour tout instant où $x\dot /= 0$ on simplifie :
+Pour tout instant où $\dot{x} /= 0$ on simplifie :
 
-$F_{m} = (m_{1} + m_{2})x\ddot = m_{eq2} x\ddot$
+$F_{m} = (m_{1} + m_{2})\ddot{x} = m_{eq2} \ddot{x}$
 
-Aux instants isolés où $x\dot = 0$ (départ et arrêt), la relation s'étend par continuité de $t \mapsto x\ddot$ à droite
+Aux instants isolés où $\dot{x} = 0$ (départ et arrêt), la relation s'étend par continuité de $t \mapsto \ddot{x}$ à droite
 et à gauche de ces instants; on peut aussi l'obtenir sans restriction par le principe fondamental de
-la dynamique projeté sur $X\vec$ , ce que fera la Q10. $\square$
+la dynamique projeté sur $\vec{X}$, ce que fera la Q10. $\square$
 
 **Commentaire du correcteur.** Trois points de rigueur, dont un est réellement sanctionné : la
-division par $x\dot$. Simplifier une égalité par une quantité qui s'annule précisément aux instants intéressants (le départ!) sans le dire est une faute de raisonnement; deux lignes suffisent à la lever. Les
+division par $\dot{x}$. Simplifier une égalité par une quantité qui s'annule précisément aux instants intéressants (le départ!) sans le dire est une faute de raisonnement; deux lignes suffisent à la lever. Les
 deux autres points : l'énoncé du théorème doit mentionner le caractère galiléen du référentiel et la
 présence du terme de puissance **intérieure** (souvent oublié, ici nul mais il faut le dire); et l'expression de $E_{c}$ doit être justifiée par le caractère de translation du mouvement, sinon il faudrait faire
 apparaître les matrices d'inertie données en Annexe 3 — qui, remarquons-le, n'interviennent nulle
@@ -373,14 +378,15 @@ part dans cette partie, justement parce qu'aucune rotation n'a lieu.
 
 **Question 8**
 
-l **S**'e **t** s **r** t **a**, **t** c **é**' **g** e **i** s **e** t-**.** à-dLiraefoprecnedmanottrliecse peshtaspersopàor $\pm$ ti $a$ onne,lleetànlu'allcecépléernadtaionnt :leelplealeiestr.dLoanccmomaxpiamraailseonlàsoeùfa $\vert x\ddot$ it $\vert$
-$max$
+**Stratégie.** La force motrice est proportionnelle à l'accélération : elle est donc maximale là où $\vert\ddot{x}\vert$
+l'est, c'est-à-dire pendant les phases à $\pm a_{max}$, et nulle pendant le palier. La comparaison se fait
 ensuite avec la valeur constructeur de l'Annexe 3.
 
-**Rédaction.** D'après la Q7, $F_{m} = m_{eq2}x\ddot$ avec $m_{eq2} = 10$ kg. Le profil de la Q2 donne trois phases :
-—— é $tt$ t $\in\in$ an $\left[$ t $0t,_{1}$ s $t,u^{1}t$ p$]_{2}$ p$]=$ o $=$ s $[0$ é $[$ e $0;$ s$,00$ p $5,$ a $0$ r$;5$ fa$]0$ ist$,5$ e( $2$ sa,$]$ cacsué(lcéuursnaitnieaoffgnoe)rtà: n $x\ddot$ v'ie $=$ tsets $+$ sne $aé^{m}$ cc $e^{a}$ o $s^{x}$ nssa $=$ tiar $+$ ent $2$ pe $0$ o)um:r $x\cdot\ddot$ m $s^{-}=a^{2}$ i,n $0$ dt,eondniocrn $F$ lc $a^{m}Fv_{m}$ i $=$ te $+=$ ss $2$ e $00$; $0$—Nl;es liaisons
-
-— $t \in [t_{2},t_{f}] = [0,52 ; 0,57]$ s (décélération) : $x\ddot = -20$ m $\cdot s^{-2}$, donc $F_{m} = -200$ N (le moteur
+**Rédaction.** D'après la Q7, $F_{m} = m_{eq2}\ddot{x}$ avec $m_{eq2} = 10$ kg. Le profil de la Q2 donne trois phases :
+— $t \in \left[0,t_{1}] = [0 ; 0,05]$ s (accélération) : $\ddot{x} = +a_{max} = +20$ m $\cdot s^{-2}$, donc $F_{m} = +200$ N;
+— $t \in t_{1},t_{2}] = [0,05 ; 0,52]$ s (usinage à vitesse constante) : $\ddot{x} = 0$, donc $F_{m} = 0$ — les liaisons
+étant supposées parfaites, aucun effort n'est nécessaire pour maintenir la vitesse;
+— $t \in [t_{2},t_{f}] = [0,52 ; 0,57]$ s (décélération) : $\ddot{x} = -20$ m $\cdot s^{-2}$, donc $F_{m} = -200$ N (le moteur
 freine).
 La phase dimensionnante est donc l'accélération (ou, au signe près, la décélération) :
 
@@ -394,28 +400,29 @@ est satisfaite. $\square$
 
 **Commentaire du correcteur.** La question demande de justifier la phase retenue : écrire directement $F = ma = 200$ N sans dire que c'est la phase d'accélération, ni pourquoi $F_{m}$ est nul sur le
 palier, laisse la moitié de la réponse de côté. Le piège inverse consiste à ajouter un terme de pesanteur : le mouvement étant horizontal et la liaison parfaite, le poids n'intervient pas dans l'équation
-de mouvement selon $X\vec$ (il interviendra en revanche dans le guidage, Q10). Enfin, la conclusion doit
+de mouvement selon $\vec{X}$ (il interviendra en revanche dans le guidage, Q10). Enfin, la conclusion doit
 citer la valeur constructeur : « $200$ N $< 1000$ N » est la réponse, « c'est suffisant » ne l'est pas.
 
 **Question 9**
 
-**Stratégie.** Une liaison glissière parfaite de direction $X\vec$ laisse un seul degré de liberté (la translation selon $X\vec$ ). La forme de son torseur d'action transmissible s'obtient par la règle de dualité : la
+**Stratégie.** Une liaison glissière parfaite de direction $\vec{X}$ laisse un seul degré de liberté (la translation selon $\vec{X}$). La forme de son torseur d'action transmissible s'obtient par la règle de dualité : la
 composante d'effort duale du degré de liberté est nulle, puisque la puissance dissipée est nulle quel
 que soit le mouvement relatif autorisé.
 
-**Rédaction.** $\bigl\{$ La $\vec0$ lia $\bigr\}$ ison glissière de direction $X\vec$ entre $0$ et $1$ autorise le seul mouvement relatif
-
-$\{V (1/0)\} = \vec$ . La liaison est parfaite, donc sa puissance est nulle pour tout mouvement
-$x\dot X M$
+**Rédaction.** La liaison glissière de direction $\vec{X}$ entre $0$ et $1$ autorise le seul mouvement relatif
+$\bigl\{ \vec{0} \bigr\}$
+$\{V (1/0)\} =$ . La liaison est parfaite, donc sa puissance est nulle pour tout mouvement
+$\dot{x}\vec{X} M$
 relatif compatible :
-$\mathcal{P} = \{T_{0\rightarrow1}\} \otimes \{V (1/0)\} = R\vec_{0\rightarrow1} \cdot x\dot X\vec + M\vec_{M,0\rightarrow1} \cdot\vec0 = X_{01} x\dot = 0 \forall x\dot =\Rightarrow X_{01} = 0.$
+$\mathcal{P} = \{T_{0\rightarrow1}\} \otimes \{V (1/0)\} = \vec{R}_{0\rightarrow1} \cdot \dot{x}\vec{X} + \vec{M}_{M,0\rightarrow1} \cdot\vec{0} = X_{01} \dot{x} = 0 \forall\dot{x} =\Rightarrow X_{01} = 0.$
 
 D'où la forme du torseur, écrite au point $M$ (et, la glissière n'imposant aucune particularité de
 moment, cette forme est la même en tout point) :
 
-$\{T_{0\rightarrow1}\} = \Bigl\{ R\vec\vec_{0\rightarrow1} = Y_{01} Y\vec +\vec Z_{01} Z\vec \vec \vec \Bigr\}$
-
-$M_{M,0\rightarrow1} = L_{01} X + M_{01} Y + N_{01} Z M$
+$\Bigl\{ \Bigr\}$
+$\vec{R}_{0\rightarrow1} = Y_{01} \vec{Y} + Z_{01} \vec{Z}$
+$\{T_{0\rightarrow1}\} =$
+$\vec{M}_{M,0\rightarrow1} = L_{01} \vec{X} + M_{01} \vec{Y} + N_{01} \vec{Z} M$
 
 soit cinq inconnues statiques, en accord avec les cinq limites données par le constructeur en Annexe 3
 ( $\vert Y_{01}\vert$, $\vert Z_{01}\vert$, $\vert L_{01}\vert$, $\vert M_{01}\vert$, $\vert N_{01}\vert$). $\square$
@@ -423,8 +430,8 @@ soit cinq inconnues statiques, en accord avec les cinq limites données par le c
 **Commentaire du correcteur.** La règle « une glissière transmet tout sauf l'effort selon son axe
 » se retient, mais elle se démontre en deux lignes par la nullité de la puissance — et c'est cette
 démonstration qui distingue une copie qui sait d'une copie qui récite. Deux erreurs à éviter : annuler
-$L_{01}$ (le moment autour de $X\vec$ est bien transmis : une glissière n'est pas un pivot glissant) et annuler
-$M_{01}$ ou $N_{01}$ sous prétexte que le mouvement est selon $X\vec$ . La correspondance avec le tableau de
+$L_{01}$ (le moment autour de $\vec{X}$ est bien transmis : une glissière n'est pas un pivot glissant) et annuler
+$M_{01}$ ou $N_{01}$ sous prétexte que le mouvement est selon $\vec{X}$. La correspondance avec le tableau de
 l'Annexe 3 est un excellent moyen de contrôle : le constructeur borne exactement les cinq composantes
 non nulles.
 
@@ -434,59 +441,65 @@ non nulles.
 la dynamique appliqué à l'ensemble $(1 + 2)$ isolé. Le torseur dynamique se calcule très simplement
 ici, car le mouvement est une translation : le moment dynamique au centre d'inertie $G$ de l'ensemble
 est nul, et on le transporte en $M$ par la formule de changement de point des torseurs. Le point
-délicat est le calcul de $-M-\rightarrow G$, donc des bras de levier selon $Y\vec$ et $Z\vec$.
+$--\rightarrow$
+délicat est le calcul de $MG$, donc des bras de levier selon $\vec{Y}$ et $\vec{Z}$.
 
-**R** (g **é** u **d** id **a** a **c** g **t** e **i**) **o**, **n** $\{$**.** $T$ Isolemen $\}$.t : ensemble $E = \{1,2\}$. Bilan des actions extérieures : pesanteur, $\{T_{0\rightarrow1}\}$
-Centre d' $i^{M}$ n $e^{o}r^{te}t^{u}$ i $e^{r}.^{\rightarrow}A^{1}$ vec $-M--G\rightarrow_{1} = -lY\vec$ et $-G-_{1}-G\rightarrow_{2} = aZ\vec - bY\vec$ , on a $-M--G\rightarrow_{2} = -(l + b)Y\vec + aZ\vec$, donc
+**Rédaction.** Isolement : ensemble $E = \{1,2\}$. Bilan des actions extérieures : pesanteur, $\{T_{0\rightarrow1}\}$
+(guidage), $\{T_{Moteur\rightarrow1}\}$.
+$---\rightarrow ---\rightarrow ---\rightarrow$
+Centre d'inertie. Avec $MG_{1} = -l\vec{Y}$ et $G_{1}G_{2} = a\vec{Z} - b\vec{Y}$ , on a $MG_{2} = -(l + b)\vec{Y} + a\vec{Z}$, donc
 
-$--\rightarrow ---\rightarrow ---\rightarrow \bigl[ \bigr]\vec \vec$
+$---\rightarrow ---\rightarrow \bigl[ \bigr]\vec \vec$
 $MG = \frac{m_{1}MG_{1} + m_{2}MG_{2}}{m_{1} + m_{2}} = \frac{- m_{1}l + m_{2}(l + b) Y + m_{2}aZ}{m_{1} + m_{2}}.$
+$--\rightarrow$
 
 Numériquement : $m_{1}l + m_{2}(l + b) = 4 \times 0,1 + 6 \times 0,2 = 1,6$ kg $\cdot$ m et $m_{2}a = 6 \times 0,07 = 0,42$ kg $\cdot$ m,
-d'où $-M-\rightarrow G = -0,16Y\vec + 0,042Z\vec$ (en m).
+$--\rightarrow$
+d'où $MG = -0,16\vec{Y} + 0,042\vec{Z}$ (en m).
+Torseur dynamique. L'ensemble est en translation : $\vec{\Omega}(E/ ) = \vec{0}$ et tous les points ont la même
+$\frac{R}{I} --\rightarrow$
+vitesse. Le moment cinétique en $G$ vaut alors $\vec{\sigma}(G,E/R) = \sum_{i} (G_{i},i)\vec{\Omega}(i/R)+\sum_{i} m_{i} GG_{i}\wedge\vec{V} (G_{i}) =$
+$\Bigl( --\rightarrow\Bigr)$
+$\sum_{i} m_{i}GG_{i} \wedge \dot{x}\vec{X} = \vec{0}$ par définition de $G$; donc $\vec{\delta}(G,E/R) = \frac{d\vec\sigma(G,E/R)}{dt} = \vec{0}$. La résultante
 
-Torseur dynamique. L'ensemble est en translation : $\Omega\vec (E/ ) = \vec0$ et tous les points ont la même
-$\Bigl($ vitesse. $-$ L$-$ e $\rightarrow$ m $\Bigr)$ oment cinétique en $G$ vaut alors $\vec{\sigma}(G,E/R) = \sum_{i}\frac{R}{I}(G_{i},i)\Omega\vec (i/R)+\sum_{i} m_{i} -G-G\rightarrow_{i}\wedge V\vec (G_{i}) =$
-
-$\sum_{i} m_{i}GG_{i} \wedge x\dot X\vec = \vec0$ par définition de $G$; donc $\vec\delta(G,E/R) = \frac{d\vec\sigma(G,E/R)}{dt} = \vec0$. La résultante
-
-dynamique vaut $(m_{1} +m_{2})\vec{a}(G,E/R) = (m_{1} +m_{2})x\ddot X\vec$ . Le torseur dynamique étant un torseur, son
+dynamique vaut $(m_{1} +m_{2})\vec{a}(G,E/R) = (m_{1} +m_{2})\ddot{x}\vec{X}$. Le torseur dynamique étant un torseur, son
 moment se transporte :
-$\vec\delta(M,E/R) = \vec\delta(G,E/R) + -M-\rightarrow G \wedge (m_{1} + m_{2})x\ddot X\vec = (m_{1} + m_{2})x\ddot -M-\rightarrow G \wedge X\vec .$
+$--\rightarrow --\rightarrow$
+$\vec{\delta}(M,E/R) = \vec{\delta}(G,E/R) + MG \wedge (m_{1} + m_{2})\ddot{x}\vec{X} = (m_{1} + m_{2})\ddot{x} MG \wedge \vec{X}.$
 
-Avec $Y\vec \wedge X\vec = -Z\vec$ et $Z\vec \wedge X\vec = Y\vec$ :
+Avec $\vec{Y} \wedge \vec{X} = -\vec{Z}$ et $\vec{Z} \wedge \vec{X} = \vec{Y}$ :
 
-$\vec\delta(M,E/R) = x\ddot\Bigl[m_{2}aY\vec + \bigl(m_{1}l + m_{2}(l + b)\bigr)Z\vec\Bigr].$
+$\vec{\delta}(M,E/R) = \ddot{x}\Bigl[m_{2}a\vec{Y} + \bigl(m_{1}l + m_{2}(l + b)\bigr)\vec{Z}\Bigr].$
 
 Moments des actions extérieures en $M$.
-$M\vec_{M}($ pes$) = -M---\rightarrow-G\rightarrow\wedge \bigl( - (m_{1} + m_{2})gZ\vec\bigr) = \bigl(m_{1}l + m_{2}(l + b)\bigr)g X\vec (Y\vec \wedge Z\vec = X\vec ),$
+$\vec{M}_{M}($ pes$) = -M-\rightarrow G \wedge \bigl( - (m_{1} + m_{2})g\vec{Z}\bigr) = \bigl(m_{1}l + m_{2}(l + b)\bigr)g \vec{X} (\vec{Y} \wedge \vec{Z} = \vec{X}),$
 
-$M\vec_{M}($ mot$) = MG_{1} \wedge F_{m}X\vec = (-lY\vec ) \wedge F_{m}X\vec = l F_{m} Z\vec,$
+$---\rightarrow$
+$\vec{M}_{M}($ mot$) = MG_{1} \wedge F_{m}\vec{X} = (-l\vec{Y} ) \wedge F_{m}\vec{X} = l F_{m} \vec{Z},$
 
-$M\vec_{M}(0 \rightarrow 1) = L_{01}X\vec + M_{01}Y\vec + N_{01}Z\vec.$
+$\vec{M}_{M}(0 \rightarrow 1) = L_{01}\vec{X} + M_{01}\vec{Y} + N_{01}\vec{Z}.$
 
-écritPraiuncpiopienfto $M$ nda:mental de la dynamique appliqué à $E$ dans $R$ galiléen, $\{\mathcal{D}(E/R)\} = \{T(\bar{E} \rightarrow E)\}$,
+Principe fondamental de la dynamique appliqué à $E$ dans $R$ galiléen, $\{\mathcal{D}(E/R)\} = \{T(\bar{E} \rightarrow E)\}$,
+écrit au point $M$ :
+$\left\{\right\}\vec{X} : F_{m} = (m_{1} + m_{2})\ddot{x}$
+résultante : $\right\}\vec{Y} : Y_{01} = 0$
+$\left\{\vec{Z} : Z_{01} - (m_{1} + m_{2})g = 0$
 
-$\left\{\right\}X\vec\vec : F_{m} = (m_{1} + m_{2})x\ddot$
-
-résultante : $\right\}Y : Y_{01} = 0$
-$\left\{Z\vec : Z_{01} - (m_{1} + m_{2})g = 0$
-
-$\left\{\right\}X\vec\vec : L_{01} + \bigl(m_{1}l + m_{2}(l + b)\bigr)g = 0$
-
-moment en $M : \right\}Y\vec : M_{01} = m_{2} ax\ddot\bigl( \bigr)$
-$\left\{Z : N_{01} + l F_{m} = m_{1}l + m_{2}(l + b) x\ddot$
+$\left\{\right\}\vec{X} : L_{01} + \bigl(m_{1}l + m_{2}(l + b)\bigr)g = 0$
+moment en $M : \right\}\vec{Y} : M_{01} = m_{2} a\ddot{x}\bigl( \bigr)$
+$\left\{\vec{Z} : N_{01} + l F_{m} = m_{1}l + m_{2}(l + b) \ddot{x}$
 
 La première équation redonne la loi de mouvement de la Q7 (contrôle de cohérence). En y substituant
-$F_{m} = (m_{1} + m_{2})x\ddot$ dans la dernière, les termes en $l$ se simplifient :
+$F_{m} = (m_{1} + m_{2})\ddot{x}$ dans la dernière, les termes en $l$ se simplifient :
 
-$N_{01} = \Bigl[m_{1}l + m_{2}(l + b) - l(m_{1} + m_{2})\Bigr]x\ddot = m_{2} bx\ddot.$
+$\Bigl[ \Bigr]$
+$N_{01} = m_{1}l + m_{2}(l + b) - l(m_{1} + m_{2}) \ddot{x} = m_{2} b\ddot{x}.$
 
 D'où les cinq inconnues :
 
 $Y_{01} = 0, Z_{01} = (m_{1} + m_{2})g, L_{01} = -\bigl(m_{1}l + m_{2}(l + b)\bigr)g,$
 
-$M_{01} = m_{2} ax\ddot, N_{01} = m_{2} bx\ddot.$
+$M_{01} = m_{2} a\ddot{x}, N_{01} = m_{2} b\ddot{x}.$
 
 $\square$
 
@@ -497,25 +510,26 @@ porte-à-faux du miroir qui charge le guidage lors des accélérations.
 
 $(2)$
 $l = 100$ mm
-$\vec G^{2} Z_{01}Z\vec$
-$a = 70$ mm $-m^{2}gZ F\vec_{m}$ (selon $+X\vec$ , sortant) $M$ a $\{$ u $T_{0}p_{\rightarrow}o_{1}$ i $\}$ ntré $M$ duit
+$G_{2}$
+$Z_{01}\vec{Z}$
+$a = 70$ mm $-m^{2}g\vec{Z} \vec{F}_{m}$ (selon $+\vec{X}$, sortant) $\{T_{0\rightarrow1}\}$ réduit
+$(1) M$ au point $M$
+$G1 \vec{Z}$
+$-m_{1}g\vec{Z}$
+rail X lié à $0 \vec{Y}$
+$b = 100$ mm (glissière d'axe $\vec{X}$)
 
-$(1)$
-$G1 Z\vec$
-$-m_{1}gZ\vec$
-rail X lié à $0 Y\vec$
-$b = 100$ mm (glissière d'axe $X\vec$ )
-
-**Figure 4** – Isolement de l'ensemble $(1 + 2)$, vu dans le plan $(Y\vec ,Z\vec)$ (l'axe $X\vec$ sort de la feuille).
+**Figure 4** – Isolement de l'ensemble $(1 + 2)$, vu dans le plan $(\vec{Y} ,\vec{Z})$ (l'axe $\vec{X}$ sort de la feuille).
 Les bras de levier $l$, $b$ et $a$ sont ceux qui produisent respectivement $N_{01}$, $M_{01}$ et le moment de
 basculement $L_{01}$.
 
 **Commentaire du correcteur.** C'est la question la plus longue du sujet et celle où l'on perd
-le plus de points, pour trois raisons. Un : le moment dynamique. Écrire $\vec\delta(M) = \vec0$ sous prétexte
-que le solide ne tourne pas est faux — c'est $\vec\delta(G)$ qui est nul; en tout autre point il faut ajouter
-$-M$ Il$-$ s $\rightarrow G$ do $\wedge$ iv $m$ en $\vec{a}$ t $(G$ êt$)$ r,eetpocs'éesstepnrétcoiusétemselnetttcreest,earmveec qlauibcahsaergdeirelectgeuridaapgpee.léDee(u $X\vec$ x $\wedge$: l $Y$ e $\vec$ s p $=$ ro $Z\vec$ d,ui $Y\vec$ ts $\wedge$ ve $Z\vec$ cto $=$ rie $X\vec$ ls.,
-
-$Z\vec \wedge X\vec = Y\vec$ ); les erreurs de signe s'y logent, et un résultat de signe faux sur $L_{01}$ change la conclusion
+le plus de points, pour trois raisons. Un : le moment dynamique. Écrire $\vec{\delta}(M) = \vec{0}$ sous prétexte
+que le solide ne tourne pas est faux — c'est $\vec{\delta}(G)$ qui est nul; en tout autre point il faut ajouter
+$--\rightarrow$
+$MG \wedge m\vec{a}(G)$, et c'est précisément ce terme qui charge le guidage. Deux : les produits vectoriels.
+Ils doivent être posés en toutes lettres, avec la base directe rappelée ( $\vec{X} \wedge \vec{Y} = \vec{Z}$, $\vec{Y} \wedge \vec{Z} = \vec{X}$,
+$\vec{Z} \wedge\vec{X} = \vec{Y}$ ); les erreurs de signe s'y logent, et un résultat de signe faux sur $L_{01}$ change la conclusion
 de la Q11. Trois : la démarche, explicitement demandée. Il faut annoncer l'isolement, le bilan des
 actions extérieures, le référentiel galiléen, le choix du point de réduction ( $M$, imposé par le tableau
 du constructeur) et le décompte inconnues/équations : six inconnues ( $F_{m},Y_{01},Z_{01},L_{01},M_{01},N_{01}$)
@@ -523,31 +537,35 @@ pour six équations scalaires — le problème est soluble sans hypothèse suppl
 
 **Question 11**
 
-**Stratégie.** Deux des cinq composantes dépendent de $x\ddot$, les autres non : la phase la plus contraigunnaenatuexeslitmdiotenscdceelll'eAonùne $\vert$ x $x\ddot$ e $\vert$ e3s.t maximal. On évalue les cinq composantes et on les compare une à
+**Stratégie.** Deux des cinq composantes dépendent de $\ddot{x}$, les autres non : la phase la plus contraignante est donc celle où $\vert\ddot{x}\vert$ est maximal. On évalue les cinq composantes et on les compare une à
+une aux limites de l'Annexe 3.
 
-**Rédaction.** $Y_{01}$, $Z_{01}$ et $L_{01}$ ne dépendent pas du temps; $M_{01}$ et $N_{01}$ sont proportionnels à $x\ddot$. Le
-c(Aaavcseccléel $g$ épr $=$ aluti $9$ so$,$ n $8$ c $1$)onemttr $\cdot$ as $t_{-}$ ig $\in_{2}$ na: $[0$ n$,$ t $52$ es$;$ t $0$ d$,$ o $5$ n $7]$ cs $\vert x\ddot$ ( $\vert$ dé $=$ cél $aé^{m}$ r $a^{a}t^{x}$ io $=$ n) $2$— $0$ mle $\cdot$ s $s^{-}d^{2}$ e,uxc'edsot-nàn-ednirtelelessmpêhmaseessv $t$ al $\in$ eur $[0$ s a$;$ b $0$ so$,0$ lu $5$ e$]$ ss.
+**Rédaction.** $Y_{01}$, $Z_{01}$ et $L_{01}$ ne dépendent pas du temps; $M_{01}$ et $N_{01}$ sont proportionnels à $\ddot{x}$. Le
+cas le plus contraignant est donc $\vert\ddot{x}\vert = a_{max} = 20$ m $\cdot s^{-2}$, c'est-à-dire les phases $t \in [0 ; 0,05]$ s
+(accélération) et $t \in [0,52 ; 0,57]$ s (décélération) — les deux donnent les mêmes valeurs absolues.
+Avec $g = 9,81$ m $\cdot s^{-2}$ :
 
 Composante Expression Valeur Limite constructeur
-$LYZ_{01}^{01 01} -\bigl(m(_{1}ml +^{1}+m0m_{2}(l^{2})+g b)\bigr)g -1,160\times\times99,8,8101=$ N $=-9185,1,7$ NN $\cdot$ m $\vert L\vert\vert ZY_{01}^{0 0}\vert^{1 1}\vert\vert<<<2101$ kNkNN $\cdot$ m $\checkmark\checkmark\checkmark$
-
-$MN_{01} mm_{2}abaa_{max} 00,4,62\times\times2200==182,4$ NN $\cdot$ m $\cdot$ m $\vert\vert MN_{01}\vert\vert << 8800$ NN $\cdot\cdot$ mm $\checkmark\checkmark$
-
-$01 2 max 01$
+$Y_{01} 0 0$ N $\vert Y_{01}\vert < 1$ kN $\checkmark$
+$Z_{01} (m_{1} + m_{2})g 10 \times 9,81 = 98,1$ N $\vert Z_{01}\vert < 1$ kN $\checkmark$
+$L_{01} -\bigl(m_{1}l + m_{2}(l + b)\bigr)g -1,6 \times 9,81 = -15,7$ N $\cdot$ m $\vert L_{01}\vert < 20$ N $\cdot$ m $\checkmark$
+$M_{01} m_{2}aa_{max} 0,42 \times 20 = 8,4$ N $\cdot$ m $\vert M_{01}\vert < 80$ N $\cdot$ m $\checkmark$
+$N_{01} m_{2}ba_{max} 0,6 \times 20 = 12$ N $\cdot$ m $\vert N_{01}\vert < 80$ N $\cdot$ m $\checkmark$
 
 Conclusion. **Toutes les composantes restent sous les limites du constructeur : le guidage**
 **intégré au moteur supporte les efforts du cycle, et l'exigence 1.2.2 est validée du point**
 **de vue du guidage.** Le dimensionnement n'est cependant pas uniformément confortable : les efforts
 ( $98$ N pour $1000$ N admissibles) et les moments dynamiques ( $8,4$ et $12$ N $\cdot$ m pour $80$ N $\cdot$ m) sont très
-ecmneamcdheoiçnmàe,eànmtla'eaissrtrlêestt.maCtoi'mqeuseetndt:odinlecvbileuanistcquudlieumpsieleonuttlep $\vert$ l $L$ a $o^{0}$ r $d^{1}$ t $\vert$ ue- $=$ ràé-e $1$ fad $5$ u$,$ e $7$ xvNdieu $\cdot$ mamnonicroocnuicrpéseeo( $7$ u $19$ s $0\%0$ so $0$ nd $0$ e $0$ plrkaompli)rmeeitptelouiddiesq,u $2$ e' $0$ itlNfial $\cdot$ umedx.risaOtietr
-
+en deçà, mais le moment de basculement $\vert L_{01}\vert = 15,7$ N $\cdot$ m occupe $79\%$ de la limite de $20$ N $\cdot$ m. Or
+ce moment est statique : il vient du seul porte-à-faux du miroir sous son propre poids, et il existe
+machine à l'arrêt. C'est donc lui qui pilote la durée de vie annoncée ( $100000$ km) et lui qu'il faudrait
 réduire — en rapprochant le centre d'inertie du miroir de l'axe du rail — avant toute augmentation
 de $a_{max}$. $\square$
 
 **Commentaire du correcteur.** Deux pièges. Le premier est de conclure « tout est largement
 vérifié » sans regarder les rapports composante par composante : la composante critique n'est pas
 celle qui dépend de l'accélération, contrairement à ce que la question suggère. Le second est de se
-tromper de phase : le palier ( $x\ddot = 0$) annule $M_{01}$ et $N_{01}$ mais laisse $L_{01}$ inchangé — il n'est donc pas
+tromper de phase : le palier ( $\ddot{x} = 0$) annule $M_{01}$ et $N_{01}$ mais laisse $L_{01}$ inchangé — il n'est donc pas
 « la phase la moins contraignante » pour toutes les composantes. Enfin, une valeur numérique de
 moment sans unité, ou un $g$ pris à $10$ sans le dire, coûtent inutilement : ici $g = 9,81$ donne $15,7$ N $\cdot$ m,
 $g = 10$ donnerait $16,0$ N $\cdot$ m, et la conclusion est la même — encore faut-il l'écrire.
@@ -558,66 +576,67 @@ $g = 10$ donnerait $16,0$ N $\cdot$ m, et la conclusion est la même — encore 
 **Stratégie.** Il s'agit d'une mise en forme matricielle : on écrit les trois équations de maille, on y
 injecte l'expression des flux totalisés, et on sépare ce qui est proportionnel aux courants (matrice
 $[R]$), à leurs dérivées (matrice $[L]$, constante) et ce qui ne dépend que de la position de l'induit (le
-vecteur $E\vec$). La seule dérivation véritable est celle de $\varphi_{mM}(x(t))$, qui se fait par la règle de dérivation
-des fonctions composées et fait apparaître $x\dot$.
+vecteur $\vec{E}$). La seule dérivation véritable est celle de $\varphi_{mM}(x(t))$, qui se fait par la règle de dérivation
+des fonctions composées et fait apparaître $\dot{x}$.
 
 **Rédaction.** Pour $m \in \{A,B,C\}$ : $u_{m} = r_{m}i_{m} + \frac{d\varphi_{m}}{dt}$, avec $\varphi_{m} = \sum_{j} \Lambda_{mj}i_{j} + \varphi_{mM}$ où les
 
 coefficients $\Lambda_{mj}$ (inductances propres $L$ et mutuelles $M_{mj}$) sont constants. Donc
 $\frac{d\varphi_{m}}{dt}\sum_{j}^{mm}= \Lambda_{mj} \frac{di_{j}}{dt} + \frac{d\varphi_{mM}}{dt},$
 
-ce qui donne, sous forme matricielle, $U\vec = [R]I\vec + [L] \frac{dI\vec}{dt} + E\vec$ avec
+ce qui donne, sous forme matricielle, $\vec{U} = [R]\vec{I} + [L] \frac{dI\vec}{dt} + \vec{E}$ avec
 
-$[R] = \left(\left(r00^{A} r00_{B} r00 \right)\right), [L] = \left(\left(MML_{BA}^{AA} MML_{BB}^{AB} MML_{BC}^{AC}\right)\right), E\vec = \left(\left(eee_{B}^{A}\right)\right) = \left(\left(\varphi\varphi\varphi\dot\dot\dot_{BM}^{AM}\right)\right).$
+$\left(r_{A} 0 0 \right) \left(L_{AA} M_{AB} M_{AC}\right) \left(e_{A}\right) \left(\dot{\varphi}_{AM}\right)$
+$[R] = \left( 0 r_{B} 0 \right), [L] = \left(M_{BA} L_{BB} M_{BC}\right), \vec{E} = \left(e_{B}\right) = \left(\dot{\varphi}_{BM}\right).$
+$0 0 r_{C} M_{CA} M_{CB} L_{CC} e_{C} \dot{\varphi}_{CM}$
 
-$C CA CB CC C CM$
+Or $\varphi_{AM}(t) = \varphi_{V} cos\bigl(k x(t)\bigr)$, fonction composée de $t$ par $x$; sa dérivée vaut $-\varphi_{V} k\dot{x}(t)sin\bigl(kx(t)\bigr)$.
+De même pour les deux autres, déphasées de $2\pi/3$ et $4\pi/3$ :
 
-ODer $\varphi m_{A}ê_{M}$ me $(t)$ po $=$ ur $\varphi l_{V}$ es $co$ d $s$ eu $\bigl(k$ x $x$ a $($ u $t$ t$)$ r $\bigr)$ e,sf,odnécptihoanséceosmdpeo $2$ s $\pi$ ée$/3$ deet $t4$ p $\pi$ a$/$ r $3x$:; sa dérivée vaut $-\varphi_{V} kx\dot(t)sin\bigl(kx(t)\bigr)$.
+$\left( sin\bigl(kx(t)\bigr) \right)$
+$\vec{E} = -k \varphi_{V} \frac{dx}{dt}(t)\left(sin\bigl(kx(t) - 2\pi/3\bigr)\right)$
 
-$\vec \left( \bigl(sin\bigl(kx(t)\bigr) \bigr)\right)$
-$E = -k \varphi_{V} \frac{dx}{dt}(t)\left(sin\bigl(kx(t) - 2\pi/3\bigr)\right)$
+$sin\bigl(kx(t) - 4\pi/3\bigr)$
 
-$sin kx(t) - 4\pi/3$
-
-$E\vec$ est bien un vecteur de forces électromotrices induites par le mouvement : il est proportionnel à $x\dot$
+$\vec{E}$ est bien un vecteur de forces électromotrices induites par le mouvement : il est proportionnel à $\dot{x}$
 et s'annule à l'arrêt. $\square$
 
 **Commentaire du correcteur.** Le seul vrai risque est de dériver $cos(kx(t))$ en $-k sin(kx(t))$ en
-oubliant le facteur $x\dot$ : l'énoncé demande d'exprimer $E\vec$ « en fonction de $dx/dt$, $x$, $k$, $\varphi_{V}$ », ce qui est
+oubliant le facteur $\dot{x}$ : l'énoncé demande d'exprimer $\vec{E}$ « en fonction de $dx/dt$, $x$, $k$, $\varphi_{V}$ », ce qui est
 déjà un avertissement. Deux autres points : $[L]$ n'est pas diagonale (les mutuelles couplent les trois
 phases) et sort de la dérivée parce que les inductances sont constantes — c'est une hypothèse de
-l'énoncé qu'il faut citer, sinon un terme $\frac{d[L]}{dt}I\vec$ apparaîtrait; et $[R]$ est diagonale, chaque résistance
+l'énoncé qu'il faut citer, sinon un terme $\frac{d[L]}{dt}\vec{I}$ apparaîtrait; et $[R]$ est diagonale, chaque résistance
 
 étant propre à son enroulement.
 
 **Question 13**
 
-**S** so **t** m **ra** m **té** e **g** s **i** e **e** l**.** inéOarnisecaalvceuclel'ildeepnrtoitdéu $s$ i $i$ t $n$ s $p$ c $c$ a $o$ la $s$ i $q$ re $=E\vec_{\frac{1}{2}}\cdot\bigl[Is\vec in$ e $($ n $p+$ in $q$ je$)$ c $+$ ta $s$ n $in$ t $($ l $p$ e$-$ s d $q)$ e $\bigr]$ ux: leextperremsseioenns $p$ t$-$ ri $q$ phnaesédeésp.eLnda
-
+**Stratégie.** On calcule le produit scalaire $\vec{E} \cdot \vec{I}$ en injectant les deux expressions triphasées. La
+somme se linéarise avec l'identité $sinpcosq = \frac{1}{2}\bigl[sin(p+q)+sin(p-q)\bigr]$ : le terme en $p-q$ ne dépend
 pas de la phase et se somme trois fois, tandis que le terme en $p + q$ constitue un système triphasé
 équilibré, de somme nulle. C'est cette annulation qui rend la poussée indépendante du temps.
 
 **Rédaction.** Notons $\theta_{j} = \theta - \frac{2j\pi}{3}$ et $\psi_{j} = kx - \frac{2j\pi}{3}$ pour $j \in \{0,1,2\}$, de sorte que $i_{j} = I_{m} cos\theta_{j}$
 
-et $e_{j} = -k\varphi_{V} x\dot sin\psi_{j}$. Alors
+et $e_{j} = -k\varphi_{V} \dot{x}sin\psi_{j}$. Alors
 
-$E\vec \cdot I\vec = \sum_{j=0}^{2}e_{j}i_{j} = -k\varphi_{V} x\dot I_{m} \sum_{j=0}^{2}sin\psi_{j} cos\theta_{j}.$
+$\vec{E} \cdot \vec{I} = \sum_{j=0}^{2}e_{j}i_{j} = -k\varphi_{V} \dot{x}I_{m} \sum_{j=0}^{2}sin\psi_{j} cos\theta_{j}.$
 
 Avec $sinpcosq = \frac{1}{2}[sin(p + q) + sin(p - q)]$, et puisque $\psi_{j} - \theta_{j} = kx - \theta$ ne dépend pas de $j$ tandis
 que $\psi_{j} + \theta_{j} = kx + \theta - \frac{4j\pi}{3}$ :
 
-$\sum_{j=0}^{2}sin\psi_{j} cos\theta_{j} = \frac{1}{2} \sum_{j=0}^{2}sin\bigl(kx + \theta - \frac{4j\pi}{3}\bigr)+\frac{3}{2} sin(kx - \theta).$
+$\sum_{j=0}^{2}sin\psi_{j} cos\theta_{j} = \frac{1}{2} \sum_{j=0}^{2}sin kx + \theta - \frac{4j\pi}{3} +\frac{3}{2} sin(kx - \theta).$
+$\bigl( \bigr)$
 
 $\{ =\}\{_{0} \}$
 
-La première somme est nulle : c'est la partie imaginaire de $e\sum_{j=0}^{i(kx+\theta) 2} \bigl(e_{3}^{-4i\pi/3}\bigr)^{j}$, et $\omega_{0} = e^{-4i\pi/3} =$
-
+La première somme est nulle : c'est la partie imaginaire de $e\sum_{j=0}^{i(kx+\theta) 2} \bigl(e^{-4i\pi/3}\bigr)^{j}$, et $\omega_{0} = e^{-4i\pi/3} =$
+$2i\pi/3 j 3$
 $e$ est une racine cubique de l'unité différente de $1$, donc $\sum_{j=0}^{2} \omega_{0} = \frac{\omega_{0} - 1}{\omega_{0} - 1} = 0$. Ainsi
-$2i\pi/3 j$
 
-$E\vec \cdot I\vec = -\frac{3}{2}k\varphi_{V} I_{m} x\dot sin(kx - \theta) = \frac{3}{2}k\varphi_{V} I_{m} x\dot sin(\theta - kx).$
+$\vec{E} \cdot \vec{I} = -\frac{3}{2}k\varphi_{V} I_{m} \dot{x} sin(kx - \theta) = \frac{3}{2}k\varphi_{V} I_{m} \dot{x} sin(\theta - kx).$
 
-Le bilan de puissance de l'énoncé, $F_{m}x\dot = E\vec \cdot I\vec$, donne alors, pour $x\dot /= 0$ (le régime permanent
+Le bilan de puissance de l'énoncé, $F_{m}\dot{x} = \vec{E} \cdot \vec{I}$, donne alors, pour $\dot{x} /= 0$ (le régime permanent
 considéré est un régime de déplacement) :
 
 $F = K I sin(\theta - k x)$ avec $K = \frac{3}{2} k \varphi$
@@ -672,9 +691,8 @@ $-1$
 $0 \pi 2\pi 3\pi 4\pi$
 $k x$ (rad)
 
-**F** po **ig** us **u** s **r** ée **e** e **5** st–cFonlusxtainntdeusciteeutrsseuvluesmpeanrtlseisltersoyissteènmroeudleemceonutrsanetnsf $\bigl($ o $I$ nct $c$ io $o$ n $s(\theta$ de$-$ la $2j$ p $\pi$ o$/$ s $3$ it$)$ i $\bigr)$ ondédfielel'àinldaumit.êmLae
-
-$m$
+**Figure 5** – Flux inducteurs vus par les trois enroulements en fonction de la position de l'induit. La
+poussée est constante si et seulement si le système de courants $\bigl(I_{m} cos(\theta -2j\pi/3)\bigr)$ défile à la même
 vitesse que ce réseau, c'est-à-dire si $\theta - kx$ reste constant (autopilotage).
 
 **Commentaire du correcteur.** La réponse « il faut que $\omega = kV$ » est juste mais incomplète :
@@ -750,7 +768,8 @@ canonique correspondante est bien l'échelon.
 la conclusion tient, c'est-à-dire que la boucle fermée reste stable, sans quoi le théorème de la valeur
 finale serait inapplicable.
 
-**Rédaction.** Avec $C_{v}(p) = K_{v} \bigl(1 + \frac{1}{T_{v}p}\bigr) = K_{v} \frac{1 + T_{v}p}{T_{v}p}$, la boucle ouverte devient
+$\bigl( \bigr)$
+**Rédaction.** Avec $C_{v}(p) = K_{v} 1 + \frac{1}{T_{v}p} = K_{v} \frac{1 + T_{v}p}{T_{v}p}$, la boucle ouverte devient
 
 $A/\mu$
 $FTBO_{v}(p) = \frac{K_{v} (1 + T_{v}p)}{T_{v}p} \cdot ,$
@@ -759,8 +778,9 @@ $1 + \frac{M_{eq}}{\mu}p$
 de classe $1$. L'écart pour un échelon de vitesse vaut alors
 $\epsilon_{V} (\infty) =_{p}li_{\rightarrow}m_{0} \frac{p \cdot v_{0}/p}{1 + FTBO_{v}(p)} =_{p}li_{\rightarrow}m_{0} \frac{v_{0}}{1 + FTBO_{v}(p)} = 0,$
 
-rocaaridrsro $\vert$ e $F$ n,n $T$ dao $B$ bnl $O$ e $c^{v}$ di $($ ne $p$ c $K)$ o $\vert n_{v}\rightarrow$ d(ietli $+$ loen $\infty$ sneerqlaluevmaénredinfité $p$ est $\rightarrow$ eaxbal $0$ ce.t)e.Lm **L** ae **e** nstt **c** aà **o** b **r** illa **r** it **e** Qé **c** 1 **t** e8 **e** n, **u** ob **r** ùo **p** ula **r** c **o** lbe **p** ofu **o** ec **r** rl **t** me **io** éfee **n** r **n** me **e** sét **l** ea **i** s **n** ceq **t** r **é** ué **g** ivs **r** èe **a** le **l** pêo **r** tu **é** rer **p** u **o** un **n** n **d** prrée **d** gml **o** a **n** ige **c** er
-
+car $\vert FTBO_{v}(p)\vert \rightarrow +\infty$ quand $p \rightarrow 0$. La stabilité en boucle fermée est acquise pour un réglage
+raisonnable de $K_{v}$ (elle sera vérifiée exactement à la Q18, où la boucle fermée se révèle être un premier
+ordre, donc inconditionnellement stable). **Le correcteur proportionnel intégral répond donc**
 **à l'exigence de précision** : écart statique nul pour une consigne de vitesse en échelon. $\square$
 
 **Commentaire du correcteur.** Il ne suffit pas d'invoquer « l'intégrateur annule l'erreur statique
@@ -874,15 +894,17 @@ Q23), le théorème de la valeur finale s'applique et donne, pour $x_{c}(t) = x_
 
 $\epsilon_{X}(\infty) =_{p}li_{\rightarrow}m_{0} \frac{p \cdot x_{0}/p}{1 + FTBO_{X}(p)} =_{p}li_{\rightarrow}m_{0} \frac{x_{0}}{1 + FTBO_{X}(p)} = 0,$
 
-p **en** uis **é** q **c** u **h** e **e** $F$ **lo** $T$ **n** $B$**:** $O$ **l**$'_{X}$ **ex** $(p$ **i**$)$ **ge** $\sim$ **nc** $K$ **e**$/p$ **de** $\rightarrow$ **p** $+$ **ré** $\infty$ **ci**. **siLo'néc(a1r.t2.s5t.a1t)iqeuste seantipsfoasiittei.on est nul pour une consigne**
-
+puisque $FTBO_{X}(p) \sim K/p \rightarrow +\infty$. **L'écart statique en position est nul pour une consigne**
+**en échelon : l'exigence de précision (1.2.5.1) est satisfaite.**
 On en déduit au passage le second critère de précision : pour une consigne en rampe $x_{c}(t) = V t$,
 soit $X_{c}(p) = V/p^{2}$, l'écart de traînage vaut
 
-$\epsilon_{tr} =_{p}li_{\rightarrow}m_{0}p \cdot \frac{V/p^{2}}{1 + FTBO_{X}(p)} =_{p}li_{\rightarrow}m_{0} \frac{V}{p\bigl(1 + FTBO (p)\bigr)}_{X} = \frac{V}{K K_{X}} = \frac{V}{K},$
+$\epsilon_{tr} =_{p}li_{\rightarrow}m_{0}p \cdot \frac{V/p^{2}}{1 + FTBO_{X}(p)} =_{p}li_{\rightarrow}m_{0} \frac{V}{p\bigl(1 + FTBO (p)\bigr)} = \frac{V}{K K_{X}} = \frac{V}{K},$
 
-pLu'eixsqigueenc $p$ e $F\tau TB<O0_{X},0(p1)$ s $\rightarrow$ im $K$ po $K$ s $e_{X}$ do $=$ nc $K$ quand $p \rightarrow 0$, soit un retard de traînage $\tau_{tr} = \epsilon_{tr}/V = 1/K$.
-$tr$
+$X$
+
+puisque $pFTBO_{X}(p) \rightarrow K K_{X} = K$ quand $p \rightarrow 0$, soit un retard de traînage $\tau_{tr} = \epsilon_{tr}/V = 1/K$.
+L'exigence $\tau_{tr} < 0,01$ s impose donc
 $K > 100 s^{-1}$
 
 ce qui sera la contrainte dimensionnante du réglage de la Q23. $\square$
@@ -905,8 +927,9 @@ $a \sqrt{a} 1$
 $aT\omega_{m} = \sqrt{a} = , T\omega_{m} = \sqrt{a},$
 
 donc $\sqrt{a}$
-$\vert C_{X}(j\omega_{m})\vert = K \frac{1 + j}{j}\vert \vert = K \frac{1 + a}{\surd}\sqrt{a}= K \surd\frac{a(1 + a)}{a + 1} = K\surd .$
-
+$\sqrt{a}\surd \surd$
+$\vert \vert$
+$\vert C_{X}(j\omega_{m})\vert = K \frac{1 + j}{j} = K \frac{1 + a}{\surd} = K \frac{a(1 + a)}{a + 1} = K .$
 $1 + \sqrt{a} 1 + \frac{1}{a}$
 
 D'où le gain en décibels :
@@ -980,7 +1003,8 @@ connue analytiquement, la lecture graphique se contrôle par le calcul.
 
 **Rédaction.** Relevés à $\omega_{m} = 100$ rad $\cdot s^{-1}$ (figure 7) :
 
-$\vert FTBO_{0}(j100)\vert = 100\surd_{\frac{1}{\bigl( \bigr)^{2}}}1 + \frac{100}{60} = \frac{1}{100 \times 1,94} = 5,1 \cdot 10^{-3} =\Rightarrow G_{0dB}(\omega_{m}) \simeq -45,8$ dB$,$
+$\vert FTBO_{0}(j100)\vert = \frac{1}{\bigl( \bigr)^{2}} = \frac{1}{100 \times 1,94} = 5,1 \cdot 10^{-3} =\Rightarrow G_{0dB}(\omega_{m}) \simeq -45,8$ dB$,$
+$100\surd1 + \frac{100}{60}$
 
 $arg FTBO_{0}(j100) = -149^{\circ} =\Rightarrow M\varphi_{0} = 31^{\circ}.$
 

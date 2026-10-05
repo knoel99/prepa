@@ -27,8 +27,9 @@ apparaître (partie B), on les calcule autrement (partie C), on mesure leur sens
 Carte stratégique. L'énoncé précise que les quatre parties sont indépendantes et peuvent être
 traitées dans l'ordre choisi. La structure interne, elle, est très différente d'une partie à l'autre, et
 c'est cela qui doit guider la lecture.
-• $\rightarrow$ QPa6–rQQt4ie1 $\rightarrow$ 0A(éQ(tQu5d1ne–edQsee1f0otr)nac:ittiueonnnte, pcthraaascîndésea,nsesexrlcreeénedtéorsùiocirctdhéra)eqnu:eecdqhéuapeqesunteidoemnnatdiilqtlou«needsneerdtlaéadfuuoirrsmeuui»vl.aenQrté1.d $\rightarrow$ uEinteQroe2vb $\rightarrow$ atenncQuh3ee
-
+• Partie A (Q1–Q10) : une chaîne serrée où chaque question dit « en déduire ». Q1 $\rightarrow$ Q2 $\rightarrow$ Q3
+$\rightarrow$ Q4 $\rightarrow$ Q5 ne se traitent pas dans le désordre : chaque maillon sert au suivant. En revanche
+Q6–Q10 (étude de fonction, tracés, excentricité) ne dépendent que de la formule réduite obtenue
 en Q5 et sont accessibles même si la chaîne a été manquée : il suffit d'admettre Q5, en le disant.
 • Partie B (Q11–Q15) : cinq questions, une seule idée (diagonaliser pour découpler), et deux
 calculs délicats aux extrémités — le passage $F_{t} = -B^{2}H_{t}$ en Q11 (il faut dériver la première
@@ -76,8 +77,8 @@ plus court que le chemin passant par $F^{\prime}$, soit
 $MF \leqslant MF^{\prime} + F^{\prime}F,$ d'où $MF - MF^{\prime} \leqslant FF^{\prime}.$
 
 En échangeant les rôles de $F$ et $F^{\prime}$ dans le même argument, $MF^{\prime} \leqslant MF +FF^{\prime}$, d'où $MF^{\prime} -MF \leqslant$
-$FFFF_{\prime}^{\prime}$.: Le réel $\vert MF - MF^{\prime}\vert$ vaut $MF - MF^{\prime}$ ou $MF^{\prime} - MF$ ; dans les deux cas il est majoré par
-
+$FF^{\prime}$. Le réel $\vert MF - MF^{\prime}\vert$ vaut $MF - MF^{\prime}$ ou $MF^{\prime} - MF$ ; dans les deux cas il est majoré par
+$FF^{\prime}$ :
 $FF^{\prime} \geqslant \vert MF - MF^{\prime}\vert.$
 
 $\square$
@@ -92,10 +93,10 @@ une.
 
 **Question 2**
 
-**S** ca **t** l **r** c **a** u **t** le **ég** e **i** x **e** p**.** licIiltesumffienttdàe pcaormtipradreesr c $\vert M$ oor $F$ do$-$ nn $M_{\prime}$ ée $Fs^{\prime}$ d $\vert$ eà $F2a$ e.t $F$ L $a^{\prime}$ :quc'eessttiolà $n_{\prime}$ q1uleel'mhyapjoortehèpsaer $cF<Fa^{\prime}$, ientte $F$ rv $F$ i $e^{\prime}$ nste.
-
-$c <$ **R** $a$, **é** d **d** o **a** n **c** c **tion.** Les points $F = (c,0)$ et $F = (-c,0)$ donnent $FF = \vert c-(-c)\vert = 2c$. Par hypothèse
-
+**Stratégie.** Il suffit de comparer $\vert MF - MF^{\prime}\vert$ à $2a$. La question 1 le majore par $FF^{\prime}$, et $FF^{\prime}$ se
+calcule explicitement à partir des coordonnées de $F$ et $F^{\prime}$ : c'est là que l'hypothèse $c < a$ intervient.
+**Rédaction.** Les points $F = (c,0)$ et $F^{\prime} = (-c,0)$ donnent $FF^{\prime} = \vert c-(-c)\vert = 2c$. Par hypothèse
+$c < a$, donc
 $\vert MF - MF^{\prime}\vert \leqslant FF^{\prime} = 2c < 2a$
 
 d'après la question 1. Ainsi $\vert MF - MF^{\prime}\vert =/ 2a$, c'est-à-dire $MF - MF^{\prime} \in/ \{-2a,2a\}$ :
@@ -106,7 +107,8 @@ $\square$
 
 **Commentaire du correcteur.** L'inégalité obtenue est stricte, et c'est tout l'enjeu : avec
 $c = a$ (donc $b = 0$) les deux quantités pourraient s'annuler et la question 3 tomberait. Écrire
-$\vert$ c $M$ ha $F$ îne$-$ Q $M$ 1– $FQ^{\prime}\vert$ 5 $\leqslant$ où $2a$ lensecosuoffirdtondnoénecspdaess. fLoyeecraslcsuerlv $F$ en $Ft^{\prime}$ a $=$ va $2$ n $c$ t dlaoiqtuêetsrteiopnos5é. : c'est le seul endroit de la
+$\vert MF - MF^{\prime}\vert \leqslant 2a$ ne suffit donc pas. Le calcul $FF^{\prime} = 2c$ doit être posé : c'est le seul endroit de la
+chaîne Q1–Q5 où les coordonnées des foyers servent avant la question 5.
 
 **Question 3**
 
@@ -146,26 +148,29 @@ remarquables $(\alpha - \beta)(\alpha + \beta) = \alpha^{2} - \beta^{2}$, ce qui
 distances. Une seconde identité remarquable achève le travail.
 **Rédaction.** Regroupons le premier facteur avec le deuxième, et le troisième avec le quatrième :
 
-$\Pi = \Bigl[(MF^{\prime} + MF)^{2} - 4a^{2}\Bigr] \times \Bigl[(MF - MF^{\prime})^{2} - 4a^{2}\Bigr].$
+$\Bigl[ \prime 2 2\Bigr] \Bigl[ \prime 2 2\Bigr]$
+$\Pi = (MF + MF) - 4a \times (MF - MF ) - 4a .$
 
 Posons $s = (MF)^{2} + (MF^{\prime})^{2}$ et $p = MF \cdot MF^{\prime}$, de sorte que $(MF + MF^{\prime})^{2} = s + 2p$ et $(MF -$
 $MF^{\prime})^{2} = s - 2p$. Alors
 
 $\Pi = \bigl(s - 4a^{2} + 2p\bigr)\bigl(s - 4a^{2} - 2p\bigr) = \bigl(s - 4a^{2}\bigr)^{2} - 4p^{2}.$
 
-Autrement dit $\Bigl( \prime 2 2 2\Bigr)_{2} \prime 2 2$
+Autrement dit $2$
+$\Bigl( \prime 2 2 2\Bigr) \prime 2 2$
 $\Pi = (MF ) + (MF) - 4a - 4(MF ) (MF) .$
 
 En reportant dans la question 3 :
 
-$M \in \mathscr{E} \Leftarrow\Rightarrow \Bigl((MF^{\prime})^{2} + (MF)^{2} - 4a^{2}\Bigr)^{2} = 4(MF^{\prime})^{2}(MF)^{2}.$
+$\Bigl( \prime 2 2 2\Bigr)^{2} \prime 2 2$
+$M \in \mathscr{E} \Leftarrow\Rightarrow (MF ) + (MF) - 4a = 4(MF ) (MF) .$
 
 $\square$
 
 **Commentaire du correcteur.** Le regroupement est imposé : c'est celui qui apparie les facteurs
 conjugués. Toute autre association (premier avec troisième, par exemple) laisse des termes croisés
-celnas $M$ siq $F$ ue $\cdot M$ co $F$ n $s^{\prime}$ iisrtraéndtuàctdibélveesl.oLpp'ienrtr $\bigl($ o $s$ d$-$ uc $4$ ti $ao_{2}$ n $+$ de $2ps\bigr)\bigl($ e $s$ t $-p$ n $4$' $ae_{2}$ st$-$ p $2$ a $p$ s $\bigr)$ inednisopuebnlsiaabnlte,qumea $s$ is$-$ el $4$ le $a_{2}$ évjiotueel'leerrreôuler
-
+en $MF \cdot MF^{\prime}$ irréductibles. L'introduction de $s$ et $p$ n'est pas indispensable, mais elle évite l'erreur
+classique consistant à développer $\bigl(s - 4a^{2} + 2p\bigr)\bigl(s - 4a^{2} - 2p\bigr)$ en oubliant que $s - 4a^{2}$ joue le rôle
 d'un bloc. On remarquera enfin que l'équivalence obtenue est polynomiale en les carrés des distances
 : c'est ce qui rend la question 5 purement calculatoire.
 
@@ -189,9 +194,8 @@ D'autre part, en regroupant $x^{2} + c^{2} + y^{2} = u$ :
 
 $4(MF^{\prime})^{2}(MF)^{2} = 4\bigl(u + 2cx\bigr)\bigl(u - 2cx\bigr) = 4\bigl(u^{2} - 4c^{2}x^{2}\bigr).$
 
-D'a $\bigl($ près l $a_{2}$ q $\bigr)u_{2}$ esti $o_{2}$ n 4, $M_{2} \in \mathscr{E} é_{4}$ quivaut donc à $\bigl(u - 2a_{2}^{2}\bigr)^{2} = u^{2} - 4c^{2}x^{2}$, soit après développement
-
-de $u - 2a = u - 4a u + 4a$ et simplification de $u$ :
+D'après la question 4, $M \in \mathscr{E}$ équivaut donc à $\bigl(u - 2a^{2}\bigr)^{2} = u^{2} - 4c^{2}x^{2}$, soit après développement
+de $\bigl(u - 2a^{2}\bigr)^{2} = u^{2} - 4a^{2}u + 4a^{4}$ et simplification de $u^{2}$ :
 
 $-4a^{2}u + 4a^{4} + 4c^{2}x^{2} = 0 \Leftarrow\Rightarrow -a^{2}\bigl(x^{2} + y^{2} + c^{2}\bigr) + a^{4} + c^{2}x^{2} = 0.$
 
@@ -231,7 +235,8 @@ $\forall x \in [0,a[, f^{\prime}(x) = \frac{b}{a} \cdot \sqrt{a}_{\frac{-2x}{a^{
 $2$
 $\sqrt{a^{2} - x^{2}} \prime \prime$
 Comme $a > 0$, $b > 0$ et $> 0$ sur $[0,a[$, le signe de $f (x)$ est celui de $-x$ : $f (0) = 0$ et
-$ff^{\prime}\left(ax))=<00$. pour $x \in]0,a[$. La fonction $f$ est donc strictement décroissante sur $[0,a]$, de $f(0) = b$ à
+$f^{\prime}\left(x) < 0$ pour $x \in]0,a[$. La fonction $f$ est donc strictement décroissante sur $[0,a]$, de $f(0) = b$ à
+$f a) = 0$.
 
 $\frac{x 0 a}{f^{\prime}(x) 0 -}$
 
@@ -245,9 +250,11 @@ Tangente en $(a,0)$. $f$ n'est pas dérivable en $a$. En effet, pour $x \in [0,a
 
 $\frac{b}{a} \surd$
 $\sqrt{(a - x)(a + x)} \sqrt{(a - x)(a + x)}$
-$\frac{f(x) - f(a)}{x - a} = x - a = -\frac{b}{a} a - x = -\frac{b}{a} \frac{a + x}{a - x} -_{x}-_{\rightarrow}-_{a}-\rightarrow_{-} -\infty,$
+$\frac{f(x) - f(a)}{x - a} = = -\frac{b}{a} = -\frac{b}{a} \frac{a + x}{a - x} ----\rightarrow_{-} -\infty,$
+$x - a a - x x\rightarrow a$
 
-penui $($ s $a$ q$,$ u $0$ e$)a$ u $+$ ne $x$ d $\rightarrow$ emi $2$- $a$ ta $>$ ng $0$ enette $a$ ve$-$ rt $x$ ica $\rightarrow$ le, $0d^{+}$'.éqLueattiaounx d'accroissement tend vers $-\infty$ : la courbe admet
+puisque $a + x \rightarrow 2a > 0$ et $a - x \rightarrow 0^{+}$. Le taux d'accroissement tend vers $-\infty$ : la courbe admet
+en $(a,0)$ une demi-tangente verticale, d'équation
 
 $x = a.$
 
@@ -292,9 +299,9 @@ la courbe en $(a,0)$ avec une pente finie (un « quart de parabole ») : elle do
 
 **Stratégie.** L'équation réduite $x^{2}/a^{2} + y^{2}/b^{2} = 1$ est invariante par $x \mapsto -x$ et par $y \mapsto -y$ : $\mathscr{E}$ est
 symétrique par rapport aux deux axes. On obtient donc $\mathscr{E}$ en complétant $\mathcal{C}_{f}$ par ces trois symétries.
-Det'app **R** arr **é** ès **d** ra **a** lpa **c** p **t** q **i** ou **o** re **n** ts**.** tàiSo $O$ in $($. $x$ 5,$,$ C $y\mathscr{E}$ o$)$ mvemésrteifid $\mathcal{C}$ eon $xc^{2}$ e$/$ ss $a$ t $y^{2}$ ml $+$ aé $y$ tp $r^{2}$ ai$/$ qrt $b$ u $i^{2}$ ee $=$ pdae $1$ r, $\mathscr{E}$ irlaceponpnovtaretnduàeelm'daêaxmnese $(O$ ldee $x$ q $()$ u$-$,ap $x$ ra$,$ t $y$ rd$)$ r,ea $($ pp $x$ pl$,$ ao$-$ nr $y$ t $x)$ àe $\geqslant$ tl'a $(0-$ x,e $xy,(O-\geqslant yy\right)0$,.
-
-$f$
+**Rédaction.** Si $(x,y)$ vérifie $x^{2}/a^{2}+y^{2}/b^{2} = 1$, il en va de même de $(-x,y)$, $(x,-y)$ et $(-x,-y\right)$.
+D'après la question 5, $\mathscr{E}$ est donc symétrique par rapport à l'axe $(Ox)$, par rapport à l'axe $(Oy$ ,
+et par rapport à $O$. Comme $\mathcal{C}_{f}$ est la partie de $\mathscr{E}$ contenue dans le quart de plan $x \geqslant 0$, $y \geqslant 0$
 (question 7), $\mathscr{E}$ est la réunion de $\mathcal{C}_{f}$ et de ses trois images par ces symétries.
 
 $y$
@@ -348,9 +355,9 @@ $\square$
 
 **Commentaire du correcteur.** Questi $\surd$ o e contrôle, à traiter en trois lignes. Le seul détail
 $\frac{n d}{a^{2}}$
-qlc'euércicrslieer)es.eatnNc $e$ ott $=$ ioern $1$ nqàeuee $c$ s $=$ ltesl $a$ ad(sesouerxgtimebeodnrent)el,asdrseaoucnxitnceeax:sclquuees l: $=$'é $e$ n $\vert a$ o $=\vert$ n $=$ c $0$ é $a$ caonér'rceeassrtptévosrnadpiraqaruit $($ e $a$ à$,$ p $c$ a $c)$ r $=$ c $\in$ e $(0$ q $\mathbb{R}$ u $(_{\ast}$ efo$)ay_{2}$ e $>$ erts $0c$ c,o $<$ entf $a$ oi.lndfauust,
-
-$+$
+qui se sanctionne est la sortie de la racine : $= \vert a\vert = a$ n'est vrai que parce que $a > 0$, et il faut
+l'écrire. Noter que les deux bornes sont exclues : $e = 0$ correspondrait à $c = 0$ (foyers confondus,
+cercle) et $e = 1$ à $c = a$ (segment), deux cas que l'énoncé a écartés par $(a,c) \in (\mathbb{R}_{+}^{\ast})^{2}$ et $c < a$.
 
 **Question 10**
 $\sqrt{1 - e^{2}}$
@@ -373,7 +380,8 @@ $F^{\prime} F x F^{\prime} F x$
 
 $e = 0,2$ : presque un cercle $e = 0,95$ : très aplatie
 $\sqrt{1 - e^{2}}$
-Fquigaunrde $e$ 3: $\rightarrow$ A $1$ ll,utraenddeis $\mathscr{E}$ quàe $ac$ fi $=$ xé $ae$ seflaoint ll'eextcraenjettriicnitvéer:se $b$. $= a$ tend vers $a$ quand $e \rightarrow 0$ et vers $0$
+Figure 3: Allure de $\mathscr{E}$ à $a$ fixé selon l'excentricité : $b = a$ tend vers $a$ quand $e \rightarrow 0$ et vers $0$
+quand $e \rightarrow 1$, tandis que $c = ae$ fait le trajet inverse.
 
 $\square$
 
@@ -387,9 +395,8 @@ segment.
 ## Partie B — Étude du mouvement des planètes massives du système
 ## solaire sans négliger les interactions
 
-N $K$ ot $=$ a $t_{t}$ io $(ln_{\prime}$ s $(t$ d$)$ e$,ll_{\prime}$'é $(t$ n$)$ o$,$ n $l_{\prime}$ c $($ é $t)$:$)He_{t}$ t $=F t=(h_{1 t}\left(ht)_{\prime},_{\prime}(ht)_{2},(th)_{\prime},_{\prime}(ht_{3}),(th)_{\prime})_{\prime}($, $tL))_{t}$, $=$ a $v^{t}$ e $($ c $l_{1}$, $($ p $t)$ o$,$ u $lr_{2}($ t $t$ o$)$ u$,lt_{3}(tt\in))$, $\mathbb{R}G_{t}$, $=^{t}(h_{1}^{\prime}(t),h_{2}^{\prime}(t),h_{3}^{\prime}(t))$,
-
-$t 1 2 3 t 1 2 3 +$
+Notations de l'énoncé : $H_{t} =^{t}(h_{1}\left(t),h_{2}(t),h_{3}(t))$, $L_{t} =^{t}(l_{1}(t),l_{2}(t),l_{3}(t))$, $G_{t} =^{t}(h_{1}^{\prime}(t),h_{2}^{\prime}(t),h_{3}^{\prime}(t))$,
+$K_{t} =^{t}(l_{1}^{\prime}(t),l_{2}^{\prime}(t),l_{3}^{\prime}(t))$ et $F_{t} =^{t} h_{1}^{\prime\prime}(t),h_{2}^{\prime\prime}(t),h_{3}^{\prime\prime}(t))$, avec, pour tout $t \in \mathbb{R}_{+}$,
 
 $G_{t} = B L_{t}$ et $K_{t} = -B H_{t},$
 
@@ -441,9 +448,9 @@ famille libre — donc c'est une base de $\mathbb{R}^{3}$.)
 Soit $Q$ la matrice de $M_{3}(\mathbb{R})$ dont les colonnes sont $X_{1}$, $X_{2}$, $X_{3}$. Cette famille étant une base de
 $\mathbb{R}^{3}$, $Q \in GL_{3}(\mathbb{R})$, et par construction $AQ = Qdiag(\lambda_{1},\lambda_{2},\lambda_{3})$, c'est-à-dire
 
-$A = Q \times \left(\left(\lambda00^{1} \lambda00_{2} \lambda00 \right)\right) \times Q^{-1}, Q \in GL_{3}(\mathbb{R}).$
-
-$3$
+$\left(\lambda_{1} 0 0 \right)$
+$A = Q \times \left( 0 \lambda_{2} 0 \right) \times Q^{-1}, Q \in GL_{3}(\mathbb{R}).$
+$0 0 \lambda_{3}$
 
 $\square$
 
@@ -491,15 +498,18 @@ direction — le signe de $\lambda_{i}$ change entièrement la nature des soluti
 
 **Stratégie.** Résolution de $y^{\prime\prime} + \omega^{2}y = 0$ avec $\omega > 0$ : équation caractéristique $r^{2} + \omega^{2} = 0$, à racines
 complexes conjugées pures $\pm i\omega$, d'où des solutions oscillantes.
-cDo'eaffip **R** rc **é** èis **d** en **a** lta **c** s **t** qc **i** u **o** oe **n** nss**.** ttiaoFnnixts1o3n,s $yi_{i}\in$ es $\left[$ t $1,$ s $3$ o $\right]$ luettiopnossuonrs $\mathbb{R}\omega_{+}^{i} =$ de $\sqrt{-\lambda_{i}}$ l'équa,tbioiennddiéfffiénreinettiesltlreiclitneémaeirnetdpuossieticfocnadr o $\lambda r^{i}$ d $<$ re $0$ à.
-
+$\sqrt{-\lambda_{i}}$
+**Rédaction.** Fixons $i \in \left[1,3\right]$ et posons $\omega_{i} =$ , bien défini et strictement positif car $\lambda_{i} < 0$.
+D'après la question 13, $y_{i}$ est solution sur $\mathbb{R}_{+}$ de l'équation différentielle linéaire du second ordre à
+coefficients constants
 $y^{\prime\prime} + \omega_{i}^{2} y = 0.$
 
 Son équation caractéristique $r^{2}+\omega_{i}^{2} = 0$ a pour racines $r = \pm i\omega_{i}$, complexes non réelles conjuguées.
 D'après le cours, l'ensemble des solutions réelles est le plan vectoriel engendré par $t \mapsto cos(\omega_{i}t)$ et
 $t \mapsto sin(\omega_{i}t)$ :
 
-$\forall t \in \mathbb{R}_{+}, y_{i}(t) = \alpha_{i} cos\bigl(\sqrt{-\lambda_{i}}t\bigr) + \beta_{i} sin\bigl(\sqrt{-\lambda_{i}}t\bigr), (\alpha_{i},\beta_{i}) \in \mathbb{R}^{2}.$
+$\forall t \in \mathbb{R}_{+}, y_{i}(t) = \alpha_{i} cos\bigl( t\bigr) + \beta_{i} sin\bigl( t\bigr), (\alpha_{i},\beta_{i}) \in \mathbb{R} .$
+$\sqrt{-\lambda_{i}} \sqrt{-\lambda_{i}} 2$
 
 De façon équivalente, il existe $C_{i} \geqslant 0$ et $\varphi$ tels que $y_{i}(t) = C_{i} cos - \varphi_{i})$ : chaque $y_{i}$ est une
 $\surd\frac{i \in \mathbb{R}}{-\lambda_{i}} \surd\frac{(\omega_{i}t}{-\lambda_{i}}$
@@ -530,19 +540,21 @@ $B \in GL_{3}(\mathbb{R}).$
 Expression de $h_{1},h_{2},h_{3}$. De $Y_{t} = Q^{-1}H_{t}$ (question 13) on tire $H_{t} = QY_{t}$, soit, en notant
 $Q = (q_{ij})$ :
 
-$\left(\left(hhh_{2}^{1}\left((ttt\right))\right)\right) = Q\left(\left(yyy_{2}^{1}\left((ttt\right))\right)\right),$ soit $h_{i}(t) = \sum_{j=1}^{3}q_{ij} y_{j}(t) (1 \leqslant i \leqslant 3).$
+$\left(h_{1}\left(t\right)\right) \left(y_{1}\left(t\right)\right)$
+$\left(h_{2} t \right) = Q\left(y_{2} t \right),$ soit $h_{i}(t) = \sum_{j=1}^{3}q_{ij} y_{j}(t) (1 \leqslant i \leqslant 3).$
 
-$3 3$
+$h_{3}(t) y_{3}(t)$
 
 Expression de $l_{1},l_{2},l_{3}$. La relation $G_{t} = B L_{t}$ et l'inversibilité de $B$ donnent $L_{t} = B^{-1}G_{t}$.
 Or $G_{t} = H_{t}^{\prime}$ et $H_{t} = QY_{t}$ avec $Q$ constante, donc $G_{t} = QY_{t}^{\prime}$ où $Y_{t}^{\prime} = t(y_{1}^{\prime}(t),y_{2}^{\prime}(t),y_{3}^{\prime}(t))$. Par
 conséquent
-$\left(\left(ll_{2}^{1}\left(tt\right)\right)\right) = B-1 Q\left(\left(yy_{2}^{\prime 1}\prime_{\prime} \left(tt\right)\right)\right).$
-
+$\left(l_{1}\left(t\right)\right) \left(y_{1}^{\prime}\left(t\right)\right)$
+$\left(l_{2} t \right) = B^{-1} Q\left(y_{2}^{\prime} t \right).$
+$\prime$
 $\frac{l_{3}(t) y_{3}(t)}{3 \prime}$
 
-$E_{\prime}$ n notant $\bigl(B^{-1}Q = (r_{ij})$, cela s'écrit $l_{i}\bigr)(t) = \sum_{j=1} r_{ij} y_{j}(t)$, où, avec les notations de la question 14,
-$y_{j}(t) = \omega_{j} - \alpha_{j} sin(\omega_{j}t) + \beta_{j} cos(\omega_{j}t)$ . $\square$
+En notant $B^{-1}Q = (r_{ij})$, cela s'écrit $l_{i}(t) = \sum_{j=1} r_{ij} y_{j}(t)$, où, avec les notations de la question 14,
+$y_{j}^{\prime}(t) = \omega_{j}\bigl( - \alpha_{j} sin(\omega_{j}t) + \beta_{j} cos(\omega_{j}t)\bigr)$. $\square$
 
 **Commentaire du correcteur.** L'inversibilité de $B$ se démontre par le noyau, sans déterminant
 : c'est plus court et cela évite la maladresse consistant à écrire $detA = det(-B^{2}) = -det(B)^{2}$
@@ -586,11 +598,13 @@ coefficient diagonal $(i,i)$ de $AB$ vaut $\sum_{j=1}^{3} a_{ij}b_{ji}$, donc
 $Tr(AB) = \sum_{i=1 j=1}^{3 3}\sum a_{ij}b_{ji}.$
 
 De même $Tr(BA) = \sum_{j=1}^{3} \sum_{i=1}^{3} b_{ji}a_{ij}$. Ces deux sommes portent sur le même ensemble fini d'indices
-$\left[$ d $1$ é$,$ p $3$ e $\right]n^{2}$ deatnstupralsesdme lê'moredsretedrme esosm $a_{i}m_{j}ba_{j}t_{i}$ io(lne,produit de deux réels est commutatif) ; une somme finie ne
+$\left[1,3\right]^{2}$ et sur les mêmes termes $a_{ij}b_{ji}$ (le produit de deux réels est commutatif) ; une somme finie ne
+dépendant pas de l'ordre de sommation,
 
 $\forall(A,B) \in M_{3}(\mathbb{R})^{2}, Tr(AB) = Tr(BA).$
 
-$P_{-1}$ S $M$ ec $P$ on.dEenpaarptpiel.iquSaonietnlte $M$ résuetlta $N$ t pdraéncséd $M$ e $n_{3}$ t $(\mathbb{R}$ au$)$ sceomupblleab $\bigl($ l $P$ e $s_{-}:_{1},$ i $M$ l e $P$ xi $\bigr)$ st:e $P \in GL_{3}(\mathbb{R})$ telle que $N =$
+Seconde partie. Soient $M$ et $N$ dans $M_{3}(\mathbb{R})$ semblables : il existe $P \in GL_{3}(\mathbb{R})$ telle que $N =$
+$P^{-1}MP$. En appliquant le résultat précédent au couple $\bigl(P^{-1}, MP\bigr)$ :
 
 $Tr(N) = Tr\bigl(P^{-1}(MP)\bigr) = Tr\bigl((MP)P^{-1}\bigr) = Tr\bigl(M(PP^{-1})\bigr) = Tr(M).$
 
@@ -696,9 +710,14 @@ de vérification sur un cas connu prend trente secondes et sécurise toute la so
 
 On pose désormais
 
-$A = \frac{1}{2} \left(\left(-004 1171 1713\right)\right)$ et $R = X^{3} + X^{2} - 14X - 24.$
+$\left(-4 11 13\right)$
+$A = \frac{1}{2} \left( 0 1 7 \right)$ et $R = X^{3} + X^{2} - 14X - 24.$
 
-Il sera commode de poser $N = 2A = \left(\left(-004 1171 1713\right)\right)$, de sorte que $A^{k} = N^{k}/2^{k}$.
+$0 7 1$
+
+$\left(-4 11 13\right)$
+Il sera commode de poser $N = 2A = \left( 0 1 7 \right)$, de sorte que $A^{k} = N^{k}/2^{k}$.
+$0 7 1$
 
 **Question 20**
 
@@ -744,18 +763,22 @@ même si les $\mu_{i}$ sont a priori complexes, ce qui rend la formule numériqu
 **Question 21**
 
 **Stratégie.** On calcule $N^{2}$ et $N^{3}$ à la main, on en déduit les trois traces par $Tr(A^{k}) = Tr(N^{k})/2^{k}$,
-puis on applique les formules de la question $\left($ 19 (et de la $\right)$ question 20, qui autorise à s'en servir ici).
-$-4 11 13$
-**Rédaction.** Calcul de $N^{2}$. Avec $N = \left( 00 17 71 \right)$ :
+puis on applique les formules de la question 19 (et de la question 20, qui autorise à s'en servir ici).
+$\left(-4 11 13\right)$
+**Rédaction.** Calcul de $N^{2}$. Avec $N = \left( 0 1 7 \right)$ :
+$0 7 1$
 
-$N^{2} = \left(\left(1006 551804 153408\right)\right).$
+$\left(16 58 38\right)$
+$N^{2} = \left( 0 50 14\right).$
+$0 14 50$
 
 (Détail de la première ligne : $(-4)(-4) = 16$ ; $(-4)(11) + 11 \cdot 1 + 13 \cdot 7 = -44 + 11 + 91 = 58$ ;
 $(-4)(13)+11\cdot7+13\cdot1 = -52+77+13 = 38$. Deuxième ligne : $1\cdot1+7\cdot7 = 50$ et $1\cdot7+7\cdot1 = 14$.
 Troisième ligne : $7 \cdot 1 + 1 \cdot 7 = 14$ et $7 \cdot 7 + 1 \cdot 1 = 50$.)
-Calcul de $N^{3} = N^{2}N$. $\left(-64 500 652\right)$
-
-$N^{3} = \left( 00 134684 316448\right).$
+Calcul de $N^{3} = N^{2}N$.
+$\left(-64 500 652\right)$
+$N^{3} = \left( 0 148 364\right).$
+$0 364 148$
 
 (Première ligne : $16\cdot(-4) = -64$ ; $16\cdot11+58\cdot1+38\cdot7 = 176+58+266 = 500$ ; $16\cdot13+58\cdot7+38\cdot1 =$
 $208 + 406 + 38 = 652$. Deuxième ligne : $50 \cdot 1 + 14 \cdot 7 = 148$ et $50 \cdot 7 + 14 \cdot 1 = 364$. Troisième ligne
@@ -783,8 +806,9 @@ $\square$
 **Commentaire du correcteur.** Trois produits matriciels et deux applications de formule : la
 seule difficulté est de ne pas se tromper. Deux contrôles à faire sur la copie. Premier contrôle :
 $Tr(A) = -1$ doit donner $\alpha_{2} = +1$, ce qui est bien le coefficient de $X^{2}$ dans $R$ — si l'on trouve $-1$,
-c'est la convention de s $\bigl($ ig$-$ n $4$ e de $\ast\bigr)$ Q18 qui a été $\bigl(1$ pris $7$ e $\bigr)$ à l'envers. Second contrôle : la structure de $N$,
-triangulaire par blocs avec $S =$ , donne $Tr(N^{k}) = (-4)^{k} + Tr(S^{k})$ ; comme $S$
+c'est la convention de signe de Q18 qui a été prise à l'envers. Second contrôle : la structure de $N$,
+$\bigl(-4 \ast\bigr) \bigl(1 7\bigr) k k k$
+triangulaire par blocs avec $S =$ , donne $Tr(N ) = (-4) + Tr(S )$ ; comme $S$
 $0 S 7 1$
 a pour valeurs propres $8$ et $-6$, on retrouve $-4 + 2 = -2$, $16 + 100 = 116$ et $-64 + 296 = 232$.
 Ce recoupement en deux lignes évite de poursuivre avec une trace fausse, ce qui invaliderait Q22 et
@@ -851,7 +875,8 @@ $\left(00 57 75 \right)\left(yz\right) = 0 \Leftarrow\Rightarrow \right\}5y + 7z
 $\left\{7y + 5z = 0.$
 
 Les deux dernières équations forment un système $2 \times 2$ en $(y,z)$ de déterminant $5 \times 5 - 7 \times 7 =$
-$-Ve2c4t\bigl(/=_{t}(10,$, $0$ d$,$ o $0$ n$)\bigr)$ c. $y$ V $=$ éri $z$ fic $=$ at $0$ io;nla: $N$ pr $e_{t}($ m $1,$ iè $0$ r$,$ e $0)$ es $=$ t $a_{t}($ lo$-$ r $4$ s$,$ s $0$ a$,$ t $0$ is$)$ fa $=$ it$-$ e $4$ e $t_{t}(x1,$ e $0$ s$,$ t $0)$ li.b $\checkmark$ re. Le sous-espace propre est
+$-24 /= 0$, donc $y = z = 0$ ; la première est alors satisfaite et $x$ est libre. Le sous-espace propre est
+$Vect\bigl(^{t}(1,0,0)\bigr)$. Vérification : $N^{t}(1,0,0) =^{t}(-4,0,0) = -4^{t}(1,0,0)$. $\checkmark$
 
 Valeur propre $\lambda = -3$ ( $2\lambda = -6$). $(N + 6I_{3})X = 0$ s'écrit
 
@@ -874,9 +899,12 @@ $0 + 1 + 7 = 8$ et $0 + 7 + 1 = 8$, soit $8^{t}(2,1,1)$. $\checkmark$
 Conclusion. Ces trois vecteurs sont des vecteurs propres associés à des valeurs propres deux à
 deux distinctes : ils forment une famille libre de $\mathbb{R}^{3}$, donc une base. La matrice
 
-$Q = \left(\left(100 -111 211\right)\right) \in GL_{3}(\mathbb{R})$ vérifie $Q^{-1}AQ = \left(\left(-002 -003 004\right)\right).$
+$\left(1 1 2\right) \left(-2 0 0\right)$
+$Q = \left(0 1 1\right) \in GL_{3}(\mathbb{R})$ vérifie $Q^{-1}AQ = \left( 0 -3 0\right).$
+$0 -1 1 0 0 4$
 
-d(Oévnelvoéprpifiaentauseploansslaagperle'imnvièerresicboilliotnénpea.)r le calcul direct $detQ = 1 \times \bigl(1 \times 1 - 1 \times (-1)\bigr) = 2 /= 0$, e $\square$ n
+(On vérifie au passage l'inversibilité par le calcul direct $detQ = 1 \times \bigl(1 \times 1 - 1 \times (-1)\bigr) = 2 /= 0$, en
+développant selon la première colonne.) $\square$
 
 **Commentaire du correcteur.** Trois exigences. D'abord l'ordre : la diagonale de $Q^{-1}AQ$ doit
 être annoncée dans l'ordre des colonnes de $Q$, ici $(-2,-3,4)$ et non $(-3,-2,4)$ ; l'inverser est une
@@ -903,7 +931,8 @@ hypothèse qui rend toute la partie possible.
 **Stratégie.** $\lambda I_{3}-D$ est diagonale : son inversibilité se lit sur ses coefficients diagonaux, tous non nuls
 car $\lambda \in/ \{a,b,c\}$. Ensuite on part de l'équation aux valeurs propres, on isole le terme de perturbation
 et l'on multiplie à gauche par $U^{\top}$.
-**Rédaction.** Inversibilité. $\lambda I_{3} - D = diag(\lambda-a,\lambda-b,\lambda-c)$. Comme $\lambda \in \mathbb{R}\backslash\Bigl(\{a,b,c\}$, ces t $\Bigr)$ rois
+**Rédaction.** Inversibilité. $\lambda I_{3} - D = diag(\lambda-a,\lambda-b,\lambda-c)$. Comme $\lambda \in \mathbb{R}\backslash\{a,b,c\}$, ces trois
+$\Bigl( \Bigr)$
 coefficients sont non nuls, donc la matrice diagonale est inversible, d'inverse $diag \frac{1}{\lambda-a}, \frac{1}{\lambda-b}, \frac{1}{\lambda-c}$ :
 
 $\lambda I_{3} - D \in GL_{3}(\mathbb{R}).$
@@ -934,7 +963,8 @@ $X /= 0$ — c'est la définition d'un vecteur propre, et cette non-nullité ser
 $s = 0$, ou bien $\kappa = 1$. Il faut donc éliminer le cas $s = 0$ : on le fait en remontant à l'expression de
 $X$.
 **Rédaction.** Posons $s = U^{\top}X \in \mathbb{R}$ et $\kappa = tU^{\top}(\lambda I_{3}-D)^{-1}U \in \mathbb{R}$. La question 24 donne $s = \kappa s$,
-et aussi $X = t\bigl(\lambda I_{3} - D\bigr)^{-1}U s.$
+et aussi $-_{1}$
+$X = t\bigl(\lambda I_{3} - D\bigr) U s.$
 
 Supposons $s = 0$ : la relation ci-dessus donne $X = 0$, ce qui contredit le fait que $X$ est un vecteur
 propre (donc non nul). Donc $s /= 0$, et l'égalité $s = \kappa s$ se simplifie par $s$ : $\kappa = 1$, c'est-à-dire
@@ -953,8 +983,9 @@ rien à voir avec $(E_{t})$.
 **Question 26**
 
 **Stratégie.** Il suffit d'expliciter le produit $U^{\top}(\lambda I_{3} - D)^{-1}U$ à l'aide de l'inverse diagonal calculé en
-question 24. $\Bigl( \Bigr)$
-**Rédaction.** D'après la question 24, $(\lambda I_{3} - D)^{-1} = diag \frac{1}{\lambda-a}, \frac{1}{\lambda-b}, \frac{1}{\lambda-c}$ , donc
+question 24.
+$-_{1} \Bigl( \Bigr)$
+**Rédaction.** D'après la question 24, $(\lambda I_{3} - D) = diag \frac{1}{\lambda-a}, \frac{1}{\lambda-b}, \frac{1}{\lambda-c}$ , donc
 
 $\left(_{\frac{u}{\lambda-a}}\right)$
 $\bigl(\lambda I_{3} - D\bigr)^{-1}U = \left(\frac{v}{\lambda-b}\right),$ puis $U^{\top}\bigl(\lambda I_{3} - D\bigr)^{-1}U = \frac{u^{2}}{\lambda - a} + \frac{v^{2}}{\lambda - b} + \frac{w^{2}}{\lambda - c}.$
@@ -1011,8 +1042,8 @@ strictement monotone sur un intervalle réalise une bijection de cet intervalle 
 est l'intervalle des limites aux bornes) :
 • sur $I_{1}$, $F$ est une bijection de $] - \infty,a[$ sur $] - \infty,0[$ ; comme $0 \in/ ] - \infty,0[$, $F$ ne s'annule pas sur
 $I_{1}$ (on le voit aussi directement : $F < 0$ sur $I_{1}$) ;
-•• ssuurr $II_{3}^{2}$,, $FF$ eesstt uunnee bbiijjeeccttiioonn ddee $\right]ab,,cb\left[$ ssuurr $\mathbb{R}\mathbb{R}$ :: iill eexxiissttee uunn uunniiqquuee $\rho\rho_{2}^{1} \in\in\right]ba,,cb\left[$ tteellqquuee $FF\left(\rho\rho_{2}^{1}\right)==00$;;
-
+• sur $I_{2}$, $F$ est une bijection de $\right]a,b\left[$ sur $\mathbb{R}$ : il existe un unique $\rho_{1} \in\right]a,b\left[$ tel que $F\left(\rho_{1}\right) = 0$ ;
+• sur $I_{3}$, $F$ est une bijection de $b,c$ sur $\mathbb{R}$ : il existe un unique $\rho_{2} \in b,c$ tel que $F \rho_{2} = 0$ ;
 • sur $I_{4}$, $F$ est une bijection de $]c,+\infty[$ sur $]0,+\infty[$ ; comme $0 \in/ ]0,+\infty[$, $F$ ne s'annule pas sur $I_{4}$
 (là encore $F > 0$ sur $I_{4}$).
 Ainsi $F$ s'annule en exactement deux points, et comme $\rho_{1} < b < \rho_{2}$ :
@@ -1056,9 +1087,9 @@ a intersection — d'où la disjonction annoncée par l'énoncé.
 
 question 27.
 Cas $t > 0$ : alors $1/t > 0$.
-•• $F$ SSuu $($ rr $\rho II)_{2}^{1}$,, $=FF0\left(I<I_{2}^{1}\right)1=/=t]=-\mathbb{R}F\infty$: $(,$ u $\lambda0$ n $[($ e $t$ n$)$ ue$)$ nceionqnturteaieîsnnotelup $\lambda$ taios $(t$ n $1)/\lambda<t_{1}>(\rho t)0$.. D:Caoounmccum $\lambda$ nee $(tF$ s$)$ ol $\in$ eust$]$ t $a$ io$,$ sn $\rho$ t.ri $[$ c.tement décroissante sur $I_{2}$,
-
-$1 1 1 1 1 1$
+• Sur $I_{1}$, $F\left(I_{1}\right)=] - \infty,0[$ ne contient pas $1/t > 0$ : aucune solution.
+• Sur $I_{2}$, $F I_{2} = \mathbb{R}$ : une unique solution $\lambda_{1}(t)$. Comme $F$ est strictement décroissante sur $I_{2}$,
+$F(\rho_{1}) = 0 < 1/t = F(\lambda_{1}(t))$ entraîne $\lambda_{1}(t) < \rho_{1}$. Donc $\lambda_{1}(t) \in]a,\rho_{1}[$.
 • Sur $I_{3}$, de même, une unique solution $\lambda_{2}(t) \in]b,\rho_{2}[$.
 • Sur $I_{4}$, $F(I_{4}) =]0,+\infty[$ contient $1/t$ : une unique solution $\lambda_{3}(t) \in]c,+\infty[$.
 
@@ -1067,9 +1098,9 @@ D'où trois solutions, et l'encadrement
 $t > 0 : a < \lambda_{1}(t) < \rho_{1} < b < \lambda_{2}(t) < \rho_{2} < c < \lambda_{3}(t).$
 
 Cas $t < 0$ : alors $1/t < 0$.
-•• SSduuécrrr $I$ o $I_{2}^{1}$ is,,s $FF$ an $\left($ t $IIe_{2}^{1}\right)$ d $==$ on$]\mathbb{R}$ n$-$ e: $\infty\lambda$ un$,(t0$ e$)[$ u $>$ cnoin $\rho$ qtui.eenDstool $1$ nu$/$ ct $t$ i $\lambda$ o:nu $(t\lambda$ n$)_{2}$ e $\in(t$ u$)]$ n $\rho$,ieq$,$ tu $bF$ e $[$. $($ s $\lambda$ o $l_{2}$ u $($ t $t$ i$)$ o$)$ n $=\lambda1^{1}/(tt)<\in0] -=\infty F,(\rho a_{1}[$.$)$ avec $F$ strictement
-
-$2 1 2 1$
+• Sur $I_{1}$, $F\left(I_{1}\right) =] - \infty,0[$ contient $1/t$ : une unique solution $\lambda_{1}(t) \in] - \infty,a[$.
+• Sur $I_{2}$, $F I_{2} = \mathbb{R}$ : une unique solution $\lambda_{2}(t)$, et $F(\lambda_{2}(t)) = 1/t < 0 = F(\rho_{1})$ avec $F$ strictement
+décroissante donne $\lambda_{2}(t) > \rho_{1}$. Donc $\lambda_{2}(t) \in]\rho_{1},b[$.
 • Sur $I_{3}$, de même, une unique solution $\lambda_{3}(t) \in]\rho_{2},c[$.
 
 • Sur $I_{4}$, $F(I_{4}) =]0,+\infty[$ ne contient pas $1/t < 0$ : aucune solution.
@@ -1099,12 +1130,11 @@ question 24 lu à l'envers.
 **Rédaction.** Notons $\mathcal{S}$ l'ensemble des solutions de $(E_{t})$.
 
 Étape 1 : $a$, $b$, $c$ ne sont pas valeurs propres de $D(t)$. Traitons $a$, les deux autres étant identiques.
-SpEurnepmrpeiopèsrooerntcsaon $D$ mt, $($ p $t($ o$)aX$ s $I$ an $=-$ te $aD$ d $X$ e$)X$ acve $=$ tetce $0X$,égs$/=$ oailti $0$ té $d$. $i$ Ad $a$ o $g$ lon $(0$ rns$,$ e $attU-u\left(bU,Ua^{\top \top}-XXc\right))=X=(=0aI$; $0^{3}$ o$-$;rc $Dt$ om$)/=X$ m $0$ e $=$ e $a$ t $d-iuagb/=(/=0,0a0$, $-$ deto $b$ n $a,$ c $a-U-c^{\top}c/=X)X0=$., Lle $0$ as.
-
-$3$
-d $Ue_{\top}$ u $X$ x d $=$ er $u$ ni $x$ ère$/=$ s c $0$ o,mcepoqsuainctoesntdreed $X$ it $U$ s $o_{\top}$ n $X$ t n $=$ ull $0$ e.s D: o $X$ nc $=a^{t}\in(/xS_{1},p0\bigl(,D0)(t$ a$)$ v $\bigr)$,ecet $xd_{1}$ e$/=$ m $0$ êm(cear $b,Xc \in//=S0p$) $\bigl($. $D$ M $(t$ a$)$ i $\bigr)$ s.alors
-
-$1$
+Supposons $D(t)X = aX$ avec $X /= 0$. Alors $tU \left(U^{\top}X\right)= (aI_{3} - D)X = diag(0,a - b,a - c)X$. La
+première composante de cette égalité donne $tu U^{\top}X = 0$ ; or $t /= 0$ et $u /= 0$, donc $U^{\top}X = 0$.
+En reportant, $(aI_{3} - D)X = 0$, soit $diag(0,a - b,a - c)X = 0$ ; comme $a - b /= 0$ et $a - c /= 0$, les
+deux dernières composantes de $X$ sont nulles : $X = t(x_{1},0,0)$ avec $x_{1} /= 0$ (car $X /= 0$). Mais alors
+$U^{\top}X = ux_{1} /= 0$, ce qui contredit $U^{\top}X = 0$. Donc $a \in/ Sp\bigl(D(t)\bigr)$, et de même $b,c \in/ Sp\bigl(D(t)\bigr)$.
 Étape 2 : $Sp(D(t)) \subset \mathcal{S}$. Soit $\lambda \in Sp(D(t))$. D'après l'étape 1, $\lambda \in \mathbb{R}\backslash\{a,b,c\}$ ; les questions 24
 à 26 s'appliquent donc et donnent $\lambda \in \mathcal{S}$.
 Étape 3 : $\mathcal{S} \subset Sp(D(t))$. Soit $\lambda \in \mathcal{S}$. Par définition de $(E_{t})$, les trois quotients $\frac{u^{2}}{\lambda-a}$, etc., ont un
@@ -1114,8 +1144,8 @@ $\left(_{\frac{u}{\lambda-a}}\right)$
 $X = \bigl(\lambda I_{3} - D\bigr)^{-1}U = \left(\frac{v}{\lambda-b}\right).$
 $\frac{w}{\lambda-c}$
 
-$\bigl($ C $\lambda$ e $I$ ve$-$ cte $D$ u $\bigr)$ r $X$ est $=$ no $U$ n, nsuoilt, c $D$ ar $Xu=/= \lambda0X$ do$-$ nn $U$ e .déDjà'auuntereprpeamrti,èrlee ccoamlcpuol sdaentlea nqounesntuiollne.2P6adrocnonnest $U$ r $u_{\top}$ c $X$ tion $=$,
-$3$
+Ce vecteur est non nul, car $u /= 0$ donne déjà une première composante non nulle. Par construction,
+$\bigl(\lambda I_{3} - D\bigr)X = U$, soit $DX = \lambda X - U$. D'autre part, le calcul de la question 26 donne $U^{\top}X =$
 $F(\lambda) = \frac{1}{t}$ (c'est exactement l'équation $(E_{t})$). Donc
 
 $D(t)X = DX + tU\bigl(U^{\top}X\bigr) = \bigl(\lambda X - U\bigr) + tU \times \frac{1}{t} = \lambda X - U + U = \lambda X.$
@@ -1147,9 +1177,9 @@ II — Les limites
 **Stratégie.** L'existence des $g_{i}$ est exactement le contenu du théorème de la bijection, déjà utilisé en
 question 27 : chaque restriction de $F$ est continue et strictement monotone sur un intervalle. Les
 valeurs et limites de $g_{2}$ se lisent alors en « retournant » celles de $F$ sur $]a,b[$.
-rdaetilo **R** an **é** bn **d** iej **a** ellc **c** et **t** si **i** oa **o** nn **n**,s**.** eplElôexleirsédtaealnniscsee $I$. $u_{i}$)Pneeotubsritj $i$ reic $\in$ cttie $\left[$ o $1$ mn$,$ e $4$ dn $\right]$ et, ld $I$ aécrseruosrtisrlsi'ciantnittoeenrv(daqelulee $F$ s $F$ tài $($ o $I$ nl'i$)$ 2n,7tee:trv $F$ saa $l^{\prime}$ lre $<$ é $I$ c $0^{i}$ ip)e.rsotDqc'uaoepnrt $g$ èinseulseett(chfooénnotcritènimounee
-
-$i i i$
+**Rédaction.** Existence. Pour $i \in \left[1,4\right]$, la restriction de $F$ à l'intervalle $I_{i}$ est continue (fonction
+rationnelle sans pôle dans $I_{i}$) et strictement décroissante (question 27 : $F^{\prime} < 0$). D'après le théorème
+de la bijection, elle réalise une bijection de $I_{i}$ sur l'intervalle $F(I_{i})$, et sa réciproque $g_{i}$ est continue
 et strictement décroissante sur $F(I_{i})$. Les images ont été déterminées en question 27 :
 
 $g_{1} :] - \infty,0[ \rightarrow ] - \infty,a[, g_{2} : \mathbb{R} \rightarrow]a,b[, g_{3} : \mathbb{R} \rightarrow]b,c[, g_{4} :]0,+\infty[ \rightarrow ]c,+\infty[,$
@@ -1159,12 +1189,11 @@ Valeur $g_{2}(0)$. Par définition de $\rho_{1}$ (question 27) : $\rho_{1} \in]a
 
 $g_{2}(0) = \rho_{1}.$
 
-$g$ aLuixmbitoersndees d $g_{2}$ e. $\mathbb{R}g_{2}$ soenstt ldaornéccilpersobqourendese dlaeb$]a$ ij$,$ e $b$ c $[$ t,ioanppdaérciréoeissseanntseen $F$ s $\vert_{]}i_{a}n_{,b}v_{[}$ e$:$ r$]$ s $a$ e$,$: $b[$ q $\rightarrow$ ua $\mathbb{R}$ nd. L $F$ e $($ s $\lambda$ l$)$ im $\rightarrow$ ite $+$ s $\infty$ de,
-
-$2$
-dmc'oeinnstnoerqéruaeeitp $\lambda$ a $F$ r $\rightarrow(ag$, $a($ d $y^{+}$ o$)$,n$)$ ce $\rightarrow$ taqd $F$ uma $($ en $\ell$ t$)$ dufi $F$ nne $($ i, $\lambda$ li$)$ aml $\rightarrow$ oirtse$-$ q $\ell\infty$ u $\in$ e, $[Fa$ c'$,($ e $bg$ s $[$ t $($ e $y$ qn$)$ u$)+$ e $=\infty\lambda y\rightarrow$; $\rightarrow$ si $b^{-}$ l $+$'o. $\infty$ nFaov:rmaaitebls $\ell$ lue $>$ mrdee $a$ n.,t,lDa $g$ o $c^{2}$ nocenst $\ell$ tin $=$ duéict $a$ ré.odiLsesea $F$ nmteêenmee $\ell$ t
-
-$2 2$
+Limites de $g_{2}$. $g_{2}$ est la réciproque de la bijection décroissante $F\vert_{]a,b[} :]a,b[ \rightarrow \mathbb{R}$. Les limites de
+$g_{2}$ aux bornes de $\mathbb{R}$ sont donc les bornes de $]a,b[$, appariées en sens inverse : quand $F(\lambda) \rightarrow +\infty$,
+c'est que $\lambda \rightarrow a^{+}$, et quand $F(\lambda) \rightarrow -\infty$, c'est que $\lambda \rightarrow b^{-}$. Formellement, $g_{2}$ est décroissante et
+minorée par $a$, donc admet une limite $\ell \in [a,b[$ en $+\infty$ ; si l'on avait $\ell > a$, la continuité de $F$ en $\ell$
+donnerait $F(g_{2}(y)) \rightarrow F(\ell)$ fini, alors que $F(g_{2}(y)) = y \rightarrow +\infty$ : absurde. Donc $\ell = a$. Le même
 argument en $-\infty$ (limite croissante majorée par $b$) donne $b$. Ainsi
 
 $y_{\rightarrow}lim_{+\infty}g_{2}(y) = a$ et $y_{\rightarrow}lim_{-\infty}g_{2}(y) = b.$
@@ -1189,11 +1218,13 @@ est $F(\lambda) = 1/t$, donc que l'argument des $g_{i}$ est $1/t$ et non $t$.
 que $1/t \in F(I_{i})$.
 Cas $t > 0$ (alors $1/t > 0$) : d'après la question 28, $\lambda_{1}(t) \in I_{2}$, $\lambda_{2}(t) \in I_{3}$, $\lambda_{3}(t) \in I_{4}$. Donc
 
-$t > 0 : \lambda_{1}(t) = g_{2}\bigl(\frac{1}{t}\bigr), \lambda_{2}(t) = g_{3}\bigl(\frac{1}{t}\bigr), \lambda_{3}(t) = g_{4}\bigl(\frac{1}{t}\bigr).$
+$\bigl( \bigr) \bigl( \bigr) \bigl( \bigr)$
+$t > 0 : \lambda_{1}(t) = g_{2} \frac{1}{t} , \lambda_{2}(t) = g_{3} \frac{1}{t} , \lambda_{3}(t) = g_{4} \frac{1}{t} .$
 
 Cas $t < 0$ (alors $1/t < 0$) : d'après la question 28, $\lambda_{1}(t) \in I_{1}$, $\lambda_{2}(t) \in I_{2}$, $\lambda_{3}(t) \in I_{3}$. Donc
 
-$t < 0 : \lambda_{1}(t) = g_{1}\bigl(\frac{1}{t}\bigr), \lambda_{2}(t) = g_{2}\bigl(\frac{1}{t}\bigr), \lambda_{3}(t) = g_{3}\bigl(\frac{1}{t}\bigr).$
+$\bigl( \bigr) \bigl( \bigr) \bigl( \bigr)$
+$t < 0 : \lambda_{1}(t) = g_{1} \frac{1}{t} , \lambda_{2}(t) = g_{2} \frac{1}{t} , \lambda_{3}(t) = g_{3} \frac{1}{t} .$
 
 On vérifie la cohérence des domaines : pour $t > 0$, $1/t \in]0,+\infty[= F(I_{4})$, ce qui légitime $g_{4}(1/t)$
 ; pour $t < 0$, $1/t \in] - \infty,0[= F(I_{1})$, ce qui légitime $g_{1}(1/t)$ ; les $g_{2}$ et $g_{3}$ sont définies sur $\mathbb{R}$ tout
@@ -1211,22 +1242,22 @@ au lieu de $1/t$.
 $t \mapsto 1/t$). Il reste à calculer les deux limites en $0^{+}$ et en $0^{-}$ et à constater qu'elles coïncident ; on
 prolonge alors par cette valeur commune.
 **Rédaction.** Continuité sur $\mathbb{R}^{\ast}$. Sur $]0,+\infty[$, $\lambda_{1} = g_{2}\circ\iota$ où $\iota(t) = 1/t$ ; $\iota$ est continue de $]0,+\infty[$
-$]$ d$-$ an $\infty$ s $],00,[+$, $\lambda\infty[=\subset g\mathbb{R}\circ$ e $\iota$ t a $gv_{2}$ eces $\iota$ t $\bigl(]$ c$-$ on $\infty$ tin$,$ u $0$ e $[\bigr)$ s $=$ ur$] -\mathbb{R}\infty$ (q$,$ u $0$ e $[$,stqiouni e3s0t)b,iednonlec d $\lambda o_{1}$ measitnecodneti $g$ nu,eetsu $g$ r $]$ c $0$ o$,$ n $+$ ti $\infty$ nu $[$.e :S $\lambda$ ur
-
-$1 1 1 1 1$
+dans $]0,+\infty[\subset \mathbb{R}$ et $g_{2}$ est continue sur $\mathbb{R}$ (question 30), donc $\lambda_{1}$ est continue sur $]0,+\infty[$. Sur
+$] - \infty,0[$, $\lambda_{1} = g_{1} \circ \iota$ avec $\iota\bigl(] - \infty,0[\bigr) =] - \infty,0[$, qui est bien le domaine de $g_{1}$, et $g_{1}$ continue : $\lambda_{1}$
 est continue sur $] - \infty,0[$.
-quesLtiimonite30e,n $0^{+}$. Quand $t \rightarrow 0^{+}$, $1/t \rightarrow +\infty$, donc par composition des limites et d'après la
+Limite en $0^{+}$. Quand $t \rightarrow 0^{+}$, $1/t \rightarrow +\infty$, donc par composition des limites et d'après la
+question 30,
+$lim_{+} \lambda_{1}(t) =_{y\rightarrow}lim_{+\infty}g_{2}(y) = a.$
+$t\rightarrow0$
+Limite en $0^{-}$. Quand $t \rightarrow 0^{-}$, $1/t \rightarrow -\infty$. Il faut donc la limite de $g_{1}$ en $-\infty$. La fonction $g_{1}$
+est la réciproque de la bijection décroissante $F\vert_{]-\infty,a[} :]-\infty,a[ \rightarrow ]-\infty,0[$ ; par le même argument
+qu'en question 30, la limite de $g_{1}$ aux bornes de $] - \infty,0[$ s'obtient en renversant : quand $y \rightarrow 0^{-}$,
+$g_{1}(y) \rightarrow -\infty$, et quand $y \rightarrow -\infty$, $g_{1}(y) \rightarrow a^{-}$. (Précisément : $g_{1}$ est décroissante et majorée par $a$
+sur $]-\infty,0[$, donc admet en $-\infty$ une limite $\ell \in]-\infty,a]$ ; si $\ell < a$, la continuité de $F$ en $\ell$ donnerait
+$y = F(g_{1}(y)) \rightarrow F(\ell)$ fini, contradiction avec $y \rightarrow -\infty$. Donc $\ell = a$.) Ainsi
 
-$t_{\rightarrow}lim_{0^{+}} \lambda_{1}(t) =_{y\rightarrow}lim_{+\infty}g_{2}(y) = a.$
-
-qesut'elLnaimrqéuicteiepstreionoqnu $0^{-}$ 3e0.d,eQlalualaibnmidjietc $t$ et $\rightarrow$ idoen $0gd^{-}$ é,ca $1$ ruo$/$ xi $t$ sbs $\rightarrow$ aonrt$-$ nee $\infty$ s $F$ d. $\vert_{]}e_{-}$ I $l_{\infty}]$ f$-_{,}a_{a}u_{[}\infty$ t$:],$ d$-0$ o $[$ n $\infty$ sc'$,$ ol $a$ ab $[$ tli $\rightarrow$ iemnti$]$ t$-$ een $\infty$ der$,$ e $g0n^{1}[$ ve;ernpsaa$-$ rnt $\infty$ le:.mqLêumaanefdoanr $y$ cgt $\rightarrow$ uiomn $0e_{-}$ n $g^{1}$ t,
-
-$1$
-$g$ s $yu^{1}=($ r $y])F-\rightarrow(\infty g -(,y0\infty)[$,$)$,d $\rightarrow$ eotn $F$ cqu $($ a $\ell$ ad$)$ nmfiden $y$ ti,e $\rightarrow$ cno$-$ n$-$ t $\infty$ r $\infty$ ad,ui $g$ n $c^{1}$ tei $($ o $y$ lin$)$ m $\rightarrow$ aitvee $a$ c $\ell^{-}y\in$. $\rightarrow]$ ($-$ Pr$-\infty$ é $\infty$ c$,$ is $a$.é$]$ mD;eosnint $\ell$ c: $<\ell g=a^{1}$, $a$ els.a)tcAdoénicntrsioniiusistaéndtee e $F$ t emna $\ell$ jodroéennpearrai $a$ t
-
-$1$
-
-$t_{\rightarrow}lim_{0^{-}} \lambda_{1}(t) =_{y\rightarrow}lim_{-\infty}g_{1}(y) = a.$
+$lim_{-} \lambda_{1}(t) =_{y\rightarrow}lim_{-\infty}g_{1}(y) = a.$
+$t\rightarrow0$
 
 Conclusion. Les deux limites en $0$ existent et valent $a$. En posant $\lambda_{1}(0) = a$, la fonction ainsi
 prolongée est continue en $0$, et elle l'est sur $\mathbb{R}^{\ast}$ : elle est continue sur $\mathbb{R}$.
@@ -1256,13 +1287,15 @@ rapport cherché.
 sur $F(I_{i})$. Comme $t \mapsto 1/t$ est dérivable sur $\mathbb{R}^{\ast}$, la question 31 montre que $\lambda_{1}$ est dérivable sur
 $]0,+\infty[$ (où $\lambda_{1} = g_{2} \circ \iota$) et sur $] - \infty,0[$ (où $\lambda_{1} = g_{1} \circ \iota$).
 Dérivabilité en $0$. Posons, pour $t \in \mathbb{R}^{\ast}$, $\epsilon(t) = \lambda_{1}(t) - a$. D'après la question 28, $\lambda_{1}(t) \in]a,\rho_{1}[$
-sqiu $t$ an $>$ d $0t$ e $\rightarrow$ t $\lambda0_{1}$. $($ É $t)$ c $\in$ riv$]$ o$-$ ns $\infty$ la$,a$ r $[$ elsait $t$ io $<$ n $0F$: $(\lambda$ da $($ n $t)$ s$)$ l $=$ es $1$ d$/$ e $t$ u:x cas $\epsilon(t) /= 0$, et d'après la question 32 $\epsilon(t) \rightarrow 0$
-$1$
+si $t > 0$ et $\lambda_{1}(t) \in] - \infty,a[$ si $t < 0$ : dans les deux cas $\epsilon(t) /= 0$, et d'après la question 32 $\epsilon(t) \rightarrow 0$
+quand $t \rightarrow 0$. Écrivons la relation $F(\lambda_{1}(t)) = 1/t$ :
+
 $\frac{u^{2}}{\epsilon(t)} + \frac{v^{2}}{\lambda_{1}(t) - b} + \frac{w^{2}}{\lambda_{1}(t) - c} = \frac{1}{t}.$
 
 Multiplions par $t$ (licite, $t /= 0$) :
 
-$\frac{tu^{2}}{\epsilon(t)} + t\bigl(\frac{v^{2}}{\lambda_{1}(t) - b} + \frac{w^{2}}{\lambda_{1}(t) - c}\bigr) = 1.$
+$\frac{tu^{2}}{\epsilon(t)} + t \frac{v^{2}}{\lambda_{1}(t) - b} + \frac{w^{2}}{\lambda_{1}(t) - c} = 1.$
+$\bigl( \bigr)$
 
 Quand $t \rightarrow 0$, $\lambda_{1}(t) \rightarrow a$ (question 32) avec $a /= b$ et $a /= c$, donc la parenthèse tend vers la quantité
 finie $\frac{v^{2}}{a - b} + \frac{w^{2}}{a - c}$ ; multipliée par $t \rightarrow 0$, elle tend vers $0$. Par différence,
@@ -1279,8 +1312,9 @@ $\lambda_{1}^{\prime}(0) = u^{2}.$
 
 Ainsi $\lambda_{1}$ est dérivable sur $\mathbb{R}$ tout entier.
 
-pl'uauisLtoe $\lambda$ r $s_{3}$ is $($ de $t$ e$)$ lu' $\rightarrow$ éxnaou $c$ ntcr(éetes:.rmLeesminêgmuleierrai $w$ s $o^{2}$ n$/$ n $(\lambda$ e $m_{3}($ e $t)$ nt$-$, m $c)$ e)n, édoavnence, $\lambda s^{2}$ a $(t$ n$)$ s $\rightarrow$ jus $b$ ti(fitceartmioensisnugpuplliéemr $v$ e $n^{2}/$ ta $(\lambda$ i $r^{2}$ e $(t$ c$)$ o$-$ mm $b)$ e)
-
+Les deux autres. Le même raisonnement, mené avec $\lambda_{2}(t) \rightarrow b$ (terme singulier $v^{2}/(\lambda_{2}(t) - b)$)
+puis $\lambda_{3}(t) \rightarrow c$ (terme singulier $w^{2}/(\lambda_{3}(t) - c)$), donne, sans justification supplémentaire comme
+l'autorise l'énoncé :
 $\lambda_{2}^{\prime}(0) = v^{2}$ et $\lambda_{3}^{\prime}(0) = w^{2}.$
 
 $\square$
@@ -1297,16 +1331,16 @@ valeurs annoncées pour $\lambda_{2}^{\prime}(0)$ et $\lambda_{3}^{\prime}(0)$.
 
 **Question 34**
 
-$g$ fi $S_{2}$ n **tr** ae **a** ln **t** r **é** a $0$ **g** $s^{+}$ s **i** e **e** (md**.** ébOjlàenclreoesnpnraéursteudlpteaartlascdoqnuesteisqntuuioeitnsét)3io1ent:sde3en2 $g+e_{1}$ t $\infty$ e3n3c $0$ o $e^{-}$ nmmu(dneéeteiennrtm$-$ eri $\infty$ npér,eé $1$ tea$/$ nt $t$ io $\rightarrow$ qnue $0$ ds,etieoltanisl3es2n'a)s.igbiLtileidtecéoldmaumlismpeneittceatridreee.
-
-$1/t$ **R** $\rightarrow$ **é** $0$ **da**; **c** $g$ **tio** é **n** ta**.** ntLciomnittienueens $+$ ur $\infty\mathbb{R}$. (qPuoeusrtio $t$ n $>$ 30 $0$), : $\lambda_{1}(t) = g_{2}(1/t)$ (question 31). Quand $t \rightarrow +\infty$,
-$2$
+**Stratégie.** On repart de la question 31 : en $+\infty$ comme en $-\infty$, $1/t \rightarrow 0$, et il s'agit de la limite de
+$g_{2}$ en $0^{+}$ (déjà connue par continuité) et de $g_{1}$ en $0^{-}$ (déterminée en question 32). Le commentaire
+final rassemble les résultats des questions 32 et 33 en une interprétation de la sensibilité du spectre.
+**Rédaction.** Limite en $+\infty$. Pour $t > 0$, $\lambda_{1}(t) = g_{2}(1/t)$ (question 31). Quand $t \rightarrow +\infty$,
+$1/t \rightarrow 0$ ; $g_{2}$ étant continue sur $\mathbb{R}$ (question 30) :
 
 $t_{\rightarrow}li_{+}m_{\infty}\lambda_{1}(t) = g_{2}(0) = \rho_{1}.$
 
-$g (y$ L$)$ im $\rightarrow$ it$-$ e $\infty$ enq$-$ ua $\infty$ n.d $y$ Po $\rightarrow$ ur $0t_{-}$. $<$ D $0$ o,n $\lambda c_{1}(t) = g_{1}(1/t)$, et $1/t \rightarrow 0^{-}$ quand $t \rightarrow -\infty$. Or (question 32)
-
-$1$
+Limite en $-\infty$. Pour $t < 0$, $\lambda_{1}(t) = g_{1}(1/t)$, et $1/t \rightarrow 0^{-}$ quand $t \rightarrow -\infty$. Or (question 32)
+$g_{1}(y) \rightarrow -\infty$ quand $y \rightarrow 0^{-}$. Donc
 $lim \lambda_{1}(t) = -\infty.$
 $\frac{t\rightarrow-\infty}{lim \lambda_{1}(t) = \rho_{1} et lim \lambda_{1}(t) = -\infty.}$
 
@@ -1334,8 +1368,9 @@ et les trois inégalités inverses pour $t < 0$. C'est cohérent avec le fait qu
 $X^{\top}TX = (U^{\top}X)^{2} \geqslant 0$ : ajouter $tT$ avec $t > 0$ « pousse » le spectre vers le haut.
 4. Entrelacement et saturation. Pour $t > 0$, la question 28 confine $\lambda_{1}(t)$ dans $]a,\rho_{1}[$ et $\lambda_{2}(t)$ dans
 $]b,\rho_{2}[$ : ces deux valeurs propres restent bornées quelle que soit l'amplitude de la perturbation, et
-pvcoaanlretvuevrregpresrnot $+$ pvr $\infty$ eer.s: $\rho$ A $l^{1}$ eusettdr $\rho$ eem $u^{2}$ xqeunatauntddriet $t$ s, $\rightarrow$ urens $+$ ete $\infty$ pnetr(tpmuiérêbgméaeetsicoaenlncdtureleqrluaeensgcvia- $1$ dleenusesruspspeaurvotepc«re $g$ e $s^{3}$ m)d.peSoe $D$ rut,elere $\lambda$ n $»^{3}$ tr $($ qe $t$ u$)$ la' $=$ ucéne $g$ e $s^{4}($ sa $1$ evu$/$ e $t$ lec$)$
-
+convergent vers $\rho_{1}$ et $\rho_{2}$ quand $t \rightarrow +\infty$ (même calcul que ci-dessus avec $g_{3}$). Seule $\lambda_{3}(t) = g_{4}(1/t)$
+part vers $+\infty$. Autrement dit, une perturbation de rang $1$ ne peut « emporter » qu'une seule
+valeur propre : les deux autres restent piégées entre les valeurs propres de $D$, entrelacées avec
 elles.
 5. Symétriquement, pour $t < 0$, ce sont $\lambda_{2}$ et $\lambda_{3}$ qui restent bornées (elles tendent vers $\rho_{1}$ et $\rho_{2}$
 quand $t \rightarrow -\infty$) et $\lambda_{1}$ qui s'échappe vers $-\infty$ — c'est précisément la limite calculée ci-dessus.
@@ -1357,8 +1392,9 @@ $\square$
 **Commentaire du correcteur.** La question comporte deux limites et un commentaire ;
 répondre aux seules limites, c'est laisser la moitié de la question. Sur les limites, l'asymétrie est
 le piège : en $+\infty$ on tombe sur $g_{2}(0) = \rho_{1}$, valeur finie obtenue par simple continuité, alors qu'en
-sc$-$ eo $\infty$ rnatiitnc'ufeaistutéx $g$, $(^{1}$ Qeta3u2la)v,fiodgiésuirnriveaaglbeeilmditeoén $0$ e $t^{-}$ tr,ec.dooePffinocucriuenlneetcdloiemmsimteenesniintbfiailinirtieeé,.eleÉxpcfolrinicrdietea«t(tpQean3rd3s)uy, memsétotnlraoiets,otn $\lambda$ ai $b^{1}$ eil $\rightarrow$ eitté $\rho$ c $d^{1}$ ounefinsnpe$-$ ecm $\infty$ treen»t:
-
+$-\infty$ c'est $g_{1}$ au voisinage de $0^{-}$, donc une limite infinie. Écrire « par symétrie, $\lambda_{1} \rightarrow \rho_{1}$ en $-\infty$ »
+serait faux, et la figure le montre. Pour le commentaire, le fond attendu est la stabilité du spectre :
+continuité (Q32), dérivabilité et coefficient de sensibilité explicite (Q33), monotonie et confinement
 (Q28). C'est ce qui justifie, dans le contexte du sujet, qu'un calcul mené sur une matrice approchée
 donne des valeurs propres — donc des pulsations, donc des trajectoires — utilisables : c'est bien
 ainsi que Le Verrier a pu prédire la position de Neptune à moins d'un degré près.

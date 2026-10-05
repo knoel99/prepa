@@ -35,9 +35,9 @@ développement limité de la Q3.1 ou des limites de la Q3.5; les questions 4 et 
 et indépendantes de l'analyse qui précède.
 ## Exercice 1
 
-(LneusmDinéardnoisctaetstoiuodtnelu'leisgxuneerelclseicedet,ed $n1$ e $\geqslant$ àco $n5$ l)o,né $E$ tnaen $=$ std $\mathbb{C}$ ce $e^{n}$ s $l^{-}$ le $m^{1}[$ da $X$ etsr$]$,icc $d$ oes $i$ o $m$ rsdo $E$ onnt $=$ npée $n$ rsi,sdedeta $u\mathscr{B}$ n $($ s $P=\left[0,(nP).^{0}-,.1..\right]$,$,P$ l $a^{n-}c^{1}$ o$)$ loanvneec $P$ n $u^{j}$ m $=$ ér $Xo^{j}\ell$.
-
-$\ell-1$
+Dans tout l'exercice, $n \geqslant 5$, $E = \mathbb{C}_{n-1}[X]$, $dimE = n$, et $\mathscr{B} = (P_{0},...,P_{n-1})$ avec $P_{j} = X^{j}$.
+Les indices de lignes et de colonnes des matrices sont pris dans $\left[0,n - 1\right]$, la colonne numéro $\ell$
+(numérotation usuelle de $1$ à $n$) étant celle des coordonnées de $u(P_{\ell-1})$.
 
 **Question 1.1**
 
@@ -62,7 +62,9 @@ associée » : c'est ce qui autorise à raisonner sur les valeurs, comme ci-dess
 
 **Rédaction.** Soit $j \in \left[0,n - 1\right]$. La formule du binôme de Newton donne
 
-$u(P_{j}) = (X + 1)^{j} = \sum_{i=0}^{j}\bigl(ji\bigr)X^{i},$ c'est-à-dire $u(P_{j}) = \sum_{i=0}^{j}\bigl(ji\bigr)P_{i} .$
+$u(P_{j}) = (X + 1) = \sum_{i=0}^{j} X ,$ c'est-à-dire $u(P_{j}) = \sum_{i=0}^{j} P_{i} .$
+$j \bigl(j\bigr) i \bigl(j\bigr)$
+$i i$
 
 $\square$
 
@@ -75,10 +77,10 @@ jusqu'à $n - 1$) évite l'ambiguïté sur les coefficients nuls.
 **Rédaction.** D'après la question 1.2, la colonne de $M$ associée à $P_{j}$ a pour coefficient de ligne $i$
 le nombre $\bigl(_{i}^{j}\bigr)$, avec la convention $\bigl(_{i}^{j}\bigr) = 0$ pour $i > j$. Donc
 
-$\left(1 1 1 1 \cdot\cdot\cdot \bigl(_{n-}1_{1}\bigr)\right)$
-$\left(0 1 2 3 \cdot\cdot\cdot \bigl(_{1 n-1}\bigr)\right)$
-$M = \Bigl(\bigl(_{i}^{j}\bigr)\Bigr)_{0\leqslant i,j\leqslant n-1} = \left(00 00 10 31 \cdot\cdot\cdot\cdot\cdot\cdot \bigl(n-_{3}^{2}1\bigr)\right).$
-
+$\left(1 1 1 1 \cdot\cdot\cdot 1 \right)$
+$0 1 2 3 \cdot\cdot\cdot \bigl(_{1}^{n-1}\bigr)$
+$\Bigl( j \Bigr) \left(0 0 1 3 \cdot\cdot\cdot \bigl(_{2}^{n-1}\bigr)\right)$
+$M = \bigl(i\bigr) 0_{\leqslant i,j\leqslant n-1} = \left(0 0 0 1 \cdot\cdot\cdot \bigl(_{3}^{n-1}\bigr)\right).$
 $\left($... ... ... ... ... ... $\right)$
 
 $0 0 0 0 \cdot\cdot\cdot 1$
@@ -87,14 +89,18 @@ C'est la matrice de Pascal : triangulaire supérieure, à diagonale constante é
 
 Les colonnes demandées, écrites en colonnes de $\mathbb{C}^{n}$ (numérotation de $1$ à $n$) :
 
-$\left(\bigl(k-_{0}1\bigr)\right) \left(k -1 1\right)$
-
-$\left(1\right) \left(1\right) \left(\bigl(_{1}^{k-}.^{1}\bigr)\right) \left(\bigl(_{2}^{k-}.^{1}\bigr)\right)$
-
-$C_{1} = \left(\left(00$.. $\right)\right), C_{2} = \left(\left(10$.. $\right)\right), C_{k} = \left(\left(\bigl(k_{k}-_{-}$.. $1_{1}\bigr)\right)\right) = \left(\left(k -1$.. $1\right)\right) (k \in \left[3,n - 2\right]),$
-
-$0$. $0$. $\left(\left( 0$... $\right)\right) \left(\left( 0$.. $\right)\right)$
-
+$k_{-1} \left( 1 \right)$
+$\left(\bigl( \bigr)\right)$
+$k_{-1}^{0} k - 1$
+$\left( \right) \left( \right) \bigl( 1 \bigr) \left(\bigl(k-1\bigr)\right)$
+$1 1 \left( \right) 2$
+$0 1$ ... $\left($ ... $\right)$
+$\left(0\right) \left(0\right) \left( k_{-1} \right) \left[ \right]$
+$C_{1} = , C_{2} = , C_{k} = \bigl( \bigr) = \left(k - 1\right) (k \in 3,n - 2 ),$
+$\left($... $\right) \left($... $\right) \left( k^{-1} \right) 1$
+$0 \left( \right)$
+$0 0 \left($ . $\right) 0$
+$\left($ .. $\right) \left($ .. $\right)$
 .
 $0$
 $0$
@@ -104,8 +110,8 @@ la colonne $C_{k}$ portant ses $k$ coefficients non nuls sur les lignes $1$ à $
 
 **colonnes** $j = 0,...,n - 1 -\rightarrow$
 
-$\rightarrow \bigl(j_{i}\bigr)$
-$-$
+$\bigl(j\bigr)$
+$\rightarrow- i$
 $1$ **diagonale : des** $1$
 $-n$
 $,..$
@@ -118,12 +124,13 @@ $n_{g} 0$
 
 **colonne** $k$
 
-**Figure 1** – Structure de $M$ : triangulaire supérieure, coefficient $\bigl(_{i}^{j}\bigr)$ au- $\bigl(d_{k}e_{-}s_{1}$ s $\bigr)$ us de la dia $\left[$ gonale, $1\right]$ sur
-la diagonale, $0$ en dessous. La colonne $k$ (grisée) porte les coefficients $i$ pour $i \in 0,k - 1$ , et
+**Figure 1** – Structure de $M$ : triangulaire supérieure, coefficient $\bigl(_{i}^{j}\bigr)$ au-dessus de la diagonale, $1$ sur
+la diagonale, $0$ en dessous. La colonne $k$ (grisée) porte les coefficients $\bigl(_{i}^{k-1}\bigr)$ pour $i \in \left[0,k - 1\right]$, et
 des zéros au-dessous.
 
-**Commentaire du correcteur.** Le piège est l'inversion des indices : la colonne indexe l'antécéu1d.ne4netemt $Pa^{j}$ 1t,.r5il,caemlitgarniiaseneginnudlraeeixnreedaliennftvéerlacietuequrueresedtteiofbnaau1sse.s7e $P$ t $i^{i}$ nocudotahnléesrerlenesqtteue.edlLeo'énln'eodxnéeccréocmidcepemo—saen.sdaÉencsreicxrhpeali $M$ ncgitee $=$ rmle $\bigl($ es $\bigl(n^{i j}$ tq $\bigr)$ u $\bigr)$ deedstofianoinnrees
-
+**Commentaire du correcteur.** Le piège est l'inversion des indices : la colonne indexe l'antécédent $P_{j}$, la ligne indexe le vecteur de base $P_{i}$ dans lequel on décompose. Écrire $M = \bigl(\bigl(_{j}^{i}\bigr)\bigr)$ donne
+une matrice triangulaire inférieure et fausse tout le reste de l'exercice — sans changer les questions
+1.4 et 1.5, mais en rendant la question 1.7 incohérente. L'énoncé demande explicitement de faire
 apparaître trois colonnes : il faut les écrire, en indiquant où s'arrêtent les coefficients non nuls.
 
 **Question 1.4**
@@ -158,10 +165,12 @@ sur $\mathbb{C}$, $u$ est même trigonalisable — il est déjà triangulaire.
 
 **Rédaction.** $M$ est triangulaire, donc $detM = 1 /= 0$ : $M$ est inversible, donc $u$ est bijectif,
 c'est-à-dire un automorphisme de $E$. (De façon équivalente, $0 \in/ Sp(u)$.)
-a $x$ p, pSlioqiuté $v$ à$:$ l $E$ a t $\rightarrow$ ran $E$ sladtéifionniedepa$-$ r $1v$, $($ m $P$ o$)$ n $=$ tre $R$ qouùe $vR$ e $(X$ st$)$ u $=$ n e $P$ n $($ d $X$ om$-$ or $1$ p$)$.hiLsemreadiseon $E$ n.ePmoeunrttdoeutla $P$ qu $\in$ e $E$ stieotnt1o.u1t,
+Soit $v : E \rightarrow E$ définie par $v(P) = R$ où $R(X) = P(X - 1)$. Le raisonnement de la question 1.1,
+appliqué à la translation de $-1$, montre que $v$ est un endomorphisme de $E$. Pour tout $P \in E$ et tout
+$x$,
 
-$\bigl(\bigl(u \circ v\bigr)\bigr)(P)(x) = v(P)(x + 1) = P(x + 1 - 1) = P(x),$
-$v \circ u (P)(x) = u(P)(x - 1) = P(x - 1 + 1) = P(x),$
+$\bigl(u \circ v\bigr)(P)(x) = v(P)(x + 1) = P(x + 1 - 1) = P(x),$
+$\bigl(v \circ u\bigr)(P)(x) = u(P)(x - 1) = P(x - 1 + 1) = P(x),$
 
 donc $u \circ v = v \circ u = Id$ et
 
@@ -177,19 +186,24 @@ bijectif » exige de rappeler que $E$ est de dimension finie — c'est là que s
 
 **Rédaction.** $M^{-1}$ est la matrice de $u^{-1}$ dans $\mathscr{B}$. Pour $j \in \left[0,n-1\right]$, la formule du binôme donne
 
-$u^{-1}(P_{j}) = (X - 1)^{j} = \sum_{i=0}^{j}\bigl(ji\bigr)(-1)^{j-i}X^{i},$
+$u (P_{j}) = (X - 1) = \sum_{i=0}^{j} (-1) X ,$
+$-_{1} j \bigl(j\bigr) j_{-i} i$
+$i$
 
-d'où $\left(01 -11 -12 -31 \cdot\cdot\cdot\cdot\cdot\cdot\right)$
+d'où
+$\left(1 -1 1 -1 \cdot\cdot\cdot\right)$
+$0 1 -2 3 \cdot\cdot\cdot$
+$M^{-1} = \Bigl((-1)^{j-i}\bigl(_{i}^{j}\bigr)\Bigr) = \left(0 0 1 -3 \cdot\cdot\cdot\right).$
 
-$M^{-1} = \Bigl((-1)^{j-i}\bigl(_{i}^{j}\bigr)\Bigr)_{0\leqslant i,j\leqslant n-1} = \left(\left(00 00 10 -13 \cdot\cdot\cdot\cdot\cdot\cdot\right)\right).$
-
+$0^{\leqslant i,j\leqslant n-1} \left(0 0 0 1 \cdot\cdot\cdot\right)$
 ... ... ... ... ...
 
 $\square$
 
 **Commentaire du correcteur.** On obtient $M^{-1}$ sans aucun pivot de Gauss : c'est tout l'intérêt
 d'avoir identifié $u^{-1}$ à la question précédente. Le seul risque est le signe : c'est $(-1)^{j-i}$ (exposant
-p $j$ r$-$ em $i$,ièlr'eéclaigrnteendtere $Mc_{-}o_{1}$ lodnoniet eêttrelig $($ n $1$ e$,$)$-$, $1$ e$,$ t $1,$ n$-$ on $1,(.-..1\right),^{i}$ pnuiis $($ q$-$ u $1$ e$)(^{j}x$. U$-$ n $1$ e$)_{j}$ vvéraiufitca $($ t$-$ io $1$ n$)_{j}$ àenm $x$ oi $=$ nd $0$ re. frais : la
+$j - i$, l'écart entre colonne et ligne), et non $(-1\right)^{i}$ ni $(-1)^{j}$. Une vérification à moindre frais : la
+première ligne de $M^{-1}$ doit être $(1,-1,1,-1,...$ , puisque $(x - 1)^{j}$ vaut $(-1)^{j}$ en $x = 0$.
 
 **Question 1.8**
 
@@ -198,8 +212,9 @@ p $j$ r$-$ em $i$,ièlr'eéclaigrnteendtere $Mc_{-}o_{1}$ lodnoniet eêttrelig $
 **Rédaction.** Montrons par récurrence sur $k \in \mathbb{N}$ la propriété $\mathcal{H}_{k}$ : « pour tout $P \in E$, $u^{k}(P) = Q_{k}$
 où $Q_{k}(X) = P(X + k)$ ».
 Initialisation. $u^{0} = Id$ et $P(X + 0) = P(X)$ : $\mathcal{H}_{0}$ est vraie.
-AlorHsér $ué_{k}d_{+}$ i $t_{1}$ é $($. $P$ Sup $=$ po $u$ s $\bigl($ o $un_{k}$ s $(\mathcal{H}P_{k})\bigr)$ vr $=$ aie $u$ e $($ t $R$ s$)$ o,itet $P$ p $\in$ ou $E$ r. tPoouston $x$ s, $Ru(=R)u(^{k}x()P)=$, d $R$ e $($ s $x$ or $+$ te $1$ q$)$ ue $=R(PX(x) =+P1(+Xk+)k=)$.
-$P\bigl(x + (k + 1)\right)$. Donc $\mathcal{H}_{k+1}$ est vraie.
+Hérédité. Supposons $\mathcal{H}_{k}$ vraie et soit $P \in E$. Posons $R = u^{k}(P)$, de sorte que $R(X) = P(X +k)$.
+Alors $u^{k+1}(P\right) = u\bigl(u^{k}(P)\bigr) = u(R)$, et pour tout $x$, $u(R)(x) = R(x + 1) = P(x + 1 + k) =$
+$P\bigl(x + (k + 1)$ . Donc $\mathcal{H}_{k+1}$ est vraie.
 
 Par récurrence,
 
@@ -227,10 +242,12 @@ exactement $d - 1$, de coefficient dominant $dc_{d}$. Si $deg P \leqslant 0$ (c'
 Preuve du lemme. Si $P = c$ est constant, $\Delta(P) = c-c = 0$. Sinon, écrivons $P = \sum_{j=0}^{d} c_{j}X^{j}$ avec
 $c_{d} /= 0$. Pour $j \geqslant 1$, la formule du binôme donne
 
-$(X + 1)^{j} - X^{j} = \sum_{i=0}^{j-1}\bigl(ji\bigr)X^{i} = j X^{j-1} + \bigl($ degré $\leqslant j - 2\bigr),$
+$(X + 1) - X = \sum_{i=0}^{j-1} X = j X + \bigl($ degré $\leqslant j - 2\bigr),$
+$j j \bigl(j\bigr) i j_{-1}$
+$i$
 
-et pour $j = 0$ cette di $ff_{d}é_{-}$ r $e_{1}$ nce est nulle. Donc $\Delta(P) = \sum_{j=1}^{d} c_{j}\bigl((X +1)^{j} -X^{j}\bigr)$ est de degré $\leqslant d-1$,
-et son coefficient de $X$ vaut $dc_{d} /= 0$ (seul $j = d$ y contribue). D'où le lemme. $\square$
+et pour $j = 0$ cette différence est nulle. Donc $\Delta(P) = \sum_{j=1}^{d} c_{j}\bigl((X +1)^{j} -X^{j}\bigr)$ est de degré $\leqslant d-1$,
+et son coefficient de $X^{d-1}$ vaut $dc_{d} /= 0$ (seul $j = d$ y contribue). D'où le lemme. $\square$
 Avec la convention $deg 0 = -\infty$, le lemme donne : $\forall P \in E$, $deg \Delta(P) \leqslant deg P -1$. Une récurrence
 immédiate sur $m$ fournit alors
 
@@ -287,16 +304,22 @@ la question 2.1. Il suffit de développer par la formule du binôme.
 **Rédaction.** D'après la question 2.1, $\Delta^{n} = (u-Id)^{n} = 0$. Les endomorphismes $u$ et $Id$ commutent,
 donc la formule du binôme est licite dans l'algèbre $\mathcal{L}(E)$ :
 
-$0 = (u - Id)^{n} = \sum_{k=0}^{n}\bigl(nk\bigr)u^{k} (-Id)^{n-k} = \sum_{k=0}^{n}(-1)^{n-k}\bigl(nk\bigr)u^{k}.$
+$0 = (u - Id) = \sum_{k=0}^{n} u (-Id) = \sum_{k=0}^{n}(-1) u .$
+$n \bigl(n\bigr) k n_{-k} n_{-k}\bigl(n\bigr) k$
+$k k$
 
 Le terme $k = n$ vaut $u^{n}$ (coefficient $(-1)^{0}\bigl(_{n}^{n}\bigr) = 1$), donc
 
-$u^{n} + \sum_{k=0}^{n-1}(-1)^{n-k}\bigl(nk\bigr)u^{k} = 0.$
+$u + \sum_{k=0}^{n-1}(-1) u = 0.$
+$n n_{-k}\bigl(n\bigr) k$
+$k$
 
 Appliquons cette égalité d'endomorphismes à un $P \in \mathbb{C}_{n-1}[X]$ quelconque, en utilisant la question
 1.8 ( $u^{k}(P) = P(X + k)$, valable pour tout $k \in \mathbb{N}$, en particulier $k = n$) :
 
-$\forall P \in \mathbb{C}_{n-1}[X], P(X + n) + \sum_{k=0}^{n-1}(-1)^{n-k}\bigl(nk\bigr)P(X + k) = 0, a_{k} = (-1)^{n-k}\bigl(nk\bigr) \in \mathbb{Z}.$
+$\forall P \in \mathbb{C}_{n-1}[X], P(X + n) + \sum_{k=0}^{n-1}(-1) P(X + k) = 0, a_{k} = (-1) \in \mathbb{Z}.$
+$n_{-k}\bigl(n\bigr) n_{-k}\bigl(n\bigr)$
+$k k$
 
 $\square$
 
@@ -315,7 +338,9 @@ c'est-à-dire la différence finie d'ordre $5$ d'un polynôme de degré $\leqsla
 
 **Commentaire du correcteur.** Trois vigilances. (i) La formule du binôme dans $\mathcal{L}(E)$ n'est
 valable que pour des endomorphismes qui commutent : il faut le dire, même si ici l'un des deux est
-ldc'eiodnqenuneitriet$-$ sét. $n$ i(.mii()miiLié)edLisa'iétgnnmoena:cisé $af^{k}$ daei $=$ tmp $($ aa$-$ nrd $1$ tie$)e^{n}d^{-}$ d $e^{k}$ es $\bigl(l^{n k}$ ea $\bigr)$ n,triéeeptrosnnrosenel.a $($ t$-$ ifs $1):^{k}$ i $\bigl(l^{n k}$ f $\bigr)$ a;uotndolenccocnotnrsôtlaetesrurqu $k$ e $=(-n1-)^{n-}1,^{k}\bigl(q_{k}^{n}$ u $\bigr)$ i $\in$ do $\mathbb{Z}$ it,
+l'identité. (ii) Le signe : $a_{k} = (-1)^{n-k}\bigl(_{k}^{n}\bigr)$, et non $(-1)^{k}\bigl(_{k}^{n}\bigr)$; on le contrôle sur $k = n - 1$, qui doit
+donner $-n$. (iii) L'énoncé demande des entiers relatifs : il faut donc constater que $(-1)^{n-k}\bigl(_{k}^{n}\bigr) \in \mathbb{Z}$,
+ce qui est immédiat mais fait partie de la réponse.
 ## Exercice 2
 
 **Question 1**
@@ -345,8 +370,8 @@ quotient de fonctions continues dont le dénominateur ne s'annule pas ( $e^{t} >
 
 Au voisinage de $0^{+}$. On écrit $f(t) = \frac{sin(at)}{t} \cdot \frac{t}{e^{t} - 1}$. Or $\frac{sin(at)}{t} \rightarrow a$ et $\frac{t}{e^{t} - 1} \rightarrow 1$ quand
 
-$t$ el $\rightarrow$ le e $0s^{+}$ t,indtoéngcra $f$ b $($ le $t)$ s $\rightarrow$ ur $a]0$.$,$ A $1]$ i.nsi $f$ est bornée au voisinage de $0^{+}$ et se prolonge par continuité en $0$ :
-
+$t \rightarrow 0^{+}$, donc $f(t) \rightarrow a$. Ainsi $f$ est bornée au voisinage de $0^{+}$ et se prolonge par continuité en $0$ :
+elle est intégrable sur $]0,1]$.
 Au voisinage de $+\infty$. Pour $t \geqslant 1$ on a $e^{t-1} \geqslant 1$, donc $e^{t} - e^{t-1} \leqslant e^{t} - 1$, c'est-à-dire $e^{t} - 1 \geqslant$
 $(1 - e^{-1})e^{t}$. D'où
 $\vert f(t)\vert \leqslant \frac{1}{e^{t} - 1} \leqslant \frac{1}{1 - e^{-1}} e^{-t} (t \geqslant 1),$
@@ -383,7 +408,8 @@ ici $t \geqslant 1$.
 
 **Rédaction.** Soit $t > 0$. Alors $0 < e^{-t} < 1$, donc la série géométrique de raison $e^{-t}$ converge, et
 
-$\sum_{k=1}^{-kt}^{+\infty}e = \sum_{k=1}^{-t}^{+\infty}\bigl(e \bigr)^{k} = \frac{e^{-t}}{1 - e^{-t}} = \frac{e^{-t} e^{t}}{\bigl(1 - e^{-t}\bigr)e^{t}} = \frac{1}{e^{t} - 1}.$
+$+\infty +\infty k$
+$\sum_{k=1}^{-kt}e = \sum_{k=1}^{-t}\bigl(e \bigr) = \frac{e^{-t}}{1 - e^{-t}} = \frac{e^{-t} e^{t}}{\bigl(1 - e^{-t}\bigr)e^{t}} = \frac{1}{e^{t} - 1}.$
 
 D'où
 $+\infty$
@@ -391,22 +417,26 @@ $\forall t > 0, \frac{1}{e^{t} - 1} = \sum_{k=1}^{-kt}e .$
 
 $\square$
 **Commentaire du correcteur.** La somme commence à $k = 1$ : c'est $\frac{q}{1-q}$ et non $\frac{1}{1-q}$. Il faut
-séégraileemdievnetrgjeu.stifier $\vert e^{-t}\vert < 1$, ce qui utilise l'hypothèse $t > 0$ — l'égalité est fausse pour $t < 0$, où la
+également justifier $\vert e^{-t}\vert < 1$, ce qui utilise l'hypothèse $t > 0$ — l'égalité est fausse pour $t < 0$, où la
+série diverge.
 
 **Question 4**
 
 **Stratégie.** On passe par l'exponentielle complexe : $sin(at) = Im(e^{iat})$ et $t \mapsto e^{\lambda t}$ s'intègre
 explicitement dès que $\lambda /= 0$, la convergence étant assurée par $Re\lambda < 0$.
-$e^{-kt}$ **R**, **é** in **d** t **a** ég **c** r **t** a **io** b **n** le**.** sSuorit $[0k,+\in\infty\mathbb{N}[^{\ast}$.:Leallefoenscttdioonnc $t \mapsto$ inté $s$ g $in$ r $($ a $a$ b $t$ l$)$ e $e^{-}$ e $t^{kt}$ l'einsttécgornatleincuoensvuerrg $[0$ e$,$ a $+$ b $\infty$ so $[$ luemt e $\vert$ n $si$ t $n$. $(at)e^{-kt}\vert \leqslant$
+**Rédaction.** Soit $k \in \mathbb{N}^{\ast}$. La fonction $t \mapsto sin(at)e^{-kt}$ est continue sur $[0,+\infty[$ et $\vert sin(at)e^{-kt}\vert \leqslant$
+$e^{-kt}$, intégrable sur $[0,+\infty[$ : elle est donc intégrable et l'intégrale converge absolument.
 
 Posons $\lambda = ia - k$, de sorte que $Re\lambda = -k < 0$ et $\lambda /= 0$. Pour $A > 0$,
 
-$\int_{0}^{A} e^{\lambda t} dt = \bigl[\frac{e^{\lambda t}}{\lambda}\bigr]_{0}^{A} = \frac{e^{\lambda A} - 1}{\lambda},$ avec $\vert e^{\lambda A}\vert = e^{-kA} -_{A}-_{\rightarrow}--_{+}-_{\infty}\rightarrow 0.$
+$\lambda_{t} \bigl[ \bigr]^{A} \lambda_{A} -_{kA}$
+$\int_{0}^{A} e dt = \frac{e^{\lambda t}}{\lambda} = \frac{e^{\lambda A} - 1}{\lambda},$ avec $\vert e \vert = e -_{A}-_{\rightarrow}--_{+}-_{\infty}\rightarrow 0.$
 
+$0$
 Donc
 $\int_{0}^{+\infty} e^{(ia-k)t} dt = \frac{-1}{ia - k} = \frac{1}{k - ia} = \frac{k + ia}{k^{2} + a^{2}}.$
 
-Ctioonmmà eva $s$ l $i$ e $n$ u $($ r $a$ s $t)$ c $eo^{-}m^{k}p^{t}$ l $=$ ex $I$ e $m$ s $\bigl($ in $et^{(}é^{ia}g^{-}r^{k}a^{)}b^{t}\bigr)$ le,etonquoebtlaienptartie imaginaire commute avec l'intégrale d'une fonc-
+Comme $sin(at)e^{-kt} = Im\bigl(e^{(ia-k)t}\bigr)$ et que la partie imaginaire commute avec l'intégrale d'une fonction à valeurs complexes intégrable, on obtient
 
 $\forall k \in \mathbb{N}^{\ast}, \int_{0}^{+\infty} sin(at)e^{-kt} dt = \frac{a}{a^{2} + k^{2}}.$
 
@@ -414,15 +444,18 @@ $\square$
 
 **Commentaire du correcteur.** La double intégration par parties est une alternative correcte,
 mais il faut alors mener le calcul jusqu'au bout sur $[0,A]$ et faire tendre $A$ vers $+\infty$, sans oublier les
-c $c_{\frac{a}{a^{2}+k^{2}}}$ r'eoscthel.àtsq. uAevescerlt'e $k$ xp $\geqslant$ on $1$ e.ntOienllecocnotmrôplelexlee,rélesuplotainttpàarjulsatipfiaerriteést: $\vert$ l $e$' $i^{\lambda}n^{A}$ t $\vert$ ég $\rightarrow$ ra $0$ le, eqsuti irmeppoasieresuenr $Ra$, $e\lambda$ co $<$ mm $0$ e:
+crochets. Avec l'exponentielle complexe, le point à justifier est $\vert e^{\lambda A}\vert \rightarrow 0$, qui repose sur $Re\lambda < 0$ :
+c'est là que sert $k \geqslant 1$. On contrôle le résultat par la parité : l'intégrale est impaire en $a$, comme
+$\frac{a}{a^{2}+k^{2}}$.
 
 **Question 5**
 
 **Stratégie.** On injecte le développement de la question 3 sous l'intégrale et on intervertit somme
-e $\vert$ t $sin$ in $x$ té $\vert$ g $\leqslant$ ra $\vert$ l $x$ e. $\vert$ Lpeertmhéeot,rèemnegadg'innaténgtruatniofnactteerumre $1/$ à $kt_{2}$ ersmome mdeamblaen—de dlaemmaajjoorraetrio $\int$ n $\vert fb_{k}$ r $\vert$ u,tcaeleq $\vert$ u $s$ e $in$ l' $($ i $a$ n $t$ é$)$ g $\vert$ a $\leqslant$ lit $1$ é
-
+et intégrale. Le théorème d'intégration terme à terme demande de majorer $\int \vert f_{k}\vert$, ce que l'inégalité
+$\vert sinx\vert \leqslant \vert x\vert$ permet, en gagnant un facteur $1/k^{2}$ sommable — la majoration brutale $\vert sin(at)\vert \leqslant 1$
 ne donnerait que $1/k$, non sommable.
-$x \geqslant$ **R** $0$. **éd** P **a** o **c** u **t** r **io** $x$ **n** $\geqslant$**.** P $0$,re $s$ u $in$ ve $x$ d $=$ e $\int_{0}^{x}$ l'in $c$ é $o$ g $s$ a $u$ li $d$ té $u$., Ldaonfconction $sin$ est impaire et $\vert \cdot \vert$ paire : il suffit de traiter
+**Rédaction.** Preuve de l'inégalité. La fonction $sin$ est impaire et $\vert \cdot \vert$ paire : il suffit de traiter
+$x \geqslant 0$. Pour $x \geqslant 0$, $sinx = \int_{0}^{x} cosudu$, donc
 
 $\vert sinx\vert \leqslant \int_{0}^{x} \vert cosu\vert du \leqslant \int_{0}^{x} 1du = x = \vert x\vert.$
 
@@ -438,7 +471,8 @@ $\frac{1}{e^{t}-1}$, donc, en multipliant par le facteur constant $sin(at)$, $\s
 — la somme $f$ est continue sur $I$ (question 2);
 — enfin, grâce à $\vert sin(at)\vert \leqslant \vert a\vert t$,
 
-$\int_{I} \vert f_{k}(t)\vert dt \leqslant \vert a\vert\int_{0}^{+\infty} te^{-kt} dt = \vert a\vert\bigl(\Bigl[\frac{-te^{-kt}}{k}\Bigr]_{0}^{+\infty} + \frac{1}{k} \int_{0}^{+\infty} e^{-kt}dt\bigr) = \frac{\vert a\vert}{k^{2}},$
+$\int_{I} \vert f_{k}(t)\vert dt \leqslant \vert a\vert\int_{0}^{+\infty} te dt = \vert a\vert \frac{-te^{-kt}}{k} 0 + \frac{1}{k} \int_{0}^{+\infty} e dt = \frac{\vert a\vert}{k^{2}},$
+$-_{kt} \bigl(\Bigl[ \Bigr]+\infty -_{kt} \bigr)$
 
 et $\sum_{k\geqslant1} \frac{\vert a\vert}{k^{2}}$ converge, donc $\sum_{k\geqslant1} \int_{I} \vert f_{k}\vert < +\infty$.
 
@@ -455,7 +489,9 @@ $\square$
 **Commentaire du correcteur.** L'énoncé exige explicitement que « le théorème utilisé soit cité
 avec précision » et ses hypothèses vérifiées : les quatre points ci-dessus doivent figurer. Deux pièges.
 D'abord, la version « positive » du théorème ne s'applique pas ici : $f_{k}$ change de signe, il faut la
-vsdéeerrisleaioddniévamevroegncetn $\sum$ rteer $\int$.: $\vert$ c $f$' $e^{k}$ s $\vert$ t $<$ pr $+$ éc $\infty$ is.émEennsutipteo,ulraqumoai jlo'érnaotinocné $\vert$ s $s$ o $i$ u $n$ ffl $(a$ e $t)$ l $\vert$'i $\leqslant$ nég $1$ acliotnéd $\vert$ u $s$ i $i$ t $n$ à $x\vert\int\leqslant\vert f\vert^{k}x\vert\vert\leqslant$— $1$ e$/$ t $k$ deetmàanudnee
+version avec $\sum\int \vert f_{k}\vert < +\infty$. Ensuite, la majoration $\vert sin(at)\vert \leqslant 1$ conduit à $\int \vert f_{k}\vert \leqslant 1/k$ et à une
+série divergente : c'est précisément pourquoi l'énoncé souffle l'inégalité $\vert sinx\vert \leqslant \vert x\vert$ — et demande
+de la démontrer.
 
 **Question 6**
 
@@ -483,21 +519,26 @@ c'est une interversion limite/somme.
 
 **Question 7.1**
 
-**Rédaction.** Soient $a \in ]-1,1[$ et $k \geqslant 1$. Posons $q = -\Bigl(\frac{a}{k}\Bigr)^{2}$. Alors
+**Rédaction.** Soient $a \in ]-1,1[$ et $k \geqslant 1$. Posons $q = - \frac{a}{k}$ . Alors
+$\Bigl( \Bigr)^{2}$
 
 $\vert q\vert = \frac{a^{2}}{k^{2}} \leqslant a^{2} < 1,$
 
 donc la série géométrique $\sum_{n\geqslant0} q^{n}$ converge, de somme $\frac{1}{1-q}$. Ainsi
 
-$\frac{1}{k^{2}} \sum_{n=0}^{+\infty}(-1)^{n} \Bigl(\frac{a}{k}\Bigr)^{2n} = \frac{1}{k^{2}} \sum_{n=0}^{n}^{+\infty}q = \frac{1}{k^{2}} \cdot \frac{1}{1 +}_{\frac{a^{2}}{k^{2}}} = \frac{1}{k^{2} + a^{2}},$
+$2n +\infty$
+$\frac{1}{k^{2}} \sum_{n=0}^{+\infty}(-1) \frac{a}{k} = \frac{1}{k^{2}} \sum_{n=0}^{n}q = \frac{1}{k^{2}} \cdot \frac{1}{1 +} = \frac{1}{k^{2} + a^{2}},$
+$n \Bigl( \Bigr)$
+$\frac{a^{2}}{k^{2}}$
 
 c'est-à-dire
-$\forall a \in ]-1,1[, \forall k \geqslant 1, \frac{1}{a^{2} + k^{2}} = \frac{1}{k^{2}} \sum_{n=0}^{+\infty}(-1)^{n} \Bigl(\frac{a}{k}\Bigr)^{2n} .$
+$\forall a \in ]-1,1[, \forall k \geqslant 1, \frac{1}{a^{2} + k^{2}} = \frac{1}{k^{2}} \sum_{n=0}^{+\infty}(-1) \frac{a}{k} .$
+$n \Bigl( \Bigr)^{2n}$
 
 $\square$
-**Commentaire du correcteur.** La raison $\bigl($ d $\bigr)e_{2}$ la série géométrique est $-\bigl(\frac{a}{k}\bigr)^{2}$, négative : il faut
-dquonec $\vert a$ m $\vert <$ ajo $1$ reert s $k$ on $\geqslant$ m $1$ oddounlne,enett $\vert$ n $\frac{a}{k}$ o $\vert$ n $\leqslant$ éc $\vert a$ ri $\vert$ r $<$ e « $1 -$: c' $e^{\frac{a}{k}}$ st u $<$ ne $1$ m»a,joceraqtiuoinsuernaiiftorvmraeiemna $k$ i,s qinusiurffiesssaenrvt.irNa oàtelar
-
+**Commentaire du correcteur.** La raison de la série géométrique est $-\bigl(\frac{a}{k}\bigr)^{2}$, négative : il faut
+donc majorer son module, et non écrire « $-\bigl(\frac{a}{k}\bigr)^{2} < 1$ », ce qui serait vrai mais insuffisant. Noter
+que $\vert a\vert < 1$ et $k \geqslant 1$ donnent $\vert\frac{a}{k}\vert \leqslant \vert a\vert < 1$ : c'est une majoration uniforme en $k$, qui resservira à la
 question suivante.
 
 **Question 7.2**
@@ -505,14 +546,16 @@ question suivante.
 **Stratégie.** On reporte la question 7.1 dans la question 5 : il apparaît une somme double, sur $k$
 puis sur $n$, qu'il faut intervertir. L'outil au programme est le théorème de sommation par paquets
 (Fubini) pour les familles sommables; il faut donc établir la sommabilité de la famille double, ce qui
-se fait en calculant $\sum_{k} \sum_{n} \vert c_{k,n}\vert$. $\ast$
-**Rédaction.** Soit $a \in ]-1,1[$ fixé. Posons, pour $(k,n) \in \mathbb{N} \times \mathbb{N}$,
+se fait en calculant $\sum_{k} \sum_{n} \vert c_{k,n}\vert$.
+**Rédaction.** Soit $a \in ]-1,1[$ fixé. Posons, pour $(k,n) \in \mathbb{N}^{\ast} \times \mathbb{N}$,
 
-$c_{k,n} = (-1)^{n} \frac{a^{2n}}{k^{2n+2}}$ de sorte que $\vert c_{k,n}\vert = \frac{1}{k^{2}} \bigl(\frac{a^{2}}{k^{2}}\bigr)^{n} .$
+$n \bigl( \bigr)^{n}$
+$c_{k,n} = (-1) \frac{a^{2n}}{k^{2n+2}}$ de sorte que $\vert c_{k,n}\vert = \frac{1}{k^{2}} \frac{a^{2}}{k^{2}} .$
 
 Sommabilité. À $k$ fixé, comme $\frac{a^{2}}{k^{2}} \leqslant a^{2} < 1$,
 
-$\sum_{n=0}^{+\infty}\vert c_{k,n}\vert = \frac{1}{k^{2}} \cdot \frac{1}{1 -}_{\frac{a^{2}}{k^{2}}} = \frac{1}{k^{2} - a^{2}} ($ fini, car $k^{2} - a^{2} \geqslant 1 - a^{2} > 0).$
+$\sum_{n=0}^{+\infty}\vert c_{k,n}\vert = \frac{1}{k^{2}} \cdot \frac{1}{1 -} = \frac{1}{k^{2} - a^{2}} ($ fini, car $k^{2} - a^{2} \geqslant 1 - a^{2} > 0).$
+$\frac{a^{2}}{k^{2}}$
 
 Ensuite, pour $k \geqslant 2$ on a $k^{2} - a^{2} \geqslant k^{2} - 1 \geqslant \frac{3}{4}k^{2}$, donc $\frac{1}{k^{2}-a^{2}} \leqslant \frac{4}{3k^{2}}$ ; la série $\sum_{k\geqslant2} \frac{4}{3k^{2}}$ converge, et
 le terme $k = 1$ est fini. Donc
@@ -592,13 +635,16 @@ relation est $p = 2n + 1$, d'où l'exposant $\frac{p-1}{2}$.
 **Rédaction.** Posons $\varphi(t) = \frac{lnt}{t - 1}$ pour $t \in ]0,1[$; $\varphi$ y est continue (le dénominateur ne s'annule
 
 pas) et positive (numérateur et dénominateur sont tous deux strictement négatifs).
-de $1E_{-}$ n, e $1t^{-}$ i.nEténgrpaobslaenstu $t$ r $=\bigl[_{\frac{1}{2}},11+\bigl[$. $h$ avec $h \rightarrow 0^{-}$, $\varphi(t) = \frac{ln(1+h)}{h} \rightarrow 1$. Donc $\varphi$ est bornée au voisinage
+En $1^{-}$. En posant $t = 1 + h$ avec $h \rightarrow 0^{-}$, $\varphi(t) = \frac{ln(1+h)}{h} \rightarrow 1$. Donc $\varphi$ est bornée au voisinage
+de $1^{-}$, et intégrable sur $\bigl[\frac{1}{2},1\bigl[$.
 
 **En** $0^{+}$**.** On a $\surd$
 $\surd$
-$t\varphi(t) = \frac{t lnt}{t - 1} -_{t\rightarrow}--_{0}\rightarrow_{+} \frac{0}{-1} = 0,$
+$t\varphi(t) = \frac{t lnt}{t - 1} ---\rightarrow_{+} \frac{0}{-1} = 0,$
+$t\rightarrow0$
+par croissances comparées ( $\surd tlnt \rightarrow 0$). Donc $\varphi(t) = o\bigl(t^{-1/2}\bigr)$ en $0^{+}$, et $t \mapsto t^{-1/2}$ est intégrable sur
 
-p $\bigr]0$ a$,r_{\frac{1}{2}}$ c $\bigr]$ ro(iRssieamncaensnc,o $\alpha$ mp $=$ a $r_{\frac{1}{2}}$ ée $<$ s ( $1\surd$). $t$ C $ln$ om $t \rightarrow$ me $0\varphi$). $\geqslant$ Do $0$ n,cla $\varphi($ c $t$ o$)$ m $=$ pa $o$ r $\bigl($ a $ti^{-}$ s $o^{1/}n^{2}\bigr)$ doennn $0e^{+}$ l,'ientté $t$ g $\mapsto$ rab $t^{-}$ il $i^{1}t^{/}é^{2}$ deset $\varphi$ instuégrr $\bigr]$ a $0$ b$,$ l $e_{\frac{1}{2}}\bigr]$ s.ur
+$\bigr]0, \frac{1}{2}\bigr]$ (Riemann, $\alpha = \frac{1}{2} < 1$). Comme $\varphi \geqslant 0$, la comparaison donne l'intégrabilité de $\varphi$ sur $\bigr]0, \frac{1}{2}\bigr]$.
 
 Donc $\varphi$ est intégrable sur $]0,1[$ et
 
@@ -633,10 +679,10 @@ sûre que l'affirmation « $\int_{0}^{1} \vert lnt\vert dt$ converge », qui est
 **Rédaction.** Soit $p \in \mathbb{N}$. La fonction $h_{p} : t \mapsto t^{p} lnt$ est continue sur $]0,1]$. Par croissances
 comparées,
 $\surd p_{+^{1}}$
-$t \vert h_{p}(t)\vert = t 2 \vert lnt\vert -_{t\rightarrow}--_{0}\rightarrow_{+} 0 ($ car $p + \frac{1}{2} > 0),$
-
-sduornc$]0\vert,h1_{p}](t$:$)\vert = o\bigl(t^{-1/2}\bigr)$ en $0^{+}$, et $t \mapsto t^{-1/2}$ est intégrable sur $]0,1]$. Par comparaison, $h_{p}$ est intégrable
-
+$t \vert h_{p}(t)\vert = t 2 \vert lnt\vert ---\rightarrow_{+} 0 ($ car $p + \frac{1}{2} > 0),$
+$t\rightarrow0$
+donc $\vert h_{p}(t)\vert = o\bigl(t^{-1/2}\bigr)$ en $0^{+}$, et $t \mapsto t^{-1/2}$ est intégrable sur $]0,1]$. Par comparaison, $h_{p}$ est intégrable
+sur $]0,1]$ :
 $\forall p \in \mathbb{N}, I_{p} = \int_{0}^{1} t^{p} lntdt$ converge (absolument).
 
 $\square$
@@ -650,13 +696,15 @@ faut en choisir un et vérifier $p + 1 - \alpha > 0$.
 **Rédaction.** Soit $p \in \mathbb{N}$ et $\epsilon \in ]0,1[$. Sur le segment $[\epsilon,1]$, une intégration par parties avec
 $u(t) = lnt$ (de classe $\mathcal{C}^{1}$) et $v(t) = \frac{t^{p+1}}{p+1}$ (de classe $\mathcal{C}^{1}$, primitive de $t^{p}$) donne
 
-$\int_{\epsilon}^{1} t^{p} lntdt = \bigl[\frac{t^{p+1}}{p + 1} lnt\bigr]_{\epsilon}^{1} - \int_{\epsilon}^{1} \frac{t^{p+1}}{p + 1} \cdot \frac{1}{t} dt = -\frac{\epsilon^{p+1} ln\epsilon}{p + 1} - \frac{1}{p + 1} \bigl[\frac{t^{p+1}}{p + 1}\bigr]_{\epsilon}^{1} .$
+$p \bigl[ \bigr]^{1} \bigl[ \bigr]^{1}$
+$\int_{\epsilon}^{1} t lntdt = \frac{t^{p+1}}{p + 1} lnt - \int_{\epsilon}^{1} \frac{t^{p+1}}{p + 1} \cdot \frac{1}{t} dt = -\frac{\epsilon^{p+1} ln\epsilon}{p + 1} - \frac{1}{p + 1} \frac{t^{p+1}}{p + 1} .$
 
+$\epsilon \epsilon$
 Soit
 $\int_{\epsilon}^{1} t^{p} lntdt = -\frac{\epsilon^{p+1} ln\epsilon}{p + 1} - \frac{1 - \epsilon^{p+1}}{(p + 1)^{2}}.$
 
-C9)o,monmepa $p$ ss $+$ e $1$ à $\geqslant$ la $1$ lim $>$ it $0$ e, : $\epsilon^{p+1} ln\epsilon \rightarrow 0$ et $\epsilon^{p+1} \rightarrow 0$ quand $\epsilon \rightarrow 0^{+}$. L'intégrale convergeant (question
-
+Comme $p + 1 \geqslant 1 > 0$, $\epsilon^{p+1} ln\epsilon \rightarrow 0$ et $\epsilon^{p+1} \rightarrow 0$ quand $\epsilon \rightarrow 0^{+}$. L'intégrale convergeant (question
+9), on passe à la limite :
 $I_{p} = -\frac{1}{(p + 1)^{2}} (p \in \mathbb{N}).$
 
 $\square$
@@ -677,7 +725,8 @@ théorème d'intégration terme à terme :
 — chaque $g_{p}$ est continue sur $J$, positive (car $lnt \leqslant 0$ sur $J$) et intégrable sur $J$ (question 9), avec
 $\int_{J} g_{p} = -I_{p} = \frac{1}{(p + 1)^{2}}$ (question 10);
 
-— $\sum_{p\geqslant0}$ multip $gl_{p}$ iancotnpvaerrglae csoimnsptlaenmteen$-$ t $l$ s $n$ u $t$ r, $J$ : pour $t \in ]0,1[$ fixé, $\vert t\vert < 1$ donc $\sum_{p\geqslant0} t^{p} = \frac{1}{1-t}$, et en
+— $\sum_{p\geqslant0} g_{p}$ converge simplement sur $J$ : pour $t \in ]0,1[$ fixé, $\vert t\vert < 1$ donc $\sum_{p\geqslant0} t^{p} = \frac{1}{1-t}$, et en
+multipliant par la constante $-lnt$,
 
 $\sum_{p=0}^{+\infty}g_{p}(t) = \frac{-lnt}{1 - t} = \frac{lnt}{t - 1} = \varphi(t);$
 
@@ -724,8 +773,8 @@ $ln(1 + at) = at - \frac{a^{2}t^{2}}{2} + o(t^{2}).$
 
 $\square$
 
-**Commentaire du correcteur.** Ce sont deux développements du cours, à écrire sans démonsetrllaetitorna.nLsfeorsmeuel $o$ p $($ o $ui_{n}$ n$)$ t teench $o$ n $(ti_{n}$ q$)$ uepuesistqluaesu $a$ bessttituuntieonco $u$ ns $=$ ta $a$ n $t$ te: nelolenensutllliec.itAetctaenrt $a$ io $t$ n $\rightarrow$ au $0$ sqiugannedd $t$ u $\rightarrow$ sec $0$ o,nedt
-
+**Commentaire du correcteur.** Ce sont deux développements du cours, à écrire sans démonstration. Le seul point technique est la substitution $u = at$ : elle est licite car $at \rightarrow 0$ quand $t \rightarrow 0$, et
+elle transforme $o(u^{n})$ en $o(t^{n})$ puisque $a$ est une constante non nulle. Attention au signe du second
 terme de $ln(1 + u)$, qui est $-u^{2}/2$.
 
 **Notations pour la suite.** Pour $t \in \mathbb{R}$ on pose
@@ -756,7 +805,8 @@ $minX = maxX = c$.
 
 **Rédaction.** Ici $k = 2$, $x_{1} = 0$, $x_{2} = 1$, $p_{1} = p_{2} = \frac{1}{2}$. Pour $t \in \mathbb{R}^{\ast}$,
 
-$\Phi_{Z}(t) = \frac{1}{t} ln\bigl(\frac{1}{2} + \frac{e^{t}}{2}\bigr) = \frac{1}{t} ln\bigl(\frac{1 + e^{t}}{2}\bigr).$
+$\Phi_{Z}(t) = \frac{1}{t} ln \frac{1}{2} + \frac{e^{t}}{2} = \frac{1}{t} ln \frac{1 + e^{t}}{2} .$
+$\bigl( \bigr) \bigl( \bigr)$
 
 $\square$
 
@@ -764,8 +814,9 @@ $\square$
 
 **Stratégie.** $\Phi_{Z}(t) = \psi(t)/t$ où $\psi(t) = ln \frac{1+e^{t}}{2}$ s'annule en $0$ : la singularité est donc apparente.
 Pour obtenir la dérivabilité en $0$ du prolongé, un développement limité de $\psi$ à l'ordre $2$ suffit — il
-fournit un développement limité d $\Bigl($ e $\Phi_{Z} \Bigr)$ à l'ordre $1$.
-**Rédaction.** Posons $\psi(t) = ln \frac{1+e^{t}}{2}$ . Comme $\frac{1+e^{t}}{2} > 0$ pour tout $t$, $\psi$ est de classe $\mathcal{C}^{\infty}$ sur $\mathbb{R}$,
+fournit un développement limité de $\Phi_{Z}$ à l'ordre $1$.
+$\Bigl( \Bigr) \infty$
+**Rédaction.** Posons $\psi(t) = ln \frac{1+e^{t}}{2}$ . Comme $\frac{1+e^{t}}{2} > 0$ pour tout $t$, $\psi$ est de classe $\mathcal{C}$ sur $\mathbb{R}$,
 
 et $\psi(0) = ln1 = 0$.
 Développement limité à l'ordre $2$. Avec la question 1 ( $a = 1$, $n = 2$), $e^{t} = 1 + t + \frac{t^{2}}{2} + o(t^{2})$, donc
@@ -779,14 +830,12 @@ $\psi(t) = \frac{t}{2} + \frac{t^{2}}{4} - \frac{t^{2}}{8} + o(t^{2}) = \frac{t}
 Par conséquent, pour $t /= 0$,
 $\Phi_{Z}(t) = \frac{\psi(t)}{t} = \frac{1}{2} + \frac{t}{8} + o(t).$
 
-Prolongement. Définissons $\Phi\widetilde_{Z} : \mathbb{R} \rightarrow \mathbb{R}$ par $\Phi\widetilde_{Z}(t) = \Phi_{Z}(t)$ si $t /= 0$ et $\Phi\widetilde_{Z}(0) = \frac{1}{2}$. Alors
-$\Phi_{Z}(t) = \frac{1}{2} + \frac{t}{8} +o(t)$ au voisinage de $0$ : $\Phi_{Z}$ admet un développement limité d'ordre $1$ en $0$, donc elle
-$\widetilde \widetilde{\prime} \ast$
-est dérivable en $0$, avec $\Phi_{Z}(0) = \frac{1}{2}$ et $\Phi_{Z}(0) = \frac{1}{8}$. Sur $\mathbb{R}$ , $\Phi_{Z} = \psi/id$ est un quotient de fonctions
-de classe $\mathcal{C}^{\infty}$ à dénomin $\widetilde{at}$ eur non nul, $\widetilde{d}$ onc de classe $\mathcal{C}^{\infty}$, e $\widetilde{n}$ particulier dérivable. Ainsi
+Prolongement. Définissons $\widetilde{\Phi}_{Z} : \mathbb{R} \rightarrow \mathbb{R}$ par $\widetilde{\Phi}_{Z}(t) = \Phi_{Z}(t)$ si $t /= 0$ et $\widetilde{\Phi}_{Z}(0) = \frac{1}{2}$. Alors
+$\widetilde{\Phi}_{Z}(t) = \frac{1}{2} + \frac{t}{8} +o(t)$ au voisinage de $0$ : $\widetilde{\Phi}_{Z}$ admet un développement limité d'ordre $1$ en $0$, donc elle
+est dérivable en $0$, avec $\widetilde{\Phi}_{Z}(0) = \frac{1}{2}$ et $\widetilde{\Phi}_{Z}^{\prime}(0) = \frac{1}{8}$. Sur $\mathbb{R}^{\ast}$, $\widetilde{\Phi}_{Z} = \psi/id$ est un quotient de fonctions
+de classe $\mathcal{C}^{\infty}$ à dénominateur non nul, donc de classe $\mathcal{C}^{\infty}$, en particulier dérivable. Ainsi
 
-$\Phi_{Z}$ est dérivable sur $\mathbb{R},$ avec $\Phi_{Z}(0) = \frac{1}{2}$ et $\Phi_{Z}^{\prime}(0) = \frac{1}{8}.$
-$\widetilde \widetilde \widetilde$
+$\widetilde{\Phi}_{Z}$ est dérivable sur $\mathbb{R},$ avec $\widetilde{\Phi}_{Z}(0) = \frac{1}{2}$ et $\widetilde{\Phi}_{Z}^{\prime}(0) = \frac{1}{8}.$
 
 $\square$
 
@@ -796,12 +845,10 @@ $0.5$
 
 $-10 -5 5 10 t$
 
-**Figure 5** – Graphe de $\Phi_{Z}$. Le point marqué est la valeur du prolongement, $\Phi_{Z}(0) = \frac{1}{2} = \mathbb{E}(Z)$;
-$\widetilde \widetilde$
+**Figure 5** – Graphe de $\widetilde{\Phi}_{Z}$. Le point marqué est la valeur du prolongement, $\widetilde{\Phi}_{Z}(0) = \frac{1}{2} = \mathbb{E}(Z)$;
 la pente y vaut $\frac{1}{8} = \frac{V (Z)}{2}$. Les deux asymptotes horizontales sont $y = 0 = minZ$ en $-\infty$ et
 
-$y = 1 = maxZ$ en $+\infty$ (question 3.5). La courbe est strictement croissante et reste dans $[0,1]$ : $\Phi_{Z}$
-$\widetilde$
+$y = 1 = maxZ$ en $+\infty$ (question 3.5). La courbe est strictement croissante et reste dans $[0,1]$ : $\widetilde{\Phi}_{Z}$
 ne peut être impaire (question 3.6).
 
 **Commentaire du correcteur.** L'erreur à éviter est de conclure à la dérivabilité par un «
@@ -820,7 +867,8 @@ $e i = 1 + x_{i}t + \frac{x_{i}t}{2} + o(t ).$
 
 La somme portant sur un nombre fini $k$ de termes, on peut sommer les développements :
 
-$G(t) = \sum_{i=1}^{k}p_{i} e^{x_{i}t} = \sum_{i=1}^{k}p_{i} +\Bigl(\sum_{i=1}^{k}p_{i}x_{i}\Bigr)t + \frac{1}{2}\Bigl(\sum_{i=1}^{k}p_{i}x_{i}^{2}\Bigr)t^{2} + o(t^{2}),$
+$G(t) = \sum_{i=1}^{k}p_{i} e = \sum_{i=1}^{k}p_{i} + \sum_{i=1}^{k}p_{i}x_{i} t + \frac{1}{2} \sum_{i=1}^{k}p_{i}x_{i} t + o(t ),$
+$x_{it} \Bigl( \Bigr) \Bigl( 2\Bigr) 2 2$
 
 $\{_{=}\}\{_{1} \} \{_{=\mathbb{E}}\}_{(}\{_{X)}\} \{_{=\mathbb{E}}\}_{(}\{_{X^{2})}\}$
 
@@ -845,18 +893,17 @@ le coefficient $\frac{m2-m_{1}}{2}$ doit être positif.
 
 **Question 3.2**
 
-**Rédaction.** Définissons $\Phi\widetilde_{X} : \mathbb{R} \rightarrow \mathbb{R}$ par $\Phi\widetilde_{X}(t) = \Phi_{X}(t)$ pour $t /= 0$ et $\Phi\widetilde_{X}(0) = \mathbb{E}(X)$.
+**Rédaction.** Définissons $\widetilde{\Phi}_{X} : \mathbb{R} \rightarrow \mathbb{R}$ par $\widetilde{\Phi}_{X}(t) = \Phi_{X}(t)$ pour $t /= 0$ et $\widetilde{\Phi}_{X}(0) = \mathbb{E}(X)$.
 
-En $0$. La question 3.1 s'écrit $\Phi_{X}(t) = \Phi_{X}(0)+ \frac{V (X)}{2}t+o(t)$ : $\Phi_{X}$ admet un développement limité
-$\widetilde \widetilde \widetilde$
+En $0$. La question 3.1 s'écrit $\widetilde{\Phi}_{X}(t) = \widetilde{\Phi}_{X}(0)+ \frac{V (X)}{2}t+o(t)$ : $\widetilde{\Phi}_{X}$ admet un développement limité
 d'ordre $1$ en $0$, donc elle est dérivable en $0$ (et a fortiori continue en $0$), de nombre dérivé $\frac{V (X)}{2}$.
 
 Sur $\mathbb{R}^{\ast}$. $G$ est de classe $\mathcal{C}^{\infty}$ sur $\mathbb{R}$ et strictement positive, donc $lnG$ est de classe $\mathcal{C}^{\infty}$ sur $\mathbb{R}$; le
 quotient $t \mapsto \frac{lnG(t)}{t}$ est donc de classe $\mathcal{C}^{\infty}$ sur $\mathbb{R}^{\ast}$, en particulier dérivable.
 
 Donc
-$\Phi_{X}$ est dérivable sur $\mathbb{R}.$
-$\widetilde$
+$\widetilde{\Phi}_{X}$ est dérivable sur $\mathbb{R}.$
+
 $\square$
 
 **Commentaire du correcteur.** Le mot « prolongée » suppose que l'on donne explicitement la
@@ -867,12 +914,13 @@ indispensable : la question 3.1 ne dit rien de la dérivabilité ailleurs qu'en 
 
 **Rédaction.** Par construction du prolongement (question 3.2) et par la question 3.1,
 
-$\Phi\widetilde_{X}(0) =_{t}l_{\rightarrow}im_{0}\Phi_{X}(t) =_{t}l_{\rightarrow}im_{0}\Bigl(\mathbb{E}(X) + \frac{V (X)}{2}t + o(t)\Bigr) = \mathbb{E}(X).$
+$\Bigl( \Bigr)$
+$\widetilde{\Phi}_{X}(0) =_{t}l_{\rightarrow}im_{0}\Phi_{X}(t) =_{t}l_{\rightarrow}im_{0} \mathbb{E}(X) + \frac{V (X)}{2}t + o(t) = \mathbb{E}(X).$
 
 Rappelons que $X$ est finie, donc d'espérance finie, et que $\mathbb{E}(X) = \sum_{i=1}^{k} x_{i} \mathbb{P}(X = x_{i}) = \sum_{i=1}^{k} p_{i}x_{i}$.
 Donc
-$\Phi_{X}(0) = \mathbb{E}(X).$
-$\widetilde$
+$\widetilde{\Phi}_{X}(0) = \mathbb{E}(X).$
+
 $\square$
 
 **Commentaire du correcteur.** La réponse tient en une ligne parce que tout le travail a été
@@ -885,61 +933,65 @@ limité est la limite en $0$, donc la valeur du prolongement. Vérification sur 
 **Rédaction.** Le coefficient du terme de degré $1$ du développement limité obtenu en 3.1 est le
 nombre dérivé en $0$ du prolongement :
 
-$\Phi_{X}^{\prime}(0) = \frac{V (X)}{2} = \frac{\mathbb{E}(X^{2}) - \mathbb{E}(X)^{2}}{2}$
-$\widetilde$
+$\widetilde{\Phi}_{X}^{\prime}(0) = \frac{V (X)}{2} = \frac{\mathbb{E}(X^{2}) - \mathbb{E}(X)^{2}}{2}$
 
 c'est-à-dire la moitié de la variance de $X$. $\square$
 
 **Commentaire du correcteur.** Le facteur $\frac{1}{2}$ est le piège de la question : il vient de ce que le
 coefficient de $t^{2}$ dans $lnG$ est $\frac{V (X)}{2}$, et non $V (X)$. Contrôle sur l'exemple : $V (Z) = \frac{1}{4}$ pour $Z \sim \mathcal{B}(\frac{1}{2})$,
-et l'on avait trouvé $\Phi_{Z}^{\prime}(0) = \frac{1}{8} = \frac{V (Z)}{2}$.
-$\widetilde$
+et l'on avait trouvé $\widetilde{\Phi}_{Z}^{\prime}(0) = \frac{1}{8} = \frac{V (Z)}{2}$.
 
 **Question 3.5**
 
-ccoelrur **S** eic **t** dt **r** ei **a** fp **t** p **é** lru **g** ès **i** s **e**,p**.** peÀtuiitsl' $x$ io $n_{i}$ nfiqnduiia,vnuisdne $t$ spe $\rightarrow$ aurl $-$ t $t$.e $\infty$ rm.eOdne lleafsaocmtomriesed,ocmeiqnuei:rceenlduiledelopglaursitghrmaneda $xffi^{i}$ nqeueannd $t t$ au $\rightarrow$ te $+$ r $\infty$ me,
+**Stratégie.** À l'infini, un seul terme de la somme domine : celui de plus grand $x_{i}$ quand $t \rightarrow +\infty$,
+celui de plus petit $x_{i}$ quand $t \rightarrow -\infty$. On le factorise, ce qui rend le logarithme affine en $t$ au terme
+correctif près, puis on divise par $t$.
 
 **Rédaction.** Limite en $+\infty$. Factorisons le terme $i = k$ :
 
-$G(t) = p_{k} e^{x_{k}t} \Bigl(1 + \sum_{i=1}^{k-1} \frac{p_{i}}{p_{k}} e^{(x_{i}-x_{k})t}\Bigr) = p_{k} e^{x_{k}t} \bigl(1 + \epsilon(t)\bigr).$
+$G(t) = p_{k} e^{x_{k}t} 1 + \sum_{i=1}^{k-1} \frac{p_{i}}{p_{k}} e^{(x_{i}-x_{k})t} = p_{k} e^{x_{k}t} \bigl(1 + \epsilon(t)\bigr).$
+$\Bigl( \Bigr)$
 
-Plaosuorm $i$ m $\leqslant$ e $k$ é$-$ ta $1$ ntonfinaie $x,_{i}\epsilon-(tx)_{k}\rightarrow<00$. P(laers $x$ c $o_{i}$ nssoénqtureanntgés strictement), donc $e^{(x_{i}-x_{k})t} \rightarrow 0$ quand $t \rightarrow +\infty$;
+Pour $i \leqslant k -1$ on a $x_{i} -x_{k} < 0$ (les $x_{i}$ sont rangés strictement), donc $e^{(x_{i}-x_{k})t} \rightarrow 0$ quand $t \rightarrow +\infty$;
+la somme étant finie, $\epsilon(t) \rightarrow 0$. Par conséquent
 
-$\Phi_{X}(t) = \frac{lnG(t)}{t} = \frac{x_{k}t + lnp_{k} + ln 1 + \epsilon(t)}{t}\bigl( \bigr) = x_{k} + \frac{lnp_{k} + ln 1 + \epsilon(t)}{t}\bigl( \bigr).$
+$\bigl( \bigr) \bigl( \bigr)$
+$\Phi_{X}(t) = \frac{lnG(t)}{t} = \frac{x_{k}t + lnp_{k} + ln 1 + \epsilon(t)}{t} = x_{k} + \frac{lnp_{k} + ln 1 + \epsilon(t)}{t}.$
 
 Le numérateur de la fraction tend vers $lnp_{k}$ (fini) et $t \rightarrow +\infty$, donc la fraction tend vers $0$ :
 
-$t_{\rightarrow}li_{+}m_{\infty}\Phi\widetilde_{X}(t) = x_{k} = max\bigl(X(\Omega)\bigr).$
+$t_{\rightarrow}li_{+}m_{\infty}\widetilde{\Phi}_{X}(t) = x_{k} = max\bigl(X(\Omega)\bigr).$
 
 Limite en $-\infty$. On factorise cette fois le terme $i = 1$ :
 
-$G(t) = p_{1} e^{x1t} \Bigl(1 + \sum_{i=2}^{k} \frac{p_{i}}{p_{1}} e^{(x_{i}-x1)t}\Bigr) = p_{1} e^{x1t} \bigl(1 + \eta(t)\bigr).$
+$G(t) = p_{1} e^{x1t} 1 + \sum_{i=2}^{k} \frac{p_{i}}{p_{1}} e^{(x_{i}-x1)t} = p_{1} e^{x1t} \bigl(1 + \eta(t)\bigr).$
+$\Bigl( \Bigr)$
 
-$\eta$ P $($ o $t$ u$)$ r $\rightarrow i \geqslant0$. $2$ L,e $xm_{i}-$ êm $xe_{1}$ c $>$ al $0$ cueltd $t$ o $\rightarrow$ nne$-\infty$, donc $(x_{i} - x_{1})t \rightarrow -\infty$ et $e^{(x_{i}-x1)t} \rightarrow 0$; la somme étant finie,
+Pour $i \geqslant 2$, $x_{i} - x_{1} > 0$ et $t \rightarrow -\infty$, donc $(x_{i} - x_{1})t \rightarrow -\infty$ et $e^{(x_{i}-x1)t} \rightarrow 0$; la somme étant finie,
+$\eta(t) \rightarrow 0$. Le même calcul donne
 
-$\Phi_{X}(t) = x_{1} + \frac{lnp_{1} + ln 1 + \eta(t)}{t}\bigl( \bigr) -_{t}-_{\rightarrow}-_{-}-_{\infty}\rightarrow x_{1},$
+$\bigl( \bigr)$
+$\Phi_{X}(t) = x_{1} + \frac{lnp_{1} + ln 1 + \eta(t)}{t} -_{t}-_{\rightarrow}-_{-}-_{\infty}\rightarrow x_{1},$
 
-soit $\bigl( \bigr)$
-$lim \Phi_{X}(t) = x_{1} = min X(\Omega) .$
-$t\rightarrow-\infty \widetilde$
+soit
+$t_{\rightarrow}li_{-}m_{\infty}\widetilde{\Phi}_{X}(t) = x_{1} = min\bigl(X(\Omega)\bigr).$
+
 $\square$
 
 **Commentaire du correcteur.** La factorisation doit changer de terme selon le signe de $t$ : c'est
 l'unique difficulté, et l'oublier conduit à annoncer $x_{k}$ des deux côtés. Il faut aussi remarquer que
 $\frac{lnp_{k}}{t} \rightarrow 0$ parce que $p_{k}$ est une constante strictement positive fixée — c'est l'hypothèse $p_{i} > 0$ de
 
-l'énoncé qui sert ici. Le résultat est conforme à l'intuition : $\Phi_{X}$ interpole entre le minimum et le
-$\widetilde$
+l'énoncé qui sert ici. Le résultat est conforme à l'intuition : $\widetilde{\Phi}_{X}$ interpole entre le minimum et le
 maximum de $X$, en passant par $\mathbb{E}(X)$ en $t = 0$.
 
 **Question 3.6**
 
-**Rédaction.** Réponse : non, $\Phi_{X}$ ne peut pas être impaire lorsque $k \geqslant 2$.
-$\widetilde$
-Supposons $\Phi_{X}$ impaire. Comme elle est définie en $0$, l'imparité donne $\Phi_{X}(0) = -\Phi_{X}(0)$, donc
-$\widetilde \widetilde$
-$\Phi_{X}(0) = 0$; d'a $\widetilde{p}$ rès la question 3.3, cela signifie $\mathbb{E}(X) = 0$, c'est-à-dire
-$\widetilde$
+**Rédaction.** Réponse : non, $\widetilde{\Phi}_{X}$ ne peut pas être impaire lorsque $k \geqslant 2$.
+
+Supposons $\widetilde{\Phi}_{X}$ impaire. Comme elle est définie en $0$, l'imparité donne $\widetilde{\Phi}_{X}(0) = -\widetilde{\Phi}_{X}(0)$, donc
+$\widetilde{\Phi}_{X}(0) = 0$; d'après la question 3.3, cela signifie $\mathbb{E}(X) = 0$, c'est-à-dire
+
 $\sum_{i=1}^{k}p_{i}x_{i} = 0.$
 
 Or tous les termes $p_{i}x_{i}$ sont positifs ou nuls ( $p_{i} > 0$ et $x_{i} \geqslant 0$ car $X$ est à valeurs dans $\mathbb{R}_{+}$) : une
@@ -947,12 +999,12 @@ somme finie de réels positifs est nulle si et seulement si chacun est nul. Donc
 puis $x_{i} = 0$ pour tout $i$ puisque $p_{i} > 0$. Les $x_{i}$ seraient alors tous égaux, ce qui contredit $x_{1} < x_{2}$
 (possible car $k \geqslant 2$). Contradiction.
 
-Pour $k \geqslant 2, \Phi_{X}$ n'est jamais impaire.
-$\widetilde$
+Pour $k \geqslant 2, \widetilde{\Phi}_{X}$ n'est jamais impaire.
+
 $\square$
 
-Second argument, indépendant. Si $\Phi_{X}$ était impaire, ses limites en $\pm\infty$ seraient opposées, donc,
-par la question 3.5, $x_{1} = -x_{k}$. Or $0 \leqslant\widetilde{x}_{1} < x_{k}$ entraîne $x_{k} > 0$, donc $-x_{k} < 0 \leqslant x_{1}$ : contradiction.
+Second argument, indépendant. Si $\widetilde{\Phi}_{X}$ était impaire, ses limites en $\pm\infty$ seraient opposées, donc,
+par la question 3.5, $x_{1} = -x_{k}$. Or $0 \leqslant x_{1} < x_{k}$ entraîne $x_{k} > 0$, donc $-x_{k} < 0 \leqslant x_{1}$ : contradiction.
 
 **Remarque.** L'hypothèse $k \geqslant 2$ est essentielle : pour $k = 1$ et $x_{1} = 0$ (variable certaine nulle), la
 question 2.1 donne $\Phi_{X} \equiv 0$, qui est bel et bien impaire. C'est le seul cas, et il est exclu ici.
@@ -1006,8 +1058,9 @@ $\forall t \in \mathbb{R}^{\ast}, \Phi_{X+Y} (t) = \Phi_{X}(t) + \Phi_{Y} (t).$
 $\square$
 
 Contrôle. En prolongeant en $0$ (question 3.2), on retrouve deux identités connues : $\Phi_{X+Y} (0) =$
-$\mathbb{E}(X + Y ) = \mathbb{E}(X) + \mathbb{E}(Y )$ par linéarité de l'espérance, et $\Phi_{X+Y}^{\prime} (0) = \frac{V (X+Y )}{2} = \frac{V_{(X)+V}\widetilde_{(Y )}}{2}$, ce qui
-est exactement l'additivité de la variance pour des variabl $\widetilde{es}$ indépendantes.
+$\mathbb{E}(X + Y ) = \mathbb{E}(X) + \mathbb{E}(Y )$ par linéarité de l'espérance, et $\widetilde{\Phi}_{X+Y}^{\prime} (0) = \frac{V (X+Y )}{2} = \frac{V_{(X)+V}\widetilde_{(Y )}}{2}$, ce qui
+
+est exactement l'additivité de la variance pour des variables indépendantes.
 
 **Commentaire du correcteur.** Deux justifications sont attendues et souvent omises : $e^{tX}$ et $e^{tY}$
 sont indépendantes (« si $X \perp Y$ alors $f(X) \perp g(Y )$ »), et $\mathbb{E}(UV ) = \mathbb{E}(U)\mathbb{E}(V )$ n'est vrai que sous

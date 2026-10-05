@@ -210,7 +210,8 @@ D'après la question 4, $p(t) = \frac{\rho V_{0}}{2} \frac{dL}{dt}(t)$. Comme $\
 
 par rapport au temps donne immédiatement
 
-$ma(t) = \frac{dp}{dt}(t) = \frac{\rho V_{0}}{2} \frac{d}{dt}\bigl(\frac{dL}{dt}\bigr),$
+$\bigl( \bigr)$
+$ma(t) = \frac{dp}{dt}(t) = \frac{\rho V_{0}}{2} \frac{d}{dt} \frac{dL}{dt} ,$
 
 soit
 $ma(t) = \frac{\rho V_{0}}{2} \frac{d^{2}L}{dt^{2}}(t)$
@@ -232,9 +233,8 @@ précisément l'intérêt d'intégrer **avant** de dériver, et non l'inverse.
 **Question 6**
 
 **Stratégie.** Dans l'équation (1), ne garder que le terme de vent (on néglige la capillarité), puis
-r $\tau$ em. placer chaque grandeur par son ordre de grandeur : $L \rightarrow 2r_{0}$ et $d^{2}L/dt^{2} \rightarrow 2r_{0}/\tau_{a}^{2}$. Résoudre en
-
-$a$
+remplacer chaque grandeur par son ordre de grandeur : $L \rightarrow 2r_{0}$ et $d^{2}L/dt^{2} \rightarrow 2r_{0}/\tau_{a}^{2}$. Résoudre en
+$\tau_{a}$.
 **Rédaction.** À temps courts, l'énoncé invite à négliger le terme capillaire dans (1), qui se réduit
 à
 $\frac{\rho V_{0}}{2} \frac{d^{2}L}{dt^{2}} \simeq \frac{1}{2}\rho_{a}C_{D} \frac{V_{0}}{L} u^{2}.$
@@ -271,8 +271,8 @@ $\surd \simeq 42$ est le facteur d'inertie qui traduit qu'il faut mettre en mouv
 plus dense que celui qui pousse. Le vent doit donc « insister » $42$ fois plus longtemps que son temps
 de balayage pour déplacer la lave.
 **Commentaire du correcteur.** Le raisonnement par loi d'échelle est une technique attendue en
-B $\ddot{L}$ C $\rightarrow$ PS $2$ T $r$,$/$ m $\tau_{2}$ a)isaivlaenxtigdeedceallcaurleigru, esuinrofnorlme eclolerr:eciltefuaurtnéecprieruetexppalsicsiuteivmree.ntLelespisèugbestleituptluiosnfsré(q $L$ ue $\rightarrow$ nt $2$ e $rs_{0}$ t,
-$0 a$
+BCPST, mais il exige de la rigueur formelle : il faut écrire explicitement les substitutions ( $L \rightarrow 2r_{0}$,
+$\ddot{L} \rightarrow 2r_{0}/\tau_{a}^{2}$) avant de calculer, sinon le correcteur ne peut pas suivre. Le piège le plus fréquent est
 d'écrire $\ddot{L} \sim L/\tau^{2}$ avec $L$ et $2r_{0}$ mélangés, ce qui fait perdre le facteur $2$ et empêche de retrouver
 exactement la formule imposée : ici, remplacer les deux occurrences de $L$ par $2r_{0}$ est indispensable.
 Notez que le résultat est imposé par l'énoncé : une copie qui n'y arrive pas doit écrire honnêtement
@@ -317,7 +317,8 @@ la formation du cheveu ne vaut qu'une fraction des points.
 Poser $X = V_{0}/L$ pour résoudre proprement l'équation en puissances fractionnaires.
 **Rédaction.** À l'équilibre, l'accélération est nulle et (1) devient
 
-$\frac{1}{2}\rho_{a}C_{D} \frac{V_{0}}{L_{eq}} u^{2} = \gamma \bigl(\frac{V_{0}}{L_{eq}}\bigr)^{1/2} .$
+$2 \bigl( \bigr)^{1/2}$
+$\frac{1}{2}\rho_{a}C_{D} \frac{V_{0}}{L_{eq}} u = \gamma \frac{V_{0}}{L_{eq}} .$
 
 Posons $X = V_{0}/L_{eq} > 0$ (c'est l'aire de la section droite à l'équilibre). L'équation s'écrit
 
@@ -338,8 +339,10 @@ $L_{eq} \simeq 2,7 mm$
 $\square$
 
 Une écriture équivalente et beaucoup plus parlante s'obtient en réutilisant $r_{0} = \gamma/(\rho_{a}u^{2})$, c'està-dire $\rho_{a}u^{2} = \gamma/r_{0}$ :
-$L_{eq} = \frac{V_{0}}{4} \bigl(\frac{\rho_{a}u}{\gamma}^{2}\bigr)^{2} = \frac{V_{0}}{4r^{2}}_{0}.$
+$\bigl( 2\bigr)^{2}$
+$L_{eq} = \frac{V_{0}}{4} \frac{\rho_{a}u}{\gamma} = \frac{V_{0}}{4r^{2}}.$
 
+$0$
 Autrement dit, la section droite d'équilibre vaut $S_{eq} = V_{0}/L_{eq} = 4r_{0}^{2} = (2r_{0})^{2}$ : le filament cesse
 de s'affiner lorsque sa section atteint le carré du diamètre initial de la goutte. Numériquement
 $4r_{0}^{2} = 3,7 \times 10^{-6} m^{2}$ et $V_{0}/(4r_{0}^{2}) = 2,7$ mm, ce qui confirme le calcul direct.
@@ -520,7 +523,8 @@ $S_{lat} = 2\pi RL, S = \pi R^{2}, \frac{S_{lat}}{S} = \frac{2\pi RL}{\pi R^{2}}
 
 La surface totale exacte vaut $S_{tot} = S_{lat} + 2S$, donc
 
-$S_{tot} = S_{lat} \bigl(1 + \frac{2S}{S_{lat}}\bigr) = S_{lat} \bigl(1 + \frac{R}{L}\bigr) = S_{lat} \times (1 + 0,056),$
+$\bigl( \bigr) \bigl( \bigr)$
+$S_{tot} = S_{lat} 1 + \frac{2S}{S_{lat}} = S_{lat} 1 + \frac{R}{L} = S_{lat} \times (1 + 0,056),$
 
 soit une correction de $5,6\%$, inférieure à la précision des données (deux chiffres significatifs). On
 néglige donc les deux faces terminales :
@@ -589,7 +593,8 @@ $R/2$. Un cheveu deux fois plus fin refroidit deux fois plus vite, quelle que so
 
 $\tau = \frac{\rho Rc}{2h}$
 
-Vérification dimensionnelle : $\bigl[\frac{\rho Rc}{h}\bigr] = \frac{kg \cdot m^{-3} \times m \times J \cdot kg^{-1} \cdot K^{-1}}{W \cdot m^{-2} \cdot K^{-1}} = \frac{J \cdot m^{-2} \cdot K^{-1}}{W \cdot m^{-2} \cdot K^{-1}} = s$.
+Vérification dimensionnelle : $\frac{\rho Rc}{h} = \frac{kg \cdot m^{-3} \times m \times J \cdot kg^{-1} \cdot K^{-1}}{W \cdot m^{-2} \cdot K^{-1}} = \frac{J \cdot m^{-2} \cdot K^{-1}}{W \cdot m^{-2} \cdot K^{-1}} = s$.
+$\bigl[ \bigr]$
 
 Application numérique :
 
@@ -641,19 +646,21 @@ $T(t_{1}) = T_{s} \Leftarrow\Rightarrow T_{a} + (T_{i} - T_{a})e^{-t1/\tau} = T_
 
 Comme $T_{i} > T_{s} > T_{a}$, le membre de droite est dans $]0,1[$ et le logarithme est bien défini :
 
-$t_{1} = \tau ln\bigl(\frac{T_{i} - T_{a}}{T_{s} - T_{a}}\bigr) = \frac{\rho Rc}{2h} ln\bigl(\frac{T_{i} - T_{a}}{T_{s} - T_{a}}\bigr)$
+$\bigl( \bigr) \bigl( \bigr)$
+$t_{1} = \tau ln \frac{T_{i} - T_{a}}{T_{s} - T_{a}} = \frac{\rho Rc}{2h} ln \frac{T_{i} - T_{a}}{T_{s} - T_{a}}$
 
 Application numérique. Les écarts de température se calculent indifféremment en $\circ$ C ou en K :
 $T_{i} - T_{a} = 1450 - 40 = 1410$ et $T_{s} - T_{a} = 700 - 40 = 660$, donc
 
-$t_{1} = 9,7 \times ln\bigl(\frac{1410}{660}\bigr) = 9,7 \times ln(2,14) = 9,7 \times 0,759,$
+$\bigl( \bigr)$
+$t_{1} = 9,7 \times ln \frac{1410}{660} = 9,7 \times ln(2,14) = 9,7 \times 0,759,$
 
 $t_{1} \simeq 7,3 s$
 $\square$
 
-u $ln$ n $\bigl(\frac{Ts-Ta}{T_{i}-Ta}t$ **Co** n **m** ég $\bigr)$ **m** a,t **e** qif **n** una **ta** n'a **i** t **r** ipt **e** éasn **d** ér **u** eglau **c** t. **o** ivD **r** e **r**,e **e** ue **c** xt **t** i **e** ièl **u** mf **r** ae**.** uptLoieinnvpteidrèsgeeermdléaethfrsoaigdcnetieo:nenseetnpiacpsiascmsoaénncvatenràitqi $+$ rue $te_{1}$ n$/$: $\tau$ ko.enlUvnoinbestcieeosnpttieic$-$ qi $t$ u $c^{1}$ io$/$ rr $\tau$ reenc $=$ dt
-
-$1$
+**Commentaire du correcteur.** Le piège de signe est ici mécanique : on obtient $-t_{1}/\tau =$
+$ln\bigl(\frac{Ts-Ta}{T_{i}-Ta}\bigr)$, quantité négative, et il faut inverser la fraction en passant à $+t_{1}/\tau$. Une copie qui rend
+un $t_{1}$ négatif n'a pas relu. Deuxième point de méthode : ne pas convertir en kelvins est ici correct
 et il faut le dire explicitement — sinon le correcteur ne peut pas distinguer la maîtrise de l'oubli.
 Enfin $t_{1} \simeq 0,76\tau$ : le refroidissement de $1450$ à $700^{\circ}$ C ne prend même pas un temps caractéristique,
 ce qui est logique puisque l'on est encore très loin de l'asymptote $T_{a} = 40^{\circ}$ C.
@@ -699,8 +706,7 @@ l'équation différentielle (2), qui n'est plus valable pendant le palier — l'
 de préciser en Q13 « avant que celui-ci ne change d'état ». Pendant un changement d'état à pression
 constante, $T$ est bloquée et le bilan est algébrique, pas différentiel. La seconde : le signe de la chaleur
 latente. Il faut dire que la solidification libère $m\ell_{fus}$ ; l'énoncé ne donne que l'enthalpie massique
-ddeessfuussi.oUn,neilcfoapuite dqouni cécernit pdrireencdtreemle'onptp $t$ os $=$ é, $m$ ce $\ell$ qu$/$ e $\bigl($ t $h$ r $S$ adu $($ i $T$ t l'$-$ ég $T$ ali$)$ t $\bigr)$ é ednesjudsteiufixanvtaleenurusneabpshorluasees ecsit-
-$2 fus lat s a$
+de fusion, il faut donc en prendre l'opposé, ce que traduit l'égalité des deux valeurs absolues cidessus. Une copie qui écrit directement $t_{2} = m\ell_{fus}/\bigl(hS_{lat}(T_{s} - T_{a})\bigr)$ en justifiant en une phrase est
 parfaitement acceptable.
 
 **Question 18**
@@ -860,8 +866,8 @@ solidification unique mais un intervalle de solidification (solidus / liquidus) 
 degrés. L'idée d'un palier net à $T_{s} = 700^{\circ}$ C est une idéalisation. De plus, l'introduction indique que
 les cheveux sont des fibres de verre : il ne s'agit donc pas d'une cristallisation mais d'une transition
 vitreuse, qui ne libère pas de chaleur latente franche — le terme $m\ell_{fus}$ est alors surestimé.
-5. Les propriétés thermophysiques sont supposées constantes. $c$, $\rho$, $\ell_{fus}$ et $D_{th}$ sont pris indépendsoalnidtse.dLealavistceomspitéér,aetluler,evaalroiresdqeupelul'soineuprsarocrodurrets $7$ d $5$ e $0g^{\circ}$ rCan;d $\rho$ eucrhsaunrgeceetninotuertvreallaeu. passage liquide $\rightarrow$
-
+5. Les propriétés thermophysiques sont supposées constantes. $c$, $\rho$, $\ell_{fus}$ et $D_{th}$ sont pris indépendants de la température alors que l'on parcourt $750^{\circ}$ C; $\rho$ change en outre au passage liquide $\rightarrow$
+solide. La viscosité, elle, varie de plusieurs ordres de grandeur sur cet intervalle.
 6. La solidification est supposée homogène. En pratique, elle démarre à la surface et progresse
 vers le cœur : il se forme une croûte solide qui isole thermiquement le cœur encore liquide (problème
 de Stefan à front mobile). Cela contredit l'idée que tout le cylindre change d'état simultanément
@@ -890,11 +896,12 @@ $10$ m $\cdot s^{-1}$, $u = 20$ m $\cdot s^{-1}$, $k \simeq 1m^{-1}$.
 
 **Stratégie.** PFD dans le référentiel terrestre galiléen avec la seule pesanteur, projection sur les
 deux axes, double intégration avec les conditions initiales sur la position et la vitesse.
-**Rédaction.** Système : le cheveu de Pélé solidifié, assimilé à un point matériel de masse $m$. Référentiel : terrestre, supposé galiléen. Bilan des forces : le poids $P\vec = -mg\vec{e}_{y}$ seul (vent et frottements
+**Rédaction.** Système : le cheveu de Pélé solidifié, assimilé à un point matériel de masse $m$. Référentiel : terrestre, supposé galiléen. Bilan des forces : le poids $\vec{P} = -mg\vec{e}_{y}$ seul (vent et frottements
 négligés par hypothèse).
-Le principe fondamental de la dynamique donne $m\vec{a} = P\vec$, soit $\vec{a} = -g\vec{e}_{y}$. En projection :
+Le principe fondamental de la dynamique donne $m\vec{a} = \vec{P}$, soit $\vec{a} = -g\vec{e}_{y}$. En projection :
 
-$\left\{\right\}\left\{\frac{d^{2}x}{dt^{2}} = 0$
+$\right\}\left\{\frac{d^{2}x}{dt^{2}} = 0$
+$\left\{$
 
 $\right\}\left\{\frac{d^{2}y}{dt^{2}} = -g$
 
@@ -1070,7 +1077,7 @@ Le nombre de Reynolds étant très supérieur au Reynolds critique, la **convect
 **fluide) l'emporte largement sur la viscosité**. D'après la règle rappelée par l'énoncé, les forces
 de frottement sont alors **quadratiques** en vitesse relative :
 
-$F\vec = - \frac{1}{2}\rho_{a}C_{D}S_{ref} \Vert\vec{v} - \vec{u}\Vert(\vec{v} - \vec{u})$ (frottement quadratique)
+$\vec{F} = - \frac{1}{2}\rho_{a}C_{D}S_{ref} \Vert\vec{v} - \vec{u}\Vert(\vec{v} - \vec{u})$ (frottement quadratique)
 
 $\square$
 
@@ -1317,10 +1324,11 @@ première porte sur la distance parcourue, la seconde sur l'étalement des point
 
 **Stratégie.** Supposer que les vitesses tendent vers des limites finies, donc que les dérivées tendent
 vers zéro, puis résoudre le système algébrique obtenu en discutant soigneusement le cas $\Vert\vec{v} -\vec{u}\Vert = 0$.
-fi $\surd$ nie **R** s. **é** A **d** l **a** o **c** r **t** s **i** l $o_{2}$ e **n** s**.** déS $r_{2}$ uivpépeosstoennsdqeunte,vperosu $0$ r e $t$ tslueffisysastmèmmeen(t3)gdraonndn,e $và^{x}$ l $($ a $t)$ li $\rightarrow$ mit $ve^{x},^{,\infty}$ eneptos $va^{y}$ n $(t$ t$)N\rightarrow=v^{y}\Vert^{,}\vec{v}_{\infty}^{\infty}$, $-$ lim $\vec{u}\Vert$ ite $=$ s
+**Rédaction.** Supposons que, pour $t$ suffisamment grand, $v_{x}(t) \rightarrow v_{x,\infty}$ et $v_{y}(t) \rightarrow v_{y,\infty}$, limites
+finies. Alors les dérivées tendent vers $0$ et le système (3) donne à la limite, en posant $N = \Vert\vec{v}_{\infty}-\vec{u}\Vert =$
+$\surd(v_{x,\infty} - u)^{2} + v_{y,\infty}^{2}$ :
 
-$(v_{x,\infty} - u) + v_{y,\infty}$ : $\Bigl\{$
-
+$\Bigl\{$
 $0 = -k N (v_{x,\infty} - u) (i)$
 $0 = -g - k N v_{y,\infty} (ii)$
 
@@ -1359,8 +1367,9 @@ qui explique que le transitoire du document 2 soit si court.
 sur un système non linéaire. Deux fautes fréquentes. Première : lire directement sur (i) que « soit
 $N = 0$, soit $v_{x} = u$ » et choisir la seconde branche sans justification — il faut établir $N /= 0$, ce qui
 se lit sur (ii) et non sur (i), donc traiter les équations dans le bon ordre. Seconde : oublier la valeur
-aLpbreosppoalousseseardguaenn $N$ sn $N$ o $=$ m $=-$ » $v\vert_{y}va_{,}^{y}t_{\infty}^{,}t^{\infty}$ e,nj $\vert$ udestutinofibéntpoemnarirple $vh^{y}$ y $s^{,}$ i $s^{\infty}$ giqnu $=$ eed $+$ éaj $\surd$ càco $g$ émt$/$ a $k$ pb,alicg,'neeéssttd-àl'eu-dnpieoreipnuhtnrtaesccehhendvi'qeeuxupeqldiuceiamltaiooqnnu,teepsatinisodunén.fieEnnsimifimnepn,lt«e.
-
+absolue dans $N = \vert v_{y,\infty}\vert$ et obtenir $v_{y,\infty} = +\surd g/k$, c'est-à-dire un cheveu qui monte indéfiniment.
+Le passage $N = -v_{y,\infty}$, justifié par le signe déjà établi, est le point technique de la question. Enfin, «
+proposer un nom » attend un nom physique accompagné d'une phrase d'explication, pas une simple
 étiquette.
 
 **Question 32**
@@ -1371,9 +1380,13 @@ question 31.
 
 $\frac{dy}{dx} = \frac{dy/dt}{dx/dt} = \frac{v_{y}}{v_{x}},$
 
-lleicsitreéstualnttatqsudee $vl_{x}$ a$/=$ qu $0$ e,sctieonqu3i1es:t le cas ici puisque $v_{x} \rightarrow u > 0$. En passant à la limite $t \rightarrow +\infty$ avec
+licite tant que $v_{x} /= 0$, ce qui est le cas ici puisque $v_{x} \rightarrow u > 0$. En passant à la limite $t \rightarrow +\infty$ avec
+les résultats de la question 31 :
 
-$\bigl(\frac{dy}{dx}\bigr)_{\infty} = \frac{v_{y,\infty}}{v_{x,\infty}} = -\frac{1}{u}\surd\frac{g}{k}$
+$\bigl( \bigr) \surd$
+$\frac{dy}{dx} = \frac{v_{y,\infty}}{v_{x,\infty}} = -\frac{1}{u} \frac{g}{k}$
+
+$\infty$
 
 $\square$
 
@@ -1418,7 +1431,10 @@ du terrain. Partant du même point (le sommet), il s'éloigne durablement du sol
 trajectoire descend moins vite que le flanc, c'est-à-dire si la valeur absolue de sa pente asymptotique
 est inférieure à celle du terrain :
 
-$\vert\frac{dy}{dx}\vert_{\infty} < p \Leftarrow\Rightarrow \frac{1}{u}\surd\frac{g}{k} < p \Leftarrow\Rightarrow u > u_{min} = \frac{1}{p}\surd\frac{g}{k}$
+$\surd \surd$
+$\vert\frac{dy}{dx}\vert < p \Leftarrow\Rightarrow \frac{1}{u} \frac{g}{k} < p \Leftarrow\Rightarrow u > u_{min} = \frac{1}{p} \frac{g}{k}$
+
+$\infty$
 
 Application numérique :
 

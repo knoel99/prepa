@@ -98,9 +98,12 @@ contre une dépossession
 **Thèse de la copie**
 **Propos de Giono (1937)** la richesse n'est
 **II.** Mais rien n'a « été fait
-priv $\rightarrow$ atiomno $\rightarrow$ rt lroégciiqpureocité poeustr i»ndl'ihffoémremntee:tlme médoiantde copnafissuqnuébmienais
-
-$\rightarrow$ « deviens » à consutnrueirreeleattiàongarder
+privation $\rightarrow$ réciprocité pas un bien
+pour » l'homme : le monde
+$\rightarrow$ mort logique confisqué mais
+est indifférent et médiat
+$\rightarrow$ « deviens » une relation
+à construire et à garder
 
 **III.** Reste l'impératif :
 une richesse à instituer,

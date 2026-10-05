@@ -68,7 +68,8 @@ traitent en quelques phrases chacune; Q24, Q26, Q27 et Q33 sont des démonstrati
 — **Q3** — la seule requête où une jointure externe est nécessaire (« pour chaque salle », y compris
 celles sans passage sortant);
 
-— p **Q** a **1** s **7** ou—blilearclaonsveenrtsiinoenlleli;stes $\rightarrow$ CSR : il faut remplir `indices` avant de parcourir la liste, et ne
+— **Q17** — la conversion listes $\rightarrow$ CSR : il faut remplir `indices` avant de parcourir la liste, et ne
+pas oublier la sentinelle;
 
 — **Q23** — l'initialisation par le parcours en largeur change subtilement l'algorithme de Dijkstra : la
 transposition naïve est fausse (voir le commentaire de la question);
@@ -103,10 +104,10 @@ suivantes :
 — un objet est placé dans exactement une salle;
 
 — une salle contient zéro, un ou plusieurs objets.
-I $($ l $0,$ s $N$'ag$)$ idtudocôntcéd `s`' `a` u `l` n `l` e `e`.association **un-à-plusieurs** ( $1 \rightarrow N$), de cardinalité $(1,1)$ du côté `objet` et
-
-àca-dsiLriceaid:raècgnhlsaeqldaueetatlrbigalendeudcodtneiot `o` nc `b` hd `j` a' `e` uq `t` nueenealisgdsnéoesciignaneteioréqnfué $1$'rue $\rightarrow$ nnece $N$ saqlueles',utnddeoenspceluall'ceaetlrtirglinabeuctldée `s` é `a` lt' `l` ra `l` au `e` nt `_` gre `i` èr `d` teaybdluees.tcôCat'téeos $N$ mt ib,qicue'neeseltet-
-
+Il s'agit donc d'une association **un-à-plusieurs** ( $1 \rightarrow N$), de cardinalité $(1,1)$ du côté `objet` et
+$(0,N)$ du côté `salle`.
+La règle de traduction d'une association $1 \rightarrow N$ est de placer la clé étrangère du côté $N$, c'està-dire dans la table dont chaque ligne ne référence qu'une seule ligne de l'autre table. C'est bien le
+cas ici : chaque ligne de `objet` ne désigne qu'une salle, donc l'attribut `salle_id` y est atomique et
 bien défini.
 L'attribut symétrique `objet_id` dans `salle` serait au contraire mal formé :
 — une salle contenant $k \geq 2$ objets exigerait $k$ valeurs dans un unique attribut, ce qui viole l'atomicité des attributs du modèle relationnel;
@@ -116,7 +117,8 @@ l'unicité de la clé primaire `salle.id` et dupliquerait inutilement `nom`, `x`
 risque d'incohérence lors d'une mise à jour);
 
 — enfin une salle vide devrait porter une valeur nulle, alors qu'avec le schéma retenu elle est simplement absente de la table objet.
-dEun crôéstuém«ép:lul'saiesusorscia»,tiiocni d `o` a `b` n `j` s `eto`– `bsjaeltl`. `e` est de cardinalité $1 \rightarrow N$, et la clé étrangère se place toujour $\square$ s
+En résumé : l'association `objet`– `salle` est de cardinalité $1 \rightarrow N$, et la clé étrangère se place toujours
+du côté « plusieurs », ici dans `objet`. $\square$
 
 association $1 \rightarrow N$ : clé étrangère du côté « plusieurs »
 
@@ -124,7 +126,8 @@ $i_{d,} s_{alle_id,} t_{ype} \frac{salle_id}{(1,1) (0,N} i_{d,} n_{om,} x_{,}$ y
 **objet salle**
 $)$
 
-entree $(1,1)$ des deux côtés sortie
+entree sortie
+$(1,1)$ des deux côtés
 
 **passage**
 id, entree, sortie, cout
@@ -139,8 +142,8 @@ objets » et s'arrêteront là. C'est la bonne intuition, mais ce n'est pas enco
 pourquoi cela interdit `objet_id` dans `salle`, à savoir l'atomicité des attributs, et donc la duplication
 de lignes ou la perte de la clé primaire. Second point de vigilance : la question demande explicitement
 « la cardinalité de l'association ». Ne pas la donner, ou la donner sans préciser de quel côté vaut
-lqeuvoeir, tcoouûttee àamcobuigpuïstûér. dEensfipno,inretsm. aJr'qécureirs lqeused `p` eu `a` x `ss` n `a` o `g` t `e` ateisotnsl,a $1$ ré $\rightarrow$ ific $N$ atieotnledc'uonueplaes $($ s $1$ o$,$ c $1$ ia$)$ t$/$ i $($ o $0$ n$,NN)$, $\rightarrow$ pou $N$ r
-
+quoi, coûte à coup sûr des points. J'écris les deux notations, $1 \rightarrow N$ et le couple $(1,1)/(0,N)$, pour
+lever toute ambiguïté. Enfin, remarquer que `passage` est la réification d'une association $N \rightarrow N$
 n'est pas demandé, mais c'est une phrase gratuite qui montre que le modèle est compris.
 
 **Question 2**
@@ -438,13 +441,11 @@ tailles de ses champs. On énumère ensuite le nombre d'exemplaires de chaque st
 
 **Rédaction.** Posons $o = 4$ octets (32 bits). Les tailles unitaires sont :
 
-`sizeof(monde)` $= 4 + 4 = 8$ octets$,$
-`s` $\{_{a}\}_{ll}\{_{e}\}_{s}$ `t` $\{_{a}\}_{il}\{_{l}\}_{e}$
-`sizeof(salle)` $= 4 + 4 = 8$ octets$,$
-$\{\}_{id}\{\} p_{a}\{_{s}\}_{sa}\{_{g}\}_{es}$
+`sizeof(monde)` $=_{s}\{_{a}\}_{l}4_{l}\{_{e}\}_{s}+_{t}\{_{a}\}_{i}4_{l}\{_{l}\}_{e} = 8$ octets$,$
 
-`sizeof(passage)` $= 4 + 4 + 4 = 12$ octets$.$
-$\{_{c}\}_{ou}\{_{t}\}$ `s` $\{_{o}\}_{rt}\{_{i}\}_{e} s_{u}\{_{i}\}_{v}\{_{a}\}_{nt}$
+`sizeof(salle)` $= \{\}_{i}4_{d}\{\}+_{pa}\{_{s}\}_{s}4_{a}\{_{g}\}_{es} = 8$ octets$,$
+
+`sizeof(passage)` $= \{_{c}\}_{o}4_{u}\{_{t}\}+_{s}\{_{o}\}_{r}4_{t}\{_{i}\}_{e}+_{su}\{_{i}\}4_{v}\{_{a}\}_{nt} = 12$ octets$.$
 
 Le monde comporte : une structure `monde`, un tableau de $n_{s}$ pointeurs `salle*`, $n_{s}$ structures `salle`
 et $n_{p}$ structures `passage` (une par passage, chaque passage n'étant stocké que dans la liste de sa
@@ -497,16 +498,17 @@ mais le choix n'a évidemment aucune incidence sur l'ordre de grandeur.
 
 **Question 12**
 
-**Stratégie.** Le tableau `indices` a $n_{s}+1$ cases, donc $n_{s} = 6-1 = 5$ salles, numérotées de 0 à 4; la senteitn c el o l u e tisn. d O ic n e d s é [ c 5 o] up = e 7 alcoornsfilersmdee $nu^{p}$ x $=$ ta $7$ blpeaaussxagseelso,nceleqsutiraenstchbeiesn $\left[$ i la nd lo i n ce gu s[ eu s r]$,$ c i o n m d m ic u e n s e [s d + e 1s]o$-$ rt $1$ i $\right]$ e. s
+**Stratégie.** Le tableau `indices` a $n_{s}+1$ cases, donc $n_{s} = 6-1 = 5$ salles, numérotées de 0 à 4; la sentinelle indices[5] = 7 confirme $n_{p} = 7$ passages, ce qui est bien la longueur commune de sorties
+et `couts`. On découpe alors les deux tableaux selon les tranches $\left[$ `indices[s]`$,$ `indices[s+1]` $- 1\right]$.
 
 **Rédaction.** Le découpage des tranches donne :
 
 salle $s$ tranche $k$ arcs $s \rightarrow$ **sorties[k]** coûts
 
-01 $\left[02,,12\right] 01 \rightarrow\rightarrow 12$, $0 \rightarrow 3$ 21, 5
-
-23 $\left[35,,45\right] 23 \rightarrow\rightarrow 01$, $2 \rightarrow 4$ 46, 3
-
+0 $\left[0,1\right] 0 \rightarrow 1$, $0 \rightarrow 3$ 2, 5
+1 $2,2 1 \rightarrow 2$ 1
+2 $\left[3,4\right] 2 \rightarrow 0$, $2 \rightarrow 4$ 4, 3
+3 $5,5 3 \rightarrow 1$ 6
 4 $\left[6,6\right] 4 \rightarrow 2$ 2
 
 Le graphe orienté pondéré associé comporte 5 sommets et 7 arcs, représentés ci-dessous. $\square$
@@ -523,7 +525,9 @@ Le graphe orienté pondéré associé comporte 5 sommets et 7 arcs, représenté
 3 4
 
 **Figure 3** – Graphe orienté pondéré codé par la représentation CSR de la question 12. Les arcs
-lg $2$ ers $\rightarrow$ apcoh $4$ nefeoetsn $4$ tdfr $\rightarrow$ oeret $2$ enmsuoennnettadcreoêuntxne.epxLaees.ssaogmesmdeitst3innc'tas,qdue'ucnoûptasss3ageet s2o:rtlaengtrmapahise eesstt aotrtieeingtnéa,bolne ndeeppueiust0p;ales
+$2 \rightarrow 4$ et $4 \rightarrow 2$ sont deux passages distincts, de coûts 3 et 2 : le graphe est orienté, on ne peut pas
+les confondre en une arête. Le sommet 3 n'a qu'un passage sortant mais est atteignable depuis 0; le
+graphe est fortement connexe.
 
 0 1 2 3 4 5 6
 `sorties` 1 3 2 0 4 1 2
@@ -595,9 +599,9 @@ assert(mc != NULL && 0 <= s && s < mc->nb_salles);
 return mc->indices[s + 1] - mc->indices[s];
 }
 ```
-Ll `i` e `n` a `d` ta `i` tb `c` rl `e` ae `s` na `[` uc `s` ha `+` e `1` $n$`]` d$-$ e $+$ s `i` $1$ `n` pc `d` aa `i` ss `c` sea `e` sg `s`.e `[` Cs `s` o`]` ms.oLprtl'eaaxcncittèsés $O$ àd $($ e `i` $1$ `n`$)$ `d`, $s$ `i` c `c` oe `e` ns `s` ttr `[` e `s` $\left[$ `+` $O$ `i1n` $($`]d` $d$ `i`$)$ e `c` sp `e` to `s` lu `[` icr `s` i`]` t `m` e$,$ `oin` c `n` a `dd` r `ei_` $s$ `cde` $\leq$ `esg[` $n$ `rs` $e_{s}$ `+`$-$ à `1]` l $1$ a$-$ dqoun $1$ ec $\right]$ s,t $s$ io $+$ dne $1$ 7. $\leq$ car $nd_{s}$ i,nea $\square$ tl
-
-$s$
+La tranche des passages sortants de $s$ est $\left[$ `indices[s]`$,$ `indices[s+1]` $- 1\right]$, de cardinal
+`indices[s+1]` $-$ `indices[s]`. L'accès à `indices[s+1]` est licite car $s \leq n_{s} - 1$ donc $s + 1 \leq n_{s}$, et
+le tableau a $n_{s} + 1$ cases. Complexité $O(1)$, contre $O(d)$ pour `monde_degre` à la question 7. $\square$
 
 **Commentaire du correcteur.** Question en une ligne, à condition de résister à la tentation de
 la boucle. Le point de vigilance véritable est la justification de l'accès à `indices[s+1]` : c'est là que
@@ -658,8 +662,8 @@ total += mc->couts[k];
 return total;
 }
 ```
-fLoermpeanrctouunrse epsatrtliictiitoencdaer $\left[$ t $0$ o$,$ u $nt_{p}k-\in1\right]\left[$. $0,$ C $no^{p}$ m$-$ pl $1$ e $\right]$ xiatépp $O$ a $($ r $n$ t $i_{p}$ e$)$ n,taàveecxaucnteamcceènst puanrefatirtaemncehnet :séleqsuetnratineclheens
-
+Le parcours est licite car tout $k \in \left[0,n_{p} - 1\right]$ appartient à exactement une tranche : les tranches
+forment une partition de $\left[0,n_{p} - 1\right]$. Complexité $O(n_{p})$, avec un accès parfaitement séquentiel en
 mémoire. $\square$
 
 **Commentaire du correcteur.** Le piège est ici l'excès de zèle : écrire une double boucle sur les
@@ -729,9 +733,8 @@ lignes.
 
 **Rédaction.** Avec toujours 4 octets par entier et par pointeur :
 
-`sizeof(mondeCSR)` $= 4 + 4 + 4 + 4 = 16$ octets$,$
-$t_{r}\{_{ois p}\}_{o}\{_{inteu}\}_{rs} n_{b_}\{_{s}\}_{a}\{_{l}\}_{les}$
-
+`sizeof(mondeCSR)` $= \{4 +\}4\{+ 4\} +_{nb_}\{_{s}\}4_{a}\{_{l}\}_{les} = 16$ octets$,$
+trois pointeurs
 et les trois tableaux occupent respectivement $4(n_{s} + 1)$ octets pour `indices`, $4n_{p}$ pour `sorties` et
 $4n_{p}$ pour `couts`. D'où
 
@@ -835,8 +838,9 @@ queue avec le niveau $d+1$, ce qui préserve la croissance et la propriété des
 Conséquence. Les sommets sont donc marqués par valeurs de `niv` croissantes. Montrons par
 récurrence sur $d$ que tout sommet $u$ vérifiant $\ell(u) = d$ est marqué avec `niv` $(u) = d$. Pour $d = 0$,
 seul $s$ convient. Supposons la propriété acquise jusqu'au rang $d - 1$ et soit $u$ tel que $\ell(u) = d$. Un
-ocdhrueimdl évifinaluemtmianeunimtmadolei $s$ n $v$ s $\rightarrow$, $\ell$ o $($ u $\cdot u\cdot)$ b $\cdot$ i $\rightarrow=$ en $dvu$ c $\rightarrow$ aétra $u$ `n` it `i` v `v` édréiejfisàetm $\ell$ to $($ a $v$ ur$)$ jqo $=$ uuér $d$ s—$-$ lae $1$ lt,ondsogonunecnui $v$ rveedas'tuu,nmacathrtqeemiunétinapveleuffcsec `n` ttô `i` itf `v`, $($— $v$ va$)$ uo $=$ ut $d$ abu$-$ iepn $1$ lu; $u$ sloe $d$ srst;
-
+chemin minimal $s \rightarrow \cdot\cdot\cdot \rightarrow v \rightarrow u$ vérifie $\ell(v) = d - 1$, donc $v$ est marqué avec `niv` $(v) = d - 1$; lors
+du défilement de $v$, ou bien $u$ était déjà marqué — et son niveau, atteint plus tôt, vaut au plus $d$;
+or il vaut au moins $\ell(u) = d$ car `niv` est toujours la longueur d'un chemin effectif — ou bien $u$ est
 marqué à cet instant avec `niv` $(u) = d$. Dans les deux cas `niv` $(u) = \ell(u) = d$.
 Ainsi, pour chaque salle $t$, le chemin de $s$ à $t$ dans l'arbre du parcours en largeur utilise exactement
 $\ell(t)$ passages, c'est-à-dire un nombre minimal de passages.
@@ -945,8 +949,8 @@ $P\in\mathcal{C}(s,u)$
 Donc `dist[u]` est bien un majorant du coût minimal d'un chemin de $s$ à $u$. $\square$
 
 **Remarque.** La majoration peut être arbitrairement mauvaise. Sur le graphe de la figure ci-dessous,
-loepptiamrcaolu $0$ rs $\rightarrow$ en $1$ la $\rightarrow$ rge $2$ urnetrcoouûvteepqouuer 2la. Lsaellrea2ppleorcthe `d` m `is` in `t` $[2$ d$]$ i$/$ re $\delta$ c $($ t $0,02)\rightarrow=2$, $M$ d$/$ e $2$ conû'ets $M$ t b,oarlnoérspqaurerileenc.hCem'eisnt
-
+le parcours en largeur trouve pour la salle 2 le chemin direct $0 \rightarrow 2$, de coût $M$, alors que le chemin
+optimal $0 \rightarrow 1 \rightarrow 2$ ne coûte que 2. Le rapport `dist` $[2]/\delta(0,2) = M/2$ n'est borné par rien. C'est
 précisément la raison d'être de la question 23.
 
 1
@@ -956,7 +960,9 @@ précisément la raison d'être de la question 23.
 
 **chemin optimal (2 passages)**
 
-ce **F** os **i** tû **g** tb **u** i $M$ **r** en **e** ua **6** nrb–mitLraeajioprreaamrncetonu—trsgcre'aennstldalrepglceuoutûrôttpdrqi'uvueinlélvgerieadiéletcohnueomrmpinbarr—eladmesaapilaslesus1an,gmedsea:jcoiolrûartentt2ie.snaLtnasl'vgaaarclreadunirtrieqecutd'ie $0$ l qr $\rightarrow$ uena $2$ vliotdéiee.
+**Figure 6** – Le parcours en largeur privilégie le nombre de passages : il retient l'arc direct $0 \rightarrow 2$ de
+coût $M$ arbitrairement grand plutôt que le détour par la salle 1, de coût 2. La valeur qu'il renvoie
+est bien un majorant — c'est le coût d'un vrai chemin — mais un majorant sans garantie de qualité.
 
 **Commentaire du correcteur.** Question courte, mais où l'on peut se noyer. Le piège est de vouloir
 démontrer quelque chose de compliqué, alors que l'argument tient en une phrase : un minimum est
@@ -1016,16 +1022,17 @@ $\delta(s,u)$;
 
 (I2) pour toute salle $u$ non encore traitée, le tas contient une entrée pour $u$ de priorité exactement
 `dist` $[u]$.
-(s `d` Ia `i` 1l `s` l)e `t` se $[u$ sst$]$ o $+$ nvt $c$ r $($ ea $u$ mi$,$ à $v$ p$)$ illpé'iernsoi,tloieantlgisseeauctiononncshepermavreinclaaerffqceuhcetasiqftuipoeanrd2uim2n,ianerutct.iso(eIn2c)doeenss `d` te `i` vr `s` vr `t` ae $[$ i $v$ cà$]$ alsr''iantcoitcuioatmelispmaatigisoneneàpdu'juoisnuqreume `di` tpo `s` ilu `t` et $[$ m $v$ es$]$ enl $\leftarrow$ ets.
-
+(I1) est vrai à l'initialisation par la question 22, et se conserve car toute mise à jour `dist` $[v] \leftarrow$
+`dist` $[u]+c(u,v)$ prolonge un chemin effectif par un arc. (I2) est vrai à l'initialisation puisque toutes les
+salles sont empilées, et se conserve car chaque diminution de `dist` $[v]$ s'accompagne d'un empilement.
 Montrons qu'au moment où une salle $u$ est traitée (premier dépilement), on a **dist** $[u] = \delta(s,u)$.
 Raisonnons par l'absurde et considérons le premier dépilement pour lequel `dist` $[u] > \delta(s,u)$. Soit
 $P = (s = v_{0},v_{1},...,v_{k} = u)$ un chemin optimal, de coût $\delta(s,u)$. Soit $i$ le plus petit indice tel que $v_{i}$
 ne soit pas encore traité ( $i$ existe car $u = v_{k}$ ne l'est pas). Comme $v_{0} = s$ a été traité en premier —
 sa priorité initiale `dist` $[s] = 0$ est strictement minimale, les coûts étant strictement positifs — on a
-q $i$ dui $\geq$ seta $1$ `d` n. `i` cL `s` ee `t` sn $[v$ o $s_{j}$ na$]$ lleoeupstt $v$ ia $m^{0}$ t$,$ at$.$ el$.$ ei$.$ n:$,$ t $v$ ts $o^{i-}$ a $u^{1}$ tvesaolsenautllretrdtaériafitiénteiétsei,vadevoa $\delta$ nn $($ c $s$ t$,$ p $uv$ o$,_{j}$ u$)$ dro(cenhncaeeqnffueepta $ju$ r $<$ tiecs $i$ utll'ilaearrcp $v$ r $v$ e$,^{j}$ mv $\rightarrow$ iéèrri $v$ e $fi^{j}a^{+}$ si $a^{1}$ tlla `d` e `i` ét `s` tr `t` éa $[$ ir $v$ teél$]$ eâ $=$ cahv $\delta$ ée $($ ca $s$ p$,$ u $v$ rnèes$)$
-
-$j j j$
+$i \geq 1$. Les salles $v_{0},...,v_{i-1}$ sont traitées, donc pour chaque $j < i$ l'arc $v_{j} \rightarrow v_{j+1}$ a été relâché après
+que `dist` $[v_{j}]$ eut atteint sa valeur définitive $\delta(s,v_{j})$ (en effet $u$ est la première salle traitée avec une
+distance non optimale : toute salle traitée avant $u$, donc en particulier $v_{j}$, vérifiait `dist` $[v_{j}] = \delta(s,v_{j})$
 à son traitement, et cette valeur n'a pu ensuite ni croître ni descendre sous $\delta(s,v_{j})$). Une récurrence
 immédiate sur $j \leq i$ donne alors
 
@@ -1037,17 +1044,16 @@ la dernière égalité venant de ce que tout préfixe d'un chemin optimal est op
 une entrée pour $v_{i}$ de priorité $\delta(s,v_{i}) <$ `dist` $[u]$ : le dépilement aurait rendu $v_{i}$, ou une salle de
 priorité encore plus faible, et non $u$. Contradiction. $\square$
 
-Complexité. Chaque salle est empilée une fois à l'initialisation, puis au plus une fois par diminuttiootnaldeestsa $O$ d $\bigl($ i $($ s $n$ tan $+$ ce $n$, d$)$ o $lo$ n $g$ c $(n$ au $+$ pl $n$ us$)1\bigr) +$ en $d$ t $e$ e $gm^{-}$ p $(u$ s$)$ etfo $O$ is $($: $n$ le $+$ ta $n$ s c$)$ oenntimenétmaouirpel.us $n_{s} + n_{p}$ entrées. Le coût
-
-$s p s p s p$
+Complexité. Chaque salle est empilée une fois à l'initialisation, puis au plus une fois par diminution de sa distance, donc au plus $1 + deg^{-}(u)$ fois : le tas contient au plus $n_{s} + n_{p}$ entrées. Le coût
+total est $O\bigl((n_{s} + n_{p})log(n_{s} + n_{p})\bigr)$ en temps et $O(n_{s} + n_{p})$ en mémoire.
 
 **Commentaire du correcteur.** C'est la question la plus subtile de la partie 2, et je crois le piège
 largement invisible. La transposition naïve consiste à garder le squelette habituel de Dijkstra —
 n'empiler que $s$ au départ, puis n'empiler $v$ que lorsque `dist` $[v]$ diminue strictement — en remplaçant
 seulement l'initialisation à $+\infty$ par le tableau du parcours en largeur. **Cette version est fausse.**
 Sur le graphe de la figure de la question 22 avec $M = 5$, le parcours en largeur donne `dist` $= (0,1,5)$.
-eOmnpeilmép; iolen $(0$ re$,$ l $0$ â$)$ c,hoen $0$ dé $\rightarrow$ pile $2$ 0:, $d$ on $=$ rel $5$ âcnh'ees $0$ t $\rightarrow$ pa $1$ s : $<d 5=$, $1$ donn'ecst2pna'ses $<$ t `d` ja `i` m `st` a $[$ i $1$ s$]$ e $=$ m $1$ p,ildéo. nLce1tnas'esetstjavmidaeis,
-
+On empile $(0,0)$, on dépile 0, on relâche $0 \rightarrow 1$ : $d = 1$ n'est pas $<$ `dist` $[1] = 1$, donc 1 n'est jamais
+empilé; on relâche $0 \rightarrow 2$ : $d = 5$ n'est pas $< 5$, donc 2 n'est jamais empilé. Le tas est vide,
 l'algorithme s'arrête et laisse `dist` $[2] = 5$ au lieu de $2$.
 La raison profonde est que l'initialisation par $+\infty$ joue deux rôles à la fois dans Dijkstra :
 elle marque « sommet non atteint » et elle garantit que toute première relaxation est strictement
@@ -1068,7 +1074,9 @@ d'un appel mal formé.
 Contrôle par exécution. Le code ci-dessus, complété par des implémentations jouets de la file et
 du tas, a été compilé ( `gcc -std=c99 -Wall -Wextra`) et exécuté. Sur le monde de la question 12,
 `bfs_cout(mc,0)` rend $(0,2,3,5,6)$ et `dijkstra` ne le modifie pas (le parcours en largeur était déjà
-c `b` oep `f` t `s` tti `_` em `c` qa `o` ul `u`)e `t`;strsieuonnrdlde $($ e $0$ mm$,1$ ao $0$ nn $0$ dd$,$ e $1$ e.$)$ àettr `d` o `i` i `j` s `k` s `s` a `t` ll `r` e `a` s c $0$ or $\rightarrow$ rige $1$ edne $(0$ c$,$ o $2$ û$,$ t $1$ 1$)$,0c0e, q $0$ u $\rightarrow$ i ex $2$ erdcee pcroéûctisé1meetnt $2$ la $\rightarrow$ co $1$ rrdeceticoonûtqu1e,
+optimal); sur le monde à trois salles $0 \rightarrow 1$ de coût 100, $0 \rightarrow 2$ de coût 1 et $2 \rightarrow 1$ de coût 1,
+`bfs_cout` rend $(0,100,1)$ et `dijkstra` corrige en $(0,2,1)$, ce qui exerce précisément la correction que
+cette question demande.
 ## Partie 3 — Recherche rapide d'un chemin avec heuristique
 
 **Question 24**
@@ -1109,12 +1117,14 @@ de priorité encore plus faible) plutôt que $t$ : contradiction avec le fait qu
 Donc `dist` $[t] \leq \delta$ ; comme `dist` $[t]$ est le coût d'un chemin effectif de $s$ à $t$, on a aussi `dist` $[t] \geq \delta$.
 Finalement **dist** $[t] = \delta(s,t)$ : le chemin reconstruit à partir du tableau est de coût minimal. $\square$
 
-sommets déjà extraits sommets encore dans la file
+sommets déjà extraits
+sommets encore dans la file
 arcs sortants relâchés
 
 $s v1 v2 vi \cdot\cdot\cdot t$
 
-**di** $f$ **s** $($ **t** $v[v_{i})^{i}]\leq=\delta\delta\left(ss,,tv)^{i}) f(t) =$ **dist** $[t]$
+**dist** $[vi] = \delta\left(s,vi) f(t) =$ **dist** $[t]$
+$f(v_{i}) \leq \delta s,t)$
 
 **Figure 7** – Le lemme du sommet frontière. La ligne pointillée sépare, le long d'un chemin optimal,
 les sommets déjà extraits (grisés, dont les arcs sortants ont été relâchés) des sommets encore présents
@@ -1171,9 +1181,9 @@ Cas dégénéré. Si $t$ n'est pas atteignable depuis $u$, alors $\delta(u,t) = 
 est trivialement vraie. On suppose donc désormais $t$ atteignable depuis $u$, ce qui est de toute façon
 garanti par la forte connexité du monde.
 Cas général. Soit $P = (u = w_{0},w_{1},...,w_{k} = t)$ un chemin optimal de $u$ à $t$, et notons $c_{j}$ le
-c $w$ oût d $\rightarrow$ u $w$ pasdsaognene $w,_{j}p_{-}o_{1}$ ur $\rightarrow$ to $w$ u $t_{j}$, $j$ d $\in$ e $\left[$ s $1$ o$,$ r $k$ te $\right]$ q: ue $\delta(u,t) = \sum_{j=1}^{k} c_{j}$. La monotonie appliquée au passage
+coût du passage $w_{j-1} \rightarrow w_{j}$, de sorte que $\delta(u,t) = \sum_{j=1}^{k} c_{j}$. La monotonie appliquée au passage
+$w_{j-1} \rightarrow w_{j}$ donne, pour tout $j \in \left[1,k\right]$ :
 
-$j-1 j$
 $h(w_{j-1}) \leq c_{j} + h(w_{j}).$
 
 Montrons par récurrence descendante sur $j$ que $h(w_{j}) \leq \sum_{l=j+1}^{k} c_{l} + h(w_{k})$. C'est vrai pour $j = k$
@@ -1189,7 +1199,9 @@ puisque $h(t) = 0$ fait partie de la définition d'une heuristique monotone. Tou
 est donc admissible. $\square$
 
 **Remarque.** La réciproque est fausse : la monotonie est strictement plus forte que l'admissibilité.
-SCpuaosrmmlmeoegnr $\delta$ oa $($ tp $s$ oh$,$ n $t$ ee$)$ à: $=$ tler $2$ opeisatss $\delta$ sa $($ al $a$ gl$,$ ee $t$ s$)ss=\rightarrow\rightarrow1a$, $a$ cde(etctoceûohtûet1u)1riesettxi $a$ qigu $\rightarrow$ eerae $t$ istt(c $h$ ao $($ dû $s$ m$)$ ti $\leq$ 1s)s,i $1$ bp $+$ leos( $h$ o $2($ n $a\leq$ s$)$, $h2$ s $($ oe $s$ it$)$ t $0=2\leq\leq2$, $11h$),. $(a$ Ece$)$ ll $=$ equn $0$ i'eeessttt $h$ pfa $($ o $t$ uu$)$ xr $=$ t.an $0$ t.
+Sur le graphe à trois salles $s \rightarrow a$ (coût 1) et $a \rightarrow t$ (coût 1), posons $h(s) = 2$, $h(a) = 0$ et $h(t) = 0$.
+Comme $\delta(s,t) = 2$ et $\delta(a,t) = 1$, cette heuristique est admissible ( $2 \leq 2$ et $0 \leq 1$). Elle n'est pourtant
+pas monotone : le passage $s \rightarrow a$ de coût 1 exigerait $h(s) \leq 1 + h(a)$, soit $2 \leq 1$, ce qui est faux.
 
 **Commentaire du correcteur.** Question de rédaction pure, à mon avis très accessible — mais
 où la moitié du travail est de choisir le bon chemin. L'erreur que j'attends est d'appliquer la chaîne
@@ -1235,8 +1247,8 @@ ultérieure vers $u$, sans rien perdre.
 
 **(c) Conséquences pratiques.** Trois, et elles sont substantielles :
 
-— cfooims,pdle'xoiùté $O$ g $\bigl($ a $($ r $n$ ant $+$ ie $n$: $)$ ch $lo$ a $g$ q $n$ ue $\bigr)$,solma mmeêtmne'ebsotrdnéeveqluoeppDéijqkust'uran.eSfaoniss emt ocnhoatqouneiea,rucnresloâmchméeqtup'uenuet
-$s p s$
+— complexité garantie : chaque sommet n'est développé qu'une fois et chaque arc relâché qu'une
+fois, d'où $O\bigl((n_{s} + n_{p})logn_{s}\bigr)$, la même borne que Dijkstra. Sans monotonie, un sommet peut
 être rouvert plusieurs fois et le nombre de développements n'est plus polynomialement borné en
 général;
 
@@ -1307,7 +1319,8 @@ sur la comparaison de deux salles.
 
 **Rédaction.** Écrivons la priorité pondérée sous la forme
 
-$f(u) =$ `dist` $[u] + w h(u) = w \bigl(\frac{1}{w}$ `dist` $[u] + h(u)\bigr).$
+$\bigl( \bigr)$
+$f(u) =$ `dist` $[u] + w h(u) = w \frac{1}{w}$ `dist` $[u] + h(u) .$
 
 Multiplier $h$ par $w > 1$ revient donc, à un facteur d'échelle global près (sans effet sur l'ordre), à
 diviser par $w$ le poids du coût déjà parcouru. Autrement dit :
@@ -1319,14 +1332,17 @@ $w (h(v) - h(u))$.
 Effet sur l'ordre d'exploration. L'algorithme devient plus « glouton » : il privilégie les salles proches
 de la destination au sens de l'estimation, même si le chemin déjà emprunté pour les atteindre est
 coûteux. La zone explorée se resserre le long d'une direction allant de $s$ vers $t$ (figure de la question
-2gd8leo)uc.etLoqensun'deeelplueuxraec,dagéspuleiimdnésietée.psaérclleaisreeunlt $h$ le(pbeasrta-mfirèsttrese:ar $w$ ch $=$), $1$ qureidpolnonngee $Ad^{\ast}$ r;oi $w$ t v $\rightarrow$ ers $+t\infty$ sadnosnpnluesutneenirrecchoemrcpht $\square$ ee
+28). Les deux cas limites éclairent le paramètre : $w = 1$ redonne $A^{\ast}$ ; $w \rightarrow +\infty$ donne une recherche
+gloutonne pure, guidée par le seul $h$ (best-first search), qui plonge droit vers $t$ sans plus tenir compte
+de ce qu'elle a dépensé. $\square$
 
 **Commentaire du correcteur.** La réécriture $f = w ($ `dist`$/w+h)$ est le petit geste qui transforme
 une réponse vague en une réponse démonstrative : elle montre que pondérer $h$ ou dévaluer `dist` est la
 même chose. Le piège est de croire que multiplier $h$ par $w$ « accélère » l'algorithme au sens où chaque
 
 opération serait plus rapide : ce n'est pas le cas, chaque opération coûte pareil, c'est le nombre de
-ssaitluleesladévvaerlioapnptéeeesnqtruei ddeimuxinauleg.orPitohinmtedsecovnigniulas,nccee q: uciitvearultesmdieeuuxx qcua'sulnimloitnegs p $w$ ar $=$ agr $1$ apehte $w$. $\rightarrow +\infty$
+salles développées qui diminue. Point de vigilance : citer les deux cas limites $w = 1$ et $w \rightarrow +\infty$
+situe la variante entre deux algorithmes connus, ce qui vaut mieux qu'un long paragraphe.
 
 **Question 30**
 
@@ -1364,8 +1380,8 @@ nombre de salles explorées) de ce qui est un théorème (la garantie de qualit�
 **Rédaction.** Nombre de salles explorées. Il diminue en règle générale quand $w$ croît. Le mécanisme
 est celui de la question 29 : la priorité étant de plus en plus dominée par $h$, la recherche se concentre
 le long d'un « couloir » orienté vers $t$ et développe de moins en moins de salles latérales. À la limite
-$w$ les $\rightarrow$ sa $+$ lle $\infty$ s ,dl''uanlgourniitqhumeecdheevmieinn.t Cuneend'eesstcecnetpeegnldoaunttonpnaes quunieneprdoépvreiélotpépme,odnaontosnlee gcaasrafnatvioera:bsluer, qduees
-
+$w \rightarrow +\infty$, l'algorithme devient une descente gloutonne qui ne développe, dans le cas favorable, que
+les salles d'un unique chemin. Ce n'est cependant pas une propriété monotone garantie : sur des
 graphes particuliers, augmenter $w$ peut engager la recherche dans un cul-de-sac dont il faut ensuite
 ressortir, et donc augmenter le nombre de développements. Il faut dire « en pratique » ou « en règle
 générale », pas « toujours ».
@@ -1381,8 +1397,9 @@ l'optimum. $\square$
 
 **Commentaire du correcteur.** La faute que je crains le plus est l'affirmation péremptoire « le
 nombre de salles explorées diminue toujours ». Ce n'est pas un théorème, et l'écrire comme tel est une
-epfasluuttsleaodpbetoinmringaeuler»uép:ro;ilnlf'séaecu.rtiSrayejmocuoémtterimrqqueueumenleeanttpe,ensrdutearnelcesets,beeconornnddéoentpniraaernt,tleillefanmcetéescuuarffin $w$ itsm,psaeasnedsteqleudoicraieso«nlimlmeiatcenhqe $w$ ume $\rightarrow$ inlen $+$ s'e $\infty$ ensts,
-
+faute de rigueur; l'écrire comme une tendance, en donnant le mécanisme et le cas limite $w \rightarrow +\infty$,
+est la bonne réponse. Symétriquement, sur le second tiret, il ne suffit pas de dire « le chemin n'est
+plus optimal » : il faut ajouter que la perte est bornée par le facteur $w$, sans quoi on manque le sens
 de toute la sous-partie — et cela prépare exactement la question 33. Point de vigilance : justifier la
 perte d'optimalité en renvoyant à la question 30, pas en la postulant.
 
@@ -1443,8 +1460,8 @@ On en déduit la majoration annoncée :
 
 $f(v_{i}) = \delta(s,v_{i}) + w h(v_{i})$
 $\leq \delta(s,v_{i}) + w \delta(v_{i},t)$ admissibilité : $h(v_{i}) \leq \delta(v_{i},t),$ et $w > 0$
-$\leq w \bigl(\delta(s,v_{i}) + w \delta(v_{i},t\bigr))$ car $w > 1$ et $\delta(s,v_{i}) \geq 0$
-$= w \delta(s,v_{i}) + \delta(v_{i},t) = w \delta(s,t) = w \delta,$
+$\leq w \delta(s,v_{i}) + w \delta(v_{i},t)$ car $w > 1$ et $\delta(s,v_{i}) \geq 0$
+$= w \bigl(\delta(s,v_{i}) + \delta(v_{i},t)\bigr) = w \delta(s,t) = w \delta,$
 
 la dernière égalité venant de ce que $v_{i}$ est situé sur un chemin optimal de $s$ à $t$, de sorte que
 $\delta(s,v_{i}) + \delta(v_{i},t) = \delta(s,t)$.
@@ -1626,15 +1643,17 @@ traité par L1 et L2 : on dépile le père et l'on reboucle sur `visite(n)`.
 Trace de contrôle sur l'arbre de la question 34. On part de $n = 0$, `sommet` $= 0$.
 
 étape pile (bas $\rightarrow$ haut) $n$ action
-123 $\varnothing00,1$ 013 ddpeeasssccdeennettfieels:: eedmmevppaiinlleet 01:,, `v` $nn$ `is` $\leftarrow\leftarrow$ `it` $13$ `e(3)`
-
-54 $00,1$ 31 p `vi` a `s` s `i` d `t` e `e` fi `(` l `1` s`)` d, efirlrsièdreer,rpièirlee n: o $n$ n $\leftarrow$ vid $4$ e, `b`: `r` L `e` 1 `a`– `k` L2, $n \leftarrow 1$
-
-67 $0\varnothing$ 40 `vviissiittee((40))`,, pfialssddeerrfiièlsrede:r $n$ ri $\leftarrow$ ère $2$:,L `b` 1 `r`– `e` L `a` 2 `k`, $n \leftarrow 0$
-
-89 $\varnothing2$ 25 d `vi` es `s` c `i` e `t` n `e` t `(` e `5`:`)` e,mLp1i–lLe22,, $nn\leftarrow\leftarrow25$
-
-1101 $\varnothing\varnothing$ 26 `vviissiittee((26))`,, fiplisledveirdreiè:re `re`: `t` $n$ `u` $\leftarrow$ `rn` $6$, `break`
+1 $\varnothing$ 0 descente : empile 0, $n \leftarrow 1$
+2 $0$ 1 descente : empile 1, $n \leftarrow 3$
+3 $0,1$ 3 pas de fils devant : `visite(3)`
+4 $0,1$ 3 pas de fils derrière, pile non vide : L1–L2, $n \leftarrow 1$
+5 $0$ 1 `visite(1)`, fils derrière : $n \leftarrow 4$, `break`
+6 $0$ 4 `visite(4)`, pas de fils derrière : L1–L2, $n \leftarrow 0$
+7 $\varnothing$ 0 `visite(0)`, fils derrière : $n \leftarrow 2$, `break`
+8 $\varnothing$ 2 descente : empile 2, $n \leftarrow 5$
+9 $2$ 5 `visite(5)`, L1–L2, $n \leftarrow 2$
+10 $\varnothing$ 2 `visite(2)`, fils derrière : $n \leftarrow 6$, `break`
+11 $\varnothing$ 6 `visite(6)`, pile vide : `return`
 
 L'ordre de visite obtenu est $3,1,4,0,5,2,6$, identique à celui de la version récursive (figure de la
 question 34). $\square$
@@ -1656,7 +1675,8 @@ lignes sont les bonnes.
 
 **Question 36**
 
-r **S** e **t** s **r** t **a** e **t** d **é** e **gi** l **e** a**.** divOisniovneueutculindeielnonieunpiafror4m01e esunvro $\left[$ i $3$ e $0\left[00,,7$ `R` $0$ `A` $0$ `N` $\right]$ `D`, `_` q `M` u `A` i `X` c $\right]$ osmuprt $\left[$ e $0,740000-\right]$, $3$ e $0$ t $0$ l' $+$ on $1$ tr $=$ an $4$ s $0$ la $1$ tevadleeu3r0s.0.Le
+**Stratégie.** On veut une loi uniforme sur $\left[300,700\right]$, qui compte $700 - 300 + 1 = 401$ valeurs. Le
+reste de la division euclidienne par 401 envoie $\left[0,$ `RAND_MAX` $\right]$ sur $\left[0,400\right]$, et l'on translate de 300.
 
 **Rédaction.**
 
@@ -1665,8 +1685,7 @@ r **S** e **t** s **r** t **a** e **t** d **é** e **gi** l **e** a**.** divOisn
 return 300 + rand() % 401; /* 401 valeurs equiprobables */
 }
 ```
-bUanbifleosr.mLiteé.nNomotbornesd $R$'an $=$ té `R` c `A` é `N` d `D` e `_` n `M` ts `AX` d $+$'un $1$ lreesntoem $r$ b $\in$ re $\left[$ d $0$ e$,4$ v $0$ a $0$ le $\right]$ uvrsauptos $\lfloor$ s $R$ ib$/$ l $4$ e $0$ s $1$ d $\rfloor$ eo `r` u `an` $\lceil$ `d` $R$ `(`$/$`)` $4$, $0$ s $1$ u $\rceil$ ppseolsoénes $r$ é;qlu'éipcarort-
-
+Uniformité. Notons $R =$ `RAND_MAX` $+1$ le nombre de valeurs possibles de `rand()`, supposées équiprobables. Le nombre d'antécédents d'un reste $r \in \left[0,400\right]$ vaut $\lfloor R/401\rfloor$ ou $\lceil R/401\rceil$ selon $r$ ; l'écart
 relatif entre deux probabilités est donc majoré par $401/R$. L'énoncé assimilant `RAND_MAX` à $+\infty$, cet
 écart est négligeable et la loi obtenue est uniforme. $\square$
 
@@ -1684,8 +1703,9 @@ return 300 + r % 401;
 Cette version est rigoureusement uniforme et termine presque sûrement (la probabilité de rejet à
 chaque tirage est inférieure à $401/R$, très petite).
 
-ee **C** tt **o** ee **m** lxlce **m** lue **e** stt **n** la **t** ic **a** ib **ir** eox **e** rnp **d** eli **u** c7i0t **c** e0m **o**, **r** pe **r** no **e** tu **c** rt **t** te **e** an **u** nd **r** tu**.** deepmLaearnpldaièéfgeoer«meisuntlcalletuisodné».copSmaercpoltn'eédndopenosciénv.atlC:eu'le'réssnto:ln' `%` ecrér `4` ep `0` u `0` rrécpdir'sioenddquiucitee $\left[$ `R` c $3$ l `A` a $0$ `N` s $0$ `D` s$,$ i `_` $6$ q `M` $9$ u `A` $9$ e `X` $\right]$,
-
+**Commentaire du correcteur.** Le piège est le décompte des valeurs : `% 400` produit $\left[300,699\right]$
+et exclut la borne 700, pourtant demandée « inclus » par l'énoncé. C'est l'erreur d'indice classique,
+et elle est ici explicitement tendue par la formulation. Second point : l'énoncé précise que `RAND_MAX`
 est « assimilable à $+\infty$ »; c'est une invitation à justifier l'uniformité en une phrase, pas à l'ignorer.
 
 Point de vigilance : ne pas écrire `rand() % 401 + 300` sans parenthèses mentales — en C, `%` est
@@ -1812,8 +1832,8 @@ return regions;
 Correction. L'invariant est : avant l'itération $i$, les régions d'indice $0$ à $2i$ sont toutes écrites. Il
 est vrai pour $i = 0$ (la région 0 vient d'être posée), et l'itération $i$ lit `regions[i]` — licite car $i \leq 2i$
 — puis écrit $2i + 1$ et $2i + 2$, ce qui le rétablit pour $i + 1$. En sortie, toutes les cases de $0$ à $2n$ sont
-édceruitxest,absoleitaulexss $2$ u $n$ iv $+$ en $1$ trléagimonêms aennnuomncééreost.aLtiaoncoernrelsaprogneudra.nce nœud $\leftrightarrow$ région est valide parce que les
-
+écrites, soit les $2n+1$ régions annoncées. La correspondance nœud $\leftrightarrow$ région est valide parce que les
+deux tableaux suivent la même numérotation en largeur.
 Complexité. $O(n)$ en temps, $O(n)$ en mémoire pour le résultat. Le tableau `coupes`, purement
 interne, est libéré avant le retour; le tableau `regions` est à la charge de l'appelant.
 Réserve de périmètre. Les affectations `region g = r, d = r;` et `regions[2*i+1] = g;` copient
@@ -1825,7 +1845,8 @@ $(0,370),(1,690),(0,492),...$) :
 
 $\frac{i région découpée coupe régions produites}{0 A = [0,300] \times [0,300] verticale à x = 111 A_{1} = [0,111] \times [0,300], A_{2} = [111,300] \times [0,300]}$
 
-12 $AA_{2}^{1}$ hveorrtizicoanlteaàle $x$ à $=y 2=03207 AA_{21}^{11} == \left[01,1111,12]03\times] [\times20[70,,330000\right]$,, $AA_{22}^{12} == \left[02,0131,13]00\times] \times[0,[200,73]00]$
+1 $A_{1}$ horizontale à $y = 207 A_{11} = \left[0,111] \times [207,300\right]$, $A_{12} = \left[0,111] \times [0,207]$
+2 $A_{2}$ verticale à $x = 203 A_{21} = 111,203] \times [0,300$ , $A_{22} = 203,300] \times [0,300]$
 
 Deux contrôles sur la figure de l'énoncé. Les sous-salles $A_{21}$ et $A_{22}$ sont de largeurs voisines (92 et
 97), la proportion 492 étant proche de la moitié : c'est bien ce que montre le troisième dessin. Et $A_{11}$,
@@ -1855,7 +1876,8 @@ haut à gauche, coupée verticalement à $40,5\%$; bande $A_{12}$ large en desso
 vertical médian dans $A_{22}$.
 
 **nœuds internes** 0
-(les coupes) $r_{ég.}$ **1** $r_{ég.}$ **2**
+(les coupes)
+**rég. 1 rég. 2**
 
 1 2
 

@@ -33,8 +33,8 @@ ou compression), le carré rendant l'énergie identique dans les deux cas.
 **Question 2**
 
 **Stratégie.** Sommer l'énergie de tous les ressorts contenus dans une longueur d'onde. L'allongement
-du $n$-ième ressort est la différence des déplacements de ses deux extrémités. $\bigl( \bigr)$
-**Rédaction.** Le ressort compris entre les molécules $n$ et $n+1$ s'allonge de $\delta_{n} = u (n+1)a -u(na)$.
+du $n$-ième ressort est la différence des déplacements de ses deux extrémités.
+**Rédaction.** Le ressort compris entre les molécules $n$ et $n+1$ s'allonge de $\delta_{n} = u\bigl((n+1)a\bigr)-u(na)$.
 Sur une longueur d'onde on compte $N = \lambda/a$ ressorts, d'où
 
 $E_{p}^{\lambda} = \sum_{ressorts sur \lambda} \frac{1}{2} \kappa\delta_{n}^{2} = \sum_{n=1}^{\lambda/a} \frac{1}{2} \kappa\bigl(u_{n+1} - u_{n}\bigr)^{2} .$
@@ -47,20 +47,23 @@ $u_{n}$ d'une molécule.
 **Question 3**
 
 **Stratégie.** Injecter $\delta_{n} = a\partial_{x}u$ dans la somme, puis passer à l'intégrale en notant qu'il y a une
-molécule (donc un ressort) to $\bigl($ us les $a\bigr)$: $\sum_{n} \rightarrow \frac{1}{a} \int dx$.
+molécule (donc un ressort) tous les $a$ : $\sum_{n} \rightarrow \frac{1}{a} \int dx$.
 
-**Rédaction.** Avec $\delta_{n} = a \partial u/\partial x \vert_{xn}$,
+**Rédaction.** Avec $\delta_{n} = a\bigl(\partial u/\partial x\bigr)\vert_{xn}$,
 
-$\frac{1}{2}\kappa\delta_{n}^{2} = \frac{1}{2}\kappa a^{2}\Bigl(\frac{\partial u}{\partial x}\Bigr)^{2}.$
+$2 2\Bigl( \Bigr)^{2}$
+$\frac{1}{2}\kappa\delta_{n} = \frac{1}{2}\kappa a \frac{\partial u}{\partial x} .$
 
 Comme le pas entre ressorts vaut $a$, une somme discrète se convertit en $\sum_{n} f(x_{n}) = \frac{1}{a} \int f(x)dx$
 (approximation du milieu continu, licite car $a \ll \lambda$). Donc
 
-$E_{p}^{\lambda} = \frac{1}{a} \int_{0}^{\lambda} \frac{1}{2}\kappa a^{2}\Bigl(\frac{\partial u}{\partial x}\Bigr)^{2}dx = \frac{1}{2} \kappa a\int_{0}^{\lambda} \Bigl(\frac{\partial u}{\partial x}\Bigr)^{2}dx .$
+$E_{p} = \frac{1}{a} \int_{0}^{\lambda} \frac{1}{2}\kappa a \frac{\partial u}{\partial x} dx = \frac{1}{2} \kappa a\int_{0}^{\lambda} \frac{\partial u}{\partial x} dx .$
+$\lambda 2\Bigl( \Bigr)^{2} \Bigl( \Bigr)^{2}$
 
 $\square$
 
-laiss **C** e **o** u **m** n **m** $a$ **e** (e **n** t **ta** n **i** o **r** n **e.** $a_{2}$ P)ièdgaensrélceurrérseunltta:to.ublier le facteur $1/a$ de la conversion somme $\rightarrow$ intégrale, qui
+**Commentaire.** Piège récurrent : oublier le facteur $1/a$ de la conversion somme $\rightarrow$ intégrale, qui
+laisse un $a$ (et non $a^{2}$) dans le résultat.
 
 **Question 4**
 
@@ -68,7 +71,8 @@ laiss **C** e **o** u **m** n **m** $a$ **e** (e **n** t **ta** n **i** o **r** 
 $a$).
 **Rédaction.** Chaque molécule de masse $m$ a la vitesse $\partial u/\partial t$ ; en convertissant $\sum_{n} \rightarrow \frac{1}{a} \int dx$,
 
-$E_{c}^{\lambda} = \frac{m}{2a} \int_{0}^{\lambda} \Bigl(\frac{\partial u}{\partial t}\Bigr)^{2}dx .$
+$E_{c} = \frac{m}{2a} \int_{0}^{\lambda} \frac{\partial u}{\partial t} dx .$
+$\lambda \Bigl( \Bigr)^{2}$
 
 $\square$
 
@@ -96,9 +100,8 @@ m/s).
 
 **Question 6**
 
-**Stratégie.** Traduire $\omega^{2} = c^{2}k^{2}$ en o $p_{2}$ érateur $s_{2}$ : $\partial_{t}^{2}\rightarrow_{2}-\omega^{2}$, $\partial_{x 2}^{2}\rightarrow-k^{2}$. $2 2 2$
-
-**Rédaction.** Pour une OPPH, $\omega u = -\partial_{t} u$ et $k u = -\partial_{x}u$. La relation $\omega = c k$ devient
+**Stratégie.** Traduire $\omega^{2} = c^{2}k^{2}$ en opérateurs : $\partial_{t}^{2}\rightarrow-\omega^{2}$, $\partial_{x}^{2}\rightarrow-k^{2}$.
+**Rédaction.** Pour une OPPH, $\omega^{2}u = -\partial_{t}^{2}u$ et $k^{2}u = -\partial_{x}^{2}u$. La relation $\omega^{2} = c^{2}k^{2}$ devient
 
 $\frac{\partial^{2}u}{\partial t^{2}} = c^{2} \frac{\partial^{2}u}{\partial x^{2}} .$
 
@@ -106,7 +109,8 @@ C'est l'équation de d'Alembert : la relation de dispersion $\omega = \pm ck$ es
 est non dispersive (toutes les fréquences se propagent à la même célérité $c$).
 $\square$
 
-aux **C** Q **o** 2 **m** 0 **m**: b **e** i **n** e **t** n **a** l **i** a **re** m**.** aCîtreitsteer.structure « relation de dispersion $\rightarrow$ équation d'onde » sera réutilisée
+**Commentaire.** Cette structure « relation de dispersion $\rightarrow$ équation d'onde » sera réutilisée
+aux Q20 : bien la maîtriser.
 
 $u$
 $u = U sin(kx - \omega t)$
@@ -158,7 +162,8 @@ sans déformation transverse imposée).
 
 $\frac{a\Delta L}{L}$. L'énergie totale :
 
-$E_{p}^{L} = N \cdot \frac{1}{2}\kappa\delta^{2} = \frac{elL}{a^{3}} \cdot \frac{1}{2}\kappa\Bigl(\frac{a\Delta L}{L}\Bigr)^{2} = \frac{1}{2} \frac{\kappa}{a} \frac{el}{L} \Delta L^{2}.$
+$E_{p} = N \cdot \frac{1}{2}\kappa\delta = \frac{elL}{a^{3}} \cdot \frac{1}{2}\kappa \frac{a\Delta L}{L} = \frac{1}{2} \frac{\kappa}{a} \frac{el}{L} \Delta L .$
+$L 2 \Bigl( \Bigr)^{2} 2$
 
 Avec $K = \kappa/a$,
 $E_{p}^{L} = \frac{1}{2} K \frac{el}{L} \Delta L^{2} .$
@@ -213,12 +218,14 @@ Figure 3: Flexion en arc de cercle : la fibre neutre (pointillés) garde la long
 
 **Question 12**
 
-**S** $L$ **t** e **r** t **at** d **é**'é **g** l **i** o **e** n**.** gAatpiopnliq $\Delta$ u $L$ er $(r$ la$)$.Q9 à l'élément d'épaisseur $dr$ (donc « $e$ » $\rightarrow dr$), de largeur $l$, de longueur
-
+**Stratégie.** Appliquer la Q9 à l'élément d'épaisseur $dr$ (donc « $e$ » $\rightarrow dr$), de largeur $l$, de longueur
+$L$ et d'élongation $\Delta L(r)$.
 **Rédaction.** En remplaçant dans $E_{p}^{L} = \frac{1}{2}K\frac{el}{L}\Delta L^{2}$ l'épaisseur $e$ par $dr$ et $\Delta L$ par $rL/R_{C}$ :
 
-$dE_{p} = \frac{1}{2} K \frac{ldr}{L}\Bigl(\frac{rL}{R_{C}}\Bigr)^{2} = \frac{1}{2} K \frac{lL}{R^{2}}_{C} r^{2} dr .$
+$dE_{p} = \frac{1}{2} K \frac{ldr}{L} \frac{rL}{R_{C}} = \frac{1}{2} K \frac{lL}{R^{2}} r dr .$
+$\Bigl( \Bigr)^{2} 2$
 
+$C$
 $\square$
 
 **Commentaire.** Piège : c'est bien l'épaisseur $e$ (direction $Oz$) qui devient $dr$, la longueur $L$
@@ -232,7 +239,8 @@ $\square$
 $E_{p}^{L} = \frac{1}{2}K \frac{lL}{R^{2}}\int_{C -e/2}^{e/2} r^{2} dr = \frac{1}{2}K \frac{lL}{R^{2}} \cdot \frac{e^{3}}{12} = \frac{1}{24} K \frac{Lle^{3}}{R^{2}} , A = \frac{1}{24}.$
 
 $C C$
-en utilisant $\int_{-e/2}^{e/2} r^{2}dr = \frac{2}{3}\Bigl(\frac{e}{2}\Bigr)^{3} = \frac{e^{3}}{12}$.
+en utilisant $\int_{-e/2}^{e/2} r dr = \frac{2}{3} \frac{e}{2} = \frac{e^{3}}{12}$.
+$2 \Bigl( \Bigr)^{3}$
 
 $\square$
 
@@ -255,11 +263,11 @@ c'est elle qui autorise $\alpha \simeq \partial_{x}Z$ et $1/R_{C} \simeq \partia
 
 **Question 15**
 
-**Stratégie.** Reprendre la Q13 localement ( $L \rightarrow dx$, $1/R_{C} = \partial_{x}^{2}Z$) et int $é_{3}$ gre $r_{2}$ su $r_{2} \lambda$.
+**Stratégie.** Reprendre la Q13 localement ( $L \rightarrow dx$, $1/R_{C} = \partial_{x}^{2}Z$) et intégrer sur $\lambda$.
+**Rédaction.** L'énergie d'un élément de longueur $dx$ est $dE_{p} = AKle^{3} (\partial_{x}^{2}Z)^{2} dx$, d'où
 
-**Rédaction.** L'énergie d'un élément de longueur $dx$ est $dE_{p} = AKle (\partial_{x}Z) dx$, d'où
-
-$E_{p}^{\lambda} = AKle\int_{0}^{3}^{\lambda} \Bigl(\frac{\partial^{2}Z}{\partial x^{2}}\Bigr)^{2}dx.$
+$\lambda \lambda \Bigl( \Bigr)^{2}$
+$E_{p} = AKle\int_{0}^{3} \frac{\partial^{2}Z}{\partial x^{2}} dx.$
 
 Avec $Z = a_{Z} sin(kx - \omega t)$, $\partial_{x}^{2}Z = -a_{Z}k^{2} sin$, et $\int_{0}^{\lambda} sin^{2} = \lambda/2$ :
 
@@ -277,7 +285,8 @@ $\partial_{t}Z$).
 
 **Rédaction.**
 
-$E_{c}^{\lambda} = \int_{0}^{\lambda} \frac{1}{2} \rho el \Bigl(\frac{\partial Z}{\partial t}\Bigr)^{2}dx = \frac{1}{2} \rho el a_{Z}^{2}\omega^{2} \frac{\lambda}{2} = \frac{\rho ela_{Z} \omega \lambda}{4}^{2 2} .$
+$E_{c} = \int_{0}^{\lambda} \frac{1}{2} \rho el \frac{\partial Z}{\partial t} dx = \frac{1}{2} \rho el a_{Z}\omega \frac{\lambda}{2} = \frac{\rho ela_{Z} \omega \lambda}{4} .$
+$\lambda \Bigl( \Bigr)^{2} 2 2 2 2$
 
 $\square$
 
@@ -336,9 +345,8 @@ physique de tout le problème.
 
 **Question 20**
 
-**Stratégie.** Substituer $\omega^{2} \rightarrow -\partial_{t}^{2}$, $k_{2}^{4} \rightarrow +\partial_{x 2}^{4}$ dans $12_{4}\omega^{2} = e_{4}^{2}c^{2}k^{4}$. $2 2 2 4$
-
-**Rédaction.** Pour une OPPH, $\omega Z = -\partial_{t} Z$ et $k Z = \partial_{x}Z$. Alors $12(-\partial_{t} Z) = e c \partial_{x}Z$, soit
+**Stratégie.** Substituer $\omega^{2} \rightarrow -\partial_{t}^{2}$, $k^{4} \rightarrow +\partial_{x}^{4}$ dans $12\omega^{2} = e^{2}c^{2}k^{4}$.
+**Rédaction.** Pour une OPPH, $\omega^{2}Z = -\partial_{t}^{2}Z$ et $k^{4}Z = \partial_{x}^{4}Z$. Alors $12(-\partial_{t}^{2}Z) = e^{2}c^{2} \partial_{x}^{4}Z$, soit
 
 $\frac{\partial^{2}Z}{\partial t^{2}} + \frac{e^{2}c^{2}}{12} \frac{\partial^{4}Z}{\partial x^{4}} = 0 .$
 
@@ -413,7 +421,10 @@ d'où la sélection naturelle de $n = 2$ (Q24).
 
 **Rédaction.**
 
-$\omega_{2} = \sqrt{\pi R^{2}}_{\frac{ec}{12}}\Bigl(\frac{2}{R_{0}}\Bigr)^{2} = \sqrt{\pi R^{2}}\frac{c}{R^{2}}_{\frac{4e}{12} 0} = \surd\frac{c}{R^{2}}_{\frac{2e}{3} 0}, f_{2} = \frac{\omega_{2}}{2\pi} = \surd_{\frac{ec}{3}} 0 = \surd_{\frac{e}{3}} 0\surd\frac{K}{\rho} .$
+$\sqrt{\pi R^{2}}\Bigl( \Bigr)^{2} \sqrt{\pi R^{2}}\surd$
+$\omega_{2} = \frac{ec}{12} \frac{2}{R_{0}} = \frac{c}{R^{2}}_{\frac{4e}{12}} = \surd\frac{c}{R^{2}}_{\frac{2e}{3}}, f_{2} = \frac{\omega_{2}}{2\pi} = \surd_{\frac{ec}{3}} = \surd_{\frac{e}{3}} \frac{K}{\rho} .$
+
+$0 0 0 0$
 
 $\square$
 
@@ -522,8 +533,8 @@ directe et onde acoustique) ; l'idée à valoriser est : dispersion mesurée $\R
 
 **Question 31**
 
-**Stratégie.** L'étalement temporel du chirp croît avec la distance. $\bigl( \bigr)$
-**Rédaction.** Le décalage temporel entre deux fréquences vaut $\Delta t = x 1/v_{g}(f_{2})-1/v_{g}(f_{1}) \propto x$.
+**Stratégie.** L'étalement temporel du chirp croît avec la distance.
+**Rédaction.** Le décalage temporel entre deux fréquences vaut $\Delta t = x\bigl(1/v_{g}(f_{2})-1/v_{g}(f_{1})\bigr) \propto x$.
 À 500 m, le glissando est $\sim 10$ fois plus long et plus lent qu'à 50 m (où il ressemble à un « clic
 » bref) ; de plus, les hautes fréquences sont davantage atténuées à grande distance. Le son perçu
 (durée et balayage de hauteur) diffère donc nettement selon la distance.
@@ -542,7 +553,8 @@ la moitié de l'énergie, donc multiplie l'amplitude par $1/$ .
 $\frac{an}{2}$
 $M_{1}$ (miroir, facteur $1$), réflexion $S_{1}$, transmission $S_{3} \Rightarrow$ quatre facteurs $1/$ :
 
-$a_{1} = \Bigl(\surd\frac{1}{2}\Bigr)^{4}a_{0} = \frac{a0}{4} .$
+$\Bigl(_{\surd} \Bigr)^{4}$
+$a_{1} = \frac{1}{2} a_{0} = \frac{a0}{4} .$
 
 Rayon sonde $OS_{0}S_{2}M_{2}S_{2}S_{3}P$ : $\surd$ ansmission $S_{0}$, transmission $S_{2}$, réflexion $M_{2}$, réflexion $S_{2}$,
 $\frac{tr}{2}$
@@ -578,13 +590,15 @@ et $S_{2}M_{2}$).
 **Stratégie.** Interférences possibles si la différence de marche reste inférieure à la longueur de
 cohérence temporelle du laser.
 **Rédaction.** Différence de marche $\delta = L_{1}-L_{2} = 2d+2\varepsilon-2D-2z(t)$. Les franges n'apparaissent
-qpuoertseis $\vert$ u $\delta\vert$ r $\lesssim$ l'é $\ell c_{c}$ ar(tlodnegsuedueruxdebcraoshé:rence $\ell_{c} = c_{0}/\Delta f_{l}$). Comme $z$ et $\varepsilon$ sont microscopiques, la condition
+que si $\vert\delta\vert \lesssim \ell_{c}$ (longueur de cohérence $\ell_{c} = c_{0}/\Delta f_{l}$). Comme $z$ et $\varepsilon$ sont microscopiques, la condition
+porte sur l'écart des deux bras :
 
 $\vert D - d\vert \lesssim \frac{\ell_{c}}{2}, \ell_{c} = \frac{c_{0}}{\Delta f_{l}}$
 
 et non sur $D$ seul. Ordre de grandeur de $D$ : pour un laser monomode, $\Delta f_{l} \sim 1$ MHz donne
-$\ell$ Ls $a^{c}$ en $=$ cshdo $ci^{0}$ iffix$/\Delta$ c $D$ u $f$ l $t^{l}=$ é $\sim$ t $d$ ra $3$ avn $\times$ anilu $1$ le $0$ le $r^{2}$ à $2$ m $dD$,$-$ dd $2$ oe $D$ nlc'oeurtdnrneeetdloauliésmrsaeèntqcreeu,e $\vert$ c $D$ leaq$-$ cuoi $d$ n $\vert$ etsrdtibebupiteilnounsli'ei $\sim$ nutré $2$ sr $\varepsilon$ êd,titzrdaè'isunnepesetmditeeesmu:rècet'resesastn;slecoronéngtplaaecugtet.
-
+$\ell_{c} = c_{0}/\Delta f_{l} \sim 3 \times 10^{2}$ m, donc une tolérance $\vert D - d\vert$ de plusieurs dizaines de mètres ; on peut
+sans difficulté travailler à $D$ de l'ordre du mètre, ce qui est bien l'intérêt d'une mesure sans contact.
+Le choix $D = d$ annule $2d - 2D$ et ne laisse que la contribution $\sim 2\varepsilon$, très petite : c'est le réglage
 optimal.
 $\square$
 
@@ -597,17 +611,17 @@ géométrique.
 s'annule, seul survit le terme en $cos(\varphi_{1} - \varphi_{2})$.
 **Rédaction.** Avec $a_{1} = a_{2} \equiv a$ et $\langle cos^{2}\rangle = 1/2$ :
 
-$\langle(s_{1} + s_{2})^{2}\rangle = \frac{a^{2}}{2} + \frac{a^{2}}{2} +2a^{2}\langle cos\varphi_{1} cos\varphi_{2}\rangle.$
+$\langle(s_{1} + s_{2})^{2}\rangle = \{\frac{a^{2}}{2} \}+\{ \frac{a^{2}}{2}\} +2a^{2}\langle cos\varphi_{1} cos\varphi_{2}\rangle.$
 
-$i_{nten}\{_{sit}\}_{és}\{_{pr}\}_{opres}$
-
+intensités propres
 Or $2cos\varphi_{1} cos\varphi_{2} = cos(\varphi_{1} + \varphi_{2}) + cos(\varphi_{1} - \varphi_{2})$ ; le premier terme oscille à $2\omega_{l}$ et sa moyenne est
 nulle. Avec $D = d$,
 $\varphi_{1} - \varphi_{2} = \frac{2\pi}{\lambda_{l}}\bigl(4d + 2D + 2z - 6d - 2\varepsilon\bigr) = \frac{4\pi}{\lambda_{l}}\bigl(z(t) - \varepsilon\bigr).$
 
 Donc $\langle(s_{1} + s_{2})^{2}\rangle = a^{2}\Bigl(1 + cos\bigl(\frac{4\pi}{\lambda_{l}}(z - \varepsilon)\bigr)\Bigr)$, et la tension (proportionnelle à l'intensité) :
 
-$U(t) = U_{0}\Bigl(1 + cos\Bigl(4\pi \frac{z(t) - \varepsilon}{\lambda_{l}}\Bigr)\Bigr) .$
+$U(t) = U_{0} 1 + cos 4\pi \frac{z(t) - \varepsilon}{\lambda_{l}} .$
+$\Bigl( \Bigl( \Bigr)\Bigr)$
 
 $\square$
 
@@ -642,7 +656,8 @@ pire réglage.
 **Question 37**
 
 **Stratégie.** Se placer en quadrature (flanc de frange), où $dU/dz$ est maximal.
-$\pi/2$ **R**, s **é** o **d** it **a** ( **c** a **t** u **io** to **n** u**.** r Ldae $z$ se $\approx$ ns $0$ ib)ilité $dU/dz = -U_{0}\frac{4\pi}{\lambda_{l}} sin\bigl(\frac{4\pi(z-\varepsilon)}{\lambda_{l}}\bigr)$ est maximale quand l'argument vaut
+**Rédaction.** La sensibilité $dU/dz = -U_{0}\frac{4\pi}{\lambda_{l}} sin\bigl(\frac{4\pi(z-\varepsilon)}{\lambda_{l}}\bigr)$ est maximale quand l'argument vaut
+$\pi/2$, soit (autour de $z \approx 0$)
 
 $\frac{4\pi\varepsilon}{\lambda_{l}} = \frac{\pi}{2} =\Rightarrow \varepsilon = \frac{\lambda_{l}}{8} \approx 39$ nm $.$
 
@@ -660,7 +675,8 @@ sévère.
 
 **Rédaction.** $U(t) = U_{0}\bigl(1 + cos(\frac{4\pi z}{\lambda_{l}} - \frac{\pi}{2})\bigr) = U_{0}\bigl(1 + sin \frac{4\pi z}{\lambda_{l}}\bigr)$. Pour $4\pi a_{z}/\lambda_{l} \ll 1$ :
 
-$U(t) \simeq U_{0}\Bigl(1 + \frac{4\pi a_{z}}{\lambda_{l}} sin\omega t\Bigr).$
+$U(t) \simeq U_{0} 1 + \frac{4\pi a_{z}}{\lambda_{l}} sin\omega t .$
+$\Bigl( \Bigr)$
 
 La tension est sinusoïdale à la fréquence $\omega$ de la vibration, d'amplitude $U_{0} 4\pi a_{z}/\lambda_{l}$ : mesure directe
 et linéaire de $a_{z}$.
@@ -680,11 +696,11 @@ $\square$
 
 **Question 39**
 
-**S** $\vert z\dot$ **t** $\vert$ **r** e **a** s **t** t **é** g **g** r **i** a **e** n**.** dPeo. ur $a_{z} \gg \lambda_{l}$, l'argument $4\pi z/\lambda_{l}$ balaie de nombreux tours : franges denses où la vitesse
-
-$za_{z}=\omega$ **R** $\vert\pm c$ **é** $oa$ **d** $s$ **a** $\omega$ ( **c** $tz\dot\vert$ **ti** $=$: **on** l $0$ e**.**)s. o $UU$ sc $((t$ i $t$ l$))$ lae $=$ tsito $U$ nu $s^{0}$ n $\bigl($ s $1$ torn $+$ atin $c$ s $o$ ed $s$ re $($ r $é^{\frac{4\pi az}{\lambda_{l}}}$ fersanag $s$ u $i$ e $n$ sp $\omega$ ma $t$ s$)$ os $\bigr)$ da.guelLépaeanfrr«é $z$ qdu $=$ eenn $0$ scie(t $\omega$ éi $t$ n»s. $=$ ta $0$ n$,$ ta $\pi$ n)éeetdéetsiréferasnaguexs $\propto$ ext $\vert$ r $z\dot$ é $\vert$ m $=$ a
-
-$z$
+**Stratégie.** Pour $a_{z} \gg \lambda_{l}$, l'argument $4\pi z/\lambda_{l}$ balaie de nombreux tours : franges denses où la vitesse
+$\vert\dot{z}\vert$ est grande.
+**Rédaction.** $U(t) = U_{0}\bigl(1 + cos(\frac{4\pi az}{\lambda_{l}} sin\omega t)\bigr)$. La fréquence instantanée des franges $\propto \vert\dot{z}\vert =$
+$a_{z}\omega\vert cos\omega t\vert$ : les oscillations sont serrées au passage par $z = 0$ ( $\omega t = 0,\pi$) et étirées aux extréma
+$z = \pm a_{z}$ ( $\dot{z} = 0$). $U(t)$ est un train de franges modulé en « densité ».
 
 $U z = 0 z = +_{az}$
 $2U0$
@@ -723,7 +739,8 @@ $c_{0} - v$.
 **Rédaction.** À $t = 0$ un front touche le miroir ; le suivant est à la distance $\lambda = c_{0}T$. Ils se
 rapprochent à la vitesse relative $c_{0} - v$ (miroir fuyant à $v$), donc l'impact suivant a lieu après
 
-$T^{\prime} = \frac{c_{0}T}{c_{0} - v} = \frac{T}{1 - v/c_{0}} \simeq T\Bigl(1 + \frac{v}{c_{0}}\Bigr) (v \ll c_{0}).$
+$T = \frac{c_{0}T}{c_{0} - v} = \frac{T}{1 - v/c_{0}} \simeq T 1 + \frac{v}{c_{0}} (v \ll c_{0}).$
+$\prime \Bigl( \Bigr)$
 
 Bien $T^{\prime} > T$ pour $v > 0$.
 $\square$
@@ -738,7 +755,8 @@ miroir recule de $vT^{\prime}$.
 
 **Rédaction.** Entre deux fronts réémis, l'écart spatial (comptés vers $S_{2}$) vaut
 
-$\lambda^{\prime\prime} = (c_{0} + v)T^{\prime}, T^{\prime\prime} = \frac{\lambda^{\prime\prime}}{c_{0}} = T^{\prime}\Bigl(1 + \frac{v}{c_{0}}\Bigr) .$
+$\lambda = (c_{0} + v)T , T = \frac{\lambda^{\prime\prime}}{c_{0}} = T 1 + \frac{v}{c_{0}} .$
+$\prime_{\prime} \prime \prime_{\prime} \prime\Bigl( \Bigr)$
 
 $\square$
 
@@ -749,8 +767,9 @@ réflexion sur miroir mobile.
 
 **Stratégie.** Composer les deux étapes et linéariser.
 
-**Rédaction.** $\prime_{\prime} \prime\Bigl( \Bigr) \Bigl( \Bigr)$
+**Rédaction.**
 $T = T 1 + \frac{v}{c_{0}} = T \frac{1 + v/c_{0}}{1 - v/c_{0}} \simeq T 1 + \frac{2v}{c_{0}} .$
+$\prime_{\prime} \prime\Bigl( \Bigr) \Bigl( \Bigr)$
 
 Donc $f^{\prime\prime} = 1/T^{\prime\prime} \simeq f_{l}\bigl(1 - 2v/c_{0}\bigr)$ et
 
@@ -790,7 +809,8 @@ $(s_{1} + s_{2})^{2} = a^{2}\bigl[cos^{2} \varphi_{1} + cos^{2} \varphi_{2} + co
 
 soit, en linéarisant les deux carrés,
 
-$I \propto a^{2}\Bigl[1 + \frac{1}{2} cos2\varphi_{1} + \frac{1}{2} cos2\varphi_{2} + cos(\varphi_{1} + \varphi_{2}) + cos(\varphi_{1} - \varphi_{2})\Bigr]$
+$2\Bigl[ \Bigr]$
+$I \propto a 1 + \frac{1}{2} cos2\varphi_{1} + \frac{1}{2} cos2\varphi_{2} + cos(\varphi_{1} + \varphi_{2}) + cos(\varphi_{1} - \varphi_{2})$
 
 avec $\varphi_{1} - \varphi_{2} = -2\pi f_{D} t$ (battement lent) et $\varphi_{1} + \varphi_{2} \simeq 2\omega_{l}t +$ cste (terme rapide). L'intensité
 instantanée contient donc à la fois des termes à $2\omega_{l}$ et le battement à $f_{D}$ ; c'est l'objet de la question
@@ -830,7 +850,8 @@ $\varphi_{1} - \varphi_{2} = 2\pi f_{l}\frac{L_{2} - L_{1}}{c_{0}} - 2\pi f_{D} 
 
 Avec $L_{1} = L_{2} = 6d$, le premier terme est nul et
 
-$\varphi_{1} - \varphi_{2} = -2\pi f_{D}\Bigl(t - \frac{6d}{c_{0}}\Bigr).$
+$\varphi_{1} - \varphi_{2} = -2\pi f_{D} t - \frac{6d}{c_{0}} .$
+$\Bigl( \Bigr)$
 
 Le cosinus étant pair,
 
@@ -850,7 +871,9 @@ $\tau = \frac{6 \times 10^{-2}}{3 \times 10^{8}} = 2 \times 10^{-10}$ s $= 0,2$ 
 
 Valeur minuscule, très inférieure à la période de vibration ( $1$ ms), à la période de battement ( $\sim 250$
 ns) et même au temps de réponse de la photodiode ( $5$ ns) : le retard $\tau$ est totalement négligeable.
-**Commentaire.** Conclusion : $U(t) \simeq U_{0}\bigl(1 + cos[2\pi f_{D}(t)t]\bigr)$ en pratique. $\square$
+$\square$
+
+**Commentaire.** Conclusion : $U(t) \simeq U_{0}\bigl(1 + cos[2\pi f_{D}(t)t]\bigr)$ en pratique.
 
 **Question 49**
 
@@ -875,7 +898,8 @@ quand $v > 0$. En mesurant si le battement est plus rapide ou plus lent que la p
 retrouve le signe de $v$ : l'indétermination est levée.
 $\square$
 
-bien **C** d **o** é **m** fin **m** i. **entaire.** La porteuse $f_{B} = 40$ MHz $\gg \vert f_{D}\vert_{max} \approx 4$ MHz garantit que $f_{B} + f_{D} > 0$ reste
+**Commentaire.** La porteuse $f_{B} = 40$ MHz $\gg \vert f_{D}\vert_{max} \approx 4$ MHz garantit que $f_{B} + f_{D} > 0$ reste
+bien défini.
 
 **Question 51**
 
@@ -917,7 +941,8 @@ $\square$
 **Stratégie.** Loi des mailles sur le circuit $C$ en série, $R$ en sortie (filtre CR passe-haut).
 **Rédaction.** $U = U_{C} + U_{s}$ avec $U_{s} = Ri$ et $i = C \frac{dU_{C}}{dt} = C \frac{d(U - U_{s})}{dt}$. Comme $i = U_{s}/R$ :
 
-$\frac{U_{s}}{R} = C\Bigl(\frac{dU}{dt} - \frac{dU_{s}}{dt}\Bigr) =\Rightarrow \frac{dU}{dt} = \frac{U_{s}}{RC} + \frac{dU_{s}}{dt} .$
+$\frac{U_{s}}{R} = C \frac{dU}{dt} - \frac{dU_{s}}{dt} =\Rightarrow \frac{dU}{dt} = \frac{U_{s}}{RC} + \frac{dU_{s}}{dt} .$
+$\Bigl( \Bigr)$
 
 $\square$
 
@@ -973,7 +998,8 @@ suit la vitesse $v(t)$ de la plaque.
 
 $\square$
 
-en m **C** o **o** d **m** e **m** « **e** v **n** it **t** e **a** ss **ir** e **e** »**.**. Le dérivateur réalise la **démodulation FM** $\rightarrow$ **AM**, principe même du vibromètre
+**Commentaire.** Le dérivateur réalise la **démodulation FM** $\rightarrow$ **AM**, principe même du vibromètre
+en mode « vitesse ».
 
 **Question 56**
 

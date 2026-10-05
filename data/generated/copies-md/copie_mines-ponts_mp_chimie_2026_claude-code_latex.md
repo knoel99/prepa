@@ -51,8 +51,8 @@ au propre, grands, légendés; un schéma illisible ne rapporte rien.
 peut réellement se perdre.
 **Questions que j'identifie comme discriminantes** (au sens : celles où une copie moyenne
 perd des points sans s'en apercevoir) :
-— $\rightarrow$ **Q5** e **e** n **t** d **Q** éd **6** u—irel $U$'encha»îneestmleenctœ«uarttérliebcutreorcchhiamqiuqeuevadguuesu $\rightarrow$ jetp.lLaceeprilèegsesuesrtpoletesnigtineelsdduansusrlpeobtoenntsieenl s:
-$min$
+— **Q5 et Q6** — l'enchaînement « attribuer chaque vague $\rightarrow$ placer les surpotentiels dans le bon sens
+$\rightarrow$ en déduire $U_{min}$ » est le cœur électrochimique du sujet. Le piège est le signe du surpotentiel :
 cathodique négatif, anodique positif.
 — **Q9 et Q11** — le diagramme potentiel-pH n'est correctement lu que si l'on relie la lecture (nombre
 d'oxydation croissant vers le haut, hydroxydes à droite) au calcul de la frontière; la question Q11
@@ -122,7 +122,9 @@ ce sont des réductions.
 fer(II)). $\square$
 
 Le dioxygène produit en A diffuse vers B (flèche pointillée de la figure 1), où il est réduit en $H_{2}O_{2}$ ;
-lidenitfffrueorsd(euIIàiIt)sqofuno'retmnouéqrupavanerrtsiltaélarcécaaatacthltyiootdinqeudeoe.ù Filenesttonréednuitsoelnut $F$ io $en^{2+}F$: $e^{2}$ l $e^{+}$ f $+$ er $Hn^{2}$' $O$ e $s^{2}$ t $+$ do $Hn^{+}$ c p $\rightarrow$ as $F$ c $eo^{3}n^{+}$ so $+$ m $Hm^{2}$ é $O$, $+$ il n $H$'e $Os^{\bullet}$ t
+le fer(III) formé par la réaction de Fenton en solution $Fe^{2+} + H_{2}O_{2} + H^{+} \rightarrow Fe^{3+} + H_{2}O + HO^{\bullet}$
+diffuse à son tour vers la cathode où il est réduit en $Fe^{2+}$ : le fer n'est donc pas consommé, il n'est
+introduit qu'en quantité catalytique.
 
 **Électrode A = anode Électrode B = cathode**
 
@@ -136,7 +138,8 @@ $+H2O2, H^{+}$
 $H_{2}O$
 $Fe^{3+} + H_{2}O + HO^{\bullet}$
 
-**oxydation** $\Rightarrow$ **anode réductions** $\Rightarrow$ **cathode**
+**oxydation** $\Rightarrow$ **anode**
+**réductions** $\Rightarrow$ **cathode**
 
 **Figure 1** – Lecture de la figure 1 de l'énoncé : l'électrode A perd des électrons (oxydation de l'eau)
 donc c'est l'anode; l'électrode B en gagne (réduction de $O_{2}$ en $H_{2}O_{2}$ et de $Fe^{3+}$ en $Fe^{2+}$) donc c'est
@@ -222,7 +225,8 @@ par point la courbe $i = f(E)$. La solution est agitée (ou non) et thermostaté
 courant est compté **positivement pour une oxydation** (courant anodique) et **négativement**
 **pour une réduction** (courant cathodique). $\square$
 
-Potentiostat courbe
+courbe
+Potentiostat
 $i = f(E)$
 $i E$ **imposé** $i$
 
@@ -300,8 +304,8 @@ pratiquement nul (domaine d'électro-inactivité). $\square$
 $i$ (mA)
 $2H2O \rightarrow O2 + 4H^{+} + 4e^{-}$
 **mur anodique (système lent,** $+0,5$ **V)**
-$Fe^{2+} \rightarrow Fe^{3+} + e^{-}$ **: sy** $s_{2}t_{+}$ **ème rapide,**
-**palier de diffusion de** $Fe$
+$Fe^{2+} \rightarrow Fe^{3+} + e^{-}$ **: système rapide,**
+**palier de diffusion de** $Fe^{2+}$
 
 $\frac{E^{\circ}(Fe^{3+}/Fe^{2+}) = 0,68 V}{0 0,5 1,0 1,5 2,0}$
 $E$ (V)
@@ -336,13 +340,13 @@ auxquels les deux réactions voulues démarrent effectivement — c'est-à-dire 
 corrigés des surpotentiels. On lit donc sur la courbe (ou l'on calcule) le potentiel de début de la
 vague cathodique $O_{2} \rightarrow H_{2}O_{2}$ et celui de la vague anodique $H_{2}O \rightarrow O_{2}$, puis on en fait la différence.
 
-**R** po **é** t **d** en **a** t **c** i **t** e **i** l **o** s **n** ta**.** nda(rad) $0$ P$,6$ o $9$ teVn,tiseylstdèemlealecantthdodees.uLrpaotreénatciteiloncatvhooudluiqeueest $\eta_{c}O\approx^{2} -+02,5HV^{+}$ : $+ 2e^{-} \rightarrow H^{2}O^{2}$, de
+**Rédaction.** (a) Potentiel de la cathode. La réaction voulue est $O_{2} + 2H^{+} + 2e^{-} \rightarrow H_{2}O_{2}$, de
+potentiel standard $0,69$ V, système lent de surpotentiel cathodique $\eta_{c} \approx -0,5$ V :
 
 $E_{cathode} \approx E^{\circ}(O_{2}/H_{2}O_{2}) + \eta_{c} \approx 0,69 - 0,5 \approx 0,19 V.$
 
-$1,23$ (Vb),Psyostteènmtieelldenetl'daenosduer.pLotaernétaiecltiaonnovdoiquuluee $\eta$ est $\approx2+H0_{2},O5$ V $\rightarrow$: $O_{2} + 4H^{+} + 4e^{-}$, de potentiel standard
-
-$a$
+(b) Potentiel de l'anode. La réaction voulue est $2H_{2}O \rightarrow O_{2} + 4H^{+} + 4e^{-}$, de potentiel standard
+$1,23$ V, système lent de surpotentiel anodique $\eta_{a} \approx +0,5$ V :
 
 $E_{anode} \approx E^{\circ}(O_{2}/H_{2}O) + \eta_{a} \approx 1,23 + 0,5 \approx 1,73 V.$
 
@@ -481,11 +485,11 @@ hydroxydes, et la neutralité (ou la charge) de l'édifice :
 — $Fe(OH)_{3(s)}$ : $n.o.(Fe) + 3 \times (-I) = 0$, soit $n.o.(Fe) = +III$.
 (b) Attribution. On dispose de trois « étages » de potentiel : $+III$ en haut, $+II$ au milieu, $0$ en
 bas; et dans chaque étage, l'ion à gauche (pH acide), l'hydroxyde à droite (pH basique).
-**A** $($ en haut à gauche$) : Fe\left(_{aq)}^{3+} (n.o. = +III)$
-
+**A** $($ en haut à gauche$) : Fe_{aq)}^{3+} (n.o. = +III)$
+$\left($
 **B** $($ en haut à droite$) : Fe OH)_{3(s)} (n.o. = +III)$
-**C** $($ au milieu à gauche$) : Fe\left(_{aq)}^{2+} (n.o. = +II)$
-
+**C** $($ au milieu à gauche$) : Fe_{aq)}^{2+} (n.o. = +II)$
+$\left($
 **D** $($ au milieu à droite$) : Fe OH)_{2(s)} (n.o. = +II)$
 **E** $($ en bas$) : Fe_{(s)} (n.o. = 0)$
 
@@ -497,23 +501,25 @@ ions sulfate, ce qui abaisse son pouvoir oxydant; le diagramme de la figure 4, t
 complexant, place donc logiquement la frontière un peu plus haut. C'est la valeur $0,68$ V de l'annexe
 qu'il faut employer dans tous les calculs du sujet, la solution y étant acidifiée à l'acide sulfurique.
 Deuxièmement, la frontière horizontale basse, vers $-0,45$ V, sépare deux espèces qui n'échangent
-pas non plus de proton : c'est le couple $Fe^{2+}/Fe_{(s)}$, de potentiel standard voisin de $-0,44$ V. Troispioètmenetmieelnitn, dlieffsérfreonnt,tièertecselAle $\vert$ BdeetAC $\vert$ B $\vert$ D(vseornst $pH$ ver $\approx$ tic $1$ a$,$ l $7$ es) a:pcpearsaoînttàduens fprHontbiièernespdlues pfaréibcilpeitqauteiocne,llàe
-
-ddfreeonCfte $\vert$ irDè(rIeI(sIv)oe,rbbslieq $p$ au $H$ uecs $\approx$ ousop $7$ n)t,mccooeilnnlefsosrsqmouléu'mibmleepn,otpsàerél $p$ cei $K$ pn $i^{s}$ ot $($ em $Fe$ bd $($ rè $O$ es $H$ dlee$)^{3}$ mp$)$ ri $=$ oliteo $3$ un $8$ sa $\gg$ céicdh $p$ ea $K$.nQ $g^{s}($ éu $F$ sa $e$ pt $($ ra $O$ irè $H$ mé$)$ le $e^{2}$ cm$)$ tr $=$ eonnt $1$,, $5$ cleh:sal'qphueyendtrpeorsxoytdodenes
-
+pas non plus de proton : c'est le couple $Fe^{2+}/Fe_{(s)}$, de potentiel standard voisin de $-0,44$ V. Troisièmement, les frontières A $\vert$ B et C $\vert$ D sont verticales : ce sont des frontières de précipitation, à
+potentiel indifférent, et celle de A $\vert$ B (vers $pH \approx 1,7$) apparaît à un pH bien plus faible que celle
+de C $\vert$ D (vers $pH \approx 7$), conformément à $pK_{s}(Fe(OH)_{3}) = 38 \gg pK_{s}(Fe(OH)_{2}) = 15$ : l'hydroxyde
+de fer(III), beaucoup moins soluble, précipite dès le milieu acide. Quatrièmement, les pentes des
+frontières obliques sont celles qu'impose le nombre de protons échangés par électron, chaque proton
 par électron valant $-0,06$ V par unité de pH :
-B $\vert$ C $: Fe(OH)_{3(s)} + 3H_{+}^{+} +_{-}e^{-} = Fe^{2+} + 3H_{2}O$ pente $- 3 \times 0,06 = -0,18 V/pH$
-B $\vert$ D $: Fe(OH)_{3(s)} + H ++ e =_{-}Fe(OH)_{2(s)} + H_{2}O$ pente $- 0,06 V/pH$
-D $\vert$ E $: Fe(OH)_{2(s)} + 2H + 2e = Fe_{(s)} + 2H_{2}O$ pente $- 0,06 V/pH$
+B $\vert$ C $: Fe(OH)_{3(s)} + 3H^{+} + e^{-} = Fe^{2+} + 3H_{2}O$ pente $- 3 \times 0,06 = -0,18 V/pH$
+B $\vert$ D $: Fe(OH)_{3(s)} + H^{+} + e^{-} = Fe(OH)_{2(s)} + H_{2}O$ pente $- 0,06 V/pH$
+D $\vert$ E $: Fe(OH)_{2(s)} + 2H^{+} + 2e^{-} = Fe_{(s)} + 2H_{2}O$ pente $- 0,06 V/pH$
 
-e $\square$ t c'est bien ce que montre la figure : la frontière B $\vert$ C est trois fois plus pentue que les deux autres.
+et c'est bien ce que montre la figure : la frontière B $\vert$ C est trois fois plus pentue que les deux autres.
+$\square$
 
 **Remarque.** Les frontières faisant intervenir une espèce dissoute dépendent de la convention de
-t $[H$ ra $O$ c $é_{-}$.$]_{3}$ Ici $=$ la $10$ f $r_{-}o_{3}n_{8}$ t$/$ i $1$ èr $0e_{-1}$ A $\vert=$ B $1$ e $0$ s $t_{-3}à_{7} p$ d $H$ on $\approx$ ne $1p,7O$, $H$ ce $=$ qu $3$ i $7$ c$/$ o $3$ rr $\approx$ esp $1$ o $2$ n$,3$ d, àso $[$ i $F$ t $ep^{3+}H]_{t}\approx_{ra} =1,70$.$,1$ La $m$ m $ol$ ê $\cdot$ m $Le^{-1}$ co:nevnenetffioent
-
-$c$ rlaenfdro $=$ cnot $0$ mi$,$ è $1$ rpet $m$ eC $o$ d $\vert l$ Ee $\cdot$, $L$ la $p_{-}u_{1}$ fir,soqcnueteiqèr $E$ ue'il $=$ Cf $\vert$ aD$-$ u $0$ d:$,$ r $4[$ a $H4$ g $O+a^{-}$ r $\frac{0,06}{2}$ d$]^{2}$ er $=l$ e $o$ n $1g0($ t $0^{-}$ ê$,^{1}1t^{5}$ e$)/1$ à $=0l^{-}-a^{1}0$ q $=,$ u $4$ e $71$ sVt $0i^{-}$. $o^{1}$ n $L^{4}$ e,susdoiiviatagn $p$ rta $O$ em, $H$ moù $=$ e lea $7$ stceotdno $p$ cn $H$ ecn $=$ ttrraa $7$ tci;éoneptoedusetr
-
-**tra**
+tracé. Ici la frontière A $\vert$ B est à $pH \approx 1,7$, ce qui correspond à $[Fe^{3+}]_{tra} = 0,1 mol \cdot L^{-1}$ : en effet
+$[HO^{-}]^{3} = 10^{-38}/10^{-1} = 10^{-37}$ donne $pOH = 37/3 \approx 12,3$, soit $pH \approx 1,7$. La même convention
+rend compte de la frontière C $\vert$ D : $[HO^{-}]^{2} = 10^{-15}/10^{-1} = 10^{-14}$, soit $pOH = 7$ et $pH = 7$; et de
+la frontière C $\vert$ E, puisque $E = -0,44 + \frac{0,06}{2} log(0,1) = -0,47$ V. Le diagramme est donc tracé pour
+$c_{tra} = 0,1 mol \cdot L^{-1}$, ce qu'il faudra garder en tête à la question suivante, où la concentration est
 mille fois plus faible.
 
 $E$ (V)
@@ -592,7 +598,8 @@ encore en solution. On en tire $[HO^{-}]$, puis le pH via $K_{e}$.
 
 **Rédaction.** L'équilibre de dissolution s'écrit
 
-$Fe(OH)_{3(s)} = Fe_{(aq)}^{3+} + 3HO_{(aq)}^{-}, K_{s} = \frac{[Fe^{3+}]}{c^{\circ}} \bigl(\frac{[HO^{-}]}{c^{\circ}}\bigr)^{3} , pK_{s} = 38.$
+$3_{+} - \bigl( \bigr)^{3}$
+$Fe(OH)_{3(s)} = Fe_{(aq)} + 3HO_{(aq)}, K_{s} = \frac{[Fe^{3+}]}{c^{\circ}} \frac{[HO^{-}]}{c^{\circ}} , pK_{s} = 38.$
 
 Au tout début de la précipitation, le fer(III) est encore intégralement en solution, donc $[Fe^{3+}] =$
 $C_{0}^{\prime} = 1,0\cdot10^{-4} mol \cdot L^{-1}$, et la condition d'apparition du solide donne (en omettant $c^{\circ} = 1 mol \cdot L^{-1}$)
@@ -613,8 +620,7 @@ et refermer le cycle catalytique. S'il précipitait en $Fe(OH)_{3(s)}$, le catal
 le procédé s'arrêterait. Le choix d'un pH voisin de $2$ à $3$ est donc une condition de fonctionnement
 du procédé électro-Fenton, et non un détail opératoire. $\square$
 
-**R** tu **e** é **m** e v **a** e **r** r **q** s **u** $p$ **e** $H$**.** $\approx$ Ce $1,$ r $7$ és:ucletadtiaegsrtacmohméereensttatrvaeccélapofruorn $c$ tière $=$ v $0$ er$,1$ tic $m$ a $o$ le $l \cdot$ A $L\vert_{-}B_{1}$ d(ucf.dQia9g)r,amsomiteudnee claonficgeunrtera4t,iosin-
-tra
+**Remarque.** Ce résultat est cohérent avec la frontière verticale A $\vert$ B du diagramme de la figure 4, située vers $pH \approx 1,7$ : ce diagramme est tracé pour $c_{tra} = 0,1 mol \cdot L^{-1}$ (cf. Q9), soit une concentration
 $10^{3}$ fois plus grande qu'ici. Or, d'après $[HO^{-}]^{3} = K_{s}/[Fe^{3+}]$, diviser la concentration en fer(III) par
 $10^{3}$ multiplie $[HO^{-}]$ par $10$, donc décale la frontière d'exactement **une** unité de pH : $1,7 + 1 = 2,7$.
 Les deux lectures concordent, ce qui valide le calcul — et illustre au passage la règle générale : plus
@@ -730,8 +736,9 @@ $A$ vaut
 $A(\lambda) = \epsilon(\lambda)\ell c,$
 
 avec
-— $A$ pa:r **a** $A$ **b** $=$ **sor** $lo$ **b** $g$ **a** $\bigl($ **n** $I$ **c**$/$ **e** $I$ ( $\bigr)$ oouùd $I$ enseistté lo'ipnttieqnusei)téàlluamloinneguuseeuirndc'iodnendtee $\lambda$ e,tg $I$ raln'idnetuenrs **s** i **a** té **n** t **s** ra **d** n **im** sm **e** i **n** se **si**; **on**, définie
-$0 0$
+— $A$ : **absorbance** (ou densité optique) à la longueur d'onde $\lambda$, grandeur **sans dimension**, définie
+par $A = log\bigl(I_{0}/I\bigr)$ où $I_{0}$ est l'intensité lumineuse incidente et $I$ l'intensité transmise;
+
 — $\epsilon(\lambda)$ : **coefficient d'absorption molaire** de l'espèce à la longueur d'onde $\lambda$, en $L \cdot mol^{-1} \cdot cm^{-1}$ ;
 il dépend de l'espèce, du solvant, de la température et de $\lambda$;
 
@@ -755,14 +762,17 @@ la question suivante, que l'on puisse suivre le seul bleu de méthylène.
 relier concentration et absorbance par Beer-Lambert; (3) éliminer les concentrations au profit des
 absorbances. Le point à ne pas laisser implicite est que $A$ ne mesure que le bleu de méthylène.
 
-**R** aqdu **é** me **d** de **a** te **c** u **t** $[B$ **i** n **o** e $M$ **n** l**.**$]$ o.iEd(n1e)rvéIiantcetétsgeseruardtif'oeonrrmddréeedl1aeelvnooilbudlemeuveidtceeosnsmset.éatLnhatylreèétnaepcateirtofnadiet $B$ ec $M$ moe $n^{(a}$ n $s^{q}$ t $t^{)}$ aa $+$ ngti $H$ eté $Ok$,$,^{\bullet (a}l^{q}a^{)}$ v $\rightarrow$ itepsrsoednueitdséipnecnoldoarnest
+**Rédaction.** (1) Intégration de la loi de vitesse. La réaction $BM_{(aq)} + HO_{(aq)}^{\bullet} \rightarrow$ produits incolores
+admet une loi de vitesse d'ordre 1 en bleu de méthylène et de constante $k$, la vitesse ne dépendant
+que de $[BM]$. En réacteur fermé de volume constant et parfaitement agité,
 
 $v = -\frac{d[BM]}{dt} = k [BM].$
 
 C'est une équation différentielle linéaire du premier ordre à coefficients constants; en séparant les
 variables ( $[BM] > 0$ à tout instant, la division est licite),
 
-$\frac{d[BM]}{[BM]} = -k dt =\Rightarrow ln\bigl(\frac{[BM](t)}{[BM]_{0}}\bigr) = -k t =\Rightarrow [BM](t) = [BM]_{0} e^{-kt}.$
+$\bigl( \bigr) -_{kt}$
+$\frac{d[BM]}{[BM]} = -k dt =\Rightarrow ln \frac{[BM](t)}{[BM]_{0}} = -k t =\Rightarrow [BM](t) = [BM]_{0} e .$
 
 (2) Passage aux absorbances. Le bleu de méthylène est la seule espèce colorée du milieu à $\lambda =$
 $665$ nm : les produits de dégradation sont incolores. Par la loi de Beer-Lambert (Q14), appliquée à
@@ -913,7 +923,8 @@ centre de face
 
 $a a$
 contact des sphères le long
-maille conventionnelle CFC : $4$ atomes par maille, coordinence $12$ de la diagonale d'une face
+de la diagonale d'une face
+maille conventionnelle CFC : $4$ atomes par maille, coordinence $12$
 
 **Figure 10** – À gauche : maille conventionnelle cubique à faces centrées (sommets en noir, centres
 de faces en gris; arêtes cachées en pointillés). À $\surd$ roite : coupe selon une face, montrant le contact
@@ -1037,9 +1048,8 @@ détecte immédiatement une erreur de coefficient.
 **Question 22**
 
 **Stratégie.** On applique la loi de Hess aux grandeurs standard de réaction : $\Delta_{r}H^{\circ}$ à partir des
-e $\Delta$ nt $G$ h $a_{\circ}$ lp $=$ ies $\Delta$ st $H$ a $n_{\circ}$ d$-$ ar $T$ d $\Delta$ de $Sf_{\circ}$ o,rmenafitinon $K$, $\circ\Delta=_{r}S^{\circ}ex$ à $p\bigl($ p$-$ art $\Delta$ ir $Gd_{\circ}$ e$/$ s $R$ e $T$ nt $\bigr)$ r,opquiees lm'oonlaeixrepsrimsteanednarpduiasbsasonlcueesd,epduiixs
-
-$r r r r$
+enthalpies standard de formation, $\Delta_{r}S^{\circ}$ à partir des entropies molaires standard absolues, puis
+$\Delta_{r}G^{\circ} = \Delta_{r}H^{\circ} - T \Delta_{r}S^{\circ}$, enfin $K^{\circ} = exp\bigl( - \Delta_{r}G^{\circ}/RT\bigr)$, que l'on exprime en puissance de dix
 comme le demande l'énoncé.
 
 **Rédaction.** (a) Enthalpie standard de réaction. Par la loi de Hess, avec les nombres stœchiométriques algébriques de la réaction de la Q21 :
@@ -1099,7 +1109,8 @@ $C2H6O_{(aq)} + 3O_{2 (aq)}$
 $\Delta rG^{\circ} \approx -1,4 \cdot 10^{3}$
 $kJ \cdot mol^{-1}$
 identique
-sans bactérie : $Ea$ élevée (très lent) sur les deux
+sur les deux
+sans bactérie : $Ea$ élevée (très lent)
 chemins
 avec bactérie : $Ea$ abaissée (rapide)
 
@@ -1171,10 +1182,10 @@ $E^{\circ} + \frac{0,06}{n} log Q_{ox}$, où $Q_{ox}$ est le quotient formé des
 Les solutés interviennent par $c/c^{\circ}$ (avec $c^{\circ} = 1 mol \cdot L^{-1}$), les gaz par $P/P^{\circ}$ (avec $P^{\circ} = 1 bar$), et
 l'eau liquide, solvant, par une activité égale à $1$. Avec $n = 10$ et $E^{\circ}(NO_{3}^{-}/N_{2}) = 1,25$ V :
 
-$\left(\bigl(_{\frac{[NO_{3} ]}{c^{\circ}}}- \bigr)^{2} \bigl(_{\frac{[H^{+}]}{c^{\circ}}}\bigr)^{12}\right)$
-
-$E_{1} = 1,25 + \frac{0,06}{10} log\left(\left( \right)\right)$
-$\frac{P_{N2}}{P^{\circ}}$
+$\left(\bigl( - \bigr)^{2} \bigl( \bigr)^{12}\right)$
+$\frac{[NO_{3} ]}{c^{\circ}} \frac{[H^{+}]}{c^{\circ}}$
+$E_{1} = 1,25 + \frac{0,06}{10} log\left( \right)$
+$\left( \frac{P_{N2}}{P^{\circ}} \right)$
 
 soit, en développant et en faisant apparaître le pH,
 
@@ -1217,9 +1228,10 @@ $2(g) (aq) 2 6 (aq) 2 (\ell)$
 
 (b) Potentiel de Nernst. Avec $n = 12$ et $E^{\circ}(CO_{2}/C_{2}H_{6}O) = -0,33$ V :
 
-$\left(\bigl(_{\frac{P_{CO2}}{P^{\circ}}}\bigr)^{2} \bigl(_{\frac{[H^{+}]}{c^{\circ}}}\bigr)^{12}\right)$
-$E_{2} = -0,33 + \frac{0,06}{12} log\left(\left( \right)\right)$
-$\frac{[C_{2}H_{6}O]}{c^{\circ}}$
+$\left(\bigl( \bigr)^{2} \bigl( \bigr)^{12}\right)$
+$\frac{P_{CO2}}{P^{\circ}} \frac{[H^{+}]}{c^{\circ}}$
+$E_{2} = -0,33 + \frac{0,06}{12} log\left( \right)$
+$\left( \frac{[C_{2}H_{6}O]}{c^{\circ}} \right)$
 
 soit, en développant,
 
@@ -1241,7 +1253,8 @@ organique polluante.
 
 **Stratégie.** On combine les deux demi-équations des Q24 et Q25 en éliminant les électrons, ce
 qui impose de multiplier chacune par le facteur adéquat (ici $6$ et $5$, pour un total de $60$ électrons
-échangés, plus petit multiple commun de $10$ et $12$). La constante d'éq $\bigl($ ui $l_{\circ}$ ibre $s_{\circ}$'o $\bigr)$ btient ensuite en
+échangés, plus petit multiple commun de $10$ et $12$). La constante d'équilibre s'obtient ensuite en
+$\bigl( \circ \circ\bigr)$
 écrivant l'égalité des potentiels à l'équilibre, soit la relation $log K^{\circ} = \frac{n E_{1} - E_{2}}{0,06}$.
 
 **Rédaction.** (a) Équation de la réaction. L'ion nitrate ( $E^{\circ} = 1,25$ V) est l'oxydant le plus fort,
@@ -1250,9 +1263,8 @@ est l'oxydation de l'éthanol par les nitrates (règle du gamma). On multiplie l
 réduction des nitrates (Q24, $10 e^{-}$) par $6$, celle d'oxydation de l'éthanol (Q25 inversée, $12 e^{-}$) par
 $5$ :
 
-$6 \times \bigl[ 2NO_{3}^{-}\bigl[ + 12H^{+} + 10e^{-} -\rightarrow N_{2} + 6H_{2}O \bigr]_{+} - \bigr]$
-
-$5 \times C_{2}H_{6}O + 3H_{2}O -\rightarrow 2CO_{2} + 12H + 12e$
+$6 \times \bigl[ 2NO_{3}^{-} + 12H^{+} + 10e^{-} -\rightarrow N_{2} + 6H_{2}O \bigr]$
+$5 \times \bigl[ C_{2}H_{6}O + 3H_{2}O -\rightarrow 2CO_{2} + 12H^{+} + 12e^{-} \bigr]$
 
 soit, en sommant et en simplifiant $60 e^{-}$, puis $60 H^{+}$ (il en reste $72 - 60 = 12$ à gauche) et $15 H_{2}O$
 (il en reste $36 - 15 = 21$ à droite) :
@@ -1266,7 +1278,8 @@ $0$ à droite. L'équation est équilibrée.
 solution sont égaux : $E_{1} = E_{2}$. En écrivant les deux relations de Nernst des Q24 et Q25 et en
 éliminant les concentrations au profit du quotient de réaction, on obtient la relation générale
 
-$log K_{2}^{\circ} = \frac{n E (NO_{3} /N_{2}) - E (CO_{2}/C_{2}H_{6}O)}{0,06}\bigl( \circ - \circ \bigr), n = 60$ électrons échangés$.$
+$\circ \bigl( \circ - \circ \bigr)$
+$log K_{2} = \frac{n E (NO_{3} /N_{2}) - E (CO_{2}/C_{2}H_{6}O)}{0,06}, n = 60$ électrons échangés$.$
 
 Application numérique :
 

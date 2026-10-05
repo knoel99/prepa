@@ -106,8 +106,9 @@ tenir compte des symétries ni des configurations inaccessibles, leur nombre est
 $N \leq 3^{25} = 847288609443 \approx 8,5 \cdot 10^{11}$
 
 Pour coder $N$ configurations par des entiers distincts sur $n$ bits, il faut $2^{n} \geq N$, c'est-à-dire $n \geq$
-$log_{2} N$, donc $\bigl\lceil \bigr\rceil$
-$n = \bigl\lceil log_{2}\bigl(3^{25}\bigr)\bigr\rceil = \lceil25 log_{2} 3\rceil = 25 \frac{ln3}{ln2} .$
+$log_{2} N$, donc
+$2_{5} \bigl\lceil \bigr\rceil$
+$n = \bigl\lceil log_{2}\bigl(3 \bigr)\bigr\rceil = \lceil25 log_{2} 3\rceil = 25 \frac{ln3}{ln2} .$
 
 Avec $log_{2} 3 \approx 1,585$, on obtient $25log_{2} 3 \approx 39,6$, donc
 
@@ -164,7 +165,8 @@ ses cases de réinsertion sont les extrémités de sa ligne, $(1,0)$ et $(1,4)$,
 et $(4,4)$, privées de $(1,4)$ :
 $(0,4), (1,0), (4,4)$
 
-Ccuobnecr $($ è $0$ t$,$ e $4$ m$)$ edn'tun: erecpalsaec;erreepnla $($ c $1$ e$,$ r $0)$ enpo $(4$ u$,$ s $4$ se$)$ lfaailtigrneme 1onvteerrslleas dcurobietse; $(2$ re$,$ p $4)$ la,c $($ e $3$ r$,4$ e$)$ n, $\left(04,,44\right)$.fait descendre $\square$ le
+Concrètement : replacer en $(1,0)$ pousse la ligne 1 vers la droite; replacer en $\left(0,4\right)$ fait descendre le
+cube $(0,4)$ d'une case; replacer en $(4,4)$ fait remonter les cubes $(2,4)$, $(3,4)$, $4,4$ . $\square$
 
 **Commentaire du correcteur.** Le piège est de citer $(1,4)$ — la case d'origine — que la règle
 interdit explicitement, ou d'ajouter des cases voisines comme $(0,3)$ ou $(2,4)$ : un cube ne se déplace
@@ -317,8 +319,9 @@ $d$ descendent d'une case pour boucher la case libérée, et la case $(0,2)$ re�
 parcourt $i = 4,3,2,1$ : le variant $V = i$ décroît de $4$ à $0$.
 
 **Commentaire du correcteur.** Le point de méthode est l'ordre de recopie : pour faire descendre
-uPdnuaerdccoéouclaroilnragneeendiclerfoatiausbstalenéacturpirereonpdpaelgahecraeau.ittAeltantemnbtaêimso,nedaovuanlscesuipraaurdcaocnuhsroiitrxou $i$ dteeenllaadébccroraloonincshsnaeen—:t l(e `j` c't `e` ee `u` ss `[` tt `i` ln`]`'eer $\leftarrow$ rpeeuu `j` r `e` tc `u` pl `[` aa `i` sss`-` i `1` êqt`]` ur)ee.
-
+une colonne il faut écrire de haut en bas, donc parcourir $i$ en décroissant ( `jeu[i]` $\leftarrow$ `jeu[i-1]`).
+Parcourir en croissant propagerait la même valeur dans toute la colonne — c'est l'erreur classique
+du décalage de tableau en place. Attention aussi au choix de la branche : le test ne peut pas être
 un simple `if i_n == 0`, car un cube prélevé en $(0,3)$ et replacé en $(0,0)$ vérifie lui aussi $i_{n} = 0$
 tout en effectuant un glissement de ligne ; c'est le couple (même colonne, ou même ligne) qui décide,
 d'où les tests `j_n == j_d` des lignes 2 et 7. Enfin, un variant doit être annoncé comme tel et les
@@ -544,8 +547,8 @@ return depl
 **Rédaction.** Sur le plateau de la figure 3, le joueur 1 (X) ne dispose que de trois cubes prélevables :
 $(0,3)$, $(2,0)$ et $(4,4)$ — toutes les autres cases de bord portent un O. Leurs réinsertions, par le lemme
 préliminaire :
-—— $\left(02,,30\right)$,, bboorrdd nnoonn ccooiinn :: $\left(00,,00\right)$,, $\left(02,,44\right)$ eett $\left(44,,30\right)$;;
-
+— $\left(0,3\right)$, bord non coin : $\left(0,0\right)$, $\left(0,4\right)$ et $\left(4,3\right)$;
+— $2,0$ , bord non coin : $0,0$ , $2,4$ et $4,0$ ;
 — $(4,4)$, coin : $(0,4)$ et $(4,0)$.
 La fonction renvoie donc la liste de $3 + 3 + 2 = 8$ mouvements
 

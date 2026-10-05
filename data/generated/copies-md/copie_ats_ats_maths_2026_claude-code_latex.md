@@ -101,9 +101,10 @@ une preuve.
 
 **Stratégie.** Parité de l'intégrande : le produit d'une fonction impaire par une fonction paire est
 impair, et l'intégrale d'une fonction impaire sur un segment symétrique est nulle.
-pcoanirt **R** ein, **é** u $g$ **d** $e_{n}$ **a** $($ p **c**$-$ a **t** r $t$ **io**$)$ m **n** $=$ o**.** rPc $f$ eo $($ au$-$ ur $t$ x$)nc$ e $o$ t $\in s$ b $(-\mathbb{N}$ o $r^{\ast}n$ n, $t$ é$)$ peo $=$ ssuor$-$ n $[$ s $f-(g\pi t^{n}),(\pi cto)]$, $s=(gntf)$ y $(t=$ e$)$ s $c$ t$-o$ i $s$ n $g(t_{n}n$ é $(t$ g $t\right)$ r.aC:blo $ge_{n}$ memteset $f$ imepsatiriem.pLaairefoentct $t$ io $\mapsto$ n $fco$ é $s$ t $($ a $n$ n $t$ t$)$
+**Rédaction.** Pour $n \in \mathbb{N}^{\ast}$, posons $g_{n}(t) = f(t)cos(nt\right)$. Comme $f$ est impaire et $t \mapsto cos(nt)$
+paire, $g_{n}(-t) = f(-t)cos(-nt) = -f(t)cos(nt) = -g_{n}(t$ : $g_{n}$ est impaire. La fonction $f$ étant
+continue par morceaux et bornée sur $[-\pi,\pi]$, $g_{n}$ y est intégrable et
 
-$n$
 $a_{n} = \frac{1}{\pi} \int_{-\pi}^{\pi} g_{n}(t)dt = 0.$
 
 Pour $n = 0$, le même argument appliqué à $f$ elle-même (impaire) donne $a_{0} = \frac{1}{2\pi} \int_{-\pi}^{\pi} f(t)dt = 0$.
@@ -128,7 +129,8 @@ ensemble négligeable près » pour ce calcul.
 **Rédaction (a).** Soit $n \geqslant 1$. Les fonctions $x \mapsto x$ et $x \mapsto -\frac{cos(nx)}{n}$ sont de classe $\mathcal{C}^{1}$ sur $[0,\pi]$,
 donc
 
-$\int_{0}^{\pi} xsin(nx)dx = \Bigl[-\frac{xcos(nx)}{n}\Bigr]_{0}^{\pi} + \frac{1}{n} \int_{0}^{\pi} cos(nx)dx = -\frac{\pi cos(n\pi)}{n} + \frac{1}{n}\Bigl[\frac{sin(nx)}{n}\Bigr]_{0}^{\pi}.$
+$\int_{0}^{\pi} xsin(nx)dx = -\frac{xcos(nx)}{n} 0 + \frac{1}{n} \int_{0}^{\pi} cos(nx)dx = -\frac{\pi cos(n\pi)}{n} + \frac{1}{n} \frac{sin(nx)}{n} 0.$
+$\Bigl[ \Bigr]^{\pi} \Bigl[ \Bigr]^{\pi}$
 
 Or $sin(n\pi) = sin(0) = 0$ et $cos(n\pi) = (-1)^{n}$, d'où
 
@@ -140,14 +142,17 @@ $\square$
 donc
 $b_{n} = \frac{1}{\pi} \int_{-\pi}^{\pi} f(t)sin(nt)dt = \frac{2}{\pi} \int_{0}^{\pi} f(t)sin(nt)dt = \frac{2}{\pi} \int_{0}^{\pi} \frac{\pi - t}{2} sin(nt)dt,$
 
-soit, en développant, $\bigl( \bigr)$
+soit, en développant,
 $b_{n} = \frac{1}{\pi} \pi \int_{0}^{\pi} sin(nt)dt - \int_{0}^{\pi} tsin(nt)dt .$
+$\bigl( \bigr)$
 
-D'une part $\int_{0}^{\pi} sin(nt)dt = \Bigl[-\frac{cos(nt)}{n}\Bigr]_{0}^{\pi} = \frac{1 - (-1)^{n}}{n}$, d'autre part la question (a) donne
+D'une part $\int_{0}^{\pi} sin(nt)dt = -\frac{cos(nt)}{n} 0 = \frac{1 - (-1)^{n}}{n}$, d'autre part la question (a) donne
+$\Bigl[ \Bigr]^{\pi}$
 
 $\int_{0}^{\pi} tsin(nt)dt = -\frac{\pi(-1)^{n}}{n}$. Donc
 
-$b_{n} = \frac{1}{\pi} \bigl(\pi \frac{1 - (-1)^{n}}{n} + \frac{\pi(-1)^{n}}{n}\bigr) = \frac{1}{n}\bigl(1 - (-1)^{n} + (-1)^{n}\bigr) = \frac{1}{n}.$
+$b_{n} = \frac{1}{\pi} \pi \frac{1 - (-1)^{n}}{n} + \frac{\pi(-1)^{n}}{n} = \frac{1}{n}\bigl(1 - (-1) + (-1) \bigr) = \frac{1}{n}.$
+$\bigl( \bigr) n n$
 
 $\forall n \geqslant 1, b_{n} = \frac{1}{n}$
 
@@ -201,27 +206,31 @@ de $0$ — ce que la partie B va précisément quantifier.
 
 **Question 5**
 
-rela **S** ti **t** o **r** n **a** $S$ **té** $($ **g** $t)$ **ie** $=$**.** $f$ (a $($) $t)$ Ddiescluatqeruessetlioonn l4aapuapriotéintde $t =k \pi$ et$/2$ uetitliisnejrec $s$ t $i$ e $n$ r $\bigl(\frac{\pi}{2}$ (a $+$). $p\pi\bigr) = (-1)^{p}$. (b) Évaluer la
-
-**Rédaction (a).** Soit $k \in \mathbb{N}^{\ast}$. $\ast \bigl( \bigr)$
-— Si $k$ est pair, $k = 2p$ avec $p \in \mathbb{N}$ , alors $sin \frac{k\pi}{2} = sin(p\pi) = 0$. $\bigl( \bigr) \bigl( \bigr)$
-— Si $k$ est impair, $k = 2p + 1$ avec $p \in \mathbb{N}$, alors $\frac{k\pi}{2} = \frac{\pi}{2} + p\pi$, d'où $sin \frac{k\pi}{2} = sin \frac{\pi}{2} cos(p\pi) +$
+**Stratégie.** (a) Discuter selon la parité de $k$ et utiliser $sin\bigl(\frac{\pi}{2} + p\pi\bigr) = (-1)^{p}$. (b) Évaluer la
+relation $S(t) = f(t)$ de la question 4 au point $t = \pi/2$ et injecter (a).
+**Rédaction (a).** Soit $k \in \mathbb{N}^{\ast}$.
+— Si $k$ est pair, $k = 2p$ avec $p \in \mathbb{N}^{\ast}$, alors $sin\bigl(\frac{k\pi}{2}\bigr) = sin(p\pi) = 0$.
+— Si $k$ est impair, $k = 2p + 1$ avec $p \in \mathbb{N}$, alors $\frac{k\pi}{2} = \frac{\pi}{2} + p\pi$, d'où $sin\bigl(\frac{k\pi}{2}\bigr) = sin\bigl(\frac{\pi}{2}\bigr)cos(p\pi) +$
 $cos\bigl(\frac{\pi}{2}\bigr)sin(p\pi) = (-1)^{p}$. Or $p = \frac{k-1}{2}$, donc $sin\bigl(\frac{k\pi}{2}\bigr) = (-1)^{\frac{k-1}{2}}$.
 
-$sin\Bigl(_{\frac{k\pi}{2}}\Bigr) = \Bigl\{(-1)^{\frac{k-1}{2}}$ si $k$ est impair,
-
+$\Bigl\{ \frac{k-1}{2}$
+$\Bigl( \Bigr) (-1)$ si $k$ est impair,
+$sin \frac{k\pi}{2} =$
 $0$ si $k$ est pair.
 
 $\square$
 **Rédaction (b).** D'après les questions 2, 3 et 4, pour tout $t \in \mathbb{R}$, $S(t) = \sum_{k\geqslant1} \frac{sin(kt)}{k} = f(t)$. En
-$kt == 2\frac{\pi}{2}p$, $+$ qu $1$ i acponptarritbiuenetntà:$]0,\pi[$, $f\bigl(\frac{\pi}{2}\bigr) = \frac{\pi-}{2}^{\frac{\pi}{2}} = \frac{\pi}{4}$. Par ailleurs, d'après (a), seuls les indices impairs
+$t = \frac{\pi}{2}$, qui appartient à $]0,\pi[$, $f\bigl(\frac{\pi}{2}\bigr) = \frac{\pi-}{2}^{\frac{\pi}{2}} = \frac{\pi}{4}$. Par ailleurs, d'après (a), seuls les indices impairs
 
-$S\Bigl(\frac{\pi}{2}\Bigr) = \sum_{k=1}^{+\infty} \frac{1}{k} sin\Bigl(\frac{k\pi}{2}\Bigr) = \sum_{p=0}^{+\infty} \frac{(-1)^{p}}{2p + 1}.$
+$k = 2p + 1$ contribuent :
+$S \frac{\pi}{2} = \sum_{k=1}^{+\infty} \frac{1}{k} sin \frac{k\pi}{2} = \sum_{p=0}^{+\infty} \frac{(-1)^{p}}{2p + 1}.$
+$\Bigl( \Bigr) \Bigl( \Bigr)$
 
 (La série de gauche converge d'après la question 4, donc la série extraite obtenue en supprimant les
 termes nuls converge et a même somme.) On en déduit
 
-$S\Bigl(\frac{\pi}{2}\Bigr) = \frac{\pi}{4}$ et $\sum_{p=0}^{+\infty} \frac{(-1)^{p}}{2p + 1} = \frac{\pi}{4}$
+$S \frac{\pi}{2} = \frac{\pi}{4}$ et $\sum_{p=0}^{+\infty} \frac{(-1)^{p}}{2p + 1} = \frac{\pi}{4}$
+$\Bigl( \Bigr)$
 
 $\square$
 
@@ -251,7 +260,8 @@ $\frac{1}{2\pi} \int_{-\pi}^{\pi} f(t)^{2} dt = a_{0}^{2} + \frac{1}{2} \sum_{n=
 $f$ est bien continue par morceaux et bornée, donc l'identité s'applique.
 Membre de gauche. $f^{2}$ est paire, et $f(t)^{2} = \frac{(\pi-t)^{2}}{4}$ sur $]0,\pi[$ :
 
-$\frac{1}{2\pi} \int_{-\pi}^{\pi} f(t)^{2} dt = \frac{1}{\pi} \int_{0}^{\pi} \frac{(\pi - t)^{2}}{4} dt = \frac{1}{4\pi}\Bigl[-\frac{(\pi - t)^{3}}{3}\Bigr]_{0}^{\pi} = \frac{1}{4\pi} \cdot \frac{\pi^{3}}{3} = \frac{\pi^{2}}{12}.$
+$\frac{1}{2\pi} \int_{-\pi}^{\pi} f(t) dt = \frac{1}{\pi} \int_{0}^{\pi} \frac{(\pi - t)^{2}}{4} dt = \frac{1}{4\pi} -\frac{(\pi - t)^{3}}{3} 0 = \frac{1}{4\pi} \cdot \frac{\pi^{3}}{3} = \frac{\pi^{2}}{12}.$
+$2 \Bigl[ \Bigr]^{\pi}$
 
 Membre de droite. $a_{0} = 0$, $a_{n} = 0$ et $b_{n} = \frac{1}{n}$, donc il vaut $\frac{1}{2} \sum_{n\geqslant1} \frac{1}{n^{2}}$. L'égalité donne $\frac{1}{2} \sum_{n\geqslant1} \frac{1}{n^{2}} =$
 $\frac{\pi^{2}}{12}$, c'est-à-dire
@@ -279,8 +289,8 @@ doit porter sur la valeur absolue de l'écart à $\pi^{2}/6$.
 $f(3) = \frac{1}{1} + \frac{1}{4} + \frac{1}{9} = \frac{36 + 9 + 4}{36} =\Rightarrow f(3) = \frac{49}{36}$
 
 $\square$
-**Rédaction (** $b_{2}$**).** On cherche le plus petit $n$ tel que $\vert\sum_{k=1}^{n} \frac{1}{k^{2}}-\frac{\pi^{2}}{6}\vert \leqslant \epsilon$. La somme étant croissante
-et majorée par $\pi /6$, l'écart $\frac{\pi^{2}}{6} - S_{n}$ est positif et décroissant vers $0$ : la boucle termine.
+**Rédaction (b).** On cherche le plus petit $n$ tel que $\vert\sum_{k=1}^{n} \frac{1}{k^{2}}-\frac{\pi^{2}}{6}\vert \leqslant \epsilon$. La somme étant croissante
+et majorée par $\pi^{2}/6$, l'écart $\frac{\pi^{2}}{6} - S_{n}$ est positif et décroissant vers $0$ : la boucle termine.
 
 `from math import pi`
 
@@ -314,8 +324,8 @@ $\square$
 
 **Commentaire du correcteur.** Trois exigences discriminantes. (i) La boucle doit être une boucle
 **non bornée** (« tant que »), pas une boucle « pour » : le nombre d'itérations est inconnu a priori.
-o(ini)sL'aerrtêetset dd'èasrrqêuted $\leqslant$ oit $\epsilon$ êt—re ilnav **n** er **é** s **g** e **a** r **ti** l **o**' **n** inédgualcitréitèorue udteimlisaenrd $<$ é :aounlcieountdineu $\leqslant$ e tdanéctaqleuele $\vert S$ ré$-$ sucltibatle $\vert$ d $>$'un $\epsilon$ e,
-
+(ii) Le test d'arrêt doit être la **négation** du critère demandé : on continue tant que $\vert S -$ cible $\vert > \epsilon$,
+on s'arrête dès que $\leqslant \epsilon$ — inverser l'inégalité ou utiliser $<$ au lieu de $\leqslant$ décale le résultat d'une
 unité sur les cas limites. (iii) Il faut incrémenter $n$ **avant** d'ajouter $1/n^{2}$, sans quoi on renvoie $n - 1$.
 Deux remarques de fond qu'une bonne copie ajoute : d'une part, le reste vaut $\sum_{k>n} \frac{1}{k^{2}} \sim \frac{1}{n}$, donc
 l'algorithme effectue de l'ordre de $1/\epsilon$ itérations — il est irréaliste pour $\epsilon = 10^{-9}$ ; d'autre part,
@@ -324,8 +334,8 @@ Signaler cette limite est valorisé; l'ignorer n'est pas sanctionné, mais l'inv
 du reste le serait.
 ## Exercice 1 — Partie B : extremums de $S_{n}$
 
-pRaarptpieelAon, s les notations : $2\pi\mathbb{Z} = \{2\pi k \vert k \in \mathbb{Z}\}$, $n\mathbb{Z} = \{nk \vert k \in \mathbb{Z}\}$, $\mathbb{R} \backslash 2\pi\mathbb{Z}$, $\mathbb{Z} \backslash n\mathbb{Z}$. D'après la
-
+Rappelons les notations : $2\pi\mathbb{Z} = \{2\pi k \vert k \in \mathbb{Z}\}$, $n\mathbb{Z} = \{nk \vert k \in \mathbb{Z}\}$, $\mathbb{R} \backslash 2\pi\mathbb{Z}$, $\mathbb{Z} \backslash n\mathbb{Z}$. D'après la
+partie A,
 $S_{n}(t) = \sum_{k=1}^{n} \frac{sin(kt)}{k}.$
 
 **Question 8**
@@ -355,7 +365,8 @@ le quotient de sinus est réel.
 **Rédaction (a).** Pour tout $k$, $e^{ikt} = cos(kt) + isin(kt)$, donc $Re(e^{ikt}) = cos(kt)$. L'application
 $Re : \mathbb{C} \rightarrow \mathbb{R}$ est $\mathbb{R}$-linéaire, donc elle commute aux sommes finies :
 
-$\sum_{k=1}^{n}cos(kt) = \sum_{k=1}^{n}Re\bigl(e^{ikt}\bigr) = Re\Bigl(\sum_{k=1}^{ikt}^{n}e \Bigr).$
+$n$
+$\sum_{k=1}^{n}cos(kt) = \sum_{k=1}^{n}Re\bigl(e^{ikt}\bigr) = Re\Bigl(\sum_{k=1}^{ikt}e \Bigr).$
 
 $\square$
 **Rédaction (b).** Soit $t \in \mathbb{R} \backslash 2\pi\mathbb{Z}$. Alors $e^{it} /= 1$ et la somme géométrique de premier terme $e^{it}$,
@@ -364,7 +375,8 @@ $\sum_{k=1}^{ikt}e = e^{it} \frac{1 - e^{int}}{1 - e^{it}}.$
 
 Factorisons numérateur et dénominateur par l'exponentielle de l'arc moitié :
 
-$1 - e^{int} = e^{i\frac{nt}{2}}\Bigl(e^{-i\frac{nt}{2}} - e^{i\frac{nt}{2}}\Bigr) = -2ie^{i\frac{nt}{2}} sin\Bigl(\frac{nt}{2}\Bigr), 1 - e^{it} = -2ie^{i}2^{t} sin\Bigl(\frac{t}{2}\Bigr).$
+$1 - e = e e - e = -2ie sin \frac{nt}{2} , 1 - e = -2ie sin \frac{t}{2} .$
+$i_{nt} i_{\frac{nt}{2}}\Bigl( -_{i\frac{nt}{2}} i_{\frac{nt}{2}}\Bigr) i_{\frac{nt}{2}} \Bigl( \Bigr) i_{t} i_{2}t \Bigl( \Bigr)$
 
 Comme $t \in/ 2\pi\mathbb{Z}$, $\frac{t}{2} \in/ \pi\mathbb{Z}$ donc $sin\bigl(\frac{t}{2}\bigr) /= 0$ et la division est licite :
 
@@ -375,7 +387,10 @@ $\frac{t}{2} \frac{t}{2}$
 
 En prenant la partie réelle et en utilisant (a),
 
-$\forall t \in \mathbb{R} \backslash 2\pi\mathbb{Z}, \sum_{k=1}^{n}cos(kt) = Re\Bigl(e^{i\frac{(n+1)t}{2}} \frac{sin\bigl( \bigr)}{sin\bigl( \bigr)}_{\frac{t}{2}}^{\frac{nt}{2}}\Bigr).$
+$\forall t \in \mathbb{R} \backslash 2\pi\mathbb{Z}, \sum_{k=1}^{n}cos(kt) = Re e \frac{sin\bigl( \bigr)}{sin\bigl( \bigr)} .$
+$\Bigl( \Bigr)$
+$i_{\frac{(n+1)t}{2}} \frac{nt}{2}$
+$\frac{t}{2}$
 
 $\square$
 **Rédaction (c).** Le facteur $\rho = \frac{sin nt/2}{sin t/2}^{\left( \right)}$ est un nombre réel, donc $Re\bigl(\rho e^{i\frac{(n+1)t}{2}}\bigr) =$
@@ -404,19 +419,23 @@ application à $S_{n}^{\prime}$ en n'oubliant pas d'examiner à part les points 
 9 ne vaut pas.
 **Rédaction (a).** Pour $t \in \mathbb{R}$,
 
-$sin\Bigl(\frac{nt}{2}\Bigr) = 0 \Leftarrow\Rightarrow \frac{nt}{2} \in \pi\mathbb{Z} \Leftarrow\Rightarrow \exists m \in \mathbb{Z}, \frac{nt}{2} = m\pi \Leftarrow\Rightarrow \exists m \in \mathbb{Z}, t = \frac{2m\pi}{n}.$
+$sin \frac{nt}{2} = 0 \Leftarrow\Rightarrow \frac{nt}{2} \in \pi\mathbb{Z} \Leftarrow\Rightarrow \exists m \in \mathbb{Z}, \frac{nt}{2} = m\pi \Leftarrow\Rightarrow \exists m \in \mathbb{Z}, t = \frac{2m\pi}{n}.$
+$\Bigl( \Bigr)$
 
-$sin\Bigl(\frac{nt}{2}\Bigr) = 0 \Leftarrow\Rightarrow t \in \Bigl\{\frac{2m\pi}{n} \vert m \in \mathbb{Z}\Bigr\}$
+$sin \frac{nt}{2} = 0 \Leftarrow\Rightarrow t \in \frac{2m\pi}{n} \vert m \in \mathbb{Z}$
+$\Bigl( \Bigr) \Bigl\{ \Bigr\}$
 
 $\square$
 
 **Rédaction (b).** De même,
 
-$cos\Bigl(\frac{(n + 1)t}{2}\Bigr) = 0 \Leftarrow\Rightarrow \frac{(n + 1)t}{2} \in \frac{\pi}{2} + \pi\mathbb{Z} \Leftarrow\Rightarrow \exists m \in \mathbb{Z}, \frac{(n + 1)t}{2} = \frac{\pi}{2} + m\pi = \frac{\pi(2m + 1)}{2},$
+$cos \frac{(n + 1)t}{2} = 0 \Leftarrow\Rightarrow \frac{(n + 1)t}{2} \in \frac{\pi}{2} + \pi\mathbb{Z} \Leftarrow\Rightarrow \exists m \in \mathbb{Z}, \frac{(n + 1)t}{2} = \frac{\pi}{2} + m\pi = \frac{\pi(2m + 1)}{2},$
+$\Bigl( \Bigr)$
 
 soit $t = \frac{\pi(2m+1)}{n+1}$ (division licite car $n + 1 \geqslant 2 /= 0$).
 
-$cos\Bigl(\frac{(n + 1)t}{2}\Bigr) = 0 \Leftarrow\Rightarrow t \in \Bigl\{\frac{\pi(2m + 1)}{n + 1} \vert m \in \mathbb{Z}\Bigr\}$
+$cos \frac{(n + 1)t}{2} = 0 \Leftarrow\Rightarrow t \in \frac{\pi(2m + 1)}{n + 1} \vert m \in \mathbb{Z}$
+$\Bigl( \Bigr) \Bigl\{ \Bigr\}$
 
 $\square$
 **Rédaction (c). Cas** $t \in 2\pi\mathbb{Z}$**.** Si $t = 2k\pi$ alors $cos(jt) = cos(2jk\pi) = 1$ pour tout $j$, donc
@@ -424,13 +443,15 @@ $S_{n}^{\prime}(t) = \sum_{k=1}^{n} 1 = n > 0$ : **aucun** point de $2\pi\mathbb
 
 $\prime \frac{(n+1)t}{2} \frac{nt}{2}$
 **Cas** $t \in/ 2\pi\mathbb{Z}$**.** La question 9(c) donne $S_{n}(t) = \frac{cos( )sin( )}{sin(^{t} )}$, dont le dénominateur est non nul.
-D $0$ oonuc $sSin_{n}^{\prime}\left(_{\frac{nt}{2}}t)\bigr)==00$ s.i Ieltfsaeuutleemnseunittesirleetniruemr déreacteesurdeesutxneunl,secm' $e^{2}$ bstl-eàs-dleisrep,o $\mathbb{R}$ inéttsadnet i $2$ n $\pi$ tè $\mathbb{Z}$ gr:e, si $cos\bigl(\frac{(n+1)t}{2}\bigr) =$
-
+$2$
+Donc $S_{n}^{\prime}\left(t) = 0$ si et seulement si le numérateur est nul, c'est-à-dire, $\mathbb{R}$ étant intègre, si $cos\bigl(\frac{(n+1)t}{2}\bigr) =$
+$0$ ou $sin \frac{nt}{2}\bigr) = 0$. Il faut ensuite retirer de ces deux ensembles les points de $2\pi\mathbb{Z}$ :
 — $\frac{2m\pi}{n} \in 2\pi\mathbb{Z} \Leftarrow\Rightarrow \frac{m}{n} \in \mathbb{Z} \Leftarrow\Rightarrow m \in n\mathbb{Z}$. On doit donc restreindre $m$ à $\mathbb{Z} \backslash n\mathbb{Z}$.
 — $\frac{\pi(2m+1)}{n+1} \in 2\pi\mathbb{Z}$ imposerait $2m + 1 = 2j(n + 1)$ pour un $j \in \mathbb{Z}$, égalité impossible car le membre
 de gauche est impair et celui de droite pair. Aucun point n'est à retirer.
 
-$\{t \in \mathbb{R} \vert S_{n}^{\prime}(t) = 0\} = \Bigl\{\frac{2m\pi}{n} \vert m \in \mathbb{Z} \backslash n\mathbb{Z}\Bigr\} \cup \Bigl\{\frac{\pi(2m + 1)}{n + 1} \vert m \in \mathbb{Z}\Bigr\}$
+$\{t \in \mathbb{R} \vert S_{n}(t) = 0\} = \frac{2m\pi}{n} \vert m \in \mathbb{Z} \backslash n\mathbb{Z} \cup \frac{\pi(2m + 1)}{n + 1} \vert m \in \mathbb{Z}$
+$\prime \Bigl\{ \Bigr\} \Bigl\{ \Bigr\}$
 
 $\square$
 
@@ -486,7 +507,8 @@ convergence.
 Ces six valeurs sont deux à deux distinctes (les premières ont un dénominateur $3$ au sens de la
 fraction irréductible en facteur de $\pi$, les secondes un dénominateur $4$), donc
 
-$\{t \in [0,2\pi[ \vert S_{3}^{\prime}(t) = 0\} = \Bigl\{\frac{2\pi}{3}, \frac{4\pi}{3}, \frac{\pi}{4}, \frac{3\pi}{4}, \frac{5\pi}{4}, \frac{7\pi}{4}\Bigr\}$
+$\{t \in [0,2\pi[ \vert S_{3}(t) = 0\} = \frac{2\pi}{3}, \frac{4\pi}{3}, \frac{\pi}{4}, \frac{3\pi}{4}, \frac{5\pi}{4}, \frac{7\pi}{4}$
+$\prime \Bigl\{ \Bigr\}$
 
 $\square$
 
@@ -504,7 +526,9 @@ elle sert de garde-fou et signale immédiatement une erreur de bornes. Un candid
 ou cinq points saurait qu'il faut revenir en arrière. Deux réflexes de vérification sans calculatrice :
 (i) les points $t_{2,m}$ sont symétriques par rapport à $\pi$ (car $\frac{\pi}{4} + \frac{7\pi}{4} = 2\pi$), de même que les $t_{1,m}$
 ( $\frac{2\pi}{3} + \frac{4\pi}{3} = 2\pi$) — cette symétrie provient de l'imparité de $f$ et donc de $S_{n}$ ; (ii) le plus petit point
-ccl'reeilntuijiqeuuoeùd,es $te^{2}l^{,}a^{0}$ p $=$ rpoad $r^{\frac{\pi}{n+1}}$ tuiiet,Blte.enddépvaesrssem $0$ eqnutandde $n$ Gi $\rightarrow$ bb $+$ s. $\infty$ Un:ec'ceosptieexqauctielme ernetmla'arbqusceismseodnutreprqeum'eiellremaacxoimmupmris,
+critique, $t_{2,0} = \frac{\pi}{n+1}$, tend vers $0$ quand $n \rightarrow +\infty$ : c'est exactement l'abscisse du premier maximum,
+celui où se produit le dépassement de Gibbs. Une copie qui le remarque montre qu'elle a compris
+l'enjeu de la partie B.
 
 **Question 13**
 
@@ -512,11 +536,13 @@ ccl'reeilntuijiqeuuoeùd,es $te^{2}l^{,}a^{0}$ p $=$ rpoad $r^{\frac{\pi}{n+1}}$
 Dériver le quotient $N/D$ et utiliser $N(t) = 0$ au point critique.
 **Rédaction (a).** Posons $A = \frac{nt}{2}$ et $B = \frac{(n+1)t}{2}$. Alors
 
-$A + B = \frac{(2n + 1)t}{2} = \Bigl(n + \frac{1}{2}\Bigr)t, A - B = -\frac{t}{2},$
+$A + B = \frac{(2n + 1)t}{2} = n + \frac{1}{2} t, A - B = -\frac{t}{2},$
+$\Bigl( \Bigr)$
 
 et la formule $2cos(B)sin(A) = sin(A + B) + sin(A - B)$ donne
 
-$2cos\Bigl(\frac{(n + 1)t}{2}\Bigr)sin\Bigl(\frac{nt}{2}\Bigr) = sin\Bigl(\bigl(n + \frac{1}{2}\bigr)t\Bigr) + sin\Bigl(-\frac{t}{2}\Bigr) = sin\Bigl(\bigl(n + \frac{1}{2}\bigr)t\Bigr) - sin\Bigl(\frac{t}{2}\Bigr).$
+$2cos \frac{(n + 1)t}{2} sin \frac{nt}{2} = sin n + \frac{1}{2} t + sin -\frac{t}{2} = sin n + \frac{1}{2} t - sin \frac{t}{2} .$
+$\Bigl( \Bigr) \Bigl( \Bigr) \Bigl(\bigl( \bigr) \Bigr) \Bigl( \Bigr) \Bigl(\bigl( \bigr) \Bigr) \Bigl( \Bigr)$
 
 En divisant la relation de la question 9(c) — dont le numérateur est $cos(B)sin(A)$ — on obtient,
 pour $t \in \mathbb{R} \backslash 2\pi\mathbb{Z}$,
@@ -524,13 +550,14 @@ $\prime \frac{1}{2} \frac{t}{2}$
 $S_{n}(t) = \frac{sin\bigl((n + )t\bigr) - sin\bigl( \bigr)}{2sin\bigl( \bigr)} = \frac{N(t)}{D(t)}$
 $\frac{t}{2}$
 
-avec $N(t) = sin\bigl((n + \frac{1}{2})t\bigr) - sin\bigl(\frac{t}{2}\bigr)$ et $D(t) = 2sin\bigl(\frac{t}{2}\bigr)$. $\infty \square$
-**Rédaction (b).** Les fonctions $N$ et $D$ sont de classe $\mathcal{C}$ sur $\mathbb{R}$, et $D$ ne s'annule pas sur $\mathbb{R}\backslash2\pi\mathbb{Z}$.
+avec $N(t) = sin\bigl((n + \frac{1}{2})t\bigr) - sin\bigl(\frac{t}{2}\bigr)$ et $D(t) = 2sin\bigl(\frac{t}{2}\bigr)$. $\square$
+**Rédaction (b).** Les fonctions $N$ et $D$ sont de classe $\mathcal{C}^{\infty}$ sur $\mathbb{R}$, et $D$ ne s'annule pas sur $\mathbb{R}\backslash2\pi\mathbb{Z}$.
 Sur cet ouvert, la formule de dérivation d'un quotient donne
 
 $S_{n}^{\prime\prime}(t) = \frac{N^{\prime}(t)D(t) - N(t)D^{\prime}(t)}{D(t)^{2}}.$
 
-SLie $t$ seecstonudntpeorminet cdruitniquumeédreat $Se_{n}$ uradveiscp $t$ ar $\in/$ aî $2$ t $\pi$: $\mathbb{Z}$, alors $S_{n}^{\prime}(t) = \frac{N t}{D t}^{\left( \right)} = 0$, donc $N(t) = 0$ (car $D(t) /= 0$).
+Si $t$ est un point critique de $S_{n}$ avec $t \in/ 2\pi\mathbb{Z}$, alors $S_{n}^{\prime}(t) = \frac{N t}{D t}^{\left( \right)} = 0$, donc $N(t) = 0$ (car $D(t) /= 0$).
+Le second terme du numérateur disparaît :
 
 $S_{n}^{\prime\prime}(t) = \frac{N^{\prime}(t)D(t)}{D(t)^{2}} = \frac{N^{\prime}(t)}{D(t)}$
 
@@ -540,8 +567,9 @@ $\square$
 et $B$ n'est pas symétrique : c'est $cos$ qui porte $B = \frac{(n+1)t}{2}$ et $sin$ qui porte $A = \frac{nt}{2}$. Les intervertir
 $\prime 1$
 donne $A + B$ inchangé mais $A - B = +\frac{t}{2}$, d'où $S_{n} = \frac{sin((n+_{2})t)+sin(t/2)}{2sin(t/2)}$ — faux, et immédiatement
-dlc'eéatsqetcuuticaeébvcleietnepturdaiesleqdudé'eorinvtoeourbtdteieeluanxdprfaaoriittsie $Su^{n}B^{\prime}$ n $($ e $t$:$)$ elxa $\rightarrow$ pdrée $+$ rs $\infty$ isvioéenensleo $t$ cuor $\rightarrow$ nddee. $0$ Leanelourpsnoiqnpuoteind $S$ t $e^{\prime n}$ cr $($ ri $0$ igt$)$ uiqe $=$ uuer $n$ nà.eLndaeéqppeuanesdstriqaoutneer(dbees)t $N$ els $a^{\prime}$ t,
-
+détectable puisqu'on obtiendrait $S_{n}^{\prime}(t) \rightarrow +\infty$ en $t \rightarrow 0$ alors que $S_{n}^{\prime}(0) = n$. La question (b) est
+l'astuce centrale de toute la partie B : la dérivée seconde en un point critique ne dépend que de $N^{\prime}$,
+ce qui évite de dériver deux fois une expression lourde. Le point de rigueur à ne pas rater est la
 justification $N(t) = 0$ : elle vient de $S_{n}^{\prime}(t) = 0$ et $D(t) /= 0$. Écrire directement $S_{n}^{\prime\prime} = N^{\prime}/D$ sans
 mentionner que $t$ est critique serait faux en général.
 
@@ -552,25 +580,31 @@ appliquer 13(b). Le signe se lit ensuite sur la position de $\frac{m\pi}{n}$ par
 
 **Rédaction (a).** On a
 
-$N^{\prime}(t) = \Bigl(n + \frac{1}{2}\Bigr)cos\Bigl(\bigl(n + \frac{1}{2}\bigr)t\Bigr) - \frac{1}{2} cos\Bigl(\frac{t}{2}\Bigr).$
+$N (t) = n + \frac{1}{2} cos n + \frac{1}{2} t - \frac{1}{2} cos \frac{t}{2} .$
+$\prime \Bigl( \Bigr) \Bigl(\bigl( \bigr) \Bigr) \Bigl( \Bigr)$
 
 Évaluons en $t_{1,m} = \frac{2m\pi}{n}$ avec $1 \leqslant m \leqslant n - 1$ :
 
-$\Bigl(n + \frac{1}{2}\Bigr)t_{1,m} = \Bigl(n + \frac{1}{2}\Bigr)\frac{2m\pi}{n} = 2m\pi + \frac{m\pi}{n}, \frac{t_{1,m}}{2} = \frac{m\pi}{n}.$
+$n + \frac{1}{2} t_{1,m} = n + \frac{1}{2} \frac{2m\pi}{n} = 2m\pi + \frac{m\pi}{n}, \frac{t_{1,m}}{2} = \frac{m\pi}{n}.$
+$\Bigl( \Bigr) \Bigl( \Bigr)$
 
 Par $2\pi$-périodicité du cosinus, $cos\bigl((n + \frac{1}{2})t_{1,m}\bigr) = cos\bigl(\frac{m\pi}{n}\bigr)$, donc
 
-$N^{\prime}(t_{1,m}) = \Bigl(n + \frac{1}{2}\Bigr)cos\Bigl(\frac{m\pi}{n}\Bigr) - \frac{1}{2} cos\Bigl(\frac{m\pi}{n}\Bigr) = ncos\Bigl(\frac{m\pi}{n}\Bigr).$
+$N (t_{1,m}) = n + \frac{1}{2} cos \frac{m\pi}{n} - \frac{1}{2} cos \frac{m\pi}{n} = ncos \frac{m\pi}{n} .$
+$\prime \Bigl( \Bigr) \Bigl( \Bigr) \Bigl( \Bigr) \Bigl( \Bigr)$
 
-Ppaarrteanilalenutrpsa $D$ s $($ à $t_{1}2_{,m}\pi\mathbb{Z})$ , $=$ la $2$ q $s$ u $in$ e $\bigl($ st $\frac{m\pi}{n}$ ion $\bigr)$,1n3(obn)nsu'alpcpalriq $\frac{m\pi}{n}$ ue : $\in]0,\pi[$. Comme $t_{1,m}$ est un point critique n'ap-
+Par ailleurs $D(t_{1,m}) = 2sin\bigl(\frac{m\pi}{n}\bigr)$, non nul car $\frac{m\pi}{n} \in]0,\pi[$. Comme $t_{1,m}$ est un point critique n'appartenant pas à $2\pi\mathbb{Z}$, la question 13(b) s'applique :
 
 $\prime_{\prime} \frac{m\pi}{n} \frac{m\pi}{n}$
 $S_{n}(t_{1,m}) = \frac{ncos\bigl( \bigr)}{2sin\bigl( \bigr)} = \frac{n}{2} \cdot \frac{cos\bigl( \bigr)}{sin\bigl( \bigr)}$
 $\frac{m\pi}{n} \frac{m\pi}{n}$
 
-est c **R** e **é** lu **d** i **a** d **c** e **ti** $c$ **o** $o$ **n** $s\bigl((_{\frac{m\pi}{n}}$ **b)** $\bigr)$**.**.POour,rs $1$ u $\leqslant$ r $]0m,\pi\leqslant[$, $n-1$, on a $0 < \frac{m\pi}{n} < \pi$, donc $sin\bigl(\frac{m\pi}{n}\bigr) > 0$ et le signe de $S_{n}^{\prime\prime}(t_{1,m}\square)$
+$\square$
+**Rédaction (b).** Pour $1 \leqslant m \leqslant n-1$, on a $0 < \frac{m\pi}{n} < \pi$, donc $sin\bigl(\frac{m\pi}{n}\bigr) > 0$ et le signe de $S_{n}^{\prime\prime}(t_{1,m})$
+est celui de $cos\bigl(\frac{m\pi}{n}\bigr)$. Or, sur $]0,\pi[$,
 
-$cos\Bigl(\frac{m\pi}{n}\Bigr) > 0 \Leftarrow\Rightarrow \frac{m\pi}{n} < \frac{\pi}{2} \Leftarrow\Rightarrow m < \frac{n}{2}, cos\Bigl(\frac{m\pi}{n}\Bigr) < 0 \Leftarrow\Rightarrow m > \frac{n}{2}.$
+$cos \frac{m\pi}{n} > 0 \Leftarrow\Rightarrow \frac{m\pi}{n} < \frac{\pi}{2} \Leftarrow\Rightarrow m < \frac{n}{2}, cos \frac{m\pi}{n} < 0 \Leftarrow\Rightarrow m > \frac{n}{2}.$
+$\Bigl( \Bigr) \Bigl( \Bigr)$
 
 $S_{n}^{\prime\prime}(t_{1,m}) > 0$ si $m < \frac{n}{2}, S_{n}^{\prime\prime}(t_{1,m}) < 0$ si $m > \frac{n}{2}.$
 
@@ -578,12 +612,16 @@ $\square$
 
 **Rédaction (c).** Soit $m /= \frac{n}{2}$. Le point $t_{1,m}$ vérifie $S_{n}^{\prime}(t_{1,m}) = 0$ et $S_{n}^{\prime\prime}(t_{1,m}) /= 0$; le critère de la
 dérivée seconde s'applique :
-—— ssii $mm <> \frac{n}{2 n}_{2}$,, $SSn_{\prime\prime n}^{\prime\prime}\left(tt_{1,m}^{1,m}\right) >< 00$ :: $tt_{1,m}^{1,m}$ eesstt uunn **mmianxiimmuummllooccaall** ddee $SS_{n}^{n}$;.
+— si $m < \frac{n}{2 n}$, $S_{n}^{\prime\prime}\left(t_{1,m}\right) > 0$ : $t_{1,m}$ est un **minimum local** de $S_{n}$ ;
+— si $m > 2$, $S_{n}^{\prime\prime} t_{1,m} < 0$ : $t_{1,m}$ est un **maximum local** de $S_{n}$.
 
 $t_{1,m}$ minimum local si $m < \frac{n}{2},$ maximum local si $m > \frac{n}{2}.$
 
-erellger **C** odue **o** pm **m** ear **m** nod **e** be **n** ti **t** de **a** en **i** t **r** v **e** $c$ o $o$ i **d** r $s$ **u** $\bigl(q_{\frac{(2n+1)m\pi}{n}}$ u **c** e **or** l **r** e **e** t **c** e **t** r $\bigr)$ **e** m **u** ee **r** t**.** $2$ rL $m$ esat $\pi$ seidmbilspoplqiafiurcéaa.îttDiopenaurx $\bigl(n$ ipè $+$ ém $r^{\frac{1}{2}}$ ieo $\bigr)$ p $d^{\frac{2m\pi}{n}}$ iociintté $=$.:Ul $2$ a $m$ ns $\pi$ coau $+$ n $s^{\frac{m\pi}{n}}$ tdriadcaettsitoqnluei $\bigl($ c $n$ œdé $+$ uvr $e_{\frac{1}{2}}$ tloe $\bigr)$ cp$-$ hpn $e_{\frac{1}{2}}$ iqs $=$ uane $\square n$ s:
+$\square$
 
+**Commentaire du correcteur.** La simplification $\bigl(n+\frac{1}{2}\bigr)\frac{2m\pi}{n} = 2m\pi+\frac{m\pi}{n}$ est le cœur technique :
+elle demande de voir que le terme $2m\pi$ disparaît par périodicité. Un candidat qui développe sans
+regrouper obtient $cos\bigl(\frac{(2n+1)m\pi}{n}\bigr)$ et reste bloqué. Deuxième point : la soustraction $\bigl(n + \frac{1}{2}\bigr) - \frac{1}{2} = n$
 n'est possible que parce que les **deux** cosinus ont le même argument $\frac{m\pi}{n}$ — c'est une coïncidence
 propre à la famille $t_{1,m}$, et elle ne se reproduira pas en question 15 (où apparaîtra un signe moins).
 Troisième point, souvent négligé : le critère de la dérivée seconde exige $S_{n}^{\prime\prime} /= 0$, d'où l'exclusion
@@ -594,37 +632,47 @@ conclusion : $S_{n}^{\prime\prime} > 0$ signifie convexité locale donc **minimu
 
 **Question 15**
 
-**m** ra **u** p **l** p **Sti** o **tp** r **rl** t **ea** à **tiém** l **g** a **piae** fa **i.r** mMdilêelem $\pi t$ e mmo.éicnasnuiqnuepeqtuit'eann1g4le,,mda'oisùlu'anrgsuigmneen$-$ t $\bigl($ q $n$ u $+$ i i $n^{\frac{1}{2}}$ v $\bigr)te^{2}r^{,}s^{m}$ e tsoeurtéedsulietsmcoondculluosi $2$ o $\pi$ nsàpuanr
-
-$1,m$
+**Stratégie.** Même mécanique qu'en 14, mais l'argument $\bigl(n + \frac{1}{2}\bigr)t_{2,m}$ se réduit modulo $2\pi$ à un
+**multiple impair** de $\pi$ moins un petit angle, d'où un signe $-$ qui inverse toutes les conclusions par
+rapport à la famille $t_{1,m}$.
 **Rédaction (a).** Posons $x_{m} = \frac{\pi 2m+1)}{2 n+1)}^{\left(}$, de sorte que $t_{2,m} = 2x_{m}$. Alors
 
-$\Bigl(n + \frac{1}{2}\Bigr)t_{2,m} = \frac{(2n + 1)}{2} \cdot \frac{\pi(2m + 1)}{n + 1} = \frac{\pi(2m + 1)(2n + 1)}{2(n + 1)}.$
+$n + \frac{1}{2} t_{2,m} = \frac{(2n + 1)}{2} \cdot \frac{\pi(2m + 1)}{n + 1} = \frac{\pi(2m + 1)(2n + 1)}{2(n + 1)}.$
+$\Bigl( \Bigr)$
 
-Or $\pi(2m + 1) - \frac{\pi(2m + 1)}{2(n + 1)} = \pi(2m + 1)\Bigl(1 - \frac{1}{2(n + 1)}\Bigr) = \pi(2m + 1) \cdot \frac{2n + 1}{2(n + 1)},$
+Or
+$\pi(2m + 1) - \frac{\pi(2m + 1)}{2(n + 1)} = \pi(2m + 1) 1 - \frac{1}{2(n + 1)} = \pi(2m + 1) \cdot \frac{2n + 1}{2(n + 1)},$
+$\Bigl( \Bigr)$
 
 qui est bien la même quantité. Donc
 
-$\Bigl(n + \frac{1}{2}\Bigr)t_{2,m} = \pi(2m + 1) - x_{m}.$
+$n + \frac{1}{2} t_{2,m} = \pi(2m + 1) - x_{m}.$
+$\Bigl( \Bigr)$
 
-Eutnilidsaénvetlo $co$ p $s$ p $($ a $\pi$ n $($ t $2mco+s(\pi1()2)m= +(-11\right)_{2}-_{m+}x_{m 1}=) =-1c$, $ossi(n\pi(\pi(2(m2m++11)\right))co=s(0x_{m}$: $) + sin(\pi(2m + 1))sin(x_{m})$ et en
+En développant $cos(\pi(2m + 1\right)- x_{m}) = cos(\pi(2m + 1)\right)cos(x_{m}) + sin(\pi(2m + 1))sin(x_{m})$ et en
+utilisant $cos(\pi(2m + 1)) = (-1 2^{m+1} = -1$, $sin(\pi(2m + 1 ) = 0$ :
 
-$\Bigl(n + \frac{1}{2}\Bigr)t_{2,m} = \pi(2m + 1) - \frac{\pi(2m + 1)}{2(n + 1)}$ et $cos\Bigl(\bigl(n + \frac{1}{2}\bigr)t_{2,m}\Bigr) = -cos\Bigl(\frac{\pi(2m + 1)}{2(n + 1)}\Bigr)$
+$n + \frac{1}{2} t_{2,m} = \pi(2m + 1) - \frac{\pi(2m + 1)}{2(n + 1)}$ et $cos n + \frac{1}{2} t_{2,m} = -cos \frac{\pi(2m + 1)}{2(n + 1)}$
+$\Bigl( \Bigr) \Bigl(\bigl( \bigr) \Bigr) \Bigl( \Bigr)$
 
-**Rédaction (b).** Avec $N^{\prime}(t) = \bigl(n + \frac{1}{2}\bigr)cos\bigl((n + \frac{1}{2})t\bigr) - \frac{1}{2} cos\bigl(\frac{t}{2}\bigr)$ et $\frac{t2,m}{2} = x_{m}$ : $\square$
+$\square$
+**Rédaction (b).** Avec $N^{\prime}(t) = \bigl(n + \frac{1}{2}\bigr)cos\bigl((n + \frac{1}{2})t\bigr) - \frac{1}{2} cos\bigl(\frac{t}{2}\bigr)$ et $\frac{t2,m}{2} = x_{m}$ :
 
-$N^{\prime}(t_{2,m}) = \Bigl(n + \frac{1}{2}\Bigr)\bigl(-cos(x_{m})\bigr) - \frac{1}{2} cos(x_{m}) = -\Bigl(n + \frac{1}{2} + \frac{1}{2}\Bigr)cos(x_{m}) = -(n + 1)cos(x_{m}).$
+$N (t_{2,m}) = n + \frac{1}{2} -cos(x_{m}) - \frac{1}{2} cos(x_{m}) = - n + \frac{1}{2} + \frac{1}{2} cos(x_{m}) = -(n + 1)cos(x_{m}).$
+$\prime \Bigl( \Bigr)\bigl( \bigr) \Bigl( \Bigr)$
 
-$N^{\prime}(t_{2,m}) = -(n + 1)cos\Bigl(\frac{\pi(2m + 1)}{2(n + 1)}\Bigr)$
+$N (t_{2,m}) = -(n + 1)cos \frac{\pi(2m + 1)}{2(n + 1)}$
+$\prime \Bigl( \Bigr)$
 
-$1\}$ d **R** on **éd** c **action (c).** On a $D(t_{2,m}) = 2sin\bigl(\frac{t2,m}{2}\bigr) = 2sin(x_{m})$. Pour $0 \leqslant m \leqslant n$, $2m+1 \in \{1,...,2n\square+$
-
+$\square$
+**Rédaction (c).** On a $D(t_{2,m}) = 2sin\bigl(\frac{t2,m}{2}\bigr) = 2sin(x_{m})$. Pour $0 \leqslant m \leqslant n$, $2m+1 \in \{1,...,2n+$
+$1\}$ donc
 $0 < x_{m} = \frac{\pi(2m + 1)}{2(n + 1)} \leqslant \frac{\pi(2n + 1)}{2(n + 1)} < \pi,$
 
 d'où $sin(x_{m}) > 0$ et $D(t_{2,m}) /= 0$; de plus $t_{2,m} \in/ 2\pi\mathbb{Z}$ (question 10(c)). La question 13(b) donne alors
 
-$\prime_{\prime} \bigl(_{\frac{\pi 2m+1)}{2 n+1)}}\left( \bigr)$
-$S_{n}(t_{2,m}) = \frac{-(n + 1)cos(x_{m})}{2sin(x_{m})} = -\frac{n + 1}{2} \cdot \frac{cos}{sin\bigl( \left( \bigr)}$
+$\bigl(_{\frac{\pi 2m+1)}{2 n+1)}}\left( \bigr)$
+$S_{n}^{\prime\prime}(t_{2,m}) = \frac{-(n + 1)cos(x_{m})}{2sin(x_{m})} = -\frac{n + 1}{2} \cdot \frac{cos}{sin\bigl( \left( \bigr)}$
 $\frac{\pi 2m+1)}{2 n+1)}$
 
 $\square$
@@ -641,7 +689,8 @@ $\square$
 
 **Rédaction (e).** Pour $m /= \frac{n}{2}$, $S_{n}^{\prime\prime}(t_{2,m}) /= 0$ et le critère de la dérivée seconde s'applique :
 
-—— ssii $mm <> \frac{n}{2 n}_{2}$ :: $SSn_{\prime\prime n}^{\prime\prime}\left(tt_{2,m}^{2,m}\right) <> 00$,, ddoonncc $tt_{2,m}^{2,m}$ eesstt uunn **mmainxiimmuummllooccaall**.;
+— si $m < \frac{n}{2 n}$ : $S_{n}^{\prime\prime}\left(t_{2,m}\right) < 0$, donc $t_{2,m}$ est un **maximum local**;
+— si $m > 2$ : $S_{n}^{\prime\prime} t_{2,m} > 0$, donc $t_{2,m}$ est un **minimum local**.
 
 $t_{2,m}$ maximum local si $m < \frac{n}{2},$ minimum local si $m > \frac{n}{2}.$
 
@@ -659,21 +708,23 @@ Les deux familles s'entrelacent donc : sur $]0,\pi[$, $S_{n}$ alterne maximum ( 
 $\frac{2\pi}{n}$), maximum ( $t_{2,1} = \frac{3\pi}{n+1}$), etc.
 
 **Commentaire du correcteur.** L'inversion de conclusion par rapport à la question 14 est le
-featitsemtarroqmupanets,yesttécm'easttiqauuesmsielnet.prLiencsiipganlerivsiqeunet d: eunlacsaenudleidaidtenptrietsésé $co$ r $s$ e $\bigl($ c $($ o $n$ pi $+$ e $l_{\frac{1}{2}}$ e$)$ s $t$ con $\bigr)$ cl $=$ usi$-$ on $c$ s $os$ d $($ e $x$ 14$)$
-$2,m m$
+fait marquant, et c'est aussi le principal risque : un candidat pressé recopie les conclusions de 14
+et se trompe systématiquement. Le signe vient de la seule identité $cos\bigl((n + \frac{1}{2})t_{2,m}\bigr) = -cos(x_{m})$
 de la sous-question (a); c'est pourquoi l'énoncé la fait démontrer d'abord. Deuxième subtilité :
 en (b), les deux termes s'ajoutent en valeur absolue ( $n + \frac{1}{2} + \frac{1}{2} = n + 1$) alors qu'en 14 ils se
 retranchaient ( $n + \frac{1}{2} - \frac{1}{2} = n$) — d'où $n + 1$ ici et $n$ là-bas, différence qu'une recopie mécanique
 manque. Troisième point : l'encadrement $0 < x_{m} < \pi$ doit être établi, pas supposé; c'est lui qui
 autorise à dire $sin(x_{m}) > 0$, et il repose sur les bornes $0 \leqslant m \leqslant n$ de la question 11. Une copie
-r $t$ ema $=$ rq $u_{\frac{\pi}{n+1}}$ abl,etceonndclvuetrssu $0$ rtla'nendtirselqauceem $S$ en $\bigl(t_{\frac{\pi}{n+1}}$ de $\bigr)$ s tdeenudx vfearmsil $\int_{0}^{\pi}$ le $s_{\frac{sinu}{u}}$ et o $d$ b $u$ se $\simeq$ rve $1,$ q $8$ u $52$ e,lsetrpicretemmieerntmsauxpiméruiemur,
-$2,0 n$
+remarquable conclut sur l'entrelacement des deux familles et observe que le premier maximum,
+$t_{2,0} = \frac{\pi}{n+1}$, tend vers $0$ tandis que $S_{n}\bigl(\frac{\pi}{n+1}\bigr)$ tend vers $\int_{0}^{\pi} \frac{sinu}{u} du \simeq 1,852$, strictement supérieur
 à $f(0^{+}) = \frac{\pi}{2} \simeq 1,571$ : c'est le phénomène de Gibbs, qui explique pourquoi la convergence de la
 question 4 ne peut pas être uniforme. Cette dernière remarque n'est pas exigible, mais elle donne
 son sens à toute la partie B.
 ## Exercice 2 — Partie A : réduction et puissances de $A$
 
-On considère $A = \left(\left(011 101 110\right)\right)$.
+$\left(0 1 1\right)$
+On considère $A = \left(1 0 1\right)$.
+$1 1 0$
 
 **Question 1**
 
@@ -681,8 +732,11 @@ On considère $A = \left(\left(011 101 110\right)\right)$.
 très symétrique de $A$. (b) Factoriser le polynôme obtenu en cherchant une racine évidente.
 **Rédaction (a).** On calcule, en développant selon la première ligne,
 
-$\chi_{A}(X) = det(A - XI_{3}) = \vert 11 -1X -1X\vert = -X \vert-1X -1X\vert - 1\vert11 -1X\vert + 1\vert11 -1X\vert.$
+$\chi_{A}(X) = det(A - XI_{3}) = \vert 1 -X 1 \vert = -X \vert \vert - 1\vert \vert + 1\vert \vert.$
 $-X 1 1$
+$-X 1 1 1 1 -X$
+$1 -X 1 -X 1 1$
+$1 1 -X$
 
 Les trois mineurs valent respectivement $X^{2} - 1$, $-X - 1$ et $1 + X$, d'où
 
@@ -742,9 +796,9 @@ $\left\{x + y + z = 0$
 C'est un hyperplan de $\mathbb{R}^{3}$ : une seule équation non triviale, donc $dimE_{-1} = 3 - 1 = 2$. Une base :
 en paramétrant $x = -y - z$,
 
-$X = \left(-yy- z\right) = y \left(-11\right) + z \left(-01\right).$
-
-$\left( z \right) \left( 0 \right) \left( 1 \right)$
+$\left(-y - z\right) \left(-1\right) \left(-1\right)$
+$X = \left( y \right) = y \left( 1 \right) + z \left( 0 \right).$
+$z 0 1$
 
 $E_{\lambda1} = E_{-1} = \{(x,y,z) \vert x + y + z = 0\} = Vect\bigl((-1,1,0)^{\top},(-1,0,1)^{\top}\bigr), dimE_{-1} = 2.$
 
@@ -755,7 +809,9 @@ propre égale la multiplicité dans $\chi_{A}$). Ici
 
 $dimE_{-1} + dimE_{2} = 2 + 1 = 3 = dim\mathbb{R}^{3}.$
 
-$A$ est diagonalisable $: A = PDP^{-1}$ avec $D = \left(\left(-001 -001 002\right)\right), P = \left(\left(-101 -011 111\right)\right).$
+$\left(-1 0 0\right) \left(-1 -1 1\right)$
+$A$ est diagonalisable $: A = PDP^{-1}$ avec $D = \left( 0 -1 0\right), P = \left( 1 0 1\right).$
+$0 0 2 0 1 1$
 
 $\square$
 
@@ -778,7 +834,9 @@ somme binomiale tronquée.
 **Rédaction (a).** Coefficient par coefficient : $B - I_{3}$ a pour coefficients diagonaux $1 - 1 = 0$ et
 pour coefficients hors diagonale $1 - 0 = 1$. C'est exactement $A$ :
 
-$A = B - I_{3}$ avec $B = \left(\left(111 111 111\right)\right).$
+$\left(1 1 1\right)$
+$A = B - I_{3}$ avec $B = \left(1 1 1\right).$
+$1 1 1$
 
 $\square$
 
@@ -789,17 +847,23 @@ $B \times (-I_{3}) = -B = (-I_{3}) \times B,$
 
 puisque $I_{3}$ commute avec toute matrice. Donc, pour $n \in \mathbb{N}$,
 
-$A^{n} = (B + (-I_{3}))^{n} = \sum_{k=0}^{n}\bigl(nk\bigr)B^{k}(-I_{3})^{n-k} = \sum_{k=0}^{n}\bigl(nk\bigr)(-1)^{n-k}B^{k},$
+$A = (B + (-I_{3})) = \sum_{k=0}^{n} B (-I_{3}) = \sum_{k=0}^{n} (-1) B ,$
+$n n \bigl(n\bigr) k n_{-k} \bigl(n\bigr) n_{-k} k$
+$k k$
 
 car $(-I_{3})^{n-k} = (-1)^{n-k}I_{3}$ et $MI_{3} = M$.
 
-$A^{n} = \sum_{k=0}^{n}\bigl(nk\bigr)(-1)^{n-k}B^{k}$
+$A = \sum_{k=0}^{n} (-1) B$
+$n \bigl(n\bigr) n_{-k} k$
+$k$
 
 $\square$
 
 **Rédaction (c).** Calcul direct : chaque coefficient de $B^{2}$ vaut $\sum_{j=1}^{3} 1 \times 1 = 3$, donc
 
-$B^{2} = \left(\left(333 333 333\right)\right) = 3B.$
+$\left(3 3 3\right)$
+$B^{2} = \left(3 3 3\right) = 3B.$
+$3 3 3$
 
 Montrons par récurrence sur $k \geqslant 1$ la propriété $\mathcal{P}(k) : B^{k} = 3^{k-1}B$. Initialisation : $B^{1} = 3^{0}B = B$.
 Hérédité : si $B^{k} = 3^{k-1}B$ alors $B^{k+1} = B^{k} \times B = 3^{k-1}B^{2} = 3^{k-1} \times 3B = 3^{k}B$. D'où
@@ -809,24 +873,35 @@ $B^{2} = 3B$ et $\forall k \in \mathbb{N}^{\ast}, B^{k} = 3^{k-1}B.$
 $\square$
 **Rédaction (d).** Soit $n \in \mathbb{N}^{\ast}$. On isole le terme $k = 0$ de la somme de (b), pour lequel $B^{0} = I_{3}$ :
 
-$A^{n} = \bigl(n0\bigr)(-1)^{n}I_{3} + \sum_{k=1}^{n}\bigl(nk\bigr)(-1)^{n-k}B^{k} = (-1)^{n}I_{3} + \sum_{k=1}^{n}\bigl(nk\bigr)(-1)^{n-k}3^{k-1}B,$
+$A = (-1) I_{3} + \sum_{k=1}^{n} (-1) B = (-1) I_{3} + \sum_{k=1}^{n} (-1) 3 B,$
+$n \bigl(n\bigr) n \bigl(n\bigr) n_{-k} k n \bigl(n\bigr) n_{-k} k_{-1}$
+$0 k k$
 
 en utilisant (c) pour $k \geqslant 1$. La matrice $B$ se factorise (les scalaires commutent) :
 
-$A^{n} = (-1)^{n}I_{3} + \Bigl(\sum_{k=1}^{n}\bigl(nk\bigr)3^{k-1}(-1)^{n-k}\Bigr)B$
+$A = (-1) I_{3} + \sum_{k=1}^{n} 3 (-1) B$
+$n n \Bigl( \bigl(n\bigr) k_{-1} n_{-k}\Bigr)$
+
+$k$
 
 $\square$
 **Rédaction (e).** Le binôme de Newton dans $\mathbb{R}$ donne
 
-$\sum_{k=0}^{n}\bigl(nk\bigr)3^{k}(-1)^{n-k} = (3 + (-1))^{n} = 2^{n}.$
+$\sum_{k=0}^{n} 3 (-1) = (3 + (-1)) = 2 .$
+$\bigl(n\bigr) k n_{-k} n n$
+$k$
 
 En retirant le terme $k = 0$, qui vaut $(-1)^{n}$ :
 
-$\sum_{k=1}^{n}\bigl(nk\bigr)3^{k}(-1)^{n-k} = 2^{n} - (-1)^{n}.$
+$\sum_{k=1}^{n} 3 (-1) = 2 - (-1) .$
+$\bigl(n\bigr) k n_{-k} n n$
+$k$
 
 Enfin $3^{k-1} = \frac{3^{k}}{3}$, d'où
 
-$\sum_{k=1}^{n}\bigl(nk\bigr)3^{k-1}(-1)^{n-k} = \frac{1}{3}\bigl(2^{n} - (-1)^{n}\bigr)$
+$\sum_{k=1}^{n} 3 (-1) = \frac{1}{3}\bigl(2 - (-1) \bigr)$
+$\bigl(n\bigr) k_{-1} n_{-k} n n$
+$k$
 
 $\square$
 **Rédaction (f).** En reportant (e) dans (d), pour $n \geqslant 1$ :
@@ -840,9 +915,11 @@ $a_{n} = (-1)^{n} + \frac{2^{n} - (-1)^{n}}{3} = \frac{3(-1)^{n} + 2^{n} - (-1)^
 Pour $n = 0$ ces formules donnent $a_{0} = \frac{1+2}{3} = 1$ et $b_{0} = \frac{1-1}{3} = 0$, c'est-à-dire $A^{0} = I_{3}$ : la formule est
 donc valable pour tout $n \in \mathbb{N}$.
 
-$\forall n \in \mathbb{N}, A^{n} = \left(\left(abb_{n}^{n} abb_{n}^{n} abb_{n}^{n}\right)\right), a_{n} = \frac{2^{n} + 2(-1)^{n}}{3}, b_{n} = \frac{2^{n} - (-1)^{n}}{3}.$
+$\left(a_{n} b_{n} b_{n}\right)$
+$\forall n \in \mathbb{N}, A^{n} = \left(b_{n} a_{n} b_{n}\right), a_{n} = \frac{2^{n} + 2(-1)^{n}}{3}, b_{n} = \frac{2^{n} - (-1)^{n}}{3}.$
 
-$n n n$
+$b_{n} b_{n} a_{n}$
+
 $\square$
 
 Vérification sur les premières valeurs :
@@ -872,8 +949,9 @@ $X_{n} = (u_{n},v_{n},w_{n})^{\top} \in \mathcal{M}_{3,1}(\mathbb{R})$.
 **Stratégie.** Traduire matriciellement le système : il suffit d'identifier la matrice des coefficients.
 **Rédaction.** Pour tout $n \in \mathbb{N}$,
 
-$AX = \left(01 10 11\right)\left(uv_{n}\right) = \left(01 \cdot\cdot uu_{n} ++ 10 \cdot\cdot vv_{n} ++ 11 \cdot\cdot ww_{n}\right) = \left(uv_{n} ++ww_{n}\right) = \left(uv_{n+1}\right) = X .$
-$n \left(1 1 0\right)\left(w_{n}^{n}\right) \left(1 \cdot u_{n}^{n} + 1 \cdot v_{n}^{n} + 0 \cdot w_{n}^{n}\right) \left(u_{n}^{n} + v_{n}^{n}\right) \left(w_{n+1}^{n+1}\right) n^{+1}$
+$\left(0 1 1\right)\left(u_{n}\right) \left(0 \cdot u_{n} + 1 \cdot v_{n} + 1 \cdot w_{n}\right) \left(v_{n} + w_{n}\right) \left(u_{n+1}\right)$
+$AX_{n} = \left(1 0 1\right)\left(v_{n}\right) = \left(1 \cdot u_{n} + 0 \cdot v_{n} + 1 \cdot w_{n}\right) = \left(u_{n} + w_{n}\right) = \left(v_{n+1}\right) = X_{n+1}.$
+$1 1 0 w_{n} 1 \cdot u_{n} + 1 \cdot v_{n} + 0 \cdot w_{n} u_{n} + v_{n} w_{n+1}$
 
 $\forall n \in \mathbb{N}, X_{n+1} = AX_{n}$
 
@@ -908,9 +986,10 @@ pratique mais formellement insuffisant.
 est vecteur propre de $A$ pour la valeur propre $2$. On donne les deux, la seconde servant de vérification.
 **Rédaction.** Voie 1 (formule de 3(f)). Avec $X_{0} = (1,1,1)^{\top}$,
 
-$X_{n} = A^{n}X_{0} = \left(\left(abb_{n}^{n} abb_{n}^{n} abb_{n}^{n}\right)\right)\left(\left(111\right)\right) = \left(\left(aaa_{n}^{n} +++ 222bbb_{n}^{n}\right)\right),$
+$\left(a_{n} b_{n} b_{n}\right)\left(1\right) \left(a_{n} + 2b_{n}\right)$
+$X_{n} = A^{n}X_{0} = \left(b_{n} a_{n} b_{n}\right)\left(1\right) = \left(a_{n} + 2b_{n}\right),$
+$b_{n} b_{n} a_{n} 1 a_{n} + 2b_{n}$
 
-$n n n n n$
 et
 $a_{n} + 2b_{n} = \frac{2^{n} + 2(-1)^{n}}{3} + 2 \cdot \frac{2^{n} - (-1)^{n}}{3} = \frac{2^{n} + 2(-1)^{n} + 2 \cdot 2^{n} - 2(-1)^{n}}{3} = \frac{3 \cdot 2^{n}}{3} = 2^{n}.$
 
@@ -919,8 +998,9 @@ propre associé à $\lambda_{2} = 2$. Par récurrence immédiate, $A^{n}X_{0} = 
 
 Les deux voies donnent le même résultat :
 
-$n \left(1\right) n$
-$X_{n} = 2 \left(11\right),$ donc $\forall n \in \mathbb{N}, u_{n} = v_{n} = w_{n} = 2 .$
+$\left(1\right)$
+$X_{n} = 2^{n} \left(1\right),$ donc $\forall n \in \mathbb{N}, u_{n} = v_{n} = w_{n} = 2^{n}.$
+$1$
 
 $\square$
 
@@ -945,8 +1025,8 @@ $\forall z \in \mathbb{C}, \vert f(z)\vert = \vert z\vert$
 
 Autrement dit, $f$ est une isométrie de $\mathbb{C}$ fixant $0$ : c'est la rotation de centre $O$ et d'angle $arg(\lambda)$. $\square$
 
-mcoérer **C**.ec **o** At **m** ejmo **m** uetn **e** etr **n** t **t** lo **a**'iu **i** n **r** tt **e** eler **d** prr **u** eéstt **c** ae **o** ti **r** do **r** en **e** l **c**'ge **t** éx **e** oe **u** mr **r** cé**.** ictUreinq:euleelsig(qnruoeetassuttiiffioonnts, dm4e,a7cis,en1lat2rpeerto $O$ 1p)3rinséot'enéstt $\vert z$ t $z$ p $o^{\prime}$ ua $\vert$ st $=$ eesx $\vert$ d $z$ ig $\vert$ e $\vert$ sé $z^{\prime}$ c $\vert$ iocdinosmiétqaêuisterneocrneiesonmdtee-
-
+**Commentaire du correcteur.** Une ligne suffit, mais la propriété $\vert zz^{\prime}\vert = \vert z\vert\vert z^{\prime}\vert$ doit être nommée. Ajouter l'interprétation géométrique (rotation de centre $O$) n'est pas exigé ici mais oriente
+correctement tout le reste de l'exercice : les questions 4, 7, 12 et 13 sont toutes des conséquences de
 cette seule identification.
 
 **Question 2**
@@ -970,8 +1050,8 @@ serait l'identité et tout $z$ conviendrait — le mentionner montre qu'on a lu 
 **Question 3**
 
 **Stratégie.** Écrire $z$ sous forme trigonométrique et multiplier les exponentielles.
-Alor **R** s **édaction.** Soit $z \in \mathbb{C}^{\ast}$, d'écriture trigonométrique $z = re^{i\varphi}$ avec $r = \vert z\vert > 0$ et $\varphi = arg(z)$.
-
+**Rédaction.** Soit $z \in \mathbb{C}^{\ast}$, d'écriture trigonométrique $z = re^{i\varphi}$ avec $r = \vert z\vert > 0$ et $\varphi = arg(z)$.
+Alors
 $f(z) = \lambda z = e^{i\theta} re^{i\varphi} = re^{i(\varphi+\theta)},$
 
 et comme $r > 0$ cette écriture est bien une forme trigonométrique de $f(z)$. Donc
@@ -990,9 +1070,8 @@ réponse correcte d'une réponse « exacte ».
 
 **Stratégie.** Décrire $D$ en forme trigonométrique, appliquer $f$ terme à terme et reconnaître une
 demi-droite.
-ou n **R** u **é** ls **d**, **a** s **c** oi **t** t **io** $D$ **n.** $=$ L $\{$ a $t$ d $\vert$ e $t$ m $\in$ i-d $\mathbb{R}$ roi $\}$ te $=D\{t=e_{i\cdot}\{_{0}z\vert \in t \geqslant\mathbb{C}0\vert\}I$. $m$ D $(z$ o$)$ nc $= 0, Re(z) \geqslant 0\}$ est l'ensemble des réels positifs
-
-$+$
+**Rédaction.** La demi-droite $D = \{z \in \mathbb{C} \vert Im(z) = 0, Re(z) \geqslant 0\}$ est l'ensemble des réels positifs
+ou nuls, soit $D = \{t \vert t \in \mathbb{R}_{+}\} = \{te^{i\cdot0} \vert t \geqslant 0\}$. Donc
 
 $f(D) = \{\lambda t \vert t \geqslant 0\} = \{te^{i\theta} \vert t \geqslant 0\}.$
 
@@ -1039,20 +1118,21 @@ $\forall n \in \mathbb{N}, \vert z_{n}\vert = \vert z_{0}\vert$
 
 $\square$
 
-créadtia **C** vcit **o** tié **m** ond **m** utom **e** u **n** ot **t** d **a** au **i** u **r** lse **e** s.iO **d** v **u** nal **c** pa **o** bo **r** ule **r** v **e** ae **c** itt **t** q **e** au **u** uis **r** sr**.** iéUuennticlshiesaueîlnlpeerotirlnaatvqtaueilechsdtnéioijqànuf1eaip:t $\vert$ a. $\lambda r^{n}$ r $\vert$ é $=$ cur $\vert\lambda$ re $\vert^{n}$ n,cceo(n $\vert z$ s $é_{n}q_{+}u_{1}$ e $\vert$ n $=$ ce $\vert f$ d $($ e $zl_{n}$ a$)\vert$ m $=$ ul $\vert$ t $zi_{n}$ p $\vert$ l)i-,
+**Commentaire du correcteur.** Un seul point technique : $\vert\lambda^{n}\vert = \vert\lambda\vert^{n}$, conséquence de la multiplicativité du module. On pouvait aussi enchaîner la question 1 par récurrence ( $\vert z_{n+1}\vert = \vert f(z_{n})\vert = \vert z_{n}\vert$),
+rédaction tout aussi valable et qui réutilise le travail déjà fait.
 
 **Question 7**
 
-$\vert z \vert$ **R** d' **é** a **d** p **a** rè **c** s **ti** l **o** a **n** q**.** uNesottioonns6 $M$. $D_{n}$ olnecp $M$ ointeds'taffià dxeist $za_{n}$ necte $O$ concesltuaindte'a $\vert$ ffi $z$ x $\vert$ ed $0$ e. $O$ Al:ors $OM_{n} = \vert z_{n} - 0\vert = \vert z_{n}\vert =$
-$0 n 0$
+**Rédaction.** Notons $M_{n}$ le point d'affixe $z_{n}$ et $O$ celui d'affixe $0$. Alors $OM_{n} = \vert z_{n} - 0\vert = \vert z_{n}\vert =$
+$\vert z_{0}\vert$ d'après la question 6. Donc $M_{n}$ est à distance constante $\vert z_{0}\vert$ de $O$ :
 
 $\forall n \in \mathbb{N}, M_{n} \in \mathcal{C}(O,\vert z_{0}\vert),$ cercle de centre $O$ et de rayon $\vert z_{0}\vert.$
 
 Ce cercle est bien non dégénéré puisque $z_{0} \in \mathbb{C}^{\ast}$ donc $\vert z_{0}\vert > 0$. $\square$
 
 **Commentaire du correcteur.** Question de traduction géométrique, valant surtout par la définition rappelée : le cercle de centre $\Omega$ et de rayon $r$ est l'ensemble des points $M$ tels que $\Omega M = r$,
-ecterlcaled»istaanucneseenntsr)e:dce'eusxt pl'ouinnitqsude'auffisaxgeesd $a$ e$,b$ l'hvyapuott $\vert$ h $b$ è$-$ se $az\vert$. $\in$ Ne $\mathbb{C}p_{\ast}$ adsaonusbcleietrteqquuee $\vert$ s $zt_{0}$ io $\vert$ n $>$. $0$ (donc que «
-$0$
+et la distance entre deux points d'affixes $a,b$ vaut $\vert b - a\vert$. Ne pas oublier que $\vert z_{0}\vert > 0$ (donc que «
+cercle » a un sens) : c'est l'unique usage de l'hypothèse $z_{0} \in \mathbb{C}^{\ast}$ dans cette question.
 
 **Question 8**
 
@@ -1107,9 +1187,8 @@ qu'il faut voir : les questions 8 et 9 établissent ensemble l'équivalence « $
 d'écrire la relation pour tout $n$. D'autre part, le passage de $\lambda^{p}z_{0} = z_{0}$ à $\lambda^{p} = 1$ exige explicitement
 $z_{0} /= 0$ — c'est exactement la parenthèse « (sauf si $z_{0} = 0$) » de l'énoncé, et l'ignorer rend la preuve
 fausse. Signalons enfin, sans que ce soit exigible, la conséquence forte de ce résultat : dans le cas
-icrerractlieondneerla,yloesn $z\vert z_{n} \vert$ so—ntcd'eesutxceà qdueiufxerdaistteirnmctisneertll''aelngsoermithbmlee $\{$ d $z_{n}$ e l $\vert$ a $n$ qu $\in$ es $\mathbb{N}$ ti $\}$ ones1t5e.n fait dense dans le
-
-$0$
+irrationnel, les $z_{n}$ sont deux à deux distincts et l'ensemble $\{z_{n} \vert n \in \mathbb{N}\}$ est en fait dense dans le
+cercle de rayon $\vert z_{0}\vert$ — c'est ce qui fera terminer l'algorithme de la question 15.
 ## Exercice 3 — Partie C : application numérique
 
 Ici $z_{0} = 1+i$, $N \in \mathbb{N}^{\ast}$, $\mathbb{U}_{N}$ désigne l'ensemble des racines $N$-ièmes de l'unité, $\lambda \in \mathbb{U}_{N}$, et $\mathcal{C}_{r}$ le cercle
@@ -1123,7 +1202,10 @@ $r_{0} =$
 $\sqrt{2} i_{\pi/4}$
 On peut préciser $z_{0} = e$ . $\square$
 
-Dquoens **C** ntie **o** or **m** na **m** 1u5 **e**.p **n** a **t** s **a** sa **ir** g **e** e l **d** a **u** fo **c** rm **or** e **re** tr **c** i **t** g **e** o **u** n **r** o**.** mLéterisqeuuel criosmqupelèteest $\surd d^{\frac{'é}{2}}ec^{i\pi}$ r $i^{/}r^{4}$ ee $\vert$ s $1$ t $+$ un $i\vert$ in $=$ ve $2$ stiesnseomuebnltiaunttilleaproaucrinlea.
+**Commentaire du correcteur.** Le seul risque est $\surd$ d crire $\vert1 + i\vert = 2$ en oubliant la racine.
+$\frac{'é}{2}_{i\pi/4}$
+Donner au passage la forme trigonométrique complète $e$ est un investissement utile pour la
+question 15.
 
 **Question 11**
 
@@ -1131,7 +1213,8 @@ Dquoens **C** ntie **o** or **m** na **m** 1u5 **e**.p **n** a **t** s **a** sa 
 $\rho^{N}e^{iN\alpha} = 1$ impose $\rho^{N} = 1$ donc $\rho = 1$, puis $N\alpha \in 2\pi\mathbb{Z}$, soit $\alpha = \frac{2k\pi}{N}$ avec $k \in \mathbb{Z}$; deux entiers $k$
 congrus modulo $N$ donnent le même $\lambda$. Donc
 
-$\lambda = e^{\frac{2ik\pi}{N}}$ pour un $k \in \{0,1,...,N - 1\}, \mathbb{U}_{N} = \Bigl\{e^{\frac{2ik\pi}{N}} \vert 0 \leqslant k \leqslant N - 1\Bigr\}, Card\mathbb{U}_{N} = N.$
+$\lambda = e$ pour un $k \in \{0,1,...,N - 1\}, \mathbb{U}_{N} = e \vert 0 \leqslant k \leqslant N - 1 , Card\mathbb{U}_{N} = N.$
+$\frac{2ik\pi}{N} \Bigl\{ \frac{2ik\pi}{N} \Bigr\}$
 
 En particulier $\theta = \frac{2k\pi}{N}$ et $\frac{\theta}{2\pi} = \frac{k}{N} \in \mathbb{Q}$. $\square$
 
@@ -1229,9 +1312,9 @@ repose sur la densité de l'orbite dans $\mathcal{C}_{r0}$, à justifier.
 **Rédaction.** Existence du plus petit $n$. Puisque $\frac{\theta}{2\pi} \in/ \mathbb{Q}$, les $z_{n}$ sont deux à deux distincts (si
 $z_{n} = z_{m}$ avec $n < m$, alors $\lambda^{m-n} = 1$ et $\frac{\theta}{2\pi} \in \mathbb{Q}$). Ils appartiennent tous au cercle $\mathcal{C}_{r0}$, qui est
 compact : par le principe des tiroirs appliqué à un découpage du cercle en arcs de longueur $< \epsilon$,
-d«peusuiasxsuatinencrdei»scesasuuc $n$ ccue $<$ nssiav $m$ recs vddéeeril $\lambda$ fi $o^{q}$ enngpturoe $\vert z$ u $g^{n}$ rre$-$ s $\epsilon$ se: $zn^{m}$ tto $\vert$ au $<$ ltor $z$ s $\epsilon$, $\in$ sudr $\mathcal{C}$ onlec ec $\vert$ se $\lambda$ t $r^{q}$ cal$-$ eppp $1$ ra $\vert$ orc $<$ hpéa $\epsilon$ sà$/$ d $r\epsilon^{0}$ e lpaovrnèegscupe $q$ aurr $=$ u $<$ n $m\epsilon z-$ et. $n$ nLe' $\geqslant$ enpse $1$ eu.mvLebnelest
-
-$r0 n$
+deux indices $n < m$ vérifient $\vert z_{n} - z_{m}\vert < \epsilon$, donc $\vert\lambda^{q} - 1\vert < \epsilon/r_{0}$ avec $q = m - n \geqslant 1$. Les
+puissances successives de $\lambda^{q}$ progressent alors sur le cercle par pas de longueur $< \epsilon$ et ne peuvent
+« sauter » aucun arc de longueur $\epsilon$ : tout $z \in \mathcal{C}_{r0}$ est approché à $\epsilon$ près par un $z_{n}$. L'ensemble
 $\{n \in \mathbb{N} \vert \vert z_{n} - z\vert < \epsilon\}$ est donc une partie non vide de $\mathbb{N}$ : elle admet un plus petit élément.
 
 Algorithme.
@@ -1273,9 +1356,9 @@ $\square$
 
 **Commentaire du correcteur.** Trois exigences de fond. (i) Il faut une boucle « tant que »,
 le nombre d'itérations étant inconnu; une boucle bornée serait hors sujet. (ii) La mise à jour doit
-êeléttgr,eèsrumermutoeltuniptt,liaacuactcfiiuvlmedu(e $z$ lse $\leftarrow$ ilteésr $\lambda$ ae $z$ tr)iroeenutsrns—odn'aoprnarospsneeduritp; aleernc $\lambda$ p $o^{n}$ rrraritegiceqarulceeu,nlaérveàencochdrmaesqaulfliesoattntoatunr $z$ ts:,r $\leftarrow$ elecam $r$ lcou $z$ dleu$/$ rl $\vert$ e $z\lambda d^{n}\vert$ e,cro $z$ e $û_{n}$ mtdeaércrqhiuveeer
-
-$n 0 n n$
+être multiplicative ( $z \leftarrow \lambda z$) et non passer par $\lambda^{n}$ recalculé à chaque tour : recalculer $\lambda^{n}$ coûte cher
+et, surtout, accumule les erreurs d'arrondi; en pratique, avec des flottants, le module de $z_{n}$ dérive
+légèrement au fil des itérations — on peut le corriger en renormalisant $z_{n} \leftarrow r_{0} z_{n}/\vert z_{n}\vert$, remarque
 qui distingue une très bonne copie. (iii) La terminaison doit être justifiée, et c'est le vrai contenu
 mathématique de la question : elle repose sur la densité de $\{z_{n}\}$ dans $\mathcal{C}_{r0}$, elle-même conséquence de
 l'irrationalité de $\frac{\theta}{2\pi}$ (questions 9 et 14). L'argument par tiroirs esquissé ci-dessus est le plus court
@@ -1298,13 +1381,15 @@ $(a_{n})_{n\in\mathbb{N}}\ast$ est strictement croissante
 $\square$
 **Rédaction (b).** Pour $n \geqslant 1$,
 
-$b_{n+1} - b_{n} = \{(a_{n+1} - a_{n}\})+\frac{1}{(n + 1)(n + 1)!} - \frac{1}{n \cdot n!} = \frac{1}{(n + 1)!}\Bigl(1 + \frac{1}{n + 1}\Bigr) - \frac{1}{n \cdot n!}.$
+$b_{n+1} - b_{n} = \{(a_{n+1} - a_{n}\})+\frac{1}{(n + 1)(n + 1)!} - \frac{1}{n \cdot n!} = \frac{1}{(n + 1)!} 1 + \frac{1}{n + 1} - \frac{1}{n \cdot n!}.$
+$\Bigl( \Bigr)$
 
 $=\frac{\}\{_{1}}{(n+1)!}$
 
 Comme $(n + 1)! = (n + 1)n!$, on met tout sur le dénominateur $n!$ :
 
-$b_{n+1} - b_{n} = \frac{1}{n!} \bigl(\frac{n + 2}{(n + 1)^{2}} - \frac{1}{n}\bigr) = \frac{1}{n!} \cdot \frac{n(n + 2) - (n + 1)^{2}}{n(n + 1)^{2}},$
+$b_{n+1} - b_{n} = \frac{1}{n!} \frac{n + 2}{(n + 1)^{2}} - \frac{1}{n} = \frac{1}{n!} \cdot \frac{n(n + 2) - (n + 1)^{2}}{n(n + 1)^{2}},$
+$\bigl( \bigr)$
 
 et $n(n + 2) - (n + 1)^{2} = n^{2} + 2n - n^{2} - 2n - 1 = -1$, d'où
 
@@ -1321,8 +1406,8 @@ tend vers $0$. Ici $(a_{n})$ croît, $(b_{n})$ décroît et
 
 $b_{n} - a_{n} = \frac{1}{n \cdot n!} -_{n}-_{\rightarrow}--_{+}-_{\infty}\rightarrow 0$
 
-car $n \cdot n! \rightarrow +\infty$. Donc $(a_{n})_{n\in\mathbb{N}}\ast$ et $(b_{n})_{n\in\mathbb{N}}\ast$ sont adjacentes.
-
+car $n \cdot n! \rightarrow +\infty$. Donc
+$(a_{n})_{n\in\mathbb{N}}\ast$ et $(b_{n})_{n\in\mathbb{N}}\ast$ sont adjacentes.
 $\square$
 
 **Rédaction (d).** Le théorème des suites adjacentes affirme que deux suites adjacentes convergent
@@ -1340,7 +1425,9 @@ voir $(n + 1)! = (n + 1)n!$ et mener la mise au même dénominateur jusqu'au bou
 $n(n + 2) - (n + 1)^{2} = -1$ est le petit miracle de l'exercice — s'il ne vaut pas $-1$, c'est qu'il y
 a une erreur. Piège fréquent : écrire $b_{n+1} = a_{n+1} + \frac{1}{n\cdot n!}$ en oubliant de remplacer $n$ par $n + 1$
 dans le terme correctif. Sur (c), il ne suffit pas que l'une croisse et l'autre décroisse : la condition
-Ed $b^{n}$ èns$-$ fimn $a$ a $l^{n}$'ien $\rightarrow$ ntcean $0$ daernesttmfiaennidttigsdpaege(nndse)ar,bdbleuie(ntseiqmnuopensn.leosndeexupxlicsiuteitmesenpteudvemenatncdoén,vseerrgaelravcelresf ddeeslalimpaitretisedCiff:élreenptoesse)r.
+$b_{n} - a_{n} \rightarrow 0$ est indispensable (sinon les deux suites peuvent converger vers des limites différentes).
+Enfin l'encadrement de (d), bien que non explicitement demandé, sera la clef de la partie C : le poser
+dès maintenant fait gagner du temps.
 
 **Question 2**
 
@@ -1353,7 +1440,8 @@ $e^{-1} \leqslant e^{-t} \leqslant e^{0} = 1,$ soit $\frac{1}{e} \leqslant e^{-t
 En multipliant par $t^{n} \geqslant 0$ (l'inégalité est préservée) : $\frac{t^{n}}{e} \leqslant t^{n}e^{-t} \leqslant t^{n}$ pour tout $t \in [0,1]$. Les trois
 fonctions étant continues sur $[0,1]$, la croissance de l'intégrale sur $[0,1]$ (avec $0 \leqslant 1$) donne
 
-$\frac{1}{e} \int_{0}^{1} t^{n} dt \leqslant \int_{0}^{1} t^{n}e^{-t} dt \leqslant \int_{0}^{1} t^{n} dt,$ et $\int_{0}^{1} t^{n} dt = \Bigl[\frac{t^{n+1}}{n + 1}\Bigr]_{0}^{1} = \frac{1}{n + 1}.$
+$\frac{1}{e} \int_{0}^{1} t dt \leqslant \int_{0}^{1} t e dt \leqslant \int_{0}^{1} t dt,$ et $\int_{0}^{1} t dt = \frac{t^{n+1}}{n + 1} 0 = \frac{1}{n + 1}.$
+$n n -_{t} n n \Bigl[ \Bigr]^{1}$
 
 $\forall n \in \mathbb{N}, \frac{1}{e(n + 1)} \leqslant f_{n} \leqslant \frac{1}{n + 1}$
 
@@ -1363,7 +1451,8 @@ $\square$
 
 $0 \leqslant \frac{f_{n}}{n!} \leqslant \frac{1}{(n + 1)n!} = \frac{1}{(n + 1)!} -_{n}-_{\rightarrow}--_{+}-_{\infty}\rightarrow 0.$
 
-Par encadrement, $\frac{fn}{n!} \rightarrow 0$, donc $\varphi_{n} = e\Bigl(1 - \frac{fn}{n!}\Bigr) \rightarrow e(1 - 0) = e$.
+$\Bigl( \Bigr)$
+Par encadrement, $\frac{fn}{n!} \rightarrow 0$, donc $\varphi_{n} = e 1 - \frac{fn}{n!} \rightarrow e(1 - 0) = e$.
 
 $(\varphi_{n})_{n\in\mathbb{N}}$ converge et $n_{\rightarrow}lim_{+\infty}\varphi_{n} = e$
 
@@ -1395,13 +1484,17 @@ $f_{n+1} = \int_{0}^{1} t^{n+1}e^{-t} dt = \bigl[-t^{n+1}e^{-t}\bigr]_{0}^{1} + 
 
 $\forall n \in \mathbb{N}, f_{n+1} = (n + 1)f_{n} - \frac{1}{e}$
 
-**Rédaction (c).** Par définition, $\varphi_{n+1} = e\Bigl(1- \frac{fn+1}{(n+1)!}\Bigr)$. En reportant (b) et en utilisant $(n+1)! \square=$
+$\square$
+$\Bigl( \Bigr)$
+**Rédaction (c).** Par définition, $\varphi_{n+1} = e 1- \frac{fn+1}{(n+1)!}$ . En reportant (b) et en utilisant $(n+1)! =$
 
 $(n + 1)n!$ :
 $-1$
 $\frac{f_{n+1}}{(n + 1)!} = \frac{(n + 1)f_{n} - e}{(n + 1)n!} = \frac{f_{n}}{n!} - \frac{e^{-1}}{(n + 1)!},$
 
-d'où $\varphi_{n+1} = e\Bigl(1 - \frac{f_{n}}{n!} + \frac{e^{-1}}{(n + 1)!}\Bigr) = e\Bigl(1 - \frac{f_{n}}{n!}\Bigr) + \frac{e \cdot e^{-1}}{(n + 1)!} = \varphi_{n} + \frac{1}{(n + 1)!}.$
+d'où
+$\varphi_{n+1} = e 1 - \frac{f_{n}}{n!} + \frac{e^{-1}}{(n + 1)!} = e 1 - \frac{f_{n}}{n!} + \frac{e \cdot e^{-1}}{(n + 1)!} = \varphi_{n} + \frac{1}{(n + 1)!}.$
+$\Bigl( \Bigr) \Bigl( \Bigr)$
 
 $\forall n \in \mathbb{N}, \varphi_{n+1} = \varphi_{n} + \frac{1}{(n + 1)!}$
 
@@ -1421,7 +1514,8 @@ $\varphi_{n+1} = \varphi_{n} + \frac{1}{(n + 1)!} = a_{n} + \frac{1}{(n + 1)!} =
 $\forall n \in \mathbb{N}^{\ast}, \varphi_{n} = a_{n}$
 
 (L'égalité vaut même pour $n = 0$ avec la convention $a_{0} = \frac{1}{0!} = 1 = \varphi_{0}$.) $\square$
-la li **R** m **é** it **d** e **a** d **c**' **t** u **i** n **o** e **n** s **(** u **e** it**)** e**.** cDo'navperrègse(ndt)e,, $a_{n} = \varphi_{n}$ pour tout $n \geqslant 1$, et d'après 2(b), $\varphi_{n} \rightarrow e$. Par unicité de
+**Rédaction (e).** D'après (d), $a_{n} = \varphi_{n}$ pour tout $n \geqslant 1$, et d'après 2(b), $\varphi_{n} \rightarrow e$. Par unicité de
+la limite d'une suite convergente,
 
 $n_{\rightarrow}lim_{+\infty}a_{n} = e,$ c'est-à-dire $\sum_{k=0}^{+\infty} \frac{1}{k!} = e (\ell = e).$
 
@@ -1441,34 +1535,40 @@ de la récurrence doit être faite au bon rang : à $n = 1$ si l'on suit l'énon
 sens.
 ## Exercice 4 — Partie B : convergence de $(c_{n})$
 
-$c_{n} = \Bigl(1 + \frac{1}{n}\Bigr)^{n}$ pour $n \in \mathbb{N}^{\ast}$.
+$c_{n} = 1 + \frac{1}{n}$ pour $n \in \mathbb{N}$ .
+$\Bigl( \Bigr)^{n} \ast$
 
 **Question 1**
 
-com **S** p **t** o **r** s **a** e **t** r **é** p **g** a **i** r **e.** l'ePxopsoerne $x$ nt $=$ iel $\frac{1}{n}$ le $\rightarrow$ en $0$ d,évdeélvoeploppapnter $e_{u}ln$ à $(1$ l' $+$ or $x$ d$)$ reà $1$ l.'ordre $2$ (voire $3$), multiplier par $n$, puis
-
+**Stratégie.** Poser $x = \frac{1}{n} \rightarrow 0$, développer $ln(1 + x)$ à l'ordre $2$ (voire $3$), multiplier par $n$, puis
+composer par l'exponentielle en développant $e^{u}$ à l'ordre $1$.
 **Rédaction.** Pour $n \geqslant 1$, $1 + \frac{1}{n} > 0$ donc
 
-$c_{n} = exp\Bigl(nln\Bigl(1 + \frac{1}{n}\Bigr)\Bigr).$
+$c_{n} = exp nln 1 + \frac{1}{n} .$
+$\Bigl( \Bigl( \Bigr)\Bigr)$
 
 Le développement limité $ln(1 + x) = x - \frac{x^{2}}{2} + o(x^{2})$ en $0$, appliqué à $x = \frac{1}{n} \rightarrow 0$, donne
 
-$ln\Bigl(1 + \frac{1}{n}\Bigr) = \frac{1}{n} - \frac{1}{2n^{2}} + o\Bigl(\frac{1}{n^{2}}\Bigr),$ donc $nln\Bigl(1 + \frac{1}{n}\Bigr) = 1 - \frac{1}{2n} + o\Bigl(\frac{1}{n}\Bigr).$
+$ln 1 + \frac{1}{n} = \frac{1}{n} - \frac{1}{2n^{2}} + o \frac{1}{n^{2}} ,$ donc $nln 1 + \frac{1}{n} = 1 - \frac{1}{2n} + o \frac{1}{n} .$
+$\Bigl( \Bigr) \Bigl( \Bigr) \Bigl( \Bigr) \Bigl( \Bigr)$
 
 Posons $u_{n} = -\frac{1}{2n} + o\bigl(\frac{1}{n}\bigr) \rightarrow 0$. Avec $e^{u} = 1 + u + o(u)$ en $0$ :
 
-$c_{n} = e^{1+un} = ee^{un} = e\bigl(1 + u_{n} + o(u_{n})\bigr) = e\Bigl(1 - \frac{1}{2n} + o\Bigl(\frac{1}{n}\Bigr)\Bigr),$
+$c_{n} = e = ee = e 1 + u_{n} + o(u_{n}) = e 1 - \frac{1}{2n} + o \frac{1}{n} ,$
+$1_{+un} u_{n} \bigl( \bigr) \Bigl( \Bigl( \Bigr)\Bigr)$
 
 car $o(u_{n}) = o\bigl(\frac{1}{n}\bigr)$. Finalement
-$c_{n} = e - \frac{e}{2n} + o\Bigl(\frac{1}{n}\Bigr)$
+$c_{n} = e - \frac{e}{2n} + o \frac{1}{n}$
+$\Bigl( \Bigr)$
 
 $\square$
 
 **Commentaire du correcteur.** Le point technique est le niveau de troncature. Il faut développer
 $ln(1 + x)$ à l'ordre $2$ et non $1$ : à l'ordre $1$ on obtiendrait $nln(1 + \frac{1}{n}) = 1 + o(1)$, donc seulement
-$cp^{n}$ ar $\rightarrow n$, $e$ l,esraensstele $o\bigl($ t $e_{\frac{1}{n^{2}}}$ rm $\bigr)$ edee $v_{n}$ ni $e^{\frac{1}{n}}$ nt— $o\bigl(i_{\frac{1}{n}}$ n $\bigr)$ su; ffiécsrairnet $o$ p $\bigl(o_{\frac{1}{n^{2}}}$ ur $\bigr)$ laapprèasrtmieuClt.ipDliecuatxiioènmeestpifèaguex:. Taprorèissièmmueltpipièligceat:ionne
-
-pl'aexspéocnrierneti $ce^{n}$ lle $=$ lè $\bigl($ v $1$ e. $+U^{\frac{1}{n}}$ n $\bigr)$ e c $\approx$ opi $1e^{n}$ r $=$ igo $1$ ur—eusle'injudséttiefiremqinuaet $1$ io $+$ n $1\frac{1}{n}^{\infty}>$ e $0$ stapvarénctisdé'mécernirteclee qlougearleithpmases.age par
+$c_{n} \rightarrow e$, sans le terme en $\frac{1}{n}$ — insuffisant pour la partie C. Deuxième piège : après multiplication
+par $n$, le reste $o\bigl(\frac{1}{n^{2}}\bigr)$ devient $o\bigl(\frac{1}{n}\bigr)$; écrire $o\bigl(\frac{1}{n^{2}}\bigr)$ après multiplication est faux. Troisième piège : ne
+pas écrire $c_{n} = \bigl(1 + \frac{1}{n}\bigr)^{n} \approx 1^{n} = 1$ — l'indétermination $1^{\infty}$ est précisément ce que le passage par
+l'exponentielle lève. Une copie rigoureuse justifie que $1 + \frac{1}{n} > 0$ avant d'écrire le logarithme.
 
 **Question 2**
 
@@ -1483,7 +1583,8 @@ partie C — comparer non plus les limites, mais les vitesses. Signalons aussi q
 (la suite $(c_{n})$ est croissante et majorée par $e$), fait classique cohérent avec le signe $-$ du terme $-\frac{e}{2n}$.
 ## Exercice 4 — Partie C : vitesses de convergence
 
-cRoanpvpeergl ednecel'éensotnlecnét:e $($ s $ui_{n}\beta)$ c $=$ on $1$ v,edregetyvpeersgé $\alpha$ o,mnéetrpirqeunedsjia $0$ m $<$ ais $\beta$ l $<$ a v $1$ a,leraupri $\alpha$ de, esti $\beta\frac{\vert un+1-\alpha\vert}{\vert un-\alpha\vert}= 0$. $\rightarrow \beta \in [0,1]$. La
+Rappel de l'énoncé : $(u_{n})$ converge vers $\alpha$, ne prend jamais la valeur $\alpha$, et $\frac{\vert un+1-\alpha\vert}{\vert un-\alpha\vert} \rightarrow \beta \in [0,1]$. La
+convergence est lente si $\beta = 1$, de type géométrique si $0 < \beta < 1$, rapide si $\beta = 0$.
 
 **Question 1**
 
@@ -1511,7 +1612,8 @@ $0 < e - a_{n+1} \leqslant \frac{1}{(n + 1)(n + 1)!}$ et $e - a_{n} \geqslant \f
 En divisant (les deux quantités étant strictement positives) :
 
 $\frac{1}{(n + 1)(n + 1)!}$
-$0 < \frac{\vert a_{n+1} - e\vert}{\vert a_{n} - e\vert} = \frac{e - a_{n+1}}{e - a_{n}} \leqslant \frac{1}{(n + 1)!} = \frac{1}{n + 1} -_{n}-_{\rightarrow}--_{+}-_{\infty}\rightarrow 0.$
+$0 < \frac{\vert a_{n+1} - e\vert}{\vert a_{n} - e\vert} = \frac{e - a_{n+1}}{e - a_{n}} \leqslant = \frac{1}{n + 1} -_{n}-_{\rightarrow}--_{+}-_{\infty}\rightarrow 0.$
+$\frac{1}{(n + 1)!}$
 
 Par encadrement, $\beta = lim \frac{\vert an+1-e\vert}{\vert an-e\vert} = 0$.
 
@@ -1530,8 +1632,8 @@ il faut conclure avec le vocabulaire exact fourni par l'énoncé (« rapide »),
 **Question 2**
 
 **Stratégie.** (a) Lire l'équivalent directement sur le développement limité de la partie B. (b)
-Former le quotient des équivalents. $\bigl( \bigr)$
-**Rédaction (a).** La question 1 de la partie B donne $c_{n} - e = -\frac{e}{2n} + o \frac{1}{n}$ . Comme $-\frac{e}{2n} /= 0$ et
+Former le quotient des équivalents.
+**Rédaction (a).** La question 1 de la partie B donne $c_{n} - e = -\frac{e}{2n} + o\bigl(\frac{1}{n}\bigr)$. Comme $-\frac{e}{2n} /= 0$ et
 que le reste est négligeable devant $\frac{1}{n}$, donc devant $-\frac{e}{2n}$ :
 
 $c_{n} - e_{n\rightarrow}\sim_{+\infty} -\frac{e}{2n}$
@@ -1543,7 +1645,8 @@ $\vert c_{n} - e\vert \sim \frac{e}{2n}, \vert c_{n+1} - e\vert \sim \frac{e}{2(
 
 donc
 $\frac{e}{2(n + 1)}$
-$\frac{\vert c_{n+1} - e\vert}{\vert c_{n} - e\vert} n_{\rightarrow}\sim_{+\infty} \frac{e}{2n} = \frac{n}{n + 1} -_{n}-_{\rightarrow}--_{+}-_{\infty}\rightarrow 1.$
+$\frac{\vert c_{n+1} - e\vert}{\vert c_{n} - e\vert} n_{\rightarrow}\sim_{+\infty} = \frac{n}{n + 1} -_{n}-_{\rightarrow}--_{+}-_{\infty}\rightarrow 1.$
+$\frac{e}{2n}$
 
 (Le quotient de deux suites équivalentes à des suites non nulles a pour limite la limite du quotient
 de ces équivalents.) Donc $\beta = 1$.

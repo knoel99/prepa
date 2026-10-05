@@ -141,7 +141,8 @@ concession honnête, argument principal étayé d'un exemple nommé, retournemen
 **l'objection la plus forte, formulée loyalement**
 
 c'est ici que se **Argument central** — 70 mots $\approx 7_{0}$
-gagne la note **un exemple nommé, daté, vérifiable**
+**un exemple nommé, daté, vérifiable**
+gagne la note
 
 **Élargissement** — 40 mots $\approx 4_{0}$
 **on déplace la question, on ne la répète pas**
@@ -196,7 +197,8 @@ fin de subordonnée (Weil der Spieler selbst handelt), et la principale qui suit
 le verbe (entsteht eine ..., erreicht das Medium ...). C'est l'erreur la plus visible d'une copie
 germanophone médiocre.
 — **Point de vigilance** : l'emprunt das Serious Game est neutre; au pluriel, die Serious Games,
-Maveedciulem-s $\rightarrow$ andgileaiMs eetdineonn. \*-e. Pour les mots allemands du champ : das Spiel $\rightarrow$ die Spiele ; das
+avec le -s anglais et non \*-e. Pour les mots allemands du champ : das Spiel $\rightarrow$ die Spiele ; das
+Medium $\rightarrow$ die Medien.
 
 Question 2) — **Sollte Bildung nicht nur Wissen vermitteln, sondern auch Werte**
 **wie Nachhaltigkeit, Demokratie oder Verantwortungsbewusstsein fördern ? Be-**gründen Sie Ihre Meinung anhand von Beispielen. (180 Wörter $\pm$ 10 %)
@@ -230,8 +232,9 @@ bildet Fachleute aus, aber keine Bürger.
 und die Wertevermittlung sei Sache der Familie : le Konjunktiv I marque que l'on rapporte
 une objection sans l'endosser. Peu de copies l'emploient; c'est un des rares points où une copie
 d'allemand peut se distinguer nettement en trois mots.
-— **Piège identifié : la déclinaison de l'adjectif épithète.** sich beschränken auf régit l'accusWl'aatidisfjse;ecnWtsifvisepsrermennistdvtleurlnamgit.tetIrlnumvneignrsaeeissmtoenfnémtfa,iidnbilieende-eetunnt.s'caVhpéernaisfiSedcr'haucrhlteiancqleu:,el'daaordntjiccelcdetéidfcéliefinnnaiifispononrdtf'eoérpdtréeejuà $\rightarrow$ vleaameusfatrrqpeiulnuees,
-
+— **Piège identifié : la déclinaison de l'adjectif épithète.** sich beschränken auf régit l'accusatif; Wissensvermittlung est féminin et n'a pas d'article, donc déclinaison forte $\rightarrow$ auf reine
+Wissensvermittlung. Inversement, die deutschen Schulen : l'article défini porte déjà la marque,
+l'adjectif prend la terminaison faible -en. Vérifier chaque adjectif en fin d'épreuve est plus
 rentable que d'ajouter une phrase.
 — **Erreur probable** : Bildung traduit la formation, l'éducation au sens large ; Ausbildung est
 la formation professionnelle et Erziehung l'éducation morale reçue de la famille. Confondre les
@@ -284,17 +287,18 @@ Ich habe es auf sich beruhen lassen. Schließlich ging es mich nichts an, ob sie
 **Commentaire du correcteur.** Les points où se joue la note, à notre analyse :
 — **sermonner** n'a pas d'équivalent unique. jemandem ins Gewissen reden (parler à la conscience
 de quelqu'un) est la solution idiomatique; ermahnen ou eine Standpauke halten sont acceptables. predigen serait un calque maladroit.
-— c **c** rio **o** gn **r** ied **r** r **i** ue **g** int **e** e **r**.es **s** t **a** co **c** m **on** p **d** ré **u** h **i** e **t** n **e** si $\rightarrow$ blesimchaibsefsasiebrlne,; skeoinrriVgeierrheanltesn'emänpdloeiren.pLouercualnqeuecoiphire,Vpearshapltoeunr kuonre-
-
-— f **ç** r **a** an **n** ç **e** ais **s**. **ert à rien** $\rightarrow$ das bringt nichts, das nützt nichts. das dient zu nichts est un calque du
-
+— **corriger sa conduite** $\rightarrow$ sich bessern, sein Verhalten ändern. Le calque ihr Verhalten korrigieren est compréhensible mais faible; korrigieren s'emploie pour une copie, pas pour une
+conduite.
+— **ça ne sert à rien** $\rightarrow$ das bringt nichts, das nützt nichts. das dient zu nichts est un calque du
+français.
 — **J'ai laissé tomber** : etwas auf sich beruhen lassen (registre soutenu) ou es aufgeben. Noter
 le double infinitif au Perfekt : ich habe es auf sich beruhen lassen, et non \*gelassen. Attention,
 fallen lassen au sens propre ne convient pas.
-— a **c** « **e** ncge **n** eh**'** n **é** e'é **t** n **a** ta **i** +i **t** t **p** apc **a** ac **s** sums **m** aot **o** nif **n**;fol **a** ret **ff** c» **a** a) **i** l.q **re** ue $\rightarrow$ dasdawsagrinngicmhticmheninicehStsacahne. eCsotnmstoriuncstijounstiem(pilerssigonninfieelleplauvteôct
-
-— h **P** a **i** t **è** t **g** e, **e** p **d** as **e** a **t** b **e** h **m** ol **p** te **s**. L: eoùdéjc'éatlaaigsevde'naunetélr'iaotrtietnéddroeitesêttruenmpalruqsu-qéu.e-parfait $\rightarrow$ wo ich sie abgeholt
-
+— **ce n'était pas mon affaire** $\rightarrow$ das ging mich nichts an. Construction impersonnelle avec
+angehen + accusatif; le calque das war nicht meine Sache est moins juste (il signifie plutôt
+« ce n'était pas mon fort »).
+— **Piège de temps** : où j'étais venue l'attendre est un plus-que-parfait $\rightarrow$ wo ich sie abgeholt
+hatte, pas abholte. Le décalage d'antériorité doit être marqué.
 — **Erreur probable** : traduire elle ne travaille plus à l'école par sie arbeitet nicht mehr in der
 Schule, qui suggère qu'elle y était employée. Sie arbeitet in der Schule nicht mehr (ordre des
 
@@ -383,7 +387,8 @@ demander, répétait-elle), et une antériorité ponctuelle (elle avait fini par
 déjà entendu). L'anglais oblige à choisir explicitement ce que le français laisse dans l'ombre.
 
 **repère du récit**
-zone du past perfect **Camille had just turned sixteen**
+zone du past perfect
+**Camille had just turned sixteen**
 
 depuis plusieurs semainense cessait de demandaevrait fini par murmurer le docteur ne savaittpeamsps
 **had been worrying kept asking had finally murmured did not know** (simple past)
@@ -422,8 +427,8 @@ une faute lourde. Noter aussi since + point de départ contre for + durée (for 
 go n'existe pas.
 — **répétait-elle** : l'imparfait d'habitude se rend par would + infinitif ou used to. Le simple she
 repeated perd la répétition.
-— **o** I **ù** ha **t** v **u** e **a** n **s** ot **m** pa **a** i **l** n $\rightarrow$ eswt himerpeoistshibulret;s,Ieatmjenno'atiipnapsaminales $\rightarrow$ t ancoctehpitnagbhleurmtsai/s iptlduosecslni'ntiqhuuer.t. Le calque
-
+— **où tu as mal** $\rightarrow$ where it hurts, et je n'ai pas mal $\rightarrow$ nothing hurts / it doesn't hurt. Le calque
+I have not pain est impossible; I am not in pain est acceptable mais plus clinique.
 — **Elle voulait qu'on la laisse tranquille** : l'anglais n'accepte pas she wanted that one leave
 her. On passe par un passif (she wanted to be left alone) ou par une proposition infinitive (she
 wanted people to leave her alone). C'est le point qui départage les copies.
@@ -545,10 +550,10 @@ une suite de **hal** ou de syntagmes nominaux juxtaposés.
 **zuhr al-ahad.**
 
 **Commentaire du correcteur.**
-— **aécl-oulmeummiyaytaer** e **n** s **e** t **l** u **le** n c $\rightarrow$ ontr **r** e **a** s **w** en **d** s **at** (« **a** é **t** c **fa** o **l** le (mliattt.ern«eljlaer»dinn'adr'ieennfaàntvsoi»r)a.veLce **um** ca **m** lq)u.e **al-madrasa**
-
-— r **b** e **a** l **n** ig **n** ie **i** u **r** se $\rightarrow$ ab **ta** se **r** n **a** t **d** e **a** d**.** u**..** t **m** ex **in** t,e **m**: à **an** é **a** v **`** i **a** t,er **a**. **qsa**. **harrama** (rendre illicite) ajouterait une connotation
-
+— **école maternelle** $\rightarrow$ **rawdat atfal** (litt. « jardin d'enfants »). Le calque **al-madrasa**
+**al-umumiyya** est un contresens (« école maternelle » n'a rien à voir avec **umm**).
+— **bannir** $\rightarrow$ **tarada ...min**, **mana`a**, **aqsa**. **harrama** (rendre illicite) ajouterait une connotation
+religieuse absente du texte : à éviter.
 — **assener** n'a pas d'équivalent direct; on passe par la répétition ( **karrara `alayna**) ou par **laqqa-**nana (« ils nous l'ont inculqué »). Le mot exact importe moins que le fait de rendre l'insistance.
 — **aucune bêtise, aucun mot sur les carnets, aucune mauvaise note** : la négation absolue
 se rend par **la** + indéfini ou par **ayy** + indéfini après un verbe nié ( **lan yaqbala ayya ...**).
@@ -668,12 +673,15 @@ todo un mundo. Como cuando era niño y dormía en el tejado de la casa para desc
 la inmensidad del cielo.
 
 **Commentaire du correcteur.**
-— fl **c**'a **o** iun **m** tdei **m** sc.a **e** tCif **s**'e **i** ns **l** ti **a** llee **te** pp **r** or **r** éi **e** nset **n** nlt **o** e **u** dp **s** ulu **a** ssu **p** db **p** i **e** sjoc **la** rnic **i** m **t** tiif $\rightarrow$ na: nc\*tocmodmuootshisèliamnteoi.esrrlalamnoas elltam\*caorma.oCsoimnoossillna'mademseotntjadmeauixs
-
-— **J** Lat **e** etev **n** ne**'** d **a** rbu **u** ee **r**. **a** p **i** r **s** in **j** c **a** ip **m** a **a** l **i** i **s** rré **im** el **a** e **g** n **i** t **n** ra **é** în **q** e **ue** la**.** s**.** u**.** b **il** or **y** do **a** n **v** n **a** é **i** e **t** a $\rightarrow$ u Nsuubnjcoanchtaibfriímapimarafagiitn.ahdaobqíauee.s.t.hlaubfiaeurtae.
-
-—— e **oI** m **lny** p **v** lo **oe** i **ni** e **t** l **al** e **a** d **qpu** a **e** t **iu** if $\rightarrow$ **r** d **d**'iLn **a** ot **n** és **s** rhê **l** ta **e** y— **ur** qu **s** see **y** o **e** leu **u** s **x** Hvea: yle'elqsmupiaieegndneoos.lené\*vHliotaesyloleojospsoq,suesetesnnsio'fenxdi\*esvsteaenvptealsee.sl pmairetdioesednuscuosrposjoest.
-
+— **comme si la terre nous appelait** $\rightarrow$ como si la tierra nos llamara. Como si n'admet jamais
+l'indicatif ni le présent du subjonctif : \*como si nos llama et \*como si nos llame sont deux
+fautes. C'est le point le plus discriminant du thème.
+— **Je n'aurais jamais imaginé que ...il y avait** $\rightarrow$ Nunca habría imaginado que ...hubiera.
+Le verbe principal irréel entraîne la subordonnée au subjonctif imparfait. había est la faute
+attendue.
+— **Il y en a qui** $\rightarrow$ Los hay que ou Hay quienes. \*Hay los que n'existe pas.
+— **on voit la peur dans leurs yeux** : l'espagnol évite le possessif devant les parties du corps et
+emploie le datif d'intérêt — se les ve el miedo en los ojos, et non \*se ve el miedo en sus ojos.
 — **Piège de registre géographique** : coger est parfaitement normal en Espagne mais grossier
 dans une grande partie de l'Amérique latine, où l'on dira tomar. Les deux sont acceptables
 à condition d'être cohérent avec le reste de la copie (si l'on écrit vosotros, on est en norme
@@ -684,7 +692,8 @@ usted, si l'on comprend que seul le père est visé, l'est aussi. Ce qui n'est p
 de changer de personne en cours de texte.
 — **grâce à Dieu** $\rightarrow$ gracias a Dios, jamais \*por Dios (qui est une interjection d'exaspération).
 
-— Ndeovamnbtrluesi. : « près de 1000 mètres » $\rightarrow$ casi mil metros. En espagnol, mil ne prend pas un
+— Nombres : « près de 1000 mètres » $\rightarrow$ casi mil metros. En espagnol, mil ne prend pas un
+devant lui.
 
 ## Italien
 
@@ -815,10 +824,11 @@ Con Constance è diverso. Quando chiede aiuto cinque o sei volte al giorno, è u
 — **un écorché (vif)** : l'image n'a pas d'équivalent figé. uno scorticato dell'anima, un'anima
 scorticata, un ipersensibile conviennent. Ce qui compte, à notre analyse, c'est de ne pas laisser
 un blanc.
-—— **as'uenbopuatssdeurfi** $\rightarrow$ **l** $\rightarrow$ faranlel'aaltmroencaop.oNdoetlerfilloa.pLlaecceadlquuene\*i:nqfuoenlldiochael finleo fna'nenstopaasmiednioom. atique.
-
-— **Concordance du dernier paragraphe** — le point le plus discriminant : Non vorrei (condistdi'eoétcntrino(euplllepurrsé-lsqaeunpeth-)praa $\rightarrow$ srefa.cihtedsuissupbegjonnecssteifr)o. T(irmoipsanrfivaeitaudxu,sturobijsofnocrtmife)s $\rightarrow$; usneenszeaucleheercrieuforsssuimffiot àprfaimirae
-
+— **au bout du fil** $\rightarrow$ all'altro capo del filo. Le calque \*in fondo al filo n'est pas idiomatique.
+— **s'en passer** $\rightarrow$ farne a meno. Noter la place du ne : quelli che ne fanno a meno.
+— **Concordance du dernier paragraphe** — le point le plus discriminant : Non vorrei (conditionnel présent) $\rightarrow$ che si spegnessero (imparfait du subjonctif) $\rightarrow$ senza che ci fossimo prima
+detti (plus-que-parfait du subjonctif). Trois niveaux, trois formes; une seule erreur suffit à faire
+s'écrouler la phrase.
 — **È sorprendente come io sia solo** : après come exclamatif indirect, l'italien emploie le
 subjonctif, et le pronom sujet io est nécessaire pour lever l'ambiguïté de la forme sia.
 — **Constance, c'est différent** : le français emploie une dislocation; l'italien préfère Con
@@ -855,8 +865,8 @@ i sposob skazat': «ja — svoj».
 **Commentaire du correcteur.**
 — **Piège identifié : le génitif pluriel après les quantificateurs.** na neskol'ko razmerov (« de
 plusieurs tailles »); mnogo znakov, net tatuirovok. Le génitif pluriel est le cas le plus irrégulier
-mduodrueslseem: odbžiilnissey à $\rightarrow$ chdažqinuseopv,hrkarsoes.sovki $\rightarrow$ krossovok, futbolka $\rightarrow$ futbolok. Une réponse sur la
-
+du russe : džinsy $\rightarrow$ džinsov, krossovki $\rightarrow$ krossovok, futbolka $\rightarrow$ futbolok. Une réponse sur la
+mode le mobilise à chaque phrase.
 — **Erreur probable : molodëž' est un collectif singulier féminin.** Molodëž' otličaetsja,
 jamais \*otličajutsja. C'est la faute que la question elle-même invite à commettre, puisqu'elle
 parle d'un groupe.
@@ -915,7 +925,8 @@ Le russe ne dispose pas de ces nuances par les temps, mais par l' **aspect** : l
 ou le procès en cours, le perfectif pour l'événement borné et pour le futur ponctuel. Chaque verbe
 demande donc une décision aspectuelle explicite.
 
-**imperfectif** — état, d **p** u **r** r **é** é **s** e **ent de narration perfectif** — événement borné, résultat
+**imperfectif** — état, durée **perfectif** — événement borné, résultat
+**présent de narration**
 
 est très proche finira par s'installer ne quittera jamais il aura fallu temps
 **blizok poselitsja** (pf.) **ne pokinet** (pf.) **ponadobilos'** (pf.)
@@ -948,16 +959,17 @@ passage.
 morphologique. On le rend par un perfectif passé (ponadobilos') suivi de čtoby + passé (čtoby
 ja zadalas'). Čtoby n'admet jamais l'infinitif quand les sujets diffèrent, ni le présent : c'est
 čtoby + forme en -l.
-— **c** \* **e** on **q** e **u** j**'i** è **l** to **lu** x **i** o **r** ro **e** š **n** o **d** v **b** oz **ie** vr **n** aš $\rightarrow$ čaeotnnp'alaptiatsedjetesmenžse. (« il la paie de la même monnaie »). Le calque
-
+— **ce qu'il lui rend bien** $\rightarrow$ on platit ej tem že (« il la paie de la même monnaie »). Le calque
+\*on ej èto xorošo vozvraščaet n'a pas de sens.
 — **le père haï autant qu'espéré** : la construction comparative française est très ramassée.
 kotorogo nenavideli stol' že sil'no, skol' i ždali la déplie sans la trahir. Une périphrase claire
 vaut mieux qu'un calque obscur.
 — **Le gérondif** : zaščiščaja (imperfectif, simultanéité), ožidaja — le russe emploie ici les mêmes
 participes adverbiaux que le français emploie de participes présents. Attention : le gérondif
 russe exige que son sujet soit celui de la principale.
-— Vn **N** eé **o** ss **m** ien **s** etrt **p** a $\rightarrow$ d **ro** ui **p** Vs **r** ee **e** nz **s** tinp:ealas(t;fralamensislaclernitpehstrtioognpéoopnrhygomienneésntiedq.uuJeor)és.ceLipt'h,éne $\rightarrow$ uonxI,coésseipftr,réDacniasstehcroqiuv $\rightarrow$ eenltDe.sartéof,éArennécteas $\rightarrow$ et Alensettiat,reles
-
+— **Noms propres** : la famille est géorgienne. Joseph $\rightarrow$ Iosif, Datho $\rightarrow$ Dato, Anéta $\rightarrow$ Aneta, le
+Vésinet $\rightarrow$ Vezine (transcription phonétique). L'énoncé précise que les références et les titres
+ne se traduisent pas; les anthroponymes du récit, eux, se transcrivent.
 — **Point de vigilance : ma mère est enceinte de moi.** Le calque \*beremenna mnoju est possible mais lourd; ždët menja (« m'attend ») est la formule naturelle, et elle conserve l'ambiguïté
 poétique du français.
 
@@ -972,8 +984,8 @@ Arabe Duel du thème; verbe antéposé au Pluriel au lieu du duel; contamination
 singulier lam + inaccompli non apocopé
 Espagnol como si + imparfait du subjonctif; como si llama ; que había ; majuscule à Gitanos
 habría...que hubiera
-Italien Cfaoitn $\rightarrow$ corpdlaunsc-qeuceo-npdairtfiaointndeul s $\rightarrow$ ubijmonpcatri-f credo che... + indicatif; portatile pour cellulare
-
+Italien Concordance conditionnel $\rightarrow$ impar- credo che... + indicatif; portatile pour cellulare
+fait $\rightarrow$ plus-que-parfait du subjonctif
 Russe Aspect (présent de narration vs fu- molodëž' accordé au pluriel; attribut au nominatif
 turs de prolepse); svekrov' après ostavat'sja
 

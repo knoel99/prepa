@@ -99,7 +99,8 @@ objID (int, clef primaire)
 ra, dec (float) : direction dans le ciel
 z (float) : magnitude en bande $z$
 
-bestObdjeIdux clefs étrangères vers `PhotoObj.obj` ta `I` r `D` getObjId
+bestObjId targetObjId
+deux clefs étrangères vers `PhotoObj.objID`
 
 **SpecObj** — spectres pris par le spectrographe
 SpecObjId (int, clef primaire)
@@ -321,8 +322,8 @@ Cet énoncé est bien un invariant utile :
 — il est vrai à l'entrée ( $i = 0$) : la somme est vide et `d` vaut $0$;
 — il est conservé : l'itération de compteur $i$ ajoute $(S_{1}[i] - S_{2}[i])^{2}$ si et seulement si $i \in/ A$, ce que
 réalise le test `est_absent(i, a_rejeter)` ;
-— iclodnosnernveélees,réestucltoamtmenes `a` o `_` r `r` ti `e` e `j` ( `e` $i$ `t` $=$ `er` $N$ es)t:u `d` nveaulitstlea dso'imndmiceedsedsecuaxrràésddeeusxédciasrttisncsutsrdtoeu $\left[$ t $0$ e$,$ s $N$ les$-$ p $1$ o $\right]$ si(tci'oensst
-
+— il donne le résultat en sortie ( $i = N$) : `d` vaut la somme des carrés des écarts sur toutes les positions
+conservées, et comme `a_rejeter` est une liste d'indices deux à deux distincts de $\left[0,N -1\right]$ (c'est
 ce que renvoie la fonction de la question 8), ces positions sont au nombre de $m = N - r$. Le
 retour $($ `d`$/m)^{0,5}$ est donc bien la distance restreinte aux positions valides.
 $\square$
@@ -384,7 +385,9 @@ for S in spectres:
 partitionnement.append(trouve_centroide_le_plus_proche(S, centroides))
 return partitionnement
 ```
-lfSiosuntrectl `c` i'oe `e` nx `n` e `t` rm `r` e `o` np `i` vle `d` oi `e` ed `s` e.bile'nén `[` o `1` n`,` cé `2` (`,` 5 `1` s`,` pe `1` c`,` tre `0` s`]`, 3: lecsencternotïrdoeïsd,es $S^{1}C,_{1}S,^{3}C,S_{2},^{4}C\rightarrow_{3}$ oc $C$ c $u^{2}$,pe $Sn^{2}$ t $\rightarrow$ les i $Cn^{3}$ d,ic $S$ e $s^{5} 0\rightarrow,1,C2^{1}$ d)e, $\square$ llaa
+Sur l'exemple de l'énoncé (5 spectres, 3 centroïdes, $S_{1},S_{3},S_{4} \rightarrow C_{2}$, $S_{2} \rightarrow C_{3}$, $S_{5} \rightarrow C_{1}$), la
+fonction renvoie bien `[1, 2, 1, 1, 0]` : les centroïdes $C_{1},C_{2},C_{3}$ occupent les indices $0,1,2$ de la
+liste `centroides`. $\square$
 
 **Commentaire du correcteur.** L'unique difficulté est le décalage entre les noms $C_{1},C_{2},C_{3}$ de
 l'énoncé et les indices $0,1,2$ de la liste Python : l'exemple donné n'est pas une illustration décorative,
@@ -712,8 +715,8 @@ est la matrice carrée $M$ de taille $c\times c$ dont le coefficient $M_{ij}$ es
 réelle est la classe $i$ et à qui l'algorithme a attribué la classe prédite $j$. Les coefficients diagonaux
 $M_{ii}$ comptent les prédictions correctes; un coefficient hors diagonale $M_{ij}$ ( $i /= j$) mesure la tendance
 de l'algorithme à confondre la classe $i$ avec la classe $j$. La somme de la ligne $i$ est l'effectif réel de
-lbaonclnaessseré $i$ p,olnasseosmesmte $\bigl($ de t $M$ ous $\bigr)/$ le $\bigl($ s coe $M$ fficie $\bigr)$ n. ts est le nombre de données testées, et la proportion de
-$\sum_{i} ii \sum_{i,j} ij$
+la classe $i$, la somme de tous les coefficients est le nombre de données testées, et la proportion de
+bonnes réponses est $\bigl(\sum_{i} M_{ii}\bigr)/\bigl(\sum_{i,j} M_{ij}\bigr)$.
 
 Algorithme, en langage naturel.
 1. Créer une matrice $M$ de $7 \times 7$ cases, toutes initialisées à zéro (sept types spectraux O, B, A, F,
@@ -776,9 +779,10 @@ $BD = 6, BE = 2, CD = 7, CE = 6, DE = 6.$
 Départ en $D$ ; à chaque étape on souligne le minimum de la ligne.
 
 Arbre courant Distances à l'arbre des sommets extérieurs Arête Ajout
-$\left\{DDD\},,AA,\}C\} ABB ::: 5mmiinnB\left(64:,,446\right) ==C44: 7CE E:: mm:ii6nn\left(73,,16\right) == 13 E : min(6,3) = 3 DAACEA === 135 ACE$
-
-$\left\{D,A,C,E\} B : min(4,4,2) = 2 EB = 2 B$
+$\left\{D\} A : 5 B : 6 C : 7 E : 6 DA = 5 A$
+$D,A\} B : min\left(6,4\right) = 4 C : min\left(7,1\right) = 1 E : min(6,3) = 3 AC = 1 C$
+$\left\{D,A,C\} B : min 4,4 = 4 E : min 3,6 = 3 AE = 3 E$
+$D,A,C,E\} B : min(4,4,2) = 2 EB = 2 B$
 
 Ordre d'ajout des sommets : $D - A - C - E - B$
 
@@ -826,9 +830,10 @@ de poids minimal.
 **Rédaction.** Départ en $C$ :
 
 Arbre courant Distances à l'arbre des sommets extérieurs Arête Ajout
-$\left\{CCC,,\}AA\},E\} ABB ::: 1mmiinnB\left(44:,,444,)2=D=4:27DDE: m::im6n(in7,(55,)6=) =5 5E : min(6,3) = 3 ECAEAB === 132 BAE$
-
-$\left\{C,A,E,B\} D : min(5,6,6\right) = 5 AD = 5 D$
+$\left\{C\} A : 1 B : 4 D : 7 E : 6 CA = 1 A$
+$C,A\} B : min\left(4,4) = 4 D : min(7,5) = 5 E : min(6,3) = 3 AE = 3 E$
+$\left\{C,A,E\} B : min 4,4,2\right) = 2 D : min(5,6) = 5 EB = 2 B$
+$C,A,E,B\} D : min(5,6,6 = 5 AD = 5 D$
 
 Ordre d'ajout : $C - A - E - B - D,$ arbre $\{CA,AE,EB,AD\},$ somme $= 1 + 3 + 2 + 5 = 11$
 
@@ -1134,7 +1139,8 @@ $g$
 
 **Figure 7** – Effet de `elagage`. Les flèches vont de chaque galaxie vers son prédécesseur; les sommets
 grisés sont ceux qui n'ont aucun successeur, donc ceux que l'étape suivante supprimera. La branche
-ldaitcétrioanlena $r$ ir $\leftarrow$ e, n $b$'es $\leftarrow$ t ja $e$ m $\leftarrow$ ais $g$ supseprriamcéceo.urcit d'un cran par étape; la racine $r$, qui n'est pas clef du
+latérale $r \leftarrow b \leftarrow e \leftarrow g$ se raccourcit d'un cran par étape; la racine $r$, qui n'est pas clef du
+dictionnaire, n'est jamais supprimée.
 
 **Question 33**
 

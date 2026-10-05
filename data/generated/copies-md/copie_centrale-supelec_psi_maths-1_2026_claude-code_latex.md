@@ -100,7 +100,8 @@ et l'espérance $q/p$. Ici $X_{1}$ est le rang du premier succès : $E(X_{1}) = 
 moments, on dérive terme à terme sur l'intervalle ouvert de convergence — légitime puisque le
 rayon vaut $1/q > 1$, donc $1$ est intérieur — et on utilise $E(X) = G_{X}^{\prime}(1)$ et $E(X(X - 1)) = G_{X}^{\prime\prime}(1)$.
 
-**R** ab **é** s **d** ol **a** u **c** m **ti** e **o** n **n** t**.** (séFrioengcétioomnégtréinqéureatdreicera.isPonou $\vert$ r $qzz\vert <\in 1\mathbb{C}$) eatvec $\vert z\vert < 1/q$, la série $\sum_{k\geqslant1} q^{k-1}pz^{k}$ converge
+**Rédaction.** Fonction génératrice. Pour $z \in \mathbb{C}$ avec $\vert z\vert < 1/q$, la série $\sum_{k\geqslant1} q^{k-1}pz^{k}$ converge
+absolument (série géométrique de raison $\vert qz\vert < 1$) et
 
 $G_{X1}(z) = \sum_{k=1}^{k-1}q pz^{k} = pz \sum_{k=1}^{+\infty}(qz)^{k-1} = \frac{pz}{1 - qz}.$
 $+\infty$
@@ -163,8 +164,8 @@ des deux premiers lancers.
 **Rédaction.** Les deux premiers lancers donnent l'un des quatre résultats $FF$, $FP$, $PF$, $PP$. Si
 le résultat était $PP$, alors deux piles consécutifs apparaîtraient pour la première fois au bout de $2$
 lancers, soit $X_{2} = 2$, ce qui contredit $X_{2} = k > 2$. Réciproquement, chacun des trois autres résultats
-est compatible avec $X_{2} = k$ pour un $k > 2$ convenable (il suffit de compléter par $P P$ au bon rang).
-$\{\}\{\}$
+est compatible avec $X_{2} = k$ pour un $k > 2$ convenable (il suffit de compléter par $\{P\}\{P\}$ au bon rang).
+
 L'ensemble cherché est donc
 $\{FF, FP, PF\}$
 
@@ -271,7 +272,9 @@ $\square$
 **Commentaire du correcteur.** Il faut vraiment les trois points : deux racines réelles ( $\Delta > 0$
 demande $p,q > 0$), leur appartenance à $] - 1,1[$, et la comparaison des modules. Le raccourci «
 $T(1) > 0$ donc $r_{1} < 1$ » n'est pas valable seul : il faut savoir de quel côté de l'intervalle des racines se
-tedrseotusli'vgaenrge $1$ u.,mceenqtuelefpoulursnictoiucrit $r;^{2}$ l $<$ e c $0$ al $<$ cu $1$ l .exLpaliccoitme pdaersariasocinnedsesfomncotdiounlensepaaurss $\vert ri^{1}$ m $\vert-$ ai $\vert$ s $re^{2}$ x $\vert$ p $=$ os $re^{1} +$ à d $re^{2}$ s $=$ er $q$ re $>$ ur $0$ s
+trouve $1$, ce que fournit ici $r_{2} < 0 < 1$. La comparaison des modules par $\vert r_{1}\vert-\vert r_{2}\vert = r_{1} +r_{2} = q > 0$
+est l'argument le plus court ; le calcul explicite des racines fonctionne aussi mais expose à des erreurs
+de signe.
 
 $T(x)$
 $1 + q^{2}$
@@ -281,23 +284,24 @@ $x$
 $-1 r2 r1 1$
 
 Figure 2: Le trinôme $T(x) = x^{2} - qx - pq$ pour $p = q = 1/2$ : $T(-1) = 1 + q^{2} > 0$ et $T(1) = p^{2} > 0$
-eéntacnatdreennt $x$ l $=$ es $q$ d$/$ e $2$ u $>$ x r $0$ a.cines $r_{2} < 0 < r_{1}$ dans $] - 1,1[$. Le graphe montre aussi $r_{1} > \vert r_{2}\vert$, le sommet
+encadrent les deux racines $r_{2} < 0 < r_{1}$ dans $] - 1,1[$. Le graphe montre aussi $r_{1} > \vert r_{2}\vert$, le sommet
+étant en $x = q/2 > 0$.
 
 **Question 8**
 
 **Stratégie.** La suite des coefficients est une différence de deux suites géométriques dont les rayons
-caossnovceirégsensocnetd $1$'u$/$ n $\vert re_{1}\vert$ soemt m $1/$ e $\vert rd_{2}$ e $\vert$,ddeiustxinscétrsieds'eanptrièèsrelsadqeureastyioonns7d.iffOérnenatpsp. lique la règle sur le rayon de
+associés sont $1/\vert r_{1}\vert$ et $1/\vert r_{2}\vert$, distincts d'après la question 7. On applique la règle sur le rayon de
+convergence d'une somme de deux séries entières de rayons différents.
 
 **Rédaction.** Posons $a = r_{1}^{k-1} - r_{2}^{k-1}$ pour $k \geqslant 2$.
 La série entière $\sum_{k\geqslant2}^{k} r_{1}^{k-1}z^{k}$ a pour rayon $1/r_{1}$ : pour $z /= 0$, le quotient de deux termes
 
-csion $\vert r$ sé $z$ c $\vert$ ut $<$ ifs $1$ veatutdi $\vert$ v $re_{1}^{k}$ r $zg^{k}e^{+}g^{1}$ r $\vert$ o$/$ s $\vert$ s $ri_{1}^{k}è^{-}$ r $e^{1}$ m $z^{k}$ e $\vert$ nt $=$ s $\vert$ i $r\vert_{1}rz\vert z$, $\vert$ d $>$ on $1$ c,:d'saopnrèrsayloanrèvgaluetd $1$ e$/$ d $\vert r$'A $\vert$ le $=$ m $1$ b$/$ e $r$ rt,(lcaarsé $r$ rie $>$ co $0$ n)v.erDgee
+consécutifs vaut $\vert r_{1}^{k}z^{k+1}\vert/\vert r_{1}^{k-1}z^{k}\vert = \vert r_{1}z\vert$, donc, d'après la règle de d'Alembert, la série converge
+si $\vert r_{1}z\vert < 1$ et diverge grossièrement si $\vert r_{1}z\vert > 1$ : son rayon vaut $1/\vert r_{1}\vert = 1/r_{1}$ (car $r_{1} > 0$). De
+même, $\sum_{k\geqslant2} r_{2}^{k-1}z^{k}$ a pour rayon $1/\vert r_{2}\vert$.
 
-$1 k-1 1 1 1 1$
-même, $\sum_{k\geqslant2} r_{2} z^{k}$ a pour rayon $1/\vert r_{2}\vert$.
-
-deuxD'saéprireèss elnatqièureesstoionnt d7,es $\vert rr_{2}$ a $\vert$ y $<$ ons $\vert rR_{1}\vert$, d$/=$ on $R$ c , $1$ l$/$ e $\vert rr_{1}$ a $\vert$ y $<$ on $1$ d$/$ e $\vert rl_{2}$ e $\vert$ u:r sloesmdmeeuxvaruatyo $m$ n $i$ s $n($ s $R$ ont$,R$ dis$)$ t.inDc'tosù. Or, si
-$a b a b$
+D'après la question 7, $\vert r_{2}\vert < \vert r_{1}\vert$, donc $1/\vert r_{1}\vert < 1/\vert r_{2}\vert$ : les deux rayons sont distincts. Or, si
+deux séries entières ont des rayons $R_{a} /= R_{b}$, le rayon de leur somme vaut $min(R_{a},R_{b})$. D'où
 
 $R = \frac{1}{r_{1}}$ et $R > 1$ puisque $0 < r_{1} < 1.$
 
@@ -306,15 +310,15 @@ $\square$
 **Commentaire du correcteur.** La règle « rayon de la somme $= min$ des rayons lorsqu'ils diffèrent
 » figure au programme de PSI ; l'appliquer sans vérifier que les deux rayons sont distincts serait
 une faute, car dans le cas $R_{a} = R_{b}$ on ne peut affirmer que $R \geqslant R_{a}$. C'est précisément pourquoi la
-qsounetsttioouns7stfraiicstaeimt éetnatbpliorsi $\vert$ t $ri_{2}$ f $\vert$ s $<$ car $\vert r_{1}r\vert$. $>$ On $0 >$ peu $r$ t eatus $r$ si $>$ con $\vert r$ cl $\vert$ u,reetp $a$ ar d$/$'A $a$ lem $\rightarrow$ b $r$ ert),amppaliisqcu'éesàt $ap_{k}$ lu(slelosn $ag_{k}$.
-$1 2 1 2 k+1 k 1$
+question 7 faisait établir $\vert r_{2}\vert < \vert r_{1}\vert$. On peut aussi conclure par d'Alembert appliqué à $a_{k}$ (les $a_{k}$
+sont tous strictement positifs car $r_{1} > 0 > r_{2}$ et $r_{1} > \vert r_{2}\vert$, et $a_{k+1}/a_{k} \rightarrow r_{1}$), mais c'est plus long.
 Le fait que $R > 1$ sera réutilisé aux questions 11 et 12.
 
 **Question 9**
 
-**S** dgéo **t** nn **r** é **a** tr **t** al **é**'lé **g** eq **i** eu **e** s**.** att $\alpha$ ioL $r$ n $a_{k}+$ scua $\beta$ rit $r$ ae $c_{k}$ t $\bigl($.é $P$ Ori $($ sn $X$ ti $d^{2}$ qéu $=$ teer $k$ em$)$ s $\bigr)$ t $i^{k}n^{\geqslant}$ le $e^{1}\alpha$ vt$,$ ré $\beta$ irnipfiôaemruelnedesevréalclaeuurqrruesenisncteiitoliiannleé7sa,i $P$ ràe $(X$ dra'ocri $=$ dnre $1$ es$)2$ d $=$ àis $0$ ctioneetcffit $P$ ecs $($ ie $X$:ntsl $=$ acos $2$ no$)$ slu $=$ tatin $p$ o $t_{2}$ ns.
-
-$1 2 2 2$
+**Stratégie.** La suite $\bigl(P(X_{2} = k)\bigr)_{k\geqslant1}$ vérifie une récurrence linéaire d'ordre $2$ à coefficients constants
+dont l'équation caractéristique est le trinôme de la question 7, à racines distinctes : la solution
+générale est $\alpha r_{1}^{k}+\beta r_{2}^{k}$. On détermine $\alpha,\beta$ par les valeurs initiales $P(X_{2} = 1) = 0$ et $P(X_{2} = 2) = p^{2}$.
 
 **Rédaction.** Posons $u_{k} = P(X_{2} = k)$ pour $k \geqslant 1$. D'après la question 6, $u_{k} = qu_{k-1} + pq u_{k-2}$
 pour tout $k \geqslant 3$ ; l'équation caractéristique associée est $X^{2} - qX - pq = 0$, dont les racines $r_{1} /= r_{2}$
@@ -335,12 +339,14 @@ $\alpha = \frac{p^{2}}{r_{1}(r_{1} - r_{2})}, \beta = -\frac{\alpha r_{1}}{r_{2}
 
 D'où, pour tout $k \geqslant 1$,
 
-$u_{k} = \frac{p^{2}}{r_{1} - r_{2}} \bigl(\frac{r_{1}}{r_{1}}^{k} - \frac{r_{2}}{r_{2}}^{k}\bigr) = \frac{p^{2}}{r_{1} - r_{2}} \Bigl(r_{1}^{k-1} - r_{2}^{k-1}\Bigr).$
+$\bigl( k k\bigr) \Bigl( k_{-1} k_{-1}\Bigr)$
+$u_{k} = \frac{p^{2}}{r_{1} - r_{2}} \frac{r_{1}}{r_{1}} - \frac{r_{2}}{r_{2}} = \frac{p^{2}}{r_{1} - r_{2}} r_{1} - r_{2} .$
 
 $\sqrt{q^{2} + 4pq}$
 Avec $r_{1} - r_{2} =$ :
 
-$\forall k \in \mathbb{N}^{\ast}, P(X_{2} = k) = \frac{2}{\surd}_{\frac{p}{q^{2} + 4pq}} \Bigl(r_{1}^{k-1} - r_{2}^{k-1}\Bigr).$
+$\forall k \in \mathbb{N} , P(X_{2} = k) = \frac{2}{\surd}_{\frac{p}{q^{2} + 4pq}} r_{1} - r_{2} .$
+$\ast \Bigl( k_{-1} k_{-1}\Bigr)$
 
 (La formule est valable dès $k = 1$ : elle donne bien $0$ pour $k = 1$ et $p^{2}$ pour $k = 2$.) $\square$
 
@@ -362,15 +368,21 @@ $k_{0}$, alors $X_{2} \geqslant k_{0} + 1$ est faux. Donc
 
 $(X_{2} = +\infty) = \bigcap_{k\in\mathbb{N}^{\ast}}(X_{2} \geqslant k).$
 
-décrCoaislscaunltdee, la probabilité. La suite $\bigl((X_{2} \geqslant k)\bigr)_{k\geqslant1}$ est décroissante pour l'inclusion. Par continuité
+Calcul de la probabilité. La suite $\bigl((X_{2} \geqslant k)\bigr)_{k\geqslant1}$ est décroissante pour l'inclusion. Par continuité
+décroissante,
 
-$P(X_{2} = +\infty) =_{k\rightarrow}lim_{+\infty}P(X_{2} \geqslant k) =_{k\rightarrow}lim_{+\infty}\Bigl(1 - \sum_{j=1}^{k-1}P(X_{2} = j)\Bigr) = 1 - \sum_{j=1}^{+\infty}P(X_{2} = j),$
+$P(X_{2} = +\infty) =_{k\rightarrow}lim_{+\infty}P(X_{2} \geqslant k) =_{k\rightarrow}lim_{+\infty} 1 - \sum_{j=1}^{k-1}P(X_{2} = j) = 1 - \sum_{j=1}^{+\infty}P(X_{2} = j),$
+$\Bigl( \Bigr)$
 
 sous réserve que la série converge, ce que l'on vérifie maintenant. D'après la question 9 et puisque
 $j-1$
 $\vert r_{1}\vert < 1$ et $\vert r_{2}\vert < 1$ (question 7), les deux séries géométriques $\sum_{j\geqslant1} r_{i}$ convergent, et
 
-$\sum_{j=1}^{+\infty}P(X_{2} = j) = \frac{p^{2}}{r_{1} - r_{2}} \left(\left(\sum_{1}^{j-1}_{j\geqslant1}r - \sum_{2}^{j-1}_{j\geqslant1}r \right)\right) = \frac{p^{2}}{r_{1} - r_{2}} \bigl(\frac{1}{1 - r_{1}} - \frac{1}{1 - r_{2}}\bigr).$
+$\left( \right)$
+$\sum_{j=1}^{+\infty}P(X_{2} = j) = \frac{p^{2}}{r_{1} - r_{2}} \left(\sum_{1}^{j-1}r - \sum_{2}^{j-1}r \right) = \frac{p^{2}}{r_{1} - r_{2}} \frac{1}{1 - r_{1}} - \frac{1}{1 - r_{2}} .$
+$\bigl( \bigr)$
+
+$j\geqslant1 j\geqslant1$
 
 Or
 $\frac{1}{1 - r_{1}} - \frac{1}{1 - r_{2}} = \frac{(1 - r_{2}) - (1 - r_{1})}{(1 - r_{1})(1 - r_{2})} = \frac{r_{1} - r_{2}}{(1 - r_{1})(1 - r_{2})},$
@@ -396,10 +408,12 @@ calcul effectif de la somme est donc indispensable, et l'identité $(1 - r_{1})(
 de la série entière $\sum P(X_{2} = k)z^{k}$, de rayon $R = 1/r_{1}$ (questions 8 et 9). On somme deux séries
 géométriques et on reconnaît $(1 - r_{1}z)(1 - r_{2}z) = 1 - qz - pqz^{2}$.
 
-**R** sér **é** i **d** es **ac** g **t** é **i** o **o** m **n** é**.** triSqouiets $z$ ci $\in$-de $\mathbb{C}$ ssaovuescc $\vert$ o $z$ n $\vert$ v $<$ erg $R$ en $=$ t a $1$ b$/$ s $ro^{1}$ l.umAleonrts. $\vert$ D $r^{1}$' $z$ a $\vert$ pr $<$ ès $1$ laetqu $\vert re^{2}$ s $z$ t $\vert$ io $\leqslant$ n 9 $\vert r,^{1}z\vert < 1$, donc les deux
+**Rédaction.** Soit $z \in \mathbb{C}$ avec $\vert z\vert < R = 1/r_{1}$. Alors $\vert r_{1}z\vert < 1$ et $\vert r_{2}z\vert \leqslant \vert r_{1}z\vert < 1$, donc les deux
+séries géométriques ci-dessous convergent absolument. D'après la question 9,
 
-$G_{X2}(z) = \sum_{k=1}^{+\infty}P(X_{2} = k)z^{k} = \frac{p^{2}}{r_{1} - r_{2}} \sum_{1}^{+\infty}_{k=2}\bigl(r^{k-1} - r_{2}^{k-1}\bigr)z^{k}$
+$G_{X2}(z) = \sum_{k=1}^{+\infty}P(X_{2} = k)z^{k} = \frac{p^{2}}{r_{1} - r_{2}} \sum_{1}^{+\infty}\bigl(r^{k-1} - r_{2}^{k-1}\bigr)z^{k}$
 
+$k=2$
 (le terme $k = 1$ est nul). Pour $i \in \{1,2\}$,
 
 $\sum_{i}^{k-1}r z^{k} = z \sum_{k=2}^{+\infty}(r_{i}z)^{k-1} = z \cdot \frac{r_{i}z}{1 - r_{i}z} = \frac{r_{i}z}{1 - r_{i}z}.$
@@ -407,7 +421,8 @@ $+\infty 2$
 
 $k=2$
 Donc
-$G_{X2}(z) = \frac{p^{2}z^{2}}{r_{1} - r_{2}} \bigl(\frac{r_{1}}{1 - r_{1}z} - \frac{r_{2}}{1 - r_{2}z}\bigr) = \frac{p^{2}z^{2}}{r_{1} - r_{2}} \cdot \frac{r_{1}(1 - r_{2}z) - r_{2}(1 - r_{1}z)}{(1 - r_{1}z)(1 - r_{2}z)} = \frac{p^{2}z^{2}}{(1 - r_{1}z)(1 - r_{2}z)},$
+$G_{X2}(z) = \frac{p^{2}z^{2}}{r_{1} - r_{2}} \frac{r_{1}}{1 - r_{1}z} - \frac{r_{2}}{1 - r_{2}z} = \frac{p^{2}z^{2}}{r_{1} - r_{2}} \cdot \frac{r_{1}(1 - r_{2}z) - r_{2}(1 - r_{1}z)}{(1 - r_{1}z)(1 - r_{2}z)} = \frac{p^{2}z^{2}}{(1 - r_{1}z)(1 - r_{2}z)},$
+$\bigl( \bigr)$
 
 puisque $r_{1}(1 - r_{2}z) - r_{2}(1 - r_{1}z) = r_{1} - r_{2}$. Enfin
 
@@ -420,7 +435,9 @@ $\square$
 
 **Commentaire du correcteur.** La fonction génératrice n'a de sens comme $E(z^{X2})$ que parce que
 $P(X_{2} = +\infty) = 0$ : citer la question 10 est ici indispensable. Le dénominateur ne s'annule pas sur le
-dp $G$ il $($ su $z$ qs$)$ u $($ re $1$ ap $\vert-z$ id $\vert q$ e $<z$:$-R$ m $p$ pu $q$ ul $z$ ti $i_{2}$ spq$)$ lui $=$ eer $p$ sl $e_{2}$ as $zr_{2}$ réac;cucirn'ereesstnscloaendmte $1$ éQt$/$ h $r$ 6 $o^{1}$ dpeeatrq $1$ u $z/^{k}ri^{2}$ se,etrdaseoemmmompdeluorylepéseo $R$ uerne $k$ tQ $\geqslant1$ 3$/$ 3 $3\vert$. $r,^{2}$ c $\vert$ e $>$ qu $R$ i.dVoanrnieandtierepcotessmibelnet,
+disque $\vert z\vert < R$ puisque ses racines sont $1/r_{1}$ et $1/r_{2}$, de modules $R$ et $1/\vert r_{2}\vert > R$. Variante possible,
+plus rapide : multiplier la récurrence de Q6 par $z^{k}$ et sommer pour $k \geqslant 3$, ce qui donne directement
+$G(z)(1 - qz - pqz^{2}) = p^{2}z^{2}$ ; c'est la méthode qui sera employée en Q33.
 
 **Question 12**
 
@@ -435,8 +452,8 @@ ont le même rayon $R > 1$. Elles convergent donc absolument en $z = 1$ : les s�
 
 $\sum_{k\geqslant1}kP(X_{2} = k)$ et $\sum_{k\geqslant2}k(k - 1)P(X_{2} = k)$
 
-convergent. $\bigl( \bigr)$
-La première donne : la famille $kP(X_{2} = k) k_{\geqslant1}$ est sommable, donc $X_{2}$ (presque sûrement finie
+convergent.
+La première donne : la famille $\bigl(kP(X_{2} = k)\bigr)_{k\geqslant1}$ est sommable, donc $X_{2}$ (presque sûrement finie
 d'après la question 10) est d'espérance finie.
 La seconde donne la convergence de $\sum_{k} k(k-1)P(X_{2} = k)$, donc, par somme avec la précédente,
 celle de $\sum_{k} k^{2}P(X_{2} = k)$ : $X_{2}^{2}$ est d'espérance finie, et par conséquent $X_{2}$ admet une variance,
@@ -456,9 +473,8 @@ perd la moitié de la question.
 **Question 13**
 
 **Stratégie.** Plutôt que de dériver un quotient, on dérive l'identité polynomiale $D(z)G(z) = p^{2}z^{2}$
-opùui $D$ s $G(z_{\prime})_{\prime}(=1)1=-Eq\bigl(zX-p(qXz^{2}$.$-$ D $1$ e$)$ u $\bigr)$ x, edtérlaivfaotriomnusleévdaeluKéeœsneing- $z$ H $=$ uy $1$ gednosncnoennctlusut.ccessivement $G^{\prime}(1) = E(X_{2})$
-
-$2 2$
+où $D(z) = 1-qz-pqz^{2}$. Deux dérivations évaluées en $z = 1$ donnent successivement $G^{\prime}(1) = E(X_{2})$
+puis $G^{\prime\prime}(1) = E\bigl(X_{2}(X_{2} - 1)\bigr)$, et la formule de Kœnig-Huygens conclut.
 
 **Rédaction.** Notons $G = G_{X2}$ et $D(z) = 1 - qz - pqz^{2}$. D'après la question 11,
 
@@ -486,9 +502,9 @@ $1 + 2p - p^{2} - 2p^{3}$. Donc
 
 $p^{2}G^{\prime\prime}(1) = 2p + \frac{2 + 4p - 2p^{2} - 4p^{3}}{p^{2}}, G^{\prime\prime}(1) = \frac{2}{p} + \frac{2 + 4p - 2p^{2} - 4p^{3}}{p^{4}} = \frac{2}{p^{4}} + \frac{4}{p^{3}} - \frac{2}{p^{2}} - \frac{2}{p}.$
 
-ComVmareia $Gn_{\prime}c_{\prime}($ e $1$.$)$ P $=$ o $E$ so $\bigl($ n $X$ s $u(X= -1/1p)$, $\bigr)$ d $=$ e $E$ so $($ r $X$ t $e_{2})$ qu$-$ e $EE((XX_{2}))$, $= u^{2} + u$ et $G^{\prime\prime}(1) = 2u^{4} + 4u^{3} - 2u^{2} - 2u$.
+Variance. Posons $u = 1/p$, de sorte que $E(X_{2}) = u^{2} + u$ et $G^{\prime\prime}(1) = 2u^{4} + 4u^{3} - 2u^{2} - 2u$.
+Comme $G^{\prime\prime}(1) = E\bigl(X_{2}(X_{2} - 1)\bigr) = E(X_{2}^{2}) - E(X_{2})$,
 
-$2 2 2 2$
 $V (X_{2}) = E(X_{2}^{2}) - E(X_{2})^{2} = G^{\prime\prime}(1) + E(X_{2}) - E(X_{2})^{2}.$
 
 Or $E(X_{2})^{2} = (u^{2} + u)^{2} = u^{4} + 2u^{3} + u^{2}$, donc
@@ -565,9 +581,9 @@ récurrence, les deux autres décalent simplement les termes. C'est la matrice c
 
 **Rédaction.** Soit $k \in \mathbb{N}^{\ast}$. On a
 
-$U_{k+1} = \left(\left(PPP\left((XXX_{3}^{3} === kkk +++ 321\right))\right)\right).$
-
-$3$
+$\left(P\left(X_{3} = k + 3\right)\right)$
+$U_{k+1} = \left(P X_{3} = k + 2 \right).$
+$P(X_{3} = k + 1)$
 
 Comme $k + 3 > 3$, la question 15 donne
 
@@ -575,7 +591,9 @@ $P(X_{3} = k + 3) = q P(X_{3} = k + 2) + pq P(X_{3} = k + 1) + p^{2}q P(X_{3} = 
 
 tandis que les deux dernières composantes de $U_{k+1}$ sont les deux premières de $U_{k}$. Ainsi $U_{k+1} = MU_{k}$
 avec
-$M = \left(\left(10q p01q p00^{2}q\right)\right) \in \mathcal{M}_{3}(\mathbb{R}).$
+$\left(q pq p^{2}q\right)$
+$M = \left(1 0 0 \right) \in \mathcal{M}_{3}(\mathbb{R}).$
+$0 1 0$
 
 $\square$
 
@@ -592,13 +610,16 @@ ligne, qui ne contient que deux termes).
 
 **Rédaction.** Avec la convention $\chi_{M}(X) = det(XI_{3} - M)$ :
 
-$\chi_{M}(X) = \vert X--1 q -Xpq -p0^{2}q\vert.$
+$X - q -pq -p^{2}q$
+$\chi_{M}(X) = \vert -1 X 0 \vert.$
 
 $0 -1 X$
 
 Développons selon la première colonne :
 
-$\chi_{M}(X) = (X - q)\vert-X1 X0 \vert - (-1)\vert--p1q -Xp^{2}q\vert = (X - q)X^{2} + \bigl( - pqX - p^{2}q\bigr).$
+$X 0 -pq -p^{2}q 2 \bigl( 2 \bigr)$
+$\chi_{M}(X) = (X - q)\vert \vert - (-1)\vert \vert = (X - q)X + - pqX - p q .$
+$-1 X -1 X$
 
 D'où
 $\chi_{M}(X) = X^{3} - qX^{2} - pqX - p^{2}q.$
@@ -661,9 +682,8 @@ coefficients réels, cela force $\chi_{M}$ à n'avoir qu'une seule racine réell
 
 **Rédaction.** Vérification. En développant,
 
-$(X - p)\chi_{M}(X) = (X_{4} - p)\bigl(X_{3}^{3} - qX_{2}^{2} - p_{2}qX - p^{2}q\bigr)_{3} 2 2 3$
-
-$= X - qX - pqX - p qX - pX + pqX + p qX + p q$
+$(X - p)\chi_{M}(X) = (X - p)\bigl(X^{3} - qX^{2} - pqX - p^{2}q\bigr)$
+$= X^{4} - qX^{3} - pqX^{2} - p^{2}qX - pX^{3} + pqX^{2} + p^{2}qX + p^{3}q$
 $= X^{4} - (p + q)X^{3} + 0 \cdot X^{2} + 0 \cdot X + qp^{3} = X^{4} - X^{3} + qp^{3},$
 
 puisque $p + q = 1$. Posons $\psi(X) = X^{4} - X^{3} + qp^{3}$, de sorte que $\psi = (X - p)\chi_{M}$.
@@ -674,13 +694,14 @@ Elle prend donc chaque valeur au plus une fois sur chacun de ces deux intervalle
 racines réelles distinctes.
 Précisons avec les multiplicités. Une racine réelle multiple de $\psi$ annule $\psi^{\prime}$, donc vaut $0$ ou $3/4$ ;
 or $\psi(0) = qp^{3} > 0$, donc $0$ n'est pas racine. Deux cas :
-•• ssmiiu $\psi\psi$ lt $\left($ i $33$ p$//$ l $44$ ic $\right)$ it $<=$ é $200$.,, a $\psi$ loarsex $3$ a$/$ c $4$ teemstelnetmdienuixmruamcindees $\psi$ réeetlle $\psi$ s, $>$ to $0$ utaeislleduerusx:s $3$ im$/4$ pleesst;l'unique racine réelle, de
-
+• si $\psi\left(3/4\right) < 0$, $\psi$ a exactement deux racines réelles, toutes deux simples ;
+• si $\psi 3/4 = 0$, alors $3/4$ est le minimum de $\psi$ et $\psi > 0$ ailleurs : $3/4$ est l'unique racine réelle, de
+multiplicité $2$.
 (Le cas $\psi(3/4) > 0$ est exclu car $\psi(p) = p^{4} -p^{3} +qp^{3} = p^{3}(p-1+q) = 0$ : $p$ est racine de $\psi$.) Dans
 les deux cas, $\psi$ **possède exactement deux racines réelles comptées avec multiplicité**.
 Conclusion. $\chi_{M}$ est un polynôme réel de degré $3$ ; scindé sur $\mathbb{C}$ (théorème de d'Alembert-Gauss),
-smeuslrtaipcliinceitsénvoanurtée $1$ lloeus v $3$ o.nCt opmarmpeai $\psi$ res $=$ co $(X$ nju$-$ gu $p$ é$)$ e $\chi$ s, d,ocnecnsoomnbnroempboruerd $\psi$ e rvaacuinte $1$ s $+$ rée $\bigl($ lcleelsuciodmep $\chi$ tée $\bigr)$ s.avSe'icl
-$M M$
+ses racines non réelles vont par paires conjuguées, donc son nombre de racines réelles comptées avec
+multiplicité vaut $1$ ou $3$. Comme $\psi = (X - p)\chi_{M}$, ce nombre pour $\psi$ vaut $1 + \bigl($ celui de $\chi_{M}\bigr)$. S'il
 valait $3$ pour $\chi_{M}$, $\psi$ en aurait $4 > 2$ : impossible. Donc
 
 $\chi_{M}$ admet exactement une racine réelle, à savoir $\lambda_{1} \in]0,1[$ (question 18), et elle est simple.
@@ -733,12 +754,13 @@ D'après la question 20, $M = QDQ^{-1}$ avec $Q \in GL_{3}(\mathbb{C})$ et $D = 
 $QD^{k-1}Q^{-1}$ et
 $U_{k} = QD^{k-1} Q^{-1}U_{1}.$
 
-$-_{1} \left(v_{1}\right)$
-Posons $V = Q U_{1} = \left(vv_{2}\right) \in \mathcal{M}_{3,1}(\mathbb{C})$ et notons $(w_{1},w_{2},w_{3})$ la troisième ligne de $Q$. Comme
-
-$k_{-1} \left( \lambda_{1 k-1}^{k-1}v_{1} \right) 3$
-
-$D V = \left(_{\frac{\lambda_{2}}{\lambda_{2}}k-1}v2 \right)$, la troisième composante de $U_{k}$ vaut
+$\left(v_{1}\right)$
+Posons $V = Q^{-1}U_{1} = \left(v_{2}\right) \in \mathcal{M}_{3,1}(\mathbb{C})$ et notons $(w_{1},w_{2},w_{3})$ la troisième ligne de $Q$. Comme
+$v_{3}$
+$\left( k-1 \right)$
+$\lambda_{1} v_{1}$
+$D^{k-1}V = \left( k^{-1}v2 \right)$, la troisième composante de $U_{k}$ vaut
+$\frac{\lambda_{2}}{\lambda_{2}}k-1$
 $v_{3}$
 
 $P(X_{3} = k) = \bigl(U_{k}\bigr)_{3} = w_{1}v_{1} \lambda_{1}^{k-1} + w_{2}v_{2} \lambda_{2}^{k-1} + w_{3}v_{3} \lambda_{2}^{k-1}.$
@@ -834,10 +856,11 @@ $P(X_{3} = k) = A\lambda_{1}^{k-1} + B \lambda_{2} + C \lambda_{2}^{k-1}$
 $\frac{1 e}{C} \frac{,B}{B}$
 et $= B$, soit $A \in \mathbb{R}$ et $C =$ .
 
-$\lambda_{k-}É_{1}$ c $=$ rit $ru_{k}r_{-}e_{1}$ t $\bigl($ r $c$ ig $o$ o $s$ n $(($ o $k$ m$-$ ét $1$ ri$)$ q $\theta$ u$)$ e $+$. $i$ É $s$ c $i$ r $n$ i $($ v $($ o $k$ n$-$ s $\lambda1_{2})\theta=)\bigr)$, $ree^{i}t^{\theta}$ avec $r = \vert\lambda_{2}\vert > 0$ et $\theta$ un argument de $\lambda_{2}$. Alors
+Écriture trigonométrique. Écrivons $\lambda_{2} = re^{i\theta}$ avec $r = \vert\lambda_{2}\vert > 0$ et $\theta$ un argument de $\lambda_{2}$. Alors
+$\lambda_{2}^{k-1} = r^{k-1}\bigl(cos((k - 1)\theta) + isin((k - 1)\theta)\bigr)$, et
 
-$2$
-$B\lambda_{2}^{k-1} + B \lambda_{2}^{k-1} = 2Re\Bigl(B\lambda_{2}^{k-1}\Bigr) = 2r^{k-1}\Bigl(Re(B)cos((k - 1)\theta) - Im(B)sin((k - 1)\theta)\Bigr).$
+$k_{-1} k-1 \Bigl( k_{-1}\Bigr) k_{-1}\Bigl( \Bigr)$
+$B\lambda_{2} + B \lambda_{2} = 2Re B\lambda_{2} = 2r Re(B)cos((k - 1)\theta) - Im(B)sin((k - 1)\theta) .$
 
 En posant
 $a = A \in \mathbb{R}, b = 2Re(B) \in \mathbb{R}, c = -2Im(B) \in \mathbb{R},$
@@ -857,7 +880,8 @@ c'est $c = -2Im(B)$, car $Re(BW) = Re(B)Re(W) - Im(B)Im(W)$.
 **Question 24**
 
 **Stratégie.** Enchaînement de quatre étapes courtes. $q < \lambda_{1}$ vient du signe de $\chi_{M}(q)$ et du tableau
-d $\vert z$ e$-$ va $1$ r $\vert_{2}$ ia $=$ tio $\vert$ n $z$ s $\vert_{2}$ d$-$ e $2$ Q $R$ 1 $e$ 8 $(z$. $)$ L $+$ a $1$ s.oEmnmfiendlaesrerlaactiinoens $\psi$ d $($ o $\lambda$ n$)$ n $=$ e $R0$, $e($ s $\lambda$ o $i^{2}$ t$)\lambda<_{3}(0\lambda$.$-$ L $1$ e$)$ m $=$ o$-$ du $q$ l $pe_{3}$, $\vert\lambda c^{2}$ om$-$ p $1$ a $\vert$ reselecsamlcuoldeupleasr.
+de variations de Q18. La somme des racines donne $Re(\lambda_{2}) < 0$. Le module $\vert\lambda_{2} - 1\vert$ se calcule par
+$\vert z -1\vert^{2} = \vert z\vert^{2} -2Re(z)+1$. Enfin la relation $\psi(\lambda) = 0$, soit $\lambda^{3}(\lambda-1) = -qp^{3}$, compare les modules.
 
 **Rédaction.** (i) $q < \lambda_{1}$. On calcule
 
@@ -881,7 +905,8 @@ $\vert\lambda_{2} - 1\vert^{2} = \vert\lambda_{2}\vert^{2} - 2Re(\lambda_{2}) + 
 
 car $\vert\lambda_{2}\vert^{2} > 0$ ( $\lambda_{2} /= 0$ puisque $\chi_{M}(0) = -p^{2}q /= 0$) et $-2Re(\lambda_{2}) > 0$ d'après (ii). D'où $\vert\lambda_{2} - 1\vert > 1$ .
 
-véri(fiievn)t $\vert\lambda X_{2}\vert_{3}(<X\lambda-_{1}$. $1$ D$)$ ' $=$ ap$-$ rè $q$ s $pl_{3}$ a. qDuoenstcio:n 19, $\lambda_{1}$ et $\lambda_{2}$ sont racines de $\psi(X) = X^{4}-X^{3}+qp^{3}$, c'est-à-dire
+(iv) $\vert\lambda_{2}\vert < \lambda_{1}$. D'après la question 19, $\lambda_{1}$ et $\lambda_{2}$ sont racines de $\psi(X) = X^{4}-X^{3}+qp^{3}$, c'est-à-dire
+vérifient $X^{3}(X - 1) = -qp^{3}$. Donc :
 
 $\lambda_{1}^{3}(1 - \lambda_{1}) = qp^{3}$ et $\vert\lambda_{2}\vert^{3} \vert\lambda_{2} - 1\vert = \vert\lambda_{2}^{3}(\lambda_{2} - 1)\vert = qp^{3}.$
 
@@ -902,24 +927,25 @@ $\square$
 **Commentaire du correcteur.** C'est une question en quatre marches, chacune utilisant la
 précédente : sauter (ii) rend (iii) impossible. Deux détails de rigueur : il faut savoir que $\chi_{M}$ est
 négatif avant $\lambda_{1}$ et positif après (c'est le tableau de variations de Q18, pas seulement le fait que $\lambda_{1}$
-sl'oéiqturiavcailneen)t,deet iQl 2fa5uptovsésriibfileer: $\lambda l_{2}$ e$/=$ ter $0$ maevaonstcidll'aanffitremsterst $\vert$ r $\lambda$ i $c_{2}$ t $\vert^{2}$ em $>$ e $0$ n.t Lnéegrléigsuealtbalte $\vert$ d $\lambda e_{2}$ v $\vert$ a $<$ nt $\lambda\lambda_{1 k}$ e.st ce qui rend
-
-$1$
+soit racine), et il faut vérifier $\lambda_{2} /= 0$ avant d'affirmer $\vert\lambda_{2}\vert^{2} > 0$. Le résultat $\vert\lambda_{2}\vert < \lambda_{1}$ est ce qui rend
+l'équivalent de Q25 possible : le terme oscillant est strictement négligeable devant $\lambda_{1}^{k}$.
 
 **Question 25**
 
 **Stratégie.** Dans l'écriture réelle de la question 23, le terme oscillant est majoré en module par
-$($ l' $\vert$ é $b$ q $\vert$ u $+$ iv $\vert$ a $c$ l $\vert$ e$)$ n $rt^{k-}e^{1}$ n advéeccou $r$ le. $= \vert\lambda_{2}\vert < \lambda_{1}$ : il est donc négligeable devant $\lambda_{1}^{k-1}$. Comme $a = A > 0$,
+$(\vert b\vert + \vert c\vert)r^{k-1}$ avec $r = \vert\lambda_{2}\vert < \lambda_{1}$ : il est donc négligeable devant $\lambda_{1}^{k-1}$. Comme $a = A > 0$,
+l'équivalent en découle.
 
-**R** av **é** e **d** c **a** $r$ **c** $=$ **tio** $\vert\lambda$ **n.** $\vert$. PRoeuprretnoounts $k$ l,a question 23 : $P(X_{3} = k) = a\lambda_{1}^{k-1}+r^{k-1}\bigl(bcos((k-1)\theta)+csin((k-1)\theta)\bigr)$
-
-$2$
+**Rédaction.** Reprenons la question 23 : $P(X_{3} = k) = a\lambda_{1}^{k-1}+r^{k-1}\bigl(bcos((k-1)\theta)+csin((k-1)\theta)\bigr)$
+avec $r = \vert\lambda_{2}\vert$. Pour tout $k$,
 
 $\vert r^{k-1}\bigl(bcos((k - 1)\theta) + csin((k - 1)\theta)\bigr)\vert \leqslant (\vert b\vert + \vert c\vert)r^{k-1},$
 
-donc $\bigl( \bigr)_{k-1}$
-$\vert\frac{P(X_{3} = k)}{a\lambda^{k-1}}_{1} - 1\vert \leqslant \frac{\vert b\vert + \vert c\vert}{a} \frac{r}{\lambda_{1}} -_{k}-_{\rightarrow}-_{+}-_{\infty}\rightarrow 0,$
+donc $k_{-1}$
+$\vert\frac{P(X_{3} = k)}{a\lambda^{k-1}} - 1\vert \leqslant \frac{\vert b\vert + \vert c\vert}{a} \frac{r}{\lambda_{1}} -_{k}-_{\rightarrow}-_{+}-_{\infty}\rightarrow 0,$
+$\bigl( \bigr)$
 
+$1$
 puisque $0 \leqslant r/\lambda_{1} < 1$ (question 24) et $a = A > 0$ (question 22). Donc
 
 $P(X_{3} = k)_{k\rightarrow}\sim_{+\infty} A\lambda_{1}^{k-1} = \frac{A}{\lambda_{1}} \lambda_{1}^{k}.$
@@ -949,7 +975,9 @@ Les racines entières éventuelles divisent le terme constant.
 
 $\chi_{M}(X) = X^{3} - \frac{1}{4}X^{2} - \frac{3}{16}X - \frac{9}{64}.$
 
-Donc $\chi_{M}\bigl(\frac{X}{4}\bigr) = \frac{X^{3}}{64} - \frac{1}{4} \cdot \frac{X^{2}}{16} - \frac{3}{16} \cdot \frac{X}{4} - \frac{9}{64} = \frac{1}{64}\Bigl(X^{3} - X^{2} - 3X - 9\Bigr).$
+Donc
+$\chi_{M} \frac{X}{4} = \frac{X^{3}}{64} - \frac{1}{4} \cdot \frac{X^{2}}{16} - \frac{3}{16} \cdot \frac{X}{4} - \frac{9}{64} = \frac{1}{64} X - X - 3X - 9 .$
+$\bigl( \bigr) \Bigl( 3 2 \Bigr)$
 
 Posons $R(X) = X^{3} - X^{2} - 3X - 9$. Si $d \in \mathbb{N}^{\ast}$ est racine de $R$, alors $d$ divise le terme constant $9$,
 donc $d \in \{1,3,9\}$. On teste : $R(1) = 1 - 1 - 3 - 9 = -12 /= 0$, $R(9) = 729 - 81 - 27 - 9 = 612 /= 0$,
@@ -989,20 +1017,24 @@ $\sqrt{2} \sqrt{2}$
 Les racines de $R$, donc de $\chi_{M}(X/4)$, sont ainsi $3$, $-1 + i$ et $-1 - i$ . Enfin, $z$ est racine de $\chi_{M}$
 si et seulement si $4z$ est racine de $X \mapsto \chi_{M}(X/4)$. D'où
 
-$Sp_{\mathbb{C}}(M) = \Bigl\{\lambda_{1} = \frac{3}{4}, \lambda_{2} = \frac{-1 + i}{4}\sqrt{2}, \lambda_{2} = \frac{-1 - i}{4}\sqrt{2}\Bigr\}.$
+$\Bigl\{ \sqrt{2} \sqrt{2}\Bigr\}$
+$Sp_{\mathbb{C}}(M) = \lambda_{1} = \frac{3}{4}, \lambda_{2} = \frac{-1 + i}{4}, \lambda_{2} = \frac{-1 - i}{4} .$
 
 Contrôles. Somme des racines : $\frac{3 - 1 - 1}{4} = \frac{1}{4} = q \checkmark$. Produit : $\frac{3}{4} \cdot \frac{1 + 2}{16} = \frac{9}{64} = p^{2}q \checkmark$. Enfin
 $\sqrt{3}$
-$\vert\lambda_{2}\vert = 4 \approx 0,433 < \frac{3}{4} = \lambda_{1}$, conformément à la question 24, et $Re(\lambda_{2}) = -\frac{1}{4} < 0 \checkmark$. $\square$
+$\vert\lambda_{2}\vert = \approx 0,433 < \frac{3}{4} = \lambda_{1}$, conformément à la question 24, et $Re(\lambda_{2}) = -\frac{1}{4} < 0 \checkmark$. $\square$
+$4$
 
 **Commentaire du correcteur.** La vérification par les relations coefficients-racines coûte deux
 lignes et sécurise le résultat : c'est exactement le genre de contrôle qu'une copie doit s'imposer avant
 d'enchaîner sur la question suivante. Piège d'échelle : les racines de $\chi_{M}$ sont les racines de $R$ divisées
 par $4$, pas multipliées.
 
-$Im \vert^{z\vert} = 1$
+$\vert z\vert = 1$
+$Im$
 
-$\lambda_{2} \vert^{z\vert} = \lambda^{1}$
+$\vert z\vert = \lambda1$
+$\lambda_{2}$
 
 $r = \frac{\surd 3}{4} \theta$
 
@@ -1035,7 +1067,8 @@ $m = \frac{27/64}{\cdot} = \frac{27/64}{27/32} = \frac{32}{64} = \frac{1}{2}.$
 $\frac{3}{4} \frac{9}{8}$
 
 D'où
-$P(X_{3} = k)_{k\rightarrow}\sim_{+\infty} \frac{1}{2} \bigl(\frac{3}{4}\bigr)^{k} (p = 3/4).$
+$\bigl( \bigr)^{k}$
+$P(X_{3} = k)_{k\rightarrow}\sim_{+\infty} \frac{1}{2} \frac{3}{4} (p = 3/4).$
 
 Contrôle numérique. La récurrence de Q15 donne $P(X_{3} = 20) \approx 1,5857 \cdot 10^{-3}$ tandis que
 $\frac{1}{2}(3/4)^{20} \approx 1,5856 \cdot 10^{-3}$ : le quotient des deux vaut $1,00008$. $\square$
@@ -1175,13 +1208,13 @@ pour laquelle l'énoncé impose $t > p$ en Q31. Toute la question tient dans la 
 
 **Question 33**
 
-**S** Pde **t** o **r** u $G$ **a** r **t** l **é**'e **g** xe **i** p **e** llr**.** ee-smsLiêoamnm,e,oandjo'moraùutliutoinnpeldiéeeqlluaaarqtéuicoeunsrtrdieounncp3er2epmdaorien $z$ r $n^{k}$ deeeltagorcéno.nsovmermgeen:celaabsosomlumeedseelraéseéxrpieripmoeuern $\vert z$ f $\vert$ on $<$ ct $1$ i$/$ o $t$ n.
+**Stratégie.** La majoration de la question 32 donne la convergence absolue de la série pour $\vert z\vert < 1/t$.
+Pour l'expression, on multiplie la récurrence par $z^{k}$ et on somme : la somme se réexprime en fonction
+de $G_{Xn}$ elle-même, d'où une équation du premier degré.
 
-$Xn$
-
-c **R** $k$ o$)$ **é** m $zd^{k}$ p $\vert$ **a** a **c** $\leqslant$ r **t** a **i** i **o** s $($ o **n** $t\vert$ n**.** $z\vert$ d$)^{k}$ eD,soétmreiraemisneàe gtdeéernmdéréeafislnpidot'isuoinntie.fs,Sséolraiites $z$ égri $\in$ éeom $\mathbb{C}$ éatvr $P$ ieqc $($ u $X\vert$ e $z\vert$ c $=<$ on $k$ v $1)$ e$/z$ r $tg_{k}$.ecDnot'neavpperruègsiesqlaaubeqsuo $0$ elus $<$ tmioen $t$ n $\vert$ t $z$ 3. $\vert$ 2D, $<$ o $\vert P$ n $1$ c $($. $X^{n}$ Pa $=$ r
-
-$\sum_{k} n$
+**Rédaction.** Domaine de définition. Soit $z \in \mathbb{C}$ avec $\vert z\vert < 1/t$. D'après la question 32, $\vert P(X_{n} =$
+$k)z^{k}\vert \leqslant (t\vert z\vert)^{k}$, terme général d'une série géométrique convergente puisque $0 < t\vert z\vert < 1$. Par
+comparaison de séries à termes positifs, la série $\sum_{k} P(X_{n} = k)z^{k}$ converge absolument. Donc
 
 $G_{Xn}(z) = \sum_{k=1}^{+\infty}P(X_{n} = k)z^{k}$
 
@@ -1194,10 +1227,11 @@ $\sum_{i=1}^{n} qp^{i-1}u_{k-i}$ pour $k > n$. Donc
 $G(z)-p^{n}z^{n} = \sum_{k>n}u_{k}z^{k} = \sum_{k>n i=1}^{n}\sum qp^{i-1}u_{k-i}z^{k} = \sum_{i=1}^{n}qp^{i-1}z\sum_{k>n}^{i}u_{k-i}z^{k-i} = \sum_{i=1}^{n}qp^{i-1}z^{i} \sum_{j>n-i}u_{j}z^{j},$
 
 l'interversion des deux sommations étant licite car la famille double est sommable (majoration
-$\vert$ d $q$ o $pn^{i-}c^{1}u z^{k}\vert u\leqslant z_{j}q(=t\vert z\vert)$ et $unz_{j}$ es $=$ t fi $G$ n $($ i $z$)$)$.. IOlrvipeonutr $i \geqslant 1$ on a $n - i < n$, et $u_{j} = 0$ pour $j < n$,
-$\sum_{j>n-i}^{k-i} j \sum_{j\geqslant n}^{k} j$
+$\vert qp^{i-1}u z^{k}\vert \leqslant q(t\vert z\vert)$ et $n$ est fini). Or pour $i \geqslant 1$ on a $n - i < n$, et $u_{j} = 0$ pour $j < n$,
+donc $\sum_{j>n-i}^{k-i} u_{j}z^{j} = \sum_{j\geqslant n}^{k} u_{j}z^{j} = G(z)$. Il vient
 
-$G(z) - p^{n}z^{n} = G(z) \cdot q \sum_{i=1}^{i-1}^{n}p z^{i},$ soit $G(z)\Bigl(1 - q \sum_{i=1}^{i-1}^{n}p z^{i}\Bigr) = p^{n}z^{n}.$
+$n \Bigl( n \Bigr)$
+$G(z) - p^{n}z^{n} = G(z) \cdot q \sum_{i=1}^{i-1}p z^{i},$ soit $G(z) 1 - q \sum_{i=1}^{i-1}p z^{i} = p^{n}z^{n}.$
 
 Comme $\vert z\vert < 1/t < 1/p$, on a $pz /= 1$ et
 
@@ -1208,7 +1242,9 @@ d'où
 $n$
 $1 - q \sum_{i=1}^{i-1}p z^{i} = \frac{(1 - pz) - qz\bigl(1 - (pz)^{n}\bigr)}{1 - pz} = \frac{1 - pz - qz + qp^{n}z^{n+1}}{1 - pz} = \frac{qp^{n}z^{n+1} - z + 1}{1 - pz},$
 
-e:fancs'tuieltuislr'iasvanannututl $p$ a $1z$ i.t $+$ Oen $q$ n $zzp_{0}=$ e,ul $z$ ta.droEenlnacfitindoinvleiscfeia-rdc:teesusurs $1$ d$-$ on $q$ n $\sum_{i=1}^{n}$ erait $pp^{i- n}z_{0}^{1 n}z^{i}=$ ne $0$,s'daonnncul $ze_{0}$ p $=$ as $0$ s,uarlolersdqisuq'uene $\vert zz\vert=<01$ c$/$ e $t$
+en utilisant $pz + qz = z$. Enfin le facteur $1 - q \sum_{i=1}^{n} p^{i-1}z^{i}$ ne s'annule pas sur le disque $\vert z\vert < 1/t$
+: s'il s'annulait en $z_{0}$, la relation ci-dessus donnerait $p^{n}z_{0}^{n} = 0$, donc $z_{0} = 0$, alors qu'en $z = 0$ ce
+facteur vaut $1$. On peut donc diviser :
 
 $\forall z \in \mathbb{C}, \vert z\vert < \frac{1}{t}, G_{Xn}(z) = \frac{p^{n}z^{n}(1 - pz)}{qp^{n}z^{n+1} - z + 1}$
 
@@ -1229,8 +1265,8 @@ est « gratuit » et indispensable pour parler de $E(X_{n})$ à la question suiv
 converge en $1$ et $E(X_{n}) = G_{Xn}^{\prime}(1)$. On dérive le quotient obtenu en Q33.
 
 **Rédaction.** Existence. D'après la question 33, la série entière $\sum_{k} P(X_{n} = k)z^{k}$ a un rayon de
-caobnsovleurmgeennctee $R$ n $z\geqslant=1/1t$: $>$ la $1$ f.amLiallesé $\bigl($ r $k$ ie $P$ d $(X$ é $r_{n}$ iv $=$ ée $k\sum_{k})\bigr)_{k\geqslant}k_{1}P$ e $($ s $Xt^{n}$ so $=$ mm $k)$ a $zb^{k}l^{-}$ e$.^{1}$ Caolme mmeêm $Xe_{n}$ reasytopnr,esdqounecscûornevmeergnet
-
+convergence $R \geqslant 1/t > 1$. La série dérivée $\sum_{k} kP(X_{n} = k)z^{k-1}$ a le même rayon, donc converge
+absolument en $z = 1$ : la famille $\bigl(kP(X_{n} = k)\bigr)_{k\geqslant1}$ est sommable. Comme $X_{n}$ est presque sûrement
 finie (question 33), $X_{n}$ est d'espérance finie et $E(X_{n}) = G_{Xn}^{\prime}(1)$.
 
 Calcul. Écrivons $G_{Xn} = N/D$ avec
@@ -1273,15 +1309,19 @@ de $0$ ont mêmes coefficients.
 
 **Rédaction.** Pour $i \in \{1,...,n\}$ et $\vert z\vert < \vert\lambda_{i}\vert$ :
 
-$\frac{a_{i}}{z - \lambda_{i}} = \frac{a_{i}}{\bigl( \bigr)} = -\frac{a_{i}}{\lambda_{i}} \sum_{k=0}^{+\infty}\bigl(\frac{z}{\lambda_{i}}\bigr)^{k} = -\sum_{k=0 i}^{+\infty}\frac{a_{i}}{\lambda^{k+1}} z^{k},$
-
+$\frac{a_{i}}{z - \lambda_{i}} = \frac{a_{i}}{\bigl( \bigr)} = -\frac{a_{i}}{\lambda_{i}} \sum_{k=0}^{+\infty} \frac{z}{\lambda_{i}} = -\sum_{k=0 i}^{+\infty}\frac{a_{i}}{\lambda^{k+1}} z ,$
+$\bigl( \bigr)^{k} k$
 $-\lambda_{i} 1 - \frac{z}{\lambda_{i}}$
 
-stoéruiteesgécoems éetxrpiqaunesioanbssoslounmtevnatlicdoensveetrgl'eonntep.ePutossoonmsm $\rho$ e $=$ r l $m$ es $inn\bigl($ d $1$ é$/$ v $t$ e$,$ lo $m$ p $i$ p $ne^{1}m^{\leqslant i}e^{\leqslant}n^{n}$ t $\vert$ s $\lambda(^{i}$ s $\vert\bigr)$ om $>$ m $0$ e. fiPnoiue)r : $\vert z\vert < \rho$,
+série géométrique absolument convergente. Posons $\rho = min\bigl(1/t, min_{1\leqslant i\leqslant n} \vert\lambda_{i}\vert\bigr) > 0$. Pour $\vert z\vert < \rho$,
+toutes ces expansions sont valides et l'on peut sommer les $n$ développements (somme finie) :
 
-$G_{Xn}(z) = a + \sum_{i=1}^{n} \frac{a_{i}}{z - \lambda_{i}} = \Bigl(a - \sum_{i=1}^{n} \frac{a_{i}}{\lambda_{i}}\Bigr) + \sum_{k=1}^{+\infty}\Bigl(-\sum_{i=1 i}^{n}\frac{a_{i}}{\lambda^{k+1}}\Bigr)z^{k}.$
+$G_{Xn}(z) = a + \sum_{i=1}^{n} \frac{a_{i}}{z - \lambda_{i}} = a - \sum_{i=1}^{n} \frac{a_{i}}{\lambda_{i}} + \sum_{k=1}^{+\infty} -\sum_{i=1 i}^{n}\frac{a_{i}}{\lambda^{k+1}} z^{k}.$
+$\Bigl( \Bigr) \Bigl( \Bigr)$
 
-Pe(unantriiècariietlésleddueursr,daé $G$ yv $o^{X}$ en $l^{n}$ o $($ sp $z$ tpr$)$ iec $=$ mteem $\sum_{k\geqslant1}$ ntenetnp $P$ soé $($ sr $X$ iite $i^{n}$ fenq $=$ tuiiè $k$ rc$)$ eo $z$) $ï^{k}$.nEcpinodueinrdte $\vert z$ ns $\vert$ utir $<$ fiaun $1$ nt$/$ v $t$ l,oesidsicononaecgffieacudiesesnit $0$ spoodnuetr $z$ le $\vert_{k}z$ s $\vert$ pmo $<$ uêmr $\rho$. $k$ es $\geqslant$ Dcoe $1$ ueffix: csiéernietss
+Par ailleurs, $G_{Xn}(z) = \sum_{k\geqslant1} P(X_{n} = k)z^{k}$ pour $\vert z\vert < 1/t$, donc aussi pour $\vert z\vert < \rho$. Deux séries
+entières de rayon strictement positif qui coïncident sur un voisinage de $0$ ont les mêmes coefficients
+(unicité du développement en série entière). En identifiant les coefficients de $z^{k}$ pour $k \geqslant 1$ :
 
 $\forall k \in \mathbb{N}^{\ast}, P(X_{n} = k) = -\sum^{n} \frac{a_{i}}{\lambda^{k+1}}.$
 
@@ -1291,7 +1331,9 @@ $\frac{i=1 i}{n}$
 
 **Commentaire du correcteur.** Le théorème invoqué est l'unicité du développement en série
 entière, qui figure au programme ; il faut le nommer plutôt que d'« identifier » sans justification.
-$1$ gAé,totcmehnaéttqirouinqeuàteelrd'meexelpaotqesanundetstg:iéooncm'e2és5tt.ri $\lambda q^{k i}u^{+}e^{1}$ meetntnovners $\lambda^{k i}0$, :à ocnaurseetrdouuv$-$ e, $1/$ s $\lambda o^{i}$ usmuisneenaufatcrteeuforr.mCe,oml'émqeui $\vert$ v $\lambda a^{i}$ l $\vert$ en $>$ t
+Attention à l'exposant : c'est $\lambda_{i}^{k+1}$ et non $\lambda_{i}^{k}$, à cause du $-1/\lambda_{i}$ mis en facteur. Comme $\vert\lambda_{i}\vert >$
+$1$, chaque terme tend géométriquement vers $0$ : on retrouve, sous une autre forme, l'équivalent
+géométrique de la question 25.
 ## D — Obtenir une succession de pile à la suite de lancers d'une pièce
 
 **Question 36**
@@ -1404,7 +1446,9 @@ $\square$
 
 **Commentaire du correcteur.** La somme géométrique $q \sum_{i=1}^{n} p^{i-1} = 1-p^{n}$ est le calcul récurrent
 du sujet (déjà vu en Q18 et Q31) ; il faut l'avoir automatisé. La réponse $v = 1$ n'est pas une
-ccuoonïnencctluiedlrleeenpscuaerit:ela.erlléecitprraodquuiet (l«e lfaaistuqitueeco $P$ n $($ s $A$ t $a^{n}n^{,k}$ t$)$ e $\rightarrow1$ co $1$ n,vcieenqtu»e),lalaqquueessttiioonn 4d3emdaénmdoannttredrea.déPteernmseinreàr
+coïncidence : elle traduit le fait que $P(A_{n,k}) \rightarrow 1$, ce que la question 43 démontrera. Penser à
+conclure par la réciproque (« la suite constante $1$ convient »), la question demandant de déterminer
+une telle suite.
 
 **Question 40**
 
@@ -1429,15 +1473,16 @@ $i < n$ et $1 - p^{n}$ si $i = n$.
 Par l'unicité admise dans l'énoncé, la suite $(u_{k})$ associée à ce $n$-uplet est la suite vérifiant $(\star)$, et
 $P(A_{n,k}) = 1 - u_{k}$ pour tout $k \in \mathbb{N}^{\ast}$. Donc
 
-$(b_{1},...,b_{n}) = (1,1,...,1, 1 - p^{n}).$
-$\{_{n-1}\}_{t}\{_{erme}\}_{s}$
+$(b_{1},...,b_{n}) = (\{1,1,\}.\{..,1\}, 1 - p^{n}).$
+
+$n-1$ termes
 
 $\square$
 
 **Commentaire du correcteur.** La substitution $u_{k} = 1 - P(A_{n,k})$ n'est pas un tour de passepasse : elle élimine le terme affine $p^{n}$, exactement comme on retranche une solution particulière
 à une équation différentielle linéaire avec second membre — et la solution particulière est la suite
-lcaondsetrannitèeredceolnadqituioesntiionniti3a9l.e C $b$'e $=$ st $1$ le$-$ fil $p_{n}$ lo,gqiquui ediQffè3r9e $\rightarrow$ desQa4u0trqeus'.il faut rendre visible. Ne pas oublier
-$n$
+constante de la question 39. C'est le fil logique Q39 $\rightarrow$ Q40 qu'il faut rendre visible. Ne pas oublier
+la dernière condition initiale $b_{n} = 1 - p^{n}$, qui diffère des autres.
 
 **Question 41**
 
@@ -1487,8 +1532,9 @@ $P(A_{n,i}) < P(A_{n,i+1})$. Considérons l'événement
 
 $B_{i} = \{$ les lancers $1,...,i + 1 - n$ donnent face et les lancers $i + 2 - n,...,i + 1$ donnent pile $\},$
 
-bien défini car $i \geqslant n$ donne $i + 1 - n \geqslant 1$. Sur $B_{i}$, les $i$ premiers lancers sont $F \cdot\cdot\cdot F P \cdot\cdot\cdot P$ : il n'y
-$\{_{i+}\}_{1}\{_{-n}\}\{ n\}_{-}\{_{1} \}$
+bien défini car $i \geqslant n$ donne $i + 1 - n \geqslant 1$. Sur $B_{i}$, les $i$ premiers lancers sont $\{F \cdot\}\cdot\{\cdot F\}P\{ \cdot\}\cdot\{\cdot P\}$ : il n'y
+
+$i+1-n n-1$
 a pas $n$ piles consécutifs, donc $B_{i} \subset A_{n,i}$ ; en revanche les $n$ derniers des $i + 1$ premiers lancers sont
 tous piles, donc $B_{i} \subset A_{n,i+1}$. Ainsi $B_{i} \subset A_{n,i+1} \backslash A_{n,i}$, et
 
@@ -1498,7 +1544,8 @@ Donc $u_{i+1} < u_{i}$, et comme $u_{i} > 0$ (question 41), $\frac{u_{i+1}}{u_{i
 
 fini d'indices, $M < 1$ ; par ailleurs $M > 0$ car les $u_{i}$ sont $> 0$.
 Étape 2 : choix de $\alpha$. $f$ est continue en $1$ et $f(1) = p^{n} > 0$ (question 31) : il existe $\delta \in]0,1[$ tel
-que $f > 0$ sur $[1 - \delta,1]$. Posons $\alpha = max\bigl(M, 1 - \delta\bigr).$
+que $f > 0$ sur $[1 - \delta,1]$. Posons
+$\alpha = max\bigl(M, 1 - \delta\bigr).$
 
 Alors $\alpha \in [M,1[$ (car $M < 1$ et $1 - \delta < 1$) et $\alpha \in [1 - \delta,1[$, donc
 
@@ -1545,17 +1592,19 @@ $P(\bigcup_{k} A_{n,k}) = lim_{k} P(A_{n,k}) = 1 - lim_{k} u_{k}$, et la questio
 **Rédaction.** Calcul de la probabilité. D'après la question 41, $A_{n,k} \subset A_{n,k+1}$ : la suite d'événements
 $(A_{n,k})_{k\geqslant1}$ est croissante pour l'inclusion. Par continuité croissante,
 
-$P \Bigl(\bigcup_{k=1}^{+\infty}A_{n,k}\Bigr) =_{k\rightarrow}lim_{+\infty}P(A_{n,k}) = 1 -_{k\rightarrow}lim_{+\infty}u_{k}.$
+$P \bigcup_{k=1}^{+\infty}A_{n,k} =_{k\rightarrow}lim_{+\infty}P(A_{n,k}) = 1 -_{k\rightarrow}lim_{+\infty}u_{k}.$
+$\Bigl( \Bigr)$
 
-tOhré,odrè'amperèds'elancqaudersetmioennt42d,o $0$ nn $<$ e $uu_{k} \rightarrow\leqslant \alpha0.^{k-}D^{n}$ onpcour $k \geqslant n + 1$, avec $0 \leqslant \alpha < 1$ ; comme $\alpha^{k-n} \rightarrow 0$, le
+Or, d'après la question 42, $0 < u_{k} \leqslant \alpha^{k-n}$ pour $k \geqslant n + 1$, avec $0 \leqslant \alpha < 1$ ; comme $\alpha^{k-n} \rightarrow 0$, le
+théorème d'encadrement donne $u_{k} \rightarrow 0$. Donc
 
-$k$
-
-$P \Bigl(\bigcup_{k=1}^{+\infty}A_{n,k}\Bigr) = 1.$
+$P \bigcup_{k=1}^{+\infty}A_{n,k} = 1.$
+$\Bigl( \Bigr)$
 
 Interprétation. Fixons $n = 10000$. L'événement « au cours de la suite infinie des lancers, on
-o:pbreetnmienieefftresàt,luaunnncmeerotsem.lleDen'tsaépurirneèe,sssciéereileqluedi'aappurpéamcrèaodîietn,,ssc $1$ ee $0$ tt $0$ eé $0$ rv $0$ ménipneimeleseàncutonnessrétacndugetiffipsnro»ib $k$ eas,btdileoitxnéacc $1$ tees:mt ieilnncetlsut $\bigcup_{k\geqslant1}$ sperdesa $A$ qn $u^{1}s^{0}$ e $l^{0}$ e $s^{0}$ s $û^{0,}$ r $k^{k}$.
-
+obtient à un moment une série d'au moins $10000$ piles consécutifs » est exactement $\bigcup_{k\geqslant1} A_{10000,k}$
+: en effet, une telle série, si elle apparaît, se termine à un rang fini $k$, donc est incluse dans les $k$
+premiers lancers. D'après ce qui précède, cet événement est de probabilité $1$ : il est presque sûr.
 Ainsi, quelle que soit la valeur de $p \in]0,1[$ (même très petite), on obtiendra presque sûrement, à un
 moment, une série d'au moins $10000$ piles consécutifs. $\square$
 
@@ -1612,20 +1661,23 @@ le seuil $0,8$ juste avant $k = 100$, ce qui est exactement l'argument de la que
 
 **Question 45**
 
-**S** arau **t** c **r** il **a** nie **t** eu **é** s **g** sd **i** ie **e** m**.** $\bigl($ p $P$ leO $($ s $X$ n $d_{3}$ er $=$ empro $k$ od$)$ d $\bigr)$ uul:eitv $<$ leac $1$ t,dodérimisaaagtroiconhnae,lismdaeatitloranic,pelaecrcottimuerpeBa,gdn'muonanei,scpeoonmlypdnoiômsmaenentsceia.ornac $n$ téreitstsiuqruela(qsuuiiteest $(uf^{k}$)$)$,
+**Stratégie.** On reproduit la démarche de la partie B, mais en dimension $n$ et sur la suite $(u_{k})$
+au lieu de $\bigl(P(X_{3} = k)\bigr)$ : vectorisation, matrice compagnon, polynôme caractéristique (qui est $f$),
+racines simples de module $< 1$, diagonalisation, lecture d'une composante.
 
 **Rédaction.** Voici la démarche, en six étapes.
 **Étape 1 — se ramener à une récurrence linéaire.** On travaille sur $u_{k} = 1 - P(A_{n,k})$, qui
 vérifie la récurrence linéaire (sans second membre) $u_{k} = \sum_{i=1}^{n} qp^{i-1}u_{k-i}$ pour $k > n$, d'après la
-question 40. C'est le gain décisif : le term $e_{t}\bigl($ affine $p^{n}$ de la question 37 $\bigr)$ a disparu.
-**Étape 2 — vectoriser.** Poser $V_{k} = u_{k+n-1}, u_{k+n-2}, ..., u_{k} \in \mathcal{M}_{n,1}(\mathbb{R})$. La récurrence
+question 40. C'est le gain décisif : le terme affine $p^{n}$ de la question 37 a disparu.
+**Étape 2 — vectoriser.** Poser $V_{k} = t\bigl(u_{k+n-1}, u_{k+n-2}, ..., u_{k}\bigr) \in \mathcal{M}_{n,1}(\mathbb{R})$. La récurrence
 s'écrit $V_{k+1} = NV_{k}$, où $N \in \mathcal{M}_{n}(\mathbb{R})$ est la matrice compagnon
 
-$\left(1q q0p q0p^{2} \cdot\cdot\cdot\cdot\cdot\cdot qp0^{n-1}\right)$
+$\left(q qp qp^{2} \cdot\cdot\cdot qp^{n-1}\right)$
+$1 0 0 \cdot\cdot\cdot 0$
+$N = \left(0 1 0 \cdot\cdot\cdot 0 \right),$ d'où $V_{k} = N^{k-1}V_{1}.$
 
-$N = \left(\left(0$.. $1$ . $0$. $\cdot$. $\cdot$. $\cdot 0$.. $\right)\right),$ d'où $V_{k} = N^{k-1}V_{1}.$
+$\left($... ... ... ... $\right)$
 
-. . . .
 $0 \cdot\cdot\cdot 0 1 0$
 
 **Étape 3 — calculer le polynôme caractéristique.** Le développement du déterminant
@@ -1636,20 +1688,22 @@ $\chi_{N}(X) = X^{n} - q \sum_{i=1}^{i-1}p X^{n-i} = f(X),$
 
 c'est-à-dire exactement la fonction $f$ de l'introduction. On note $\mu_{1},...,\mu_{n}$ ses racines complexes
 (avec multiplicité).
-$\vert\mu\vert_{n}É_{-}t_{i}$ **a** $\leqslant$ **pe** $\vert\mu\vert4_{n-}—_{1}$ po **m** u **o** r **n** $i$ **t** $\geqslant$ **re** $1$ **r**, d **q** o **u** n **e** c $\vert\mu_{i}\vert < 1$**.** Soit $\mu$ une racine de $f$ et supposons $\vert\mu\vert \geqslant 1$. Alors
+**Étape 4 — montrer que** $\vert\mu_{i}\vert < 1$**.** Soit $\mu$ une racine de $f$ et supposons $\vert\mu\vert \geqslant 1$. Alors
+$\vert\mu\vert^{n-i} \leqslant \vert\mu\vert^{n-1}$ pour $i \geqslant 1$, donc
 
 $n n n$
 $\vert\mu\vert^{n} = \vert q \sum_{i=1}^{i-1}p \mu^{n-i}\vert \leqslant q \sum_{i=1}^{i-1}p \vert\mu\vert^{n-i} \leqslant \vert\mu\vert^{n-1} q \sum_{i=1}^{i-1}p = \vert\mu\vert^{n-1}\bigl(1 - p^{n}\bigr) < \vert\mu\vert^{n-1},$
 
-dd'iomùen $\vert\mu$ si $\vert$ on $<n1$, d:e cl'oéntutrdaedidcetsioqnu.esDtioonncs 1t8ouettes24l.e)s racines vérifient $\vert\mu_{i}\vert < 1$. (C'est le pendant, en
-
+d'où $\vert\mu\vert < 1$ : contradiction. Donc toutes les racines vérifient $\vert\mu_{i}\vert < 1$. (C'est le pendant, en
+dimension $n$, de l'étude des questions 18 et 24.)
 **Étape 5 — montrer que les racines sont simples, et diagonaliser.** On vérifie d'abord,
-c:raocmeilnlmeeevmeaunuldtqirupaelietstdi $0$ oen( $f$ e1x9sc,elurla'iicdtaerrnat $\Psi$ citié $($ n $0$ e $()X$ m $=$ u$-$ lt $qp$ i $p$ p$)_{n}$ l $f$ e $(/=X$ de$)0\Psi=$),o $X$ du $o^{n}$ n $n^{+}$ c$/^{1}($ a$-n$ nn $X+u^{n}$ l $1$ e $+)$ r.ai $q$ t $pO^{n}\Psi r^{\prime}$; $(\Psi X$ n $\bigl($ o$)n$ to$/=$ n $(n$ s $X\Psi+^{n-}$ c $1$ e$)^{1}\bigr)\bigl($ p $($ o $n=$ ly $+$ n $0$ ô $1$ mé$)X$ qeu.i$-$ vUa $n$ nu $\bigr)$ et
-
+comme en question 19, l'identité $(X - p)f(X) = X^{n+1} - X^{n} + qp^{n}$ ; notons $\Psi$ ce polynôme. Une
+racine multiple de $f$ serait racine multiple de $\Psi$, donc annulerait $\Psi^{\prime}(X) = X^{n-1}\bigl((n + 1)X - n\bigr)$
+: elle vaudrait $0$ (exclu car $\Psi(0) = qp^{n} /= 0$) ou $n/(n + 1)$. Or $\Psi\bigl(n/(n + 1)\bigr) = 0$ équivaut
 à $qp^{n} = \frac{n^{n}}{(n + 1)^{n+1}}$, valeur maximale de $p \mapsto (1 - p)p^{n}$ sur $]0,1[$, atteinte uniquement en $p =$
 
-$n$ ce$/($ q $n$ u' $+$ in $1$ te$)$ rd;itla $\Psi r_{\prime}a_{\prime}($ c $X$ in$)$ e $=$ mu $n$ lt $X$ i $p_{n}$ l $e_{-2}$ s $\bigl($ e $($ r $n$ ai $+$ t a $1$ l$)$ o $X$ rs $-$ ég $($ a $n$ le$-$ à $1p)$, $\bigr)$,ento $p$ nsneuralitenra $n$ c$/$ in $(n$ e $+$ de $1\Psi)$. dD'oorndcre $f$ aau $n$ mroaincisne $3$ s,
-
+$n/(n + 1)$ ; la racine multiple serait alors égale à $p$, et $p$ serait racine de $\Psi$ d'ordre au moins $3$,
+ce qu'interdit $\Psi^{\prime\prime}(X) = nX^{n-2}\bigl((n + 1)X - (n - 1)\bigr)$, non nul en $n/(n + 1)$. Donc $f$ a $n$ racines
 simples : $N$ possède $n$ valeurs propres distinctes et est diagonalisable dans $\mathcal{M}_{n}(\mathbb{C})$, $N = QDQ^{-1}$
 avec $D = diag(\mu_{1},...,\mu_{n})$.
 **Étape 6 — conclure.** On écrit $V_{k} = QD^{k-1}Q^{-1}V_{1}$ et l'on lit la dernière composante, qui vaut
@@ -1665,7 +1719,9 @@ et sans faire les calculs » : la note se joue sur la structure, pas sur la virt
 doivent pas manquer, car ce sont eux qui font que la conclusion est vraie : le passage préalable à $(u_{k})$
 (sans quoi la récurrence n'est pas linéaire et la matrice compagnon ne s'applique pas), la simplicité
 des racines (sans quoi $N$ pourrait ne pas être diagonalisable et des termes en $k^{j}\mu_{i}^{k}$ apparaîtraient),
-cle'otéetlaffiapcmeiea4njto:sr.ca'tUeisontncda $\vert$ é $\mu$ nj $à^{i}$ d $\vert$ il $<$ d'eas $1$ ts,epnqrteuiseisleédspteellueatsqseueuelcsoetinnotdner.notietrodù'al'nonnonucteilrisleesvérataimpeesnt1,la2,n3a,tu5reetp6roebtadb'eilsiqstueisdseers
+et la majoration $\vert\mu_{i}\vert < 1$, qui est le seul endroit où l'on utilise vraiment la nature probabiliste des
+coefficients. Un candidat pressé peut se contenter d'annoncer les étapes 1, 2, 3, 5 et 6 et d'esquisser
+l'étape 4 : c'est déjà l'essentiel de la question.
 ## Bilan
 
 Le sujet est remarquablement homogène : une seule idée probabiliste — conditionner par le rang du

@@ -152,8 +152,10 @@ insaisissable, la nature déjoue nos protocoles autant que nos sentiments.
 — III. Reste à penser le lien sans la réduction : l'expérience de la nature est une cohabitation
 dissymétrique, éthique et narrative — un « mobilis in mobili ».
 
-mais cette proximité mais l'étranger
-est construite nous affecte encore
+mais l'étranger
+mais cette proximité
+nous affecte encore
+est construite
 **I. L'appartenance II. L'altérité III. Le lien sans réduction**
 
 Verne : le Nautilus vit **de** la mer Verne : le Pôle, l'asphyxie, le poulpe Verne : « Mobilis in mobili »
@@ -726,7 +728,8 @@ pour la note; les cinq suivantes plafonnent la copie.
 
 **Répartition conseillée des trois heures** — le plan complet doit être écrit **avant** la première phrase rédigée.
 
-analyseinventaire des œuvreisntroduction partie I partie II partie III conclusion
+analyseinventaire des œuvreisntroduction conclusion
+partie I partie II partie III
 du libel+lé construction du plaanu brouillon + relecture
 
 0 h 15 min 45 min 1 h 05 2 h 40 3 h

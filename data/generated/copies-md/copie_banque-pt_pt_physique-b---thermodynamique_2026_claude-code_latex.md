@@ -127,7 +127,8 @@ restant à température constante mais le moteur n'étant plus supposé réversi
 
 $\Delta S_{fluide} = 0 = \frac{Q_{c}}{T_{ch}} + \frac{Q_{f}}{T_{fr}} + S_{créée}, S_{créée} \geq 0.$
 
-D'où $Q_{f} = -T_{fr} \bigl(\frac{Q_{c}}{T_{ch}} + S_{créée}\bigr)$, et, comme en Q2, $\vert W\vert = Q_{c} + Q_{f}$ :
+$\bigl( \bigr)$
+D'où $Q_{f} = -T_{fr} \frac{Q_{c}}{T_{ch}} + S_{créée}$ , et, comme en Q2, $\vert W\vert = Q_{c} + Q_{f}$ :
 
 $\eta_{réel} = \frac{\vert W\vert}{Q_{c}} = 1 + \frac{Q_{f}}{Q_{c}} = 1 - \frac{T_{fr}}{T_{ch}} - \frac{T_{fr} S_{créée}}{Q_{c}}.$
 
@@ -154,7 +155,8 @@ fermé ainsi défini occupe, à $t+dt$, le volume de contrôle augmenté de la t
 stationnaire, le bilan d'énergie de ce système fermé, entre $t$ et $t + dt$, pour une masse élémentaire
 $\delta m$ traversant le dispositif, donne le **premier principe industriel** :
 
-$dh + d\bigl(\frac{v^{2}}{2}\bigr) + g dz = \delta w_{utile} + \delta q,$
+$dh + d \frac{v^{2}}{2} + g dz = \delta w_{utile} + \delta q,$
+$\bigl( \bigr)$
 
 où $h = u+Pv$ est l'enthalpie massique (le terme $Pv$ absorbe le travail des forces de pression exercées
 par le fluide amont et aval, qui n'est donc plus à compter séparément), $\delta w_{utile}$ le travail massique
@@ -176,14 +178,14 @@ donc $q = 0$ et $\Delta h = w_{utile}$.
 **Question 6**
 
 **Stratégie.** La compression dans la pompe est isentropique ( $s_{2} = s_{1}$). Pour un liquide, le volume
-m $c$ a $d$ s $T$ siq$-$ ue $T$ v $\bigl(a_{\frac{\partial v}{\partial T}}$ rie $\bigr)$ tr $d$ è $P$ s pmeuonatvreecalloarsteqmupeélreasteucroenàd pterremsseio,nprfioxpéoert:iol'nidneenl taiutéctoheeffirmcieondtyndaemdiiqlauteat $T$ io $d$ n $s$ d $=$ u
-$p P$
-liquide (très petit), est négligeable devant le premier. $\bigl( \bigr)$
-**Rédaction.** Pour une transformation isentropique ( $ds = 0$) d'un liquide, $c_{p} d\bigl(T \approx\bigr)T \frac{\partial v}{\partial T} P dP$.
-Le volume massique d'un liquide étant quasiment indépendant de la température ( $\frac{\partial v}{\partial T} P$ très petit),
+massique varie très peu avec la température à pression fixée : l'identité thermodynamique $Tds =$
+$c_{p} dT - T \bigl(\frac{\partial v}{\partial T}\bigr)_{P} dP$ montre alors que le second terme, proportionnel au coefficient de dilatation du
+liquide (très petit), est négligeable devant le premier.
+**Rédaction.** Pour une transformation isentropique ( $ds = 0$) d'un liquide, $c_{p} dT \approx T \bigl(\frac{\partial v}{\partial T}\bigr)_{P} dP$.
+Le volume massique d'un liquide étant quasiment indépendant de la température ( $\bigl(\frac{\partial v}{\partial T}\bigr)_{P}$ très petit),
 le second membre reste négligeable même pour l'écart de pression important imposé par la pompe
-c( $P$ o $m_{1}$ p $=$ res $1$ siboanris $\rightarrow$ ent $P$ r $o_{2}$ p $=$ iqu $5$ e $0$. bar) : la température d'un liquide varie donc très peu au cours d'une
-
+( $P_{1} = 1$ bar $\rightarrow P_{2} = 50$ bar) : la température d'un liquide varie donc très peu au cours d'une
+compression isentropique.
 $T_{2} \approx T_{1} = 100^{\circ}$ C
 
 $\square$
@@ -222,7 +224,9 @@ $1 4$
 
 $v$ (volume massique, échelle qualitative)
 
-id **F** sae **ig** nnst **u** r **r** loe **e** pgiq **2** éun–eérAdaatllenuusrrel;aq $3$ upa $\rightarrow$ olmit $4$ aptedivé(etleiqdnuuteidciyes,celn $\Delta$ etr $v$ doapqniusqaulseei dndiuaalng)sr;alm $2$ a m $\rightarrow$ tuer $3$ bdieénceCh;laa $4$ upff $\rightarrow$ eeymr $1$ oencnot $($ n $P$ pd$,$ ue $v$ ins$)$ sav:at $1$ ipo $\rightarrow$ onrii $2$ ssaoctboiaomrnep.irseosbsaiorne
+**Figure 2** – Allure qualitative du cycle dans le diagramme de Clapeyron $(P,v)$ : $1 \rightarrow 2$ compression
+isentropique dans la pompe (liquide, $\Delta v$ quasi nul); $2 \rightarrow 3$ échauffement puis vaporisation isobare
+dans le générateur; $3 \rightarrow 4$ détente isentropique dans la turbine; $4 \rightarrow 1$ condensation isobare.
 
 $\square$
 
@@ -244,7 +248,8 @@ $c_{p} dT = T ds =\Rightarrow \frac{dT}{T} = \frac{ds}{c_{p}}.$
 
 En intégrant à $c_{p}$ constant depuis un état de référence $(T_{0},s_{0})$ :
 
-$T(s) = T_{0} exp\bigl(\frac{s - s_{0}}{c_{p}}\bigr)$
+$\bigl( \bigr)$
+$T(s) = T_{0} exp \frac{s - s_{0}}{c_{p}}$
 
 C'est une exponentielle croissante et convexe : dans le diagramme $(T,s)$, toutes les isobares d'un gaz
 parfait ont la même allure (même $c_{p}$), simplement translatées horizontalement les unes par rapport
@@ -294,7 +299,8 @@ $0 1 2 3 4 5 6 7 8 9$
 $s$ (kJ.k $g^{-1}$. $K^{-1}$)
 
 **Figure 3** – Placement qualitatif des quatre états sur le diagramme $(T,s)$ de l'eau et allure du cycle :
-$1$ (ve $\rightarrow$ rti $2$ capleo)m, $4$ pe $\rightarrow$ (q $1$ ucaosni dceonnsfeounrdu(iss)o,b $2$ ar $\rightarrow$ e $13$ bagré,nhéroartizeounrta(ilseosboaurse l $5$ e $0$ dbômare)),. $3 \rightarrow 4$ détente isentropique
+$1 \rightarrow 2$ pompe (quasi confondus), $2 \rightarrow 3$ générateur (isobare $50$ bar), $3 \rightarrow 4$ détente isentropique
+(verticale), $4 \rightarrow 1$ condenseur (isobare $1$ bar, horizontale sous le dôme).
 
 $\square$
 
@@ -452,7 +458,9 @@ de Carnot, comme le rapport de l'énergie utile récupérée sur l'énergie paya
 le générateur, seule source d'énergie payante du cycle).
 **Rédaction.** Par définition,
 
-$\eta = \vert wq_{gen}^{total}\vert = \frac{875}{2985} \approx 0,293.$
+$\vert w_{total}\vert$
+$\eta = = \frac{875}{2985} \approx 0,293.$
+$q_{gen}$
 
 $\eta \approx 0,3 (30\%)$
 
@@ -484,15 +492,16 @@ Cette puissance est fournie par le débit massique $D_{m}$ traversant la turbine
 fournissant $\vert w_{turbine}\vert \approx 880$ kJ (Q13) :
 
 $P_{turbine} -_{1}$
-$P_{turbine} = D_{m} \vert w_{turbine}\vert =\Rightarrow D_{m} = \vert w_{turbine}\vert = \frac{263}{880} \approx 0,30$ kg.s $.$
+$P_{turbine} = D_{m} \vert w_{turbine}\vert =\Rightarrow D_{m} = = \frac{263}{880} \approx 0,30$ kg.s $.$
+$\vert w_{turbine}\vert$
 
 $D_{m} \approx 0,3$ kg. $s^{-1}$
 
 $\square$
 
 **Commentaire du correcteur.** Il faut remonter la chaîne des conversions d'énergie dans le
-bldouorncstqoiuor'ndo,rnepre(erpmdroodpneutlel'séilnoanerc $\rightarrow$ ghiaeî)én.leeCcveterdirqséuble'iat $\rightarrow$ m( $\approx$ omn $0$ té$,$ c $3$ (apknugiiq.ssu $q_{-}$ e $u_{1}$ etduc'rehbaaiuqnued)ea,nccsohnalevqeucriesricrouennit,dspeermcisoeenndtdaasienrsep)llaeeçssatenuntnseedngerdaliavnidspeeruuorr-
-
+bon ordre (propulsion $\rightarrow$ électrique $\rightarrow$ mécanique turbine), chaque rendement se plaçant en diviseur
+lorsqu'on remonte la chaîne vers l'amont (puisque chaque conversion, prise dans le sens de la production, perd de l'énergie). Ce débit ( $\approx 0,3$ kg. $s^{-1}$ d'eau dans le circuit secondaire) est une grandeur
 indépendante du débit d'oxygène liquide calculé en Q26 : il ne faut pas les confondre, ce sont deux
 fluides différents du même sous-marin.
 
@@ -522,7 +531,8 @@ conforme à l'intuition.
 Les trois tendances sont physiquement cohérentes : la formule fournie est **pertinente**.
 Par le même raisonnement (bilan de conduction radiale en régime stationnaire dans une coquille
 cylindrique), la résistance thermique de l'isolant, de rayon intérieur $r_{2}$, de rayon extérieur $r_{2} + e$ et
-de conductivité $\lambda_{i}$, s'écrit $\bigl( \bigr)$
+de conductivité $\lambda_{i}$, s'écrit
+$\bigl( \bigr)$
 $ln \frac{r_{2} + e}{r_{2}}$
 
 $R_{th2} =$
@@ -552,7 +562,8 @@ $R_{conv} = \frac{1}{2\pi h_{ext}(r_{2} + e)L}$
 Les trois résistances (conduite, isolant, convection externe) sont traversées successivement par le
 même flux thermique $\Phi$ (association en série) : la résistance équivalente est leur somme,
 
-$ln\bigl(\frac{r_{2}}{r_{1}}\bigr) ln\bigl(\frac{r_{2} + e}{r_{2}}\bigr)$
+$\bigl( \bigr) \bigl( \bigr)$
+$ln \frac{r_{2}}{r_{1}} ln \frac{r_{2} + e}{r_{2}}$
 $R_{th-eq} = R_{th1} + R_{th2} + R_{conv} = + + \frac{1}{2\pi h_{ext}(r_{2} + e)L}$
 $2\pi\lambda_{a}L 2\pi\lambda_{i}L$
 
@@ -584,7 +595,8 @@ $\Phi = \frac{20 - (-185)}{1,0} = 205$ W$.$
 $\square$
 
 **Commentaire du correcteur.** Le signe est important : $\theta_{e} > \theta_{i}$, donc $\Phi > 0$ dans le sens « air
-ecxirtcéuriiteucrry $\rightarrow$ ogéonxiyqguèene—liqexuaidcete»m,ecnetqcueiqcuoerrle'sispoolnatdiobniecnheàrcuhneflàuxmidneimchisaelre.ur parasite, entrant dans le
+extérieur $\rightarrow$ oxygène liquide », ce qui correspond bien à un flux de chaleur parasite, entrant dans le
+circuit cryogénique — exactement ce que l'isolation cherche à minimiser.
 
 **Question 20**
 
@@ -592,19 +604,22 @@ ecxirtcéuriiteucrry $\rightarrow$ ogéonxiyqguèene—liqexuaidcete»m,ecnetqcu
 $R_{th1}$ est fixée). On étudie le signe de sa dérivée par rapport à $e$, ce qui fait apparaître un rayon critique
 classique.
 
-$\left[ln\Bigl(_{\frac{r2+e}{r2}}\Bigr) \right]$
-**Rédaction.** Notons $f(e) = R_{th2}(e) + R_{conv}(e) = \frac{1}{2\pi L} \left[ \lambda_{i} + \frac{1}{h_{ext}(r_{2} + e)}\right]$. En dérivant
-
+$\left[ \Bigl( \Bigr) \right]$
+$ln \frac{r2+e}{r2}$
+**Rédaction.** Notons $f(e) = R_{th2}(e) + R_{conv}(e) = \frac{1}{2\pi L} \left[ + \frac{1}{h_{ext}(r_{2} + e)}\right]$. En dérivant
+$\lambda_{i}$
 par rapport à $e$ :
 
-$f^{\prime}(e) = \frac{1}{2\pi L} \bigl[\frac{1}{\lambda_{i}(r_{2} + e)} - \frac{1}{h_{ext}(r_{2} + e)^{2}}\bigr] = \frac{1}{2\pi L(r_{2} + e)} \bigl[\frac{1}{\lambda_{i}} - \frac{1}{h_{ext}(r_{2} + e)}\bigr].$
+$\prime \bigl[ \bigr] \bigl[ \bigr]$
+$f (e) = \frac{1}{2\pi L} \frac{1}{\lambda_{i}(r_{2} + e)} - \frac{1}{h_{ext}(r_{2} + e)^{2}} = \frac{1}{2\pi L(r_{2} + e)} \frac{1}{\lambda_{i}} - \frac{1}{h_{ext}(r_{2} + e)} .$
 
 Le signe de $f^{\prime}(e)$ est celui du crochet, qui s'annule pour $r_{2} + e = \lambda_{i}/h_{ext}$ (rayon critique). En
 introduisant $\alpha = \frac{h_{ext} r_{2}}{\lambda_{i}}$ :
 
 — **Si** $\alpha \geq 1$ (c'est-à-dire $r_{2} \geq \lambda_{i}/h_{ext}$) : alors $r_{2} +e \geq r_{2} \geq \lambda_{i}/h_{ext}$ pour tout $e \geq 0$, donc le crochet
 est positif pour tout $e \geq 0$ : $f$ est **croissante** sur $[0,+\infty[$. $R_{th-eq}(e)$ croît de façon monotone :
-toute épaisseur d'isolant ajoutée réduit le flux de pertes. $\Bigl[ \Bigr]$
+toute épaisseur d'isolant ajoutée réduit le flux de pertes.
+$\Bigl[ \Bigr]$
 — **Si** $\alpha < 1$ (c'est-à-dire $r_{2} < \lambda_{i}/h_{ext}$) : $f$ est d'abord **décroissante** sur $0, \frac{\lambda_{i}}{hext} - r_{2}$ (le crochet y
 est négatif), puis **croissante** au-delà : $R_{th-eq}(e)$ présente un **minimum** en $e^{\star} = \frac{\lambda_{i}}{h_{ext}} - r_{2} > 0$.
 
@@ -724,7 +739,8 @@ raisonner en termes de pertes de charge.
 éliminer $v$ et isoler $u$.
 **Rédaction.** D'après la question 24, $P_{A} - P_{B} = \frac{1}{2}\rho_{d}(v^{2} - u^{2})$. En substituant $v = \frac{S}{s}u$ (Q23) :
 
-$P_{A} - P_{B} = \frac{1}{2}\rho_{d} u^{2} \Bigl(\bigl(\frac{S}{s}\bigr)^{2} - 1\Bigr) = \frac{1}{2}\rho_{d} u^{2} \frac{S^{2} - s^{2}}{s^{2}}.$
+$2 \Bigl(\bigl( \bigr)2 \Bigr) 2$
+$P_{A} - P_{B} = \frac{1}{2}\rho_{d} u \frac{S}{s} - 1 = \frac{1}{2}\rho_{d} u \frac{S^{2} - s^{2}}{s^{2}}.$
 
 D'où
 $\surd$
@@ -868,9 +884,11 @@ $\theta(x) = \theta_{e} + (\theta_{i} - \theta_{e})e^{-x/\delta}.$
 
 La variation de température sur la longueur $L$ de la conduite est donc
 
-$\Delta\theta = \theta(L) - \theta_{i} = (\theta_{e} - \theta_{i})\Bigl(1 - e^{-L/\delta}\Bigr).$
+$\Bigl( -_{L/\delta}\Bigr)$
+$\Delta\theta = \theta(L) - \theta_{i} = (\theta_{e} - \theta_{i}) 1 - e .$
 
-$\Delta\theta = (\theta_{e} - \theta_{i})\Bigl(1 - e^{-L/\delta}\Bigr)$
+$\Bigl( -_{L/\delta}\Bigr)$
+$\Delta\theta = (\theta_{e} - \theta_{i}) 1 - e$
 
 $\theta_{e}$
 $0$

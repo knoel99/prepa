@@ -24,8 +24,8 @@ dans $] - 1,1[$). La partie D produit une formule explicite, dite de Rodrigues, 
 successives que le résultat est orthogonal à $\mathbb{R}_{k-1}[X]$.
 
 La partie E spécialise à $\alpha = \beta = 0$ : on retrouve les polynômes de Legendre, dont on calcule
-$[$ le$-$ s $1$ p$,$ r $1$ e$]$,mliaerrséctuerrmreensc,eladepaBroitnén,elte,sevtaelenufirns leanf $\pm$ on $1$ c,tli'oénqugaétniéornatdriiffceérentie $L$ lle $($, $x$ l$)$ a $t_{k}$ m $=$ aj $($ o $1$ ra$-$ ti $2$ o $t$ n $x\vert+L_{k}t\vert_{2})\leqslant_{-1}1_{/2}$ s.ur
-$\sum_{k} k$
+les premiers termes, la parité, les valeurs en $\pm1$, l'équation différentielle, la majoration $\vert L_{k}\vert \leqslant 1$ sur
+$[-1,1]$, la récurrence de Bonnet, et enfin la fonction génératrice $\sum_{k} L_{k}(x)t^{k} = (1 - 2tx + t^{2})^{-1/2}$.
 ## Carte stratégique du sujet
 
 Le sujet est un problème unique de $42$ questions, très fortement structuré : chaque partie prépare
@@ -54,8 +54,9 @@ réinjecte l'équation différentielle de Q35). Les questions Q18–Q19 et Q41�
 raisonnements du sujet : un argument de signe, puis une équation différentielle linéaire du premier
 ordre.
 
-**O** En'e **r** Vn **d**. **r** dL **e** éap **d** ep **e** nadr **t** t **r** pi **a** ea **i** s **t** D, **e** e **m** exsp **e** to **n** lsa **t** ep **c** àl **o** un **n** se **s** cj **e** ao **i** mû **ll** t **é** ae**.** iussaeAtteen(i $\rightarrow$ ntdermQep8les),seBqtu,leaCstpielounnssetneetxcipherlni,ciqiptuueesis;sEularIlp–elEsapcIeoIrlIy,anpvôaumnistesDEd,Iep–LuEiesgIIeEIn,dIqVrue–.i
-
+**Ordre de traitement conseillé.** A ( $\rightarrow$ Q8), B, C en entier, puis E I–E III, puis D, puis E IV–
+E V. La partie D est la plus coûteuse en temps et la plus technique ; la placer avant E I–E III, qui
+n'en dépend pas, expose à ne jamais atteindre les questions explicites sur les polynômes de Legendre.
 Cet ordre ne dispense évidemment pas de traiter l'intégralité du sujet : chaque partie s'appuie sur
 les précédentes, et une copie qui sélectionne des questions isolées se prive des résultats dont elle a
 besoin.
@@ -69,8 +70,10 @@ valeur obtenue par primitivation.
 $0$ et l'intégrale est une intégrale de fonction continue sur un segment. Dans tous les cas, l'intégrale
 de Riemann $\int_{0}^{1} \frac{dt}{t^{\delta}}$ converge si et seulement si $\delta < 1$, et alors
 
-$\int_{0}^{1} \frac{dt}{t^{\delta}} = \bigl[\frac{t^{1-\delta}}{1 - \delta}\bigr]_{0}^{1} = \frac{1}{1 - \delta}.$
+$\bigl[ \bigr]^{1}$
+$\int_{0}^{1} \frac{dt}{t^{\delta}} = \frac{t^{1-\delta}}{1 - \delta} = \frac{1}{1 - \delta}.$
 
+$0$
 $\square$
 
 **Commentaire du correcteur.** L'énoncé dit « sans démonstration » : rédiger la comparaison
@@ -118,11 +121,11 @@ il existe $M_{1} \geqslant 0$ tel que $\vert(1 + t)^{\beta}f(t)\vert \leqslant M
 $\forall t \in [0,1[, \vert h(t)\vert \leqslant \frac{M_{1}}{(1 - t)^{-\alpha}}.$
 
 Comme $\alpha > -1$, on a $-\alpha < 1$, et Q2 (avec $a = 1$ et $\delta = -\alpha$) assure la convergence de $\int_{0}^{1}(1 - t)^{\alpha}dt$.
-Par comparaison de fonctions positives, $\int_{0}^{1} \vert h\vert$ c $o_{\alpha}$ nverge.
+Par comparaison de fonctions positives, $\int_{0}^{1} \vert h\vert$ converge.
 
-Au voisinage de $-1$. De même, $t \mapsto (1 - t) f(t)$ est continue sur $[-1,0]$ donc bornée par un
-$M_{2} \geqslant 0$, d' $o_{\beta}$ ù $\vert h(t)\vert \leqslant M_{2}(1+t)^{\beta}$ sur $]-1,0]$. Le changement de variable $u = -t$ ramène $\int_{-1}^{0}(1+t)^{\beta}dt$
-à $\int_{0}^{1}(1 - u) du$, convergente par Q2 puisque $-\beta < 1$. Donc $\int_{-1}^{0} \vert h\vert$ converge.
+Au voisinage de $-1$. De même, $t \mapsto (1 - t)^{\alpha}f(t)$ est continue sur $[-1,0]$ donc bornée par un
+$M_{2} \geqslant 0$, d'où $\vert h(t)\vert \leqslant M_{2}(1+t)^{\beta}$ sur $]-1,0]$. Le changement de variable $u = -t$ ramène $\int_{-1}^{0}(1+t)^{\beta}dt$
+à $\int_{0}^{1}(1 - u)^{\beta}du$, convergente par Q2 puisque $-\beta < 1$. Donc $\int_{-1}^{0} \vert h\vert$ converge.
 
 Ainsi $h$ est intégrable sur $] - 1,1[$ ; la convergence absolue entraînant la convergence, $\int_{-1}^{1}(1 -$
 
@@ -131,8 +134,8 @@ $t)^{\alpha}(1 + t)^{\beta}f(t)dt$ converge. $\square$
 **Commentaire du correcteur.** Trois exigences se cumulent ici et chacune est sanctionnée si elle
 manque : couper l'intégrale en un point intérieur (une intégrale doublement impropre ne s'étudie pas
 d'un bloc), utiliser la continuité sur un segment pour borner — et non « $f$ est bornée car continue »,
-ffaounxctisounrsupnoosiutviveerst.—C,'eesttepnrfiénciseémmpelnotyelr'h $\vert$ y $f$ p $\vert$ optohuèrseco $\alpha$ n $>$ clu$-$ re $1$,p $\beta$ ar $>$ co$-$ m $1$ pqaruaiisroennd, vlaelsadbeleuxseeuxlepmoseannttesn$-$ tr $\alpha$ e
-
+faux sur un ouvert —, et enfin employer $\vert f\vert$ pour conclure par comparaison, valable seulement entre
+fonctions positives. C'est précisément l'hypothèse $\alpha > -1$, $\beta > -1$ qui rend les deux exposants $-\alpha$
 et $-\beta$ strictement inférieurs à $1$ : elle doit être invoquée explicitement.
 ### Q4
 
@@ -203,7 +206,8 @@ plus sûr qu'un argument de parité, mais celui-ci confirme le résultat.
 $\sqrt{1 - t^{2}}$
 $-$ est une primitive de $t \mapsto \surd_{\frac{t}{1 - t^{2}}}$ sur $] - 1,1[$, et elle admet des limites finies en $\pm1$,
 
-toutes deux nulles. Donc $\Bigl[ \sqrt{1 - t^{2}}\Bigr]_{1}$
+toutes deux nulles. Donc $\sqrt{1 - t^{2}} 1$
+$\Bigl[ \Bigr]$
 $\langle1,X\rangle = - -_{1} = 0 - 0 = 0.$
 
 On pouvait aussi conclure par imparité de l'intégrande sur l'intervalle symétrique $] -$
@@ -219,13 +223,16 @@ d'avoir d'abord établi la convergence : sur un intervalle non borné ou avec un
 qui est un $\mathcal{C}^{1}$-difféomorphisme croissant de $] - \pi/2,\pi/2[$ sur $] - 1,1[$, puis par linéarisation.
 
 **Rédaction.** D'une part
-$\Vert1\Vert^{2} = \int_{-1}^{1} \surd_{\frac{dt}{1 - t^{2}}} = \Bigl[arcsint\Bigr]_{-1}^{1} = \frac{\pi}{2} - \Bigl(-\frac{\pi}{2}\Bigr) = \pi.$
+$\Vert1\Vert = \int_{-1}^{1} \surd_{\frac{dt}{1 - t^{2}}} = arcsint -_{1} = \frac{\pi}{2} - -\frac{\pi}{2} = \pi.$
+$2 \Bigl[ \Bigr]^{1} \Bigl( \Bigr)$
 
 $\sqrt{1 - t^{2}}$
 D'autre part, avec $t = sinu$ ( $dt = cosudu$ et $= cosu > 0$ sur $] - \pi/2,\pi/2[$),
 
-$\Vert X\Vert^{2} = \int_{-1}^{1} \surd_{\frac{t}{1 - t^{2}}}^{2}dt = \int_{-\pi/2}^{\pi/2} sin^{2} udu = \int_{-\pi/2}^{\pi/2} \frac{1 - cos2u}{2}du = \frac{\pi}{2} - \bigl[\frac{sin2u}{4}\bigr]_{-\pi/2}^{\pi/2} = \frac{\pi}{2}.$
+$2 2 2 \bigl[ \bigr]^{\pi/2}$
+$\Vert X\Vert = \int_{-1}^{1} \surd_{\frac{t}{1 - t^{2}}}dt = \int_{-\pi/2}^{\pi/2} sin udu = \int_{-\pi/2}^{\pi/2} \frac{1 - cos2u}{2}du = \frac{\pi}{2} - \frac{sin2u}{4} = \frac{\pi}{2}.$
 
+$-\pi/2$
 $\sqrt{2\pi}\surd$
 $\sqrt{\pi}$
 $\Vert1\Vert =$ et $\Vert X\Vert = \frac{\pi}{2} =$ . $\square$
@@ -233,8 +240,9 @@ $2$
 
 **Commentaire du correcteur.** On demande les normes, pas leurs carrés : oublier la racine est
 l'erreur la plus fréquente sur ce type de question. Vérification d'ordre de grandeur immédiate :
-$\Vert$ ds' $1$'ai $\Vert$ n $p^{2}$ tpél $=$ giqrau $\pi$ tei $\approx$ osann $3$.$,$ s $1$ Ej $4$ unsefittnifi $\Vert$ cl $X$ eat $\Vert$ cih $o^{2}$ na $=$ nsgu $\pi$ epm$/$ p $2$ elén $\approx$ mt e $1$ dn$,$ e $5$ ta $7$ vi,arerai,vamebclae $\Vert$ is $Xt$ il $=\Vert$ fa $<s$ u $i$ t $n\Vert$ v $1u$ é $\Vert$ re,isficteor«h $c$ éu $o$ re $s$ snu $u$ te $>$ lp»u $0$ iaspquouuseren $\vert$ é $t$ sc $\vert$ r $\leqslant$ dirue $1\surd$ psr $1$ uorg$-$ rla' $t$ i $m_{2}$ nt $=$ mere $c$ v $o$ a: $s$ ll $u$ iel
-
+$\Vert1\Vert^{2} = \pi \approx 3,14$ et $\Vert X\Vert^{2} = \pi/2 \approx 1,57$, avec $\Vert X\Vert < \Vert1\Vert$, cohérent puisque $\vert t\vert \leqslant 1$ sur l'intervalle
+d'intégration. Enfin le changement de variable $t = sinu$ est « usuel » au sens du $\surd$ programme : il
+s'applique sans justification supplémentaire, mais il faut vérifier $cosu > 0$ pour écrire $1 - t^{2} = cosu$
 et non $\vert cosu\vert$.
 ### Q7
 
@@ -245,7 +253,8 @@ $i + j$.
 
 segment. Si $i + j$ est impair, l'intégrande est impaire sur $[-1,1]$ et l'intégrale est nulle. Si $i + j$ est
 pair,
-$\int^{1} t^{i+j}dt = \bigl[\frac{t^{i+j+1}}{i + j + 1}\bigr]^{1} = \frac{1 - (-1)^{i+j+1}}{i + j + 1} = \frac{2}{i + j + 1}.$
+$i_{+j} \bigl[ \bigr]^{1}$
+$\int^{1} t dt = \frac{t^{i+j+1}}{i + j + 1} = \frac{1 - (-1)^{i+j+1}}{i + j + 1} = \frac{2}{i + j + 1}.$
 
 $\frac{-1 -1}{i j}$
 $\langle X ,X \rangle = \frac{2}{i + j + 1}$ si $i + j$ est pair, $0$ si $i + j$ est impair. $\square$
@@ -262,7 +271,8 @@ construction de Gram-Schmidt de la partie C.
 $i 2 i i 2_{i} i \surd$
 
 **Commentaire du correcteur.** Contrôle : $\Vert1\Vert^{2} = 2$ pour $i = 0$, ce qui est bien la longueur de
-$[$ O$-$ n $1,$ r $1$ et$]$ ie;nedtr $\Vert$ a $X\Vert1^{i}\Vert\Vert^{2}\rightarrow=02$ q$/=$ ua $1$ n:dle $i$ s $\rightarrow X+^{i}$ n $\infty$ e,soconhtépraesntunaviteacirlees,farietmqaurequ $t^{2}e^{i}$ q $\rightarrow$ ui $0$ reessnertvoiurta penoinptardteie$]$ E$-$. $1,1[$.
+$[-1,1]$ ; et $\Vert X^{i}\Vert \rightarrow 0$ quand $i \rightarrow +\infty$, cohérent avec le fait que $t^{2i} \rightarrow 0$ en tout point de $] - 1,1[$.
+On retiendra $\Vert1\Vert^{2} = 2 /= 1$ : les $X^{i}$ ne sont pas unitaires, remarque qui resservira en partie E.
 ## Partie B — Autour des coefficients binomiaux
 ### Q9
 
@@ -271,26 +281,33 @@ parties à $k$ éléments d'un ensemble à $m + p$ éléments de deux manières,
 selon le nombre d'éléments pris dans l'un des deux blocs d'une partition.
 
 **Rédaction.** Soient $(m,p) \in \mathbb{N}^{2}$ et $k \in \{0,...,m + p\}$. Soit $\mathcal{F}$ un ensemble à $m + p$ éléments
-;Noctoomnms e $\mathcal{P}_{k}\vert\mathcal{F}\left(\mathcal{F}m\vert)=+$ l'e $pm$ n $\bigr)$ se $+$ m $p$ b,leodnespepuatrtéiecsrirdee $\mathcal{F}\mathcal{F} =$ de $M$ car $\cup$ din $P$ ala $k$ ve:c p $M$ ar $\cap$ dé $P$ fin $=$ itio $\varnothing$ n, d $\vert M$ u c $\vert$ o $=$ effi $m$ cienett b $\vert P$ in $\vert$ om $=$ ia $p$ l,.
+; comme $\vert\mathcal{F}\vert = m + p$, on peut écrire $\mathcal{F} = M \cup P$ avec $M \cap P = \varnothing$, $\vert M\vert = m$ et $\vert P\vert = p$.
+Notons $\mathcal{P}_{k}\left(\mathcal{F})$ l'ensemble des parties de $\mathcal{F}$ de cardinal $k$ : par définition du coefficient binomial,
+$m + p\bigr)$
+$\vert\mathcal{P}_{k}(\mathcal{F})\vert =$ .
+$k$
+Pour $j \in \{0,...,k\}$, posons $\mathcal{A}_{j} = \{A \in \mathcal{P}_{k}(\mathcal{F}) : \vert A \cap P\vert = j\}$. Tout $A \in \mathcal{P}_{k}(\mathcal{F})$ vérifie
+$0 \leqslant \vert A \cap P\vert \leqslant \vert A\vert = k$, donc les $\mathcal{A}_{j}$, deux à deux disjoints, recouvrent $\mathcal{P}_{k}(\mathcal{F})$ : ils en forment une
+partition (certains pouvant être vides). D'où
 
-$\vert\mathcal{P}_{k}(\mathcal{F})\vert = k$ .
-
-$0$ pa $\leqslant$ rtPi $\vert$ to $A$ iuo $\cap$ rn $jP$ (c $\vert$ e $\in$ r $\leqslant$ ta $\{\vert$ i $0A$ n$,$ s$.\vert.$ p $=.$ o$,$ u $kk$ v, $\}$ a,dnoptnoêcstorlneessv $\mathcal{A}$ i $\mathcal{A}d_{j}^{j}$ e,s) $=$ d.euD $\{$ x $A$'oàù $\in$ de $\mathcal{P}u^{k}$ x $(\mathcal{F}$ di$)$ sjo$:$ ints $\vert A$, r $\cap$ eco $P$ u $\vert$ v $=$ ren $j$ t $\}\mathcal{P}$. $k$ T $(\mathcal{F}$ ou$)$ t: $A$ ils $\in$ en $\mathcal{P}f^{k}$ o $($ r $\mathcal{F}$ m$)$ envtéruinfiee
-
-$\bigl(mk+ p\bigr) = \sum_{j=0}^{k}\vert\mathcal{A}_{j}\vert.$
+$= \sum_{j=0}^{k}\vert\mathcal{A}_{j}\vert.$
+$\bigl(m + p\bigr)$
+$k$
 
 Fixons $j$. Se donner $A \in \mathcal{A}_{j}$ revient à se donner $A\cap P$, partie de $P$ à $j$ éléments, et $A\cap M = A\backslash P$,
-partie de $M$ à $k - j$ éléments, ces deux choix étant indépendants $\bigl($ ( $p$ e $\bigr)$ t $\bigl(A$ é $m$ tan $\bigr)$ t déterminé par eux
+partie de $M$ à $k - j$ éléments, ces deux choix étant indépendants (et $A$ étant déterminé par eux
+$\bigl(p\bigr)\bigl( m \bigr)$
+puisque $A = (A\cap M)\cup(A\cap P)$). Par le principe multiplicatif, $\vert\mathcal{A}_{j}\vert =$ , avec la convention
+$j k - j$
 
-puisque $A = (A\cap M)\cup(A\cap P)$). Par le principe multiplicatif, $\vert\mathcal{A}_{j}\vert = j k - j$ , avec la convention
-
-usuelle $\bigl(km- j\bigr) = 0$ si $k - j > m$ et $\bigl(pj\bigr) = 0$ si $j > p$, conventions qui correspondent exactement
-
+$\bigl( m \bigr) \bigl(p\bigr)$
+usuelle $= 0$ si $k - j > m$ et $= 0$ si $j > p$, conventions qui correspondent exactement
+$k - j j$
 au cas $\mathcal{A}_{j} = \varnothing$.
 
 Finalement
-$\bigl(m + p\bigr) = \sum_{j=0}^{k}\bigl( m \bigr)\bigl(p\bigr)$
-
+$= \sum_{j=0}^{k}$
+$\bigl(m + p\bigr) \bigl( m \bigr)\bigl(p\bigr)$
 $k k - j j$
 
 pour tous $(k,m,p) \in \mathbb{N}^{3}$ avec $k \leqslant m + p$. $\square$
@@ -307,8 +324,8 @@ on classe les parties $A$ à $k$ éléments selon $j = \vert A \cap P\vert$.
 
 **Commentaire du correcteur.** Le point qui distingue une rédaction complète d'une rédaction
 approximative est la justification que les $\mathcal{A}_{j}$ forment bien une partition : c'est l'application $A \mapsto$
-$\vert$ d $A$ oi $\cap$ t $P$ êt $\vert$ r,eàévnaolneucérse,dsaannss $\{$ q $0$ u$,.$ o$.$ i$.$ l$,$ a $k\}$ s,omqumi eleégcarritaentdita.nsSelc'éonnodnpcéoinnt'a: plaascodnevesenntisondè $\bigl(s_{r}^{m}$ q $\bigr)$ u $=$ e $0k$ p $>$ ou $m$ r . $r >$ Un $m$ e
-
+$\vert A\cap P\vert$, à valeurs dans $\{0,...,k\}$, qui le garantit. Second point : la convention $\bigl(_{r}^{m}\bigr) = 0$ pour $r > m$
+doit être énoncée, sans quoi la somme écrite dans l'énoncé n'a pas de sens dès que $k > m$. Une
 démonstration algébrique par identification des coefficients dans $(1+X)^{m}(1+X)^{p} = (1+X)^{m+p}$ est
 parfaitement correcte, mais l'énoncé oriente explicitement vers le dénombrement : suivre l'indication
 est ici la voie la plus courte.
@@ -317,15 +334,19 @@ est ici la voie la plus courte.
 **Stratégie.** Il s'agit simplement de reconnaître, dans $B_{k}^{n}$, la forme « produit descendant divisé par
 $k!$ » du coefficient binomial.
 
-**Rédaction.** Soient $k,n \in \mathbb{N}$ avec $k \leqslant n$. Si $k = 0$, $B_{0}^{n} = 1$ et $\bigl(n0\bigr) = 1$. Si $k > 0$, alors par
-
-définition $n \bigl(n\bigr)$
+$n \bigl(n\bigr)$
+**Rédaction.** Soient $k,n \in \mathbb{N}$ avec $k \leqslant n$. Si $k = 0$, $B_{0} = 1$ et $= 1$. Si $k > 0$, alors par
+$0$
+définition
+$n \bigl(n\bigr)$
 $B_{k} = \frac{n(n - 1)\cdot\cdot\cdot(n - k + 1)}{k!} = \frac{1}{k!} \cdot \frac{n!}{(n - k)!} = ,$
 $k$
 la deuxième égalité étant licite car $n - k + 1 \geqslant 1$, de sorte que le produit $n(n - 1)\cdot\cdot\cdot(n - k + 1)$
 compte exactement $k$ facteurs entiers et vaut $\frac{n!}{(n - k)!}$.
 
-$\forall(k,n) \in \mathbb{N}^{2}, k \leqslant n =\Rightarrow B_{k}^{n} = \bigl(nk\bigr)$
+$2 n \bigl(n\bigr)$
+$\forall(k,n) \in \mathbb{N} , k \leqslant n =\Rightarrow B_{k} =$
+$k$
 
 $\square$
 
@@ -609,9 +630,10 @@ $J_{0}(x) = \frac{(-1)^{0}}{2^{0} 0!(1 - x)^{\alpha}(1 + x)^{\beta}} g_{0}(x) = 
 
 Calcul de $J_{1}$. Les fonctions $x \mapsto (1 - x)^{\alpha+1}$ et $x \mapsto (1 + x)^{\beta+1}$ sont dérivables sur $] - 1,1[$ et
 
-$g_{1}^{\prime}(x) = -(\alpha + 1)(1 - x)^{\alpha}\Bigl[(1 + x)^{\beta+1} + (\beta + 1)(1 - x)^{\alpha+1}(1 +\Bigr]x)^{\beta}$
+$g_{1}^{\prime}(x) = -(\alpha + 1)(1 - x)^{\alpha}(1 + x)^{\beta+1} + (\beta + 1)(1 - x)^{\alpha+1}(1 + x)^{\beta}$
 
-$= (1 - x)^{\alpha}(1 + x)^{\beta} - (\alpha + 1)(1 + x) + (\beta + 1)(1 - x) .$
+$\alpha \beta\Bigl[ \Bigr]$
+$= (1 - x) (1 + x) - (\alpha + 1)(1 + x) + (\beta + 1)(1 - x) .$
 
 Le crochet vaut $(\beta - \alpha) - (\alpha + \beta + 2)x$. D'où
 
@@ -669,7 +691,8 @@ $j j$
 une démonstration. Le point technique est l'identité $(p + 1)!B_{p+1} = p!Bp(j - p)$, qui articule la
 $j j$
 définition de $B_{\ell}$ à l'hérédité ; il faut vérifier qu'elle vaut aussi pour $p = 0$, où la définition de $B_{\ell}$
-echntainegr,eedtec'bersatntcohuet. l'Oinntéprêrtendderalagnaortdaetiàonnientpraosduécitreireen $\bigl(p_{p}^{j}\bigr)$ aràtielaBp.lace de $Bp^{j}$ : $j$ n'est pas supposé
+change de branche. On prendra garde à ne pas écrire $\bigl(_{p}^{j}\bigr)$ à la place de $Bp^{j}$ : $j$ n'est pas supposé
+entier, et c'est tout l'intérêt de la notation introduite en partie B.
 ### Q22
 
 **Stratégie.** $g_{k}$ est un produit de deux fonctions de classe $\mathcal{C}^{\infty}$ sur $] - 1,1[$ : on applique la formule
@@ -679,7 +702,9 @@ $(1 - x)^{\alpha}(1 + x)^{\beta}$, qui se simplifiera dans $J_{k}$.
 **Rédaction.** Soit $k \in \{0,...,n\}$ et, plus généralement, $p \in \{0,...,k\}$. La formule de Leibniz
 appliquée au produit $g_{k}(x) = (1 - x)^{\alpha+k} (1 + x)^{\beta+k}$ donne
 
-$g_{k}^{(p)}(x) = \sum_{i=0}^{p}\bigl(pi\bigr)\Bigl[\frac{d^{i}}{dx^{i}}(1 - x)^{\alpha+k}\Bigr]\Bigl[\frac{d^{p-i}}{dx^{p-i}}(1 + x)^{\beta+k}\Bigr].$
+$g_{k} (x) = \sum_{i=0}^{p} \frac{d^{i}}{dx^{i}}(1 - x) \frac{d^{p-i}}{dx^{p-i}}(1 + x) .$
+$(_{p)} \bigl(p\bigr)\Bigl[ \alpha_{+k}\Bigr]\Bigl[ \beta_{+k}\Bigr]$
+$i$
 
 D'après Q21 et sa remarque,
 
@@ -705,8 +730,8 @@ $\square$
 
 **Commentaire du correcteur.** Trois points de vigilance. D'abord, les deux facteurs ne se dérivent
 pas avec la même formule : le signe $(-1)^{i}$ n'apparaît que sur $(1 - x)^{\alpha+k}$, et l'oublier fausse tout
-lfeorrmesutlee dfienallae preasrtteie.illiEsinbslue.iteE,nlfians,imlapmlifiisceateinonfa $\bigl(c_{i}^{p}$ t $\bigr)$ e $i$ u$!($ r $p$ d$-$ e $(i1)!-=xp)_{\alpha}!_{+}d_{k}o_{-}$ i $t_{p}($ ê $1$ tr $+$ e $x$ é$)c_{\beta}r_{+}$ i $t_{k}e_{-},_{p}$ fanu'teestdleicqitueoqi ulae
-
+le reste de la partie. Ensuite, la simplification $\bigl(_{i}^{p}\bigr)i!(p - i)! = p!$ doit être écrite, faute de quoi la
+formule finale reste illisible. Enfin, la mise en facteur de $(1 - x)^{\alpha+k-p}(1 + x)^{\beta+k-p}$ n'est licite que
 parce que les exposants restants, $p - i$ et $i$, sont des entiers positifs ; c'est elle qui montre que $h_{p}$
 est **polynomiale**, propriété que Q24 et Q25 utiliseront de façon décisive. Établir la formule pour un
 $p$ quelconque plutôt que pour $p = k$ seul ne coûte rien et évite de la redémontrer en Q25.
@@ -714,7 +739,8 @@ $p$ quelconque plutôt que pour $p = k$ seul ne coûte rien et évite de la red�
 
 $(k)$
 **Stratégie.** On reporte l'expression de $g_{k}$ obtenue en Q22 dans la définition de $J_{k}$, on simplifie le
-pdoonidnse, plauifsoromneabdseolr'béneolenscés.ignes : $(-1)^{k-i}(1-x)^{k-i} = (x-1)^{k-i}$. Un changement d'indice $i \leftrightarrow k-i$
+poids, puis on absorbe les signes : $(-1)^{k-i}(1-x)^{k-i} = (x-1)^{k-i}$. Un changement d'indice $i \leftrightarrow k-i$
+donne la forme de l'énoncé.
 
 **Rédaction.** Soit $k \geqslant 2$ (le calcul vaut en fait pour tout $k \in \{0,...,n\}$). D'après la définition de
 $J_{k}$ et Q22,
@@ -740,8 +766,8 @@ $\forall x \in] - 1,1[, J_{k}(x) = \frac{1}{2^{k}} \sum_{k-i}^{k+\alpha}B B_{i}^
 $i=0$
 $\square$
 
-$R_{1}e_{+}m_{\beta}$ **arque.** $\bigr]$ La fo $\bigl[$ rmule reste valable pou $\bigr]$ r $k = 0$ et $k = 1$ : pour $k = 1$ elle donne $\frac{1}{2}\bigl[B_{1}^{1+\alpha}(x + 1) +$
-$B_{1} (x - 1) = \frac{1}{2} (\alpha + \beta + 2)x + (\alpha - \beta)$ , ce qui redonne exactement le $J_{1}$ de Q20. La restriction
+**Remarque.** La formule reste valable pour $k = 0$ et $k = 1$ : pour $k = 1$ elle donne $\frac{1}{2}\bigl[B_{1}^{1+\alpha}(x + 1) +$
+$B_{1}^{1+\beta}(x - 1)\bigr] = \frac{1}{2}\bigl[(\alpha + \beta + 2)x + (\alpha - \beta)\bigr]$, ce qui redonne exactement le $J_{1}$ de Q20. La restriction
 $k \geqslant 2$ de l'énoncé n'est donc pas une restriction de validité ; elle prendra son sens à la question
 suivante, où l'application de la formule de Vandermonde généralisée exige $k \leqslant 2k + \alpha + \beta$.
 
@@ -769,7 +795,8 @@ Application de Vandermonde généralisée. On applique la formule admise avec $s
 $t = k + \beta$ ; l'hypothèse $k \leqslant s + t$ s'écrit $k \leqslant 2k + \alpha + \beta$, c'est-à-dire $k + \alpha + \beta \geqslant 0$, ce qui est vrai
 pour $k \geqslant 2$ puisque $\alpha + \beta > -2$. Alors $\sum_{i=0}^{k} B_{k-i}^{s}B_{i}^{t} = B_{k}^{s+t}$ et
 
-$\lambda_{k} = \frac{B_{k}}{2^{k}}^{2k+\alpha+\beta} = \frac{1}{2^{k} k!} \prod_{r=0}^{k-1}\bigl(2k + \alpha + \beta - r\bigr).$
+$\lambda_{k} = \frac{B_{k}}{2^{k}} = \frac{1}{2^{k} k!} \prod_{r=0}^{k-1}\bigl(2k + \alpha + \beta - r\bigr).$
+$2k+\alpha+\beta$
 
 Non-nullité. Chacun des $k$ facteurs du produit est minoré par $2k+\alpha+\beta-(k-1) = k+\alpha+\beta+1 >$
 $k - 1 \geqslant 1 > 0$ pour $k \geqslant 2$. Donc $\lambda_{k} > 0$ et $J_{k}$ est polynomiale de degré exactement $k$.
@@ -787,7 +814,8 @@ polynomiale de degré $k$ » et « proposer une expression simple du coefficient
 n'est acquise que si l'on prouve $\lambda_{k} /= 0$ — sinon on n'a majoré le degré que par $k$. Cette non-nullité
 n'est pas automatique : elle tient à ce que tous les facteurs $2k + \alpha + \beta - r$, pour $0 \leqslant r \leqslant k - 1$,
 sont strictement positifs, ce qui se vérifie en une ligne grâce à $\alpha,\beta > -1$. Vérification sur le cas
-ppaorlytincôumlieers $\alpha$ de $=$ Le $\beta$ gen $=$ dr $0$ e :ca $\lambda$ l $c_{k}$ ul $=$ é i $B$ n $d_{k}^{2}é^{k}$ p$/2$ e $n^{k}$ d $=$ am $\bigl(m_{k}^{2k}$ e $\bigr)$ n$/$ t $2^{k}$ en(QQ1301)., qui est bien le coefficient dominant des
+particulier $\alpha = \beta = 0$ : $\lambda_{k} = B_{k}^{2k}/2^{k} = \bigl(_{k}^{2k}\bigr)/2^{k}$ (Q10), qui est bien le coefficient dominant des
+polynômes de Legendre calculé indépendamment en Q31.
 
 ### Q25
 
@@ -813,27 +841,35 @@ $g_{k} (x) = (1 - x) (1 + x) h_{k}(x), g_{k} (x) = (1 - x) (1 + x) h_{k-1}(x),$
 
 avec $h_{k},h_{k-1}$ polynomiales. Donc :
 
-• $x \mapsto x^{i}g_{k}^{(k)}(x) = (1 - x)^{\alpha}(1 + x)^{\beta}\bigl[x^{i}h_{k}(x_{i})\bigr]_{(k}e_{)}$ st du type étudié en Q3, avec $f = X^{i}h_{k}$ continue
+• $x \mapsto x^{i}g_{k}^{(k)}(x) = (1 - x)^{\alpha}(1 + x)^{\beta}\bigl[x^{i}h_{k}(x)\bigr]$ est du type étudié en Q3, avec $f = X^{i}h_{k}$ continue
+$i (k)$
 sur $[-1,1]$ et $\alpha,\beta > -1$ : l'intégrale $\int_{-1}^{1} x g_{k} (x)dx$ converge ;
 
-• apvoeucr $l_{i}ie_{-}\geqslant s_{1}$ e $1_{(}x_{k}$, $p_{-}xo_{1}s_{)}\mapsto$ ant $xs^{i-}\alpha^{1}g+^{(k k}1^{-1}>^{)}(x-)1=$ et $(1\beta-+x1)^{\alpha}>^{+1}-(11+$ e $x$ t$)f^{\beta+}=^{1}\bigl[Xx^{i-1 i-1}hh_{k-1}^{k-1}(x$ c$)$ o $\bigr]$ netsintuéegasluerm $[$ e$-$ n $1$ t$,$ d $1$ u$]$ :tylp'ientdéegrQa3le,
-
+• pour $i \geqslant 1$, $x \mapsto x^{i-1}g_{k}^{(k-1)}(x) = (1-x)^{\alpha+1}(1+x)^{\beta+1}\bigl[x^{i-1}h_{k-1}(x)\bigr]$ est également du type de Q3,
+avec les exposants $\alpha + 1 > -1$ et $\beta + 1 > -1$ et $f = X^{i-1}h_{k-1}$ continue sur $[-1,1]$ : l'intégrale
+$i-1 (k-1)$
 $\int_{-1}^{1} x g_{k} (x)dx$ converge.
 
 $i (k-1) 1$
 Intégration par parties. Soit $[u,v] \subset] - 1,1[$. Les fonctions $x \mapsto x$ et $g_{k}$ sont de classe $\mathcal{C}$ sur
 $[u,v]$, donc
-$\int_{u}^{v} x^{i}g_{k}^{(k)}(x)dx = \Bigl[x^{i}g_{k}^{(k-1)}(x)\Bigr]_{u}^{v} - i\int_{u}^{v} x^{i-1}g_{k}^{(k-1)}(x)dx.$
+$\int_{u}^{v} x g_{k} (x)dx = x g_{k} (x) u - i\int_{u}^{v} x g_{k} (x)dx.$
+$i (_{k)} \Bigl[ i (_{k-1)} \Bigr]^{v} i_{-1} (_{k-1)}$
 
 Termes de bord. Comme $\alpha+1 > 0$ et $\beta+1 > 0$, et comme $h_{k-1}$ est continue sur $[-1,1]$ donc bornée,
 
-$\vert v^{i}g_{k}^{(k-1)}(v)\vert \leqslant (1 - v)^{\alpha+1}(1 + v)^{\beta+1} \Vert h_{k-1}\Vert_{\infty} -_{v}-_{\rightarrow}-_{1}-\rightarrow_{-} 0, \vert u^{i}g_{k}^{(k-1)}(u)\vert -_{u}-_{\rightarrow}-_{-}--_{1}\rightarrow_{+} 0$
-
-ld(apaonsuescrlo'lénagdpaelr)iet.mé,Liècereseqdluiemiuxditoein,nnt $($ é $1$ eg,$-$ rpa $v$ oleu$)s^{\alpha}r^{+}$ c $i^{1}$ i- $\geqslant$ d $\rightarrow$ e $1$ s $0$ s:ucsarco $\alpha$ nv $+$ er $1$ g $>$ ean $0$ te,to $($ n $1$ p $+$ e $v$ u$)t^{\beta}f^{+}a^{1}$ ir $\rightarrow$ e t $2e^{\beta}n^{+}d^{1}$ re; $u$ sy $\rightarrow$ mét$-$ ri $1q^{+}$ ueemte $v$ nt $\rightarrow$ po $1u^{-}$ r
+$\vert v^{i}g_{k}^{(k-1)}(v)\vert \leqslant (1 - v)^{\alpha+1}(1 + v)^{\beta+1} \Vert h_{k-1}\Vert_{\infty} ----\rightarrow_{-} 0, \vert u^{i}g_{k}^{(k-1)}(u)\vert -----\rightarrow_{+} 0$
+$v\rightarrow1 u\rightarrow-1$
+(pour la première limite, $(1-v)^{\alpha+1} \rightarrow 0$ car $\alpha +1 > 0$ et $(1+v)^{\beta+1} \rightarrow 2^{\beta+1}$ ; symétriquement pour
+la seconde). Les deux intégrales ci-dessus convergeant, on peut faire tendre $u \rightarrow -1^{+}$ et $v \rightarrow 1^{-}$
+dans l'égalité, ce qui donne, pour $i \geqslant 1$ :
 
 $\int^{1} x g_{k} (x)dx = -i\int^{1} x g_{k} (x)dx$
 $i (k) i-1 (k-1)$
-Panonuorn $i$ c $=$ ée $0$ dlaanms cêemcealsim. ite d $a^{\frac{-1 -1}{v (k) (k-1) v 1 (k)}}$ ns $\int_{u} g_{k} = \bigl[g_{k} \bigr]_{u}$ donne $\int_{-1} g_{k} (x)dx = 0$, ce qui est bien l'identit $\square$ é
+$\frac{-1 -1}{v (k) (k-1) v 1 (k)}$
+
+Pour $i = 0$ la même limite dans $\int_{u} g_{k} = \bigl[g_{k} \bigr]_{u}$ donne $\int_{-1} g_{k} (x)dx = 0$, ce qui est bien l'identité
+annoncée dans ce cas. $\square$
 
 **Commentaire du correcteur.** L'intégration par parties sur un intervalle ouvert ne s'écrit pas
 directement : le programme la donne sur un segment, et le passage à la limite doit être explicite, avec
@@ -938,25 +974,24 @@ puisque le produit scalaire est défini.
 **Rédaction.** D'après Q27, $(J_{0},...,J_{n})$ est une base orthogonale de $E$ ; en particulier $J_{k} /= 0$ pour
 tout $k$, donc $\Vert J_{k}\Vert > 0$ car $\langle\cdot,\cdot\rangle$ est défini positif (Q4). La famille
 
-$\Bigl(J\widetilde_{k}\Bigr)_{0\leqslant k\leqslant n}$ avec $J\widetilde_{k} = \frac{J_{k}}{\Vert J_{k}\Vert} = \surd_{\frac{J_{k}}{\langle J_{k},J_{k}\rangle}}$
+$\widetilde{J}_{k} 0_{\leqslant k\leqslant n}$ avec $\widetilde{J}_{k} = \frac{J_{k}}{\Vert J_{k}\Vert} = \frac{J_{k}}{\langle J_{k},J_{k}\rangle}$
+$\Bigl( \Bigr)$
+$\surd$
 
-est alors orthonormale : $\langle J_{k},J_{i}\rangle = 0$ pour $k /= i$ par bilinéarité, et $\Vert J_{k}\Vert = 1$. Étant obtenue à partir
-d'une base par multiplica $\widetilde{tio}$ n $\widetilde{d}$ e chaque vecteur par un scalaire no $\widetilde{n n}$ ul, c'est encore une base.
+est alors orthonormale : $\langle\widetilde{J}_{k},\widetilde{J}_{i}\rangle = 0$ pour $k /= i$ par bilinéarité, et $\Vert\widetilde{J}_{k}\Vert = 1$. Étant obtenue à partir
+d'une base par multiplication de chaque vecteur par un scalaire non nul, c'est encore une base.
 
-$\Bigl(\frac{J0}{\Vert J0\Vert},..., \frac{Jn}{\Vert Jn\Vert}\Bigr)$ est une base orthonormale de $E,$ obtenue sans calcul par normalisation.
+$\Bigl( \Bigr)$
+$\frac{J0}{\Vert J0\Vert},..., \frac{Jn}{\Vert Jn\Vert}$ est une base orthonormale de $E,$ obtenue sans calcul par normalisation.
 
 $\square$
 
 **Remarque.** Cette base orthonormale est exactement la base $\mathcal{B} = (P_{0},...,P_{n})$ de la partie C. En
-effet $J_{k}$ est de degré $k$ (Q24) et orthogonal à $\mathbb{R}_{k-1}[X]$ (Q26), donc d'après Q13 il existe $\alpha_{k} /= 0$ tel
-$\widetilde$
-que $J_{k} = \alpha_{k}P_{k}$ ; comme $\Vert J_{k}\Vert = \Vert P_{k}\Vert = 1$, on a $\alpha_{k} = \pm1$. Enfin, en notant $\lambda_{k} > 0$ le coefficient
-dom $\widetilde{ina}$ nt de $J_{k}$ (Q24) et $\widetilde{en}$ écrivant $X^{k} = \frac{1}{\lambda_{k}}J_{k} + ($ polynôme de degré $\leqslant k - 1)$, la question Q26
-
-donne $\langle J_{k},X^{k}\rangle = \Vert J_{k}\Vert^{2}/\lambda_{k} > 0$, donc $\langle J_{k},X^{k}\rangle > 0$ : la condition $(ii)$ impose $\alpha_{k} = +1$. Ainsi
-$\widetilde$
-$J_{k} = P_{k}$ pour tout $k$.
-$\widetilde$
+effet $\widetilde{J}_{k}$ est de degré $k$ (Q24) et orthogonal à $\mathbb{R}_{k-1}[X]$ (Q26), donc d'après Q13 il existe $\alpha_{k} /= 0$ tel
+que $\widetilde{J}_{k} = \alpha_{k}P_{k}$ ; comme $\Vert\widetilde{J}_{k}\Vert = \Vert P_{k}\Vert = 1$, on a $\alpha_{k} = \pm1$. Enfin, en notant $\lambda_{k} > 0$ le coefficient
+dominant de $J_{k}$ (Q24) et en écrivant $X^{k} = \frac{1}{\lambda_{k}}J_{k} + ($ polynôme de degré $\leqslant k - 1)$, la question Q26
+donne $\langle J_{k},X^{k}\rangle = \Vert J_{k}\Vert^{2}/\lambda_{k} > 0$, donc $\langle\widetilde{J}_{k},X^{k}\rangle > 0$ : la condition $(ii)$ impose $\alpha_{k} = +1$. Ainsi
+$\widetilde{J}_{k} = P_{k}$ pour tout $k$.
 
 **Commentaire du correcteur.** L'énoncé dit « sans faire les calculs » : il ne s'agit donc pas de
 calculer $\Vert J_{k}\Vert$ (ce qui est long), mais d'expliquer le procédé et de justifier qu'il est licite, c'est-àdire que $\Vert J_{k}\Vert =/ 0$. La remarque d'identification ci-dessus n'est pas demandée, mais elle justifie
@@ -1008,7 +1043,8 @@ $-1$
 $L_{0} L_{1} L_{2} L_{3}$
 
 Figure 5: Les quatre premiers polynômes de Legendre sur $[-1,1]$. Toutes les courbes restent dans
-Qla3b0a)n. de $\vert y\vert \leqslant 1$ (Q37) et passent par $(1,1)$ ; $L_{k}$ possède exactement $k$ racines dans $] - 1,1[$ (Q19 et
+la bande $\vert y\vert \leqslant 1$ (Q37) et passent par $(1,1)$ ; $L_{k}$ possède exactement $k$ racines dans $] - 1,1[$ (Q19 et
+Q30).
 
 **Commentaire du correcteur.** Aucune difficulté, mais le facteur $\frac{1}{2^{k}k!}$ est une source d'erreurs
 numériques : $2^{3} \cdot 3! = 48$ et non $24$. Contrôle immédiat et gratuit : $L_{k}(1) = 1$ pour chacun des
@@ -1032,7 +1068,8 @@ $\sqrt{3/5}$
 
 racines sont simples et dans $] - 1,1[$, donc $m = 3 = k$.
 
-Racines : $\{0\}, \Bigl\{\pm\surd\frac{1}{3}\Bigr\}, \bigl\{0,\pm\surd\frac{3}{5}\bigr\}$ pour $k = 1,2,3,$ et dans les trois cas $m = k.$
+$\Bigl\{ \surd \Bigr\} \bigl\{ \surd \bigr\}$
+Racines : $\{0\}, \pm \frac{1}{3} , 0,\pm \frac{3}{5}$ pour $k = 1,2,3,$ et dans les trois cas $m = k.$
 
 La conclusion de Q19 est donc vérifiée sur ces trois cas. $\square$
 
@@ -1058,12 +1095,14 @@ $\bigl[(X^{2} - 1)^{k}\bigr]^{(k)} = \frac{(2k)!}{k!}X^{k} + ($ degré $\leqslan
 
 et comme $\frac{(2k)!}{k!} /= 0$,
 
-$deg L_{k} = k$ et le coefficient dominant de $L_{k}$ vaut $\lambda_{k} = \frac{(2k)!}{2^{k} (k!)^{2}} = \frac{1}{2^{k}}\bigl(2kk\bigr)$
+$\bigl(2k\bigr)$
+$deg L_{k} = k$ et le coefficient dominant de $L_{k}$ vaut $\lambda_{k} = \frac{(2k)!}{2^{k} (k!)^{2}} = \frac{1}{2^{k}}$
+$k$
 
 $\square$
 
-**Remarque.** On retrouve bien la valeur $\bigl(_{4}$ d $\bigr)$ onnée par Q24 pour $\alpha = \beta = 0 :_{2}\lambda_{k} = B_{k}^{2k}/2_{2}^{k} = \bigl(_{k}^{2k}\bigr)/2^{k}$
-d'après Q10. Contrôle sur Q29 : $\lambda_{2} = 2 /4 = 6/4 = 3/2$, coefficient de $X$ dans $(3X - 1)/2$ ; et
+**Remarque.** On retrouve bien la valeur donnée par Q24 pour $\alpha = \beta = 0$ : $\lambda_{k} = B_{k}^{2k}/2^{k} = \bigl(_{k}^{2k}\bigr)/2^{k}$
+d'après Q10. Contrôle sur Q29 : $\lambda_{2} = \bigl(_{2}^{4}\bigr)/4 = 6/4 = 3/2$, coefficient de $X^{2}$ dans $(3X^{2} - 1)/2$ ; et
 $\lambda_{3} = \bigl(_{3}^{6}\bigr)/8 = 20/8 = 5/2$, coefficient de $X^{3}$ dans $(5X^{3} - 3X)/2$.
 
 **Commentaire du correcteur.** L'énoncé interdit d'invoquer la partie C : il faut donc travailler
@@ -1079,10 +1118,11 @@ $p$, par récurrence.
 sur $p \in \mathbb{N}$ que $Q^{(p)}(-X) = (-1)^{p}Q^{(p)}(X)$.
 
 Initialisation. $p = 0$ : c'est l'hypothèse.
-memHbérreédditeé.gaSuich $Qe^{(p}a^{)}(-$ p $X$ ou$)$ r $=$ dér $($ i$-$ vé $1$ e$)^{p}Q-^{(}Q^{p)}\left(_{p}X_{+1}\right)$, $(-$ dé $X$ ri$)$ vo(ndsérciveattteionégadl'iuténedecofmonpcotsioéensavpeocly $x$ no $\mapsto$ mia$-$ le $x$ s):, llee
-
+Hérédité. Si $Q^{(p)}(-X) = (-1)^{p}Q^{(p)}\left(X\right)$, dérivons cette égalité de fonctions polynomiales : le
+membre de gauche a pour dérivée $-Q p^{+1} (-X)$ (dérivation d'une composée avec $x \mapsto -x$), le
 membre de droite $(-1)^{p}Q^{(p+1)}(X)$. Donc $Q^{(p+1)}(-X) = (-1)^{p+1}Q^{(p+1)}(X)$.
-$(-1$ A$)_{k}$ p $R$ p $($ li $X$ qu$)$.onEsncdeciviiàsa $Q$ nt $=$ par $(X$ l $a^{2}$ c$-$ on $1$ s$)t^{k}$ a,ntqeui $2_{k}$ e $k$ st$!$ :pair, avec $p = k$ : $\bigl[(X^{2} - 1)^{k}\bigr]^{(k)}$ vérifie $R(-X) =$
+Appliquons ceci à $Q = (X^{2} - 1)^{k}$, qui est pair, avec $p = k$ : $\bigl[(X^{2} - 1)^{k}\bigr]^{(k)}$ vérifie $R(-X) =$
+$(-1)^{k}R(X)$. En divisant par la constante $2^{k}k!$ :
 
 $\forall k \in \{0,...,n\}, L_{k}(-X) = (-1)^{k}L_{k}(X) : L_{k}$ a la parité de $k.$
 
@@ -1095,17 +1135,22 @@ pour Q39 : $\int_{-1}^{1} tL_{k}(t)^{2}dt = 0$, l'intégrande étant impair.
 
 ### Q33
 
-**S** le **t** s **r** t **a** e **t** r **é** m **g** e **i** s **e.** conOtennfaancttoernicseor $($ e $Xu^{2}$ n$-$ fa $1$ c$)t^{k}$ eu $=$ r $\left(xX--11))s^{k}$' $($ a $X$ nn $+$ ule $1$ n$)t^{k}$,eett lu'onnsaeuplpltieqrumeeLseuibrvniitz. : en $x = 1$, tous
+**Stratégie.** On factorise $(X^{2} - 1)^{k} = \left(X - 1)^{k}(X + 1)^{k}$ et l'on applique Leibniz : en $x = 1$, tous
+les termes contenant encore un facteur $x - 1)$ s'annulent, et un seul terme survit.
 
 **Rédaction.** Écrivons $(X^{2} - 1)^{k} = (X - 1)^{k}(X + 1)^{k}$. La formule de Leibniz donne
 
-$\bigl[(X^{2} - 1)^{k}\bigr]^{(k)} = \sum_{i=0}^{k}\bigl(ki\bigr)\bigl[(X - 1)^{k}\bigr]^{(i)}\bigl[(X + 1)^{k}\bigr]^{(k-i)}.$
+$\bigl[(X - 1) \bigr] = \sum_{i=0}^{k} \bigl[(X - 1) \bigr] \bigl[(X + 1) \bigr] .$
+$2 k (_{k)} \bigl(k\bigr) k (_{i)} k (_{k-i)}$
+$i$
 
 Pour $i \in \{0,...,k - 1\}$, $\bigl[(X - 1)^{k}\bigr]^{(i)} = \frac{k!}{(k - i)!}(X - 1)^{k-i}$ avec $k - i \geqslant 1$ : ce polynôme s'annule
 
 en $1$. Pour $i = k$, $\bigl[(X - 1)^{k}\bigr]^{(k)} = k!$. En évaluant en $x = 1$, seul le terme $i = k$ subsiste :
 
-$\bigl[(X^{2} - 1)^{k}\bigr]^{(k)}(1) = \bigl(kk\bigr)k!(1 + 1)^{k} = k!2^{k}.$
+$2 k (_{k)} \bigl(k\bigr) k k$
+$\bigl[(X - 1) \bigr] (1) = k!(1 + 1) = k!2 .$
+$k$
 
 Donc $L_{k}(1) = \frac{k!2^{k}}{2^{k}k!} = 1$. D'après Q32, $L_{k}(-1) = (-1)^{k}L_{k}(1)$, d'où
 
@@ -1151,12 +1196,15 @@ On reconnaît alors $g_{k} = 2 k!L_{k}$.
 $2kxu(x) = 0$ sur $] - 1,1[$. Dérivons $k + 1$ fois.
 Premier terme. La formule de Leibniz appliquée au produit $(1 - x^{2}) \cdot u^{\prime}$ donne
 
-$\bigl[(1 - x^{2})u^{\prime}\bigr]^{(k+1)} = \sum_{j=0}^{k+1}\bigl(k +j 1\bigr)\bigl(1 - x^{2}\bigr)^{(j)}u^{(k+2-j)}.$
+$(1 - x )u = \sum_{j=0}^{k+1} 1 - x u .$
+$\bigl[ 2 \prime\bigr](k+1) \bigl(k + 1\bigr)\bigl( 2\bigr)(j) (_{k+2-j)}$
+$j$
 
 Comme $(1 - x^{2})^{(j)} = 0$ pour $j \geqslant 3$, avec $(1 - x^{2})^{\prime} = -2x$ et $(1 - x^{2})^{\prime\prime} = -2$, il reste
 
-$\bigl[(1 - x^{2})u^{\prime}\bigr]^{(k+1)} = (1 - x^{2})u^{(k+2)} - 2(k + 1)xu^{(k+1)} - 2\bigl(k +2 1\bigr)u^{(k)}$
-
+$\bigl[ 2 \prime\bigr](k+1) 2 (_{k+2)} (_{k+1)} \bigl(k + 1\bigr) (_{k)}$
+$(1 - x )u = (1 - x )u - 2(k + 1)xu - 2 u$
+$2$
 $= (1 - x^{2})u^{(k+2)} - 2(k + 1)xu^{(k+1)} - k(k + 1)u^{(k)},$
 
 puisque $2\bigl(_{2}^{k+1}\bigr) = k(k + 1)$.
@@ -1184,8 +1232,8 @@ $L_{k}$ est donc sol $\square$
 
 **Commentaire du correcteur.** Il faut dériver $k + 1$ fois (et non $k$) : c'est ce décalage qui fait
 apparaître $u^{(k+2)}$, $u^{(k+1)}$ et $u^{(k)}$, donc $L_{k}^{\prime\prime}$, $L_{k}^{\prime}$ et $L_{k}$. Les deux coefficients binomiaux à ne pas rater
-sont $\bigl(_{1}^{k+1}\bigr) = k +1$ et $2\bigl(_{2}^{k+1}\bigr) = k(k +1)$ : c'est d $e_{(k}l_{)}$ eur com $b_{k}$ in $a_{k}$ ison avec le second terme que sortent
-
+sont $\bigl(_{1}^{k+1}\bigr) = k +1$ et $2\bigl(_{2}^{k+1}\bigr) = k(k +1)$ : c'est de leur combinaison avec le second terme que sortent
+$(k) k k$
 exactement $-2x$ et $+k(k + 1)$. Enfin le lien $g_{k} = (-1) 2 k!L_{k}$ doit être écrit : sans lui, on a
 $(k) 2 \prime$
 démontré une équation sur $g_{k}$ , pas sur $L_{k}$. Contrôle sur $k = 2$ : $L_{2} = (3x - 1)/2$, $L_{2} = 3x$,
@@ -1198,9 +1246,11 @@ en $L_{k}L_{k}^{\prime}$ se compensent exactement et il ne reste qu'un terme de 
 **Rédaction.** La fonction $f_{k}$ n'est définie que pour $k \geqslant 1$ (le dénominateur $k(k + 1)$ s'annule pour
 $k = 0$) ; on suppose donc $k \in \{1,...,n\}$. Comme $L_{k}$ est polynomiale, $f_{k}$ est de classe $\mathcal{C}^{\infty}$ sur $\mathbb{R}$, et
 pour $x \in [0,1]$ :
-$f_{k}^{\prime}(x) = 2L_{k}(x)L_{k}^{\prime}(x) + \frac{1}{k(k + 1)}\Bigl( - 2xL_{k}^{\prime}(x)^{2} + 2(1 - x^{2})L_{k}^{\prime}(x)L_{k}^{\prime\prime}(x)\Bigr)$
+$f_{k}(x) = 2L_{k}(x)L_{k}(x) + \frac{1}{k(k + 1)} - 2xL_{k}(x) + 2(1 - x )L_{k}(x)L_{k}(x)$
+$\prime \prime \Bigl( \prime 2 2 \prime \prime_{\prime} \Bigr)$
 
-$= 2L_{k}L_{k}^{\prime} + \frac{2L_{k}}{k(k + 1)}^{\prime}\Bigl[(1 - x^{2})L_{k}^{\prime\prime} - xL_{k}^{\prime}\Bigr].$
+$\prime \prime \Bigl[ 2 \prime_{\prime} \prime \Bigr]$
+$= 2L_{k}L_{k} + \frac{2L_{k}}{k(k + 1)} (1 - x )L_{k} - xL_{k} .$
 
 D'après Q35, valable sur $] - 1,1[$ et donc, par continuité des deux membres (ce sont des fonctions
 polynomiales), sur $[-1,1]$ tout entier :
@@ -1208,7 +1258,8 @@ $(1 - x^{2})L_{k}^{\prime\prime}(x) = 2xL_{k}^{\prime}(x) - k(k + 1)L_{k}(x),$
 
 d'où $(1 - x^{2})L_{k}^{\prime\prime} - xL_{k}^{\prime} = xL_{k}^{\prime} - k(k + 1)L_{k}$. En reportant :
 
-$f_{k}^{\prime}(x) = 2L_{k}L_{k}^{\prime} + \frac{2L_{k}}{k(k + 1)}^{\prime}\Bigl(xL_{k}^{\prime} - k(k + 1)L_{k}\Bigr) = 2L_{k}L_{k}^{\prime} + \frac{2xL_{k}(x)}{k(k + 1)}^{\prime 2} - 2L_{k}^{\prime}L_{k} = \frac{2x}{k(k + 1)} L_{k}^{\prime}(x)^{2}.$
+$\prime \prime \prime \Bigl( \prime \Bigr) \prime \prime 2 \prime \prime 2$
+$f_{k}(x) = 2L_{k}L_{k} + \frac{2L_{k}}{k(k + 1)} xL_{k} - k(k + 1)L_{k} = 2L_{k}L_{k} + \frac{2xL_{k}(x)}{k(k + 1)} - 2L_{k}L_{k} = \frac{2x}{k(k + 1)} L_{k}(x) .$
 
 Or $k(k + 1) > 0$ et, pour $x \in [0,1]$, $x \geqslant 0$ : donc $f^{\prime}(x) \geqslant 0$.
 $\frac{k}{\prime \prime 2}$
@@ -1232,8 +1283,8 @@ $0$ et aux racines de $L_{k}^{\prime}$.
 en $L_{k}^{\prime}$ y est annulé par le facteur $1 - x^{2}$. On conclut par minoration de $f_{k}$ par $L_{k}^{2}$, puis on étend à
 $[-1,0]$ par parité.
 
-**Rédaction.** Le cas $k = 0$ est immédia $t_{2}$ : $L_{0} = 1$ et $\vert L_{0}(x)\vert = 1 \leqslant 1$. Supposons $k \geqslant 1$.
-Sur $[0,1]$. Pour $x \in [0,1]$, on a $1 - x \geqslant 0$ et $k(k + 1) > 0$, donc
+**Rédaction.** Le cas $k = 0$ est immédiat : $L_{0} = 1$ et $\vert L_{0}(x)\vert = 1 \leqslant 1$. Supposons $k \geqslant 1$.
+Sur $[0,1]$. Pour $x \in [0,1]$, on a $1 - x^{2} \geqslant 0$ et $k(k + 1) > 0$, donc
 
 $L_{k}(x)^{2} \leqslant L_{k}(x)^{2} + \frac{1 - x^{2}}{k(k + 1)}L_{k}^{\prime}(x)^{2} = f_{k}(x).$
 
@@ -1241,10 +1292,10 @@ D'après Q36, $f_{k}$ est croissante sur $[0,1]$, donc $f_{k}(x) \leqslant f_{k}
 
 $f_{k}(1) = L_{k}(1)^{2} + \frac{1 - 1^{2}}{k(k + 1)}L_{k}^{\prime}(1)^{2} = 1^{2} + 0 = 1.$
 
-Donc $L_{k}(x)^{2} \leqslant 1$, c'est-à-dire $\vert L_{k}(x)\vert \leqslant 1$ pour tout $x \in [0,1]$. $k$
+Donc $L_{k}(x)^{2} \leqslant 1$, c'est-à-dire $\vert L_{k}(x)\vert \leqslant 1$ pour tout $x \in [0,1]$.
 
-$\vert L ($ S$-$ u $x$ r$)[\vert-\leqslant1,10$.$]$. Soit $x \in [-1,0]$ ; alors $-x \in [0,1]$ et, d'après Q32, $\vert L_{k}(x)\vert = \vert(-1) L_{k}(-x)\vert =$
-$k$
+Sur $[-1,0]$. Soit $x \in [-1,0]$ ; alors $-x \in [0,1]$ et, d'après Q32, $\vert L_{k}(x)\vert = \vert(-1)^{k}L_{k}(-x)\vert =$
+$\vert L_{k}(-x)\vert \leqslant 1$.
 $\forall k \in \{0,...,n\}, \forall x \in [-1,1], \vert L_{k}(x)\vert \leqslant 1$
 $\square$
 
@@ -1253,7 +1304,8 @@ $f_{k} \leqslant f_{k}(1) = 1$. Deux erreurs guettent. D'abord oublier que la mi
 là où $1 - x^{2} \geqslant 0$, c'est-à-dire sur $[-1,1]$ — ailleurs le second terme est négatif. Ensuite négliger
 l'extension à $[-1,0]$ : la croissance de $f_{k}$ n'a été établie que sur $[0,1]$, et c'est la parité de $L_{k}$ (Q32)
 qui permet de conclure sur l'autre moitié ; sans elle la question n'est traitée qu'à moitié. Le graphe
-dvaeleQu2r9 $1$ ialluuxsterxetlraémmitaéjso.ration : les quatre courbes restent dans la bande $\vert y\vert \leqslant 1$ et atteignent la
+de Q29 illustre la majoration : les quatre courbes restent dans la bande $\vert y\vert \leqslant 1$ et atteignent la
+valeur $1$ aux extrémités.
 ### Q38
 
 **Stratégie.** D'après Q14, $a_{k}$ est le quotient des coefficients dominants de $L_{k+1}$ et $L_{k}$, tous deux
@@ -1292,15 +1344,16 @@ $L_{k+1} = (a_{k}X + b_{k})L_{k} + c_{k}L_{k-1}, a_{k} = \frac{2k + 1}{k + 1}$ (
 Calcul de $b_{k}$. Posons $R = L_{k+1} - a_{k}XL_{k} = b_{k}L_{k} + c_{k}L_{k-1}$. Comme $\langle L_{k},L_{k-1}\rangle = 0$ (Q27), on a
 $\langle R,L_{k}\rangle = b_{k}\Vert L_{k}\Vert^{2}$. Or
 
-$\langle R,L_{k}\rangle = \langle L_{k+1},L_{k}\rangle-a_{k}\langle XL_{k},L_{k}\rangle = -a_{k} \int_{-1}^{1} tL_{k}(t)^{2}dt = 0,$
+$\langle R,L_{k}\rangle = \{\langle L_{k+}\}_{1}\{,L_{k}\}\rangle-a_{k}\langle XL_{k},L_{k}\rangle = -a_{k} \int_{-1}^{1} tL_{k}(t)^{2}dt = 0,$
 
-$\{_{=0} \}_{(Q}\{_{27)}\}$
+$=0$ (Q27)
 
 car $t \mapsto tL_{k}(t)^{2}$ est impaire (Q32 donne $L_{k}(-t)^{2} = L_{k}(t)^{2}$) et intégrée sur le segment symétrique
 $[-1,1]$. Comme $\Vert L_{k}\Vert^{2} > 0$, il vient $b_{k} = 0$.
 
 Calcul de $c_{k}$. Évaluons la relation en $x = 1$. D'après Q33, $L_{j}(1) = 1$ pour tout $j$, donc
-$1 = \bigl(\frac{2k + 1}{k + 1} \cdot 1 + 0\bigr) \cdot 1 + c_{k} \cdot 1 =\Rightarrow c_{k} = 1 - \frac{2k + 1}{k + 1} = \frac{k + 1 - 2k - 1}{k + 1} = -\frac{k}{k + 1}.$
+$\bigl( \bigr)$
+$1 = \frac{2k + 1}{k + 1} \cdot 1 + 0 \cdot 1 + c_{k} \cdot 1 =\Rightarrow c_{k} = 1 - \frac{2k + 1}{k + 1} = \frac{k + 1 - 2k - 1}{k + 1} = -\frac{k}{k + 1}.$
 
 Conclusion.
 $\forall k \in \{1,...,n - 1\}, L_{k+1} = \frac{2k + 1}{k + 1} X L_{k} - \frac{k}{k + 1} L_{k-1}$
@@ -1320,16 +1373,17 @@ immédiate grâce à Q33 : chercher $c_{k}$ par un produit scalaire est un déto
 non normée.
 ### Q40
 
-**S** gsué **t** op **r** mé **a** r **t** éi **é** et **g** urir **i** q **e** eu**.** dee;sLoa $r$ ntmceolasnjocqlruuaetti $($ po $a$ nar $ru_{k}$ cn$)$ oimefosptrambraeoirsn $\vert$ o $L$ é $n^{k}$ e,. $(x$ ou$)\vert$ d $\leqslant$ irec $1$ tedmeenQt3p7arrelnaddélafinsiétiroien ddoumrainyéoen pcoamr muneebsoérrniee
-
-$k$
+**Stratégie.** La majoration uniforme $\vert L_{k}(x)\vert \leqslant 1$ de Q37 rend la série dominée par une série
+géométrique ; on conclut par comparaison, ou directement par la définition du rayon comme borne
+supérieure des $r$ tels que $(a_{k}r^{k})$ est bornée.
 
 **Rédaction.** Fixons $x \in [-1,1]$ et notons $R_{x}$ le rayon de convergence de la série entière
-$\sum_{k\geqslant0}$ tout $kL\in_{k}(\mathbb{N}x$.$)t^{k}$. D'après Q37 (étendue à tout $k \in \mathbb{N}$ comme l'autorise l'énoncé), $\vert L_{k}(x)\vert \leqslant 1$ pour
+$\sum_{k\geqslant0} L_{k}(x)t^{k}$. D'après Q37 (étendue à tout $k \in \mathbb{N}$ comme l'autorise l'énoncé), $\vert L_{k}(x)\vert \leqslant 1$ pour
+tout $k \in \mathbb{N}$.
+Soit $r \in [0,1[$. Alors $\vert L_{k}(x)r^{k}\vert \leqslant r^{k} \leqslant 1$ : la suite $\bigl(L_{k}(x)r^{k}\bigr)_{k}$ est bornée. Par définition du
+rayon de convergence comme borne supérieure dans $[0,+\infty]$ de l'ensemble des réels positifs $r$ tels
+que $(a_{k}r^{k})$ est bornée, on obtient $R_{x} \geqslant r$ pour tout $r < 1$, donc
 
-qrauyeoSn $($ o $a$ idt $r$ e $r_{k}$ c$)\in$ oens $[$ vt $0$ e$,$ br $1$ go $[$ er.nncéAeel,ocoronsm $\vert$ om $Lb^{k}$ et $($ ie $x$ bn$)$ ot $rr^{k}$ n $R\vert$ e $\leqslant$ s $\geqslant$ u $r$ p $r^{k}$ érp $\leqslant$ ieouu $1$ rre:tdoluaantss $r$ u $[$ i $<0$ te$,1+\bigl($, $\infty Ld^{k}$ o$]($ n $x$ dc$)$ e $r^{k}$ l' $\bigr)e^{k}$ nseesmtbbloerdneése.réPelasrpdoésfiitniiftsio $r$ ntdelus
-
-$k x$
 $R_{x} \geqslant 1$
 
 En particulier, pour tout $t \in]-1,1[$, la série $\sum_{k} L_{k}(x)t^{k}$ converge absolument (elle est dominée par
@@ -1361,7 +1415,8 @@ $(k + 1)L_{k+1}(x) = (2k + 1)xL_{k}(x) - k L_{k-1}(x),$
 est valable pour tout $k \geqslant 1$, et aussi pour $k = 0$ où elle se réduit à $L_{1}(x) = xL_{0}(x)$, vraie puisque
 $L_{1} = X$ et $L_{0} = 1$ (le terme $kL_{k-1}$ étant nul). Donc, pour $t \in] - 1,1[$,
 
-$S^{\prime}(t) = \sum_{k=0}^{+\infty}\Bigl[(2k + 1)xL_{k}(x) - kL_{k-1}(x)\Bigr]t^{k} = 2x\sum_{k=0}^{+\infty}kL_{k}(x)t^{k} + x\sum_{k=0}^{+\infty}L_{k}(x)t^{k} - \sum_{k=1}^{+\infty}kL_{k-1}(x)t^{k},$
+$S (t) = \sum_{k=0}^{+\infty} (2k + 1)xL_{k}(x) - kL_{k-1}(x) t = 2x\sum_{k=0}^{+\infty}kL_{k}(x)t + x\sum_{k=0}^{+\infty}L_{k}(x)t - \sum_{k=1}^{+\infty}kL_{k-1}(x)t ,$
+$\prime \Bigl[ \Bigr] k k k k$
 
 la décomposition étant licite car les trois séries convergent absolument sur $] - 1,1[$ (elles ont toutes
 un rayon $\geqslant R_{x} \geqslant 1$, la multiplication par $k$ ne modifiant pas le rayon).
@@ -1371,7 +1426,8 @@ $\sum_{k=0}^{+\infty}kL_{k}(x)t^{k} = t\sum_{k=1}^{+\infty}kL_{k}(x)t^{k-1} = tS
 
 et, par le changement d'indice $j = k - 1$,
 
-$\sum_{k=1}^{+\infty}kL_{k-1}(x)t^{k} = \sum_{j=0}^{+\infty}(j + 1)L_{j}(x)t^{j+1} = t\left[\left[\sum_{j=1}^{+\infty}jL_{j}(x)t^{j} + \sum_{j=0}^{+\infty}L_{j}(x)t^{j}\right]\right] = t\bigl[tS^{\prime}(t) + S(t)\bigr].$
+$\left[ \right]$
+$\sum_{k=1}^{+\infty}kL_{k-1}(x)t^{k} = \sum_{j=0}^{+\infty}(j + 1)L_{j}(x)t^{j+1} = t\left[\sum_{j=1}^{+\infty}jL_{j}(x)t^{j} + \sum_{j=0}^{+\infty}L_{j}(x)t^{j}\right] = t\bigl[tS^{\prime}(t) + S(t)\bigr].$
 
 En reportant :
 $S^{\prime}(t) = 2xtS^{\prime}(t) + xS(t) - t^{2}S^{\prime}(t) - tS(t),$
@@ -1400,7 +1456,8 @@ primitive d'un logarithme et impose seulement de vérifier que le trinôme reste
 Positivité de $\varphi$. Le discriminant du trinôme $t \mapsto t^{2} - 2xt + 1$ vaut $4x^{2} - 4 = 4(x^{2} - 1) \leqslant 0$
 puisque $\vert x\vert \leqslant 1$.
 
-• S $\varphi$ i $>\vert x0\vert <$ sur $1$, $\mathbb{R}$ le. discriminant est strictement négatif : $\varphi$ ne s'annule pas et, comme $\varphi(0) = 1 > 0$,
+• Si $\vert x\vert < 1$, le discriminant est strictement négatif : $\varphi$ ne s'annule pas et, comme $\varphi(0) = 1 > 0$,
+$\varphi > 0$ sur $\mathbb{R}$.
 
 • Si $x = 1$, $\varphi(t) = (t - 1)^{2} > 0$ pour $t /= 1$, donc en particulier sur $] - 1,1[$.
 
@@ -1415,7 +1472,8 @@ Une fonction constante. Posons $H(t) = S(t)$ sur $] - 1,1[$. La fonction $S$ est
 $\surd$
 (Q41) et $\varphi$ aussi, donc $H$ l'est et
 
-$H^{\prime}(t) = S^{\prime}(t)\sqrt{\varphi(t)} + S(t)\frac{\varphi^{\prime}}{2}\sqrt{\surd}_{\frac{(t)}{\varphi(t)}}= \frac{1}{\varphi(t)}\Bigl[S^{\prime}(t)\varphi(t) + (t - x)S(t)\Bigr] = 0$
+$H (t) = S (t) + S(t)\frac{\varphi^{\prime}}{2}_{\frac{(t)}{\varphi(t)}} = \frac{1}{\varphi(t)} S (t)\varphi(t) + (t - x)S(t) = 0$
+$\prime \prime \sqrt{\varphi(t)} \sqrt{\surd}\Bigl[ \prime \Bigr]$
 
 d'après Q41. Comme $] - 1,1[$ est un intervalle, $H$ est constante sur $] - 1,1[$.
 $\sqrt{\varphi(0)} k$

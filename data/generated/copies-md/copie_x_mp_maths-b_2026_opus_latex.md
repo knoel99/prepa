@@ -16,7 +16,9 @@ propres d'une matrice symétrique $M \in \mathscr{M}_{n}(\mathbb{R})$. La partie
 sur $[-2,2]$ comme limite de sommes de Riemann. La partie II montre que les valeurs propres des
 matrices tridiagonales $T_{n}(a,b,c)$ se répartissent $s_{n}$ elon cette loi. La partie III démontre le théorème
 de Weierstrass à l'aide des polynômes $(1 - X^{n})^{2}$ . La partie IV combine le tout pour prouver que,
-pds'éoecunlratriuaennnett mhàoacretsrtipcérenoogdnrecaéWm),migoenùele $\Sigma$ rs $(X$ n $f^{n}$ o$)$,t $=$ i $P$ o $n_{\frac{1}{2\pi}}($ s $\vert S$ n $\int_{-2}^{2}^{n}$ o $($ m $ff)$ m $\surd-$ ée $4\Sigma$ s$-($ d $f$ e $x)_{2}\vert$ co $d\geq$ n $x$ v $\epsilon$ (e$)$ lrog $\rightarrow$ iedn $0$ ucepddoeemursi-utcioeturecstled $\epsilon$)e. $>$ va $0$ ri(albelepsroagléraatmomirees,MoPn
+pour une matrice de Wigner $X_{n}$, $P(\vert S_{n}(f) - \Sigma(f)\vert \geq \epsilon) \rightarrow 0$ pour tout $\epsilon > 0$ (le programme MP
+déclarant hors programme les notions nomm $\surd$ ées de convergence de suites de variables aléatoires, on
+s'en tient à cet énoncé), où $\Sigma(f) = \frac{1}{2\pi} \int_{-2}^{2} f 4 - x^{2} dx$ (loi du demi-cercle).
 
 Table 1: Carte stratégique (ordre de traitement conseillé).
 
@@ -49,9 +51,8 @@ double.
 $\frac{L'éq}{\alpha^{2}-4}$
 racines $r_{\pm} = \frac{\alpha\pm}{2}$ vérifient $r_{+}r_{-} = 1$.
 
-$u =$ Ca $0$ s$, \vert u\alpha\vert=>12$ d. o $\Delta$ nne $>$ nt $0A$: $=$ de$-$ ux $B$ r $=$ ac $i_{\frac{1}{r+-r-}}$ nes ré,edll'eosùdistinctes. Alors $u_{n} = Ar_{+}^{n} + Br_{-}^{n}$ ; les conditions
-
-$0 1$
+Cas $\vert\alpha\vert > 2$. $\Delta > 0$ : deux racines réelles distinctes. Alors $u_{n} = Ar_{+}^{n} + Br_{-}^{n}$ ; les conditions
+$u_{0} = 0, u_{1} = 1$ donnent $A = -B = \frac{1}{r+-r-}$, d'où
 $n n \sqrt{\alpha^{2} - 4}$
 $u_{n} = \surd_{\frac{+ - r_{-}}{\alpha^{2} - 4}}, r_{\pm} = \frac{\alpha \pm}{2}.$
 $r$
@@ -73,8 +74,8 @@ en 5c.
 **Stratégie.** On compare $v_{n}$ et $w_{n}$ à la somme de Riemann standard $R_{n} = \frac{1}{n} \sum_{k=1}^{n} f(k/n)$, qui tend
 vers $\int_{0}^{1} f$. Le contrôle des écarts repose sur l'uniforme continuité de $f$ (théorème de Heine sur le
 compact $[0,1]$).
-$R$ **R** $=é_{\frac{1}{n}}$ **daction** $f$**.** $\bigl(_{\frac{k}{n}}f\bigr) -$ es$-$ t$-\rightarrow$ con $\int_{0}^{1}$ tin $f$ u.e Psuarr llee tsheégomrèemnte $[$ d $0,$ e $1$ H$]$ e:inpea,r $f$ leestthuéonrièfomrme édmesenstomcomnteisnudee sRuirem $[0$ a$,1$ n$]$ n,:
-$n \sum_{k=1}^{n} n_{\rightarrow\infty}$
+**Rédaction.** $f$ est continue sur le segment $[0,1]$ : par le théorème des sommes de Riemann,
+$R_{n} = \frac{1}{n} \sum_{k=1}^{n} f\bigl(\frac{k}{n}\bigr) -_{n}-_{\rightarrow}-_{\infty}\rightarrow \int_{0}^{1} f$. Par le théorème de Heine, $f$ est uniformément continue sur $[0,1]$ :
 
 pour tout $\epsilon > 0$ il existe $\delta > 0$ tel que $\vert s - t\vert \leq \delta \Rightarrow \vert f(s) - f(t)\vert \leq \epsilon$.
 Pour $1 \leq k \leq n$ : $\vert\frac{k}{n+1} - \frac{k}{n}\vert = \frac{k}{n(n + 1)} \leq \frac{1}{n + 1}$, et $\vert\frac{2k}{2n+1} - \frac{k}{n}\vert = \frac{k}{n(2n + 1)} \leq \frac{1}{2n + 1}$. Les
@@ -94,12 +95,13 @@ $\sqrt{4 - x^{2}}$
 **Stratégie.** L'intégrande présente des singularités intégrables en $\pm2$ ; on domine par $\Vert f\Vert_{\infty}/$ .
 Le changement de variable $x = 2cos\theta$ est un $\mathcal{C}^{1}$-difféomorphisme décroissant de $]0,\pi[$ sur $] - 2,2[$.
 
-$\vert_{\surd}$ **Réd** $\vert$ **act** $i_{\surd}o_{\Vert}$ **n.** $f$ est cont $i_{\surd}$ nue sur le $\bigl[$ compact $\bigr][_{2}-2,2]$, donc bornée : $\vert f\vert \leq \Vert f\Vert_{\infty}$. Pour $x_{\surd}\in] - 2,2[$,
-$\frac{f(x)}{4-x^{2}} \leq \frac{f\Vert\infty}{4-x^{2}}$, et $\int_{-2}^{2} \frac{dx}{4-x^{2}} = arcsin \frac{x}{2} -_{2} = \pi < \infty$. Par comparaison, $x \mapsto \frac{f(x)}{4-x^{2}}$ est
+**Rédaction.** $f$ est continue sur le compact $[-2,2]$, donc bornée : $\vert f\vert \leq \Vert f\Vert_{\infty}$. Pour $x \in] - 2,2[$,
+$\vert\surd\frac{f(x)}{4-x^{2}}\vert \leq \surd^{\Vert}\frac{f\Vert\infty}{4-x^{2}}$, et $\int_{-2}^{2} \surd\frac{dx}{4-x^{2}} = \bigl[arcsin \frac{x}{2}\bigr]_{-2}^{2} = \pi < \infty$. Par comparaison, $x \mapsto \surd\frac{f(x)}{4-x^{2}}$ est
 
 intégrable sur $] - 2,2[$ : $I(f)$ converge absolument.
 Posons $\varphi(\theta) = 2cos\theta$, $\mathcal{C}^{1}$ strictement décroissante et bijective de $]0,\pi[$ sur $]-2,2[$, avec $\varphi^{\prime}(\theta) =$
-$-$ su $2$ r $s$ u $in$ n $\theta$ inette,rpvaoluler d $\theta$ o $\in$ nn$]0$ e$,\pi[$, $\surd4 - \varphi(\theta)^{2} = 2\vert sin\theta\vert = 2sin\theta$. Le théorème de changement de variable
+$-2sin\theta$ et, pour $\theta \in]0,\pi[$, $\surd4 - \varphi(\theta)^{2} = 2\vert sin\theta\vert = 2sin\theta$. Le théorème de changement de variable
+sur un intervalle donne
 
 $\int_{-2}^{2} \surd_{\frac{f(x)}{4 - x^{2}}}dx = \int_{\pi}^{0} \frac{f(2cos\theta)}{2sin\theta} (-2sin\theta)d\theta = \int_{0}^{\pi} f(2cos\theta)d\theta,$
 
@@ -128,7 +130,9 @@ pair.
 ; pour $n$ impair l'intégrale est nulle. Pour $n = 2m$, $cos^{2m}$ est $\pi$-périodique donc $\int_{0}^{\pi} cos^{2m} =$
 $\frac{1}{2} \int_{0}^{2\pi} cos^{2m} = \pi \bigl(_{m}^{2m}\bigr)4^{-m}$ (formule de Wallis). Ainsi $I(f_{2m}) = \frac{2^{2m}}{\pi} \cdot \pi\bigl(_{m}^{2m}\bigr)4^{-m} = \bigl(_{m}^{2m}\bigr)$. En résumé,
 
-$I(f_{n}) = 0 (n$ impair$), I(f_{2m}) = \bigl(2mm\bigr) (n = 2m).$
+$\bigl(2m\bigr)$
+$I(f_{n}) = 0 (n$ impair$), I(f_{2m}) = (n = 2m).$
+$m$
 
 $\square$
 
@@ -145,8 +149,8 @@ appliquée à $t \mapsto f(2cos\pi t)$, dont la limite est $I(f)$ par Q3a.
 $E\Bigl(f\bigl(2cos \frac{\pi Un}{n+1}\bigr)\Bigr) = \sum_{k=1}^{n} \frac{1}{n} f\bigl(2cos \frac{k\pi}{n+1}\bigr) = \frac{1}{n} \sum_{k=1}^{n}h\Bigl(\frac{k}{n + 1}\Bigr), h(t) := f(2cos\pi t).$
 
 La fonction $h$ est continue sur $[0,1]$ (composée de fonctions continues, $2cos\pi t \in [-2,2]$). La
-$\int_{0}^{1}$ qua $h$ n $($ t $t$ i$)$ té $dt$ c $=$ i-d $\int_{0}^{1}$ ess $f$ us $(2$ e $c$ s $o$ t $s\pi$ ex $t$ a$)$ c $d$ t $t$ e.mLeentchlaansgueimteen $vt_{n}\theta$ d $=$ e l $\pi$ a $t$ qeutelsatioqnue2stiroenla3tiavedoànn $h$ en;td $\int_{0}^{1}$'ap $f$ r $($ è $2$ s $c$ Q $os$ 2 $\pi$, $tv)d_{n}t\rightarrow=$
-
+quantité ci-dessus est exactement la suite $v_{n}$ de la question 2 relative à $h$ ; d'après Q2, $v_{n} \rightarrow$
+$\int_{0}^{1} h(t)dt = \int_{0}^{1} f(2cos\pi t)dt$. Le changement $\theta = \pi t$ et la question 3a donnent $\int_{0}^{1} f(2cos\pi t)dt =$
 $\frac{1}{\pi} \int_{0}^{\pi} f(2cos\theta)d\theta = \frac{1}{\pi} \int_{-2}^{2} \surd\frac{f(x)}{4-x^{2}}dx$. $\square$
 
 **Commentaire.** Piège : bien vérifier que $2cos \frac{\pi Un}{n+1} \in [-2,2]$ pour appliquer $f$ (définie sur $[-2,2]$),
@@ -164,12 +168,14 @@ $- \left\{\right\}1 x \leq y - \eta + \left\{\right\}1 x \leq y$
 $\phi = \right\}$ affine $y - \eta \leq x \leq y \phi = \right\}$ affine $y \leq x \leq y + \eta$
 $\left\{0 x \geq y \left\{0 x \geq y + \eta.$
 
-A $I($ l $\phi o^{\pm}$ rs$)$. $\phi C^{-}$ o $\leq$ mm $1e^{\{x}\phi^{<y\} -}\leq\leq1_{\{}\phi_{x<}^{+},_{y\}}$ do $\leq$ nc $\phi^{+}E$ e $($ t $\phi^{-}$ qu $(Ze^{n}\phi)^{+}) -\leq \phi P^{-}(Z$ e $s^{n}$ t $<$ nu $y$ ll$)$ e h $\leq$ or $E$ s $($ d $\phi e^{+}[(yZ-^{n})\eta)$.$,y$ P $+$ ar $\eta]$ 4eat, m $E$ a $(\phi$ j $o^{\pm}$ r $($ é $Ze^{n}$ p$)$ a$)$ r $\rightarrow1$,
+Alors $\phi^{-} \leq 1_{\{x<y\}} \leq \phi^{+}$, donc $E(\phi^{-}(Z_{n})) \leq P(Z_{n} < y) \leq E(\phi^{+}(Z_{n}))$. Par 4a, $E(\phi^{\pm}(Z_{n})) \rightarrow$
+$I(\phi^{\pm})$. Comme $\phi^{-} \leq 1_{\{x<y\}} \leq \phi^{+}$ et que $\phi^{+} - \phi^{-}$ est nulle hors de $[y - \eta,y + \eta]$ et majorée par $1$,
 
 $0 \leq I(\phi^{+}) - I(\phi^{-}) \leq \frac{1}{\pi} \int_{y-\eta}^{y+\eta} \surd_{\frac{dx}{4 - x^{2}}} -_{\eta}-_{\rightarrow}-\rightarrow_{0} 0.$
 
 Par encadrement (on évite $limsup$/ $liminf$, hors programme MP) : soit $\epsilon^{\prime} > 0$ ; en choisissant $\eta$ assez
-opbettiitenptopuoruqruteou $I$ t $(\phi n^{+}\geq) -NI(\phi^{-}) \leq \epsilon^{\prime}/2$, puis $N$ tel que $\vert E(\phi^{\pm}(Z_{n})) - I(\phi^{\pm})\vert \leq \epsilon^{\prime}/2$ pour $n \geq N$, on
+petit pour que $I(\phi^{+}) - I(\phi^{-}) \leq \epsilon^{\prime}/2$, puis $N$ tel que $\vert E(\phi^{\pm}(Z_{n})) - I(\phi^{\pm})\vert \leq \epsilon^{\prime}/2$ pour $n \geq N$, on
+obtient pour tout $n \geq N$
 
 $I(1_{\{x<y\}}) - \epsilon^{\prime} \leq I(\phi^{-}) - \epsilon\prime 2 \leq P(Z_{n} < y) \leq I(\phi^{+}) + \epsilon\prime 2 \leq I(1_{\{x<y\}}) + \epsilon^{\prime},$
 
@@ -192,10 +198,10 @@ Figure 2: Les valeurs propres de $T_{n}$ s'accumulent aux bords $\pm2$ : densit�
 **Question 5a**
 
 **Stratégie.** Calcul direct des déterminants.
-$-- 11XX$ **Ré**$-=$ **da** $1X$ **c** $t^{2}$ **i**$-$ **on** $1$**.**, $n$ sp $=$ ect $2$ re: $\{\chi(^{2}1(,X1\right),=(-d1e,t1X)\}$.$-n1= 3$ : en développant $detX - 10$
-
-$2 3 2 \sqrt{2} \sqrt{2}$
-$0 - 1X = X(X - 1) - X = X - 2X = X(X - 2)$, spectre $\{(0,1),( ,1),(- ,1)\}$. $\square$
+**Rédaction.** $n = 2$ : $\chi_{2}(X\right) = detX - 1$
+$- 1X = X^{2} - 1$, spectre $\{(1,1 ,(-1,1)\}$. $n = 3$ : en développant $detX - 10$
+$- 1X - 1 \sqrt{2} \sqrt{2}$
+$0 - 1X = X(X^{2} - 1) - X = X^{3} - 2X = X(X^{2} - 2)$, spectre $\{(0,1),( ,1),(- ,1)\}$. $\square$
 $\sqrt{2} \sqrt{2}$
 **Commentaire.** On vérifiera la cohérence avec Q6 : $2cos \frac{k\pi}{4} \in \{ ,0,- \}$.
 
@@ -220,11 +226,14 @@ vérifie $\chi_{0} = u_{1}, \chi_{1} = u_{2}$, d'où $\chi_{n}(\alpha) = u_{n+1}
 récurrence d'ordre $2$ ; comme $\chi_{0} = 1 = u_{1}$ et $\chi_{1} = \alpha = u_{2}$, une récurrence immédiate donne
 $\chi_{n}(\alpha) = u_{n+1}(\alpha)$ pour tout $n \geq 0$.
 $2 \sqrt{4-\alpha^{2}}$
-S $o_{2}$ it $\alpha \in \mathbb{C}$, $\vert\alpha\vert < 2$. Les $\surd$ racin $e_{2}$ s de $r - \alpha r + 1 = 0$ sont $r_{\pm} = \frac{\alpha\pm i}{2}$, distinctes (car
+Soit $\alpha \in \mathbb{C}$, $\vert\alpha\vert < 2$. Les racines de $r - \alpha r + 1 = 0$ sont $r_{\pm} = \frac{\alpha\pm i}{2}$, distinctes (car
+$2 \surd 2$
 $4 - \alpha /= 0$), avec $r_{+} - r_{-} = i 4 - \alpha_{m}$ . $L_{m}$ a formule du cas « racines distinctes » (Q1) reste valable
 pour des racines complexes : $u_{m} = \frac{r_{+} -r_{-}}{r+-r-}$. Avec $m = n + 1$,
 
-$\chi_{n}(\alpha) = i\sqrt{4-\alpha^{2}}_{\frac{1}{4 - \alpha^{2}}}\bigl[\Bigl(\frac{\alpha+i}{2}^{\sqrt{4-\alpha^{2}}}\Bigr)^{n+1} - \Bigl(\frac{\alpha-i}{2}^{\surd}\Bigr)^{n+1}\bigr].$
+$\sqrt{4-\alpha^{2}}\bigl[\Bigl( \sqrt{4-\alpha^{2}}\Bigr)^{n+1} \Bigl( \surd \Bigr)^{n+1}\bigr]$
+$\chi_{n}(\alpha) = \frac{1}{4 - \alpha^{2}} \frac{\alpha+i}{2} - \frac{\alpha-i}{2} .$
+$i$
 
 $\square$
 
@@ -240,26 +249,31 @@ $i$ subsistent, ce qui donne une identité polynomiale.
 $\sqrt{4 - \alpha^{2}}$
 **Rédaction.** Notons $\beta =$ . Le binôme donne
 
-$(\alpha+i\beta)^{n+1} -(\alpha-i\beta)^{n+1} = 2\sum_{j\geq0}\bigl(2nj++11\bigr)\alpha^{n-2j}(i\beta)^{2j+1} = 2i\beta \sum_{j=0}^{\lfloor n/2\rfloor}(-1)^{j}\bigl(2nj++11\bigr)\alpha^{n-2j}(4-\alpha^{2})^{j},$
+$(\alpha+i\beta) -(\alpha-i\beta) = 2\sum_{j\geq0} \alpha (i\beta) = 2i\beta \sum_{j=0}^{\lfloor n/2\rfloor}(-1) \alpha (4-\alpha ) ,$
+$n_{+1} n_{+1} \bigl( n + 1 \bigr) n_{-2j} 2_{j+1} j\bigl( n + 1 \bigr) n_{-2j} 2 j$
+$2j + 1 2j + 1$
 
 en utilisant $(i\beta)^{2j+1} = i(-1)^{j}\beta^{2j+1}$ et $\beta^{2j} = (4 - \alpha^{2})^{j}$. En divisant par $i\beta 2^{n+1}$ (formule 5c) :
 
-$\chi_{n}(X) = \frac{1}{2^{n}} \sum_{j=0}^{\lfloor n/2\rfloor}(-1)^{j}\bigl(2nj++11\bigr)X^{n-2j}(4 - X^{2})^{j}.$
+$\chi_{n}(X) = \frac{1}{2^{n}} \sum_{j=0}^{\lfloor n/2\rfloor}(-1) X (4 - X ) .$
+$j\bigl( n + 1 \bigr) n_{-2j} 2 j$
+$2j + 1$
 
 Cette égalité de fonctions polynomiales sur $] - 2,2[$ est une identité dans $\mathbb{R}[X]$. En développant
-$($ b $4$ in$-$ om $Xi^{2}$ a$)u^{j}$ x $=$) : $\sum_{l=0}^{j} \bigl(_{l}^{j}\bigr)4^{j-l}(-1)^{l}X^{2l}$ on obtient la forme demandée (somme de produits de coefficients
+$(4-X^{2})^{j} = \sum_{l=0}^{j} \bigl(_{l}^{j}\bigr)4^{j-l}(-1)^{l}X^{2l}$ on obtient la forme demandée (somme de produits de coefficients
+binomiaux) :
+$\chi_{n}(X) = \frac{1}{2^{n}} \sum_{j=0 l=0}^{\lfloor n/2\rfloor j}\sum(-1) 4 X .$
+$j_{+l}\bigl( n + 1 \bigr)\bigl(j\bigr) j_{-l} n_{-2j+2l}$
+$2j + 1 l$
 
-$\chi_{n}(X) = \frac{1}{2^{n}} \sum_{j=0 l=0}^{\lfloor n/2\rfloor j}\sum(-1)^{j+l}\bigl(2nj++11\bigr)\bigl(jl\bigr)4^{j-l} X^{n-2j+2l}.$
-
-En reg $\bigl($ ro $n$ u$-$ pa $m$ nt $\bigr)$ selon $X^{n-2m}$ ( $m = j - l$), le coefficient se simplifie en la forme close $[X^{n-2m}]\chi_{n} =$
-
-$(-1)^{m} m$ , c'est-à-dire $\chi_{n}(X) = \sum_{m=0}^{\lfloor n/2\rfloor}(-1)^{m}\bigl(_{m}^{n-m}\bigr)X^{n-2m}$ ; on vérifie sur $n = 2$ ( $X^{2} - 1$) et
-
+En regroupant selon $X^{n-2m}$ ( $m = j - l$), le coefficient se simplifie en la forme close $[X^{n-2m}]\chi_{n} =$
+$m\bigl(n - m\bigr) m\bigl(_{n-m}\bigr) n_{-2m} 2$
+$(-1)$ , c'est-à-dire $\chi_{n}(X) = \sum_{m=0}^{\lfloor n/2\rfloor}(-1) m X$ ; on vérifie sur $n = 2$ ( $X - 1$) et
+$m$
 $n = 3$ ( $X^{3} - 2X$). $\square$
 **Commentaire.** Piège : insister sur le passage « identité sur $] - 2,2[ \Rightarrow$ identité dans $\mathbb{R}[X]$ »
-(pdaerurxécpuorlryennôcme esusrco $\chi$ ïnc $=$ id $X$ an $\chi$ t sur$-$ un $\chi$ ense.mble infini). La forme close $(-1)^{m}\bigl(_{m}^{n-m}\bigr)$ se démontre aussi
-
-$n n-1 n-2$
+(deux polynômes coïncidant sur un ensemble infini). La forme close $(-1)^{m}\bigl(_{m}^{n-m}\bigr)$ se démontre aussi
+par récurrence sur $\chi_{n} = X\chi_{n-1} - \chi_{n-2}$.
 
 **Question 6**
 
@@ -338,9 +352,10 @@ $D T_{n}(a,b,c)D = aI_{n} + \epsilon T_{n}, \epsilon = sgn(b) \in \{\pm1\},$
 matrice réelle symétrique dans les deux cas. Ses valeurs propres (don $\surd$ c utes les valeurs propres
 $\frac{to}{bc}$
 complexes de $T_{n}(a,b,c)$, qui lui est semblable) sont réelles et valent $a+\epsilon \mu_{k}$ où les $\mu_{k} = 2cos \frac{k\pi}{n+1}$
-$\mu$ sonetndo$-$ n $\mu$ né)e,sdpoanrcQle6.siLgn'eens $\epsilon$ emnebcleha $\{$ n $\mu g_{k}$ e $\}_{k}p_{=}a_{1}s_{..n}$ leessptescttarbel,espeualrem $x$ e $\mapsto$ nt$-$ l' $x$ in(dl'eéxcahtaionnge: $k \leftrightarrow n+1-k$ change
-$k k$
-$\lambda_{k} = a + 2\sqrt{bc} cos\Bigl(\frac{k\pi}{n + 1}\Bigr), k = 1,...,n,$ toutes simples.
+sont données par Q6. L'ensemble $\{\mu_{k}\}_{k=1..n}$ est stable par $x \mapsto -x$ (l'échange $k \leftrightarrow n+1-k$ change
+$\mu_{k}$ en $-\mu_{k}$), donc le signe $\epsilon$ ne change pas le spectre, seulement l'indexation :
+$\sqrt{bc} \Bigl( \Bigr)$
+$\lambda_{k} = a + 2 cos \frac{k\pi}{n + 1} , k = 1,...,n,$ toutes simples.
 
 $\square$
 
@@ -353,12 +368,14 @@ $r = \surd$ réel.
 $\sqrt{bc}$
 **Stratégie.** Réduire à Q7 par le changement d'échelle $g(x) = f(a + x)$.
 **Rédaction.** D'après 8c (valeurs propres simples),
-$S_{f}\bigl(T_{n}(a,b,c)\bigr) = \frac{1}{n} \sum_{k=1}^{n}f\Bigl(a + 2\sqrt{bc}cos \frac{k\pi}{n+1}\Bigr) = \frac{1}{n} \sum_{k=1}^{n}g\Bigl(2cos \frac{k\pi}{n+1}\Bigr) = S_{g}(T_{n}),$
+$S_{f} T_{n}(a,b,c) = \frac{1}{n} \sum_{k=1}^{n}f a + 2 cos \frac{k\pi}{n+1} = \frac{1}{n} \sum_{k=1}^{n}g 2cos \frac{k\pi}{n+1} = S_{g}(T_{n}),$
+$\bigl( \bigr) \Bigl( \sqrt{bc} \Bigr) \Bigl( \Bigr)$
 
 $\sqrt{bc}$
 avec $g(x) = f(a + x)$, continue sur $[-2,2]$ (car $f$ continue sur $\mathbb{R}$). Par Q7,
 $\sqrt{bc}$
-$S_{f}\bigl(T_{n}(a,b,c)\bigr) -_{n}-_{\rightarrow}-_{\infty}\rightarrow \frac{1}{\pi} \int_{-2}^{2} \surd_{\frac{g(x)}{4 - x^{2}}}dx = \frac{1}{\pi} \int_{-2}^{2} f(a\surd_{\frac{+}{4 - x^{2}}}x)dx.$
+$S_{f} T_{n}(a,b,c) -_{n}-_{\rightarrow}-_{\infty}\rightarrow \frac{1}{\pi} \int_{-2}^{2} \surd_{\frac{g(x)}{4 - x^{2}}}dx = \frac{1}{\pi} \int_{-2}^{2} \surd_{\frac{+}{4 - x^{2}}} dx.$
+$\bigl( \bigr) f(a x)$
 
 $\square$
 **Commentaire.** Piège : ici $f$ est continue sur tout $\mathbb{R}$ (les valeurs propres peuvent sortir de
@@ -379,11 +396,14 @@ $F(y) = \frac{1}{\pi} \int_{-2}^{2} \surd_{\frac{+ x\leq}{4 - x^{2}}} dx.$
 
 En posant $z = y\surd\frac{-a}{bc}$ : si $z \leq -2$, $F(y) = 0$ ; si $z \geq 2$, $F(y) = 1$ ; et pour $-2 < z < 2$,
 
-$F(y) = \frac{1}{\pi} \int_{-2}^{z} \surd_{\frac{dx}{4 - x^{2}}} = \frac{1}{2} + \frac{1}{\pi} arcsin\Bigl(\frac{y -}{2}\surd_{\frac{a}{bc}}\Bigr).$
+$F(y) = \frac{1}{\pi} \int_{-2}^{z} \surd_{\frac{dx}{4 - x^{2}}} = \frac{1}{2} + \frac{1}{\pi} arcsin \frac{y -}{2}\surd_{\frac{a}{bc}} .$
+$\Bigl( \Bigr)$
 
-Ainsi, pour $y$ dans la « masse » $\bigr]a - 2\sqrt{bc}bc, a + 2\surd \bigl[$ (où $F(y) \in]0,1[$),
+$\sqrt{bc}\surd$
+Ainsi, pour $y$ dans la « masse » $\bigr]a - 2 bc, a + 2 \bigl[$ (où $F(y) \in]0,1[$),
 
-$q_{n}(y) \sim n\bigl(\frac{1}{2} + \frac{1}{\pi} arcsin \frac{y -}{2}\surd_{\frac{a}{bc}}\bigr) (n \rightarrow \infty).$
+$\bigl( \bigr)$
+$q_{n}(y) \sim n \frac{1}{2} + \frac{1}{\pi} arcsin \frac{y -}{2}\surd_{\frac{a}{bc}} (n \rightarrow \infty).$
 
 Les deux cas ex $\surd$ t mes couvrent le reste de $\mathbb{R}$ (l'énoncé demande un équivalent pour tout $y\surd$ el).
 $\frac{rê}{bc} \frac{ré}{bc}$
@@ -419,24 +439,27 @@ décroît, donc $Q_{n}(t) \geq (1 - \kappa^{n})^{2}$ . Par l'inégalité de Bern
 $n 2^{n} n n n$
 $0 \leq 1 - Q_{n}(t) \leq 1 - (1 - \kappa ) \leq 2 \kappa = (2\kappa) -_{n}-_{\rightarrow}-_{\infty}\rightarrow 0 (2\kappa < 1),$
 
-donc $sup_{[0,\kappa]} \vert Q_{n} - 1\vert \leq (2\kappa)^{n} \rightarrow 0_{n}$: co $n_{-}v_{t^{n}}$ ergence uniforme vers $1$. Sur $[1 - \kappa,1]$, $t \geq 1 - \kappa > 1/2$
+donc $sup_{[0,\kappa]} \vert Q_{n} - 1\vert \leq (2\kappa)^{n} \rightarrow 0$ : convergence uniforme vers $1$. Sur $[1 - \kappa,1]$, $t \geq 1 - \kappa > 1/2$
+$n -t^{n}$
 donc $2t \geq 2(1 - \kappa) > 1$ ; avec $1 - t \leq e$ ,
 
 $n 2^{n} -2^{n}t^{n} -(2t)^{n} -(2(1-\kappa))^{n}$
 $0 \leq Q_{n}(t) = (1 - t ) \leq e = e \leq e -_{n}-_{\rightarrow}-_{\infty}\rightarrow 0,$
 
-donc $sup_{[1-\kappa,1]} Q_{n} \rightarrow 0$ : convergence uniforme vers $0$. $\infty n \square$
+donc $sup_{[1-\kappa,1]} Q_{n} \rightarrow 0$ : convergence uniforme vers $0$. $\square$
 
-**Commentaire.** Piège : la forme indéterminée $1$ près de $1 - \kappa$ ; l'exposant $2$ (doubleexponentiel) écrase $t^{n}$ précisément parce que $2t > 1$. Les inégalités de Bernoulli et $1 - u \leq e^{-u}$
+**Commentaire.** Piège : la forme indéterminée $1^{\infty}$ près de $1 - \kappa$ ; l'exposant $2^{n}$ (doubleexponentiel) écrase $t^{n}$ précisément parce que $2t > 1$. Les inégalités de Bernoulli et $1 - u \leq e^{-u}$
 rendent tout élémentaire.
 
 **Question 10b**
 
-**S** ré **t** g **r** i **a** m **t** e **é** s **g**. **ie.** Traduire $P_{n}(x) = Q_{n}\bigl(\frac{1-x}{2}\bigr)$ ; l'échelon en $0$ correspond à $t = \frac{1}{2}$, et $10a$ fournit les deux
-
+**Stratégie.** Traduire $P_{n}(x) = Q_{n}\bigl(\frac{1-x}{2}\bigr)$ ; l'échelon en $0$ correspond à $t = \frac{1}{2}$, et $10a$ fournit les deux
+régimes.
 **Rédaction.** Soit $t = \frac{1-x}{2}$, bijection décroissante de $[-1,1]$ sur $[0,1]$, avec $x \geq 0 \Leftarrow\Rightarrow t \leq \frac{1}{2}$.
 Posons $\kappa = \frac{1}{2} - \frac{\eta}{2} \in [0, \frac{1}{2})$ pour $\eta \in]0,1]$. Si $x \in [\eta,1]$ : $t = \frac{1-x}{2} \leq \frac{1-\eta}{2} = \kappa$, donc par 10a
-u $PQn_{n}^{n}$ i $\left($ f $x$ o $t\right)$ rm $\rightarrow=$ ém $Q0e^{n}=$ n $($ t $tH)$ su $\rightarrow($ r $x)[-1$ u $1$ n $=,$ i $1$ fo$]H$ r $\backslash$ m $([x-$ é$)$ m $\eta$ u$,$ e $\eta$ nn$]$ it.f.orCmoémmmenet. $[-$ S $1$ i$,1x] \backslash\in[-[-\eta,1\eta,-] \subset\eta][$:$-1t,\geq-\eta^{\frac{1+\eta}{2}}] \cup [\eta=,11]$,$-$ on $\kappa$,adboiennc $PP_{n}^{n}(\rightarrow x) H\square=$
+$P_{n}\left(x\right) = Q_{n}(t) \rightarrow 1 = H(x)$ uniformément. Si $x \in [-1,-\eta]$ : $t \geq \frac{1+\eta}{2} = 1 - \kappa$, donc $P_{n}(x) =$
+$Q_{n} t \rightarrow 0 = H(x)$ uniformément. Comme $[-1,1] \backslash [-\eta,\eta] \subset [-1,-\eta] \cup [\eta,1]$, on a bien $P_{n} \rightarrow H$
+uniformément sur $[-1,1] \backslash [-\eta,\eta]$. $\square$
 
 **Commentaire.** Piège : contrôler la convergence uniformément sur chacun des deux morceaux,
 pas seulement ponctuellement.
@@ -445,44 +468,50 @@ pas seulement ponctuellement.
 
 **Stratégie.** Escalier de pas $\leq \epsilon$ : uniforme continuité de $f$, sauts $a_{i} = f(c_{i}) - f(c_{i-1})$ contrôlés par
 le pas de subdivision.
-$\vert f(s$ **R**$) -$ **éd** $f$ **a** $($ **c** $t$ **t**$)$ **i** $\vert$ **o** $\leq$ **n.** $\epsilon f$. eCsthouinsiisfosormnsém $N$ enatvecco $n_{\frac{2}{N+1}}$ tinue $\leq$ su $\delta$ r $[$ e$-$ t $1c,1=]$ (H$-$ e $1$ in $+$ e$)_{\frac{2i}{N+1}}$: soi(t $i\delta=>10,.$ t$.$ e$.$ l$,$ q $N$ ue), $\vert s$ de$-$ s $t$ o $\vert$ r $\leq$ te $\delta$ qu $\Rightarrow$ e
-$i$
+**Rédaction.** $f$ est uniformément continue sur $[-1,1]$ (Heine) : soit $\delta > 0$ tel que $\vert s - t\vert \leq \delta \Rightarrow$
+$\vert f(s) - f(t)\vert \leq \epsilon$. Choisissons $N$ avec $\frac{2}{N+1} \leq \delta$ et $c_{i} = -1 + \frac{2i}{N+1}$ ( $i = 1,...,N$), de sorte que
 $-1 < c_{1} < \cdot\cdot\cdot < c_{N} < 1$, avec $c_{1} - (-1) = c_{i+1} - c_{i} = 1 - c_{N} = \frac{2}{N+1} \leq \delta$. Posons $c_{0} = -1$ et
 
 $a_{1} = f(c_{1}) (= f(c_{1}) - f(-1)), a_{i} = f(c_{i}) - f(c_{i-1}) (2 \leq i \leq N).$
 
-vCaoumtme $f(-a1)==f0(c$ e$)$ t s $\vert cu_{i}$ r$-[cc_{i},_{-}c_{1}\vert \leq)$ ( $\delta$ a,voenc a $c \vert a_{i}\vert \leq= \epsilon1_{+}$ p)ouetr $0$ tosuutr $i[$.$-$ L $1$ a$,c$ fon.cPtioounr $\Phi x(\in x)[c=,\sum_{i=1}^{N}c )$, $a\vert x_{i}H-(cx\vert-\leq c_{i}\delta)$
-Adoinnsci $\sum_{j=1}^{i}\vert\vert ff\left(xx\right)--^{j}\Phi(x)\vert^{i}a=H\vert f((xx-)^{i} -c^{i+})f\vert^{1}(\leq c_{i})\epsilon\vert \leq$ sur $\epsilon[^{N}-;^{+}$ p $1^{1}$ o$,1$ u$]$ r. $x \in [-1,c_{1})$, $\vert f(x^{1}\right)- \Phi(x)\vert = \vert f^{i}(x^{i})^{+}-^{1} f(-1)\vert^{i} \leq \square\epsilon$.
+Comme $f(-1) = 0$ et $\vert c_{i} -c_{i-1}\vert \leq \delta$, on a $\vert a_{i}\vert \leq \epsilon$ pour tout $i$. La fonction $\Phi(x) = \sum_{i=1}^{N} a_{i}H(x-c_{i})$
+vaut $\sum_{j=1}^{i} a_{j} = f(c_{i})$ sur $[c_{i},c_{i+1})$ (avec $c_{N+1} = 1^{+}$) et $0$ sur $[-1,c_{1}\right)$. Pour $x \in [c_{i},c_{i+1})$, $\vert x-c_{i}\vert \leq \delta$
+donc $\vert f\left(x\right)- \Phi(x)\vert = \vert f(x) - f(c_{i})\vert \leq \epsilon$ ; pour $x \in [-1,c_{1})$, $\vert f(x - \Phi(x)\vert = \vert f(x) - f(-1)\vert \leq \epsilon$.
+Ainsi $\vert f x - \sum_{i=1}^{N} a_{i}H(x - c_{i})\vert \leq \epsilon$ sur $[-1,1]$. $\square$
 
-$\sum_{i=1}^{N} i i$
-
-Q12 **C**. **ommentaire.** L'hypothèse $f(-1) = 0$ garantit $\vert a_{1}\vert \leq \epsilon$, et la borne $\vert a_{i}\vert \leq \epsilon$ sera essentielle en
+**Commentaire.** L'hypothèse $f(-1) = 0$ garantit $\vert a_{1}\vert \leq \epsilon$, et la borne $\vert a_{i}\vert \leq \epsilon$ sera essentielle en
+Q12.
 
 **Question 12**
 
 **Stratégie.** Remplacer chaque échelon $H(\cdot - c_{i})$ par le polynôme $P_{n}$ (10b). Pour garantir que
-lu'atirlgisuem $P$ en $\bigl(t_{\frac{x-c_{i}}{2}}$ rest $\bigr)$ e, cdeanqsuilenedocmhaaningee p $[-$ as $1,$ la $1]$ liomùit $Pe_{n}H$ esttouctonetnrôglaérd(haonrt $s_{\frac{x-c_{i}}{2}}$ de c $\in$ e $[$ d$-$ o $1$ m$,$ a $1$ i$]$ n.e $P_{n}$ diverge), on
-$n$
+l'argument reste dans le domaine $[-1,1]$ où $P_{n}$ est contrôlé (hors de ce domaine $P_{n}$ diverge), on
+utilise $P_{n}\bigl(\frac{x-c_{i}}{2}\bigr)$, ce qui ne change pas la limite $H$ tout en gardant $\frac{x-c_{i}}{2} \in [-1,1]$.
+
 **Rédaction.** Quitte à remplacer $f$ par $f - f(-1)$ (une constante est un polynôme), on suppose
-$[fac_{i}(-\in-1[\eta)-,=\epsilon c/3+0,$. $\epsilon\eta/$ F$]3$ is$]$ xootieenlnsst $\epsilon$ qdue $>$ eux $\vert0f$ àe$-$ td $\Phi$ eaup $\vert$ xp $\leq$ ldiq $\epsilon$ isu$/$ j $3$ oonisnsutrsQ. $[$ 1$-$ P1 $1$ oa$,$ so $1$ vn$]$ e,cs $\Phi\epsilon/=3\sum$: o $an_{i}H$ o $($ b $\cdot$ t$-$ ien $ct_{i})$. $N$ C, h$-$ o $1$ isi $<$ sso $cn^{1}$ s $<\eta >\cdot\cdot\cdot0<$ tel $c^{N}$ qu $<$ e le $1$ s,
+$f(-1) = 0$. Fixons $\epsilon > 0$ et appliquons Q11 avec $\epsilon/3$ : on obtient $N$, $-1 < c_{1} < \cdot\cdot\cdot < c_{N} < 1$,
+$a_{i} \in [-\epsilon/3,\epsilon/3]$ tels que $\vert f - \Phi\vert \leq \epsilon/3$ sur $[-1,1]$, $\Phi = \sum a_{i}H(\cdot - c_{i})$. Choisissons $\eta > 0$ tel que les
+$[c_{i} - \eta,c_{i} + \eta]$ soient deux à deux disjoints. Posons
 
-$i i$
-$F_{n}(x) = \sum_{i=1}^{N}a_{i} P_{n}\Bigl(\frac{x - c_{i}}{2}\Bigr) \in \mathbb{R}[X].$
+$F_{n}(x) = \sum_{i=1}^{N}a_{i} P_{n} \frac{x - c_{i}}{2} \in \mathbb{R}[X].$
+$\Bigl( \Bigr)$
 
-Pdapoonpuclriq $\epsilon x$ u$,$ é $c\rightarrow^{i}$ av $\in0$ ect $[$ e$-$ lel $1$ qp$,$ u $1$ ae$]$ r,a $\vert$ m $H^{\frac{x-c_{i}}{2}}$ è $($ t $x$ re$-\in\eta c/[-)2$,$-1P,P1_{n}]\bigl(($; $\frac{\cdot-c_{i}}{2 x-c}_{\frac{i}{2}}$ de $\bigr))$ p $\rightarrow\vert$ lu $\leq$ s $H\epsilon H(\cdot\bigl($ d$-^{\frac{x-c_{i}}{2}}$ ès $c_{i}$ q$)\bigr)$ uue $=$ n $\vert$ i $x$ fo $H-$ rm $(cx$ é $\vert$ m$-\geq$ e $c$ n $\eta^{i}$ t$)$. s(umrê $\{$ m $\vert x$ e $-$ sig $cn_{i}\vert$ e) $\geq$. $\eta$ D $\}$'a;pirlèesx1is0tbe
-
-$n i n n i$
+Pour $x,c_{i} \in [-1,1]$, $\frac{x-c_{i}}{2} \in [-1,1]$ ; de plus $H\bigl(\frac{x-c_{i}}{2}\bigr) = H(x - c_{i})$ (même signe). D'après 10b
+appliqué avec le paramètre $\eta/2$, $P_{n}\bigl(\frac{\cdot-c_{i}}{2 x-c}\bigr) \rightarrow H(\cdot - c_{i})$ uniformément sur $\{\vert x - c_{i}\vert \geq \eta\}$ ; il existe
+donc $\epsilon_{n} \rightarrow 0$ tel que $\vert H(x - c_{i}) - P_{n}(\frac{i}{2})\vert \leq \epsilon_{n}$ dès que $\vert x - c_{i}\vert \geq \eta$.
 Fixons $x \in [-1,1]$. Par disjonction, au plus un indice $i_{0}$ vérifie $\vert x - c_{i0}\vert < \eta$ ; pour lui, $\vert H(x -$
 $c_{i0}) - P_{n}(\frac{x-c_{i0}}{2})\vert \leq 1$ (car $P_{n} \in [0,1]$ sur $[-1,1]$ et $H \in \{0,1\}$). Donc
 
 $\vert\Phi(x) - F_{n}(x)\vert \leq \vert a_{i0}\vert \cdot 1 + \sum_{i/=i0} \vert a_{i}\vert\epsilon_{n} \leq \frac{\epsilon}{3} + N \cdot \frac{\epsilon}{3} \epsilon_{n}.$
 
-$\vert$ Pc $f$ aos$-$ ugr $\Phi$ é $n$ n $\vert$ é $+$ aras $\vert$ s $\Phi$ l)ez$-$ cog $F$ nr $v_{n}$ ai $\vert$ ne $\leq$ dn,t. $\frac{\epsilon}{3}N+\epsilon^{n}\frac{2\epsilon}{3}\leq=1\epsilon$, sdu'roù $[-\vert1\Phi,1-]$. $FL^{n}$ e $\vert$ p $\leq$ ol $y^{\frac{\epsilon}{3}}$ n $+$ ô $m^{\frac{\epsilon}{3}}$ e $=P :^{\frac{2\epsilon}{3}}= F$ s $u_{n}$ r( $[$ a$-$ uq $1,$ u $1$ e$]$ l.onFirnaajloeumteen $f$ t $(-\vert f1)-$ d $Fa^{n}$ n $\vert$ s $\square\leq$ le
+Pour $n$ assez grand, $N\epsilon_{n} \leq 1$, d'où $\vert\Phi - F_{n}\vert \leq \frac{\epsilon}{3} + \frac{\epsilon}{3} = \frac{2\epsilon}{3}$ sur $[-1,1]$. Finalement $\vert f - F_{n}\vert \leq$
+$\vert f - \Phi\vert + \vert\Phi - F_{n}\vert \leq \frac{\epsilon}{3} + \frac{2\epsilon}{3} = \epsilon$ sur $[-1,1]$. Le polynôme $P := F_{n}$ (auquel on rajoute $f(-1)$ dans le
+cas général) convient. $\square$
 
 **Commentaire.** Point délicat que je signale : le polynôme $P_{n}(X - c_{i})$ pris tel quel évalue $Q_{n}$
-e $P$ dn $e_{n}\bigl($ Qd $\frac{x-c_{i}}{2}$ e1s1ae $\bigr)$ rs,gtuqcumeiemqnutasiinr $>$ etine $1$ dntlionlr'oasffqrgeunuesmi $x$ feln$-$'tu $c$ n $d^{i}$ iaq $<$ nuse$-[-$ in $11$ te($,$ pr $1$ vo$]$ astlsolieubtl«eemnsiap $c$ u $r^{i}$ vés $>$ aeisr $0$ v»)a,n $[c$ otùl'é$-Q$ c $h^{n}\eta$ e$,$ ld $c$ oinve. $+$ rLg $\eta$ ea$]$.b; odr'noeù $\vert a$ l $e_{i}\vert$ r $\leq$ eca $\epsilon$ dirsasugee
-
-$i0 i0$
+en des arguments $> 1$ lorsque $x - c_{i} < -1$ (possible si $c_{i} > 0$), où $Q_{n}$ diverge ; d'où le recadrage
+$P_{n}\bigl(\frac{x-c_{i}}{2}\bigr)$, qui maintient l'argument dans $[-1,1]$ tout en préservant l'échelon. La borne $\vert a_{i}\vert \leq \epsilon$ issue
+de Q11 est ce qui rend inoffensif l'unique intervalle « mauvais » $[c_{i0} - \eta,c_{i0} + \eta]$.
 ## Quatrième Partie
 
 $0.4 y$
@@ -521,14 +550,16 @@ $k\sqrt{4 - x^{2}} k 2$
 impair, l'intégrande change de signe par $\theta \mapsto \pi - \theta$ : $\Sigma(f_{k}) = 0$. Pour $k = 2m$, avec $sin^{2} = 1 - cos^{2}$
 et Wallis $\int_{0}^{\pi} cos^{2p} = \pi\bigl(_{p}^{2p}\bigr)4^{-p}$ :
 
-$\Sigma(f_{2m}) = 2\bigl(2m\bigr) - \frac{1}{2}\bigl(2m + 2\bigr) = \Bigl(2 - \frac{2m+1}{m+1}\Bigr)\bigl(2m\bigr) = \frac{1}{m + 1}\bigl(2m\bigr) =: C_{m}.$
+$\bigl(2m\bigr) \bigl(2m + 2\bigr) \Bigl( \Bigr)\bigl(2m\bigr) \bigl(2m\bigr)$
+$\Sigma(f_{2m}) = 2 - \frac{1}{2} = 2 - \frac{2m+1}{m+1} = \frac{1}{m + 1} =: C_{m}.$
 $m m + 1 m m$
 
-Donc $\Sigma(f_{k}) = 0 (k$ impair$), \Sigma(f_{2m}) = C_{m} = \frac{1}{m+1}\bigl(2mm\bigr). \square$
-
-du d **C** e **o** m **m** i-c **m** er **e** c **n** le **ta** le **ir** s **e** n**.** oCmobnrtersadsteeCmaatraqlaunan $C$ t a.vec Q3c : la loi de l'arcsinus a pour moments $\bigl(_{m}^{2m}\bigr)$, celle
-
+$\bigl(2m\bigr)$
+Donc $\Sigma(f_{k}) = 0 (k$ impair$), \Sigma(f_{2m}) = C_{m} = \frac{1}{m+1} . \square$
 $m$
+
+**Commentaire.** Contraste marquant avec Q3c : la loi de l'arcsinus a pour moments $\bigl(_{m}^{2m}\bigr)$, celle
+du demi-cercle les nombres de Catalan $C_{m}$.
 
 **Question 13c**
 
@@ -536,13 +567,13 @@ $m$
 la variance de $\frac{1}{n}Tr(X_{n}^{k})$ tend vers $0$.
 **Rédaction.** $k = 0$. $Tr(I_{n}) = n$ : $\frac{1}{n}E(n) = 1 = \Sigma(f_{0}) = C_{0}$, et $\frac{1}{n^{2}}E(n^{2}) = 1 = \Sigma(f_{0})^{2}$.
 $k = 1$. $Tr(X_{n}) = \surd\frac{1}{n} \sum_{i} W_{ii}$, $E(W_{ii}) = 0$ donc $\frac{1}{n}E(TrX_{n}) = 0 = \Sigma(f_{1})$. De plus $E(Tr(X_{n})^{2}) =$
-$\frac{1}{n} \sum_{i,j} E(W_{ii 2}W ) = \frac{1}{n} \cdot n =_{2}1$ (ind $\bigl($ épend $a_{2}$ nce, $E(W^{2}) =_{2}\bigr)1$), d'où $\frac{1}{n^{2}}E(Tr(X_{n})^{2}) = \frac{1}{n^{2}} \rightarrow 0 = \Sigma_{2}(f_{1})^{2}$.
-$k = 2$. $Tr(X_{n}) \sum_{i,j}^{jj}= (X_{n})_{ij} = \frac{1}{n} \sum_{i} W_{ii} + 2\sum_{i<j} W_{ij} =: \frac{1}{n}Y$ . Par indépendance et $E(W ) = 1$,
+$\frac{1}{n} \sum_{i,j} E(W_{ii}W ) = \frac{1}{n} \cdot n = 1$ (indépendance, $E(W^{2}) = 1$), d'où $\frac{1}{n^{2}}E(Tr(X_{n})^{2}) = \frac{1}{n^{2}} \rightarrow 0 = \Sigma(f_{1})^{2}$.
+$k = 2$. $Tr(X_{n}^{2}) \sum_{i,j}^{jj}= (X_{n})_{ij}^{2} = \frac{1}{n}\bigl(\sum_{i} W_{ii}^{2} + 2\sum_{i<j} W_{ij}^{2}\bigr) =: \frac{1}{n}Y$ . Par indépendance et $E(W^{2}) = 1$,
 
-$OVEa\left(rnY(^{2}Y\right)=)$ te $=$ r $n$ m $+O$ es $(2n$ i $\bigl(n_{2}^{n 2})$ d $\bigr)$ ée $=$ pte $nEn^{2}$ d $($,a $Y$ d $n_{2}$ ot$)$ sn $=$ cd $e^{\frac{1}{n}}E$ v $E$ a $($ r $(Y$ i $T$ a$)rn_{2}X$ c $+e^{2 n})$ c $V$ o $=a$ n $r$ s $(^{\frac{1}{n^{2}}}$ t $Y$ a $E$ n$)$ t $(=$ e $YVn)a_{4}=r(+W1O=^{2}()n\Sigma=_{2}()fE.^{2})($ A $W=$ i $n^{4}$ s $C)$ i$-_{\frac{1}{n^{2}}}^{1}$. $1YE<($ e $T\infty$ st $r($ s( $X$ om $m_{2}$ o$)$ m $m_{2})$ ee $=$ ndte $s_{\frac{1}{n^{4}}}n$ fin $E+$ is $($) $Y2$, $\bigl(_{2}d^{n 2})\bigr)$ on $\rightarrow=$ c
-
-$2 n$
-$1 = \Sigma(f_{2})$ . Donc $(H_{k})$ vaut pour $k \in \{0,1,2\}$. $\square$
+$E\left(Y \right)= n + 2\bigl(_{2}^{n}\bigr) = n^{2}$, donc $\frac{1}{n}E(TrX_{n}^{2}) = \frac{1}{n^{2}}E(Y ) = 1 = \Sigma(f_{2}) = C_{1}$. $Y$ est somme de $n + 2\bigl(_{2}^{n}\bigr) =$
+$O n^{2}$ termes indépendants de variance constante $Var(W^{2}) = E(W^{4})-1 < \infty$ (moments finis), donc
+$Var(Y ) = O(n^{2})$ et $E(Y^{2}) = E(Y )^{2} + Var(Y ) = n^{4} + O(n^{2})$. Ainsi $\frac{1}{n^{2}}E(Tr(X_{n}^{2})^{2}) = \frac{1}{n^{4}}E(Y^{2}) \rightarrow$
+$1 = \Sigma(f_{2})^{2}$. Donc $(H_{k})$ vaut pour $k \in \{0,1,2\}$. $\square$
 
 **Commentaire.** Piège : bien compter les entrées hors-diagonale deux fois (symétrie), et n'utiliser
 que la finitude des moments (pour $Var(W^{2})$) et l'indépendance.
@@ -551,9 +582,9 @@ que la finitude des moments (pour $Var(W^{2})$) et l'indépendance.
 
 **Stratégie.** $g_{k,B} \geq 0$ : inégalité de Markov, puis majoration ponctuelle $g_{k,B} \leq B^{-k}f_{2k}$.
 **Rédaction.** $S_{n}(g_{k,B}) = \frac{1}{n} \sum_{k}m_{\lambda}g_{k,B}(\lambda) \geq 0$. Par l'inégalité de Markov, $P(S_{n}(g_{k,B}) \geq \epsilon) \leq$
-$\frac{E(Sn(g_{k,B}))}{\epsilon}$. Or pour $\vert x\vert > B$, $\vert x\vert = \frac{\vert x\vert^{2k}}{\vert x\vert^{k}} < \frac{x^{2k}}{B^{k}}$, donc $g_{k,B} \leq B^{-k}f_{2k}$ sur $\mathbb{R}._{-k}$ La statistique
+$\frac{E(Sn(g_{k,B}))}{\epsilon}$. Or pour $\vert x\vert > B$, $\vert x\vert = \frac{\vert x\vert^{2k}}{\vert x\vert^{k}} < \frac{x^{2k}}{B^{k}}$, donc $g_{k,B} \leq B^{-k}f_{2k}$ sur $\mathbb{R}$. La statistique
 
-$S_{n}$ étant linéaire et croissante ( $g \leq h \Rightarrow S_{n}(g) \leq S_{n}(h)$), on a $S_{n}(g_{k,B}) \leq B S_{n}(f_{2k})$, puis
+$S_{n}$ étant linéaire et croissante ( $g \leq h \Rightarrow S_{n}(g) \leq S_{n}(h)$), on a $S_{n}(g_{k,B}) \leq B^{-k}S_{n}(f_{2k})$, puis
 $E(S_{n}(g_{k,B})) \leq B^{-k}E(S_{n}(f_{2k}))$. Ainsi
 
 $P(S_{n}(g_{k,B}) \geq \epsilon) \leq \frac{E(S_{n}(f_{2k}))}{\epsilon B^{k}}.$
@@ -567,14 +598,15 @@ $\square$
 **Stratégie.** Q14 seule donne une borne cons $t_{\prime}$ ante ; l'indication permet de passer à un exposant $k^{\prime}$
 arbitrairement grand, puis d'utiliser $C_{k}\prime \leq 4^{k}$ et $B > 4$.
 $\prime k k^{\prime} \prime$
-$S$ d $o_{n}$ n $(g$ **R** $c_{k}$ b $é_{,B}$ **d** o$)$ r **a** n $\leq$ **c** é **t** e $S$ **i**) **o**$,_{n}$ **n** $(g._{k}\prime P_{,B}$ o$)$ u.rA $k$ ve $\leq$ c Q $k$ 14et(à $B$ l'o $>$ rd $4$ re $>k^{\prime}1$),psuiis $\vert x(\vert H>_{2k}\prime B)$ (qaluoirsdo $\vert$ n $x$ n $\vert$ e $\leq E(\vert Sx_{n}\vert(f,_{2k}$ d $\prime$ o$))$ nc $\rightarrow g^{k}\Sigma^{,B}(f_{2}\leq_{k}\prime)g^{k}=^{,B}C_{k}$ e $\prime$ t,
-
+**Rédaction.** Pour $k \leq k$ et $B > 4 > 1$, si $\vert x\vert > B$ alors $\vert x\vert \leq \vert x\vert$ , donc $g_{k,B} \leq g_{k ,B}$ et
+$S_{n}(g_{k,B}) \leq S_{n}(g_{k}\prime_{,B})$. Avec Q14 (à l'ordre $k^{\prime}$) puis $(H_{2k}\prime)$ (qui donne $E(S_{n}(f_{2k}\prime)) \rightarrow \Sigma(f_{2k}\prime) = C_{k}\prime$,
+donc bornée),
 $P(S_{n}(g_{k,B}) \geq \epsilon) \leq \frac{E(S_{n}(f_{2k}\prime))}{k^{\prime} \epsilon B} -_{n}-_{\rightarrow}-_{\infty}\rightarrow \frac{C_{k}\prime}{k^{\prime} \epsilon B},$
 
 donc pour tout $\epsilon^{\prime} > 0$ et tout $n$ assez grand, $P(S_{n}(g_{k,B}) \geq \epsilon) \leq \frac{C_{k}\prime}{\epsilon B^{k\prime}} + \epsilon^{\prime}$ (on évite $limsup$, hors
-programme MP). Comme $C_{k}\prime = \frac{1}{k^{\prime}+1}\bigl(_{k}^{2k}\prime^{\prime}\bigr) \leq \bigl(_{k \prime}^{2k}\prime^{\prime}\bigr) \leq 4^{k^{\prime}}$, on a $\frac{C_{k}\prime}{\epsilon B^{k\prime}} \leq \frac{1}{\epsilon}\bigl(\frac{4}{B}\bigr)^{k^{\prime}} -_{k}-_{\prime\rightarrow}--_{\infty}\rightarrow 0$ (car $B > 4$).
+programme MP). Comme $C_{k}\prime = \frac{1}{k^{\prime}+1}\bigl(_{k}^{2k}\prime^{\prime}\bigr) \leq \bigl(_{k}^{2k}\prime^{\prime}\bigr) \leq 4^{k^{\prime}}$, on a $\frac{C_{k}\prime}{\epsilon B^{k\prime}} \leq \frac{1}{\epsilon}\bigl(\frac{4}{B}\bigr)^{k^{\prime}} -_{k}-_{\prime\rightarrow}--_{\infty}\rightarrow 0$ (car $B > 4$).
 
-Le membre de gauche ne dépendant pas de $k$ , il est nul :
+Le membre de gauche ne dépendant pas de $k^{\prime}$, il est nul :
 
 $li_{n}mP(S_{n}(g_{k,B}) \geq \epsilon) = 0 (B > 4).$
 
@@ -586,9 +618,8 @@ $g_{k,B} \leq g_{k}\prime_{,B}$ avec $k^{\prime} \rightarrow \infty$ et $B > 4$ 
 **Question 16**
 
 **Stratégie.** Bienaymé–Tchebychev : la variance de $S_{n}(f_{k})$ tend vers $0$ par $(H_{k})$.
-$E(S$ **R** $($ **é** $f$ **da**$)_{2}$ **c**$)$ **ti** $=$ **o** $n_{\frac{1}{n^{2}}}$**.** $E$ P $($ a $T$ r $r($ Q $X1_{k}$ 3$)a_{2}$,$)S\rightarrow_{n}(\Sigma f_{k}()f =)_{2}$. $\frac{1}{n}$ D $T$ o $r($ n $Xc_{n}^{k})$. Par $(H_{k})$, $E(S_{n}(f_{k})) = \frac{1}{n}E(TrX_{n}^{k}) \rightarrow \Sigma(f_{k})$ et
-
-$n k n k$
+**Rédaction.** Par Q13a, $S_{n}(f_{k}) = \frac{1}{n}Tr(X_{n}^{k})$. Par $(H_{k})$, $E(S_{n}(f_{k})) = \frac{1}{n}E(TrX_{n}^{k}) \rightarrow \Sigma(f_{k})$ et
+$E(S_{n}(f_{k})^{2}) = \frac{1}{n^{2}}E(Tr(X_{n}^{k})^{2}) \rightarrow \Sigma(f_{k})^{2}$. Donc
 
 $Var(S_{n}(f_{k})) = E(S_{n}(f_{k})^{2}) - E(S_{n}(f_{k}))^{2} -_{n}-_{\rightarrow}-_{\infty}\rightarrow \Sigma(f_{k})^{2} - \Sigma(f_{k})^{2} = 0.$
 
@@ -600,8 +631,8 @@ exactement la décorrélation asymptotique donnant $Var \rightarrow 0$.
 **Question 17a**
 
 **Stratégie.** Weierstrass (Partie III, maintenant autorisé) approxime $f$ sur $[-B,B]$ par un polynôme
-$P(H$; $)$ o.n décompose $f = P - P1_{\vert x\vert>B} + (f - P)1_{[-B,B]}$ et on contrôle le reste déterministe grâce à
-$k$
+$P$ ; on décompose $f = P - P1_{\vert x\vert>B} + (f - P)1_{[-B,B]}$ et on contrôle le reste déterministe grâce à
+$(H_{k})$.
 **Rédaction.** Posons $\delta = \epsilon/6$. Par le théorème de Weierstrass sur $[-B,B]$ (démontré en III via
 un changement affine), il existe $P \in \mathbb{R}[X]$ avec $sup_{[-B,B]} \vert f -P\vert \leq \delta$. Comme $f = 0$ hors de $[-B,B]$,
 
@@ -613,28 +644,31 @@ $S_{n}(f) - \Sigma(f) = \{[S_{n}(P) -\}E\{(S_{n}(P))\}]-S\{_{n}(P\}1\{_{\vert x\
 
 $A C D$
 
-Contrôle de $D$. $\vert(f -P)1_{[-B,B]}\vert \leq \delta$ donc $\vert S_{n}((f -P)1_{[-B,B]})\surd\vert \frac{\leq \delta (ca}{4 - x^{2}}$ r $\frac{1}{n} \sum m_{\lambda} = 1$). Comme $B >$
-$4 > 2$, $\Sigma(P1_{\vert x\vert>B}) = 0$ et, sur $[-2,2]$, $\vert P - f\vert \leq \delta$ avec $\frac{1}{2\pi} \int_{-2}^{2} =_{j} 1$, d'où $\vert\Sigma(P) - \Sigma(f)\vert \leq \delta$.
-$\vert$ E $E$ n $($ fi $Sn_{n}$, $(P$ éc$)$ r$)$ iv$-$ an $\Sigma$ t $(PP)=\vert \leq\sum_{j}\delta$ p $po^{j}$ u $fr^{j}$, $n(H\geq^{j}N)$ .doAnlnoers $E\vert E(S(S^{n}(_{n}P(P)\right))=-\sum_{j}\Sigma(fp)^{j}\vert^{\frac{1}{n}}\leq E2(T\delta$, $rX$ d $o^{n}$ n$)$ c $\rightarrow\vert D\Sigma\vert \leq(P3)\delta$; $=$ so $\epsilon$ i$/$ t $2N$. tel que
-
-ParAcionnssié,qpuoeunrt $n \geq N$, $\{\vert S_{n}(f) - \Sigma(f)\vert \geq \epsilon\}$ entraîne $\vert A - C\vert \geq \epsilon/2$, donc $\vert A\vert \geq \epsilon/4$ ou $\vert C\vert \geq \epsilon/4$.
+Contrôle de $D$. $\vert(f -P)1_{[-B,B]}\vert \leq \delta$ donc $\vert S_{n}((f -P)1_{[-B,B]})\vert$ r $\frac{1}{n} \sum m_{\lambda} = 1$). Comme $B >$
+$\surd\frac{\leq \delta (ca}{4 - x^{2}}$
+$4 > 2$, $\Sigma(P1_{\vert x\vert>B}) = 0$ et, sur $[-2,2]$, $\vert P - f\vert \leq \delta$ avec $\frac{1}{2\pi} \int_{-2}^{2} = 1$, d'où $\vert\Sigma(P) - \Sigma(f)\vert \leq \delta$.
+$j$
+Enfin, écrivant $P = \sum_{j} p_{j}f_{j}$, $(H_{j})$ donne $E(S_{n}(P)\right) = \sum_{j} p_{j} \frac{1}{n}E(TrXn) \rightarrow \Sigma(P)$ ; soit $N$ tel que
+$\vert E(S_{n}(P)) - \Sigma(P)\vert \leq \delta$ pour $n \geq N$. Alors $\vert E(S_{n}(P ) - \Sigma(f)\vert \leq 2\delta$, donc $\vert D\vert \leq 3\delta = \epsilon/2$.
+Ainsi, pour $n \geq N$, $\{\vert S_{n}(f) - \Sigma(f)\vert \geq \epsilon\}$ entraîne $\vert A - C\vert \geq \epsilon/2$, donc $\vert A\vert \geq \epsilon/4$ ou $\vert C\vert \geq \epsilon/4$.
+Par conséquent
 
 $P(\vert S_{n}(f) - \Sigma(f)\vert \geq \epsilon) \leq P(\vert S_{n}(P1_{\vert x\vert>B})\vert \geq \epsilon/4) + P(\vert S_{n}(P) - E(S_{n}(P))\vert \geq \epsilon/4).$
 
 $\square$
 
-de $\Sigma$ **C**) **o**, **m** et **m** $\vert S$ **en** $($ **t** $g$ **a**$)\vert$ **ir** $\leq$ **e.** $su$ P $p$ iè $\vert$ g $g$ e $\vert$.: bien utiliser $B > 4 > 2$ pour que $1_{\vert x\vert>B}$ ne « voie » pas $[-2,2]$ (support
-$n$
+**Commentaire.** Piège : bien utiliser $B > 4 > 2$ pour que $1_{\vert x\vert>B}$ ne « voie » pas $[-2,2]$ (support
+de $\Sigma$), et $\vert S_{n}(g)\vert \leq sup\vert g\vert$.
 
 **Question 17b**
 
 **Stratégie.** Majorer chacun des deux termes de 17a : le premier par Q15 (queue), le second par Q16
 (concentration), le tout pour un polynôme.
 **Rédaction.** Écrivons $P = \sum_{j=0}^{d} p_{j}f_{j}$. Second terme. $S_{n}(P) = \sum_{j} p_{j}S_{n}(f_{j})$ et $Var(S_{n}(P)) \leq$
-$\bigl(\sum_{j} \vert p_{j}\vert\sqrt{Var(S_{n}(f_{j}))}\bigr)^{2} \rightarrow 0$ par Q16 ; donc $P(_{j}\vert S_{n}(P) - E(S_{n}(P))\vert \geq \epsilon/4) \leq \frac{16Var(Sn(P))}{\epsilon^{2}} \rightarrow 0$.
-
-Psormemmieer $\geq$ te $\epsilon$ r$/$ m $4$,e.l'uPnoudres $\vert x$ t $\vert$ e $>$ rm $B$ es, v $\vert P$ ér $($ i $x$ fi$)$ e $\vert S\leq (\sum_{j}g \vert p)_{j}\geq\vert\vert x_{\frac{\epsilon}{4(d+1)\vert p_{j}\vert}}\vert$ , donc $\vert=S_{n}: (\epsilon P1>_{\vert x}0_{\vert>}(_{B}$ p$)$ o $\vert$ u $\leq$ r $p\sum_{j}/=\vert p0_{j}$) $\vert$, $Sd_{n}$' $($ o $gù_{j,B})$. Si cette
-$n j,B j j$
+$\sqrt{Var(S_{n}(f_{j}))} 2$
+$\bigl(\sum_{j} \vert p_{j}\vert \bigr) \rightarrow 0$ par Q16 ; donc $P(\vert S_{n}(P) - E(S_{n}(P))\vert \geq \epsilon/4) \leq \frac{16Var(Sn(P))}{\epsilon^{2}} \rightarrow 0$.
+Premier terme. Pour $\vert x\vert > B$, $\vert P(x)\vert \leq \sum_{j} \vert p_{j}\vert\vert x\vert^{j}$, donc $\vert S_{n}(P1_{\vert x\vert>B})\vert \leq \sum_{j} \vert p_{j}\vert S_{n}(g_{j,B})$. Si cette
+somme $\geq \epsilon/4$, l'un des termes vérifie $S_{n}(g_{j,B}) \geq \frac{\epsilon}{4(d+1)\vert p_{j}\vert} =: \epsilon_{j} > 0$ (pour $p_{j} /= 0$), d'où
 
 $P(\vert S_{n}(P1_{\vert x\vert>B})\vert \geq \epsilon/4) \leq \sum_{j:p_{j}/=0}P(S_{n}(g_{j,B}) \geq \epsilon_{j}) -_{n}-_{\rightarrow}-_{\infty}\rightarrow 0$
 

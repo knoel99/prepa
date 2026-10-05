@@ -120,7 +120,8 @@ $\delta m_{e} = \delta m_{s} = \mu Qdt.$
 
 Bilan de quantité de mouvement. La quantité de mouvement est additive :
 
-$d\vec{p} = \vec{p}_{S_{F}}(t + dt) - \vec{p}_{S_{F}}(t) = \Bigl[\vec{p}_{\Sigma}(t + dt) + \mu Qdt\vec{v}_{s}\Bigr] - \Bigl[\vec{p}_{\Sigma}(t) + \mu Qdt\vec{v}_{e}\Bigr].$
+$\Bigl[ \Bigr] \Bigl[ \Bigr]$
+$d\vec{p} = \vec{p}_{S_{F}}(t + dt) - \vec{p}_{S_{F}}(t) = \vec{p}_{\Sigma}(t + dt) + \mu Qdt\vec{v}_{s} - \vec{p}_{\Sigma}(t) + \mu Qdt\vec{v}_{e} .$
 
 Les vitesses étant supposées uniformes sur chaque section, les quantités de mouvement des deux
 tranches valent bien $\mu Qdt\vec{v}_{s}$ et $\mu Qdt\vec{v}_{e}$. L'écoulement est **permanent** et la surface de contrôle est
@@ -131,19 +132,19 @@ $d\vec{p} = \mu Q(\vec{v}_{s} - \vec{v}_{e})dt$
 Application du principe fondamental. $S_{F}$ est un système fermé, étudié dans le référentiel du
 laboratoire supposé galiléen; le principe fondamental de la dynamique s'y applique :
 
-$\frac{dp\vec}{dt} = R\vec_{ext},$
+$\frac{dp\vec}{dt} = \vec{R}_{ext},$
 
-où $R\vec_{ext}$ est la résultante des actions mécaniques extérieures à $S_{F}$. En divisant la relation encadrée
+où $\vec{R}_{ext}$ est la résultante des actions mécaniques extérieures à $S_{F}$. En divisant la relation encadrée
 par $dt$ :
-$\mu Q(\vec{v}_{s} - \vec{v}_{e}) = R\vec_{ext}$ (1)
+$\mu Q(\vec{v}_{s} - \vec{v}_{e}) = \vec{R}_{ext}$ (1)
 $\square$
 
 **Commentaire du correcteur.** Question de cours : ce qui est réellement évalué ici, c'est la définition explicite du système fermé, que l'énoncé demande d'ailleurs nommément (« que l'on définira
-soigneusement »). Trois pièges classiques. **(i)** Écrire directement $d\vec{p}/dt = R\vec_{ext}$ pour $\Sigma(t)$ : le principe
+soigneusement »). Trois pièges classiques. **(i)** Écrire directement $d\vec{p}/dt = \vec{R}_{ext}$ pour $\Sigma(t)$ : le principe
 fondamental ne s'applique pas à un système ouvert, et l'écrire ainsi ruine la démonstration même si
 le résultat final est juste. **(ii)** Oublier de justifier $\vec{p}_{\Sigma}(t+dt) = \vec{p}_{\Sigma}(t)$ par le caractère permanent : c'est
 la simplification du calcul, elle doit être écrite. **(iii)** Confondre débit volumique et débit massique :
-le facteur $\mu$ vient de là. Enfin, $R\vec_{ext}$ contient les forces de pression sur les sections d'entrée et de
+le facteur $\mu$ vient de là. Enfin, $\vec{R}_{ext}$ contient les forces de pression sur les sections d'entrée et de
 sortie : ne pas l'oublier, la partie II est presque entièrement construite là-dessus.
 
 **Question 2**
@@ -156,7 +157,8 @@ forces intérieures en plus de celle des forces extérieures.
 **Rédaction.** Avec le même système fermé $S_{F}$ qu'à la question 1, et l'énergie cinétique d'une tranche
 de masse $\delta m$ animée d'une vitesse uniforme $\vec{v}$ valant $\frac{1}{2} \delta mv^{2}$ :
 
-$dE_{c} = \Bigl[E_{c,\Sigma}(t + dt) + \frac{1}{2}\mu Qdtv_{s}^{2}\Bigr] - \Bigl[E_{c,\Sigma}(t) + \frac{1}{2}\mu Qdtv_{e}^{2}\Bigr].$
+$\Bigl[ 2\Bigr] \Bigl[ 2\Bigr]$
+$dE_{c} = E_{c,\Sigma}(t + dt) + \frac{1}{2}\mu Qdtv_{s} - E_{c,\Sigma}(t) + \frac{1}{2}\mu Qdtv_{e} .$
 
 L'écoulement est permanent et la surface de contrôle fixe, donc $E_{c,\Sigma}(t + dt) = E_{c,\Sigma}(t)$; d'où
 
@@ -210,35 +212,30 @@ $\square$
 **Commentaire du correcteur.** Question de démarrage : quelques lignes suffisent, mais elles
 doivent citer les deux hypothèses (incompressibilité et régime permanent) et l'hypothèse d'aire
 constante, faute de quoi la démonstration ne prouve rien. L'erreur à éviter est de conclure « $v$
-est constante car $Q$ est constant » sans dire pourquoi $Q$ l'est. Noter enfin que c'est bien la composante $v(M)$ qui est constante : le vecteur $\vec{v}(M) = v t(M)$, lui, tourne avec le tuyau. Cette distinction
-$\widehat$
+est constante car $Q$ est constant » sans dire pourquoi $Q$ l'est. Noter enfin que c'est bien la composante $v(M)$ qui est constante : le vecteur $\vec{v}(M) = v \widehat{t}(M)$, lui, tourne avec le tuyau. Cette distinction
 est tout l'enjeu de la question 4.
 
 **Question 4**
 
-**Remarque préalable sur l'énoncé.** L'énoncé définit $T\vec(M) = T(M)t(M)$ comme « l'action de
-la partie amont sur la partie aval », mais la figure 3 porte $-T\vec_{1}$ en $M_{1}$ et $+\widehat{T_{2}}\vec$ en $M_{2}$, c'est-à-dire deux
-
+**Remarque préalable sur l'énoncé.** L'énoncé définit $\vec{T}(M) = T(M)\widehat{t}(M)$ comme « l'action de
+la partie amont sur la partie aval », mais la figure 3 porte $-\vec{T}_{1}$ en $M_{1}$ et $+\vec{T}_{2}$ en $M_{2}$, c'est-à-dire deux
 flèches sortantes de la portion étudiée. C'est la convention de la figure que nous retenons, et qui est
 la seule cohérente avec l'idée de tension d'un fil : en un point $M$, la partie amont tire vers l'arrière
-la partie aval, elle exerce donc sur elle $-T(M)t(M)$, et réciproquement la partie aval exerce sur la
-partie amont $+T(M)t(M)$. Avec cette conventi $\widehat{on}$, $T > 0$ signifie « tuyau tendu », ce que confirmera
-le résultat. (Avec la c $\widehat{o}$ nvention littérale de la phrase, on trouverait le même résultat au signe global
-
+la partie aval, elle exerce donc sur elle $-T(M)\widehat{t}(M)$, et réciproquement la partie aval exerce sur la
+partie amont $+T(M)\widehat{t}(M)$. Avec cette convention, $T > 0$ signifie « tuyau tendu », ce que confirmera
+le résultat. (Avec la convention littérale de la phrase, on trouverait le même résultat au signe global
 près, $T = -(\mu Qv + pA)$; il suffit de préciser la convention adoptée en tête de question.)
 
-$-T t(M1)$ surface de contrôle $[M_{1},M_{2}]$
-$\widehat$
+$-T \widehat{t}(M1)$ surface de contrôle $[M_{1},M_{2}]$
 
-$M^{1} t(M1) +T t(M2)$
-$\widehat \widehat$
-$t(M_{2})$
-$\widehat$
-$+pAt(M_{1})$
-$\widehat M_{2}$
+$M^{1} \widehat{t}(M1) +T \widehat{t}(M2)$
 
-$-pAt(M_{2})$
-$\widehat$
+$\widehat{t}(M_{2})$
+$+pA\widehat{t}(M_{1})$
+$M_{2}$
+
+$-pA\widehat{t}(M_{2})$
+
 **Figure 2** – Bilan de quantité de mouvement sur la portion de tuyau comprise entre $M_{1}$ et $M_{2}$ :
 tensions du tuyau (en rouge) et forces de surpression sur les deux sections droites (en bleu). Le sol,
 mouillé, n'exerce aucun frottement et sa réaction normale compense le poids.
@@ -246,38 +243,38 @@ mouillé, n'exerce aucun frottement et sa réaction normale compense le poids.
 **Stratégie.** On applique la relation (1) à la portion de tuyau comprise entre $M_{1}$ et $M_{2}$ (fluide et
 paroi souple, de masse négligeable). On recense les actions extérieures : tensions aux deux extrémités,
 forces de surpression sur les deux sections droites, actions du sol et de l'atmosphère. Les deux vecteurs
-$t(M_{1})$ et $t(M_{2})$ étant non colinéaires, ils forment une famille libre du plan : l'égalité vectorielle se
-$\widehat{sc}$ inde alo $\widehat{rs}$ en deux égalités scalaires, ce qui donne d'un coup $T(M_{1}) = T(M_{2})$ et la valeur commune.
+$\widehat{t}(M_{1})$ et $\widehat{t}(M_{2})$ étant non colinéaires, ils forment une famille libre du plan : l'égalité vectorielle se
+scinde alors en deux égalités scalaires, ce qui donne d'un coup $T(M_{1}) = T(M_{2})$ et la valeur commune.
 
 **Rédaction.** Système et actions. Surface de contrôle : la portion de tuyau comprise entre $M_{1}$ et
 $M_{2}$, paroi comprise. Les actions extérieures sont :
-— la tension exercée par la partie amont en $M_{1}$ : $-T(M_{1})t(M_{1})$;
-$\widehat$
-— la tension exercée par la partie aval en $M_{2}$ : $+T(M_{2})t(M_{2})$;
-$\widehat$
-— la force de surpression du fluide amont sur la section d'entrée, d'aire $A$ : $+pAt(M_{1})$ (elle pousse
-$\widehat$
+— la tension exercée par la partie amont en $M_{1}$ : $-T(M_{1})\widehat{t}(M_{1})$;
+
+— la tension exercée par la partie aval en $M_{2}$ : $+T(M_{2})\widehat{t}(M_{2})$;
+
+— la force de surpression du fluide amont sur la section d'entrée, d'aire $A$ : $+pA\widehat{t}(M_{1})$ (elle pousse
 le fluide vers l'aval);
 
-— la force de surpression du fluide aval sur la section de sortie : $-pAt(M_{2})$;
-$\widehat$
+— la force de surpression du fluide aval sur la section de sortie : $-pA\widehat{t}(M_{2})$;
+
 — l'atmosphère : résultante nulle sur une surface fermée (rappel de l'énoncé);
 
 — le poids et la réaction du sol : ils se compensent, et l'énoncé précise que l'on n'écrit que la
 composante horizontale du bilan; le sol est mouillé, il n'y a pas de frottement.
 La surpression $p$ est supposée constante le long du tuyau (pertes de charge négligées dans cette
 partie), et l'aire vaut $A$ aux deux extrémités.
-Bilan. Avec $\vec{v}(M_{i}) = v t(M_{i})$ et $v$ uniforme (question 3), la relation (1) donne
-$\mu Qv \bigl(\widehat t(M_{2}) - \widehat t(\widehat M_{1})\bigr) = -T(M_{1})\widehat t(M_{1}) + T(M_{2})\widehat t(M_{2}) + pA\widehat t(M_{1}) - pA\widehat t(M_{2}).$
+Bilan. Avec $\vec{v}(M_{i}) = v \widehat{t}(M_{i})$ et $v$ uniforme (question 3), la relation (1) donne
+
+$\mu Qv \bigl(\widehat{t}(M_{2}) - \widehat{t}(M_{1})\bigr) = -T(M_{1})\widehat{t}(M_{1}) + T(M_{2})\widehat{t}(M_{2}) + pA\widehat{t}(M_{1}) - pA\widehat{t}(M_{2}).$
 
 En regroupant :
 
-$\Bigl[\mu Qv + pA - T(M_{2})\Bigr]\widehat t(M_{2}) + \Bigl[T(M_{1}) - \mu Qv - pA\Bigr]\widehat t(M_{1}) = \vec0.$
+$\Bigl[ \Bigr] \Bigl[ \Bigr]$
+$\mu Qv + pA - T(M_{2}) \widehat{t}(M_{2}) + T(M_{1}) - \mu Qv - pA \widehat{t}(M_{1}) = \vec{0}.$
 
-généCroanl c $t$ l $($ u $M$ sio$)$ n.etL $t$'é $(M$ non$)$ cé **ne** ind **so** iq **n** u **t** e **p** q **a** u **s** e **c** la **ol** s **i** i **n** tu **é** a **a** t **i** i **r** o **e** n **s** r:elcatilfiagmneillne'e $\bigl($ s $t$ t $(M$ pas$),$ s $t$ t $($ a $M$ ble$)$, $\bigr)$ deosntclibqruee, detanlessledecuaxs
-$1 2 1 2$
-$\widehat \widehat$
-coefficie $\widehat{nt}$ s sont n $\widehat{é}$ cessairement nuls :
+Conclusion. L'énoncé indique que la situation rectiligne n'est pas stable, donc que dans le cas
+général $\widehat{t}(M_{1})$ et $\widehat{t}(M_{2})$ **ne sont pas colinéaires** : la famille $\bigl(\widehat{t}(M_{1}),\widehat{t}(M_{2})\bigr)$ est libre, et les deux
+coefficients sont nécessairement nuls :
 
 $T(M_{1}) = \mu Qv + pA$ et $T(M_{2}) = \mu Qv + pA.$
 
@@ -302,18 +299,17 @@ résultat faux mais qui vérifie quand même $T(M_{1}) = T(M_{2})$, donc indéte
 $T(M_{1}) = T(M_{2})$. La phrase « les vecteurs unitaires ne sont pas colinéaires » n'est pas là par
 hasard, c'est une indication. **(iii)** Traiter le tuyau comme un solide rigide et oublier que la surface
 de contrôle contient du fluide en mouvement : le terme $\mu Qv$ disparaît. Le point de vigilance de
-rédaction : annoncer explicitement la convention de signe choisie pour $T\vec$ avant tout calcul. Une
+rédaction : annoncer explicitement la convention de signe choisie pour $\vec{T}$ avant tout calcul. Une
 copie qui explicite sa convention et trouve $T = \mu Qv + pA$ est cohérente de bout en bout — et c'est
 bien ce résultat que la suite de l'énoncé (question 7) présuppose, puisqu'elle y écrit $T = \frac{1}{2}\mu Q^{2}\frac{1}{A}k_{1}$
 avec $k_{1}$ positif.
 
 **Question 5**
 
-**Stratégie.** La vitesse de sortie s'obtient par conservation du débit à travers la lance. Pour $F\vec$, on
+**Stratégie.** La vitesse de sortie s'obtient par conservation du débit à travers la lance. Pour $\vec{F}$, on
 applique la relation (1) au système « lance + eau qu'elle contient », en entrant les résultats de la
 question 4 : la tension du tuyau et la surpression $p$ à l'entrée de la lance se combinent en un unique
-terme $-\mu Qv t_{s}$, ce qui fait disparaître $p$ du résultat.
-$\widehat$
+terme $-\mu Qv \widehat{t}_{s}$, ce qui fait disparaître $p$ du résultat.
 
 **Rédaction.** Vitesse de sortie. Le débit volumique se conserve entre la section d'entrée de la lance
 (aire $A$, vitesse $v$) et la section de sortie (aire $A_{s}$, vitesse $v_{s}$) :
@@ -322,53 +318,47 @@ $Q = vA = v_{s}A_{s} =\Rightarrow v_{s} = \frac{A}{A_{s}} v = \frac{Q}{A_{s}}$
 
 Comme $A_{s} < A$, on a $v_{s} > v$ : la lance accélère l'eau.
 Force du pompier. On prend pour système la lance et l'eau qu'elle contient, entre sa section
-d'entrée (aire $A$, surpression $p$, vitesse $v t_{s}$) et sa section de sortie (aire $A_{s}$, vitesse $v_{s}t_{s}$). Le jet
-débouche à l'air libre : la surpression y e $\widehat{st}$ nulle. La lance est colinéaire au tuyau, don $\widehat{c}$ les deux
+d'entrée (aire $A$, surpression $p$, vitesse $v \widehat{t}_{s}$) et sa section de sortie (aire $A_{s}$, vitesse $v_{s}\widehat{t}_{s}$). Le jet
+débouche à l'air libre : la surpression y est nulle. La lance est colinéaire au tuyau, donc les deux
+vitesses sont portées par $\widehat{t}_{s}$. Actions extérieures :
+— tension du tuyau amont : $-T \widehat{t}_{s}$, avec $T = \mu Qv + pA$ (question 4);
 
-vitesses sont portées par $t_{s}$. Actions extérieures :
-$\widehat$
-— tension du tuyau amont : $-T t_{s}$, avec $T = \mu Qv + pA$ (question 4);
-$\widehat$
-— surpression du fluide amont sur la section d'entrée : $+pAt_{s}$ ;
-$\widehat$
+— surpression du fluide amont sur la section d'entrée : $+pA\widehat{t}_{s}$ ;
+
 — surpression sur la section de sortie : nulle (jet libre);
 
 — atmosphère : résultante nulle; poids : compensé par le pompier ou le sol, et l'on ne raisonne que
-sur la composante le long de $t_{s}$ ;
-$\widehat$
-— action du pompier : $F\vec$.
+sur la composante le long de $\widehat{t}_{s}$ ;
+— action du pompier : $\vec{F}$.
 
 La relation (1) s'écrit
 
-$\mu Q(v_{s} - v)\widehat t_{s} = -\bigl(\mu Qv + pA\bigr)\widehat t_{s} + pA\widehat t_{s} + F\vec = -\mu Qv \widehat t_{s} + F\vec,$
+$\mu Q(v_{s} - v)\widehat{t}_{s} = -\bigl(\mu Qv + pA\bigr)\widehat{t}_{s} + pA\widehat{t}_{s} + \vec{F} = -\mu Qv \widehat{t}_{s} + \vec{F},$
 
 d'où, la surpression $p$ disparaissant :
 
-$F\vec = \mu Qv_{s} t_{s} = \mu Q\vec{v}_{s}$
-$\widehat$
+$\vec{F} = \mu Qv_{s} \widehat{t}_{s} = \mu Q\vec{v}_{s}$
 
-Sens. $\mu Q > 0$, donc $F\vec$ est dirigée dans le **sens du jet** : le pompier doit **pousser** la lance vers
+Sens. $\mu Q > 0$, donc $\vec{F}$ est dirigée dans le **sens du jet** : le pompier doit **pousser** la lance vers
 l'avant. Par réaction, l'eau et la lance le repoussent vers l'arrière : c'est le recul bien connu de la
 lance à incendie, qui oblige les pompiers à s'arc-bouter. $\square$
 
-section $A$, surpression $p F\vec = \mu Q\vec{v}s$
+section $A$, surpression $p \vec{F} = \mu Q\vec{v}s$
 
-$-T t_{s}\vec{v} = v_{s}t_{s}$
-$\widehat \frac{\vec v_{s}}{t_{s}} \widehat$
+$-T \widehat{t}_{s}\vec{v} = v_{s}\widehat{t}_{s}$
+$\frac{\vec v_{s}}{t_{s}}$
 
 $pA$
-section $\widehat{A_{s}}$, surpression nulle
+section $A\widehat_{s}$, surpression nulle
 
 **Figure 3** – Bilan sur le système « lance $+$ eau qu'elle contient ». La tension du tuyau et la surpression
-d'entrée se combinent en $-\mu Qv t_{s}$ : la surpression $p$ n'apparaît pas dans $F\vec$.
-$\widehat$
+d'entrée se combinent en $-\mu Qv \widehat{t}_{s}$ : la surpression $p$ n'apparaît pas dans $\vec{F}$.
 
 **Commentaire du correcteur.** La première partie de la question est immédiate; la seconde est un
-beau test de rigueur. Le piège principal : oublier la tension du tuyau et écrire $F\vec = \mu Q(\vec{v}_{s}-\vec{v})-pAt_{s}$,
-qui contient $p$ alors que l'énoncé annonce une expression en $\mu$, $Q$ et $\vec{v}_{s}$ seulement — l'énoncé don $\widehat{n}$ e
-
+beau test de rigueur. Le piège principal : oublier la tension du tuyau et écrire $\vec{F} = \mu Q(\vec{v}_{s}-\vec{v})-pA\widehat{t}_{s}$,
+qui contient $p$ alors que l'énoncé annonce une expression en $\mu$, $Q$ et $\vec{v}_{s}$ seulement — l'énoncé donne
 donc lui-même le moyen de se contrôler : si $p$ subsiste, c'est qu'une action a été oubliée. Second
-piège : la figure 4 dessine $F\vec$ vers le bas-avant, ce qui peut faire hésiter sur le sens; il faut trancher
+piège : la figure 4 dessine $\vec{F}$ vers le bas-avant, ce qui peut faire hésiter sur le sens; il faut trancher
 par le calcul, pas par le dessin. Troisième piège : répondre « le pompier tire » en raisonnant sur le
 recul qu'il subit; la question porte sur la force que le pompier exerce sur la lance, qui est bien dirigée
 vers l'avant.
@@ -377,28 +367,27 @@ vers l'avant.
 
 **Stratégie.** La question précédente portait sur le système « lance $+$ eau ». Ici l'on isole la lance
 seule (la pièce solide), qui est en équilibre : on écrit son équilibre statique, ce qui fait apparaître
-$F\vec_{eau}$ comme troisième force à côté de la tension et de $F\vec$.
+$\vec{F}_{eau}$ comme troisième force à côté de la tension et de $\vec{F}$.
 
 **Rédaction.** On isole la lance seule, sans l'eau qu'elle contient. Elle est en équilibre (le pompier la
 tient immobile) et sa masse est négligée. Les actions qui s'exercent sur elle sont :
-— la tension du tuyau amont : $-T t_{s}$ ;
-$\widehat$
-— l'action de l'eau qu'elle contient : $F\vec_{eau} = F_{eau}t_{s}$ ;
-$\widehat$
-— l'action du pompier : $F\vec = F t_{s}$ avec $F = \mu Qv_{s}$ ;
-$\widehat$
+— la tension du tuyau amont : $-T \widehat{t}_{s}$ ;
+— l'action de l'eau qu'elle contient : $\vec{F}_{eau} = F_{eau}\widehat{t}_{s}$ ;
+
+— l'action du pompier : $\vec{F} = F \widehat{t}_{s}$ avec $F = \mu Qv_{s}$ ;
+
 — l'atmosphère : résultante nulle (on travaille en surpressions).
-La condition d'équilibre projetée sur $t_{s}$ s'écrit
-$\widehat$
+La condition d'équilibre projetée sur $\widehat{t}_{s}$ s'écrit
+
 $-T + F_{eau} + F = 0 =\Rightarrow F_{eau} = T - F$
 
 $\square$
 
 **Commentaire du correcteur.** Question courte, mais qui exige de changer de système entre la
 question 5 et la question 6 — et de le dire. Le piège : réutiliser le système « lance $+$ eau » de la
-question 5, auquel cas $F\vec_{eau}$ est une force intérieure et n'apparaît pas. Second piège : écrire un bilan
+question 5, auquel cas $\vec{F}_{eau}$ est une force intérieure et n'apparaît pas. Second piège : écrire un bilan
 de quantité de mouvement au lieu d'une condition d'équilibre : la lance seule ne contient pas de
-fluide en mouvement, son bilan est purement statique. Enfin, ne pas oublier que $F\vec_{eau}$ est l'action de
+fluide en mouvement, son bilan est purement statique. Enfin, ne pas oublier que $\vec{F}_{eau}$ est l'action de
 l'eau sur la lance, et non la réaction de la lance sur l'eau.
 
 **Question 7**
@@ -418,19 +407,26 @@ $p + \frac{1}{2}\mu v^{2} = 0 + \frac{1}{2}\mu v_{s}^{2}$ soit $p = \frac{1}{2} 
 
 Expression de $T$. Avec $v = Q/A$ et $v_{s} = Q/A_{s}$, la question 4 donne
 
-$T = \mu Qv + pA = \frac{\mu Q^{2}}{A} + \frac{\mu A}{2} \bigl(\frac{Q^{2}}{A^{2}}_{s} - \frac{Q^{2}}{A^{2}}\bigr) = \frac{\mu Q^{2}}{A} + \frac{\mu Q^{2}}{2A} \Bigl[\bigl(\frac{A}{A_{s}}\bigr)^{2} - 1\Bigr]$
+$\bigl( \bigr) \Bigl[\bigl( \bigr)^{2} \Bigr]$
+$T = \mu Qv + pA = \frac{\mu Q^{2}}{A} + \frac{\mu A}{2} \frac{Q^{2}}{A^{2}} - \frac{Q^{2}}{A^{2}} = \frac{\mu Q^{2}}{A} + \frac{\mu Q^{2}}{2A} \frac{A}{A_{s}} - 1$
 
-$= \frac{1}{2} \mu Q^{2} \frac{1}{A} \Bigl[2 + \bigl(\frac{A}{A_{s}}\bigr)^{2} - 1\Bigr].$
+$s$
+$2 \Bigl[ \bigl( \bigr)2 \Bigr]$
+$= \frac{1}{2} \mu Q \frac{1}{A} 2 + \frac{A}{A_{s}} - 1 .$
 
 Donc
-$T = \frac{1}{2} \mu Q^{2} \frac{1}{A} k_{1}$ avec $k_{1} = 1 + \bigl(\frac{A}{A_{s}}\bigr)^{2}$
+$2 \bigl( \bigr)^{2}$
+$T = \frac{1}{2} \mu Q \frac{1}{A} k_{1}$ avec $k_{1} = 1 + \frac{A}{A_{s}}$
 
 Expression de $F_{eau}$. D'après la question 5, $F = \mu Qv_{s} = \frac{\mu Q^{2}}{A_{s}} = \frac{1}{2}\mu Q^{2}\frac{1}{A} \cdot \frac{2A}{A_{s}}$. Avec la question
 
-6 : $F_{eau} = T - F = \frac{1}{2}\mu Q^{2}\frac{1}{A} \Bigl[1 + \bigl(\frac{A}{A_{s}}\bigr)^{2} - \frac{2A}{A_{s}}\Bigr] = \frac{1}{2}\mu Q^{2}\frac{1}{A} \bigl(\frac{A}{A_{s}} - 1\bigr)^{2} .$
+6 :
+$2 \Bigl[ \bigl( \bigr)^{2} \Bigr] 2 \bigl( \bigr)^{2}$
+$F_{eau} = T - F = \frac{1}{2}\mu Q \frac{1}{A} 1 + \frac{A}{A_{s}} - \frac{2A}{A_{s}} = \frac{1}{2}\mu Q \frac{1}{A} \frac{A}{A_{s}} - 1 .$
 
 Soit
-$F_{eau} = \frac{1}{2} \mu Q^{2} \frac{1}{A} k_{2}$ avec $k_{2} = \bigl(\frac{A}{A_{s}} - 1\bigr)^{2}$
+$2 \bigl( \bigr)^{2}$
+$F_{eau} = \frac{1}{2} \mu Q \frac{1}{A} k_{2}$ avec $k_{2} = \frac{A}{A_{s}} - 1$
 
 Sens de l'action de l'eau et comparaison. Le coefficient $k_{2}$ est un carré : il est positif (et nul
 seulement si $A_{s} = A$, c'est-à-dire en l'absence de lance). Donc $F_{eau} > 0$ : **l'eau pousse la lance**
@@ -471,7 +467,7 @@ que le sujet impose les surpressions : le terme de pression atmosphérique se si
 mais le candidat doit le dire. **(ii)** Oublier de vérifier les hypothèses de Bernoulli : l'énoncé les
 énumère juste avant la question, il attend qu'on les cite. **(iii)** Ne pas reconnaître le carré parfait
 dans $1+x^{2}-2x$ : c'est le résultat élégant de la question, et le signe de $F_{eau}$ en découle sans discussion.
-Une copie qui laisse $k_{2}$ sous forme développée perd le bénéfice de la conclusion sur le sens de $F\vec_{eau}$.
+Une copie qui laisse $k_{2}$ sous forme développée perd le bénéfice de la conclusion sur le sens de $\vec{F}_{eau}$.
 
 **Question 8**
 
@@ -501,20 +497,20 @@ En revanche $F_{eau} \approx 2 kN$, soit le poids d'une masse de $200 kg$, montr
 raccord doivent être dimensionnés bien au-delà de ce que « ressent » le pompier. $\square$
 
 **Commentaire du correcteur.** Question de trois lignes, mais où l'on se trompe bêtement. **(i)** La
-ctpoohunytvseircraisetienorn.. **((** $6$ **ii** $0$ **iii** $0$**))** L $L$ S'aé $\cdot$ nn $m$ so $i$ n $n$ cc $a^{-}$ é $l^{1}$ cium $\rightarrow$ lapto $1$ rsi $0$ c $e^{-}$ e, $«^{2}$ f $m$ uan $c^{3}$ toc $\cdot$ hr $si^{-}$ isff $e^{1}$ rre: $\frac{1}{2}$ sdi $\mu$ igv $Q$ nis $i_{2}$ fii$/$ oc $A$ nat $=$ pifa»r $5$: $1N0$ d $0$ oa $0$ nvnaeentrtp $1$ da $8$ er $05$ m $60N$ u,ltuninp'elsifetarcptpaeasurru $k$ n $6$ e $0$ eroétup $k$ bolniéséevfaidtieet
-
-$1 2$
+conversion $600 L \cdot min^{-1} \rightarrow 10^{-2} m^{3} \cdot s^{-1}$ : division par $1000$ et par $60$, un facteur $60$ oublié fait
+tout rater. **(ii)** L'énoncé impose « un chiffre significatif » : donner $1805 N$ n'est pas une réponse de
+physicien. **(iii)** Sans calculatrice, factoriser $\frac{1}{2}\mu Q^{2}/A = 5 N$ avant de multiplier par $k_{1}$ et $k_{2}$ évite
 toute gymnastique. Ajouter une phrase d'interprétation en ordre de grandeur (« $200 N$, c'est $20 kg$
 ») coûte dix secondes et prouve que le résultat a été relu.
 ## Partie III — Jet d'eau vertical
 
 2
 
-$e_{z}$
-$\widehat$
+$\widehat{e}_{z}$
+
 $h$
-$e_{x} \vec{g}$
-$\widehat \vec{v}_{s}$
+$\widehat{e}_{x} \vec{g}$
+$\vec{v}_{s}$
 
 $d$ 1
 Réseau de distribution
@@ -541,8 +537,9 @@ le point O1 de sortie ( $z = 0$, vitesse $v_{s}$, surpression nulle) et le somme
 le jet y rebrousse chemin, surpression nulle également puisque le jet est à l'air libre). Le fluide est
 parfait, incompressible, homogène, en écoulement stationnaire :
 
-$0 +\frac{1}{2}\mu v_{s}^{2} + \mu g \times 0 = 0 +\frac{1}{2}\mu \times 0 + \mu gh.$
-$s_{ur}\{_{p}\}_{re}\{_{s}\}_{sion} s_{ur}\{_{p}\}_{re}\{_{s}\}_{sion}$
+$\{\}0\{\} +\frac{1}{2}\mu v_{s}^{2} + \mu g \times 0 = \{\}0\{\} +\frac{1}{2}\mu \times 0 + \mu gh.$
+
+surpression surpression
 
 D'où
 $2$
@@ -665,20 +662,21 @@ du débit, qui fait apparaître le rapport $d/D$ à la puissance 4. On reconnaî
 **Rédaction.** Bilan. Entre O0 (réseau : surpression $p_{0}$, vitesse négligeable) et O1 (sortie du rétrécissement : surpression nulle, vitesse $v_{s}$), tous deux à la même altitude, l'énergie mécanique volumique
 se conserve aux pertes de charge près :
 
-$p_{0} + 0 = 0 + \frac{1}{2}\mu v_{s}^{2} + \frac{1}{2}\mu v^{2}\frac{L}{D}f + \frac{1}{2}\mu v_{s}^{2}K .$
+$p\{_{0}\}+\{ 0\} = \{0 +\}\frac{1}{2}\{\mu v_{s}\}^{2}+ \frac{1}{2}\mu v^{2}\frac{L}{D}f + \{\frac{1}{2}\mu\}v\{_{s}^{2}K\} .$
 
-$\{_{en}\}\{_{O0}\} \{ e_{n}\}\{_{O1} \} \{ \}\{ \} p_{er}\{_{te s}\}_{in}\{_{gu}\}_{lière}$
-perte régulière
+en O0 en O1 $p_{e}\{_{rte} \}_{ré}\{_{guliè}\}_{re} p_{erte} s_{ingulière}$
 
 (L'énoncé précise que les pertes au raccordement réseau/tuyau sont négligées, et que le diamètre de
 la conduite est $D$ sur toute la longueur $L$.)
 Conservation du débit. L'écoulement est incompressible et permanent :
 
-$Q = v \frac{\pi D^{2}}{4} = v_{s} \frac{\pi d^{2}}{4} =\Rightarrow v = v_{s} \bigl(\frac{d}{D}\bigr)^{2} =\Rightarrow v^{2} = v_{s}^{2} \bigl(\frac{d}{D}\bigr)^{4} .$
+$\bigl( \bigr)^{2} 2 2 \bigl( \bigr)^{4}$
+$Q = v \frac{\pi D^{2}}{4} = v_{s} \frac{\pi d^{2}}{4} =\Rightarrow v = v_{s} \frac{d}{D} =\Rightarrow v = v_{s} \frac{d}{D} .$
 
 Résolution. En reportant :
 
-$p_{0} = \frac{1}{2}\mu v_{s}^{2} \Bigl[1 + K + f \frac{L}{D} \bigl(\frac{d}{D}\bigr)^{4}\Bigr].$
+$2 \Bigl[ \bigl( \bigr)4\Bigr]$
+$p_{0} = \frac{1}{2}\mu v_{s} 1 + K + f \frac{L}{D} \frac{d}{D} .$
 
 Or $p_{0} = \frac{1}{2}\mu v_{s,m}^{2}$ d'après la question 10. D'où
 
@@ -729,17 +727,20 @@ $K = 0,5, f = 0,02, L = 25 m, D = 2,5 cm, d = 1 mm, h_{m} = 30 m, v_{s,m} = 24,5
 
 $\frac{L}{D} = \frac{25}{2,5 \times 10^{-2}} = 1,0 \times 10^{3}, f \frac{L}{D} = 0,02 \times 10^{3} = 20, \frac{d}{D} = \frac{10^{-3}}{2,5 \times 10^{-2}} = 4,0 \times 10^{-2}.$
 
-Cas 1 — avec rétrécissement. $\bigl(\frac{d}{D}\bigr)^{4} = (4 \times 10^{-2})^{4} = 2,56 \times 10^{-6}$, donc $f \frac{L}{D} \bigl(\frac{d}{D}\bigr)^{4} = 20 \times$
+$\bigl( \bigr)^{4} -_{2} 4 -_{6} \bigl( \bigr)^{4}$
+Cas 1 — avec rétrécissement. $\frac{d}{D} = (4 \times 10 ) = 2,56 \times 10$ , donc $f \frac{L}{D} \frac{d}{D} = 20 \times$
 
 $2,56 \times 10^{-6} = 5,1 \times 10^{-5}$ : la perte régulière est totalement négligeable. Le dénominateur vaut
 
-$1 + K + f \frac{L}{D} \bigl(\frac{d}{D}\bigr)^{4} = 1 + 0,5 + 5,1 \times 10^{-5} \simeq 1,50.$
+$\bigl( \bigr)^{4} -_{5}$
+$1 + K + f \frac{L}{D} \frac{d}{D} = 1 + 0,5 + 5,1 \times 10 \simeq 1,50.$
 
 D'où
 $2 -_{1}$
 $h = \frac{30}{1,50} = 20 m, v_{s} = \surd_{\frac{4,5}{1,50}} = \frac{24,5}{1,22} = 20 m \cdot s ,$
 
-$v = v_{s} \bigl(\frac{d}{D}\bigr)^{2} = 20 \times (4 \times 10^{-2})^{2} = 20 \times 1,6 \times 10^{-3} = 3,2 \times 10^{-2} m \cdot s^{-1}.$
+$\bigl( \bigr)^{2} -_{2} 2 -_{3} -_{2} -_{1}$
+$v = v_{s} \frac{d}{D} = 20 \times (4 \times 10 ) = 20 \times 1,6 \times 10 = 3,2 \times 10 m \cdot s .$
 
 Cas 2 — sans rétrécissement. La conduite débouche directement : $d = D$, donc $(d/D)^{4} = 1$,
 $v_{s} = v$, et il n'y a plus de perte singulière ( $K = 0$). Le dénominateur vaut
@@ -825,7 +826,8 @@ de fluide est le plus marqué.
 **Stratégie.** On lit l'unité de $\alpha$ sur la loi de Laplace admise par l'énoncé, puis on la réécrit sous la
 forme énergétique qui justifie la relation $E_{p} = \alpha S$ utilisée dans toute la suite.
 
-**Rédaction.** La loi de Laplace s'écrit $P_{int} - P_{ext} = \alpha\bigl(\frac{1}{R_{1}} - \frac{1}{R_{2}}\bigr)$. Le membre de gauche est une
+$\bigl( \bigr)$
+**Rédaction.** La loi de Laplace s'écrit $P_{int} - P_{ext} = \alpha \frac{1}{R_{1}} - \frac{1}{R_{2}}$ . Le membre de gauche est une
 
 pression, donc en $Pa = N \cdot m^{-2}$ ; les courbures $1/R_{i}$ sont en $m^{-1}$. Par homogénéité :
 
@@ -852,7 +854,8 @@ du cylindre initial de rayon $R_{0}$. Les intégrales de $sin(kz)$ et $sin^{2}(k
 
 **Rédaction.** Volume de la tranche perturbée. La section droite à la cote $z$ est un disque de rayon
 $r(z)$, donc
-$V = \int_{-\lambda/2}^{\lambda/2} \pi r(z)^{2} dz = \pi \int_{-\lambda/2}^{\lambda/2} \Bigl(R^{2} + 2R\epsilon sin(kz) + \epsilon^{2} sin^{2}(kz)\Bigr)dz.$
+$V = \int_{-\lambda/2}^{\lambda/2} \pi r(z) dz = \pi \int_{-\lambda/2}^{\lambda/2} R + 2R\epsilon sin(kz) + \epsilon sin (kz) dz.$
+$2 \Bigl( 2 2 2 \Bigr)$
 
 Les fonctions intégrées sont continues sur le segment $[-\lambda/2,\lambda/2]$ : l'intégrale est bien définie et se
 scinde en trois. L'intervalle d'intégration est exactement une période de la perturbation, puisque
@@ -862,25 +865,31 @@ $\int_{-\lambda/2}^{\lambda/2} sin(kz)dz = 0$ (fonction impaire sur un intervall
 
 $\int_{-\lambda/2}^{\lambda/2} sin^{2}(kz)dz = \int_{-\lambda/2}^{\lambda/2} \frac{1 - cos(2kz)}{2} dz = \frac{\lambda}{2},$
 
-car $\int_{-\lambda/2}^{\lambda/2} cos(2kz)dz = \Bigl[\frac{sin(2kz)}{2k}\Bigr]_{-\lambda/2}^{\lambda/2} = 0$ ( $2k\lambda/2 = 2\pi$). Donc
+$\Bigl[ \Bigr]^{\lambda/2}$
+car $\int_{-\lambda/2}^{\lambda/2} cos(2kz)dz = \frac{sin(2kz)}{2k} -_{\lambda/2} = 0$ ( $2k\lambda/2 = 2\pi$). Donc
 
-$V = \pi \bigl(R^{2}\lambda + \frac{\epsilon^{2}\lambda}{2}\bigr) = \pi\lambda\bigl(R^{2} + \frac{\epsilon^{2}}{2}\bigr).$
+$V = \pi R \lambda + \frac{\epsilon^{2}\lambda}{2} = \pi\lambda R + \frac{\epsilon^{2}}{2} .$
+$\bigl( 2 \bigr) \bigl( 2 \bigr)$
 
 Conservation du volume. Avant perturbation, la même tranche de longueur $\lambda$ était un cylindre de
 rayon $R_{0}$, de volume $\pi R_{0}^{2}\lambda$. L'eau étant incompressible et la tranche étant délimitée par des sections
 fixes de cotes $-\lambda/2$ et $\lambda/2$ :
 
-$\pi\lambda\bigl(R^{2} + \frac{\epsilon^{2}}{2}\bigr) = \pi R_{0}^{2}\lambda =\Rightarrow R^{2} = R_{0}^{2} - \frac{\epsilon^{2}}{2}.$
+$\pi\lambda R + \frac{\epsilon^{2}}{2} = \pi R_{0}\lambda =\Rightarrow R = R_{0} - \frac{\epsilon^{2}}{2}.$
+$\bigl( 2 \bigr) 2 2 2$
 
 Développement au second ordre. On pose $u = \epsilon/R_{0}$, supposé petit devant $1$ (hypothèse de
-l'énoncé) : $\surd \bigl( \bigr)$
-$R = R_{0} 1 - \frac{u^{2}}{2} = R_{0} 1 - \frac{u^{2}}{4} + O(u^{4}) ,$
+l'énoncé) :
+$\surd \bigl( 4 \bigr)$
+$R = R_{0} 1 - \frac{u^{2}}{2} = R_{0} 1 - \frac{u^{2}}{4} + O(u ) ,$
 
 $\sqrt{1 + x} 2 2$
 en utilisant $= 1 + \frac{x}{2} + O(x )$ avec $x = -u /2 \rightarrow 0$. Au second ordre en $\epsilon/R_{0}$ :
 
-$R = R_{0} \bigl(1 - \frac{\epsilon^{2}}{4R^{2}}_{0}\bigr) = R_{0} - \frac{\epsilon^{2}}{4R_{0}}$
+$R = R_{0} 1 - \frac{\epsilon^{2}}{4R^{2}} = R_{0} - \frac{\epsilon^{2}}{4R_{0}}$
+$\bigl( \bigr)$
 
+$0$
 $\square$
 
 **Remarque.** Le rayon moyen diminue lorsque la perturbation apparaît, et ce à l'ordre deux seulement. C'est physiquement clair : à volume donné, un cylindre ondulé « gaspille » du volume dans
@@ -906,12 +915,14 @@ le résultat est faux. Enfin, la stabilité se lit sur le signe de $\gamma$ via 
 
 **Rédaction.** Développement de l'intégrande. On a $\frac{dr}{dz} = \epsilon k cos(kz)$, quantité du premier ordre en
 
-$\epsilon$; donc $\bigl(\frac{dr}{dz}\bigr)^{2} = \epsilon^{2}k^{2} cos^{2}(kz)$ est du second ordre, et
+$\bigl( \bigr)^{2} 2 2 2$
+$\epsilon$; donc $\frac{dr}{dz} = \epsilon k cos (kz)$ est du second ordre, et
 
 $\sqrt{\bigl( \bigr)^{2}}$
 $1 + \frac{dr}{dz} = 1 + \frac{\epsilon^{2}k^{2} cos^{2}(kz)}{2} + O(\epsilon^{4}).$
 
-E $\epsilon s$ n $in$ m $(k$ u $z$ lt$)$ ip $\times$ li $\epsilon a_{2}$ n $kt_{2}$ p $c$ a $o$ r $s_{2}r\left(kzz))=/2R$ es $+$ t $\epsilon$ d $s$'o $in$ rd $(k$ re $z)$ 3e)t:en ne gardant que les termes d'ordre $\leq 2$ en $\epsilon$ (le produit
+En multipliant par $r\left(z) = R+\epsilon sin(kz)$ et en ne gardant que les termes d'ordre $\leq 2$ en $\epsilon$ (le produit
+$\epsilon sin(kz) \times \epsilon^{2}k^{2} cos^{2} kz)/2$ est d'ordre 3) :
 
 $\sqrt{\bigl( \bigr)^{2}}$
 $r 1 + \frac{dr}{dz} = R + \epsilon sin(kz) + \frac{R\epsilon^{2}k^{2} cos^{2}(kz)}{2} + O(\epsilon^{3}).$
@@ -920,18 +931,27 @@ Intégration sur une période. Comme à la question 15, $\int_{-\lambda/2}^{\lam
 
 $\lambda/2$. Donc
 
-$S = 2\pi \int_{-\lambda/2}^{\lambda/2} r\sqrt{\bigl( \bigr)^{2}}1 + \frac{dr}{dz} dz = 2\pi \bigl(R\lambda + \frac{R\epsilon^{2}k^{2}}{2} \cdot \frac{\lambda}{2}\bigr) = 2\pi R\lambda\bigl(1 + \frac{k^{2}\epsilon^{2}}{4}\bigr).$
+$\sqrt{\bigl( \bigr)^{2}}$
+$S = 2\pi \int_{-\lambda/2}^{\lambda/2} r 1 + \frac{dr}{dz} dz = 2\pi R\lambda + \frac{R\epsilon^{2}k^{2}}{2} \cdot \frac{\lambda}{2} = 2\pi R\lambda 1 + \frac{k^{2}\epsilon^{2}}{4} .$
+$\bigl( \bigr) \bigl( \bigr)$
 
-Réinjection de la question 15. Avec $R = R_{0} \bigl(1 - \frac{\epsilon^{2}}{4R^{2}}_{0}\bigr)$ :
+Réinjection de la question 15. Avec $R = R_{0} 1 - \frac{\epsilon^{2}}{4R^{2}}$ :
+$\bigl( \bigr)$
 
-$S = 2\pi R_{0}\lambda\bigl(1 - \frac{\epsilon^{2}}{4R^{2}}_{0}\bigr)\bigl(1 + \frac{k^{2}\epsilon^{2}}{4}\bigr) = 2\pi R_{0}\lambda\bigl(1 + \frac{\epsilon^{2}}{4} \bigl(k^{2} - \frac{1}{R^{2}}_{0}\bigr) + O(\epsilon^{4})\bigr).$
+$0$
+$S = 2\pi R_{0}\lambda 1 - \frac{\epsilon^{2}}{4R^{2}} 1 + \frac{k^{2}\epsilon^{2}}{4} = 2\pi R_{0}\lambda 1 + \frac{\epsilon^{2}}{4} k - \frac{1}{R^{2}} + O(\epsilon ) .$
+$\bigl( \bigr)\bigl( \bigr) \bigl( \bigl( 2 \bigr) 4 \bigr)$
 
+$0 0$
 On identifie donc, au second ordre en $\epsilon$ :
 
-$S = 2\pi R_{0}\lambda\bigl(1 + \gamma\epsilon^{2}\bigr)$ avec $\gamma = \frac{1}{4} \bigl(k^{2} - \frac{1}{R^{2}}_{0}\bigr)$
+$2 \bigl( 2 \bigr)$
+$S = 2\pi R_{0}\lambda\bigl(1 + \gamma\epsilon \bigr)$ avec $\gamma = \frac{1}{4} k - \frac{1}{R^{2}}$
 
-$2\pi\alpha$ C $R$ ri $\lambda$ tè $\bigl($ re $1 +$ de $\gamma\epsilon_{2}$ s $\bigr)$ ta.bLil'iéttéa.t Lno'énnepregriteurpboétceonrtrieelslpeondde às $\epsilon$ ur $=$ fac $0$ e. Cdoemmlae t $\alpha$ ra $>$ nc $0$ heet v $R$ au $\lambda$ t $>E0_{p}$ : $= \alpha S =$
-$0 0$
+$0$
+
+Critère de stabilité. L'énergie potentielle de surface de la tranche vaut $E_{p} = \alpha S =$
+$2\pi\alpha R_{0}\lambda\bigl(1 + \gamma\epsilon^{2}\bigr)$. L'état non perturbé correspond à $\epsilon = 0$. Comme $\alpha > 0$ et $R_{0}\lambda > 0$ :
 — si $\gamma > 0$, $E_{p}$ est une fonction croissante de $\epsilon^{2}$ : $\epsilon = 0$ est un **minimum** d'énergie, toute
 perturbation coûte de l'énergie et ne peut pas apparaître spontanément : le jet est **stable**;
 
@@ -948,11 +968,13 @@ $\square$
 
 $8$
 $1 4\gamma R_{0}^{2}$
-$2\bigr)-_{0} 6 \lambda\ell = 2\pi R0$
+$2\bigr)- 6 \lambda\ell = 2\pi R0$
 
-$R_{\pi}\lambda 4$
-$2_{2}\bigl(=_{0} 2$
-
+$R^{0}$
+$\pi\lambda 4$
+$2\bigl($
+$= 2$
+$20$
 $R$
 $\gamma 0$
 $4$
@@ -980,13 +1002,14 @@ plutôt que d'affirmer sans justification.
 
 **Question 17**
 
-e **S** t **tr** p **a** e **t** rm **ég** e **i** t **e** d**.** e pOrnenddérvee $R$ lop $=$ pe $R$ lesàdceeutxocrodurer)b.uLreess pdréinnocmipianlaetseauurspernem $\bigl[1$ ie $+$ r $($ o $d$ r $r$ d$/$ re $dz$ e$)n_{2}\bigr]\epsilon_{p}$ (vl'aélneonntc $1$ éayuapurteomrisieer,
-$0$
+**Stratégie.** On développe les deux courbures principales au premier ordre en $\epsilon_{p}$ (l'énoncé y autorise,
+et permet de prendre $R = R_{0}$ à cet ordre). Les dénominateurs en $\bigl[1+(dr/dz)^{2}\bigr]$ valent $1$ au premier
 ordre puisque $(dr/dz)^{2}$ est du second ordre. On lit ensuite le signe du terme oscillant pour retrouver
 le critère de la question 16.
 
 **Rédaction.** Développement des courbures. Avec $r(z) = R_{0} + \epsilon sin(kz)$ au premier ordre (question
-15 : $R = R_{0} + O(\epsilon^{2})$), et $\bigl(\frac{dr}{dz}\bigr)^{2} = O(\epsilon^{2})$ :
+$2 \bigl( \bigr)^{2} 2$
+15 : $R = R_{0} + O(\epsilon )$), et $\frac{dr}{dz} = O(\epsilon )$ :
 
 $2 1 2$
 $\frac{1}{R_{1}} = \frac{1}{\Bigl[ \bigl( \bigr)2\Bigr]^{1/2}} = \frac{1}{r(z)} + O(\epsilon ) = \frac{1}{R_{0}} \cdot = \frac{1}{R_{0}} - \frac{\epsilon sin(kz)}{R^{2}} + O(\epsilon ),$
@@ -997,18 +1020,23 @@ en utilisant $\frac{1}{1 + x} = 1 - x + O(x^{2})$ pour $x = \epsilon sin(kz)/R_{
 s'annule pas). De même
 
 $\frac{d^{2}r}{dz^{2}} 3 2 3$
-$\frac{1}{R_{2}} = \Bigl[ \bigl(_{\frac{dr}{dz}}\bigr)_{2}\Bigr]_{3/2} = \frac{d^{2}r}{dz^{2}} + O(\epsilon ) = -\epsilon k sin(kz) + O(\epsilon ).$
+$\frac{1}{R_{2}} = 3_{/2} = \frac{d^{2}r}{dz^{2}} + O(\epsilon ) = -\epsilon k sin(kz) + O(\epsilon ).$
 
-$1 +$
+$\Bigl[1 + \bigl(_{\frac{dr}{dz}}\bigr)^{2}\Bigr]$
 
 Écart de pression. La loi de Laplace donne alors, au premier ordre en $\epsilon$ :
 
-$\Delta P = P_{int} - P_{atm} = \alpha\bigl(\frac{1}{R_{1}} - \frac{1}{R_{2}}\bigr) = \alpha\bigl[\frac{1}{R_{0}} - \frac{\epsilon sin(kz)}{R^{2}}_{0} + \epsilon k^{2} sin(kz)\bigr],$
+$\bigl( \bigr) \bigl[ 2 \bigr]$
+$\Delta P = P_{int} - P_{atm} = \alpha \frac{1}{R_{1}} - \frac{1}{R_{2}} = \alpha \frac{1}{R_{0}} - \frac{\epsilon sin(kz)}{R^{2}} + \epsilon k sin(kz) ,$
 
-soit $\bigl( 2 \bigr)$
+$0$
+soit
+$\bigl( 2 \bigr)$
 $\Delta P = \frac{\alpha}{R_{0}} + \alpha\epsilon k - \frac{1}{R^{2}} sin(kz).$
 
-En reconnaissant $\gamma = \frac{1}{4} \Bigl(k^{2} - \frac{1}{R_{0}^{2}}\Bigr)$ (question 16) : $0$
+$0$
+$\Bigl( 2 \Bigr)$
+En reconnaissant $\gamma = \frac{1}{4} k - \frac{1}{R_{0}^{2}}$ (question 16) :
 
 $\Delta P = \frac{\alpha}{R_{0}} + 4\gamma \alpha\epsilon sin(kz)$
 
@@ -1118,8 +1146,10 @@ $\int_{-\lambda/4}^{\lambda/4} z r^{2} dz = 2R_{0}\epsilon\int_{-\lambda/4}^{\la
 Une intégration par parties (fonctions de classe $\mathscr{C}^{1}$ sur le segment $[0,\lambda/4]$), avec $u = z$, $v^{\prime} = sin(kz)$,
 $v = -cos(kz)/k$ :
 
-$\int_{0}^{\lambda/4} z sin(kz)dz = \bigl[-\frac{z cos(kz)}{k}\bigr]_{0}^{\lambda/4} + \frac{1}{k} \int_{0}^{\lambda/4} cos(kz)dz = -\frac{\lambda}{4k} cos\Bigl(\frac{k\lambda}{4}\Bigr) + \frac{1}{k^{2}} sin\Bigl(\frac{k\lambda}{4}\Bigr).$
+$\bigl[ \bigr]^{\lambda/4} \Bigl( \Bigr) \Bigl( \Bigr)$
+$\int_{0}^{\lambda/4} z sin(kz)dz = -\frac{z cos(kz)}{k} + \frac{1}{k} \int_{0}^{\lambda/4} cos(kz)dz = -\frac{\lambda}{4k} cos \frac{k\lambda}{4} + \frac{1}{k^{2}} sin \frac{k\lambda}{4} .$
 
+$0$
 Or $\frac{k\lambda}{4} = \frac{k}{4} \cdot \frac{2\pi}{k} = \frac{\pi}{2}$, donc $cos(\pi/2) = 0$ et $sin(\pi/2) = 1$ : l'intégrale vaut $\frac{1}{k^{2}}$. D'où un numérateur
 
 égal à $\frac{4R_{0}\epsilon}{k^{2}}$.
@@ -1165,10 +1195,10 @@ $2 2$
 
 Résultante des forces de pression. La tranche est soumise, sur ses deux faces d'extrémité (sections
 droites d'aire $\pi R_{0}^{2}$ à l'ordre 0), à l'action du fluide voisin :
-— en $z = -\lambda/4$, le fluide en amont pousse vers les $z$ croissants : $+\Delta P(-\lambda/4)\pi R_{0}^{2} e_{z}$ ;
-$2 \widehat$
-— en $z = +\lambda/4$, le fluide en aval pousse vers les $z$ décroissants : $-\Delta P(+\lambda/4)\pi R_{0} e_{z}$.
-$\widehat$
+— en $z = -\lambda/4$, le fluide en amont pousse vers les $z$ croissants : $+\Delta P(-\lambda/4)\pi R_{0}^{2} \widehat{e}_{z}$ ;
+
+— en $z = +\lambda/4$, le fluide en aval pousse vers les $z$ décroissants : $-\Delta P(+\lambda/4)\pi R_{0}^{2} \widehat{e}_{z}$.
+
 (On raisonne en surpressions : la contribution de l'atmosphère sur la surface latérale a une résultante
 nulle et la pesanteur n'intervient pas dans cette partie.) Avec $\Delta P(z) = \frac{\alpha}{R_{0}} +4\gamma\alpha\epsilon sin(kz)$ (question
 
@@ -1178,24 +1208,26 @@ $F_{z} = \pi R_{0}^{2}\Bigl[\Delta P(-\lambda/4) - \Delta P(+\lambda/4)\Bigr] = 
 
 Le terme uniforme $\alpha/R_{0}$ se simplifie : seule la modulation de pression met le fluide en mouvement.
 Relation fondamentale de la dynamique. En traitant la tranche comme un système fermé de
-masse $m$ constante, dans le référentiel du laboratoire supposé galiléen, et en projetant sur $e_{z}$ :
-$\widehat$
-$mz\ddot_{G} = F_{z}.$
+masse $m$ constante, dans le référentiel du laboratoire supposé galiléen, et en projetant sur $\widehat{e}_{z}$ :
 
-Or $z_{G} = \sigma\lambda\epsilon(t)/R_{0}$ (question 19), avec $\sigma$, $\lambda$ et $R_{0}$ constants, donc $z\ddot_{G} = \frac{\sigma\lambda}{R_{0}} \epsilon\ddot$. Il vient
+$m\ddot{z}_{G} = F_{z}.$
+
+Or $z_{G} = \sigma\lambda\epsilon(t)/R_{0}$ (question 19), avec $\sigma$, $\lambda$ et $R_{0}$ constants, donc $\ddot{z}_{G} = \frac{\sigma\lambda}{R_{0}} \ddot{\epsilon.}$ Il vient
 
 $2 2$
-$\mu\pi\frac{R_{0}\lambda}{2} \cdot \frac{\sigma\lambda}{R_{0}} \epsilon\ddot= -8\pi R_{0}\alpha\gamma \epsilon =\Rightarrow \epsilon\ddot= -\frac{16\alpha\gamma R_{0}}{\mu\sigma \lambda^{2}} \epsilon.$
+$\mu\pi\frac{R_{0}\lambda}{2} \cdot \frac{\sigma\lambda}{R_{0}} \ddot{\epsilon}= -8\pi R_{0}\alpha\gamma \epsilon =\Rightarrow \ddot{\epsilon}= -\frac{16\alpha\gamma R_{0}}{\mu\sigma \lambda^{2}} \epsilon.$
 
-Mise en forme avec $\xi = kR_{0}$ et $\tau_{h}$. On a $\gamma = \frac{1}{4} \bigl(k^{2} - \frac{1}{R^{2}}_{0}\bigr) = \frac{\xi^{2} - 1}{4R^{2}}_{0}$ et $\lambda^{2} = \frac{4\pi^{2}}{k^{2}} = \frac{4\pi R_{0}}{\xi^{2}}^{2 2}$. En
+Mise en forme avec $\xi = kR_{0}$ et $\tau_{h}$. On a $\gamma = \frac{1}{4} k - \frac{1}{R^{2}} = \frac{\xi^{2} - 1}{4R^{2}}$ et $\lambda = \frac{4\pi^{2}}{k^{2}} = \frac{4\pi R_{0}}{\xi^{2}}$. En
+$\bigl( 2 \bigr) 2 2 2$
 
+$0 0$
 reportant :
-$\epsilon\ddot= -\frac{16\alpha R_{0}}{\mu\sigma} \cdot \frac{\xi^{2} - 1}{4R^{2}} \cdot \frac{\xi^{2}}{4\pi^{2}R^{2}} \epsilon = -\frac{\alpha}{\mu R^{3}} \cdot \frac{\xi^{2}\bigl(\xi^{2} - 1\bigr)}{\pi^{2}\sigma} \epsilon.$
+$\ddot{\epsilon}= -\frac{16\alpha R_{0}}{\mu\sigma} \cdot \frac{\xi^{2} - 1}{4R^{2}} \cdot \frac{\xi^{2}}{4\pi^{2}R^{2}} \epsilon = -\frac{\alpha}{\mu R^{3}} \cdot \frac{\xi^{2}\bigl(\xi^{2} - 1\bigr)}{\pi^{2}\sigma} \epsilon.$
 
 $0 0 0$
 Avec $\tau_{h}^{2} = \mu R_{0}^{3}/\alpha$ (question 18) :
 
-$\epsilon\ddot+ \frac{\xi^{2}\bigl(\xi^{2} - 1\bigr)}{\pi^{2}\sigma \tau^{2}} \epsilon = 0, \xi = kR_{0}$
+$\ddot{\epsilon}+ \frac{\xi^{2}\bigl(\xi^{2} - 1\bigr)}{\pi^{2}\sigma \tau^{2}} \epsilon = 0, \xi = kR_{0}$
 
 $h$
 
@@ -1214,7 +1246,7 @@ $\epsilon(t) = Ae^{+t/\tau_{k}} + B e^{-t/\tau_{k}}.$
 Sauf condition initiale exceptionnelle ( $A = 0$, non générique), le terme croissant l'emporte et $\epsilon$
 **diverge** comme $exp(+t/\tau_{k})$ : le jet est **instable**.
 
-— **Si** $\xi = 1$ : $\epsilon\ddot= 0$, cas marginal.
+— **Si** $\xi = 1$ : $\ddot{\epsilon}= 0$, cas marginal.
 
 On retrouve donc exactement le critère de la question 16 : **stabilité si et seulement si** $\lambda < \lambda_{\ell} =$
 $2\pi R_{0}$. $\checkmark$
@@ -1281,7 +1313,7 @@ un maximum marqué en $\xi_{c} = 1/$ : c'est le mode qui l'emporte et qui fixe l
 différentielle, c'est déjà l'essentiel. Pièges principaux. **(i)** Se tromper de sens sur les forces de pression : c'est la face amont qui pousse vers les $z$ croissants; une inversion donne un jet stable pour
 $\lambda > 2\pi R_{0}$, contradiction flagrante avec la question 16 — le candidat dispose donc d'un contrôle
 gratuit. **(ii)** Oublier que le terme uniforme $\alpha/R_{0}$ se simplifie et le traîner dans les calculs. **(iii)**
-Utiliser $z\ddot_{G}$ au lieu de $\epsilon\ddot$ dans la suite : il faut passer par $z_{G} = \sigma\lambda\epsilon/R_{0}$ pour obtenir une équation sur
+Utiliser $\ddot{z}_{G}$ au lieu de $\ddot{\epsilon}$ dans la suite : il faut passer par $z_{G} = \sigma\lambda\epsilon/R_{0}$ pour obtenir une équation sur
 $\epsilon$, comme le demande l'énoncé. **(iv)** Dans la discussion, ne pas mentionner la solution décroissante
 $e^{-t/\tau_{k}}$ : elle existe, elle est simplement dominée. **(v)** Pour la minimisation, dériver $\tau_{k}$ par rapport à
 $\xi$ est possible mais laborieux : le changement de variable $u = \xi^{2}$ ramène à un trinôme et fait gagner
@@ -1304,7 +1336,8 @@ composantes telles que $\lambda > 2\pi R_{0}$ croissent comme $exp(t/\tau_{k})$,
 bout d'un temps $t$, l'amplitude de la composante $\lambda$ est multipliée par $exp(t/\tau_{k}(\lambda))$; le rapport entre
 le mode le plus rapide et un mode de temps $\tau_{k} > \tau_{min}$ vaut
 
-$exp\bigl[t\bigl(\frac{1}{\tau_{min}} - \frac{1}{\tau_{k}}\bigr)\bigr] -_{t}-_{\rightarrow}-_{\infty}\rightarrow +\infty.$
+$\bigl[ \bigl( \bigr)\bigr]$
+$exp t \frac{1}{\tau_{min}} - \frac{1}{\tau_{k}} -_{t}-_{\rightarrow}-_{\infty}\rightarrow +\infty.$
 
 La croissance étant exponentielle, cette domination est extrêmement rapide : après quelques $\tau_{min}$, le
 profil du jet est essentiellement celui du mode $\lambda_{c}$, quelles que soient les amplitudes initiales (pourvu
@@ -1316,7 +1349,8 @@ $3 2 3 2 2 \sqrt{2} 3 3$
 $\frac{4}{3}\pi R_{g} = \pi R_{0}\lambda_{c} =\Rightarrow R_{g} = \frac{3}{4}R_{0}\lambda_{c} = \frac{3}{4} R_{0} \cdot 2 \pi R_{0} = \surd_{\frac{\pi}{2}} R_{0}.$
 
 Soit
-$R_{g} = \bigl(\surd3_{\frac{\pi}{2}}\bigr)^{1/3} R_{0} \approx (6,66)^{1/3}R_{0} \approx 1,9R_{0}$
+$\bigl( 3 \bigr)^{1/3} 1_{/3}$
+$R_{g} = \surd_{\frac{\pi}{2}} R_{0} \approx (6,66) R_{0} \approx 1,9R_{0}$
 
 La goutte est donc environ deux fois plus large que le jet dont elle est issue — ce que confirme
 l'observation d'un robinet qui goutte.
@@ -1324,7 +1358,8 @@ Comparaison des surfaces sur une longueur $\lambda_{c}$.
 $\sqrt{2} \sqrt{2} 2 2 2$
 avant (cylindre, surface latérale) $S_{cyl} = 2\pi R_{0}\lambda_{c} = 2\pi R_{0} \cdot 2 \pi R_{0} = 4 \pi R_{0} \approx 55,8R_{0},$
 
-après (une sphère) $S_{sph} = 4\pi R_{g}^{2} = 4\pi \bigl(\surd3_{\frac{\pi}{2}}\bigr)^{2/3} R_{0}^{2} \approx 4\pi \times 3,54R_{0}^{2} \approx 44,5R_{0}^{2}.$
+$2 \bigl( 3 \bigr)^{2/3} 2 2 2$
+après (une sphère) $S_{sph} = 4\pi R_{g} = 4\pi \surd_{\frac{\pi}{2}} R_{0} \approx 4\pi \times 3,54R_{0} \approx 44,5R_{0}.$
 
 D'où
 $\frac{S_{sph}}{S_{cyl}} \approx 0,80$

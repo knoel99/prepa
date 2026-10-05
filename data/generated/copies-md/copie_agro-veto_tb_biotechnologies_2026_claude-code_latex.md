@@ -27,7 +27,8 @@ comme rapporteur de l'infection (document 8, structure, chromophore, spectres) e
 des deux souches OGM en microscopie de fluorescence en temps réel (document 10) révèle que la
 protection ne fonctionne qu'en présence de l'effecteur CAP15, et qu'elle passe par la mort de la
 cellule infectée. Conclusion : un logigramme de la cascade (Q28) et une mise en perspective avec
-l $\rightarrow$'apeoxpéctousteerde $\rightarrow$ s cseallcurliefisehrulamaceinlleusle(Qpo2u9r).sLaeuvfielreslat dpoonpucl:atdiéotne.cter $\rightarrow$ amplifier par un second messager
+l'apoptose des cellules humaines (Q29). Le fil est donc : détecter $\rightarrow$ amplifier par un second messager
+$\rightarrow$ exécuter $\rightarrow$ sacrifier la cellule pour sauver la population.
 
 **Carte stratégique.**
 — **Le sujet est très largement à questions indépendantes** — l'énoncé le dit explicitement.
@@ -72,7 +73,8 @@ S. aureus de ce type.
 **gènes 1 à 73 — génome linéaire d'ADN double brin e**
 **nis**
 **C la P reb ni ylo**
-**t si I or B HN an i us Sre Lre tro fa PC CT PM pi iF llo dn**
+**t s o B H a i u Sr Lr tr fa PC C P p i ll d**
+**i I r N n s e e o T M i F o n**
 **nI X C C SS H D rS R T T p cS M H T L T H E**
 
 Lysogénie Réplication Encapsidation Tête Queue Lyse
@@ -147,7 +149,8 @@ débris, mais pas les macromolécules solubles ni les endotoxines. Une purificat
 une ultracentrifugation sur gradient de densité de chlorure de césium, où les virions s'isolent à leur
 densité d'équilibre.
 
-Centrifugatrioénsid $4$ u $3$ e $0$ ll $0$ es $g)(\rightarrow$ ceslltuolceksa,gdeéb $4r_{\circ}$ isC$) \rightarrow($ stfialbtrialittiéondu $0,$ t $4$ it $5$ re $\mu)$ m$. ($ bactéries
+Centrifugation $4300g ($ cellules, débris$) \rightarrow$ filtration $0,45 \mu$ m $($ bactéries
+résiduelles$) \rightarrow$ stockage $4 \circ$ C $($ stabilité du titre$).$
 
 $\square$
 **Commentaire du correcteur.** « Identifier et argumenter » : la moitié des points est dans l'argumentation, c'est-à-dire dans la propriété différentielle invoquée (sédimentation pour la centrifugation,
@@ -181,7 +184,8 @@ encadrer largement la position.
 Facteur de dilution requis. Notons $T$ le titre inconnu de la suspension phagique initiale et $10^{-n}$ la
 dilution recherchée. Il faut $T \times 10^{-n} \leq 10^{4}$, soit
 
-$n \geq log_{10}\bigl(\frac{T}{10^{4}}\bigr) = log_{10}(T) - 4.$
+$\bigl( \bigr)$
+$n \geq log_{10} \frac{T}{10^{4}} = log_{10}(T) - 4.$
 
 Deux applications numériques encadrent le problème.
 — Si l'on vérifie la **suspension de travail** utilisée pour infecter à MOI $= 0,1$, dont le document 2
@@ -310,7 +314,8 @@ Schéma du génome de $\Phi80\alpha$-vi $r^{GFP}$.
 
 $\Phi80\alpha \frac{lysogénie}{gp18 gp19}$
 
-**r(ebcroams bdien5a0is0onnth)o+momlougtuateion vir**
+**recombinaison homologue**
+**(bras de 500 nt) + mutation vir**
 **cI inactivé (vir)**
 $\Phi80\alpha$-vi $r^{GFP} R^{BS-gfp}$
 **gp18 gp19**
@@ -355,7 +360,8 @@ système de réparation efficace.
 
 Cas9
 
-**ARN guide coupure**
+**coupure**
+**ARN guide**
 $5^{\prime}$
 $\prime$ **protospacer (20 nt) PAM**
 **3**
@@ -730,7 +736,9 @@ un Poxvirus, et jusqu'à 700 nm pour le Mimivirus, plus gros qu'une petite bact�
 cependant en deçà du pouvoir de résolution du microscope optique, d'où le recours obligatoire à la
 microscopie électronique pour les observer directement.
 
-**ic(oAsadéédnroivqiuruesn)u hél(icToMïdVal) nu enveloppé**
+**icosaédrique nu hélicoïdal nu**
+**enveloppé**
+**(Adénovirus) (TMV)**
 **(SARS-CoV-2)**
 
 **(phcoamgep** $\Phi$ **le** $8$ **x** $0$ **e** $\alpha$**)**
@@ -805,7 +813,9 @@ Déroulement. (i) Extraction des acides nucléiques de l'échantillon (prélève
 bactérien, eau usée). (ii) **Transcription inverse** de l'ARN viral en ADN complémentaire par une
 transcriptase inverse — étape omise si le virus est à ADN, on parle alors simplement de qPCR.
 (iii) **Amplification** : 40 cycles de dénaturation (95 $\circ$ C), hybridation des amorces et de la sonde
-(dc6reo0lîa $t^{\circ}$ Cdpo)o,nlycémlpoénrrogapasoteirohtniyodnprnaoerllyllesaemTleaanqtsoapnuodlenyom:mlé'ébrmareseetd.t'eÀaumrcphelasictqousnéespéafloroérnmdgéeast.li'oenx,tiln'actcetuivriteét 5 $é^{\prime}$ **m** $\rightarrow$ **et** 3$.^{\prime}$ Leaxoflnuuocrleésacseiqnucee
+(60 $\circ$ C), élongation par la Taq polymérase. À chaque élongation, l'activité $5^{\prime} \rightarrow3^{\prime}$ exonucléasique
+de la polymérase hydrolyse la sonde : l'émetteur est séparé de l'extincteur et **émet**. La fluorescence
+croît donc proportionnellement au nombre d'amplicons formés.
 
 Quantification. On définit le $C_{t}$ (cycle threshold), numéro du cycle auquel la fluorescence franchit
 un seuil fixé au-dessus du bruit de fond. En régime d'amplification exponentielle, la quantité après
@@ -885,7 +895,8 @@ Caractéristiques ioniques. Ces trois résidus appartiennent à la famille des a
 **Lysine (K9, K13) Lys** $\epsilon$**-ammonium** $-NH_{3}^{+} \approx 10,5 +1 \approx 9,7$
 **Arginine (R83) Arg guanidinium** $\approx 12,5 +1 \approx 10,8$
 
-JduonstnifiecpaotiuornlaqulyasnitnietaàtivpeH. L7,a4 r:elation de Henderson-Hasselbalch, $pH = pK_{a} + log_{10}\bigl([A^{-}]/[AH]\bigr)$,
+Justification quantitative. La relation de Henderson-Hasselbalch, $pH = pK_{a} + log_{10}\bigl([A^{-}]/[AH]\bigr)$,
+donne pour la lysine à pH 7,4 :
 
 $+ 3$
 $log_{10} \frac{[NH_{2}]}{[NH^{+}]} = 7,4 - 10,5 = -3,1 =\Rightarrow \frac{[NH_{3} ]}{[NH_{2}]} \approx 1,3 \times 10 ,$
@@ -950,7 +961,8 @@ Le corollaire important est que ces interactions portent sur le **squelette** et
 écrante les charges et dissocie le complexe — propriété que l'on exploitera précisément pour éluer
 l'ARN de la colonne d'affinité (Q15).
 
-ARN polyanionique s(aplhinossp+haltiaeissodnésprHo,tonnoéns)sp $\leftarrow$ é $\rightarrow$ cifipquocehsedebasséiqquueen(cKe.9, K13, R83) : ponts
+ARN polyanionique (phosphates déprotonés) $\leftarrow\rightarrow$ poche basique (K9, K13, R83) : ponts
+salins + liaisons H, non spécifiques de séquence.
 
 $\square$
 **Commentaire du correcteur.** Le raisonnement attendu est symétrique : charge de l'ARN et
@@ -974,13 +986,17 @@ des ARN liés » de l'énoncé.
 Ici, l'objet purifié n'est pas la protéine mais son partenaire : le ligand immobilisé est la **cyclase**
 **Ssc-CdnE03**, et l'on recherche les **ARN** capables de s'y fixer.
 
-**m+actyrciclaes(eaggraerffoséee) eAxRtrNaiatffid'nAsR+NAtRotNalnon affinstampon d'élution**
-**(imNiadCalzo1leM) ou**
+**matrice (agarose) extrait d'ARN total**
+**+ cyclase greffée ARN affins + ARN non affinstampon d'élution**
+**(NaCl 1 M ou**
+**imidazole)**
 
-**1. Équilibration 2. Dépôt 3. Lavage 4. Élution 5. Éluat**
+**2. Dépôt 3. Lavage**
+**1. Équilibration 4. Élution 5. Éluat**
 
 **éliminés**
-$\rightarrow$ **éAleRcNtroapffihonrsèpseur(idfioécs. 7)**
+**ARN affins purifiés**
+$\rightarrow$ **électrophorèse (doc. 7)**
 
 Figure 8 — Les cinq étapes de la chromatographie d'affinité appliquée à la capture des ARN liant la cyclase Ssc-
 CdnE03.
@@ -1010,8 +1026,8 @@ l'énoncé.
 5. **Récupération de l'éluat et analyse.** Les fractions d'élution sont collectées, éventuellement
 déprotéinisées et concentrées, puis déposées sur gel d'agarose — c'est exactement le contenu du
 document 7.
-Équilibration $\rightarrow$ dépôt $\rightarrow$ lavage $\rightarrow$ **éluti** c **o** y **n** cl **(** a **f** s **o** e **r**. **ce ionique)** $\rightarrow$ éluat = ARN liés à la
-
+Équilibration $\rightarrow$ dépôt $\rightarrow$ lavage $\rightarrow$ **élution (force ionique)** $\rightarrow$ éluat = ARN liés à la
+cyclase.
 $\square$
 **Commentaire du correcteur.** L'énoncé impose un schéma : une réponse en prose, même exhaustive, est amputée. Le schéma doit être légendé (colonne, matrice, ligand, tampons, fractions) et
 **explicité** (une phrase par étape). Le piège de fond est l'inversion du couple ligand/analyte : dans
@@ -1306,8 +1322,8 @@ compte dans l'interprétation cinétique du document 10.
 — Le chromophore mature existe enfin sous deux formes en équilibre acido-basique, **phénol** (neutre)
 et **phénolate** (anionique), visibles toutes deux sur le document 8b — ce qui expliquera les deux
 maxima d'excitation observés en Q22.
-(1) Cyclisation $(N de Gly$ p $6$ a $7$ r $\rightarrow$ O $C($ a $=$ ve $O$ c p $d$ r $e$ o $S$ d $e$ u $r$ c $6$ t $5$ io$)$ n $\rightarrow$ d(e2)Hd $O$ ésh$)$ y$.$ dratation $\rightarrow$ (3) oxydation
-$2 2 2$
+(1) Cyclisation $(N de Gly67 \rightarrow C = O de Ser65) \rightarrow$ (2) déshydratation $\rightarrow$ (3) oxydation
+par $O_{2} ($ avec production de $H_{2}O_{2}).$
 $\square$
 **Commentaire du correcteur.** L'énoncé demande « le type de modifications » : il faut donc nommer les réactions (cyclisation, déshydratation, oxydation) et pas seulement paraphraser le schéma. La
 modification la plus souvent oubliée est la déshydratation, coincée entre deux étapes plus spectaculaires. Le point qui distingue est d'expliquer pourquoi ces réactions créent la fluorescence, c'est-à-dire
@@ -1360,7 +1376,8 @@ $E = \frac{1240}{395} = 3,14$ eV$, E^{\prime} = \frac{1240}{508} = 2,44$ eV$, E 
 soit environ 22 % de l'énergie du photon incident dissipée sous forme non radiative — le reste étant
 réémis, d'où le rendement quantique élevé de la GFP.
 
-**Stokes = 113 nm relaxation**
+**Stokes = 113 nm**
+**relaxation**
 **eé** $1 S_{1}$
 **sil**
 **am Excitation m**
@@ -1503,7 +1520,8 @@ survie de la population, et non le devenir d'une cellule infectée. Une protecti
 avec la mort des quelques pour cent de cellules effectivement infectées — nuance essentielle pour la
 question suivante.
 
-Cyclase seule : survie $1$ C $00$ A $\rightarrow$ P15 $5$ e $\%$ steinnd1i2sphe.nOsapbélreoàn lcaomprpolteetct:isounr.vie $\geq 92 \%.$ L'effecteur
+Cyclase seule : survie $100 \rightarrow 5 \%$ en 12 h. Opéron complet : survie $\geq 92 \%.$ L'effecteur
+CAP15 est indispensable à la protection.
 
 $\square$
 **Commentaire du correcteur.** « Discuter » impose de chiffrer : relever au moins trois couples
@@ -1615,7 +1633,9 @@ sélectionné au niveau du clone ou de la population et non de l'individu.
 **phage**
 **ARN viral**
 
-**cyclase ncyucclliéqouteidses**
+**nucléotides**
+**cyclase**
+**cycliques**
 
 **CAP15 cellule infectée**
 
@@ -1628,8 +1648,9 @@ dépourvue de CAP15 : pas d'IP, lyse à 12 h.
 doit suffire à perméabiliser les cellules.
 — Le titre en phages produit par la souche Ssc-CBASS doit être effondré par rapport à celui de la
 souche Ssc-CdnE03 — mesurable en PFU par la technique des spots (Q3–Q4).
-cycliques $\rightarrow$ CCBAAPS1S5 $\rightarrow$ =pienrfmecétaiobniliasvaotliriobtnééerma:teAimoRnbNrvairnvaailriear.el $\rightarrow\rightarrow$ cmyoclratsde $\rightarrow$ e lnauccelélloutliedeinsfectée sans
-
+CBASS = infection avortée : ARN viral $\rightarrow$ cyclase $\rightarrow$ nucléotides
+cycliques $\rightarrow$ CAP15 $\rightarrow$ perméabilisation membranaire $\rightarrow$ mort de la cellule infectée sans
+libération virale.
 $\square$
 **Commentaire du correcteur.** Le mot attendu, explicitement ou en substance, est **infection**
 **avortée** (ou suicide cellulaire altruiste). Une copie qui décrit la cascade sans énoncer ce principe
@@ -1718,11 +1739,13 @@ Production d'un **ARN viral** spécifique
 Fixation de l'ARN sur la poche basique **Module de détection**
 (K9, K13, R83) de la **cyclase Ssc-CdnE03** (senseur du non-soi)
 
-$\rightarrow$ Ascytnivtahtèisoendaello **n** s **u** t **c** ér **lé** iq **o** u **t** e **id** d **e** e **s** la **cy** c **c** y **l** c **i** l **q** a **u** se **es**
-
+Activation allostérique de la cyclase
+$\rightarrow$ synthèse de **nucléotides cycliques**
 **inhibition**
-Liaison des nucléotides cycliques **Module d'exécution**
-à l'effecteur **CAP15** $\rightarrow$ activation (effecteur)
+**Module d'exécution**
+Liaison des nucléotides cycliques
+(effecteur)
+à l'effecteur **CAP15** $\rightarrow$ activation
 
 Oligomérisation de CAP15 et perte d'intégrité
 de la **membrane plasmique** bactérienne
@@ -1733,11 +1756,13 @@ de la force proton-motrice; arrêt du métabolisme
 **Arrêt de la multiplication virale Issue**
 et mort de la cellule infectée, sans lyse (infection avortée)
 
-$\rightarrow$ **protection** A **d** u **e** cu **l** n **a** v **p** i **o** ri **p** on **ul** l **a** ib **ti** é **o** ré **n bactérienne**
+Aucun virion libéré
+$\rightarrow$ **protection de la population bactérienne**
 
 Figure 14 — Logigramme de la cascade moléculaire du système CBASS.
-**nucblaécottéidrieospchyacgleiq** $\rightarrow$ **ueisn** $\rightarrow$ **fecmCtiuAolntPip** $\rightarrow$ **1l5i** A **c** $\rightarrow$ R **at** N **mio** v **ne** i **m** r **v** a **b** l **i** $\rightarrow$ **rraalcneyecplalsaesmSisqcu-Ced** $\rightarrow$ **n** a **E** r **0** rê **3** t $\rightarrow$ de la
-
+**bactériophage** $\rightarrow$ **infection** $\rightarrow$ ARN viral $\rightarrow$ **cyclase Ssc-CdnE03** $\rightarrow$
+**nucléotides cycliques** $\rightarrow$ **CAP15** $\rightarrow$ **membrane plasmique** $\rightarrow$ arrêt de la
+**multiplication virale**
 $\square$
 **Commentaire du correcteur.** L'énoncé fournit la liste des sept termes obligatoires : il faut les
 employer tous et, pour se prémunir d'un oubli, les souligner ou les mettre en évidence dans le schéma
@@ -1773,7 +1798,8 @@ Second messager **Oligonucléotides cycliques** $2^{\prime}3^{\prime}$**-cGAMP**
 
 Exécution **CAP15**, perméabilise la mem- **BAX/BAK** perméabilisent la
 brane plasmique membrane mitochondriale externe
-(pmMaesmOesMb;rPa **g** n)e **a** $\rightarrow$ **s** p **d** la **e** cs **r** my **m** tio **i** q **n** cuh **e** er **s** o(mppyeeror $c$ fpotr $\rightarrow$ oesnet)calsa-
+(MOMP) $\rightarrow$ cytochrome $c \rightarrow$ caspases; gasdermines perforent la
+membrane plasmique (pyroptose)
 
 3. Une parenté évolutive, et non une simple ressemblance. Le parallèle est plus fort qu'une analogie : il s'agit d'une homologie. Les cyclases bactériennes du type Ssc-CdnE03 appartiennent à la
 famille des **CD-NTases**, dont la cGAS humaine est un membre — même repliement, même chimie, même produit (un dinucléotide cyclique). Des domaines STING et des domaines TIR ont été
@@ -1795,8 +1821,8 @@ dont aucun équivalent n'apparaît dans le CBASS étudié.
 **clone**, ce qui pose la question évolutive de la sélection de parentèle, absente du cas métazoaire.
 — Enfin, l'apoptose intervient dans le **développement** (morphogenèse, sculpture des tissus, sélection des lymphocytes), fonction sans équivalent bactérien.
 Même logique de suicide altruiste face à l'infection, et même architecture
-senseur $\rightarrow$ nucléotidesetcly'hcléirqiutiee $\rightarrow$ r éevffoelcutteiuf rdepsersmysétaèbmileissaCntB:AlSeScobuapctleércieGnAs.S–STING humain
-
+senseur $\rightarrow$ nucléotide cyclique $\rightarrow$ effecteur perméabilisant : le couple cGAS–STING humain
+est l'héritier évolutif des systèmes CBASS bactériens.
 $\square$
 
 **Commentaire du correcteur.** Question d'ouverture, donc généreusement notée si le parallèle est

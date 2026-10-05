@@ -169,7 +169,9 @@ La fonction est polymorphe (types `'a` quelconques dotés de `=` et `<`), donc s
 comme aux $d$-uplets. $\square$
 
 **Rédaction (b) — complexité.** À chaque appel récursif, on retire au moins une tête (les deux
-dcdhaaanncssullneesecfflaoesncgdtuu'éaegunartlsiutdén,ensuodnmeeubsxreeulilbseotesrsinn.éodne).coLme pnaormaibsroenstoetnal $O$ d $($' $1$ a$)$ p.pLealsceosmt pdloenxcitémeasjtor $O$ é $(\vert$ p $a$ a $\vert$ r $+\vert\vert ab\vert\vert)+$, l $\vert$ i $b$ n $\vert$ é $+$ air $\square1$ e,
+dans le cas d'égalité, une seule sinon). Le nombre total d'appels est donc majoré par $\vert a\vert + \vert b\vert + 1$,
+chacun effectuant un nombre borné de comparaisons en $O(1)$. La complexité est $O(\vert a\vert+\vert b\vert)$, linéaire
+dans les longueurs des deux listes. $\square$
 
 **Commentaire du correcteur.** Piège : ne pas repartir d'une recherche de chaque élément de
 $a$ dans $b$ (ce serait quadratique) ; c'est l'hypothèse « listes triées » qui autorise la fusion linéaire.
@@ -235,8 +237,8 @@ croissants, pour tout couple $i < j$ on a $t_{j} - t_{i} > 0$ : la seule contrai
 À l'arrivée de $t = t_{j}$, la boucle `while` défile exactement les temps $t_{i}$ tels que $t_{j} - t_{i} > \Delta$ ; il reste
 dans la file les temps $t_{i} < t_{j}$ avec $0 < t_{j} - t_{i} \leq \Delta$, c'est-à-dire exactement les partenaires légitimes
 de $t_{j}$. On ajoute donc `Queue.length q` triplets, puis on insère $t_{j}$. En sommant sur $j$, on obtient
-l $[$ e $(1$ n$,1$ o$)$ m$;.$ b$.$ r$.$ e$;$ t $($ o $5$ t$,$ a $5$ l$)]$ d, e $\Delta$ tr $=$ ip $1$ le $0$ tsdo $\vert Sn_{\Delta}$ ne $(M0 +)\vert$. $1$ O $+$ n $2$ v $+$ ér $3$ ifi $+$ e $4$ su $=$ r $1$ le $0$ s. exemples : $[(1,1);(5,5)]$, $\Delta = 3$ donne $0$ ;
-
+le nombre total de triplets $\vert S_{\Delta}(M)\vert$. On vérifie sur les exemples : $[(1,1);(5,5)]$, $\Delta = 3$ donne $0$ ;
+$[(1,1);...;(5,5)]$, $\Delta = 10$ donne $0 + 1 + 2 + 3 + 4 = 10$.
 Complexité. Chaque temps est enfilé une fois et défilé au plus une fois ; toutes les opérations de
 file sont en $O(1)$. Le coût est donc $O(n)$ (un seul parcours, amortissement des défilements), $n$ étant
 la longueur de `sp`. $\square$
@@ -254,7 +256,8 @@ $\prime(A)$
 concentré sur la valeur $1$) : les triplets communs apparaissent avec un décalage temporel constant, ce
 qui est la signature d'un véritable alignement (l'extrait $M$ est $A$ décalée dans le temps). Pour
 $B$, les écarts sont dispersés ( $3,8,12$) : aucun décalage global ne fait coïncider les triplets, les
-cporrérseesnpteonudnaenccoeshésroenntcefotretmuiptoerse.lleB.ien que $\vert S_{\Delta}(M) \cap S_{\Delta}(A)\vert = \vert S_{\Delta}(M) \cap S_{\Delta}(B)\vert = 3$, seule $\square A$
+correspondances sont fortuites. Bien que $\vert S_{\Delta}(M) \cap S_{\Delta}(A)\vert = \vert S_{\Delta}(M) \cap S_{\Delta}(B)\vert = 3$, seule $A$
+présente une cohérence temporelle. $\square$
 
 nb nb
 
@@ -298,8 +301,9 @@ ensemble (ici, chaque signature $S_{\Delta}$ de musique) par sa signature MinHas
 
 $\bigl(minHash(h_{1})(S),...,minHash(h_{r})(S)\bigr) \in [N]^{r},$
 
-cpdoreoorbtdaaoiblnlienliétfiéesxeqiud $r$ eenitdnieqduuéxepsenseidgnantnraetteudrdeeuesx $\vert$ c $S$ os $\vert$ iïgnn(cgaidatieunnretms véMamuiontiHr $J$ ea) $($ s. $A$ h$,$ eD $B$ s't$)$ apu;rnèspeas(rtaim)i,nadptéeopuurernsdcahannasqceub,eialicasoodfrerdaoc $J$ nt $($ in $A$ oén$,$ e $B$ dl$)$ ae,
-
+de taille fixe $r$ indépendante de $\vert S\vert$ (gain mémoire). D'après (a), pour chaque coordonnée la
+probabilité que deux signatures coïncident vaut $J(A,B)$ ; par indépendance, la fraction de
+coordonnées identiques entre deux signatures MinHash est un estimateur sans biais de $J(A,B)$,
 d'autant plus précis que $r$ est grand (loi des grands nombres). Méthode : calculer la signature
 MinHash de l'extrait, la comparer aux signatures (pré-calculées) des musiques de la base, estimer $J$
 par la fraction d'accords, et renvoyer les musiques de plus grande similarité estimée. $\square$
@@ -727,7 +731,8 @@ utiliser `+.` (flottants). L'énoncé encourage explicitement le découpage en p
 **Stratégie.** On dénombre les entrées du dictionnaire et le coût unitaire, puis on raisonne sur le
 nombre de codes possibles et sur le coût des requêtes une fois le pré-calcul disponible.
 **Rédaction (a).** Le dictionnaire contient une entrée par triplet $(\ell,a,b) \in \{1,...,m\} \times [k] \times [k]$,
-dsoimite $m$ ns $k$ i $o^{2}$ ne $d$ n$/$ t $m$ ré,esc.alcCuhléaqeune $Od(_{\ell}d(/am,b\right)$. eCstoûutntoctaarlré: de distance euclidienne entre deux centroïdes de
+soit $mk^{2}$ entrées. Chaque $d_{\ell}(a,b\right)$ est un carré de distance euclidienne entre deux centroïdes de
+dimension $d/m$, calculé en $O(d/m$ . Coût total :
 
 $m \cdot k^{2} \cdot \frac{d}{m} = O\bigl(k^{2} d\bigr). \square$
 
@@ -738,13 +743,15 @@ $k^{2m}$
 
 valeurs distinctes. $\square$
 
-dreiccht **R** ieor **é** nc **d** nha **a** ei **c** rd **t** eu **i**, **o** cm **n** ailnc **(** ui **c** ml**)** eu**.** rm $D$ L$,_{i}^{\prime}$ e $l_{j}$ aspccoooumdrepsulen $cx^{\ell}$ i $j($ t $p$ é $fi^{i}$ x$)$ esétéctaonûttest $m$ ocakdésditeitonless( $Od^{\ell}\left(ma,)b$)$)$. eSnur $O$ le $($ s $1)n$ pcaarndciodnastuslt $j$ a,tipolnusdlua
+**Rédaction (c).** Les codes $c_{\ell}(p_{i})$ étant stockés et les $d_{\ell}\left(a,b)$ en $O(1)$ par consultation du
+dictionnaire, calculer $D_{ij}^{\prime}$ pour un $j$ fixé coûte $m$ additions ( $O m)$). Sur les $n$ candidats $j$, plus la
+recherche du minimum, la complexité est
 
 $O(n \cdot m). \square$
 
 **Rédaction (d).** Pour un vecteur nouveau $p \in \mathbb{R}^{d}$, on calcule d'abord son code $q(p) =$
-$(dc/_{1}m(p$,$)$ s$,$ o$.$ i$.$ t$.,kc_{m}\cdot \left(dp/)m)$ :$)$ doapnérsacthioanqsu,eetpa $m$ qupeatq $\ell$ u,eotns,cdh'eorùch $m$ e $\cdot$ le $k$ p $\cdot$ l $($ u $d$ s$/$ p $m$ r$)$ oc $=$ he $O$ d $($ e $k$ s $dk)$.cPenutirsooïdnescoemnpdairmee $p$ nsaiuonx
-
+$(c_{1}(p),...,c_{m}\left(p))$ : dans chaque paquet $\ell$, on cherche le plus proche des $k$ centroïdes en dimension
+$d/m$, soit $k \cdot d/m)$ opérations, et $m$ paquets, d'où $m \cdot k \cdot (d/m) = O(k d)$. Puis on compare $p$ aux
 $n$ vecteurs de `db` comme en (c), en $O(nm)$. Total :
 
 $O\bigl(k d + nm\bigr). \square$

@@ -139,11 +139,12 @@ La fourchette autorisée est [90; 110] : 102 laisse une marge de sécurité des 
 bon réglage quand un doute subsiste sur une élision.
 
 **Correspondance ligne à ligne** (contrôle de fidélité, à faire au brouillon) : « quantifie légitimement,
-s $\leftarrow$ anls.6d-é9t;en«ircotnotuetme cpolantneauirsss,annocne »se $\leftarrow$ ulelm.1e-n4t;c«ovnasolemurmsaimtemuresn»su $\leftarrow$ rabl.l1e1s-»13 $\leftarrow$; «l.l6e;t«oulat dveispiounisrléavpèalertlaiev»ie $\leftarrow$ »
-
-l».1 $\leftarrow$ 4-1l.52;0«-2o2b;j«ecstaivveoi»r $\leftarrow$ prelm.1i7e-r1»8; $\leftarrow$ « pl.r2é4s-o2m5p;t«ueduesdea/nsaertbidterheo»rs $\leftarrow$ »l $\leftarrow$.18l-.1295;-2«6m; «atcéuriraiolissimtéee/tccoonnsvcoieitnicsee
-
-»» $\leftarrow\leftarrow$ ll..5229--5350;; «« cjeomremcoenunnaeisslaanisgulees »fle $\leftarrow$ ursl.s5a5n-s57le.s apprendre » $\leftarrow$ l.39-44; « connaître/reconnaître
+sans détenir toute connaissance » $\leftarrow$ l.1-4; « valeurs immensurables » $\leftarrow$ l.6; « la vision révèle la vie »
+$\leftarrow$ l.6-9; « contemplateurs, non seulement consommateurs » $\leftarrow$ l.11-13; « le tout depuis la partie » $\leftarrow$
+l.14-15; « objective » $\leftarrow$ l.17-18; « présomptueuse/ arbitre » $\leftarrow$ l.18-19; « matérialisme/conscience
+» $\leftarrow$ l.20-22; « savoir premier » $\leftarrow$ l.24-25; « dedans et dehors » $\leftarrow$ l.25-26; « curiosité et convoitise
+» $\leftarrow$ l.29-30; « je reconnaissais les fleurs sans les apprendre » $\leftarrow$ l.39-44; « connaître/reconnaître
+» $\leftarrow$ l.52-55; « comme une langue » $\leftarrow$ l.55-57.
 
 **Commentaire du correcteur**
 
@@ -201,10 +202,12 @@ La reconnaissance précède et L'immédiat est le lieu propre de Le savoir bien 
 fonde le savoir. l'erreur; la réalité s'apprend. au voir.
 • Verne : Conseil classe sans • Verne : le « monstre » de 1866 • Raine elle-même : le nom (grovoir; l'émerveillement d'Aron- — une reconnaissance immédiate, seillier) vient après la vision et ne
 nax devant le panneau du salon unanime et fausse. la détruit pas.
-précède la nomenclature. • Canguilhem : le monstre de • Verne : Aronnax voit plus que
+• Canguilhem : le monstre de • Verne : Aronnax voit plus que
+précède la nomenclature.
 • Haushofer : l'évidence de Lynx, l'imagination dissous par la téra- Ned Land; Nemo, savoir devenu
 de la vallée, du pré; le savoir tologie; l'expérimentation comme possession, voit moins.
-d'avant le mur ne sert à rien. détour obligé. • Canguilhem, Haushofer : la
+• Canguilhem, Haushofer : la
+d'avant le mur ne sert à rien. détour obligé.
 • Canguilhem : « la pensée du • Haushofer : faucher, planter, connaissance revient à la vie;
 vivant doit tenir du vivant l'idée traire — tout s'acquiert, et les l'attention instruite (la corneille
 du vivant ». erreurs se paient. blanche).

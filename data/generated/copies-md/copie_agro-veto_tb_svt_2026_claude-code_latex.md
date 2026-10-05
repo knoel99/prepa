@@ -64,12 +64,17 @@ la figure ci-dessous reproduit la légende portée sur l'annexe A1.
 écorce (rhytidome
 + périderme suberifié)
 liber = phloème II
-cerne annuel zone génératrice libéro-ligneuse
-(limite de cerne) (cambium)
+cerne annuel
+zone génératrice libéro-ligneuse
+(limite de cerne)
+(cambium)
 BOIS = xylème II
-rayon ligneux (aubier, clair, fonctionnel)
-(parenchyme radial) BOIS de cœur = duramen
-moelle (sombre, non conducteur)
+(aubier, clair, fonctionnel)
+rayon ligneux
+(parenchyme radial)
+BOIS de cœur = duramen
+(sombre, non conducteur)
+moelle
 
 A — coupe entière (échelle : 1 cm)
 
@@ -222,7 +227,8 @@ membrane pectocellulosique (torus et margo). Chaque passage ajoute une résistan
 et la longueur d'un « segment libre » se compte en millimètres. La vitesse chute à 1 à 2 m/h.
 Ordre de grandeur. Pour le seul effet du diamètre, à gradient et longueur identiques,
 
-$\frac{Q_{chêne}}{Q_{pin}} = \bigl(\frac{200}{25}\bigr)^{4} = 8^{4} \approx 4 \times 10^{3},$
+$\bigl( \bigr)^{4} 4 3$
+$\frac{Q_{chêne}}{Q_{pin}} = \frac{200}{25} = 8 \approx 4 \times 10 ,$
 
 soit un rapport de vitesses $(200/25)^{2} = 64$, du bon ordre de grandeur pour expliquer le facteur 10
 à 30 observé — le reste de l'écart tenant à la résistance des ponctuations et au fait que la sève ne
@@ -723,15 +729,20 @@ doc. 9. Le stress hydrique active donc la voie du JA et éteint la voie des CK.
 Voie de l'acide jasmonique
 LOX2 $\times38$ (doc. 9.A)
 
-Sécheresse Perception du déficit Différenciation des cellules
-$\Psi$ sol : $-$ (P $0$ E$,2$ G $5$, $\rightarrow$ doc$-$. $0$ 7$,$) $7$ MPa hydrique par la jeune racine (+d2e5 x%y,lèdmoce. p7.rCimeati8re.B)
+Sécheresse Différenciation des cellules
+Perception du déficit
+$\Psi$ sol : $-0,25 \rightarrow -0,7$ MPa de xylème primaire
+hydrique par la jeune racine
+(PEG, doc. 7) (+25 %, doc. 7.C et 8.B)
 
 Voie des cytokinines
 ARR15 $\div2,7$ (doc. 9.B)
-Conductance hydrau-
-$-$ L $\rightarrow$ es v:aalecutirvsateinotnre p$-$ ar $\vert$ e:ntinhhèsibesitrioennvoient au liq $\Rightarrow$ ue aracccilnimaiarteaaticocnrue
-
-document qui établit la relation. à la sécheresse
+Conductance hydraulique racinaire accrue
+$-\rightarrow$ : activation $-\vert$ : inhibition
+$\Rightarrow$ acclimatation
+Les valeurs entre parenthèses renvoient au
+à la sécheresse
+document qui établit la relation.
 
 Lecture du schéma. La sécheresse, perçue par la racine, bascule l'équilibre hormonal : elle active
 la synthèse et/ou la signalisation de l'acide jasmonique et réprime celle des cytokinines. Ces deux
@@ -839,8 +850,8 @@ cupule devient la bogue.
 **Question 19**
 
 **Stratégie.** Il faut appliquer la définition du fruit et retrouver, sur les images, la correspondance
-1o0rg.Baneetfl1o0r.aDl. $\rightarrow$ organe fructifère. La justification passe par la continuité de la fleur au fruit entre
-
+organe floral $\rightarrow$ organe fructifère. La justification passe par la continuité de la fleur au fruit entre
+10.B et 10.D.
 **Rédaction.** Définition. Un fruit est l'organe issu de la transformation de l' **ovaire** (et parfois de
 pièces annexes) après fécondation; sa paroi, le péricarpe, dérive de la paroi ovarienne, et il contient
 une ou plusieurs graines issues des ovules fécondés.
@@ -1020,14 +1031,15 @@ dure, est un rendosol ou un calcosol.
 **Sur socle cristallin Sur roche carbonatée**
 
 litière et humus acide litière et mull calcique
-horizon d'altération horizon peu épais, $2_{+}$
-complexe **désaturé** : $H^{+}$, $Al^{3+}$ complexe **saturé** en $Ca$
+horizon peu épais,
+horizon d'altération $2_{+}$
+$+ 3_{+}$ complexe **saturé** en $Ca$
+complexe **désaturé** : $H$ , $Al$
 
-granite, gneiss calcaire ( $CaCO^{3}$)
-
+calcaire ( $CaCO3$)
+granite, gneiss
 hydrolyse des silicates dissolution du ca $r_{-}$ bonate
-tio $+$ nsle $C$ s $a$ s $i^{2}v^{+}$ a,ge $M$ d $ge^{2}s^{+}$ c,a $K$- $+ \rightarrow$ ple $C$ xe $a^{2}s^{+}$ atu $+$ ré $2$, $H$ eff $C$ e $Ot^{3}$ ta:mcpoomn-
-
+$+$ lessivage des ca- $\rightarrow Ca^{2+} + 2HCO_{3}$ : comtions $Ca^{2+}$, $Mg^{2+}$, $K^{+}$ plexe saturé, effet tampon
 **pH 4,5 à 5,5 : sol acide pH 7 à 8,5 : sol basique**
 alocrisol, brunisol dystrique, podzosol rendosol, calcosol
 
@@ -1176,8 +1188,8 @@ un mécanisme, donc de mobiliser la nutrition des champignons — digestion extr
 absorption — et d'articuler ce mécanisme avec la structure observée au document 15.
 **Rédaction (a).** Les parois des éléments conducteurs du bois sont constituées principalement
 de :
-— lqaui **ce** fo **l** r **lu** m **l** e **o** n **s** t **e**,lepsoqlyumeleètrteelrinéséiasitraendteàglalutcroascetiloiénedne $\beta$ la(1p $\rightarrow$ ar4o)i,;assemblé en microfibrilles cristallines
-
+— la **cellulose**, polymère linéaire de glucose lié en $\beta$ (1 $\rightarrow$ 4), assemblé en microfibrilles cristallines
+qui forment le squelette résistant à la traction de la paroi;
 — la **lignine**, polymère phénolique tridimensionnel, hydrophobe, qui imprègne la paroi secondaire,
 la rend rigide, imperméable et très résistante à la dégradation biologique.
 (S'y ajoutent, en proportions moindres, les hémicelluloses et les pectines, et chez le châtaignier des
@@ -1191,8 +1203,8 @@ lignine sont des polymères insolubles et de très grande taille, il pratique un
 cellulases (endoglucanases, exoglucanases telles que la cellobiohydrolase CBH-1 du document
 16, $\beta$-glucosidases) et des enzymes ligninolytiques oxydatives (laccases, peroxydases), ainsi que
 la tannase des documents 17 et 18, qui hydrolyse les tannins de défense de l'hôte;
-(2) cgelusceonsez,yemtedséphyodlyrmoléyrsiesnenttinla sliigtuninleesetlialeissotnasnn $\beta$ i(n1s $\rightarrow$; 4) de la cellulose, libérant cellobiose puis
-
+(2) ces enzymes hydrolysent in situ les liaisons $\beta$ (1 $\rightarrow$ 4) de la cellulose, libérant cellobiose puis
+glucose, et dépolymérisent la lignine et les tannins;
 (3) les produits solubles diffusent et sont absorbés par les hyphes, où ils alimentent le métabolisme
 du champignon;
 (4) la paroi, privée de son squelette cellulosique et de son imprégnation lignifiée, s'amincit, se délite
@@ -1206,8 +1218,10 @@ cellulose
 + lignine
 + tannins
 absorption du glucose
-structure in- et du cellobiose perte de cohésion,
-tacte (doc. 15.A) effondrement
+et du cellobiose
+perte de cohésion,
+structure ineffondrement
+tacte (doc. 15.A)
 des lumières
 
 digestion extracellulaire par exoenzymes (cellulases, ligninases) puis absorption des oses
@@ -1397,7 +1411,8 @@ $E + S \leftrightharpoons ES \rightarrow E + P$ et $E + I \leftrightharpoons EI 
 Substrat et inhibiteur entrent en compétition pour un même site : l'enzyme ne peut fixer que l'un
 ou l'autre. Il en résulte :
 
-— une diminution de l'affinité apparente : à concentration faible en substrat, une fraction des enzymes est immobilis $é_{a}e_{pp}$ sous for $\bigl($ me $EI$, $\bigr)$ il faut donc davantage de substrat pour atteindre la
+— une diminution de l'affinité apparente : à concentration faible en substrat, une fraction des enzymes est immobilisée sous forme $EI$, il faut donc davantage de substrat pour atteindre la
+$a_{pp} \bigl( \bigr)$
 demi-vitesse. D'où $Km = K_{m} 1 + \frac{[I]}{K_{i}}$ ;
 
 — une vitesse maximale inchangée : la compétition est surmontable. À forte concentration en substrat, celui-ci l'emporte statistiquement sur l'inhibiteur, tous les sites actifs sont occupés par $S$,
@@ -1499,7 +1514,8 @@ $\circ$ C ou au-dessus de 50 $\circ$ C, ainsi qu'au-dessous de pH 2,5 ou au-dess
 **ré ré**
 **ti** $0.5$ **ti** $0.5$
 **vit vit**
-**ca gamme de stabilité ca stabilité**
+**c gamme de stabilité c**
+**a a stabilité**
 $00 10 20 30 40 50 60 01 2 3 4 5 6 7 8 9 10$
 
 **température** $(^{\circ}$ **C) pH**
@@ -1573,8 +1589,8 @@ $\bullet$ **1996–2006**
 $\bullet$ **avant 1996**
 
 **progression du front**
-**s(sucdhé** $\rightarrow$ **manodr'dinteenrp6r0étaantsion du**
-
+**sud** $\rightarrow$ **nord en 60 ans**
+**(schéma d'interprétation du**
 **document 19)**
 
 Explications proposées.
@@ -1600,7 +1616,8 @@ châtaignier », « pas de maladie » ou « personne n'a regardé ». De plus, l
 détection : une maille verte n'est pas guérie, elle est simplement contaminée depuis longtemps. Enfin,
 l'intensification récente des réseaux de surveillance peut exagérer le nombre de mailles rouges.
 
-dispersion naturperlolegreetssainotnhsruopdiq $\rightarrow$ uen,ofradvoernisé6e0 paanrs l:e réchauffement
+progression sud $\rightarrow$ nord en 60 ans :
+dispersion naturelle et anthropique, favorisée par le réchauffement
 
 $\square$
 
@@ -1829,27 +1846,40 @@ On construit trois branches — l'arbre, le peuplement, le pathogène — conver
 hausse de $T$, sécheresses plus fréquentes
 et plus intenses
 (scénario
-voie physiologique GIEC, doc. 20) voie biotique
-
-$\Psi^{sol}$ diminue, fermeture des stomates, températures plus
-évapotranspiration photosynthèse réduite, proches de l'optimum
-accrue réserves carbo- du champignon (30 $\circ$ C)
-(effet simulé par nées entamées doc. 18
+GIEC, doc. 20)
+voie physiologique voie biotique
+$\Psi_{sol}$ diminue,
+fermeture des stomates, températures plus
+évapotranspiration
+photosynthèse réduite, proches de l'optimum
+accrue
+réserves carbo- du champignon (30 $\circ$ C)
+(effet simulé par
+nées entamées doc. 18
 le PEG, doc. 7)
 
-turgescence $P$ des cavitation et embolie niche du pathogène
-cellules cambiales réduite des gros vaisseaux étendue vers le nord
-loi de Lockhart (Q8) espèces à zone poreuse : doc. 19 et 20 :
-chêne, châtaignier (Q4) sel'adrébfreendaffmaiobinlis front sud $\rightarrow$ nord
-
-moins de divi- réponse hormo- hôtes affaiblis, défenses
-sions cambiales, nale racinaire : tanniques coûteuses
-parois plus minces JA $\uparrow$, CK $\downarrow$, xylème $\uparrow$ chancre plus frédoc. 4–6 : cel- doc. 7–9 : acclima- quent et plus grave
+cavitation et embolie niche du pathogène
+turgescence $P$ des
+des gros vaisseaux étendue vers le nord
+cellules cambiales réduite
+espèces à zone poreuse : doc. 19 et 20 :
+loi de Lockhart (Q8)
+chêne, châtaignier (Q4) front sud $\rightarrow$ nord
+l'arbre affaibli
+se défend moins
+moins de divi- réponse hormohôtes affaiblis, défenses
+sions cambiales, nale racinaire :
+tanniques coûteuses
+parois plus minces JA $\uparrow$, CK $\downarrow$, xylème $\uparrow$
+chancre plus frédoc. 4–6 : cel- doc. 7–9 : acclimaquent et plus grave
 lules $\div4$ à $\div6$ tation partielle
 
-**Production de Composition des Dépérissements**
-**bois réduite forêts modifiée et mortalité**
-cernes minces, qualité pin sylvestre très sen- châtaignier : séchetechnologique dégradée sible, chêne pubescent resse $+$ chancre
+**Composition des**
+**Production de Dépérissements**
+**forêts modifiée**
+**bois réduite et mortalité**
+pin sylvestre très sencernes minces, qualité châtaignier : séchesible, chêne pubescent
+technologique dégradée resse $+$ chancre
 plus tolérant (doc. 5)
 
 **Conséquences pour la gestion forestière** : choisir les essences et les provenances selon la station (sol acide et frais pour le châtaignier) $\cdot$ mélanger les essences plutôt que planter en monoculture $\cdot$ éclaircir pour réduire la concurrence hydrique $\cdot$ raccourcir les révolutions $\cdot$ migration assistée
@@ -1868,8 +1898,9 @@ bien. Sécheresse et parasitisme se renforcent mutuellement — c'est la spirale
 Ces trois voies aboutissent à trois conséquences forestières — moins de bois produit, une composition spécifique modifiée au profit des essences tolérantes, une mortalité accrue — dont découlent
 directement les décisions de gestion.
 
-réchauffement $\Rightarrow$ moins de croissance $+$ plus de dysfonctionnements $+$ plus de pathogènes
-$\{_{cambium,}\}_{t}\{_{urgescence}\} \{ c_{avitatio}\}_{n}\{_{, réserves} \} \{ n_{iche}\}_{é}\{_{largie} \}$
+réchauffement $\Rightarrow$ m $\{$ oins de $\}$ c $\{$ roissanc $\}$ e $+$ p $\{$ lus de dysfo $\}$ n $\{$ ctionnement $\}$ s $+$ p $\{$ lus de p $\}$ a $\{$ thogène $\}$ s
+cambium, turgescence
+cavitation, réserves niche élargie
 $\Rightarrow$ adapter les essences, les densités et la surveillance
 
 $\square$

@@ -55,8 +55,8 @@ en page de garde) et poursuivre avec la convention de l'annexe C, la seule cohé
 **Rappel du paramétrage**
 
 L'avant-bras $0$ (galiléen), le poignet $1$ et l'ensemble $2 = \{$ main $+$ couteau $\}$ sont trois solides
-flinedxéiofonr-mexatbelnessioanrt $\alpha$ icu $=$ lés $(\vec{x}$ au$,\vec{x}$ m$)$ ê,m $\vec{z}$ e p $=$ oin $\vec{z}$ t ) $O$, e:t $12$ eesstt eenn lliiaaiissoonn ppiivvoott dd''aaxxee $\left(OO,,\vec{z}\vec{y}_{0}\right)$ aavveecc $01$ ((aannggllee ddee
-$0 1 0 1 1$
+indéformables articulés au même point $O$ : $1$ est en liaison pivot d'axe $\left(O,\vec{z}_{0}\right)$ avec $0$ (angle de
+flexion-extension $\alpha = (\vec{x}_{0},\vec{x}_{1})$, $\vec{z}_{0} = \vec{z}_{1}$), et $2$ est en liaison pivot d'axe $O,\vec{y}_{1}$ avec $1$ (angle de
 déviation radio-ulnaire $\beta = (\vec{z}_{1},\vec{z}_{2})$, $\vec{y}_{1} = \vec{y}_{2}$). Les formules de changement de base utilisées partout
 dans cette partie sont :
 
@@ -78,32 +78,32 @@ $\vec{z}_{0} = \vec{z}_{1} \vec{y}_{1} = \vec{y}_{2}$
 **Question 1**
 
 **Stratégie.** Le point $O$ appartient aux deux axes de pivot : c'est donc un point fixe du mouvement
-de $2$ par rapport à $0$. Le moment cinétique en $O$ s'écrit alors simplement $\vec{\sigma}(O,2/0) = \mathbf{I}(O,2)\cdot\Omega\vec (2/0)$,
+de $2$ par rapport à $0$. Le moment cinétique en $O$ s'écrit alors simplement $\vec{\sigma}(O,2/0) = \mathbf{I}(O,2)\cdot\vec{\Omega}(2/0)$,
 sans terme de transport.
 **Rédaction.** La composition des vecteurs rotation donne
 
-$\Omega\vec (2/0) = \Omega\vec (2/1) + \Omega\vec (1/0) = \dot{\beta} \vec{y}_{1} + \alpha\dot \vec{z}_{0}.$
+$\vec{\Omega}(2/0) = \vec{\Omega}(2/1) + \vec{\Omega}(1/0) = \dot{\beta} \vec{y}_{1} + \dot{\alpha}\vec{z}_{0}.$
 
 Comme $\vec{z}_{0} = \vec{z}_{1} = cos\beta \vec{z}_{2} - sin\beta \vec{x}_{2}$ et $\vec{y}_{1} = \vec{y}_{2}$, on projette dans la base $2$ (celle dans laquelle la
 matrice d'inertie est diagonale) :
 
-$\Omega\vec (2/0) = -\alpha\dot sin\beta \vec{x}_{2} + \dot{\beta} \vec{y}_{2} + \alpha\dot cos\beta \vec{z}_{2}.$
+$\vec{\Omega}(2/0) = -\dot{\alpha}sin\beta \vec{x}_{2} + \dot{\beta} \vec{y}_{2} + \dot{\alpha}cos\beta \vec{z}_{2}.$
 
-Puisque $V\vec (O,2/0) = \vec0$ ( $O$ fixe dans $R_{0}$ et appartenant à $2$ au sens cinématique), le théorème du
+Puisque $\vec{V} (O,2/0) = \vec{0}$ ( $O$ fixe dans $R_{0}$ et appartenant à $2$ au sens cinématique), le théorème du
 transport ne fait apparaître aucun terme complémentaire :
 
-$\vec{\sigma}(O,2/0) = \mathbf{I}(O,2)\Omega\vec (2/0) = \left(\left(A00^{2} B00_{2} C00 \right)\right) \left(\left(-\alpha\dot\alpha\dot c\dot{\beta}osisn\beta\beta\right)\right)$
+$\left(A_{2} 0 0 \right) \left(-\dot{\alpha}sin\beta\right)$
+$\vec{\sigma}(O,2/0) = \mathbf{I}(O,2)\vec{\Omega}(2/0) = \left( 0 B_{2} 0 \right) \left( \dot{\beta} \right)$
+$0 0 C2 (_{\vec{x}2\vec{,y}2\vec{,z}2)} \dot{\alpha}cos\beta (_{\vec{x}2\vec{,y}2\vec{,z}2)}$
 
-$2 (\vec{x}2\vec{,y}2\vec{,z}2) (\vec{x}_{2}\vec{,y}_{2}\vec{,z}_{2})$
-
-$\vec{\sigma}(O,2/0) = -A_{2} \alpha\dot sin\beta \vec{x}_{2} + B_{2} \dot{\beta} \vec{y}_{2} + C_{2} \alpha\dot cos\beta \vec{z}_{2}$
+$\vec{\sigma}(O,2/0) = -A_{2} \dot{\alpha}sin\beta \vec{x}_{2} + B_{2} \dot{\beta} \vec{y}_{2} + C_{2} \dot{\alpha}cos\beta \vec{z}_{2}$
 
 $\square$
 
 **Commentaire du correcteur.** Trois pièges se cumulent ici. Premier : croire qu'il faut écrire
-$\vec{\sigma}(O,2/0) = \mathbf{I}(O,2)\Omega\vec (2/0)+m_{2} O\vec G_{2}\wedge V\vec (O,2/0)$ et oublier de justifier que le second terme est nul —
+$\vec{\sigma}(O,2/0) = \mathbf{I}(O,2)\vec{\Omega}(2/0)+m_{2} O\vec{G}_{2}\wedge\vec{V} (O,2/0)$ et oublier de justifier que le second terme est nul —
 la justification (le point $O$ est fixe dans le mouvement $2/0$ car les deux axes de pivot sont concourants
-en $O$) doit être écrite, c'est elle qui est valorisée. Deuxième : appliquer la matrice d'inertie à $\Omega\vec$ exprimé
+en $O$) doit être écrite, c'est elle qui est valorisée. Deuxième : appliquer la matrice d'inertie à $\vec{\Omega}$ exprimé
 dans la base $0$ ou $1$ — la matrice n'est diagonale que dans $(\vec{x}_{2},\vec{y}_{2},\vec{z}_{2})$, il faut projeter $\vec{z}_{0}$ dans la
 base $2$ avant de multiplier. Troisième : se tromper de signe dans $\vec{z}_{1} = cos\beta \vec{z}_{2} - sin\beta \vec{x}_{2}$. Le réflexe
 sûr est de dessiner la figure de changement de base ci-dessus et de lire les projections dessus plutôt
@@ -111,76 +111,82 @@ que de réciter une formule.
 
 **Question 2**
 
-**Stratégie.** $O$ étant fixe dans $R_{0}$, $\vec\delta(O,2/0) = \Bigl[\frac{d\vec\sigma(O,2/0)}{dt}\Bigr]_{R0}$. On dérive dans la base $2$ (base
+$\Bigl[ \Bigr]$
+**Stratégie.** $O$ étant fixe dans $R_{0}$, $\vec{\delta}(O,2/0) = \frac{d\vec\sigma(O,2/0)}{dt} R$ . On dérive dans la base $2$ (base
+$0$
+mobile) puis on ajoute $\vec{\Omega}(2/0)\wedge\vec{\sigma}(O,2/0)$, et on ne projette que sur $\vec{y}_{2}$, seule composante demandée.
+**Rédaction.** Comme $\vec{V} (O,2/0) = \vec{0}$, la formule générale $\vec{\delta}(O,2/0) = [d\vec{\sigma}/dt]_{R0} +m_{2}\vec{V} (O,2/0)\wedge$
+$\vec{V} (G_{2},2/0)$ se réduit à $\vec{\delta}(O,2/0) = [d\vec{\sigma}(O,2/0)/dt]_{R0}$. La formule de dérivation en base mobile donne
 
-mobile) puis on ajoute $\Omega\vec (2/0)\wedge\vec{\sigma}(O,2/0)$, et on ne projette que sur $\vec{y}_{2}$, seule composante demandée.
-**Rédaction.** Comme $V\vec (O,2/0) = \vec0$, la formule générale $\vec\delta(O,2/0) = [d\vec{\sigma}/dt]_{R0} +m_{2}V\vec (O,2/0)\wedge$
-$V\vec (G_{2},2/0)$ se réduit à $\vec\delta(O,2/0) = [d\vec{\sigma}(O,2/0)/dt]_{R0}$. La formule de dérivation en base mobile donne
+$\bigl[ \bigr]$
+$\vec{\delta}(O,2/0) = \frac{d\vec\sigma}{dt} + \vec{\Omega}(2/0) \wedge \vec{\sigma}(O,2/0).$
 
-$\vec\delta(O,2/0) = \bigl[\frac{d\vec\sigma}{dt}\bigr]_{R2} + \Omega\vec (2/0) \wedge \vec{\sigma}(O,2/0).$
+$R2$
 
-Composante sur $\vec{y}_{2}$ du premier terme : $B_{2}\ddot{\beta}$. Pour le second, avec $\Omega\vec = (\omega_{x},\omega_{y},\omega_{z}) =$
-$(-\alpha\dot sin\beta, \dot{\beta}, \alpha\dot cos\beta)$ et $\vec{\sigma} = (A_{2}\omega_{x}, B_{2}\omega_{y}, C_{2}\omega_{z})$ :
+Composante sur $\vec{y}_{2}$ du premier terme : $B_{2}\ddot{\beta}$. Pour le second, avec $\vec{\Omega} = (\omega_{x},\omega_{y},\omega_{z}) =$
+$(-\dot{\alpha}sin\beta, \dot{\beta}, \dot{\alpha}cos\beta)$ et $\vec{\sigma} = (A_{2}\omega_{x}, B_{2}\omega_{y}, C_{2}\omega_{z})$ :
 
-$(\Omega\vec \wedge\vec{\sigma})\cdot\vec{y}_{2} = \omega_{z} \sigma_{x}-\omega_{x} \sigma_{z} = \alpha\dot cos\beta (-A_{2}\alpha\dot sin\beta)-(-\alpha\dot sin\beta)(C_{2}\alpha\dot cos\beta) = (C_{2}-A_{2})\alpha\dot^{2} sin\beta cos\beta.$
+$(\vec{\Omega}\wedge\vec{\sigma})\cdot\vec{y}_{2} = \omega_{z} \sigma_{x}-\omega_{x} \sigma_{z} = \dot{\alpha}cos\beta (-A_{2}\dot{\alpha}sin\beta)-(-\dot{\alpha}sin\beta)(C_{2}\dot{\alpha}cos\beta) = (C_{2}-A_{2})\dot{\alpha}^{2} sin\beta cos\beta.$
 
 D'où
-$\vec\delta(O,2/0) \cdot \vec{y}_{2} = B_{2} \ddot{\beta} + (C_{2} - A_{2})\alpha\dot^{2} sin\beta cos\beta$
+$\vec{\delta}(O,2/0) \cdot \vec{y}_{2} = B_{2} \ddot{\beta} + (C_{2} - A_{2})\dot{\alpha}^{2} sin\beta cos\beta$
 
 $\square$
 
 **Commentaire du correcteur.** La question ne demande qu'une composante : calculer les trois
 est une perte de temps pure, et l'énoncé prend soin de le préciser (« la projection sur $\vec{y}_{2}$ »). L'erreur
-classique consiste à écrire $\vec\delta = \mathbf{I}(O,2)\dot{\Omega}\vec$ , ce qui revient à oublier le terme gyroscopique $\Omega\vec \wedge \vec{\sigma}$ : il
+classique consiste à écrire $\vec{\delta} = \mathbf{I}(O,2)\vec{\dot{\Omega}}$, ce qui revient à oublier le terme gyroscopique $\vec{\Omega} \wedge \vec{\sigma}$ : il
 
 est ici essentiel puisqu'il porte tout le couplage entre la flexion et la déviation. Noter la structure
-du résultat : le terme $(C_{2} - A_{2})\alpha\dot^{2} sin\beta cos\beta$ s'annule si le solide est de révolution autour de $\vec{y}_{2}$
+du résultat : le terme $(C_{2} - A_{2})\dot{\alpha}^{2} sin\beta cos\beta$ s'annule si le solide est de révolution autour de $\vec{y}_{2}$
 ( $A_{2} = C_{2}$) ou si $\beta = 0$ — deux cas particuliers qu'il est judicieux de citer pour montrer que l'on
 comprend son résultat.
 
 **Question 3**
 
 **Stratégie.** Deux torseurs à écrire au point $O$ : la résultante est inchangée, seul le moment se
-transporte via $\mathcal{M}\vec (O) = \mathcal{M}\vec (P) + O\vec P \wedge R\vec$.
-**Rédaction.** Force de coupe. $O\vec P = L_{3}\vec{x}_{2}-L_{4}\vec{z}_{2}$ et $R\vec = F_{c}\vec{x}_{2}$ ; le torseur est un glisseur ( $\mathcal{M}\vec (P) =$
-$\vec0$) :
+transporte via $\vec{\mathcal{M}}(O) = \vec{\mathcal{M}}(P) + \vec{O}P \wedge \vec{R}$.
+**Rédaction.** Force de coupe. $\vec{O}P = L_{3}\vec{x}_{2}-L_{4}\vec{z}_{2}$ et $\vec{R} = F_{c}\vec{x}_{2}$ ; le torseur est un glisseur ( $\vec{\mathcal{M}}(P) =$
+$\vec{0}$) :
 
-$\mathcal{M}\vec (O,F_{c} \rightarrow 2) = O\vec P \wedge F_{c}\vec{x}_{2} = (L_{3}\vec{x}_{2} - L_{4}\vec{z}_{2}) \wedge F_{c}\vec{x}_{2} = -L_{4}F_{c} (\vec{z}_{2} \wedge \vec{x}_{2}) = -L_{4}F_{c} \vec{y}_{2}.$
+$\vec{\mathcal{M}}(O,F_{c} \rightarrow 2) = \vec{O}P \wedge F_{c}\vec{x}_{2} = (L_{3}\vec{x}_{2} - L_{4}\vec{z}_{2}) \wedge F_{c}\vec{x}_{2} = -L_{4}F_{c} (\vec{z}_{2} \wedge \vec{x}_{2}) = -L_{4}F_{c} \vec{y}_{2}.$
 
-Pesanteur. $O\vec G_{2} = L_{1}\vec{x}_{2} - L_{2}\vec{z}_{2}$, $R\vec = -m_{2}g \vec{z}_{0}$ avec $\vec{z}_{0} = \vec{z}_{1} = cos\beta \vec{z}_{2} - sin\beta \vec{x}_{2}$ (valable quel que
+Pesanteur. $O\vec{G}_{2} = L_{1}\vec{x}_{2} - L_{2}\vec{z}_{2}$, $\vec{R} = -m_{2}g \vec{z}_{0}$ avec $\vec{z}_{0} = \vec{z}_{1} = cos\beta \vec{z}_{2} - sin\beta \vec{x}_{2}$ (valable quel que
 soit $\alpha$, puisque $\alpha$ est une rotation autour de $\vec{z}_{0}$) :
 
-$\mathcal{M}\vec (O,g \rightarrow 2) = (L_{1}\vec{x}_{2} - L_{2}\vec{z}_{2}) \wedge (-m_{2}g)(cos\beta \vec{z}_{2} - sin\beta \vec{x}_{2}) = m_{2}g (L_{1} cos\beta - L_{2} sin\beta)\vec{y}_{2}.$
+$\vec{\mathcal{M}}(O,g \rightarrow 2) = (L_{1}\vec{x}_{2} - L_{2}\vec{z}_{2}) \wedge (-m_{2}g)(cos\beta \vec{z}_{2} - sin\beta \vec{x}_{2}) = m_{2}g (L_{1} cos\beta - L_{2} sin\beta)\vec{y}_{2}.$
 
-$\mathcal{F}_{Fc\rightarrow2} = \Bigl\{ F_{c} \vec{x}_{2} \Bigr\} \mathcal{F}_{g\rightarrow2} = \Bigl\{ -m_{2}g \vec{z}_{0} \Bigr\}$
-
+$\Bigl\{ \Bigr\} \Bigl\{ \Bigr\}$
+$F_{c} \vec{x}_{2} -m_{2}g \vec{z}_{0}$
+$\mathcal{F}_{Fc\rightarrow2} = \mathcal{F}_{g\rightarrow2} =$
 $-L_{4}F_{c} \vec{y}_{2} O m_{2}g(L_{1} cos\beta - L_{2} sin\beta)\vec{y}_{2} O$
 
 $\square$
 
 **Commentaire du correcteur.** Deux remarques discriminantes. (i) Le moment de la force de
-coupe ne dépend pas de $L_{3}$ : la composante $L_{3}\vec{x}_{2}$ de $O\vec P$ est colinéaire à la force et son produit
-vectoriel est nul. Écrire « $\mathcal{M}\vec = (L_{3}F_{c} - L_{4}F_{c})\vec{y}_{2}$ » est l'erreur la plus fréquente et se repère immé-
+coupe ne dépend pas de $L_{3}$ : la composante $L_{3}\vec{x}_{2}$ de $\vec{O}P$ est colinéaire à la force et son produit
+vectoriel est nul. Écrire « $\vec{\mathcal{M}} = (L_{3}F_{c} - L_{4}F_{c})\vec{y}_{2}$ » est l'erreur la plus fréquente et se repère immé-
 diatement. (ii) Il faut projeter $\vec{z}_{0}$ dans la base $2$ avant de faire le produit vectoriel, sinon on obtient
 un moment mélangeant deux bases, inexploitable en Q4. Enfin le moment de la pesanteur possède
 aussi des composantes sur $\vec{x}_{2}$ et $\vec{z}_{2}$ ? Non : le calcul ci-dessus montre qu'il est exactement porté par
-$\vec{y}_{2}$, car $O\vec G_{2}$ et $\vec{z}_{0}$ sont tous deux dans le plan $(\vec{x}_{2},\vec{z}_{2})$. Le signaler prouve la maîtrise du calcul.
+$\vec{y}_{2}$, car $O\vec{G}_{2}$ et $\vec{z}_{0}$ sont tous deux dans le plan $(\vec{x}_{2},\vec{z}_{2})$. Le signaler prouve la maîtrise du calcul.
 
 **Question 4**
 
 **Stratégie.** Isoler $\{2\}$, appliquer le théorème du moment dynamique au point $O$ dans le référentiel
 galiléen $R_{0}$, et projeter sur $\vec{y}_{1} = \vec{y}_{2}$ : cette projection élimine l'inconnue de liaison, la liaison pivot
 d'axe $(O,\vec{y}_{1})$ étant supposée parfaite.
-pesa **R** n **é** te **d** u **a** r **c** e **t** t **io** l **n** e**.** coBuilpalne mdeusscaucltaioirnes $\mathcal{F}$ extérie $=$ ure $\{$ s $\vec0$ s$;$ u $C$ r $2\vec{y}$ : $\}$ la. Lliaeistohnéoprèivmoet d $1$ u $\rightarrow$ mo $2$ m, leantfodrycenadmeiqcouuepeen, $O$ la
-projeté sur $\vec{y}_{2}$ s'écrit : $C^{1\rightarrow2} 1 1 O$
+**Rédaction.** Bilan des actions extérieures sur $2$ : la liaison pivot $1 \rightarrow 2$, la force de coupe, la
+pesanteur et le couple musculaire $\mathcal{F}_{C1\rightarrow2} = \{\vec{0}; C_{1}\vec{y}_{1}\}_{O}$. Le théorème du moment dynamique en $O$
+projeté sur $\vec{y}_{2}$ s'écrit :
 
-$\vec\delta(O,2/0) \cdot \vec{y}_{2} = \mathcal{M}\{\vec (O,1\}\rightarrow\{ 2) \cdot \vec{y}\}_{1} + \mathcal{M}\vec (O,F_{c} \rightarrow 2) \cdot \vec{y}_{2} + \mathcal{M}\vec (O,g \rightarrow 2) \cdot \vec{y}_{2} + C_{1}.$
+$\vec{\delta}(O,2/0) \cdot \vec{y}_{2} = \vec{\mathcal{M}}\{ (O,1\}\rightarrow\{ 2) \cdot \vec{y}\}_{1} + \vec{\mathcal{M}}(O,F_{c} \rightarrow 2) \cdot \vec{y}_{2} + \vec{\mathcal{M}}(O,g \rightarrow 2) \cdot \vec{y}_{2} + C_{1}.$
 
 $=0$ **(pivot parfait d'axe** $(O\vec{,y}1))$
 
 En reportant Q2 et Q3 :
 
-$C_{1} = B_{2}\ddot{\beta} + (C_{2} - A_{2})\alpha\dot^{2} sin\beta cos\beta + L_{4}F_{c} - m_{2}g (L_{1} cos\beta - L_{2} sin\beta)$
+$C_{1} = B_{2}\ddot{\beta} + (C_{2} - A_{2})\dot{\alpha}^{2} sin\beta cos\beta + L_{4}F_{c} - m_{2}g (L_{1} cos\beta - L_{2} sin\beta)$
 
 $\square$
 
@@ -195,7 +201,7 @@ noter enfin le signe du terme de pesanteur : elle aide l'opérateur ici, ce qui 
 
 **Question 5**
 
-**Stratégie.** Cas quasi-statique : $\ddot{\beta} = 0$ et $\alpha\dot = 0$, il ne reste que les deux termes statiques.
+**Stratégie.** Cas quasi-statique : $\ddot{\beta} = 0$ et $\dot{\alpha} = 0$, il ne reste que les deux termes statiques.
 Application numérique « de bon sens », sans calculatrice.
 **Rédaction.** Avec $\alpha = 0$, $\beta = -\pi/18$ ( $cos\beta \approx 1$, $sin\beta \approx -0,17$), $L_{1} = 0,1$ m, $L_{2} = 0,05$ m,
 $L_{4} = 0,2$ m, $m_{2} = 0,5$ kg, $F_{c} = 30$ N et $g \approx 9,81 \approx 10 m \cdot s^{-2}$ :
@@ -256,21 +262,26 @@ composent, et le point de réduction (respectivement $O$ et $O_{e}$) appartient 
 annule la résultante cinématique.
 **Rédaction.** Bras. $2/1$ pivot d'axe $(O,\vec{y}_{1})$ et $1/0$ pivot d'axe $(O,\vec{z}_{0})$ :
 
-$\mathcal{V}_{2/0} = \mathcal{V}_{2/1} + \mathcal{V}_{1/0} = \Bigl\{ \alpha\dot \vec{z}_{0} + \dot{\beta} \vec{y}_{1} \Bigr\} .$
-$\vec0 O$
+$\dot{\alpha}\vec{z}_{0} + \dot{\beta} \vec{y}_{1}$
+$\Bigl\{ \Bigr\}$
+$\mathcal{V}_{2/0} = \mathcal{V}_{2/1} + \mathcal{V}_{1/0} = .$
+$\vec{0} O$
 
 Orthèse. $5/4$ pivot d'axe $(O_{e},\vec{y}_{4})$ et $4/3$ pivot d'axe $(O_{e},\vec{z}_{3})$ :
 
-$\mathcal{V}_{5/3} = \Bigl\{ \gamma\dot \vec{z}_{3} + \dot{\delta} \vec{y}_{4} \Bigr\} .$
-$\vec0 O_{e}$
+$\dot{\gamma} \vec{z}_{3} + \dot{\delta} \vec{y}_{4}$
+$\Bigl\{ \Bigr\}$
+$\mathcal{V}_{5/3} = .$
+$\vec{0} O_{e}$
 
-$\mathcal{V}_{2/0} = \Bigl\{\alpha\dot\vec{z}_{0} + \dot{\beta}\vec{y}_{1} ; \vec0\Bigr\}_{O} \mathcal{V}_{5/3} = \Bigl\{\gamma\dot\vec{z}_{3} + \dot{\delta}\vec{y}_{4} ; \vec0\Bigr\}_{Oe}$
-
+$\Bigl\{ \Bigr\} \Bigl\{ \Bigr\}$
+$\mathcal{V}_{2/0} = \dot{\alpha}\vec{z}_{0} + \dot{\beta}\vec{y}_{1} ; \vec{0} O \mathcal{V}_{5/3} = \dot{\gamma}\vec{z}_{3} + \dot{\delta}\vec{y}_{4} ; \vec{0} O$
+$e$
 $\square$
 
 **Commentaire du correcteur.** Question de mise en place, sans difficulté, mais deux détails
 font la différence : (i) indiquer explicitement le point de réduction du torseur (l'écrire en indice) —
-un torseur sans point est un objet mal défini; (ii) justifier $V\vec (O,2/0) = \vec0$ par la concourance des axes
+un torseur sans point est un objet mal défini; (ii) justifier $\vec{V} (O,2/0) = \vec{0}$ par la concourance des axes
 en $O$. Le rôle stratégique de la question est de faire apparaître la structure « rotule à doigt » (deux
 rotations concourantes) des deux chaînes, structure identique de part et d'autre : c'est exactement
 ce qui rendra possible, en Q8, la compatibilité cinématique.
@@ -297,7 +308,7 @@ $O_{e} \equiv O$ et $(O_{e},\vec{z}_{3})$ colinéaire à $(O,\vec{z}_{0})$
 $\square$
 
 **Commentaire du correcteur.** L'énoncé insiste : « géométrique(s) (et non cinématique(s)!!)
-». Répondre « il faut $\gamma\dot = \alpha\dot$ et $\dot{\delta} = \dot{\beta}$ » est donc hors sujet : ce sont des conséquences du montage,
+». Répondre « il faut $\dot{\gamma} = \dot{\alpha}$ et $\dot{\delta} = \dot{\beta}$ » est donc hors sujet : ce sont des conséquences du montage,
 pas des conditions de réglage. La bonne réponse porte sur la position et l'orientation du brassard :
 c'est ce que règle l'opérateur en enfilant l'orthèse. Le commentaire à ajouter — et qui prépare Q9
 — est que ces conditions sont, en pratique, impossibles à satisfaire exactement : le centre articulaire
@@ -316,10 +327,10 @@ $N_{c} = 4 \times 1 = 4$.
 Fermeture cinématique. Avec $R_{4} = R_{1}$ et $O = O_{e}$, donc $\vec{z}_{4} = \vec{z}_{3} = \vec{z}_{0}$ et $\vec{y}_{4} = \vec{y}_{1}$, l'égalité
 $\mathcal{V}_{2/0} = \mathcal{V}_{5/3}$ (les deux torseurs décrivent le même mouvement) s'écrit, réduite en $O = O_{e}$ :
 
-résultante : $(\alpha\dot - \gamma\dot)\vec{z}_{0} + (\dot{\beta} - \dot{\delta})\vec{y}_{1} = \vec0,$ moment : $\vec0 = \vec0.$
+résultante : $(\dot{\alpha} - \dot{\gamma})\vec{z}_{0} + (\dot{\beta} - \dot{\delta})\vec{y}_{1} = \vec{0},$ moment : $\vec{0} = \vec{0}.$
 
 La partie « moment » est identiquement vérifiée (tous les axes passent par le même point), elle
-ne fournit aucune équation. La partie « résultante » fournit deux équations indépendantes ( $\gamma\dot = \alpha\dot$,
+ne fournit aucune équation. La partie « résultante » fournit deux équations indépendantes ( $\dot{\gamma} = \dot{\alpha}$,
 $\dot{\delta} = \dot{\beta}$); la composante sur $\vec{x}_{0}$ donne $0 = 0$. Donc $r = 2$, et
 
 $m = N_{c} - r = 4 - 2 = 2, h = 6\gamma - r = 6 - 2 = 4$
@@ -348,20 +359,20 @@ purement numérique, sans phrase d'interprétation, laisse la moitié des points
 **Stratégie.** Deux liaisons ponctuelles en parallèle : on écrit le torseur cinématique compatible avec
 chacune des deux conditions de non-pénétration, et l'on identifie la liaison normalisée correspondant
 au torseur restant.
-**Rédaction.** Soit $\mathcal{V}_{1/0} = \{p\vec{x}_{0} + q\vec{y}_{0} + r\vec{z}_{0} ; V\vec (A,1/0) = u\vec{x}_{0} + v\vec{y}_{0} + w\vec{z}_{0}\}_{A}$.
+**Rédaction.** Soit $\mathcal{V}_{1/0} = \{p\vec{x}_{0} + q\vec{y}_{0} + r\vec{z}_{0} ; \vec{V} (A,1/0) = u\vec{x}_{0} + v\vec{y}_{0} + w\vec{z}_{0}\}_{A}$.
 
-— Liaison ponctuelle en $A$ de normale $\vec{z}_{0}$ : $V\vec (A,1/0) \cdot \vec{z}_{0} = 0$, soit $w = 0$.
-— Liaison ponctuelle en $B$ de normale $\vec{z}_{0}$, avec $A\vec B = L\vec{x}_{0}$ :
+— Liaison ponctuelle en $A$ de normale $\vec{z}_{0}$ : $\vec{V} (A,1/0) \cdot \vec{z}_{0} = 0$, soit $w = 0$.
+— Liaison ponctuelle en $B$ de normale $\vec{z}_{0}$, avec $\vec{A}B = L\vec{x}_{0}$ :
 
-$V\vec (B,1/0) = V\vec (A,1/0)+B\vec A\wedge\Omega\vec = V\vec (A,1/0)-L\vec{x}_{0}\wedge(p\vec{x}_{0}+q\vec{y}_{0}+r\vec{z}_{0}) = u\vec{x}_{0}+(v+Lr)\vec{y}_{0}+(w-Lq)\vec{z}_{0},$
+$\vec{V} (B,1/0) = \vec{V} (A,1/0)+\vec{B}A\wedge\vec{\Omega} = \vec{V} (A,1/0)-L\vec{x}_{0}\wedge(p\vec{x}_{0}+q\vec{y}_{0}+r\vec{z}_{0}) = u\vec{x}_{0}+(v+Lr)\vec{y}_{0}+(w-Lq)\vec{z}_{0},$
 
-d'où $V\vec (B,1/0) \cdot \vec{z}_{0} = w - Lq = 0$, soit (avec $w = 0$ et $L /= 0$) $q = 0$.
+d'où $\vec{V} (B,1/0) \cdot \vec{z}_{0} = w - Lq = 0$, soit (avec $w = 0$ et $L /= 0$) $q = 0$.
 
 Le torseur cinématique équivalent est donc
 
-$\mathcal{V}_{1/0}^{eq} = \left\{\left\{ p0r uv0 \right\}\right\} ,$
-
-$A,(\vec{x}0\vec{,y}0\vec{,z}0)$
+$e_{q} \left\{ p u \right\}$
+$\mathcal{V}_{1/0} = 0 v ,$
+$\left\{ r 0 \right\}_{A,(\vec{x}0\vec{,y}0\vec{,z}0)}$
 
 soit $4$ degrés de liberté : deux translations dans le plan $(\vec{x}_{0},\vec{y}_{0})$, la rotation autour de la normale
 $\vec{z}_{0}$ et la rotation autour de la direction $\vec{x}_{0}$ de la droite $(AB)$. Les deux mobilités supprimées sont la
@@ -416,12 +427,13 @@ Le « nombre de contraintes de montage » est le degré d'hyperstatisme $h$.
 **Rédaction.** Décompte. $N_{S} = 6$ solides ( $0,1,2,3,4,5$), $N_{L} = 6$ liaisons ( $4$ pivots, $2$ cylindre-plan),
 donc $\gamma = N_{L} -N_{S} +1 = 1$ boucle indépendante et $E_{c} = 6$. Le nombre d'inconnues cinématiques est
 
-$N_{c} = 4 \times 1+ 2 \times 4 = 12.$
-$\{_{pi}\}_{v}\{_{ot}\}_{s} c_{yli}\{_{nd}\}_{r}\{_{e-}\}_{plan}$
+$N_{c} = \{4\}\times\{1\}+ 2\{ \}\times\{4\} = 12.$
+
+**pivots cylindre-plan**
 
 Fermeture cinématique. On écrit $\mathcal{V}_{2/0}$ par les deux chaînes :
 
-$\alpha\{\dot\vec{z}_{1} \}+\{\dot{\beta}\vec{y}\}_{1} = \bigl(\{a\vec{y}_{3}\}+\{ b\vec{z}_{1}\bigr)\}+\gamma\dot\vec{z}_{1} + \dot{\delta}\vec{y}_{1} + \{\bigl(c^{\prime}\vec{z}_{5} \}+\{d^{\prime}\vec{y}_{1}\bigr)\}.$
+$\dot{\alpha}\{\vec{z}_{1} \}+\{\dot{\beta}\vec{y}\}_{1} = \bigl(\{a\vec{y}_{3}\}+\{ b\vec{z}_{1}\bigr)\}+\dot{\gamma}\vec{z}_{1} + \dot{\delta}\vec{y}_{1} + \{\bigl(c^{\prime}\vec{z}_{5} \}+\{d^{\prime}\vec{y}_{1}\bigr)\}.$
 
 **chaîne** $0$**-** $1$**-** $2 \mathcal{L}_{0/3} \mathcal{L}_{5/2}$
 
@@ -462,9 +474,9 @@ conclure sur les deux exigences : la question le demande explicitement.
 
 **Stratégie.** Écrire $A_{1}\vec B_{1}$ par la relation de Chasles dans la base $0$, avec $\beta = 0$ donc $\vec{x}_{2} = \vec{x}_{1}$ et
 $\vec{y}_{2} = \vec{y}_{1}$, puis calculer la norme.
-**Rédaction.** Avec $O\vec O_{b} = -L_{b}\vec{x}_{0}$, $O_{b}\vec A_{1} = -R_{v}\vec{y}_{0}$, $O\vec O_{g} = L_{g}\vec{x}_{1}$ et $O_{g}\vec B_{1} = -R_{v}\vec{y}_{1}$ :
+**Rédaction.** Avec $O\vec{O}_{b} = -L_{b}\vec{x}_{0}$, $O_{b}\vec A_{1} = -R_{v}\vec{y}_{0}$, $O\vec{O}_{g} = L_{g}\vec{x}_{1}$ et $O_{g}\vec B_{1} = -R_{v}\vec{y}_{1}$ :
 
-$A_{1}\vec B_{1} = A_{1}\vec O_{b} + O\vec_{b}O + O\vec O_{g} + O_{g}\vec B_{1} = R_{v}\vec{y}_{0} + L_{b}\vec{x}_{0} + L_{g}\vec{x}_{1} - R_{v}\vec{y}_{1}.$
+$A_{1}\vec B_{1} = A_{1}\vec O_{b} + O\vec_{b}O + O\vec{O}_{g} + O_{g}\vec B_{1} = R_{v}\vec{y}_{0} + L_{b}\vec{x}_{0} + L_{g}\vec{x}_{1} - R_{v}\vec{y}_{1}.$
 
 En projetant $\vec{x}_{1} = cos\alpha\vec{x}_{0} + sin\alpha\vec{y}_{0}$ et $\vec{y}_{1} = -sin\alpha\vec{x}_{0} + cos\alpha\vec{y}_{0}$ :
 
@@ -493,7 +505,9 @@ géométrie vue dans deux plans orthogonaux. Le signaler évite de recalculer in
 **Stratégie.** « Par un raisonnement simple » : ne pas refaire le calcul, mais exploiter la symétrie
 du paramétrage entre les muscles $2$ et $4$.
 **Rédaction.** Les points d'ancrage vérifient $O_{b}\vec A_{2} = R_{v}\vec{z}_{0}$, $O_{g}\vec B_{2} = R_{v}\vec{z}_{2}$ et $O_{b}\vec A_{4} = -R_{v}\vec{z}_{0}$,
-$OO^{g}$, $\vec BO_{b}^{4}$, $=O_{\frac{g b g}{\lambda^{2} = 2R^{2} + L^{2} + L^{2} - 2R \bigl(L sin\beta + R cos\beta\bigr) + 2L \bigl(L cos\beta - R sin\beta\bigr)cos\alpha}}-R$ e $t^{v}\vec{z}$ l $e^{2}$ s. lLoengmuuesucrlse $L4$ ,se $L$ déédtuainttdionnchcadnugéms)u.sIcllesu $2$ ffiptadr'laeppchliaqnugeermceetntte $R$ s $u^{v}$ b $\rightarrow$ stit$-$ u $R$ t $i^{v}$ on(làes(Bpo.1in)t:s
+$O_{g}\vec B_{4} = -R_{v}\vec{z}_{2}$. Le muscle $4$ se déduit donc du muscle $2$ par le changement $R_{v} \rightarrow -R_{v}$ (les points
+$O$, $O_{b}$, $O$ et les longueurs $L$ , $L$ étant inchangés). Il suffit d'appliquer cette substitution à (B.1) :
+$\frac{g b g}{\lambda^{2} = 2R^{2} + L^{2} + L^{2} - 2R \bigl(L sin\beta + R cos\beta\bigr) + 2L \bigl(L cos\beta - R sin\beta\bigr)cos\alpha}$
 
 $4 v b g v g v b g v$
 $\square$
@@ -502,9 +516,9 @@ Formulation équivalente, plus parlante : $\lambda_{4}(\alpha,\beta) = \lambda_{
 
 **Commentaire du correcteur.** Le mot « simple » est un indice explicite : refaire le calcul
 complet de Chasles n'est pas faux mais coûte dix minutes et prouve que l'on n'a pas vu la structure
-dpsaulannsprd $($ o $\vec{x}$ ibr$,$ el $\vec{y}$ è$)$ mdeqe.uqiLuceahllsaeunsbgysemti $\beta$ téutertniieon$-$ il $\beta R$ s)$'^{v}$ adg $\rightarrow$ oiti.t$-$ Lê $R$ ta $r^{v}$ ere(jlouaustt,iioficneée $\lambda$ que $($ ni $\alpha$ ru$,$ e $\beta$ nv$)$ eie $=$ npth $\lambda$ raaus $($ e $\alpha$ m$,$:ê$-$ om $\beta$ ne$)$,nsl'eaércasryitrmépuéattsirliie«séppeaaerrnrsayQpm1p8éotrrptioeauu»r
-
-$4 2$
+du problème. La substitution $R_{v} \rightarrow -R_{v}$ (ou, ce qui revient au même, la symétrie par rapport au
+plan $(\vec{x},\vec{y})$ qui change $\beta$ en $-\beta$) doit être justifiée en une phrase : on n'écrit pas « par symétrie »
+sans dire de quelle symétrie il s'agit. La relation $\lambda_{4}(\alpha,\beta) = \lambda_{2}(\alpha,-\beta)$ sera réutilisée en Q18 pour
 discuter le débattement réellement atteignable par la paire.
 
 **Question 15**
@@ -513,7 +527,8 @@ discuter le débattement réellement atteignable par la paire.
 l'énoncé permet de dériver $\lambda_{2}^{2}$, bien plus simple que $\lambda_{2}$.
 
 **Rédaction.** On se place à $\alpha = 0$ ( $cos\alpha = 1$). En dérivant (B.1) par rapport à $\beta$ :
-$\frac{d(\lambda_{2})}{d\beta}^{2} = 2R_{v}\bigl(L_{g} cos\beta + R_{v} sin\beta\bigr) + 2L_{b}\bigl(R_{v} cos\beta - L_{g} sin\beta\bigr).$
+$2$
+$\frac{d(\lambda_{2})}{d\beta} = 2R_{v}\bigl(L_{g} cos\beta + R_{v} sin\beta\bigr) + 2L_{b}\bigl(R_{v} cos\beta - L_{g} sin\beta\bigr).$
 
 En divisant par $2$ et en regroupant, on pose
 
@@ -591,11 +606,11 @@ print(sqrt(lambda2_carre(beta_max))) # -> 0.2997 m, soit 30,0 cm
 ```
 **Commentaire du correcteur.** Trois points sont regardés de près. (i) La signature imposée
 doit être respectée à la lettre, y compris la valeur par défaut `eps=10**-8` : la modifier (ou omettre
-lseurpa $\vert\beta$ ramè$-$ tre $\beta$) $\vert$ es:tleusndeefuaxutseondtelléegcittuimreeds'eénnognécnéé.ra(il,i)mLaeisclr'iétnèroencdé'atrrraêntcdheem. (ainiid)éLpaobrtoeusculer `w` $\vert f$ `h` $($ `i` $\beta$ `l`$)$ `e` $\vert$,spanass
-$n+1 n$
-gmzéaorrondtepr-eofoslusaibpmleeauettunnr $f$ ie $t_{\prime}$ éj $($ a $\beta$ amlg$)$ aoi $=$ sritt $0$ hermmmiéqirnuieteer asétigta $f$ el $n^{\prime}$ e $($ dm $\beta u^{n}$ ee$)$ nt $\rightarrow$ aud' $0$ pê;trroaegjrosaiugmtnemarleuéendà'cinol'mfoorrpamtleaudtreiqdlua'eitcédorpeaitPei.oTn.sUetneledciovmisimonenptaerr
-
-$n$
+le paramètre) est une faute de lecture d'énoncé. (ii) Le critère d'arrêt demandé porte sur $\vert f(\beta)\vert$, pas
+sur $\vert\beta_{n+1}-\beta_{n}\vert$ : les deux sont légitimes en général, mais l'énoncé tranche. (iii) La boucle `while` sans
+garde-fou peut ne jamais terminer si $f^{\prime}(\beta_{n}) \rightarrow 0$; ajouter un compteur d'itérations et le commenter
+montre la maturité algorithmique attendue au programme d'informatique de PT. Une division par
+zéro possible en $f^{\prime}(\beta_{n}) = 0$ mérite également d'être signalée à l'oral de la copie.
 
 **Question 17**
 
@@ -886,7 +901,8 @@ $J\ddot{\theta} = -2R\Bigl(\mu\dot{\theta} + P_{0}KR\theta - \bigl(F_{c0} - K\de
 
 soit exactement (C.4) :
 
-$J \frac{d^{2}\theta}{dt^{2}} = -2R\bigl(\mu\frac{d\theta}{dt} + P_{0}KR\theta + \bigl(K\delta\lambda_{0} - F_{c0}\bigr)\delta P\bigr)$
+$J \frac{d^{2}\theta}{dt^{2}} = -2R \mu\frac{d\theta}{dt} + P_{0}KR\theta + \bigl(K\delta\lambda_{0} - F_{c0}\bigr)\delta P$
+$\bigl( \bigr)$
 
 $\square$
 
@@ -907,11 +923,13 @@ compliance » de l'exigence **Id 1.2.2**) et un forçage proportionnel à $\delt
 $\Theta(p)/\Delta P(p)$.
 **Rédaction.** (C.4) devient, avec $\mathcal{L}[\theta] = \Theta$ et $\mathcal{L}[\delta P] = \Delta P$ :
 
-$Jp^{2}\Theta(p) = -2R\Bigl(\mu p\Theta(p) + P_{0}KR\Theta(p) + (K\delta\lambda_{0} - F_{c0})\Delta P(p)\Bigr),$
+$2 \Bigl( \Bigr)$
+$Jp \Theta(p) = -2R \mu p\Theta(p) + P_{0}KR\Theta(p) + (K\delta\lambda_{0} - F_{c0})\Delta P(p) ,$
 
 $\Theta(p)\Bigl(Jp^{2} + 2R\mu p + 2P_{0}KR^{2}\Bigr) = 2R\bigl(F_{c0} - K\delta\lambda_{0}\bigr)\Delta P(p),$
 
-$H(p) = \frac{\Theta(p)}{\Delta P(p)} = \frac{2R F_{c0} - K\delta\lambda_{0}}{J p^{2} + 2R\mu p + 2P_{0}KR^{2}}\bigl( \bigr)$
+$\bigl( \bigr)$
+$H(p) = \frac{\Theta(p)}{\Delta P(p)} = \frac{2R F_{c0} - K\delta\lambda_{0}}{J p^{2} + 2R\mu p + 2P_{0}KR^{2}}$
 
 $\square$
 
@@ -999,12 +1017,14 @@ de l'énergie; ce qui représente une grandeur est de l'information.
 
 **Flux Origine** $\rightarrow$ **destination Nature**
 
-AÉÉnnireerraggtiimee oépslnepechutérmriqiaqutueieq(useecteur) rgeéxrsoteéuarpuieeu $\rightarrow$ prn $\rightarrow$ geuromgurapotueiqppueneepu $\rightarrow$ nmeupamtlaiaqttuinieqeudee commande **MEE**
-
-ÉTAecirnhsasiopoupnsesmpdreeensctsoinonsigrnégeu $u$ l $é_{c}$ e mmmaaicnnroooddcoééttneetnnrôddleeeuuurrrss $\rightarrow\rightarrow\rightarrow$ memxautnésocrdileeéustrendeurs ( $\times4$) **MEI**
-
-SMigonuavuemx ecnatptdeeurdséviation radio-ulnaire gcaapntte $\rightarrow$ ursmdaeindédveialt'oiopnér/atfleeuxrion $\rightarrow$ microcontrôleur **EI**
-
+Air atmosphérique extérieur $\rightarrow$ groupe pneumatique **M**
+Énergie électrique (secteur) réseau $\rightarrow$ groupe pneumatique **E**
+Énergie pneumatique groupe pneumatique $\rightarrow$ platine de commande **E**
+Échappement manodétendeurs $\rightarrow$ extérieur **M**
+Tensions de consigne $u_{c}$ microcontrôleur $\rightarrow$ manodétendeurs ( $\times4$) **I**
+Air sous pression régulée manodétendeurs $\rightarrow$ muscles **E**
+Signaux capteurs capteurs de déviation / flexion $\rightarrow$ microcontrôleur **I**
+Mouvement de déviation radio-ulnaire gant $\rightarrow$ main de l'opérateur **E**
 Mouvement de flexion-extension gant $\rightarrow$ main de l'opérateur **E**
 
 $\square$
@@ -1102,7 +1122,8 @@ $x_{b}^{2} \approx R_{m}^{2} + 2a^{2} + R_{g}^{2} - 2\bigl(R_{m}R_{g} + a^{2}\bi
 
 les termes en $a^{2}$ se compensant exactement. En factorisant par $(R_{g} - R_{m})^{2} > 0$ :
 
-$x_{b} \approx \bigl(R_{g} - R_{m}\bigr)\surd1 + \frac{2a\delta\theta}{R_{g} - R_{m}} \approx \bigl(R_{g} - R_{m}\bigr)\bigl(1 + \frac{a\delta\theta}{R_{g} - R_{m}}\bigr),$
+$\surd \bigl( \bigr)$
+$x_{b} \approx \bigl(R_{g} - R_{m}\bigr) 1 + \frac{2a\delta\theta}{R_{g} - R_{m}} \approx \bigl(R_{g} - R_{m}\bigr) 1 + \frac{a\delta\theta}{R_{g} - R_{m}} ,$
 
 soit
 $x_{b}(\delta\theta) \approx R_{g} - R_{m} + a\delta\theta$
@@ -1119,20 +1140,21 @@ par (D.3) garantit que la factorisation est licite.
 **Stratégie.** Sommer les moments en $O$ des deux actions de capteur, en tenant compte des bras
 de levier différents ( $a$ pour le capteur bas, $a + L$ pour le haut), puis identifier les trois coefficients
 demandés.
-**Rédaction.** Les points d'application sont $O\vec G_{b} = R_{g}\vec{x}_{5} + a\vec{z}_{5}$ et $O\vec G_{h} = O\vec G_{b} + L\vec{z}_{5} = R_{g}\vec{x}_{5} +$
+**Rédaction.** Les points d'application sont $O\vec{G}_{b} = R_{g}\vec{x}_{5} + a\vec{z}_{5}$ et $O\vec{G}_{h} = O\vec{G}_{b} + L\vec{z}_{5} = R_{g}\vec{x}_{5} +$
 $(a + L)\vec{z}_{5}$. Les deux forces étant portées par $\vec{x}_{5}$ :
 
-$O\vec G_{h} \wedge \vec{x}_{5} = (a + L)(\vec{z}_{5} \wedge \vec{x}_{5}) = (a + L)\vec{y}_{5}, O\vec G_{b} \wedge \vec{x}_{5} = a\vec{y}_{5},$
+$O\vec{G}_{h} \wedge \vec{x}_{5} = (a + L)(\vec{z}_{5} \wedge \vec{x}_{5}) = (a + L)\vec{y}_{5}, O\vec{G}_{b} \wedge \vec{x}_{5} = a\vec{y}_{5},$
 
 et le moment résultant en $O$ vaut donc $C_{mg} = (a + L)F_{h} + aF_{b}$ avec, d'après (D.3) et Q33,
 
-$F_{h} = k\bigl(\ell_{r0} - x_{h}\bigr) - f x\dot_{h}, x_{h} = R_{g} - R_{m} + (a + L)\delta\theta, x_{b} = R_{g} - R_{m} + a\delta\theta.$
+$F_{h} = k\bigl(\ell_{r0} - x_{h}\bigr) - f \dot{x}_{h}, x_{h} = R_{g} - R_{m} + (a + L)\delta\theta, x_{b} = R_{g} - R_{m} + a\delta\theta.$
 
 En développant :
 
 $C_{mg} = (a+L)\Bigl[k\bigl(\ell_{r0} -R_{g} +R_{m}\bigr)-k(a+L)\delta\theta-f(a+L)\delta\dot{\theta}\Bigr]+a\Bigl[k\bigl(\ell_{r0} -R_{g} +R_{m}\bigr)-ka\delta\theta-fa\delta\dot{\theta}\Bigr],$
 
-$C_{mg} = k\{ (2a + L)\bigl(\ell_{r}\}_{0}\{- R_{g} + R_{m}\bigr)\}-k\Bigl[(a + L)^{2} + a^{2}\Bigr]\delta\theta - f\Bigl[(a + L)^{2} + a^{2}\Bigr] \frac{d\delta\theta}{dt}.$
+$C_{mg} = k\{ (2a + L) \ell_{r}\}_{0}\{- R_{g} + R_{m}\}-k (a + L) + a \delta\theta - f (a + L) + a \frac{d\delta\theta}{dt}.$
+$\bigl( \bigr) \Bigl[ 2 2\Bigr] \Bigl[ 2 2\Bigr]$
 
 $C_{eq} \{ A\}\{ \} \{ B\}\{ \}$
 $\frac{mg mg}{C = k(2a + L)\bigl(\ell - R + R \bigr), A = k\bigl[(a + L)^{2} + a^{2}\bigr], B = f\bigl[(a + L)^{2} + a^{2}\bigr]}$
@@ -1154,9 +1176,11 @@ cette concordance est le meilleur moyen de prouver que le résultat est juste.
 **Stratégie.** Passer aux variations autour de l'équilibre ( $\delta C_{mg} = C_{mg} - C_{eq}$), transformer en
 Laplace, mettre sous forme canonique gain $\times$ (1 + constante de temps).
 **Rédaction.** Par définition $\delta C_{mg} = C_{mg} - C_{eq} = -A_{mg}\delta\theta - B_{mg}\delta\dot{\theta}$. En Laplace, à conditions
-initiales nulles : $\Delta C_{mg}(p) = -\bigl(A_{mg} + B_{mg} p\bigr)\Delta\Theta(p),$
+initiales nulles :
+$\Delta C_{mg}(p) = -\bigl(A_{mg} + B_{mg} p\bigr)\Delta\Theta(p),$
 
-$H_{mg}(p) = \frac{\Delta C_{mg}(p)}{\Delta\Theta(p)} = -A_{mg} \bigl(1 + \frac{B_{mg}}{A_{mg}} p\bigr)$
+$\bigl( \bigr)$
+$H_{mg}(p) = \frac{\Delta C_{mg}(p)}{\Delta\Theta(p)} = -A_{mg} 1 + \frac{B_{mg}}{A_{mg}} p$
 
 $\square$
 
@@ -1183,12 +1207,15 @@ coefficients de même signe).
 
 en boucle ouverte est
 
-$FTBO(p) = K_{p} K_{mano} \frac{K_{m}}{D(p)} K_{ma}\bigl(1 + \tau_{ma}p\bigr) = \frac{K_{p}K_{BO} 1 + \tau_{ma}p}{D(p)}\bigl( \bigr).$
+$\bigl( \bigr)$
+$FTBO(p) = K_{p} K_{mano} \frac{K_{m}}{D(p)} K_{ma}\bigl(1 + \tau_{ma}p\bigr) = \frac{K_{p}K_{BO} 1 + \tau_{ma}p}{D(p)}.$
 
 L'équation caractéristique $1 + FTBO(p) = 0$ s'écrit $D(p) + K_{p}K_{BO}(1 + \tau_{ma}p) = 0$, soit
 
-$\frac{1}{\omega^{2}}_{m} p^{2} + \bigl(\frac{2\xi_{m}}{\omega_{m}} + K_{p}K_{BO}\tau_{ma}\bigr)p + \bigl(1 + K_{p}K_{BO}\bigr) = 0.$
+$2 \bigl( \bigr)$
+$\frac{1}{\omega^{2}} p + \frac{2\xi_{m}}{\omega_{m}} + K_{p}K_{BO}\tau_{ma} p + \bigl(1 + K_{p}K_{BO}\bigr) = 0.$
 
+$m$
 Le polynôme est de degré $2$ : le système est stable si et seulement si les trois coefficients sont
 strictement de même signe. Le premier étant positif, il faut
 
@@ -1220,7 +1247,8 @@ $\Theta = AC \epsilon - \frac{C_{dec}}{2P_{0}KR^{2}}, \Delta\Theta = \Theta - \T
 
 En éliminant $\epsilon$, $\Theta$ et $\Delta\Theta$ :
 
-$\Delta C_{gm}\bigl(1 + ABC\bigr) = ABC \Delta C_{gm}^{\ast} - B \bigl(\frac{C_{dec}}{2P_{0}KR^{2}} + \Theta_{op}\bigr).$
+$\ast \bigl( \bigr)$
+$\Delta C_{gm}\bigl(1 + ABC\bigr) = ABC \Delta C_{gm} - B \frac{C_{dec}}{2P_{0}KR^{2}} + \Theta_{op} .$
 
 L'identification terme à terme avec (D.4) donne immédiatement
 
@@ -1228,14 +1256,17 @@ $K_{dec} = \frac{1}{2P_{0} K R^{2}}$
 
 et, avec $C(p) = K_{p}$ :
 
-$H_{p}(p) = \frac{B(p)}{1 + A(p)B(p)C(p)} = \frac{K_{ma} 1 + \tau_{ma}p D(p)}{D(p) + K K \bigl(1 + \tau p\bigr)}\bigl( p B_{O} \bigr) m_{a} ,$
+$\bigl( \bigr)$
+$H_{p}(p) = \frac{B(p)}{1 + A(p)B(p)C(p)} = \frac{K_{ma} 1 + \tau_{ma}p D(p)}{D(p) + K K \bigl(1 + \tau p\bigr)},$
 
+$p BO ma$
 soit sous forme de fraction de polynômes :
 
-$K_{ma}\bigl(1 + \tau_{ma}p\bigr)\bigl(1 + \frac{2\xi_{m}}{\omega_{m}}p + \frac{p^{2}}{\omega^{2}}\bigr)$
+$K_{ma}\bigl(1 + \tau_{ma}p\bigr) 1 + \frac{2\xi_{m}}{\omega_{m}}p + \frac{p^{2}}{\omega^{2}}$
+$\bigl( \bigr)$
 
-$H_{p}(p) = \frac{m}{\bigl( \bigr)}\bigl( \bigr)$
-$1 + K_{p}K_{BO} + \frac{2\xi_{m}}{\omega_{m}} + K_{p}K_{BO}\tau_{ma} p + \frac{p^{2}}{\omega^{2}}$
+$H_{p}(p) = \frac{m}{\bigl( \bigr)}$
+$\bigl(1 + K_{p}K_{BO}\bigr) + \frac{2\xi_{m}}{\omega_{m}} + K_{p}K_{BO}\tau_{ma} p + \frac{p^{2}}{\omega^{2}}$
 
 $m$
 $\square$
@@ -1289,8 +1320,8 @@ nateur de $H_{p}$, donc un $p$ au numérateur.
 
 $H_{p}(p) = \frac{B(p)}{1 + A(p)B(p)C(p)} = \frac{K_{ma}(1 + \tau_{ma}p)D(p)T_{i}p}{T_{i} pD(p) + K_{i}(1 + T_{i}p)K_{BO}(1 + \tau_{ma}p)}.$
 
-LDeonncumérateur contient le facteur $p$, tandis que le dénominateur tend vers $K_{i}K_{BO} /= 0$ quand $p \rightarrow 0$.
-
+Le numérateur contient le facteur $p$, tandis que le dénominateur tend vers $K_{i}K_{BO} /= 0$ quand $p \rightarrow 0$.
+Donc
 $H_{p}(0) =_{p}li_{\rightarrow}m_{0}H_{p}(p) = 0 =\Rightarrow E_{rs} = H_{p}(0)K_{dec} C_{dec0} = 0.$
 
 $E_{rs} = 0 :$ le système est précis vis-à-vis d'une perturbation en échelon
@@ -1355,7 +1386,8 @@ $1/0,025 = 40 rad \cdot s^{-1}$.
 $-51,6$ dB;
 — $\omega > 40$ : pente $-20$ dB/déc.
 Comme $\xi_{m} = 0,45 < \frac{1}{2} \approx 0,707$, la courbe réelle présente une résonance au voisinage de $\omega_{m}$,
-d'amplitude $Q_{dB} = -20^{\sqrt{1 - \xi^{2}}}log_{10} \bigl(2\xi_{m}\surd m\bigr) \approx +0,9$ dB au-dessus de l'asymptote.
+$\sqrt{1 - \xi^{2}}$
+d'amplitude $Q_{dB} = -20log_{10} \bigl(2\xi_{m}\surd m\bigr) \approx +0,9$ dB au-dessus de l'asymptote.
 
 $0$
 $\omega_{m} = 6,5$
@@ -1509,7 +1541,8 @@ réglage nominal.
 
 **Rédaction.** Entre l'état $1$ ( $p_{1},V_{1}$) et l'état $2$ ( $p_{2},V_{2}$) :
 
-$p_{1}V_{1}^{\gamma} = p_{2}V_{2}^{\gamma} =\Rightarrow p_{2} = p_{1} \bigl(\frac{V_{1}}{V_{2}}\bigr)^{\gamma} = p_{1} \tau^{\gamma}$
+$\gamma \gamma \bigl( \bigr)^{\gamma} \gamma$
+$p_{1}V_{1} = p_{2}V_{2} =\Rightarrow p_{2} = p_{1} \frac{V_{1}}{V_{2}} = p_{1} \tau$
 
 Application numérique : $\tau = \frac{V_{1}}{V_{2}} = \frac{26,25}{7} = 3,75$, et la Figure 28 donne $x^{\gamma} \approx 6,4$ pour $x = 3,75$ :
 
@@ -1597,16 +1630,19 @@ Arrêt à $t \approx 345$ s) :
 
 $\frac{Intervalle (s) État Manod. dp/dt (bar\cdot s^{-1}) p (bar)}{0 \rightarrow 5 VEILLE fermés 0 1,0}$
 
-$53755\rightarrow\rightarrow\rightarrow378550$ MMATIISSTEEENEENNTEPPRREESSSSIIOONN fffeeerrrmmmééésss $++0 00,,1005 146,,,000 \rightarrow\rightarrow 46,,00$
-
-$18200\rightarrow\rightarrow121035$ AATTTTEENNTTEE ofeurvmeértss $0-0,025 65,,00 \rightarrow 5,0$
-
-$112373550 \rightarrow\rightarrow\rightarrow 122733505$ AMMTIISSTEEENEENNTEPPRREESSSSIIOONN ofoeuurvvmeeérrttsss $-++000,,,0002555- 0,025 = +0,025 455,,,004 \rightarrow\rightarrow\rightarrow 455,,,046$
-
-$222377508 \rightarrow\rightarrow\rightarrow 223770080$ AMATRISTREEENETNTUEPRRGEESNSCIOEN fffeeerrrmmmééésss $0+0 0,05 556,,,660 \rightarrow 6,0$
-
-$330400 \rightarrow\rightarrow 334405$ AATTTTEENNTTEE ofeurvmeértss $-0 0,025 65,,00 \rightarrow 5,0$
-
+$5 \rightarrow 35$ MISE EN PRESSION fermés $+0,10 1,0 \rightarrow 4,0$
+$35 \rightarrow 75$ MISE EN PRESSION fermés $+0,05 4,0 \rightarrow 6,0$
+$75 \rightarrow 80$ ATTENTE fermés $0 6,0$
+$80 \rightarrow 120$ ATTENTE ouverts $-0,025 6,0 \rightarrow 5,0$
+$120 \rightarrow 135$ ATTENTE fermés $0 5,0$
+$135 \rightarrow 175$ ATTENTE ouverts $-0,025 5,0 \rightarrow 4,0$
+$175 \rightarrow 230$ MISE EN PRESSION ouverts $+0,05 - 0,025 = +0,025 4,0 \rightarrow 5,4$
+$230 \rightarrow 235$ MISE EN PRESSION fermés $+0,05 5,4 \rightarrow 5,6$
+$235 \rightarrow 270$ ARRET URGENCE fermés $0 5,6$
+$270 \rightarrow 278$ MISE EN PRESSION fermés $+0,05 5,6 \rightarrow 6,0$
+$278 \rightarrow 300$ ATTENTE fermés $0 6,0$
+$300 \rightarrow 340$ ATTENTE ouverts $-0,025 6,0 \rightarrow 5,0$
+$340 \rightarrow 345$ ATTENTE fermés $0 5,0$
 $345 \rightarrow$ VEILLE fermés $0 5,0$
 
 $7$
@@ -1635,8 +1671,9 @@ $\square$
 **Commentaire du correcteur.** C'est la question de synthèse de la partie E, et elle sanctionne
 trois oublis. (i) **La superposition** : sur $[175;230]$ la pompe et les manodétendeurs fonctionnent
 simultanément, la pente nette vaut $K_{p2} - K_{p3} = +0,025$ et non $-0,025$ ni $+0,05$. C'est le point le
-pfaauliuttsoàudri $4$ sdcb'ruaimnr i(sneeatuninlt.oun(niiiàq)u $6$ **L** e),**'**, **h** pl **y** eh **s** yr **t** se **é** itq **r** ou **é** ue **s** rm **is** àedn $6$ tuba **s** ab **t** rs **m**;urs:dalene.sp(eiaililse)sa **L** ogn**'** e **a** oA **r** b **r** T **ê** tiT **t** enE **d** tN**'u** uT **r** nE **g** « **e** $\rightarrow$ **n** b **c** r **e** MougItèSalEgeelEa»NpdrPuesRsciEoomSnSp(IrpOeosNmsepuseer
-
+plus discriminant. (ii) **L'hystérésis** du **stm** : le passage ATTENTE $\rightarrow$ MISE EN PRESSION se
+fait à $4$ bar (et non à $6$), le retour à $6$ bar; sans elle on obtient un « broutage » du compresseur
+autour d'un seuil unique, physiquement absurde. (iii) **L'arrêt d'urgence** gèle la pression (pompe
 coupée) mais ne la fait pas chuter : le réservoir reste sous pression, ce qui est d'ailleurs un point de
 sécurité à commenter (la soupape de sécurité et le manomètre de la Figure 26 sont là pour cela).
 Enfin le chronogramme demandait aussi les lignes d'états : les indiquer sous forme de tableau, comme

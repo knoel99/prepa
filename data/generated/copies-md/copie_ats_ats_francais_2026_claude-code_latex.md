@@ -151,7 +151,9 @@ instrumentalisé; la Nature ouvre l'être
 
 Le tableau fait apparaître les deux points de compression maximale : les unités 11 à 14, très développées dans le texte (environ 175 mots) mais rhétoriquement redondantes, se résument en une trentaine
 de mots; à l'inverse l'unité 9, courte, est la thèse : elle doit être restituée intégralement, dans ses
-tssreuoujeilsetmmmeoênmmt.ee.n.dtsem(laaaiusdtsirsuesrertreotguaattrido»n, $\rightarrow$.qurieensctonlatrcehaavrencièsroei l $\rightarrow$ ogitqruaensdfoertmoauttiolne)t,eyxtceom—preits,laacgcreassdoaitrieomne«ntn,olne
+trois moments (autre regard $\rightarrow$ rencontre avec soi $\rightarrow$ transformation), y compris la gradation « non
+seulement... mais surtout », qui est la charnière logique de tout le texte — et, accessoirement, le
+sujet même de la dissertation.
 
 **Le résumé rédigé**
 
@@ -531,8 +533,8 @@ La thèse de Chanvallon et Héas est donc recevable — mais elle n'a été jusq
 **Ce que fait la partie.** Elle accorde. C'est le geste le plus difficile à tenir pour un candidat, parce
 qu'il donne l'impression de ne rien dire. Il faut donc que le « oui » soit lui-même une construction :
 ici, les trois sous-parties ne répètent pas la citation, elles la décomposent selon ses trois moments
-U(anut«reofuaiço»nbdieenvfoaiirt $\rightarrow$ estinuitnia«tioouni $\rightarrow$ » qreutioeuxrpsluiqruseoip)oeutrqfouuorinliasstehnètsàe cehstacpulanuusnibalep,pnuointeuxntu«eloduiist»inqcut.i
-
+(autre façon de voir $\rightarrow$ initiation $\rightarrow$ retour sur soi) et fournissent à chacun un appui textuel distinct.
+Un « oui » bien fait est un « oui » qui explique pourquoi la thèse est plausible, non un « oui » qui
 la paraphrase.
 
 **Le piège du placage.** Sur ce thème, la faute la plus fréquente consiste à traiter Verne comme un
@@ -761,7 +763,8 @@ citation, mérite ses guillemets.
 
 Expérience
 Nature Technique $(_{Aronnax}$ Récit Transformation
-(l'océan) (le Nautilus) immergé) (le manuscrit) (du lecteur aussi)
+(l'océan) (le Nautilus) (le manuscrit) (du lecteur aussi)
+immergé)
 
 le récit reconfigure la « nature acceptable » (Lussault)
 

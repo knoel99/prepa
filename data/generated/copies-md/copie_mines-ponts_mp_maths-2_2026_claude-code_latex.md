@@ -96,11 +96,13 @@ en élimine un. On démontre une égalité d'ensembles, donc par double inclusio
 
 **Rédaction.** Inclusion $\supseteq$. Soit $\theta \in \mathbb{R}$. On calcule
 
-$tR_{\theta}R_{\theta} = \bigl(-cosisn\theta\theta csoins\theta\theta\bigr)\bigl(csoins\theta\theta -cosisn\theta\theta\bigr) = \bigl(cos^{2} \theta +0 sin^{2} \theta sin_{2} \theta +0 cos_{2} \theta\bigr) = I_{2},$
+$t \bigl( cos\theta sin\theta\bigr)\bigl(cos\theta -sin\theta\bigr) \bigl(cos^{2} \theta + sin^{2} \theta 0 \bigr)$
+$R_{\theta}R_{\theta} = = 2 2 = I_{2},$
+$-sin\theta cos\theta sin\theta cos\theta 0 sin \theta + cos \theta$
 
-et $detR_{\theta} = cos^{2} \theta + sin^{2} \theta =\bigl(1$. Do $\bigr)$ nc $R_{\theta} \in SO_{2}(\mathbb{R})$.
+et $detR_{\theta} = cos^{2} \theta + sin^{2} \theta = 1$. Donc $R_{\theta} \in SO_{2}(\mathbb{R})$.
 
-$a b$
+$\bigl(a b\bigr)$
 Inclusion $\subseteq$. Soit $M = \in SO_{2}(\mathbb{R})$, de colonnes $C_{1} = (a,c)$ et $C_{2} = (b,d)$. La relation
 $c d$
 $tMM = I_{2}$ signifie exactement que $(C_{1},C_{2})$ est une famille orthonormée de $\mathbb{R}^{2}$ :
@@ -111,9 +113,9 @@ De $a^{2} + c^{2} = 1$ on tire, par surjectivité de $t \mapsto (cost,sint)$ de 
 de $\theta \in \mathbb{R}$ tel que $a = cos\theta$ et $c = sin\theta$. Le vecteur $C_{2}$ appartient à $(\mathbb{R}C_{1})^{\perp}$, qui est une droite
 vectorielle de $\mathbb{R}^{2}$ (orthogonal d'une droite en dimension 2), dirigée par $u = (-sin\theta,cos\theta)$, vecteur
 unitaire et orthogonal à $C_{1}$. Les seuls vecteurs unitaires de la droite $\mathbb{R}u$ sont $u$ et $-u$, d'où deux cas.
-Cas $C_{2} = u$. Alors $M = R_{\theta}\bigl($, et $detM = 1 \bigr)$: ce cas est compatible avec $M \in SL_{2}(\mathbb{R})$.
+Cas $C_{2} = u$. Alors $M = R_{\theta}$, et $detM = 1$ : ce cas est compatible avec $M \in SL_{2}(\mathbb{R})$.
 
-$cos\theta sin\theta 2 2$
+$\bigl(cos\theta sin\theta \bigr) 2 2$
 Cas $C_{2} = -u$. Alors $M =$ et $detM = -cos \theta - sin \theta = -1 /= 1$ : ce cas est
 $sin\theta -cos\theta$
 exclu par l'hypothèse $M \in SL_{2}(\mathbb{R})$.
@@ -160,14 +162,13 @@ $\Vert M\Vert^{2} = tr(^{t}MM) = tr(I_{n}) = n,$
 $\sqrt{n}$
 donc $O_{n}(\mathbb{R})$ est inclus dans la sphère de rayon : il est borné. Fermé et borné dans l'espace
 vectoriel normé $\mathcal{M}_{n}(\mathbb{R})$, de dimension finie, $O_{n}(\mathbb{R})$ est compact.
-$det\bigl($ N $O$ on $($- $\mathbb{R}$ co$)$ n $\bigr)$ n $\subseteq$ ex $\{$ it$-$ é $1$ p$,$ a $1$ r $\}$.arPcos.soSnis $MS \in=Od_{n}ia(g\mathbb{R}()-$, $1$ a$,$ lo $1$ r$,$ s$..d.e,t1(M)$ :$)o^{2}$ n $=$ a $d_{t}eStS(^{t}M=)Sd_{2}et=(MI)$, $=$ do $d$ n $e$ c $t(S^{t}M\in MO) =(\mathbb{R}1)$,,daovnecc
-
-$n n n$
+Non-connexité par arcs. Si $M \in O_{n}(\mathbb{R})$, alors $det(M)^{2} = det(^{t}M)det(M) = det(^{t}MM) = 1$, donc
+$det\bigl(O_{n}(\mathbb{R})\bigr) \subseteq \{-1,1\}$. Posons $S = diag(-1,1,...,1)$ : on a $tSS = S^{2} = I_{n}$, donc $S \in O_{n}(\mathbb{R})$, avec
 $detS = -1$, tandis que $I_{n} \in O_{n}(\mathbb{R})$ avec $detI_{n} = 1$.
-e $h$ t $=\gamma$ S $($ u $1d$ p$)e$ p $t=$ o $\circ$ so $S\gamma$ n.seLspt'aapcropnll'itaciabntsuiuoerndde $d$ e $e$ q $[t0$ u$,$ é'i $1$ tla$]$ nedxtaiscntosent $\mathbb{R}$ uinn,uacevheseucmr $h$ in $\mathcal{M}(0\gamma)_{n}(=:\mathbb{R})[01,$ (f $1$ oe$]$ tn $\rightarrow$ c $h$ ti $($ o $1O$ n$)^{n}$ p $=($ o $\mathbb{R}$ l$)$ y$-$ nc $1$ oo.mnLtiaienleuthdaéevosercècmo $\gamma$ ee $($ ffi $0$ d$)$ ciee $=$ sntvs $I$ a$)^{n}$-,
-
-l $d$ e $e$ u $t$ r $\bigl($ s $O$ in $($ t $\mathbb{R}$ er$)$ m $\bigr)$ é $\subseteq$ di $\{$ a$-$ ir $1$ es$,1$ f $\}$ o.urnit $t_{0} \in]0,1[$ tel que $h(t_{0}) = 0$, c'est-à-dire $det\gamma(t_{0}) = 0$ : cela contredit
-$n$
+Supposons par l'absurde qu'il existe un chemin $\gamma : [0,1] \rightarrow O_{n}(\mathbb{R})$ continu avec $\gamma(0) = I_{n}$
+et $\gamma(1) = S$. L'application $det$ étant continue sur $\mathcal{M}_{n}(\mathbb{R})$ (fonction polynomiale des coefficients),
+$h = det\circ\gamma$ est continue de $[0,1]$ dans $\mathbb{R}$, avec $h(0) = 1$ et $h(1) = -1$. Le théorème des valeurs intermédiaires fournit $t_{0} \in]0,1[$ tel que $h(t_{0}) = 0$, c'est-à-dire $det\gamma(t_{0}) = 0$ : cela contredit
+$det\bigl(O_{n}(\mathbb{R})\bigr) \subseteq \{-1,1\}$.
 Il n'existe donc aucun chemin dans $O_{n}(\mathbb{R})$ joignant $I_{n}$ à $S$ : $O_{n}(\mathbb{R})$ n'est pas connexe par arcs. $\square$
 
 $det$ devrait s'annuler (T.V.I.)
@@ -205,9 +206,9 @@ coïncidant en $I_{n}$). Montrons la propriété
 $\mathcal{P}(n) :$ « pour tout $M \in SO_{n}(\mathbb{R}),$ il existe un chemin continu de $[0,1]$ dans $SO_{n}(\mathbb{R})$ de $M$ à $I_{n}$ »
 
 par récurrence sur $n \geq 2$.
-ceotnvtIéinrniiufitiea(sl $\gamma$ ies $($ sa $0$ tc$)$ ioo $=$ enffi $Rn$ ci $=$ e $=$ n $2$ t $M$ s. Ds,o'na $\gamma$ pt $(1$ r $c$ è$)o$ s $=s$ l $\bigl($ a $(R1$ qu$-$ e $=$ s $t$ t$)I$ i $\theta$ o $\bigr)$.ne2t, $\pm Msi=n\bigl(R(1^{\theta}-$ po $t$ u$)\theta$ r $\bigr)$ u),nà $\theta$ v $\in$ al $\mathbb{R}$ eu.rLsedcahnesm $S$ in $O\gamma_{2}(:\mathbb{R}t)\mapsto$ (qu $Re^{(}s^{1}t^{-}$ i $o^{t)}n^{\theta}$ e2s)t,
-
-$\theta 0 2$
+Initialisation $n = 2$. D'après la question 2, $M = R_{\theta}$ pour un $\theta \in \mathbb{R}$. Le chemin $\gamma : t \mapsto R_{(1-t)\theta}$ est
+continu (ses coefficients sont $cos\bigl((1 - t)\theta\bigr)$ et $\pm sin\bigl((1 - t)\theta\bigr)$), à valeurs dans $SO_{2}(\mathbb{R})$ (question 2),
+et vérifie $\gamma(0) = R_{\theta} = M$, $\gamma(1) = R_{0} = I_{2}$.
 Hérédité. Soit $n \geq 3$; supposons $\mathcal{P}(n - 1)$. Soit $M \in SO_{n}(\mathbb{R})$ et $y = Me_{1}$, où $(e_{1},...,e_{n})$ est la
 base canonique de $E$. Comme $M$ est orthogonale, $\Vert y\Vert = \Vert e_{1}\Vert = 1$.
 Étape 1 : ramener $y$ sur $e_{1}$. Construisons un chemin $t \mapsto P_{t}$ continu, à valeurs dans $SO_{n}(\mathbb{R})$,
@@ -218,13 +219,14 @@ $y = cos(\theta_{0})e_{1} + sin(\theta_{0})w$ avec $cos\theta_{0} = \langle y,e_
 $(e_{1},w)$ en une base orthonormée $\mathcal{B} = (e_{1},w,u_{3},...,u_{n})$ de $E$, de matrice de passage $U \in O_{n}(\mathbb{R})$
 depuis la base canonique. Posons
 
-$P_{t} = U \bigl(R^{-}0^{t\theta0} I_{n}0_{-2}\bigr)U^{-1}.$
+$\bigl(R_{-t\theta0} 0 \bigr) -_{1}$
+$P_{t} = U U .$
+$0 I_{n-2}$
 
 Chaque $P_{t}$ est produit de matrices orthogonales de déterminant $1$ (car $detR_{-t\theta0} = 1$ et $detU^{-1} =$
 $(detU)^{-1}$), donc $P_{t} \in SO_{n}(\mathbb{R})$; l'application $t \mapsto P_{t}$ est continue; $P_{0} = I_{n}$ ; enfin, en identifiant le
-$\bigl(p_{1}$ la $\bigr)$ n $Vect(e_{1},w)$ à $\mathbb{R}^{2}$ via $(e_{1},w)$, le vecteur $y$ a pour coordonnées $(cos\theta_{0},sin\theta_{0})$ et $R_{-\theta0}\bigl(_{sin\theta0}^{cos\theta0}\bigr) =$
-
-$0$ , donc $P_{1}y = e_{1}$.
+plan $Vect(e_{1},w)$ à $\mathbb{R}^{2}$ via $(e_{1},w)$, le vecteur $y$ a pour coordonnées $(cos\theta_{0},sin\theta_{0})$ et $R_{-\theta0}\bigl(_{sin\theta0}^{cos\theta0}\bigr) =$
+$\bigl(_{0}^{1}\bigr)$, donc $P_{1}y = e_{1}$.
 — Si $y = -e_{1}$, on choisit un vecteur unitaire $w$ orthogonal à $e_{1}$ (possible car $n \geq 2$) et on reprend
 la construction précédente avec $\theta_{0} = \pi$ : alors $y = cos(\pi)e_{1} + sin(\pi)w$ et $P_{1}y = e_{1}$ de la même
 façon.
@@ -234,12 +236,14 @@ $M$ (en $t = 0$) à $M^{\prime} := P_{1}M$ (en $t = 1$), et $M^{\prime}e_{1} = P
 donc $\mathbb{R}e_{1}$, et par orthogonalité elle stabilise aussi $(\mathbb{R}e_{1})^{\perp} = Vect(e_{2},...,e_{n})$ : en effet, si $x \perp e_{1}$,
 alors $\langle M^{\prime}x,e_{1}\rangle = \langle M^{\prime}x,M^{\prime}e_{1}\rangle = \langle x,e_{1}\rangle = 0$. Par conséquent
 
-$M^{\prime} = \bigl(10 M0_{\prime\prime}\bigr), M^{\prime\prime} \in \mathcal{M}_{n-1}(\mathbb{R}),$
+$\prime \bigl(1 0 \bigr) \prime_{\prime}$
+$M = \prime_{\prime} , M \in \mathcal{M}_{n-1}(\mathbb{R}),$
+$0 M$
 
 et l'égalité $tM^{\prime}M^{\prime} = I_{n}$ donne $tM^{\prime\prime}M^{\prime\prime} = I_{n-1}$, tandis que $detM^{\prime\prime} = detM^{\prime} = 1$ : donc $M^{\prime\prime} \in$
-$SO_{n-1}(\mathbb{R})$. Par $\mathcal{P}(n - 1)$, il e $\bigl($ x $1$ iste u $0$ n $\bigr)$ chemin continu $\Gamma$ de $[0,1]$ dans $SO_{n-1}(\mathbb{R})$ avec $\Gamma(0) = M^{\prime\prime}$ et
-
-$\Gamma(1) = I_{n-1}$ ; le chemin $t \mapsto$ est continu, à valeurs dans $SO_{n}(\mathbb{R})$, et joint $M^{\prime}$ à $I_{n}$.
+$SO_{n-1}(\mathbb{R})$. Par $\mathcal{P}(n - 1)$, il existe un chemin continu $\Gamma$ de $[0,1]$ dans $SO_{n-1}(\mathbb{R})$ avec $\Gamma(0) = M^{\prime\prime}$ et
+$\bigl(1 0 \bigr) \prime$
+$\Gamma(1) = I_{n-1}$ ; le chemin $t \mapsto$ est continu, à valeurs dans $SO_{n}(\mathbb{R})$, et joint $M$ à $I_{n}$.
 $0 \Gamma(t)$
 En concaténant les deux chemins, on joint $M$ à $I_{n}$ dans $SO_{n}(\mathbb{R})$, ce qui établit $\mathcal{P}(n)$.
 
@@ -274,16 +278,17 @@ dégénéré à traiter à part : le plan de rotation n'y est plus déterminé.
 est donc d'indice 2. Un sous-groupe intermédiaire est alors nécessairement l'un des deux, ce qui se
 démontre par une simple disjonction et un argument de classe à gauche.
 
-$\{$ **R** (m $M$ **é** u **d** l $\in$ **a** ti **c** p $O$ **t** li **i** c **o** $($ a **n** $\mathbb{R}$ t**.** i$)$ v$,$ itN $d$ é $e$ od $t$ tu $M$ onds $=$ ét $\delta$ e $1$ r$:\}$ m $O=$ i $n^{n}($ a $S\mathbb{R}$ n $O$ t$)$), $\rightarrow(\mathbb{R}$ su$)\{$ r.j$-$ ec $1$ t$,$ i $1$ f $\}$ (qluaersetsiotrnic3ti:on $\delta($ d $I_{n}$ e$)d=et1$:ect'e $\delta$ s $($ t $S$ u$)$ n $=$ m$-$ o $1$ r)p,hdisemneoydaeug $k$ r $e$ o $r$ u $\delta$ pe $=$ s
-
-$n n$
+**Rédaction.** Notons $\delta : O_{n}(\mathbb{R}) \rightarrow \{-1,1\}$ la restriction de $det$ : c'est un morphisme de groupes
+(multiplicativité du déterminant), surjectif (question 3 : $\delta(I_{n}) = 1$ et $\delta(S) = -1$), de noyau $ker\delta =$
+$\{M \in O_{n}(\mathbb{R}), detM = 1\} = SO_{n}(\mathbb{R})$.
 Soit $H$ un sous-groupe de $O_{n}(\mathbb{R})$ contenant $SO_{n}(\mathbb{R})$. Deux cas.
 Cas 1 : $H \subseteq SO_{n}(\mathbb{R})$. Alors, avec l'hypothèse $SO_{n}(\mathbb{R}) \subseteq H$, on a $H = SO_{n}(\mathbb{R})$.
 Cas 2 : $H /\subseteq SO_{n}(\mathbb{R})$. Il existe $A \in H$ avec $detA /= 1$, donc $detA = -1$. Soit $B \in O_{n}(\mathbb{R})$
 quelconque.
 — Si $detB = 1$, alors $B \in SO_{n}(\mathbb{R}) \subseteq H$.
-— S(pgirro $d$ odu $e$ u $t$ pi $B$ te.), $=$ do$-$ n $1$ c, $Aa^{-}$ l $o^{1}$ r $B$ s $d\in etS(AO_{n}^{-}(^{1}\mathbb{R}B\right)\subseteq=Hde$; $t($ p $A$ ar$)^{-}s^{1}$ u $d$ it $e$ e $t(BB)==A\left(-A1^{-})^{- 1}B^{1})\times\in(-H1$,$)$ p $=$ uis $1$ q,ueet $HA^{-}$ e $s^{1}$ t $B$ st $\in$ ab $O$ l $e^{n}($ p $\mathbb{R}$ ar$)$
-
+— Si $detB = -1$, alors $det(A^{-1}B\right) = det(A)^{-1} det(B) = \left(-1)^{-1} \times (-1) = 1$, et $A^{-1}B \in O_{n}(\mathbb{R})$
+(groupe), donc $A^{-1}B \in SO_{n}(\mathbb{R} \subseteq H$ ; par suite $B = A A^{-1}B) \in H$, puisque $H$ est stable par
+produit.
 Dans les deux cas $B \in H$, donc $O_{n}(\mathbb{R}) \subseteq H$, et comme $H \subseteq O_{n}(\mathbb{R})$ par hypothèse, $H = O_{n}(\mathbb{R})$.
 
 **Conclusion.** $H = SO_{n}(\mathbb{R})$ ou $H = O_{n}(\mathbb{R})$. $\square$
@@ -303,8 +308,9 @@ déterminant d'une telle matrice étant la signature, $SO_{n}(\mathbb{R})$ corre
 événements élémentaires ont une probabilité qui ne dépend que du nombre de coefficients égaux à 1,
 par indépendance.
 
-**Rédaction.** (a) Calcul de $P(Z_{2} \in GL_{2}(\mathbb{R}))$. Écrivons $Z_{2} = \bigl(YY_{2,1}^{1,1} YY_{2,2}^{1,2}\bigr)$, de déterminant $D =$
-
+$\bigl(Y_{1,1} Y_{1,2}\bigr)$
+**Rédaction.** (a) Calcul de $P(Z_{2} \in GL_{2}(\mathbb{R}))$. Écrivons $Z_{2} =$ , de déterminant $D =$
+$Y_{2,1} Y_{2,2}$
 $Y_{1,1}Y_{2,2} - Y_{1,2}Y_{2,1}$. Les variables $U = Y_{1,1}Y_{2,2}$ et $V = Y_{1,2}Y_{2,1}$ sont à valeurs dans $\{0,1\}$ et sont
 indépendantes (fonctions de familles disjointes de variables indépendantes). Alors
 
@@ -321,8 +327,8 @@ exactement un coefficient égal à $1$, en une ligne notée $\sigma(j)$.
 — Pour $j /= j^{\prime}$, $\langle C_{j},C_{j}\prime\rangle = \sum_{i} a_{i,j}a_{i,j}\prime = 0$; tous les termes étant positifs, aucun indice $i$ ne vérifie
 $a_{i,j} = a_{i,j}\prime = 1$, donc $\sigma(j) /= \sigma(j^{\prime})$.
 
-A $P$ in $=$ si $(\sigma\delta : \{1),..$.$.,$ R $n$ é $\}$ cip $\rightarrow$ roq $\{$ u $1$ e$,$ m$..$ e$.$ n$,n$ t, $\}$ toeustteinmjeacttriivcee,ddeonpcerbmiujetcattiivoen:a $A$ seessctollaonmneastroicrtehdoneoprmerémeus,tadtoionnc
-$\sigma i,\sigma(j) i,j$
+Ainsi $\sigma : \{1,...,n\} \rightarrow \{1,...,n\}$ est injective, donc bijective : $A$ est la matrice de permutation
+$P_{\sigma} = (\delta_{i,\sigma(j)})_{i,j}$. Réciproquement, toute matrice de permutation a ses colonnes orthonormées, donc
 appartient à $O_{n}(\mathbb{R})$. Les matrices orthogonales à coefficients dans $\{0,1\}$ sont donc exactement les
 $n!$ matrices de permutation.
 Or les événements $\{Z_{n} = P_{\sigma}\}$, $\sigma \in \mathfrak{S}_{n}$, sont deux à deux incompatibles, et par indépendance
@@ -335,8 +341,8 @@ D'où $2$
 $P\bigl(Z_{n} \in O_{n}(\mathbb{R})\bigr) = \sum_{\sigma\in\mathfrak{S}n} P(Z_{n} = P_{\sigma}) = n! p^{n}(1 - p)^{n} -^{n}.$
 
 (c) Calcul de $P(Z_{n} \in SO_{n}(\mathbb{R}))$. Comme $detP_{\sigma} = \epsilon(\sigma)$ (signature de $\sigma$), on a $P_{\sigma} \in SO_{n}(\mathbb{R})$ si
-edtonseculleemgreonutpsei a $\sigma$ lteesrtnépa $\mathfrak{A}$ ire $=$. P $k$ o $e$ u $r$ r $\epsilon n$ po $\geq$ ss $2$ è,dela $n$ s$!$ i$/$ g $2$ naétléumreen $\epsilon$ t$:$ s. $\mathfrak{S}A_{n}$ in $\rightarrow$ si $\{-1,1\}$ est un morphisme surjectif,
-$n$
+et seulement si $\sigma$ est paire. Pour $n \geq 2$, la signature $\epsilon : \mathfrak{S}_{n} \rightarrow \{-1,1\}$ est un morphisme surjectif,
+donc le groupe alterné $\mathfrak{A}_{n} = ker\epsilon$ possède $n!/2$ éléments. Ainsi
 
 $P\bigl(Z_{n} \in SO_{n}(\mathbb{R})\bigr) = \frac{n!}{2} p^{n}(1 - p)^{n^{2}-n}.$
 
@@ -449,12 +455,13 @@ $\lambda^{p} = \lambda^{p}\Vert x\Vert = \Vert G_{p}x\Vert \leq \Vert G_{p}\Vert
 
 en utilisant l'inégalité $\Vert HX\Vert \leq \Vert H\Vert\Vert X\Vert$ rappelée dans les conventions. Ainsi $\lambda^{p} \leq C$ pour **tout**
 $p \in \mathbb{Z}$.
-— Si $\lambda > 1$, alors $\lambda_{p}^{p} \rightarrow +\infty q_{-}u_{p}$ and $p \rightarrow +\infty$ : contradiction.
-— Si $\lambda < 1$, alors $\lambda = (1/\lambda) \rightarrow +\infty$ quand $p \rightarrow -\infty$ : contradiction.
+— Si $\lambda > 1$, alors $\lambda^{p} \rightarrow +\infty$ quand $p \rightarrow +\infty$ : contradiction.
+— Si $\lambda < 1$, alors $\lambda^{p} = (1/\lambda)^{-p} \rightarrow +\infty$ quand $p \rightarrow -\infty$ : contradiction.
+
 Donc $\lambda = 1$, c'est-à-dire $\Vert Gx\Vert = 1 = \Vert x\Vert$ pour tout vecteur unitaire $x$.
 Soit maintenant $v \in E$ quelconque. Si $v = 0$, $\Vert Gv\Vert = 0 = \Vert v\Vert$. Sinon, $x = v/\Vert v\Vert$ est unitaire
-dete, ppoalrarliisnaétairointé $\langle$, $a\Vert,Gb\rangle v=\Vert =_{\frac{1}{2}}\bigl(\Vert\Vert va\Vert+\Vert Gb\Vert x_{2}\Vert-=\Vert a\Vert\Vert v_{2}\Vert-$. A $\Vert$ i $b$ n $\Vert s_{2}$ i $\bigr)$, $GG$ cocnonsesrevrevelalenporromdeuietuscclaidlaieirnen,ed;opnacrplo'iudrenttoiutés
-
+et, par linéarité, $\Vert Gv\Vert = \Vert v\Vert\Vert Gx\Vert = \Vert v\Vert$. Ainsi $G$ conserve la norme euclidienne; par l'identité
+de polarisation $\langle a,b\rangle = \frac{1}{2}\bigl(\Vert a + b\Vert^{2} - \Vert a\Vert^{2} - \Vert b\Vert^{2}\bigr)$, $G$ conserve le produit scalaire, donc pour tous
 $a,b \in E$,
 $\langle^{t}GGa, b\rangle = \langle Ga,Gb\rangle = \langle a,b\rangle =\Rightarrow \langle(^{t}GG - I_{n})a, b\rangle = 0.$
 
@@ -516,9 +523,9 @@ en $M = I_{n}$, où $df(I_{n}) \cdot H = H +^{t}H$.
 dérive donc la relation de contrainte $f \circ \gamma = I_{n}$ en $0$, par la règle de dérivation le long d'un arc, et
 on lit la conclusion sur la différentielle calculée à la question 10.
 
-**R** $\gamma_{\prime}($ **é** $0$ **d**$)$ **a** $=$ **ct** $H$ **io**. **n** C**.** omSomite $H\gamma$ e $\in$ st $T$ à:vialleexuirssteda $\epsilon$ n $>$ s $O0$ e $($ t $\mathbb{R}\gamma)$,$:] - \epsilon,\epsilon[\rightarrow O_{n}(\mathbb{R})$, dérivable en $0$, avec $\gamma(0) = I_{n}$ et
+**Rédaction.** Soit $H \in T$ : il existe $\epsilon > 0$ et $\gamma :] - \epsilon,\epsilon[\rightarrow O_{n}(\mathbb{R})$, dérivable en $0$, avec $\gamma(0) = I_{n}$ et
+$\gamma^{\prime}(0) = H$. Comme $\gamma$ est à valeurs dans $O_{n}(\mathbb{R})$,
 
-$n$
 $\forall t \in] - \epsilon,\epsilon[, (f \circ \gamma)(t) =^{t}\gamma(t)\gamma(t) = I_{n}.$
 
 L'application $f$ est de classe $\mathcal{C}^{1}$ (question 10), donc différentiable en $\gamma(0) = I_{n}$, et $\gamma$ est dérivable en
@@ -568,8 +575,8 @@ Structure d'espace vectoriel. $T \subseteq \mathcal{M}_{n}(\mathbb{R})$; montron
 — $0 \in T$ : l'arc constant $\gamma(t) = I_{n}$ est à valeurs dans $O_{n}(\mathbb{R})$, dérivable en $0$, avec $\gamma(0) = I_{n}$ et
 $\gamma^{\prime}(0) = 0$. En particulier $T /= \varnothing$.
 — Stabilité par multiplication par un scalaire : soient $H \in T$, d'arc $\gamma_{H}$ défini sur $]-\epsilon,\epsilon[$, et $\lambda \in \mathbb{R}$. Si
-$\lambda O=(\mathbb{R}0)$,, $\lambda\delta H(0=) =0 \in I T$, .etSi $\delta\lambda$ es$/=$ t $0$ d,érpiovasobnles e $\delta$ n $(t)0=$ av $\gamma e_{H}$ c $(\delta\lambda_{\prime}t()0$,$)$ d $=$ éfi $\lambda$ ni $\gamma p_{\prime}$ o $($ u $0$ r$) \vert=t\vert <\lambda H\epsilon/$ ( $\vert$ d $\lambda$ é $\vert$ r:iv $\delta$ éeesdt'àunvealceoumrspdoasnées
-$n n H$
+$\lambda = 0$, $\lambda H = 0 \in T$. Si $\lambda /= 0$, posons $\delta(t) = \gamma_{H}(\lambda t)$, défini pour $\vert t\vert < \epsilon/\vert\lambda\vert$ : $\delta$ est à valeurs dans
+$O_{n}(\mathbb{R})$, $\delta(0) = I_{n}$, et $\delta$ est dérivable en $0$ avec $\delta^{\prime}(0) = \lambda\gamma_{H}^{\prime}(0) = \lambda H$ (dérivée d'une composée
 avec une fonction affine). Donc $\lambda H \in T$.
 — Stabilité par somme : démontrée ci-dessus.
 Ainsi $T$ est un sous-espace vectoriel de $\mathcal{M}_{n}(\mathbb{R})$, donc un $\mathbb{R}$-espace vectoriel. $\square$
@@ -588,8 +595,8 @@ antisymétrique donné, produire un arc explicite tracé sur $O_{n}(\mathbb{R})$
 $t \mapsto exp(tH)$ est le candidat naturel, et l'antisymétrie est exactement ce qui la rend orthogonale.
 
 **Rédaction.** Soit $H \in \mathcal{A}_{n}(\mathbb{R})$, c'est-à-dire $tH = -H$. Posons $\gamma(t) = exp(tH)$ pour $t \in \mathbb{R}$.
-les $\gamma$ soemsmt àesvaplaerutriseldleasnsde $O_{n}$ la $(\mathbb{R}$ s$)$ é.riLea tra $t$ n $H$ s $p_{k}$ o$/$ s $k$ it$!$ ioent eesnt lpinaéssaairneteàt cloanltiimnuitee,s $u_{t}$ r $ex\mathcal{M}p(_{n}t(H\mathbb{R}\right)$; $=$ en $e$ t $x$ r $p$ a $\bigl($ n $ts_{t}$ p $H$ os $\bigr)$ an $=$ t
-$\sum^{k}$
+$\gamma$ est à valeurs dans $O_{n}(\mathbb{R})$. La transposition est linéaire et continue sur $\mathcal{M}_{n}(\mathbb{R}\right)$; en transposant
+les sommes partielles de la série $\sum^{k}t H^{k}/k!$ et en passant à la limite, $t exp(tH = exp\bigl(t^{t}H\bigr) =$
 $exp(-tH)$. Les matrices $tH$ et $-tH$ commutent, donc
 
 $t\gamma(t)\gamma(t) = exp(-tH)exp(tH) = exp(-tH + tH) = exp(0) = I_{n},$
@@ -622,7 +629,8 @@ $diag(t,1/t,1,...,1)$ sont de déterminant $1$ et de norme arbitrairement grande
 
 **Rédaction.** Comme $n \geq 2$, on peut poser, pour $t > 0$,
 
-$D_{t} = diag\Bigl(t, \frac{1}{t},1,...,1\Bigr) \in \mathcal{M}_{n}(\mathbb{R}), detD_{t} = t \times \frac{1}{t} \times 1 \times \cdot\cdot\cdot \times 1 = 1,$
+$\Bigl( \Bigr)$
+$D_{t} = diag t, \frac{1}{t},1,...,1 \in \mathcal{M}_{n}(\mathbb{R}), detD_{t} = t \times \frac{1}{t} \times 1 \times \cdot\cdot\cdot \times 1 = 1,$
 
 donc $D_{t} \in SL_{n}(\mathbb{R})$. Or
 
@@ -633,8 +641,8 @@ global. $\square$
 
 $8$
 
-$2 6 g \rightarrow +\infty$
-$=$
+$2 g \rightarrow +\infty$
+$= 6$
 $n$
 r
 uo $4$
@@ -662,15 +670,15 @@ calcul. Pour les gradients, on identifie la différentielle à un produit scalai
 euclidien. Pour $det$, on utilise sa $n$-linéarité par rapport aux colonnes, puis le développement selon
 une colonne, qui fait apparaître exactement les cofacteurs.
 
-**Rédaction.** Régularité. $g(M) = tr(^{t}MM) = \sum_{i,j} m^{2}$ est une fonction polynomiale des coefficpioelnytnsodmeia $M$ le.;Tdoeumteêsmdee,ulxasfoonrtmduolencdedeLceliabsnsiez $\mathcal{C}d_{\infty}et$, $(M$ en$)$ p $=$ a $\sum_{\sigma\in\mathfrak{S}n}^{ij}$ rticulier $\mathcal{C}\epsilon(_{1}\sigma$, $)$ su $\prod_{i}$ r $\mathcal{M}m\sigma\left(i\mathbb{R}),i)$.montre que $det$ est
-
-$n$
+**Rédaction.** Régularité. $g(M) = tr(^{t}MM) = \sum_{i,j} m^{2}$ est une fonction polynomiale des coefficients de $M$ ; de même, la formule de Leibniz $det(M) =\sum_{\sigma\in\mathfrak{S}n}^{ij} \epsilon(\sigma)\prod_{i} m_{\sigma} i_{),i}$ montre que $det$ est
+$\infty 1 \left($
+polynomiale. Toutes deux sont donc de classe $\mathcal{C}$ , en particulier $\mathcal{C}$ , sur $\mathcal{M}_{n} \mathbb{R})$.
 Gradient de $g$. Pour $M,H \in \mathcal{M}_{n}(\mathbb{R})$,
 
 $g(M +H) = tr\bigl(^{t}(M +H)(M +H)\bigr) = g(M)+tr(^{t}MH)+tr(^{t}HM)+g(H) = g(M)+2\langle M,H\rangle+\Vert H\Vert^{2},$
 
-cvaiern $t$ t $rd(^{t}gH(MM\right)\cdot=Ht=r\bigl(^{t}2(\langle^{t}MH,MH)\rangle\bigr)$, $=$ don $tr$ c $(^{t}MH)$. Comme $H \mapsto 2\langle M,H\rangle$ est linéaire et $\Vert H\Vert^{2} = o(\Vert H\Vert)$, il
-
+car $tr(^{t}HM\right) = tr\bigl(^{t}(^{t}HM)\bigr) = tr(^{t}MH)$. Comme $H \mapsto 2\langle M,H\rangle$ est linéaire et $\Vert H\Vert^{2} = o(\Vert H\Vert)$, il
+vient $dg(M \cdot H = 2\langle M,H\rangle$, donc
 $\nabla g(M) = 2M .$
 
 Gradient de $det$. Notons $C_{1}(M),...,C_{n}(M)$ les colonnes de $M$ et $H_{1},...,H_{n}$ celles de $H$. L'application $det$ est $n$-linéaire par rapport aux colonnes; la différentielle d'une application multilinéaire
@@ -708,10 +716,10 @@ l'ensemble des zéros de $h = det-1$, application $\mathcal{C}^{1}$ dont la diff
 On obtient la colinéarité des gradients, c'est-à-dire $M = \lambda Com(M)$; on transforme ensuite cette
 relation à l'aide de $Com(M) =^{t}(M^{-1})$, et la trace puis le déterminant donnent $\lambda = 1$.
 
-**R** l'o **é** u **d** v **a** er **c** t **ti** $\Omega$ **on** $=$**.** $\mathcal{M}$ Po $($ s $\mathbb{R}$ on$)$ s(q $h$ u$:$ es $\mathcal{M}$ ti $o_{n}$ n $(\mathbb{R}$ 15$)$) $\rightarrow$, et $\mathbb{R}S$, $Lh(A(\mathbb{R}))==dhe_{-}t(_{1}A(\{)0-\})$. $1$. C'est une application de classe $\mathcal{C}^{1}$ sur
-
-$n n$
-est iSnovietr $M$ sibl $\in$ e e $S$ t $L_{n}(\mathbb{R})$ un point où $g\vert_{SLn(\mathbb{R})}$ admet un extremum local. Comme $detM = 1 /= 0$, $M$
+**Rédaction.** Posons $h : \mathcal{M}_{n}(\mathbb{R}) \rightarrow \mathbb{R}$, $h(A) = det(A) - 1$. C'est une application de classe $\mathcal{C}^{1}$ sur
+l'ouvert $\Omega = \mathcal{M}_{n}(\mathbb{R})$ (question 15), et $SL_{n}(\mathbb{R}) = h^{-1}(\{0\})$.
+Soit $M \in SL_{n}(\mathbb{R})$ un point où $g\vert_{SLn(\mathbb{R})}$ admet un extremum local. Comme $detM = 1 /= 0$, $M$
+est inversible et
 
 $\nabla h(M) = \nabla det(M) = Com(M) = det(M)^{t}(M^{-1}) =^{t}(M^{-1}) /= 0$
 
@@ -768,17 +776,18 @@ un minimum global est en particulier un extremum local : la question 16 identifi
 $K = \{M \in SL_{n}(\mathbb{R}), g(M) \leq n\}.$
 
 — $K /= \varnothing$ : $I_{n} \in SL_{n}(\mathbb{R})$ et $g(I_{n}) = tr(I_{n}) = n$.
-— p $K$ aresdtefseramppél:ic $K$ ati $=$ on $d$ s $e$ c $to^{-}n^{1}$ t $($ i $\{$ n $1$ u $\}$ e$)$ s $\cap$. $g^{-1}\bigl(]-\infty,n]\bigr)$, intersection de deux images réciproques de fermés
-
+— $K$ est fermé : $K = det^{-1}(\{1\})\cap g^{-1}\bigl(]-\infty,n]\bigr)$, intersection de deux images réciproques de fermés
+par des applications continues.
 — $K$ est borné : pour $M \in K$, $\Vert M\Vert^{2} = g(M) \leq n$.
 Donc $K$ est un compact non vide de $\mathcal{M}_{n}(\mathbb{R})$ (dimension finie) et $g$ y est continue : par le théorème
 des bornes atteintes, il existe $M_{0} \in K$ tel que $g(M_{0}) = min_{K} g$. Pour $M \in SL_{n}(\mathbb{R}) \backslash K$, on a
 $g(M) > n \geq g(M_{0})$ car $I_{n} \in K$ donne $min_{K} g \leq n$. Donc $g(M_{0}) \leq g(M)$ pour tout $M \in SL_{n}(\mathbb{R})$ :
 la restriction de $g$ à $SL_{n}(\mathbb{R})$ admet un minimum global, atteint en $M_{0}$.
 Valeur du minimum et points où il est atteint. Soit $M$ un point de $SL_{n}(\mathbb{R})$ où ce minimum
-$M$ glob $\in$ a $S$ l $O$ est $($ a $\mathbb{R}$ t$)$ t,eientta. lCor'sest en particulier un extremum local de $g\vert_{SLn(\mathbb{R})}$, donc la question 16 donne
-$n t$
-$g(M) = tr(MM) = tr(I_{n}) = n.$
+global est atteint. C'est en particulier un extremum local de $g\vert_{SLn(\mathbb{R})}$, donc la question 16 donne
+$M \in SO_{n}(\mathbb{R})$, et alors
+$g(M) = tr(^{t}MM) = tr(I_{n}) = n.$
+
 Le minimum vaut donc $n$. Réciproquement, tout $M \in SO_{n}(\mathbb{R})$ appartient à $SL_{n}(\mathbb{R})$ et vérifie
 $g(M) = n$ : c'est donc un point de minimum global.
 
@@ -808,21 +817,24 @@ image est un sous-groupe borné de $\mathbb{R}^{\ast}$ (image continue du compac
 donc réduit à $\{1\}$.
 
 **Rédaction.** Sous-groupes bornés de $(\mathbb{R}^{\ast},\times)$. Soit $H$ un sous-groupe borné de $\mathbb{R}^{\ast}$ et soit $x \in H$.
-$k$ Cmoê $\rightarrow$ mmme $+$ e $\infty$ co $H$ n, tcreeasqdtuiciutncioonng.rtorDeudopinetc,la $x\vert x^{k}$ b $\vert$ o $\in=$ rn $H$ i $1$ t,udspoeoiu;trs $x$ it $\vert$ o $\in x$ u $\vert$ t $\{<-k11\in,$ ( $1$ e $\}\mathbb{Z}$ t . $x$: Sa$/=$ iin $0\vert$ s $x$ ic $\vert$ a $H>$ r $x\subseteq1\in$, $\{$ a$-\mathbb{R}$ l $o^{\ast}1$ r)$,$ s, $1$ a $\}\vert x$ l. $o^{k}$ Rr $\vert$ sé $=\vert$ c $x$ i $p^{-}\vert xr^{k}$ o $\vert\vert^{k}$ q $=$ u $\rightarrow$ e $\vert$ m $x\vert+e^{-}$ n $\infty^{k}$ t, $\rightarrow\{$ q $1$ u $+\}$ a $\infty$ nedt,
-
+Comme $H$ est un groupe, $x^{k} \in H$ pour tout $k \in \mathbb{Z}$. Si $\vert x\vert > 1$, alors $\vert x^{k}\vert = \vert x\vert^{k} \rightarrow +\infty$ quand
+$k \rightarrow +\infty$, ce qui contredit la bornitude; si $\vert x\vert < 1$ (et $x /= 0$ car $x \in \mathbb{R}^{\ast}$), alors $\vert x^{-k}\vert = \vert x\vert^{-k} \rightarrow +\infty$,
+même contradiction. Donc $\vert x\vert = 1$, soit $x \in \{-1,1\}$ : ainsi $H \subseteq \{-1,1\}$. Réciproquement, $\{1\}$ et
 $\{-1,1\}$ sont des sous-groupes de $\mathbb{R}^{\ast}$, manifestement bornés. Les sous-groupes bornés de $(\mathbb{R}^{\ast},\times)$ sont
 donc exactement
 $\{1\}$ et $\{-1,1\}.$
 
-cdoenutxCinomuneossér)qp.uhSeionsmnceei.msLa:'ga $\varphi$ epp $\delta$ pl $($ ai $\mathbb{U}$ cra$)$ thieyospntou $\delta$ tnh $=$ èssoe $d$ u, $e$ s $dt$-g $e\circ$ r $t\varphi$ odu$:$ epe $\mathbb{U}G$ d $L\rightarrow e_{n}\mathbb{R}(\mathbb{R}\mathbb{R}_{\ast}^{\ast})$; ced'seatsntusdn $\mathbb{R}$ e $m^{\ast}$ p)ol,urcpsohln'iitsmimnaueged(cecoogmnrtpoiuonspuéeeesdd(uc'aocpmopmplipocsaaécteitod $\mathbb{U}$ nes,
-
+Conséquence. L'application $\delta = det\circ\varphi : \mathbb{U} \rightarrow \mathbb{R}^{\ast}$ est un morphisme de groupes (composée de
+deux morphismes : $\varphi$ par hypothèse, $det$ de $GL_{n}(\mathbb{R})$ dans $\mathbb{R}^{\ast}$), continu (composée d'applications
+continues). Son image $\delta(\mathbb{U})$ est un sous-groupe de $\mathbb{R}^{\ast}$ ; c'est de plus l'image continue du compact $\mathbb{U}$,
 donc une partie compacte, en particulier bornée, de $\mathbb{R}$. D'après ce qui précède, $\delta(\mathbb{U}) \subseteq \{-1,1\}$.
 Enfin, $\mathbb{U}$ est connexe par arcs : c'est l'image de $\mathbb{R}$, connexe par arcs, par l'application continue
 $t \mapsto e^{it}$. Donc $\delta(\mathbb{U})$ est connexe par arcs, comme image continue d'une partie connexe par arcs.
 Comme $\delta(1) = det(I_{n}) = 1$ (un morphisme de groupes envoie le neutre sur le neutre), s'il existait
 $z \in \mathbb{U}$ avec $\delta(z) = -1$, un chemin continu de $1$ à $-1$ tracé dans $\delta(\mathbb{U}) \subseteq \{-1,1\}$ prendrait, par
 le théorème des valeurs intermédiaires, la valeur $0 \in/ \{-1,1\}$ : contradiction. Donc $\delta(\mathbb{U}) = \{1\}$,
-c'est-à-dire $\forall z \in \mathbb{U}, det\bigl(\varphi(z)\bigr) = 1,$ soit $\varphi(\mathbb{U}) \subseteq SL_{n}(\mathbb{R}).$
+c'est-à-dire
+$\forall z \in \mathbb{U}, det\bigl(\varphi(z)\bigr) = 1,$ soit $\varphi(\mathbb{U}) \subseteq SL_{n}(\mathbb{R}).$
 
 $\square$
 
@@ -850,18 +862,20 @@ Il vient, avec l'inégalité $\Vert BX\Vert_{2} \leq \Vert B\Vert\Vert X\Vert_{2
 
 $\vert\lambda\vert^{k} \Vert X\Vert_{2} = \Vert A^{k}X\Vert_{2} \leq \Vert A^{k}\Vert\Vert X\Vert_{2} \leq C \Vert X\Vert_{2},$
 
-Deqtuoacnnocdm $\vert\lambda$ m $k\vert$ e $=\rightarrow\Vert1X+$, $\Vert$ s $\infty o^{2}$ it;$/=$ si $0$, $\vert\lambda\vert\vert\lambda\vert<^{k} \leq1$, $C$ il tpeonudr vteorust $+k\infty\in$ q $\mathbb{Z}$ u.aSnid $\vert\lambda k\vert \rightarrow> 1-$, $\infty$ le.mDeamnsbrleesddeeguaxucchaes,tceonndtrvaedrisct $+$ io $\infty$ n.
-
+et comme $\Vert X\Vert_{2} /= 0$, $\vert\lambda\vert^{k} \leq C$ pour tout $k \in \mathbb{Z}$. Si $\vert\lambda\vert > 1$, le membre de gauche tend vers $+\infty$
+quand $k \rightarrow +\infty$; si $\vert\lambda\vert < 1$, il tend vers $+\infty$ quand $k \rightarrow -\infty$. Dans les deux cas, contradiction.
+Donc $\vert\lambda\vert = 1$, soit
 $Sp_{\mathbb{C}}\bigl(\varphi(z)\bigr) \subseteq \mathbb{U}.$
 
 $\square$
 
 **Commentaire du correcteur.** C'est la question 9 en habit neuf : même mécanique (sous-groupe
 borné $+$ puissances entières), mais appliquée à une valeur propre complexe d'une matrice réelle.
-D—eusoxitpooninitnsvdoequveiguilnaencneor:md'eusnuebpoardrto,nln'iéneé,gsaoliitté, c $\vert$ o $\lambda$ m $\vert \leq$ me $\Vert A$ ic $\Vert$ i,no'nesrtedliécmiteonqturee penoudreuuxnelignnoerms $\Vert$ e $B$ a $X$ da $\Vert$ pté $\leq$ e
-$2$
+Deux points de vigilance : d'une part, l'inégalité $\vert\lambda\vert \leq \Vert A\Vert$ n'est licite que pour une norme adaptée
+— soit on invoque une norme subordonnée, soit, comme ici, on redémontre en deux lignes $\Vert BX\Vert_{2} \leq$
 $\Vert B\Vert\Vert X\Vert_{2}$ pour la norme euclidienne canonique, ce qui vaut aussi pour $X$ complexe. D'autre part, il
-afavuetc e $\varphi$ x $($ p $zl_{k}$ o$)$ itsearnlsesdeirxepqosuaen $z$ t $s_{k}$ n $\in$ ég $\mathbb{U}$ at(icfs'es:tsaunnsgeruoxu,poen, dno'onbctice'nesttqvureai $\vert$, $\lambda$ m $\vert \leq$ ais $1$.cEelraresuerdpitr)o.bable : travailler
+faut exploiter les exposants négatifs : sans eux, on n'obtient que $\vert\lambda\vert \leq 1$. Erreur probable : travailler
+avec $\varphi(z^{k})$ sans dire que $z^{k} \in \mathbb{U}$ (c'est un groupe, donc c'est vrai, mais cela se dit).
 
 **Question 20**
 
@@ -904,7 +918,8 @@ dans $GL_{n}(\mathbb{R})$. Par définition de la limite ci-dessus, il existe $\e
 
 $0 < \vert x\vert \leq \eta =\Rightarrow \Vert\frac{1}{x}F(x) - I_{n}\Vert < r =\Rightarrow \frac{1}{x}F(x) \in GL_{n}(\mathbb{R}).$
 
-nPoonsonnusl $\alpha x=$ pa $\eta$ r $>$ un $0$ e.mPoautrric $x$ e $\in$ inv $[-$ er $\alpha$ si$,$ b $\alpha$ le$] \backslash$: $\{$ e $0$ ll $\}$ e,elsatminavterrisciebl $F$ e. $(x) = x \cdot \bigl(\frac{1}{x}F(x)\bigr)$ est le produit du scalair $\square$ e
+Posons $\alpha = \eta > 0$. Pour $x \in [-\alpha,\alpha] \backslash \{0\}$, la matrice $F(x) = x \cdot \bigl(\frac{1}{x}F(x)\bigr)$ est le produit du scalaire
+non nul $x$ par une matrice inversible : elle est inversible. $\square$
 
 **Commentaire du correcteur.** Le cœur est le développement $F(x) = xI_{n} + o(x)$, qu'il faut
 formuler comme une limite du taux d'accroissement et non comme un développement limité vague.
@@ -927,7 +942,8 @@ $\int_{x}^{x+\alpha} \Psi(t)dt = \int_{0}^{\alpha} \Psi(x + u)du = \int_{0}^{\al
 
 où l'avant-dernière égalité provient de la linéarité de l'intégrale et de la linéarité (donc de la continuité) de l'application $A \mapsto \Psi(x)A$ sur $\mathcal{M}_{n}(\mathbb{R})$, qui commute donc à l'intégrale. D'après la question 21, $\alpha \in [-\alpha,\alpha] \backslash \{0\}$ donc $F(\alpha)$ est inversible; en multipliant à droite par $F(\alpha)^{-1}$ :
 
-$\forall x \in \mathbb{R}, \Psi(x) = \bigl(\int_{x}^{x+\alpha} \Psi(t)dt\bigr)F(\alpha)^{-1}.$
+$\forall x \in \mathbb{R}, \Psi(x) = \int_{x}^{x+\alpha} \Psi(t)dt F(\alpha) .$
+$\bigl( \bigr) -_{1}$
 
 Régularité de $\Psi$. Par la relation de Chasles, $\int_{x}^{x+\alpha} \Psi(t)dt = F(x + \alpha) - F(x)$, donc
 
@@ -967,17 +983,18 @@ L'application $A \mapsto \Psi(x)A$ étant linéaire donc dérivable, et $\Psi$ �
 dérive en $h = 0$ :
 $\Psi^{\prime}(x) = \Psi(x)\Psi^{\prime}(0) = \Psi(x)M.$
 
-$\mathbb{R}$ dDeédréivriéveéede $A$ l' $e$ e $x$ x $p$ po $(x$ n $A$ en$)$ ti $=$ elle $ex$. $p$ P $($ o $x$ u $A$ r$)AA \in$: e $\mathcal{M}$ n $n$ eff $(\mathbb{R}$ et$)$, fi $e$ x $x$ é $p$ e $\bigl($, $(x$ l'a $+$ pp $h$ li$)$ c $A$ a $\bigr)$ tio $=$ n $exx\mapsto p(xeAxp)(exxAp()h$ e $A$ s$)$ t d(léersivmabalteriscuesr
-
+Dérivée de l'exponentielle. Pour $A \in \mathcal{M}_{n}(\mathbb{R})$ fixée, l'application $x \mapsto exp(xA)$ est dérivable sur
+$\mathbb{R}$ de dérivée $Aexp(xA) = exp(xA)A$ : en effet, $exp\bigl((x + h)A\bigr) = exp(xA)exp(hA)$ (les matrices
 $xA$ et $hA$ commutent) et, comme au calcul de la question 13, $exp(hA) = I_{n} + hA + o(h)$, d'où
-$e$ d $x$ é $p$ ri $($ v $($ é $x$ e $+-Mh)Aex)p=(-exxMp()xA=)-+exhpe(x-px(xMA\right)MA$ . $+ o(h)$. En particulier, $x \mapsto exp(-xM)$ est dérivable de
-
+$exp((x + h)A) = exp(xA) + hexp(xA\right)A + o(h)$. En particulier, $x \mapsto exp(-xM)$ est dérivable de
+dérivée $-M exp(-xM) = -exp(-xM M$.
 Conclusion. Posons $U(x) = \Psi(x)exp(-xM)$, produit de deux applications dérivables, donc dérivable (dérivation d'une application bilinéaire) :
 
 $U^{\prime}(x) = \Psi^{\prime}(x)exp(-xM) + \Psi(x)\bigl(-M exp(-xM)\bigr) = \Psi(x)M exp(-xM) - \Psi(x)M exp(-xM) = 0,$
 
 où l'on a utilisé que $M$ commute avec $exp(-xM)$ (somme de puissances de $M$). L'application $U$ est
-ednonmcuclotnipsltiaanntteàsudrroli'tinetpearvra $e$ ll $x$ e $p\mathbb{R}(x$, $M$ ég$)$ a,lienvàe $U$ rs $($ e $0$ d$)$ e $=ex\Psi p\left(0-)xexMp()0$:$) = I_{n}$. Ainsi $\Psi(x)exp(-xM) = I_{n}$, et
+donc constante sur l'intervalle $\mathbb{R}$, égale à $U(0) = \Psi\left(0)exp(0) = I_{n}$. Ainsi $\Psi(x)exp(-xM) = I_{n}$, et
+en multipliant à droite par $exp(xM)$, inverse de $exp -xM)$ :
 
 $\forall x \in \mathbb{R}, \Psi(x) = \varphi(e^{ix}) = exp(xM), M = \Psi^{\prime}(0).$
 
@@ -1021,9 +1038,8 @@ donc $\chi$ n'est pas le polynôme nul. Un polynôme non nul de $\mathbb{R}[X]$ 
 (au plus $deg \chi \leq n$); comme $\mathbb{R}$ est infini, il existe $t_{0} \in \mathbb{R}$ tel que $\chi(t_{0}) = detQ(t_{0}) /= 0$, c'est-à-dire
 $Q(t_{0}) \in GL_{n}(\mathbb{R})$.
 
-danDs e $\mathcal{M}Q\left(t\mathbb{R}_{0}\right)B$. $= AQ(t_{0})$ on tire alors $B = Q(t_{0})^{-1}AQ(t_{0})$ : les matrices $A$ et $B$ sont semblable $\square$ s
-
-$n$
+De $Q\left(t_{0}\right)B = AQ(t_{0})$ on tire alors $B = Q(t_{0})^{-1}AQ(t_{0})$ : les matrices $A$ et $B$ sont semblables
+dans $\mathcal{M}_{n} \mathbb{R}$ . $\square$
 
 **Commentaire du correcteur.** Résultat classique, mais dont la démonstration est mal maîtrisée.
 Erreur probable numéro un : conclure de $det(P_{1} + iP_{2}) /= 0$ que $detP_{1} /= 0$ ou $detP_{2} /= 0$, ce qui
@@ -1072,13 +1088,16 @@ car $\varphi$ est un morphisme de groupes, donc envoie le neutre $1$ de $\mathbb
 Spectre. Soit $\lambda \in Sp_{\mathbb{C}}(M)$ et $X \in \mathbb{C}^{n} \backslash \{0\}$ tel que $MX = \lambda X$. Alors $M^{k}X = \lambda^{k}X$ pour tout
 $k \in \mathbb{N}$, donc, pour tout $N \in \mathbb{N}$,
 
-$\Bigl(\sum_{k=0}^{N} \frac{(2\pi M)^{k}}{k!}\Bigr)X = \Bigl(\sum_{k=0}^{N} \frac{(2\pi\lambda)^{k}}{k!}\Bigr)X.$
+$\sum_{k=0}^{N} \frac{(2\pi M)^{k}}{k!} X = \sum_{k=0}^{N} \frac{(2\pi\lambda)^{k}}{k!} X.$
+$\Bigl( \Bigr) \Bigl( \Bigr)$
 
 L'application $B \mapsto BX$ étant linéaire sur un espace de dimension finie, donc continue, on peut passer
-à la limite quand $N \rightarrow +\infty$ : $exp(2\pi M)X = e_{2\pi\lambda} X.$
+à la limite quand $N \rightarrow +\infty$ :
+$exp(2\pi M)X = e^{2\pi\lambda} X.$
 
-O $\lambda b \in$ r $=e\mathbb{Z}xap$: $+(2i\pi bM$ ( $a),b=$ r $Ié^{n}$ el,sd),o $\vert$ n $ec^{2\pi}e^{2 \lambda}\vert^{\pi\lambda}=Xe^{2}=^{\pi a}X=$, $1$ pudison $\bigl($ n $ee^{2\pi}a^{\lambda} -=10\bigr)$, $X$ pu $=$ is $0e^{2}a^{i}v^{\pi b}$ ec $=X1/=$ do $0$ n,nde'o $b$ ù $\in e\mathbb{Z}^{2\pi}.^{\lambda}$ A $=$ in $1$ s.i E $\lambda$ n $=$ éc $ib$ rivaavnect
-
+Or $exp(2\pi M) = I_{n}$, donc $e^{2\pi\lambda}X = X$, puis $\bigl(e^{2\pi\lambda} -1\bigr)X = 0$ avec $X /= 0$, d'où $e^{2\pi\lambda} = 1$. En écrivant
+$\lambda = a + ib$ ( $a,b$ réels), $\vert e^{2\pi\lambda}\vert = e^{2\pi a} = 1$ donne $a = 0$, puis $e^{2i\pi b} = 1$ donne $b \in \mathbb{Z}$. Ainsi $\lambda = ib$ avec
+$b \in \mathbb{Z}$ :
 $exp(2\pi M) = I_{n}$ et $Sp_{\mathbb{C}}(M) \subseteq \{ik, k \in \mathbb{Z}\}.$
 
 $\square$
@@ -1120,18 +1139,21 @@ polynôme caractéristique de $M$ est scindé sur $\mathbb{C}$, donc $\mathbb{C}
 (théorème de d'Alembert–Gauss). Notons $Sp_{\mathbb{C}}(M) = \{\lambda_{1},...,\lambda_{r}\}$ (valeurs propres deux à deux
 distinctes) et $m_{1},...,m_{r}$ leurs multiplicités, de sorte que $\chi_{M} = \prod_{j=1}^{r}(X - \lambda_{j})^{m_{j}}$ et $\sum_{j} m_{j} = n$.
 
-sousD-e'aspparècseslecathraécotréèrmisetidqeuedsé $F$ com $=$ po $k$ s $e$ i $r$ t $\bigl($ io $M$ n e$-$ n $\lambda$ so $I$ us-$)e_{m}s_{j}$ p $\bigr)$ a,cdees cdaimraecntésiroisnti $m$ que,se,t $\mathbb{C}s^{n}$ a tersatdsuocmtimone dmiraetcrticeiedleles
-affirme que $M$ est semblable d $a^{j}$ ns $\mathcal{M}_{n}\left(\mathbb{C})$ à $u^{j}$ n $e^{n}$ matrice diagonale pa $r^{j}$ blocs
+D'après le théorème de décomposition en sous-espaces caractéristiques, $\mathbb{C}^{n}$ est somme directe des
+sous-espaces caractéristiques $F_{j} = ker\bigl(\left(M -\lambda_{j}I_{n})^{m_{j}}\bigr)$, de dimension $m_{j}$, et sa traduction matricielle
+affirme que $M$ est semblable dans $\mathcal{M}_{n} \mathbb{C})$ à une matrice diagonale par blocs
 
-$\left(T_{1}$ . $(0)\right)$
-$T = \left($ .. $\right),$
+$\left(T_{1} (0)\right)$
+$T = \left($ ... $\right),$
+
 $(0) T_{r}$
 
 où chaque $T_{j} \in \mathcal{M}_{m_{j}}(\mathbb{C})$ est triangulaire supérieure et a tous ses coefficients diagonaux égaux à $\lambda_{j}$.
 Écrivons alors $T_{j} = \lambda_{j}I_{m_{j}} + S_{j}$, où $S_{j}$ est triangulaire supérieure stricte, et posons
 
-$\left(\lambda_{1}I_{m1}$ . $(0) \right) \left(S_{1}$ . $(0)\right)$
-$D = \left($ .. $\right), N = \left($ .. $\right), T = D + N.$
+$\left(\lambda_{1}I_{m1} (0) \right) \left(S_{1} (0)\right)$
+$D = \left($ ... $\right), N = \left($ ... $\right), T = D + N.$
+
 $(0) \lambda_{r}I_{mr} (0) S_{r}$
 
 — $D$ est diagonale, et $Sp_{\mathbb{C}}(D) = \{\lambda_{1},...,\lambda_{r}\} = Sp_{\mathbb{C}}(M)$ (chaque $m_{j} \geq 1$, donc chaque $\lambda_{j}$ figure
@@ -1158,13 +1180,14 @@ question 28 (les coefficients diagonaux de $D$ sont dans $i\mathbb{Z}$).
 pour scinder l'exponentielle. La partie diagonale se calcule coefficient par coefficient et vaut $I_{n}$ grâce
 à la question 26; il reste $exp(2\pi N) = I_{n}$, ce qui est impossible pour $N /= 0$ d'après la question 25.
 
-**R** $eexx$ **é** $pp$ **d** $\left(22$ **a** $\pi\pi$ **c** $MM$ **tio** $\right)$ **n** $==$**.** $PI$ D $e$,' $x$ ad $p$ p'o $\bigl($ rù $2$ è $\pi$ s $($ l $D$ a q $+$ u $N$ es$)$ t $\bigr)$ io $Pn^{-}2^{1}$ 7(,exilpeoxniesntetie $P$ lle $\in$ de $G$ m $La^{n}$ t $($ r $\mathbb{C}$ ic$)$ etseslelemqbulaeb $M$ les) $=$, et $P$ l $($ a $D$ qu $+$ es $N$ tio$)Pn^{-}2^{1}$ 6.dAonlonres
-
-$n exp\bigl(2\pi(D + N)\bigr) = P^{-1}I_{n}P = I_{n}.$
+**Rédaction.** D'après la question 27, il existe $P \in GL_{n}(\mathbb{C})$ telle que $M = P(D + N)P^{-1}$. Alors
+$exp\left(2\pi M\right) = P exp\bigl(2\pi(D+N)\bigr)P^{-1}$ (exponentielle de matrices semblables), et la question 26 donne
+$exp 2\pi M = I_{n}$, d'où
+$exp\bigl(2\pi(D + N)\bigr) = P^{-1}I_{n}P = I_{n}.$
 
 Comme $2\pi D$ et $2\pi N$ commutent (question 27), $exp(2\pi(D + N)) = exp(2\pi D)exp(2\pi N)$.
-appCaratliceunlndenet $e$ à $xpS(p2_{\mathbb{C}}\pi(DD\right)$. $=$ Éc $S$ r $p$ i $v_{\mathbb{C}}$ o $($ n $M$ s $)D\subseteq=i\mathbb{Z}di$ ( $a$ q $g$ u $($ e $\mu$ s $1$ t$,$ io$..$ n$.$ s$,$ 2 $\mu$ 6 $n)$ et; l2e7s) $\mu$: $s\mu s_{s}$ o $=$ nt $ik$ l $e_{s}$ savvaelceu $kr_{s}$ s $\in$ pr $\mathbb{Z}$ o.pLre'esxdpeon $D$ e,ntdioelnlec
-
+Calcul de $exp(2\pi D\right)$. Écrivons $D = diag(\mu_{1},...,\mu_{n})$; les $\mu_{s}$ sont les valeurs propres de $D$, donc
+appartiennent à $Sp_{\mathbb{C}}(D = Sp_{\mathbb{C}}(M) \subseteq i\mathbb{Z}$ (questions 26 et 27) : $\mu_{s} = ik_{s}$ avec $k_{s} \in \mathbb{Z}$. L'exponentielle
 d'une matrice diagonale étant diagonale de coefficients les exponentielles,
 
 $exp(2\pi D) = diag\bigl(e^{2\pi\mu1},...,e^{2\pi\mu n}\bigr) = diag\bigl(e^{2i\pi k1},...,e^{2i\pi kn}\bigr) = I_{n},$
@@ -1188,18 +1211,19 @@ Or $exp(2\pi N) = I_{n}$, donc $x = x + 2\pi Nx$, d'où $Nx = 0$ : contradiction
 **Conclusion.** $exp(2\pi D) = I_{n}$, $exp(2\pi N) = I_{n}$ et $N = 0$ . En particulier, $M$ est semblable dans
 $\mathcal{M}_{n}(\mathbb{C})$ à la matrice diagonale $D$ : $M$ est diagonalisable sur $\mathbb{C}$, de spectre inclus dans $i\mathbb{Z}$. $\square$
 
-**C** q $N$ u **o**$)$ e$)$ **m** st $=$ i **m** on $e$ **e** $x$ **n** 2 $p$ **t** 5 $($ **a** $2$ a **i** $\pi$ **r** é $D$ **e** té$)$ **d** $e$ t **u** $x$ ra $p$ i **c** $($ t $2$ **o** é $\pi$ e **r**, **r** $N$ **e** la$)$ **ct** cs **e** oa **u** nnc **r** sl**.** umsieLon'nteintoocnhmnaebîrneeleamnceqonumtam2t5ruet $\rightarrow$ laitgino2en8s.—eEstrcrl'eeeusfirtlpl'qrhouybepaobltelhesèu:sejéectirniadreist $e$ pe $x$ ne $p$ nd $($ su $2$ a $\pi$ b:l $($ es $D$ idl $+$ ua
-
-$2$ th $\pi$ é $N$ or $\bigl($ è $I$ me $+$, e $\pi$ t $N$ ell $+$ e a $\cdot\cdot$ é $\cdot$ t $\bigr)$ é osoùiglenesuesceomndenftacptreéuprareéset àinlvaeqrsuiebslteio(nso2m7m. Aeudtere $I$ voeiet pdo'ussnieblme a: t $e$ r $x$ ic $p$ e $(2$ n $\pi$ il $N$ po$)$ t$-$ en $I_{n}$ te $=$),
-$n n$
+**Commentaire du correcteur.** L'enchaînement 25 $\rightarrow$ 28 est le fil que le sujet a tendu : si la
+question 25 a été traitée, la conclusion tombe en quatre lignes. Erreur probable : écrire $exp(2\pi(D +$
+$N)) = exp(2\pi D)exp(2\pi N)$ sans mentionner la commutation — c'est l'hypothèse indispensable du
+théorème, et elle a été soigneusement préparée à la question 27. Autre voie possible : $exp(2\pi N)-I_{n} =$
+$2\pi N\bigl(I_{n} + \pi N + \cdot\cdot\cdot\bigr)$ où le second facteur est inversible (somme de $I_{n}$ et d'une matrice nilpotente),
 d'où $N = 0$; c'est correct, mais plus long à justifier. Point de vigilance : ne pas oublier de conclure
 explicitement que $M$ est diagonalisable sur $\mathbb{C}$, car c'est ce fait, et non $N = 0$, qui sert à la question 29.
 
 **Question 29**
 
 **Stratégie.** La question 28 donne : $M$ est diagonalisable sur $\mathbb{C}$ et son spectre est formé de $0$ et
-dréeelplea.irOesncfaobnrjuiqguueéeaslo $\pm$ rs $ik$ un(e $k$ m $\in$ at $\mathbb{Z}r^{\ast}$ ic)e, lreéselmleu $R$ lt,ipdliiacgitoénsaéletapnatrébglaolcess $\bigl(d_{k}0$ an$-_{0}$ s $k \bigr)$ c,haayqaunetpeaxiarcetepmuiesnqtulee $M$ mêmeset
-
+de paires conjuguées $\pm ik$ ( $k \in \mathbb{Z}^{\ast}$), les multiplicités étant égales dans chaque paire puisque $M$ est
+réelle. On fabrique alors une matrice réelle $R$, diagonale par blocs $\bigl(_{k}^{0} -_{0}^{k} \bigr)$, ayant exactement le même
 spectre avec les mêmes multiplicités et diagonalisable sur $\mathbb{C}$ : elle est donc semblable à $M$ sur $\mathbb{C}$, donc
 sur $\mathbb{R}$ par la question 24. Il ne reste qu'à exponentier, et l'exponentielle de ces blocs est précisément
 $R_{\theta}$.
@@ -1217,17 +1241,20 @@ $Sp_{\mathbb{C}}(M)$ compté avec multiplicités $= \bigl(ik_{1},-ik_{1},...,ik_
 
 $m0$
 
-Étape 2 : un modèle réel. Pour $k \in \mathbb{Z} \backslash \{0\}$, posons $A_{k} = \bigl(k0 -0k\bigr) \in \mathcal{M}_{2}(\mathbb{R})$, de polynôme
-
+$\bigl(0 -k\bigr)$
+Étape 2 : un modèle réel. Pour $k \in \mathbb{Z} \backslash \{0\}$, posons $A_{k} = \in \mathcal{M}_{2}(\mathbb{R})$, de polynôme
+$k 0$
 caractéristique $X^{2} + k^{2}$, donc de valeurs propres $ik$ et $-ik$, distinctes : $A_{k}$ est diagonalisable sur $\mathbb{C}$.
 Posons
 
 $\left(A_{k1} \right)$
-$\left($ ... $\right)$
+...
+$\left( \right)$
+$R = A_{kp} \in \mathcal{M}_{n}(\mathbb{R})$ (blocs $A_{k1},...,A_{kp}$ puis $m_{0}$ zéros).
+$\left( 0 \right)$
 
-$R = \left( A_{kp} 0 \right) \in \mathcal{M}_{n}(\mathbb{R})$ (blocs $A_{k1},...,A_{kp}$ puis $m_{0}$ zéros).
-
-$\left($ ... $\right)$
+$\left($ . $\right)$
+..
 
 Étant diagonale par blocs de blocs diagonalisables sur $\mathbb{C}$, $R$ est diagonalisable sur $\mathbb{C}$ (on diagonalise
 chaque bloc), et son spectre compté avec multiplicités est exactement celui de $M$. Deux matrices
@@ -1243,18 +1270,25 @@ L'exponentielle d'une matrice diagonale par blocs est diagonale par blocs, de bl
 
 $exp(xR) = diag\bigl(exp(xA_{k1}),...,exp(xA_{kp}),e^{0},...,e^{0}\bigr).$
 
-Or $A_{k} = kA_{1}$ avec $A_{1} = \bigl(01 -01\bigr)$ et $A_{1}^{2} = -I_{2}$ ; en séparant les termes pairs et impairs de la série
-
+$\bigl(0 -1\bigr) 2$
+Or $A_{k} = kA_{1}$ avec $A_{1} =$ et $A_{1} = -I_{2}$ ; en séparant les termes pairs et impairs de la série
+$1 0$
 exponentielle (absolument convergente, donc sommable par paquets),
 
-$exp(\theta A_{1}) = \sum_{m\geq0} \frac{\theta^{2m}}{(2m)!}A_{1}^{2m} + \sum_{m\geq0} \frac{\theta^{2m+1}}{(2m + 1)!}A_{1}^{2m+1} = cos(\theta)I_{2} + sin(\theta)A_{1} = \bigl(csoins\theta\theta -cosisn\theta\theta\bigr) = R_{\theta}.$
+$exp(\theta A_{1}) = \sum_{m\geq0} \frac{\theta^{2m}}{(2m)!}A_{1} + \sum_{m\geq0} \frac{\theta^{2m+1}}{(2m + 1)!}A_{1} = cos(\theta)I_{2} + sin(\theta)A_{1} = = R_{\theta}.$
+$2_{m} 2_{m+1} \bigl(cos\theta -sin\theta\bigr)$
+$sin\theta cos\theta$
 
-tDioonnc23 $e$) $xp$: $(xA_{k_{j}}) = exp\bigl((xk_{j})A_{1}\bigr) = R_{xk_{j}}$. En reportant, et en utilisant $\Psi(x) = exp(xM)$ (ques-
+Donc $exp(xA_{k_{j}}) = exp\bigl((xk_{j})A_{1}\bigr) = R_{xk_{j}}$. En reportant, et en utilisant $\Psi(x) = exp(xM)$ (question 23) :
 
 $\left(R_{xk1} \right)$
-$\forall x \in \mathbb{R}, \Psi(x) = Q\left(\left($ (.0..) $R_{xkp}$ (0 $1$) $\right)\right)Q^{-1}, Q \in GLn(\mathbb{R}), kj \in \mathbb{Z} \backslash \{0\}.$
+$\left($ ... (0) $\right)$
 
-$\left($ ... $\right)$
+$\forall x \in \mathbb{R}, \Psi(x) = Q R_{xkp} Q^{-1}, Q \in GL_{n}(\mathbb{R}), k_{j} \in \mathbb{Z} \backslash \{0\}.$
+$\left($ (0) $1 \right)$
+
+$\left($ . $\right)$
+..
 
 $\square$
 
@@ -1306,17 +1340,23 @@ et $\Psi(x) \in GL_{n}(\mathbb{R})$ — et même $\Psi(x) \in SL_{n}(\mathbb{R})
 
 (b) $\Psi$ est un morphisme. Pour $\theta,\theta^{\prime} \in \mathbb{R}$, les formules d'addition donnent
 
-$R_{\theta}R_{\theta^{\prime}} = \bigl(csoins\theta\theta -cosisn\theta\theta\bigr)\bigl(csoins\theta\theta_{\prime}^{\prime} -cosisn\theta\theta_{\prime}^{\prime}\bigr)$
+$\prime \bigl(cos\theta -sin\theta\bigr)\bigl(cos\theta^{\prime} -sin\theta^{\prime}\bigr)$
+$R_{\theta}R_{\theta} = \prime \prime$
+$sin\theta cos\theta sin\theta cos\theta$
 
-$= \bigl(csions\theta\theta ccooss\theta\theta_{\prime}^{\prime}+-csoins\theta\theta ssiinn\theta\theta_{\prime}^{\prime} -(ccooss\theta\theta csoisn\theta\theta_{\prime}^{\prime}-+ssiinn\theta\theta scinos\theta\theta_{\prime}^{\prime})\bigr)$
+$\bigl(cos\theta cos\theta^{\prime} - sin\theta sin\theta^{\prime} -(cos\theta sin\theta^{\prime} + sin\theta cos\theta^{\prime})\bigr)$
+$= \prime \prime \prime \prime$
+$sin\theta cos\theta + cos\theta sin\theta cos\theta cos\theta - sin\theta sin\theta$
 
-$= \bigl(csoins\left(\theta\theta ++\theta\theta_{\prime}^{\prime}\right) -cosisn(\theta(\theta++\theta\theta_{\prime})^{\prime})\bigr) = R_{\theta+\theta^{\prime}}.$
+$\bigl(cos\left(\theta + \theta^{\prime}\right) -sin(\theta + \theta^{\prime})\bigr) \prime$
+$= \prime \prime = R_{\theta+\theta} .$
+$sin \theta + \theta cos(\theta + \theta )$
 
 Le produit de deux matrices diagonales par blocs de même découpage se fait bloc par bloc, donc
 pour tous $x,y \in \mathbb{R}$ :
 
-$\Delta(x)\Delta(y) = diag\bigl(\bigl(R_{xk1}R_{yk1},...,R_{xkp}R_{ykp},1,...,\bigr)1\bigr)$
-$= diag R_{(x+y)k1},...,R_{(x+y)kp},1,...,1 = \Delta(x + y),$
+$\Delta(x)\Delta(y) = diag\bigl(R_{xk1}R_{yk1},...,R_{xkp}R_{ykp},1,...,1\bigr)$
+$= diag\bigl(R_{(x+y)k1},...,R_{(x+y)kp},1,...,1\bigr) = \Delta(x + y),$
 
 en utilisant $xk_{j} + yk_{j} = (x + y)k_{j}$. Par conséquent
 
@@ -1327,9 +1367,8 @@ de groupes de $(\mathbb{R},+)$ dans $(GL_{n}(\mathbb{R}),\times)$. $\square$
 
 **Remarque.** Le morphisme $\Psi$ ainsi construit est de plus continu et $2\pi$-périodique, car les $k_{j}$
 sont entiers : $\Delta(x + 2\pi) = \Delta(x)$. On peut donc définir sans ambiguïté $\varphi(e^{ix}) = \Psi(x)$, ce qui
-f $Q$ toiou $d$ nr $i$ n $a$ ci $g$ ot $($ m $R$ upnlèmt$,$ e$.$ o$.$ ra$.$ pn$,$ hn $R$ iosnmceé$,$ e $1$ c$,$ o:$.$ n$.$ let$.$ is$,$ n $1$ um$)Q$ o $\varphi r_{-}p_{1}:$ h,i $\mathbb{U}$ samve $\rightarrow$ ecs $Q$ c $G$ on $\in Lt^{n}$ in $G(\mathbb{R}$ u $L$ s$)$.d $($ A $\mathbb{R}$ ev$)\mathbb{U}$ eectdlaa $k$ ns$,$ q$.$ u $G.$ e$.L$ s$,t_{n}k$ io $($ n $\mathbb{R}\in)$ 29s $\mathbb{Z}$ o,n $\backslash$ otn $\{$ e $0$ xo $\}$ ab.ctCtiee'mnetsetnlabtilecenlsas $Oes^{i}i^{x}$ fi $($ c $\mathbb{R}\mapsto$ a$)$-
-
-$xk_{1} xkp n 1 p n$
+fournit un morphisme continu $\varphi : \mathbb{U} \rightarrow GL_{n}(\mathbb{R})$. Avec la question 29, on obtient la classification complète annoncée : les morphismes continus de $\mathbb{U}$ dans $GL_{n}(\mathbb{R})$ sont exactement les $e^{ix} \mapsto$
+$Qdiag(R_{xk1},...,R_{xkp},1,...,1)Q^{-1}$, avec $Q \in GL_{n}(\mathbb{R})$ et $k_{1},...,k_{p} \in \mathbb{Z} \backslash \{0\}$. C'est bien $O_{n}(\mathbb{R})$
 qui est au bout du chemin : quitte à changer $Q$, la matrice centrale est orthogonale, et le problème
 retrouve son titre.
 

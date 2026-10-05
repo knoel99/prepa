@@ -106,7 +106,10 @@ température.
 **Rédaction.** Soient $V_{BE}$ et $V_{BE} +\Delta V_{BE}$ les tensions correspondant à deux notes distantes d'une
 octave, à température $T$ fixée. Comme $f \propto V_{in,1} \propto I_{C}$ et que l'octave double la fréquence :
 
-$2 = \frac{I_{C}(V_{BE} + \Delta V_{BE})}{I_{C}(V_{BE})} = \frac{I_{S}(T)exp (V_{BE} + \Delta V_{BE})/v(T)}{I (T)exp\bigl(V /v(T)\bigr)}_{S}\bigl( B_{E} \bigr) = exp\Bigl(\frac{\Delta V_{BE}}{v(T)}\Bigr),$
+$\bigl( \bigr) \Bigl( \Bigr)$
+$2 = \frac{I_{C}(V_{BE} + \Delta V_{BE})}{I_{C}(V_{BE})} = \frac{I_{S}(T)exp (V_{BE} + \Delta V_{BE})/v(T)}{I (T)exp\bigl(V /v(T)\bigr)} = exp \frac{\Delta V_{BE}}{v(T)} ,$
+
+$S BE$
 
 le courant de saturation $I_{S}(T)$ se simplifiant puisque la température est la même. D'où
 
@@ -139,7 +142,8 @@ $V_{BE} = \frac{R^{\prime}}{R + R^{\prime}} V_{in,0}.$
 
 Report dans Ebers-Moll. L'émetteur étant à la masse,
 
-$I_{C} = I_{S}(T)exp\Bigl(\frac{V_{BE}}{v(T)}\Bigr) = I_{S}(T)exp\Bigl(\frac{R^{\prime}}{(R + R^{\prime})v(T)} V_{in,0}\Bigr).$
+$I_{C} = I_{S}(T)exp \frac{V_{BE}}{v(T)} = I_{S}(T)exp \frac{R^{\prime}}{(R + R^{\prime})v(T)} V_{in,0} .$
+$\Bigl( \Bigr) \Bigl( \Bigr)$
 
 Comme $V_{in,1} = \mu I_{C}$ avec $\mu$ constante (énoncé), on obtient exactement la forme demandée en Q1 :
 
@@ -172,24 +176,29 @@ associée au $La_{3}$.
 
 $V_{BE} = \frac{R^{\prime}}{R + R^{\prime}}V_{in,0} = 1,754 \times 10^{-2} \times (-2) = -3,51 \times 10^{-2} V = -35,1 mV.$
 
-Cvéertitfieet $f$ en $\propto$ sio $I$ n e $=$ st $I$ im $(T$ p$)$ os $e$ é $x$ e $p\bigl($ p $V$ ar le$/$ s $v($ ré $T$ s$)$ is $\bigr)$ t.ances : elle ne dépend pas de la température. La fréquence
-$C S BE$
+Cette tension est imposée par les résistances : elle ne dépend pas de la température. La fréquence
+vérifie $f \propto I_{C} = I_{S}(T)exp\bigl(V_{BE}/v(T)\bigr)$.
 (i) Effet de $I_{S}(T)$ seul. Par hypothèse $I_{S}$ double quand $T$ augmente de $10 \circ C$ ; en passant de $20$
 à $30 \circ C$, $I_{S}$ est multiplié par $2$, donc
 
-$\frac{\Delta f}{f}\vert_{I_{S}} = +100 \%$
+$\frac{\Delta f}{f}\vert = +100 \%$
 
-Le $La_{3}$ à $440 Hz$ devient un son à $880 Hz$ : un $\bigl(La_{4}$. L'erreur $\bigr)$ vaut $286$ fois le seuil audible de $0,0035$.
-(ii) Effet de $v(T)$ seul. À $I_{S}$ figé, $f \propto exp V_{BE}q/(k_{B}T)$ , donc
+$I_{S}$
 
-$\frac{f(30^{\circ}C)}{f(20^{\circ}C)} = exp\bigl[\frac{V_{BE}}{v(303,15)} - \frac{V_{BE}}{v(293,15)}\bigr].$
+Le $La_{3}$ à $440 Hz$ devient un son à $880 Hz$ : un $La_{4}$. L'erreur vaut $286$ fois le seuil audible de $0,0035$.
+(ii) Effet de $v(T)$ seul. À $I_{S}$ figé, $f \propto exp\bigl(V_{BE}q/(k_{B}T)\bigr)$, donc
+
+$\frac{f(30^{\circ}C)}{f(20^{\circ}C)} = exp \frac{V_{BE}}{v(303,15)} - \frac{V_{BE}}{v(293,15)} .$
+$\bigl[ \bigr]$
 
 Avec $v(303,15 K) = 26,1 mV$ et $v(293,15 K) = 25,3 mV$ :
 
-$\frac{V_{BE}}{v(303,15)} - \frac{V_{BE}}{v(293,15)} = (-35,1)\bigl(\frac{1}{26,15} - \frac{1}{25,28}\bigr) = +4,58 \times 10^{-2},$
+$\bigl( \bigr) -_{2}$
+$\frac{V_{BE}}{v(303,15)} - \frac{V_{BE}}{v(293,15)} = (-35,1) \frac{1}{26,15} - \frac{1}{25,28} = +4,58 \times 10 ,$
 
-$\frac{\Delta f}{f}\vert_{v} = e^{0,0458} - 1 = +4,7 \%$
+$\frac{\Delta f}{f}\vert = e^{0,0458} - 1 = +4,7 \%$
 
+$v$
 $1\sqrt{2}_{2}$
 soit $13$ fois le seuil audible — et près d'un demi-ton, puisqu'un demi-ton vaut $- 1 = 5,9 \%$. Le
 $La_{3}$ monte à $461 Hz$.
@@ -213,14 +222,18 @@ On écrit Ebers-Moll pour chacun et on forme le rapport : $V_{E}$ et $I_{S}(T)$ 
 **Rédaction.** Notons $T_{1}$ le transistor de gauche (base au potentiel $V_{B}$, collecteur parcouru par
 $I_{C1}$) et $T_{2}$ celui de droite (base à la masse, collecteur parcouru par $I_{C2}$). Les émetteurs sont reliés, au
 potentiel commun $V_{E}$. Les tensions base-émetteur valent respectivement $V_{B} -V_{E}$ et $0-V_{E} = -V_{E}$,
-d'où $I_{C1} = I_{S}(T)exp\Bigl(\frac{V_{B} - V_{E}}{v(T)}\Bigr), I_{C2} = I_{S}(T)exp\Bigl(\frac{-V_{E}}{v(T)}\Bigr).$
+d'où
+$I_{C1} = I_{S}(T)exp \frac{V_{B} - V_{E}}{v(T)} , I_{C2} = I_{S}(T)exp \frac{-V_{E}}{v(T)} .$
+$\Bigl( \Bigr) \Bigl( \Bigr)$
 
 En divisant membre à membre — le même $I_{S}(T)$ figure aux deux numérateurs, puisque les deux
 transistors sont à la même température et appariés :
 
-$\frac{I_{C2}}{I_{C1}} = exp\Bigl(\frac{-V_{E} - (V_{B} - V_{E})}{v(T)}\Bigr) = exp\Bigl( - \frac{V_{B}}{v(T)}\Bigr),$
+$\frac{I_{C2}}{I_{C1}} = exp \frac{-V_{E} - (V_{B} - V_{E})}{v(T)} = exp - \frac{V_{B}}{v(T)} ,$
+$\Bigl( \Bigr) \Bigl( \Bigr)$
 
-$I_{C2} = I_{C1} exp\Bigl( - \frac{V_{B}}{v(T)}\Bigr)$
+$I_{C2} = I_{C1} exp - \frac{V_{B}}{v(T)}$
+$\Bigl( \Bigr)$
 
 $\square$
 
@@ -228,7 +241,8 @@ $\square$
 transistor de référence (celui qui reçoit le courant imposé $I_{C1}$) qui porte $V_{B}$, tandis que la sortie
 $I_{C2}$ est prélevée sur le transistor à base commune. Le montage inverse donc le sens de variation par
 rapport à la figure 4 : monter d'une octave demande ici $\Delta V_{B} = -v(T)ln2$. Cela ne change rien
-ateunsdiiomnecnlsaivoinenre—meonut,(dsaeunls $\vert$ l $Va_{B}$ c $\vert$ hainînteervcoiemntp)l,èteet dsee lcaorfirgiguereen2,pdraantsiqlueebeloncinsovmermsaantteular dpeollaariQté12d.e la
+au dimensionnement (seul $\vert V_{B}\vert$ intervient), et se corrige en pratique en inversant la polarité de la
+tension clavier — ou, dans la chaîne complète de la figure 2, dans le bloc sommateur de la Q12.
 
 **Commentaire du correcteur.** Tout est dans le rapport : chercher $V_{E}$ (qui n'est pas imposé,
 le générateur de courant l'ajustant de lui-même) est une impasse. Il faut dire explicitement pourquoi
@@ -284,10 +298,11 @@ sous tension et le régime établi, sans compter les variations de la températu
 de concert. Il faut donc, soit stabiliser la température du transistor (les ailettes de la partie B), soit
 compenser l'effet restant dans le circuit lui-même (la Q8). $\square$
 
-mpièogn **C** etsr **o** e **m**:qdu **m** ieff **e** lé **n** ar **t** et **a** not **i** l **r** éie **e** rran **d** $e$ c $x$ **u** e $p($ d **c**$-$ é **o** p $V$ **r** e **r** n **e**$/$ d **c** $v$ **t** d $($ **e** $T$ e **u**$)$ l **r**$)$ a**.** ennoLtoeau, bfcoeliraqmnueti iq $\vert$ n $\Delta$ utee $f$ r$/$ lda $f$ it $\vert$ dué $=$ rniev $\alpha$ ére $\vert$ é $V$ p $d^{i}o^{n}e^{,}n^{0}$ s $1\vert$ e $\vert/\Delta T$ u $T$ nvi $\vert$ qa$/$ uu $T$ et ne$-$ sot $1$ n$/$ lc $T$ e $o_{2}$ mp(omdin'eotnùtcélleeé. $T$: $D_{2}$ eeuallxue
-
-$B$
-$d_{\circ}C$ én,ommaiinsalteeu $T$ r)d,uetdréaniosomninnearteeunrddeogirtéêstCreelesniuksedlvainnss. $\vert\Delta T\vert/T$ — un écart $\Delta T$ est le même en $K$ et en
+**Commentaire du correcteur.** La forme $\vert\Delta f/f\vert = \alpha\vert V_{in,0}\vert\vert\Delta T\vert/T$ est le point clé : elle
+montre que la tolérance dépend de la note, ce qui interdit une réponse unique non commentée. Deux
+pièges : différentier $exp(-V_{B}/v(T))$ en oubliant que la dérivée de $1/T$ vaut $-1/T^{2}$ (d'où le $T^{2}$ au
+dénominateur), et raisonner en degrés Celsius dans $\vert\Delta T\vert/T$ — un écart $\Delta T$ est le même en $K$ et en
+$\circ C$, mais le $T$ du dénominateur doit être en kelvins.
 
 **Question 8**
 
@@ -300,11 +315,12 @@ la table, puis on refait le calcul de tolérance de la Q7.
 
 $u(T) = \frac{V_{B}(T)}{v(T)} = \frac{q}{k_{B}} \cdot \frac{V_{B}(T)}{T}.$
 
-Elle est indépendante de $T$ si et seulement s $i_{\prime}V_{B}(T) \propto T$. $\prime \prime \bigl($
-$\bigr)$ La modification proposée. On r $e_{\prime}$ mplace $R$ par une thermistance CTP $R (T) = R_{T0} 1 + K(T -$
-$T_{0})$ , en gardant $R$ métallique et $R \ll R$ (le reste du circuit de la figure 5 est inchangé). Alors
+Elle est indépendante de $T$ si et seulement si $V_{B}(T) \propto T$.
+La modification proposée. On remplace $R^{\prime}$ par une thermistance CTP $R^{\prime}(T) = R_{T0}^{\prime}\bigl(1 + K(T -$
+$T_{0})\bigr)$, en gardant $R$ métallique et $R^{\prime} \ll R$ (le reste du circuit de la figure 5 est inchangé). Alors
 
-$V_{B}(T) = \frac{R^{\prime}(T)}{R + R^{\prime}(T)}V_{in,0} R_{\prime}\simeq_{\ll R} \frac{R_{T0}}{R}^{\prime}\bigl(1 + K(T - T_{0})\bigr)V_{in,0}.$
+$\prime$
+$V_{B}(T) = \frac{R^{\prime}(T)}{R + R^{\prime}(T)}V_{in,0} R_{\prime}\simeq_{\ll R} \frac{R_{T0}}{R}\bigl(1 + K(T - T_{0})\bigr)V_{in,0}.$
 
 Or $T = T_{0}\bigl(1 + (T - T_{0})/T_{0}\bigr)$ : la proportionnalité $V_{B} \propto T$ est réalisée si et seulement si
 
@@ -319,8 +335,9 @@ Comme la thermistance vaut $500 \Omega$ et non $1,00 k\Omega$, il faut diviser $
 (Q3) : $R^{\prime}/(R + R^{\prime}) = 1/57$ impose $R = 56R^{\prime} = 28,0 k\Omega$.
 
 Tolérance de température résiduelle. En posant $\theta = T - T_{0}$ et en développant au premier ordre
-en $\theta/T_{0}$ : $\Bigl( \Bigr)$
+en $\theta/T_{0}$ :
 $\frac{u(T)}{u(T_{0})} = \frac{1 + K\theta}{1 + \theta/T_{0}} \simeq 1 + K - \frac{1}{T_{0}} \theta,$
+$\Bigl( \Bigr)$
 
 donc, puisque $lnf = cste - u(T)$ et $\vert u(T_{0})\vert = \alpha\vert V_{in,0}\vert = ln2\vert V_{in,0}\vert$ :
 
@@ -330,8 +347,9 @@ Avec $\vert K - 1/T_{0}\vert = 111 \times 10^{-6} K^{-1}$ :
 
 $\vert\Delta T\vert \leqslant 23 K$ pour le $La_{3}, \vert\Delta T\vert \leqslant 9 K$ en bout de clavier
 
-$($ L $1$ a$/T$ for$)$ m$/\vert K$ ule$-$ d $1$ e$/T$ la $\vert$ Q $=$ 7 $3$ e $4$ s $1$ t $1/$ re $1$ t $1$ r $1$ ou $\simeq$ vé $3$ e $1$.en remplaçant $1/T_{0}$ par $\vert K - 1/T_{0}\vert$ : le gain est le rapport
-$0 0$
+La formule de la Q7 est retrouvée en remplaçant $1/T_{0}$ par $\vert K - 1/T_{0}\vert$ : le gain est le rapport
+$(1/T_{0})/\vert K - 1/T_{0}\vert = 3411/111 \simeq 31$.
+
 Conclusion. La compensation par thermistance CTP fait passer la tolérance de $0,74 K$ à $23 K$
 sur le $La_{3}$, soit un facteur $31$ : le synthétiseur reste accordé sur toute la plage d'échauffement
 d'un appareil domestique. Une réserve toutefois : la précision annoncée sur $K$ est de $\pm10 \%$,
@@ -363,7 +381,8 @@ régime linéaire
 Modèle de l'ALI idéal en régime linéaire, avec les hypothèses de l'énoncé :
 • impédance d'entrée infinie : les courants d'entrée sont nuls, $i_{+} = i_{-} = 0$ ;
 • impédance de sortie nulle : la tension de sortie ne dépend pas du courant débité ;
-• gain différentiel infini et sortie non sat $u_{\frac{s sat}{\epsilon = V_{+} - V_{-} = 0}}$ rée ( $\vert V \vert < V$ ), donc $\epsilon = V_{+} - V_{-} = V_{s}/A \rightarrow 0$ :
+• gain différentiel infini et sortie non saturée ( $\vert V \vert < V$ ), donc $\epsilon = V_{+} - V_{-} = V_{s}/A \rightarrow 0$ :
+$\frac{s sat}{\epsilon = V_{+} - V_{-} = 0}$
 
 $\square$
 
@@ -597,9 +616,9 @@ Ce courant est prélevé sur celui qui alimentait $C_{1}$ : si $R_{4}$ est assez
 de sens et $V_{out,1}$ se met à croître. Le cycle est amorcé. $\square$
 
 **Commentaire du correcteur.** « Que se passe-t-il alors ? » compte autant que le calcul de
-$t$ e $m^{1}$ tis:neoilnàfa $V$ lautmsau—sisvereo $\rightarrow$ nlapicnahrvtaeîrdnsuieoncseoudmiulphlsèeatnuest(dbpeaosulcaruarleallmedrepael'u)A.sLPeIuièi $\rightarrow$ lgebsaaisgr.nitehmdeét $V$ i $q^{B}u^{E}$ e $\rightarrow$: latrcahnusitsetotrotpaalesseasntt $2\rightarrow V_{h}R_{aut}^{4}$
-
-$haut$
+$t_{1}$ : il faut suivre la chaîne complète (bascule de l'ALI $\rightarrow$ signe de $V_{BE} \rightarrow$ transistor passant $\rightarrow R_{4}$
+mise à la masse $\rightarrow$ inversion du sens de la rampe). Piège arithmétique : la chute totale est $2V_{haut}$
+et non $V_{haut}$ — on part du seuil haut pour aller au seuil bas.
 
 **Question 17**
 
@@ -610,20 +629,25 @@ l'ancienne.
 L'ALI 3 reste en régime linéaire, donc $V_{A1} = V_{A2} = \frac{R3}{R2+R3}V_{in,1}$, toujours constant. La loi des nœuds
 en $A_{1}$ comporte maintenant trois branches :
 
-$\frac{V_{in,1} - V_{A1}}{R_{1}} = \frac{V_{A1}}{R_{4}} + \Bigl( - C_{1}\frac{dV_{out,1}}{dt}\Bigr),$
+$\frac{V_{in,1} - V_{A1}}{R_{1}} = \frac{V_{A1}}{R_{4}} + - C_{1}\frac{dV_{out,1}}{dt} ,$
+$\Bigl( \Bigr)$
 
 $\{_{arrivée}\}\{_{par R}\}_{1} f_{uit}\{_{e}\}_{p}\{_{a}\}_{r R4} \{ v_{er}\}_{s}\{_{C1} \}$
 
-d'où $\frac{dV_{out,1}}{dt} = \frac{1}{C_{1}} \bigl[\frac{V_{A1}}{R_{4}} - \frac{V_{in,1} - V_{A1}}{R_{1}}\bigr] = \frac{V_{in,1}}{C_{1}(R_{2} + R_{3})} \bigl[\frac{R_{3}}{R_{4}} - \frac{R_{2}}{R_{1}}\bigr] \equiv s^{\prime}.$
+d'où
+$\frac{dV_{out,1}}{dt} = \frac{1}{C_{1}} \frac{V_{A1}}{R_{4}} - \frac{V_{in,1} - V_{A1}}{R_{1}} = \frac{V_{in,1}}{C_{1}(R_{2} + R_{3})} \frac{R_{3}}{R_{4}} - \frac{R_{2}}{R_{1}} \equiv s .$
+$\bigl[ \bigr] \bigl[ \bigr] \prime$
 
 Avec $V_{out,1}(t_{1}) = V_{bas}$ :
 
-$V_{out,1}(t) = V_{bas} + \frac{V_{in,1}}{C_{1}(R_{2} + R_{3})} \bigl(\frac{R_{3}}{R_{4}} - \frac{R_{2}}{R_{1}}\bigr)(t - t_{1})$ pour $t > t_{1}$
+$\bigl( \bigr)$
+$V_{out,1}(t) = V_{bas} + \frac{V_{in,1}}{C_{1}(R_{2} + R_{3})} \frac{R_{3}}{R_{4}} - \frac{R_{2}}{R_{1}} (t - t_{1})$ pour $t > t_{1}$
 
 Condition de symétrie. Les oscillations sont symétriques lorsque la rampe montante a exactement
 la pente opposée de la rampe descendante, $s^{\prime} = +s$ :
 
-$\frac{V_{in,1}}{C_{1}(R_{2} + R_{3})} \bigl(\frac{R_{3}}{R_{4}} - \frac{R_{2}}{R_{1}}\bigr) = \frac{R_{2}V_{in,1}}{R_{1}C_{1}(R_{2} + R_{3})} \Leftarrow\Rightarrow \frac{R_{3}}{R_{4}} = \frac{2R_{2}}{R_{1}},$
+$\bigl( \bigr)$
+$\frac{V_{in,1}}{C_{1}(R_{2} + R_{3})} \frac{R_{3}}{R_{4}} - \frac{R_{2}}{R_{1}} = \frac{R_{2}V_{in,1}}{R_{1}C_{1}(R_{2} + R_{3})} \Leftarrow\Rightarrow \frac{R_{3}}{R_{4}} = \frac{2R_{2}}{R_{1}},$
 
 $R_{4} = \frac{R_{1}R_{3}}{2R_{2}}$
 
@@ -702,11 +726,11 @@ de $V_{sat}/2$ en crête.
 
 **Question 20**
 
-**S** le **t** t **r** r **a** ia **té** n **g** g **i** le **e.** $V$ La v,itdeossnet dlae pbeanlatyeaegsetbporrénciesé $\vert d$ m $Ve_{s}$ n$/$ t $dst\vert=$ en $2$ s $f$ o $V$ rtie (du'AneLaI.mLpelistiugdneal $V$ le ppluasrccoounrturaeigenna $T$ n$/$ t $2$ e)s.t
-$out,1 sat sat$
+**Stratégie.** La vitesse de balayage borne $\vert dV_{s}/dt\vert$ en sortie d'ALI. Le signal le plus contraignant est
+le triangle $V_{out,1}$, dont la pente est précisément $s = 2fV_{sat}$ (une amplitude $V_{sat}$ parcourue en $T/2$).
 **Rédaction.** Signification. La vitesse de balayage (« slew rate ») $\sigma = 0,3 V \cdot \mu s^{-1}$ est la vitesse
-m $\vert d$ a $V$ x$/$ im $dt$ a $\vert$ le $\leqslant$ à $\sigma$ l.aqEulelelletrlaadtueintsuionnedliemsiotrattiieond'duen cAoLurIarnételdpaenustl'véatraigeer :dequsoelrtqieu,eqsuoiitnleepseiguntaclhda'regnetrrésea,
-$s$
+maximale à laquelle la tension de sortie d'un ALI réel peut varier : quel que soit le signal d'entrée,
+$\vert dV_{s}/dt\vert \leqslant \sigma$. Elle traduit une limitation de courant dans l'étage de sortie, qui ne peut charger sa
 capacité interne plus vite ; c'est un effet non linéaire qui n'apparaît pas dans le modèle idéal, et qui
 déforme les signaux rapides (un triangle voit ses pentes écrêtées, un créneau ses fronts transformés
 en rampes).
@@ -753,8 +777,8 @@ La loi de Newton donne la puissance thermique cédée par le solide (à $T(x,t)$
 
 $\delta P_{cc} = hdS \bigl(T(x,t) - T_{a}\bigr) = 2h(L + e)\bigl(T(x,t) - T_{a}\bigr)dx$
 
-$e$ Ce $\ll$ tte $L$ p,uoinssal'nacpepreosxtimpoesriativpearp $2$ u $h$ is $L$ q $\bigl($ u $T$ e $(Tx,t>) -T^{a}T_{a}$: $\bigr)d$ le $x$,sycsetèqmuei rceèvdieenbtieànndéeglilg'éenrelregsiechàanl'tasird. evCaonmt mlees
-
+Cette puissance est positive puisque $T > T_{a}$ : le système cède bien de l'énergie à l'air. Comme
+$e \ll L$, on l'approximera par $2hL\bigl(T(x,t) - T_{a}\bigr)dx$, ce qui revient à négliger les chants devant les
 grandes faces (ici $e/L = 0,1$). $\square$
 
 $\lambda$, $\rho$, $c$ ; section $Le 2hLdx(T - T^{a})$ air à $T_{a}$
@@ -877,28 +901,26 @@ courte » n'en est pas un.
 
 **Rédaction.** Sous l'hypothèse 1, $B = 0$ et la condition $T(0) = T_{1}$ donne $A = T_{1} - T_{a}$ :
 
-$T(x) = T_{a} + (T_{1} - T_{a})e^{-mx}$ soit $T(x) = \frac{T(x) - T_{a}}{T_{1} - T_{a}} = e^{-mx}$
-$\widetilde$
+$T(x) = T_{a} + (T_{1} - T_{a})e^{-mx}$ soit $\widetilde{T}(x) = \frac{T(x) - T_{a}}{T_{1} - T_{a}} = e^{-mx}$
 
-$T$ décroît de $1$ (en $x = 0$) à $0$ (à l'infini), avec la tangente initiale de pente $-m$ : la longueur
-$\widetilde{1/}m = 6,6 cm$ est la profondeur caractéristique de pénétration de la chaleur dans l'ailette. $\square$
+$\widetilde{T}$ décroît de $1$ (en $x = 0$) à $0$ (à l'infini), avec la tangente initiale de pente $-m$ : la longueur
+$1/m = 6,6 cm$ est la profondeur caractéristique de pénétration de la chaleur dans l'ailette. $\square$
 
 **Question 26**
 
-**S** qu **t** i **ra** a **t** n **é** n **g** u **i** l **e** e**.** aMutêommeatéiqquuaetmioenn,tmlaaidsélraivcéoenedniti $x$ on $=$ e $\ell$ n: $\ell$ ce'setst $Te^{\prime}$ l $($ l $\ell$ e$)$ q $=$ u' $0$ o.nLcahefrocrhmeeà $c$ f $o$ a $s$ i $h$ re $\bigl(m$ ap $($ p $\ell$ a$-$ ra $x$ î$)$ t $\bigr)$ ree.st celle
-
+**Stratégie.** Même équation, mais la condition en $\ell$ est $T^{\prime}(\ell) = 0$. La forme $cosh\bigl(m(\ell-x)\bigr)$ est celle
+qui annule automatiquement la dérivée en $x = \ell$ : c'est elle qu'on cherche à faire apparaître.
 **Rédaction.** Posons $\theta(x) = T(x) - T_{a}$, qui vérifie $\theta^{\prime\prime} = m^{2}\theta$. La solution générale s'écrit aussi
-bien $\theta(x) = P cosh\bigl(m(\ell - x)\bigr) + Qsinh\bigl(m(\ell - x)\bigr).$
+bien
+$\theta(x) = P cosh\bigl(m(\ell - x)\bigr) + Qsinh\bigl(m(\ell - x)\bigr).$
 
 La condition de l'hypothèse 2, $\theta^{\prime}(\ell) = 0$, donne $\theta^{\prime}(x) = -mP sinh(m(\ell - x)) - mQcosh(m(\ell - x))$,
 donc en $x = \ell$ : $-mQ = 0$, soit $Q = 0$. La condition $\theta(0) = T_{1}-T_{a}$ donne alors $P cosh(m\ell) = T_{1}-T_{a}$.
 D'où
-$T(x) = \frac{T(x) - T_{a}}{T_{1} - T_{a}} = \frac{cosh\bigl(m(\ell - x)\bigr)}{cosh(m\ell)}$
-$\widetilde$
+$\widetilde{T}(x) = \frac{T(x) - T_{a}}{T_{1} - T_{a}} = \frac{cosh\bigl(m(\ell - x)\bigr)}{cosh(m\ell)}$
 
-On vérifie $T(0) = 1$ et $T^{\prime}(\ell) = 0$ (tangente horizontale à l'extrémité), ainsi que $T(\ell) = 1/cosh(m\ell)$.
-Numérique $\widetilde{m}$ ent, $m\ell = \widetilde{0},229$ et $cosh(0,229) = 1,026$ : l'extrémité de l'ailette est $\widetilde{e}$ ncore à $97,4 \%$ de
-
+On vérifie $\widetilde{T}(0) = 1$ et $\widetilde{T}^{\prime}(\ell) = 0$ (tangente horizontale à l'extrémité), ainsi que $\widetilde{T}(\ell) = 1/cosh(m\ell)$.
+Numériquement, $m\ell = 0,229$ et $cosh(0,229) = 1,026$ : l'extrémité de l'ailette est encore à $97,4 \%$ de
 l'écart de température de la base. L'ailette est presque isotherme — information capitale pour la
 Q31. $\square$
 
@@ -907,7 +929,7 @@ $1 h_{ypothèse}$ **1 :** $e_{-mx}$
 **hypothèse 2 (** $m\ell = 3$**)**
 **hypothèse 2, cas réel (** $m\ell = 0,23$**)**
 
-$\widetilde{T}0.5$
+$T\widetilde0.5$
 
 $0$
 $0 0.5 1 1.5 2 2.5 3$
@@ -917,10 +939,9 @@ Figure 6: Profil de température réduit. Sous l'hypothèse 2 la tangente est ho
 (extrémité calorifugée) ; pour l'ailette réelle ( $m\ell = 0,23$) le profil est presque plat, l'ailette est quasi
 isotherme.
 
-$sinh$ **C** $\bigl($ **o** $m$ **m** $(\ell$ **m**$-$ **en** $x$ **t**$)\bigr)$ **ai**— **re** c **d** e **u** ntr **c** é **o** e **r** s **r** u **e** r **ct** l' **e** e **u** x **r** tr**.** émÉitcérirleibrlae —soluettionnongésnoéursallea sfoorums ela $e\pm$ fo $m$ r $x$ mdeiv $c$ i $o$ s $s$ e $h$ l $\bigl($ e $m$ c $($ a $\ell$ lc$-$ ul $x$ p$)$ a $\bigr)$ r,
-
-trois. Les deux vérifications finales ( $T(0) = 1$, $T^{\prime}(\ell) = 0$) sont gratuites et éliminent toute erreur de
-$\widetilde \widetilde$
+**Commentaire du correcteur.** Écrire la solution générale sous la forme $cosh\bigl(m(\ell - x)\bigr)$,
+$sinh\bigl(m(\ell - x)\bigr)$ — centrée sur l'extrémité libre — et non sous la forme $e^{\pm mx}$ divise le calcul par
+trois. Les deux vérifications finales ( $\widetilde{T}(0) = 1$, $\widetilde{T}^{\prime}(\ell) = 0$) sont gratuites et éliminent toute erreur de
 constante.
 
 **Question 27**
@@ -933,7 +954,7 @@ $=$ flux sortant en $x = \ell$ (nul, hypothèse 2) $+$ flux évacué latéraleme
 
 $\Phi = \Phi_{cond}(0) = -\lambda Le \frac{dT}{dx}(0).$
 
-Avec $T\widetilde(x) = cosh\bigl(m(\ell - x)\bigr)/cosh(m\ell)$ :
+Avec $\widetilde{T}(x) = cosh\bigl(m(\ell - x)\bigr)/cosh(m\ell)$ :
 
 $\frac{dT}{dx}(x) = -(T_{1} - T_{a})m \frac{sinh\bigl(m(\ell - x)\bigr)}{cosh(m\ell)} =\Rightarrow \frac{dT}{dx}(0) = -m(T_{1} - T_{a})tanh(m\ell),$
 
@@ -958,9 +979,8 @@ flux entrant $-\lambda LeT^{\prime}(0)$ est bien positif.
 
 **Rédaction.** La chaleur qui traverse une portion de surface est proportionnelle à l'écart local $T(x)-$
 $T_{a}$ (loi de Newton). Or l'ailette conduit la chaleur depuis sa base vers son extrémité tout en la
-perdant en route : sa température décroît le long de $x$ — c'est ce que montre la Q26, $T(x) \leqslant 1$ avec
-égalité seulement en $x = 0$. Chaque élément de surface autre que la base échange do $\widetilde{n}$ c moins que
-
+perdant en route : sa température décroît le long de $x$ — c'est ce que montre la Q26, $\widetilde{T}(x) \leqslant 1$ avec
+égalité seulement en $x = 0$. Chaque élément de surface autre que la base échange donc moins que
 si la tension thermique y valait $T_{1} - T_{a}$. En sommant :
 
 $\Phi < \Phi_{u}$
@@ -1005,12 +1025,14 @@ Or $m^{2} = \frac{2h}{\lambda e}$, donc $\lambda e = \frac{2h}{m^{2}}$ et $\frac
 
 $\eta = \frac{tanh(m\ell)}{m\ell}$
 
-Clu'anoienletatritôleeletetsdeteniss'oaltipmhpeiortrmetsee:,pelqluluesaarntidetne $m$ i,nst $\ell$ al $\rightarrow$'pidoéi $0$ anlt(e;aiqéluetatatnnetdcd $m$ oéuj $\ell$ àrt $\rightarrow$ àe, $T\infty$ tr.è,s $\eta$ c $\sim$ on $1$ d$/$ u $($ c $m$ tr $\ell$ i$)$ ce $\rightarrow$), $0ta$— $nh$ r $($ a $u$ ll$)$ on $\sim$ ge $u$ r ientd $\eta$ éfi $\rightarrow$ nim $1$ e—n $\square$ t
+Contrôle des limites : quand $m\ell \rightarrow 0$ (ailette courte, très conductrice), $tanh(u) \sim u$ et $\eta \rightarrow 1$ —
+l'ailette est isotherme, elle atteint l'idéal ; quand $m\ell \rightarrow \infty$, $\eta \sim 1/(m\ell) \rightarrow 0$ — rallonger indéfiniment
+une ailette n'apporte plus rien, sa pointe étant déjà à $T_{a}$. $\square$
 
-$a$
 **Commentaire du correcteur.** La seule difficulté est de définir $\Phi_{u}$ avec la même surface
 d'échange que $\Phi$ : prendre $2(L + e)\ell + Le$ ici et $2L\ell$ là ferait apparaître un facteur parasite et la
-lfeorrmésuuleltante etnomdbeuerxailtigpnaess.. Les deux limites $m\ell \rightarrow 0$ et $m\ell \rightarrow \infty$ ne sont pas demandées mais valident
+formule ne tomberait pas. Les deux limites $m\ell \rightarrow 0$ et $m\ell \rightarrow \infty$ ne sont pas demandées mais valident
+le résultat en deux lignes.
 
 **Question 31**
 
@@ -1020,7 +1042,8 @@ comparer les flux, donc à vérifier que les trois géométries offrent bien la 
 **Rédaction.** Paramètre commun. Avec $h = 50 W \cdot m^{-2} \cdot K^{-1}$, $\lambda = 215 W \cdot m^{-1} \cdot K^{-1}$ et
 $e = 2,0 mm$ :
 
-$m = \surd\frac{2h}{\lambda e} = 15,3 m^{-1}, m\ell = 15,3 \times 15 \times 10^{-3} = 0,229, m\ell_{c} = m\Bigl(\ell + \frac{e}{2}\Bigr) = 0,244.$
+$\surd -_{1} -_{3} \Bigl( \Bigr)$
+$m = \frac{2h}{\lambda e} = 15,3 m , m\ell = 15,3 \times 15 \times 10 = 0,229, m\ell_{c} = m \ell + \frac{e}{2} = 0,244.$
 
 Ailette rectangulaire (hypothèse 3, donc $\ell_{c}$) :
 
@@ -1109,9 +1132,9 @@ de l'aluminium (donné) avec celui de l'air, qui intervient seul dans $h$.
 
 **Question 33**
 
-à **St** p **r** a **a** r **t** t **é** ir **gi** d **e** u**.** tOabnleéaquu,ilpiburies l $\Delta$ a r $G$ é $a_{\circ}$ ct $=$ io $\Delta$ n a $H$ v $e_{\circ}$ c$-$ le $T$ co $\Delta$ effi $Sc_{\circ}$ ieentte $1$ nfiimnp $K$ o $s_{\circ}$ é $=$ su $e$ r $xSpi\bigl(_{3}N-_{4}\Delta$, on $Gc_{\circ}$ a$/$ l $R$ cu $T$ l $\bigr)$ e. $\Delta_{r}H^{\circ}$ et $\Delta_{r}S^{\circ}$
+**Stratégie.** On équilibre la réaction avec le coefficient $1$ imposé sur $Si_{3}N_{4}$, on calcule $\Delta_{r}H^{\circ}$ et $\Delta_{r}S^{\circ}$
+à partir du tableau, puis $\Delta_{r}G^{\circ} = \Delta_{r}H^{\circ} - T\Delta_{r}S^{\circ}$ et enfin $K^{\circ} = exp\bigl( - \Delta_{r}G^{\circ}/RT\bigr)$.
 
-$r r r r$
 **Rédaction.** Équation-bilan. Le silicium et le diazote sont les corps simples, $Si_{3}N_{4}$ porte $3$
 atomes de silicium et $4$ d'azote :
 
@@ -1275,7 +1298,8 @@ $k$ dont l'unité ne veut rien dire. Le contrôle est immédiat : $\alpha$ est s
 **Rédaction.** La loi d'Arrhenius décrit la dépendance en température de la constante de vitesse
 d'une réaction :
 
-$k(T) = A exp\bigl(-\frac{E_{a}}{RT}\bigr)$ ou, sous forme différentielle, $\frac{dlnk}{dT} = \frac{E_{a}}{RT^{2}}$
+$\bigl( \bigr)$
+$k(T) = A exp -\frac{E_{a}}{RT}$ ou, sous forme différentielle, $\frac{dlnk}{dT} = \frac{E_{a}}{RT^{2}}$
 
 avec :
 • $k$ : constante de vitesse de la réaction à la température $T$ ; son unité dépend de l'ordre — ici,
@@ -1322,16 +1346,17 @@ $-E_{a}/R = -1,59 \times 10^{4} K$ et une ordonnée à l'origine $lnA = 6,7$ :
 $E_{a} = 1,59 \times 10^{4} \times 8,314 \simeq 1,3 \times 10^{2} kJ \cdot mol^{-1} A \simeq 8 \times 10^{2} mol \cdot min^{-1} \simeq 13 mol \cdot s^{-1}$
 
 Fiabilité. Trois points, sur une plage de $1/T$ de $6 \%$ seulement : l'incertitude est grande, et elle
-e $8$ s $6$ t $k$ d $J$ is $\cdot$ sy $m$ m $olé_{-}$ t $r_{1}$ iq(u $1$ e $3$. $50$ Le $\rightarrow$ s p $1$ e $4$ n $0$ t $0$ es) c:allc'ourldéeres ddee pgrroacnhdeeuenr, p $1$ r $0o_{2}$ ch $k$ e $J$ d $\cdot$ o $m$ n $o$ n $le_{-}n_{1}$ t, $E$ e $s_{a}$ t $=$ so $1$ li $7$ d $5$ e,( $1$ m $3$ a $0$ i $0$ s $\rightarrow$ le $1$ ch $35$ iff $0$ r)epdueiss
-
+est dissymétrique. Les pentes calculées de proche en proche donnent $E_{a} = 175$ ( $1300 \rightarrow 1350$) puis
+$86 kJ \cdot mol^{-1}$ ( $1350 \rightarrow 1400$) : l'ordre de grandeur, $10^{2} kJ \cdot mol^{-1}$, est solide, mais le chiffre des
 dizaines ne l'est pas. Quant à $A$, il résulte d'une extrapolation de $1/T = 6\times10^{-4}$ jusqu'à $1/T = 0$ :
 une erreur de $10 \%$ sur $E_{a}$ y déplace $lnA$ de $\pm1$, soit un facteur $3$ sur $A$. Seul son ordre de grandeur
 a un sens. Enfin, la dispersion elle-même a une cause physique plausible : à $1400 \circ C$ on approche
 de la fusion du silicium (Q36) et la loi d'ordre $0$ commence à se dégrader — la série des losanges
 s'infléchit d'ailleurs légèrement au-delà de $20 min$. $\square$
 
-$-_{1}\bigr) p_{ln}^{p}e^{o}n_{k}^{i}t^{n}e_{=}^{ts}=_{6,}^{ex}-_{7}^{p}E_{-}^{ér}a_{1}^{i}/_{,}^{m}R_{59 \times 10^{4}/T}^{entaux}$
-
+**ppeonitnets** $=$ **ex**$-$ **p** $E$ **éri**$/$ **m** $R$ **entaux**
+$1\bigr) l_{nk} = 6_{,7 -}a_{1,59 \times 10^{4}/T}$
+$-$
 $ni$
 $m -3$
 $\cdot$
@@ -1339,7 +1364,8 @@ $l$
 $o$
 $m$
 $/$
-$\bigl(knl -3.5$
+$\bigl(k$
+$nl -3.5$
 
 $5.9 6 6.1 6.2 6.3 6.4$
 $10^{4}/T$ ( $K^{-1}$)
@@ -1347,9 +1373,9 @@ $10^{4}/T$ ( $K^{-1}$)
 Figure 8: Droite d'Arrhenius construite sur les trois pentes de la figure 11-b). La plage de $1/T$ étant
 étroite, la pente est mieux déterminée que l'ordonnée à l'origine.
 
-p $a$ e $\rightarrow$ nt **C** e $k$ **o** $a$ **m** d $\rightarrow$ o **m** nn **e** ceo **n** n **t** us **a** nt **i** a **r** $A$ n **e** tef **d** a $k$ **u** ux( **c** ad **o** v' **r** euc **r** n **e** l **c** af **t** ac **e** co **u** tne **r** uv**.** err $1$ Lsi $5$ aonecthdaueînnleae uQcno3im7té)pl $\rightarrow$ ièntceorérdgroerciettsesêi,otrmneê $l$ v $n$ mi $k$ seibcslioen $E$ t:re,lel $1$ cu$/$ tiu $T$, rr.eeSsgtareuatjpuehrsitqle'ué(teuapn $\rightarrow$ ee
-
-$a$
+**Commentaire du correcteur.** La chaîne complète doit être visible : lecture graphique $\rightarrow$
+pente $a \rightarrow$ constante $k$ (avec la conversion de la Q37) $\rightarrow$ régression $lnk$ contre $1/T$. Sauter l'étape
+$a \rightarrow k$ donne un $A$ faux d'un facteur $15$ et une unité incorrecte, même si $E_{a}$, lui, reste juste (une
 constante multiplicative se translate dans $lnA$ et ne change pas la pente) — le signaler est honnête,
 l'ignorer ne l'est pas. Deux pièges numériques : convertir les $\circ C$ en kelvins, et ne pas confondre la
 pente $-E_{a}/R$ avec $-E_{a}$.
@@ -1422,7 +1448,8 @@ $\square$
 **Commentaire du correcteur.** Le facteur $2$ entre les deux oxydants est tout l'enjeu de la
 question : il vient de la stœchiométrie de la Q40 et pas d'ailleurs. Deux pièges : la coquille
 d'unité de l'énoncé sur $\rho_{SiO2}$, qui doit être relevée et corrigée (sinon $N_{v}$ est mille fois trop petit
-Leta $Vc^{m}$ on $=$ sta $2$ n $7$ te $md^{3}$' $\cdot$ A $m$ vo $o$ g $l^{-}$ a $d^{1}$,rocenq'eusitefsoturunniegaqzu)e;peotulralacodnevrenrisèiroenc $c$ o $m$ n $v^{-}e^{3}$ rs $\rightarrow$ ion $m,^{-}$ e $n^{3}$,nqoumi bvareutde $10m^{6}$ oeltécnuolnes. $10^{3}$.
+et $V_{m} = 27 m^{3} \cdot mol^{-1}$, ce qui est un gaz) ; et la conversion $cm^{-3} \rightarrow m^{-3}$, qui vaut $10^{6}$ et non $10^{3}$.
+La constante d'Avogadro n'est fournie que pour la dernière conversion, en nombre de molécules.
 
 **Question 43**
 
@@ -1444,28 +1471,34 @@ $C_{g} - C_{s} = \frac{J}{h_{g}}, C_{s} - C_{i} = \frac{J x}{D}, C_{i} = \frac{J
 
 En sommant (les concentrations intermédiaires se télescopent) :
 
-$C_{g} = J \bigl(\frac{1}{h_{g}} + \frac{x}{D} + \frac{1}{k_{i}}\bigr) =\Rightarrow J = \frac{C_{g}}{+ +}_{\frac{1}{h_{g}} \frac{1}{k_{i}} \frac{x}{D}}.$
+$\bigl( \bigr)$
+$C_{g} = J \frac{1}{h_{g}} + \frac{x}{D} + \frac{1}{k_{i}} =\Rightarrow J = \frac{C_{g}}{+ +}.$
+$\frac{1}{h_{g}} \frac{1}{k_{i}} \frac{x}{D}$
 
 (Les trois étapes se comportent comme trois résistances en série, exactement comme des résistances
 thermiques.)
 Croissance de la couche. Par définition de $N_{v}$, former une épaisseur $dx$ sur une aire unité
 consomme $N_{v} dx$ moles d'oxydant, apportées par le flux $J$ pendant $dt$ :
 
-$N_{v} \frac{dx}{dt} = J =\Rightarrow N_{v} \bigl(\frac{1}{h_{g}} + \frac{1}{k_{i}} + \frac{x}{D}\bigr)dx = C_{g} dt.$
+$\bigl( \bigr)$
+$N_{v} \frac{dx}{dt} = J =\Rightarrow N_{v} \frac{1}{h_{g}} + \frac{1}{k_{i}} + \frac{x}{D} dx = C_{g} dt.$
 
 Intégration de $0$ à $t$, avec $x(0) = x_{0}$ :
 
-$N_{v} \bigl[\bigl(\frac{1}{h_{g}} + \frac{1}{k_{i}}\bigr)(x - x_{0}) + \frac{x - x_{0}}{2D}^{2 2}\bigr] = C_{g} t.$
+$\bigl[\bigl( \bigr) 2 2\bigr]$
+$N_{v} \frac{1}{h_{g}} + \frac{1}{k_{i}} (x - x_{0}) + \frac{x - x_{0}}{2D} = C_{g} t.$
 
 En multipliant par $2D/N_{v}$ et en regroupant :
 
-$x^{2} + 2D \bigl(\frac{1}{h_{g}} + \frac{1}{k_{i}}\bigr)x = \frac{2DC_{g}}{N_{v}} t + \Bigl(x_{0}^{2} + Ax_{0}\Bigr),$
+$2 \bigl( \bigr) \Bigl( 2 \Bigr)$
+$x + 2D \frac{1}{h_{g}} + \frac{1}{k_{i}} x = \frac{2DC_{g}}{N_{v}} t + x_{0} + Ax_{0} ,$
 
 $\{ \}_{A}\{ \} \{ \}_{B}\{ \}$
 
 soit exactement $x^{2}(t) + Ax(t) = B (t + \tau)$ avec
 
-$A = 2D \bigl(\frac{1}{h_{g}} + \frac{1}{k_{i}}\bigr), B = \frac{2DC_{g}}{N_{v}}, \tau = \frac{x_{0} + Ax_{0}}{B}^{2}$
+$\bigl( \bigr) 2$
+$A = 2D \frac{1}{h_{g}} + \frac{1}{k_{i}} , B = \frac{2DC_{g}}{N_{v}}, \tau = \frac{x_{0} + Ax_{0}}{B}$
 
 $\tau$ est le temps qu'il aurait fallu, en partant d'une épaisseur nulle, pour former la couche initiale $x_{0}$ :
 il décale l'origine des temps. Contrôle d'homogénéité : $A$ est une longueur, $B$ une longueur au carré
@@ -1482,9 +1515,13 @@ de $xdx$, et une erreur ici fausse tout le régime parabolique de la Q44.
 
 **Stratégie.** Résoudre l'équation du second degré en retenant la racine positive, puis développer la
 racine carrée dans les deux limites indiquées.
-la ra **R** c **é** in **d** e **a** p **c** o **ti** s **o** it **n** iv**.** e $xa^{2} +$ un $A$ s $x$ en$-$ s $B$ ph $(t$ y $+$ siq $\tau$ u$)$ e $=$: $0$ admet pour racines $x = \frac{1}{2}\bigl(-A\pm\sqrt{A^{2} + 4B(t + \tau)}\bigr)$ ; seule
+**Rédaction.** $x^{2} +Ax-B(t+\tau) = 0$ admet pour racines $x = \frac{1}{2}\bigl(-A\pm \bigr)$ ; seule
+$\sqrt{A^{2} + 4B(t + \tau)}$
+la racine positive a un sens physique :
 
-$x(t) = \frac{A}{2} \Bigl[\surd1 + \frac{4B(t + \tau)}{A^{2}} - 1\Bigr]$
+$\Bigl[ \Bigr]$
+$\surd$
+$x(t) = \frac{A}{2} 1 + \frac{4B(t + \tau)}{A^{2}} - 1$
 
 $2 2 \sqrt{1 + u}$
 Temps courts ( $t + \tau \ll A /4B$, donc $u \equiv 4B(t + \tau)/A \ll 1$). Le développement limité $=$
@@ -1539,16 +1576,17 @@ courbe exacte rester sous les deux — ce que montre le graphe ci-dessus.
 **Question 45**
 
 **Stratégie.** Deux temps caractéristiques : celui de la diffusion à travers la couche ( $\tau_{D} \sim x^{2}/D$)
-et celui de son épaississement ( $\tau_{c} \sim x/x\dot$). Le régime quasi-stationnaire suppose que le profil de
+et celui de son épaississement ( $\tau_{c} \sim x/\dot{x}$). Le régime quasi-stationnaire suppose que le profil de
 concentration s'établit « instantanément » devant le mouvement de l'interface.
 **Rédaction.** Temps de diffusion (étape 2). Sur une épaisseur $x$ et avec le coefficient $D$, l'échelle
 de temps de mise en régime du profil de concentration est
 
 $\tau_{D} \sim \frac{x^{2}}{D}.$
 
-Temps de croissance. La couche s'épaissit à la vitesse $x\dot = J/N_{v}$, donc
+Temps de croissance. La couche s'épaissit à la vitesse $\dot{x} = J/N_{v}$, donc
 
-$\tau_{c} = \frac{x}{x\dot} = \frac{xN_{v}}{J} = \frac{xN_{v}}{C_{g}} \bigl(\frac{1}{h_{g}} + \frac{1}{k_{i}} + \frac{x}{D}\bigr) \geqslant \frac{N_{v}}{C_{g}} \cdot \frac{x^{2}}{D} = \frac{N_{v}}{C_{g}} \tau_{D}.$
+$\tau_{c} = \frac{x}{x\dot} = \frac{xN_{v}}{J} = \frac{xN_{v}}{C_{g}} \frac{1}{h_{g}} + \frac{1}{k_{i}} + \frac{x}{D} \geqslant \frac{N_{v}}{C_{g}} \cdot \frac{x^{2}}{D} = \frac{N_{v}}{C_{g}} \tau_{D}.$
+$\bigl( \bigr)$
 
 Comparaison. Le rapport des deux temps est donc, au mieux,
 

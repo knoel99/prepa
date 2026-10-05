@@ -411,8 +411,7 @@ $0$ et $2$), les reines $(0,3)$ et $(2,1)$ sont sur une même diagonale montante
 
 **Commentaire du correcteur.** Trois pièges. Le premier est d'oublier l'indice dans les listes auxiliaires et de tester l'unicité de L[i] trois fois : le code renvoie alors True sur le second exemple de
 l'énoncé, qui sert justement de test. Le deuxième est de croire que les différences `L[i] - i` doivent
-êntarleespmosoitnitvaensteets deet dperescnednrdeaunnteesvsaylemuértaribqsuoelus.eL:ecetrsoeisraièimt ueneestfadueten,ecparas $\vert L$ re $[i$ m$] -$ arq $i\vert$ uceornqfounedlalefsondciatigoon-
-
+être positives et de prendre une valeur absolue : ce serait une faute, car $\vert L[i] - i\vert$ confond les diagonales montantes et descendantes symétriques. Le troisième est de ne pas remarquer que la fonction
 doit accepter des listes de longueur quelconque : elle sera appliquée en I.7 à des configurations partielles, plus courtes que $n$. C'est précisément pour cela que la condition (d) est isolée dans la question
 suivante.
 
@@ -858,8 +857,8 @@ suffit pas, il faut descendre les trois niveaux d'imbrication et dire le rôle p
 de chaque classe. Le piège de lecture est la ligne 9 : `if test == False` se déclenche après le parcours
 complet des classes, non à l'intérieur; comprendre l'inverse ferait créer une classe neuve à chaque
 échec de comparaison. On peut signaler, sans que cela soit une faute de l'énoncé, que `if not test`
-edsatnls'élceriptiurreedidesiocmaas,tieqtuechdaequlaelaigpnpee9l .àE `s` n `i` fi `m` n `i`, `l` s `a` u `i` r `r` l `e` e `s` coeffûetc:tlueenloumi-mbrêemdeejcuosmqup'aàrahiusoitnstreasntsefonrm $O$ a $(\vert$ t $C$ io $\vert n^{2}$ s$)$
-
+est l'écriture idiomatique de la ligne 9. Enfin, sur le coût : le nombre de comparaisons est en $O(\vert C\vert^{2})$
+dans le pire des cas, et chaque appel à `similaires` effectue lui-même jusqu'à huit transformations
 — le classement est donc nettement plus coûteux que la production des configurations, ce qui est
 cohérent avec le fait que la sous-partie se limite à de petites valeurs de $n$.
 
@@ -1001,9 +1000,9 @@ obtenues cette fois sans énumérer les $n!$ permutations.
 
 $\square$
 
-**C** c $1$ o **o** emt **m** pnt **m** oen **e** » **n** lae **t** s **a** lti **i** s **r** ut **e** en; **d** elx **u**'aecr **c** cc **o** uic **r** me **r** u **e** dl **c** ea **t** tm **e** e **u** uér **r** t**.** h `t` o `o` Ld `t` ae `al` t:rtarrenomsifspomrlamocaedtilifieocnraet«tioonupsra,racpnoatusicrusipnqéeu;dilees'p `r` a `e` lrur `t` sê `u`.t `r` eL `n` e»ficn $\rightarrow$ aasld«reenpbdaarslc'eoaucrecrnusvmqouuie-i
-
-lateur au lieu de $-1$. Les fautes usuelles sont l'oubli de l'accumulation (écrire `explore2(M, n)` sans
+**Commentaire du correcteur.** La transformation « parcours qui s'arrête » $\rightarrow$ « parcours qui
+compte » est un exercice de méthode : trois modifications, pas une de plus. Le cas de base renvoie
+$1$ et non la liste; l'accumulateur `total` remplace le retour anticipé; le `return` final rend l'accumulateur au lieu de $-1$. Les fautes usuelles sont l'oubli de l'accumulation (écrire explore2(M, n) sans
 l'ajouter à `total`), la conservation du `return` anticipé — qui ferait compter une seule solution —
 et l'initialisation de `total` à l'intérieur de la boucle, qui écraserait le décompte à chaque tour. Un
 contrôle s'impose et il est gratuit : l'énoncé fournit deux valeurs de référence, $10$ pour $n = 5$ et $92$

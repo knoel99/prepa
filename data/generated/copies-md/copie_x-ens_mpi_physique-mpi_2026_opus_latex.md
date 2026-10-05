@@ -29,10 +29,11 @@ pièges par mes soins.
 ; on invoque la conservation du moment cinétique.
 **Rédaction.** La force gravitationnelle exercée par le Soleil sur l'astéroïde est centrale : elle est
 constamment dirigée vers le Soleil, pris comme origine. Son moment en ce point est donc nul, et
-le théorème du moment cinétique donne $\frac{dL\vec_{O}}{dt} = \vec0$, soit $L\vec_{O} = \vec{r} \wedge m\vec{v} = -$ c$-$ s $\rightarrow$ te. Le vecteur position
+le théorème du moment cinétique donne $\frac{dL\vec_{O}}{dt} = \vec{0}$, soit $\vec{L}_{O} = \vec{r} \wedge m\vec{v} =$ cste. Le vecteur position
+$--\rightarrow$
 
-$\vec{r}$ reste perpendiculaire au vecteur constant $L\vec_{O}$ : le mouvement s'effectue dans le plan fixe passant
-par le Soleil et orthogonal à $L\vec_{O}$. $\square$
+$\vec{r}$ reste perpendiculaire au vecteur constant $\vec{L}_{O}$ : le mouvement s'effectue dans le plan fixe passant
+par le Soleil et orthogonal à $\vec{L}_{O}$. $\square$
 
 **Commentaire du correcteur.** Piège classique : invoquer « la loi des aires » comme un principe
 premier ; c'est une conséquence de la conservation du moment cinétique, elle-même conséquence du
@@ -64,7 +65,8 @@ Soleil–Didymos, et lire directement $r_{max} = 3,3r_{0}$. Il faut retrancher $
 
 $a_{\oplus} = r_{0}$), donne
 
-$\bigl(\frac{T}{1 an}\bigr)^{2} = \bigl(\frac{a}{r_{0}}\bigr)^{3} =\Rightarrow T = \bigl(\frac{a}{r_{0}}\bigr)^{3/2}$ an $\simeq 1,66^{3/2}$ an $\simeq 2,1$ ans $.$
+$\bigl( \bigr)^{2} \bigl( \bigr)^{3} \bigl( \bigr)^{3/2} 3_{/2}$
+$\frac{T}{1 an} = \frac{a}{r_{0}} =\Rightarrow T = \frac{a}{r_{0}}$ an $\simeq 1,66$ an $\simeq 2,1$ ans $.$
 
 **Commentai du correcteur.** Le calcul sans calculatrice se mène bien : $1,66^{2} \approx 2,76$, donc
 $1,66^{3} \approx 4,6$, et $\surd^{\frac{re}{4,6}} \approx 2,1$. Attention à ne pas arrondir $a$ à $1,6$ avant l'élévation à la puissance $3/2$
@@ -105,12 +107,12 @@ $\frac{0}{Commentaire du}$
 orthoradiale.
 **Rédaction.** Au moment de l'impulsion, la position ( $r = r_{0}$) et la composante orthoradiale de la
 vitesse ( $v_{\theta} = v_{0}$) sont inchangées ; seule apparaît une composante radiale $v_{1}$. Le moment cinétique
-$L\vec = mr v_{\theta} \vec{e}_{z}$ conserve donc sa valeur :
-$\Delta L\vec = \vec0 .$
+$\vec{L} = mr v_{\theta} \vec{e}_{z}$ conserve donc sa valeur :
+$\Delta\vec{L} = \vec{0} .$
 
 (De façon cohérente, l'impulsion étant radiale, elle passe par le Soleil et son moment y est nul.)
 **Commentaire du correcteur.** Il faut argumenter par $L = mrv_{\theta}$ inchangé, ou par le moment
-nul d'une force radiale — les deux justifient $\Delta L\vec = \vec0$.
+nul d'une force radiale — les deux justifient $\Delta\vec{L} = \vec{0}$.
 
 **Question 7**
 
@@ -125,13 +127,16 @@ $\Delta E = \frac{1}{2}m\bigl(v_{0}^{2} + v_{1}^{2}\bigr) - \frac{1}{2}mv_{0}^{2
 Avec $E = -\frac{GM_{\odot}m}{2a}$ et l'orbite initiale circulaire ( $a_{0} = r_{0}$, $E_{0} = -\frac{1}{2}mv_{0}^{2}$, en utilisant $GM_{\odot} = v_{0}^{2}r_{0}$)
 
 :
-$a = \frac{a_{0}}{1 + \Delta E/E_{0}} = \frac{r_{0}}{1 - v^{2}/v^{2}}_{1 0} \simeq r_{0} \bigl(1 + \frac{v_{1}}{v^{2}}_{0}^{2}\bigr) =\Rightarrow \Delta a \simeq r_{0} \frac{v_{1}}{v^{2}}_{0}^{2} = r_{0} \bigl(\frac{v_{1}}{v_{0}}\bigr)^{2} .$
+$\bigl( 2\bigr) 2 \bigl( \bigr)^{2}$
+$a = \frac{a_{0}}{1 + \Delta E/E_{0}} = \frac{r_{0}}{1 - v^{2}/v^{2}} \simeq r_{0} 1 + \frac{v_{1}}{v^{2}} =\Rightarrow \Delta a \simeq r_{0} \frac{v_{1}}{v^{2}} = r_{0} \frac{v_{1}}{v_{0}} .$
+
+$1 0 0 0$
 
 **Commentaire du correcteur.** Point subtil : l'impulsion étant radiale, la variation d'énergie
 est quadratique en $v_{1}$ ; il n'y a donc pas de terme linéaire pour $\Delta a$, dont la variation est du second
-onprérdegmrliegieeerannt $v$ t $e^{1}$ rl$/$ me $v$ s $e^{0}$ c.noLornr'éencntouinlo,cn $\Delta$ és d $a$ deu $=$ msa $r$ enc $($ od $v$ ned$/$ « $v$ olra$)d_{2}$ vr,aeers»iatt:jiuoasnutedpmureedmnetimedriu-ogsrredacrnoednsdatxroiecrdtaruceept—treemcv'aeiersritaolturiodinrqeueeesntl'no $\vert v$ u $n^{1}$ l $\vert$ lr$/$ ee $v$, $t^{0}$ iee,tneltne.
-
-$0 1 0$
+ordre en $v_{1}/v_{0}$. L'énoncé demande « la variation du demi-grand axe au premier ordre en $\vert v_{1}\vert/v_{0}$, en
+négligeant les corrections du second ordre » : au premier ordre strict cette variation est nulle, et le
+premier terme non nul, $\Delta a = r_{0}(v_{1}/v_{0})^{2}$, est justement du second ordre — c'est lui que l'on retient.
 
 **Question 8**
 
@@ -139,7 +144,7 @@ $0 1 0$
 en potentiel effectif via $L$ constant.
 **Rédaction.** L'énergie mécanique s'écrit, avec $L = mr^{2}\dot{\theta}$ constant,
 
-$E = \frac{1}{2}mr\dot^{2} + \frac{L^{2}}{2mr^{2}} - \frac{GM_{\odot}m}{r} .$
+$E = \frac{1}{2}m\dot{r}^{2} + \frac{L^{2}}{2mr^{2}} - \frac{GM_{\odot}m}{r} .$
 
 $\{ E_{p,}\}_{e}\{_{ff(r)} \}$
 
@@ -153,10 +158,11 @@ $L^{2}/(2mr^{2})$ ; c'est l'usage de la constante $L$ qui ramène le mouvement �
 
 **Question 9**
 
-**Stratégie.** L'orbite circulaire correspond à un extremum (minimum) du potentiel effectif : $r\dot \equiv 0$.
+**Stratégie.** L'orbite circulaire correspond à un extremum (minimum) du potentiel effectif : $\dot{r} \equiv 0$.
 **Rédaction.** L'orbite circulaire est le point d'équilibre du mouvement radial : $E_{p,eff}^{\prime}(r) = 0$. Or
 
-$E_{p,eff}^{\prime}(r) = -\frac{mv_{0}r_{0}}{r^{3}}^{2 2} + \frac{mv_{0}r_{0}}{r^{2}}^{2} = \frac{mv_{0}r_{0}}{r^{2}}^{2} \Bigl(1 - \frac{r_{0}}{r}\Bigr),$
+$\prime 2 2 2 2 \Bigl( \Bigr)$
+$E_{p,eff}(r) = -\frac{mv_{0}r_{0}}{r^{3}} + \frac{mv_{0}r_{0}}{r^{2}} = \frac{mv_{0}r_{0}}{r^{2}} 1 - \frac{r_{0}}{r} ,$
 
 qui s'annule en $r = r_{0}$. On retrouve bien le rayon $r_{0}$ de l'orbite circulaire. $\square$
 
@@ -179,7 +185,7 @@ stable), ce qui rend possibles les petites oscillations de la question suivante.
 
 $\sqrt{E^{\prime\prime} (r_{0})/m}$
 **Stratégie.** Petites oscillations autour du minimum : pulsation $\omega = p_{,eff}$ , la masse effective
-du mouvement radial valant $m$ (car terme cinétique $\frac{1}{2}mr\dot^{2}$).
+du mouvement radial valant $m$ (car terme cinétique $\frac{1}{2}m\dot{r}^{2}$).
 
 **Rédaction.**
 
@@ -187,7 +193,7 @@ $\prime\prime 2 2 2 \prime\prime 2 2 2$
 $E_{p,eff}(r) = \frac{3mv_{0}r_{0}}{r^{4}} - \frac{2mv_{0}r_{0}}{r^{3}}, E_{p,eff}(r_{0}) = \frac{3mv_{0}}{r^{2}} - \frac{2mv_{0}}{r^{2}} = \frac{mv_{0}}{r^{2}} > 0.$
 
 $0 0 0$
-Le mouvement radial obéit à $mr_{\ddot{1}} = -E_{p,eff}^{\prime\prime}(r_{0})r_{1}$, d'où
+Le mouvement radial obéit à $m\ddot{r}_{1} = -E_{p,eff}^{\prime\prime}(r_{0})r_{1}$, d'où
 
 $\sqrt{\prime\prime}$
 $\omega = \frac{E_{p,eff}(r_{0})}{m} = \frac{v_{0}}{r_{0}} .$
@@ -208,13 +214,14 @@ $\frac{\vert r_{1}\vert_{max}}{r_{0}} = 0,01 \ll 1.$
 
 L'approximation des petites oscillations est donc pleinement justifiée. $\square$
 
-$1\%$. **Commentaire du correcteur.** Réponse courte attendue ; l'essentiel est de chiffrer $\vert r_{1}\vert/r_{0} =$
+**Commentaire du correcteur.** Réponse courte attendue ; l'essentiel est de chiffrer $\vert r_{1}\vert/r_{0} =$
+$1\%$.
 
 **Question 12**
 
 **Stratégie.** $r_{1}(t) = \frac{v_{1}}{\omega} sin(\omega t)$ : l'amplitude relie $\vert v_{1}\vert$ à $\vert r_{1}\vert_{max}$.
 
-**Rédaction.** Avec $r_{1}(0) = 0$ et $r\dot_{1}(0) = v_{1}$, on a $r_{1}(t) = \frac{v_{1}}{\omega} sin(\omega t)$, d'amplitude $\frac{\vert v_{1}\vert}{\omega}$. On impose
+**Rédaction.** Avec $r_{1}(0) = 0$ et $\dot{r}_{1}(0) = v_{1}$, on a $r_{1}(t) = \frac{v_{1}}{\omega} sin(\omega t)$, d'amplitude $\frac{\vert v_{1}\vert}{\omega}$. On impose
 
 $\frac{\vert v_{1}\vert}{\omega} = 0,01r_{0}$, d'où
 
@@ -254,22 +261,24 @@ de remonter vers l'aphélie). $\square$
 
 **Question 15**
 
-**Stratégie.** On dérive $T\vec = \vec{v} - B\vec{e}_{\theta}$ et on choisit $B$ pour annuler $\frac{dT\vec}{dt}$ (vecteur de Runge-Lenz
+**Stratégie.** On dérive $\vec{T} = \vec{v} - B\vec{e}_{\theta}$ et on choisit $B$ pour annuler $\frac{dT\vec}{dt}$ (vecteur de Runge-Lenz
 
 déguisé).
 **Rédaction.** On a $\frac{d\vec v}{dt} = -\frac{GM_{\odot}}{r^{2}}\vec{e}_{r}$ et $\frac{d\vec e_{\theta}}{dt} = -\dot{\theta}\vec{e}_{r}$. Donc
 
-$\frac{dT\vec}{dt} = -\frac{GM_{\odot}}{r^{2}}\vec{e}_{r} + B\dot{\theta}\vec{e}_{r} = \bigl(-\frac{GM_{\odot}}{r^{2}} + B\dot{\theta}\bigr)\vec{e}_{r}.$
+$\frac{dT\vec}{dt} = -\frac{GM_{\odot}}{r^{2}}\vec{e}_{r} + B\dot{\theta}\vec{e}_{r} = -\frac{GM_{\odot}}{r^{2}} + B\dot{\theta} \vec{e}_{r}.$
+$\bigl( \bigr)$
 
 Avec $L = mr^{2}\dot{\theta}$, on a $\dot{\theta} = \frac{L}{mr^{2}}$, d'où
 
-$\frac{dT\vec}{dt} = \bigl(-\frac{GM_{\odot}}{r^{2}} + \frac{BL}{mr^{2}}\bigr)\vec{e}_{r}.$
+$\frac{dT\vec}{dt} = -\frac{GM_{\odot}}{r^{2}} + \frac{BL}{mr^{2}} \vec{e}_{r}.$
+$\bigl( \bigr)$
 
 Ce terme s'annule pour tout $r$ si et seulement si
 
 $B = \frac{GM_{\odot}m}{L} ,$
 
-valeur pour laquelle $T\vec = \vec{v} - \frac{GM_{\odot}m}{L}\vec{e}_{\theta}$ est un vecteur constant du mouvement. $\square$
+valeur pour laquelle $\vec{T} = \vec{v} - \frac{GM_{\odot}m}{L}\vec{e}_{\theta}$ est un vecteur constant du mouvement. $\square$
 
 **Commentaire du correcteur.** Question technique et discriminante : il faut connaître $\frac{d\vec e_{\theta}}{dt} =$
 
@@ -285,45 +294,45 @@ $B = \frac{GM_{\odot}m}{L} = \frac{v_{0}r_{0} m}{mr_{0}v_{0}} = v_{0}.$
 
 Comme $\vec{v} = v_{0}\vec{e}_{\theta}$ sur cette orbite,
 
-$B = v_{0}, T\vec = v_{0}\vec{e}_{\theta} - v_{0}\vec{e}_{\theta} = \vec0 .$
+$B = v_{0}, \vec{T} = v_{0}\vec{e}_{\theta} - v_{0}\vec{e}_{\theta} = \vec{0} .$
 
 **Commentaire du correcteur.** Résultat cohérent : l'orbite circulaire a une excentricité nulle,
-donc $T\vec = \vec0$.
+donc $\vec{T} = \vec{0}$.
 
 **Question 17**
 
-**Stratégie.** On évalue $T\vec$ (constant) au périhélie et à l'aphélie, où $\vec{v}$ est purement orthoradiale.
+**Stratégie.** On évalue $\vec{T}$ (constant) au périhélie et à l'aphélie, où $\vec{v}$ est purement orthoradiale.
 
 **Rédaction.** Plaçons le périhélie en $\theta = 0$ (position $+x$, Soleil au foyer). Le mouvement étant
-direct, $\vec{v} = v_{p}\vec{e}_{\theta} = v_{p} \vec{u}_{y}$ au périhélie et $\vec{v} = -v_{a} \vec{u}_{y}$ à l'aphélie. La constance de $T\vec$ impose $(v_{p} -$
+direct, $\vec{v} = v_{p}\vec{e}_{\theta} = v_{p} \vec{u}_{y}$ au périhélie et $\vec{v} = -v_{a} \vec{u}_{y}$ à l'aphélie. La constance de $\vec{T}$ impose $(v_{p} -$
 $B)\vec{u}_{y} = (B - v_{a})\vec{u}_{y}$, donc $B = \frac{1}{2}(v_{p} + v_{a})$ et
 
-$T\vec = (v_{p} - B)\vec{u}_{y} = \frac{1}{2}(v_{p} - v_{a})\vec{u}_{y}.$
+$\vec{T} = (v_{p} - B)\vec{u}_{y} = \frac{1}{2}(v_{p} - v_{a})\vec{u}_{y}.$
 
-Comme $v_{p} > v_{a}$, $T\vec$ est perpendiculaire à l'axe des apsides (le grand axe) :
+Comme $v_{p} > v_{a}$, $\vec{T}$ est perpendiculaire à l'axe des apsides (le grand axe) :
 
-$T\vec$ est dirigé selon le petit axe
+$\vec{T}$ est dirigé selon le petit axe
 
 dans le sens de la vitesse au périhélie.
 
 sens du parcours
 
-$T\vec = \vert T\vec\vert\hat{T}$
+$\vec{T} = \vert\vec{T}\vert\hat{T}$
 
 aphélie périhélie
 grand axe Soleil
 (foyer)
 
 Figure 2: Orbite elliptique de DART : Soleil au foyer (côté périhélie), parcours direct. Le vecteur
-constant $T\vec$ est porté par le petit axe, orienté dans le sens de la vitesse au périhélie.
+constant $\vec{T}$ est porté par le petit axe, orienté dans le sens de la vitesse au périhélie.
 
-**Commentaire du correcteur.** Erreur fréquente : croire $T\vec$ dirigé selon le grand axe (comme
-le vecteur excentricité). Ici $T\vec = \vec{v} - B\vec{e}_{\theta}$ diffère du vecteur excentricité d'un produit vectoriel par $L\vec$
+**Commentaire du correcteur.** Erreur fréquente : croire $\vec{T}$ dirigé selon le grand axe (comme
+le vecteur excentricité). Ici $\vec{T} = \vec{v} - B\vec{e}_{\theta}$ diffère du vecteur excentricité d'un produit vectoriel par $\vec{L}$
 : il tourne de $90^{\circ}$, d'où le petit axe. Le calcul aux apsides tranche.
 
 **Question 18**
 
-**Stratégie.** On réutilise $B = GM_{\odot}m/L$ avec $L$ inchangé, puis on évalue $T\vec$ à l'instant de l'impulsion.
+**Stratégie.** On réutilise $B = GM_{\odot}m/L$ avec $L$ inchangé, puis on évalue $\vec{T}$ à l'instant de l'impulsion.
 
 **Rédaction.** Le moment cinétique est inchangé (Q6) : $L = mr_{0}v_{0}$, donc
 
@@ -332,20 +341,20 @@ $B = \frac{GM_{\odot}m}{L} = \frac{v_{0}r_{0} m}{mr_{0}v_{0}} = v_{0}.$
 
 À l'instant de l'impulsion, $\vec{v} = v_{1}\vec{e}_{r} + v_{0}\vec{e}_{\theta}$ (en $r = r_{0}$), d'où
 
-$T\vec = \vec{v} - B\vec{e}_{\theta} = v_{1}\vec{e}_{r} + v_{0}\vec{e}_{\theta} - v_{0}\vec{e}_{\theta} = v_{1}\vec{e}_{r} =\Rightarrow B = v_{0}, \vert T\vec\vert = \vert v_{1}\vert .$
+$\vec{T} = \vec{v} - B\vec{e}_{\theta} = v_{1}\vec{e}_{r} + v_{0}\vec{e}_{\theta} - v_{0}\vec{e}_{\theta} = v_{1}\vec{e}_{r} =\Rightarrow B = v_{0}, \vert\vec{T}\vert = \vert v_{1}\vert .$
 
 **Commentaire du correcteur.** Le fait que $B$ soit inchangé découle uniquement de la
 conservation de $L$ : bien le souligner.
 
 **Question 19**
 
-**Stratégie.** Aux apsides $\vec{v}$ est orthoradiale et colinéaire à $T\vec$ (petit axe) ; on lit les projections.
-**Rédaction.** Au p $\vec$ érihélie, $\vec{e}_{\theta}$ est parallèle à $T\vec$ et $T\vec\vec= (v_{p} - B)\vec{e}_{\theta} = \vert T\vec\vert\hat{T}$, d'où $v_{p} = B + \vert v_{1}\vert$. À
-l'aphélie, $\vec{e}_{\theta} = -\hat{T}$ et $T = (v_{a} - B)\vec{e}_{\theta} = (B - v_{a})\hat{T} = \vert T\vert\hat{T}$, d'où $v_{a} = B - \vert v_{1}\vert$. Avec $B = v_{0}$ :
+**Stratégie.** Aux apsides $\vec{v}$ est orthoradiale et colinéaire à $\vec{T}$ (petit axe) ; on lit les projections.
+**Rédaction.** Au périhélie, $\vec{e}_{\theta}$ est parallèle à $\vec{T}$ et $\vec{T} = (v_{p} - B)\vec{e}_{\theta} = \vert\vec{T}\vert\hat{T}$, d'où $v_{p} = B + \vert v_{1}\vert$. À
+l'aphélie, $\vec{e}_{\theta} = -\hat{T}$ et $\vec{T} = (v_{a} - B)\vec{e}_{\theta} = (B - v_{a})\hat{T} = \vert\vec{T}\vert\hat{T}$, d'où $v_{a} = B - \vert v_{1}\vert$. Avec $B = v_{0}$ :
 
 $v_{périhélie} = v_{0} + \vert v_{1}\vert, v_{aphélie} = v_{0} - \vert v_{1}\vert .$
 
-**Commentaire du correcteur.** La cohérence avec Q17 (colinéarité de $\vec{e}_{\theta}$ et $T\vec$ aux apsides) est
+**Commentaire du correcteur.** La cohérence avec Q17 (colinéarité de $\vec{e}_{\theta}$ et $\vec{T}$ aux apsides) est
 le point clé.
 
 **Question 20**
@@ -364,7 +373,8 @@ $v_{r} = 0$).
 
 **Rédaction.** Pour $\vert v_{1}\vert \ll v_{0}$,
 
-$r_{aph} = r_{0} \bigl(1 - \frac{\vert v_{1}\vert}{v_{0}}\bigr)^{-1} \simeq r_{0} \bigl(1 + \frac{\vert v_{1}\vert}{v_{0}}\bigr),$
+$\bigl( \bigr)^{-1} \bigl( \bigr)$
+$r_{aph} = r_{0} 1 - \frac{\vert v_{1}\vert}{v_{0}} \simeq r_{0} 1 + \frac{\vert v_{1}\vert}{v_{0}} ,$
 
 soit un excès d'aphélie $\Delta r = r_{0}\frac{\vert v_{1}\vert}{v_{0}}$. C'est exactement l'amplitude $\frac{\vert v_{1}\vert}{\omega} = r_{0}\frac{\vert v_{1}\vert}{v_{0}}$ trouvée à la question
 
@@ -451,7 +461,8 @@ $\frac{j}{\epsilon_{0}v}$, donc
 
 $\frac{d}{dx}\bigl(\frac{1}{2}\epsilon_{0}E^{2}\bigr) = \epsilon_{0}E \cdot \frac{j}{\epsilon_{0}v} = \frac{jE}{v}.$
 
-Par ailleurs $\frac{\mathcal{F}(x)}{S} = \frac{jm}{e}v$, donc $\frac{d}{dx}\bigl(\frac{\mathcal{F}}{S}\bigr) = \frac{jm}{e}v^{\prime} = \frac{jm}{e} \cdot \frac{eE}{mv} = \frac{jE}{v}$ (Q26). Ainsi
+$\bigl( \bigr) \prime$
+Par ailleurs $\frac{\mathcal{F}(x)}{S} = \frac{jm}{e}v$, donc $\frac{d}{dx} \frac{\mathcal{F}}{S} = \frac{jm}{e}v = \frac{jm}{e} \cdot \frac{eE}{mv} = \frac{jE}{v}$ (Q26). Ainsi
 
 $\frac{dQ}{dx} = \frac{jE}{v} - \frac{jE}{v} = 0 =\Rightarrow Q = \frac{1}{2}\epsilon_{0}E(x)^{2} - \frac{\mathcal{F}(x)}{S} =$ cste $.$
 
@@ -486,7 +497,8 @@ $\prime 2 \sqrt{-V}\surd \surd$
 $\frac{1}{2}\epsilon_{0} (V ) = \frac{jm}{e} -\frac{2eV}{m} = j \frac{2m}{e} ,$
 
 soit l'équation différentielle
-$\frac{1}{2} \epsilon_{0} \bigl(\frac{dV}{dx}\bigr)^{2} = j\sqrt{-V (x)}\frac{2m}{e} \surd .$
+$\bigl( \bigr)^{2} \sqrt{-V (x)}$
+$\frac{1}{2} \epsilon_{0} \frac{dV}{dx} = j \frac{2m}{e} \surd .$
 
 $\surd \surd$
 **Commentaire du correcteur.** Piège algébrique sur la simplification $\frac{m}{e} \frac{2e}{m} = \frac{2m}{e}$.
@@ -496,7 +508,8 @@ $\surd \surd$
 **Stratégie.** On injecte $V = V_{0}(x/d)^{\beta}$ et on identifie les exposants de $x$.
 **Rédaction.** Avec $V = V_{0}(x/d)^{\beta}$ ( $V_{0} < 0$) :
 
-$V^{\prime} = \frac{V_{0}\beta}{d}\Bigl(\frac{x}{d}\Bigr)^{\beta-1}, (V^{\prime})^{2} \propto \Bigl(\frac{x}{d}\Bigr)^{2\beta-2}, \sqrt{-V} = \sqrt{-V_{0}}\Bigl(\frac{x}{d}\Bigr)^{\beta/2}.$
+$\prime \Bigl( \Bigr)^{\beta-1} \prime 2 \Bigl( \Bigr)^{2\beta-2} \sqrt{-V} \sqrt{-V_{0}}\Bigl( \Bigr)^{\beta/2}$
+$V = \frac{V_{0}\beta}{d} \frac{x}{d} , (V ) \propto \frac{x}{d} , = \frac{x}{d} .$
 
 L'équation de Q29 impose l'égalité des exposants : $2\beta - 2 = \frac{\beta}{2}$, soit $\frac{3}{2}\beta = 2$ :
 
@@ -578,7 +591,8 @@ rayon $D$.
 **Rédaction.** Les deux creux sont séparés d'un demi-tour de $S$, soit $\Delta t = P/2$ : on en déduit $P$.
 La révolution de $S$ (masse négligeable) autour de Didymos (masse $M_{1} = \rho_{1}\frac{4}{3}\pi R_{1}^{3}$) obéit à
 
-$\Omega^{2} = \frac{GM_{1}}{D^{3}} =\Rightarrow \Bigl(\frac{2\pi}{P}\Bigr)^{2} = \frac{4\pi}{3}G\rho_{1}\Bigl(\frac{R_{1}}{D}\Bigr)^{3}.$
+$\Omega = \frac{GM_{1}}{D^{3}} =\Rightarrow \frac{2\pi}{P} = \frac{4\pi}{3}G\rho_{1} \frac{R_{1}}{D} .$
+$2 \Bigl( \Bigr)^{2} \Bigl( \Bigr)^{3}$
 
 D'où
 $\rho_{1} = \frac{3\pi}{GP^{2} (R_{1}/D)^{3}} .$
@@ -603,7 +617,8 @@ $\frac{\Delta a}{a} = \frac{2}{3} \frac{\Delta T}{T} = \frac{2}{3} \times 4,8\% 
 Vitesse. Immédiatement après l'impact, $S$ est encore en $r = D$ mais sa vitesse a changé. L'énergie
 mécanique $E = \frac{1}{2}mv^{\prime2} - \frac{GM_{1}m}{D} = -\frac{GM_{1}m}{2a}$ donne
 
-$v^{\prime2} = GM_{1}\Bigl(\frac{2}{D} - \frac{1}{a}\Bigr).$
+$v = GM_{1} \frac{2}{D} - \frac{1}{a} .$
+$\prime_{2} \Bigl( \Bigr)$
 
 En différentiant à $D$ fixé (au voisinage de l'orbite circulaire $a = D$, $v^{\prime2} = GM_{1}/D$) :
 

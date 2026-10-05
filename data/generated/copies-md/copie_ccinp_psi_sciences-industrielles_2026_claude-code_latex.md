@@ -102,8 +102,8 @@ que $3$ à $4$ points de rappel. $\square$
 $100$
 
 $80$
-)% lecture : $20000$ objets $\rightarrow 63 \%$
-( $60$
+) lecture : $20000$ objets $\rightarrow 63 \%$
+%( $60$
 le
 p
 ap $40$
@@ -249,8 +249,9 @@ numérique, sous peine d'obtenir un couple résistant de signe faux en Q12.
 
 **Rédaction.** Convention. On oriente $\omega_{m} > 0$ dans le sens qui fait monter le tapis; le rapport
 $k = \omega_{r}/\omega_{m} = -1/10$ traduit alors la seule inversion de sens introduite par le réducteur, et la vitesse
-dlaevlaalecuhraî $C$ ne, co $=$ m$-$ pt $6$ é$,$ e $7$ pNo $\cdot$ smitidvoenmneénetpsaerloln'én $\vec{y}_{c}$ o,nvcaé.ut $V = \vert k\vert R_{m} \omega_{m}$. Ce choix sera validé en Q12 par
-$Req$
+de la chaîne, comptée positivement selon $\vec{y}_{c}$, vaut $V = \vert k\vert R_{m} \omega_{m}$. Ce choix sera validé en Q12 par
+la valeur $C_{Req} = -6,7$ N $\cdot$ m donnée par l'énoncé.
+
 La chaîne est entraînée sans glissement par le rouleau moteur de rayon $R_{m}$ tournant à $\omega_{r}$ :
 $V = R_{m} \vert\omega_{r}\vert$, et $\vert\omega_{r}\vert = \vert k\vert\omega_{m}$. Donc
 
@@ -325,18 +326,18 @@ tapis, l'argument est de conservation de la distribution de masse : c'est un sys
 le centre d'inertie ne bouge pourtant pas.
 
 **Rédaction.** La puissance de la pesanteur sur un ensemble matériel $\Sigma$ de masse $m$ et de centre
-d'inertie $G$ dans son mouvement par rapport à $(0)$ vaut $P = P\vec \cdot V\vec (G \in \Sigma/0) = -mg \vec{z}_{0}\cdot V\vec (G \in \Sigma/0)$.
+d'inertie $G$ dans son mouvement par rapport à $(0)$ vaut $P = \vec{P} \cdot\vec{V} (G \in \Sigma/0) = -mg \vec{z}_{0}\cdot\vec{V} (G \in \Sigma/0)$.
 
 (i) Moteur, réducteur, rouleaux. Chacun de ces solides est en rotation autour d'un axe fixe par
 rapport au support de guidage $(0)$, et chacun est de révolution autour de cet axe : son centre d'inertie
-appartient à l'axe, donc reste fixe dans $(0)$. Ainsi $V\vec (G \in S/0) = \vec0$ et $P = 0$ pour chaque solide,
+appartient à l'axe, donc reste fixe dans $(0)$. Ainsi $\vec{V} (G \in S/0) = \vec{0}$ et $P = 0$ pour chaque solide,
 donc pour leur réunion.
 (ii) Chaîne et tapis. L'ensemble est déformable : ce n'est pas un solide, et l'argument précédent
 ne s'applique pas. Mais la chaîne est une boucle fermée qui défile sur elle-même à vitesse uniforme :
 à chaque instant, la distribution de masse de la boucle dans le référentiel lié à $(0)$ est identique à
 elle-même (un maillon qui quitte une position est remplacé par le maillon suivant, de même masse,
 dans la même position). Le centre d'inertie $G_{ct}$ de l'ensemble chaîne + tapis est donc fixe dans $(0)$,
-d'où $V\vec (G_{ct}/0) = \vec0$ et $P = 0$.
+d'où $\vec{V} (G_{ct}/0) = \vec{0}$ et $P = 0$.
 
 Autrement dit, à chaque élément de masse $dm$ qui monte sur le brin supérieur à la vitesse $V \vec{y}_{c}$
 correspond, sur le brin de retour, un élément de même masse qui descend à $-V \vec{y}_{c}$ : les puissances
@@ -360,7 +361,7 @@ traverse le système.
 calcul est un simple produit scalaire, à condition d'exprimer $\vec{y}_{c}$ dans la base $(\vec{y}_{0},\vec{z}_{0})$.
 
 **Rédaction.** D'après la figure 9, $\vec{y}_{c} = cos\alpha\vec{y}_{0} + sin\alpha\vec{z}_{0}$. Les déchets, de masse totale $M_{D}$, se
-déplacent tous à $V\vec = V_{lim} \vec{y}_{c}$ par rapport à $(0)$. Leur poids vaut $-M_{D}g \vec{z}_{0}$, d'où
+déplacent tous à $\vec{V} = V_{lim} \vec{y}_{c}$ par rapport à $(0)$. Leur poids vaut $-M_{D}g \vec{z}_{0}$, d'où
 
 $P_{pes}(D) = (-M_{D}g \vec{z}_{0}) \cdot (V_{lim} \vec{y}_{c}) = -M_{D} g V_{lim} (\vec{z}_{0} \cdot \vec{y}_{c})$
 
@@ -380,58 +381,60 @@ $M_{D}$) : la puissance calculée est celle du régime de charge maximale, pas u
 
 **Question 11**
 
-**Stratégie.** L'énoncé impose l'ordre : tracer $F\vec_{T}$, puis déterminer $F\vec_{N}$ par un isolement, puis en
-déduire la puissance. $F\vec_{T}$ se trace en premier parce que sa direction (opposée au glissement) et sa
-norme ( $f \Vert F\vec_{N}\Vert$, loi de Coulomb en glissement) se déduisent de $F\vec_{N}$ déjà tracé. L'isolement à faire est
+**Stratégie.** L'énoncé impose l'ordre : tracer $\vec{F}_{T}$, puis déterminer $\vec{F}_{N}$ par un isolement, puis en
+déduire la puissance. $\vec{F}_{T}$ se trace en premier parce que sa direction (opposée au glissement) et sa
+norme ( $f \Vert\vec{F}_{N}\Vert$, loi de Coulomb en glissement) se déduisent de $\vec{F}_{N}$ déjà tracé. L'isolement à faire est
 celui que l'énoncé désigne : le morceau de tapis avec les déchets dessus, à masse de tapis négligeable,
 en mouvement rectiligne uniforme.
 
-**Rédaction.** Tracé. Le tapis glisse sur le support de guidage à la vitesse $V\vec ($ tapis$/0) = V_{lim} \vec{y}_{c}$. Les
+**Rédaction.** Tracé. Le tapis glisse sur le support de guidage à la vitesse $\vec{V} ($ tapis$/0) = V_{lim} \vec{y}_{c}$. Les
 lois de Coulomb en situation de glissement donnent une composante tangentielle opposée à cette
-vitesse de glissement, de norme $f \Vert F\vec_{N}\Vert$ :
+vitesse de glissement, de norme $f \Vert\vec{F}_{N}\Vert$ :
 
-$F\vec_{T} = -f \Vert F\vec_{N}\Vert \vec{y}_{c}.$
+$\vec{F}_{T} = -f \Vert\vec{F}_{N}\Vert \vec{y}_{c}.$
 
-Sur le schéma du DR, $F\vec_{T}$ se trace donc au point $A$, selon $-\vec{y}_{c}$ (vers le bas de la pente), avec une
-longueur égale à $f = 0,2$ fois celle de $F\vec_{N}$, c'est-à-dire un cinquième de la flèche déjà tracée.
+Sur le schéma du DR, $\vec{F}_{T}$ se trace donc au point $A$, selon $-\vec{y}_{c}$ (vers le bas de la pente), avec une
+longueur égale à $f = 0,2$ fois celle de $\vec{F}_{N}$, c'est-à-dire un cinquième de la flèche déjà tracée.
 
 $\vec{z}_{c}$
 $\vec{y}_{c}$
 
-$F\vec_{N} = M_{D}g cos\alpha \vec{z}T_{\vec{c}} =$ **(8** $T$ **66** $\vec{y}_{c}$ **N)**
+$\vec{F}_{N} = M_{D}g cos\alpha \vec{z}\vec{T^{c}} =$ **(8** $T$ **66** $\vec{y}_{c}$ **N)**
 
 $V_{lim}\vec{y}_{c}$
 **déchets** $M_{D}$
-**su** $\vec$ **pport de guidage** $(0)$
-$F_{T} A$
+**support de guidage** $(0)$
+$\vec{F}_{T} A$
+
 $f F_{N} = 173$ **N**
 
 $\frac{\alpha}{-M_{D}g\vec z_{0} (1000 N)}$
 
 **Figure 3** – Isolement du morceau de tapis chargé des déchets (question 11). La masse du tapis
 étant négligée et l'action de la chaîne étant portée par $\vec{y}_{c}$, la projection de l'équilibre dynamique sur
-$\vec{z}_{c}$ ne fait intervenir que $F\vec_{N}$ et le poids. L'échelle des flèches est respectée : $F\vec_{T}$ vaut un cinquième
-de $F\vec_{N}$.
+$\vec{z}_{c}$ ne fait intervenir que $\vec{F}_{N}$ et le poids. L'échelle des flèches est respectée : $\vec{F}_{T}$ vaut un cinquième
+de $\vec{F}_{N}$.
 
-Détermination de $F\vec_{N}$. On isole $\Sigma = \{$ morceau de tapis $+$ déchets qu'il porte $\}$. Bilan des actions
+Détermination de $\vec{F}_{N}$. On isole $\Sigma = \{$ morceau de tapis $+$ déchets qu'il porte $\}$. Bilan des actions
 extérieures :
 — pesanteur : $-M_{D}g \vec{z}_{0}$ (masse du tapis négligée devant $M_{D}$, hypothèse de l'énoncé);
-— action du support de guidage : $F\vec_{N} + F\vec_{T}$, avec $F\vec_{N} = F_{N} \vec{z}_{c}$ et $F\vec_{T}$ porté par $\vec{y}_{c}$ ;
+— action du support de guidage : $\vec{F}_{N} + \vec{F}_{T}$, avec $\vec{F}_{N} = F_{N} \vec{z}_{c}$ et $\vec{F}_{T}$ porté par $\vec{y}_{c}$ ;
 — action de la chaîne : $T \vec{y}_{c}$ (hypothèse de l'énoncé).
 Le mouvement de $\Sigma$ par rapport au référentiel galiléen lié à $(0)$ est une translation rectiligne uniforme (vitesse $V$ constante) : l'accélération est nulle. Le principe fondamental de la dynamique en
-résultante donne $\sum^{lim}F\vec_{ext} = \vec0$. Projetons sur $\vec{z}_{c}$, direction sur laquelle ni $F\vec_{T}$ ni $T\vec$ n'ont de composante :
+résultante donne $\sum^{lim}\vec{F}_{ext} = \vec{0}$. Projetons sur $\vec{z}_{c}$, direction sur laquelle ni $\vec{F}_{T}$ ni $\vec{T}$ n'ont de composante :
 
-$-M_{D}g (\vec{z}_{0} \cdot \vec{z}_{c}) + F_{N} = 0, \vec{z}_{0} \cdot \vec{z}_{c} = cos\alpha,$ d'où $F\vec_{N} = M_{D} g cos\alpha \vec{z}_{c}$
+$-M_{D}g (\vec{z}_{0} \cdot \vec{z}_{c}) + F_{N} = 0, \vec{z}_{0} \cdot \vec{z}_{c} = cos\alpha,$ d'où $\vec{F}_{N} = M_{D} g cos\alpha \vec{z}_{c}$
 
 $\sqrt{3}$
 $\sqrt{3} 2$
 $F_{N} = 100 \times 10 \times = 500 \approx 8,7 \cdot 10 N.$
 $2$
 
-Puissance de l'action de frottement. L'action tangentielle $F\vec_{T}$ s'applique sur le tapis qui se déplace
+Puissance de l'action de frottement. L'action tangentielle $\vec{F}_{T}$ s'applique sur le tapis qui se déplace
 à $V_{lim}\vec{y}_{c}$ dans $(0)$; la composante normale, orthogonale à la vitesse, ne travaille pas :
 
-$P_{frot} = \Bigl(F\vec_{N} + F\vec_{T}\Bigr) \cdot V_{lim}\vec{y}_{c} = -f F_{N} V_{lim} =\Rightarrow P_{frot} = -f M_{D} g V_{lim} cos\alpha$
+$\Bigl( \Bigr)$
+$P_{frot} = \vec{F}_{N} + \vec{F}_{T} \cdot V_{lim}\vec{y}_{c} = -f F_{N} V_{lim} =\Rightarrow P_{frot} = -f M_{D} g V_{lim} cos\alpha$
 
 $\sqrt{3}$
 $\sqrt{3} 2$
@@ -442,16 +445,17 @@ Puissance négative, comme il se doit pour un frottement. $\square$
 **Commentaire du correcteur.** Quatre pièges. (i) Projeter le poids avec $sin\alpha$ au lieu de $cos\alpha$ :
 la normale au plan incliné fait l'angle $\alpha$ avec la verticale, donc $\vec{z}_{0} \cdot \vec{z}_{c} = cos\alpha$. (ii) Faire intervenir
 la tension de chaîne dans l'équation en $\vec{z}_{c}$ : l'énoncé précise justement qu'elle est portée par $\vec{y}_{c}$,
-c'est ce qui rend l'isolement soluble sans inconnue supplémentaire. (iii) Orienter $F\vec_{T}$ dans le sens du
+c'est ce qui rend l'isolement soluble sans inconnue supplémentaire. (iii) Orienter $\vec{F}_{T}$ dans le sens du
 mouvement : le frottement du support sur le tapis s'oppose au glissement du tapis par rapport au
 support, donc il pointe vers le bas de la pente. (iv) Oublier de justifier l'accélération nulle : sans le
 régime uniforme, on n'a pas le droit d'annuler la somme des forces. Sur le tracé, respecter l'échelle
-est une consigne explicite; une flèche $F\vec_{T}$ aussi longue que $F\vec_{N}$ est fausse, elle correspondrait à $f = 1$.
+est une consigne explicite; une flèche $\vec{F}_{T}$ aussi longue que $\vec{F}_{N}$ est fausse, elle correspondrait à $f = 1$.
 
 **Question 12**
 
 **Stratégie.** On somme les deux puissances résistantes obtenues en Q10 et Q11, puis on factorise
-psuarr l $\omega$' $a^{m}$ rberne umtioltiseaunrt: $Vc^{l}'^{i}e^{m}$ st $=$ un $\vert k\vert$ p $R$ r $o^{m}$ c $\omega$ é $d^{m}$ é. sLtaanfodramrde d $Ce^{R}r^{eq}$ é $\omega$ d $u^{m}$ ctdiéofinn,iatulemcêomupeletitrréesisqtuaent $J_{D}$ équenivaQle7n.t ramené
+par $\omega_{m}$ en utilisant $V_{lim} = \vert k\vert R_{m}\omega_{m}$. La forme $C_{Req}\omega_{m}$ définit le couple résistant équivalent ramené
+sur l'arbre moteur : c'est un procédé standard de réduction, au même titre que $J_{D}$ en Q7.
 
 **Rédaction.** La puissance résistante totale s'écrit
 
@@ -461,11 +465,13 @@ Numériquement : $P_{r} = -500 - 173 = -6,7 \cdot 10^{2}$ W.
 
 En reportant $V_{lim} = \vert k\vert R_{m} \omega_{m}$ (question 6) :
 
-$P_{r} = \Bigl[ - M_{D} g \vert k\vert R_{m} (sin\alpha + f cos\alpha)\Bigr] \omega_{m} =\Rightarrow C_{Req} = -M_{D} g \vert k\vert R_{m} (sin\alpha + f cos\alpha)$
+$\Bigl[ \Bigr]$
+$P_{r} = - M_{D} g \vert k\vert R_{m} (sin\alpha + f cos\alpha) \omega_{m} =\Rightarrow C_{Req} = -M_{D} g \vert k\vert R_{m} (sin\alpha + f cos\alpha)$
 
 $\{ C\}_{R}\{_{eq} \}$
 
-$C_{Req} = -100 \times 10 \times 0,1 \times 0,1 \times \Bigl(0,5 + 0,2 \times \sqrt{3}_{2}\Bigr) = -10 \times (0,5 + 0,173) = -6,73 N \cdot m.$
+$\Bigl( \sqrt{3}\Bigr)$
+$C_{Req} = -100 \times 10 \times 0,1 \times 0,1 \times 0,5 + 0,2 \times 2 = -10 \times (0,5 + 0,173) = -6,73 N \cdot m.$
 
 On retrouve la valeur $C_{Req} = -6,7 N \cdot m$ annoncée par l'énoncé : la convention d'orientation posée
 en Q6 ( $\omega_{m} > 0$ pour la montée) est donc bien celle du sujet, et le signe négatif exprime le caractère
@@ -473,9 +479,8 @@ résistant. $\square$
 
 **Commentaire du correcteur.** Le signe est la difficulté unique et centrale : un $C_{Req} > 0$ signifierait que la pesanteur et le frottement entraînent le convoyeur, ce qui est absurde. L'énoncé donnant
 la valeur numérique, un désaccord de signe doit conduire à revoir la convention, pas à recopier le
-raéusuliletuatd. ePilè'agrebsreecomnodtaeiurer :—oulb'élciearrtleefsatcatelourrs $\vert k$ d $\vert$',ucn'efsatc-tàe-udrire $10$ raemt elanecrolneccluousipolne dsuerQl'1a4rbsr'eindvuerrsoeu.lEeanu-
-
-fin, la contribution du frottement ( $1,7$ N $\cdot$ m) est loin d'être négligeable devant celle de la pesanteur
+résultat. Piège secondaire : oublier le facteur $\vert k\vert$, c'est-à-dire ramener le couple sur l'arbre du rouleau
+au lieu de l'arbre moteur — l'écart est alors d'un facteur $10$ et la conclusion de Q14 s'inverse. Enfin, la contribution du frottement ( $1,7$ N $\cdot$ m) est loin d'être négligeable devant celle de la pesanteur
 ( $5,0$ N $\cdot$ m) : elle représente $26 \%$ du couple résistant, il ne faut pas la négliger « parce que $f$ est petit
 ».
 
@@ -568,10 +573,11 @@ entrées ( $V_{c}$ et $U_{P}$) et une sortie ( $V$ ). Deux points de vigilance :
 par seconde (donc après le convertisseur $K_{A}$ et sur la sortie du codeur), et la perturbation s'ajoute
 à la commande en tension, en aval du correcteur.
 
-**R** inc **é** r **d** é **a** m **c** e **t** n **io** ts **n** $N$**.** $($ L $p$ a$) \rightarrow$ chacîonmepdairraecteteure $\rightarrow$ st :éccaornts $\epsilon$ ig $($ n $p)$ e $\rightarrow$ decvoirtreescsteeu $Vr_{c}(Cp)(p\rightarrow) \rightarrow$ cocnovmermtiasnseduer $UK(_{A}p)\rightarrow\rightarrow$ csoonmsimgnaetioenn
-$c c$
-aetvepcolualiep/ecrhtuarînbeat $K$ ion $\rightarrow U_{P}$ v $(p$ it$)$ es $\rightarrow$ se $U$ d $u_{m}($ c $p$ o$)$ nv $\rightarrow$ oymeuorte $V$ u $($ r $p)H._{m}(p) \rightarrow$ vitesse de rotation $\Omega_{m}(p) \rightarrow$ réducteur
-$R$
+**Rédaction.** La chaîne directe est : consigne de vitesse $V_{c}(p) \rightarrow$ convertisseur $K_{A} \rightarrow$ consigne en
+incréments $N_{c}(p) \rightarrow$ comparateur $\rightarrow$ écart $\epsilon(p) \rightarrow$ correcteur $C(p) \rightarrow$ commande $U_{c}(p) \rightarrow$ sommation
+avec la perturbation $U_{P}(p) \rightarrow U_{m}(p) \rightarrow$ moteur $H_{m}(p) \rightarrow$ vitesse de rotation $\Omega_{m}(p) \rightarrow$ réducteur
+et poulie/chaîne $K_{R} \rightarrow$ vitesse du convoyeur $V (p)$.
+
 La chaîne de retour prélève $\Omega_{m}(p)$ sur l'arbre moteur via le codeur incrémental $K_{COD}$ et fournit
 $N_{m}(p)$, comparé à $N_{c}(p)$.
 
@@ -614,7 +620,8 @@ Pour que $\epsilon(t)$ soit proportionnel à $v_{c}(t) - v(t)$, il faut et il su
 égaux :
 $K_{A} = \frac{K_{COD}}{K_{R}}$ et alors $\epsilon(t) = K_{A} (v_{c}(t) - v(t)).$
 
-A $4,$ v $1$ e $\cdot$ c $1K0_{R 3}$ in $=$ cré $\vert k$ m $\vert R$ e $n_{m}$ ts $=$ pa $1$ r $0s^{-}e^{2}$ co $m$ nd $\cdot$ e $ra$ e $dt^{-}p^{1}$ aret $mK\cdot_{C}s_{OD -1}$. calculé à la question suivante, $K_{A} = 40,7/10^{-2} \approx\square$
+Avec $K_{R} = \vert k\vert R_{m} = 10^{-2} m \cdot rad^{-1}$ et $K_{COD}$ calculé à la question suivante, $K_{A} = 40,7/10^{-2} \approx$
+$4,1 \cdot 10^{3}$ incréments par seconde et par $m \cdot s^{-1}$. $\square$
 
 **Commentaire du correcteur.** Le raisonnement est court mais il doit être conduit dans les deux
 sens (« il faut et il suffit »), sans quoi la condition est seulement suffisante. Erreur classique :
@@ -650,8 +657,8 @@ où $N_{p} = 128$ est le nombre de pôles par piste. $\square$
 
 **Commentaire du correcteur.** Deux facteurs $2$ à ne pas manquer, et ils se compensent partiellement, ce qui rend l'erreur difficile à détecter : diviser par deux les pôles pour obtenir les paires (donc
 les périodes), multiplier par quatre pour la quadrature. Prendre $128$ périodes par tour donne $512$
-ientcarénmnoennctseret $K$ un $K_{C}=_{OD}25$ d $6$ eu:xl'ufoniistétrodpemgarannddé.eTersotisimièmpoesépeièpgear: loeubsclhieérmlaa-cbolnovc,erosùion $K$ tour $\rightarrow$ murlatdipialine
-$COD COD$
+incréments et un $K_{COD}$ deux fois trop grand. Troisième piège : oublier la conversion tour $\rightarrow$ radian
+et annoncer $K_{COD} = 256$ : l'unité demandée est imposée par le schéma-bloc, où $K_{COD}$ multiplie
 une vitesse en $rad \cdot s^{-1}$. Enfin, la quadrature ne sert pas qu'à multiplier la résolution : c'est elle qui
 donne le sens de rotation, comme le montre la figure 12 (le signal $b$ est en avance ou en retard selon
 le sens).
@@ -864,15 +871,15 @@ la classe $0$ à la classe $1$. Deux conséquences.
 consigne en échelon $V_{C0}/p$ :
 $\epsilon_{\infty}^{\prime} =_{p}li_{\rightarrow}m_{0}p \frac{V_{C0}/p}{1 + FTBO(p)} = 0,$
 
-car FTBO $(p) \rightarrow \infty$ quand $p \rightarrow 0$ (classe $1$ et entrée échelon). $\prime$
-
-(ii) Erreur due à la perturbation. En reprenant le calcul de Q21 avec $C (p)$ au lieu de $K_{P}$ :
+car FTBO $(p) \rightarrow \infty$ quand $p \rightarrow 0$ (classe $1$ et entrée échelon).
+(ii) Erreur due à la perturbation. En reprenant le calcul de Q21 avec $C^{\prime}(p)$ au lieu de $K_{P}$ :
 
 $K \frac{K_{BO}}{1 + \tau_{BO}p}$
-$\epsilon_{pert}^{\prime}(p) = - \frac{pert}{\prime}1 + C (p) \frac{C_{R0}}{p} -_{p}-_{\rightarrow}-\rightarrow_{0} 0,$
-$\frac{K_{BO}}{1 + \tau_{BO}p}$
+$\epsilon_{pert}^{\prime}(p) = - \frac{pert}{\prime} \frac{C_{R0}}{p} -_{p}-_{\rightarrow}-\rightarrow_{0} 0,$
+$1 + C (p)\frac{K_{BO}}{1 + \tau_{BO}p}$
 
-upnueisqpueert $C$ u $r^{\prime}($ b $p$ a$)$ ti $\rightarrow$ on $\infty$ eneénch $p$ e $=$ lon $0$.. L'intégrateur étant situé avant le point d'injection, il rejette totalement
+puisque $C^{\prime}(p) \rightarrow \infty$ en $p = 0$. L'intégrateur étant situé avant le point d'injection, il rejette totalement
+une perturbation en échelon.
 
 Le correcteur PI annule l'erreur statique, vis-à-vis de la consigne et de la
 perturbation : il valide l'exigence 1.1.1.1 ( $\epsilon \leq 0,01 m \cdot s^{-1}$),
@@ -902,18 +909,18 @@ connus au point de cassure ( $+3$ dB, $-45^{\circ}$).
 $5 rad \cdot s^{-1}$. En régime harmonique,
 
 $\sqrt{1 + (T_{i}\omega)^{2}}$
-$C^{\prime}(j\omega) = K_{P} \frac{1 + jT_{i}\omega}{jT_{i}\omega}, \vert C^{\prime}(j\omega)\vert = K_{P} T_{i}\omega , arg C^{\prime}(j\omega) = -90^{\circ} + arctan(T_{i}\omega).$
+$C^{\prime}(j\omega) = K_{P} \frac{1 + jT_{i}\omega}{jT_{i}\omega}, \vert C^{\prime}(j\omega)\vert = K_{P} , arg C^{\prime}(j\omega) = -90^{\circ} + arctan(T_{i}\omega).$
+$T_{i}\omega$
 
 Repère de gain : $20logK_{P} = 20log 1420 \approx 63$ dB.
 
 Asymptotes de gain.
-— $\omega$ pa $\ll$ r $6\omega3_{i}$ d:B $\vert Cà^{\prime}\vert\omega\simeq=K\omega_{P}/=(T5_{i}\omega r)a$, $d$ so $\cdot$ i $st_{-}G_{d 1}(_{B}$ et $\simeq$ pa $6$ r $38-32$ d $0$ B $log$ à $(0T,_{i}5\omega)ra$: $d$ d $\cdot$ ro $s_{-}$ i $t_{1}$ e)d;e pente $-20$ dB/décade, passant
-
-$i$
-— $\omega \gg \omega_{i}$ : $\vert C^{\prime}\vert \simeq K_{P}$, soit $G_{dB} \simeq 63$ dB : horizontale. $\prime \sqrt{2}$
-
-sLoeist d $6$ e $6$ udxBa)syemt rpetjootienst sleescaosuypmenpttoetnes $\omega à_{i}$;ulnaecdouécrabdeerédeellpeayrtpeatssde'a $3$ udtrBe.au-dessus ( $\vert C (j\omega_{i})\vert = K_{P}$ ,
-
+— $\omega \ll \omega_{i}$ : $\vert C^{\prime}\vert \simeq K_{P}/(T_{i}\omega)$, soit $G_{dB} \simeq 63-20log(T_{i}\omega)$ : droite de pente $-20$ dB/décade, passant
+par $63$ dB à $\omega = \omega_{i} = 5 rad \cdot s^{-1}$ (et par $83$ dB à $0,5 rad \cdot s^{-1}$);
+— $\omega \gg \omega_{i}$ : $\vert C^{\prime}\vert \simeq K_{P}$, soit $G_{dB} \simeq 63$ dB : horizontale.
+$\prime \sqrt{2}$
+Les deux asymptotes se coupent en $\omega_{i}$ ; la courbe réelle y passe $3$ dB au-dessus ( $\vert C (j\omega_{i})\vert = K_{P}$ ,
+soit $66$ dB) et rejoint les asymptotes à une décade de part et d'autre.
 Asymptotes de phase. $-90^{\circ}$ en basse fréquence, $0^{\circ}$ en haute fréquence, avec $-45^{\circ}$ exactement en
 $\omega_{i}$ ; la courbe réelle est une remontée régulière, à $-84^{\circ}$ pour $\omega = \omega_{i}/10$ et $-6^{\circ}$ pour $\omega = 10\omega_{i}$.
 
@@ -1011,8 +1018,8 @@ est encore nulle; la commande demandée est donc
 $u_{c}(0^{+}) = K_{P} \epsilon^{\prime}(0^{+}) = 1420 \times 0,5 = 7,1 \cdot 10^{2} V \gg 48 V.$
 
 La saturation est massive et certaine dès le premier instant.
-tessIenstueritvalallerédpeonsasetuirnadtiicoine.lleTadnutpqrueme liaercoormdmreaenndbeosuactulereo,ulveermteot:e $v$ u $($ r $t)$ re $=$ ço $K$ it $48\times$ V $4$ c $8$ o $\bigl($ n $1$ st$-$ an $et_{-}s_{t/}e_{\tau}t_{B}l_{O}$ a $\bigr)$ v $=$ i-
-$1$ ge$,6$ a $8$ n $\bigl($ t $1$ la$-$ c $eo^{-}n^{t}$ t $\bigr)$ r.ibLuatisoantuinrtaétgiornaleceascsceulmorusqléuee, lloarscqoumemande redescend sous $48 V^{BO}$, c'est-à-dire, en négli-
+Intervalle de saturation. Tant que la commande sature, le moteur reçoit $48$ V constants et la vitesse suit la réponse indicielle du premier ordre en boucle ouverte : $v(t) = K_{BO} \times48\bigl(1 - e^{-t/\tau_{BO}}\bigr) =$
+$1,68\bigl(1 - e^{-t}\bigr)$. La saturation cesse lorsque la commande redescend sous $48$ V, c'est-à-dire, en négligeant la contribution intégrale accumulée, lorsque
 
 $\epsilon^{\prime} \leq \frac{48}{K_{P}} = \frac{48}{1420} \approx 3,4 \cdot 10^{-2} m \cdot s^{-1},$ soit $v \geq 0,5 - 0,034 = 0,466 m \cdot s^{-1}.$
 
@@ -1100,9 +1107,9 @@ d'Archimède, glisseur de résultante $+(m_{B} + m_{c})g \vec{z}_{0}$ passant pa
 Le principe fondamental de la statique en résultante est déjà satisfait (les deux résultantes sont
 opposées). Le théorème du moment en $G$ donne
 
-$\vec0 = GC\vec_{P_{A}} \wedge (m_{B} + m_{c})g \vec{z}_{0},$
+$\vec{0} = G\vec{C}_{P_{A}} \wedge (m_{B} + m_{c})g \vec{z}_{0},$
 
-ce qui impose que $GC\vec_{P_{A}}$ soit colinéaire à $\vec{z}_{0}$ : les deux points sont sur la même verticale. En projection
+ce qui impose que $G\vec{C}_{P_{A}}$ soit colinéaire à $\vec{z}_{0}$ : les deux points sont sur la même verticale. En projection
 sur $\vec{y}_{0}$ :
 $y_{C_{PA}} = y_{G},$ soit $\Delta y_{C_{PA}} = \Delta y_{G} = 0,44 m$
 
@@ -1160,9 +1167,11 @@ $\int^{L/2} y d(y)dy$
 $\Delta y_{C_{PA}} = \frac{-L/2}{L/2}.$
 $\int_{-L/2} d(y)dy$
 
-lvL'aaeuirdteénimommienragtéeeuerstvainucth $\int_{-L/2}^{L/2}$ angée, $\bigl(h$ c $e^{lm}$ qu $+$ i $e^{\frac{2z}{L}}$ st $y$ c $\bigr)$ o $d$ h $y$ ér $=$ en $ht^{l}a^{m}$ v $L$ ec(llaectoenrmseervlaintéioanirdeuesdtéipmlapcaeimr,edn'ti.nLtéegnraulme énrualtleeu)r:
-
-$\int_{-L/2}^{L/2} \bigl(h_{lm} y + \frac{2z}{L}y^{2}\bigr)dy = 0 + \frac{2z}{L} \times \frac{L^{3}}{12} = \frac{z L^{2}}{6}.$
+Le dénominateur vaut $\int_{-L/2}^{L/2} \bigl(h_{lm} + \frac{2z}{L}y\bigr)dy = h_{lm}L$ (le terme linéaire est impair, d'intégrale nulle) :
+l'aire immergée est inchangée, ce qui est cohérent avec la conservation du déplacement. Le numérateur
+vaut
+$\int_{-L/2}^{L/2} h_{lm} y + \frac{2z}{L}y dy = 0 + \frac{2z}{L} \times \frac{L^{3}}{12} = \frac{z L^{2}}{6}.$
+$\bigl( 2\bigr)$
 
 D'où
 $\Delta y_{C_{PA}} = \frac{z L}{6h_{lm}}$
@@ -1175,7 +1184,8 @@ $\Delta y_{C_{PA}} = \frac{0,075 \times 15}{6 \times 0,288} = \frac{1,125}{1,728
 $\square$
 
 $\vec{y}_{0}$
-conteneur $h_{lm}-z C_{P_{A}}$ surface de l'eau
+conteneur
+$h_{lm}-z C_{P_{A}}$ surface de l'eau
 $h_{lm}+z$
 $h$ eau $A$
 $hlm \frac{\Delta y_{C_{P}}}{L}$
@@ -1334,8 +1344,10 @@ Branche bac 1. L'événement Bac1 lance directement le déplacement lent Vl+ ave
 le front descendant du détecteur 2 (!Det2) arrête la navette, le tapis poursuit seul en T$-$ pendant
 $3$ s; puis retour en Vr$-$.
 
-Bac2a6 **Mise en po-** Det2 **Vidage bacs 2 à 6** !Det1 **Fin de vidage**
-**sition 2–6** do : Vl$-$ et T+ do : T+ (nado : Vr+ vette à l'arrêt)
+**Mise en po- Fin de vidage**
+Bac2a6 Det2 **Vidage bacs 2 à 6** !Det1
+**sition 2–6** do : T+ (nado : Vl$-$ et T+
+do : Vr+ vette à l'arrêt)
 after(3 s)
 **Repos** position initiale atteinte
 navette en position **Retour**
@@ -1343,7 +1355,9 @@ initiale (ac- do : Vr$-$
 cumulation)
 after(3 s)
 **Mise en position Fin de vidage**
-Bac1 **et vidage bac 1** !Det2 do : T$-$ (nado : Vl+ et T$-$ vette à l'arrêt)
+**et vidage bac 1** do : T$-$ (na-
+Bac1 !Det2
+do : Vl+ et T$-$ vette à l'arrêt)
 
 **Figure 8** – Diagramme d'états du fonctionnement de la navette (question 34). Deux branches : bacs
 2 à 6 (approche rapide puis vidage en marche arrière lente) et bac 1 (approche lente avec vidage
@@ -1409,8 +1423,8 @@ est de $80 \%$ : au-delà, la durée de vie d'un accumulateur lithium-ion chute.
 mobilisable vaut donc
 $E_{disp} = 0,80 \times 20 = 16 kWh.$
 
-sLeeultermanesnftersti batteries $\rightarrow$ système étant supposé sans perte, l'autonomie sur $24$ h est assurée si et
-
+Le transfert batteries $\rightarrow$ système étant supposé sans perte, l'autonomie sur $24$ h est assurée si et
+seulement si
 $E \leq E_{disp} = 16 kWh \Leftarrow\Rightarrow P \leq \frac{16 kWh}{24 h} = 0,67 kW$
 
 Le critère se lit donc directement : les batteries seules suffisent si et seulement si la puissance moyenne
@@ -1435,9 +1449,8 @@ grandeur immédiatement comparable aux résultats de la partie III.
 
 **Question 37**
 
-**S** ctre **t** as **r** ns **a** isf **t** fse **é** r **g**:t **i** l **e** av**.** efrrsaBcleitlsiaonbnadtdeteerppiueusiis.sssLaanenccteeemscurprêstledaeecffchehacaîtnrigeveepmeasentnntleeapruraxopdp $\rightarrow$ uoitretbad(teetnelsr'oéienlesei,rllgaeivmeeecàndtr)ee,sutpxituuriesenrld'àeeffimcecetantcetistpésuudicsu--
-
-sance utile.
+**Stratégie.** Bilan de puissance sur la chaîne panneaux $\rightarrow$ batteries, avec deux rendements successifs : la fraction de puissance crête effectivement produite (ensoleillement), puis l'efficacité du
+transfert vers les batteries. Le temps de charge est le rapport de l'énergie à restituer à cette puissance utile.
 
 **Rédaction.** La puissance transmise aux batteries vaut
 

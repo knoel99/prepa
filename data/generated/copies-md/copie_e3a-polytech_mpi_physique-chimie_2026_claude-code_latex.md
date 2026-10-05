@@ -51,14 +51,15 @@ dioxyde de carbone et l'hélium) complètent le pourcent restant. $\square$
 
 **Stratégie.** Force gravitationnelle newtonienne exercée par une répartition à symétrie sphérique :
 on applique directement la loi de gravitation universelle, puis on identifie l'énergie potentielle par la
-relation $F\vec = --g-ra\rightarrow dE_{p}$.
+$--\rightarrow$
+relation $\vec{F} = -gradE_{p}$.
 
 **Rédaction.** La Terre étant à symétrie sphérique, elle exerce sur le point matériel $P$ (à la distance
 $r = OP$) la force :
-$F\vec = -\frac{GM_{T}m}{r^{2}} \vec{e}_{r},$
+$\vec{F} = -\frac{GM_{T}m}{r^{2}} \vec{e}_{r},$
 
 dirigée vers le centre $O$ (attractive), où $\vec{e}_{r}$ est le vecteur unitaire radial sortant. Cette force ne
-dépend que de $r$ et est centrale : elle dérive d'une énergie potentielle $E_{p}(r)$ telle que $F\vec = -\frac{dE_{p}}{dr}\vec{e}_{r}$,
+dépend que de $r$ et est centrale : elle dérive d'une énergie potentielle $E_{p}(r)$ telle que $\vec{F} = -\frac{dE_{p}}{dr}\vec{e}_{r}$,
 
 soit $\frac{dE_{p}}{dr} = \frac{GM_{T}m}{r^{2}}$. En intégrant :
 
@@ -76,7 +77,7 @@ l'erreur la plus fréquente sur ce type de question.
 son énergie potentielle :
 $E_{m} = \frac{1}{2}mv^{2} - \frac{GM_{T}m}{r} .$
 
-Elle se conserve car $P$ n'est soumis qu'à la force gravitationnelle $F\vec$, qui est conservative (elle dérive
+Elle se conserve car $P$ n'est soumis qu'à la force gravitationnelle $\vec{F}$, qui est conservative (elle dérive
 de l'énergie potentielle $E_{p}$ construite en Q2) : aucune autre force ne travaille (pas de frottement,
 référentiel galiléen). Le théorème de l'énergie mécanique donne alors $\frac{dE_{m}}{dt} = \mathcal{P}_{non conservatives} = 0$,
 
@@ -87,34 +88,41 @@ simplement « la gravitation conserve l'énergie », qui n'est pas une justifica
 
 **Question 4**
 
-c'est **St** c **r** e **a** q **t** u **é** i **g** a **ie** s**.** suLrae lfaorpcleanéétiatnétdcuenmtroaulvee(mcoelnitnéeatirfeouàrn$-O$ i$-$ t $\rightarrow P$ la),lolei dmeosmaeirnets.cinétique en $O$ se conserve :
+$--\rightarrow$
+**Stratégie.** La force étant centrale (colinéaire à $OP$), le moment cinétique en $O$ se conserve :
+c'est ce qui assure la planéité du mouvement et fournit la loi des aires.
+$--\rightarrow$
+**Rédaction.** Le moment cinétique en $O$ est $\vec{L}_{O} = mOP \times \vec{v}$. Sa dérivée temporelle est, par le
+théorème du moment cinétique appliqué en $O$ (référentiel galiléen) :
 
-théo **R** rè **é** m **d** e **ac** d **t** u **io** m **n** o**.** mLeenmt ocimnéetnitquceinaéptipqluiqeueénen $OO$ es(tr $L$ é $\vec f_{O}$ ére $=$ nt $m$ iel$-O-$ g $\rightarrow P$ ali $\times$ lée $\vec{v}$ n.)S:a dérivée temporelle est, par le
+$\frac{dL\vec_{O}}{dt} = OP \times \vec{F} = OP \times -\frac{GM_{T}m}{r^{2}}\vec{e}_{r} = \vec{0},$
+$--\rightarrow --\rightarrow \bigl( \bigr)$
 
-$\frac{dL\vec_{O}}{dt} = -O-\rightarrow P \times F\vec = -O-\rightarrow P \times \bigl(-\frac{GM_{T}m}{r^{2}}\vec{e}_{r}\bigr) = \vec0,$
+$--\rightarrow --\rightarrow$
+car $OP = r\vec{e}_{r}$ est colinéaire à $\vec{F}$ (force centrale). Donc $\vec{L}_{O}$ est un vecteur constant. Comme $OP \perp \vec{L}_{O}$
+à tout instant (par définition du produit vectoriel) et que $\vec{L}_{O}$ garde une direction fixe, le point $P$
+reste dans le plan passant par $O$ et orthogonal à $\vec{L}_{O}$ : le mouvement est plan.
+Dans ce plan, en coordonnées polaires $(r,\theta)$, $\vec{v} = \dot{r}\vec{e}_{r} + r\dot{\theta}\vec{e}_{\theta}$, donc :
 
-càatro$-O$ u$-\rightarrow$ t $P$ in $=$ st $r$ a $\vec{e}n_{r}$ te(sptacroldinéfiéaniirteioàn $F\vec$ du(foprrcoedcueinttvraeclet)o.rDieol)ncet $L\vec q_{O}$ ueest $L\vec$ ungvaercdteeuurnceondsitraecntti.oCnofimxme,ele$-O-\rightarrow P$ po $\perp$ int $L\vec P_{O}$
+$\vec{L}_{O} = mr\vec{e}_{r} \times (\dot{r}\vec{e}_{r} + r\dot{\theta}\vec{e}_{\theta}) = mr^{2}\dot{\theta}\vec{e}_{z}.$
 
-$O$
-reste dans le plan passant par $O$ et orthogonal à $L\vec_{O}$ : le mouvement est plan.
-Dans ce plan, en coordonnées polaires $(r,\theta)$, $\vec{v} = r\dot\vec{e}_{r} + r\dot{\theta}\vec{e}_{\theta}$, donc :
-
-$L\vec_{O} = mr\vec{e}_{r} \times (r\dot\vec{e}_{r} + r\dot{\theta}\vec{e}_{\theta}) = mr^{2}\dot{\theta}\vec{e}_{z}.$
-
-$L\vec_{O}$ étant constant, sa norme $mr^{2}\dot{\theta}$ l'est aussi : en posant $C = r^{2}\dot{\theta}$,
+$\vec{L}_{O}$ étant constant, sa norme $mr^{2}\dot{\theta}$ l'est aussi : en posant $C = r^{2}\dot{\theta}$,
 
 $r^{2}\dot{\theta} = C =$ cste $. \square$
 
-dcoirlein **C** cét **o** iao **m** inre **m** set( **e** c **n** e'ne **t** s **a** tn **ir** ola **e** rmd **d** eé **u** fienn **c** itt **o** ri **r** ao **r** înn **e** ed **c**' **t** bu **e** in **u** een **r.** floaDrcpeeulaxcneénpitotréianl—tes, pàca'enssetupnlaaesdéviersiedccaetnmioconet)e,croent:svjtuéasrntitfiifieeerqruqquiuedeo $L\vec$ n$-O_{O}-$ n $\rightarrow P$ ecoleentspt $F\vec$ laannst,oenlnat
-
+$--\rightarrow$
+**Commentaire du correcteur.** Deux points à ne pas escamoter : justifier que $OP$ et $\vec{F}$ sont
+colinéaires (c'est la définition d'une force centrale, pas une évidence), et vérifier que $\vec{L}_{O}$ constant en
+direction et en norme entraîne bien la planéité — c'est la direction constante qui donne le plan, la
 norme constante qui donne la loi des aires.
 
 **Question 5**
 
-**Rédaction.** En coordonnées polaires, $v^{2} = r\dot^{2} +r^{2}\dot{\theta}^{2}$. En reportant dans $E_{m}$ (Q3) et en utilisant
+**Rédaction.** En coordonnées polaires, $v^{2} = \dot{r}^{2} +r^{2}\dot{\theta}^{2}$. En reportant dans $E_{m}$ (Q3) et en utilisant
 $r^{2}\dot{\theta} = C$, soit $r\dot{\theta} = C/r$, donc $r^{2}\dot{\theta}^{2} = C^{2}/r^{2}$ :
 
-$E_{m} = \frac{1}{2}mr\dot^{2} + \frac{1}{2}m\frac{C^{2}}{r^{2}} - \frac{GM_{T}m}{r} = \frac{1}{2}mr\dot^{2} + \bigl(\frac{mC^{2}}{2r^{2}} - \frac{GM_{T}m}{r}\bigr)E$
+$E_{m} = \frac{1}{2}m\dot{r} + \frac{1}{2}m\frac{C^{2}}{r^{2}} - \frac{GM_{T}m}{r} = \frac{1}{2}m\dot{r} + \frac{mC^{2}}{2r^{2}} - \frac{GM_{T}m}{r} E$
+$2 2 \bigl( \bigr)$
 
 $\{ E_{p,}\}_{eff(}\{_{r).} \}$
 
@@ -128,8 +136,8 @@ directement selon $r$ sans changer de point de vue.
 **Question 6**
 
 **Stratégie.** On étudie les variations de $E_{p,efff}$ : terme centrifuge répulsif en $1/r^{2}$ dominant en
-l $r$ ié $\rightarrow$ et $0$ é,ttaetrmdee dgriffavuistiaotni.onnel attractif en $-1/r$ dominant en $r \rightarrow \infty$; un minimum unique sépare état
-
+$r \rightarrow 0$, terme gravitationnel attractif en $-1/r$ dominant en $r \rightarrow \infty$; un minimum unique sépare état
+lié et état de diffusion.
 **Rédaction.** $E_{p,eff(}r)= m \frac{C2^{2}}{r2^{-}} G \frac{MT_{m}r}{r}$ est définie sur $r > 0$ (le cas $C = 0$, mouvement radial,
 
 est exclu ici car dégénéré : la fonction n'a alors plus de terme centrifuge). Ses limites :
@@ -157,9 +165,10 @@ deux racines); une droite $E_{m} \geq 0$ ne coupe la courbe qu'une fois : $r$ pe
 l'état de diffusion.
 
 Graphiquement : si $E_{min} < E_{m} < 0$, la droite horizontale d'ordonnée $E_{m}$ coupe la courbe en
-deux points $r_{1} < r_{2}$ finis : $r\dot^{2} = \frac{2}{m}(E_{m} - E_{p,eff(}r))\geq 0$ 0 n'est vérifié que sur $[r_{1},r_{2}]$, le mouvement
+deux points $r_{1} < r_{2}$ finis : $\dot{r}^{2} = \frac{2}{m}(E_{m} - E_{p,eff(}r))\geq 0$ 0 n'est vérifié que sur $[r_{1},r_{2}]$, le mouvement
 radial est borné (état lié). Si $E_{m} \geq 0$, la droite ne coupe la courbe qu'en un seul point $r_{1}$ (en deçà
-denuqéutaelt $r\dot d^{2}$ e $<$ di $0$ ffuessitoinm(ppoesustibélceh)aeptp $r\dot e^{2}$ r $\geq$ à $0$ larTesetrerev)érsiifieétpsoeuurletmouentt $r$ s $\geq$ i $r_{1}$, y compris $r \rightarrow \infty$ : $P$ est donc
+duquel $\dot{r}^{2} < 0$ est impossible) et $\dot{r}^{2} \geq 0$ reste vérifié pour tout $r \geq r_{1}$, y compris $r \rightarrow \infty$ : $P$ est donc
+en état de diffusion (peut échapper à la Terre) si et seulement si
 
 $E_{m} \geq 0 . \square$
 
@@ -251,15 +260,14 @@ par l'énoncé.
 proportionnelle à $\sigma E^{2}$ ; faire tendre $\sigma$ vers l'infini à puissance dissipée finie impose $E \rightarrow 0$.
 
 **Rédaction.** Dans un conducteur ohmique de conductivité $\sigma$, la loi d'Ohm locale donne la densité
-de courant volumique $\vec{\jmath} = \sigma E\vec$, et la puissance volumique dissipée par effet Joule vaut $p_{J} = \vec{\jmath}\cdot E\vec =$
-$\sigma$ nu $El^{2}$ e.nUsnoncosnedinu,ctleaudrepnasriftaéitdecocroruesrpanontd $\vec{\jmath}$ à $=$ la $\sigma E$ l $\vec$ imdiitvee $\sigma$ rge $\rightarrow$, e $+$ t $\infty$ la.pSuiislesacnhcaemdpisséilpecéteri $p$ que $=E\vec\sigma$ r $Ee_{2}$ stadiitvenrogne
-
-$J$
+de courant volumique $\vec{\jmath} = \sigma\vec{E}$, et la puissance volumique dissipée par effet Joule vaut $p_{J} = \vec{\jmath}\cdot \vec{E} =$
+$\sigma E^{2}$. Un conducteur parfait correspond à la limite $\sigma \rightarrow +\infty$. Si le champ électrique $\vec{E}$ restait non
+nul en son sein, la densité de courant $\vec{\jmath} = \sigma\vec{E}$ diverge, et la puissance dissipée $p_{J} = \sigma E^{2}$ diverge
 également : cela correspondrait à une énergie dissipée infinie en un temps fini, ce qui est physiquement
 impossible pour un système d'énergie finie. La seule situation compatible avec une puissance dissipée
 finie (en particulier nulle, le conducteur ne s'échauffant pas indéfiniment) est donc :
 
-$E\vec = \vec0$ à l'intérieur d'un conducteur parfait. $\square$
+$\vec{E} = \vec{0}$ à l'intérieur d'un conducteur parfait. $\square$
 
 **Commentaire du correcteur.** Il s'agit d'un argument physique, pas d'une démonstration
 formelle : il faut expliciter le lien $p_{J} = \sigma E^{2}$ avant de faire tendre $\sigma$ vers l'infini, sinon l'argument
@@ -274,15 +282,18 @@ puis spécialiser à $E(x,t) = f(x)sin(\omega t)$.
 **Rédaction.** Dans une région vide de charges et de courants, les équations de Maxwell s'écrivent
 (avec $\mu_{0}\epsilon_{0} = 1/c^{2}$) :
 
-$-r\rightarrow otE\vec = -\frac{\partial B\vec}{\partial t}$ (Maxwell-Faraday)$, -r\rightarrow otB\vec = \frac{1}{c^{2}} \frac{\partial E\vec}{\partial t}$ (Maxwell-Ampère)$, div E\vec = 0.$
+$rot\vec{E} = -\frac{\partial B\vec}{\partial t}$ (Maxwell-Faraday)$, rot\vec{B} = \frac{1}{c^{2}} \frac{\partial E\vec}{\partial t}$ (Maxwell-Ampère)$, div \vec{E} = 0.$
+$-\rightarrow -\rightarrow$
 
 En prenant le rotationnel de la première équation :
 
-$-r\rightarrow ot(-r\rightarrow otE\vec) = -\frac{\partial}{\partial t} \Bigl(-r\rightarrow otB\vec\Bigr) = -\frac{1}{c^{2}} \frac{\partial^{2}E\vec}{\partial t^{2}}.$
+$rot(rot\vec{E}) = -\frac{\partial}{\partial t} rot\vec{B} = -\frac{1}{c^{2}} \frac{\partial^{2}E\vec}{\partial t^{2}}.$
+$-\rightarrow -\rightarrow \Bigl(-\rightarrow \Bigr)$
 
-Ol'érqul'aitdieonntidteé dfo'Aurlenmiebedrotn:ne $-r\rightarrow ot(-r\rightarrow otE\vec) = -g-ra\rightarrow d(divE\vec) - \Delta E\vec = -\Delta E\vec$ puisque $div E\vec = 0$. D'où
-
-$\Delta E\vec - \frac{1}{c^{2}} \frac{\partial^{2}E\vec}{\partial t^{2}} = \vec0 .$
+$-\rightarrow -\rightarrow --\rightarrow$
+Or l'identité fournie donne $rot(rot\vec{E}) = grad(div\vec{E}) - \Delta\vec{E} = -\Delta\vec{E}$ puisque $div \vec{E} = 0$. D'où
+l'équation de d'Alembert :
+$\Delta\vec{E} - \frac{1}{c^{2}} \frac{\partial^{2}E\vec}{\partial t^{2}} = \vec{0} .$
 
 Pour $E(x,t) = f(x)sin(\omega t)$, ne dépendant que de $x$, $\Delta E = f^{\prime\prime}(x)sin(\omega t)$ et $\frac{\partial^{2}E}{\partial t^{2}} = -\omega^{2}f(x)sin(\omega t)$.
 
@@ -291,7 +302,7 @@ $f^{\prime\prime}(x)sin(\omega t) = -\frac{\omega^{2}}{c^{2}}f(x)sin(\omega t)$ 
 
 $f^{\prime\prime}(x) + \frac{\omega^{2}}{c^{2}}f(x) = 0 . \square$
 
-**Commentaire du correcteur.** Il faut bien vérifier l'hypothèse $div E\vec = 0$ (propre au vide sans
+**Commentaire du correcteur.** Il faut bien vérifier l'hypothèse $div \vec{E} = 0$ (propre au vide sans
 charge) avant d'appliquer l'identité vectorielle : c'est elle qui fait disparaître le terme de gradient.
 Beaucoup de copies appliquent l'identité sans la citer, ce qui ne satisfait pas la consigne « redémontrer
 ».
@@ -299,8 +310,8 @@ Beaucoup de copies appliquent l'identité sans la citer, ce qui ne satisfait pas
 **Question 13**
 
 **Rédaction.** L'équation $f^{\prime\prime} +k^{2}f = 0$ avec $k = \omega/c$ a pour solution générale $f(x) = Acos(kx)+$
-m $B$ i $s$ r $i$ o $n$ i $($ r $k$ s $x$ p$)$ a.rLfaaitcso(nQti1n1u)i,téimdpeo $E$ se $(xf,(0t\right) == 0f$, $(x$ d$)$ o $s$ n $i$ c $n(A\omega t=)$ e $0$ n: $xf(=x)0=$, j $B$ oin $si$ t $n$ e $(k$ à $x$ l$)$ a. nDuellmitéêmdue $f$ ch $(L$ am$) =$ p d $0$ adnosnlnees
-
+$B sin(kx)$. La continuité de $E(x,t\right) = f(x)sin(\omega t)$ en $x = 0$, jointe à la nullité du champ dans les
+miroirs parfaits (Q11), impose $f(0 = 0$, donc $A = 0$ : $f(x) = B sin(kx)$. De même $f(L) = 0$ donne
 $B sin(kL) = 0$. Pour une solution non identiquement nulle ( $B /= 0$), il faut $sin(kL) = 0$, soit $kL = n\pi$
 avec $n \in \mathbb{N}^{\ast}$ :
 $k_{n} = \frac{n\pi}{L}, \omega_{n} = ck_{n} = \frac{n\pi c}{L}, \nu_{n} = \frac{\omega_{n}}{2\pi} = \frac{nc}{2L} .$
@@ -369,7 +380,9 @@ rectangles est négligeable ici et n'est pas sanctionnée à ce niveau.
 
 **Rédaction.** La valeur la plus simple à vérifier est $g(0)$ : $cos(\pi \cdot 0 \cdot t) = 1$ pour tout $t$, donc
 
-$g(0) = \int_{-1}^{1} \sqrt{1 - t^{2}}dt = \Bigl[\frac{t + arcsint}{2}\sqrt{1 - t^{2}} \Bigr]^{1} = \frac{(0 + )}{2}^{\frac{\pi}{2}} - \frac{(0 - )}{2}^{\frac{\pi}{2}} = \frac{\pi}{2}.$
+$\sqrt{1 - t^{2}} \Bigl[ \sqrt{1 - t^{2}} \Bigr]^{1}$
+$\frac{\pi}{2} \frac{\pi}{2}$
+$g(0) = \int_{-1}^{1} dt = \frac{t + arcsint}{2} = \frac{(0 + )}{2} - \frac{(0 - )}{2} = \frac{\pi}{2}.$
 
 $-1$
 
@@ -442,30 +455,30 @@ Partie III – De l'hélium pour détecter les fuites
 
 **Question 19**
 
-**Rédaction.** La force de Lorentz magnétique est $F\vec = e\vec{v} \times B\vec$, avec $B\vec = B\vec{e}_{z}$ et $\vec{v} = (v_{x},v_{y},v_{z})$
+**Rédaction.** La force de Lorentz magnétique est $\vec{F} = e\vec{v} \times \vec{B}$, avec $\vec{B} = B\vec{e}_{z}$ et $\vec{v} = (v_{x},v_{y},v_{z})$
 dans la base $(\vec{e}_{x},\vec{e}_{y},\vec{e}_{z})$ :
 
-$\vec{v} \times B\vec = (v_{x},v_{y},v_{z}) \times (0,0,B) = (v_{y}B, -v_{x}B, 0),$
+$\vec{v} \times \vec{B} = (v_{x},v_{y},v_{z}) \times (0,0,B) = (v_{y}B, -v_{x}B, 0),$
 
 donc la composante selon $\vec{e}_{z}$ de la force est nulle : $F_{z} = 0$. Le principe fondamental de la dynamique
-donne alors $mz\ddot = F_{z} = 0$, donc $z\dot(t) = z\dot(0) = v_{0z} = 0$ (car $\vec{v}_{0} = v_{0}\vec{e}_{x}$ n'a pas de composante selon
+donne alors $m\ddot{z} = F_{z} = 0$, donc $\dot{z}(t) = \dot{z}(0) = v_{0z} = 0$ (car $\vec{v}_{0} = v_{0}\vec{e}_{x}$ n'a pas de composante selon
 $\vec{e}_{z}$), puis $z(t) = z(0) = 0$ pour tout $t$ (l'ion entre en $O$). La trajectoire reste donc dans le plan $z = 0$,
 c'est-à-dire le plan $(O,\vec{e}_{x},\vec{e}_{y})$. $\square$
 
-**Commentaire du correcteur.** La rédaction attendue est une intégration explicite de $z\ddot = 0$
-avec les deux conditions initiales ( $z(0) = 0$ et $z\dot(0) = 0$), pas une simple affirmation « $F_{z} = 0$ donc
+**Commentaire du correcteur.** La rédaction attendue est une intégration explicite de $\ddot{z} = 0$
+avec les deux conditions initiales ( $z(0) = 0$ et $\dot{z}(0) = 0$), pas une simple affirmation « $F_{z} = 0$ donc
 $z = 0$ » qui saute l'étape de double intégration.
 
 **Question 20**
 
-**Rédaction.** La force de Lorentz magnétique $F\vec = e\vec{v} \times B\vec$ est à tout instant orthogonale à $\vec{v}$ : elle
-ne travaille jamais ( $\mathcal{P}(F\vec) = F\vec \cdot\vec{v} = 0$). Par le théorème de l'énergie cinétique (seule force appliquée,
+**Rédaction.** La force de Lorentz magnétique $\vec{F} = e\vec{v} \times\vec{B}$ est à tout instant orthogonale à $\vec{v}$ : elle
+ne travaille jamais ( $\mathcal{P}(\vec{F}) = \vec{F} \cdot\vec{v} = 0$). Par le théorème de l'énergie cinétique (seule force appliquée,
 le poids étant négligé), l'énergie cinétique $\frac{1}{2}mv^{2}$ est constante, donc $\Vert\vec{v}\Vert = v_{0}$ = cste : le mouvement
 est uniforme.
 Pour obtenir, à partir du point $O$ où $\vec{v}_{0} = v_{0}\vec{e}_{x}$, une trajectoire qui s'incurve vers les $y$ décroissants
 (cohérente avec la géométrie de la figure 4, où le faisceau, injecté horizontalement, doit rejoindre le
-détecteur situé plus bas), il faut une force initiale $F\vec(0) = ev_{0}\vec{e}_{x}\times B\vec$ dirigée selon $-\vec{e}_{y}$. Avec $B\vec = B\vec{e}_{z}$
-( $B > 0$) : $\vec{e}_{x} \times\vec{e}_{z} = -\vec{e}_{y}$, donc $F\vec(0) = -ev_{0}B\vec{e}_{y}$, orientée selon $-\vec{e}_{y}$ comme voulu. Le champ $B\vec$ doit
+détecteur situé plus bas), il faut une force initiale $\vec{F}(0) = ev_{0}\vec{e}_{x}\times\vec{B}$ dirigée selon $-\vec{e}_{y}$. Avec $\vec{B} = B\vec{e}_{z}$
+( $B > 0$) : $\vec{e}_{x} \times\vec{e}_{z} = -\vec{e}_{y}$, donc $\vec{F}(0) = -ev_{0}B\vec{e}_{y}$, orientée selon $-\vec{e}_{y}$ comme voulu. Le champ $\vec{B}$ doit
 donc être dirigé selon $+\vec{e}_{z}$ (sens indiqué sur la figure 4). $\square$
 
 **Commentaire du correcteur.** Il faut expliciter le calcul du produit vectoriel $\vec{e}_{x} \times \vec{e}_{z} = -\vec{e}_{y}$
@@ -474,13 +487,13 @@ qui sera réutilisé, avec le même signe, dans toute la suite de la partie.
 
 **Question 21**
 
-**Rédaction.** Le principe fondamental de la dynamique, $m\vec\dot{v} = e\vec{v} \times B\vec$, projeté sur $(\vec{e}_{x},\vec{e}_{y})$ (la
-composante selon $\vec{e}_{z}$ étant nulle d'après Q19), donne avec $\vec{v} \times B\vec = (v_{y}B,-v_{x}B,0)$ :
+**Rédaction.** Le principe fondamental de la dynamique, $m\vec{\dot{v}} = e\vec{v} \times \vec{B}$, projeté sur $(\vec{e}_{x},\vec{e}_{y})$ (la
+composante selon $\vec{e}_{z}$ étant nulle d'après Q19), donne avec $\vec{v} \times \vec{B} = (v_{y}B,-v_{x}B,0)$ :
 
-$mv\dot_{x} = ev_{y}B, mv\dot_{y} = -ev_{x}B.$
+$m\dot{v}_{x} = ev_{y}B, m\dot{v}_{y} = -ev_{x}B.$
 
 En posant $\omega = eB/m$ :
-$v\dot_{x} = \omega v_{y} , v\dot_{y} = -\omega v_{x} . \square$
+$\dot{v}_{x} = \omega v_{y} , \dot{v}_{y} = -\omega v_{x} . \square$
 
 **Commentaire du correcteur.** Le couplage entre les deux équations (chacune fait intervenir
 l'autre composante) est la signature du mouvement circulaire à venir; c'est pourquoi l'énoncé suggère
@@ -490,9 +503,9 @@ ensuite le passage en variable complexe, qui découple le système.
 
 **Rédaction.** Avec $u = v_{y} + jv_{x}$ :
 
-$\frac{d}{d}\frac{u}{t} = v\dot_{y} + jv\dot_{x} = -\omega v_{x} + j\omega v_{y} = j\omega(v_{y} + jv_{x}) - \omega v_{x} - j^{2}\omega v_{x} + j\omega v_{y} - j\omega v_{y}$
+$\frac{d}{d}\frac{u}{t} = \dot{v}_{y} + j\dot{v}_{x} = -\omega v_{x} + j\omega v_{y} = j\omega(v_{y} + jv_{x}) - \omega v_{x} - j^{2}\omega v_{x} + j\omega v_{y} - j\omega v_{y}$
 
-Calculons plus directement $j\omega = j\omega(v_{y}+jv_{x}) = j\omega v_{y}-\omega v_{x}$. Or d'après Q21, $v\dot_{y}+jv\dot_{x} = -\omega v_{x}+j\omega v_{y}$,
+Calculons plus directement $j\omega = j\omega(v_{y}+jv_{x}) = j\omega v_{y}-\omega v_{x}$. Or d'après Q21, $\dot{v}_{y}+j\dot{v}_{x} = -\omega v_{x}+j\omega v_{y}$,
 $\frac{u}{n}$
 qui est exactement l'expressio obtenue pour $j\omega u$. Donc :
 
@@ -506,8 +519,8 @@ de signe sur $j^{2} = -1$.
 
 **Question 23**
 
-$(0)$ **R** $eé_{j\omega}d_{t}$. **ac** L **t** e **i** s **on** co**.** nLd'iétqiounastiionnitdiailffeésre $\vec{v}$ n $($ t $0$ i$)$ el $=$ le $v$ lin $\vec{e}$ éaidreondnuenptre $v$ m $($ i $0$ e$)$ r $=$ ord $v$ re, $\frac{u\dot}{v_{y}}=(0)j\omega_{\frac{u}{=}}0$ a, pdoounrc s $u$ o $($ l $0$ u$)$ ti $=$ on $v_{\frac{u}{y}}\left(0t\right) =+$
-$\frac{u}{jv} 0 x x 0$
+**Rédaction.** L'équation différentielle linéaire du premier ordre $\frac{u\dot}{v_{y}}= j\omega_{\frac{u}{=}}$ a pour solution $\frac{u}{y}\left(t\right) =$
+$\frac{u}{jv}(0)e^{j\omega t}$. Les conditions initiales $\vec{v}(0) = v_{0}\vec{e}_{x}$ donnent $v_{x}(0) = v_{0}$, $(0) 0$, donc $u(0) = v 0 +$
 $x(0) = jv_{0}$. Ainsi :
 
 $u(t) = jv_{0} e^{j\omega t} = jv_{0}(cos\omega t + jsin\omega t) = -v_{0} sin\omega t + jv_{0} cos\omega t.$
@@ -521,7 +534,7 @@ $v_{x} = v_{0}$, $v_{y} = 0$; et $v_{x}^{2} +v_{y}^{2} = v_{0}^{2}$ à tout inst
 
 **Question 24**
 
-**Rédaction.** En intégrant $v_{x}(t) = x\dot(t)$ et $v_{y}(t) = y\dot(t)$ avec $x(0) = y(0) = 0$ (l'ion entre en $O$) :
+**Rédaction.** En intégrant $v_{x}(t) = \dot{x}(t)$ et $v_{y}(t) = \dot{y}(t)$ avec $x(0) = y(0) = 0$ (l'ion entre en $O$) :
 
 $x(t) = \int_{0}^{t} v_{0} cos(\omega\tau)d\tau = \frac{v_{0}}{\omega} sin(\omega t), y(t) = \int_{0}^{t} -v_{0} sin(\omega\tau)d\tau = \frac{v_{0}}{\omega}\bigl(cos(\omega t) - 1\bigr).$
 
@@ -535,7 +548,8 @@ indispensable pour la question suivante.
 
 **Rédaction.** D'après Q24 :
 
-$x(t)^{2} + \Bigl(y(t) + \frac{v_{0}}{\omega}\Bigr)^{2} = \Bigl(\frac{v_{0}}{\omega}\Bigr)^{2} sin^{2}(\omega t) + \Bigl(\frac{v_{0}}{\omega}\Bigr)^{2} cos^{2}(\omega t) = \Bigl(\frac{v_{0}}{\omega}\Bigr)^{2} .$
+$x(t) + y(t) + \frac{v_{0}}{\omega} = \frac{v_{0}}{\omega} sin (\omega t) + \frac{v_{0}}{\omega} cos (\omega t) = \frac{v_{0}}{\omega} .$
+$2 \Bigl( \Bigr)^{2} \Bigl( \Bigr)^{2} 2 \Bigl( \Bigr)^{2} 2 \Bigl( \Bigr)^{2}$
 
 C'est l'équation d'un cercle de centre $\Omega = (0,-v_{0}/\omega)$ et de rayon $v_{0}/\omega$ : la trajectoire est bien
 circulaire, de rayon, en revenant à $\omega = eB/m$ :
@@ -566,10 +580,9 @@ du détecteur : c'est donc le rayon sélectionné par le dispositif, celui de l'
 la plus resserrée (rayon le plus petit), correspond aux ions les plus légers; la trajectoire (3), la plus
 large (rayon le plus grand), aux ions les plus lourds.
 
-$(1) \rightarrow$ ions légers $(H_{2}^{+},_{+}^{3}He^{+})$
-$(2) \rightarrow$ ions hélium $(H_{+}e )_{+} + + \square$
-
-$(3) \rightarrow$ ions lourds $(N_{2} ,O_{2} ,CO_{2} ,Ar )$
+$(1) \rightarrow$ ions légers $(H_{2}^{+}, 3He^{+})$
+$(2) \rightarrow$ ions hélium $(He^{+}) \square$
+$(3) \rightarrow$ ions lourds $(N_{2}^{+},O_{2}^{+},CO_{2}^{+},Ar^{+})$
 
 O $\vec{v}0$
 
@@ -627,20 +640,27 @@ $B = 0,10 T$, $c = 3,0 \cdot 10^{8} m \cdot s^{-1}$.
 
 **Question 29**
 
-**Rédaction.** Bulle sphérique de rayon $r$ et volume $V_{0} = \frac{4}{3}\pi r^{3}$, donc $r = \bigl(\frac{3V_{0}}{4\pi}\bigr)^{1/3}$, et de surface :
+$3 \bigl( \bigr)^{1/3}$
+**Rédaction.** Bulle sphérique de rayon $r$ et volume $V_{0} = \frac{4}{3}\pi r$ , donc $r = \frac{3V_{0}}{4\pi}$ , et de surface :
 
-$S_{s} = 4\pi r^{2} = 4\pi \bigl(\frac{3V_{0}}{4\pi}\bigr)^{2/3} .$
+$2 \bigl( \bigr)^{2/3}$
+$S_{s} = 4\pi r = 4\pi \frac{3V_{0}}{4\pi} .$
 
 $3 1/3 2 2/3$
 Bulle cubique de côté $a$ et volume $V_{0} = a$ , donc $a = V_{0}$ , et de surface $S_{c} = 6a = 6V_{0}$ . Le
 rapport :
-$\frac{S_{s}}{S_{c}} = \frac{4\pi V_{0}}{2/3}\bigl(^{\frac{3}{4\pi}}6V\bigr)_{0}^{2/3} 2^{/3} = \frac{4\pi}{6} \bigl(\frac{3}{4\pi}\bigr)^{2/3} = \frac{2\pi}{3} \cdot \frac{3^{2/3}}{(4\pi)^{2/3}}.$
+$\bigl(\frac{3}{4\pi}\bigr)^{2/3} 2^{/3} \bigl( \bigr)^{2/3}$
+$\frac{S_{s}}{S_{c}} = \frac{4\pi V_{0}}{2/3} = \frac{4\pi}{6} \frac{3}{4\pi} = \frac{2\pi}{3} \cdot \frac{3^{2/3}}{(4\pi)^{2/3}}.$
+
+$6V_{0}$
 
 En regroupant les puissances de $2$, $3$ et $\pi$ ( $4^{2/3} = 2^{4/3}$) :
 
-$\frac{S_{s}}{S_{c}} = 2^{1-4/3} 3^{2/3-1} \pi^{1-2/3} = 2^{-1/3}3^{-1/3}\pi^{1/3} = \Bigl(\frac{\pi}{6}\Bigr)^{1/3} .$
+$\frac{S_{s}}{S_{c}} = 2 3 \pi = 2 3 \pi = \frac{\pi}{6} .$
+$1_{-4/3} 2_{/3-1} 1_{-2/3} -_{1/3} -_{1/3} 1_{/3} \Bigl( \Bigr)^{1/3}$
 
-$\frac{S_{s}}{S_{c}} = \Bigl(\frac{\pi}{6}\Bigr)^{1/3} \approx 0,806 < 1 . \square$
+$\frac{S_{s}}{S_{c}} = \frac{\pi}{6} \approx 0,806 < 1 . \square$
+$\Bigl( \Bigr)^{1/3}$
 
 Commentaire physique. À volume fixé, la sphère minimise la surface parmi tous les solides (propriété
 isopérimétrique) : c'est pourquoi une bulle de savon, dont la forme résulte d'une minimisation de
@@ -675,13 +695,13 @@ $e = \frac{6,0 \cdot 10^{-3} \times (1,2 - 0,2)}{3 \times 1,0 \cdot 10^{3}} = \f
 
 $e \approx 2,0 \mu m . \square$
 
-$\Pi\vec$
+$\vec{\Pi}$
 
 He $c^{oque} e$
 
-$P\vec_{\ell}$
+$\vec{P}_{\ell}$
 
-$P\vec_{He}$
+$\vec{P}_{He}$
 
 **Figure 3** – Bilan des forces sur la bulle de rayon critique $r_{c}$ : poids de l'hélium et de la coque
 liquide, poussée d'Archimède.
@@ -718,7 +738,8 @@ $\delta = n_{\ell} \cdot \frac{2e}{cosi_{2}} - IH = \frac{2n_{\ell}e}{cosi_{2}} 
 
 La loi de Snell-Descartes à la réfraction ( $sini_{1} = n_{\ell} sini_{2}$, l'air ayant pour indice $1$) donne :
 
-$\delta = \frac{2n_{\ell}e}{cosi_{2}} - 2e\frac{sini_{2}}{cosi_{2}} \cdot n_{\ell} sini_{2} = \frac{2n_{\ell}e}{cosi_{2}} \bigl(1 - sin^{2} i_{2}\bigr) = \frac{2n_{\ell}ecos i_{2}}{cosi_{2}}^{2} = 2n_{\ell}ecosi_{2}.$
+$2 2$
+$\delta = \frac{2n_{\ell}e}{cosi_{2}} - 2e\frac{sini_{2}}{cosi_{2}} \cdot n_{\ell} sini_{2} = \frac{2n_{\ell}e}{cosi_{2}} \bigl(1 - sin i_{2}\bigr) = \frac{2n_{\ell}ecos i_{2}}{cosi_{2}} = 2n_{\ell}ecosi_{2}.$
 
 Le déphasage optique correspondant est $\frac{2\pi}{\lambda}\delta = \frac{4\pi n_{\ell}e}{\lambda} cosi_{2}$. En ajoutant le déphasage supplémen-
 
@@ -774,7 +795,8 @@ par exemple, à $\lambda \approx 673 nm$ et $\lambda \approx 408 nm$, séparés 
 maxima secondaires bien visibles entre les deux). La relation $1/\lambda_{k} = k/(2n_{\ell}e)$ donne, entre deux
 minima d'ordres consécutifs distants de $\Delta k = 5$ :
 
-$\frac{1}{2n_{\ell}e} = \frac{1}{\Delta k} \bigl(\frac{1}{408} - \frac{1}{673}\bigr) nm^{-1} = \frac{1}{5}\bigl(2,451 \cdot 10^{-3} - 1,486 \cdot 10^{-3}\bigr) \approx 1,93 \cdot 10^{-4} nm^{-1}.$
+$\bigl( \bigr) -_{1} -_{3} -_{3} -_{4} -_{1}$
+$\frac{1}{2n_{\ell}e} = \frac{1}{\Delta k} \frac{1}{408} - \frac{1}{673} nm = \frac{1}{5}\bigl(2,451 \cdot 10 - 1,486 \cdot 10 \bigr) \approx 1,93 \cdot 10 nm .$
 
 D'où $2n_{\ell}e \approx \frac{1}{1,93 \cdot 10^{-4}} \approx 5,18 \cdot 10^{3} nm$, et avec $n_{\ell} = 1,33$ :
 
@@ -802,15 +824,15 @@ tangentiellement à ce bord (perpendiculairement au rayon $O_{c}A$). Il rencontr
 extérieure (cercle de rayon $R + d$ centré en $O_{c}$) en un point $B$. Le triangle $O_{c}AB$ est rectangle en $A$
 (car $AB \perp O_{c}A$ par construction), donc :
 
-$AB = , sin(\widehat{O_{c}BA}) = \frac{O_{c}A}{O_{c}B} \cdot tan(\cdot\cdot\cdot)$
+$AB = , sin(O\widehat_{c}BA) = \frac{O_{c}A}{O_{c}B} \cdot tan(\cdot\cdot\cdot)$
 $\sqrt{(R + d)^{2} - R^{2}}$
 
-plus directement, en notant que les angles du triangle rectangle en $A$ vérifient $cos(\widehat{AO_{c}B}) = R/(R+d)$
+plus directement, en notant que les angles du triangle rectangle en $A$ vérifient $cos(A\widehat O_{c}B) = R/(R+d)$
 
 et que l'angle d'incidence $i$ au point $B$ (mesuré par rapport à la normale locale, portée par $O_{c}B$) est
-le complémentaire de $\widehat{AO_{c}B}$ (somme des angles du triangle rectangle) :
+le complémentaire de $A\widehat O_{c}B$ (somme des angles du triangle rectangle) :
 
-$sini = cos(\widehat{AO_{c}B}) = \frac{R}{R + d}.$
+$sini = cos(A\widehat O_{c}B) = \frac{R}{R + d}.$
 
 La réflexion totale à l'interface cœur/gaine (indices $n_{1} > n_{2}$) exige $i \geq \theta_{c}$, angle critique défini par
 $sin\theta_{c} = n_{2}/n_{1}$. La condition $sini \geq sin\theta_{c}$ (fonction croissante sur $[0,\pi/2]$) s'écrit :
