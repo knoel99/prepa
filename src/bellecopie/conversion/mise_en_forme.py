@@ -6,7 +6,9 @@ un rendu Pandoc (gabarit ``pandoc/corrige.latex``) :
 - un titre, puis les questions en ``### Question …``, dans l'ordre du fichier
   (l'ordre du sujet tel qu'il a été rédigé ; on ne réordonne pas).
   ``**Question Q1**`` devient ``### Question Q1`` : le ``Q`` déjà écrit devant
-  le numéro est conservé, aucun numéro n'est inventé ;
+  le numéro est conservé, aucun numéro n'est inventé.
+  ``**Question 6** (*)`` (espaces optionnels, astérisque échappé ou non)
+  devient ``### Question 6 (*)`` : le marqueur sort du gras, rien n'est ajouté ;
 - le dernier résultat porteur d'un ``=`` avant le carré de fin de rédaction,
   dans ``\\boxed{}`` (à défaut de carré, la dernière égalité du bloc) ;
 - le ``d`` de dérivation ou d'intégration en ``\\mathrm{d}`` (ISO 80000-2 :
@@ -54,7 +56,13 @@ _ID = rf"(?:[Qq][ \t]*)?{_NUM}"
 _LIGNE_TITRE = re.compile(
     rf"^(?P<hashes>#{{2,4}})[ \t]+(?:Question[ \t]+|Q[ \t]*)(?P<id>{_ID})(?P<reste>[^\n]*)$"
 )
-_LIGNE_GRAS = re.compile(rf"^[ \t]*\*\*(?:Question[ \t]+|Q[ \t]*)(?P<id>{_ID})\.?\*\*[ \t]*$")
+# « **Question 6** (*) » : le marqueur est hors du gras. Espaces optionnels,
+# astérisque échappé (\*) ou non. Il est recopié, pas réécrit.
+_MARQUEUR_ETOILE = r"[ \t]*\([ \t]*\\?\*[ \t]*\)"
+_LIGNE_GRAS = re.compile(
+    rf"^[ \t]*\*\*(?:Question[ \t]+|Q[ \t]*)(?P<id>{_ID})\.?\*\*"
+    rf"(?P<etoile>{_MARQUEUR_ETOILE})?[ \t]*$"
+)
 _GREC = (
     "alpha|beta|gamma|delta|epsilon|varepsilon|zeta|eta|theta|vartheta|"
     "iota|kappa|lambda|mu|nu|xi|pi|varpi|rho|varrho|sigma|varsigma|tau|"
@@ -430,7 +438,9 @@ def _titres_questions(markdown: str) -> tuple[str, list[str]]:
 def _ligne_question(ligne: str) -> tuple[str, str | None]:
     gras = _LIGNE_GRAS.match(ligne)
     if gras:
-        return f"### Question {gras.group('id')}", gras.group("id")
+        etoile = (gras.group("etoile") or "").strip()
+        suffixe = f" {etoile}" if etoile else ""
+        return f"### Question {gras.group('id')}{suffixe}", gras.group("id")
     titre = _LIGNE_TITRE.match(ligne)
     if not titre:
         return ligne, None

@@ -75,6 +75,39 @@ def test_question_q_conserve_la_lettre():
     assert deuxieme.rapport.questions == ["Q1", "Q2"]
 
 
+def test_question_etoile_sort_du_gras():
+    md = (
+        "# Titre\n\n**Question 6** (\\*)\n\n"
+        "On rédige une justification assez longue pour cette question étoilée.\n\n"
+        "**Question 7**(*)\n\n"
+        "On rédige encore une justification assez longue pour la suivante.\n\n"
+        "**Question 12** ( * )\n\n"
+        "On rédige une troisième justification assez longue, marqueurs compris.\n\n"
+        "**Question Q8** (\\*)\n\n"
+        "On rédige une quatrième justification assez longue avec la lettre Q.\n"
+    )
+    resultat = appliquer(md)
+    assert resultat.rapport.questions == ["6", "7", "12", "Q8"]
+    assert "### Question 6 (\\*)" in resultat.markdown
+    assert "### Question 7 (*)" in resultat.markdown
+    assert "### Question 12 ( * )" in resultat.markdown
+    assert "### Question Q8 (\\*)" in resultat.markdown
+    assert "**Question" not in resultat.markdown
+    deuxieme = appliquer(resultat.markdown)
+    assert deuxieme.markdown == resultat.markdown
+    assert deuxieme.rapport.questions == ["6", "7", "12", "Q8"]
+
+
+def test_question_etoile_ne_mange_pas_la_suite():
+    md = (
+        "# Titre\n\n**Question 6** (\\*) suite du libellé\n\n"
+        "On rédige une justification assez longue qui reste dans le document.\n"
+    )
+    resultat = appliquer(md)
+    assert resultat.rapport.questions == []
+    assert "**Question 6** (\\*) suite du libellé" in resultat.markdown
+
+
 def test_titres_h1_recolles():
     md = (
         "# Physique et Sciences de\n# l'Ingénieur\n\n## Partie\n\n"
