@@ -1,0 +1,30 @@
+from __future__ import annotations
+
+from django.contrib import admin
+
+from .models import DiscussionMessage, DiscussionThread
+
+
+class MessageInline(admin.TabularInline):
+    model = DiscussionMessage
+    extra = 0
+    fields = ("auteur", "corps", "cree_a", "soft_deleted", "signale")
+    readonly_fields = ("auteur", "corps", "cree_a")
+    show_change_link = True
+
+
+@admin.register(DiscussionThread)
+class DiscussionThreadAdmin(admin.ModelAdmin):
+    list_display = ("titre", "epreuve_slug", "auteur", "dernier_message_a", "soft_deleted")
+    list_filter = ("soft_deleted",)
+    search_fields = ("epreuve_slug", "titre")
+    readonly_fields = ("auteur", "cree_a")
+    inlines = [MessageInline]
+
+
+@admin.register(DiscussionMessage)
+class DiscussionMessageAdmin(admin.ModelAdmin):
+    list_display = ("id", "thread", "auteur", "cree_a", "soft_deleted", "signale")
+    list_filter = ("signale", "soft_deleted")
+    search_fields = ("thread__epreuve_slug", "corps")
+    readonly_fields = ("thread", "auteur", "corps", "cree_a")

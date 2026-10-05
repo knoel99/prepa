@@ -34,6 +34,8 @@ class SchemaSqlTests(TestCase):
     def test_repartition_des_tables(self):
         self.assertEqual(schema_pour_table("catalogue_epreuve"), SCHEMA_CATALOGUE)
         self.assertEqual(schema_pour_table("catalogue_copieia"), SCHEMA_CATALOGUE)
+        self.assertEqual(schema_pour_table("discussion_thread"), SCHEMA_CATALOGUE)
+        self.assertEqual(schema_pour_table("discussion_message"), SCHEMA_CATALOGUE)
         self.assertEqual(schema_pour_table("auth_user"), SCHEMA_AUTH)
         self.assertEqual(schema_pour_table("auth_identite_externe"), SCHEMA_AUTH)
         self.assertEqual(schema_pour_table("django_migrations"), SCHEMA_AUTH)

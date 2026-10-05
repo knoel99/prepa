@@ -1,0 +1,22 @@
+"""Routes montées sous /api/catalog/discussions/ (secret du front exigé).
+
+Pas de slash final sur les routes de contenu du catalogue, mais celles-ci sont
+des routes JSON appelées par le serveur Next, comme `epreuves/<slug>/` : on
+garde le slash final.
+"""
+
+from __future__ import annotations
+
+from django.urls import path
+
+from .views import FilsEpreuveView, FilView, MessagesFilView, MessagesSignalesView, MessageView
+
+app_name = "discussions"
+
+urlpatterns = [
+    path("epreuves/<slug:slug>/", FilsEpreuveView.as_view(), name="fils-epreuve"),
+    path("fils/<int:pk>/", FilView.as_view(), name="fil"),
+    path("fils/<int:pk>/messages/", MessagesFilView.as_view(), name="fil-messages"),
+    path("messages/signales/", MessagesSignalesView.as_view(), name="messages-signales"),
+    path("messages/<int:pk>/", MessageView.as_view(), name="message"),
+]

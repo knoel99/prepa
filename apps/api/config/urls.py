@@ -16,6 +16,8 @@ def healthz(_request):
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("healthz", healthz),
+    # Avant le catalogue : même préfixe, donc même secret du front (middleware).
+    path("api/catalog/discussions/", include("discussions.urls")),
     path("api/catalog/", include("catalog.urls")),
     path("api/auth/", include("comptes.urls")),
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),

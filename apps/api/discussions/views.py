@@ -1,0 +1,208 @@
+"""API des discussions d'épreuve, servie sous /api/catalog/discussions/.
+
+Le préfixe /api/catalog/ place ces routes derrière `FrontSecretMiddleware` :
+seul le serveur Next les appelle, comme le reste du catalogue. La lecture ne
+demande pas de compte. L'écriture demande le jeton d'accès du compte (#89),
+que le BFF transmet en `Authorization: Bearer`. Une lecture ignore un jeton
+expiré : elle ne dépend pas de l'identité.
+
+Aucune suppression physique : DELETE pose `soft_deleted`. `signale` ne se lit
+et ne s'écrit que par le staff. Les réponses portent `Cache-Control: no-store`
+(contenu vivant, et la vue staff ne doit pas être rejouée par un cache).
+"""
+
+from __future__ import annotations
+
+from catalog.corpus_v1 import filtrer_v1
+from catalog.models import ExamContext
+from catalog.views import epreuve_par_slug
+from django.db import transaction
+from django.db.models import Count, Q
+from django.http import Http404
+from django.shortcuts import get_object_or_404
+from django.utils import timezone
+from drf_spectacular.utils import extend_schema
+from rest_framework import generics, status
+from rest_framework.permissions import SAFE_METHODS
+from rest_framework.response import Response
+from rest_framework.throttling import AnonRateThrottle, UserRateThrottle
+from rest_framework_simplejwt.authentication import JWTAuthentication
+
+from .models import DiscussionMessage, DiscussionThread
+from .permissions import AuteurOuStaff, LectureOuverteEcritureCompte, StaffSeulement
+from .serializers import (
+    MessageCreationSerializer,
+    MessageSerializer,
+    MessageStaffSerializer,
+    SignalementSerializer,
+    ThreadCreationSerializer,
+    ThreadSerializer,
+)
+
+
+class JWTEcriture(JWTAuthentication):
+    """Le jeton n'est lu que pour écrire. Une lecture reste anonyme."""
+
+    def authenticate(self, request):
+        if request.method in SAFE_METHODS:
+            return None
+        return super().authenticate(request)
+
+
+class EcritureDiscussion(UserRateThrottle):
+    """Plafond par compte : toutes les requêtes arrivent de la même IP (le BFF)."""
+
+    scope = "discussion"
+
+
+class _VueDiscussion:
+    authentication_classes = [JWTEcriture]
+    permission_classes = [LectureOuverteEcritureCompte]
+
+    def get_throttles(self):
+        if self.request.method in SAFE_METHODS:
+            return [AnonRateThrottle()]
+        return [EcritureDiscussion()]
+
+    def finalize_response(self, request, response, *args, **kwargs):
+        response = super().finalize_response(request, response, *args, **kwargs)
+        response["Cache-Control"] = "no-store"
+        return response
+
+
+def _fils_visibles():
+    return DiscussionThread.objects.filter(soft_deleted=False).annotate(
+        nb_messages=Count("messages", filter=Q(messages__soft_deleted=False))
+    )
+
+
+def _epreuve(slug: str) -> ExamContext:
+    epreuve = epreuve_par_slug(filtrer_v1(ExamContext.objects.all()), slug)
+    if epreuve is None:
+        raise Http404("épreuve inconnue")
+    return epreuve
+
+
+class FilsEpreuveView(_VueDiscussion, generics.ListCreateAPIView):
+    """GET : fils visibles d'une épreuve, le plus actif d'abord. POST : nouveau fil."""
+
+    serializer_class = ThreadSerializer
+
+    def get_queryset(self):
+        epreuve = _epreuve(self.kwargs["slug"])
+        return _fils_visibles().filter(epreuve_slug=epreuve.slug)
+
+    @extend_schema(request=ThreadCreationSerializer, responses={201: ThreadSerializer})
+    def post(self, request, slug: str):
+        epreuve = _epreuve(slug)
+        saisie = ThreadCreationSerializer(data=request.data)
+        saisie.is_valid(raise_exception=True)
+        maintenant = timezone.now()
+        with transaction.atomic():
+            fil = DiscussionThread.objects.create(
+                epreuve_slug=epreuve.slug,
+                titre=saisie.validated_data["titre"],
+                auteur=request.user,
+                cree_a=maintenant,
+                dernier_message_a=maintenant,
+            )
+            DiscussionMessage.objects.create(
+                thread=fil,
+                auteur=request.user,
+                corps=saisie.validated_data["corps"],
+                cree_a=maintenant,
+            )
+        fil.nb_messages = 1
+        return Response(ThreadSerializer(fil).data, status=status.HTTP_201_CREATED)
+
+
+class FilView(_VueDiscussion, generics.RetrieveDestroyAPIView):
+    """GET : un fil visible. DELETE : soft-delete par l'auteur ou le staff."""
+
+    serializer_class = ThreadSerializer
+    permission_classes = [LectureOuverteEcritureCompte, AuteurOuStaff]
+
+    def get_queryset(self):
+        return _fils_visibles()
+
+    def perform_destroy(self, instance):
+        DiscussionThread.objects.filter(pk=instance.pk).update(soft_deleted=True)
+
+
+class MessagesFilView(_VueDiscussion, generics.ListCreateAPIView):
+    """GET : messages visibles d'un fil, du plus ancien au plus récent. POST : réponse."""
+
+    serializer_class = MessageSerializer
+
+    def _fil(self) -> DiscussionThread:
+        return get_object_or_404(DiscussionThread, pk=self.kwargs["pk"], soft_deleted=False)
+
+    def get_queryset(self):
+        fil = self._fil()
+        return DiscussionMessage.objects.filter(thread=fil, soft_deleted=False)
+
+    @extend_schema(request=MessageCreationSerializer, responses={201: MessageSerializer})
+    def post(self, request, pk: int):
+        fil = self._fil()
+        saisie = MessageCreationSerializer(data=request.data)
+        saisie.is_valid(raise_exception=True)
+        maintenant = timezone.now()
+        with transaction.atomic():
+            message = DiscussionMessage.objects.create(
+                thread=fil,
+                auteur=request.user,
+                corps=saisie.validated_data["corps"],
+                cree_a=maintenant,
+            )
+            DiscussionThread.objects.filter(pk=fil.pk).update(dernier_message_a=maintenant)
+        return Response(MessageSerializer(message).data, status=status.HTTP_201_CREATED)
+
+
+class MessageView(_VueDiscussion, generics.GenericAPIView):
+    """DELETE : soft-delete par l'auteur ou le staff. PATCH `signale` : staff seulement."""
+
+    permission_classes = [LectureOuverteEcritureCompte, AuteurOuStaff]
+    serializer_class = MessageStaffSerializer
+    http_method_names = ["patch", "delete", "options"]
+
+    def get_queryset(self):
+        return DiscussionMessage.objects.select_related("thread").filter(
+            soft_deleted=False, thread__soft_deleted=False
+        )
+
+    def get_permissions(self):
+        if self.request.method == "PATCH":
+            return [StaffSeulement()]
+        return super().get_permissions()
+
+    def delete(self, request, pk: int):
+        message = self.get_object()
+        DiscussionMessage.objects.filter(pk=message.pk).update(soft_deleted=True)
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+    @extend_schema(request=SignalementSerializer, responses={200: MessageStaffSerializer})
+    def patch(self, request, pk: int):
+        message = self.get_object()
+        saisie = SignalementSerializer(data=request.data)
+        saisie.is_valid(raise_exception=True)
+        message.signale = saisie.validated_data["signale"]
+        message.save(update_fields=["signale"])
+        return Response(MessageStaffSerializer(message).data)
+
+
+class MessagesSignalesView(_VueDiscussion, generics.ListAPIView):
+    """Staff : messages signalés, supprimés compris, les plus récents d'abord."""
+
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [StaffSeulement]
+    serializer_class = MessageStaffSerializer
+
+    def get_throttles(self):
+        return []
+
+    def get_queryset(self):
+        return (
+            DiscussionMessage.objects.select_related("thread")
+            .filter(signale=True)
+            .order_by("-cree_a", "-id")
+        )
