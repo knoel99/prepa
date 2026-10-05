@@ -15,9 +15,16 @@ class MessageInline(admin.TabularInline):
 
 @admin.register(DiscussionThread)
 class DiscussionThreadAdmin(admin.ModelAdmin):
-    list_display = ("titre", "epreuve_slug", "auteur", "dernier_message_a", "soft_deleted")
+    list_display = (
+        "titre",
+        "epreuve_slug",
+        "ancre_question",
+        "auteur",
+        "dernier_message_a",
+        "soft_deleted",
+    )
     list_filter = ("soft_deleted",)
-    search_fields = ("epreuve_slug", "titre")
+    search_fields = ("epreuve_slug", "titre", "ancre_question")
     readonly_fields = ("auteur", "cree_a")
     inlines = [MessageInline]
 
