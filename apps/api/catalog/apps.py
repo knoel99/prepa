@@ -10,4 +10,6 @@ class CatalogConfig(AppConfig):
 
     def ready(self) -> None:
         from . import checks  # noqa: F401
+
+
 # pin-redeploy after reversing accidental dry merge (fa247ba)
