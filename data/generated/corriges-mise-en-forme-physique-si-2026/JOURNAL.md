@@ -314,4 +314,6 @@ La clé protégée `copies/ccinp/mp/sciences-industrielles/2026/claude-code.md` 
 
 Le batch 2 (36 clés restantes, hors protégée) est journalisé dans `batch2/JOURNAL.md`.
 La repasse des deux clés `**Question Q1**` est dans `repasse-question-q/JOURNAL.md`.
+Les titres seuls de CCINP MP sciences industrielles sont dans `si-ccinp-titres/JOURNAL.md`.
+Les formules illisibles laissées telles quelles sont dans `FORMULES-A-CORRIGER.md`.
 
