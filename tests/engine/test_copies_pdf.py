@@ -102,6 +102,7 @@ def test_lignes_ne_fusionnent_pas_avec_vert_ni_left():
     haut = ligne(316.8, "lui applique")
     haut.append(Atome(200, 308, 206, 320, 316.8, 10.9, r"\vert", "maths", "vert"))
     haut.append(Atome(220, 308, 230, 320, 316.8, 10.9, r"\left(", "maths", "left"))
+    haut.append(Atome(240, 308, 246, 320, 316.8, 10.9, "(", "maths", "parenleft"))
     bas = ligne(330.4, "polynomial")
     groupes = _lignes(haut + bas)
     assert len(groupes) == 2, f"attendu 2 lignes, obtenu {len(groupes)}"

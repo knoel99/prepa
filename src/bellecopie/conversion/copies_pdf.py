@@ -1162,14 +1162,17 @@ def _maths_de(atomes: list[Atome]) -> str:
 
 
 def _est_delim(a: Atome) -> bool:
-    """Vrai pour une pièce empilée de grand délimiteur (CMEX), pas pour une barre.
+    """Pièce *extensible* dont le bbox ne couvre souvent que le sommet.
 
-    ``\\vert`` (norme ``|||·|||``) et ``\\left``/``\\right``/``\\big`` élargissaient
-    le seuil de ligne à 14 pt. L'interligne corps (~13,5 pt) passait alors sous le
-    seuil : deux lignes fusionnaient, triées par ``x0``, et les lettres s'entrelacaient.
-    Les grands délimiteurs multi-morceaux restent couverts via ``_PIECES_DELIM``.
+    Ne pas y mettre ``\\vert``, ``\\left``/``\\right``/``\\big``, ni les glyphes
+    ``parenleft``/``parenright`` ordinaires : ils élargissaient le seuil à 14 pt et
+    fusionnaient deux lignes de corps (~13,5 pt) → texte entrelacé lettre à lettre.
+    Seules les extensions CMEX (braceex, …) justifient ce seuil.
     """
-    return any(a.nom.startswith(p) for p in _PIECES_DELIM)
+    return any(
+        a.nom.startswith(p)
+        for p in ("braceex", "bracehtip", "bracemid", "parenex", "bracketex", "braceleftmid", "bracerightmid")
+    )
 
 
 def _lignes(atomes: list[Atome]) -> list[list[Atome]]:
