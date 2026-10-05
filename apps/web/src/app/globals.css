@@ -266,6 +266,40 @@ a {
 }
 
 /*
+ * Sélection multiple (issue #85). L'ombre interne ne décale pas le
+ * texte et n'élargit pas la colonne. Le survol est réservé à la souris :
+ * au doigt, un :hover resterait collé après le tap.
+ */
+@media (hover: hover) {
+  .copie-prose [data-bloc]:hover {
+    background: #f7f7f7;
+  }
+}
+
+.copie-prose [data-bloc][data-selectionne="true"] {
+  background: #f3eaea;
+  box-shadow: inset 3px 0 0 #6b2d2d;
+}
+
+.copie-prose [data-bloc]:focus-visible {
+  outline: 2px solid #6b2d2d;
+  outline-offset: 2px;
+}
+
+/* Annonce pour le lecteur d'écran : hors écran, sans prise de place. */
+.copie-annonce {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/*
  * Copie (vue Lecture) au téléphone : rien ne doit élargir <main>.
  * Texte et liens coupent n'importe où (chaînes sans espace, longues URL).
  * Blocs de code, formules display et tableaux défilent dans leur cadre.
