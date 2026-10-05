@@ -160,7 +160,7 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
         texteStocke={texteStocke}
         actif={ref.actif}
         vue={vue}
-        variante={premierParam(sp.variante)}
+        corrige={premierParam(sp.corrige) ?? premierParam(sp.variante)}
         nbFils={nbFils}
         discussions={
           ongletDiscussions ? (
