@@ -611,8 +611,12 @@ td.catalogue__annee {
 
 .question-bloc__boutons {
   display: flex;
-  flex-shrink: 0;
   flex-wrap: wrap;
+  align-items: center;
+  /* La rangée reste dans la colonne (issue #166) : elle ne doit ni
+   * élargir la barre, ni faire apparaître un défilement horizontal. */
+  min-width: 0;
+  max-width: 100%;
   gap: 0.5rem;
 }
 
@@ -640,6 +644,19 @@ td.catalogue__annee {
 .question-bloc__action {
   min-height: 2.75rem;
   padding: 0.45rem 1rem;
+}
+
+/* À 390 px, 1rem de padding horizontal fait dépasser le 3ᵉ bouton
+ * (« Demander à l’IA »). On resserre seulement la barre, pour que les
+ * trois libellés restent sur une ligne dans la colonne. */
+@media (max-width: 479px) {
+  .question-bloc__boutons {
+    gap: 0.375rem;
+  }
+
+  .question-bloc__boutons .question-bloc__action {
+    padding-inline: 0.65rem;
+  }
 }
 
 .question-bloc__form {
