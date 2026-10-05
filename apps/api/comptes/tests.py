@@ -219,6 +219,21 @@ class AuthApiTests(TestCase):
         self.assertEqual(r.status_code, 403)
 
     @override_settings(DEBUG=False)
+    def test_url_publique_avec_secret_front_acceptee(self):
+        """BFF qui hairpine encore via l'URL publique : le secret front ouvre la voie."""
+        self._inscrire()
+        secret = (settings.BELLECOPIE_FRONT_SECRET or "").strip()
+        self.assertTrue(secret)
+        r = self.client.post(
+            "/api/auth/jeton/",
+            {"email": "ada@example.com", "password": MOT_DE_PASSE},
+            format="json",
+            HTTP_X_FORWARDED_FOR="203.0.113.8",
+            HTTP_X_BELLECOPIE_FRONT=secret,
+        )
+        self.assertEqual(r.status_code, 200)
+
+    @override_settings(DEBUG=False)
     def test_reseau_prive_accepte(self):
         self._inscrire()
         r = self._jeton()

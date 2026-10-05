@@ -49,15 +49,16 @@ La plupart sont posées automatiquement par le Blueprint. Deux sont manuelles :
 | `bellecopie-api` | `DJANGO_DEBUG` | `false` | render.yaml |
 | `bellecopie-api` | `PYTHON_VERSION` | `3.12.9` | render.yaml |
 | `bellecopie-api` et `bellecopie-front` | `BELLECOPIE_FRONT_SECRET` | *(identique, saisie au dashboard)* | `sync: false`, pas de `generateValue` |
-| `bellecopie-front` | `API_ORIGIN` | `https://bellecopie-api.onrender.com` | render.yaml |
+| `bellecopie-front` | `API_ORIGIN` | hostport privé de `bellecopie-api` (`host:port`, préfixé `http://` par le code) | render.yaml `fromService.hostport` |
 | `bellecopie-front` | `NODE_VERSION` | `22` | render.yaml |
 
 `BELLECOPIE_FRONT_SECRET` doit être **la même** sur les deux services avant de merger
 le garde-fou, sinon le catalogue en ligne s'éteint. Le Blueprint ne la génère pas :
 Render fabriquerait deux valeurs différentes.
 
-> Si Render attribue un suffixe au sous-domaine (nom déjà pris), reporter l'URL réelle
-> de `bellecopie-api` dans **les deux** : `DJANGO_ALLOWED_HOSTS` (API) et `API_ORIGIN` (front).
+> `DJANGO_ALLOWED_HOSTS` (API) = hôte **public** (`bellecopie-web.onrender.com`).
+> `API_ORIGIN` (front) = adresse **privée** (Connect → Internal / `fromService.hostport`),
+> jamais `https://…onrender.com` : sinon l'auth BFF reçoit `X-Forwarded-For` et échoue.
 
 ## 3. Premier déploiement
 

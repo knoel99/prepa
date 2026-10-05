@@ -56,7 +56,9 @@ class PorteeAuth(AnonRateThrottle):
 class VueInterne(APIView):
     """Hors DEBUG, l'URL publique (proxy Render, X-Forwarded-For) ne sert pas l'auth.
 
-    Le BFF joint le réseau privé, qui n'ajoute pas cet en-tête.
+    Le BFF joint le réseau privé (sans cet en-tête) ou présente
+    ``X-Bellecopie-Front`` (même secret que le catalogue) si un proxy
+    a posé X-Forwarded-For — ex. API_ORIGIN encore sur l'URL publique.
     """
 
     # JWTAuthentication fournit l'en-tête WWW-Authenticate : DRF laisse alors
@@ -67,9 +69,12 @@ class VueInterne(APIView):
 
     def initial(self, request, *args, **kwargs):
         if not settings.DEBUG and request.META.get("HTTP_X_FORWARDED_FOR"):
-            raise PermissionDenied(
-                "L'authentification se fait via le site, pas sur l'URL publique de l'API."
-            )
+            from catalog.middleware import entete_accepte
+
+            if not entete_accepte(request):
+                raise PermissionDenied(
+                    "L'authentification se fait via le site, pas sur l'URL publique de l'API."
+                )
         super().initial(request, *args, **kwargs)
 
 
