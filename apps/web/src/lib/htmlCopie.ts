@@ -19,14 +19,14 @@ export function ancre(texte: string): string {
 }
 
 const CLASSES: Record<string, string> = {
-  h2: "scroll-mt-24 mt-10 border-t border-plume/10 pt-6 font-display text-xl font-semibold text-plume",
-  h3: "mt-5 font-display text-lg font-medium text-plume",
-  p: "my-3.5 leading-[1.75]",
-  ul: "my-3.5 list-disc pl-6",
-  ol: "my-3.5 list-decimal pl-6",
+  h2: "scroll-mt-24 mt-12 border-t border-plume/10 pt-8 font-display text-xl font-semibold text-plume",
+  h3: "mt-7 font-display text-lg font-medium text-plume",
+  p: "my-5 leading-[1.9]",
+  ul: "my-5 list-disc pl-6",
+  ol: "my-5 list-decimal pl-6",
   strong: "font-semibold",
-  blockquote: "my-4 border-l-2 border-sanguine pl-4 italic text-plume/70",
-  hr: "my-8 border-plume/10",
+  blockquote: "my-6 border-l-2 border-sanguine pl-4 italic text-plume/70",
+  hr: "my-10 border-plume/10",
 };
 
 /**

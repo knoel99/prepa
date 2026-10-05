@@ -156,6 +156,7 @@ a {
   max-width: 100%;
   word-break: break-word;
   overflow-wrap: anywhere;
+  line-height: 1.75;
 }
 
 .copie-prose .katex {
@@ -172,6 +173,7 @@ a {
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
+  margin-block: 1.5rem;
 }
 
 .copie-prose table {
