@@ -214,3 +214,18 @@ function normaliserTexte(texte: string): string {
   });
   return t.replace(/\u0000(\d+)\u0000/g, (_, n: string) => codes[Number(n)]);
 }
+
+const ACCENTS = "vec|hat|widehat|bar|overline|tilde|widetilde|dot|ddot|check|acute|grave|breve|mathring|overrightarrow";
+const SYMBOLES =
+  "alpha|beta|gamma|delta|epsilon|varepsilon|zeta|eta|theta|vartheta|iota|kappa|lambda|mu|nu|xi|pi|varpi|rho|varrho|sigma|varsigma|tau|upsilon|phi|varphi|chi|psi|omega|Gamma|Delta|Theta|Lambda|Xi|Pi|Sigma|Upsilon|Phi|Psi|Omega|ell|imath|jmath|nabla|partial|hbar|hslash";
+/** Ce qui suit un accent et ne peut pas être son argument. */
+const SANS_ARGUMENT = String.raw`(?=\s*(?:$|[_^}\])=,.;:+\-*/<>|&!']|\\(?:[,;:! ]|right|left|[Bb]igg?[lr]?|wedge|vee|cdot|times|[lr]angle|[lr]?[vV]ert|q?quad|[lcd]?dots|to|[rR]ightarrow|[lL]eftarrow|[lg]eq?|neq?|approx|simeq|sim|equiv|propto|in|perp|parallel|pm|mp|ast|star|circ)(?![A-Za-z])))`;
+/** `E\vec`, `u\hat_{r}`, `\nu\tilde` : accent écrit après sa lettre (conversion PDF). */
+const ACCENT_APRES = new RegExp(
+  String.raw`(\\(?:${SYMBOLES})(?![A-Za-z])|(?<!\\[A-Za-z]*)[A-Za-z])\s*\\(${ACCENTS})(?![A-Za-z])${SANS_ARGUMENT}`,
+  "g",
+);
+const ACCENT_SEUL = new RegExp(String.raw`\\(${ACCENTS})(?![A-Za-z])${SANS_ARGUMENT}`, "g");
+const INDICE_VIDE = /([_^])(?=\s*(?:$|[}\]),=&_^]))/g;
+const LEFT_RIGHT = /\\(?:left|right)(?![A-Za-z])\s*\.?/g;
+const SUSPECT = new RegExp(String.raw`\\(?:${ACCENTS}|left|right)(?![A-Za-z])|[_^]\s*(?:$|[}\]),=&_^])`);
