@@ -9,7 +9,10 @@ import type {
   Paginated,
 } from "./types";
 import { origineApi } from "./origine";
+import { fetchAvecReprise } from "./reprise";
 import { poserSecretFront } from "./secretFront";
+
+const DELAI_API_MS = 20_000;
 
 function entetesCatalogue(): Headers {
   const entetes = new Headers();
@@ -61,10 +64,10 @@ function qs(params: Record<string, string | number | undefined>): string {
 export async function listerEpreuves(
   filtres: Record<string, string | number | undefined> = {},
 ): Promise<Paginated<EpreuveList>> {
-  const r = await fetch(`${baseUrl()}/catalog/epreuves/${qs(filtres)}`, {
+  const r = await fetchAvecReprise(`${baseUrl()}/catalog/epreuves/${qs(filtres)}`, {
     headers: entetesCatalogue(),
     next: { revalidate: 60 },
-  });
+  }, { delaiMs: DELAI_API_MS });
   return parseJson(r);
 }
 
@@ -101,19 +104,23 @@ export async function listerCatalogueComplet(): Promise<{
 export async function lireValidations(
   slug: string,
 ): Promise<{ copie_id: number; validee_le: string }[]> {
-  const r = await fetch(`${baseUrl()}/catalog/epreuves/${encodeURIComponent(slug)}/validations/`, {
-    headers: entetesCatalogue(),
-    cache: "no-store",
-  });
+  const r = await fetchAvecReprise(
+    `${baseUrl()}/catalog/epreuves/${encodeURIComponent(slug)}/validations/`,
+    {
+      headers: entetesCatalogue(),
+      cache: "no-store",
+    },
+    { delaiMs: DELAI_API_MS },
+  );
   const corps = await parseJson<{ copies: { copie_id: number; validee_le: string }[] }>(r);
   return corps.copies;
 }
 
 export const detailEpreuve = cache(async (slug: string): Promise<EpreuveDetail> => {
-  const r = await fetch(`${baseUrl()}/catalog/epreuves/${slug}/`, {
+  const r = await fetchAvecReprise(`${baseUrl()}/catalog/epreuves/${slug}/`, {
     headers: entetesCatalogue(),
     next: { revalidate: 60 },
-  });
+  }, { delaiMs: DELAI_API_MS });
   return parseJson(r);
 });
 
@@ -124,10 +131,10 @@ export const detailEpreuve = cache(async (slug: string): Promise<EpreuveDetail> 
 const DISCUSSIONS = "catalog/discussions";
 
 async function lireDiscussions<T>(chemin: string): Promise<T> {
-  const r = await fetch(`${baseUrl()}/${DISCUSSIONS}/${chemin}`, {
+  const r = await fetchAvecReprise(`${baseUrl()}/${DISCUSSIONS}/${chemin}`, {
     headers: entetesCatalogue(),
     cache: "no-store",
-  });
+  }, { delaiMs: DELAI_API_MS });
   return parseJson(r);
 }
 

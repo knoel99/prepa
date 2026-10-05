@@ -5,6 +5,7 @@ import { cookies } from "next/headers";
 
 import { NOM_COOKIE } from "./cookie";
 import { entetesInternes, origineApi } from "./origine";
+import { effacerSessionApresRafraichissement, fetchAvecReprise } from "./reprise";
 
 const DUREE_SECONDES = 60 * 60 * 24;
 
@@ -146,14 +147,19 @@ export async function lireSessionPublique(): Promise<SessionPublique | null> {
 }
 
 async function rafraichir(session: SessionScellee): Promise<string | null> {
-  const reponse = await fetch(`${origineApi()}/api/auth/jeton/rafraichir/`, {
-    method: "POST",
-    headers: entetesInternes({ "Content-Type": "application/json" }),
-    body: JSON.stringify({ refresh: session.refresh }),
-    cache: "no-store",
-  });
+  let reponse: Response;
+  try {
+    reponse = await fetchAvecReprise(`${origineApi()}/api/auth/jeton/rafraichir/`, {
+      method: "POST",
+      headers: entetesInternes({ "Content-Type": "application/json" }),
+      body: JSON.stringify({ refresh: session.refresh }),
+      cache: "no-store",
+    }, { delaiMs: 20_000 });
+  } catch {
+    return null;
+  }
   if (!reponse.ok) {
-    await effacerCookie();
+    if (effacerSessionApresRafraichissement(reponse.status)) await effacerCookie();
     return null;
   }
   const corps = (await reponse.json()) as { access?: string; refresh?: string };

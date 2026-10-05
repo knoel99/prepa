@@ -38,8 +38,13 @@ services:
         - render.yaml
     # BELLECOPIE_DB_RUNTIME seulement au démarrage : migrate (build) garde le
     # propriétaire. Si DATABASE_URL_RUNTIME est vide, gunicorn reste sur DATABASE_URL.
-    startCommand: "cd apps/api && BELLECOPIE_DB_RUNTIME=1 gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 3 --timeout 60"
+    # keep-alive 5 : le défaut gunicorn (2 s) ferme la socket avant le proxy,
+    # qui la réutilise et répond 502. /dev/shm : le heartbeat ne dépend pas
+    # du disque, saturé au déploiement. graceful-timeout reste sous
+    # maxShutdownDelaySeconds pour sortir avant le SIGKILL.
+    startCommand: "cd apps/api && BELLECOPIE_DB_RUNTIME=1 gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 3 --timeout 60 --graceful-timeout 25 --keep-alive 5 --worker-tmp-dir /dev/shm"
     healthCheckPath: /healthz
+    maxShutdownDelaySeconds: 45
     envVars:
       - key: DJANGO_DEBUG
         value: "false"
@@ -68,8 +73,16 @@ services:
     # --include=dev : garantit typescript/tailwind/eslint-config-next (devDependencies requises
     # par `next build`) même si Render pose NODE_ENV=production au build.
     buildCommand: "npm ci --include=dev && npm run build"
-    startCommand: "npm run start -- -p $PORT"
-    healthCheckPath: /
+    # keepAliveTimeout 65 s : Node ferme sinon au bout de 5 s (en-tête
+    # Keep-Alive: timeout=5). Le proxy Render réutilise la socket et répond 502.
+    # Node 22 mesure headersTimeout à partir du premier octet, pas de l'idle.
+    startCommand: "npm run start -- -H 0.0.0.0 -p $PORT --keepAliveTimeout 65000"
+    # Pas « / » : cette page SSR interroge tout le catalogue. La sonde Render
+    # exige une réponse en 5 s ; au déploiement elle dépasse ce délai, Render
+    # retire le front du routage et le navigateur voit un 502, alors que
+    # /healthz de l'API est déjà 200. La sonde du front ne dépend pas de l'API.
+    healthCheckPath: /healthz
+    maxShutdownDelaySeconds: 45
     # Déjà en place sur le service. www.labellecopie.fr redirige vers l'apex.
     domains:
       - labellecopie.fr

@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 
 import { entetesInternes, origineApi } from "@/lib/origine";
+import { MESSAGE_INDISPONIBLE, fetchAvecReprise, messageConnexion } from "@/lib/reprise";
 import { effacerCookie, jetonAcces, poserSession, revoquerRefresh } from "@/lib/session";
 
 export type EtatFormulaire = { erreur?: string; info?: string };
@@ -25,14 +26,22 @@ async function messageErreur(reponse: Response, repli: string): Promise<string> 
 }
 
 async function obtenirJeton(email: string, password: string): Promise<EtatFormulaire | undefined> {
-  const reponse = await fetch(`${origineApi()}/api/auth/jeton/`, {
-    method: "POST",
-    headers: entetesInternes({ "Content-Type": "application/json" }),
-    body: JSON.stringify({ email, password }),
-    cache: "no-store",
-  });
+  let reponse: Response;
+  try {
+    reponse = await fetchAvecReprise(`${origineApi()}/api/auth/jeton/`, {
+      method: "POST",
+      headers: entetesInternes({ "Content-Type": "application/json" }),
+      body: JSON.stringify({ email, password }),
+      cache: "no-store",
+    }, { delaiMs: 20_000 });
+  } catch {
+    return { erreur: MESSAGE_INDISPONIBLE };
+  }
   if (!reponse.ok) {
-    return { erreur: "Identifiants invalides." };
+    // 401 seulement : un 502 de bascule n'est pas un mot de passe faux.
+    const immediat = messageConnexion(reponse.status);
+    if (immediat) return { erreur: immediat };
+    return { erreur: await messageErreur(reponse, "Connexion impossible.") };
   }
   const corps = (await reponse.json()) as { access?: string; refresh?: string };
   if (!corps.access || !corps.refresh) return { erreur: "Réponse d'authentification incomplète." };
