@@ -32,6 +32,17 @@ describe("ancienne adresse d'une épreuve commune", () => {
       hrefAliasEpreuve(ANCIEN, SIMPLE, { doc: "discussions", thread: "abc" }),
       `/epreuves/${SIMPLE}?doc=discussions`,
     );
+    assert.equal(
+      hrefAliasEpreuve(ANCIEN, SIMPLE, {
+        doc: "discussions",
+        ancre_question: "exercice-i-requêtes-sql",
+      }),
+      `/epreuves/${SIMPLE}?doc=discussions&ancre_question=exercice-i-requ%C3%AAtes-sql`,
+    );
+    assert.equal(
+      hrefAliasEpreuve(ANCIEN, SIMPLE, { doc: "discussions", ancre_question: "Pas un slug" }),
+      `/epreuves/${SIMPLE}?doc=discussions`,
+    );
   });
 
   it("ne réécrit pas une adresse déjà simple", () => {

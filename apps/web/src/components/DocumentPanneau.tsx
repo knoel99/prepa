@@ -12,10 +12,13 @@ export function DocumentPanneau({
   contenu,
   baseHref,
   vue,
+  slug,
 }: {
   contenu: string;
   baseHref: string;
   vue: VueDocument;
+  /** Présent sur une copie : les titres portent un lien « Commenter ». */
+  slug?: string;
 }) {
   const lien = (v: VueDocument, label: string) => (
     <Link
@@ -39,7 +42,7 @@ export function DocumentPanneau({
 
       <div className="feuille">
         {vue === "lecture" ? (
-          <CopieViewer contenu={contenu} />
+          <CopieViewer contenu={contenu} slug={slug} />
         ) : (
           <pre className="overflow-x-auto text-[0.9rem] leading-relaxed whitespace-pre-wrap">
             {contenu}
