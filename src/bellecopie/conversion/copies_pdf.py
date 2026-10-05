@@ -1104,6 +1104,7 @@ def _limite_operateur(
 
 
 _ACCENTS_LARGES = ("hatwide", "tildewide")
+_ACCENTS_POINTS = frozenset({"dotaccent", "dieresis", "macron"})
 
 
 def _sous_accent(a: Atome, atomes: list[Atome], utilises: set[int]) -> list[int]:
@@ -1126,6 +1127,12 @@ def _sous_accent(a: Atome, atomes: list[Atome], utilises: set[int]) -> list[int]
             continue
         if a.nom == "vector":
             if abs(b.base - a.base) > 1.8 or b.size < a.size * 0.65:
+                continue
+        elif a.nom in _ACCENTS_POINTS and abs(b.base - a.base) <= 0.15 * a.size:
+            # \dot, \ddot, \bar en mode maths : TeX laisse souvent l'accent sur la
+            # ligne de base de la lettre (lettre sans hampe). Sans ce cas, le point
+            # restait seul après sa lettre (« r\dot \vec{u}_{r} », refusé par KaTeX).
+            if b.size < 0.8 * a.size:
                 continue
         elif not (0.3 < b.base - a.base < 0.75 * max(a.size, 8)):
             continue

@@ -181,3 +181,17 @@ def test_accent_large_coiffe_la_lettre_au_dessus_de_sa_base():
     textes = sorted(a.texte for a in sortie)
     assert r"\widehat{e}" in textes
     assert "g" in textes and "i" in textes and "z" in textes
+
+
+def test_point_sur_la_ligne_de_base_de_sa_lettre():
+    """``\\dot{r}`` : l'accent partage la ligne de base de ``r`` (lettre sans hampe).
+
+    Avant, le point restait seul après sa lettre : ``r\\dot \\vec{e}_{r}``.
+    """
+    from bellecopie.conversion.copies_pdf import _accents
+
+    r = Atome(100.0, 92.0, 104.6, 101.0, 100.0, 10.9, "r", "maths", "r")
+    point = Atome(101.0, 91.0, 104.0, 101.0, 100.0, 10.9, r"\dot", "maths", "dotaccent")
+    voisin = Atome(106.0, 92.0, 111.0, 101.0, 100.0, 10.9, "e", "maths", "e")
+    textes = sorted(a.texte for a in _accents([r, point, voisin]))
+    assert textes == [r"\dot{r}", "e"]
