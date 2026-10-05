@@ -1169,10 +1169,16 @@ def _est_delim(a: Atome) -> bool:
     fusionnaient deux lignes de corps (~13,5 pt) → texte entrelacé lettre à lettre.
     Seules les extensions CMEX (braceex, …) justifient ce seuil.
     """
-    return any(
-        a.nom.startswith(p)
-        for p in ("braceex", "bracehtip", "bracemid", "parenex", "bracketex", "braceleftmid", "bracerightmid")
+    prefixes = (
+        "braceex",
+        "bracehtip",
+        "bracemid",
+        "parenex",
+        "bracketex",
+        "braceleftmid",
+        "bracerightmid",
     )
+    return any(a.nom.startswith(p) for p in prefixes)
 
 
 def _lignes(atomes: list[Atome]) -> list[list[Atome]]:
