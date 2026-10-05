@@ -8,7 +8,11 @@ un rendu Pandoc (gabarit ``pandoc/corrige.latex``) :
   ``**Question Q1**`` devient ``### Question Q1`` : le ``Q`` déjà écrit devant
   le numéro est conservé, aucun numéro n'est inventé.
   ``**Question 6** (*)`` (espaces optionnels, astérisque échappé ou non)
-  devient ``### Question 6 (*)`` : le marqueur sort du gras, rien n'est ajouté ;
+  devient ``### Question 6 (*)`` : le marqueur sort du gras, rien n'est ajouté.
+  ``**Question I.1**``, ``**Question A1.1**``, ``**Q8 — libellé**``,
+  ``**Questions 8 et 9**`` et ``**Question 12 — libellé**`` suivent la même
+  règle : le libellé déjà écrit est recopié. Une phrase qui continue après
+  le gras n'entre pas dans le titre ;
 - le dernier résultat porteur d'un ``=`` avant le carré de fin de rédaction,
   dans ``\\boxed{}`` (à défaut de carré, la dernière égalité du bloc) ;
 - le ``d`` de dérivation ou d'intégration en ``\\mathrm{d}`` (ISO 80000-2 :
@@ -53,15 +57,23 @@ _NUM = r"\d+(?:\.\d+)*(?:[a-zA-Z]|\.[a-zA-Z])?"
 # « Question Q1 » : le Q fait partie de l'identifiant. « ### Q1 » : le Q est le
 # marqueur abrégé, il ne reste pas dans l'identifiant.
 _ID = rf"(?:[Qq][ \t]*)?{_NUM}"
-_LIGNE_TITRE = re.compile(
-    rf"^(?P<hashes>#{{2,4}})[ \t]+(?:Question[ \t]+|Q[ \t]*)(?P<id>{_ID})(?P<reste>[^\n]*)$"
+# I, II, III… jusqu'à XIII. Le « ? » de tête interdit le mot vide.
+_ROMAIN = r"(?=[IVX])(?:X{0,3})(?:IX|IV|V?I{0,3})"
+_SOUS_QUESTION = (
+    rf"(?:[ \t]*\.?[ \t]*\([ \t]*[a-zA-Z][ \t]*\)|[ \t]*[.\-][ \t]*[a-zA-Z]\)?)"
 )
 # « **Question 6** (*) » : le marqueur est hors du gras. Espaces optionnels,
 # astérisque échappé (\*) ou non. Il est recopié, pas réécrit.
-_MARQUEUR_ETOILE = r"[ \t]*\([ \t]*\\?\*[ \t]*\)"
-_LIGNE_GRAS = re.compile(
-    rf"^[ \t]*\*\*(?:Question[ \t]+|Q[ \t]*)(?P<id>{_ID})\.?\*\*"
-    rf"(?P<etoile>{_MARQUEUR_ETOILE})?[ \t]*$"
+_MARQUEUR_ETOILE = re.compile(r"^\([ \t]*\\?\*[ \t]*\)$")
+_LIGNE_TITRE = re.compile(
+    rf"^(?P<hashes>#{{2,4}})[ \t]+(?P<corps>[^\n]+)$"
+)
+_LIGNE_GRAS_BRUTE = re.compile(
+    r"^(?P<indent>[ \t]*)\*\*(?P<body>.*?)\*\*(?P<apres>[^\n]*)$"
+)
+_LIGNE_ROMAINE_NUE = re.compile(rf"^Question[ \t]+(?P<id>{_ROMAIN}[ \t]*\.?[ \t]*{_NUM})[ \t]*$")
+_PLAGE = re.compile(
+    r"^Questions[ \t]+(?P<plage>\d+(?:[ \t]*,[ \t]*\d+)*[ \t]+et[ \t]+\d+)[ \t]*$"
 )
 _GREC = (
     "alpha|beta|gamma|delta|epsilon|varepsilon|zeta|eta|theta|vartheta|"
@@ -435,20 +447,128 @@ def _titres_questions(markdown: str) -> tuple[str, list[str]]:
     return "\n".join(lignes), ids
 
 
+def _couper_id(reste: str, *, q_abrege: bool) -> tuple[str, str] | None:
+    """Identifiant recopié, puis le libellé qui suit. ``None`` si ça n'en est pas un."""
+    if not q_abrege:
+        romain = re.match(rf"{_ROMAIN}[ \t]*\.?[ \t]*{_NUM}", reste)
+        if romain and re.match(_ROMAIN + r"$", romain.group(0).split(".")[0].strip()):
+            return romain.group(0), reste[romain.end() :]
+        lettre = re.match(rf"[A-HJ-Z][ \t]*{_NUM}", reste)
+        if lettre:
+            return lettre.group(0), reste[lettre.end() :]
+        numerique = re.match(rf"(?:[Qq][ \t]*)?{_NUM}(?:{_SOUS_QUESTION})?", reste)
+        if numerique:
+            return numerique.group(0), reste[numerique.end() :]
+        return None
+    numerique = re.match(rf"{_NUM}(?:{_SOUS_QUESTION})?", reste)
+    if numerique and numerique.group(0):
+        return numerique.group(0), reste[numerique.end() :]
+    return None
+
+
+def _suffixe_de_titre(reste: str, *, phrase_apres: bool) -> str | None:
+    """Libellé à recopier, ou ``None`` si c'est une phrase à ne pas absorber."""
+    if reste.strip() in ("", "."):
+        return ""
+    if re.match(r"^[ \t]*[—–][ \t]*\S", reste) or re.match(r"^[ \t]+-[ \t]+\S", reste):
+        return reste.rstrip()
+    if re.fullmatch(r"[ \t]*\([^)\n]{1,80}\)[ \t]*", reste):
+        return " " + reste.strip()
+    if re.fullmatch(r"[ \t]+Stratégie\.?[ \t]*", reste):
+        return " " + reste.strip()
+    if phrase_apres:
+        return None
+    libelle = reste.strip()
+    if ". " in libelle[2:] or ":" in libelle or len(libelle) > 120:
+        return None
+    return reste.rstrip()
+
+
+def _classe_apres(apres: str) -> tuple[str, str]:
+    brut = apres.strip()
+    if not brut:
+        return "vide", ""
+    if _MARQUEUR_ETOILE.fullmatch(brut):
+        return "etoile", brut
+    if brut == ".":
+        return "point", ""
+    if re.fullmatch(r"\([^()\n]{1,80}\)", brut) and "." not in brut and ":" not in brut:
+        return "paren", brut
+    if re.fullmatch(r"(?:\$[^$\n]+\$|[ \t])+", brut):
+        return "math", brut
+    return "phrase", brut
+
+
+def _rendre_titre(mot: str, identifiant: str, suffixe: str, extras: list[str]) -> str:
+    base = f"### {mot} {identifiant}{suffixe}".rstrip()
+    suite = [extra.strip() for extra in extras if extra.strip()]
+    return " ".join([base, *suite])
+
+
+def _analyser_corps(corps: str, *, phrase_apres: bool) -> tuple[str, str, str] | None:
+    """``(mot, identifiant, suffixe)`` ou ``None``. Le mot est Question ou Questions."""
+    plage = _PLAGE.match(corps.strip())
+    if plage and not phrase_apres:
+        return "Questions", plage.group("plage"), ""
+    mot = re.match(r"(?P<mot>Questions|Question|question|Q)(?P<suite>.*)$", corps.strip())
+    if not mot:
+        return None
+    suite = mot.group("suite")
+    abrege = mot.group("mot") == "Q"
+    if abrege:
+        if not suite or suite[0].isspace() and not suite.lstrip()[:1].isdigit():
+            return None
+        if suite[0].isspace():
+            suite = suite.lstrip()
+    elif not suite.startswith((" ", "\t")):
+        return None
+    else:
+        suite = suite.lstrip()
+    coupe = _couper_id(suite, q_abrege=abrege)
+    if not coupe:
+        return None
+    identifiant, reste = coupe
+    suffixe = _suffixe_de_titre(reste, phrase_apres=phrase_apres)
+    if suffixe is None:
+        return None
+    return "Question", identifiant, suffixe
+
+
 def _ligne_question(ligne: str) -> tuple[str, str | None]:
-    gras = _LIGNE_GRAS.match(ligne)
-    if gras:
-        etoile = (gras.group("etoile") or "").strip()
-        suffixe = f" {etoile}" if etoile else ""
-        return f"### Question {gras.group('id')}{suffixe}", gras.group("id")
+    nue = _LIGNE_ROMAINE_NUE.match(ligne.strip())
+    if nue and not ligne.lstrip().startswith("#"):
+        return f"### Question {nue.group('id')}", nue.group("id")
+    gras = _LIGNE_GRAS_BRUTE.match(ligne)
+    if gras and gras.group("indent") == ligne[: len(gras.group("indent"))]:
+        genre, charge = _classe_apres(gras.group("apres"))
+        phrase = genre == "phrase"
+        analyse = _analyser_corps(gras.group("body"), phrase_apres=phrase)
+        # Un numéro seul suivi d'une phrase est un renvoi, pas un titre.
+        if analyse and phrase and analyse[2] == "":
+            analyse = None
+        if analyse:
+            mot, identifiant, suffixe = analyse
+            extras: list[str] = []
+            suite = ""
+            if genre in {"etoile", "paren", "math"}:
+                extras.append(charge)
+            elif phrase:
+                suite = charge
+            titre = _rendre_titre(mot, identifiant, suffixe, extras)
+            if suite:
+                return f"{titre}\n\n{suite}", identifiant
+            return titre, identifiant
     titre = _LIGNE_TITRE.match(ligne)
     if not titre:
         return ligne, None
-    reste = titre.group("reste").strip()
-    if reste == ".":
-        reste = ""
-    suffixe = f" {reste}" if reste else ""
-    return f"### Question {titre.group('id')}{suffixe}", titre.group("id")
+    corps = titre.group("corps").lstrip()
+    if not re.match(r"(?:Questions|Question|question|Q)(?:[ \t]|\d)", corps):
+        return ligne, None
+    analyse = _analyser_corps(corps, phrase_apres=False)
+    if not analyse:
+        return ligne, None
+    mot, identifiant, suffixe = analyse
+    return _rendre_titre(mot, identifiant, suffixe, []), identifiant
 
 
 def _ordre_ok(ids: list[str]) -> bool:

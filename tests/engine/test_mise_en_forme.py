@@ -108,6 +108,71 @@ def test_question_etoile_ne_mange_pas_la_suite():
     assert "**Question 6** (\\*) suite du libellé" in resultat.markdown
 
 
+def test_question_romaine_et_partie():
+    md = (
+        "# Titre\n\n**Question I.1**\n\n"
+        "On rédige une justification assez longue pour la partie romaine.\n\n"
+        "**Question II.3**\n\n"
+        "On rédige encore une justification assez longue pour la suivante.\n\n"
+        "Question III.7\n\n"
+        "On rédige une troisième justification assez longue, hors gras.\n\n"
+        "**Question A1.1**\n\n"
+        "On rédige une quatrième justification assez longue pour la partie A.\n"
+    )
+    resultat = appliquer(md)
+    assert resultat.rapport.questions == ["I.1", "II.3", "III.7", "A1.1"]
+    assert "### Question I.1" in resultat.markdown
+    assert "### Question II.3" in resultat.markdown
+    assert "### Question III.7" in resultat.markdown
+    assert "### Question A1.1" in resultat.markdown
+    assert "**Question" not in resultat.markdown
+    deuxieme = appliquer(resultat.markdown)
+    assert deuxieme.markdown == resultat.markdown
+
+
+def test_question_tiret_plage_et_phrase_hors_titre():
+    md = (
+        "# Titre\n\n**Questions 8 et 9**\n\n"
+        "On rédige une justification assez longue pour la plage.\n\n"
+        "**Question 12 — question rédactionnelle**\n\n"
+        "On rédige encore une justification assez longue pour le tiret.\n\n"
+        "**Q8 — mouvement global des pièces.** Chaque branche traite une extrémité.\n\n"
+        "On rédige une troisième justification assez longue après le mouvement.\n\n"
+        "**Q1** : un état initial, puis une phrase de contenu qui n'est pas un titre.\n\n"
+        "On rédige une quatrième justification assez longue pour le renvoi.\n\n"
+        "**Q Q Q**\n\n"
+        "On rédige une cinquième justification assez longue pour le faux titre.\n"
+    )
+    resultat = appliquer(md)
+    assert "### Questions 8 et 9" in resultat.markdown
+    assert "### Question 12 — question rédactionnelle" in resultat.markdown
+    assert "### Question 8 — mouvement global des pièces." in resultat.markdown
+    assert "Chaque branche traite une extrémité." in resultat.markdown
+    assert "### Question 8 — mouvement global des pièces. Chaque branche" not in resultat.markdown
+    assert "**Q1** : un état initial" in resultat.markdown
+    assert "**Q Q Q**" in resultat.markdown
+    deuxieme = appliquer(resultat.markdown)
+    assert deuxieme.markdown == resultat.markdown
+
+
+def test_question_libelle_point_et_sous_numero():
+    md = (
+        "# Titre\n\n**Q1. Nombre d'électrons de valence**\n\n"
+        "On rédige une justification assez longue pour ce libellé.\n\n"
+        "**Question 1.(a)**\n\n"
+        "On rédige encore une justification assez longue pour la sous-question.\n\n"
+        "**Question 1 Stratégie.** Question de culture scientifique récente.\n"
+    )
+    resultat = appliquer(md)
+    assert "### Question 1. Nombre d'électrons de valence" in resultat.markdown
+    assert "### Question 1.(a)" in resultat.markdown
+    assert "### Question 1 Stratégie." in resultat.markdown
+    assert "Question de culture scientifique récente." in resultat.markdown
+    assert "### Question 1 Stratégie. Question de culture" not in resultat.markdown
+    assert "**Question" not in resultat.markdown
+    assert "**Q1." not in resultat.markdown
+
+
 def test_titres_h1_recolles():
     md = (
         "# Physique et Sciences de\n# l'Ingénieur\n\n## Partie\n\n"
