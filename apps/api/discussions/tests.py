@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from unittest import mock
 
-from catalog.models import ExamContext
+from catalog.models import ExamContext, GeneratedCopy
 from comptes.postgres import SCHEMA_CATALOGUE, schema_pour_table
 from django.conf import settings
 from django.contrib.auth import get_user_model
@@ -19,10 +19,18 @@ from rest_framework_simplejwt.tokens import AccessToken
 from discussions.models import (
     CONTENU_MAX,
     CORPS_MAX,
+    DEMANDE_MAX,
+    REDACTEUR_IA,
+    REDACTEUR_PERSONNE,
+    ROLE_IA,
+    ROLE_PERSONNE,
     DiscussionMessage,
     DiscussionThread,
+    MessageRedactionIa,
     ModificationHumaine,
+    RedactionIa,
 )
+from discussions.redacteur import RedactionImpossible
 from discussions.views import EcritureDiscussion
 
 User = get_user_model()
@@ -585,10 +593,269 @@ class ModificationHumaineTests(_Base):
         self.assertFalse(ModificationHumaine.objects.exists())
 
 
+class RedactionIaTests(_Base):
+    """Issue #87 : chat écrit, ou texte rédigé par la personne. Pas un fil."""
+
+    CHEMIN = f"{BASE}/epreuves/{SLUG}/redactions-ia/"
+
+    def _ouvrir(self, retour="Symétrique.", **extra):
+        donnees = {"blocs": ["l12"], "demande": "Rédige cette étape.", "origine": "Ancien."}
+        donnees.update(extra)
+        with mock.patch("discussions.views.rediger", return_value=retour) as redacteur:
+            reponse = self.post(self.CHEMIN, donnees, self.ada)
+        return reponse, redacteur
+
+    def test_le_chat_repond_par_ecrit(self):
+        reponse, redacteur = self._ouvrir()
+        self.assertEqual(reponse.status_code, 201, reponse.content)
+        self.assertEqual(reponse["Cache-Control"], "no-store")
+        corps = reponse.json()
+        self.assertEqual(
+            set(corps),
+            {"id", "epreuve_slug", "blocs", "messages", "contenu", "auteur_id", "cree_a"},
+        )
+        self.assertNotIn("ancre_question", corps)
+        self.assertNotIn("redacteur", corps)
+        self.assertEqual(corps["epreuve_slug"], SLUG)
+        self.assertEqual(corps["blocs"], ["l12"])
+        self.assertEqual(corps["contenu"], "")
+        self.assertEqual(corps["auteur_id"], self.ada.pk)
+        self.assertEqual(
+            [(m["role"], m["corps"]) for m in corps["messages"]],
+            [(ROLE_PERSONNE, "Rédige cette étape."), (ROLE_IA, "Symétrique.")],
+        )
+        self.assertEqual(set(corps["messages"][0]), {"id", "role", "corps", "cree_a"})
+        redacteur.assert_called_once_with(demande="Rédige cette étape.", origine="Ancien.")
+        objet = RedactionIa.objects.get()
+        self.assertEqual(objet.blocs, "l12")
+        self.assertEqual(objet.redacteur, "")
+        self.assertEqual(objet.auteur, self.ada)
+        self.assertEqual(MessageRedactionIa.objects.count(), 2)
+        self.assertFalse(DiscussionThread.objects.exists())
+        self.assertFalse(DiscussionMessage.objects.exists())
+        self.assertFalse(ModificationHumaine.objects.exists())
+
+    def test_chaine_de_blocs_et_demande_nettoyee(self):
+        reponse, redacteur = self._ouvrir(
+            blocs="  l20 l12 l20  ",
+            demande="  Rends le passage symétrique.  ",
+            origine="  ancien  ",
+        )
+        self.assertEqual(reponse.status_code, 201, reponse.content)
+        self.assertEqual(reponse.json()["blocs"], ["l20", "l12"])
+        redacteur.assert_called_once_with(demande="Rends le passage symétrique.", origine="ancien")
+
+    def test_ne_touche_ni_au_fil_ni_au_markdown(self):
+        epreuve = ExamContext.objects.get(slug=SLUG)
+        copie = GeneratedCopy.objects.create(
+            epreuve=epreuve, provider="opus", model="demo", contenu="SOURCE-MARKDOWN"
+        )
+        fil = self.creer_fil()
+        self.post(
+            f"{BASE}/epreuves/{SLUG}/",
+            {
+                "titre": "Question",
+                "corps": "Pourquoi ?",
+                "ancre_question": "question-1",
+                "blocs": ["l12"],
+            },
+            self.ada,
+        )
+        avant = list(
+            DiscussionThread.objects.order_by("id").values_list("id", "blocs", "ancre_question")
+        )
+        messages = DiscussionMessage.objects.count()
+        reponse, _redacteur = self._ouvrir(
+            blocs=["l15", "l12"],
+            ancre_question="question-9",
+            redacteur="ia",
+            auteur_id=self.bob.pk,
+        )
+        self.assertEqual(reponse.status_code, 201, reponse.content)
+        self.assertEqual(RedactionIa.objects.get().auteur, self.ada)
+        self.assertEqual(RedactionIa.objects.get().redacteur, "")
+        self.assertEqual(
+            list(
+                DiscussionThread.objects.order_by("id").values_list("id", "blocs", "ancre_question")
+            ),
+            avant,
+        )
+        self.assertEqual(DiscussionMessage.objects.count(), messages)
+        self.assertEqual(DiscussionThread.objects.get(pk=fil["id"]).blocs, "")
+        self.assertEqual(DiscussionThread.objects.get(pk=fil["id"]).ancre_question, "")
+        copie.refresh_from_db()
+        self.assertEqual(copie.contenu, "SOURCE-MARKDOWN")
+
+    def test_tour_suivant_puis_soumission(self):
+        ouvert, _redacteur = self._ouvrir()
+        pk = ouvert.json()["id"]
+        with mock.patch("discussions.views.rediger", return_value="Encore plus court.") as suite:
+            suite_reponse = self.post(
+                f"{self.CHEMIN}{pk}/messages/",
+                {
+                    "demande": "  Plus court.  ",
+                    "origine": "Symétrique.",
+                    "blocs": ["l99"],
+                    "ancre_question": "question-2",
+                },
+                self.ada,
+            )
+        self.assertEqual(suite_reponse.status_code, 201, suite_reponse.content)
+        suite.assert_called_once_with(demande="Plus court.", origine="Symétrique.")
+        messages = suite_reponse.json()["messages"]
+        self.assertEqual(
+            [m["corps"] for m in messages],
+            ["Rédige cette étape.", "Symétrique.", "Plus court.", "Encore plus court."],
+        )
+        self.assertEqual(RedactionIa.objects.get().blocs, "l12")
+        self.assertFalse(DiscussionThread.objects.filter(ancre_question="question-2").exists())
+
+        depose = self.post(
+            f"{self.CHEMIN}{pk}/contenu/", {"contenu": "Encore plus court."}, self.ada
+        )
+        self.assertEqual(depose.status_code, 200, depose.content)
+        self.assertNotIn("redacteur", depose.json())
+        self.assertEqual(depose.json()["contenu"], "Encore plus court.")
+        self.assertEqual(RedactionIa.objects.get().redacteur, REDACTEUR_IA)
+
+        retouche = self.post(f"{self.CHEMIN}{pk}/contenu/", {"contenu": "Ma phrase."}, self.ada)
+        self.assertEqual(retouche.status_code, 200, retouche.content)
+        self.assertEqual(RedactionIa.objects.get().contenu, "Ma phrase.")
+        self.assertEqual(RedactionIa.objects.get().redacteur, REDACTEUR_PERSONNE)
+        self.assertEqual(RedactionIa.objects.count(), 1)
+
+    def test_la_personne_redige_sans_chat(self):
+        with mock.patch("discussions.views.rediger") as redacteur:
+            reponse = self.post(
+                self.CHEMIN, {"blocs": "l12 l15", "contenu": "  Mon texte.  "}, self.ada
+            )
+        self.assertEqual(reponse.status_code, 201, reponse.content)
+        redacteur.assert_not_called()
+        corps = reponse.json()
+        self.assertEqual(corps["messages"], [])
+        self.assertEqual(corps["contenu"], "Mon texte.")
+        self.assertEqual(corps["blocs"], ["l12", "l15"])
+        self.assertNotIn("redacteur", corps)
+        objet = RedactionIa.objects.get()
+        self.assertEqual(objet.redacteur, REDACTEUR_PERSONNE)
+        self.assertFalse(objet.messages.exists())
+        self.assertFalse(DiscussionThread.objects.exists())
+
+    def test_un_autre_compte_ne_voit_pas_le_chat(self):
+        ouvert, _redacteur = self._ouvrir()
+        pk = ouvert.json()["id"]
+        for chemin, donnees in (
+            (f"{self.CHEMIN}{pk}/messages/", {"demande": "x"}),
+            (f"{self.CHEMIN}{pk}/contenu/", {"contenu": "x"}),
+        ):
+            reponse = self.post(chemin, donnees, self.bob)
+            self.assertEqual(reponse.status_code, 404, chemin)
+        self.assertEqual(MessageRedactionIa.objects.count(), 2)
+        self.assertEqual(RedactionIa.objects.get().contenu, "")
+
+    def test_echec_du_redacteur_ne_cree_rien(self):
+        with mock.patch(
+            "discussions.views.rediger",
+            side_effect=RedactionImpossible("réseau"),
+        ):
+            reponse = self.post(self.CHEMIN, {"blocs": ["l12"], "demande": "Rédige."}, self.ada)
+        self.assertEqual(reponse.status_code, 400, reponse.content)
+        self.assertIn("n'a pas abouti", reponse.json()["demande"][0])
+        self.assertFalse(RedactionIa.objects.exists())
+
+        ouvert, _redacteur = self._ouvrir()
+        pk = ouvert.json()["id"]
+        with mock.patch("discussions.views.rediger", side_effect=RedactionImpossible("réseau")):
+            suite = self.post(f"{self.CHEMIN}{pk}/messages/", {"demande": "Encore."}, self.ada)
+        self.assertEqual(suite.status_code, 400, suite.content)
+        self.assertEqual(MessageRedactionIa.objects.count(), 2)
+
+    def test_reponse_vide_ou_trop_longue(self):
+        for retour in ("   ", "x" * (CONTENU_MAX + 1), 12):
+            with mock.patch("discussions.views.rediger", return_value=retour):
+                reponse = self.post(self.CHEMIN, {"blocs": ["l12"], "demande": "Rédige."}, self.ada)
+            self.assertEqual(reponse.status_code, 400, retour)
+        self.assertFalse(RedactionIa.objects.exists())
+
+    def test_ecriture_sans_compte_refusee(self):
+        reponse = self.post(self.CHEMIN, {"blocs": ["l12"], "demande": "x"})
+        self.assertEqual(reponse.status_code, 401)
+        self.assertFalse(RedactionIa.objects.exists())
+
+    def test_compte_inactif_refuse(self):
+        jeton = AccessToken.for_user(self.bob)
+        User.objects.filter(pk=self.bob.pk).update(is_active=False)
+        reponse = self.client.post(
+            self.CHEMIN,
+            {"blocs": ["l12"], "demande": "x"},
+            format="json",
+            HTTP_X_BELLECOPIE_FRONT=settings.BELLECOPIE_FRONT_SECRET,
+            HTTP_AUTHORIZATION=f"Bearer {jeton}",
+        )
+        self.assertEqual(reponse.status_code, 401)
+        self.assertFalse(RedactionIa.objects.exists())
+
+    def test_secret_du_front_exige(self):
+        reponse = self.post(self.CHEMIN, {"blocs": ["l12"], "demande": "x"}, self.ada, secret=False)
+        self.assertEqual(reponse.status_code, 403)
+        self.assertFalse(RedactionIa.objects.exists())
+
+    def test_epreuve_inconnue(self):
+        reponse = self.post(
+            f"{BASE}/epreuves/x-ens_mp_maths-a_1900/redactions-ia/",
+            {"blocs": ["l12"], "demande": "x"},
+            self.ada,
+        )
+        self.assertEqual(reponse.status_code, 404)
+        self.assertFalse(RedactionIa.objects.exists())
+
+    def test_pas_de_lecture_publique(self):
+        jeton = "ZYX-SECRET-REDACTION"
+        self._ouvrir(retour=jeton)
+        for chemin in (
+            self.CHEMIN,
+            f"{self.CHEMIN}{RedactionIa.objects.get().pk}/messages/",
+            f"{self.CHEMIN}{RedactionIa.objects.get().pk}/contenu/",
+        ):
+            lecture = self.get(chemin)
+            self.assertEqual(lecture.status_code, 405, chemin)
+            self.assertNotIn(jeton.encode(), lecture.content)
+            self.assertNotIn(b"redacteur", lecture.content)
+
+    def test_validation(self):
+        for donnees in (
+            {"blocs": ["l12"]},
+            {"blocs": ["l12"], "demande": "x", "contenu": "y"},
+            {"blocs": [], "demande": "x"},
+            {"blocs": "", "contenu": "x"},
+            {"demande": "x"},
+            {"blocs": ["l12"], "demande": "   "},
+            {"blocs": ["l12"], "contenu": "   "},
+            {"blocs": ["l0"], "demande": "x"},
+            {"blocs": ["l12", "pas-un-bloc"], "contenu": "x"},
+            {"blocs": ["l12"], "demande": "x" * (DEMANDE_MAX + 1)},
+            {"blocs": ["l12"], "contenu": "x" * (CONTENU_MAX + 1)},
+            {"blocs": ["l12"], "demande": "x", "origine": "y" * (CONTENU_MAX + 1)},
+            {"blocs": [f"l{i}" for i in range(1, 402)], "demande": "x"},
+        ):
+            with mock.patch("discussions.views.rediger", return_value="texte"):
+                reponse = self.post(self.CHEMIN, donnees, self.ada)
+            self.assertEqual(reponse.status_code, 400, donnees)
+        self.assertFalse(RedactionIa.objects.exists())
+
+
 class SchemaTests(TestCase):
     def test_tables_dans_le_schema_catalogue(self):
-        for modele in (DiscussionThread, DiscussionMessage, ModificationHumaine):
+        for modele in (
+            DiscussionThread,
+            DiscussionMessage,
+            ModificationHumaine,
+            RedactionIa,
+            MessageRedactionIa,
+        ):
             self.assertEqual(schema_pour_table(modele._meta.db_table), SCHEMA_CATALOGUE)
         self.assertEqual(DiscussionThread._meta.db_table, "discussion_thread")
         self.assertEqual(DiscussionMessage._meta.db_table, "discussion_message")
         self.assertEqual(ModificationHumaine._meta.db_table, "discussion_modification")
+        self.assertEqual(RedactionIa._meta.db_table, "discussion_redaction_ia")
+        self.assertEqual(MessageRedactionIa._meta.db_table, "discussion_redaction_message")

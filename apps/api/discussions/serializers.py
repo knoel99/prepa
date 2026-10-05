@@ -8,11 +8,14 @@ from .models import (
     ANCRE_MAX,
     CONTENU_MAX,
     CORPS_MAX,
+    DEMANDE_MAX,
     TITRE_MAX,
     BlocsInvalides,
     DiscussionMessage,
     DiscussionThread,
+    MessageRedactionIa,
     ModificationHumaine,
+    RedactionIa,
     ancre_question_valide,
     blocs_liste,
     normaliser_blocs,
@@ -152,11 +155,111 @@ class ModificationCreationSerializer(serializers.Serializer):
         return valeur
 
     def validate_contenu(self, valeur: str) -> str:
-        propre = (valeur or "").strip()
-        if not propre:
-            raise serializers.ValidationError("Le contenu est vide.")
-        if len(propre) > CONTENU_MAX:
-            raise serializers.ValidationError(
-                f"Contenu trop long ({CONTENU_MAX} caractères au plus)."
-            )
-        return propre
+        return _contenu(valeur)
+
+
+def _contenu(valeur: str) -> str:
+    propre = (valeur or "").strip()
+    if not propre:
+        raise serializers.ValidationError("Le contenu est vide.")
+    if len(propre) > CONTENU_MAX:
+        raise serializers.ValidationError(f"Contenu trop long ({CONTENU_MAX} caractères au plus).")
+    return propre
+
+
+def _demande(valeur: str) -> str:
+    propre = (valeur or "").strip()
+    if not propre:
+        raise serializers.ValidationError("La demande est vide.")
+    if len(propre) > DEMANDE_MAX:
+        raise serializers.ValidationError(
+            f"Demande trop longue ({DEMANDE_MAX} caractères au plus)."
+        )
+    return propre
+
+
+def _origine(valeur: str) -> str:
+    propre = (valeur or "").strip()
+    if len(propre) > CONTENU_MAX:
+        raise serializers.ValidationError(f"Contexte trop long ({CONTENU_MAX} caractères au plus).")
+    return propre
+
+
+def _blocs_non_vides(valeur: str) -> str:
+    if not valeur:
+        raise serializers.ValidationError("Sélectionnez au moins un bloc.")
+    return valeur
+
+
+class MessageRedactionSerializer(serializers.ModelSerializer):
+    """Un message du chat. `role` vaut `personne` ou `ia`. Pas de badge."""
+
+    class Meta:
+        model = MessageRedactionIa
+        fields = ["id", "role", "corps", "cree_a"]
+        read_only_fields = fields
+
+
+class RedactionIaSerializer(serializers.ModelSerializer):
+    """Le chat qui vient d'être écrit. `redacteur` n'est pas dans la réponse."""
+
+    auteur_id = serializers.IntegerField(read_only=True, allow_null=True)
+    blocs = BlocsField(read_only=True)
+    messages = MessageRedactionSerializer(many=True, read_only=True)
+
+    class Meta:
+        model = RedactionIa
+        fields = [
+            "id",
+            "epreuve_slug",
+            "blocs",
+            "messages",
+            "contenu",
+            "auteur_id",
+            "cree_a",
+        ]
+        read_only_fields = fields
+
+
+class _DemandeSerializer(serializers.Serializer):
+    demande = serializers.CharField(trim_whitespace=False, max_length=DEMANDE_MAX + 100)
+    origine = serializers.CharField(
+        required=False, allow_blank=True, trim_whitespace=False, max_length=CONTENU_MAX + 100
+    )
+
+    def validate_demande(self, valeur: str) -> str:
+        return _demande(valeur)
+
+    def validate_origine(self, valeur: str) -> str:
+        return _origine(valeur)
+
+
+class DemandeRedactionSerializer(_DemandeSerializer):
+    """Ouverture du chat : les blocs choisis et la première demande écrite."""
+
+    blocs = BlocsField()
+
+    def validate_blocs(self, valeur: str) -> str:
+        return _blocs_non_vides(valeur)
+
+
+class MessageRedactionCreationSerializer(_DemandeSerializer):
+    """Suite du chat. Les blocs restent ceux de l'ouverture."""
+
+
+class ContenuRedactionSerializer(serializers.Serializer):
+    """Texte du bloc soumis par la personne (le sien, ou celui proposé)."""
+
+    contenu = serializers.CharField(trim_whitespace=False, max_length=CONTENU_MAX + 100)
+
+    def validate_contenu(self, valeur: str) -> str:
+        return _contenu(valeur)
+
+
+class ContenuRedactionCreationSerializer(ContenuRedactionSerializer):
+    """La personne rédige dans le bloc, sans demander au chat."""
+
+    blocs = BlocsField()
+
+    def validate_blocs(self, valeur: str) -> str:
+        return _blocs_non_vides(valeur)

@@ -159,6 +159,11 @@ Ce que Render fournit (et qu'on utilise) :
      (issue #86). Mêmes ids de blocs, nouveau texte rédigé par la personne.
      Table `discussion_modification`. Elle ne remplit pas `blocs` ni
      `ancre_question` d'un fil, et ne réécrit pas le Markdown source.
+   - `RedactionIa(user, epreuve, blocs, messages, contenu)` — mode IA écrit
+     (issue #87). Chat sur les mêmes ids : la personne demande par écrit,
+     l'IA répond par un message, ou la personne dépose son texte.
+     Tables `discussion_redaction_ia` et `discussion_redaction_message`.
+     Pas de fil, pas de badge public, pas de réécriture du Markdown source.
 3. **Vérification académique** : à la confirmation d'email, si le domaine matche →
    `verifie=True`. Re-vérification si changement d'email. Badge « ✓ vérifié »
    uniquement sur cette base.

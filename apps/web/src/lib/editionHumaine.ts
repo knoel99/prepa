@@ -7,12 +7,9 @@
  * pas le HTML rendu. La soumission enregistre ce texte ; elle ne réécrit
  * pas la copie source.
  *
- * Note pour #87
- * ------------
- * Le point d'accroche reste la barre `QuestionBlocs` : une action de
- * plus à côté de « Poser une question » et « Modifier », mêmes ids,
- * rien dans l'URL. Ne pas écrire `DiscussionThread.blocs` ni
- * `ancre_question`. Ne pas réécrire le Markdown source.
+ * #87 est l'autre action de la même barre : un chat. Ce module reste
+ * le mode humain. Le chat n'écrit pas non plus `DiscussionThread.blocs`
+ * ni `ancre_question`, et ne réécrit pas le Markdown source.
  */
 
 import { normaliserBlocs } from "./questionBlocs.ts";

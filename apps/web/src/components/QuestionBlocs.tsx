@@ -4,9 +4,16 @@ import Link from "next/link";
 import { useActionState, useEffect, useId, useRef, useState, type RefObject } from "react";
 import { createPortal } from "react-dom";
 
-import { creerFil, soumettreModification, type EtatDiscussion } from "@/app/epreuves/[slug]/actionsDiscussions";
+import {
+  creerFil,
+  demanderRedaction,
+  soumettreModification,
+  soumettreRedaction,
+  type EtatDiscussion,
+} from "@/app/epreuves/[slug]/actionsDiscussions";
 import { contenuDesBlocs, type LignesBloc } from "@/lib/editionHumaine";
 import { ancreDeLaSelection, libelleBlocs, type RepereBloc } from "@/lib/questionBlocs";
+import { type EtatRedaction } from "@/lib/redactionIa";
 import { EVENEMENT_SELECTION_BLOCS, blocsSelectionnes, type DetailSelectionBlocs } from "@/lib/selectionBlocs";
 
 /**
@@ -15,21 +22,18 @@ import { EVENEMENT_SELECTION_BLOCS, blocsSelectionnes, type DetailSelectionBlocs
  * #88 — « Poser une question » ouvre un fil. Les ids partent dans
  * `DiscussionThread.blocs`, et `ancre_question` si un titre précède.
  * #86 — « Modifier » : la personne rédige le contenu et le soumet.
- * Ce n'est pas un fil, et la copie d'origine n'est pas réécrite.
- *
- * Note pour #87 : ajouter l'action ici, à côté de « Poser une question »
- * et « Modifier ». Les ids viennent de `bellecopie:selection-blocs`
- * (`detail.ids`, ordre du document). Ne pas relire l'URL. Ne pas écrire
- * `DiscussionThread.blocs` ni `ancre_question`. Ne pas réécrire le
- * Markdown source : un chat de rédaction serait un troisième panneau.
+ * #87 — « Demander à l'IA » : troisième panneau, un chat écrit.
+ * L'IA répond dans le chat, ou la personne rédige le bloc. Ni fil,
+ * ni `ancre_question`, ni réécriture du Markdown source. Pas de badge.
  */
 
 const vide: EtatDiscussion = {};
+const videRedaction: EtatRedaction = {};
 
 const CHAMP =
   "w-full rounded-md border border-[#e0e0e0] bg-white px-2.5 py-1.5 text-[13px] focus:border-[#0a0a0a] focus:outline-none";
 
-type Panneau = "question" | "humain" | null;
+type Panneau = "question" | "humain" | "ia" | null;
 
 function reperes(article: ParentNode): RepereBloc[] {
   return [...article.querySelectorAll("[data-bloc]")].map((el) => ({
@@ -70,14 +74,23 @@ export function QuestionBlocs({
   const [origine, setOrigine] = useState("");
   const titreRef = useRef<HTMLInputElement>(null);
   const contenuRef = useRef<HTMLTextAreaElement>(null);
+  const demandeRef = useRef<HTMLTextAreaElement>(null);
   const titreId = useId();
   const corpsId = useId();
   const contenuId = useId();
+  const demandeId = useId();
+  const blocId = useId();
   const [etat, action, enCours] = useActionState(creerFil.bind(null, slug), vide);
   const [etatHumain, actionHumain, humainEnCours] = useActionState(soumettreModification.bind(null, slug), vide);
+  const [etatIa, actionIa, iaEnCours] = useActionState(demanderRedaction.bind(null, slug), videRedaction);
+  const [etatDepot, actionDepot, depotEnCours] = useActionState(
+    soumettreRedaction.bind(null, slug),
+    videRedaction,
+  );
   const cleIds = ids.join(" ");
   const clePrecedente = useRef(cleIds);
   const humainEnCoursAvant = useRef(false);
+  const depotEnCoursAvant = useRef(false);
 
   useEffect(() => {
     const article = articleRef.current;
@@ -102,6 +115,7 @@ export function QuestionBlocs({
   useEffect(() => {
     if (panneau === "question") titreRef.current?.focus();
     if (panneau === "humain") contenuRef.current?.focus();
+    if (panneau === "ia") demandeRef.current?.focus();
   }, [panneau]);
 
   useEffect(() => {
@@ -109,7 +123,18 @@ export function QuestionBlocs({
     humainEnCoursAvant.current = humainEnCours;
   }, [humainEnCours, etatHumain.info]);
 
+  useEffect(() => {
+    if (depotEnCoursAvant.current && !depotEnCours && etatDepot.info) setPanneau(null);
+    depotEnCoursAvant.current = depotEnCours;
+  }, [depotEnCours, etatDepot.info]);
+
   if (ids.length === 0) return null;
+
+  const aligné = etatIa.session === cleIds ? etatIa : undefined;
+  const fil = aligné?.messages ?? [];
+  const redactionId = aligné?.redactionId;
+  const proposition = aligné?.brouillon ?? "";
+  const dernierIa = [...fil].reverse().find((message) => message.role === "ia");
 
   const libelle = libelleBlocs(ids);
   const plusieurs = ids.length > 1;
@@ -118,8 +143,18 @@ export function QuestionBlocs({
     setOrigine(article ? contenuDesBlocs(markdown, lignesDesBlocs(article), ids) : "");
     setPanneau("humain");
   };
+  const ouvrirIa = () => {
+    const article = articleRef.current;
+    setOrigine(article ? contenuDesBlocs(markdown, lignesDesBlocs(article), ids) : "");
+    setPanneau("ia");
+  };
+  const occupe = iaEnCours || depotEnCours;
   const barre = (
-      <div className="question-bloc" role="region" aria-label="Actions sur les blocs sélectionnés">
+      <div
+        className={panneau === "ia" ? "question-bloc question-bloc--chat" : "question-bloc"}
+        role="region"
+        aria-label="Actions sur les blocs sélectionnés"
+      >
         <div className="question-bloc__cadre">
           <div className="question-bloc__ligne">
             <p className="question-bloc__resume">
@@ -143,6 +178,9 @@ export function QuestionBlocs({
                   onClick={ouvrirHumain}
                 >
                   Modifier
+                </button>
+                <button type="button" className="capsule question-bloc__action" onClick={ouvrirIa}>
+                  Demander à l’IA
                 </button>
               </div>
             ) : null}
@@ -240,9 +278,113 @@ export function QuestionBlocs({
             </form>
           ) : null}
 
+          {connecte && panneau === "ia" ? (
+            <div className="question-bloc__form" aria-label="Chat de rédaction">
+              <p className="question-bloc__aide">
+                Vous demandez par écrit. La réponse s’écrit dans ce chat et remplit le bloc. Vous
+                pouvez aussi le rédiger vous-même. La copie source reste en place.
+              </p>
+              <div
+                role="log"
+                aria-live="polite"
+                aria-relevant="additions"
+                aria-label="Messages du chat"
+                className="question-bloc__fil"
+              >
+                {fil.map((message) => (
+                  <p
+                    key={message.id}
+                    className={
+                      message.role === "ia"
+                        ? "question-bloc__bulle question-bloc__bulle--ia"
+                        : "question-bloc__bulle"
+                    }
+                  >
+                    <span className="question-bloc__role">
+                      {message.role === "ia" ? "IA" : "Vous"}
+                    </span>
+                    {message.corps}
+                  </p>
+                ))}
+              </div>
+              <form action={actionIa} className="question-bloc__form" aria-label="Demande écrite">
+                <input type="hidden" name="blocs" value={ids.join(" ")} />
+                <input type="hidden" name="origine" value={origine} />
+                <input type="hidden" name="session" value={cleIds} />
+                {redactionId ? (
+                  <input type="hidden" name="redaction_id" value={String(redactionId)} />
+                ) : null}
+                <label className="question-bloc__champ" htmlFor={demandeId}>
+                  <span>Demande</span>
+                  <textarea
+                    key={`${cleIds}:${fil.length}`}
+                    ref={demandeRef}
+                    id={demandeId}
+                    name="demande"
+                    required
+                    rows={3}
+                    maxLength={10000}
+                    placeholder={plusieurs ? "Rédigez ces étapes." : "Rédigez cette étape."}
+                    defaultValue={aligné?.erreur ? (aligné.saisie?.demande ?? "") : ""}
+                    className={CHAMP}
+                  />
+                </label>
+                {aligné?.erreur ? (
+                  <p className="question-bloc__erreur" role="alert">
+                    {aligné?.erreur}
+                  </p>
+                ) : null}
+                <div className="question-bloc__actions">
+                  <button type="submit" className="capsule question-bloc__action" disabled={occupe}>
+                    {iaEnCours ? "Envoi…" : "Envoyer"}
+                  </button>
+                </div>
+              </form>
+              <form action={actionDepot} className="question-bloc__form" aria-label="Texte du bloc">
+                <input type="hidden" name="blocs" value={ids.join(" ")} />
+                <input type="hidden" name="origine" value={origine} />
+                <input type="hidden" name="session" value={cleIds} />
+                {redactionId ? (
+                  <input type="hidden" name="redaction_id" value={String(redactionId)} />
+                ) : null}
+                <label className="question-bloc__champ" htmlFor={blocId}>
+                  <span>Bloc</span>
+                  <textarea
+                    key={`${cleIds}:${dernierIa?.id ?? "origine"}`}
+                    id={blocId}
+                    name="contenu"
+                    required
+                    rows={6}
+                    spellCheck={false}
+                    defaultValue={proposition || origine}
+                    className={`${CHAMP} question-bloc__contenu`}
+                  />
+                </label>
+                {etatDepot.session === cleIds && etatDepot.erreur ? (
+                  <p className="question-bloc__erreur" role="alert">
+                    {etatDepot.erreur}
+                  </p>
+                ) : null}
+                <div className="question-bloc__actions">
+                  <button type="submit" className="capsule question-bloc__action" disabled={occupe}>
+                    {depotEnCours ? "Envoi…" : "Soumettre la rédaction"}
+                  </button>
+                  <button type="button" className="question-bloc__annuler" onClick={() => setPanneau(null)}>
+                    Annuler
+                  </button>
+                </div>
+              </form>
+            </div>
+          ) : null}
+
           {connecte && panneau === null && etatHumain.info ? (
             <p className="question-bloc__info" role="status">
               {etatHumain.info}
+            </p>
+          ) : null}
+          {connecte && panneau === null && etatDepot.info ? (
+            <p className="question-bloc__info" role="status">
+              {etatDepot.info}
             </p>
           ) : null}
 
@@ -251,7 +393,7 @@ export function QuestionBlocs({
               <Link href="/compte/connexion">Connectez-vous</Link>
               {" ou "}
               <Link href="/compte/inscription">créez un compte</Link>
-              {" pour poser une question ou modifier "}
+              {" pour poser une question, modifier ou demander une rédaction sur "}
               {plusieurs ? "ces blocs" : "ce bloc"}. La lecture reste ouverte.
             </p>
           ) : null}
@@ -261,7 +403,15 @@ export function QuestionBlocs({
 
   return (
     <>
-      <div className={panneau ? "question-bloc-reserve question-bloc-reserve--ouverte" : "question-bloc-reserve"} />
+      <div
+        className={
+          panneau === "ia"
+            ? "question-bloc-reserve question-bloc-reserve--chat"
+            : panneau
+              ? "question-bloc-reserve question-bloc-reserve--ouverte"
+              : "question-bloc-reserve"
+        }
+      />
       {createPortal(barre, document.body)}
     </>
   );
