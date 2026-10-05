@@ -55,8 +55,10 @@ describe("secret du front", () => {
       poserSecretFront(entetes);
       assert.equal(entetes.get(NOM_ENTETE_FRONT), null);
     } finally {
-      if (precedentFenetre === undefined) delete globalThis.window;
-      else globalThis.window = precedentFenetre;
+      // Les types DOM déclarent `window` obligatoire : `delete` n'accepte qu'une propriété optionnelle.
+      const hote = globalThis as { window?: Window & typeof globalThis };
+      if (precedentFenetre === undefined) delete hote.window;
+      else hote.window = precedentFenetre;
       if (precedentEnv === undefined) delete process.env[NOM_VARIABLE];
       else process.env[NOM_VARIABLE] = precedentEnv;
     }
