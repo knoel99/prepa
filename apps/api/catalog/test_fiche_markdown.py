@@ -82,7 +82,7 @@ class FicheMarkdownTests(AvecFront, TestCase):
         self.assertNotIn("markdownStocke", source)
         self.assertNotIn("annales/${ep.slug}/sujet.md", source)
         self.assertNotIn("annales/${slug}/sujet.md", onglets)
-        self.assertEqual(onglets.count("<OptionsAffichage"), 7)
+        self.assertEqual(onglets.count("<OptionsAffichage"), 6)
         self.assertIn("liensAffichage", affichage)
         self.assertNotIn("generate_presigned_url", affichage)
         self.assertNotIn("annales/${slug}", affichage)
