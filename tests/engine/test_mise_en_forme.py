@@ -55,6 +55,24 @@ def test_q_abrege_devient_question():
     resultat = appliquer(md)
     assert resultat.rapport.questions == ["14"]
     assert "### Question 14" in resultat.markdown
+    assert "### Question Q14" not in resultat.markdown
+
+
+def test_question_q_conserve_la_lettre():
+    md = (
+        "# Titre\n\n**Question Q1**\n\n"
+        "On rédige une justification assez longue pour cette première question.\n\n"
+        "**Question Q2.**\n\n"
+        "On rédige encore une justification assez longue pour la suivante.\n"
+    )
+    resultat = appliquer(md)
+    assert resultat.rapport.questions == ["Q1", "Q2"]
+    assert "### Question Q1" in resultat.markdown
+    assert "### Question Q2" in resultat.markdown
+    assert "**Question" not in resultat.markdown
+    deuxieme = appliquer(resultat.markdown)
+    assert deuxieme.markdown == resultat.markdown
+    assert deuxieme.rapport.questions == ["Q1", "Q2"]
 
 
 def test_titres_h1_recolles():

@@ -4,7 +4,9 @@ Les règles préparent le Markdown déjà présent sous une clé ``copies/`` pou
 un rendu Pandoc (gabarit ``pandoc/corrige.latex``) :
 
 - un titre, puis les questions en ``### Question …``, dans l'ordre du fichier
-  (l'ordre du sujet tel qu'il a été rédigé ; on ne réordonne pas) ;
+  (l'ordre du sujet tel qu'il a été rédigé ; on ne réordonne pas).
+  ``**Question Q1**`` devient ``### Question Q1`` : le ``Q`` déjà écrit devant
+  le numéro est conservé, aucun numéro n'est inventé ;
 - le dernier résultat porteur d'un ``=`` avant le carré de fin de rédaction,
   dans ``\\boxed{}`` (à défaut de carré, la dernière égalité du bloc) ;
 - le ``d`` de dérivation ou d'intégration en ``\\mathrm{d}`` (ISO 80000-2 :
@@ -45,7 +47,10 @@ CLES_PROTEGEES = frozenset(
 
 _GABARIT = Path(__file__).resolve().parent / "pandoc" / "corrige.latex"
 
-_ID = r"\d+(?:\.\d+)*(?:[a-zA-Z]|\.[a-zA-Z])?"
+_NUM = r"\d+(?:\.\d+)*(?:[a-zA-Z]|\.[a-zA-Z])?"
+# « Question Q1 » : le Q fait partie de l'identifiant. « ### Q1 » : le Q est le
+# marqueur abrégé, il ne reste pas dans l'identifiant.
+_ID = rf"(?:[Qq][ \t]*)?{_NUM}"
 _LIGNE_TITRE = re.compile(
     rf"^(?P<hashes>#{{2,4}})[ \t]+(?:Question[ \t]+|Q[ \t]*)(?P<id>{_ID})(?P<reste>[^\n]*)$"
 )
