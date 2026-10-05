@@ -61,6 +61,8 @@ le `d` romain et les nombres SI sont quand même appliqués. Aucun titre n'a ét
 - `copies/ccinp/mp/physique-chimie/2026/claude-code.md`
 - `copies/centrale-supelec/mp/physique-chimie-1/2026/claude-code.md`
 
+Ces deux clés ont été repassées ensuite avec la règle qui conserve le `Q` (`repasse-question-q/JOURNAL.md`).
+
 ## Extraits
 
 Le second bloc, lorsqu'il est présent, est un extrait plus loin dans le fichier, pas la ligne suivante.
