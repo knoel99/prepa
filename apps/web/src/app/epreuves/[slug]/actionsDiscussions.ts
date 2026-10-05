@@ -25,7 +25,7 @@ export type EtatDiscussion = {
   erreur?: string;
   info?: string;
   /** Saisie renvoyée après un refus : React vide le formulaire à chaque envoi. */
-  saisie?: { titre?: string; corps?: string };
+  saisie?: { titre?: string; corps?: string; ancre_question?: string };
 };
 
 const NON_CONNECTE = "Connectez-vous pour écrire dans les discussions.";
@@ -77,12 +77,19 @@ export async function creerFil(
   const saisie = {
     titre: String(form.get("titre") ?? ""),
     corps: String(form.get("corps") ?? ""),
+    ancre_question: String(form.get("ancre_question") ?? ""),
   };
-  const invalide = erreurSaisieFil(saisie);
+  const invalide = erreurSaisieFil({
+    titre: saisie.titre,
+    corps: saisie.corps,
+    ancreQuestion: saisie.ancre_question,
+  });
   if (invalide) return { erreur: invalide, saisie };
+  const ancre = saisie.ancre_question.trim();
   const resultat = await appeler(`epreuves/${encodeURIComponent(slug)}/`, "POST", {
     titre: saisie.titre.trim(),
     corps: saisie.corps.trim(),
+    ...(ancre ? { ancre_question: ancre } : {}),
   });
   if (!resultat.ok) return { erreur: resultat.erreur, saisie };
   const id = (resultat.donnees as { id?: unknown } | null)?.id;

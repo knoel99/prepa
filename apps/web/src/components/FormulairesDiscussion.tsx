@@ -35,10 +35,18 @@ function Retour({ etat }: { etat: EtatDiscussion }) {
   return null;
 }
 
-export function FormulaireNouveauFil({ slug }: { slug: string }) {
+export function FormulaireNouveauFil({
+  slug,
+  ancreQuestion = null,
+}: {
+  slug: string;
+  ancreQuestion?: string | null;
+}) {
   const [etat, action, enCours] = useActionState(creerFil.bind(null, slug), vide);
+  const ancre = etat.saisie?.ancre_question ?? ancreQuestion ?? "";
   return (
     <form action={action} className="mt-4 flex flex-col gap-2" aria-label="Nouveau fil">
+      {ancre ? <input type="hidden" name="ancre_question" value={ancre} /> : null}
       <label className="flex flex-col gap-1" htmlFor="fil-titre">
         <span className="text-[12px] text-[#737373]">Titre</span>
         <input
