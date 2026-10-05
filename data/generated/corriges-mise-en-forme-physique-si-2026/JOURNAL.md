@@ -310,3 +310,5 @@ $\boxed{\mu Q(\vec{v}_{s} - \vec{v}_{e}) = \vec{R}_{ext}}$ (1)
 Aucun. Dix-huit clés écrites, zéro absente, zéro échec MD5.
 La clé protégée `copies/ccinp/mp/sciences-industrielles/2026/claude-code.md` n'a pas été écrite.
 
+Le batch 2 (36 clés restantes, hors protégée) est journalisé dans `batch2/JOURNAL.md`.
+
