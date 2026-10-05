@@ -4,16 +4,17 @@ import Link from "next/link";
 import { useId, useState } from "react";
 
 import { etiquetteCopieCommentee } from "@/lib/copiesAffichage";
+import { hrefDiscussions, libelleNbFils, nbFils as lireNbFils } from "@/lib/discussions";
 import { libelleFiliere } from "@/lib/filieres";
 import {
   familleOuverte,
   grouperParFamille,
   organiserAnnuaireEntier,
 } from "@/lib/groupesCatalogue";
-import type { EpreuveList } from "@/lib/types";
+import type { CompteursDiscussions, EpreuveList } from "@/lib/types";
 
 /**
- * Filière, Matière, Année, Sujet, Corrigés, Rapport du jury.
+ * Filière, Matière, Année, Sujet, Corrigés, Rapport du jury, Discussions.
  * Aucune colonne n'est figée : le tableau, en-têtes compris, défile
  * horizontalement d'un bloc. Filière serre le sigle. Matière serre le nom,
  * avec un plafond : le slug modelisation-de-systemes-physiques-ou-chimiques
@@ -26,6 +27,7 @@ const COLONNES = [
   { id: "sujet", label: "Sujet", classe: "catalogue__sujet" },
   { id: "copie", label: "Corrigés", classe: "catalogue__copie" },
   { id: "rapport", label: "Rapport du jury", classe: "catalogue__rapport" },
+  { id: "discussions", label: "Discussions", classe: "catalogue__discussions" },
 ] as const;
 
 function sujetPresent(ep: EpreuveList): boolean {
@@ -54,6 +56,21 @@ function CelluleCopie({ ep }: { ep: EpreuveList }) {
   return <LienPiece href={`/epreuves/${ep.slug}`} label={label} />;
 }
 
+/** Nombre de fils de l'épreuve (`GET compteurs/`), lien vers l'onglet Discussions. */
+function CelluleDiscussions({ slug, nombre }: { slug: string; nombre: number }) {
+  if (nombre === 0) return <Tiret />;
+  return (
+    <Link
+      href={hrefDiscussions(slug)}
+      className="underline decoration-[#e0e0e0] underline-offset-2 tabular-nums hover:decoration-[#0a0a0a]"
+      title={libelleNbFils(nombre)}
+    >
+      {nombre}
+      <span className="sr-only"> {nombre === 1 ? "fil de discussion" : "fils de discussion"}</span>
+    </Link>
+  );
+}
+
 function Chevron({ ouvert }: { ouvert: boolean }) {
   return (
     <svg
@@ -74,7 +91,7 @@ function Chevron({ ouvert }: { ouvert: boolean }) {
   );
 }
 
-function LigneEpreuve({ ep }: { ep: EpreuveList }) {
+function LigneEpreuve({ ep, nbFils }: { ep: EpreuveList; nbFils: number }) {
   const filiere = libelleFiliere(ep.filiere);
   return (
     <tr className="catalogue__ligne">
@@ -104,6 +121,9 @@ function LigneEpreuve({ ep }: { ep: EpreuveList }) {
           <Tiret />
         )}
       </td>
+      <td className="catalogue__discussions">
+        <CelluleDiscussions slug={ep.slug} nombre={nbFils} />
+      </td>
     </tr>
   );
 }
@@ -113,11 +133,13 @@ function GroupeFamille({
   epreuves,
   ouvertParDefaut,
   surbrillance = false,
+  compteurs,
 }: {
   famille: string;
   epreuves: EpreuveList[];
   ouvertParDefaut: boolean;
   surbrillance?: boolean;
+  compteurs: CompteursDiscussions;
 }) {
   const [ouvert, setOuvert] = useState(ouvertParDefaut);
   const corps = useId();
@@ -144,7 +166,9 @@ function GroupeFamille({
           </button>
         </th>
       </tr>
-      {ouvert ? epreuves.map((ep) => <LigneEpreuve key={ep.slug} ep={ep} />) : null}
+      {ouvert ? epreuves.map((ep) => (
+            <LigneEpreuve key={ep.slug} ep={ep} nbFils={lireNbFils(compteurs, ep.slug)} />
+          )) : null}
     </tbody>
   );
 }
@@ -161,7 +185,13 @@ type Bloc = {
   surbrillance?: boolean;
 };
 
-function CadreCatalogue({ blocs }: { blocs: Bloc[] }) {
+function CadreCatalogue({
+  blocs,
+  compteurs,
+}: {
+  blocs: Bloc[];
+  compteurs: CompteursDiscussions;
+}) {
   return (
     <div className="catalogue h-full w-full max-w-full overflow-auto border border-[#ededed] bg-white sm:rounded-lg">
       <table className="catalogue__table" aria-label="Catalogue">
@@ -190,6 +220,7 @@ function CadreCatalogue({ blocs }: { blocs: Bloc[] }) {
             epreuves={bloc.epreuves}
             ouvertParDefaut={bloc.ouvertParDefaut}
             surbrillance={bloc.surbrillance}
+            compteurs={compteurs}
           />
         ))}
       </table>
@@ -245,9 +276,12 @@ function blocsAnnuaire(epreuves: EpreuveList[]): Bloc[] {
  */
 export function TableauCatalogue({
   epreuves,
+  nbFils = {},
   annuaireEntier = false,
 }: {
   epreuves: EpreuveList[];
+  /** Fils visibles par slug ; une épreuve absente n'en a aucun. */
+  nbFils?: CompteursDiscussions;
   annuaireEntier?: boolean;
 }) {
   const blocs = annuaireEntier
@@ -261,5 +295,5 @@ export function TableauCatalogue({
           ouvertParDefaut: ouvert,
         };
       });
-  return <CadreCatalogue blocs={blocs} />;
+  return <CadreCatalogue blocs={blocs} compteurs={nbFils} />;
 }

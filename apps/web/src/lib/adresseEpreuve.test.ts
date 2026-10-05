@@ -18,6 +18,17 @@ describe("ancienne adresse d'une épreuve commune", () => {
     );
   });
 
+  it("garde le fil de discussion ouvert", () => {
+    assert.equal(
+      hrefAliasEpreuve(ANCIEN, SIMPLE, { doc: "discussions", thread: "42" }),
+      `/epreuves/${SIMPLE}?doc=discussions&thread=42`,
+    );
+    assert.equal(
+      hrefAliasEpreuve(ANCIEN, SIMPLE, { doc: "discussions", thread: "abc" }),
+      `/epreuves/${SIMPLE}?doc=discussions`,
+    );
+  });
+
   it("ne réécrit pas une adresse déjà simple", () => {
     assert.equal(hrefAliasEpreuve(SIMPLE, SIMPLE, { doc: "sujet" }), null);
     assert.equal(hrefAliasEpreuve("x-ens_mp_maths-a_2024", "x-ens_mp_maths-a_2024", {}), null);

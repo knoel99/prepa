@@ -39,7 +39,8 @@ apps/api/
   Routes sous `/api/catalog/discussions/`, donc derrière le secret du front :
   `GET|POST epreuves/<slug>/` (fils, le plus actif d'abord ; création avec le premier
   message), `GET|DELETE fils/<id>/`, `GET|POST fils/<id>/messages/`,
-  `DELETE|PATCH messages/<id>/`, `GET messages/signales/`. Lecture sans compte ;
+  `DELETE|PATCH messages/<id>/`, `GET messages/signales/`, `GET compteurs/`
+  (`{slug: nombre de fils visibles}`, colonne de l'accueil). Lecture sans compte ;
   écriture avec le jeton d'accès du compte (`Authorization: Bearer`, posé par le BFF).
   DELETE = soft-delete par l'auteur ou le staff ; `signale` lu et écrit par le staff
   seulement (`is_staff`), jamais exposé au public. `Cache-Control: no-store`.

@@ -26,6 +26,7 @@ from rest_framework import generics, status
 from rest_framework.permissions import SAFE_METHODS
 from rest_framework.response import Response
 from rest_framework.throttling import AnonRateThrottle, UserRateThrottle
+from rest_framework.views import APIView
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from .models import DiscussionMessage, DiscussionThread
@@ -71,8 +72,12 @@ class _VueDiscussion:
 
 
 def _fils_visibles():
-    return DiscussionThread.objects.filter(soft_deleted=False).annotate(
-        nb_messages=Count("messages", filter=Q(messages__soft_deleted=False))
+    # Tri explicite : Django n'applique pas Meta.ordering à une requête agrégée
+    # (GROUP BY), la liste sortait dans l'ordre de la base.
+    return (
+        DiscussionThread.objects.filter(soft_deleted=False)
+        .annotate(nb_messages=Count("messages", filter=Q(messages__soft_deleted=False)))
+        .order_by("-dernier_message_a", "-id")
     )
 
 
@@ -81,6 +86,24 @@ def _epreuve(slug: str) -> ExamContext:
     if epreuve is None:
         raise Http404("épreuve inconnue")
     return epreuve
+
+
+class CompteursView(_VueDiscussion, APIView):
+    """GET : nombre de fils visibles par épreuve, pour la colonne de l'accueil.
+
+    Une seule requête agrégée au lieu d'un appel par ligne du catalogue. Seules
+    les épreuves qui ont au moins un fil visible figurent dans la réponse.
+    """
+
+    @extend_schema(responses={200: {"type": "object", "additionalProperties": {"type": "integer"}}})
+    def get(self, request):
+        lignes = (
+            DiscussionThread.objects.filter(soft_deleted=False)
+            .order_by()
+            .values("epreuve_slug")
+            .annotate(nb=Count("id"))
+        )
+        return Response({ligne["epreuve_slug"]: ligne["nb"] for ligne in lignes})
 
 
 class FilsEpreuveView(_VueDiscussion, generics.ListCreateAPIView):

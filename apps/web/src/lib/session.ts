@@ -178,6 +178,16 @@ export async function jetonAcces(): Promise<string | null> {
   return rafraichir(session);
 }
 
+/**
+ * Jeton d'accès encore valide, sans rafraîchir. Pour un rendu de page :
+ * un composant serveur ne peut pas réécrire le cookie. Null si absent ou expiré.
+ */
+export async function jetonAccesSansRafraichir(): Promise<string | null> {
+  const session = await lireSessionScellee();
+  if (!session) return null;
+  return session.accessExp * 1000 > Date.now() + 15_000 ? session.access : null;
+}
+
 export async function revoquerRefresh(): Promise<void> {
   const session = await lireSessionScellee();
   if (!session) return;

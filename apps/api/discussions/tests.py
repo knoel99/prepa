@@ -139,6 +139,35 @@ class LecturePubliqueTests(_Base):
         titres = [f["titre"] for f in self.get(f"{BASE}/epreuves/{SLUG}/").json()["results"]]
         self.assertEqual(titres, ["Ancien fil", "Fil récent"])
 
+    def test_tri_par_activite_independant_de_lordre_de_creation(self):
+        # Ni l'ordre des id, ni son inverse : seul un vrai ORDER BY donne ce résultat.
+        premier = self.creer_fil(titre="Premier")
+        self.creer_fil(titre="Second")
+        troisieme = self.creer_fil(titre="Troisième")
+        self.post(f"{BASE}/fils/{premier['id']}/messages/", {"corps": "Relance"}, self.bob)
+        self.post(f"{BASE}/fils/{troisieme['id']}/messages/", {"corps": "Relance"}, self.bob)
+        titres = [f["titre"] for f in self.get(f"{BASE}/epreuves/{SLUG}/").json()["results"]]
+        self.assertEqual(titres, ["Troisième", "Premier", "Second"])
+
+
+class CompteursTests(_Base):
+    def test_nombre_de_fils_visibles_par_epreuve(self):
+        self.assertEqual(self.get(f"{BASE}/compteurs/").json(), {})
+        premier = self.creer_fil()
+        self.creer_fil(self.bob, titre="Question 5")
+        supprime = self.creer_fil(titre="Doublon")
+        DiscussionThread.objects.filter(pk=supprime["id"]).update(soft_deleted=True)
+        reponse = self.get(f"{BASE}/compteurs/")
+        self.assertEqual(reponse.status_code, 200)
+        self.assertEqual(reponse["Cache-Control"], "no-store")
+        self.assertEqual(reponse.json(), {SLUG: 2})
+        # Un fil reste compté tant qu'il est visible, même si ses messages ne le sont plus.
+        DiscussionMessage.objects.filter(thread_id=premier["id"]).update(soft_deleted=True)
+        self.assertEqual(self.get(f"{BASE}/compteurs/").json(), {SLUG: 2})
+
+    def test_secret_du_front_exige(self):
+        self.assertEqual(self.get(f"{BASE}/compteurs/", secret=False).status_code, 403)
+
 
 class EcritureTests(_Base):
     def test_ecriture_sans_compte_refusee(self):

@@ -67,3 +67,28 @@ export interface ApiError {
   detail?: string;
   [key: string]: unknown;
 }
+
+// --- Discussions (/api/catalog/discussions/, apps/api/discussions/serializers.py) ---
+
+/** Fil d'une épreuve. `nb_messages` ne compte que les messages visibles. */
+export interface DiscussionFil {
+  id: number;
+  epreuve_slug: string;
+  titre: string;
+  /** Null si le compte a été supprimé. Pas de pseudonyme côté API. */
+  auteur_id: number | null;
+  cree_a: string;
+  dernier_message_a: string;
+  nb_messages: number;
+}
+
+export interface DiscussionMessage {
+  id: number;
+  thread_id: number;
+  auteur_id: number | null;
+  corps: string;
+  cree_a: string;
+}
+
+/** `GET compteurs/` : slug → nombre de fils visibles. Les épreuves sans fil sont absentes. */
+export type CompteursDiscussions = Record<string, number>;
