@@ -1,9 +1,8 @@
 """Convertit une copie IA Markdown en PDF en préservant les équations.
 
-Pas besoin de réécrire quoi que ce soit en LaTeX : les copies sont déjà du Markdown
-avec les maths en LaTeX ($...$ et $$...$$). Pandoc lit le Markdown tel quel et confie
-les formules à un moteur LaTeX qui les typographie. La prose reste du Markdown ; seules
-les équations passent par LaTeX.
+Les règles de ``bellecopie mettre-en-forme`` s'appliquent sur une copie de travail :
+le Markdown source n'est pas réécrit. Pandoc compose le PDF avec le gabarit
+``conversion/pandoc/corrige.latex``. Une clé de correction ponctuelle est ignorée.
 
 Le script essaie les moteurs dans l'ordre et bascule sur le premier qui fonctionne
 (lualatex/xelatex offrent un meilleur Unicode ; pdflatex est le plus largement compatible).
@@ -20,7 +19,6 @@ from __future__ import annotations
 
 import argparse
 import shutil
-import subprocess
 import sys
 from pathlib import Path
 
@@ -28,33 +26,34 @@ from pathlib import Path
 ENGINES = ["lualatex", "xelatex", "pdflatex"]
 
 
-def header_for(engine: str) -> str:
-    """En-tête LaTeX : packages maths ; lmodern seulement sous pdflatex (Type1)."""
-    lignes = [r"\usepackage{amsmath,amssymb}", r"\setlength{\emergencystretch}{3em}"]
-    if engine == "pdflatex":
-        lignes.insert(1, r"\usepackage{lmodern}")
-    return "\n".join(lignes) + "\n"
-
-
 def run_pandoc(md: Path, pdf: Path, engine: str) -> tuple[bool, str]:
-    header = pdf.with_suffix(".header.tex")
-    header.write_text(header_for(engine), encoding="utf-8")
-    titre = md.stem.replace("copie_", "").replace("corrige_", "").replace("_", " ")
-    cmd = [
-        "pandoc", str(md), "-o", str(pdf),
-        f"--pdf-engine={engine}",
-        "--include-in-header", str(header),
-        "-V", "geometry:margin=2.2cm",
-        "-V", "colorlinks=true",
-        "-V", "linkcolor=black",
-        "-M", f"title={titre}",
-        "--highlight-style=tango",
-    ]
+    """Passe par les règles de mise en forme et le gabarit de corrigé.
+
+    Le Markdown source n'est pas réécrit. Une clé de correction ponctuelle
+    est refusée avant toute compilation.
+    """
+    from bellecopie.conversion.mise_en_forme import (
+        CleProtegeeError,
+        appliquer,
+        exiger_non_protegee,
+        markdown_pandoc,
+        rendre_pdf,
+    )
+
     try:
-        r = subprocess.run(cmd, capture_output=True, text=True)
-        return r.returncode == 0, r.stderr
-    finally:
-        header.unlink(missing_ok=True)
+        exiger_non_protegee(md)
+    except CleProtegeeError as exc:
+        return False, str(exc)
+    resultat = appliquer(md.read_text(encoding="utf-8"))
+    try:
+        rendre_pdf(
+            markdown_pandoc(resultat.markdown, resultat.rapport.titre, engine=engine),
+            pdf,
+            engine=engine,
+        )
+    except RuntimeError as exc:
+        return False, str(exc)
+    return True, ""
 
 
 def convertir(md: Path, pdf: Path, engines: list[str]) -> bool:
@@ -73,8 +72,12 @@ def convertir(md: Path, pdf: Path, engines: list[str]) -> bool:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Copie IA Markdown -> PDF (équations préservées).")
-    ap.add_argument("sources", nargs="*", type=Path,
-                    help="fichiers .md (défaut : data/generated/copies/copie_*.md + legacy corrige_*.md)")
+    ap.add_argument(
+        "sources",
+        nargs="*",
+        type=Path,
+        help="fichiers .md (défaut : data/generated/copies/copie_*.md + legacy corrige_*.md)",
+    )
     ap.add_argument("--engine", choices=ENGINES, help="forcer un moteur (défaut : auto)")
     ap.add_argument("--out", type=Path, help="PDF de sortie (si une seule source)")
     args = ap.parse_args()
@@ -87,6 +90,7 @@ def main() -> int:
     else:
         # Copies courantes (copie_*) + héritées (corrige_*), hors fichiers d'audit (analyse_*).
         from bellecopie.config import COPIES_DIR
+
         d = COPIES_DIR
         sources = sorted(p for pfx in ("copie_", "corrige_") for p in d.glob(f"{pfx}*.md"))
     if not sources:
@@ -101,15 +105,24 @@ def main() -> int:
             "sudo apt install texlive-latex-base texlive-latex-extra"
         )
 
+    from bellecopie.conversion.mise_en_forme import CleProtegeeError, exiger_non_protegee
+
     print(f"Moteurs essayés : {', '.join(e for e in engines if shutil.which(e))}")
     n_ok = 0
+    n_vues = 0
     for md in sources:
         if not md.exists():
             print(f"  ignoré (introuvable) : {md}", file=sys.stderr)
             continue
+        try:
+            exiger_non_protegee(md)
+        except CleProtegeeError as exc:
+            print(f"  ignoré ({exc})")
+            continue
+        n_vues += 1
         pdf = args.out if args.out else md.with_suffix(".pdf")
         n_ok += convertir(md, pdf, engines)
-    print(f"{n_ok}/{len(sources)} converti(s).")
+    print(f"{n_ok}/{n_vues} converti(s).")
     return 0 if n_ok else 1
 
 

@@ -1,0 +1,91 @@
+% Gabarit Pandoc d'un corrigé (Markdown → PDF).
+%
+% Ce fichier ne réécrit pas le Markdown. Il compose le PDF :
+% - titre centré, parties en \section, questions en \subsubsection
+%   (niveaux Markdown # / ## / ### laissés tels quels par les règles) ;
+% - amsmath, donc \boxed{} disponible pour le résultat mis en évidence ;
+% - \mathrm{d} vient du Markdown (règle ISO 80000-2), la macro \dd reprend
+%   le préambule de génération au cas où une copie l'emploie déjà.
+%
+% Choix de lecture, pas des règles de jury :
+% - geometry : marges du papier, les mêmes 2,2 cm que le préambule de
+%   génération. Ce n'est pas la marge de la copie Centrale.
+% - linestretch 1,5 : valeur citée par WCAG 2.2, critère 1.4.8
+%   (« space-and-a-half »). La note 1 du critère dit que le fichier n'a pas
+%   à porter ces valeurs. Ce gabarit ne prétend pas à la conformité WCAG.
+% - pdfstandard (par ex. ua-2) : levier documenté par Pandoc, LuaLaTeX et
+%   LaTeX 2023+ seulement. Il ne garantit pas, seul, une formule accessible.
+% babel french est la langue du document. Le Lexique de l'Imprimerie
+% nationale n'a pas été lu : aucune règle d'espaces avant « : ; ! ? » n'est
+% affirmée ici au-delà de ce que babel charge pour le français.
+
+$if(pdfstandard)$
+\DocumentMetadata{pdfstandard=$pdfstandard$}
+$endif$
+\documentclass[11pt,a4paper]{article}
+$if(inputenc)$
+\usepackage[$inputenc$]{inputenc}
+$endif$
+$if(fontenc)$
+\usepackage[$for(fontenc)$$fontenc$$sep$,$endfor$]{fontenc}
+$endif$
+$if(lmodern)$
+\usepackage{lmodern}
+$endif$
+\usepackage[french]{babel}
+$if(geometry)$
+\usepackage[$for(geometry)$$geometry$$sep$,$endfor$]{geometry}
+$else$
+\usepackage[margin=2.2cm]{geometry}
+$endif$
+$if(linestretch)$
+\usepackage{setspace}
+\setstretch{$linestretch$}
+$endif$
+\usepackage{amsmath,amssymb,amsthm,mathrsfs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+$if(highlighting-macros)$
+$highlighting-macros$
+$endif$
+
+% Sans --number-sections, pas de numérotation en plus du numéro de question
+% déjà écrit dans le titre. Reprise du gabarit par défaut de Pandoc.
+$if(numbersections)$
+\setcounter{secnumdepth}{5}
+$else$
+\setcounter{secnumdepth}{-\maxdimen}
+$endif$
+
+% Aération : les rapports demandent des réponses aérées et une ligne entre
+% les questions (CCINP PC 2023-2026, modélisation PC 2025). L'interligne du
+% paragraphe n'est pas une largeur de marge.
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.4ex plus -0.4ex minus -0.2ex}{0.9ex plus 0.2ex}{\Large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.0ex plus -0.3ex minus -0.2ex}{0.6ex plus 0.1ex}{\large\bfseries}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{\z@}%
+  {-1.6ex plus -0.2ex minus -0.1ex}{0.5ex plus 0.1ex}{\normalsize\bfseries}}
+\makeatother
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\dd}{\mathrm{d}}
+
+\begin{document}
+$if(title)$
+\begin{center}
+{\LARGE\bfseries $title$\par}
+\end{center}
+\vspace{1em}
+$endif$
+$body$
+\end{document}
