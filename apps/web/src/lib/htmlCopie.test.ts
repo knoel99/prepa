@@ -37,6 +37,12 @@ describe("html d'une copie", () => {
     assert.match(html, /href=""/);
     assert.match(html, /<blockquote\b/);
     assert.match(html, /<hr\b/);
+    assert.match(html, /\bmy-5\b/);
+    assert.match(html, /leading-\[1\.9\]/);
+    assert.match(html, /\bmt-12\b/);
+    assert.match(html, /\bpt-8\b/);
+    assert.match(html, /\bmy-6\b/);
+    assert.match(html, /\bmy-10\b/);
     assert.equal(html.startsWith("<"), true);
   });
 
@@ -67,6 +73,8 @@ describe("html d'une copie", () => {
       assert.match(regle(selecteur), /max-width: 100%;/);
     }
     assert.match(regle(".copie-prose .katex-display"), /overflow-y: hidden;/);
+    assert.match(regle(".copie-prose .katex-display"), /margin-block: 1\.5rem;/);
+    assert.match(regle(".copie-prose"), /line-height: 1\.75;/);
     assert.match(regle(".copie-prose table"), /display: block;/);
 
     const viewer = readFileSync(new URL("../components/CopieViewer.tsx", import.meta.url), "utf8");
