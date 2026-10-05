@@ -210,3 +210,17 @@ def test_fleche_de_vecteur_sur_une_majuscule():
     parenthese = Atome(108.0, 90.0, 112.0, 103.0, 100.0, 10.9, "(", "maths", "parenleft")
     textes = sorted(a.texte for a in _accents([e, fleche, parenthese]))
     assert textes == ["(", r"\vec{E}"]
+
+
+def test_vecteur_sur_une_lettre_deja_pointee():
+    """``\\vec{\\dot{v}}`` : la flèche trouve la lettre déjà coiffée du point.
+
+    Avant : ``m\\vec\\dot{v}``, refusé par KaTeX (``\\vec`` sans argument).
+    """
+    from bellecopie.conversion.copies_pdf import _accents
+
+    v = Atome(100.0, 92.0, 105.0, 101.0, 100.0, 10.9, "v", "maths", "v")
+    point = Atome(101.0, 91.0, 104.0, 101.0, 100.0, 10.9, r"\dot", "maths", "dotaccent")
+    fleche = Atome(100.0, 88.0, 105.5, 97.0, 99.0, 10.9, r"\vec", "maths", "vector")
+    textes = [a.texte for a in _accents([fleche, point, v])]
+    assert textes in ([r"\vec{\dot{v}}"], [r"\dot{\vec{v}}"])
