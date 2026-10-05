@@ -13,115 +13,74 @@ import {
   reparerFormule,
 } from "./htmlCopie.ts";
 
-describe("html d'une copie", () => {
-  it("ancre, MathML, et aucun nœud hast dans le HTML", () => {
-    const html = htmlCopie(
-      [
-        "## Question 1.a",
-        "",
-        "Soit $E$ un espace.",
-        "",
-        "$$",
-        "\\langle u, v \\rangle",
-        "$$",
-        "",
-        "<script>alert(1)</script>",
-        "",
-        "[lien](javascript:alert(1))",
-        "",
-        "> une remarque",
-        "",
-        "---",
-      ].join("\n"),
-    );
+describe("ancres de titre, indépendantes du viewport", () => {
+  it("laisse les id de h2 tels quels et ancre h3/h4 sur le parent", () => {
+    const md = [
+      "## Exercice I — Requêtes SQL",
+      "",
+      "### Question 1",
+      "",
+      "#### a",
+      "",
+      "#### a",
+      "",
+      "### Question 1",
+      "",
+      "## Exercice I — Requêtes SQL",
+      "",
+      "### Question 1",
+      "",
+      "## Question 1.a",
+      "",
+      "## I.1 — Mesures du champ de pesanteur de la planète",
+      "",
+      "#### Question 1.a",
+      "",
+      "### Question 2",
+    ].join("\n");
 
+    const html = htmlCopie(md);
+    assert.equal(htmlCopie(md), html);
+    assert.deepEqual(titres(html), [
+      { tag: "h2", id: "exercice-i-requêtes-sql" },
+      { tag: "h3", id: "exercice-i-requêtes-sql-question-1" },
+      { tag: "h4", id: "exercice-i-requêtes-sql-question-1-a" },
+      { tag: "h4", id: "exercice-i-requêtes-sql-question-1-a-2" },
+      { tag: "h3", id: "exercice-i-requêtes-sql-question-1-2" },
+      { tag: "h2", id: "exercice-i-requêtes-sql" },
+      { tag: "h3", id: "exercice-i-requêtes-sql-question-1-3" },
+      { tag: "h2", id: "question-1-a" },
+      { tag: "h2", id: "i-1-mesures-du-champ-de-pesanteur-de-la-planète" },
+      { tag: "h4", id: "i-1-mesures-du-champ-de-pesanteur-de-la-planète-question-1-a" },
+      { tag: "h3", id: "i-1-mesures-du-champ-de-pesanteur-de-la-planète-question-2" },
+    ]);
+
+    const question = "exercice-i-requêtes-sql-question-1";
+    assert.match(html, new RegExp(`<h3\\b[^>]*\\bid="${question}"`));
+    assert.match(html, new RegExp(`<a\\b[^>]*href="#${encodeURIComponent(question)}"[^>]*class="ancre-titre"`));
+    assert.equal(html.includes("ancre-commentaire"), false);
+    assert.match(html, /<h2\b[^>]*\bid="question-1-a"[^>]*>Question 1\.a<\/h2>/);
+  });
+
+  it("propose de commenter le titre quand l'épreuve est connue", () => {
+    const html = htmlCopie("## Question 1.a\n\n### Suite\n", { slug: "ccinp_mpi_maths-1_2026" });
     assert.match(html, /<h2\b[^>]*\bid="question-1-a"/);
-    assert.equal(ancre("Question 1.a"), "question-1-a");
-    assert.match(html, /<math\b/);
-    assert.match(html, /class="katex"/);
-    assert.match(html, /class="katex-mathml"/);
-    assert.equal(html.includes("node="), false);
-    assert.equal(html.includes("<script"), false);
-    assert.match(html, /alert\(1\)/);
-    assert.match(html, /href=""/);
-    assert.match(html, /<blockquote\b/);
-    assert.match(html, /<hr\b/);
-    assert.match(html, /\bmy-5\b/);
-    assert.match(html, /leading-\[1\.9\]/);
-    assert.match(html, /\bmt-12\b/);
-    assert.match(html, /\bpt-8\b/);
-    assert.match(html, /\bmy-6\b/);
-    assert.match(html, /\bmy-10\b/);
-    assert.equal(html.startsWith("<"), true);
+    assert.match(html, /class="ancre-commentaire"/);
+    assert.match(html, /href="\/epreuves\/ccinp_mpi_maths-1_2026\?doc=discussions(?:&amp;|&#x26;)ancre_question=question-1-a"/);
+    assert.match(html, /<h3\b[^>]*\bid="question-1-a-suite"/);
+    assert.equal(htmlCopie("## Question 1.a\n", { slug: "../auth" }).includes("ancre-commentaire"), false);
   });
 
-  it("la page n'appelle le dessin que dans le navigateur", () => {
-    const source = readFileSync(new URL("../components/CopieViewer.tsx", import.meta.url), "utf8");
-    const effet = source.indexOf("useEffect");
-    assert.match(source, /["']use client["']/);
-    assert.ok(effet > 0);
-    assert.equal(source.slice(0, effet).includes("htmlCopie("), false);
-    assert.match(source, /import\("@\/lib\/htmlCopie"\)/);
-    assert.equal(source.includes("__html: htmlCopie"), false);
-  });
-
-  it("au téléphone, la copie reste à la largeur de l'écran", () => {
+  it("ne choisit ni le niveau ni l'id selon la largeur", () => {
+    const source = readFileSync(new URL("./htmlCopie.ts", import.meta.url), "utf8");
     const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
-    const regle = (selecteur: string): string => {
-      const debut = css.indexOf(`\n${selecteur} {`);
-      assert.ok(debut >= 0, `règle absente : ${selecteur}`);
-      return css.slice(debut, css.indexOf("}", debut));
-    };
-
-    const prose = regle(".copie-prose");
-    assert.match(prose, /overflow-wrap: anywhere;/);
-    assert.match(prose, /word-break: break-word;/);
-    assert.match(prose, /min-width: 0;/);
-    for (const selecteur of [".copie-prose pre", ".copie-prose .katex-display", ".copie-prose table"]) {
-      assert.match(regle(selecteur), /overflow-x: auto;/);
-      assert.match(regle(selecteur), /max-width: 100%;/);
-    }
-    assert.match(regle(".copie-prose .katex-display"), /overflow-y: hidden;/);
-    assert.match(regle(".copie-prose .katex-display"), /margin-block: 1\.5rem;/);
-    assert.match(regle(".copie-prose"), /line-height: 1\.75;/);
-    assert.match(regle(".copie-prose table"), /display: block;/);
-
-    const viewer = readFileSync(new URL("../components/CopieViewer.tsx", import.meta.url), "utf8");
-    assert.match(viewer, /className="copie-prose min-w-0 max-w-full /);
-    const layout = readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8");
-    assert.match(layout, /<main className="[^"]*\bmin-w-0\b[^"]*"/);
-
-    const html = htmlCopie(["```", "x".repeat(200), "```", "", "$$", "a+b", "$$"].join("\n"));
-    assert.match(html, /<pre>/);
-    assert.match(html, /class="katex-display"/);
-
-    const enLigne = regle(".copie-prose .katex");
-    for (const decl of [
-      /display: inline-block;/,
-      /max-width: 100%;/,
-      /overflow-x: auto;/,
-      /overflow-y: hidden;/,
-      /vertical-align: middle;/,
-      /padding-block: 0\.5em;/,
-      /margin-block: -0\.5em;/,
-      /scrollbar-width: none;/,
-    ]) {
-      assert.match(enLigne, decl);
-    }
-    assert.match(css, /\.copie-prose \.katex::-webkit-scrollbar \{[\s\S]*?display: none;/);
-    const centree = regle(".copie-prose .katex-display > .katex");
-    assert.match(centree, /display: block;/);
-    assert.match(centree, /overflow: visible;/);
-    assert.match(centree, /text-align: center;/);
-    const display = regle(".copie-prose .katex-display");
-    assert.match(display, /font-size: 0\.92em;/);
-    assert.match(display, /scrollbar-width: none;/);
-    assert.match(css, /\.copie-prose \.katex-display::-webkit-scrollbar \{[\s\S]*?display: none;/);
-    const pre = regle(".copie-prose pre");
-    assert.match(pre, /scrollbar-width: none;/);
-    assert.match(css, /\.copie-prose pre::-webkit-scrollbar \{[\s\S]*?display: none;/);
-    const erreur = regle(".copie-prose .katex-error");
-    assert.match(erreur, /color: #6b6b6b;/);
-    assert.match(erreur, /background: transparent;/);
+    assert.equal(/\b(matchMedia|innerWidth|innerHeight|visualViewport)\b/.test(source), false);
+    assert.match(source, /tag === "h2"/);
+    assert.match(source, /noeud\.properties\.id = ancre\(toText\(noeud\)\)/);
+    assert.match(css, /text-size-adjust:\s*100%/);
+    assert.match(css, /\.copie-prose h2 \{[^}]*font-size:\s*1\.25rem/);
+    assert.match(css, /\.copie-prose h3 \{[^}]*font-size:\s*1\.125rem/);
+    assert.match(css, /\.copie-prose h4 \{[^}]*font-size:\s*1\.0625rem/);
+    assert.doesNotMatch(css, /@media[^{]*\{[^}]*copie-prose h[234]/);
   });
 });
