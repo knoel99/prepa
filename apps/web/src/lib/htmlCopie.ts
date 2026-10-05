@@ -285,3 +285,305 @@ export function reparerConversion(tex: string): string {
   }
   return r;
 }
+
+function passe(tex: string, displayMode: boolean): boolean {
+  try {
+    katex.renderToString(tex, { ...optionsKatex(), displayMode, throwOnError: true });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Réparations sûres d'une formule que KaTeX refuse, essayées seulement si
+ * elle échoue telle quelle et gardées seulement si le résultat passe :
+ * accent placé après sa lettre (`E\vec` → `{\vec{E}}`), accent sans argument
+ * (`\vec{}`), indice ou exposant vide (`_{}`), `\left` / `\right` dépareillés
+ * (retirés, le délimiteur reste). Sinon `null` : la source s'affiche en gris.
+ */
+export function reparerFormule(tex: string, displayMode = false): string | null {
+  if (!SUSPECT.test(tex) || passe(tex, displayMode)) return null;
+  let r = tex.replace(ACCENT_APRES, "{\\$2{$1}}").replace(ACCENT_SEUL, "\\$1{}").replace(INDICE_VIDE, "$1{}");
+  // `\left(` ici, `\right)` dans la formule suivante, ou `\right\}\left\{` à l'envers.
+  if (/\\(?:left|right)(?![A-Za-z])/.test(r) && !passe(r, displayMode)) r = r.replace(LEFT_RIGHT, "");
+  return r !== tex && passe(r, displayMode) ? r : null;
+}
+
+
+/** Longueur TeX au-delà de laquelle une formule en ligne seule sur sa ligne
+ *  est passée en bloc (et découpée si c'est une chaîne d'égalités / relations
+ *  propre). 45 : au-dessous, les chaînes réelles tiennent encore en une ligne
+ *  sur ~358 px ; au-dessus, les glyphes larges (`\circ`, `\bigl`) s'enroulent
+ *  encore (ex. tsi maths-2, 47–70 car. après #107). */
+export const SEUIL_CALCUL_LONG = 45;
+
+/** Flèches et inégalités TeX (noms longs avant les courts pour le match).
+ *  `\xrightarrow[…]{…}` est pris avec ses arguments. */
+const RELATIONS =
+  String.raw`\\xrightarrow(?:\[[^\]]*\])?\{[^{}]*\}|\\(?:implies|Leftrightarrow|Rightarrow|Leftarrow|iff|Longrightarrow|Longleftrightarrow|leqslant|geqslant|leq|geq|neq|ne|approx|equiv|simeq|sim)(?![A-Za-z])`;
+const OUVRANT =
+  String.raw`\\(?:left|[Bb]igg?l)(?![A-Za-z])`;
+const FERMANT =
+  String.raw`\\(?:right|[Bb]igg?r)(?![A-Za-z])`;
+
+type OpRel = { debut: number; fin: number; tex: string };
+
+/**
+ * Relations `=` / flèches / inégalités au niveau 0 : hors `{}`, `()`, `[]`,
+ * et hors `\left…\right` / `\bigl…\bigr`. Ne coupe pas `P(X = x_i)` ni
+ * `a_{i=1}`.
+ */
+function relationsNiveau0(tex: string): OpRel[] {
+  const ops: OpRel[] = [];
+  let b = 0;
+  let p = 0;
+  let k = 0;
+  let i = 0;
+  while (i < tex.length) {
+    if (tex[i] === "\\") {
+      const reste = tex.slice(i);
+      const rel = reste.match(new RegExp(`^(?:${RELATIONS})`));
+      if (rel && b === 0 && p === 0 && k === 0) {
+        ops.push({ debut: i, fin: i + rel[0].length, tex: rel[0] });
+        i += rel[0].length;
+        continue;
+      }
+      const ouv = reste.match(new RegExp(`^(?:${OUVRANT})`));
+      if (ouv) {
+        p += 1;
+        i += ouv[0].length;
+        continue;
+      }
+      const fer = reste.match(new RegExp(`^(?:${FERMANT})`));
+      if (fer) {
+        p = Math.max(0, p - 1);
+        i += fer[0].length;
+        continue;
+      }
+      i += 1;
+      if (i < tex.length && /[A-Za-z]/.test(tex[i]!)) {
+        while (i < tex.length && /[A-Za-z]/.test(tex[i]!)) i += 1;
+      } else if (i < tex.length) {
+        i += 1;
+      }
+      continue;
+    }
+    const c = tex[i]!;
+    if (c === "{") {
+      b += 1;
+      i += 1;
+      continue;
+    }
+    if (c === "}") {
+      b = Math.max(0, b - 1);
+      i += 1;
+      continue;
+    }
+    if (c === "(") {
+      p += 1;
+      i += 1;
+      continue;
+    }
+    if (c === ")") {
+      p = Math.max(0, p - 1);
+      i += 1;
+      continue;
+    }
+    if (c === "[") {
+      k += 1;
+      i += 1;
+      continue;
+    }
+    if (c === "]") {
+      k = Math.max(0, k - 1);
+      i += 1;
+      continue;
+    }
+    if (c === "=" && b === 0 && p === 0 && k === 0) {
+      const prev = i > 0 ? tex[i - 1]! : "";
+      const next = i + 1 < tex.length ? tex[i + 1]! : "";
+      // Attention : `"…".includes("")` est vrai en JS — ne pas exclure un `=` en tête.
+      const composeGauche = prev !== "" && "=<>:!~".includes(prev);
+      const composeDroite = next !== "" && "=:".includes(next);
+      if (!composeGauche && !composeDroite) {
+        ops.push({ debut: i, fin: i + 1, tex: "=" });
+      }
+    }
+    i += 1;
+  }
+  return ops;
+}
+
+/** Virgule de niveau 0 qui n'est pas une décimale française (`1,5`). */
+function virguleAmbigueEntre(tex: string, debut: number, fin: number): boolean {
+  let b = 0;
+  let p = 0;
+  let k = 0;
+  let i = debut;
+  while (i < fin) {
+    if (tex[i] === "\\") {
+      const reste = tex.slice(i);
+      const ouv = reste.match(new RegExp(`^(?:${OUVRANT})`));
+      if (ouv) {
+        p += 1;
+        i += ouv[0].length;
+        continue;
+      }
+      const fer = reste.match(new RegExp(`^(?:${FERMANT})`));
+      if (fer) {
+        p = Math.max(0, p - 1);
+        i += fer[0].length;
+        continue;
+      }
+      i += 1;
+      if (i < tex.length && /[A-Za-z]/.test(tex[i]!)) {
+        while (i < tex.length && /[A-Za-z]/.test(tex[i]!)) i += 1;
+      } else if (i < tex.length) {
+        i += 1;
+      }
+      continue;
+    }
+    const c = tex[i]!;
+    if (c === "{") b += 1;
+    else if (c === "}") b = Math.max(0, b - 1);
+    else if (c === "(") p += 1;
+    else if (c === ")") p = Math.max(0, p - 1);
+    else if (c === "[") k += 1;
+    else if (c === "]") k = Math.max(0, k - 1);
+    else if (c === "," && b === 0 && p === 0 && k === 0) {
+      const prev = i > 0 ? tex[i - 1]! : "";
+      const next = i + 1 < tex.length ? tex[i + 1]! : "";
+      if (!/\d/.test(prev) || !/\d/.test(next)) return true;
+    }
+    i += 1;
+  }
+  return false;
+}
+
+function enAligned(tex: string, ops: OpRel[]): string | null {
+  if (ops.length < 2) return null;
+  if (/\\begin\{/.test(tex) || /(?<!\\)&/.test(tex)) return null;
+  if (virguleAmbigueEntre(tex, ops[0]!.debut, ops[ops.length - 1]!.debut)) return null;
+  const membres: string[] = [];
+  let curseur = 0;
+  for (const op of ops) {
+    membres.push(tex.slice(curseur, op.debut).trim());
+    curseur = op.fin;
+  }
+  membres.push(tex.slice(curseur).trim());
+  // membres[0] peut être vide : chaîne qui commence par une relation (`= … = …`).
+  if (membres.slice(1).some((m) => !m)) return null;
+  if (!membres[0] && tex.slice(0, ops[0]!.debut).trim() !== "") return null;
+  const relAt = (i: number) => (ops[i]!.tex === "=" ? "&=" : `&${ops[i]!.tex}`);
+  const lignes: string[] = [];
+  if (membres[0]) {
+    lignes.push(`${membres[0]} ${relAt(0)} ${membres[1]}`);
+    for (let i = 1; i < ops.length; i++) {
+      lignes.push(`${relAt(i)} ${membres[i + 1]}`);
+    }
+  } else {
+    for (let i = 0; i < ops.length; i++) {
+      lignes.push(`${relAt(i)} ${membres[i + 1]}`);
+    }
+  }
+  const aligned = `\\begin{aligned}\n${lignes.join(" \\\\\n")}\n\\end{aligned}`;
+  return passe(aligned, true) ? aligned : null;
+}
+
+/**
+ * Formules en ligne trop longues, seules sur leur ligne :
+ * - chaîne d'égalités / flèches / inégalités propre (≥ 2 relations, sans
+ *   virgule ambiguë de niveau 0) → `$$` + `aligned` (chaque étape à la ligne) ;
+ * - sinon → `$$…$$` centré, sans inventer de coupures.
+ * Jamais au milieu d'une phrase, ni dans un bloc / code en ligne.
+ * Les `==` hors maths, les égalités narratives, et les définitions
+ * juxtaposées (`A = …, B = …`) ne sont pas découpées.
+ */
+export function decouperCalculsLongs(contenu: string): string {
+  if (!contenu.includes("$") || contenu.length < SEUIL_CALCUL_LONG + 2) return contenu;
+  const morceaux = contenu.split(/(^[ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?^[ \t]*\2[ \t]*$)/m);
+  let sortie = "";
+  for (let i = 0; i < morceaux.length; i += 3) {
+    sortie += decouperTexte(morceaux[i] ?? "");
+    if (i + 1 < morceaux.length) sortie += morceaux[i + 1];
+  }
+  return sortie;
+}
+
+const LIGNE_FORMULE = /^([ \t]*)\$([^\$\n]+)\$$/gm;
+
+function decouperTexte(texte: string): string {
+  const codes: string[] = [];
+  let t = texte.replace(/(`+)[^`]*?\1/g, (code) => `\u0000${codes.push(code) - 1}\u0000`);
+  t = t.replace(LIGNE_FORMULE, (tout, retrait: string, brut: string) => {
+    const tex = reparerConversion(brut);
+    if (tex.length < SEUIL_CALCUL_LONG) return tout;
+    const ops = relationsNiveau0(tex);
+    const aligned = enAligned(tex, ops);
+    if (aligned) return `${retrait}$$\n${aligned}\n${retrait}$$`;
+    return `${retrait}$$\n${retrait}${tex}\n${retrait}$$`;
+  });
+  return t.replace(/\u0000(\d+)\u0000/g, (_, n: string) => codes[Number(n)]);
+}
+
+
+const classesDe = (noeud: Element): string[] =>
+  Array.isArray(noeud.properties.className) ? noeud.properties.className.map(String) : [];
+
+/**
+ * Avant KaTeX :
+ * - `$$ … $$` écrit dans un paragraphe (remark-math en fait une formule
+ *   en ligne) redevient une formule centrée ; seule dans son paragraphe,
+ *   elle remplace le paragraphe ;
+ * - les symboles décomposés par la conversion passent par `reparerConversion` ;
+ * - les formules refusées passent par `reparerFormule`.
+ */
+function preparerFormules() {
+  return (arbre: Root, fichier: VFile) => {
+    const source = String(fichier.value);
+    visit(arbre, "element", (noeud, _index, parent) => {
+      const classes = classesDe(noeud);
+      if (noeud.tagName !== "code" || !classes.includes("language-math")) return;
+      let display = classes.includes("math-display");
+      const debut = noeud.position?.start.offset;
+      if (!display && typeof debut === "number" && source.startsWith("$$", debut)) {
+        display = true;
+        noeud.properties.className = ["language-math", "math-display"];
+        const seul =
+          parent?.type === "element" &&
+          parent.tagName === "p" &&
+          parent.children.every((c) => c === noeud || (c.type === "text" && !c.value.trim()));
+        if (seul) {
+          // Plus de <p class="my-5"> autour : la marge vient de .katex-display.
+          parent.tagName = "div";
+          parent.children = [noeud];
+        }
+      }
+      const brut = toText(noeud, { whitespace: "pre" });
+      const tex = reparerConversion(brut);
+      const repare = reparerFormule(tex, display) ?? (tex !== brut ? tex : null);
+      if (repare !== null) noeud.children = [{ type: "text", value: repare }];
+      return SKIP;
+    });
+  };
+}
+
+/**
+ * Dessine une copie dans le navigateur, à partir du Markdown.
+ * Un seul bloc HTML, formules comprises. Ce n'est pas le HTML servi :
+ * CopieViewer ne l'appelle que dans un effet, après le chargement.
+ */
+export function htmlCopie(contenu: string, options?: { slug?: string }): string {
+  const fichier = unified()
+    .use(remarkParse)
+    .use(remarkMath)
+    .use(remarkRehype, { allowDangerousHtml: true })
+    .use(preparerFormules)
+    .use(rehypeKatex, optionsKatex())
+    .use(preparerCopie, options?.slug)
+    .use(rehypeStringify)
+    .processSync(decouperCalculsLongs(normaliserMaths(contenu)));
+
+  return String(fichier);
+}
