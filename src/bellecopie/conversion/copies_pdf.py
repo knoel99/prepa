@@ -1209,7 +1209,44 @@ def _lignes(atomes: list[Atome]) -> list[list[Atome]]:
             ref = a.base
     if courante:
         groupes.append(courante)
-    return groupes
+    return [g for groupe in groupes for g in _separer_petit_texte(groupe, corps)]
+
+
+def _separer_petit_texte(groupe: list[Atome], corps: float) -> list[list[Atome]]:
+    """Recoupe en vraies lignes un groupe fait seulement de petit texte.
+
+    La tolérance des indices (7 pt) rattachait entre elles les lignes d'une figure
+    TikZ (~6 pt, interligne ~7 pt, ou deux encadrés côte à côte décalés de ~3 pt) :
+    triées par x, leurs lettres s'entrelaçaient (« éAleRcNtroapffihonrsèpseur »
+    pour « ARN affins purifiés » / « électrophorèse »). On regroupe par ligne de base
+    exacte, mais seulement si au moins deux lignes portent chacune un vrai bout de
+    texte : un groupe qui contient du texte de taille courante, ou des indices
+    isolés (``1``, ``2``, ``\\prime``), n'est jamais touché.
+    """
+    if len(groupe) < 2 or any(a.size >= 0.86 * corps for a in groupe):
+        return [groupe]
+    lignes: list[list[Atome]] = []
+    for a in sorted(groupe, key=lambda a: (a.base, a.x0)):
+        if lignes and a.base - lignes[-1][-1].base <= 1.0:
+            lignes[-1].append(a)
+        else:
+            lignes.append([a])
+
+    def lettres(ligne: list[Atome]) -> int:
+        return sum(1 for a in ligne if a.genre in ("texte", "gras") and a.texte.isalpha())
+
+    if sum(1 for ligne in lignes if lettres(ligne) >= _LETTRES_LIGNE_FIGURE) < 2:
+        return [groupe]
+    # Une ligne de base sans texte (flèche, indice) rejoint la ligne de texte la plus proche.
+    texte = [ligne for ligne in lignes if lettres(ligne) >= _LETTRES_LIGNE_FIGURE]
+    for ligne in lignes:
+        if lettres(ligne) < _LETTRES_LIGNE_FIGURE:
+            proche = min(texte, key=lambda t: abs(t[0].base - ligne[0].base))
+            proche.extend(ligne)
+    return texte
+
+
+_LETTRES_LIGNE_FIGURE = 6
 
 
 def _attacher(ligne: list[Atome]) -> list[Atome]:
