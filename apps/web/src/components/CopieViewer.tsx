@@ -16,8 +16,8 @@ export { ancre } from "@/lib/htmlCopie";
  *
  * Sur une copie (`slug`), un clic sélectionne les `[data-bloc]`.
  * Les ids choisis se lisent sur l'article (`selectionBlocs.ts`).
- * `QuestionBlocs` pose une question ou ouvre le mode humain sur cette
- * sélection (mêmes ids, rien dans l'URL).
+ * `QuestionBlocs` pose une question, ouvre le mode humain ou le chat
+ * de rédaction sur cette sélection (mêmes ids, rien dans l'URL).
  * `SommaireCopie` saute aux titres déjà ancrés (`id` / `data-ancre`),
  * hors de l'article pour ne pas changer la sélection.
  */
@@ -28,7 +28,7 @@ export function CopieViewer({
 }: {
   contenu: string;
   slug?: string;
-  /** Compte ouvert : question et modification. Sinon, l'invite. */
+  /** Compte ouvert : question, modification, chat de rédaction. Sinon, l'invite. */
   connecte?: boolean;
 }) {
   const [html, setHtml] = useState<string | null>(null);

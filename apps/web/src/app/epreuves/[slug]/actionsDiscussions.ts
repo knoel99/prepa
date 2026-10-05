@@ -12,6 +12,12 @@ import {
 } from "@/lib/discussions";
 import { erreurModification } from "@/lib/editionHumaine";
 import { normaliserBlocs } from "@/lib/questionBlocs";
+import {
+  brouillonDepuis,
+  erreurDemande,
+  messagesRedaction,
+  type EtatRedaction,
+} from "@/lib/redactionIa";
 import { entetesInternes, origineApi } from "@/lib/origine";
 import { poserSecretFront } from "@/lib/secretFront";
 import { jetonAcces } from "@/lib/session";
@@ -135,6 +141,116 @@ export async function soumettreModification(
   });
   if (!resultat.ok) return { erreur: resultat.erreur, saisie };
   return { info: "Modification soumise." };
+}
+
+function sessionDe(form: FormData): string {
+  return String(form.get("session") ?? "");
+}
+
+/** Garde le chat déjà affiché si la sélection n'a pas changé. */
+function chatCourant(etat: EtatRedaction, session: string): EtatRedaction {
+  if (etat.session !== session) return { session };
+  return {
+    session,
+    redactionId: etat.redactionId,
+    messages: etat.messages,
+    brouillon: etat.brouillon,
+  };
+}
+
+function lireChat(
+  donnees: unknown,
+): { id: number; messages: NonNullable<EtatRedaction["messages"]> } | null {
+  if (!donnees || typeof donnees !== "object") return null;
+  const brut = donnees as { id?: unknown; messages?: unknown };
+  const messages = messagesRedaction(brut.messages);
+  if (!idValide(brut.id) || !messages) return null;
+  return { id: brut.id, messages };
+}
+
+/**
+ * Mode IA écrit (issue #87). La demande part dans un chat dédié.
+ * On ne crée pas de fil : `blocs` et `ancre_question` d'une question
+ * étudiante restent intacts. Le Markdown source non plus.
+ */
+export async function demanderRedaction(
+  slug: string,
+  _etat: EtatRedaction,
+  form: FormData,
+): Promise<EtatRedaction> {
+  const session = sessionDe(form);
+  const deja = chatCourant(_etat, session);
+  if (!slugValide(slug)) return { ...deja, erreur: "Épreuve inconnue." };
+  const saisie = {
+    demande: String(form.get("demande") ?? ""),
+    blocs: String(form.get("blocs") ?? ""),
+  };
+  const invalide = erreurDemande(saisie);
+  if (invalide) return { ...deja, erreur: invalide, saisie };
+  const blocs = normaliserBlocs(saisie.blocs);
+  if (!blocs.ok) return { ...deja, erreur: blocs.erreur, saisie };
+  const identifiant = Number(form.get("redaction_id"));
+  const redactionId = idValide(identifiant) ? identifiant : null;
+  const origine = String(form.get("origine") ?? "").trim();
+  const demande = saisie.demande.trim();
+  const chemin = redactionId
+    ? `epreuves/${encodeURIComponent(slug)}/redactions-ia/${redactionId}/messages/`
+    : `epreuves/${encodeURIComponent(slug)}/redactions-ia/`;
+  const resultat = await appeler(chemin, "POST", {
+    demande,
+    ...(origine ? { origine } : {}),
+    ...(redactionId ? {} : { blocs: blocs.ids }),
+  });
+  if (!resultat.ok) {
+    return { ...deja, erreur: resultat.erreur, saisie, ...(redactionId ? { redactionId } : {}) };
+  }
+  const chat = lireChat(resultat.donnees);
+  if (!chat) return { ...deja, erreur: "La rédaction n'a pas abouti. Réessayez.", saisie };
+  const brouillon = brouillonDepuis(chat.messages);
+  return {
+    session,
+    redactionId: chat.id,
+    messages: chat.messages,
+    brouillon,
+    saisie: { blocs: saisie.blocs, contenu: brouillon },
+  };
+}
+
+/**
+ * Dépose le texte du bloc : la proposition écrite, ou le texte que la
+ * personne a rédigé elle-même. Pas un fil, pas le Markdown source.
+ */
+export async function soumettreRedaction(
+  slug: string,
+  _etat: EtatRedaction,
+  form: FormData,
+): Promise<EtatRedaction> {
+  const session = sessionDe(form);
+  if (!slugValide(slug)) return { erreur: "Épreuve inconnue.", session };
+  const saisie = {
+    contenu: String(form.get("contenu") ?? ""),
+    blocs: String(form.get("blocs") ?? ""),
+  };
+  const origine = String(form.get("origine") ?? "");
+  const invalide = erreurModification({ ...saisie, origine });
+  if (invalide) return { erreur: invalide, saisie, session };
+  const blocs = normaliserBlocs(saisie.blocs);
+  if (!blocs.ok) return { erreur: blocs.erreur, saisie, session };
+  const identifiant = Number(form.get("redaction_id"));
+  const redactionId = idValide(identifiant) ? identifiant : null;
+  const contenu = saisie.contenu.trim();
+  const resultat = redactionId
+    ? await appeler(
+        `epreuves/${encodeURIComponent(slug)}/redactions-ia/${redactionId}/contenu/`,
+        "POST",
+        { contenu },
+      )
+    : await appeler(`epreuves/${encodeURIComponent(slug)}/redactions-ia/`, "POST", {
+        blocs: blocs.ids,
+        contenu,
+      });
+  if (!resultat.ok) return { erreur: resultat.erreur, saisie, session };
+  return { info: "Rédaction soumise.", session };
 }
 
 export async function repondre(

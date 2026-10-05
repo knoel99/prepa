@@ -17,6 +17,9 @@ from .views import (
     MessagesSignalesView,
     MessageView,
     ModificationsEpreuveView,
+    RedactionIaContenuView,
+    RedactionIaMessagesView,
+    RedactionsIaEpreuveView,
 )
 
 app_name = "discussions"
@@ -28,6 +31,21 @@ urlpatterns = [
         "epreuves/<slug:slug>/modifications/",
         ModificationsEpreuveView.as_view(),
         name="modifications-epreuve",
+    ),
+    path(
+        "epreuves/<slug:slug>/redactions-ia/",
+        RedactionsIaEpreuveView.as_view(),
+        name="redactions-ia-epreuve",
+    ),
+    path(
+        "epreuves/<slug:slug>/redactions-ia/<int:pk>/messages/",
+        RedactionIaMessagesView.as_view(),
+        name="redaction-ia-messages",
+    ),
+    path(
+        "epreuves/<slug:slug>/redactions-ia/<int:pk>/contenu/",
+        RedactionIaContenuView.as_view(),
+        name="redaction-ia-contenu",
     ),
     path("fils/<int:pk>/", FilView.as_view(), name="fil"),
     path("fils/<int:pk>/messages/", MessagesFilView.as_view(), name="fil-messages"),
