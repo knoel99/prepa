@@ -11,7 +11,7 @@ from rest_framework.exceptions import AuthenticationFailed
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from rest_framework_simplejwt.settings import api_settings
 
-from .role import ROLE_ETUDIANT
+from .role import role_de
 
 User = get_user_model()
 
@@ -58,7 +58,7 @@ class JetonSerializer(TokenObtainPairSerializer):
     @classmethod
     def get_token(cls, user):
         jeton = super().get_token(user)
-        jeton["role"] = ROLE_ETUDIANT
+        jeton["role"] = role_de(user)
         return jeton
 
     def validate(self, attrs):

@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 
 import { BoutonNavigation } from "@/components/BoutonNavigation";
 import { lireSessionPublique } from "@/lib/session";
+import { premierParam } from "@/lib/seo";
 
 import { deconnecter } from "./actions";
-import { FormulaireSuppression } from "./formulaires";
+import { FormulaireSuppression, FormulaireVerification } from "./formulaires";
 
 export const metadata: Metadata = {
   title: "Compte",
@@ -13,14 +14,23 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default async function ComptePage() {
+export default async function ComptePage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const session = await lireSessionPublique();
+  const confirme = premierParam((await searchParams).confirme) === "1";
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-12">
       <h1 className="font-serif text-3xl tracking-tight">Compte</h1>
       {session ? (
-        <CompteConnecte role={session.role} motDePasse={session.motDePasse} />
+        <CompteConnecte
+          role={session.role}
+          motDePasse={session.motDePasse}
+          confirme={confirme}
+        />
       ) : (
         <>
           <p className="mt-4 max-w-xl text-neutral-600">
@@ -37,13 +47,38 @@ export default async function ComptePage() {
   );
 }
 
-function CompteConnecte({ role, motDePasse }: { role: string; motDePasse: boolean }) {
+function libelleRole(role: string): string {
+  return role === "verifie" ? "vérifié" : role;
+}
+
+function CompteConnecte({
+  role,
+  motDePasse,
+  confirme,
+}: {
+  role: string;
+  motDePasse: boolean;
+  confirme: boolean;
+}) {
   return (
     <>
       <p className="mt-4 text-neutral-600">
-        Connecté, rôle <span className="text-neutral-900">{role}</span>. L&apos;e-mail n&apos;est
-        pas dans le cookie de session : il est dans l&apos;export.
+        Connecté, rôle <span className="text-neutral-900">{libelleRole(role)}</span>. L&apos;e-mail
+        n&apos;est pas dans le cookie de session : il est dans l&apos;export.
       </p>
+      {confirme && role === "verifie" ? (
+        <p className="mt-3 text-sm text-neutral-800">Adresse confirmée. Le rôle vérifié est attribué.</p>
+      ) : null}
+      <section className="mt-10">
+        <h2 className="font-serif text-xl">Rôle vérifié</h2>
+        {role === "verifie" ? (
+          <p className="mt-3 max-w-xl text-sm text-neutral-600">
+            Adresse confirmée. Ce rôle permet de valider un corrigé.
+          </p>
+        ) : (
+          <FormulaireVerification />
+        )}
+      </section>
       <section className="mt-10">
         <h2 className="font-serif text-xl">Vos données</h2>
         <p className="mt-3 max-w-xl text-sm text-neutral-600">

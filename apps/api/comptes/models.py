@@ -1,4 +1,9 @@
-"""Identité externe : le sujet du fournisseur, pas l'e-mail, est la clé stable."""
+"""Identité externe et confirmation d'adresse.
+
+Le sujet du fournisseur, pas l'e-mail, est la clé stable d'une identité externe.
+La confirmation d'adresse est un autre fait : un lien à usage unique, puis une
+ligne `VerificationEmail` qui seule peut porter le rôle vérifié.
+"""
 
 from __future__ import annotations
 
@@ -33,3 +38,45 @@ class IdentiteExterne(models.Model):
                 name="auth_identite_externe_sujet_unique",
             )
         ]
+
+
+class JetonVerificationEmail(models.Model):
+    """Lien de confirmation : l'empreinte du secret, jamais le secret lui-même.
+
+    La signature Django porte l'identifiant et le secret, avec une date.
+    `utilise_le` rend le lien à usage unique. Un nouveau lien invalide les
+    précédents encore ouverts.
+    """
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="jetons_verification_email",
+    )
+    empreinte = models.CharField(max_length=64, unique=True)
+    email = models.EmailField()
+    cree_le = models.DateTimeField(auto_now_add=True)
+    expire_le = models.DateTimeField()
+    utilise_le = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        db_table = "auth_jeton_verification_email"
+
+
+class VerificationEmail(models.Model):
+    """Adresse confirmée par le clic. Une ligne par compte.
+
+    Le rôle vérifié se déduit de cette ligne, de l'adresse actuelle du compte
+    et de la liste de domaines. Il n'est pas recopié ailleurs.
+    """
+
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="verification_email",
+    )
+    email = models.EmailField()
+    confirmee_le = models.DateTimeField()
+
+    class Meta:
+        db_table = "auth_verification_email"

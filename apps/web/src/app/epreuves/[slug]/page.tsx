@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
-import { ApiException, detailEpreuve, listerEpreuvesToutes, listerFils } from "@/lib/api";
+import { ApiException, detailEpreuve, lireValidations, listerEpreuvesToutes, listerFils } from "@/lib/api";
+import { appliquerValidations } from "@/lib/validationCorrige";
 import { hrefAliasEpreuve } from "@/lib/adresseEpreuve";
 import { libelleBanque } from "@/lib/banques";
 import { libelleFiliere } from "@/lib/filieres";
@@ -114,7 +115,15 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
   const ref = referencementEpreuve(ep.slug, doc, dispoDe(ep));
   const ongletDiscussions = doc === DOC_DISCUSSIONS;
   const texteStocke = ongletDiscussions ? null : texteActif(ep, ref.actif);
-  const session = ongletDiscussions ? await lireSessionPublique() : null;
+  const session = await lireSessionPublique();
+  let copies = ep.copies;
+  if (!ongletDiscussions && ep.copies.some((copie) => copie.avec_rapport_jury)) {
+    try {
+      copies = appliquerValidations(ep.copies, await lireValidations(ep.slug));
+    } catch {
+      copies = ep.copies;
+    }
+  }
   let nbFils: number | null = null;
   try {
     nbFils = (await listerFils(ep.slug)).count;
@@ -154,7 +163,8 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
         rapportUrl={ep.rapport_url}
         cleSujetPdf={ep.cle_sujet_pdf}
         cleRapportPdf={ep.cle_rapport_pdf}
-        copies={ep.copies}
+        copies={copies}
+        session={session}
         copiesCommentees={ep.copies_commentees}
         stock={stockDe(ep)}
         texteStocke={texteStocke}

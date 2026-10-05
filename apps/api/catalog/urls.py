@@ -3,6 +3,7 @@ from __future__ import annotations
 from django.urls import path
 
 from .document_views import document_contenu
+from .validation_vues import ValidationCopieView, ValidationsEpreuveView
 from .views import (
     ExamContextDetailView,
     ExamContextListView,
@@ -17,6 +18,16 @@ app_name = "catalog"
 urlpatterns = [
     path("epreuves/", ExamContextListView.as_view(), name="epreuve-list"),
     path("epreuves/<slug:slug>/", ExamContextDetailView.as_view(), name="epreuve-detail"),
+    path(
+        "epreuves/<slug:slug>/validations/",
+        ValidationsEpreuveView.as_view(),
+        name="epreuve-validations",
+    ),
+    path(
+        "epreuves/<slug:slug>/copies/<int:copie_id>/validation/",
+        ValidationCopieView.as_view(),
+        name="copie-validation",
+    ),
     # Sans slash final : évite la boucle de redirection Next (retire le /) ↔ Django
     # (APPEND_SLASH le rajoute) pour une navigation navigateur via le proxy /api.
     path("epreuves/<slug:slug>/sujet", sujet_pdf, name="epreuve-sujet"),

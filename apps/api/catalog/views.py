@@ -23,7 +23,7 @@ from .alias_identite import identite_canonique
 from .cles import decouper_slug
 from .corpus_v1 import filtrer_v1, urls_officielles
 from .filieres import decouper_liste
-from .models import ExamContext, GeneratedCopy
+from .models import ExamContext, GeneratedCopy, ValidationCorrige
 from .presence import cles_publiees
 from .serializers import ExamContextDetailSerializer, ExamContextListSerializer
 
@@ -116,7 +116,15 @@ class ExamContextDetailView(_CachePublicMixin, _DocumentsMixin, generics.Retriev
     lookup_field = "slug"
 
     def get_queryset(self):
-        publiees = GeneratedCopy.objects.filter(published=True)
+        publiees = GeneratedCopy.objects.filter(published=True).prefetch_related(
+            Prefetch(
+                "validations",
+                queryset=ValidationCorrige.objects.filter(annulee_le__isnull=True).order_by(
+                    "-validee_le"
+                ),
+                to_attr="validations_actives",
+            )
+        )
         return filtrer_v1(_annoter(ExamContext.objects.all())).prefetch_related(
             Prefetch("copies", queryset=publiees, to_attr="copies_publiees")
         )

@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { entetesInternes, origineApi } from "@/lib/origine";
 import { effacerCookie, jetonAcces, poserSession, revoquerRefresh } from "@/lib/session";
 
-export type EtatFormulaire = { erreur?: string };
+export type EtatFormulaire = { erreur?: string; info?: string };
 
 async function messageErreur(reponse: Response, repli: string): Promise<string> {
   try {
@@ -79,6 +79,66 @@ export async function inscrire(
     return { erreur: "Compte créé. La connexion a échoué : réessayez depuis le formulaire." };
   }
   redirect("/compte");
+}
+
+export async function demanderVerification(
+  _etat: EtatFormulaire,
+  form: FormData,
+): Promise<EtatFormulaire> {
+  void form;
+  const access = await jetonAcces();
+  if (!access) {
+    await effacerCookie();
+    redirect("/compte/connexion");
+  }
+  const reponse = await fetch(`${origineApi()}/api/auth/verification-email/`, {
+    method: "POST",
+    headers: entetesInternes({
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${access}`,
+    }),
+    cache: "no-store",
+  });
+  if (!reponse.ok) {
+    return { erreur: await messageErreur(reponse, "Envoi du lien impossible.") };
+  }
+  const corps = (await reponse.json()) as { detail?: unknown };
+  return {
+    info: typeof corps.detail === "string" ? corps.detail : "Lien de confirmation envoyé.",
+  };
+}
+
+export async function confirmerAdresse(
+  _etat: EtatFormulaire,
+  form: FormData,
+): Promise<EtatFormulaire> {
+  const jeton = String(form.get("jeton") ?? "").trim();
+  if (!jeton) return { erreur: "Ce lien de confirmation est incomplet." };
+  const access = await jetonAcces();
+  const entetes = entetesInternes({ "Content-Type": "application/json" });
+  if (access) entetes.set("Authorization", `Bearer ${access}`);
+  const reponse = await fetch(`${origineApi()}/api/auth/verification-email/confirmer/`, {
+    method: "POST",
+    headers: entetes,
+    body: JSON.stringify({ jeton }),
+    cache: "no-store",
+  });
+  if (!reponse.ok) {
+    return { erreur: await messageErreur(reponse, "Confirmation impossible.") };
+  }
+  const corps = (await reponse.json()) as {
+    access?: string;
+    refresh?: string;
+    mot_de_passe?: boolean;
+  };
+  if (corps.access && corps.refresh) {
+    await poserSession({
+      access: corps.access,
+      refresh: corps.refresh,
+      motDePasse: typeof corps.mot_de_passe === "boolean" ? corps.mot_de_passe : true,
+    });
+  }
+  redirect("/compte?confirme=1");
 }
 
 export async function deconnecter(): Promise<void> {
