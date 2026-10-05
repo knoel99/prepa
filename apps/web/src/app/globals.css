@@ -564,3 +564,146 @@ td.catalogue__annee {
 .catalogue__groupe--vive .catalogue__groupe-label {
   background: #eafaf0;
 }
+
+/*
+ * Question sur la sélection (issue #88). La barre est fixe en bas de
+ * l'écran : le défilement de la copie se fait dans <main>, pas dans la
+ * page. Le filet sanguine reprend celui du bloc choisi. Le cadre a la
+ * même largeur que la fiche (max-w-3xl, px-4 puis px-6).
+ */
+.question-bloc {
+  position: fixed;
+  z-index: 30;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  box-sizing: border-box;
+  max-width: 100%;
+  max-height: min(70vh, 28rem);
+  overflow: auto;
+  border-top: 3px solid #6b2d2d;
+  background: #fff;
+  box-shadow: 0 -8px 24px rgba(10, 10, 10, 0.06);
+  padding-top: 0.75rem;
+  padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+.question-bloc__cadre {
+  box-sizing: border-box;
+  width: min(48rem, 100%);
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .question-bloc__cadre {
+    padding-inline: 1.5rem;
+  }
+}
+
+.question-bloc__ligne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.question-bloc__resume {
+  min-width: 0;
+  margin: 0;
+}
+
+.question-bloc__compte {
+  display: block;
+  color: #0a0a0a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.question-bloc__meta {
+  display: block;
+  overflow: hidden;
+  color: #737373;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.question-bloc__action {
+  min-height: 2.75rem;
+  padding: 0.45rem 1rem;
+}
+
+.question-bloc__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+
+.question-bloc__champ {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: #737373;
+  font-size: 12px;
+}
+
+.question-bloc__erreur {
+  margin: 0;
+  color: #6b2d2d;
+  font-size: 12px;
+}
+
+.question-bloc__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.question-bloc__annuler {
+  min-height: 2.75rem;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: #737373;
+  font: inherit;
+  font-size: 12px;
+  text-decoration: underline;
+  text-decoration-color: #e0e0e0;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.question-bloc__annuler:hover {
+  color: #0a0a0a;
+  text-decoration-color: #0a0a0a;
+}
+
+.question-bloc__invite {
+  margin: 0.55rem 0 0;
+  color: #737373;
+  font-size: 12px;
+}
+
+.question-bloc__invite a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #e0e0e0;
+  text-underline-offset: 2px;
+}
+
+.question-bloc__invite a:hover {
+  color: #0a0a0a;
+  text-decoration-color: #0a0a0a;
+}
+
+.question-bloc-reserve {
+  height: 5.5rem;
+}
+
+.question-bloc-reserve--ouverte {
+  height: min(70vh, 28rem);
+}

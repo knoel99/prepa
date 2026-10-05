@@ -79,6 +79,8 @@ export interface DiscussionFil {
   titre: string;
   /** Id du titre visé (`h2`, `h3` ou `h4`). Vide : le fil porte sur l'épreuve entière. */
   ancre_question: string;
+  /** Ids `data-bloc` visés (`l12`, `l13-17`), ordre du document. Vide : pas une sélection. */
+  blocs: string[];
   /** Null si le compte a été supprimé. Pas de pseudonyme côté API. */
   auteur_id: number | null;
   cree_a: string;

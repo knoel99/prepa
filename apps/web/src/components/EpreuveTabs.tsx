@@ -221,6 +221,7 @@ export function EpreuveTabs({
             variante={copiesCommentees[0]}
             baseHref={href("copie")}
             vue={vue}
+            connecte={session !== null}
           />
         )}
         {sectionCopie && modeCopies === "liste" && (
@@ -229,6 +230,7 @@ export function EpreuveTabs({
             copiesCommentees={copiesCommentees}
             demandee={corrige}
             vue={vue}
+            connecte={session !== null}
           />
         )}
         {sectionCopie && modeCopies === "aucune" && (
@@ -240,6 +242,7 @@ export function EpreuveTabs({
             demandee={corrige}
             baseHref={href(actif === "corrige" ? "corrige" : "copie")}
             vue={vue}
+            connecte={session !== null}
           />
         )}
       </div>
@@ -253,11 +256,13 @@ function VarianteDirecte({
   variante,
   baseHref,
   vue,
+  connecte,
 }: {
   slug: string;
   variante: CopieCommentee | undefined;
   baseHref: string;
   vue: VueDocument;
+  connecte: boolean;
 }) {
   if (!variante) return null;
   const corps = variante.markdown?.trim() ? variante.markdown : null;
@@ -267,7 +272,7 @@ function VarianteDirecte({
       <OptionsAffichage corps={corps} pdf={pdf} />
       {corps && (
         <div id={ANCRE_MARKDOWN}>
-          <DocumentPanneau contenu={corps} baseHref={baseHref} vue={vue} slug={slug} />
+          <DocumentPanneau contenu={corps} baseHref={baseHref} vue={vue} slug={slug} connecte={connecte} />
         </div>
       )}
     </>
@@ -279,11 +284,13 @@ function ListeVariantes({
   copiesCommentees,
   demandee,
   vue,
+  connecte,
 }: {
   slug: string;
   copiesCommentees: CopieCommentee[];
   demandee: string | undefined;
   vue: VueDocument;
+  connecte: boolean;
 }) {
   const ouverte = corrigeOuvert(copiesCommentees, demandee);
   const choisie = copiesCommentees.find((item) => item.variante === ouverte) ?? null;
@@ -306,6 +313,7 @@ function ListeVariantes({
                 baseHref={hrefCorrige(slug, choisie.variante)}
                 vue={vue}
                 slug={slug}
+                connecte={connecte}
               />
             </div>
           )}
@@ -323,6 +331,7 @@ function CopiesSansCle({
   demandee,
   baseHref,
   vue,
+  connecte,
 }: {
   slug: string;
   copies: CopieDetail[];
@@ -331,6 +340,7 @@ function CopiesSansCle({
   demandee: string | undefined;
   baseHref: string;
   vue: VueDocument;
+  connecte: boolean;
 }) {
   const avecTexte = copies.filter((copie) => copie.contenu.trim());
   if (avecTexte.length > 1) {
@@ -354,6 +364,7 @@ function CopiesSansCle({
                 baseHref={hrefCorrige(slug, String(choisie.id))}
                 vue={vue}
                 slug={slug}
+                connecte={connecte}
               />
             </div>
           </>
@@ -369,7 +380,7 @@ function CopiesSansCle({
       <OptionsAffichage corps={corps} pdf={pdf} />
       {corps && (
         <div id={ANCRE_MARKDOWN}>
-          <DocumentPanneau contenu={corps} baseHref={baseHref} vue={vue} slug={slug} />
+          <DocumentPanneau contenu={corps} baseHref={baseHref} vue={vue} slug={slug} connecte={connecte} />
         </div>
       )}
     </>

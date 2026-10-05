@@ -9,6 +9,7 @@ import {
   erreurCorps,
   erreurSaisieFil,
   hrefAncreCopie,
+  hrefBlocCopie,
   hrefDiscussions,
   libelleAuteur,
   libelleNbFils,
@@ -35,6 +36,10 @@ describe("adresse des discussions", () => {
     assert.equal(
       hrefAncreCopie("ccinp_mpi_maths-1_2026", "exercice-i-requêtes-sql"),
       "/epreuves/ccinp_mpi_maths-1_2026?doc=copie#exercice-i-requ%C3%AAtes-sql",
+    );
+    assert.equal(
+      hrefBlocCopie("x-ens_mp_maths-a_2022", "l13-17"),
+      "/epreuves/x-ens_mp_maths-a_2022?doc=copie#l13-17",
     );
   });
 
@@ -105,6 +110,14 @@ describe("saisie", () => {
     assert.equal(
       erreurSaisieFil({ titre: "Question 3", corps: "Pourquoi ?", ancreQuestion: "question-1-a" }),
       null,
+    );
+    assert.equal(
+      erreurSaisieFil({ titre: "Question 3", corps: "Pourquoi ?", blocs: "l12 l13-17" }),
+      null,
+    );
+    assert.equal(
+      erreurSaisieFil({ titre: "Question 3", corps: "Pourquoi ?", blocs: "l12 bloc" }),
+      "Identifiant de bloc invalide.",
     );
     assert.match(erreurCorps("a".repeat(CORPS_MAX + 1)) ?? "", /trop long/);
   });

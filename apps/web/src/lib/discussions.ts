@@ -1,6 +1,8 @@
 // Règles d'affichage des discussions, sans dépendance à Next (testées par `npm test`).
 // Modèle Discord : la fiche liste les fils, `?doc=discussions&thread=<id>` ouvre un fil.
 
+import { erreurBlocs } from "./questionBlocs.ts";
+
 export const DOC_DISCUSSIONS = "discussions";
 
 /** Bornes de saisie, miroir de apps/api/discussions (models.py, serializers.py). */
@@ -50,6 +52,11 @@ export function hrefAncreCopie(slug: string, ancreQuestion: string): string {
   return `/epreuves/${slug}?doc=copie#${encodeURIComponent(ancreQuestion)}`;
 }
 
+/** Un bloc de la copie (`data-bloc`), pour revenir du fil vers la sélection. */
+export function hrefBlocCopie(slug: string, bloc: string): string {
+  return `/epreuves/${slug}?doc=copie#${encodeURIComponent(bloc)}`;
+}
+
 /** Identifiant de fil lu dans l'adresse : entier positif, sinon null. */
 export function lireIdFil(valeur: string | string[] | undefined | null): number | null {
   const brut = Array.isArray(valeur) ? valeur[0] : valeur;
@@ -93,7 +100,7 @@ export function dateCourte(iso: string): string {
   }).format(date);
 }
 
-export type SaisieFil = { titre: string; corps: string; ancreQuestion?: string };
+export type SaisieFil = { titre: string; corps: string; ancreQuestion?: string; blocs?: string };
 
 /** Contrôle avant l'appel à l'API. L'API refait la même validation. */
 export function erreurSaisieFil(saisie: SaisieFil): string | null {
@@ -102,6 +109,8 @@ export function erreurSaisieFil(saisie: SaisieFil): string | null {
   if (titre.length > TITRE_MAX) return `Titre trop long (${TITRE_MAX} caractères au plus).`;
   const ancre = (saisie.ancreQuestion ?? "").trim();
   if (ancre && !ancreQuestionValide(ancre)) return "Ancre de question invalide.";
+  const blocs = erreurBlocs(saisie.blocs ?? "");
+  if (blocs) return blocs;
   return erreurCorps(saisie.corps);
 }
 

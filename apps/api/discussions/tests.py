@@ -204,9 +204,11 @@ class EcritureTests(_Base):
         fil = self.creer_fil(titre="  Question 2  ", corps="  Indice ?  ")
         self.assertEqual(fil["titre"], "Question 2")
         self.assertEqual(fil["ancre_question"], "")
+        self.assertEqual(fil["blocs"], [])
         self.assertEqual(fil["nb_messages"], 1)
         objet = DiscussionThread.objects.get(pk=fil["id"])
         self.assertEqual(objet.ancre_question, "")
+        self.assertEqual(objet.blocs, "")
         self.assertEqual(objet.auteur, self.ada)
         message = objet.messages.get()
         self.assertEqual(message.corps, "Indice ?")
@@ -293,6 +295,58 @@ class EcritureTests(_Base):
         self.assertEqual(refuse.status_code, 400)
         invalide = self.get(f"{BASE}/epreuves/{SLUG}/?ancre_question=Pas%20un")
         self.assertEqual(invalide.status_code, 400)
+
+    def test_blocs_de_la_selection(self):
+        ancre = "question-1"
+        reponse = self.post(
+            f"{BASE}/epreuves/{SLUG}/",
+            {
+                "titre": "Sur ces lignes",
+                "corps": "Pourquoi ce passage ?",
+                "ancre_question": ancre,
+                "blocs": [" l15 ", "l12", "l15", "l13-17"],
+            },
+            self.ada,
+        )
+        self.assertEqual(reponse.status_code, 201, reponse.content)
+        self.assertEqual(reponse.json()["blocs"], ["l15", "l12", "l13-17"])
+        self.assertEqual(reponse.json()["ancre_question"], ancre)
+        objet = DiscussionThread.objects.get(pk=reponse.json()["id"])
+        self.assertEqual(objet.blocs, "l15 l12 l13-17")
+
+        # Une chaîne (même forme que `dataset.blocsSelectionnes`) est acceptée.
+        chaine = self.post(
+            f"{BASE}/epreuves/{SLUG}/",
+            {"titre": "Une ligne", "corps": "x", "blocs": "  l20  "},
+            self.ada,
+        )
+        self.assertEqual(chaine.status_code, 201, chaine.content)
+        self.assertEqual(chaine.json()["blocs"], ["l20"])
+
+        for blocs in (
+            "l0",
+            "l012",
+            "l17-13",
+            "l5-5",
+            "bloc",
+            ["l12", "pas-un-bloc"],
+            ["l12", 12],
+            "l" + "9" * 8,
+        ):
+            refuse = self.post(
+                f"{BASE}/epreuves/{SLUG}/",
+                {"titre": "Titre correct", "corps": "x", "blocs": blocs},
+                self.ada,
+            )
+            self.assertEqual(refuse.status_code, 400, blocs)
+
+        trop = self.post(
+            f"{BASE}/epreuves/{SLUG}/",
+            {"titre": "Titre correct", "corps": "x", "blocs": [f"l{i}" for i in range(1, 402)]},
+            self.ada,
+        )
+        self.assertEqual(trop.status_code, 400)
+        self.assertIn("Trop de blocs", trop.json()["blocs"][0])
 
 
 class PlafondTests(_Base):
