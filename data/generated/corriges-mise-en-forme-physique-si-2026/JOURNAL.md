@@ -80,6 +80,8 @@ Après :
 $\boxed{m \frac{d\vec v}{\mathrm{d}t} = q \vec{E}(\vec{r},t) + \vec{v} \wedge \vec{B}(\vec{r},t) .}$
 ```
 
+Les trois titres de niveau 1 consécutifs en tête ont été recollés en un seul (règle du formateur), sans ajout de mots.
+
 ### `copies/x/pc/physique-a/2026/claude-code.md`
 
 Avant :
