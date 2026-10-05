@@ -69,14 +69,15 @@ services:
     # Plan payant requis : sur le plan Free, Render répond à /robots.txt
     # par Disallow: / tant que le service dort, sans réveiller Next.
     plan: starter
-    rootDir: apps/web
+    # Pas de rootDir : le service Render n'a pas de Root Directory, les
+    # commandes partent de la racine du dépôt (aligné sur le tableau de bord).
     # --include=dev : garantit typescript/tailwind/eslint-config-next (devDependencies requises
     # par `next build`) même si Render pose NODE_ENV=production au build.
-    buildCommand: "npm ci --include=dev && npm run build"
+    buildCommand: "cd apps/web && npm ci --include=dev && npm run build"
     # keepAliveTimeout 65 s : Node ferme sinon au bout de 5 s (en-tête
     # Keep-Alive: timeout=5). Le proxy Render réutilise la socket et répond 502.
     # Node 22 mesure headersTimeout à partir du premier octet, pas de l'idle.
-    startCommand: "npm run start -- -H 0.0.0.0 -p $PORT --keepAliveTimeout 65000"
+    startCommand: "cd apps/web && npm run start -- -H 0.0.0.0 -p $PORT --keepAliveTimeout 65000"
     # Pas « / » : cette page SSR interroge tout le catalogue. La sonde Render
     # exige une réponse en 5 s ; au déploiement elle dépasse ce délai, Render
     # retire le front du routage et le navigateur voit un 502, alors que
