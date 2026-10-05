@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { hrefDocument } from "@/lib/api";
 import { ANCRE_MARKDOWN, type LienPdf } from "@/lib/affichageFiche";
-import { modeAffichageCopies, varianteOuverte } from "@/lib/copiesAffichage";
+import { corrigeOuvert, hrefCorrige, modeAffichageCopies } from "@/lib/copiesAffichage";
 import { ongletDisponible, type Onglet, type StockDocuments } from "@/lib/onglets";
 import type { CopieCommentee, CopieDetail } from "@/lib/types";
 import { DocumentPanneau, type VueDocument } from "./DocumentPanneau";
@@ -23,13 +23,47 @@ function LienDocument({ href, label }: { href: string; label: string }) {
 function libellePublic(nom: string, index: number, total: number): string {
   const bas = nom.trim().toLocaleLowerCase("fr");
   if (!nom.trim() || bas.includes("corrig") || bas.includes("copie ia") || bas === "ia") {
-    return total === 1 ? "Copie commentée" : `Copie commentée ${index + 1}`;
+    return total === 1 ? "Corrigé" : `Corrigé ${index + 1}`;
   }
   return nom.trim();
 }
 
-function hrefVariante(slug: string, nom: string): string {
-  return `/epreuves/${slug}?doc=copie&variante=${encodeURIComponent(nom)}`;
+type ChoixCorrige = { cle: string; libelle: string; pdf: boolean };
+
+/**
+ * Sélecteur des corrigés d'une épreuve : un lien par fichier
+ * (`?doc=copie&corrige=<stem>`), le corrigé ouvert est marqué.
+ * Jamais affiché pour un seul fichier.
+ */
+function SelecteurCorriges({
+  slug,
+  choix,
+  ouvert,
+}: {
+  slug: string;
+  choix: ChoixCorrige[];
+  ouvert: string | null;
+}) {
+  if (choix.length < 2) return null;
+  return (
+    <nav className="choix-corriges" aria-label="Choisir un corrigé">
+      <span className="choix-corriges__titre">{choix.length} corrigés</span>
+      <ul className="choix-corriges__liste">
+        {choix.map((item) => (
+          <li key={item.cle}>
+            <Link
+              href={hrefCorrige(slug, item.cle)}
+              aria-current={item.cle === ouvert ? "page" : undefined}
+              className="choix-corriges__lien"
+            >
+              {item.libelle}
+              {item.pdf ? <span className="choix-corriges__pdf">PDF</span> : null}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
 }
 
 function pdfDe(cle: string | null | undefined): LienPdf | null {
@@ -49,7 +83,7 @@ export function EpreuveTabs({
   texteStocke,
   actif,
   vue,
-  variante,
+  corrige,
 }: {
   slug: string;
   sujetUrl?: string | null;
@@ -62,7 +96,8 @@ export function EpreuveTabs({
   texteStocke: string | null;
   actif: Onglet | null;
   vue: VueDocument;
-  variante?: string;
+  /** Stem demandé (`?corrige=`). */
+  corrige?: string;
 }) {
   const dispo = ongletDisponible(sujetUrl, rapportUrl, copies, stock, copiesCommentees);
   const modeCopies = modeAffichageCopies(copiesCommentees.length);
@@ -162,7 +197,7 @@ export function EpreuveTabs({
           <ListeVariantes
             slug={slug}
             copiesCommentees={copiesCommentees}
-            demandee={variante}
+            demandee={corrige}
             vue={vue}
           />
         )}
@@ -172,7 +207,7 @@ export function EpreuveTabs({
             copies={copies}
             texteStocke={texteStocke}
             pdf={pdfStock}
-            demandee={variante}
+            demandee={corrige}
             baseHref={href(actif === "corrige" ? "corrige" : "copie")}
             vue={vue}
           />
@@ -217,33 +252,17 @@ function ListeVariantes({
   demandee: string | undefined;
   vue: VueDocument;
 }) {
-  const ouverte = varianteOuverte(copiesCommentees, demandee);
+  const ouverte = corrigeOuvert(copiesCommentees, demandee);
   const choisie = copiesCommentees.find((item) => item.variante === ouverte) ?? null;
   const corps = choisie?.markdown?.trim() ? choisie.markdown : null;
+  const choix = copiesCommentees.map((item, index) => ({
+    cle: item.variante,
+    libelle: libellePublic(item.variante, index, copiesCommentees.length),
+    pdf: Boolean(item.cle_pdf),
+  }));
   return (
     <>
-      <ul
-        className="mt-4 divide-y divide-[#ededed] overflow-hidden rounded-lg border border-[#ededed] bg-white text-[13px]"
-        aria-label="Copies commentées"
-      >
-        {copiesCommentees.map((item, index) => {
-          const courante = item.variante === ouverte;
-          return (
-            <li key={item.variante}>
-              <Link
-                href={hrefVariante(slug, item.variante)}
-                aria-current={courante ? "true" : undefined}
-                className={`flex items-center justify-between gap-3 px-3 py-2 hover:bg-[#efefef] ${
-                  courante ? "bg-[#fafafa] font-medium" : ""
-                }`}
-              >
-                <span>{libellePublic(item.variante, index, copiesCommentees.length)}</span>
-                {item.cle_pdf ? <span className="text-[12px] text-[#737373]">PDF</span> : null}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+      <SelecteurCorriges slug={slug} choix={choix} ouvert={ouverte} />
       {choisie && (
         <>
           <OptionsAffichage corps={corps} pdf={pdfDe(choisie.cle_pdf)} />
@@ -251,7 +270,7 @@ function ListeVariantes({
             <div id={ANCRE_MARKDOWN}>
               <DocumentPanneau
                 contenu={corps}
-                baseHref={hrefVariante(slug, choisie.variante)}
+                baseHref={hrefCorrige(slug, choisie.variante)}
                 vue={vue}
               />
             </div>
@@ -282,44 +301,28 @@ function CopiesSansCle({
   const avecTexte = copies.filter((copie) => copie.contenu.trim());
   if (avecTexte.length > 1) {
     const cles = avecTexte.map((copie) => ({ variante: String(copie.id) }));
-    const ouverte = varianteOuverte(cles, demandee);
+    const ouverte = corrigeOuvert(cles, demandee);
     const choisie = avecTexte.find((copie) => String(copie.id) === ouverte) ?? null;
+    const choix = avecTexte.map((copie, index) => ({
+      cle: String(copie.id),
+      libelle: libellePublic(copie.provider, index, avecTexte.length),
+      pdf: false,
+    }));
     return (
       <>
-        <ul
-          className="mt-4 divide-y divide-[#ededed] overflow-hidden rounded-lg border border-[#ededed] bg-white text-[13px]"
-          aria-label="Copies commentées"
-        >
-          {avecTexte.map((copie, index) => {
-            const courante = String(copie.id) === ouverte;
-            return (
-              <li key={copie.id}>
-                <Link
-                  href={hrefVariante(slug, String(copie.id))}
-                  aria-current={courante ? "true" : undefined}
-                  className={`flex items-center px-3 py-2 hover:bg-[#efefef] ${
-                    courante ? "bg-[#fafafa] font-medium" : ""
-                  }`}
-                >
-                  {libellePublic(copie.provider, index, avecTexte.length)}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <SelecteurCorriges slug={slug} choix={choix} ouvert={ouverte} />
         {choisie && (
           <>
             <OptionsAffichage corps={choisie.contenu} pdf={pdf} />
             <div id={ANCRE_MARKDOWN}>
               <DocumentPanneau
                 contenu={choisie.contenu}
-                baseHref={hrefVariante(slug, String(choisie.id))}
+                baseHref={hrefCorrige(slug, String(choisie.id))}
                 vue={vue}
               />
             </div>
           </>
         )}
-        {!choisie && pdf && <OptionsAffichage corps={null} pdf={pdf} />}
       </>
     );
   }

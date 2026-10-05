@@ -11,7 +11,12 @@ describe("ancienne adresse d'une épreuve commune", () => {
     assert.equal(hrefAliasEpreuve(ANCIEN, SIMPLE, {}), `/epreuves/${SIMPLE}`);
   });
 
-  it("garde l'onglet, la vue source et la variante", () => {
+  it("garde l'onglet, la vue source et le corrigé", () => {
+    assert.equal(
+      hrefAliasEpreuve(ANCIEN, SIMPLE, { doc: "copie", vue: "source", corrige: "claude-code" }),
+      `/epreuves/${SIMPLE}?doc=copie&vue=source&corrige=claude-code`,
+    );
+    // Ancien nom du paramètre, encore accepté.
     assert.equal(
       hrefAliasEpreuve(ANCIEN, SIMPLE, { doc: "copie", vue: "source", variante: "claude-code" }),
       `/epreuves/${SIMPLE}?doc=copie&vue=source&variante=claude-code`,
