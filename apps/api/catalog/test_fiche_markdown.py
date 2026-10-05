@@ -70,14 +70,10 @@ class FicheMarkdownTests(AvecFront, TestCase):
 
     def test_corps_markdown_selon_le_chemin_stocke(self):
         """Le texte affiché par la fiche est celui du chemin, ou rien."""
-        page = (
-            Path(__file__).resolve().parents[3]
-            / "apps/web/src/app/epreuves/[slug]/page.tsx"
-        )
+        page = Path(__file__).resolve().parents[3] / "apps/web/src/app/epreuves/[slug]/page.tsx"
         source = page.read_text(encoding="utf-8")
         onglets = (
-            Path(__file__).resolve().parents[3]
-            / "apps/web/src/components/EpreuveTabs.tsx"
+            Path(__file__).resolve().parents[3] / "apps/web/src/components/EpreuveTabs.tsx"
         ).read_text(encoding="utf-8")
         affichage = (
             Path(__file__).resolve().parents[3] / "apps/web/src/lib/affichageFiche.ts"
@@ -113,9 +109,7 @@ class FicheMarkdownTests(AvecFront, TestCase):
             self._ecrire(f"annales/{slug}/sujet.md", PHRASE_VOISINE)
             self._epreuve(slug, 2092, chemin_sujet_md=cle)
             client = MagicMock()
-            client.generate_presigned_url.return_value = (
-                "https://signed.example/enonce.md"
-            )
+            client.generate_presigned_url.return_value = "https://signed.example/enonce.md"
 
             def get_object(Bucket, Key):
                 self.assertEqual(Bucket, "bucket-test")
@@ -157,9 +151,7 @@ class FicheMarkdownTests(AvecFront, TestCase):
             self._ecrire(f"annales/{slug}/sujet.pdf", "%PDF-1.4")
             self._epreuve(slug, 2094, chemin_sujet_md=cle)
             client = MagicMock()
-            client.generate_presigned_url.return_value = (
-                "https://signed.example/enonce.md"
-            )
+            client.generate_presigned_url.return_value = "https://signed.example/enonce.md"
             client.get_object.side_effect = ClientError(
                 {
                     "Error": {"Code": "NoSuchKey", "Message": "absent"},
