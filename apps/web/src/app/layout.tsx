@@ -42,7 +42,7 @@ export default function RootLayout({
         <div className="shrink-0">
           <NavBar />
         </div>
-        <main className="min-h-0 flex-1 overflow-y-auto">{children}</main>
+        <main className="min-h-0 min-w-0 max-w-full flex-1 overflow-y-auto">{children}</main>
       </body>
     </html>
   );

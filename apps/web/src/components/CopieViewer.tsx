@@ -32,7 +32,7 @@ export function CopieViewer({ contenu }: { contenu: string }) {
 
   return (
     <article
-      className="copie-prose max-w-none text-[1rem] leading-relaxed text-plume"
+      className="copie-prose min-w-0 max-w-full text-[1rem] leading-relaxed text-plume"
       {...(html ? { dangerouslySetInnerHTML: { __html: html } } : {})}
     />
   );
