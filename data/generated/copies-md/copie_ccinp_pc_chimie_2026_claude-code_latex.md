@@ -95,7 +95,9 @@ $3+ -$
 $\frac{A : Al (aq) ; B : Al(OH)_{3}(s) ; C : [Al(OH)_{4}] (aq) ; D : Al(s)}{3+ -}$
 
 Cohérence des pentes : la frontière A/D est horizontale ( $Al + 3e = Al$, aucun $H^{+}$ échangé), la
-$3-$ fr $H$ o $0n^{+},0$ t $6$ ipè $\times$ oreu $4$ rB$/3$/ $3eD^{-}=$)a$-$ etu $0,$ nl $0$ ae $8$ f)pr.oeCnnt'teieèsrt$-$ ee $0$ Cx$,$ a $0$/c $6$ Dte $V$ umnepenaptrecnuetneqitu$-$ ée $0$ dm$,$ e $0$ o $8$ pn $V$ Htre(( $[A$ l $A$ a $ll\left($ fi $OO$ gu $HH$ r $\right)e_{4}^{3}$ 1$]+^{-}$. $+3H4^{+}H^{+}++3e3^{-}e^{-}==AAll++34HH_{2}^{2}OO$,, ssoo $\square$ iitt
+frontière B/D a une pente $-0,06 V$ par unité de pH ( $Al\left(OH\right)_{3} + 3H^{+} + 3e^{-} = Al + 3H_{2}O$, soit
+$3H^{+}$ pour $3e^{-}$) et la frontière C/D une pente $-0,08 V$ ( $[Al OH 4]^{-} + 4H^{+} + 3e^{-} = Al + 4H_{2}O$, soit
+$-0,06 \times 4/3 = -0,08$). C'est exactement ce que montre la figure 1. $\square$
 
 $E$ (V)
 0 2 4 6 8 10 12 14
@@ -149,8 +151,9 @@ donc $K = \beta_{4} K_{s}$, soit
 $\beta_{4} = \frac{K}{K_{s}} = \frac{10^{2}}{10^{-32}} = 10^{34}$
 
 Vérification par la frontière C/D. L'extrapolation de la frontière C/D ( $E = -2,08 V$ à pH $= 10$,
-pente $-0,08$) donne à pH $= 0$ : $E = -1,28 V$, soit $E^{\circ}([Al\left(OH_{\circ})_{4}]^{-}/_{\circ}Al) = -1,28 + 0,04 = -1,24 V$.
-La combinaison des deux couples donne $log(\beta_{4}K_{e}^{4}) = \frac{3 E_{1} - E_{2})}{0,06} = \frac{3 \times (-0,44)}{0,06} = -22$, d'où
+pente $-0,08$) donne à pH $= 0$ : $E = -1,28 V$, soit $E^{\circ}([Al\left(OH)_{4}]^{-}/Al) = -1,28 + 0,04 = -1,24 V$.
+$4 \circ \circ$
+La combinaison des deux couples donne $log(\beta_{4}K_{e}) = \frac{3 E_{1} - E_{2})}{0,06} = \frac{3 \times (-0,44)}{0,06} = -22$, d'où
 
 $log \beta_{4} = -22 + 56 = 34$. Les deux voies concordent. $\square$
 
@@ -177,7 +180,8 @@ $2Al(s) + 6H_{3}O^{+}(aq) -\rightarrow 2Al^{3+}(aq) + 3H_{2}(g) + 6H_{2}O(\ell)$
 
 Cette réaction échange $n = 6$ électrons. En écrivant $\Delta_{r}G^{\circ} = -nF (E_{ox}^{\circ} - E_{red}^{\circ}) = -RT lnK^{\circ}$ :
 
-$log K^{\circ} = \frac{n E (H /H_{2}) - E (Al /Al)}{0,06}\bigl( \circ + \circ 3^{+} \bigr) = \frac{6 \times (0 - (-1,68))}{0,06} = \frac{6 \times 1,68}{0,06} = 168,$
+$\circ \bigl( \circ + \circ 3+ \bigr)$
+$log K = \frac{n E (H /H_{2}) - E (Al /Al)}{0,06} = \frac{6 \times (0 - (-1,68))}{0,06} = \frac{6 \times 1,68}{0,06} = 168,$
 
 soit
 $K^{\circ} = 10^{168}$
@@ -191,8 +195,9 @@ favorable de se produire effectivement. Les $12 h$ d'agitation prescrites confir
 est cinétique, non thermodynamique. $\square$
 
 **Commentaire du correcteur.** Il faut équilibrer l'équation avant de calculer $K^{\circ}$ : le nombre
-deCs'oétnlecccoltuhrréoerne»snt $n$ atptdueénipsdeqnuddeeud $K$ xecldh'ééocpsreeistnud:rledeerceatlareancsutteœèr(ceahvqioeucman $A$ étt $l$ irt $+$ iaet $3$ icf $H$ he $o^{+}$ tisl $\rightarrow$ iee;li $A$ emn $l^{3}a^{+}$ aisv $+$ eic $l^{\frac{3}{2}}$ lf $H$ eas $u^{2}$ otobnasleotrrrvosautlveioendrasirited)u $1$. $0$ p $L^{8}r^{4}$ eo,tmcoecootqlue«.i
-
+d'électrons $n$ dépend de l'écriture retenue (avec $Al + 3H^{+} \rightarrow Al^{3+} + \frac{3}{2}H_{2}$ on trouverait $10^{84}$, ce qui
+est cohérent puisque $K$ dépend de la stœchiométrie choisie; mais il faut alors le dire). Le mot «
+Conclure » attend deux choses : le caractère quantitatif et le lien avec les observations du protocole.
 Répondre « $K$ est grand donc la réaction est totale » sans mentionner la passivation, c'est passer à
 côté de la seule information non triviale du texte.
 ### Q6
@@ -503,19 +508,19 @@ départ de la vague anodique et de la vague cathodique effectivement empruntées
 **Rédaction.** Potentiels de départ des vagues, sur électrode d'aluminium à pH $= 14$ :
 
 Réaction $E_{éq}$ (V) surpotentiel (V) départ de vague (V)
-OOxxyyddaattiioonn $HAlO\rightarrow\rightarrow[AOl(OH)_{4}]^{-} -+20,,3309 \eta\eta_{a}^{a} == ++01,,50 +-11,,8309$
-
-$2 2$
-RRéédduuccttiioonn $H[A^{2}lO(O\rightarrow H)H_{4}]^{2 -} \rightarrow Al --02,,8340 \eta^{c}\eta=^{c}<-10,0 \leqslant--1,28,430$
+Oxydation $Al \rightarrow [Al(OH)_{4}]^{-} -2,30 \eta^{a} = +0,5 -1,80$
+Oxydation $H_{2}O \rightarrow O_{2} +0,39 \eta^{a} = +1,0 +1,39$
+Réduction $H_{2}O \rightarrow H_{2} -0,84 \eta^{c} = -1,0 -1,84$
+Réduction $[Al(OH)_{4}]^{-} \rightarrow Al -2,30 \eta^{c} < 0 \leqslant -2,30$
 
 L'oxydation de l'aluminium démarre bien avant celle de l'eau ($-1,80 \ll +1,39$) : c'est elle qui est
 empruntée à l'anode. La réduction de l'eau démarre bien avant celle de l'aluminate ($-1,84 \gg -2,30$) :
 c'est elle qui est empruntée à la cathode. Les blocages cinétiques confirment donc les prévisions
 thermodynamiques de Q13.
 
-$i A_{l} \rightarrow [_{Al(OH)4]^{-}}$
-$U^{min} O_{2}$
-$= 0,04$ **V**
+$i A_{l} \rightarrow [_{Al(OH)} ]_{-}$
+$U_{min} 4$
+$= 0,04$ **V** $O^{2}$
 
 -2 -1 0 1 $E$ (V)
 $H2O \rightarrow H2$
@@ -559,8 +564,8 @@ faut « monter » sur les vagues, pas seulement les atteindre);
 — la chute ohmique $RI$ dans l'électrolyte, dans les connexions et à travers la couche d'alumine
 résiduelle qui recouvre les électrodes; $R$ dépend de la conductivité de la solution, de la distance
 entre électrodes et de leur surface immergée.
-On a donc $U = U_{min} + \vert\eta_{a}(i)\vert + \vert\eta_{c}(i)\vert + RI$, ce qui explique largement l $e_{3}$ passage de $0,04$ à $1,0 V$.
-(b) Rendement faradique. Charge débitée pendant $t = 1,0 h = 3,6 \cdot 10 s$ :
+On a donc $U = U_{min} + \vert\eta_{a}(i)\vert + \vert\eta_{c}(i)\vert + RI$, ce qui explique largement le passage de $0,04$ à $1,0 V$.
+(b) Rendement faradique. Charge débitée pendant $t = 1,0 h = 3,6 \cdot 10^{3} s$ :
 
 $Q = It = 50 \cdot 10^{-3} \times 3,6 \cdot 10^{3} = 1,8 \cdot 10^{2} C, n(e^{-}) = \frac{Q}{F} = \frac{1,8 \cdot 10^{2}}{10^{5}} = 1,8 \cdot 10^{-3} mol.$
 
@@ -663,13 +668,13 @@ puis, conjointement,
 
 (3) $BDCH^{-} + HO^{-} -\rightarrow BDC^{2-} + H_{2}O (K^{\circ} = 10^{14-4,5} = 10^{9,5})$
 
-sréoaitctgiloonbsalseomntenqtua $B$ n $D$ ti $C$ ta $H$ t $i_{2}$ v $+$ es, $2$ l $H$ e $O$ t $i^{-}$ tra $\rightarrow$ ge $B$ e $D$ st $Ce^{2}x^{-}$ p $+$ loi $2$ ta $Hb_{2}$ le $O$.. Toutes ces constantes sont très grandes : les
-
+soit globalement $BDCH_{2} + 2HO^{-} \rightarrow BDC^{2-} + 2H_{2}O$. Toutes ces constantes sont très grandes : les
+réactions sont quantitatives, le titrage est exploitable.
 Lecture des courbes.
 — $0 \leqslant V < V_{e1} = 16 mL$ **:** réaction (1). La conductivité corrigée décroît fortement, car les ions
 $H_{3}O^{+}$ ( $\lambda = 35 mS \cdot m^{2} \cdot mol^{-1}$, très mobiles) sont remplacés par des ions $Na^{+}$ ( $\lambda = 5$) beaucoup
-— mt $Vr_{e}$ i $o_{1}$ qiun $=$ es $1$ (c $6$ lo'an $m$ cdiu $L$ dcet**:** efpourrrtesm.esLitèeréeppHuéqisuréei)vs.taeLleefnapcibeH,lemn(ea $1$ rp$,$ q $8$ rué $\rightarrow$ séeen $3$ pt)ea,rpimalasprodusepéstpauuarrte nld'eaetc,pidceeanrtfeol'radtceridelasetcatoénruté.rpbhetacloinqduuecptrimenéd-
-
+moins conducteurs. Le pH reste faible ( $1,8 \rightarrow 3$), imposé par l'acide fort restant.
+— $V_{e1} = 16 mL$ **:** première équivalence, marquée par la rupture de pente de la courbe conductimétrique (l'acide fort est épuisé). Le pH ne présente pas de saut net, car l'acide téréphtalique prend
 immédiatement le relais.
 — $16 < V < V_{e2} = 29 mL$ **:** réactions (2) et (3) simultanées. La conductivité croît lentement :
 on remplace une molécule neutre par des ions ( $Na^{+}$ puis $BDCH^{-}$, $\lambda \approx 3$, puis $BDC^{2-}$, $\lambda \approx 7$),
@@ -677,8 +682,8 @@ mais ces anions organiques volumineux sont peu mobiles, d'où une pente faible. 
 régulièrement en traversant les deux domaines : c'est une zone tampon, et à la demi-équivalence
 globale ( $V \approx 22,5 mL$) on lit $pH \approx 4,0 = \frac{1}{2}(pK_{A1}+pK_{A2})$, ce qui confirme le caractère simultané
 des deux titrages.
-— $V$ u $n_{e2}$ e $=$ no $2$ u $9$ ve $m$ ll $L$ e r**:** uspetcuorneddeeéqpuenivtaelecnocned,umctairmqéutéreiqcueet.te fois par un saut de pH net ( $\approx 5 \rightarrow 11$) et par
-
+— $V_{e2} = 29 mL$ **:** seconde équivalence, marquée cette fois par un saut de pH net ( $\approx 5 \rightarrow 11$) et par
+une nouvelle rupture de pente conductimétrique.
 — $V > 29 mL$ **:** excès de soude. La conductivité croît fortement ( $HO^{-}$, $\lambda = 20$, second ion le plus
 mobile après $H_{3}O^{+}$) et le pH se stabilise vers $11,9$.
 
@@ -686,8 +691,9 @@ Les trois pentes successives (forte négative, faiblement positive, fortement po
 observées sur la figure 4. $\square$
 
 $\sigma_{corrigée}$
-100,,,062 $H^{3}p^{O}$ e $n^{+}$ t $e^{\rightarrow}<^{N}0^{a^{+}} B_{pente > 0 faible}^{DCH2\rightarrow BDC^{2-}} p_{ente > 0 forte}^{excès HO^{-}}$
-
+1,0 $H_{3O}+_{\rightarrow Na}+ B_{DCH2\rightarrow BDC}2- e_{xcès} H_{O^{-}}$
+0,6 pente $< 0 p_{ente} > 0 f_{aible} p_{ente} > 0 f_{orte}$
+0,2
 0 10 $V_{e1}$ 20 $V_{e}3_{2}$ 0 40 50 $V$ (mL)
 
 **Figure 7** – Allure de la courbe conductimétrique corrigée et interprétation de ses trois portions.
@@ -762,9 +768,10 @@ réactifs étant en large excès : c'est une dégénérescence de l'ordre).
 
 **Rédaction.** Sur le réacteur entier, en régime permanent, pour $Al^{3+}$ :
 
-$0 = Qc_{0} - Qc - k c\mathcal{V} =\Rightarrow Q(c_{0} - c) = k c\mathcal{V} =\Rightarrow \tau = \frac{\mathcal{V}}{Q} = \frac{c_{0} - c}{kc} = \frac{X}{k(1 - X)}.$
+$0 = Q\{\}\{c\}_{0} - \{Q\}\{c\} - k\{\}c\{\mathcal{V}\} =\Rightarrow Q(c_{0} - c) = k c\mathcal{V} =\Rightarrow \tau = \frac{\mathcal{V}}{Q} = \frac{c_{0} - c}{kc} = \frac{X}{k(1 - X)}.$
 
-e $\{_{n}\}_{t}\{_{ré}\}_{e}$ s $\{_{o}\}_{r}\{_{ti}\}_{e} c_{ons}\{_{om}\}\{_{m}\}_{ation}$
+consommation
+entrée sortie
 
 Numériquement :
 $\tau = \frac{0,80}{5,0 \times 0,20} = \frac{0,80}{1,0} =\Rightarrow \tau = 0,80 min = 48 s$
@@ -793,10 +800,10 @@ s'écrit : la variation d'enthalpie du flux entre entrée et sortie est nulle. E
 de réaction à $T_{entrée}$ puis un échauffement du flux sortant :
 
 $\circ \circ \dot$
-$\Delta_{r}H \dot{\xi}+D_{m} C_{moy} \Delta T = 0 =\Rightarrow \Delta T = \frac{-\Delta_{r}H \xi}{\rho QC_{moy}}.$
+$\{\Delta_{r}\}H\{ \dot{\xi}\}+D\{ m C\}_{m}\{_{oy} \Delta T\} = 0 =\Rightarrow \Delta T = \frac{-\Delta_{r}H \xi}{\rho QC_{moy}}.$
 
-$\{_{réa}\}_{c}\{_{tion}\} \{_{échau}\}_{ff}\{_{ement}\}$
-
+réaction
+échauffement
 Le débit d'avancement vaut $\dot{\xi} = Qc_{0} X = 300\times1,0\times0,80 = 2,4\cdot10^{2} mol \cdot min^{-1}$, et $D_{m} = 1\times300 =$
 $3,0 \cdot 10^{2} kg \cdot min^{-1}$. D'où
 
@@ -813,8 +820,9 @@ il n'y a donc pas de risque d'emballement thermique, et le réacteur peut foncti
 On notera toutefois que $\Delta T$ est proportionnel à $c_{0}$ : doubler la concentration entrante doublerait
 l'échauffement, et une régulation deviendrait nécessaire. $\square$
 
-**Commentaire du correcteur.** Le signe est la première chose à contrôler : une réaction exothermique en réacteur adiabatique réchauffe $\bigl[$ le milieu; obtenir $\Delta T < 0\bigr]$ signale une erreur de signe sur
-$\Delta_{r}H^{\circ}$. L'homogénéité est la deuxième : $\frac{kJ \cdot mol^{-1} \times mol \cdot L^{-1}}{kg \cdot L^{-1} \times kJ \cdot K^{-1} \cdot kg^{-1}} = K$. Enfin le mot « Commen-
+**Commentaire du correcteur.** Le signe est la première chose à contrôler : une réaction exothermique en réacteur adiabatique réchauffe le milieu; obtenir $\Delta T < 0$ signale une erreur de signe sur
+$\Delta_{r}H$ . L'homogénéité est la deuxième : $\frac{kJ \cdot mol^{-1} \times mol \cdot L^{-1}}{kg \cdot L^{-1} \times kJ \cdot K^{-1} \cdot kg^{-1}} = K$. Enfin le mot « Commen-
+$\circ \bigl[ \bigr]$
 
 ter » attend une confrontation à la fenêtre de température donnée par l'énoncé en partie I.3, pas
 une phrase générale sur l'exothermicité.
@@ -876,8 +884,8 @@ de moins de $10 eV$ (critère imposé) et dont le recouvrement est non nul. On r
 
 **Rédaction.** Prenons l'axe de la liaison O–H comme axe de quantification (noté $\zeta$ pour ne pas le
 confondre avec l'axe $Oz$ du complexe).
-**t** $4$ **i**$,$ **o** $0$ **n** C $e$, $V$ rli't $<$ OèrAe $10$ é $2$ n $esV$ edrge:éitln'ioqtxueyrea.gcè $\vert$ t $E$ nioe $($ n $H$ rep $1$ so $s$ tes$)$ s$-$ nibol $E$ ne. $($ l $O$ ian $2s$ te$)$. $\vert =$ En $\vert -$ rev $1$ a $3$ n$,6$ ch $+$ e $3\vert3E,9(H\vert =1s2)0-,3EeV(O>2p1)0\vert e=V\vert$:$-$ **p** $1$ **a** $3$ **s**$,6$ **d** $+$**'in** $1$ **t** $7$ **e**$,$ **r** $6$ **a** $\vert$ **c** $=$**-**
-
+Critère énergétique. $\vert E(H1s) - E(O2s)\vert = \vert - 13,6 + 33,9\vert = 20,3 eV > 10 eV$ : **pas d'interac-**tion, l'OA $2s$ de l'oxygène reste non liante. En revanche $\vert E(H1s) - E(O2p)\vert = \vert - 13,6 + 17,6\vert =$
+$4,0 eV < 10 eV$ : interaction possible.
 Critère de recouvrement. Parmi les trois OA $2p$ de l'oxygène, seule $2p_{\zeta}$ (dirigée selon l'axe internucléaire) a un recouvrement non nul avec $1s$ (H) : elle donne une OM liante $\sigma$ et une OM antiliante
 $\sigma^{\ast}$. Les deux autres, $2p_{\xi}$ et $2p_{\eta}$, perpendiculaires à l'axe, ont un recouvrement nul avec $1s$ (les
 contributions des deux lobes se compensent) : elles restent **non liantes** et **dégénérées**.
@@ -1022,8 +1030,8 @@ schéma.
 ### Q26
 
 **Stratégie.** On numérote la chaîne, on repère les carbones asymétriques, on classe leurs quatre
-seunbpstlaitçuaannttslesesluobnslteitsuraèngtles $4$ dàe lC'aarhrinè-rIen.gLolad-fiPgruerloeg8(CdeIPss)i,npeuliessodneulixt l $O$ e $H$ senesndleiariostoantsiognra $1$ ss $\rightarrow$ es $2$ ( $\rightarrow$ ver $3$ s
-
+substituants selon les règles de Cahn-Ingold-Prelog (CIP), puis on lit le sens de rotation $1 \rightarrow 2 \rightarrow 3$
+en plaçant le substituant $4$ à l'arrière. La figure 8 dessine les deux $OH$ en liaisons grasses (vers
 l'avant), donc les deux H sont à l'arrière : la lecture est directe.
 
 **Rédaction.** La chaîne principale est $HO_{2}C$– $CHOH$– $CHOH$– $CO_{2}H$ : c'est un acide butanedioïque
@@ -1032,8 +1040,8 @@ $CO_{2}H$ et un $CHOHCO_{2}H$) : ce sont deux centres stéréogènes.
 Classement CIP en $C_{2}$ : $OH$ (O) $> CO_{2}H$ (C : O,O,O) $> C_{3}$ (C : O,C,H) $> H$. Même classement
 en $C_{3}$, par symétrie de la molécule.
 Sur la figure 8, $C_{2}$ (sommet du bas) porte : $CO_{2}H$ en haut à gauche, $C_{3}$ en haut à droite, $OH$
-vseenrss lheobraaisreen: l $C$ iaiseosnt g **R** ra. sEsen, $CH$ im(spomlicmiteetvdeurshl'aaurtr)iè,r $O$ e. $H$ Enpotionutrenvaenrts $O$ le $H$ ha $\rightarrow$ ut $C$ e $On_{2}$ l $H$ iai $\rightarrow$ son $Cg_{3}$,raosnsed,é $C$ cr $O$ it $H$ le
-$2 3 2$
+vers le bas en liaison grasse, $H$ implicite vers l'arrière. En tournant $OH \rightarrow CO_{2}H \rightarrow C_{3}$, on décrit le
+sens horaire : $C_{2}$ est **R**. En $C_{3}$ (sommet du haut), $OH$ pointe vers le haut en liaison grasse, $CO_{2}H$
 vers le bas à droite, $C_{2}$ vers le bas à gauche; $OH \rightarrow CO_{2}H \rightarrow C_{2}$ est également horaire : $C_{3}$ est **R**.
 
 acide $(2R,3R)$-2,3-dihydroxybutanedioïque
@@ -1222,13 +1230,15 @@ carbone benzylique de $BnBr$ du côté opposé au brome; la liaison $C$– $O$ s
 liaison $C$– $Br$ se rompt, via un état de transition à cinq liaisons partielles :
 
 $- \ddagger -$
-$R$– $O + PhC_{Bn}H_{2 –B}–_{r}Br -\rightarrow [R$– $O\cdot\cdot\cdot CH_{2}Ph\cdot\cdot\cdot Br] -\rightarrow R$– $O$– $CH_{2}Ph + Br$
+$R$– $O + PhCH_{2}$– $Br -\rightarrow [R$– $O\cdot\cdot\cdot CH_{2}Ph\cdot\cdot\cdot Br] -\rightarrow R$– $O$– $CH_{2}Ph + Br$
+**Bn–Br**
 
 Le carbone attaqué est primaire (peu encombré) et benzylique (l'état de transition est stabilisé par
 recouvrement avec le système $\pi$ du cycle) : les conditions sont idéales pour une $S_{N}2$ rapide. L'ion
 bromure est un bon nucléofuge ( $HBr$ est un acide fort, $Br^{-}$ une base très faible et polarisable).
 
-**attaque dorsale départ de** $Br-$
+**attaque dorsale** $-$
+**départ de** $Br$
 $H Ph$
 $R$– $\ddot{O}^{\ominus} C Br$
 
@@ -1388,7 +1398,8 @@ $1 + \frac{KV}{V_{a}}$
 
 En répétant $n$ fois l'opération avec $V/n$ à chaque fois, chaque extraction laisse la fraction $\frac{1}{1 + x/n}$,
 
-d'où $\bigl( \bigr)_{n}$
+d'où $n$
+$\bigl( \bigr)$
 $f_{n} = \frac{1}{1 + x/n} .$
 
 Or, par la formule du binôme, $\Bigl(1 + \frac{x}{n}\Bigr)^{n} = 1 + n \cdot \frac{x}{n} + \bigl(_{2}^{n}\bigr)\frac{x^{2}}{n^{2}} + \cdot\cdot\cdot > 1 + x$ dès que $n \geqslant 2$ et $x > 0$.
@@ -1549,8 +1560,8 @@ groupes carbonyle attracteurs, et la base conjuguée est fortement stabilisée p
 Q42). Son $pK_{A}$ est de l'ordre de $9$– $10$, comparable à celui d'un phénol.
 — $H_{2}SO_{4}$ et **APTS** sont des acides : ils protoneraient le substrat et diminueraient sa nucléophilie.
 Exclus.
-— Lauar **p** ai **y** t **r** p **id** ou **in** r **e** coenststuanneteba $1$ s $0e_{5-}$ f $a_{1}i_{0}$ b $=$ le $1$ ( $p0K_{A -5}$, edlulepeysrtidniéngiulimgea $\approx$ bl $5$ e). :Elxacrluéae.ction $ImH+Py \rightarrow Im^{-}+PyH^{+}$
-
+— La **pyridine** est une base faible ( $pK_{A}$ du pyridinium $\approx 5$) : la réaction $ImH+Py \rightarrow Im^{-}+PyH^{+}$
+aurait pour constante $10^{5-10} = 10^{-5}$, elle est négligeable. Exclue.
 — $CH_{3}MgBr$ est certes une base très forte ( $pK_{A}(RH/RMgX) = 40$– $44$) mais c'est aussi un nucléophile puissant : il additionnerait sur les carbonyles de l'imide. Exclu.
 — $NaOH$ est une base de force suffisante, mais $HO^{-}$ est nucléophile : il ouvrirait l'imide par additionélimination (hydrolyse); de plus, il s'emploie en milieu aqueux, incompatible avec l'alkylation
 ultérieure. Exclu.
@@ -1578,7 +1589,8 @@ $O O O$
 $CH CH CH$
 $C C C$
 $\ominus CH CH CH$
-$N C OBn \leftarrow\rightarrow N C OBn \leftarrow\rightarrow N C OBn$
+$N OBn \leftarrow\rightarrow N OBn \leftarrow\rightarrow N OBn$
+$C C C$
 
 $O O^{\ominus} O$
 (a) (b) (c)
@@ -1600,7 +1612,8 @@ frontalière haute occupée à plus grand coefficient), ce que confirme la struc
 
 **Commentaire du correcteur.** Il faut trois formes mésomères, pas deux : oublier l'un des deux
 carbonyles fait perdre l'argument de l'équivalence. Attention également au formalisme : les flèches de
-metéésqoumiléirbireesoesnttsàandcotuibonlenpéosianntes dsiimscpulsesi(o $\leftarrow$ n $\rightarrow$. E)n, fijanm, laaiscdheasrgfleèc$-$ h $1$ esddo'iétqaupilpibarreaî—trecsounrfocnhdarqeueméfosrommeé.rie
+mésomérie sont à double pointe simple ( $\leftarrow\rightarrow$), jamais des flèches d'équilibre — confondre mésomérie
+et équilibre est sanctionné sans discussion. Enfin, la charge $-1$ doit apparaître sur chaque forme.
 ### Q43
 
 **Stratégie.** On compare **4bis** et le composé **5** de la figure 11 : l'azote porte désormais un groupe
@@ -1647,8 +1660,9 @@ alcool libre, très dilué.
 — **Bande intense vers** $1675 cm^{-1}$ **:** vibration d'élongation $C=O$ du carbonyle restant (table :
 $1675$– $1750 cm^{-1}$). Sa position à la borne inférieure de l'intervalle est significative : il s'agit d'un
 carbonyle d'amide (lactame), dont la liaison $C=O$ est affaiblie par la délocalisation du doublet
-fdleoerntloe'amztiobetrneet(da $N$'uo–n $C$ gdr $=$ ea. $O$ nUd $\leftrightarrow$ nmeo $N$ st $m^{\oplus}$ ere $=$ no $C$ tu–du $O$ in $p^{\ominus}$ eo)lcaé:itrloe'onrdederaelbasdoleirabliiesaoriasnoien $C$ nt $=$ dip $O$ mluienttôuteà,vselaarscf $1$ oorn $7$ ts $1$ et $0$ av–na $1$ tre $7$ ia $4$ dt $0$ ieo $c$ nf $m$ or $a^{-}$ c $u^{1}$ e.caLou'usinsrist,eddneosintlacé
-
+de l'azote ( $N$– $C=O \leftrightarrow N^{\oplus}=C$– $O^{\ominus}$) : l'ordre de liaison diminue, la constante de force aussi, donc
+le nombre d'onde. Un ester ou une cétone absorberaient plutôt vers $1710$– $1740 cm^{-1}$. L'intensité
+forte tient au grand moment dipolaire de la liaison $C=O$ et à sa forte variation au cours de la
 vibration.
 Ce que le spectre prouve. L'apparition de la bande $O$– $H$ et la subsistance d'une seule bande
 carbonyle confirment la **mono-réduction** : $NaBH_{4}$, hydrure doux, n'a réduit qu'un des deux groupes
@@ -1723,7 +1737,9 @@ $H_{2}C CH_{2} C$
 $O$
 9
 
-**F** adcé **i** tp **g** irv **u** oa **r** tto **e** ionna **2** t **2** aioc–nid.Me eétcadnéipsmaret sdi'meapulifiaéssidsetélapatrraln'aszfootrem(aitoinon $N8$-ac $\rightarrow$ yli $9$ mi:nmiuomn)o,-raéddduitcitoionndeenl'éhtéhmainaoml ipnuails,
+**Figure 22** – Mécanisme simplifié de la transformation $8 \rightarrow 9$ : mono-réduction en hémiaminal,
+activation acide et départ d'eau assisté par l'azote (ion $N$-acyliminium), addition de l'éthanol puis
+déprotonation.
 
 Pourquoi cette séquence échoue-t-elle sur 6? L'énoncé signale que la même suite appliquée à **6**
 ne donne pas **7**. La différence entre **6** et l'hémiaminal issu de **8** est la présence des deux groupes $OBn$
@@ -1746,9 +1762,9 @@ deux rôles simultanés, et la question insiste sur « le site responsable » : 
 deux azotes de l'hétérocycle.
 
 **Rédaction.** Rôles de l'imidazole.
-1. **B** $H$ sil $C$ **a** y **s** l $l$ e) **e**.e:Stialln'icsoanpliutsiea,tllieeoncmhdlioelirelu'uhreédmdev'ihaieymndidrnroaagli.ètnSaeocnfiod $p$ rem $K$ eétpdl'aeorn $6$ l$,$ ar $9$ iss(iqdlyuolenarntaiéioten,) e(sn $R$ utffi–re $O$ t $H$ alaur $+$ tgree $T$ ms $B$,e $S$ lnat $C$ dp $l$ éo $\rightarrow$ purro $R$ nt–ee $O$ cutt $T$ iroa $B$ nl $S$ isde $+$ ur
-
-$A$
+1. **Base** : il capte le chlorure d'hydrogène formé par la silylation ( $R$– $OH + TBSCl \rightarrow R$– $OTBS +$
+$HCl$). Sans lui, le milieu deviendrait acide et l'on risquerait, entre autres, la déprotection du
+silyle et l'ionisation de l'hémiaminal. Son $pK_{A}$ de $6,9$ (donnée) suffit largement pour neutraliser
 un acide fort.
 2. **Catalyseur nucléophile** : il attaque d'abord $TBSCl$ pour former un ion $N$-silylimidazolium,
 dans lequel l'imidazole neutre est un bien meilleur nucléofuge que $Cl^{-}$ ; l'alcool, nucléophile
@@ -1866,7 +1882,8 @@ La double liaison obtenue est de configuration $E$, la moins encombrée, conform
 composé **12**.
 
 **1)** $CH3COCH3$**, LDA, THF,** $-78 \circ$ **C**
-$CrO3$**, pyridine 2) hydrolyse**
+$CrO$ **, pyridine**
+$3$ **2) hydrolyse**
 11 $R$– $CH(OH)CH_{2}COCH_{3}$
 $R$– $CHO$
 $R$– $CH_{2}OH$ (cétol)
@@ -1874,7 +1891,8 @@ $R$– $CH_{2}OH$ (cétol)
 $HO^{-}$**,** $\Delta$ **(E1cb)**
 12 : $R$– $CH=CH$– $COCH_{3}$ ( $E$)
 
-é **F** n **i** o **g** l **u** at **r** e **e** p **2** r **5** éfo–rSmééqudeenpcreoppraonpoonseé,eppuoiusrcr $1$ o $1$ to $\rightarrow$ nis $1$ a $2$ tio: noxeynda $\alpha$ t-iéonnomneéncoangéjueg, uaéldeo. lisation croisée dirigée sur
+**Figure 25** – Séquence proposée pour $11 \rightarrow 12$ : oxydation ménagée, aldolisation croisée dirigée sur
+énolate préformé de propanone, puis crotonisation en $\alpha$-énone conjuguée.
 
 Contrôle du bilan de matière. Chaîne de **11** : $3$ carbones. Aldéhyde : $3$ carbones. Propanone : $3$
 carbones. Cétol : $6$ carbones. Après perte d'eau : $N$– $CH_{2}$– $CH_{2}$– $CH=CH$– $CO$– $CH_{3}$, soit $6$ carbones
@@ -1939,8 +1957,8 @@ d'où le $pK_{A}$ anormalement bas.
 2. Addition conjuguée $1,4$ : le carbone $2$ de l'énolate (site nucléophile le plus « mou », et celui qui
 porte le plus grand coefficient dans l'orbitale frontalière haute occupée) attaque le carbone $\beta$ de
 la butènone — celui qui porte le plus grand coefficient dans la BV de l'énone, comme l'indique
-lv'eércsrilt'uorxeygdèensefo:riml sees fmorémsoemuènreésn $C$ ol $=$ at $C$ e–. $C=O \leftrightarrow \oplus C$– $C=C$– $O^{\ominus}$. Le doublet $\pi$ de $C=C$ se déplace
-
+l'écriture des formes mésomères $C=C$– $C=O \leftrightarrow \oplus C$– $C=C$– $O^{\ominus}$. Le doublet $\pi$ de $C=C$ se déplace
+vers l'oxygène : il se forme un énolate.
 3. Protonation : cet énolate arrache un proton à l'éthanol du milieu, ce qui donne la cétone et
 régénère l'éthanolate : le cycle catalytique est bouclé.
 

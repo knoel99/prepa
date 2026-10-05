@@ -111,13 +111,14 @@ coté : sans les deux ordonnées $130$ et $0$ explicitement demandées, la quest
 **Stratégie.** L'aire sous la courbe de vitesse est la distance parcourue : on écrit $z_{s}(t_{3})$ comme l'aire
 du trapèze de la figure 2, ce qui donne $t_{3}$. On compare ensuite $t_{3}$ à $6$ min, puis l'accélération
 $a_{1} = v_{nom}/t_{1}$ au niveau exigé au Tableau 2.
-**Rédaction.** Durée. Par définition $v_{s} = z\dot_{s}$ et $z_{s}(t_{0}) = 0$, donc
+**Rédaction.** Durée. Par définition $v_{s} = \dot{z}_{s}$ et $z_{s}(t_{0}) = 0$, donc
 
 $z_{s}(t_{3}) = \int_{t0}^{t3} v_{s}(t)dt.$
 
 Le profil de vitesse est le trapèze de bases $t_{3} - t_{0} = t_{3}$ et $t_{2} - t_{1}$, de hauteur $v_{nom}$ :
 
-$z_{s}(t_{3}) = \frac{v_{nom}}{2}\Bigl[(t_{3} - t_{0}) + (t_{2} - t_{1})\Bigr] = v_{nom}\Bigl[t_{3} - \frac{t_{1}}{2} - \frac{t_{3} - t_{2}}{2}\Bigr].$
+$z_{s}(t_{3}) = \frac{v_{nom}}{2} (t_{3} - t_{0}) + (t_{2} - t_{1}) = v_{nom} t_{3} - \frac{t_{1}}{2} - \frac{t_{3} - t_{2}}{2} .$
+$\Bigl[ \Bigr] \Bigl[ \Bigr]$
 
 Avec $t_{1} = 40$ s, $t_{3} - t_{2} = 40$ s et $v_{nom} = 0,5$ m $\cdot s^{-1}$ :
 
@@ -133,9 +134,8 @@ Confort. Sur $[t_{0},t_{1}]$ l'accélération est constante et la vitesse passe 
 $a_{1} = \frac{v_{nom}}{t_{1}} = \frac{0,5}{40} = 1,25 \times 10^{-2}$ m $\cdot s^{-2}.$
 
 Sur $[t_{2},t_{3}]$ l'accélération vaut $-a_{1}$ et la vitesse passe de $v_{nom}$ à $0$ en $t_{3} - t_{2} = 40$ s : la valeur
-$\vert t--a_{1}t\vert ==v_{n}t_{o}._{m}$ L$/($'a $t_{3}$ cc$-$ él $té_{2}$ r$)$ a $=$ tio $1$ n$,2$ s $5$ ou $\times$ h $1$ a $0$ i $t^{-}é^{2}$ emne $\cdot s^{-}$ p $r^{2}$ eensdt dcoohnécreqnuteelaevsevcallaeuprrséc $0$ éedten $\pm$ t $a$ e, ,ced'qouùi valide la donnée
-
-$3 2 1 1$
+$\vert-a_{1}\vert = v_{nom}/(t_{3} -t_{2}) = 1,25\times10^{-2}$ m $\cdot s^{-2}$ est cohérente avec la précédente, ce qui valide la donnée
+$t_{3} - t_{2} = t_{1}$. L'accélération souhaitée ne prend donc que les valeurs $0$ et $\pm a_{1}$, d'où
 
 $\vert a_{s}\vert_{max} = a_{1} = 1,25 \times 10^{-2}$ m $\cdot s^{-2} \leqslant a_{max} = 1,5 \times 10^{-2}$ m $\cdot s^{-2}$
 
@@ -190,21 +190,23 @@ coïncidents de $ct$ et de $ta$ ont la même vitesse. On calcule donc la vitesse
 **au tambour**, solide en rotation autour d'un axe fixe, par la formule du champ des vitesses (torseur
 cinématique).
 **Rédaction.** Le tambour $ta$ est en liaison pivot d'axe $(O_{ta},\vec{x})$ avec le sol $0$, supposé galiléen ; son
-torseur cinématique en $O_{ta}$ est $\{\mathcal{V}_{ta/0}\} = \{\omega_{ta}\vec{x}; \vec0\}_{Ota}$ puisque $O_{ta}$ est fixe. Le point de tangence
-dpuoinbtridnonhnoreizontal est au sommet du tambour, soit $-O-_{t}-_{a}-I\rightarrow_{ta} = R_{ta}\vec{z}$. La formule de changement de
-
-$V\vec_{Ita,ta/0} = V\vec_{Ota,ta/0} + \Omega\vec_{ta/0} \wedge -O-_{t}-_{a}-I\rightarrow_{ta} = \vec0 + \omega_{ta}(t)\vec{x} \wedge R_{ta}\vec{z} = -R_{ta} \omega_{ta}(t)\vec{y},$
+torseur cinématique en $O_{ta}$ est $\{\mathcal{V}_{ta/0}\} = \{\omega_{ta}\vec{x}; \vec{0}\}_{Ota}$ puisque $O_{ta}$ est fixe. Le point de tangence
+$----\rightarrow$
+du brin horizontal est au sommet du tambour, soit $O_{ta}I_{ta} = R_{ta}\vec{z}$. La formule de changement de
+point donne
+$----\rightarrow$
+$\vec{V}_{Ita,ta/0} = \vec{V}_{Ota,ta/0} + \vec{\Omega}_{ta/0} \wedge O_{ta}I_{ta} = \vec{0} + \omega_{ta}(t)\vec{x} \wedge R_{ta}\vec{z} = -R_{ta} \omega_{ta}(t)\vec{y},$
 
 car $\vec{x} \wedge \vec{z} = -\vec{y}$. Le réducteur impose $\omega_{ta}(t) = k_{red} \omega_{m}(t)$. L'hypothèse de non-glissement du câble
-sur le tambour s'écrit $V\vec_{Ita,ct/ta} = \vec0$, c'est-à-dire $V\vec_{Ita,ct/0} = V\vec_{Ita,ta/0}$. D'où
+sur le tambour s'écrit $\vec{V}_{Ita,ct/ta} = \vec{0}$, c'est-à-dire $\vec{V}_{Ita,ct/0} = \vec{V}_{Ita,ta/0}$. D'où
 
-$V\vec_{Ita,ct/0} = -R_{ta} k_{red} \omega_{m}(t)\vec{y}$
+$\vec{V}_{Ita,ct/0} = -R_{ta} k_{red} \omega_{m}(t)\vec{y}$
 
 Le signe traduit le choix d'orientation : pour $\omega_{m} > 0$ le tambour enroule le câble, et le brin horizontal
 se déplace vers le tambour, dans le sens $-\vec{y}$. $\square$
 
 **Commentaire du correcteur.** Deux points valent des points. D'abord écrire le vecteur vitesse,
-pas seulement sa norme : la question demande $V\vec_{Ita,ct/0}$, et c'est l'orientation qui permettra ensuite de
+pas seulement sa norme : la question demande $\vec{V}_{Ita,ct/0}$, et c'est l'orientation qui permettra ensuite de
 propager les signes jusqu'à $v(t)$. Ensuite énoncer la relation de non-glissement sous sa vraie forme
 (égalité des vitesses des points coïncidents des deux solides, autrement dit vitesse de glissement
 nulle), et non « le câble va à la vitesse du tambour » : c'est l'hypothèse qui autorise le transfert,
@@ -228,9 +230,9 @@ $R_{pr}$.
 Le brin $I_{ta}I_{pr1}$ est dirigé par $\vec{y}$ et le brin $I_{pr2}I_{pcp2}$ par $\vec{z}$ ; en suivant le câble depuis l'ancrage
 jusqu'au tambour, la tangente orientée vaut $-\vec{z}$ en $I_{pcp2}$ (le câble descend vers $I_{pr2}$) et $-\vec{y}$ en $I_{ta}$
 (le brin part vers le tambour, situé à gauche). L'égalité des composantes tangentielles s'écrit donc
-$V\vec_{Ita,ct/0} \cdot (-\vec{y}) = V\vec_{Ipcp2,ct/0} \cdot (-\vec{z})$, soit
+$\vec{V}_{Ita,ct/0} \cdot (-\vec{y}) = \vec{V}_{Ipcp2,ct/0} \cdot (-\vec{z})$, soit
 
-$V\vec_{Ita,ct/0} \cdot \vec{y} = V\vec_{Ipcp2,ct/0} \cdot \vec{z}$
+$\vec{V}_{Ita,ct/0} \cdot \vec{y} = \vec{V}_{Ipcp2,ct/0} \cdot \vec{z}$
 
 $\square$
 
@@ -239,20 +241,20 @@ $\square$
 mou peut se raccourcir géométriquement entre deux points sans que ses points matériels se déplacent
 ; et sans l'hypothèse de non-glissement sur la poulie de renvoi, le brin amont et le brin aval pourraient
 défiler à des vitesses différentes. Citer les trois hypothèses, dans les termes de l'énoncé, est ce qui est
-attendu. Attention aussi à ne pas écrire l'égalité des vecteurs $V\vec_{Ita,ct/0} = V\vec_{Ipcp2,ct/0}$ : ils n'ont même
+attendu. Attention aussi à ne pas écrire l'égalité des vecteurs $\vec{V}_{Ita,ct/0} = \vec{V}_{Ipcp2,ct/0}$ : ils n'ont même
 pas la même direction, seule l'égalité des composantes tangentielles a un sens.
 
 **Question 5**
 
 **Stratégie.** On applique une seconde fois la relation de non-glissement, cette fois entre le câble et
 la poulie de contrepoids, puis on injecte le résultat de Q3 via Q4.
-**Rédaction.** Le non-glissement entre $ct$ et $pcp$ au point $I_{pcp2}$ s'écrit $V\vec_{Ipcp2,ct/pcp} = \vec0$, donc
-$V\vec_{Ipcp2,pcp/0} = V\vec_{Ipcp2,ct/0}$. Ce vecteur est porté par $\vec{z}$ (le brin y est vertical) et la relation de Q4 donne
+**Rédaction.** Le non-glissement entre $ct$ et $pcp$ au point $I_{pcp2}$ s'écrit $\vec{V}_{Ipcp2,ct/pcp} = \vec{0}$, donc
+$\vec{V}_{Ipcp2,pcp/0} = \vec{V}_{Ipcp2,ct/0}$. Ce vecteur est porté par $\vec{z}$ (le brin y est vertical) et la relation de Q4 donne
 sa composante :
-$V\vec_{Ipcp2,pcp/0} \cdot \vec{z} = V\vec_{Ita,ct/0} \cdot \vec{y} = -R_{ta} k_{red} \omega_{m}(t).$
+$\vec{V}_{Ipcp2,pcp/0} \cdot \vec{z} = \vec{V}_{Ita,ct/0} \cdot \vec{y} = -R_{ta} k_{red} \omega_{m}(t).$
 
 Ainsi
-$V\vec_{Ipcp2,pcp/0} = -R_{ta} k_{red} \omega_{m}(t)\vec{z}$
+$\vec{V}_{Ipcp2,pcp/0} = -R_{ta} k_{red} \omega_{m}(t)\vec{z}$
 
 On reconnaît la grandeur notée $v_{ct}(t)$ en partie C : $v_{ct}(t) = -R_{ta}k_{red}\omega_{m}(t)$. $\square$
 
@@ -270,14 +272,14 @@ $pcp$ et $cp$, et le câble d'équilibrage est fixé au contrepoids, solide en t
 **Rédaction.** La poulie $pcp$ est en liaison pivot d'axe $(O_{pcp},\vec{x})$ avec le contrepoids $cp$. Le point
 $O_{pcp}$ appartient à cet axe, donc il est fixe dans le mouvement de $pcp$ par rapport à $cp$ :
 
-$V\vec_{Opcp,pcp/cp} = \vec0 =\Rightarrow V\vec_{Opcp,pcp/0} = V\vec_{Opcp,cp/0}.$
+$\vec{V}_{Opcp,pcp/cp} = \vec{0} =\Rightarrow \vec{V}_{Opcp,pcp/0} = \vec{V}_{Opcp,cp/0}.$
 
 Par ailleurs le contrepoids $cp$ est en translation rectiligne verticale par rapport au sol : tous ses points
 ont la même vitesse $v_{cp}(t)\vec{z}$. Le câble d'équilibrage $ceq$ a l'une de ses extrémités fixée au contrepoids,
 et son brin inférieur est rectiligne, vertical, inextensible et tendu : le point de $ceq$ coïncidant avec
-$O_{pcp}$ a donc la même vitesse que le contrepoids, $V\vec_{Opcp,ceq/0} = V\vec_{Opcp,cp/0}$. En combinant :
+$O_{pcp}$ a donc la même vitesse que le contrepoids, $\vec{V}_{Opcp,ceq/0} = \vec{V}_{Opcp,cp/0}$. En combinant :
 
-$V\vec_{Opcp,pcp/0} = V\vec_{Opcp,ceq/0} \bigl( = v_{cp}(t)\vec{z}\bigr)$
+$\vec{V}_{Opcp,pcp/0} = \vec{V}_{Opcp,ceq/0} \bigl( = v_{cp}(t)\vec{z}\bigr)$
 
 $\square$
 
@@ -290,26 +292,28 @@ considéré est rectiligne, inextensible et tendu, donc se comporte comme un sol
 
 **Question 7**
 
-**Stratégie.** L'énoncé fournit le résultat clé : $V\vec_{Ipcp1,pcp/0} = \vec0$. Le point $I_{pcp1}$ est donc le centre
+**Stratégie.** L'énoncé fournit le résultat clé : $\vec{V}_{Ipcp1,pcp/0} = \vec{0}$. Le point $I_{pcp1}$ est donc le centre
 instantané de rotation du mouvement plan de $pcp$ par rapport à $0$. Comme $O_{pcp}$ est le milieu de
 $[I_{pcp1}I_{pcp2}]$, sa vitesse est la moitié de celle de $I_{pcp2}$ : c'est l'effet de mouflage.
 **Rédaction.** Les deux brins du câble tracteur tangents à $pcp$ sont verticaux ; les points de
 tangence sont donc diamétralement opposés horizontalement :
-$-I-_{pc}-_{p}-_{1}O--_{p}\rightarrow_{cp} = R_{pcp} \vec{y}, -I-_{pc}-_{p}-_{1}I-_{p}-_{c}\rightarrow_{p2} = 2R_{pcp} \vec{y}.$
+$------\rightarrow ------\rightarrow$
+$I_{pcp1}O_{pcp} = R_{pcp} \vec{y}, I_{pcp1}I_{pcp2} = 2R_{pcp} \vec{y}.$
 
-En notant $\Omega\vec_{pcp/0} = \omega_{pcp}\vec{x}$ et en partant de $V\vec_{Ipcp1,pcp/0} = \vec0$ :
+En notant $\vec{\Omega}_{pcp/0} = \omega_{pcp}\vec{x}$ et en partant de $\vec{V}_{Ipcp1,pcp/0} = \vec{0}$ :
 
-$V\vec_{Opcp,pcp/0} = V\vec_{Ipcp1,pcp/0} + \Omega\vec_{pcp/0} \wedge -I---_{pc}--_{p}--_{1}O----_{p}\rightarrow\rightarrow_{cp} = \omega_{pcp} R_{pcp} \vec{z},$
-
-$V\vec_{Ipcp2,pcp/0} = V\vec_{Ipcp1,pcp/0} + \Omega\vec_{pcp/0} \wedge I_{pcp1}I_{pcp2} = 2\omega_{pcp} R_{pcp} \vec{z}.$
+$------\rightarrow$
+$\vec{V}_{Opcp,pcp/0} = \vec{V}_{Ipcp1,pcp/0} + \vec{\Omega}_{pcp/0} \wedge I_{pcp1}O_{pcp} = \omega_{pcp} R_{pcp} \vec{z},$
+$------\rightarrow$
+$\vec{V}_{Ipcp2,pcp/0} = \vec{V}_{Ipcp1,pcp/0} + \vec{\Omega}_{pcp/0} \wedge I_{pcp1}I_{pcp2} = 2\omega_{pcp} R_{pcp} \vec{z}.$
 
 D'où, en éliminant $\omega_{pcp}R_{pcp}$ et en utilisant Q6 :
 
-$V\vec_{Opcp,ceq/0} = V\vec_{Opcp,pcp/0} = \frac{1}{2} V\vec_{Ipcp2,pcp/0}$
+$\vec{V}_{Opcp,ceq/0} = \vec{V}_{Opcp,pcp/0} = \frac{1}{2} \vec{V}_{Ipcp2,pcp/0}$
 
 puis, avec le résultat de Q5 :
 
-$V\vec_{Opcp,ceq/0} = -\frac{1}{2} R_{ta} k_{red} \omega_{m}(t)\vec{z}$
+$\vec{V}_{Opcp,ceq/0} = -\frac{1}{2} R_{ta} k_{red} \omega_{m}(t)\vec{z}$
 
 $\square$
 
@@ -318,7 +322,7 @@ vers l'ancrage vers $pr$ (tambour)
 $v_{ct} = 2v_{cp}$
 
 $v_{cp}$
-$V\vec = \vec0$ (C.I.R.)
+$\vec{V} = \vec{0}$ (C.I.R.)
 
 $I_{pcp1} O_{pcp} I_{pcp2}$
 $\vec{z}$
@@ -330,8 +334,8 @@ $I_{pcp1}$ est de vitesse nulle : c'est le centre instantané de rotation de $pc
 le brin mobile. C'est l'origine du facteur $\frac{1}{2}$ dans $k_{cin} = k_{red}R_{ta}/2$.
 
 **Commentaire du correcteur.** C'est la question qui produit le facteur $2$ de tout le sujet,
-et l'erreur la plus fréquente est de l'oublier en écrivant $V\vec_{Opcp} = V\vec_{Ipcp2}$. Le garde-fou est de citer
-explicitement $V\vec_{Ipcp1,pcp/0} = \vec0$, que l'énoncé prend soin de donner, et de reconnaître un centre
+et l'erreur la plus fréquente est de l'oublier en écrivant $\vec{V}_{Opcp} = \vec{V}_{Ipcp2}$. Le garde-fou est de citer
+explicitement $\vec{V}_{Ipcp1,pcp/0} = \vec{0}$, que l'énoncé prend soin de donner, et de reconnaître un centre
 instantané de rotation : la vitesse est alors proportionnelle à la distance au C.I.R., et $O_{pcp}$ est
 à mi-distance. Deuxième piège : $R_{pcp}$ se simplifie, il ne doit pas figurer dans le résultat final ; s'il y
 reste, c'est le signe qu'on a utilisé une seule des deux relations.
@@ -348,10 +352,10 @@ Orientons le câble depuis son extrémité fixée au contrepoids vers son extré
 Du côté du contrepoids le câble monte vers $I_{peq1}$ : la tangente orientée est $+\vec{z}$. Après le passage sur
 $peq$, le câble redescend vers la nacelle : la tangente orientée est $-\vec{z}$. La conservation de la vitesse de
 défilement donne
-$V\vec_{Opcp,ceq/0} \cdot \vec{z} = V\vec_{G,N/0} \cdot (-\vec{z}),$
+$\vec{V}_{Opcp,ceq/0} \cdot \vec{z} = \vec{V}_{G,N/0} \cdot (-\vec{z}),$
 
 c'est-à-dire
-$V\vec_{Opcp,ceq/0} = -V\vec_{G,N/0}$ soit $v_{cp}(t) = -v(t).$
+$\vec{V}_{Opcp,ceq/0} = -\vec{V}_{G,N/0}$ soit $v_{cp}(t) = -v(t).$
 
 Interprétation : le contrepoids descend exactement à la vitesse à laquelle la nacelle monte — c'est
 la fonction même du contrepoids, et c'est bien la relation $v_{cp} = -v$ que l'énoncé adopte en partie C.
@@ -369,11 +373,11 @@ du même câble passant sur une poulie fixe, ils vont donc en sens opposés.
 
 **Question 9**
 
-; **S** i **t** l **r** n **a** e **té** r **g** e **i** s **e** te**.** qOun'àencochmapînoeselre.s résultats Q3 $\rightarrow$ Q5 $\rightarrow$ Q7 $\rightarrow$ Q8, chaque maillon ayant déjà été justifié
-
-**Rédaction.** D'après la question 8, $V\vec_{G,N/0} = -V\vec_{Opcp,ceq/0}$, et d'après la question 7, $V\vec_{Opcp,ceq/0} =$
+**Stratégie.** On enchaîne les résultats Q3 $\rightarrow$ Q5 $\rightarrow$ Q7 $\rightarrow$ Q8, chaque maillon ayant déjà été justifié
+; il ne reste qu'à composer.
+**Rédaction.** D'après la question 8, $\vec{V}_{G,N/0} = -\vec{V}_{Opcp,ceq/0}$, et d'après la question 7, $\vec{V}_{Opcp,ceq/0} =$
 $-\frac{1}{2}R_{ta}k_{red}\omega_{m}(t)\vec{z}$. Donc
-$v(t)\vec{z} = V\vec_{G,N/0} = +\frac{1}{2} R_{ta} k_{red} \omega_{m}(t)\vec{z}.$
+$v(t)\vec{z} = \vec{V}_{G,N/0} = +\frac{1}{2} R_{ta} k_{red} \omega_{m}(t)\vec{z}.$
 
 La loi entrée-sortie cinématique est donc bien de la forme $v(t) = k_{cin} \omega_{m}(t)$ avec
 
@@ -472,8 +476,8 @@ $\square$
 : oublier le contrepoids (le plus lourd des solides, $72$ t !) fausse $J_{eq\Sigma}$ de $26 \%$. Inversement, il faut
 dire que les poulies $pr$ et $pcp$ et les câbles contribuent pour zéro et pourquoi — une énergie nulle
 qui n'est pas justifiée ressemble à un oubli. Attention enfin à ne pas écrire $E_{c,cp/0} = \frac{1}{2}M_{cp}v^{2}$ : c'est
-dnuemleéurrisquveitmesesnetsidreesnpteiqctuievepsu»is,qduoen $\vert$ c $v_{c}v_{p}\vert =$. $\vert v\vert$, mais la question demande une expression « en fonction
-$cp$
+numériquement identique puisque $\vert v_{cp}\vert = \vert v\vert$, mais la question demande une expression « en fonction
+de leurs vitesses respectives », donc $v_{cp}$.
 
 **Question 13**
 
@@ -491,11 +495,13 @@ $v = k_{cin}\omega_{m}, v_{cp} = -v = -k_{cin}\omega_{m}, \omega_{ta} = k_{red}\
 
 En reportant et en factorisant $\frac{1}{2}\omega_{m}^{2}(t)$ :
 
-$E_{c,\Sigma/0} = \frac{1}{2}\Bigl[M_{Np}k_{cin}^{2} + M_{cp}k_{cin}^{2} + J_{mr} + J_{ta}k_{red}^{2} + J_{peq} \frac{k_{cin}}{R^{2}}_{peq}^{2}\Bigr]\omega_{m}^{2}(t) = \frac{1}{2} J_{eq\Sigma} \omega_{m}^{2}(t),$
+$\Bigl[ 2 2 2 2 \Bigr] 2 2$
+$E_{c,\Sigma/0} = \frac{1}{2} M_{Np}k_{cin} + M_{cp}k_{cin} + J_{mr} + J_{ta}k_{red} + J_{peq} \frac{k_{cin}}{R^{2}} \omega_{m}(t) = \frac{1}{2} J_{eq\Sigma} \omega_{m}(t),$
 
-avec $\Bigl( \Bigr)$
-$J_{eq\Sigma} = J_{mr} + J_{ta} k_{red}^{2} + M_{Np} + M_{cp} + \frac{J_{peq}}{R^{2}} k_{cin}^{2}$
-
+$peq$
+avec
+$J_{eq\Sigma} = J_{mr} + J_{ta} k_{red} + M_{Np} + M_{cp} + \frac{J_{peq}}{R^{2}} k_{cin}$
+$2 \Bigl( \Bigr) 2$
 $\frac{peq}{2 2 2 2}$
 Contrôle numérique. $J_{mr} = 11$ kg $\cdot$ m ; $J_{ta}k_{red} = 24120/153 = 1,03$ kg $\cdot$ m ; $(M_{Np} + M_{cp})k_{cin}^{2} =$
 $182000/204^{2} = 4,37$ kg $\cdot m^{2}$. La somme partielle vaut $16,40$ kg $\cdot m^{2}$, et l'énoncé annonce $J_{eq\Sigma} =$
@@ -544,7 +550,7 @@ que « les passagers ne changent rien ».
 **Stratégie.** La puissance galiléenne d'une action mécanique modélisée par un glisseur au centre de
 gravité vaut le produit scalaire de la résultante par la vitesse du centre de gravité.
 **Rédaction.** L'action de la pesanteur sur un solide de masse $M$ est un glisseur de résultante
-$-Mg\vec{z}$ appliqué en son centre de gravité. Sa puissance galiléenne est donc $\mathcal{P} = -Mg\vec{z} \cdot V\vec_{G,solide/0}$.
+$-Mg\vec{z}$ appliqué en son centre de gravité. Sa puissance galiléenne est donc $\mathcal{P} = -Mg\vec{z} \cdot \vec{V}_{G,solide/0}$.
 
 Sur $Np$, de centre de gravité $G$ animé de $v(t)\vec{z}$ :
 
@@ -581,15 +587,15 @@ de gravité est nulle, donc leur puissance pesanteur est nulle. Les poulies $pr$
 ont un poids négligé (Tableau 3), donc une puissance nulle. Au total $\mathcal{P}_{pes\rightarrow\Sigma\backslash\{Np,cp\}/0} = 0$.
 
 (b) Action du stator sur le rotor. Le stator est solidaire du bâti, donc extérieur à $\Sigma$. Son action
-est un torseur couple de moment $c_{em}(t)\vec{x}$, et le rotor a pour torseur cinématique $\{\omega_{m}\vec{x}; V\vec \}$ ; la
+est un torseur couple de moment $c_{em}(t)\vec{x}$, et le rotor a pour torseur cinématique $\{\omega_{m}\vec{x}; \vec{V} \}$ ; la
 puissance d'un torseur couple est le produit du moment par le vecteur taux de rotation :
 
 $\mathcal{P}_{stator\rightarrow mr/0} = c_{em}(t)\vec{x} \cdot \omega_{m}(t)\vec{x} = c_{em}(t)\omega_{m}(t)$
 
 (c) Liaisons pivots avec le sol. Les liaisons $ta/0$, $pr/0$ et $peq/0$ sont des pivots d'axes fixes,
-s $0$ u.pOprosléeessopla $0$ rfaeisttesim. Pmooubriluendealniasis $R$ on,pdaornfacit $\mathcal{P}$ e, la puis $=$ sa $0$ n,cde'doeùs $\mathcal{P}$ inter-effo $=$ rt $0$ s epsotunrucllhea:cu $\mathcal{P}n_{0}e_{\rightarrow}d_{S}$ e $+$ c $\mathcal{P}e_{S}s_{\rightarrow}$ t $r_{0}$ o $=$ is
-liaisons. $0 S^{\rightarrow0/0} 0^{\rightarrow S/0}$
-
+supposées parfaites. Pour une liaison parfaite, la puissance des inter-efforts est nulle : $\mathcal{P}_{0\rightarrow S}+\mathcal{P}_{S\rightarrow0} =$
+$0$. Or le sol $0$ est immobile dans $R_{0}$, donc $\mathcal{P}_{S\rightarrow0/0} = 0$, d'où $\mathcal{P}_{0\rightarrow S/0} = 0$ pour chacune de ces trois
+liaisons.
 (d) Ancrage du câble tracteur au sol. L'extrémité de $ct$ est fixée au sol : le point d'application de
 l'action du sol sur le câble a une vitesse nulle dans $R_{0}$, donc la puissance de cette action est nulle.
 (e) Guidage de la nacelle par le mât. Il est modélisé par une liaison parfaite avec le bâti fixe ; par
@@ -657,7 +663,8 @@ $\mathcal{P}_{ext\rightarrow\Sigma/0} = c_{em}(t)\omega_{m}(t) - (M_{Np} - M_{cp
 
 Le théorème donne donc, pour tout $t$,
 
-$J_{eq\Sigma} \omega_{m}(t)\omega\dot_{m}(t) = \Bigl[c_{em}(t) - (M_{Np} - M_{cp})g k_{cin}\Bigr]\omega_{m}(t).$
+$\Bigl[ \Bigr]$
+$J_{eq\Sigma} \omega_{m}(t)\dot{\omega}_{m}(t) = c_{em}(t) - (M_{Np} - M_{cp})g k_{cin} \omega_{m}(t).$
 
 Sur tout intervalle où $\omega_{m}(t) /= 0$ on peut simplifier par $\omega_{m}(t)$ ; les deux membres étant continus,
 l'égalité obtenue se prolonge par continuité aux instants isolés où $\omega_{m}$ s'annule. D'où l'équation de
@@ -835,7 +842,8 @@ perturbation, et résoudre en $\Omega_{m}(p)$.
 **Rédaction.** Les conditions de Heaviside étant vérifiées, la transformée de Laplace de la loi de
 commande Eq. 3 (l'intégrale de $0$ à $t$ se transforme en division par $p$) s'écrit
 
-$\Delta C_{em}(p) = -K_{1} \Omega_{m}(p) - \frac{K_{2}}{p}\Bigl(\Omega_{m}(p) - K_{3} \Omega_{mc}(p)\Bigr).$
+$\Delta C_{em}(p) = -K_{1} \Omega_{m}(p) - \frac{K_{2}}{p} \Omega_{m}(p) - K_{3} \Omega_{mc}(p) .$
+$\Bigl( \Bigr)$
 
 Eq. 2 avec $C_{R}(p) = 0$ et $Z(p) = k_{cin}\Omega_{m}(p)/p$ donne
 
@@ -847,7 +855,8 @@ $J_{0} p^{2} \Omega_{m} = -K_{1} p\Omega_{m} - K_{2} \Omega_{m} + K_{2}K_{3} \Om
 
 soit, en regroupant,
 
-$\Bigl(J_{0} p^{2} + K_{1} p + K_{2} - k_{crz}k_{cin}\Bigr)\Omega_{m}(p) = K_{2}K_{3} \Omega_{mc}(p).$
+$\Bigl( 2 \Bigr)$
+$J_{0} p + K_{1} p + K_{2} - k_{crz}k_{cin} \Omega_{m}(p) = K_{2}K_{3} \Omega_{mc}(p).$
 
 $H_{stab}(p) = \frac{\Omega_{m}(p)}{\Omega_{mc}(p)} = \frac{K_{2}K_{3}}{J p^{2} + K p + \bigl(K - k k \bigr)}$
 
@@ -896,8 +905,8 @@ strictement. $\square$
 **Commentaire du correcteur.** La forme canonique imposée a un gain statique égal à $1$ : c'est
 cette condition, souvent négligée, qui détermine $K_{3}$ — sans elle le système ne suivrait pas la consigne.
 Le rôle de $K_{3}$ mérite une phrase d'interprétation : il corrige exactement le biais introduit par le terme
-:délisrteab $K$ ilis $=$ an $2$ t $\xi k_{c}\omega_{rz}k_{c}(_{in}$ en, doeusbolriatentqu $J$ e) $\omega o_{m}$ u $\rightarrow K\omega=_{mc}J$ en $\omega r_{2}$ ég(iemneopuebrlmiaannte $k$ nt. E $k$ rre)u;rld'h'iodmenotgifiéncaéittiéontrfarénqcuheen—te
-$1 s 0s 0 2 0 0s crz cin$
+déstabilisant $k_{crz}k_{cin}$, de sorte que $\omega_{m} \rightarrow \omega_{mc}$ en régime permanent. Erreur d'identification fréquente
+: lire $K_{1} = 2\xi_{s}\omega_{0s}$ (en oubliant $J_{0}$) ou $K_{2} = J_{0}\omega_{0s}^{2}$ (en oubliant $k_{crz}k_{cin}$) ; l'homogénéité tranche —
 $K_{1}$ multiplie une vitesse angulaire pour donner un couple, il est donc en N $\cdot$ m $\cdot$ s $\cdot$ ra $d^{-1}$.
 
 **Question 24**
@@ -927,9 +936,10 @@ $\frac{K_{1} 1,008 \times 10 N \cdot m \cdot s \cdot rad}{22 = 0,99985 \simeq 1.
 
 On note enfin $K_{3} = 151,2/151,$
 Contrôle a posteriori. L'énoncé de la question suivante fournit la forme factorisée $H =$
-$\xi12/,9\bigl[\simeq9(1$ r $2$ a $+$,dc $\cdot$' $1$ se$,^{-}$ s $2t^{1}4$-à $p$ e-$)$ td $(1$ i $2$ r $\xi$ e $+_{s}/K0\omega,_{0}0_{s}\simeq9p=2)\bigr]\times1$.$,233\times$ E,n $3$ s $\times$ odité $1$ v $6\xi$ e$,_{s}8$ lo $==$ pp $12$ a$,,$ n $90$ t $9\times$,. $11$ L $0+e_{2}$ Nr $1$ é $\cdot,$ gm $3$ l $3$ a $\cdot p$ sg $\cdot$ er $+$ aedff $0_{-},$ e $1_{1}$ c $1$ t:i $1$ vl $6$ ae $pm^{2}$ v,aenloetunrreleittsetn $\omega$ b $u^{0}i^{s}$ ecno $=$ rdrae $1$ snp$/$ s $\surd$ oln $e^{\frac{s_{tab}(p)}{0,1116}}$ ddodmonacin $=$ àe
+$1/\bigl[(1 + 1,24p)(1 + 0,09p)\bigr]$. En développant, $1 + 1,33p + 0,1116p^{2}$, on lit $\omega_{0s} = 1/\surd^{\frac{s_{tab}(p)}{0,1116}} =$
 
-$s 1$
+$2,99$ rad $\cdot s^{-1}$ et $2\xi_{s}/\omega_{0s} = 1,33$, soit $\xi_{s} = 1,99$. Le réglage effectivement retenu correspond donc à
+$\xi_{s} \simeq 2$, c'est-à-dire $K_{1} \simeq 2\times2\times3\times16,8 = 2,0\times10^{2}$ N $\cdot$ m $\cdot$ s $\cdot$ ra $d^{-1}$ : la valeur est bien dans le domaine
 autorisé, et l'ensemble du dimensionnement est cohérent. $\square$
 
 **Commentaire du correcteur.** La subtilité de la question est la différence de statut des deux
@@ -956,13 +966,16 @@ Effet sur la vitesse. Les pôles de $H_{stab}$ sont à partie réelle strictemen
 $-0,806$ et $-11,1$ rad $\cdot s^{-1}$), donc $p\Omega_{m}(p)$ n'a que des pôles à partie réelle négative et le théorème de
 la valeur finale s'applique :
 
-$\omega_{m}(+\infty) =_{p}li_{\rightarrow}m_{0}p\Omega_{m}(p) =_{p}li_{\rightarrow}m_{0} -\frac{pH_{stab}(p)C_{R0}(n)}{J_{0}\omega^{2}}_{0s} = 0.$
+$\omega_{m}(+\infty) =_{p}li_{\rightarrow}m_{0}p\Omega_{m}(p) =_{p}li_{\rightarrow}m_{0} -\frac{pH_{stab}(p)C_{R0}(n)}{J_{0}\omega^{2}} = 0.$
+
+$0s$
 
 La perturbation n'a donc aucun effet sur la vitesse en régime permanent.
 Effet sur la position. En revanche $\Theta_{m}(p) = \Omega_{m}(p)/p$, et
 
-$\theta_{m}(+\infty) =_{p}li_{\rightarrow}m_{0}p\Theta_{m}(p) =_{p}li_{\rightarrow}m_{0}\Omega_{m}(p) = -\frac{H_{stab}(0)C_{R0}(n)}{J_{0} \omega^{2}}_{0s} = -\frac{C_{R0}(n)}{J_{0} \omega^{2}}_{0s},$
+$\theta_{m}(+\infty) =_{p}li_{\rightarrow}m_{0}p\Theta_{m}(p) =_{p}li_{\rightarrow}m_{0}\Omega_{m}(p) = -\frac{H_{stab}(0)C_{R0}(n)}{J_{0} \omega^{2}} = -\frac{C_{R0}(n)}{J_{0} \omega^{2}},$
 
+$0s 0s$
 puisque $H_{stab}(0) = 1$. D'où
 
 $\theta_{m}(+\infty) = -\frac{C_{R0}(n)}{J_{0} \omega^{2}} /= 0$ et $\Delta z(+\infty) = k_{cin} \theta_{m}(+\infty) = -\frac{k_{cin} C_{R0}(n)}{J_{0} \omega^{2}}$
@@ -1035,10 +1048,12 @@ phase vaut $-100^{\circ}$ et on lit le gain à corriger sur la figure 8.
 
 fréquentiel est
 
-$\vert FTBO(j\omega)\vert = 1,24\omega\surd_{\frac{K_{i}}{1 + (0,09\omega)^{2}}}, arg FTBO(j\omega) = -90^{\circ} - arctan(0,09\omega).$
+$\vert FTBO(j\omega)\vert = \frac{K_{i}}{1 + (0,09\omega)^{2}}, arg FTBO(j\omega) = -90^{\circ} - arctan(0,09\omega).$
+$1,24\omega\surd$
 
 Marge de gain. Pour tout $\omega$ fini, $arctan(0,09\omega) < 90^{\circ}$, donc la phase reste strictement supérieure
-às'a$-$ p $1$ p $8$ r $0o^{\circ}$ ch:aenltlednee$-$ te $1$ n $8$ d $0^{\circ}$ vsearnss$-$ l $1$'a $8$ t $0t^{\circ}$ eiqnuderel.orIslqnu'eex $\omega$ is $\rightarrow$ te d $+$ o $\infty$ nc. aLuacufingeurpeu8lsaleticoonndfiermpeh,alsaec$-$ ou $18$ rb $0e^{\circ}$ d: e phase
+à $-180^{\circ}$ : elle ne tend vers $-180^{\circ}$ que lorsque $\omega \rightarrow +\infty$. La figure 8 le confirme, la courbe de phase
+s'approchant de $-180^{\circ}$ sans l'atteindre. Il n'existe donc aucune pulsation de phase $-180^{\circ}$ :
 
 la marge de gain est infinie, quel que soit $K_{i} > 0$
 
@@ -1050,16 +1065,16 @@ coupure à $0$ dB. Imposer $M_{\varphi} = 80^{\circ}$ revient à $arg FTBO(j\ome
 
 $arctan(0,09\omega_{c}) = 10^{\circ} =\Rightarrow \omega_{c} = \frac{tan10^{\circ}}{0,09} = \frac{0,176}{0,09} = 1,96$ rad $\cdot s^{-1}.$
 
-Sduonrnlae fi $20$ gu $lo$ re $g \bigl[$ 8 $1$,$/$ t $($ r $1$ a$,$ c $2$ é $4$ e $\times$ po $1$ u$,9$ r $6K\times_{i} 1=,011$, $5$ o$)\bigr]$ n $=$ lit$-$ à $7$ c$,8$ etdteBp).uIllsaftaiuotnduonncgarienmdo'netnevrirloanco$-$ u $8$ rbdeBd(elegcaainlcudlee $8$ xadcBt
-
+Sur la figure 8, tracée pour $K_{i} = 1$, on lit à cette pulsation un gain d'environ $-8$ dB (le calcul exact
+donne $20log \bigl[1/(1,24 \times 1,96 \times 1,015)\bigr] = -7,8$ dB). Il faut donc remonter la courbe de gain de $8$ dB
 pour amener la coupure à $0$ dB en $\omega_{c}$ :
 
 $20log_{10} K_{i} = +7,8$ dB $=\Rightarrow K_{i} = 10^{7,8/20}$
 
 $K_{i} \simeq 2,5 ($ valeur exacte $2,47)$
 
-Lfreéqguaeinnc $\vert$ e $F$ s $T$ e $B$ t $O$ d $\vert$ imétiannutestlaricmteamrgeentdceropihsasasen.t aLvaecco $Kn_{i}$ dàit $\omega$ ionfix«é,mauarggmeedneteprh $Ka_{i}$ sedéapulamceo $\omega$ i $n_{c}$ svéegraslleesàh $8$ a $0u_{\circ}$ te»s
-
+Le gain $\vert FTBO\vert$ étant strictement croissant avec $K_{i}$ à $\omega$ fixé, augmenter $K_{i}$ déplace $\omega_{c}$ vers les hautes
+fréquences et diminue la marge de phase. La condition « marge de phase au moins égale à $80^{\circ}$ »
 s'écrit donc $0 < K_{i} \leqslant 2,5$, et le réglage nominal, qui réalise l'égalité, est $K_{i} = 2,5$. $\square$
 
 $20$
@@ -1304,9 +1319,10 @@ $\frac{\vert E_{pa,d}\vert}{E_{pa,a}} = \frac{2,72 \times 10^{7}}{5,03 \times 10
 $\vert E_{pa,d}\vert = 0,54 E_{pa,a} > 0,50 E_{pa,a} =\Rightarrow$ exigence Id 3 satisfaite
 
 La marge est cependant faible ( $54 \%$ contre $50 \%$ exigés), et le modèle est optimiste puisqu'il ignore
-t $E$ oute,s ldeosndcissfiepraatieionntsbmaéiscsaenriqcueesrarpecpeonrsté.esLeen Qfa3c1te:ucrellliems-ictai ndtimeisntuelerarieenntde $\vert Em_{p}e_{a}n_{,d}$ t $\vert$ edtisasuygmméetnritqeuraeiednut
-$pa,a$
-prércéuapctéiroén,nteruèsr p:rolechperoddesui $5$ t $4\eta\%_{e\rightarrow}o_{m}$ b $\eta$ t $e_{m}n_{\rightarrow}$ u $s_{e}$. $= 0,93 \times 0,6 = 0,56$ fixe à lui seul le plafond du rappor $\square$ t
+toutes les dissipations mécaniques recensées en Q31 : celles-ci diminueraient $\vert E_{pa,d}\vert$ et augmenteraient
+$E_{pa,a}$, donc feraient baisser ce rapport. Le facteur limitant est le rendement dissymétrique du
+préactionneur : le produit $\eta_{e\rightarrow m} \eta_{m\rightarrow e} = 0,93 \times 0,6 = 0,56$ fixe à lui seul le plafond du rapport
+récupéré, très proche des $54 \%$ obtenus. $\square$
 
 $Ee = 4,67 \cdot 10^{7} E = 4,60 \cdot 10^{7}$
 réseau préaction. $m$
@@ -1318,7 +1334,8 @@ réseau préaction. $m$
 
 Figure 7: Bilan énergétique du cycle pour $n = 200$. Le sens des flèches épaisses indique le sens de
 transfert de l'énergie ; les flèches rouges, toujours sortantes, sont les pertes Joule, qui se retranchent
-areundbeilmanendtas,n $0$ s$,9$ le $3$ s $\times$ de $0$ u$,6$ x $0$ s $=$ en $5$ s. $6$ L $\%$ e. rapport $\vert E_{pa,d}\vert/E_{pa,a} = 54 \%$ est majoré par le produit des deux
+au bilan dans les deux sens. Le rapport $\vert E_{pa,d}\vert/E_{pa,a} = 54 \%$ est majoré par le produit des deux
+rendements, $0,93 \times 0,60 = 56 \%$.
 
 **Commentaire du correcteur.** Deux pièges de signe font toute la difficulté de cette question.
 D'abord $E_{J}$ : elle est dissipée dans les deux sens, donc s'ajoute algébriquement à $E_{m}$ ; à la descente
@@ -1344,10 +1361,10 @@ l'ensemble $\{$ nacelle chargée $+$ contrepoids $\}$.
 conservatif sur un trajet aller-retour complet ; comme les deux structures comparées
 parcourent les mêmes altitudes extrêmes, on le néglige dans la différence et on prend
 $E_{m} = (M - M_{cp})g \Delta z$, où $M$ est la masse de la nacelle chargée ou vide.
-(H3) LdeeusxpsetrrtuesctJuoruesledseolnatmnéêgmliegéfaesço:n.la figure 12 montre $E_{J}/\vert E_{m}\vert \simeq 1,6 \%$, et elles affectent les
-
-(H4) Lenesmreonddeegméennétrsatdeuurp.réactionneur sont inchangés : $\eta_{e\rightarrow m} = 0,93$ en mode moteur, $\eta_{m\rightarrow e} = 0,60$
-
+(H3) Les pertes Joule sont négligées : la figure 12 montre $E_{J}/\vert E_{m}\vert \simeq 1,6 \%$, et elles affectent les
+deux structures de la même façon.
+(H4) Les rendements du préactionneur sont inchangés : $\eta_{e\rightarrow m} = 0,93$ en mode moteur, $\eta_{m\rightarrow e} = 0,60$
+en mode générateur.
 (H5) Masse de la nacelle vide : $M_{N} = M_{Np} - m_{p,max} = 110000 - 16000 = 94000$ kg.
 On pose $\Delta M_{ch} = M_{Np} - M_{cp} = 38000$ kg (nacelle chargée) et $\Delta M_{v} = M_{N} - M_{cp} = 22000$ kg
 (nacelle vide) ; toutes deux sont positives, donc une montée est toujours en mode moteur et une

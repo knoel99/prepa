@@ -24,11 +24,14 @@ dimensionnement d'une batterie de véhicule.
 largement : la partie BII (couplage magnétique) ne suppose rien de BI, la partie CII (le cristal)
 rien de CI. Les seules chaînes de dépendance réelles sont courtes et il faut les identifier avant de
 commencer :
-•• QQer17re $\rightarrow$ u $\rightarrow$ r sQQu48r ( $Q\rightarrow$ msêQem9per $\rightarrow$ oopptaQigme1i0sjua:stqitouon'u,àteeQnl1ar0ése;olupsu-pisaretniecoAmIpIlteixeen)tpàuilsa Qfo5nc;tion de transfert de Q7 ; une
-
-•• QQ1162 $\rightarrow\rightarrow$ QQ1174 ( $\rightarrow$ il fQau18t $C$; $0$ pour exploiter la loi d'échelle) ;
-
-••• QQQ312597 e $\rightarrow\rightarrow$ t QQQ232960 $\rightarrow$ e $\rightarrow$ t QQQ332811/;;QQQ233293 $\rightarrow\rightarrow\rightarrow$ QQQ234340;; $\rightarrow$ Q41 $\rightarrow$ Q42.
+• Q1 $\rightarrow$ Q4 (même optimisation, en réel puis en complexe) puis Q5 ;
+• Q7 $\rightarrow$ Q8 $\rightarrow$ Q9 $\rightarrow$ Q10 : toute la sous-partie AII tient à la fonction de transfert de Q7 ; une
+erreur sur $Q$ se propage jusqu'à Q10 ;
+• Q12 $\rightarrow$ Q14 (il faut $C_{0}$ pour exploiter la loi d'échelle) ;
+• Q16 $\rightarrow$ Q17 $\rightarrow$ Q18 ;
+• Q19 $\rightarrow$ Q20 $\rightarrow$ Q21/Q22 $\rightarrow$ Q23 ;
+• Q27 et Q29 $\rightarrow$ Q31 ; Q33 $\rightarrow$ Q34 ;
+• Q35 $\rightarrow$ Q36 et Q38 ; Q39 $\rightarrow$ Q40 $\rightarrow$ Q41 $\rightarrow$ Q42.
 
 Quatre questions portent un numéro souligné : **Q18, Q23, Q34, Q42**. L'énoncé indique qu'elles
 demandent une prise d'initiative, que « le barème valorise », et qu'il faut « expliciter clairement la
@@ -112,7 +115,10 @@ $\square$
 
 **Commentaire du correcteur.** Le facteur $cos\varphi_{e}$ n'est pas décoratif : une impédance purement
 réactive ( $\varphi_{e} = \pm\pi/2$) ne consomme rien en moyenne. L'erreur classique consiste à écrire $P_{a} =$
-$U$ sla' $a^{e}q^{,}j^{e}$ u $o^{ff}$ eu $Il^{e}$ lt $e^{,}e^{e}n^{ff}$ l'tésnaponanss)cf.éaclNetesoutiermrdpqeouspeeuldiesèsssavnlaecleep,uréorsaumeàffibouculaebc.eliserévleitdenotubtloeupsrloedsufiatctdeaunrss $\vert^{\frac{Z_{i}}{1/}}2+$: $\frac{Z_{e}}{c'}\vert e^{2}$ st(lleas rmaiosdounlepsonuer
+$U_{e,eff}I_{e,eff}$ sans facteur de puissance, ou à oublier le double produit dans $\vert + \vert^{2}$ (les modules ne
+$\frac{Z_{i}}{1/} \frac{Z_{e}}{c'}$
+s'ajoutent pas). Noter que les valeurs efficaces évitent tous les facteurs $2$ : est la raison pour
+laquelle l'énoncé les impose dès le préambule.
 
 **Q4**
 
@@ -275,7 +281,8 @@ $P_{a} = \frac{E_{0,eff}}{R} \cdot \frac{1}{\Bigl( \Bigr)^{2}} = \frac{P_{a,0}}{
 
 $1 - \frac{\omega^{2}}{\omega_{0}^{2}} + \frac{\omega^{2}}{Q^{2}\omega_{0}^{2}} 1 - \frac{\omega^{2}}{\omega_{0}^{2}} + \frac{\omega^{2}}{Q^{2}\omega_{0}^{2}}$
 
-$P$ v $o_{a}i_{,}t_{0}$ ds'iirnetcetrepmrèetnet:lac'seosutrlcae.puissance consommée à très basse fréquence, où $H \rightarrow 1$ et où le récepteu $\square$ r
+$P_{a,0}$ s'interprète : c'est la puissance consommée à très basse fréquence, où $H \rightarrow 1$ et où le récepteur
+voit directement la source. $\square$
 
 **Commentaire du correcteur.** Le piège est de calculer la puissance par $P = \mathcal{R}e( )I^{2}$ avec le
 $\frac{Z_{p}}{rs U}$
@@ -408,8 +415,8 @@ meilleur condensateur ».
 **Q11**
 
 **Stratégie.** Le champ est orthogonal aux équipotentielles et orienté vers les potentiels décroissants
-; sa norme se lit sur l'espacement local : $\Vert E\vec\Vert \simeq \Delta V/\Delta n$ avec $\Delta V = 10$ V. On exploite en outre la
-symétrie du dispositif : l'axe $x = 0$ est un axe de symétrie de la distribution, donc $E\vec$ y est vertical.
+; sa norme se lit sur l'espacement local : $\Vert\vec{E}\Vert \simeq \Delta V/\Delta n$ avec $\Delta V = 10$ V. On exploite en outre la
+symétrie du dispositif : l'axe $x = 0$ est un axe de symétrie de la distribution, donc $\vec{E}$ y est vertical.
 
 **Rédaction.** L'armature inférieure est au potentiel $+V_{0} = +100$ V, la supérieure à $-V_{0} = -100$ V
 ; le plan $y = 0$ est l'équipotentielle $V = 0$. Le champ est donc dirigé, en tout point, du bas vers
@@ -421,20 +428,20 @@ médian ( $V = 0$, en $y = 0$) et l'armature supérieure ( $V = -100$ V, en $y =
 intervalles égaux, soit $\Delta n = 0,55$ cm pour $\Delta V = 10$ V. Le champ est vertical, dirigé selon $+\vec{u}_{y}$ (vers
 les potentiels décroissants), et
 
-$\Vert E\vec(A)\Vert \simeq \frac{10}{0,55 \times 10^{-2}} = 1,8 \times 10^{3}$ V $\cdot m^{-1}$
+$\Vert\vec{E}(A)\Vert \simeq \frac{10}{0,55 \times 10^{-2}} = 1,8 \times 10^{3}$ V $\cdot m^{-1}$
 
 ce qui est bien le champ uniforme $2V_{0}/d = 200/0,11 = 1,8 \times 10^{3}$ V $\cdot m^{-1}$.
 
 Point $C (0; -9,3$ cm$)$, sous l'armature positive. $C$ est situé entre les équipotentielles $+90$ V
 ( $y \simeq -8,0$ cm) et $+80$ V ( $y \simeq -11,0$ cm), distantes de $\Delta n \simeq 2,8$ cm :
 
-$\Vert E\vec(C)\Vert \simeq \frac{10}{2,8 \times 10^{-2}} = 3,6 \times 10^{2}$ V $\cdot m^{-1}$
+$\Vert\vec{E}(C)\Vert \simeq \frac{10}{2,8 \times 10^{-2}} = 3,6 \times 10^{2}$ V $\cdot m^{-1}$
 
 soit environ cinq fois moins qu'entre les armatures. Le potentiel décroissant quand on s'éloigne de
-l'armature positive, $E\vec(C)$ est vertical dirigé vers le bas ($-\vec{u}_{y}$) ; $C$ étant sur l'axe de symétrie, la ligne
+l'armature positive, $\vec{E}(C)$ est vertical dirigé vers le bas ($-\vec{u}_{y}$) ; $C$ étant sur l'axe de symétrie, la ligne
 de champ qui y passe est la demi-droite verticale issue de la face externe de l'armature positive.
 Point $B (30; 2,4$ cm$)$, à l'extérieur, au-delà du bord. Les équipotentielles y sont fortement
-inclinées (elles contournent le bord de l'armature) ; $E\vec(B)$ leur est perpendiculaire et pointe vers
+inclinées (elles contournent le bord de l'armature) ; $\vec{E}(B)$ leur est perpendiculaire et pointe vers
 le haut et vers la gauche, avec une norme du même ordre qu'en $C$, soit quelques centaines de
 V $\cdot m^{-1}$. La ligne de champ qui passe par $B$ part de la face inférieure de l'armature $+V_{0}$, contourne
 le bord et remonte vers la face supérieure de l'armature $-V_{0}$. $\square$
@@ -449,7 +456,7 @@ $B$
 $0 V = 0$
 
 $-10 C$
-armature $+V_{0} = +100$ V $E\vec(C)$
+armature $+V_{0} = +100$ V $\vec{E}(C)$
 
 $x$ (cm)
 
@@ -457,9 +464,10 @@ Figure 3: Document réponse Q11 : champ électrique en $A$, $B$ et $C$ et lignes
 Entre les armatures, le champ est uniforme et vertical ( $1,8$ kV $\cdot m^{-1}$) ; à l'extérieur il subsiste un
 champ de fuite, cinq fois plus faible en $C$, qui contourne les bords.
 
-**Commentaire du correcteur.** Trois fautes guettent. (i) Orienter $E\vec$ des potentiels croissants
-vmeorsntlee,s edtécbreoaisuscaonutps edset lcaoprèiegsled(e $E\vec$ ssi $=$ ne$-$ nt$-$ g$-$ rl'a $\rightarrow$ idnv $V$ er)s:eipcialr'ahrambaittuudree.d(uiib)asAeffistrmpoesritqiuvee,lleecchhaammpp einstténriueluàr
-
+**Commentaire du correcteur.** Trois fautes guettent. (i) Orienter $\vec{E}$ des potentiels croissants
+$--\rightarrow$
+vers les décroissants est la règle ( $\vec{E} = -$ grad $V$ ) : ici l'armature du bas est positive, le champ intérieur
+monte, et beaucoup de copies dessinent l'inverse par habitude. (ii) Affirmer que le champ est nul à
 l'extérieur : c'est vrai du condensateur idéal infini, faux ici, et la figure le montre — c'est d'ailleurs
 tout l'objet de la Q13. (iii) Donner une valeur numérique sans relever l'échelle : l'énoncé fournit
 $\Delta V = 10$ V entre deux équipotentielles voisines et une graduation en centimètres, il faut mesurer
@@ -479,7 +487,8 @@ $u_{E} = \frac{\epsilon_{0}E}{2}$
 Le champ étant supposé uniforme, de norme $E = U/d$ (avec $U = 2V_{0}$ la tension entre armatures),
 et localisé dans le volume $\ell^{2}d$ :
 
-$U_{E} = u_{E} \ell^{2}d = \frac{\epsilon_{0}}{2} \frac{U^{2}}{d^{2}} \ell^{2}d = \frac{1}{2} \bigl(\frac{\epsilon_{0}\ell}{d}^{2}\bigr)U^{2}.$
+$2 2 \bigl( 2\bigr) 2$
+$U_{E} = u_{E} \ell d = \frac{\epsilon_{0}}{2} \frac{U^{2}}{d^{2}} \ell d = \frac{1}{2} \frac{\epsilon_{0}\ell}{d} U .$
 
 Par identification avec $U_{E} = \frac{1}{2}C_{0}U^{2}$ :
 
@@ -521,7 +530,8 @@ fonder sur la figure.
 **Stratégie.** La loi proposée est une loi de puissance : le passage au logarithme la linéarise, et les
 deux paramètres de la droite de régression donnée dans la légende fournissent directement $\beta$ (pente)
 et $\kappa$ (exponentielle de l'ordonnée à l'origine).
-**Rédaction.** De $C_{réel} = C_{0} \bigl(1 + \kappa(d/\ell)^{\beta}\bigr)$ on tire $\frac{C_{réel} - C_{0}}{C_{0}} = \kappa\bigl(\frac{d}{\ell}\bigr)^{\beta}$, puis, en prenant le
+$\bigl( \bigr)^{\beta}$
+**Rédaction.** De $C_{réel} = C_{0} \bigl(1 + \kappa(d/\ell)^{\beta}\bigr)$ on tire $\frac{C_{réel} - C_{0}}{C_{0}} = \kappa \frac{d}{\ell}$ , puis, en prenant le
 
 logarithme népérien,
 $ln \frac{C_{réel} - C_{0}}{C_{0}} = ln\kappa + \beta ln \frac{d}{\ell},$
@@ -601,14 +611,17 @@ chaque réactance propre et ne laisse subsister que le couplage.
 de chaque bobine (en convention récepteur vis-à-vis de son propre courant) s'écrit $\frac{u}{e}_{L1} = jL_{1}\omega +$
 $\frac{i_{e}}{ur}$
 $jM\omega$ et $L_{2} = jL_{2}\omega + jM\omega i_{e}$. La loi des mailles donne alors, au primair (maille so ce
-$\rightarrow C_{1}^{\frac{i_{s}}{\rightarrow}} L^{\frac{u}{1)}}$ et au seco $n^{\frac{i_{s}}{da}}$ ire (maille $L \rightarrow C \rightarrow$ batterie) :
+$\frac{i_{s}}{\rightarrow} \frac{u}{1)} \frac{i_{s}}{da}$
+$\rightarrow C_{1} L$ et au secon ire (maille $L \rightarrow C \rightarrow$ batterie) :
 $\frac{2 2}{\bigl( \bigr)}$
 
 $u_{e} = jL_{1}\omega + \frac{1}{jC_{1}\omega} i_{e} + jM\omega i_{s},$
 
-$u_{s} = -\bigl(jL_{2}\omega + \frac{1}{jC_{2}\omega}\bigr)i_{s} - jM\omega i_{e}.$
+$\bigl( \bigr)$
+$u_{s} = - jL_{2}\omega + \frac{1}{jC_{2}\omega} i_{s} - jM\omega i_{e}.$
 
-Or $jL\omega + \frac{1}{jC\omega} = j \bigl(L\omega - \frac{1}{C\omega}\bigr)$ s'annule dès que $LC\omega^{2} = 1$. Dans le cas idéal, les deux réactances
+$\bigl( \bigr) 2$
+Or $jL\omega + \frac{1}{jC\omega} = j L\omega - \frac{1}{C\omega}$ s'annule dès que $LC\omega = 1$. Dans le cas idéal, les deux réactances
 
 propres disparaissent et il reste
 
@@ -706,7 +719,9 @@ La réactance résiduelle du primaire vaut
 
 $X_{1} = L_{1}\omega- \frac{1}{C_{1}\omega} = 37,70- \frac{1}{40 \times 10^{-9} \times 7,54 \times 10^{5}} = 37,70-33,16 = +4,5 \Omega ($ caractère inductif$).$
 
-La première équation de Q16 devien $t_{\frac{u_{e}}{41,}} = jX_{1}i_{e}+jM\omega i_{s} = \bigl[\frac{(M\omega)^{2}}{R} + jX_{1}\bigr]i_{e}$, soit une impédance
+La première équation de Q16 devient $= jX_{1}i_{e}+jM\omega i_{s} = \frac{(M\omega)^{2}}{R} + jX_{1} i_{e}$, soit une impédance
+$\bigl[ \bigr]$
+$\frac{u_{e}}{41,}$
 
 d'entrée $Z = R_{eq} + jX_{1}$ avec $R_{eq} = 8 \Omega$.
 
@@ -730,8 +745,9 @@ soit
 $2$
 $\frac{\Delta P}{P} = -\frac{(X_{1}/R_{eq})}{1 + (X_{1}/R_{eq})^{2}} \simeq -1,2 \%$
 
-Lcraeanmtdeièénmgéreead $($ d $M$ aeti $\omega$ loan$)_{2}$ p$/$ eu $R$ sitss $=$ daonn $4$ cc $2$ e,t $\Omega$ rpèaserscfteaigbqrluaene:dlealedpedevréatsenatcecsloatrddréudaecstea $1$ cno $4$ nc $\%$ ed rsoéursrdidr $C$ u $e^{1}$ eelln(e $3$. $5XE_{1}\rightarrow/$ n $R$ r $4_{e}$ e $0_{q}$ vanentFc)qhuen,eellecaofûraétcsetiesqutaurn'udcnee
-
+La dégradation est donc très faible : le désaccord de $14\%$ sur $C_{1}$ ( $35 \rightarrow 40$ nF) ne coûte qu'un
+centième de la puissance, parce que la perte est du second ordre en $X_{1}/R_{eq}$ et que la résistance
+ramenée $(M\omega)^{2}/R = 42 \Omega$ est grande devant la réactance résiduelle. En revanche, le facteur de
 puissance passe de 1 à $cos6,2^{\circ} = 0,994$ et le générateur doit fournir de la puissance réactive. $\square$
 
 **Commentaire du correcteur.** C'est une des quatre questions à initiative : il faut annoncer les
@@ -750,14 +766,15 @@ I — Multiplicateur à effet Hall
 **Stratégie.** Bilan des forces sur un porteur, puis régime stationnaire : accélération nulle, la somme
 des forces s'annule.
 **Rédaction.** La force de Lorentz subie par un porteur de charge $q_{i}$ animé de la vitesse $\vec{v}_{i}$ dans
-les champs $E\vec$ et $B\vec_{0}$ s'écrit $\Bigl( \Bigr)$
-
-$f\vec_{L,i} = q_{i} E\vec + \vec{v}_{i} \wedge B\vec_{0}$
+les champs $\vec{E}$ et $\vec{B}_{0}$ s'écrit
+$\Bigl( \Bigr)$
+$\vec{f}_{L,i} = q_{i} \vec{E} + \vec{v}_{i} \wedge \vec{B}_{0}$
 
 En régime de déplacement stationnaire, la vitesse $\vec{v}_{i,s}$ est constante : le principe fondamental de la
-dynamique appliqué au porteur (référentiel du laboratoire supposé galiléen) donne $m_{i}\frac{d\vec v_{i,s}}{dt} = \vec0$, soit
+dynamique appliqué au porteur (référentiel du laboratoire supposé galiléen) donne $m_{i}\frac{d\vec v_{i,s}}{dt} = \vec{0}$, soit
 
-$q_{i} \Bigl(E\vec + \vec{v}_{i,s} \wedge B\vec_{0}\Bigr) - \lambda_{i}\vec{v}_{i,s} = \vec0 =\Rightarrow \vec{v}_{i,s} = \frac{q_{i}}{\lambda_{i}} \Bigl(E\vec + \vec{v}_{i,s} \wedge B\vec_{0}\Bigr).$
+$q_{i} \vec{E} + \vec{v}_{i,s} \wedge \vec{B}_{0} - \lambda_{i}\vec{v}_{i,s} = \vec{0} =\Rightarrow \vec{v}_{i,s} = \frac{q_{i}}{\lambda_{i}} \vec{E} + \vec{v}_{i,s} \wedge \vec{B}_{0} .$
+$\Bigl( \Bigr) \Bigl( \Bigr)$
 
 Par identification avec la forme imposée,
 
@@ -767,32 +784,34 @@ $\square$
 
 **Commentaire du correcteur.** La mobilité ainsi définie a le signe de la charge : pour les
 électrons $\mu_{e} < 0$, ce que confirment les données ( $\mu_{e} = -3,3$ U.S.I.). Beaucoup de copies posent
-ae $\mu$ nu $=$ s $\vec{v}$ si $\vert$ q $q\vert$ u($/$ ee $\lambda$ llleeppafirogiurdérsefleedtxaelnaesftolrescseedrdee'tuirnxotuemrvaeecmnttiboarnevsee)cnt:urnec'pessoitgrntneeourframsusaxol,nstcu'rnesé $K$ tg $l^{H}$ cigeétdtsee,uesxttrqquuuceetuslatrieorenqlsuatipiolpunrsoedlsoutiinirm.a pNl'leiocfftieetetr
-
-$i,$ s
+$\mu = \vert q\vert/\lambda$ par réflexe et se retrouvent avec un signe faux sur $K_{H}$ deux questions plus loin. Noter
+aussi que le poids et la force d'interaction entre porteurs sont négligés, et que la relation est implicite
+en $\vec{v}_{i,s}$ (elle figure dans les deux membres) : c'est normal, c'est cette structure qui produira l'effet
 Hall.
 
 **Q20**
 
-**Stratégie.** On exprime $\vec j$ en fonction de $\vec{v}_{e,s}$, puis on réinjecte $\vec{v}_{e,s}$ tiré de $\vec j$ dans la relation de Q19.
+**Stratégie.** On exprime $\vec{j}$ en fonction de $\vec{v}_{e,s}$, puis on réinjecte $\vec{v}_{e,s}$ tiré de $\vec{j}$ dans la relation de Q19.
 
-**Rédaction.** Seuls les électrons contribuent : $\vec j = n_{e}(-e)\vec{v}_{e,s}$, donc $\vec{v}_{e,s} = -\frac{\vec j}{n_{e}e}$. En reportant
+**Rédaction.** Seuls les électrons contribuent : $\vec{j} = n_{e}(-e)\vec{v}_{e,s}$, donc $\vec{v}_{e,s} = -\frac{\vec j}{n_{e}e}$. En reportant
 
-dans $\vec{v}_{e,s} = \mu_{e}(E\vec + \vec{v}_{e,s} \wedge B\vec_{0})$ :
+dans $\vec{v}_{e,s} = \mu_{e}(\vec{E} + \vec{v}_{e,s} \wedge \vec{B}_{0})$ :
 
-$-\frac{\vec j}{n_{e}e} = \mu_{e} \Bigl(E\vec - \frac{\vec j \wedge B\vec_{0}}{n_{e}e}\Bigr) =\Rightarrow \vec j = -n_{e}e\mu_{e}E\vec + \mu_{e}\vec j \wedge B\vec_{0} = -n_{e}e\mu_{e} \bigl(E\vec - \frac{1}{n_{e}e} \vec j \wedge B\vec_{0}\bigr).$
+$\Bigl( \Bigr) \bigl( \bigr)$
+$-\frac{\vec j}{n_{e}e} = \mu_{e} \vec{E} - \frac{\vec j \wedge B\vec_{0}}{n_{e}e} =\Rightarrow \vec{j} = -n_{e}e\mu_{e}\vec{E} + \mu_{e}\vec{j} \wedge \vec{B}_{0} = -n_{e}e\mu_{e} \vec{E} - \frac{1}{n_{e}e} \vec{j} \wedge \vec{B}_{0} .$
 
-Par identification avec $\vec j = \gamma \Bigl(E\vec + K_{H}\vec j \wedge B\vec_{0}\Bigr)$ :
+$\Bigl( \Bigr)$
+Par identification avec $\vec{j} = \gamma \vec{E} + K_{H}\vec{j} \wedge \vec{B}_{0}$ :
 
 $\gamma = -n_{e}e\mu_{e} = n_{e}e\vert\mu_{e}\vert > 0 , K_{H} = -\frac{1}{n_{e}e} < 0$
 
-On retrouve pour $B\vec_{0} = \vec0$ la loi d'Ohm locale $\vec j = \gamma E\vec$ avec la conductivité usuelle du modèle de
+On retrouve pour $\vec{B}_{0} = \vec{0}$ la loi d'Ohm locale $\vec{j} = \gamma\vec{E}$ avec la conductivité usuelle du modèle de
 Drude. $\square$
 
 **Commentaire du correcteur.** La constante de Hall $K_{H}$ ne dépend que de la densité de
 porteurs, pas de la mobilité : c'est ce qui fait de la mesure de $K_{H}$ une mesure de $n_{e}$ (Q21), et c'est
 aussi ce qui justifie l'emploi d'un semi-conducteur. Signe : $\gamma > 0$ impose $\mu_{e} < 0$, cohérence à vérifier
-explicitement. Erreur classique : écrire $\vec j = n_{e}e\vec{v}$ sans le signe de la charge, ce qui inverse $K_{H}$ et
+explicitement. Erreur classique : écrire $\vec{j} = n_{e}e\vec{v}$ sans le signe de la charge, ce qui inverse $K_{H}$ et
 donc le signe de la tension de Hall.
 
 **Q21**
@@ -803,7 +822,8 @@ $n_{e} = \frac{1}{e\vert K_{H}\vert} = \frac{1}{1,602 \times 10^{-19} \times 9,9
 
 puis
 
-$\gamma = n_{e}e\vert\mu_{e}\vert = 6,25 \times 10^{22} \times 1,602 \times 10^{-19} \times 3,3 =\Rightarrow \frac{\gamma = 3,3 \times 10 S \cdot m}{29 -3}^{4 -1}$
+$\gamma = n_{e}e\vert\mu_{e}\vert = 6,25 \times 10^{22} \times 1,602 \times 10^{-19} \times 3,3 =\Rightarrow 4 -^{1}$
+$\frac{\gamma = 3,3 \times 10 S \cdot m}{29 -3}$
 
 Comparaison. Pour un métal usuel (cuivre), $\gamma \simeq 6 \times 10^{7}$ S $\cdot m^{-1}$ et $n_{e} \simeq 10$ m : l'arséniure
 d'indium est environ $2 \times 10^{3}$ fois moins conducteur, et surtout $10^{6}$ fois moins peuplé en porteurs.
@@ -821,18 +841,18 @@ absolue intervient dans $\gamma$.
 
 **Q22**
 
-**Stratégie.** On projette la relation vectorielle de Q20 sur $\vec{e}_{y}$ en tenant compte de $\vec j = j_{x}\vec{e}_{x}$ (pas de
+**Stratégie.** On projette la relation vectorielle de Q20 sur $\vec{e}_{y}$ en tenant compte de $\vec{j} = j_{x}\vec{e}_{x}$ (pas de
 courant transverse en régime établi), puis on relie $E_{y}$ à $U_{H}$ par circulation, $j_{x}$ à $I$ par la section, et
 $I$ à $u$ par la loi d'Ohm intégrée.
-**Rédaction.** Avec $\vec j = j_{x}\vec{e}_{x}$ et $B\vec_{0} = B_{0}\vec{e}_{z}$ : $\vec j \wedge B\vec_{0} = j_{x}B_{0} (\vec{e}_{x} \wedge \vec{e}_{z}) = -j_{x}B_{0}\vec{e}_{y}$. La relation
-$\vec j = \gamma(E\vec + K_{H}\vec j \wedge B\vec_{0})$ projetée sur $\vec{e}_{y}$ donne $0 = \gamma (E_{y} - K_{H}B_{0}j_{x})$, soit
+**Rédaction.** Avec $\vec{j} = j_{x}\vec{e}_{x}$ et $\vec{B}_{0} = B_{0}\vec{e}_{z}$ : $\vec{j} \wedge \vec{B}_{0} = j_{x}B_{0} (\vec{e}_{x} \wedge \vec{e}_{z}) = -j_{x}B_{0}\vec{e}_{y}$. La relation
+$\vec{j} = \gamma(\vec{E} + K_{H}\vec{j} \wedge \vec{B}_{0})$ projetée sur $\vec{e}_{y}$ donne $0 = \gamma (E_{y} - K_{H}B_{0}j_{x})$, soit
 
 $E_{y} = K_{H}B_{0} j_{x}$
 
 Tension de Hall. Orientons l'axe $y$ de $C$ vers $D$, les deux faces distantes de $b$ (figure 8). Le champ
 $E_{y}$ étant uniforme,
 
-$U_{H} = V (D) - V (C) = \int_{D}^{C} E\vec \cdot d\vec\ell = -E_{y} b = -K_{H}B_{0} j_{x} b.$
+$U_{H} = V (D) - V (C) = \int_{D}^{C} \vec{E} \cdot d\vec{\ell} = -E_{y} b = -K_{H}B_{0} j_{x} b.$
 
 Le courant traverse la section $b \times c$ perpendiculaire à $\vec{e}_{x}$, donc $I = j_{x} bc$ et $j_{x} = I/(bc)$ :
 
@@ -843,14 +863,16 @@ Relation à $u$. La plaquette, de longueur $a$ selon $x$ et de section $bc$, ob�
 
 $U_{H} = -\frac{K_{H}B_{0}}{c} \cdot \gamma\frac{bc}{a}u = -K_{H}\gamma\frac{b}{a}B_{0}u,$ soit $A_{H} = -K_{H} \gamma \frac{b}{a} = -\mu_{e}\frac{b}{a}$
 
-puisque $K_{H}\gamma = \bigl(-\frac{1}{n_{e}e}\bigr)(-n_{e}e\mu_{e}) = \mu_{e}$. Numériquement $A_{H} = 3,3 \times 3/5 = 2,0$ : c'est un nombre
+$\bigl( \bigr)$
+puisque $K_{H}\gamma = -\frac{1}{n_{e}e} (-n_{e}e\mu_{e}) = \mu_{e}$. Numériquement $A_{H} = 3,3 \times 3/5 = 2,0$ : c'est un nombre
 
 sans dimension, ce qui se vérifie ( $[\mu] = m^{2} \cdot V^{-1} \cdot s^{-1}$ et $[B] =$ V $\cdot$ s $\cdot m^{-2}$). $\square$
 
 **Commentaire du correcteur.** Le signe de $U_{H}$ dépend de l'orientation choisie pour l'axe $y$ (de
 $C$ vers $D$ ici) et du sens de $u$ : il faut annoncer la convention, sinon la réponse n'a pas de sens. Ce
-pqesuutiisseqesultoeninlet $y$ rci;noisunèrtqaeunrevt,eercst'tiersstleel $\vert$ so $A$ n $d^{H}$ e $x\vert$ u, $=$ xete $\vert\mu$ sl $t^{e}$ a $\vert$ l' $b$ de$/$ irs $a$ rtea $\simeq$ unrc $2$ el$,$ a $0$ d.peDlucesirucfxruélaqauuttieornentseepseittèg $b$ eel(slep:acslhaa $c$ ns)egpcetuilioesnqruéuestuillleetacethstadm' $b$ u $c$ pn(dpfaeacstHe $a$ au $b$ lr)l
-
+qui est intrinsèque, c'est $\vert A_{H}\vert = \vert\mu_{e}\vert b/a \simeq 2,0$. Deux autres pièges : la section utile est $bc$ (pas $ab$)
+puisque le courant est selon $x$, et la distance de circulation est $b$ (pas $c$) puisque le champ de Hall
+est selon $y$ ; intervertir les deux est l'erreur la plus fréquente et elle change le résultat d'un facteur
 $(b/c)^{2} = 36$. Enfin, la simplification $K_{H}\gamma = \mu_{e}$ est élégante et vaut d'être signalée : la constante
 $A_{H}$ n'est autre que la mobilité multipliée par le rapport de forme de la plaquette.
 
@@ -860,16 +882,18 @@ $A_{H}$ n'est autre que la mobilité multipliée par le rapport de forme de la p
 appliqué au circuit magnétique (avec entrefer), ce qui, combiné à $U_{H} = A_{H}B_{0}u$, donne la
 proportionnalité au produit $u \times i$ ; puis proposer un protocole de mesure de la constante.
 **Rédaction.** Champ dans l'entrefer. Le tore est un milieu ferromagnétique doux de perméabilité
-relative $\mu_{r}$. On applique le théorème d'Ampère pour l'excitation magnétique $H\vec$ sur la ligne moyenne
+relative $\mu_{r}$. On applique le théorème d'Ampère pour l'excitation magnétique $\vec{H}$ sur la ligne moyenne
 du tore, de longueur $l$, qui enlace une seule fois le fil parcouru par $i$ :
 
-$\oint H\vec \cdot d\vec\ell = H_{fer}(l - \ell_{e}) + H_{e}\ell_{e} = i.$
+$\oint$
+$\vec{H} \cdot d\vec{\ell} = H_{fer}(l - \ell_{e}) + H_{e}\ell_{e} = i.$
 
 La conservation du flux magnétique (section constante, fuites négligées grâce à $l \gg \ell_{e}$) impose la
-continuité de la composante normale de $B\vec$ : $B_{fer} = B_{e} = B_{0}$. Avec $H_{fer} = B_{0}/(\mu_{0}\mu_{r})$ et $H_{e} = B_{0}/\mu_{0}$
-: $B_{0} \bigl[\frac{l - \ell_{e}}{\mu_{0}\mu_{r}} + \frac{\ell_{e}}{\mu_{0}}\bigr] = i =\Rightarrow B_{0} = \ell +\mu^{0} i .$
-
-$e \frac{l - \ell_{e}}{\mu_{r}}$
+continuité de la composante normale de $\vec{B}$ : $B_{fer} = B_{e} = B_{0}$. Avec $H_{fer} = B_{0}/(\mu_{0}\mu_{r})$ et $H_{e} = B_{0}/\mu_{0}$
+:
+$\bigl[ \bigr] \mu_{0} i$
+$B_{0} \frac{l - \ell_{e}}{\mu_{0}\mu_{r}} + \frac{\ell_{e}}{\mu_{0}} = i =\Rightarrow B_{0} = .$
+$\ell_{e} + \frac{l - \ell_{e}}{\mu_{r}}$
 
 Numériquement $\frac{l - \ell_{e}}{\mu_{r}} = \frac{48 \times 10^{-3}}{10^{5}} = 4,8\times10^{-7}$ m, totalement négligeable devant $\ell_{e} = 2\times10^{-3}$ m
 
@@ -902,10 +926,10 @@ pente s'obtient par la méthode de Monte-Carlo de la Q15.
 $\square$
 
 **Commentaire du correcteur.** La question est signalée « à initiative », mais la première
-moitié est du cours strict : théorème d'Ampère sur $H\vec$ , conservation du flux, et surtout justification
+moitié est du cours strict : théorème d'Ampère sur $\vec{H}$, conservation du flux, et surtout justification
 du caractère négligeable de la réluctance du fer — écrire $B_{0} = \mu_{0}i/\ell_{e}$ sans le montrer, c'est perdre
 le seul calcul intéressant de la question. Attention à ne pas oublier que le fil n'est enlacé qu'une fois
-( $N = 1$) et à ne pas confondre $B\vec$ et $H\vec$ dans le fer (rapport $\mu_{r} = 10^{5}$). Sur le protocole, on attend
+( $N = 1$) et à ne pas confondre $\vec{B}$ et $\vec{H}$ dans le fer (rapport $\mu_{r} = 10^{5}$). Sur le protocole, on attend
 des grandeurs mesurées, des appareils nommés et une exploitation quantitative : « on mesure $U_{H}$
 et on en déduit $\alpha$ » ne suffit pas ; en revanche, il n'est pas nécessaire d'être exhaustif — une dizaine
 de lignes structurées valent mieux qu'une page.
@@ -913,18 +937,18 @@ de lignes structurées valent mieux qu'une page.
 $\vec{e}_{y}$
 (vue de dessus ; épaisseur $c$ selon $\vec{e}_{z}$)
 $\vec{e}_{x}$
-$D B\vec_{0}$ sortant ( $+\vec{e}_{z}$)
+$D \vec{B}_{0}$ sortant ( $+\vec{e}_{z}$)
 
 $+ + + + + + +$
 
-$UH \vec j$, $I \vec{v}_{e} E\vec_{H} b$
-$f\vec$
+$UH \vec{j}$, $I \vec{v}_{e} \vec{E}H b$
+$\vec{f}$
 $- - - - - - -$
 $C$
 $a$ (selon $\vec{e}_{x}$)
 
 Figure 5: Principe de l'effet Hall dans la plaquette, vue de dessus (Q19 à Q22). Les électrons, de
-vitesse $\vec{v}_{e}$ opposée à $\vec j$, subissent $f\vec = -e\vec{v}_{e} \wedge B\vec_{0}$ dirigée selon $-\vec{e}_{y}$ : ils s'accumulent sur la face $C$,
+vitesse $\vec{v}_{e}$ opposée à $\vec{j}$, subissent $\vec{f} = -e\vec{v}_{e} \wedge \vec{B}_{0}$ dirigée selon $-\vec{e}_{y}$ : ils s'accumulent sur la face $C$,
 laissant la face $D$ chargée positivement. Le champ de Hall $E_{y} = K_{H}B_{0}j_{x}$ ( $K_{H} < 0$, donc $E_{y} < 0$)
 qui en résulte compense la déviation en régime stationnaire, et $U_{H} = V (D) - V (C) > 0$.
 
@@ -1022,12 +1046,14 @@ l'équation de la rampe sur $[nT_{e},(n + 1)T_{e}]$ et on résout.
 $s_{r}(t) = -U_{0} + 2U_{0} \frac{t - nT_{e}}{T_{e}}.$
 
 Le signal échantillonné $u_{ech} = u_{n}$ est appliqué sur l'entrée non inverseuse et $s_{r}$ sur l'entrée inverseuse
-( $S$ fig $>$ ur $0$ e;1l1a)b:as $S$ cu $=$ le $+$ a $Vl_{s}i_{a}e_{t}$ utàanlt'inqsutean $ut_{n}t>=s_{r}n(tT)$. $+$ À $\alpha$ l'in $T$ staonùt $s$ in $($ i $t$ tia$)$ l $=s_{r}u=$ :$-U_{0} < u_{n}$ (car $\vert u\vert < U_{0}$), donc
-$n e n e r n n$
+(figure 11) : $S = +V_{sat}$ tant que $u_{n} > s_{r}(t)$. À l'instant initial $s_{r} = -U_{0} < u_{n}$ (car $\vert u\vert < U_{0}$), donc
+$S > 0$ ; la bascule a lieu à l'instant $t_{n} = nT_{e} + \alpha_{n}T_{e}$ où $s_{r}(t_{n}) = u_{n}$ :
 
-$-U_{0} + 2U_{0}\alpha_{n} = u_{n} =\Rightarrow \alpha_{n} = \frac{1}{2} \bigl(1 + \frac{u_{n}}{U_{0}}\bigr) = \frac{U_{0} + u_{n}}{2U_{0}}$
+$\bigl( \bigr)$
+$-U_{0} + 2U_{0}\alpha_{n} = u_{n} =\Rightarrow \alpha_{n} = \frac{1}{2} 1 + \frac{u_{n}}{U_{0}} = \frac{U_{0} + u_{n}}{2U_{0}}$
 
-Olinnéaviérreimfieenqtuela $\alpha v_{n}$ al $\in$ eu$]0$ r$,$ é $1$ c $[$ hpaunitsiqlluoenn $\vert u$ é $e_{n}$. $\vert < U_{0}$, et que $\alpha_{n} = 1/2$ pour $u_{n} = 0$ : le rapport cyclique cod $\square$ e
+On vérifie que $\alpha_{n} \in]0,1[$ puisque $\vert u_{n}\vert < U_{0}$, et que $\alpha_{n} = 1/2$ pour $u_{n} = 0$ : le rapport cyclique code
+linéairement la valeur échantillonnée. $\square$
 
 **Commentaire du correcteur.** Il faut d'abord lire le schéma pour savoir quelle entrée reçoit
 quoi : si l'on intervertit les entrées du comparateur, on obtient $\alpha_{n} = (U_{0} - u_{n})/(2U_{0})$ et le signe
@@ -1068,8 +1094,8 @@ $+$ n'absorbe rien), donc aucune chute de tension : $V_{+} = v_{i,ech}$, d'où $
 résistance d'entrée supérieure vaut $(v_{i,ech} -V_{-})/R = 0$ : il ne circule rien non plus dans la résistance
 de contre-réaction, donc $v_{i,mod} = V_{-} = v_{i,ech}$.
 
-$v_{i,mod} = \Bigl\{-v_{i,ech}$ si $S(t) > 0 (K$ fermé$),$
-
+$\Bigl\{-v_{i,ech}$ si $S(t) > 0 (K$ fermé$),$
+$v_{i,mod} =$
 $+v_{i,ech}$ si $S(t) < 0 (K$ ouvert$).$
 
 Le montage est donc un inverseur commandé : il multiplie $v_{i,ech}$ par le signe de $-S$, c'est-à-dire par
@@ -1122,7 +1148,8 @@ $v_{i,mod} = -v_{i,n}$ pendant la durée $\alpha_{n}T_{e}$ (où $S > 0$) puis $+
 
 $\int_{nTe}^{(n+1)Te} v_{i,mod} dt = -v_{i,n} \alpha_{n}T_{e} + v_{i,n}(1 - \alpha_{n})T_{e} = v_{i,n}T_{e} (1 - 2\alpha_{n}).$
 
-Or, d'après Q27, $1 - 2\alpha_{n} = 1 - \bigl(1 + \frac{u_{n}}{U_{0}}\bigr) = -\frac{u_{n}}{U_{0}}$, d'où
+$\bigl( \bigr)$
+Or, d'après Q27, $1 - 2\alpha_{n} = 1 - 1 + \frac{u_{n}}{U_{0}} = -\frac{u_{n}}{U_{0}}$, d'où
 
 $v_{m,n} = -\frac{1}{\tau} \int_{nTe}^{(n+1)Te} v_{i,mod} dt = \frac{v_{i,n}T_{e}}{\tau} \cdot \frac{u_{n}}{U_{0}} = \frac{(-Ri_{n})T_{e}}{\tau U_{0}} u_{n}$
 
@@ -1133,11 +1160,12 @@ La tension disponible en fin de chaque intervalle est donc proportionnelle au pr
 réalise bien la multiplication cherchée, et donc, échantillon par échantillon, la puissance instantanée.
 $\square$
 
-qQu3i1 **C** r:e **o** nc **m** d'es **m** lte **e** lpe **n** rt **t** oe **a** dr **i** mu **re** iet $1$ **d** p$-$ **u** os $2$ s **c** i $\alpha$ b $o_{n}$ l **r** e **r** q. **e** u **c** Di **t** fe **e** au **u** itx **r** a**.** fpaTpuatoerusatîe:trleoau $u$ q $b_{n}$ ul,ieeesrttiqco'uneestt $v$ ileantmdoadcnuhslaanlt'gieoenncdhdeaeîsnsiigegnmneeen((teettQnn2oo7nn $\rightarrow$ dseeunQlie2vm9eae $\rightarrow$ un)t
-
-$i,$ **mod**
-dvda'aarnmisaiplt'léidtnuaodnnesc)é,l'eicntetceq'reuvsiatldlceoen—qnueic $($ r'e $1$ esn$-$ tdl $2$ ale $\alpha s^{n}$ coa$)$ rltc $\rightarrow$ iuel é $1$ icmhematnéftadiilitalotdn.insLépeeamrqauoîtnirteeang $u$ t $e^{n}$ ren;'deeasttnsicnotlreérgemrcetordq $v$ u $u^{i}$ l $e^{,}a^{m}$ t $s^{o}$ e $i^{d}$ u $u$ rc,oemtc' $i$ emsvtearésiciern $v$ it $t^{i}$
-
+**Commentaire du correcteur.** Toute la question tient dans l'enchaînement Q27 $\rightarrow$ Q29 $\rightarrow$
+Q31 : c'est le terme $1-2\alpha_{n}$ qui fait apparaître $u_{n}$, et c'est la modulation de signe (et non de niveau)
+qui rend le produit possible. Deux fautes : oublier que $v_{i,mod}$ change de signe (et non seulement
+d'amplitude), ce qui donne $(1 - 2\alpha_{n}) \rightarrow 1$ et fait disparaître $u_{n}$ ; et intégrer $v_{i,mod}$ comme si $v_{i}$
+variait dans l'intervalle — c'est la sortie échantillonnée qui entre dans le modulateur, c'est écrit
+dans l'énoncé et c'est ce qui rend le calcul immédiat. Le montage n'est correct que si $u$ et $i$ varient
 peu sur $T_{e}$, ce qui renvoie à la condition de Shannon de la Q26.
 
 $s_{r}$
@@ -1166,11 +1194,12 @@ période vaut $v_{i,n}T_{e}(1 - 2\alpha_{n}) \propto u_{n}i_{n}$.
 
 **Q32**
 
-**Rédaction.** Étudions les limites de $H = \bigl[1 - \frac{5}{(RC\omega)^{2}} + \frac{1}{jRC\omega} \bigl(6 - \frac{1}{(RC\omega)^{2}}\bigr)\bigr]^{-1}$.
+$\bigl[ \bigl( \bigr)\bigr]^{-1}$
+**Rédaction.** Étudions les limites de $H = 1 - \frac{5}{(RC\omega)^{2}} + \frac{1}{jRC\omega} 6 - \frac{1}{(RC\omega)^{2}}$ .
 
 • Quand $\omega \rightarrow +\infty$, tous les termes en $1/(RC\omega)$ tendent vers 0 : $\frac{H}{1} \rightarrow 1$, gain unité, déphasage nul.
-• Quand $\omega \rightarrow 0$, le terme dominant du dénominateur est $-jRC\omega \cdot \frac{1}{(RC\omega)^{2}} = \frac{j}{(RC\omega)^{3}}$, donc
-
+• Quand $\omega \rightarrow 0$, le terme dominant du dénominateur est $- \cdot \frac{1}{(RC\omega)^{2}} = \frac{j}{(RC\omega)^{3}}$, donc
+$jRC\omega$
 $\vert H\vert \sim (RC\omega)^{3} \rightarrow 0$ : le gain décroît comme $\omega^{3}$, soit une pente de $+60$ dB par décade.
 
 Filtre passe-haut du troisième ordre, de gain unité à haute fréquence.
@@ -1213,9 +1242,10 @@ Le signe négatif est cohérent : le réseau déphaseur apporte $\pi$ à cette p
 inverseur apporte les $\pi$ manquants pour boucler à $2\pi$. $\square$
 
 **Commentaire du correcteur.** La démarche « phase d'abord, module ensuite » est la seule
-peffioucraqcueo:i chedrochiteêrt $\vert$ r $G$ e $\frac{H}{ré}$ e $\vert$ l $=$— $1$ peanrcpereqmueie $G$ r clo'ensdtu—it eàtunnoenélq'audamtieotntreen. E $\omega$ nifinnex, t $G$ ric $=$ ab$-$ le $2$. $9$ Isligfanuifitea $\vert$ u $G$ ss $\vert$ i $=$ di $2$ r $9$ e
-$\frac{H}{\prime}$
-:à é2c9ripreou $R$ r q $=$ ue$-$ le $2$ s $9R$ oscnil'laautrioanitsaduécmunarsreennts,pcheyqsuiqiuees.t Eexnacptreamtieqnute,l'oonbjpetrednedla $\vert G$ q $\vert$ uleésgtèiorenmseunivtasnutpeé.rieur
+efficace : chercher $\vert G_{\frac{H}{ré}}\vert = 1$ en premier conduit à une équation en $\omega$ inextricable. Il faut aussi dire
+pourquoi $\frac{H}{\prime}$ doit être el — parce que $G$ l'est — et non l'admettre. Enfin, $G = -29$ signifie $\vert G\vert = 29$
+: écrire $R = -29R$ n'aurait aucun sens physique. En pratique, on prend $\vert G\vert$ légèrement supérieur
+à 29 pour que les oscillations démarrent, ce qui est exactement l'objet de la question suivante.
 
 **Q34**
 
@@ -1224,15 +1254,17 @@ le gain doit être supérieur au gain critique pour les petites amplitudes (dém
 les grandes (saturation douce), donc décroissant avec $A_{osc}$. On identifie ensuite $r$ en écrivant qu'à
 $A_{osc} = 7$ V le gain vaut exactement le gain critique.
 $R_{com}$
-**Rédaction.** Le gain de l'amplificateur devient $\vert G\vert = R$ , et la condition de Barkhausen
+**Rédaction.** Le gain de l'amplificateur devient $\vert G\vert =$ , et la condition de Barkhausen
+$R$
 $\vert G\vert = 29$ définit le gain critique. Le régime d'oscillation est stable en amplitude si :
-•• ppoouurr $AA_{osc}$ pgreatnitdee,, $\vert G\vert G\vert\vert><2299$::toleusteospceilrltautirobnastisoonntcraomîto, rlteisesos;cillations démarrent ;
-
-osc
+• pour $A_{osc}$ petite, $\vert G\vert > 29$ : toute perturbation croît, les oscillations démarrent ;
+• pour $A_{osc}$ grande, $\vert G\vert < 29$ : les oscillations sont amorties ;
 
 c'est-à-dire si $R_{com}$ est une fonction décroissante de $A_{osc}$. Or
 
-$\frac{d}{dA_{osc}} \Bigl(R_{0} + \frac{r}{1 +}_{\frac{Aosc}{V0}}\Bigr) = -\frac{r/V_{0}}{\Bigl( \Bigr)^{2}}1 + \frac{Aosc}{V0} < 0,$
+$\Bigl( \Bigr)$
+$\frac{d}{dA_{osc}} R_{0} + \frac{r}{1 +} = -\frac{r/V_{0}}{\Bigl( \Bigr)^{2}} < 0,$
+$\frac{Aosc}{V0} 1 + \frac{Aosc}{V0}$
 
 alors que l'expression 2) est croissante. C'est donc
 
@@ -1241,12 +1273,15 @@ $R_{com} = R_{0} +$ (expression 1)
 $1 + \frac{A_{osc}}{V_{0}}$
 
 Vérification des deux bornes : à amplitude nulle $R_{com} = R_{0}+r$, qu'il faut supérieur à $29R = 145$ k $\Omega$
-pl $R$ aouvarlde $\leqslant$ uémr $R$ carri $=$ rteirq $1$ u; $2$ e $5$ à, kailm $\Omega$ epxdlioistntuecdde $\vert G$ oinn $\vert$ cfi $\leqslant$ nui $2$ ne $5$ e $R<a^{c}m^{o}2^{m}9$ pl $\rightarrow$:itule $R$ ds $e^{0}$ o $=$ dsc'éi $1$ lql $2$ au $5$ tiilkoib $\Omega$ nrs,e,snoeeittde $\vert$ é $G$ lmle $\vert$ a $\rightarrow$ ersrte $2$ rs $5$ atia $<$ ebnlt $2$ e $9$.ja:(mAlaeviegsc.a)iln'extrparveesrssioenbi2e)n,
+pour démarrer ; à amplitude infinie $R_{com} \rightarrow R_{0} = 125$ k $\Omega$, soit $\vert G\vert \rightarrow 25 < 29$ : le gain traverse bien
+la valeur critique, il existe donc une amplitude d'équilibre, et elle est stable. (Avec l'expression 2),
+$R_{com} \leqslant R_{0} = 125$ k $\Omega$ donc $\vert G\vert \leqslant 25 < 29$ : les oscillations ne démarreraient jamais.)
 
-**com** $0$
 Détermination de $r$. L'amplitude s'établit à la valeur $A_{osc}$ pour laquelle $R_{com} = 29R$ :
 
-$R_{0} + \frac{r}{1 +}_{\frac{Aosc}{V0}} = 29R =\Rightarrow r = (29R - R_{0})\bigl(1 + \frac{A_{osc}}{V_{0}}\bigr) = (145 - 125) \times \bigl(1 + \frac{7}{5}\bigr)$ k $\Omega$
+$\bigl( \bigr) \bigl( \bigr)$
+$R_{0} + \frac{r}{1 +} = 29R =\Rightarrow r = (29R - R_{0}) 1 + \frac{A_{osc}}{V_{0}} = (145 - 125) \times 1 + \frac{7}{5}$ k $\Omega$
+$\frac{Aosc}{V0}$
 
 $r = 20 \times 2,4 = 48$ k $\Omega$
 Contrôle : $R_{0} + r = 173$ k $\Omega > 145$ k $\Omega$, le démarrage est bien assuré. $\square$
@@ -1290,7 +1325,8 @@ respecter compte, car $\Delta_{r}G^{o}$ est proportionnel à $n$.
 
 **Rédaction.** La constante d'équilibre s'obtient par $\Delta_{r}G^{o} = -RT lnK^{o}$, soit
 
-$K^{o} = exp\bigl(-\frac{\Delta_{r}G}{RT}^{o}\bigr) = exp\bigl(\frac{2F (E_{2} - E_{1})}{RT}^{o o}\bigr)$ ou $log K^{o} = \frac{2(E_{2} - E_{1})}{0,059}^{o o}$
+$o \bigl( o\bigr) \bigl( o o \bigr) o o o$
+$K = exp -\frac{\Delta_{r}G}{RT} = exp \frac{2F (E_{2} - E_{1})}{RT}$ ou $log K = \frac{2(E_{2} - E_{1})}{0,059}$
 
 $log K^{o} = \frac{2 \times 3,045}{0,059} = 103 =\Rightarrow K^{o} \simeq 10^{103}$
 
@@ -1381,7 +1417,8 @@ $O_{2(g)} + 2H_{2}O_{(l)} + 4e^{-} = 4HO_{(aq)}^{-}$
 Potentiel. Le potentiel standard fourni concerne le couple écrit en milieu acide ( $O_{2} + 4H^{+} + 4e^{-} =$
 $2H_{2}O$, $E^{o} = 1,23$ V). La formule de Nernst donne
 
-$E_{O2} = E^{o}(O_{2}/H_{2}O) + \frac{0,059}{4} log \bigl(\frac{p(O_{2})}{p^{o}}[H^{+}]^{4}\bigr) = 1,23 + \frac{0,059}{4} log \frac{p(O_{2})}{p^{o}} - 0,059pH.$
+$o \bigl( + 4\bigr)$
+$E_{O2} = E (O_{2}/H_{2}O) + \frac{0,059}{4} log \frac{p(O_{2})}{p^{o}}[H ] = 1,23 + \frac{0,059}{4} log \frac{p(O_{2})}{p^{o}} - 0,059pH.$
 
 Avec $p(O_{2}) = 0,2$ bar et $pH = 14$ :
 
@@ -1482,8 +1519,9 @@ qui rend le colmatage particulièrement pénalisant.
 
 **Q42**
 
-**S** $\rightarrow$ hy **t** p **r** q **a** ou **t** tah **é** nè **g** ts **i** ie **e** ts**.** éadQveaunmetsatdtioeiènrceaàldcpuerllieisrte.hidu'min,itpiautiisvere:trailnfcahuetr claonfsratrcutiiorensqoui-imreêsmtee elna scohlauîtnieoné.nOerngiean $\rightarrow$ nonchcearlgees
-
+**Stratégie.** Question à prise d'initiative : il faut construire soi-même la chaîne énergie $\rightarrow$ charge
+$\rightarrow$ quantité de matière de lithium, puis retrancher la fraction qui reste en solution. On annonce les
+hypothèses avant de calculer.
 **Rédaction.** Hypothèses.
 
 1. On considère la décharge complète d'une batterie chargée à son maximum, c'est-à-dire l'énergie

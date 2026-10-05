@@ -71,11 +71,18 @@ ne donne pas.
 
 Tableau 1: Découpage du texte de François Jacob et budget de mots correspondant (total 200).
 
-**1. Le mythe 2. Même 4. Reste**
-**l'emporte** $«_{et} p_{ourtant »}$ **principe 3. Le partage du mythe**
-unité, cohérence, expliquer le visible $«^{mais »}$ le mythe se clôt ; $«^{en} o^{utre »}$ sens, valeurs, loi
-réponse à tout par l'invisible : la science que la science
-vs science locale on imagine expose son rêve ne donne pas
+**1. Le mythe**
+**2. Même 4. Reste**
+**l'emporte 3. Le partage**
+**principe du mythe**
+**« et pourtant »**
+unité, cohérence, le mythe se clôt ;
+**« mais » « en outre »**
+expliquer le visible sens, valeurs, loi
+réponse à tout la science
+par l'invisible : que la science
+vs science locale expose son rêve
+on imagine ne donne pas
 et provisoire
 
 la limitation est la condition de la fécondité
@@ -177,13 +184,16 @@ relance de l'imaginaire
 
 **Mythe**
 la réalité est insérée
-dans le cadre ; chaque consolation, valeurs
+dans le cadre ; chaque
+consolation, valeurs
 clôture fait devient signe
 **Invention d'un Épreuve nue**
 **monde possible** ce qui ne se représente
 commune au mythe pas : le mur, le
 et à la science froid, la mort
-confrontation **Science** correction indéfinie
+confrontation
+correction indéfinie
+**Science**
 le rêve est exposé à la
 critique et à l'expérience
 

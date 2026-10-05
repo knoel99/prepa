@@ -57,40 +57,40 @@ illustrer, le cas échéant, par un schéma » : on y rédige la démarche avant
 **I — Pression de radiation sur un conducteur parfait**
 ### Q1
 
-**Stratégie.** Le conducteur est parfait : les champs y sont nuls. La relation de passage sur $E\vec$, avec
-une densité surfacique de charge nulle (donnée de l'énoncé), impose donc la continuité de $E\vec$ en $z = 0$,
+**Stratégie.** Le conducteur est parfait : les champs y sont nuls. La relation de passage sur $\vec{E}$, avec
+une densité surfacique de charge nulle (donnée de l'énoncé), impose donc la continuité de $\vec{E}$ en $z = 0$,
 donc son annulation en $z = 0^{-}$. L'onde incidente seule ne peut satisfaire cette condition : il faut lui
 superposer une onde réfléchie, dont la forme est entièrement dictée par cette condition à la limite.
 
 **Rédaction.** Le milieu 1 est le vide ( $z < 0$), le milieu 2 le conducteur ( $z > 0$) ; $\vec{n}_{12} = \vec{e}_{z}$. La
 relation de passage donne
 
-$E\vec_{2} - E\vec_{1} = \frac{\sigma(M)}{\epsilon_{0}} \vec{e}_{z} = \vec0$ puisque $\sigma = 0,$
+$\vec{E}_{2} - \vec{E}_{1} = \frac{\sigma(M)}{\epsilon_{0}} \vec{e}_{z} = \vec{0}$ puisque $\sigma = 0,$
 
-et $E\vec_{2} = \vec0$ à l'intérieur du conducteur parfait : le champ total est donc nul en $z = 0^{-}$, à tout instant
+et $\vec{E}_{2} = \vec{0}$ à l'intérieur du conducteur parfait : le champ total est donc nul en $z = 0^{-}$, à tout instant
 :
-$E\vec(z = 0^{-},t) = \vec0 \forall t.$
+$\vec{E}(z = 0^{-},t) = \vec{0} \forall t.$
 
-Or $E\vec_{i}(0,t) = E_{0} cos(\omega t)\vec{e}_{x} /= \vec0$. Le champ dans $z < 0$ ne peut donc pas se réduire à l'onde incidente
-: il existe nécessairement une onde réfléchie $E\vec_{r}$ telle que $E\vec_{r}(0,t) = -E_{0} cos(\omega t)\vec{e}_{x}$ pour tout $t$.
-Cette égalité, valable à tout instant, impose deux choses : la dépendance temporelle de $E\vec_{r}$ en
+Or $\vec{E}_{i}(0,t) = E_{0} cos(\omega t)\vec{e}_{x} /= \vec{0}$. Le champ dans $z < 0$ ne peut donc pas se réduire à l'onde incidente
+: il existe nécessairement une onde réfléchie $\vec{E}_{r}$ telle que $\vec{E}_{r}(0,t) = -E_{0} cos(\omega t)\vec{e}_{x}$ pour tout $t$.
+Cette égalité, valable à tout instant, impose deux choses : la dépendance temporelle de $\vec{E}_{r}$ en
 $z = 0$ est sinusoïdale de pulsation $\omega$ — donc l'onde réfléchie a la **même pulsation** que l'onde incidente
 ; et sa direction en $z = 0$ est $\vec{e}_{x}$ — donc le **même état de polarisation** rectiligne selon $\vec{e}_{x}$.
-L'onde réfléchie se propage dans le sens $-\vec{e}_{z}$ (elle s'éloigne du conducteur), avec $\vec k_{r} = -\frac{\omega}{c}\vec{e}_{z}$,
+L'onde réfléchie se propage dans le sens $-\vec{e}_{z}$ (elle s'éloigne du conducteur), avec $\vec{k}_{r} = -\frac{\omega}{c}\vec{e}_{z}$,
 
-$A$ et $c$ e $o$ s $s$ t $\bigl(\omega$ p $($ l $t$ an $+$ e $z$ p$/$ r $c$ o$)$ g $+$ re $\varphi$ ss $\bigr)$ i $\vec{e}$ ve ;ml'oidneonchtirfiocmataitoinqueen d $z$ a $=$ ns $0$ ledovnidnee. $A$ S $c$ o $o$ n $s(\omega$ ch $t$ a $+$ m $\varphi$ p$)$ e $=$ st$-$ d $E$ onc $co$ d $s($ e $\omega$ l $t$ a$)$,fsoorimt e $AE\vec=_{r}E=$
-
-$x 0 0$
+et est plane progressive monochromatique dans le vide. Son champ est donc de la forme $\vec{E}_{r} =$
+$Acos\bigl(\omega(t + z/c) + \varphi\bigr)\vec{e}_{x}$ ; l'identification en $z = 0$ donne $Acos(\omega t + \varphi) = -E_{0} cos(\omega t)$, soit $A = E_{0}$
 et $\varphi = \pi$ (ou $A = -E_{0}$, $\varphi = 0$) :
 
-$E\vec_{r}(M,t) = -E_{0} cos\Bigl(\omega \Bigl(t + \frac{z}{c}\Bigr)\Bigr)\vec{e}_{x} (z < 0).$
+$\vec{E}_{r}(M,t) = -E_{0} cos \omega t + \frac{z}{c} \vec{e}_{x} (z < 0).$
+$\Bigl( \Bigl( \Bigr)\Bigr)$
 
 $\square$
 
 **Commentaire du correcteur.** Trois points font la différence. (i) Il faut justifier l'existence de
 l'onde réfléchie avant d'en écrire l'expression : c'est ce que demande le verbe « justifier ». (ii)
 L'hypothèse $\sigma = 0$ est fournie par l'énoncé et doit être citée — sans elle, seule la composante
-tangentielle de $E\vec$ serait continue (ce qui suffirait ici, $E\vec$ étant tangentiel, mais l'argument doit être
+tangentielle de $\vec{E}$ serait continue (ce qui suffirait ici, $\vec{E}$ étant tangentiel, mais l'argument doit être
 écrit). (iii) Le signe du vecteur d'onde réfléchi : l'argument doit être $\omega(t + z/c)$, et non $\omega(t - z/c)$,
 sous peine de décrire une onde qui repart vers le conducteur. Le déphasage de $\pi$ à la réflexion sur
 un conducteur parfait est un résultat à connaître, mais il se redémontre ici en deux lignes par la
@@ -101,48 +101,55 @@ condition aux limites.
 la signature d'une onde stationnaire : les variables $z$ et $t$ se séparent.
 
 **Rédaction.** Pour $z < 0$,
-$E\vec(M,t) = E\vec_{i} + E\vec_{r} = E_{0} \Bigl[cos\Bigl(\omega t - \frac{\omega z}{c}\Bigr) - cos\Bigl(\omega t + \frac{\omega z}{c}\Bigr)\Bigr]\vec{e}_{x}.$
+$\vec{E}(M,t) = \vec{E}_{i} + \vec{E}_{r} = E_{0} cos \omega t - \frac{\omega z}{c} - cos \omega t + \frac{\omega z}{c} \vec{e}_{x}.$
+$\Bigl[ \Bigl( \Bigr) \Bigl( \Bigr)\Bigr]$
 
 Avec $cosp - cosq = -2sin \frac{p + q}{2} sin \frac{p - q}{2}$, en posant $p = \omega t - \omega z/c$ et $q = \omega t + \omega z/c$ : $\frac{p + q}{2} = \omega t$
 
 et $\frac{p - q}{2} = -\frac{\omega z}{c}$, d'où
 
-$cosp - cosq = -2sin(\omega t)sin\Bigl(-\frac{\omega z}{c}\Bigr) = 2sin\Bigl(\frac{\omega z}{c}\Bigr)sin(\omega t).$
+$cosp - cosq = -2sin(\omega t)sin -\frac{\omega z}{c} = 2sin \frac{\omega z}{c} sin(\omega t).$
+$\Bigl( \Bigr) \Bigl( \Bigr)$
 
-Donc $\Bigl( \Bigr)$
-$E\vec(M,t) = 2E_{0} sin \frac{\omega z}{c} sin(\omega t)\vec{e}_{x}, E_{0t} = 2E_{0}.$
+Donc
+$\vec{E}(M,t) = 2E_{0} sin \frac{\omega z}{c} sin(\omega t)\vec{e}_{x}, E_{0t} = 2E_{0}.$
+$\Bigl( \Bigr)$
 
-On vérifie $E\vec(0,t) = \vec0$ : la condition aux limites est bien satisfaite. $\square$
+On vérifie $\vec{E}(0,t) = \vec{0}$ : la condition aux limites est bien satisfaite. $\square$
 
 **Commentaire du correcteur.** L'erreur de signe dans la formule de factorisation est le seul piège
 : elle donnerait $E_{0t} = -2E_{0}$, en contradiction avec la forme imposée par l'énoncé. Un contrôle
 immédiat évite la faute : au voisinage de $z = 0^{-}$, $sin(\omega z/c) < 0$ et le champ total doit être opposé
-atruadchuaitmlep dinocuibdleenmte(nqtuidv'aamutpl $\approx$ itu $Ed^{0}$ e $c$ a $o$ u $s\omega$ n $t$ iveenau $z$ d $\rightarrow$ es $0v^{-}$ e)nt—resle,scadreaucxtésriigsntieqsuseodnte cl'oohnédreensttsa.tiLoennfaacirtee.ur $2$
+au champ incident (qui vaut $\approx E_{0} cos\omega t$ en $z \rightarrow 0^{-}$) — les deux signes sont cohérents. Le facteur $2$
+traduit le doublement d'amplitude au niveau des ventres, caractéristique de l'onde stationnaire.
 ### Q3
 
 **Stratégie.** Deux voies équivalentes : superposer les champs magnétiques des deux ondes planes
-progressives (avec $B\vec = \vec k \wedge E\vec/\omega$ pour chacune séparément), ou intégrer l'équation de Maxwell-
+progressives (avec $\vec{B} = \vec{k} \wedge \vec{E}/\omega$ pour chacune séparément), ou intégrer l'équation de Maxwell-
 Faraday. On fait la première et on vérifie par la seconde.
 
 $\vec$
-**Rédaction.** Pour une opphm dans le vide, $B\vec = \frac{k \wedge E\vec}{\omega}$.
+**Rédaction.** Pour une opphm dans le vide, $\vec{B} = \frac{k \wedge E\vec}{\omega}$.
 
-Onde incidente ( $\vec k_{i} = \frac{\omega}{c}\vec{e}_{z}$) : $B\vec_{i} = \frac{1}{c} \vec{e}_{z} \wedge E_{0} cos\bigl(\omega(t - z/c)\bigr)\vec{e}_{x} = \frac{E_{0}}{c} cos\bigl(\omega \bigl(t - \frac{z}{c}\bigr)\bigr)\vec{e}_{y}$.
+Onde incidente ( $\vec{k}_{i} = \frac{\omega}{c}\vec{e}_{z}$) : $\vec{B}_{i} = \frac{1}{c} \vec{e}_{z} \wedge E_{0} cos\bigl(\omega(t - z/c)\bigr)\vec{e}_{x} = \frac{E_{0}}{c} cos\bigl(\omega \bigl(t - \frac{z}{c}\bigr)\bigr)\vec{e}_{y}$.
 
-Onde réfléchie ( $\vec k_{r} = -\frac{\omega}{c}\vec{e}_{z}$) : $B\vec_{r} = -\frac{1}{c} \vec{e}_{z} \wedge \bigl(-E_{0} cos\bigl(\omega(t + z/c)\bigr)\vec{e}_{x}\bigr) = \frac{E_{0}}{c} cos\bigl(\omega \bigl(t + \frac{z}{c}\bigr)\bigr)\vec{e}_{y}$.
+Onde réfléchie ( $\vec{k}_{r} = -\frac{\omega}{c}\vec{e}_{z}$) : $\vec{B}_{r} = -\frac{1}{c} \vec{e}_{z} \wedge \bigl(-E_{0} cos\bigl(\omega(t + z/c)\bigr)\vec{e}_{x}\bigr) = \frac{E_{0}}{c} cos\bigl(\omega \bigl(t + \frac{z}{c}\bigr)\bigr)\vec{e}_{y}$.
 
 En sommant et en utilisant $cosp + cosq = 2cos \frac{p + q}{2} cos \frac{p - q}{2}$ :
 
-$B\vec(M,t) = \frac{2E_{0}}{c} cos\Bigl(\frac{\omega z}{c}\Bigr)cos(\omega t)\vec{e}_{y} (z < 0).$
+$\vec{B}(M,t) = \frac{2E_{0}}{c} cos \frac{\omega z}{c} cos(\omega t)\vec{e}_{y} (z < 0).$
+$\Bigl( \Bigr)$
 
-Vérification par Maxwell-Faraday. $E\vec = E_{x}(z,t)\vec{e}_{x}$ donne $-r\rightarrow otE\vec = \frac{\partial E_{x}}{\partial z} (\vec{e}_{z} \wedge \vec{e}_{x}) = \frac{\partial E_{x}}{\partial z}\vec{e}_{y}$, et
+Vérification par Maxwell-Faraday. $\vec{E} = E_{x}(z,t)\vec{e}_{x}$ donne $rot\vec{E} = \frac{\partial E_{x}}{\partial z} (\vec{e}_{z} \wedge \vec{e}_{x}) = \frac{\partial E_{x}}{\partial z}\vec{e}_{y}$, et
+$-\rightarrow$
 
-$\frac{\partial E_{x}}{\partial z} = \frac{2E_{0}\omega}{c} cos\bigl(\frac{\omega z}{c}\bigr)sin(\omega t)$. Ainsi $\frac{\partial B\vec}{\partial t} = --r\rightarrow otE\vec = -\frac{2E_{0}\omega}{c} cos\bigl(\frac{\omega z}{c}\bigr)sin(\omega t)\vec{e}_{y}$, dont une primitive
+$\frac{\partial E_{x}}{\partial z} = \frac{2E_{0}\omega}{c} cos\bigl(\frac{\omega z}{c}\bigr)sin(\omega t)$. Ainsi $\frac{\partial B\vec}{\partial t} = --r\rightarrow ot\vec{E} = -\frac{2E_{0}\omega}{c} cos\bigl(\frac{\omega z}{c}\bigr)sin(\omega t)\vec{e}_{y}$, dont une primitive
 
 est bien $\frac{2E_{0}}{c} cos\bigl(\frac{\omega z}{c}\bigr)cos(\omega t)\vec{e}_{y}$ (la constante d'intégration, champ statique, est nulle). $\square$
 
-).a. $2E_{0} c_{\vert B\vert max(z) = 2E0 \vert cos(\omega z/c)\vert}^{\vert E\vert max(z) = 2E0 \vert sin(\omega z/c)\vert} c^{onducteur}$
+).a $2E_{0} c_{\vert B\vert max(z) = 2E0 \vert cos(\omega z/c)\vert}^{\vert E\vert max(z) = 2E0 \vert sin(\omega z/c)\vert} c^{onducteur}$
 
+.
 u(
 se
 du $E_{0}$
@@ -158,10 +165,10 @@ Figure 1: Enveloppes de l'onde stationnaire devant le conducteur parfait ( $\lam
 électrique présente un nœud en $z = 0$ (surface du conducteur), le champ magnétique un ventre : les
 deux sont en quadrature dans l'espace et dans le temps.
 
-**Commentaire du correcteur.** La faute classique consiste à appliquer $B\vec = \vec k \wedge E\vec/\omega$ à l'onde
-stationnaire : cette relation ne vaut que pour une onde plane progressive. Il faut construire $B\vec_{i}$
-et $B\vec_{r}$ séparément, puis sommer. Deux contrôles gratuits : $E\vec$, $B\vec$ et la direction de propagation
-forment un trièdre direct pour chaque onde progressive ; et $B\vec$ possède un ventre là où $E\vec$ a un nœud
+**Commentaire du correcteur.** La faute classique consiste à appliquer $\vec{B} = \vec{k} \wedge \vec{E}/\omega$ à l'onde
+stationnaire : cette relation ne vaut que pour une onde plane progressive. Il faut construire $\vec{B}_{i}$
+et $\vec{B}_{r}$ séparément, puis sommer. Deux contrôles gratuits : $\vec{E}$, $\vec{B}$ et la direction de propagation
+forment un trièdre direct pour chaque onde progressive ; et $\vec{B}$ possède un ventre là où $\vec{E}$ a un nœud
 (quadrature spatiale), ainsi qu'une quadrature temporelle ( $cos\omega t$ contre $sin\omega t$) — signature d'une
 onde stationnaire.
 ### Q4
@@ -172,16 +179,19 @@ de tout exprimer avec $\epsilon_{0}$ et $E_{0}$.
 
 **Rédaction.**
 
-$\frac{\epsilon_{0}E}{2}^{2} = 2\epsilon_{0}E_{0}^{2} sin^{2}\Bigl(\frac{\omega z}{c}\Bigr)sin^{2}(\omega t), \frac{B^{2}}{2\mu_{0}} = \frac{4E_{0}}{2\mu_{0}c^{2}}^{2} cos^{2}\Bigl(\frac{\omega z}{c}\Bigr)cos^{2}(\omega t) = 2\epsilon_{0}E_{0}^{2} cos^{2}\Bigl(\frac{\omega z}{c}\Bigr)cos^{2}(\omega t),$
+$2 2 2\Bigl( \Bigr) 2 2 2\Bigl( \Bigr) 2 2 2\Bigl( \Bigr) 2$
+$\frac{\epsilon_{0}E}{2} = 2\epsilon_{0}E_{0} sin \frac{\omega z}{c} sin (\omega t), \frac{B^{2}}{2\mu_{0}} = \frac{4E_{0}}{2\mu_{0}c^{2}} cos \frac{\omega z}{c} cos (\omega t) = 2\epsilon_{0}E_{0} cos \frac{\omega z}{c} cos (\omega t),$
 
 en utilisant $\frac{1}{\mu_{0}c^{2}} = \epsilon_{0}$. D'où
 
-$u_{em}(z,t) = 2\epsilon_{0}E_{0}^{2} \Bigl[sin^{2}\Bigl(\frac{\omega z}{c}\Bigr)sin^{2}(\omega t) + cos^{2}\Bigl(\frac{\omega z}{c}\Bigr)cos^{2}(\omega t)\Bigr].$
+$u_{em}(z,t) = 2\epsilon_{0}E_{0} sin \frac{\omega z}{c} sin (\omega t) + cos \frac{\omega z}{c} cos (\omega t) .$
+$2 \Bigl[ 2\Bigl( \Bigr) 2 2\Bigl( \Bigr) 2 \Bigr]$
 
 Les moyennes temporelles $\langle sin^{2} \omega t\rangle = \langle cos^{2} \omega t\rangle = \frac{1}{2}$ donnent, la partie spatiale sortant de la moyenne
 temporelle :
 
-$\langle u_{em}\rangle = 2\epsilon_{0}E_{0}^{2} \times \frac{1}{2} \Bigl[sin^{2}\Bigl(\frac{\omega z}{c}\Bigr) + cos^{2}\Bigl(\frac{\omega z}{c}\Bigr)\Bigr] =\Rightarrow \langle u_{em}\rangle = \epsilon_{0}E_{0}^{2}$
+$\langle u_{em}\rangle = 2\epsilon_{0}E_{0} \times \frac{1}{2} sin \frac{\omega z}{c} + cos \frac{\omega z}{c} =\Rightarrow \langle u_{em}\rangle = \epsilon_{0}E_{0}$
+$2 \Bigl[ 2\Bigl( \Bigr) 2\Bigl( \Bigr)\Bigr] 2$
 
 — uniforme dans tout le demi-espace $z < 0$. $\square$
 
@@ -192,14 +202,14 @@ en $z$). Piège de calcul : oublier le carré du facteur $2$, ou écrire $B^{2}/
 Contrôle d'homogénéité : $\epsilon_{0}E_{0}^{2}$ s'exprime bien en $F \cdot m^{-1} \cdot V^{2} \cdot m^{-2} = J \cdot m^{-3}$.
 ### Q5
 
-**Stratégie.** La relation de passage sur $B\vec$ fait apparaître $\vec{\jmath}_{s}$ ; il suffit de l'écrire entre le vide ( $z = 0^{-}$)
-et le conducteur ( $z = 0^{+}$), où $B\vec = \vec0$, et d'inverser le produit vectoriel en postulant la direction de
+**Stratégie.** La relation de passage sur $\vec{B}$ fait apparaître $\vec{\jmath}_{s}$ ; il suffit de l'écrire entre le vide ( $z = 0^{-}$)
+et le conducteur ( $z = 0^{+}$), où $\vec{B} = \vec{0}$, et d'inverser le produit vectoriel en postulant la direction de
 $\vec{\jmath}_{s}$ imposée par la symétrie du problème.
 
-**Rédaction.** Avec $\vec{n}_{12} = \vec{e}_{z}$ (du vide vers le conducteur), $B\vec_{2} = B\vec(0^{+},t) = \vec0$ et $B\vec_{1} = B\vec(0^{-},t) =$
+**Rédaction.** Avec $\vec{n}_{12} = \vec{e}_{z}$ (du vide vers le conducteur), $\vec{B}_{2} = \vec{B}(0^{+},t) = \vec{0}$ et $\vec{B}_{1} = \vec{B}(0^{-},t) =$
 $\frac{2E_{0}}{c} cos(\omega t)\vec{e}_{y}$ (Q3) :
 
-$\vec0 - \frac{2E_{0}}{c} cos(\omega t)\vec{e}_{y} = \mu_{0}\vec{\jmath}_{s}(t) \wedge \vec{e}_{z}.$
+$\vec{0} - \frac{2E_{0}}{c} cos(\omega t)\vec{e}_{y} = \mu_{0}\vec{\jmath}_{s}(t) \wedge \vec{e}_{z}.$
 
 Le courant surfacique est engendré par le champ électrique tangentiel, dirigé selon $\vec{e}_{x}$ : on cherche
 donc $\vec{\jmath}_{s} = j_{s}(t)\vec{e}_{x}$. Alors $\vec{\jmath}_{s} \wedge \vec{e}_{z} = j_{s} (\vec{e}_{x} \wedge \vec{e}_{z}) = -j_{s}\vec{e}_{y}$, et l'égalité précédente devient $-\mu_{0}j_{s} =$
@@ -219,60 +229,62 @@ en surface, et non un champ électrique interne, qui portent le courant.
 
 **Stratégie.** Le champ « vu » par l'élément $dS$ est le champ total privé de la contribution que $dS$
 crée lui-même (un élément de courant ne s'exerce pas de force sur lui-même). On retranche donc
-$B\vec_{dS}$ du champ total, des deux côtés du plan, et l'on vérifie que le résultat est bien continu — c'est
+$\vec{B}_{dS}$ du champ total, des deux côtés du plan, et l'on vérifie que le résultat est bien continu — c'est
 le contrôle de cohérence de la question.
 
 **Rédaction.** Avec $\vec{\jmath}_{s} = j_{s}\vec{e}_{x}$ et $\vec{\jmath}_{s} \wedge \vec{e}_{z} = -j_{s}\vec{e}_{y}$, les expressions admises donnent
 
-$B\vec_{dS}(0^{-},t) = -\frac{\mu_{0}}{2} \vec{\jmath}_{s} \wedge \vec{e}_{z} = \frac{\mu_{0}j_{s}}{2}\vec{e}_{y} = \frac{\mu_{0}}{2} 2\epsilon_{0}cE_{0} cos(\omega t)\vec{e}_{y} = \frac{E_{0}}{c} cos(\omega t)\vec{e}_{y},$
+$\vec{B}_{dS}(0^{-},t) = -\frac{\mu_{0}}{2} \vec{\jmath}_{s} \wedge \vec{e}_{z} = \frac{\mu_{0}j_{s}}{2}\vec{e}_{y} = \frac{\mu_{0}}{2} 2\epsilon_{0}cE_{0} cos(\omega t)\vec{e}_{y} = \frac{E_{0}}{c} cos(\omega t)\vec{e}_{y},$
 
-en utilisant $\mu_{0}\epsilon_{0}c = 1/c$ ; et symétriquement $B\vec_{dS}(0^{+},t) = -\frac{E_{0}}{c} cos(\omega t)\vec{e}_{y}$.
+en utilisant $\mu_{0}\epsilon_{0}c = 1/c$ ; et symétriquement $\vec{B}_{dS}(0^{+},t) = -\frac{E_{0}}{c} cos(\omega t)\vec{e}_{y}$.
 
-Le champ résultant de tout sauf de $dS$ est $B\vec^{\ast} = B\vec - B\vec_{dS}$ :
+Le champ résultant de tout sauf de $dS$ est $\vec{B}^{\ast} = \vec{B} - \vec{B}_{dS}$ :
 
-$B\vec^{\ast}(0^{-},t) = \frac{2E_{0}}{c} cos(\omega t)\vec{e}_{y} - \frac{E_{0}}{c} cos(\omega t)\vec{e}_{y} = \frac{E_{0}}{c} cos(\omega t)\vec{e}_{y},$
+$\vec{B}^{\ast}(0^{-},t) = \frac{2E_{0}}{c} cos(\omega t)\vec{e}_{y} - \frac{E_{0}}{c} cos(\omega t)\vec{e}_{y} = \frac{E_{0}}{c} cos(\omega t)\vec{e}_{y},$
 
-$B\vec^{\ast}(0^{+},t) = \vec0 - \bigl(-\frac{E_{0}}{c} cos(\omega t)\vec{e}_{y}\bigr) = \frac{E_{0}}{c} cos(\omega t)\vec{e}_{y}.$
+$\ast + \bigl( \bigr)$
+$\vec{B} (0 ,t) = \vec{0} - -\frac{E_{0}}{c} cos(\omega t)\vec{e}_{y} = \frac{E_{0}}{c} cos(\omega t)\vec{e}_{y}.$
 
 Les deux expressions coïncident :
 
-$B\vec^{\ast}(z \rightarrow 0^{\pm},t) = \frac{E_{0}}{c} cos(\omega t)\vec{e}_{y}$
+$\vec{B}^{\ast}(z \rightarrow 0^{\pm},t) = \frac{E_{0}}{c} cos(\omega t)\vec{e}_{y}$
 
 — le champ « extérieur » à $dS$ est continu à la traversée de $dS$, comme il se doit puisque la
-$d_{\frac{1}{2}}$ i $\bigl($ s $B$ c $\vec$ o $($ n $0t_{-}$ in$)$ u $+$ it $B$ é $\vec$ d $(0u_{+}$ c$)$ h $\bigr)$ a.mp total était précisément due aux courants de $dS$. C'est exactement la moyenn $\square$ e
+discontinuité du champ total était précisément due aux courants de $dS$. C'est exactement la moyenne
+$\frac{1}{2}\bigl(\vec{B}(0^{-}) + \vec{B}(0^{+})\bigr)$. $\square$
 
-**Commentaire du correcteur.** La continuité de $B\vec^{\ast}$ n'est pas un hasard : elle justifie a posteriori
+**Commentaire du correcteur.** La continuité de $\vec{B}^{\ast}$ n'est pas un hasard : elle justifie a posteriori
 la construction et doit être signalée, car c'est elle qui rend la force de la Q7 bien définie (sinon, quel
 champ choisir, celui de gauche ou celui de droite ?). L'erreur à éviter est d'utiliser le champ total
-$B\vec(0^{-})$ dans la force : on obtiendrait une pression double de la bonne valeur.
+$\vec{B}(0^{-})$ dans la force : on obtiendrait une pression double de la bonne valeur.
 ### Q7
 
-**Stratégie.** La force de Laplace surfacique sur une nappe de courant s'écrit $dF\vec = \vec{\jmath}_{s} \wedge B\vec^{\ast} dS$ ; $B\vec^{\ast}$
+**Stratégie.** La force de Laplace surfacique sur une nappe de courant s'écrit $d\vec{F} = \vec{\jmath}_{s} \wedge \vec{B}^{\ast} dS$ ; $\vec{B}^{\ast}$
 est le champ extérieur à l'élément, déterminé en Q6.
 
 **Rédaction.**
-$dF\vec = \bigl(\vec{\jmath}_{s} dS\bigr) \wedge B\vec^{\ast} = 2\epsilon_{0}cE_{0} cos(\omega t) \frac{E_{0}}{c} cos(\omega t)(\vec{e}_{x} \wedge \vec{e}_{y})dS,$
+$d\vec{F} = \bigl(\vec{\jmath}_{s} dS\bigr) \wedge \vec{B}^{\ast} = 2\epsilon_{0}cE_{0} cos(\omega t) \frac{E_{0}}{c} cos(\omega t)(\vec{e}_{x} \wedge \vec{e}_{y})dS,$
 
 soit, avec $\vec{e}_{x} \wedge \vec{e}_{y} = \vec{e}_{z}$,
 
-$dF\vec = 2\epsilon_{0}E_{0}^{2} cos^{2}(\omega t)dS \vec{e}_{z}, \langle dF\vec\rangle = \epsilon_{0}E_{0}^{2} dS \vec{e}_{z}.$
+$d\vec{F} = 2\epsilon_{0}E_{0}^{2} cos^{2}(\omega t)dS \vec{e}_{z}, \langle d\vec{F}\rangle = \epsilon_{0}E_{0}^{2} dS \vec{e}_{z}.$
 
 $\square$
 
-$B\vec^{\ast} \Vert \vec{e}y$
+$\vec{B}^{\ast} \Vert \vec{e}y$
 vide ( $z < 0$) $dS$ (point $P$)
 $x$
-$\vec{\jmath s} \langle dF\vec\rangle = \epsilon0E_{0}^{2} dS \vec{e}z$
+$\vec{\jmath s} \langle d\vec{F}\rangle = \epsilon0E_{0}^{2} dS \vec{e}z$
 
 $z c^{onducteur} p^{arfait} (^{z} > 0^{)}$
 
 Figure 2: Bilan de force sur l'élément $dS$ : le courant surfacique $\vec{\jmath}_{s}$ (selon $\vec{e}_{x}$) placé dans le champ
-extérieur $B\vec^{\ast}$ (selon $\vec{e}_{y}$, sortant du plan de figure) subit une force selon $+\vec{e}_{z}$, dirigée du vide vers le
+extérieur $\vec{B}^{\ast}$ (selon $\vec{e}_{y}$, sortant du plan de figure) subit une force selon $+\vec{e}_{z}$, dirigée du vide vers le
 conducteur : l'onde pousse le miroir.
 
-**Commentaire du correcteur.** Deux exigences. (i) Utiliser $B\vec^{\ast}$, pas $B\vec$ : c'est tout l'objet de la
-Q6, et employer $B\vec(0^{-})$ double le résultat. (ii) Ne pas moyenner avant de multiplier : $\langle\vec{\jmath}_{s}\rangle = \vec0$ et
-$\langle B\vec^{\ast}\rangle = \vec0$, alors que $\langle\vec{\jmath}_{s} \wedge B\vec^{\ast}\rangle /= \vec0$ — la moyenne d'un produit n'est pas le produit des moyennes.
+**Commentaire du correcteur.** Deux exigences. (i) Utiliser $\vec{B}^{\ast}$, pas $\vec{B}$ : c'est tout l'objet de la
+Q6, et employer $\vec{B}(0^{-})$ double le résultat. (ii) Ne pas moyenner avant de multiplier : $\langle\vec{\jmath}_{s}\rangle = \vec{0}$ et
+$\langle\vec{B}^{\ast}\rangle = \vec{0}$, alors que $\langle\vec{\jmath}_{s} \wedge \vec{B}^{\ast}\rangle /= \vec{0}$ — la moyenne d'un produit n'est pas le produit des moyennes.
 C'est l'erreur qui fait disparaître la pression de radiation. Le signe final ( $+\vec{e}_{z}$, donc une poussée sur
 le conducteur, dans le sens de propagation de l'onde incidente) est un contrôle physique immédiat.
 ### Q8
@@ -350,12 +362,14 @@ même condition sur le second conducteur en $z = -a$, ce qui quantifie $\omega$.
 **Rédaction.** Le raisonnement de la Q1 s'applique à chacun des deux conducteurs parfaits : le
 champ électrique, tangentiel à leurs surfaces, doit s'annuler en $z = 0$ et en $z = -a$ (les champs sont
 nuls dans les conducteurs et la relation de passage, avec $\sigma = 0$, impose la continuité). Le champ dans
-la cav $\vec$ ité est supe $\Bigl($ rposi $\Bigr)$ tion d'ondes se propageant selo $\vec$ n $\pm\vec{e}_{z}$, d $\vec$ onc de la forme stationnaire établie en
-Q2 : $E = E_{0t} sin \frac{\omega z}{c} sin(\omega t)\vec{e}_{x}$, qui satisfait déjà $E(0,t) = 0$.
+la cavité est superposition d'ondes se propageant selon $\pm\vec{e}_{z}$, donc de la forme stationnaire établie en
+Q2 : $\vec{E} = E_{0t} sin \frac{\omega z}{c} sin(\omega t)\vec{e}_{x}$, qui satisfait déjà $\vec{E}(0,t) = \vec{0}$.
+$\Bigl( \Bigr)$
 
-En $z = -a$ : $E_{0t}\Bigl(sin\Bigl(-\Bigr) \frac{\omega a}{c}\Bigr)sin(\omega t) = 0$ pour tout $t$. Pour une solution non identiquement nulle
-
+En $z = -a$ : $E_{0t} sin -\frac{\omega a}{c} sin(\omega t) = 0$ pour tout $t$. Pour une solution non identiquement nulle
+$\Bigl( \Bigr)$
 ( $E_{0t} /= 0$), il faut $sin \frac{\omega a}{c} = 0$, c'est-à-dire
+$\Bigl( \Bigr)$
 
 $\frac{\omega a}{c} = n\pi, n \in \mathbb{Z} =\Rightarrow \omega_{n} = \frac{n\pi c}{a}, n \in \mathbb{N}^{\ast}.$
 
@@ -408,22 +422,26 @@ probabilité de présence totale vaut $1$.
 
 **Rédaction.** Avec $V (x) = \frac{1}{2}m\omega_{0}^{2}x^{2}$ (indépendant de $t$) et $\psi(x,t) = \varphi(x)e^{-iEt/\hslash}$ :
 
-$i\hslash \frac{\partial\psi}{\partial t} = i\hslash\bigl(-\frac{iE}{\hslash}\bigr)\varphi(x)e^{-iEt/\hslash} = E \varphi(x)e^{-iEt/\hslash}, \frac{\partial^{2}\psi}{\partial x^{2}} = \varphi^{\prime\prime}(x)e^{-iEt/\hslash}.$
+$i\hslash \frac{\partial\psi}{\partial t} = i\hslash -\frac{iE}{\hslash} \varphi(x)e = E \varphi(x)e , \frac{\partial^{2}\psi}{\partial x^{2}} = \varphi (x)e .$
+$\bigl( \bigr) -_{iEt/\hslash} -_{iEt/\hslash} \prime_{\prime} -_{iEt/\hslash}$
 
 En reportant et en simplifiant par $e^{-iEt/\hslash}$ (jamais nul) :
 
-$-\frac{\hslash^{2}}{2m}\varphi^{\prime\prime}(x) + \frac{1}{2}m\omega_{0}^{2}x^{2} \varphi(x) = E \varphi(x),$ soit $\varphi^{\prime\prime}(x) + \frac{2m}{\hslash^{2}} \bigl(E - \frac{1}{2}m\omega_{0}^{2}x^{2}\bigr)\varphi(x) = 0.$
+$-\frac{\hslash^{2}}{2m}\varphi (x) + \frac{1}{2}m\omega_{0}x \varphi(x) = E \varphi(x),$ soit $\varphi (x) + \frac{2m}{\hslash^{2}} E - \frac{1}{2}m\omega_{0}x \varphi(x) = 0.$
+$\prime_{\prime} 2 2 \prime_{\prime} \bigl( 2 2\bigr)$
 
 C'est l'équation de Schrödinger **stationnaire**. La condition de normalisation s'écrit $\int_{-\infty}^{+\infty} \vert\psi(x,t)\vert^{2} dx =$
 
-$1$ se;rcéodmuimt eà $\vert\psi(x,t)\vert^{2} = \vert\varphi(x)\vert^{2} = \varphi(x)^{2}$ ( $\varphi$ réelle et $\vert e^{-iEt/\hslash}\vert = 1$), elle est indépendante du temps et
-
+$1$ ; comme $\vert\psi(x,t)\vert^{2} = \vert\varphi(x)\vert^{2} = \varphi(x)^{2}$ ( $\varphi$ réelle et $\vert e^{-iEt/\hslash}\vert = 1$), elle est indépendante du temps et
+se réduit à
 $\int_{-\infty}^{+\infty} \varphi(x)^{2} dx = 1.$
 
 $\square$
 
 **Commentaire du correcteur.** La simplification par l'exponentielle doit être justifiée d'un mot
-(lnaeolrldeméfinaneliistsai'otainnonnmuclêeommjeapmda'atuiibns)le.étaLavteescftaali'ttéivoqonulneuatliiaorend.eetnEsmrirtéeéruidrteefrdpé'rqêoutbreaenbtseiilgi:tnéaécl $\vert$ é $\psi$ ri:r $\vert^{2}$ ecs' $\int$ eosi $\varphi$ tt $=$ c **in** e **d** $1$ q **é** u **p** ai **e** u **n** rle **d** ine **a** ud **nt** dl **e** ae **d** c $\int$ **u** on $\varphi$ **t** d $e_{2}$ **m** it $=$ i **p** o **s** $1$ n.edset
+(elle ne s'annule jamais). Le fait que la densité de probabilité $\vert\psi\vert^{2}$ soit **indépendante du temps** est
+la définition même d'un état stationnaire et mérite d'être signalé : c'est ce qui rend la condition de
+normalisation compatible avec l'évolution. Erreur fréquente : écrire $\int \varphi = 1$ au lieu de $\int \varphi^{2} = 1$.
 
 ### Q13
 
@@ -441,10 +459,11 @@ wronskien $W = \varphi\chi^{\prime} - \varphi^{\prime}\chi$ vérifie
 
 $W^{\prime} = \varphi\chi^{\prime\prime} - \varphi^{\prime\prime}\chi = -q\varphi\chi + q\varphi\chi = 0,$
 
-diloenncv $W$ a deestmcêomnsetadnet $\chi$ suert $\mathbb{R}\chi._{\prime}$ qLu'éatnadt é $x$ ta $\rightarrow$ nt $+$ li $\infty$ é ((ncoarrm $\chi$ a $($ l $x$ is$)$ a $=$ ble $\varphi$), $(-\varphi x$ e$)$ te $\varphi t^{\prime}\varphi$ te $\rightarrow$ nde $0$ netnve$-$ r $\infty$ s $0$ éqguaalenmde $x$ nt $\rightarrow$). $+$ D $\infty$ onc;
-
-p $W$ seocuo $\rightarrow$ rndt $0$ ouoertnd $x$ r $+$ e. $\infty$ dEon,netrtelméetpawlnartoçnacnosktnise $x$ tnapneatsr,t $W-$ nu $x$ l $\equiv$:so $0\varphi$ n. $($ t $x$ D$)$ per $=$ uoxp $\lambda$ os $\varphi$ rotl $($ iu$-$ otn $x$ ion$)$ ne $=$ slleds $\lambda$' $u_{2}$: $\varphi$ nie $($ l $x$ ée$)$ qx,uiesattteicoo $\lambda$ nmtdmeilffeéq $\varphi$ rueen$/\equiv$ t $\varphi$ ie $0($ l$-$,le $\lambda xl_{2})$ in $==$ éa $1$ i $\lambda$ r, $\varphi$ es $($ od $x$ iu$)$ t
-
+donc $W$ est constant sur $\mathbb{R}$. L'état étant lié (normalisable), $\varphi$ et $\varphi^{\prime}$ tendent vers $0$ quand $x \rightarrow +\infty$ ;
+il en va de même de $\chi$ et $\chi^{\prime}$ quand $x \rightarrow +\infty$ (car $\chi(x) = \varphi(-x)$ et $\varphi \rightarrow 0$ en $-\infty$ également). Donc
+$W \rightarrow 0$ en $+\infty$, et étant constant, $W \equiv 0$. Deux solutions d'une équation différentielle linéaire du
+second ordre dont le wronskien est nul sont proportionnelles : il existe $\lambda$ tel que $\varphi(-x) = \lambda\varphi(x)$
+pour tout $x$. En remplaçant $x$ par $-x$ : $\varphi(x) = \lambda\varphi(-x) = \lambda^{2}\varphi(x)$, et comme $\varphi /\equiv 0$, $\lambda^{2} = 1$, soit
 $\lambda = \pm1$ : $\varphi$ est paire ou impaire.
 Étape 2 : conclusion. Dans les deux cas, $\varphi^{2}$ est paire, donc $x \mapsto x\varphi(x)^{2}$ est impaire. L'état
 étant lié, cette fonction est intégrable sur $\mathbb{R}$, et l'intégrale d'une fonction impaire intégrable sur $\mathbb{R}$
@@ -459,7 +478,8 @@ bien qu'on établisse la parité, et pas seulement qu'on la postule. Une copie q
 ou impaire car $V$ est paire » n'est pas fausse mais reste elliptique ; l'argument du wronskien la
 complète en cinq lignes et n'utilise que le programme de MPI (équations différentielles linéaires du
 second ordre). Deux points de rigueur souvent négligés : (i) l'intégrabilité, sans laquelle « intégrale
-qdu'uenpeafrocnectqiuoen $\varphi$ imepsatirréee $=$ lle $0$ et»qeuste flaeufxac(tpeeunrsteermàp $x$ or $\mapsto$ el $x$ es)t;d(eii)mloedpualess $1$ a.ge de $\vert\psi\vert^{2}$ à $\varphi^{2}$, qui n'est licite
+d'une fonction impaire $= 0$ » est faux (penser à $x \mapsto x$) ; (ii) le passage de $\vert\psi\vert^{2}$ à $\varphi^{2}$, qui n'est licite
+que parce que $\varphi$ est réelle et que le facteur temporel est de module $1$.
 ### Q14
 
 **Stratégie.** Le facteur de phase temporel disparaît dans le produit $\psi^{\ast}\partial_{x}\psi$ ; il reste $\varphi\varphi^{\prime}$, dont une
@@ -469,8 +489,9 @@ primitive évidente est $\varphi^{2}/2$. On conclut par les conditions aux limit
 
 $\psi^{\ast}(x,t)\frac{\partial\psi}{\partial x}(x,t) = \varphi(x)e^{+iEt/\hslash} \varphi^{\prime}(x)e^{-iEt/\hslash} = \varphi(x)\varphi^{\prime}(x) = \frac{1}{2} \frac{d}{dx}\bigl(\varphi^{2}\bigr).$
 
-Donc $\bigl[ \bigr]_{+\infty}$
-$\langle p_{x}\rangle = -i\hslash\int_{-\infty}^{+\infty} \varphi\varphi^{\prime} dx = -i\hslash \frac{\varphi(x)^{2}}{2} = 0,$
+Donc $+_{\infty}$
+$\langle p_{x}\rangle = -i\hslash\int_{-\infty}^{+\infty} \varphi\varphi dx = -i\hslash \frac{\varphi(x)^{2}}{2} = 0,$
+$\prime \bigl[ \bigr]$
 
 $-\infty$
 
@@ -528,8 +549,10 @@ $E \geqslant \frac{1}{2}m\omega_{0}^{2}\Delta x^{2} + \frac{\hslash^{2}}{8m\Delt
 
 Minimisation. $f_{H}$ est dérivable sur $\mathbb{R}_{+}^{\ast}$ et
 
-$f_{H}^{\prime}(X) = m\omega_{0}^{2}X - \frac{\hslash^{2}}{4mX^{3}} = \frac{m\omega_{0}}{X^{3}}^{2} \bigl(X^{4} - \frac{\hslash^{2}}{4m^{2}\omega^{2}}_{0}\bigr).$
+$f_{H}(X) = m\omega_{0}X - \frac{\hslash^{2}}{4mX^{3}} = \frac{m\omega_{0}}{X^{3}} X - \frac{\hslash^{2}}{4m^{2}\omega^{2}} .$
+$\prime 2 2 \bigl( 4 \bigr)$
 
+$0$
 Cette dérivée est négative pour $X < X_{m}$ et positive pour $X > X_{m}$, où $X_{m}^{4} = \frac{\hslash^{2}}{4m^{2}\omega^{2}}$, soit $X_{m}^{2} =$
 
 $0$
@@ -545,7 +568,9 @@ $1.5$
 $0$
 $\omega$
 $\hslash/ 1$
-$f^{H} 0.5 \bigl(^{1,} 1^{2\bigr)}$
+$H \bigl(1, 1_{2}\bigr)$
+$f$
+$0.5$
 
 $0$
 $0.5 1 1.5 2 2.5$
@@ -600,7 +625,8 @@ consécutifs sont séparés de $\delta k_{z} = \frac{\pi}{a\tilde}$. Le nombre d
 $\rho_{kz} = \frac{a\tilde}{\pi}$ (densité uniforme)$.$
 
 D'où $n \pi_{/a}$
-$E_{\infty} = \int_{0}^{n0\pi/a} \frac{\hslash k_{z}c}{2} \frac{a\tilde}{\pi} dk_{z} = \frac{\hslash ca\tilde}{2\pi} \bigl[\frac{k_{z}}{2}^{2}\bigr] 0 = \frac{\hslash ca\tilde}{4\pi} \cdot \frac{n_{0}\pi}{a^{2}}^{2 2},$
+$E_{\infty} = \int_{0}^{n0\pi/a} \frac{\hslash k_{z}c}{2} \frac{a\tilde}{\pi} dk_{z} = \frac{\hslash ca\tilde}{2\pi} \frac{k_{z}}{2} = \frac{\hslash ca\tilde}{4\pi} \cdot \frac{n_{0}\pi}{a^{2}},$
+$\bigl[ 2\bigr] 0 2 2$
 
 $\frac{0}{2}$
 $E_{\infty} = \frac{\pi \hslash ca\tilde n_{0}}{4a^{2}}.$
@@ -619,7 +645,8 @@ hypothèses dans l'ordre : $n_{0} \gg 1$ d'abord, $a \ll a\tilde$ ensuite.
 
 **Rédaction.** Par définition,
 
-$E_{Cas} = E(a) - E_{\infty} = \frac{\hslash\pi c}{4a} n_{0}(n_{0} + 1) - \frac{\pi\hslash ca\tilde n_{0}}{4a^{2}}^{2} = \frac{\pi\hslash cn_{0}}{4a}^{2} \bigl[\bigl(1 + \frac{1}{n_{0}}\bigr) - \frac{a\tilde}{a}\bigr].$
+$E_{Cas} = E(a) - E_{\infty} = \frac{\hslash\pi c}{4a} n_{0}(n_{0} + 1) - \frac{\pi\hslash ca\tilde n_{0}}{4a^{2}} = \frac{\pi\hslash cn_{0}}{4a} 1 + \frac{1}{n_{0}} - \frac{a\tilde}{a} .$
+$2 2 \bigl[\bigl( \bigr) \bigr]$
 
 Comme $n_{0} \gg 1$, $1 + \frac{1}{n_{0}} \simeq 1$. Comme $a \ll a\tilde$, $\frac{a\tilde}{a} \gg 1$ domine ce $1$. Il reste
 
@@ -696,8 +723,11 @@ on la convertit en loi de puissance, puis on reporte dans l'expression admise de
 
 **Rédaction.** Sur la figure 2, les points sont alignés. Aux deux extrémités du domaine tracé,
 $f(10^{-7} m) \approx 8 \times 10^{19}$ et $f(10^{-5} m) \approx 8 \times 10^{13}$ (unités SI). La pente en échelle log-log vaut
-donc $p = \frac{log_{10} 8 \times 10 - log_{10} 8 \times 10}{log (10^{-5}) - log (10^{-7})}\bigl( 1_{0} 1^{3}\bigr) 1_{0}\bigl( 1^{9}\bigr) = \frac{-6}{2} = -3,$
+donc
+$\bigl( 13\bigr) \bigl( 19\bigr)$
+$p = \frac{log_{10} 8 \times 10 - log_{10} 8 \times 10}{log (10^{-5}) - log (10^{-7})} = \frac{-6}{2} = -3,$
 
+$10 10$
 c'est-à-dire six décades de décroissance de $f$ pour deux décades d'augmentation de $a$. Il existe donc
 $C > 0$ tel que
 $f(a) = \frac{C}{a^{3}}.$
@@ -717,12 +747,13 @@ de $1/a^{2}$ (Q19) à $1/a^{3}$ s'explique par la prise en compte des modes tran
 l'introduction de la sous-partie III.
 
 $20$ points de la figure 2
-$\bigr)IS 19 d^{roite} d^{e} p^{ente} -^{3}$
-
+$\bigr) 19 d^{roite} d^{e} p^{ente} -^{3}$
+$I$
+$S$
 $/) 18$
-$\bigl(a(f_{0} 17$
+$\bigl(a(f 17$
 
-$1 16$
+$01 16$
 $g$
 $ol 15$
 
@@ -739,14 +770,15 @@ $-3$ (six décades pour deux) donne $f \propto a^{-3}$, donc $\xi = 3$.
 rapport à la coordonnée de la paroi mobile. La paroi est en $z = -a$ : sa coordonnée est $z_{p} = -a$, ce
 qui impose de soigner le signe.
 
-**Rédaction.** La force est $F\vec = F_{z} \vec{e}_{z}$ avec $F_{z} = -\frac{dE_{Cas}}{dz_{p}}$, où $z_{p} = -a$ repère la paroi mobile. Comme
+**Rédaction.** La force est $\vec{F} = F_{z} \vec{e}_{z}$ avec $F_{z} = -\frac{dE_{Cas}}{dz_{p}}$, où $z_{p} = -a$ repère la paroi mobile. Comme
 
-$dz_{p} = -da$, $\bigl( \bigr)$
+$dz_{p} = -da$,
+$\bigl( \bigr)$
 $F_{z} = +\frac{dE_{Cas}}{da} = \frac{d}{da} -\frac{B}{a^{3}} = \frac{3B}{a^{4}} > 0.$
 
 La force est donc dirigée selon $+\vec{e}_{z}$, c'est-à-dire de la paroi mobile ( $z = -a$) vers l'autre paroi ( $z = 0$)
 :
-$F\vec = \frac{3B}{a^{4}} \vec{e}_{z}, \Vert F\vec\Vert = \frac{3B}{a^{4}}.$
+$\vec{F} = \frac{3B}{a^{4}} \vec{e}_{z}, \Vert\vec{F}\Vert = \frac{3B}{a^{4}}.$
 
 De façon équivalente, la force généralisée conjuguée à $a$ vaut $-\frac{dE_{Cas}}{da} = -\frac{3B}{a^{4}} < 0$ : elle tend à
 
@@ -1012,7 +1044,8 @@ Posons $x = \frac{\hslash\omega}{k_{B}T}$, soit $\omega = \frac{k_{B}T}{\hslash}
 
 croissante de classe $\mathcal{C}^{1}$ de $]0,+\infty[$ sur lui-même, donc licite :
 
-$u(T) = \frac{\hslash}{\pi^{2}c^{3}} \bigl(\frac{k_{B}T}{\hslash}\bigr)\int_{0}^{4 +\infty} \frac{x^{3}}{e^{x} - 1} dx = \frac{\hslash}{\pi^{2}c^{3}} \cdot \frac{(k_{B}T)}{\hslash^{4}}^{4} \cdot \frac{\pi^{4}}{15} =\Rightarrow u(T) = \frac{\pi (k_{B}T)}{15\hslash^{3}c^{3}}^{2 4}.$
+$u(T) = \frac{\hslash}{\pi^{2}c^{3}} \frac{k_{B}T}{\hslash} \int_{0}^{4 +\infty} \frac{x^{3}}{e^{x} - 1} dx = \frac{\hslash}{\pi^{2}c^{3}} \cdot \frac{(k_{B}T)}{\hslash^{4}} \cdot \frac{\pi^{4}}{15} =\Rightarrow u(T) = \frac{\pi (k_{B}T)}{15\hslash^{3}c^{3}}.$
+$\bigl( \bigr) 4 2 4$
 
 **Application numérique** à $T = 300$ K : $k_{B}T = 1,38 \times 10^{-23} \times 300 = 4,14 \times 10^{-21}$ J, donc
 $(k_{B}T)^{4} = 2,94 \times 10^{-82} J^{4}$ ; $\hslash^{3} = 1,16 \times 10^{-102}$, $c^{3} = 2,67 \times 10^{25}$, d'où $15\hslash^{3}c^{3} = 4,64 \times 10^{-76}$ et
@@ -1036,7 +1069,8 @@ isotrope et donc pour l'essentiel compensée entre les deux faces du dispositif,
 Le résultat n'est pas valable à toute distance : $\Delta P_{Cas} \propto a^{-4}$ décroît très vite, et les deux pressions
 deviennent comparables pour
 
-$a_{eq} = \bigl(\frac{\pi^{2}\hslash c/240}{u(T)}\bigr)^{1/4} = \bigl(\frac{1,29 \times 10^{-27}}{6,2 \times 10^{-6}}\bigr)^{1/4} = \bigl(2,1 \times 10^{-22}\bigr)^{1/4} \approx 4 \mu m.$
+$\bigl( \bigr)^{1/4} \bigl( \bigr)^{1/4} -_{22} 1_{/4}$
+$a_{eq} = \frac{\pi^{2}\hslash c/240}{u(T)} = \frac{1,29 \times 10^{-27}}{6,2 \times 10^{-6}} = \bigl(2,1 \times 10 \bigr) \approx 4 \mu m.$
 
 Au-delà de quelques micromètres, la correction thermique devient donc essentielle — ce qui explique
 qu'elle soit un enjeu des expériences modernes de Casimir à grande distance. $\square$
@@ -1053,15 +1087,15 @@ normale est sans objet ici.
 **III — Caractère imparfait des plans réflecteurs**
 ### Q31
 
-**Stratégie.** Identifier chaque terme de l'équation, puis comparer les deux forces en majorant $\Vert\vec{v}\wedge B\vec\Vert$
+**Stratégie.** Identifier chaque terme de l'équation, puis comparer les deux forces en majorant $\Vert\vec{v}\wedge\vec{B}\Vert$
 à l'aide de la structure d'une opph.
 
 **Rédaction.** Termes présents. $m^{\ast}\frac{d\vec v}{dt}$ est le terme d'inertie : la masse effective $m^{\ast}$, qui diffère de la
 
 masse réelle $m_{e}$, rend compte de façon phénoménologique de l'interaction de l'électron de conduction
 avec le réseau cristallin — l'électron n'est pas libre, mais se comporte comme une particule libre
-de masse $m^{\ast}$. Le terme $-eE\vec$ est la force électrique (la charge de l'électron vaut $-e$ avec $e > 0$) ;
-$-e\vec{v} \wedge B\vec$ est la partie magnétique de la force de Lorentz.
+de masse $m^{\ast}$. Le terme $-e\vec{E}$ est la force électrique (la charge de l'électron vaut $-e$ avec $e > 0$) ;
+$-e\vec{v} \wedge \vec{B}$ est la partie magnétique de la force de Lorentz.
 
 Termes absents. Le poids est totalement négligeable ( $m^{\ast}g \sim 10^{-29}$ N contre $eE \sim 10^{-19} E$ N,
 soit un rapport $10^{-10}$ dès que $E \sim 1 V \cdot m^{-1}$) ; et surtout la force de freinage traduisant la relaxation
@@ -1069,7 +1103,7 @@ des électrons (collisions), que l'énoncé déclare explicitement négliger aux
 c'est ce qui conduit à un modèle de plasma sans pertes et non à un modèle de conducteur ohmique.
 Condition de négligeabilité du terme magnétique. Pour une opph dans le milieu, les champs sont
 $\vec$
-liés par $B\vec = \frac{k \wedge E\vec}{\omega}$, de sorte que $\Vert B\vec\Vert = \frac{k}{\omega}\Vert E\vec\Vert = \frac{\Vert E\vec\Vert}{v_{\varphi}}$ où $v_{\varphi} = \omega/k$ est la vitesse de phase. Alors
+liés par $\vec{B} = \frac{k \wedge E\vec}{\omega}$, de sorte que $\Vert\vec{B}\Vert = \frac{k}{\omega}\Vert\vec{E}\Vert = \frac{\Vert E\vec\Vert}{v_{\varphi}}$ où $v_{\varphi} = \omega/k$ est la vitesse de phase. Alors
 
 $\frac{\Vert-e\vec v \wedge B\vec\Vert}{\Vert-eE\vec\Vert} \leqslant \frac{v \Vert B\vec\Vert}{\Vert E\vec\Vert} = \frac{v}{v_{\varphi}}.$
 
@@ -1086,10 +1120,10 @@ la Q36. Écrire $B = E/c$ dans le milieu serait une faute : cette relation ne va
 ### Q32
 
 **Stratégie.** Argument de masse pour les ions ; puis intégration de l'équation du mouvement en
-notation complexe et identification de la loi d'Ohm locale $\vec{\jmath} = \sigma E\vec$.
+notation complexe et identification de la loi d'Ohm locale $\vec{\jmath} = \sigma\vec{E}$.
 
-**Rédaction.** (a) Les ions. Soumis au même champ $E\vec$ avec la charge $+e$, un ion de masse $M$
-obéit à $M d\vec{v}_{i}/dt = eE\vec$, soit en régime sinusoïdal $\vec{v}_{i} = \frac{eE\vec}{i\omega M}$, à comparer à $\vec{v}_{e}$ dont l'amplitude est
+**Rédaction.** (a) Les ions. Soumis au même champ $\vec{E}$ avec la charge $+e$, un ion de masse $M$
+obéit à $M d\vec{v}_{i}/dt = e\vec{E}$, soit en régime sinusoïdal $\vec{v}_{i} = \frac{eE\vec}{i\omega M}$, à comparer à $\vec{v}_{e}$ dont l'amplitude est
 
 proportionnelle à $1/m^{\ast}$. Comme $n_{i} = n_{e}$, le rapport des densités de courant vaut
 
@@ -1102,12 +1136,12 @@ trop inertes pour suivre une excitation à la pulsation $\omega$.
 (b) Conductivité complexe. En notation complexe $e^{+i\omega t}$, $\frac{d}{dt} \rightarrow i\omega$, et en négligeant le terme
 
 magnétique (Q31) :
-$i\omega m^{\ast}\vec{v} = -eE\vec =\Rightarrow \vec{v} = -\frac{e}{im \omega}\frac{E\vec}{\ast} = \frac{ie}{m}\frac{E\vec}{\ast\omega}.$
+$i\omega m^{\ast}\vec{v} = -e\vec{E} =\Rightarrow \vec{v} = -\frac{e}{im \omega}\frac{E\vec}{\ast} = \frac{ie}{m}\frac{E\vec}{\ast\omega}.$
 
 $2$
-La densité de courant, portée par les seuls électrons, vaut $\vec{\jmath} = n_{e} (-e)\vec{v} = -\frac{in_{e}e}{m^{\ast}\omega} E\vec$, d'où, par
+La densité de courant, portée par les seuls électrons, vaut $\vec{\jmath} = n_{e} (-e)\vec{v} = -\frac{in_{e}e}{m^{\ast}\omega} \vec{E}$, d'où, par
 
-identification à $\vec{\jmath} = \sigma E\vec$ :
+identification à $\vec{\jmath} = \sigma \vec{E}$ :
 
 $2 2$
 $\sigma = - \frac{in_{e} e}{m^{\ast} \omega} = \frac{n_{e}e}{im^{\ast}\omega}.$
@@ -1126,37 +1160,49 @@ ohmique.
 ### Q33
 
 **Stratégie.** Prendre le rotationnel de Maxwell-Ampère, utiliser la formule d'analyse vectorielle
-fournie et $div B\vec = 0$, puis remplacer $-r\rightarrow otE\vec$ par Maxwell-Faraday et $\vec{\jmath}$ par la loi d'Ohm.
+$-\rightarrow$
+fournie et $div \vec{B} = 0$, puis remplacer $rot\vec{E}$ par Maxwell-Faraday et $\vec{\jmath}$ par la loi d'Ohm.
 
-**Rédaction.** Maxwell-Ampère dans$-$ l $\rightarrow$ e m$-\rightarrow$ ilieu : $-r\rightarrow o-t_{\frac{B\vec}{-\rightarrow}}= \mu_{0}\vec{\jmath}+\mu_{0}\epsilon_{0}\partial\frac{E\vec}{\partial t}$. En prenant le rotationnel et
-
-en utilisant la formule du formulaire $rot(rotX\vec ) = grad(divX\vec ) - \Delta X\vec$ avec $div B\vec = 0$ (Maxwell-flux)
-: $-\Delta B\vec = \mu_{0} \sigma -r\rightarrow otE\vec + \mu_{0}\epsilon_{0}\frac{\partial}{\partial t} \Bigl(-r\rightarrow otE\vec\Bigr),$
+$-\rightarrow \partial_{\frac{E\vec}{\partial t}}$
+$\frac{B\vec}{-\rightarrow}$
+**Rédaction.** Maxwell-Ampère dans le milieu : $rot = \mu_{0}\vec{\jmath}+\mu_{0}\epsilon_{0}$ . En prenant le rotationnel et
+$-\rightarrow -\rightarrow -$
+en utilisant la formule du formulaire $rot(rot\vec{X}) = grad(div\vec{X}) - \Delta\vec{X}$ avec $div \vec{B} = 0$ (Maxwell-flux)
+:
+$-\Delta\vec{B} = \mu_{0} \sigma rot\vec{E} + \mu_{0}\epsilon_{0}\frac{\partial}{\partial t} rot\vec{E} ,$
+$-\rightarrow \Bigl(-\rightarrow \Bigr)$
 
 le milieu étant homogène ( $\sigma$ uniforme, donc sortable du rotationnel). Maxwell-Faraday donne
-$-r\rightarrow otE\vec = -\partial\frac{B\vec}{\partial t} = -i\omega B\vec$, et donc $\frac{\partial}{\partial t}\bigl(-r\rightarrow otE\vec\bigr) = -(i\omega)^{2}B\vec = \omega^{2}B\vec$. Il vient
+$-\rightarrow \partial_{\frac{B\vec}{\partial t}} \bigl(-\rightarrow \bigr) 2 2$
+$rot\vec{E} = - = -i\omega\vec{B}$, et donc $\frac{\partial}{\partial t} rot\vec{E} = -(i\omega) \vec{B} = \omega \vec{B}$. Il vient
 
-$-\Delta B\vec = -i\omega\mu_{0}\sigma B\vec + \frac{\omega^{2}}{c^{2}}B\vec.$
+$-\Delta\vec{B} = -i\omega\mu_{0}\sigma \vec{B} + \frac{\omega^{2}}{c^{2}}\vec{B}.$
 
-Or $i\omega\mu_{0}\sigma = i\omega\mu_{0} \bigl(-\frac{in_{e}e}{m^{\ast}\omega}^{2}\bigr) = \frac{\mu_{0}n_{e}e}{m^{\ast}}^{2}$, réel. Finalement
+$\bigl( 2\bigr) 2$
+Or $i\omega\mu_{0}\sigma = i\omega\mu_{0} -\frac{in_{e}e}{m^{\ast}\omega} = \frac{\mu_{0}n_{e}e}{m^{\ast}}$, réel. Finalement
 
-$\Delta B\vec + \bigl(\frac{\omega^{2}}{c^{2}} - \frac{\mu_{0} n_{e} e}{m^{\ast}}^{2}\bigr)B\vec = \vec0.$
+$\bigl( 2\bigr)$
+$\Delta\vec{B} + \frac{\omega^{2}}{c^{2}} - \frac{\mu_{0} n_{e} e}{m^{\ast}} \vec{B} = \vec{0}.$
 
 $\square$
 
-**Commentaire du correcteur.** Trois justifications sont attendues et souvent omises : $div B\vec = 0$
+**Commentaire du correcteur.** Trois justifications sont attendues et souvent omises : $div \vec{B} = 0$
 (qui fait disparaître le gradient), l'homogénéité du milieu (qui autorise à sortir $\frac{\sigma}{fo}$ du rotationnel),
-vceotecnltfieorrfmiaeieltleqqunu'eiel sf$-r$ o $\rightarrow$ a $o$ nu $t$ tteplt'ae $\partial$ ms$/$ ep $\partial$ xl $t$ oigycieobrml.esmPieuèttgeednodti.evesLnigtenêpetrr:oeg $($ rr $i$ aa $\omega$ pm$)p_{2}$ me $=$ leée$-$ dse $\omega:_{2}$ M,cedPlelIeu-pxcriféolc'iiesss,etu,qndueaefnolseissledafonrrmsmucuhlelaasqirudee',atnceearlmqyuseei.
+$-\rightarrow$
+et le fait que $rot$ et $\partial/\partial t$ commutent. Le programme de MPI précise que les rmules d'analyse
+vectorielle ne sont pas exigibles et doivent être rappelées : celle-ci l'est, dans le formulaire, ce qui
+confirme qu'il faut l'employer. Piège de signe : $(i\omega)^{2} = -\omega^{2}$, deux fois, une fois dans chaque terme.
 ### Q34
 
 **Stratégie.** Substituer la forme d'opph dans l'équation de la Q33 : le laplacien se réduit à $-k^{2}$.
 
-**Rédaction.** Pour une opph de phase $\omega t-kz$, soit $B\vec = e^{i(\omega t-kz)}$, on a $\Delta B\vec = \frac{\partial^{2}}{\partial}\frac{B\vec}{z^{2}} = (-ik)^{2}B\vec =$
+**Rédaction.** Pour une opph de phase $\omega t-kz$, soit $\vec{B} = e^{i(\omega t-kz)}$, on a $\Delta\vec{B} = \frac{\partial^{2}}{\partial}\frac{B\vec}{z^{2}} = (-ik)^{2}\vec{B} =$
 $\frac{B\vec_{0}}{pli}$
 
-$-k^{2}B\vec$. En reportant dans l'équation de la Q33 et en sim fiant par $B\vec /= \vec0$ :
+$-k^{2}\vec{B}$. En reportant dans l'équation de la Q33 et en sim fiant par $\vec{B} /= \vec{0}$ :
 
-$k^{2} = \frac{\omega^{2}}{c^{2}} - \frac{\mu_{0} n_{e} e}{m^{\ast}}^{2} = \frac{1}{c^{2}} \bigl(\omega^{2} - \frac{n_{e}e}{\epsilon_{0}m^{\ast}}^{2}\bigr),$
+$2 2 \bigl( 2 2 \bigr)$
+$k = \frac{\omega^{2}}{c^{2}} - \frac{\mu_{0} n_{e} e}{m^{\ast}} = \frac{1}{c^{2}} \omega - \frac{n_{e}e}{\epsilon_{0}m^{\ast}} ,$
 
 en utilisant $\mu_{0} = \frac{1}{\epsilon_{0}c^{2}}$. $\square$
 
@@ -1196,7 +1242,8 @@ $/$
 $\omega$
 $1 c_{oupure} \omega_{P} \sqrt{\omega^{2} + k^{2}c^{2}}$
 $\omega = P$
-**onde évanescente asymptote** $\omega = kc$
+**onde évanescente**
+**asymptote** $\omega = kc$
 $0$
 $0 1 2$
 $kc/\omega_{P}$
@@ -1291,8 +1338,8 @@ Lecture physique. Aux très courtes distances, l'onde pénètre dans le métal s
 de l'ordre de $\lambda_{P}/2\pi$, qui n'est plus négligeable devant $a$ : tout se passe comme si la cavité était
 effectivement plus longue, ce qui affaiblit la force et adoucit sa divergence, de $a^{-4}$ à $a^{-3}$. Le facteur
 $\hslash c$ y est remplacé par $\hslash\omega_{P}$ à un facteur numérique près, la fréquence plasma devenant le paramètre
-lpeermtiinroeinrt.paArufaxitg.randes distances ( $a \gg \lambda_{P}$), $\eta_{F} \rightarrow 1$ (figure 8) et l'on retrouve $\alpha^{\prime} = -4$, c'est-à-dire
-
+pertinent. Aux grandes distances ( $a \gg \lambda_{P}$), $\eta_{F} \rightarrow 1$ (figure 8) et l'on retrouve $\alpha^{\prime} = -4$, c'est-à-dire
+le miroir parfait.
 Cohérence avec la figure 7. Sur l'intervalle réellement exploré expérimentalement ( $10^{-7}$ à $10^{-5}$ m,
 soit $a/\lambda_{P}$ de $0,7$ à $70$ pour l'or), $\eta_{F}$ passe de $0,48$ à $0,98$ : la pente locale y vaut $log(0,98/0,48)/2 \approx$
 $0,15$, et l'exposant effectif $-4 + 0,15 \approx -3,9$ n'est plus entier. L'exposant entier $\alpha^{\prime} = -3$ est donc
@@ -1303,9 +1350,8 @@ bien le régime asymptotique $a \ll \lambda_{P}$, hors du domaine des figures 7 
 est en log-log : la « pente » est un rapport de logarithmes, pas une pente géométrique. (ii) L'énoncé
 impose $\alpha^{\prime}$ entier négatif, ce qui doit orienter vers le régime asymptotique $a \ll \lambda_{P}$ (droite en tirets,
 explicitement légendée) plutôt que vers une régression sur le domaine de la figure 7, qui ne donne
-pplaussdf'aeinbtleierq.ueIllfaaufotrcaeusisdiéavléeri(fi $\eta$ er q $<$ u $1$ e)leetrédséuclrtoaîttemstoicnoshvériteen.t : $\vert\alpha^{\prime}\vert = 3 < 4$, la force réelle est bien
-
-$F$
+pas d'entier. Il faut aussi vérifier que le résultat est cohérent : $\vert\alpha^{\prime}\vert = 3 < 4$, la force réelle est bien
+plus faible que la force idéale ( $\eta_{F} < 1$) et décroît moins vite.
 ### Q39
 
 **Stratégie.** Calculer $a/\lambda_{P}$ dans les deux cas pour les deux métaux, lire $\eta_{F}$ sur la figure 7, puis
@@ -1320,8 +1366,9 @@ grand $\eta_{F}$. La figure 7 le confirme : à $a = 10^{-7}$ m, $\eta_{F}^{Al} \
 est donc environ $15\%$ plus grand avec l'aluminium : à courte distance, le choix du métal compte, et
 l'aluminium est a priori le meilleur réflecteur.
 Cas 2 : $a = 10 \mu m$. Alors $a/\lambda_{P} \approx 127$ (Al) et $73$ (Au) : on est dans le régime $a \gg \lambda_{P}$ où
-cb $\eta o^{F}$ iennd $\rightarrow$ uqcut $1$ ee.ul'raLleausmtfigianuliorurems7. **in** d **d** o **i** n **ff** n **é** e **re** $\eta n^{F}$ **t** $\approx$: l $0$ a$,9$ c $8$ onpdouucrtivleitsétfironiisemneétsaeuxm,acnoiufersbteespcluons,foentdlu'oers.coLneviecnhtoiaxudssui
-
+$\eta_{F} \rightarrow 1$. La figure 7 donne $\eta_{F} \approx 0,98$ pour les trois métaux, courbes confondues. Le choix du
+conducteur est alors **indifférent** : la conductivité finie ne se manifeste plus, et l'or convient aussi
+bien que l'aluminium.
 Choix pour $a \sim 100$ nm. Le gain de $15\%$ sur l'amplitude est réel, mais il faut le comparer aux
 erreurs systématiques. L'aluminium s'oxyde spontanément à l'air en formant une couche d'alumine
 $Al_{2}O_{3}$ de quelques nanomètres, isolante : la surface réfléchissante effective n'est plus la surface
@@ -1361,9 +1408,9 @@ Le retard de phase associé, pour une onde de longueur d'onde $\lambda_{0}$ dans
 
 $\varphi = \frac{2\pi}{\lambda_{0}} \delta = \frac{4\pi d}{\lambda_{0}}.$
 
-Car'reisvtebaiveenc ulanprheataserd$-$: $\varphi$ l—e racyeoqnuiqeusitfcroahpépreenl'texavtreécml'iatmé pdleistcuednedu $e_{\prime}\bigl($ p $\vec{e}$ ar $+$ co $eu_{-}r_{i}t_{\varphi}\vec{e}$ un $\bigr)$ cdhoenmniéne pplaursl'léonnogn,ciél
+C'est bien un retard : le rayon qui frappe l'extrémité descendue parcourt un chemin plus long, il
+arrive avec la phase $-\varphi$ — ce qui est cohérent avec l'amplitude $\prime\bigl(\vec{e}_{x} +e^{-i\varphi}\vec{e}_{y}\bigr)$ donnée par l'énoncé
 $\frac{E_{0}}{nt}$
-$x y$
 après recombinaison, le rayon polarisé selon $\vec{e}_{y}$ étant préciséme celui de l'extrémité. $\square$
 
 $E0 \vec{e}y E0 \vec{e}x$
@@ -1388,8 +1435,9 @@ l'énoncé, en convention $e^{+i\omega t}$ : un retard correspond bien à un fac
 champ pour faire apparaître les combinaisons $1 \pm e^{-i\varphi}$. On décompose donc l'amplitude incidente
 sur une base tournée d'un angle inconnu et l'on ajuste cet angle.
 
-**R** tra **é** n **d** s **a** v **c** e **t** r **i** s **o** e **n** e**.** st lLeepflaainsc $($ e $\vec{e}$ au$,\vec{e}$ qu$)$ i,aetttesionnt a $B$ m $Dp_{1}$ listeupdreocpoamgeplseexloene $\vec{e}$ s $t_{z} E$ ( $\vec$ fig $=$ ur $Ee_{\prime}$ 9 $\bigl($, $\vec{e}$ sc $+$ hé $em_{-}a_{i\varphi}$ d $\vec{e}$ e $\bigr)$ d.roite) : son plan
-$x y 0 x y$
+**Rédaction.** Le faisceau qui atteint $BD_{1}$ se propage selon $\vec{e}_{z}$ (figure 9, schéma de droite) : son plan
+transverse est le plan $(\vec{e}_{x},\vec{e}_{y})$, et son amplitude complexe est $\vec{E} = E_{0}^{\prime}\bigl(\vec{e}_{x} + e^{-i\varphi}\vec{e}_{y}\bigr)$.
+
 Introduisons les deux bissectrices des axes $x$ et $y$ :
 
 $\vec{e}_{x} + \vec{e}_{y} \vec{e}_{y} - \vec{e}_{x}$
@@ -1399,7 +1447,7 @@ qui forment une base orthonormée du plan transverse, avec $\vec{u}\wedge\vec{v}
 $\vec{u} - \vec{v} \vec{u} + \vec{v}$
 la figure 10 avec $\vec{e}_{w} = \vec{e}_{z}$, normale à la face d'entrée). Alors $\vec{e}_{x} = \sqrt{2}$ et $\vec{e}_{y} = \sqrt{2}$ , d'où
 
-$E\vec = \surd E_{\frac{0}{2}}^{\prime}\Bigl[\bigl(1 + e^{-i\varphi}\bigr)\vec{u} + \bigl(e^{-i\varphi} - 1\bigr)\vec{v}\Bigr].$
+$\vec{E} = \surd E_{\frac{0}{2}}^{\prime}\Bigl[\bigl(1 + e^{-i\varphi}\bigr)\vec{u} + \bigl(e^{-i\varphi} - 1\bigr)\vec{v}\Bigr].$
 
 $BD_{1}$ sépare les composantes selon $\vec{u}$ (rayon non dévié) et selon $\vec{v}$ (rayon décalé), sans introduire
 de déphas $\surd$ a entre elles. On obtient donc exactement les amplitudes annoncées par l'énoncé, avec
@@ -1409,8 +1457,8 @@ $E_{0} = E_{0}/$ :
 $\vec{e}_{x} - \vec{e}_{y}$
 $\vec{e}_{A1} = \vec{u} = \frac{\vec e_{x} +\vec e_{y}}{2}\sqrt{2}$ (cadran $A_{1}$, rayon non dévié)$, \vec{e}_{B1} = -\vec{v} = \surd$ (cadran $B_{1}$, rayon décalé)$.$
 
-(Le signe global sur $\vec{e}_{B1}$ est sans conséquence : seule l'intensité $E\vec \cdot E\vec^{\ast}$ est mesurée.) Les vecteurs
-
+$\ast$
+(Le signe global sur $\vec{e}_{B1}$ est sans conséquence : seule l'intensité $\vec{E} \cdot \vec{E}$ est mesurée.) Les vecteurs
 $\vec{e}_{A1}$ et $\vec{e}_{B1}$ sont bien unitaires et orthogonaux.
 Orientation demandée pour $BD_{1}$. D'après la figure 10, $\vec{e}_{u}$ est orthogonal à l'axe optique $\vec{e}_{ao}$,
 et $\vec{e}_{ao}$ appartient au plan $(\vec{e}_{v},\vec{e}_{w})$. Il faut donc placer $BD_{1}$ de sorte que : sa face d'entrée soit
@@ -1450,9 +1498,10 @@ perdue.
 $C_{2}$ en tenant compte de la lame $\lambda/4$, qui revient à remplacer $\varphi$ par $\varphi - \pi/2$ dans la voie 2. On
 reconnaît alors la forme exponentielle de $C$.
 
-$B$ **Ré**. **d** O **ac** r **tion.** (a) Voie 1. Les intensités valent $I_{A1} = E\vec_{A1} \cdot E\vec_{A1}^{\ast} = \vert E_{0}^{\prime\prime}\vert^{2} \vert1+e^{-i\varphi}\vert^{2}$ et de même pour
-
-$1 \vert1 \pm e^{-i\varphi}\vert^{2} = \bigl(1 \pm e^{-i\varphi}\bigr)\bigl(1 \pm e^{+i\varphi}\bigr) = 2 \pm 2cos\varphi.$
+$\ast \prime\prime 2 -i\varphi 2$
+**Rédaction.** (a) Voie 1. Les intensités valent $I_{A1} = \vec{E}_{A1} \cdot\vec{E}_{A1} = \vert E_{0}\vert \vert1+e \vert$ et de même pour
+$B_{1}$. Or $2$
+$\vert1 \pm e^{-i\varphi}\vert = \bigl(1 \pm e^{-i\varphi}\bigr)\bigl(1 \pm e^{+i\varphi}\bigr) = 2 \pm 2cos\varphi.$
 
 Donc
 $C_{1} = \frac{I_{A1} - I_{B1}}{I_{A1} + I_{B1}} = \frac{(2 + 2cos\varphi) - (2 - 2cos\varphi)}{(2 + 2cos\varphi) + (2 - 2cos\varphi)} = \frac{4cos\varphi}{4} = cos\varphi.$
@@ -1466,27 +1515,31 @@ $e^{-i\varphi}$, porte donc désormais
 $e^{-i\varphi} e^{+i\pi/2} = e^{-i(\varphi-\pi/2)}.$
 
 Tout se passe donc, sur la voie 2, comme si le déphasage valait $\varphi^{\prime} = \varphi - \pi/2$, et le calcul du (a)
-donne $C_{2} = cos\Bigl(\varphi - \frac{\pi}{2}\Bigr) = sin\varphi.$
+donne
+$C_{2} = cos \varphi - \frac{\pi}{2} = sin\varphi.$
+$\Bigl( \Bigr)$
 
 (c) Conclusion.
 $i\varphi$
 $\frac{C = C_{1} + iC_{2} = cos\varphi + isin\varphi = e .}{écrit donc le cercle unité du plan (C_{1},}$
 
 Le point représentatif de $C$ d $C_{2})$, et
-$\varphi = \theta = argC = \bigl(\vec{u}\widehat_{C1}, -O-M\rightarrow\bigr),$
+$\bigl( --\rightarrow\bigr)$
+$\varphi = \theta = argC = \vec\widehat{u}_{C1}, OM ,$
 
 l'angle polaire du point $M$ de coordonnées $(C_{1},C_{2})$, mesuré depuis l'axe des $C_{1}$.
 Intérêt du dispositif (d'où le nom « quadrature de phase »). Une mesure de la seule voie 1
 donnerait $cos\varphi$, donc $\varphi$ au signe près et avec une sensibilité nulle au voisinage de $\varphi = 0$ ou $\pi$
 (là où $dcos\varphi/d\varphi = 0$). La seconde voie, en quadrature, lève l'ambiguïté et garantit une sensibilité
-:unilifeosrtmiens:e $\vert$ n $d$ s $C$ ib $\vert$ le $=$ a $\vert$ u $d$ x $\varphi\vert$ flquucetullaetqiounessodiet plauvisaslaenucreddeu $\varphi$.LADSeEpRlu,s,et $\theta \varphi$ estesutnmraepsuproértsudr'intoteuntseituénsenporlamgaelidseé
-
+uniforme : $\vert dC\vert = \vert d\varphi\vert$ quelle que soit la valeur de $\varphi$. De plus, $\theta$ est un rapport d'intensités normalisé
+: il est insensible aux fluctuations de puissance du LASER, et $\varphi$ est mesuré sur toute une plage de
 $2\pi$ sans saut de frange. $\square$
 
 $C_{2} = sin\varphi$
 
 $M(C1,C2)$
-$sin\vert C\varphi\vert = 1$
+$sin\varphi$
+$\vert C\vert = 1$
 
 $\frac{\theta = \varphi}{cos\varphi} C1 = cos\varphi$
 
@@ -1496,9 +1549,9 @@ se lit directement sur l'angle polaire $\theta = \varphi = 4\pi d/\lambda_{0}$, 
 **Commentaire du correcteur.** Question à initiative : il faut expliciter la démarche, et notamment
 pourquoi la lame $\lambda/4$ revient à décaler $\varphi$ de $\pi/2$ — c'est le seul point réellement subtil, et il exige
 de respecter la convention $e^{+i\omega t}$ imposée par l'énoncé (avec la convention opposée, on trouverait
-$\frac{C}{se}$ est $=$ dcéov $en^{-}$ el $s^{i}o^{\varphi}$ tpa,npdteon(e $=$ nc $\theta$ m $4\vert=$ u $E$ l $t_{\prime}-_{\prime}$ i $\vert p_{2}\varphi$ l)i,a;ncl'etimpqaupriorleetsatcnoltnaejucsltgéuladé,eceoltahénnroeonnrmceena,léàicsarsiitvgioannnat.le $1$ rE) $\pm$ n. fi $e$ D $n^{-}$ e$,^{2}u^{i}l^{\varphi}$ xe ;pmeièotgtlee«sddpéenréoccamilscienural»t:eiu $\vert$ m $1$ r $\pm$ p $I_{A}$ o $es^{-}+e^{i\varphi}I$ d $\vert_{B}e^{2}$
-
-$0$
+$\frac{C}{se} = e^{-i\varphi}$, donc $\theta = -\varphi$ ; l'important est la cohérence, à signaler). Deux pièges de calcul : $\vert1\pm e^{-i\varphi}\vert^{2}$
+développe en multipliant par le conjugué, et non en écrivant $1\pm e^{-2i\varphi}$ ; et le dénominateur $I_{A}+I_{B}$
+est constant ( $= 4\vert E_{0}^{\prime\prime}\vert^{2}$), ce qui est la clé de la normalisation. Enfin, le mot « préciser » impose de
 dire quel angle : l'argument de $C$, soit l'angle polaire du point $(C_{1},C_{2})$ — pas un angle quelconque.
 ### Q43
 

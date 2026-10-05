@@ -246,7 +246,8 @@ $th 2$
 La solution témoin positif correspond donc bien à une DCO théorique de $500$ mg $\cdot L^{-1}$. $\square$
 
 **Commentaire.** Le calcul par le nombre d'oxydation moyen évite d'avoir à équilibrer $C_{8}H_{5}KO_{4}+$
-c $\frac{15}{2}$ om $Op_{2}$ t $\rightarrow$ er $8$ de $C$ s $Oa_{2}$ to $+$ m$.$ e$.$ s$.$., où le potassium est un piège. Compter des électrons est toujours plus sûr que
+$\frac{15}{2}O_{2} \rightarrow 8CO_{2} + ...$, où le potassium est un piège. Compter des électrons est toujours plus sûr que
+compter des atomes.
 
 **Question 13**
 
@@ -261,7 +262,8 @@ $\square$
 
 **Rédaction.** Caractère total. À pH $= 0$, la constante d'équilibre vaut
 
-$log K^{\circ} = \frac{Cr2O_{7} /Cr^{3+} Fe /Fe}{0,06}n\bigl(E^{\circ} 2^{-} - E^{\circ} 3^{+} 2^{+}\bigr) = \frac{6 \times (1,33 - 0,77)}{0,06} = \frac{6 \times 0,56}{0,06} = 56,$
+$\circ n\bigl(E^{\circ} 2_{-} - E^{\circ} 3_{+} 2_{+}\bigr)$
+$log K = \frac{Cr2O_{7} /Cr^{3+} Fe /Fe}{0,06} = \frac{6 \times (1,33 - 0,77)}{0,06} = \frac{6 \times 0,56}{0,06} = 56,$
 
 soit $K^{\circ} \simeq 10^{56} \gg 10^{4}$ : la réaction est quantitative.
 
@@ -374,7 +376,7 @@ au passage qu'une part importante de la charge organique n'est pas biodégradabl
 
 **Rédaction.** L'équation $\frac{d[O_{2}]}{dt} + k_{T} ln(10)\bigl([O_{2}] - [O_{2}]_{\infty}\bigr) = 0$ est linéaire du premier ordre. En
 
-posant $y = [O_{2}] - [O_{2}]_{\infty}$, il vient $y\dot = -k_{T} ln(10)y$, donc $y(t) = y(0)e^{-k_{T} ln(10)t} = y(0)10^{-k_{T}t}$ :
+posant $y = [O_{2}] - [O_{2}]_{\infty}$, il vient $\dot{y} = -k_{T} ln(10)y$, donc $y(t) = y(0)e^{-k_{T} ln(10)t} = y(0)10^{-k_{T}t}$ :
 
 $[O_{2}](t) = [O_{2}]_{\infty} + \bigl([O_{2}]_{0} - [O_{2}]_{\infty}\bigr)10^{-k_{T}t}$
 
@@ -465,9 +467,9 @@ introduit en très large excès, sa concentration ne varie pratiquement pas au c
 $[O_{2}] \simeq [O_{2}]_{0} =$ cte. On peut alors l'absorber dans la constante,
 
 $p$
-$v = k [O_{2}]_{0} [$ org$],$
-$\{ \}\{_{\prime} \}$
-$k$
+$v = k\{ [O\}\{_{2}]_{0}\} [$ org$],$
+
+$k^{\prime}$
 
 et la cinétique observée est d'ordre 1 par rapport à la seule matière organique : l'ordre par rapport à
 $O_{2}$ a « dégénéré », il n'apparaît plus. Les constantes $k_{1}^{\prime},k_{2}^{\prime},k_{3}^{\prime}$ sont donc des constantes apparentes,
@@ -525,11 +527,13 @@ $\prime \prime -(k_{1}^{\prime}+k_{2}^{\prime})t$
 
 équation linéaire $d_{\prime}$ u premier ordre à coefficients constants. La solution gé $n_{\prime}$ éra $l_{\prime}$ e de l'équation
 homogène est $\lambda e^{-k}3^{t}$ ; une solution particulière $e_{\prime}$ st cherchée sous l $a_{\prime}$ forme $\mu e^{-(k}1^{+k}2^{)t}$, ce qui donne
-$\mu\bigl[ - (k_{1}^{\prime} + k_{2}^{\prime}) + k_{3}^{\prime}\bigr] = k_{2}^{\prime}C_{COT,0}$, soit $\mu = \frac{k_{2}C_{COT,0}}{k^{\prime} - (k^{\prime} + k^{\prime})}_{3 1 2} = -\frac{k_{2}C_{COT,0}}{k^{\prime} + k^{\prime} - k^{\prime}}_{1 2 3}$. La condition initiale
+$\mu\bigl[ - (k_{1}^{\prime} + k_{2}^{\prime}) + k_{3}^{\prime}\bigr] = k_{2}^{\prime}C_{COT,0}$, soit $\mu = \frac{k_{2}C_{COT,0}}{k^{\prime} - (k^{\prime} + k^{\prime})} = -\frac{k_{2}C_{COT,0}}{k^{\prime} + k^{\prime} - k^{\prime}}$. La condition initiale
 
+$3 1 2 1 2 3$
 $C_{CO}(0) = 0$ impose $\lambda = -\mu$, d'où
 
-$C_{CO}(t) = \frac{k_{2} C_{COT,0}}{k^{\prime} + k^{\prime} - k^{\prime}}^{\prime}\Bigl(e^{-k_{3}^{\prime}t} - e^{-(k_{1}^{\prime}+k_{2}^{\prime})t}\Bigr)$
+$\prime \Bigl( -_{k_{3}}\prime_{t} -_{(k_{1}}\prime_{+k_{2}}\prime_{)t}\Bigr)$
+$C_{CO}(t) = \frac{k_{2} C_{COT,0}}{k^{\prime} + k^{\prime} - k^{\prime}} e - e$
 
 $\frac{1 2 3}{\prime \prime \prime \prime}$
 $-k_{3}^{\prime}t$
@@ -537,7 +541,8 @@ $-k_{3}^{\prime}t$
 
 **Question 29**
 
-**R** dr **é** o **d** it **a** e **c** p **t** a **i** s **o** s **n** a**.** ntDp'aarprl'èosrilgainqeu,edsteiopnen2t8e, $-ln(k\bigl(_{1}C^{\prime}+^{CO}k_{2}^{T \prime}/)C$. $CL^{O}e^{T}s^{,}e^{0}$ u $\bigr)$ l $=$ pa$-$ ra $($ m $k^{\prime 1}$ èt $+$ re $kc^{\prime 2}$ i$)$ n $t$ ét:iqluaefiagcucreess4ibdleoietstêtdroenucne
+**Rédaction.** D'après la question 28, $ln\bigl(C_{COT}/C_{COT,0}\bigr) = -(k_{1}^{\prime} + k_{2}^{\prime})t$ : la figure 4 doit être une
+droite passant par l'origine, de pente $-(k_{1}^{\prime} + k_{2}^{\prime})$. Le seul paramètre cinétique accessible est donc
 
 la somme $k_{1}^{\prime} + k_{2}^{\prime}$ (pente de la droite au signe près)
 
@@ -568,8 +573,10 @@ Le suivi par IR à $2140$ c $m^{-1}$ (question 26) donne la droite dont la pente
 3. le suivi du $CO$ dans l'expérience complète donne le troisième paramètre : la formule de la question
 28 ne contient plus qu'une inconnue, $k_{2}^{\prime}$, une fois $S$ et $k_{3}^{\prime}$ connus. On peut l'obtenir par ajustement
 de la courbe $C_{CO}(t)$ entière, ou plus simplement à partir de son maximum — ou encore, aux temps
-très courts, du rapport initial $\frac{dC_{CO}/dt}{dC_{CO2}/dt}\vert_{t=0} = \frac{k_{2}}{k^{\prime}}_{1}^{\prime}$, qui donne directement la répartition entre les
+$\prime$
+très courts, du rapport initial $\frac{dC_{CO}/dt}{dC_{CO2}/dt}\vert_{t=0} = \frac{k_{2}}{k^{\prime}}$, qui donne directement la répartition entre les
 
+$1$
 deux voies.
 On en déduit enfin $k_{1}^{\prime} = S - k_{2}^{\prime}$ par différence. $\square$
 
@@ -610,8 +617,10 @@ vers $3$ s à $500$ řC, le $CO$ ayant alors pratiquement disparu à $20$ s tand
 Autrement dit, la consommation du $CO$ (étape 3) s'accélère avec la température plus vite que
 sa formation (étape 2) et que la disparition du COT (étapes 1 et 2). Le rapport $k_{3}^{\prime}/(k_{1}^{\prime} + k_{2}^{\prime})$ croît
 donc avec $T$, ce qui, en écriture d'Arrhenius,
-$\frac{k_{3}}{k^{\prime} + k^{\prime}}_{1 2}^{\prime} \propto exp\bigl[-\frac{E_{a3} - E_{a,12}}{RT}\bigr]$
+$\prime \bigl[ \bigr]$
+$\frac{k_{3}}{k^{\prime} + k^{\prime}} \propto exp -\frac{E_{a3} - E_{a,12}}{RT}$
 
+$1 2$
 n'est possible que si l'exposant devient moins négatif quand $T$ croît, c'est-à-dire si
 
 $E_{a3} > E_{a1}$ et $E_{a3} > E_{a2}$
@@ -746,15 +755,15 @@ $Cl (Z = 17) > C_{17} \{O,O,H\} > C_{19} \{O,C,H\} > H.$
 
 $C_{17}$ est l'aldéhyde : la double liaison $C=O$ se duplique en $\{O,O,H\}$, ce qui le place devant $C_{19}$, de
 jeu $\{O,C,H\}$. Sur la figure, le chlore est en liaison hachurée, donc $H$ pointe vers l'avant : on lit le
-sfaeinbsleapppriaorreitnét e $a$ st $\rightarrow$ ve $b$ rs $\rightarrow$ l'o $c$ b,sqeruviaetseturt.riDgo'noùom $C$ étridqueec,opnufiigsuornatilo'innv $R$ er.se puisque le substituant de plus
-$18$
+sens apparent $a \rightarrow b \rightarrow c$, qui est trigonométrique, puis on l'inverse puisque le substituant de plus
+faible priorité est vers l'observateur. D'où $C_{18}$ de configuration $R$.
 Carbone $C_{19}$ (porteur de l' $OTBS$). Classement :
 
 $O > C_{18} \{Cl,C,H\} > C_{20} \{C,C,H\} > H.$
 
 $C_{18}$ porte un chlore et l'emporte donc sur $C_{20}$, dont la double liaison ne duplique qu'un carbone.
-eLs't $O$ h $T$ o $B$ ra $S$ iréet.aDnt'oeùn $C$ liaisdoencgornafissgeu,r $H$ atipoonin $R$ t.e vers l'arrière : on lit directement le sens $a \rightarrow b \rightarrow c$, qui
-$19$
+L' $OTBS$ étant en liaison grasse, $H$ pointe vers l'arrière : on lit directement le sens $a \rightarrow b \rightarrow c$, qui
+est horaire. D'où $C_{19}$ de configuration $R$.
 
 Fragment C : $(18R,19R),$ double liaison $C_{20}=C_{21}$ de configuration $E$
 
@@ -1046,7 +1055,8 @@ celui-ci n'apparaît donc pas dans le bilan. Les seules espèces consommées son
 propargylique, et la seule espèce formée est le composé de couplage **16** :
 
 $Pd$ cat.
-**15** $+ HC \equiv C-CH_{2}OH --_{L}-_{=}-_{(}-_{4-}-_{M}-_{e}-_{O}-_{P}-_{h)}-_{3}-_{P}\rightarrow$ **16**
+**15** $+ HC \equiv C-CH_{2}OH ------------\rightarrow$ **16**
+$L=(4$- $MeOPh)3P$
 
 Il s'agit d'une addition : tous les atomes des deux réactifs se retrouvent dans le produit, l'économie
 d'atomes est totale, et le palladium ainsi que sa phosphine ne figurent qu'au-dessus de la flèche. $\square$
@@ -1065,9 +1075,8 @@ $C^{\oplus} R^{2}$
 Protonation sur le carbone central $C_{b}$ : la charge se retrouve sur un carbone terminal, et cette
 fois elle est délocalisable — c'est un cation allylique, décrit par deux formes mésomères.
 
-$\oplus CH_{2} CH 2 \leftarrow\rightarrow H_{2}C C^{\oplus}H 2$
-
-$CH R CH R$
+$\oplus CH_{2} CH \leftarrow\rightarrow H_{2}C C^{\oplus}H$
+$CH R^{2} CH R^{2}$
 
 Stabilités comparées. Dans un cation vinylique, la lacune occupe une orbitale $sp$ située dans le
 plan de la double liaison restante et donc orthogonale à son système $\pi$ : aucun recouvrement n'est

@@ -63,7 +63,8 @@ $\alpha_{\pm} = \frac{2a \pm 4(a^{2} - 1)}{2} = a \pm \surd .$
 En notant $\alpha$ et $\beta$ ces deux racines, la factorisation d'un trinôme du second degré unitaire donne,
 pour tout $z \in \mathbb{C}$,
 
-$z^{2} - 2az + 1 = (z - \alpha)(z - \beta), \{\alpha,\beta\} = \bigl\{a - \sqrt{a^{2} - 1}, a + \sqrt{a^{2} - 1}\bigr\}.$
+$2 \sqrt{a^{2} - 1} \sqrt{a^{2} - 1}$
+$z - 2az + 1 = (z - \alpha)(z - \beta), \{\alpha,\beta\} = \bigl\{a - , a + \bigr\}.$
 
 $\square$
 
@@ -71,7 +72,9 @@ $\square$
 cependant. D'abord, l'énoncé demande l'égalité pour tout nombre complexe $z$ : il faut donc invoquer
 la factorisation du trinôme, pas seulement dire « $\alpha$ et $\beta$ sont racines » (deux polynômes de degré $2$
 ayant les mêmes racines ne sont égaux que s'ils ont même coefficient dominant — ici $1$). Ensuite, le
-r $1$ céa$-$ elclsu $\alpha$, $l_{2}$ cde $>$ uq $0$ ud)ii.sscimrimpliinfiaenttouesttlel'orecsctaesidoun pdreobnloètmereqeutese $\Delta$ ra $>$ réu $0$ tiglrisâécesaànsl'hceyspsoet(hnèostea $\vert$ m $a\vert$ m $>$ en $1$ t p: o $\alpha$ uretaffi $\beta$ rsmonert
+calcul du discriminant est l'occasion de noter que $\Delta > 0$ grâce à l'hypothèse $\vert a\vert > 1$ : $\alpha$ et $\beta$ sont
+réels, ce qui simplifie tout le reste du problème et sera réutilisé sans cesse (notamment pour affirmer
+$1 - \alpha^{2} > 0$).
 ### Q2
 
 **Stratégie.** On développe le membre de droite de Q1 et on identifie les coefficients de deux polynômes égaux.
@@ -91,18 +94,19 @@ $\beta = 1/\alpha$. C'est cette relation, et non les expressions explicites de Q
 Q4 et Q11.
 ### Q3
 
-**S** de **t** u **ra** x **t** m **ég** o **i** d **e** u**.** lesLà'hyvaplootihrè $1$ s.eO $\alpha$ n $\beta$ e $=$ n $1$ déddounitne $\beta \vert=\alpha\vert\alpha\vert\beta$, $\vert$ p $=$ uis $1$; $2a$ co $=$ mb $\alpha$ in $+$ ée $\alpha$ à $=\vert\alpha2\vert R\geq e(1\alpha)$ e,te $\vert$ t $\beta$ e $\vert$ n $\geq$ fin $1$, $\vert a$ e $\vert$ ll $\leq$ e f $1$ orpcaerlelas
-
+**Stratégie.** L'hypothèse $\alpha\beta = 1$ donne $\vert\alpha\vert\vert\beta\vert = 1$; combinée à $\vert\alpha\vert \geq 1$ et $\vert\beta\vert \geq 1$, elle force les
+deux modules à valoir $1$. On en déduit $\beta = \alpha$, puis $2a = \alpha + \alpha = 2Re(\alpha)$, et enfin $\vert a\vert \leq 1$ par la
 majoration de la partie réelle par le module. On rédige l'argument sans utiliser le fait que $\alpha$ et $\beta$
 sont réels, pour qu'il ne repose que sur Q2.
 
 **Rédaction.** D'après Q2, $\alpha\beta = 1$, donc $\vert\alpha\vert\vert\beta\vert = \vert\alpha\beta\vert = 1$.
-DonScu $\vert$ p $\alpha$ p $\vert$ o $=$ so $1$ n,se $\vert$ t $\alpha\vert$ p $\geq$ ar $1$ sueitte $\vert\beta\vert\vert\beta\geq\vert =1$. $1$ S$/$ i $\vert\alpha$ l' $\vert$ o $=$ n a $1$ va:it $\vert\alpha\vert > 1$, alors $\vert\beta\vert = 1/\vert\alpha\vert < 1$, ce qui contredit $\vert\beta\vert \geq 1$.
+Supposons $\vert\alpha\vert \geq 1$ et $\vert\beta\vert \geq 1$. Si l'on avait $\vert\alpha\vert > 1$, alors $\vert\beta\vert = 1/\vert\alpha\vert < 1$, ce qui contredit $\vert\beta\vert \geq 1$.
+Donc $\vert\alpha\vert = 1$, et par suite $\vert\beta\vert = 1/\vert\alpha\vert = 1$ :
 
 $\vert\alpha\vert = \vert\beta\vert = 1.$
 
-dC'oamprmèseQ $\vert\alpha$ 2 $\vert$, $= 1$, on a $\alpha\alpha = \vert\alpha\vert^{2} = 1$, et comme $\alpha\beta = 1$ avec $\alpha /= 0$, on obtient $\beta = 1/\alpha = \alpha$. Alors,
-
+Comme $\vert\alpha\vert = 1$, on a $\alpha\alpha = \vert\alpha\vert^{2} = 1$, et comme $\alpha\beta = 1$ avec $\alpha /= 0$, on obtient $\beta = 1/\alpha = \alpha$. Alors,
+d'après Q2,
 $2a = \alpha + \beta = \alpha + \alpha = 2Re(\alpha),$
 
 donc $a = Re(\alpha)$. Or pour tout nombre complexe $z$ on a $\vert Re(z)\vert \leq \vert z\vert$; d'où
@@ -111,9 +115,12 @@ $\vert a\vert = \vert Re(\alpha)\vert \leq \vert\alpha\vert = 1.$
 
 $\square$
 
-**C** e $\vert\alpha$ t **o** $\vert$ e $\vert$ **m** $\beta$ ll $\vert$ e **m** $=$ se **e** $1$ **n** p **t** $\Rightarrow$ r **a** o **i** u **r** $\vert$ v $\alpha$ **e** e $\vert =$ p **d** r **u** o $\vert\beta$ p **c** $\vert$ r **o** e $=$ m **rr** $1$ e **e** n» **c** t **t** ép **e** va **u** ird **r** e**.** l'natbLeseuaurpdpieèog(ieonutedsetne ndmeeuplctarisopillri'eaécnrlt'iirlmeesp:ilcni'céeagsttaiolpintoéus«rt $\vert\alpha$ a $\vert\alpha$ n $\vert\vert$ t $\geq$ e $\geq$ l $1$ lee $1$ qtue $\vert\beta$'to $\vert$ n $\vert\geq\beta$ d $\vert1$ em $\geq$, caen $1$ qdueet,i
-
-v $a$ dao $=$ lnanb $R$ ele $e1($ u $\alpha=$ n$)$ i;q $\vert$ u $\alpha$ sae $\vert\vert$ nm $\beta$ se $\vert$ cn $\geq$ ettts $\vert\alpha$ eu $\vert$ rh $\geq$ lyepc $1$ oe)tr.hcSèleseecu,onnlaidtécp.oEonicnnlfiutnsdi,oé $a$ nlicetasottmr:béleeelrappiaatsr.shaygepodtehè $\vert\alpha$ se $\vert$, $=$ ce $1$ quài $\beta$ re $=$ nd $\alpha$ léugtitiliimsee $\alpha$ l'é $=$ cri $1$ t$/$ u $\alpha$ re,
+**Commentaire du correcteur.** Le piège est de croire l'implication « $\vert\alpha\vert \geq 1$ et $\vert\beta\vert \geq 1$ et
+$\vert\alpha\vert\vert\beta\vert = 1 \Rightarrow \vert\alpha\vert = \vert\beta\vert = 1$ » évidente au point de ne pas l'écrire : c'est pourtant elle qu'on demande,
+et elle se prouve proprement par l'absurde (ou en multipliant les inégalités $\vert\alpha\vert \geq 1$ et $\vert\beta\vert \geq 1$, ce qui
+donne $1 = \vert\alpha\vert\vert\beta\vert \geq \vert\alpha\vert \geq 1$). Second point délicat : le passage de $\vert\alpha\vert = 1$ à $\beta = \alpha$ utilise $\alpha = 1/\alpha$,
+valable uniquement sur le cercle unité. Enfin, $a$ est réel par hypothèse, ce qui rend légitime l'écriture
+$a = Re(\alpha)$; sans cette hypothèse, la conclusion tomberait.
 ### Q4
 
 **Stratégie.** C'est la contraposée de Q3, appliquée à $\vert a\vert > 1$.
@@ -122,12 +129,14 @@ v $a$ dao $=$ lnanb $R$ ele $e1($ u $\alpha=$ n$)$ i;q $\vert$ u $\alpha$ sae $\
 
 $\bigl(\vert\alpha\vert \geq 1$ et $\vert\beta\vert \geq 1\bigr) =\Rightarrow \vert a\vert \leq 1.$
 
-Ppraorbclèomnter,aposition, $\vert a\vert > 1$ entraîne : $\vert\alpha\vert < 1$ ou $\vert\beta\vert < 1$. Comme $\vert a\vert > 1$ par hypothèse générale du
-
+Par contraposition, $\vert a\vert > 1$ entraîne : $\vert\alpha\vert < 1$ ou $\vert\beta\vert < 1$. Comme $\vert a\vert > 1$ par hypothèse générale du
+problème,
 $\vert\alpha\vert < 1$ ou $\vert\beta\vert < 1.$
 $\square$
 
-**R** $\vert$ C $\beta$ o **e** $\vert$ m **m** $<$ m **a** $1$ e **r**. **q** $\alpha$ Q **u** u **e** eis**.** tttLereéàseléd(ceQhua1xn)gceeatrsnlneosennpnoeumulvs(eQdn2et) $\alpha$,seoenptrr $\beta$ oe,dtiuoeninrdepresaiumqtuudelotanncésmupenptos:er $\vert\alpha\vert\vert\alpha\vert\beta\vert\vert<=1$, $1$ ceinqteurediftai $\vert$ t $\alpha$ l $\vert$'é $<$ non $1$ ceét.
+**Remarque.** Les deux cas ne peuvent se produire simultanément : $\vert\alpha\vert\vert\beta\vert = 1$ interdit $\vert\alpha\vert < 1$ et
+$\vert\beta\vert < 1$. Quitte à échanger les noms de $\alpha$ et $\beta$, on peut donc supposer $\vert\alpha\vert < 1$, ce que fait l'énoncé.
+Comme $\alpha$ est réel (Q1) et non nul (Q2), on retiendra que
 
 $\alpha \in ] - 1,1[ \backslash\{0\},$ donc $0 < 1 - \alpha^{2} < 1.$
 
@@ -172,14 +181,16 @@ $\sqrt{3} \sqrt{3}$
 **Commentaire du correcteur.** La vérification $\alpha\beta = (2 - )(2 + ) = 1$ coûte une ligne
 et sécurise la question; elle $\surd$ rt d'ailleurs de contrôle en Q19. L'erreur à ne pas commettre est
 $\frac{se}{3}$
-dp'oautrtrtiobuuteer llae snuoimte, $\alpha$ doàn $2$ c $+$ Q19 do:nlanecroanitveunntiroénsu $\vert$ l $\alpha$ ta $\vert$ t $<$ fa $1$ uxes(teptonséégeajtuifs,tpeuaipsqruèse c $1$ e$-$ tte $\beta q_{2}$ u $<$ es $0$ t)io.n et vaut
+d'attribuer le nom $\alpha$ à $2 +$ : la convention $\vert\alpha\vert < 1$ est posée juste après cette question et vaut
+pour toute la suite, donc Q19 donnerait un résultat faux (et négatif, puisque $1 - \beta^{2} < 0$).
 
 **Partie II — Calcul d'une intégrale**
 
 **II.1 — Une première expression en série trigonométrique**
 ### Q6
 
-t **S** r **t** ia **r** n **a** g **té** u **g** la **i** i **e** r**.** e séLpearceosliensudseeusxt ebtorinntéerpdairt l $1$'aennnuvlaalteiuorn.absolue, alors que $\vert a\vert > 1$ : la seconde inégalité
+**Stratégie.** Le cosinus est borné par $1$ en valeur absolue, alors que $\vert a\vert > 1$ : la seconde inégalité
+triangulaire sépare les deux et interdit l'annulation.
 
 **Rédaction.** Soit $t \in \mathbb{R}$. On a $\vert cost\vert \leq 1$, donc
 
@@ -194,7 +205,9 @@ $a - cost \leq a + 1 < 0$. $\square$
 
 **Commentaire du correcteur.** Question de contrôle, mais qui conditionne tout le problème :
 c'est elle qui rend $f$ définie sur $\mathbb{R}$ tout entier, et donc les intégrales convergentes. Le piège serait de
-ncnaéesgtadrta'iuvitnee,rccoqfu.upela. lerecmaasr $a$ qu $>$ e d $1$ e:Ql'1h8y)p.oLth'éècsreituesrte $\vert$ a $a$ v $\vert$ e $>$ c la $1$,seetco $a$ nd $<$ e $-$ in $1$ égeasltitépotsrsiaibnlgeu(lal'iirnetétgrraaitlee elesst daleourxs
+ne traiter que le cas $a > 1$ : l'hypothèse est $\vert a\vert > 1$, et $a < -1$ est possible (l'intégrale est alors
+négative, cf. la remarque de Q18). L'écriture avec la seconde inégalité triangulaire traite les deux
+cas d'un coup.
 ### Q7
 
 **Stratégie.** Trois vérifications indépendantes : continuité par quotient (le dénominateur ne s'annule
@@ -267,8 +280,8 @@ sa régularisée est $f$ elle-même, et la série de Fourier converge vers $f$ e
 **Rédaction.** La fonction $u : t \mapsto a - cost$ est de classe $\mathcal{C}^{\infty}$ sur $\mathbb{R}$ et ne s'y annule pas (Q6); donc
 $f = 1/u$ est de classe $\mathcal{C}^{\infty}$ sur $\mathbb{R}$. En particulier $f$ est continue et de classe $\mathcal{C}^{1}$ sur $\mathbb{R}$, donc a fortiori
 de classe $\mathcal{C}^{1}$ par morceaux, et elle est $2\pi$-périodique (Q7).
-la réLgeutlahréiosréèe $m_{\frac{1}{2}}$ e $li$ d $me_{h}D_{\rightarrow}i_{0}$ r $\bigl($ ic $f$ h $($ l $t$ e $+$ t s $h$'a$)$ p $+$ pl $f$ iq $($ u $t$ e$-$: $h$ la$)\bigr)$ s,éqriueidveauFtou $f$ r $($ i $t$ e$)$ r pdueis $f$ quceon $f$ veersgteceonnttionuute.pAoiunttre $t$ m $\in$ en $\mathbb{R}$ tvdeirts,
-
+Le théorème de Dirichlet s'applique : la série de Fourier de $f$ converge en tout point $t \in \mathbb{R}$ vers
+la régularisée $\frac{1}{2} lim_{h\rightarrow0}\bigl(f(t + h) + f(t - h)\bigr)$, qui vaut $f(t)$ puisque $f$ est continue. Autrement dit,
 pour tout $t \in \mathbb{R}$,
 
 $f(t) =_{N\rightarrow}lim_{+\infty}S_{N}(f)(t) =_{N\rightarrow}lim_{+\infty}\Bigl(a_{0} + \sum_{n=1}^{N}\bigl(a_{n} cos(nt) + b_{n} sin(nt)\bigr)\Bigr).$
@@ -327,59 +340,71 @@ $\forall t \in \mathbb{R}, \frac{1}{a - cost} = \frac{-2e^{it}}{(e^{it} - \alpha
 
 Seconde égalité. D'après Q2, $\alpha /= 0$ et $\beta = \frac{1}{\alpha}$. Pour $z \in \mathbb{C}$ tel que $z /= \alpha$ et $z /= \beta$,
 
-$(z-\alpha)(z-\beta) = (z-\alpha)\Bigl(z-\frac{1}{\alpha}\Bigr) = \frac{(z - \alpha)(\alpha z - 1)}{\alpha},$ donc $\frac{-2z}{(z - \alpha)(z - \beta)} = \frac{-2\alpha z}{(z - \alpha)(\alpha z - 1)}.$
+$(z-\alpha)(z-\beta) = (z-\alpha) z-\frac{1}{\alpha} = \frac{(z - \alpha)(\alpha z - 1)}{\alpha},$ donc $\frac{-2z}{(z - \alpha)(z - \beta)} = \frac{-2\alpha z}{(z - \alpha)(\alpha z - 1)}.$
+$\Bigl( \Bigr)$
 
 Cherchons $A,B \in \mathbb{C}$ tels que $\frac{-2\alpha z}{(z - \alpha)(\alpha z - 1)} = \frac{A}{z - \alpha} + \frac{B}{\alpha z - 1}$, c'est-à-dire $-2\alpha z = A(\alpha z - 1) +$
 
 $B(z-\alpha)$ pour tout $z$. En $z = \alpha$ : $-2\alpha^{2} = A(\alpha^{2}-1)$, donc $A = \frac{-2\alpha^{2}}{\alpha^{2} - 1} = \frac{2\alpha^{2}}{1 - \alpha^{2}}$ (licite car $1-\alpha^{2} /= 0$,
 
-cf. remarque de Q4). En $z = \frac{1}{\alpha}$ : $-2 = B\Bigl(\frac{1}{\alpha} - \alpha\Bigr) = B \frac{1 - \alpha^{2}}{\alpha}$, donc $B = \frac{-2\alpha}{1 - \alpha^{2}}$. Ainsi
+cf. remarque de Q4). En $z = \frac{1}{\alpha}$ : $-2 = B \frac{1}{\alpha} - \alpha = B \frac{1 - \alpha^{2}}{\alpha}$, donc $B = \frac{-2\alpha}{1 - \alpha^{2}}$. Ainsi
+$\Bigl( \Bigr)$
 
-$\frac{-2z}{(z - \alpha)(z - \beta)} = \frac{2\alpha^{2}}{(1 - \alpha^{2})(z - \alpha)} - \frac{2\alpha}{(1 - \alpha^{2})(\alpha z - 1)} = \frac{2\alpha}{1 - \alpha^{2}} \bigl(\frac{\alpha}{z - \alpha} + \frac{1}{1 - \alpha z}\bigr).$
+$\frac{-2z}{(z - \alpha)(z - \beta)} = \frac{2\alpha^{2}}{(1 - \alpha^{2})(z - \alpha)} - \frac{2\alpha}{(1 - \alpha^{2})(\alpha z - 1)} = \frac{2\alpha}{1 - \alpha^{2}} \frac{\alpha}{z - \alpha} + \frac{1}{1 - \alpha z} .$
+$\bigl( \bigr)$
 
-OEnnfipnr,eenndm $z$ u $=$ lti $ep^{i}l^{t}$ ia:nct'ensutmliécriatetecuarre $\vert$ t $e^{i}d^{t}$ é $\vert$ n $=$ om $1$ intaanteduisr qduuep $\vert$ r $\alpha$ e $\vert$ m $<$ ier $1$ teetrm $\vert\beta$ e $\vert$ p $>$ ar $1e,^{-}d^{i}o^{t}$ n(cno $en^{it}$ n$/=$ ul $\alpha$), et $e^{it} /= \beta$.
+On prend $z = e^{it}$ : c'est licite car $\vert e^{it}\vert = 1$ tandis que $\vert\alpha\vert < 1$ et $\vert\beta\vert > 1$, donc $e^{it} /= \alpha$ et $e^{it} /= \beta$.
+Enfin, en multipliant numérateur et dénominateur du premier terme par $e^{-it}$ (non nul),
 
 $\frac{\alpha}{e^{it} - \alpha} = \frac{\alpha e^{-it}}{1 - \alpha e^{-it}}.$
 
 D'où, pour tout $t \in \mathbb{R}$,
 
-$\frac{1}{a - cost} = \frac{2\alpha}{1 - \alpha^{2}} \bigl(\frac{\alpha e^{-it}}{1 - \alpha e^{-it}} + \frac{1}{1 - \alpha e^{it}}\bigr).$
+$\frac{1}{a - cost} = \frac{2\alpha}{1 - \alpha^{2}} \frac{\alpha e^{-it}}{1 - \alpha e^{-it}} + \frac{1}{1 - \alpha e^{it}} .$
+$\bigl( \bigr)$
 
 $\square$
 
 **Commentaire du correcteur.** La décomposition en éléments simples est le seul point technique.
 Trois précautions : ne pas oublier de justifier $1 - \alpha^{2} /= 0$ (Q4) avant de diviser; vérifier que $e^{it}$ n'est
-n $t$ i $=\alpha0$ npio $\beta$ urav $a$ an $=$ t $2$ d,e $\alpha$ su $=$ bs $2$ ti$-$ tu $\surd e_{\frac{r,}{3}}$ c:elequmeemdobnrneed $\vert$ e $\alpha$ g $\vert$ a $<$ uc $1$ he $<$ v $\vert$ a $\beta$ u $\vert$ t; $1$ e,tlceomntermôlberrelederédsuroltiatet$,_{\frac{2\alpha}{1-\alpha^{2}}}$ par e $\cdot x_{\frac{\alpha+1-\alpha}{1-\alpha}}$ emple $\cdot$ e $n_{\frac{1}{1}}$
-
+ni $\alpha$ ni $\beta$ avant de substitu $\surd$ e ce que donne $\vert\alpha\vert < 1 < \vert\beta\vert$; et contrôler le résultat, par exemple en
+$\frac{r,}{3}$
+$t = 0$ pour $a = 2$, $\alpha = 2 -$ : le membre de gauche vaut $1$, le membre de droite $\frac{2\alpha}{1-\alpha^{2}} \cdot \frac{\alpha+1-\alpha}{1-\alpha} \cdot \frac{1}{1}$
 — le calcul se mène en trois lignes et vaut bien $1$. Ce contrôle numérique coûte peu et détecte
 immédiatement une erreur de signe.
 ### Q12
 
 **Stratégie.** Question de cours sur la série géométrique, cas particulier de série entière.
 
-e $($ **R** $z$ st $é_{n}$ **d**$)$ b **a** no **c** r'en **t** s **i** ét **o** e **n** pe**.** atslbaLoasrénsrééireei.ecSoeonnnvtierèrargeyeo $\sum_{n\geq0}$ n(sédreiec $z$ o $g^{n}$ névoaemrtgéoteurnsicqesueeessdtceoderoffianiccsioenntdseégmaoudxuàle $1<$. P $1$ o)u;rp $\vert$ o $z$ u $\vert$ r $<\vert z1\vert$ l $>$ a s $1$ uiltaes $($ u $zi^{n}$ te$)$
+**Rédaction.** La série entière $\sum_{n\geq0} z^{n}$ a tous ses coefficients égaux à $1$. Pour $\vert z\vert < 1$ la suite $(z^{n})$
+est bornée et la série converge (série géométrique de raison de module $< 1$); pour $\vert z\vert > 1$ la suite
+$(z^{n})$ n'est pas bornée. Son rayon de convergence est donc
 
 $R = 1,$
 
-et pour tout $z \in \mathbb{C}$ tel que $\vert z\vert < 1$, $+_{\infty}$
-
+et pour tout $z \in \mathbb{C}$ tel que $\vert z\vert < 1$,
+$+\infty$
 $\sum_{n=0}^{n}z = \frac{1}{1 - z}.$
 
 $\square$
 
 **Commentaire du correcteur.** Il faut donner les deux réponses demandées — le rayon et la
-sg $z$ or $=$ âmcme $\alpha e$ e $à_{it}$— $\vert\alpha$ n $e$'e $e^{\pm}$ s $t^{i}t^{t}$ p $\vert$ pr $=$ aécs $\vert$ i $\alpha$ sreé $\vert$ re $<$ l.le $1$ d. oSmiganianleerdqeuv'iallisd'aitgéit $\vert z$ d $\vert$'u $<$ ne $1$ s:érci'eesdtecveattreiacbolendciotmiopnleqxuei essetrautviélerifiicéie, peunisQqu13e
+somme — et préciser le domaine de validité $\vert z\vert < 1$ : c'est cette condition qui sera vérifiée en Q13
+grâce à $\vert\alpha e^{\pm it}\vert = \vert\alpha\vert < 1$. Signaler qu'il s'agit d'une série de variable complexe est utile ici, puisque
+$z = \alpha e^{it}$ n'est pas réel.
 ### Q13
 
 **Stratégie.** On applique Q12 aux deux nombres complexes $z_{1} = \alpha e^{-it}$ et $z_{2} = \alpha e^{it}$, tous deux de
-dmeoudxu:leo $\vert$ n $\alpha\vert$ so $<$ m $1$ m.ePuteisrmone ràegterromupeeeltesonderuexcosnénriaeîsto $eb_{in}t_{t}$ en $+$ u $e$ e $s_{-},_{in}c_{t}$ e $=$ qu $2$ i $c$ e $o$ st $s($ l $n$ ic $t$ i$)$ t.e car elles convergent toutes
+module $\vert\alpha\vert < 1$. Puis on regroupe les deux séries obtenues, ce qui est licite car elles convergent toutes
+deux : on somme terme à terme et on reconnaît $e^{int} + e^{-int} = 2cos(nt)$.
 
 **Rédaction.** Soit $t \in \mathbb{R}$. On a $\vert\alpha e^{-it}\vert = \vert\alpha e^{it}\vert = \vert\alpha\vert < 1$, donc Q12 s'applique aux deux :
 
 $+\infty +\infty$
 $\frac{1}{1 - \alpha e^{-it}} = \sum_{n=0}^{n}\alpha e^{-int}$ et $\frac{1}{1 - \alpha e^{it}} = \sum_{n=0}^{n}\alpha e^{int},$
 
-lmesuldteipulxiasnétrileaspérteamntièarebséoglaulmitéenptacro $\alpha$ n $ev_{-}$ e $r_{it}$ ge:ntes (série géométrique de raison de module $\vert\alpha\vert < 1$). En
+les deux séries étant absolument convergentes (série géométrique de raison de module $\vert\alpha\vert < 1$). En
+multipliant la première égalité par $\alpha e^{-it}$ :
 
 $+\infty$
 $\frac{\alpha e^{-it}}{1 - \alpha e^{-it}} = \sum_{n=0}^{n+1}\alpha e^{-i(n+1)t}.$
@@ -409,8 +434,8 @@ $\square$
 
 **Commentaire du correcteur.** Le point à ne pas escamoter est le regroupement des deux séries :
 additionner terme à terme deux séries n'est licite que si l'on sait déjà qu'elles convergent (ici : séries
-gsoémomméetrcioqmuems edneceraaiusornandge $m$ mo $=$ du $1$ leap $\vert\alpha$ rè $\vert$ s $<$ réi $1$ n)d. eLxeatsieocno,nlda speicèognedeestcolentdieénctaluangetedr'minediccoens:tlaantpr $1$ em(riaènrge
-
+géométriques de raison de module $\vert\alpha\vert < 1$). Le second piège est le décalage d'indice : la première
+somme commence au rang $m = 1$ après réindexation, la seconde contient un terme constant $1$ (rang
 $n = 0$) — c'est de là que vient le « $1+$ » du membre de droite, et non d'une simplification miraculeuse.
 Enfin, $\alpha$ est réel : c'est ce qui permet d'écrire $\alpha^{m}(e^{imt} + e^{-imt}) = 2\alpha^{m} cos(mt)$ sans conjuguer $\alpha$.
 
@@ -420,7 +445,8 @@ Enfin, $\alpha$ est réel : c'est ce qui permet d'écrire $\alpha^{m}(e^{imt} + 
 
 **Rédaction.** D'après Q11 puis Q13, pour tout $t \in \mathbb{R}$,
 
-$f(t) = \frac{1}{a - cost} = \frac{2\alpha}{1 - \alpha^{2}} \Bigl(1 + 2\sum_{n=1}^{n}^{+\infty}\alpha cos(nt)\Bigr) = \frac{2\alpha}{1 - \alpha^{2}} + \sum_{n=1}^{+\infty} \frac{4\alpha^{n+1}}{1 - \alpha^{2}} cos(nt),$
+$\Bigl( +\infty \Bigr)$
+$f(t) = \frac{1}{a - cost} = \frac{2\alpha}{1 - \alpha^{2}} 1 + 2\sum_{n=1}^{n}\alpha cos(nt) = \frac{2\alpha}{1 - \alpha^{2}} + \sum_{n=1}^{+\infty} \frac{4\alpha^{n+1}}{1 - \alpha^{2}} cos(nt),$
 
 la multiplication d'une série convergente par une constante étant licite (linéarité). En posant
 
@@ -438,7 +464,8 @@ $\square$
 $e^{int} + e^{-int} = 2cos(nt)$, valable pour $n \geq 1$ seulement : le terme d'indice $0$ n'est présent qu'une fois.
 C'est le pendant exact de la dissymétrie $a_{0}$/ $a_{n}$ de Q8, et c'est ce qui fait que la formule de Q18
 vaut pour tout $n \in \mathbb{N}$ sans exception. Vérificatio $n_{\surd}$ tile : pour $n = 0$, $\gamma_{0} = \frac{2\alpha}{1-\alpha^{2}}$ est bien la valeur
-moyenne annoncée, et pour $a = 2$ elle vaut $\frac{2 2-}{1- 7-4 )}^{\left( \frac{u}{\surd3}}\frac{)}{3} = \surd\frac{1}{3} \approx 0,577$, compatible avec le graphe de
+$\left( \frac{u}{\surd3} \surd$
+moyenne annoncée, et pour $a = 2$ elle vaut $\frac{2 2-}{1- 7-4 )}\frac{)}{3} = \frac{1}{3} \approx 0,577$, compatible avec le graphe de
 
 Q7 (moyenne entre $1/3$ et $1$).
 ### Q15
@@ -450,14 +477,16 @@ Q7 (moyenne entre $1/3$ et $1$).
 $\vert\gamma_{n}\vert = \frac{4\vert\alpha\vert^{n+1}}{1 - \alpha^{2}} = \frac{4\vert\alpha\vert}{1 - \alpha^{2}} \vert\alpha\vert^{n}.$
 
 La série $\sum_{n\geq1} \vert\alpha\vert^{n}$ est une série géométrique de raison $\vert\alpha\vert \in [0,1[$, donc convergente. Par produit
-pnaartulrae.coDnosntacnte $\frac{4\vert\alpha\vert}{1-\alpha^{2}}$, la série $\sum_{n\geq1} \vert\gamma \vert$ converge; l'ajout du terme $\vert\gamma_{0}\vert$ (un réel) ne change pas la
+par la constante $\frac{4\vert\alpha\vert}{1-\alpha^{2}}$, la série $\sum_{n\geq1} \vert\gamma \vert$ converge; l'ajout du terme $\vert\gamma_{0}\vert$ (un réel) ne change pas la
 $\sum_{n\geq0}^{n}\gamma_{n}$ converge absolument.
+nature. Donc
 
 $\square$
 
 **Commentaire du correcteur.** Question courte, mais c'est la moitié de l'hypothèse du théorème
 admis : sans elle, l'identification des deux développements en Q16–Q18 est impossible. On veillera
-àmoédcruilrees. $\vert\alpha\vert$ et non $\alpha$ : $\alpha$ peut être négatif (cas $a < -1$), et la convergence absolue porte sur les
+à écrire $\vert\alpha\vert$ et non $\alpha$ : $\alpha$ peut être négatif (cas $a < -1$), et la convergence absolue porte sur les
+modules.
 
 **II.3 — Conclusion**
 ### Q16
@@ -471,7 +500,8 @@ d'après Q14, la série $\sum_{n\geq0} \gamma_{n} cos(nt)$ converge et sa somme 
 
 $\sum_{n=0}^{N}u_{n} cos(nt) = \sum_{n=0}^{N}a_{n} cos(nt) - \sum_{n=0}^{N}\gamma_{n} cos(nt).$
 
-Llimesitdee,ulax ssuoimtemdeesspsaormtimelelesspdaurtmielelmesbdrue dmeemdrborietedceognavuercgheenctoqnuvaerngde $N$ et $\rightarrow +\infty$; par linéarité de la
+Les deux sommes partielles du membre de droite convergent quand $N \rightarrow +\infty$; par linéarité de la
+limite, la suite des sommes partielles du membre de gauche converge et
 
 $\sum_{n=0}^{+\infty}u_{n} cos(nt) = f(t) - f(t) = 0.$
 
@@ -542,13 +572,15 @@ $f^{\prime}(0) = 0$ d'après $(\ast)$. L'égalité est donc vérifiée.
 Cas $n \geq 1$. On part du membre de droite. Les fonctions $f^{\prime}$ et $t \mapsto cos(nt)$ sont de classe $\mathcal{C}^{1}$ sur
 le segment $[0,2\pi]$; l'intégration par parties avec $u = cos(nt)$, $u^{\prime} = -nsin(nt)$, $v^{\prime} = f^{\prime\prime}$, $v = f^{\prime}$ donne
 
-$\int_{0}^{2\pi} f^{\prime\prime}(t)cos(nt)dt = \Bigl[f^{\prime}(t)cos(nt)\Bigr]_{0}^{2\pi} + n\int_{0}^{2\pi} f^{\prime}(t)sin(nt)dt.$
+$\int_{0}^{2\pi} f (t)cos(nt)dt = f (t)cos(nt) 0 + n\int_{0}^{2\pi} f (t)sin(nt)dt.$
+$\prime_{\prime} \Bigl[ \prime \Bigr]^{2\pi} \prime$
 
 Le terme tout intégré vaut $f^{\prime}(2\pi)cos(2n\pi) - f^{\prime}(0)cos0 = f^{\prime}(2\pi) - f^{\prime}(0) = 0$ d'après $(\ast)$ (on utilise
 $cos(2n\pi) = 1$ car $n$ est entier). Une seconde intégration par parties, avec $u = sin(nt)$, $u^{\prime} = ncos(nt)$,
 $v^{\prime} = f^{\prime}$, $v = f$ (toutes deux $\mathcal{C}^{1}$ sur $[0,2\pi]$), donne
 
-$\int_{0}^{2\pi} f^{\prime}(t)sin(nt)dt = \Bigl[f(t)sin(nt)\Bigr]_{0}^{2\pi} - n\int_{0}^{2\pi} f(t)cos(nt)dt = -n\int_{0}^{2\pi} f(t)cos(nt)dt,$
+$\int_{0}^{2\pi} f (t)sin(nt)dt = f(t)sin(nt) 0 - n\int_{0}^{2\pi} f(t)cos(nt)dt = -n\int_{0}^{2\pi} f(t)cos(nt)dt,$
+$\prime \Bigl[ \Bigr]^{2\pi}$
 
 le terme tout intégré étant nul car $sin(2n\pi) = sin0 = 0$. En combinant,
 
@@ -582,42 +614,44 @@ La fonction $f^{\prime\prime}$ est continue sur $[0,2\pi]$ (Q17b)), donc l'inté
 
 $n^{2}\pi \vert a_{n}\vert = \vert\int_{0}^{2\pi} f^{\prime\prime}(t)cos(nt)dt\vert \leq \int_{0}^{2\pi}\vert f^{\prime\prime}(t)cos(nt)\vert dt \leq \int_{0}^{2\pi} \vert f^{\prime\prime}(t)\vert dt,$
 
-epnarm $na_{2}$ j $\pi$ or $>$ an $0$ t : $\vert cos(nt)\vert \leq 1$ et en utilisant la croissance de l'intégrale. Comme $n \geq 1$, on peut diviser
-
+en majorant $\vert cos(nt)\vert \leq 1$ et en utilisant la croissance de l'intégrale. Comme $n \geq 1$, on peut diviser
+par $n^{2}\pi > 0$ :
 $\forall n \geq 1, \vert a_{n}\vert \leq \frac{1}{n^{2}\pi} \int_{0}^{2\pi} \vert f^{\prime\prime}(t)\vert dt.$
 
 $\square$
 
 **Commentaire du correcteur.** Le facteur $\pi$ de la majoration est la signature de la convention
 $a_{n} = \frac{1}{\pi} \int_{0}^{2\pi} f cos(nt)$ : c'est le contrôle qui confirme qu'on a pris la bonne définition en Q8. Deux
-ppaorin $n$ t $s_{2}$ dsueprpigouseeu $n$ r $\geq$: $\vert1co$— $s(n$ c $t$ e$)\vert$ q $\leq$ ue $1$ l'édnooitncêétrperééccrisite,(ce'tesqtuilaexspeulilqeume apjoourraqtuiooni ldaumcaajlcoural)t,ioent nlae ddiivtisriioenn
-
+points de rigueur : $\vert cos(nt)\vert \leq 1$ doit être écrit (c'est la seule majoration du calcul), et la division
+par $n^{2}$ suppose $n \geq 1$ — ce que l'énoncé précise, et qui explique pourquoi la majoration ne dit rien
 de $a_{0}$.
 ### Q17 e)
 
-c **S** o **t** n **r** v **a** e **t** r **é** g **g** e **i** n **e** t**.** e. PLuaism $\vert$ a $u$ jo $\vert$ ra $\leq$ ti $\vert$ o $a$ n $\vert$ d $+$ e $\vert$ Q $\gamma$ 1 $\vert$ 7edt)Qco1m5 pcaornecl $\sum$ uen $\vert at_{n}$ p $\vert$ aàr uconme pséarriaeisdoen.Riemann d'exposant $2$, donc
-$n n n$
+**Stratégie.** La majoration de Q17d) compare $\sum\vert a_{n}\vert$ à une série de Riemann d'exposant $2$, donc
+convergente. Puis $\vert u_{n}\vert \leq \vert a_{n}\vert + \vert\gamma_{n}\vert$ et Q15 concluent par comparaison.
 
-**R** $M$ **éd** es **a** t **c** u **t** n **io** r **n** é**.** el pPoossiotnifsfi $M$ ni. $=$ D' $\int_{0}^{2\pi}$ aprè $\vert fs^{\prime}Q^{\prime}(t$ 1$)$ 7 $\vert d$ d $t$)., Lpaoufrontoctuiton $n\vert\geq f^{\prime\prime}1\vert$,est continue sur le segment $[0,2\pi]$, donc
+**Rédaction.** Posons $M = \int_{0}^{2\pi} \vert f^{\prime\prime}(t)\vert dt$. La fonction $\vert f^{\prime\prime}\vert$ est continue sur le segment $[0,2\pi]$, donc
+$M$ est un réel positif fini. D'après Q17d), pour tout $n \geq 1$,
 
 $0 \leq \vert a_{n}\vert \leq \frac{M}{\pi} \cdot \frac{1}{n^{2}}.$
 
 La série $\sum_{n\geq1} \frac{1}{n^{2}}$ est une série de Riemann d'exposant $2 > 1$, donc convergente; par comparaison
-de séri $a$ es àcotnevremrgees apbossoitliufsm,e $\sum_{n\geq1}$ nt. $\vert a_{n}\vert$ converge. L'ajout du terme $\vert a_{0}\vert$ ne change rien à la nature :
-$\sum_{n\geq0} n$
+de séries à termes positifs, $\sum_{n\geq1} \vert a_{n}\vert$ converge. L'ajout du terme $\vert a_{0}\vert$ ne change rien à la nature :
+$\sum_{n\geq0} a_{n}$ converge absolument.
 Enfin, pour tout $n \in \mathbb{N}$, $u_{n} = a_{n} - \gamma_{n}$ donc, par inégalité triangulaire,
 
 $0 \leq \vert u_{n}\vert \leq \vert a_{n}\vert + \vert\gamma_{n}\vert.$
 
-Ldeessésréireisesà $\sum$ ter $\vert am_{n}$ e $\vert$ s(pcio-sdietsifssu,s) et $\sum\vert\gamma_{n}\vert$ (Q15) convergent, donc leur somme aussi; par comparaison
+Les séries $\sum\vert a_{n}\vert$ (ci-dessus) et $\sum\vert\gamma_{n}\vert$ (Q15) convergent, donc leur somme aussi; par comparaison
+de séries à termes positifs,
 
 $\sum_{n\geq0}a_{n}$ et $\sum_{n\geq0}u_{n}$ convergent absolument.
 
 $\square$
 
 **Commentaire du correcteur.** La comparaison à une série de Riemann exige des termes positifs :
-dc'ees $ft_{\prime\prime}$ posuurrquunoisoengmtreanvtaisluleffistur— $\vert a_{n}$ si $\vert$ neotnnolanmsuarjo $ar_{n}$ a.tIiol nfauesttavuisdsei.juLsatifiseercoqnudee $M$ paersttiefidnei —la lqauceosntitoinnueitsét
-
+c'est pourquoi on travaille sur $\vert a_{n}\vert$ et non sur $a_{n}$. Il faut aussi justifier que $M$ est fini — la continuité
+de $f^{\prime\prime}$ sur un segment suffit — sinon la majoration est vide. La seconde partie de la question est
 immédiate mais indispensable : c'est $\sum u_{n}$, pas $\sum a_{n}$, dont le théorème admis a besoin.
 ### Q18
 
@@ -644,12 +678,15 @@ ce qui est bien la formule annoncée pour $n = 0$. Finalement
 $\forall n \in \mathbb{N}, \int_{0}^{2\pi} \frac{cos(nt)}{a - cost} dt = \frac{4\pi\alpha^{n+1}}{1 - \alpha^{2}} ,$
 
 $\sqrt{a^{2} - 1}$
-o $\alpha$ ù $=\alpha a$ d$-$ és $\surd$ ig $an_{2}$ e,$-$ c $1$ omsim $a$ e $>$ co $1$ n,veetnu $\alpha =$ dep $a$ u $+$ is $\surd$ Q $a4_{2}$,$-$ ce $1$ llesid $a$ es $<$ d$-$ eu $1$ x. racines $a \pm$ qui vérifie $\vert\alpha\vert < 1\square$:
+où $\alpha$ dés $\surd$ igne, comme convenu depuis $\surd$ Q4, celle des deux racines $a \pm$ qui vérifie $\vert\alpha\vert < 1$ :
+$\alpha = a - a^{2} - 1$ si $a > 1$, et $\alpha = a + a^{2} - 1$ si $a < -1$. $\square$
 
 **Remarque.** Contrôles de cohérence. (i) Si $a > 1$ alors $\alpha \in]0,1[$ et l'intégrale est strictement positive
 pour $n = 0$, ce qui est conforme au fait que $f > 0$ dans ce cas (Q6); si $a < -1$ alors $\alpha \in] - 1,0[$ et
 l'intégrale est strictement négative pour $n = 0$, conforme à $f < 0$. (ii) La suite des intégrales tend
-plveeerstsshié $0$ mogirsèétmoem,ecéaetdrqimquuiisenma'evesantittp,baàesslgaoêinvni.atnetss—e $\vert\alpha$ el $\vert l^{n}$ e :sulaffimsaaitjoàraéttiaobnliernla $1/$ c $n$ o $n^{2}$ voebrtgeennucee eanbsQol1u7e,ds)eéutlaeitchdoosnecdtornèts
+vers $0$ géométriquement, à la vitesse $\vert\alpha\vert^{n}$ : la majoration en $1/n^{2}$ obtenue en Q17d) était donc très
+pessimiste, ce qui n'est pas gênant — elle suffisait à établir la convergence absolue, seule chose dont
+le théorème admis avait besoin.
 
 **Commentaire du correcteur.** La subtilité de la question est le cas $n = 0$ : le facteur devant
 $a_{0}$ n'est pas $\pi$ mais $2\pi$, et c'est exactement compensé par le fait que $\gamma_{0}$ vaut $\frac{2\alpha}{1-\alpha^{2}}$ et non $\frac{4\alpha}{1-\alpha^{2}}$.
@@ -664,11 +701,12 @@ $2 \frac{=}{3}_{2}$
 $1 - \alpha$ demande de développer $(2 - )$ , puis on rationalise le dénominateur.
 
 $\sqrt{3}$
-**R** la **é** r **d** ac **a** i **c** n **t** e **io** d **n** e**.** moPdruelneo $<$ ns $1a$). $=$ A $2$ lo:rsl'hypothèse $\vert a\vert > 1$ est vérifiée, et d'après Q5, $\alpha = 2-$ (c'est bien
-
-$\alpha^{2} = (2-\sqrt{3}3)\sqrt{3}^{2}= 4-\sqrt{12}4\sqrt{3}3+3 = 7-4\sqrt{3}3,$ donc $1-\alpha^{2} = 1-7+4\surd = 4\surd -6 = 2\bigl(2\surd -3\bigr).$
-
-Notons que $2 = > 3$, donc $1 - \alpha^{2} > 0$, conformément à la remarque de Q4. D'après Q18
+**Rédaction.** Prenons $a = 2$ : l'hypothèse $\vert a\vert > 1$ est vérifiée, et d'après Q5, $\alpha = 2-$ (c'est bien
+la racine de module $< 1$). Alors
+$2 \sqrt{3}_{2}\sqrt{3}\sqrt{3}_{2}\surd \surd \surd$
+$\alpha = (2- 3) = 4-4 3+3 = 7-4 3,$ donc $1-\alpha = 1-7+4 = 4 -6 = 2\bigl(2 -3\bigr).$
+$\sqrt{3} \sqrt{12} 2$
+Notons que $2 = > 3$, donc $1 - \alpha > 0$, conformément à la remarque de Q4. D'après Q18
 avec $n = 0$ : $\sqrt{3} \sqrt{3}$
 $\int_{0}^{2\pi} \frac{dt}{2 - cost} = \frac{4\pi\alpha}{1 - \alpha^{2}} = \frac{4\pi(2 )}{2(2 - 3)}\surd_{\frac{-}{3}} = \frac{2\pi(2 )}{2 - 3}\surd_{\frac{-}{3}} .$
 
@@ -676,7 +714,8 @@ $\sqrt{3}$
 On $\surd$ tionalise en multipliant numérateur et dénominateur par $2 + 3$; le dénominateur devient
 $\frac{ra}{3}_{2} 2$
 $(2 ) - 3 = 12 - 9 = 3$, et le numérateur
-$2\pi(2 - \sqrt{3}3)(2\sqrt{3}3 + 3) = 2\pi\bigl(4\sqrt{3}3 + 6 - 2 \cdot 3 - 3\sqrt{3}\bigr) = 2\pi\bigl(4\surd + 6 - 6 - 3\surd \bigr) = 2\pi\surd .$
+$\sqrt{3}\sqrt{3}\sqrt{3}\sqrt{3}\surd \surd \surd$
+$2\pi(2 - 3)(2 3 + 3) = 2\pi\bigl(4 3 + 6 - 2 \cdot 3 - 3 \bigr) = 2\pi\bigl(4 + 6 - 6 - 3 \bigr) = 2\pi .$
 
 D'où
 $\sqrt{3}$
@@ -704,11 +743,13 @@ Partie I — Généralités sur l'espace vectoriel $\mathcal{M}_{2}(\mathbb{R})$
 **Stratégie.** Calcul direct : on écrit $B^{\top}$, on effectue le produit $AB^{\top}$ et on somme les deux coefficients
 diagonaux.
 
-**Rédaction.** On a $B^{\top} = \bigl(bb_{2}^{1} bb_{4}^{3}\bigr)$, donc
+$\top \bigl(b_{1} b_{3}\bigr)$
+**Rédaction.** On a $B =$ , donc
+$b_{2} b_{4}$
 
-$AB_{\top} = \bigl(aa_{1} aa_{2}\bigr)\bigl(bb_{1} bb_{3}\bigr) = \bigl(aa_{1}bb_{1} ++ aa_{2}bb_{2} aa_{1}bb_{3} ++ aa_{2}bb_{4}\bigr).$
-
-$3 4 2 4 3 1 4 2 3 3 4 4$
+$\top \bigl(a_{1} a_{2}\bigr)\bigl(b_{1} b_{3}\bigr) \bigl(a_{1}b_{1} + a_{2}b_{2} a_{1}b_{3} + a_{2}b_{4}\bigr)$
+$AB = = .$
+$a_{3} a_{4} b_{2} b_{4} a_{3}b_{1} + a_{4}b_{2} a_{3}b_{3} + a_{4}b_{4}$
 
 La trace est la somme des coefficients diagonaux :
 
@@ -726,8 +767,9 @@ $(E_{11},E_{12},E_{21},E_{22})$ de $\mathcal{M}_{2}(\mathbb{R})$. Toutes les que
 **Stratégie.** On vérifie les quatre propriétés de la définition — symétrie, bilinéarité, positivité,
 caractère défini — sur l'expression en coordonnées obtenue en Q20, qui les rend immédiates.
 
-**Rédaction.** L'application $\varphi : \mathcal{M}_{2}(\mathbb{R}) \rightarrow \mathbb{R}^{4}$ qui à $A = \bigl(aa_{3}^{1} aa_{4}^{2}\bigr)$ associe $(a_{1},a_{2},a_{3},a_{4})$ est un
-
+$4 \bigl(a_{1} a_{2}\bigr)$
+**Rédaction.** L'application $\varphi : \mathcal{M}_{2}(\mathbb{R}) \rightarrow \mathbb{R}$ qui à $A =$ associe $(a_{1},a_{2},a_{3},a_{4})$ est un
+$a_{3} a_{4}$
 isomorphisme d'espaces vectoriels, et d'après Q20, $\langle A,B\rangle$ est le produit scalaire canonique de $\varphi(A)$
 et $\varphi(B)$ dans $\mathbb{R}^{4}$. Reprenons néanmoins les quatre points.
 — Symétrie. $\langle B,A\rangle = \sum_{k=1}^{4} b_{k}a_{k} = \sum_{k=1}^{4} a_{k}b_{k} = \langle A,B\rangle$ (commutativité du produit dans $\mathbb{R}$).
@@ -779,12 +821,13 @@ $M = \frac{A+A^{\top}}{2} \in \mathcal{S}_{2}(\mathbb{R}), N = \frac{A-A^{\top}}
 
 $\square$
 
-**Remarque.** Plus généralement, toute matrice symétrique $S$ est orthogonale à toute matrice antis $\langle T$ ym$,S$ é $\rangle$ tr $=$ iqu $\langle$ e $S,TT$: $\rangle$ e $=$ n $T$ eff $r($ e $S$ t $T\langle T_{\top},)S=\rangle =-TTrr\left(STTS)^{\top})==-TTrr((TTSS))$ t;adn'doiùs q $T$ u $r($ e $T$, $S$ pa$)$ r $=$ sy$-$ m $T$ ét $r$ r $($ i $T$ e $S$ d$)$ u, ppruoisdu $\langle$ i $T$ t$,$ s $S$ c $\rangle$ al $=$ air $0$ e,.
-
+**Remarque.** Plus généralement, toute matrice symétrique $S$ est orthogonale à toute matrice antisymétrique $T$ : en effet $\langle T,S\rangle = Tr\left(TS^{\top}) = Tr(TS)$ tandis que, par symétrie du produit scalaire,
+$\langle T,S\rangle = \langle S,T\rangle = Tr(ST^{\top}) = -Tr ST) = -Tr(TS)$; d'où $Tr(TS) = -Tr(TS)$, puis $\langle T,S\rangle = 0$.
 Autrement dit $\mathcal{A}_{2}(\mathbb{R}) \subset \mathcal{S}_{2}(\mathbb{R})^{\perp}$. Ce fait, plus fort que celui demandé, servira en Q24.
 
-$\bigl($ **C** $a$ **omm** $a$ **e** $\bigr)$ **ntaire du cor** $\bigl($ **re** $a$ **cteu** $c$ **r** $\bigr)$**.** L'orthog $\bigl($ on $0$ alité $d$ p $\bigr)$ eut aussi se vérifier en coordonnées : avec $A =$
-$1 2$ , on a $M = 1$ et $N =$ avec $c = \frac{a2+a3}{2}$ et $d = \frac{a2-a3}{2}$, d'où par Q20
+**Commentaire du correcteur.** L'orthogonalité peut aussi se vérifier en coordonnées : avec $A =$
+$\bigl(a_{1} a_{2}\bigr) \bigl(a_{1} c \bigr) \bigl( 0 d\bigr)$
+, on a $M =$ et $N =$ avec $c = \frac{a2+a3}{2}$ et $d = \frac{a2-a3}{2}$, d'où par Q20
 $a_{3} a_{4} c a_{4} -d 0$
 $\langle M,N\rangle = a_{1} \cdot 0 + cd + c(-d) + a_{4} \cdot 0 = 0$. Les deux voies sont acceptables; l'argument par la trace
 a l'avantage de valoir en toute dimension et de préparer la remarque ci-dessus, dont Q24 a besoin.
@@ -961,8 +1004,8 @@ loi de $T_{1} = X_{1} + Y_{1}$ loi de $Z_{1} = X_{1}Y_{1}$
 La trace est symétrique et concentrée en $0$ ( $V (T_{1}) = 2$); le déterminant suit à nouveau une loi de
 Rademacher, de sorte que $\Sigma_{1}$ est inversible avec probabilité $1$.
 
-**C** dreo **o** mn **m** cen $d$ **m** t $e$ **e** à $t($ **n** $\Sigma$ la $t_{1}$ **a** m$)$ **ir**$/=$ a **e** tr $0$ **d** ic **u** teo **c** ud **o** jeo **r** ul **r**'r **e** esx **c** e— **t** m **eu** pla **r** le**.** mdaeLtral'iéccneoondncecluRés.aiLodneemmpiaéècrghieteedrde $\Sigma$'c $ê_{1}$ atrelcesutsloineuvsltiegrdnsi'éboeule:b $\vert$ al $Z$ iv $e^{1}$ er $\vert$ cl $=$ eprc $1$ oabspar $($ be$-$ silq $1$ itu$)$ ée $\times1$ s, $($ û$-$ creo $1$ mn$)$ te $=$ rnati $1$-,
-
+**Commentaire du correcteur.** La conclusion mérite d'être soulignée : $\vert Z_{1}\vert = 1$ presque sûrement,
+donc $det(\Sigma_{1}) /= 0$ toujours — la matrice de Rademacher $\Sigma_{1}$ est inversible avec probabilité $1$, contrairement à la matrice de l'exemple de l'énoncé. Le piège de calcul est d'oublier le cas $(-1)\times(-1) = 1$
 et d'annoncer $P(Z_{1} = 1) = \frac{1}{4}$ ; la vérification que les probabilités somment à $1$ le détecte immédiatement.
 
 **Partie III — Matrice géométrique**
@@ -989,11 +1032,15 @@ ne laisse que $Y_{2}$ ; on calcule ensuite la norme au moyen de Q20, en prenant 
 
 **Rédaction.** Fixons $\omega \in \Omega$ et écrivons, pour alléger, $X_{2} = X_{2}(\omega)$, $Y_{2} = Y_{2}(\omega)$. On a
 
-$\Sigma_{2} = \bigl(X_{2} +0 Y_{2} X^{2} -0 Y^{2}\bigr), \Sigma_{2}^{\top} = \bigl(X_{2} -0 Y_{2} X^{2} +0 Y^{2}\bigr),$
+$\bigl( 0 X_{2} - Y_{2}\bigr) \top \bigl( 0 X_{2} + Y_{2}\bigr)$
+$\Sigma_{2} = , \Sigma_{2} = ,$
+$X_{2} + Y_{2} 0 X_{2} - Y_{2} 0$
 
-donc $\Sigma_{2} - \Sigma_{\top 2} = \bigl((X + Y ) -0 (X - Y ) (X_{2} - Y_{2}) -0 (X_{2} + Y_{2})\bigr) = \bigl(2Y0 -20Y_{2}\bigr).$
+donc
+$\top \bigl( 0 (X_{2} - Y_{2}) - (X_{2} + Y_{2})\bigr) \bigl( 0 -2Y_{2}\bigr)$
+$\Sigma_{2} - \Sigma_{2} = = .$
+$(X_{2} + Y_{2}) - (X_{2} - Y_{2}) 0 2Y_{2} 0$
 
-$2 2 2 2 2$
 D'après Q20 (avec $A = B = \Sigma_{2} - \Sigma_{2}^{\top}$),
 
 $\top 2 2 2 2 2 2 \top \sqrt{2} \sqrt{2}$
@@ -1001,7 +1048,8 @@ $\Vert\Sigma_{2} - \Sigma_{2} \Vert = 0 + (-2Y_{2}) + (2Y_{2}) + 0 = 8Y_{2} ,$ d
 
 car $Y_{2}$ est à valeurs dans $\mathbb{N}^{\ast}$, donc $Y_{2} \geq 1 > 0$. La formule de Q24 donne alors
 
-$T_{2} = d\bigl(\Sigma_{2},\mathcal{S}_{2}(\mathbb{R})\bigr) = \frac{1}{2}\Vert\Sigma_{2} - \Sigma_{2}^{\top}\Vert = \frac{1}{2} \times 2\sqrt{2}Y_{2},$
+$\top \sqrt{2}$
+$T_{2} = d\bigl(\Sigma_{2},\mathcal{S}_{2}(\mathbb{R})\bigr) = \frac{1}{2}\Vert\Sigma_{2} - \Sigma_{2} \Vert = \frac{1}{2} \times 2 Y_{2},$
 
 c'est-à-dire, l'égalité valant pour tout $\omega \in \Omega$,
 
@@ -1011,17 +1059,22 @@ $T_{2} = Y_{2}.$
 $\square$
 
 **Commentaire du correcteur.** Deux points. (i) La variable $X_{2}$ disparaît : c'est la partie antisymétrique de $\Sigma_{2}$ qui gouverne la distance, et elle ne dépend que de $Y_{2}$. Une erreur de signe dans
-d $\Sigma$ m $e^{2}$ étQ$-$ iq2 $\Sigma$ u9 $e^{\top 2}$ b):feidlreaumittialanispdepea $Y$ ra $r_{2}$ ai $($ tî $\Omega$ tur$)$ en $=X$ ar $\mathbb{N}^{2}g^{\ast}$ ue.mtSreaunnitnssecureaptiptteléQmr2ee9mnbat)arqiàrueQe.,3 $T1_{2}$. ( $=$ ii) $\surd^{\frac{Le}{2}}\vert Yp_{2}$ a $\vert$ ssreasgteerdaeit $\vert Y$ j $u^{2}\vert$ stàe $Ym^{2}$ anis'els'tesppaésracnocse-
+$\Sigma_{2} - \Sigma_{2}^{\top}$ ferait apparaître $X_{2}$ et ruinerait Q29b) à Q31. (ii) $\surd$ passage de $\vert Y_{2}\vert$ à $Y_{2}$ n'est pas cos-
+$\ast \frac{Le}{2}$
+métique : il utilise $Y_{2}(\Omega) = \mathbb{N}$ . Sans cette remarque, $T_{2} = \vert Y_{2}\vert$ resterait juste mais l'espérance
+de Q29b) demanderait un argument supplémentaire.
 ### Q29 b)
 $\sqrt{2}$
 **Stratégie.** $T_{2}$ est le produit de $Y_{2}$ par la constante : on applique la linéarité de l'espérance et
 la formule $V (\lambda Y ) = \lambda^{2}V (Y )$.
 
 $\sqrt{2}$
-**R** un **é** e **d** v **a** a **c** r **t** ia **io** n **n** ce**.** (QD2'a8p),rèdsonQc29 $T$ a)a,u $Ts_{2}$ si, $=$ et $Y_{2}$ avec $Y_{2} \hookleftarrow\rightarrow \mathcal{G}(p)$. La variable $Y_{2}$ admet une espérance et
-$2$
-$E(T_{2}) = 2E(Y_{2}) = \sqrt{2}p , V (T_{2}) = \bigl(\surd \bigr)^{2}V (Y_{2}) = 2 \frac{1 - p}{p^{2}}.$
+**Rédaction.** D'après Q29a), $T_{2} = Y_{2}$ avec $Y_{2} \hookleftarrow\rightarrow \mathcal{G}(p)$. La variable $Y_{2}$ admet une espérance et
+une variance (Q28), donc $T_{2}$ aussi, et
+$\sqrt{2}\surd 2$
 $\sqrt{2}$
+$E(T_{2}) = 2E(Y_{2}) = , V (T_{2}) = \bigl( \bigr) V (Y_{2}) = 2 \frac{1 - p}{p^{2}}.$
+$p$
 
 $\sqrt{2}$
 $E(T_{2}) = , V (T_{2}) = \frac{2(1 - p)}{p^{2}}.$
@@ -1042,12 +1095,16 @@ $\sqrt{2}$
 **Rédaction.** La variable $T_{2} = Y_{2}$ admet une variance finie (Q29b)); l'inégalité de Bienaymé-
 Tchebychev s'applique donc : pour tout $\delta > 0$,
 
-$P\Bigl(\vert T_{2} - E(T_{2})\vert \geq \delta\Bigr) \leq \frac{V (T_{2})}{\delta^{2}}.$
+$P \vert T_{2} - E(T_{2})\vert \geq \delta \leq \frac{V (T_{2})}{\delta^{2}}.$
+$\Bigl( \Bigr)$
 
 $\sqrt{2}$
 En reportant $E(T_{2}) = p$ et $V (T_{2}) = \frac{2(1-p)}{p^{2}}$ :
 
-$\forall\delta > 0, P \Bigl(\vert T_{2} - \sqrt{2}p \vert \geq \delta\Bigr) \leq \frac{2(1 - p)}{\delta^{2}p^{2}}.$
+$\Bigl( \sqrt{2} \Bigr)$
+$\forall\delta > 0, P \vert T_{2} - \vert \geq \delta \leq \frac{2(1 - p)}{\delta^{2}p^{2}}.$
+
+$p$
 
 $\square$
 
@@ -1067,9 +1124,12 @@ $\frac{1}{2}$
 $\frac{2(1 - p)}{\delta^{2}p^{2}} = \frac{2 \times}{\delta^{2} \times} = \frac{4}{\delta^{2}}.$
 $\frac{1}{4}$
 
-tLeal qmuaej $o_{\frac{4}{\delta^{2}}}$ rat $\leq$ io $n_{\frac{1}{4}}$,dce'eQst3-à0-ddierveie $\delta n_{2}$ t $\geq$: p $1$ o $6$ u, rsotiotu $\delta$ t $\geq\delta >4$. $0$ P,r $P$ en $\bigl($ o $\vert Tn_{2}$ s$-\delta 2=\sqrt{2}4 \vert$: $\geq \delta\bigr) \leq \frac{4}{\delta^{2}}$. Il suffit donc de choisir $\delta$
+$\sqrt{2}$
+La majoration de Q30 devient : pour tout $\delta > 0$, $P\bigl(\vert T_{2} - 2 \vert \geq \delta\bigr) \leq \frac{4}{\delta^{2}}$. Il suffit donc de choisir $\delta$
+tel que $\frac{4}{\delta^{2}} \leq \frac{1}{4}$, c'est-à-dire $\delta^{2} \geq 16$, soit $\delta \geq 4$. Prenons $\delta = 4$ :
 
-pour $\delta = 4, P\bigl(\vert T_{2} - 2\sqrt{2}\vert \geq 4\bigr) \leq \frac{4}{16} = \frac{1}{4}.$
+$\sqrt{2}$
+pour $\delta = 4, P\bigl(\vert T_{2} - 2 \vert \geq 4\bigr) \leq \frac{4}{16} = \frac{1}{4}.$
 
 $\square$
 
@@ -1082,15 +1142,18 @@ résoudre l'inéquation.
 **Stratégie.** On passe à l'événement contraire dans Q31a) et on réécrit $T_{2}$ comme la distance de
 l'énoncé.
 
-**Réd** $\bigl[$ **action** $\sqrt{2}$**.** D'ap $\bigr]$ rès Q31a), $P\bigl(\vert T_{2} - 2\sqrt{2}\vert \geq 4\bigr) \leq \frac{1}{4}$. L'événement contraire de $\bigl[\vert T_{2} - 2\sqrt{2}\vert \geq 4\bigr]$
+$\sqrt{2} \sqrt{2}$
+**Rédaction.** D'après Q31a), $P\bigl(\vert T_{2} - 2 \vert \geq 4\bigr) \leq \frac{1}{4}$. L'événement contraire de $\bigl[\vert T_{2} - 2 \vert \geq 4\bigr]$
+$\sqrt{2}$
+est $\bigl[\vert T_{2} - 2 \vert < 4\bigr]$, donc
 
-est $\vert T_{2} - 2 \vert < 4$ , donc
-
-$P\bigl(\vert T_{2} - 2\sqrt{2}2\vert < 4\bigr) = 1 - P\bigl(\vert T_{2} - 2\surd \vert \geq 4\bigr) \geq 1 - \frac{1}{4} = \frac{3}{4}.$
+$\sqrt{2}\surd$
+$P\bigl(\vert T_{2} - 2 2\vert < 4\bigr) = 1 - P\bigl(\vert T_{2} - 2 \vert \geq 4\bigr) \geq 1 - \frac{1}{4} = \frac{3}{4}.$
 
 Comme $T_{2} = d\bigl(\Sigma_{2},\mathcal{S}_{2}(\mathbb{R})\bigr)$ par définition,
 
-$P\Bigl(\vert d(\Sigma_{2},\mathcal{S}_{2}(\mathbb{R})) - 2\sqrt{2}\vert < 4\Bigr) \geq \frac{3}{4} :$
+$\Bigl( \sqrt{2} \Bigr)$
+$P \vert d(\Sigma_{2},\mathcal{S}_{2}(\mathbb{R})) - 2 \vert < 4 \geq \frac{3}{4} :$
 
 $\sqrt{2}$
 avec une probabilité d'au moins $\frac{3}{4}$, la distance de $\Sigma_{2}$ à $\mathcal{S}_{2}(\mathbb{R})$ diffère de $2$ de moins de $4$. $\square$
@@ -1114,9 +1177,12 @@ en fait les valeurs $k = 1,2,3,4$, de probabilité totale $\frac{15}{16}$.
 
 **Commentaire du correcteur.** La question est un simple passage au complémentaire, mais elle
 demande de ne pas se tromper d'inégalité : le contraire de « $\geq 4$ » est « $<\surd$ », strict. Il vaut
-la peine de $\surd_{\frac{me}{2}}$ surer combien la borne de Tchebychev est lâche ici : $\vert T_{2}\bigl(-\bigr)2_{4} \frac{4}{2}\vert < 4$ équivaut à
+$\frac{4}{2}$
+la peine de surer combien la borne de Tchebychev est lâche ici : $\vert T_{2} - 2 \vert < 4$ équivaut à
+$\vert Y_{2} - 2\vert < 2\surd^{\frac{me}{2}}\approx 2,83$, soit $Y_{2} \in \{1,2,3,4\}$, événement de probabilité $1 - \bigl(\frac{1}{2}\bigr)^{4} = \frac{15}{16} = 0,9375$, bien
 
-$\vert$ ps $Y$ u $a^{2}$ ps$-$ ésrai $2$ ep $\vert$ ur $<$ réec $2$ aisuio $\frac{3}{4}$ n $\approx$.ga $2$ r$,$ a $8$ n $3$ t,i.soBitie $Yn^{2}$ ay $\in$ m $\{$ é $1$-T$,2$ c$,$ h $3$ e$,$ b $4$ y $\}$ c,héevvénneemsuepnptodsee prireonbasbuirliltaél $1$ oi$-$: s $a^{\frac{1}{2}}$ for $=$ c $e^{\frac{15}{16}}$ est $=$ sa $0,$ g $9$ é $3$ n $7$ é $5$ r,abliiteén,
+supérieure au $\frac{3}{4}$ garanti. Bienaymé-Tchebychev ne suppose rien sur la loi : sa force est sa généralité,
+pas sa précision.
 
 **Partie IV — Matrice de Poisson**
 ### Q32
@@ -1151,14 +1217,16 @@ $P(Z_{3} = 0) = 2e^{-\lambda} - e^{-2\lambda} = 2exp(-\lambda) - exp(-2\lambda).
 
 $\square$
 
-**Commentaire du correcteur.** L'erreur à éviter est d'additionner les deux probabilités sans retrancher l'intersection : les événements $[X_{3} = 0]$ et $[Y_{3} = 0]$ ne sont pas incompatibles (ils sont indceépqeunideasnttcso, hcéerqenuti e—st ptoouutr a $\lambda$ utpreeticth,oleses)d. eCuoxntvraôrlieabdleespvlaaulesnibtil $0$ itaév:eqcugarnadnd $\lambda$ e $\rightarrow$ pro $0b^{+}$ a,b $2$ i $e$ l $i^{-}$ t $é^{\lambda}$.$-e^{-2\lambda} \rightarrow 1$,
+**Commentaire du correcteur.** L'erreur à éviter est d'additionner les deux probabilités sans retrancher l'intersection : les événements $[X_{3} = 0]$ et $[Y_{3} = 0]$ ne sont pas incompatibles (ils sont indépendants, ce qui est tout autre chose). Contrôle de plausibilité : quand $\lambda \rightarrow 0^{+}$, $2e^{-\lambda} -e^{-2\lambda} \rightarrow 1$,
+ce qui est cohérent — pour $\lambda$ petit, les deux variables valent $0$ avec grande probabilité.
 ### Q33 b)
 
 **Stratégie.** $\Sigma_{3}$ est triangulaire inférieure, donc son déterminant est $X_{3}Y_{3} = Z_{3}$ ; la matrice est
 inversible si et seulement si ce déterminant est non nul. On passe au complémentaire.
 
-**Rédaction.** Le déterminant de $\Sigma_{3} = \bigl(X1^{3} Y0_{3}\bigr)$ vaut $X_{3}Y_{3} - 0 \times 1 = X_{3}Y_{3} = Z_{3}$. Une matrice
-
+$\bigl(X_{3} 0 \bigr)$
+**Rédaction.** Le déterminant de $\Sigma_{3} =$ vaut $X_{3}Y_{3} - 0 \times 1 = X_{3}Y_{3} = Z_{3}$. Une matrice
+$1 Y_{3}$
 carrée est inversible si et seulement si son déterminant est non nul, donc l'événement « $\Sigma_{3}$ est
 inversible » est exactement $[Z_{3} /= 0]$, contraire de $[Z_{3} = 0]$. D'après Q33a),
 
@@ -1214,8 +1282,8 @@ $e^{-2\lambda}\frac{\lambda^{n}}{n!}$ et on reconnaît la formule du binôme de 
 $n n$
 $P(T_{3} = n) = \sum_{k=0}^{-\lambda}e \frac{\lambda^{k}}{k!} \times e^{-\lambda}\frac{\lambda^{n-k}}{(n - k)!} = e\sum_{k=0}^{-2\lambda} \frac{\lambda^{n}}{k!(n - k)!} = e^{-2\lambda}\frac{\lambda^{n}}{n!} \sum_{k=0}^{n} \frac{n!}{k!(n - k)!},$
 
-où l'on a utilisé $\lambda^{k}\lambda^{n-k} = \lambda^{n} \bigl(p_{n}$ u $\bigr)$ is multipli $é_{n}$ et d $i_{n}$ visé par $n!$. Or $\frac{n!}{k!(n-k)!} = \bigl(_{k}^{n}\bigr)$ et, d'après la formule
-du binôme de Newton, $\sum_{k=0}^{n} k = (1 + 1) = 2$ . Donc
+où l'on a utilisé $\lambda^{k}\lambda^{n-k} = \lambda^{n}$ puis multiplié et divisé par $n!$. Or $\frac{n!}{k!(n-k)!} = \bigl(_{k}^{n}\bigr)$ et, d'après la formule
+du binôme de Newton, $\sum_{k=0}^{n} \bigl(_{k}^{n}\bigr) = (1 + 1)^{n} = 2^{n}$. Donc
 
 $P(T_{3} = n) = e^{-2\lambda}\frac{\lambda^{n}}{n!} 2^{n} = e^{-2\lambda}\frac{(2\lambda)^{n}}{n!}.$
 
@@ -1234,23 +1302,31 @@ réponse.
 **Stratégie.** Vérification directe par le calcul du produit matrice-vecteur, en notant que le vecteur
 proposé n'est jamais nul.
 
-**Rédaction.** Fixons $\omega \in \Omega$ et posons $x = X_{3}(\omega)$, $y = Y_{3}(\omega)$, ainsi que $V = \bigl(x -1 y\bigr)$. Le vecteur
-
+$\bigl(x - y\bigr)$
+**Rédaction.** Fixons $\omega \in \Omega$ et posons $x = X_{3}(\omega)$, $y = Y_{3}(\omega)$, ainsi que $V =$ . Le vecteur
+$1$
 $V$ est non nul, sa seconde composante valant $1$. Or
 
-$\Sigma_{3}V = \bigl(x1 y0\bigr)\bigl(x -1 y\bigr) = \bigl(x(x(x--y)y)++0y\times 1\bigr) = \bigl(x(xx- y)\bigr) = x\bigl(x -1 y\bigr) = xV.$
+$\bigl(x 0\bigr)\bigl(x - y\bigr) \bigl(x(x - y) + 0 \times 1\bigr) \bigl(x(x - y)\bigr) \bigl(x - y\bigr)$
+$\Sigma_{3}V = = = = x = xV.$
+$1 y 1 (x - y) + y x 1$
 
 Donc $V$ est un vecteur propre de $\Sigma_{3}$ :
 
-$\bigl(X^{3} -1 Y^{3}\bigr)$ est vecteur propre de $\Sigma_{3}$ associé à la valeur propre $X_{3}.$
+$\bigl(X_{3} - Y_{3}\bigr)$
+est vecteur propre de $\Sigma_{3}$ associé à la valeur propre $X_{3}.$
+$1$
 
 $\square$
 
 **Commentaire du correcteur.** Un vecteur propre est par définition **non nul** : il faut le dire, et ici
-c'est gratuit puisqu $\bigl($ e $X$ la s$-$ eco $Y$ nd $\bigr)$ e coordonnée vaut $1$. C'est d'ailleurs pour cela que l'énoncé propose ce
-$3 3$
+c'est gratuit puisque la seconde coordonnée vaut $1$. C'est d'ailleurs pour cela que l'énoncé propose ce
+$\bigl(X_{3} - Y_{3}\bigr)$
 vecteur plutôt que normalisé autrement : la propriété reste vraie même quand $X_{3} = Y_{3}$,
-cas où le vecteur devient $\ast\bigl(01\bigr)$.
+$\ast$
+$\bigl(0\bigr)$
+cas où le vecteur devient .
+$1$
 ### Q35 b)
 
 **Stratégie.** $\Sigma_{3}$ est triangulaire inférieure : ses valeurs propres sont ses coefficients diagonaux. On
@@ -1259,35 +1335,38 @@ propre.
 
 **Rédaction.** Avec les notations de Q35a), la matrice $\Sigma_{3} - y I_{2}$ est triangulaire inférieure, donc
 
-$det\bigl(\Sigma_{3} - y I_{2}\bigr) = det\bigl(x -1 y 00\bigr) = (x - y) \times 0 - 0 \times 1 = 0.$
+$\bigl( \bigr) \bigl(x - y 0\bigr)$
+$det \Sigma_{3} - y I_{2} = det = (x - y) \times 0 - 0 \times 1 = 0.$
+$1 0$
 
-La matrice $\Sigma_{3} - y I_{2}$ n'est donc pas inversible : $y = Y_{3}\bigl($ est $\bigr)$ valeur propre de $\Sigma_{3}$.
-$0$
+La matrice $\Sigma_{3} - y I_{2}$ n'est donc pas inversible : $y = Y_{3}$ est valeur propre de $\Sigma_{3}$.
+$\bigl(0\bigr)$
 Cherchons un vecteur propre associé. Posons $W =$ , qui est non nul. Alors
 $1$
 
-$\Sigma_{3}W = \bigl(x1 y0\bigr)\bigl(01\bigr) = \bigl(y0\bigr) = y \bigl(01\bigr) = y W.$
+$\bigl(x 0\bigr)\bigl(0\bigr) \bigl(0\bigr) \bigl(0\bigr)$
+$\Sigma_{3}W = = = y = y W.$
+$1 y 1 y 1$
 
-$Y_{3}$ est valeur propre de $\Sigma_{3},$ de vecteur propre associé $\bigl(01\bigr).$
+$\bigl(0\bigr)$
+$Y_{3}$ est valeur propre de $\Sigma_{3},$ de vecteur propre associé $.$
+$1$
 
 $\square$
 
 **Commentaire du correcteur.** La résolution du système donne d'ailleurs tous les vecteurs propres
-associés à $Y_{3}$ : $(\Sigma_{3} - yI_{2})\bigl(_{w2}^{w1}\bigr) = 0$ s'écrit $(x - y)w_{1} = 0$ et $w_{1} = 0$, donc $w_{1}\bigl(=_{0}\bigr)0$ et $w_{2}$ quelconque
-
-— le sous-espace propre associé à $Y_{3}$ est toujours la droite engendrée par $1$ , y compris lorsque
+associés à $Y_{3}$ : $(\Sigma_{3} - yI_{2})\bigl(_{w2}^{w1}\bigr) = 0$ s'écrit $(x - y)w_{1} = 0$ et $w_{1} = 0$, donc $w_{1} = 0$ et $w_{2}$ quelconque
+— le sous-espace propre associé à $Y_{3}$ est toujours la droite engendrée par $\bigl(_{1}^{0}\bigr)$, y compris lorsque
 $X_{3} = Y_{3}$. C'est exactement ce qui empêchera la diagonalisation dans ce cas (Q36b)). Le calcul du
 déterminant est le seul argument recevable pour « montrer que $Y_{3}$ est valeur propre » : exhiber le
 vecteur propre le montre aussi, et c'est même suffisant à soi seul.
 ### Q36 a)
 
-**S** $k]$ **t** $\bigr)$ **raté**, **g** p **ie** u**.** is oOnnutdiélicsoemlapo $\sigma$ s-eadl'déivtéivnietmé eenttl'i $[$ n $Xd_{3}$ ép $=$ en $Yd_{3}$ a$]$ nsceel.on le système complet dénombrable $\bigl([Y_{3} =$
+**Stratégie.** On décompose l'événement $[X_{3} = Y_{3}]$ selon le système complet dénombrable $\bigl([Y_{3} =$
+$k]\bigr)_{k\in\mathbb{N}}$, puis on utilise la $\sigma$-additivité et l'indépendance.
 
-$k\in\mathbb{N}$
-
-d **R** e **é** u **d** x **a** à **ct** d **i** e **o** u **n** x**.** inLcoamfapmatiilblele $\bigl($ s $[Y$ e $t_{3}$ l $=$ eu $k$ r$]$ r $\bigr)é_{k}u_{\in}n_{\mathbb{N}}$ ioensteustn $\Omega$ sy,sptuèmisqeuceom $Y$ p $($ l $\Omega$ et$) =$ d'é $\mathbb{N}$ v)é.nDemonencts (les événements sont
-
-$3$
+**Rédaction.** La famille $\bigl([Y_{3} = k]\bigr)_{k\in\mathbb{N}}$ est un système complet d'événements (les événements sont
+deux à deux incompatibles et leur réunion est $\Omega$, puisque $Y_{3}(\Omega) = \mathbb{N}$). Donc
 
 $[X_{3} = Y_{3}] = \bigsqcup_{k=0}^{+\infty}\bigl([X_{3} = k] \cap [Y_{3} = k]\bigr),$
 
@@ -1317,8 +1396,9 @@ $(\Leftarrow)$ Supposons $x /= y$. D'après Q35, $x$ et $y$ sont deux valeurs pr
 hypothèse. Une matrice carrée d'ordre $2$ admettant $2$ valeurs propres distinctes dans $\mathbb{R}$ est diagonalisable dans $\mathbb{R}$ (le nombre de valeurs propres distinctes égale la taille). Donc $\Sigma_{3}$ est diagonalisable
 dans $\mathbb{R}$.
 
-$(\Rightarrow)$ Supposons $x = y$ et notons $c$ cette valeur commune. Alors $\Sigma_{3} = \bigl(1c 0c\bigr)$ est triangulaire
-
+$\bigl(c 0\bigr)$
+$(\Rightarrow)$ Supposons $x = y$ et notons $c$ cette valeur commune. Alors $\Sigma_{3} =$ est triangulaire
+$1 c$
 inférieure, donc son unique valeur propre est $c$ (de multiplicité $2$). Si $\Sigma_{3}$ était diagonalisable, il
 existerait $P \in GL_{2}(\mathbb{R})$ et une matrice diagonale $D$ semblable à $\Sigma_{3}$ ; les coefficients diagonaux de
 $D$ étant les valeurs propres de $\Sigma_{3}$, on aurait $D = cI_{2}$, puis $\Sigma_{3} = PcI_{2}P^{-1} = cI_{2}$. Or le coefficient
@@ -1334,7 +1414,8 @@ $\square$
 valeur propre est double donc ce n'est pas diagonalisable » — une matrice peut être diagonalisable
 avec une valeur propre double (par exemple $cI_{2}$). L'argument correct est celui donné : une matrice
 diagonalisable dont l'unique valeur propre est $c$ vaut nécessairement $cI_{2}$. On peut aussi conclure par
-ldeimsoeunss-ieosnpsadceespsrooupsr-ees:pdac'aepsrpèrsoQpr3e5sbv)a,u $Et_{c}1=/= V2$. $ect\bigl(_{1}^{0}\bigr)$ est de dimension $1 < 2$, donc la somme des
+le sous-espace propre : d'après Q35b), $E_{c} = Vect\bigl(_{1}^{0}\bigr)$ est de dimension $1 < 2$, donc la somme des
+dimensions des sous-espaces propres vaut $1 /= 2$.
 ### Q36 c)
 
 **Stratégie.** On combine Q36b) (traduction de l'événement $D_{\lambda}$), Q36a) (calcul de $P(X_{3} = Y_{3})$) et
@@ -1343,7 +1424,8 @@ l'expression de la loi de Poisson.
 **Rédaction.** D'après Q36b), $D_{\lambda} = [X_{3} /= Y_{3}]$, événement contraire de $[X_{3} = Y_{3}]$; donc $P(D_{\lambda}) =$
 $1 - P(X_{3} = Y_{3})$. D'après Q36a),
 
-$P(X_{3} = Y_{3}) = \sum_{k=0}^{+\infty}P(X_{3} = k)^{2} = \sum_{k=0}^{+\infty}\bigl(e^{-\lambda}\frac{\lambda^{k}}{k!}\bigr)^{2} = \sum_{k=0}^{-2\lambda}^{+\infty}e \frac{\lambda^{2k}}{(k!)^{2}} = e\sum_{k=0}^{-2\lambda}^{+\infty} \frac{\lambda^{2k}}{(k!)^{2}},$
+$2 \bigl( -_{\lambda} \bigr)^{2} +^{\infty} +^{\infty}$
+$P(X_{3} = Y_{3}) = \sum_{k=0}^{+\infty}P(X_{3} = k) = \sum_{k=0}^{+\infty} e \frac{\lambda^{k}}{k!} = \sum_{k=0}^{-2\lambda}e \frac{\lambda^{2k}}{(k!)^{2}} = e\sum_{k=0}^{-2\lambda} \frac{\lambda^{2k}}{(k!)^{2}},$
 
 la constante $e^{-2\lambda}$ pouvant être sortie de la somme d'une série convergente. D'où
 
@@ -1352,10 +1434,11 @@ $P(D_{\lambda}) = 1 - e\sum_{k=0}^{-2\lambda} \frac{\lambda^{2k}}{(k!)^{2}} .$
 
 $\square$
 
-**C** $e$ ( $o^{-}$ **o** $u^{2}m^{\lambda}$ p $\lambda$ a $m^{2}r^{k}$ **e**$/$ Q **n** $($ 3 $k$ **t** 8$!$ **a**$)$ a $i^{2}$ **r**)— **e**, q **d** ule **u** i cda **c** or **o** nr **r** né **r** ep **e** ou **c** rn **t** t **e** er **u** as **r** yu**.** ornleLinfaaficnsteio)ur.lieCelodaniuffitsrcsôuil.eltL:éapecosoutnrvd $\lambda$ eergpbeeinetnicte,éd $P$ lee $($ v $D$ lears$)$ aéru $\approx$ iec $1$ ea$-$ srtré $($ a $1$ c:q $+\bigl($ u $\lambda e$ i $s_{2}^{-}$ e$)^{\lambda}e$ p $\lambda_{-}a_{2}^{k}$ r$/_{\lambda}k$ Q $\approx!\bigr)3^{2}$ 6 $2$ a $\lambda=$),
-
-$\lambda$
-dvaornicabllaespvraolbeanbtil $0$ itpéredsequdeiasgûorneamliesnatb,ilditoénctesnodntvéegrsale $0$ s.— cohérent, puisque pour $\lambda \rightarrow 0^{+}$ les deux
+**Commentaire du correcteur.** La seule difficulté est de bien élever au carré : $\bigl(e^{-\lambda}\lambda^{k}/k!\bigr)^{2} =$
+$e^{-2\lambda}\lambda^{2k}/(k!)^{2}$ — le carré porte sur le factoriel aussi. La convergence de la série est acquise par Q36a)
+(ou par Q38a), qui donne un rayon infini). Contrôle : pour $\lambda$ petit, $P(D_{\lambda}) \approx 1-(1+\lambda^{2})e^{-2\lambda} \approx 2\lambda$,
+donc la probabilité de diagonalisabilité tend vers $0$ — cohérent, puisque pour $\lambda \rightarrow 0^{+}$ les deux
+variables valent $0$ presque sûrement, donc sont égales.
 ### Q37 a)
 
 **Stratégie.** Une somme finie se programme par une boucle **for** : on initialise un accumulateur à $0$
@@ -1396,13 +1479,14 @@ $R_{n} = \frac{1}{n!} \int_{0}^{x}(x - t)^{n} exp(t)dt$ et $\mathcal{P}(n) : exp
 
 Toutes les intégrales écrites portent sur des fonctions continues sur le segment $[0,x]$, donc sont bien
 définies.
-$e_{x} -$ In $1$ i.tiDaloisnacti $\mathcal{P}$ on $(0$ ($)n$ e $=$ st $0$ v)r.ai $R$ e$._{0} = \frac{1}{0!} \int_{0}^{x}(x-t)^{0}e^{t} dt = \int_{0}^{x} e^{t} dt = \bigl[e^{t}\bigr]_{0}^{x} = e^{x}-1$. Or $exp(x)-\sum_{k=0}^{0} \frac{x^{k}}{k!} =$
-
+Initialisation ( $n = 0$). $R_{0} = \frac{1}{0!} \int_{0}^{x}(x-t)^{0}e^{t} dt = \int_{0}^{x} e^{t} dt = \bigl[e^{t}\bigr]_{0}^{x} = e^{x}-1$. Or $exp(x)-\sum_{k=0}^{0} \frac{x^{k}}{k!} =$
+$e^{x} - 1$. Donc $\mathcal{P}(0)$ est vraie.
 Hérédité. Soit $n \in \mathbb{N}$ tel que $\mathcal{P}(n)$ soit vraie. Les fonctions $t \mapsto (x-t)^{n+1}$ et $t \mapsto e^{t}$ sont de classe
 $\mathcal{C}^{1}$ sur $[0,x]$; l'intégration par parties avec $u(t) = (x - t)^{n+1}$, $u^{\prime}(t) = -(n + 1)(x - t)^{n}$, $v^{\prime}(t) = e^{t}$,
 $v(t) = e^{t}$ donne
 
-$\int_{0}^{x}(x - t)^{n+1}e^{t} dt = \Bigl[(x - t)^{n+1}e^{t}\Bigr]_{0}^{x} + (n + 1)\int_{0}^{x}(x - t)^{n}e^{t} dt = -x^{n+1} + (n + 1)\int_{0}^{x}(x - t)^{n}e^{t} dt,$
+$\int_{0}^{x}(x - t) e dt = (x - t) e 0 + (n + 1)\int_{0}^{x}(x - t) e dt = -x + (n + 1)\int_{0}^{x}(x - t) e dt,$
+$n_{+1} t \Bigl[ n_{+1} t\Bigr]^{x} n t n_{+1} n t$
 
 le terme tout intégré valant $0 \cdot e^{x} - x^{n+1} \cdot e^{0} = -x^{n+1}$. En divisant par $(n + 1)!$ et en utilisant
 $\frac{n+1}{(n+1)!} = \frac{1}{n!}$ :
@@ -1437,8 +1521,10 @@ $0 \leq \int_{0}^{x}(x - t) e dt \leq e\int_{0}^{x} (x - t) dt.$
 
 Or une primitive de $t \mapsto (x - t)^{n}$ est $t \mapsto -\frac{(x-t)^{n+1}}{n+1}$, donc
 
-$\int_{0}^{x}(x - t)^{n} dt = \bigl[-\frac{(x - t)^{n+1}}{n + 1}\bigr]_{0}^{x} = 0 + \frac{x^{n+1}}{n + 1} = \frac{x^{n+1}}{n + 1}.$
+$n \bigl[ \bigr]^{x}$
+$\int_{0}^{x}(x - t) dt = -\frac{(x - t)^{n+1}}{n + 1} = 0 + \frac{x^{n+1}}{n + 1} = \frac{x^{n+1}}{n + 1}.$
 
+$0$
 En divisant par $n! > 0$ et en utilisant Q37b) :
 
 $\forall n \in \mathbb{N}, \forall x \geq 0, 0 \leq exp(x) - \sum_{k=0}^{n} \frac{x^{k}}{k!} \leq \frac{x^{n+1}}{(n + 1)!} exp(x).$
@@ -1447,8 +1533,8 @@ $\square$
 
 **Commentaire du correcteur.** La minoration par $0$ n'est pas demandée mais elle est gratuite et
 sert en Q37e) : elle traduit que les sommes partielles de la série exponentielle sous-estiment $e^{x}$ pour
-$x \geq 0$. Attention au calcul de $\int_{0}^{x}(x - t)^{n} dt$ : la $\bigl($ dérivée $\bigr)$ de $t \mapsto (x - t)^{n+1}$ est $-(n + 1)(x - t)^{n}$, d'où
-le signe $-$ dans la primitive et l'évaluation $0 - -\frac{x^{n+1}}{n+1}$ aux bornes.
+$x \geq 0$. Attention au calcul de $\int_{0}^{x}(x - t)^{n} dt$ : la dérivée de $t \mapsto (x - t)^{n+1}$ est $-(n + 1)(x - t)^{n}$, d'où
+le signe $-$ dans la primitive et l'évaluation $0 - \bigl(-\frac{x^{n+1}}{n+1}\bigr)$ aux bornes.
 ### Q37 d)
 
 **Stratégie.** On spécialise Q37c) en $x = 1$ et on identifie le membre de gauche à un reste de la série
@@ -1546,9 +1632,9 @@ $\square$
 
 **Commentaire du correcteur.** L'enchaînement à respecter est : erreur de troncature (Q37e)) $+$
 choix de $N_{0}$ (Q37f)) $+$ valeur numérique fournie $\Rightarrow$ encadrement, et seulement ensuite l'arrondi. Le
-report dans Q36c) demande de voir que pour $\lambda = 1$ la série $\sum \frac{\lambda^{2k}}{(k!)^{2}}$ vaut $\bigl(\sum_{3}\frac{1}{(k!)^{2}}$ e $\bigr)$ t que le facteur
+report dans Q36c) demande de voir que pour $\lambda = 1$ la série $\sum \frac{\lambda^{2k}}{(k!)^{2}}$ vaut $\sum_{3}\frac{1}{(k!)^{2}}$ et que le facteur
 
-$-_{2\lambda} -_{2} X 0$
+$-_{2\lambda} -_{2} \bigl(X 0 \bigr)$
 $e = e$ se recombine exactement en $S$. Interprétation : une matrice de Poisson de
 $1 Y_{3}$
 paramètre $1$ est diagonalisable environ sept fois sur dix.
@@ -1595,7 +1681,9 @@ est infini.
 
 **Rédaction.** Notons $a_{k} = \frac{1}{(k!)^{2}}$ et fixons $x \in \mathbb{R}^{\ast}$. Les termes $u_{k} = a_{k}x^{k}$ sont tous non nuls et
 
-$\vert\frac{u_{k+1}}{u_{k}}\vert = \frac{(k!)^{2}}{\bigl( \bigr)^{2}}(k + 1)! \vert x\vert = \frac{\vert x\vert}{(k + 1)^{2}} -_{k}-_{\rightarrow}-_{+}-_{\infty}\rightarrow 0 < 1.$
+$\vert\frac{u_{k+1}}{u_{k}}\vert = \frac{(k!)^{2}}{\bigl( \bigr)^{2}} \vert x\vert = \frac{\vert x\vert}{(k + 1)^{2}} -_{k}-_{\rightarrow}-_{+}-_{\infty}\rightarrow 0 < 1.$
+
+$(k + 1)!$
 
 D'après la règle de d'Alembert, la série $\sum u_{k}$ converge absolument, et ce pour tout $x \in \mathbb{R}^{\ast}$ (le cas
 $x = 0$ étant trivial). La série entière converge donc absolument en tout point de $\mathbb{R}$; son rayon de
@@ -1665,8 +1753,8 @@ s'agit donc de résoudre $g(\mu) = \frac{1}{2}$ avec $\mu > 0$. La fonction $g$ 
 d'encadrer $\frac{1}{2}$ entre $g(0)$ et $g(1)$ et d'appliquer le théorème des valeurs intermédiaires; la majoration
 $\sum \frac{1}{(k!)^{2}} \leq \sum \frac{1}{k!} = e$ de Q37e) fournit la minoration de $g(1)$ sans calcul numérique.
 
-**R** $\bigl(X$ **édact** $0$ **io** $\bigr)$ **n.** Pour $\lambda > 0$, si $X_{3}$ et $Y_{3}$ sont indépendantes et suivent la loi $\mathcal{P}(\lambda)$, la probabilité que
-$3$
+**Rédaction.** Pour $\lambda > 0$, si $X_{3}$ et $Y_{3}$ sont indépendantes et suivent la loi $\mathcal{P}(\lambda)$, la probabilité que
+$\bigl(X_{3} 0 \bigr)$
 soit diagonalisable dans $\mathbb{R}$ vaut, d'après Q36c), $P(D_{\lambda}) = g(\lambda)$ avec
 $1 Y_{3}$
 
@@ -1761,7 +1849,8 @@ $g(m) \simeq 1 - e\sum_{k=0}^{-2m} \frac{m^{2k}}{(k!)^{2}},$
 
 l'erreur commise étant majorée, pour $m \in [0,1]$, par $e\sum_{k>K}^{-2m} \frac{m^{2k}}{(k!)^{2}} \leq \sum_{k>K} \frac{1}{k!} \leq \frac{e}{(K+1)!}$ (mêmes
 arguments qu'en Q37d) et Q37e)). Prendre $K = 8$ donne une erreur inférieure à $\frac{e}{9!} < 10^{-5}$, largement
-ientfélericeaulrceuàl dlae lparéscoimsiomnevsieséfeai:tlceotmesmtedeensiQgn3e7hes)t, ednonmcefittaabnlet $k$ ta$!$ nàt jqouuer $\vert$ p $h$ a $($ r $m$ u$)$ n $\vert$ edmépualstsipelciceatttieoner.reur,
+inférieure à la précision visée : le test de signe est donc fiable tant que $\vert h(m)\vert$ dépasse cette erreur,
+et le calcul de la somme se fait comme en Q37h), en mettant $k!$ à jour par une multiplication.
 
 Dichotomie sur $[0,1]$ appliquée à $h = g - \frac{1}{2},$ chaque évaluation de $g$ se faisant par troncature contrôlée de la série.
 

@@ -27,8 +27,9 @@ Le problème construit, de bout en bout, **une procédure de décision pour l'ar
 méthode dite de Büchi. L'idée directrice tient en une phrase : on code un $n$-uplet d'entiers par un
 mot sur l'alphabet $\Sigma_{n}$ des colonnes de bits, une lettre par rang binaire, bit de poids faible en tête;
 un ensemble de $n$-uplets devient alors un langage, et une formule logique devient un automate.
-scoonmLipmelépfimlléeemnstteanpitaraert,fiaioinntte.emLrseaencpttairoretnciet—il2igicnn'seet.satL-llàae-pdlaairrbet,oieîstu1ermàleeotuvteeinrlsspaonlpatcéleroalgteioqciuoreed,a:lgraeecn(oébnginjaeatciitosisnoannetc $\left[$ e $0$ l,a$,2$ d $c^{n}$ éot$-$ nejr $1$ om $\right]$ ni $\leftrightarrow$ cntiiso $\Sigma$ an $t^{n}$.i)oLneat,
-
+Le fil est parfaitement rectiligne. La partie 1 met en place le codage (bijection $\left[0,2^{n}-1\right] \leftrightarrow \Sigma_{n}$) et
+son implémentation. La partie 2 installe la boîte à outils opératoire : reconnaissance, déterminisation,
+complémentaire, intersection — c'est-à-dire, sur le versant logique, la négation et la conjonction. La
 partie 3 montre que l'addition est reconnaissable (automate à retenue) alors que la multiplication
 ne l'est pas : c'est exactement la raison pour laquelle Presburger est décidable et l'arithmétique
 complète ne l'est pas. La partie 4 fixe la syntaxe et la sémantique des formules et les ramène à une
@@ -60,23 +61,23 @@ déterministe. Il faut déterminiser (et compléter) d'abord.
 — **Q17** : la seule question du sujet où l'on démontre une non-reconnaissabilité; elle demande de
 fabriquer soi-même une famille de mots.
 — **Q20** : l'aplatissement des termes (point (iii) de la forme simple) est le vrai travail; l'élimination
-— **Q** dneo **2** n $\vee$ **3** s,i **e** $\rightarrow$ g **t** n,i **Q** fi $\forall$ c **2** ae **6** tsitf:sil.maCmf'oeénsdtcitalieotenp.o **s** i **a** n **n** t **s** d **\_** e **ze** b **r** a **o** scnu'lae cdoensceenpstuqeuledsui sl'uojneta. compris le problème des zéros
-
+de $\vee$, $\rightarrow$, $\forall$ est immédiate.
+— **Q23 et Q26** : la fonction **sans\_zero** n'a de sens que si l'on a compris le problème des zéros
+non significatifs. C'est le point de bascule conceptuel du sujet.
 — **Q29** : la correction demande d'énoncer proprement l'invariant (« $L_{\varphi}$ est stable par ajout de
 zéros à droite ») avant de dérouler l'induction.
 **Remarques préliminaires sur l'énoncé** (règle du signalement) :
 — Le quintuplet définissant un automate est écrit $\mathcal{A} = (\Sigma,Q,q_{0},F,\delta)$ lors de la définition, puis
 $\mathcal{A} = (\Sigma,Q,q_{0},\delta,F)$ deux lignes plus bas et dans tout le reste du sujet. C'est une coquille sans
-— Lcdoi'vennisséseeqmu $v$ eb $($ nl $m$ ece$)E$;»o.dnCeaeldatotepqutpeehsprtaaiosrnetonu5'taels'ptoardsdérdfieen $($ is $\Sigma$ ep$,$ na $Q$ sr$,$ l« $qo^{0}$ r$,$ s $v$ q $\delta_{2},$ u $(Fm$ e $\right)v$. e $($ s $m$ t $)$ la $=$ pl $0$ us(tgoruatnedpeupisusiasnsacencdeed $2$ e d $2$ ivqisuei
-
-$1 1$
+conséquence; on adopte partout l'ordre $(\Sigma,Q,q_{0},\delta,F\right)$.
+— L'ensemble $E$ de la question 5 est défini par « $v_{2}(m$ est la plus grande puissance de $2$ qui
+divise $v_{1}(m)$ ». Cette phrase n'a pas de sens lorsque $v_{1}(m) = 0$ (toute puissance de $2$ divise
 $0$) : on convient donc, et on le justifie, que $m \in E$ impose $v_{1}(m) /= 0$.
 — Les noms $\mathcal{A}_{1},\mathcal{A}_{2}$ désignent les automates des figures 1 et 2, puis sont réutilisés à la question 14
 pour deux automates quelconques. On les renomme $\mathcal{B}_{1},\mathcal{B}_{2}$ à la question 14 pour éviter toute
 confusion.
-— Cdeon $\Sigma$ venetsitonnsotdé'eéc $\langle$ r $a$ it$,$ u $b,$ re $c\rangle$ a, dooùp $a$ té,e $b$ s, d $c$ asnosntceltetseccoompipeo.sUannteesledtterehaduet $\Sigma$ e $n_{2}$ besats.nLoteéseli $\bigl(g_{b}^{a}$ n $\bigr)$ e;sudn'uenlemttoret
-
-$3$
+— Conventions d'écriture adoptées dans cette copie. Une lettre de $\Sigma_{2}$ est notée $\bigl(_{b}^{a}\bigr)$; une lettre
+de $\Sigma_{3}$ est notée $\langle a,b,c\rangle$, où $a$, $b$, $c$ sont les composantes de haut en bas. Les lignes d'un mot
 sont numérotées de $1$ à $n$ (numérotation de l'énoncé), les indices des tableaux OCaml de $0$ à
 $n - 1$ : la ligne $i$ correspond à l'indice $i - 1$.
 ## Partie 1 — Implémentation de quelques fonctions utiles
@@ -120,10 +121,10 @@ Notons $C(n)$ le nombre d'appels à `pow2` déclenchés par l'appel `pow2 n` (lu
 corps de la fonction effectue, hors appel récursif, un nombre borné d'opérations élémentaires : le coût
 total est donc $\Theta(C(n))$. On a $C(0) = 1$ et, pour $n \geq 1$, $C(n) = 1 + C(\lfloor n/2\rfloor)$.
 Montrons par récurrence forte que pour tout $n \geq 1$, $C(n) = \lfloor log_{2} n\rfloor + 2$.
-—— S $n$ doo $=$ intc $1nC$: $\geq(Cn2()$, $1=)$ le $=1$ ré $1+$ su $+$ l $\lfloor$ t $lC$ a $o$ t $g(0$ é $\lfloor)$ t $n$ a $=$ n$/2$ t $2\rfloor$ s $\rfloor=$ u $+$ p $\lfloor$ p $l2o$ o. $g$ s $é^{2}$ O $1$ vr $\rfloor$ r,a $+$ piop $2$ u.oru $n$ r t $\geq$ ou $2$ t,e $\lfloor$ n $l$ t $o$ ie $g$ r $\lfloor$ d $n$ e$/2\left[1\rfloor,\rfloor n=-\lfloor1lo\right]$. $g$ O $n$ n $\rfloor$ a$-11\leq$: $\lfloor$ e $n$ n$/$ e $2$ ff $\rfloor$ e $<$ t, $n$ si,
-
-$k k+1 2 k-1 k 2 2 k-1$
-$2 \leq n < 2$ avec $k \geq 1$, alors $2 \leq \lfloor n/2\rfloor < 2$ (la première inégalité car $n/2 \geq 2$ et
+— $n = 1$ : $C(1) = 1 + C(0) = 2 = \lfloor log_{2} 1\rfloor + 2$.
+— Soit $n \geq 2$, le résultat étant supposé vrai pour tout entier de $\left[1,n - 1\right]$. On a $1 \leq \lfloor n/2\rfloor < n$,
+donc $C(n) = 1 + \lfloor log_{2}\lfloor n/2\rfloor\rfloor + 2$. Or, pour $n \geq 2$, $\lfloor log_{2}\lfloor n/2\rfloor\rfloor = \lfloor log_{2} n\rfloor - 1$ : en effet, si
+$2^{k} \leq n < 2^{k+1}$ avec $k \geq 1$, alors $2^{k-1} \leq \lfloor n/2\rfloor < 2^{k}$ (la première inégalité car $n/2 \geq 2^{k-1}$ et
 $2^{k-1}$ est entier, la seconde car $\lfloor n/2\rfloor \leq n/2 < 2^{k}$). D'où $C(n) = \lfloor log_{2} n\rfloor + 2$.
 
 Le coût total de `pow2 n` est donc $\Theta(logn)$, et en particulier $O(log n)$ . $\square$
@@ -145,7 +146,8 @@ est le comptage, je conseille de traiter les parties entières explicitement.
 
 **Stratégie.** La bijection attendue est l'écriture binaire, bit de poids faible en tête, conformément
 à la convention $v(u) = \sum_{j} 2^{j}u_{j}$ posée dans l'introduction. On définit l'application dans le sens
-$\Sigma$ c $o_{n}$ nc $\rightarrow$ lut $\left[0$ p$,$ a $2r^{n}$ u$-$ n $1$ a $\right]$ r(gcu'mesetnltadfoenccatriodnin $v$ ale:lllee-smdêemuxe),enosnemvébrliefisesqoun'telfileniesstdebimenêmdéeficnairedeintailnj $2e_{n}$ c.tive, et on
+$\Sigma_{n} \rightarrow \left[0,2^{n} - 1\right]$ (c'est la fonction $v$ elle-même), on vérifie qu'elle est bien définie et injective, et on
+conclut par un argument de cardinal : les deux ensembles sont finis de même cardinal $2^{n}$.
 
 **Rédaction.** Identifions une lettre de $\Sigma_{n}$ à la famille $t = (t_{1},...,t_{n}) \in \{0,1\}^{n}$ de ses composantes
 de haut en bas, et posons
@@ -154,13 +156,15 @@ $\gamma : \Sigma_{n} -\rightarrow \mathbb{Z}, \gamma(t) = \sum_{i=1}^{i-1}2 t_{i
 
 $\gamma$ est à valeurs dans $\left[0,2^{n} - 1\right]$. Les $t_{i}$ sont dans $\{0,1\}$, donc $0 \leq \gamma(t) \leq \sum_{i=1}^{n} 2^{i-1} = 2^{n} - 1$.
 
-fini) $\gamma$. Qesutitintejeàctéivceh.anSgoeiern $s$ t e $s$ t$/=t$, $t$ odnapnesu $\Sigma t_{n}$ sueptp $j$ os $=$ er $msax=\{i1\in$ e $\left[$ t $1t,n=\right] :0s._{i}$ A$/=$ lo $tr_{i}$ s $\}$ (l'ensemble est non vide et
-$j j$
+$\gamma$ est injective. Soient $s /= t$ dans $\Sigma_{n}$ et $j = max\{i \in \left[1,n\right] : s_{i} /= t_{i}\}$ (l'ensemble est non vide et
+fini). Quitte à échanger $s$ et $t$, on peut supposer $s_{j} = 1$ et $t_{j} = 0$. Alors
+
 $j-1 j-1$
 $\gamma(s) - \gamma(t) = 2^{j-1}(s_{j} - t_{j}) + \sum_{i=1}^{i-1}2 (s_{i} - t_{i}) \geq 2^{j-1} - \sum_{i=1}^{i-1}2 = 2^{j-1} - (2^{j-1} - 1) = 1 > 0,$
 
 où l'on a utilisé $s_{i} - t_{i} \geq -1$ et $s_{i} = t_{i}$ pour $i > j$. Donc $\gamma(s) /= \gamma(t)$.
-secoCnodn:clcu'esisotnd.o $\Sigma$ n $c_{n}$ uetne $\left[0$ b$,$ i $2$ j $e^{n}$ c$-$ tio $1$ n $\right]$.sSoantréficnipisrodqeuceaersdtinal $2^{n}$, et $\gamma$ est une injection du premier dans le
+Conclusion. $\Sigma_{n}$ et $\left[0,2^{n} - 1\right]$ sont finis de cardinal $2^{n}$, et $\gamma$ est une injection du premier dans le
+second : c'est donc une bijection. Sa réciproque est
 
 $\beta : \left[0,2^{n} - 1\right] -\rightarrow \Sigma_{n}, \beta(x) = \Bigl(\bigl\lfloor x/2^{i-1}\bigr\rfloor mod 2\Bigr)_{1\leq i\leq n},$
 
@@ -224,31 +228,31 @@ cette convention, et pas une autre, qui rendra les questions 11 et 12 cohérente
 
 **Stratégie.** L'automate $\mathcal{A}_{1}$ est déterministe (chaque état a au plus une transition par lettre) et
 l'état $q_{2}$ est bloquant : aucun mot n'en sort. On commenc $e_{\ast}$ donc par décrire combinatoirement les
-midneocsltcusrsipiaoctnico,enpenteénsré—gtelarnmiltsedsf'oadrbmeoe $v$ rn $d_{1}$ tleeutnc $va_{2}$ esngdsréeâgmcéebnléeàrédl'e $v$ unl $($ ai $m$ cif$)$ toér $=$ md $0$ ee. l $\bigl('^{0 0}$ é $\bigr)$ cr $\bigl($ i $t^{1 1}$ u $\bigr)$ r $\{$ e $\bigl(^{0 0}$ b $\bigr),$ in $\bigl(a^{1 0}\bigr)$ ir $\}e^{\ast}$. —Onpruaiissoonnnetrapdauritdocuebttlee
+mots acceptés — ils forment un ensemble de la forme $\bigl(_{0}^{0}\bigr) \bigl(_{1}^{1}\bigr)\{\bigl(_{0}^{0}\bigr),\bigl(_{0}^{1}\bigr)\}^{\ast}$ — puis on traduit cette
+description en termes de $v_{1}$ et $v_{2}$ grâce à l'unicité de l'écriture binaire. On raisonne par double
+inclusion, en réglant d'abord le cas dégénéré $v_{1}(m) = 0$.
 
-$1$
-
-$\bigl(0_{0}\bigr) 1 \bigl(0_{0}\bigr),\bigl(1_{0}\bigr) 0 1$
-$\bigl(_{1}\bigr) \bigl(_{1}\bigr),\bigl(_{1}\bigr)$
+$\bigl(0_{0}\bigr) \bigl(0_{0}\bigr),\bigl(1_{0}\bigr)$
+$\bigl(1_{1}\bigr) \bigl(0_{1}\bigr),\bigl(1_{1}\bigr)$
 
 $q_{0} q_{1} q_{2}$
 
 $\bigl(1_{0}\bigr),\bigl(0_{1}\bigr)$
 
-( $v_{1}$ et p $v_{2}$ hansuels1j:us $k$ qlue'taturersa $\bigl(n^{0 0}$ g $\bigr)k - 1$) (plheabsiet3 $k$:dleig $vn_{1}$ ev2auntul1le) (nonéfitantalb,losaqnusansotrtie)
+phase 1 : $k$ lettres $\bigl(_{0}^{0}\bigr)$ phase 3 : ligne 2 nulle état bloquant
+( $v_{1}$ et $v_{2}$ nuls jusqu'au rang $k - 1$) (le bit $k$ de $v_{1}$ vaut 1) (non final, sans sortie)
 
 **Figure 2** – L'automate $\mathcal{A}_{1}$ et la lecture de son fonctionnement : il vérifie que la ligne 2 porte un
 unique $1$, au rang $k$ du premier $1$ de la ligne 1.
 
-**Rédaction.** $j$ Écrivons $m = m_{0}m_{1} \cdot\cdot\cdot m_{\ell-1}$ avec $m_{j} = \bigl(_{w_{j}}^{u_{j}}\bigr)$, de sorte que $v_{1}(m) = \sum_{j} 2^{j}u_{j}$ et
-
-$v_{2}(m) = \sum_{j} 2 w_{j}$.
+**Rédaction.** Écrivons $m = m_{0}m_{1} \cdot\cdot\cdot m_{\ell-1}$ avec $m_{j} = \bigl(_{w_{j}}^{u_{j}}\bigr)$, de sorte que $v_{1}(m) = \sum_{j} 2^{j}u_{j}$ et
+$v_{2}(m) = \sum_{j} 2^{j}w_{j}$.
 
 Étape 1 : description des mots acceptés. La fonction de transition de $\mathcal{A}_{1}$ associe à tout couple
 (état, lettre) au plus un état, et $\delta(q_{2},a) = \emptyset$ pour toute lettre $a$ : $\mathcal{A}_{1}$ est déterministe et $q_{2}$ est
 bloquant. Un mot $m$ est donc accepté si et seulement si son unique chemin issu de $q_{0}$ ne se bloque
-pas et aboutit à $q_{1}$, $\bigl(_{1}$ s $\bigr)$ eul état final. Lisons ce chemin : tant qu'on est en $q_{0}$, seule la lettre $\bigl(_{0}^{0}\bigr)$ y
-maintient, la lettre $1$ mène en $q_{1}$, et les deux autres mènent en $q_{2}$, d'où le mot est refusé. Depuis
+pas et aboutit à $q_{1}$, seul état final. Lisons ce chemin : tant qu'on est en $q_{0}$, seule la lettre $\bigl(_{0}^{0}\bigr)$ y
+maintient, la lettre $\bigl(_{1}^{1}\bigr)$ mène en $q_{1}$, et les deux autres mènent en $q_{2}$, d'où le mot est refusé. Depuis
 $q_{1}$, les lettres $\bigl(_{0}^{0}\bigr)$ et $\bigl(_{0}^{1}\bigr)$ y maintiennent, les deux autres mènent en $q_{2}$. Par conséquent :
 
 $\mathcal{L}(\mathcal{A}_{1}) = \Bigl\{ \bigl(_{0}^{0}\bigr)^{k} \bigl(_{1}^{1}\bigr) s : k \in \mathbb{N}, s \in \bigl\{\bigl(_{0}^{0}\bigr),\bigl(_{0}^{1}\bigr)\bigr\}^{\ast}\Bigr\}.$ ( $\star$)
@@ -257,10 +261,11 @@ $\mathcal{L}(\mathcal{A}_{1}) = \Bigl\{ \bigl(_{0}^{0}\bigr)^{k} \bigl(_{1}^{1}\
 $\{2^{k},k \in \mathbb{N}\}$ tout entier : il n'a pas de plus grand élément, donc $m \in/ E$. De même $m \in/ \mathcal{L}(\mathcal{A}_{1})$ d'après
 $(\star)$, puisque tout mot accepté comporte un $1$ sur la ligne 1. Les deux ensembles coïncident donc sur
 les mots tels que $v_{1}(m) = 0$ (en particulier sur $\epsilon$), et on suppose désormais $v_{1}(m) /= 0$.
-$w =$ Ét $1$ a,pedo3nc: $v\mathcal{L}\left(\mathcal{A}m_{1}\right)=\subseteq2E_{k}$.; eStoi $u$ t $m=$ a $0$ cpceoputré $j$; $<$ écr $k$ iv, o $u$ ns- $=$ le $1$ c,odmomnce en $(\star)$. Alors $w_{j} = 0$ pour $j /= k$ et
-$k 2 j k$
+Étape 3 : $\mathcal{L}\left(\mathcal{A}_{1}\right) \subseteq E$. Soit $m$ accepté; écrivons-le comme en $(\star)$. Alors $w_{j} = 0$ pour $j /= k$ et
+$w_{k} = 1$, donc $v_{2} m = 2^{k}$ ; et $u_{j} = 0$ pour $j < k$, $u_{k} = 1$, donc
 
-$v_{1}(m) = \sum_{j\geq k}^{j}2 u_{j} = 2^{k}\Bigl(1 + \sum_{j>k}^{j-k}2 u_{j}\Bigr) = 2^{k}(1 + 2t)$ avec $t = \sum_{j>k}^{j-k-1}2 u_{j} \in \mathbb{N}.$
+$k\Bigl( \Bigr) k$
+$v_{1}(m) = \sum_{j\geq k}^{j}2 u_{j} = 2 1 + \sum_{j>k}^{j-k}2 u_{j} = 2 (1 + 2t)$ avec $t = \sum_{j>k}^{j-k-1}2 u_{j} \in \mathbb{N}.$
 
 Ainsi $2^{k}$ divise $v_{1}(m)$, tandis que $2^{k+1}$ ne le divise pas (sinon $1+2t$ serait pair). Comme les puissances
 de $2$ divisant $v_{1}(m)$ sont exactement les $2^{i}$ avec $i \leq k$, la plus grande d'entre elles est $2^{k} = v_{2}(m)$ :
@@ -268,9 +273,10 @@ $m \in E$.
 Étape 4 : $E \subseteq \mathcal{L}(\mathcal{A}_{1})$. Soit $m \in E$, de longueur $\ell$. Posons $v_{1}(m) = 2^{k}q$ avec $q$ impair ( $k$ est
 la valuation $2$-adique de $v_{1}(m) /= 0$); la plus grande puissance de $2$ divisant $v_{1}(m)$ est $2^{k}$, donc
 $v_{2}(m) = 2^{k}$. De $v_{2}(m) = 2^{k} = \sum_{j} 2^{j}w_{j}$ et de l'unicité de l'écriture binaire (question 3, appliquée
-àet $n2_{k}=_{+1}\ell$) $\nmid v$ on $m$ ti$)$ reim $wp_{k}$ o $=$ sen $1$ t e $u$ t $w=_{j} 0=$ p $0$ ouprou $j$ r $<j k/=$ e $k$ t ; $u$ en $=$ pa $1$ rt:iceunlieeffre $\ell$ t, $\geq$ si $ki +=1$. $m$ D $in$ e $\{$ m $j$ ê$:$ m $u$ e, $=2^{k}1\vert\}$, $v_{1}$ a $($ lo $m$ rs$)$
-$vm_{1}$ o $(m$ t $m) =$ a $2d^{i}o^{1 0}$ n $\left(1$ c $+$ la $2$ f $to^{\prime}$ r$)$ maeve $($ c $\star)t^{\prime}e^{j}\in$ t e $\mathbb{N}$ s,t daocncecp $it_{0}$ é.est la val $u^{k}$ ation $2$-adique de $v_{1}^{0}(m)$, c'est-à-d $i^{j}$ re $i_{0} = k$. Le
-
+à $n = \ell$) on tire $w_{k} = 1$ et $w_{j} = 0$ pour $j /= k$ ; en particulier $\ell \geq k + 1$. De même, $2^{k} \vert v_{1}(m)$
+et $2^{k+1} \nmid v_{1}\left(m)$ imposent $u_{j} = 0$ pour $j < k$ et $u_{k} = 1$ : en effet, si $i_{0} = min\{j : u_{j} = 1\}$, alors
+$v_{1}(m) = 2^{i0} 1 + 2t^{\prime})$ avec $t^{\prime} \in \mathbb{N}$, donc $i_{0}$ est la valuation $2$-adique de $v_{1}(m)$, c'est-à-dire $i_{0} = k$. Le
+mot $m$ a donc la forme $(\star)$ et est accepté.
 Conclusion. $\mathcal{L}(\mathcal{A}_{1}) = E$. $\square$
 
 **Commentaire du correcteur.** C'est la première vraie démonstration du sujet et, à mon sens,
@@ -289,9 +295,8 @@ des mots de la forme $\bigl(_{0}^{0}\bigr)^{k}\bigl(_{1}^{1}\bigr)$.
 **Stratégie.** Tout est déjà démontré : l'étape 3 de la question 5 fournit l'écriture $v_{1}(m) = v_{2}(m)(1+$
 $2t)$. Il n'y a qu'à réorganiser.
 
-$v$ **Ré** $(m$ **da**$)$ **c** $=$ **tio** $2n_{k}$**.** et S $v$ o $($ i $m$ t $m) =\in2\mathcal{L}_{k}\left(1\mathcal{A}+_{1})$. $2t$ D$)$.'aAplroèrssl'étape 3 de la question 5, il existe $k \in \mathbb{N}$ et $t \in \mathbb{N}$ tels que
-
-$2 1$
+**Rédaction.** Soit $m \in \mathcal{L}\left(\mathcal{A}_{1})$. D'après l'étape 3 de la question 5, il existe $k \in \mathbb{N}$ et $t \in \mathbb{N}$ tels que
+$v_{2}(m) = 2^{k}$ et $v_{1}(m) = 2^{k} 1 + 2t)$. Alors
 
 $v_{1}(m) - v_{2}(m) = 2^{k}(1 + 2t) - 2^{k} = 2^{k+1}t = t \cdot \bigl(2 \times v_{2}(m)\bigr),$
 
@@ -315,14 +320,16 @@ fort décide de la comparaison : l'état doit mémoriser le résultat de la comp
 
 L'énoncé ne demande pas de justification; voici néanmoins l'invariant qui la fournit immédiate-
 $j l$
-ment. Pour $0 \leq j \leq \vert m\vert$, notons $V_{i} = \sum_{l<j} 2 (m_{l})_{i}$ la valeur du préfixe de longueur $j_{j}$ sur l $a_{j}$ ligne $i$.
+ment. Pour $0 \leq j \leq \vert m\vert$, notons $V_{i} = \sum_{l<j} 2 (m_{l})_{i}$ la valeur du préfixe de longueur $j$ sur la ligne $i$.
+$j j$
 On vérifie par récurrence sur $j$ que l'état atteint après lecture de $j$ lettres est $q_{1}$ si $V_{1} > V_{2}$ , et $q_{0}$
 sinon. L'hérédité tient à ce qu'un bit de poids $2^{j}$ l'emporte sur toute la somme des poids inférieurs :
-el $2$' $s^{j}$ etm $>$ ipn $\sum_{l<j}$ cohrtaengs $2$ t $é^{l}$ rei $=$ c(tbe $2$ o $m^{j}$ u$-$ ecnl $1$ et.).(Aoinnsvia, eennli $qs_{1}$ a)n;tslia $a$ le $<$ ttr $b$ e c $\bigl('^{a b}$ e $\bigr)$ staul'irnavnegrs $j$ e:(soin $a$ v $>$ a $b$ enle $qn_{0}$ o)u;vseia $a$ u $=$ pré $b$ filxaecdoemlpaalriganiseon1
+$2^{j} > \sum_{l<j} 2^{l} = 2^{j} -1$. Ainsi, en lisant la lettre $\bigl(_{b}^{a}\bigr)$ au rang $j$ : si $a > b$ le nouveau préfixe de la ligne 1
+l'emporte strictement (on va en $q_{1}$); si $a < b$ c'est l'inverse (on va en $q_{0}$); si $a = b$ la comparaison
+est inchangée (boucle).
 
-$\bigl(0_{0}\bigr),\bigl(0_{1}\bigr),\bigl(1_{1}\bigr) \bigl(_{1}\bigr) \bigl(0_{0}\bigr),\bigl(1_{0}\bigr),\bigl(1_{1}\bigr)$
-
-$0$
+$\bigl(0_{0}\bigr),\bigl(0_{1}\bigr),\bigl(1_{1}\bigr) \bigl(0_{0}\bigr),\bigl(1_{0}\bigr),\bigl(1_{1}\bigr)$
+$\bigl(1_{0}\bigr)$
 
 $q_{0} q_{1}$
 
@@ -336,9 +343,8 @@ dernière qui tranche.
 **Commentaire du correcteur.** L'erreur que j'attends le plus ici est $v_{1}(m) \geq v_{2}(m)$ : elle vient
 d'oublier que $q_{0}$ n'est pas final, donc que le mot vide (et tous les mots à lignes égales) est rejeté.
 Deuxième erreur probable : conclure $v_{1}(m) < v_{2}(m)$ en lisant le mot dans le mauvais sens. Le test
-dmoennnteal $v$ le $=$ pl $0$ us $<$ ra $1$ p $=$ ide $v$ : elet iml eosttdr'eufnuesél.ettre $\bigl(_{0}^{1}\bigr)$ donne $v_{1} = 1 > 0 = v_{2}$ et il est accepté; le mot $\bigl(_{1}^{0}\bigr)$
-
-$1 2$
+mental le plus rapide : le mot d'une lettre $\bigl(_{0}^{1}\bigr)$ donne $v_{1} = 1 > 0 = v_{2}$ et il est accepté; le mot $\bigl(_{1}^{0}\bigr)$
+donne $v_{1} = 0 < 1 = v_{2}$ et il est refusé.
 
 **Question 8**
 
@@ -388,8 +394,8 @@ par l'une ou l'autre branche.
 
 **Question 9**
 
-**S** co **t** m **ra** p **t** t **é** e **g** $\vert$ **i** $\Sigma$ **e.** $\vert =$ Il f $2a_{n}$ utlepttarrecso,uérnirumtoéurséelsespcaoru `d` p `e` le `c` s `om` ( `p` ét `o` a `s` t `e`, l `x` ett `n` rep)oeutr t $x$ es $\in$ ter $\left[0\vert,\delta2(q_{n},-a)\vert1\right]=$ (q $1$ u.eLst'aiolpnh3a)b.ePt o $\Sigma u_{n}$ r
-$n$
+**Stratégie.** Il faut parcourir tous les couples (état, lettre) et tester $\vert\delta(q,a)\vert = 1$. L'alphabet $\Sigma_{n}$
+compte $\vert\Sigma_{n}\vert = 2^{n}$ lettres, énumérées par `decompose x n` pour $x \in \left[0,2^{n} - 1\right]$ (question 3). Pour
 respecter la complexité annoncée, on construit chaque lettre une seule fois — boucle externe sur les
 lettres, interne sur les états — et l'on teste la longueur de la liste par filtrage, en $O(1)$, sans appeler
 `List.length` sur toute la liste.
@@ -411,14 +417,15 @@ done
 `done;`
 `!ok`
 
-$q \in$ C $\left[0$ o$,$ r $k$ re$-$ ct $1$ io $\right]$ ne.tLto'auutetolmetattree $a$ es $\in$ t d $\Sigma$ ét.erLmaibniosuteclecoemxtpelrenteséineutmseèureleemxaencttesmi e $\vert$ n $\delta($ t $q$ u$,$ n $a$ e$)\vert$ fo $=$ is $1$ chpaoquuretloeutttreétdaet
-$n$
+Correction. L'automate est déterministe complet si et seulement si $\vert\delta(q,a)\vert = 1$ pour tout état
+$q \in \left[0,k-1\right]$ et toute lettre $a \in \Sigma_{n}$. La boucle externe énumère exactement une fois chaque lettre de
 $\Sigma_{n}$ (bijection de la question 3) et la boucle interne chaque état; le filtrage `[_]` reconnaît les listes de
 longueur $1$. La variable `ok`, initialisée à `true`, est mise à `false` dès qu'un couple viole la condition,
 et n'est jamais remise à `true` : elle vaut donc en sortie la conjonction cherchée. $\square$
 
-càon `po` sCt `w` or `2` umictpoluennxtieetnéleu.tNtdroaetneosnnsl $\Theta$'a $\vert($ s $Qn$ se $\vert)$ r $=$ (tqiou $k$ nesedttieo $\vert$ n $\Sigma$ `de` $4^{n}$ `c` $\vert$: `o` $=\Theta$ `mp` $(2no^{n}$ `s`$)$. `e` p,Loanuérbglolaiugbceolaeubcleelxetddeerevndaenivsti'se $n$ ixo)én,c,upptueliuss $\vert\Sigma$ ele $ff^{n}\vert$ e $\Theta$ cft $($ ou $l$ i $o$ se $g$; $\vert n$ c $Q)$ h $\vert$ adqteoulue'arpstopdueerl
-
+Complexité. Notons $\vert Q\vert = k$ et $\vert\Sigma_{n}\vert = 2^{n}$. La boucle externe s'exécute $\vert\Sigma_{n}\vert$ fois; chaque tour
+construit une lettre en $\Theta(n)$ (question 4 : $\Theta(n)$ pour la boucle de division, plus le $\Theta(logn)$ de l'appel
+à `pow2` contenu dans l'assertion de `decompose`, négligeable devant $n$), puis effectue $\vert Q\vert$ tours de
 boucle interne coûtant chacun $O(1)$ (un appel à `delta`, supposé de coût constant, et un filtrage à
 un motif). Le coût total est donc
 
@@ -431,52 +438,56 @@ $2^{n}$ lettres, et la propriété testée porte sur chacune d'elles. On ne peut
 exhaustif sans hypothèse supplémentaire sur $\delta$, fournie ici comme une boîte noire.
 
 **Commentaire du correcteur.** Trois pièges. (i) Reconstruire la lettre à l'intérieur de la boucle sur
-p `q` leas `l` sé `e` ut `t` na `t` tr `r` sa `e` disoeonsntnneceom $\Theta$ rre $($ en $n$ ctt $\vert$; $Q$,lm' $\vert$ o $\vert\Sigma$ ard $i^{n}$ sr $\vert$ ec$)$ od—ûetsecbeloauquclolienrsgemusteéeurridtaedneds'lêaltarleibsojtuerns,teqifiudéie.mp(eiaiu)ntdAvépaep,loemilrear $\vert$ i $Q$ s `Li` $\vert$ c' `s`:e `t` sl`.` at `l` uc `e` no `n` m `g` c `t` op `h` ulepsxuidtreé `a` cd`.` he `d` av `e` ni `l` ec `t` ne `a` t,
-
-s( $\Theta$ aii $\bigl($ ni $n$)s $\vert$ L $Q$ qau $\vert\vert$ o $\Sigma$ ju $i^{n}$ sl $\vert$ ati $+$ fifoc $\vert$ ar $Q$ mti $\vert o^{2}$ u $\vert$ nl $\Sigma$ e $d^{n}$ de $\vert\bigr)$ ec,loh'méonrposlnedcxeéitléraeesbsttoerenoxpepaldqiceuimtee.amnPdeonéinte.tdLedmee fiavnlitgdriaélaegne:c `[` iel `_` fe`]` anurfitèngyl:efa«lierdepératoepbrpmlaèmrinaeiîsttreeen $\vert$ cu $\Sigma$ on $m_{n}$ e $\vert$ p $=$ lliegt $2n^{n}$ e».,
-
+les états donne $\Theta(n\vert Q\vert\vert\Sigma_{n}\vert)$ — ce qui reste dans la borne demandée, mais c'est un coup de chance,
+pas un raisonnement; l'ordre des boucles mérite d'être justifié. (ii) Appeler `List.length` sur `a.delta`
+`q lettre` est correct, mais coûte la longueur de la liste, qui peut valoir $\vert Q\vert$ : la complexité devient
+$\Theta\bigl(n\vert Q\vert\vert\Sigma_{n}\vert + \vert Q\vert^{2}\vert\Sigma_{n}\vert\bigr)$, hors de la borne demandée. Le filtrage `[_]` règle le problème en une ligne.
+(iii) La justification de complexité est explicitement demandée : il faut y faire apparaître $\vert\Sigma_{n}\vert = 2^{n}$,
+sans quoi la formule de l'énoncé reste opaque. Point de vigilance enfin : « déterministe complet »
 signifie exactement un état successeur — ni zéro (incomplet), ni deux ou plus (non déterministe).
 
 **Question 10**
 
 **Stratégie.** C'est la construction par sous-ensembles (déterminisation), au programme. On la donne
-fporromuvelalnemt le'nidte,nptuitiés colné d $\delta_{\prime}$ é $($ m $\{q$ on $\}$ t$,$ r $m$ e $)$ l'é $=$ ga $\bigl\{$ li $\delta$ t $($ é $q$ d$,$ e $m$ s $)$ la $\bigr\}$ n(gla'ugnesiqpuaerértéactudrree $\mathcal{A}$ n $c_{\prime}$ eastuterinlat alopnrgèuseluecrtdueres dmeot $m$ s, eesnt
-$\widehat 0 \widehat 0$
-la partie $\delta(q_{0},m)$).
-$\widehat$
+formellement, puis on démontre l'égalité des langages par récurrence sur la longueur des mots, en
+prouvant l'identité clé $\widehat{\delta}^{\prime}(\{q_{0}\},m) = \bigl\{\widehat{\delta}(q_{0},m)\bigr\}$ (l'unique état de $\mathcal{A}^{\prime}$ atteint après lecture de $m$ est
+la partie $\widehat{\delta}(q_{0},m)$).
 
-**Rédactio** $\delta$ **n** $($**.** $r,a$ É$)$,tednedsoonrste $\delta$ qauuex $\mathcal{L}$ m $(\mathcal{A}$ o$)$ ts $=$: $\widehat{\{}\delta m: \in Q\Sigma\times_{\ast}\Sigma:^{\ast}\delta(\rightarrow q ,\mathcal{P}m()Q\cap)F$ dé$/=$ fin $\emptyset$ ie $\}$.par $\delta\widehat(q,\epsilon) = \{q\}$ et $\delta\widehat(q,ma) =$
-$\bigcup_{r\in\delta(q,m)}O^{\widehat}$ n pose $\mathcal{A}^{\prime} = (\Sigma, \mathcal{P}(Q), \{q \}, \delta^{\prime}, F^{\prime})$ où $\widehat 0$
+**Rédaction.** Étendons $\delta$ aux mots : $\widehat{\delta} : Q \times \Sigma^{\ast} \rightarrow \mathcal{P}(Q)$ définie par $\widehat{\delta}(q,\epsilon) = \{q\}$ et $\widehat{\delta}(q,ma) =$
+$\widehat{\bigcup_{r\in\delta(q,m)}} \delta(r,a)$, de sorte que $\mathcal{L}(\mathcal{A}) = \{m \in \Sigma^{\ast} : \widehat{\delta}(q_{0},m) \cap F /= \emptyset\}$.
 
-$\delta^{\prime}(S,a) = \Bigl\{\bigcup_{q\in S}^{0}\delta(q,a)\Bigr\}$ et $F^{\prime} = \{S \in \mathcal{P}(Q) : S \cap F /= \emptyset\}.$
+On pose $\mathcal{A}^{\prime} = (\Sigma, \mathcal{P}(Q), \{q \}, \delta^{\prime}, F^{\prime})$ où
+$\delta (S,a) = \bigcup_{q\in S}^{0}\delta(q,a)$ et $F = \{S \in \mathcal{P}(Q) : S \cap F /= \emptyset\}.$
+$\prime \Bigl\{ \Bigr\} \prime$
 
 (La fonction de transition prend ses valeurs dans $\mathcal{P}(\mathcal{P}(Q))$ et renvoie toujours un singleton : $\mathcal{A}^{\prime}$ est
-bien déterministe complet.) $\ast \bigl\{ \bigr\}$
-Lemme. Pour tout mot $m \in \Sigma$ , $\delta^{\prime}(\{q_{0}\},m) = \delta(q_{0},m)$ .
-$\widehat \widehat$
-résuPltraetuvaecqpuaisr préocuurr $m$ renectessouitr $a\vert m\in\vert$. $\Sigma$ P. oAulror $m$ s $= \epsilon$ : $\delta\widehat^{\prime}(\{q_{0}\},\epsilon) = \{\{q_{0}\}\} = \{\delta\widehat(q_{0},\epsilon)\}$. Supposons le
+bien déterministe complet.)
+Lemme. Pour tout mot $m \in \Sigma^{\ast}$, $\widehat{\delta}^{\prime}(\{q_{0}\},m) = \bigl\{\widehat{\delta}(q_{0},m)\bigr\}$.
 
-$\delta\widehat^{\prime}(\{q_{0}\},ma) = \bigcup_{S\in\delta^{\prime}(\{q0\},m)}\delta^{\prime}(S,a) = \delta^{\prime}\bigl(\delta\widehat(q_{0},m),a\bigr) = \Bigl\{\bigcup_{q\in\delta\widehat(q0,m)}\delta(q,a)\Bigr\} = \bigl\{\delta\widehat(q_{0},ma)\bigr\}. \square$
+Preuve par récurrence sur $\vert m\vert$. Pour $m = \epsilon$ : $\widehat{\delta}^{\prime}(\{q_{0}\},\epsilon) = \{\{q_{0}\}\} = \{\widehat{\delta}(q_{0},\epsilon)\}$. Supposons le
+résultat acquis pour $m$ et soit $a \in \Sigma$. Alors
+
+$\widehat{\delta}^{\prime}(\{q_{0}\},ma) = \bigcup_{S\in\delta^{\prime}(\{q0\},m)}\delta^{\prime}(S,a) = \delta^{\prime}\bigl(\widehat{\delta}(q_{0},m),a\bigr) = \Bigl\{\bigcup_{q\in\delta\widehat(q0,m)}\delta(q,a)\Bigr\} = \bigl\{\widehat{\delta}(q_{0},ma)\bigr\}. \square$
 
 $\widehat$
 
-Conclusion. Pour tout mot $m$ : $m \in \mathcal{L}(\mathcal{A}^{\prime})$ si et seulement si l'unique état atteint, $\delta(q_{0},m)$,
-appartient à $F^{\prime}$, c'est-à-dire si et seulement si $\delta(q_{0},m) \cap F /= \emptyset$, c'est-à-dire si et seul $\widehat{e}$ ment si
-$m \in \mathcal{L}(\mathcal{A})$. Donc $\mathcal{L}(\mathcal{A}^{\prime}) = \mathcal{L}(\mathcal{A})$ et $\mathcal{A}^{\prime}$ est déterm $\widehat$ iniste complet, à $2^{\vert Q\vert}$ états. $\square$
+Conclusion. Pour tout mot $m$ : $m \in \mathcal{L}(\mathcal{A}^{\prime})$ si et seulement si l'unique état atteint, $\widehat{\delta}(q_{0},m)$,
+appartient à $F^{\prime}$, c'est-à-dire si et seulement si $\widehat{\delta}(q_{0},m) \cap F /= \emptyset$, c'est-à-dire si et seulement si
+$m \in \mathcal{L}(\mathcal{A})$. Donc $\mathcal{L}(\mathcal{A}^{\prime}) = \mathcal{L}(\mathcal{A})$ et $\mathcal{A}^{\prime}$ est déterministe complet, à $2^{\vert Q\vert}$ états. $\square$
 
 **Commentaire du correcteur.** La construction est du cours; ce qui se juge, c'est la précision.
 Points de vigilance : l'état initial est $\{q_{0}\}$ (le singleton) et non $q_{0}$ ; l'ensemble des états finaux est
 formé des parties rencontrant $F$, et non des parties incluses dans $F$ — confusion classique et lourde
 de conséquences, puisqu'elle rend la question 13 fausse; l'ensemble vide est un état légitime de $\mathcal{A}^{\prime}$,
 non final, et c'est lui qui assure la complétude. Erreur probable : oublier de démontrer quoi que ce
-smoaiti.sLl''iédneonntcitééd $\delta$ i $t_{\prime}($ « $\{q$ do $\}$ n$,m$ ne$)$ r $=$ la c $\bigl\{$ o $\delta$ n $($ s $q$ tr$,$ u $m$ ct$)$ i $\bigr\}$ ontifeonrtmeenlletr»o,idsolnigcnleasperteuvvaeutn'mesiteupxasqfuoermreiellnem—endt'eaxuitgaénet,
-$0 0$
-qu'elle resservir $\widehat{a}$ à la question $\widehat{29}$.
+soit. L'énoncé dit « donner la construction formelle », donc la preuve n'est pas formellement exigée,
+mais l'identité $\widehat{\delta}^{\prime}(\{q_{0}\},m) = \bigl\{\widehat{\delta}(q_{0},m)\bigr\}$ tient en trois lignes et vaut mieux que rien — d'autant
+qu'elle resservira à la question 29.
 
 **Question 11**
 
 **Stratégie.** La spécification décrit exactement l'image d'un ensemble d'états par une lettre,
-s $\bigcup_{q\in S}$ ultat $\delta$ à $(q0,$, $a$ p$)$,uaisveocndmesareqnuseemàb $1$ lecshareqpureéséetnattéastpteairntd.es tableaux indicateurs. On alloue le tableau ré-
+$\bigcup_{q\in S} \delta(q,a)$, avec des ensembles représentés par des tableaux indicateurs. On alloue le tableau résultat à $0$, puis on marque à $1$ chaque état atteint.
 
 **Rédaction.**
 ```
@@ -519,7 +530,8 @@ $\{q_{0}\}$ 1 0
 $\{q_{1}\}$ 2 2
 
 $\{q_{0},q_{1}\}$ 3 3
-(eltlreanpslapcoesi $\{$ t $q$ i $o_{0}$ n $\}$ escuhraln'égteat: 0 $0$, $\leftrightarrow$ com $1$,mleesla'euxtirgees lceotdyepseinacuhtaonmgaétse)
+transposition echange : $0 \leftrightarrow 1$, les autres codes inchangés
+(elle place $\{q_{0}\}$ sur l'état 0, comme l'exige le type automate)
 
 **Figure 5** – Codage des parties de $Q$ par des entiers, pour $k = 2$. Le codage binaire naturel place
 $\{q_{0}\}$ en position 1; la transposition $0 \leftrightarrow 1$ rétablit la convention « l'état initial est l'état 0 ».
@@ -557,16 +569,17 @@ finaux = finaux;
 delta = (fun x lettre ->
 [ num (union (ens x) a lettre) ]) }
 ```
-puisCqourere $Q$ cticoonn.tNienotto $q$ ns, $\rho$ dolanctr $2a_{k}$ ns $\geq$ pos $2$ itieotnle `e` s `ch` c `a` o `n` d `g` es `e`; $0$ ce'etst $1$ uenxeisitnevnotl)u.tLio'napdpelic $\left[$ a $0$ t$,$ i $2o^{k}$ n$-x1\mapsto\right]$ (o `e` n `ns` a $(xk)\geq$ es $1$ t
-
-$0$
-blqauijeebscitjteiiofcntdisoes3née $\beta$ tta $\circ$ 4ts) $\rho$,pedrteès `n` $\left[$, `u` $0$ e `m`$,$ x $2=a^{k}$ c$-$ t $\rho$ e $\circ$ m $1\gamma\right]$ ensetunrl'ealseutstloainmrdéaictcieapt $\mathcal{A}$ reo $u_{\prime}$ qrduseed.leaLs'qapuuaetrsottmiieosantde1e0re $Q$:nv(ocyoémepsotsdéoendce, àdecuexrebniojemctmioangse,
+Correction. Notons $\rho$ la transposition `echange`; c'est une involution de $\left[0,2^{k} - 1\right]$ (on a $k \geq 1$
+puisque $Q$ contient $q_{0}$, donc $2^{k} \geq 2$ et les codes $0$ et $1$ existent). L'application $x \mapsto$ `ens` $(x)$ est
+la bijection $\beta \circ \rho$ de $\left[0,2^{k} - 1\right]$ sur les indicateurs des parties de $Q$ (composée de deux bijections,
+questions 3 et 4), et `num` $= \rho \circ \gamma$ en est la réciproque. L'automate renvoyé est donc, à ce renommage
+bijectif des états près, exactement l'automate $\mathcal{A}^{\prime}$ de la question 10 :
 
 — son état initial, numéroté $0$, représente $\rho(0) = 1 = \gamma(\{q_{0}\})$, c'est-à-dire la partie $\{q_{0}\}$ : c'est
 bien l'état initial de $\mathcal{A}^{\prime}$ ;
 
-— l $\delta$'aruetnovmoiaetueneestlidstéeteàrmuninéisltéemceonmt,pdleotn;t le contenu est `num` $(\bigcup_{q\in S} \delta(q,a))$ d'après la question 11 :
-
+— $\delta$ renvoie une liste à un élément, dont le contenu est `num` $(\bigcup_{q\in S} \delta(q,a))$ d'après la question 11 :
+l'automate est déterministe complet;
 — l'état $x$ est final si et seulement si la partie qu'il représente rencontre $F$.
 Un renommage bijectif des états ne modifie pas le langage reconnu; donc `determinise a` reconnaît
 $\mathcal{L}(\mathcal{A})$ et est déterministe complet. $\square$
@@ -579,10 +592,11 @@ La convention « l'état initial est toujours l'état 0 », posée discrètement
 du type, entre en collision frontale avec le codage binaire des parties, où $\{q_{0}\}$ a pour code $1$ et où
 l'état $0$ code $\emptyset$. Une copie qui écrit `delta = fun x l -> [code (union (decompose x a.k) a l)]`
 construit un automate dont l'état initial représente $\emptyset$, donc qui reconnaît le langage vide : la fonction
-leestdféacuaslsaeg,esi $x$ len $\mapsto$ cie $x$ us $o$ e $u$ m $e$ e $x$ n $c$ t $l$. $u$ D $si$ e $f$ u $1$ x (rqemuièdécehsaancgceep $0$ ta $\leftrightarrow$ ble $1$ s,: $2$ la $\leftrightarrow$ tra $3$ n,septocs.i,tieotnc $0$ on $\leftrightarrow$ vie $1$ ntreatuesnsui)e. iScii,gnoaulebrielne
-
+est fausse, silencieusement. Deux remèdes acceptables : la transposition $0 \leftrightarrow 1$ retenue ici, ou bien
+le décalage $x \mapsto x ou exclusif 1$ (qui échange $0 \leftrightarrow 1$, $2 \leftrightarrow 3$, etc., et convient aussi). Signaler le
 problème et le traiter, même maladroitement, vaut mieux que de l'ignorer. Autre point de vigilance :
-nqueep $\rho$ asreosupbelcieter.que `decompose` contient une assertion — l'argument doit rester dans $\left[0,2^{k} - 1\right]$, ce
+ne pas oublier que `decompose` contient une assertion — l'argument doit rester dans $\left[0,2^{k} - 1\right]$, ce
+que $\rho$ respecte.
 
 **Question 13**
 
@@ -598,17 +612,18 @@ opération n'est correcte que sur un automate déterministe complet. On compose 
 ```
 Correction. Soit $\mathcal{D} =$ `determinise a`, déterministe complet et reconnaissant $\mathcal{L}(\mathcal{A})$ (question 12).
 Comme $\mathcal{D}$ est déterministe complet, tout mot $m \in \Sigma_{n}^{\ast}$ possède exactement un chemin issu de l'état
-initial; notons $\delta_{\mathcal{D}}(0,m)$ son état d'arrivée. L'automate $\mathcal{C}$ renvoyé a la même fonction de transition,
-donc le même $\widehat{che}$ min, et
+initial; notons $\widehat{\delta}_{\mathcal{D}}(0,m)$ son état d'arrivée. L'automate $\mathcal{C}$ renvoyé a la même fonction de transition,
+donc le même chemin, et
 
-$m \in \mathcal{L}(\mathcal{C}) \Leftarrow\Rightarrow \delta_{\mathcal{D}}(0,m) \in/ F_{\mathcal{D}} \Leftarrow\Rightarrow m \in/ \mathcal{L}(\mathcal{D}) \Leftarrow\Rightarrow m \in \mathcal{L}(\mathcal{A}).$
-$\widehat$
+$m \in \mathcal{L}(\mathcal{C}) \Leftarrow\Rightarrow \widehat{\delta}_{\mathcal{D}}(0,m) \in/ F_{\mathcal{D}} \Leftarrow\Rightarrow m \in/ \mathcal{L}(\mathcal{D}) \Leftarrow\Rightarrow m \in \mathcal{L}(\mathcal{A}).$
+
 Donc $\mathcal{L}(\mathcal{C}) = \mathcal{L}(\mathcal{A})$. $\square$
 
 **Commentaire du correcteur.** Piège classique, et sanctionné partout : échanger les états finaux
 d'un automate non déterministe ne donne pas le complémentaire. Co $n_{a}$ tre-exem $p_{a}$ le minimal, qu'il est
-rbne'ocenostndnpeaacîstilte $a$ e $r^{+}$ coe;mnenpulnéémechleaingntngaeeira:enstduelre $a$ s $\Sigma_{+}$ fi. $=$ nDa $\{$ ue $a$ ux $\}$ xo,iènlm'aouebtptoioeminnattt $F$ edeà $=$ vdi $\{$ ge $p$ ui $l_{0}$ xa $\}$ néceteta,tlps'al $p$ u $u^{0}$ stos$-\rightarrow$ muba $p$ t $t^{0}$ iel,:r $p$ e $m^{0}$ coê$-\rightarrow$ nmne $pa^{1}$ sîtuarevnueccno $F$ raeut $=ao^{\ast}$ m, $\{p$ q $a^{1}$ tu $\}$ ei
-
+bon de citer en une ligne : sur $\Sigma = \{a\}$, l'automate à deux états $p_{0} -\rightarrow p_{0}$, $p_{0} -\rightarrow p_{1}$ avec $F = \{p_{1}\}$
+reconnaît $a^{+}$ ; en échangeant les finaux on obtient $F = \{p_{0}\}$ et l'automate reconnaît encore $a^{\ast}$, qui
+n'est pas le complémentaire de $a^{+}$. Deuxième point de vigilance, plus subtil : même sur un automate
 déterministe, la complétude est indispensable — un automate déterministe incomplet (comme $\mathcal{A}_{1}$ de
 la figure 1, où $q_{2}$ est bloquant, ou comme l'automate de la question 15) rejette certains mots faute
 de transition, et l'échange des finaux ne les récupère pas. La fonction `determinise` de la question 12
@@ -625,21 +640,23 @@ $(\Sigma_{n},Q_{1},q_{1},\delta_{1},F_{1})$ et $\mathcal{B}_{2} = (\Sigma_{n},Q_
 
 $\mathcal{B} = \bigl(\Sigma_{n}, Q_{1} \times Q_{2}, (q_{1},q_{2}), \delta, F_{1} \times F_{2}\bigr), \delta\bigl((p,q),a\bigr) = \delta_{1}(p,a) \times \delta_{2}(q,a).$
 
-Lemme. Pour tout mot $m$ et tout couple $(p,q)$, $\delta\widehat\bigl((q_{1},q_{2}),m\bigr) = \delta\widehat_{1}(q_{1},m) \times \delta\widehat_{2}(q_{2},m)$.
+Lemme. Pour tout mot $m$ et tout couple $(p,q)$, $\widehat{\delta}\bigl((q_{1},q_{2}),m\bigr) = \widehat{\delta}_{1}(q_{1},m) \times \widehat{\delta}_{2}(q_{2},m)$.
 
-l'égaPlriteéuvveauptarporéucru $m$ rr,enacloerssupro $\vert$ u $m$ r $\vert$.toPuotuerle $m$ ttr $=$ e $\epsilon a$, :les deux membres valent $\{(q_{1},q_{2})\} = \{q_{1}\}\times\{q_{2}\}$. Si
+Preuve par récurrence sur $\vert m\vert$. Pour $m = \epsilon$, les deux membres valent $\{(q_{1},q_{2})\} = \{q_{1}\}\times\{q_{2}\}$. Si
+l'égalité vaut pour $m$, alors pour toute lettre $a$ :
 
-$\delta\widehat\bigl((q_{1},q_{2}),ma\bigr) =\bigcup_{(p,q)\in\delta1(q1,m)\times\delta\widehat2(q2,m)}\delta_{1}(p,a) \times \delta_{2}(q,a)$
+$\widehat{\delta}\bigl((q_{1},q_{2}),ma\bigr) =\bigcup_{(p,q)\in\delta1(q1,m)\times\delta\widehat2(q2,m)}\delta_{1}(p,a) \times \delta_{2}(q,a)$
 
-$= \Bigl(\bigcup_{p\in\delta\widehat1(q1,m)}^{\widehat}\delta_{1}(p,a)\Bigr) \times \Bigl(\bigcup_{q\in\delta\widehat2(q2,m)}\delta_{2}(q,a)\Bigr) = \delta\widehat_{1}(q_{1},ma) \times \delta\widehat_{2}(q_{2},ma),$
+$= \bigcup_{p\in\delta\widehat1(q1,m)}^{\widehat}\delta_{1}(p,a) \times \bigcup_{q\in\delta\widehat2(q2,m)}\delta_{2}(q,a) = \widehat{\delta}_{1}(q_{1},ma) \times \widehat{\delta}_{2}(q_{2},ma),$
+$\Bigl( \Bigr) \Bigl( \Bigr)$
 
 la deuxième égalité résultant de ce qu'un couple $(r,s)$ appartient au membre de gauche si et seulement
 s'il existe $p$ et $q$ avec $r \in \delta_{1}(p,a)$ et $s \in \delta_{2}(q,a)$ — les deux choix étant indépendants, puisque $p$ et $q$
 parcourent des ensembles distincts. $\square$
 
-Conclusion. $m \in \mathcal{L}(\mathcal{B})$ si et seulement si $\delta((q_{1},q_{2}),m)$ rencontre $F_{1} \times F_{2}$, c'est-à-dire s'il
-$1$ et $s \in \delta_{2}(q_{2},m) \cap F_{2}\widehat{,}$ c'est-à-dire si $m \in \mathcal{L}(\mathcal{B}_{1})$ et $m \in \mathcal{L}(\mathcal{B}_{2})$. Donc
-$\widehat{\frac{existe r \in \delta_{1}(q_{1},m) \cap F}{\mathcal{L}(\mathcal{B}) = \mathcal{L}(\mathcal{B}_{1}) \cap \mathcal{L}(\mathcal{B}_{2}).}} \widehat$
+Conclusion. $m \in \mathcal{L}(\mathcal{B})$ si et seulement si $\widehat{\delta}((q_{1},q_{2}),m)$ rencontre $F_{1} \times F_{2}$, c'est-à-dire s'il
+$1$ et $s \in \widehat{\delta}_{2}(q_{2},m) \cap F_{2}$, c'est-à-dire si $m \in \mathcal{L}(\mathcal{B}_{1})$ et $m \in \mathcal{L}(\mathcal{B}_{2})$. Donc
+$\frac{existe r \in \delta_{1}(q_{1},m) \cap F}{\mathcal{L}(\mathcal{B}) = \mathcal{L}(\mathcal{B}_{1}) \cap \mathcal{L}(\mathcal{B}_{2}).}\widehat$
 $\square$
 
 états de $\mathcal{B}1$ en abscisse
@@ -657,8 +674,9 @@ $a$ **santes sont finales**
 lu sur la même étiquette.
 
 **Commentaire du correcteur.** L'énoncé impose l'ensemble d'états $Q_{1} \times Q_{2}$ : la seule liberté
-plv'iiognrittleearnssceuecrt:i $\delta$ odneat;nos $F$ ul.edEcérafirsneuinrro $\delta$ np $($ r $($ do $p$ éb$,$ ta $q$ e$)$ br$,$ mle $a)$ in: $=$ ipsrt $\delta$ e $e_{1}$ n, $($ di $p$ lr$,$ ef $a$ a$)F$ u $\cup$ t $=$ p $\delta_{2}$ r $\left($ e $Fq$ n$,^{1}$ d $a$ r $\times)$ e, $Q$ lce $e^{2}$ p$)$ qr $\cup$ uoid $($ un $Q$ i't $a^{1}$ c $\times$ marê $F$ tm $é^{2}$ s$)$ ei,epqnausdi eldesobdnoennuextl'yeupnnesi.eomnPobeiltnestnoddnee
-
+porte sur $\delta$ et $F$. Erreur probable : prendre $F = \left(F_{1} \times Q_{2}) \cup (Q_{1} \times F_{2})$, qui donne l'union et non
+l'intersection; ou définir $\delta((p,q),a) = \delta_{1}(p,a) \cup \delta_{2} q,a)$, ce qui n'a même pas le bon type. Point de
+vigilance : dans le cas non déterministe, il faut prendre le produit cartésien des deux ensembles de
 successeurs, et l'argument d'indépendance des choix mérite d'être écrit — c'est là que la preuve se
 joue. À noter, pour l'union de deux automates non déterministes, le produit fonctionne aussi mais
 la construction usuelle (deux copies disjointes) échouerait ici : le type impose un unique état initial.
@@ -675,15 +693,17 @@ pas de retenue en fin de lecture.
 **Rédaction.** On note $\langle a,b,c\rangle$ la lettre de $\Sigma_{3}$ de composantes $a$ (ligne 1), $b$ (ligne 2), $c$ (ligne 3). On
 pose $\mathcal{A}_{+} = (\Sigma_{3},\{r_{0},r_{1}\},r_{0},\delta_{+},\{r_{0}\})$, l'état $r_{e}$ signifiant « retenue $e$ », avec, pour $e \in \{0,1\}$ :
 
-$\delta_{+}\bigl(r_{e},\langle a,b,c\rangle\bigr) = \Bigl\{\{r_{e}\prime\}$ si $a + b + e = c + 2e^{\prime}$ pour un (unique) $e^{\prime} \in \{0,1\},$
-
+$\Bigl\{ \prime \prime \prime$
+$\bigl( \bigr) \{r_{e} \}$ si $a + b + e = c + 2e$ pour un (unique) $e \in \{0,1\},$
+$\delta_{+} r_{e},\langle a,b,c\rangle =$
 $\emptyset$ sinon, c'est-à-dire si $a + b + e /\equiv c [2].$
 
 Explicitement :
 
 état lettres menant en $r_{0}$ lettres menant en $r_{1}$
 
-$rr_{1}^{0} \left\langle00,,00,,10\right\rangle, \langle1,0,1\rangle, \langle0,1,1\rangle \left\langle11,,01,,00\right\rangle, \langle0,1,0\rangle, \langle1,1,1\rangle$
+$r_{0} \left\langle0,0,0\right\rangle, \langle1,0,1\rangle, \langle0,1,1\rangle \left\langle1,1,0\right\rangle$
+$r_{1} 0,0,1 1,0,0 , \langle0,1,0\rangle, \langle1,1,1\rangle$
 
 Les quatre autres couples (état, lettre) n'ont pas de transition : l'automate est déterministe mais
 incomplet.
@@ -718,8 +738,8 @@ On conclut en $j = \vert m\vert$.
 
 $A_{j} = \sum_{l<j}^{l}2 a_{l}, B_{j} = \sum_{l<j}^{l}2 b_{l}, C_{j} = \sum_{l<j}^{l}2 c_{l}.$
 
-Notons $S_{j} = \delta_{+}(r_{0},m_{0} \cdot\cdot\cdot m_{j-1})$ l'ensemble des états atteints après lecture de $j$ lettres. Observons
-d'emblée que $0 \leq\widehat{A}_{j},B_{j},C_{j} \leq 2^{j} - 1$ (somme des poids $2^{l}$, $l < j$), donc
+Notons $S_{j} = \widehat{\delta}_{+}(r_{0},m_{0} \cdot\cdot\cdot m_{j-1})$ l'ensemble des états atteints après lecture de $j$ lettres. Observons
+d'emblée que $0 \leq A_{j},B_{j},C_{j} \leq 2^{j} - 1$ (somme des poids $2^{l}$, $l < j$), donc
 
 $-2^{j} < A_{j} + B_{j} - C_{j} < 2^{j+1}.$ ( $B_{j}$)
 
@@ -731,26 +751,26 @@ Preuve par récurrence sur $j$.
 — $j = 0$ : $S_{0} = \{r_{0}\}$, et $A_{0} + B_{0} = 0 = C_{0} + 0 \cdot 2^{0}$ tandis que $A_{0} + B_{0} = C_{0} + 1 \cdot 2^{0}$ est faux. $(I_{0})$
 est donc vraie.
 — Hérédité. Supposons $(I_{j})$ vraie avec $j < \ell$ et notons $\langle a,b,c\rangle = m_{j}$. Par définition de $\delta_{+}$ et de
-$\delta_{+}$, pour $e^{\prime} \in \{0,1\}$ :
-$\widehat$
+$\widehat{\delta}_{+}$, pour $e^{\prime} \in \{0,1\}$ :
+
 $r_{e}\prime \in S_{j+1} \Leftarrow\Rightarrow \exists e \in \{0,1\}, r_{e} \in S_{j}$ et $a + b + e = c + 2e^{\prime}.$
 
 Il suffit donc de montrer, en utilisant $(I_{j})$, l'équivalence
 
-$\Bigl(\exists e \in \{0,1\}, A_{j} + B_{j} = C_{j} + e2^{j}$ et $a + b + e = c + 2e^{\prime}\Bigr) \Leftarrow\Rightarrow A_{j+1} + B_{j+1} = C_{j+1} + e^{\prime}2^{j+1}.$
+$\Bigl( j \prime\Bigr) \prime j_{+1}$
+$\exists e \in \{0,1\}, A_{j} + B_{j} = C_{j} + e2$ et $a + b + e = c + 2e \Leftarrow\Rightarrow A_{j+1} + B_{j+1} = C_{j+1} + e 2 .$
 
 Sens direct. Si un tel $e$ existe, alors
 
 $A_{j+1} + B_{j+1} = A_{j} + B_{j} + 2^{j}(a + b) = C_{j} + 2^{j}(a + b + e) = C_{j} + 2^{j}(c + 2e^{\prime}) = C_{j+1} + e^{\prime}2^{j+1}.$
 
 Sens réciproque. Supposons $A_{j+1} + B_{j+1} = C_{j+1} + e^{\prime}2^{j+1}$ et posons $e = c + 2e^{\prime} - a - b \in \mathbb{Z}$.
-$-$ Le $1$ c $<$ al $e$ cu $<$ l p $2$ r,édcoédnecn $e$ t, $\in$ lu $\{0$ à$,1$ l' $\}$ e;nveenrfisn, d $a$ o $+$ nn $b$ e $+Ae_{j} =+cB+_{j} =2e_{\prime}Cp_{j}$ a $+$ r d $e$ é $2fi^{j}$ n,ietitonladmea $e$ j.oDra'toiùon $(I(B_{j}\right)$.impose
+Le calcul précédent, lu à l'envers, donne $A_{j} + B_{j} = C_{j} + e2^{j}$, et la majoration $(B_{j}\right)$ impose
+$-1 < e < 2$, donc $e \in \{0,1\}$; enfin $a + b + e = c + 2e^{\prime}$ par définition de $e$. D'où $(I_{j+1}$ .
 
-$j+1$
 Conclusion. Prenons $j = \ell$. Comme $A_{\ell} = v_{1}(m)$, $B_{\ell} = v_{2}(m)$, $C_{\ell} = v_{3}(m)$ :
 
-$m \in \mathcal{L}(\mathcal{A}_{+}) \Leftarrow\Rightarrow r_{0} \in \delta_{+}(r_{0},m) \Leftarrow\Rightarrow v_{1}(m) + v_{2}(m) = v_{3}(m) + 0 \Leftarrow\Rightarrow m \in L_{+}.$
-$\widehat$
+$m \in \mathcal{L}(\mathcal{A}_{+}) \Leftarrow\Rightarrow r_{0} \in \widehat{\delta}_{+}(r_{0},m) \Leftarrow\Rightarrow v_{1}(m) + v_{2}(m) = v_{3}(m) + 0 \Leftarrow\Rightarrow m \in L_{+}.$
 
 Donc $\mathcal{L}(\mathcal{A}_{+}) = L_{+}$. $\square$
 
@@ -784,8 +804,9 @@ $\pi_{1}(m) = 0^{p} 10^{p}, \pi_{2}(m) = 0^{p} 10^{p}, \pi_{3}(m) = 0^{2p} 1.$
 (Les trois projections ont bien la même longueur $2p+1$, ce qui définit un mot de $\Sigma_{3}^{\ast}$.) On a $v_{1}(m) =$
 $v_{2}(m) = 2^{p}$ et $v_{3}(m) = 2^{2p}$, donc $v_{1}(m)\times v_{2}(m) = 2^{2p} = v_{3}(m)$ : $m \in L_{\times}$. De plus $\vert m\vert = 2p+1 \geq N$.
 
-elet p $x$ Lr $y$ é $e^{\ast}$ fi $z$ xlee $\subseteq$ mfmo $L$ r $e_{\times}$ m.déePdoles'séotn $p$ osilpe $t$ re $=$ sm'aip $\vert$ è $y$ pr $\vert$ elis $\geq$ qulee $1$ t.t:rCeislomedxmeise $m$ te $\vert$, $xx$ l $y$ e$,\vert$ s $y$ q $\leq,$ u $z$ e $p$ ltl,eesllsevqfaaulceetnet $m$ utro $=y$ utee $x$ sst $y\langle z$ e $0$,n$,$ t $\vert0x$ i$,$ è $y0$ r $\vert$ e $\rangle$.m $\leq$ Ceno $N$ tnsci $=$ odnétr $p$ eo,nnus $y$ ad$/=$ laonr $\epsilon$ ss
-
+Le lemme de l'étoile s'applique : il existe $x,y,z$ tels que $m = xyz$, $\vert xy\vert \leq N = p$, $y /= \epsilon$
+et $xy^{\ast}z \subseteq L_{\times}$. Posons $t = \vert y\vert \geq 1$. Comme $\vert xy\vert \leq p$, le facteur $y$ est entièrement contenu dans
+le préfixe formé des $p$ premières lettres de $m$, lesquelles valent toutes $\langle0,0,0\rangle$. Considérons alors
 $m^{\prime} = xy^{2}z \in L_{\times}$ : il est obtenu à partir de $m$ en insérant $t$ lettres $\langle0,0,0\rangle$ dans ce préfixe, donc
 
 $\pi_{1}(m^{\prime}) = 0^{p+t} 10^{p}, \pi_{2}(m^{\prime}) = 0^{p+t} 10^{p}, \pi_{3}(m^{\prime}) = 0^{2p+t} 1,$
@@ -806,9 +827,9 @@ $\pi3 0\cdot\cdot\cdot0 0 0\cdot\cdot\cdot0 1$
 
 $xy$
 
-r **F** lea **i** n **g** fag **u** cs **r** t,e **e** cuer **8** qp–uoiLmmepmuélot $y$ itp $m$ nli'eeus $v$ ttilf,ias $v$ iétpqeoutue $v$ rdleeplaleermtt $2$ m $r_{t}$ ee—sdneumll'laéeitsso;lielleep:pr $v$ o $o^{1}$ md $=$ upiet $v$, $r^{2}$ ldu $=$ éic, $2$ a $e^{p}$ lse,t $v$ l $m^{3}$ es $=$ utltr $2$ io $p^{2}i^{p}$ sli.é $1$ Cpdoamurmm $2_{2}$ e $ê_{t}$ m. $\vert x$ e $y\vert$ n $\leq$ om $N$ br $=$ e d $p$ e,
-
-$1 2 3$
+**Figure 8** – Le mot $m$ utilisé pour le lemme de l'étoile : $v_{1} = v_{2} = 2^{p}$, $v_{3} = 2^{2p}$. Comme $\vert xy\vert \leq N = p$,
+le facteur pompé $y$ n'est fait que de lettres nulles; le pomper décale les trois $1$ du même nombre de
+rangs, ce qui multiplie $v_{1}$, $v_{2}$ et $v_{3}$ par $2^{t}$ — mais le produit, lui, est multiplié par $2^{2t}$.
 
 **Remarque.** Ce résultat est le pivot du sujet : c'est parce que la multiplication n'est pas reconnaissable — et l'addition oui (question 16) — que la méthode des parties 4 et 5 s'applique à l'arithmétique
 de Presburger (sans multiplication) et pas à l'arithmétique complète.
@@ -819,8 +840,8 @@ ce qu'un nombre fini d'états interdit. Le second est d'appliquer le lemme de l'
 choisi : si l'on prend $v_{1} = v_{2}$ quelconques, le pompage peut tomber sur des lettres non nulles et la
 contradiction ne se lit plus. Le choix $0^{p}10^{p}$ pour les deux facteurs concentre toute l'information après
 
-ldauzloenmempeo)m;pvaébrliefi.erPoqiunetsledse tvriogiislapnrcoejedcatniosnlsa oréndtamctêiomne:lovnérgiufieeurr $\vert m$ (s $\vert$ a $\geq$ ns $N$ qu(ocion $m$ ditni'oenstdp'aapspulincatmioont
-
+la zone pompable. Points de vigilance dans la rédaction : vérifier $\vert m\vert \geq N$ (condition d'application
+du lemme); vérifier que les trois projections ont même longueur (sans quoi $m$ n'est pas un mot
 de $\Sigma_{3}^{\ast}$); utiliser $i = 2$ (ou tout $i \geq 2$) et non $i = 0$, qui marcherait aussi ici mais demande $t \leq$
 $p$ pour rester licite. Signalons enfin que l'énoncé ne précise pas si « reconnaissable » signifie «
 par un automate déterministe » ou « non déterministe » : c'est indifférent, par le théorème de
@@ -863,8 +884,8 @@ est plus petit que tout entier non nul ».
 **Rédaction.** Posons successivement, avec des variables deux à deux distinctes :
 
 $\varphi_{\leq}(x,y) := \exists z. y = x + z$ ( $x \leq y$, formule donnée dans l'énoncé);
-$z_{0}(x) := x = x + x \bigl( \bigr)$ ( $x = 0$);
-$u_{1}(x) := \neg z_{0}(x) \wedge \forall y. \neg z_{0}(y) \rightarrow \varphi_{\leq}(x,y)$ ( $x = 1$).
+$z_{0}(x) := x = x + x$ ( $x = 0$);
+$u_{1}(x) := \neg z_{0}(x) \wedge \forall y.\bigl(\neg z_{0}(y) \rightarrow \varphi_{\leq}(x,y)\bigr)$ ( $x = 1$).
 
 Justification de $z_{0}$ et $u_{1}$. Dans $\mathbb{N}$, $x = x+x \Leftarrow\Rightarrow x = 0$. Ensuite $u_{1}(x)$ dit : $x /= 0$ et $x \leq y$ pour
 tout $y /= 0$; en prenant $y = 1$ on obtient $x \leq 1$, et avec $x /= 0$ il vient $x = 1$. Réciproquement $x = 1$
@@ -887,8 +908,8 @@ la deuxième équivalence utilisant l'hypothèse de récurrence ( $N = n$) et l'
 répété), mais l'énoncé ne demande rien de tel.
 
 **Commentaire du correcteur.** L'avertissement « $n$ n'est pas un terme » est un signal : la faute
-attendue est d'écrire $f_{n}(x) := (x = n)$ ou $x = 1 + \cdot\cdot\cdot + 1$, où $1$ est une constante illégale. Le second
-$\{ \}_{n}\{ \}$
+attendue est d'écrire $f_{n}(x) := (x = n)$ ou $x = \{1 + \cdot\}\cdot\{\cdot + 1\}$, où $1$ est une constante illégale. Le second
+$n$
 piège est de définir $x = 1$ sans définir $x = 0$ d'abord — il faut bien un point de départ. Point
 de vigilance : la définition de $f_{n}$ est par récurrence sur $n$, c'est-à-dire qu'on définit une famille de
 formules et non une formule unique; il faut le dire, et il faut prendre des variables fraîches à chaque
@@ -896,13 +917,15 @@ formules et non une formule unique; il faut le dire, et il faut prendre des vari
 
 **Question 20**
 
-**S** laet **t** so **r** mé **a** q **t** iuq **é** ui **g** ve **i** a **e** sl.**.** enCcTeersdoecisrlancsihseoirqsupeseosià,nétàliemvsétirnilfieere,vrdrsaaéinmstracanevttaiqoilurd:ermoene:nlate)ps,lcapotuintinsuelcnetsetuetrresmrm $\vee$ eeeestnc $\rightarrow$ oinm,tlrpeoodqsuuésiasnadtnaitfincsuanlteeesuvréag $\forall$ rai(laipbtaélesr
-
+**Stratégie.** Trois choses à éliminer, dans cet ordre : les connecteurs $\vee$ et $\rightarrow$, le quantificateur $\forall$ (par
+les équivalences classiques, à vérifier sémantiquement), puis les termes composés dans les égalités
+atomiques. Ce dernier point est le vrai travail : on aplatit un terme en introduisant une variable
 fraîche par nœud d'addition, quantifiée existentiellement.
 
 $\varphi1 \vee \varphi2 \equiv \forall x.\varphi \equiv t1 = t2 \equiv$
 formule $\neg^{(\neg\varphi}1 \wedge^{\neg\varphi}2^{)} \neg\exists x.\neg\varphi \exists^{z.(\theta}t1^{(z) \wedge \theta}t2^{(}a^{z)}t^{)}$ omes aplatis :
-quelconque $\varphi$ sans $\vee$, sans $\rightarrow$ sans $\forall$ forme simple
+sans $\vee$, sans $\rightarrow$ sans $\forall$
+quelconque $\varphi$ forme simple
 
 **Figure 9** – Les trois passes de la mise en forme simple. Chaque flèche est une réécriture descendante
 (par induction structurelle), et chacune préserve l'ensemble des variables libres ainsi que la valeur
@@ -910,16 +933,17 @@ de vérité sous toute assignation.
 
 **Rédaction.** Soit $\varphi$ une formule de Presburger. On procède en trois étapes, chacune par induction
 structurelle sur la formule (resp. sur les termes).
-assiÉgntaaptieon1 $a$: déelismvianraiatibolnesdliebr $\vee$ e,s c $\rightarrow$ onceetrn $\forall$ é.ePs,oounr atoluesteésqufoivrmaluenlecses $\varphi s^{1}$ é$,$ m $\varphi a^{2}$,nttioquutees variable $x$ et toute
+Étape 1 : élimination de $\vee$, $\rightarrow$ et $\forall$. Pour toutes formules $\varphi_{1},\varphi_{2}$, toute variable $x$ et toute
+assignation $a$ des variables libres concernées, on a les équivalences sémantiques
 
 $\varphi_{1} \rightarrow \varphi_{2} \equiv \neg\bigl(\varphi_{1} \wedge \neg\varphi_{2}\bigr), \varphi_{1} \vee \varphi_{2} \equiv \neg\bigl(\neg\varphi_{1} \wedge \neg\varphi_{2}\bigr), \forall x.\varphi \equiv \neg\exists x.\neg\varphi.$
 
-Lvaelseudresudxepvréermitiéèrdees $\varphi$ se vetér $\varphi$ ifiesnotussu $a$ r)l.ePsotuarblleastdroeisviéèrmiteé:d $\left[$ e $\forall$ s $x$ c$.\varphi$ on $\right]$ neecsttevurrasi(seilleetssneueldemépeenntdsein $\left[$ t $\varphi$ q $\right]$ ue des
-$1 2 a a[x\mapsto N]$
+Les deux premières se vérifient sur les tables de vérité des connecteurs (elles ne dépendent que des
+valeurs de vérité de $\varphi_{1}$ et $\varphi_{2}$ sous $a$). Pour la troisième : $\left[\forall x.\varphi\right]_{a}$ est vrai si et seulement si $\left[\varphi\right]_{a[x\mapsto N]}$
 est vrai pour tout $N \in \mathbb{N}$, si et seulement s'il n'existe pas de $N$ rendant $\neg\varphi$ vrai, c'est-à-dire si
 
-esutrse $\varphi$ ule(lmeernetmspil $\left[$ a $\neg$ ce $\exists$ m $x.$ e $\neg$ n $\varphi$ t $\right]s_{a}$ eefsatitvràaic.hEanqureemnœpluadça,nltesdesopurso-fcohremeunlepsréotcahnet, pdaérjàintdrauicttéieosn),sotrnucotbutrieelnlet
-
+et seulement si $\left[\neg\exists x.\neg\varphi\right]_{a}$ est vrai. En remplaçant de proche en proche, par induction structurelle
+sur $\varphi$ (le remplacement se fait à chaque nœud, les sous-formules étant déjà traitées), on obtient
 une formule équivalente n'utilisant que $\neg$, $\wedge$, $\exists$ et les égalités atomiques, avec le même ensemble de
 variables libres.
 Étape 2 : aplatissement des termes. Pour un terme $t$ et une variable $z$ n'apparaissant pas dans
@@ -929,8 +953,8 @@ $\theta_{x}(z) := (z = x)$ si $t = x \in V, \theta_{t1+t2}(z) := \exists u.\exis
 
 où $u$ et $v$ sont deux variables fraîches (n'apparaissant ni dans $t_{1}$, ni dans $t_{2}$, ni ailleurs dans la formule
 en construction).
-seulLememenmtes.iP $N$ ouersttoluatveaalesusirgndautitoenrm $a$ ed $t$ essovuasri $a$ a.bles de $t$ et tout $N \in \mathbb{N}$ : $\left[\theta_{t}(z)\right]_{a[z\mapsto N]}$ est vrai si et
-
+Lemme. Pour toute assignation $a$ des variables de $t$ et tout $N \in \mathbb{N}$ : $\left[\theta_{t}(z)\right]_{a[z\mapsto N]}$ est vrai si et
+seulement si $N$ est la valeur du terme $t$ sous $a$.
 Preuve par induction sur $t$. Si $t = x$, $\theta_{t}(z)$ est $z = x$, vraie si et seulement si $N = a(x)$. Si
 $t = t_{1} + t_{2}$, la formule $\theta_{t}(z)$ est vraie sous $a[z \mapsto N]$ si et seulement s'il existe $N_{1},N_{2}$ tels que $\theta_{t1}(u)$
 soit vraie sous $a[u \mapsto N_{1}]$, $\theta_{t2}(v)$ vraie sous $a[v \mapsto N_{2}]$ et $N = N_{1} + N_{2}$ ; par hypothèse d'induction,
@@ -941,7 +965,9 @@ $+ z$ (variable fraîche)
 Chaque nœud interne reçoit une variable fraîche
 et produit un atome variable $=$ variable $+$ va-
 $u + x_{3} v$ riable ; chaque feuille produit un atome variable
-$x_{1} x_{2} =\theta(z$ v$)$ a $=$ ria $\exists$ b $u$ le$.$. $\exists v$ Ic$.\bigl($ i $\theta:_{x_{1}+x_{2}}(u) \wedge (v = x_{3}) \wedge z = u + v\bigr)$.
+$=$ variable. Ici :
+$\theta(z) = \exists u.\exists v.\bigl(\theta_{x_{1}+x_{2}}(u) \wedge (v = x_{3}) \wedge z = u + v\bigr)$.
+$x_{1} x_{2}$
 
 **Figure 10** – Aplatissement du terme $(x_{1}+x_{2})+x_{3}$ : on parcourt son arbre syntaxique et on nomme
 chaque nœud interne par une variable fraîche quantifiée existentiellement. Le nombre de variables
@@ -956,17 +982,17 @@ puisque les deux membres expriment « il existe un entier qui est à la fois la 
 $t_{2}$ ». Or la formule de droite ne contient que $\exists$, $\wedge$ et des égalités atomiques de la forme (variable $=$
 variable) ou (variable $=$ variable $+$ variable) : elle satisfait le point (iii).
 Étape 3 : conclusion. On applique l'étape 1 à $\varphi$, puis l'étape 2 à chacune de ses égalités atomiques
-n—(l''iéncttaerpoqeduui2intnea'iucnhctuarnnodgaeutioptmanseilan $\vee$ o,vuanvleieua $\rightarrow$ ur)d,.enQivué $\forall$ irt,ittedéoà—nrcelnanoefmodrmméteurrulelietosbpvtaaesrniulaeeblteerssatvliauéinelsedpfeoarrlm'édutealsepevléag1rai;alebeltaeusl'éfsrteaanîpcshede1es
-
+(l'étape 2 n'introduit ni $\vee$, ni $\rightarrow$, ni $\forall$, donc ne détruit pas le travail de l'étape 1; et l'étape 1
+n'introduit aucun atome nouveau). Quitte à renommer les variables liées par des variables fraîches
+— ce qui ne change pas la valeur de vérité — la formule obtenue est une formule légale au sens de
 l'énoncé, elle a les mêmes variables libres que $\varphi$ et lui est équivalente : elle est sous forme simple.
 $\square$
 
 **Commentaire du correcteur.** C'est la question la plus technique de la partie 4, et je la crois
 nettement discriminante. Ce que je vois comme le point de rupture : beaucoup de copies traiteront
 (i) et (ii) — trois équivalences bien connues — et s'arrêteront là, en oubliant (iii), qui est pourtant
-l'essentiel du travail et la clé de la partie 5 (c'est parce que les atomes sont aplatis que trois automlaadtéefisndietiobnasdees $\left[$ u $\cdot$ ffi $\right]$ s)eentt)p.aAsuptarresupno«inct'sesdtecvlaigssiliaqnucee»:;judsirteifiqeurelelsaérqéuécivriatluerneceesstséumneanintidquucetmioenntst(rpuacr-
-$a$
-turelle, donc qu'elle termine; et prendre des variables fraîches, sans quoi on fabrique des captures
+l'essentiel du travail et la clé de la partie 5 (c'est parce que les atomes sont aplatis que trois automates de base suffisent). Autres points de vigilance : justifier les équivalences sémantiquement (par
+la définition de $\left[\cdot\right]_{a}$) et pas par un « c'est classique »; dire que la réécriture est une induction structurelle, donc qu'elle termine; et prendre des variables fraîches, sans quoi on fabrique des captures
 
 de variables et des formules illégales. Erreur probable enfin : croire qu'il faut aussi éliminer $\neg$ devant
 les atomes (mise en forme prénexe ou normale) — ce n'est pas demandé, la forme simple autorise $\neg$
@@ -975,7 +1001,8 @@ n'importe où.
 **Question 21**
 
 **Stratégie.** Le séquent est propositionnel : $\varphi(x)$ et $\psi(y)$ jouent le rôle de deux propositions atomiques $A$ et $B$, et aucune règle de quantificateur n'est nécessaire (il n'y en a d'ailleurs pas dans
-lb'arannncehxee) $A$. Oesnt daébpsuilredleespudiesuqxueim $\neg$ p $A$ liceasttioennshpyaprot $\rightarrow$ h $è_{i}$ s,ep.uis on raisonne par cas sur $A \vee B$ avec $\vee_{e}$ ; la
+l'annexe). On dépile les deux implications par $\rightarrow_{i}$, puis on raisonne par cas sur $A \vee B$ avec $\vee_{e}$ ; la
+branche $A$ est absurde puisque $\neg A$ est en hypothèse.
 
 **Rédaction.** Notons $A = \varphi(x)$, $B = \psi(y)$ et $\Gamma = A \vee B, \neg A$ (les contextes sont des ensembles de
 formules). Construisons d'abord la dérivation $\mathcal{D}$ de $\Gamma,A \dashv B$ :
@@ -987,14 +1014,16 @@ $\mathcal{D} = \frac{e}{\Gamma,A \dashv B} \perp_{e}$
 (les deux axiomes sont licites car $\neg A \in \Gamma$ et $A$ figure dans le contexte). On assemble ensuite :
 
 $ax \mathcal{D} ax$
-$\frac{i}{\dashv (A \vee B) \rightarrow (\neg A \rightarrow B)}\frac{e}{A \vee B \dashv \neg A \rightarrow B}^{\frac{\Gamma \dashv A \vee B \Gamma,B \dashv B}{\Gamma \dashv B}}\vee \rightarrow \rightarrow_{i}$
+$\frac{\Gamma \dashv A \vee B \Gamma,B \dashv B}{\Gamma \dashv B} \vee$
+$\frac{e}{A \vee B \dashv \neg A \rightarrow B} \rightarrow$
+$\frac{i}{\dashv (A \vee B) \rightarrow (\neg A \rightarrow B)} \rightarrow i$
 
 Le séquent $\dashv (\varphi(x) \vee \psi(y)) \rightarrow (\neg\varphi(x) \rightarrow \psi(y))$ est donc prouvable. $\square$
 
 **Commentaire du correcteur.** Le programme d'option informatique de MP (section 2.3, Déduction naturelle pour la logique propositionnelle) précise que « toute technicité dans les preuves dans
 ce système est à proscrire » : la preuve attendue est courte, et c'est la lisibilité de l'arbre qui compte.
-P $A$ o $\vee$ int $B$ s dpeuivsig $\neg$ il $A$ ancdea.n(si)leLecsondteeuxxte $\rightarrow$. $(_{i}$ iid)oiLvaenrtèêgtlere $\vee$ appelxiqigueéstràoilsa prarcéminiess:eos,ndpoanrtt ddueubxasa,voenc dlaécmhaêrmgee
-$e$
+Points de vigilance. (i) Les deux $\rightarrow_{i}$ doivent être appliqués à la racine : on part du bas, on décharge
+$A \vee B$ puis $\neg A$ dans le contexte. (ii) La règle $\vee_{e}$ exige trois prémisses, dont deux avec la même
 conclusion $C$ : oublier la troisième est l'erreur la plus fréquente sur cette règle. (iii) La branche $A$
 ne se conclut pas par $ax$ (on veut $B$, pas $A$) : il faut passer par $\perp$ via $\neg_{e}$, puis $\perp_{e}$. (iv) On n'a pas
 besoin du tiers exclu ni de RAA ici : les invoquer n'est pas faux, mais allonge inutilement. Enfin, les
@@ -1003,9 +1032,9 @@ elle sort du jeu de règles fourni.
 
 **Question 22**
 
-**S** ddeo **t** un **ra** xc **t** é $c$ **é** g $u$ **g** a $t$ **i** l **e** ipt**.** éosuLrdaasnctirsnadlneesrictoilvnaittecéxotsne'jéoc(nrlaicttri $($ oè $x$ ngl, $=$ ep $sy$ u $u$ i $\wedge bs_{=}ysu$ e $=b$ xig $z$ e$)$ av $\rightarrow$ uence $x$ l'h $=$ hyypp $z$ o.ottPhhèoèsuseer dl $x$ ae $=$ plaro $y$ fuovrameprep, lii $x$ lqfu $=$ aéuet $t$)àd:ilsaopnofsouerrmtidluieslees
-
-$=$
+**Stratégie.** La transitivité s'écrit $(x = y \wedge y = z) \rightarrow x = z$. Pour la prouver, il faut disposer des
+deux égalités dans le contexte (la règle $sub_{=}$ exige une hypothèse de la forme $x = t$) : on utilise
+donc $cut$ pour scinder la conjonction, puis $sub_{=}$ avec l'hypothèse $x = y$ appliquée à la formule
 $\varphi = (x = z)$, dont la substituée est $\varphi[y/x] = (y = z)$, elle-même axiome.
 
 **Rédaction.** La formule demandée est
@@ -1020,9 +1049,9 @@ une preuve de $\Gamma_{0} \dashv x = z$. D'où l'arbre :
 
 $ax$
 $\frac{x = y, y = z \dashv y = z}{x = y, y = z \dashv x = z} sub$
-$\frac{=}{x = y \wedge y = z \dashv x = z} cut \rightarrow$
+$\frac{=}{x = y \wedge y = z \dashv x = z} cut$
 
-$i$
+$\rightarrow_{i}$
 $\dashv (x = y \wedge y = z) \rightarrow x = z$
 
 La règle $cut$ de l'annexe est exactement $\frac{\Gamma,A,B \dashv C}{\Gamma,A \wedge B \dashv C}$, appliquée ici avec $\Gamma = \emptyset$, $A = (x = y)$,
@@ -1057,8 +1086,7 @@ lettre nulle est marqué, et l'on recommence jusqu'à stabilisation.
 
 **Rédaction.** On note $0$ la lettre de $\Sigma_{n}$ dont toutes les composantes sont nulles. Une « suite de
 transitions » pouvant être vide, tout état final doit rester final : l'ensemble cherché est $F^{\prime} = \{q \in$
-$Q : \exists p \geq 0, \delta(q,0^{p}) \cap F /= \emptyset\}$.
-$\widehat$
+$Q : \exists p \geq 0, \widehat{\delta}(q,0^{p}) \cap F /= \emptyset\}$.
 
 `let sans_zero a =`
 `let zero = Array.make a.n 0 in`
@@ -1084,14 +1112,15 @@ majoré par $k$, donc il y a au plus $k + 1$ tours.
 Correction. Notons $M$ l'ensemble des états marqués en sortie. (i) $M \subseteq F^{\prime}$ : par récurrence sur
 l'ordre des marquages, un état est marqué soit parce qu'il est final ( $p = 0$), soit parce qu'il a un
 successeur par $0$ déjà marqué, donc dans $F^{\prime}$ par hypothèse de récurrence, d'où $q \in F^{\prime}$. (ii) $F^{\prime} \subseteq M$ :
-prdéaècsrulrr'réiencnuitcrieraelin $r$ scaeetsitosunmr. aSleriqp $p$ uléu $\geq$ sen $1$ p,estiolitretx $p$ ieis,ttedelo $r$ qnuc $\in$ e $r\widehat{\delta}\delta\left($ l $q$' $q$ é$,,$ t $00$ a$)^{p}$ it$)$ tedrleénqjàcuoeàn $\delta\widehat{l}$ tr $($ ae $r,$ fi $F0n^{p}.^{-}$ d $S^{1}$'i$)$ u $p$ nre $=$ ncecro $0$ tn,ati $q$ rneets $F$ otu;firpn;aalrlehdtyoopnuocrtmhsuèasirveqaudnéet
-
+par récurrence sur le plus petit $p$ tel que $\widehat{\delta}\left(q,0^{p})$ rencontre $F$. Si $p = 0$, $q$ est final donc marqué
+dès l'initialisation. Si $p \geq 1$, il existe $r \in \delta q,0)$ tel que $\widehat{\delta}(r,0^{p-1})$ rencontre $F$ ; par hypothèse de
+récurrence $r$ est marqué en sortie, donc $r$ l'était déjà à la fin d'un certain tour; le tour suivant
 examine $q$ et le marque (sinon la boucle se serait arrêtée avec `change` faux alors que le test sur $q$
 aurait réussi). Donc $M = F^{\prime}$. $\square$
 
 Complexité. $O(k)$ tours de boucle `while`, chacun coûtant $O(k)$ appels à `delta` et le parcours des
-lliestgersaprehnevionyvéeerss,esodites $O$ t $($ r $ka^{2}$ n$)$ siptiaorntsonuurldleasn(scloenpstirreuictausn:eafuoitsoteanl $OO\left(kk_{2}^{3}\right)$). Uranmpèanrecroauitrsleencopûrtoàfon $O$ d $($ e $ku_{2}$ r$)$;sular
-
+listes renvoyées, soit $O(k^{2})$ par tour dans le pire cas : au total $O\left(k^{3}\right)$. Un parcours en profondeur sur
+le graphe inverse des transitions nulles (construit une fois en $O k^{2}$ ) ramènerait le coût à $O(k^{2})$; la
 version par saturation a le mérite de tenir en dix lignes sans structure auxiliaire.
 
 $0 0 0$
@@ -1119,27 +1148,31 @@ Enfin, la terminaison mérite une ligne : c'est une boucle `while`, la seule du 
 et on laisse la ligne $2$ libre, à longueur constante. Il suffit donc de compter : un mot de longueur $\ell$
 engendre $2^{\ell}$ mots.
 
-**Rédaction.** $L$ contient trois mots : $\epsilon$ (longueur $0$), $\Bigl(^{0}1_{1}\Bigr)$ (longueur $1$) et $\Bigl(^{0}0_{0}\Bigr)\Bigl(^{1}1_{1}\Bigr)$ (longueur $2$).
-
+$\Bigl(0_{1}\Bigr) \Bigl(0_{0}\Bigr)\Bigl(1_{1}\Bigr)$
+**Rédaction.** $L$ contient trois mots : $\epsilon$ (longueur $0$), $1$ (longueur $1$) et $0 1$ (longueur $2$).
 En faisant varier librement la ligne $2$ :
 
-$\exists_{2} \left\{ \left(0\right) \left(0\right) \left( 0 \right)\left( 1 \right) 2\right\}$
-$L = \left\{ \epsilon, \left(01\right), \left(11\right), \left(b0_{0}\right)\left(b1_{1}\right)$ pour $(b_{0},b_{1}) \in \{0,1\} \right\}$
+$\left\{ \left(0\right) \left(0\right) \left( 0 \right)\left( 1 \right) \right\}$
+$L^{\exists2} = \epsilon, \left(0\right), \left(1\right), \left(b_{0}\right)\left(b_{1}\right)$ pour $(b_{0},b_{1}) \in \{0,1\}^{2}$
+$\left\{ 1 1 0 1 \right\}$
 
 soit $1 + 2 + 4 = 7$ mots au total. $\square$
 
 **Commentaire du correcteur.** Question de vérification de la compréhension, à ne pas manquer.
 Pièges : oublier $\epsilon$ (qui donne $\epsilon$ et lui seul); oublier que la longueur est conservée, et écrire des mots
 de longueur variable; ne donner qu'un représentant par mot de $L$ au lieu des $2^{\ell}$ variantes. Point
-dpeuivsqiguieladnecuexdme oletcstudroent: ulanecopnrdoijteicotnio«n $\forall$ co $k$ ïn$/=$ ci $i$ d$,$ e $\pi o_{k}$ n $($ t $m$ m$)$ ê $=$ me $\pi_{k}$ lo $(w$ ng$)$ u»euirm(pdoèsseqiumep $n$ lic $\geq$ ite $2$ m).ent $\vert m\vert = \vert w\vert$,
+de vigilance de lecture : la condition « $\forall k /= i, \pi_{k}(m) = \pi_{k}(w)$ » impose implicitement $\vert m\vert = \vert w\vert$,
+puisque deux mots dont une projection coïncide ont même longueur (dès que $n \geq 2$).
 
 **Question 25**
 
 **Stratégie.** Passer de $L$ à $L^{\exists i}$, c'est « oublier » la ligne $i$ : une transition doit devenir franchissable
 dès qu'une valeur du bit $i$ la rendait franchissable. On garde donc les mêmes états, les mêmes états
-qfiuniaucrxé,eedtul'onnonr-edmétpelramcein $\delta$ is $($ m $q,$ e $a$.$)$ par $\delta(q,a[i \leftarrow 0]) \cup \delta(q,a[i \leftarrow 1])$. C'est typiquement une opération
+finaux, et l'on remplace $\delta(q,a)$ par $\delta(q,a[i \leftarrow 0]) \cup \delta(q,a[i \leftarrow 1])$. C'est typiquement une opération
+qui crée du non-déterminisme.
 
-r **R** ep **éd** ré **a** s **c** en **ti** t **o** a **n** nt**.** unRealpeptterloe.ns la convention : la ligne $i \in \left[1,n\right]$ correspond à l'indice $i - 1$ du tableau
+**Rédaction.** Rappelons la convention : la ligne $i \in \left[1,n\right]$ correspond à l'indice $i - 1$ du tableau
+représentant une lettre.
 
 `let automate_existe a i =`
 `let delta q lettre =`
@@ -1151,13 +1184,17 @@ List.sort_uniq compare (a.delta q l0 @ a.delta q l1)
 in
 { a with delta = delta }
 ```
-pobarteCrnéoucreurerecrnetinofconer.çsaNunrott $\ell$ loa $=$ nsli $\vert$ g $m\mathcal{A}n^{\prime}$ e $\vert$ lq $i$'auàue,t $b$ o.pmPouaartretcorouenntsvt $q$ ro,uycétieotn, ,p $\delta o^{\prime}$ u $(q$ r$,$ u $a$ n$)$ e $=$ le $\delta$ t $($ t $q$ r$,$ e $a[ai\leftarrow$ et $0b])\in\cup\{\delta0(,q1,\}a$, $[ia\leftarrow[i1\leftarrow])$. $b$ M$]$ loanltertotnres
+Correction. Notons $\mathcal{A}^{\prime}$ l'automate renvoyé et, pour une lettre $a$ et $b \in \{0,1\}$, $a[i \leftarrow b]$ la lettre
+obtenue en forçant la ligne $i$ à $b$. Par construction, $\delta^{\prime}(q,a) = \delta(q,a[i\leftarrow0]) \cup \delta(q,a[i\leftarrow1])$. Montrons
+par récurrence sur $\ell = \vert m\vert$ que, pour tout $q$,
 
-$\delta\widehat^{\prime}(q,m) = \bigcup_{w}\delta\widehat(q,w),$
+$\widehat{\delta}^{\prime}(q,m) = \bigcup_{w}\widehat{\delta}(q,w),$
 
 l'union portant sur les mots $w$ de longueur $\ell$ tels que $\pi_{k}(w) = \pi_{k}(m)$ pour tout $k /= i$. C'est clair pour
 $\ell = 0$ (les deux membres valent $\{q\}$). Hérédité : si $m^{\prime} = ma$, tout mot $w^{\prime}$ admissible pour $m^{\prime}$ s'écrit
-eédnteatdfasisçfitornniabuuunxainqstounle'tu $w$ ni $n^{\prime}$ ioc $=$ hna, $w$ nog $b$ néaso,vbetcie $w$ nta $\delta\widehat d^{\prime}($ m $q,$ is $m$ si $a$ b$)$ le $=$ p $\bigcup_{w,b}$ our $m\delta\widehat(q$ e$,$ t $wbb\in)$, $\{$ c $a$ e $[$ q $i$ u $\leftarrow$ i e $0$ s$],$ t $a$ l $[$ e $i\leftarrow$ rés $1$ u$]$ l $\}$ t,atetvoréucluip.rCoqoumemmeenlets;
+de façon unique $w^{\prime} = wb$ avec $w$ admissible pour $m$ et $b \in \{a[i\leftarrow0],a[i\leftarrow1]\}$, et réciproquement;
+en distribuant l'union, on obtient $\widehat{\delta}^{\prime}(q,ma) = \bigcup_{w,b} \widehat{\delta}(q,wb)$, ce qui est le résultat voulu. Comme les
+états finaux sont inchangés,
 
 $m \in \mathcal{L}(\mathcal{A}^{\prime}) \Leftarrow\Rightarrow \exists w, \vert w\vert = \vert m\vert, \forall k /= i, \pi_{k}(w) = \pi_{k}(m), w \in \mathcal{L}(\mathcal{A}) \Leftarrow\Rightarrow m \in \mathcal{L}(\mathcal{A})^{\exists i}. \square$
 
@@ -1261,32 +1298,33 @@ $\{0\} ---\rightarrow \{0\}, \{0\} ---\rightarrow \{1\}, \{1\} ----\rightarrow \
 tout $a=b a/=b$
 $\emptyset ----\rightarrow \emptyset, \{0,1\} ---\rightarrow \{0,1\}, \{0,1\} ---\rightarrow \{1\}.$
 
-ALepsrèéstaétcshafinngaeuxdedsuétdaéttserfimnainuixsé, ls'aounttolmesatpear $\mathcal{B}$ tieosbtreennucoantproaunrt é $\{$ t $0$ a $\}$ t,s sfionitau $\{$ x $0\}\emptyset$ eett $\left\{01,\}1\}$ (ét(aéttast $1$ s e $0$ te $2$ t). $3$)Il.
-
+Les états finaux du déterminisé sont les parties rencontrant $\{0\}$, soit $\{0\}$ et $\left\{0,1\}$ (états $0$ et $3$).
+Après échange des états finaux, l'automate $\mathcal{B}$ obtenu a pour états finaux $\emptyset$ et $1\}$ (états $1$ et $2$). Il
 reconnaît bien $\{m : v_{1}(m) /= v_{2}(m)\}$ : par exemple $\epsilon$ est rejeté (l'état initial $\{0\}$ n'est pas final) et
 $\bigl(_{1}^{0}\bigr)$ est accepté (on arrive en $\{1\}$).
 
-**É** $\bigl(t_{a}$ **a** $\bigr)$ **pe 2 :** `aut` $\bigl(o_{0}\bigr)$ `mate_exis` $\bigl(t_{1}\bigr)$ `e` $\mathcal{B} 1$**.** On oublie la ligne 1 : pour chaque état $q$ et chaque lettre $\bigl(_{b}^{a}\bigr)$,
-$\delta_{\mathcal{C}}(q, b ) = \delta_{\mathcal{B}}(q, b ) \cup \delta_{\mathcal{B}}(q, b )$. On obtient, quelle que soit la valeur de $b$ :
+**Étape 2 :** `automate_existe` $\mathcal{B} 1$**.** On oublie la ligne 1 : pour chaque état $q$ et chaque lettre $\bigl(_{b}^{a}\bigr)$,
+$\delta_{\mathcal{C}}(q,\bigl(_{b}^{a}\bigr)) = \delta_{\mathcal{B}}(q,\bigl(_{b}^{0}\bigr)) \cup \delta_{\mathcal{B}}(q,\bigl(_{b}^{1}\bigr))$. On obtient, quelle que soit la valeur de $b$ :
 
 état de $\mathcal{C}$ successeurs (pour toute lettre) final?
 
 $0 = \{0\} \{0\} \cup \{1\}$, soit les états $0$ et $2$ non
 $1 = \emptyset$ état $1$ oui
-$23 == \left\{10\},1\}$ ééttaatts $22$ et $3$ nouoni
+$2 = \left\{1\}$ état $2$ oui
+$3 = 0,1\}$ états $2$ et $3$ non
 
 $\mathcal{C}$ est non déterministe (deux successeurs depuis l'état $0$). Il reconnaît $\Sigma_{2}^{\ast} \backslash \{\epsilon\}$ : dès qu'une lettre
 est lue, on peut choisir la ligne 1 de sorte que les deux lignes diffèrent.
 
-édteavti **É** sen **t** d **a** te **p** dl' **e** oanu **3** cto**:** fimn `s` aa `a` tl `n`.e `s` L `_` $\mathcal{D}$' `z` é `e` ota `r` bt `o` te $3\mathcal{C}$ nu**.** mLsèoannelteàtfitnlr'aeéutnaxut,lld $2$ eo:eniscltd $\mathcal{L}\bigl($ e $(^{0 0}$ v $\mathcal{D}\bigr)$ i.e$)$ Ln $=$ t'éfit $\Sigma$ a $n_{\ast}$ ta. $0$ lC. mL'eeèsstneébtipaeantsrle $1\bigl(^{0 0}$ le $\bigr)$ atnà $2$ gla'lgé'étetaadtiee $2$ n $\exists$,t $x$ qdu$.$ éi $\neg$ jeà $($ s $x$.t **T** fi $=$ **o** n **u** a $x$ **s** l :l$)$ eisl:
-
-$2 1 1 2$
+**Étape 3 :** `sans_zero` $\mathcal{C}$**.** La lettre nulle est $\bigl(_{0}^{0}\bigr)$. L'état $0$ mène par $\bigl(_{0}^{0}\bigr)$ à l'état $2$, qui est final : il
+devient donc final. L'état $3$ mène à l'état $2$ : il devient final. Les états $1$ et $2$ l'étaient déjà. **Tous** les
+états de l'automate $\mathcal{D}$ obtenu sont finaux, donc $\mathcal{L}(\mathcal{D}) = \Sigma_{2}^{\ast}$. C'est bien le langage de $\exists x_{1}.\neg(x_{1} = x_{2})$ :
 quelle que soit la valeur de $x_{2}$, il existe un entier $x_{1}$ qui en diffère — et le mot vide est désormais
 accepté, ce qu'il ne pouvait pas être à l'étape 2 faute de bits pour écrire le témoin.
 
 **Étape 4 :** $\neg\exists x_{1}.\neg(x_{1} = x_{2})$**, soit** `complementaire` $\mathcal{D}$**.** On déterminise $\mathcal{D}$ : ses états sont les
-pPaarrttiaenstddee $\left\{00,\}1$,$,$ t $2$ o$,$ u $3$ t $\}$ e,lnetutmreérmoèténeesà $0\{\mapsto0,2\{\}0$ ( $\}$ co(ld'éet $2a_{0}$ t $+$ in $2i_{2}$ tia $=$ l) $5$,) $1$, p $\mapsto$ uis $\emptyset$, $\{$ e $0$ t$,2x\}\mapsto$ mèlnaepàa $\{$ rt $0$ i$,$ e $2$ d $\}$ e $\cup\{$ co $2$ d $\}$ e $=x\{$ s $0$ i$,$ n $2$ o $\}$ n.:
-
+parties de $\left\{0,1,2,3\}$, numérotées $0 \mapsto \{0\}$ (l'état initial), $1 \mapsto \emptyset$, et $x \mapsto$ la partie de code $x$ sinon.
+Partant de $0\}$, toute lettre mène à $\{0,2\}$ (code $2^{0}+2^{2} = 5$), puis $\{0,2\}$ mène à $\{0,2\}\cup\{2\} = \{0,2\}$ :
 seuls deux états sont accessibles, $\{0\}$ et $\{0,2\}$. Tous deux rencontrent l'ensemble des états finaux de
 $\mathcal{D}$ (qui est $\{0,1,2,3\}$ tout entier), donc tous deux sont finaux dans le déterminisé, donc **aucun** ne
 l'est après échange. L'automate final reconnaît
@@ -1352,8 +1390,8 @@ avertissement de non-exhaustivité, ce qui, sur une copie, se voit. Deux pièges
 l'ordre des arguments de `automate_somme` (déjà signalé), et l'oubli de `sans_zero` dans le cas
 `Existe` — la fonction compile parfaitement et reste fausse. Point de vigilance : la composition
 `sans_zero (automate_existe ...)` et non l'inverse. Appliquer `sans_zero` avant la projection donnerait $\{m : \exists w, w$ égal à $m$ hors ligne $i, \exists p, w0^{p} \in L_{\psi}\}$ : le prolongement par des zéros porterait
-abliotsrs—surc'teosut-tàe-sdlieres leixgnacetse,mligennet $i$ lecodméfapuritseq,usei b `s` i `a` e `n` n `s` q `_` u `ze` e `r` le `o` téétmaiotincernessétecroarirtigcaern.toDnannésaluexb $\vert$ o $m$ n $\vert$ oprrderme,ielerss
-
+alors sur toutes les lignes, ligne $i$ comprise, si bien que le témoin resterait cantonné aux $\vert m\vert$ premiers
+bits — c'est-à-dire exactement le défaut que `sans_zero` était censé corriger. Dans le bon ordre, les
 $p$ positions supplémentaires sont libres sur la ligne $i$ et peuvent accueillir un témoin arbitrairement
 grand.
 
@@ -1363,9 +1401,8 @@ grand.
 pas seulement « l'automate reconnaît $L_{\varphi}$ », c'est aussi le lemme de stabilité par ajout de zéros, sans
 lequel le cas $\exists$ ne passe pas.
 
-**Rédaction.** Rappelons la définition : pour une formule $\varphi$ sous forme simple dont toutes les valraiavbalelesuorn $v$ t u $(m$ n $)$ in. dice $\leq n$, $L_{\varphi} = \{m \in \Sigma_{n}^{\ast} : \left[\varphi\right]_{am}$ est vrai $\}$, où $a_{m}$ affecte à chaque variable libre $x_{j}$
-
-$j$
+**Rédaction.** Rappelons la définition : pour une formule $\varphi$ sous forme simple dont toutes les variables ont un indice $\leq n$, $L_{\varphi} = \{m \in \Sigma_{n}^{\ast} : \left[\varphi\right]_{am}$ est vrai $\}$, où $a_{m}$ affecte à chaque variable libre $x_{j}$
+la valeur $v_{j}(m)$.
 Lemme 1 (stabilité par zéros). Pour tout mot $m$, tout $p \geq 0$ et tout $j$, on a $v_{j}(m0^{p}) = v_{j}(m)$,
 car les bits ajoutés sont nuls. Donc $a_{m0}p = a_{m}$ et, pour toute formule $\varphi$ : $m \in L_{\varphi} \Leftarrow\Rightarrow m0^{p} \in L_{\varphi}$.
 
@@ -1373,8 +1410,8 @@ Lemme 2 (sémantique du quantificateur). Pour $\varphi = \exists x_{i}.\psi$ :
 
 $L_{\varphi} = \bigl\{m \in \Sigma_{n}^{\ast} : \exists p \geq 0, m0^{p} \in (L_{\psi})^{\exists i}\bigr\}.$
 
-qPureeu $N$ ve. $<$ ( $\subseteq2_{\vert})_{m}S_{\vert+}o_{p}$ ite $m$ t n $\in$ ot $L$ o $n_{\varphi}$ s: $w$ il leeximstoet $N$ de $\in$ lo $\mathbb{N}$ ngtueeluqru $\vert$ e $m\psi\vert +$ so $p$ itdvornatielasoluigsn $ae_{m}i[xe_{i}$ st $\mapsto$ l'é $N$ cr$]$ i.tuCrheobisiinsasoirnesd $p$ e t $N$ el
-
+Preuve. ( $\subseteq$) Soit $m \in L_{\varphi}$ : il existe $N \in \mathbb{N}$ tel que $\psi$ soit vraie sous $a_{m}[x_{i} \mapsto N]$. Choisissons $p$ tel
+que $N < 2^{\vert m\vert+p}$ et notons $w$ le mot de longueur $\vert m\vert + p$ dont la ligne $i$ est l'écriture binaire de $N$
 et dont les autres lignes sont celles de $m0^{p}$. Alors $v_{i}(w) = N$ et $v_{j}(w) = v_{j}(m0^{p}) = v_{j}(m)$ pour
 $j /= i$ (lemme 1), donc $a_{w} = a_{m}[x_{i} \mapsto N]$ sur les variables libres de $\psi$ et $w \in L_{\psi}$ ; comme $w$ et $m0^{p}$
 ont même longueur et coïncident hors de la ligne $i$, on a $m0^{p} \in (L_{\psi})^{\exists i}$. ( $\supseteq$) Réciproquement, si
@@ -1383,24 +1420,24 @@ a $a_{w} = a_{m}[x_{i} \mapsto N]$, donc $\psi$ est vraie sous cette assignation
 
 Lemme 3 ( **sans\_zero**). Pour tout automate $\mathcal{A}$ sur $\Sigma_{n}$, $\mathcal{L}($ `sans_zero` $\mathcal{A}) = \{m : \exists p \geq 0, m0^{p} \in$
 $\mathcal{L}(\mathcal{A})\}$. Preuve. Par la question 23, les états finaux de `sans_zero` $\mathcal{A}$ sont exactement les états $q$ tels
-que $\delta(q,0^{p})$ rencontre $F$ pour un certain $p$. Or $m$ est accepté par `sans_zero` $\mathcal{A}$ si et seulement s'il
-exis $\widehat{te} q \in \delta(q_{0},m)$ de ce type, c'est-à-dire si et seulement s'il existe $p$ tel que $\delta(q_{0},m0^{p})$ rencontre
-$p p p \widehat$
-$F$ (car $\delta\widehat(q_{0}\widehat{,}m0 ) = \bigcup_{q\in\delta(q0,m)}_{\widehat} \delta\widehat(q,0 )$), soit $m0 \in \mathcal{L}(\mathcal{A})$. $\square$
+que $\widehat{\delta}(q,0^{p})$ rencontre $F$ pour un certain $p$. Or $m$ est accepté par `sans_zero` $\mathcal{A}$ si et seulement s'il
+existe $q \in \widehat{\delta}(q_{0},m)$ de ce type, c'est-à-dire si et seulement s'il existe $p$ tel que $\widehat{\delta}(q_{0},m0^{p})$ rencontre
+$F$ (car $\widehat{\delta}(q_{0},m0^{p}) = \widehat{\bigcup_{q\in\delta(q0,m)}} \widehat{\delta}(q,0^{p})$), soit $m0^{p} \in \mathcal{L}(\mathcal{A})$. $\square$
 
 Théorème. Pour toute formule $\varphi$ sous forme simple dont les variables ont un indice $\leq n$,
 `automate_formule phi n` termine et renvoie un automate reconnaissant $L_{\varphi}$.
 Preuve par induction structurelle sur $\varphi$.
-— $\varphi\{m$ es$:$ t $vx(_{i}m=) =x_{j}v$: $($ p $m$ ar$)\}$ h,yepto $\left[$ t $\varphi$ h $\right]$ èse essutrv `a` ra `u` i `t` s `o` i `m` e `a` t `t` s `e` e `_` u `e` l `g` em `al` e `i` n `t` t `e` s,i l $a$'au $($ t $x$ om$) =$ ate $a$ re $($ n $x$ vo$)$ y, éc'ersetc-oàn-dniarîet $vL(_{=}m_{i,j}) ==$
-$i j am m i m j i$
+— $\varphi$ est $x_{i} = x_{j}$ : par hypothèse sur `automate_egalite`, l'automate renvoyé reconnaît $L_{=i,j} =$
+$\{m : v_{i}(m) = v_{j}(m)\}$, et $\left[\varphi\right]_{am}$ est vrai si et seulement si $a_{m}(x_{i}) = a_{m}(x_{j})$, c'est-à-dire $v_{i}(m) =$
 $v_{j}(m)$. Donc $\mathcal{L} = L_{\varphi}$. Même argument pour $x_{i} = x_{j} + x_{k}$ avec `automate_somme n j k i` et
 $L_{j,k,i} = \{m : v_{j}(m) + v_{k}(m) = v_{i}(m)\}$.
 — $\varphi = \neg\psi$ : par hypothèse d'induction, l'automate de $\psi$ reconnaît $L_{\psi}$ ; la question 13 donne alors
 un automate reconnaissant $\Sigma_{n}^{\ast} \backslash L_{\psi}$. Or $\varphi$ et $\psi$ ont les mêmes variables libres, donc la même
-— a $\varphi$ vassr $=$ iiganb $\psi$ al $e_{1}$ tsi $\wedge$ olnib $\psi ar_{2}e^{m}$ s:,, leeatt $\left[$ v $a\neg$ al $\psi$ eau $\right]^{a}$ ff $r^{m}$ edceteestvàévr $x$ riatéilsadi'veuatnleseeuufrole $v$ rmm $($ ue $m$ nle$)$ t qsniuee $\left[\psi$ ldleé $\right]p^{a}q^{m}$ euneedsstoqfiuateulxade:fso $L$ rv $m^{\neg}a^{\psi}$ ulel $=$ uerc $\Sigma$ s $o^{\ast n}$ naffs $\backslash$ ied $L$ cé $t^{\psi}$ ré.éees; àdosnecs
-
-$\left[$ c $\psi$ o $n_{1}$ c $\wedge$ lu $\psi$ t$._{2}\right]_{am}$ est vra $i^{m}$ si et seulem $e^{j}$ nt si les de $u^{j}$ x le sont, soit $L_{\varphi} = L_{\psi1} \cap L_{\psi2}$. La question 14
-
+assignation $a_{m}$, et $\left[\neg\psi\right]_{am}$ est vrai si et seulement si $\left[\psi\right]_{am}$ est faux : $L_{\neg\psi} = \Sigma_{n}^{\ast} \backslash L_{\psi}$.
+— $\varphi = \psi_{1} \wedge \psi_{2}$ : la valeur de vérité d'une formule ne dépend que des valeurs affectées à ses
+variables libres, et $a_{m}$ affecte à $x_{j}$ la valeur $v_{j}(m)$ quelle que soit la formule considérée; donc
+$\left[\psi_{1} \wedge \psi_{2}\right]_{am}$ est vrai si et seulement si les deux le sont, soit $L_{\varphi} = L_{\psi1} \cap L_{\psi2}$. La question 14
+conclut.
 — $\varphi = \exists x_{i}.\psi$ : par hypothèse d'induction et par la question 25, `automate_existe` appliqué à
 l'automate de $\psi$ reconnaît $(L_{\psi})^{\exists i}$. Le lemme 3 montre alors que `sans_zero` de cet automate
 reconnaît $\{m : \exists p, m0^{p} \in (L_{\psi})^{\exists i}\}$, qui vaut $L_{\varphi}$ par le lemme 2.
@@ -1422,11 +1459,12 @@ de la négation.
 du mot, donc vaut $\Sigma_{n}^{\ast}$ (si $\varphi$ est vraie) ou $\emptyset$ (si elle est fausse). Il suffit donc de tester l'appartenance
 d'un seul mot — autant prendre $\epsilon$, dont l'acceptation se lit sur un unique bit : l'état initial, c'est-àdire l'état $0$, est-il final?
 
-**R** $a$ **éd** é **a** ta **c** n **t** t **io** l **n** a**.** fonScotiiton $\varphi$ vcildoeseposouurstofourtme e $m$ s,imlapvlea,le $n$ urledpelvuésrgitréan $\left[\varphi$ d $\right]$ indincee ddéepseensdvparaisabdlees $m$. L;'daossnicgnation
-$m am$
+**Rédaction.** Soit $\varphi$ close sous forme simple, $n$ le plus grand indice de ses variables. L'assignation
+$a_{m}$ étant la fonction vide pour toute $m$, la valeur de vérité $\left[\varphi\right]_{am}$ ne dépend pas de $m$; donc
 
-$L_{\varphi} = \Bigl\{\Sigma_{n}^{\ast}$ si $\varphi$ est vraie$,$
-
+$\Bigl\{ \ast$
+$\Sigma_{n}$ si $\varphi$ est vraie$,$
+$L_{\varphi} =$
 $\emptyset$ sinon.
 
 Dans le premier cas $\epsilon \in L_{\varphi}$, dans le second non : $\varphi$ est vraie si et seulement si l'automate construit
@@ -1439,8 +1477,8 @@ let a = automate_formule phi n in
 a.finaux.(0)
 ```
 Correction. L'automate `a` reconnaît $L_{\varphi}$ (question 29). On a $\epsilon \in \mathcal{L}($ `a`$)$ si et seulement si l'état
-initial est final, puisque $\delta(0,\epsilon) = \{0\}$. Par ce qui précède, cela équivaut à la vérité de $\varphi$. $\square$
-$\widehat$
+initial est final, puisque $\widehat{\delta}(0,\epsilon) = \{0\}$. Par ce qui précède, cela équivaut à la vérité de $\varphi$. $\square$
+
 **Remarque.** On vient de démontrer, en trente questions, que **l'arithmétique de Presburger est**
 **décidable** : toute formule close se ramène (question 20) à une formule sous forme simple, à laquelle
 on associe un automate (questions 26 à 29), dont on lit la valeur de vérité en temps constant. C'est le
@@ -1468,7 +1506,8 @@ atome $x_{i} = x_{j}$, $x_{i} = x_{j} + x_{k}$ `automate_egalite`, `automate_som
 $\neg$ complémentaire, donc déterminisation (Q10, Q12, Q13)
 $\wedge$ intersection, automate produit (Q14)
 $\exists x_{i}$ projection sur la ligne $i$, puis zéros non significatifs (Q23, Q25)
-$\vee$ vé,r $\rightarrow$ ité, d $\forall$'une formule close «élilm'éitnaétsinaiutipalréeaslta-billefin(Qal2?0)» (Q30)
+$\vee$, $\rightarrow$, $\forall$ éliminés au préalable (Q20)
+vérité d'une formule close « l'état initial est-il final? » (Q30)
 
 La question 17 marque la frontière : la multiplication n'entre pas dans ce dictionnaire, et c'est pour
 cela que l'arithmétique de Presburger s'arrête à l'addition.

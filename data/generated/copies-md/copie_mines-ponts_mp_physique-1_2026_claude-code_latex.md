@@ -30,11 +30,12 @@ réelles :
 — **Partie I (Q1–Q5)**, cinq questions courtes. Tout découle de $\varepsilon = E_{i}-E_{f} = hc/\lambda_{0}$ et de la lecture
 de deux nombres sur la figure 1 (ordonnée à l'origine et pente). La Q2 n'est pas une question
 de calcul mais de compatibilité : il faut confronter la forme affine prédite au tracé, y compris le
-eranpsupiotreteonrdQo5n.née à l'origine$/\vert$ pente $\vert = 1/4$. Les valeurs de $E_{0}$ et $R_{\infty}$ obtenues en Q3–Q4 servent
-
+rapport ordonnée à l'origine$/\vert$ pente $\vert = 1/4$. Les valeurs de $E_{0}$ et $R_{\infty}$ obtenues en Q3–Q4 servent
+ensuite en Q5.
 — **Partie II (Q6–Q12)**, cœur mécanique. Q6 à Q9 forment un bloc : l'énergie potentielle effective
-$U$ e(dt $($ i $r$ mQ$)$ 1edn2e.siUloann,Qes8iegrpnroeeur,trleimdteoitueftasecetlneau $0$ Qr 9edt,aenetns $r+U^{c}\left(\infty sr\right)$), $p$ sae $v^{c}($ ap $s$ n$)$ rt,opd $E$ a$'^{c}$ ag $($ ve $s$ a$)$ nsduceerrl.qauQat9resoqnutesrtéiuotnislis:ésiltfealustqulaelcsoenntrQôl1e1r
-
+$U(r)$ de la Q8 porte toute la Q9, et $r_{c}\left(s\right)$, $p_{c}(s)$, $E_{c}(s)$ de la Q9 sont réutilisés tels quels en Q11
+et Q12. Une erreur de facteur dans $U r$ se propage sur quatre questions : il faut la contrôler
+(dimension, signe, limites en $0$ et en $+\infty$) avant d'avancer.
 — **Partie III (Q13–Q25)**, la plus longue, mais découpée en quatre sous-parties courtes et faiblement couplées : III.A pose le formalisme (Q13–Q14), III.B le puits infini (Q15–Q17), III.C
 l'expérience de **Davisson** et **Germer** (Q18–Q22, la seule sous-partie où une figure doit être lue
 quantitativement), III.D le retour sur l'hydrogène (Q23–Q25), qui se traite intégralement avec le
@@ -53,7 +54,9 @@ accélératrice ( $V_{A}$, puis en abscisse de la figure 7). Confondre les deux 
 
 **Question 1**
 
-e **P** m **la** p **S** o **nt** r **cr** t **ka** e **t**–t **éE** o **g** u **iin** t **e** e **s.t** lL' **e** é'n **i** é **n** en,rogeninecépseiemrrdapupoeps.eeOlalenntmreqéluiceeanll'eiésnmpeherog:tieolandutsrepapnhrsooittpoioanngàe $E$ s $d^{i}$ aa $\rightarrow$ nlosnl $E$ ge $u^{f}$ veiéudmreedàt'olunandceéplphéaorirttoélna $c$ r.uenlaiqtuioenqduei
+**Stratégie.** L'énoncé impose le mécanisme : la transition $E_{i} \rightarrow E_{f}$ émet un photon unique qui
+emporte toute l'énergie perdue. On relie l'énergie du photon à sa longueur d'onde par la relation de
+**Planck**– **Einstein**, en se rappelant que le photon se propage dans le vide à la célérité $c$.
 
 **Rédaction.** Le photon émis emporte $\varepsilon = E_{i} - E_{f} > 0$. Pour un photon de fréquence $\nu$, la
 relation de **Planck**– **Einstein** donne $\varepsilon = h\nu$, et la propagation dans le vide impose $\nu = c/\lambda_{0}$. Donc
@@ -68,12 +71,12 @@ sous cette forme que cette relation servira dans toutes les applications numéri
 
 **Question 2**
 
-cour **S** b **t** e **ra** $1$ **t**$/$ **é** $\lambda g_{0}$ **i** $=$ **e.** $f$ « $\bigl(1$ M$/($ o $k$ nt $+$ re $2$ r$)_{2}$ la $\bigr)$,cpoumispvaétribifiileirtésu»r lsaigfingifiuereic1iq:uperléedtirraec,éàapbairetnircedtete(2fo)r,mlae —forpmeentdeenéla-
-
-gative, ordonnée à l'origine positive, et un rapport numérique entre les deux qui ne dépend d'aucune
+**Stratégie.** « Montrer la compatibilité » signifie ici : prédire, à partir de (2), la forme de la
+courbe $1/\lambda_{0} = f\bigl(1/(k + 2)^{2}\bigr)$, puis vérifier sur la figure 1 que le tracé a bien cette forme — pente négative, ordonnée à l'origine positive, et un rapport numérique entre les deux qui ne dépend d'aucune
 constante inconnue.
 **Rédaction.** On applique la Q1 avec $E_{i} = E_{n_{i}} = -E_{0}/n_{i}^{2}$ et $E_{f} = E_{n_{f}} = -E_{0}/n_{f}^{2}$, où $n_{f} = 2$ et
-$n_{i} = k + 2$ : $\Bigl( \Bigr)$
+$n_{i} = k + 2$ :
+$\Bigl( \Bigr)$
 $\frac{1}{\lambda_{0}} = \frac{E_{i} - E_{f}}{hc} = \frac{E_{0}}{hc} \frac{1}{n^{2}} - \frac{1}{n^{2}} = \frac{E_{0}}{4hc} - \frac{E_{0}}{hc} \cdot \frac{1}{(k + 2)^{2}}.$
 
 $f i$
@@ -146,7 +149,10 @@ on la reprend en gardant $n_{f}$ quelconque, ce qui donne directement (3) et ide
 
 **Rédaction.** Pour une transition $n_{i} \rightarrow n_{f}$ avec $n_{i} > n_{f}$, la Q1 et la relation (2) donnent
 
-$\frac{1}{\lambda_{0}} = \frac{E_{n_{i}} - E_{n_{f}}}{hc} = \frac{1}{hc} \Bigl(-\frac{E_{0}}{n^{2}}_{i} + \frac{E_{0}}{n^{2}}_{f}\Bigr) = \frac{E_{0}}{hc} \Bigl(\frac{1}{n^{2}}_{f} - \frac{1}{n^{2}}_{i}\Bigr),$
+$\Bigl( \Bigr) \Bigl( \Bigr)$
+$\frac{1}{\lambda_{0}} = \frac{E_{n_{i}} - E_{n_{f}}}{hc} = \frac{1}{hc} -\frac{E_{0}}{n^{2}} + \frac{E_{0}}{n^{2}} = \frac{E_{0}}{hc} \frac{1}{n^{2}} - \frac{1}{n^{2}} ,$
+
+$i f f i$
 
 qui est exactement la relation (3) de **Rydberg** avec
 
@@ -168,12 +174,15 @@ dimensionnel.
 **Question 5**
 
 **Stratégie.** Dans (3), à $n_{f}$ fixé, $1/\lambda_{0}$ est une fonction croissante de $n_{i}$ : elle est donc minimale
-pspeaonrusréil $n$ nim $v^{i}$ e $=$ irnsae $n$ t$.^{f}$ ioO $+$ nn. $1$ apetplmiqaujeorcéeerpaaisronsanelimmeintet dqueuaxndfo $n$ i $s^{i}$, $\rightarrow$ pou $\infty$ r. $nE_{f}$ n $=$ ca $1$ drpeuri $1$ s$/$ p $\lambda o^{0}$ urre $nv_{f}$ ien $\geq$ t $3$ à, epnuciasdornerco $\lambda n^{0}$ c,leunt
-
+pour $n_{i} = n_{f} + 1$ et majorée par sa limite quand $n_{i} \rightarrow \infty$. Encadrer $1/\lambda_{0}$ revient à encadrer $\lambda_{0}$, en
+sens inverse. On applique ce raisonnement deux fois, pour $n_{f} = 1$ puis pour $n_{f} \geq 3$, puis on conclut
+par élimination.
 **Rédaction.** (a) Cas $n_{f} = 1$. Pour tout $n_{i} \geq 2$, $1/n_{i}^{2} \leq 1/4$, donc
 
-$\frac{1}{\lambda_{0}} = R_{\infty} \bigl(1 - \frac{1}{n^{2}}_{i}\bigr) \geq R_{\infty} \bigl(1 - \frac{1}{4}\bigr) = \frac{3R_{\infty}}{4} > 0,$
+$\bigl( \bigr) \bigl( \bigr)$
+$\frac{1}{\lambda_{0}} = R_{\infty} 1 - \frac{1}{n^{2}} \geq R_{\infty} 1 - \frac{1}{4} = \frac{3R_{\infty}}{4} > 0,$
 
+$i$
 et en inversant cette inégalité entre nombres strictement positifs :
 
 $\lambda_{0} \leq \lambda_{max} = \frac{4}{3R_{\infty}} \simeq \frac{4}{3} \times 92 nm \simeq 1,2 \cdot 10^{2} nm.$
@@ -184,7 +193,10 @@ Toutes ces raies ont donc une longueur d'onde inférieure à $123$ nm : elles ap
 l' **ultraviolet** (lointain). La borne est atteinte, par la raie $n_{i} = 2 \rightarrow n_{f} = 1$.
 (b) Cas $n_{f} > 2$, c'est-à-dire $n_{f} \geq 3$. Pour tout $n_{i} > n_{f}$,
 
-$\frac{1}{\lambda_{0}} = R_{\infty} \Bigl(\frac{1}{n^{2}}_{f} - \frac{1}{n^{2}}_{i}\Bigr) < \frac{R_{\infty}}{n^{2}}_{f} \leq \frac{R_{\infty}}{9},$
+$\Bigl( \Bigr)$
+$\frac{1}{\lambda_{0}} = R_{\infty} \frac{1}{n^{2}} - \frac{1}{n^{2}} < \frac{R_{\infty}}{n^{2}} \leq \frac{R_{\infty}}{9},$
+
+$f i f$
 
 d'où, en inversant,
 $\lambda_{0} \geq \lambda_{min} = \frac{9}{R_{\infty}} \simeq 9 \times 92 nm \simeq 8,3 \cdot 10^{2} nm.$
@@ -192,14 +204,14 @@ $\lambda_{0} \geq \lambda_{min} = \frac{9}{R_{\infty}} \simeq 9 \times 92 nm \si
 $\lambda_{min} \simeq 8,3 \cdot 10^{2} nm (n_{f} \geq 3)$
 
 Toutes ces raies ont donc une longueur d'onde supérieure à $830$ nm : elles appartiennent à
-ld'' **i** o **n** ù **fr** l **a** e **r** m **ou** o **g** t **e** «. eCsetitmteatbioornn»e-ceimnp'leosytéppaasralt'téenionntecé:. c'est la limite de la série $n_{f} = 3$ quand $n_{i} \rightarrow \infty$,
-
+l' **infrarouge**. Cette borne-ci n'est pas atteinte : c'est la limite de la série $n_{f} = 3$ quand $n_{i} \rightarrow \infty$,
+d'où le mot « estimation » employé par l'énoncé.
 (c) Conclusion. Le domaine visible s'étend approximativement de $400$ à $800$ nm. Les séries $n_{f} = 1$
 (au-dessous de $123$ nm) et $n_{f} \geq 3$ (au-dessus de $830$ nm) en sont donc entièrement exclues. Seules
 les raies de la série $n_{f} = 2$, celle de **Balmer**, peuvent être observées dans le visible. Pour celle-ci,
-$\lambda_{0} = \Bigl[R_{\infty} \Bigl(\frac{1}{4} -_{2}\frac{1}{n_{i}^{2}}\Bigr)\Bigr]^{-1}$ décroît de $36/(5R_{\infty}) \simeq 6,6 \cdot 10^{2}$ nm (pour $n_{i} = 3$) vers la limite de série
-
-$4/R_{\infty} \simeq 3,7 \cdot 10$ nm : les raies visibles sont celles de $n_{i} = 3$ à $n_{i} = 7$, c'est-à-dire exactement les
+$\Bigl[ \Bigl( \Bigr)\Bigr]^{-1} 2$
+$\lambda_{0} = R_{\infty} \frac{1}{4} - \frac{1}{n_{i}^{2}}$ décroît de $36/(5R_{\infty}) \simeq 6,6 \cdot 10$ nm (pour $n_{i} = 3$) vers la limite de série
+$4/R_{\infty} \simeq 3,7 \cdot 10^{2}$ nm : les raies visibles sont celles de $n_{i} = 3$ à $n_{i} = 7$, c'est-à-dire exactement les
 cinq raies $H_{\alpha}$ à $H_{\varepsilon}$ du tableau de l'énoncé ( $n_{i} = 8$ donne déjà $\lambda_{0} \simeq 3,9 \cdot 10^{2}$ nm, hors du visible). $\square$
 
 $E$
@@ -221,8 +233,9 @@ niveaux s'accumulent sous $E = 0$. Seule la série aboutissant à $n_{f} = 2$ to
 est dans l'UV, $n_{f} \geq 3$ dans l'IR.
 
 **Commentaire du correcteur.** Trois exigences dans cette question. D'abord le sens des inégalités : passer de $1/\lambda_{0} \geq \alpha$ à $\lambda_{0} \leq 1/\alpha$ n'est licite que parce que les deux membres sont strictement
-nspeoornsaiitatitfstdee—inltaleec(hd $\lambda$ a $i_{m}$ rn $e_{i}c_{n}$.e,E.linEmsnuitfiietned,leadsiscétoriinnec)gluu:els'riéonlnaonbnceoértndieeenmattatqneuidneetseuin(l $\lambda$ e' $o^{m}$ « $n^{a}e^{x}$ as,trbiémiaealnitsieéoxencpl»ua,rmtloaauirtsealsi'ealffi $2$ esr $\rightarrow$ maue $1$ tr)rsedasenssléavriéberosi,firneeert
-
+positifs — le dire. Ensuite, distinguer la borne atteinte ( $\lambda_{max}$, réalisée par la raie $2 \rightarrow 1$) de la borne
+non atteinte ( $\lambda_{min}$, limite de série) : l'énoncé demande une « estimation », mais l'affirmer sans vérifier
+serait de la chance. Enfin la conclusion ne tient que si l'on a bien exclu toutes les autres séries, et
 pas seulement montré que celle de Balmer convient.
 ## Partie II — Le modèle de Bohr pour l'atome d'hydrogène
 
@@ -235,12 +248,13 @@ et on l'identifie à $-dE_{p}$, la constante étant fixée par la condition $E_{
 **Rédaction.** Le noyau, de charge $+e$ fixé en $O$, exerce sur l'électron, de charge $-e$, la force de
 
 **Coulomb**
-$F\vec = \frac{(+e)(-e)}{4\pi\epsilon_{0}r^{2}} \vec{u}_{r} = -\frac{e^{2}}{4\pi\epsilon_{0}r^{2}} \vec{u}_{r}, \vec{u}_{r} = \frac{\vec r}{r} (r > 0),$
+$\vec{F} = \frac{(+e)(-e)}{4\pi\epsilon_{0}r^{2}} \vec{u}_{r} = -\frac{e^{2}}{4\pi\epsilon_{0}r^{2}} \vec{u}_{r}, \vec{u}_{r} = \frac{\vec r}{r} (r > 0),$
 
 attractive comme il se doit. Son travail élémentaire, avec $dO\vec M = dr \vec{u}_{r} + r d\theta \vec{u}_{\theta}$ (le déplacement
-orthoradial ne travaille pas, $F\vec$ étant colinéaire à $\vec{u}_{r}$), vaut
+orthoradial ne travaille pas, $\vec{F}$ étant colinéaire à $\vec{u}_{r}$), vaut
 
-$\delta W = F\vec \cdot dO\vec M = -\frac{e^{2}}{4\pi\epsilon_{0}r^{2}} dr = -d\bigl(\frac{e^{2}}{4\pi\epsilon_{0}r}\bigr) = -dE_{p},$
+$\delta W = \vec{F} \cdot dO\vec M = -\frac{e^{2}}{4\pi\epsilon_{0}r^{2}} dr = -d \frac{e^{2}}{4\pi\epsilon_{0}r} = -dE_{p},$
+$\bigl( \bigr)$
 
 d'où $E_{p}(r) = -\frac{e^{2}}{4\pi\epsilon_{0}r} + cte$. La condition $E_{p}(r) \rightarrow 0$ quand $r \rightarrow +\infty$ impose $cte = 0$ :
 
@@ -259,19 +273,22 @@ ensuite impossible l'existence d'états liés — toute la partie II s'effondrer
 **Stratégie.** C'est le théorème du moment cinétique appliqué au point fixe $O$ d'un référentiel
 galiléen : le moment en $O$ d'une force centrale de centre $O$ y est nul.
 **Rédaction.** Le référentiel d'étude est galiléen et $O$ y est fixe : le théorème du moment cinétique
-en $O$, appliqué à l'électron soumis à la seule force $F\vec$, s'écrit
+en $O$, appliqué à l'électron soumis à la seule force $\vec{F}$, s'écrit
 
-$\frac{d\vec s}{dt} = \mathcal{M}\vec O(F\vec) = \vec{r} \wedge F\vec.$
+$\frac{d\vec s}{dt} = \vec{\mathcal{M}}_{O}(\vec{F}) = \vec{r} \wedge \vec{F}.$
 
-Or $F\vec = -\frac{e^{2}}{4\pi\epsilon_{0}r^{3}} \vec{r}$ est colinéaire à $\vec{r}$ (force centrale), donc $\vec{r} \wedge F\vec = \vec0$ et
+Or $\vec{F} = -\frac{e^{2}}{4\pi\epsilon_{0}r^{3}} \vec{r}$ est colinéaire à $\vec{r}$ (force centrale), donc $\vec{r} \wedge \vec{F} = \vec{0}$ et
 
-$\vec{s} = \vec{r} \wedge \vec{p} = -c\rightarrow te$
+$-\rightarrow$
+$\vec{s} = \vec{r} \wedge \vec{p} = cte$
 
 Conséquence. Par définition du produit vectoriel, $\vec{r} \cdot \vec{s} = \vec{r} \cdot (\vec{r} \wedge \vec{p}) = 0$ à chaque instant. Deux
 cas.
-paplapn—a,rteitCencaets,pgàléantnoéurcitoqnuitneiset $\vec{s}$ natn$/=O$ t,. $\vec0$ a.uLpelavnecfitexuerp $\vec{s}$ aséstaannttpcaorns $O$ taentt,olrathroeglaotniaolnà$-O-\vec{s}M\rightarrow$. L $\cdot$ e $\vec{s}$ m $=$ ou $0$ vesmigennifiteesqtudeo $M$ nc
-
-— Cas dégénéré $\vec{s} = \vec0$. Alors $\vec{r}$ et $\vec{p}$ sont colinéaires à chaque instant : le mouvement est rectiligne,
+$--\rightarrow$
+— Cas générique $\vec{s} /= \vec{0}$. Le vecteur $\vec{s}$ étant constant, la relation $OM \cdot \vec{s} = 0$ signifie que $M$
+appartient, à tout instant, au plan fixe passant par $O$ et orthogonal à $\vec{s}$. Le mouvement est donc
+plan, et ce plan contient $O$.
+— Cas dégénéré $\vec{s} = \vec{0}$. Alors $\vec{r}$ et $\vec{p}$ sont colinéaires à chaque instant : le mouvement est rectiligne,
 porté par une droite fixe passant par $O$ (l'électron « tombe » sur le noyau). Il reste plan, mais la
 trajectoire est dégénérée. Ce cas est exclu dans toute la suite, où l'on suppose $s = \Vert\vec{s}\Vert > 0$ — c'est
 nécessaire pour que $U(r)$ de la Q8 possède une barrière centrifuge. $\square$
@@ -279,7 +296,7 @@ nécessaire pour que $U(r)$ de la Q8 possède une barrière centrifuge. $\square
 **Commentaire du correcteur.** Deux justifications sont indispensables et souvent escamotées :
 que le référentiel soit galiléen et $O$ fixe (sans quoi le théorème du moment cinétique ne prend pas
 cette forme), et que $\vec{s}$ soit constant — c'est cette constance, et non la seule orthogonalité $\vec{r} \perp \vec{s}$, qui
-donne un plan fixe. Le cas $\vec{s} = \vec0$ mérite une ligne : il est exclu par la suite du sujet, mais l'exclure
+donne un plan fixe. Le cas $\vec{s} = \vec{0}$ mérite une ligne : il est exclu par la suite du sujet, mais l'exclure
 sans le nommer, c'est admettre en silence l'existence de la barrière centrifuge.
 
 **Question 8**
@@ -289,18 +306,19 @@ puis on élimine $\dot{\theta}$ au profit de la constante $s$ : le terme cinéti
 $r$ seul, qu'on regroupe avec $E_{p}$.
 **Rédaction.** La force de **Coulomb** est conservative (Q6) et c'est la seule force : l'énergie
 mécanique $E$ est une constante du mouvement. Dans le plan $(Oxy)$, en coordonnées polaires,
-$\vec{v} = r\dot \vec{u}_{r} + r\dot{\theta} \vec{u}_{\theta}$, donc $\Bigl( \Bigr)$
-$E = \frac{1}{2}m_{e} r\dot^{2} + r^{2}\dot{\theta}^{2} - \frac{e^{2}}{4\pi\epsilon_{0}r}.$
+$\vec{v} = \dot{r} \vec{u}_{r} + r\dot{\theta} \vec{u}_{\theta}$, donc
+$E = \frac{1}{2}m_{e} \dot{r} + r \dot{\theta} - \frac{e^{2}}{4\pi\epsilon_{0}r}.$
+$\Bigl( 2 2 2\Bigr)$
 
-P $r$ a $>$ r $0$ a,illeurs $\vec{s} = \vec{r} \wedge m_{e}\vec{v} = r \vec{u}_{r} \wedge m_{e}(r\dot \vec{u}_{r} + r\dot{\theta} \vec{u}_{\theta}) = m_{e}r^{2}\dot{\theta} \vec{u}_{z}$, donc $s = \Vert\vec{s}\Vert = m_{e}r^{2}\vert\dot{\theta}\vert$ et, pour
-
+Par ailleurs $\vec{s} = \vec{r} \wedge m_{e}\vec{v} = r \vec{u}_{r} \wedge m_{e}(\dot{r} \vec{u}_{r} + r\dot{\theta} \vec{u}_{\theta}) = m_{e}r^{2}\dot{\theta} \vec{u}_{z}$, donc $s = \Vert\vec{s}\Vert = m_{e}r^{2}\vert\dot{\theta}\vert$ et, pour
+$r > 0$,
 $2 2 2 \dot 2$
 $r \dot{\theta} = \frac{(m_{e}r \theta)}{m^{2}r^{2}} = \frac{s^{2}}{m^{2}r^{2}}.$
 
 $e e$
 En reportant :
 
-$E = \frac{1}{2}m_{e}r\dot^{2} + \frac{s^{2}}{2m_{e}r^{2}} - \frac{e^{2}}{4\pi\epsilon_{0}r}, U(r) = \frac{s^{2}}{2m_{e}r^{2}} - \frac{e^{2}}{4\pi\epsilon_{0}r}$
+$E = \frac{1}{2}m_{e}\dot{r}^{2} + \frac{s^{2}}{2m_{e}r^{2}} - \frac{e^{2}}{4\pi\epsilon_{0}r}, U(r) = \frac{s^{2}}{2m_{e}r^{2}} - \frac{e^{2}}{4\pi\epsilon_{0}r}$
 
 $\{ U\}_{(}\{_{r)} \}$
 
@@ -315,15 +333,18 @@ dimension de $(m_{e}r^{2}\dot{\theta})^{2}/(m_{e}r^{2}) = m_{e}r^{2}\dot{\theta}
 **Question 9**
 
 **Stratégie.** Étude de fonction sur $]0,+\infty[$ : limites, dérivée, minimum unique. Le graphe se lit
-ensuite comme celui d'un mouvement unidimensionnel : la condition $\frac{1}{2}m_{e}r\dot^{2} = E-U(r) \geq 0$ délimite
+ensuite comme celui d'un mouvement unidimensionnel : la condition $\frac{1}{2}m_{e}\dot{r}^{2} = E-U(r) \geq 0$ délimite
 les valeurs de $r$ accessibles, et la position de $E$ par rapport à $U_{min}$ et à $0$ donne les quatre types de
 mouvement. Le cas circulaire est celui où $r$ ne peut pas varier du tout : $E = U_{min}$.
 **Rédaction.** Allure de $U$. Sur $]0,+\infty[$, $U$ est de classe $\mathcal{C}^{\infty}$ et
 
-$U(r)_{r\rightarrow}\sim_{0^{+}} \frac{s^{2}}{2m_{e}r^{2}} \rightarrow +\infty$ (barrière centrifuge, car $s /= 0$)$, U(r)_{r\rightarrow}\sim_{+\infty} -\frac{e^{2}}{4\pi\epsilon_{0}r} \rightarrow 0^{-}.$
+$U(r) \sim_{+} \frac{s^{2}}{2m_{e}r^{2}} \rightarrow +\infty$ (barrière centrifuge, car $s /= 0$)$, U(r)_{r\rightarrow}\sim_{+\infty} -\frac{e^{2}}{4\pi\epsilon_{0}r} \rightarrow 0^{-}.$
 
-Sa dérivée vaut $\prime \bigl( \bigr)$
+$r\rightarrow0$
+
+Sa dérivée vaut
 $U (r) = -\frac{s^{2}}{m_{e}r^{3}} + \frac{e^{2}}{4\pi\epsilon_{0}r^{2}} = \frac{1}{r^{3}} \frac{e^{2}r}{4\pi\epsilon_{0}} - \frac{s^{2}}{m_{e}} ,$
+$\prime \bigl( \bigr)$
 
 qui s'annule en changeant de signe (de $-$ à $+$) au point unique
 
@@ -343,9 +364,9 @@ $E_{c}(s) = U(r_{c}) = -\frac{m_{e}e}{2(4\pi\epsilon_{0})^{2}s^{2}} = -\frac{m_{
 $\frac{0}{/2 (résoudre s^{2}/(2m r) = e^{2}/(4\pi\epsilon )) : elle est}$
 Enfin $U$ s'annule en $r = r_{c} e 0$ positive pour $r < r_{c}/2$ et
 négative pour $r > r_{c}/2$.
-Les quatre types d'orbites. Comme $\frac{1}{2}m_{e}r\dot^{2} = E - U(r) \geq 0$, seules sont accessibles les valeurs de
+Les quatre types d'orbites. Comme $\frac{1}{2}m_{e}\dot{r}^{2} = E - U(r) \geq 0$, seules sont accessibles les valeurs de
 $r$ telles que $U(r) \leq E$, et le mouvement radial rebrousse chemin là où $U(r) = E$.
-(a) $E = E_{c} = U_{min}$ : le seul $r$ accessible est $r = r_{c}$, donc $r\dot \equiv 0$ et $r = r_{c}$ reste constant : la
+(a) $E = E_{c} = U_{min}$ : le seul $r$ accessible est $r = r_{c}$, donc $\dot{r} \equiv 0$ et $r = r_{c}$ reste constant : la
 trajectoire est le **cercle** de centre $O$ et de rayon $r_{c}$, parcouru à vitesse angulaire constante
 $\dot{\theta} = s/(m_{e}r_{c}^{2})$. C'est le cas de la figure 2.
 (b) $E_{c} < E < 0$ : l'équation $U(r) = E$ a exactement deux racines $r_{min} < r_{c} < r_{max}$ (stricte
@@ -354,15 +375,14 @@ monotonie de $U$ de part et d'autre de $r_{c}$), et $r$ oscille entre elles : l'
 est une **ellipse** dont $O$ est un foyer (résultat de cours, lois de **Kepler**); $r_{min}$ et $r_{max}$ en sont
 le péricentre et l'apocentre.
 (c) $E = 0$ : $U(r) \leq 0$ pour $r \geq r_{c}/2$, donc $r$ varie de $r_{min} = r_{c}/2$ à $+\infty$; l'électron s'éloigne
-i **l** n **im** dé **i** fi **te** n,imdeenttraajveecctouinree **p** v **a** it **r** e **a** ss **b** e **o** q **li** u **q** i **u** t **e** en. d vers zéro ( $E = 0$ et $E_{p} \rightarrow 0$). C'est l' **état de diffusion**
-
+indéfiniment avec une vitesse qui tend vers zéro ( $E = 0$ et $E_{p} \rightarrow 0$). C'est l' **état de diffusion**
+**limite**, de trajectoire **parabolique**.
 (d) $E > 0$ : $U(r) = E$ admet une unique racine $r_{min} < r_{c}/2$ arie de $r_{min}$ à $+\infty$; l'électron
 $\frac{, et r v}{2E/m_{e}}$
 repart à l'infini avec une vitesse limite non nulle $v_{\infty} = \surd$ . C'est un **état de diffusion**,
 de trajectoire **hyperbolique** : l'atome est ionisé.
-et $s$ G $=$ ra $m$ nd $r$ e $u_{2}\vert$ r $\dot{\theta}$ s $\vert$ d $=$ e $r$ l'o $p$ rb.itDe'ociùrculaire. Pour $r = r_{c}$ constant, $r\dot = 0$ et $\vec{p} = m_{e}r_{c}\dot{\theta} \vec{u}_{\theta}$, donc $p_{c} = m_{e}r_{c}\vert\dot{\theta}\vert$
-
-$e c c c$
+Grandeurs de l'orbite circulaire. Pour $r = r_{c}$ constant, $\dot{r} = 0$ et $\vec{p} = m_{e}r_{c}\dot{\theta} \vec{u}_{\theta}$, donc $p_{c} = m_{e}r_{c}\vert\dot{\theta}\vert$
+et $s = m_{e}r_{c}^{2}\vert\dot{\theta}\vert = r_{c} p_{c}$. D'où
 $2$
 $p_{c}(s) = \frac{s}{r_{c}(s)} = \frac{m_{e}e}{4\pi\epsilon_{0}s}$
 
@@ -387,15 +407,15 @@ $c rc$
 
 **Figure 3** – Énergie potentielle effective $U(r) = \frac{s^{2}}{2m_{e}r^{2}} - \frac{e^{2}}{4\pi\epsilon_{0}r}$ (échelle qualitative) et les quatre
 
-tsyopnems idn'iomrbuimtes $E$. Leanb $r$ ar.riPèoreurcecnhtarqifuuegeniivnetaeurd $E$ it, $r$ le $\rightarrow$ s p $0$ ointatsntmqaurequ $s$ é$/=$ s s $0$ on;t $U$ less'arancniunleesedne $rU_{c}/(r2)$ e $=$ t a $E$ tt,eqinuti
-$c c$
+types d'orbites. La barrière centrifuge interdit $r \rightarrow 0$ tant que $s /= 0$; $U$ s'annule en $r_{c}/2$ et atteint
+son minimum $E_{c}$ en $r_{c}$. Pour chaque niveau $E$, les points marqués sont les racines de $U(r) = E$, qui
 bornent le mouvement radial.
 
 **Commentaire du correcteur.** C'est la question longue de la partie II, et elle se juge sur trois
 
 points. Primo, la barrière centrifuge : elle n'existe que si $s /= 0$, ce qui doit avoir été dit en Q7;
 sans elle, la discussion des quatre cas est fausse. Secundo, la lecture du graphe doit s'appuyer sur
-$\frac{1}{2}m_{e}r\dot^{2} = E - U(r) \geq 0$, énoncée explicitement — c'est elle qui transforme une courbe en discussion
+$\frac{1}{2}m_{e}\dot{r}^{2} = E - U(r) \geq 0$, énoncée explicitement — c'est elle qui transforme une courbe en discussion
 de trajectoires; l'omettre réduit l'argument à une récitation. Tertio, les rayons caractéristiques sont
 demandés : $r_{c}$ pour le cercle, $r_{min}$ et $r_{max}$ pour l'ellipse, $r_{min} = r_{c}/2$ pour la parabole, $r_{min} < r_{c}/2$
 pour l'hyperbole. Enfin, le caractère conique des trajectoires est un résultat de cours pour un champ
@@ -492,7 +512,8 @@ Commentaire physique. C'est le rayon de Bohr. Il vaut $0,05$ nm, soit un diamèt
 l'ordre de $0,1$ nm : le modèle rend donc compte, sans aucun paramètre ajustable, de la taille des
 atomes telle que la donnent les mesures de distances interatomiques dans les solides (de l'ordre de $0,2$
 à $0,3$ nm entre plus proches voisins). Il explique aussi que l'atome ne s'effondre pas : la quantification
-dperé $s$ cisinémteerdntitla $s \rightarrow$ faib $0$ l,esdsoenqcueimcopnêdchueira $r_{c}$ à $\rightarrow$ l'é $0$ q.uCat'ieosnt tdoeu **S** te **c** fo **h** i **r** s **ö** u **d** n **i** e **n** e **g** x **e** p **r** liceantipoanrtpioesItIuIl.ée, non déduite — $\square$
+de $s$ interdit $s \rightarrow 0$, donc empêche $r_{c} \rightarrow 0$. C'est toutefois une explication postulée, non déduite —
+précisément la faiblesse qui conduira à l'équation de **Schrödinger** en partie III. $\square$
 
 **Commentaire du correcteur.** L'énoncé demande un seul chiffre significatif : répondre $5,3 \cdot$
 $10^{-11}$ m sans donner l'arrondi ne respecte pas la consigne. Le commentaire demandé n'est pas
@@ -505,10 +526,12 @@ conclure.
 
 **Question 13**
 
-qui **S** s' **t** e **r** n **at** d **é** é **g** d **i** u **e** i**.** t,Qluaastérpeadreamtiaonnddeessinvdaérpiaebnldesandtaenss: (l'4in),teertprlaétlaetcitounreprdoubapbrielimstieerdem $\vert_{\frac{\Psi}{em}}\vert b^{2}$,reladdeim(4e)n,sqiouni
-
+**Stratégie.** Quatre demandes indépendantes : l'interprétation probabiliste de $\vert_{\frac{\Psi}{em}}\vert^{2}$, la dimension
+qui s'en déduit, la séparation des variables dans (4), et la lecture du premier m bre de (4), qui
 donne $E$ en fonction de $\omega$.
-pPraorb **R** cao **é** bn **d** ils **a** iét **c** qé **t** ud **i** e **o** en **n** tt**.** ro(au)veIrntlearppraérttaictiuolne.à $\vert\Psi$ l'i $($ n $x$ s$,$ t $t$ a$)$ n $\vert^{2}$ te $t$ stdaunnse ldeenvosiltuémveoléulmémiqeunetadierepr $S$ o $d$ ba $x$ bivlaituétd $\vert$ e $\Psi$ p $($ r $x$ é$,$ s $t$ e$)$ n $\vert^{2}$ c $S$ e $d$: $x$ la.
+**Rédaction.** (a) Interprétation. $\vert\Psi(x,t)\vert^{2}$ est une densité volumique de probabilité de présence : la
+probabilité de trouver la particule à l'instant $t$ dans le volume élémentaire $S dx$ vaut $\vert\Psi(x,t)\vert^{2}S dx$.
+Par conséquent
 
 $\int_{\mathscr{D}} \vert\Psi(x,t)\vert^{2}S dx =$ probabilité de trouver la particule dans le domaine $\mathscr{D}$ à l'instant $t.$
 
@@ -701,7 +724,8 @@ le tableau de données fournit les deux, et l'énoncé dit « la particule est u
 $\ell \simeq 2 \cdot 10^{-13}$ m, valeur sans signification physique que le commentaire demandé aurait dû faire
 détecter. D $\surd$ e ième piège : $\Delta E = E_{2} -E_{1}$ vaut $3h^{2}/(8m\ell^{2})$ et non $h^{2}/(8m\ell^{2})$ — oublier le facteur $3$
 $\frac{ux}{3}$
-fpaaist pdeirredcrteemenstudra $\ell$ n. sEnufinne,floarmcounlveecrosinotnen $M$ an $eV$ t d $\rightarrow$ es $J$ kielsotgrinadmismpeesnseatbdlees: ljeosuléelse-cstercoonnvdoeltss. ne s'emploient
+fait perdre sur $\ell$. Enfin, la conversion $MeV \rightarrow J$ est indispensable : les électronvolts ne s'emploient
+pas directement dans une formule contenant des kilogrammes et des joules-secondes.
 
 **III.C — Ondes progressives et diffraction**
 
@@ -774,21 +798,20 @@ reste très inférieur à $m_{e}c^{2} \simeq 5 \cdot 10^{5}$ eV, l'approximation
 
 **Question 20**
 
-**Stratégie.** L'analyse dimensionnelle de $J\vec$ part de $[_{\frac{\Psi}{é}}] = L^{-3/2}$ (Q13); l'interprétation en découle.
-On identifie ensuite $\Vert J\vec\Vert$ au flux de particules $\Phi_{0}$ donn par l'énoncé. Enfin, la question de généralité
+**Stratégie.** L'analyse dimensionnelle de $\vec{J}$ part de $[_{\frac{\Psi}{é}}] = L^{-3/2}$ (Q13); l'interprétation en découle.
+On identifie ensuite $\Vert\vec{J}\Vert$ au flux de particules $\Phi_{0}$ donn par l'énoncé. Enfin, la question de généralité
 porte sur la phase globale d'une fonction d'onde.
-$L \cdot TR_{-}é_{1}$ **d**. **a** D **c** o **t** n **io** c **n.** (a) Dimension. D'après la Q13, $[\vert\Psi\vert^{2}] = L^{-3}$ ; et $\vec{p}/m_{e}$ est une vitesse, de dimension
+**Rédaction.** (a) Dimension. D'après la Q13, $[\vert\Psi\vert^{2}] = L^{-3}$ ; et $\vec{p}/m_{e}$ est une vitesse, de dimension
+$L \cdot T^{-1}$. Donc
+$[\vec{J}] = L^{-3} \cdot L \cdot T^{-1} = L^{-2} \cdot T^{-1}$
 
-$[J\vec] = L^{-3} \cdot L \cdot T^{-1} = L^{-2} \cdot T^{-1}$
-
-(b) Interprétation. Un nombre par unité de surface et par unité de temps : $J\vec$ est la **densité de**
+(b) Interprétation. Un nombre par unité de surface et par unité de temps : $\vec{J}$ est la **densité de**
 **courant de probabilité de présence** (ou densité de flux de particules). Son flux à travers une
 surface orientée donne le nombre de particules qui la traversent par unité de temps, dans le sens de
-l'orientation; sa direction, portée par $\vec{p}$, est le sens de propagatio $\bigl[$ n. $\bigr]$
-(c) Expression de $\psi_{0}$. Pour l'onde incidente, $\frac{\Psi}{is}_{inc} = \psi_{0} exp -\frac{i}{\hslash}(px - Et)$ avec $\psi_{0}$ réel, donc
-$\vert$ d $\Psi$ r $o_{in}i_{c}$ t $\vert e^{2}$ e $=$ t p $\psi a_{0}^{2}$ r,uunniitféordmeet.emL'pésn,ocn'ceésti-nàd-diqirueepqruéceisléemdenpto $\Vert$ s $J$ i $\vec$ t $\Vert$ if $=$ en $\Phi$ voie: $\Phi_{0}$ électrons par unité de section
-
-$0$
+l'orientation; sa direction, portée par $\vec{p}$, est le sens de propagation.
+(c) Expression de $\psi_{0}$. Pour l'onde incidente, $\frac{\Psi}{is}_{inc} = \psi_{0} exp\bigl[-\frac{i}{\hslash}(px - Et)\bigr]$ avec $\psi_{0}$ réel, donc
+$\vert\Psi_{inc}\vert^{2} = \psi_{0}^{2}$, uniforme. L'énoncé indique que le d positif envoie $\Phi_{0}$ électrons par unité de section
+droite et par unité de temps, c'est-à-dire précisément $\Vert\vec{J}\Vert = \Phi_{0}$ :
 
 $2 \surd$
 $\Phi_{0} = \psi_{0} \frac{p}{m_{e}} =\Rightarrow \psi_{0} = \frac{m_{e}\Phi_{0}}{p}$
@@ -796,12 +819,13 @@ $\Phi_{0} = \psi_{0} \frac{p}{m_{e}} =\Rightarrow \psi_{0} = \frac{m_{e}\Phi_{0}
 (racine positive, cohérente avec le choix $\psi_{0} > 0$).
 (d) Perte de généralité? **Non.** La fonction d'onde n'est définie qu'à un facteur de phase globale
 près : si $\frac{\Psi}{\Psi\vert}$ est solution de (4), qui est linéaire, alors $e_{\frac{\Psi}{s p}}^{i\alpha}$ l'est aussi pour tout $\alpha$ réel, avec la même
-$\alpha$ de $=$ nsi $0$ tére $\vert$ vi $e^{2}$ n,tddoonncclseimmpêlmemee $J\vec$ nteàt lfiexsemr lê'moreigsinperéddeicstpiohnasesh,ycseiqquueis.neÉcrerisrtere $\psi$ i $n_{0}$ t $=$ rie $\vert$ n $\psi._{0}\vert e^{i\alpha}$ puis chois $\square$ ir
+densité $\vert 2$, donc le même $\vec{J}$ et les mêmes prédiction hysiques. Écrire $\psi_{0} = \vert\psi_{0}\vert e^{i\alpha}$ puis choisir
+$\alpha = 0$ revient donc simplement à fixer l'origine des phases, ce qui ne restreint rien. $\square$
 
 **Commentaire du correcteur.** L'analyse dimensionnelle ne vaut que si l'on part de $[_{\frac{\Psi}{le}}] = L^{-3/2}$
 établie en Q13 : c'est le lien entre les deux questions qu'il faut citer. Le point délicat est dernier :
-«s'apffiasrmdee ppaerst.eRdéepognénseérfaaluitsése»frséeqduéemntoent:rcero—irepaqruel'i $\psi n_{0}$ va $>$ ria $0$ nicme pdoe $s_{\frac{\Psi}{e q}}\vert \vert u^{2}$ eetl'olandlienésaerpitréopdaeg(e4)ve—rs eletsn $x$ e
-
+« pas de perte de généralité » se démontre — par l'invariance de $\frac{\Psi}{e q}\vert \vert^{2}$ et la linéarité de (4) — et ne
+s'affirme pas. Réponse fausse fréquente : croire que $\psi_{0} > 0$ impos ue l'onde se propage vers les $x$
 croissants; c'est le signe devant $px$ dans l'exponentielle, non celui de $\psi_{0}$, qui fixe le sens.
 
 **Question 21**
@@ -815,25 +839,33 @@ directions incidente et diffractée, chacune faisant l'angle $\theta/2$ avec ell
 vecteur unitaire normal aux plans réticulaires, orienté vers l'intérieur du cristal. La figure 6 montre
 que la loi de la réflexion est satisfaite, $\vec{n}$ étant la bissectrice :
 
-$\vec{u}_{i} \cdot \vec{n} = cos\bigl(\frac{\theta}{2}\bigr), \vec{u}_{d} \cdot \vec{n} = -cos\bigl(\frac{\theta}{2}\bigr).$
+$\bigl( \bigr) \bigl( \bigr)$
+$\vec{u}_{i} \cdot \vec{n} = cos \frac{\theta}{2} , \vec{u}_{d} \cdot \vec{n} = -cos \frac{\theta}{2} .$
 
-Spvaolauientns,tcsoo $M$ mn $t^{1}$ mdueinsetpannootinspttdideqiu $a$ ffe)u,.sLanatddiff'uénrepnlcaendeetm $M$ a $r^{2}$ chuenepnotirnetledurapyloanndcioffnusséécuentif $M$, $a_{2}$ veetc c$-M$ e$-$ l$-^{1}$ u $M-$ i $\rightarrow d^{2}$ iff $\cdot \vec{n}$ us $=$ é e $a$ n ( $M$ l $e_{1}$ s
-
-$\delta = (\vec{u}_{i} - \vec{u}_{d}) \cdot -M--_{1}M-\rightarrow_{2}.$
+$----\rightarrow$
+Soient $M_{1}$ un point diffusant d'un plan et $M_{2}$ un point du plan consécutif, avec $M_{1}M_{2} \cdot \vec{n} = a$ (les
+plans sont distants de $a$). La différence de marche entre le rayon diffusé en $M_{2}$ et celui diffusé en $M_{1}$
+vaut, comme en optique,
+$----\rightarrow$
+$\delta = (\vec{u}_{i} - \vec{u}_{d}) \cdot M_{1}M_{2}.$
 
 Or $\vec{u}_{i} - \vec{u}_{d}$ est colinéaire à $\vec{n}$ — c'est exactement le contenu de la loi de la réflexion —, de sorte que
-seule la composante normale de $-M--_{1}M-\rightarrow_{2}$ intervient :
+$----\rightarrow$
+seule la composante normale de $M_{1}M_{2}$ intervient :
 
-$\delta = [(\vec{u}_{i} - \vec{u}_{d}) \cdot \vec{n}]\Bigl(-M--_{1}M-\rightarrow_{2} \cdot \vec{n}\Bigr) = \bigl[cos\bigl(\frac{\theta}{2}\bigr) + cos\bigl(\frac{\theta}{2}\bigr)\bigr]a,$
+$\Bigl(----\rightarrow \Bigr) \bigl[ \bigl( \bigr) \bigl( \bigr)\bigr]$
+$\delta = [(\vec{u}_{i} - \vec{u}_{d}) \cdot \vec{n}] M_{1}M_{2} \cdot \vec{n} = cos \frac{\theta}{2} + cos \frac{\theta}{2} a,$
 
-$\delta = 2acos\bigl(\frac{\theta}{2}\bigr)$
+$\bigl( \bigr)$
+$\delta = 2acos \frac{\theta}{2}$
 
 Ce résultat est indépendant de la position de $M_{2}$ dans son plan : c'est ce qui permet aux contributions
 de tous les atomes d'un même plan de s'ajouter en phase.
 Condition d'interférence constructive. Le faisceau diffracté est intense lorsque toutes les ondes
 réfléchies par les plans successifs sont en phase, c'est-à-dire lorsque le déphasage $2\pi\delta/\lambda$ est un
-multiple entier de $2\pi$ : $\bigl( \bigr)$
-$2acos \frac{\theta}{2} = q \lambda, q \in \mathbb{N}^{\ast}$
+multiple entier de $2\pi$ :
+$\bigl( \bigr) \ast$
+$2acos \frac{\theta}{2} = q \lambda, q \in \mathbb{N}$
 
 C'est la condition de **Bragg**, ici écrite avec l'angle $\theta$ de l'énoncé : l'angle de rasance des rayons sur
 les plans valant $90^{\circ} - \theta/2$, on retrouve la forme usuelle $2asin($ rasance$) = q\lambda$. $\square$
@@ -877,10 +909,11 @@ $\sqrt{V} \sqrt{V}\surd$
 $V$ , qui est inversement proportionnel à $\lambda$. En reportant dans la condition de la Q21, un maximum
 d'intensité d'ordre $q$ est observé pour
 
-$2acos\bigl(\frac{\theta}{2}\bigr) = q \sqrt{V_{q}}_{\frac{h}{2m_{e}eV}}\Leftarrow\Rightarrow \sqrt{2m_{e}e}= q \frac{h}{2acos(\theta/2)}\surd .$
+$\bigl( \bigr) \sqrt{V_{q}}$
+$2acos \frac{\theta}{2} = q \frac{h}{2m_{e}eV} \Leftarrow\Rightarrow \sqrt{2m_{e}e}= q \frac{h}{2acos(\theta/2)}\surd .$
 
-$\{ \}\{ \}$
-$\Delta$
+$\{ \}\Delta\{ \}$
+
 $\sqrt{V} \sqrt{V}$
 Les maxima sont donc **équidistants sur l'axe des** , de pas constant $\Delta$ : porter en abscisse
 rend la périodicité du phénomène immédiatement lisible, ce que ne ferait pas une abscisse en $V$ (les
@@ -899,8 +932,9 @@ D'où $a = \frac{h}{2cos(\theta/2) \Delta}\sqrt{2m_{e}e}$ , avec $\theta/2 = 25^
 $\sqrt{2m_{e}e} \sqrt{29 \cdot 10^{-50}}_{-31 -19}\surd -_{25}$
 $= 2 \times 9,1 \cdot 10 \times 1,6 \cdot 10 = \simeq 5,4 \cdot 10$ (SI)$,$
 
-puis $\bigl( \bigr)\sqrt{2m_{e}e}$
-$2cos \frac{\theta}{2} \Delta \simeq 2 \times 0,91 \times 5,4 \cdot 10^{-25} \times 3,3 \simeq 32 \cdot 10^{-25} = 3,2 \cdot 10^{-24},$
+puis
+$\bigl( \bigr)\sqrt{2m_{e}e} -_{25} -_{25} -_{24}$
+$2cos \frac{\theta}{2} \Delta \simeq 2 \times 0,91 \times 5,4 \cdot 10 \times 3,3 \simeq 32 \cdot 10 = 3,2 \cdot 10 ,$
 
 $a \simeq \frac{6,6 \cdot 10^{-34}}{3,2 \cdot 10^{-24}} \simeq 2,0 \cdot 10^{-10} m, a \simeq 2 \cdot 10^{-10} m$
 
@@ -960,12 +994,12 @@ bien une longueur, puisque $2m_{e}eV$ est une impulsion.
 **Question 23**
 
 **Stratégie.** La densité radiale s'obtient en intégrant la densité volumique de probabilité sur la
-s $\psi$ phsèereddéteerramyionne $r$ p:acr'ensotrlm'oarliigsianteiodnu, àfacl'taeiudre $4$ d $\pi$ e $rl^{2}$',inqtuéigcrahlaen $\int_{0}^{\infty}$ ge to $xu_{2}et_{-}p_{x}$ a $d$ r $x$ ra $=$ pp $2$ ofrotuàrn $\vert f$ ie $($. $r)\vert^{2}$. La constante
+sphère de rayon $r$ : c'est l'origine du facteur $4\pi r^{2}$, qui change tout par rapport à $\vert f(r)\vert^{2}$. La constante
+$\psi_{0}$ se détermine par normalisation, à l'aide de l'intégrale $\int_{0}^{\infty} x^{2}e^{-x}dx = 2$ fournie.
 
-$0$
 **Rédaction.** (a) Expression de $\rho$. La probabilité de trouver l'électron dans la coquille comprise
-$\vert$ ent $($ r $\vec{r}$ e$,t$ l$)$ e $\vert s_{2}$ s $=$ ph $\vert$ è $f$ r $($ e $r$ s$)$ d $\vert_{2}$ e $=$ ray $\psi o_{2}$ n $es_{-}r_{2r/}e_{R}$ t $r$ n $+$ e d $d$ é $r$ pse'nodbtnieindteen $\theta$ innitédgera $\varphi$ nt: $\vert$ l $\Psi$'i $\vert n^{2}$ t $d$ é $\tau$ graavteiocn $d$ a $\tau$ n $=$ gu $r$ l $a^{2}$ i $s$ r $i$ e $n$ s $\theta$ e $d$ f $r$ a $d$ c $\theta$ to $d$ r $\varphi$ is.eOetr
-$\frac{\Psi}{va} 0$
+entre les sphères de rayons $r$ et $r + dr$ s'obtient en intégrant $\vert\Psi\vert^{2}d\tau$ avec $d\tau = r^{2} sin\theta dr d\theta d\varphi$. Or
+$\vert_{\frac{\Psi}{va}}(\vec{r},t)\vert^{2} = \vert f(r)\vert^{2} = \psi_{0}^{2}e^{-2r/R}$ ne dépend ni de $\theta$ ni de $\varphi$ : l'intégration angulaire se factorise et
 ut $4\pi$ (intégrale fournie), d'où
 
 $d\mathbb{P} = \psi_{0}^{2}e^{-2r/R} r^{2}dr \int_{\theta=0}^{\pi}\int_{\varphi=0}^{2\pi}sin\theta d\theta d\varphi = 4\pi\psi_{0}^{2} r^{2}e^{-2r/R} dr, \rho(r) = 4\pi\psi_{0}^{2} r^{2}e^{-2r/R}.$
@@ -973,7 +1007,8 @@ $d\mathbb{P} = \psi_{0}^{2}e^{-2r/R} r^{2}dr \int_{\theta=0}^{\pi}\int_{\varphi=
 La normalisation $\int_{0}^{+\infty} \rho(r)dr = 1$ (l'électron est quelque part) détermine $\psi_{0}$. Avec le changement de
 variable affine $x = 2r/R$, soit $dr = \frac{R}{2}dx$ :
 
-$\int_{0}^{+\infty} r^{2}e^{-2r/R}dr = \bigl(\frac{R}{2}\bigr)\int_{0}^{3 +\infty} x^{2}e^{-x}dx = \frac{R^{3}}{8} \times 2 = \frac{R^{3}}{4},$
+$\int_{0}^{+\infty} r e dr = \frac{R}{2} \int_{0}^{3 +\infty} x e dx = \frac{R^{3}}{8} \times 2 = \frac{R^{3}}{4},$
+$2 -_{2r/R} \bigl( \bigr) 2 -_{x}$
 
 donc $4\pi\psi_{0}^{2} \cdot R^{3}/4 = 1$, soit $\psi_{0}^{2} = 1/(\pi R^{3})$ et
 
@@ -983,10 +1018,12 @@ Homogénéité : $\rho$ est bien en $L^{-1}$, comme il se doit pour une densité
 longueur.
 (b) Allure et interprétation de $R$. $\rho$ est positive, nulle en $r = 0$, et
 
-$\rho^{\prime}(r) = \frac{4}{R^{3}} e^{-2r/R} \bigl(2r - \frac{2r^{2}}{R}\bigr) = \frac{8r}{R^{3}} e^{-2r/R} \Bigl(1 - \frac{r}{R}\Bigr),$
+$\rho (r) = \frac{4}{R^{3}} e 2r - \frac{2r^{2}}{R} = \frac{8r}{R^{3}} e 1 - \frac{r}{R} ,$
+$\prime -_{2r/R} \bigl( \bigr) -_{2r/R} \Bigl( \Bigr)$
 
 strictement positive sur $]0,R[$ et strictement négative sur $]R,+\infty[$ : $\rho$ croît puis décroît, avec un
-m $r \rightarrow$ axi $+$ m $\infty$ um(cgrlooibssaalnucnesiqcuoemepnar $r$ ée $=$ s). $R$ D,'odùe lv'ianlteeurrpr $\rho$ é $($ t $R$ at$)$ io $=$ n : $4e^{-2}/R \simeq 0,54/R$; enfin $\rho(r) \rightarrow 0$ quand
+maximum global unique en $r = R$, de valeur $\rho(R) = 4e^{-2}/R \simeq 0,54/R$; enfin $\rho(r) \rightarrow 0$ quand
+$r \rightarrow +\infty$ (croissances comparées). D'où l'interprétation :
 
 $R$ est la distance électron–noyau la plus probable
 
@@ -1005,8 +1042,8 @@ multiples de $R$, l'axe des ordonnées en unités de $1/R$. Nulle en $r = 0$ à 
 coquille y est d'épaisseur nulle), maximale en $r = R$, elle décroît ensuite exponentiellement : $R$ est
 la distance la plus probable, non un rayon d'orbite.
 
-décr **C** oi **o** s **m** san **m** te **en** d **t** e **a** p **i** u **re** is **d** $r$ **u** $=$ **cor** $0$ **re**: **c** o **t** n **eu** c **r** o**.** nLcleuptièagloercsenqturealleastpdo'soituibolnierlalepflaucstepurro $4$ b $\pi$ a $rb^{2}$ leetesdte sturarcelre $\vert$ n $f$ o $(r$ y$)$ a $\vert u^{2}$,,
-
+**Commentaire du correcteur.** Le piège central est d'oublier le facteur $4\pi r^{2}$ et de tracer $\vert f(r)\vert^{2}$,
+décroissante depuis $r = 0$ : on conclut alors que la position la plus probable est sur le noyau,
 contresens que la question cherche à débusquer. La distinction entre densité volumique de probabilité
 (maximale en $0$) et densité radiale (maximale en $R$) doit être explicite. Second point : la normalisation
 n'est pas optionnelle, puisque l'énoncé demande $\rho$ « en fonction de $R$ et $r$ » — donc sans $\psi_{0}$. Enfin le
@@ -1021,14 +1058,17 @@ c'est cette identification qui détermine $R$ et $E$.
 
 **Rédaction.** L'électron est soumis à l'énergie potentielle coulombienne de la Q6, $V (r) =$
 $-e^{2}/(4\pi\epsilon_{0}r)$. L'équation de **Schrödinger** stationnaire s'écrit, pour une fonction d'onde à symétrie
-sphérique, $\bigl( \bigr)$
-$-\frac{\hslash^{2}}{2m_{e}}\Delta f + V (r)f = Ef, \Delta f = \frac{1}{r^{2}} \frac{\partial}{\partial r} r^{2}\frac{\partial f}{\partial r}$
+sphérique,
+$-\frac{\hslash^{2}}{2m_{e}}\Delta f + V (r)f = Ef, \Delta f = \frac{1}{r^{2}} \frac{\partial}{\partial r} r \frac{\partial f}{\partial r}$
+$\bigl( 2 \bigr)$
 
 (les dérivées en $\theta$ et $\varphi$ du laplacien fourni sont nulles, $f$ ne dépendant que de $r$). Avec $f = \psi_{0}e^{-r/R}$ :
 
-$\frac{\partial f}{\partial r} = -\frac{f}{R}, r^{2}\frac{\partial f}{\partial r} = -\frac{\psi_{0}}{R}r^{2}e^{-r/R}, \frac{\partial}{\partial r} \bigl(r^{2}\frac{\partial f}{\partial r}\bigr) = -\frac{\psi_{0}}{R} \bigl(2r - \frac{r^{2}}{R}\bigr)e^{-r/R},$
+$\frac{\partial f}{\partial r} = -\frac{f}{R}, r \frac{\partial f}{\partial r} = -\frac{\psi_{0}}{R}r e , \frac{\partial}{\partial r} r \frac{\partial f}{\partial r} = -\frac{\psi_{0}}{R} 2r - \frac{r^{2}}{R} e ,$
+$2 2 -_{r/R} \bigl( 2 \bigr) \bigl( \bigr) -_{r/R}$
 
-$\Delta f = \frac{1}{r^{2}} \bigl(-\frac{\psi_{0}}{R}\bigr)\bigl(2r - \frac{r^{2}}{R}\bigr)e^{-r/R} = \bigl(\frac{1}{R^{2}} - \frac{2}{Rr}\bigr)f.$
+$\Delta f = \frac{1}{r^{2}} -\frac{\psi_{0}}{R} 2r - \frac{r^{2}}{R} e = \frac{1}{R^{2}} - \frac{2}{Rr} f.$
+$\bigl( \bigr)\bigl( \bigr) -_{r/R} \bigl( \bigr)$
 
 En reportant et en simplifiant par $f /= 0$ (l'exponentielle ne s'annule pas), il vient, pour tout $r > 0$ :
 
@@ -1046,7 +1086,10 @@ $2 2$
 
 et la seconde, en y reportant $R$,
 
-$E = -\frac{\hslash^{2}}{2m_{e}} \bigl(\frac{m_{e}e}{4\pi\epsilon_{0}\hslash^{2}}^{2}\bigr)^{2} = -\frac{m_{e}e}{2(4\pi\epsilon_{0})^{2}\hslash^{2}}^{4}, E = -\frac{m_{e}e}{8\epsilon^{2}h^{2}}_{0}^{4} = -E_{0} \simeq -13,5 eV$
+$\bigl( 2 \bigr)^{2} 4 4$
+$E = -\frac{\hslash^{2}}{2m_{e}} \frac{m_{e}e}{4\pi\epsilon_{0}\hslash^{2}} = -\frac{m_{e}e}{2(4\pi\epsilon_{0})^{2}\hslash^{2}}, E = -\frac{m_{e}e}{8\epsilon^{2}h^{2}} = -E_{0} \simeq -13,5 eV$
+
+$0$
 
 **Comparaison au modèle de Bohr.** Ces deux résultats sont **exactement** ceux de la Q11 pour $n = 1$ :
 $R = r_{c}(1) = r_{c,min} \simeq 5 \cdot 10^{-11}$ m et $E = E_{c}(1) = -E_{0}$. L'équation de **Schrödinger** redonne donc,
@@ -1076,7 +1119,8 @@ $\langle V \rangle = \int_{0}^{+\infty} V (r)\rho(r)dr = -\frac{e^{2}}{4\pi\epsi
 L'intégrale converge : l'intégrande est continue sur $]0,+\infty[$, prolongeable par continuité en $0$ (le $1/r$
 de $V$ est compensé par l'un des deux $r$ de $\rho$), et négligeable devant $1/r^{2}$ en $+\infty$. Avec $x = 2r/R$ :
 
-$\int_{0}^{+\infty} r e^{-2r/R}dr = \bigl(\frac{R}{2}\bigr)\int_{0}^{2 +\infty} xe^{-x}dx = \frac{R^{2}}{4} \times 1 = \frac{R^{2}}{4},$
+$\int_{0}^{+\infty} r e dr = \frac{R}{2} \int_{0}^{2 +\infty} xe dx = \frac{R^{2}}{4} \times 1 = \frac{R^{2}}{4},$
+$-_{2r/R} \bigl( \bigr) -_{x}$
 
 d'où
 $\langle V \rangle = -\frac{e^{2}}{4\pi\epsilon_{0}} \cdot \frac{4}{R^{3}} \cdot \frac{R^{2}}{4} =\Rightarrow \langle V \rangle = -\frac{e^{2}}{4\pi\epsilon_{0}R}$
@@ -1084,7 +1128,8 @@ $\langle V \rangle = -\frac{e^{2}}{4\pi\epsilon_{0}} \cdot \frac{4}{R^{3}} \cdot
 C'est l'énergie potentielle qu'aurait l'électron s'il était exactement à la distance $R$. Or la Q24 a établi
 $\hslash^{2}/(m_{e}R) = e^{2}/(4\pi\epsilon_{0})$, donc
 
-$\langle V \rangle = -\frac{\hslash^{2}}{m_{e}R^{2}} = 2 \times \bigl(-\frac{\hslash^{2}}{2m_{e}R^{2}}\bigr) = 2E, \langle V \rangle = 2E = -2E_{0} \simeq -27 eV$
+$\langle V \rangle = -\frac{\hslash^{2}}{m_{e}R^{2}} = 2 \times -\frac{\hslash^{2}}{2m_{e}R^{2}} = 2E, \langle V \rangle = 2E = -2E_{0} \simeq -27 eV$
+$\bigl( \bigr)$
 
 (b) Énergie cinétique moyenne. L'énergie totale est la somme des énergies cinétique et potentielle
 moyennes, $E = \langle K\rangle + \langle V \rangle$, d'où
@@ -1102,8 +1147,8 @@ du confinement — plus le nuage est resserré, plus $\langle K\rangle$ est gran
 finalement, celle de toute la matière. $\square$
 
 **Commentaire du correcteur.** La moyenne se prend avec la densité radiale $\rho$ de la Q23, pas
-uavvoneieecipn $\vert f$ oté $\vert u^{2}$ grr:a $\langle K$ mleê $\rangle$ dm(e«e$-$ ev $\hslash$ ni $g_{2}\Delta$ diléa$/$ dn $2$ uc $m$ eirequn[.''.ee.]nstàQppa2as3r,tlailr'omdueébtllhiaodvduaele $4$ du $\pi$ er $rm^{2}$ daednosdonénneeéentuenerxgfiiagecetrteaouittarldefae $E$ suxo.»u)Lti':léscnaqolunciucénleerims $\langle$ op $K$ not $\rangle$ seppaalasr
-
-$e$
+avec $\vert f\vert^{2}$ : même vigilance qu'en Q23, l'oubli du $4\pi r^{2}$ donne un facteur faux. L'énoncé impose la
+voie pour $\langle K\rangle$ (« en déduire [...] à partir de la valeur de son énergie totale $E$ ») : calculer $\langle K\rangle$ par
+une intégrale de $-\hslash^{2}\Delta/2m_{e}$ n'est pas la méthode demandée et exigerait des outils qui ne sont pas
 au programme. Enfin, la convergence de l'intégrale se vérifie avant de l'évaluer — il n'y a pas de
 divergence en $0$, mais cela se dit.

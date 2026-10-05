@@ -63,8 +63,8 @@ $z = H + \frac{L}{2} B$
 élémentaire de fluide soumise à son poids et aux forces de pression.
 **Rédaction.** Pour un fluide au repos de masse volumique uniforme $\mu$, dans un champ de pesanteur
 uniforme $\vec{g}$, l'équation locale de la statique des fluides s'écrit :
-$-g-ra\rightarrow dP = \mu\vec{g}$
-
+$--\rightarrow$
+$gradP = \mu\vec{g}$
 $\square$
 
 **Commentaire du correcteur.** Le piège classique est d'oublier que cette relation suppose la
@@ -93,11 +93,11 @@ la résultante des forces pressantes est donc simplement $P\times$ (aire) $\time
 **Rédaction.** La face $A$ est à la profondeur $z_{A} = H - L/2$; l'eau, au-dessus, pousse vers le bas
 (sens $+\vec{e}_{z}$) avec la pression $P(z_{A})$ uniforme sur le disque d'aire $\pi R^{2}$ :
 
-$f\vec_{A} = P\bigl(H - \frac{L}{2}\bigr)\pi R^{2}\vec{e}_{z}$
+$\vec{f}_{A} = P\bigl(H - \frac{L}{2}\bigr)\pi R^{2}\vec{e}_{z}$
 
 La face $B$, à la profondeur $z_{B} = H + L/2$, est poussée vers le haut (sens $-\vec{e}_{z}$) par l'eau en dessous :
 
-$f\vec_{B} = -P\bigl(H + \frac{L}{2}\bigr)\pi R^{2}\vec{e}_{z}$
+$\vec{f}_{B} = -P\bigl(H + \frac{L}{2}\bigr)\pi R^{2}\vec{e}_{z}$
 
 $\square$
 
@@ -135,37 +135,38 @@ symétrie de révolution, indépendamment du profil $P(z)$.
 $\vec{n}(\varphi) = cos\varphi\vec{e}_{x} + sin\varphi\vec{e}_{y}$ (aucune composante selon $\vec{e}_{z}$). La force pressante élémentaire qu'exerce
 l'eau sur le cylindre y vaut $-P(z)\vec{n}(\varphi)Rd\varphi dz$. En sommant sur $\varphi \in [0,2\pi]$ à $z$ fixé :
 
-$\int_{0}^{2\pi} \vec{n}(\varphi)d\varphi = \bigl(\int_{0}^{2\pi} cos\varphi d\varphi\bigr)\vec{e}_{x} + \bigl(\int_{0}^{2\pi} sin\varphi d\varphi\bigr)\vec{e}_{y} = \vec0,$
+$\int_{0}^{2\pi} \vec{n}(\varphi)d\varphi = \int_{0}^{2\pi} cos\varphi d\varphi \vec{e}_{x} + \int_{0}^{2\pi} sin\varphi d\varphi \vec{e}_{y} = \vec{0},$
+$\bigl( \bigr) \bigl( \bigr)$
 
 et ce pour chaque valeur de $z$ (le résultat ne dépend donc pas de la loi $P(z)$). En intégrant ensuite
 sur $z \in [H - L/2,H + L/2]$, on obtient :
 
-$f\vec_{C} = \vec0$
+$\vec{f}_{C} = \vec{0}$
 
 $\square$
 
 **Commentaire du correcteur.** Le point à ne pas escamoter : la nullité tient à la symétrie de
-révolution du cylindre, pas à une compensation « haut/bas » — la composante verticale de $f\vec_{C}$ est de
+révolution du cylindre, pas à une compensation « haut/bas » — la composante verticale de $\vec{f}_{C}$ est de
 toute façon nulle terme à terme puisque $\vec{n}(\varphi)$ n'a pas de composante selon $\vec{e}_{z}$ ; seule la composante
 horizontale demande l'argument de symétrie.
 
 **Question 6**
 
-**Stratégie.** On ajoute à $f\vec_{A} + f\vec_{B} + f\vec_{C}$ la contribution de l'air intérieur (à pression uniforme $P_{0}$,
+**Stratégie.** On ajoute à $\vec{f}_{A} + \vec{f}_{B} + \vec{f}_{C}$ la contribution de l'air intérieur (à pression uniforme $P_{0}$,
 poussant vers l'extérieur sur les mêmes faces) : c'est la différence de pression sur chaque face qui
 compte.
-$P$ ; **R** la **é** r **d** é **a** s **c** u **t** lt **i** a **o** n **n** t**.** eSnuerttlae fsaucre $AA$ e,slt'adiroinncté $\bigl[$ r $P$ ie $($ u $z$ r p$)$ o$-$ u $P$ sse $\bigr]\pi$ ve $Rr_{2}$ s $\vec{e}$ le h $=$ au $\mu$ t $g$ ( $z$ sen $\pi$ s $R-_{2}\vec{e}\vec{e}_{z}$). Daveecmlêamperessusrio $B$ n,ulnaifroérsmule-
-$0 A 0 z A z$
-tante nette vaut $-\mu gz_{B} \pi R^{2}\vec{e}_{z}$. Sur la surface latérale, le même argument de symétrie de révolution
+**Rédaction.** Sur la face $A$, l'air intérieur pousse vers le haut (sens $-\vec{e}_{z}$) avec la pression uniforme
+$P_{0}$ ; la résultante nette sur $A$ est donc $\bigl[P(z_{A})-P_{0}\bigr]\pi R^{2}\vec{e}_{z} = \mu gz_{A} \pi R^{2}\vec{e}_{z}$. De même sur $B$, la résultante nette vaut $-\mu gz_{B} \pi R^{2}\vec{e}_{z}$. Sur la surface latérale, le même argument de symétrie de révolution
 qu'à la question 5 donne une contribution nulle, aussi bien pour l'air que pour l'eau. La résultante
 totale vaut donc :
 
-$F\vec_{tot} = \mu g\pi R^{2}(z_{A} - z_{B})\vec{e}_{z} = \mu g\pi R^{2}(-L)\vec{e}_{z} = -\mu g \pi R^{2}L \vec{e}_{z}.$
-$\{ \}_{V}\{ \}$
+$\vec{F}_{tot} = \mu g\pi R^{2}(z_{A} - z_{B})\vec{e}_{z} = \mu g\pi R^{2}(-L)\vec{e}_{z} = -\mu g \{\pi R\}\{^{2}L\} \vec{e}_{z}.$
+
+$V$
 
 Comme $-\vec{e}_{z}$ pointe vers le haut, on obtient une force verticale ascendante de norme $\mu gV$ :
 
-$F\vec_{tot} = -\mu gV \vec{e}_{z}, V = \pi R^{2}L$
+$\vec{F}_{tot} = -\mu gV \vec{e}_{z}, V = \pi R^{2}L$
 
 On reconnaît la **poussée d'Archimède** : une force verticale, ascendante, égale au poids du volume
 d'eau déplacé par le capteur. $\square$
@@ -173,7 +174,7 @@ d'eau déplacé par le capteur. $\square$
 **Commentaire du correcteur.** C'est la question de synthèse de la sous-partie : le correcteur
 attend explicitement le nom « poussée d'Archimède », et pas seulement la formule. Un piège frequent
 est d'oublier de retirer la contribution de l'air intérieur (sans quoi on obtient la résultante des seules
-forces de l'eau, qui n'est pas la poussée d'Archimède mais la résultante $f\vec_{A}+f\vec_{B}$ calculée aux questions
+forces de l'eau, qui n'est pas la poussée d'Archimède mais la résultante $\vec{f}_{A}+\vec{f}_{B}$ calculée aux questions
 3-4, un résultat différent).
 
 **1.2 Communication acoustique sous-marine**
@@ -274,12 +275,15 @@ $\frac{sin\theta_{0}}{c_{0}} \cdot \frac{c_{0}}{n(z)} = \frac{sin\theta_{0}}{n(z
 
 $cot\theta(z) = \frac{cos\theta(z)}{sin\theta(z)}$, et
 
-$\bigl(\frac{dz}{dx}\bigr)^{2} = \frac{cos^{2} \theta(z)}{sin^{2} \theta(z)} = \frac{1 - sin^{2} \theta(z)}{sin^{2} \theta(z)} = \frac{1}{sin^{2} \theta(z)} - 1.$
+$\bigl( \bigr)^{2}$
+$\frac{dz}{dx} = \frac{cos^{2} \theta(z)}{sin^{2} \theta(z)} = \frac{1 - sin^{2} \theta(z)}{sin^{2} \theta(z)} = \frac{1}{sin^{2} \theta(z)} - 1.$
 
 En reportant $sin^{2} \theta(z) = sin^{2} \theta_{0}/n^{2}(z)$ :
 
-$\bigl(\frac{dz}{dx}\bigr)^{2} = \frac{n^{2}(z)}{sin^{2} \theta}_{0} - 1$
+$\bigl( \bigr)^{2}$
+$\frac{dz}{dx} = \frac{n^{2}(z)}{sin^{2} \theta} - 1$
 
+$0$
 $\square$
 
 **Commentaire du correcteur.** Piège classique : confondre $tan\theta = dx/dz$ (angle mesuré depuis
@@ -290,8 +294,10 @@ le rayon avec la verticale », il faut s'y tenir jusqu'au bout du calcul.
 
 **Stratégie.** On dérive par rapport à $x$ la relation précédente, en utilisant que $n^{2}$ est fonction de
 $z(x)$ (dérivation de fonction composée).
-**Rédaction.** En dérivant $\bigl(\frac{dz}{dx}\bigr)^{2} = \frac{n^{2}(z)}{sin^{2} \theta}_{0} - 1$ par rapport à $x$ :
+$\bigl( \bigr)^{2}$
+**Rédaction.** En dérivant $\frac{dz}{dx} = \frac{n^{2}(z)}{sin^{2} \theta} - 1$ par rapport à $x$ :
 
+$0$
 $2\frac{dz}{dx} \cdot \frac{d^{2}z}{dx^{2}} = \frac{1}{sin^{2} \theta} \frac{d(n^{2})}{dz} \cdot \frac{dz}{dx}.$
 
 $0$
@@ -322,7 +328,8 @@ $\frac{d^{2}z}{dx^{2}} = \frac{-2\beta z}{2sin^{2} \theta} = -\frac{\beta}{sin^{
 $0 0$
 En posant $\alpha(x) = \frac{dz(x)}{dx}$, on a par définition $\frac{d\alpha(x)}{dx} = \frac{d^{2}z(x)}{dx^{2}}$, d'où le système annoncé :
 
-$\left\{\right\}\left\{ \frac{dz(x)}{dx} = \alpha(x)$
+$\left\{$
+$\right\}\left\{ \frac{dz(x)}{dx} = \alpha(x)$
 
 $\right\}\left\{\frac{d\alpha(x)}{dx} = -\frac{\beta}{sin^{2} \theta}_{0} z(x)$
 
@@ -330,12 +337,13 @@ $\square$
 
 **Commentaire du correcteur.** C'est un système linéaire harmonique en $z$ (pulsation
 $\sqrt{\beta}$
-mon$/$ t $\vert$ r $s$ e $i$ n $n$ t $\theta_{0}$ le $\vert$)s fi:glueressig3n,a4leertr7asdsuurseujseut)r, lmaêcmoehésriecnecen'edsut pmaosdeèxlpeli(ctirtaemjeecntotirdeemosacnidlléa.nte, comme le
+$/\vert sin\theta_{0}\vert$) : le signaler rassure sur la cohérence du modèle (trajectoire oscillante, comme le
+montrent les figures 3, 4 et 7 du sujet), même si ce n'est pas explicitement demandé.
 
 **Question 14**
 
-**Stratégie.** Relire la définition $\alpha = dz/dx$ à la lumière de la question 10. $\bigl( \bigr)$
-**Rédaction.** D'après la question 10, $tan\theta(x) = dx/dz$, donc $dz/dx = cot\theta(x) = tan \frac{\pi}{2} - \theta(x)$ .
+**Stratégie.** Relire la définition $\alpha = dz/dx$ à la lumière de la question 10.
+**Rédaction.** D'après la question 10, $tan\theta(x) = dx/dz$, donc $dz/dx = cot\theta(x) = tan\bigl(\frac{\pi}{2} - \theta(x)\bigr)$.
 Comme $\theta$ est l'angle du rayon par rapport à la verticale, $\frac{\pi}{2} - \theta$ est l'angle du rayon par rapport à
 l'horizontale. Ainsi :
 
@@ -353,7 +361,7 @@ fait explicitement ce lien, sans quoi les deux parties resteront cloisonnées da
 **Stratégie.** Résultat de cours (loi d'Ohm locale).
 
 **Rédaction.**
-$\vec j = \gamma E\vec$
+$\vec{j} = \gamma \vec{E}$
 $\square$
 
 **Commentaire du correcteur.** Question de cours strict; aucune subtilité, à traiter en une ligne.
@@ -361,7 +369,7 @@ $\square$
 **Question 16**
 
 **Stratégie.** On compare les ordres de grandeur des deux termes du membre de droite de Maxwell-
-Ampère, en estimant $\partial E\vec/\partial t$ par $\omega E$ pour une onde de pulsation $\omega$.
+Ampère, en estimant $\partial\vec{E}/\partial t$ par $\omega E$ pour une onde de pulsation $\omega$.
 
 **Rédaction.** En norme, le courant de conduction vaut $j = \gamma E$ et le courant de déplacement vaut
 $\varepsilon\vert\frac{\partial E\vec}{\partial t}\vert \sim \varepsilon\omega E$ pour une onde de pulsation $\omega$. Le courant de déplacement est négligeable devant le
@@ -382,39 +390,46 @@ transforme une identité algébrique en argument physique recevable.
 **Question 17**
 
 **Stratégie.** On combine Maxwell-Ampère (approximation précédente) et Maxwell-Faraday par
-un rotationnel croisé, en utilisant $div E\vec = 0$ (charge nulle).
-**Rédaction.** Dans l'approximation de la question 16, Maxwell-Ampère se réduit à $-r\rightarrow otB\vec = \mu_{0}\gamma E\vec$.
-En dérivant cette relation par rapport au temps, puis en utilisant Maxwell-Faraday $-r\rightarrow otE\vec = -\frac{\partial B\vec}{\partial t}$
+un rotationnel croisé, en utilisant $div \vec{E} = 0$ (charge nulle).
+$-\rightarrow$
+**Rédaction.** Dans l'approximation de la question 16, Maxwell-Ampère se réduit à $rot\vec{B} = \mu_{0}\gamma\vec{E}$.
+En dérivant cette relation par rapport au temps, puis en utilisant Maxwell-Faraday $rot\vec{E} = -\frac{\partial B\vec}{\partial t}$
+$-\rightarrow$
 
-pour remplacer $\frac{\partial}{\partial t}\bigl(-r\rightarrow otB\vec\bigr) = -r\rightarrow ot\Bigl(\frac{\partial B\vec}{\partial t}\Bigr) = --r\rightarrow ot-r\rightarrow otE\vec$ :
+pour remplacer $\frac{\partial}{\partial t} rot\vec{B} = rot \frac{\partial B\vec}{\partial t} = -rotrot\vec{E}$ :
+$\bigl(-\rightarrow \bigr) -\rightarrow\Bigl( \Bigr) -\rightarrow-\rightarrow$
 
-$\mu_{0}\gamma \frac{\partial E\vec}{\partial t} = \frac{\partial}{\partial t}\bigl(-r\rightarrow otB\vec\bigr) = --r\rightarrow ot-r\rightarrow otE\vec,$
+$\mu_{0}\gamma \frac{\partial E\vec}{\partial t} = \frac{\partial}{\partial t} rot\vec{B} = -rotrot\vec{E},$
+$\bigl(-\rightarrow \bigr) -\rightarrow-\rightarrow$
 
-soit $-r\rightarrow ot-r\rightarrow otE\vec = -\mu_{0}\gamma\frac{\partial E\vec}{\partial t}$. Or la formule d'analyse vectorielle donne $-r\rightarrow ot-r\rightarrow otE\vec = -g-ra\rightarrow d(divE\vec) - \Delta E\vec$.
+soit $rotrot\vec{E} = -\mu_{0}\gamma\frac{\partial E\vec}{\partial t}$. Or la formule d'analyse vectorielle donne $rotrot\vec{E} = grad(div\vec{E}) - \Delta\vec{E}$.
+$-\rightarrow-\rightarrow -\rightarrow-\rightarrow --\rightarrow$
 
-Comme $\rho = 0$ dans l'eau et $\varepsilon$ uniforme, l'équation de Maxwell-Gauss $div(\varepsilon E\vec) = \rho = 0$ donne
-$div E\vec = 0$. Il reste donc $-\Delta E\vec = -\mu_{0}\gamma\frac{\partial E\vec}{\partial t}$, soit :
+Comme $\rho = 0$ dans l'eau et $\varepsilon$ uniforme, l'équation de Maxwell-Gauss $div(\varepsilon\vec{E}) = \rho = 0$ donne
+$div \vec{E} = 0$. Il reste donc $-\Delta\vec{E} = -\mu_{0}\gamma\frac{\partial E\vec}{\partial t}$, soit :
 
-$\Delta E\vec - \mu_{0}\gamma \frac{\partial E\vec}{\partial t} = \vec0$
+$\Delta\vec{E} - \mu_{0}\gamma \frac{\partial E\vec}{\partial t} = \vec{0}$
 
 $\square$
-**Commentaire du correcteur.** L'étape à ne pas sauter est la nullité de $div E\vec$ : sans elle, le
-tdeermdieffu$-g$ s$-r$ i $a\rightarrow$ o $d$ n $(d$ ( $i$ e $v$ t $E\vec$ n$)$ onnededipsproapraaîgtatpiaosn)et: ll'eéqsiugantaiolenr deestdviaffluosriiosnannt.'est pas obtenue. C'est une équation
+**Commentaire du correcteur.** L'étape à ne pas sauter est la nullité de $div \vec{E}$ : sans elle, le
+$--\rightarrow$
+terme $grad(div\vec{E})$ ne disparaît pas et l'équation de diffusion n'est pas obtenue. C'est une équation
+de diffusion (et non de propagation) : le signaler est valorisant.
 
 **Question 18**
 
-**Stratégie.** On injecte l'onde plane $E\vec = E_{0}e^{i(\omega t-kz)}\vec{e}_{x}$ dans l'équation de diffusion de la question
+**Stratégie.** On injecte l'onde plane $\vec{E} = E_{0}e^{i(\omega t-kz)}\vec{e}_{x}$ dans l'équation de diffusion de la question
 17 : $\partial_{t} \rightarrow i\omega$ et $\Delta \rightarrow -k^{2}$ (dérivée seconde en $z$ uniquement).
 
-**Rédaction.** Avec $E\vec(x,y,z,t) = E_{0}e^{i(\omega t-kz)}\vec{e}_{x}$, on a $\Delta E\vec = -k^{2}E\vec$ et $\frac{\partial E\vec}{\partial t} = i\omega E\vec$. L'équation de
+**Rédaction.** Avec $\vec{E}(x,y,z,t) = E_{0}e^{i(\omega t-kz)}\vec{e}_{x}$, on a $\Delta\vec{E} = -k^{2}\vec{E}$ et $\frac{\partial E\vec}{\partial t} = i\omega\vec{E}$. L'équation de
 
 la question 17 devient $-k^{2} - i\mu_{0}\gamma\omega = 0$, soit :
 
 $k^{2} = -i\mu_{0}\gamma\omega.$
 
-Oapnpachraeîrtchneat $k$ urseolulesmlaenfot)rm: e $k_{2}k==aa_{2}\left(11-i\right)$ avec $aa_{2}($ r $1$ é$-$ el $2$ ( $i$ ch$-$ o $1$ ix$)$ g $=$ ui$-$ d $2$ é $i$ p $aa_{2}$ r. Elenréidsuenlttaifitavnisté$-$, o $2$ ù $iak_{2} == (-1i+\mu i\gamma)/\omega\delta$,
+On cherche $k$ sous la forme $k = a\left(1-i\right)$ avec $a$ réel (choix guidé par le résultat visé, où $k = (1+i)/\delta$
+apparaît naturellement) : $k^{2} = a^{2} 1 a^{2}(1-2i-1) = -2ia^{2}$. En identifiant $-2ia^{2} = -i\mu_{0}\gamma\omega$,
 $2 \frac{-i 2 =}{\mu_{0}\gamma\omega/2}$
-$0$
 on obtient $a = \mu_{0}\gamma\omega/2$, soit $a = \surd$ (racine positive, seule physiquement admissible comme
 on le vérifie à la question suivante). D'où :
 
@@ -424,28 +439,31 @@ $k = (1 - i) \frac{\mu_{0}\gamma\omega}{2}$ (et l'opposé $- k$, non retenu — 
 $\square$
 
 **Commentaire du correcteur.** L'équation $k^{2} = -i\mu_{0}\gamma\omega$ a deux racines complexes opposées :
-spleeeurclmheoelit'xadnpeaelcrydhsoeliaspimrhyloesiitbqiéounedesdigelanleav.aqUleunueerstdriéoepnloan1q9seu(eqosuntiido«end.qeuviindeoi»t ds'iarettcétnemueerntetlanbonondnieverragceinreesnan $z$ s $\rightarrow$ jus $+$ tifi $\infty$ er)
+seule l'analyse physique de la question 19 (onde qui doit s'atténuer et non diverger en $z \rightarrow +\infty$)
+permet de choisir le bon signe. Une réponse qui « devine » directement la bonne racine sans justifier
+le choix perd la moitié de la valeur de la question.
 
 **Question 19**
 
 **Stratégie.** On réécrit $e^{-ikz}$ avec $k = (1 - i)/\delta$ pour faire apparaître séparément la phase et
 l'atténuation, en choisissant le signe qui donne une onde atténuée (physiquement acceptable) et non
 amplifiée en profondeur.
-rete **R** nu **é** e **d** à **ac** la **tio** q **n** ue**.** sPtioosnon18s) $\delta$. A$:=$ lor $1$ s$/\bigl(\sqrt{\mu_{0}\gamma\omega/2}\bigr) = \sqrt{2/(\mu_{0}\gamma\omega)}$, de sorte que $k = (1 - i)/\delta$ (la racine
+$\sqrt{\mu_{0}\gamma\omega/2} \sqrt{2/(\mu_{0}\gamma\omega)}$
+**Rédaction.** Posons $\delta := 1/\bigl( \bigr) =$ , de sorte que $k = (1 - i)/\delta$ (la racine
+retenue à la question 18). Alors
 
 $-ikz = -i\frac{(1 - i)z}{\delta} = \frac{-i - 1}{\delta}z = -\frac{z}{\delta} - i\frac{z}{\delta},$
 
 donc $e^{-ikz} = e^{-z/\delta} e^{-iz/\delta}$, et
 
-$E\vec(x,y,z,t) = E_{0} e^{i\omega t} e^{-iz/\delta} e^{-z/\delta} \vec{e}_{x} = E_{0} e^{i}(^{\omega t-\frac{z}{\delta}}) e^{-z/\delta} \vec{e}_{x}$
+$\vec{E}(x,y,z,t) = E_{0} e^{i\omega t} e^{-iz/\delta} e^{-z/\delta} \vec{e}_{x} = E_{0} e^{i}(^{\omega t-\frac{z}{\delta}}) e^{-z/\delta} \vec{e}_{x}$
 
 avec
 $\surd$
 $\delta = \frac{2}{\mu_{0}\gamma\omega}$
 
-mNL'ueanmuttérirneiqarcuacecemipnetean,bt $k$,lep $=$ eotu$-$ dr $($ o $1f$ i$-$ t $=$ ê $i$ t $1)$ r$/0$ e $\delta0$ é,ckdaHortnzé,ne $\omega$ e,rca $=$ eitq $2$ uu $\pi$ ni $f$ jut $\approx$ esrt $6$ mifi$,3$ ee $\times ea^{+}1p^{z}0o_{5}^{/}s^{\delta}$ trdearidvio/ersri,gleeetacn $\mu$ hto $\gamma$ eixn $\omega$ d $z\approx$ e $\rightarrow$ s $1$ i $0$ g $+_{-}n_{6}$ e $\infty\times$ fa: $4$ ite $\times$ làl $6$ el$,$ a $3$ es $\times$ qtu $1$ pe $0$ s $h_{5}$ tyi $\approx$ osinq $2$ u1$,$ 8e $5$-.,
-
-$0$
+L'autre racine, $k = -(1-i)/\delta$, donnerait un terme $e^{+z/\delta}$ divergeant en $z \rightarrow +\infty$ : elle est physiquement inacceptable et doit être écartée, ce qui justifie a posteriori le choix de signe fait à la question 18.
+Numériquement, pour $f = 100$ kHz, $\omega = 2\pi f \approx 6,3\times10^{5}$ rad/s, et $\mu_{0}\gamma\omega \approx 10^{-6}\times4\times6,3\times10^{5} \approx 2,5$,
 d'où
 $\sqrt{2/2,5}$
 $\delta \approx \approx 0,9$ m
@@ -720,10 +738,12 @@ angle $\theta_{2}$ par rapport à la normale (verticale); par définition de la 
 
 $L_{2} = h tan\theta_{2}$
 
-dans les deux cas de figure. La distinction porte uniquement sur la valeur de $\theta_{2}$ : $\bigl( \bigr)$
+dans les deux cas de figure. La distinction porte uniquement sur la valeur de $\theta_{2}$ :
+$\bigl( \bigr)$
 — **Réfraction** : la loi de Snell-Descartes $sin\theta_{1}/c_{1} = sin\theta_{2}/c_{2}$ donne $\theta_{2} = arcsin \frac{c_{2}}{c_{1}} sin\theta_{1}$ , d'où
 
-$L_{2} = htan\bigl[arcsin\bigl(\frac{c_{2}}{c_{1}} sin\theta_{1}\bigr)\bigr]$.
+$\bigl[ \bigl( \bigr)\bigr]$
+$L_{2} = htan arcsin \frac{c_{2}}{c_{1}} sin\theta_{1}$ .
 
 — **Réflexion totale** : l'angle réfléchi est égal à l'angle incident, $\theta_{2} = \theta_{1}$ (loi de la réflexion), d'où
 $L_{2} = htan\theta_{1}$ : le rayon repart dans la couche $C_{1}$ dont il provient, avec le même angle par rapport
@@ -748,7 +768,8 @@ $\frac{c_{2}}{c_{1}} sin\theta_{i} \leq 1 \Leftarrow\Rightarrow sin\theta_{i} \l
 **Cas** $c_{2} > c_{1}$**.** Alors $c_{1}/c_{2} \in]0,1[$, et $arcsin(c_{1}/c_{2})$ est bien défini : comme $sin$ est croissante sur
 $[0,\pi/2]$, cette condition équivaut à
 
-$\theta_{i} \leq \theta_{c} := arcsin\bigl(\frac{c_{1}}{c_{2}}\bigr)$
+$\bigl( \bigr)$
+$\theta_{i} \leq \theta_{c} := arcsin \frac{c_{1}}{c_{2}}$
 
 (le rayon transmis existe si et seulement si $\theta_{i}$ est inférieur à cet angle critique). **Cas** $c_{2} \leq c_{1}$**.** Alors
 $c_{1}/c_{2} \geq 1$, la condition $sin\theta_{i} \leq c_{1}/c_{2}$ est automatiquement vérifiée pour tout $\theta_{i} \in [0,\pi/2[$ : il n'existe
@@ -865,7 +886,9 @@ qu'un bord vient d'être atteint.
 **Stratégie.** On assemble tous les morceaux précédents (calcul des célérités, test de réfraction/réflexion, mise à jour des listes, conditions aux limites) dans une boucle qui avance tant que
 l'abscisse reste inférieure à `distance_x_max`.
 **Rédaction.** L'angle d'émission étant donné par rapport à l'horizontale, on le convertit d'abord
-efi $=$ nx$-$ ea $1$ nla)g.ldeirpeacrtioranpipnoitritalàel(apvoesirttiifca:lele(r $\theta a^{1}$ yo $=$ n $\pi$ d$/$ e $2$ sc$-$ en $\vert$ da,ngdlier\_ecetmioinss $=$ ion $+\vert$) $1$, ;etnélegastiigfn:eildere `a` m `n` o `g` n `l` t `e` e `_`, `e` d `m` i `i` re `s` c `s` t `i` io `o` n `n`
+en angle par rapport à la verticale ( $\theta_{1} = \pi/2 - \vert$ angle\_emission $\vert$), et le signe de `angle_emission`
+fixe la direction initiale (positif : le rayon descend, direction $= +1$; négatif : il remonte, direction
+$= -1$).
 ```
 def trajet_rayon(x_emission, y_emission, angle_emission, h, distance_x_max):
 rayon = [(x_emission, y_emission)]
@@ -981,20 +1004,21 @@ Testé numériquement : `munk(0)` $\approx 1548,5$ m/s, `munk(1300)` $= 1500,0$ 
 m/s — valeurs cohérentes avec l'intervalle « $1450$ à $1550$ m/s » annoncé par l'énoncé et avec le
 minimum lisible sur la figure 8. $\square$
 
-**Commentaire du correcteur.** Il ne faut pas oublier le facteur $2$ dans $z\bar = 2(z - 1300)/1300$ :
+**Commentaire du correcteur.** Il ne faut pas oublier le facteur $2$ dans $\bar{z} = 2(z - 1300)/1300$ :
 une erreur fréquente est d'omettre ce facteur $2$, ce qui décale la position du minimum de célérité
 (question 44).
 
 **Question 40**
 
-$z\bar(z)$ **S** $=$ **tra** $2($ **t** $z$ **ég**$-$ **ie** $1$**.** $3$ D $00$ é$)$ r$/$ iv $1$ a $3$ t $0$ i $0$ onaffidenefoennct $z$ io.n composée : $c(z) = 1500\bigl(1 + 0,00737(z\bar(z) - 1 + e^{-z\bar(z)})\bigr)$ avec
+**Stratégie.** Dérivation de fonction composée : $c(z) = 1500\bigl(1 + 0,00737(\bar{z}(z) - 1 + e^{-\bar{z(}z)})\bigr)$ avec
+$\bar{z}(z) = 2(z - 1300)/1300$ affine en $z$.
 
-**Rédaction.** Avec $z\bar = \frac{2(z - 1300)}{1300}$, on a $\frac{dz\bar}{dz} = \frac{2}{1300}$. Par dérivation composée :
+**Rédaction.** Avec $\bar{z} = \frac{2(z - 1300)}{1300}$, on a $\frac{dz\bar}{dz} = \frac{2}{1300}$. Par dérivation composée :
 
-$\frac{dc}{dz} = 1500 \times 0,00737 \times \frac{dz\bar}{dz} \times \bigl(1 - e^{-z\bar}\bigr) = \frac{1500 \times 0,00737 \times 2}{1300}\bigl(1 - e^{-z\bar(z)}\bigr)$
+$\frac{dc}{dz} = 1500 \times 0,00737 \times \frac{dz\bar}{dz} \times \bigl(1 - e^{-\bar{z}}\bigr) = \frac{1500 \times 0,00737 \times 2}{1300}\bigl(1 - e^{-\bar{z(}z)}\bigr)$
 
-(le terme constant $-1$ dans $z\bar- 1 + e^{-z\bar}$ disparaît par dérivation, et $d(e^{-z\bar})/dz = -e^{-z\bar} \cdot dz\bar/dz$, d'où
-le signe $+$ devant $e^{-z\bar}$ après simplification). Numériquement, le préfacteur vaut $1500 \times 0,00737 \times$
+(le terme constant $-1$ dans $\bar{z}- 1 + e^{-\bar{z}}$ disparaît par dérivation, et $d(e^{-\bar{z}})/dz = -e^{-\bar{z}} \cdot d\bar{z}/dz$, d'où
+le signe $+$ devant $e^{-\bar{z}}$ après simplification). Numériquement, le préfacteur vaut $1500 \times 0,00737 \times$
 $2/1300 \approx 0,017 s^{-1}$.
 
 `def dmunk(z):`
@@ -1004,7 +1028,7 @@ return (1500 * 0.00737 * 2 / 1300) * (1 - exp(-zbar))
 ```
 $\square$
 
-**Commentaire du correcteur.** Vérification de signe utile : pour $z < 1300$, $z\bar < 0$ donc $e^{-z\bar} > 1$
+**Commentaire du correcteur.** Vérification de signe utile : pour $z < 1300$, $\bar{z} < 0$ donc $e^{-\bar{z}} > 1$
 donc $dc/dz < 0$ (célérité décroissante); pour $z > 1300$, $dc/dz > 0$ (croissante) : cela confirme, sans
 calcul supplémentaire, que $z = 1300$ m est bien un minimum, ce qui recoupe le résultat numérique
 de la question 41.
@@ -1190,8 +1214,8 @@ compliqué.
 **Stratégie.** On adopte la convention (cohérente avec la légende plein/vide des figures 10-11
 du sujet) où les lignes de la matrice de confusion correspondent à l'origine réelle (Animale puis
 
-Anthropique) et les colonnes à l'or $\bigl($ igine pr $\bigr)$ édite, dans le même ordre.
-$52 13$
+Anthropique) et les colonnes à l'origine prédite, dans le même ordre.
+$\bigl(52 13\bigr)$
 **Rédaction.** Avec la matrice (lignes : origine réelle Animale puis Anthropique; co-
 $22 48$
 lonnes : origine prédite, même ordre), le nombre total de sons testés est $52 + 13 + 22 + 48 = 135$.

@@ -181,7 +181,8 @@ d'avoir établi la symétrie de $M^{2}$ à la question précédente.
 
 **Stratégie.** Traduire le produit scalaire usuel en produit matriciel et utiliser $M^{\top} = -M$.
 
-$(MX$ **R**$)é_{\top}$ **d** $Y$ **ac** $=$ **tio** $Xn_{\top}$**.** $M$ P $o_{\top}$ u $Y$ r $x$. $,$ C $y$ o $\in$ mm $E$ ed $M$ e $c_{\top}$ oo $=$ rd$-$ on $M$ né(eqsu $X$ es$,$ t $Y$ ionda5n.1s)l,a base orthonormale $\mathscr{B}$, on a $(f(x) \vert y) =$
+**Rédaction.** Pour $x,y \in E$ de coordonnées $X,Y$ dans la base orthonormale $\mathscr{B}$, on a $(f(x) \vert y) =$
+$(MX)^{\top}Y = X^{\top}M^{\top}Y$ . Comme $M^{\top} = -M$ (question 5.1),
 
 $(f(x) \vert y) = X^{\top}(-M)Y = -X^{\top}MY = -(x \vert f(y)).$
 
@@ -196,8 +197,8 @@ invoquée aux questions 6.1, 6.3, 7 et 9.
 **Question 6.1**
 
 **Stratégie.** On utilise l'identité de la question 5.6 avec $x = y$ vecteur propre.
-don **R** c **édaction.** Pour tout $x \in E$, la question 5.6 donne $(f(x) \vert x) = -(x \vert f(x))$, soit $2(f(x) \vert x) = 0$,
-
+**Rédaction.** Pour tout $x \in E$, la question 5.6 donne $(f(x) \vert x) = -(x \vert f(x))$, soit $2(f(x) \vert x) = 0$,
+donc
 $\forall x \in E, (f(x) \vert x) = 0.$ ( $\ast$)
 
 Soit $\mu$ une valeur propre réelle de $f$, de vecteur propre $x /= 0$ : $f(x) = \mu x$. Alors $(\ast)$ donne $\mu\Vert x\Vert^{2} = 0$,
@@ -236,8 +237,8 @@ la question 5.6 au couple $(x,f(x))$ :
 
 $(f(x) \vert f(x)) = -(x \vert f(f(x))) = -(x \vert f^{2}(x)) = -\lambda(x \vert x) = -\lambda\Vert x\Vert^{2}.$
 
-$\lambda$ Or$/=(0f($ p $x$ a$)$ r $\vert$ h $f$ y $($ p $x$ o$)$ t$)$ hè $=$ se $\Vert$, $f(x)\Vert^{2} \geqslant 0$ et $\Vert x\Vert^{2} > 0$ (car $x /= 0$). Donc $-\lambda\Vert x\Vert^{2} \geqslant 0$, soit $\lambda \leqslant 0$. Comme
-
+Or $(f(x) \vert f(x)) = \Vert f(x)\Vert^{2} \geqslant 0$ et $\Vert x\Vert^{2} > 0$ (car $x /= 0$). Donc $-\lambda\Vert x\Vert^{2} \geqslant 0$, soit $\lambda \leqslant 0$. Comme
+$\lambda /= 0$ par hypothèse,
 $\lambda < 0 .$
 $\square$
 
@@ -298,7 +299,8 @@ liée équivaudrait précisément à $x$ vecteur propre de $f$, exclu par la que
 **Stratégie.** On montre l'inclusion $Vect(x,f(x)) \subset Im(f)$, puis on conclut avec la liberté établie
 en 8.1.
 **Rédaction.** D'une part, $f(x) \in Im(f)$ trivialement. D'autre part, comme $\lambda /= 0$,
-$x = \frac{1}{\lambda}f^{2}(x) = f\Bigl(\frac{1}{\lambda}f(x)\Bigr) \in Im(f).$
+$x = \frac{1}{\lambda}f (x) = f \frac{1}{\lambda}f(x) \in Im(f).$
+$2 \Bigl( \Bigr)$
 
 Donc $Vect(x,f(x)) \subset Im(f)$. Par la question 8.1, $(x,f(x))$ est libre, donc $Vect(x,f(x))$ est un
 sous-espace de dimension $2$, c'est-à-dire un plan vectoriel, inclus dans $Im(f)$ :
@@ -348,15 +350,18 @@ puisque $u$ n'est pas $f$-propre) : ce point s'obtient uniquement via la questio
 de la droite $ker(f)$. Alors $\mathscr{B}^{\prime} = (w,u,f(u),v,f(v))$ est une base de $E$ (concaténation d'une base de
 $ker(f)$ et d'une base de $Im(f)$, en somme directe). Calculons l'image de chaque vecteur de $\mathscr{B}^{\prime}$ par
 $f$ :
-——— $fff\left(fwu\right)(u$ e $=)$ s$)$ t $0$, $=$ pc $f$ aar $r_{2}($ d $wu$ é$)$ fi $\in=$ n $k$ it$-e$ i $r$ o $u($ n $f$,($)$ cl;eartr $u$ oi $\in$ siè $E$ me)v,escotietu $f$ r $($ d $f$ e $(u\mathscr{B}))^{\prime} =$: $f-(u1)\cdot=u$; $1 \cdot f(u)$;
+— $f\left(w\right) = 0$ car $w \in ker(f)$;
+— $f u$ est, par définition, le troisième vecteur de $\mathscr{B}^{\prime}$ : $f(u) = 1 \cdot f(u)$;
+— $f\left(f(u)) = f^{2}(u) = -u$ (car $u \in E_{-1}$), soit $f(f(u)) = -1 \cdot u$;
+— $f v) = 1 \cdot f(v)$, le cinquième vecteur de $\mathscr{B}^{\prime}$ ;
+— $f(f(v)) = f^{2}(v) = -3v$ (car $v \in E_{-3}$), soit $f(f(v)) = -3 \cdot v$.
+La matrice de $f$ dans la base $\mathscr{B}^{\prime}$ (colonnes = images des vecteurs de $\mathscr{B}^{\prime}$, dans l'ordre
+$(w,u,f(u),v,f(v))$) est donc
+$\left(0 0 0 0 0 \right)$
+$0 0 -1 0 0$
+$T = \left(0 1 0 0 0 \right),$
 
-—— $ff\left((vf)(v=))1=\cdot ff(^{2}v()v$,$)$ l $=$ e c$-$ in $3$ q $v$ ui(ècmare $v$ ve $\in$ ct $Ee^{-}u_{- \prime}^{1}r_{3}$)d,eso $\mathscr{B}$ i $t^{\prime} f$; $(f(v)) = -3 \cdot v$. $\prime$
-
-La matrice de $f$ dans la base $\mathscr{B}$ (colonnes = images des vecteurs de $\mathscr{B}$ , dans l'ordre
-$(w,u,f(u),v,f(v))$) est donc $\left(0 0 0 0 0 \right)$
-
-$T = \left(\left(000 100 -001 000 -003\right)\right),$
-
+$\left(0 0 0 0 -3\right)$
 $0 0 0 1 0$
 qui est exactement de la forme demandée avec
 
@@ -366,9 +371,9 @@ Cette matrice $T$ représente le même endomorphisme $f$ que $M$, dans une autre
 donc semblables. $\square$
 
 **Commentaire du correcteur.** Il est essentiel de fixer un ordre précis pour la base $\mathscr{B}^{\prime}$ et de s'y
-tenir : la matrice $T$ dépend $\bigl($ d $0$ e ce$-$ t $1$ o $\bigr)$ rdre (ici, l'ordre $(w,u,f(u),v,f(v))$ imposé $\bigl($ p $0$ ar $-$ la $3$ f $\bigr)$ orme même
-
-de $T$, qui isole un bloc $2\times2$ pour la valeur propre $-1$ de $f^{2}$ et un bloc pour $-3$).
+tenir : la matrice $T$ dépend de cet ordre (ici, l'ordre $(w,u,f(u),v,f(v))$ imposé par la forme même
+$\bigl(0 -1\bigr) 2 \bigl(0 -3\bigr)$
+de $T$, qui isole un bloc $2\times2$ pour la valeur propre $-1$ de $f$ et un bloc pour $-3$).
 $1 0 1 0$
 On vérifie a posteriori que chaque bloc, élevé au carré, redonne bien $-Id$ et $-3Id$ respectivement
 — un contrôle rapide et payant.
@@ -461,13 +466,14 @@ question 6.2.3. Ne traiter que $x > 0$ ici est donc essentiel, pas restrictif.
 **Rédaction.**
 $F_{0}(x) = \int_{0}^{1} \frac{dt}{x + t} = \bigl[ln(x + t)\bigr]_{0}^{1} = ln(x + 1) - ln(x).$
 
-$F_{0}(x) = ln\bigl(1 + \frac{1}{x}\bigr) .$
+$\bigl( \bigr)$
+$F_{0}(x) = ln 1 + \frac{1}{x} .$
 
 $\square$
 
-$l$ 5 $n$.4 $\bigl($ **C** $\frac{x+1}{x}$ po **o** u **m** $\bigr)$ r $=$ **m** $n =$ **e** $ln$ **n** $(0$ **t** $1$ **a** ( $+$ **i** o **r** ù **e** $1/P$ **d** $x)$ **u** $=$ e **c** s $0$ t **o**) **r** l.a **re** fo **c** r **t** m **eu** e **r** q**.** uÉi cpreirreme $ln$ tt $($ r $x$ a $+$ d' $1$ id$)$ e$-$ nti $l$ fi $n$ e $(x$ r$)$ disroeuctsemforemnteled'ruénsuultnaitqudee llaogqaureitshtimone
-
-$0$
+**Commentaire du correcteur.** Écrire $ln(x + 1) - ln(x)$ sous forme d'un unique logarithme
+$ln\bigl(\frac{x+1}{x}\bigr) = ln(1 + 1/x)$ est la forme qui permettra d'identifier directement le résultat de la question
+5.4 pour $n = 0$ (où $P_{0} = 0$).
 
 **Question 5.2**
 
@@ -494,11 +500,13 @@ $\frac{F_{k}(x)}{(-x)^{k}} = \frac{1}{k(-x)^{k}} - \frac{xF_{k-1}(x)}{(-x)^{k}}.
 
 Or $\frac{x}{(-x)^{k}} = \frac{-(-x)}{(-x)^{k}} = \frac{-1}{(-x)^{k-1}}$, donc $-\frac{xF_{k-1}(x)}{(-x)^{k}} = \frac{F_{k-1}(x)}{(-x)^{k-1}}$. Ainsi
 
-$\frac{F_{k}(x)}{(-x)^{k}} - \frac{F_{k-1}(x)}{(-x)^{k-1}} = \frac{1}{k(-x)^{k}} = \frac{1}{k} \cdot \frac{1}{(-1)^{k}x^{k}} = \frac{(-1)^{k}}{k} \bigl(\frac{1}{x}\bigr)^{k}$
+$\bigl( \bigr)^{k}$
+$\frac{F_{k}(x)}{(-x)^{k}} - \frac{F_{k-1}(x)}{(-x)^{k-1}} = \frac{1}{k(-x)^{k}} = \frac{1}{k} \cdot \frac{1}{(-1)^{k}x^{k}} = \frac{(-1)^{k}}{k} \frac{1}{x}$
 
 (en utilisant $(-1)^{-k} = (-1)^{k}$). Soit
 
-$\frac{F_{k}(x)}{(-x)^{k}} - \frac{F_{k-1}(x)}{(-x)^{k-1}} = \frac{(-1)^{k}}{k} \bigl(\frac{1}{x}\bigr)^{k} .$
+$\bigl( \bigr)^{k}$
+$\frac{F_{k}(x)}{(-x)^{k}} - \frac{F_{k-1}(x)}{(-x)^{k-1}} = \frac{(-1)^{k}}{k} \frac{1}{x} .$
 
 $\square$
 **Commentaire du correcteur.** Le calcul du signe $\frac{x}{(-x)^{k}} = \frac{-1}{(-x)^{k-1}}$ est le point le plus délicat
@@ -514,15 +522,18 @@ formule encadrée.
 reconnaît le polynôme de Taylor de $ln(1 + X)$.
 **Rédaction.** Sommons la relation de 5.3 pour $k$ allant de $1$ à $n$ ( $n \geqslant 1$) : la somme est télescopique,
 
-$\sum_{k=1}^{n}\bigl(\frac{F_{k}(x)}{(-x)^{k}} - \frac{F_{k-1}(x)}{(-x)^{k-1}}\bigr) = \frac{F_{n}(x)}{(-x)^{n}} - F_{0}(x) = \sum_{k=1}^{n} \frac{(-1)^{k}}{k} \bigl(\frac{1}{x}\bigr)^{k} .$
+$\sum_{k=1}^{n} \frac{F_{k}(x)}{(-x)^{k}} - \frac{F_{k-1}(x)}{(-x)^{k-1}} = \frac{F_{n}(x)}{(-x)^{n}} - F_{0}(x) = \sum_{k=1}^{n} \frac{(-1)^{k}}{k} \frac{1}{x} .$
+$\bigl( \bigr) \bigl( \bigr)^{k}$
 
 En utilisant $F_{0}(x) = ln(1 + 1/x)$ (question 5.1) :
 
-$\frac{F_{n}(x)}{(-x)^{n}} = ln\bigl(1 + \frac{1}{x}\bigr) + \sum_{k=1}^{n} \frac{(-1)^{k}}{k} \bigl(\frac{1}{x}\bigr)^{k} = ln\bigl(1 + \frac{1}{x}\bigr) - \sum_{k=1}^{n} \frac{(-1)^{k-1}}{k} \bigl(\frac{1}{x}\bigr)^{k} .$
+$\frac{F_{n}(x)}{(-x)^{n}} = ln 1 + \frac{1}{x} + \sum_{k=1}^{n} \frac{(-1)^{k}}{k} \frac{1}{x} = ln 1 + \frac{1}{x} - \sum_{k=1}^{n} \frac{(-1)^{k-1}}{k} \frac{1}{x} .$
+$\bigl( \bigr) \bigl( \bigr)^{k} \bigl( \bigr) \bigl( \bigr)^{k}$
 
 En posant $P_{n}(X) = \sum_{k=1}^{n} \frac{(-1)^{k-1}}{k}X^{k}$ (avec $P_{0} = 0$), on obtient pour tout $n \in \mathbb{N}$ :
 
-$F_{n}(x) = (-x)^{n} \bigl(ln\bigl(1 + \frac{1}{x}\bigr) - P_{n}\bigl(\frac{1}{x}\bigr)\bigr), P_{n}(X) = \sum_{k=1}^{n} \frac{(-1)^{k-1}}{k}X^{k} .$
+$F_{n}(x) = (-x) ln 1 + \frac{1}{x} - P_{n} \frac{1}{x} , P_{n}(X) = \sum_{k=1}^{n} \frac{(-1)^{k-1}}{k}X .$
+$n \bigl( \bigl( \bigr) \bigl( \bigr)\bigr) k$
 
 $\square$
 
@@ -570,8 +581,8 @@ classe $\mathcal{C}^{1}$ sur $\mathbb{R}_{+}$, de dérivée $K^{\prime}(x) = \fr
 
 Pour $J$ : posons $\psi(t) = \frac{e^{t} - 1}{t}$ pour $t > 0$. D'après la question 1, $e^{t} - 1 = t + \frac{t^{2}}{2} + o(t^{2})$, donc
 
-$\psi(t) =_{\ast} 1+ \frac{t}{2} +o(t) -_{t\rightarrow}-\rightarrow_{0} 1$. La fonction $\psi$, prolongée par $\psi(0) = 1$, est donc continue en $0$, et continue
-sur $\mathbb{R}_{+}$ comme quotient de fonctions continues à dénominateur non nul; elle est donc continue sur
+$\psi(t) = 1+ \frac{t}{2} +o(t) -_{t\rightarrow}-\rightarrow_{0} 1$. La fonction $\psi$, prolongée par $\psi(0) = 1$, est donc continue en $0$, et continue
+sur $\mathbb{R}_{+}^{\ast}$ comme quotient de fonctions continues à dénominateur non nul; elle est donc continue sur
 $\mathbb{R}_{+}$ tout entier. Le théorème fondamental de l'analyse donne alors que $J$ est de classe $\mathcal{C}^{1}$ sur $\mathbb{R}_{+}$,
 avec $J^{\prime}(x) = \psi(x) = \frac{e^{x} - 1}{x}$ pour $x > 0$ et $J^{\prime}(0) = 1$.
 
@@ -593,9 +604,9 @@ $K$, $J$, $ln$). Calculons :
 
 $L^{\prime}(x) = G^{\prime}(x)e^{x} + G(x)e^{x} - eK^{\prime}(x) + J^{\prime}(x) + \frac{1}{x}.$
 
-D'apr $è_{x}$ s 6.1, $G^{\prime}(x)e^{x} + G(x)e^{x} = e^{x}\bigl(- G(x) + \frac{e}{x+1} - \frac{1}{x}\bigr)+ G(x)e^{x} = \frac{e^{x+1}}{x + 1} - \frac{e^{x}}{x}$ (les deux termes en
+D'après 6.1, $G^{\prime}(x)e^{x} + G(x)e^{x} = e^{x}\bigl(- G(x) + \frac{e}{x+1} - \frac{1}{x}\bigr)+ G(x)e^{x} = \frac{e^{x+1}}{x + 1} - \frac{e^{x}}{x}$ (les deux termes en
 
-$G(x)e$ s'annulent). Donc
+$G(x)e^{x}$ s'annulent). Donc
 
 $L^{\prime}(x) = \frac{e^{x+1}}{x + 1} - \frac{e^{x}}{x} - e \cdot \frac{e^{x}}{1 + x} + \frac{e^{x} - 1}{x} + \frac{1}{x}.$
 
@@ -622,19 +633,21 @@ observant que $J$ et $K$, continues en $0$, restent bornées alors que $ln(x)$ d
 $G(x)e^{x} = C + eK(x) - J(x) - ln(x).$
 
 D'après la question 6.2.1, $K$ et $J$ sont continues en $0$ (avec $K(0) = J(0) = 0$), donc $eK(x) -$
-$J(x) -_{x}-_{\rightarrow}--_{0}\rightarrow_{+} 0$ : cette combinaison reste bornée au voisinage de $0^{+}$. En revanche, $-ln(x) -_{x}-_{\rightarrow}--_{0}\rightarrow_{+} +\infty$.
-
+$J(x) ----\rightarrow_{+} 0$ : cette combinaison reste bornée au voisinage de $0^{+}$. En revanche, $-ln(x) ----\rightarrow_{+} +\infty$.
+$x\rightarrow0 x\rightarrow0$
 Donc
-$G(x)e^{x} = -ln(x) + \bigl(C + eK(x) - J(x)\bigr) -_{x}-_{\rightarrow}--_{0}\rightarrow_{+} +\infty,$
-
+$G(x)e^{x} = -ln(x) + \bigl(C + eK(x) - J(x)\bigr) ----\rightarrow_{+} +\infty,$
+$x\rightarrow0$
 et comme $e^{x} \rightarrow 1$,
 $lim_{+} G(x) = +\infty .$
 $x\rightarrow0$
-Ddoenpclpursé,p $C$ on $+$ dé $e$ r $K$ an $($ t $x)$ d$-$ eva $J$ n $($ t $x)C\rightarrow+ eCK$ ( $($ u $x$ n$)$ e$-$ co $J$ n $($ s $x$ t$)$ a,nctee)qutainddoinsnqeu $G$ e $(-x)lne_{x}(x)\sim\rightarrow +-\infty ln($: $x$ l$)$ e, etetrcmoem$-$ me $lne(_{x}x)\sim$ es $1$ t,
+De plus, $C + eK(x) - J(x) \rightarrow C$ (une constante) tandis que $-ln(x) \rightarrow +\infty$ : le terme $-ln(x)$ est
+donc prépondérant devant $C + eK(x) - J(x)$, ce qui donne $G(x)e^{x} \sim_{+} -ln(x)$, et comme $e^{x} \sim 1$,
+$x\rightarrow0$
 
-$x\rightarrow0^{+}$
-
-$G(x)_{x\rightarrow}\sim_{0^{+}} -ln(x)\Bigl( = ln\frac{1}{x}\Bigr) .$
+$G(x) \sim_{+} -ln(x) = ln\frac{1}{x} .$
+$\Bigl( \Bigr)$
+$x\rightarrow0$
 
 $\square$
 
@@ -767,7 +780,9 @@ demi-plans fermés ( $x \geqslant 0$, $y \geqslant 0$, $x + y \leqslant 1$) avec
 **Stratégie.** Dérivées partielles directes.
 **Rédaction.** $\frac{\partial f}{\partial x}(x,y) = 4 - 8x - 4y$ et $\frac{\partial f}{\partial y}(x,y) = 1 - 4x - 2y$. Donc
 
-$\nabla f(x,y) = \bigl(41 -- 84xx -- 42yy\bigr) .$
+$\bigl(4 - 8x - 4y\bigr)$
+$\nabla f(x,y) = .$
+$1 - 4x - 2y$
 
 $\square$
 
@@ -781,8 +796,9 @@ classique).
 
 **Rédaction.** Un point critique $(x,y)$ vérifie
 
-$\Bigl\{4 - 8x - 4y = 0 \Leftarrow\Rightarrow \Bigl\{8x + 4y = 4 .$
-
+$\Bigl\{ \Bigl\{$
+$4 - 8x - 4y = 0 8x + 4y = 4$
+$\Leftarrow\Rightarrow .$
 $1 - 4x - 2y = 0 4x + 2y = 1$
 
 La première équation est exactement le double de la seconde ( $8x + 4y = 2(4x + 2y)$), donc si la
@@ -866,9 +882,8 @@ et doit être établi, non supposé.
 
 **Stratégie.** On revient à l'identification $\mathbb{V}(X) = f(p_{1},p_{2})$ (question 3) et aux contraintes
 $(p_{1},p_{2}) \in T$, $p_{3} = 1 - p_{1} - p_{2}$.
-$p +$ **R** $p$ **éd** $+$ **ac** $p$ **tio** $=$ **n** $1$**.** éLqauiqvualeesnttioenxa3ctaemmeonnttàré $(p\mathbb{V}(,Xp \right) \in=Tf$ ( $($ a $pv_{1}$ e$,$ c $p_{2}p)$, $=$ et $1$ le$-$ s $p$ co$-$ nt $p$ rainautetsom $p_{1}$ a$,$ t $p$ i $q_{2}$ u$,$ e $pm_{3}$ e $\in$ nt $[$ d $0,$ a $1$ n$]$ s,
-
-$1 2 3 1 2 3 1 2$
+**Rédaction.** La question 3 a montré $\mathbb{V}(X\right) = f(p_{1},p_{2})$, et les contraintes $p_{1},p_{2},p_{3} \in [0,1]$,
+$p_{1} + p_{2} + p_{3} = 1$ équivalent exactement à $(p_{1},p_{2} \in T$ (avec $p_{3} = 1 - p_{1} - p_{2}$ automatiquement dans
 $[0,1]$ dès que $(p_{1},p_{2}) \in T$). D'après la question 4.7 :
 — $\mathbb{V}(X)$ est **maximale**, égale à $1$, pour $(p_{1},p_{2}) = (\frac{1}{2},0)$, soit
 

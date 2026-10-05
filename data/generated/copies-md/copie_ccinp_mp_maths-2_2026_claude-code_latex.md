@@ -43,7 +43,9 @@ enfin Q19–Q20.
 
 Dans tout l'exercice, $a$ et $b$ sont réels avec $a /= 0$, $I = I_{3}$,
 
-$A = \left(\left(a +aa b a +aa b a +aa b\right)\right), J = \left(\left(111 111 111\right)\right),$ de sorte que $A = aJ + bI.$
+$\left(a + b a a \right) \left(1 1 1\right)$
+$A = \left( a a + b a \right), J = \left(1 1 1\right),$ de sorte que $A = aJ + bI.$
+$a a a + b 1 1 1$
 ### Q1
 
 **Stratégie.** Le rang se lit sur les colonnes, toutes égales. Pour diagonaliser sans déterminant
@@ -118,8 +120,8 @@ une base commune.
 polynôme minimal étant invariant par similitude, et le cours affirmant qu'une matrice est diagonalisable si et seulement si son polynôme minimal est scindé à racines simples, $\pi_{A}$ est le produit des
 $(X - \lambda)$ pour $\lambda$ parcourant l'ensemble des valeurs propres de $A$ (les racines du polynôme minimal
 sont exactement les valeurs propres). Or $Sp(A) = \{b, 3a+b\}$, et ces deux réels sont distincts puisque
-$3a /= 0$. Donc $\bigl( \bigr)$
-$\pi_{A} = (X - b) X - (3a + b) = (X - b)(X - 3a - b)$
+$3a /= 0$. Donc
+$\pi_{A} = (X - b)\bigl(X - (3a + b)\bigr) = (X - b)(X - 3a - b)$
 
 $\square$
 
@@ -169,10 +171,15 @@ $\forall k \geqslant 1, J^{k} = 3^{k-1}J$
 
 Les matrices $aJ$ et $bI$ commutent ( $I$ commute avec tout), donc le binôme de Newton s'applique :
 pour $n \in \mathbb{N}$,
-$A^{n} = (aJ + bI)^{n} = \sum_{k=0}^{n}\bigl(nk\bigr)a^{k}b^{n-k}J^{k} = b^{n}I + \sum_{k=1}^{n}\bigl(nk\bigr)a^{k}b^{n-k}3^{k-1}J.$
+$A = (aJ + bI) = \sum_{k=0}^{n} a b J = b I + \sum_{k=1}^{n} a b 3 J.$
+$n n \bigl(n\bigr) k n_{-k} k n \bigl(n\bigr) k n_{-k} k_{-1}$
+$k k$
 
-Or $\sum_{k=1}^{n}\bigl(nk\bigr)a^{k}b^{n-k}3^{k-1} = \frac{1}{3} \sum^{n}\bigl(nk\bigr)(3a)^{k}b^{n-k} = \frac{1}{3} \Bigl[\sum^{n}\bigl(nk\bigr)(3a)^{k}b^{n-k} - b^{n}\Bigr] = \frac{(3a + b)^{n} - b^{n}}{3}.$
+Or
+$\sum_{k=1}^{n} a b 3 = \frac{1}{3} \sum^{n} (3a) b = \frac{1}{3} \sum^{n} (3a) b - b = \frac{(3a + b)^{n} - b^{n}}{3}.$
+$\bigl(n\bigr) k n_{-k} k_{-1} \bigl(n\bigr) k n_{-k} \Bigl[ \bigl(n\bigr) k n_{-k} n\Bigr]$
 
+$k k k$
 $\frac{k=1 k=0}{n n}$
 $\forall n \in \mathbb{N}, A = b I + \frac{\lambda^{n} - b^{n}}{3} J$ avec $\lambda = 3a + b$
 
@@ -189,7 +196,8 @@ somme binomiale ne répond pas à la question.
 
 ## Exercice 2
 
-$k \in$ I $\left[$ c $0$ i$,nn -\in 1\mathbb{N}\right]^{\ast}$,dé $P$ sig $=$ ne $a^{0}$ le $+$ s r $aa^{1}$ c $X$ ine $+$ s $n\cdot\cdot$-i $\cdot$ è $+$ me $as^{n-}d^{1}$ e $X$ l$'^{n}u^{-}n^{1}$ ité $\in$. O $\mathbb{R}[$ n $X$ v$]$ eeusttédtaebdliergré $n - 1$, et $\omega^{k} = e^{2ik\pi/n}$ pour
+Ici $n \in \mathbb{N}^{\ast}$, $P = a_{0} + a_{1}X + \cdot\cdot\cdot + a_{n-1}X^{n-1} \in \mathbb{R}[X]$ est de degré $n - 1$, et $\omega_{k} = e^{2ik\pi/n}$ pour
+$k \in \left[0,n - 1\right]$ désigne les racines $n$-ièmes de l'unité. On veut établir
 
 $(\ast) P(\omega_{1})P(\omega_{2})\cdot\cdot\cdot P(\omega_{n-1}) \in \mathbb{R}.$
 ### Q5
@@ -208,9 +216,9 @@ $P(j) = 1 + 2j + 3j^{2}, P(j^{2}) = 1 + 2j^{2} + 3j^{4} = 1 + 3j + 2j^{2}.$
 
 Développons :
 
-$P(j)P(j^{2}) = 1 \cdot 1 + 2j \cdot 2j^{2} + 3j^{2} \cdot 3j +(1 \cdot 3j + 2j \cdot 1 + 3j^{2} \cdot 2j^{2})+(1 \cdot 2j^{2} + 2j \cdot 3j + 3j^{2} \cdot 1),$
-$\{ =_{1+4j^{3}}\}_{+}\{_{9j^{3}=14} \} \{ =_{3j+2j}\}_{+}\{_{6j^{4}=11j} \} \{ =_{2j^{2}+6j^{2}}\}_{+}\{_{3j^{2}=11j^{2}} \}$
+$P(j)P(j^{2}) = \{1 \cdot 1 + 2j \cdot 2\}j\{^{2} + 3j^{2} \cdot 3j\}+\{(1 \cdot 3j + 2j \cdot\}1\{ + 3j^{2} \cdot 2j^{2}\})+\{(1 \cdot 2j^{2} + 2j\}\cdot\{3j + 3j^{2} \cdot 1\}),$
 
+$=1+4j^{3}+9j^{3}=14 =3j+2j+6j^{4}=11j =2j^{2}+6j^{2}+3j^{2}=11j^{2}$
 d'où, avec $j + j^{2} = -1$,
 
 $P(j)P(j^{2}) = 14 + 11(j + j^{2}) = 14 - 11 = 3.$
@@ -225,7 +233,8 @@ différents (un polynôme comme $1 + X + X^{2}$ ou $1 + X^{2}$ ne convient pas).
 $2 2 4 2 \frac{u}{j} 2$
 s'obtient en remplaçant $X j$ , donc le terme $3X$ devient $3j = 3j$ et non $3j$ . Enfin $= j$ : le
 $2 \frac{par}{P(j)} 2$
-sperogdéuniétra $P$ li $($ s $j$ e$)P$ pa $($ s $j$ t$)$ el $=$ le $P$ qu $(j$ e$)$ lle à $n=$ qu $\vert P$ el $($ c $j$ o$)$ n $\vert$ queset. même un réel positif, remarque valable ici mais qui ne
+produit $P(j)P(j ) = P(j) = \vert P(j)\vert$ est même un réel positif, remarque valable ici mais qui ne
+se généralise pas telle quelle à $n$ quelconque.
 ### Q6
 
 **Stratégie.** $XI_{n}-J$ n'a que deux coefficients non nuls sur sa première colonne : un développement
@@ -254,8 +263,11 @@ $\chi_{J} = X \cdot X^{n-1} + (-1)^{n+2}(-1)^{n-1} = X^{n} + (-1)^{2n+1} = X^{n}
 
 $\chi_{J} = X^{n} - 1$
 
-**Remarque.** Vérification indépendante : pour $n = 3$, $M = \left(\left(-X01 -X01 -X01\right)\right)$ et la règle de Sarru $\square$ s
+$\square$
 
+$\left( X -1 0 \right)$
+**Remarque.** Vérification indépendante : pour $n = 3$, $M = \left( 0 X -1\right)$ et la règle de Sarrus
+$-1 0 X$
 donne $detM = X^{3} - 1$.
 
 **Commentaire du correcteur.** Le piège est le signe : le cofacteur associé à la position $(n,1)$ vaut
@@ -272,17 +284,21 @@ crans modulo $n$. Il suffit donc de repérer la position des coefficients de $P(
 **Rédaction.** Les coefficients de $J$ s'écrivent $J_{i,j} = 1$ si $j \equiv i + 1 [n]$, et $0$ sinon. Une récurrence
 immédiate sur $k$ donne alors, pour tout $k \in \mathbb{N}$,
 
-$(J_{k})_{i,j} = \Bigl\{1$ si $j \equiv i + k [n],$
-
+$\Bigl\{$
+$k 1$ si $j \equiv i + k [n],$
+$(J )_{i,j} =$
 $0$ sinon,
 
 (l'hérédité résulte de $(J^{k+1})_{i,j} = \sum_{\ell}(J^{k})_{i,\ell}J_{\ell,j}$, où un seul terme est non nul, celui d'indice $\ell \equiv i+k$,
 et il vaut $1$ exactement lorsque $j \equiv \ell + 1 \equiv i + k + 1$).
-coloPnonuer $jk\equiv\in i +\left[0k,n[n-]$. $1$ E $\right]$ nfisxoém, mchaanqtu, e ligne de $J^{k}$ contient donc un unique coefficient non nul, en
+Pour $k \in \left[0,n - 1\right]$ fixé, chaque ligne de $J^{k}$ contient donc un unique coefficient non nul, en
+colonne $j \equiv i + k [n]$. En sommant,
 
 $\bigl(P(J)\bigr)_{i,j} = \sum_{k=0}^{n-1}a_{k} (J^{k})_{i,j} = a_{(j-i) mod n},$
 
-pldiug'unisneqeu(c $i$'ua $=$ sne $1$ sv)eeuerlsstilnaadidnicrseoii $(k$ t $ae_{0}\in$:$,a$ c $\left['_{1}0$ e$,,$ s$.n$ t$..$ e$-,$ x $a$ a $1_{n}$ c $\right]_{-}$ te $v_{1}$ mé$)$,reiefintetpl $j$ aas $\equiv$ msea $i$ rt $+$ driec $k$ ela $[An$ l$]$ i,dgneàels' $i$ éanvàoolniarcé $k$ li.g $=$ ne $(ij+-1i)$ d $m$ éc $o$ a $d$ le $n$ l.esLcaopeffirecmieinèrtes
+puisqu'un seul indice $k \in \left[0,n - 1\right]$ vérifie $j \equiv i + k [n]$, à savoir $k = (j - i) mod n$. La première
+ligne ( $i = 1$) est ainsi $(a_{0},a_{1},...,a_{n-1})$, et passer de la ligne $i$ à la ligne $i + 1$ décale les coefficients
+d'une case vers la droite : c'est exactement la matrice $A$ de l'énoncé.
 
 $A = P(J)$
 
@@ -331,9 +347,9 @@ l'hyperplan $H = \{x \in \mathbb{R}^{n} : x_{1} + \cdot\cdot\cdot + x_{n} = 0\}$
 l'endomorphisme induit sur $H$ est alors un réel, et c'est précisément le produit cherché.
 **Rédaction.** Le cas $n = 1$ est trivial (produit vide, égal à $1 \in \mathbb{R}$); supposons $n \geqslant 2$.
 
-cl'heanctÉuietnarp $($ de $j$ e1s$-$: $ai$ d$)$ ee $m$ uxx $o$ a $d$ rcet $n$ leamtdieoéncntrsitudneuensoefomfiosm,iseec.thDial'qaeunpervèéasléQdme7e,mn $A$ t $ê^{i}m^{,}d^{j}$ ee $=\left[$ d $0a$ e$,^{(}n^{j}c^{-}$ h$-^{i}a^{)}$ q $1^{m}$ u $\right]^{o}e^{d}$: $c^{n}$ coh.lÀaoqn $i$ unfieex.liéAg,nvloeecrds $u$ qeu $=A$ e $j_{t}$ c $($ od $1$ né$,$ tc $1$ ir$,$ ei$.$ nt$.$ t $\left[.1$ d$,,1$ o $n)$ n $\right]$ c:,
-
-$k$
+Étape 1 : deux relations de somme. D'après Q7, $A_{i,j} = a_{(j-i) mod n}$. À $i$ fixé, lorsque $j$ décrit $\left[1,n\right]$,
+l'entier $(j - i) mod n$ décrit une fois chaque élément de $\left[0,n - 1\right]$ : chaque ligne de $A$ contient donc
+chacun des $a_{k}$ exactement une fois, et il en va de même de chaque colonne. Avec $u =^{t}(1,1,...,1)$ :
 
 $Au = P(1)u$ et $tAu = P(1)u,$ où $P(1) = \sum_{k=0}^{n-1}a_{k}.$
 
@@ -346,7 +362,10 @@ donc $Ax \in H$ : $H$ est stable par $A$. Par ailleurs $tuu = n /= 0$, donc $u \
 
 Étape 3 : forme réduite réelle. Soit $(u_{1},...,u_{n-1})$ une base réelle de $H$ ; alors $\mathcal{B} = (u,u_{1},...,u_{n-1})$
 est une base de $\mathbb{R}^{n}$ et, puisque $Au = P(1)u$ et $Au_{j} \in H$, la matrice de $A$ dans $\mathcal{B}$ est diagonale par
-blocs : $Mat_{\mathcal{B}}(A) = \bigl(P0(1) M0 \bigr), M \in \mathcal{M}_{n-1}(\mathbb{R}).$
+blocs :
+$\bigl(P(1) 0 \bigr)$
+$Mat_{\mathcal{B}}(A) = , M \in \mathcal{M}_{n-1}(\mathbb{R}).$
+$0 M$
 
 Le polynôme caractéristique étant invariant par changement de base, $\chi_{A} = (X - P(1))\chi_{M}$, avec
 $\chi_{M} \in \mathbb{R}[X]$ car $M$ est réelle.
@@ -365,7 +384,9 @@ $\prod_{k=1}^{n-1}P(\omega_{k}) = (-1)^{n-1}\chi_{M}(0) = detM \in \mathbb{R}$
 ce qui est exactement le résultat $(\ast)$. $\square$
 
 **rque.** érification directe, indépendante de tout l'exercice : $P$ étant à coefficients réels,
-$d^{\frac{Rema}{P(\omega_{k})}}$ uit est $=$ do $P$ n $(c^{\frac{V}{k}}\omega$ le$)$ p $=$ rod $P$ u $($ i $\omega t^{n}l^{-}u^{k}$ i-$)$ m, êemt e $k$, $\mapsto$ qui $n$ es$-$ t a $k$ inessitruéenle. Sinuvroll'uetxieomnpdlee d $\left[1$ e$,$ Q $n$ 5$-$, $d1e\right]t$. $M$ Levcaountjubgieuné $3$ d.u pro-
+$\frac{Rema}{P(\omega_{k})} = P(^{\frac{V}{k}}\omega ) = P(\omega_{n-k})$, et $k \mapsto n - k$ est une involution de $\left[1,n - 1\right]$. Le conjugué du pro-
+
+duit est donc le produit lui-même, qui est ainsi réel. Sur l'exemple de Q5, $detM$ vaut bien $3$.
 
 $Im$
 $\omega_{2} \omega_{1}$
@@ -398,8 +419,8 @@ notation de l'énoncé, en précisant à chaque fois lequel des deux rôles $n$ 
 **Q10.a)**
 
 **Stratégie.** L'énoncé définit $p_{F}(x)$ comme l'unique vecteur de $F$ tel que $x-p_{F}(x) \in F^{\perp}$. Il suffit
-dpoanrcl'udneivciétréifiaedrmqiusee.le vecteur candidat $y = \sum_{i}\langle x \vert e_{i}\rangle e_{i}$ possède ces deux propriétés, et de conclure
-
+donc de vérifier que le vecteur candidat $y = \sum_{i}\langle x \vert e_{i}\rangle e_{i}$ possède ces deux propriétés, et de conclure
+par l'unicité admise.
 **Rédaction.** Soit $x \in E$ et $y = \sum_{i=0}^{n}\langle x \vert e_{i}\rangle e_{i}$. Comme combinaison linéaire des $e_{i}$, $y \in F$.
 
 Soit $j \in \left[0,n\right]$. Par bilinéarité du produit scalaire et orthonormalité de la base ( $\langle e_{i} \vert e_{j}\rangle = \delta_{i,j}$) :
@@ -418,7 +439,8 @@ $\square$
 
 **Stratégie.** Deux applications du théorème de Pythagore : l'une sur la décomposition $x = p_{F}(x)+$
 $(x - p_{F}(x))$, l'autre sur la famille orthonormale $(e_{i})$.
-vect **R** eu **é** r **d** s **a** $p$ **ct** e **i** t **o** $x$ **n.**$-$ P $p$ ossoonnst o $p$ r $=$ tho $pg^{F}$ o $($ n $x$ a$)$ u.xP.aLredtéhfiénoirtèiomne $p$ de $\in$ P $F$ ytehta $x$ go$-$ re $p$ a $\in$ pp $F$ li $q^{\perp}$ u,édàon $x$ c $=\langle pp\vert+x(-x -p\rangle p=)$ d $0$ o:nnlees
+**Rédaction.** Posons $p = p_{F}(x)$. Par définition $p \in F$ et $x - p \in F^{\perp}$, donc $\langle p \vert x - p\rangle = 0$ : les
+vecteurs $p$ et $x - p$ sont orthogonaux. Le théorème de Pythagore appliqué à $x = p + (x - p)$ donne
 
 $\Vert x\Vert^{2} = \Vert p\Vert^{2} + \Vert x - p\Vert^{2} \geqslant \Vert p\Vert^{2},$
 
@@ -457,8 +479,9 @@ n'est pas gratuite : elle vient de $p \in F$ et $x - p \in F^{\perp}$. Écrire $
 revient à supposer ce qu'on démontre.
 ### Q11
 
-ddoonm **S** tin **t** l' **r** aé **a** tni **t** oo **é** nn **g** c **i** pé **e** o**.** guaLrr'ali'nnitnéigttéagll'iritnaétbéi $\vert$ gl $a$ irt $b$ aé $\vert$ bd $\leqslant$ ileité $f^{\frac{a^{2}+b^{2}}{2}}$. $g e^{-t}$ v:ielnetpdroududiétveselopmpaejmoreentpadr'uunnecasorrmé.mEelldeesdeertuxenfosunictteiodnes
-
+**Stratégie.** L'inégalité $\vert ab\vert \leqslant \frac{a^{2}+b^{2}}{2}$ vient du développement d'un carré. Elle sert ensuite de
+domination pour l'intégrabilité de $fg e^{-t}$ : le produit se majore par une somme de deux fonctions
+dont l'énoncé garantit l'intégrabilité.
 **Rédaction.** Soit $(a,b) \in \mathbb{R}^{2}$. On a $\bigl(\vert a\vert - \vert b\vert\bigr)^{2} \geqslant 0$, soit $a^{2} + b^{2} - 2\vert a\vert\vert b\vert \geqslant 0$, c'est-à-dire
 
 $\vert ab\vert = \vert a\vert\vert b\vert \leqslant \frac{a^{2} + b^{2}}{2}$
@@ -467,7 +490,8 @@ Soient maintenant $f,g \in E$. La fonction $\varphi : t \mapsto f(t)g(t)e^{-t}$ 
 comme produit de fonctions continues. Pour tout $t \in I$, l'inégalité précédente appliquée à $a = f(t)$
 et $b = g(t)$, multipliée par $e^{-t} > 0$, donne
 
-$\vert\varphi(t)\vert = \vert f(t)g(t)\vert e^{-t} \leqslant \frac{1}{2}\Bigl(f(t)^{2}e^{-t} + g(t)^{2}e^{-t}\Bigr).$
+$\vert\varphi(t)\vert = \vert f(t)g(t)\vert e \leqslant \frac{1}{2} f(t) e + g(t) e .$
+$-_{t} \Bigl( 2 -_{t} 2 -_{t}\Bigr)$
 
 Or $t \mapsto f(t)^{2}e^{-t}$ et $t \mapsto g(t)^{2}e^{-t}$ sont intégrables sur $I$ par définition de $E$, donc leur demi-somme
 l'est aussi (l'ensemble des fonctions intégrables sur $I$ est un espace vectoriel). Par le théorème de
@@ -477,8 +501,8 @@ $\forall(f,g) \in E^{2}, t \mapsto f(t)g(t)e^{-t}$ est intégrable sur $I$
 
 $\square$
 
-est **C** un **o** e **m** p **m** ro **e** p **n** ri **t** é **a** t **i** é **re** de **d** l **u** a **c** v **o** a **r** le **r** u **e** r **ct** a **e** b **u** so **r.** luLea. Cm'aesjotrpartéiocnisédmoietnptoproteurrqsuuroi $\vert\varphi$ l' $\vert$ é,neotnncoénfasiutra $\varphi$ pp:alr'ianîttéregr $\vert$ a $a$ b $b$ i $\vert$ liteét
-
+**Commentaire du correcteur.** La majoration doit porter sur $\vert\varphi\vert$, et non sur $\varphi$ : l'intégrabilité
+est une propriété de la valeur absolue. C'est précisément pourquoi l'énoncé fait apparaître $\vert ab\vert$ et
 non $ab$ en Q11 — la version sans valeur absolue, $ab \leqslant \frac{a^{2}+b^{2}}{2}$, est vraie mais insuffisante ici.
 ### Q12
 
@@ -500,11 +524,11 @@ $\langle \vert \rangle$ est un produit scalaire. L'application est bien définie
 
 — symétrique : $f(t)g(t) = g(t)f(t)$;
 — bilinéaire : par linéarité de l'intégrale sur les fonctions intégrables — pour $f_{1},f_{2},g \in E$ et $\lambda \in \mathbb{R}$,
-l $g$ e $\rangle$ s $+$ tr $\lambda$ o $\langle$ is $f$ fo $\vert$ n $g$ c $\rangle$ t;iolanslin $f_{1}$ é $g$ a $e$ r $i^{-}t^{t}$ é, à $f_{2}$ d $g$ r $eo^{-}$ i $t^{t}$ eest'e $($ n $fs_{1}$ u $+$ it p $\lambda$ a $fr_{2})$ s $g$ y $em^{-}é^{t}$ tsroien;t intégrables, et $\langle f_{1} + \lambda f_{2} \vert g\rangle = \langle f_{1} \vert$
-
-$2$
-—— pddoé'isfininttiéivegera::les $\langle$ i $f$ n $\langle$ u $\vert f$ l $f$ le $\rangle\vert$; $=f$ d' $\rangle$ a $\int_{0}^{+\infty}$ p $=$ rès $0f$,le $($ l $t$ at$)h^{2}$ éf $e$ o $o^{-}$ n $r^{t}$ èc $d$ mt $t$ ioe $\geqslant$ ndu $0t$ cc $\mapsto$ oaurr $f$ ls',i $($ n $t$ e$)$ t $l^{2}$ éle $eg^{-}$ rea $s^{t}$ tnedidsetenecstotiqnputioensmuiteei,fn;tpnousiltleivseuret $I$.inCtoémgrmabele $e_{-}s_{t}$ u $>$ r $I0$,,
-
+les trois fonctions $f_{1}ge^{-t}$, $f_{2}ge^{-t}$ et $(f_{1} + \lambda f_{2})ge^{-t}$ sont intégrables, et $\langle f_{1} + \lambda f_{2} \vert g\rangle = \langle f_{1} \vert$
+$g\rangle + \lambda\langle f_{2} \vert g\rangle$; la linéarité à droite s'ensuit par symétrie;
+— positive : $\langle f \vert f\rangle = \int_{0}^{+\infty} f(t)^{2}e^{-t} dt \geqslant 0$ car l'intégrande est positif;
+— définie : si $\langle f \vert f\rangle = 0$, la fonction $t \mapsto f(t)^{2}e^{-t}$ est continue, positive et intégrable sur $I$,
+d'intégrale nulle; d'après le théorème du cours, elle est identiquement nulle sur $I$. Comme $e^{-t} > 0$,
 on en déduit $f(t)^{2} = 0$ puis $f(t) = 0$ pour tout $t \in I$, soit $f = 0$.
 
 $E$ est un $\mathbb{R}$-espace vectoriel et $\langle f \vert g\rangle = \int_{0}^{+\infty} f(t)g(t)e^{-t}dt$ y est un produit scalaire
@@ -522,17 +546,19 @@ même espace de fonctions. L'intégrabilité de $P(t)^{2}e^{-t}$ est un cas d'é
 **Rédaction.** Soit $P \in \mathbb{R}_{n}[X]$, identifié à sa fonction polynomiale. Elle est continue sur $I$. La
 fonction $t \mapsto P(t)^{2}e^{-t}$ est continue sur $I$, et par croissances comparées
 
-$t^{2} P(t)^{2}e^{-t} -_{t}-_{\rightarrow}-_{+}-_{\infty}\rightarrow 0$ donc $P(t)^{2}e^{-t} t_{\rightarrow}=_{+\infty} o\bigl(\frac{1}{t^{2}}\bigr).$
+$2 2 -_{t} 2 -_{t} \bigl( \bigr)$
+$t P(t) e -_{t}-_{\rightarrow}-_{+}-_{\infty}\rightarrow 0$ donc $P(t) e t_{\rightarrow}=_{+\infty} o \frac{1}{t^{2}} .$
 
-spCuoorsmi $[$ t $0$ miv$,$ e $1$ e,$]$. $t$ eFl $\mapsto$ leinea $1$ sl$/$ te $t$ m $i^{2}$ netenésgttr $t$ ainb $\mapsto$ tléeg $P$ sru $($ a $t$ rb$)$ l $[_{2}$ e $1e,_{-}$ s $+u_{t}\infty$ res $\left[$ t $1$;$,$ ie $+$ nltl $\infty$ éege $[$ rsa(tbidnleteéspgulrurasl $I$ ecoedtnet $P$ iRnu $\in$ ieem $E$ sau.nrnle, s $\alpha$ eg $=$ me $2$ n $>$ t $[01,$) $1]$ e,tdqounec i $P$ n $t^{2}$ é $eg^{-}r^{t}$ abeslet
-
+Comme $t \mapsto 1/t^{2}$ est intégrable sur $\left[1,+\infty[$ (intégrale de Riemann, $\alpha = 2 > 1$) et que $P^{2}e^{-t}$ est
+positive, elle est intégrable sur $[1,+\infty$ ; elle est de plus continue sur le segment $[0,1]$, donc intégrable
+sur $[0,1]$. Finalement $t \mapsto P(t)^{2}e^{-t}$ est intégrable sur $I$ et $P \in E$.
 Ainsi $F = \mathbb{R}_{n}[X] \subset E$. Or $F$ est un sous-espace vectoriel de l'espace des fonctions de $I$ dans $\mathbb{R}$
 (image de $\mathbb{R}_{n}[X]$ par l'application linéaire « fonction polynomiale associée »), et $F \subset E$ : donc
 
 $F = \mathbb{R}_{n}[X]$ est un sous-espace vectoriel de $E,$ de dimension $n + 1$
 
-La dimension vaut $n+1$ car l'application $P \mapsto P$ est injective : un polynôme dont la fonction associée
-s'annule sur $I$, ensemble infini, est le polynôm $\widetilde{e}$ nul. $\square$
+La dimension vaut $n+1$ car l'application $P \mapsto \widetilde{P}$ est injective : un polynôme dont la fonction associée
+s'annule sur $I$, ensemble infini, est le polynôme nul. $\square$
 
 **Commentaire du correcteur.** Deux automatismes à afficher : la croissance comparée « exponentielle contre polynôme » est le seul argument recevable pour l'intégrabilité en $+\infty$, et il faut
 la formuler comme une comparaison à une fonction intégrable de référence; le comportement en $0$
@@ -552,7 +578,10 @@ $u^{(k)}(x) = \frac{n!}{(n - k)!} x^{n-k} (0 \leqslant k \leqslant n), v^{(m)}(x
 
 Soit $p \in \mathbb{N}$ avec $p \leqslant n$. La formule de Leibniz appliquée à $h_{n} = uv$ donne
 
-$\forall x \in \mathbb{R}, h_{n}^{(p)}(x) = \sum_{k=0}^{p}\bigl(kp\bigr)u^{(k)}(x)v^{(p-k)}(x) = e\sum_{k=0}^{-x}^{p}(-1)^{p-k}\bigl(kp\bigr)\frac{n!}{(n - k)!} x^{n-k}$
+$\forall x \in \mathbb{R}, h_{n} (x) = \sum_{k=0}^{p} u (x)v (x) = e\sum_{k=0}^{-x}(-1) \frac{n!}{(n - k)!} x$
+$(_{p)} \bigl(p\bigr) (_{k)} (_{p-k)} p p_{-k}\bigl(p\bigr) n_{-k}$
+
+$k k$
 
 (tous les termes ont un sens car $k \leqslant p \leqslant n$).
 Si $p < n$ : dans chaque terme de la somme, l'exposant $n-k$ vérifie $n-k \geqslant n-p \geqslant 1$, donc $x^{n-k}$
@@ -573,11 +602,15 @@ forme réduite.
 **Rédaction.** Avec $p = n$ dans Q14.a) et $L_{n}(x) = \frac{e^{x}}{n!}hn (x)$ :
 $(n)$
 
-$L_{n}(x) = \frac{1}{n!} \sum_{k=0}^{n}(-1)^{n-k}\bigl(nk\bigr)\frac{n!}{(n - k)!} x^{n-k} = \sum_{k=0}^{n}(-1)^{n-k}\bigl(nk\bigr)\frac{x^{n-k}}{(n - k)!}.$
+$L_{n}(x) = \frac{1}{n!} \sum_{k=0}^{n}(-1) \frac{n!}{(n - k)!} x = \sum_{k=0}^{n}(-1) \frac{x^{n-k}}{(n - k)!}.$
+$n_{-k}\bigl(n\bigr) n_{-k} n_{-k}\bigl(n\bigr)$
+$k k$
 
 Le changement d'indice $m = n - k$, avec $\bigl(_{n-m}^{n}\bigr) = \bigl(_{m}^{n}\bigr)$, donne
 
-$L_{n} = \sum_{m=0}^{n}(-1)^{m}\bigl(mn\bigr)\frac{X^{m}}{m!} \in \mathbb{R}[X]$
+$L_{n} = \sum_{m=0}^{n}(-1) \frac{X^{m}}{m!} \in \mathbb{R}[X]$
+$m\bigl(n\bigr)$
+$m$
 
 C'est une combinaison linéaire à coefficients réels de $1,X,...,X^{n}$, donc $L_{n} \in \mathbb{R}[X]$ (et même $L_{n} \in$
 $\mathbb{R}_{n}[X] = F$). Le coefficient de $X^{n}$ vaut $(-1)^{n}\bigl(_{n}^{n}\bigr)\frac{1}{n!} = \frac{(-1)^{n}}{n!} /= 0$, donc
@@ -609,16 +642,18 @@ dominant. Enfin, « préciser le degré » impose de vérifier que le coefficien
 que garantit $1/n! /= 0$.
 ### Q15
 
-**R** $e_{(}m_{n)}$ **arque préalable sur l'én** $o_{(}n_{n}c_{)}$ **é.** $L_{-}e_{t}$ crochet $\langle \vert \rangle$ défini en Q12 porte le poids $e^{-t}$. Pris à la lettre,
-$\langle g \vert hn \rangle$ désignerait $\int_{0}^{+\infty} g(t)hn (t)e dt$, $e_{-}t_{2t}$ aucune relation du type demandé ne $\prime$ pourrait tenir :
-pour $n = 1$ et $g = 1$, on aurait $\int_{0}^{+\infty}(1 - t)e dt = \frac{1}{2} - \frac{1}{4} = \frac{1}{4} /= 0$ alors que $\int_{0}^{+\infty} g (t)h_{1}(t)dt = 0$.
+**Remarque préalable sur l'énoncé.** Le crochet $\langle \vert \rangle$ défini en Q12 porte le poids $e^{-t}$. Pris à la lettre,
+$(n) (n) -t$
+$\langle g \vert hn \rangle$ désignerait $\int_{0}^{+\infty} g(t)hn (t)e dt$, et aucune relation du type demandé ne pourrait tenir :
+pour $n = 1$ et $g = 1$, on aurait $\int_{0}^{+\infty}(1 - t)e^{-2t}dt = \frac{1}{2} - \frac{1}{4} = \frac{1}{4} /= 0$ alors que $\int_{0}^{+\infty} g^{\prime}(t)h_{1}(t)dt = 0$.
 La seule lecture compatible avec la seconde moitié de la question — et celle que nous adoptons, en
 le signalant — est l'intégrale **sans** poids
 
 $\langle g \vert h_{n}^{(n)}\rangle := \int_{0}^{+\infty} g(t)h_{n}^{(n)}(t)dt,$
 
 $-t (n) -t$
-q $u_{(n}i_{)}$ est exactement $n!\langle g \vert L_{n}\rangle$ puisque $L_{n}(t)e = hn (t)/n!$ : le poids $e$ est déjà contenu dans
+qui est exactement $n!\langle g \vert L_{n}\rangle$ puisque $L_{n}(t)e = hn (t)/n!$ : le poids $e$ est déjà contenu dans
+$(n)$
 $hn$ .
 **Stratégie.** On transfère les $n$ dérivations de $h_{n}$ vers $g$ par $n$ intégrations par parties. Les termes
 de bord s'annulent en $0$ grâce à Q14.a) et en $+\infty$ par croissances comparées. La seconde formule
@@ -636,7 +671,8 @@ $(p) (n-p-1)$
 $\mathcal{P}(0)$ est immédiate. Supposons $\mathcal{P}(p)$ vraie pour un $p \leqslant n-1$. Les fonctions $g$ et $hn$ sont de
 classe $\mathcal{C}^{1}$ sur $[0,A]$; une intégration par parties donne
 
-$\int_{0}^{A} g^{(p)}(t)h_{n}^{(n-p)}(t)dt = \Bigl[g^{(p)}(t)h_{n}^{(n-p-1)}(t)\Bigr]_{0}^{A} - \int_{0}^{A} g^{(p+1)}(t)h_{n}^{(n-p-1)}(t)dt.$
+$\int_{0}^{A} g (t)h_{n} (t)dt = g (t)h_{n} (t) 0 - \int_{0}^{A} g (t)h_{n} (t)dt.$
+$(_{p)} (_{n-p)} \Bigl[ (_{p)} (_{n-p-1)} \Bigr]^{A} (_{p+1)} (_{n-p-1)}$
 
 $(n-p-1)$
 Or $n - p - 1 < n$ et $n - p - 1 \geqslant 0$, donc $hn (0) = 0$ d'après Q14.a) : le terme de bord en $0$ est
@@ -691,13 +727,14 @@ scalaire). $\square$
 **Commentaire du correcteur.** Il faut appliquer Q15 dans le bon sens : c'est l'indice le plus
 grand, $j$, qui doit jouer le rôle de $n$ dans la formule, car c'est lui qui fournit les $j$ dérivations. En
 $(i)$
-spyrmenéatnrtiq $g$ ue $=$ a $L$ u $t_{j}$ oertisle'incediccheo $i$ i,xo:nletodmirbeeernaitunsuerp $Lh_{j}$ ras$/=$ e. $0$ et l'argument échouerait. Le fait que $\langle \vert \rangle$ soit
+prenant $g = L_{j}$ et l'indice $i$, on tomberait sur $L_{j} /= 0$ et l'argument échouerait. Le fait que $\langle \vert \rangle$ soit
+symétrique autorise ce choix : le dire en une phrase.
 
 ### Q17
 
 **Stratégie.** L'intégrale $\int_{0}^{+\infty} t^{n}e^{-t}dt$ vérifie une relation de récurrence obtenue par intégration
-pdaegrrpéa $n$ rteiesst.laPocuorns $\langle$ t $L$ a $n_{n}$ te $\vert Ln!_{n}\times\rangle$, $($ ocnoeaffippcileiqnutedoQm15inaanvte$)$ c. $g = L_{n}$ : la dérivée $n$-ième d'un polynôme de
-
+par parties. Pour $\langle L_{n} \vert L_{n}\rangle$, on applique Q15 avec $g = L_{n}$ : la dérivée $n$-ième d'un polynôme de
+degré $n$ est la constante $n! \times ($ coefficient dominant$)$.
 **Rédaction.** Posons $I_{n} = \int_{0}^{+\infty} t^{n}e^{-t}dt$ pour $n \in \mathbb{N}$; ces intégrales convergent (croissances
 
 comparées, cf. Q13). On a $I_{0} = \int_{0}^{+\infty} e^{-t}dt = 1$. Pour $n \geqslant 1$ et $A > 0$, une intégration par parties
@@ -705,9 +742,9 @@ avec $u(t) = t^{n}$ et $v^{\prime}(t) = e^{-t}$, toutes deux de classe $\mathcal
 
 $\int_{0}^{A} t^{n}e^{-t}dt = \bigl[ - t^{n}e^{-t}\bigr]_{0}^{A} + n\int_{0}^{A} t^{n-1}e^{-t}dt = -A^{n}e^{-A} + n\int_{0}^{A} t^{n-1}e^{-t}dt.$
 
-oCnomobmtieen $At^{n}Ie^{-A}=\rightarrow nI0$ qu.aUndne $A$ ré $\rightarrow$ cu $+$ rr $\infty$ enc(ecrimoismsaédnicaetsecdoomnpnaeréaelos)rset que les deux intégrales convergent,
+Comme $A^{n}e^{-A} \rightarrow 0$ quand $A \rightarrow +\infty$ (croissances comparées) et que les deux intégrales convergent,
+on obtient $I_{n} = nI_{n-1}$. Une récurrence immédiate donne alors
 
-$n n-1$
 $\forall n \in \mathbb{N}, \int_{0}^{+\infty} t^{n}e^{-t} dt = n!$
 
 Appliquons maintenant Q15 à $g = L_{n}$, polynôme de degré $n$ et de coefficient dominant $\frac{(-1)^{n}}{n!}$
@@ -721,17 +758,17 @@ $\frac{0}{\forall n \in \mathbb{N}, \langle L_{n} \vert L_{n}\rangle = 1, soit \
 $\square$
 
 **Commentaire du correcteur.** Deux vérifications élémentaires évitent une erreur grossière :
-$I_{0} = 1_{(n)}$ (et non $0$), et $\langle L_{0} \vert L_{0}\rangle = \int_{0}^{+\infty}_{n} e^{-t}dt = 1$, cohérent avec le résultat général. Piège de calcul
-
+$I_{0} = 1$ (et non $0$), et $\langle L_{0} \vert L_{0}\rangle = \int_{0}^{+\infty} e^{-t}dt = 1$, cohérent avec le résultat général. Piège de calcul
+$(n) n$
 sur $Ln$ : la dérivée $n$-ième de $cX$ est $cn!$, et non $c$ — c'est ce facteur $n!$ qui compense le $1/n!$ de
 Q15 et rend la norme exactement égale à $1$.
 ### Q18
 
 **Stratégie.** Une famille orthonormale est libre; comptée avec le bon cardinal dans un espace de
 dimension finie, c'est une base orthonormale. La formule de Q10.a) s'applique alors mot pour mot.
-$L$ si $\rangle$ **R** $=\mu$ **é** $\delta$ **d** $L_{i,}a_{j}$ **c**: $=$ **t** l **i** a **o** $0$ **n** f,a**.** lmeDipl'larepo $($ dr $L$ èu $s_{0}$ it$,$ Q$.$ s$.$ 1c$.$ 4a$,$.l $L$ bai$)_{n}$ r,$)$ e $L$ ea $s^{i}$ vte $\in$ ocrt $L\mathbb{R}h^{n}$ o $[$ nd $X$ oor$]$ nmn $=$ eale $F\mu$, dp $=$ oonu $0$ cr)l.i $0$ bEr $\leqslant$ lele( $i$ ucno $\leqslant$ emfp $n$ at.meDi $n$ ll'ea $+$ porr $1$ ètshvoeQnct1oe6rumresatledQae1ns7ts,l $F$ i $\langle$ b $L$, $r^{i}$ ede: $\vert$
-
-$\sum^{j} i i j j$
+**Rédaction.** D'après Q14.b), $L_{i} \in \mathbb{R}_{n}[X] = F$ pour $0 \leqslant i \leqslant n$. D'après Q16 et Q17, $\langle L_{i} \vert$
+$L \rangle = \delta_{i,j}$ : la famille $(L_{0},...,L_{n})$ est orthonormale, donc libre (une famille orthonormale est libre :
+si $\sum^{j}\mu_{i}L_{i} = 0$, le produit scalaire avec $L_{j}$ donne $\mu_{j} = 0$). Elle compte $n + 1$ vecteurs dans $F$, de
 
 dimension $n + 1$ (Q13) : c'est donc une base de $F$.
 
@@ -759,7 +796,9 @@ L'inégalité de Q10.b) appliquée à $x = g$ et à cette base orthonormale donn
 
 $\sum_{k=0}^{N}\langle g \vert L_{k}\rangle^{2} \leqslant \Vert g\Vert^{2}.$
 
-piLnaadrésppéraeisnesda $\sum_{k\geqslant0}$ agnetàdl $\langle$ ea $gN$ l $\vert$ im $L:^{k}$ iet $\rangle$ l $e^{2}$ l)ee:csotnàvetergrme.eEsnpopsaitsisfasnettàselas sliommitmee $N$ s p $\rightarrow$ art $+$ ie $\infty$ llesdsaonnstl'minaéjgoarléietés p(qaurileseréceoln $\Vert$ se $g$ r $\Vert v^{2}$ e,
+La série $\sum_{k\geqslant0}\langle g \vert L_{k}\rangle^{2}$ est à termes positifs et ses sommes partielles sont majorées par le réel $\Vert g\Vert^{2}$,
+indépendant de $N$ : elle converge. En passant à la limite $N \rightarrow +\infty$ dans l'inégalité (qui se conserve
+par passage à la limite) :
 
 $\sum_{n=0}^{+\infty}\langle g \vert L_{n}\rangle^{2} \leqslant \Vert g\Vert^{2} = \int_{0}^{+\infty} g(t)^{2}e^{-t} dt$
 
@@ -785,7 +824,8 @@ se compare à $\Vert g_{\alpha}\Vert^{2}$.
 **Rédaction.** (i) Appartenance à $E$. La fonction $g_{\alpha} : t \mapsto e^{-\alpha t}$ est continue sur $I$, et $g_{\alpha}(t)^{2}e^{-t} =$
 $e^{-(2\alpha+1)t}$. Pour $A > 0$,
 
-$\left\{\right\}\frac{1 - e^{-(2\alpha+1)A}}{2\alpha + 1} -_{A}-_{\rightarrow}--_{+}-_{\infty}\rightarrow \frac{1}{2\alpha + 1}$ si $2\alpha + 1 > 0,$
+$\right\}\frac{1 - e^{-(2\alpha+1)A}}{2\alpha + 1} -_{A}-_{\rightarrow}--_{+}-_{\infty}\rightarrow \frac{1}{2\alpha + 1}$ si $2\alpha + 1 > 0,$
+$\left\{$
 
 $\int_{0}^{A} e^{-(2\alpha+1)t}dt = \left\{A -_{A}-_{\rightarrow}--_{+}-_{\infty}\rightarrow +\infty$ si $2\alpha + 1 = 0,$
 
@@ -801,11 +841,15 @@ bijection de classe $\mathcal{C}^{1}$ strictement croissante de $[0,+\infty[$ su
 
 $\int_{0}^{+\infty} t^{m}e^{-\beta t}dt = \frac{1}{\beta^{m+1}} \int_{0}^{+\infty} u^{m}e^{-u}du = \frac{m!}{\beta^{m+1}}.$
 
-dAevsecfo $L$ n $c_{n}$ ti $=$ on $\sum_{m=0}^{n}$ s intég $($ r$-$ ab $1$ l$)e^{m}$ s, $\bigl(_{m}^{n}$ au $\bigr)$ c $\frac{X^{m}}{m!}$ une(Qin1te4r.bve),rseiotnpusoismqumee/lainstoémgrmalee àesjtufistnifiieer()li:néarité de l'intégrale sur
+Avec $L_{n} = \sum_{m=0}^{n}(-1)^{m}\bigl(_{m}^{n}\bigr)\frac{X^{m}}{m!}$ (Q14.b), et puisque la somme est finie (linéarité de l'intégrale sur
+des fonctions intégrables, aucune interversion somme/intégrale à justifier) :
 
-$\langle g_{\alpha} \vert L_{n}\rangle = \int_{0}^{+\infty} L_{n}(t)e^{-\beta t}dt = \sum_{m=0}^{n} \frac{(-1)^{m}}{m!}\bigl(mn\bigr)\int_{0}^{+\infty} t^{m}e^{-\beta t}dt = \frac{1}{\beta} \sum_{m=0}^{n}\bigl(mn\bigr)\bigl(\frac{-1}{\beta}\bigr)^{m} .$
+$\langle g_{\alpha} \vert L_{n}\rangle = \int_{0}^{+\infty} L_{n}(t)e dt = \sum_{m=0}^{n} \frac{(-1)^{m}}{m!} \int_{0}^{+\infty} t e dt = \frac{1}{\beta} \sum_{m=0}^{n} \frac{-1}{\beta} .$
+$-_{\beta t} \bigl(n\bigr) m -_{\beta t} \bigl(n\bigr)\bigl( \bigr)^{m}$
+$m m$
 
-La formule du binôme de Newton donne $\sum_{m=0}^{n} \bigl(_{m}^{n}\bigr)\Bigl(\frac{-1}{\beta}\Bigr)^{m} = \Bigl(1 - \frac{1}{\beta}\Bigr)^{n} = \Bigl(\frac{\beta-1}{\beta}\Bigr)^{n}$, et $\beta - 1 = \alpha$ :
+$\bigl(_{n}\bigr)\Bigl( \Bigr)^{m} \Bigl( \Bigr)^{n} \Bigl( \Bigr)^{n}$
+La formule du binôme de Newton donne $\sum_{m=0}^{n} m \frac{-1}{\beta} = 1 - \frac{1}{\beta} = \frac{\beta-1}{\beta}$ , et $\beta - 1 = \alpha$ :
 
 $\forall n \in \mathbb{N}, \langle g_{\alpha} \vert L_{n}\rangle = \frac{\alpha^{n}}{(\alpha + 1)^{n+1}}$
 
@@ -824,7 +868,8 @@ $\sum_{n=0}^{+\infty}\bigl\langle g_{\alpha} \vert L_{n}\bigr\rangle^{2} = \frac
 L'inégalité de Bessel de Q19 est donc une égalité pour ces fonctions. $\square$
 
 **Remarque.** Contrôle sur un cas particulier : pour $\alpha = 0$, $g_{0} = 1 = L_{0}$, et la formule donne
-Q $\langle g1_{0}$ 6 $\vert$– $LQ_{n}$ 1 $\rangle$ 7 $=$; la $0^{n}$ s$/$ o $1m^{n}m^{+1}$ e, vsaouitt $11$ s $=$ i $n\Vert1=\Vert_{2}0$. et $0$ sinon — ce qui est bien cohérent avec l'orthonormalité de
+$\langle g_{0} \vert L_{n}\rangle = 0^{n}/1^{n+1}$, soit $1$ si $n = 0$ et $0$ sinon — ce qui est bien cohérent avec l'orthonormalité de
+Q16–Q17; la somme vaut $1 = \Vert1\Vert^{2}$.
 
 **Commentaire du correcteur.** Trois points décident de la réussite. (i) L'énoncé donne la
 condition $\alpha > -\frac{1}{2}$ avant de dire « pour tout $\alpha \in \mathbb{R}$ » : il faut relever la contradiction et démontrer
@@ -834,6 +879,7 @@ $g = g_{\alpha}$ est forte, et le résultat serait d'ailleurs correct ( $g\alpha
 mais Q15 a été établie pour $g$ polynomiale, et son extension demanderait de revérifier l'annulation
 des termes de bord en $+\infty$ — ce qui marche ici parce que $\beta = \alpha + 1 > \frac{1}{2} > 0$, mais doit être écrit.
 La voie du développement sur la base canonique évite entièrement la difficulté. (iii) La condition
-$\vert$ e $q$ s $\vert$ t $<$ ex $1$ acnt'eemstepnatscdelélceoqrautiivreen:delll'eenessetméqbuleivdaluenctaelcàul $\alpha$ li $>$ cit$-$ e. $\frac{1}{2}$, ce qui montre que l'hypothèse de l'énoncé
+$\vert q\vert < 1$ n'est pas décorative : elle est équivalente à $\alpha > -\frac{1}{2}$, ce qui montre que l'hypothèse de l'énoncé
+est exactement celle qui rend l'ensemble du calcul licite.
 
 **FIN**

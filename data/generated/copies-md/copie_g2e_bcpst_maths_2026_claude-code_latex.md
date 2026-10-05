@@ -85,7 +85,8 @@ $\varphi^{\prime}(t) = \frac{2t(t^{2} + 1) - (t^{2} - 1)2t}{(t^{2} + 1)^{2}} = \
 
 Pour $\psi$ :
 
-$\bigl(\frac{t}{t^{2} + 1}\bigr)^{\prime} = \frac{(t^{2} + 1) - t \cdot 2t}{(t^{2} + 1)^{2}} = \frac{1 - t^{2}}{(t^{2} + 1)^{2}}, \bigl(arctant\bigr)^{\prime} = \frac{1}{1 + t^{2}} = \frac{t^{2} + 1}{(t^{2} + 1)^{2}},$
+$\bigl( \bigr)^{\prime} \prime$
+$\frac{t}{t^{2} + 1} = \frac{(t^{2} + 1) - t \cdot 2t}{(t^{2} + 1)^{2}} = \frac{1 - t^{2}}{(t^{2} + 1)^{2}}, \bigl(arctant\bigr) = \frac{1}{1 + t^{2}} = \frac{t^{2} + 1}{(t^{2} + 1)^{2}},$
 
 d'où, en mettant sur le dénominateur commun $(t^{2} + 1)^{2}$,
 
@@ -102,7 +103,8 @@ En $t = 1$ : $\varphi(1) = \frac{1 - 1}{1 + 1} = 0$. Comme $\varphi$ est continu
 En $+\infty$, on factorise par $t^{2}$ (licite car $t /= 0$) :
 
 $\frac{1}{t^{2}} \frac{1}{t^{2}}$
-$\varphi(t) = \frac{t^{2} \bigl(1 - \bigr)}{t^{2} \bigl(1 + \bigr)}_{\frac{1}{t^{2}}} = \frac{1 -}{1 +}_{\frac{1}{t^{2}}} -_{t}-_{\rightarrow}-_{+}-_{\infty}\rightarrow \frac{1 - 0}{1 + 0} = 1.$
+$\varphi(t) = \frac{t^{2} \bigl(1 - \bigr)}{t^{2} \bigl(1 + \bigr)} = \frac{1 -}{1 +} -_{t}-_{\rightarrow}-_{+}-_{\infty}\rightarrow \frac{1 - 0}{1 + 0} = 1.$
+$\frac{1}{t^{2}} \frac{1}{t^{2}}$
 
 $\varphi$ est strictement croissante sur $[1,+\infty[, \varphi(1) = 0, t_{\rightarrow}li_{+}m_{\infty}\varphi(t) = 1.$
 
@@ -119,7 +121,8 @@ $0$
 $1 2 3 4 5 6 7 8$
 $t$
 
-$[$ **F** $0$ **i**$,$ **g** $1$ **u**$]$ **r** en **e** u **1** n–e iLnatébgirjaelcetiiomnp $\varphi$ ro$:$ p $[$ r $1$ e$,+$ su $\infty$ r $\left[1\rightarrow,+\infty[0,[$. $1[$ : c'est elle qui transforme l'intégrale $I$ sur le segment
+**Figure 1** – La bijection $\varphi : [1,+\infty\left[ \rightarrow [0,1[$ : c'est elle qui transforme l'intégrale $I$ sur le segment
+$[0,1]$ en une intégrale impropre sur $1,+\infty[$.
 
 **Commentaire du correcteur.** Trois points départagent les copies. Premièrement, la justification de la classe $C^{1}$ ne doit pas être expédiée par « c'est évident » : il faut nommer l'argument
 (quotient de fonctions $C^{\infty}$ à dénominateur ne s'annulant pas) car c'est précisément l'hypothèse que
@@ -147,9 +150,11 @@ $I = \int_{0}^{1} f$ est une intégrale de fonction continue sur un segment, ell
 impropre).
 Hypothèses du changement de variable. D'après la question 1, $\varphi$ est de classe $C^{1}$ sur $[1,+\infty[$ et
 strictement croissante, avec $\varphi(1) = 0$. Soit $A \geq 1$ fixé. Sur le segment $[1,A]$, $\varphi$ est de classe $C^{1}$ et $f$
-desotncnoen,taivneuce $x$ su $=$ r $\varphi\varphi\left([t1),$, $Adx]) ==\varphi[0_{\prime}(,t\varphi)(dAt$,$)] \subset [0,1]$ : le théorème de changement de variable s'applique et
+est continue sur $\varphi\left([1,A]) = [0,\varphi(A)] \subset [0,1]$ : le théorème de changement de variable s'applique et
+donne, avec $x = \varphi t)$, $dx = \varphi^{\prime}(t)dt$,
 
-$\int_{\varphi(1)}^{\varphi(A)} f(x)dx = \int_{1}^{A} f\bigl(\varphi(t)\bigr)\varphi^{\prime}(t)dt,$ c'est-à-dire $\int_{0}^{\varphi(A)} \sqrt{1 - x^{2}}dx = \int_{1}^{A} f\bigl(\varphi(t)\bigr)\varphi^{\prime}(t)dt.$
+$\int_{\varphi(1)}^{\varphi(A)} f(x)dx = \int_{1}^{A} f\bigl(\varphi(t)\bigr)\varphi (t)dt,$ c'est-à-dire $\int_{0}^{\varphi(A)} dx = \int_{1}^{A} f\bigl(\varphi(t)\bigr)\varphi (t)dt.$
+$\prime \sqrt{1 - x^{2}} \prime$
 
 Calcul de l'intégrande. Par l'identité $\alpha^{2} - \beta^{2} = (\alpha - \beta)(\alpha + \beta)$,
 
@@ -157,7 +162,8 @@ $1-\varphi(t)^{2} = \frac{(t^{2} + 1)^{2} - (t^{2} - 1)^{2}}{(t^{2} + 1)^{2}} = 
 
 Comme $t \geq 1 > 0$ et $t^{2} + 1 > 0$, la racine carrée se calcule sans valeur absolue :
 
-$f\bigl(\varphi(t)\bigr) = \sqrt{1 - \varphi(t)^{2}} = \frac{2t}{t^{2} + 1}.$
+$f\bigl(\varphi(t)\bigr) = = \frac{2t}{t^{2} + 1}.$
+$\sqrt{1 - \varphi(t)^{2}}$
 
 Donc
 $f\bigl(\varphi(t)\bigr)\varphi^{\prime}(t) = \frac{2t}{t^{2} + 1} \times \frac{4t}{(t^{2} + 1)^{2}} = \frac{8t^{2}}{(t^{2} + 1)^{3}}.$
@@ -185,7 +191,8 @@ $v(t) = -\frac{2}{(t^{2} + 1)^{2}}$
 sont de classe $C^{1}$ sur $[1,A]$; on vérifie $v^{\prime}(t) = -2\times(-2) \frac{2t}{(t^{2}+1)^{3}} = \frac{8t}{(t^{2}+1)^{3}}$, ce qui est bien la fonction
 voulue. La formule d'intégration par parties donne
 
-$\int_{1}^{A} \frac{8t^{2}}{(t^{2} + 1)^{3}} dt = \Bigl[t \times \Bigl(- \frac{2}{(t^{2} + 1)^{2}}\Bigr)\Bigr]_{1}^{A} + \int_{1}^{A} \frac{2}{(t^{2} + 1)^{2}} dt = -\frac{2A}{(A^{2} + 1)^{2}} + \frac{2}{4} + 2\int_{1}^{A} \frac{dt}{(t^{2} + 1)^{2}}.$
+$\int_{1}^{A} \frac{8t^{2}}{(t^{2} + 1)^{3}} dt = t \times - \frac{2}{(t^{2} + 1)^{2}} 1 + \int_{1}^{A} \frac{2}{(t^{2} + 1)^{2}} dt = -\frac{2A}{(A^{2} + 1)^{2}} + \frac{2}{4} + 2\int_{1}^{A} \frac{dt}{(t^{2} + 1)^{2}}.$
+$\Bigl[ \Bigl( \Bigr)\Bigr]^{A}$
 
 Or $\frac{2A}{(A^{2} + 1)^{2}} \sim \frac{2A}{A^{4}} = \frac{2}{A^{3}} -_{A}-_{\rightarrow}--_{+}-_{\infty}\rightarrow 0$. Par ailleurs le membre de gauche tend vers $I$ d'après (a); par
 
@@ -210,9 +217,11 @@ $\{ \rightarrow\}\{_{0} \} \rightarrow\pi/2$
 
 (La première limite vient de $\frac{A}{A^{2}+1} \sim \frac{1}{A}$, la seconde de la limite usuelle de $arctan$ en $+\infty$.) Ainsi
 
-$\int_{1}^{+\infty} \frac{dt}{(t^{2} + 1)^{2}} = \frac{1}{2} \bigl(\frac{\pi}{2} - \frac{1}{2} - \frac{\pi}{4}\bigr) = \frac{1}{2} \bigl(\frac{\pi}{4} - \frac{1}{2}\bigr) = \frac{\pi}{8} - \frac{1}{4}.$
+$\int_{1}^{+\infty} \frac{dt}{(t^{2} + 1)^{2}} = \frac{1}{2} \frac{\pi}{2} - \frac{1}{2} - \frac{\pi}{4} = \frac{1}{2} \frac{\pi}{4} - \frac{1}{2} = \frac{\pi}{8} - \frac{1}{4}.$
+$\bigl( \bigr) \bigl( \bigr)$
 
-En reportant dans (b) : $\bigl( \bigr)$
+En reportant dans (b) :
+$\bigl( \bigr)$
 $I = \frac{1}{2} + 2 \frac{\pi}{8} - \frac{1}{4} = \frac{1}{2} + \frac{\pi}{4} - \frac{1}{2} = \frac{\pi}{4}.$
 
 $I = \int_{0}^{1} dx = \frac{\pi}{4}$
@@ -231,8 +240,8 @@ plus fréquente consiste à écrire directement $\int_{0}^{1} f = \int_{1}^{+\in
 licite. Le détour par $[1,A]$ puis la limite est la seule rédaction propre — et il a l'avantage de démontrer
 au passage la convergence de l'intégrale impropre, ce que la question ne demande pas explicitement
 mais qui est indispensable pour que l'écriture $\int_{1}^{+\infty}$ ait un sens. Erreur de calcul classique : oublier
-iqlufeau $\surd$ t $4$ le $t^{2}$ d$/$ i $($ r $te^{2}$, $+$ sa $1$ n$)s^{2}$ q $=$ uo $2$ i $\vert t$ l $\vert$ e$/($ s $t$ i $g^{2}$ n $+$ e $1$ e$)$ settancequpiasspjaurstcihfiaenrcqeu.e $\vert t\vert = t$ ici; sur $[1,+\infty[$ c'est immédiat, mais
-
+que $\surd4t^{2}/(t^{2} + 1)^{2} = 2\vert t\vert/(t^{2}+1)$ et ne pas justifier que $\vert t\vert = t$ ici; sur $[1,+\infty[$ c'est immédiat, mais
+il faut le dire, sans quoi le signe est acquis par chance.
 Sur (b), le choix $u = t$, $v^{\prime} = 8t/(t^{2} + 1)^{3}$ est le seul qui fonctionne : le choix inverse ( $u = 8t^{2}$,
 $v^{\prime} = (t^{2} + 1)^{-3}$) mène à une primitive inconnue. Le repérage se fait en observant que $8t^{2}/(t^{2} + 1)^{3}$
 contient le facteur $2t$ de la dérivée de $t^{2} + 1$. Là encore, le terme tout intégré doit être évalué en $A$
@@ -263,15 +272,16 @@ $\sqrt{1 - x^{2}} 2$
 La fonction $f : x \mapsto$ est définie pour $1 - x \geq 0$, soit $x \in [-1,1]$. Soit $M = (x,f(x))$ un
 point de sa courbe représentative, $x \in [-1,1]$. Alors
 
-$x^{2} + f(x)^{2} = x^{2} + \Bigl(\sqrt{1 - x^{2}}\Bigr)^{2} = x^{2} + (1 - x^{2}) = 1,$
+$2 2 2 \Bigl(\sqrt{1 - x^{2}}\Bigr)^{2} 2 2$
+$x + f(x) = x + = x + (1 - x ) = 1,$
 
 donc $M \in \mathcal{C}$. La courbe de $f$ est donc incluse dans $\mathcal{C}$ ; plus précisément, comme $f(x) \geq 0$, c'est
 exactement le demi-cercle supérieur de $\mathcal{C}$. $\square$
 **(b)** La fonction $f$ est continue et positive sur $[0,1]$ : l'intégrale $I = \int_{0}^{1} f$ est donc l'aire (en unités
 d'aire) du domaine
-$\sqrt{1 - x^{2}}\mathcal{D} = \bigl\{(x,y) \in \mathbb{R}^{2} : 0 \leq x \leq 1, 0 \leq y \leq f(x)\bigr\}.$
-
-Or, d'après (a), $0 \leq y \leq$ équivaut, pour $y \geq 0$, à $x^{2} + y^{2} \leq 1$. Donc
+$\mathcal{D} = \bigl\{(x,y) \in \mathbb{R}^{2} : 0 \leq x \leq 1, 0 \leq y \leq f(x)\bigr\}.$
+$\sqrt{1 - x^{2}} 2 2$
+Or, d'après (a), $0 \leq y \leq$ équivaut, pour $y \geq 0$, à $x + y \leq 1$. Donc
 
 $\mathcal{D} = \bigl\{(x,y) : x \geq 0, y \geq 0, x^{2} + y^{2} \leq 1\bigr\},$
 
@@ -332,7 +342,8 @@ couple ne convient : $Q_{1} = \varnothing$.
 
 Calcul de $Card(Q_{3})$. On cherche $(x,y)$ avec $x \geq 1$, $y \geq 1$ et $x^{2} + y^{2} \leq 9$. Comme $y \geq 1$, on a
 $x^{2} \leq 8$ donc $x \in \{1,2\}$ (car $3^{2} = 9 > 8$).
-—— $xx == 21$ :: $yy_{2}^{2} \leq\leq 58$,, ddoonncc $yy \in\in \left\{11,,22\right\}$ —— ddeeuuxx vvaalleeuurrss..
+— $x = 1$ : $y^{2} \leq 8$, donc $y \in \left\{1,2\right\}$ — deux valeurs.
+— $x = 2$ : $y^{2} \leq 5$, donc $y \in 1,2$ — deux valeurs.
 
 D'où $Q_{3} = \{(1,1),(1,2),(2,1),(2,2)\}$.
 
@@ -373,22 +384,22 @@ et sommer.
 **Rédaction.**
 **(a)** Partitionnons $D_{n}$ en trois parties deux à deux disjointes :
 
-$D_{n} = \{(0,0)\} \sqcup \{(x,y) \in D_{n} : xy = 0, (x,y) /= (0,0)\} \sqcup \{(x,y) \in D_{n} : x /= 0$ et $y /= 0\}.$
-$\{ \}\{ \} \{ \}\{ \} \{ \}\{ \}$
+$D_{n} = \{\{(0\},\{0)\}\} \sqcup \{\{(x,y) \in D_{n} : xy =\}\{0, (x,y) /= (0,0)\}\} \sqcup \{\{(x,y) \in D_{n} :\}x\{/= 0$ et $y /= 0\}\}.$
+
 $A B C$
 
 Cette réunion est bien une partition (tout couple est soit nul, soit à une coordonnée nulle exactement,
 soit à deux coordonnées non nulles), donc $Card(D_{n}) = 1 + Card(B) + Card(C)$.
 **Comptage de** $B$**.** Un point de $B$ est de la forme $(x,0)$ avec $x /= 0$, ou $(0,y)$ avec $y /= 0$ (les deux
-$2$ ca $n$ spsooinnttsin. cSoymmpéattriibqlueesm).eOntr, $(2xn,0$ p$)$ o $\in$ in $D$ t $s_{n}$ de $\Leftarrow$ l $\Rightarrow$ a fo $x$ r $m^{2}\leq$ e $(n0^{2},y\Leftarrow)$. $\Rightarrow$ Don $\vert x$ c $\vert C\leq arnd$, $($ d $B$ o$)$ nc $=x4n\in$.$-n,n\backslash\{0\}$ : cela fait
-
+cas sont incompatibles). Or $(x,0) \in D_{n} \Leftarrow\Rightarrow x^{2} \leq n^{2} \Leftarrow\Rightarrow \vert x\vert \leq n$, donc $x \in -n,n\backslash\{0\}$ : cela fait
+$2n$ points. Symétriquement, $2n$ points de la forme $(0,y)$. Donc $Card(B) = 4n$.
 **Comptage de** $C$**.** Considérons l'application
 
 $\sigma : C -\rightarrow Q_{n}, (x,y) \mapstochar-\rightarrow (\vert x\vert,\vert y\vert).$
 
-$\vert$ Ep $x$ al $\vert$ l $r^{2}$ e $+\sigma$ ess $\vert$ t $y$ o $\vert$ n $b^{2}$ tie $=$ enx $x$ a $d^{2}$ cét $+$ fienm $y$ i $e^{2}$ en $\leq$:tsl $n$ i $e^{2}$ s $x$,qd$/=$ uoant $0$ cree $($ t $\vert$ c $x$ o $y\vert$ u$,\vert$ p$/=y$ l $\vert$ e$)$ s $0\in($ s $\epsilon Q$ on $u_{n}$ t$,$. $\epsilon$ eRn $v$ ét$)$ cieiaprvsr,oecqaul $($ oe $\epsilon$ rms$,$ e $\epsilon\vert$ n $x$ t$)\vert$, $\in\geq$ so $\{$ i $1$ t$-($ e $1u$ t$,,1v\vert\}y)_{2}\vert$, $\in\geq$ q $Q$ u $1i_{n}$ ss:oonsnettsddaeanuntxéscàé $\mathbb{N}$ d $d^{\ast}$ e,enuetxst
-
-$1 2 1 2$
+Elle est bien définie : si $x /= 0$ et $y /= 0$ sont entiers, alors $\vert x\vert \geq 1$ et $\vert y\vert \geq 1$ sont dans $\mathbb{N}^{\ast}$, et
+$\vert x\vert^{2} + \vert y\vert^{2} = x^{2} + y^{2} \leq n^{2}$, donc $(\vert x\vert,\vert y\vert) \in Q_{n}$. Réciproquement, soit $(u,v) \in Q_{n}$ : ses antécédents
+par $\sigma$ sont exactement les quatre couples $(\epsilon_{1}u,\epsilon_{2}v)$ avec $(\epsilon_{1},\epsilon_{2}) \in \{-1,1\}^{2}$, qui sont deux à deux
 distincts puisque $u /= 0$ et $v /= 0$, et qui appartiennent tous à $C$ (même somme de carrés). Chaque
 élément de $Q_{n}$ possède donc exactement $4$ antécédents, d'où $Card(C) = 4Card(Q_{n})$.
 En rassemblant :
@@ -404,15 +415,17 @@ $(x,y) \in Q_{n} \Leftarrow\Rightarrow y^{2} \leq n^{2} - x^{2} \Leftarrow\Right
 $\surd$
 (la dernière équivalence vient de la croissance de $t \mapsto t$ sur $\mathbb{R}_{+}$ et de la p $\surd$ ositivité de $y$ et de
 $n\surd^{2}$ omme $y$ est entier, la caractérisation de la partie entière donne : $y \leq n^{2} - x^{2} \Leftarrow\Rightarrow y \leq$
-$\bigl\lfloor \frac{-x^{2}). C}{n^{2} - x^{2}}\bigr\rfloor$. Donc $\bigl\lfloor\sqrt{n^{2} - x^{2}}\bigr\rfloor \bigl\lfloor\sqrt{n^{2} - x^{2}}\bigr\rfloor$
+$\bigl\lfloor \frac{-x^{2}). C}{n^{2} - x^{2}}\bigr\rfloor$. Donc
 
-$L_{x} = 1, , Card(L_{x}) = .$
+$\sqrt{n^{2} - x^{2}} \sqrt{n^{2} - x^{2}}$
+$L_{x} = 1,\bigl\lfloor \bigr\rfloor, Card(L_{x}) = \bigl\lfloor \bigr\rfloor.$
 
 (Cette formule reste corr $\surd$ e e lorsque la partie entière est nulle : l'intervalle est alors vide.) En
 $\frac{ct}{0}$
 particulier pour $x = n$ : $\lfloor \rfloor = 0$, terme nul que l'on peut retirer de la somme. D'où
 
-$\forall n \in \mathbb{N}^{\ast}, Card(Q_{n}) = \sum_{x=1}^{n}\bigl\lfloor\sqrt{n^{2} - x^{2}}\bigr\rfloor = \sum_{x=1}^{n-1}\bigl\lfloor\sqrt{n^{2} - x^{2}}\bigr\rfloor.$
+$\forall n \in \mathbb{N} , Card(Q_{n}) = \sum_{x=1}^{n}\bigl\lfloor \bigr\rfloor = \sum_{x=1}^{n-1}\bigl\lfloor \bigr\rfloor.$
+$\ast \sqrt{n^{2} - x^{2}} \sqrt{n^{2} - x^{2}}$
 
 $\sqrt{8} \sqrt{5}$
 (Pour $n = 1$ la somme est vide, ce qui redonne $Card(Q_{1}) = 0$; pour $n = 3$ elle vaut $\lfloor \rfloor + \lfloor \rfloor =$
@@ -424,7 +437,8 @@ $\forall t \in \mathbb{R}, t - 1 < \lfloor t\rfloor \leq t.$
 $\sqrt{n^{2} - x^{2}}$
 Appliquons-la à $t =$ pour $x \in 1,n - 1$ et sommons ces $n - 1$ encadrements :
 
-$\sum_{x=1}^{n-1}\Bigl(\sqrt{n^{2} - x^{2}}n^{2} - x^{2} - 1\Bigr) < \sum_{x=1}^{n-1}\bigl\lfloor\sqrt{n^{2} - x^{2}}\bigr\rfloor \leq \sum_{x=1}^{n-1}\surd .$
+$\sum_{x=1}^{n-1} n - x - 1 < \sum_{x=1}^{n-1} \leq \sum_{x=1}^{n-1}\surd .$
+$\Bigl(\sqrt{n^{2} - x^{2}}_{2 2}\Bigr) \bigl\lfloor\sqrt{n^{2} - x^{2}}\bigr\rfloor$
 
 $\sqrt{0}_{2 2}\surd$
 Le term $\surd$ e d'indice $x = n$ de $\surd$ la somme $\sum_{x=1}^{n} n - x$ vaut $= 0$ : on peut donc remplacer partout
@@ -444,9 +458,9 @@ $\square$
 attend une partition explicite et un argument de dénombrement, pas un dessin accompagné de « on
 voit bien ». Deux erreurs y sont récurrentes. La première consiste à écrire $Card(D_{n}) = 4Card(Q_{n})+$
 (points sur les axes) en comptant les points des axes comme $4n + 1$ sans le justifier : il faut dire
-pl $C$ eoseu $2$ tr $n$ q $Q$ upooi:in $($ c $x$ tes$,$ n $0$ h'$)$ oer $\in$ sitz $D$ opn $a^{n}$ tsaéuuqnxueinvbiaiudjetacnàtsio $\vert$ l $x$ ne $\vert$ sm $\leq2$ a $nn$ isv,euerntteipcaaopuupxrql.iucLaoatiislo'enocro«ingid $4$ nepe,coocunorsm $1$ ispt»te,éàeetiuncnv'eeosqtsuepuerrléecufinsoéeismb, einjne'etcstltieonnfaicedtnaetnuresr
-
-$n$
+pourquoi $(x,0) \in D_{n}$ équivaut à $\vert x\vert \leq n$, et pourquoi l'origine, comptée une seule fois, n'est ni dans
+les $2n$ points horizontaux ni dans les $2n$ verticaux. La seconde consiste à invoquer une bijection entre
+$C$ et $Q_{n}$ : ce n'est pas une bijection mais une application « $4$ pour $1$ », et c'est précisément le facteur
 $4$ de la formule.
 $\sqrt{n^{2} - x^{2}} \sqrt{n^{2} - x^{2}}$
 En 5(b), le point délicat est le passage de « $y \leq$ » à « $y \leq \lfloor \rfloor$ », qui n'est valable
@@ -472,19 +486,22 @@ $\pi/4$; puis on divise l'encadrement de 5(c) par $n^{2}$ et l'on applique le th
 **(a)** Pour $x \in 1,n$, on a $n^{2} - x^{2} \geq 0$ et
 
 $\sqrt{\Bigl( \Bigr)^{2}}$
-$\sqrt{n^{2} - x^{2}} = n^{2} \bigl(1 - \frac{x^{2}}{n^{2}}\bigr) = n\surd1 - \frac{x}{n}$
+$\sqrt{n^{2} - x^{2}} 2 \bigl( \bigr) \surd$
+$= n 1 - \frac{x^{2}}{n^{2}} = n 1 - \frac{x}{n}$
 
 (car $n > 0$). Donc
 
-$R_{n} = \frac{1}{n^{2}} \sum_{x=1}^{n}\sqrt{1 - u^{2}}n^{2} - x^{2} = \frac{1}{n^{2}} \sum_{x=1}^{n}n 1 - \frac{x}{n} = \frac{1}{n} \sum_{x=1}^{n}g\Bigl(\frac{x}{n}\Bigr),$ où $g(u) = \surd .$
+$R_{n} = \frac{1}{n^{2}} \sum_{x=1}^{n} n - x = \frac{1}{n^{2}} \sum_{x=1}^{n}n 1 - \frac{x}{n} = \frac{1}{n} \sum_{x=1}^{n}g \frac{x}{n} ,$ où $g(u) = \surd .$
 $\sqrt{\Bigl( \Bigr)^{2}}$
+$\sqrt{1 - u^{2}}_{2 2}\Bigl( \Bigr)$
 
 On reconnaît la somme de Riemann à pas constant $\frac{1}{n}$, associée à la subdivision régulière de $[0,1]$ et
 au choix des extrémités droites des sous-intervalles, pour la fonction $g = f$ (celle de la partie A) sur
 
 le segment $[0,1]$.
 
-$R_{n} = \frac{1}{n} \sum_{x=1}^{n}g\Bigl(\frac{x}{n}\Bigr)$ est la somme de Riemann de $g : u \mapsto \sqrt{1 - u^{2}}$ sur le segment $[0,1].$
+$R_{n} = \frac{1}{n} \sum_{x=1}^{n}g \frac{x}{n}$ est la somme de Riemann de $g : u \mapsto$ sur le segment $[0,1].$
+$\Bigl( \Bigr) \sqrt{1 - u^{2}}$
 
 $\square$
 
@@ -507,7 +524,8 @@ $\sqrt{1 - u^{2}} 2$
 valeurs dans $[0,1] \subset \mathbb{R}_{+}$, et de la racine carrée, continue sur $\mathbb{R}_{+}$). Le théorème de convergence des
 sommes de Riemann d'une fonction continue sur un segment s'applique donc :
 
-$R_{n} = \frac{1}{n} \sum_{x=1}^{n}g\Bigl(\frac{x}{n}\Bigr) -_{n}-_{\rightarrow}--_{+}-_{\infty}\rightarrow \int_{0}^{1} g(u)du = \int_{0}^{1} \sqrt{1 - u^{2}}du = I.$
+$R_{n} = \frac{1}{n} \sum_{x=1}^{n}g \frac{x}{n} -_{n}-_{\rightarrow}--_{+}-_{\infty}\rightarrow \int_{0}^{1} g(u)du = \int_{0}^{1} du = I.$
+$\Bigl( \Bigr) \sqrt{1 - u^{2}}$
 
 Or $I = \pi/4$ d'après la question 2(c) (ou 3(b)). Donc
 
@@ -558,8 +576,9 @@ obtient alors $n^{2}$ au lieu de $n$ et la limite trouvée est fausse d'un facte
 la somme porte sur $x \in 1,n$, donc les points d'évaluation sont $x/n \in \{1/n,...,1\}$, c'est-à-dire les
 extrémités droites — il est bon de le dire, même si le théorème vaut pour les deux choix.
 En 6(b), il faut citer l'hypothèse du théorème : $g$ continue sur le segment $[0,1]$. Une copie qui écrit
-idNniotreetrocdtneistmqceuenretta $gR$ i $n^{n}$ ne'se $\rightarrow$ smt $\int_{0}^{1}$ apjao $g$ sradstaéionrinsvsavbdél'reeifirereenrul $1$ ra. (ctoanntgiennutietévreartteicaleles)e,uclepqouinitnd'ae ajuusctuinfiecaitmiopnordteanlacequiceismtioanis.
-
+directement $R_{n} \rightarrow \int_{0}^{1} g$ sans vérifier la continuité rate le seul point de justification de la question.
+Notons que $g$ n'est pas dérivable en $1$ (tangente verticale), ce qui n'a aucune importance ici mais
+interdit certaines majorations d'erreur.
 En 6(c), l'énoncé demande « l'équivalent le plus simple possible » : la réponse attendue est $\frac{\pi}{4}n^{2}$,
 pas $\frac{\pi n^{2}-4n-1}{4}$, ni « $Card(Q_{n}) \sim n^{2}R_{n}$ » qui ne simplifie rien. Le piège technique est ailleurs : on
 ne peut pas conclure $Card(D_{n}) \sim \pi n^{2}$ en « sommant les équivalents » $1 + 4n + 4Card(Q_{n})$ — les
@@ -574,8 +593,8 @@ l'incohérence avec $Card(D_{10}) = 317$.
 Les variables $X_{n}$ et $Y_{n}$ suivent la loi uniforme sur $-n,n$, la famille $(X_{1},...,X_{N},Y_{1},...,Y_{N})$ est
 mutuellement indépendante pour tout $N$, et
 
-$Z_{n} = 1_{\{X_{n}^{2}+Y_{n}^{2}\leq n^{2}\}} = \Bigl\{1$ si $X_{n}^{2} + Y_{n}^{2} \leq n^{2},$
-
+$\Bigl\{1$ si $X_{n}^{2} + Y_{n}^{2} \leq n^{2},$
+$Z_{n} = 1_{\{X_{n}}2_{+Y_{n}}2_{\leq n}2_{\}} =$
 $0$ sinon.
 
 **Question 7**
@@ -597,9 +616,11 @@ somme est nulle. (Formellement, le changement d'indice $k \mapsto -k$ montre que
 $\forall n \in \mathbb{N}^{\ast}, E(X_{n}) = 0.$
 
 $\square$
-le th **(** é **b** o**)** rèPmare ldaeftorramnusfleertd,e Kœnig-Huygens, $V (X_{n}) = E(X_{n}^{2}) - \bigl(E(X_{n})\bigr)^{2} = E(X_{n}^{2})$ d'après (a). Par
+**(b)** Par la formule de Kœnig-Huygens, $V (X_{n}) = E(X_{n}^{2}) - \bigl(E(X_{n})\bigr)^{2} = E(X_{n}^{2})$ d'après (a). Par
+le théorème de transfert,
 
-$E(X_{n}^{2}) = \frac{1}{2n + 1} \sum_{k=-n}^{2}^{n}k = \frac{1}{2n + 1} \Bigl(0 + 2\sum_{k=1}^{2}^{n}k \Bigr) = \frac{2}{2n + 1} \times \frac{n(n + 1)(2n + 1)}{6},$
+$n \Bigl( n \Bigr)$
+$E(X_{n}^{2}) = \frac{1}{2n + 1} \sum_{k=-n}^{2}k = \frac{1}{2n + 1} 0 + 2\sum_{k=1}^{2}k = \frac{2}{2n + 1} \times \frac{n(n + 1)(2n + 1)}{6},$
 
 où l'on a utilisé la parité de $k \mapsto k^{2}$ puis la formule usuelle $\sum_{k=1}^{n} k^{2} = \frac{n(n+1)(2n+1)}{6}$. En simplifiant
 par $2n + 1$ :
@@ -630,8 +651,9 @@ vérifié que $(X_{n},Y_{n})$ est uniforme sur le carré.
 
 de cette famille : d'après le lemme des coalitions, les vecteurs aléatoires $(X_{1},Y_{1}),...,(X_{N},Y_{N})$ sont
 mutuellement indépendants.
-pdaesrO $h$ f $o_{n}$ rn, $($ c $x$ pt$,$ ioo $y$ un$)$ rs $=$ càh $1$ adqseius $x$ e $v^{2}$ e $n+$ c,t $y$ e $Z^{2}u^{n}$ r $\leq$ s $=$ m $n^{2}hu^{n}$ teu $($ t $X$ e $0l^{n}$ lse$,$ imn $Yo^{n}$ enn$)$.toUiùnnd $h$ e $é^{n}$ fpae$:$ mn $\mathbb{Z}$ di $l^{2}$ alen $\rightarrow$ dtse $\{$ ev $0$ sa$,$ tr $1$ ie $\}$ allbeel-semts êlaamléfeaotnmociurteitosuneolbl(edtmeénteuenretmsieinnndiséatppeep)nldidqéaufinantneiet.
-
+Or, pour chaque $n$, $Z_{n} = h_{n}(X_{n},Y_{n})$ où $h_{n} : \mathbb{Z}^{2} \rightarrow \{0,1\}$ est la fonction (déterministe) définie
+par $h_{n}(x,y) = 1$ si $x^{2}+y^{2} \leq n^{2}$ et $0$ sinon. Une famille de variables aléatoires obtenues en appliquant
+des fonctions à des vecteurs mutuellement indépendants est elle-même mutuellement indépendante.
 Donc $(Z_{1},...,Z_{N})$ est mutuellement indépendante, et ce pour tout $N \in \mathbb{N}^{\ast}$ :
 
 la suite $(Z_{n})_{n\in\mathbb{N}}\ast$ est constituée de variables mutuellement indépendantes.
@@ -645,14 +667,15 @@ $-n,n^{2}$ :
 
 $P\bigl((X_{n},Y_{n}) = (x,y)\bigr) = P(X_{n} = x)P(Y_{n} = y) = \frac{1}{2n + 1} \times \frac{1}{2n + 1} = \frac{1}{(2n + 1)^{2}},$
 
-c'est-à-dire que le couple $(X_{n},Y_{n}\bigl\{)$ suit la loi un $\bigr\}$ iforme sur $-n,n^{2}$, ensemb $l_{2}$ e d $e_{2}$ card $i_{2}$ nal $(2n_{2} + 1)^{2}$.
-
-L'événement $\{Z_{n} = 1\}$ est $(X_{n},Y_{n}) \in \mathcal{E}$ où $\mathcal{E} = \{(x,y) \in -n,n : x + y \leq n \}$. Or si
-$\left(xx,,yy\right) \in\in -\mathbb{Z}^{2}n,$ v $né^{2}$ rifi»ee $x$ s $t^{2}$ a $+$ ut $yo^{2}$ m $\leq$ at $n$ i $q^{2}$ u, eamloernst $xs^{2}$ a $\leq$ tisf $na^{2}$ iteet. D $y^{2}$ on $\leq$ c $n\mathcal{E}^{2}$, $=$ d $D$ o $n_{n}$ c. $\vert$ P $x$ a $\vert$ r $\leq$ éq $n$ uieptro $\vert y$ b $\vert$ a $\leq$ bil $n$ ité:,la contrainte «
+c'est-à-dire que le couple $(X_{n},Y_{n})$ suit la loi uniforme sur $-n,n^{2}$, ensemble de cardinal $(2n + 1)^{2}$.
+L'événement $\{Z_{n} = 1\}$ est $\bigl\{(X_{n},Y_{n}) \in \mathcal{E}\bigr\}$ où $\mathcal{E} = \{(x,y) \in -n,n^{2} : x^{2} + y^{2} \leq n^{2}\}$. Or si
+$\left(x,y\right) \in \mathbb{Z}^{2}$ vérifie $x^{2} + y^{2} \leq n^{2}$, alors $x^{2} \leq n^{2}$ et $y^{2} \leq n^{2}$, donc $\vert x\vert \leq n$ et $\vert y\vert \leq n$ : la contrainte «
+$x,y \in -n,n^{2}$ » est automatiquement satisfaite. Donc $\mathcal{E} = D_{n}$. Par équiprobabilité,
 
 $p_{n} = P(Z_{n} = 1) = \frac{Card(D_{n})}{(2n + 1)^{2}}.$
 
-$\forall n \in \mathbb{N}^{\ast}, Z_{n} \hookleftarrow\rightarrow \mathcal{B}\bigl(\frac{Card(D_{n})}{(2n + 1)^{2}}\bigr).$
+$\ast \bigl( \bigr)$
+$\forall n \in \mathbb{N} , Z_{n} \hookleftarrow\rightarrow \mathcal{B} \frac{Card(D_{n})}{(2n + 1)^{2}} .$
 
 $\square$
 
@@ -703,11 +726,13 @@ Soit $Z$ une variable aléatoire de loi de Bernoulli de paramètre $\pi/4$ (ce p
 $0 < \pi/4 < 1$, puisque $3 < \pi < 4$). Alors $P(Z = 1) = \pi/4$, $P(Z = 0) = 1 - \pi/4$ et $P(Z = k) = 0$
 pour $k \geq 2$ : les limites ci-dessus coïncident exactement avec la loi de $Z$. Donc
 
-$Z_{n} -_{n}-_{\rightarrow}-^{\mathcal{L}}-_{+}-_{\infty}\rightarrow Z, Z \hookleftarrow\rightarrow \mathcal{B}\Bigl(\frac{\pi}{4}\Bigr).$
+$Z_{n} -_{n}-_{\rightarrow}--_{+}-_{\infty}\rightarrow Z, Z \hookleftarrow\rightarrow \mathcal{B} \frac{\pi}{4} .$
+$\mathcal{L} \Bigl( \Bigr)$
 
 Ses caractéristiques usuelles sont celles d'une Bernoulli :
 
-$Z \hookleftarrow\rightarrow \mathcal{B}\Bigl(\frac{\pi}{4}\Bigr), E(Z) = \frac{\pi}{4} \approx 0,785, V (Z) = \frac{\pi}{4} \Bigl(1 - \frac{\pi}{4}\Bigr) \approx 0,168.$
+$Z \hookleftarrow\rightarrow \mathcal{B} \frac{\pi}{4} , E(Z) = \frac{\pi}{4} \approx 0,785, V (Z) = \frac{\pi}{4} 1 - \frac{\pi}{4} \approx 0,168.$
+$\Bigl( \Bigr) \Bigl( \Bigr)$
 
 $\square$
 
@@ -748,9 +773,8 @@ des moments; elle l'entraîne ici parce que les variables sont bornées et à va
 
 **Stratégie.** Poser $Z_{n} = \frac{1}{n} \sum_{k=1}^{n} Z_{k}$. Par linéarit de l'espérance, $E(Z_{n})$ est la moyenne de Cesàro
 $\frac{é}{Z}$
-dcoenlvaesrugeitneteco $\bigl($ n $p$ ve $($ r $1$ g$-$ en $p$ te$)(\bigr)p,_{k}$ d$)$';opùaurninedliémpeitnednaunlclee,. $V ( n)$ vaut $\frac{1}{n}$ fois la moyenne de Cesàro de la suite
-
-$k k$
+de la suite convergente $(p_{k})$; par indépendance, $V ( n)$ vaut $\frac{1}{n}$ fois la moyenne de Cesàro de la suite
+convergente $\bigl(p_{k}(1 - p_{k})\bigr)$, d'où une limite nulle.
 **Rédaction.** Notons, pour $n \in \mathbb{N}^{\ast}$,
 
 $Z_{n} = \frac{1}{n} \sum_{k=1}^{n}Z_{k}$ (moyenne empirique de $Z_{1},...,Z_{n}$)$, p_{k} = \frac{Card(D_{k})}{(2k + 1)^{2}}.$
@@ -771,17 +795,20 @@ $\square$
 **(b)** Les variables $Z_{1},...,Z_{n}$ sont mutuellement indépendantes d'après la question 8(a); la variance d'une somme de variables indépendantes est donc la somme des variances. Avec $V (aX) =$
 $a^{2}V (X)$ appliqué à $a = 1/n$ :
 
-$V \bigl(Z_{n}\bigr) = \frac{1}{n^{2}} V \Bigl(\sum_{k=1}^{n}Z_{k}\Bigr) = \frac{1}{n^{2}} \sum_{k=1}^{n}V (Z_{k}) = \frac{1}{n^{2}} \sum_{k=1}^{n}p_{k}(1 - p_{k}) = \frac{1}{n} \times \Bigl(\frac{1}{n} \sum_{k=1}^{n}p_{k}(1 - p_{k})\Bigr),$
+$V \bigl(Z_{n}\bigr) = \frac{1}{n^{2}} V \sum_{k=1}^{n}Z_{k} = \frac{1}{n^{2}} \sum_{k=1}^{n}V (Z_{k}) = \frac{1}{n^{2}} \sum_{k=1}^{n}p_{k}(1 - p_{k}) = \frac{1}{n} \times \frac{1}{n} \sum_{k=1}^{n}p_{k}(1 - p_{k}) ,$
+$\Bigl( \Bigr) \Bigl( \Bigr)$
 
 en utilisant $V (Z_{k}) = p_{k}(1 - p_{k})$ pour une Bernoulli.
-$v \rightarrow$ P $o_{\frac{\pi}{4}}$ so $\bigl($ n $1$ s$-v_{k \frac{\pi}{4}}\bigr)=$. P $pa_{k}$ r $($ l $1$ e$-$ th $p$ é $o_{k}$ r$)$ è.mCeomdemCees $pà_{k}$ ro $\rightarrow$, $\pi/4$ et que $t \mapsto t(1 - t)$ est continue sur $\mathbb{R}$, on a
+Posons $v_{k} = p_{k}(1 - p_{k})$. Comme $p_{k} \rightarrow \pi/4$ et que $t \mapsto t(1 - t)$ est continue sur $\mathbb{R}$, on a
+$v_{k} \rightarrow \frac{\pi}{4} \bigl(1 - \frac{\pi}{4}\bigr)$. Par le théorème de Cesàro,
 
-$k$
-$\frac{1}{n} \sum_{k=1}^{n}v_{k} -_{n}-_{\rightarrow}--_{+}-_{\infty}\rightarrow \frac{\pi}{4} \Bigl(1 - \frac{\pi}{4}\Bigr) \approx 0,1685.$
+$\frac{1}{n} \sum_{k=1}^{n}v_{k} -_{n}-_{\rightarrow}--_{+}-_{\infty}\rightarrow \frac{\pi}{4} 1 - \frac{\pi}{4} \approx 0,1685.$
+$\Bigl( \Bigr)$
 
 Cette suite étant convergente donc bornée, et $\frac{1}{n} \rightarrow 0$, le produit tend vers $0$ :
 
-$V \bigl(Z_{n}\bigr) = \frac{1}{n} \times \Bigl(\frac{1}{n} \sum_{k=1}^{n}v_{k}\Bigr) -_{n}-_{\rightarrow}--_{+}-_{\infty}\rightarrow 0.$
+$V \bigl(Z_{n}\bigr) = \frac{1}{n} \times \frac{1}{n} \sum_{k=1}^{n}v_{k} -_{n}-_{\rightarrow}--_{+}-_{\infty}\rightarrow 0.$
+$\Bigl( \Bigr)$
 
 $\square$
 
@@ -823,21 +850,28 @@ peut donner le résultat, mais un calcul rapide au brouillon reste indispensable
 vecteur propre et on applique $A$ une seconde fois. (c) Le plus efficace n'est pas le théorème spectral
 mais l'identité $tr(A^{\top}A) = \sum_{ij}^{2}a$ .
 
-**Rédaction.** $\bigl( \bigr)$
-$-2 4$
+**Rédaction.**
+$\bigl(-2 4\bigr)$
 **(a)** Calculons. Pour $S =$ :
 $-1 2$
 
-$S2 = \bigl(\left(--12\right)\left(--22\right) ++ 42\left(--11\right) \left(--21\right)\left(44\right) ++ 42\left(22\right)\bigr) = \bigl(24 -- 24 --48 ++ 48\bigr) = O_{2}.$
+$2 \bigl(\left(-2\right)\left(-2\right) + 4\left(-1\right) \left(-2\right)\left(4\right) + 4\left(2\right)\bigr) \bigl(4 - 4 -8 + 8\bigr)$
+$S = = = O_{2}.$
+$-1 -2 + 2 -1 -1 4 + 2 2 2 - 2 -4 + 4$
 
-Pour $T = \left(\left(028 001 000\right)\right)$, la troisième ligne de $T^{2}$ vaut $8L_{1}(T) + 1 \cdot L_{2}(T) + 0 \cdot L_{3}(T) = 8(0,0,0) +$
+$\left(0 0 0\right)$
+Pour $T = \left(2 0 0\right)$, la troisième ligne de $T^{2}$ vaut $8L_{1}(T) + 1 \cdot L_{2}(T) + 0 \cdot L_{3}(T) = 8(0,0,0) +$
+$8 1 0$
+$\left(0 0 0\right)$
+$(2,0,0) = (2,0,0) /= (0,0,0)$, donc $T^{2} /= O_{3}$ (on trouve $T^{2} = \left(0 0 0\right)$, et d'ailleurs $T^{3} = O_{3}$).
+$2 0 0$
 
-$(2,0,0) = (2,0,0) /= (0,0,0)$, donc $T^{2} /= O_{3}$ (on trouve $T^{2} = \left(\left(002 000 000\right)\right)$, et d'ailleurs $T^{3} = O_{3}$).
-
-Pour $U = \left(\left(000 ---141 1446\right)\right)$, la $i$-ème ligne de $U^{2}$ vaut $0\cdot L_{1}(U)+u_{i2}L_{2}(U)+u_{i3}L_{3}(U)$ avec $L_{2}(U) =$
-
-$4(0(,0-,-41,1,64\right)$ e $=$ t $L_{3}0(,U4,)-=16(0+,-10,,4-)$, $4,$ s $1$ o $6$ it$) u=_{i2}(0(0,,-04,,01)6$;$)$ p $+$ ou $ur_{i3}(i0,=-12,4$:$)$;$-$ p $4$ o $(0$ u$,$ r$-i4=,161)$ : $+-116\left(00,,--41,,146)) =+$
-$(0,16,-64) + \left(0,-16,64\right) = \left(0,0,0)$; pour $i = 3$ : identique à $i = 1$, nul. Donc $U^{2} = O_{3}$.
+$\left(0 -1 4 \right)$
+Pour $U = \left(0 -4 16\right)$, la $i$-ème ligne de $U^{2}$ vaut $0\cdot L_{1}(U)+u_{i2}L_{2}(U)+u_{i3}L_{3}(U)$ avec $L_{2}(U) =$
+$0 -1 4$
+$(0,-4,16\right)$ et $L_{3}(U) = (0,-1,4)$, soit $u_{i2}(0,-4,16) + u_{i3}(0,-1,4)$; pour $i = 1$ : $-1\left(0,-4,16) +$
+$4(0,-1,4 = \left(0,4,-16\right)+ \left(0,-4,16) = (0,0,0)$; pour $i = 2$ : $-4(0,-4,16) + 16 0,-1,4) =$
+$(0,16,-64) + 0,-16,64 = 0,0,0)$; pour $i = 3$ : identique à $i = 1$, nul. Donc $U^{2} = O_{3}$.
 
 Sont de carré nul : $S$ et $U. T$ ne l'est pas.
 
@@ -982,7 +1016,9 @@ $3$
 
 On fixe $u \in \mathcal{L}(\mathbb{R}^{3})$ tel que $u^{2} = 0$, et l'on cherche une base $\mathcal{B}$ et $\epsilon \in \{0,1\}$ tels que
 
-$Mat_{\mathcal{B}}(u) = \left(\left(000 000 00\epsilon\right)\right).$
+$\left(0 0 \epsilon\right)$
+$Mat_{\mathcal{B}}(u) = \left(0 0 0\right).$
+$0 0 0$
 
 **Question 4**
 
@@ -990,9 +1026,10 @@ $Mat_{\mathcal{B}}(u) = \left(\left(000 000 00\epsilon\right)\right).$
 
 **Rédaction.** Supposons $u = 0$ (l'endomorphisme nul). Soit $\mathcal{B} = (b_{1},b_{2},b_{3})$ une base quelconque
 de $\mathbb{R}^{3}$ — par exemple la base canonique. Pour tout $j$, $u(b_{j}) = 0$, donc la $j$-ème colonne de $Mat_{\mathcal{B}}(u)$
-est nulle. Ainsi $\left(0 0 0\right)$
-
-$Mat_{\mathcal{B}}(u) = O_{3} = \left(00 00 00\right),$
+est nulle. Ainsi
+$\left(0 0 0\right)$
+$Mat_{\mathcal{B}}(u) = O_{3} = \left(0 0 0\right),$
+$0 0 0$
 
 qui est bien de la forme voulue avec $\epsilon = 0$ :
 
@@ -1058,8 +1095,9 @@ seulement parce qu'on a supposé implicitement $a /= 0$. La rédaction proposée
 Autre point : il faut d'abord obtenir $a$ (grâce à $u /= 0$) avant de raisonner sur lui; une copie qui part
 d'un $a$ quelconque ne démontre rien.
 En 5(b), le nom du théorème est attendu : « théorème de la base incomplète ». On peut aussi
-r $V$ baa $e$ is $c$ seo $t$. $($ n $u$ Cn $($ ee $a$ rt$)$ t$,$ ea $a$ i$)$ vn,asrilaia:nf $V$ atme $ec$ ei $t$ lsl $($ te $u$ p $\left(au$ a$)$ r $(,$ f $a$ a $a\right)$ i$,$ t $a$ eem$,$ s $e$ te$)$ nuetnsrtepcllieabvnrae,b,dldeo.onncc,stcroimctpemtaenntt $3$ invcelcutseudrasnesn $\mathbb{R}d^{3}$ im; eennsicohnoi $3$ si,ssca'enstt $e$ un $\in/$ e
-
+raisonner ainsi : $Vect(u\left(a),a\right)$ est un plan, donc strictement inclus dans $\mathbb{R}^{3}$ ; en choisissant $e \in/$
+$Vect(u(a),a)$, la famille $u(a ,a,e)$ est libre, donc, comptant $3$ vecteurs en dimension $3$, c'est une
+base. Cette variante est parfaitement recevable.
 En 5(c), le piège est purement notationnel et il est redoutable : $a_{1}$ ne désigne pas « le premier
 vecteur $a$ » mais la première coordonnée du vecteur $a$ dans la base $\mathcal{A}$, et l'ordre des vecteurs de
 $\mathcal{A}$ place $u(a)$ en première position et $a$ en deuxième. D'où $a_{1} = 0$ et $(u(a))_{1} = 1$, et non l'inverse.
@@ -1073,16 +1111,16 @@ vecteurs $u(a)$ et $a$ eux-mêmes conviennent grâce à 5(c); puis théorème du
 en appliquant $\varphi$ à une relation de liaison. (c) Vérifier que $\varphi(u(e^{\prime})) = (0,0)$, donc $u(e^{\prime}) \in Ker\varphi =$
 $Vect(e^{\prime})$, puis éliminer le facteur par $u^{2} = 0$. (d) Écrire les trois colonnes.
 
-**Rédaction.** $3 2 \bigl( \bigr)$
-e $Im$ sp $($ a **(** $\varphi$ c **a**$)$ e**)**. dLe'a $\mathbb{R}$ p $p^{2}$,licdaotniocn $rg\varphi(\varphi:)\mathbb{R}\leq\rightarrow2$. $\mathbb{R}$ Mo,n $x$ tr $\mapsto$ ons $x$ l$'^{1}$ é$,$ g $u$ a $($ li $x$ t$)é^{1}$ e,nesetxhliinbéaanitred(eaudxmvies)c.teSuorns iimndaégpeenesdtanutns sdoaunss-
-
+**Rédaction.**
+**(a)** L'application $\varphi : \mathbb{R}^{3} \rightarrow \mathbb{R}^{2}$, $x \mapsto \bigl(x_{1},u(x)_{1}\bigr)$, est linéaire (admis). Son image est un sousespace de $\mathbb{R}^{2}$, donc $rg(\varphi) \leq 2$. Montrons l'égalité en exhibant deux vecteurs indépendants dans
+$Im(\varphi)$.
 Image de $a$. D'après 5(c), $a_{1} = 0$ et $u(a)_{1} = 1$, donc
 
 $\varphi(a) = \bigl(a_{1}, u(a)_{1}\bigr) = (0,1).$
 
-sontImnualgleesd,een $u($ p $a$ a$)$ r.tOicnulaier $u($ l $a$ a$)p_{1}$ r $=$ em $1$ ièdr'eap:r $\bigl($ è $u$ s $($ 5 $u$ ( $($ c $a$)$)$,$)$ e $\bigr)$ t $u=\bigl(u0($. $a$ D$)\bigr)$ on $=$ c $u^{2}(a) = 0$, dont toutes les coordonnées
+Image de $u(a)$. On a $u(a)_{1} = 1$ d'après 5(c), et $u\bigl(u(a)\bigr) = u^{2}(a) = 0$, dont toutes les coordonnées
+sont nulles, en particulier la première : $\bigl(u(u(a))\bigr)_{1} = 0$. Donc
 
-$1$
 $\varphi\bigl(u(a)\bigr) = \bigl(u(a)_{1}, u(u(a))_{1}\bigr) = (1,0).$
 
 Ainsi $Im(\varphi)$ contient $(1,0)$ et $(0,1)$, donc contient $Vect\bigl((1,0),(0,1)\bigr) = \mathbb{R}^{2}$. D'où $Im(\varphi) = \mathbb{R}^{2}$ et
@@ -1111,7 +1149,9 @@ La famille $\mathcal{B}$ est libre et compte $3 = dim\mathbb{R}^{3}$ vecteurs : 
 
 $\mathcal{B} = (u(a),e^{\prime},a)$ est une base de $\mathbb{R}^{3}.$
 
-**(c)** Comme $e^{\prime} \in Ker(\varphi)$, on a $\varphi(e^{\prime}) = \bigl(e_{1}^{\prime},u(e^{\prime})_{1}\bigr) = (0,0)$, donc en particulier $\square$
+$\square$
+
+**(c)** Comme $e^{\prime} \in Ker(\varphi)$, on a $\varphi(e^{\prime}) = \bigl(e_{1}^{\prime},u(e^{\prime})_{1}\bigr) = (0,0)$, donc en particulier
 
 $u(e^{\prime})_{1} = 0.$
 
@@ -1132,28 +1172,31 @@ $u(e^{\prime}) \in Ker(\varphi)$ et $u(e^{\prime}) = 0.$
 $\square$
 
 **(d)** Écrivons la matrice de $u$ dans la base $\mathcal{B} = (u(a),e^{\prime},a)$, colonne par colonne : la $j$-ème colonne
-conti $\bigl($ ent le $\bigr)$ s coo $r_{2}$ données, dans $\mathcal{B}$, de l'image du $j$-ème vecteur de $\mathcal{B}$.
+contient les coordonnées, dans $\mathcal{B}$, de l'image du $j$-ème vecteur de $\mathcal{B}$.
+— $u\bigl(u(a)\bigr) = u^{2}(a) = 0$ : coordonnées $\left(0,0,0\right)$.
+— $u\left(e^{\prime}\right) = 0$ d'après (c) : coordonnées $0,0,0$ .
+— $u a = 1 \cdot u(a) + 0 \cdot e^{\prime} + 0 \cdot a$ : coordonnées $(1,0,0)$.
 
-——— $uuu\left(aeu^{\prime}\right)(a==) 10=\cdot$ d $uu$' $($ a $a$ p $()a$ rè $+)$ s $=0$ (c $\cdot0$) $e$:$:_{\prime} +$ ccoo $0$ oorr $\cdot$ dd $a$ oonn:nncééoeeossrd $\left(0$ o $0,$ n$,00$ n$,,$ é $00$ e $\right)$ s.. $(1,0,0)$.
-
-D'où $\left(0 0 1\right)$
-
-$Mat_{\mathcal{B}}(u) = \left(00 00 00\right),$
+D'où
+$\left(0 0 1\right)$
+$Mat_{\mathcal{B}}(u) = \left(0 0 0\right),$
+$0 0 0$
 
 qui est bien de la forme annoncée avec $\epsilon = 1$.
 En rassemblant avec la question 4 (cas $u = 0$, qui fournit $\epsilon = 0$), on a démontré le résultat
 annoncé en tête de partie :
 
-Pour tout endomorphisme $u$ d $\left($ e $0\mathbb{R}^{3}0$ te $\epsilon$ l $\right)$ que $u^{2} = 0$, il existe une base $\mathcal{B}$ de $\mathbb{R}^{3}$ et
-
-$\epsilon \in \{0,1\}$ tels que $Mat_{\mathcal{B}}(u) = \left(00 00 00\right)$; $\epsilon = 0$ si et seulement si $u = 0$.
+Pour tout endomorphisme $u$ de $\mathbb{R}^{3}$ tel que $u^{2} = 0$, il existe une base $\mathcal{B}$ de $\mathbb{R}^{3}$ et
+$\left(0 0 \epsilon\right)$
+$\epsilon \in \{0,1\}$ tels que $Mat_{\mathcal{B}}(u) = \left(0 0 0\right)$; $\epsilon = 0$ si et seulement si $u = 0$.
+$0 0 0$
 
 $\square$
 
 $\mathcal{B} = (u(a), e^{\prime}, a)$
-$a u u(a) u 0 Im(u) = Vect\bigl(\bigl(u(a)\bigr) \prime\bigr)$
+$a u u(a) u 0 Im(u) = Vect\bigl(u(a)\bigr)$
 
-$Ker(u) = Vect u(a),e$
+$Ker(u) = Vect\bigl(u(a),e^{\prime}\bigr)$
 
 $\prime u$
 $e 0$
@@ -1216,13 +1259,16 @@ Pour (b), invoquer l'indépendance des lancers et l'absence de mémoire du dé.
 six. Les lancers étant indépendants et chacun donnant un six avec probabilité $p = \frac{1}{6}$ (dé équilibré à
 six faces), $G_{1}$ suit la loi géométrique de paramètre $\frac{1}{6}$ : $G_{1}(\Omega) = \mathbb{N}^{\ast}$ et
 
-$\forall k \in \mathbb{N}^{\ast}, P(G_{1} = k) = \bigl(\frac{5}{6}\bigr)^{k-1} \times \frac{1}{6}.$
+$\ast \bigl( \bigr)^{k-1}$
+$\forall k \in \mathbb{N} , P(G_{1} = k) = \frac{5}{6} \times \frac{1}{6}.$
 
 Or $X_{1}$ est le nombre de lancers avant le premier six, donc $X_{1} = G_{1} - 1$, et $X_{1}(\Omega) = \mathbb{N}$. Pour $n \in \mathbb{N}$,
 
-$P(X_{1} = n) = P(G_{1} = n + 1) = \bigl(\frac{5}{6}\bigr)^{n} \times \frac{1}{6}.$
+$\bigl( \bigr)^{n}$
+$P(X_{1} = n) = P(G_{1} = n + 1) = \frac{5}{6} \times \frac{1}{6}.$
 
-$\forall n \in \mathbb{N}, P(X_{1} = n) = \frac{1}{6} \bigl(\frac{5}{6}\bigr)^{n} .$
+$\bigl( \bigr)^{n}$
+$\forall n \in \mathbb{N}, P(X_{1} = n) = \frac{1}{6} \frac{5}{6} .$
 
 (On vérifie que c'est bien une loi de probabilité : $\sum_{n\geq0} \frac{1}{6} \bigl(\frac{5}{6}\bigr)^{n} = \frac{1}{6} \times \frac{1}{1-5/6} = \frac{1}{6} \times 6 = 1$, la série
 
@@ -1255,7 +1301,9 @@ En particulier $E(X_{i}) = 5$ et $V (X_{i}) = 30$ pour tout $i \in 1,6$. $\squar
 » (loi géométrique, à valeurs dans $\mathbb{N}^{\ast}$) et « nombre d'échecs avant le premier succès » (à valeurs
 dans $\mathbb{N}$). L'énoncé dit explicitement « nombre de lancers avant le premier six », et son exemple
 lève toute ambiguïté : $X_{5} = 0$ est possible, donc $X_{1}(\Omega) = \mathbb{N}$ et non $\mathbb{N}^{\ast}$. L'erreur consistant à écrire
-$P$ rqéu $($ de $X$ asc $t^{1}$ itoi $=$ onns $n$ 8e$)$ ne $=$ tim $9^{\frac{1}{6}}$ p, $\bigl($ o $o^{\frac{5}{6}}$ sù $\bigr)a^{n}Pn^{-}$ t $(^{1}X$ de $(_{i}$ dp $=$ oans $0$ cs$)$ e $E$ r $=($ « $X\frac{1}{6}à^{1}$ e$)$ ls'ta $=$ ilda $6$ eq)due'ausntnteliatvéapcrleuiansbtcrleaolûseut.eiLvua'sénentdounencleéaloopriaiegrntéitoeemCdé'ta:riileqlleulueerfs»auv:esisrlesfalaauutbssdoinolnneces
+$P(X_{1} = n) = \frac{1}{6} \bigl(\frac{5}{6}\bigr)^{n-1}$ (donc $E(X_{1}) = 6$) est la plus coûteuse de la partie C : elle fausse aussi les
+questions 8 et 9, où $P(X_{i} = 0) = \frac{1}{6}$ est la quantité centrale. L'énoncé oriente d'ailleurs vers la bonne
+rédaction en imposant de passer « à l'aide d'une variable suivant une loi géométrique » : il faut donc
 
 introduire $G_{1}$, dire pourquoi elle est géométrique (répétition indépendante d'épreuves de Bernoulli
 de paramètre $1/6$ jusqu'au premier succès), et seulement ensuite écrire $X_{1} = G_{1} - 1$.
@@ -1272,11 +1320,12 @@ sur une invocation vague de « l'absence de mémoire ».
 
 **Stratégie.** (a) Événements portant sur trois variables indépendantes : produit des probabilités.
 (b) Union et non intersection : formule du crible (Poincaré) à deux termes.
-prem **R** i **é** er **da** la **c** n **t** c **io** er **n** d**.** uDb'alopcrèdsolnanqeudeisrteicotnem7,enptouunr tsoixu)t. $i$, $P(X_{i} = 0) = \frac{1}{6} \bigl(\frac{5}{6}\bigr)^{0} = \frac{1}{6}$ (probabilité que le
-
+**Rédaction.** D'après la question 7, pour tout $i$, $P(X_{i} = 0) = \frac{1}{6} \bigl(\frac{5}{6}\bigr)^{0} = \frac{1}{6}$ (probabilité que le
+premier lancer du bloc donne directement un six).
 **(a)** Les variables $X_{1},X_{4},X_{6}$ sont mutuellement indépendantes (question 7(b)), donc les événements $\{X_{1} = 0\}$, $\{X_{4} = 0\}$, $\{X_{6} = 0\}$ le sont aussi et
 
-$P(X_{1} = X_{4} = X_{6} = 0) = P\bigl(\{X_{1} = 0\}\cap\{X_{4} = 0\}\cap\{X_{6} = 0\}\bigr) = P(X_{1} = 0)P(X_{4} = 0)P(X_{6} = 0) = \bigl(\frac{1}{6}\bigr)^{3} .$
+$\bigl( \bigr)^{3}$
+$P(X_{1} = X_{4} = X_{6} = 0) = P\bigl(\{X_{1} = 0\}\cap\{X_{4} = 0\}\cap\{X_{6} = 0\}\bigr) = P(X_{1} = 0)P(X_{4} = 0)P(X_{6} = 0) = \frac{1}{6} .$
 
 $P(X_{1} = X_{4} = X_{6} = 0) = \frac{1}{216} \approx 4,63 \times 10^{-3}.$
 
@@ -1295,11 +1344,12 @@ $P\bigl(\{X_{2} = 0\} \cup \{X_{5} = 0\}\bigr) = \frac{11}{36} \approx 0,306.$
 $\square$
 
 Événement Calcul Valeur
-$\{X_{i} = 0\} \frac{1}{6} \bigl(\frac{5}{6}_{3}\bigr)^{0} \frac{1}{6} \approx 0,167$
+$\{X_{i} = 0\} \frac{1}{6} \bigl(\frac{5}{6}\bigr)^{0} \frac{1}{6} \approx 0,167$
 
-$\{X_{1} = 0\} \cap \{X_{4} = 0\} \cap \{X_{6} = 0\} \bigl(\frac{1}{6}\bigr)_{2} \frac{1}{216} \approx 0,00463$
+$\{X_{1} = 0\} \cap \{X_{4} = 0\} \cap \{X_{6} = 0\} \bigl(\frac{1}{6}\bigr)^{3} \frac{1}{216} \approx 0,00463$
 
-$\{X_{2} = 0\} \cap \{X_{5} = 0\} \bigl(\frac{1}{6}\bigr) \frac{1}{36} \approx 0,0278$
+$\{X_{2} = 0\} \cap \{X_{5} = 0\} \bigl(\frac{1}{6}\bigr)^{2} \frac{1}{36} \approx 0,0278$
+
 $\{X_{2} = 0\} \cup \{X_{5} = 0\} \frac{1}{6} + \frac{1}{6} - \frac{1}{36} \frac{11}{36} \approx 0,306$
 
 **Table 2** – Les quatre probabilités élémentaires de la partie C; les deux dernières lignes servent
@@ -1315,8 +1365,8 @@ ne sont pas incompatibles, puisque les deux blocs peuvent parfaitement commencer
 six.
 Une vérification de bon sens : $\frac{11}{36} \approx 0,31$ doit être compris entre $\frac{1}{6}$ (probabilité d'un seul des
 deux événements) et $\frac{1}{3}$ (majorant par sous-additivité) — c'est le cas. On peut aussi calculer par
-cl'oénvtérnôelme,eenttscoounvternatirlea:r $1$ éd$-$ ac $P$ ti $($ o $Xn_{2}$ la $\geq$ p $1$ lu$)P$ s $($ r $X$ a $p_{5}$ id $\geq$ e. $1) = 1 - \bigl(\frac{5}{6}\bigr)^{2} = 1 - \frac{25}{36} = \frac{11}{36}$, ce qui est un excellent
-
+l'événement contraire : $1 - P(X_{2} \geq 1)P(X_{5} \geq 1) = 1 - \bigl(\frac{5}{6}\bigr)^{2} = 1 - \frac{25}{36} = \frac{11}{36}$, ce qui est un excellent
+contrôle, et souvent la rédaction la plus rapide.
 Enfin, l'indépendance doit être citée : elle vient de la question 7(b) et n'est pas gratuite; sans
 elle, ni le produit de (a) ni le terme d'intersection de (b) ne se calculent.
 
@@ -1327,8 +1377,8 @@ condition « $A(\omega)^{2} = O_{3}$ » sur les six variables; puis calculer la 
 l'aide des questions 8(a) et 8(b).
 **Rédaction.** Posons, pour $\omega \in \Omega$,
 
-$A(\omega) = \left(\left(X^{1}0(\omega) XX_{4}^{2}\left(\omega\omega\right) XX_{5}^{3}\left(\omega\omega\right)\right)\right).$
-
+$\left(X_{1}(\omega) X_{2}\left(\omega\right) X_{3}\left(\omega\right)\right)$
+$A(\omega) = \left( 0 X_{4} \omega X_{5} \omega \right).$
 $0 0 X_{6}(\omega)$
 
 Étape 1 : la diagonale doit être nulle. La matrice $A(\omega)$ est triangulaire supérieure; ses valeurs
@@ -1340,11 +1390,15 @@ $X_{1}(\omega) = X_{4}(\omega) = X_{6}(\omega) = 0.$
 Étape 2 : condition restante. Réciproquement, supposons $X_{1}(\omega) = X_{4}(\omega) = X_{6}(\omega) = 0$ et notons
 $b = X_{2}(\omega)$, $c = X_{3}(\omega)$, $d = X_{5}(\omega)$, de sorte que
 
-$A(\omega) = \left(\left(000 00b d0c\right)\right).$
+$\left(0 b c\right)$
+$A(\omega) = \left(0 0 d\right).$
+$0 0 0$
 
 Calculons son carré :
 
-$A(\omega)^{2} = \left(\left(000 00b d0c\right)\right)\left(\left(000 00b d0c\right)\right) = \left(\left(000 000 b00d\right)\right).$
+$\left(0 b c\right)\left(0 b c\right) \left(0 0 bd\right)$
+$A(\omega)^{2} = \left(0 0 d\right)\left(0 0 d\right) = \left(0 0 0 \right).$
+$0 0 0 0 0 0 0 0 0$
 
 (La première ligne du produit vaut $0 \cdot L_{1} + b \cdot L_{2} + c \cdot L_{3} = (0,0,bd)$; les deux autres lignes sont
 nulles.) Donc $A(\omega)^{2} = O_{3} \Leftarrow\Rightarrow bd = 0 \Leftarrow\Rightarrow b = 0$ ou $d = 0$.

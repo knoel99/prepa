@@ -70,8 +70,8 @@ L'énoncé rappelle le point technique décisif : **les chaînes de caractères 
 On ne modifie donc jamais une chaîne : on en fabrique une nouvelle par découpage (slicing) et
 concaténation. Les trois découpages utiles sont
 
-`mot[:i]`$,$ `mot[i:]` $,$ `mot[i+1:]`$.$
-$a\{_{0a1}\}_{\cdot\cdot}\{_{\cdot a_{i-}}\}_{1} a_{i}\{_{a_{i+}}\}_{1\cdot}\{_{\cdot\cdot an}\}_{-1} \{_{a_{i+1}}\}_{\cdot\cdot}\{_{\cdot an-1}\}$
+`m` $\{$ `ot` $\}$ `[` $\{$`:i]` $\},$ `m` $\{$ `ot` $\}$ `[` $\{$ `i:]` $\} ,$ `m` $\{$ `ot[` $\}$ `i` $\{$ `+1:]` $\}.$
+$a0a1\cdot\cdot\cdot a_{i-1} a_{i}a_{i+1}\cdot\cdot\cdot an-1 a_{i+1}\cdot\cdot\cdot an-1$
 
 Le schéma suivant résume la position du point de coupe pour chacune des trois opérations sur la
 chaîne `agro` (donc $n = 4$).
@@ -80,7 +80,8 @@ $0 1 2 3 4$ indices d'insertion : $i \in \left[0,n\right]$
 
 **mot a g r o**
 
-$0 1 2 3$ indices de suppression / substitution : $i \in \left[0,n - 1\right]$
+$0 1 2 3$
+indices de suppression / substitution : $i \in \left[0,n - 1\right]$
 
 Les indices d'insertion pointent entre les caractères (il y en a $n+1$); les indices de suppression et de substitution
 désignent un caractère (il y en a $n$).
@@ -94,7 +95,8 @@ conserve (insertion).
 
 **Rédaction.**
 
-le paré)cSèduepperteslesisounffi. Sxuepqpuriimleesruliet,ceanrascatuèrteandt'ilnedcicaera $i$ c $\in$ tèr $\left[$ e $0,$ lu $n$ i-$-$ m $1$ ê $\right]$ mreev:ient à concaténer le préfixe qui
+a) Suppression. Supprimer le caractère d'indice $i \in \left[0,n - 1\right]$ revient à concaténer le préfixe qui
+le précède et le suffixe qui le suit, en sautant le caractère lui-même :
 
 `def suppression(mot,i):`
 `return mot[:i] + mot[i+1:]`
@@ -107,7 +109,9 @@ $2$ `'ag' + 'o' 'ago'`
 $3$ `'agr' + '' 'agr'`
 
 Les trois valeurs coïncident avec celles annoncées par l'énoncé.
-alondgobun)ecuIpnros $i$ eurerttiloolenn.gsuuIffineusxérer $n$ edr $+$ élbe $1$ u.ctaanratcàtèlr'eind `c` icàe l $i$'i:naduicceun $i$ c $\in$ ar $\left[$ a $0$ c$,$ t $n$ èr $\right]$ erdevei `m` en `o` t `t` àn'epsltacpeerrd `c` ue,nlatrechaleînperoéfibxteenudee
+b) Insertion. Insérer le caractère `c` à l'indice $i \in \left[0,n\right]$ revient à placer `c` entre le préfixe de
+longueur $i$ et le suffixe débutant à l'indice $i$ : aucun caractère de `mot` n'est perdu, la chaîne obtenue
+a donc pour longueur $n + 1$.
 
 `def insertion(mot,i,c):`
 `return mot[:i] + c + mot[i:]`
@@ -129,8 +133,8 @@ et le candidat ne s'en aperçoit pas parce que le code tourne sans erreur. Il fa
 longueurs : une insertion allonge la chaîne d'un caractère, une substitution la laisse inchangée, une
 suppression la raccourcit d'un caractère. Deuxième point de vigilance, plus subtil : les tranches de
 Python ne lèvent jamais d'exception, même hors bornes (`'agro'[:12]` vaut `'agro'`, `'agro'[12:]`
-vda'eurtre`'` u`'` r):. cU'enst ipnrdéicciesémerernontépopurroqduuoiitledsondcomuaninreéssu $\left[0$ lt$,$ a $n$ t $\right]$ spioleunrcli'eiunsseemrteionnt eftau $\left[$ x $0,$, $n$ ja$-$ m $1$ a $\right]$ ispouunr mlesesdseaugxe
-
+vaut `''`). Un indice erroné produit donc un résultat silencieusement faux, jamais un message
+d'erreur : c'est précisément pourquoi les domaines $\left[0,n\right]$ pour l'insertion et $\left[0,n - 1\right]$ pour les deux
 autres sont énoncés explicitement. Enfin, on ne demandait pas de traiter le cas d'un `c` de longueur
 $/= 1$; ajouter une vérification n'est pas pénalisant, mais fait perdre du temps sur une épreuve de 45
 minutes.
@@ -167,8 +171,8 @@ conforme à l'énoncé. $\square$
 est l'erreur d'étourderie la plus fréquente et rend le test toujours faux, donc la liste pleine de doublons. Deuxièmement, la tentation d'écrire return list(set(mot)) : le résultat est correct comme
 ensemble mais l'ordre n'est pas garanti, alors que l'énoncé impose par son exemple l'ordre de première
 apparition — et cet ordre est ensuite utilisé pour engendrer les mots de `Dict[d]`. Troisièmement, le
-cleoûntom: lberteesdte `c` c `a` a `r` ra `n` c `o` tè `t` re `i` s `n` di `L` steinstctlsin. éSauirreuennalalpthaaiblleetdde'A `L`,DdNon(c $k$ la $\leq$ fo $4$ n)cotuionuneestlaenng $O$ ue $(\vert$ `m` n `o` a `t` tu $\vert\times$ rel $k$ le$)$ o( $k$ ù $\leq k$ e $4$ s $0$ t
-
+coût : le test `car not in L` est linéaire en la taille de `L`, donc la fonction est en $O(\vert$ `mot` $\vert\times k)$ où $k$ est
+le nombre de caractères distincts. Sur un alphabet d'ADN ( $k \leq 4$) ou une langue naturelle ( $k \leq 40$
 environ), c'est parfaitement négligeable : il n'y avait pas lieu d'optimiser.
 
 **Question 3**
@@ -180,8 +184,8 @@ soient toutes engendrées, et à tous les indices licites.
 
 ligne niveau instruction rôle
 
-98 `fwohrilemot ffoorr imoitnirnanDgiec(tl[edn-(1m]o:t)):` o $i$ ndépcarritco $\left[$ u $0$ r$,$ t $n$ l$-$ es $1$ m $\right]$ ots de la vague précédente
-
+8 `while for mot in Dict[d-1]:` on parcourt les mots de la vague précédente
+9 `for mot for i in range(len(mot)):` $i$ décrit $\left[0,n - 1\right]$
 10 `for i Dict[d].append(...)` sans `car` : suppression
 11 `for i for car in lettres_mot2:`
 12 `for car Dict[d].append(...)` substitution à l'indice $i$
@@ -189,9 +193,9 @@ ligne niveau instruction rôle
 14 `for mot for car in lettres_mot2:` hors boucle sur $i$
 15 `for car Dict[d].append(...)` insertion à l'indice $n$ (dernière position)
 
-lL'eextpéoriineturd $\left[$ édceis $\right]$ liaf ebsotuqculeesluarli $i$ g.nCeo1m4meest $i$ innedednétcéreitaquume ê $\left[0$ m$,$ e $n$ n$-$ iv $1$ e $\right]$ aualoqruseqluaelilg'innese9rti:oenlleademstetdo $n$ n $+$ c à $1$
-
-positions $0,n$ , cette dernière boucle est là pour traiter la position manquante $i = n$, c'est-à-dire
+Le point décisif est que la ligne 14 est indentée au même niveau que la ligne 9 : elle est donc à
+l'extérieur de la boucle sur $i$. Comme $i$ ne décrit que $\left[0,n - 1\right]$ alors que l'insertion admet $n + 1$
+positions $\left[0,n\right]$, cette dernière boucle est là pour traiter la position manquante $i = n$, c'est-à-dire
 l'ajout en fin de chaîne. Le code complété est donc :
 
 `def force_brute(mot1,mot2):`
@@ -254,11 +258,12 @@ on l'applique deux fois.
 
 Formule générale. Soit `mot` une chaîne de longueur $m$ traitée dans le corps de la boucle de la
 ligne 8. Les `append` exécutés sont :
-— lliognngeue1u0r: $m$ un$-$ e $1$ su;ppression pour chaque $i \in \left[0,m - 1\right]$, soit $m$ appels, produisant des chaînes de
-
+— ligne 10 : une suppression pour chaque $i \in \left[0,m - 1\right]$, soit $m$ appels, produisant des chaînes de
+longueur $m - 1$;
 — ligne 12 : une substitution pour chaque couple $(i,$ `car`$)$, soit $k m$ appels, produisant des chaînes
-— ldliogennlgeoune1gu3ure: $m$ uur $+$ n $m$ e $1$;i;nsertion pour chaque couple $(i,$ `car`$)$ avec $i \in \left[0,m - 1\right]$, soit $k m$ appels, de
-
+de longueur $m$;
+— ligne 13 : une insertion pour chaque couple $(i,$ `car`$)$ avec $i \in \left[0,m - 1\right]$, soit $k m$ appels, de
+longueur $m + 1$;
 — ligne 15 : une insertion en position $m$ pour chaque `car`, soit $k$ appels, de longueur $m + 1$.
 Au total, un mot de longueur $m$ engendre
 
@@ -266,7 +271,8 @@ $N(m) = m + km + km + k = (2k + 1)m + k k=_{=4} 9m + 4$
 
 éléments, répartis en $m$ chaînes de longueur $m-1$, $km$ de longueur $m$ et $k(m+1)$ de longueur $m+1$.
 a) Nombre d'éléments de **Dict[1]**. La liste `Dict[0]` ne contient que `mot1` $=$ `'ACG'`, de longueur
-$m = 3$. Donc $\vert$ `Dict[1]` $\vert = N(3) = 9 \times 3 + 4 = 27 + 4 = 31.$
+$m = 3$. Donc
+$\vert$ `Dict[1]` $\vert = N(3) = 9 \times 3 + 4 = 27 + 4 = 31.$
 
 $\vert$ `Dict[1]` $\vert = 31$
 
@@ -292,11 +298,11 @@ $\vert$ `Dict[2]` $\vert = 3 \times 22 + 12 \times 31 + 16 \times 40 = 66 + 372 
 $\vert$ `Dict[2]` $\vert = 1078$
 $\square$
 
-$12 \times$ Co $3$ n $+$ trô $1$ l $6$ e. $\times$ O $4$ n $=$ pe $6$ ut $+$ vé $3$ r $6$ ifi $+$ er $6$ a $4$ u $=$ tre $1$ m $0$ e $6$ n,td:'o $\sum$ ù $N9 \times(\vert$ `m` $1$ `o` $0$ `t` $6\vert)+=1924\sum=\vert$ `m` $9$ `o` $5$ `t` $4\vert ++41\times243=1$, a $1$ v $0$ e $7$ c $8$. $\sum$ Le $\vert$ `m` s `o` d `t` e $\vert$ u $=$ x $3$ ca $\times$ lc $2$ u $+$ ls
-
+Contrôle. On peut vérifier autrement : $\sum N(\vert$ `mot` $\vert) = 9\sum\vert$ `mot` $\vert + 4 \times 31$, avec $\sum\vert$ `mot` $\vert = 3 \times 2 +$
+$12 \times 3 + 16 \times 4 = 6 + 36 + 64 = 106$, d'où $9 \times 106 + 124 = 954 + 124 = 1078$. Les deux calculs
 concordent.
-vaguOerdsreeuldeemgernatnqdueeur`'`. `A` E `G` n `CT` p `T` o`'` uarspupiavraanîtt,:olna tdriosutavnercaeitd' $\vert$ é `D` d `i` i `c` t `t` io `[` n `3]` d $\vert$ e $=$`'A` $4$ `C` $2$ `G` $5$`'` $62$ à, `'` e `A` t `G` c `C`'e `T` s `T` t`'` àvaceutttedotnrocis $3$ iè.mLee
-
+Ordre de grandeur. En poursuivant, on trouverait $\vert$ `Dict[3]` $\vert = 42562$, et c'est à cette troisième
+vague seulement que `'AGCTT'` apparaît : la distance d'édition de `'ACG'` à `'AGCTT'` vaut donc $3$. Le
 graphique ci-dessous met en évidence la croissance géométrique, de raison voisine de $9m$ :
 
 ) $t_{aille} d_{e} l_{a} l_{iste} D_{ict[d]}$
@@ -305,14 +311,15 @@ ol $6$
 el $10$
 le
 hcé $4$
-$\vert$ (**]** $10$
-
+( $10$
+$\vert$
+**]**
 **d** $2$
 **[t** $10$
 **c**
 **i**
-$\vert$ **D** $10^{0} 0 1 2 3 4$
-
+$\vert$ **D** $10^{0}$
+$0 1 2 3 4$
 vague $d$
 
 Croissance de la vague $d$ pour **mot1** =**'ACG'** et $k = 4$ caractères; les valeurs $d \geq 4$ sont des ordres de grandeur
@@ -329,19 +336,22 @@ par **append**, elle contient les doublons. Ainsi **'ACG'** y figure trois fois 
 compter $4\times3 = 12$ insertions au lieu de $16$ : on obtient $27$ au lieu de $31$, puis un résultat faux en c).
 L'indication de l'énoncé (« les chaînes de **Dict[1]** ne peuvent être que de longueurs 2, 3 ou 4 »)
 est justement là pour inviter à trier par longueur et à repérer les $n + 1$ positions d'insertion. (iii)
-**O** flaer **u** qa **b** iut **l** e **i** ss **e** it **r** itoo **q** nu **u** sb **e**)le $N$—s m **d** co **é**'te **p** ss **e** td **n** pe **d** r **D** é **id** ci **ce** s **t** é **l[** m **a1** e**]l** n **o** ta **n** vl **g** a'a **u** ier **e** nt **u** itc **r** ulaleatltoiénocngruirbee)u $\rightarrow\vert$ r **D** d **i** c **c**)e **t** v **m[** o **o2** u **t]** l **1** $\vert$ u. $=$ eIlp $3$ faa $1$ ru $\times$ lt' $3$ épn $1$ oon $=$ ndc $9$ éér $6$.e $1$ (ri:vpc)a're **C** slta **o** l **n** reé **f** c **o** pa **n** alrc **d** tu **r** itl **e** iqo $k$ un'od **e** ne **t**
-
+**Oublier que** $N$ **dépend de la longueur** et écrire $\vert$ **Dict[2]** $\vert = 31\times31 = 961$ : c'est le calcul qu'on
+ferait si tous les mots de **Dict[1]** avaient la longueur de **mot1**. Il faut pondérer par la répartition de
+la question b) — c'est précisément l'articulation b) $\rightarrow$ c) voulue par l'énoncé. (iv) **Confondre** $k$ **et**
 **la longueur de mot2**. Ici **mot2 = 'AGCTT'** est de longueur $5$ mais ne contient que $k = 4$ caractères
-dquisetsinticotns 2(lees**'** t **T** l**'** à pesoturdoçuab. lé); utiliser $5$ donne $31 \rightarrow 3 + 15 + 20 = 38$. La fonction **lettres** de la
-
+distincts (le **'T'** est doublé); utiliser $5$ donne $31 \rightarrow 3 + 15 + 20 = 38$. La fonction **lettres** de la
+question 2 est là pour ça.
 Une réponse complète explicite la formule $N(m) = (2k + 1)m + k$, la répartition par longueur,
 et signale que le comptage inclut les doublons : c'est ce qui distingue une copie qui a compris
 l'algorithme d'une copie qui a compté au hasard.
 ## Partie III : Résolution par programmation dynamique
 
-PouRr a $i$ p $\in$ pe $\left[$ l $0$ o$,$ n $n$ s $\right]$ leat r $j$ el $\in$ at $\left[$ i $0$ o$,$ n $p\right]$ d,e récurrence donnée par l'énoncé, qui sera utilisée dans toute la suite.
+Rappelons la relation de récurrence donnée par l'énoncé, qui sera utilisée dans toute la suite.
+Pour $i \in \left[0,n\right]$ et $j \in \left[0,p\right]$,
 
-$\left\{\right\}j$ si $i = 0,$
+$\left\{$
+$\right\}j$ si $i = 0,$
 
 $D(i,j) = \left\{i$ si $j = 0,$
 
@@ -371,8 +381,8 @@ Ligne $i = 1$ (caractère $a_{0} =$ A).
 
 — $j = 1$ : $b_{0} =$ `A` $= a_{0}$, donc $D(1,1) = D(0,0) = 0$.
 — $j = 2$ : $b_{1} =$ `G` $/=$ `A`, donc $D(1,2) = 1 + min(D(1,1),D(0,2),D(0,1)) = 1 + min(0,2,1) = 1$.
-—— $jj == 34$ :: $bb_{3}^{2} ==$ `TC` $/=/=$ `AA`,, $DD\left(11,,34\right) == 11 ++ mmiinn\left(12,,34,,23\right) == 23$..
-
+— $j = 3$ : $b_{2} =$ `T` $/=$ `A`, $D\left(1,3\right) = 1 + min\left(1,3,2\right) = 2$.
+— $j = 4$ : $b_{3} =$ `C` $/=$ `A`, $D 1,4 = 1 + min 2,4,3 = 3$.
 — $j = 5$ : $b_{4} =$ `A` $= a_{0}$, donc $D(1,5) = D(0,4) = 4$.
 — $j = 6$ : $b_{5} =$ `G` $/=$ `A`, $D(1,6) = 1 + min(4,6,5) = 5$.
 Ligne $i = 2$ (caractère $a_{1} =$ C). $D(2,1) = 1+min(D(2,0),D(1,1),D(1,0)) = 1+min(2,0,1) = 1$;
@@ -420,8 +430,8 @@ L'erreur consistant à écrire $1+D(i-1,j-1)$ quand les caractères sont égaux 
 et se repère à l'absence totale de « creux » diagonaux dans le tableau. (iii) **Le minimum porte sur**
 **trois cases**, pas deux : oublier $D(i-1,j -1)$ dans le minimum revient à interdire les substitutions,
 ce qui majore la distance. Deux vérifications gratuites en fin de calcul : chaque case diffère de ses
-$\vert$ v $5$ oi$-$ sin $6$ e $\vert$ s $=$ im $1$ m $\leq$ éd $3$ ia $\leq$ tes $6$.dE'anufinp,lulsa $1$ q,ueetstliaonca1s0e r $($ é $i,$ u $j$ t$)$ ilivséarnitfiecetotuajboluerasu, $\vert i$ u$-$ ne $j\vert$ e $\leq$ rre $D$ ur $(i$ i$,$ c $j$ i$)$ se $\leq$ p $m$ ay $a$ e $x($ d $i$ e$,$ u $j)$ x—foisic:i
-
+voisines immédiates d'au plus $1$, et la case $(i,j)$ vérifie toujours $\vert i - j\vert \leq D(i,j) \leq max(i,j)$ — ici
+$\vert5 - 6\vert = 1 \leq 3 \leq 6$. Enfin, la question 10 réutilisant ce tableau, une erreur ici se paye deux fois :
 mieux vaut consacrer une minute au contrôle.
 
 **Question 6**
@@ -518,7 +528,11 @@ programmation dynamique, et c'est ce qui justifie l'ordre de remplissage imposé
 Complexité. La fonction effectue $\Theta(np)$ opérations élémentaires et occupe $\Theta(np)$ cases mémoire
 — à comparer à la croissance exponentielle de `force_brute` :
 
-$\frac{force_brute matrice_levenshtein}{temps exponentiel, \approx (9n)^{d} \Theta np}$ m $n$ é $=$ m $p$ oi $=$ re $10$, $d = 5$ exponen $\sim$ tie $1$ l $0$ l $e_{9}$ (otpouértaetsiolenssvagues) $100$ o $\Theta$ p $\left($ é $n$ r $p$ a $\right)$ tions
+$\frac{force_brute matrice_levenshtein}{temps exponentiel, \approx (9n)^{d} \Theta np}$
+
+$\left( \right)$
+mémoire exponentielle (toutes les vagues) $\Theta np$
+$n = p = 10$, $d = 5 \sim 10^{9}$ opérations $100$ opérations
 
 **Commentaire du correcteur.** Les erreurs se concentrent sur trois lignes. Ligne 3 : il fallait
 appeler `matrice_nulle(n,p)` — dans cet ordre, ligne d'abord — et non `matrice_nulle(p,n)`;
@@ -608,8 +622,8 @@ de la liste passera le test `d < dmin`, faute de quoi la fonction renverrait la 
 chaîne $v$ de longueur $q$,
 $d($ `mot`$,v) \leq max(n,q),$
 
-$\vert$ p $n$ ui$-$ sq $q$ u $\vert$'orenstpaenutts.tEounjopuarrstiscuublisetri,tulaerlisletse $m$ `Mo` $i$ `t` $n$ `s` $(n$ `_F`$,q$ `r`$)$ `an` p `c` r `a` e `i` m `s` iecrosnctaiernatctlèeremsoptu`'` i `a` s`'` in(sdéerelronoguuesuurpp $1$ ri $\leq$ me $n$ rdleèss
-
+puisqu'on peut toujours substituer les $min(n,q)$ premiers caractères puis insérer ou supprimer les
+$\vert n - q\vert$ restants. En particulier, la liste `Mots_Francais` contient le mot `'a'` (de longueur $1 \leq n$ dès
 que `mot` est non vide), et $d($ `mot`$,$`'a'`$) \leq n < n + 1$ : le premier test réussit. L'initialisation est donc
 correcte, et `M` n'est jamais renvoyée vide.
 Invariant de boucle. Avant chaque tour, `dmin` est la plus petite distance de `mot` aux mots déjà
@@ -625,8 +639,8 @@ dictionnaire.
 Coût. Si $N$ désigne le nombre de mots du dictionnaire (de l'ordre de plusieurs centaines de milliers
 pour le français) et $\ell$ leur longueur moyenne, l'appel coûte $\Theta(N n\ell)$ : chaque appel à `distance`
 reconstruit une matrice complète. Deux accélérations classiques, non demandées ici :
-— t **fi** e **l** l **tr** q **a** u **g** e **e** $\vert n$ **p**$-$ **ar** $\vert v$ **l** $\vert$ **o** $\vert$ **n** $>$ **g** `d` **u** `m` **e** `i` **u** `n` **r**;: comme $d($ `mot`$,v) \geq \vert n - \vert v\vert\vert$, on peut écarter sans calcul tout mot $v$
-
+— **filtrage par longueur** : comme $d($ `mot`$,v) \geq \vert n - \vert v\vert\vert$, on peut écarter sans calcul tout mot $v$
+tel que $\vert n - \vert v\vert\vert >$ `dmin`;
 — **abandon anticipé** : si toute une ligne de la matrice dépasse déjà `dmin`, la distance finale la
 dépassera aussi (les valeurs croissent le long d'une colonne d'au plus $1$ mais ne peuvent redescendre
 en dessous du minimum de la ligne), et l'on peut interrompre le calcul.
@@ -831,12 +845,12 @@ est le suivant :
 
 $(i,j) D(i,j)$ branche empruntée opération sur `mot mot` obtenu
 
-$\left(54,,65\right) 32$ lliiggnnee 913(s(usubpstpirteustsioionn)) iinnddiiccee $54$, caractère `T AAGGTTCCATT`
-
-$\left(43,,43\right) 11$ lliiggnnee 77 ((ééggaalliittéé `CT`)) —— `AAGGTTCCTT`
-
-$\left(21,,21\right) 10$ lliiggnnee 97 ((séugablsittiétu `A` t)ion) i—ndice $1$, caractère `C AACCTTCCTT`
-
+$\left(5,6\right) 3$ ligne 9 (substitution) indice $5$, caractère `T AGTCAT`
+$4,5 2$ ligne 13 (suppression) indice $4$ `AGTCT`
+$\left(4,4\right) 1$ ligne 7 (égalité `C`) — `AGTCT`
+$3,3 1$ ligne 7 (égalité `T`) — `AGTCT`
+$\left(2,2\right) 1$ ligne 9 (substitution) indice $1$, caractère `C ACTCT`
+$1,1 0$ ligne 7 (égalité `A`) — `ACTCT`
 $(0,0) 0$ sortie de boucle — —
 
 La fonction renvoie donc `['ACTCT','AGTCT','AGTCAT','AGTCAG']`, c'est-à-dire la première des deux
@@ -989,7 +1003,7 @@ assert distance('ACTCT','AGTCAG') == 3 # question 5
 assert distance('ACG','AGCTT') == 3 # question 4
 assert force_brute('ACG','AGCTT') == 3 # cohérence des deux méthodes
 ```
-`assert suite_operations('ACTCT','AGTCAG') ==` $\$
+`assert suite_operations('ACTCT','AGTCAG') == \`
 ```
 ['ACTCT','AGTCT','AGTCAT','AGTCAG'] # question 10, branche 1
 print("Tous les tests passent.")
@@ -999,7 +1013,9 @@ Synthèse des résultats numériques du sujet.
 
 Question Grandeur demandée Valeur
 
-44 ba)) nréopmabrtrietidon'élpéamrelnotnsgdueeu `D` r `ic` $2$ `t`/ `[1` $3$`]`/p $4$ our `'ACG'` $\rightarrow$`'AGCTT'` $3$ / $1321$/ $16$
-
+4 a) nombre d'éléments de `Dict[1]` pour `'ACG'` $\rightarrow$`'AGCTT'` $31$
+4 b) répartition par longueur $2$ / $3$ / $4 3$ / $12$ / $16$
 4 c) nombre d'éléments de `Dict[2]` $1078$
-1560 n $D$ foon $($ m $5$ c$,$ tbi $6$ ro$)$ enpsdoedu'sriun`'` iitt `A` ei `C` as `T` lim `C` sa `T` int`'` ii $\rightarrow$ omn`'` av `A` lea `G` sl `T` id `C` e `A` s `G' matrice_nulle_1`, $23$ `matrice_nulle_4`
+5 $D(5,6)$ pour `'ACTCT'` $\rightarrow$`'AGTCAG'` $3$
+6 fonctions d'initialisation valides `matrice_nulle_1`, `matrice_nulle_4`
+10 nombre de suites minimales $2$

@@ -77,7 +77,7 @@ raisonnement énergétique évite complètement cette discussion.
 
 $+\sigma P = \frac{1}{2}\epsilon_{0}E^{2}$ (traction)
 
-$u_{e} = \frac{1}{2}\epsilon_{0}E^{2} E\vec$
+$u_{e} = \frac{1}{2}\epsilon_{0}E^{2} \vec{E}$
 $x$
 
 $-\sigma$
@@ -91,10 +91,10 @@ ce qui donne directement $P = \frac{1}{2}\epsilon_{0}E^{2}$.
 **Stratégie.** Théorème de Gauss sur une sphère : à l'extérieur d'une distribution à symétrie sphérique,
 tout se passe comme si la charge était ponctuelle au centre.
 
-**Rédaction.** Par symétrie sphérique, $E\vec(r) = E(r)\vec{e}_{r}$. Le théorème de Gauss sur la sphère de
+**Rédaction.** Par symétrie sphérique, $\vec{E}(r) = E(r)\vec{e}_{r}$. Le théorème de Gauss sur la sphère de
 rayon $r > R$ donne $4\pi r^{2}E(r) = Q/\epsilon_{0}$, d'où
 
-$E\vec(r) = \frac{Q}{4\pi\epsilon_{0}r^{2}} \vec{e}_{r} (r > R).$
+$\vec{E}(r) = \frac{Q}{4\pi\epsilon_{0}r^{2}} \vec{e}_{r} (r > R).$
 
 À la surface, $E(R) = \frac{Q}{4\pi\epsilon_{0}R^{2}}$, et la pression électrostatique vaut
 
@@ -166,9 +166,9 @@ et $r^{-1}$ respectivement une fois élevées au carré — d'où l'existence d'
 **Stratégie.** Le champ est le gradient du potentiel : la puissance de $r$ baisse d'une unité.
 **Rédaction.** En coordonnées sphériques, avec $V = V_{0} + r^{\delta}f(\theta)$ (indépendant de $\varphi$),
 
-$E\vec = -\nabla\vec V = -\frac{\partial V}{\partial r}\vec{e}_{r} - \frac{1}{r} \frac{\partial V}{\partial\theta}\vec{e}_{\theta} = -\delta r^{\delta-1}f(\theta)\vec{e}_{r} - r^{\delta-1}f^{\prime}(\theta)\vec{e}_{\theta}.$
+$\vec{E} = -\vec{\nabla}V = -\frac{\partial V}{\partial r}\vec{e}_{r} - \frac{1}{r} \frac{\partial V}{\partial\theta}\vec{e}_{\theta} = -\delta r^{\delta-1}f(\theta)\vec{e}_{r} - r^{\delta-1}f^{\prime}(\theta)\vec{e}_{\theta}.$
 
-Les deux composantes sont proportionnelles à $r$ , donc $\Vert E\vec\Vert = r \propto r$ à $\theta$ fixé.
+Les deux composantes sont proportionnelles à $r$ , donc $\Vert\vec{E}\Vert = r \propto r$ à $\theta$ fixé.
 $\delta_{-1} \delta_{-1}\sqrt{\delta^{2}f^{2} + f^{\prime2}} \delta_{-1}$
 L'exigence $E \propto r^{-1/2}$ de la question 7 impose $\delta - 1 = -\frac{1}{2}$, soit
 
@@ -191,7 +191,8 @@ devient une équation portant sur la seule variable $\theta$.
 Vérification explicite, si l'on dispose de la formule (à ne pas écrire de mémoire en copie) : pour
 une fonction indépendante de $\varphi$,
 
-$\Delta V = \frac{1}{r^{2}} \frac{\partial}{\partial r}\Bigl(r^{2}\frac{\partial V}{\partial r}\Bigr) + \frac{1}{r^{2} sin\theta} \frac{\partial}{\partial\theta}\Bigl(sin\theta \frac{\partial V}{\partial\theta}\Bigr).$
+$\Delta V = \frac{1}{r^{2}} \frac{\partial}{\partial r} r \frac{\partial V}{\partial r} + \frac{1}{r^{2} sin\theta} \frac{\partial}{\partial\theta} sin\theta \frac{\partial V}{\partial\theta} .$
+$\Bigl( 2 \Bigr) \Bigl( \Bigr)$
 
 Avec $V = V_{0} +r^{1/2}f(\theta)$ : $\frac{\partial V}{\partial r} = \frac{1}{2}r^{-1/2}f$, donc $r^{2}\frac{\partial V}{\partial r} = \frac{1}{2}r^{3/2}f$ et le premier terme vaut $\frac{1}{r^{2}} \cdot \frac{3}{4}r^{1/2}f =$
 $\frac{3}{4} r^{-3/2}f$. Le second vaut $\frac{1}{r^{2} sin\theta}\bigl(sin\theta r^{1/2}f^{\prime}\bigr)^{\prime} = r^{-3/2}\frac{1}{sin\theta}\bigl(sin\theta f^{\prime}\bigr)^{\prime}$. Ainsi
@@ -241,8 +242,9 @@ $r \rightarrow 0$.
 $E \propto r^{-1/2}$,
 $\sigma(r) \propto r^{-1/2}$
 
-czLhoanardegelenasspistl'éuacsscuduremfnauscéilqemnuetenàtdelcahcaphraogriéngeteedde(ievtffeoerugtteededlaopnsoucinrqftauec)ae.n;Ldielofintrnaanjpesptproqoructhieepuadnruet scdohumasrmogmeetpmaderutuecnsôitntéeaid(n $r$ esiv $\rightarrow$ ioslsu $0$ u)md:eeldelaes
-
+La densité surfacique de charge diverge donc quand on approche du sommet du cône ( $r \rightarrow 0$) : les
+charges s'accumulent à la pointe (effet de pointe). Le fin jet qui part du sommet est ainsi issu de la
+zone la plus densément chargée de toute la surface ; il transporte une charge par unité de volume de
 liquide très élevée, et les gouttelettes issues de sa fragmentation héritent de cette charge élevée —
 ce qui, combiné à l'instabilité de Rayleigh de la question 5 (qui se déclenche d'autant plus tôt que
 $Q$ est grand), produit les ions multichargés recherchés. $\square$
@@ -252,9 +254,9 @@ $Q$ est grand), produit les ions multichargés recherchés. $\square$
 
 **Rédaction.** L'équation du mouvement d'un ion soumis aux seules forces électromagnétiques est
 
-$m\frac{d\vec v}{dt} = q\bigl(E\vec + \vec{v} \wedge B\vec\bigr) \Leftarrow\Rightarrow \frac{d\vec v}{dt} = \frac{q}{m}\bigl(E\vec + \vec{v} \wedge B\vec\bigr).$
+$m\frac{d\vec v}{dt} = q\bigl(\vec{E} + \vec{v} \wedge \vec{B}\bigr) \Leftarrow\Rightarrow \frac{d\vec v}{dt} = \frac{q}{m}\bigl(\vec{E} + \vec{v} \wedge \vec{B}\bigr).$
 
-Les champs $E\vec$ et $B\vec$ étant connus, la trajectoire n'est solution que d'une équation où $q$ et $m$
+Les champs $\vec{E}$ et $\vec{B}$ étant connus, la trajectoire n'est solution que d'une équation où $q$ et $m$
 n'interviennent que par le quotient $q/m$ : deux ions de $(q,m)$ différents mais de même rapport
 $q/m$ suivent, à conditions initiales égales, des trajectoires identiques. Aucune mesure de mouvement
 ne peut donc les distinguer : on n'accède qu'à $m/q$. $\square$
@@ -270,7 +272,8 @@ multiple entier de $e$, on a $q = ze$ avec $z \in \mathbb{N}^{\ast}$.
 Détermination de $z$. Pour une protéine de masse $M$ (en unités de masse atomique) portant $z$
 protons de masse $\simeq 1$ u chacun, l'ion a pour masse $M + z$ et
 
-$\Bigl(\frac{m}{z}\Bigr)_{z} = \frac{M + z}{z} = \frac{M}{z} + 1.$
+$\frac{m}{z} z = \frac{M + z}{z} = \frac{M}{z} + 1.$
+$\Bigl( \Bigr)$
 
 Deux pics voisins du spectre correspondent à $z$ et $z + 1$. Prenons ceux à $1999,30$ et $1888,29$ :
 
@@ -285,8 +288,8 @@ Pour le pic à $1000,15$ : $z = \frac{M}{1000,15 - 1} = \frac{33971}{999,15} = 3
 $z(1000,15) = 34$
 
 ce qui est cohérent : $m/z$ est exactement divisé par deux quand $z$ double. La vérification sur les autres
-preidcsonesntanextc $M$ elle $\simeq$ nt $3$ e $3$: $927102$ u $4$.$,14 \rightarrow z = 16$, $2265,52 \rightarrow z = 15$, $1030,42 \rightarrow z = 33$, $944,61 \rightarrow z = 36$, tous
-
+pics est excellente : $2124,14 \rightarrow z = 16$, $2265,52 \rightarrow z = 15$, $1030,42 \rightarrow z = 33$, $944,61 \rightarrow z = 36$, tous
+redonnant $M \simeq 33970$ u.
 $M \simeq 3,4 \times 10^{4}$ u $(\simeq 34$ kDa$)$
 
 Nombre d'atomes. La masse en u est le nombre de nucléons. Une protéine est faite de C, H, N,
@@ -306,7 +309,7 @@ elle seule, qui lève l'indétermination.
 **Question 14**
 
 **Rédaction.** Un solénoïde long parcouru par un courant continu crée en son centre un champ
-uniforme et constant $B\vec = \mu_{0}nI \vec{e}_{z}$ dirigé selon son axe. Pour atteindre les $7$ T mentionnés à la
+uniforme et constant $\vec{B} = \mu_{0}nI \vec{e}_{z}$ dirigé selon son axe. Pour atteindre les $7$ T mentionnés à la
 question 42, on utilise en pratique un solénoïde supraconducteur refroidi à l'hélium liquide (les
 densités de courant nécessaires seraient dissipatives dans un conducteur ordinaire). Une alternative
 pour un champ plus modeste et un meilleur accès optique est un dispositif de bobines de Helmholtz :
@@ -315,24 +318,24 @@ deux bobines identiques coaxiales, de même courant et de même sens, séparées
 
 **Question 15**
 
-**Rédaction.** La force de Lorentz magnétique s'écrit, avec $B\vec = B\vec{e}_{z}$,
+**Rédaction.** La force de Lorentz magnétique s'écrit, avec $\vec{B} = B\vec{e}_{z}$,
 
-$\vec{v} \wedge B\vec = (x\dot,y\dot,z\dot) \wedge (0,0,B) = (y\dot B, -x\dot B, 0).$
+$\vec{v} \wedge \vec{B} = (\dot{x},\dot{y},\dot{z}) \wedge (0,0,B) = (\dot{y}B, -\dot{x}B, 0).$
 
 La relation fondamentale de la dynamique donne donc
 
-$mx\ddot = qBy\dot, my\ddot = -qBx\dot, mz\ddot = 0$
+$m\ddot{x} = qB\dot{y}, m\ddot{y} = -qB\dot{x}, m\ddot{z} = 0$
 
 $\square$
 
 **Question 16**
 
-**Stratégie.** Combiner les deux premières équations en $x\ddot + iy\ddot$ et reconnaître $-i(x\dot + iy\dot)$.
+**Stratégie.** Combiner les deux premières équations en $\ddot{x} + i\ddot{y}$ et reconnaître $-i(\dot{x} + i\dot{y})$.
 **Rédaction.** En formant (première équation) $+i\times$ (deuxième) :
 
-$m(x\ddot + iy\ddot) = qB(y\dot - ix\dot) = -iqB(x\dot + iy\dot),$ soit $\ddot{Z} + i\omega_{0}\dot{Z} = 0, \omega_{0} = \frac{qB}{m}$
+$m(\ddot{x} + i\ddot{y}) = qB(\dot{y} - i\dot{x}) = -iqB(\dot{x} + i\dot{y}),$ soit $\ddot{Z} + i\omega_{0}\dot{Z} = 0, \omega_{0} = \frac{qB}{m}$
 
-où l'on a utilisé $y\dot - ix\dot = -i(x\dot + iy\dot)$.
+où l'on a utilisé $\dot{y} - i\dot{x} = -i(\dot{x} + i\dot{y})$.
 $-i\omega_{0}^{\prime}t \prime \prime2$
 Vérification de la solution proposée. Avec $Z = Z_{0}e$ : $\dot{Z} = -i\omega_{0}Z$ et $\ddot{Z} = -\omega_{0} Z$, d'où
 
@@ -365,7 +368,7 @@ $\square$
 
 **Rédaction.** Le rapport $m/\tau$ est homogène à un coefficient de frottement fluide, c'est-à-dire à
 une masse divisée par un temps ; $\tau$ est donc **homogène à un temps** (c'est le temps caractéristique
-d'amortissement de la vitesse en l'absence d'autre force : $m\vec\dot{v} = -\frac{m}{\tau}\vec{v}$ donne $\vec{v} \propto e^{-t/\tau}$).
+d'amortissement de la vitesse en l'absence d'autre force : $m\vec{\dot{v}} = -\frac{m}{\tau}\vec{v}$ donne $\vec{v} \propto e^{-t/\tau}$).
 
 Une force de frottement de cette forme (proportionnelle et opposée à la vitesse) se rencontre
 notamment :
@@ -380,11 +383,13 @@ $\square$
 
 **Rédaction.** Le frottement ajoute $-\frac{m}{\tau}\vec{v}$, d'affixe $-\frac{m}{\tau}\dot{Z}$ :
 
-$m\ddot{Z} = -iqB\dot{Z} - \frac{m}{\tau}\dot{Z} + Fe^{-i\omega t} \Leftarrow\Rightarrow \ddot{Z} + \Bigl(i\omega_{0} + \frac{1}{\tau}\Bigr)\dot{Z} = \frac{F}{m}e^{-i\omega t}$
+$m\ddot{Z} = -iqB\dot{Z} - \frac{m}{\tau}\dot{Z} + Fe \Leftarrow\Rightarrow \ddot{Z} + i\omega_{0} + \frac{1}{\tau} \dot{Z} = \frac{F}{m}e$
+$-_{i\omega t} \Bigl( \Bigr) -_{i\omega t}$
 
 En régime forcé, $Z = Z_{0}e^{-i\omega t}$ donne $\dot{Z} = -i\omega Z$, $\ddot{Z} = -\omega^{2}Z$, d'où
 
-$Z_{0}\Bigl[ - \omega^{2} + \Bigl(i\omega_{0} + \frac{1}{\tau}\Bigr)(-i\omega)\Bigr] = \frac{F}{m} \Leftarrow\Rightarrow Z_{0}\Bigl[\omega_{0}\omega - \omega^{2} - \frac{i\omega}{\tau}\Bigr] = \frac{F}{m},$
+$Z_{0} - \omega + i\omega_{0} + \frac{1}{\tau} (-i\omega) = \frac{F}{m} \Leftarrow\Rightarrow Z_{0} \omega_{0}\omega - \omega - \frac{i\omega}{\tau} = \frac{F}{m},$
+$\Bigl[ 2 \Bigl( \Bigr) \Bigr] \Bigl[ 2 \Bigr]$
 
 soit
 $F/m 1$
@@ -399,34 +404,37 @@ $\square$
 le dénominateur résonant.
 **Rédaction.** Le module vaut
 
-$\vert Z_{0}(\omega)\vert = \frac{F}{m\omega} \cdot \surd_{\frac{1}{2}}.$
+$\vert Z_{0}(\omega)\vert = \frac{F}{m\omega} \cdot \frac{1}{2}.$
+$\surd$
 $(\omega_{0} - \omega) + \frac{1}{\tau^{2}}$
 
-Spduieqpfuapéçoeosnsounnrséulgenlifgirneotatebtrelvema(lel $\delta$ ne $\omega$ td$/$ fe $\omega$ aliabr $\sim$ leg,e $1$ ua$/$ ru $(\omega\sim$ se $\tau1$ n$)/$ s $\tau\ll\omega a^{0}$ u $\tau1$ t) $\gg$ o.uLr $1$ ed. emA $\omega$ ol $o_{0}$ dr,ustlerlèapsfréoétnsrecontiittoednde $\omega$ voan $\mapsto$ nctb $\omega\bigl[$ i $(e_{0}\omega$ n$,^{0}$ tua$-$ nnd $\omega$ mi$)$ s $a^{2}$ qx $+$ uime $\tau$ u $1^{-}$ m$/^{2}\omega\bigr]^{-}$ m $y^{1}a^{/}v^{2}$ raqerusiéet
-
-$0 0$
+Supposons le frottement faible, au sens $\omega_{0}\tau \gg 1$. Alors la fonction $\omega \mapsto \bigl[(\omega_{0} - \omega)^{2} + \tau^{-2}\bigr]^{-1/2}$ est
+piquée sur un intervalle de largeur $\sim 1/\tau$ autour de $\omega_{0}$, très étroit devant $\omega_{0}$, tandis que $1/\omega$ y varie
+de façon négligeable ( $\delta\omega/\omega_{0} \sim 1/(\omega_{0}\tau) \ll 1$). Le module présente donc bien un maximum marqué
 au voisinage de $\omega = \omega_{0}$, où il vaut
 $\vert Z_{0}(\omega_{0})\vert = \frac{F\tau}{m\omega_{0}} ,$
 
 $\sqrt{2}$
-dso'anumtaanxtimpluums glroarnsqduqeu $($ e $\omega\tau -$ es $\omega$ t $)g_{2}$ ra $=$ nd $1$.$/\tau L_{2}$ a, cla'ersgte-uàr-dsiereli $\vert$ t $\omega$ s$-$ ur $\omega$ le $\vert$ d $=$ én $1$ o$/$ m $\tau$.inDat'eouùr : $\vert Z_{0}\vert$ tombe à $1/$ de
-$0 0$
+d'autant plus grand que $\tau$ est grand. La largeur se lit sur le dénominateur : $\vert Z_{0}\vert$ tombe à $1/$ de
+son maximum lorsque $(\omega_{0} - \omega)^{2} = 1/\tau^{2}$, c'est-à-dire $\vert\omega - \omega_{0}\vert = 1/\tau$. D'où
 
 $\Delta\omega \sim \frac{1}{\tau}$
 
 $\sqrt{2}$
 Précision sur la convention : le critère à $1/$ est celui de la largeur à $-3$ dB, qui est la largeur
-à $\vert Z$ mi- $=$ hau $\vert Z$ teu $\vert$ r d$/$ e $2\vert Z$ i $m_{0}\vert p^{2}$ oeste v $($ a $\omega$ ut$-2/\omega\tau)._{2} +$ La $1/$ la $\tau r_{2}$ ge $=$ ur $4$ à$/\tau m_{2}$,i-hsoaiutte $\vert\omega$ ur$-$ de $\omega \vert\vert Z=_{0}\vert$ e $\surd l_{\frac{le}{3}}$-$/$ m $\tau$ êemteuenset lpalrugseugrratnodtaele:
-$\surd^{0}\frac{\vert}{3} 0 m^{ax} 0 0$
+à mi-hauteur de $\vert Z_{0}\vert^{2}$ et vaut $2/\tau$. La largeur à mi-hauteur de $\vert Z_{0}\vert$ e $\surd$ l -même est plus grande :
+$2 2 2 \frac{le}{3}$
+$\vert Z\surd_{0} = \vert Z_{0}\vert_{max}/2$ impose $(\omega_{0} - \omega) + 1/\tau = 4/\tau$ , soit $\vert\omega - \omega_{0}\vert = /\tau$ et une largeur totale
+$\frac{\vert}{3}$
 $2 /\tau \approx 3,5/\tau$. L'ordre de grandeur demandé, $\Delta\omega \sim 1/\tau$, est le même dans les deux conventions.
 Le facteur de qualité de la résonance est $Q = \omega_{0}/\Delta\omega \sim \omega_{0}\tau$. $\square$
 
 $\omega_{0}\tau = 25$ (frottement faible)
 $\omega_{0}\tau = 5$
 
-$\vert)\omega(Z_{0} \Delta\omega \sim 1/\tau$
-
-$\vert$
+$\vert)$
+$\omega(_{0} \Delta\omega \sim 1/\tau$
+$\vert Z$
 
 $\omega_{0}$
 $\omega$
@@ -441,11 +449,14 @@ cellule FT-ICR travaille sous ultravide.
 et exprimer celle-ci avec $\Delta\omega \sim 1/\tau$.
 **Rédaction.** De $\omega_{0} = \frac{zeB}{m}$ on tire $\frac{m}{z} = \frac{eB}{\omega_{0}}$, et en différentiant logarithmiquement,
 
-$\frac{\delta(m/z)}{m/z}\vert \vert = \frac{\vert\delta\omega_{0}\vert}{\omega_{0}}.$
+$\vert \vert$
+$\frac{\delta(m/z)}{m/z} = \frac{\vert\delta\omega_{0}\vert}{\omega_{0}}.$
 
-O $\vert\delta\omega$ r d $\vert$ e $\gtrsim$ ux $\Delta$ p $\omega$ ul $\sim$ sa $1$ ti$/$ o $\tau$ n.sLnae rséosnotludtiisocnerrnealabtlievseqaucecessisiebllleesesdtiffdèornecnt d'au moins la largeur de résonance :
-$0$
-$\vert\frac{\delta(m/z)}{m/z}\vert \gtrsim \frac{1}{\omega_{0}\tau} = \frac{m}{z eB \tau}.$
+Or deux pulsations ne sont discernables que si elles diffèrent d'au moins la largeur de résonance :
+$\vert\delta\omega_{0}\vert \gtrsim \Delta\omega \sim 1/\tau$. La résolution relative accessible est donc
+
+$\vert \vert$
+$\frac{\delta(m/z)}{m/z} \gtrsim \frac{1}{\omega_{0}\tau} = \frac{m}{z eB \tau}.$
 
 Elle est d'autant meilleure (petite) que $z$ et $B$ sont grands : augmenter $z$ (grâce à l'électronébulisation,
 cf. question 11) ou $B$ (aimant supraconducteur) élève $\omega_{0}$ à durée de vie $\tau$ donnée, donc augmente
@@ -455,7 +466,7 @@ le nombre d'oscillations observables et affine le pic. $\square$
 
 **Stratégie.** Écrire $cos\omega t$ comme demi-somme de deux exponentielles complexes : un champ rectiligne
 est la superposition de deux excitations tournant en sens opposés.
-**Rédaction.** La force est $F\vec = qE\vec = qE cos(\omega t)\vec{e}_{x}$, d'affixe
+**Rédaction.** La force est $\vec{F} = q\vec{E} = qE cos(\omega t)\vec{e}_{x}$, d'affixe
 
 $F_{x} + iF_{y} = qE cos\omega t + i \cdot 0 = \frac{qE}{2}e^{-i\omega t} + \frac{qE}{2}e^{+i\omega t} = \frac{qE}{2}e^{-i\omega t} + \frac{qE}{2}e^{-i(-\omega)t}.$
 
@@ -467,11 +478,13 @@ Par linéarité de l'équation différentielle, le régime forcé est la somme d
 par la question 19, la seconde s'obtenant en remplaçant $\omega$ par $-\omega$ :
 
 $\left[ \right]$
-$Z(t) = \frac{qE}{2m} \left[^{\frac{e^{-i\omega t}}{2}}\omega_{0}\omega - \omega - \frac{i\omega}{\tau} + \frac{e^{+i\omega t}}{2}-\omega_{0}\omega - \omega + \frac{i\omega}{\tau} \right]$
+$Z(t) = \frac{qE}{2m} \left[\frac{e^{-i\omega t}}{2} + \frac{e^{+i\omega t}}{2}\right]$
+$\omega_{0}\omega - \omega - \frac{i\omega}{\tau} -\omega_{0}\omega - \omega + \frac{i\omega}{\tau}$
 
 Quelle composante résonne ? Le premier dénominateur, $\omega(\omega_{0} -\omega)-i\omega/\tau$, devient petit (de module
-$\omega\omega C^{0}$' $>$ e$/$ s $\tau$ t $0$)deqotuna $\omega$ c $n_{0}$ lda $>\omega$ c $0$ o $\rightarrow$ m: pi $\omega$ l $o^{0}$ rsea:sntiteleyddeaelr'poéursdolsnraeatnidocene $2$. $+\omega$ L $\omega_{0}^{2}$ ee—stecscoaencldloe,nqdtrueiibmtuootuidorunnleeesd $\geqslant$ tapn $\omega$ ls $($ u $\omega$ ls $e^{0}$ p $+$ metê $\omega$ imt$)$ e,edns'eeunsn'safnqaucnteuellueerjma $\sim$ mo $1$ ua$/$ vis $($ e $\omega$ m $p_{0}$ oe $\tau$ un$)$ rt.
-
+$\omega_{0}/\tau$) quand $\omega \rightarrow \omega_{0}$ : il y a résonance. Le second, de module $\geqslant \omega(\omega_{0} +\omega)$, ne s'annule jamais pour
+$\omega > 0$ et $\omega_{0} > 0$ : il reste de l'ordre de $2\omega_{0}^{2}$ et sa contribution est plus petite d'un facteur $\sim 1/(\omega_{0}\tau)$.
+C'est donc la composante de pulsation $+\omega$ — celle qui tourne dans le même sens que le mouvement
 cyclotron — qui occasionne la résonance. $\square$
 
 **Commentaire.** C'est la version mécanique de l'approximation séculaire (rotating wave
@@ -482,7 +495,7 @@ tours ; le champ contra-rotatif alterne accélération et freinage et se moyenne
 
 **Rédaction.** Deux plaques métalliques planes, parallèles, perpendiculaires à l'axe $x$, distantes de $\ell$,
 entre lesquelles on impose la tension sinusoïdale $u(t) = U cos(\omega t)$. Entre les plaques, loin des bords,
-le champ est uniforme et vaut $E\vec = \frac{U cos\omega t}{\ell}\vec{e}_{x}$ : c'est bien le champ demandé, avec $E = U/\ell$. En
+le champ est uniforme et vaut $\vec{E} = \frac{U cos\omega t}{\ell}\vec{e}_{x}$ : c'est bien le champ demandé, avec $E = U/\ell$. En
 
 pratique ces électrodes d'excitation sont deux des parois de la cellule d'analyse. $\square$
 
@@ -526,7 +539,8 @@ $r(t) = At, \theta(t) = \frac{\pi}{2} - \omega_{0}t.$
 
 En éliminant $t = \frac{\pi/2 - \theta}{\omega_{0}}$ :
 
-$r = f(\theta) = \frac{A}{\omega_{0}}\Bigl(\frac{\pi}{2} - \theta\Bigr)$
+$r = f(\theta) = \frac{A}{\omega_{0}} \frac{\pi}{2} - \theta$
+$\Bigl( \Bigr)$
 
 Le rayon est fonction affine de l'angle : la trajectoire est une spirale d'Archimède, parcourue dans le
 sens des $\theta$ décroissants (sens horaire), dont l'écartement entre deux spires consécutives est constant
@@ -584,7 +598,7 @@ $\square$
 **Question 30**
 
 **Stratégie.** Rayon cyclotron $r = p_{\perp}/(qB)$, puis traduire $r \ll d$.
-**Rédaction.** Pour un mouvement circulaire uniforme dans le plan perpendiculaire à $B\vec$, la force
+**Rédaction.** Pour un mouvement circulaire uniforme dans le plan perpendiculaire à $\vec{B}$, la force
 $2$
 magnétique est centripète : $\frac{mv_{\perp}}{r} = qv_{\perp}B$, d'où
 
@@ -603,15 +617,15 @@ multipliant la charge, repousse d'autant la limite de l'instrument.
 
 **Question 31**
 
-**Rédaction.** La troisième équation de la question 15 s'écrit $mz\ddot = 0$ : la force magnétique,
-orthogonale à $B\vec = B\vec{e}_{z}$, n'a aucune composante selon $z$. Le mouvement longitudinal est donc
-rectiligne uniforme, $z(t) = z_{0} + z\dot_{0}t$ : rien ne rappelle l'ion vers le centre. Toute vitesse initiale $z\dot_{0}$
+**Rédaction.** La troisième équation de la question 15 s'écrit $m\ddot{z} = 0$ : la force magnétique,
+orthogonale à $\vec{B} = B\vec{e}_{z}$, n'a aucune composante selon $z$. Le mouvement longitudinal est donc
+rectiligne uniforme, $z(t) = z_{0} + \dot{z}_{0}t$ : rien ne rappelle l'ion vers le centre. Toute vitesse initiale $\dot{z}_{0}$
 non nulle — et l'agitation thermique en garantit une — finit par amener l'ion sur une paroi. Il faut
 donc un confinement supplémentaire selon $z$. $\square$
 
 **Question 32**
 
-**Rédaction.** Le champ est $E\vec = -\nabla\vec V$ avec $V = \frac{\alpha}{2}(-x^{2} - y^{2} + \beta z^{2})$ :
+**Rédaction.** Le champ est $\vec{E} = -\vec{\nabla}V$ avec $V = \frac{\alpha}{2}(-x^{2} - y^{2} + \beta z^{2})$ :
 
 $E_{x} = \alpha x, E_{y} = \alpha y, E_{z} = -\alpha\beta z$
 
@@ -628,7 +642,7 @@ modifications des questions 34 à 36.
 **Question 33**
 
 **Rédaction.** Selon $z$, la force est $qE_{z} = -2q\alpha z$ (avec $\beta = 2$), donc
-$mz\ddot = -2q\alpha z \Leftarrow\Rightarrow z\ddot+ \frac{2q\alpha}{m}z = 0.$
+$m\ddot{z} = -2q\alpha z \Leftarrow\Rightarrow \ddot{z}+ \frac{2q\alpha}{m}z = 0.$
 
 Pour $q > 0$ et $\alpha > 0$ le coefficient est positif : c'est l'équation d'un oscillateur harmonique, et l'ion
 oscille autour de $z = 0$ à la pulsation
@@ -698,7 +712,7 @@ magnétron ne porte aucune information de masse, il est donc identifiable et sou
 ambiguïté du signal détecté.
 
 électrode de détection, $y = +d/2$
-$B\vec = B\vec{e}_{z}$
+$\vec{B} = B\vec{e}_{z}$
 $\Delta q = -\frac{2q y_{0}}{d}$
 
 $i(t) = \frac{d(\Delta q)}{dt}$
@@ -756,8 +770,8 @@ $\square$
 **Rédaction.** Configuration réelle : $q_{0} = q$ en $y_{0}$, $V_{1} = V_{2} = 0$. Configuration primée : $q_{0}^{\prime} = 0$,
 $V_{1}^{\prime} = -V/2$, $V_{2}^{\prime} = +V/2$, et $V_{0}^{\prime} = V y_{0}/d$ (question 39). Le théorème de réciprocité donne
 
-$q_{0}V_{0}^{\prime} + q_{1}V_{1}^{\prime} + q_{2}V_{2}^{\prime} = q_{0}^{\prime}V_{0} + q_{1}^{\prime}V_{1} + q_{2}^{\prime}V_{2} = 0,$
-$\{ \}\{ \} \{ \}\{ \}$
+$\{q_{0}V_{0}^{\prime} + q_{1}\}V\{_{1}^{\prime} + q_{2}V_{2}\}^{\prime} = q\{_{0}^{\prime}V_{0} + q_{1}^{\prime}\}V\{_{1} + q_{2}^{\prime}V\}_{2} = 0,$
+
 $= q\frac{V y0}{d} + \frac{V}{2} (q_{2} - q_{1}) = 0 + 0 + 0$
 
 le membre de droite étant nul car $q_{0}^{\prime} = 0$ et $V_{1} = V_{2} = 0$. En simplifiant par $V /= 0$ :
@@ -767,7 +781,7 @@ $\Delta q = q_{2} - q_{1} = -\frac{2q y_{0}}{d}$
 Détermination de la fréquence. La charge induite est donc, à chaque instant, proportionnelle
 à l'ordonnée $y_{0}(t)$ de l'ion. Or, en régime excité, $y_{0}(t)$ oscille à la pulsation du mouvement dans
 le plan, c'est-à-dire $\omega_{0}$ (ou $\omega_{+}$ en présence du piégeage). Le courant qui circule dans le fil reliant
-les deux électrodes, $i(t) = \frac{d(\Delta q)}{dt} = -\frac{2q}{d}y\dot_{0}(t)$, est donc un courant sinusoïdal de pulsation $\omega_{0}$ : son
+les deux électrodes, $i(t) = \frac{d(\Delta q)}{dt} = -\frac{2q}{d}\dot{y}_{0}(t)$, est donc un courant sinusoïdal de pulsation $\omega_{0}$ : son
 analyse spectrale livre $\omega_{0}$, donc $m/z = eB/\omega_{0}$, sans jamais avoir à collecter l'ion. $\square$
 
 **Commentaire.** Le point remarquable est que la détection est non destructive : l'ion n'est pas

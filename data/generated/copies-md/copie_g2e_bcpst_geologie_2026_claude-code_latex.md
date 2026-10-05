@@ -12,9 +12,9 @@ valeurs lues sur les graphiques sont des lectures graphiques, à une graduation 
 **Thème et fil directeur.** Le sujet est un sujet unique, « Le climat au cours des temps géologiques
 », découpé en trois fenêtres temporelles emboîtées et de plus en plus résolues : le Protérozoïque
 (5 points), le Phanérozoïque (7,5 points), le Quaternaire (7,5 points). Le fil rouge est toujours le
-ccmlaiêsmmdaeetitqlaruipe«t(yTcqleiurmereamtb,aofruoqrlueçeadugeren $\rightarrow$ raeidgfioeart»çi,fa,gqreuéet $\rightarrow$ rloaarcméttiriosoena,cetsniooupnrl.acecLeaetdpepaurttirtiaespd1pesincéasqtruabaloltenoerlie)aeuvtoxfcaeaisbttuduléanmirpeoundittursesrdy,esstu $C$ èrm $O$ lee
-
-$2$
+même triptyque marqueur $\rightarrow$ forçage $\rightarrow$ rétroaction. La partie 1 installe le vocabulaire du système
+climatique (climat, forçage radiatif, rétroaction, source et puits de carbone) et fait démontrer, sur le
+cas de la « Terre boule de neige », que la mise en place de trapps équatoriaux est un puits de $CO_{2}$
 par hydrolyse des silicates suivie de précipitation des carbonates. La partie 2 change d'outils : on ne
 raisonne plus sur des modèles mais sur des objets — un gypse, un calcaire oolithique, un calcaire
 à polypiers, un charbon, une carte géologique au millionième — et sur deux traceurs géochimiques
@@ -32,10 +32,10 @@ l'architecture même du sujet :
 de 20 : le barème est donc à peu près proportionnel au nombre de questions (11 / 17 / 19). Pour
 trois heures, cela fixe le rythme : environ 45 min pour la partie 1, 60 min pour la partie 2, 65
 min pour la partie 3, et 10 minutes de réserve pour les deux schémas de synthèse.
-— À1.1l1'infotérrmieeunrtdu'nuenesepualertideé,mleosnqstureasttiioonns; 2so.8nt $\rightarrow$ fo2rt.9em $\rightarrow$ en2t.e1n0c $\rightarrow$ haîn2.é1e1s e:n1.f7or $\rightarrow$ me1n.t8u $\rightarrow$ ne1a.9ut $\rightarrow$ re;13.1.90 $\rightarrow\rightarrow$
-
-v3a.1u0t $\rightarrow$ tra3it.1er2 u $\rightarrow$ ne3.p1a3rtpieuiesn3t.i1è4re $\rightarrow$ qu3e.1p8icuonreert.roisième. Sauter un maillon interdit le suivant : mieux
-
+— À l'intérieur d'une partie, les questions sont fortement enchaînées : 1.7 $\rightarrow$ 1.8 $\rightarrow$ 1.9 $\rightarrow$ 1.10 $\rightarrow$
+1.11 forment une seule démonstration; 2.8 $\rightarrow$ 2.9 $\rightarrow$ 2.10 $\rightarrow$ 2.11 en forment une autre; 3.9 $\rightarrow$
+3.10 $\rightarrow$ 3.12 $\rightarrow$ 3.13 puis 3.14 $\rightarrow$ 3.18 une troisième. Sauter un maillon interdit le suivant : mieux
+vaut traiter une partie entière que picorer.
 — Les questions les plus coûteuses en temps sont, dans l'ordre : **2.14** (coupe géologique A–B à
 réaliser sur l'annexe, avec légende — 15 à 20 minutes à elle seule), **2.17** et **3.19** (schémas
 conceptuels de synthèse), **2.4** et **3.1** (tableaux d'annexe à remplir). Les annexes étant à rendre
@@ -261,8 +261,8 @@ $CaAl_{2}Si_{2}O_{8} + 2CO_{2} + 3H_{2}O -\rightarrow Al_{2}Si_{2}O_{5}(OH)_{4} 
 L'eau est consommée en tant que réactif et incorporée dans le produit solide (groupements $OH$ de la
 kaolinite) : il s'agit donc d'une **altération chimique par hydrolyse**, et non d'une désagrégation
 mécanique. Cette hydrolyse est acide : le $CO_{2}$ atmosphérique ou pédologique dissous dans l'eau
-fliobrémréesdqeuil'aatctiadqeuceanrtbloenriqésueeau( $C$ si $O$ l $i_{2}$ ca $+$ té $H$. $2O \leftrightharpoons H_{2}CO_{3} \leftrightharpoons H^{+} + HCO_{3}^{-}$), et ce sont les protons ainsi
-
+forme de l'acide carbonique ( $CO_{2} + H_{2}O \leftrightharpoons H_{2}CO_{3} \leftrightharpoons H^{+} + HCO_{3}^{-}$), et ce sont les protons ainsi
+libérés qui attaquent le réseau silicaté.
 Le bilan montre que le calcium est totalement exporté en solution sous forme $Ca^{2+}$, tandis que
 l'aluminium est intégralement conservé sur place dans l'argile néoformée. La formation de kaolinite,
 argile de type $1:1$, caractérise une **monosiallitisation** : une hydrolyse poussée, typique d'un climat
@@ -298,17 +298,17 @@ Facteurs déplaçant l'équilibre vers la précipitation.
 du $CaCO_{3}$ (solubilité rétrograde) — d'où les plates-formes carbonatées des mers chaudes.
 — Une **diminution de la pression partielle de** $CO_{2}$ dans l'eau, par dégazage (agitation, faible
 profondeur, remontée d'eau) ou par consommation biologique.
-— Uellneee **a** st **ug** d **m** on **e** c **n** f **t** a **a** v **t** o **i** r **o** is **n** ée **d** q **u** ua **p** n **H** d l:alacopnrcéecnitpriattaitoinonenco $H$ n $s_{+}$ omdimmeinduees. protons ( $HCO_{3}^{-} \leftrightharpoons CO_{3}^{2-} + H^{+}$),
-
+— Une **augmentation du pH** : la précipitation consomme des protons ( $HCO_{3}^{-} \leftrightharpoons CO_{3}^{2-} + H^{+}$),
+elle est donc favorisée quand la concentration en $H^{+}$ diminue.
 — Une **diminution de la pression**, et donc une faible profondeur : au-dessus de la lysocline et de
 la profondeur de compensation des carbonates (CCD).
 — Une **sursaturation** en $Ca^{2+}$ et $HCO_{3}^{-}$, entretenue par un fort apport continental ou par l'évaporation.
 
 Cas des stromatolithes. Un stromatolithe est une construction carbonatée laminée édifiée
 par un tapis de cyanobactéries. Ces procaryotes réalisent la **photosynthèse oxygénique** :
-$6$ idlsé $C$ p $O$ ala $b^{2}$ caé $+$ isvs $6$ eern $H$ s $t^{2}$ l $O$ alodc $\rightarrow$ arole $C$ im $t^{6}$ e $H$ ee $n^{1}$ t $t^{2}$ l $O$ el $a^{6}C+$ p $a$ r $C6$ e $O$ s $O$ s $i^{2}$ o.pnErépncaicprotiniteesloldemadmnesaln $C$ et $O$ ml $e_{2}$ u $C$ cei $O$ tl $a^{2}$ géeldèivbseasnoctutésrleaieunp.vHoLias:incl'raéogqiesusiialminbmcreeédecsiiat-dtreydstushutmsaépeeisst:,
-
-$3$
+$6CO_{2} + 6H_{2}O \rightarrow C_{6}H_{12}O_{6} + 6O_{2}$. En consommant le $CO_{2}$ dissous au voisinage immédiat du tapis,
+ils abaissent localement la pression partielle de $CO_{2}$ et élèvent le pH : l'équilibre ci-dessus est
+déplacé vers la droite et le $CaCO_{3}$ précipite dans le mucilage bactérien. La croissance est rythmée :
 une lamine claire de carbonate précipité alterne avec une lamine sombre riche en matière organique
 et en particules détritiques piégées et liées par le mucilage, d'où l'aspect finement lité, en dômes ou
 en colonnes, des stromatolithes.
@@ -657,7 +657,8 @@ Conversion à l'aide de la figure 6a. La droite d'étalonnage, tracée dans un d
 semi-logarithmique (densité en ordonnée logarithmique, $CO_{2}$ en abscisse linéaire), relie $D \simeq 200$
 stomates $\cdot mm^{-2}$ à $[CO_{2}] = 0$ et $D \simeq 25$ stomates $\cdot mm^{-2}$ à $[CO_{2}] = 2000$ ppm. Elle s'écrit donc
 
-$log_{10} D = log_{10}(200) - \frac{[CO_{2}]}{2000} \bigl(log_{10} 200 - log_{10} 25\bigr),$ soit $[CO_{2}] \simeq \frac{2000}{0,90} log_{10}\bigl(\frac{200}{D}\bigr).$
+$\bigl( \bigr)$
+$log_{10} D = log_{10}(200) - \frac{[CO_{2}]}{2000} \bigl(log_{10} 200 - log_{10} 25\bigr),$ soit $[CO_{2}] \simeq \frac{2000}{0,90} log_{10} \frac{200}{D} .$
 
 Application numérique :
 
@@ -711,7 +712,7 @@ la forte dispersion des points, qui interdit une valeur unique.
 la catégorie d'isotope à laquelle appartient un fils radioactif.
 **Rédaction.** Le strontium 87 est produit par la **désintégration radioactive** $\beta^{-}$ **du rubidium**
 **87** :
-$8_{37}^{7}Rb -\rightarrow 8_{38}^{7}Sr + e^{-} + \nu\bar_{e},$
+$8_{37}^{7}Rb -\rightarrow 8_{38}^{7}Sr + e^{-} + \bar{\nu}_{e},$
 
 un neutron du noyau se transformant en proton avec émission d'un électron et d'un antineutrino;
 le numéro atomique augmente d'une unité, le nombre de masse est conservé. La période (demi-vie)
@@ -781,7 +782,8 @@ reste proche de $0,703$– $0,705$.
 C'est précisément ce contraste, acquis en plus de quatre milliards d'années, qui fait du rapport $8^{7}Sr/^{86}Sr$ des sédiments marins un traceur de la part respective des apports continentaux et
 mantelliques à l'océan.
 
-Rb $\rightarrow$ croûte continentale $\Rightarrow \Bigl(\frac{8^{7}Sr}{8^{6}Sr}\Bigr)_{croûte} \approx 0,715$– $0,720 \gg \Bigl(\frac{8^{7}Sr}{8^{6}Sr}\Bigr)_{manteau} \approx 0,703$
+$\Bigl( \Bigr) \Bigl( \Bigr)$
+Rb $\rightarrow$ croûte continentale $\Rightarrow \frac{8^{7}Sr}{8^{6}Sr} c_{roûte} \approx 0,715$– $0,720 \gg \frac{8^{7}Sr}{8^{6}Sr} m_{anteau} \approx 0,703$
 
 $\square$
 
@@ -865,8 +867,9 @@ soustraction qui est décisive, car en milieu oxygéné tout le carbone serait r
 On obtient d'abord une tourbe (environ $55\%$ de carbone).
 2. Houillification. L'enfouissement progressif, dans un bassin subsident, augmente la pression et la
 température. La matière organique perd son eau puis ses composés volatils ( $CO_{2}$, $CH_{4}$, $H_{2}O$)
-eahtnotushi'lerlanec.riitcehi(t $>$ re $9$ la $2$ t $\%$ iveCm)e.nItl efanuctatrybpoinqeue:mteonutrbuene $\rightarrow$ dilziganiniteed(e $\approx$ m $7$ è $0$ tr $\%$ esCd)e $\rightarrow$ touhrobueilpleou(r $\approx$ u $8$ n $5$ m $\%$ ètCre) d $\rightarrow$ e
-
+et s'enrichit relativement en carbone : tourbe $\rightarrow$ lignite ( $\approx 70\%$ C) $\rightarrow$ houille ( $\approx 85\%$ C) $\rightarrow$
+anthracite ( $> 92\%$ C). Il faut typiquement une dizaine de mètres de tourbe pour un mètre de
+houille.
 Impact sur le $CO_{2}$ atmosphérique. Le carbone fixé par photosynthèse,
 
 $6CO_{2} + 6H_{2}O -\rightarrow C_{6}H_{12}O_{6} + 6O_{2},$
@@ -1032,7 +1035,8 @@ d'inondation où l'eau stagnante devient rapidement **anoxique** : la matière o
 est soustraite à l'oxydation, condition indispensable établie en 2.13.
 3. Production végétale. Au Stéphanien, la région se situe sous des latitudes équatoriales, dans un
 climat chaud et humide propice aux grandes forêts de lycophytes, sphénophytes et fougères arborescentes : l'apport de biomasse est considérable et continu.
-4. Enfouissement. La subsidence assure l'enfouissement rapide des tourbes sous des sédiments détrit $\rightarrow$ iquliegsn,idteon $\rightarrow$ c lh'éoluévilalet)io.n de la pression et de la température nécessaire à la houillification (tourbe
+4. Enfouissement. La subsidence assure l'enfouissement rapide des tourbes sous des sédiments détritiques, donc l'élévation de la pression et de la température nécessaire à la houillification (tourbe
+$\rightarrow$ lignite $\rightarrow$ houille).
 
 Enfin, les failles bordières protègent le remplissage de l'érosion ultérieure, ce qui explique que le
 Stéphanien ne soit conservé que dans ces bassins, en lambeaux isolés au milieu du socle.
@@ -1073,7 +1077,8 @@ $8_{7}$ de $s_{8}s_{6}$ ilicates
 Paléogéographie : (puits
 continents en zone )
 équatoriale humide
-**atmTosepnheéurrique** $+ \rightarrow$ **EffTeetmdpeérsaetrurere**
+**Teneur** $+$ **Effet de serre**
+**atmosphérique** $\rightarrow$ **Température**
 **en** $CO_{2}$ **globale**
 Bassins subsidents Enfouissement de $-$ (puits)
 anoxiques matière organique
@@ -1081,8 +1086,11 @@ anoxiques matière organique
 (sou $-$ rétroaction $+$
 $+$
 Dislocation de la Dégazage
-Pangée, dorsales volcanique Extension des
-actives (Crétacé) et hydrothermal calot $\rightarrow$ tesalgbléadcioaires
+Pangée, dorsales volcanique
+Extension des
+actives (Crétacé) et hydrothermal
+calottes glaciaires
+$\rightarrow$ albédo
 
 Lecture du schéma.
 — **Au Pennsylvanien**, les branches supérieures dominent : l'orogenèse varisque crée des reliefs
@@ -1283,23 +1291,23 @@ dans l'interprétation. Enfin, il ne faut pas oublier le rôle de l'actualisme, 
 
 **Stratégie.** Exposer le principe en trois temps : production du $1^{4}C$, équilibre avec le vivant,
 décroissance après la mort — puis la relation qui donne l'âge.
-**Rédaction.** Production. Dans la haute atmosphère, le bombardement de l'azote 14 par les neuetrno $n_{14}$ s $C$ is $O$ susedtuseramyoénlannegmeenaut c $C$ os $O$ miqautme porsopdhuéritiqduue;caornboandem1e4t : $q_{7}^{1}u^{4}$ e $N$ l $+$ e $n$ ra $\rightarrow$ pp $o_{6}^{14}$ r $C$ t $1+_{4}Cp$.$/C_{12}$ e $C$ caartbmoonsepsh'éorxiyqduee
-
-$2 2$
+**Rédaction.** Production. Dans la haute atmosphère, le bombardement de l'azote 14 par les neutrons issus du rayonnement cosmique produit du carbone 14 : $1_{7}^{4}N+n \rightarrow_{6}^{14}C+p$. Ce carbone s'oxyde
+en $1^{4}CO_{2}$ et se mélange au $CO_{2}$ atmosphérique; on admet que le rapport $1^{4}C/^{12}C$ atmosphérique
 est resté à peu près constant au cours du temps (état stationnaire entre production et décroissance).
 Équilibre avec le vivant. Tant qu'un organisme est vivant, il échange en permanence du carbone
 avec son milieu (photosynthèse pour un végétal, alimentation pour un animal) : son rapport $1^{4}C/^{12}C$
 est donc identique à celui de l'atmosphère.
 Fermeture du système et décroissance. À la mort de l'organisme, les échanges cessent : c'est la
-fseerlomnetlaurleoidu système. Le $1^{4}C$, radioactif $\beta^{-} (^{14}C \rightarrow 1^{4}N + e^{-} + \nu\bar_{e}$), n'est plus renouvelé et décroît
-
+fermeture du système. Le $1^{4}C$, radioactif $\beta^{-} (^{14}C \rightarrow 1^{4}N + e^{-} + \bar{\nu}_{e}$), n'est plus renouvelé et décroît
+selon la loi
 $P_{t} = P_{0} e^{-\lambda t}, \lambda = \frac{ln2}{t_{1/2}}, t_{1/2} = 5730$ ans$.$
 
 En mesurant la radioactivité résiduelle (ou directement le nombre d'atomes de $1^{4}C$ par spectrométrie
 de masse par accélérateur) et en la comparant à celle d'un échantillon actuel de même masse, on
 obtient le rapport $P_{t}/P_{0}$, dont on tire
 
-$t = -\frac{1}{\lambda} ln\bigl(\frac{P_{t}}{P_{0}}\bigr).$
+$\bigl( \bigr)$
+$t = -\frac{1}{\lambda} ln \frac{P_{t}}{P_{0}} .$
 
 La méthode ne s'applique qu'à du matériel organique (tourbe, pollens, bois, charbons, os, coquilles)
 et sa portée est limitée à environ $50000$ ans, soit une dizaine de périodes, au-delà desquelles le $1^{4}C$
@@ -1319,7 +1327,8 @@ formation de la roche). Le piège classique est d'écrire que le $1^{4}C$ « se 
 **Stratégie.** Application numérique directe; toute la difficulté est de choisir, parmi les trois résultats fournis, celui qui correspond à l'expression à calculer. Il faut donc d'abord isoler $t$ symboliquement, puis identifier.
 **Rédaction.** Avec $P_{t} = P_{0} e^{-\lambda t}$, on a $\frac{P_{t}}{P_{0}} = e^{-\lambda t}$, d'où, en prenant le logarithme népérien :
 
-$ln\bigl(\frac{P_{t}}{P_{0}}\bigr) = -\lambda t =\Rightarrow t = -\frac{1}{\lambda} ln\bigl(\frac{P_{t}}{P_{0}}\bigr) = -\frac{ln C_{t} /C_{0}}{\lambda}\bigl( 1^{4} 1^{4}\bigr).$
+$\bigl( \bigr) \bigl( \bigr) \bigl( 14 14\bigr)$
+$ln \frac{P_{t}}{P_{0}} = -\lambda t =\Rightarrow t = -\frac{1}{\lambda} ln \frac{P_{t}}{P_{0}} = -\frac{ln C_{t} /C_{0}}{\lambda}.$
 
 La constante de désintégration vaut
 
@@ -1352,7 +1361,8 @@ amplitude, structure temporelle.
 **Rédaction.** Principe. L'eau contient deux isotopes stables de l'oxygène, $1^{6}O$ (léger, abondant)
 et $1^{8}O$ (lourd, rare); on note
 
-$\delta^{18}O = \bigl(\frac{( O/ O)_{éch}}{(^{18}O/^{16}O)_{SMOW}}^{18 16} - 1\bigr) \times 1000$ Ğ$.$
+$1_{8} \bigl( 18 16 \bigr)$
+$\delta O = \frac{( O/ O)_{éch}}{(^{18}O/^{16}O)_{SMOW}} - 1 \times 1000$ Ğ$.$
 
 Lors de l'évaporation à la surface de l'océan, les molécules légères ( $H_{2}^{16}O$) passent préférentiellement en phase vapeur; lors de chaque condensation, ce sont au contraire les molécules lourdes qui
 précipitent d'abord. La masse d'air qui migre de l'océan vers les hautes latitudes s'appauvrit donc
@@ -1511,7 +1521,8 @@ et des formes souterraines — avens, réseaux de galeries, salles, siphons. Il 
 fracturée, et une circulation d'eau; il se développe d'autant plus vite que le climat est humide et que
 le sol produit du $CO_{2}$.
 
-lapiaz doline
+lapiaz
+doline
 
 calcaires fracturés
 aven
@@ -1597,8 +1608,9 @@ $\square$
 
 **Commentaire du correcteur.** La question dit « expliquez la cause » : il faut donc remonter
 jusqu'au climat, et pas s'arrêter à « la mer est montée parce que la glace a fondu ». La chaîne complète
-naesnettph:rrfeoonprdiçqrauageepaaacssttueronenllcoeomm:ieqpnuteetel $\rightarrow$ aniprraécrcothmiaeuplfftaeepmsleuersnatirté $\rightarrow$ cheonfrotsenstdueejdelte'.HsCoclaholiocffètrtneeers(» $\rightarrow12$ in $0$ evuimtset)aàteitsémchaieér.treaLrraclhapirscéeocrnis(tifrooinbnut«etioo $\gg$ nn
-
+est : forçage astronomique $\rightarrow$ réchauffement $\rightarrow$ fonte des calottes $\rightarrow$ eustatisme. La précision « on
+ne prendra pas en compte la partie la plus récente de l'Holocène » invite à écarter la contribution
+anthropique actuelle : en tenir compte serait hors sujet. Chiffrer ( $120$ m) et hiérarchiser (fonte $\gg$
 dilatation) valorise la copie.
 
 **Question 3.14**
@@ -1732,7 +1744,9 @@ $v_{2} = \frac{50 m}{5000 ans} = 1,0 \times 10^{-2} man^{-1} = 1,0 cman^{-1} .$
 Interprétation. La vitesse a été divisée par un facteur voisin de $5$ : le soulèvement glacio-isostatique
 **ralentit** au cours du temps. C'est la signature d'une relaxation : le déséquilibre isostatique — c'està-dire l'écart entre la position actuelle de la lithosphère et sa position d'équilibre — est le moteur du
 mouvement. Plus la lithosphère se rapproche de l'équilibre, plus la force motrice diminue, donc plus la
-vdpiéutciesrsostîeetndedélclaersoayîtum,sspseitlooetxnipqluoanelmoenietenixetpllvoeenmresennzttéie.rloLlees $h$ amn $(t$ so$)$ uj $=$ avme $h$ m $a^{0}$ ies $en^{-}$ lt$'^{t}a^{/}e^{\tau}$ tstétevindodoqnruecéetmoeuantx3iàm.1f6aali:tjl.uasvtieteaspserè $\vert$ s $\dot{h}\vert$ la $=$ d $($ é $hg^{0}$ l$/$ a $\tau$ ci$)$ a $et^{-}$ i $o^{t}n^{/\tau}$,
+vitesse décroît, selon la loi exponentielle $h(t) = h_{0} e^{-t/\tau}$ évoquée en 3.16 : la vitesse $\vert\dot{h}\vert = (h_{0}/\tau)e^{-t/\tau}$
+décroît elle aussi exponentiellement. Le mouvement est donc maximal juste après la déglaciation,
+puis tend asymptotiquement vers zéro sans jamais l'atteindre tout à fait.
 
 **)** $150$
 **m(**
@@ -1816,24 +1830,35 @@ effets de signes opposés sur le niveau marin relatif : la hausse eustatique glo
 à la grotte Cosquer et dans la Manche) et le rebond isostatique local, restreint aux régions autrefois
 englacées (baie d'Hudson, Scandinavie), qui l'emporte localement et produit une régression.
 
-**Paramètres orbitaux Insolation**
-**(excentricité, aux hautes Température** $-$ **Volume des**
-**obliquité, latitudes de globale calottes glaciaires**
-**précession) l'hémisphère** $+$
+**Insolation**
+**Paramètres orbitaux**
+**aux hautes**
+**(excentricité, Température** $-$ **Volume des**
+**latitudes de**
+**obliquité, globale calottes glaciaires**
+**l'hémisphère**
+**précession)** $+$
 **nord ction**
 **étroa** $\uparrow$ **eau**
 **r**
 
-**Teneur en** $CO2$ **Extension Restitution d'eau**
-**(solubilité océanique, des calottes à l'océan :**
-**pompe biologique)** $\rightarrow$ **albédo )** glacio-eustatisme
-**120m**
-**al(** $\sim$
-**glob**
-$+$
-**Niveau marin Décharge de la**
-relatif **lithosphère :**
-**(local)** $-$ **local (** $>$ **300 m)** rebond isostatique
+**Teneur en** $CO2$ **Extension**
+**Restitution d'eau**
+**(solubilité océanique, des calottes**
+**à l'océan :**
+**pompe biologique)** $\rightarrow$ **albédo**
+glacio-eustatisme
+**0m)**
+**(** $\sim$ **12**
+**lobal**
+$+$ **g**
+
+**Décharge de la**
+**Niveau marin**
+**lithosphère :**
+relatif
+rebond isostatique
+**(local)** $-$ **local (** $>$ **300 m)**
 
 Lecture. Sur les marges non englacées (Manche, Provence), seule la branche eustatique opère :
 on enregistre une **transgression** de $\sim 120$ m (questions 3.10 et 3.12). Sur les régions autrefois recouvertes par un inlandsis (baie d'Hudson), la branche isostatique l'emporte largement — plusieurs
@@ -1841,7 +1866,10 @@ centaines de mètres de surrection contre $120$ m de hausse eustatique — et l'
 algébrique d'un terme global et d'un terme local; c'est cette décomposition qui lève la contradiction
 apparente entre les deux enregistrements.
 
-Forçage orbital $\rightarrow$ température $(\circlearrowleft$ albédo$,CO_{2}) \rightarrow$ volume des calottes $\rightarrow \Bigl\{$ eisuossttaatsiisem(elo(cgallo,b$-$ al$)$, $+)$
+$\Bigl\{$
+eustatisme (global, $+)$
+Forçage orbital $\rightarrow$ température $(\circlearrowleft$ albédo$,CO_{2}) \rightarrow$ volume des calottes $\rightarrow$
+isostasie (local, $-)$
 
 $\square$
 

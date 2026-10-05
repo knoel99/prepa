@@ -581,8 +581,9 @@ vide et $x$ est ajouté en dernier, c'est le second exemple de l'énoncé.
 de `L`, la boucle interne (ligne 4) les $v + 1 = 3$ positions d'insertion possibles; il suffit d'appliquer
 trois fois la fonction de la Q14, dans l'ordre des indices croissants, et de ne rien réordonner puisque
 `P.append` conserve l'ordre.
-pleasssi **R** nasg **é** ee **d** r,t **a** i **c** o **t** n **i** s **on** de**.** A $v$ u $=$ p $2$ redmoinenrepnatsssuagcceedsseivleambeonutcl $[$ e $2,$ e $0$ x$,$ t $1$ e$]$ r,n $[$ e $0$,$,2l^{1},1=]$, $\left[00,,11],2$ e$]$ t. $i$ Dpornecn,dàlel'sisvsauleeudrus p $0$ r,e $1$ m, i $2$ er;
-
+**Rédaction.** Au premier passage de la boucle externe, $l_{1} = \left[0,1]$ et $i$ prend les valeurs $0$, $1$, $2$;
+les insertions de $v = 2$ donnent successivement $[2,0,1]$, $[0,2,1]$, $0,1,2]$. Donc, à l'issue du premier
+passage,
 $\frac{P = [[2,0,1], [0,2,1], [0,1,2]]}{onne de même [2,1,0], [1,2,0], [}$
 
 Au second passage, $l_{1} = [1,0]$ d $1,0,2]$, qui s'ajoutent à la suite.

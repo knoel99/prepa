@@ -7,8 +7,8 @@ l'automne). Ce document est donc une copie IA, pas un corrigé du jury : chaque 
 du correcteur » s'appuie uniquement sur le programme officiel et sur les pièges intrinsèques de la
 question, jamais sur une statistique ou une remarque de jury.
 
-**Thème et** $\bigl($ **fi** $a$ **l di** $b$ **r** $\bigr)$ **ecteur.** Le sujet tourne tout entier autour d'une même famille de matrices $2 \times 2$,
-
+**Thème et fil directeur.** Le sujet tourne tout entier autour d'une même famille de matrices $2 \times 2$,
+$\bigl(a b\bigr)$
 $M(a,b) =$ , observée sous deux éclairages. Les parties A et B, indépendantes, posent les
 $1 1$
 outils : réduction (diagonalisabilité, trigonalisabilité) sur des exemples numériques puis sur la famille
@@ -36,8 +36,9 @@ avec un support matériel dédié : elle mérite d'être préparée au brouillon
 une fois les questions 5 à 7 acquises.
 ## Partie A : Quelques matrices
 
-On pose $M_{1} = \bigl(21 61\bigr)$, $M_{2} = \bigl(13 -12\bigr)$, $M_{3} = \bigl(15 -14\bigr)$, puis $M(a,b) = \bigl(a1 1b\bigr)$ pour
-
+$\bigl(2 6\bigr) \bigl(3 -2\bigr) \bigl(5 -4\bigr) \bigl(a b\bigr)$
+On pose $M_{1} =$ , $M_{2} =$ , $M_{3} =$ , puis $M(a,b) =$ pour
+$1 1 1 1 1 1 1 1$
 $(a,b) \in \mathbb{R}^{2}$. Pour toute la partie A, on note $\chi_{M(a,b)}$ le polynôme caractéristique de $M(a,b)$; comme
 $tr(M(a,b)) = a + 1$ et $det(M(a,b)) = a - b$,
 
@@ -65,24 +66,26 @@ demandée).
 **Question 2**
 
 **Stratégie.** On calcule $\chi_{M1}$, on identifie ses racines, puis on tranche la diagonalisabilité sur $\mathbb{C}$ et
-sur $\mathbb{R}$ séparément avant de con $\bigl($ struir $\bigr)$ e $P_{1},D_{1}$.
+sur $\mathbb{R}$ séparément avant de construire $P_{1},D_{1}$.
 
-$2 6$
+$\bigl(2 6\bigr)$
 **Rédaction.** Pour $M_{1} =$ , $tr(M_{1}) = 3$ et $det(M_{1}) = 2 - 6 = -4$, donc $\chi_{M1}(X) =$
 $1 1$
 $X^{2} - 3X - 4 = (X - 4)(X + 1)$. Les valeurs propres $4$ et $-1$ sont réelles et distinctes : $M_{1}$ possède
 $2 = dim\mathbb{R}^{2}$ valeurs propres distinctes, donc elle est diagonalisable à la fois dans $\mathcal{M}_{2}(\mathbb{R})$ et dans
-$\mathcal{M}_{2}(\mathbb{C})$. $\bigl( \bigr)$
+$\mathcal{M}_{2}(\mathbb{C})$.
 
-$-2 6$
+$\bigl(-2 6 \bigr)$
 Pour la valeur propre $4$ : $M_{1} - 4I_{2} =$ , dont le noyau est engendré par $(3,1)$ (car
-$1 -3 \bigl( \bigr)$
-$3 6$
+$1 -3$
+$\bigl(3 6\bigr)$
 $-2 \times 3 + 6 \times 1 = 0$). Pour la valeur propre $-1$ : $M_{1} + I_{2} =$ , de noyau engendré par $(-2,1)$
 $1 2$
 (car $3 \times (-2) + 6 \times 1 = 0$). En posant
 
-$P_{1} = \bigl(13 -12\bigr), D_{1} = \bigl(40 -01\bigr),$
+$\bigl(3 -2\bigr) \bigl(4 0 \bigr)$
+$P_{1} = , D_{1} = ,$
+$1 1 0 -1$
 
 on a $M_{1} = P_{1}D_{1}P^{-1}$ (le calcul de $P^{-1}$ n'est pas demandé).
 $\frac{1 1}{\chi = (X - 4)(X + 1), M = P D P^{-1} diagonalisable dans \mathcal{M} (\mathbb{R}) et \mathcal{M} (\mathbb{C})}$
@@ -101,8 +104,9 @@ vecteur propre associé au coefficient diagonal $i$ de $D_{1}$).
 **Stratégie.** Même méthode que la question 2 : discriminant du polynôme caractéristique, puis
 nature réelle ou complexe des valeurs propres.
 
-**Rédaction.** Pour $M_{2} = \bigl(31 -12\bigr)$, $tr(M_{2}) = 4$ et $det(M_{2}) = 3 + 2 = 5$, donc $\chi_{M2}(X) = X^{2} -$
-
+$\bigl(3 -2\bigr) 2$
+**Rédaction.** Pour $M_{2} =$ , $tr(M_{2}) = 4$ et $det(M_{2}) = 3 + 2 = 5$, donc $\chi_{M2}(X) = X -$
+$1 1$
 $4X+5$, de discriminant $16-20 = -4 < 0$. Les racines complexes conjuguées sont $\lambda_{\pm} = \frac{4 \pm 2i}{2} = 2\pm i$ :
 
 elles sont non réelles.
@@ -118,7 +122,9 @@ $x = 2$), et par conjugaison $(2, 1 + i)$ convient pour $\lambda = 2 - i$. On v�
 $x + (1 - \lambda)y = 2 + (-1 - i)(1 - i) = 2 + (-1 - i + i + i^{2}\cdot(-1))$; en développant $(-1 - i)(1 - i) =$
 $-1 + i - i + i^{2} = -1 - 1 = -2$, on obtient $2 - 2 = 0$. Donc, en posant
 
-$P_{2} = \bigl(1 -2 i 1 +2 i\bigr), D_{2} = \bigl(2 +0 i 2 -0 i\bigr),$
+$\bigl( 2 2 \bigr) \bigl(2 + i 0 \bigr)$
+$P_{2} = , D_{2} = ,$
+$1 - i 1 + i 0 2 - i$
 
 on a $M_{2} = P_{2}D_{2}P_{2}^{-1}$.
 
@@ -136,13 +142,13 @@ de vérifier que les colonnes de $P_{2}$ sont bien dans $ker(M_{2} - \lambda I_{
 
 **Stratégie.** (a) Même méthode : discriminant nul signale une valeur propre double, qu'il faut
 examiner de près pour la diagonalisabilité, alors que la trigonalisabilité découle immédiatement de
-la question 1. (b) On construi $\bigl($ t une ba $\bigr)$ se de Jordan à partir d'un vecteur hors du noyau de $M_{3} -3I_{2}$.
-$5 -4 2$
+la question 1. (b) On construit une base de Jordan à partir d'un vecteur hors du noyau de $M_{3} -3I_{2}$.
+$\bigl(5 -4\bigr) 2$
 **Rédaction.** Pour $M_{3} =$ , $tr(M_{3}) = 6$, $det(M_{3}) = 5 + 4 = 9$, donc $\chi_{M3}(X) = X -$
 $1 1$
-$6X + 9 = (X - 3)^{2}$ : valeur propre d $\bigl($ ouble $3\bigr)$.
+$6X + 9 = (X - 3)^{2}$ : valeur propre double $3$.
 
-$2 -4$
+$\bigl(2 -4\bigr)$
 Diagonalisabilité. $M_{3} - 3I_{2} =$ est de rang $1$ (la seconde ligne est la moitié de la
 $1 -2$
 première), donc $dimker(M_{3} - 3I_{2}) = 2 - 1 = 1 < 2$ : le sous-espace propre associé à l'unique valeur
@@ -154,17 +160,19 @@ trigonalisable dans $\mathcal{M}_{2}(\mathbb{R})$.
 
 $M_{3}$ non diagonalisable, trigonalisable dans $\mathcal{M}_{2}(\mathbb{R})$
 
-(b) On cherche une base $(e_{1},e_{2})$ dans laquelle la matrice de $f_{3}$ est $T_{3} = \bigl(30 13\bigr)$, ce qui signifie
-
+$\bigl(3 1\bigr)$
+(b) On cherche une base $(e_{1},e_{2})$ dans laquelle la matrice de $f_{3}$ est $T_{3} =$ , ce qui signifie
+$0 3$
 $f_{3}(e_{1}) = 3e_{1}$ et $f_{3}(e_{2}) = e_{1}+3e_{2}$, soit $e_{1} \in ker(M_{3}-3I_{2})$ et $(M_{3}-3I_{2})e_{2} = e_{1}$ avec $e_{2} \in/ ker(M_{3}-3I_{2})$.
 
-On prend $e_{2} = (1,0)$ : $(M_{3} - 3I_{2})e_{2} = \bigl(12 --24\bigr)\bigl(10\bigr) = (2,1) /= (0,0)$, donc $e_{2} \in/ ker(M_{3} - 3I_{2})$.
-
+$\bigl(2 -4\bigr)\bigl(1\bigr)$
+On prend $e_{2} = (1,0)$ : $(M_{3} - 3I_{2})e_{2} = = (2,1) /= (0,0)$, donc $e_{2} \in/ ker(M_{3} - 3I_{2})$.
+$1 -2 0$
 On pose $e_{1} = (2,1)$; c'est bien un vecteur propre : $(M_{3}-3I_{2})e_{1} = (2\times2-4\times1, 1\times2-2\times1) = (0,0)$.
 Vérifions l'image de $e_{2}$ par $f_{3}$ dans la base $(e_{1},e_{2})$ : $M_{3}e_{2} = (5,1)$, et $(5,1) = 1\cdot(2,1)+3\cdot(1,0)$ (en
 résolvant $\alpha \cdot 2 + \beta \cdot 1 = 5$ et $\alpha \cdot 1 + \beta \cdot 0 = 1$, soit $\alpha = 1$, $\beta = 3$). Donc $f_{3}(e_{2}) = e_{1} + 3e_{2}$, ce qui est
-bien la seconde colonne de $T_{3}$. $\bigl( \bigr)$
-$(e_{1},e_{2}) = (2,1), (1,0)$
+bien la seconde colonne de $T_{3}$.
+$(e_{1},e_{2}) = \bigl((2,1), (1,0)\bigr)$
 
 $\square$
 
@@ -232,8 +240,8 @@ précisément).
 
 **7.(b)**
 
-tsiuqru **S** leem **tr** se **a** ign **t** nt **é** e **g** d **i** di **e** ae**.** g $\Delta$ oSni $($ a $a\Delta$ l$,$ is $b($ a$)a$ b$,$ (l $b$ re$)$ éed$/=$ la).n $0$ s, $\mathcal{M}M(_{2}a(\mathbb{C},b\right)$. aRedsetuexàvtarlaenucrhseprrloaprreésalditiéstdinecstevsaldeuanrss p $\mathbb{C}$ ro:perellse, ecsetqauuitosemlait-
-
+**Stratégie.** Si $\Delta(a,b) /= 0$, $M(a,b\right)$ a deux valeurs propres distinctes dans $\mathbb{C}$ : elle est automatiquement diagonalisable dans $\mathcal{M}_{2}(\mathbb{C}$ . Reste à trancher la réalité des valeurs propres, ce qui se lit
+sur le signe de $\Delta(a,b)$ (réel).
 $\sqrt{\Delta(a,b)}$
 **Rédaction.** Supposons $\Delta(a,b) /= 0$. Les racines de $\chi_{M(a,b)}$ sont $\lambda_{\pm} = \frac{(a + 1) \pm}{2}$ si
 
@@ -312,8 +320,10 @@ parabole se coupent en un unique point, $(-1,-1)$ (ici $\Delta(-1,-1) = (-1-1)^{
 qui appartient donc simultanément aux deux frontières.
 ## Partie B : Un couple de variables aléatoires
 
-On pose $C = \frac{1}{12} \left(\left(121 121 211\right)\right)$, de coefficients $c_{i,j} = P(X = x_{i},Y = x_{j})$ pour $1 \leqslant i,j \leqslant 3$, avec
+$\left(1 1 2\right)$
+On pose $C = \frac{1}{12} \left(2 2 1\right)$, de coefficients $c_{i,j} = P(X = x_{i},Y = x_{j})$ pour $1 \leqslant i,j \leqslant 3$, avec
 
+$1 1 1$
 $x_{1} = -1$, $x_{2} = 0$, $x_{3} = 1$. On note $U = (1,1,1)^{\top}$ et $V = (x_{1},x_{2},x_{3})^{\top} = (-1,0,1)^{\top}$, et on confond
 toute matrice de $\mathcal{M}_{1}(\mathbb{R})$ avec son unique coefficient.
 
@@ -328,9 +338,11 @@ $Y (\Omega) = \{x_{1},x_{2},x_{3}\}$). Par la formule des probabilités totales,
 $P(X = x_{i}) = \sum_{j=1}^{3}P(X = x_{i},Y = x_{j}) = \sum_{j=1}^{3}c_{i,j}.$
 
 Or $(CU)_{i} = \sum_{j=1}^{3} c_{i,j} \times 1 = \sum_{j=1}^{3} c_{i,j}$ : c'est exactement la même somme. Donc $CU$ est le vecteur
-colonne des $P(X = x_{i})$, $i = 1,2,\left(3$. $\right) \left( \right)$
-$1 + 1 + 2 4$
-Numériquement : $CU = \frac{1}{12} \left(21 ++ 21 ++ 11\right) = \frac{1}{12} \left(53\right)$.
+colonne des $P(X = x_{i})$, $i = 1,2,3$.
+$\left(1 + 1 + 2\right) \left(4\right)$
+Numériquement : $CU = \frac{1}{12} \left(2 + 2 + 1\right) = \frac{1}{12} \left(5\right)$.
+
+$1 + 1 + 1 3$
 
 $P(X = -1) = \frac{1}{3}, P(X = 0) = \frac{5}{12}, P(X = 1) = \frac{1}{4}$
 
@@ -391,7 +403,9 @@ $V^{\top}CV = \sum_{i=1}^{3}x_{i} \sum_{j=1}^{3}c_{i,j}x_{j} = \sum_{i=1 j=1}^{3
 
 par la formule de transfert appliquée au couple $(X,Y )$ et à la fonction $(u,v) \mapsto uv$. Calculons $CV$ :
 
-$CV = \frac{1}{12} \left(\left(121 \times\times\times (\left(---111)\right) +++ 121 \times\times\times 000 +++ 112 \times\times\times 111\right)\right) = \frac{1}{12} \left(\left(-101\right)\right),$
+$\left(1 \times \left(-1\right) + 1 \times 0 + 2 \times 1\right) \left( 1 \right)$
+$CV = \frac{1}{12} \left(2 \times -1 + 2 \times 0 + 1 \times 1\right) = \frac{1}{12} \left(-1\right),$
+$1 \times (-1) + 1 \times 0 + 1 \times 1 0$
 
 puis
 $V^{\top}CV = (-1) \times \frac{1}{12} + 0 \times \bigl( - \frac{1}{12}\bigr) + 1 \times 0 = -\frac{1}{12}.$
@@ -482,7 +496,9 @@ $x_{j}$ (valeur de $Y$ )
 matrice $C$ et non le signe d'une indépendance avec $X$.
 ## Partie C : Des variables aléatoires dans une matrice
 
-On considère deux variables aléatoires $A,B$ et $M(A,B) = \bigl(A1 B1\bigr)$.
+$\bigl(A B\bigr)$
+On considère deux variables aléatoires $A,B$ et $M(A,B) =$ .
+$1 1$
 
 **Question 1.(a)**
 
@@ -509,10 +525,11 @@ redondant et sécurise la cohérence de la copie.
 dans $\mathbb{C}$ exactement quand $\Delta(a,b) = 0$; il reste à repérer les couples $(a,b) \in \{-1,0,1\}^{2}$ annulant $\Delta$
 et à sommer leurs probabilités via la matrice $C$.
 **Rédaction.** D'après la partie A (questions 6 et 7.a), $M(A,B)$ n'est diagonalisable ni dans $\mathcal{M}_{2}(\mathbb{R})$
-nvéirdifiaannst $\mathcal{M}(a_{2}-(\mathbb{C}1\right)_{2}$ si $=$ et$-$ s $4$ e $b$ ul:ement si $\Delta(A,B) = (A - 1)^{2} + 4B = 0$. Cherchons les $(a,b) \in \{-1,0,1\}^{2}$
-
+ni dans $\mathcal{M}_{2}(\mathbb{C}\right)$ si et seulement si $\Delta(A,B) = (A - 1)^{2} + 4B = 0$. Cherchons les $(a,b) \in \{-1,0,1\}^{2}$
+vérifiant $(a - 1 2 = -4b$ :
 — $a = -1$ : $(a - 1)^{2} = 4$, donc $b = -1$ : le couple $(-1,-1)$ convient.
-—— $aa == 01$ :: $\left(aa -- 11\right)_{2}^{2} == 10$,, ddoonncc $bb == -0 :^{\frac{1}{4}}$ l $\in$ e$/$ c $\{$ o$-$ u $1$ p$,$ le $0,(11\},0$:$)$ acuocnuvniecnotu.ple.
+— $a = 0$ : $\left(a - 1\right)^{2} = 1$, donc $b = -\frac{1}{4} \in/ \{-1,0,1\}$ : aucun couple.
+— $a = 1$ : $a - 1 2 = 0$, donc $b = 0$ : le couple $(1,0)$ convient.
 
 Avec les notations de la matrice $C$ ( $x_{1} = -1,x_{2} = 0,x_{3} = 1$), ces deux couples correspondent à
 $(X,Y ) = (x_{1},x_{1})$ et $(X,Y ) = (x_{3},x_{2})$, de probabilités $c_{1,1} = \frac{1}{12}$ et $c_{3,2} = \frac{1}{12}$. Ces deux événements
@@ -537,7 +554,8 @@ $k,B = k)$ pour $k$ parcourant $H$ ; l'indépendance transforme chaque probabili
 $k /= k^{\prime}$, on ne peut avoir simultanément $A = k$ et $A = k^{\prime}$). Leur réunion est exactement l'événement
 $(A = B)$ : en effet, si $\omega$ vérifie $A(\omega) = B(\omega)$, en posant $k = A(\omega) \in H$ (car $A$ est à valeurs dans $H$),
 $\omega$ appartient à $(A = k,B = k)$; réciproquement tout élément de $(A = k,B = k)$ vérifie $A = B = k$.
-Ainsi $(A = B) = \bigsqcup_{k\in H}(A = k,B = k)$ (réunion au plus dénombrable, disjointe)$.$
+Ainsi
+$(A = B) = \bigsqcup_{k\in H}(A = k,B = k)$ (réunion au plus dénombrable, disjointe)$.$
 
 Par $\sigma$-additivité de $P$,
 $P(A = B) = \sum_{k\in H} P(A = k,B = k).$
@@ -558,7 +576,9 @@ l'invoquer).
 **Stratégie.** Rappel de cours pur sur la loi binomiale.
 **Rédaction.** $A(\Omega) = \{0,1,...,n\}$ et, pour $k \in \{0,1,...,n\}$,
 
-$P(A = k) = \bigl(nk\bigr)p^{k}(1 - p)^{n-k}$
+$\bigl(n\bigr) k n_{-k}$
+$P(A = k) = p (1 - p)$
+$k$
 
 $\square$
 
@@ -586,17 +606,22 @@ est impossible), puis on reconnaît un binôme de Newton après factorisation.
 **Rédaction.** D'après la question 5 (partie A), $M(A,B)$ non inversible $\Leftarrow\Rightarrow A = B$. Comme
 $B(\Omega) = \mathbb{N}^{\star}$, la valeur commune ne peut être $0$; par la question 2 (avec $H = \{1,...,n\}$),
 
-$P(A = B) = \sum_{k=1}^{n}P(A = k)P(B = k) = \sum_{k=1}^{n}\bigl(nk\bigr)p^{k}(1 - p)^{n-k} \times r(1 - r)^{k-1}.$
+$P(A = B) = \sum_{k=1}^{n}P(A = k)P(B = k) = \sum_{k=1}^{n} p (1 - p) \times r(1 - r) .$
+$\bigl(n\bigr) k n_{-k} k_{-1}$
+$k$
 
 On factorise $\frac{r}{1 - r}$ (licite car $r \in]0,1[$, donc $1 - r /= 0$) :
 
-$P(A = B) = \frac{r}{1 - r} \sum_{k=1}^{n}\bigl(nk\bigr)\bigl(p(1 - r)\bigr)^{k}(1 - p)^{n-k}.$
+$P(A = B) = \frac{r}{1 - r} \sum_{k=1}^{n} \bigl(p(1 - r)\bigr) (1 - p) .$
+$\bigl(n\bigr) k n_{-k}$
+$k$
 
 On complète la somme en $k = 0$ pour reconnaître un binôme de Newton, puis on retranche ce terme
 ajouté (qui vaut $(1 - p)^{n}$) :
 
-$\sum_{k=1}^{n}\bigl(nk\bigr)\bigl(p(1 - r)\bigr)^{k}(1 - p)^{n-k} = \Bigl[\sum_{k=0}^{n}\bigl(nk\bigr)\bigl(p(1 - r)\bigr)^{k}(1 - p)^{n-k}\Bigr] - (1 - p)^{n}$
-
+$\sum_{k=1}^{n} p(1 - r) (1 - p) = \sum_{k=0}^{n} p(1 - r) (1 - p) - (1 - p)$
+$\bigl(n\bigr)\bigl( \bigr)k n_{-k} \Bigl[ \bigl(n\bigr)\bigl( \bigr)k n_{-k}\Bigr] n$
+$k k$
 $= \bigl(p(1 - r) + (1 - p)\bigr)^{n} - (1 - p)^{n}.$
 
 Or $p(1 - r) + (1 - p) = p - pr + 1 - p = 1 - pr$. D'où
@@ -756,8 +781,8 @@ sur l'appel de la fonction `val_app`, et non sur une variable non définie.
 **Question 7.(a)**
 
 **Stratégie.** $J_{i}$ ne prend que les valeurs $0$ et $1$; il s'agit de reconnaître la loi de Bernoulli et
-d'identifier son paramètre comme la probabilité de l'événement qu'ell $\bigl($ e indique. $\bigr)$
-**Rédaction.** Par construction, $J_{i}(\Omega) = \{0,1\}$ et $P(J_{i} = 1) = P M(A,B)$ non inversible $= I$
+d'identifier son paramètre comme la probabilité de l'événement qu'elle indique.
+**Rédaction.** Par construction, $J_{i}(\Omega) = \{0,1\}$ et $P(J_{i} = 1) = P\bigl(M(A,B)$ non inversible $\bigr) = I$
 (question 5). C'est la définition même de la loi de Bernoulli.
 
 $J_{i} \sim \mathcal{B}(I)$
@@ -830,8 +855,8 @@ $\bigl(\frac{I+(1-I)}{2}\bigr)^{2} = \frac{1}{4}$), pas seulement affirmée.
 
 $P\bigl(\vert K_{N} - I\vert < \epsilon\bigr) = 1 - P\bigl(\vert K_{N} - I\vert \geqslant \epsilon\bigr) \geqslant 1 - \frac{1}{4N\epsilon^{2}}$
 
-p $P$ a $\bigl($ r $I$ la $\in$ q $[K$ uest$-$ ion $\epsilon;$ 7 $K$.(d). $+$ O $\epsilon$ r$]\bigr)\vert K\geqslant_{N}P-\bigl(\vert_{\frac{I\vert <}{K_{N}}}-\epsilon I\Leftarrow\vert \Rightarrow< \epsilon I\bigr)$. $\in$ D$]$' $K$ o $ù_{N} -\epsilon;K_{N} +\epsilon[\subset [K_{N} -\epsilon;K_{N} +\epsilon]$, donc a fortiori
-$N N$
+par la question 7.(d). Or $\vert K_{N} - \epsilon \Leftarrow\Rightarrow I \in]K_{N} -\epsilon;K_{N} +\epsilon[\subset [K_{N} -\epsilon;K_{N} +\epsilon]$, donc a fortiori
+$P\bigl(I \in [K_{N} - \epsilon;K_{N} + \epsilon]\bigr) \geqslant P\bigl(\vert^{\frac{I\vert <}{K_{N}}}- I\vert < \epsilon\bigr)$. D'où
 
 $\forall\epsilon > 0, P\bigl(I \in [K_{N} - \epsilon;K_{N} + \epsilon]\bigr) \geqslant 1 - \frac{1}{4N\epsilon^{2}}$
 
@@ -856,7 +881,8 @@ $P\bigl(I \in [0,20357; 0,22357]\bigr) \geqslant 1 - 0,025 = 0,975.$
 Avec une confiance d'au moins $97,5\%$, $I$ appartient à l'intervalle $[0,204; 0,224]$ (arrondi au millième).
 Pour $\epsilon = 10^{-3}$ : $\frac{1}{4N\epsilon^{2}} = \frac{1}{4 \times 10^{5} \times 10^{-6}} = \frac{1}{0,4} = 2,5$. L'inégalité donnerait $P\bigl(I \in$
 
-$[\geqslant0,021>25-71;,05,$) $2$: $1$ **l** $4$**'** $5$ **in** $7]$ **é** $\bigr)$ **ga** $\geqslant$ **lité** $1$ **n**$-$ **e** $2$ **fo**$,5$ **urn** $=$ **it**$-$ **ic** $1$ **i**$,5$ **a**, **uc** c **u** e **n** q **e** u **i** i **nf** e **o** st **rm** tr **a** i **t** v **i** i **o** al **n** em **e** e **x** n **p** t **lo** v **it** ra **a** i **bl** ( **e** tosuutrelapproobsaitbioilnitédee $I$ st.
+$[0,21257; 0,21457]\bigr) \geqslant 1 - 2,5 = -1,5$, ce qui est trivialement vrai (toute probabilité est
+$\geqslant 0 > -1,5$) : **l'inégalité ne fournit ici aucune information exploitable** sur la position de $I$.
 
 $\epsilon = 10^{-2} : I \in [0,204; 0,224]$ avec confiance $\geqslant 97,5\%; \epsilon = 10^{-3} :$ aucune information
 
@@ -930,8 +956,9 @@ scalaire) : $\alpha$ est un vecteur propre de $Q$ pour la valeur propre $tr(Q)$.
 et $\alpha /= 0$ (car tous les $\alpha_{i} > 0$), $\alpha \in/ kerQ$ : en effet, si $\alpha \in kerQ$, on aurait $Q\alpha = 0 = tr(Q)\alpha$, donc
 $tr(Q) = 0$ (car $\alpha /= 0$), contredisant $tr(Q) > 0$.
 Somme directe. $kerQ$ est de dimension $n - 1$ (question 1.b) et ne contient pas $Vect(\alpha)$ (droite,
-(dpliremospedrniemssioepnnosu $1$ ior)n,lasdosv'naaclded $k$ ui $e$ rt $r$ ipo $Q$ rnon $\cap$ per $V$ net $e0c$:) $t\left(n$ e $\alpha$ t$-)$ le $=1)$ v $+\{$ e $0$ c $1$ t $\}$ e $=$ uetr $n$, $\alpha$)p.a(Ervnelcartéefuournrmispusraloenptdreuesnpedouibmrase $t$ en $r($ sd $Q$ ieo$)$ n $k$)s $e$,, $r$ o $kQ$ n $er$ o( $Q$ fbotri $\oplus$ men $V$ éte $e$ u $c$ dn $t$ e $($ e $\alpha$ vbe$)$ ac $=$ tseeu $\mathbb{R}$ d $r^{n}$ es
-
+dimension $1$), donc $kerQ \cap Vect\left(\alpha) = \{0\}$ et, par la formule des dimensions, $kerQ \oplus Vect(\alpha) = \mathbb{R}^{n}$
+(les dimensions s'additionnent : $n-1)+1 = n$). En réunissant une base de $kerQ$ (formée de vecteurs
+propres pour la valeur propre $0$) et le vecteur $\alpha$ (vecteur propre pour $tr(Q)$), on obtient une base de
 $\mathbb{R}^{n}$ constituée de vecteurs propres de $Q$.
 
 $Q$ est diagonalisable, de valeurs propres $0 ($ multiplicité $n - 1)$ et $tr(Q) > 0 ($ multiplicité $1)$
@@ -959,8 +986,9 @@ et $X,Y$ indépendantes, de sorte que $q_{i,j} = P(X = x_{i})P(Y = y_{j})$. Ni $
 $x_{3}$ chacune avec probabilité $\frac{1}{2}$) ni $Y$ (valeurs $y_{1},y_{4}$, chacune $\frac{1}{2}$) ne sont constantes. On obtient
 
 $\left(0 0 0 0\right)$
-$Q = \left(\left(_{\frac{1}{4}}^{\frac{1}{4}} 00 00 \frac{1}{4}_{\frac{1}{4}}\right)\right),$
-
+$\frac{1}{4} 0 0 \frac{1}{4}$
+$Q = \left( \right),$
+$\left(\frac{1}{4} 0 0 \frac{1}{4}\right)$
 $0 0 0 0$
 
 matrice dont la somme des coefficients vaut $1$ (loi conjointe valide), de rang $1$ (les lignes $2$ et $3$ sont

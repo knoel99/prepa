@@ -87,7 +87,8 @@ lit en dernier.
 l'introduction se rédige d'abord au brouillon :
 c'est elle qui fixe la problématique et le plan
 
-Analyse Plan IntroducRtiéodnaction des trois parties (environ 32min chacuCneo)ncl. Relect.
+Analyse Plan Introduction
+Rédaction des trois parties (environ 32min chacuCneo)ncl. Relect.
 du sujet détaillé rédigée
 
 0 30min 45min 1h 2h35 3h
@@ -386,7 +387,8 @@ milieu propre
 l'océan la vallée
 vitre le mur
 salon du
-Nautilus le regard la narratrice le vivant
+Nautilus
+le regard la narratrice le vivant
 
 **(a) Verne (b) Haushofer (c) Canguilhem**
 la vitre du salon : le seuil devenu paroi : pas de dehors :
@@ -686,15 +688,20 @@ une question qu'il laisse ouverte — et c'est pourtant lui qui a changé. La co
 possession de son être ne sont pas la même chose : le roman de Verne les sépare en deux personnages.
 
 **Nemo** ne rapporte rien **possède la mer,**
-conquiert : le pôle, (le Maelström) **ne se possède pas**
+conquiert : le pôle,
+(le Maelström) **ne se possède pas**
 le pavillon, l'éperon
 
-le Nautilus la même expérience,
-(l'immersion deux issues opposées
+le Nautilus
+la même expérience,
+(l'immersion
+deux issues opposées
 partagée)
 
-**Aronnax** rapporte un récit **ne possède rien,**
-observe, note, se incomplet **a changé**
+**Aronnax**
+rapporte un récit **ne possède rien,**
+observe, note, se
+incomplet **a changé**
 laisse déplacer
 
 **Figure 7** – Le partage des rôles chez Verne. Les deux personnages font le même voyage et n'en tirent
@@ -755,13 +762,18 @@ cases d'une grille à trois lignes et neuf colonnes.
 
 I.A I.B I.C II.A II.B II.C III.A III.B III.C
 
-Vingt mille lieues Crespo, Conseil Aronnax le pôle, Nemo le la vitre **Atlantide** Nemo ne se
+Crespo, Conseil Aronnax le pôle, Nemo le la vitre Nemo ne se
+Vingt mille lieues **Atlantide**
 le scaphandre classe hésite la banquise se tait Maelström du salon possède pas
 
-La Connaissance de la vie le labo machine et la pensée contre la le milieu connaître, pas de le concept la
+le labo machine et la pensée contre la le milieu connaître, pas de la
+le concept
+La Connaissance de la vie
 est un milieuorganisme du vivant maîtrise propre c'est séparer dehors normativité
 
-Le Mur invisible le mur, lire le perte du l'homme la corneille plus de elle était le rapport le soin
+le mur, lire le perte du l'homme la corneille plus de elle était le soin
+le rapport
+Le Mur invisible
 au matin ciel nom à la hache blanche papier dedans des bêtes
 
 **Figure 8** – Grille de contrôle : les vingt-sept cases du devoir. Chaque œuvre est présente dans

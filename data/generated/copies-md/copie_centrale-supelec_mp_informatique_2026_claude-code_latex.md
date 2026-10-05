@@ -55,10 +55,12 @@ régulière
 $\ast$
 $\frac{e = 0 \vert 1(0\vert1)}{\{0,1\}^{\ast}\}, c'est-à-d}$
 
-eSnatideérnsontaattuiornelse.st bien $\{0\} \cup \{1w \vert w \in$ ire l'ensemble des écritures binaires de $\square$ s
+Sa dénotation est bien $\{0\} \cup \{1w \vert w \in$ ire l'ensemble des écritures binaires des
+entiers naturels. $\square$
 
-douénbo **C** lite **o** el **m** etom **m** uso **e** t **n** le $0$ **t** s, **a** s **i** m **r** e **e** uolt **d** sm, **u** odto **c** an **o** ut **r** t **r** $0$ o **e** $1$ r **c** i $0$ s **t** $1$ é **e**, **u** àq **r** cu**.** oimDnm'eeuesxtncpeerarrsepuuarrnse $0$ s.éycLmreiéttmurrioeqtunveoisdrmegu $\epsilon$ aelntisteéeendto;.itéÉcprcairrsierneo $1$ n $\left(00$ p $\vert\vert11$ lu $\right)^{\ast \ast}$ s attoopuupttarcctooeuunrrirtt
-
+**Commentaire du correcteur.** Deux erreurs symétriques guettent. Écrire $\left(0\vert1\right)^{\ast}$ tout court
+dénote tous les mots, dont $0101$, qui n'est pas une écriture normalisée ; écrire $1 0\vert1 \ast$ tout court
+oublie le mot $0$, seul mot autorisé à commencer par $0$. Le mot vide $\epsilon$ ne doit pas non plus appartenir
 au langage : c'est le cas ici, les deux membres de l'union produisant des mots de longueur $\geq 1$.
 ### Q2
 
@@ -80,9 +82,8 @@ $q_{i}$
 $1$
 $qu 0,1$
 
-Fdoiguubrleem1e:nAt ucetrocmléast,e $q$ fineistdléeteprumitisn.iste complet reconnaissant $0\vert1(0\vert1)^{\ast}$ ; les états acceptants sont
-
-$p$
+Figure 1: Automate fini déterministe complet reconnaissant $0\vert1(0\vert1)^{\ast}$ ; les états acceptants sont
+doublement cerclés, $q_{p}$ est le puits.
 
 Correction. L'automate est déterministe (une transition par état et par lettre) et complet. Un
 calcul immédiat donne : $\delta^{\ast}(q_{i},\epsilon) = q_{i}$ non acceptant ; $\delta^{\ast}(q_{i},0) = q_{z}$ acceptant ; $\delta^{\ast}(q_{i},0w) = q_{p}$
@@ -95,7 +96,8 @@ $\delta(q_{i},0) = q_{z}, \delta(q_{i},d) = q_{u} (1 \leq d \leq 9),$
 $\delta(q_{u},d) = q_{u}, \delta(q_{z},d) = q_{p}, \delta(q_{p},d) = q_{p} (0 \leq d \leq 9).$
 
 La structure (quatre états, mêmes états acceptants) est inchangée : seule l'étiquette « $1$ » de
-Lla'etxrparnessistiioonn r $qé_{i}$ gu $\rightarrow$ lièr $qe_{u}$ cdoervreiesnpton«da $1$ n$,$ t $2$ e$,.$ e$.$ s$.$ t$,09\vert$ » $(1\vert$ e $2$ t $\vert\cdot$ le $\cdot$ s $\cdot\vert9$ ét$)$ i $($ q $0$ u $\vert1$ e $\vert$ t $\cdot$ te $\cdot$ s $\cdot\vert9$ «$)_{\ast}0$.$,1$ » deviennent « $0,1,...,9$ ».
+la transition $q_{i} \rightarrow q_{u}$ devient « $1,2,...,9$ » et les étiquettes « $0,1$ » deviennent « $0,1,...,9$ ».
+L'expression régulière correspondante est $0\vert(1\vert2\vert\cdot\cdot\cdot\vert9)(0\vert1\vert\cdot\cdot\cdot\vert9)^{\ast}$.
 
 **Commentaire du correcteur.** Le piège est l'automate à deux états qui accepte $0101$ : il
 faut un état $q_{z}$ sans boucle, et donc un puits pour rester complet. Si l'on autorise un automate
@@ -105,8 +107,9 @@ l'on manipule.
 ### Q3
 
 **Stratégie.** Sur la figure 1, l'état $1$ est initial (flèche entrante) et l'état $4$ est acceptant (flèche
-mdsoéorrttoauenlsteter)dlao;nlcecosnadsctecrueupxcttépioosnritedetnestsepuuanlreetmibeeson,utoclsne'idléétccioqrnuitteitel'énuetn $\Sigma$ ilqe,ufeeatcitnleefuocrrhm `l` ea `e` mt `t` ii.onnP $1$ ou $\rightarrow$ utirled $2$:é $\rightarrow$ tlearm $3$ loi $\rightarrow$ nngisu $4$ eerué,rppedlluuletôp `l` tl `e` uq `t` su.leoUndnge
-
+sortante) ; les deux portent une boucle étiquetée $\Sigma$, et le chemin $1 \rightarrow 2 \rightarrow 3 \rightarrow 4$ épelle `let`. Un
+mot est donc accepté si et seulement s'il contient le facteur `let`. Pour déterminiser, plutôt que de
+dérouler la construction des parties, on décrit l'unique information utile : la longueur du plus long
 suffixe du préfixe déjà lu qui soit un préfixe de `let`.
 **Rédaction.** Langage reconnu. Un calcul acceptant de $\mathcal{A}_{l}$ part de $1$, y reste un certain temps
 grâce à la boucle $\Sigma$, lit `l`, `e`, `t`, puis reste en $4$ grâce à la boucle $\Sigma$. Un mot $u$ est donc accepté si et
@@ -136,9 +139,9 @@ Figure 2: Automate déterministe complet reconnaissant $\Sigma^{\ast}$ `let` $\S
 $k$ du plus long suffixe lu qui soit préfixe de `let`.
 
 Correction. Notons $f(u)$ la longueur du plus long suffixe de $u$ qui soit un préfixe de `let`, tant que
-p `l` (s `e` au `t` sffifnax'ceetse `l` tu)prlaadselfeac $u$ ct,tueeruter $\delta$ d $d^{\ast}$ ee $(p$ `l` $u_{0}$.r$,$ e $u$ Od$)$ on $=$ nvné $p$ e $r_{3}$ ilfiedeèsupsffiaqruxreeéc `ll` u, `e` r `t` dreelnp'ecuseits.s $p$ uLr'h( $\vert u$ séu $\vert$ rffiéqduxieteé $\delta l^{\ast}$ s `e` $($ e) $pl^{0}$ lia$,$ t $u$ ls$)$ euc $=$ rtul $p$ e $r^{f}$ s $e^{(u}$ td $r^{)}$ eoti `l` asndctaoqsnun:eed `l` lee `e` p `t` suuniffis'ex $p$ s $e_{1}$ t
-
-$2$
+`let` n'est pas facteur de $u$. On vérifie par récurrence sur $\vert u\vert$ que $\delta^{\ast}(p_{0},u) = p_{f(u)}$ tant que `let` n'est
+pas facteur de $u$, et $\delta^{\ast}(p_{0},u) = p_{3}$ dès que `let` l'est. L'hérédité se lit sur les trois cas : depuis $p_{1}$
+(suffixe `l`) la lecture de `l` redonne le suffixe `l`, depuis $p_{2}$ (suffixe `le`) la lecture de `l` donne le suffixe
 `l`, et toute autre lettre qui ne prolonge pas le motif ramène au suffixe vide. Le mot est accepté si et
 seulement si l'on atteint $p_{3}$, c'est-à-dire si et seulement si `let` est facteur de $u$. $\square$
 
@@ -147,7 +150,9 @@ seulement si l'on atteint $p_{3}$, c'est-à-dire si et seulement si `let` est fa
 
 $4$, qui sont toutes acceptantes et que l'on peut fusionner — on retrouve exactement $\mathcal{D}$. L'erreur
 `l l`
-croelùansvlseeiqrmruaoeittiefesnt« d $p$ re$'_{0}$ oduaépbmrliaèesrrr `l` ela `e` » $\cdot$ `l` tàrraeln'fisunistteiéorrnaieitu $pr^{2}$ àd$-$ t$-$'ou $\rightarrow$ rnt.e $p$ T $t^{1}$ eo(nuetjtaotu $p$ i $v^{1}$ rse$-$ t$-$ a $\rightarrow$ evsotre $p$ t $r^{1}$ é)seo.:nsauurtolemmatoetd `l` é `e` t `l` e `e` rm `t` iunnistaeustuomr uantemqouti
+classique est d'oublier la transition $p_{2} --\rightarrow p_{1}$ (et $p_{1} --\rightarrow p_{1}$) : sur le mot `lelet` un automate qui
+renverrait en $p_{0}$ après `le` $\cdot$ `l` refuserait à tort. Toujours tester son automate déterministe sur un mot
+où le motif « redémarre » à l'intérieur d'une tentative avortée.
 ### Q4
 
 **Stratégie.** On montre que chacune des huit familles de lexèmes forme un langage régulier, puis
@@ -158,8 +163,9 @@ demandé.
 • $L_{let} = \{$ `let` $\}$, $L_{in} = \{$ `in` $\}$, $L_{(} = \{$ `(` $\}$, $L_{)} = \{$`)` $\}$, $L_{+} = \{$ `+` $\}$, $L_{=} = \{$ `=` $\}$ : langages finis, donc
 réguliers (chacun est dénoté par la concaténation des lettres du mot, et une union finie de tels
 mots) ;
-•• $L$ e $Ls_{v}^{i}t_{ar}^{nt}$ fid $=$ néin $M$ doot $\backslash$ né $\{$ cp `l` r `e` aé `t` rg$,$ u `0i` l $\vert$ `n` ie $(\}$ r `1` o $\vert$; $\cdot$ ùl $\cdot$ a $M\cdot\vert$ c `9` le$)$ a $($ ss `0` ts $\vert$ ed $\cdot$ éd $\cdot$ ne $\cdot$ os $\vert$ `9` tlé$)a^{\ast}$ pn,agdraog $($ n `a` ecs $\vert\cdot$ rr $\cdot$ ée $\cdot$ gc $\vert$ uo `z` nl$)$ i $($ ne `a` ra $\vert$ i; $\cdot$ ss $\cdot$ a $\cdot$ b $\vert$ `z` le$)^{\ast}$ s.eLsteslatanbglaegpea $M$ r ceosmt rpélgémuleienrt;ai $\{$ r `l` e `e` e `t` t$,$ `i` p `n` a $\}$ r
-
+• $L_{int}$ dénoté par `0` $\vert($ `1` $\vert\cdot\cdot\cdot\vert$ `9`$)($ `0` $\vert\cdot\cdot\cdot\vert$ `9`$)^{\ast}$, donc régulier ;
+• $L_{var} = M\backslash\{$ `let`$,$ `in` $\}$ où $M$ est dénoté par $($ `a` $\vert\cdot\cdot\cdot\vert$ `z`$)($ `a` $\vert\cdot\cdot\cdot\vert$ `z`$)^{\ast}$. Le langage $M$ est régulier ; $\{$ `let`$,$ `in` $\}$
+est fini donc régulier ; la classe des langages reconnaissables est stable par complémentaire et par
 intersection finie (théorème du cours), donc $L_{var} = M \cap \{$ `let`$,$ `in` $\}$ est régulier.
 
 L'ensemble des lexèmes est l'union de ces huit langages ; la classe des langages réguliers étant stable
@@ -254,15 +260,17 @@ ce qui est exactement le point non trivial du mécanisme décrit par l'énoncé.
 ### Q7
 
 **Stratégie.** Le langage impose une égalité entre deux compteurs non bornés : c'est la situation type
-qduuilfeomrcmeeledefalc'téetuoirlep.oOmnpéapàpnliequceoncteelnuiir-cqiuàeudnesmpoatrbenietnhècsheosisoiu, vernanextepsl.oitant la contrainte $\vert xy\vert \leq n$
-
+du lemme de l'étoile. On applique celui-ci à un mot bien choisi, en exploitant la contrainte $\vert xy\vert \leq n$
+qui force le facteur pompé à ne contenir que des parenthèses ouvrantes.
 **Rédaction.** Raisonnons par l'absurde et supposons $L$ régulier. Il est alors reconnu par un
-a $\vert u$ u $\vert$ t $\geq$ om $n$ a,teil fiexniistdeét $x$ e$,$ r $y$ m$,$ i $z$ nitsetles àqu $n$ e états, et le lemme de l'étoile s'applique : pour tout $u \in L$ tel que
+automate fini déterministe à $n$ états, et le lemme de l'étoile s'applique : pour tout $u \in L$ tel que
+$\vert u\vert \geq n$, il existe $x,y,z$ tels que
 
 $u = xyz, \vert xy\vert \leq n, y /= \epsilon, xy^{\ast} z \subseteq L.$
 
-C $\vert$ e $u$ sht $\vert$ o $=$ uisni $2$ s $n$ psor $\geq$ énfis $n$ x $u$ e. Sd $=$ oei `(` t $(^{n}u_{n}$`)` $=:^{n}$ l.e $x$ s $y$ O $z$ mnuontaseb $x$ dieéencto $u$ m $y$ pn $\in$ oes $L$ sitoi(noitlnfcdooornmntniéeésnetqpu $n$ aerpdlaeerlepenamtrhmenèest.ehsèCsooeusmvomruaevnrt $\vert$ a $x$ esn $y$ t $\vert$ ee $\leq$ ts. $nn$ C,foelemrmfmaacentte $y$ eus$/=$ r) $x$ e $\epsilon y$ t,
-
+Choisissons $u = (^{n} )^{n}$. On a bien $u \in L$ (il contient $n$ parenthèses ouvrantes et $n$ fermantes) et
+$\vert u\vert = 2n \geq n$. Soit $u = xyz$ une décomposition donnée par le lemme. Comme $\vert xy\vert \leq n$, le facteur $xy$
+est un préfixe de $(^{n}$ : les mots $x$ et $y$ ne sont formés que de parenthèses ouvrantes. Comme $y /= \epsilon$,
 il existe $m \geq 1$ tel que $y = (^{m}$, et $m \leq n$.
 Prenons alors $k = 0$ : le lemme donne $xz \in L$. Or $xz = (^{n-m} )^{n}$, qui contient $n-m$ parenthèses
 ouvrantes et $n$ fermantes. Comme $m \geq 1$, on a $n - m /= n$, donc $xz \in/ L$ : contradiction.
@@ -273,8 +281,9 @@ $\square$
 
 **Commentaire du correcteur.** Trois exigences de rédaction, et ce sont elles qui font la
 différence sur une copie. (i) Le mot témoin doit dépendre de $n$ : choisir $(^{10})^{10}$ ne démontre rien,
-pcc'lueaisustsqeueelll'eal,regelutemmeemlnlete stneoeumlseb',aepq(puleliiqfgauacertaequnurt'iat `(` u`)` qxuseme po $y$ otsmndepeecolsoannntgiseunqetuuirptta $\geq$ esr $n$ d $L$ e.).p((iaiir)iie)nIltLhfeaèsuleetmfeemxrpmelodainetteler'ét $\vert$; $x$ o $y$ isla $\vert$ en $\leq$ esstc $n$ eutn—tee
-
+puisque le lemme ne s'applique qu'aux mots de longueur $\geq n$. (ii) Il faut exploiter $\vert xy\vert \leq n$ —
+c'est elle, et elle seule, qui garantit que $y$ ne contient pas de parenthèse fermante ; sans cette
+clause l'argument tombe (le facteur `()` se pompe sans quitter $L$). (iii) Le lemme de l'étoile est une
 condition nécessaire de régularité : on ne peut l'utiliser que par contraposée, jamais pour prouver
 qu'un langage est régulier.
 ### Q8
@@ -321,13 +330,13 @@ côté, la fonction à deux valeurs de l'autre. On démontre l'équivalence par 
 construisant explicitement l'un des objets à partir de l'autre.
 **Rédaction.** Rappelons la définition : $G = (S,A)$ est biparti s'il existe une partition $S = S_{0}\sqcup S_{1}$
 telle que toute arête de $A$ ait une extrémité dans $S_{0}$ et l'autre dans $S_{1}$.
-et $S(\Rightarrow=)$ S $cu_{-}p_{1}$ p $(\{$ o $1$ so $\}$ n$)$.s $G$ Ce $2$ s-cdoelourxabelneseetmsboliets $c$ s$:$ o $S$ nt $\rightarrow$ di $\{$ sj $0$ o$,$ i $1$ n $\}$ tsuente d $2$-ecorléournaitoionn $S$ va:lidce'e.sPt ousnoensp $S$ a $r_{0}$ t $=$ itio $cn^{-1}$ d $(\{$ e $0S\})$.
-
-$1$
+$(\Rightarrow)$ Supposons $G 2$-colorable et soit $c : S \rightarrow \{0,1\}$ une $2$-coloration valide. Posons $S_{0} = c^{-1}(\{0\})$
+et $S_{1} = c^{-1}(\{1\})$. Ces deux ensembles sont disjoints et de réunion $S$ : c'est une partition de $S$.
 Soit $\{u,v\} \in A$ ; la validité donne $c(u) /= c(v)$, et comme $c$ est à valeurs dans $\{0,1\}$, l'un des deux
 sommets est dans $S_{0}$ et l'autre dans $S_{1}$. Donc $G$ est biparti.
-e $\left[0$ t$,c1\left(\right]\Leftarrow u$,$)$ c$)$' $=$ eSsu $1$ tpdspioon $u$ sco $\in$ nusn $SGe_{1} 2$:b-ic $c$ poaelorsttria,btdiioeennp.daSérofitiinttiioe $\{$ n $u$ ($,$ l $S$ a $v\}=$ pa $\in S$ rt $A^{0}$ it $\sqcup$ i:o $S$ n $p^{1}$ a.ersDthéydfipinsojitoshsinoètsnees e $uc$ t$:$ ert $S$ ec $v\rightarrow$ onuev $\mathbb{N}$ rseopna $S$ tr)p $c$ e $($ at $u$ s$)$ àd $=$ avna $0$ lsesuliar $u$ smd $\in$ êam $S$ n $e^{0}$ s
-
+$\left(\Leftarrow)$ Supposons $G$ biparti, de partition $S = S_{0}\sqcup S_{1}$. Définissons $c : S \rightarrow \mathbb{N}$ par $c(u) = 0$ si $u \in S_{0}$
+et $c u) = 1$ si $u \in S_{1}$ : $c$ est bien définie (la partition est disjointe et recouvre $S$) et à valeurs dans
+$\left[0,1\right]$, c'est donc une $2$-coloration. Soit $\{u,v\} \in A$ : par hypothèse $u$ et $v$ ne sont pas dans la même
 classe, donc $c(u) /= c(v)$. La $2$-coloration est valide.
 
 $G$ est $2$-colorable $\Leftarrow\Rightarrow G$ est biparti.
@@ -348,8 +357,9 @@ impose alors une condition de parité sur la longueur.
 **Rédaction.** Supposons que $G$ contienne un cycle $s_{0},s_{1},...,s_{p} = s_{0}$ de longueur $p$ impaire
 ( $p \geq 3$), et supposons par l'absurde que $G$ admette une $2$-coloration valide $c : S \rightarrow \{0,1\}$.
 
-$0$ etP $1$ o,ucretlaouétqu $i$ i $\in$ va $\left[$ u $0$ t$,p$ à$-c(s1\right]$, $\{)s=_{i},s1_{i+}-_{1}\}c(\in s A)$,,sdooitn $c$ c $(cs(s_{i}\right)/=\equiv cc\left(ss_{i+})_{1}+)$ ; $1$ c $($ o $m$ m $o$ m $d$ e $2c)$.ne prend que les valeurs
-$i+1 i i+1 i$
+Pour tout $i \in \left[0,p - 1\right]$, $\{s_{i},s_{i+1}\} \in A$, donc $c(s_{i}\right)/= c\left(s_{i+1})$ ; comme $c$ ne prend que les valeurs
+$0$ et $1$, cela équivaut à $c(s_{i+1}) = 1 - c(s_{i})$, soit $c(s_{i+1} \equiv c s_{i}) + 1 (mod 2)$.
+
 Une récurrence immédiate sur $i$ donne alors
 
 $c(s_{i}) \equiv c(s_{0}) + i (mod 2) (0 \leq i \leq p).$
@@ -369,8 +379,9 @@ mais l'énoncé définit bien la longueur comme le nombre d'arêtes du chemin fe
 
 **Q11**
 
-**S** houy **t** p **r** n **a** oo **t** tnh **é** è **g** ds **i** ae **e** n**.** dseOleréngcrusarupriethnelc'pein,rdievitcéaodtnieocnlh'ae:rrêcthreéec:àudrrraeencnosclelleersp.urrDeme $\vert A$ uixe $\vert$.rccaOassnsuernpetrpiérlsueesnutcneoenutratsreêclthoeenm $\{$ q $u$ iun$,$ e $v$ f $\}$ a $u$,berotiqn $v$ ucesooulnontrerceyplciaélesr
-
+**Stratégie.** On suit l'indication : récurrence sur $\vert A\vert$. On retire une arête $\{u,v\}$, on colore par
+hypothèse de récurrence, et on cherche à recoller. Deux cas se présentent selon que $u$ et $v$ sont reliés
+ou non dans le graphe privé de l'arête : dans le premier cas un plus court chemin fabrique un cycle
 impair si les couleurs coïncident, dans le second on échange les couleurs sur toute une composante
 connexe.
 **Rédaction.** Démontrons par récurrence forte sur $m \in \mathbb{N}$ la propriété
@@ -380,8 +391,8 @@ $\mathcal{P}(m) :$ « tout graphe non orienté à $m$ arêtes sans cycle impair 
 Initialisation. Si $m = 0$, la coloration constante $c \equiv 0$ est valide : il n'y a aucune arête à vérifier.
 Donc $\mathcal{P}(0)$.
 Hérédité. Soit $m \geq 1$ ; supposons $\mathcal{P}(m^{\prime})$ vraie pour tout $m^{\prime} < m$ et soit $G = (S,A)$ sans cycle
-i $Gm_{\prime}$ paai $m$ r a$-$ vec $1 \vert$ a $A$ r $\vert$ êt $=$ es $m$ e.t Cnehociosinstsioennst upnaes adreêtcey $a$ cle $=$ im $\{u$ p$,$ a $v$ i $\}$ r $\in$ (to $A$ utetcypcolseondse $GG_{\prime}^{\prime}=$ es $($ t $S$ u$,A$ n $\backslash$ cy $\{$ c $a$ le $\})$ d. eLe $G$ g).rapPhaer
-
+impair avec $\vert A\vert = m$. Choisissons une arête $a = \{u,v\} \in A$ et posons $G^{\prime} = (S,A \backslash \{a\})$. Le graphe
+$G^{\prime}$ a $m - 1$ arêtes et ne contient pas de cycle impair (tout cycle de $G^{\prime}$ est un cycle de $G$). Par
 hypothèse de récurrence, $G^{\prime}$ admet une $2$-coloration valide $c^{\prime}$.
 Premier cas : $u$ et $v$ sont reliés par un chemin dans $G^{\prime}$. Soit $s_{0} = u,s_{1},...,s_{\ell} = v$ un chemin
 de $G^{\prime}$ de longueur $\ell$ minimale. Ses sommets sont deux à deux distincts : si l'on avait $s_{i} = s_{j}$ avec
@@ -452,8 +463,8 @@ else begin c.(!i) <- 1; true end
 Correction. La boucle `while` a pour invariant : « les cases d'indices $0,...,$`!i`$-1$ valaient toutes
 $1$ et valent maintenant $0$ ». À la sortie, ou bien `!i` $= n$ et toutes les cases valaient $1$ : l'entier
 était $2^{n} - 1$, maximal, il n'y a pas de bicoloration suivante et la fonction renvoie `false` ; ou bien
-$c1.($ a`!` v `i` e$)$ c $=$ pr $0$ o,peatgaletimonetdterereàte $1$ nauper,èpsuaisvqouirea $\bigl($ nnulé l $2e_{j}$ s $\bigr)$ c $+$ as $1$ es $=$ pr $2é_{i}$.cédentes réalise exactement l'addition de
-$\sum_{j<i}$
+$c.($`!i`$) = 0$, et le mettre à $1$ après avoir annulé les cases précédentes réalise exactement l'addition de
+$1$ avec propagation de retenue, puisque $\bigl(\sum_{j<i} 2^{j}\bigr) + 1 = 2^{i}$.
 
 Complexité. Le corps de la boucle est en $O(1)$ et s'exécute autant de fois qu'il y a de $1$ consécutifs
 en tête. Dans le meilleur cas $c.(0) = 0$ : la boucle ne s'exécute pas, la fonction est en $\Theta(1)$, comme
@@ -489,8 +500,8 @@ done;
 Correction. La référence `ok` vaut `false` à la fin si et seulement s'il existe un sommet $u$ et un voisin
 $v$ de $u$ tels que $c(u) = c(v)$, c'est-à-dire si et seulement s'il existe une arête $\{u,v\} \in A$ monochrome.
 La fonction renvoie donc `true` si et seulement si la coloration est valide.
-Co $d$ m $e$ p $g$ l $($ e $u$ x$)$ ité $=$. $2$ L $\vert A$ a $\vert$ b:oluacfloen `f` c `o` ti `r` onfaeistt $\vert$ e $S$ n $\vert \Theta$ to $($ u $\vert S$ rs $\vert +$ et $\vert A$ le $\vert)$ p.arcours de `g.adj.(u)` coûte $\Theta(deg(u))$, ave $\square$ c
-$\sum_{u\in S}$
+Complexité. La boucle `for` fait $\vert S\vert$ tours et le parcours de `g.adj.(u)` coûte $\Theta(deg(u))$, avec
+$\sum_{u\in S} deg(u) = 2\vert A\vert$ : la fonction est en $\Theta(\vert S\vert + \vert A\vert)$. $\square$
 
 **Commentaire du correcteur.** Cette version examine toutes les arêtes même après avoir trouvé
 une arête monochrome. On peut sortir plus tôt en levant une exception ( `failwith` puis rattrapage)
@@ -502,8 +513,8 @@ quel est le type de chaque expression qu'il écrit.
 
 **Q14**
 
-d **S** u **tr** t **a** a **t** b **é** l **g** ea **ie** u**.** nOunl, eétnuomnèsr'earlreêste $2^{\vert}à^{S\vert}$ labipcorelomraiètrieonvsaldidanes; ls'iorl'dérneucmroérisastaionnt ds'eéspeunisteie,risl nas'ysoecniésa, aeuncupnaret.ant
-
+**Stratégie.** On énumère les $2^{\vert S\vert}$ bicolorations dans l'ordre croissant des entiers associés, en partant
+du tableau nul, et on s'arrête à la première valide ; si l'énumération s'épuise, il n'y en a aucune.
 **Rédaction.**
 ```
 let bicolnaif (g : graphe) : bool * col =
@@ -520,13 +531,15 @@ done;
 (!trouve, c)
 ```
 Correction. Terminaison : à chaque tour où la coloration n'est pas valide, on appelle `suivante`,
-q $2_{\vert}u_{S}i_{\vert}$ f$-$ ait $1$,stdroicntcemlaenbtoucrcoleîtrse'alr'reênttei,ersoaistsopcairéceà q `c` ut'uannte qcuo'leolrlaetiroennvvoaielid `t` e `ru` a `e` é;técettroeunvtiéeer, essotitmpaajrocreé qpuaer
-
+qui fait strictement croître l'entier associé à `c` tant qu'elle renvoie `true` ; cet entier est majoré par
+$2^{\vert S\vert} - 1$, donc la boucle s'arrête, soit parce qu'une coloration valide a été trouvée, soit parce que
 `suivante` a renvoyé `false`.
-jusqCuo'àrr $2$ e $c_{\vert S}t_{\vert}$ io$-$ n $1$ p,arct'eiesltl-eà-:didr'eaptorèuste **Q** s **1** le **2** s, blaicsouloitreatdioesnscodleor $S$ ati(oln'éscreixtuamreineénesbaesset e $2$ xsauctre $\vert$ m $S$ e $\vert$ nbtit $0$ s$,1$ e$,$ st $2,$ u$.$ n$.$ e$.$
-
-`(` b `t` ij `r` e `u` ct `e` i`,` on `c` e`)` ntarveec $\left[0c,2v^{\vert}a^{S}l^{\vert}$ id$-$ e, $1\right]$ d'eatp $\{$ r $0$ ès$,1$ **Q** $\}^{S}$ **1**) **3**. ;Sisiln'uonneteosuttevsaloidnet,éltaébtoeustcéleess'eatrrlêatefoàncltaiopnrermenièvroeieet `(f` re `a` n `l` v `s` o `e` i`,` e
-
+Correction partielle : d'après **Q12**, la suite des colorations examinées est exactement $0,1,2,...$
+jusqu'à $2^{\vert S\vert} - 1$, c'est-à-dire toutes les bicolorations de $S$ (l'écriture en base $2$ sur $\vert S\vert$ bits est une
+bijection entre $\left[0,2^{\vert S\vert} - 1\right]$ et $\{0,1\}^{S}$). Si l'une est valide, la boucle s'arrête à la première et renvoie
+```
+(true, c)` avec $c$ valide, d'après **Q13** ; sinon toutes ont été testées et la fonction renvoie `(false,
+```
 `_)`. $\square$
 
 **Remarque.** Sur le graphe $G_{2}$ de la figure 3, cette fonction renvoie exactement la bicoloration de
@@ -544,14 +557,15 @@ le laisser croire.
 
 **Stratégie.** On multiplie le nombre de colorations testées par le coût d'un test, sans oublier de
 contrôler que le coût cumulé des incrémentations reste négligeable.
-pas **R** $2$- **é** c **d** ol **a** o **c** r **t** a **i** b **o** l **n** e,**.** pNaorteoxnesm $n$ pl $=$ e $G\vert S_{1}\vert$ qetui $m$ co $=$ nt $\vert$ i $A$ en $\vert$.t Dleatnrsialnegpleir $0$ e$,$ c $2a_{n},$ s $3$——cl'eesst $2-^{n}$ à-cdoirloerlaotrisoqnusesolentgrtaepsthéeesn.'est
-
-• Chaque appel à `valide` coûte $\Theta(n + m)$ ( **Q13**), soit $\Theta(2 (n + m))$ au total.
+**Rédaction.** Notons $n = \vert S\vert$ et $m = \vert A\vert$. Dans le pire cas — c'est-à-dire lorsque le graphe n'est
+pas $2$-colorable, par exemple $G_{1}$ qui contient le triangle $0,2,3$ — les $2^{n}$ colorations sont testées.
+• Chaque appel à `valide` coûte $\Theta(n + m)$ ( **Q13**), soit $\Theta(2^{n}(n + m))$ au total.
 • Le coût cumulé des appels à `suivante` est le nombre total de bits modifiés lors des incrémentations
-svuacuctessives $\bigl\lfloor$ d $2e_{n}0/2à_{j}\bigr\rfloor2^{n}\leq-2_{n}1_{+}._{1}$ L:eibl ietstd'einnd $O$ ic $($ e $2_{n}j)$ c,hnaénggliegeuanbelefodisevsaunrt $2l^{j}$ e ipnrcércéémdeenntt.ations, donc ce total
-$\sum_{j=0}^{n-1}$
+successives de $0$ à $2^{n} - 1$. Le bit d'indice $j$ change une fois sur $2^{j}$ incrémentations, donc ce total
+vaut $\sum_{j=0}^{n-1} \bigl\lfloor2^{n}/2^{j}\bigr\rfloor \leq 2^{n+1}$ : il est en $O(2^{n})$, négligeable devant le précédent.
 
-D'où $C_{pire}($ `bicolnaif`$) = \Theta\bigl(2^{\vert S\vert} (\vert S\vert + \vert A\vert)\bigr) = O\bigl(2^{\vert S\vert} \vert S\vert^{2}\bigr).$
+D'où
+$C_{pire}($ `bicolnaif`$) = \Theta\bigl(2^{\vert S\vert} (\vert S\vert + \vert A\vert)\bigr) = O\bigl(2^{\vert S\vert} \vert S\vert^{2}\bigr).$
 
 La complexité est exponentielle en le nombre de sommets : la méthode est inutilisable dès quelques
 dizaines de sommets. $\square$
@@ -584,8 +598,9 @@ Enfin, les seules opérations coûteuses sur les listes (accès au $i$-ième él
 de la longueur, en $\Theta(n)$) sont précisément celles dont une pile n'a jamais besoin. $\square$
 
 **Commentaire du correcteur.** La réponse attendue n'est pas « parce que c'est pratique »
-m $O$ la $($ aq $1$ isu$)$ au»lnitsétaandbselemaceeutntdteieoicnmonrperlreésmqpueoenntldeaatdnioécnpe.iolepOménreanpttieoupntar $\rightarrow$ afijolctuortûaetgr.eqUlu'neesctleaanpudasisrditaantgeqedusiittréuqcrcuitetu«rlaealmjéovouiittteeiértdeoneuttceêetreqeuceiostpfaieeint,
-
+mais un tableau de correspondance opération $\rightarrow$ coût. Un candidat qui écrit « ajouter en tête est en
+$O(1)$ » sans mentionner que le dépilement par filtrage l'est aussi ne dit que la moitié de ce qui fait
+la qualité de cette implémentation. On peut ajouter que le partage structurel évite toute recopie,
 ce qui n'est pas le cas d'une implémentation par tableau dynamique.
 
 **Q17**
@@ -632,8 +647,9 @@ begin match transfert f.entree [] with
 | x :: r -> (x, { entree = [] ; sortie = r })
 end
 ```
-ecsotntJbiueiensnttifipuconaltyéimolénomsr.epn `i` ht `n` e,. `i` c `t` eL `F` t `i` a `l` éfi `e` lélemeseetsnbttievenisdtuednsaeinfesotnlcasetiufiollneem.(ee `e` lnl `n` et `f` ps `i` ir `l` e `e` snedsem `u` d `n` pe `i` uil `t` xe),psudilroens«cleesnostnornétteyp:»e,s `u` ic `n` ol `i`'nu `t` fno $\rightarrow$ remd`'` éem `a` s ed `f` ne `i` tu `l` x `e` à
-
+Justifications. `initFile` est bien une fonction (elle prend `unit`), donc son type `unit` $\rightarrow$ `'a file`
+est bien polymorphe. La file est vide si et seulement si ses deux piles le sont : si l'une des deux
+contient un élément, cet élément est dans la file. `enfile` empile sur « entrée », conformément à
 l'énoncé. `defile` suit exactement l'algorithme : si « sortie » est vide, on y transfère toute la pile «
 entrée », puis on dépile le sommet de « sortie » ; si les deux piles sont vides, la file est vide et l'on
 lève une erreur. $\square$
@@ -821,7 +837,8 @@ les voisins n'ont pas encore été examinés. $\square$
 **niveau 0 niveau 1 niveau 2**
 
 Figure 6: Parcours en largeur de $G_{2}$ depuis le sommet $0$ : la couleur d'un sommet est la parité de
-sdoenl'nénivoenacué.. On retrouve la bicoloration $c = [\vert0;0;1;0;1;1\vert]$, complémentaire de celle de la figure 3
+son niveau. On retrouve la bicoloration $c = [\vert0;0;1;0;1;1\vert]$, complémentaire de celle de la figure 3
+de l'énoncé.
 
 **Commentaire du correcteur.** Deux fautes classiques. (i) Renvoyer `false` et s'arrêter dès
 la première arête monochrome : ce n'est pas faux, mais avec une file immuable et un `List.iter`
@@ -872,13 +889,17 @@ complexité amortie constante).
 • Chaque sommet est défilé au plus une fois, et son traitement parcourt la liste `g.adj.(u)`, avec un
 travail $\Theta(1)$ par voisin. Le coût cumulé est donc $\sum_{u\in S} \Theta(1 + deg(u)) = \Theta(n + 2m) = \Theta(n + m)$.
 
-Au total : $C($ `bicol`$) = \Theta\bigl(\vert S\vert + \vert A\vert\bigr),$
+Au total :
+$C($ `bicol`$) = \Theta\bigl(\vert S\vert + \vert A\vert\bigr),$
 
-c $\vert A$'e $\vert$ s$)$ t$)$-àd-edi **Q** re **1** l **5** in.éaire en la taille du graphe donné par listes d'adjacence — à comparer au $\Theta(2^{\vert S\vert}(\vert S\vert+\square$
+c'est-à-dire linéaire en la taille du graphe donné par listes d'adjacence — à comparer au $\Theta(2^{\vert S\vert}(\vert S\vert+$
+$\vert A\vert))$ de **Q15**. $\square$
 
 **Commentaire du correcteur.** Le point à ne pas manquer est l'usage de la complexité amortie
-cdoorirteêcttreemécariistequ; ic'reastteell'leessqeunitijeulsteitfiemqausqeule'olnanlienépaaryietéc.hSaeqcuoenadrêptoeinqtue: dlaeubxorfnoeis. $\sum_{u}^{2}deg(u) = 2\vert A\vert$
+correcte mais qui rate l'essentiel et masque la linéarité. Second point : la borne $\sum_{u}^{2}deg(u) = 2\vert A\vert$
 des opérations de file : majorer chaque `defile` par son pire cas $\Theta(n)$ donnerait $O(n )$, majoration
+
+doit être écrite ; c'est elle qui justifie que l'on ne paye chaque arête que deux fois.
 
 **Q25**
 
@@ -906,7 +927,8 @@ passé à `false`. Comme `ok` vaut `true`, c'est que $c(v) /= c(u)$, valeurs dé
 
 Toute arête est donc bicolore : $c$ est une bicoloration valide, et la réponse `true` est correcte.
 (c) Si `ok` vaut `false`, le graphe n'est pas $2$-colorable. Supposons par l'absurde qu'il existe une
-bsoicnotlocroalotiroéns pvaarlidl'eal $cg^{\ast}$ or$:$ it $S$ hm $\rightarrow$ e q $\{$ u $0$ e$,1\}$. Montrons par récurrence sur l'ordre dans lequel les sommets
+bicoloration valide $c^{\ast} : S \rightarrow \{0,1\}$. Montrons par récurrence sur l'ordre dans lequel les sommets
+sont colorés par l'algorithme que
 
 $\forall x \in S, c(x) \equiv c^{\ast}(x) + c^{\ast}(0) (mod 2).$
 
@@ -1016,8 +1038,9 @@ if n > 0 then begin c.(0) <- 0; visite 0 end;
 La pile d'appels de `visite` joue le rôle de la file : la différence avec **Q22** tient au seul moment
 où l'on descend chez le voisin — immédiatement, au lieu de le mettre en attente.
 Justification. Terminaison : comme en **Q23**, `visite v` n'est appelée que sur un sommet qui
-vcphioeauncrtumdneopptaar—scsoeu(rarda)entto$-$ uu $1$ tnàesoulminstemecefiotunelieesut. rCc,odolroorrneécctcaiaournp $G$ l:ulseesustnpceoofinonnitsesxp(eaar)e,sto( `v` bm `i`)m `s` e `i` te `t` t( `e` c;)i `u` ldyceoa **Q** lod **2** roe **5** nctsoaeuutsrplaelnussspv $\vert$ oo $S$ iss $\vert$ eiannptspmneolosnt,
-
+vient de passer de $-1$ à une couleur, donc au plus une fois par sommet ; il y a donc au plus $\vert S\vert$ appels,
+chacun parcourant une liste finie. Correction : les points (a), (b) et (c) de **Q25** se transposent mot
+pour mot — (a) tout sommet est coloré car $G$ est connexe et `visite u` colore tous les voisins non
 colorés de $u$ ; (b) toute arête $\{u,v\}$ est examinée lors de l'appel `visite u` (qui a lieu puisque $u$ est
 coloré) ; (c) la relation de forçage $c(x) \equiv c^{\ast}(x)+c^{\ast}(0)$ ne dépend que du fait que $x$ est coloré depuis
 un voisin. Complexité : inchangée, $\Theta(\vert S\vert + \vert A\vert)$.
@@ -1030,7 +1053,9 @@ données abstraite. $\square$
 **Commentaire du correcteur.** La réponse « on remplace la file par une pile » est correcte mais
 doit être accompagnée d'une phrase disant pourquoi la preuve survit au changement — sans quoi
 la question de justification n'est pas traitée. Deux différences méritent d'être signalées : la version
-rgeésrctaupsrhasneivs;eiemctoplnaosrcotomalnomrcaeetpiloaunipsoiqlbeutedent'aoupueptpeeselsud,tedudexiffpséroroenfrotndvdeaelciuderlelse $O$.d $(\vert$ e $S$ **Q** $\vert)$, **2** c **2** e(ql'uoridpreeudteddéébcoorudveerrstuerchuanntgreè)s, cgeraqnudi
+récursive consomme la pile d'appels, de profondeur $O(\vert S\vert)$, ce qui peut déborder sur un très grand
+graphe ; et la coloration obtenue peut différer de celle de **Q22** (l'ordre de découverte change), ce qui
+est sans importance puisque toutes deux sont valides.
 
 **II — Cas de la 3-COLORATION**
 
@@ -1054,8 +1079,8 @@ Complexité. $\Theta(deg(s))$. $\square$
 
 **Commentaire du correcteur.** Ajouter un test explicite `if c.(v) <> -1 && c.(v) = c.(s)`
 n'est pas faux mais redondant. En revanche, tester la validité globale de la coloration à chaque étape
-d(een $\Theta$ ré $($ u $d$ t $e$ i $g$ li $($ s $s$ a$)$ n$)$ tà `va` ch `li` a `d` q `e` uedenœ **Q** u **1** d **3**)deselr'aairtburenedfeauretcehde'raclhgeo,rietthmsuirqtuoeut: c `v` e `a` l `l` a `i` c `d` o `e` ûtdeércaliatr $\Theta$ er $($ a $\vert$ i $S$ t $\vert$ i $+$ nv $\vert$ a $A$ li $\vert$ d$)$ eautoluietue
-
+(en réutilisant `valide` de **Q13**) serait une faute d'algorithmique : cela coûterait $\Theta(\vert S\vert+\vert A\vert)$ au lieu
+de $\Theta(deg(s))$ à chaque nœud de l'arbre de recherche, et surtout `valide` déclarerait invalide toute
 coloration partielle où deux sommets non colorés portent la même valeur $-1$.
 
 **Q29**
@@ -1088,8 +1113,9 @@ let b = explore 0 in
 ```
 Correction. Montrons par récurrence descendante sur $s$ l'invariant :
 
-rcseoinlloevrsoaitseioom `t` n `r` m `u` p `e` aertsstiie $0$ le$,$ lte$..$ sn$.$ e'$,$ ua $s$ lea$-$ muc $1$ eunsntoensitarccêeottletoermécsoonldooarcanhtsrioo $\left[$ nm $0,$ ep $2$ a $\right]$ pr,atrlieemslliesolesmsemsporemotslom $s$ ne$,$ gt$.$ es$..$ e $0,$ n$,n..$ u$-.$ n$,$ e $1s 3-$ v-ac $1$ loa,lnoatrlao$-$ tri $1$ so,n `e` e `x` vt `p` a `l` slii `o` d `r` cee `e` tdt `s` ee
-
+si les sommets $0,...,s - 1$ sont colorés dans $\left[0,2\right]$, les sommets $s,...,n - 1$ valant $-1$, et si cette
+coloration partielle n'a aucune arête monochrome parmi les sommets $0,...,s - 1$, alors `explore s`
+renvoie `true` si et seulement si cette coloration partielle se prolonge en une $3$-coloration valide de
 $G$ ; en cas de succès, `c` contient un tel prolongement, et en cas d'échec `c` est restauré dans son état
 d'entrée.
 
@@ -1191,8 +1217,8 @@ Dans les deux cas, l'arête est comptée exactement deux fois au total, d'où
 
 $\sum_{f\in F} deg(f) = 2\vert A\vert.$
 
-DegVréésridfiecsatsioomnmsuertsla: fi $2$ g $+$ ur $2$ e $+$ 4 $3$ de $+$ l' $3$ én $+$ o $2$ nc $+$ é. $2$ C $=$ e $1$ g $4$ ra $=$ ph $2$ e $\times$ a $7\vert S$. $\vert$ D $=$ eg $6$ r,és $\vert A$ d $\vert$ e $=$ s f $7$ ac(e $a$ s $b$:, $a3c$ (,f $b$ a $c$ c,e $c$ 1 $d$), $+de3$, $e$ ( $f$ fa,c $f$ e $d$ 2)).
-
+Vérification sur la figure 4 de l'énoncé. Ce graphe a $\vert S\vert = 6$, $\vert A\vert = 7$ ( $ab$, $ac$, $bc$, $cd$, $de$, $ef$, $fd$).
+Degrés des sommets : $2 + 2 + 3 + 3 + 2 + 2 = 14 = 2 \times 7$. Degrés des faces : $3$ (face 1) $+3$ (face 2)
 $+8$ (face 3) $= 14 = 2 \times 7$. $\square$
 
 $3$
@@ -1201,10 +1227,12 @@ $b e$
 $1 c d 2$
 
 $a f$
-l'isthm $de$ e $g(c1d)$ e $=$ st $3$ p,a $d$ r $e$ c $g$ o $($ u $2$ r$)$ u $=$ de $3$ u,x $de$ fo $g$ i $($ s $3)$ pa $=$ r $8$ la;ftrootnatliè $1$ r $4$ e $=$ de $2$ l $\vert$ a $A$ f $\vert$ ace $3$
+$deg(1) = 3$, $deg(2) = 3$, $deg(3) = 8$ ; total $14 = 2\vert A\vert$
+l'isthme $cd$ est parcouru deux fois par la frontière de la face $3$
 
 Figure 7: Le graphe de la figure 4 de l'énoncé, avec ses trois faces. L'arête $cd$ borde deux fois la
-faaucenonmonbrbeodrneéceou: pcl'eesst(flaecec,asardê'téeg)a. lité qui rend la somme des degrés des faces égale à $2\vert A\vert$ et non
+face non bornée : c'est le cas d'égalité qui rend la somme des degrés des faces égale à $2\vert A\vert$ et non
+au nombre de couples (face, arête).
 
 **Commentaire du correcteur.** La somme des degrés des faces est la seule des deux qui présente
 une difficulté, et c'est l'isthme qui la porte : un candidat qui écrit « chaque arête sépare deux faces
@@ -1214,26 +1242,27 @@ de degré $8$ et non $7$, est là pour le rappeler.
 
 **Q32**
 
-**S** su **t** r **ra** le **té** n **g** o **i** m **e** b**.** rPeoduersuonmamrebtrse,enlesrettrioraisntquuannetfietéusilslee,ceatlc $\vert F$ ul $\vert$ e $=$ nt $1$ sécpaarruénmternatc:é $\vert$ s $A$ an $\vert$ s $=$ cy $\vert S$ cl $\vert$ e$-$ n $1$'enpfaerrmréecuarurceunncee
-
+**Stratégie.** Pour un arbre, les trois quantités se calculent séparément : $\vert A\vert = \vert S\vert - 1$ par récurrence
+sur le nombre de sommets en retirant une feuille, et $\vert F\vert = 1$ car un tracé sans cycle n'enferme aucune
 région. On conclut par un calcul.
 
 **Rédaction.** Un arbre est un graphe connexe sans cycle, supposé ici non vide.
 Lemme 1 : tout arbre ayant au moins deux sommets possède une feuille (sommet de degré $1$).
 Considérons un chemin $s_{0},s_{1},...,s_{k}$ de longueur maximale à sommets deux à deux distincts — il
 en existe, car de tels chemins sont en nombre fini et il y en a au moins un de longueur $1$ (le graphe
-eb $i$ si $\leq$ etnc $k$ o $w-$ nn $\in/2$ e, $\{$ xe $s$ e $t_{0},$ aa$.$ vlo$.$ e$.$ rcs$,s\vert sS_{k}\},\vert s\geq$ et l $2$ e$,$)$.$.c$.$ h$.$ Le$,$ m $s$ e is$,$ no $s$ msesmepreratoitl $s$ o $u^{k}$ nngaecrypacoitlue,rcdovenoltiosrniendgui $s$ se $a^{k}u^{-}$ nr $t^{1}$. $k$ la$-$ Sm' $i$ ila $+$ xai $1$ vma $\geq$ iatli $3$ tu,énc;oaonuuttrrebedieivsnaoni $w$ stin $=$ l'a $wsb_{i}$ s:eanvoceuec
-
-$i i+1 k i$
+est connexe avec $\vert S\vert \geq 2$). Le sommet $s_{k}$ a pour voisin $s_{k-1}$. S'il avait un autre voisin $w$ : ou
+bien $w \in/ \{s_{0},...,s_{k}\}$ et le chemin se prolongerait, contredisant la maximalité ; ou bien $w = s_{i}$ avec
+$i \leq k -2$, et alors $s_{i},s_{i+1},...,s_{k},s_{i}$ serait un cycle de longueur $k -i+1 \geq 3$, contredisant l'absence
 de cycle. Donc $deg(s_{k}) = 1$.
-arêtLee(mpmased2e :botouuctlea)r:br $\vert$ e $A$ v $\vert$ é $=$ rifi $0$ e $=\vert A\vert\vert S=\vert -\vert S1\vert$.$-$ Si $1$. $\vert S$ R $\vert$ é $\geq$ cu $2$ r,resnocite $v$ suurn $\vert$ e $S\vert$ f.euSilile $\vert S$ ( $\vert$ le $=$ mm $1$,el'1a)rberte $Tn_{\prime}$'a $=$ au $T$ c$-$ un $v$ e
-
+Lemme 2 : tout arbre vérifie $\vert A\vert = \vert S\vert - 1$. Récurrence sur $\vert S\vert$. Si $\vert S\vert = 1$, l'arbre n'a aucune
+arête (pas de boucle) : $\vert A\vert = 0 = \vert S\vert - 1$. Si $\vert S\vert \geq 2$, soit $v$ une feuille (lemme 1) et $T^{\prime} = T - v$
 le graphe obtenu en retirant $v$ et son unique arête incidente. $T^{\prime}$ est sans cycle (sous-graphe d'un
 graphe sans cycle) et connexe : un chemin de $T$ entre deux sommets $/= v$ ne peut pas passer par $v$,
 puisqu'il faudrait y entrer et en sortir par deux arêtes distinctes alors que $deg(v) = 1$. Donc $T^{\prime}$ est
 un arbre à $\vert S\vert - 1$ sommets, et par hypothèse de récurrence $\vert A\vert - 1 = \vert S\vert - 2$, d'où $\vert A\vert = \vert S\vert - 1$.
-lreettirrLaeecmuénmeesetfe3uuni:llpteoo $v$ uint:ttpreaatcrléehpyplplaaonntahiprèresievdéd'uedn'ruéancrubprroereinantceeex,satlcectetormnanecenéxtdeuepn $T$ aer$-$ faarc $v$ ces.a:Ruunécneuesresrueeulnelcefeafscauecre $f$. $\vert$, $S$ Se $\vert$ it. $\vert$ lS $S$ ei $\vert$ t $\vert\geq$ r $S$ a $\vert$ c $2=$ é, od $1$ ne,
-
+Lemme 3 : tout tracé planaire d'un arbre a exactement une face. Récurrence sur $\vert S\vert$. Si $\vert S\vert = 1$,
+le tracé est un point et le plan privé d'un point est connexe par arcs : une seule face. Si $\vert S\vert \geq 2$, on
+retire une feuille $v$ : par hypothèse de récurrence, le tracé de $T - v$ a une seule face $f$, et le tracé de
 $T$ s'obtient en ajoutant dans $f$ un arc attaché au tracé par sa seule extrémité $u$, l'autre extrémité $v$
 étant libre. Par le fait (G1), cet arc ne sépare pas $f$ : le nombre de faces reste égal à $1$.
 Conclusion. Pour un arbre, $\vert S\vert - \vert A\vert + \vert F\vert = \vert S\vert - (\vert S\vert - 1) + 1 = 2$ :
@@ -1248,8 +1277,9 @@ Figure 8: Un arbre tracé dans le plan n'enferme aucune région : sa frontière 
 $2\vert A\vert = 10$ pas, chaque arête étant un isthme parcouru deux fois.
 
 **Commentaire du correcteur.** La question dit « en détail » : les trois lemmes doivent
-aurapntpemaeroantî,tprraee.lonraLsnetqpu«leulesc'sseoosmtuvmleanetsteloueulepblliuinésfoeérslmotigalentiéolendmepmlraoepr3raec—mineenb»teapsualcanonsuajpiursedteidfieecrolpasioeqnsueeaxsffitisirotmenn.ecneLt en $\vert F$ iles $\vert$ om $=$ nmd $1$ eegs1raénses;
-
+apparaître. Le plus souvent oublié est le lemme 3 — beaucoup de copies affirment $\vert F\vert = 1$ sans
+un mot, alors que c'est la seule information proprement planaire de la question. Le lemme 1 se
+rate en prenant « le sommet le plus éloigné de la racine » sans justifier son existence ni son degré ;
 l'argument du chemin de longueur maximale est le plus court.
 
 **Q33**
@@ -1279,14 +1309,13 @@ d'autre sont donc distinctes.
 • Effacer $a$ fusionne $f_{1}$ et $f_{2}$ et ne change rien d'autre. L'ensemble $f_{1} \cup f_{2} \cup\mathring a$ (où $\mathring a$ est l'arc de
 $a$ privé de ses extrémités) est connexe par arcs — on passe de $f_{1}$ à $f_{2}$ en traversant $\mathring a$ — et c'est
 une composante connexe du plan privé du tracé de $G^{\prime}$. Les autres faces sont inchangées. D'où
-$\vert F^{\prime}\vert =_{\prime} \vert F\vert - 1$. $\prime \prime$
-
-Ainsi $\vert S \vert = \vert S\vert$, $\vert A \vert = \vert A\vert - 1$, $\vert F \vert = \vert F\vert - 1$, et
+$\vert F^{\prime}\vert = \vert F\vert - 1$.
+Ainsi $\vert S^{\prime}\vert = \vert S\vert$, $\vert A^{\prime}\vert = \vert A\vert - 1$, $\vert F^{\prime}\vert = \vert F\vert - 1$, et
 
 $\vert S\vert - \vert A\vert + \vert F\vert = \vert S^{\prime}\vert - (\vert A^{\prime}\vert + 1) + (\vert F^{\prime}\vert + 1) = \vert S^{\prime}\vert - \vert A^{\prime}\vert + \vert F^{\prime}\vert = 2$
 
-p $G$ a.r hypothèse de récurrence appliquée à $G^{\prime}$ (qui a $\vert A\vert - 1$ arêtes). La formule est donc vraie pour
-
+par hypothèse de récurrence appliquée à $G^{\prime}$ (qui a $\vert A\vert - 1$ arêtes). La formule est donc vraie pour
+$G$.
 Pour tout graphe planaire connexe non vide : $\vert S\vert - \vert A\vert + \vert F\vert = 2.$
 $\square$
 
@@ -1310,8 +1339,8 @@ pour un isthme, et c'est exactement pour cela qu'on choisit $a$ sur un cycle.
 **Q34**
 
 **Stratégie.** On minore le degré de chaque face par $3$, ce qui borne le nombre de faces via **Q31**, puis
-ol'nonélaimppinliequ $\vert F$ e $\vert$ àg $K$ râc.e à la formule d'Euler. L'inégalité obtenue devient un test de non-planarité, que
-$5$
+on élimine $\vert F\vert$ grâce à la formule d'Euler. L'inégalité obtenue devient un test de non-planarité, que
+l'on applique à $K_{5}$.
 **Rédaction.** Soit $G$ connexe planaire avec $\vert S\vert \geq 3$ (donc $\vert A\vert \geq 2$ par connexité).
 
 Étape 1 : toute face est de degré au moins $3$. Soit $f$ une face et $W$ un parcours de frontière
@@ -1319,22 +1348,24 @@ minimal, de longueur $d = deg(f)$. On ne peut avoir $d = 1$ : cela demanderait u
 ne peut avoir $d = 2$ : le parcours serait $x \rightarrow y \rightarrow x$, empruntant soit deux arêtes distinctes entre $x$ et
 
 $y$ — exclu, le graphe est simple — soit deux fois la même arête $\{x,y\}$, auquel cas la frontière de $f$ se
-rdéeddueirgariét $\geq$ à c $2$ et:taeuunvoiqisuienaagreêtde.e O $x$,r,le $G$ s $d$ é $e$ t $g$ a $($ n $x$ t$)$ caorncnseixneciadveencts $\vert S$ d $\vert$ é $\geq$ co $3$ u,ple'nutneundepseetixttrdéimsqiutéese,ndi $d$ so $eg$ n $($ s $xx)$, $\geq$ es $2$ t
-
+réduirait à cette unique arête. Or, $G$ étant connexe avec $\vert S\vert \geq 3$, l'une des extrémités, disons $x$, est
+de degré $\geq 2$ : au voisinage de $x$, les $deg(x)$ arcs incidents découpent un petit disque en $deg(x) \geq 2$
 secteurs, et le secteur contenu dans $f$ est bordé par deux arcs distincts, tous deux dans la frontière
 de $f$ — contradiction. Donc $d \geq 3$.
-d'EuÉltearp(e **Q** 2 **33**: )l'dionnégnaeli $\vert$ t $F$ é. $\vert =$ Av $2$ e$-$ c $\vert$ **Q** $S$ **3** $\vert +$ **1**, $\vert A2\vert\vert A$, $\vert$ d' $=$ où $\sum_{f\in F} deg(f) \geq 3\vert F\vert$, donc $\vert F\vert \leq \frac{2\vert A\vert}{3}$. La formule
+Étape 2 : l'inégalité. Avec **Q31**, $2\vert A\vert = \sum_{f\in F} deg(f) \geq 3\vert F\vert$, donc $\vert F\vert \leq \frac{2\vert A\vert}{3}$. La formule
+d'Euler ( **Q33**) donne $\vert F\vert = 2 - \vert S\vert + \vert A\vert$, d'où
 
 $2 - \vert S\vert + \vert A\vert \leq \frac{2\vert A\vert}{3} \Leftarrow\Rightarrow \frac{\vert A\vert}{3} \leq \vert S\vert - 2 \Leftarrow\Rightarrow \vert A\vert \leq 3\vert S\vert - 6.$
 
 Étape 3 : $K_{5}$ n'est pas planaire. Le graphe complet à $5$ sommets est connexe, simple, et vérifie
-D $\vert S$ o $\vert$ n $=$ c $5$, $\vert A\vert = \bigl(_{2}^{5}\bigr) = 10$. S'il était planaire, l'inégalité donnerait $10 \leq 3 \times 5 - 6 = 9$, ce qui est faux.
-
+$\vert S\vert = 5$, $\vert A\vert = \bigl(_{2}^{5}\bigr) = 10$. S'il était planaire, l'inégalité donnerait $10 \leq 3 \times 5 - 6 = 9$, ce qui est faux.
+Donc
 $K_{5}$ n'est pas planaire.
 $\square$
 
-el'tinsé **C** egra **o** tl **m** ietxé **m** a $\vert$ c $A$ **e** t **n** e $\vert$ m **t** $\leq$ **a** e **i** $3$ n **r** $\vert$ t **e** $S$ à $\vert$ **d**$-$ l **u**' $6$ ét **c** eas **o** pt **r** ef **r** a **e** 1u **c** s: **t** s **e** ep **u** o( **r** $1$ u**.** r $\leq$ lDe $0$ e)gu.rxa(piivh)iegLilr'aiénndécugeiastl.iàté(uie)nsetLua'hrnyêetpeco,otnlh'duèisnteiiqo $\vert$ nu $S$ e $\vert$ nfé $\geq$ accees $3$ saaeisrpteoiudnreddpiselpagenrnéasra $2$ itbéelet:
-
+**Commentaire du correcteur.** Deux vigilances. (i) L'hypothèse $\vert S\vert \geq 3$ est indispensable
+et sert exactement à l'étape 1 : pour le graphe réduit à une arête, l'unique face a pour degré $2$ et
+l'inégalité $\vert A\vert \leq 3\vert S\vert-6$ est fausse ( $1 \leq 0$). (ii) L'inégalité est une condition nécessaire de planarité :
 elle prouve qu'un graphe n'est pas planaire quand elle est violée, mais ne prouve jamais qu'un graphe
 est planaire quand elle est vérifiée — $K_{3,3}$, avec $9 \leq 12$, en est le contre-exemple de la question **Q36**.
 
@@ -1344,8 +1375,8 @@ est planaire quand elle est vérifiée — $K_{3,3}$, avec $9 \leq 12$, en est l
 donnerait trop d'arêtes au regard de **Q34**. Ne pas oublier les graphes à moins de trois sommets,
 pour lesquels **Q34** ne s'applique pas.
 **Rédaction.** Soit $G$ connexe planaire non vide.
-$\leq 1$ C $\leq$ as $5$, $\vert S$ la $\vert$ c $\leq$ on $2$ c.lusLioengersatpahceqeusitser.éduit à un sommet ou à une arête : tout sommet est de degré
-
+Cas $\vert S\vert \leq 2$. Le graphe est réduit à un sommet ou à une arête : tout sommet est de degré
+$\leq 1 \leq 5$, la conclusion est acquise.
 Cas $\vert S\vert \geq 3$. Supposons par l'absurde que tout sommet soit de degré $\geq 6$. Alors, par **Q31**,
 
 $2\vert A\vert = \sum_{s\in S}deg(s) \geq 6\vert S\vert,$ donc $\vert A\vert \geq 3\vert S\vert.$
@@ -1362,8 +1393,8 @@ sous cette forme qu'il sera utilisé en III.4.
 $\square$
 
 **Commentaire du correcteur.** La question dit « en déduire » : l'argument doit partir de **Q34**,
-desotncuntragirtaeprhàeppalratn $\vert$ a $S$ ir $\vert$ e $\leq$ d $2$ onotùtcoeutsteleinsésgoamlitméentes ss'oanptpldiqeudeepgraés. $5$ L,asibborienne $5$ que'sotnopnteimpeaulet:pla'iscoessapèédrerer
-
+donc traiter à part $\vert S\vert \leq 2$ où cette inégalité ne s'applique pas. La borne $5$ est optimale : l'icosaèdre
+est un graphe planaire dont tous les sommets sont de degré $5$, si bien qu'on ne peut pas espérer
 mieux — ce qui explique que le théorème des cinq couleurs se démontre facilement et pas celui des
 quatre.
 
@@ -1379,13 +1410,14 @@ parcours de frontière minimal, de longueur $d = deg(f)$. C'est un parcours ferm
 sommets consécutifs sont adjacents, donc appartiennent à des classes différentes de la bipartition.
 Ainsi la classe de $x_{i}$ ne dépend que de la parité de $i$ ; comme $x_{d} = x_{0}$, $d$ est pair. Par **Q34** (étape
 1), $d \geq 3$ ; étant pair, $d \geq 4$.
-donÉneta $\vert$ p $F$ e $\vert$ 2 $=$: $2$ l'$-$ in $\vert$ é $S$ ga $\vert$ l $+$ ité $\vert A$. $\vert$ A,vde'coù **Q31**, $2\vert A\vert = \sum_{f\in F} deg(f) \geq 4\vert F\vert$, soit $\vert F\vert \leq \frac{\vert A\vert}{2}$. La formule d'Euler
+Étape 2 : l'inégalité. Avec **Q31**, $2\vert A\vert = \sum_{f\in F} deg(f) \geq 4\vert F\vert$, soit $\vert F\vert \leq \frac{\vert A\vert}{2}$. La formule d'Euler
+donne $\vert F\vert = 2 - \vert S\vert + \vert A\vert$, d'où
 
 $2 - \vert S\vert + \vert A\vert \leq \frac{\vert A\vert}{2} \Leftarrow\Rightarrow \frac{\vert A\vert}{2} \leq \vert S\vert - 2 \Leftarrow\Rightarrow \vert A\vert \leq 2\vert S\vert - 4.$
 
 Étape 3 : $K_{3,3}$ n'est pas planaire. Le graphe biparti complet $K_{3,3}$ est connexe, simple, biparti,
-afavuexc. $\vert S$ D $\vert$ o $=$ nc $6$ et $\vert A\vert = 3\times 3 = 9$. S'il était planaire, l'inégalité donnerait $9 \leq 2 \times 6 - 4 = 8$, ce qui est
-
+avec $\vert S\vert = 6$ et $\vert A\vert = 3\times 3 = 9$. S'il était planaire, l'inégalité donnerait $9 \leq 2 \times 6 - 4 = 8$, ce qui est
+faux. Donc
 $K_{3,3}$ n'est pas planaire.
 
 $\square$
@@ -1400,28 +1432,32 @@ précisément pourquoi il faut une seconde inégalité, adaptée au cas biparti.
 
 **Q37**
 
-**SQ** lin **t2r** é **2a** a,i **t** r **é** ée **g** tme **i** n **e** en**.** dtueLaneu $\vert$ x $S$ pr $\vert$ g,orbcaelpèhqmeuesi nt $2$ ro-aCnnOscfoLonrmneesetxecdseétetjàne c **Q** roém **2** so **6** pl.uleIxelintséu $\Theta$ ffien $($ t $\vert S$ udn $\vert$ ee $+$ rceo $\vert$ m $A$ ma $\vert)$ prqlepuxaeirrtélqeluinepéalaaricrpoeulearnnsalereintséeluablrognreonumerb $\vert A$ dree $\vert$
-
+**Stratégie.** Le problème $2$-COL est déjà résolu en $\Theta(\vert S\vert + \vert A\vert)$ par le parcours en largeur de
+**Q22**, étendu aux graphes non connexes en **Q26**. Il suffit de remarquer que la planarité borne $\vert A\vert$
+linéairement en $\vert S\vert$, ce qui transforme cette complexité en une complexité linéaire en le seul nombre
 de sommets.
 **Rédaction.** Stratégie proposée. Appliquer au graphe planaire donné l'algorithme
 `bicol_general` de **Q26** : on lance un parcours en largeur depuis chaque sommet non encore
 coloré, en attribuant à chaque sommet découvert la couleur complémentaire de celle de son
 découvreur, et on répond `true` si et seulement si aucune arête monochrome n'a été rencontrée. La
 correction est celle de **Q25** et **Q26**, sans aucune modification : elle n'utilise pas la planarité.
-$\vert$ c $A$ ha $\vert$ qC $=$ uoem $OG$ p $(\vert$ l $S$ eex $\vert$ si$)$ tt.ép.ElanLn'aeaffilregeto,ertidthcéocmonemnepexsoets,oednnosn $\Theta G$ c $(\vert$ e $S$ n $\vert$ c $+$ om $\vert A$ p $\vert$ o$)$ sa(n **Q** t **2** es **4**)c.onOnerx,epso $G$ u $r_{1},$ u$..$ n$.,$ g $G$ r $a_{r}$ p, hdee ptalailnleasir $($ e $ns_{i},$ im $mp_{i})$ le,;
-
-$i$
+Complexité. L'algorithme est en $\Theta(\vert S\vert + \vert A\vert)$ ( **Q24**). Or, pour un graphe planaire simple,
+$\vert A\vert = O(\vert S\vert)$. En effet, décomposons $G$ en composantes connexes $G_{1},...,G_{r}$, de tailles $(n_{i},m_{i})$ ;
+chaque $G_{i}$ est planaire et connexe, donc
 • si $n_{i} \geq 3$ : $m_{i} \leq 3n_{i} - 6 \leq 3n_{i}$ par **Q34** ;
 • si $n_{i} = 1$ : $m_{i} = 0 \leq 3n_{i}$ ; si $n = 2$ : $m_{i} \leq 1 \leq 3n_{i}$.
 En sommant, $\vert A\vert = \sum_{i} m_{i} \leq 3\sum_{i}^{i} n_{i} = 3\vert S\vert$. Par conséquent
 
 $\Theta(\vert S\vert + \vert A\vert) = \Theta(\vert S\vert) :$ Planar-2-COL se résout en temps linéaire en le nombre de sommets.
 
-Oobntennouteereastqudeonlac loepcttiumrealme.ême de l'entrée (les listes d'adjacence) coûte $\Theta(\vert S\vert + \vert A\vert)$ : la complexit $\square$ é
+On notera que la lecture même de l'entrée (les listes d'adjacence) coûte $\Theta(\vert S\vert + \vert A\vert)$ : la complexité
+obtenue est donc optimale. $\square$
 
 **Commentaire du correcteur.** Répondre « on fait un parcours en largeur » sans exploiter
 la planarité laisse la question à moitié traitée : c'est l'énoncé lui-même qui insiste sur « en temps
-Iglilrnaféapauhirteeacpuoasnsrnirepaxepenp,soder'ratàuatulraennpooamnrb-tcrloe'nindnéeegxsaioltimét,émsdueetrs **Q** d»e **3**,u **4** extapluelasspnias.s:sadg'eundeep $\vert S$ ar $\vert$ t $+$ l' $\vert$ a $A$ lg $\vert$ oàri $\vert$ t $S$ h $\vert$ meestdteo **Q** ut **2** e **2** lasuqpupesotsieonle.
+linéaire par rapport au nombre de sommets », et le passage de $\vert S\vert + \vert A\vert$ à $\vert S\vert$ est toute la question.
+Il faut aussi penser à la non-connexité, sur deux plans : d'une part l'algorithme de **Q22** suppose le
+graphe connexe, d'autre part l'inégalité de **Q34** aussi.
 
 **III.3 — Cas du problème Planar-3-COL**
 
@@ -1509,7 +1545,9 @@ impaire ( **Q10**). Il est $3$-colorable : $c(0) = c(1) = 0$, $c(2) = 1$, $c(3) 
 vérifiées : $0/=1$, $0/=2$, $0/=1$, $0/=2$, $1/=2$).
 (c) Connexe, planaire, $4$-colorable mais ni $2$- ni $3$-colorable. Le graphe complet $K_{4}$ : arêtes $\{i,j\}$
 pour tous $i < j$ dans $\{0,1,2,3\}$. Il est connexe et planaire — on le trace en plaçant un sommet à
-Sdl'eiisnsttiqénruciaetetursre:dsuiolmtnrm'ieasenttgsnleéitf $2$ ao-nrmtnidé $3$ epu-acxrolàloersdaetbruloxei,saeadtujaltarceecsnot(lsfio,rgatuotriueot)ne; $c$ cc $($ oe $i$ l$)$ otrr $=$ aact $i$ éiomanobvniaetlnride $\vert$ e $S$ qlu $\vert$ e$-$'uil $\vert$ r $A$ eds $\vert$ ot $+$ n $4\vert$ n $F$-ce $\vert$ oql $=$ oura $4$ at$-$ brel $6$ ec. $+$ ou $4$ l $=$ eur $\square2$ s.
+l'intérieur du triangle formé par les trois autres (figure) ; ce tracé a bien $\vert S\vert-\vert A\vert+\vert F\vert = 4-6+4 = 2$.
+Ses quatre sommets étant deux à deux adjacents, toute coloration valide leur donne quatre couleurs
+distinctes : il n'est ni $2$- ni $3$-colorable, et la coloration $c(i) = i$ montre qu'il est $4$-colorable. $\square$
 
 2 2
 3 2
@@ -1541,10 +1579,9 @@ reste une, disponible pour $v$.
 **Rédaction.** On suppose la propriété acquise au rang $n \geq 5$ et l'on considère $G$ planaire à $n + 1$
 sommets, $v$ un sommet de degré $\leq 5$ ( **Q35**, appliqué au besoin à la composante connexe de $v$). Soit
 $G^{\prime} = G - v$, obtenu en supprimant $v$ et ses arêtes incidentes : $G^{\prime}$ est planaire (son tracé est celui de
-$G$ amputé) et possède $n$ sommets, donc il admet une $5$-coloration valide $c^{\prime}$, à $v_{\prime}$ aleurs dan $s_{\prime} \left[0,4\right]$.
-
-a auSupplupsos $4$ onéslé $d$ m $e$ e $g$ n $(v$ ts$)$, $\leq$ alo $4$ restqnuoeto $\left[$ n $0$ s$,4v^{1}\right],$ e$.$ n$..$ c$,$ o $vm^{de}p^{g(}t^{v}e^{)}$ l $5$ es:violiseixnisstdeed $v$ o.nLc'eunnseemcobulele $\{$ u $c$ r $(\gamma v^{1}\in),.\left[.0.,,4c\right]($ q $vu^{d}i^{eg}n^{(v}'^{)}$ e$)$ s $\}$ t
-
+$G$ amputé) et possède $n$ sommets, donc il admet une $5$-coloration valide $c^{\prime}$, à valeurs dans $\left[0,4\right]$.
+Supposons $deg(v) \leq 4$ et notons $v_{1},...,v_{deg(v)}$ les voisins de $v$. L'ensemble $\{c^{\prime}(v_{1}),...,c^{\prime}(v_{deg(v)})\}$
+a au plus $4$ éléments, alors que $\left[0,4\right]$ en compte $5$ : il existe donc une couleur $\gamma \in \left[0,4\right]$ qui n'est
 utilisée par aucun voisin de $v$.
 Définissons $c$ sur $S$ par $c(x) = c^{\prime}(x)$ pour $x /= v$ et $c(v) = \gamma$. Toute arête de $G$ est ou bien une
 arête de $G^{\prime}$ — sur laquelle $c$ coïncide avec $c^{\prime}$, donc bicolore — ou bien une arête $\{v,v_{i}\}$, et alors
@@ -1693,8 +1730,9 @@ Bilan de la récurrence. Pour $n \leq 5$, un graphe planaire à $n$ sommets est 
 donner à chaque sommet une couleur différente. Pour l'hérédité, soit $G$ planaire à $n + 1$ sommets
 ( $n \geq 5$) et $v$ un sommet de degré $\leq 5$ ( **Q35**) ; $G^{\prime} = G-v$ est planaire à $n$ sommets, donc $5$-colorable.
 Trois cas :
-((iii)) $dd$ co $ee$ u $gg$ l $\left($ e $vv$ u $\right)$ r $\leq$ s $=$, i $45$ l :eentcordneescutluex uevnnoei **Q** sipn **4** os **0** uar;u $v$ m(moiênmsepaarrtgaugmenenttuqnue'ecnou **Q** le **4** u **0** r):;les voisins occupent au plus $4$
-
+(i) $deg\left(v\right) \leq 4$ : conclu en **Q40** ;
+(ii) $deg v = 5$ et deux voisins au moins partagent une couleur : les voisins occupent au plus $4$
+couleurs, il en reste une pour $v$ (même argument qu'en **Q40**) ;
 (iii) $deg(v) = 5$ et les cinq voisins portent cinq couleurs distinctes : si $s_{3} \in/ E$, on conclut par **Q41**
 ; sinon, on conclut par l'échange $(b,d)$ ci-dessus.
 Dans tous les cas $G$ est $5$-colorable, ce qui achève la récurrence :
@@ -1714,21 +1752,22 @@ le rappelle l'énoncé, Percy Heawood y a trouvé une faille en 1890 — avec de
 l'argument est correct.
 
 **Récapitulatif des résultats principaux.**
-• **Q** en **1** $\Theta$**–Q** $(n$ **6**$)$.: $0\vert1(0\vert1)^{\ast}$ ; automate déterministe à quatre états ; $L(\mathcal{A}_{l}) = \Sigma^{\ast}$ `let` $\Sigma^{\ast}$ ; analyse lexicale
-
+• **Q1–Q6** : $0\vert1(0\vert1)^{\ast}$ ; automate déterministe à quatre états ; $L(\mathcal{A}_{l}) = \Sigma^{\ast}$ `let` $\Sigma^{\ast}$ ; analyse lexicale
+en $\Theta(n)$.
 • **Q7–Q8** : le langage des mots équilibrés n'est pas régulier (lemme de l'étoile) ; un compteur teste
 le bon parenthésage en temps linéaire.
-•• **QQ91–2Q–Q1115**: : $2$-rceoclhoerracbhlee e $\Leftarrow$ xh $\Rightarrow$ ausbtiivpearetni $\Theta\Leftarrow(\Rightarrow2_{\vert S\vert}$ s $($ a $\vert S$ n $\vert$ s $+$ cy $\vert$ c $A$ le $\vert))$ im. pair.
-
+• **Q9–Q11** : $2$-colorable $\Leftarrow\Rightarrow$ biparti $\Leftarrow\Rightarrow$ sans cycle impair.
+• **Q12–Q15** : recherche exhaustive en $\Theta(2^{\vert S\vert}(\vert S\vert + \vert A\vert))$.
 • **Q16–Q21** : file par deux piles ; `defile` en $\Theta(p)$ dans le pire cas, mais $\Theta(1)$ amorti ; entre $1$ et $4$
 opérations de pile par élément.
 
-• Qtra2n2s–pQos2a7ble: aubipcoalrocroautriosnenpparrofpoanrdceouurrseteanuxlagrgraepuhresenno $\Theta$ n $($ c $\vert S$ on $\vert$ n $+$ ex $\vert$ e $A$ s. $\vert)$, correcte et terminante,
-
-• Qpo2ly8n–oQm3i0al :prrèest.our sur trace pour la $3$-coloration, en $O(\vert S\vert3^{\vert S\vert})$, borne atteinte à un facteur
-
-• ;eQn $\vert$ 3 $A\Theta$ 1 $\vert$– $(\leq\vert$ Q $S2$ 3 $\vert)\vert$ 7 $S$. $\vert$:$-\sum4d$ d $e$ a $g$ n $(s$ s$)$ le $=$ c $\sum$ as $d$ b $e$ ip $g$ a $(f$ rt$)$ i $=$ (d $2$'o $\vert A$ ù $\vert K;_{3}$ f $o_{,3}$ rmnounlepdl'aEnualierre); ; $\vert A$ d $\vert$ eg $\leq$ ré $3\vert$ m $S$ i $\vert$ n$-$ im $6$ a(dl ' $\leq$ où $5K;^{5}$ Pnlaonnaprl-a2n-CaiOreL)
-
+• Q22–Q27 : bicoloration par parcours en largeur en $\Theta(\vert S\vert + \vert A\vert)$, correcte et terminante,
+transposable au parcours en profondeur et aux graphes non connexes.
+• Q28–Q30 : retour sur trace pour la $3$-coloration, en $O(\vert S\vert3^{\vert S\vert})$, borne atteinte à un facteur
+polynomial près.
+• Q31–Q37 : $\sum deg(s) = \sum deg(f) = 2\vert A\vert$ ; formule d'Euler ; $\vert A\vert \leq 3\vert S\vert-6$ (d'où $K_{5}$ non planaire)
+; $\vert A\vert \leq 2\vert S\vert - 4$ dans le cas biparti (d'où $K_{3,3}$ non planaire) ; degré minimal $\leq 5$ ; Planar-2-COL
+en $\Theta(\vert S\vert)$.
 • Q38–Q39 : seul $G_{4}$ est planaire et $3$-colorable ; $C_{4}$, le diamant et $K_{4}$ réalisent les nombres
 chromatiques $2$, $3$ et $4$ sur quatre sommets planaires.
 • Q40–Q43 : théorème des cinq couleurs, par récurrence et échanges le long de chaînes de Kempe.

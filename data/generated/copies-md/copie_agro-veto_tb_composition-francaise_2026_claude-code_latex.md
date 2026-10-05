@@ -113,10 +113,14 @@ mur d'ignorance :
 les usages sont
 imprévisibles **Débat**
 « l'occasion **Thèse**
-**Fait** fait le larron » le problème, ce sont les
-(b1a9r4d1a,ndee $\rightarrow$ MVesetlrcarlo) contre mleusnuertetre,somuio,nmétaaisireaspr:ès
-« non esti- avoir discuté la valeur
-**Leçon 2** mée, invisible »
+**Fait** le problème, ce sont les
+fait le larron »
+bardane $\rightarrow$ Velcro lunettes monétaires :
+contre
+(1941, de Mestral) mesurer, oui, mais après
+« non estiavoir discuté la valeur
+mée, invisible »
+**Leçon 2**
 la nature n'est pas
 qu'un gisement :
 elle est muse

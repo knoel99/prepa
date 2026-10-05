@@ -32,8 +32,9 @@ après 15 min de lecture). Sur cette base :
 1. En cas de blocage, on change de partie sans dommage — c'est la première consigne de gestion
 du temps.
 — À l'intérieur de la partie 1, deux blocs seulement sont chaînés : Q1.4 utilise le même train
-dosuberliftgaracaetnossimrdeeis(smmioionsbeqileuinteéspQo $\rightarrow$ 1s.i5th–ioQynp1)e..6rsQt(1ac.to1ids2meuàerQ $\rightarrow\rightarrow$ 1.l1ri4éadisfuoocnrtmeàuernmt $\rightarrow$ oudnivfiisese)rc;o $\rightarrow$ Qnd1c.o8bnloàsécQqau1ue.nt1o1cnefoosmrumer elaneuttdoueunsrseindseudietlaes
-
+de transmission que Q1.5–Q1.6 (codeur $\rightarrow$ réducteur $\rightarrow$ vis); Q1.8 à Q1.11 forment une suite
+obligatoire (mobilités $\rightarrow$ hyperstatisme $\rightarrow$ liaison à modifier $\rightarrow$ conséquence sur le dessin des
+surfaces de mise en position). Q1.12 à Q1.14 forment un second bloc autonome autour de la
 cassette de bras.
 — Les questions les plus coûteuses sont, dans l'ordre : **Q3.1** (à elle seule 40 % du temps, soit environ
 2 h 15 : c'est un dessin d'ensemble complet), **Q2.17** (trois opérations à représenter proprement),
@@ -123,8 +124,8 @@ Le décodage se fait donc ainsi : on échantillonne $B$ sur le front montant de 
 
 $B = 0$ au front montant de $A \Rightarrow$ un sens$; B = 1$ au front montant de $A \Rightarrow$ l'autre sens$.$
 
-dDaenfsaçuonnséeqnusiveatle $0$ n $0$ te $\rightarrow$, le $1$ c $0$ o $\rightarrow$ uple $11(A\rightarrow,B0)1$ p $\rightarrow$ arc $0$ o $0$ urdtalnescyl'caluetdrees: quunatcroeméptatetsur $00$ ré $\rightarrow$ ver $0$ s $1$ ib $\rightarrow$ le i $1$ n $1$ cr $\rightarrow$ ém $1$ e $0$ nt $\rightarrow$ e o $0$ u $0$
-
+De façon équivalente, le couple $(A,B)$ parcourt le cycle des quatre états $00 \rightarrow 01 \rightarrow 11 \rightarrow 10 \rightarrow 00$
+dans un sens et $00 \rightarrow 10 \rightarrow 11 \rightarrow 01 \rightarrow 00$ dans l'autre : un compteur réversible incrémente ou
 décrémente selon la transition observée. C'est ce décodage en quadrature qui est câblé dans le module
 « encodeur » des microcontrôleurs STM32 embarqués. $\square$
 
@@ -143,13 +144,13 @@ hystérésis en sortie.
 
 **Rédaction.** Principe physique. On considère une plaquette conductrice ou semi-conductrice,
 d'épaisseur $e$ suivant $\vec{z}$ et de largeur $\ell$ suivant $\vec{y}$, parcourue par un courant $I$ dirigé suivant $\vec{x}$, et
-plongée dans un champ magnétique $B\vec = B \vec{z}$ perpendiculaire à la plaquette. Les porteurs de charge
+plongée dans un champ magnétique $\vec{B} = B \vec{z}$ perpendiculaire à la plaquette. Les porteurs de charge
 (densité volumique $n$, charge $q$) se déplacent à la vitesse d'ensemble $\vec{v} = v \vec{x}$ et subissent la force de
 Lorentz magnétique
-$F\vec = q\vec{v} \wedge B\vec = q v B (\vec{x} \wedge \vec{z}) = -q v B \vec{y}.$
+$\vec{F} = q\vec{v} \wedge \vec{B} = q v B (\vec{x} \wedge \vec{z}) = -q v B \vec{y}.$
 
 Ils sont donc déviés vers l'une des faces latérales, où ils s'accumulent; la face opposée se charge du
-signe contraire. Cette séparation crée un champ électrique transverse $E\vec_{H} = E_{H} \vec{y}$ qui croît jusqu'à
+signe contraire. Cette séparation crée un champ électrique transverse $\vec{E}_{H} = E_{H} \vec{y}$ qui croît jusqu'à
 équilibrer la force magnétique. Le régime permanent est atteint quand $qE_{H} = qvB$, soit $E_{H} = vB$,
 d'où une différence de potentiel mesurable entre les deux faces, la tension de Hall :
 
@@ -158,7 +159,7 @@ $U_{H} = \ell E_{H} = \ell v B = \frac{I B}{nq e} = R_{H} \frac{I B}{e}$
 en utilisant $I = nq v \ell e$ et en posant $R_{H} = 1/(nq)$ (constante de Hall). Cette tension est proportionnelle au champ magnétique appliqué, à courant d'alimentation constant : le capteur est un capteur
 de champ, linéaire et sans contact.
 
-$B\vec$ entrant ( $\otimes$), perpendiculaire à la plaquette
+$\vec{B}$ entrant ( $\otimes$), perpendiculaire à la plaquette
 $+++$
 
 $I I$
@@ -166,7 +167,7 @@ $U_{H}$
 $\vec{y}$
 $- - -$
 
-$\vec{x} F\vec = q\vec{v} \wedge B\vec$ dévie les porteurs vers une face
+$\vec{x} \vec{F} = q\vec{v} \wedge \vec{B}$ dévie les porteurs vers une face
 
 Détection du passage d'un aimant. Le rotor du codeur porte un disque aimanté multipolaire :
 $N = 64$ paires de pôles Nord/Sud réparties régulièrement sur la circonférence. Le capteur, fixe,
@@ -188,8 +189,9 @@ d'une réponse simplement correcte.
 
 **Question 1.4**
 
-rcéodmu **S** pc **t** tt **r** ae **a** ug **t** er **é**. **g** ( $\div$ **ie** $3$**.** $0$)R,evmiso-nétcerroula( $\times$ ch $p$ a)î.neLacinréésmolauttiqioune edsatnsleledéspelnascecmodeneutrco $\rightarrow$ rrevséproinnd:anqtuaàdruanturfreon( $\times$ t $4$ d)e,
-
+**Stratégie.** Remonter la chaîne cinématique dans le sens codeur $\rightarrow$ vérin : quadrature ( $\times4$),
+réducteur ( $\div30$), vis-écrou ( $\times p$). La résolution est le déplacement correspondant à un front de
+comptage.
 **Rédaction.** Le codeur IEF3-64 délivre $N = 64$ impulsions par tour sur chaque voie. Les voies
 $A$ et $B$ étant en quadrature, une période comporte quatre fronts distincts (montant de $A$, montant
 
@@ -300,9 +302,12 @@ distantes de $e$, et si la platine est rigide, la distance entre ces deux points
 d'axes parallèles à $\vec{z}$, aux points $P_{1}$ et $P_{2}$. Chaque vérin ne possède, par rapport à la vertèbre,
 qu'une translation suivant $\vec{x}$ : le point $P_{i}$ décrit donc la droite $\mathcal{D}_{i}$ parallèle à $\vec{x}$ et d'ordonnée $y_{i}$ fixe.
 
-Nd'oattotancsh $e$ e, $=$ im $y_{2}$ p$-$ os $yé_{1}$ e lp'eanrtlraaxpel,atiminpeo(scéorppasr rlaigvideer)t.èbre, et $L = \Vert-P-_{1}-P\rightarrow_{2}\Vert$ la distance entre les deux points
-
-projSeictlaiopnlaetsitniedetonutirqnueemd'eunntaénggallee $\theta$ à a $e$ u. tOonuradbeou $\vec{z}$ t,itlaàprojection de $-P-_{1}-P\rightarrow_{2}$ sur $\vec{y}$ vaut $Lcos\theta$. Or cette
+$---\rightarrow$
+Notons $e = y_{2}-y_{1}$ l'entraxe, imposé par la vertèbre, et $L = \Vert P_{1}P_{2}\Vert$ la distance entre les deux points
+d'attache, imposée par la platine (corps rigide).
+$---\rightarrow$
+Si la platine tourne d'un angle $\theta$ autour de $\vec{z}$, la projection de $P_{1}P_{2}$ sur $\vec{y}$ vaut $Lcos\theta$. Or cette
+projection est identiquement égale à $e$. On aboutit à
 
 $Lcos\theta = e = L ($ car $\theta = 0$ est possible$) =\Rightarrow cos\theta = 1 =\Rightarrow \theta = 0.$
 
@@ -409,13 +414,15 @@ $h = m - I_{c} + E_{c} = 3 - 6 + 6 =\Rightarrow h = 3$
 Vérification et identification des inconnues hyperstatiques. Écrivons la fermeture cinématique sur la
 boucle $0 \rightarrow 1 \rightarrow 4 \rightarrow 3 \rightarrow 2 \rightarrow 0$, en un point $O$ quelconque :
 
-$\{\mathcal{V}_{1/0}\}+\{\mathcal{V}_{4/1}\}+\{\mathcal{V}_{3/4}\}+\{\mathcal{V}_{2/3}\}+\{\mathcal{V}_{0/2}\} = \{0\}.$
-$\{_{u}\}_{1}\{_{\vec{x}} \} \{_{\omega}\}_{1}\{_{\vec{z}} \} \{ v\}\{_{\vec{y}} \} \{_{\omega}\}_{2}\{_{\vec{z}} \} \{_{-}\}_{u}\{_{2 \vec{x}}\}$
+$\{\{\mathcal{V}\}_{1}\{_{/0}\}\}+\{\{\mathcal{V}\}_{4}\{_{/1}\}\}+\{\{\mathcal{V}\}_{3}\{_{/4}\}\}+\{\{\mathcal{V}\}_{2}\{_{/3}\}\}+\{\{\mathcal{V}\}_{0}\{_{/2}\}\} = \{0\}.$
+
+$u1 \vec{x} \omega1 \vec{z} v \vec{y} \omega2 \vec{z} -u2 \vec{x}$
 
 — Composantes de rotation : suivant $\vec{x}$ et $\vec{y}$, tous les termes sont nuls — les équations $0 = 0$ ne
 renseignent rien. Suivant $\vec{z}$ : $\omega_{1} + \omega_{2} = 0$ (1 équation utile).
-— Cdoonmcpdoesuaxntéeqsudaetiotrnasnusltailteiosn(su: ilveasnptr $\vec{x}$ odeuti $\vec{y}$ ts) $\omega$ et $\vec{z}$, s $\wedge$ ui$-O$ v$-$ a $\rightarrow P$ nta $\vec{z}$ p,pla'érqtiueantnioennt $0$ a $=$ u $0$ p.lan $(\vec{x},\vec{y})$. On obtient
-
+$--\rightarrow$
+— Composantes de translation : les produits $\omega \vec{z} \wedge OP$ appartiennent au plan $(\vec{x},\vec{y})$. On obtient
+donc deux équations utiles (suivant $\vec{x}$ et $\vec{y}$) et, suivant $\vec{z}$, l'équation $0 = 0$.
 cycle
 Le rang du système est donc $r_{c} = 3$, d'où $m = Ic - r_{c} = 5 - 3 = 2$ pour le cycle, plus la mobilité
 de la branche pendante : $m = 3 \checkmark$; et $h = E_{c} - r_{c} = 6 - 3 = 3 \checkmark$.
@@ -506,7 +513,8 @@ aucune butée latérale $\Rightarrow$ contact linéique
 coulisseau
 butée dégagement
 rail 1 rail 2
-patin patin butée latérale (1 seule)
+patin patin
+butée latérale (1 seule)
 rail rail
 
 platine platine
@@ -599,11 +607,13 @@ Couronne 1 (premier étage). Deux engrènements en série, l'un extérieur, l'au
 
 $\frac{\omega_{2}}{\omega_{e}} = -\frac{Z_{1}}{Z_{2}} = -\frac{15}{30} = -\frac{1}{2}, \frac{\omega_{c1}}{\omega_{2}} = +\frac{Z_{2}}{Z_{3}} = +\frac{30}{75} = +\frac{2}{5},$
 
-$r_{1} = \frac{\omega_{c1}}{\omega_{e}} = \bigl(-\frac{1}{2}\bigr) \times \frac{2}{5} = -\frac{1}{5} = -\frac{Z_{1}}{Z_{3}}.$
+$\bigl( \bigr)$
+$r_{1} = \frac{\omega_{c1}}{\omega_{e}} = -\frac{1}{2} \times \frac{2}{5} = -\frac{1}{5} = -\frac{Z_{1}}{Z_{3}}.$
 
 Couronne 2 (second étage). Trois engrènements, dont un seul intérieur :
 
-$r_{2} = \frac{\omega_{c2}}{\omega_{e}} = \bigl(-\frac{Z_{1}}{Z_{2}}\bigr)\times \bigl(-\frac{Z_{4}}{Z_{5}}\bigr) \times \bigl(+\frac{Z_{6}}{Z_{7}}\bigr) = +\frac{1}{5}.$
+$\bigl( \bigr) \bigl( \bigr) \bigl( \bigr)$
+$r_{2} = \frac{\omega_{c2}}{\omega_{e}} = -\frac{Z_{1}}{Z_{2}} \times -\frac{Z_{4}}{Z_{5}} \times +\frac{Z_{6}}{Z_{7}} = +\frac{1}{5}.$
 
 $\{ -\}_{1}\{_{/2} \} -\{_{9/}\}_{9}\{_{=-}\}_{1} +_{3}\{_{0/7}\}_{5}\{_{=+}\}_{2/5}$
 
@@ -626,8 +636,8 @@ et $Z_{7}$ sont intérieurs, donc sans changement de signe; en les comptant comm
 $r_{1} = r_{2}$, les deux couronnes tournent dans le même sens et l'on conclut à tort que les bras ne se
 déploient pas. Trois : oublier de conclure. La question comporte deux volets, « calculer » et « les
 résultats permettent-ils d'assurer le déploiement? ». Répondre « oui, car les signes sont opposés »
-psueffiutt,emnfianisvaéjroiufiteerrl'lo'arrdgruemdeengtrdaendsyemurét:rlieer(a $\vert rp_{1}$ p $\vert$ o $=$ rt $\vert rd_{2}$ e $\vert$)réedstuccetioqnuigdloisbtainlgvuaeuutn $1$ e $96$ ré $\times$ po $5$ n $=$ se $9$ co $8$ m $0$,pcloèhteé.reOnnt
-
+suffit, mais ajouter l'argument de symétrie ( $\vert r_{1}\vert = \vert r_{2}\vert$) est ce qui distingue une réponse complète. On
+peut enfin vérifier l'ordre de grandeur : le rapport de réduction global vaut $196 \times 5 = 980$, cohérent
 avec un déploiement lent et fortement démultiplié, capable de plaquer les patins contre la paroi sous
 20 bars.
 
@@ -884,10 +894,10 @@ $I_{Gz} = \frac{\pi r^{4}}{4}$
 $\vec{y}$
 
 $\vec{x}$
-$F\vec$
+$\vec{F}$
 $2r$ section circulaire : $IGz = \frac{\pi r^{4}}{4}$
 
-$L F\vec$ (direction $y$)
+$L \vec{F}$ (direction $y$)
 
 oreille encastrée dans la couronne, sollicitée en flexion
 
@@ -907,16 +917,19 @@ puis regrouper les facteurs selon leur nature (matériau, géométrie, chargemen
 
 **Rédaction.** La contrainte de résistance donnée par l'énoncé s'écrit, en y injectant $I_{Gz}$ :
 
-$F = \frac{\sigma_{max}I_{Gz}}{Lr} = \frac{\sigma_{max}}{Lr}\times\frac{\pi r^{4}}{4} = \frac{\pi \sigma_{max} r}{4L}^{3} =\Rightarrow r^{3} = \frac{4F L}{\pi \sigma_{max}} =\Rightarrow r = \bigl(\frac{4FL}{\pi \sigma_{max}}\bigr)^{1/3} .$
+$3 3 \bigl( \bigr)^{1/3}$
+$F = \frac{\sigma_{max}I_{Gz}}{Lr} = \frac{\sigma_{max}}{Lr}\times\frac{\pi r^{4}}{4} = \frac{\pi \sigma_{max} r}{4L} =\Rightarrow r = \frac{4F L}{\pi \sigma_{max}} =\Rightarrow r = \frac{4FL}{\pi \sigma_{max}} .$
 
 On reporte dans la masse :
 
-$m = \rho\pi Lr^{2} = \rho\pi L\bigl(\frac{4FL}{\pi \sigma_{max}}\bigr)^{2/3} = \rho\pi L \frac{4^{2/3}L^{2/3}}{\pi^{2/3}} \frac{F^{2/3}}{2/3}\sigma_{max}.$
+$2 \bigl( \bigr)^{2/3}$
+$m = \rho\pi Lr = \rho\pi L \frac{4FL}{\pi \sigma_{max}} = \rho\pi L \frac{4^{2/3}L^{2/3}}{\pi^{2/3}} \frac{F^{2/3}}{2/3}.$
+
+$\sigma max$
 
 En regroupant :
-$m = \frac{\rho}{2/3} \times\pi^{1/3} 4^{2/3} L^{5/3} \times F^{2/3}$
-$\sigma_{max} \{_{f2} (_{gé}\}_{o}\{_{métrie)}\} f_{3} (_{ch}\{_{a}\}_{r}\{_{ge}\}_{ment)}$
-$\{ \}\{ \}$
+$m = \{^{\frac{\rho}{2/3}}\sigma_{m}\}\{_{ax}\} \times\pi\{_{f2 (g}^{1/3}4_{é}\}_{o}^{2/}\{_{mé}^{3}L_{trie)}^{5/}\}^{3}\times_{f3} (_{ch}F\{_{a}\}_{r}^{2}\{_{ge}^{/}\}_{ment)}^{3}$
+
 $\frac{f1 (matériau)}{3 2/3}$
 
 avec numériquement $\pi^{1/} 4 = 1,4646 \times 2,5198 = 3,690$.
@@ -1163,11 +1176,11 @@ miroir
 laser
 argon bobine
 
-racleur galets d'entraînement
-
+racleur
+galets d'entraînement
 $x,y$
-lit de poudre liquéfacteur chauffé
-
+liquéfacteur chauffé
+lit de poudre
 pièce buse
 $z$ cordons déposés
 plateau plateau chauffé
@@ -1505,7 +1518,8 @@ de bec, permettant d'atteindre $Ra 0,8 \mu$ m et l'IT de 19 $\mu$ m de la cote $
 — Mouvement de coupe : rotation de la pièce, à vitesse de coupe constante.
 — Mouvement d'avance : translation de l'outil suivant Z pour la portée cylindrique, puis suivant X
 pour l'épaulement d'appui du roulement.
-— élTaprraaitujeélcedtmoeiesrnedte,:usuxannessusrrefeuaplcreeissp.eadss'eoudteil,finafiitniodnecognartainnuteirpeonrtuéneecsyeliunlderfioqiusela $\rightarrow$ cocaoxnigaélitdéeertalcacopredrepmenendtic $\rightarrow$ u-
+— Trajectoire : une seule passe de finition continue portée cylindrique $\rightarrow$ congé de raccordement $\rightarrow$
+épaulement, sans reprise d'outil, afin de garantir en une seule fois la coaxialité et la perpendicularité des deux surfaces.
 
 $M_{c} Mc$ outil
 
@@ -1535,7 +1549,8 @@ techniques indépendantes. La méthode est toujours la même pour chacune : (i) 
 position (combien de degrés de liberté à supprimer, par quelles surfaces), (ii) choisir le maintien en
 position (obstacle ou adhérence, selon ce qu'impose l'énoncé), (iii) vérifier la faisabilité en usinage
 (tournage, fraisage, perçage, rectification, mortaisage) et le montage-démontage. On traite les six
-f $\rightarrow$ onfcotuiornresadua $\rightarrow$ ns cl'hoardpree. de la chaîne d'énergie : arbre réducteur $\rightarrow$ manchon $\rightarrow$ vis $\rightarrow$ écrou $\rightarrow$ tige
+fonctions dans l'ordre de la chaîne d'énergie : arbre réducteur $\rightarrow$ manchon $\rightarrow$ vis $\rightarrow$ écrou $\rightarrow$ tige
+$\rightarrow$ fourreau $\rightarrow$ chape.
 
 **Rédaction.** La solution proposée est représentée sur la coupe longitudinale ci-dessous, puis
 détaillée fonction par fonction. La chaîne d'énergie est la suivante : le moteur entraîne, à travers le
@@ -1585,7 +1600,8 @@ dans les deux sens (DR XIV) et tolère un léger rotulage. On retient la référ
 dimensions $15 \times 28 \times 7$ : l'alésage $\varnothing15$ laisse au manchon une épaisseur de paroi de 2,5 mm
 au droit de la portée $\varnothing10$ de la vis, tandis que le diamètre extérieur $\varnothing28$ reste compatible avec
 l'encombrement de la pièce de jonction. L'inox est imposé par le milieu (eau potable, 20 bars).
-— Aexjtuésrtieemureentfisx:eb $\rightarrow$ agumeoinnttaégrieeuglriesstaonutrndaanntse l $\rightarrow$ a pmièocnetadgeejosenrcrtéiosnu,ralleémsaagnec $\varnothing$ ho $2$ n $8$, $H$ po $7$ r.tée $\varnothing15k6$; bague
+— Ajustements : bague intérieure tournante $\rightarrow$ montage serré sur le manchon, portée $\varnothing15k6$; bague
+extérieure fixe $\rightarrow$ montage glissant dans la pièce de jonction, alésage $\varnothing28H7$.
 
 — Arrêts axiaux : côté bague intérieure, épaulement usiné sur le manchon d'un côté et anneau
 élastique (circlips d'arbre) de l'autre; côté bague extérieure, épaulement dans l'alésage de la pièce

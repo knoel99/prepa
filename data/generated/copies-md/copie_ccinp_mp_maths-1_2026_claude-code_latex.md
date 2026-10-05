@@ -28,8 +28,8 @@ donne, est identifiée parce qu'elle a les mêmes coefficients $c_{k}$ qu'une s�
 **Note de lecture (structure et dépendances).** L'énoncé ne fournit ni barème ni indication de
 difficulté; les remarques qui suivent portent sur la seule architecture du sujet, telle qu'elle se lit sur
 les quatre pages.
-— Les deux exercices sont indépendants du problème et l'un de l'autre. Dans l'exercice II, l'enchaînQe7m. ent Q5 $\rightarrow$ Q6 $\rightarrow$ Q7 $\rightarrow$ Q8 est linéaire : la Q8 est une conséquence de deux lignes des Q6 et
-
+— Les deux exercices sont indépendants du problème et l'un de l'autre. Dans l'exercice II, l'enchaînement Q5 $\rightarrow$ Q6 $\rightarrow$ Q7 $\rightarrow$ Q8 est linéaire : la Q8 est une conséquence de deux lignes des Q6 et
+Q7.
 — L'énoncé le dit lui-même : les parties I et II du problème sont indépendantes, la partie III les
 utilise toutes les deux. Une partie II entièrement traitée reste donc accessible même si la partie
 I a résisté.
@@ -165,9 +165,11 @@ souhaitable.
 ### Q5
 
 **Stratégie.** La série définissant $G_{X}$ est une série entière dont les coefficients forment une loi de
-pdroonbnaeblialitcéon: vilesrgsoennctepaobsistoifluseetsudrels'ionmtemrveal $1$ l.eLfearmdoém, binoartnieosnc $\vert$ o $P$ m $(X$ pri $=$ ses $n$.$)t^{n}\vert \leqslant P(X = n)$ pour $\vert t\vert \leqslant 1$
+probabilité : ils sont positifs et de somme $1$. La domination $\vert P(X = n)t^{n}\vert \leqslant P(X = n)$ pour $\vert t\vert \leqslant 1$
+donne la convergence absolue sur l'intervalle fermé, bornes comprises.
 
-**R** un **éd** sy **a** s **c** t **t** è **i** m **o** e **n.** comLpalevtardia'ébvléen $X$ emeesnttsà:valeurs dans $\mathbb{N}$, donc la famille d'événements $\bigl((X = n)\bigr)_{n\in\mathbb{N}}$ est
+**Rédaction.** La variable $X$ est à valeurs dans $\mathbb{N}$, donc la famille d'événements $\bigl((X = n)\bigr)_{n\in\mathbb{N}}$ est
+un système complet d'événements :
 
 $\sum_{n=0}^{+\infty}P(X = n) = P(\Omega) = 1,$
 
@@ -176,9 +178,9 @@ Soit $t \in [-1,1]$. Pour tout $n \in \mathbb{N}$,
 
 $\vert P(X = n)t^{n}\vert = P(X = n)\vert t\vert^{n} \leqslant P(X = n),$
 
-cApouinnisvsqeiur $G$ gee $\vert t$ a $(\vert t$ b $\leqslant)$ soe $1$ slutemtbei $P$ enn $($ t $X$,ddé $=$ ofinn $n$ cie$)$ c $\geqslant$ pono $0$ uv.errPtgaoeru(tctoo $t$ mu $\in$ tpe $[$ a$-$ rsaé $1$ ri$,$ si $1$ eo$]$ n.abdseosléurmieesnàt tceornmveesrgpeonstietifdse, lraéeslésrieest $\sum$ co $P$ n $($ v $X$ erg $=$ en $n$ t$)$ e $t\square)^{n}$.
-
-$X$
+puisque $\vert t\vert \leqslant 1$ et $P(X = n) \geqslant 0$. Par comparaison de séries à termes positifs, la série $\sum P(X = n)t^{n}$
+converge absolument, donc converge (toute série absolument convergente de réels est convergente).
+Ainsi $G_{X}(t)$ est bien définie pour tout $t \in [-1,1]$. $\square$
 
 **Commentaire du correcteur.** Le point délicat est le fermé $[-1,1]$. Dire « c'est une série entière,
 donc sa somme est définie sur l'intervalle ouvert de convergence » ne donne rien en $t = \pm1$, et le rayon
@@ -219,15 +221,16 @@ puis la décomposition de l'événement $(X + Y = n)$ en réunion disjointe fini
 
 **Rédaction.** Posons $a_{n} = P(X = n)$ et $b_{n} = P(Y = n)$ pour $n \in \mathbb{N}$. D'après la Q5, les séries
 entières $\sum a_{n}t^{n}$ et $\sum b_{n}t^{n}$ ont un rayon de convergence supérieur ou égal à $1$, et elles convergent
-absolument pour tout $t$ tel que $\vert t\vert \leqslant 1$. $n n$
+absolument pour tout $t$ tel que $\vert t\vert \leqslant 1$.
 
-Soit $t \in ]-1,1[$. Les deux séries $\sum a_{n}t$ et $\sum b_{n}t$ étant absolument convergentes, le théorème
+Soit $t \in ]-1,1[$. Les deux séries $\sum a_{n}t^{n}$ et $\sum b_{n}t^{n}$ étant absolument convergentes, le théorème
 du produit de Cauchy de deux séries entières s'applique : la série $\sum c_{n}t^{n}$, avec
 
 $c_{n} = \sum_{k=0}^{n}a_{k} b_{n-k},$
 
-converge et $\Bigl( \Bigr)\Bigl( \Bigr)$
+converge et
 $\sum_{n=0}^{+\infty}a_{n}t^{n} \sum_{n=0}^{+\infty}b_{n}t^{n} = \sum_{n=0}^{+\infty}c_{n}t^{n}.$
+$\Bigl( \Bigr)\Bigl( \Bigr)$
 
 Identifions $c_{n}$. Soit $n \in \mathbb{N}$ fixé. Pour $0 \leqslant k \leqslant n$, les variables $X$ et $Y$ étant indépendantes,
 
@@ -281,7 +284,10 @@ $\square$
 **Remarque.** Contrôle direct, sans fonction génératrice, par la formule de convolution obtenue au
 passage en Q7 : pour $n \in \mathbb{N}$,
 
-$P(Z = n) = \sum_{k=0}^{-\lambda}^{n}e \frac{\lambda^{k}}{k!} e^{-\mu}\frac{\mu^{n-k}}{(n - k)!} = \frac{e^{-(\lambda+\mu)}}{n!} \sum_{k=0}^{n}\bigl(nk\bigr)\lambda^{k}\mu^{n-k} = e^{-(\lambda+\mu)}\frac{(\lambda + \mu)^{n}}{n!}$
+$n -_{\mu} \bigl(n\bigr) k n_{-k} -_{(\lambda+\mu)}$
+$P(Z = n) = \sum_{k=0}^{-\lambda}e \frac{\lambda^{k}}{k!} e \frac{\mu^{n-k}}{(n - k)!} = \frac{e^{-(\lambda+\mu)}}{n!} \sum_{k=0}^{n} \lambda \mu = e \frac{(\lambda + \mu)^{n}}{n!}$
+
+$k$
 
 par la formule du binôme de Newton. Les deux voies concordent.
 
@@ -292,10 +298,11 @@ qu'il faut invoquer explicitement (ou, ce qui revient au même et est plus élé
 coefficients des deux développements en série entière). Autre vigilance : les paramètres $\lambda$ et $\mu$ sont
 strictement positifs, donc $\lambda + \mu > 0$ et la loi $\mathcal{P}(\lambda + \mu)$ est bien définie.
 
-$0.25 XY \hookleftarrow\hookleftarrow\rightarrow\rightarrow \mathcal{P}\mathcal{P}((32))$
-
-$)n 0.2 Z = X + Y \hookleftarrow\rightarrow \mathcal{P}(5)$
-
+$X \hookleftarrow\rightarrow \mathcal{P}(2)$
+$0.25 Y \hookleftarrow\rightarrow \mathcal{P}(3)$
+$0.2 Z = X + Y \hookleftarrow\rightarrow \mathcal{P}(5)$
+$)$
+$n$
 $\cdot= 0.15$
 $($
 $P 0.1$
@@ -328,13 +335,14 @@ ici, et seulement ici, que l'hypothèse $x > 0$ sert), et $t \mapsto e^{it}$ est
 $\frac{x}{x^{2} + t^{2}} \sim \frac{x}{t^{2}},$
 
 et $t \mapsto 1/t^{2}$ est intégrable sur $[1,+\infty[$ et sur $]-\infty,-1]$ (intégrale de Riemann d'exposant $2 > 1$).
-Pcoanrticnoumepsaurrailseosnegdmeefnotnc $[-$ tio $1$ n$,1$ s$]$ p, o $h$ siteivstesi,nt $\vert h$ é $g_{x}$ r $\vert$ aebslteisnutrég $\mathbb{R}$ ra.ble au voisinage de $\pm\infty$; comme $h_{x}$ est
-$x$
+Par comparaison de fonctions positives, $\vert h_{x}\vert$ est intégrable au voisinage de $\pm\infty$; comme $h_{x}$ est
+continue sur le segment $[-1,1]$, $h_{x}$ est intégrable sur $\mathbb{R}$.
 L'intégrale définissant $g(x)$ est donc absolument convergente : $g$ est bien définie sur $]0,+\infty[$. $\square$
 
 **Commentaire du correcteur.** La fonction est à valeurs complexes : « bien définie » signifie ici
-l«ientidéngétnéragolrmeasbinlpeaatr»et,uiercl'lenesset.-sàL'-aednirnrôeulle $\int$ ed $\vert$ j $h$ e $a^{x}$ ml $\vert$'ah $<$ iysp $+$ (op $\infty$ tohuè;sreo $x$ n $x=$ n $>$ e $0$ p $0$,elmu'itnértpiéatgesrapdna'êdrtlereern'sdeoesutcliopgnanvséedr:géeefilnnlecieaesnpsau $t$ rre $=$ crào $0$ il)saseaftnociqseuqedue $x$ es
-
+« intégrable », c'est-à-dire $\int \vert h_{x}\vert < +\infty$; on ne peut pas parler de convergence par croissance des
+intégrales partielles. Le rôle de l'hypothèse $x > 0$ mérite d'être souligné : elle assure à la fois que
+le dénominateur ne s'annule jamais (pour $x = 0$, l'intégrande n'est pas défini en $t = 0$) et que $x$
 parcourt un ouvert, ce qui sera indispensable aux Q12 et Q13 pour dériver par rapport à $x$. Enfin
 $\vert e^{it}\vert = 1$ n'est vrai que parce que $t$ est réel : c'est l'observation qui sert dans toute la partie.
 ### Q10
@@ -354,17 +362,19 @@ $g(x) = \int_{-\infty}^{+\infty} \frac{x}{x^{2} + x^{2}u^{2}} e^{ixu} xdu = \int
 
 On en déduit la bornitude : pour tout $x > 0$,
 
-$\vert g(x)\vert \leqslant \int_{-\infty}^{+\infty} \frac{\vert e^{ixu}\vert}{1 + u^{2}} du = \int_{-\infty}^{+\infty} \frac{du}{1 + u^{2}} = \Bigl[arctanu\Bigr]_{-\infty}^{+\infty} = \frac{\pi}{2} - \Bigl( - \frac{\pi}{2}\Bigr) = \pi,$
+$\vert g(x)\vert \leqslant \int_{-\infty}^{+\infty} \frac{\vert e^{ixu}\vert}{1 + u^{2}} du = \int_{-\infty}^{+\infty} \frac{du}{1 + u^{2}} = arctanu -_{\infty} = \frac{\pi}{2} - - \frac{\pi}{2} = \pi,$
+$\Bigl[ \Bigr]^{+\infty} \Bigl( \Bigr)$
 
-epnasudtieli $x$ san: t l'inégalité triangulaire pour les intégrales et $\vert e^{ixu}\vert = 1$ ( $xu$ réel). La borne $\pi$ ne dépend
-
+en utilisant l'inégalité triangulaire pour les intégrales et $\vert e^{ixu}\vert = 1$ ( $xu$ réel). La borne $\pi$ ne dépend
+pas de $x$ :
 $\forall x > 0, g(x) = \int_{-\infty}^{+\infty} \frac{e^{ixu}}{1 + u^{2}}du$ et $\vert g(x)\vert \leqslant \pi.$
 
 $\square$
 
 **Commentaire du correcteur.** « $g$ est bornée sur $]0,+\infty[$ » exige une majoration uniforme :
-uplenueipsaqmruaa'mejlolèretaretexiop $x$ nlonds'euesettnypp $0$ l $e^{+}$ us. $\vert g$ Cq $($ u $x$'ee$)$ s $\vert$ td $\leqslant$ taonu $\pi$ st$/$ l $x$ l''eixn(qptéuorenêetln'dotneielloaleb,ftoideremndmeraooibdttueelnneu $1$ se'.y:Dapeprureèxnsadlneéttcamhilaasnl)dgeenmeréeddnétamcdtoeionvntarerqiuarbieelnele,,
-
+une majoration du type $\vert g(x)\vert \leqslant \pi/x$ (que l'on obtiendrait en s'y prenant mal) ne démontre rien,
+puisqu'elle explose en $0^{+}$. C'est tout l'intérêt de la forme obtenue : après le changement de variable,
+le paramètre $x$ n'est plus que dans l'exponentielle, de module $1$. Deux détails de rédaction que le
 programme demande : citer la bijection $\mathcal{C}^{1}$ strictement monotone (c'est l'énoncé exact du théorème
 de changement de variable pour des intégrales impropres), et ne pas oublier le facteur $dt = xdu$.
 ### Q11
@@ -396,8 +406,9 @@ $x\rightarrow0$
 $\square$
 
 **Commentaire du correcteur.** Deux exigences. D'abord, la domination doit être faite par une
-fidnoendccisotpinoevnnesrdagebeln $u$ ec.seEedunolsemu, iiitnneéd,eélpedeupnadpsarsonagtgereadmpuamrpeaurpnaoemrtsèeutristeue:raidrcbeisict'rseausiitrteeimsndm'eeéstdfoipanatcstciaournnse $\vert$, $e^{i}$ c $e^{x}$ o $t^{p}q^{u}$ cu $\vert$'ee $=$ sttt $1$ el,raimecaa:irslaecl'ttééhcrériisoraretèimeosnet
-
+fonction de $u$ seule, indépendante du paramètre : ici c'est immédiat car $\vert e^{ixpu}\vert = 1$, mais l'écrire est
+indispensable. Ensuite, le passage par une suite arbitraire n'est pas une coquetterie : le théorème
+de convergence dominée du programme porte sur des suites de fonctions, et c'est la caractérisation
 séquentielle qui transfère le résultat à une limite de la variable réelle $x$.
 On notera enfin que sur la forme initiale de $g$ la limite serait illisible (l'intégrande tend simplement
 vers $0$ pour $t /= 0$ alors que l'intégrale tend vers $\pi$ : la masse se concentre en $t = 0$, aucune domination
@@ -433,15 +444,17 @@ intégrable (elle est équivalente à $6b/t^{4}$ en $\pm\infty$), et elle ne dé
 D'après le théorème de régularité $\mathcal{C}^{k}$ des intégrales à paramètre (appliqué avec $k = 2$, la domination étant vérifiée sur tout segment de $]0,+\infty[$, ce qui suffit puisque être de classe $\mathcal{C}^{2}$ est une
 propriété locale), $g$ est de classe $\mathcal{C}^{2}$ sur $]0,+\infty[$ et
 
-$\forall x > 0, g^{\prime\prime}(x) = \int_{-\infty}^{+\infty} \frac{\partial^{2}h}{\partial x^{2}}(x,t)dt = \int_{-\infty}^{+\infty} \frac{\partial^{2}}{\partial x^{2}}\bigl(\frac{x}{x^{2} + t^{2}}\bigr)e^{it} dt.$
+$\forall x > 0, g (x) = \int_{-\infty}^{+\infty} \frac{\partial^{2}h}{\partial x^{2}}(x,t)dt = \int_{-\infty}^{+\infty} \frac{\partial^{2}}{\partial x^{2}} \frac{x}{x^{2} + t^{2}} e dt.$
+$\prime_{\prime} \bigl( \bigr) i_{t}$
 
 $\square$
 
 **Commentaire du correcteur.** La domination est locale et ne peut pas être globale : la majoration
-os $\mathcal{C}$ e $b_{2}$ rtaeeisnttudleoa,n $6$ mc $x$ êf$/$ am $($ u $x$ e $x^{2}$, $+$;lale $t^{2}$ rp$)é^{2}$ rgo,ugvlraaaurmittém $6/$ ée $x$ tp $a^{3}$ nreétnvlo $t$ oic $=$ tael $0$ xe.pelticeixtepmloesnetqluaavnédri $x$ fic $\rightarrow$ ati $0o^{+}$ n.sÉucrrtioreut«soengmdoenmti,neetsluarco$]0$ n$,$ c $+$ lu $\infty$ sio $[$ n»
-
-parSreacpopnodrtpàiè $x$ gee,sptl $\int$ us $iu$ co $eû_{ix}t_{u}$ e$/$ u $($ x $1 +$: c $uh_{2}$ o$)$ i $d$ si $u$ r,ldaomntaul'vinatiésegrfaonrdmeeedsted $g$ e. mSuordu $\int$ le $e^{i}\vert^{x}u^{u}\vert//\left(11++ uu_{2}^{2}\right)d\sim u$, $1$ l$/$ a $\vert u$ d $\vert$ é:rinvoéne
-
+obtenue, $6x/(x^{2}+t^{2})^{2}$, vaut $6/x^{3}$ en $t = 0$ et explose quand $x \rightarrow 0^{+}$. Écrire « on domine sur $]0,+\infty[$ »
+serait donc faux; le programme prévoit explicitement la vérification sur tout segment, et la conclusion
+$\mathcal{C}^{2}$ est la même, la régularité étant locale.
+Second piège, plus coûteux : choisir la mauvaise forme de $g$. Sur $\int e^{ixu}/\left(1 + u^{2}\right)du$, la dérivée
+par rapport à $x$ est $\int iue^{ixu}/(1 + u^{2})du$, dont l'intégrande est de module $\vert u\vert/ 1 + u^{2} \sim 1/\vert u\vert$ : non
 intégrable. La forme de la Q10 sert à borner et à passer à la limite (Q10, Q11), la forme initiale sert
 à dériver (Q12, Q13) — il faut savoir alterner.
 ### Q13
@@ -452,25 +465,31 @@ par parties (sur un segment, puis passage à la limite) font tomber les dérivé
 $(e^{it})^{\prime\prime} = -e^{it}$. Le double changement de signe redonne $g$.
 
 **Rédaction.** Calcul de la somme des deux dérivées secondes. Soit $(x,t) \in ]0,+\infty[ \times \mathbb{R}$; posons
-$D = x^{2} + t^{2} > 0$. $\Bigl( \Bigr)$
+$D = x^{2} + t^{2} > 0$.
 $\frac{\partial}{\partial x} \frac{x}{D} = \frac{D - x \cdot 2x}{D^{2}} = \frac{t^{2} - x^{2}}{D^{2}},$
+$\Bigl( \Bigr)$
 
-puis $\Bigl( \Bigr)$
+puis
 $\frac{\partial^{2}}{\partial x^{2}} \frac{x}{D} = \frac{-2xD^{2} - (t^{2} - x^{2}) \cdot 2D \cdot 2x}{D^{4}} = \frac{-2xD - 4x(t^{2} - x^{2})}{D^{3}},$
+$\Bigl( \Bigr)$
 
-soit $\bigl( \bigr)$
+soit
 $\frac{\partial^{2}}{\partial x^{2}} \frac{x}{x^{2} + t^{2}} = \frac{-2x^{3} - 2xt^{2} - 4xt^{2} + 4x^{3}}{(x^{2} + t^{2})^{3}} = \frac{2x^{3} - 6xt^{2}}{(x^{2} + t^{2})^{3}}.$
+$\bigl( \bigr)$
 
 De même,
 
-$\frac{\partial}{\partial t} \Bigl(\frac{x}{D}\Bigr) = \frac{-2xt}{D^{2}}, \frac{\partial^{2}}{\partial t^{2}} \Bigl(\frac{x}{D}\Bigr) = \frac{-2xD^{2} + 2xt \cdot 2D \cdot 2t}{D^{4}} = \frac{-2xD + 8xt^{2}}{D^{3}} = \frac{-2x^{3} - 2xt^{2} + 8xt^{2}}{(x^{2} + t^{2})^{3}},$
+$\frac{\partial}{\partial t} \frac{x}{D} = \frac{-2xt}{D^{2}}, \frac{\partial^{2}}{\partial t^{2}} \frac{x}{D} = \frac{-2xD^{2} + 2xt \cdot 2D \cdot 2t}{D^{4}} = \frac{-2xD + 8xt^{2}}{D^{3}} = \frac{-2x^{3} - 2xt^{2} + 8xt^{2}}{(x^{2} + t^{2})^{3}},$
+$\Bigl( \Bigr) \Bigl( \Bigr)$
 
-soit $\bigl( \bigr)$
+soit
 $\frac{\partial^{2}}{\partial t^{2}} \frac{x}{x^{2} + t^{2}} = \frac{6xt^{2} - 2x^{3}}{(x^{2} + t^{2})^{3}}.$
+$\bigl( \bigr)$
 
 En additionnant :
 
-$\forall(x,t) \in ]0,+\infty[ \times \mathbb{R}, \frac{\partial^{2}}{\partial x^{2}} \bigl(\frac{x}{x^{2} + t^{2}}\bigr) + \frac{\partial^{2}}{\partial t^{2}} \bigl(\frac{x}{x^{2} + t^{2}}\bigr) = 0.$
+$\forall(x,t) \in ]0,+\infty[ \times \mathbb{R}, \frac{\partial^{2}}{\partial x^{2}} \frac{x}{x^{2} + t^{2}} + \frac{\partial^{2}}{\partial t^{2}} \frac{x}{x^{2} + t^{2}} = 0.$
+$\bigl( \bigr) \bigl( \bigr)$
 
 Conséquence : $g^{\prime\prime} - g = 0$. Fixons $x > 0$ et posons $\psi(t) = \varphi(x,t) = \frac{x}{x^{2} + t^{2}}$, fonction de classe
 
@@ -479,16 +498,18 @@ $\mathcal{C}^{\infty}$ sur $\mathbb{R}$. D'après la Q12 puis l'identité ci-des
 $g^{\prime\prime}(x) = \int_{-\infty}^{+\infty} \frac{\partial^{2}\varphi}{\partial x^{2}}(x,t)e^{it}dt = -\int_{-\infty}^{+\infty} \psi^{\prime\prime}(t)e^{it} dt.$
 
 Les trois fonctions $\psi$, $\psi^{\prime}$ et $\psi^{\prime\prime}$ sont continues et intégrables sur $\mathbb{R}$ : d'après les expressions ci-dessus,
-t $\psi$ r $($ o $t$ i$)$ s $\sim$ int $x$ ég$/$ r $ta^{2}$ l,e $\psi s^{\prime}$ q $($ u $t)$ i s $\sim$ uiv$-$ e $2$ n $x$ t$/$ c $to^{3}$ nevter $\psi$ g $e^{\prime\prime}$ n $(t$ t$)$ d $\sim$ on $6$ c $x$ a$/$ b $ts^{4}$ olquumanendt. $\vert t\vert \rightarrow +\infty$ (comparaison de Riemann). Les
-
+$\psi(t) \sim x/t^{2}$, $\psi^{\prime}(t) \sim -2x/t^{3}$ et $\psi^{\prime\prime}(t) \sim 6x/t^{4}$ quand $\vert t\vert \rightarrow +\infty$ (comparaison de Riemann). Les
+trois intégrales qui suivent convergent donc absolument.
 Soit $A > 0$. Deux intégrations par parties sur le segment $[-A,A]$, licites car tous les facteurs
 sont de classe $\mathcal{C}^{1}$ :
 
-$\int_{-A}^{A} \psi^{\prime\prime}(t)e^{it}dt = \Bigl[\psi^{\prime}(t)e^{it}\Bigr]_{-A}^{A} - i\int_{-A}^{A} \psi^{\prime}(t)e^{it}dt, \int_{-A}^{A} \psi^{\prime}(t)e^{it}dt = \Bigl[\psi(t)e^{it}\Bigr]_{-A}^{A} - i\int_{-A}^{A} \psi(t)e^{it}dt.$
+$\int_{-A}^{A} \psi (t)e dt = \psi (t)e -_{A} - i\int_{-A}^{A} \psi (t)e dt, \int_{-A}^{A} \psi (t)e dt = \psi(t)e -_{A} - i\int_{-A}^{A} \psi(t)e dt.$
+$\prime_{\prime} i_{t} \Bigl[ \prime i_{t}\Bigr]^{A} \prime i_{t} \prime i_{t} \Bigl[ i_{t}\Bigr]^{A} i_{t}$
 
 En combinant, et puisque $-i \times (-i) = i^{2} = -1$ :
 
-$\int_{-A}^{A} \psi^{\prime\prime}(t)e^{it}dt = \Bigl[\psi^{\prime}(t)e^{it}\Bigr]_{-A}^{A} - i\Bigl[\psi(t)e^{it}\Bigr]_{-A}^{A} - \int_{-A}^{A} \psi(t)e^{it}dt.$
+$\int_{-A}^{A} \psi (t)e dt = \psi (t)e -_{A} - i \psi(t)e -_{A} - \int_{-A}^{A} \psi(t)e dt.$
+$\prime_{\prime} i_{t} \Bigl[ \prime i_{t}\Bigr]^{A} \Bigl[ i_{t}\Bigr]^{A} i_{t}$
 
 Or $\vert e^{\pm iA}\vert = 1$, $\psi(\pm A) = \frac{x}{x^{2} + A^{2}} -_{A}-_{\rightarrow}--_{+}-_{\infty}\rightarrow 0$ et $\psi^{\prime}(\pm A) = \frac{\mp2xA}{(x^{2} + A^{2})^{2}} -_{A}-_{\rightarrow}--_{+}-_{\infty}\rightarrow 0$ : les deux crochets
 
@@ -529,10 +550,10 @@ Détermination de $A$ par la bornitude (Q10). Supposons $A /= 0$. Pour $x > 0$, 
 donne
 $\vert g(x)\vert \geqslant \vert A\vert e^{x} - \vert B\vert e^{-x} \geqslant \vert A\vert e^{x} - \vert B\vert -_{x}-_{\rightarrow}-_{+}-_{\infty}\rightarrow +\infty,$
 
-ce qui contredit $\vert g\vert \leqslant \pi$ sur $]0,+\infty[$ (Q10)$._{+}$ Donc $A = 0_{-}$ e $t_{x}g(x) = B e^{-x}$. $+$
+ce qui contredit $\vert g\vert \leqslant \pi$ sur $]0,+\infty[$ (Q10). Donc $A = 0$ et $g(x) = B e^{-x}$.
 
-cettDe élitmerimteinvaatuiton $\pi$ dde'a $B$ prèpsarlalaQ1li1m:it $B$ e $=$ en $\pi0$. (Q11). $Be \rightarrow B$ quand $x \rightarrow 0$ par continuité, et
-
+Détermination de $B$ par la limite en $0^{+}$ (Q11). $Be^{-x} \rightarrow B$ quand $x \rightarrow 0^{+}$ par continuité, et
+cette limite vaut $\pi$ d'après la Q11 : $B = \pi$.
 Conclusion :
 $\forall x > 0, g(x) = \int_{-\infty}^{+\infty} \frac{x}{x^{2} + t^{2}} e^{it} dt = \pi e^{-x}.$
 
@@ -590,7 +611,8 @@ Donc $F(x)$ est bien définie pour tout $x \in \mathbb{R}$.
 $1$**-périodicité.** Soit $x \in \mathbb{R}$. Les deux séries étant convergentes, on peut y opérer un décalage
 d'indice :
 
-$\sum_{n=0}^{+\infty}f\bigl((x + 1) + n\bigr) = \sum_{m=1}^{+\infty}f(x + m) = \Bigl(\sum_{m=0}^{+\infty}f(x + m)\Bigr) - f(x) (m = n + 1),$
+$\sum_{n=0}^{+\infty}f\bigl((x + 1) + n\bigr) = \sum_{m=1}^{+\infty}f(x + m) = \sum_{m=0}^{+\infty}f(x + m) - f(x) (m = n + 1),$
+$\Bigl( \Bigr)$
 
 $\sum_{n=1}^{+\infty}f\bigl((x + 1) - n\bigr) = \sum_{m=0}^{+\infty}f(x - m) = f(x) + \sum_{m=1}^{+\infty}f(x - m) (m = n - 1).$
 
@@ -615,35 +637,41 @@ $f(x - n)$; ces fonctions sont continues sur $[0,1]$ (quotients de fonctions con
 $\geqslant 1$).
 — Pour $x \in [0,1]$ et $n \geqslant 1$ : $x + n \geqslant n > 0$ donc $(x + n)^{2} \geqslant n^{2}$ et
 
-$0 \leqslant u_{n}(x) = \frac{1}{1 + (x + n)^{2}} \leqslant \frac{1}{1 + n^{2}},$ d'où $s_{[0}u_{,1}p_{]}\vert u_{n}\vert \leqslant \frac{1}{1 + n^{2}}.$
+$0 \leqslant u_{n}(x) = \frac{1}{1 + (x + n)^{2}} \leqslant \frac{1}{1 + n^{2}},$ d'où $sup\vert u_{n}\vert \leqslant \frac{1}{1 + n^{2}}.$
+
+$[0,1]$
 
 — Pour $x \in [0,1]$ et $n \geqslant 1$ : $x - n \in [-n,1 - n]$, donc $\vert x - n\vert \geqslant n - 1$ et $(x - n)^{2} \geqslant (n - 1)^{2}$, d'où
 
-$0 \leqslant v_{n}(x) \leqslant \frac{1}{1 + (n - 1)^{2}},$ d'où $s_{[0}u_{,1}p_{]}\vert v_{n}\vert \leqslant \frac{1}{1 + (n - 1)^{2}}.$
+$0 \leqslant v_{n}(x) \leqslant \frac{1}{1 + (n - 1)^{2}},$ d'où $sup\vert v_{n}\vert \leqslant \frac{1}{1 + (n - 1)^{2}}.$
+
+$[0,1]$
 
 Les séries numériques $\sum1/(1 + n )$ e $\sum_{n}$ t $1/(1 + (n - 1)^{2})$ convergent (équivalentes à $\sum1/n^{2}$). Les
 deux séries de fonctions $\sum u_{n}$ et $\sum^{2}v$ convergent donc normalement sur $[0,1]$, donc uniformément.
 
 Leurs termes étant continus sur $[0,1]$, leurs sommes le sont; $F$, somme de ces deux sommes (le terme
 $u_{0} = f$ étant lui-même continu), est continue sur $[0,1]$.
-(Q1C5)o,n $F$ ti $($ n $x$ u$)$ it $=$ é s $F$ u $($ r $x\mathbb{R}-$. $k$ S$)$ o.iLt a $k$ f $\in$ on $\mathbb{Z}$ ct.ioPnou $x$ r $\mapsto x \in F([kx,-k k+)1$ e$]$ s,tocnonati $x$ nu$-$ e $k$ su $\in$ r $\left[k0,,1k]+$ et $1$,$]$ pcaorm $1$ m-peécroiomdpicoistééeitdéerélae
-
-struarncshlaatqiuone s $x$ eg $\mapsto$ me $x$ n$-$ t $[kk$,$,k$ co $+$ nt $1$ in$]$.ue de $[k,k + 1]$ dans $[0,1]$, et de $F_{\vert[0,1]}$, continue. Donc $F$ est continue
-
+Continuité sur $\mathbb{R}$. Soit $k \in \mathbb{Z}$. Pour $x \in [k,k + 1]$, on a $x - k \in \left[0,1]$ et, par $1$-périodicité itérée
+(Q15), $F(x) = F(x-k)$. La fonction $x \mapsto F(x-k)$ est continue sur $k,k+1]$ comme composée de la
+translation $x \mapsto x - k$, continue de $[k,k + 1]$ dans $[0,1]$, et de $F_{\vert[0,1]}$, continue. Donc $F$ est continue
+sur chaque segment $[k,k + 1]$.
 Soit alors $x_{0} \in \mathbb{R}$. Si $x_{0} \in/ \mathbb{Z}$, $x_{0}$ est intérieur à un segment $[k,k + 1]$ et $F$ y est continue, donc $F$
 est continue en $x_{0}$. Si $x_{0} = k \in \mathbb{Z}$, la continuité de $F$ sur $[k - 1,k]$ donne la continuité à gauche en
 $k$, celle sur $[k,k + 1]$ la continuité à droite; les deux limites valent $F(k)$, donc $F$ est continue en $k$.
 Ainsi $F$ est continue sur $\mathbb{R}$. $\square$
 
 **Commentaire du correcteur.** La restriction à $[0,1]$ n'est pas un caprice de l'énoncé : sur $\mathbb{R}$ tout
-ereétnetlli'leaerr.,gu $su$ m $pe^{x}n^{\in}t^{\mathbb{R}}$ d $\vert u$ i $r^{n}$ e $($ c $x$ t$)$ é $\vert$ c $=$ ho $uu^{n}$ e $($.$-$ C $n$'e$)$ s $=$ t la $1$ ppéoruiordtiocuitté $n$ q,udiornacpalatriseérli'einnfoermcoantvieorngedupassegnmoermntavleemrselnatdsruorit $\mathbb{R}$ e
-
-$n$ m)a;jPolerièadgtéeiocandleafgaceuasldcs'ueulnpdorauanrnsg $x$ laes $=$ mt sa $1$ a.jnoEsranctofiionnns,éldqeeuer $v$ e $n^{n}$ ccoe:llsesuumrreln $[$ a $0$ t$,$ c $1$ oe$]$ nn,v $\vert$ ue $x$ rng$-$ epn $n$ oci $\vert$ en,etsmteanmitsiienérocrrdiéerempa $1$ ar$/$ n $($ d $n1$ e $+-$ le $n1s^{2}$ (d$)$ eestuenxraoidnteumpnaier-
-
-continuités : c'est le seul endroit où l'on pourrait perdre la continuité, et c'est justement là que la
+entier, $sup_{x\in\mathbb{R}} \vert u_{n}(x)\vert = u_{n}(-n) = 1$ pour tout $n$, donc la série ne converge pas normalement sur $\mathbb{R}$
+et l'argument direct échoue. C'est la périodicité qui rapatrie l'information du segment vers la droite
+réelle.
+Piège de calcul dans la majoration de $v_{n}$ : sur $[0,1]$, $\vert x - n\vert$ est minoré par $n - 1$ (et non par
+$n$); le décalage d'un rang est sans conséquence sur la convergence, mais écrire $1/(1 + n^{2})$ serait une
+majoration fausse pour $x = 1$. Enfin, le recollement en un point entier demande les deux demicontinuités : c'est le seul endroit où l'on pourrait perdre la continuité, et c'est justement là que la
 périodicité assure $F(1^{-}) = F(1) = F(0)$.
 
-$F$ (sotrmanmselaptéaerstie $f$ l $($ le $\cdot$,$-\vert nn\vert)\leqslant 6$)
+$F$ (somme partielle, $\vert n\vert \leqslant 6$)
+translatées $f(\cdot - n)$
 
 $\pi$
 
@@ -668,10 +696,11 @@ Le facteur $e^{2i\pi kn} = 1$ est le point où la $1$-périodicité opère.
 **Rédaction.** Soit $k \in \mathbb{Z}$. La fonction $F$ est continue sur $\mathbb{R}$ (Q16) et $1$-périodique (Q15) : la définition
 de $c_{k}(F)$ a bien un sens, et
 
-$c_{k}(F) = \int_{0}^{1} F(t)e^{-2i\pi kt} dt = \int_{0}^{1} \Bigl(\sum_{n=0}^{+\infty}f(t + n)e^{-2i\pi kt} + \sum_{n=1}^{+\infty}f(t - n)e^{-2i\pi kt}\Bigr)dt.$
+$c_{k}(F) = \int_{0}^{1} F(t)e^{-2i\pi kt} dt = \int_{0}^{1} \sum_{n=0}^{+\infty}f(t + n)e^{-2i\pi kt} + \sum_{n=1}^{+\infty}f(t - n)e^{-2i\pi kt} dt.$
+$\Bigl( \Bigr)$
 
-Cqmuoéimmsmeonnett, $\vert e$ c $s^{-}$ o $u^{2}$ n $r^{i}t^{\pi}$ i $l^{k}$ n $e^{t}$ u $\vert$ se $=$ esg $1$ ms,uelrnest $[0$ m $[,01$ a$,]$ j $1$ o:$]$ r.alLetsieodnteshuédxoerèlsaémrQiee1sd6'divneatléfeognnrtactetiinoocnnosrteecropmnovueerràlgeetsnefrtomnnecotrdimo'nuasnlee $t$ m $\mapsto$ seénr $f$ tie, $(t$ dd $\pm$ oen $n$ fco$)e$ n $u^{-}$ c $n^{2}$ t $i^{i}$ i $f^{\pi}$ o $o^{k}$ n $r^{t}$ s-,
-
+Comme $\vert e^{-2i\pi kt}\vert = 1$, les majorations de la Q16 valent encore pour les fonctions $t \mapsto f(t\pm n)e^{-2i\pi kt}$,
+qui sont continues sur $[0,1]$ : les deux séries de fonctions convergent normalement, donc uniformément, sur le segment $[0,1]$. Le théorème d'intégration terme à terme d'une série de fonctions
 uniformément convergente sur un segment s'applique (on peut aussi invoquer le théorème d'intégration terme à terme sur $I = [0,1]$, puisque $\sum_{n} \int_{0}^{1} \vert f(t \pm n)\vert dt \leqslant \sum_{n} \frac{1}{1+(n-1)^{2}} < +\infty$) :
 
 $c_{k}(F) = \sum_{n=0 0}^{+\infty}\int^{1} f(t + n)e^{-2i\pi kt}dt + \sum_{n=1 0}^{+\infty}\int^{1} f(t - n)e^{-2i\pi kt}dt.$
@@ -718,11 +747,15 @@ Cas $m /= 0$. La fonction $t \mapsto \frac{e^{-2i\pi mt}}{-2i\pi m}$ est une pri
 
 exponentielle complexe; la division par $-2i\pi m$ est licite car $m /= 0$), donc
 
-$\int_{0}^{1} e^{-2i\pi mt}dt = \bigl[\frac{e^{-2i\pi mt}}{-2i\pi m}\bigr]_{0}^{1} = \frac{e^{-2i\pi m} - 1}{-2i\pi m} = 0,$
+$-_{2i\pi mt} \bigl[ \bigr]^{1}$
+$\int_{0}^{1} e dt = \frac{e^{-2i\pi mt}}{-2i\pi m} = \frac{e^{-2i\pi m} - 1}{-2i\pi m} = 0,$
 
+$0$
 puisque $e^{-2i\pi m} = 1$ pour $m \in \mathbb{Z}$. Conclusion :
 
-$\int_{0}^{1} e_{-2i\pi(n+k)t} dt = \Bigl\{1$ si $n + k = 0,$
+$\Bigl\{$
+$\int_{0}^{1} e dt =$
+$-_{2i\pi(n+k)t} 1$ si $n + k = 0,$
 
 $0$ si $n + k /= 0.$
 
@@ -741,7 +774,8 @@ fréquence.
 
 **Rédaction.** Calcul de $c_{0}(F)$. D'après la Q17 avec $k = 0$ :
 
-$c_{0}(F) = \int_{-\infty}^{+\infty} \frac{dt}{1 + t^{2}} = \Bigl[arctant\Bigr]_{-\infty}^{+\infty} = \pi.$
+$c_{0}(F) = \int_{-\infty}^{+\infty} \frac{dt}{1 + t^{2}} = arctant -_{\infty} = \pi.$
+$\Bigl[ \Bigr]^{+\infty}$
 
 Calcul de $c_{k}(F)$ pour $k > 0$. Soit $k \in \mathbb{N}^{\ast}$. D'après la Q17,
 
@@ -827,8 +861,9 @@ uniforme, et tous les termes sont continus. On peut donc intégrer terme à term
 $c_{k}(G) = \int_{0}^{1} G(t)e^{-2i\pi kt}dt = \sum_{n=0}^{+\infty}c_{n}(F)\int_{0}^{1} e^{2i\pi nt}e^{-2i\pi kt}dt + \sum_{n=1}^{+\infty}c_{-n}(F)\int_{0}^{1} e^{-2i\pi nt}e^{-2i\pi kt}dt.$
 
 Les deux intégrales relèvent de la Q18 :
-$\int_{0}^{1} e_{2i\pi nt}e_{-2i\pi kt}dt = \int_{0}^{1} e_{-2i\pi((-n)+k)t}dt = \Bigl\{1$ si $n = k, \int_{0}^{1} e_{-2i\pi(n+k)t}dt = \Bigl\{1$ si $n = -k,$
-
+$\Bigl\{ \Bigl\{$
+$\int_{0}^{1} e e dt = \int_{0}^{1} e dt = \int_{0}^{1} e dt =$
+$2_{i\pi nt} -_{2i\pi kt} -_{2i\pi((-n)+k)t} 1$ si $n = k, -_{2i\pi(n+k)t} 1$ si $n = -k,$
 $0$ sinon, $0$ sinon.
 
 Discutons.
@@ -859,11 +894,12 @@ $+\infty$
 $F(x) = G(x) = \sum_{n=0}^{+\infty}\pi e^{-2\pi n}e^{2i\pi nx} + \sum_{n=1}^{+\infty}\pi e^{-2\pi n}e^{-2i\pi nx} = \pi + \pi \sum_{n=1}^{-2\pi n}e \bigl(e^{2i\pi nx} + e^{-2i\pi nx}\bigr),$
 
 le terme $n = 0$ de la première série valant $\pi$ ; le regroupement des deux séries est licite car elles
-convergent toute $s_{-2}d_{\pi}$ eux (Q20). $2_{i\pi x} -_{2\pi n}\bigl( 2_{i\pi nx} -_{2i\pi nx}\bigr)$
-$n$ Po $s_{n}$ ons $q = e_{n} \in]0,1[$ et $z = q e$ , de mod $u_{n}$ le $\vert z\vert = q < 1$. Alors $e e + e =$
-$z + z = 2Re(z )$, et la série géométrique $\sum_{n\geqslant1} z$ converge, de somme $\frac{z}{1 - z}$. Donc
+convergent toutes deux (Q20).
+Posons $q = e^{-2\pi} \in]0,1[$ et $z = q e^{2i\pi x}$, de module $\vert z\vert = q < 1$. Alors $e^{-2\pi n}\bigl(e^{2i\pi nx} + e^{-2i\pi nx}\bigr) =$
+$z^{n} + z^{n} = 2Re(z^{n})$, et la série géométrique $\sum_{n\geqslant1} z^{n}$ converge, de somme $\frac{z}{1 - z}$. Donc
 
-$F(x) = \pi \bigl(1 + 2Re\bigl(\frac{z}{1 - z}\bigr)\bigr) = \pi Re\bigl(1 + \frac{2z}{1 - z}\bigr) = \pi Re\bigl(\frac{1 + z}{1 - z}\bigr).$
+$\bigl( \bigl( \bigr)\bigr) \bigl( \bigr) \bigl( \bigr)$
+$F(x) = \pi 1 + 2Re \frac{z}{1 - z} = \pi Re 1 + \frac{2z}{1 - z} = \pi Re \frac{1 + z}{1 - z} .$
 
 Calculons cette partie réelle en multipliant par la quantité conjuguée ( $1 - z /= 0$ car $\vert z\vert < 1$) :
 
@@ -871,7 +907,8 @@ $\frac{1 + z}{1 - z} = \frac{(1 + z)(1 - z)}{\vert1 - z\vert^{2}} = \frac{1 - \v
 
 et $z - z = 2iIm(z)$ est imaginaire pur, donc
 
-$Re\bigl(\frac{1 + z}{1 - z}\bigr) = \frac{1 - q^{2}}{\vert1 - z\vert^{2}}, \vert1 - z\vert^{2} = 1 - 2Re(z) + \vert z\vert^{2} = 1 - 2q cos(2\pi x) + q^{2}.$
+$Re \frac{1 + z}{1 - z} = \frac{1 - q^{2}}{\vert1 - z\vert^{2}}, \vert1 - z\vert = 1 - 2Re(z) + \vert z\vert = 1 - 2q cos(2\pi x) + q .$
+$\bigl( \bigr) 2 2 2$
 
 D'où, en revenant à $q = e^{-2\pi}$ :
 
@@ -890,13 +927,16 @@ est bien définie, strictement positive, et $1$-périodique — conforme aux Q15
 
 $F(0) = \pi ch(\pi)/sh(\pi)$. On retrouve la formule classique $1 + 2\sum_{n=1}^{+\infty} \frac{1}{1 + n^{2}} = \frac{\pi ch\pi}{sh\pi}$.
 
-— A $\pi$ pr $\bigl($ mè $1$ sp, $+$ liatv $2$ ue $q$ dce $c$. $o$ u $s$ Cn $(2$ om $\pi$ ma $x$ mx$)$ ie $+$ m $q$ u $O$ m $=(q$ e $e^{2}n^{-})\bigr)^{2}x^{\pi}$: $\in$ e $F$ s $\mathbb{Z}$ tepsetettpuitrne(smdqeuinel'iomcroudnmrsetaednnet $x$ e $2$, $\in\cdot$ é $1$ g $0_{\frac{1}{2}}a^{-}$ l $+e^{3}$, $\mathbb{Z}$ àp. $\pi$ uis $=$ qu $ce_{0}(eF^{2\pi}) >$ à q $e^{6}$ ue $>$ lqu $4$ e $0$ s $0$)m, $F$ ill $($ iè $x$ m$)$ e $=$ s
+— Amplitude. Comme $q = e^{-2\pi}$ est petit (de l'ordre de $2 \cdot 10^{-3}$, puisque $e^{2\pi} > e^{6} > 400$), $F(x) =$
+$\pi\bigl(1 + 2q cos(2\pi x) + O(q^{2})\bigr)$ : $F$ est presque constante, égale à $\pi = c_{0}(F)$ à quelques millièmes
+près, avec un maximum en $x \in \mathbb{Z}$ et un minimum en $x \in \frac{1}{2} + \mathbb{Z}$.
 
 **Commentaire du correcteur.** Le regroupement en cosinus n'est pas cosmétique : il prépare la
 sommation géométrique et garantit que le résultat sera réel, ce qu'il doit être puisque $F$ est une
 somme de termes réels positifs. Deux pièges : ne pas oublier que le terme $n = 0$ de la première
-shgééyropimeerévbtaoruilqitqu $\pi$ ueees(tcn'enes'staoinpctai sqaucdq'euunsisyemcéacérrtirt $q$ iuq $=$ ruee $ec^{-}$ o $d^{2}$ m $a^{\pi}$ nps $<$ acla $1$ te,sm:eclaaoinfsodlre'ma;regetuavmveéecrni $e$ fi $t_{-}$ e $d_{2}r_{\pi}$ o $\vert$ ie $z$ tt $\vert$ ê $e<t_{-}$ r $e_{4}1_{\pi}$ éacevrsiattn)tt.ouEdtneafisunos,mslimeascefcroenlpacttasibéorlneies,
-
+série vaut $\pi$ et n'a pas de symétrique dans la seconde; et vérifier $\vert z\vert < 1$ avant de sommer la série
+géométrique (c'est ici acquis car $q = e^{-2\pi} < 1$, mais l'argument doit être écrit). Enfin, les fonctions
+hyperboliques ne sont qu'une écriture compacte : la forme avec $e^{-2\pi}$ et $e^{-4\pi}$ est tout aussi acceptable,
 la seule formule exigible sur $ch$ et $sh$ étant $ch^{2} - sh^{2} = 1$.
 
 $F(x)/\pi$

@@ -9,15 +9,15 @@ de mathématiques de la filière TSI (millésime 2021) : c'est une copie IA, pas
 blocs « Commentaire du correcteur » ne citent aucune statistique ni aucune remarque de jury : ils
 signalent les pièges intrinsèques de chaque question et les hypothèses que l'énoncé oblige à vérifier.
 
-**T** fa **h** ct **è** o **m** rie **e** lle **et**$!n$ **fil**— **di** l **r** e **ec** n **t** o **e** m **u** b **r.** reLdeespuejertmfuatiattcioonnsvedrgee $\left[$ r $1\bigl($ q$,_{j}$ u $n\bigr)$ a $\right]$ trseancshepm $o_{\top}$ iinnts fivexres. uLnampêamrteienoAmcborne,stlrauistouless-
-
-matrices de Pascal $U$ (triangulaire supérieure des $i$ ), $L = U$ et $S = LU$, et démontre qu'elles
+**Thème et fil directeur.** Le sujet fait converger quatre chemins vers un même nombre, la sousfactorielle $!n$ — le nombre de permutations de $\left[1,n\right]$ sans point fixe. La partie A construit les
+matrices de Pascal $U$ (triangulaire supérieure des $\bigl(_{i}^{j}\bigr)$), $L = U^{\top}$ et $S = LU$, et démontre qu'elles
 sont toutes semblables à leur inverse, la conjugaison se faisant par la matrice des signes alternés
 $D = diag((-1)^{i})$. La partie B étudie la suite $a_{0} = 1$, $a = 0$, $a_{n+1} = n(a_{n} + a_{n-1})$ : on montre
 $a_{n} = n!S_{n}$ où $S_{n} = \sum_{k=0}^{n} \frac{(-1)^{k}}{k!}$, puis, via la série entière $\sum^{1} \frac{an}{n!}x^{n}$ de somme $s(x) = \frac{e^{-x}}{1-x}$, la relation
 
-lD $p$ e$!$ s $=$ cmal $\sum_{k=0}^{p}$ cautrleiceesn $\bigl(^{p k}$ fid $\bigr)$ ne $a^{k}$ lpa.eLprmraoupbtaaarbttiiiloeintCédqciuaog'duoennueanlpieseaprbmelreumstau:ttiacoteniostnoirnpétaereaxuuanchtgaersmaaperhndetnec'taeliplteasaruducenusenimnpvaootinlruitctefiio,xneest,.cdaLeruaaxcptfaéorriitssiee:
-
+$p! = \sum_{k=0}^{p} \bigl(_{k}^{p}\bigr)a_{k}$. La partie C code une permutation par un graphe et par une matrice, et caractérise
+les matrices de permutation diagonalisables : ce sont exactement celles des involutions. La partie
+D calcule enfin la probabilité qu'une permutation tirée au hasard n'ait aucun point fixe, deux fois :
 par la série entière de la partie B, puis par une inversion du système triangulaire $LB = F$ écrit avec
 la matrice de Pascal de la partie A.
 
@@ -65,7 +65,9 @@ $u(1) = 1, u(X) = X + 1 = 1 \cdot 1 + 1 \cdot X, u(X^{2}) = (X + 1)^{2} = 1 \cdo
 
 En rangeant en colonnes les coordonnées dans la base $e$ :
 
-$Mat_{e}(u) = \left(\left(100 110 121\right)\right).$
+$\left(1 1 1\right)$
+$Mat_{e}(u) = \left(0 1 2\right).$
+$0 0 1$
 
 $\square$
 
@@ -84,13 +86,14 @@ l'argument de rigidité : une matrice diagonalisable de spectre $\{1\}$ est semb
 $I_{3}$.
 
 **Rédaction.** Notons $A = Mat_{e}(u)$. Elle est triangulaire supérieure, donc $detA = 1\times1\times1 = 1 /= 0$
-: $A$ **est inversible**. $\bigl( \bigr) \bigl( \bigr)$
-et dSeoimt ê $v$ m$:$ e $Pv\mapsto\bigl(u(PP()X\bigr) -=1P)$.. PDouorntcou $v$ t $=P u\in_{-}\mathbb{R}_{2 1}$ e $[X$ t $]A,_{-}u_{1}v=(PM) a=t (vv()P$.$)($ O $X$ r $+v(11))==P1$, $(Xv(+X)1)=- 1X -= P1$,
-
-$e$
+: $A$ **est inversible**.
+Soit $v : P \mapsto P(X - 1)$. Pour tout $P \in \mathbb{R}_{2}[X]$, $u\bigl(v(P)\bigr) = v(P)(X + 1) = P\bigl((X + 1) - 1\bigr) = P$
+et de même $v\bigl(u(P)\bigr) = P$. Donc $v = u^{-1}$ et $A^{-1} = Mat_{e}(v)$. Or $v(1) = 1$, $v(X) = X - 1$,
 $v(X^{2}) = (X - 1)^{2} = 1 - 2X + X^{2}$, d'où
 
-$A^{-1} = \left(\left(001 -011 -112\right)\right).$
+$\left(1 -1 1 \right)$
+$A^{-1} = \left(0 1 -2\right).$
+$0 0 1$
 
 Vérification : $AA^{-1} = I_{3}$ (le produit se calcule en trois lignes).
 
@@ -118,19 +121,24 @@ La diagonalisabilité se traite comme en Q2, en distinguant le cas dégénéré 
 
 **Rédaction.** Fixons $j \in \left[0,n\right]$. La formule du binôme de Newton donne
 
-$u(X^{j}) = (X + 1)^{j} = \sum_{i=0}^{j}\bigl(ji\bigr)X^{i}.$
+$u(X ) = (X + 1) = \sum_{i=0}^{j} X .$
+$j j \bigl(j\bigr) i$
+$i$
 
 La colonne d'indice $j$ de $U$ est donc le vecteur de coordonnées $\bigl(\bigl(_{i}^{j}\bigr)\bigr)_{0\leq i\leq n}$, avec $\bigl(_{i}^{j}\bigr) = 0$ dès que $i > j$
 (convention rappelée par l'énoncé). Autrement dit :
 
-$\forall(i,j) \in \left[0,n\right]^{2}, U_{i,j} = \bigl(ji\bigr),$
+$2 \bigl(j\bigr)$
+$\forall(i,j) \in \left[0,n\right] , U_{i,j} = ,$
+$i$
 
 et $U_{i,j} = 0$ pour $i > j$ : $U$ **est triangulaire supérieure**.
 Ses coefficients diagonaux valent $U_{i,i} = \bigl(_{i}^{i}\bigr) = 1$, donc $Sp(U) = \{1\}$.
 
 **Cas dégénéré.** Si $n = 0$, $U = (1) = I_{1}$ est diagonale, donc diagonalisable.
 Si $n \geq 1$ : supposons $U$ diagonalisable. Comme $Sp(U) = \{1\}$, elle serait semblable à $I_{n+1}$, donc
-$\square$ égale à $I_{n+1}$. Or $U_{0,1} = \bigl(_{0}^{1}\bigr) = 1 /= 0$, donc $U /= I_{n+1}$. **Pour** $n \geq 1$**,** $U$ **n'est pas diagonalisable.**
+égale à $I_{n+1}$. Or $U_{0,1} = \bigl(_{0}^{1}\bigr) = 1 /= 0$, donc $U /= I_{n+1}$. **Pour** $n \geq 1$**,** $U$ **n'est pas diagonalisable.**
+$\square$
 
 **Commentaire du correcteur.** La question demande deux choses (« montrer que $U$ est
 triangulaire supérieure **puis** démontrer que le coefficient... ») : le binôme répond aux deux d'un
@@ -150,18 +158,23 @@ $(u \circ v)(P) = u\bigl(P(X - 1)\bigr) = P\bigl((X + 1) - 1\bigr) = P,$
 donc $u \circ v = id_{\mathbb{R}n[X]}$ , et symétriquement $v \circ u = id_{\mathbb{R}n[X]}$. Ainsi $u$ est bijective, d'inverse $v$. (Une
 seule des deux égalités suffirait : $u \circ v = id$ rend $u$ surjective, et un endomorphisme surjectif d'un
 espace de dimension finie est bijectif.)
-du bEinnôcmonesédqounennece $U = Mat_{e}(u)$ est inversible, d'inverse $U^{-1} = Mat_{e}(v)$. Pour $j \in \left[0,n\right]$, la formule
+En conséquence $U = Mat_{e}(u)$ est inversible, d'inverse $U^{-1} = Mat_{e}(v)$. Pour $j \in \left[0,n\right]$, la formule
+du binôme donne
+$v(X ) = (X - 1) = \sum_{i=0}^{j} X (-1) ,$
+$j j \bigl(j\bigr) i j_{-i}$
+$i$
 
-$v(X^{j}) = (X - 1)^{j} = \sum_{i=0}^{j}\bigl(ji\bigr)X^{i}(-1)^{j-i},$
+d'où
+$2 -_{1} j_{-i}\bigl(j\bigr)$
+$\forall(i,j) \in \left[0,n\right] , \bigl(U \bigr)_{i,j} = (-1) .$
+$i$
 
-d'où $\bigl(j\bigr)$
-$\forall(i,j) \in \left[0,n\right]^{2}, \bigl(U^{-1}\bigr)_{i,j} = (-1)^{j-i} i .$
+Cohérence avec Q2. Pour $n = 2$, cette formule donne successivement $(-1)^{0}\bigl(_{0}^{0}\bigr) = 1$, $(-1)^{1}\bigl(_{0}^{1}\bigr) =$
+$-1$, $(-1)^{2}\bigl(_{0}^{2}\bigr) = 1$ en première ligne, $(-1)^{0}\bigl(_{1}^{1}\bigr) = 1$ et $(-1)^{1}\bigl(_{1}^{2}\bigr) = -2$ ensuite, soit
 
-Cohé $r_{2}$ e $\bigl(n_{2}$ c $\bigr)$ e avec Q2. Pour $n = 2$, cett $e_{0}\bigl(f_{1}$ o $\bigr)$ rmule donne $1$ s $\bigl(u_{2}$ c $\bigr)$ cessivement $(-1)^{0}\bigl(_{0}^{0}\bigr) = 1$, $(-1)^{1}\bigl(_{0}^{1}\bigr) =$
-$-1$, $(-1) 0 = 1$ en première ligne, $(-1) 1 = 1$ et $(-1) 1 = -2$ ensuite, soit
-
-$U^{-1} = \left(\left(001 -011 -112\right)\right) (n = 2) :$
-
+$\left(1 -1 1 \right)$
+$U^{-1} = \left(0 1 -2\right) (n = 2) :$
+$0 0 1$
 c'est exactement la matrice obtenue en Q2. $\square$
 
 **Commentaire du correcteur.** Le signe est le seul endroit où l'on se trompe : c'est $(-1)^{j-i}$ et
@@ -194,12 +207,11 @@ dans les questions 6, 7 et 9.
 gauche multiplie la ligne $i$ par $(-1)^{i}$, à droite elle multiplie la colonne $j$ par $(-1)^{j}$. Les deux résultats
 coïncident ; on conclut en multipliant l'égalité par $D$ des deux côtés, en utilisant $D^{2} = I_{n+1}$ (Q5).
 
-**Rédaction.** Soit $(i,j) \in \left[0,n\right]^{2}$. $i\bigl(_{j}\bigr)$
+**Rédaction.** Soit $(i,j) \in \left[0,n\right]^{2}$.
+Comme $D$ est diagonale, $(DU)_{i,j} = D_{i,i}U_{i,j} = (-1)^{i}\bigl(_{i}^{j}\bigr)$.
 
-Comme $D$ est diagonale, $(DU)_{i,j} = D_{i,i}U_{i,j} = (-1) i$ .
-De m $ê_{2}m_{j}$ e $\bigl(U^{-1}D\bigr)_{i,j -}=_{i} \bigl(U^{-1}\bigr)_{i,j i}D_{j,j} = (-1)^{j-i}\bigl(_{i}^{j}\bigr)(-1)^{j} = (-1)^{2j-i}\bigl(_{i}^{j}\bigr) = (-1)^{-i}\bigl(_{i}^{j}\bigr) = (-1)^{i}\bigl(_{i}^{j}\bigr)$
-
-(car $(-1) = 1$ et $(-1) = (-1)$ ).
+De même $\bigl(U^{-1}D\bigr)_{i,j} = \bigl(U^{-1}\bigr)_{i,j}D_{j,j} = (-1)^{j-i}\bigl(_{i}^{j}\bigr)(-1)^{j} = (-1)^{2j-i}\bigl(_{i}^{j}\bigr) = (-1)^{-i}\bigl(_{i}^{j}\bigr) = (-1)^{i}\bigl(_{i}^{j}\bigr)$
+(car $(-1)^{2j} = 1$ et $(-1)^{-i} = (-1)^{i}$).
 
 Les deux matrices ont donc les mêmes coefficients :
 $DU = U^{-1}D.$
@@ -225,9 +237,9 @@ $D$ ne se barre pas des deux côtés.
 **Stratégie.** Tout est déjà fait : il suffit de transposer l'identité de Q6, en utilisant que $D$ est
 symétrique et que transposition et inversion commutent.
 
-**R** $\bigl( é_{\top}$ **d** $\bigr)a_{-}c_{1}$ **tion.** Rappelons deux règles de cours : $(AB)^{\top} =_{\top}B^{\top}A^{\top}$ et, pour $A$ inversible, $\bigl(A^{-1}\bigr)^{\top} =$
+**Rédaction.** Rappelons deux règles de cours : $(AB)^{\top} = B^{\top}A^{\top}$ et, pour $A$ inversible, $\bigl(A^{-1}\bigr)^{\top} =$
+$\bigl(A^{\top}\bigr)^{-1}$. Par ailleurs $D$ est diagonale donc symétrique : $D^{\top} = D$.
 
-$A$ . Par ailleurs $D$ est diagonale donc symétrique : $D = D$.
 Transposons $U = DU^{-1}D$ (Q6) :
 
 $L = U^{\top} = \bigl(DU^{-1}D\bigr)^{\top} = D^{\top}\bigl(U^{-1}\bigr)^{\top}D^{\top} = D\bigl(U^{\top}\bigr)^{-1}D = DL^{-1}D.$
@@ -238,9 +250,9 @@ $L = DL^{-1}D = DL^{-1}D^{-1},$
 
 et $L$ **est semblable à** $L^{-1}$. $\square$
 
-**C** o $U$ u **om** p $=$ ir **m** e $\bigl($, $e_{i}\bigr)$ **n** de **t** e **a** tr **i** e $\bigl($ **r** f $L$ **e** $a_{-}$ i **d** $r_{1}$ e **u** $\bigr)$ to **c** u **o** $=$ t **rr** $($ l **e**$-$ e **c** $1$ c **t**$)$ a $e_{i}$ l $u_{-}$ c $u_{j}$ **r** $\bigl($**.** $l_{i}\bigr)$ deL:accoefaesffiudtceeiueàxntéfsovriptmeoruulreess $L$ ts.de'réOvcinrriornneot $\bigl($ te $U$ e $n^{-}$ a $Q^{1}$ u $\bigr)$ s $4^{\top}$ s1i., $=$ p $\bigl($ o $U$ u $r^{\top}$ l $\bigr)a^{-1}$ susiatne,s qleueju $L$ s $t_{i}i_{,}fi_{j}$ e $=$ r,
-
-$j,i j i,j j$
+**Commentaire du correcteur.** La faute à éviter est d'écrire $\bigl(U^{-1}\bigr)^{\top} = \bigl(U^{\top}\bigr)^{-1}$ sans le justifier,
+ou pire, de refaire tout le calcul de coefficients pour $L$. On note aussi, pour la suite, que $L_{i,j} =$
+$U_{j,i} = \bigl(_{j}^{i}\bigr)$ et $\bigl(L^{-1}\bigr)_{i,j} = (-1)^{i-j}\bigl(_{j}^{i}\bigr)$ : ces deux formules serviront en Q41.
 
 **III — Une matrice diagonalisable semblable à son inverse**
 
@@ -251,25 +263,30 @@ diagonalisabilité (c'est le seul argument nécessaire, $S$ étant symétrique r
 polynôme caractéristique. La racine $1$ se devine ; le facteur restant est un trinôme dont le produit
 des racines vaut $1$, ce qui fait apparaître la structure $\{1,\alpha,1/\alpha\}$.
 
-**Rédaction.** Pour $n = 2$, $U = \left(\left(100 110 121\right)\right)$ et $L = U^{\top} = \left(\left(111 012 001\right)\right)$, d'où
+$\left(1 1 1\right) \left(1 0 0\right)$
+**Rédaction.** Pour $n = 2$, $U = \left(0 1 2\right)$ et $L = U^{\top} = \left(1 1 0\right)$, d'où
+$0 0 1 1 2 1$
 
-$S = LU = \left(\left(111 123 136\right)\right).$
+$\left(1 1 1\right)$
+$S = LU = \left(1 2 3\right).$
+$1 3 6$
 
 Diagonalisabilité. $S^{\top} = (LU)^{\top} = U^{\top}L^{\top} = LU = S$ : $S$ est symétrique réelle. Le **théorème**
 **spectral** affirme que toute matrice symétrique réelle est diagonalisable (et même orthogonalement)
 : $S$ **est diagonalisable**.
 Spectre. Calculons $\chi_{S}(X) = det(XI_{3} - S)$ :
 
-$det\left(\left(X---111 X---312 X---316\right)\right).$
+$\left(X - 1 -1 -1 \right)$
+$det\left( -1 X - 2 -3 \right).$
+$-1 -3 X - 6$
 
 En développant selon la première ligne :
 
-$\chi_{S}(X) = (X - 1)\bigl(\bigl[(X_{2} - 2)(X -\bigr)6) - 9\bigr] + 1 \cdot \bigl[(-1)(X - 6) - 3\bigr] - 1 \cdot \bigl[3 + (X - 2)\bigr]$
+$\chi_{S}(X) = (X - 1)\bigl[(X - 2)(X - 6) - 9\bigr] + 1 \cdot \bigl[(-1)(X - 6) - 3\bigr] - 1 \cdot \bigl[3 + (X - 2)\bigr]$
+$= (X - 1)\bigl(X^{2} - 8X + 3\bigr) + (3 - X) - (X + 1)$
+$= (X - 1)\bigl(X^{2} - 8X + 3\bigr) - 2(X - 1)$
+$= (X - 1)\bigl(X^{2} - 8X + 1\bigr).$
 
-$= (X - 1) X - 8X + 3 + (3 - X) - (X + 1)$
-$= (X - 1)\bigl(\bigl(X_{2}^{2} - 8X + 3\bigr)\bigr) - 2(X - 1)$
-
-$= (X - 1) X - 8X + 1 .$
 $\sqrt{15}$
 $2 \sqrt{15}$
 Le trinôme $X -8X+1$ a pour discriminant $\Delta = 64-4 = 60 > 0$ et pour racines $\frac{8 \pm 2}{2} = 4\pm$ .
@@ -281,7 +298,8 @@ vaut $1$ (coefficient constant sur coefficient dominant), donc l'autre racine es
 
 $1 \in/ \{\alpha,1/\alpha\}$ puisque $\alpha > 1$. D'où
 
-$Sp(S) = \Bigl\{1, \alpha, \frac{1}{\alpha}\Bigr\}$ avec $\alpha = 4 + \sqrt{15} > 1.$
+$\Bigl\{ \Bigr\} \sqrt{15}$
+$Sp(S) = 1, \alpha, \frac{1}{\alpha}$ avec $\alpha = 4 + > 1.$
 
 $\square$
 
@@ -309,9 +327,8 @@ $LD = DL^{-1}D^{2} = DL^{-1}$. Alors, en utilisant $D^{-1} = D$ (Q5) :
 $(DU)S (DU)^{-1} = (DU)(LU)U^{-1}D^{-1} = D U LD$
 
 $= (DU)(LD)$
-$= \bigl(U_{-1}^{-1}D_{2}\bigr)\bigl(_{-}D_{1}L^{-1}\bigr)_{-1} -_{1} -_{1} -_{1}$ (Q6 et l'identité ci-dessus)
-
-$= U D L = U L = (LU) = S .$
+$= \bigl(U^{-1}D\bigr)\bigl(DL^{-1}\bigr)$ (Q6 et l'identité ci-dessus)
+$= U^{-1}D^{2}L^{-1} = U^{-1}L^{-1} = (LU)^{-1} = S^{-1}.$
 
 D'où
 $S^{-1} = (DU)S (DU)^{-1}.$
@@ -363,11 +380,13 @@ $S^{-1}$ est semblable à $S$ (Q9), et deux matrices semblables ont même spectr
 
 **Rédaction.** D'abord, $x \mapsto 1/x$ est bien définie sur $Sp(S)$ : $S$ est inversible (Q9), donc $0 \in/ Sp(S)$
 — ce qu'on savait déjà par Q10, qui donne même $\lambda > 0$.
-$S_{-1}$ S $X$ oit $=\lambda_{\frac{1}{\lambda}}X\in$ a $S$ v $p$ e $($ c $SX)$ e$/=$ t $X0$. D$/=$ on $0$ ct $e_{\frac{1}{\lambda}}$ l $\in$ qu $S$ e $p\bigl(SSX_{-1}\bigr)=$. $\lambda X$. En multipliant par $S^{-1}$ : $X = \lambda S^{-1}X$, soit
+Soit $\lambda \in Sp(S)$ et $X /= 0$ tel que $SX = \lambda X$. En multipliant par $S^{-1}$ : $X = \lambda S^{-1}X$, soit
+$S^{-1}X = \frac{1}{\lambda}X$ avec $X /= 0$. Donc $\frac{1}{\lambda} \in Sp\bigl(S^{-1}\bigr)$.
 
 Or par Q9, $S^{-1} = (DU)S(DU)^{-1}$ : les matrices $S^{-1}$ et $S$ sont semblables. Deux matrices
-$d$ se $e$ m $t\bigl($ b $P$ lab $X$ le $I$ s $-$ on $A$ t $)$ l $Pe_{-}m_{1}\bigr)$ êm $=$ e $d$ p $e$ o $t$ l $($ y $X$ nô $I$ m$-$ e $A$ ca$)$ ra—ctédriosnticqulee m—êmsie $B$ spe $=$ ctre $P$. $AP$ A $i^{-}n^{1}$ sia $S$ lo $p$ r $\bigl($ s $Sd_{-}e_{1}t\bigr)(X=I S-p(BS\right)$ e $=$ t
-$\frac{1}{\lambda} \in Sp\left(S)$.
+semblables ont le même polynôme caractéristique — si $B = PAP^{-1}$ alors $det(XI - B\right) =$
+$det\bigl(P\left(XI - A)P^{-1}\bigr) = det(XI - A)$ — donc le même spectre. Ainsi $Sp\bigl(S^{-1}\bigr) = Sp(S$ et
+$\frac{1}{\lambda} \in Sp S)$.
 
 $Sp(S)$ est stable par $x \mapsto \frac{1}{x}.$
 
@@ -380,19 +399,21 @@ stable par passage à l'inverse.
 
 **Question 12**
 
-**S** si **t** m **r** i **a** li **t** t **é** u **g** d **i** e **e.** le mUonincsoncotrûet-eeuxxemàpclaelcsuulffierteàstrélafuttrearcuen:esrié $t$ c $r$ i $($ p $A$ ro$)$ q$/=$ ue $t$, $r\bigl($ e $A$ t $l_{-}$' $é_{1}$ n $\bigr)$,onlecsédleeufxoumrnaittr.icLe'sinnveaprieaunvtednet
-
+**Stratégie.** Un contre-exemple suffit à réfuter une réciproque, et l'énoncé le fournit. L'invariant de
+similitude le moins coûteux à calculer est la trace : si $tr(A) /= tr\bigl(A^{-1}\bigr)$, les deux matrices ne peuvent
 être semblables.
 
-a **R** v **é** e **d** c **a** $Ac_{-}$ **t** $i_{1}$ **o** $=$ **n.** $diaAg\bigl(=_{\frac{1}{2}}, d_{\frac{1}{2}}i,a2g\bigr)\bigl($. $2,2, \frac{1}{2}\bigr)$ est diagonale de coefficients diagonaux non nuls, donc inversible,
-
-récipSroonqsupeeecntrveiseasgtée $S$. $p(A) = \bigl\{2, \frac{1}{2}\bigr\}$, manifestement stable par $x \mapsto \frac{1}{x}$ : $A$ vérifie l'hypothèse de la
-
+**Rédaction.** $A = diag\bigl(2,2, \frac{1}{2}\bigr)$ est diagonale de coefficients diagonaux non nuls, donc inversible,
+avec $A^{-1} = diag\bigl(\frac{1}{2}, \frac{1}{2},2\bigr)$.
+Son spectre est $Sp(A) = \bigl\{2, \frac{1}{2}\bigr\}$, manifestement stable par $x \mapsto \frac{1}{x}$ : $A$ vérifie l'hypothèse de la
+réciproque envisagée.
 Calculons les traces :
 
 $tr(A) = 2 + 2 + \frac{1}{2} = \frac{9}{2}, tr\bigl(A^{-1}\bigr) = \frac{1}{2} + \frac{1}{2} + 2 = 3.$
 
-O $Atr_{-}$ r $\bigl(P_{1}$ d$.^{-}e^{1}$ u $P$ x $A$ m $\bigr)$ a $=$ tri $t$ c $r$ e $($ s $A)$ s,empabrlalbalerselaotnitonm $t$ ê $r$ m $(M$ e $N$ tr$)$ ac $=$ e $t$ ( $r$ s $($ i $NBM)=$). $P$ C $A$ om $Pm^{-1}$ e, $\frac{9}{2}$ al$/=$ ors $3$, $tAr(B$ n$)$'es $=$ t p $t$ a $r$ s $\bigl(P$ se $A$ m $P$ b $l^{-}a^{1}$ b $\bigr)$ le $=$ à
+Or deux matrices semblables ont même trace (si $B = PAP^{-1}$, alors $tr(B) = tr\bigl(PAP^{-1}\bigr) =$
+$tr\bigl(P^{-1}PA\bigr) = tr(A)$, par la relation $tr(MN) = tr(NM)$). Comme $\frac{9}{2} /= 3$, $A$ n'est pas semblable à
+$A^{-1}$.
 
 Non : la réciproque est fausse. $A$ a son spectre stable par $x \mapsto \frac{1}{x}$ sans être semblable à $A^{-1}.$
 
@@ -414,32 +435,37 @@ ces déplacements. Cette remarque, énoncée en toute généralité, donne aussi
 bijection avec les parties de cardinal $i$ d'un ensemble à $i + j$ éléments.
 
 **Rédaction.** On suppose $n \geq 2$ pour que le sommet $(2,2)$ existe.
-(fa«ubtTaeosxua»tctc:ehm $($ e $i$ m$,$ e $j$ ni$)$ nt $\rightarrow$ ddeeu $($ x $\Omega i +^{2}a^{,}r^{2}$ c $1$ sc$,$ o $jb$ m$)$)emtoeudne $d$ cuex(«paardrcrslo'i $d$ utne;iq»leu:ech $($ ae $i$ rm$,$ c $j$ i$)$ n $s\rightarrow$ e $\rightarrow$ st $(i($ d$,0$ é $j,$ t $0$ e $+)$ r,m $1$ p$)$ i)nu.éisPpeaonrucrhl'aoaîrlnldeerredddeesan $($ a $0$ sr$,$ cl $0$ es$)$ qduàee $($ lt $2$ oy$,$ np $2$ e$)$ lei $b$ sl
-
+Tout chemin de $\Omega_{2,2}$ commence par l'unique arc $s \rightarrow (0,0)$, puis enchaîne des arcs de type $b$
+(« bas » : $(i,j) \rightarrow (i + 1,j)$) ou $d$ (« droite » : $(i,j) \rightarrow (i,j + 1)$). Pour aller de $(0,0)$ à $(2,2)$ il
+faut exactement deux arcs $b$ et deux arcs $d$ ; le chemin est déterminé par l'ordre dans lequel on les
 effectue. Les six ordres possibles $bbdd$, $bdbd$, $bddb$, $dbbd$, $dbdb$, $ddbb$ donnent :
 
 $\Omega_{2,2} = \bigl\{ s \rightarrow (0,0) \rightarrow (1,0) \rightarrow (2,0) \rightarrow (2,1) \rightarrow (2,2),$
 $s \rightarrow (0,0) \rightarrow (1,0) \rightarrow (1,1) \rightarrow (2,1) \rightarrow (2,2),$
 $s \rightarrow (0,0) \rightarrow (1,0) \rightarrow (1,1) \rightarrow (1,2) \rightarrow (2,2),$
 $s \rightarrow (0,0) \rightarrow (0,1) \rightarrow (1,1) \rightarrow (2,1) \rightarrow (2,2),$
-$s \rightarrow (0,0) \rightarrow (0,1) \rightarrow (1,1) \rightarrow (1,2) \rightarrow (2,2),\bigr\}$
-$s \rightarrow (0,0) \rightarrow (0,1) \rightarrow (0,2) \rightarrow (1,2) \rightarrow (2,2) ,$
+$s \rightarrow (0,0) \rightarrow (0,1) \rightarrow (1,1) \rightarrow (1,2) \rightarrow (2,2),$
+$s \rightarrow (0,0) \rightarrow (0,1) \rightarrow (0,2) \rightarrow (1,2) \rightarrow (2,2) \bigr\},$
 
-soit $\vert\Omega_{2,2}\vert = 6 = \bigl(_{2}^{4}\bigr)$. $2$
+soit $\vert\Omega_{2,2}\vert = 6 = \bigl(_{2}^{4}\bigr)$.
 
-sl'oamuCtmraees.dUgeénsndécehrauelxm. cinSooodrietdo $s($ n $i$ à$,$ n $j($ é$)i$ e$,$ s $\in j$,$)$ e $\left[$ et $0$ sa$,$ tu $n$ dg $\right]$ omn.ecnCftoheramdq'éuexedaeaclrt'ceamrdceen $s$ t $G\rightarrow1^{n}$ l $($'a $0$ uu$,$ nt $0$ er$)$ edseuqsiuvdeied $s$ uex $\rightarrow i$ c $+$ o $($ o $j0$ r$,$ ad $0$ roc$)$ nsn,aéudegosmnsteaennxtseamcdtoeedm $1$ ifienelart
-
+Cas général. Soit $(i,j) \in \left[0,n\right]^{2}$. Chaque arc de $G_{n}$ autre que $s \rightarrow (0,0)$ augmente de $1$ la
+somme des deux coordonnées, et augmente d'exactement $1$ l'une des deux coordonnées sans modifier
+l'autre. Un chemin de $s$ à $(i,j)$ est donc formé de l'arc $s \rightarrow (0,0)$ suivi de $i+j$ arcs, dont exactement
 $i$ de type $b$ et $j$ de type $d$.
-arcsCdoenstiydpéero $b$ n.sEl'laleppeslitcabtiieonndqéufiin,ieà eutn $\vert E$ te $\vert$ l $=$ ch $i$ e.min, associe l'ensemble $E \subset \left[1,i + j\right]$ des rangs des
-
+Considérons l'application qui, à un tel chemin, associe l'ensemble $E \subset \left[1,i + j\right]$ des rangs des
+arcs de type $b$. Elle est bien définie et $\vert E\vert = i$.
 • Injective : la donnée de $E$ détermine la suite des types d'arcs, donc, en partant de $(0,0)$, la suite
-• dSdeéusprjlseaoccmteimvmeeent:tssvraéisbciiotpéursto.iqssuaenmteànt $($, $i,$ t $j$ o$)$ u;tetopuasrtliees $E$ somdme e $\left[$ t $1$ s$,i$ in $+$ ter $j$ m $\right]$ éddeiaicraersdoinnatlle $i$ urdséfidneiutxucnoeorsduointenédees
+des sommets visités.
+• Surjective : réciproquement, toute partie $E$ de $\left[1,i + j\right]$ de cardinal $i$ définit une suite de
+déplacements aboutissant à $(i,j)$ ; tous les sommets intermédiaires ont leurs deux coordonnées
+comprises entre $0$ et $max(i,j) \leq n$, donc appartiennent à $\left[0,n\right]^{2}$, et tous les arcs utilisés existent
+bien dans $G_{n}$.
+C'est donc une bijection de $\Omega_{i,j}$ sur l'ensemble des parties à $i$ éléments de $\left[1,i + j\right]$, d'où
 
-bcoiemnpdriasness $G$ ent.re $0$ et $max(i,j) \leq n$, donc appartiennent à $\left[0,n\right]^{2}$, et tous les arcs utilisés existent
-
-C'est donc un $e^{n}$ bijection de $\Omega_{i,j}$ sur l'ensemble des parties à $i$ éléments de $\left[1,i + j\right]$, d'où
-
-$\forall(i,j) \in \left[0,n\right]^{2}, \vert\Omega_{i,j}\vert = \bigl(i +i j\bigr).$
+$\left[ \right]_{2} \bigl(i + j\bigr)$
+$\forall(i,j) \in 0,n , \vert\Omega_{i,j}\vert = .$
+$i$
 
 $\square$
 
@@ -457,11 +483,13 @@ $(1,0) (1,1) (1,2)$
 
 $(2,0) (2,1) (2,2)$
 
-Fcch'iegesmutrilenes1c:oisnsLtueesnudgreda $s$ pe.hlaeLeq $G$ u $t^{2}$ ea.sbtliEeoannu1gd5rea.sceàs cnôetuéf dneomchbareqsueesstoemxmacettem $(i$ e$,$ n $j$ t$)$ la: mleantroimceb $S$ re c $\vert$ a $\Omega$ l $c^{i,}u^{j}\vert$ lé $=$ e e $\bigl(n^{i+ i}Q^{j}\bigr)$ 8 —de
+Figure 1: Le graphe $G_{2}$. En gras à côté de chaque sommet $(i,j)$ : le nombre $\vert\Omega_{i,j}\vert = \bigl(_{i}^{i+j}\bigr)$ de
+chemins issus de $s$. Le tableau de ces neuf nombres est exactement la matrice $S$ calculée en Q8 —
+c'est le contenu de la question 15.
 
 **Commentaire du correcteur.** Le point technique est la bijection, pas l'intuition : dire « il y a
-$\bigl($ l $e^{i+ i}t^{j}$ r $\bigr)$ avcahielmàinmsociatiréilfafiatu.tLcahoviésririfi $i$ cpataisonpadremsiu $i$ r $+$ je $j$ ct»ivsitaénsesetxplelisceituelreln'adprpoliitcaotùioln'anpipsaerstedneaunxceseàns $\left[0$ la$,$ i $n$ ss $\right]$ e $2$
-
+$\bigl(_{i}^{i+j}\bigr)$ chemins car il faut choisir $i$ pas parmi $i+j$ » sans expliciter l'application ni ses deux sens laisse
+le travail à moitié fait. La vérification de surjectivité est le seul endroit où l'appartenance à $\left[0,n\right]^{2}$
 est utilisée : sans elle, on aurait compté des chemins sortant du graphe. Enfin, on n'oublie pas l'arc
 initial $s \rightarrow (0,0)$ : il est unique et n'apporte aucun choix, mais il fait partie de chaque chemin.
 
@@ -472,32 +500,34 @@ il traverse la « diagonale » $\{$ somme des coordonnées $= i\}$. Le dénombre
 se ramène à Q13. Pour le système complet, on observe que la somme des coordonnées augmente
 exactement de $1$ à chaque arc : la valeur $i$ est donc atteinte une fois et une seule.
 
-**Rédaction.** Fixons $(i,j) \in \left[0,n\right]^{2}$. On munit l'univers $\Omega_{i,j}$ de la probabilité $u_{2}$ niforme.
-
-et $0$ C $\leq$ al $i$ cu$-$ l $k$ de $\leq\vert Ai_{k}\leq\vert$. $n$ S)o.itU $k$ n $\in$ ch $\left[$ e $0$ m$,i$ i $\right]$ n. dLee $A$ somsme detéc $($ o $k$ m$,i$ p$-$ os $k$ e$)$ daepfpaaçrotnienutnibqiueen eàn $\left[$ l $0$ a$,n$ co $\right]$ nc(actaérn $0$ at $\leq$ ion $k \leq i \leq n$
-$k$
-•• ddso''uuitnn $j$ cchhaeremcmsiinnauddeteo $s$ t $($ a $k$ àl$,$, $(ik$ e$-$ t$,i$ l $k-$ e$)$ m $k$ à$)$ ê $($ m: $i,$ ei $j$ l$)$ ayr:geunumnae $\bigl($ tn $e^{k}$ t $l^{+}d^{(}c^{i k}$ e $h^{-}e^{k}$ b $m^{)}$ i $\bigr)$ jien $=$ ctci $\bigl($ o $o^{i k}$ nm $\bigr)$ ppqoaurr'etQen1 $i$ Q3$-$ 1;3 $k$ eanrcdson $b$ neet $\bigl(j j-\bigr)(i$ ($-$ no $k$ m$)$ barercnsu $d$ l,,
-
-$i-k$
+**Rédaction.** Fixons $(i,j) \in \left[0,n\right]^{2}$. On munit l'univers $\Omega_{i,j}$ de la probabilité uniforme.
+Calcul de $\vert A_{k}\vert$. Soit $k \in \left[0,i\right]$. Le sommet $(k,i - k)$ appartient bien à $\left[0,n\right]^{2}$ (car $0 \leq k \leq i \leq n$
+et $0 \leq i - k \leq i \leq n$). Un chemin de $A_{k}$ se décompose de façon unique en la concaténation
+• d'un chemin de $s$ à $(k,i - k)$ : il y en a $\bigl(_{k}^{k+(i-k)}\bigr) = \bigl(_{k}^{i}\bigr)$ par Q13 ;
+• d'un chemin de $(k,i - k)$ à $(i,j)$ : un tel chemin comporte $i - k$ arcs $b$ et $j - (i - k)$ arcs $d$,
+soit $j$ arcs au total, et le même argument de bijection qu'en Q13 en donne $\bigl(_{i-k}^{j}\bigr)$ (nombre nul,
 conformément à la convention de l'énoncé, lorsque $i - k > j$ — et il n'y a effectivement aucun
 chemin dans ce cas, la seconde coordonnée ne pouvant décroître).
 Réciproquement, toute concaténation de deux tels chemins est un chemin de $A_{k}$. Donc
 
-$\vert A_{k}\vert = \bigl(i\bigr)\bigl( j \bigr).$
+$\bigl(i\bigr)\bigl( j \bigr)$
+$\vert A_{k}\vert = .$
 $k i - k$
 
-vcoisuitrSeaynusttnèvmeateuutcno $0$ m,seppuulleitss.oamSuomgimtete $\omega$ ndt $\in$ oen $\Omega$ td $e^{i}l^{,}a^{j}1$.soàAmpcmhrèaesqdule'easraccroc $s$ o,r $\rightarrow$ jduosn $($ q $0$ nu$,$ é' $0$ àe$)$ s, $i$ vl $+$ aau $j$ st.o $i$ mC;mnomoetmodneess- $0$ lceo $\leq$ o $(k$ r $i$ d$,i$ o $\leq-$ nn $ik$ é $+)$ e.s $j$ Sd,aulepsrcoehmmemmièerinet
+Système complet. Soit $\omega \in \Omega_{i,j}$. Après l'arc $s \rightarrow (0,0)$, la somme des coordonnées du sommet
+courant vaut $0$, puis augmente de $1$ à chaque arc, jusqu'à $i + j$. Comme $0 \leq i \leq i + j$, le chemin
+visite un et un seul sommet dont la somme des coordonnées vaut $i$ ; notons-le $(k,i-k)$. Sa première
+coordonnée vérifie $k \geq 0$, et $k \leq i$ car la première coordonnée croît le long du chemin et vaut $i$ à
+l'arrivée. Donc $k \in \left[0,i\right]$ et $\omega \in A_{k}$ pour ce $k$ et pour lui seul.
 
-cl'oaorrridvoénen. éDeovnécri $k$ fie $\in k\left[0\geq,i\right]0$,etet $\omega k\in\leq Ai$ cpaorurlacepr $k$ emetièpreoucrooluridosenunlé.e croît le long du chemin et vaut $i$ à
-$k$
-nesutlluLene;ssleyésvstérènemetimereecrnontmsep $A$ clh $e^{0}$ ta$,.$ nd$.$ g'$.$ ée$,$ v $A$ nén $i^{i}$ elsamonpetnatrdsto.itni(ocCndeudeuxexp $\Omega$ àoudr,enlueixslqeiunsecslosomm $i$ p$-$ mae $k$ tisb $>$ clei- $j$ sdseeotsnsdoteuvsri.éd)uens,iodnon $\Omega c^{i,}d^{j}$ e: p $($ r $Ao^{k}$ b$)a^{k}b^{\in}i^{\left[}l^{0}$ i $t^{,i}é^{\right]}$
-
-$i,j$
+Les événements $A_{0},...,A_{i}$ sont donc deux à deux incompatibles et de réunion $\Omega_{i,j}$ : $(A_{k})_{k\in}\left[_{0,i}\right]$
+est un système complet d'événements. (Ceux pour lesquels $i-k > j$ sont vides, donc de probabilité
+nulle ; les retirer ne change ni la partition de $\Omega_{i,j}$, ni les sommes ci-dessous.)
 
 Conclusion. En dénombrant $\Omega_{i,j}$ selon cette partition et en utilisant Q13 :
 
-$\bigl(i + j\bigr) = \vert\Omega_{i,j}\vert = \sum_{k=0}^{i}\vert A_{k}\vert =\Rightarrow \bigl(i + j\bigr) = \sum_{k=0}^{i}\bigl(i\bigr)\bigl( j \bigr).$
-
+$= \vert\Omega_{i,j}\vert = \sum_{k=0}^{i}\vert A_{k}\vert =\Rightarrow = \sum_{k=0}^{i} .$
+$\bigl(i + j\bigr) \bigl(i + j\bigr) \bigl(i\bigr)\bigl( j \bigr)$
 $i i k i - k$
 
 $\square$
@@ -512,30 +542,37 @@ est vide : la convention $\bigl(_{i-k}^{j}\bigr) = 0$ rappelée en tête d'énon
 
 **Question 15**
 
-**Stratégie.** On écrit le coefficient $(i,j)$ du produit $S = LU$ en fonction des $\bigl(_{\cdot}^{\cdot}\bigr)$, pu $\bigl($ i $s_{i}\bigr)$ on r $\bigl($ a $m_{i}$ è $\bigr)$ ne la
-somme obtenue à celle de Q14 par le changement d'indice $k \mapsto i - k$ et la symétrie $k = i_{-k}$ .
+**Stratégie.** On écrit le coefficient $(i,j)$ du produit $S = LU$ en fonction des $\bigl(_{\cdot}^{\cdot}\bigr)$, puis on ramène la
+somme obtenue à celle de Q14 par le changement d'indice $k \mapsto i - k$ et la symétrie $\bigl(_{k}^{i}\bigr) = \bigl(_{i-k}^{i}\bigr)$.
 
-**R** Do **é** n **d** c **action.** Soit $(i,j) \in \left[0,n\right]^{2}$. Comme $L = U^{\top}$, on a $L_{i,k} = U_{k,i} = \bigl(_{k}^{i}\bigr)$ (Q3), et $U_{k,j} = \bigl(_{k}^{j}\bigr)$.
-
-$S_{i,j} = (LU)_{i,j} = \sum_{k=0}^{n}L_{i,k}U_{k,j} = \sum_{k=0}^{n}\bigl(ki\bigr)\bigl(kj\bigr) = \sum_{k=0}^{i}\bigl(ki\bigr)\bigl(kj\bigr),$
+**Rédaction.** Soit $(i,j) \in \left[0,n\right]^{2}$. Comme $L = U^{\top}$, on a $L_{i,k} = U_{k,i} = \bigl(_{k}^{i}\bigr)$ (Q3), et $U_{k,j} = \bigl(_{k}^{j}\bigr)$.
+Donc
+$S_{i,j} = (LU)_{i,j} = \sum_{k=0}^{n}L_{i,k}U_{k,j} = \sum_{k=0}^{n} = \sum_{k=0}^{i} ,$
+$\bigl(i\bigr)\bigl(j\bigr) \bigl(i\bigr)\bigl(j\bigr)$
+$k k k k$
 
 la dernière égalité parce que $\bigl(_{k}^{i}\bigr) = 0$ dès que $k > i$.
 
-(quiUdtéilcirsiotn $\left[$ s $0$ l$,$ a $i\right]$ syqmuaéntrdie $k\bigl(_{k}d^{i}\bigr)$ éc $=$ rit $\bigl(_{i}\left[_{-}0_{k}^{i},i\bigr)\right]$,)v:alable pour $0 \leq k \leq i$, puis le changement d'indice $m = i-k$
+Utilisons la symétrie $\bigl(_{k}^{i}\bigr) = \bigl(_{i-k}^{i}\bigr)$, valable pour $0 \leq k \leq i$, puis le changement d'indice $m = i-k$
+(qui décrit $\left[0,i\right]$ quand $k$ décrit $\left[0,i\right]$) :
 
-$S_{i,j} = \sum_{k=0}^{i}\bigl( i \bigr)\bigl(j\bigr) = \sum_{m=0}^{i}\bigl( i \bigr)\bigl( j \bigr) = \bigl(i + j\bigr)$
-
+$S_{i,j} = \sum_{k=0}^{i} = \sum_{m=0}^{i} =$
+$\bigl( i \bigr)\bigl(j\bigr) \bigl( i \bigr)\bigl( j \bigr) \bigl(i + j\bigr)$
 $i - k k m i - m i$
 
-d'après Q14. D'où $\bigl( \bigr)$
-$\forall(i,j) \in \left[0,n\right]^{2}, S_{i,j} = i +i j .$
+d'après Q14. D'où
+$\left[ \right]_{2} \bigl(i + j\bigr)$
+$\forall(i,j) \in 0,n , S_{i,j} = .$
+$i$
 
-Contrôle. Pour $n = 2$ cela donne $\left(\left(111 123 136\right)\right)$ : c'est bien la matrice $S$ calculée en Q8, et ce sont
-
+$\left(1 1 1\right)$
+Contrôle. Pour $n = 2$ cela donne $\left(1 2 3\right)$ : c'est bien la matrice $S$ calculée en Q8, et ce sont
+$1 3 6$
 les neuf nombres portés par la figure 1. $\square$
 
-d **C** deu **o** $U$ **m** co, **m** esffie **e** sc **n** ii **t** enn **a** dt **i** i **r** cb **e** eisn **d** os **u** mon **c** it **o** a **r** lé **r** cin **e** hv **c** ao **t** n **e** qg **u** uéés **r**.e**.** LaveLeecchsseaaunlgcreoimnsqdeuintetioedns'tidndedeivccaoelniddfoointitédêr $0$ etr $\leq Le^{i}é^{,}k^{k}$ cra $\leq$ ivte $i$ (c. $m\bigl(L^{k i}=$ e $\bigr)$ :c $i$ o $L-$ ntér $k$ tôa)l,netestlualratr $n$ asyn $=$ mspé $2$ otsrnéieee
-
+**Commentaire du correcteur.** Le seul risque est de confondre $L_{i,k}$ avec $\bigl(_{i}^{k}\bigr)$ : $L$ étant la transposée
+de $U$, ses indices sont échangés. Le changement d'indice doit être écrit ( $m = i - k$), et la symétrie
+du coefficient binomial invoquée avec sa condition de validité $0 \leq k \leq i$. Le contrôle sur $n = 2$ ne
 coûte rien et sécurise toute la sous-partie.
 
 ## Partie B — Étude d'une suite et d'une série entière
@@ -612,7 +649,8 @@ l'hérédité immédiate ; le même schéma appliqué à $\mathbb{Z}$ n'aurait p
 
 **Question 19**
 
-**S** ob **t** t **r** i **a** e **t** n **é** t **g** e **i** n **e.** facMtoêrmisaenstch $(n$ ém$-$ a $1$ d$)$ e$!$.récurrence double. Le calcul clé est $n\bigl(n!+(n-1)!\bigr) = (n+1)!$, qu'on
+**Stratégie.** Même schéma de récurrence double. Le calcul clé est $n\bigl(n!+(n-1)!\bigr) = (n+1)!$, qu'on
+obtient en factorisant $(n - 1)!$.
 
 **Rédaction.** Notons $\mathcal{Q}(n)$ : « $a_{n} \leq n!$ et $a_{n+1} \leq (n + 1)!$ ».
 Initialisation. $a_{0} = 1 = 0!$ et $a_{1} = 0 \leq 1 = 1!$ : $\mathcal{Q}(0)$ est vraie.
@@ -691,12 +729,13 @@ $0 1 2 3 4 5 6 7$
 $n$
 
 Figure 2: Les sommes partielles $S_{n} = \sum_{k=0}^{n} \frac{(-1)^{k}}{k!}$ encadrent alternativement $1/e \simeq 0,3679$ : les rangs
-pceaiqrsuipraernadul-'deenscsaudsr,elmesenratnegxstriêmmpeamiresnptarraepnidde.essous. L'écart $\vert S_{n} - 1/e\vert$ est majoré par $1/(n + 1)!$,
+pairs par au-dessus, les rangs impairs par en dessous. L'écart $\vert S_{n} - 1/e\vert$ est majoré par $1/(n + 1)!$,
+ce qui rend l'encadrement extrêmement rapide.
 
 **Commentaire du correcteur.** Le piège est de croire que le théorème des séries alternées suffit
 : dans sa formulation du programme, il conclut à la convergence et à rien d'autre. L'encadrement
-dlaemmaonndoétosn'oiebtdieen $\bigl(t_{\frac{1}{k!}}$ p $\bigr)$ ar: le'allreguemstednétcdroeissssaunitteesaaudjsaecnesntlaesr,geq,up'iulifsaquute $d_{\frac{1}{0!}}$ on $=$ c $r_{\frac{1}{1!}}$ éd $=$ ige $1$ r.—Atdt'eonùtiolenparuesmsiieàr
-
+demandé s'obtient par l'argument des suites adjacentes, qu'il faut donc rédiger. Attention aussi à
+la monotonie de $\bigl(\frac{1}{k!}\bigr)$ : elle est décroissante au sens large, puisque $\frac{1}{0!} = \frac{1}{1!} = 1$ — d'où le premier
 encadrement $S_{1} = 0 \leq \frac{1}{e} \leq 1 = S_{0}$, qui est bien large et non strict. Enfin, la limite ne se « devine »
 pas : elle se lit sur le développement en série entière de $e^{x}$ en $x = -1$.
 
@@ -705,10 +744,11 @@ pas : elle se lit sur le développement en série entière de $e^{x}$ en $x = -1
 **Stratégie.** L'égalité $a_{n} = n!S_{n}$ se prouve par récurrence double, en injectant la définition $S_{n+1} =$
 $S_{n} + \frac{(-1)^{n+1}}{(n+1)!}$ dans le calcul. La caractérisation comme plus proche entier découle ensuite de la
 
-tmoaujtojruasttioenin $\vert1$ su$/$ ffi $e-$ sa $Sn_{n}$ te $\vert$. $\leq \frac{1}{(n+1)!}$ obtenue en Q20 ; le rang $n = 1$ se traite à part, la majoration y étant
+majoration $\vert1/e-S_{n}\vert \leq \frac{1}{(n+1)!}$ obtenue en Q20 ; le rang $n = 1$ se traite à part, la majoration y étant
+tout juste insuffisante.
 
-**Rédaction.** Première partie. Notons $\mathcal{R}(n)$ : « $a_{n} = n\bigl(!S_{n}$ et $\bigr) a_{n+1} = (n + 1)!S_{n+1}$ ».
-Initialisation. $0!S_{0} = 1 \times 1 = 1 = a_{0}$ et $1!S_{1} = 1 \times 1 - 1 = 0 = a_{1}$ : $\mathcal{R}(0)$ est vraie.
+**Rédaction.** Première partie. Notons $\mathcal{R}(n)$ : « $a_{n} = n!S_{n}$ et $a_{n+1} = (n + 1)!S_{n+1}$ ».
+Initialisation. $0!S_{0} = 1 \times 1 = 1 = a_{0}$ et $1!S_{1} = 1 \times \bigl(1 - 1\bigr) = 0 = a_{1}$ : $\mathcal{R}(0)$ est vraie.
 Hérédité. Soit $n \in \mathbb{N}$ tel que $\mathcal{R}(n)$ soit vraie. Alors, en appliquant la relation de récurrence en
 $n + 1 \in \mathbb{N}^{\ast}$ :
 
@@ -716,13 +756,14 @@ $a_{n+2} = (n + 1)\bigl(a_{n+1} + a_{n}\bigr) = (n + 1)\bigl((n + 1)!S_{n+1} + n
 
 Or $S_{n} = S_{n+1} - \frac{(-1)^{n+1}}{(n + 1)!}$, donc $n!S_{n} = n!S_{n+1} - \frac{(-1)^{n+1}}{n + 1}$ et
 
-$a_{n+2} = (n + 1)\Bigl((n + 1)!S_{n+1} + n!S_{n+1} - \frac{(-1)^{n+1}}{n + 1}\Bigr)$
+$a_{n+2} = (n + 1) (n + 1)!S_{n+1} + n!S_{n+1} - \frac{(-1)^{n+1}}{n + 1}$
+$\Bigl( \Bigr)$
 
-$= (n + 1)S_{n+1}\bigl((n + 1)! + n!\bigr) -_{n}(-_{+2}1)^{n+1}$
-
-$= (n + 1)S_{n+1} (n + 2)n! + (-1)$ car $(n + 1)! + n! = (n + 2)n!$
+$= (n + 1)S_{n+1}\bigl((n + 1)! + n!\bigr) - (-1)^{n+1}$
+$= (n + 1)S_{n+1} (n + 2)n! + (-1)^{n+2}$ car $(n + 1)! + n! = (n + 2)n!$
 $= (n + 2)!S_{n+1} + (-1)^{n+2}$
-$= (n + 2)!\Bigl(S_{n+1} + \frac{(-1)^{n+2}}{(n + 2)!}\Bigr) = (n + 2)!S_{n+2}.$
+$= (n + 2)! S_{n+1} + \frac{(-1)^{n+2}}{(n + 2)!} = (n + 2)!S_{n+2}.$
+$\Bigl( \Bigr)$
 
 Donc $\mathcal{R}(n + 1)$ est vraie, et par récurrence
 
@@ -772,17 +813,17 @@ $a_{n} n_{\rightarrow}\sim_{+\infty} \frac{n!}{e}.$
 
 $\square$
 
-**C** »dé **o** sna **m** onms **m** ifno **e** ar **n** mt **t** e **a** eu **i** rr **r** l **e** neo **d** qnu **u** ont **c** ui **o** el.n **rr** tO **e**:n **c** c **t** r' **e** ee **u** smt **r** a**.** larqdQuéeufirenasittqiiuooenn ldc'oéequlur'étievq,aulmievnaatliesenosctnecnqo'uméicpdriaottiitpbaêlestr«eava $S$ ep $c^{n}$ pQ $\rightarrow$ liq1u9 $1$ é$/$ (e $ea$,deot $\leq$ necl $n$ le $a!)^{n}$ exe $\sim$ itgea $n$ v$!$ u$/$ en $e$ c
-
-$n$
+**Commentaire du correcteur.** Question courte, mais on n'écrit pas « $S_{n} \rightarrow 1/e$ donc $a_{n} \sim n!/e$
+» sans former le quotient : c'est la définition de l'équivalence qui doit être appliquée, et elle exige un
+dénominateur non nul. On remarquera que l'équivalent est compatible avec Q19 ( $a_{n} \leq n!$) et avec
 les valeurs numériques : $a_{6} = 265$ et $6!/e = 720/e \simeq 264,9$.
 
 **II — Étude d'une série entière**
 
 **Question 23**
 
-$r$ **St** $\geq$ **ra** $0$ **té** te **g** l **i** s **e** q**.** ueP $\bigl(o_{\frac{an}{n!}}$ ur $rl_{n}$ e $\bigr)$ rsaoyiotnb,oornnépea—rt deet loanduétfiilnisitei $o_{\frac{an}{n!}}$ n d $=$ u $S$ pro $\rightarrow$ gr $a_{\frac{1}{e}}$ m$/=$ m $0$ e —: bo $R$ rneéset plaoubror $r$ n $<$ e s $1$ u,pnéorineubroerndéees
-$n$
+**Stratégie.** Pour le rayon, on part de la définition du programme — $R$ est la borne supérieure des
+$r \geq 0$ tels que $\bigl(\frac{an}{n!}r^{n}\bigr)$ soit bornée — et on utilise $\frac{an}{n!} = S_{n} \rightarrow \frac{1}{e} /= 0$ : bornée pour $r < 1$, non bornée
 pour $r > 1$. Pour l'équation différentielle, on dérive terme à terme (licite dans l'intervalle ouvert de
 convergence) et on regroupe les coefficients de $x^{m}$ en injectant la relation de récurrence.
 
@@ -790,9 +831,10 @@ convergence) et on regroupe les coefficients de $x^{m}$ en injectant la relation
 
 $S_{n} \leq S_{0} = 1$ pour tout $n$ ainsi que $S_{n} \rightarrow \frac{1}{e} > 0$.
 
-• S $1_{-}$ i , $0R\leq\geq r 1<$. $1$ : $\vert c_{n}r^{n}\vert \leq r^{n} \leq 1$, la suite $(c_{n}r^{n})$ est bornée, donc $R \geq r$. En faisant tendre $r$ vers
-
-• pSai s $r$ b $>$ or $1$ né:e $c,_{n}$ d $ro^{n}$ n $\geq$ c $R\frac{1}{2e}\leq r^{n}r$.poEunr f $n$ aiasassnetztgenradnrde $r$ (pvueirssqu $1e_{+}$, $c_{n}R\rightarrow\leq \frac{1}{e}1$)., et $r^{n} \rightarrow +\infty$ : la suite $(c_{n}r^{n})$ n'est
+• Si $0 \leq r < 1$ : $\vert c_{n}r^{n}\vert \leq r^{n} \leq 1$, la suite $(c_{n}r^{n})$ est bornée, donc $R \geq r$. En faisant tendre $r$ vers
+$1^{-}$, $R \geq 1$.
+• Si $r > 1$ : $c_{n}r^{n} \geq \frac{1}{2e} r^{n}$ pour $n$ assez grand (puisque $c_{n} \rightarrow \frac{1}{e}$), et $r^{n} \rightarrow +\infty$ : la suite $(c_{n}r^{n})$ n'est
+pas bornée, donc $R \leq r$. En faisant tendre $r$ vers $1^{+}$, $R \leq 1$.
 
 D'où $R = 1$ .
 Équation différentielle. Sur l'intervalle ouvert de convergence $] - 1,1[$, la somme $s$ d'une série
@@ -807,7 +849,8 @@ Ensuite, sur $]-1,1[$ (où toutes les séries écrites convergent, ce qui autori
 
 $(1 - x)s^{\prime}(x) = \sum_{m=0}^{+\infty} \frac{a_{m+1}}{m!}x^{m} - \sum_{m=0}^{+\infty} \frac{a_{m+1}}{m!}x^{m+1} = \sum_{m=0}^{+\infty} \frac{a_{m+1}}{m!}x^{m} - \sum_{m=1}^{+\infty} \frac{a_{m}}{(m - 1)!}x^{m}$
 
-$= \frac{a_{1}}{0!} +\sum_{m=1}^{+\infty}\bigl(\frac{a_{m+1}}{m!} - \frac{a_{m}}{(m - 1)!}\bigr)x^{m}.$
+$= \frac{a_{1}}{0!} +\sum_{m=1}^{+\infty} \frac{a_{m+1}}{m!} - \frac{a_{m}}{(m - 1)!} x .$
+$\bigl( \bigr) m$
 
 $\{_{=}\}\{_{0}\}$
 
@@ -820,13 +863,17 @@ $(1 - x)s^{\prime}(x) = \sum_{m=1}^{+\infty} \frac{a_{m-1}}{(m - 1)!}x^{m} = x\s
 
 Ainsi $(1 - x)s^{\prime}(x) - xs(x) = 0$ sur $] - 1,1[$ et $s(0) = 1$ :
 
-$s$ est solution sur $] - 1,1[$ du système $\Bigl\{y(1(0-) =x)y1^{\prime}.- xy = 0$
+$\Bigl\{ \prime$
+$(1 - x)y - xy = 0$
+$s$ est solution sur $] - 1,1[$ du système
+$y(0) = 1.$
 
 $\square$
 
 **Commentaire du correcteur.** Deux exigences. (i) Le rayon : il faut traiter les deux inégalités
-n $R$ la'e $\geq$ lsitm $1$ pitaeestqg $R$ urai $\leq$ tduoi $1$ tn.enL:e'ea $R$ lrleg $\leq$ usme $1$ jeu—nstti«sfiaen $c^{n}$ spa $\rightarrow$ erllele$,^{\frac{1}{e}}$ to$/=$ hné $0$ onre»èmpseeeurdttudriaceonnusrclsoenssucdlrueluraex.sso(emini)ms,Lemadad'iuésnrciev'easséttrioilenaetnneotrinmè-rene,uàlvlaitteléarbmdleee
-
+$R \geq 1$ et $R \leq 1$. L'argument « $c_{n} \rightarrow \frac{1}{e} /= 0$ » sert dans les deux sens, mais c'est la non-nullité de
+la limite qui donne $R \leq 1$ — sans elle, on ne peut rien conclure. (ii) La dérivation terme à terme
+n'est pas gratuite : elle se justifie par le théorème du cours sur la somme d'une série entière, valable
 sur l'intervalle ouvert de convergence. Le décalage d'indice ( $m = n - 1$) est le lieu des fautes ; on
 contrôle le résultat en comparant les termes constants : $(1 - x)s^{\prime}(x)$ a pour terme constant $a_{1} = 0$,
 et $xs(x)$ aussi.
@@ -886,8 +933,8 @@ vaut $1$.
 
 **Commentaire du correcteur.** Trois précautions. (i) Diviser par $1 - x$ suppose $x /= 1$ : le dire,
 et rappeler que l'on travaille sur $] - 1,1[$. (ii) La primitive $-ln(1 - x)$ s'écrit sans valeur absolue
-$K$ parncee qsueed $1$ ev$-$ in $x$ e $>$ pa $0$ ss:urla $I$ c;oéncdriirteio$-$ n $lyn(\vert01)-=x\vert1$ nd'eositt pêatrsefaaupxplmiqauiéseoàblilg'eexàprdeisssciuonterg.én(iéiir)alLea. cLoansftoarnmtee
-
+parce que $1-x > 0$ sur $I$ ; écrire $-ln\vert1-x\vert$ n'est pas faux mais oblige à discuter. (iii) La constante
+$K$ ne se devine pas : la condition $y(0) = 1$ doit être appliquée à l'expression générale. La forme
 du résultat est à retenir : $\frac{1}{1-x}$ est la série génératrice exponentielle des $n!$, et $e^{-x}$ celle des signes
 alternés — c'est cette factorisation que la question 25 va exploiter.
 
@@ -916,12 +963,16 @@ $\frac{\forall k \in , s (0) = a_{k}.}{x}$
 
 Formule de Leibniz. Les fonctions $x \mapsto e$ et $s$ sont de classe $\mathcal{C}^{\infty}$ sur $] - 1,1[$ ; la formule de
 Leibniz donne, pour $p \in \mathbb{N}$,
-$f^{(p)}(0) = \bigl(e^{\bullet}s\bigr)^{(p)}(0) = \sum_{k=0}^{p}\bigl(kp\bigr)\bigl(e^{\bullet}\bigr)^{(p-k)}(0)s^{(k)}(0) = \sum_{k=0}^{p}\bigl(kp\bigr)e^{0} a_{k} = \sum_{k=0}^{p}\bigl(kp\bigr)a_{k},$
+$f (0) = \bigl(e s\bigr) (0) = \sum_{k=0}^{p} \bigl(e \bigr) (0)s (0) = \sum_{k=0}^{p} e a_{k} = \sum_{k=0}^{p} a_{k},$
+$(_{p)} \bullet (_{p)} \bigl(p\bigr) \bullet (_{p-k)} (_{k)} \bigl(p\bigr) 0 \bigl(p\bigr)$
+$k k k$
 
 puisque toutes les dérivées de l'exponentielle valent $e^{x}$, donc $1$ en $0$.
 En rapprochant les deux expressions de $f^{(p)}(0)$ :
 
-$\forall p \in \mathbb{N},$ en particulier $\forall p \in \left[0,n\right], p! = \sum_{k=0}^{p}\bigl(kp\bigr)a_{k}.$
+$\forall p \in \mathbb{N},$ en particulier $\forall p \in \left[0,n\right], p! = \sum_{k=0}^{p} a_{k}.$
+$\bigl(p\bigr)$
+$k$
 
 Contrôle. $p = 3$ : $\bigl(_{0}^{3}\bigr)a_{0} + \bigl(_{1}^{3}\bigr)a_{1} + \bigl(_{2}^{3}\bigr)a_{2} + \bigl(_{3}^{3}\bigr)a_{3} = 1 + 0 + 3 + 2 = 6 = 3! \checkmark$. $\square$
 
@@ -941,17 +992,19 @@ ensuite un arc $i \rightarrow \sigma(i)$ pour chaque $i$.
 
 **Rédaction.** Notons $N$ la matrice de la figure 4 de l'énoncé. Ligne par ligne :
 
-$\left(10 00 00 01\right)$
-
-$N = \left(0 0 1 0\right) =\Rightarrow \sigma(1) = 1, \sigma(2) = 4, \sigma(3) = 3, \sigma(4) = 2.$
-
+$\left(1 0 0 0\right)$
+$0 0 0 1$
+$N = \left( \right) =\Rightarrow \sigma(1) = 1, \sigma(2) = 4, \sigma(3) = 3, \sigma(4) = 2.$
+$0 0 1 0$
 $0 1 0 0$
 
-bLie-bgoruapclhee( $G2 (\rightarrow\sigma)4$ c $\rightarrow$ om $2$ p)o.rte donc les arcs $1 \rightarrow 1$, $2 \rightarrow 4$, $3 \rightarrow 3$ et $4 \rightarrow 2$ : deux boucles ( $1$ et $3$) et une
+Le graphe $G(\sigma)$ comporte donc les arcs $1 \rightarrow 1$, $2 \rightarrow 4$, $3 \rightarrow 3$ et $4 \rightarrow 2$ : deux boucles ( $1$ et $3$) et une
+bi-boucle ( $2 \rightarrow 4 \rightarrow 2$).
 
 $1 3 2 4$
 
-boucle boucle bi-boucle
+boucle boucle
+bi-boucle
 
 Figure 4: Le graphe $G(\sigma)$ de la permutation $\sigma \in \mathcal{S}_{4}$ de la figure 4 de l'énoncé : $\sigma(1) = 1$, $\sigma(2) = 4$,
 $\sigma(3) = 3$, $\sigma(4) = 2$.
@@ -975,20 +1028,23 @@ puis on place un $1$ en position $(i,\sigma(i))$ de chaque ligne.
 • l'arc droit va de $3$ vers $1$ (pointe sur $1$) : $\sigma(3) = 1$ ;
 • la boucle sur $5$ : $\sigma(5) = 5$.
 
-mLaatpriecremruetpartéisoennt $\sigma$ at $\in$ ive $\mathcal{S},^{5}$ doenstt dlaonlicgnlee $i$ cypcolerte $1$ u $\rightarrow$ n u $2$ n $\rightarrow$ ique $4 1\rightarrow$ en $3$ c $\rightarrow$ olon $1$ naec $\sigma$ co $($ m $i)$,peasgtné du point fixe $5$. Sa
+La permutation $\sigma \in \mathcal{S}_{5}$ est donc le cycle $1 \rightarrow 2 \rightarrow 4 \rightarrow 3 \rightarrow 1$ accompagné du point fixe $5$. Sa
+matrice représentative, dont la ligne $i$ porte un unique $1$ en colonne $\sigma(i)$, est
 
-$\left(00 10 00 01 00\right)$
+$\left(0 1 0 0 0\right)$
+$0 0 0 1 0$
+$M(\sigma) = \left(1 0 0 0 0\right).$
 
-$M(\sigma) = \left(\left(10 00 01 00 00\right)\right).$
-
+$\left(0 0 1 0 0\right)$
 $0 0 0 0 1$
 
 Contrôle. Chaque ligne et chaque colonne contient exactement un $1$ — condition nécessaire pour
 une matrice de permutation, $\sigma$ étant bijective. $\square$
 
 **Commentaire du correcteur.** La seule difficulté est la lecture du sens des arcs : le cycle de la
-fidergirsuepruoersititnoiouvnirsnidbeeledssasinnisél'eol.ensLneienresco $1$ lnet $\rightarrow$ rcôylc $2$ elep $\rightarrow$ aàs $4$.l'eL $\rightarrow$ nevce $3$ orsn $\rightarrow$ tdroô $1$ nl,enc«e'eus $M$ tn- $($ às $\sigma$-ed$)$ u $i^{\top}$ rl,e $1$ sdpoaiatnrsllailgenmseeanetrtsicpterairgdoceno $\sigma$ loo $m^{-}n^{1}$ néte(rQi»q2un9ee) pd—oétueurcntlaee
-
+figure tourne dans le sens $1 \rightarrow 2 \rightarrow 4 \rightarrow 3 \rightarrow 1$, c'est-à-dire dans le sens trigonométrique pour la
+disposition dessinée. Lire le cycle à l'envers donne $M(\sigma)^{\top}$, soit la matrice de $\sigma^{-1}$ (Q29) — une
+erreur invisible si l'on ne contrôle pas. Le contrôle « un seul $1$ par ligne et par colonne » ne détecte
 pas cette inversion ; c'est la pointe des flèches qui tranche.
 
 II — Propriétés
@@ -1000,7 +1056,10 @@ de Kronecker : la somme se réduit alors à un unique terme.
 
 **Rédaction.** Pour une permutation $\tau \in \mathcal{S}_{n}$, la définition s'écrit
 
-$M(\tau)_{i,j} = \Bigl\{10$ ssiin $j$ on $=$, $\tau(i)$ c'est-à-dire $M(\tau)_{i,j} = \delta_{j,\tau(i)},$
+$\Bigl\{$
+$1$ si $j = \tau(i)$
+$M(\tau)_{i,j} =$ c'est-à-dire $M(\tau)_{i,j} = \delta_{j,\tau(i)},$
+$0$ sinon,
 
 où $\delta$ désigne le symbole de Kronecker ( $\delta_{a,b} = 1$ si $a = b$, $0$ sinon).
 Soit $(i,j) \in \left[1,n\right]^{2}$. Alors
@@ -1065,7 +1124,8 @@ définition d'une matrice orthogonale.
 $\bigl(M(\sigma)^{2}\bigr)_{i,j} = \sum_{k=1}^{n}M(\sigma)_{i,k}M(\sigma)_{k,j} = \sum_{k=1}^{n}\delta_{k,\sigma(i)} \delta_{j,\sigma(k)}.$
 
 Seul le terme d'indice $k = \sigma(i)$ peut être non nul, et il vaut $\delta_{j,\sigma(\sigma(i))} = \delta_{j,\sigma}2_{(i)} = M(\sigma^{2})_{i,j}$.
-deux(Obnijevcétriiofinesaduep $\left[$ a $1$ s$,$ s $n$ a $\right]$ gedaqnuselu $\sigma i^{2}$-m $=$ êm $\sigma$ e $\circ$, $\sigma$ ceeqstuibdieonnnueneunpesremnsutàat $M$ ion $(\sigma d_{2})$ e.) $\left[1,n\right]$, comme composée de
+(On vérifie au passage que $\sigma^{2} = \sigma \circ \sigma$ est bien une permutation de $\left[1,n\right]$, comme composée de
+deux bijections de $\left[1,n\right]$ dans lui-même, ce qui donne un sens à $M(\sigma^{2})$.)
 
 D'où
 $M(\sigma^{2}) = M(\sigma)^{2}.$
@@ -1088,44 +1148,49 @@ de la figure 4 de l'énoncé, celle de la question 26 — ce que confirme le cal
 $det(XI_{4} - N)$ par développement, puis on compare la dimension du sous-espace propre associé à $1$
 à sa multiplicité.
 
-**Rédaction.** Lectu $\left($ re $1$ de $0$ l'é $0$ non $0$ c $\right)$ é. On traite la matrice $N$ de la figure 4 de l'énoncé, introduite à la
-
+**Rédaction.** Lecture de l'énoncé. On traite la matrice $N$ de la figure 4 de l'énoncé, introduite à la
+$\left(1 0 0 0\right)$
 $0 0 0 1$
-question 26 : $N = \left(0 0 1 0\right)$.
-
+question 26 : $N = \left( \right)$.
+$0 0 1 0$
 $0 1 0 0$
 Polynôme caractéristique.
 
-$\left(X 0- 1 X0 00 -01\right)$
-
-$XI4 - N = \left( 0 0 X - 1 0 \right).$
-
+$\left(X - 1 0 0 0 \right)$
+$0 X 0 -1$
+$XI_{4} - N = \left( \right).$
+$0 0 X - 1 0$
 $0 -1 0 X$
 
 En développant selon la première colonne (qui n'a qu'un coefficient non nul) :
 
-$\chi_{N}(X) = (X - 1)det\left(\left(-X01 X 00- 1 -X01\right)\right),$
+$\left( X 0 -1\right)$
+$\chi_{N}(X) = (X - 1)det\left( 0 X - 1 0 \right),$
+$-1 0 X$
 
 puis en développant ce déterminant $3 \times 3$ selon sa deuxième ligne :
 
-$\chi_{N}(X) = (X - 1)(X - 1)det\bigl(-X1 -X1\bigr) = (X - 1)^{2}\bigl(X^{2} - 1\bigr) = (X - 1)^{3}(X + 1).$
+$\bigl( X -1\bigr) 2\bigl( 2 \bigr) 3$
+$\chi_{N}(X) = (X - 1)(X - 1)det = (X - 1) X - 1 = (X - 1) (X + 1).$
+$-1 X$
 
 $\chi_{N} = (X - 1)^{3}(X + 1).$
 
 Diagonalisabilité. $\chi_{N}$ est scindé sur $\mathbb{R}$, de racines $1$ (multiplicité $3$) et $-1$ (multiplicité $1$). Le
 critère du cours s'applique : $N$ est diagonalisable si et seulement si, pour chaque valeur propre, la
-dimension du sous-esp $\left($ ace propre égale $\right)$ la multiplicité.
-$0 0 0 0$
+dimension du sous-espace propre égale la multiplicité.
+$\left(0 0 0 0 \right)$
 $0 -1 0 1$
-• $\lambda = 1$ : $N - I_{4} = \left(0 0 0 0 \right)$. Les lignes $2$ et $4$ sont opposées et les lignes $1$ et $3$ nulles,
-
+• $\lambda = 1$ : $N - I_{4} = \left( \right)$. Les lignes $2$ et $4$ sont opposées et les lignes $1$ et $3$ nulles,
+$0 0 0 0$
 $0 1 0 -1$
 donc $rg(N - I_{4}) = 1$ et $dimker(N - I_{4}) = 4 - 1 = 3$, égal à la multiplicité.
 • $\lambda = -1$ : la multiplicité vaut $1$, et la dimension du sous-espace propre est toujours comprise entre
 $1$ et la multiplicité ; elle vaut donc $1$.
 La somme des dimensions vaut $3 + 1 = 4$ : $N$ **est diagonalisable**.
 Cohérence avec le théorème. La question 26 a montré que $G(\sigma)$ ne contient que deux boucles
-(d $1$ iageton $3$ a)liseatbulene: **c** b**'** i **e**-b **st** ou **b** c **i** l **e** e **n** ( $2$ **ce** $\rightarrow$ **qu** $4$**'o** $\rightarrow$ **n t** $2$ **r**) **o**. **u** L **ve** e.théorème annoncé prédit donc que $M(\sigma) = N$ es $\square$ t
+( $1$ et $3$) et une bi-boucle ( $2 \rightarrow 4 \rightarrow 2$). Le théorème annoncé prédit donc que $M(\sigma) = N$ est
+diagonalisable : **c'est bien ce qu'on trouve**. $\square$
 
 **Commentaire du correcteur.** Le développement du déterminant doit exploiter les zéros : partir
 de la première colonne ramène à un déterminant $3 \times 3$, puis à un $2 \times 2$. Deux contrôles gratuits
@@ -1145,9 +1210,8 @@ valeur propre et $X \in \mathcal{M}_{n,1}(\mathbb{R})$, $X /= 0$, tel que $MX = 
 
 D'après Q29, $M^{-1} = M^{\top}$, donc $M^{\top}M = M^{-1}M = I_{n}$.
 Première façon. $X^{\top}M^{\top}MX = X^{\top}I_{n}X = X^{\top}X = \Vert X\Vert^{2}$.
-Seconde façon $\bigl($. $2X^{\top}M\bigr)^{\top}MX_{2} = (MX)^{\top}(MX) = (\lambda X)_{2}^{\top}(\lambda X) = \lambda^{2} X^{\top}X = \lambda^{2}\Vert X\Vert^{2}$.
-
-En égalant : $\lambda - 1 \Vert X\Vert = 0$. Comme $X /= 0$, $\Vert X\Vert > 0$, d'où
+Seconde façon. $X^{\top}M^{\top}MX = (MX)^{\top}(MX) = (\lambda X)^{\top}(\lambda X) = \lambda^{2} X^{\top}X = \lambda^{2}\Vert X\Vert^{2}$.
+En égalant : $\bigl(\lambda^{2} - 1\bigr)\Vert X\Vert^{2} = 0$. Comme $X /= 0$, $\Vert X\Vert^{2} > 0$, d'où
 
 $\lambda^{2} = 1,$ c'est-à-dire $\lambda \in \{-1,1\}.$
 
@@ -1169,19 +1233,21 @@ regrouper les $+1$ en tête, ce qui est encore une similitude.
 **Rédaction.** Notons $M = M(\sigma)$, supposée diagonalisable. Il existe donc $P \in GL_{n}(\mathbb{R})$ et $\Delta =$
 $diag(\lambda_{1},...,\lambda_{n})$ telles que $M = P\Delta P^{-1}$, les $\lambda_{i}$ étant les valeurs propres de $M$ répétées selon leur
 multiplicité.
-$q \in$ D $\left[0$'a$,n$ pr $\right]$ èestQ $n$ 3$-$ 2, $q\lambda i_{i}$ n $\in$ dic $\{$ e$-$ s $1$ v$,$ é $1$ r $\}$ ifiepnotur $\lambda$ to $=$ ut$-i1$.. Notons $q$ le nombre d'indices $i$ tels que $\lambda_{i} = 1$ ; alors
-$i$
+D'après Q32, $\lambda_{i} \in \{-1,1\}$ pour tout $i$. Notons $q$ le nombre d'indices $i$ tels que $\lambda_{i} = 1$ ; alors
+$q \in \left[0,n\right]$ et $n - q$ indices vérifient $\lambda_{i} = -1$.
+
 Quitte à permuter les colonnes de $P$ (c'est-à-dire à réordonner la base de vecteurs propres, ce
 qui revient à remplacer $P$ par $PQ$ et $\Delta$ par $Q^{-1}\Delta Q$ pour une matrice de permutation $Q$ — encore
 une similitude), on peut supposer que les $q$ premiers $\lambda_{i}$ valent $1$ et les $n - q$ suivants $-1$. Ainsi
 
-$\left(1$ . $\right) \right\}$
-$\left($ .. $1 \right) \right\}q$ fois
+$\left(1 \right)$
+$\right\}$
+$\left($ ... $\right) q$ fois
 
-$\exists q \in \left[0,n\right], M(\sigma)$ est semblable à $\Delta_{q} = \left( -1 \right) \right\}$
-
-$\left($ ... $\right) \right\}n - q$ fois
-
+$\exists q \in \left[0,n\right], M(\sigma)$ est semblable à $\Delta_{q} = \left( 1 \right) \right\}$
+$-1 \right\}$
+$\left($ ... $\right) n - q$ fois
+$\right\}$
 $-1$
 
 $\square$
@@ -1189,8 +1255,8 @@ $\square$
 **Commentaire du correcteur.** Deux points souvent escamotés. (i) Les coefficients diagonaux
 d'une matrice diagonale semblable à $M$ sont les valeurs propres de $M$ (avec multiplicités) : c'est ce
 qui autorise à leur appliquer Q32. (ii) Le regroupement des $+1$ en tête n'est pas gratuit : il faut dire
-qLues'ucnaesp $q$ e $=$ rm $0$ ut(a $M$ tio $=$ n d$-$ e $I$ s v)eectte $q$ u $=$ rs $n$ de( $M$ la b $=$ as $I$ e )esstounnt acdhmanisgseimbleens,t dd'eoùba $q$ se $\in$, d $\left[0$ o$,$ n $n$ c $\right]$ pertésneornve $\left[1$ la$,n$ si$-$ mi $1$ li $\right]$ t.ude.
-$n n$
+qu'une permutation des vecteurs de la base est un changement de base, donc préserve la similitude.
+Les cas $q = 0$ ( $M = -I_{n}$) et $q = n$ ( $M = I_{n}$) sont admissibles, d'où $q \in \left[0,n\right]$ et non $\left[1,n - 1\right]$.
 
 **Question 34**
 
@@ -1207,9 +1273,11 @@ admet que $M$ est une bijection de $\mathcal{S}_{n}$ sur $M(\mathcal{S}_{n})$, e
 
 $\sigma^{2} = id.$
 
-et pSotsrouncstu $j$ re $=$ d $\sigma$ e $(Gi)$. $(\sigma)$. Les arcs de $G(\sigma)$ sont exactement les $i \rightarrow \sigma(i)$ pour $i \in \left[1,n\right]$. Soit $i \in \left[1,n\right]$
-
-•• SS $j$ ii $\rightarrow jj =/=i$ a $ii$ v:e:cla' $j$ alor$/=$ rcs $ii\sigma\rightarrow$ f $($ o $j$ r$)i$ m $=$ eesnt $\sigma$ tu $\bigl($ u $\sigma$ nn $($ ee $i)$ b $\bigr)$ boiu $=$-bclo $\sigma$ eu$.^{2}$ c $($ l $i$ e$)$. $= i$, donc l'arc $j \rightarrow i$ existe aussi ; les deux arcs $i \rightarrow j$ et
+Structure de $G(\sigma)$. Les arcs de $G(\sigma)$ sont exactement les $i \rightarrow \sigma(i)$ pour $i \in \left[1,n\right]$. Soit $i \in \left[1,n\right]$
+et posons $j = \sigma(i)$.
+• Si $j = i$ : l'arc $i \rightarrow i$ est une boucle.
+• Si $j /= i$ : alors $\sigma(j) = \sigma\bigl(\sigma(i)\bigr) = \sigma^{2}(i) = i$, donc l'arc $j \rightarrow i$ existe aussi ; les deux arcs $i \rightarrow j$ et
+$j \rightarrow i$ avec $j /= i$ forment une bi-boucle.
 
 Tout arc de $G(\sigma)$ est donc une boucle ou fait partie d'une bi-boucle :
 
@@ -1231,11 +1299,11 @@ annulateurs (hors programme en TSI) : la décomposition $x = \frac{x+Mx}{2} + \f
 que $\mathbb{R}^{n}$ est somme des sous-espaces propres — c'est l'argument du cours identifiant les symétries
 comme endomorphismes diagonalisables.
 
-**R** et **é** $j$ **d** $=$ **ac** $\sigma$ **ti** $($ **o** $i)$ **n**,**.** deSsuoprtpeoqsounes $i$ q $\rightarrow$ ue $jG$ e $($ s $\sigma$ t$)$ unneacrco.ntienne que des boucles ou des bi-boucles. Soit $i \in \left[1,n\right]$
-
+**Rédaction.** Supposons que $G(\sigma)$ ne contienne que des boucles ou des bi-boucles. Soit $i \in \left[1,n\right]$
+et $j = \sigma(i)$, de sorte que $i \rightarrow j$ est un arc.
 • Si cet arc est une boucle, $j = i$ donc $\sigma^{2}(i) = \sigma(i) = i$.
-• $\sigma$ S $i_{2}$ n $($ o $i)$ n $=$ il $\sigma$ a $($ p $j$ p$)$ a $=$ rt $i$ i.ent à une bi-boucle : $j /= i$ et l'arc $j \rightarrow i$ existe, c'est-à-dire $\sigma(j) = i$, donc
-
+• Sinon il appartient à une bi-boucle : $j /= i$ et l'arc $j \rightarrow i$ existe, c'est-à-dire $\sigma(j) = i$, donc
+$\sigma^{2}(i) = \sigma(j) = i$.
 Dans les deux cas $\sigma^{2}(i) = i$ ; ceci valant pour tout $i$, $\sigma^{2} = id$.
 Par Q30, $M(\sigma)^{2} = M(\sigma^{2}) = M(id) = I_{n}$. Notons $M = M(\sigma)$ et montrons que $M$ est
 diagonalisable.
@@ -1304,39 +1372,38 @@ l'être aussi.
 $\vert G(\mathcal{S}_{n})\vert = \vert\mathcal{S}_{n}\vert = n!$
 
 (le nombre de bijections d'un ensemble à $n$ éléments dans lui-même vaut $n!$).
-$X$ Vesatleluernsodmeb $X$ r $e_{n}$ d. eUpnoeinbtsouficxleesddee $G\sigma($. $\sigma$ C$)$ 'eessttuunnaerncti $i$ er $\rightarrow$ de $i$, $\left[$ c $0$'$,$ e $n$ st $\right]$-.à-dire un indice $i$ tel que $\sigma(i) = i$ :
-$n$
-déleém $\left[$ M $1$ e$,$ no $n$ tn $\right]$ tnr $\backslash$ oo $\{$ nn $i$ sfi $\}$ qxués.eurLlaacevrtaesleetnursircetm $n$ iob$-$ nled $1$.eCn $\sigma$'oemsàtm $\left[$ j $1$ ae$,$ m $n\sigma\right]$ a $\backslash$ iess $\{$ ta $i_{0}$ ti $\}$ ntejeienscttteilv.'iedS,ei $\sigma$ n $\sigma($ t $i$ itfié$)$ x,ende $n$ onp$-$ ceu $\sigma1$ tpéêlrtéermnedeanudtcésu,jànnetootduoetnescse $i$ l $s^{0}$ esvl'avulaenluieqrusures:
-
-$0 0$
+Valeurs de $X_{n}$. Une boucle de $G(\sigma)$ est un arc $i \rightarrow i$, c'est-à-dire un indice $i$ tel que $\sigma(i) = i$ :
+$X_{n}$ est le nombre de points fixes de $\sigma$. C'est un entier de $\left[0,n\right]$.
+Montrons que la valeur $n - 1$ n'est jamais atteinte. Si $\sigma$ fixe $n - 1$ éléments, notons $i_{0}$ l'unique
+élément non fixé. La restriction de $\sigma$ à $\left[1,n\right]\backslash\{i_{0}\}$ est l'identité, donc $\sigma$ prend déjà toutes les valeurs
+de $\left[1,n\right] \backslash \{i_{0}\}$ sur cet ensemble. Comme $\sigma$ est injective, $\sigma(i_{0})$ ne peut être aucune de ces valeurs :
 nécessairement $\sigma(i_{0}) = i_{0}$, ce qui contredit le choix de $i_{0}$.
-$m$ agir $=$ Rséu $0$ cri(plpereosrq $m$ muue $=$ mtae $n$ tnio$-$ tn, $j$ tdoreuetsle'teanvnastelsemuubrnlee $j$ pv $\in$ eidr $\left[$ me $0$)$,$ u $n$ ett $\right]$ at $\backslash$ pioo $\{$ nu $n$ rs$-$ a $m$ n $1$ s $\}\geq$ peo $2$ sitn(taletfitxceeyin.ctlUeen: $c$ eot $\rightarrow$ nellfie $c$ xpee $\rightarrow j$ rmé $\cdot$ lué $\cdot$ tm $\cdot$ a $\rightarrow$ teinotn $c$ s eext $\rightarrow$ islt'oe $c$ npfonau'iart
-
-$1 2 m 1$
+Réciproquement, toute valeur $j \in \left[0,n\right] \backslash \{n - 1\}$ est atteinte : on fixe $j$ éléments et l'on fait
+agir sur les $m = n - j$ restants une permutation sans point fixe. Une telle permutation existe pour
+$m = 0$ (permutation de l'ensemble vide) et pour $m \geq 2$ (le cycle $c_{1} \rightarrow c_{2} \rightarrow \cdot\cdot\cdot \rightarrow c_{m} \rightarrow c_{1}$ n'a
 aucun point fixe) ; le seul cas exclu est $m = 1$, soit $j = n - 1$.
 
 $\frac{X_{n}(\Omega) = \left[0,n\right] \backslash \{n - 1\}.}{r n = 2, \{0,2\} : conforme au}$
 
 (Pour $n = 1$ cela donne $\{1\}$, et pou dénombrement direct.) $\square$
 
-**C**:d' **o** el'x **m** écnl **m** ouns **e** ico **n** én **t** d **a** de **ir** em **e** $n$ an **d**$-$ d **u** e $1$ **c** l **o**'tei **r** ne **r** ns **e** et **c** m **t** eb **e** nl **u** et **r** r**.** doeissLlvaiganlreéeupsrosentsperrei«speos $\left[$ s, $0$ e$,$ p $n$ sau $\right]$ sr»ulnaessetenfusaleuemsisbneljeeectqtuicvi'eitlséet.slecOopnnitèipgerenetnd.derLlaa'agqraguruedmseteiodnnet
-
+**Commentaire du correcteur.** La réponse « $\left[0,n\right]$ » est fausse et c'est le piège de la question
+: l'énoncé demande l'ensemble des valeurs prises, pas un ensemble qui les contient. L'argument
+d'exclusion de $n - 1$ tient en trois lignes et repose sur la seule injectivité. On prendra garde de
 justifier aussi la réciproque, sans quoi on n'a montré qu'une inclusion.
 
 **Question 37**
 
 **Stratégie.** On dénombre les permutations ayant exactement $j$ points fixes : on choisit l'ensemble
-d( $b$ es popinotsssifibxileitsés() $\bigl(._{j}^{n}\bigr)$ Ilpfoasustibaiulitpérsé),alpaubilse ucnoreripgeerrmlautcaotniovnenstaionns psuorin $b$ t fi. xe des $n - j$ éléments restants
-
-$n-j 0$
+des points fixes ( $\bigl(_{j}^{n}\bigr)$ possibilités), puis une permutation sans point fixe des $n - j$ éléments restants
+( $b_{n-j}$ possibilités). Il faut au préalable corriger la convention sur $b_{0}$.
 
 **Rédaction. Remarque préalable sur l'énoncé.** L'énoncé pose « par convention $b_{0} = 0$ ». Cette
-caolonrvseqnutieon $X$ ren $=$ d $n$ laefsotrrméaulliesédepmaralnadséeeuflaeupsseermpuoutart $j$ io $=$ n $ind$,: dle'omùe $P$ m $($ b $X$ re d $=$ e $n$ d$)$ ro $=$ ite $1/$ v $n$ a$!$ u$/=$ dra $0$ i.tE $\bigl(_{n}^{n}$ ll $\bigr)$ e $b_{0}$ c$/$ o $n$ nt$!$ r $=$ ed $0$ it,
-
-$n n$
-éc $b$ goan $=$ ldeum $0$ i)re.anitLtalàac $b$ fo $o_{1}$ nrv $=$ meun $1$ lt,eioadnleocrQosh3qé8ureeennltae $p$ s— $=$ eu $0$ leet(qplauerismdeuuonlteantqeirouaniitrde $0$ en$!$ d $\left[=$ e $1,$ v $b1^{0}$ r $\right]$,aieseosstitlle' $1$ sid $=$ qeun $0$ at)ittreéet, fqloeursimvauallueeusnreqsubdioesuuQcilve3e,9nd(toe—nllce
-
-$1$
+convention rend la formule demandée fausse pour $j = n$ : le membre de droite vaudrait $\bigl(_{n}^{n}\bigr)b_{0}/n! = 0$,
+alors que $X_{n} = n$ est réalisé par la seule permutation $id$, d'où $P(X_{n} = n) = 1/n! /= 0$. Elle contredit
+également la formule de Q38 en $p = 0$ (qui donnerait $0! = b_{0}$, soit $1 = 0$) et les valeurs de Q39 (elle
+conduirait à $b_{1} = 1$, alors que la seule permutation de $\left[1,1\right]$ est l'identité, qui a une boucle, donc
+$b_{1} = 0$). La convention cohérente — et la seule qui rende vraies les quatre formules qui suivent —
 est
 $b_{0} = 1$
 
@@ -1346,16 +1413,20 @@ adopte ; tout le reste de la partie D est inchangé.
 Démonstration. L'univers est $G(\mathcal{S}_{n})$, muni de la probabilité uniforme (le graphe est « choisi de façon
 aléatoire »), de cardinal $n!$ par Q36. Via la bijection $G$, cela revient à tirer $\sigma$ uniformément dans
 $\mathcal{S}_{n}$, et $X_{n}$ est le nombre de points fixes de $\sigma$ (Q36).
-est dSéotiter $j$ m $\in$ in $\left[$ é $0$ e$,$ d $n$ e $\right]$.faDçoénnoumnbiqrounesplaers l $\sigma$ a $\in$ do $\mathcal{S}n_{n}$ néaeya: nt exactement $j$ points fixes. Une telle permutation
+Soit $j \in \left[0,n\right]$. Dénombrons les $\sigma \in \mathcal{S}_{n}$ ayant exactement $j$ points fixes. Une telle permutation
+est déterminée de façon unique par la donnée :
 
-•• dsdteeablla'leenrelsesetmcroibcmlteipo $F$ lnémd $\subset$ een $\left[\sigma1$ ta$,$ à $n$ ir $\right]\left[$ e $1$ d $\left[,1$ e $n,\right]$ s $n$ e $\backslash\right]$ s $F\backslash$ p $F$.oiC,ndtosemficmxaeerds $\sigma$,inaeavsletc $n$ u $\vert-$ n $F$ e $j\vert$ b, $=$ iejte $j$ cy:tiioinlndyufiaixta $\bigl($ u $n^{n j}$ nt $\bigr)$ e $F$ cpheporioxminu;ttaptaironposiannts, eploleinltaifisxsee
-
+• de l'ensemble $F \subset \left[1,n\right]$ de ses points fixes, avec $\vert F\vert = j$ : il y a $\bigl(_{j}^{n}\bigr)$ choix ;
+• de la restriction de $\sigma$ à $\left[1,n\right] \backslash F$. Comme $\sigma$ est une bijection fixant $F$ point par point, elle laisse
+stable le complémentaire $\left[1,n\right] \backslash F$, de cardinal $n - j$, et y induit une permutation sans point fixe
 (sinon $\sigma$ aurait un point fixe hors de $F$). Réciproquement toute permutation sans point fixe de ce
 complémentaire convient. Le nombre de telles permutations ne dépend que du cardinal $n - j$ de
 l'ensemble : c'est $b_{n-j}$ (pour $n - j = 0$, c'est $b_{0} = 1$).
-Cexeasctdemeuexntc $j$ hopioxinéttsafinxtesi.ndEénpeénqduaipnrtos,balbeiliptér,incipe multiplicatif donne $\bigl(_{j}^{n}\bigr)b_{n-j}$ permutations à
+Ces deux choix étant indépendants, le principe multiplicatif donne $\bigl(_{j}^{n}\bigr)b_{n-j}$ permutations à
+exactement $j$ points fixes. En équiprobabilité,
 
-$\bigl(n\bigr)b_{n-j}$
+$\bigl(n\bigr)$
+$b_{n-j}$
 $\forall j \in \left[0,n\right], P(X_{n} = j) = \frac{j}{n!}$
 
 $\square$
@@ -1377,31 +1448,36 @@ probabilités vaut $1$ » est immédiat et détecte toute erreur d'indice.
 elle donne la relation pour $p = n$. Comme les $b_{k}$ ne dépendent pas de $n$, il suffit de refaire le
 raisonnement dans $\mathcal{S}_{p}$ pour obtenir la relation à tout rang $p$.
 
-**R** co **é** n **d** ti **a** e **c** n **t** t **io** $X$ **n.** $(\Omega)$ C $=$ as $\left[p0,=n\right]n\backslash$. $\{$ T $n$ ou$-$ te $1$ s $\}$ l)e.s vLaelseuérvsénperimseesnptsar $(XX_{n}$ a $=$ pp $j)$ ar $t_{\left[}$ ien $n_{\right]}$,endteuàx $\left[0$ à$,n$ d $\right]$ eu(Qx 3in6c:ocmeptaetnisbelmesbelet
-$n n j\in 0,n$
+**Rédaction.** Cas $p = n$. Toutes les valeurs prises par $X_{n}$ appartiennent à $\left[0,n\right]$ (Q36 : cet ensemble
+contient $X_{n}(\Omega) = \left[0,n\right] \backslash \{n - 1\}$). Les événements $(X_{n} = j)_{j\in}\left[_{0,n}\right]$, deux à deux incompatibles et
 de réunion l'univers, forment donc un système complet — celui d'indice $j = n-1$ étant l'événement
-impossible. Par suite $\bigl(n\bigr)$
+impossible. Par suite
 $\sum_{j=0}^{n}P(X_{n} = j) = 1 =\Rightarrow \sum_{j=0}^{n} b_{n-j} = n!.$
-Q37
+$Q_{37} \bigl(n\bigr)$
 $j$
 
 Posons $k = n - j$ : quand $j$ décrit $\left[0,n\right]$, $k$ aussi, et $\bigl(_{j}^{n}\bigr) = \bigl(_{n-j}^{n}\bigr) = \bigl(_{k}^{n}\bigr)$. Donc
 
-$\sum_{k=0}^{n}\bigl(nk\bigr)b_{k} = n!.$
+$\sum_{k=0}^{n} b_{k} = n!.$
+$\bigl(n\bigr)$
+$k$
 
-Généralisation. $\bigl(S_{0}\bigr)$ oit $p \in \left[0,n\right]$.
-• Si $p = 0$ : $\sum_{k=0}^{0} k b_{k} = b_{0} = 1 = 0!$ (convention de Q37) : la relation est vraie.
+Généralisation. Soit $p \in \left[0,n\right]$.
+• Si $p = 0$ : $\sum_{k=0}^{0} \bigl(_{k}^{0}\bigr)b_{k} = b_{0} = 1 = 0!$ (convention de Q37) : la relation est vraie.
 • Si $p \geq 1$ : les entiers $b_{0},...,b_{p}$ sont définis indépendamment de $n$ ( $b_{m}$ est le nombre de
 permutations sans point fixe d'un ensemble à $m$ éléments). Le raisonnement ci-dessus, mené dans
 $\mathcal{S}_{p}$ au lieu de $\mathcal{S}_{n}$ — c'est licite puisque $p \in \mathbb{N}^{\ast}$ — donne exactement $\sum_{k=0}^{p} \bigl(_{k}^{p}\bigr)b_{k} = p!$.
 
-$\forall p \in \left[0,n\right], p! = \sum_{k=0}^{p}\bigl(kp\bigr)b_{k}.$
+$\forall p \in \left[0,n\right], p! = \sum_{k=0}^{p} b_{k}.$
+$\bigl(p\bigr)$
+$k$
 
 $\square$
 
 **Commentaire du correcteur.** Le changement d'indice $k = n - j$ est indispensable (la formule
-dgdéeénmpéearnandldiesénaettpipooanrst»edessuulg'regn $bé^{k}$ tri,éeeprap $n$ sadrsualrn'ésn $b^{n}$ lo $e^{-}$ n $q^{k}$ cu)éeelnt'oesns'taleppspauasiuerensneucrorénlcaturséryrsem,ndécoterni:cecq $\bigl($' $u^{n}e^{j}\bigr)$ est $=$ lela $\bigl($ cr $a^{n}e^{n -}$ lc $m^{j}$ u $\bigr)$ al,rsqqeuure'ielfqafuaiteutà $b_{0}$ cl$,$'ii$.$ tde$.$ er$.$.n$,$ t $b$ L $i_{p}$ qaun«ee
-
+demandée porte sur $b_{k}$, pas sur $b_{n-k}$) et s'appuie sur la symétrie $\bigl(_{j}^{n}\bigr) = \bigl(_{n-j}^{n}\bigr)$, qu'il faut citer. La «
+généralisation » suggérée par l'énoncé n'est pas une récurrence : c'est la remarque que $b_{0},...,b_{p}$ ne
+dépendent pas de l'entier $n$ dans lequel on les a rencontrés, donc que le calcul se refait à l'identique
 dans $\mathcal{S}_{p}$. Le cas $p = 0$ se traite séparément, la partie D supposant $n \in \mathbb{N}^{\ast}$.
 
 **Question 39**
@@ -1409,10 +1485,12 @@ dans $\mathcal{S}_{p}$. Le cas $p = 0$ se traite séparément, la partie D suppo
 **Stratégie.** Dans la relation de Q38, isoler le terme $k = p$ : il fournit $b_{p}$ en fonction de $b_{0},...,b_{p-1}$.
 C'est un système triangulaire, donc résoluble de proche en proche.
 
-**R** $\bigl(_{p}\bigr)$ **éd** $=$ **ac** $1$ **t**: **ion.** Détermination. Pour $p \in \left[1,n\right]$, isolons le terme $k = p$ dans $\sum_{k=0}^{p} \bigl(_{k}^{p}\bigr)b_{k} = p!$, sachant
+**Rédaction.** Détermination. Pour $p \in \left[1,n\right]$, isolons le terme $k = p$ dans $\sum_{k=0}^{p} \bigl(_{k}^{p}\bigr)b_{k} = p!$, sachant
+$\bigl(_{p}^{p}\bigr) = 1$ :
 
-$p$
-$b_{p} = p! - \sum_{k=0}^{p-1}\bigl(kp\bigr)b_{k}.$
+$b_{p} = p! - \sum_{k=0}^{p-1} b_{k}.$
+$\bigl(p\bigr)$
+$k$
 
 Avec $b_{0} = 1$ (Q37), cette formule détermine $b_{1}$, puis $b_{2}$ à partir de $b_{0},b_{1}$, etc. Formellement, par
 récurrence forte : si $b_{0},...,b_{p-1}$ sont connus, la relation ci-dessus donne $b_{p}$, et ce de façon unique.
@@ -1420,17 +1498,21 @@ Les relations de Q38 permettent donc bien de calculer $b_{0},b_{1},...,b_{n}$, e
 déterminées.
 Calculs.
 
-$p = 1 : b_{1} = 1! - \bigl(10\bigr)b_{0} = 1 - 1 = 0;$
-
-$p = 2 : b_{2} = 2! - \bigl(20\bigr)b_{0} - \bigl(21\bigr)b_{1} = 2 - 1 - 2 \times 0 = 1;$
-
-$p = 3 : b_{3} = 3! - \bigl(30\bigr)b_{0} - \bigl(31\bigr)b_{1} - \bigl(32\bigr)b_{2} = 6 - 1 - 0 - 3 = 2.$
+$\bigl(1\bigr)$
+$p = 1 : b_{1} = 1! - b_{0} = 1 - 1 = 0;$
+$0$
+$\bigl(2\bigr) \bigl(2\bigr)$
+$p = 2 : b_{2} = 2! - b_{0} - b_{1} = 2 - 1 - 2 \times 0 = 1;$
+$0 1$
+$\bigl(3\bigr) \bigl(3\bigr) \bigl(3\bigr)$
+$p = 3 : b_{3} = 3! - b_{0} - b_{1} - b_{2} = 6 - 1 - 0 - 3 = 2.$
+$0 1 2$
 
 $b_{1} = 0, b_{2} = 1, b_{3} = 2.$
 
-ssuanrsC $\left[1$ bo$,$ no $2$ ut $\right]$ rc,ôlsleee.udl $b$ ierse $=$ cl'ti.d $2$ e $b$ n$:^{1}$ t $=$ situér $0$ ( $\left[$ d: $1$ e$,$ lua $3$ x $\right]$ s,ebuloelusecsplieexsr)mpeeutrtmlaatuittoranatnidosenpso $\left[1$ ssi$,$ ot $1$ nio $\right]$ tnels'(itudnle'neidtbeitnié-tb,itotéur,ociqlseu)tireaaxniussntpeeonsbtito;iuoucnnlsee.(sc $b$ e $h^{2}$ ual $=$ ecue $1$ nset:
-
-$3$
+Contrôle direct. $b_{1} = 0$ : la seule permutation de $\left[1,1\right]$ est l'identité, qui a une boucle. $b_{2} = 1$ :
+sur $\left[1,2\right]$, seules l'identité (deux boucles) et la transposition (une bi-boucle) existent ; une seule est
+sans boucle. $b_{3} = 2$ : sur $\left[1,3\right]$, les six permutations sont l'identité, trois transpositions (chacune
 fixant un point) et deux $3$-cycles ; seuls les deux $3$-cycles sont sans point fixe. $\checkmark \square$
 
 **Commentaire du correcteur.** Le mot important de l'énoncé est « permettent de calculer » : il
@@ -1448,24 +1530,28 @@ de Q25, obtenue par la série entière $s$, et celle de Q38. Comme ces relations
 façon unique (Q39), les deux suites coïncident. On conclut avec $a_{n} = n!S_{n}$ (Q21).
 
 **Rédaction.** Identification de $(b_{k})$ et $(a_{k})$. La question 25, obtenue par l'étude de la série entière
-de somme $s(x) = \frac{e^{-x}}{1-x}$, affirme $\bigl( \bigr)$
+de somme $s(x) = \frac{e^{-x}}{1-x}$, affirme
 $\forall p \in \mathbb{N}, p! = \sum_{k=0}^{p} a_{k},$
-$p$
+$\bigl(p\bigr)$
 $k$
 
 et la question 38 affirme la même relation avec $b_{k}$ à la place de $a_{k}$ :
-$\forall p \in \left[0,n\right], p! = \sum_{k=0}^{p}\bigl(kp\bigr)b_{k}.$
+$\forall p \in \left[0,n\right], p! = \sum_{k=0}^{p} b_{k}.$
+$\bigl(p\bigr)$
+$k$
 
 Montrons par récurrence forte que $a_{p} = b_{p}$ pour tout $p \in \left[0,n\right]$.
-•• $pp$ So $=$:it $0p$: $\in$ le $\left[$ s $1,$ d $n$ e $\right]$ uxterleqlauteio $an_{k}$ s $=$ en $b_{k}p$ p $=$ ou $0$ rdtoonunte $k$ nt $\in a\left[^{0}0=,p0-! =1\right]$. $1$ Eetn $bs^{0}$ ou $=$ st $0$ r$!$ ay $=$ an $1$ t, dleosndce $au^{0}$ x $=$ re $b$ l $a^{0}$ t.ions au rang
+• $p = 0$ : les deux relations en $p = 0$ donnent $a_{0} = 0! = 1$ et $b_{0} = 0! = 1$, donc $a_{0} = b_{0}$.
+• Soit $p \in \left[1,n\right]$ tel que $a_{k} = b_{k}$ pour tout $k \in \left[0,p - 1\right]$. En soustrayant les deux relations au rang
+$p$ :
+$0 = \sum_{k=0}^{p} (a_{k} - b_{k}) = (a_{p} - b_{p}) + \sum_{k=0}^{p-1} (a_{k} - b_{k}) = a_{p} - b_{p},$
+$\bigl(p\bigr) \bigl(p\bigr) \bigl(p\bigr)$
+$k p k \{ =\}\{_{0} \}$
 
-$0 = \sum_{k=0}^{p}\bigl(kp\bigr)(a_{k} - b_{k}) = \bigl(pp\bigr)(a_{p} - b_{p}) + \sum_{k=0}^{p-1}\bigl(kp\bigr)(\{a_{k}\}-\{ b_{k}\}) = a_{p} - b_{p},$
-
-$=0$
 donc $a_{p} = b_{p}$.
 Ainsi $b_{n} = a_{n}$.
-$\vert B$ C $\vert =$ on $b$ clupsiaornd.éLfi'néivtéionne.mDenotnc $B,_{n}$ en(«éqleuigprraopbhaebiclhitoéissiuerst $G$ s $($ a $\mathcal{S}$ ns$)$ bdoeuccalerd»in)aelst $n!$ ex(aQc3t6em) :ent $(X_{n} = 0)$, et
-$n n n$
+Conclusion. L'événement $B_{n}$ (« le graphe choisi est sans boucle ») est exactement $(X_{n} = 0)$, et
+$\vert B_{n}\vert = b_{n}$ par définition. Donc, en équiprobabilité sur $G(\mathcal{S}_{n})$ de cardinal $n!$ (Q36) :
 $P(B_{n}) = \frac{b_{n}}{n!} = \frac{a_{n}}{n!} = S_{n}$
 
 d'après Q21 ( $a_{n} = n!S_{n}$). C'est-à-dire
@@ -1497,7 +1583,8 @@ première barre vaut $P(B_{5}) = \frac{44}{120} \simeq 0,367$, très proche de $
 c'est un renvoi à Q25, qui est le seul fruit de l'étude de $s$ utilisable ici. L'argument d'unicité est
 indispensable — sans lui, on aurait deux suites vérifiant la même relation sans pouvoir conclure
 qu'elles sont égales. Il ne coûte que la récurrence forte écrite ci-dessus, dont le ressort est que le
-csioneoffincliaenftordmeu $a$ l $e_{p} -$ de $bQ_{p}$ 3v7aunte $\bigl(s_{p}^{p}$' $\bigr)$ ap $=$ pl $1$ iq$/=$ ue $0$ p. aDs.ernier point : ne pas oublier de dire que $B_{n} = (X_{n} = 0)$,
+coefficient de $a_{p} - b_{p}$ vaut $\bigl(_{p}^{p}\bigr) = 1 /= 0$. Dernier point : ne pas oublier de dire que $B_{n} = (X_{n} = 0)$,
+sinon la formule de Q37 ne s'applique pas.
 
 **Question 41**
 
@@ -1506,31 +1593,38 @@ matriciellement $LB = F$ avec $B = (b_{0},...,b_{n})^{\top}$, donc $B = L^{-1}F$
 explicitement à partir de la formule des coefficients de $L^{-1}$ ; on reconnaît $i!S_{i}$. L'identification des
 deux donne $b_{n} = n!S_{n}$ sans jamais utiliser la partie B — c'est la seconde méthode annoncée.
 
-$\left[$ **R** $0$ **é**$,n$ **d** $\right]$ **a**, **c** a **t** v **io** ec **n.** Rappelons (Q7) que $L = U^{\top}$ est inversible, triangulaire inférieure, d'indices dans
-
-$L_{i,j} = U_{j,i} = \bigl(ji\bigr), \bigl(L^{-1}\bigr)_{i,j} = \bigl(U^{-1}\bigr)_{j,i} = (-1)^{i-j}\bigl(ji\bigr).$
+**Rédaction.** Rappelons (Q7) que $L = U^{\top}$ est inversible, triangulaire inférieure, d'indices dans
+$\left[0,n\right]$, avec
+$\bigl(i\bigr) -_{1} -_{1} i_{-j}\bigl(i\bigr)$
+$L_{i,j} = U_{j,i} = , \bigl(L \bigr)_{i,j} = \bigl(U \bigr)_{j,i} = (-1) .$
+$j j$
 
 Calcul de $L^{-1}F$. Pour $i \in \left[0,n\right]$, en utilisant $F_{j} = j!$ et $\bigl(_{j}^{i}\bigr) = 0$ pour $j > i$ :
 
-$\bigl(L^{-1}F\bigr)_{i} = \sum_{j=0}^{n}(-1)^{i-j}\bigl(ji\bigr)j! = \sum_{j=0}^{i}(-1)^{i-j} \frac{i!}{j!(i - j)!} j! = i!\sum_{j=0}^{i} \frac{(-1)^{i-j}}{(i - j)!}.$
+$\bigl(L F\bigr)_{i} = \sum_{j=0}^{n}(-1) j! = \sum_{j=0}^{i}(-1) \frac{i!}{j!(i - j)!} j! = i!\sum_{j=0}^{i} \frac{(-1)^{i-j}}{(i - j)!}.$
+$-_{1} i_{-j}\bigl(i\bigr) i_{-j}$
+$j$
 
 Le changement d'indice $m = i - j$ (qui décrit $\left[0,i\right]$ quand $j$ décrit $\left[0,i\right]$) donne
 
 $\bigl(L^{-1}F\bigr)_{i} = i!\sum_{m=0}^{i} \frac{(-1)^{m}}{m!} = i!S_{i}.$
 
-Donc $\left(0!S_{0}\right)$
-
-$L^{-1}F = \left(\left(1!$... $S^{1}\right)\right).$
-
+Donc
+$\left(0!S_{0}\right)$
+$-_{1} 1!S_{1}$
+$L F = \left($ . $\right).$
+$\left($ .. $\right)$
 $\frac{n!S_{n}}{\top}$
 
 (Pour $n = 5$, cela vaut numériquement $(1,0,1,2,9,44)$ .)
 Identification. Notons $B = \bigl(b_{0} b_{1} \cdot\cdot\cdot b_{n}\bigr)^{\top} \in \mathcal{M}_{n+1,1}(\mathbb{R})$. Pour $i \in \left[0,n\right]$,
 
-$(LB)_{i} = \sum_{j=0}^{n}L_{i,j} b_{j} = \sum_{j=0}^{n}\bigl(ji\bigr)b_{j} = \sum_{j=0}^{i}\bigl(ji\bigr)b_{j} = i! = F_{i}$
+$(LB)_{i} = \sum_{j=0}^{n}L_{i,j} b_{j} = \sum_{j=0}^{n} b_{j} = \sum_{j=0}^{i} b_{j} = i! = F_{i}$
+$\bigl(i\bigr) \bigl(i\bigr)$
+$j j$
 
-d $L$' $B$ ap $=$ rès $F$ Q, e3t8c(oamppmliequ $L$ éeesàt i $p$ nv $=$ er $i$ si $\in$ ble $\left[$, $0,n\right]$), la troisième égalité venant de $\bigl(_{j}^{i}\bigr) = 0$ pour $j > i$. Donc
-
+d'après Q38 (appliquée à $p = i \in \left[0,n\right]$), la troisième égalité venant de $\bigl(_{j}^{i}\bigr) = 0$ pour $j > i$. Donc
+$LB = F$, et comme $L$ est inversible,
 $B = L^{-1}F.$
 
 En comparant les deux expressions de $L^{-1}F$, coordonnée par coordonnée :
@@ -1547,9 +1641,8 @@ $\square$
 inférieure est exactement la matrice du système triangulaire de Q38, et son inverse — dont les
 coefficients alternent en signe — fabrique les sommes partielles $S_{i}$. Trois points de vigilance. (i) Les
 indices de $L$ courent de $0$ à $n$ ; oublier ce décalage produit un résultat décalé d'un cran. (ii) La
-dsi'minpdliicfieca $m$ tio $=$ n $\bigl(i_{j}^{i}\bigr)-j!j=$ do $\frac{i!}{(i-j)!}$ it êtreestélceript,ivsoitnodnu lcaalscouml :meelleobsteenvuéreifine'eesnt upnaes lriegcnoen.n(uiiei)cLome cmhean $S$ ge.meOnnt
-
-$i$
+simplification $\bigl(_{j}^{i}\bigr)j! = \frac{i!}{(i-j)!}$ est le pivot du calcul : elle se vérifie en une ligne. (iii) Le changement
+d'indice $m = i - j$ doit être écrit, sinon la somme obtenue n'est pas reconnue comme $S_{i}$. On
 remarquera que cette méthode est bien **indépendante** de la partie B : elle n'utilise ni la suite $(a_{n})$,
 ni la série entière — seulement $L$, $F$ et Q38. C'est ce que l'énoncé annonçait par « deux méthodes
 indépendantes ».

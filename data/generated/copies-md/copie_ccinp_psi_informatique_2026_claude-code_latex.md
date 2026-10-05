@@ -91,8 +91,10 @@ moins d'objets qu'on n'en photographie mais qu'on les conserve tous.
 
 **SpecObj** (spectres)
 **PhotoObj** (objets photographiés)
-orabj:IDflo:atin—t, calsecfepnrsiimonaidreroite tabr(egmseteOtiOlblbejuIjdIrde $\rightarrow\rightarrow$ phooobtbjoIj)DIDSbpesetcOObbjjIIdd::iinntt, clef primaire
-
+bestObjId $\rightarrow$ objIDSpecObjId : int, clef primaire
+objID : int, clef primaire
+tar(gmeetiOllbeujIrde $\rightarrow$ phootboj)IDbestObjId : int
+ra : float — ascension droite
 (photo déclenchantet)argetObjId : int
 dec : float — déclinaison
 class : str — 'STAR' ou 'GALAXY'
@@ -342,7 +344,8 @@ $j\in/A$
 Cet invariant suffit à établir la correction : $\mathcal{I}(0)$ est vraie car la somme vide vaut $0$, ce qui est bien
 la valeur d'initialisation de `d`; et $\mathcal{I}(N)$ donne, en sortie de boucle, `d` $= \sum_{j\in/A}($ `S1[j]` $-$ `S2[j]`$)^{2}$, si
 
-sbeieunlesqupeosliativoanlseucronrseenrvvoéyeése. $($ `d`$/m)^{1/2}$ avec $m = N - \vert A\vert$ est exactement la distance calculée sur le $\square$ s
+bien que la valeur renvoyée $($ `d`$/m)^{1/2}$ avec $m = N - \vert A\vert$ est exactement la distance calculée sur les
+seules positions conservées. $\square$
 
 **Commentaire du correcteur.** L'énoncé précise « on ne demande pas de démonstration » : il faut
 donc écrire l'invariant, pas la récurrence — mais un invariant **quantifié**, avec la borne $i$ apparaissant
@@ -1050,8 +1053,9 @@ ligne.append(poids(coords, i, j))
 M.append(ligne)
 return M
 ```
-Ptaruraoxdpubriiotéutléceslefasdietabqlsaueenmtleeastgrdircauepghorebatepeshnteuneso.inmEpolllreeie.enCsttéoû;stysamendétiatreigqmounpeasl(e: $M$ e $\Theta$ s $[$ t $i(]N[$ n $ju_{2}])$ ll $=$ eap( $MM$ pe $\left[$ l $j$ s $i\right]\left[$ à $ii\right]$, `p` $=$ `o` c `i` a $0$ `d` r) `s`, $p$, $c^{i}e^{j}$ chq $=$ auciu $p$ c $n^{j}o^{i}$)re,rnecs $\Theta$ epo $($ q $1$ nu$)$ di,
-
+Propriétés de la matrice obtenue. Elle est symétrique ( $M[i][j] = M\left[j\right]\left[i\right]$, car $p_{ij} = p_{ji}$), ce qui
+traduit le fait que le graphe est non orienté; sa diagonale est nulle ( $M i i = 0$), ce qui correspond
+aux boucles absentes du graphe simple. Coût en temps : $\Theta(N^{2})$ appels à `poids`, chacun en $\Theta(1)$,
 soit $\Theta(N^{2})$; coût en mémoire : $\Theta(N^{2})$ flottants. $\square$
 
 **Remarque.** On peut économiser la moitié des appels en exploitant la symétrie (calculer $M[i][j]$ pour
@@ -1203,7 +1207,8 @@ $C_{maj}(N) = \Theta(N).$
 **4. Assemblage.** D'après la Q29, la boucle `while` effectue exactement $N$ itérations, chacune composée d'un appel à recherche_distance_minimale et d'un appel à mise_a_jour. Le coût total est
 donc
 
-$C(N) = C_{init}(N) + \sum_{t=0}^{N-1}\bigl(\Theta(N - t) + \Theta(N)\bigr) = \Theta(N) + \Theta\bigl(\frac{N(N + 1)}{2}\bigr) + \Theta(N^{2}),$
+$C(N) = C_{init}(N) + \sum_{t=0}^{N-1}\bigl(\Theta(N - t) + \Theta(N)\bigr) = \Theta(N) + \Theta \frac{N(N + 1)}{2} + \Theta(N ),$
+$\bigl( \bigr) 2$
 
 d'où
 $C(N) = \Theta(N^{2})$ dans le pire des cas.
@@ -1320,7 +1325,8 @@ comble la sous-partie IV.5.
 
 **Stratégie.** Deux parcours de l'arbre : le premier pour calculer la longueur moyenne $\ell_{m}$ des liaisons,
 le second pour ne conserver que les liaisons de longueur au plus $\alpha\ell_{m}$. La longueur d'une liaison
-$y$ mo $\rightarrow$ difi `a` e `r` r `br` au `e[` cu `y` n`]` asergluitmdenants: olanmcoantsrticreuidt'daodnjaccuenncdeic:tcio'ensnta `G` ir `[` e `y]` n `[` eu `ar` f. `bre[y]]`. L'énoncé impose de ne
+$y \rightarrow$ `arbre[y]` se lit dans la matrice d'adjacence : c'est `G[y][arbre[y]]`. L'énoncé impose de ne
+modifier aucun argument : on construit donc un dictionnaire neuf.
 
 **Rédaction.**
 ```

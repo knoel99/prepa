@@ -47,7 +47,7 @@ $B$
 air ( $P_{0}$)
 $y \vec{g} M(x)$
 
-$d\vec F$ eau $h$
+$\vec{dF}$ eau $h$
 
 $\frac{\theta}{(Oz)}$
 
@@ -87,18 +87,18 @@ l'eau n'étant présente que sur la face inférieure et seulement sous la ligne 
 **Rédaction.** L'eau occupe le demi-espace du côté $-\vec{e}_{y}$ (figure 2 de l'énoncé) : elle pousse la plaque
 selon $+\vec{e}_{y}$. Pour $0 \leq x \leq h/sin\theta$,
 
-$dF\vec_{eau} = P_{eau}(x)\ell dx \vec{e}_{y} = \bigl[P_{0} + \rho g(h - xsin\theta)\bigr]\ell dx \vec{e}_{y} ,$
+$d\vec{F}_{eau} = P_{eau}(x)\ell dx \vec{e}_{y} = \bigl[P_{0} + \rho g(h - xsin\theta)\bigr]\ell dx \vec{e}_{y} ,$
 
-et $dF\vec_{eau} = \vec0$ pour $x > h/sin\theta$.
+et $d\vec{F}_{eau} = \vec{0}$ pour $x > h/sin\theta$.
 
 L'air, à la pression uniforme $P_{0}$, agit sur la face supérieure (du côté $+\vec{e}_{y}$) sur toute la hauteur
 de la plaque, et aussi sur la face inférieure au-dessus de la ligne d'eau. Donc
 
-$dF\vec_{air} = -P_{0} \ell dx \vec{e}_{y} (x \leq h/sin\theta), dF\vec_{air} = \vec0 (x > h/sin\theta).$
+$d\vec{F}_{air} = -P_{0} \ell dx \vec{e}_{y} (x \leq h/sin\theta), d\vec{F}_{air} = \vec{0} (x > h/sin\theta).$
 
 La résultante élémentaire sur la bande est donc, sous la ligne d'eau,
 
-$dF\vec = dF\vec_{eau} + dF\vec_{air} = \rho g (h - xsin\theta)\ell dx \vec{e}_{y},$
+$d\vec{F} = d\vec{F}_{eau} + d\vec{F}_{air} = \rho g (h - xsin\theta)\ell dx \vec{e}_{y},$
 
 et elle est nulle au-dessus : les termes en $P_{0}$ se compensent exactement. $\square$
 
@@ -113,19 +113,19 @@ des deux côtés.
 $x\vec{e}_{x}$ et la force portée par $\vec{e}_{y}$, le bras de levier est simplement $x$. L'intégrale ne porte que sur la partie
 mouillée.
 **Rédaction.** La base $(\vec{e}_{x},\vec{e}_{y},\vec{e}_{z})$ est directe. Le moment élémentaire par rapport à l'axe $(Oz)$ de
-la force $dF\vec = dF \vec{e}_{y}$ appliquée en $x\vec{e}_{x}$ vaut
+la force $d\vec{F} = dF \vec{e}_{y}$ appliquée en $x\vec{e}_{x}$ vaut
 
 $d\mathcal{M} = \bigl(x\vec{e}_{x} \wedge dF \vec{e}_{y}\bigr) \cdot \vec{e}_{z} = xdF.$
 
 D'après Q2, $dF = \rho g(h - xsin\theta)\ell dx$ pour $x \leq h/sin\theta$ et $dF = 0$ au-delà. En supposant la plaque
 non entièrement immergée, c'est-à-dire $h/sin\theta \leq L$ (condition vérifiée plus bas), il vient
 
-$h /_{sin\theta0} \bigl[h h_{/sin\theta0}$
-$\mathcal{M} \rho g( h- x sin\theta)\ell dx= \rho g\ell \frac{x2^{2}}{-} s \frac{in\theta x3^{3}}{\bigr]}$
+$h /_{sin\theta0} h h_{/sin\theta0}$
+$\mathcal{M} \rho g( h- x sin\theta)\ell dx= \rho g\ell\bigl[ \frac{x2^{2}}{-} s \frac{in\theta x3^{3}}{\bigr]}$
 $\int^{flu ide=} x =$
 
-$\rho g\ell \frac{3^{2}}{sin2^{\theta} -} h \frac{3^{3}}{sin2^{\theta} \bigr)} \rho g\ell h \frac{3^{s}}{in2^{\theta} \bigl(} \frac{2}{-} 1 \frac{3}{\bigr)} \mathcal{M}$
-$\bigl(h = 1 .$
+$\rho g\ell\bigl( \frac{3^{2}}{sin2^{\theta} -} h \frac{3^{3}}{sin2^{\theta} \bigr)} \rho g\ell h \frac{3^{s}}{in2^{\theta} \bigl(} \frac{2}{-} 1 \frac{3}{\bigr)} \mathcal{M}$
+$h = 1 .$
 
 $fl_{ui de=1} 6 \frac{\rho}{g} \ell h 3 \frac{s^{i}}{n2\theta^{>} 0}$ C e
 
@@ -145,10 +145,10 @@ d'homogénéité ( $\rho g\ell h^{3}$ est bien en $N \cdot m$) coûtent deux lig
 **Stratégie.** Le poids s'applique au centre d'inertie $G$, milieu de $AB$ puisque la masse est uniformément répartie sur une plaque rectangulaire. On calcule le moment par rapport à $(Oz)$ dans le
 repère fixe.
 
-**Rédaction.** La masse étant uniformément répartie, $G$ est le milieu de la plaque : $A\vec G = \frac{L}{2}\vec{e}_{x}$,
-soit dans le repère fixe $A\vec G = \frac{L}{2}(cos\theta,sin\theta,0)$. Le poids vaut $P\vec = (0,-mg,0)$. D'où
+**Rédaction.** La masse étant uniformément répartie, $G$ est le milieu de la plaque : $\vec{A}G = \frac{L}{2}\vec{e}_{x}$,
+soit dans le repère fixe $\vec{A}G = \frac{L}{2}(cos\theta,sin\theta,0)$. Le poids vaut $\vec{P} = (0,-mg,0)$. D'où
 
-$\mathcal{M}_{poids} = \bigl(A\vec G \wedge P\vec\bigr) \cdot \vec{e}_{z} = \frac{L}{2} cos\theta \times (-mg) - \frac{L}{2} sin\theta \times 0,$
+$\mathcal{M}_{poids} = \bigl(\vec{A}G \wedge \vec{P}\bigr) \cdot \vec{e}_{z} = \frac{L}{2} cos\theta \times (-mg) - \frac{L}{2} sin\theta \times 0,$
 
 $\mathcal{M}_{poids} = -\frac{1}{2} mg L cos\theta < 0$
 
@@ -187,9 +187,9 @@ une justification d'une ligne, mais elle est attendue. Vérification utile : $\r
 
 **Stratégie.** La relation d'équilibre donne $h$ comme fonction explicite de $\theta$ ; $t \mapsto t^{1/3}$ étant strictement croissante sur $\mathbb{R}^{+}$, maximiser $h$ revient à maximiser $f(\theta) = cos\theta sin^{2} \theta$. Le changement de
 variable $u = cos\theta$ transforme la dérivation en une équation du second degré.
-**Rédaction.** D'après Q5, $h(\theta) = \Bigl(3\frac{mL}{\rho\ell}\Bigr)^{1/3} \bigl(cos_{2}\theta sin^{2} \theta\bigr)^{1/3}$ sur $]0, \frac{\pi}{2}[$. La fonction cube-racine
+**Rédaction.** D'après Q5, $h(\theta) = \Bigl(3\frac{mL}{\rho\ell}\Bigr)^{1/3} \bigl(cos\theta sin^{2} \theta\bigr)^{1/3}$ sur $]0, \frac{\pi}{2}[$. La fonction cube-racine
 
-étant strictement croissante, $h$ et $f : \theta \mapsto cos\theta sin \theta$ atteignent leur maximum au même point.
+étant strictement croissante, $h$ et $f : \theta \mapsto cos\theta sin^{2} \theta$ atteignent leur maximum au même point.
 Posons $u = cos\theta \in]0,1[$ :
 
 $f = u(1 - u^{2}) = u - u^{3}, \frac{df}{du} = 1 - 3u^{2}.$
@@ -199,7 +199,8 @@ Cette dérivée s'annule pour $u = 1/$ (la racine négative est exclue), est pos
 négative au-delà : $f$ y admet donc un maximum. Comme $\theta \mapsto cos\theta$ est strictement décroissante, $h$
 est maximale pour
 
-$cos\theta_{0} = \sqrt{3}\frac{1}{3} =\Rightarrow \theta_{0} = arccos\bigl(\surd1 \bigr) \simeq 54,7^{\circ}$
+$\bigl( 1 \bigr) \circ$
+$cos\theta_{0} = \sqrt{3}\frac{1}{3} =\Rightarrow \theta_{0} = arccos \surd \simeq 54,7$
 
 Valeur associée : $sin^{2} \theta_{0} = 2/3$, donc $h_{max} = \bigl(3\times\frac{200\times1,00}{1,00\cdot10^{3}\times3,00}\times\surd\frac{1}{3}\times\frac{2}{3}\bigr)^{1/3} = (7,70\cdot10^{-2})^{1/3} = 0,425 m$,
 en accord avec le maximum lu sur la figure 3. $\square$
@@ -230,18 +231,18 @@ avec la figure 3 est gratuit.
 ### Q7
 
 **Stratégie.** À hauteur $h = h(\theta_{0})$ fixée, les deux moments sont des fonctions explicites de $\theta$ :
-$\mathcal{M}$ a $m_{flu}b_{i}i_{d}g_{e}u_{=}$ ï $K$ té;$/$ d $s$ e $i$ u $n$ x $2^{\theta}$ vθaleetur $\vert$ s $\mathcal{M}$ n $u_{po}m_{id}é_{s}$ r $\vert$ i $=$ que $\frac{mgL}{2}$ s co $c$ n $o$ c $s$ lu $\theta$ e.nLt.eur comportement quand $\theta \rightarrow 90^{\circ}$ les distingue sans
-
+$\mathcal{M}_{flu ide=} K /sin2^{\theta}$ θ et $\vert\mathcal{M}_{poids}\vert = \frac{mgL}{2} cos\theta$. Leur comportement quand $\theta \rightarrow 90^{\circ}$ les distingue sans
+ambiguïté; deux valeurs numériques concluent.
 **Rédaction.** On pose $h = h(\theta_{0}) = 0,425$ m, d'où $K = \frac{1}{6}\rho g\ell h^{3} = \frac{1}{6} \times 1,00 \cdot 10^{3} \times 9,81 \times 3,00 \times$
 $7,70 \cdot 10^{-2} = 3,8 \cdot 10^{2} N \cdot m$ et
 
 $\mathcal{M}_{flu ide(}\theta)= K \frac{s}{in2^{\theta} ,}\vert \mathcal{M}p_{oids\vert}(\theta)= m \frac{gL2}{c} os\theta= 2 \frac{00\times 9 ,81\times 1 ,002}{c} os\theta= 9 81cos\theta( N\cdot m ).$.
 
-A $>$ porig $0$ dusm.0e.nLtaqcuoaulirtbaetifq.uQi udaéncrdoî $\theta$ t $\rightarrow$ le p $9$ l $0u^{\circ}$ s, v $\vert\mathcal{M}$ it $e^{p}e^{o}t^{ids}$ p $\vert$ a $\rightarrow$ sse $0$ le(lpelupsoibdasspaaussxegpraarndl'saxaen)glaelsoresstqudeon $\mathcal{M}$ c $c^{flu}e^{i}l^{d}l^{e}e^{\rightarrow}$ d $K$ u
-
-$981$ V $\times$ ér $0$ i$,$ fi $7$ c $0$ a $7$ tio $=$ n $6$ n$,$ u $9$ m $\cdot$ é $1$ r $0i_{2}$ quNe. $\cdot$ mEn; e $\theta$ n $=\theta 4=5^{\circ}6$: $5_{\circ}\mathcal{M}:_{flu}\mathcal{M}_{ide=} 3 ,38\cdot 1,08\cdot2^{/}100,250_{/}00=,8271=,64\cdot 1,062\cdot^{2}1$ N $02\cdot m_{2}$ eett $\vert\vert\mathcal{M}\mathcal{M}_{poids}\vert\vert ==$
-
-$flu ide= poids$
+Argument qualitatif. Quand $\theta \rightarrow 90^{\circ}$, $\vert\mathcal{M}_{poids}\vert \rightarrow 0$ (le poids passe par l'axe) alors que $\mathcal{M}_{flu ide\rightarrow} K$
+$> 0$ 0. La courbe qui décroît le plus vite et passe le plus bas aux grands angles est donc celle du
+poids.
+Vérification numérique. En $\theta = 45^{\circ}$ : $\mathcal{M}_{flu ide=} 3 ,8\cdot 1 02^{/}0,500= 7 ,6\cdot 1 02^{2}$ N $\cdot$ m et $\vert\mathcal{M}_{poids}\vert =$
+$981 \times 0,707 = 6,9 \cdot 10^{2}$ N $\cdot$ m; en $\theta = 65^{\circ}$ : $\mathcal{M}_{flu ide=} 3 ,8\cdot 1 02^{/}0,821= 4 ,6\cdot 1 02^{2}$ et $\vert\mathcal{M}_{poids}\vert =$
 $981 \times 0,423 = 4,2 \cdot 10^{2}$ N $\cdot$ m. Ces valeurs sont exactement celles lues sur la figure 4 pour la courbe 2
 (760 puis 460) et la courbe 1 (695 puis 420).
 
@@ -254,9 +255,8 @@ $\frac{\mathcal{M}_{flu ide\mathcal{M}}}{fl_{ui de=-}} 2 t\frac{a}{n\theta et} \
 écisément $\theta0 ._{\square}4 5$
 
 $u_{id e=K/} s in2\theta(^{c}$ o urbe2) $\vert \mathcal{M}p$
-$fl\mathcal{M} 0\theta$ ( $oids\vert=mg L \frac{2co}{s}$ i $\theta$ (co urbe1) $\theta 0$ F
-
-) g
+$fl 0\theta$ ( $oids\vert=mg L \frac{2co}{s} \theta$ (co urbe1) $\theta 0$ F
+) $\mathcal{M}$ ig
 m $\cdot$
 N $070$
 (t
@@ -268,9 +268,8 @@ $050$
 $50 55 60 65 40$
 d egrés)mo
 
-**u** pa **re** rt **3** o**–** ut **L**, **e** avsecdeéugaxlmiotéxamuesneutlsàp $h$ o $=$ in $h$ t $(\theta$ . $\theta0)_{c}$ o nstante.El Elles sont tangentes en $\theta_{0}$ : $\mathcal{M}_{flu ide\geq} \vert \mathcal{M}p_{oids\vert}$ |
-
-$0$
+**ure3–L e** s deu xmox mentsà $h = h ( \theta0)_{c}$ o nstante.El Elles sont tangentes en $\theta_{0}$ : $\mathcal{M}_{flu ide\geq} \vert \mathcal{M}p_{oids\vert}$ |
+partout, avec égalité au seul point $\theta_{0}$.
 
 **Commentaire du correcteur.** « En le justifiant » interdit de se contenter d'une affirmation : la
 comparaison des limites en $90^{\circ}$ ou deux applications numériques constituent la justification attendue.
@@ -288,7 +287,8 @@ $\Gamma(\theta) = \mathcal{M}_{flu ide+} \mathcal{M} p_{oids=} \rho \frac{g\ell 
 En une position d'équilibre $\theta_{e}$ on a $\Gamma(\theta_{e}) = 0$, c'est-à-dire $\frac{\rho g\ell h^{3}}{6} = \frac{mgL}{2} cos\theta_{e} sin^{2} \theta_{e}$. En dérivant $\Gamma$
 puis en y reportant cette égalité :
 
-$\Gamma^{\prime}(\theta) = -\frac{\rho g\ell h^{3}}{3} \frac{cos\theta}{sin^{3} \theta} + \frac{mgL}{2} sin\theta =\Rightarrow \Gamma^{\prime}(\theta_{e}) = \frac{mgL}{2} \bigl(sin\theta_{e} - \frac{2cos \theta_{e}}{sin\theta_{e}}^{2}\bigr) = \frac{mgL}{2} \frac{1 - 3cos \theta_{e}}{sin\theta_{e}}^{2}.$
+$\Gamma (\theta) = -\frac{\rho g\ell h^{3}}{3} \frac{cos\theta}{sin^{3} \theta} + \frac{mgL}{2} sin\theta =\Rightarrow \Gamma (\theta_{e}) = \frac{mgL}{2} sin\theta_{e} - \frac{2cos \theta_{e}}{sin\theta_{e}} = \frac{mgL}{2} \frac{1 - 3cos \theta_{e}}{sin\theta_{e}}.$
+$\prime \prime \bigl( 2 \bigr) 2$
 
 — Si $\theta_{e} < \theta_{0}$, alors $cos^{2} \theta_{e} > 1/3$ et $\Gamma^{\prime}(\theta_{e}) < 0$ : un écart $\delta\theta > 0$ crée un moment résultant négatif,
 qui ramène la plaque. L'équilibre est **stable**.
@@ -362,7 +362,7 @@ intérieur est la même : on écrit le flux de $\vec{\jmath}$ à travers un cyli
 effets de bord, $\vec{\jmath} = j(r)\vec{e}_{r}$ est uniforme sur $\Sigma_{r}$ et normal à celle-ci; les bases du cylindre ne sont pas
 traversées. Le régime étant permanent, l'intensité traversant $\Sigma_{r}$ est indépendante de $r$ et vaut $I$ :
 
-$I = \int_{\Sigma r}\int \vec{\jmath}\cdot dS\vec = j(r) \times 2\pi rH =\Rightarrow j(r) = \frac{I}{2\pi rH}$
+$I = \int_{\Sigma r}\int \vec{\jmath}\cdot d\vec{S} = j(r) \times 2\pi rH =\Rightarrow j(r) = \frac{I}{2\pi rH}$
 
 $\square$
 
@@ -371,13 +371,14 @@ la géométrie cylindrique, et c'est ce qui produira le $ln(R_{2}/R_{1})$. Écri
 conduit à une résistance en $(R_{2} - R_{1})$, incompatible avec la forme demandée en Q11.
 ### Q11
 
-**Stratégie.** La loi d'Ohm locale donne $E\vec$ à partir de $\vec{\jmath}$; la tension s'obtient en circulant le long
+**Stratégie.** La loi d'Ohm locale donne $\vec{E}$ à partir de $\vec{\jmath}$; la tension s'obtient en circulant le long
 d'un rayon, et l'on identifie le coefficient de proportionnalité à $I$.
-**Rédaction.** Dans l'air, $\vec{\jmath} = \gamma_{0}E\vec$, donc $E\vec = \frac{I}{2\pi\gamma_{0}Hr} \vec{e}_{r}$. Le champ électrostatique dérive du
+**Rédaction.** Dans l'air, $\vec{\jmath} = \gamma_{0}\vec{E}$, donc $\vec{E} = \frac{I}{2\pi\gamma_{0}Hr} \vec{e}_{r}$. Le champ électrostatique dérive du
 
-potentiel, $E\vec = --g-ra\rightarrow dV$ , donc en circulant sur un rayon de $R_{1}$ vers $R_{2}$ :
+$--\rightarrow$
+potentiel, $\vec{E} = -gradV$ , donc en circulant sur un rayon de $R_{1}$ vers $R_{2}$ :
 
-$U = V_{1} - V_{2} = \int_{R1}^{R2} E\vec \cdot d\vec{r} = \int_{R1}^{R2} \frac{I}{2\pi\gamma_{0}H} \frac{dr}{r} = \frac{I}{2\pi\gamma_{0}H} ln\frac{R_{2}}{R_{1}}.$
+$U = V_{1} - V_{2} = \int_{R1}^{R2} \vec{E} \cdot d\vec{r} = \int_{R1}^{R2} \frac{I}{2\pi\gamma_{0}H} \frac{dr}{r} = \frac{I}{2\pi\gamma_{0}H} ln\frac{R_{2}}{R_{1}}.$
 
 La tension est proportionnelle à $I$ : c'est bien la loi d'Ohm $U = R_{0}I$, avec
 
@@ -397,13 +398,13 @@ cylindrique qu'en Q10.
 **Rédaction.** La distribution (deux cylindres coaxiaux uniformément chargés en surface), effets
 de bord négligés, est invariante par translation selon $\vec{e}_{z}$ et par rotation autour de $(Oz)$; tout plan
 contenant $(Oz)$ et tout plan perpendiculaire à $(Oz)$ sont plans de symétrie. Le champ est donc radial
-et ne dépend que de $r$ : $E\vec = E(r)\vec{e}_{r}$.
+et ne dépend que de $r$ : $\vec{E} = E(r)\vec{e}_{r}$.
 
 Appliquons le théorème de Gauss à la surface fermée constituée du cylindre de rayon $r \in]R_{1},R_{2}[$
-et de hauteur $H$ fermé par ses deux bases. Le flux à travers les bases est nul ( $E\vec \perp dS\vec$); la charge
+et de hauteur $H$ fermé par ses deux bases. Le flux à travers les bases est nul ( $\vec{E} \perp d\vec{S}$); la charge
 intérieure est $Q$ (celle de l'armature interne) :
 
-$E(r) \times 2\pi rH = \frac{Q}{\epsilon_{0}} =\Rightarrow E\vec = \frac{Q}{2\pi\epsilon_{0}H r} \vec{e}_{r}$
+$E(r) \times 2\pi rH = \frac{Q}{\epsilon_{0}} =\Rightarrow \vec{E} = \frac{Q}{2\pi\epsilon_{0}H r} \vec{e}_{r}$
 
 Le champ est bien dirigé de l'armature positive vers l'armature négative. $\square$
 
@@ -444,7 +445,7 @@ définition de Q13.
 
 **Rédaction.**
 
-$U = V_{1} - V_{2} = \int_{R1}^{R2} E\vec \cdot d\vec{r} = \frac{Q}{2\pi\epsilon_{0}H} \int_{R1}^{R2} \frac{dr}{r} = \frac{Q ln(R_{2}/R_{1})}{2\pi\epsilon_{0}H},$
+$U = V_{1} - V_{2} = \int_{R1}^{R2} \vec{E} \cdot d\vec{r} = \frac{Q}{2\pi\epsilon_{0}H} \int_{R1}^{R2} \frac{dr}{r} = \frac{Q ln(R_{2}/R_{1})}{2\pi\epsilon_{0}H},$
 
 d'où, par $C_{0} = Q/U$ :
 $C_{0} = \frac{2\pi\epsilon_{0}H}{ln(R_{2}/R_{1})}$
@@ -466,7 +467,8 @@ Elles constituent donc deux conducteurs en parallèle, dont les conductances s'a
 les effets de bord au niveau de l'interface, le calcul de Q11 s'applique à chaque tranche avec sa propre
 hauteur et sa propre conductivité :
 
-$G = \frac{1}{R_{sonde}} = \frac{2\pi\gamma_{eau} h}{ln(R_{2}/R_{1})} + \frac{2\pi\gamma_{0} (H - h)}{ln(R_{2}/R_{1})} = \frac{2\pi}{ln(R_{2}/R_{1})}\Bigl[\gamma_{eau}h + \gamma_{0}(H - h)\Bigr].$
+$G = \frac{1}{R_{sonde}} = \frac{2\pi\gamma_{eau} h}{ln(R_{2}/R_{1})} + \frac{2\pi\gamma_{0} (H - h)}{ln(R_{2}/R_{1})} = \frac{2\pi}{ln(R_{2}/R_{1})} \gamma_{eau}h + \gamma_{0}(H - h) .$
+$\Bigl[ \Bigr]$
 
 Comparons les deux termes : $\frac{\gamma_{0}(H - h)}{\gamma_{eau}h} = \frac{\gamma_{0}}{\gamma_{eau}} \cdot \frac{H - h}{h}$ avec $\frac{\gamma_{0}}{\gamma_{eau}} = \frac{1,0 \cdot 10^{-12}}{2,0 \cdot 10^{-2}} = 5\cdot10^{-11}$. Comme
 
@@ -486,8 +488,9 @@ $5 \cdot 10^{-11}$ n'est pas une justification. C'est l'inverse de la résistanc
 **Stratégie.** Même découpage, mais pour les capacités : deux condensateurs en parallèle, dont les
 capacités s'ajoutent. L'approximation est cette fois beaucoup moins brutale et mérite d'être discutée.
 **Rédaction.** Les deux tranches forment deux condensateurs de même tension $U$, donc en parallèle : leurs capacités s'ajoutent. Le calcul de Q14, mené avec $\epsilon_{0}\epsilon_{r}$ dans l'eau et $\epsilon_{0}$ dans l'air,
-donne $\Bigl[ \Bigr]$
+donne
 $C = \frac{2\pi\epsilon_{0}\epsilon_{r} h}{ln(R_{2}/R_{1})} + \frac{2\pi\epsilon_{0} (H - h)}{ln(R_{2}/R_{1})} = \frac{2\pi\epsilon_{0}}{ln(R_{2}/R_{1})} \epsilon_{r}h + (H - h) .$
+$\Bigl[ \Bigr]$
 
 Le rapport des deux termes vaut $\frac{H - h}{\epsilon_{r}h}$ ; avec $\epsilon_{r} = 80$ et $h$, $H$ du même ordre de grandeur, il est
 
@@ -646,19 +649,21 @@ membre est $s/\tau$ et non $s$ : une erreur ici fausse tous les régimes transit
 **Stratégie.** Tant que $s$ reste constant, l'équation de Q22 est linéaire du premier ordre à coefficients
 constants : sa solution est la somme du régime forcé constant et d'une exponentielle décroissante.
 Le basculement est daté par le seuil de Q21.
-**Rédaction.** Sur l'intervalle où $s(t) = +V_{sat}$, l'équation $e\dot+e/\tau = V_{sat}/\tau$ a pour solution générale
+**Rédaction.** Sur l'intervalle où $s(t) = +V_{sat}$, l'équation $\dot{e}+e/\tau = V_{sat}/\tau$ a pour solution générale
 $e(t) = V_{sat} + Ae^{-t/\tau}$. La condition initiale $e(0) = -V_{sat}/2$ donne $A = -\frac{3}{2}V_{sat}$ :
 
-$e(t) = V_{sat} \bigl(1 - \frac{3}{2} e^{-t/\tau}\bigr).$
+$\bigl( -_{t/\tau}\bigr)$
+$e(t) = V_{sat} 1 - \frac{3}{2} e .$
 
-Sa dérivée $e\dot = \frac{3V_{sat}}{2\tau}e^{-t/\tau} > 0$ : $e$ **croît** strictement, en tendant vers $+V_{sat}$ (régime forcé). Vérifions
+Sa dérivée $\dot{e} = \frac{3V_{sat}}{2\tau}e^{-t/\tau} > 0$ : $e$ **croît** strictement, en tendant vers $+V_{sat}$ (régime forcé). Vérifions
 
 au passage la cohérence de l'état initial : $\epsilon(0) = \frac{Vsat}{2}-\bigl(-\frac{Vsat}{2}\bigr) = V_{sat} > 0$, compatible avec $s = +V_{sat}$.
 
 D'après Q21, la sortie bascule lorsque $e$ atteint le seuil $+V_{sat}/2$; comme $e$ croît vers $V_{sat} > V_{sat}/2$,
 ce seuil est effectivement atteint, à la date $t_{1}$ :
 
-$V_{sat} \bigl(1 - \frac{3}{2}e^{-t1/\tau}\bigr) = \frac{V_{sat}}{2} \Leftarrow\Rightarrow \frac{3}{2} e^{-t1/\tau} = \frac{1}{2} \Leftarrow\Rightarrow e^{-t1/\tau} = \frac{1}{3},$
+$\bigl( -_{t1/\tau}\bigr) -_{t1/\tau} -_{t1/\tau}$
+$V_{sat} 1 - \frac{3}{2}e = \frac{V_{sat}}{2} \Leftarrow\Rightarrow \frac{3}{2} e = \frac{1}{2} \Leftarrow\Rightarrow e = \frac{1}{3},$
 
 $t_{1} = \tau ln3 \simeq 1,10\tau$ et alors $s$ devient $- V_{sat}.$
 $\square$
@@ -672,7 +677,7 @@ $3/2$ sur $1/2$ : une erreur de condition initiale ($-V_{sat}$ au lieu de $-V_{s
 **Stratégie.** Même équation, nouvelle valeur de $s$ et nouvelle condition initiale, donnée par la
 continuité de la tension aux bornes du condensateur.
 **Rédaction.** Pour $t > t_{1}$, $s = -V_{sat}$. La tension aux bornes d'un condensateur est continue
-(l'énergie $\frac{1}{2}Ce^{2}$ ne peut varier de façon discontinue), donc $e(t_{1}^{+}) = +V_{sat}/2$. La solution de $e\dot+e/\tau =$
+(l'énergie $\frac{1}{2}Ce^{2}$ ne peut varier de façon discontinue), donc $e(t_{1}^{+}) = +V_{sat}/2$. La solution de $\dot{e}+e/\tau =$
 $-V_{sat}/\tau$ vaut alors
 $e(t) = -V_{sat} + \frac{3}{2}V_{sat} e^{-(t-t1)/\tau},$
 
@@ -750,7 +755,8 @@ entre les deux seuils $\pm V_{sat}/2$, $s$ commute entre $\pm V_{sat}$. L'amplit
 comme sur l'oscillogramme de l'énoncé.
 
 **Commentaire du correcteur.** Question ouverte : la démarche doit être écrite avant les chiffres
-(—pélr'iéocdaert $\rightarrow$ en $\tau$ tre $\rightarrow$ de $Ru^{s}x^{on}f^{d}r^{e}$ on $\rightarrow$ ts $h$ d)e. Lmeêmpieègseendseelestctluarbeoensntedempesruenred.rNe eunpeasdeomubi-lpieérrqioudee«puosur»usnigenpifiéerio $\mu$ dse:
+(période $\rightarrow \tau \rightarrow R_{sonde} \rightarrow h$). Le piège de lecture est de prendre une demi-période pour une période
+— l'écart entre deux fronts de même sens est la bonne mesure. Ne pas oublier que « us » signifie $\mu$ s :
 
 une confusion avec la milliseconde donnerait $h = 10^{-4}$ m, incompatible avec une sonde de quelques
 dizaines de centimètres. Enfin, le résultat doit être critiqué : $h = 10$ cm est bien inférieur à la hauteur
@@ -884,7 +890,8 @@ propre à la maille ( $1$), soit **4 ions** $Na^{+}$.
 La maille contient donc $Z = 4$ motifs $NaCl$, ce qui est cohérent avec l'électroneutralité.
 Masse volumique. La masse d'une maille est $Z M(NaCl)/N_{A}$ et son volume $a^{3}$, d'où
 
-$\mu = \frac{Z M}{N_{A} a^{3}} =\Rightarrow a = \bigl(\frac{Z M}{N_{A} \mu}\bigr)^{1/3} = \bigl(\frac{4 \times 58,5 \cdot 10^{-3}}{6,02 \cdot 10^{23} \times 2,16 \cdot 10^{3}}\bigr)^{1/3} .$
+$\bigl( \bigr)^{1/3} \bigl( \bigr)^{1/3}$
+$\mu = \frac{Z M}{N_{A} a^{3}} =\Rightarrow a = \frac{Z M}{N_{A} \mu} = \frac{4 \times 58,5 \cdot 10^{-3}}{6,02 \cdot 10^{23} \times 2,16 \cdot 10^{3}} .$
 
 Le cube vaut $\frac{0,234}{1,300 \cdot 10^{27}} = 1,80 \cdot 10^{-28} m^{3}$, donc
 
@@ -1124,8 +1131,8 @@ pression critique ( $\simeq 74$ bar), le fluide y est dense mais monophasé.
 — **6** : détente isenthalpique jusqu'à 6 bar (Q40) : segment vertical $h_{6} = h_{5} = 3,45\cdot10^{2} kJ \cdot kg^{-1}$.
 Le point tombe **sous la courbe de saturation** : le $CO_{2}$ y est un mélange liquide-vapeur, de
 titre en vapeur $x_{6} \simeq 0,75$ lu entre les courbes $x = 0,70$ et $x = 0,80$.
-Tleralocén.g1d $\rightarrow$'u2nlee ilsoenngtrdo'puen,e4i $\rightarrow$ sen5trhooprei,zo2n $\rightarrow$ ta3l h(iosroizboanreta8l 0(isboabra,rere2fr0oibdairs,sermeferonitdidsasenms e $E$ nt)d, a5n $\rightarrow$ s 6 $E_{1}$ v)e,r3t $\rightarrow$ ica4l
-$2$
+Tracé. 1 $\rightarrow$ 2 le long d'une isentrope, 2 $\rightarrow$ 3 horizontal (isobare 20 bar, refroidissement dans $E_{1}$), 3 $\rightarrow$ 4
+le long d'une isentrope, 4 $\rightarrow$ 5 horizontal (isobare 80 bar, refroidissement dans $E_{2}$), 5 $\rightarrow$ 6 vertical
 (vanne). Au séparateur, le point 6 se scinde en la vapeur saturante ( $h \simeq 4,3 \cdot 10^{2}$) et le liquide
 saturant ( $h \simeq 0,9 \cdot 10^{2}$); la vapeur est réchauffée dans $E_{3}$ à 6 bar et rejoint le point 1. $\square$
 
@@ -1157,8 +1164,8 @@ en extrait le liquide (trait rouge) et renvoie la vapeur vers $E_{3}$ puis vers 
 
 **Commentaire du correcteur.** Les deux fautes de construction à éviter : relier 2 à 3 (ou 4 à 5)
 par autre chose qu'un segment horizontal — l'énoncé précise que les échangeurs sont isobares — et
-iinsecnlitnreorpleess(etgrmaitesntm5i $\rightarrow$ xt6es,)aleotrsisqoutheeQrm40esvi(etnirtedts')ét:ablelirpoqiun'til2esstevterrotuicvael.sIulrfalu'itseanutsrsoipneeppaasssacnotnfpoanrdr1e,
-
+incliner le segment 5 $\rightarrow$ 6, alors que Q40 vient d'établir qu'il est vertical. Il faut aussi ne pas confondre
+isentropes (traits mixtes) et isothermes (tirets) : le point 2 se trouve sur l'isentrope passant par 1,
 pas sur l'isotherme de 1.
 
 Récapitulatif des lectures (précision d'environ $\pm5 kJ \cdot kg^{-1}$) :

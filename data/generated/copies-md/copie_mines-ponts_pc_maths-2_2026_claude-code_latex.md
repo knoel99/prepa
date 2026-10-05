@@ -48,7 +48,9 @@ réelles. Pour tout triplet $(x_{0},y_{0},y_{1}) \in \mathbb{R}^{3}$, il existe 
 
 $\forall x \in \mathbb{R}, f^{\prime\prime}(x) + b(x)f(x) = c(x), f(x_{0}) = y_{0}, f^{\prime}(x_{0}) = y_{1}.$
 
-**C** esoll **o** leu **n** te **s** iso **é** tn **q** in **u** nj **e** ue **n** lclte **c** i) **e** vee **(** t **d** ps **i** a **m** urrlj **e**'e **n** ucn **s** ti **i** ivc **o** ei **n** tép **d** a( **e** run $\mathcal{S}$ l'ee $($ x $H$ sios$)$ ltu**)** e**.** tniLoc'ena.pdCpe'lei $($ cs $E$ att $H$ dioo$)$ nnnc $\Psi$ uul$:$ lne $\mathcal{S}$ ie $($ sn $H$ om $0)$ o $\rightarrow$ aripn $\mathbb{R}$ hsi $i^{2}$ sq$,$ mu $g$ ee, $\mapsto$ seat $\bigl($ d $g$ é $($ r $0$ i$)$ v$,$ é $ge^{\prime}($ c $0$ o$)$ ï $\bigr)$ necsidtelinavéaecirela;
+**Conséquence (dimension de** $\mathcal{S}(H)$**).** L'application $\Psi : \mathcal{S}(H) \rightarrow \mathbb{R}^{2}, g \mapsto \bigl(g(0),g^{\prime}(0)\bigr)$ est linéaire;
+elle est injective par l'unicité (une solution de $(EH)$ nulle en $0$ ainsi que sa dérivée coïncide avec la
+solution nulle) et surjective par l'existence. C'est donc un isomorphisme, et
 
 $dim\mathcal{S}(H) = 2$
 
@@ -66,9 +68,8 @@ rappelle que c'est un espace vectoriel : partie non vide et stable par combinais
 Inclusion. $\mathcal{B}(H) \subset \mathcal{S}(H)$ par définition.
 Non vide. La fonction nulle est de classe $\mathcal{C}^{2}$, vérifie $0^{\prime\prime} + b \cdot 0 = 0$ et est bornée : $0 \in \mathcal{B}(H)$.
 Stabilité. Soient $g_{1},g_{2} \in \mathcal{B}(H)$ et $\lambda \in \mathbb{R}$. La fonction $\lambda g_{1} + g_{2}$ appartient à $\mathcal{S}(H)$ car $\mathcal{S}(H)$ est
-uinndéepspeancdeanvtecdteor $x$ ie.l.DEonllce $\lambda$ es $g$ t b $+$ or $g$ né $\in$ e : $\mathcal{B}$ p $(H$ ou$)$ r. tout $x \in \mathbb{R}$, $\vert\lambda g_{1}(x) + g_{2}(x)\vert \leq \vert\lambda\vert\Vert g_{1}\Vert + \Vert g_{2}\Vert$, majorant
-
-$1 2$
+un espace vectoriel. Elle est bornée : pour tout $x \in \mathbb{R}$, $\vert\lambda g_{1}(x) + g_{2}(x)\vert \leq \vert\lambda\vert\Vert g_{1}\Vert + \Vert g_{2}\Vert$, majorant
+indépendant de $x$. Donc $\lambda g_{1} + g_{2} \in \mathcal{B}(H)$.
 
 $\mathcal{B}(H)$ est un sous-espace vectoriel de $\mathcal{S}(H)$
 
@@ -106,7 +107,8 @@ exactement ce qui distingue $\mathcal{B}$ de $\mathcal{S}$. Ce résultat est ré
 
 **Stratégie.** Le calcul est immédiat une fois écrite la dérivée seconde de $T(f)$; le point à ne pas
 escamoter est l'endroit précis où sert la $2\pi$ périodicité de $b$ et de $c$.
-tran **R** sl **é** a **d** ti **a** o **c** n **t** $x$ **io** $\mapsto$ **n.** $x$ So $+$ it $2\pi f$, $\in$ qu $\mathcal{S}$ i e $(E$ st$)$ d. eLcalafsosnec $\mathcal{C}$ t $i_{\infty}$ on; d $T$ o $($ n $f$ c$) T: (xf)\mapsto\in \mathcal{C}f_{2}\left(x\mathbb{R}+,\mathbb{R}2)\pi$, $)$ aveesct composée de $f$ et de la
+**Rédaction.** Soit $f \in \mathcal{S}(E)$. La fonction $T(f) : x \mapsto f\left(x + 2\pi)$ est composée de $f$ et de la
+translation $x \mapsto x + 2\pi$, qui est de classe $\mathcal{C}^{\infty}$ ; donc $T(f) \in \mathcal{C}^{2} \mathbb{R},\mathbb{R})$, avec
 
 $T(f)^{\prime}(x) = f^{\prime}(x + 2\pi), T(f)^{\prime\prime}(x) = f^{\prime\prime}(x + 2\pi).$
 
@@ -130,7 +132,8 @@ questions 14 et 24.
 
 **Commentaire du correcteur.** Question courte, mais où une chose précise doit apparaître :
 la périodicité de $b$ et celle de $c$ doivent être invoquées, chacune à sa place. Une rédaction qui écrit
-jduirseticfiteermqeunet $TT\left(ff\right)^{\prime\prime}$ e $+$ st $b$ b $T$ i $($ e $f$ n$)$ d $=$ e c $c$ la«spsear $\mathcal{C}t_{2}$ r,acneslqauteiolna»dénfienmitoionntrdeeri $\mathcal{S}$ en $(E$. A$)$ uextriegep.oint à ne pas escamoter :
+directement $T\left(f\right)^{\prime\prime} +bT(f) = c$ « par translation » ne montre rien. Autre point à ne pas escamoter :
+justifier que $T f$ est bien de classe $\mathcal{C}^{2}$, ce que la définition de $\mathcal{S}(E)$ exige.
 
 **Question 4**
 
@@ -211,7 +214,8 @@ l'homogène). Pour $\mathcal{B}(E)$, il suffit de constater que toutes ces solut
 **Rédaction.** D'après la question 5 et la structure de l'ensemble des solutions d'une équation
 linéaire (préliminaire : $\mathcal{S}(E) = f_{0} + \mathcal{S}(H)$, avec $\mathcal{S}(H) = Vect(u,v)$ de dimension $2$) :
 
-$\mathcal{S}(E) = \bigl\{x \mapsto \frac{cosx}{\omega^{2} - 1} + Acos(\omega x) + \frac{B}{\omega} sin(\omega x) ; (A,B) \in \mathbb{R}^{2}\bigr\}$
+$\bigl\{ 2\bigr\}$
+$\mathcal{S}(E) = x \mapsto \frac{cosx}{\omega^{2} - 1} + Acos(\omega x) + \frac{B}{\omega} sin(\omega x) ; (A,B) \in \mathbb{R}$
 
 Soit $f \in \mathcal{S}(E)$, écrite comme ci-dessus. Pour tout $x \in \mathbb{R}$,
 
@@ -235,8 +239,8 @@ $cos(\omega x)$ et $sin(\omega x)$ — long et pénible. Beaucoup plus court : f
 l'équation elle-même. Si $f$ est $T$ périodique, $f^{\prime\prime}$ l'est aussi, donc le second membre $cos$ doit l'être.
 
 **Rédaction.** Soit $f$ une solution périodique de $(E)$ et $T > 0$ une période de $f$ (une période
-es'satpppolisqiutieveàp $\vert T$ ar $\vert$)c.onvention; si l'on autorise $T < 0$, alors $\vert T\vert$ est encore une période et l'argument
-
+est positive par convention; si l'on autorise $T < 0$, alors $\vert T\vert$ est encore une période et l'argument
+s'applique à $\vert T\vert$).
 De $f(x + T) = f(x)$ pour tout $x$, on tire en dérivant deux fois (licite, $f$ est de classe $\mathcal{C}^{2}$) :
 $f^{\prime\prime}(x + T) = f^{\prime\prime}(x)$ pour tout $x$. Alors, pour tout $x \in \mathbb{R}$,
 
@@ -290,9 +294,8 @@ oublier le $-\omega$ provenant de la dérivée de $u$.
 
 **Question 9**
 
-null **S** e **t** e **r** t **a** $f$ **té** $=$ **gi** $f$ **e.**.LIel rseysstteèmàevodier lqauqeule'isrtriaotnio8nas'léitcéridte $M\omega\bigl(e_{B}^{A}$ m $\bigr)$ pê $=$ ch $(e_{0}^{0}d)$. $et$ S $M$ i $de$ d $t$ e $M$ s'a$/=$ nn $0$ u,llear.seule solution est
-
-$0$
+**Stratégie.** Le système de la question 8 s'écrit $M \bigl(_{B}^{A} \bigr) = (_{0}^{0})$. Si $detM /= 0$, la seule solution est
+nulle et $f = f_{0}$. Il reste à voir que l'irrationalité de $\omega$ empêche $detM$ de s'annuler.
 **Rédaction.** Posons encore $\theta = 2k\pi\omega$. Alors
 
 $detM = \bigl(cos\theta - 1\bigr)^{2} - \frac{sin\theta}{\omega} \times \bigl(-\omega sin\theta\bigr) = (cos\theta - 1)^{2} + sin^{2} \theta = cos^{2} \theta - 2cos\theta + 1 + sin^{2} \theta,$
@@ -326,8 +329,8 @@ de vérifier.
 **Rédaction.** Supposons $\omega = \frac{p}{q}$ avec $p,q \in \mathbb{N}^{\ast}$. Posons $T_{0} = 2q\pi > 0$ et soit $f \in \mathcal{S}(E)$ quelconque :
 
 $f(x) = dcosx + Acos(\omega x) + \frac{B}{\omega} sin(\omega x)$ (question 6). Pour tout $x \in \mathbb{R}$ :
-— $cos(x + 2q\pi) = cosx$, car $q \in \mathbb{N}^{\ast}$ donc $2q\pi$ est $u_{\ast}$ n multiple $\bigl($ entier de $2\pi\bigr)$; $\bigl($
-— $\omega(x + 2q\pi) = \omega x + \frac{p}{q} 2q\pi = \omega x + 2p\pi$, et $p \in \mathbb{N}$ , donc $cos \omega(x + 2q\pi) = cos(\omega x)$ et $sin \omega(x +$
+— $cos(x + 2q\pi) = cosx$, car $q \in \mathbb{N}^{\ast}$ donc $2q\pi$ est un multiple entier de $2\pi$ ;
+— $\omega(x + 2q\pi) = \omega x + \frac{p}{q} 2q\pi = \omega x + 2p\pi$, et $p \in \mathbb{N}^{\ast}$, donc $cos\bigl(\omega(x + 2q\pi)\bigr) = cos(\omega x)$ et $sin\bigl(\omega(x +$
 
 $2q\pi)\bigr) = sin(\omega x)$.
 Par conséquent $f(x + 2q\pi) = f(x)$ pour tout $x \in \mathbb{R}$ :
@@ -379,8 +382,8 @@ $\varphi(z) - \varphi(x) = \varphi^{\prime}(c_{1})(z - x), \varphi(y) - \varphi(
 
 Comme $c_{1} < z < c_{2}$ et $\varphi^{\prime}$ est croissante, $\varphi^{\prime}(c_{1}) \leq \varphi^{\prime}(c_{2})$. Alors
 
-$\lambda\varphi(x) + (1 - \lambda)\varphi(y) - \varphi(z) = -\lambda\bigl(\varphi(z) - \varphi(x)\bigl(\bigr) +_{\prime} (1 - \lambda)_{\prime}\bigl(\varphi(y\bigr)) - \varphi(z)\bigr)$
-$= \lambda(1 - \lambda)(y - x) \varphi (c_{2}) - \varphi (c_{1}) \geq 0.$
+$\lambda\varphi(x) + (1 - \lambda)\varphi(y) - \varphi(z) = -\lambda\bigl(\varphi(z) - \varphi(x)\bigr) + (1 - \lambda)\bigl(\varphi(y) - \varphi(z)\bigr)$
+$= \lambda(1 - \lambda)(y - x)\bigl(\varphi^{\prime}(c_{2}) - \varphi^{\prime}(c_{1})\bigr) \geq 0.$
 
 Le lemme est démontré. $\square$
 Application. Soit $g \in \mathcal{S}(H)$ et $\varphi = g^{2}$. Comme $g \in \mathcal{C}^{2}(\mathbb{R},\mathbb{R})$, $\varphi \in \mathcal{C}^{2}(\mathbb{R},\mathbb{R})$ avec $\varphi^{\prime} = 2gg^{\prime}$ et
@@ -425,10 +428,9 @@ $\mathcal{B}(H) = \{0\}$
 $\square$
 
 **Remarque.** On peut se passer du résultat admis, et même de la convexité, par un argument de trois
-$\varphi$ li $g_{\prime}($ n $x$ e$)$ s $\geq$: $\varphi\varphi_{\prime}^{\prime}($ e $x$ st$)$ c,rdooisnsca,nptear(ql'uineéstgiaolnité11d)e.sSa'iclceroxiisssteamite $xn_{0}$ tsafivnecis, $\varphi\varphi^{\prime}((xx_{0}\right)\geq>\varphi0$, $(x$ alo$)$ r $+$ s $\varphi$ p $o_{\prime}($ u $x$ r $)x(x\geq-xx_{0}$ o$)$ n$--$ au$-$ r$-$ a $\rightarrow$ it
-
-$0 \prime 0 0 0 x\rightarrow+\infty$
-$+\infty$, ce qui contredit le fait que $\varphi$ est majorée; de même $\varphi (x_{0}) < 0$ conduit à une contradiction en
+lignes : $\varphi^{\prime}$ est croissante (question 11). S'il existait $x_{0}$ avec $\varphi^{\prime}(x_{0}\right) > 0$, alors pour $x \geq x_{0}$ on aurait
+$\varphi^{\prime}(x) \geq \varphi^{\prime}(x_{0})$, donc, par l'inégalité des accroissements finis, $\varphi(x \geq \varphi(x_{0}) + \varphi^{\prime}(x_{0})(x - x_{0}) -_{x}-_{\rightarrow}-_{+}-_{\infty}\rightarrow$
+$+\infty$, ce qui contredit le fait que $\varphi$ est majorée; de même $\varphi^{\prime}(x_{0}) < 0$ conduit à une contradiction en
 $-\infty$. Donc $\varphi^{\prime} \equiv 0$, $\varphi$ est constante, et on conclut comme à l'étape 2.
 
 $\varphi = g^{2}$
@@ -444,8 +446,9 @@ bornée de $(EH)$ rend $g^{2}$ convexe et majorée, donc constante — puis null
 
 **Commentaire du correcteur.** Le raccourci tentant consiste à s'arrêter à « $g^{2}$ est constante
 » puis à conclure « donc $g$ est c $\surd$ onstante donc nulle » : ce dernier « donc » est faux tel quel. De
-l $g$ ra $é^{2}$ dc $=$ iogné $K$ setacoin-ntdeetsdisrauenssse(lru'eélveqmeunaeitnritoàn $\vert g\varphi$— $\vert^{\prime\prime}==$ si $0g$, $K$ ecs,eteqctuoiinldsrtoeansntnteeeàléegésacdlaeerutàexr $\kappa$ i,lneafolcorarmssa $0K$ ti $=$ o $>$ n $gs_{\prime}0_{\prime}$ d. $=$'uDn $($ e $1$ uc $+$ xou $c$ vp $o$ o) $s$ i,e $x$ so$)$ u $\kappa$ prbpoiopeurnersitno:jeucctetle $x$ ler,
-
+$g^{2} = K$ on tire seulement $\vert g\vert = K$, et il reste à écarter le cas $K > 0$. Deux voies propres : celle
+rédigée ci-dessus (revenir à $\varphi^{\prime\prime} = 0$, ce qui donne les deux informations d'un coup), ou bien injecter
+la constante dans l'équation — si $g$ est constante égale à $\kappa$, alors $0 = g^{\prime\prime} = (1 + cosx)\kappa$ pour tout $x$,
 et $x = 0$ donne $\kappa = 0$. Ne pas oublier non plus de dire que $\varphi$ est majorée (et pas seulement minorée) :
 c'est l'hypothèse du résultat admis.
 
@@ -472,8 +475,8 @@ est bien bornée, condition indispensable pour appliquer la question 12.
 **Rédaction.** Supposons que $(E)$ possède une solution bornée $f$.
 D'après la question 3, $T(f)$ est encore une solution de $(E)$; et $T(f)$ est bornée, car
 
-$\Vert T(f)\Vert = s_{x}u_{\in}p_{\mathbb{R}}\vert f(x + 2\pi)\vert = s_{t\in}u_{\mathbb{R}}p\vert f(t)\vert = \Vert f\Vert < +\infty$
-
+$\Vert T(f)\Vert = sup\vert f(x + 2\pi)\vert = sup\vert f(t)\vert = \Vert f\Vert < +\infty$
+$x\in\mathbb{R} t\in\mathbb{R}$
 (le changement de variable $t = x + 2\pi$ est une bijection de $\mathbb{R}$ sur $\mathbb{R}$). Donc $T(f) \in \mathcal{B}(E)$.
 
 Ainsi $f$ et $T(f)$ sont deux éléments de $\mathcal{B}(E)$. Par la question 13, ils sont égaux : $f(x+2\pi) = f(x)$
@@ -486,28 +489,28 @@ En particulier $(E)$ possède une solution $2\pi$ périodique. $\square$
 **Commentaire du correcteur.** La rédaction ci-dessus obtient plus que ce qui est demandé —
 la solution bornée est périodique, on n'en construit pas une autre — et c'est la voie la plus courte.
 La variante par la question 4 est également correcte : la solution bornée $f$ vérifie $f(2\pi) = f(0)$ et
-$fT^{\prime}\left(f2)\pi)==f$. $fP^{\prime}($ i $0$ èg$)$,emà aéivsitielrfa: ujutstailfioerrs qduéem $T$ on $(f$ tr$)$ eersctebsodrneuéexeéngadliistaéns,t sciemqpuleimreevniten«tcp'ersétcilsaémmêemnteàfoéntcatbiolinr
-
+$f^{\prime}\left(2\pi) = f^{\prime}(0)$, mais il faut alors démontrer ces deux égalités, ce qui revient précisément à établir
+$T f) = f$. Piège à éviter : justifier que $T(f)$ est bornée en disant simplement « c'est la même fonction
 décalée », sans écrire que la borne supérieure est invariante par translation.
 ## Partie 4. Existence d'une solution périodique
 
-$n$, vIécriifieanncotre $b(x) = -(1+cosx)$. On dispose d'une suite bornée $(a_{n})_{n\in\mathbb{N}}\ast$, avec $\vert a_{n}\vert \leq M$ pour tout
-
+Ici encore $b(x) = -(1+cosx)$. On dispose d'une suite bornée $(a_{n})_{n\in\mathbb{N}}\ast$, avec $\vert a_{n}\vert \leq M$ pour tout
+$n$, vérifiant
 $\forall n \geq 2, (n^{2} + 1)a_{n} + \frac{1}{2}(a_{n+1} + a_{n-1}) = 0,$ et $4a_{1} + a_{2} = -2.$
 
 **Question 15**
 
 **Stratégie.** La relation de récurrence exprime $a_{n}$ comme un quotient dont le dénominateur est
 de taille $n^{2}$ : elle transforme donc une majoration en une majoration meilleure. On l'utilise deux
-—foiset: lca'ebstorcneesebcrountde $\vert$ t $ao_{n}$ u $\vert$ r $\leq$ qu $M$ i rednodnne $n\vert a_{n 2}a\vert =$ ab $O$ so $(1$ lu$/$ m $n^{2}$ e$)$ n,tqcuo'novnerrgéiennjteec.te pour obtenir $\vert a_{n}\vert = O(1/n^{4})$
-$\sum n$
+fois : la borne brute $\vert a_{n}\vert \leq M$ donne $\vert a_{n}\vert = O(1/n^{2})$, qu'on réinjecte pour obtenir $\vert a_{n}\vert = O(1/n^{4})$
+— et c'est ce second tour qui rend $\sum n^{2}a_{n}$ absolument convergente.
 **Rédaction.** Premier tour. Pour $n \geq 2$, la relation s'écrit $(n^{2} + 1)a_{n} = -\frac{1}{2}(a_{n+1} + a_{n-1})$, d'où
 par inégalité triangulaire
 $\vert a_{n}\vert \leq \frac{\vert a_{n+1}\vert + \vert a_{n-1}\vert}{2(n^{2} + 1)} \leq \frac{2M}{2(n^{2} + 1)} = \frac{M}{n^{2} + 1} (n \geq 2),$ ( $\ast$)
 
-puisque les indices $n + 1 \geq 3$ et $n - 1 \geq 1$ appartiennent $à_{2}\mathbb{N}^{\ast}$, où $\vert a_{j}\vert \leq M$.
+puisque les indices $n + 1 \geq 3$ et $n - 1 \geq 1$ appartiennent à $\mathbb{N}^{\ast}$, où $\vert a_{j}\vert \leq M$.
 
-Comme $\frac{M}{n^{2}+1} \leq \frac{M}{n^{2}}$ et que la série de Riemann $\sum1/n$ converge ( $\alpha = 2 > 1$), le théorème de
+Comme $\frac{M}{n^{2}+1} \leq \frac{M}{n^{2}}$ et que la série de Riemann $\sum1/n^{2}$ converge ( $\alpha = 2 > 1$), le théorème de
 comparaison des séries à termes positifs donne la convergence de $\sum\vert a_{n}\vert$ :
 
 $\sum a_{n}$ converge absolument
@@ -519,7 +522,8 @@ $\vert a_{n+1}\vert \leq \frac{M}{(n + 1)^{2} + 1} \leq \frac{M}{(n - 1)^{2}}, \
 
 En reportant dans la relation de récurrence :
 
-$\vert a_{n}\vert \leq \frac{1}{2(n^{2} + 1)} \bigl(\frac{M}{(n - 1)^{2}} + \frac{M}{(n - 1)^{2}}\bigr) = \frac{M}{(n^{2} + 1)(n - 1)^{2}} \leq \frac{M}{n^{2}(n - 1)^{2}} (n \geq 3).$
+$\bigl( \bigr)$
+$\vert a_{n}\vert \leq \frac{1}{2(n^{2} + 1)} \frac{M}{(n - 1)^{2}} + \frac{M}{(n - 1)^{2}} = \frac{M}{(n^{2} + 1)(n - 1)^{2}} \leq \frac{M}{n^{2}(n - 1)^{2}} (n \geq 3).$
 
 Par conséquent
 $n^{2}\vert a_{n}\vert \leq \frac{M}{(n - 1)^{2}} (n \geq 3),$
@@ -530,14 +534,14 @@ $\sum^{2}n a_{n}$ converge absolument
 
 $\square$
 
-$nR_{2}$ **e** $\vert a$ **ma** $\vert$ **r** p **q** o **u** u **e** r**.** $n$ La $\geq$ co $1$ n.vOerngeancneéaanbmsooluinesdbees $\sum$ oin $n^{2}$ d $a$ u $n$ rperdeomninere tdo'auirllepuorusrcaelmleordceer $\sum$ le $an$ se,cpounidsq:uec'e $\vert a$ s $n$ t $\vert$ u $\leq$ n
-
-$n$
+**Remarque.** La convergence absolue de $\sum n^{2}a_{n}$ redonne d'ailleurs celle de $\sum a_{n}$, puisque $\vert a_{n}\vert \leq$
+$n^{2}\vert a_{n}\vert$ pour $n \geq 1$. On a néanmoins besoin du premier tour pour amorcer le second : c'est un
 raisonnement par amélioration successive, pas une redondance.
 
 **Commentaire du correcteur.** C'est le premier verrou du sujet. Un seul tour de majoration
-dt(edoc'nohnùneiqle $nu^{2}$ ed $\vert$ s $a$ éc $à^{n}$ a $\vert$ nl $\leq$ aegp $e^{\frac{Mn^{2}}{n^{2}+1}}$ asàn $n$ é $\leq$ g $\geq$ li $M$ g $3$ er,a:cuveésqreiucfiioennrdequptoerouleurs)v,einerdtiiecénecsris $n$ rue $\pm$ rl $\sum1$ a rme $n$ s $a^{2}$ t $a$ je $o^{n}$ nrta:dtiialonfnasu $\mathbb{N}_{\frac{1}{(n+1)^{2}+1}}t^{\ast}$ raéivnajnetct $\leq$ de'ra$._{\frac{1}{(n-1)^{2}}}$ pDpleiuqxuedprarlnéecssablueotribononenss
-
+donne $n^{2}\vert a_{n}\vert \leq \frac{Mn^{2}}{n^{2}+1} \leq M$, ce qui ne prouve rien sur $\sum n^{2}a_{n}$ : il faut réinjecter. Deux précautions
+techniques à ne pas négliger : vérifier que les indices $n\pm1$ restent dans $\mathbb{N}^{\ast}$ avant d'appliquer les bornes
+(d'où le décalage à $n \geq 3$ au second tour), et écrire la majoration $\frac{1}{(n+1)^{2}+1} \leq \frac{1}{(n-1)^{2}}$ dans le bon
 sens. Enfin, c'est bien l'existence d'un majorant uniforme $M$ — que l'énoncé fournit en admettant
 la suite bornée — qui amorce toute la machine.
 
@@ -552,8 +556,8 @@ Chaque $u_{n}$ est de classe $\mathcal{C}^{2}$ sur $\mathbb{R}$, avec $u_{n}^{\p
 $x \in \mathbb{R}$ :
 $\vert u_{n}(x)\vert \leq \vert a_{n}\vert, \vert u_{n}^{\prime}(x)\vert \leq n\vert a_{n}\vert \leq n^{2}\vert a_{n}\vert, \vert u_{n}^{\prime\prime}(x)\vert \leq n^{2}\vert a_{n}\vert,$
 
-la m $n_{2}$ a $\vert a$ jor $\vert$ actoionnve $n$ rg $\leq$ ent $n:^{2}$ levsatlaronits pséoruiers $n$ de $\geq$ fo $1$ n.ctDio'anpsrès $u$ la,que $u$ s $t_{\prime}$ ioent 15, $ul_{\prime\prime}$ escosnévrieersgennutmdéorniqcuneosrm $\sum$ al $\vert$ e $am_{n}\vert$ enett
-$\sum n \sum n \sum n \sum n$
+la majoration $n \leq n^{2}$ valant pour $n \geq 1$. D'après la question 15, les séries numériques $\sum\vert a_{n}\vert$ et
+$\sum n^{2}\vert a_{n}\vert$ convergent : les trois séries de fonctions $\sum u_{n}$, $\sum u_{n}^{\prime}$ et $\sum u_{n}^{\prime\prime}$ convergent donc normalement
 sur $\mathbb{R}$, donc uniformément sur $\mathbb{R}$.
 
 $k = 2$) s'applique : les $u_{n}$ sont de classe $\mathcal{C}$ sur $\mathbb{R}$, $\sum u_{n}$ converge simplement, et $\sum u_{n}^{\prime}$, $\sum^{k}u_{n}^{\prime\prime}$
@@ -563,7 +567,9 @@ convergent uniformément sur $\mathbb{R}$. Donc $g = \sum_{n\geq1}^{2} u_{n}$ es
 $+\infty$
 $g^{\prime\prime}(x) = -\sum_{n=1}^{2}n a_{n} sin(nx) (x \in \mathbb{R}).$
 
-LdoensIcsdéoernnietspifie $\sum$ cuatt $a$ i $l_{n}$ oens $si$. $n$ séS $($ p $($ o $n$ aitr $\pm$ e $x$ r $1$ e$)\in x$ t$)$ y $\mathbb{R}$ c.doPéncvaaerlreglrienlné'tianradibsiacsoetiloudnme,se $c$ on $o$ mt $s$ (m $x$ lea $s$ ut $i$ r $n$ ios $($ n $n$ te $x$:r$)$ m $=$ es $s^{\frac{1}{2}}$ o $\bigl($ n $si$ t $n$ m $(($ a $n$ jo $+$ ré $1$ s$)x$ en$) +$ mo $s$ d $in$ u $($ l $($ e $n$ p$-$ ar $1\vert)ax_{n})\vert\bigr)$),.
+Identification. Soit $x \in \mathbb{R}$. Par linéarisation, $cosx sin(nx) = \frac{1}{2}\bigl(sin((n + 1)x) + sin((n - 1)x)\bigr)$.
+Les séries $\sum a_{n} sin((n\pm1)x)$ convergent absolument (leurs termes sont majorés en module par $\vert a_{n}\vert$),
+donc on peut les séparer et y décaler l'indice de sommation :
 
 $\sum_{n=1}^{+\infty}a_{n} sin\bigl((n + 1)x\bigr) = \sum_{m=2}^{+\infty}a_{m-1} sin(mx),$
 
@@ -580,7 +586,8 @@ $+\infty$
 
 soit, en regroupant selon $sin(nx)$ et en isolant le rang $n = 1$, où le terme en $a_{n-1}$ est absent :
 
-$g^{\prime\prime}(x) - (1 + cosx)g(x) = -\Bigl(2a_{1} + \frac{1}{2}a_{2}\Bigr)sinx - \sum_{n=2}^{+\infty}\Bigl[(n^{2} + 1)a_{n} + \frac{1}{2}\bigl(a_{n+1} + a_{n-1}\bigr)\Bigr]sin(nx).$
+$g (x) - (1 + cosx)g(x) = - 2a_{1} + \frac{1}{2}a_{2} sinx - \sum_{n=2}^{+\infty} (n + 1)a_{n} + \frac{1}{2} a_{n+1} + a_{n-1} sin(nx).$
+$\prime_{\prime} \Bigl( \Bigr) \Bigl[ 2 \bigl( \bigr)\Bigr]$
 
 La somme est nulle terme à terme par la relation de récurrence (valable pour $n \geq 2$), et $2a_{1} + \frac{1}{2}a_{2} =$
 $\frac{1}{2}(4a_{1} + a_{2}) = \frac{1}{2} \times (-2) = -1$. Il reste
@@ -604,12 +611,12 @@ qu'elle a été calibrée pour produire $sinx$ et rien d'autre.
 l'outil : les $s_{n}$ sont deux à deux « orthogonaux » pour l'intégrale sur une période, ce qui permet
 d'extraire un coefficient en intégrant contre $s_{m}$.
 
-$\frac{1}{2}\bigl(co$ **R** $s($ **é** $($ **d** $n$ **a**$-$ **ct** $m$ **io**$)$ **n** $t$**.**$) -$ C $c$ a $o$ lc $s$ u $(($ l $n$ p $+$ ré $m$ lim$)t$ i$)$ n $\bigr)$ a.iOrer., pSoouiernt $p \in n,\mathbb{Z}m$, $\in \mathbb{N}^{\ast}$. Par linéarisation, $sin(nt)sin(mt) =$
+**Rédaction.** Calcul préliminaire. Soient $n,m \in \mathbb{N}^{\ast}$. Par linéarisation, $sin(nt)sin(mt) =$
+$\frac{1}{2}\bigl(cos((n - m)t) - cos((n + m)t)\bigr)$. Or, pour $p \in \mathbb{Z}$,
 
 $\left\{\right\}2\pi 2_{\pi}$ si $p = 0,$
-$\int_{0}^{2\pi} cos(pt)dt = \right\}\bigl[_{\frac{sin(pt)}{p}}\bigr] = 0$ si $p /= 0.$
-
-$\left\{ 0$
+$\int_{0}^{2\pi} cos(pt)dt = \bigl[ \bigr]$
+$\right\}\left\{ \frac{sin(pt)}{p} 0 = 0$ si $p /= 0.$
 
 Si $n /= m$, on a $n - m /= 0$ et $n + m \geq 3 /= 0$, donc
 
@@ -621,7 +628,8 @@ Liberté. Soient $\beta_{1},...,\beta_{N}$ des réels tels que $\sum_{k=1}^{N} \
 $\{1,...,N\}$. En multipliant par $s_{m}$ et en intégrant sur $[0,2\pi]$ — l'intégrale d'une somme finie se
 décompose sans autre justification —
 
-$0 = \int_{0}^{2\pi}\Bigl(\sum_{k=1}^{N}\beta_{k}s_{k}(t)\Bigr)s_{m}(t)dt = \sum_{k=1}^{N}\beta_{k} \int_{0}^{2\pi} s_{k}(t)s_{m}(t)dt = \beta_{m}\pi.$
+$0 = \int_{0}^{2\pi} \sum_{k=1}^{N}\beta_{k}s_{k}(t) s_{m}(t)dt = \sum_{k=1}^{N}\beta_{k} \int_{0}^{2\pi} s_{k}(t)s_{m}(t)dt = \beta_{m}\pi.$
+$\Bigl( \Bigr)$
 
 Donc $\beta_{m} = 0$ pour tout $m$ : la famille $(s_{1},...,s_{N})$ est libre.
 Conclusion. Elle est génératrice de $\mathcal{P}_{N}$ par définition de $\mathcal{P}_{N}$. Libre et génératrice :
@@ -646,9 +654,8 @@ convention $s_{0} = 0$ absorbe le cas $n = 1$.
 
 $L(s_{n})(x) = s_{n}^{\prime\prime}(x) - (1 + cosx)s_{n}(x) = -n^{2} sin(nx) - sin(nx) - cosx sin(nx).$
 
-Oporu $c$ r $onsx=si1n$, $($ o $n$ ù $x)si=n(0\frac{1}{2}\bigl(\cdot sxin)(=(n0+=1)sx()x+) s$ a $i$ v $n$ e $($ c $(n$ la$-$ c $1$ o$)$ n $x$ v$)$ e $\bigr)$ n,tcio'enstd-eà-ld'éirneon $\frac{1}{2}$ c $\bigl($ é $s._{n+}D_{1}$ o $($ n $x$ c$) + s_{n-1}(x)\bigr)$ — y compris
-
-$0$
+Or $cosx sin(nx) = \frac{1}{2}\bigl(sin((n + 1)x) + sin((n - 1)x)\bigr)$, c'est-à-dire $\frac{1}{2}\bigl(s_{n+1}(x) + s_{n-1}(x)\bigr)$ — y compris
+pour $n = 1$, où $sin(0 \cdot x) = 0 = s_{0}(x)$ avec la convention de l'énoncé. Donc
 
 $\forall n \geq 1, L(s_{n}) = -(n^{2} + 1)s_{n} - \frac{1}{2} s_{n+1} - \frac{1}{2} s_{n-1} (s_{0} = 0)$
 
@@ -664,7 +671,8 @@ coefficient diagonal $-2 -5 -10 -17$
 
 **Figure 4** – Question 18. Action de $L$ sur la base $(s_{n})$ : sa matrice est tridiagonale, de coefficients
 diagonaux $-(n^{2} + 1)$ et de coefficients sous- et sur-diagonaux tous égaux à $-\frac{1}{2}$. La flèche bleue
-$s$ l $e_{N}$ p $\rightarrow$ lus $sh_{N}a_{+}u_{1}$ t,.jamais nulle, est la clé des questions 19 et 20 : elle interdit toute compensation au rang
+$s_{N} \rightarrow s_{N+1}$, jamais nulle, est la clé des questions 19 et 20 : elle interdit toute compensation au rang
+le plus haut.
 
 **Commentaire du correcteur.** Calcul court, à condition de linéariser dans le bon sens. La faute
 à surveiller est un signe : $L$ est défini avec un moins devant $(1 + cosx)$, donc les trois coefficients
@@ -685,7 +693,8 @@ Observation de degré. Soit $p \in \mathcal{P}$, $p /= 0$. Il existe $N \geq 1$ 
 que $p = \sum_{k=1}^{N} \beta_{k}s_{k}$ : on prend pour $N$ le plus grand indice de coefficient non nul dans l'écriture de
 $p$ dans un $\mathcal{P}_{N0}$ le contenant, écriture unique d'après la question 17. Alors
 
-$L(p) = \sum_{k=1}^{N}\beta_{k}\Bigl(-(k^{2} + 1)s_{k} - \frac{1}{2}s_{k+1} - \frac{1}{2}s_{k-1}\Bigr) \in \mathcal{P}_{N+1},$
+$L(p) = \sum_{k=1}^{N}\beta_{k} -(k + 1)s_{k} - \frac{1}{2}s_{k+1} - \frac{1}{2}s_{k-1} \in \mathcal{P}_{N+1},$
+$\Bigl( 2 \Bigr)$
 
 et, dans la base $(s_{1},...,s_{N+1})$ de $\mathcal{P}_{N+1}$ (question 17), le coefficient de $s_{N+1}$ ne reçoit de contribution
 que du terme $k = N$ : il vaut $-\frac{1}{2}\beta_{N} /= 0$.
@@ -767,8 +776,8 @@ $= L(p)(x) + \lambda s_{1}(x) = c(x).$
 
 Donc $f$ est solution de $(E)$.
 Périodicité. $p = \sum_{k=1}^{N} \beta_{k}s_{k}$ est une combinaison linéaire finie de fonctions $2\pi$ périodiques, donc
-$2\pi$ pér $a$ iod $s$ i $i$ q $n$ u $\bigl($ e $n$. $($ P $x$ o $+$ ur $2g\pi)$: $\bigr)$ ch $=$ aque $x \mapsto a as_{n}insi(nn(xn)x$;$)$ eenstp $2$ a $\pi$ sspaénrtioàdilqaueli,mdiotnec $K$ pou $\rightarrow$ r t $+$ ou $\infty$ t $x$ (leetstdoeuutx $K$ sé $\geq$ rie $1$ s,
-$\sum_{n=1}^{K} n \sum_{n=1}^{K} n$
+$2\pi$ périodique. Pour $g$ : chaque $x \mapsto a_{n} sin(nx)$ est $2\pi$ périodique, donc pour tout $x$ et tout $K \geq 1$,
+$\sum_{n=1}^{K} a_{n} sin\bigl(n(x + 2\pi)\bigr) = \sum_{n=1}^{K} a_{n} sin(nx)$; en passant à la limite $K \rightarrow +\infty$ (les deux séries
 convergent, question 15), $g(x + 2\pi) = g(x)$. Donc $f$ est $2\pi$ périodique.
 
 si $c \in \mathcal{P}, (E)$ possède une solution $2\pi$ périodique$,$ à savoir $f = p + \lambda g$
@@ -800,8 +809,8 @@ coordonnées, continues en dimension finie.
 $\frac{0}{\mathcal{H} = Vect(f_{0}) + \mathcal{B}(H)}$
 
 C'est un sous-espace vectoriel de $\mathbf{B}(\mathbb{R},\mathbb{R})$, comme somme de deux sous-espaces de $\mathbf{B}(\mathbb{R},\mathbb{R})$ (pour
-$\mathcal{B}\mathcal{S}\left(HH\right)$,ect'e $d$ s $i$ t $m$ la $\mathcal{S}$ q $(H$ ue$)$ st $=$ ion $2$ 1(p,rséelsiméliénmaiernet)s, détoannct $r$ b$:$ o $=$ rn $d$ é $i$ s $m$ p $\mathcal{B}$ ar $(H$ dé$)$ fi $\leq$ nit $2$ ioent). $di$ S $m$ a $\mathcal{H}$ dim $\leq$ e $1$ ns $+$ io $r$ n $\leq$ est $3$.finie : $\mathcal{B}(H) \subset$
-
+$\mathcal{B}\left(H\right)$, c'est la question 1, ses éléments étant bornés par définition). Sa dimension est finie : $\mathcal{B}(H) \subset$
+$\mathcal{S} H$ et $dim\mathcal{S}(H) = 2$ (préliminaire), donc $r := dim\mathcal{B}(H) \leq 2$ et $dim\mathcal{H} \leq 1 + r \leq 3$.
 De plus, d'après la question 2 (applicable car $f_{0} \in \mathcal{B}(E)$), $\mathcal{A} \subset \mathcal{B}(E) = f_{0} + \mathcal{B}(H) \subset \mathcal{H}$.
 $\mathcal{A}$ est non vide. $f_{0} \in \mathcal{B}(E)$ et $\Vert f_{0}\Vert = M_{0} \leq M_{0}$, donc $f_{0} \in \mathcal{A}$.
 $\mathcal{A}$ est bornée. Par définition, $\Vert f\Vert \leq M_{0}$ pour tout $f \in \mathcal{A}$ : $\mathcal{A}$ est contenue dans la boule fermée
@@ -901,9 +910,9 @@ $n$
 **Rédaction.** Soit $n \in \mathbb{N}$ et $g_{n} = \frac{1}{n + 1} \sum_{k=0}^{k}T (f_{0})$, c'est-à-dire $g_{n}(x) = \frac{1}{n + 1} \sum_{k=0}^{n} f_{0}(x + 2k\pi)$.
 
 $g_{n} \in \mathcal{A}$. Une récurrence immédiate sur $k$, fondée sur la question 3, montre que $T^{k}(f_{0}) \in \mathcal{S}(E)$
-p $2k$ o $\pi$ ur$)\vert$ t $=$ ou $\Vert$ t $fk\Vert\in=\mathbb{N}M$ (in.itAialolirssat $g$ iones:t $Td^{0}$ e $(fc_{0}$ la$)$ s $=$ se $f\mathcal{C}_{0 2}$).eCt,hpaocuurnetoeustt $x$ b,ornée, avec $\Vert T^{k}(f_{0})\Vert = sup_{x\in\mathbb{R}} \vert f_{0}(x +$
+pour tout $k \in \mathbb{N}$ (initialisation : $T^{0}(f_{0}) = f_{0}$). Chacune est bornée, avec $\Vert T^{k}(f_{0})\Vert = sup_{x\in\mathbb{R}} \vert f_{0}(x +$
+$2k\pi)\vert = \Vert f_{0}\Vert = M_{0}$. Alors $g_{n}$ est de classe $\mathcal{C}^{2}$ et, pour tout $x$,
 
-$0 0 n$
 $g_{n}^{\prime\prime}(x) + b(x)g_{n}(x) = \frac{1}{n + 1} \sum_{k=0}^{n}\Bigl(\bigl(T^{k}f_{0}\bigr)^{\prime\prime}(x) + b(x)T^{k}f_{0}(x)\Bigr) = \frac{1}{n + 1} \sum_{k=0}^{n}c(x) = \frac{n + 1}{n + 1} c(x) = c(x),$
 
 car les $n + 1$ coefficients $\frac{1}{n+1}$ ont pour somme $1$. Donc $g_{n} \in \mathcal{S}(E)$. De plus
@@ -914,13 +923,17 @@ donc $g_{n} \in \mathcal{B}(E)$ et $\Vert g_{n}\Vert \leq M_{0}$, c'est-à-dire 
 
 Télescopage. Comme $T^{k}(f_{0})(2\pi) = f_{0}(2\pi + 2k\pi) = f_{0}\bigl(2(k + 1)\pi\bigr)$ et $T^{k}(f_{0})(0) = f_{0}(2k\pi)$ :
 
-$g_{n}(2\pi) - g_{n}(0) = \frac{1}{n + 1} \sum_{k=0}^{n}\Bigl(f_{0}\bigl(2(k + 1)\pi\bigr) - f_{0}(2k\pi)\Bigr) = \frac{f_{0} 2(n + 1)\pi - f_{0}(0)}{n + 1}\bigl( \bigr) ,$
+$g_{n}(2\pi) - g_{n}(0) = \frac{1}{n + 1} \sum_{k=0}^{n} f_{0} 2(k + 1)\pi - f_{0}(2k\pi) = \frac{f_{0} 2(n + 1)\pi - f_{0}(0)}{n + 1},$
+$\Bigl( \bigl( \bigr) \Bigr) \bigl( \bigr)$
 
-d'où $\vert g_{n}(2\pi) - g_{n}(0)\vert \leq \vert\frac{f_{0}(2(n + 1)\pi) + f_{0}(0)}{n + 1}\vert \vert \vert \leq \frac{2M_{0}}{n + 1}.$
+d'où
+$\vert \vert \vert \vert$
+$\vert g_{n}(2\pi) - g_{n}(0)\vert \leq \frac{f_{0}(2(n + 1)\pi) + f_{0}(0)}{n + 1} \leq \frac{2M_{0}}{n + 1}.$
 
 De même $g_{n}^{\prime}(x) = \frac{1}{n+1} \sum_{k=0}^{n} f_{0}^{\prime}(x + 2k\pi)$, et le même télescopage donne
 
-$\vert g_{n}^{\prime}(2\pi) - g_{n}^{\prime}(0)\vert = \vert\frac{f_{0}(2(n + 1)\pi) - f_{0}(0)}{n + 1}^{\prime \prime}\vert \leq \frac{2M_{1}}{n + 1}.$
+$\prime \prime \vert \prime \prime \vert$
+$\vert g_{n}(2\pi) - g_{n}(0)\vert = \frac{f_{0}(2(n + 1)\pi) - f_{0}(0)}{n + 1} \leq \frac{2M_{1}}{n + 1}.$
 
 Conclusion. $g_{n} \in \mathcal{A}$, donc $\Phi(g_{n}) \in \mathcal{I}$ et $\alpha = inf \mathcal{I} \leq \Phi(g_{n})$ :
 
@@ -933,8 +946,8 @@ demande trois vérifications qu'on ne peut pas sauter. (i) $g_{n}$ est solution 
 c'est vrai parce que la somme des coefficients vaut $1$ — une somme brute $\sum_{k} T^{k}(f_{0})$ serait solution
 de $y^{\prime\prime} + by = (n + 1)c$, ce qui n'est pas $(E)$. (ii) $\Vert g_{n}\Vert \leq M_{0}$, condition d'appartenance à $\mathcal{A}$; c'est
 l'inégalité triangulaire, et c'est aussi la raison pour laquelle l'énoncé a défini $\mathcal{A}$ avec le seuil $M_{0}$ et
-pleasgauinn.aEurtrreeu. r(iidi)'inLdeicteéleàscéovpitaegre:d $To_{k}$ it $(f$ êt$)$ r $($ e $2$ é $\pi$ c$)$ ri $=$ t : $f$ c' $\bigl($ e $2$ s $($ t $k$ lu $+$ i q $1$ u$)\pi$ i $\bigr)$ fa,bertiqnuoenl $f$ e f $($ a $2$ c $k$ t $\pi$ eu$)$.r $1/(n+1)$, donc tout
-$0 0 0$
+pas un autre. (iii) Le télescopage doit être écrit : c'est lui qui fabrique le facteur $1/(n+1)$, donc tout
+le gain. Erreur d'indice à éviter : $T^{k}(f_{0})(2\pi) = f_{0}\bigl(2(k + 1)\pi\bigr)$, et non $f_{0}(2k\pi)$.
 
 **Question 25**
 

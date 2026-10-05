@@ -21,8 +21,9 @@ calculer cette limite pour trois vitesses de croissance du nombre de boules noir
 ajoute $c$ noires). Le fil directeur est le passage du produit à la somme par le logarithme : $-lnP(E_{n})$
 est une somme partielle de série, et c'est la nature de cette série — convergente ou divergente — qui
 décide si la boule blanche finit par sortir.
-u $1)n^{2}$ dLeé'tevx $\sum$ eelor $($ cp$-$ ipc $1$ ee$)m^{n}2^{-}$ e $n^{1}$ d$/$ té $n$ v $e^{2}$ en,lopspéuprieise $x$ rgééi $\mapsto$ novme $\vert x$ éstt $\vert$ irteiqnluaseédrceioernndtièreôrelFéoduparaniresru,lenencraetlscitrueel ledexespsldiocemiutxem.ienLsteédgefirla $\sum$ ldeis $1$ re$/$ gc $n$ é $t^{2}$ ne,éur $\sum$ ralei $1$ sst$/$ ée $($ is $2$ c $n$ ivi $+$ lae
-
+L'exercice 2 développe $x \mapsto \vert x\vert$ en série de Fourier, en tire les sommes de $\sum1/n^{2}$, $\sum1/(2n +$
+$1)^{2}$ et $\sum(-1)^{n-1}/n^{2}$, puis réinvestit la dernière dans le calcul de deux intégrales généralisées via
+un développement en série géométrique contrôlé par un reste explicite. Le fil directeur est ici le
 contrôle quantitatif du reste, qui remplace tout théorème d'interversion série/intégrale — absent du
 programme TPC.
 L'exercice 3 étudie les suites $(kerf^{k})$ et $(Imf^{k})$ : après un cas particulier $3 \times 3$ traité par changement de base, la partie II démontre le lemme du noyau/image stationnaire, c'est-à-dire l'existence
@@ -77,9 +78,9 @@ Préliminaires
 **Question Q1.a)**
 
 **Stratégie.** Un système complet d'événements est une famille d'événements deux à deux incompatibles dont la réunion est $\Omega$. On vérifie donc ces deux points séparément, en revenant à la définition
-de $X$ : $X = k$ signifie « pr $e_{\ast}$ mière blanche au $k^{e}$ tirage », $X\bigl( = 0$ signifie « jamais de blanche » $\bigr)$.
+de $X$ : $X = k$ signifie « première blanche au $k^{e}$ tirage », $X = 0$ signifie « jamais de blanche ».
 
-**Rédaction.** Soit $n \in \mathbb{N}$ . Considérons la famille finie $(X = 1),(X = 2),...,(X = n),E_{n}$ .
+**Rédaction.** Soit $n \in \mathbb{N}^{\ast}$. Considérons la famille finie $\bigl((X = 1),(X = 2),...,(X = n),E_{n}\bigr)$.
 
 Incompatibilité deux à deux. Pour $j /= k$ dans $\{1,...,n\}$, les événements $(X = j)$ et $(X = k)$ sont
 incompatibles car $X$ est une application : un même $\omega$ ne peut avoir deux images. Pour $k \in \{1,...,n\}$,
@@ -130,7 +131,8 @@ immédiatement.
 **Rédaction.** La variable $X$ est à valeurs dans $\mathbb{N}$. La série $\sum_{k\geq0} P(X = k)$ est à termes positifs
 et, par hypothèse, $\sum_{k=0}^{+\infty} P(X = k) = 1$; elle converge donc, et
 
-$\sum_{k=1}^{+\infty}P(X = k) = \Bigl(\sum_{k=0}^{+\infty}P(X = k)\Bigr) - P(X = 0) = 1 - P(X = 0).$
+$\sum_{k=1}^{+\infty}P(X = k) = \sum_{k=0}^{+\infty}P(X = k) - P(X = 0) = 1 - P(X = 0).$
+$\Bigl( \Bigr)$
 
 D'après Q1.b, pour tout $n \in \mathbb{N}^{\ast}$, $\sum_{k=1}^{n}P(X = k) = 1 - P(E_{n})$. Le membre de gauche converge quand
 
@@ -144,8 +146,8 @@ $P(X = 0) = 0 \Leftarrow\Rightarrow n_{\rightarrow}lim_{+\infty}P(E_{n}) = 0.$
 $\square$
 
 **Commentaire du correcteur.** On obtient bien plus que l'équivalence demandée : la limite de
-$P$ Q7 $(E$. $n$ D$)$ euexxisptieègtoesuj:oujursstiefitervaquuteelxaascuteitmee $\bigl($ n $P$ t $(PE(_{n}X)\bigr)=$ co $0$ n$)$ v.erCg'ees(telclee créosnuvletragterepnafrocrecéquqeuil'aseurtareumtileisméberne
-
+$P(E_{n})$ existe toujours et vaut exactement $P(X = 0)$. C'est ce résultat renforcé qui sera utilisé en
+Q7. Deux pièges : justifier que la suite $\bigl(P(E_{n})\bigr)$ converge (elle converge parce que l'autre membre
 converge, pas par un argument de monotonie qui n'a pas encore été établi), et ne pas oublier de
 retrancher le terme $k = 0$ de la somme totale.
 
@@ -166,10 +168,12 @@ Soit $k \in \mathbb{N}^{\ast}$. Par définition de $X$, $(X = k) = N_{1}\cap N_{
 sont de probabilité non nulle (on le vérifie au fur et à mesure du calcul), donc la formule des
 probabilités composées s'applique :
 
-$P(X = k) = P(N_{1})P_{N1}(N_{2})\cdot\cdot\cdot P_{E_{k-2}}(N_{k-1})P_{E_{k-1}}(B_{k}) = \Bigl(\frac{1}{2}\Bigr)^{k-1} \times \frac{1}{2} = \Bigl(\frac{1}{2}\Bigr)^{k}.$
+$P(X = k) = P(N_{1})P_{N1}(N_{2})\cdot\cdot\cdot P_{E_{k-2}}(N_{k-1})P_{E_{k-1}}(B_{k}) = \frac{1}{2} \times \frac{1}{2} = \frac{1}{2} .$
+$\Bigl( \Bigr)^{k-1} \Bigl( \Bigr)^{k}$
 
-Ag $P$ éi $($ on $X$ msi,é $=$ tpr $k$ ioq$)$ uu,re $k$ td $\in$ oue $\mathbb{N}$ t $r_{\ast}$ a $k$ i:s $\in$ on $\mathbb{N}\frac{1}{2}^{\ast}$),, $P$ d $($ o $X$ nc $=P(kX) ==p0(1) -=p0)^{k-}$ e $t^{1}$ laavelcoi $p$ d $=$ e $X^{\frac{1}{2}}$. eDste epnltuisèr $\sum_{k=1}^{+\infty}$ ement $\bigl(d^{\frac{1}{2}}$ é $\bigr)c^{k}$ ri $=$ te $1$ pa(rsélreies
-
+Ainsi, pour tout $k \in \mathbb{N}^{\ast}$, $P(X = k) = p(1 - p)^{k-1}$ avec $p = \frac{1}{2}$. De plus $\sum_{k=1}^{+\infty} \bigl(\frac{1}{2}\bigr)^{k} = 1$ (série
+géométrique de raison $\frac{1}{2}$), donc $P(X = 0) = 0$ et la loi de $X$ est entièrement décrite par les
+$P(X = k)$, $k \in \mathbb{N}^{\ast}$ :
 $X \hookleftarrow\rightarrow \mathscr{G}\bigl(\frac{1}{2}\bigr).$
 
 $\square$
@@ -294,8 +298,9 @@ la suite $(u_{n})_{n\geq1}$ est strictement décroissante.
 
 $\square$
 
-**Commentaire du correcteur.** Le quotient n'a de sens que $\Bigl($ parce que $\Bigr)u_{n} > 0$ : le dire avant de
+**Commentaire du correcteur.** Le quotient n'a de sens que parce que $u_{n} > 0$ : le dire avant de
 diviser. On peut aussi conclure par la différence $u_{n+1} - u_{n} = u_{n} \frac{2^{n}}{1+2^{n}} - 1 = -\frac{u_{n}}{1 + 2^{n}} < 0$, ce qui
+$\Bigl( \Bigr)$
 
 évite la division.
 
@@ -328,7 +333,8 @@ $ln(1 + x)_{x}\sim_{\rightarrow0} x.$
 $\square$
 
 **Commentaire du correcteur.** L'équivalent n'est valable qu' **en** $0$; il sera appliqué en Q6.c.ii à
-c $x$ e $=$ tte $2^{-}$ t $e^{i}$ nqduaintceenvderbsie $0$ nfvaeitrsp $0$ arqtiueadned l $i$'a $\rightarrow$ rgu $+$ m $\infty$ en, te.t en Q12.b à $x = \frac{1}{1+kc}$ qui tend aussi vers $0$. Vérifier
+$x = 2^{-i}$ qui tend bien vers $0$ quand $i \rightarrow +\infty$, et en Q12.b à $x = \frac{1}{1+kc}$ qui tend aussi vers $0$. Vérifier
+cette tendance vers $0$ fait partie de l'argument.
 
 **Question Q6.c) ii)**
 
@@ -336,7 +342,8 @@ c $x$ e $=$ tte $2^{-}$ t $e^{i}$ nqduaintceenvderbsie $0$ nfvaeitrsp $0$ arqtiu
 partielle, et l'équivalent de Q6.c.i ramène la nature de la série à celle d'une série géométrique.
 **Rédaction.** Pour $n \in \mathbb{N}^{\ast}$, $u_{n} > 0$ donc $v_{n} = -ln(u_{n})$ est bien défini, et
 
-$v_{n} = -ln\Bigl(\prod_{i=0}^{n-1} \frac{2^{i}}{1 + 2^{i}}\Bigr) = \sum_{i=0}^{n-1}ln\bigl(\frac{1 + 2^{i}}{2^{i}}\bigr) = \sum_{i=0}^{n-1}ln\bigl(1 + 2^{-i}\bigr).$
+$v_{n} = -ln \prod_{i=0}^{n-1} \frac{2^{i}}{1 + 2^{i}} = \sum_{i=0}^{n-1}ln \frac{1 + 2^{i}}{2^{i}} = \sum_{i=0}^{n-1}ln\bigl(1 + 2 \bigr).$
+$\Bigl( \Bigr) \bigl( \bigr) -_{i}$
 
 Ainsi
 
@@ -375,13 +382,16 @@ $\ell = e^{-v} > 0,$ en particulier $\ell /= 0,$ et $0 < \ell \leq \frac{1}{2}.$
 $\square$
 
 **Commentaire du correcteur.** Tout repose sur la finitude de $v$ : si la série avait divergé, on
-aLstuarricacotitemmepueanr $v$ t $a^{n}$ ips $\rightarrow$ oonsi $+$ tdi $\infty$ vese dàeetlu' $\ell$ éxv $=$ séint $0$ eum—ateinocnt'es«stejseatxmlaeacictseœmdueernbdtleacnle'ceqhxueeir»cs,iecuepn:reousdnéueriirseaédreiienvecQrogn1ev2ne.tbregpelanotuderéltlareiuspistre.outonceomleaIsIsIe.
+aurait eu $v_{n} \rightarrow +\infty$ et $\ell = 0$ — c'est exactement ce qui se produira en Q12.b pour le protocole III.
+La comparaison des deux situations est le cœur de l'exercice : une série convergente laisse une masse
+strictement positive à l'événement « jamais de blanche », une série divergente la détruit.
 
 **Question Q7**
 
 **Stratégie.** Le préliminaire Q1.c relie $P(X = 0)$ à la limite de $P(E_{n})$, laquelle vaut $\ell$ d'après Q6.
-plirméli **R** itme **é** iv **d** na **a** aui **c** tr **t** e $\ell$ **io** Q$/=$ **n** 1**.** $0$.c,Dao'affinprcrmoènsecQlquu5te.b $P$, $P(X(E=^{n})0)==u0^{n}$,seitetd'saepurleèms eQn6t.bsie $l$ t $imQ_{n}6_{\rightarrow}$. $c_{+}._{\infty}$ iii, $Pu(E_{n}^{n}\rightarrow) =\ell 0$ a.vCecom $\ell$ m$/=$ e $0$ c.etLtee
-
+**Rédaction.** D'après Q5.b, $P(E_{n}) = u_{n}$, et d'après Q6.b et Q6.c.iii, $u_{n} \rightarrow \ell$ avec $\ell /= 0$. Le
+préliminaire Q1.c affirme que $P(X = 0) = 0$ si et seulement si $lim_{n\rightarrow+\infty} P(E_{n}) = 0$. Comme cette
+limite vaut $\ell /= 0$, on conclut
 $P(X = 0) = \ell /= 0.$
 
 Interprétation. Avec ce protocole, il y a une probabilité strictement positive de ne jamais tirer la
@@ -444,9 +454,9 @@ Le tirage étant uniforme, on en déduit, pour tout $k \in \mathbb{N}^{\ast}$,
 $P_{E_{k-1}}(N_{k}) = \frac{1 + (k - 1)c}{2 + (k - 1)c} > 0.$
 
 Tous les $P(E_{k})$ sont donc strictement positifs, et la formule des probabilités composées appliquée à
-$E_{n} = \bigcap_{k=1}^{n} N_{k}$ donne $n_{-1}$
+$E_{n} = \bigcap_{k=1}^{n} N_{k}$ donne
+$\prime n-1$
 $P(E_{n}) = \prod_{k=1}^{n} \frac{1 + (k - 1)c}{2 + (k - 1)c} \prod_{k=0}^{k =k-1}= \frac{1 + kc}{2 + kc},$
-$\prime$
 
 soit
 $\forall n \in \mathbb{N}^{\ast}, P(E_{n}) = \prod_{k=0}^{n-1} \frac{1 + kc}{2 + kc}.$
@@ -505,7 +515,8 @@ boules; donc $P_{En-1}(B_{n}) = \frac{1}{n + 1}$. Ainsi
 
 $\forall n \in \mathbb{N}^{\ast}, P(X = n) = \frac{1}{n} \times \frac{1}{n + 1} = \frac{1}{n(n + 1)}.$
 
-Contrôle. $\sum_{n=1}^{N} \frac{1}{n(n + 1)} = \sum_{n=1}^{N}\bigl(\frac{1}{n} - \frac{1}{n + 1}\bigr) = 1 - \frac{1}{N + 1} -_{N}-_{\rightarrow}--_{+}-_{\infty}\rightarrow 1$ : la somme des $P(X = n)$ vaut
+Contrôle. $\sum_{n=1}^{N} \frac{1}{n(n + 1)} = \sum_{n=1}^{N} \frac{1}{n} - \frac{1}{n + 1} = 1 - \frac{1}{N + 1} -_{N}-_{\rightarrow}--_{+}-_{\infty}\rightarrow 1$ : la somme des $P(X = n)$ vaut
+$\bigl( \bigr)$
 
 $1$, en accord avec $P(X = 0) = 0$ (Q10.b). $\square$
 
@@ -550,7 +561,8 @@ $\prod_{k=1}^{n}(2k) = 2^{n} n!.$
 
 Au numérateur, on complète le produit des impairs par celui des pairs :
 
-$\Bigl(\prod_{k=1}^{n}(2k - 1)\Bigr) \times \Bigl(\prod_{k=1}^{n}(2k)\Bigr) = (2n)! =\Rightarrow \prod_{k=1}^{n}(2k - 1) = \frac{(2n)!}{2^{n} n!}.$
+$\prod_{k=1}^{n}(2k - 1) \times \prod_{k=1}^{n}(2k) = (2n)! =\Rightarrow \prod_{k=1}^{n}(2k - 1) = \frac{(2n)!}{2^{n} n!}.$
+$\Bigl( \Bigr) \Bigl( \Bigr)$
 
 Par quotient,
 $P(E_{n}) = \frac{(2n)!}{2^{n} n!} \times \frac{1}{2^{n} n!}$
@@ -587,7 +599,8 @@ $P(E_{n})_{n\rightarrow}\sim_{+\infty} \frac{K (2n)^{2n+}2 e^{-2n}}{2^{2n} K^{2}
 
 c'est-à-dire
 $\sqrt{2}$
-$P(E_{n})_{n\rightarrow}\sim_{+\infty} K\sqrt{n}$ et donc $n_{\rightarrow}lim_{+\infty}P(E_{n}) = 0 (c = 2).$
+$P(E_{n})_{n\rightarrow}\sim_{+\infty} \sqrt{n}$ et donc $n_{\rightarrow}lim_{+\infty}P(E_{n}) = 0 (c = 2).$
+$K$
 
 $\square$
 $2n+_{2}^{1} 2n+_{2}^{1}$
@@ -635,17 +648,19 @@ lentement ( $\sim 1/ \pi n$ pour $c = 2$, $\sim 1/n$ pour $c = 1$).
 **Question Q12.a)**
 
 **Stratégie.** Même transformation qu'en Q6.c.ii : logarithme du produit de Q9, puis mise sous la
-forme $ln(1 + \cdot)$. $\ast \bigl( \bigr)$
-**Rédaction.** Soit $n \in \mathbb{N}$ . D'après Q9, $P(E_{n}) > 0$, donc $S_{n} = -ln P(E_{n})$ est bien défini et
+forme $ln(1 + \cdot)$.
+**Rédaction.** Soit $n \in \mathbb{N}^{\ast}$. D'après Q9, $P(E_{n}) > 0$, donc $S_{n} = -ln\bigl(P(E_{n})\bigr)$ est bien défini et
 
-$S_{n} = -ln\Bigl(\prod_{k=0}^{n-1} \frac{1 + kc}{2 + kc}\Bigr) = \sum_{k=0}^{n-1}ln\bigl(\frac{2 + kc}{1 + kc}\bigr).$
+$S_{n} = -ln \prod_{k=0}^{n-1} \frac{1 + kc}{2 + kc} = \sum_{k=0}^{n-1}ln \frac{2 + kc}{1 + kc} .$
+$\Bigl( \Bigr) \bigl( \bigr)$
 
 Or, pour tout $k \in \mathbb{N}$ (et $c \in \mathbb{N}^{\ast}$, donc $1 + kc \geq 1 > 0$),
 
 $\frac{2 + kc}{1 + kc} = \frac{(1 + kc) + 1}{1 + kc} = 1 + \frac{1}{1 + kc}.$
 
-D'où $\bigl( \bigr)$
-$\forall n \in \mathbb{N}^{\ast}, S_{n} = \sum_{k=0}^{n-1}ln 1 + \frac{1}{1 + kc} .$
+D'où
+$\forall n \in \mathbb{N} , S_{n} = \sum_{k=0}^{n-1}ln 1 + \frac{1}{1 + kc} .$
+$\ast \bigl( \bigr)$
 
 $\square$
 
@@ -655,8 +670,9 @@ logarithme est licite : $P(E_{n}) > 0$ et $1 + kc > 0$.
 
 **Question Q12.b)**
 
-**Stratégie.** Série à termes positifs, équivalent en $\frac{1}{ck}$, comparaison à la série harmonique : divergence, donc $S_{n} \rightarrow +\infty$ et $P(E_{n}\Bigl() = e^{-Sn} \Bigr)\rightarrow 0$.
+**Stratégie.** Série à termes positifs, équivalent en $\frac{1}{ck}$, comparaison à la série harmonique : divergence, donc $S_{n} \rightarrow +\infty$ et $P(E_{n}) = e^{-Sn} \rightarrow 0$.
 
+$\Bigl( \Bigr)$
 **Rédaction.** Posons $t = ln 1 + \frac{1}{1+kc}$ pour $k \in \mathbb{N}$, de sorte que $S_{n} = \sum_{k=0}^{n-1} t_{k}$. Comme $\frac{1}{1+kc} > 0$,
 on a $t_{k} > 0$ : la série $\sum_{k\geq0}^{k} t_{k}$ est à termes strictement positifs.
 
@@ -685,8 +701,9 @@ oui, ce résultat est cohérent avec Q10 et Q11.
 
 $\square$
 
-c $+$ e $\infty$ q **C** u(i **o** e **m** ellxe **m** isges **e** o **n** dn **t** et **a** dc **ir** riro **e** eis **d** sq **u** aune **c** te **o** les **r** s **r** e **e** sto **c** nm **t** o **e** mn **u** e **r** ms**.** aLpjaaorrctéoieensllc)e.lsuLsdieo'uncno«ent $($ sr $S$ éa $r^{n}$ sit$)$ eeddaiivvveeercrggeQen»6t.enc.eàiistmueffirémrtitepesadsp'o:êstiilrtefiafséucttrei $S$ n $t^{n}$ d:e $\rightarrow$ dnatn $+$ vs $\infty$ erles,
-
+**Commentaire du correcteur.** La conclusion « $(S_{n})$ diverge » ne suffit pas : il faut $S_{n} \rightarrow +\infty$,
+ce qui exige de dire que les sommes partielles d'une série divergente à termes positifs tendent vers
+$+\infty$ (elles sont croissantes et non majorées). Le contraste avec Q6.c.ii mérite d'être écrit : dans le
 protocole II le terme général était $ln(1+2^{-i}) \sim 2^{-i}$, sommable, alors qu'ici il est $\sim \frac{1}{ck}$, non sommable.
 Toute la différence entre « l'expérience peut ne jamais s'arrêter » et « elle s'arrête presque sûrement
 » tient à ce changement de vitesse. Enfin, on remarquera que la constante $c$ n'intervient pas dans la
@@ -699,8 +716,9 @@ conclusion : ajouter mille boules noires à chaque échec ne suffit pas, il faud
 
 **Stratégie.** La fonction est affine par morceaux sur une période; on la reproduit par $2\pi$périodicité. La parité se vérifie d'abord sur $[-\pi,\pi]$, puis se propage à $\mathbb{R}$ par périodicité.
 
-àà $\left(0-$ **R**$,\pi0$ **é**$,)$ **d** $\pi$ e **a**$)$ t, **c** $($ e **t** $0$ t **i**$,$ **o** $0$ s **n** u$)$**.** ràS $[(\pi$ u $\pi,$ r$,2[\pi\pi-)]\pi$.i$,$ Ll $\pi$ ajo$]$, $2$ in $f\pi$ t $($-p $x(\pi$ é$)$ r$,=$ i $\pi$ o$)$ d $\vert x$ iàc $\vert$ i $($:t $2$ éle $\pi$ r$,$ ge $0$ pr$)$ ar.poOdhuenietoscbtetliamenroéttuiufnni:ossnuigrdne $[$ a$-$ sl $2$ d« $\pi$ eut$,$ r$-$ xia $\pi$ sne$]$ gglumelageinrratesp»hj,oeicgjoonniantnitnt $($ u$-(-$ s $2$ u $\pi\pi$ r$,,\mathbb{R}\pi0\right)$,
-
+**Rédaction.** Sur $[-\pi,\pi]$, $f(x) = \vert x\vert$ : le graphe est la réunion des deux segments joignant $(-\pi,\pi\right)$
+à $\left(0,0)$ et $(0,0)$ à $(\pi,\pi)$. La $2\pi$-périodicité reproduit ce motif : sur $[-2\pi,-\pi]$ le graphe joint $(-2\pi,0$
+à $-\pi,\pi)$, et sur $[\pi,2\pi]$ il joint $(\pi,\pi)$ à $(2\pi,0)$. On obtient un signal « triangulaire », continu sur $\mathbb{R}$,
 de valeur maximale $\pi$ atteinte en les points $\pi + 2k\pi$ et de valeur minimale $0$ atteinte en les points
 $2k\pi$ ( $k \in \mathbb{Z}$).
 
@@ -717,7 +735,9 @@ $-2\pi -\pi 0 \pi 2\pi$
 maximum $\pi$ en $\pm\pi$ et de minimum $0$ en $0$ et $\pm2\pi$. Le graphe est symétrique par rapport à l'axe des
 ordonnées : $f$ est paire.
 
-$x$ pa $\in$ rP $2\mathbb{R}$ a $\pi$ r-qiputééer.licoPodoniuqcriuteé $x$,: $\in$ il $[$ e$-$ x $\pi$ is$,$ t $\pi$ e$]$, $k$ o $\in$ n $\mathbb{Z}$ a t$-$ el $x$ q $\in$ ue $[-y\pi=,\pi x] -$ et $2fk(\pi-\in x)] -=\pi\vert,-\pi]x$. $\vert$ A $=$ lor $\vert$ s $x\vert-=y \in f([x-)$. $\pi,$ S $\pi$ o $[$ it $\subset$ m $[-$ ai $\pi$ nt$,$ e $\pi$ n$]$ aentt,
+Parité. Pour $x \in [-\pi,\pi]$, on a $-x \in [-\pi,\pi]$ et $f(-x) = \vert - x\vert = \vert x\vert = f(x)$. Soit maintenant
+$x \in \mathbb{R}$ quelconque : il existe $k \in \mathbb{Z}$ tel que $y = x - 2k\pi \in] - \pi,\pi]$. Alors $-y \in [-\pi,\pi[\subset [-\pi,\pi]$ et,
+par $2\pi$-périodicité,
 
 $f(-x) = f(-x + 2k\pi) = f(-y) = \vert - y\vert = \vert y\vert = f(y) = f(x - 2k\pi) = f(x).$
 
@@ -733,8 +753,8 @@ $\square$
 
 **Commentaire du correcteur.** Deux exigences de tracé : nommer les axes et faire figurer les
 points remarquables ( $\pm\pi$, $\pm2\pi$, la valeur $\pi$). Deux exigences de raisonnement : la parité doit être
-éettalbalineosnu-rim $\mathbb{R}$ ptaoruittéensetiedré(mlaonfotrrme uplaer $\vert x$ u $\vert$ nnceovnaturet-eqxueemsuprleu,npeapsépraiord«e,oilnfaleutvpoiatssseurrplaerdlaespsiénrio»d. iPciitèég)e,
-
+établie sur $\mathbb{R}$ tout entier (la formule $\vert x\vert$ ne vaut que sur une période, il faut passer par la périodicité),
+et la non-imparité se démontre par un contre-exemple, pas par « on le voit sur le dessin ». Piège
 de vocabulaire : une fonction paire non nulle ne peut pas être impaire, mais l'argument correct est
 celui écrit ci-dessus.
 
@@ -742,18 +762,23 @@ celui écrit ci-dessus.
 
 **Stratégie.** L'intégrande est pair, ce qui divise le travail par deux; puis intégration par parties
 sur un segment (elle est au programme dans ce cadre).
-et c **R** on **é** t **d** in **a** u **c** e **ti** s **o** u **n** r**.** $[-$ So $\pi$ i$,$ t $\pi n]$, $\in$ do $\mathbb{N}n^{\ast}$ c. La fonction $x \mapsto \vert x\vert cos(nx)$ est paire (produit de deux fonctions paires)
+**Rédaction.** Soit $n \in \mathbb{N}^{\ast}$. La fonction $x \mapsto \vert x\vert cos(nx)$ est paire (produit de deux fonctions paires)
+et continue sur $[-\pi,\pi]$, donc
 
 $\int_{-\pi}^{\pi} \vert x\vert cos(nx)dx = 2\int_{0}^{\pi} xcos(nx)dx.$
 
 Les fonctions $x \mapsto x$ et $x \mapsto \frac{sin(nx)}{n}$ sont de classe $\mathscr{C}^{1}$ sur le segment $[0,\pi]$; l'intégration par parties
-donne $\bigl[ \bigr]_{\pi}$
+donne $\pi$
 $\int_{0}^{\pi} xcos(nx)dx = x \frac{sin(nx)}{n} - \int_{0}^{\pi} \frac{sin(nx)}{n} dx.$
+$\bigl[ \bigr]$
 
 $0$
 Comme $sin(n\pi) = 0$, le crochet est nul, et
 
-$-\frac{1}{n} \int_{0}^{\pi} sin(nx)dx = -\frac{1}{n} \bigl[-\frac{cos(nx)}{n}\bigr]_{0}^{\pi} = \frac{1}{n^{2}}\bigl(cos(n\pi) - cos0\bigr) = \frac{(-1)^{n} - 1}{n^{2}}.$
+$\bigl[ \bigr]^{\pi}$
+$-\frac{1}{n} \int_{0}^{\pi} sin(nx)dx = -\frac{1}{n} -\frac{cos(nx)}{n} = \frac{1}{n^{2}}\bigl(cos(n\pi) - cos0\bigr) = \frac{(-1)^{n} - 1}{n^{2}}.$
+
+$0$
 
 En multipliant par $2$ :
 
@@ -764,7 +789,8 @@ $\square$
 **Commentaire du correcteur.** L'intégration par parties porte ici sur un segment, cadre où
 le théorème est au programme; ce point deviendra crucial en Q19. Erreurs classiques : oublier le
 facteur $2$ issu de la parité, ou se tromper de signe dans $\int_{2} sin(nx)dx = -\frac{cos(nx)}{n}$. Contrôle : pour $n$
-rpeasisreml'ibnlteég»raàle $\pi$ e$/$ s $2$ tmnuoilnles, upnoucros $n$ iniums.pair elle vaut $-4/n$ , ce qui est cohérent avec le fait que $\vert x\vert$ «
+pair l'intégrale est nulle, pour $n$ impair elle vaut $-4/n$ , ce qui est cohérent avec le fait que $\vert x\vert$ «
+ressemble » à $\pi/2$ moins un cosinus.
 
 **Question Q14.b)**
 
@@ -780,8 +806,8 @@ Coefficients en cosinus. Pour $n \in \mathbb{N}^{\ast}$, d'après Q14.a,
 
 $a_{n} = \frac{2}{2\pi} \int_{-\pi}^{\pi} \vert x\vert cos(nx)dx = \frac{1}{\pi} \cdot \frac{2\bigl((-1)^{n} - 1\bigr)}{n^{2}} = \frac{2\bigl((-1)^{n} - 1\bigr)}{\pi n^{2}}.$
 
-dC'ouenffiecfioenncttsioennimsinpuaisr.e)Peoturco $n$ nt $\in$ inu $\mathbb{N}e^{\ast}$ s,u $x$ r l $\mapsto$ e se $\vert x$ gm $\vert s$ e $in$ n $($ t $n$ s $x$ y$)$ meésttriiqmupea $[$ i$-$ re $\pi,$ ( $\pi$ p$]$ r,oddounitc dso'unnientféognrcatlieonesptaniurelleet:
-
+Coefficients en sinus. Pour $n \in \mathbb{N}^{\ast}$, $x \mapsto \vert x\vert sin(nx)$ est impaire (produit d'une fonction paire et
+d'une fonction impaire) et continue sur le segment symétrique $[-\pi,\pi]$, donc son intégrale est nulle :
 $b_{n} = \frac{1}{\pi} \int_{-\pi}^{\pi} \vert x\vert sin(nx)dx = 0$.
 
 En distinguant selon la parité de $n$ ( $(-1)^{n} - 1$ vaut $0$ si $n$ est pair, $-2$ si $n$ est impair) :
@@ -794,8 +820,8 @@ $\frac{\pi}{2} - \frac{4}{\pi} \sum_{p\geq0} \frac{cos\bigl((2p + 1)x\bigr)}{(2p
 
 $\square$
 
-défin **C** it **om** $a$ **m** co **e** m **nt** m **ai** e **re** la **d** v **u** ale **c** u **o** r **rr** m **e** o **c** y **t** e **e** n **u** n **r** e**.** eLteppoosient $S$ à $($ s $f$ u$)$ r $($ v $t)$ ei $=$ lle $a$ r es $+$ t la conv $\bigl($ e $a$ nt $c$ i $o$ o $s$ n $(k$: $\omega$ le $t)$ p $+$ ro $b$ gra $si$ m $n$ m $(k$ e $\omega$ d $t)$ e $\bigr)$ T—PCil
-$0 n 0 \sum_{k=1}^{n} k k$
+**Commentaire du correcteur.** Le point à surveiller est la convention : le programme de TPC
+définit $a_{0}$ comme la valeur moyenne et pose $S_{n}(f)(t) = a_{0} + \sum_{k=1}^{n} \bigl(a_{k} cos(k\omega t) + b_{k} sin(k\omega t)\bigr)$ — il
 n'y a donc pas de $a_{0}/2$ dans la somme. Avec la convention « $a_{0}/2$ » d'autres ouvrages, on obtiendrait
 $a_{0} = \pi$ ; le développement final serait le même, mais mélanger les deux conventions fait une erreur
 d'un facteur $2$ sur le terme constant, et donc une valeur fausse pour $S$ en Q16.a. L'annulation des
@@ -805,7 +831,8 @@ $b_{n}$ doit être justifiée par la parité, pas par un calcul.
 
 **Stratégie.** On vérifie les hypothèses du théorème de Dirichlet : $2\pi$-périodicité, classe $\mathscr{C}^{1}$ par
 morceaux. Comme $f$ est de surcroît continue, la régularisée coïncide avec $f$.
-p $\mathbb{R}$ é.ri **R** od **é** i **d** ci **a** t **c** é **t** e **i** s **o** t **n** c**.** oCmopnattiinbuleitéa.veSculres $[-$ v $\pi$ al$,$ e $\pi$ u$]$ r,s $f$ a $($ u $x$ x$)$ b $=$ ord $\vert x$ s $\vert$:e $f$ st $(-$ c $\pi$ on$)$ t $=$ inu $\pi$ e. $=$ A $f$ u $($ x $\pi)$ p. oDinotnscd $f$ eersatcccoonrdti,nluae $2$ su $\pi$ r-
+**Rédaction.** Continuité. Sur $[-\pi,\pi]$, $f(x) = \vert x\vert$ est continue. Aux points de raccord, la $2\pi$périodicité est compatible avec les valeurs aux bords : $f(-\pi) = \pi = f(\pi)$. Donc $f$ est continue sur
+$\mathbb{R}$.
 
 Classe $\mathscr{C}^{1}$ par morceaux. La subdivision $-\pi < 0 < \pi$ de la période convient : la restriction de $f$
 à $] - \pi,0[$ est $x \mapsto -x$ et celle à $]0,\pi[$ est $x \mapsto x$; toutes deux se prolongent en des fonctions affines,
@@ -813,8 +840,8 @@ $1 1,m$
 donc de classe $\mathscr{C}$ , sur les segments fermés correspondants. Donc $f \in \mathscr{C}_{2\pi} (\mathbb{R})$.
 
 Conclusion. Le théorème de Dirichlet s'applique : la série de Fourier de $f$ converge en tout point
-$t \in \mathbb{R}$, et $\bigl( \bigr)$
-$n_{\rightarrow}lim_{+\infty}S_{n}(f)(t) = \frac{1}{2}_{h}li_{\rightarrow}m_{0} f(t + h) + f(t - h) = f(t),$
+$t \in \mathbb{R}$, et
+$n_{\rightarrow}lim_{+\infty}S_{n}(f)(t) = \frac{1}{2}_{h}li_{\rightarrow}m_{0}\bigl(f(t + h) + f(t - h)\bigr) = f(t),$
 
 la dernière égalité venant de la continuité de $f$ en $t$. Donc
 
@@ -924,11 +951,13 @@ résultat qui sera réutilisé en Q18.e et Q19.
 **Question Q17.a)**
 
 **Stratégie.** Revenir à la définition d'une intégrale généralisée : primitive sur $[x,A]$, puis limite
-quand $A \rightarrow +\infty$. $\ast -_{kt}$
-**Rédaction.** Soient $x \in \mathbb{R}_{+}$ et $k \in \mathbb{N}$ . La fonction $t \mapsto e$ est continue sur $[x,+\infty[$. Pour
+quand $A \rightarrow +\infty$.
+**Rédaction.** Soient $x \in \mathbb{R}_{+}$ et $k \in \mathbb{N}^{\ast}$. La fonction $t \mapsto e^{-kt}$ est continue sur $[x,+\infty[$. Pour
 $A > x$,
-$\int_{x}^{A} e^{-kt} dt = \bigl[-\frac{e^{-kt}}{k}\bigr]_{x}^{A} = \frac{e^{-kx} - e^{-kA}}{k}.$
+$-_{kt} \bigl[ \bigr]^{A}$
+$\int_{x}^{A} e dt = -\frac{e^{-kt}}{k} = \frac{e^{-kx} - e^{-kA}}{k}.$
 
+$x$
 Comme $k > 0$, $e^{-kA} -_{A}-_{\rightarrow}--_{+}-_{\infty}\rightarrow 0$, donc cette quantité admet une limite finie :
 
 $\int_{x}^{+\infty} e^{-kt} dt$ converge et vaut $\frac{e^{-kx}}{k}.$
@@ -944,8 +973,8 @@ de l'existence de cette limite. Cas particulier utile plus loin : $x = 0$ donne 
 **Stratégie.** Fonction positive : théorème de comparaison. L'inégalité $ln(1 + u) \leq u$ ramène à
 l'intégrale de référence $\int_{0}^{+\infty} e^{-t}dt$.
 
-cont **R** in **é** u **d** e **a** s, **ct** l' **i** a **o** r **n** gu**.** mLaenftodnuctiloonga $g$ rit$:$ h $t$ m $\mapsto$ e ét $ln$ an $\bigl(1$ t $+>e1^{-}>^{t}\bigr)0$ e)stetcopnotsiintiuvee,scuarr $[10,++e\infty_{-}[_{t} \geq$ (co $1$ m. posée de fonctions
-
+**Rédaction.** La fonction $g : t \mapsto ln\bigl(1 + e^{-t}\bigr)$ est continue sur $[0,+\infty[$ (composée de fonctions
+continues, l'argument du logarithme étant $> 1 > 0$) et positive, car $1 + e^{-t} \geq 1$.
 Montrons que $ln(1 + u) \leq u$ pour $u \geq 0$ : la fonction $\varphi : u \mapsto u - ln(1 + u)$ est dérivable sur $\mathbb{R}_{+}$
 avec $\varphi^{\prime}(u) = 1 - \frac{1}{1+u} = \frac{u}{1+u} \geq 0$; $\varphi$ est donc croissante et $\varphi(u) \geq \varphi(0) = 0$.
 
@@ -1024,7 +1053,8 @@ car $e^{-A} \rightarrow 0$ et $ln$ est continue en $1$.
 
 En reportant dans $(\ast)$ et en multipliant par $-1$ :
 
-$\forall x \in \mathbb{R}_{+}, h_{n}(x) = ln\bigl(1 + e^{-x}\bigr) + (-1)\int_{x}^{n+1}^{+\infty} \frac{e^{-(n+1)t}}{1 + e^{-t}} dt.$
+$-x +\infty$
+$\forall x \in \mathbb{R}_{+}, h_{n}(x) = ln\bigl(1 + e \bigr) + (-1)\int_{x}^{n+1} \frac{e^{-(n+1)t}}{1 + e^{-t}} dt.$
 
 $\square$
 
@@ -1071,9 +1101,9 @@ $\int_{0}^{+\infty} h_{n}(x)dx$ converge et
 $\int_{0}^{+\infty} h_{n}(x)dx = \sum_{k=1}^{n} \frac{(-1)^{k-1}}{k} \times \frac{1}{k} = \sum_{k=1}^{n} \frac{(-1)^{k-1}}{k^{2}}.$
 
 Intégrabilité de la différence. Posons $\psi_{n}(x) = ln(1 + e^{-x}) - h_{n}(x)$, continue sur $[0,+\infty[$. D'après
-ciQno1tné8vg.ecrr,agl $\vert$ ee $\psi s^{n}$: $\int_{0}^{+\infty}($ l $x$'i$)$ n $\vert$ té $\leq l$ g $n$ r $(a^{\frac{e^{-nx}}{n}}1$ le $+$ d $e$, $e_{-}d_{x}\psi$ o$)n_{n}d$ t $x$ e,ls'tcinoatnbévgseorralguleemnsteuenrtd $[$'c $0$ ao$,$ pn $+$ rvè $\infty$ esrQg $[$ ec1no7tn.ebv,,edreogtne $\int_{0}^{+\infty}$ c(Qco1n7 $h$ v.aer)cg;oenpnvateerr.gcPoenamrtp)lai:nraéiasrointé, ( $\int_{0}^{+\infty}$ les d $\vert$ e $\psi u^{n}$ x $\vert$
-
-$n$
+Q18.c, $\vert\psi_{n}(x)\vert \leq \frac{e^{-nx}}{n}$, dont l'intégrale sur $[0,+\infty[$ converge (Q17.a); par comparaison, $\int_{0}^{+\infty} \vert\psi_{n}\vert$
+converge : l'intégrale de $\psi_{n}$ est absolument convergente, donc convergente. Par linéarité (les deux
+intégrales $\int_{0}^{+\infty} ln(1 + e^{-x})dx$, convergente d'après Q17.b, et $\int_{0}^{+\infty} h_{n}$ convergent) :
 
 $\int_{0}^{+\infty} \psi_{n}(x)dx = \int_{0}^{+\infty} ln\bigl(1 + e^{-x}\bigr)dx - \sum_{k=1}^{n} \frac{(-1)^{k-1}}{k^{2}}.$
 
@@ -1145,7 +1175,8 @@ classe $\mathscr{C}^{1}$ sur $[0,A]$, avec $u^{\prime}(x) = 1$ et $v^{\prime}(x)
 
 $\int_{0}^{A} \frac{xe^{-x}}{1 + e^{-x}} dx = \Bigl[-xln\bigl(1 + e^{-x}\bigr)\Bigr]_{0}^{A}+\int_{0}^{A} ln\bigl(1 + e^{-x}\bigr)dx = -Aln\bigl(1 + e^{-A}\bigr)+\int_{0}^{A} ln\bigl(1 + e^{-x}\bigr)dx.$
 
-$A$ Pa $l$ s $n$ s $\bigl($ a $1$ g $+$ e à $e-$ l $A$ a $\bigr)$ li $\leq$ mi $A$ te $e$.$-$ D $A$'u$-_{A}-n_{\rightarrow}-$ e$-_{+}$ p$-_{\infty}\rightarrow$ art $0$, $0$ pa $\leq$ r c $l$ r $n$ o $\bigl($ i $1$ ss $+$ an $ec^{-}$ e $s^{A}\bigr)$ co $\leq$ mp $ea^{-}r^{A}$ ées(i:nélegaclriotéchéettabtelinedevnerQs1 $0$ 7..bD)',aduotrnecp $0$ ar $\leq$ t,
+Passage à la limite. D'une part, $0 \leq ln\bigl(1 + e^{-A}\bigr) \leq e^{-A}$ (inégalité établie en Q17.b), donc $0 \leq$
+$Aln\bigl(1 + e^{-A}\bigr) \leq Ae^{-A} -_{A}-_{\rightarrow}--_{+}-_{\infty}\rightarrow 0$ par croissances comparées : le crochet tend vers $0$. D'autre part,
 
 $\int_{0}^{A} ln(1 + e^{-x})dx -_{A}-_{\rightarrow}--_{+}-_{\infty}\rightarrow \frac{\pi^{2}}{12}$ d'après Q18.e. Le membre de gauche converge donc, et
 
@@ -1164,7 +1195,9 @@ plus lisible.
 
 **Partie I — Étude d'un cas particulier**
 
-Dans cette partie $n = 3$, $E = \mathbb{R}^{3}$ et $f$ est canoniquement associé à $A = \left(\left(--141 -631 110\right)\right)$.
+$\left(-1 3 1\right)$
+Dans cette partie $n = 3$, $E = \mathbb{R}^{3}$ et $f$ est canoniquement associé à $A = \left( 1 -1 0\right)$.
+$-4 6 1$
 
 **Question Q20.a)**
 
@@ -1172,9 +1205,9 @@ Dans cette partie $n = 3$, $E = \mathbb{R}^{3}$ et $f$ est canoniquement associ�
 solutions est une droite vectorielle dont on exhibe un vecteur directeur.
 **Rédaction.** Soit $x = (x_{1},x_{2},x_{3}) \in \mathbb{R}^{3}$. Alors $x \in ker(f)$ si et seulement si
 
-$\left\{ -x_{1} + 3xx_{2} +- xx_{3} == 00$
-
-$\left\{ -4x_{1} + 6x_{2}^{1} + x_{3}^{2} = 0$
+$\left\{ -x_{1} + 3x_{2} + x_{3} = 0$
+$x_{1} - x_{2} = 0$
+$\left\{ -4x_{1} + 6x_{2} + x_{3} = 0$
 
 La deuxième équation donne $x_{1} = x_{2}$. En reportant dans la première : $-x_{1} + 3x_{1} + x_{3} = 0$, soit
 $x_{3} = -2x_{1}$. La troisième équation devient alors $-4x_{1} + 6x_{1} + x_{3} = 2x_{1} + x_{3} = 0$, c'est-à-dire
@@ -1199,13 +1232,12 @@ d'exhiber un vecteur non nul du noyau qui soit dans l'image.
 **Rédaction.** D'après la formule du rang, $dimker(f) + rg(f) = dimE = 3$, donc $rg(f) =$
 $dimIm(f) = 2$ (Q20.a). Les dimensions sont donc compatibles ( $1 + 2 = 3$), mais cela ne suffit
 pas : il faut examiner l'intersection.
-Or $A\left(21\right) = \left(-22-+13++00\right) = \left( 11 \right),$
-
-$\left(0\right) \left(-8 + 6 + 0\right) \left(-2\right)$
-
-desotnncolne vneucl.teDuorn $ec_{1}^{\prime} k=er\left(1f,)1\cap,-Im2)(f$ a$)$ pp$/=$ ar $\{$ t $0$ ien $\}$ teàt $I$ la $m$ s $($ o $f$ m$)$.mIleanp'pesatrtpieanstdairuescstieà: $ker(f)$ d'après Q20.a, et il
-
-$E$
+Or
+$\left(2\right) \left(-2 + 3 + 0\right) \left( 1 \right)$
+$A\left(1\right) = \left( 2 - 1 + 0 \right) = \left( 1 \right),$
+$0 -8 + 6 + 0 -2$
+donc le vecteur $e_{1}^{\prime} = \left(1,1,-2)$ appartient à $Im(f)$. Il appartient aussi à $ker(f)$ d'après Q20.a, et il
+est non nul. Donc $ker f) \cap Im(f) /= \{0_{E}\}$ et la somme n'est pas directe :
 
 $ker(f)$ et $Im(f)$ ne sont pas supplémentaires dans $E.$
 
@@ -1223,14 +1255,19 @@ d'où l'échec.
 propre.
 **Rédaction.** Pour $X \in \mathbb{R}$,
 
-$XI_{3} - A = \left(\left(X-4+11 X--+631 X-0-11\right)\right).$
+$\left(X + 1 -3 -1 \right)$
+$XI_{3} - A = \left( -1 X + 1 0 \right).$
+$4 -6 X - 1$
 
 Développons selon la deuxième ligne :
 
-$\chi_{A}(X) = (-1) \times (-1)^{2+1} \vert--63 X--11\vert + (X + 1) \times (-1)^{2+2} \vert X 4+ 1 X--11\vert + 0.$
+$\chi_{A}(X) = (-1) \times (-1) \vert \vert + (X + 1) \times (-1) \vert \vert + 0.$
+$2_{+1} -3 -1 2_{+2} X + 1 -1$
+$-6 X - 1 4 X - 1$
 
-Or $\vert--36 X--11\vert = -3(X-1)-6 = -3X-3 = -3(X+1)$ et $\vert X 4+ 1 X--11\vert = (X+1)(X-1)+4 =$
-
+Or $\vert \vert = -3(X-1)-6 = -3X-3 = -3(X+1)$ et $\vert \vert = (X+1)(X-1)+4 =$
+$-3 -1 X + 1 -1$
+$-6 X - 1 4 X - 1$
 $X^{2} + 3$. Donc
 
 $\chi_{A}(X) = \bigl( - 3(X + 1)\bigr) + (X + 1)\bigl(X^{2} + 3\bigr) = (X + 1)\bigl(X^{2} + 3 - 3\bigr) = X^{2}(X + 1).$
@@ -1261,8 +1298,11 @@ c'est la comparaison multiplicité/dimension propre qui tranche, et il faut l'é
 si elle est libre, c'est-à-dire si et seulement si son déterminant dans la base canonique $\mathcal{B}_{0}$ est non
 nul. On calcule, en développant selon la troisième colonne :
 
-$det_{\mathcal{B}0}(e_{1}^{\prime},e_{2}^{\prime},e_{3}^{\prime}) = \vert-12 01 0b\vert = a\vert-12 01\vert - 0 + b\vert11 21\vert = a(0 + 2) + b(1 - 2) = 2a - b.$
+$det_{\mathcal{B}0}(e_{1},e_{2},e_{3}) = \vert 1 1 0\vert = a\vert \vert - 0 + b\vert \vert = a(0 + 2) + b(1 - 2) = 2a - b.$
 $1 2 a$
+$\prime \prime \prime 1 1 1 2$
+$-2 0 1 1$
+$-2 0 b$
 
 Donc
 $(e_{1}^{\prime},e_{2}^{\prime},e_{3}^{\prime})$ est une base de $E \Leftarrow\Rightarrow 2a - b /= 0.$
@@ -1287,12 +1327,14 @@ Deuxième condition. Le calcul de Q20.b donne $f(e_{2}^{\prime}) = A(2,1,0)^{\to
 vérifiée elle aussi, sans condition.
 Troisième condition. Avec $e_{3}^{\prime} = (a,0,b)$,
 
-$f(e_{3}^{\prime}) = A\left(\left(a0b\right)\right) = \left(\left(--4aaa++bb\right)\right), e_{1}^{\prime} - e_{3}^{\prime} = \left(\left(-112---a0b\right)\right).$
+$\left(a\right) \left( -a + b \right) \left( 1 - a \right)$
+$f(e_{3}^{\prime}) = A\left(0\right) = \left( a \right), e_{1}^{\prime} - e_{3}^{\prime} = \left( 1 - 0 \right).$
+$b -4a + b -2 - b$
 
 L'égalité coordonnée par coordonnée équivaut au système
 
-$\left\{ -a +ab == 11 - a \Leftarrow\Rightarrow \left\{ ab == 11$
-
+$\left\{ -a + b = 1 - a \left\{ b = 1$
+$a = 1 \Leftarrow\Rightarrow a = 1$
 $\left\{ -4a + b = -2 - b \left\{ -4a + 2b = -2$
 
 La deuxième équation donne $a = 1$, la première $b = 1$, et la troisième est alors vérifiée : $-4+2 = -2$.
@@ -1317,7 +1359,9 @@ pour $p \geq 2$.
 
 **Rédaction.** Calculons :
 
-$T^{2} = \left(\left(000 100 -101\right)\right)\left(\left(000 100 -101\right)\right) = \left(\left(000 000 -011\right)\right), T^{3} = T^{2}T = \left(\left(000 000 -101\right)\right).$
+$\left(0 1 1 \right)\left(0 1 1 \right) \left(0 0 -1\right) \left(0 0 1 \right)$
+$T^{2} = \left(0 0 0 \right)\left(0 0 0 \right) = \left(0 0 0 \right), T^{3} = T^{2}T = \left(0 0 0 \right).$
+$0 0 -1 0 0 -1 0 0 1 0 0 -1$
 
 (Détail pour $T^{2}$ : la première ligne de $T^{2}$ est $0 \cdot L_{1} + 1 \cdot L_{2} + 1 \cdot L_{3} = (0,0,-1)$; la deuxième est
 nulle; la troisième est $-1 \cdot L_{3} = (0,0,1)$, où $L_{i}$ désigne la $i$-ème ligne de $T$. Même méthode pour
@@ -1330,7 +1374,9 @@ Initialisation. Pour $p = 2$ : $(-1)^{2}T^{2} = T^{2}$. Hérédité. Si $T^{p} =
 $T^{p+1} = T^{p}T = (-1)^{p}T^{2}T = (-1)^{p}T^{3} = (-1)^{p}(-T^{2}) = (-1)^{p+1}T^{2}$.
 Conclusion, pour $p \in \mathbb{N}$ :
 
-$T^{0} = I_{3}, T^{1} = T, \forall p \geq 2, T^{p} = (-1)^{p}T^{2} = \left(\left(000 000 (-(-101)^{p})_{p}^{+1}\right)\right).$
+$\left(0 0 (-1)^{p+1}\right)$
+$T^{0} = I_{3}, T^{1} = T, \forall p \geq 2, T^{p} = (-1)^{p}T^{2} = \left(0 0 0 \right).$
+$0 0 (-1)^{p}$
 
 Autrement dit, pour $p \geq 2$ : $T^{p} = T^{2}$ si $p$ est pair, $T^{p} = T^{3} = -T^{2}$ si $p$ est impair. $\square$
 
@@ -1343,14 +1389,15 @@ récurrence est courte mais nécessaire : constater $T^{3} = -T^{2}$ ne suffit p
 
 **Stratégie.** On travaille dans la base $\mathcal{B}^{\prime}$, où la matrice de $f^{2}$ est $T^{2}$, dont la forme est très
 simple : on lit noyau et image sur les coordonnées, puis on vérifie que l'intersection est nulle et que
-les dimensions se somment à $3$. $\left( \right)$
-$0 0 -1$
-**Rédaction.** Comme $Mat_{\mathcal{B}}\prime(f) = T$, on a $Mat_{\mathcal{B}}\prime(f^{2}) = T^{2} = \left(00 00 01 \right)$.
-
+les dimensions se somment à $3$.
+$\left(0 0 -1\right)$
+**Rédaction.** Comme $Mat_{\mathcal{B}}\prime(f) = T$, on a $Mat_{\mathcal{B}}\prime(f^{2}) = T^{2} = \left(0 0 0 \right)$.
+$0 0 1$
 Soit $u \in E$ de coordonnées $(\alpha,\beta,\gamma)$ dans $\mathcal{B}^{\prime}$. Alors les coordonnées de $f^{2}(u)$ sont
 
-$2 \left(\alpha\right) \left(-\gamma\right)$
-$T \left(\beta\gamma\right) = \left( \gamma0 \right).$
+$\left(\alpha\right) \left(-\gamma\right)$
+$T^{2} \left(\beta\right) = \left( 0 \right).$
+$\gamma \gamma$
 
 Noyau. $f^{2}(u) = 0_{E} \Leftarrow\Rightarrow \gamma = 0$. Donc $ker(f^{2}) = Vect(e_{1}^{\prime},e_{2}^{\prime})$, de dimension $2$ (la famille $(e_{1}^{\prime},e_{2}^{\prime})$ est
 libre comme sous-famille d'une base).
@@ -1363,7 +1410,9 @@ $z = 0_{E}$. Ainsi $ker(f^{2}) \cap Im(f^{2}) = \{0_{E}\}$ : la somme est direct
 Enfin $dimker(f^{2}) + dimIm(f^{2}) = 2 + 1 = 3 = dimE$, donc
 
 $2 2$
-Dans la base canonique : $ker(f^{2}) = V^{\frac{E = ker(f ) \oplus Im(f ).}{\bigl( \bigr)}}ect (1,1,-2),(2,1,0)$ et $Im(f^{2}) = Vect\bigl((0,-1,3)\bigr)$. $\square$
+$\frac{E = ker(f ) \oplus Im(f ).}{\bigl( \bigr)}$
+
+Dans la base canonique : $ker(f^{2}) = Vect (1,1,-2),(2,1,0)$ et $Im(f^{2}) = Vect\bigl((0,-1,3)\bigr)$. $\square$
 
 $2 u$
 $Im(f )$ : droite
@@ -1471,8 +1520,8 @@ dimension finie $n$ :
 
 $dimker(f) + rg(f) = n, dimker(f^{2}) + rg(f^{2}) = n.$ (R)
 
-S $rg$ e $($ n $fs_{2})$ d,irseocitt. $d$ S $i$ u $m$ pp $Im$ os $($ o $f$ n$)$ s $=kerd(ifm)I=m(kfe_{2}r)($. $fO^{2})$ r. A $Im$ lo $($ r $fs_{2}d)i\subset mkIemr\left(ff\right) =$ (Q $d$ 2 $i$ 5 $m$.b $k$ a $er$ v $($ e $fc^{2}k)$, $=$ don $1$)c.(DRe)udxosnonues- $r$ e $g$ s $($ p $f$ a$)$ ce $=$ s
-
+Sens direct. Supposons $ker(f) = ker(f^{2})$. Alors $dimker\left(f\right) = dimker(f^{2})$, donc (R) donne $rg(f) =$
+$rg(f^{2})$, soit $dimIm(f) = dimIm(f^{2})$. Or $Im(f^{2}) \subset Im f$ (Q25.b avec $k = 1$). Deux sous-espaces
 emboîtés de même dimension finie sont égaux, donc $Im(f) = Im(f^{2})$.
 Sens réciproque. Supposons $Im(f) = Im(f^{2})$. Alors $rg(f) = rg(f^{2})$, donc (R) donne $dimker(f) =$
 $dimker(f^{2})$. Or $ker(f) \subset ker(f^{2})$ (Q25.a avec $k = 1$), d'où $ker(f) = ker(f^{2})$ par le même argument.
@@ -1494,14 +1543,14 @@ est en fait nulle, en exploitant deux fois l'intersection triviale.
 
 Existence de la décomposition. Par définition d'une somme directe égale à $E$, tout vecteur de $E$
 s'écrit de manière unique comme somme d'un élément de $ker(f)$ et d'un élément de $Im(f)$ : il existe
-donc (un unique) couple $(u_{0},u_{1}) \in ker(f) \times Im(f)$ tel que $u =_{2} u_{0} + u_{1}$. $\bigl( \bigr)$
-La composante $u_{1}$ est nulle. Comme $u_{0} \in ker(f)$, on a $f (u_{0}) = f f(u_{0}) = f(0_{E}) = 0_{E}$. Par
+donc (un unique) couple $(u_{0},u_{1}) \in ker(f) \times Im(f)$ tel que $u = u_{0} + u_{1}$.
+La composante $u_{1}$ est nulle. Comme $u_{0} \in ker(f)$, on a $f^{2}(u_{0}) = f\bigl(f(u_{0})\bigr) = f(0_{E}) = 0_{E}$. Par
 linéarité de $f^{2}$ et puisque $f^{2}(u) = 0_{E}$ :
 
 $0_{E} = f^{2}(u) = f^{2}(u_{0}) + f^{2}(u_{1}) = f^{2}(u_{1}),$
 
-d $Im$ on $(f$ c$)f$ ( $\bigl($ Q $f$ 2 $(u5_{1}$.b$)\bigr)$). $=$ Ai $0n_{E}$ si, c'est-à-dire $f(u_{1}) \in ker(f)$. Par ailleurs $u_{1} \in Im(f)$, donc $f(u_{1}) \in Im(f^{2}) \subset$
-
+donc $f\bigl(f(u_{1})\bigr) = 0_{E}$, c'est-à-dire $f(u_{1}) \in ker(f)$. Par ailleurs $u_{1} \in Im(f)$, donc $f(u_{1}) \in Im(f^{2}) \subset$
+$Im(f)$ (Q25.b). Ainsi
 $f(u_{1}) \in ker(f) \cap Im(f) = \{0_{E}\}$
 
 (la somme étant directe), donc $f(u_{1}) = 0_{E}$, c'est-à-dire $u_{1} \in ker(f)$. Mais $u_{1}$ appartient aussi à
@@ -1566,8 +1615,8 @@ avec le cas particulier.
 **Question Q27**
 
 **Stratégie.** Croissance par Q25.a, majoration par $n$ puisque tous ces noyaux sont des sous-espaces
-de $E$, puis théorème de la limite monoton $\bigl($ e. $k \bigr) k$
-**Rédaction.** Pour $k \in \mathbb{N}$, $a_{k} = dim ker(f )$ est bien défini car $ker(f )$ est un sous-espace
+de $E$, puis théorème de la limite monotone.
+**Rédaction.** Pour $k \in \mathbb{N}$, $a_{k} = dim\bigl(ker(f^{k})\bigr)$ est bien défini car $ker(f^{k})$ est un sous-espace
 vectoriel de l'espace de dimension finie $E$.
 Croissance. D'après Q25.a, $ker(f^{k}) \subset ker(f^{k+1})$ pour tout $k \in \mathbb{N}$; la dimension étant croissante
 pour l'inclusion des sous-espaces (en dimension finie), $a_{k} \leq a_{k+1}$. La suite $(a_{k})_{k\in\mathbb{N}}$ est donc croissante.
@@ -1625,9 +1674,9 @@ $\square$
 vérifiant à la fois $1 \leq p \leq n$ et la décomposition. Prenons pour $p$ le plus petit entier $\geq 1$ tel que
 $a_{q} = a_{p}$ pour tout $q \geq p$ (il en existe d'après le rappel de l'énoncé, donc il en existe un plus petit).
 
-edton $k$ Mc $er$ o $(ff$ n $(t^{k}x$ r $\right)$ o $\subset$ n $\in$ s $k$ d $ke$' $er$ a $(r$ b $f($ o $f^{k}r_{k}^{+}d_{+}^{1}u_{1}))$ ndol $=$ enmn $k$ me $e$ n $r$ et $(f$: $ks_{k}e$ i$)r$, $a(f^{k}d^{k}=$ o$)$ n $=$ c $a^{k}f^{+}k_{k}^{1}e_{+}r$ p $(_{1}f$ o $($ u $x^{k+}$ r$)^{1}$ u$)=$ n; $k$ s $f$ o $\in_{k}$ it $\bigl(\mathbb{N}f$ a $($,l $x$ oar$)$ ls $\bigr)$ or $x$ s $=a\in^{k}0^{+}k^{1}e$, $r=($ s $f$ o $a^{k}i^{+}t^{k+ 2}x)^{2}$.: $\in$ E $fn^{k}k^{+}$ e $eff^{1}r\bigl($ e $(ff$ t$,_{k}(ax_{+}^{k})_{1}\bigr))=$. $=$ D $a^{k}0$' $o_{E}^{+}ù^{1}$,
-
-$E$
+Montrons d'abord un lemme : si $a_{k} = a_{k+1}$ pour un $k \in \mathbb{N}$, alors $a_{k+1} = a_{k+2}$. En effet, $a_{k} = a_{k+1}$
+et $ker(f^{k}\right) \subset ker(f^{k+1})$ donnent $ker(f^{k}) = ker(f^{k+1})$; soit alors $x \in ker(f^{k+2})$ : $f^{k+1}\bigl(f(x)\bigr) = 0_{E}$,
+donc $f(x \in ker(f^{k+1}) = ker(f^{k})$, donc $f^{k+1}(x) = f^{k}\bigl(f(x)\bigr) = 0_{E}$, soit $x \in ker(f^{k+1})$. D'où
 $ker(f^{k+2}) = ker(f^{k+1})$ et $a_{k+2} = a_{k+1}$. Par récurrence, la suite est constante à partir du rang $k$.
 
 Par conséquent, si l'on avait $a_{k} = a_{k+1}$ pour un $k < p$, la suite serait constante à partir de

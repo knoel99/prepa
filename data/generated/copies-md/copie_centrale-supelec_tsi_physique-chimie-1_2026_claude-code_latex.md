@@ -46,7 +46,7 @@ une réponse incomplète.
 
 **mouton,** $M$
 
-$H V\vec$
+$H \vec{V}$
 $z$
 **enclume+tige,** $m$
 $\vec{e}z$
@@ -72,13 +72,13 @@ $\frac{1}{2}MV - 0 = MgH =\Rightarrow V = .$
 
 Le mouton descend, donc
 
-$V\vec = - \vec{e}_{z}, V = = = 3,1 m \cdot s .$
+$\vec{V} = - \vec{e}_{z}, V = = = 3,1 m \cdot s .$
 $\sqrt{2gH} \sqrt{2gH} \sqrt{2 \times 9,8 \times 0,50} -_{1}$
 
 $\square$
 
 **Commentaire du correcteur.** Question de mise en route. Deux écueils seulement : oublier
-le caractère vectoriel demandé par l'énoncé ( $V\vec$ est écrit avec une flèche), et faire intervenir $m$ —
+le caractère vectoriel demandé par l'énoncé ( $\vec{V}$ est écrit avec une flèche), et faire intervenir $m$ —
 l'enclume ne participe pas à la chute. La masse $M$ disparaît du résultat : c'est la signature d'une
 chute libre, et un contrôle de cohérence gratuit.
 
@@ -88,10 +88,10 @@ chute libre, et un contrôle de cohérence gratuit.
 la conservation de la quantité de mouvement globale pendant le choc, valable parce que le choc est
 de durée très brève devant le temps caractéristique d'action du poids et de la réaction du sol.
 **Rédaction.** On applique la conservation de la quantité de mouvement au système $\{$ mouton $+$
-enclume $+$ tige $\}$ entre juste avant et juste après le choc. Avant : seul le mouton bouge, $\vec{p} = MV\vec$ .
+enclume $+$ tige $\}$ entre juste avant et juste après le choc. Avant : seul le mouton bouge, $\vec{p} = M\vec{V}$ .
 Après : l'ensemble bouge en bloc à la vitesse $\vec{v}$, $\vec{p}^{\prime} = (M + m)\vec{v}$. D'où
 
-$MV\vec = (M + m)\vec{v} =\Rightarrow \vec{v} = \frac{M}{M + m}V\vec = -\frac{M}{M + m} \vec{e}_{z}.$
+$M\vec{V} = (M + m)\vec{v} =\Rightarrow \vec{v} = \frac{M}{M + m}\vec{V} = -\frac{M}{M + m} \vec{e}_{z}.$
 $\sqrt{2gH}$
 
 Numériquement $v = \frac{64}{88} \times 3,1 = 2,3 m \cdot s^{-1}$. $\square$
@@ -109,7 +109,8 @@ qui alimentera le théorème de l'énergie cinétique en Q5.
 **Rédaction.** Le système $\{$ mouton $+$ enclume $+$ tige $\}$, de masse $M + m$, part de la vitesse $v$ et
 s'immobilise après un enfoncement $e$ :
 
-$\Delta E_{c} = 0 - \frac{1}{2}(M + m)v^{2} = -\frac{1}{2}(M + m)\bigl(\frac{M}{M + m}\bigr)^{2}\times 2gH,$
+$2 \bigl( \bigr)^{2}$
+$\Delta E_{c} = 0 - \frac{1}{2}(M + m)v = -\frac{1}{2}(M + m) \frac{M}{M + m} \times 2gH,$
 
 soit
 $\Delta E_{c} = -\frac{M^{2}gH}{M + m} = -\frac{M}{M + m} MgH = -\frac{64^{2} \times 9,8 \times 0,50}{88} = -2,3 \times 10^{2} J.$
@@ -127,10 +128,10 @@ pour enfoncer la tige; le reste a été dissipé dans le choc mou.
 mouvement. On l'exprime à partir de la pression, on intègre sur l'enfoncement, et la définition de $q_{d}$
 (pression moyenne) fait le reste.
 **Rédaction.** À un instant où la pointe s'est enfoncée de $\zeta \in [0,e]$, le sol exerce sur la section droite
-d'aire $S$ une force pressante dirigée vers le haut, $F\vec = p(\zeta)S \vec{e}_{z}$, où $p(\zeta)$ est la pression exercée par le
+d'aire $S$ une force pressante dirigée vers le haut, $\vec{F} = p(\zeta)S \vec{e}_{z}$, où $p(\zeta)$ est la pression exercée par le
 sol. Le déplacement élémentaire de la pointe est $d\vec{r} = -d\zeta \vec{e}_{z}$ (elle descend). Le travail élémentaire
 vaut donc
-$\delta W = F\vec \cdot d\vec{r} = -p(\zeta)S d\zeta,$ d'où $W = -S \int_{0}^{e} p(\zeta)d\zeta = -S e \frac{1}{e} \int_{0}^{e} p(\zeta)d\zeta .$
+$\delta W = \vec{F} \cdot d\vec{r} = -p(\zeta)S d\zeta,$ d'où $W = -S \int_{0}^{e} p(\zeta)d\zeta = -S e \frac{1}{e} \int_{0}^{e} p(\zeta)d\zeta .$
 
 $\{ =\}_{q}\{_{d} \}$
 
@@ -271,8 +272,8 @@ $2 \times 10^{1}$ MPa est robuste. $\square$
 lui-même en préambule qu'il est « demandé d'expliciter clairement la démarche » et que ces questions
 tiennent compte du temps de résolution : c'est donc le raisonnement explicité, et pas le seul nombre,
 qui est attendu. Trois choses doivent apparaître sur la copie : la valeur de $N$ lue et **d'où** elle est lue,
-pleapralesssavgaele $N$ urs $\rightarrow$ ex $e$ tr(êl'minevserdseiolna $e$ co $=$ uc $0$ h$,$ e $1$. $0$ P$/N$ iègeestd'lu'éntiatpése :qu $S$ e $=$ l'o $2$ n $0$ o $c$ u $mb_{2}$ li $=$ e), $2$ e $0$ t $\times$ un $10e_{-}n_{4}$ ca $md_{2}$ r,emetennotndu $20$ r $\times$ ésu $1$ l $0t_{-}a_{2}$ t
-
+le passage $N \rightarrow e$ (l'inversion $e = 0,10/N$ est l'étape que l'on oublie), et un encadrement du résultat
+par les valeurs extrêmes de la couche. Piège d'unités : $S = 20 cm^{2} = 20\times10^{-4} m^{2}$, et non $20\times10^{-2}$
 — l'erreur d'un facteur 100 fait passer $q_{d}$ à 0,2 MPa et ruine les trois questions suivantes.
 
 **Q9**
@@ -317,7 +318,8 @@ géomètre multiplie les sondages. Signaler cette limite est valorisé, affirmer
 
 **I — Empreinte carbone de la fabrication du ciment**
 
-calcaire + argile ensemble calorifugé
+calcaire + argile
+ensemble calorifugé
 
 $CH4$ +air, 298 K
 **Chambre de combustion Four rotatif**
@@ -414,7 +416,8 @@ pression atmosphérique.
 
 $\Delta_{r}G^{\circ} = \Delta_{r}H^{\circ} - T\Delta_{r}S^{\circ} = 419 \times 10^{3} - 1700 \times 453,1 = -3,51 \times 10^{5} J \cdot mol^{-1},$
 
-$K^{\circ} = exp\bigl(-\frac{\Delta_{r}G}{RT}^{\circ}\bigr) = exp\bigl(\frac{3,51 \times 10^{5}}{8,31 \times 1700}\bigr) = e^{24,9}, K^{\circ}(1700 K) \simeq 6 \times 10^{10}.$
+$\circ \bigl( \circ\bigr) \bigl( \bigr) 2_{4,9} \circ 1_{0}$
+$K = exp -\frac{\Delta_{r}G}{RT} = exp \frac{3,51 \times 10^{5}}{8,31 \times 1700} = e , K (1700 K) \simeq 6 \times 10 .$
 
 $\circ \circ 3$
 Les trois solides étant purs, d'activité 1, la constante s'écrit $K = (P_{CO2}/P )$ , d'où la pression
@@ -501,8 +504,9 @@ formation que de $H_{2}O(g)$, et l'enthalpie de combustion en dépend de $2 \tim
 **Stratégie.** Loi de Hess, à nouveau, avec les enthalpies de formation du tableau 2.
 **Rédaction.**
 
-$\Delta_{r}H_{comb}^{\circ} = \Delta_{f}H^{\circ}(CO_{2}) + 2\Delta_{f}H^{\circ}(H_{2}O,g) - \Delta_{f}H^{\circ}(CH_{4}) - 2\Delta_{f}H^{\circ}(O_{2})$
-$\{ =\}\{_{0} \}$
+$\Delta_{r}H_{comb}^{\circ} = \Delta_{f}H^{\circ}(CO_{2}) + 2\Delta_{f}H^{\circ}(H_{2}O,g) - \Delta_{f}H^{\circ}(CH_{4}) - 2\{\Delta_{f}H\}^{\circ}\{(O_{2}\})$
+
+$=0$
 $= -393 + 2(-242) - (-75)$
 
 $\circ 2 -1$
@@ -534,7 +538,8 @@ et que les seuls échanges se font avec le four, la chambre cède $Q_{1t}$ au fo
 
 L'enthalpie étant une fonction d'état, on décompose (chemin de Hess) :
 
-$\Delta H = \{n\Delta_{r}\}H\{_{comb}^{\circ}\} +\Bigl[nC_{p,m}(CO_{2}) + 2nC_{p,m}(H_{2}O) + 8nC_{p,m}(N_{2})\Bigr](T_{f} - T_{i}).$
+$\circ \Bigl[ \Bigr]$
+$\Delta H = \{n\Delta_{r}\}H\{_{comb}\} + nC_{p,m}(CO_{2}) + 2nC_{p,m}(H_{2}O) + 8nC_{p,m}(N_{2}) (T_{f} - T_{i}).$
 
 réaction totale à $298 K \{ é_{chauffement} d_{es}$ p $\}_{ro}\{_{duits et du diazote} \}$
 
@@ -700,7 +705,8 @@ $E^{\circ}(Fe^{3+}/Fe^{2+}) = 0,77 V.$
 Couple $Fe^{2+}/Fe(s)$ — frontière (C)/(D), horizontale à $E_{2} = -0,62$ V. Pour $Fe^{2+} +2e^{-} = Fe(s)$,
 avec le solide d'activité 1 et $n = 2$ électrons échangés :
 
-$E = E^{\circ}(Fe^{2+}/Fe) + \frac{0,06}{2} log \bigl(\frac{[Fe^{2+}]}{c^{\circ}}\bigr).$
+$E = E (Fe /Fe) + \frac{0,06}{2} log \frac{[Fe^{2+}]}{c^{\circ}} .$
+$\circ 2_{+} \bigl( \bigr)$
 
 Sur cette frontière, tout le fer dissous est sous forme $Fe^{2+}$, donc $[Fe^{2+}] = c_{t} = 1,0 \times 10^{-6} mol \cdot L^{-1}$
 et $log(10^{-6}) = -6$ :
@@ -775,36 +781,36 @@ laissent entrer l'eau), est un plus.
 
 bobine, axe $(Oy)$
 
-fil en acier $i dF\vec$
+fil en acier $i d\vec{F}$
 $x$
-$O \vec$
-coupelle $B(O)$ coupelle
+$O$
+coupelle $\vec{B}(O)$ coupelle
 
 $y$
 
 **Figure 5** – Géométrie de l'excitation : le champ créé par la bobine en $O$ est porté par son axe
-$(Oy)$; la force de Laplace $dF\vec = id\vec\ell \wedge B\vec$ sur le fil parcouru par le courant induit $i$ est portée par $\vec{e}_{z}$
+$(Oy)$; la force de Laplace $d\vec{F} = id\vec{\ell}\wedge \vec{B}$ sur le fil parcouru par le courant induit $i$ est portée par $\vec{e}_{z}$
 (symbole $\odot$ : sortant du plan de la figure), donc transversale.
 
 **Q27**
 
 **Stratégie.** Utiliser les symétries de la distribution de courant de la bobine pour contraindre la
-direction de $B\vec$ en $O$, puis appliquer l'expression de la force de Laplace sur un élément de fil parcouru
+direction de $\vec{B}$ en $O$, puis appliquer l'expression de la force de Laplace sur un élément de fil parcouru
 
 par le courant induit.
 **Rédaction.** Direction du champ. La bobine est formée de spires circulaires d'axe $(Oy)$ et le point
 $O$ appartient à cet axe. Tout plan contenant $(Oy)$ est un plan d'antisymétrie de la distribution de
-courant (le courant, orthoradial, y est renversé par la réflexion). Or le champ magnétique, pseudovecteur, appartient aux plans d'antisymétrie. $B\vec(O)$ appartient donc à tous les plans contenant $(Oy)$,
+courant (le courant, orthoradial, y est renversé par la réflexion). Or le champ magnétique, pseudovecteur, appartient aux plans d'antisymétrie. $\vec{B}(O)$ appartient donc à tous les plans contenant $(Oy)$,
 c'est-à-dire à leur intersection :
 
-$B\vec(O) = B\vec{e}_{y}$ (porté par l'axe de la bobine).
+$\vec{B}(O) = B\vec{e}_{y}$ (porté par l'axe de la bobine).
 
 Force sur le fil. Le fil, conducteur et rectiligne selon $(Ox)$, est parcouru au voisinage de $O$ par le
-courant induit $i$. Un élément $d\vec\ell = dx\vec{e}_{x}$ subit la force de Laplace
+courant induit $i$. Un élément $d\vec{\ell} = dx\vec{e}_{x}$ subit la force de Laplace
 
-$dF\vec = id\vec\ell \wedge B\vec = iB dx (\vec{e}_{x} \wedge \vec{e}_{y}) = iB dx \vec{e}_{z}.$
+$d\vec{F} = id\vec{\ell}\wedge \vec{B} = iB dx (\vec{e}_{x} \wedge \vec{e}_{y}) = iB dx \vec{e}_{z}.$
 
-Force de Laplace, dirigée selon $\vec{e}_{z},$ c'est-à-dire perpendiculairement au fil et à $B\vec.$
+Force de Laplace, dirigée selon $\vec{e}_{z},$ c'est-à-dire perpendiculairement au fil et à $\vec{B}.$
 
 Elle est donc transversale : c'est bien elle qui met le fil en vibration transversale, et le mouvement
 du fil dans le champ crée en retour la f.é.m. induite qui permet la détection. $\square$
@@ -824,8 +830,9 @@ l'expression de $c$.
 $\surd$
 $\frac{4T}{\rho\pi d^{2}}$, c'est-à-dire bien $c = \frac{2}{d} \frac{T}{\pi\rho}$. Dimensionnellement, en notant $L$, $M$, $T$ les dimensions de
 
-longueur, masse et temps : $\bigl[ \bigr]$
-$\frac{T_{ension}}{\rho d^{2}} = \frac{M LT^{-2}}{(M L^{-3})L^{2}} = L^{2}T^{-2},$
+longueur, masse et temps :
+$\frac{T_{ension}}{\rho d^{2}} = \frac{M LT^{-2}}{(M L^{-3})L^{2}} = L T ,$
+$\bigl[ \bigr] 2 -_{2}$
 
 $[c] = LT^{-1} : c$ est une vitesse, en $m \cdot s^{-1}.$
 
@@ -866,7 +873,8 @@ $\forall t, \xi\bigl(-\frac{L}{2},t\bigr) = 0$ et $\xi\bigl(\frac{L}{2},t\bigr) 
 
 Pour la solution $s$, comme $Acos(\omega t + \varphi)$ ne peut être nul pour tout $t$ (sinon $s \equiv 0$), il vient
 
-$sin\bigl(\frac{kL}{2} + \psi\bigr) = 0$ et $sin\bigl(-\frac{kL}{2} + \psi\bigr) = 0,$
+$\bigl( \bigr) \bigl( \bigr)$
+$sin \frac{kL}{2} + \psi = 0$ et $sin -\frac{kL}{2} + \psi = 0,$
 
 soit $\frac{kL}{2} + \psi = n_{1}\pi$ et $-\frac{kL}{2} + \psi = n_{2}\pi$ avec $n_{1},n_{2} \in \mathbb{Z}$. En soustrayant :
 
@@ -880,7 +888,8 @@ $k_{p} = \frac{p\pi}{L}, \omega_{p} = k_{p} c = \frac{p\pi c}{L}, p \in \mathbb{
 Forme générale. L'équation d'onde étant linéaire, toute combinaison linéaire de solutions est
 solution : le régime libre le plus général est la superposition des modes propres,
 
-$\xi(x,t) = \sum_{p=1}^{+\infty}A_{p} cos(\omega_{p}t + \varphi_{p}) sin\bigl(\frac{p\pi}{L} \bigl(x + \frac{L}{2}\bigr)\bigr),$
+$\xi(x,t) = \sum_{p=1}^{+\infty}A_{p} cos(\omega_{p}t + \varphi_{p}) sin \frac{p\pi}{L} x + \frac{L}{2} ,$
+$\bigl( \bigl( \bigr)\bigr)$
 
 les amplitudes $A_{p}$ et phases $\varphi_{p}$ étant fixées par les conditions initiales (c'est-à-dire par la façon dont
 la bobine a excité le fil). $\square$
@@ -959,14 +968,17 @@ est donnée pour $\alpha = -1/2$.
 **Rédaction.** Hypothèse. On suppose la déformation à volume constant (aucun coefficient de
 Poisson n'étant fourni) :
 
-$\frac{\pi d^{2}}{4}L = \frac{\pi d_{0}}{4}^{2}L_{0} =\Rightarrow \bigl(\frac{d}{d_{0}}\bigr)^{2} = \frac{L_{0}}{L} = \frac{1}{1 + \epsilon_{0}} =\Rightarrow \frac{d}{d_{0}} = (1 + \epsilon_{0})^{-1/2}.$
+$2 \bigl( \bigr)^{2} -_{1/2}$
+$\frac{\pi d^{2}}{4}L = \frac{\pi d_{0}}{4}L_{0} =\Rightarrow \frac{d}{d_{0}} = \frac{L_{0}}{L} = \frac{1}{1 + \epsilon_{0}} =\Rightarrow \frac{d}{d_{0}} = (1 + \epsilon_{0}) .$
 
-Au premier ordre, $\frac{d}{d_{0}} = 1 - \frac{\epsilon_{0}}{2}$, donc $d_{0} = d\Bigl(1 + \frac{\epsilon_{0}}{2}\Bigr)$ à cet ordre et
+Au premier ordre, $\frac{d}{d_{0}} = 1 - \frac{\epsilon_{0}}{2}$, donc $d_{0} = d 1 + \frac{\epsilon_{0}}{2}$ à cet ordre et
+$\Bigl( \Bigr)$
 
 $\Delta d = d - d_{0} = -\frac{\epsilon_{0}}{2} d + O(\epsilon_{0}^{2}), \Delta d \simeq -\frac{\epsilon_{0}d}{2} = -6,7 \times 10^{-7} m = -0,67 \mu m.$
 
-Commentaire physique. Le signe est négatif : en s'allongeant, le fil s'amincit, ce qui est le compclo'oenrsgttuemceeuernqtuouiajtdutuestniddfiiuea.ml'Lèhtayrpevoadtruhiaèfitsielodnaenvrneaolnanttciléveeeu,prs $\vert$ l $\Delta$ uvs $d$ a $\vert$ ll$/$ eou $d$ inrs $=$ pean $\epsilon r^{0}$ l$/$ l'' $2$ aébn $=$ soenn $9$ ccé $\times$ e(d« $1$ e $0o^{-}$ cn $o^{4}$ n,nteérsgatliingitneefét»roi)uetueetr,eveaanruipamtairoitlnilcièudmleieelra,:
-
+Commentaire physique. Le signe est négatif : en s'allongeant, le fil s'amincit, ce qui est le comportement attendu. La variation relative, $\vert\Delta d\vert/d = \epsilon_{0}/2 = 9 \times 10^{-4}$, est inférieure au millième :
+c'est ce qui justifie l'hypothèse annoncée plus loin par l'énoncé (« on néglige toute variation de la
+longueur ou du diamètre du fil devant leurs valeurs en l'absence de contrainte ») et, en particulier,
 le fait de garder $d$ constant dans la loi de Hooke et dans l'expression de $c$. $\square$
 
 **Remarque.** Un acier réel a un coefficient de Poisson $\nu \simeq 0,3$ et non $0,5$ : la contraction transverse
@@ -981,7 +993,9 @@ approximations de toute la fin de la partie.
 
 **Q34**
 
-$L$ maert **S** q $d$ **t** u **r** ac **a** no **t** tn **é**.s **g** ta **ie** n**.** tsRceopmremnderle'élnaocnhcaéînl'eau $\epsilon$ to $\rightarrow$ ris $T$ e. $\rightarrow$ Le $c$ d $\rightarrow$ iam $fè^{1}$ tarveedcislpaadréafîotremnactoiounrstdotearloeu $\epsilon t^{0}$ e $+$: c $\Delta$'e $\epsilon$ s,telne rgéasrudlatantt
+**Stratégie.** Reprendre la chaîne $\epsilon \rightarrow T \rightarrow c \rightarrow f_{1}$ avec la déformation totale $\epsilon_{0} +\Delta\epsilon$, en gardant
+$L$ et $d$ constants comme l'énoncé l'autorise. Le diamètre disparaît en cours de route : c'est le résultat
+marquant.
 
 **Rédaction.** Sous contrainte supplémentaire, l'allongement relatif du fil vaut $\epsilon = \epsilon_{0} + \Delta\epsilon$ et la
 loi de Hooke donne
@@ -1060,7 +1074,8 @@ pousser ». La mesure cesse dès que la tension s'annule.
 
 $\epsilon_{0} + \Delta\epsilon > 0 \Leftarrow\Rightarrow \Delta\epsilon > -\epsilon_{0} = -1,8 \times 10^{-3}.$
 
-eAxup-ldoeitlàa,bllee.fil se détend complètement (mou), $f_{1}^{\prime} \rightarrow 0$ et le capteur ne délivre plus aucune fréquence
+Au-delà, le fil se détend complètement (mou), $f_{1}^{\prime} \rightarrow 0$ et le capteur ne délivre plus aucune fréquence
+exploitable.
 
 Compression maximale mesurable : $\vert\Delta\epsilon\vert_{max} = \epsilon_{0} = 1,8 \times 10^{-3} = 0,18 \%.$
 
@@ -1124,8 +1139,8 @@ est incompressible : sa variation d'énergie interne s'écrit
 
 $dU = dmc\bigl[T(x,t + dt) - T(x,t)\bigr] = \rho Scdx \frac{\partial T}{\partial t} dt.$
 
-Le premier principe, en l'absence de travail, s'écrit $dU = \delta Q$, où $\delta Q$ est l'énergie reçue par conduction : $\bigl[ \bigr]$
-$\delta Q = \Phi(x,t) - \Phi(x + dx,t) dt = -\frac{\partial\Phi}{\partial x} dxdt.$
+Le premier principe, en l'absence de travail, s'écrit $dU = \delta Q$, où $\delta Q$ est l'énergie reçue par conduction :
+$\delta Q = \bigl[\Phi(x,t) - \Phi(x + dx,t)\bigr]dt = -\frac{\partial\Phi}{\partial x} dxdt.$
 
 La loi de Fourier donne le flux conductif à travers la section $S$ : $\Phi(x,t) = -\lambda S \frac{\partial T}{\partial x}$, d'où $-\frac{\partial\Phi}{\partial x} =$
 
@@ -1456,8 +1471,9 @@ $t$ (h)
 mur composite avec $T_{0} = T_{int} = 20 \circ$ C.
 
 **Commentaire du correcteur.** Le tracé demande d'abord de repérer les deux régimes et le
-mlreasoccdroéèrsledistdeaonnncn $te^{f}$ es.udUnengceoranlditmaiecinttteeitdnufipnamir soluadrècluoennmveeéécprtiiatoienssdes'uuêrrtrnleaulsfliaegc.nePaelhéxyetséi:qriu $\Phi$ ee $u^{t}m^{h}r^{,}e^{e}$ e,nq $\rightarrow$ tu, ela $+$ l'p $\infty$ éuniosqnsuacaénncndeee $t$ mst $\rightarrow$ obdoé $0$ rlni,séeceaprpaalser.
-
+raccord en $t_{f}$. Une limite du modèle mérite d'être signalée : $\Phi_{th,e} \rightarrow +\infty$ quand $t \rightarrow 0$, car le
+modèle donne un gradient infini sur une épaisseur nulle. Physiquement, la puissance est bornée par
+les résistances de contact et par la convection sur la face extérieure, que l'énoncé ne modélise pas.
 Signaler cette divergence est apprécié; l'ignorer n'est pas sanctionné, mais tracer une courbe partant
 de zéro le serait.
 
@@ -1556,12 +1572,15 @@ stationnaire est un bonus élégant et se vérifie d'un trait : $30 - 50 \times 
 
 **Stratégie.** La puissance sortante est $-\lambda S \partial_{x}T$ évaluée en $x = h$, c'est-à-dire au dernier point
 de la grille spatiale, d'indice `Nx-1`. On approche la dérivée par une différence finie décentrée avec le
-point précédent, pour tous les instants à la fois grâce au découpage $\bigl($ en t $\bigr)$ ranches de `numpy`.
+point précédent, pour tous les instants à la fois grâce au découpage en tranches de `numpy`.
+$\bigl( \bigr)$
 **Rédaction.** En $x = h$, la loi de Fourier donne $\Phi_{th,s}(t) = -\lambda S \frac{\partial T}{\partial x}$ , approchée par
 
 $x=h$
-$\bigl(\frac{\partial T}{\partial x}\bigr)_{x=h} \simeq \frac{T(h,t) - T(h - dx,t)}{dx} = \frac{T[Nx-1,k] - T[Nx-2,k]}{dx}.$
+$\bigl( \bigr)$
+$\frac{\partial T}{\partial x} \simeq \frac{T(h,t) - T(h - dx,t)}{dx} = \frac{T[Nx-1,k] - T[Nx-2,k]}{dx}.$
 
+$x=h$
 La ligne 15 s'écrit donc :
 ```
 Pth = -Lambda*S*(T[Nx-1,:] - T[Nx-2,:])/dx

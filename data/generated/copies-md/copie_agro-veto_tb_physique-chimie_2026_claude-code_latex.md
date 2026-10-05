@@ -89,7 +89,8 @@ point critique
 solide
 $\frac{A}{B} 1$ bar
 
-surface d'Europe ( $9$ p $0$ oKin)t triple
+point triple
+surface d'Europe ( $90$ K)
 ## III
 gaz
 
@@ -114,9 +115,9 @@ plus basse pour laquelle le domaine liquide est encore atteint, c'est-à-dire l'
 du domaine II.
 **Rédaction.** Stabilité de la glace. La température de surface d'Europe est d'environ $-180^{\circ}C$, soit
 $T_{1} \simeq 90$ K, et Europe ne possède qu'une exosphère extrêmement ténue : la pression y est de l'ordre
-d(dlie'ae $1$ gx $0$ rta $r^{-}$ a $m^{6}$ pmPolaea,.tOdioornn,cdàep $9$ rl $0$ aaKtciqo,uulaerbmceoeudnrtobnnenudellee $p$.suLbe $($ l $9$ ipm $0$ oai $K$ nt$)$ ito $\ll$ rnepesr $1$ tésPreeanj)etat:étteiofàu $(9$ tde $0$ esp $K$ rp$,$ erse $p$ ssis $\rightarrow$ oinon $0$ ssu$)$ pisneéirmsieitauugreientparblèalsceeàmlgeenasutycbshateèsmsdeues
-
-$sub$
+de $10^{-6}$ Pa, donc pratiquement nulle. Le point représentatif $(90 K, p \rightarrow 0)$ se situe très à gauche du
+diagramme. Or, à $90$ K, la courbe de sublimation est rejetée à des pressions inimaginablement basses
+(l'extrapolation de la courbe donne $p_{sub}(90 K) \ll 1$ Pa) : toute pression supérieure place le système
 dans le domaine I. La glace est donc la phase thermodynamiquement stable à la surface d'Europe.
 En pratique, la seule évolution possible serait une sublimation lente si la pression de vapeur d'eau
 devenait inférieure à la pression de sublimation, ce qui est exclu à une température aussi basse.
@@ -153,8 +154,10 @@ citer convection et rayonnement.
 derniers expliquant que les métaux soient bons conducteurs thermiques et électriques;
 — elle est un phénomène diffusif, donc lent, et irréversible : le transfert se fait spontanément du
 chaud vers le froid, dans le sens opposé au gradient de température, ce que traduit le signe $-$ de
-— eglalrlaelnoeidsedteedtF'aoquuutreaienlret $\vec{\jmath_{t}}$ gpr $l^{h}$ au $=$ dsiee$-$ ffint $\lambda$ cda$-g$ c$-$ e $r$ e $a\rightarrow$ t $d$ eqm $T$ uep; élaractounreduecsttivéilteévét.hermique $\lambda$ du milieu (en $W \cdot m^{-1} \cdot K^{-1}$) est
-
+$--\rightarrow$
+la loi de Fourier $\vec{\jmath_{t}}_{h} = -\lambda gradT$ ;
+— elle est d'autant plus efficace que la conductivité thermique $\lambda$ du milieu (en $W \cdot m^{-1} \cdot K^{-1}$) est
+grande et que le gradient de température est élevé.
 Les deux autres modes de transfert thermique sont :
 
 la convection : transport d'énergie par mouvement macroscopique d'un fluide
@@ -164,8 +167,9 @@ $\square$
 
 **Commentaire du correcteur.** Question « facile » où l'on perd pourtant des points en étant
 trop bref. Le correcteur attend au minimum : nécessité d'un milieu matériel, absence de déplacement
-dmseeoullmécmautoliaèdireree,q(uscei'netssrtacvdheearusledalce $\rightarrow$ ovnidfdrueocidt—i.onDc'eedusatxnpscrouénncfiusflésumioidennestifmrpéamqruorebaniylteoe)nsne:etmaopeupnbetllieeqrru'«qEuuceoronlepveercaptyieoornndn»el'méln'eaengrtgitieaesttqioulnei
-
+de matière, sens chaud $\rightarrow$ froid. Deux confusions fréquentes : appeler « convection » l'agitation
+moléculaire (c'est de la conduction dans un fluide immobile) et oublier que le rayonnement est le
+seul mode qui traverse le vide — c'est précisément par rayonnement qu'Europe perd l'énergie qui
 traverse sa croûte, ce qui donne tout son sens au flux surfacique $\varphi_{th}$ mesuré à la surface.
 
 **Question A1.4**
@@ -175,7 +179,8 @@ $r$ ; le flux $\Phi_{th}(r)$ est compté positivement selon $+\vec{u}_{r}$, donc
 **Rédaction.** Par définition, le flux thermique $\Phi_{th}(r)$ est la puissance thermique traversant la
 sphère de rayon $r$, comptée positivement dans le sens des $r$ croissants. Cette puissance traverse la
 face amont vers le système : pendant $dt$, le transfert thermique reçu algébriquement par le système
-depuis l'amont vaut donc $\bigl( \bigr)$
+depuis l'amont vaut donc
+$\bigl( \bigr)$
 $\delta_{e}Q = \Phi_{th}(r)dt = -\lambda S \frac{dT}{dr} dt$
 
 $r$
@@ -346,7 +351,7 @@ croûte de glace $e \simeq 150$ km, profondeur de l'océan $H \simeq 800$ km, $1
 **Stratégie.** Partir de $g = GM/R^{2}$ et remplacer chaque grandeur par ses unités, en convertissant
 d'abord le newton en unités de base par la deuxième loi de Newton ( $1 N = 1 kg \cdot m \cdot s^{-2}$).
 **Rédaction.** La constante de gravitation est donnée en $N \cdot m^{2} \cdot kg^{-2}$. Or, d'après la deuxième loi
-de Newton $F\vec = m\vec{a}$,
+de Newton $\vec{F} = m\vec{a}$,
 
 $1 N = 1 kg \cdot m \cdot s^{-2},$ donc $[G] = kg \cdot m \cdot s^{-2} \cdot m^{2} \cdot kg^{-2} = m^{3} \cdot kg^{-1} \cdot s^{-2}.$
 
@@ -386,8 +391,9 @@ ce qui établit bien que la pesanteur sur Ganymède est environ $7$ fois plus fa
 objet de $70$ kg y « pèserait » $100$ N au lieu de $690$ N. $\square$
 
 **Commentaire du correcteur.** L'énoncé exige « en explicitant le calcul de $g$ avec les conversions
-énqcuérceiesrstesioacneirereasnpt»pièo:rretl.a, Dpcaeosunxvseieèurmsleieomneexnkitmgelen $\rightarrow$ scedemiumxpevslitacliedtueorns:c.oEnnnotfidéneem,, rale'nomduaebrlqdieueremrdoqonunnetreGer $g$ anu $=$ ynm $1$ rè$,$ ad $4$ pe $\times$ peos $1$ rtt $0$, $p^{6}$ illuetsfagcurotoûsdteqounlaec
-
+nécessaires » : la conversion km $\rightarrow$ m est donc notée, l'oublier donne $g = 1,4 \times 10^{6}$ et coûte la
+question entière. Deuxième exigence implicite : on demande de montrer un rapport, il faut donc
+écrire ce rapport, pas seulement les deux valeurs. Enfin, remarquer que Ganymède est plus gros que
 Mercure mais nettement moins dense (glace et eau au lieu de fer) explique physiquement ce $g$ faible :
 c'est le genre de phrase courte qui valorise une copie.
 
@@ -406,7 +412,7 @@ secti **a** o **t** n **m** $S$ **osphère de Ganymède :** $p = 0$
 glace, $\rho e$
 
 $z = 0O$
-$P\vec = \rho Se\vec{g}$
+$\vec{P} = \rho Se\vec{g}$
 $p S$ **(poussée du liquide sur la croûte)** $\vec{g}$
 $0$
 océan liquide, $\rho$
@@ -416,10 +422,10 @@ $z = H$ **fond marin rocheux**
 $z$
 
 **Figure 4** – Schéma de la situation : colonne de section $S$, croûte de glace d'épaisseur $e$, océan de
-profondeur $H$, axe $(Oz)$ descendant d'origine $O$ à l'interface eau/glace, poids $P\vec$ de la croûte.
+profondeur $H$, axe $(Oz)$ descendant d'origine $O$ à l'interface eau/glace, poids $\vec{P}$ de la croûte.
 
 Schéma légendé ci-dessus : $O$ en $z = 0$ à l'interface eau/glace,
-$(Oz)$ descendant$, P\vec$ vertical vers le bas
+$(Oz)$ descendant$, \vec{P}$ vertical vers le bas
 
 $\square$
 
@@ -427,7 +433,7 @@ $\square$
 rapide. Les oublis sanctionnés : l'axe $(Oz)$ non orienté ou orienté vers le haut alors que l'énoncé
 impose le contraire (c'est justement ce qui fixera le signe en A2.5); l'origine placée au sommet de
 la glace au lieu de l'interface eau/glace; le poids représenté comme un scalaire (une flèche et une
-notation vectorielle $P\vec$ sont attendues); la section $S$ non figurée. Astuce : reporter sur le schéma la
+notation vectorielle $\vec{P}$ sont attendues); la section $S$ non figurée. Astuce : reporter sur le schéma la
 pression nulle en surface, car elle servira immédiatement en A2.4.
 
 **Question A2.4**
@@ -443,7 +449,7 @@ $P = mg = \rho S eg.$
 
 Pression à l'interface. La tranche de glace est en équilibre dans le référentiel ganymédien supposé
 galiléen. Elle est soumise à :
-— son poids $P\vec$, vertical descendant, de valeur $\rho Seg$ ;
+— son poids $\vec{P}$, vertical descendant, de valeur $\rho Seg$ ;
 — la force pressante de l'atmosphère sur sa face supérieure, de valeur $p_{atm}S = 0$ puisque la pression
 atmosphérique est prise nulle;
 — la force pressante du liquide sur sa face inférieure, verticale ascendante, de valeur $p_{0}S$ où $p_{0}$ est
@@ -467,9 +473,9 @@ la section choisie montre qu'elle a compris la structure du raisonnement.
 **Stratégie.** Comparer l'orientation de l'axe et le sens de variation physique de la pression : la
 pression augmente quand on s'enfonce, or ici s'enfoncer, c'est augmenter $z$.
 **Rédaction.** La relation fondamentale de la statique des fluides s'écrit, sous forme vectorielle,
-$-g$ v$-$ e $ra$ r $\rightarrow$ s $d$ le $p$ b $=$ as $\rho$. $\vec{g}$ Ici:,lle'agxread $(O$ ie $z$ n$)$ t edset pchreosissiiodnesecsetnddairnigt,éddoanncs $\vec{g}$ le $=$ se $+$ n $g$ s $\vec{u}$ duavcehcam $g$ p $>$ d $0$ e, epteslaanptreoujre,ccti'oesnt-sàu-rdi $\vec{u}$ re
-
-$z z$
+$--\rightarrow$
+$grad p = \rho\vec{g}$ : le gradient de pression est dirigé dans le sens du champ de pesanteur, c'est-à-dire
+vers le bas. Ici, l'axe $(Oz)$ est choisi descendant, donc $\vec{g} = +g \vec{u}_{z}$ avec $g > 0$, et la projection sur $\vec{u}_{z}$
 donne
 $\frac{dp}{dz} = \rho g > 0.$
 
@@ -505,7 +511,8 @@ ce qui est cohérent puisque glace et eau ont ici la même masse volumique. $\sq
 **Commentaire du correcteur.** Le piège est d'oublier la constante d'intégration, c'est-à-dire
 d'écrire $p = \rho gz$ en négligeant la croûte : cela revient à supprimer $150$ km de glace, soit $16 \%$ d'erreur
 sur le résultat final. Une bonne pratique consiste à vérifier les deux cas limites : $p(0) = \rho ge = p_{0}$
-(imqupeossteiounnperpécreésdseinonte)nueltle $p$. $\rightarrow 0$ quand $z \rightarrow -e$, c'est-à-dire au sommet de la glace, là où l'énoncé
+(question précédente) et $p \rightarrow 0$ quand $z \rightarrow -e$, c'est-à-dire au sommet de la glace, là où l'énoncé
+impose une pression nulle.
 
 **Question A2.7**
 
@@ -631,7 +638,8 @@ sonde 4). $\square$
 
 $\ell$ **deux plaques de platine, surface** $s$
 
-**solution** $S_{2}$ **constante de cellule** $Kcell = \ell/s$
+**constante de cellule** $Kcell = \ell/s$
+**solution** $S2$
 
 **Figure 5** – Principe de la cellule conductimétrique : deux plaques de platine parallèles plongées
 dans la solution titrée, entièrement immergées.
@@ -733,8 +741,8 @@ la rupture est anguleuse, et de toute façon on n'exploite jamais les points pro
 
 **Question A3.6**
 
-dan **S** s **t** $1$ **r** $0$ **a**$,$ **t** $0$ **é** m **gi** L **e.** dRee $S$ mon $\rightarrow$ tercolanccehnatîrnaetidoens ddielu $S$ tion $\rightarrow$ s :céoqnucievnatlreantcieondadnes $SS_{2} \rightarrow$ parquleanfaticttéeudre $2$ su $0$ l.faLt'eajporuétlevdéees
-$1 1 0$
+**Stratégie.** Remonter la chaîne des dilutions : équivalence dans $S_{2} \rightarrow$ quantité de sulfate prélevée
+dans $10,0$ mL de $S_{1} \rightarrow$ concentration de $S_{1} \rightarrow$ concentration de $S_{0}$ par le facteur $20$. L'ajout des
 $90$ mL d'eau ne change aucune quantité de matière.
 **Rédaction.** Relation à l'équivalence. À l'équivalence, les réactifs ont été introduits dans les
 proportions stœchiométriques ( $1 : 1$) :
@@ -798,8 +806,8 @@ aide à maintenir l'eau liquide malgré le froid, et leur présence augmente la 
 l'océan, propriété que la mission Juice exploitera par sondage magnétique pour confirmer l'existence
 même de cet océan. $\square$
 
-seirqrue **C** uer **o**:s **m** iclo **m** fûatu **e** e **n** tu **t** lsa **a** es **i** m **r**: **e** ads **d** isv **u** eisve **c** or **o** lpu **r** a **r** m **e** ri **c** q $1$ **t** u $0$ **e** $0$ e **u** $0$ d **r** ge**.** aLlauasldoieilffiuutcdiouenlt $1$,é $1$ d $0$ eo $0$ sntgnlée(eopndaatsrnsoasuglve'éecn $1$ oo $1$ nn$,$ cc $4$ eén $\%$ tpr,raéetcniiosonéumb $\rightarrow$ elinaptnotpuoqruucreencltaealsago.elDumteiauosnx-
-
+**Commentaire du correcteur.** La difficulté est le passage concentration $\rightarrow$ pourcentage massique : il faut la masse volumique de la solution, donnée dans l'énoncé précisément pour cela. Deux
+erreurs coûteuses : diviser par $1000$ g au lieu de $1100$ g (on trouve $11,4 \%$, en oubliant que la solution
 est plus dense que l'eau); et utiliser $M(SO_{4}^{2-}) = 96,0 g \cdot mol^{-1}$ au lieu de $M(MgSO_{4})$, ce qui donne
 $8,3 \%$ — l'énoncé demande bien le pourcentage en sulfate de magnésium. Sur le commentaire, il faut
 au minimum confronter à la valeur de $10 \%$ annoncée; la remarque sur les chiffres significatifs (trois,
@@ -903,7 +911,7 @@ MMH. Autour de chaque azote : trois atomes liés ( $C$, $N$, $H$ pour l'azote ce
 pour l'azote terminal) et un doublet non liant. Le type est $AX_{3}E_{1}$ : les quatre entités se repoussent
 selon un tétraèdre, mais la géométrie de la molécule ne retient que les atomes, d'où une géométrie
 **pyramidale à base triangulaire**. Le doublet non liant, plus encombrant qu'une liaison, referme
-les angles en dessous de la valeur tétraédrique : $\widehat{XNY} \simeq 107^{\circ}$ au lieu de $109,5^{\circ}$.
+les angles en dessous de la valeur tétraédrique : $X\widehat NY \simeq 107^{\circ}$ au lieu de $109,5^{\circ}$.
 
 NTO : $AX_{3}E_{0} \Rightarrow$ triangulaire plane $(\simeq 120^{\circ}) ;$ MMH : $AX_{3}E_{1} \Rightarrow$ pyramidale $(\simeq 107^{\circ})$
 
@@ -1101,7 +1109,8 @@ l'énoncé, est un lien pertinent avec la question suivante.
 **Rédaction.** Par définition de l'enthalpie, $H = U + pV$ . Pour un gaz parfait, $pV = nRT$ et
 l'énoncé donne $U = \frac{nRT}{\gamma - 1}$. Donc
 
-$H = \frac{nRT}{\gamma - 1} + nRT = nRT \bigl(\frac{1}{\gamma - 1} + 1\bigr) = nRT \frac{1 + \gamma - 1}{\gamma - 1},$
+$\bigl( \bigr)$
+$H = \frac{nRT}{\gamma - 1} + nRT = nRT \frac{1}{\gamma - 1} + 1 = nRT \frac{1 + \gamma - 1}{\gamma - 1},$
 
 $H = \frac{\gamma}{\gamma - 1} nRT$
 
@@ -1122,7 +1131,10 @@ par la masse $m = nM$ pour obtenir la grandeur massique.
 **Rédaction.** Définition. La capacité thermique à pression constante d'un système est la dérivée
 partielle de son enthalpie par rapport à la température, à pression constante :
 
-$C_{P} = \bigl(\frac{\partial H}{\partial T}\bigr)_{p} (J \cdot K^{-1}),$
+$\bigl( \bigr) -_{1}$
+$C_{P} = \frac{\partial H}{\partial T} (J \cdot K ),$
+
+$p$
 
 c'est-à-dire l'énergie qu'il faut fournir sous forme de transfert thermique, à pression constante, pour
 élever la température du système de un kelvin.
@@ -1185,9 +1197,9 @@ $T_{s} \ll T_{e}$ et $c_{e} \ll c_{s}$.
 **Rédaction.** Avec $w_{u} = q = 0$, le premier principe en système ouvert s'écrit
 
 $2 2$
-$\Delta h + \Delta e_{m} = 0,$ soit $c_{P} (T_{s} - T_{e})+ \frac{c_{s} - c_{e}}{2} = 0,$
+$\Delta h + \Delta e_{m} = 0,$ soit $c\{_{P} (T\}_{s}\{- T_{e}\})+ \frac{c_{s} - c_{e}}{2} = 0,$
 
-$\{ \Delta\}\{_{h} \} \{ \Delta\}_{e}\{_{c} \}$
+$\Delta h \{ \Delta\}_{e}\{_{c} \}$
 
 l'énergie mécanique massique se réduisant ici à l'énergie cinétique massique (la variation d'altitude
 est négligeable, et de toute façon absente de l'énoncé). On a utilisé $\Delta h = c_{P}\Delta T$, licite pour un gaz
@@ -1315,7 +1327,8 @@ $H_{2}N-N\cdot\cdot H_{2} C Cl l^{ent}\bigl[^{e}H_{2}N-NH_{2}-CH_{3}\bigr]^{+} +
 
 $H$
 
-$\bigl[H_{2}N-NH_{2}-CH_{3}\bigr]^{+} + HO^{-} r^{apide} CH_{3}-NH-NH_{2} + H_{2}O$
+$+$ rapide
+$\bigl[H_{2}N-NH_{2}-CH_{3}\bigr] + HO^{-} CH_{3}-NH-NH_{2} + H_{2}O$
 
 **Figure 10** – Mécanisme $S_{N}2$ : étape concertée d'attaque dorsale du nucléophile avec départ simultané du nucléofuge, puis déprotonation rapide par $HO^{-}$.
 
@@ -1410,7 +1423,8 @@ nommer les espèces $ClO^{-}$ et $NH_{3}$, pas seulement les éléments.
 de l'attaque) et un nucléofuge (groupe partant emportant le doublet). Il suffit d'examiner la polarisation de la liaison $N-Cl$ à partir des électronégativités.
 
 **Rédaction.** Dans $NH_{2}Cl$, on compare les électronégativités des atomes liés :
-—— lliiaaiissoonns $NN--CHl$ :: $\chi\chi\left(CNl\right)==33,,02>>\chi\chi\left(HN\right)==23,,20$,, ld'aoznoctelaelsitaidsoonnce $\delta$ st$-$ pdoelacreiséceôt $Né^{\delta};^{+}-Cl^{\delta-}$.
+— liaisons $N-H$ : $\chi\left(N\right)= 3,0 > \chi\left(H\right)= 2,2$, l'azote est donc $\delta-$ de ce côté;
+— liaison $N-Cl$ : $\chi Cl = 3,2 > \chi N = 3,0$, donc la liaison est polarisée $N^{\delta+}-Cl^{\delta-}$.
 
 L'azote de la chloramine est donc, contrairement à l'ordinaire, appauvri en électrons du côté du
 chlore : il constitue un **site électrophile** attaquable par un nucléophile (ici le doublet non liant de
@@ -1471,7 +1485,8 @@ $v^{\prime\prime} = \frac{kK K_{e} c}{[H_{3}O^{+}]} [NH_{2}Cl][CH_{3}NH_{2}].$
 Somme des deux voies. Les deux mécanismes sont en concurrence, c'est-à-dire qu'ils consomment
 les mêmes réactifs en parallèle : les vitesses de formation s'ajoutent,
 
-$v = v^{\prime} + v^{\prime\prime} = \bigl(k_{S_{N}2} + \frac{kK K_{e} c}{[H_{3}O^{+}]}^{\circ}\bigr)[NH_{2}Cl][CH_{3}NH_{2}].$
+$\prime \prime_{\prime} \bigl( \circ\bigr)$
+$v = v + v = k_{S_{N}2} + \frac{kK K_{e} c}{[H_{3}O^{+}]} [NH_{2}Cl][CH_{3}NH_{2}].$
 
 On retrouve exactement la forme expérimentale $v = k_{0} [NH_{2}Cl][CH_{3}NH_{2}]$ avec $k_{0} = a + b/[H_{3}O^{+}]$,
 ce qui valide l'hypothèse des deux mécanismes compétitifs, à condition d'identifier
@@ -1489,8 +1504,8 @@ quatre points précis. (i) L'approximation du pré-équilibre rapide : il faut d
 permet d'exprimer $[NHCl^{-}]$, intermédiaire réactionnel, en fonction des réactifs. (ii) L'étape cinétiquement déterminante : la vitesse de la voie est celle de l'étape lente. (iii) L'addition des vitesses
 des voies parallèles — écrire un produit, ou choisir « la plus rapide », est faux. (iv) Le passage
 
-ma $[H$ dei $O$ nm $t^{-}$ ea$]$ nle $\rightarrow$ s.ioLn $K$ e $n^{e}$ féa$/$ ec $[$ s $H$ t, $e^{3}$ iul $O$ r $f^{+}$ a $cu^{\circ}]$,tessleetulrleeétdfaaébtçlaoirinlpqdoueuirfdaiqisruteiena $a$ gpupeetalr $b$ easîatmireeneit $[$ l $H$ lle $e^{3}$ us $O$ re $b^{+}$ so$]$ ncconopemisemsun:ei $K$ tléese.dteU $K$ m $n_{e}$ acnéadtnaednlitaddafteosrpmcroeenssseétxappnéetrueits-
-
+$[HO^{-}] \rightarrow K_{e}/[H_{3}O^{+}]$, seule façon de faire apparaître $[H_{3}O^{+}]$ comme le demande la forme expérimentale. Le facteur $c^{\circ}$ est le détail qui distingue les meilleures copies : $K$ et $K_{e}$ étant des constantes
+adimensionnées, il faut le rétablir pour que $a$ et $b$ aient les bonnes unités. Un candidat pressé peut
 mener le raisonnement sans $c^{\circ}$ et le signaler : c'est mieux que de rester bloqué.
 
 **Question B3.7**

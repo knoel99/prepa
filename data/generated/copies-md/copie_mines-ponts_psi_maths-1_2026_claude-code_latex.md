@@ -46,8 +46,8 @@ découpage par parité), 22 (le minimum sur la trigonalisation), 24 (penser à t
 les indices). Les questions 1 à 8, 16, 20 et 25 sont, elles, à la portée de toute copie qui gère son temps.
 
 **Notations.** $E$ désigne un $\mathbb{C}$-espace vectoriel de dimension finie, $\mathcal{C}(E) = \{u \in \mathcal{L}(E) : u^{2} = 0\}$,
-$\Sigma_{p}\mathcal{C}(E) = \{u_{1} + \cdot\cdot\cdot + u_{p} \vert (u_{1},...,u_{p}) \in \mathcal{C}(E)^{p}\}$ et $\Sigma_{\infty}\mathcal{C}(E) = \bigcup_{p\geqslant1} \Sigma_{p}\mathcal{C}(E)$. On note $\chi_{A n-}(_{1}X) =$
-$det(XI_{n} - A)$ le polynôme caractéristique, unitaire de degré $n$, dont le coefficient sur $X$ vaut
+$\Sigma_{p}\mathcal{C}(E) = \{u_{1} + \cdot\cdot\cdot + u_{p} \vert (u_{1},...,u_{p}) \in \mathcal{C}(E)^{p}\}$ et $\Sigma_{\infty}\mathcal{C}(E) = \bigcup_{p\geqslant1} \Sigma_{p}\mathcal{C}(E)$. On note $\chi_{A}(X) =$
+$det(XI_{n} - A)$ le polynôme caractéristique, unitaire de degré $n$, dont le coefficient sur $X^{n-1}$ vaut
 $-tr(A)$ : c'est la convention imposée par l'énoncé de la question 15. On note $rg$ le rang et $tr$ la trace.
 ## Partie A — Réduction des endomorphismes de carré nul
 
@@ -156,9 +156,10 @@ $u(e_{i}) = f_{i} (1 \leqslant i \leqslant r), u(f_{i}) = 0 ($ car $f_{i} \in ke
 En découpant lignes et colonnes selon le paquet $(e_{i})$, le paquet $(f_{i})$ puis le paquet $(g_{j})$, de tailles
 respectives $r$, $r$ et $n-2r$, la seule contribution non nulle est celle des colonnes $e_{i}$, dont la coordonnée
 vaut $1$ sur $f_{i}$ : le bloc situé en position $(2,1)$ vaut $I_{r}$ et tous les autres blocs sont nuls. Autrement
-dit $Mat_{\mathcal{B}}(u) = \left(\left((0I0_{r}^{r}) (000_{r}^{r}) 0\left(00\right) \right)\right).$
-
-$n-2r$
+dit
+$\left( 0_{r} 0_{r} \left(0\right) \right)$
+$Mat_{\mathcal{B}}(u) = \left( I_{r} 0_{r} 0 \right).$
+$(0) (0) 0_{n-2r}$
 $\square$
 
 $E$
@@ -206,14 +207,14 @@ manifestement de rang $m$.
 **Rédaction.** Existence. Posons $m = r$. On a $m = rg(u) \geqslant 1$ car $u /= 0$, donc $m > 0$, et la question 4
 fournit une base de $E$ dans laquelle la matrice de $u$ est
 
-$M_{m} = \left(\left((0I0_{m}^{m}) (000_{m}^{m}) 0 \left(00\right) \right)\right).$
-
-$n-2m$
+$\left(0_{m} 0_{m} \left(0\right) \right)$
+$M_{m} = \left(I_{m} 0_{m} 0 \right).$
+$(0) (0) 0_{n-2m}$
 
 Unicité. Soit $m > 0$ un entier tel que $u$ soit représenté par $M_{m}$ dans une certaine base $\mathcal{B}^{\prime}$. Les
-pncouolniosnn $n$ nuel$-$ ss od $m$ ceccu $M$ op $l^{m}$ eonntsnoe $m$ nst,lniugdnlaleensss.dlL'iosetrsidnr $m$ cet,epsler)se,md $m$ oiènrcceosl $r$ o $g$ cn $($ o $M$ nloesnn$)$ dee $=$ s lf $m$ aor.mmOaetrnrtliecuerna $\bigl($ e $n^{0 Im}g^{m}$ fa $\bigr)$ ems(ticloilnemvlapibrléiratenéet(slpeupararsrchcdoaeensffigzecémireoensnt)st,
-
-$m$
+colonnes de $M_{m}$ sont, dans l'ordre, les $m$ colonnes de la matrice $\bigl(_{Im}^{0m}\bigr)$ (complétées par des zéros),
+puis $n - m$ colonnes nulles. Les $m$ premières colonnes forment une famille libre (leurs coefficients
+non nuls occupent $m$ lignes distinctes), donc $rg(M_{m}) = m$. Or le rang est invariant par changement
 de base : $rg(M_{m}) = rg(u) = r$. Donc $m = r$, ce qui prouve l'unicité.
 
 Il existe un unique entier $m > 0$ convenable, à savoir $m = rg(u).$
@@ -258,8 +259,10 @@ $(F_{i,j})^{2} = 0_{n}$ pour tous $i /= j.$
 
 $\square$
 
-**R** diff **em** ére **a** n **r** t **qu** de **e.** $i$ Ientte $j$ r,pertétlaatisiosen s:tdabanles lleapblaasne $V$ ca $ec$ n $t$ o $($ n $\epsilon$ iq$,$ u $\epsilon$ e$)$,, $Fo_{i}ù_{,j}$ saannmualetrticoeusesltes $N$ ve $=$ cte $\bigl($ u $r_{1}$ s $d_{1}$ e $\bigr)$ b.aLsee dca'irnrdéicsee
-dcaelcCualeyldeyir–eHctaemmieltnotn:( $N$ h $o^{2}$ rs $=$ p $\bigl($ r $o_{-}g_{1}^{1-}r_{+}a_{1}^{1}m_{-}m_{1+}^{1-}e_{1}^{1}$ e $\bigr)$ n $=$ PS $0$ I,).c $e^{i}$ q $u^{j}$ i redonne $F_{i,j}^{2} = 0$ sans pas $s^{-}e^{1}r^{-}p^{1}$ ar le théorème
+**Remarque.** Interprétation : dans la base canonique, $F_{i,j}$ annule tous les vecteurs de base d'indice
+différent de $i$ et $j$, et laisse stable le plan $Vect(\epsilon_{i},\epsilon_{j})$, où sa matrice est $N = \bigl(_{-1 -1}^{1 1}\bigr)$. Le carré se
+calcule directement : $N^{2} = \bigl(_{-1+1 -1+1}^{1-1 1-1}\bigr) = 0$, ce qui redonne $F_{i,j}^{2} = 0$ sans passer par le théorème
+de Cayley–Hamilton (hors programme en PSI).
 
 **Commentaire du correcteur.** Le calcul de $F_{i,j}^{2}$ est le premier vrai test de soin de l'épreuve :
 seize produits, des signes, et un unique droit à l'erreur nul puisque le résultat attendu est $0$. Deux
@@ -334,12 +337,12 @@ tels que $u = u_{1} + \cdot\cdot\cdot + u_{p}$. Pour chaque $k$, ou bien $u_{k} 
 question 1 (appliquée à $u_{k}$, qui vérifie $u_{k}^{2} = 0$) donne encore $tr(u_{k}) = 0$. Par linéarité de la trace,
 $tr(u) = \sum_{k=1}^{p} tr(u_{k}) = 0$, donc $u \in H(E)$.
 
-P $\mathcal{M}$ o $s_{n}$ oI $($ nn $\mathbb{C}$ cs$)$ lu, $A$ s $v$ io $=\mapsto$ n $\Phi HM(u(aE)t,_{\mathcal{B}})($ d $v\subset$ e$)$ t: $\Sigma$ ra $c^{\infty}$ c'ee $\mathcal{C}$ s $($ tn $E$ uu$)$ lnl.e,iSsoco'imetsot $u$ r-pà $\in$-hdis $H$ irme $($ e $EA$ d$)$.' $\in$ aFlg $H$ ièxbo.rnesDs,'uadnpoernèbcsa $\Phi$ lsae $(v$ q $\mathcal{B}^{2}$ u$)$ eds $=$ etio $\Phi E$ n $(v$ e7$)$ t$,^{2}$ nielotetxo $tr$ ins $($ st $\Phi$ e $\Phi(vN):)\geqslant\mathcal{L}=(E1t$, $r)($ d $v\rightarrow$ e$)$ s.
-
-$n$
+Inclusion $H(E) \subset \Sigma_{\infty}\mathcal{C}(E)$. Soit $u \in H(E)$. Fixons une base $\mathcal{B}$ de $E$ et notons $\Phi : \mathcal{L}(E) \rightarrow$
+$\mathcal{M}_{n}(\mathbb{C})$, $v \mapsto Mat_{\mathcal{B}}(v)$ : c'est un isomorphisme d'algèbres, donc $\Phi(v^{2}) = \Phi(v)^{2}$ et $tr(\Phi(v)) = tr(v)$.
+Posons $A = \Phi(u)$, de trace nulle, c'est-à-dire $A \in H_{n}$. D'après la question 7, il existe $N \geqslant 1$, des
 scalaires $\lambda_{1},...,\lambda_{N}$ et des matrices $M_{1},...,M_{N}$, chacune de la forme $E_{i,j}$ avec $i /= j$ ou $F_{i,n}$ avec
-$i$ ch $\leqslant$ aq $n$ u$-$ e $\lambda1_{k}$, $M$ t $e_{k}$ lleesstqudee $A$ ca $=$ rré $\sum_{k=1}^{N}$ nul. $\lambda E^{k}$ n $Mp^{k}$ o.saDn'tap $ur_{k}$ ès $=$ la $\Phi$ q$-$ u $1$ e $($ s $\lambda$ t $i_{k}$ o $Mn_{k}$ 6 $\right)$,, $M$ o $n^{2 k}$ o $=$ bt $0$ i,endton $u$ c $2_{k} (=\lambda^{k}\Phi M-^{k}1)\bigl(^{2}(\lambda=_{k}M\lambda_{k}^{2 k}M)2^{2 k}\bigr)==00$:,
-
+$i \leqslant n - 1$, telles que $A = \sum_{k=1}^{N} \lambda_{k}M_{k}$. D'après la question 6, $M_{k}^{2} = 0$, donc $(\lambda_{k}M_{k})^{2} = \lambda_{k}^{2}M_{k}^{2} = 0$ :
+chaque $\lambda_{k}M_{k}$ est de carré nul. En posant $u_{k} = \Phi^{-1}(\lambda_{k}M_{k}\right)$, on obtient $u_{k}^{2} = \Phi^{-1}\bigl((\lambda_{k}M_{k})^{2}\bigr) = 0$,
 donc $u_{k} \in \mathcal{C}(E)$, et $u = u_{1} + \cdot\cdot\cdot + u_{N} \in \Sigma_{N}\mathcal{C}(E) \subset \Sigma_{\infty}\mathcal{C}(E$ .
 
 Par double inclusion,
@@ -380,16 +383,15 @@ Fixons une base $\mathcal{B} = (\epsilon_{1},...,\epsilon_{n})$ de $E$ et soit $
 
 $u(\epsilon_{i}) = \epsilon_{i} (1 \leqslant i \leqslant n - 1), u(\epsilon_{n}) = -(n - 1)\epsilon_{n},$
 
-c'est-à-dire $Mat_{\mathcal{B}}(u) = d\bigl(iag(1,...,1\bigr),-(n - 1))$. Alors :
-— $tr(u) = (n - 1) \cdot 1 + - (n - 1) = 0$;
+c'est-à-dire $Mat_{\mathcal{B}}(u) = diag(1,...,1,-(n - 1))$. Alors :
+— $tr(u) = (n - 1) \cdot 1 + \bigl( - (n - 1)\bigr) = 0$;
 — $u - id_{E}$ a pour matrice $diag(0,...,0,-n)$, de rang $1$ car $-n /= 0$; par le théorème du rang,
 $dimker(u - id_{E}) = n - 1 = d$. En particulier $d \geqslant 1$, donc $1$ est bien valeur propre de $u$, et le
 sous-espace propre associé est de dimension $d = n - 1 > \frac{3n}{4}$.
 Un tel endomorphisme existe donc bien. $\square$
 
-**R** en **e** ti **m** er **a**, **r** e **q** t **u** u **e** n**.** eLn'dhoympootrhpèhsiesm $n$ e $\geqslant$ d $5$ e etsrtacinedniusplleenasvaebcle $k$: $e$ p $r($ o $u$ u$-$ r $nid\leqslant) =4$, $E$ l'insteerravital $i$ l $d$ e $\bigr]$, $\frac{3n}{4}$ d$,$ e $n$ t $\bigl[$ ranceec $n$ on$/=$ tie $0$ n.t aucun
-
-$E$
+**Remarque.** L'hypothèse $n \geqslant 5$ est indispensable : pour $n \leqslant 4$, l'intervalle $\bigr]\frac{3n}{4}, n\bigl[$ ne contient aucun
+entier, et un endomorphisme de trace nulle avec $ker(u - id) = E$ serait $id_{E}$, de trace $n /= 0$.
 
 **Commentaire du correcteur.** Question d'apparence anodine dont l'enjeu est la rigueur des
 vérifications. Trois exigences : la trace nulle, la dimension exacte du sous-espace propre (et non une
@@ -415,7 +417,8 @@ Pour tout $x \in E$,
 
 $(w - v)^{2}(x) = w\bigl((w - v)(x)\bigr) - v\bigl(w(x)\bigr) \in Im(w) + v\bigl(Im(w)\bigr),$
 
-sdoounsc-e $I$ s $m$ pa $\bigl($ c $($ e $w$ p$-$ ar $v$ u$)n^{2}$ e $\bigr)$ a $\subset$ pp $I$ l $m$ ica $(w$ tio$)$ n $+$ li $v$ n $\bigl($ éa $Im$ ire $(w$),$)$ e $\bigr)$ t. $d$ O $im$ r $(dFim+vG(I)m\leqslant(wd)i)m\leqslant F d+imdiImmG(w$.$)$ A $=$ ins $r$ i $g(w)$ (image d'un
+donc $Im\bigl((w - v)^{2}\bigr) \subset Im(w) + v\bigl(Im(w)\bigr)$. Or $dimv(Im(w)) \leqslant dimIm(w) = rg(w)$ (image d'un
+sous-espace par une application linéaire), et $dim(F + G) \leqslant dimF + dimG$. Ainsi
 
 $rg \bigl((w - v)^{2}\bigr) \leqslant 2rg(w) = 2(n - d).$
 
@@ -446,10 +449,10 @@ stable.
 
 $q = n - rg \bigl((w - v)^{2}\bigr),$
 
-et $q > \frac{n}{2} > 0$ d'après la question 10. $2\bigl( \bigr) \bigl( 2 \bigr)$
+et $q > \frac{n}{2} > 0$ d'après la question 10.
 
-$0$, d $N$ onces $($ t $w$ st$-$ ab $v$ le$)($ p $x$ a$)$ r $\in wN-$. $v$ C:osmi $x$ m $\in$ e $Nu -$, a $v$ lo $=$ rs $\left(ww--vv\right) +(wid-_{E}v$ e$)$ t $(x$ q$)$ ue $=N(w$ es$-$ t é $v$ v$)$ id $($ e $w$ m$-$ m $v$ e$)$ n $($ t $x$ s$)$ tab $=$ le $(w$ pa$-$ r $vi)d(_{E}0$,$)N=$
-
+$N$ est stable par $w-v$ : si $x \in N$, alors $\left(w-v\right)^{2}\bigl((w-v)(x)\bigr) = (w-v)\bigl((w-v)^{2}(x)\bigr) = (w-v)(0) =$
+$0$, donc $(w - v)(x) \in N$. Comme $u - v = w - v + id_{E}$ et que $N$ est évidemment stable par $id_{E}$, $N$
 est aussi stable par $u - v$.
 Notons $s$ l'endomorphisme de $N$ induit par $w - v$. Pour $x \in N$ on a $s^{2}(x) = (w - v)^{2}(x) = 0$,
 donc $s^{2} = 0$. L'argument de la question 1, appliqué à $s$ dans le $\mathbb{C}$-espace vectoriel $N$ (de dimension
@@ -460,8 +463,9 @@ $N$ induit par $u - v$ est $s + id_{N}$, dont le polynôme caractéristique vaut
 
 $\chi_{s+id_{N}}(X) = det\bigl(X id_{N} -s - id_{N} \bigr) = \chi_{s}(X - 1) = (X - 1)^{q}.$
 
-Enfin, $N$ étant stable par $u-\bigl(Sv$, co $\ast$ m $\bigr)$ plétons une base de $N$ en une base $\mathcal{B}$ de $E$ : la matrice de $u-v$
-y est triangulaire par blocs, avec $S$ matrice de $s+id_{N}$, d'où $\chi_{u-v} = \chi_{S} \cdot\chi_{T} = (X -1)^{q} \chi_{T}$.
+Enfin, $N$ étant stable par $u-v$, complétons une base de $N$ en une base $\mathcal{B}$ de $E$ : la matrice de $u-v$
+$\bigl(S \ast\bigr) q$
+y est triangulaire par blocs, avec $S$ matrice de $s+id_{N}$, d'où $\chi_{u-v} = \chi_{S} \cdot\chi_{T} = (X -1) \chi_{T}$.
 $0 T$
 Ainsi $(X - 1)^{q}$ divise $\chi_{u-v}$ :
 
@@ -579,7 +583,7 @@ dont la diagonale est faite de coefficients sous-diagonaux de $A$, tous non nuls
 **Rédaction.** Notons $M(x) = xI_{n} - A = (m_{i,j}(x))$, de sorte que $m_{i,j}(x) = x\delta_{i,j} - a_{i,j}$. Comme $A$
 est de Hessenberg, $m_{i,j}(x) = 0$ dès que $i > j + 1$, et $m_{i+1,i}(x) = -a_{i+1,i} /= 0$ est constant en $x$.
 $(k,n)$
-Fixons $k \in \{1,...,n\}$ et considérons $\widetilde{M(x)}$ , matrice carrée de taille $n - 1$ dont les lignes
+Fixons $k \in \{1,...,n\}$ et considérons $M\widetilde(x)$ , matrice carrée de taille $n - 1$ dont les lignes
 
 sont indexées par $\{1,...,n\} \backslash \{k\}$ et les colonnes par $\{1,...,n - 1\}$. Découpons les lignes en $L_{1} =$
 $\{1,...,k - 1\}$ (de cardinal $k - 1$) et $L_{2} = \{k + 1,...,n\}$ (de cardinal $n - k$), et les colonnes en
@@ -589,14 +593,16 @@ Bloc $(L_{2},C_{1})$ : pour $i \geqslant k + 1$ et $j \leqslant k - 1$, on a $i 
 bloc est nul.
 Bloc $(L_{1},C_{1})$ : c'est $(m_{i,j}(x))_{1\leqslant i,j\leqslant k-1} = xI_{k-1} - A_{k-1}$, où $A_{k-1} = (a_{i,j})_{1\leqslant i,j\leqslant k-1}$ est le bloc
 principal de tête de $A$.
-e $(k$ st $+\ell$ B $p$ l$)$ oc $(-x\left()Lk=^{2}-,mC1^{2}+) q$:$)$ n $=$ oto $p$ n$-($ s $x$- $q$ l$)$ e $+=L1(-x\geqslant)a2=$, d $(\ell o^{p}n^{,q}$ c $(x\ell_{p})._{,})_{q}^{1}(^{\leqslant}x^{p})^{,q}=^{\leqslant n}0^{-}:^{k}L$ a $($ v $x$ ec$)$ e $\ell s^{p}t^{,q}($ t $x$ ri$)$ an $=$ gu $m$ l $a^{k}i^{+}r^{p}e^{,k}$ s $u^{-}p^{1+}$ é $r^{q}$ i $($ e $x$ u$)$ r.eS. iS $p$ a $>$ dia $q$ g,oanloarles
-
-$L^{p}a^{,p}$ matric $e^{k}\widetilde{M(x)}^{+p,k+p-1 (k,n)} = \bigl(xI^{k+p k-1}-0^{,k+}A^{p-1 k-1} L(\ast x)\bigr)$ étant triangulaire par blocs, son déterminant
-
+Bloc $\left(L_{2},C_{2})$ : notons-le $L(x) = (\ell_{p,q}(x))_{1\leqslant p,q\leqslant n-k}$ avec $\ell_{p,q}(x) = m_{k+p,k-1+q}(x)$. Si $p > q$, alors
+$(k+p)- k-1+q) = p-q+1 \geqslant 2$, donc $\ell_{p,q}(x) = 0$ : $L(x)$ est triangulaire supérieure. Sa diagonale
+est $\ell_{p,p}(x) = m_{k+p,k+p-1}(x) = -a_{k+p,k+p-1}$.
+$\widetilde^{(k,n)} \bigl(xI_{k-1} - A_{k-1} \ast \bigr)$
+La matrice $M(x) =$ étant triangulaire par blocs, son déterminant
+$0 L(x)$
 est le produit des déterminants des blocs diagonaux, et celui de $L(x)$, triangulaire, est le produit de
 ses coefficients diagonaux :
 
-$det\Bigl((x\widetilde{I_{n} -}A)^{(k,n)}\Bigr) = det\bigl(xI_{k-1} - A_{k-1}\bigr) \times \prod_{p=1}^{n-k} \bigl( - a_{k+p,k+p-1}\bigr) = \chi_{A_{k-1}}(x)\prod_{i=k}^{n-1}\bigl( - a_{i+1,i}\bigr),$
+$det\Bigl((xI\widetilde_{n}- A)^{(k,n)}\Bigr) = det\bigl(xI_{k-1} - A_{k-1}\bigr) \times \prod_{p=1}^{n-k} \bigl( - a_{k+p,k+p-1}\bigr) = \chi_{A_{k-1}}(x)\prod_{i=k}^{n-1}\bigl( - a_{i+1,i}\bigr),$
 
 après le changement d'indice $i = k + p - 1$. Posons donc
 
@@ -646,8 +652,9 @@ pas une évidence typographique.
 
 **Question 15**
 
-c **S** $d$ o $e$ **t** r $t$ **r** r **a** $\bigl($ e $x$ **t** c **é** $I$ t $i_{n}$ **g** f$-$ **i** s **e** u $($**.** $A$ iv $+$ aLn $E$ a $t_{C}$ lma$)\bigr)$ amtpraêicmreme $E$ ucl $o^{C}$ tliolninnenéeam,riootdnéipfifaaeirtqraauppepplaoarratdîàterrceneiteètxreaeccotceloomlnoennnnetep.lueEissnmenidndéevéuverlesolopdppepalananttqllueeeddstééittoeenrrmm14iinn.aaLnnatt
-
+**Stratégie.** La matrice $E_{C}$ ne modifie que la dernière colonne. En développant le déterminant
+$det\bigl(xI_{n}-(A+E_{C})\bigr)$ par multilinéarité par rapport à cette colonne puis en développant le déterminant
+correctif suivant la même colonne, on fait apparaître exactement les mineurs de la question 14. La
 condition $\chi_{A+E_{C}} = P$ devient alors une équation linéaire dans $\mathbb{C}_{n-2}[X]$, dont les $P_{k}$ forment une
 base car leurs degrés sont échelonnés.
 
@@ -662,7 +669,8 @@ $\chi_{A+E_{C}}(x) = det\bigl(xI_{n} - A\bigr) - detD(x) = \chi_{A}(x) - detD(x)
 où $D(x)$ désigne la matrice dont les $n - 1$ premières colonnes sont celles de $xI_{n} - A$ et la dernière
 est $\gamma$. Développons $detD(x)$ suivant sa dernière colonne :
 
-$detD(x) = \sum_{k=1}^{n}(-1)^{k+n} \gamma_{k} det\Bigl(\widetilde{D(x)}^{(k,n)}\Bigr) = \sum_{k=1}^{n-1}(-1)^{k+n}c_{k} det\Bigl((x\widetilde{I_{n} -}A)^{(k,n)}\Bigr),$
+$detD(x) = \sum_{k=1}^{n}(-1) \gamma_{k} det D(x) = \sum_{k=1}^{n-1}(-1) c_{k} det (xI_{n} - A) ,$
+$k_{+n} \Bigl(\widetilde^{(k,n)}\Bigr) k_{+n} \Bigl( \widetilde (^{k,n)}\Bigr)$
 
 car $\gamma_{n} = 0$ et car supprimer la colonne $n$ efface la seule colonne où $D(x)$ et $xI_{n}-A$ diffèrent. D'après
 la question 14,
@@ -748,10 +756,10 @@ $u^{k+1}(e_{1}) = \sum_{i=1}^{k+1}\lambda_{i} u(e_{i}), u(e_{i}) \in Vect(e_{1},
 
 donc $u^{k+1}(e_{1}) \in Vect(e_{1},...,e_{k+2})$. De plus, seul le terme $i = k +1$ peut contribuer à la coordonnée
 sur $e_{k+2}$ (les $u(e_{i})$ pour $i \leqslant k$ sont dans $Vect(e_{1},...,e_{k+1})$), et cette contribution vaut $\lambda_{k+1}a_{k+2,k+1} =$
-$\pi_{k} a_{k+2,k+1} = \pi_{k+1}$, non nul par régularité. L'affir $\bigl($ mation est dé $m_{n}o_{-}n_{1}$ trée. $\bigr)$
-Par conséquent, la matrice $G$ de la famille $e_{1},u(e_{1}),...,u (e_{1})$ dans la base $(e_{1},...,e_{n})$
-e $d$ s $e$ t $tG$ tria $=$ ngulaire $\pi$ sup$/=$ ér $0$ ieu:rela, dfaemciolleeffi $\bigl($ c $u$ i $e_{k}$ n $(e$ ts$)\bigr)$ diagonauxes $\pi t_{0}$ li $=$ bre $1$,$,$ e $\pi t_{1},$ c$.$ o$.$ m$.,$ m $\pi_{n}e_{-}e_{1}$ l,letocuosmpntoen $n$ nu $=$ ls. $d$ D $im$ on $E$ c
-$\prod_{k=0}^{n-1} k 1 0_{\leqslant k\leqslant n-1}$
+$\pi_{k} a_{k+2,k+1} = \pi_{k+1}$, non nul par régularité. L'affirmation est démontrée.
+Par conséquent, la matrice $G$ de la famille $\bigl(e_{1},u(e_{1}),...,u^{n-1}(e_{1})\bigr)$ dans la base $(e_{1},...,e_{n})$
+est triangulaire supérieure, de coefficients diagonaux $\pi_{0} = 1,\pi_{1},...,\pi_{n-1}$, tous non nuls. Donc
+$detG = \prod_{k=0}^{n-1} \pi_{k} /= 0$ : la famille $\bigl(u^{k}(e_{1})\bigr)_{0\leqslant k\leqslant n-1}$ est libre, et comme elle compte $n = dimE$
 vecteurs,
 $\bigl(u^{k}(e_{1})\bigr)_{0\leqslant k\leqslant n-1}$ est une base de $E.$
 
@@ -785,8 +793,8 @@ et $G_{k} = Vect(\varepsilon_{1},...,\varepsilon_{k})$ (avec $G_{0} = \{0\}$); l
 donc $TG_{k} \subset G_{k-1}$, puis par récurrence immédiate $T^{n}G_{n} \subset G_{0} = \{0\}$, c'est-à-dire $T^{n} = 0$. Il vient
 $A^{n} = QT^{n}Q^{-1} = 0$, donc $u^{n} = 0$ et en particulier $u^{n}(e_{1}) = 0$.
 
-canoÉntiaqpuee2: $\mathcal{B}:_{\prime}$ la $=$ b $\bigl($ a $e$ se$,$ d $u$ e $($ s $e$ i$)$ t$,$ é$.$ ré$.$ s$.$.$,uA_{n-}é_{1}$ ta $(e$ nt$)\bigr)$ deesHt eusnseenbbaesregdreé $\mathbb{C}$ g $u_{n}$ l.ièNroe,tolansq $f$ ues $=$ tio $un_{k}($ 1 $e$ 7$)$ sp'aopuprli $0$ qu $\leqslant$ e $k$ à $\leqslant$ la $n$ b$-$ as $1$ e.
-$1 1 1 k 1$
+Étape 2 : la base des itérés. $A$ étant de Hessenberg régulière, la question 17 s'applique à la base
+canonique : $\mathcal{B}^{\prime} = \bigl(e_{1},u(e_{1}),...,u^{n-1}(e_{1})\bigr)$ est une base de $\mathbb{C}^{n}$. Notons $f_{k} = u^{k}(e_{1})$ pour $0 \leqslant k \leqslant n-1$.
 Alors
 $u(f_{k}) = f_{k+1} (0 \leqslant k \leqslant n - 2), u(f_{n-1}) = u^{n}(e_{1}) = 0.$
 
@@ -877,9 +885,10 @@ calcul de supports, et non par un exemple en petite dimension.
 **Question 21**
 
 **Stratégie.** Même principe qu'à la question 20 : on découpe le support de $V +E_{C}$ de façon qu'aucun
-ppaoquure $i$ t $\leqslant$ ne $n$ c$-$ on $2$ tieentn $E$ e deleusxfl«ècflhèecshe $n$ s » $\rightarrow$ co $j$ m. Cpoomsamblees $V$. Enn'ate **a** r **u** m **c** e **u** s **n** d **e** eflgèrcahpehaer,r $V$ ivafonutrennit $n$ le(ssflaèdcehrensiè $i$ r $\rightarrow$ e li $i$ g $+$ n $1$ e
-$C$
-erèsgtlneutloleu)t,.il suffit de placer la flèche $n \rightarrow j$ dans le paquet qui ne contient pas $j \rightarrow j + 1$ : la parité
+paquet ne contienne deux « flèches » composables. En termes de graphe, $V$ fournit les flèches $i \rightarrow i+1$
+pour $i \leqslant n - 2$ et $E_{C}$ les flèches $n \rightarrow j$. Comme $V$ n'a **aucune** flèche arrivant en $n$ (sa dernière ligne
+est nulle), il suffit de placer la flèche $n \rightarrow j$ dans le paquet qui ne contient pas $j \rightarrow j + 1$ : la parité
+règle tout.
 
 **Rédaction.** Écrivons
 $V = \sum_{i=1}^{n-2}E_{i+1,i}, E_{C} = \sum_{j=1}^{n-1}c_{j} E_{j,n},$
@@ -908,18 +917,24 @@ $V + E_{C} = B_{1} + B_{2}$ avec $B_{1}^{2} = B_{2}^{2} = 0.$
 $\square$
 
 $= n$
-$1 1\rightarrow2 2 2\rightarrow3 3 3\rightarrow4 4 4\rightarrow5 5$ **pas** $5$ **d** $\rightarrow$ **e fl** $6$ **èche** $6$
+$1\rightarrow2 2\rightarrow3 3\rightarrow4 4\rightarrow5$ **pas de flèche**
+$1 2 3 4 5 5 \rightarrow 6 6$
 
-**rboleuuge: :** $BB_{1 2}$ **(fl(èflcèhcehses** $i i\rightarrow\rightarrow i i++11$ **ppouorur** $i i$ **paimirp, aeitr,** $n$ **e** $\rightarrow$ **t** $nj\rightarrow$ **po** $j$ **urpo** $j$ **uirm** $j$ **papiari)r)**
+**rouge :** $B_{1}$ **(flèches** $i \rightarrow i + 1$ **pour** $i$ **impair, et** $n \rightarrow j$ **pour** $j$ **pair)**
+**bleu :** $B_{2}$ **(flèches** $i \rightarrow i + 1$ **pour** $i$ **pair, et** $n \rightarrow j$ **pour** $j$ **impair)**
 
-**F** dpeo **ig** smi **u** tiê **r** om **e** ne $($ **7** $i$ c$,$–o $j$ uQ$)$ l.euAuerustc:iuocnnhea2qfl1uè(ce $n$ hce $=$ onu $6$'lae)ru:rrilveeesgternadpo $n$ hn,ecedtdelee $V$ cca $+$ orlro $E$ é $r^{C}$ ina,guoelù.puanrepflarèicthéein $j$ t $\rightarrow$ erd $i$ itredperuéxseflnètcehleesccooenffiséccieunttiveens
+**Figure 7** – Question 21 ( $n = 6$) : le graphe de $V +E_{C}$, où une flèche $j \rightarrow i$ représente le coefficient en
+position $(i,j)$. Aucune flèche n'arrive en $n$, et le coloriage par parité interdit deux flèches consécutives
+de même couleur : chaque couleur est donc de carré nul.
 
 **Commentaire du correcteur.** La question paraît être une simple copie de la question 20; elle
 demande en réalité une observation supplémentaire, décisive : aucune flèche n'arrive au sommet
-$nn$ po, $\rightarrow$ upraq $j$ ruccoeriéqelauraepitalarutndieeprErnoidtèrruaeivtlaniiglonlneeandvueelce $V$ t $V$ leesedtténncuoonullpea.avgSeeacné $J$ cshco.euDleaer,aulixati.èflOmèncehcpeoom $n$ inp$-$ tred $1$ ned $\rightarrow$ vaigin $n$ ilsaisnrucéietvri:oeslepde'ducéntcievoeuflmpèacehgneet
-
-$n$
-pld'rionoitvdeucrristoesis,peyrrocldeousmiptpaurrinistéplesrso(lpderusoifltdèunciohtnsescnr $n$ uoli $\rightarrow$.séEsn $j$ qfivunoe,nltla'odvnaénersisfitlcetaeptniaotqénude $B$'t $o_{i}^{2}$ ou $=$ pbpli $0$ oesrdé.oàitceexluaimqiuniercolenstiqeuntat $j$ re $\rightarrow$ ty $j$ p $+$ es $1$ d)e;
+$n$, parce que la dernière ligne de $V$ est nulle. Sans cela, la flèche $n - 1 \rightarrow n$ suivie d'une flèche
+$n \rightarrow j$ créerait un produit non nul et le découpage échouerait. On comprend ainsi rétrospectivement
+pourquoi la partie E travaille avec $V$ et non avec $J_{n}$. Deuxième point de vigilance : le découpage
+doit croiser les parités (les flèches $n \rightarrow j$ vont dans le paquet opposé à celui qui contient $j \rightarrow j +1$);
+l'inverse produit un produit non nul. Enfin, la vérification $B_{i}^{2} = 0$ doit examiner les quatre types de
+produits, y compris les produits croisés que l'on est tenté d'oublier.
 
 **Question 22**
 
@@ -930,10 +945,10 @@ de $\epsilon_{k}$ un plan stable adapté. Le lemme sous-jacent : sur un sous-esp
 nul est propre » équivaut à « la restriction est une homothétie ».
 
 **Rédaction.** Lemme. Soit $F$ un sous-espace de dimension $\geqslant 1$ stable par $v$. Si tout vecteur non
-nnuull $x$ ded $F$ e $F$ estvévreificteeu $v$ r $(x$ p$)$ ro $=$ pr $\lambda$ e d $x$ e. S $v$,i a $d$ l $i$ o $m$ rs $Fv_{\vert}=_{F} 1$ es,tduisnoensho $F$ m $=$ oth $\mathbb{C}$ é $x$ tie, adleor $F$ s. $v$ Pre $=$ uv $\lambda$ e. C $id$ haqpuaervleicntéeaurriténoent
-c $\lambda$'e $x$ st $+$ fi $\lambda$ ni. $y$ S $=$ up $v$ p $(x$ os $+$ on $y$ s$) =dim\lambda F^{x}\geqslant(x2+$ e $y$ t$)$,sdoi'eonùtp $x$ a$,$ r $y$ li $\in$ be $F$ rténdoen $($ n $x$ u$,y$ ls$)$ e$:^{0}$ t $\lambda$ no $=$ n $\lambda$ co $l^{\vert}i^{F}$ né $=$ air $\lambda e^{x}$ s$.^{0}$;Aa $i^{F}$ lnosrisd $x$ eu $+$ x $y$ ve$/=$ cte $0$ uerst
-
-$x y x+y x x+y y$
+nul de $F$ est vecteur propre de $v$, alors $v_{\vert F}$ est une homothétie de $F$. Preuve. Chaque vecteur non
+nul $x$ de $F$ vérifie $v(x) = \lambda_{x} x$. Si $dimF = 1$, disons $F = \mathbb{C}x_{0}$, alors $v_{\vert F} = \lambda_{x0} id_{F}$ par linéarité et
+c'est fini. Supposons $dimF \geqslant 2$ et soient $x,y \in F$ non nuls et non colinéaires; alors $x + y /= 0$ et
+$\lambda_{x}x+\lambda_{y}y = v(x+y) = \lambda_{x+y}(x+y)$, d'où par liberté de $(x,y)$ : $\lambda_{x} = \lambda_{x+y} = \lambda_{y}$. Ainsi deux vecteurs
 non colinéaires de $F$ portent le même scalaire; en particulier tous les vecteurs d'une base de $F$ ont
 le même $\lambda$, et par linéarité $v_{\vert F} = \lambda id_{F}$. $\square$
 Venons-en à la question. Comme $v$ n'est pas une homothétie, $n \geqslant 2$. Le corps étant $\mathbb{C}$, $v$ est
@@ -941,8 +956,8 @@ trigonalisable : il existe une base $(\epsilon_{1},...,\epsilon_{n})$ de $\mathb
 triangulaire supérieure. Posons $F_{k} = Vect(\epsilon_{1},...,\epsilon_{k})$; la triangularité s'écrit $v(\epsilon_{j}) =\sum_{i\leqslant j}^{i,j} t_{i,j}\epsilon_{i}$,
 
 donc chaque $F_{k}$ est stable par $v$.
-admLe'tenusnemplbulsep $\{$ e $j$ ti $\in$ t é $\{$ l $1$ ém$,.$ e$.$ n$.$ t$,nk\}$. C$: vo^{\vert}m^{F_{j}}$ mne'e $vs_{\vert}t_{F1}$ peasstuunneehhoommootthhééttiieeddee $F$ l $a^{j}\}$ drcoointeti $F$ e $n_{1}$ t( $n$ on(caa $v$ r $(v\epsilon_{1}^{\vert F})^{n}==t_{1}v_{,1}$) $\epsilon:_{1}$)il,
-
+L'ensemble $\{j \in \{1,...,n\} : v_{\vert F_{j}}$ n'est pas une homothétie de $F_{j}\}$ contient $n$ (car $v_{\vert Fn} = v$) : il
+admet un plus petit élément $k$. Comme $v_{\vert F1}$ est une homothétie de la droite $F_{1}$ (on a $v(\epsilon_{1}) = t_{1,1}\epsilon_{1}$),
 on a $k \geqslant 2$, et par minimalité $v_{\vert F_{k-1}} = \lambda id_{F_{k-1}}$ pour un certain $\lambda \in \mathbb{C}$. Écrivons
 
 $v(\epsilon_{k}) = z + t_{k,k}\epsilon_{k}, z = \sum_{i=1}^{k-1}t_{i,k}\epsilon_{i} \in F_{k-1}.$
@@ -976,7 +991,9 @@ de vigilance annexe : le lemme « tout vecteur non nul est propre $\Rightarrow$ 
 **Question 23**
 
 **Stratégie.** La question 22 fournit un plan stable $P$ et un vecteur $x \in P$ non propre; alors $(x,v(x))$
-uleesntbeulobncaes $C$ eb,adcseee $\mathbb{C}$ q $d^{n}$ ue,' $P$ ulanedstacanobsnijlliuatgqéaudieselolen $P$ lpadaoprnrunenmeeliaèmrfeaotrcrmoicleoentdnriieaagndogenulalaaleimrpeaaptrraibrclebocldosecrs $vé^{\vert}$ a $v^{P}$ loiuseelsutsea $\bigl($. $n^{0 1}$ I $\bigr)$ sl.trEoesuntcehcoàermtarpiulgéobtnaloancltis $B$ eenr.
+est une base de $P$ dans laquelle la première colonne de la matrice de $v_{\vert P}$ est $\bigl(_{1}^{0}\bigr)$. En complétant en
+une base de $\mathbb{C}^{n}$, la stabilité de $P$ donne la forme triangulaire par blocs voulue. Il reste à trigonaliser
+le bloc $C$, ce qu'une conjugaison par une matrice diagonale par blocs réalise sans toucher au bloc $B$.
 
 **Rédaction.** Soit $M \in \mathcal{M}_{n}(\mathbb{C}) \backslash Vect(I_{n})$ et $v$ l'endomorphisme de $\mathbb{C}^{n}$ canoniquement associé. Si
 $v$ était une homothétie $\lambda id$, on aurait $M = \lambda I_{n} \in Vect(I_{n})$ : donc $v$ n'est pas une homothétie et la
@@ -990,29 +1007,34 @@ $\mathcal{B} = (f_{1},f_{2},f_{3},...,f_{n})$ de $\mathbb{C}^{n}$.
 Comme $P = Vect(f_{1},f_{2})$ est stable par $v$, les colonnes $1$ et $2$ de $Mat_{\mathcal{B}}(v)$ n'ont de coefficients
 non nuls que sur les deux premières lignes :
 
-$Mat_{\mathcal{B}}(v) = \bigl((B0) C\ast_{\prime}\bigr), B = Mat_{(f1,f2)}(v_{\vert P}), C^{\prime} \in \mathcal{M}_{n-2}(\mathbb{C}).$
+$\bigl( B \ast \bigr) \prime$
+$Mat_{\mathcal{B}}(v) = \prime , B = Mat_{(f1,f2)}(v_{\vert P}), C \in \mathcal{M}_{n-2}(\mathbb{C}).$
+$(0) C$
 
-De plus $v(f_{1 \prime}) = v(x) = f_{2}$, donc la première colonne de $B$ est $\bigl(_{1}^{0}\bigr)$ et $b_{2,1} = 1 /= 0$.
+De plus $v(f_{1}) = v(x) = f_{2}$, donc la première colonne de $B$ est $\bigl(_{1}^{0}\bigr)$ et $b_{2,1} = 1 /= 0$.
 
-Enfin $C \in \mathcal{M}_{n-2}(\mathbb{C})$ est trigonalisable sur $\bigl(\mathbb{C}I$: il e $($ x $0$ i$)$ s $\bigr)$ te $Q \in GL_{n-2}(\mathbb{C})$ et $C\bigl($ tr $I$ iangu $(0$ la$)$ ir $\bigr)$ e su-
-
-$-1 \prime 2 2$
+Enfin $C^{\prime} \in \mathcal{M}_{n-2}(\mathbb{C})$ est trigonalisable sur $\mathbb{C}$ : il existe $Q \in GL_{n-2}(\mathbb{C})$ et $C$ triangulaire su-
+$-_{1} \prime \bigl( I_{2} (0)\bigr) \bigl( I_{2} (0) \bigr)$
 périeure telles que $Q C Q = C$. Posons $R = \in GL_{n}(\mathbb{C})$, d'inverse $-_{1}$ . Le
 $(0) Q (0) Q$
 produit par blocs donne
 
-$R^{-1} \bigl((B0) C\ast_{\prime}\bigr)R = \bigl((B0) Q_{-}\ast_{1}QC_{\prime}Q\bigr) = \bigl((B0) C\ast\bigr).$
+$-_{1} \bigl( B \ast \bigr) \bigl( B \ast Q \bigr) \bigl( B \ast\bigr)$
+$R \prime R = -_{1} \prime = .$
+$(0) C (0) Q C Q (0) C$
 
 Par transitivité de la similitude (M est semblable à $Mat_{\mathcal{B}}(v)$ par changement de base) :
 
-$M$ est semblable à $\bigl((B0) C\ast\bigr), b_{2,1} /= 0, C$ triangulaire supérieure$.$
+$\bigl( B \ast\bigr)$
+$M$ est semblable à $, b_{2,1} /= 0, C$ triangulaire supérieure$.$
+$(0) C$
 
 $\square$
 
 **Commentaire du correcteur.** Trois étapes, trois pièges. (i) Justifier que $v$ n'est pas une homothétie : c'est exactement la traduction de $M \in/ Vect(I_{n})$, et il faut l'écrire pour appliquer la
-q $($ re $2$ us$,$ et $1$ se$)$ ti;:olnl'ao2rcd2or.nej(uiiing)vaCeisrhosneoislpeiraprllaaucnbeearsameita $($ te $x$ rn$,$ ic $v\left($ e $1x$ d$,)2$ i $\right)$ ag.do(eniiai $P$)leLdpaaantrsribgcleootncasolri $d$ ds $i$ ar $a$ et $g$ io $($: $I$ nc$,$'de $Q$ ust$)$ blclaoeicsqs $C$ eu $i^{\prime}B$ mneientdcholeiatn $1$ pgéaensetcpalosessiebtriloolnce
-
-$2$
+question 22. (ii) Choisir la base $(x,v\left(x)\right)$ de $P$ dans cet ordre : c'est ce qui met le $1$ en position
+$(2,1)$; l'ordre inverse le placerait en $1,2$ . (iii) La trigonalisation du bloc $C^{\prime}$ ne doit pas casser le
+reste : la conjugaison par une matrice diagonale par blocs $diag(I_{2},Q)$ laisse $B$ inchangé et le bloc
 nul nul, ce qui se vérifie par un produit par blocs — étape que beaucoup de copies escamotent alors
 qu'elle est la seule justification propre.
 
@@ -1028,14 +1050,15 @@ qui renvoie $(1,2)$ sur $(n,n-1)$ et rétablit la triangularité supérieure. On
 **Rédaction.** Soit $M \in \mathcal{M}_{n}(\mathbb{C}) \backslash Vect(I_{n})$. Alors $tM \in/ Vect(I_{n})$ : si $tM = \lambda I_{n}$, alors $M = \lambda I_{n}$ par
 transposition. D'après la question 23, il existe $Q \in GL_{n}(\mathbb{C})$ tel que
 
-$tM = QN Q^{-1}, N = \bigl((B0) C\ast\bigr), b_{2,1} /= 0, C$ triangulaire supérieure$.$
+$t -_{1} \bigl( B \ast\bigr)$
+$M = QN Q , N = , b_{2,1} /= 0, C$ triangulaire supérieure$.$
+$(0) C$
 
 La matrice $N$ est donc triangulaire supérieure, sauf en position $(2,1)$ où son coefficient $b_{2,1}$ est non
 nul : $N_{i,j} = 0$ pour $i > j$ sauf $(i,j) = (2,1)$.
 Étape 1 : transposition. De $tM = QNQ^{-1}$ on tire, en transposant, $M = t(Q^{-1})^{t}N^{t}Q =$
-$\bigl(o^{t}$ ù $Q$ s $\bigr)o^{-}n^{1}c^{t}N$ oe $ffi^{t}Q$ cie:n $M$ t vaeustt $b$ sem$/=$ bla $0$ b.le à $tN$. Et $tN$ est triangulaire inférieure sauf en position $(1,2)$,
-
-$2,1$
+$\bigl(^{t}Q\bigr)^{-1 t}N^{t}Q$ : $M$ est semblable à $tN$. Et $tN$ est triangulaire inférieure sauf en position $(1,2)$,
+où son coefficient vaut $b_{2,1} /= 0$.
 Étape 2 : retournement. Soit $K = (\delta_{i,n+1-j})_{1\leqslant i,j\leqslant n}$ la matrice de permutation qui envoie le
 $j$-ième vecteur de la base canonique sur le $(n + 1 - j)$-ième. Elle est inversible et $K^{2} = I_{n}$, donc
 $K^{-1} = K$. Pour toute matrice $S$,
@@ -1097,17 +1120,17 @@ $A^{\prime} + V + E_{C0} = QJ_{n} Q^{-1}.$
 D'après la question 20, $J_{n} = D_{1}+D_{2}$ avec $D_{1}^{2} = D_{2}^{2} = 0$; d'après la question 21, $V +E_{C0} = B_{1}+B_{2}$
 avec $B_{1}^{2} = B_{2}^{2} = 0$. Donc
 
-$A^{\prime} = Q(D_{1} + D_{2})Q^{-1} - (B_{1} + B_{2}) = QD_{1}Q^{-1} +QD_{2}Q^{-1} +(-B_{1})+(-B_{2}),$
-$\{ \}_{S}\{_{1} \} \{ \}_{S}\{_{2} \} \{ \}_{S}\{_{3} \} \{ \}_{S}\{_{4} \}$
+$A^{\prime} = Q(D_{1} + D_{2})Q^{-1} - (B_{1} + B_{2}) = Q\{ D\}_{1}\{Q^{-}\}^{1}+Q\{ D\}_{2}\{Q^{-}\}^{1}+\{(-\}B\{_{1}\})+\{(-\}B\{_{2}\}),$
+
+$S1 S2 S_{3} S_{4}$
 
 et chacune des quatre matrices est de carré nul : $(QD_{i}Q^{-1})^{2} = QD_{i}^{2}Q^{-1} = 0$ et $(-B_{i})^{2} = B_{i}^{2} = 0$.
 En conjuguant par $R$,
 
 $A = RA^{\prime}R^{-1} = \sum_{k=1}^{4}RS_{k}R^{-1}, (RS_{k}R^{-1})^{2} = RS_{k}^{2}R^{-1} = 0.$
 
-oEnnfionb,tieenntno $ut_{2}$ an $=$ t $\Phi\Phi_{-}:_{1}\mathcal{L}\bigl(\left(RES) \rightarrow R_{-}\mathcal{M}_{1})_{n 2}\bigr)(\mathbb{C}=)$ l $0$',isdoomnocrp $u$ his $\in$ m $\mathcal{C}$ e $($ d $E$'a$)$,lgeètb $u$ re $=$ s $vu\mapsto+Muat+_{\mathcal{B}}(uv)$ e $+$ t $uu_{k}$. $=$ Ai $\Phi n^{-}$ s $i^{1}(RS_{k}R^{-1})$,
-
-$k k k 1 2 3 4$
+Enfin, en notant $\Phi : \mathcal{L}\left(E) \rightarrow \mathcal{M}_{n}(\mathbb{C})$ l'isomorphisme d'algèbres $v \mapsto Mat_{\mathcal{B}}(v)$ et $u_{k} = \Phi^{-1}(RS_{k}R^{-1})$,
+on obtient $u_{k}^{2} = \Phi^{-1}\bigl( RS_{k}R^{-1})^{2}\bigr) = 0$, donc $u_{k} \in \mathcal{C}(E)$, et $u = u_{1} + u_{2} + u_{3} + u_{4}$. Ainsi
 
 $tr(u) = 0 =\Rightarrow u \in \Sigma_{4}\mathcal{C}(E).$
 

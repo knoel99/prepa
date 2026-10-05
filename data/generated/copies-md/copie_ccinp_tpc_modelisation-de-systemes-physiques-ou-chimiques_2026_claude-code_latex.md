@@ -27,8 +27,9 @@ Schrödinger, dichotomie pour l'équation transcendante du bilan thermique, bala
 recherche de pics.
 
 **Note de lecture.** Le sujet compte 47 questions et se lit dans l'ordre : les seules dépendances
-P(loqyuutrihdfoeansbrssiooqnnuttea **Q** lau **4** tro $\rightarrow$ enla **Q** otmi **5** oe $\rightarrow$ ns **Q** d:eo **6** nré(cpquueruirtefancbcoermiqcpuoldeété $k$ eere $=$ lnes **Q** $2$ l $\alpha$ i **2** $g^{2}$ **5** n $D$)e,sertdéu **Q** em **3** cop **9** dl $\rightarrow$ oey **Q** é2 **4** jsu **1** as $\rightarrow$ nqsu **Q**'aàv **4** o **3Q** i.r **1** Lt **5** er)as,itt **Q** réo **1** lies **6** b+col **Q** odce **1** s **9** 1d $\rightarrow$.eT **Q** croo **2** di **0** es
-
+lourdes sont **Q4** $\rightarrow$ **Q5** $\rightarrow$ **Q6** (qui fabrique $k = 2\alpha^{2}D$, réemployé jusqu'à **Q15**), **Q16** + **Q19** $\rightarrow$ **Q20**
+(qui fabrique la relation de récurrence codée en **Q25**) et **Q39** $\rightarrow$ **Q41** $\rightarrow$ **Q43**. Les trois blocs de code
+Python sont autonomes : on peut compléter les lignes du code 2 sans avoir traité le code 1. Trois
 points d'attention se dégagent de la structure même de l'énoncé :
 — l'énoncé fournit les formes finales (équations (2), (3), (7), (8), expression de $\lambda_{\ell}$) : ce sont des
 questions « montrer que », donc toute l'algèbre doit figurer, un résultat recopié ne vaut rien;
@@ -54,8 +55,8 @@ $[\alpha] = L^{-1}$ soit $\alpha$ en $m^{-1}.$
 
 La même écriture impose que $x_{e}$ soit homogène à $x$, donc à une longueur : $x_{e}$ **en mètres** ( $m$); c'est
 d'ailleurs une distance internucléaire.
-donEc nfin, $\bigl(1-e^{-\alpha(x-xe)}\bigr)^{2}$ est sans dimension et $E_{p}$ est une énergie : $D$ est homogène à une énergie,
-
+Enfin, $\bigl(1-e^{-\alpha(x-xe)}\bigr)^{2}$ est sans dimension et $E_{p}$ est une énergie : $D$ est homogène à une énergie,
+donc
 $D$ en joules $(J = kg m^{2} s^{-2}), \alpha$ en $m^{-1}, x_{e}$ en $m.$
 
 $\square$
@@ -76,7 +77,8 @@ un extremum de $E_{p}$ ; l'équilibre est stable si c'est un minimum.
 
 — $E_{p}(x) = 0 \Leftarrow\Rightarrow u = 1 \Leftarrow\Rightarrow x = x_{e}$ ( $\alpha > 0$ donc $u$ est strictement décroissante et injective). Le
 minimum de $E_{p}$, valeur $0$, est donc atteint en $x = x_{e}$ et seulement là.
-—— QQtrauutaainnoddn $xx$ de $\rightarrow$ dsénc $+$ uroa $\infty$ îgte,sv $u$ eér $\rightarrow$ lsec $0$ t $0^{+}r^{+}$ o,ne $u$ itqcu $E$ re $o^{p}$ sî)t $\rightarrow$. fo $D$ rte:mlaenctouertb $Ee_{p}$ adcmroeîtt tl'raèssyvmitpeto(tmeuhrorréizpounltsaifledû $E^{p}$ à $=$ l'i $D$ nt.erpéné-
+— Quand $x \rightarrow +\infty$, $u \rightarrow 0^{+}$ et $E_{p} \rightarrow D$ : la courbe admet l'asymptote horizontale $E_{p} = D$.
+— Quand $x$ décroît vers $0^{+}$, $u$ croît fortement et $E_{p}$ croît très vite (mur répulsif dû à l'interpénétration des nuages électroniques).
 
 $E_{p}$
 
@@ -84,9 +86,8 @@ asymptote $E_{p} = D$
 
 $xe$ minimum : équilibre stable $x$
 
-**F** en **ig** $x$ **u** $=$ **re** $x$ **1**;–laPoctoeunrtbieeltdeendMvoerrsse $DE_{p}$ à $(x$ l$)$'in $=$ fi $D$ ni. $\bigl(1-e^{-\alpha(x-xe)}\bigr)^{2}$. Le minimum, de valeur nulle, est atteint
-
-$e$
+**Figure 1** – Potentiel de Morse $E_{p}(x) = D\bigl(1-e^{-\alpha(x-xe)}\bigr)^{2}$. Le minimum, de valeur nulle, est atteint
+en $x = x_{e}$ ; la courbe tend vers $D$ à l'infini.
 
 Le système possède donc une unique position d'équilibre, $x = x_{e}$ , et cet équilibre est **stable**
 car $E_{p}$ y présente un minimum : écarté de $x_{e}$, le point matériel subit une force $F = -dE_{p}/dx$ qui
@@ -141,7 +142,8 @@ pas; il ne faut donc pas affirmer l'égalité stricte sans nuance.
 pour toutes, ce qui rend la seconde dérivation immédiate.
 **Rédaction.** Posons $u(x) = e^{-\alpha(x-xe)}$, donc $u^{\prime} = -\alpha u$ et $E_{p} = D(1 - u)^{2}$. Alors
 
-$\frac{dE_{p}}{dx} = 2D(1 - u) \times (-u^{\prime}) = 2D(1 - u)\alpha u = 2\alpha D e^{-\alpha(x-xe)}\Bigl(1 - e^{-\alpha(x-xe)}\Bigr)$
+$\frac{dE_{p}}{dx} = 2D(1 - u) \times (-u ) = 2D(1 - u)\alpha u = 2\alpha D e 1 - e$
+$\prime -_{\alpha(x-xe)}\Bigl( -_{\alpha(x-xe)}\Bigr)$
 
 ce qui est bien la relation annoncée.
 En dérivant à nouveau, avec $\frac{dE_{p}}{dx} = 2\alpha D (u - u^{2})$ :
@@ -150,7 +152,8 @@ $2 \prime \prime \prime 2$
 $\frac{d E_{p}}{dx^{2}} = 2\alpha D (u - 2uu ) = 2\alpha D u (1 - 2u) = 2\alpha D (-\alpha u)(1 - 2u) = 2\alpha D u(2u - 1),$
 
 soit
-$\frac{d E_{p}}{dx^{2}}^{2} = 2\alpha^{2}D e^{-\alpha(x-xe)}\Bigl(2e^{-\alpha(x-xe)} - 1\Bigr).$
+$2 2 -_{\alpha(x-xe)}\Bigl( -_{\alpha(x-xe)} \Bigr)$
+$\frac{d E_{p}}{dx^{2}} = 2\alpha D e 2e - 1 .$
 
 $\square$
 
@@ -167,9 +170,11 @@ c'est-à-dire au point d'inflexion visible sur la figure.
 ce qui rend les trois calculs immédiats.
 **Rédaction.** En $x = x_{e}$ on a $u = 1$, donc, d'après (1) et **Q4** :
 
-$E_{p}(x_{e}) = D(1 - 1)^{2} = 0 , \bigl(\frac{dE_{p}}{dx}\bigr)(x_{e}) = 2\alpha D \times 1 \times (1 - 1) = 0 ,$
+$2 \bigl( \bigr)$
+$E_{p}(x_{e}) = D(1 - 1) = 0 , \frac{dE_{p}}{dx} (x_{e}) = 2\alpha D \times 1 \times (1 - 1) = 0 ,$
 
-$\bigl(\frac{d E_{p}}{dx^{2}}^{2}\bigr)(x_{e}) = 2\alpha^{2}D \times 1 \times (2 - 1) = 2\alpha^{2}D > 0.$
+$\bigl( 2 \bigr) 2 2$
+$\frac{d E_{p}}{dx^{2}} (x_{e}) = 2\alpha D \times 1 \times (2 - 1) = 2\alpha D > 0.$
 
 La nullité de la dérivée première confirme que $x_{e}$ est bien une position d'équilibre, et la stricte
 positivité de la dérivée seconde confirme ( **Q2**) qu'il s'agit d'un minimum, donc d'un équilibre stable.
@@ -186,7 +191,8 @@ pas facultative même si les deux premières sont nulles.
 termes disparaissent, il ne reste que le terme quadratique.
 **Rédaction.** Le développement limité à l'ordre $2$ autour de $x_{e}$ donné par l'énoncé s'écrit
 
-$E_{p}(x) \simeq E\{ p\}(\{x_{e}\})+(x - x_{e})\bigl(\frac{dE_{p}}{dx}\bigr)(x_{e})+\frac{1}{2}(x - x_{e})^{2} \bigl(\frac{d E_{p}}{dx^{2}}^{2}\bigr)(x_{e}),$
+$\bigl( \bigr) 2 \bigl( 2 \bigr)$
+$E_{p}(x) \simeq E\{ p\}(\{x_{e}\})+(x - x_{e}) \frac{dE_{p}}{dx} (x_{e})+\frac{1}{2}(x - x_{e}) \frac{d E_{p}}{dx^{2}} (x_{e}),$
 
 $=^{0} \{ =\}\{_{0} \} \{ =_{2}\}_{\alpha}\{_{2D} \}$
 
@@ -210,7 +216,7 @@ grande que le puits est profond ( $D$) et étroit ( $\alpha$) : c'est cohérent.
 
 **Stratégie.** Application de la deuxième loi de Newton à l'atome $A$ seul, dans le référentiel d'étude
 supposé galiléen. La molécule étant isolée, la seule force sur $A$ est celle du « ressort » modélisant la
-liaison; son expression se déduit de $E_{p}$ par $F\vec = -\frac{dE_{p}}{dx_{A}} \vec{u}_{x}$.
+liaison; son expression se déduit de $E_{p}$ par $\vec{F} = -\frac{dE_{p}}{dx_{A}} \vec{u}_{x}$.
 
 **Rédaction.** Système : l'atome $A$, ponctuel, de masse $m_{A}$, repéré par $x_{A}$. Référentiel : celui de
 l'énoncé, supposé galiléen. Bilan des forces : la molécule est isolée, on néglige donc toute action
@@ -218,25 +224,25 @@ extérieure; seule s'exerce la force de liaison, dérivant de l'énergie potenti
 $x = x_{B} - x_{A}$.
 Comme $\frac{\partial x}{\partial x_{A}} = -1$,
 
-$F\vec_{B\rightarrow A} = -\frac{dE_{p}}{dx_{A}} \vec{u}_{x} = -k(x - x_{e}) \times (-1)\vec{u}_{x} = +k (x - x_{e})\vec{u}_{x}.$
+$\vec{F}_{B\rightarrow A} = -\frac{dE_{p}}{dx_{A}} \vec{u}_{x} = -k(x - x_{e}) \times (-1)\vec{u}_{x} = +k (x - x_{e})\vec{u}_{x}.$
 
 Le signe se lit sur le dessin : si $x > x_{e}$ le ressort est étiré et tire $A$ vers $B$, c'est-à-dire dans le sens
 $+\vec{u}_{x}$ puisque $x_{B} > x_{A}$.
 
 ressort : raideur $k$, longueur à vide $x_{e}$
-$mA F\vec_{B\rightarrow A} = +k(x -mxB_{e})\vec{u}_{x}$
+$mA \vec{F}_{B\rightarrow A} = +k(x -mxB_{e})\vec{u}_{x}$
 
 $O x$
 $x = x_{B} - x_{A}$
 $x_{A} x_{B}$
-$F\vec_{A\rightarrow B} = -k(x - x_{e})\vec{u}_{x}$
+$\vec{F}_{A\rightarrow B} = -k(x - x_{e})\vec{u}_{x}$
 
 **Figure 3** – Modèle élastique de la molécule $AB$ dans le cas $x > x_{e}$ (ressort étiré) : les deux forces
 sont opposées, chacune ramenant son atome vers l'autre.
 
-La deuxième loi de Newton projetée sur $\vec{u}_{x}$ donne alors $m_{A}x\ddot_{A} = k (x - x_{e})$, soit
+La deuxième loi de Newton projetée sur $\vec{u}_{x}$ donne alors $m_{A}\ddot{x}_{A} = k (x - x_{e})$, soit
 
-$x\ddot_{A} - \frac{k}{m_{A}}(x - x_{e}) = 0$
+$\ddot{x}_{A} - \frac{k}{m_{A}}(x - x_{e}) = 0$
 
 qui est l'équation (2). $\square$
 
@@ -255,13 +261,13 @@ directement la force, opposée à celle de **Q7**.
 **Rédaction.** Système : l'atome $B$, de masse $m_{B}$, repéré par $x_{B}$ ; même référentiel galiléen. Puisque
 $\frac{\partial x}{\partial x_{B}} = +1$,
 
-$F\vec_{A\rightarrow B} = -\frac{dE_{p}}{dx_{B}} \vec{u}_{x} = -k (x - x_{e})\vec{u}_{x} = -F\vec_{B\rightarrow A},$
+$\vec{F}_{A\rightarrow B} = -\frac{dE_{p}}{dx_{B}} \vec{u}_{x} = -k (x - x_{e})\vec{u}_{x} = -\vec{F}_{B\rightarrow A},$
 
 conformément à la troisième loi de Newton. Physiquement : si $x > x_{e}$, le ressort étiré tire $B$ vers $A$,
 donc dans le sens $-\vec{u}_{x}$.
-La deuxième loi de Newton projetée sur $\vec{u}_{x}$ s'écrit $m_{B}x\ddot_{B} = -k(x - x_{e})$, soit
+La deuxième loi de Newton projetée sur $\vec{u}_{x}$ s'écrit $m_{B}\ddot{x}_{B} = -k(x - x_{e})$, soit
 
-$x\ddot_{B} + \frac{k}{m_{B}}(x - x_{e}) = 0$
+$\ddot{x}_{B} + \frac{k}{m_{B}}(x - x_{e}) = 0$
 
 **le signe devant** $k/m_{B}$ **est donc le signe** $+$. $\square$
 
@@ -273,25 +279,26 @@ doivent être opposés.
 
 **Question 9**
 
-**Stratégie.** On soustrait membre à membre (2) et (3) pour faire apparaître $x\ddot = x\ddot_{B} - x\ddot_{A}$, puis on
+**Stratégie.** On soustrait membre à membre (2) et (3) pour faire apparaître $\ddot{x} = \ddot{x}_{B} - \ddot{x}_{A}$, puis on
 regroupe les deux masses en une seule.
 **Rédaction.** D'après **Q7** et **Q8** :
-$x\ddot_{A} = \frac{k}{m_{A}}(x - x_{e}), x\ddot_{B} = -\frac{k}{m_{B}}(x - x_{e}).$
+$\ddot{x}_{A} = \frac{k}{m_{A}}(x - x_{e}), \ddot{x}_{B} = -\frac{k}{m_{B}}(x - x_{e}).$
 
-Comme $x = x_{B} - x_{A}$ et que $x\bigl(_{A}$, $x_{B}$ sont $\bigr)$ deux fois dérivables, $x\ddot = x\ddot_{B} - x\ddot_{A}$ et donc
-$x\ddot = -k \frac{1}{m_{A}} + \frac{1}{m_{B}} (x - x_{e}) = -k \frac{m_{A} + m_{B}}{m_{A}m_{B}} (x - x_{e}).$
+Comme $x = x_{B} - x_{A}$ et que $x_{A}$, $x_{B}$ sont deux fois dérivables, $\ddot{x} = \ddot{x}_{B} - \ddot{x}_{A}$ et donc
+$\bigl( \bigr)$
+$\ddot{x} = -k \frac{1}{m_{A}} + \frac{1}{m_{B}} (x - x_{e}) = -k \frac{m_{A} + m_{B}}{m_{A}m_{B}} (x - x_{e}).$
 
 Posons $\mu = \frac{m_{A}m_{B}}{m_{A} + m_{B}}$ (bien défini car $m_{A} + m_{B} > 0$), de sorte que $\frac{1}{\mu} = \frac{1}{m_{A}} + \frac{1}{m_{B}}$. En multipliant
 
 par $\mu$ :
-$\mu x\ddot = -k(x - x_{e})$ soit $\mu x\ddot + kx = kx_{e}, \mu = \frac{m_{A}m_{B}}{m_{A} + m_{B}}.$
+$\mu\ddot{x} = -k(x - x_{e})$ soit $\mu\ddot{x} + kx = kx_{e}, \mu = \frac{m_{A}m_{B}}{m_{A} + m_{B}}.$
 
 $\square$
 
 **Commentaire du correcteur.** Deux vérifications à porter sur la copie. (i) Homogénéité : $\mu$ est
 bien une masse (produit de deux masses divisé par une masse). (ii) Cas limite : si $m_{B} \gg m_{A}$ alors
-$\mu$ at $\rightarrow$ ten $m$ d $u_{A}$ (—c'els'tatloemcaeslodu'urdneselritaidso'anncCr–aHge).fiLxe'erertesuerullal'patluosmceolmégmerunveiberest, cde'éqcuriireest $\mu$ le $=$ co $m$ mp $+$ ort $m$ emeonut
-$A B$
+$\mu \rightarrow m_{A}$ — l'atome lourd sert d'ancrage fixe et seul l'atome léger vibre, ce qui est le comportement
+attendu (c'est le cas d'une liaison C–H). L'erreur la plus commune est d'écrire $\mu = m_{A} + m_{B}$ ou
 $\mu = (m_{A} + m_{B})/2$; le calcul ci-dessus l'exclut. Noter enfin que le mouvement du centre de masse a
 disparu de l'équation : la soustraction l'a éliminé, ce qui est précisément l'intérêt de la variable $x$.
 
@@ -299,7 +306,7 @@ disparu de l'équation : la soustraction l'a éliminé, ce qui est précisément
 
 **Stratégie.** L'équation de **Q9** est celle d'un oscillateur harmonique en la variable $X = x-x_{e}$ ; on lit
 la pulsation propre, puis on convertit en fréquence.
-**Rédaction.** Posons $X = x - x_{e}$ ; comme $x_{e}$ est une constante, $\ddot{X} = x\ddot$ et l'équation de **Q9** devient
+**Rédaction.** Posons $X = x - x_{e}$ ; comme $x_{e}$ est une constante, $\ddot{X} = \ddot{x}$ et l'équation de **Q9** devient
 
 $\ddot{X} + \frac{k}{\mu} X = 0.$
 
@@ -315,7 +322,7 @@ $\square$
 **Commentaire du correcteur.** Le programme de TPC1 (partie S.4) insiste sur l'universalité du
 modèle de l'oscillateur harmonique : la reconnaissance de la forme canonique doit être immédiate.
 Piège récurrent : confondre pulsation et fréquence et répondre $f_{0} = \surd k/\mu$ — l'énoncé demande
-explicitement la fréquence, le facteur $2\pi$ n'est pas décoratif, et il se propage jusqu'à **Q15**. Le changement de variable $X = x - x_{e}$ doit être écrit : sans lui, l'équation $\mu x\ddot + kx = kx_{e}$ n'est pas sous
+explicitement la fréquence, le facteur $2\pi$ n'est pas décoratif, et il se propage jusqu'à **Q15**. Le changement de variable $X = x - x_{e}$ doit être écrit : sans lui, l'équation $\mu\ddot{x} + kx = kx_{e}$ n'est pas sous
 forme canonique (elle a un second membre).
 
 **Question 11**
@@ -361,10 +368,10 @@ donc forces qui s'ajoutent. Cas $x > x_{e}$ représenté.
 
 Chaque ressort exerce sur le point matériel la force $-k(x-x_{e})\vec{u}_{x}$, donc la somme des forces vaut
 
-$\sum F\vec = -k(x - x_{e})\vec{u}_{x} - k(x - x_{e})\vec{u}_{x} = -2k (x - x_{e})\vec{u}_{x}.$
+$\sum\vec{F} = -k(x - x_{e})\vec{u}_{x} - k(x - x_{e})\vec{u}_{x} = -2k (x - x_{e})\vec{u}_{x}.$
 
 Par définition, la raideur équivalente $k_{éq,2}$ est celle du ressort unique, de même longueur à vide $x_{e}$,
-qui exercerait la même force : $\sum F\vec = -k_{éq,2}(x - x_{e})\vec{u}_{x}$. En identifiant,
+qui exercerait la même force : $\sum\vec{F} = -k_{éq,2}(x - x_{e})\vec{u}_{x}$. En identifiant,
 
 $k_{éq,2} = 2k$
 
@@ -458,7 +465,8 @@ $\frac{\partial\psi}{\partial t} = -\frac{iE}{\hslash} \varphi(x)e^{-iEt/\hslash
 
 L'équation de Schrödinger s'écrit alors
 
-$i\hslash\bigl(-\frac{iE}{\hslash}\bigr)\varphi e^{-iEt/\hslash} = -\frac{\hslash^{2}}{2\mu} \frac{d^{2}\varphi}{dx^{2}} e^{-iEt/\hslash} + V (x)\varphi e^{-iEt/\hslash}.$
+$i\hslash -\frac{iE}{\hslash} \varphi e = -\frac{\hslash^{2}}{2\mu} \frac{d^{2}\varphi}{dx^{2}} e + V (x)\varphi e .$
+$\bigl( \bigr) -_{iEt/\hslash} -_{iEt/\hslash} -_{iEt/\hslash}$
 
 Or $i\hslash \times (-iE/\hslash) = E$ et, pour tout $t$, $e^{-iEt/\hslash} /= 0$ : on peut donc simplifier par ce facteur, ce qui
 élimine le temps — c'est le sens de l'appellation « état stationnaire ». Il reste
@@ -509,8 +517,8 @@ $\frac{d^{2}\varphi(x)}{dx^{2}} = \frac{\varphi(x + dx) - 2\varphi(x) + \varphi(
 $\square$
 
 **Commentaire du correcteur.** La formule obtenue est la différence finie centrée d'ordre 2. Deux
-arepmpraorxqiumeastiuotnilepsoàurpo $d$ r $x$ terfinsiu,rclea qcuoepiele:slyemsbigonlee $\simeq=$ dne'es **Q** t **1** v **7** alarbalpepqelua'iàt)l;a eltiml'iételim $dx$ ina $\rightarrow$ tio $0$ n (dcu'estterumnee
-
+remarques utiles à porter sur la copie : le signe $=$ n'est valable qu'à la limite $dx \rightarrow 0$ (c'est une
+approximation pour $dx$ fini, ce que le symbole $\simeq$ de **Q17** rappelait); et l'élimination du terme
 d'ordre 1 est précisément ce qui rend le schéma centré plus précis qu'un schéma décentré. Ne pas
 oublier le facteur $dx^{2}$ au dénominateur : une analyse dimensionnelle ( $\varphi$ divisé par une longueur au
 carré) le contrôle.
@@ -522,7 +530,10 @@ $\varphi(x_{i})$.
 **Rédaction.** Les points $x_{i}$ sont régulièrement espacés du pas $\mathtt{D}\mathtt{x}$, donc $x_{i}+\mathtt{D}\mathtt{x} = x_{i+1}$ et $x_{i}-\mathtt{D}\mathtt{x} = x_{i-1}$.
 En écrivant **Q18** au point $x = x_{i}$ avec $dx = \mathtt{D}\mathtt{x}$ :
 
-$\bigl(\frac{d^{2}\varphi}{dx^{2}}\bigr)_{x_{i}} = \frac{\varphi_{i+1} - 2\varphi_{i} + \varphi_{i-1}}{\mathtt{D}\mathtt{x}^{2}}$
+$\frac{d^{2}\varphi}{dx^{2}} = \frac{\varphi_{i+1} - 2\varphi_{i} + \varphi_{i-1}}{\mathtt{D}\mathtt{x}^{2}}$
+$\bigl( \bigr)$
+
+$x_{i}$
 
 relation valable pour $i \in \{1,...,N - 2\}$, seuls indices pour lesquels $\varphi_{i-1}$ et $\varphi_{i+1}$ existent.
 
@@ -548,15 +559,17 @@ $x_{i}^{2}$ de **Q20** et il faut donc utiliser **X[i]** dans le code, pas **i\*
 **Q19** et l'énergie par sa valeur quantifiée (4), puis on isole $\varphi_{i+1}$.
 **Rédaction.** L'équation (6) évaluée en $x = x_{i}$ donne
 
-$\bigl(\frac{d^{2}\varphi}{dx^{2}}\bigr)_{x_{i}} = -\frac{2\mu}{\hslash^{2}} \bigl(E - \frac{1}{2}\mu\omega_{0}^{2}x_{i}^{2}\bigr)\varphi_{i} = \frac{2\mu}{\hslash^{2}} \bigl(\frac{1}{2}\mu\omega_{0}^{2}x_{i}^{2} - E\bigr)\varphi_{i}.$
+$\frac{d^{2}\varphi}{dx^{2}} = -\frac{2\mu}{\hslash^{2}} \bigl(E - \frac{1}{2}\mu\omega_{0}x_{i}\bigr)\varphi_{i} = \frac{2\mu}{\hslash^{2}} \bigl(\frac{1}{2}\mu\omega_{0}x_{i} - E\bigr)\varphi_{i}.$
+$\bigl( \bigr) 2 2 2 2$
+
+$x_{i}$
 
 En y reportant **Q19** et en multipliant par $\mathtt{D}\mathtt{x}^{2}$ :
 
 $\varphi_{i+1} - 2\varphi_{i} + \varphi_{i-1} = \frac{2\mu}{\hslash^{2}} \bigl(\frac{1}{2}\mu\omega_{0}^{2}x_{i}^{2} - E\bigr)\mathtt{D}\mathtt{x}^{2} \varphi_{i}.$
 
-O $\omega$ r $\bigl($, $\frac{1}{2}$ d $\mu$'a $\omega$ pr $xè_{2}$ s$-$ (4 $($) $n$, $+E \frac{1}{2}=)\hslash(\bigr)n$, d $+$'où $\frac{1}{2})\hslash\omega_{0}$. En factorisant $\omega_{0}$ dans la parenthèse, $\frac{1}{2}\mu\omega_{0}^{2}x_{i}^{2} - (n + \frac{1}{2})\hslash\omega_{0} =$
-
-$0 0 i$
+Or, d'après (4), $E = (n + \frac{1}{2})\hslash\omega_{0}$. En factorisant $\omega_{0}$ dans la parenthèse, $\frac{1}{2}\mu\omega_{0}^{2}x_{i}^{2} - (n + \frac{1}{2})\hslash\omega_{0} =$
+$\omega_{0}\bigl(\frac{1}{2}\mu\omega_{0}x_{i}^{2} - (n + \frac{1}{2})\hslash\bigr)$, d'où
 
 $\varphi_{i+1} - 2\varphi_{i} + \varphi_{i-1} = \frac{2\mu\omega_{0}}{\hslash^{2}} \bigl(\frac{1}{2}\mu\omega_{0}x_{i}^{2} - (n + \frac{1}{2})\hslash\bigr)\mathtt{D}\mathtt{x}^{2} \varphi_{i}.$
 
@@ -712,7 +725,9 @@ Question 26
 ```
 Stratégie. Interprétation probabiliste de la fonction d'onde, seul contenu quantique
 exigible ici (programme TPC2, partie S.12).
-dpReaérdtapicrctéuisloeennc.ee.nEntrPeamréclaecnsoinqsauébeqsuceqinustasnetsiq` $x$ `uee,t` $\vert x\varphi+(xd)x\vert^{2}$`;` $dx\vert\varphi$ `e` $($ `s` $x$ `t`$)\vert^{2}$ `laesptrodboanbciluinteé ddeenstirtoéuvdeerplraobabilité
+Rédaction. En mécanique quantique,` $\vert\varphi(x)\vert^{2} dx$ `est la probabilité de trouver la
+particule entre les abscisses` $x$ `et` $x+dx$ `;` $\vert\varphi(x)\vert^{2}$ `est donc une densité de probabilité
+de présence. Par conséquent
 ```
 $K = \int_{-L}^{L} \vert\varphi(x)\vert^{2} dx$
 ```
@@ -727,9 +742,9 @@ c'est la condition de normalisation de la fonction d'onde. Elle traduit ici que 
 `particule est effectivement localisée dans` $[-L,L]$`, hypothèse posée par l'énoncé.` $\square$
 ```
 Commentaire du correcteur. La réponse attendue tient en une phrase, mais elle doit
-clRo'éniptnoetnnédigrrreall«ees` $\varphi$ `suderesutxtonuiotnrgmrlééeedid»eonmetassitn:euna` $\vert$ `e` $\varphi$ `c` $\vert$ `c` $r^{2}$ `eesefssoitrbmluuenleavtadiueotnns,` $1$ `itpcéaasrduelnaeprpeoaxbrpatlbiiiccluailtteiéoyndeepshptyrséciseqeruntecaei;,neemtent.
-```
-```
+contenir les deux ingrédients :` $\vert\varphi\vert^{2}$ `est une densité de probabilité de présence, et
+l'intégrale sur tout le domaine accessible vaut` $1$ `car la particule y est certainement.
+Répondre «` $\varphi$ `est normée » est une reformulation, pas une explication physique ;
 répondre « l'énergie est conservée » est hors sujet. On notera que la normalisation
 impose au passage l'unité de` $\varphi$ `:` $m^{-1/2}$ `à une dimension — ce qu` $\surd$ `confirme l'ordre de
 ```
@@ -740,7 +755,8 @@ grandeur` $10$ `–` $10$ `des ordonnées de la figure 7, comparable à` $1/ \si
 Question 27
 ```
 Stratégie. Transcription de la méthode des rectangles à gauche rappelée par l'énoncé
-:pasonessotmmceons` $f$ `t` $(x$ `a` $n_{i})$ `t` $\times$`,` $($ `é` $xg_{i+}$ `a` $l_{1}-$ `à` $x\mathtt{D}_{i})\mathtt{x}$`,suqru'toonuspeluets dionntcerfvaacltloersiséelré.mentaires. Ici` $f = \vert\varphi\vert^{2}$ `et le
+: on somme` $f(x_{i})\times(x_{i+1} -x_{i})$ `sur tous les intervalles élémentaires. Ici` $f = \vert\varphi\vert^{2}$ `et le
+pas est constant, égal à` $\mathtt{D}\mathtt{x}$`, qu'on peut donc factoriser.
 ```
 
 ```
@@ -766,9 +782,11 @@ des rectangles` à gauche `ignore la dernière valeur` $\varphi_{N-1}$`, ce que 
 ```
 `code confirme par son range(N-1) partiel déjà écrit. (ii) La valeur absolue :` $\varphi$
 ```
-geésntérraéleiltlée,deatnsl'caennperxoegrfaomumren,itmajiusst` $\vert\varphi$ `e` $\vert m^{2}$ `enetstablsa.sEenuflien,éclraitduirveiscioornrepcatre` $\surd e_{\frac{n}{I}}$ `tàoultae
+est réelle dans ce programme, mais` $\vert\varphi\vert^{2}$ `est la seule écriture correcte` $\surd$ `e toute
 ```
+$\frac{n}{I}$
 ```
+généralité, et l'annexe fournit justement abs. Enfin, la division par à la
 ligne 26 impose` $I > 0$ `: c'est garanti dès que` $\varphi$ `n'est pas identiquement nulle,
 d'où l'importance de l'initialisation de Q24.
 ```
@@ -878,7 +896,8 @@ $m_{maille} = \frac{3M_{Ni} + M_{Cr}}{N_{A}}.$
 ```
 Le volume de la maille cubique d'arête` $a$ `vaut` $a^{3}$`, donc
 ```
-$\mu_{NiCr} = \frac{m_{maille}}{a^{3}} = \frac{3M_{Ni} + M_{Cr}}{N_{A} a^{3}} =\Rightarrow a = \bigl(\frac{3M_{Ni} + M_{Cr}}{\mu_{NiCr} N_{A}}\bigr)^{1/3}$
+$\bigl( \bigr)^{1/3}$
+$\mu_{NiCr} = \frac{m_{maille}}{a^{3}} = \frac{3M_{Ni} + M_{Cr}}{N_{A} a^{3}} =\Rightarrow a = \frac{3M_{Ni} + M_{Cr}}{\mu_{NiCr} N_{A}}$
 ```
 Contrôle d'homogénéité :` $\frac{kgmol^{-1}}{kgm^{-3} \times mol^{-1}} = m^{3}$`, dont la racine cubique est bien une
 ```
@@ -1071,7 +1090,8 @@ Stratégie. On écrit l'équation (8) sous la forme` $f(T_{a}) = 0$`, en passant
 même membre, puis on la transcrit avec les noms de variables du code.
 Rédaction. L'équation (8) équivaut à` $f(T_{a}) = 0$ `avec
 ```
-$f(T) = \sigma T^{4} + hT - \bigl(\sigma T_{s}^{4} + hT_{s} - \frac{4I^{2}}{\gamma\pi^{2}D^{3}}\bigr).$
+$f(T) = \sigma T + hT - \sigma T_{s} + hT_{s} - \frac{4I^{2}}{\gamma\pi^{2}D^{3}} .$
+$4 \bigl( 4 \bigr)$
 ```
 La fonction` $f$ `est continue et strictement croissante sur` $\mathbb{R}^{+}$ `(somme de deux fonctions
 strictement croissantes,` $\sigma > 0$ `et` $h > 0$`) : l'équation` $f(T) = 0$ `y admet donc au plus
@@ -1210,7 +1230,8 @@ de propagation) et` $\vec{u}_{y}$ `dans le plan du réseau, dirigé de` $F_{2}$ 
 sont comptés algébriquement depuis la normale, positivement dans le sens indiqué
 par le «` $+$ `» de la figure 9. On a alors
 ```
-$-F-_{1}-F\rightarrow_{2} = -a\vec{u}_{y}, \vec{u}_{i} = cosi_{0} \vec{u}_{x} + sini_{0} \vec{u}_{y}, \vec{u}_{d} = cos\theta \vec{u}_{x} + sin\theta \vec{u}_{y}.$
+$---\rightarrow$
+$F_{1}F_{2} = -a\vec{u}_{y}, \vec{u}_{i} = cosi_{0} \vec{u}_{x} + sini_{0} \vec{u}_{y}, \vec{u}_{d} = cos\theta \vec{u}_{x} + sin\theta \vec{u}_{y}.$
 ```
 Le faisceau incident étant parallèle, les surfaces d'onde amont sont les plans
 perpendiculaires à` $\vec{u}_{i}$ `; les rayons étant diffractés parallèlement dans la direction
@@ -1236,15 +1257,20 @@ $H$
 amont et aval passant par $F_{1}$ ; $H$ et $K$ sont les pieds des perpendiculaires abaissées de $F_{1}$ et $F_{2}$.
 ```
 Le chemin optique supplémentaire par avant le réseau par le rayon (2) par
-rapport au rayon (1), depuis` $(\Sigma_{i})$`, vaut` $\frac{couru}{HF_{2}} = \vec{u}_{i} \cdot -F-_{1}-F\rightarrow_{2}$`. Le` $c_{\frac{hemi}{F_{2}K}}$ `n supplé`$-$ `m`$-$ `e`$-$ `n` $\rightarrow$ `taire
 ```
+$\frac{couru}{HF_{2}} ---\rightarrow$
+```
+rapport au rayon (1), depuis` $(\Sigma_{i})$`, vaut` $= \vec{u}_{i} \cdot F_{1}F_{2}$`. Le c n supplémentaire
+```
+$\frac{hemi}{F_{2}K} ---\rightarrow$
 ```
 parcouru après le réseau par le rayon (2), jusqu'à` $(\Sigma_{d})$`, vaut` $- = -\vec{u}_{d} \cdot F_{1}F_{2}$`. Au
 total, le milieu étant homogène d'indice` $1$ `:
 ```
 $\delta_{2/1} = \bigl(\vec{u}_{i} - \vec{u}_{d}\bigr) \cdot -F-_{1}-F\rightarrow_{2} = \bigl(sini_{0} - sin\theta\bigr) \times (-a)$
 
-`soit` $\delta_{2/1} = a\bigl(sin\theta - sini_{0}\bigr)$
+`soit`
+$\delta_{2/1} = a\bigl(sin\theta - sini_{0}\bigr)$
 
 $\square$
 ```
@@ -1265,9 +1291,9 @@ Question 40
 ```
 Stratégie. On identifie l'équation (9) à une condition d'interférences constructives
 ```
-$\delta = p\lambda$ `à` $N$ `ondes.` $\bigl( \bigr)$
+$\delta = p\lambda$ `à` $N$ `ondes.`
 ```
-Rédaction. L'équation (9) se réécrit` $a sin\theta - sini_{0} = -\lambda$`, c'est-à-dire, d'après Q39
+Rédaction. L'équation (9) se réécrit` $a\bigl(sin\theta - sini_{0}\bigr) = -\lambda$`, c'est-à-dire, d'après Q39
 :
 ```
 $\delta_{2/1} = -\lambda = p\lambda$ `avec` $p = -1.$
@@ -1311,7 +1337,8 @@ $\theta = 0$
 ```
 En reportant dans l'équation (9) écrite pour` $\lambda = \lambda_{0}$ `:
 ```
-$sin0 = sini_{0} - \frac{\lambda_{0}}{a} =\Rightarrow sini_{0} = \frac{\lambda_{0}}{a} =\Rightarrow i_{0} = arcsin\bigl(\frac{\lambda_{0}}{a}\bigr)$
+$\bigl( \bigr)$
+$sin0 = sini_{0} - \frac{\lambda_{0}}{a} =\Rightarrow sini_{0} = \frac{\lambda_{0}}{a} =\Rightarrow i_{0} = arcsin \frac{\lambda_{0}}{a}$
 ```
 Cette expression n'a de sens que si` $\lambda_{0} \leq a$`, c'est-à-dire` $\sigma_{0} \geq 1/a = 3,0 \cdot 10^{3} cm^{-1}$ `:
 au-delà de cette longueur d'onde, l'ordre` $-1$ `n'existe pas et la fente ne peut plus
@@ -1386,8 +1413,9 @@ direction` $\theta_{\ell}$ `donne` $sin\theta_{\ell} = sini_{0} - \frac{\lambda_
 $\lambda_{\ell} = a\bigl(sini_{0} - sin\theta_{\ell}\bigr).$
 ```
 Or` $sini_{0} = \lambda_{0}/a$ `d'après Q41, et` $sin\theta_{\ell} \simeq \theta_{\ell} = b/2f^{\prime}$ `dans les conditions de Gauss (Q42).
+D'où
 ```
-`D'où` $\bigl( \bigr)$
+$\bigl( \bigr)$
 $\lambda_{\ell} = a \frac{\lambda_{0}}{a} - \frac{b}{2f^{\prime}} =\Rightarrow \lambda_{\ell} = \lambda_{0} - \frac{ab}{2f^{\prime}}$
 
 ```
@@ -1395,8 +1423,9 @@ qui est bien l'expression annoncée.
 Résolution spectrale. Le bord inférieur de la fente correspond, par symétrie, à
 l'angle` $-\theta_{\ell}$ `et donc à la longueur d'onde` $\lambda_{0} + \frac{ab}{2f^{\prime}}$`. Les longueurs d'onde atteignant
 ```
+$\bigl[ \bigr]$
 ```
-la fente sont donc celles de l'intervalle` $\bigl[\lambda_{0} - \frac{ab}{2f^{\prime}}, \lambda_{0} + \frac{ab}{2f^{\prime}}\bigr]$`, de largeur
+la fente sont donc celles de l'intervalle` $\lambda_{0} - \frac{ab}{2f^{\prime}}, \lambda_{0} + \frac{ab}{2f^{\prime}}$ `, de largeur
 ```
 $\Delta\lambda = \frac{ab}{f^{\prime}}$
 ```
@@ -1578,10 +1607,9 @@ return np.array(pics)
 ```
 ```
 Les deux premières conditions caractérisent un maximum local strict ; la troisième
-mtroaidnusit` $p$`, copmomuer écteanbtl,ipeunisQq4u6e,` $1$ `q` $0$ `u` $0$ `e` $\bigl(1$ `l`$-$ `a` $1$ `f` $0r_{-}a_{A}c_{i}$ `t` $\bigr)$ `i` $=$ `on` $10$ `d` $0$ `e`$-$ `lu` $T$ `m` $[$ `i` $\%$ `è`$]$ `r.e absorbée en` $x_{i}$ `vaut au
+traduit, comme établi en Q46, que la fraction de lumière absorbée en` $x_{i}$ `vaut au
+moins` $p_{abs}$ `pour cent, puisque` $100\bigl(1 - 10^{-A_{i}}\bigr) = 100 - T_{i}[\%]$`.
 ```
-**abs** $i$
-
 **Remarque.** Si l'on choisit de stocker directement le pourcentage d'absorption (c'est-à-dire l'ordonnée de la figure 11) en écrivant A = 100 - T à la ligne 7, la troisième condition se simplifie en A[i]
 `>= p_abs`. Les deux versions sont rigoureusement équivalentes : $T \mapsto -log_{10}(T/100)$ et $T \mapsto 100-T$
 sont toutes deux strictement décroissantes, donc elles ont exactement les mêmes maxima locaux, et

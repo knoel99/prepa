@@ -60,7 +60,8 @@ $\Vert e_{1}\Vert_{2} = 1 + 4 + 1 + 0 = , \Vert e_{2}\Vert_{2} = 1 + 1 + 1 + 0 =
 
 Une base orthonormée de $F$ est donc
 
-$\Bigl(\surd\frac{1}{6}e_{1}, \surd\frac{1}{3}e_{2}, \surd\frac{1}{2}e_{3}\Bigr).$
+$\Bigl(_{\surd} \surd \surd \Bigr)$
+$\frac{1}{6}e_{1}, \frac{1}{3}e_{2}, \frac{1}{2}e_{3} .$
 
 $\square$
 
@@ -87,14 +88,14 @@ $p_{F}(u) = \frac{x - 2y + z}{6} e_{1} + \frac{x + y + z}{3} e_{2} + \frac{x - z
 
 Calculons les quatre coordonnées de ce vecteur en réduisant au même dénominateur $6$ :
 
-$1_{e}^{re} : \frac{1}{6}\bigl[(x - 2y + z) + 2(x + y + z) + 3(x - z)\bigr] = \frac{6x}{6} = x,$
+$1^{re} : \frac{1}{6}\bigl[(x - 2y + z) + 2(x + y + z) + 3(x - z)\bigr] = \frac{6x}{6} = x,$
 
-$2_{e} : \frac{1}{6}\bigl[\bigl[ - 2(x - 2y + z) + 2(x + y + z) + 0\bigr] =\bigr]\frac{6y}{6} = y,$
-3 $: \frac{1}{6} (x - 2y + z) + 2(x + y + z) - 3(x - z) = \frac{6z}{6} = z,$
+$2^{e} : \frac{1}{6}\bigl[ - 2(x - 2y + z) + 2(x + y + z) + 0\bigr] = \frac{6y}{6} = y,$
+$3^{e} : \frac{1}{6}\bigl[(x - 2y + z) + 2(x + y + z) - 3(x - z)\bigr] = \frac{6z}{6} = z,$
 $4^{e} : 0.$
 
-Ainsi $\left(x\right) \left(x\right)$
-
+Ainsi
+$\left(x\right) \left(x\right)$
 $y y$
 $pF \left(z\right) = \left(z\right).$
 
@@ -130,9 +131,8 @@ $\Vert v - u\Vert_{2}$ pour $u \in F$, et que ce minimum est la distance de $v$ 
 a plus qu'à appliquer la question 2.
 
 **Rédaction.** $F$ est un sous-espace vectoriel de dimension finie de $\mathcal{M}_{4,1}(\mathbb{R})$. D'après le cours, le
-mlainquimesutmion $m$ 2 $ind_{u}o_{\in}n_{F}$ n $\Vert$ e $vp-u(\Vert v_{2})$ e $=$ xi $($ s $1$ t$,$ e $1$, $,$ e $1$ st$,0$ a$)t_{T}$ te,idntonecn $vu-=pp_{F}\left(vv\right)=$ et $($ v $0$ a$,$ u $0$ t$,0\Vert,v1-)_{T}p_{F}$ e $($ t $v)\Vert_{2}$. Avec $v = (1,1,1,1)^{T}$,
-
-$F F$
+minimum $min_{u\in F} \Vert v-u\Vert_{2}$ existe, est atteint en $u = p_{F}\left(v\right)$ et vaut $\Vert v-p_{F}(v)\Vert_{2}$. Avec $v = (1,1,1,1)^{T}$,
+la question 2 donne $p_{F}(v) = (1,1,1,0)^{T}$, donc $v - p_{F} v = (0,0,0,1)^{T}$ et
 
 $m_{u\in}i_{F}n\Vert v - u\Vert_{2} = 1.$
 
@@ -152,9 +152,10 @@ II — Séries de Fourier
 paire, ce qui annule les $b_{n}$. On calcule ensuite $a_{0}$ et $a_{n}$ sur la période $[-\pi,\pi]$ — plus commode que
 $[0,2\pi]$ — en linéarisant le produit $cos(\alpha t)cos(nt)$.
 
-**R** $f($ **é**$-$ **d** $\pi$ **a**$)$ **ct** $=$ **io** $f$ **n** $($**.** $\pi)$ C $=$ on $co$ ti $s$ n $($ u $\alpha$ i $\pi$ té$)$.pSaurr $2]\pi-$- $\pi$ p$,$ é $\pi$ ri$]$ o,d $f$ icciotéïn, ceitde $lim$ avec l $a_{+}$ fo $f$ n $($ c $x$ ti$)$ o $=$ n c $c$ o $o$ n $s$ t $($ i$-$ nu $\alpha$ e $\pi t)\mapsto= ccooss\left(\alpha\alpha\pi t\right)$. Apuuisrqaucceo $c$ r $o$ d $s$,
-
-(edstepcalairses.eD $\mathcal{C}_{1}$ onscur $f[-$ es $\pi$ t$,$ c $\pi$ o$]$ n)t.inue sur $\mathbb{R}$, c'est-à-dire $f \in^{x\rightarrow}E^{-}.^{\pi}$ Elle est de plus de classe $\mathcal{C}^{1}$ par morceaux
+**Rédaction.** Continuité. Sur $]-\pi,\pi]$, $f$ coïncide avec la fonction continue $t \mapsto cos\left(\alpha t\right)$. Au raccord,
+$f(-\pi) = f(\pi) = cos(\alpha\pi)$ par $2\pi$-périodicité, et $lim_{x\rightarrow-\pi}+ f(x) = cos(-\alpha\pi) = cos \alpha\pi$ puisque $cos$
+est paire. Donc $f$ est continue sur $\mathbb{R}$, c'est-à-dire $f \in E$. Elle est de plus de classe $\mathcal{C}^{1}$ par morceaux
+(de classe $\mathcal{C}^{1}$ sur $[-\pi,\pi]$).
 
 Parité. Pour $x \in] - \pi,\pi[$ on a $-x \in] - \pi,\pi[$ et $f(-x) = cos(-\alpha x) = cos(\alpha x) = f(x)$; l'égalité
 $f(-\pi) = f(\pi)$ vient d'être vérifiée, et la $2\pi$-périodicité propage la parité à $\mathbb{R}$ tout entier. Donc $f$ est
@@ -166,15 +167,19 @@ en utilisant que l'intégrale d'une fonction $2\pi$-périodique continue par mor
 dépend pas de la période choisie.
 Calcul de $a_{0}$. Comme $\alpha /= 0$ (car $\alpha \in/ \mathbb{Z}$),
 
-$a_{0}(f) = \frac{1}{2\pi} \int_{-\pi}^{\pi} cos(\alpha t)dt = \frac{1}{2\pi}\Bigl[\frac{sin(\alpha t)}{\alpha}\Bigr]_{-\pi}^{\pi} = \frac{1}{2\pi} \cdot \frac{2sin(\alpha\pi)}{\alpha} = \frac{sin(\alpha\pi)}{\alpha\pi}.$
+$a_{0}(f) = \frac{1}{2\pi} \int_{-\pi}^{\pi} cos(\alpha t)dt = \frac{1}{2\pi} \frac{sin(\alpha t)}{\alpha} -_{\pi} = \frac{1}{2\pi} \cdot \frac{2sin(\alpha\pi)}{\alpha} = \frac{sin(\alpha\pi)}{\alpha\pi}.$
+$\Bigl[ \Bigr]^{\pi}$
 
-$\alpha \in/$ C $\mathbb{Z}$ a,lcleusl rdéeel $as_{n}\alpha$, $n+\geq n$ e $1$ t. $\alpha$ On$-$ l $n$ inséoanritseno:n $co$ n $s$ u $($ l $\alpha$ s, $t)$ d $c$ o $o$ n $s$ c $(nt) = \frac{1}{2}\bigl[cos((\alpha + n)t) + cos((\alpha - n)t)\bigr]$. Comme
+Calcul de $a_{n}$, $n \geq 1$. On linéarise : $cos(\alpha t)cos(nt) = \frac{1}{2}\bigl[cos((\alpha + n)t) + cos((\alpha - n)t)\bigr]$. Comme
+$\alpha \in/ \mathbb{Z}$, les réels $\alpha + n$ et $\alpha - n$ sont non nuls, donc
 
-$a_{n}(f) = \frac{1}{2\pi} \int_{-\pi}^{\pi}\bigl[cos((\alpha + n)t) + cos((\alpha - n)t)\bigr]dt = \frac{1}{2\pi} \bigl[\frac{2sin((\alpha + n)\pi)}{\alpha + n} + \frac{2sin((\alpha - n)\pi)}{\alpha - n}\bigr].$
+$a_{n}(f) = \frac{1}{2\pi} \int_{-\pi}^{\pi}\bigl[cos((\alpha + n)t) + cos((\alpha - n)t)\bigr]dt = \frac{1}{2\pi} \frac{2sin((\alpha + n)\pi)}{\alpha + n} + \frac{2sin((\alpha - n)\pi)}{\alpha - n} .$
+$\bigl[ \bigr]$
 
 Or $sin((\alpha \pm n)\pi) = sin(\alpha\pi)cos(n\pi) \pm cos(\alpha\pi)sin(n\pi) = (-1)^{n} sin(\alpha\pi)$. D'où
 
-$a_{n}(f) = \frac{(-1)^{n} sin(\alpha\pi)}{\pi} \bigl[\frac{1}{\alpha + n} + \frac{1}{\alpha - n}\bigr] = \frac{(-1)^{n} sin(\alpha\pi)}{\pi} \cdot \frac{2\alpha}{\alpha^{2} - n^{2}}.$
+$a_{n}(f) = \frac{(-1)^{n} sin(\alpha\pi)}{\pi} \frac{1}{\alpha + n} + \frac{1}{\alpha - n} = \frac{(-1)^{n} sin(\alpha\pi)}{\pi} \cdot \frac{2\alpha}{\alpha^{2} - n^{2}}.$
+$\bigl[ \bigr]$
 
 On a bien
 
@@ -196,11 +201,12 @@ soit que de classe $\mathcal{C}^{1}$ par morceaux.
 
 **Commentaire du correcteur.** Trois points font la différence. (i) La continuité de $f$ en $\pi$ n'est
 pas une évidence à passer sous silence : c'est elle qui place $f$ dans $E$ et qui, à la question 5, permettra
-$\alpha$ d'é $\in/$ cr $\mathbb{Z}$ irese $Sr_{N}$ t d $(f$ eu$)($ x $\pi$ f$)$ o $\rightarrow$ is — $f(\pi$ p$)$ ouprardlievitsheéroprèamr e $\alpha$ deetDpairric $\alpha h_{2}$ le$-$ t s $na_{2}$ n;siplafsasuetrlpaacriltaerréaguuxladreisuéxe.e(nidi)roLi'thsy.p(ioitih)èLsee
-
+d'écrire $S_{N}(f)(\pi) \rightarrow f(\pi)$ par le théorème de Dirichlet sans passer par la régularisée. (ii) L'hypothèse
+$\alpha \in/ \mathbb{Z}$ sert deux fois — pour diviser par $\alpha$ et par $\alpha^{2} - n^{2}$ ; il faut la citer aux deux endroits. (iii) Le
 déplacement de l'intervalle d'intégration de $[0,2\pi]$ à $[-\pi,\pi]$ doit être justifié par la $2\pi$-périodicité;
 sans lui, on ne peut pas remplacer $f(t)$ par $cos(\alpha t)$ sur tout l'intervalle, et c'est là que les erreurs de
-sàig $f$ n $\equiv$ e s $1$'i.nstallent. Contrôle de cohérence : quand $\alpha \rightarrow 0$, $a_{0} \rightarrow 1$ et $a_{n} \rightarrow 0$, ce qui correspond bien
+signe s'installent. Contrôle de cohérence : quand $\alpha \rightarrow 0$, $a_{0} \rightarrow 1$ et $a_{n} \rightarrow 0$, ce qui correspond bien
+à $f \equiv 1$.
 
 **Question 5**
 
@@ -235,7 +241,8 @@ $\frac{1}{2\pi} \int_{0}^{2\pi} f(t)^{2} dt = a_{0}(f)^{2} + \frac{1}{2} \sum_{n
 
 Le membre de gauche vaut, après linéarisation $cos^{2}(\alpha t) = \frac{1+cos(2\alpha t)}{2}$,
 
-$\frac{1}{2\pi} \int_{-\pi}^{\pi} cos^{2}(\alpha t)dt = \frac{1}{2\pi} \bigl[\pi + \frac{sin(2\alpha\pi)}{2\alpha}\bigr] = \frac{1}{2} + \frac{sin(2\alpha\pi)}{4\alpha\pi} = \frac{1}{2} + \frac{sin(\alpha\pi)cos(\alpha\pi)}{2\alpha\pi},$
+$\frac{1}{2\pi} \int_{-\pi}^{\pi} cos (\alpha t)dt = \frac{1}{2\pi} \pi + \frac{sin(2\alpha\pi)}{2\alpha} = \frac{1}{2} + \frac{sin(2\alpha\pi)}{4\alpha\pi} = \frac{1}{2} + \frac{sin(\alpha\pi)cos(\alpha\pi)}{2\alpha\pi},$
+$2 \bigl[ \bigr]$
 
 en utilisant $sin(2\alpha\pi) = 2sin(\alpha\pi)cos(\alpha\pi)$. Le membre de droite vaut, en notant $S = \sum_{n\geq1} \frac{1}{(n^{2}-\alpha^{2})^{2}}$
 et puisque $a_{n}(f)^{2} = \frac{4\alpha^{2} sin^{2}(\alpha\pi)}{\pi^{2}(n^{2}-\alpha^{2})^{2}}$,
@@ -243,7 +250,8 @@ et puisque $a_{n}(f)^{2} = \frac{4\alpha^{2} sin^{2}(\alpha\pi)}{\pi^{2}(n^{2}-\
 $\frac{sin^{2}(\alpha\pi)}{\alpha^{2}\pi^{2}} + \frac{2\alpha^{2} sin^{2}(\alpha\pi)}{\pi^{2}} S.$
 
 On isole $S$ (licite car $sin(\alpha\pi) /= 0$ et $\alpha /= 0$) :
-$S = \frac{\pi^{2}}{2\alpha^{2} sin^{2}(\alpha\pi)} \bigl[\frac{1}{2} + \frac{sin(\alpha\pi)cos(\alpha\pi)}{2\alpha\pi} - \frac{sin^{2}(\alpha\pi)}{\alpha^{2}\pi^{2}}\bigr],$
+$S = \frac{\pi^{2}}{2\alpha^{2} sin^{2}(\alpha\pi)} \frac{1}{2} + \frac{sin(\alpha\pi)cos(\alpha\pi)}{2\alpha\pi} - \frac{sin^{2}(\alpha\pi)}{\alpha^{2}\pi^{2}} ,$
+$\bigl[ \bigr]$
 
 soit après développement
 
@@ -260,9 +268,9 @@ infinie qu'on n'a pas prouvée convergente n'est pas un nombre; (ii) appliquer D
 ses hypothèses ( $\mathcal{C}^{1}$ par morceaux) ni signaler que la continuité de $f$ dispense de la régularisée; (iii)
 se tromper de signe en passant de $\alpha^{2} - n^{2}$ à $n^{2} - \alpha^{2}$, ce qui inverse le résultat; (iv) dans Parseval,
 oublier le facteur $\frac{1}{2}$ devant la somme ou le carré de $a_{0}$. Choisir $x = \pi$ n'est pas un hasard : c'est
-le seul point où les $(-1)^{n}$ des $a_{n}$ se simplifient. Enfin, on peut contrôle $\bigl($ r la prem $\bigr)$ ière formule en la
-faatitseanndtuteenddere v $1$ e$/$ r $ns_{2}\alpha$. $\rightarrow 0$ : un développement limité donne $\frac{1}{2\alpha^{2}} - \frac{\pi}{2\alpha} \frac{1}{\alpha\pi} - \frac{\alpha\pi}{3} \rightarrow \frac{\pi^{2}}{6}$, la valeur
-$\sum$
+le seul point où les $(-1)^{n}$ des $a_{n}$ se simplifient. Enfin, on peut contrôler la première formule en la
+faisant tendre vers $\alpha \rightarrow 0$ : un développement limité donne $\frac{1}{2\alpha^{2}} - \frac{\pi}{2\alpha}\bigl(\frac{1}{\alpha\pi} - \frac{\alpha\pi}{3}\bigr) \rightarrow \frac{\pi^{2}}{6}$, la valeur
+attendue de $\sum1/n^{2}$.
 
 **Question 6**
 
@@ -332,11 +340,13 @@ pour les indices positifs.
 $2\pi$-périodiques; en particulier $f(2\pi) = f(0)$ et $f^{\prime}(2\pi) = f^{\prime}(0)$.
 Première expression. Deux intégrations par parties (les fonctions sont de classe $\mathcal{C}^{1}$ sur $[0,2\pi]$) :
 
-$\int_{0}^{2\pi} f^{\prime\prime}(t)e^{-int}dt = \Bigl[f^{\prime}(t)e^{-int}\Bigr]_{0}^{2\pi} + in\int_{0}^{2\pi} f^{\prime}(t)e^{-int}dt.$
+$\int_{0}^{2\pi} f (t)e dt = f (t)e 0 + in\int_{0}^{2\pi} f (t)e dt.$
+$\prime_{\prime} -_{int} \Bigl[ \prime -_{int}\Bigr]^{2\pi} \prime -_{int}$
 
 Le crochet vaut $f^{\prime}(2\pi)e^{-2in\pi} - f^{\prime}(0) = f^{\prime}(2\pi) - f^{\prime}(0) = 0$ car $e^{-2in\pi} = 1$. De même
 
-$\int_{0}^{2\pi} f^{\prime}(t)e^{-int}dt = \Bigl[f(t)e^{-int}\Bigr]_{0}^{2\pi} + in\int_{0}^{2\pi} f(t)e^{-int}dt = 0 + in \cdot 2\pi c_{n}(f).$
+$\int_{0}^{2\pi} f (t)e dt = f(t)e 0 + in\int_{0}^{2\pi} f(t)e dt = 0 + in \cdot 2\pi c_{n}(f).$
+$\prime -_{int} \Bigl[ -_{int}\Bigr]^{2\pi} -_{int}$
 
 En combinant : $\int_{0}^{2\pi} f^{\prime\prime}(t)e^{-int}dt = (in)^{2} 2\pi c_{n}(f) = -2\pi n^{2}c_{n}(f)$, d'où
 
@@ -359,8 +369,8 @@ c'est vrai pour $n = 0$ (car $0! = 1$), et si c'est vrai au rang $n-1$ alors $c_
 
 puisque $n! = n(n - 1)!$. Finalement
 
-$c_{n}(f) = \left\{\frac{c_{0}(f)}{(n!)^{2}}$ si $n \geq 0,$
-
+$\left\{\frac{c_{0}(f)}{(n!)^{2}}$ si $n \geq 0,$
+$c_{n}(f) =$
 $\left\{0$ si $n < 0.$
 
 $\square$
@@ -385,16 +395,16 @@ valeurs de la question 8.
 fonctions $2\pi$-périodiques de classe $\mathcal{C}^{2}$ à valeurs réelles, donc continues et de classe $\mathcal{C}^{1}$ par morceaux.
 Le théorème de Dirichlet s'applique à chacune et, la fonction étant continue, la limite est la fonction
 
-$S$ delolen $($-n $f$ mé$)$ ês $=$ mpae $S$ r:d $S($ e $u^{N}$ s$)($ i $u$ n $+)$ t $($ é $ix$ g $S$ r$)$ a $\rightarrow$ l $($ e $v$ s$)u$, $($ iel $x$ ts,$)$ speotonut $S$ r $l^{N}$ itn $($ oé $v$ ua$)$ ti $($ r $xx$ e$)$ s $\in\rightarrow$ en $\mathbb{R}vf$, $(x$:$)ap_{n}($ o $f$ u$)$ r $=$ tou $at_{n}(xu)\in+\mathbb{R}i$. $aL_{n}$ e $($ s $v)$ coeetffidceiemnêtms deepFoouurr $b$ i $e_{n}$ r. Détoannct
-
-$N N N$
+elle-même : $S_{N}(u)(x) \rightarrow u(x)$ et $S_{N}(v)(x) \rightarrow v(x)$ pour tout $x \in \mathbb{R}$. Les coefficients de Fourier étant
+donnés par des intégrales, ils sont linéaires en $f$ : $a_{n}(f) = a_{n}(u)+ia_{n}(v)$ et de même pour $b_{n}$. Donc
+$S_{N}(f) = S_{N}(u) + iS_{N}(v)$ et, pour tout $x \in \mathbb{R}$,
 
 $S_{N}(f)(x) = a_{0}(f) + \sum_{n=1}^{N}\bigl(a_{n}(f)cos(nx) + b_{n}(f)sin(nx)\bigr) -_{N}-_{\rightarrow}--_{+}-_{\infty}\rightarrow f(x).$
 
 Passage à l'écriture exponentielle. D'après la question 7, pour $n \geq 1$,
 
-$a_{n}(f)cos(nx) + b_{n}(f)sin(nx) = \bigl(c_{n}(f\bigl() + c_{-n}(f)\bigr)cos(nx) +\bigr) i\bigl(c_{n}(f) -\bigl( c_{-n}(f)\bigr)sin(nx) \bigr)$
-$= c_{n}(f) cos(nx) + isin(nx) + c_{-n}(f) cos(nx) - isin(nx)$
+$a_{n}(f)cos(nx) + b_{n}(f)sin(nx) = \bigl(c_{n}(f) + c_{-n}(f)\bigr)cos(nx) + i\bigl(c_{n}(f) - c_{-n}(f)\bigr)sin(nx)$
+$= c_{n}(f)\bigl(cos(nx) + isin(nx)\bigr) + c_{-n}(f)\bigl(cos(nx) - isin(nx)\bigr)$
 $= c_{n}(f)e^{inx} + c_{-n}(f)e^{-inx}.$
 
 Par ailleurs $a_{0}(f) = c_{0}(f)$ par définition. On obtient donc, pour tout $x \in \mathbb{R}$,
@@ -407,7 +417,8 @@ Donc
 $f(x) = c_{0}(f) + \sum_{n=1}^{+\infty} \frac{c_{0}(f)}{(n!)^{2}}e^{inx} = c_{0}(f)\sum^{+\infty} \frac{e^{inx}}{(n!)^{2}}$
 
 $\frac{n=0}{2}$
-(plaarsléarireècgolenvdeergde'Aalbesmolbuemrte)n.t puisque $\vert e^{inx}/(n!)^{2}\vert = 1/(n!)$ et que $\sum1/(n!)^{2}$ converge, par exemp $\square$ le
+(la série converge absolument puisque $\vert e^{inx}/(n!)^{2}\vert = 1/(n!)$ et que $\sum1/(n!)^{2}$ converge, par exemple
+par la règle de d'Alembert). $\square$
 
 **Commentaire du correcteur.** Le point sensible est le statut du théorème de Dirichlet : au
 programme de TSI, il est énoncé pour des fonctions à valeurs réelles. Le séparer en partie réelle
@@ -509,7 +520,8 @@ $a_{n}(g)$. On reconnaît alors $S_{N}(g)$, et le cours donne que le projeté r�
 orthogonale de vecteurs non nuls, donc libre, et génératrice par définition de $V_{N}$). La formule du
 projeté orthogonal en base orthogonale donne
 
-$p_{V_{N}}(g) = \frac{\varphi(g,e_{0})}{\Vert e_{0}\Vert^{2}}e_{0} + \sum_{n=1}^{N}\bigl(\frac{\varphi(g,e_{n})}{\Vert e_{n}\Vert^{2}}e_{n} + \frac{\varphi(g,f_{n})}{\Vert f_{n}\Vert^{2}}f_{n}\bigr).$
+$p_{V_{N}}(g) = \frac{\varphi(g,e_{0})}{\Vert e_{0}\Vert^{2}}e_{0} + \sum_{n=1}^{N} \frac{\varphi(g,e_{n})}{\Vert e_{n}\Vert^{2}}e_{n} + \frac{\varphi(g,f_{n})}{\Vert f_{n}\Vert^{2}}f_{n} .$
+$\bigl( \bigr)$
 
 Or $\frac{\varphi(g,e_{0})}{\Vert e_{0}\Vert^{2}} = \frac{1}{2\pi} \int_{0}^{2\pi} g(t)dt = a_{0}(g)$, et pour $n \geq 1$, comme $\Vert e_{n}\Vert^{2} = \Vert f_{n}\Vert^{2} = \frac{1}{2}$,
 
@@ -543,20 +555,25 @@ coefficients converge. Il suffit donc, pour prouver la divergence, d'exhiber un 
 diverge. Les deux matrices proposées sont d'ordre fini pour la multiplication ( $A^{2} = I_{2}$, $B^{3} = I_{2}$), ce
 qui rend les puissances périodiques et non constantes.
 
-**Rédaction.** Cas de $A$. Un calcul direct donne $A^{2} = \bigl(01 10\bigr)^{2} = \bigl(10 01\bigr) = I_{2}$. Par récurrence
-
+$2 \bigl(0 1\bigr)^{2} \bigl(1 0\bigr)$
+**Rédaction.** Cas de $A$. Un calcul direct donne $A = = = I_{2}$. Par récurrence
+$1 0 0 1$
 immédiate, $A^{2k} = I_{2}$ et $A^{2k+1} = A$ pour tout $k \in \mathbb{N}$. Le coefficient en position $(1,1)$ de $A^{k}$ vaut donc
 $1$ si $k$ est pair et $0$ si $k$ est impair : la suite $(m_{k,1,1})_{k\in\mathbb{N}}$ possède deux valeurs d'adhérence distinctes,
 $0$ et $1$, donc diverge. Par définition de la convergence d'une suite de matrices, $(A^{k})_{k\in\mathbb{N}}$ diverge.
-Cas de $B$. On reconnaît $cos\bigl(\frac{2\pi}{3}\bigr) = -\frac{1}{2}$ et $sin\bigl(\frac{2\pi}{3}\bigr) = \sqrt{3}_{2}$, donc
+$\sqrt{3}$
+Cas de $B$. On reconnaît $cos\bigl(\frac{2\pi}{3}\bigr) = -\frac{1}{2}$ et $sin\bigl(\frac{2\pi}{3}\bigr) = 2$ , donc
 
-$B = \bigl(csoins\theta\theta -cosisn\theta\theta\bigr)$ avec $\theta = \frac{2\pi}{3}.$
+$\bigl(cos\theta -sin\theta\bigr)$
+$B =$ avec $\theta = \frac{2\pi}{3}.$
+$sin\theta cos\theta$
 
-Le produit d $\bigl($ e $c$ d $o$ e $s$ u $k$ x $\theta$ mat$-$ ri $s$ c $i$ e $n$ s $(k$ d $\theta$ e$)$ r $\bigr)$ otation étant la rotation de la somme des angles, une récurrence
-donne $B^{k} = sin\left(k\theta\right) cos(k\theta)$ . En particulier $B^{3} = I_{2}$ (rotation d'angle $2\pi$). Le coefficient $(1,1)$
-
-ndoen $Bc^{k}$ onvastuatn $c$ te $o$, $s\bigl($ d $\frac{2k\pi}{3}$ onc $\bigr)$,dqivueirgpernented. Asuicncseis $($ s $B$ i $v_{k}$ e$)$ mentdlievsevrgaele.urs $1,-\frac{1}{2},-\frac{1}{2},1,...$ : la suite est périodique
-$k\in\mathbb{N}$
+Le produit de deux matrices de rotation étant la rotation de la somme des angles, une récurrence
+$k \bigl(cos\left(k\theta\right) -sin(k\theta)\bigr) 3$
+donne $B =$ . En particulier $B = I_{2}$ (rotation d'angle $2\pi$). Le coefficient $(1,1)$
+$sin k\theta cos(k\theta)$
+de $B^{k}$ vaut $cos\bigl(\frac{2k\pi}{3}\bigr)$, qui prend successivement les valeurs $1,-\frac{1}{2},-\frac{1}{2},1,...$ : la suite est périodique
+non constante, donc divergente. Ainsi $(B^{k})_{k\in\mathbb{N}}$ diverge.
 
 Les suites $(A^{k})$ et $(B^{k})$ divergent.
 
@@ -583,7 +600,8 @@ alors celui de $D$, scindé sur $\mathbb{R}$, donc $Sp(A) = \{\mu_{1},...,\mu_{n
 formé de réels. Une récurrence immédiate donne $A^{k} = PD^{k}P^{-1}$ et $D^{k} = Diag_{n,n}(\mu_{1}^{k},...,\mu_{n}^{k})$.
 
 Lemme scalaire. Pour $\mu \in \mathbb{R}$, la suite $(\mu^{k})_{k\in\mathbb{N}}$ converge si et seulement si $\mu \in] - 1,1]$. En effet :
-dsio $\vert$ n $\mu$ c $\vert$ d $<$ iv $1$ eragleor;ssi $\mu\vert^{k}\mu\rightarrow\vert >01$; asilo $\mu$ rs $=\vert\mu1\vert_{k}$ al $\rightarrow$ ors $+\mu\infty^{k}=$ et $1$ la $\rightarrow$ su $1$ it;esin' $\mu$ es $=$ t p$-$ a $1$ s lbaosrnuéitee, vdaountcadlitveerrngaet.ivement $1$ et $-1$
+si $\vert\mu\vert < 1$ alors $\mu^{k} \rightarrow 0$; si $\mu = 1$ alors $\mu^{k} = 1 \rightarrow 1$; si $\mu = -1$ la suite vaut alternativement $1$ et $-1$
+donc diverge; si $\vert\mu\vert > 1$ alors $\vert\mu\vert^{k} \rightarrow +\infty$ et la suite n'est pas bornée, donc diverge.
 
 Sens direct. Supposons $(A^{k})$ convergente. En appliquant le résultat admis avec les matrices fixes
 $P^{-1}$ (à gauche) et $P$ (à droite), la suite $(P^{-1}A^{k}P)_{k} = (D^{k})_{k}$ converge. Par définition, chaque suite
@@ -625,16 +643,18 @@ est ici réel, sans quoi l'inclusion $Sp(A) \subset] - 1,1]$ n'aurait pas de sen
 Pour les valeurs propres, on remarque que $2A = J - I_{3}$ où $J$ est la matrice dont tous les coefficients
 valent $1$, dont le spectre est immédiat. On conclut par la question 14.
 
-**Rédaction.** Diagonalisabilité. La matrice $A = \frac{1}{2} \left(\left(011 101 110\right)\right)$ est symétrique réelle ( $A^{T} = A$).
-
+$\left(0 1 1\right)$
+**Rédaction.** Diagonalisabilité. La matrice $A = \frac{1}{2} \left(1 0 1\right)$ est symétrique réelle ( $A^{T} = A$).
+$1 1 0$
 D'après le théorème spectral, elle est diagonalisable sur $\mathbb{R}$ (et même par une matrice orthogonale).
 Spectre. Notons $J \in \mathcal{M}_{3}(\mathbb{R})$ la matrice dont tous les coefficients valent $1$, de sorte que $2A = J-I_{3}$.
-sPporoiostpo $A$ rnes $x$. $w$ P $=$ a $=$ r$-$ a $\bigl(_{\frac{1}{2}}$ i $1$ l $x$ le.uL $1$ r'sh,y $1$ sp $\bigr)i^{T}$ e $x$ r.pO $=$ lann $(x$ a $H_{1}J,x=w_{2},=\{xx_{3}3)^{T}w+$,v $x$ déroi $+$ nfice $x2xA_{1}=w+0=x\}_{2}$, $3+$ d $w$ e $x-d_{3}$ i $w$ m $=$ e $=0$ n,si $2$ ao $w$ lno,r $2$ ss,o $J$ iet $x$ st $A=$ d $w$ o $0$ n $=$ cd $w$ oconnc:t $1$ e $2$ n $A$ eus $x$ td $=$ vaanl$-$ seu $x$ ler,
-
-$1 2 3$
+Posons $w = \bigl(1 1 1\bigr)^{T}$. On a $Jw = 3w$, donc $2Aw = 3w - w = 2w$, soit $Aw = w$ : $1$ est valeur
+propre. Par ailleurs, si $x = (x_{1},x_{2},x_{3})^{T}$ vérifie $x_{1} + x_{2} + x_{3} = 0$, alors $Jx = 0$ donc $2Ax = -x$,
+soit $Ax = -\frac{1}{2}x$. L'hyperplan $H = \{x_{1} + x_{2} + x_{3} = 0\}$, de dimension $2$, est donc contenu dans le
 sous-espace propre associé à $-\frac{1}{2}$. Comme $dimH = 2$ et que le sous-espace propre associé à $1$ contient
 
-$w \in/ H$, on a $\Bigl\{ \Bigr\}$
+$w \in/ H$, on a
+$\Bigl\{ \Bigr\}$
 $\mathcal{M}_{3,1}(\mathbb{R}) = \mathbb{R}w \oplus H, Sp(A) = 1,-\frac{1}{2} .$
 
 (Ces deux sous-espaces propres, de dimensions $1$ et $2$, engendrent bien tout l'espace, ce qui redémontre au passage la diagonalisabilité.)
@@ -644,10 +664,11 @@ diagonalisable sur $\mathbb{R}$, la question 14 s'applique :
 $A$ est diagonalisable sur $\mathbb{R}$ et $(A^{k})_{k\in\mathbb{N}}$ converge.
 
 $\square$
-s **R** p **e** e **m** ctr **a** a **r** u **q** x **u** a **e** s**.** soOcniéspeàu $1$ t emtê$-m_{\frac{1}{2}}$ e,iddoenntcifi $Ae_{k}$ r $\rightarrow$ la $p$ lim $=$ i $t_{\frac{1}{3}}$ e $J$:. $A^{k} = p + \bigl( - \frac{1}{2}\bigr)^{k}q$ où $p$ et $q$ sont les projecteurs
+**Remarque.** On peut même identifier la limite : $A^{k} = p + \bigl( - \frac{1}{2}\bigr)^{k}q$ où $p$ et $q$ sont les projecteurs
+spectraux associés à $1$ et $-\frac{1}{2}$, donc $A^{k} \rightarrow p = \frac{1}{3}J$.
 
-**C** $\chi$ **o** $($ **m** $X$ **m**$)$ **e** $=$ **nt** $(X$ **air**$-$ **e** $1$ **d**$)\bigl($ **u** $X$ **c** $+$ **o** $r_{\frac{1}{2}}$ **r** $\bigr)e_{2}$ **c**, **t** o **e** u **ur** l**.**'astDuecuex $2A$ vo $=$ ies $J$ s$-$'off $I$ re.nLta:selecocnadlecuelstdbuiepnoplylnuôsmraepicdaeraecttéérviistteiqluees
-$A 3$
+**Commentaire du corr** $e_{2}$ **cteur.** Deux voies s'offrent : le calcul du polynôme caractéristique
+$\chi_{A}(X) = (X - 1)\bigl(X + \frac{1}{2}\bigr)$ , ou l'astuce $2A = J - I_{3}$. La seconde est bien plus rapide et évite les
 erreurs de développement de déterminant $3 \times 3$. Dans les deux cas, la diagonalisabilité doit être
 justifiée par le théorème spectral (le polynôme caractéristique a une racine double : sans argument
 supplémentaire, on ne peut pas conclure à partir de lui seul, il faudrait calculer la dimension du
@@ -676,29 +697,38 @@ $\bullet Av = -v$ équivaut à $v_{2} = -v_{1}$, $v_{3} = -v_{2}$ et $v_{1} + v_
 $v = (1,-1,1)^{T}v_{1}$ et la troisième est alors vérifiée. On prend $v = (1,-1,1)^{T}$.
 $\bullet Aw = v -w$ s'écrit $(A+I_{3})w = v$, c'est-à-dire $(w_{1} +w_{2}, w_{2} +w_{3}, w_{1} +w_{2})^{T} = (1,-1,1)^{T}$. Le
 système se réduit à $w_{1}+w_{2} = 1$ et $w_{2}+w_{3} = -1$ (la troisième équation est identique à la première);
-en prenant $w_{2} =\left(0$ on obtient $\right)w = (1,0,-1)^{T}$.
+en prenant $w_{2} = 0$ on obtient $w = (1,0,-1)^{T}$.
 
-$1 1 1$
-Posons $P = \left(11 -11 -01\right)$, dont les colonnes sont $u,v,w$. Son déterminant vaut
+$\left(1 1 1 \right)$
+Posons $P = \left(1 -1 0 \right)$, dont les colonnes sont $u,v,w$. Son déterminant vaut
+$1 1 -1$
 
 $detP = 1\bigl((-1)(-1) - 0 \cdot 1\bigr) - 1\bigl(1 \cdot (-1) - 0 \cdot 1\bigr) + 1\bigl(1 \cdot 1 - (-1) \cdot 1\bigr) = 1 + 1 + 2 = 4 /= 0,$
 
 donc $P$ est inversible. Par construction des colonnes,
 
-$AP = \left(\left(111 --111 -201\right)\right) = PT,$
+$\left(1 -1 0 \right)$
+$AP = \left(1 1 -1\right) = PT,$
+$1 -1 2$
 
 ce que l'on vérifie directement (les colonnes de $AP$ sont $Au = u$, $Av = -v$, $Aw = v - w$ ; celles de
 $PT$ sont $u$, $-v$, $v - w$). D'où $A = PTP^{-1}$ :
 
-$A$ et $T$ sont semblables, via $P = \left(\left(111 -111 -101\right)\right).$
+$\left(1 1 1 \right)$
+$A$ et $T$ sont semblables, via $P = \left(1 -1 0 \right).$
+$1 1 -1$
 
-Convergence. Écrivons le bloc $2 \times 2$ inférieur de $T$ sous la forme $N = \bigl(-01 -11\bigr) = -I_{2} + F$
-
-avec $F = \bigl(00 10\bigr)$. Comme $F^{2} = 0$ et que $-I_{2}$ commute avec $F$, la formule du binôme donne
-
+$\bigl(-1 1 \bigr)$
+Convergence. Écrivons le bloc $2 \times 2$ inférieur de $T$ sous la forme $N = = -I_{2} + F$
+$0 -1$
+$\bigl(0 1\bigr) 2$
+avec $F =$ . Comme $F = 0$ et que $-I_{2}$ commute avec $F$, la formule du binôme donne
+$0 0$
 $N^{k} = (-1)^{k}I_{2} + k(-1)^{k-1}F$, donc
 
-$T^{k} = \left(\left(010 (-001)^{k} (-(-1)01^{k})_{k}^{-1}k\right)\right).$
+$\left(1 0 0 \right)$
+$T^{k} = \left(0 (-1)^{k} (-1)^{k-1}k\right).$
+$0 0 (-1)^{k}$
 
 Le coefficient en position $(2,3)$ vaut $(-1)^{k-1}k$, dont la valeur absolue tend vers $+\infty$ : la suite $(T^{k})$
 diverge. Si $(A^{k})$ convergeait, alors, par le résultat admis appliqué avec les matrices fixes $P^{-1}$ et $P$,
@@ -708,16 +738,16 @@ la suite $(A^{k})_{k\in\mathbb{N}}$ diverge.
 
 $\square$
 
-**Remarque.** La question 14 ne s'a $\left($ pp $1$ liq $1$ ue $0$ p $\right)$ as ici : $A$ n'est pas diagonalisable. En effet $\chi_{A} = (X -$
-
-$1)(X + 1)^{2}$ tandis que $A + I_{3} = \left(01 11 10\right)$ est de rang $2$ (ses première et troisième lignes sont
-
+**Remarque.** La question 14 ne s'applique pas ici : $A$ n'est pas diagonalisable. En effet $\chi_{A} = (X -$
+$\left(1 1 0\right)$
+$1)(X + 1)^{2}$ tandis que $A + I_{3} = \left(0 1 1\right)$ est de rang $2$ (ses première et troisième lignes sont
+$1 1 0$
 égales), donc le sous-espace propre associé à $-1$ est de dimension $1 < 2$. C'est bien pour cela que
 l'énoncé passe par $T$.
 
 **Commentaire du correcteur.** La tentation est de conclure à la similitude par « même polynôme
-caractéristique » : c'est faux en général (deux m $\bigl($ a $1$ tric $1$ e $\bigr)$ s peuvent partager leur polynôme caractéris-
-
+caractéristique » : c'est faux en général (deux matrices peuvent partager leur polynôme caractéris-
+$\bigl(1 1\bigr)$
 tique sans être semblables, par exemple $I_{2}$ et ). La seule preuve accessible en TSI est la
 $0 1$
 construction explicite de $P$, colonne par colonne, à partir de la lecture de $T$ ; il faut alors impérativement vérifier que $detP /= 0$. Pour la seconde partie, l'erreur serait d'appliquer la question 14 : son
@@ -736,7 +766,8 @@ et $L_{i}$ est bien défini; c'est un polynôme de degré $n$, donc $L_{i} \in \
 
 Soit $(i,k) \in \left[0,n\right]^{2}$. Si $k /= i$, alors $k$ figure parmi les indices $j$ du produit, et le facteur correspondant vaut $\frac{x_{k} - x_{k}}{x_{i} - x_{k}} = 0$ : le produit est nul. Si $k = i$, chaque facteur vaut $\frac{x_{i} - x_{j}}{x_{i} - x_{j}} = 1$, donc le
 
-produit vaut $1$. Ainsi $\Bigl\{$
+produit vaut $1$. Ainsi
+$\Bigl\{$
 $1$ si $k = i,$
 $L_{i}(x_{k}) =$
 $0$ sinon.
@@ -762,8 +793,8 @@ droite par symétrie.
 Symétrie. Évidente puisque $P(x_{k})Q(x_{k}) = Q(x_{k})P(x_{k})$.
 Positivité. $\langle P,P\rangle = \sum_{k=0}^{n} P(x_{k})^{2} \geq 0$ comme somme de carrés.
 
-chaqCuaeratcertèmree desétfinnui.l,Sduopnpcos $P$ o $($ n $x$ s $\langle)P=,P0\rangle$ p $=$ ou $0$ r.tUounte $k$ so $\in$ m $\left[$ m $0$ e$,n$ d $\right]$ e. cLaerrpéoslydneôrméeels $P$ esatdnmuellteasiinesit $n$ se $+$ ul $1$ emraecnintessi
-$k$
+Caractère défini. Supposons $\langle P,P\rangle = 0$. Une somme de carrés de réels est nulle si et seulement si
+chaque terme est nul, donc $P(x_{k}) = 0$ pour tout $k \in \left[0,n\right]$. Le polynôme $P$ admet ainsi $n+1$ racines
 deux à deux distinctes; comme $deg P \leq n$, ceci impose $P = 0$ (un polynôme non nul de degré $\leq n$
 a au plus $n$ racines).
 Les quatre propriétés étant vérifiées,
@@ -784,9 +815,13 @@ $x_{k}$ sont deux à deux distincts pour compter $n + 1$ racines distinctes.
 terme peut être non nul. On conclut par le cardinal : une famille orthonormée est libre, et $n + 1$
 vecteurs libres dans un espace de dimension $n + 1$ forment une base.
 
-**R** si **é** $k$ **d** $=$ **ac** $i$ **ti** e **o** t **n** $k$**.** $=$ S $j$ oiseimntu $i$ lt$,$ a $j$ n $\in$ ém $\left[0$ e$,$ n $n$ t. $\right]$.DDon'acprès la question 17, $L_{i}(x_{k})L_{j}(x_{k})$ est nul sauf éventuellement
+**Rédaction.** Soient $i,j \in \left[0,n\right]$. D'après la question 17, $L_{i}(x_{k})L_{j}(x_{k})$ est nul sauf éventuellement
+si $k = i$ et $k = j$ simultanément. Donc
 
-$\langle L_{i},L_{j}\rangle = \sum_{k=0}^{n}L_{i}(x_{k})L_{j}(x_{k}) = \Bigl\{10$ ssiin $i$ o $=$ n, $j,$
+$\langle L_{i},L_{j}\rangle = \sum_{k=0}^{n}L_{i}(x_{k})L_{j}(x_{k}) =$
+$\Bigl\{$
+$1$ si $i = j,$
+$0$ sinon,
 
 (le terme non nul est $L_{i}(x_{i})L_{i}(x_{i}) = 1$ lorsque $i = j$). La famille $(L_{0},...,L_{n})$ est donc orthonormée
 pour $\langle\cdot,\cdot\rangle$.
@@ -810,7 +845,8 @@ Gram-Schmidt à mener.
 
 **Stratégie.** Le premier point est un calcul direct utilisant la question 17. Le second est la décomposition d'un vecteur dans une base orthonormée, formule du cours.
 
-**R** so **é** n **d** t **a** n **c** u **t** ls **io** s **n** a**.** uf cSeoliueindt' $P$ ind $\in$ ic $\mathbb{R}e_{n}k[X=]i$ e:t $i \in \left[0,n\right]$. D'après la question 17, tous les termes de la somme
+**Rédaction.** Soient $P \in \mathbb{R}_{n}[X]$ et $i \in \left[0,n\right]$. D'après la question 17, tous les termes de la somme
+sont nuls sauf celui d'indice $k = i$ :
 
 $\langle L_{i},P\rangle = \sum_{k=0}^{n}L_{i}(x_{k})P(x_{k}) = L_{i}(x_{i})P(x_{i}) = P(x_{i}).$
 
@@ -821,7 +857,9 @@ $P = \sum_{i=0}^{n}\langle L_{i},P\rangle L_{i},$ c'est-à-dire $P = \sum_{i=0}^
 
 $\square$
 
-1c **R** e7 **e**)q **m**:uic **a**' **r** pe **q** rsét **u** cl **e** èe**.** dpeE.onClypenaôframtiitceusileniretterra $P$ p $u^{f}$ oxl $=$ aqtue $\sum_{i=0}^{n}$ uesrtdioen $ff$ s $(x$ 2 $a^{i}$ 1u$)L$ xe $t^{i}$ pv2oé3irn.ifitse $xP_{0}^{f},(.x.^{k}.),x=_{n}$, $f$ e $($ t $x^{k}$ c$)$'epstouler tsoeuultd $k$ a $\in$ ns $\left[0\mathbb{R},_{n}n[\right]X$ ($]$ qude'asptiroèns
+**Remarque.** En particulier $P_{f} = \sum_{i=0}^{n} f(x_{i})L_{i}$ vérifie $P_{f}(x_{k}) = f(x_{k})$ pour tout $k \in \left[0,n\right]$ (question
+17) : c'est le polynôme interpolateur de $f$ aux points $x_{0},...,x_{n}$, et c'est le seul dans $\mathbb{R}_{n}[X]$ d'après
+ce qui précède. Ce fait sert aux questions 21 et 23.
 
 **Commentaire du correcteur.** L'égalité $\langle L_{i},P\rangle = P(x_{i})$ est le mécanisme central de la partie :
 elle dit que, pour ce produit scalaire, « projeter sur $L_{i}$ » et « évaluer en $x_{i}$ » sont la même opération.
@@ -835,8 +873,8 @@ est le carré de la norme de $P_{f} - Q$ pour le produit scalaire de la question
 $\mathbb{R}_{m}[X]$, sous-espace de dimension finie, c'est projeter orthogonalement $P_{f}$ sur $\mathbb{R}_{m}[X]$; le théorème
 de meilleure approximation fournit à la fois l'existence et l'unicité.
 
-**R** $m$ **é** $+$ **da** $1$. **ct** S **i** o **o** i **n** t**.** $Q \in$ Co $\mathbb{R}m_{m}$ m $[X$ e$]m$. D' $\leq$ ap $n$ rè,s $\mathbb{R}$ l $a^{m}$ r $[X$ em$]$ aersqtueundesolausq-uesepstaicoen v2e0c,t $P$ o $r_{f}$ i $($ e $xl_{i}$ d$)$ e $=\mathbb{R}f^{n}([xX_{i})]$,pdouerdtiomuetn $i$ si $\in$ on $\left[0$ fi$,$ n $n$ i $\right]$ e,
-
+**Rédaction.** Comme $m \leq n$, $\mathbb{R}_{m}[X]$ est un sous-espace vectoriel de $\mathbb{R}_{n}[X]$, de dimension finie
+$m + 1$. Soit $Q \in \mathbb{R}_{m}[X]$. D'après la remarque de la question 20, $P_{f}(x_{i}) = f(x_{i})$ pour tout $i \in \left[0,n\right]$,
 donc
 $\langle P_{f} - Q, P_{f} - Q\rangle = \sum_{i=0}^{n}\bigl(P_{f}(x_{i}) - Q(x_{i})\bigr)^{2} = \sum_{i=0}^{n}\bigl(f(x_{i}) - Q(x_{i})\bigr)^{2} = \Vert P_{f} - Q\Vert^{2},$
 
@@ -848,7 +886,10 @@ D'après le cours, le projeté orthogonal $R = p_{\mathbb{R}m[X]}(P_{f})$ de $P_
 $\mathbb{R}_{m}[X]$ existe, appartient à $\mathbb{R}_{m}[X]$, et est l'unique élément de $\mathbb{R}_{m}[X]$ réalisant $min_{Q\in\mathbb{R}m[X]} \Vert P_{f} -Q\Vert$.
 Par conséquent :
 
-$\exists!R \in \mathbb{R}_{m}[X], \sum_{i=0}^{n}\bigl(f(x_{i}) - R(x_{i})\bigr)^{2} =_{Q\in}m_{\mathbb{R}m}in_{[X]}\Bigl(\sum_{i=0}^{n}\bigl(f(x_{i}) - Q(x_{i})\bigr)^{2}\Bigr), R = p_{\mathbb{R}m[X]}(P_{f}).$
+$\exists!R \in \mathbb{R}_{m}[X], \sum_{i=0}^{n}\bigl(f(x_{i}) - R(x_{i})\bigr)^{2} = min \sum_{i=0}^{n}\bigl(f(x_{i}) - Q(x_{i})\bigr)^{2} , R = p_{\mathbb{R}m[X]}(P_{f}).$
+$\Bigl( \Bigr)$
+
+$Q\in\mathbb{R}m[X]$
 
 $\square$
 
@@ -874,8 +915,8 @@ zéro dans $[a,b]$ ».
 Initialisation ( $n = 0$). Soit $g \in \mathcal{C}^{1}([a,b],\mathbb{R})$ ayant deux zéros distincts $c < d$ dans $[a,b]$. La
 fonction $g$ est continue sur $[c,d]$, dérivable sur $]c,d[$ et $g(c) = g(d) = 0$ : le théorème de Rolle fournit
 $\xi \in]c,d[\subset [a,b]$ tel que $g^{\prime}(\xi) = 0$. Donc $H_{0}$ est vraie.
-deuxHédriésdtiintéc.tsS,oqitue $n$ l $\in$'on $\mathbb{N}$ otredloqnunee $H$: $nc_{0}$ s $<$ oit $c_{1}$ vr $<$ aie $\cdot$. $\cdot\cdot$ S $<$ oit $c_{n}g_{+}\in_{2}$, $\mathcal{C}t^{n}o^{+}$ u $s^{2}($ d $[a$ a$,$ n $b$ s$],[\mathbb{R}a,)b$ p$]$.oPssoéudracnhta $n$ qu $+$ e $3j$ z $\in$ ér $\left[$ o $0$ s$,n$ de $+$ ux $1\right]$ à,
-
+Hérédité. Soit $n \in \mathbb{N}$ tel que $H_{n}$ soit vraie. Soit $g \in \mathcal{C}^{n+2}([a,b],\mathbb{R})$ possédant $n + 3$ zéros deux à
+deux distincts, que l'on ordonne : $c_{0} < c_{1} < \cdot\cdot\cdot < c_{n+2}$, tous dans $[a,b]$. Pour chaque $j \in \left[0,n + 1\right]$,
 la fonction $g$ est continue sur $[c_{j},c_{j+1}]$, dérivable sur $]c_{j},c_{j+1}[$ et $g(c_{j}) = g(c_{j+1}) = 0$ : le théorème de
 
 Rolle fournit $d_{j} \in]c_{j},c_{j+1}[$ tel que $g^{\prime}(d_{j}) = 0$. Les intervalles $]c_{j},c_{j+1}[$ étant deux à deux disjoints,
@@ -918,8 +959,9 @@ calcule cette dérivée en remarquant que $P_{f} = 0$ et que $\prod(t - x_{i})$ 
 **Rédaction.** Les $n+2$ zéros. Le réel $K$ est bien défini car $x /= x_{i}$ pour tout $i$, donc $\prod_{i=0}^{n}(x-x_{i}) /= 0$.
 La fonction $W : t \mapsto f(t) - P_{f}(t) - K \prod_{i=0}^{n}(t - x_{i})$ est de classe $\mathcal{C}^{n+1}$ sur $[a,b]$ (somme de $f \in \mathcal{C}^{n+1}$
 et de fonctions polynomiales).
-le faPcoteuurr $k$ n $\in$ ul $\left[x0,n-\right]$ : $xP,_{f}$ d $(xo_{k}$ n$)$ c $=Wf((xx_{k}))=$ (r $0$ e.mPaarqruaeilldeeurlas,qpuaerstdioéfinn2it0i)onetdlee p $K$ ro, duit $\prod_{i}(x_{k} -x_{i})$ contient
-$k k k$
+Pour $k \in \left[0,n\right]$ : $P_{f}(x_{k}) = f(x_{k})$ (remarque de la question 20) et le produit $\prod_{i}(x_{k} -x_{i})$ contient
+le facteur nul $x_{k} - x_{k}$, donc $W(x_{k}) = 0$. Par ailleurs, par définition de $K$,
+
 $W(x) = f(x) - P_{f}(x) - K \prod_{i=0}^{n}(x - x_{i}) = f(x) - P_{f}(x) - \bigl(f(x) - P_{f}(x)\bigr) = 0.$
 
 Comme $x /= x_{k}$ pour tout $k$ et que les $x_{k}$ sont deux à deux distincts, les réels $x_{0},...,x_{n},x$ sont $n+2$
@@ -959,8 +1001,8 @@ avant de l'utiliser. (ii) Compter correctement les zéros : $n + 1$ nœuds plus 
 $x$ est distinct des nœuds — c'est l'hypothèse de l'énoncé, il faut la citer. (iii) Le calcul de $W^{(n+1)}$
 $(n+1)$
 est le point où l'on gagne ou perd la question : $P_{f} = 0$ parce que $deg P_{f} \leq n$, et la dérivée
-$($ p $n$ ou $+$ r $1n)$-i $=$ èm $0$ e(du'nunsepuollynnœôumde),ulnaitfaoirrme udleedreegdroén $n$ ne $+f1(x$ va$)$ u$-$ t $(fn(x+_{0})1)=!$ — $(x$ p$-$ as $x(_{0}n)f+_{\prime}(1\xi\right)$,,pca'ess $n$ t-$!$ à.-Udnirecol'nétgraôllieté:
-
+$(n+1)$-ième d'un polynôme unitaire de degré $n+1$ vaut $(n+1)!$ — pas $(n+1\right)$, pas $n!$. Un contrôle :
+pour $n = 0$ (un seul nœud), la formule redonne $f(x) - f(x_{0}) = (x - x_{0})f^{\prime}(\xi$ , c'est-à-dire l'égalité
 des accroissements finis.
 ## Partie D — Régression linéaire et moindres carrés
 
@@ -969,16 +1011,22 @@ des accroissements finis.
 **Question 24**
 
 **Stratégie.** On commence par identifier $E(a,b)$ à un carré de norme : c'est la réécriture matricielle
-dvmeeicmntioamrniudemléed.seaLn'desinmasueemncusbinolencadfilécncurileit.dpeLaedrét $A$ rhi $\bigl($ v $é^{a b}$ éo $\bigr)$ ersèq,mueaetnsddaen $(a$ sm$,$ ae $b$ vi$)$ lolpeiruarràceoduaisprctpur $\mathbb{R}$ to $e^{2}$ xriemlsatacteoixomancptadecominteénn.et a $C$ l $o$ o $l$ r $($ s $A$ l$)$',exsoisutse-necsepadcue
+demandée. L'ensemble décrit par $A\bigl(_{b}^{a}\bigr)$ quand $(a,b)$ parcourt $\mathbb{R}^{2}$ est exactement $Col(A)$, sous-espace
+vectoriel de dimension finie. Le théorème de meilleure approximation donne alors l'existence du
+minimum sans aucun calcul de dérivées, et sans avoir à discuter la compacité.
 
 **Rédaction.** Notons $C_{1} = (1,...,1)^{T}$ et $C_{2} = (x_{1},...,x_{n})^{T}$ les deux colonnes de $A$. Pour $(a,b) \in$
 $\mathbb{R}^{2}$, la $i$-ième composante de $A\bigl(_{b}^{a}\bigr) - Y$ vaut $a + bx_{i} - y_{i}$, donc
 
-$\Vert A\bigl(ab\bigr) - Y \Vert_{2}^{2} = \sum_{i=1}^{n}\bigl(a + bx_{i} - y_{i}\bigr)^{2} = \sum_{i=1}^{n}\bigl(y_{i} - a - bx_{i}\bigr)^{2} = E(a,b).$
+$\Vert A - Y \Vert = \sum_{i=1}^{n}\bigl(a + bx_{i} - y_{i}\bigr) = \sum_{i=1}^{n}\bigl(y_{i} - a - bx_{i}\bigr) = E(a,b).$
+$\bigl(a\bigr) 2 2 2$
+$b 2$
 
 Par ailleurs $A\bigl(_{b}^{a}\bigr) = aC_{1} + bC_{2}$, donc
 
-$\Bigl\{A\bigl(ab\bigr) : (a,b) \in \mathbb{R}^{2}\Bigr\} = Vect(C_{1},C_{2}) = Col(A),$
+$\Bigl\{ \bigl(a\bigr) 2\Bigr\}$
+$A : (a,b) \in \mathbb{R} = Vect(C_{1},C_{2}) = Col(A),$
+$b$
 
 sous-espace vectoriel de $\mathcal{M}_{n,1}(\mathbb{R})$, de dimension finie. D'après le cours, la distance de $Y$ à $Col(A)$
 est atteinte : il existe un unique $z_{0} = p_{Col(A)}(Y ) \in Col(A)$ tel que
@@ -986,14 +1034,16 @@ est atteinte : il existe un unique $z_{0} = p_{Col(A)}(Y ) \in Col(A)$ tel que
 $\Vert z_{0} - Y \Vert_{2} = min \Vert z - Y \Vert_{2}.$
 $z\in Col(A)$
 
-Comme $z_{0} \in Col(A)$, il existe $(a_{0},b_{0}) \in \mathbb{R}^{2} \bigl(a_{a}$ v $\bigr)$ ec $A\bigl(_{b0}^{a0}\bigr) = z_{0}$. Pour tout $(a,b) \in \mathbb{R}^{2}$, le vecteur $A\bigl(_{b}^{a}\bigr)_{2}$
-appartient à $Col(A)$, donc $\Vert z_{0} - Y \Vert_{2} \leq \Vert A b - Y \Vert_{2}$, d'où en élevant au carré (la fonction $t \mapsto t$
+Comme $z_{0} \in Col(A)$, il existe $(a_{0},b_{0}) \in \mathbb{R}^{2}$ avec $A\bigl(_{b0}^{a0}\bigr) = z_{0}$. Pour tout $(a,b) \in \mathbb{R}^{2}$, le vecteur $A\bigl(_{b}^{a}\bigr)$
+appartient à $Col(A)$, donc $\Vert z_{0} - Y \Vert_{2} \leq \Vert A\bigl(_{b}^{a}\bigr) - Y \Vert_{2}$, d'où en élevant au carré (la fonction $t \mapsto t^{2}$
 est croissante sur $\mathbb{R}^{+}$) :
 $E(a_{0},b_{0}) = \Vert z_{0} - Y \Vert_{2}^{2} \leq E(a,b).$
 
 Ainsi $E$ admet un minimum sur $\mathbb{R}^{2}$, atteint en $(a_{0},b_{0})$, et
 
-$m =_{(a}m_{,b)}i_{\in}n_{\mathbb{R}^{2}} E(a,b) =_{(a}m_{,b)}i_{\in}n_{\mathbb{R}^{2}} \Vert A\bigl(ab\bigr) - Y \Vert_{2}^{2} = \Vert Y - p_{Col(A)}(Y )\Vert_{2}^{2}.$
+$\bigl(a\bigr) 2 2$
+$m = min 2 E(a,b) = min 2 \Vert A - Y \Vert = \Vert Y - p_{Col(A)}(Y )\Vert_{2}.$
+$(a,b)\in\mathbb{R} (a,b)\in\mathbb{R} b 2$
 
 $\square$
 
@@ -1001,8 +1051,9 @@ $\square$
 partie fermée bornée, on ne peut donc pas invoquer directement le théorème « une fonction continue
 sur un fermé borné atteint ses bornes ». Deux voies correctes existent : la voie géométrique ci-dessus
 (projection orthogonale sur $Col(A)$), qui est la plus courte et celle que le sujet suggère par sa notation
-sdmeeartdarémicclieaenlrleeerr;àaovuuoniurdntiersoqvuuoveiéefeuarnnmamléyibtnioqimruneuém.oCù:elu'qonnuipmonieonntvtarcuertitqiruqieeune $E$,ne $($'n $a$ e$,$ sr $b$ te$)$ vp $\rightarrow$ aansc $+$ nhée $\infty$ c,ecsq'seuasaitrneddm'a $\Vert$ enn $($ n $a$ tu$,$ ul $b$ en$)$ r $\Vert$ ele $\rightarrow$ xtgrr $+$ eam $\infty$ duiemnpt,oueettr
-
+matricielle; ou une voie analytique où l'on montre que $E(a,b) \rightarrow +\infty$ quand $\Vert(a,b)\Vert \rightarrow +\infty$ pour
+se ramener à un disque fermé borné. Ce qui ne vaut rien, en revanche, c'est d'annuler le gradient et
+de déclarer avoir trouvé un minimum : un point critique n'est pas nécessairement un extremum, et
 la question 26 n'aurait plus de sens. Attention aussi à la mise au carré : l'énoncé demande $\Vert \cdot \Vert_{2}^{2}$ et
 non $\Vert \cdot \Vert_{2}$.
 
@@ -1013,24 +1064,28 @@ et $(1,...,1)$ — d'où l'hypothèse de non-colinéarité de l'énoncé.
 
 **Rédaction.** On calcule
 
-$A_{T}A = \bigl(x1 x1 \cdot\cdot\cdot\cdot\cdot\cdot x1 \bigr)\left(\left(11$.. $xx$.. $2^{1}\right)\right) = \Bigl( n \sum_{k=1}^{n} xk_{2}\Bigr),$
-
-$1 2 n \left(1$. $x$. $\right) \sum_{k=1}^{n} xk \sum_{k=1}^{n} x_{k}$
-
-$n$
+$\left(1 x_{1}\right)$
+$T \bigl( 1 1 \cdot\cdot\cdot 1 \bigr) 1 x2 \Bigl( n \sum_{k=1}^{n} x_{k}\Bigr)$
+$A A = \left($. . $\right) = 2 ,$
+$x_{1} x_{2} \cdot\cdot\cdot x_{n}$ .. .. $\sum_{k=1}^{n} x_{k} \sum_{k=1}^{n} x_{k}$
+$\left( \right)$
+$1 x_{n}$
 
 d'où
-$det\bigl(A^{T}A\bigr) = n\Bigl(\sum_{k=1}^{2}^{n}x_{k}\Bigr) - \Bigl(\sum_{k=1}^{n}x_{k}\Bigr)^{2} .$
+$\Bigl( n \Bigr) \Bigl( \Bigr)^{2}$
+$det\bigl(A^{T}A\bigr) = n \sum_{k=1}^{2}x_{k} - \sum_{k=1}^{n}x_{k} .$
 
 Munissons $\mathbb{R}^{n}$ (identifié à $\mathcal{M}_{n,1}(\mathbb{R})$) de son produit scalaire canonique et posons $X = (x_{1},...,x_{n})$
 et $U = (1,...,1)$. L'inégalité de Cauchy-Schwarz donne
 
-$\langle X,U\rangle^{2} \leq \Vert X\Vert_{2}^{2} \Vert U\Vert_{2}^{2},$ c'est-à-dire $\Bigl(\sum_{k=1}^{n}x_{k}\Bigr)^{2} \leq \Bigl(\sum_{k=1}^{2}^{n}x_{k}\Bigr) \cdot n,$
+$\Bigl( \Bigr)^{2} \Bigl( n \Bigr)$
+$\langle X,U\rangle^{2} \leq \Vert X\Vert_{2}^{2} \Vert U\Vert_{2}^{2},$ c'est-à-dire $\sum_{k=1}^{n}x_{k} \leq \sum_{k=1}^{2}x_{k} \cdot n,$
 
 avec égalité si et seulement si la famille $(X,U)$ est liée. Or l'énoncé suppose que $(x_{1},...,x_{n})$ n'est pas
 colinéaire à $(1,...,1)$; comme $U /= 0$, la famille $(X,U)$ n'est donc pas liée et l'inégalité est stricte :
 
-$\Bigl(\sum_{k=1}^{n}x_{k}\Bigr)^{2} < n\sum_{k=1}^{2}^{n}x_{k},$ soit $det\bigl(A^{T}A\bigr) > 0.$
+$\Bigl( \Bigr)^{2} n$
+$\sum_{k=1}^{n}x_{k} < n\sum_{k=1}^{2}x_{k},$ soit $det\bigl(A^{T}A\bigr) > 0.$
 
 $\square$
 
@@ -1045,7 +1100,9 @@ non-colinéarité directement : autant l'utiliser telle quelle.
 **Question 26**
 
 **Stratégie.** $E$ est polynomiale en $(a,b)$ donc de classe $\mathcal{C}^{1}$ sur l'ouvert $\mathbb{R}^{2}$ ; on calcule ses deux
-dv $A$ i $é_{T}$ ern $A$ ivt $z$ éde $=$ es lp $A$ a $a_{T}$ qr $Y$ tuieesleltseitsondeet2C4o;nracmroemecromnden'aaupîntrèelsaxltafroeqrmmuueemstmiosauntrr2iu5cn,ielol'luuenv $2$ iec $A$ rit $t^{T}$ ée $($ ss $A$ tu $\bigl($ iu $t^{a b}$ n. $\bigr)$ p$-$ oi $Y$ nt$)$.crLi'teiqxuiset,enetcequdeulemsiynsimtèumme
+dérivées partielles et on reconnaît la forme matricielle $2A^{T}(A\bigl(_{b}^{a}\bigr) - Y )$. L'existence du minimum
+vient de la question 24; comme un extremum sur un ouvert est un point critique, et que le système
+$A^{T}Az = A^{T}Y$ est de Cramer d'après la question 25, l'unicité suit.
 
 **Rédaction.** Gradient. La fonction $E$ est polynomiale en $(a,b)$, donc de classe $\mathcal{C}^{1}$ sur $\mathbb{R}^{2}$. En
 dérivant terme à terme :
@@ -1056,14 +1113,17 @@ $\frac{\partial E}{\partial b}(a,b) = \sum_{i=1}^{n}2\bigl(y_{i} - a - bx_{i}\bi
 
 Or le vecteur $A^{T}\bigl(A\bigl(_{b}^{a}\bigr) - Y \bigr)$ a pour composantes $\sum_{i=1}^{n}(a + bx_{i} - y_{i})$ et $\sum_{i=1}^{n} x_{i}(a + bx_{i} - y_{i})$. Donc
 
-$\left(\left( \sum_{i=1}^{n}(y_{i} - a - bx_{i}) \right)\right) \bigl( T \bigl(a\bigr) T \bigr)$
+$\sum_{i=1}^{n}(y_{i} - a - bx_{i})$
+$\left( \right)$
 
-$\nabla E(a,b) = -2 = 2 A A - A Y .$
-$\left(\sum_{i=1}^{n}x_{i}(y_{i} - a - bx_{i})\right) b$
+$\nabla E(a,b) = -2\left( \right) = 2 A A - A Y .$
+$\bigl( T \bigl(a\bigr) T \bigr)$
+$\left(\sum_{i=1}^{n}x_{i}(y_{i} - a - bx_{i})\right)$
+$b$
 
 Point critique. Si $(a_{0},b_{0})$ est un point critique de $E$, alors $\nabla E(a_{0},b_{0}) = 0$, c'est-à-dire, en divisant
-par $2$, $\bigl( \bigr)$
-$T a_{0} T$
+par $2$,
+$T \bigl(a_{0}\bigr) T$
 $A A = A Y.$
 $b_{0}$
 
@@ -1076,7 +1136,9 @@ $\mathbb{R}^{2}$ est un ouvert et que $E$ est de classe $\mathcal{C}^{1}$, ce mi
 critique : $\nabla E(c,d) = 0$, donc $(c,d) = z^{\ast}$. Réciproquement, tout point où le minimum est atteint est
 un point critique, donc égal à $z^{\ast}$ : le point de minimum est unique. Ainsi
 
-$\exists!(c,d) \in \mathbb{R}^{2}, E(c,d) =_{(a}m_{,b)}i_{\in}n_{\mathbb{R}^{2}} E(a,b), \bigl(dc\bigr) = (A^{T}A)^{-1}A^{T}Y.$
+$2 \bigl(c\bigr) T -_{1} T$
+$\exists!(c,d) \in \mathbb{R} , E(c,d) = min 2 E(a,b), = (A A) A Y.$
+$(a,b)\in\mathbb{R} d$
 
 $\square$
 
@@ -1088,7 +1150,8 @@ $y_{i} - c - dx_{i}$
 $x$
 
 **Figure 6** – La droite des moindres carrés : on minimise la somme des carrés des écarts verticaux
-(deonntpoleinctailrlréés)d,eetlanonnordmese deisstta $E$ n $($ c $c$ e$,$ s $d$ à$)$.la droite. Ces écarts sont les composantes du vecteur $Y -A\bigl(_{d}^{c}\bigr)$,
+(en pointillés), et non des distances à la droite. Ces écarts sont les composantes du vecteur $Y -A\bigl(_{d}^{c}\bigr)$,
+dont le carré de la norme est $E(c,d)$.
 
 **Commentaire du correcteur.** Le calcul du gradient est facile mais la justification finale l'est
 moins, et c'est elle qui est notée. La chaîne logique complète est : (1) le minimum existe (question
@@ -1096,7 +1159,8 @@ moins, et c'est elle qui est notée. La chaîne logique complète est : (1) le m
 cours, dont l'hypothèse « ouvert » doit être citée); (3) l'équation des points critiques est de Cramer
 (question 25), donc il y a au plus un point critique. Sauter l'étape (1) — c'est-à-dire conclure « le
 point critique est le minimum » — est un raisonnement circulaire classique : sans existence préalable,
-ld'a'êntnreuléactriiotne d: uellgeraadnineonntcneelepsroéuqvueatriioenns. Ennorfimn,alleasfodremlae mpaarttriieciDel-lIeI $\nabla$ et $E$ le $=$ ve $2$ c $($ t $Ae^{T}$ ur $Ad\bigl(_{k}^{a b}\bigr)$ d$-$ e $A$ l $a^{T}$ p $Y$ a$)$ rtmieérEit.e
+l'annulation du gradient ne prouve rien. Enfin, la forme matricielle $\nabla E = 2(A^{T}A\bigl(_{b}^{a}\bigr)-A^{T}Y )$ mérite
+d'être écrite : elle annonce les équations normales de la partie D-II et le vecteur $d_{k}$ de la partie E.
 
 **II — Les moindres carrés : le cas général**
 
@@ -1148,12 +1212,13 @@ ce qui est justement ce qui rend la comparaison possible.
 
 **Question 29**
 
-$C$ p **S** o **t** $o$ u **r** $l($ **a** r $A$ **t** $d$ **é**$)$, **g** $=$ m **ie** a $I$**.** $m$ is $($ Lp $A$ a'e$)$ s.xpiIslotfueanruc $u$ teeevnniergneétvnadénercahllae. dexécaomminpeorsidteiopnrè $\mathcal{M}$ s $l^{n}$' $u^{,1}$ n $(\mathbb{R}$ ic$)$ ité $=$ a $C$ nn $o$ o $l($ n $A$ c$)$ ée $\oplus$ p $\bigl($ a $C$ r l $o$' $l$ é $($ n $A$ o$)$ n $\bigr)c^{\perp}$ é :eteldleuefsatitvrqauiee
+**Stratégie.** L'existence vient de la décomposition $\mathcal{M}_{n,1}(\mathbb{R}) = Col(A) \oplus \bigl(Col(A)\bigr)^{\perp}$ et du fait que
+$Col(A) = Im(A)$. Il faut en revanche examiner de près l'unicité annoncée par l'énoncé : elle est vraie
+pour $d$, mais pas pour $u$ en général.
 
 **Rédaction.** Existence. $Col(A)$ est un sous-espace vectoriel de dimension finie de $\mathcal{M}_{n,1}(\mathbb{R})$, donc
-$\mathcal{M}\bigl( n_{,1}(\mathbb{R})\bigr)_{\perp}= Col(A) \oplus \bigl(Col(A)\bigr)^{\perp}$. Il existe donc un unique couple $(z,d)$ avec $z \in Col(A)$, $d \in$
-
-$Col(A)$ et $y = z + d$; précisément $z = p_{Col(A)}(y)$ et $d = y - z$. Comme $Col(A)$ est engendré par
+$\mathcal{M}_{n,1}(\mathbb{R}) = Col(A) \oplus \bigl(Col(A)\bigr)^{\perp}$. Il existe donc un unique couple $(z,d)$ avec $z \in Col(A)$, $d \in$
+$\bigl(Col(A)\bigr)^{\perp}$ et $y = z + d$; précisément $z = p_{Col(A)}(y)$ et $d = y - z$. Comme $Col(A)$ est engendré par
 les colonnes de $A$, c'est l'image de l'application linéaire $x \mapsto Ax$ : $Col(A) = Im(A)$. Il existe donc
 $u \in \mathcal{M}_{p,1}(\mathbb{R})$ tel que $Au = z$, et alors
 
@@ -1194,7 +1259,8 @@ gratuitement le cas d'égalité.
 
 $Ax - y = Ax - Au - d = A(x - u) - d.$
 
-LLee tvheécoteruèmr e $A$ d $(x$ e $-$ Py $u$ t$)$ haagpopraertdioenntneàd $C$ o $o$ n $l$ c $(A)$ et $d$ à $\bigl(Col(A)\bigr)^{\perp}$ : ces deux vecteurs sont orthogonaux.
+Le vecteur $A(x - u)$ appartient à $Col(A)$ et $d$ à $\bigl(Col(A)\bigr)^{\perp}$ : ces deux vecteurs sont orthogonaux.
+Le théorème de Pythagore donne donc
 
 $\Vert Ax - y\Vert_{2}^{2} = \Vert A(x - u)\Vert_{2}^{2} + \Vert d\Vert_{2}^{2} \geq \Vert d\Vert_{2}^{2},$
 
@@ -1221,8 +1287,8 @@ qu'on obtient au passage l'existence du minimum, ce qui servira aux questions 32
 **Stratégie.** Il suffit de multiplier $y = Au + d$ par $A^{T}$ et de montrer que $A^{T}d = 0$, ce qui est
 exactement la traduction matricielle de $d \in \bigl(Col(A)\bigr)^{\perp}$.
 
-**R** en **é** g **d** en **a** d **c** r **t** é **io** p **n** a**.** r leNso $C$ t $o_{j}$ n, son $Ca^{1},\langle.C.._{j},,Cd\rangle^{p}=$ le $Cs_{j}T$ co $d$ lo $=$ nn $0$ epsoduer t $A$ o.utC $j$ om $\in$ m $\left[1$ e$,pd\right]$. $\in$ Or $\bigl($ l $C$ a $ojl$- $($ i $A$ èm$)\bigr)e^{\perp}$ ligetneqduee $ACTol($ e $A$ st$)Ce_{j}T$ st,
-
+**Rédaction.** Notons $C_{1},...,C_{p}$ les colonnes de $A$. Comme $d \in \bigl(Col(A)\bigr)^{\perp}$ et que $Col(A)$ est
+engendré par les $C_{j}$, on a $\langle C_{j},d\rangle = C_{j}^{T}d = 0$ pour tout $j \in \left[1,p\right]$. Or la $j$-ième ligne de $A^{T}$ est $C_{j}^{T}$,
 donc la $j$-ième composante de $A^{T}d$ est $C_{j}^{T}d = 0$ : ainsi $A^{T}d = 0$.
 
 En multipliant $y = Au + d$ à gauche par $A^{T}$ :
@@ -1357,9 +1423,9 @@ Comme $W$ est inversible, $rg(D_{0}) = rg(A^{T}A) = r$ ; or le rang d'une matric
 nombre de ses coefficients diagonaux non nuls. Il y a donc exactement $r$ indices $i$ tels que $\mu_{i} > 0$ et
 $p - r$ tels que $\mu_{i} = 0$.
 
-desetpoSerortimhtou $\sigma$ gtoauntniaoelnep(aesrsemssouccotiéaloetni(ondneosdnfteolr $\left[$ em $1$ s$,$ ec $p$ no $\right]$ tloruannnnegeesbaasnostenctoercstehlclooenesoffidremci $I$ e $é_{p}$ netpdseepr $\mathcal{M}$ maruotérd $($ e $\mathbb{R}$ sr)e$)$.)dU.éPncoerosmoisnassatrn $V$ itc,e $=$ edt $W$ e $Pp^{\sigma}P$ erlam: mpurtaoatdtriuiocinet
-
-$p,1 \sigma$
+Soit $\sigma$ une permutation de $\left[1,p\right]$ rangeant ces coefficients par ordre décroissant, et $P_{\sigma}$ la matrice
+de permutation associée (dont les colonnes sont celles de $I_{p}$ permutées). Une matrice de permutation
+est orthogonale (ses colonnes forment une base orthonormée de $\mathcal{M}_{p,1}(\mathbb{R})$). Posons $V = WP_{\sigma}$ : produit
 de deux matrices orthogonales, $V \in O_{p}(\mathbb{R})$, et
 
 $A^{T}A = WD_{0}W^{T} = \bigl(WP_{\sigma}\bigr)\bigl(P_{\sigma}^{T}D_{0}P_{\sigma}\bigr)\bigl(WP_{\sigma}\bigr)^{T} = V Diag_{p,p}(\lambda_{1},...,\lambda_{r},0,...,0)V^{T},$
@@ -1397,8 +1463,9 @@ $\langle Av_{i},Av_{j}\rangle = (Av_{i})^{T}(Av_{j}) = v_{i}^{T}\bigl(A^{T}Av_{j
 
 En particulier, pour $i /= j$, $\langle Av_{i},Av_{j}\rangle = 0$ : la famille $(Av_{1},...,Av_{r})$ est orthogonale. En faisant
 $i = j$ : $\Vert Av_{i}\Vert_{2}^{2} = \lambda_{i}$, donc
-$\Vert Av_{i}\Vert_{2} = \Bigl\{\sqrt{\lambda_{i}}$ si $i \leq r,$
-
+$\Bigl\{\sqrt{\lambda_{i}}$
+si $i \leq r,$
+$\Vert Av_{i}\Vert_{2} =$
 $0$ si $i \geq r + 1.$
 
 Construction de la base $(u_{1},...,u_{n})$. Pour $i \leq r$, $\lambda_{i} > 0$ : on peut poser $u_{i} = \surd\frac{1}{\lambda_{i}}Av_{i}$. Alors,
@@ -1440,7 +1507,8 @@ $\frac{AV}{\lambda_{j}}$
 de $D$ est $\surd \epsilon_{j}$ si $j \leq r$ (où $\epsilon_{j}$ est le $j$-ième vecteur de la base canonique de $\mathcal{M}_{n,1}(\mathbb{R})$) et le vecteur
 nul si $j > r$ ; donc la $j$-ième colonne de $UD$ est
 
-$U\bigl(\sqrt{\lambda_{j}}\epsilon_{j}\bigr) = \sqrt{\lambda_{j}}u_{j} (j \leq r), 0 (j > r).$
+$\sqrt{\lambda_{j}} \sqrt{\lambda_{j}}$
+$U\bigl( \epsilon_{j}\bigr) = u_{j} (j \leq r), 0 (j > r).$
 
 Or pour $j \leq r$, $u_{j} = \frac{1}{\lambda_{j}}Av_{j}$ donne $\surd u_{j} = Av_{j}$ ; et pour $j > r$, la question 37 donne $\Vert Av_{j}\Vert_{2} = 0$
 $\sqrt{\lambda_{j}}$
@@ -1487,9 +1555,10 @@ Le produit $D\Delta \in \mathcal{M}_{n}(\mathbb{R})$ se calcule terme erme : les
 $\frac{à t}{\lambda_{j}}$
 pour $i \leq r$ et ceux de $\Delta$ sont $\Delta_{jj} = 1/\surd$ pour $j \leq r$, donc
 
-$(D\Delta)_{ij} = \sum_{k}D_{ik}\Delta_{kj} = \Bigl\{\sqrt{\lambda_{i}}0 \cdot \surd^{\frac{1}{\lambda_{i}}} = 1$ ssiin $i$ o $=$ n, $j \leq r,$ i.e. $D\Delta = Diag_{n,n}(\{1,.\}.\{.,1\},0,...,0).$
-
-$r$
+$\Bigl\{\sqrt{\lambda_{i}} \surd$
+$\cdot \frac{1}{\lambda_{i}} = 1$ si $i = j \leq r,$
+$(D\Delta)_{ij} = \sum_{k}D_{ik}\Delta_{kj} =$ i.e. $D\Delta = Diag_{n,n}(1,...,1,0,...,0).$
+$0$ sinon, $\{ \}_{r}\{ \}$
 
 Imag e $A$. Comme $(v_{1},...,v_{p})$ est une base de $\mathcal{M}_{p,1}(\mathbb{R})$, $Im ) = Vect(Av_{1},...,Av_{p})$. Or
 $\frac{e d}{\lambda_{j}} \frac{(A}{\lambda_{j}}$
@@ -1503,9 +1572,11 @@ $x = \sum_{i=1}^{n} \alpha_{i}u_{i}$ avec $\alpha_{i} = \langle u_{i},x\rangle$.
 Puis $D\Delta U^{T}x = (\alpha_{1},...,\alpha_{r},0,...,0)^{T}$, et enfin
 
 $\left(\alpha_{1}\right)$
-$\left(\alpha$..$._{r}\right)$
-$A\tilde{A}x = U \left( 0 \right) = \sum_{i=1}^{r}\alpha_{i}u_{i} = \sum_{i=1}^{r}\langle u_{i},x\rangle u_{i}.$
-
+...
+$\left( \right)$
+$A\tilde{A}x = U \left( \right) = \sum_{i=1}^{r}\alpha_{i}u_{i} = \sum_{i=1}^{r}\langle u_{i},x\rangle u_{i}.$
+$\alpha_{r}$
+$0$
 $\left($ ... $\right)$
 
 $0$
@@ -1560,10 +1631,11 @@ $Ab - y = -\bigl(y - p_{Im(A)}(y)\bigr) \in \bigl(Im(A)\bigr)^{\perp},$
 
 puisque le résidu $y - p_{F}(y)$ d'une projection orthogonale sur $F$ appartient à $F^{\perp}$, et que $F^{\perp}$ est un
 sous-espace vectoriel (donc stable par passage à l'opposé).
-**Second point.** Écrivons $Ax - y = A(x - b) + \bigl(Ab - y\bigr),$
-$0 0$
-athvéeocr $A$ èm $(xe_{0}$ d$-$ e $b$ P$)$ y $\in$ th $I$ a $m$ go $($ r $A$ e$)$, et $Ab - y \in \bigl(Im(A)\bigr)^{\perp}$ : ces deux vecteurs sont orthogonaux, donc, par le
+**Second point.** Écrivons
+$Ax_{0} - y = A(x_{0} - b) + \bigl(Ab - y\bigr),$
 
+avec $A(x_{0} - b) \in Im(A)$ et $Ab - y \in \bigl(Im(A)\bigr)^{\perp}$ : ces deux vecteurs sont orthogonaux, donc, par le
+théorème de Pythagore,
 $\Vert Ax_{0} - y\Vert_{2}^{2} = \Vert A(x_{0} - b)\Vert_{2}^{2} + \Vert Ab - y\Vert_{2}^{2}.$
 
 Or, par hypothèse, $x_{0}$ réalise lui aussi le minimum, donc $\Vert Ax_{0} - y\Vert_{2} = \Vert Ab - y\Vert_{2}$ (question 40). En
@@ -1585,11 +1657,11 @@ $\Vert z\Vert_{2} = 0 \Rightarrow z = 0$ » repose sur le caractère défini de 
 On trouve deux sous-espaces engendrés par des paquets complémentaires de $v_{i}$, donc orthogonaux
 l'un à l'autre, et de dimensions complémentaires : ils sont orthogonaux l'un de l'autre.
 
-**R** $\mathcal{M}$ **éda** $($ **c** $\mathbb{R}$ **t**$)$ **i**) **o**, **n** c**.** ar **I** l **m** es **a** c **g** o **e** m **d** p **e** o $\tilde{A}$ sa**.** nPteosudre $jU\in_{T}\left[u1,$ s $n$ o $\right]$ n,t $U$ l $e^{T}$ s $u\langle_{j}u=,u\epsilon_{j}\rangle$ ( $=$ le $\delta j$-i.èDmoenvcecteur de la base canonique de
+**Rédaction. Image de** $\tilde{A}$**.** Pour $j \in \left[1,n\right]$, $U^{T}u_{j} = \epsilon_{j}$ (le $j$-ième vecteur de la base canonique de
+$\mathcal{M}_{n,1}(\mathbb{R})$), car les composantes de $U^{T}u_{j}$ sont les $\langle u_{i},u_{j}\rangle = \delta_{ij}$. Donc
 
-$n,1 j i j ij$
-$\tilde{A}u_{j} = V \Delta U_{T}u_{j} = V \Delta\epsilon_{j} = \left\{\sqrt{\surd}\frac{1}{\lambda_{j}} V \epsilon j = \frac{1}{\lambda_{j}} vj$ si $j \leq r,$
-
+$T \left\{\sqrt{\surd}_{\frac{1}{\lambda_{j}}}V \epsilon_{j} = \frac{1}{\lambda_{j}} v_{j}$ si $j \leq r,$
+$\tilde{A}u_{j} = V \Delta U u_{j} = V \Delta\epsilon_{j} =$
 $\left\{0$ si $j > r.$
 
 Comme $(u_{1},...,u_{n})$ est une base de $\mathcal{M}_{n,1}(\mathbb{R})$, $Im(\tilde{A}) = Vect(\tilde{A}u_{1},...,\tilde{A}u_{n}) = Vect(v_{1},...,v_{r})$.
@@ -1665,9 +1737,9 @@ de vecteurs propres associée : $A^{T}Ae_{i} = \lambda_{i}e_{i}$.
 **Stratégie.** $0$ n'est pas valeur propre de $A^{T}A$, donc cette matrice est inversible; le noyau de $A$
 s'obtient alors par la question 28.
 
-**R** est **éd** in **a** v **c** e **t** r **i** s **o** ib **n** l**.** e siPeatr sheyupleomtheènste,si $\lambda^{i}0>n_{T}$' $0$ esptopuarstlo'uunte $i$ d $\in$ e $\left[$ s $1$ e$,$ s $p\right]$ v,aldeounrcs $0$ pr $\in/$ op $S$ r $p$ e $($ s $A:^{T}AA^{T})A$. Oesrtuinnevemrsaitbrliec.e carrée
-
-(De façon équivalente : $A A$ est symétrique réelle donc diagonalisable, semblable à
+**Rédaction.** Par hypothèse, $\lambda_{i} > 0$ pour tout $i \in \left[1,p\right]$, donc $0 \in/ Sp(A^{T}A)$. Or une matrice carrée
+est inversible si et seulement si $0$ n'est pas l'une de ses valeurs propres : $A^{T}A$ est inversible.
+(De façon équivalente : $A^{T}A$ est symétrique réelle donc diagonalisable, semblable à
 $Diag_{p,p}(\lambda_{1},...,\lambda_{p})$, et $det(A^{T}A) = \prod_{i=1}^{p} \lambda_{i} > 0$.)
 
 Comme $A^{T}A$ est inversible, $ker(A^{T}A) = \{0\}$; d'après la question 28, $ker(A) = ker(A^{T}A)$, donc
@@ -1690,9 +1762,10 @@ défini utilise $ker(A) = \{0\}$, c'est-à-dire la question 44.
 Bilinéarité. L'application $x \mapsto A^{T}Ax$ est linéaire et le produit scalaire canonique est bilinéaire :
 $\Phi$ est linéaire en chacune de ses deux variables.
 Symétrie. $\Phi(x,y) = x^{T}A^{T}Ay$ est une matrice $1 \times 1$, donc égale à sa transposée : $\Phi(x,y) =$
-$\bigl(x^{T}A^{T}Ay\bigr)^{T} = y^{T}(A^{T}A)_{T}^{T}x =_{T}y^{T}A^{T}Ax =_{2}\Phi(y,x)$, en utilisant $(A^{T}A)^{T} = A^{T}A$.
+$\bigl(x^{T}A^{T}Ay\bigr)^{T} = y^{T}(A^{T}A)^{T}x = y^{T}A^{T}Ax = \Phi(y,x)$, en utilisant $(A^{T}A)^{T} = A^{T}A$.
 
-Positivité. $\Phi(x,x) = x A Ax = \Vert Ax\Vert_{2} \geq 0$ (question 34).
+Positivité. $\Phi(x,x) = x^{T}A^{T}Ax = \Vert Ax\Vert_{2}^{2} \geq 0$ (question 34).
+
 Caractère défini. Si $\Phi(x,x) = 0$, alors $\Vert Ax\Vert_{2} = 0$ donc $Ax = 0$, c'est-à-dire $x \in ker(A) = \{0\}$
 (question 44), donc $x = 0$.
 Les quatre propriétés étant vérifiées,
@@ -1702,7 +1775,8 @@ $(x,y) \mapsto \langle A^{T}Ax,y\rangle$ est un produit scalaire sur $\mathcal{M
 $\square$
 
 **Remarque.** Le même raisonnement s'applique à $(x,y) \mapsto \langle(A^{T}A)^{-1}x,y\rangle$ : la matrice $(A^{T}A)^{-1}$
-e $\Phi$ s $\bigl($ t $(A$ e $l_{T}$ le $A$ a$)u_{-}s_{1}$ s $x$ i$,$ s $($ y $Am_{T}$ é $A$ tr$)i_{-}q_{1}$ u $x$ e $\bigr)$ ( $>$ l'in $0$ vpeorsuer d $x$'u$/=$ ne $0$.mCaetrfiaciet sseyrmviértariaquuxe qinuveesrtsiiobnlse 5l'0esett),51et. $\langle(A^{T}A)^{-1}x,x\rangle =$
+est elle aussi symétrique (l'inverse d'une matrice symétrique inversible l'est), et $\langle(A^{T}A)^{-1}x,x\rangle =$
+$\Phi\bigl((A^{T}A)^{-1}x,(A^{T}A)^{-1}x\bigr) > 0$ pour $x /= 0$. Ce fait servira aux questions 50 et 51.
 
 **Commentaire du correcteur.** La seule propriété qui demande un vrai argument est le caractère
 défini, et elle repose entièrement sur $ker(A) = \{0\}$ : sans l'hypothèse $\lambda_{i} > 0$ de la partie E, l'application ne serait que positive, pas définie. Le signaler montre qu'on a compris pourquoi l'énoncé
@@ -1712,8 +1786,8 @@ standard et doit être maîtrisée.
 **Question 46**
 
 **Stratégie.** La première inégalité est une identité remarquable. Pour la seconde, on exprime les
-$\bigl($ deux fact $e_{2}$ urs dans $\bigr)$ la base orthonormée $(e_{i})$, puis on applique la première inégalité au couple
-$\frac{1}{\lambda1} \sum\lambda_{i}v_{i} , \lambda_{p} \sum^{2}\frac{v_{i}}{\lambda_{i}}$ , choisi précisément pour que la somme $\alpha + \beta$ soit celle du membre de droite.
+deux facteurs dans la base orthonormée $(e_{i})$, puis on applique la première inégalité au couple
+$\bigl(\frac{1}{\lambda1} \sum\lambda_{i}v_{i}^{2}, \lambda_{p} \sum^{2}\frac{v_{i}}{\lambda_{i}}\bigr)$, choisi précisément pour que la somme $\alpha + \beta$ soit celle du membre de droite.
 
 **Rédaction.** Première inégalité. Pour $(\alpha,\beta) \in \mathbb{R}^{2}$,
 
@@ -1734,16 +1808,19 @@ $\alpha = \frac{1}{\lambda_{1}} \sum_{i=1}^{p}\lambda_{i}v_{i}^{2}, \beta = \lam
 Alors, d'une part,
 $\alpha\beta = \frac{\lambda_{p}}{\lambda_{1}}\Bigl(\sum_{i=1}^{p}\lambda_{i}v_{i}^{2}\Bigr)\Bigl(\sum_{i=1}^{p 2}\frac{v_{i}}{\lambda_{i}}\Bigr) = \frac{\lambda_{p}}{\lambda_{1}} \bigl\langle A^{T}Av,v\bigr\rangle\bigl\langle(A^{T}A)^{-1}v,v\bigr\rangle,$
 
-et d'autre part, $\bigl( \bigr)$
-$\alpha + \beta = \sum_{i=1}^{p} \frac{\lambda_{i}}{\lambda_{1}} + \frac{\lambda_{p}}{\lambda_{i}} v_{i}^{2}.$
+et d'autre part,
+$\alpha + \beta = \sum_{i=1}^{p} \frac{\lambda_{i}}{\lambda_{1}} + \frac{\lambda_{p}}{\lambda_{i}} v_{i} .$
+$\bigl( \bigr) 2$
 
 La première inégalité donne donc
 
-$\frac{\lambda_{p}}{\lambda_{1}} \bigl\langle A^{T}Av,v\bigr\rangle\bigl\langle(A^{T}A)^{-1}v,v\bigr\rangle \leq \frac{1}{4} \Bigl(\sum_{i=1}^{p}\bigl(\frac{\lambda_{i}}{\lambda_{1}} + \frac{\lambda_{p}}{\lambda_{i}}\bigr)v_{i}^{2}\Bigr)^{2} ,$
+$T T -_{1} \Bigl( \bigl( \bigr) 2\Bigr)^{2}$
+$\frac{\lambda_{p}}{\lambda_{1}} \bigl\langle A Av,v\bigr\rangle\bigl\langle(A A) v,v\bigr\rangle \leq \frac{1}{4} \sum_{i=1}^{p} \frac{\lambda_{i}}{\lambda_{1}} + \frac{\lambda_{p}}{\lambda_{i}} v_{i} ,$
 
 et, en multipliant par $\frac{\lambda_{1}}{\lambda_{p}} > 0$ (ce qui ne change pas le sens de l'inégalité) :
 
-$\bigl\langle A^{T}Av,v\bigr\rangle\bigl\langle(A^{T}A)^{-1}v,v\bigr\rangle \leq \frac{1}{4} \frac{\lambda_{1}}{\lambda_{p}} \Bigl(\sum_{i=1}^{p}\bigl(\frac{\lambda_{i}}{\lambda_{1}} + \frac{\lambda_{p}}{\lambda_{i}}\bigr)v_{i}^{2}\Bigr)^{2} .$
+$T T -_{1} \Bigl( \bigl( \bigr) 2\Bigr)^{2}$
+$\bigl\langle A Av,v\bigr\rangle\bigl\langle(A A) v,v\bigr\rangle \leq \frac{1}{4} \frac{\lambda_{1}}{\lambda_{p}} \sum_{i=1}^{p} \frac{\lambda_{i}}{\lambda_{1}} + \frac{\lambda_{p}}{\lambda_{i}} v_{i} .$
 
 $\square$
 
@@ -1809,7 +1886,8 @@ base.
 $\frac{\lambda_{i}}{\lambda_{1}} + \frac{\lambda_{p}}{\lambda_{i}} = \psi(\lambda_{i}) \leq 1 + \frac{\lambda_{p}}{\lambda_{1}} = 1 + c(A).$
 
 Comme $v_{i}^{2} \geq 0$, on peut sommer ces majorations pondérées :
-$\sum_{i=1}^{p}\bigl(\frac{\lambda_{i}}{\lambda_{1}} + \frac{\lambda_{p}}{\lambda_{i}}\bigr)v_{i}^{2} \leq \bigl(1 + c(A)\bigr)\sum_{i=1}^{2}^{p}v_{i} = \bigl(1 + c(A)\bigr)\Vert v\Vert_{2}^{2},$
+$\sum_{i=1}^{p} \frac{\lambda_{i}}{\lambda_{1}} + \frac{\lambda_{p}}{\lambda_{i}} v_{i} \leq \bigl(1 + c(A)\bigr)\sum_{i=1}^{2}v_{i} = \bigl(1 + c(A)\bigr)\Vert v\Vert_{2},$
+$\bigl( \bigr) 2 p 2$
 
 la dernière égalité venant de ce que $(e_{1},...,e_{p})$ est orthonormée. Les deux membres étant positifs,
 on peut élever au carré, puis reporter dans la question 46 :
@@ -1901,11 +1979,15 @@ $\Phi(w_{k},w_{k}) = \langle Sw_{k},w_{k}\rangle = \langle d_{k},S^{-1}d_{k}\ran
 quantité elle aussi strictement positive : en effet $\langle S^{-1}d_{k},d_{k}\rangle = \Phi(w_{k},w_{k}) = \Vert Aw_{k}\Vert_{2}^{2}$ et $w_{k} = S^{-1}d_{k} /=$
 $0$ car $d_{k} /= 0$, donc $Aw_{k} /= 0$ puisque $ker(A) = \{0\}$ (question 44). On peut donc la mettre en facteur :
 
-$f(x_{k+1}) - f(\ell) = \bigl\langle S^{-1}d_{k},d_{k}\bigr\rangle\bigl(1 - \frac{\Vert d_{k}\Vert_{2}}{\langle Sd_{k},d_{k}\rangle\langle S^{-1}d_{k},d_{k}\rangle}^{4}\bigr),$
+$-_{1} \bigl( 4 \bigr)$
+$f(x_{k+1}) - f(\ell) = \bigl\langle S d_{k},d_{k}\bigr\rangle 1 - \frac{\Vert d_{k}\Vert_{2}}{\langle Sd_{k},d_{k}\rangle\langle S^{-1}d_{k},d_{k}\rangle} ,$
 
 et comme $\langle S^{-1}d_{k},d_{k}\rangle = \Phi(w_{k},w_{k}) = f(x_{k}) - f(\ell)$ (question 49 appliquée à $x = x_{k}$) :
 
-$f(x_{k+1}) - f(\ell) = \bigl(f(x_{k}) - f(\ell)\bigr)\Bigl(1 - \frac{\Vert d_{k}\Vert_{2}}{\bigl\langle A^{T}Ad ,d \bigr\rangle\bigl\langle(A^{T}A)^{-1}d ,d \bigr\rangle}_{k k k k}^{4}\Bigr).$
+$\Bigl( 4 \Bigr)$
+$f(x_{k+1}) - f(\ell) = \bigl(f(x_{k}) - f(\ell)\bigr) 1 - \frac{\Vert d_{k}\Vert_{2}}{\bigl\langle A^{T}Ad ,d \bigr\rangle\bigl\langle(A^{T}A)^{-1}d ,d \bigr\rangle} .$
+
+$k k k k$
 
 $\square$
 
@@ -1961,22 +2043,27 @@ $k k k k$
 
 Par conséquent, le facteur apparaissant à la question 50 vérifie
 
-$0 \leq 1- \frac{\Vert d_{k}\Vert_{2}}{\langle A^{T}Ad_{k},d_{k}\rangle\langle(A^{T}A)^{-1}d_{k},d_{k}\rangle}^{4} \leq 1- \frac{4c(A)}{(c(A) + 1)^{2}} = \frac{(c(A) + 1)^{2} - 4c(A)}{(c(A) + 1)^{2}} = \bigl(\frac{c(A) - 1}{c(A) + 1}\bigr)^{2} ,$
+$4 \bigl( \bigr)^{2}$
+$0 \leq 1- \frac{\Vert d_{k}\Vert_{2}}{\langle A^{T}Ad_{k},d_{k}\rangle\langle(A^{T}A)^{-1}d_{k},d_{k}\rangle} \leq 1- \frac{4c(A)}{(c(A) + 1)^{2}} = \frac{(c(A) + 1)^{2} - 4c(A)}{(c(A) + 1)^{2}} = \frac{c(A) - 1}{c(A) + 1} ,$
 
 la minoration par $0$ venant de ce que $f(x_{k+1}) - f(\ell) = \Vert A(x_{k+1} - \ell)\Vert_{2}^{2} \geq 0$ et $f(x_{k}) - f(\ell) > 0$
 (question 50 : cette quantité vaut $\langle S^{-1}d_{k},d_{k}\rangle > 0$). Comme $f(x_{k}) - f(\ell) \geq 0$, la question 50 donne
 
-$f(x_{k+1}) - f(\ell) \leq \bigl(f(x_{k}) - f(\ell)\bigr)\bigl(\frac{c(A) - 1}{c(A) + 1}\bigr)^{2} .$
+$\bigl( \bigr)^{2}$
+$f(x_{k+1}) - f(\ell) \leq \bigl(f(x_{k}) - f(\ell)\bigr) \frac{c(A) - 1}{c(A) + 1} .$
 
-$N_{0}$ otons $q = \Bigl(\frac{c A -1}{c A +1}^{\left( \right)}\Bigr)^{2}$. Une récurrence immédiate sur $k$ (la proprié $t_{k}$ é étant vraie pour $k = 0$ où
+$\Bigl( \left( \right) \Bigr)^{2}$
+Notons $q = \frac{c A -1}{c A +1}$ . Une récurrence immédiate sur $k$ (la propriété étant vraie pour $k = 0$ où
 
-$q = 1$, et l'hérédité résultant de l'inégalité ci-dessus, multipliée par $q \geq 0$) donne
+$q^{0} = 1$, et l'hérédité résultant de l'inégalité ci-dessus, multipliée par $q^{k} \geq 0$) donne
 
-$f(x_{k}) - f(\ell) \leq \bigl(f(x_{0}) - f(\ell)\bigr)q^{k} = \bigl(f(x_{0}) - f(\ell)\bigr)\bigl(\frac{c(A) - 1}{c(A) + 1}\bigr)^{2k} .$
+$k \bigl( \bigr)^{2k}$
+$f(x_{k}) - f(\ell) \leq \bigl(f(x_{0}) - f(\ell)\bigr)q = \bigl(f(x_{0}) - f(\ell)\bigr) \frac{c(A) - 1}{c(A) + 1} .$
 
 En rassemblant :
 
-$\lambda_{1}\Vert x_{k} - \ell\Vert_{2}^{2} \leq f(x_{k}) - f(\ell) \leq \bigl(f(x_{0}) - f(\ell)\bigr)\bigl(\frac{c(A) - 1}{c(A) + 1}\bigr)^{2k} .$
+$2 \bigl( \bigr)^{2k}$
+$\lambda_{1}\Vert x_{k} - \ell\Vert_{2} \leq f(x_{k}) - f(\ell) \leq \bigl(f(x_{0}) - f(\ell)\bigr) \frac{c(A) - 1}{c(A) + 1} .$
 
 $\square$
 
@@ -2009,9 +2096,8 @@ D'après la question 51, pour tout $k$,
 $0 \leq \Vert x_{k} - \ell\Vert_{2}^{2} \leq \frac{f(x_{0}) - f(\ell)}{\lambda_{1}} q^{k},$
 
 où $\lambda_{1} > 0$ et $f(x_{0}) - f(\ell) \geq 0$. Le membre de droite tend vers $0$; par le théorème d'encadrement,
-l $\Vert$ a $x_{k}$ fin$-$ d $\ell$ e $\Vert_{2}^{2}$ la $\rightarrow$ pa $0$ r,tideoBnc, a $\Vert$ p $xp_{k}$ l$-$ iqu $\ell$ é $\Vert_{2}$ a $\rightarrow$ ux $0$ m(actornicteinsuciotléondneelsadreac $\mathcal{M}$ ine ca $(\mathbb{R}$ rr$)$ é,eceenci $0$ é)q.uDiv'aauptrèàs le critère admis à
-
-$p,1$
+$\Vert x_{k} - \ell\Vert_{2}^{2} \rightarrow 0$, donc $\Vert x_{k} - \ell\Vert_{2} \rightarrow 0$ (continuité de la racine carrée en $0$). D'après le critère admis à
+la fin de la partie B, appliqué aux matrices colonnes de $\mathcal{M}_{p,1}(\mathbb{R})$, ceci équivaut à
 
 $k_{\rightarrow}lim_{+\infty}x_{k} = \ell.$
 
@@ -2033,7 +2119,8 @@ $\square$
 
 **Remarque.** On retrouve bien la question 33 : ici $rg(A) = p$ (car $kerA = \{0\}$), et $\ell = (A^{T}A)^{-1}A^{T}y$
 est exactement le vecteur $b$ de cette question. La partie E en donne une méthode de calcul approché
-—géoumtiélteriqquuaendde $p$ raeisstognra $\bigl(n_{\frac{c A -1}{c A +1}^{\left(}}d_{\right)}$ et l $\bigr)$' $i_{2}$ nv: edr'saiuotnadnte p $A$ l $u^{T}$ s $A$ ratrpoipdecoqûuteelueseco—ndditoionntnlaemveitnetss $c$ e $(A$ de$)$ ecsotnvperrogcehnecdeees $1$ t.
+— utile quand $p$ est grand et l' $i_{2}$ nversion de $A^{T}A$ trop coûteuse — dont la vitesse de convergence est
+géométrique de raison $\bigl(\frac{c A -1}{c A +1}^{\left( \right)}\bigr)$ : d'autant plus rapide que le conditionnement $c(A)$ est proche de $1$.
 
 **Commentaire du correcteur.** Question de clôture, qui récompense la rigueur sur trois points.
 (i) Justifier $c(A) \geq 1$ (conséquence de l'ordre croissant des $\lambda_{i}$) puis $0 \leq \frac{c-1}{c+1} < 1$ : sans cette stricte

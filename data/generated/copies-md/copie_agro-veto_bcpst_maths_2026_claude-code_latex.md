@@ -18,8 +18,8 @@ avec une petite probabilité et le comptage suit une loi binomiale, donc approxi
 de Poisson; sous l'hypothèse « mutation spontanée », une mutation précoce engendre une grappe
 entière de descendantes résistantes, et le comptage possède une queue lourde. Toute l'architecture
 du sujet est le déploiement mathématique de ce contraste :
-— lvaau **p** t **a** $1$ **rt** p **ie** ou **I** r éutnaeblliotild'aepPprooisxsiomna;tion binomiale $\rightarrow$ Poisson et calcule le rapport $\mathbb{V}(X)/\mathbb{E}(X)$, qui
-
+— la **partie I** établit l'approximation binomiale $\rightarrow$ Poisson et calcule le rapport $\mathbb{V}(X)/\mathbb{E}(X)$, qui
+vaut $1$ pour une loi de Poisson;
 — la **partie II** construit, par l'inégalité de Markov puis la méthode de Chernoff, deux bornes de
 queue et compare leur qualité : la loi de Poisson a une queue très légère;
 — la **partie III**, d'apparence purement algébrique, étudie l'opérateur $\sum a_{k}X^{k} \mapsto \sum k!a_{k}X^{k}$, qui
@@ -78,8 +78,8 @@ la boucle biologique du sujet.
 
 Dans toute cette partie $\lambda > 0$ est fixé, $N \in \mathbb{N}^{\ast}$, et l'on suppose implicitement $N \geq \lambda$ pour que
 $\lambda/N$ soit bien une probabilité (c'est sans conséquence puisque tout le travail est asymptotique en
-$pN \rightarrow= +\lambda/\infty N$).dLeedmevileineuir croénsitsiteanntte $N$ etbadcetésruiersvi;vcrhea. cLuanev,airniadbélpeen $X$ damcommenpttedleessabuatcrteésr,ieaslavivparnobteasbiàlitlaé
-$N N$
+$N \rightarrow +\infty$). Le milieu contient $N$ bactéries; chacune, indépendamment des autres, a la probabilité
+$p_{N} = \lambda/N$ de devenir résistante et de survivre. La variable $X_{N}$ compte les bactéries vivantes à la
 fin de l'expérience.
 
 **Question 1**
@@ -95,7 +95,9 @@ somme de $N$ variables de Bernoulli indépendantes de même paramètre : c'est e
 
 d'une loi binomiale. Donc $X_{N}(\Omega) = \{0,1,...,N\}$ et
 
-$X_{N} \sim \mathcal{B}\bigl(N, \frac{\lambda}{N}\bigr), \forall k \in \{0,...,N\}, \mathbb{P}(X_{N} = k) = \bigl(Nk \bigr)\bigl(\frac{\lambda}{N}\bigr)^{k} \bigl(1 - \frac{\lambda}{N}\bigr)^{N-k} .$
+$\bigl(N\bigr)\bigl( \bigr)^{k} \bigl( \bigr)^{N-k}$
+$X_{N} \sim \mathcal{B}\bigl(N, \frac{\lambda}{N}\bigr), \forall k \in \{0,...,N\}, \mathbb{P}(X_{N} = k) = \frac{\lambda}{N} 1 - \frac{\lambda}{N} .$
+$k$
 
 $\square$
 
@@ -114,40 +116,47 @@ fixé, l'exposant $N - k$ est équivalent à $N$.
 **Rédaction.** Soit $k \in \mathbb{N}$ fixé. Pour $N > \lambda$, on a $0 < 1 - \lambda/N < 1$, donc la quantité étudiée est
 strictement positive et l'on peut écrire
 
-$\bigl(1 - \frac{\lambda}{N}\bigr)^{N-k} = exp\bigl[(N - k)ln\bigl(1 - \frac{\lambda}{N}\bigr)\bigr].$
+$\bigl( \bigr)^{N-k} \bigl[ \bigl( \bigr)\bigr]$
+$1 - \frac{\lambda}{N} = exp (N - k)ln 1 - \frac{\lambda}{N} .$
 
 Quand $N \rightarrow +\infty$, $u_{N} = -\lambda/N \rightarrow 0$ et $ln(1 + u_{N}) = u_{N} + o(u_{N})$, d'où
 
-$ln\bigl(1 - \frac{\lambda}{N}\bigr) = -\frac{\lambda}{N} + o\bigl(\frac{1}{N}\bigr),$ puis $(N - k)ln\bigl(1 - \frac{\lambda}{N}\bigr) = (N - k)\bigl(-\frac{\lambda}{N} + o\bigl(\frac{1}{N}\bigr)\bigr).$
+$\bigl( \bigr) \bigl( \bigr) \bigl( \bigr) \bigl( \bigl( \bigr)\bigr)$
+$ln 1 - \frac{\lambda}{N} = -\frac{\lambda}{N} + o \frac{1}{N} ,$ puis $(N - k)ln 1 - \frac{\lambda}{N} = (N - k) -\frac{\lambda}{N} + o \frac{1}{N} .$
 
 En développant : $(N - k) \times \bigl(-\frac{\lambda}{N}\bigr) = -\lambda + \frac{k\lambda}{N} -_{N}-_{\rightarrow}--_{+}-_{\infty}\rightarrow -\lambda$, et $(N - k)o(1/N) = o(1) \rightarrow 0$ puisque
 
 $(N - k)/N \rightarrow 1$. Donc $(N - k)ln(1 - \lambda/N) \rightarrow -\lambda$, et par continuité de l'exponentielle :
 
-$N_{\rightarrow}lim_{+\infty}\bigl(1 - \frac{\lambda}{N}\bigr)^{N-k} = e^{-\lambda}.$
+$\bigl( \bigr)^{N-k} -_{\lambda}$
+$N_{\rightarrow}lim_{+\infty} 1 - \frac{\lambda}{N} = e .$
 
 $\square$
 
 **Commentaire du correcteur.** Le piège est de vouloir traiter directement une forme indéterminée « $1^{\infty}$ » sans passer par $exp\circ ln$ : c'est la seule méthode propre et elle doit apparaître. Deuxième
 piège, plus subtil : $k$ est **fixé** — l'énoncé dit « soit $k$ un entier positif », donc $k$ ne dépend pas de $N$ ; si
 l'on oubliait cette hypothèse (par exemple avec $k = N/2$), la limite ne serait pas $e^{-\lambda}$. Le mentionner
-el $1$ en.s udneuexinfcaicsteeu(«rsàsé $k$ pfiarxéém»e)netsetsatptpourétcaiéu.sEsinvfianla,bélcer,ireet $\bigl($ m $1$ ê$-$ m $e^{\frac{\lambda}{N}}$ p $\bigr)l^{N}u^{-}s^{k}$ ra $=$ pi $\bigl($ d $1$ e$-$: l $e^{\frac{\lambda}{N}}$ s $\bigr)e^{N}$ co $\bigl($ n $1$ d$-$ f $a^{\frac{\lambda}{N}}$ ct $\bigr)e^{-}u^{k}$ r teetntdravietersr
+en une incise (« à $k$ fixé ») est apprécié. Enfin, écrire $\bigl(1 - \frac{\lambda}{N}\bigr)^{N-k} = \bigl(1 - \frac{\lambda}{N}\bigr)^{N} \bigl(1 - \frac{\lambda}{N}\bigr)^{-k}$ et traiter
+
+les deux facteurs séparément est tout aussi valable, et même plus rapide : le second facteur tend vers
+$1$.
 
 **Question 3**
 
-$(1 -$ **S** $\lambda$ **tr**$/$ **a** $N$ **t**$)é_{N}g_{-}$ **i** $e_{k}$**.** dDééjàcoturpaietré $\mathbb{P}$ e $($ n $Xq_{N}$ ue $=$ sti $k$ o$)$ ne2n.tLroeissebullotcrsa:valeilqeusottliaenlitm $\bigl(i_{k}^{N}$ te $\bigr)/$ d $Nu^{k}$ p,rleemfaiecrtebulroc $\lambda.^{k}$, et le facteur
-
+**Stratégie.** Découper $\mathbb{P}(X_{N} = k)$ en trois blocs : le quotient $\bigl(_{k}^{N}\bigr)/N^{k}$, le facteur $\lambda^{k}$, et le facteur
+$(1 - \lambda/N)^{N-k}$ déjà traité en question 2. Le seul travail est la limite du premier bloc.
 **Rédaction.** Soit $k \in \mathbb{N}$ fixé. Pour $N \geq max(k,\lambda)$, la question 1 donne
 
-$\mathbb{P}(X_{N} = k) = \bigl(Nk \bigr)\frac{\lambda^{k}}{N^{k}} \bigl(1 - \frac{\lambda}{N}\bigr)^{N-k} = \frac{N(N - 1)\cdot\cdot\cdot(N - k + 1)}{N^{k}} \cdot\frac{\lambda^{k}}{k!} \cdot \bigl(1 - \frac{\lambda}{N}\bigr)^{N-k} ,$
-
-$\{ =\}_{:c}\{_{N} \}$
+$\bigl(N\bigr) \bigl( \bigr)^{N-k} \bigl( \bigr)^{N-k}$
+$\mathbb{P}(X_{N} = k) = \frac{\lambda^{k}}{N^{k}} 1 - \frac{\lambda}{N} = \frac{N(N - 1)\cdot\cdot\cdot(N - k + 1)}{N^{k}} \cdot\frac{\lambda^{k}}{k!} \cdot 1 - \frac{\lambda}{N} ,$
+$k \{ =\}_{:c}\{_{N} \}$
 
 où l'on a utilisé $\bigl(_{k}^{N}\bigr) = \frac{N(N - 1)\cdot\cdot\cdot(N - k + 1)}{k!}$ (produit de $k$ facteurs au numérateur).
 
 Étudions $c_{N}$. En divisant chacun des $k$ facteurs du numérateur par $N$ :
 
-$c_{N} = \prod_{j=0}^{k-1} \frac{N - j}{N} = \prod_{j=0}^{k-1}\bigl(1 - \frac{j}{N}\bigr).$
+$c_{N} = \prod_{j=0}^{k-1} \frac{N - j}{N} = \prod_{j=0}^{k-1} 1 - \frac{j}{N} .$
+$\bigl( \bigr)$
 
 C'est un produit d'un nombre fixe ( $k$) de facteurs tendant chacun vers $1$, donc $c_{N} -_{N}-_{\rightarrow}--_{+}-_{\infty}\rightarrow 1$.
 
@@ -197,8 +206,7 @@ la famille étant sommable par hypothèse. Séparons le support en deux :
 
 $\mathbb{E}(X) = \sum_{x\in X(\Omega)}x\mathbb{P}(X = x)+\sum_{x\in X(\Omega)}x\mathbb{P}(X = x) \geq \sum_{x\in X(\Omega)}x\mathbb{P}(X = x).$
 
-$x\leq a x>a x>a$
-$\{ \geq_{0}$ c $\}_{a}\{_{r x\geq0} \}$
+$\{_{\geq0}^{x\leq a}$ c $\}_{a}\{_{r x\geq0} \} x^{>a} x^{>a}$
 
 La positivité de $X$ est ce qui rend la première somme positive, donc négligeable dans le bon sens.
 Sur la seconde somme, tous les $x$ vérifient $x > a$, donc $x\mathbb{P}(X = x) \geq a\mathbb{P}(X = x)$ et
@@ -259,9 +267,8 @@ question 7.b naturelle. C'est la méthode de Chernoff.
 
 **Stratégie.** Théorème de transfert : $\mathbb{E}(e^{tX}) = \sum_{k} e^{tk}\mathbb{P}(X = k)$. Reconnaître la série exponentielle, dont le rayon de convergence est infini : c'est ce qui garantit l'existence pour tout $t$.
 **Rédaction.** Soit $X \sim \mathcal{P}(\lambda)$ avec $\lambda > 0$, et soit $t \geq 0$. On a $X(\Omega) = \mathbb{N}$ et $\mathbb{P}(X = k) = e^{-\lambda}\lambda^{k}/k!$.
-Psiaertlesetuhléeomrèemntesdielatrfaanmsfiellret $\bigl($ a $ep_{t}p_{k}$ l $e$ i $q_{-}u_{\lambda}$ é $\lambda_{k}$ à$/$ l $k$ a$!\bigr)$ fonctieosnt $u$ so $\mapsto$ mm $e^{t}a^{u}$ b,llea, veatraialobrlse $\mathbb{E}Z(_{t}Z=)ee^{tX}$ n easdtmlaetsuomnemees.péOrranccees
-
-$k\in\mathbb{N} t$
+Par le théorème de transfert appliqué à la fonction $u \mapsto e^{tu}$, la variable $Z_{t} = e^{tX}$ admet une espérance
+si et seulement si la famille $\bigl(e^{tk} e^{-\lambda}\lambda^{k}/k!\bigr)_{k\in\mathbb{N}}$ est sommable, et alors $\mathbb{E}(Z_{t})$ en est la somme. Or ces
 termes sont positifs et
 $+\infty +\infty k$
 $\sum_{k=0}^{tk}e e^{-\lambda}\frac{\lambda^{k}}{k!} = e\sum_{k=0}^{-\lambda} \frac{\bigl(\lambda e^{t}\bigr)}{k!}.$
@@ -295,7 +302,8 @@ garantir que le point critique est dans $\mathbb{R}_{+}$.
 $\mathbb{P}(X > a) \leq e^{\varphi(t)}, \varphi(t) = \lambda\bigl(e^{t} - 1\bigr) - ta.$
 
 La fonction $\varphi$ est dérivable sur $\mathbb{R}_{+}$ avec $\varphi^{\prime}(t) = \lambda e^{t} - a$. Comme $\lambda > 0$,
-$\varphi^{\prime}(t) \geq 0 \Leftarrow\Rightarrow e^{t} \geq \frac{a}{\lambda} \Leftarrow\Rightarrow t \geq ln\Bigl(\frac{a}{\lambda}\Bigr) =: t^{\ast}.$
+$\varphi (t) \geq 0 \Leftarrow\Rightarrow e \geq \frac{a}{\lambda} \Leftarrow\Rightarrow t \geq ln \frac{a}{\lambda} =: t .$
+$\prime t \Bigl( \Bigr) \ast$
 
 L'hypothèse $\lambda \leq a$ donne $a/\lambda \geq 1$, donc $t^{\ast} = ln(a/\lambda) \geq 0$ : le point critique appartient bien à
 l'intervalle $\mathbb{R}_{+}$ sur lequel la borne est valable. La fonction $\varphi$ est donc décroissante sur $[0,t^{\ast}]$ puis
@@ -308,7 +316,8 @@ $\varphi \searrow \varphi(t^{\ast}) \nearrow$
 $\ast t^{\ast}$
 Calculons $\varphi(t )$. On a $e = a/\lambda$, donc
 
-$\varphi(t^{\ast}) = \lambda\Bigl(\frac{a}{\lambda} - 1\Bigr) - aln\Bigl(\frac{a}{\lambda}\Bigr) = a - \lambda - alna + aln\lambda.$
+$\varphi(t ) = \lambda \frac{a}{\lambda} - 1 - aln \frac{a}{\lambda} = a - \lambda - alna + aln\lambda.$
+$\ast \Bigl( \Bigr) \Bigl( \Bigr)$
 
 En choisissant $t = t^{\ast}$ dans l'inégalité de la question 6 :
 
@@ -328,18 +337,20 @@ pour la question suivante.
 
 **Question 7.c**
 
-rapp **S** o **t** r **r** t **a** e **t** t **ég** re **ie** g**.** arCdoermspoanrelrog $\lambda$ a$/$ r $a$ ith(mMea.rkov) et $e^{-aln(a/\lambda)+a-\lambda}$ (Chernoff) quand $a \rightarrow +\infty$ : former le
-
+**Stratégie.** Comparer $\lambda/a$ (Markov) et $e^{-aln(a/\lambda)+a-\lambda}$ (Chernoff) quand $a \rightarrow +\infty$ : former le
+rapport et regarder son logarithme.
 **Rédaction.** Notons, pour $a > \lambda$,
 
-$B_{5}(a) = \frac{\mathbb{E}(X)}{a} = \frac{\lambda}{a}$ et $B_{7}(a) = exp(aln\lambda - alna + a - \lambda) = exp\Bigl(-aln \frac{a}{\lambda} + a - \lambda\Bigr),$
+$B_{5}(a) = \frac{\mathbb{E}(X)}{a} = \frac{\lambda}{a}$ et $B_{7}(a) = exp(aln\lambda - alna + a - \lambda) = exp -aln \frac{a}{\lambda} + a - \lambda ,$
+$\Bigl( \Bigr)$
 
 en utilisant $\mathbb{E}(X) = \lambda$ pour la loi de Poisson. Ces deux quantités sont strictement positives; formons
 le logarithme de leur rapport :
 
 $ln \frac{B_{7}(a)}{B_{5}(a)} = -aln \frac{a}{\lambda} + a - \lambda - ln\lambda + lna = -aln \frac{a}{\lambda} + ln \frac{a}{\lambda} + a - \lambda = -(a - 1)ln \frac{a}{\lambda} + a - \lambda.$
 
-qPuoeso $a$ ns$-u\lambda=\sim aa/$. $\lambda$ C $\rightarrow$ om $+$ m $\infty$ e. $ln$ L $a$ e t $\rightarrow$ erm $+$ e $\infty$ d,oomninaa $a$ nt $ln$ es $a$ t $\gg-(aa$,$-$ do $1$ n$)$ c $ln(a/\lambda)$, qui est équivalent à $-alna$, tandis
+Posons $u = a/\lambda \rightarrow +\infty$. Le terme dominant est $-(a-1)ln(a/\lambda)$, qui est équivalent à $-alna$, tandis
+que $a - \lambda \sim a$. Comme $lna \rightarrow +\infty$, on a $alna \gg a$, donc
 
 $ln \frac{B_{7}(a)}{B_{5}(a)} a_{\rightarrow}\sim_{+\infty} -alna -_{a}-_{\rightarrow}-_{+}-_{\infty}\rightarrow -\infty,$ d'où $\frac{B_{7}(a)}{B_{5}(a)} -_{a}-_{\rightarrow}-_{+}-_{\infty}\rightarrow 0.$
 
@@ -377,8 +388,9 @@ Question 7.c, illustration **(** $\lambda = 2$**, échelle logarithmique en ordo
 « la 7.b est meilleure » sans calcul ne vaut rien, il faut produire le rapport ou une comparaison de
 logarithmes. L'erreur classique est de comparer $B_{7}$ à $B_{5}$ en oubliant que $\mathbb{E}(X) = \lambda$ dans la borne
 de Markov : sans cette substitution, on ne sait pas quoi comparer. Deuxième erreur : conclure de
-$l$ dp $n$ eos $B$ ur $l^{7}$ o $a$ g $\rightarrow$ a $\geq$ ri$-$ t $\lambda$ h $\infty$,mreéqsgu)iemqu $B$ e$'^{7}$ ijlu $<$ fsatue $B$ m $t^{5}$ ée,tnuatldopireesrr.tqUiunenene $l$ t $n$ co $B$ pp $u^{5}$ iies $\rightarrow$ qquue$-$ i $\infty$ s $a$ ig $\rightarrow$ naaul $+$ ses $\infty$ iqu—,emlcao'enbstotrrebniqeeund'eellelCerhaaeprcpnooomrfftpn(ro'iesuslt'laavratdliaicffbuélleraetqnioucnee
-
+$lnB_{7} \rightarrow -\infty$ que $B_{7} < B_{5}$, alors que $lnB_{5} \rightarrow -\infty$ aussi — c'est bien le rapport (ou la différence
+des logarithmes) qu'il faut étudier. Une copie qui signale que la borne de Chernoff n'est valable que
+pour $a \geq \lambda$, régime justement pertinent puisque $a \rightarrow +\infty$, montre qu'elle a compris l'articulation
 des questions.
 ## Partie III : Étude d'un endomorphisme
 
@@ -388,14 +400,16 @@ $L_{P}(\nu) = \frac{1}{\nu} \int_{0}^{+\infty} P(s)e^{-s/\nu} ds.$
 
 **Question 8**
 
-cceormt **S** api **t** an **r** r **a** a $M$ **t** is **é** o **g**—n **ie** à**.** ceuCnqreouiiesxseapsntocneeexsnactcoitemelmlepeainnrétteélsg'ir:naé $\vert$ b $P$ glae $($ l. $s$ i$)$ t $\vert$ é $e^{-}d^{s}e^{/}m^{(2}a^{\nu}n^{)}$ d $\rightarrow$ ée $0$. ,Odnonecncdeétdteuiqtulaantciotnéveesrtge $\leq$ nc $1$ eaaub-dsoelluàedp'uanr
-
+**Stratégie.** Croissances comparées : $\vert P(s)\vert e^{-s/(2\nu)} \rightarrow 0$, donc cette quantité est $\leq 1$ au-delà d'un
+certain $M$ — ce qui est exactement l'inégalité demandée. On en déduit la convergence absolue par
+comparaison à une exponentielle intégrable.
 **Rédaction.** Soit $\nu > 0$ fixé et $P$ une fonction polynomiale, de degré $n$ disons. Posons $g(s) =$
 $\vert P(s)\vert e^{-s/(2\nu)}$ pour $s \geq 0$.
 
 Existence de $M$. Comme $1/(2\nu) > 0$, le théorème des croissances comparées affirme que
-$s$ ed $x^{j}$ o $e$ in $s^{-}$ c $t^{s}e^{/}g^{(}M(^{2}s^{\nu})^{)}\geq\rightarrow\rightarrow000$ teqqluuqaaunnedd $ss \rightarrow\rightarrow ++\infty\infty$,ppaorucrotmobuitn $j$ ai $\in$ so $\mathbb{N}$ n.liOnéra $\vert$ i $P$ re $($. $s$ P$)\vert$ aersdtémfinaijtoiroénpdaer l $\sum_{j=0}^{n}$ a limi $\vert$ t $ae^{j}$ ( $\vert sa^{j}$ vepcou $\epsilon$ r $=s1\geq$), $0$ il,
-
+$s^{j}e^{-s/(2\nu)} \rightarrow 0$ quand $s \rightarrow +\infty$, pour tout $j \in \mathbb{N}$. Or $\vert P(s)\vert$ est majoré par $\sum_{j=0}^{n} \vert a_{j}\vert s^{j}$ pour $s \geq 0$,
+donc $g(s) \rightarrow 0$ quand $s \rightarrow +\infty$ par combinaison linéaire. Par définition de la limite (avec $\epsilon = 1$), il
+existe $M \geq 0$ tel que
 $\forall s > M, g(s) = \vert P(s)\vert e^{-s/(2\nu)} \leq 1.$
 
 En multipliant par $e^{-s/(2\nu)} > 0$ et en utilisant $e^{-s/(2\nu)} \cdot e^{-s/(2\nu)} = e^{-s/\nu}$, on obtient bien
@@ -407,10 +421,11 @@ fonctions continues), donc l'intégrale $\int_{0}^{M} P(s)e^{-s/\nu}ds$ est une 
 
 segment : elle existe. Sur $[M,+\infty[$, la majoration ci-dessus donne $\vert P(s)e^{-s/\nu}\vert \leq e^{-s/(2\nu)}$, et
 
-$\int_{M}^{+\infty} e^{-s/(2\nu)}ds = \Bigl[-2\nu e^{-s/(2\nu)}\Bigr]_{M}^{+\infty} = 2\nu e^{-M/(2\nu)} < +\infty$
+$\int_{M}^{+\infty} e ds = -2\nu e M = 2\nu e < +\infty$
+$-_{s/(2\nu)} \Bigl[ -_{s/(2\nu)}\Bigr]^{+\infty} -_{M/(2\nu)}$
 
-converge. Par le théorème $d_{-}e_{s}c_{/}o_{\nu}$ mparaison pour les intégrales de fonctions positives, $\int_{M}^{+\infty} \vert P(s)e^{-s/\nu}\vert ds$
-converge, donc $\int_{M}^{+\infty} P(s)e ds$ converge absolument, donc converge. Par la relation de Chasles,
+converge. Par le théorème de comparaison pour les intégrales de fonctions positives, $\int_{M}^{+\infty} \vert P(s)e^{-s/\nu}\vert ds$
+converge, donc $\int_{M}^{+\infty} P(s)e^{-s/\nu}ds$ converge absolument, donc converge. Par la relation de Chasles,
 $\int_{0}^{+\infty} P(s)e^{-s/\nu}ds$ converge, et
 
 $L_{P}(\nu) = \frac{1}{\nu} \int_{0}^{+\infty} P(s)e^{-s/\nu}ds$ est bien défini pour tout $\nu > 0.$
@@ -421,9 +436,9 @@ $10^{1}$
 
 $10^{-2} s = M$
 
-$10^{-5} \vert P_{-}(_{s/}s_{(})_{2}\vert_{\nu}e_{)}^{-s/\nu}$ ( $P(s) = s^{3}$, $\nu = 1$)
-
-$e$
+$10^{-5} -_{s/\nu} 3$
+$\vert P(s)\vert e$ ( $P(s) = s$ , $\nu = 1$)
+$e^{-s/(2\nu)}$
 $10^{-8}$
 $0 5 10 15 20 25$
 $s$
@@ -451,16 +466,18 @@ $P$.
 **Rédaction.** Soit $\nu > 0$. Pour $k \in \mathbb{N}$, posons $J_{k} = \int_{0}^{+\infty} s^{k}e^{-s/\nu}ds$; la convergence est acquise
 
 par la question 8 appliquée à $P(s) = s^{k}$.
-Initialisation. $J_{0} = \int_{0}^{+\infty} e^{-s/\nu}ds = \Bigl[-\nu e^{-s/\nu}\Bigr]_{0}^{+\infty} = \nu$.
+Initialisation. $J_{0} = \int_{0}^{+\infty} e ds = -\nu e 0 = \nu$.
+$-_{s/\nu} \Bigl[ -_{s/\nu}\Bigr]^{+\infty}$
 
 Relation de récurrence. Soit $k \geq 1$ et $A > 0$. Les fonctions $s \mapsto s^{k}$ et $s \mapsto -\nu e^{-s/\nu}$ sont de classe
 
 $\mathcal{C}^{1}$ sur $[0,A]$, donc
 
-$\int_{0}^{A} s^{k}e^{-s/\nu}ds = \Bigl[-\nu s^{k}e^{-s/\nu}\Bigr]_{0}^{A} + k\nu \int_{0}^{A} s^{k-1}e^{-s/\nu}ds = -\nu A^{k}e^{-A/\nu} + k\nu \int_{0}^{A} s^{k-1}e^{-s/\nu}ds.$
+$\int_{0}^{A} s e ds = -\nu s e 0 + k\nu \int_{0}^{A} s e ds = -\nu A e + k\nu \int_{0}^{A} s e ds.$
+$k -_{s/\nu} \Bigl[ k -_{s/\nu}\Bigr]^{A} k_{-1} -_{s/\nu} k -_{A/\nu} k_{-1} -_{s/\nu}$
 
-Ppaasrsacnrotiàssalancliemsitceom: parées, $A^{k}e^{-A/\nu} \rightarrow 0$ quand $A \rightarrow +\infty$; les deux intégrales convergent; en
-
+Par croissances comparées, $A^{k}e^{-A/\nu} \rightarrow 0$ quand $A \rightarrow +\infty$; les deux intégrales convergent; en
+passant à la limite :
 $J_{k} = k \nu J_{k-1}, k \geq 1.$
 
 Récurrence. Montrons par récurrence sur $k$ que $J_{k} = k!\nu^{k+1}$. C'est vrai pour $k = 0$ ( $J_{0} = \nu =$
@@ -474,7 +491,8 @@ Expression de $L_{P}$. Écrivons $P = \sum_{k=0}a_{k}X^{k}$. Chacune des intégr
 
 linéarité de l'intégrale (applicable puisqu'il s'agit d'une somme finie d'intégrales convergentes),
 
-$L_{P}(\nu) = \frac{1}{\nu} \int_{0}^{+\infty} \Bigl(\sum_{k=0}^{n}a_{k}s^{k}\Bigr)e^{-s/\nu}ds = \sum_{k=0}^{n}a_{k} \cdot k!\nu^{k}.$
+$L_{P}(\nu) = \frac{1}{\nu} \int_{0}^{+\infty} \sum_{k=0}^{n}a_{k}s^{k} e^{-s/\nu}ds = \sum_{k=0}^{n}a_{k} \cdot k!\nu^{k}.$
+$\Bigl( \Bigr)$
 
 Autrement dit, $L_{P}(\nu)$ est la valeur en $\nu$ du polynôme obtenu en multipliant le coefficient de $X^{k}$ par
 $k!$ : c'est exactement l'application $L$ introduite ensuite. $\square$
@@ -495,13 +513,14 @@ de la partie.
 et un scalaire. Travailler sur les coefficients.
 **Rédaction.** L'application $L$ est définie sur $\mathbb{R}_{d}[X]$ par
 
-$L\Bigl(\sum_{k=0}^{d}a_{k}X^{k}\Bigr) = \sum_{k=0}^{d}k!a_{k}X^{k}.$
+$L \sum_{k=0}^{d}a_{k}X^{k} = \sum_{k=0}^{d}k!a_{k}X^{k}.$
+$\Bigl( \Bigr)$
 
 Cette définition a un sens : tout élément de $\mathbb{R}_{d}[X]$ s'écrit de manière unique sous la forme $\sum_{k=0}^{d} a_{k}X^{k}$
 (la famille $(1,X,...,X^{d})$ est une base), donc $L$ est bien une application.
 Stabilité. L'image $\sum_{k=0}^{d} k!a_{k}X^{k}$ est une combinaison linéaire de $1,X,...,X^{d}$ : elle appartient à
-$\mathbb{R}_{d}[X]$. Donc $L : \mathbb{R}_{d}[X] \rightarrow \mathbb{R}_{d}[X]$. $k k$
-Linéarité. Soient $P = \sum_{k=0}^{d} a_{k}X$ et $Q = \sum_{k=0}^{d} b_{k}X$ dans $\mathbb{R}_{d}[X]$ et $\mu \in \mathbb{R}$. Le polynôme $P +\mu Q$
+$\mathbb{R}_{d}[X]$. Donc $L : \mathbb{R}_{d}[X] \rightarrow \mathbb{R}_{d}[X]$.
+Linéarité. Soient $P = \sum_{k=0}^{d} a_{k}X^{k}$ et $Q = \sum_{k=0}^{d} b_{k}X^{k}$ dans $\mathbb{R}_{d}[X]$ et $\mu \in \mathbb{R}$. Le polynôme $P +\mu Q$
 a pour coefficients $a_{k} + \mu b_{k}$, donc
 
 $L(P + \mu Q) = \sum_{k=0}^{d}k!(a_{k} + \mu b_{k})X^{k} = \sum_{k=0}^{d}k!a_{k}X^{k} + \mu\sum_{k=0}^{d}k!b_{k}X^{k} = L(P) + \mu L(Q).$
@@ -568,9 +587,9 @@ Donc
 $L$ est surjectif (et même bijectif : c'est un automorphisme de $\mathbb{R}_{d}[X]).$
 
 Vérification directe (facultative mais rassurante) : soit $Q = \sum_{k=0}^{d} b_{k}X^{k} \in \mathbb{R}_{d}[X]$. Posons $P =$
-a $\sum_{k=0}^{d}$ dme $t^{\frac{b_{k}}{k!}}d_{k}$ o $Xn^{k}$ c,uqnuianesttécbéideenntd,acnesq $\mathbb{R}u^{d}$ i $[X$ red$]$.éAmloonrtsre $L($ la $P)$ su $=$ rje $\sum_{k=0}^{d}$ ctivité $k!e^{\frac{b_{k}}{k!}}$ t d $Xo^{k}$ nn $=$ e $Q$ au. pTaosustagpeol $L$ y $n^{-}ô^{1}$ m $\bigl(\sum$ e d $be_{k}X\mathbb{R}^{d k}\bigr)[X=]$
-
-$\sum \frac{b_{k}}{k!}X$ . $\square$
+$\sum_{k=0}^{d} \frac{b_{k}}{k!}X^{k}$, qui est bien dans $\mathbb{R}_{d}[X]$. Alors $L(P) = \sum_{k=0}^{d} k!\frac{b_{k}}{k!}X^{k} = Q$. Tout polynôme de $\mathbb{R}_{d}[X]$
+admet donc un antécédent, ce qui redémontre la surjectivité et donne au passage $L^{-1} \bigl(\sum b_{k}X^{k}\bigr) =$
+$\sum \frac{b_{k}}{k!}X^{k}$. $\square$
 
 **Commentaire du correcteur.** On peut répondre de deux façons; les deux sont acceptées, mais
 la première (théorème du rang / caractérisation en dimension finie) est celle que la progression du
@@ -591,10 +610,10 @@ $L(1) = 0! \cdot 1 = 1, L(X) = 1!X = X, L(X^{2}) = 2!X^{2} = 2X^{2}, L(X^{3}) = 
 Chaque vecteur de base est donc envoyé sur un multiple de lui-même; les colonnes de la matrice
 sont les coordonnées de ces images dans $\mathcal{B}$ :
 
-$\left(10 01 00 00\right)$
-
-$Mat_{\mathcal{B}}(L) = \left(0 0 2 0\right) = diag(0!,1!,2!,3!).$
-
+$\left(1 0 0 0\right)$
+$0 1 0 0$
+$Mat_{\mathcal{B}}(L) = \left( \right) = diag(0!,1!,2!,3!).$
+$0 0 2 0$
 $0 0 0 6$
 
 $\square$
@@ -628,7 +647,8 @@ $L(P) = \mu P \Leftarrow\Rightarrow \forall k, k!a_{k} = \mu a_{k} \Leftarrow\Ri
 
 Autrement dit, $E_{\mu}(L)$ est engendré par les $X^{k}$ tels que $k! = \mu$. D'où, pour $d \geq 1$ :
 
-$E_{1}(L) = Vect(1,X) (dim2), E_{k!}(L) = Vect\Bigl(X^{k}\Bigr) (dim1)$ pour $2 \leq k \leq d.$
+$\Bigl( k\Bigr)$
+$E_{1}(L) = Vect(1,X) (dim2), E_{k!}(L) = Vect X (dim1)$ pour $2 \leq k \leq d.$
 
 (Pour $d = 1$ le second cas est vide et $E_{1}(L) = \mathbb{R}_{1}[X]$ tout entier : $L = id$.) $\square$
 
@@ -651,8 +671,9 @@ ce qui est la définition de la diagonalisabilité. De façon équivalente, la m
 $diag(0!,1!,...,d!)$, est diagonale.
 On peut aussi conclure par le critère dimensionnel : d'après la question 15,
 
-$\sum_{\mu\in Sp(L)}dimE_{\mu}(L) = 2 + (d - 1) = d + 1 = dim\mathbb{R}_{d}[X],$
-$\{_{E}\}\{_{1}\} E\{_{2_{!},}\}_{..}\{_{.,E}\}_{d!}$
+$\sum_{\mu\in Sp(L)}dimE_{\mu}(L) = \{\}2\{\}+ (\{d\}-\{1\}) = d + 1 = dim\mathbb{R}_{d}[X],$
+
+$E^{1} E_{2!},...,E_{d!}$
 
 ce qui caractérise la diagonalisabilité. Donc
 
@@ -703,29 +724,38 @@ de $\mathcal{M}_{3}(\mathbb{R})$, l'inclusion fait partie de la réponse.
 **Question 17.b**
 
 **Stratégie.** $A = diag(0,0,1)$ : multiplier à gauche par $A$ agit sur les lignes, à droite sur les
-colonnes. On calcule les deu $\left($ x produit $\right)$ s et on ide $\left($ ntifie coeffi $\right)$ cient par coefficient.
-$0 0 0 a b c$
-**Rédaction.** Avec $A = \left(00 00 01\right)$ et $M = \left(dg he fk\right)$ :
-
+colonnes. On calcule les deux produits et on identifie coefficient par coefficient.
+$\left(0 0 0\right) \left(a b c\right)$
+**Rédaction.** Avec $A = \left(0 0 0\right)$ et $M = \left(d e f\right)$ :
+$0 0 1 g h k$
 Produit à gauche — la $i$-ième ligne de $AM$ est $A_{ii}$ fois la $i$-ième ligne de $M$ (car $A$ est diagonale) :
 
-$AM = \left(\left(g00 h00 k00\right)\right).$
+$\left(0 0 0\right)$
+$AM = \left(0 0 0\right).$
+$g h k$
 
 Produit à droite — la $j$-ième colonne de $MA$ est $A_{jj}$ fois la $j$-ième colonne de $M$ :
 
-$MA = \left(\left(000 000 fkc\right)\right).$
+$\left(0 0 c\right)$
+$MA = \left(0 0 f\right).$
+$0 0 k$
 
 L'égalité $AM = MA$ équivaut à l'égalité des neuf coefficients. En les comparant un à un :
 
-$\frac{position (AM)_{ij} (MA)_{ij} condition}{1,1 , (1,2), (2,1), (2,2) 0 0 aucune}\left(12,,33\right) 00 fc fc == 00$
+$\frac{position (AM)_{ij} (MA)_{ij} condition}{1,1 , (1,2), (2,1), (2,2) 0 0 aucune}$
 
-$\left(33,,12\right) hg 00 hg == 00$
-
-$\left(3,3\right) k k$ aucune
+$\left( \right)$
+$1,3 0 c c = 0$
+$\left(2,3\right) 0 f f = 0$
+$3,1 g 0 g = 0$
+$\left(3,2\right) h 0 h = 0$
+$3,3 k k$ aucune
 
 D'où la condition nécessaire et suffisante :
 
-$M \in C(A) \Leftarrow\Rightarrow c = f = g = h = 0,$ c'est-à-dire $M = \left(\left(ad0 0eb k00\right)\right)$ avec $a,b,d,e,k \in \mathbb{R}.$
+$\left(a b 0\right)$
+$M \in C(A) \Leftarrow\Rightarrow c = f = g = h = 0,$ c'est-à-dire $M = \left(d e 0\right)$ avec $a,b,d,e,k \in \mathbb{R}.$
+$0 0 k$
 
 $\square$
 
@@ -750,7 +780,9 @@ ce que fait la comparaison coefficient par coefficient (chaque étape est une é
 **Stratégie.** L'énoncé dispense de justification : lire la base sur la forme générale obtenue en 17.b.
 **Rédaction.** D'après 17.b, toute $M \in C(A)$ s'écrit de manière unique
 
-$M = \left(\left(ad0 0eb k00\right)\right) = aE_{1,1} + bE_{1,2} + dE_{2,1} + eE_{2,2} + k E_{3,3},$
+$\left(a b 0\right)$
+$M = \left(d e 0\right) = aE_{1,1} + bE_{1,2} + dE_{2,1} + eE_{2,2} + k E_{3,3},$
+$0 0 k$
 
 où $E_{i,j}$ désigne la matrice élémentaire dont le seul coefficient non nul est un $1$ en position $(i,j)$. La
 famille $(E_{1,1},E_{1,2},E_{2,1},E_{2,2},E_{3,3})$ est donc génératrice de $C(A)$, et libre comme sous-famille de la
@@ -776,12 +808,15 @@ en $A$.
 qui ne l'est pas.
 **Rédaction.** Décrivons d'abord $Vect(I_{3},A)$. Pour $\alpha,\beta \in \mathbb{R}$ :
 
-$\alpha I_{3} + \beta A = \left(\left(\alpha00 \alpha00 \alpha +00 \beta\right)\right).$
+$\left(\alpha 0 0 \right)$
+$\alpha I_{3} + \beta A = \left(0 \alpha 0 \right).$
+$0 0 \alpha + \beta$
 
 Tout élément de $Vect(I_{3},A)$ est donc une matrice diagonale (et même dont les deux premiers coefficients diagonaux sont égaux).
-Posons maintenant $\left(0 1 0\right)$
-
-$M_{0} = E_{1,2} = \left(00 00 00\right).$
+Posons maintenant
+$\left(0 1 0\right)$
+$M_{0} = E_{1,2} = \left(0 0 0\right).$
+$0 0 0$
 
 $M_{0} \in C(A)$ : c'est immédiat par le critère de 17.b, puisque ses coefficients en positions
 $(1,3),(2,3),(3,1),(3,2)$ — c'est-à-dire $c,f,g,h$ — sont tous nuls. (On peut aussi vérifier directement : $AM_{0} = 0$ car les deux premières lignes de $AM_{0}$ sont nulles et la troisième ligne de $M_{0}$ est
@@ -790,7 +825,9 @@ est nulle.)
 $M_{0} \in/ Vect(I_{3},A)$ : le coefficient de $M_{0}$ en position $(1,2)$ vaut $1 /= 0$, alors que tout élément de
 $Vect(I_{3},A)$ a un coefficient nul en cette position (matrice diagonale). Donc
 
-$M_{0} = \left(\left(000 100 000\right)\right) \in C(A) \backslash Vect(I_{3},A).$
+$\left(0 1 0\right)$
+$M_{0} = \left(0 0 0\right) \in C(A) \backslash Vect(I_{3},A).$
+$0 0 0$
 
 **Remarque.** Ce contre-exemple n'est pas un accident : $dimVect(I_{3},A) = 2$ (les matrices $I_{3}$ et $A$ ne
 sont pas colinéaires) alors que $dimC(A) = 5$ d'après 17.c. L'inclusion $Vect(I_{3},A) \subset C(A)$ est donc
@@ -832,8 +869,10 @@ $0 \leq f_{k}(s) \leq e^{-(\nu+1)s}, s \geq 0.$
 
 Conclusion. Comme $\nu > 1 > 0$, on a $\nu + 1 > 0$ et
 
-$\int_{0}^{+\infty} e^{-(\nu+1)s}ds = \bigl[\frac{-1}{\nu + 1}e^{-(\nu+1)s}\bigr]_{0}^{+\infty} = \frac{1}{\nu + 1} < +\infty.$
+$-_{(\nu+1)s} \bigl[ -_{(\nu+1)s}\bigr]^{+\infty}$
+$\int_{0}^{+\infty} e ds = \frac{-1}{\nu + 1}e = \frac{1}{\nu + 1} < +\infty.$
 
+$0$
 Par le théorème de comparaison des intégrales de fonctions positives, $\int_{0}^{+\infty} f_{k}(s)ds$ converge. Donc
 
 $\forall k \in \mathbb{N}, p_{k} = \nu \int_{0}^{+\infty} \bigl(1 - e^{-s}\bigr)^{k} e^{-(\nu+1)s}ds$ converge, et $0 \leq p_{k} \leq \frac{\nu}{\nu + 1}.$
@@ -858,13 +897,15 @@ car $t = e^{-s} > 0$).
 $-s -(\nu+1)s -s \nu+1 \nu+1$
 Réécrivons l'intégrande. On a $1 - e = 1 - t$ et $e = (e ) = t$ . Donc
 
-$\int_{0}^{A} \bigl(1 - e^{-s}\bigr)^{k} e^{-(\nu+1)s}ds = \int_{t=1}^{t=e}^{-A}(1 - t)^{k} t^{\nu+1} \bigl(-\frac{dt}{t}\bigr) = \int_{e^{-A}}^{1} t^{\nu}(1 - t)^{k} dt,$
+$-_{s} k -_{(\nu+1)s} -^{A} k \nu_{+1} \bigl( \bigr) \nu k$
+$\int_{0}^{A} \bigl(1 - e \bigr) e ds = \int_{t=1}^{t=e} (1 - t) t -\frac{dt}{t} = \int_{e^{-A}}^{1} t (1 - t) dt,$
 
 le signe $-$ étant absorbé par l'inversion des bornes.
 
-q $\int_{0}^{1}$ ui $tF_{\nu}$ c $($ ao $1$ insv$-$ oenr $t$ sg$)_{k}$ e $Ad$ d $t\rightarrow$'acop $+$ nr $\infty$ èvserl:gaealq—ouressd $e$ t'iaoinlle $\rightarrow$ 1u8r. $0$ sDc.'oeLnstec mmleêemmmeebmruebndreeeindgtaeéugdcrrhaoelietteedneaddfmovneecrtstiuo $\int_{0}^{+\infty}$ nnecloi $($ nm $1$ tii$-$ tneu, $e$ ecs'eu$)$ srt $e$-làe-dseirgemqe $d$ un $s$ et,
+Faisons $A \rightarrow +\infty$ : alors $e \rightarrow 0$ . Le membre de gauche tend vers $\int_{0}^{+\infty} (1 - e ) e ds$,
 $-A + -s k -(\nu+1)s$
-
+qui converge d'après la question 18. Donc le membre de droite admet une limite, c'est-à-dire que
+$\int_{0}^{1} t^{\nu}(1 - t)^{k}dt$ converge — d'ailleurs c'est même une intégrale de fonction continue sur le segment
 $[0,1]$ puisque $\nu > 1 > 0$ — et les deux limites sont égales. En multipliant par $\nu$ :
 
 $\forall k \in \mathbb{N}, p_{k} = \nu \int_{0}^{1} t^{\nu}(1 - t)^{k} dt.$
@@ -901,7 +942,8 @@ $\square$
 **Commentaire du correcteur.** Le seul piège est la disjonction de cas : l'énoncé dit $t \in [0,1]$,
 donc $t = 0$ est autorisé et la formule usuelle y est indéfinie. Beaucoup de copies l'oublient — c'est
 vénielle ici, mais coûteux à la question 22.a où l'énoncé prend soin d'écrire $t \in]0,1]$. Signalons que
-lqau'foonrmpueluetdvuércifiasergpénarérdaélvreelsotpepveamlaebnltel«impitaér. cLoentmineunittiéon»neqruaenstdu $t$ n $\rightarrow$ sig $0n^{+}$ e :d $e^{\frac{1-(1-t)^{N+1}}{t}}$ maîtrise. $\rightarrow N + 1$, ce
+la formule du cas général reste valable « par continuité » quand $t \rightarrow 0^{+}$ : $\frac{1-(1-t)^{N+1}}{t} \rightarrow N + 1$, ce
+qu'on peut vérifier par développement limité. Le mentionner est un signe de maîtrise.
 
 **Question 20.b**
 
@@ -915,7 +957,10 @@ $\forall t \in [0,1], 0 \leq t^{\nu-1}(1 - t)^{N+1} \leq (1 - t)^{N+1}.$
 Les deux fonctions sont continues sur $[0,1]$ (car $\nu - 1 > 0$), et $0 \leq 1$ : par croissance de l'intégrale
 sur un segment,
 
-$\int_{0}^{1} t^{\nu-1}(1 - t)^{N+1}dt \leq \int_{0}^{1}(1 - t)^{N+1}dt = \bigl[\frac{-(1 - t)^{N+2}}{N + 2}\bigr]_{0}^{1} = \frac{1}{N + 2}.$
+$\nu_{-1} N_{+1} N_{+1} \bigl[ \bigr]^{1}$
+$\int_{0}^{1} t (1 - t) dt \leq \int_{0}^{1}(1 - t) dt = \frac{-(1 - t)^{N+2}}{N + 2} = \frac{1}{N + 2}.$
+
+$0$
 
 $\square$
 
@@ -932,7 +977,8 @@ $1$, ce qui définit une loi.
 **Rédaction.** Soit $N \in \mathbb{N}$. D'après la question 19 et par linéarité de l'intégrale (somme finie
 d'intégrales de fonctions continues sur $[0,1]$) :
 
-$\sum_{k=0}^{N}p_{k} = \nu \int_{0}^{1} t^{\nu} \Bigl(\sum_{k=0}^{N}(1 - t)^{k}\Bigr)dt.$
+$\sum_{k=0}^{N}p_{k} = \nu \int_{0}^{1} t^{\nu} \sum_{k=0}^{N}(1 - t)^{k} dt.$
+$\Bigl( \Bigr)$
 
 La fonction intégrée est continue sur $]0,1]$ et l'on peut y appliquer la question 20.a avec $t > 0$ (le
 point $t = 0$ est de mesure nulle et n'affecte pas l'intégrale; on peut aussi intégrer sur $[\epsilon,1]$ puis faire
@@ -942,8 +988,10 @@ $\sum_{k=0}^{N}p_{k} = \nu \int_{0}^{1} t^{\nu} \cdot \frac{1 - (1 - t)^{N+1}}{t
 
 Les deux intégrales sont celles de fonctions continues sur $[0,1]$ (car $\nu - 1 > 0$), donc la séparation
 est licite. La première vaut
-$\nu \int_{0}^{1} t^{\nu-1}dt = \nu \bigl[\frac{t^{\nu}}{\nu}\bigr]_{0}^{1} = 1.$
+$\nu_{-1} \bigl[ \bigr]^{1}$
+$\nu \int_{0}^{1} t dt = \nu \frac{t^{\nu}}{\nu} = 1.$
 
+$0$
 Notons $R_{N} = \nu \int_{0}^{1} t^{\nu-1}(1 - t)^{N+1}dt$ le reste. Il est positif (intégrale d'une fonction positive) et,
 d'après la question 20.b,
 $0 \leq R_{N} \leq \frac{\nu}{N + 2} -_{N}-_{\rightarrow}--_{+}-_{\infty}\rightarrow 0.$
@@ -985,9 +1033,10 @@ Soient $n,p \in \mathbb{N}$. Les fonctions $u : t \mapsto \frac{t^{n+1}}{n + 1}$
 
 $u^{\prime}(t) = t^{n}$ et $v^{\prime}(t) = -(p + 1)(1 - t)^{p}$. L'intégration par parties donne
 
-$I_{n,p+1} = \int_{0}^{1} t^{n}(1 - t)^{p+1}dt = \bigl[\frac{t^{n+1}}{n + 1}(1 - t)^{p+1}\bigr]_{0}^{1} +\frac{p + 1}{n + 1} \int_{0}^{1} t^{n+1}(1 - t)^{p}dt.$
+$n p_{+1} \bigl[ p_{+1}\bigr]^{1} n_{+1} p$
+$I_{n,p+1} = \int_{0}^{1} t (1 - t) dt = \frac{t^{n+1}}{n + 1}(1 - t) +\frac{p + 1}{n + 1} \int_{0}^{1} t (1 - t) dt.$
 
-$\{ =\}\{_{0} \}$
+$\{ =\}\{_{0} \}^{0}$
 
 Le crochet est nul : en $t = 1$ le facteur $(1-t)^{p+1}$ s'annule (car $p+1 \geq 1$), et en $t = 0$ le facteur $t^{n+1}$
 s'annule (car $n + 1 \geq 1$). D'où
@@ -1100,8 +1149,8 @@ signe dans toute la question 22.c.
 
 **Question 22.b**
 
-pass **S** a **t** g **r** e **a** l **t** a **ég** co **ie** n**.** veDrgévenelcoep,paesrsu $\nu$ r $té^{\nu}$ e $(1$ pa$-$ r $\nu t)/>t^{2}2$. $= \nu \bigl(t^{\nu-2} - t^{\nu-1}\bigr)$ et intégrer terme à terme. Vérifier au
-
+**Stratégie.** Développer $\nu t^{\nu}(1 - t)/t^{2} = \nu \bigl(t^{\nu-2} - t^{\nu-1}\bigr)$ et intégrer terme à terme. Vérifier au
+passage la convergence, assurée par $\nu > 2$.
 **Rédaction.** Pour $t \in]0,1]$,
 
 $\nu t^{\nu}(1 - t)\frac{1}{t^{2}} = \nu t^{\nu-2}(1 - t) = \nu \bigl(t^{\nu-2} - t^{\nu-1}\bigr).$
@@ -1110,10 +1159,13 @@ Comme $\nu > 2$, on a $\nu-2 > 0$ et $\nu-1 > 1 > 0$ : les deux fonctions $t \ma
 par continuité en $0$ (par la valeur $0$), donc l'intégrale porte en réalité sur une fonction continue sur
 $[0,1]$ et converge. On calcule
 
-$\int_{0}^{1} t^{\nu-2}dt = \bigl[\frac{t^{\nu-1}}{\nu - 1}\bigr]_{0}^{1} = \frac{1}{\nu - 1}, \int_{0}^{1} t^{\nu-1}dt = \bigl[\frac{t^{\nu}}{\nu}\bigr]_{0}^{1} = \frac{1}{\nu},$
+$\nu_{-2} \bigl[ \bigr]^{1} \nu_{-1} \bigl[ \bigr]^{1}$
+$\int_{0}^{1} t dt = \frac{t^{\nu-1}}{\nu - 1} = \frac{1}{\nu - 1}, \int_{0}^{1} t dt = \frac{t^{\nu}}{\nu} = \frac{1}{\nu},$
 
-d'où $\nu \bigl( \bigr)$
+$0 0$
+d'où
 $\int_{0}^{1} \nu t (1 - t)\frac{1}{t^{2}} dt = \nu \frac{1}{\nu - 1} - \frac{1}{\nu} = \nu \cdot \frac{\nu - (\nu - 1)}{\nu(\nu - 1)} = \nu \cdot \frac{1}{\nu(\nu - 1)}.$
+$\nu \bigl( \bigr)$
 
 $\int_{0}^{1} \nu t^{\nu}(1 - t)\frac{1}{t^{2}} dt = \frac{1}{\nu - 1} .$
 
@@ -1137,14 +1189,14 @@ convergence de la somme partielle suffit à conclure à l'existence de l'espéra
 de problème d'absolue convergence).
 Soit $N \in \mathbb{N}^{\ast}$. Par la question 19 et linéarité (somme finie) :
 
-$\Sigma_{N} := \sum_{k=1}^{N}k p_{k} = \nu \int_{0}^{1} t^{\nu} \Bigl(\sum_{k=1}^{N}k(1 - t)^{k}\Bigr)dt = \nu \int_{0}^{1} t^{\nu}(1 - t)\Bigl(\sum_{k=1}^{N}k(1 - t)^{k-1}\Bigr)dt,$
+$\Sigma_{N} := \sum_{k=1}^{N}k p_{k} = \nu \int_{0}^{1} t^{\nu} \sum_{k=1}^{N}k(1 - t)^{k} dt = \nu \int_{0}^{1} t^{\nu}(1 - t) \sum_{k=1}^{N}k(1 - t)^{k-1} dt,$
+$\Bigl( \Bigr) \Bigl( \Bigr)$
 
 où l'on a factorisé $(1 - t)$. En injectant la question 22.a (valable pour $t \in]0,1]$) :
 
 $\Sigma_{N} = \nu \int_{0}^{1} t^{\nu}(1 - t)\frac{1}{t^{2}}dt-\nu \int_{0}^{1} t^{\nu}(1 - t)\frac{(1 - t)^{N+1}}{t^{2}}dt-\nu(N + 1)\int_{0}^{1} t^{\nu}(1 - t)\frac{(1 - t)^{N}}{t}dt.$
 
-$\{ =\}_{:T}\{_{1} \} \{ \}\{_{(1)} \} \{ \}\{_{(2)} \}$
-$=:R_{N} =:R_{N}$
+$\{ =\}_{:T}\{_{1} \} \{ =_{:}\}_{R}\{_{(1) N} \} \{ =_{:}\}_{R}\{_{(2) N} \}$
 
 Chacune des trois intégrales porte sur une fonction continue sur $[0,1]$ (les exposants de $t$ sont
 $\nu - 2 > 0$, $\nu - 2 > 0$ et $\nu - 1 > 0$), donc la séparation est licite.
@@ -1189,7 +1241,9 @@ programme), il faut passer par les sommes partielles $\Sigma_{N}$, dont l'expres
 bon résultat mais ne démontre rien, et perd l'essentiel des points. Trois vigilances techniques. (i) La
 factorisation de $(1 - t)$ pour retrouver la somme $\sum k(1 - t)^{k-1}$ de 22.a. (ii) Pour le second reste,
 la majoration $t^{\nu-1} \leq t$ utilise $\nu - 1 \geq 1$, donc $\nu \geq 2$ : c'est là que sert l'hypothèse $\nu > 2$, et c'est
-emdlolaenjcoqrula'ietsipopenérrmianneutcteidlie'sixanibvsltoeeq.u»(eii—ri)2L1saa.cnp;somesilatleijv,oiritleérfadpueasdrrtae $1$ irtmadueissliceeusuttecdreelq' $t$ aubdisoponelnurmeerecatoitndv $\nu$ ee $($ cr $N$ ogne $+$ nclcu $1$ er.$)$ e$/($ « $N$ la $+$ sé $2$ r$)$ ie $\rightarrow$ con $\nu$ v$/=$ erg $0$ e,
+elle qui permet d'invoquer 21.c; majorer par $1$ au lieu de $t$ donnerait $\nu(N + 1)/(N + 2) \rightarrow \nu /= 0$,
+majoration inutilisable. (iii) La positivité des termes est ce qui permet de conclure « la série converge
+donc l'espérance existe » — sans elle, il faudrait discuter l'absolue convergence.
 
 **Question 23.a**
 
@@ -1205,7 +1259,8 @@ fortiori intégrables. Les trois intégrales convergent et
 
 $\int_{0}^{1} t^{\nu-3}dt = \frac{1}{\nu - 2}, \int_{0}^{1} t^{\nu-2}dt = \frac{1}{\nu - 1}, \int_{0}^{1} t^{\nu-1}dt = \frac{1}{\nu}.$
 
-D'où $\bigl( \bigr)$
+D'où
+$\bigl( \bigr)$
 $\mathbb{E}((X - 1)X) = 2\nu \frac{1}{\nu - 2} - \frac{2}{\nu - 1} + \frac{1}{\nu} .$
 
 Réduisons au dénominateur commun $\nu(\nu - 1)(\nu - 2)$ :
@@ -1229,7 +1284,8 @@ est alors généralisée en $0$ et il faut le signaler — c'est exactement pour
 $\nu > 2$ dans cette partie. Beaucoup de copies intègrent sans un mot et perdent le point de rigueur.
 (ii) L'annulation miraculeuse du numérateur en $\nu^{2}$ et en $\nu$ : elle doit être conduite explicitement,
 un développement bâclé donne un polynôme de degré $2$ au numérateur et un résultat faux. Contrôle
-qraupiivdaeu:tp $0$ ouprre $\nu$ sq $\rightarrow$ ue $+$ sû $\infty$ re,m $\mathbb{E}$ e $($ n $($ t $X$ à$-$ la $1)$ li $X$ m$)$ it $\sim$ e. $4/\nu^{2}$ tandis que $\mathbb{E}(X) \sim 1/\nu$ — cohérent avec une variable
+rapide : pour $\nu \rightarrow +\infty$, $\mathbb{E}((X - 1)X) \sim 4/\nu^{2}$ tandis que $\mathbb{E}(X) \sim 1/\nu$ — cohérent avec une variable
+qui vaut $0$ presque sûrement à la limite.
 
 **Question 23.b**
 
@@ -1262,7 +1318,9 @@ $\square$
 c'est le premier point, et il repose sur l'astuce $X^{2} = (X - 1)X + X$, qui évite d'avoir à sommer
 directement $\sum^{2}k p_{k}$. Le second point est König–Huygens, à citer nommément. Erreurs fréquentes :
 oublier le carré dans $\mathbb{E}(X)^{2}$ (et écrire $-1/(\nu - 1)$ au lieu de $-1/(\nu - 1)^{2}$), ou se tromper de dénominateur commun. La simplification finale en $\nu^{2}$ est de nouveau spectaculaire : il faut la conduire
-peqxuropeplsotrsieoemnae2un3tb..coC.rodndtruôldeodmeacionheédreenvcael:idqiutéa,ncde $\nu$ q $\rightarrow$ ui e $2s^{+}$ t,l $\mathbb{V}$ a $($ m $X$ a$)$ rq $\rightarrow$ ue $+$ d $\infty$ esaloloisrsàququee $\mathbb{E}$ u $($ e $X$ lo$)$ u $\rightarrow$ rde $1$ e—t alannvaornicaenclae
+proprement. Contrôle de cohérence : quand $\nu \rightarrow 2^{+}$, $\mathbb{V}(X) \rightarrow +\infty$ alors que $\mathbb{E}(X) \rightarrow 1$ — la variance
+explose au bord du domaine de validité, ce qui est la marque des lois à queue lourde et annonce la
+question 23.c.
 
 **Question 23.c**
 
@@ -1290,7 +1348,8 @@ $A/B > 1$ avec $B > 0$, on montre $A - B > 0$ — l'écrire dans cet ordre évit
 d'inégalité par un facteur de signe inconnu. Deux erreurs à éviter : diviser par $(\nu -1)(\nu -2)$ sans en
 avoir vérifié le signe (il serait négatif pour $1 < \nu < 2$!), et oublier que le rapport se simplifie — le
 calcul $\mathbb{V}/\mathbb{E} = \nu^{2}/((\nu - 1)(\nu - 2))$ doit être écrit avant toute comparaison. Enfin, il vaut la peine de
-eresmt da'raquutearnqtupelules rmapaprqourtéeteqnudev $\nu$ eresst $1^{+}$ prqoucahnedd $\nu$ e $2\rightarrow$. $+\infty$ et vers $+\infty$ quand $\nu \rightarrow 2^{+}$ : la sur-dispersion
+remarquer que le rapport tend vers $1^{+}$ quand $\nu \rightarrow +\infty$ et vers $+\infty$ quand $\nu \rightarrow 2^{+}$ : la sur-dispersion
+est d'autant plus marquée que $\nu$ est proche de $2$.
 
 **Question 24**
 
@@ -1313,15 +1372,13 @@ Protocole. On réalise $n$ cultures indépendantes, dans des conditions identiqu
 $x_{1},...,x_{n}$ les nombres de bactéries résistantes obtenus : c'est un échantillon de la loi de $X$. On
 calcule alors la moyenne et la variance empiriques,
 
-$x\bar = \frac{1}{n} \sum_{i=1}^{n}x_{i}, s^{2} = \frac{1}{n - 1} \sum_{i=1}^{n}(x_{i} - x\bar)^{2} ,$
+$\bar{x} = \frac{1}{n} \sum_{i=1}^{n}x_{i}, s^{2} = \frac{1}{n - 1} \sum_{i=1}^{n}(x_{i} - \bar{x})^{2} ,$
 
-puis l'indice de dispersion empirique $D = s^{2}/x\bar$. Par la loi des grands nombres, $x\bar$ et $s^{2}$ convergent (en
-probabilité) vers $\mathbb{E}(X)$ et $\mathbb{V}(X)$ quan $\widehat{d} n \rightarrow +\infty$, donc $D\widehat$ converge vers $\mathbb{V}(X)/\mathbb{E}(X)$. On conclut :
+puis l'indice de dispersion empirique $\widehat{D} = s^{2}/\bar{x}$. Par la loi des grands nombres, $\bar{x}$ et $s^{2}$ convergent (en
+probabilité) vers $\mathbb{E}(X)$ et $\mathbb{V}(X)$ quand $n \rightarrow +\infty$, donc $\widehat{D}$ converge vers $\mathbb{V}(X)/\mathbb{E}(X)$. On conclut :
 
-$D = s^{2}/x\bar$ proche de $1 =\Rightarrow$ on privilégie le modèle de la partie I (Poisson)$,$
-$\widehat 2$
-$D = s /x\bar$ nettement supérieur à $1 =\Rightarrow$ on privilégie le modèle de la partie V (Yule–Simon)$.$
-$\widehat$
+$\widehat{D} = s^{2}/\bar{x}$ proche de $1 =\Rightarrow$ on privilégie le modèle de la partie I (Poisson)$,$
+$\widehat{D} = s^{2}/\bar{x}$ nettement supérieur à $1 =\Rightarrow$ on privilégie le modèle de la partie V (Yule–Simon)$.$
 
 Historiquement, c'est exactement ce que Luria et Delbrück ont observé : sur des cultures parallèles,
 la variance du nombre de résistantes dépassait la moyenne de plusieurs ordres de grandeur (quelques
@@ -1370,9 +1427,9 @@ Question Objet Résultat
 
 1 loi de $X_{N} \mathcal{B}(N,\lambda/N)$
 2 limite $e^{-\lambda}$
-34 cinodnivceergdeendceispersion (Poisson) $\mathcal{B}(N,\lambda/N1) \rightarrow_{\psi}\mathcal{P}_{(t)}(_{-}\lambda_{t})_{a}$
-
-5–6 Markov puis Chernoff $\mathbb{P}(X > a) \leq e$
+3 convergence $\mathcal{B}(N,\lambda/N) \rightarrow \mathcal{P}(\lambda)$
+4 indice de dispersion (Poisson) $1$
+5–6 Markov puis Chernoff $\mathbb{P}(X > a) \leq e^{\psi(t)-ta}$
 7.a log-transformée $\psi(t) = \lambda(e^{t} - 1)$
 7.b optimisation en $t^{\ast} = ln(a/\lambda) exp(aln\lambda - alna + a - \lambda)$
 7.c comparaison la borne 7.b est un $o$ de celle de 5
@@ -1384,7 +1441,8 @@ Question Objet Résultat
 18–19 loi de Yule–Simon $p_{k} = \nu \int_{0}^{1} t^{\nu}(1 - t)^{k}dt$
 20 somme des $p_{k} \sum_{k} p_{k} = 1$
 21.b intégrale d'Euler $I_{n,p} = n!p!/(n + p + 1)!$
-222323...bca vemsaoprmiéarneancnetcefactoriel $\nu4_{2}\mathbb{E}//(\left(X\left(\nu\nu) --=111\right)/\left(_{2}\nu(\nu\nu---212\right))\bigr)$
-
+22.c espérance $\mathbb{E}(X) = 1/\left(\nu - 1\right)$
+23.a moment factoriel $4/\left(\left(\nu - 1\right) \nu - 2$
+23.b variance $\nu^{2}/ \nu - 1 2(\nu - 2)\bigr)$
 23.c indice de dispersion $\nu^{2}/((\nu - 1)(\nu - 2)) > 1$
-24 test comparer $s^{2}/x\bar$ à $1$
+24 test comparer $s^{2}/\bar{x}$ à $1$

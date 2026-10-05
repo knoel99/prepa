@@ -102,7 +102,8 @@ plan focal image porté par le rayon non dévié passant par $O$.
 Distance entre les images. Le rayon issu de $B$ passant par $O$ n'est pas dévié : il coupe le plan
 focal image, situé à la distance $f^{\prime}$ de $O$, en un point distant de $f^{\prime} tan(\varepsilon/2)$ de l'axe. Comme $\varepsilon \ll 1$,
 $tan(\varepsilon/2) \simeq \varepsilon/2$ et
-$A^{\prime}B^{\prime} = f^{\prime} tan\Bigl(\frac{\varepsilon}{2}\Bigr) \simeq \frac{f^{\prime}\varepsilon}{2}$
+$A B = f tan \frac{\varepsilon}{2} \simeq \frac{f^{\prime}\varepsilon}{2}$
+$\prime \prime \prime \Bigl( \Bigr)$
 
 Résolution du capteur. Les cellules CCD sont distantes de $a$. Deux images ne peuvent être distinguées que si elles n'excitent pas la même cellule, c'est-à-dire si leur distance est au moins égale
 au pas $a$ :
@@ -171,8 +172,8 @@ deux. Seule $r_{difff}$ dépend de $D$, et elle décroît : augmenter $D$ n'appo
 sous $r_{cap}$.
 **Rédaction.** La résolution angulaire effective du télescope est
 
-$\bigl(2 .$
-$r(D) = max(r_{cap}, r_{diff(}D))= m ax \frac{af}{\prime^{,}}2 \frac{\lambda0_{D}}{\bigr)}$ .
+$2 .$
+$r(D) = max(r_{cap}, r_{diff(}D))= m ax\bigl( \frac{af}{\prime^{,}}2 \frac{\lambda0_{D}}{\bigr)}$ .
 
 Le premier terme est indépendant de $D$ ; le second est une fonction strictement décroissante de $D$.
 Tant que $r_{diff>} r c_{app}$, augmenter $D$ diminue $r$ : la résolution s'améliore. Dès que $r_{diff<} r c_{app}$, $r$ vaut
@@ -297,7 +298,9 @@ heures. Or la Terre tourne : la direction de l'astre dans le référentiel terre
 donc $\theta$ varie continûment au cours de l'observation. Puisque $b(\theta) = b_{0} cos\theta$, la base équivalente
 
 varie elle aussi, balayant les valeurs de $b_{0}$ (astre au zénith, $\theta = 0$) jusqu'à $0$ (astre à l'horizon,
-$\theta$ qmu $\rightarrow$ eesul $\pi$ are$/$ r $2$ do)et.as $b$ tqi $($ o $\theta$ un$)$ esnttei'oersrntessdt9roeentcfa1pi2taspvaoursniseirbplagerr.aamtuèittreemdeentco—nstertucc'teisotnpfirgééc,ismémaiesntuncepbaraalamyèatgree qeuxipérreinmdernatla $\square$ al
+$\theta \rightarrow \pi/2$). $b(\theta)$ n'est donc pas un paramètre de construction figé, mais un paramètre expérimental
+que la rotation terrestre fait varier gratuitement — et c'est précisément ce balayage qui rendra la
+mesure des questions 9 et 12 possible. $\square$
 
 **Commentaire du correcteur.** La question dit « Montrer par un schéma » : un schéma sans
 le triangle rectangle et sans l'angle $\theta$ correctement reporté ne montre rien. L'écueil est de reporter $\theta$
@@ -349,9 +352,11 @@ par $P$.
 Intensité. Les deux ondes qui se superposent en $M$ sont issues de la même source ponctuelle $A$ :
 elles sont cohérentes entre elles. De même intensité $I_{0}$, elles donnent, par la formule de Fresnel,
 
-$I_{A}(x) = I_{0} + I_{0} + 2\sqrt{I_{0}I_{0}} cos\bigl(\frac{2\pi\delta_{A}}{\lambda_{0}}\bigr) = 2I_{0} \bigl[1 + cos\bigl(\frac{2\pi b(\theta)x}{\lambda_{0}f^{\prime}}\bigr)\bigr].$
+$\sqrt{I_{0}I_{0}} \bigl( \bigr) \bigl[ \bigl( \bigr)\bigr]$
+$I_{A}(x) = I_{0} + I_{0} + 2 cos \frac{2\pi\delta_{A}}{\lambda_{0}} = 2I_{0} 1 + cos \frac{2\pi b(\theta)x}{\lambda_{0}f^{\prime}} .$
 
-$I_{A}(x) = 2I_{0} \bigl[1 + cos\bigl(\frac{2\pi b(\theta)x}{\lambda_{0}f^{\prime}}\bigr)\bigr]$
+$\bigl[ \bigl( \bigr)\bigr]$
+$I_{A}(x) = 2I_{0} 1 + cos \frac{2\pi b(\theta)x}{\lambda_{0}f^{\prime}}$
 
 ce qui est bien la forme annoncée. $I_{0}$ **est l'intensité que produirait en** $M$ **une seule des deux**
 **fentes (un seul télescope), l'autre étant obturée** : c'est l'intensité de chacune des deux ondes
@@ -390,12 +395,14 @@ on somme les deux systèmes de franges.
 qui lui est associé est perpendiculaire à cette direction, donc incliné de $\varepsilon/2$ sur le plan des fentes.
 Par le même raisonnement qu'à la question 5 (projection de la base sur la direction de propagation),
 les deux fentes sont atteintes avec une différence de marche
-$\delta_{ent} = b(\theta)sin\Bigl(\frac{\varepsilon}{2}\Bigr) \simeq b(\theta)\frac{\varepsilon}{2}, (\varepsilon \ll 1).$
+$\delta_{ent} = b(\theta)sin \frac{\varepsilon}{2} \simeq b(\theta)\frac{\varepsilon}{2}, (\varepsilon \ll 1).$
+$\Bigl( \Bigr)$
 
 Cette différence s'ajoute à celle acquise après les fentes, inchangée puisqu'elle ne dépend que du
 point d'observation :
 
-$\delta_{B}(x) = b(\theta)\bigl(\frac{x}{f^{\prime}} + \frac{\varepsilon}{2}\bigr),$ donc $p_{B}(x) = \frac{b(\theta)}{\lambda_{0}} \bigl(\frac{x}{f^{\prime}} + \frac{\varepsilon}{2}\bigr)$
+$\bigl( \bigr) \bigl( \bigr)$
+$\delta_{B}(x) = b(\theta) \frac{x}{f^{\prime}} + \frac{\varepsilon}{2} ,$ donc $p_{B}(x) = \frac{b(\theta)}{\lambda_{0}} \frac{x}{f^{\prime}} + \frac{\varepsilon}{2}$
 
 (la convention de signe est celle de l'énoncé, qui écrit en fin de partie $dI_{gal}$ avec le terme $x/f^{\prime}+\alpha$ ; le
 signe est sans effet sur l'intensité, $cos$ étant paire). Le système de franges dû à $B$ est donc identique
@@ -414,10 +421,13 @@ $cosu + cosv = 2cos \frac{u+v}{2} cos \frac{u-v}{2}$ donne
 
 $cos\Phi + cos(\Phi + 2\psi) = 2cos(\Phi + \psi)cos\psi,$
 
-d'où $I(x) = 4I_{0} \bigl[1 + cos\bigl(\frac{\pi b(\theta)\varepsilon}{2\lambda_{0}}\bigr)cos\bigl(\frac{2\pi b(\theta)x}{\lambda_{0}f^{\prime}} + \frac{\pi b(\theta)\varepsilon}{2\lambda_{0}}\bigr)\bigr]$
+d'où
+$\bigl[ \bigl( \bigr) \bigl( \bigr)\bigr]$
+$I(x) = 4I_{0} 1 + cos \frac{\pi b(\theta)\varepsilon}{2\lambda_{0}} cos \frac{2\pi b(\theta)x}{\lambda_{0}f^{\prime}} + \frac{\pi b(\theta)\varepsilon}{2\lambda_{0}}$
 
-L'interfrange est inchangé ; seul le facteur $cos\psi$, indépendant de $x$, module l'amplitude des oscillations. Le contraste vaut $\bigl( \bigr)$
+L'interfrange est inchangé ; seul le facteur $cos\psi$, indépendant de $x$, module l'amplitude des oscillations. Le contraste vaut
 $C(b) = \vert cos \frac{\pi b(\theta)\varepsilon}{2\lambda_{0}} \vert.$
+$\bigl( \bigr)$
 
 Brouillage. Les franges disparaissent lorsque $C = 0$, c'est-à-dire
 
@@ -541,37 +551,45 @@ annexe, fait apparaître le sinus cardinal.
 étoiles occupent les directions $\alpha \in [-\varepsilon/2,+\varepsilon/2]$. Toutes ces directions sont mutuellement incohérentes
 (points distincts de la source), donc leurs intensités s'ajoutent (question 8) :
 
-$I_{gal}(x) = \int_{-\varepsilon/2}^{+\varepsilon/2} \Gamma\left\{\left\{1 + cos\left[\left[2\pi b(\theta)\lambda\Bigl(_{0}^{\frac{x}{f^{\prime}}} + \alpha\Bigr)\right]\right]\right\}\right\}d\alpha.$
+$\left\{ \left[ \Bigl( \Bigr)\right]\right\}$
+$2\pi b(\theta) \frac{x}{f^{\prime}} + \alpha$
+$I_{gal}(x) = \int_{-\varepsilon/2}^{+\varepsilon/2} \Gamma 1 + cos\left[ \right] d\alpha.$
+$\left\{ \lambda^{0} \right\}$
 
 Posons $\Phi = \frac{2\pi b(\theta)x}{\lambda_{0}f^{\prime}}$ et $\kappa = \frac{2\pi b(\theta)}{\lambda_{0}}$. Le premier terme donne $\Gamma\varepsilon$. Pour le second, l'intégrande est
 
 $cos(\Phi + \kappa\alpha)$, de primitive $sin(\Phi + \kappa\alpha)/\kappa$ (avec $\kappa /= 0$, c'est-à-dire $b(\theta) /= 0$ ; le cas $b = 0$ est traité à
 part ci-dessous) :
 
-$\int_{-\varepsilon/2}^{\varepsilon/2} cos(\Phi + \kappa\alpha)d\alpha = \frac{1}{\kappa} \Bigl[sin\Bigl(\Phi + \frac{\kappa\varepsilon}{2}\Bigr) - sin\Bigl(\Phi - \frac{\kappa\varepsilon}{2}\Bigr)\Bigr].$
+$\int_{-\varepsilon/2}^{\varepsilon/2} cos(\Phi + \kappa\alpha)d\alpha = \frac{1}{\kappa} sin \Phi + \frac{\kappa\varepsilon}{2} - sin \Phi - \frac{\kappa\varepsilon}{2} .$
+$\Bigl[ \Bigl( \Bigr) \Bigl( \Bigr)\Bigr]$
 
 La formule de l'annexe $sinp - sinq = 2sin \frac{p-q}{2} cos \frac{p+q}{2}$, avec $p = \Phi + \kappa\varepsilon/2$ et $q = \Phi - \kappa\varepsilon/2$, donne
 
-$\int_{-\varepsilon/2}^{\varepsilon/2} cos(\Phi + \kappa\alpha)d\alpha = \frac{2}{\kappa} sin\Bigl(\frac{\kappa\varepsilon}{2}\Bigr)cos\Phi = \varepsilon sin_{\frac{\kappa\varepsilon}{2}}\bigl(^{\frac{\kappa\varepsilon}{2}}\bigr) cos\Phi = \varepsilon sinc\bigl(\frac{\pi b(\theta)\varepsilon}{\lambda_{0}}\bigr)cos\Phi,$
+$\Bigl( \Bigr) sin\bigl(\frac{\kappa\varepsilon}{2}\bigr) \bigl( \bigr)$
+$\int_{-\varepsilon/2}^{\varepsilon/2} cos(\Phi + \kappa\alpha)d\alpha = \frac{2}{\kappa} sin \frac{\kappa\varepsilon}{2} cos\Phi = \varepsilon cos\Phi = \varepsilon sinc \frac{\pi b(\theta)\varepsilon}{\lambda_{0}} cos\Phi,$
+$\frac{\kappa\varepsilon}{2}$
 
 en reconnaissant $\frac{\kappa\varepsilon}{2} = \frac{\pi b(\theta)\varepsilon}{\lambda_{0}}$. Ainsi
 
-$I_{gal}(x) = \Gamma\varepsilon\bigl[1 + sinc\bigl(\frac{\pi b(\theta)\varepsilon}{\lambda_{0}}\bigr)cos\bigl(\frac{2\pi b(\theta)x}{\lambda_{0}f^{\prime}}\bigr)\bigr]$
+$\bigl[ \bigl( \bigr) \bigl( \bigr)\bigr]$
+$I_{gal}(x) = \Gamma\varepsilon 1 + sinc \frac{\pi b(\theta)\varepsilon}{\lambda_{0}} cos \frac{2\pi b(\theta)x}{\lambda_{0}f^{\prime}}$
 
 Pour $b(\theta) = 0$ l'intégrande vaut $2\Gamma$ et $I_{gal} = 2\Gamma\varepsilon$ : la formule encadrée reste valable puisque $sinc(0) =$
 $1$, elle est donc licite sur tout l'intervalle.
 Contraste. $sinc$ change de signe, mais l'intensité reste positive et le contraste est par définition
-positif : $\bigl( \bigr)$
+positif :
 $C\bigl(b(\theta)\bigr) = \vert sinc \frac{\pi b(\theta)\varepsilon}{\lambda_{0}} \vert$
+$\bigl( \bigr)$
 
 $1$
 
-$\vert)u\pi($
-
-$c$
+$\vert)$
+$u$
+$\pi(c$
 $nis$
-$\vert= 0,5$
-
+$\vert 0,5$
+$=$
 $C$
 $0,22$
 
@@ -584,13 +602,15 @@ Figure 5: Contraste de la figure d'interférence produite par une galaxie de dia
 fonction de la base équivalente $b(\theta)$. Il vaut $1$ à base nulle, s'annule pour $b = \lambda_{0}/\varepsilon$, puis ne se relève
 qu'en lobes secondaires d'amplitude décroissante ( $0,22$ ; $0,13$ ; ...).
 
-elesst umCnoaemxsimmpaearnl,tra $C$ aipr $=$ ep.oÀ $1$ r.tbQaauusxaennaduutl $b$ lr $($ ee $\theta$ s($)\theta$ ect $\rightarrow$ rosîet $\pi$,$/$ bl $2$ reo)s,ufitilgolueunrteetssmdleuustedusiearleluecxmtidoeinnfftséd:reolnentncseopnnottirlnaatssmtedêecmhleuatfigegauelatrxesi':ealnseencudolnéectarpaloesuntert
-
+Commentaire. À base nulle ( $\theta \rightarrow \pi/2$), toutes les directions donnent la même figure : le contraste
+est maximal, $C = 1$. Quand $b(\theta)$ croît, les figures dues aux différents points de la galaxie se décalent
+les unes par rapport aux autres et se brouillent mutuellement : le contraste chute et s'annule pour
 $b = \lambda_{0}/\varepsilon$ — on retrouve exactement le résultat de la question 9, obtenu sur le modèle à deux points.
 Au-delà, il renaît en lobes secondaires de faible amplitude ( $0,22$ au premier), sans jamais revenir à
 $1$.
-Galax $\Bigl($ ie ou é $\Bigr)$ toile double ? Pour deux points sources séparés de $\varepsilon/2$, la question 8 a donné
+Galaxie ou étoile double ? Pour deux points sources séparés de $\varepsilon/2$, la question 8 a donné
 $C = \vert cos \pi b \frac{\varepsilon/2}{\lambda0} \vert$ : c'est une fonction périodique de $b$, qui revient à $1$ pour chaque $b = 2k\lambda_{0}/\varepsilon$. Pour
+$\Bigl( \Bigr)$
 
 la galaxie, $C$ est un sinus cardinal : il décroît en enveloppe et ne revaut jamais $1$. Les deux objets ont
 la même première extinction ; ce qui les distingue, c'est le comportement au-delà. En balayant $b(\theta)$
@@ -699,17 +719,17 @@ La projection radiale donne ensuite la vitesse, et la période s'en déduit géo
 l'étoile $E$ dans le plan $(T,XY )$ par ses coordonnées polaires $(r,\varphi)$ avec $r$ constant (trajectoire
 circulaire). L'accélération d'un point en mouvement circulaire de rayon $r$ s'écrit
 
-$\vec{a} = -r\varphi\dot^{2} u\hat_{r} + r\varphi\ddot u\hat_{\varphi}.$
+$\vec{a} = -r\dot{\varphi}^{2} u\hat_{r} + r\ddot{\varphi}u\hat_{\varphi}.$
 
 La seule force est l'attraction gravitationnelle du trou noir, qui est centrale :
 
-$F\vec = -\frac{GM_{T}M_{\odot}}{r^{2}}u\hat_{r},$
+$\vec{F} = -\frac{GM_{T}M_{\odot}}{r^{2}}u\hat_{r},$
 
 sans composante orthoradiale. Le principe fondamental de la dynamique projeté sur $u\hat_{\varphi}$ donne donc
 
-$M_{\odot} r\varphi\ddot = 0 =\Rightarrow \varphi\ddot = 0 =\Rightarrow \varphi\dot =$ constante$,$
+$M_{\odot} r\ddot{\varphi} = 0 =\Rightarrow \ddot{\varphi} = 0 =\Rightarrow \dot{\varphi} =$ constante$,$
 
-et la vitesse $v = r\vert\varphi\dot\vert$ est constante : **le mouvement est uniforme**. $\square$
+et la vitesse $v = r\vert\dot{\varphi}\vert$ est constante : **le mouvement est uniforme**. $\square$
 
 Vitesse et période. La projection sur $u\hat_{r}$ donne
 
@@ -742,7 +762,7 @@ soit environ $2 \times 10^{4}$ fois $M_{T}$ : il manque l'essentiel de la masse 
 
 **Commentaire du correcteur.** « Montrer que le mouvement est uniforme » ne s'expédie pas
 par « la force est centrale donc le mouvement est uniforme » : il faut une projection explicite
-(sur $u\hat_{\varphi}$), ou l'argument énergétique équivalent — la puissance de la force, $F\vec \cdot \vec{v}$, est nulle car $F\vec$
+(sur $u\hat_{\varphi}$), ou l'argument énergétique équivalent — la puissance de la force, $\vec{F} \cdot \vec{v}$, est nulle car $\vec{F}$
 est radiale et $\vec{v}$ orthoradiale, donc l'énergie cinétique et la vitesse sont constantes. Attention à ne
 pas confondre « mouvement uniforme » (norme de la vitesse constante) et « mouvement rectiligne
 uniforme » : l'accélération, elle, n'est pas nulle. Sur l'application numérique, deux conversions sont
@@ -759,7 +779,7 @@ Gauss électrostatique.
 **Rédaction.** Le champ électrostatique créé par une charge ponctuelle $q$ placée en $O$ et le champ
 gravitationnel créé par une masse ponctuelle $m$ placée en $O$ s'écrivent
 
-$E\vec(M) = \frac{1}{4\pi\epsilon_{0}} \frac{q}{r^{2}}u\hat_{r}, \vec{g}(M) = -\frac{Gm}{r^{2}}u\hat_{r},$
+$\vec{E}(M) = \frac{1}{4\pi\epsilon_{0}} \frac{q}{r^{2}}u\hat_{r}, \vec{g}(M) = -\frac{Gm}{r^{2}}u\hat_{r},$
 
 et tous deux obéissent au principe de superposition. Ils sont donc formellement identiques, à condition
 d'effectuer la substitution
@@ -770,20 +790,22 @@ Le signe $-$ traduit le fait que la gravitation est toujours attractive, là où
 signe se repoussent.
 Le théorème de Gauss de l'électrostatique, admis au programme, s'écrit pour toute surface fermée
 $S$
-$\oint_{S}\oint E\vec \cdot dS\vec = \frac{Q_{int}}{\epsilon_{0}}.$
+$\vec{E} \cdot d\vec{S} = \frac{Q_{int}}{\epsilon_{0}}.$
+$\oint_{S}\oint$
 
 Sa démonstration ne fait intervenir que la dépendance en $1/r^{2}$ et la superposition : le dictionnaire
-ci-dessus la transpose terme à terme. En remplaçant $E\vec$ par $\vec{g}$, $Q_{int}$ par $M_{int}$ et $1/\epsilon_{0}$ par $-4\pi G$ :
+ci-dessus la transpose terme à terme. En remplaçant $\vec{E}$ par $\vec{g}$, $Q_{int}$ par $M_{int}$ et $1/\epsilon_{0}$ par $-4\pi G$ :
 
-$\oint_{S}\oint \vec$
-$\vec{g} \cdot dS = -4\pi GM_{int}$
+$\oint_{S}\oint$
+$\vec{g} \cdot d\vec{S} = -4\pi GM_{int}$
 
 où $M_{int}$ est la masse contenue dans le volume délimité par $S$. $\square$
 
 **Commentaire du correcteur.** L'analogie est au programme de MP (« Les analogies avec la
 gravitation sont centrées sur l'application du théorème de Gauss ») : elle doit être énoncée proprement, avec les deux correspondances, et non simplement affirmée. Le point décisif est le signe : écrire
-$1$ Uex$/$ na $\epsilon$ e $c^{0}$ tj $\leftrightarrow$ eumste $4$ infi $\pi$ tc $G$ actesioaqnnusisurleepnp$-$ dléldmeoeflnnuntxeaiiurnend, écuphteailnmedp:anlgetrsaddveeitluaaxtfioolornimnseedldereéfpo $S$ ru.clesEifnsofientntfiaelunnses $1$ e$/$ fa $r$ t $u^{2}$ otuepttalcseeornuetsrbtaleileedrs,edceleapqpruéaciritseiesert.
-
+$1/\epsilon_{0} \leftrightarrow 4\pi G$ sans le $-$ donne un champ gravitationnel répulsif et fausse tout le reste de la partie.
+Une justification supplémentaire, utile : les deux lois de force sont en $1/r^{2}$ et centrales, ce qui est
+exactement ce qui rend le flux indépendant de la forme de $S$. Enfin il ne faut pas oublier de préciser
 ce qu'est $M_{int}$ — la masse intérieure à $S$, pas la masse totale du système.
 
 **Question 16**
@@ -795,10 +817,10 @@ comme à la question 14.
 **Rédaction.** Symétries. La distribution de masse (boule homogène de rayon $R_{b}$, de masse volumique $\mu_{0}$, centrée en $T$) est invariante par toute rotation autour de $T$ : elle est à symétrie sphérique.
 Le champ $\vec{g}$ hérite de ces invariances, donc $\vec{g}(M) = g(r)u\hat_{r}$, avec $g$ ne dépendant que de $r$.
 Surface de Gauss. On choisit pour $S$ la sphère de centre $T$ et de rayon $r$ passant par $M$ : $\vec{g}$ y est
-partout colinéaire à $dS\vec = dS u\hat_{r}$ et de module constant, donc
+partout colinéaire à $d\vec{S} = dS u\hat_{r}$ et de module constant, donc
 
-$\vec{g} \cdot dS = g(r) \times 4\pi r = -4\pi GM_{int}(r) =\Rightarrow g(r) = -\frac{GM_{int}(r)}{r^{2}}.$
-$\oint_{S}\oint \vec 2$
+$\vec{g} \cdot d\vec{S} = g(r) \times 4\pi r = -4\pi GM_{int}(r) =\Rightarrow g(r) = -\frac{GM_{int}(r)}{r^{2}}.$
+$\oint_{S}\oint 2$
 
 $M$
 **disque (vide)**
@@ -859,8 +881,10 @@ Figure 9: Courbe de rotation prévue par le modèle bulbe seul » : croissance l
 Domaine képlérien. Les lois de Kepler décrivent le mouvement d'un point matériel dans le champ
 newtonien d'une masse ponctuelle. Pour $r \geqslant R_{b}$, le champ vaut $-GM_{b}/r^{2} u\hat_{r}$ : c'est exactement celui
 d'un point matériel de masse $M_{b}$ placé en $T$. **C'est donc le disque,** $R_{b} \leqslant r \leqslant R_{d}$**, qui suit les lois**
-**de Kepler** ; on y vérifie d'ailleurs $\tau^{2} = \Bigl(\frac{2\pi r}{v0}\Bigr)^{2} = \frac{4\pi^{2}r^{3}}{GM_{b}} \propto r^{3}$. À l'intérieur du bulbe, au $\sqrt{R^{3}/(GM )}$ contraire, le
+$2 \Bigl( \Bigr)^{2} 3$
+**de Kepler** ; on y vérifie d'ailleurs $\tau = \frac{2\pi r}{v0} = \frac{4\pi^{2}r^{3}}{GM_{b}} \propto r$ . À l'intérieur du bulbe, au contraire, le
 
+$\sqrt{R^{3}/(GM )}$
 champ est proportionnel à $r$ (champ « d'oscillateur harmonique ») : la période $\tau = 2\pi b b$
 y est la même pour toutes les orbites, le bulbe tourne en bloc, et la troisième loi de Kepler n'y est
 pas vérifiée. $\square$
@@ -884,8 +908,8 @@ dans le halo se déduit ensuite de la vitesse constante, et la divergence en coo
 fermée $S$. Le théorème de Gauss gravitationnel (question 15) et le théorème de Green-Ostrogradski
 donnent respectivement
 
-$\oint_{S}\oint \vec \oint_{S}\oint \vec$
-$\vec{g} \cdot dS = -4\pi GM_{int} = -4\pi G\int\int_{V}\int \mu dV, \vec{g} \cdot dS = \int\int_{V}\int div\vec{g} dV.$
+$\oint_{S}\oint \oint_{S}\oint$
+$\vec{g} \cdot d\vec{S} = -4\pi GM_{int} = -4\pi G\int\int_{V}\int \mu dV, \vec{g} \cdot d\vec{S} = \int\int_{V}\int div\vec{g} dV.$
 
 Donc, pour tout volume $V$ ,
 $\int\int_{V}\int (div\vec{g} + 4\pi G\mu)dV = 0.$
@@ -919,13 +943,14 @@ Figure 10: Le désaccord qui impose le halo. Le modèle « bulbe seul » (trait 
 de $r$ (tirets). C'est l'écart entre les deux courbes que la masse volumique $\mu(r)$ calculée ci-dessous
 vient combler.
 
-Lceantprriopjèetceti:on radiale du principe fondamental de la dynamique donne $v_{1}^{2}/r = \vert g(r)\vert$, et le champ est
-
+La projection radiale du principe fondamental de la dynamique donne $v_{1}^{2}/r = \vert g(r)\vert$, et le champ est
+centripète :
 $2$
 $\vec{g}(r) = -\frac{v_{1}}{r} u\hat_{r}.$
 
 La divergence en coordonnées sphériques d'un champ purement radial (formulaire de l'énoncé) se
-réduit à $\bigl( 2 \bigr) 2 2$
+réduit à
+$\bigl( 2 \bigr) 2 2$
 $div\vec{g} = \frac{1}{r^{2}} \frac{\partial r g_{r}}{\partial r} = \frac{1}{r^{2}} \frac{\partial}{\partial r} \bigl(-v_{1}r\bigr) = -\frac{v_{1}}{r^{2}}.$
 
 $2$
@@ -945,8 +970,9 @@ $\mu \sim \frac{v_{1}}{Gr^{2}},$
 
 qui est bien le résultat obtenu, au préfacteur numérique $1/4\pi$ près — inaccessible à l'analyse dimensionnelle, comme il se doit. $\square$
 
-lloescai **C** nl te **o** és **m** gtrd **m** a'no **e** du **n** ebs **t** l, **a** iee **i** r **r** t **e** llae **d** pr **u** ahirs **c** ao **o** sne **r** n **r** «e **e** mc **c** e **t** ec **e** ni **u** té **r** nt**.** a'enLsttavpfraaausitpuenolueardptéolmuusotnfvrsoétlqruaumteinoetn»e. :Dsusearunxcseièemtllyeep, epoindègeneep:palse'seuaxtgpperaeissnstiidéogennradtilefi $\rightarrow$ elar
-
+**Commentaire du correcteur.** La faute la plus fréquente sur ce type de passage intégral $\rightarrow$
+local est d'oublier la phrase « ceci étant vrai pour tout volume » : sans elle, on ne peut pas identifier
+les intégrandes, et le raisonnement n'est pas une démonstration. Deuxième piège : l'expression de la
 divergence en sphériques comporte le facteur $r^{2}$ à l'intérieur de la dérivée ; écrire $div\vec{g} = \partial g_{r}/\partial r$
 donne $+v_{1}^{2}/r^{2}$ et une masse volumique négative. Troisième piège : le signe du champ — $\vec{g}$ est
 centripète, donc $g_{r} < 0$ ; si l'on écrit $g_{r} = +v_{1}^{2}/r$, on obtient $\mu < 0$, absurdité qu'un simple
@@ -1001,28 +1027,28 @@ $450 \%$ — un chiffre qui ne veut rien dire ici.
 **Stratégie.** La séquence principale est une droite en échelle log-log : sa pente donne l'exposant
 $\beta_{0}$ et son ordonnée à l'origine donne $log \alpha_{0}$. On relève deux points extrêmes de la droite tracée,
 pour minimiser l'erreur de lecture. L'efficacité de formation stellaire se mesure ensuite par le taux
-spécifique $m\dot /m$.
-**Rédaction.** Lecture du graphe. La relation $m\dot = \alpha_{0}m^{\beta0}$ équivaut, en logarithme décimal, à
+spécifique $\dot{m}/m$.
+**Rédaction.** Lecture du graphe. La relation $\dot{m} = \alpha_{0}m^{\beta0}$ équivaut, en logarithme décimal, à
 
-$log m\dot = log\alpha_{0} + \beta_{0} log m,$
+$log \dot{m} = log\alpha_{0} + \beta_{0} log m,$
 
 c'est-à-dire à une droite de pente $\beta_{0}$ et d'ordonnée à l'origine $log \alpha_{0}$ dans les axes de la figure 6. On
 relève sur la droite « séquence principale » ses deux extrémités :
 
-$log m = 9,0 \Rightarrow log m\dot = -0,8; log m = 12,0 \Rightarrow log m\dot = +1,6.$
+$log m = 9,0 \Rightarrow log \dot{m} = -0,8; log m = 12,0 \Rightarrow log \dot{m} = +1,6.$
 
 D'où
 $\beta_{0} = \frac{1,6 - (-0,8)}{12,0 - 9,0} = \frac{2,4}{3,0} = 0,8,$
 
-$log \alpha_{0} = logm\dot - \beta_{0} log m = -0,8 - 0,8 \times 9,0 = -8,0 =\Rightarrow \alpha_{0} = 10^{-8}.$
+$log \alpha_{0} = log\dot{m} - \beta_{0} log m = -0,8 - 0,8 \times 9,0 = -8,0 =\Rightarrow \alpha_{0} = 10^{-8}.$
 
 L'équation différentielle vérifiée par $m(t)$ est donc
 
 $\frac{dm}{dt} = \alpha_{0} m^{\beta0}$ avec $\beta_{0} = 0,8$ et $\alpha_{0} = 10^{-8}$
 
 $-1 0,2 -1$
-les unités étant celles du graphe : $m$ en $M_{\odot}$, $m\dot$ en $M_{\odot}\cdot$ an , donc $\alpha_{0}$ en $M_{\odot} \cdot$ an .
-Efficacité de la formation stellaire. L'efficacité ne se mesure pas par $m\dot$ — qui croît trivialement
+les unités étant celles du graphe : $m$ en $M_{\odot}$, $\dot{m}$ en $M_{\odot}\cdot$ an , donc $\alpha_{0}$ en $M_{\odot} \cdot$ an .
+Efficacité de la formation stellaire. L'efficacité ne se mesure pas par $\dot{m}$ — qui croît trivialement
 avec la taille de la galaxie — mais par le taux spécifique, c'est-à-dire le taux de formation rapporté
 à la masse déjà présente :
 $\frac{m\dot}{m} = \alpha_{0} m^{\beta0-1} = \alpha_{0} m^{-0,2}.$
@@ -1030,7 +1056,7 @@ $\frac{m\dot}{m} = \alpha_{0} m^{\beta0-1} = \alpha_{0} m^{-0,2}.$
 Comme $\beta_{0}-1 = -0,2 < 0$, cette fonction est strictement décroissante de $m$ : à masse plus faible, une
 galaxie fabrique chaque année une plus grande fraction de sa propre masse en étoiles nouvelles. **La**
 **création d'étoiles est donc plus efficace dans les galaxies les moins massives.** Autrement
-dit, le temps caractéristique de doublement $m/m\dot = m^{0,2}/\alpha_{0}$ croît avec $m$.
+dit, le temps caractéristique de doublement $m/\dot{m} = m^{0,2}/\alpha_{0}$ croît avec $m$.
 
 Condition d'inversion. Le sens de variation s'inverse lorsque l'exposant $\beta_{0} - 1$ devient positif :
 
@@ -1041,16 +1067,16 @@ $\beta_{0} > 1$
 **Commentaire du correcteur.** Tout repose sur la lecture graphique, et la lecture graphique se
 fait sur les extrémités du tracé, pas sur deux points voisins du milieu du nuage : sur trois décades
 l'incertitude sur la pente est divisée d'autant. Deuxième point : l'ordonnée à l'origine de la droite
-est $log m\dot$ en $log m = 0$, qui est hors du graphe — il faut donc l'extrapoler par le calcul, et non lire
-une valeur inexistante. Troisième point, le plus discriminant : l'efficacité est le taux spécifique $m\dot /m$,
-et non $m\dot$ . Une copie qui compare les $m\dot$ conclut exactement le contraire de l'énoncé (les galaxies
+est $log \dot{m}$ en $log m = 0$, qui est hors du graphe — il faut donc l'extrapoler par le calcul, et non lire
+une valeur inexistante. Troisième point, le plus discriminant : l'efficacité est le taux spécifique $\dot{m}/m$,
+et non $\dot{m}$. Une copie qui compare les $\dot{m}$ conclut exactement le contraire de l'énoncé (les galaxies
 massives forment plus d'étoiles en valeur absolue), et se retrouve à devoir contredire l'affirmation
 que la question demande de justifier. Enfin, $\alpha_{0}$ a une dimension : le préciser évite l'illusion d'un «
 nombre pur ».
 
 **Question 20**
 
-**Stratégie.** L'équation $m\dot = \alpha_{0}m^{\beta0}$ est à variables séparables : on sépare, on intègre entre $0$ et $t$, on
+**Stratégie.** L'équation $\dot{m} = \alpha_{0}m^{\beta0}$ est à variables séparables : on sépare, on intègre entre $0$ et $t$, on
 inverse. Le temps caractéristique $\tau_{0}$ apparaît naturellement en factorisant $m_{0}$ dans la solution.
 **Rédaction.** Résolution. $m$ est une masse strictement positive, donc on peut diviser par $m^{\beta0} /= 0$
 :
@@ -1059,7 +1085,11 @@ $\frac{dm}{m^{\beta0}} = \alpha_{0} dt.$
 Comme $\beta_{0} = 0,8 /= 1$, une primitive de $m^{-\beta0}$ est $m^{1-\beta0}/(1 - \beta_{0})$. En intégrant entre l'instant $0$ (où
 $m = m_{0}$) et l'instant $t$ (où $m = m(t)$) :
 
-$\frac{m(t) - m_{0}}{1 - \beta_{0}}^{1-\beta_{0} 1-\beta0} = \alpha_{0}t =\Rightarrow m(t)^{1-\beta0} = m_{0}^{1-\beta0} \Bigl[1 + \frac{(1 - \beta_{0})\alpha_{0}}{1-\beta0 m}_{0} t\Bigr].$
+$1_{-\beta0} 1-\beta_{0} \Bigl[ \Bigr]$
+$\frac{m(t) - m_{0}}{1 - \beta_{0}} = \alpha_{0}t =\Rightarrow m(t) = m_{0} 1 + \frac{(1 - \beta_{0})\alpha_{0}}{1-\beta0 m} t .$
+$1-\beta_{0} 1-\beta0$
+
+$0$
 
 Posons
 $1-\beta0$
@@ -1067,16 +1097,18 @@ $\tau_{0} = \frac{m_{0}}{(1 - \beta_{0})\alpha_{0}} = \frac{m_{0}}{(1 - \beta_{0
 
 qui est bien homogène à un temps. Comme $1 - \beta_{0} = 0,2 > 0$, on élève à la puissance $1/(1 - \beta_{0}) = 5$
 :
-$m(t) = m_{0} \bigl(1 + \frac{t}{\tau_{0}}\bigr)^{\frac{1}{1-\beta0}} = m_{0} \bigl(1 + \frac{t}{\tau_{0}}\bigr)^{5}$
+$\bigl( \bigr)^{\frac{1}{1-\beta0}} \bigl( \bigr)^{5}$
+$m(t) = m_{0} 1 + \frac{t}{\tau_{0}} = m_{0} 1 + \frac{t}{\tau_{0}}$
 
 Régimes limites.
 • $t \ll \tau_{0}$ : le développement limité $(1 + u)^{5} \simeq 1 + 5u$ pour $u \ll 1$ donne
 
-$m(t) \simeq m_{0} \bigl(1 + \frac{5t}{\tau_{0}}\bigr) = m_{0} + \alpha_{0}m_{0}^{\beta0} t,$
+$\bigl( \bigr) \beta_{0}$
+$m(t) \simeq m_{0} 1 + \frac{5t}{\tau_{0}} = m_{0} + \alpha_{0}m_{0} t,$
 
 $-1 \beta0-1 \beta0-1$
 en utilisant $5/\tau_{0} = (1-\beta_{0}) \alpha_{0}m_{0} \times(1-\beta_{0}) = \alpha_{0}m_{0}$ . La croissance est linéaire : la galaxie
-est encore trop peu modifiée pour que son taux de formation évolue, $m\dot \simeq m\dot (0)$ reste constant.
+est encore trop peu modifiée pour que son taux de formation évolue, $\dot{m} \simeq \dot{m}(0)$ reste constant.
 • $t \gg \tau_{0}$ : $m(t) \simeq m_{0} (t/\tau_{0})$ , croissance en loi de puissance très raide (le taux de formation nourrit
 $5$
 la masse, qui nourrit à son tour le taux : la croissance s'auto-accélère). Le modèle ne diverge
@@ -1096,11 +1128,11 @@ $1$
 $0 0.5 1$
 $t/\tau_{0}$
 
-Figure 11: Croissance de la masse stellaire prédite par le modèle. Tangente à l'origine de pente $m\dot (0)$
+Figure 11: Croissance de la masse stellaire prédite par le modèle. Tangente à l'origine de pente $\dot{m}(0)$
 (régime linéaire), puis emballement en loi de puissance $t^{5}$ pour $t \gtrsim \tau_{0}$.
 
 Commentaire. L'ordre de grandeur de $\tau_{0}$ éclaire le modèle. Pour une galaxie de $m_{0} = 10^{10}M_{\odot}$
-(valeur typique de la figure 6), $m\dot (0) = 10^{-8} \times (10^{10})^{0,8} = 10^{-8} \times 10^{8} = 1 M_{\odot}\cdot$ a $n^{-1}$, donc
+(valeur typique de la figure 6), $\dot{m}(0) = 10^{-8} \times (10^{10})^{0,8} = 10^{-8} \times 10^{8} = 1 M_{\odot}\cdot$ a $n^{-1}$, donc
 
 $\tau_{0} = \frac{10^{10}}{0,2 \times 1} = 5 \times 10^{10} ans,$
 
@@ -1126,11 +1158,13 @@ de $z = 2$. On l'inverse, puis on évalue $1/H_{0}$ en unités SI avant de conve
 $2/3$
 
 donc à $z = 2$. On l'inverse :
-$(H_{0}\Delta t)^{2/3} = \frac{4}{3(1 + z)} =\Rightarrow \Delta t = \frac{1}{H_{0}} \bigl[\frac{4}{3(1 + z)}\bigr]^{3/2} .$
+$2_{/3} \bigl[ \bigr]^{3/2}$
+$(H_{0}\Delta t) = \frac{4}{3(1 + z)} =\Rightarrow \Delta t = \frac{1}{H_{0}} \frac{4}{3(1 + z)} .$
 
 Pour $z = 2$, $1 + z = 3$ et $\frac{4}{3 \times 3} = \frac{4}{9}$, dont la puissance $3/2$ se calcule exactement :
 
-$\bigl(\frac{4}{9}\bigr)^{3/2} = \Bigl(\bigl(\frac{2}{3}\bigr)^{2}\Bigr)^{3/2} = \bigl(\frac{2}{3}\bigr)^{3} = \frac{8}{27} \simeq 0,30.$
+$\bigl( \bigr)^{3/2} \Bigl(\bigl( \bigr)^{2}\Bigr)^{3/2} \bigl( \bigr)^{3}$
+$\frac{4}{9} = \frac{2}{3} = \frac{2}{3} = \frac{8}{27} \simeq 0,30.$
 
 Évaluation de $1/H_{0}$. $H_{0} = 70 km \cdot s^{-1} \cdot Mpc^{-1} = \frac{7 \times 10^{4} m \cdot s^{-1}}{10^{6} \times 3 \times 10^{16} m} = \frac{7 \times 10^{4}}{3 \times 10^{22}} \simeq 2,3 \times$
 
@@ -1159,24 +1193,24 @@ réflexe ; l'utiliser hors de son domaine serait une faute.
 logarithmique, un rapport constant se lit comme un décalage vertical constant : il suffit de mesurer
 cet écart, à masse donnée, pour obtenir le facteur d'évolution.
 **Rédaction.** Lecture. Les deux séquences de la figure 7 sont des droites de même pente ( $0,8$,
-inchangée : la loi $m\dot \propto m^{0,8}$ reste valable), décalées verticalement d'une quantité constante. On
+inchangée : la loi $\dot{m} \propto m^{0,8}$ reste valable), décalées verticalement d'une quantité constante. On
 relève, à masse fixée :
 
-$log m = 9,0 : log m\dot (z = 2) \simeq +0,7, log m\dot (z = 0) \simeq -0,8;$
+$log m = 9,0 : log \dot{m}(z = 2) \simeq +0,7, log \dot{m}(z = 0) \simeq -0,8;$
 
-$log m = 12,0 : logm\dot (z = 2) \simeq +3,0, log m\dot (z = 0) \simeq +1,6.$
+$log m = 12,0 : log\dot{m}(z = 2) \simeq +3,0, log \dot{m}(z = 0) \simeq +1,6.$
 
-L'écart vaut $\Delta log m\dot \simeq 1,5$ à la première extrémité et $\Delta log m\dot \simeq 1,4$ à la seconde : il est constant à
+L'écart vaut $\Delta log \dot{m} \simeq 1,5$ à la première extrémité et $\Delta log \dot{m} \simeq 1,4$ à la seconde : il est constant à
 la précision de lecture près, ce qui confirme que le décalage ne dépend pas de la masse. En retenant
-$\Delta log m\dot \simeq 1,5$, le rapport des taux de formation d'étoiles à masse égale vaut
+$\Delta log \dot{m} \simeq 1,5$, le rapport des taux de formation d'étoiles à masse égale vaut
 
-$\frac{m\dot (z = 2)}{m\dot (z = 0)} = 10^{\Delta logm\dot} = 10^{1,5} \simeq 30.$
+$\frac{m\dot (z = 2)}{m\dot (z = 0)} = 10^{\Delta log\dot{m}} = 10^{1,5} \simeq 30.$
 
 À masse stellaire égale, le taux de formation d'étoiles a été divisé par environ $30$ entre
 $z = 2$ et $z = 0$.
 
 (Autrement dit $\alpha_{0}$ a été divisé par $30$ en $10$ milliards d'années, $\beta_{0}$ restant inchangé.)
-Explication proposée. Le modèle de la question 20 prévoyait l'inverse : à masse croissante, $m\dot$
+Explication proposée. Le modèle de la question 20 prévoyait l'inverse : à masse croissante, $\dot{m}$
 devait croître. L'observation le dément, ce qui signifie que le taux de formation d'étoiles n'est pas
 gouverné par la masse stellaire déjà formée, mais par la réserve de gaz froid disponible. Or, comme
 l'indique le préambule de la partie II.B, cette réserve est alimentée par les filaments de la toile
@@ -1188,7 +1222,7 @@ pour en former de nouvelles ;
 • à $z = 2$, les galaxies étaient donc dans une phase de forte alimentation, tandis qu'aujourd'hui elles
 vivent sur un réservoir appauvri.
 La formation stellaire cosmique est ainsi un phénomène qui a culminé dans le passé et décline depuis
-: le modèle purement local $m\dot = \alpha_{0}m^{\beta0}$ décrit correctement la dépendance en masse à une époque
+: le modèle purement local $\dot{m} = \alpha_{0}m^{\beta0}$ décrit correctement la dépendance en masse à une époque
 donnée, mais pas l'évolution temporelle, qui exige de tenir compte de l'approvisionnement extérieur.
 $\square$
 

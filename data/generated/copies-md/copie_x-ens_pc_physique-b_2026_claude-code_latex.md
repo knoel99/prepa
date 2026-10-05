@@ -11,9 +11,10 @@ identifiés par le rédacteur et, lorsque c'est indiqué, les attentes récurren
 antérieures de la même épreuve.
 **Thème et fil directeur.** Le sujet construit, à partir d'un objet de cours — la chaîne de masses
 et de ressorts —, la notion d'invariant topologique et son corollaire expérimental, la correspondance
-b $\vert$ qo $s$ u $i$ ri $n$ d $($ o- $k$ vuo $a$ vl$/$ ru $2$ em$)$ u $\vert$ e,n.zeoLbnaaepndaderetBiienritIleloreduniictnhe,a;oînnpedueitssroléaivsaleéncteatsugcreeesntt:eoslpaaoculoh-gdaiîeqnluàeedm,eooùlnaolcaaotmoumpautiqrreiuc)ee;(dlrayenlcaahtmiaoîinnqeudedeismdeiésdrpéiescréosemioSpnSoeHsne,
-
-sur les matrices de Pauli et où le vecteur $d\vec(k)$ décrit un cercle dont l'enlacement de l'origine —
+bord-volume. La partie I enchaîne trois étages : la chaîne monoatomique (relation de dispersion en
+$\vert sin(ka/2)\vert$, zone de Brillouin, ondes évanescentes au-delà de la coupure) ; la chaîne dimérisée SSH,
+qui ouvre une bande interdite ; puis la lecture topologique, où la matrice dynamique se décompose
+sur les matrices de Pauli et où le vecteur $\vec{d}(k)$ décrit un cercle dont l'enlacement de l'origine —
 un entier $\nu$ — distingue deux phases que la relation de dispersion, elle, ne distingue pas. La partie
 II montre que les équations de Saint-Venant en rotation ont exactement la même structure, que
 l'équateur est une interface entre deux hémisphères d'invariants opposés, et que les ondes de Kelvin
@@ -44,21 +45,23 @@ $\square$
 
 **Question 2**
 
-**Rédaction.** Avec $u_{n} = U_{0}e^{i(kna-\omega t)}$ : $u\ddot_{n} = -\omega^{2}u_{n}$ et $u_{n\pm1} = e^{\pm ika}u_{n}$. L'équation devient
+**Rédaction.** Avec $u_{n} = U_{0}e^{i(kna-\omega t)}$ : $\ddot{u}_{n} = -\omega^{2}u_{n}$ et $u_{n\pm1} = e^{\pm ika}u_{n}$. L'équation devient
 
 $-m\omega^{2} = \beta\bigl(e^{ika} + e^{-ika} - 2\bigr) = 2\beta\bigl(coska - 1\bigr) = -4\beta sin^{2}\Bigl(\frac{ka}{2}\Bigr),$
 
 en utilisant $cos2\theta = 1 - 2sin^{2} \theta$ avec $\theta = ka/2$. D'où la relation de dispersion
 
-$\omega(k) = 2\surd\frac{\beta}{m} \vert sin\Bigl(\frac{ka}{2}\Bigr)\vert$
+$\surd \Bigl( \Bigr)$
+$\omega(k) = 2 \frac{\beta}{m} \vert sin \frac{ka}{2} \vert$
 
 $\square$
 
 **Question 3**
 
 **Rédaction.** $\omega(k)$ ne dépend de $k$ que par $sin^{2}(ka/2)$, de période $2\pi/a$ en $k$. La période centrée sur
-l'origine est $\Bigl[ \Bigr]$
+l'origine est
 $k \in - \frac{\pi}{a}, \frac{\pi}{a}$
+$\Bigl[ \Bigr]$
 
 Physiquement, deux nombres d'onde différant de $2\pi/a$ donnent les mêmes déplacements $u_{n}$ : le
 réseau étant discret, seule compte la phase modulo $2\pi$ d'un site à l'autre. $\square$
@@ -85,18 +88,23 @@ tangente horizontale en bord de zone signale une vitesse de groupe nulle.
 **Question 5**
 
 $\sqrt{\beta/m}$
-**R** lin **é** é **d** a **a** ir **c** e **t**, **i** l **o** a **n** v**.** itPesosuerd $k$ e p $\rightarrow$ ha $0$ s,e $s$ e $i$ t $n($ l $k$ a $a$ v$/$ i $2$ te$)$ s $\simeq$ se $k$ d $a$ e$/$ g $2$ roduopnecc $\omega$ oïn $\simeq$ ci $a$ dent et v $\vert$ a $k$ le $\vert$ n:t la relation de dispersion est
+**Rédaction.** Pour $k \rightarrow 0$, $sin(ka/2) \simeq ka/2$ donc $\omega \simeq a \vert k\vert$ : la relation de dispersion est
+linéaire, la vitesse de phase et la vitesse de groupe coïncident et valent
 
-$c_{s} = \frac{d\omega}{dk}\vert_{k=0} = a\surd\frac{\beta}{m}$
+$\surd$
+$c_{s} = \frac{d\omega}{dk}\vert = a \frac{\beta}{m}$
 
+$k=0$
 C'est la vitesse du son dans la chaîne. Aux grandes longueurs d'onde ( $\lambda \gg a$), l'onde ne « voit »
 plus la discrétisation : la chaîne se comporte comme un milieu continu élastique, non dispersif. $\square$
 
 **Question 6**
 
-**Rédaction.** $\frac{d\omega}{dk} = a\surd\frac{\beta}{m} cos\Bigl(\frac{ka}{2}\Bigr)$ pour $k \in [0,\pi/a]$, donc en $k = \pm\pi/a$ :
+$\surd \Bigl( \Bigr)$
+**Rédaction.** $\frac{d\omega}{dk} = a \frac{\beta}{m} cos \frac{ka}{2}$ pour $k \in [0,\pi/a]$, donc en $k = \pm\pi/a$ :
 
-$v_{g} = a\surd\frac{\beta}{m} cos\Bigl(\frac{\pi}{2}\Bigr) = 0$
+$\surd \Bigl( \Bigr)$
+$v_{g} = a \frac{\beta}{m} cos \frac{\pi}{2} = 0$
 
 L'énergie ne se propage plus : le mode de bord de zone est une onde stationnaire. En $k = \pi/a$ la
 longueur d'onde vaut $2a$ : deux masses voisines vibrent en opposition de phase, et les ondes réfléchies
@@ -108,9 +116,11 @@ transport. $\square$
 $\sqrt{\beta/m}$
 **Rédaction.** On impose $\omega = \alpha$ avec $\alpha > 2$. La relation de dispersion s'écrit
 
-$sin^{2} \Bigl(\frac{ka}{2}\Bigr) = \frac{m\omega^{2}}{4\beta} = \frac{\alpha^{2}}{4} > 1.$
+$sin \frac{ka}{2} = \frac{m\omega^{2}}{4\beta} = \frac{\alpha^{2}}{4} > 1.$
+$2 \Bigl( \Bigr)$
 
-Or pour $k$ réel, $\vert sin(ka/2)\vert \leqslant 1$ donc $sin_{\frac{2(ka/}{\beta/m}}2) \leqslant 1$ : aucune solution réelle n'existe. La pulsation
+Or pour $k$ réel, $\vert sin(ka/2)\vert \leqslant 1$ donc $sin 2) \leqslant 1$ : aucune solution réelle n'existe. La pulsation
+$\frac{2(ka/}{\beta/m}$
 imposée dépasse la coupure $\omega_{max} = 2\surd$ ; il faut donc chercher $k$ dans $\mathbb{C}$, sous la forme $k =$
 $k^{\prime} + ik^{\prime\prime}$. $\square$
 
@@ -118,7 +128,8 @@ $k^{\prime} + ik^{\prime\prime}$. $\square$
 
 **Rédaction.** Avec $x = k^{\prime}a/2$ et $y = k^{\prime\prime}a/2$, la formule fournie donne
 
-$sin\Bigl(\frac{ka}{2}\Bigr) = sinx chy + icosx shy.$
+$sin \frac{ka}{2} = sinx chy + icosx shy.$
+$\Bigl( \Bigr)$
 
 Le carré de cette quantité doit valoir $\alpha^{2}/4$, réel positif : $sin(ka/2)$ est donc soit réel, soit imaginaire
 pur. S'il était imaginaire pur, son carré serait négatif — exclu. Il est donc réel, et sa partie imaginaire
@@ -136,10 +147,12 @@ $k^{\prime} = \pm\frac{\pi}{a}$
 
 **Rédaction.** Avec $cosx = 0$, $sinx = \pm1$, il reste $sin(ka/2) = \pm ch(k^{\prime\prime}a/2)$, d'où
 
-$ch\Bigl(\frac{k^{\prime\prime}a}{2}\Bigr) = \frac{\alpha}{2} > 1,$
+$ch \frac{k^{\prime\prime}a}{2} = \frac{\alpha}{2} > 1,$
+$\Bigl( \Bigr)$
 
-ce qui est bien possible, et donne $\Bigl( \Bigr)$
-$k^{\prime\prime} = \pm\frac{2}{a} argch \frac{\alpha}{2}$
+ce qui est bien possible, et donne
+$k = \pm\frac{2}{a} argch \frac{\alpha}{2}$
+$\prime_{\prime} \Bigl( \Bigr)$
 
 $ch$ étant paire, les deux signes sont solutions. Le déplacement s'écrit
 
@@ -147,11 +160,13 @@ $i(kna-\omega t) ik^{\prime}na -k^{\prime\prime}na -i\omega t$
 $u_{n} = U_{0}e = U_{0} e e e ,$
 
 $-k^{\prime\prime}na$
-i(dlpofhnaytustilqe:uemmoednutle: el'setxc $\vert$ i $U$ t $a^{0}$ t $\vert e$ ion est.enP $n$ ou $=$ r $0$ q,ule'amlapsliotluudtieonnerpesetuet pboarsncéreoîetrne sin'édloéifignniamnetntdeloilna ds'oeullrec)e,
-
-• pour $n > 0$ : $e_{-k^{\prime\prime}na} \rightarrow 0$, donc $k > 0$, soit $k =_{\prime}+_{\prime}\frac{2}{a} argch(\alpha/_{\prime}2_{\prime})$ ;
+dont le module est $\vert U_{0}\vert e$ . Pour que la solution reste bornée en s'éloignant de la source
+(physiquement : l'excitation est en $n = 0$, l'amplitude ne peut pas croître indéfiniment loin d'elle),
+il faut :
+• pour $n > 0$ : $e \rightarrow 0$, donc $k > 0$, soit $k = +\frac{2}{a} argch(\alpha/2)$ ;
 $-k^{\prime\prime}na \prime\prime \prime\prime$
 • pour $n < 0$ : $e \rightarrow 0$ quand $n \rightarrow -\infty$ exige $k < 0$, soit $k = -\frac{2}{a} argch(\alpha/2)$.
+$-k^{\prime\prime}na \prime\prime \prime\prime$
 
 $\square$
 
@@ -160,10 +175,12 @@ $\square$
 $\prime ik^{\prime}na i\pi n n$
 **Rédaction.** Avec $k = \pi/a$, $e = e = (-1)$ , si bien que
 
-$u_{n}(t) = U_{0} (-1)^{n} e^{-\vert k^{\prime\prime}\vert\vert n\vert a} e^{-i\omega t}$
+$n -\vert k^{\prime\prime}\vert\vert n\vert a -i\omega t$
+$u_{n}(t) = U_{0} (-1) e e$
 
 Le profil est donc alterné (deux masses voisines vibrent en opposition de phase) et son enveloppe
-$\square$ décroît exponentiellement de part et d'autre de la source, avec la longueur caractéristique $\ell = 1/\vert k^{\prime\prime}\vert$.
+décroît exponentiellement de part et d'autre de la source, avec la longueur caractéristique $\ell = 1/\vert k^{\prime\prime}\vert$.
+$\square$
 
 $U_{0}$
 
@@ -204,9 +221,9 @@ La chaîne se comporte comme un filtre passe-bas mécanique. $\square$
 (à sa droite) par le ressort $\beta_{1}$, et à la masse $2n - 1$ (à sa gauche) par le ressort $\beta_{2}$ ; la masse $2n + 1$
 est donc reliée à $2n$ par $\beta_{1}$ et à $2n + 2$ par $\beta_{2}$. Il vient
 
-$mu\ddot_{2n} = \beta_{1} (u_{2n+1} - u_{2n}) + \beta_{2} (u_{2n-1} - u_{2n}),$
+$m\ddot{u}_{2n} = \beta_{1} (u_{2n+1} - u_{2n}) + \beta_{2} (u_{2n-1} - u_{2n}),$
 
-$mu\ddot_{2n+1} = \beta_{2} (u_{2n+2} - u_{2n+1}) + \beta_{1} (u_{2n} - u_{2n+1}).$
+$m\ddot{u}_{2n+1} = \beta_{2} (u_{2n+2} - u_{2n+1}) + \beta_{1} (u_{2n} - u_{2n+1}).$
 
 $\square$
 
@@ -227,25 +244,26 @@ $e^{\pm2ika}$.
 $U_{1}e^{i(2kna-\omega t)}$, on a $u_{2n-1} = U_{1}e^{-2ika}e^{i(2kna-\omega t)}$ et $u_{2n+2} = U_{0}e^{+2ika}e^{i(2kna-\omega t)}$. Les deux équations
 donnent, après division par $-me^{i(2kna-\omega t)}$ :
 
-$\omega_{2}^{2}U_{0} = (\omega_{1}^{2} +_{2} \omega_{2}^{2})U_{0 2 +}-_{2ik}\bigl(_{a}\omega_{1}^{2} + \omega_{2}^{2}e_{2}^{-2ika}\bigr)_{2}U_{1},$
+$\omega^{2}U_{0} = (\omega_{1}^{2} + \omega_{2}^{2})U_{0} - \bigl(\omega_{1}^{2} + \omega_{2}^{2}e^{-2ika}\bigr)U_{1},$
 
-$\omega U_{1} = -\bigl(\omega_{1} + \omega_{2}e \bigr)U_{0} + (\omega_{1} + \omega_{2})U_{1}.$
+$\omega^{2}U_{1} = -\bigl(\omega_{1}^{2} + \omega_{2}^{2}e^{+2ika}\bigr)U_{0} + (\omega_{1}^{2} + \omega_{2}^{2})U_{1}.$
 
 C'est bien un problème aux valeurs propres $\omega^{2}\bigl(_{U}^{U0}\bigr) = D(k)\bigl(_{U}^{U0}\bigr)$ avec
 $\frac{1 1}{\Bigl( 2 2 \bigl( 2 2 -2ika\bigr)\Bigr)}$
 
 $\omega_{1} + \omega_{2} - \omega_{1} + \omega_{2}e$
-$\frac{1 2 1 2}{2}D(k) = -\bigl(\omega^{2} + \omega^{2}e^{+2ika}\bigr) \omega^{2} + \omega^{2}$
+$D(k) = \bigl( 2 2 +_{2ika}\bigr) 2 2$
+$- \omega + \omega e \omega + \omega$
+$\frac{1 2 1 2}{2}$
 
 Cette matrice est hermitienne, ce qui garantit des valeurs propres $\omega$ réelles. $\square$
 
 **Question 10**
 
-**Rédaction.** Une solution $\bigl($ n $d$ on n $z$ u $\bigr)$ lle existe si et seulement si $\omega^{2}$ est valeur propre de $D(k)$. Pour
-
-$0 2 2$
-une matrice hermitienne $z\bar d_{0}$ , les valeurs propres sont $d_{0} \pm \vert z\vert$. Ici $d_{0} = \omega_{1} + \omega_{2}$ et $z =$
-
+**Rédaction.** Une solution non nulle existe si et seulement si $\omega^{2}$ est valeur propre de $D(k)$. Pour
+$\bigl(d_{0} z \bigr) 2 2$
+une matrice hermitienne , les valeurs propres sont $d_{0} \pm \vert z\vert$. Ici $d_{0} = \omega_{1} + \omega_{2}$ et $z =$
+$\bar{z} d_{0}$
 $-\bigl(\omega_{1}^{2} + \omega_{2}^{2}e^{-2ika}\bigr)$, dont le module vérifie
 
 $\vert z\vert^{2} = \bigl(\omega_{1}^{2} + \omega_{2}^{2} cos2ka\bigr)^{2} + \bigl(\omega_{2}^{2} sin2ka\bigr)^{2} = \omega_{1}^{4} + \omega_{2}^{4} + 2\omega_{1}^{2}\omega_{2}^{2} cos(2ka).$
@@ -276,8 +294,9 @@ précède ne suffit pas, et pourquoi il faut un objet nouveau. La réponse tient
 **Question 12**
 
 **Rédaction.** La dépendance en $k$ passe par $cos(2ka)$, de période $\pi/a$ (et non $2\pi/a$). La première
-zone de Brillouin est donc $\Bigl[ \Bigr]$
+zone de Brillouin est donc
 $k \in - \frac{\pi}{2a}, \frac{\pi}{2a}$
+$\Bigl[ \Bigr]$
 
 soit une zone deux fois plus petite que celle de la chaîne monoatomique. C'est la contrepartie exacte
 du doublement de la maille dans l'espace direct ( $2a$ au lieu de $a$) : zone de Brillouin et maille sont
@@ -343,9 +362,9 @@ du son de la question 5 — la chaîne dimérisée dégénérée est la chaîne 
 branche optique a une pente nulle (extremum, développement en $k^{2}$).
 En $k = \pm\pi/(2a)$ : dérivons $\omega^{2}$. En notant $R(k)$ le radicande, on a $\frac{d(\omega^{2})}{dk} = \pm\frac{R^{\prime}}{2\surd}_{\frac{(k)}{R(k)}}$ avec
 
-$R$ e $n^{\prime}($ b $k$ o$)$ r $=$ d d$-$ e $4a$ zo $\omega n_{1}^{2}$ e $\omega R_{2}^{2}s=in\left(2\omega k_{2}a-)$, $\omega q_{2}$ u$)i_{2}$ s.'annule bien en $2ka = \pm\pi$. Mais il faut regarder le dénominateur :
+$R^{\prime}(k) = -4a\omega_{1}^{2}\omega_{2}^{2} sin\left(2ka)$, qui s'annule bien en $2ka = \pm\pi$. Mais il faut regarder le dénominateur :
+en bord de zone $R = \omega_{1}^{2} - \omega_{2}^{2})^{2}$.
 
-$1 2$
 $\bullet$ Cas $\omega_{1} /= \omega_{2}$ (gap ouvert). Alors $R /= 0$, le quotient est bien défini et nul, et comme $\omega /= 0$ en
 bord de zone,
 $\frac{d\omega}{dk} = 0$ en $k = \pm\frac{\pi}{2a}$ pour les deux branches $(\omega_{1} /= \omega_{2})$
@@ -425,7 +444,8 @@ $ik^{\prime}(2a) i\pi$
 **Rédaction.** Le facteur de phase d'une maille à la suivante vaut $e = e = -1$. Avec $u_{0} = U_{0}$,
 le déplacement de la $n$-ième maille est donc
 
-$u_{n} = U_{0} (-1)^{n} e^{-2\vert k^{\prime\prime}\vert na} (n > 0)$
+$n -2\vert k^{\prime\prime}\vert na$
+$u_{n} = U_{0} (-1) e (n > 0)$
 
 même structure qu'à la question 7.4 : alternance de signe d'une maille à l'autre, enveloppe
 exponentiellement décroissante de longueur caractéristique $1/(2\vert k^{\prime\prime}\vert)$. $\square$
@@ -440,17 +460,18 @@ $max(\omega_{1},\omega_{2}) \leqslant \omega \leqslant \surd 1 2$ (optique). Ent
 existent des solutions à $k$ complexe (ondes évanescentes, question 15) ; au-dessus de la bande optique
 s'étend une seconde région évanescente, analogue à celle de la question 7.5.
 $\sqrt{2}$
-ddeeufxEernbma $\omega$ en $t^{1}$ du$/$ er $\omega$ s $e^{2}$ se $=$ estt $1$ oe,ussclaehneltanirteg.le:Cui'rlesdstéeplelaarseebualelnspddoeeiniuntxtedrruédgiditmiea,egsra $\omega$ m $\vert\omega$ m $<^{1}$ e$-\omega$ où $\omega e^{2}$ lte $\vert$, $\omega$ ssy'sa $>$ tnènm $\omega$ uel,eees:ttll«e'ogsnaannpsesgpeaerpuetf»e.prmaCseeppeatossilneetsr
-
-$1 2 1 2$
+En $\omega_{1}/\omega_{2} = 1$, la largeur de la bande interdite, $\vert\omega_{1} - \omega_{2}\vert$, s'annule : le gap se referme et les
+deux bandes se touchent. C'est le seul point du diagramme où le système est « sans gap ». Ce point
+de fermeture est essentiel : il sépare les deux régimes $\omega_{1} < \omega_{2}$ et $\omega_{1} > \omega_{2}$, et l'on ne peut pas passer
 continûment de l'un à l'autre sans le franchir. C'est la signature d'une transition topologique. $\square$
 
 **3. Interprétation topologique**
 
 **Question 17**
 
-**Stratégie.** Identifier terme à terme, en se rappelant que $d_{x}\sigma_{x} + d_{y}\sigma_{y} = \bigl(d_{x} +0 id_{y} d^{x} -0 id^{y}\bigr)$.
-
+$\bigl( 0 d_{x} - id_{y}\bigr)$
+**Stratégie.** Identifier terme à terme, en se rappelant que $d_{x}\sigma_{x} + d_{y}\sigma_{y} =$ .
+$d_{x} + id_{y} 0$
 **Rédaction.** Le coefficient hors-diagonale supérieur de $D(k)$ vaut
 
 $-\bigl(\omega_{1}^{2} + \omega_{2}^{2}e^{-2ika}\bigr) = -\bigl(\omega_{1}^{2} + \omega_{2}^{2} cos2ka\bigr) + i\omega_{2}^{2} sin2ka,$
@@ -462,26 +483,27 @@ $2 2 \bigl( 2 2 \bigr) 2$
 $\frac{d_{0} = \omega_{1} + \omega_{2}, d_{x}(k) = - \omega_{1} + \omega_{2} cos(2ka) , d_{y}(k) = -\omega_{2} sin(2ka)}{2 2 2ika}$
 
 On vérifie que le coefficient inférieur vaut bien $d_{x} + id_{y} = -(\omega_{1} + \omega_{2}e )$. On retrouve au passage
-la relation de dispersion : les valeurs propres de $d_{0}I + d\vec \cdot \vec{\sigma}$ sont $d_{0} \pm \Vert d\vec\Vert$, et $\Vert d\vec\Vert^{2} = \omega_{1}^{4} + \omega_{2}^{4} +$
+la relation de dispersion : les valeurs propres de $d_{0}I + \vec{d} \cdot \vec{\sigma}$ sont $d_{0} \pm \Vert\vec{d}\Vert$, et $\Vert\vec{d}\Vert^{2} = \omega_{1}^{4} + \omega_{2}^{4} +$
 $2\omega_{1}^{2}\omega_{2}^{2} cos2ka$. $\square$
 
 **Question 18**
 
 **Rédaction.** Posons $\theta = 2ka$, qui parcourt $[-\pi,\pi]$ lorsque $k$ parcourt $[-\pi/2a,\pi/2a]$. Alors
 
-$\bigl(dd_{x}\bigr) = \bigl(-0\omega_{1}^{2}\bigr) + \omega_{2 2} \bigl(--csoins\theta\theta\bigr).$
+$\bigl(d_{x}\bigr) \bigl(-\omega_{1}^{2}\bigr) 2 \bigl(-cos\theta\bigr)$
+$= + \omega_{2} .$
+$d_{y} 0 -sin\theta$
 
-$y$
 La trajectoire est donc le cercle de centre $(-\omega_{1}^{2}, 0)$ et de rayon $\omega_{2}^{2}$, parcouru une fois exactement.
 
 origine à l'intérieur du cercle $\Leftarrow\Rightarrow \omega_{1}^{2} < \omega_{2}^{2} \Leftarrow\Rightarrow \omega_{1} < \omega_{2}$
 
-et à l'extérieur si $\omega_{1} > \omega_{2}$. L'angle $\varphi(k)$ est l'angle polaire de $d\vec(k)$ mesuré depuis l'axe $(Ox)$ (voir
+et à l'extérieur si $\omega_{1} > \omega_{2}$. L'angle $\varphi(k)$ est l'angle polaire de $\vec{d}(k)$ mesuré depuis l'axe $(Ox)$ (voir
 figure). $\square$
 
 $d_{y} d_{y}$
-$d\vec(k)$
-$d\vec(k)$
+$\vec{d(}k)$
+$\vec{d(}k)$
 $\varphi(k) \varphi(k)$
 $d_{x} 2 d_{x}$
 $-\omega_{1}^{2} -\omega_{1}$
@@ -489,14 +511,15 @@ $-\omega_{1}^{2} -\omega_{1}$
 $\omega_{1} > \omega_{2}$ : origine **hors** du cercle $\omega_{1} < \omega_{2}$ : origine **dans** le cercle
 $\nu = 0 \nu = 1$
 
-Figure 5: Questions 18–19 : trajectoire de $d\vec(k)$ quand $k$ parcourt la zone de Brillouin. C'est un
+Figure 5: Questions 18–19 : trajectoire de $\vec{d}(k)$ quand $k$ parcourt la zone de Brillouin. C'est un
 cercle de rayon $\omega_{2}^{2}$ centré en $(-\omega_{1}^{2},0)$. Les deux cas de la question 11 — indiscernables par la relation
 de dispersion — se distinguent ici sans ambiguïté : l'origine est dedans ou dehors, et cela ne peut
 changer sans que le cercle passe par l'origine, c'est-à-dire sans fermer le gap.
 
 **Question 19**
 
-**Rédaction.** Par définition, $\nu = \frac{1}{2\pi} \oint d\varphi$ est le nombre de tours effectués par $d\vec(k)$ autour de
+**Rédaction.** Par définition, $\nu = \frac{1}{2\pi} d\varphi$ est le nombre de tours effectués par $\vec{d}(k)$ autour de
+$\oint$
 
 l'origine sur un parcours complet de la zone de Brillouin (indice d'enlacement).
 $\bullet$ Si $\omega_{1} > \omega_{2}$, l'origine est extérieure au cercle : $\varphi(k)$ oscille entre deux valeurs extrêmes et
@@ -504,7 +527,7 @@ revient à sa valeur initiale sans jamais faire de tour complet, donc
 
 $\nu = 0 (\omega_{1} > \omega_{2})$
 
-$\bullet$ Si $\omega_{1} < \omega_{2}$, l'origine est intérieure : $d\vec$ en fait le tour une fois exactement quand $\theta = 2ka$ parcourt
+$\bullet$ Si $\omega_{1} < \omega_{2}$, l'origine est intérieure : $\vec{d}$ en fait le tour une fois exactement quand $\theta = 2ka$ parcourt
 $[-\pi,\pi]$. L'indice est un entier signé, et le sens de parcours est ici direct avec la paramétrisation de
 l'énoncé ( $\theta$ croissant), donc
 $\nu = +1 (\omega_{1} < \omega_{2})$
@@ -512,7 +535,7 @@ $\nu = +1 (\omega_{1} < \omega_{2})$
 $\nu$ est un entier : il ne peut donc pas varier continûment. Toute déformation continue des
 paramètres qui ne fait pas passer le cercle par l'origine — c'est-à-dire qui ne ferme pas la bande
 interdite (question 16) — laisse $\nu$ inchangé. C'est en ce sens qu'il est topologique. $\square$
-**Commentaire.** Le lien avec la question 16 mérite d'être énoncé explicitement : $\Vert d\vec\Vert = 0$ (le
+**Commentaire.** Le lien avec la question 16 mérite d'être énoncé explicitement : $\Vert\vec{d}\Vert = 0$ (le
 cercle passe par l'origine) équivaut à $\omega_{1} = \omega_{2}$, seul point où le gap se referme. Fermeture du gap et
 changement d'invariant sont un seul et même événement.
 
@@ -521,7 +544,9 @@ changement d'invariant sont un seul et même événement.
 **Rédaction.** La chaîne de droite a $\omega_{1}^{d}/\omega_{2}^{d} > 1$, donc $\nu_{d} = 0$ (question 19), et ce quelle que soit la
 partie du graphique.
 Pour la chaîne de gauche :
-•• ssii $\omega\omega_{1}^{1 g}//\omega\omega_{2}^{2 g} <> 11$ :: $\vert\nu\nu_{g}^{g}=\vert =0$, $1$,dodnocnc $\vert\nu\vert^{g}\nu_{g}--\nu^{d}\nu\vert_{d}=\vert =01$;.
+• si $\omega_{1}/\omega_{2} > 1$ : $\nu_{g} = 0$, donc $\vert\nu_{g} - \nu_{d}\vert = 0$ ;
+$g g$
+• si $\omega_{1}/\omega_{2} < 1$ : $\vert\nu_{g}\vert = 1$, donc $\vert\nu_{g} - \nu_{d}\vert = 1$.
 $g g$
 
 Or le graphique des fréquences propres montre précisément des solutions dans la zone blanche (c'est-
@@ -546,14 +571,15 @@ par maille). Attention : $n$ indexant les masses, cela fait un changement de sig
 sites, soit un motif de période $4$ du type $+,+,-,-,+,+,...$ — et non une alternance à chaque
 masse. En séparant les deux sous-réseaux,
 
-$u_{2n} = U_{0} (-1)^{n}e^{-2\vert k^{\prime\prime}\vert na}, u_{2n+1} = U_{1} (-1)^{n}e^{-2\vert k^{\prime\prime}\vert na},$
+$n -2\vert k^{\prime\prime}\vert na n -2\vert k^{\prime\prime}\vert na$
+$u_{2n} = U_{0} (-1) e , u_{2n+1} = U_{1} (-1) e ,$
 
 le rapport $U_{1}/U_{0}$ étant fixé par le vecteur propre de $D(k)$ évalué en $k = \pi/(2a) + ik^{\prime\prime}$ ; son signe
 décide de la phase du motif ( $+,+,-,-$ si $U_{1}/U_{0} > 0$) ;
 • d'amplitude maximale au voisinage de l'interface $n = 0$ ;
-• dquécirdoiiffssèarnenttexdpeopnaerntteietllde'mauentrtev(elress $nk_{\prime\prime}\rightarrow$ ne $+$ s $\infty$ ontetpavserless $n$ m $\rightarrow$ êm$-$ es $\infty$, l,esav $\omega$ ec$/$ d $\omega$ eséltoanngtudeiuffrésredn'atst)t.énuation
+• décroissant exponentiellement vers $n \rightarrow +\infty$ et vers $n \rightarrow -\infty$, avec des longueurs d'atténuation
+qui diffèrent de part et d'autre (les $k^{\prime\prime}$ ne sont pas les mêmes, les $\omega_{1}/\omega_{2}$ étant différents).
 
-$1 2$
 On parle de mode de bord (ou mode d'interface) parce que l'énergie du mode est concentrée dans une
 région de quelques mailles autour de l'interface : le mode n'existe que là. Il ne peut pas s'échapper
 dans le volume, puisque sa fréquence tombe dans la bande interdite des deux milieux — aucune onde
@@ -583,7 +609,7 @@ deux côtés. Son existence est imposée par $\vert\nu_{g} - \nu_{d}\vert = 1$.
 (équation de continuité) intégrée sur l'épaisseur de la couche : $h$ y joue le rôle d'une masse surfacique
 (à densité constante) et $h\vec{u}$ celui d'un flux.
 
-La seconde, $\frac{\partial\vec u}{\partial t} + (\vec{u} \cdot gr\vec ad)\vec{u} = -g gr\vec adh + F\vec_{c}$, est l' **équation d'Euler** (bilan de quantité de
+La seconde, $\frac{\partial\vec u}{\partial t} + (\vec{u} \cdot g\vec{ra}d)\vec{u} = -g g\vec{ra}dh + \vec{F}_{c}$, est l' **équation d'Euler** (bilan de quantité de
 
 mouvement d'un fluide parfait), écrite dans le référentiel tournant : le membre de gauche est
 l'accélération particulaire, le premier terme de droite la force de pression sous forme hydrostatique,
@@ -592,8 +618,8 @@ L'ensemble constitue les **équations de Saint-Venant** ( **shallow water**) en 
 
 **Question 23**
 
-**Rédaction.** $\Omega\vec$ est porté par l'axe des pôles. Au point de latitude $\hat{\ell,}$ la verticale locale $\vec{e}_{z}$ fait avec
-$\Omega\vec$ l'angle $\frac{\pi}{2} - \hat{\ell,}$ donc $\Omega\vec \cdot \vec{e}_{z} = \Omega sin\hat{\ell}$ et
+**Rédaction.** $\vec{\Omega}$ est porté par l'axe des pôles. Au point de latitude $\hat{\ell,}$ la verticale locale $\vec{e}_{z}$ fait avec
+$\vec{\Omega}$ l'angle $\frac{\pi}{2} - \hat{\ell,}$ donc $\vec{\Omega} \cdot \vec{e}_{z} = \Omega sin\hat{\ell}$ et
 
 $f = 2\Omega sin\hat{\ell}$
 
@@ -605,7 +631,7 @@ l'équateur une interface. $\square$
 **Question 24**
 
 **Rédaction.** Avec $\vec{u} = u\vec{e}_{x}+v\vec{e}_{y}$ (mouvement horizontal), $\vec{e}_{z}\wedge\vec{u} = u(\vec{e}_{z}\wedge\vec{e}_{x})+v (\vec{e}_{z}\wedge\vec{e}_{y}) = u\vec{e}_{y}-v\vec{e}_{x}$.
-Donc $F\vec_{c} = -f \vec{e}_{z} \wedge \vec{u}$ a pour composantes
+Donc $\vec{F}_{c} = -f \vec{e}_{z} \wedge \vec{u}$ a pour composantes
 
 $F_{c,x} = f v, F_{c,y} = -f u, F_{c,z} = 0$
 
@@ -614,9 +640,10 @@ $\square$
 **Question 25**
 
 **Rédaction.** On pose $h = H + \eta$ avec $\eta \ll H$, et $u,v$ du premier ordre. Alors $h\vec{u} = H\vec{u} + O(2)$ et
-$(\vec{u} \cdot gr\vec ad)\vec{u} = O(2)$ : ces termes sont négligés. Il reste
+$(\vec{u} \cdot g\vec{ra}d)\vec{u} = O(2)$ : ces termes sont négligés. Il reste
 
-$\frac{\partial\eta}{\partial t} + H\Bigl(\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y}\Bigr) = 0,$
+$\frac{\partial\eta}{\partial t} + H \frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} = 0,$
+$\Bigl( \Bigr)$
 
 $\frac{\partial u}{\partial t} = -g\frac{\partial\eta}{\partial x} + f v,$
 
@@ -634,9 +661,10 @@ $-i\omega\eta_{0} + H i(k_{x}u_{0} + k_{y}v_{0}) = 0 =\Rightarrow \omega \eta_{0
 $-i\omega u_{0} = -igk_{x}\eta_{0} + f_{0}v_{0} =\Rightarrow \omega u_{0} = gk_{x}\eta_{0} + if_{0}v_{0},$
 $-i\omega v_{0} = -igk_{y}\eta_{0} - f_{0}u_{0} =\Rightarrow \omega v_{0} = gk_{y}\eta_{0} - if_{0}u_{0}.$
 
-C'est bien $M\Psi_{0} = \omega\Psi_{0}$ avec $\left( \right)$
-$0 Hk_{x} Hk_{y}$
-$M = \left(ggkkx_{y} -0if_{0} if00 \right)$
+C'est bien $M\Psi_{0} = \omega\Psi_{0}$ avec
+$\left( 0 Hk_{x} Hk_{y}\right)$
+$M = \left(gk_{x} 0 if_{0} \right)$
+$gk_{y} -if_{0} 0$
 
 $\square$
 
@@ -648,10 +676,10 @@ reconnaisse ici le même objet — c'est le message central du problème.
 
 **Rédaction.** On cherche $det(M - \omega I) = 0$ :
 
-$\vert ggkk_{x} --i\omega f -if\omega_{0} \vert = -\omega\bigl(\omega^{2} - f_{0}^{2}\bigr) + gH\omega k_{x}^{2} + gH\omega k_{y}^{2},$
+$\vert gk_{x} -\omega if_{0} \vert = -\omega\bigl(\omega^{2} - f_{0}^{2}\bigr) + gH\omega k_{x}^{2} + gH\omega k_{y}^{2},$
 $-\omega Hk_{x} Hk_{y}$
 
-$y 0$
+$gk_{y} -if_{0} -\omega$
 
 les termes croisés en $if_{0}$ se compensant exactement. En factorisant par $-\omega$ :
 
@@ -678,8 +706,8 @@ C'est la célérité des ondes de gravité en eau peu profonde. $\square$
 
 $\sqrt{f^{2} + c^{2}k^{2}}$
 **Rédaction.** Voir la figure. Pour $f_{0} = \pm1$ : deux branches hyperboliques $\omega = \pm 0 x$,
-$\vert$ d $\omega$'a $\vert$ s $<$ ym $\vert$ p $f$ to $\vert$.tePs o $\omega$ ur $=f \pm=ck0_{x}$,:sélepsarhéyepseprbaorlelas dbéagnédneèrpelnatteen $\omega$ le $=$ s d $0$ ro;itleess $\omega$ br $=$ anc $\pm$ h $c$ e $k$ s ,n'qauttiesigencernotisjeanmt aeins
-$0 0 x$
+d'asymptotes $\omega = \pm ck_{x}$, séparées par la bande plate $\omega = 0$ ; les branches n'atteignent jamais
+$\vert\omega\vert < \vert f_{0}\vert$. Pour $f_{0} = 0$ : les hyperboles dégénèrent en les droites $\omega = \pm ck_{x}$, qui se croisent en
 l'origine — le gap est refermé. $\square$
 
 $\omega$
@@ -693,16 +721,18 @@ $k_{x}$
 $-\vert f_{0}\vert$
 
 Figure 7: Question 29 : relations de dispersion de Saint-Venant en rotation, pour $k_{y} = 0$. La rotation
-( $ff_{0}=/=00$ l)eoguavpreseunreefebramnede—inetxeardctiteem $0$ en $<$ t $\vert$ c $\omega$ o $\vert$ m $<$ m $\vert$ e $f_{0}$ la $\vert$ ecnhtarîenelaSbSaHndàe $\omega$ pla $=$ te $\omega$ et. les bandes de Poincaré ; à
-$0 1 2$
+( $f_{0} /= 0$) ouvre une bande interdite $0 < \vert\omega\vert < \vert f_{0}\vert$ entre la bande plate et les bandes de Poincaré ; à
+$f_{0} = 0$ le gap se referme — exactement comme la chaîne SSH à $\omega_{1} = \omega_{2}$.
 
 **Question 30**
 
-**R** $\omega$ **é** $=$ **d** $0$ **a**. **ct** I **i** l **o** n **n**'e**.** xiLstees dboanncdeasucduenePooinndcaerpérvoépraigfiaetnitve $\vert\omega$ d $\vert$ e $\geqslant$ pu $\vert$ l $fs^{0}$ a $\vert$ t,ioent sltaritcrtoeimsieènmtecosomluptriiosne eensttreex $0$ acettem $\vert f_{0}$ e $\vert$ nt:
+**Rédaction.** Les bandes de Poincaré vérifient $\vert\omega\vert \geqslant \vert f_{0}\vert$, et la troisième solution est exactement
+$\omega = 0$. Il n'existe donc aucune onde propagative de pulsation strictement comprise entre $0$ et $\vert f_{0}\vert$ :
 
 $0 < \vert\omega\vert < \vert f_{0}\vert :$ bandes interdites
 
-(qdueeujxoubaaintdlaesdiinmteérrdisiatetsiosnydmaéntsrilqauepsa,rt$]0$ ie$,\vert$ I $f_{0}$: $\vert$ e $[$ lelet o$]$ u$-$ vr $\vert fe_{0}$ u $\vert,$ n $0[$ g)a. pL.a rotation joue ici exactement le rô $\square$ le
+(deux bandes interdites symétriques, $]0,\vert f_{0}\vert[$ et $] - \vert f_{0}\vert,0[$). La rotation joue ici exactement le rôle
+que jouait la dimérisation dans la partie I : elle ouvre un gap. $\square$
 
 **3. Le cas équatorial**
 
@@ -726,28 +756,32 @@ peut être détruite par aucune petite perturbation. $\square$
 
 **Question 32**
 
-$f$ **Ré** $=$ **d** $\beta$ **a** $y$ **ct** d **io** ép **n** e**.** ndOndeg $y$ a.rdLee $\partial s^{x}$ ys $\rightarrow$ tèm $ike^{x}$ lientéa $\partial r^{t}$ is $\rightarrow$ é d$-$ e $i$ la $\omega$,qumeasitsio $\partial n^{y}$ 2r5esdteeviuennto $\mathcal{M}$ pér $($ a $y$ t$)$ e $\Psi$ ur $(y$ d$)$ e $=$ d $\omega$ ér $\Psi$ iv $($ a $y$ t$)$ ioanvepcuisque
+**Rédaction.** On garde $\partial_{x} \rightarrow ik_{x}$ et $\partial_{t} \rightarrow -i\omega$, mais $\partial_{y}$ reste un opérateur de dérivation puisque
+$f = \beta y$ dépend de $y$. Le système linéarisé de la question 25 devient $\mathcal{M}(y)\Psi(y) = \omega\Psi(y)$ avec
 
-$\left( 0 Hk_{x} -iH \frac{d}{dy}\right)$
+$0 Hk_{x} -iH \frac{d}{dy}$
+$\left( \right)$
 
 $\mathcal{M}(y) = \left( gk_{x} 0 i\beta y \right)$
 
-$\left(-ig\frac{d}{dy} -i\beta y 0 \right)$
+$\left( \right)$
+$-ig\frac{d}{dy} -i\beta y 0$
 
 (chaque équation a été multipliée par $+i$, ce qui envoie $H\partial_{y}v$ sur $-iH \frac{d}{dy}$ ; multiplier par $-i$ donnerait
 $-\omega\eta$ au premier membre). Contrairement à $M$ en question 26, $\mathcal{M}$ n'est pas hermitien tel qu'il est
 écrit : $\mathcal{M}_{12} = Hk_{x}$ alors que $\mathcal{M}_{21} = gk_{x}$, et $\mathcal{M}_{13} Hd/dy$ alors que $\mathcal{M}_{31} = -igd/dy$ ; il le
 $\frac{= -i}{g/H}$
-nvdauelvmeiueénrrsidqrpuareiotpmaraepsirsèdsu'onlpaoérpreéanrtaeoturemru,ardlidosinaffttéiolreensnutsioseluluemtliloeantr $\eta$ sicl $\rightarrow$ oiecla $\surd$ leinsée $y$ s:p $\eta$ lre,èspinrduoetbi $y$ llèem $=$ icei $0$.essCtonedtenvp'erenéscutispuélnmusepnruotnbleelèsmmmaetoardiucexes
-
+deviendrait après la renormalisation usuelle $\eta \rightarrow \surd \eta$, inutile ici. Ce n'est plus une matrice
+numérique mais un opérateur différentiel matriciel en $y$ : le problème est devenu un problème aux
+valeurs propres d'opérateur, dont les solutions localisées près de $y = 0$ sont précisément les modes
 de bord. $\square$
 
 **Question 33**
 
 **Rédaction.** Sur la figure, entre la bande basse (Rossby, quasi géostrophique) et la bande haute
-(dbPeauossxinecbàarraléan)cb—haensdc'qeeushita-tàur-tadevireleorsrdesnqatnuselel $k$ agabppaanrddceeoupinrattret $\mathbb{R}$ rde:nitep $0$ ar $<$ t, $\omega$ c'e $<$ st $\vert$- $fà^{0}$- $\vert$ didrue pquroibrleèlmieentàc $f$ onctoinnûstmanentt—laobnavnodiet
-
-$x$
+(Poincaré) — c'est-à-dire dans la bande interdite $0 < \omega < \vert f_{0}\vert$ du problème à $f$ constant — on voit
+deux branches qui traversent le gap de part en part, c'est-à-dire qui relient continûment la bande
+basse à la bande haute lorsque $k_{x}$ parcourt $\mathbb{R}$ :
 
 l'onde de Kelvin $(\omega = k_{x}c)$ et l'onde de Yanai
 
@@ -757,8 +791,8 @@ traversée — ils vont vers l'est, et seulement vers l'est. Ce sont eux les mod
 piégés autour de $y = 0$.
 Ce compte de $2$ est cohérent avec la variation de l'invariant : l'invariant du gap change de signe
 en traversant l'équateur (il vaut $\pm2$ selon l'hémisphère pour les bandes dispersives, $0$ pour la bande
-g $\vert0$ éo$-$ st $($ r $\mp$ op $2$ h$)\vert$ iq $=$ ue $2$)., Cet'edsetulxe bstarnicdtesanaadljoagcueentdees blaorqduaensttiounn 2m0ê,moùe g $\vert\nu$ ap$-$ on $\nu$ t $\vert$ ddesoninnvaaitrialentnsoqmubirdeiffdèermenotddees
-$g d$
+géostrophique), et deux bandes adjacentes bordant un même gap ont des invariants qui diffèrent de
+$\vert0 - (\mp2)\vert = 2$. C'est le strict analogue de la question 20, où $\vert\nu_{g} - \nu_{d}\vert$ donnait le nombre de modes
 d'interface. $\square$
 
 **Commentaire.** La conclusion physique mérite d'être soulignée : l'existence des ondes de Kelvin
@@ -796,7 +830,10 @@ $\lambda_{c} = \surd_{\frac{\pi}{A}} = 2\pi \frac{c}{\beta (2n + 1)}$
 $2 \surd$
 
 Conclus $\surd$ i physique. Un paquet d'ondes de Rossby de grande longueur d'onde ( $\lambda > \lambda_{c}$, donc
-$\vert$ llao $kn^{x}$ t $\vert$ grua $<$ enusr $p^{\frac{on}{A}}$ sord)t'eotnrvdaeenr,sspplo'hEratssete.seoLtnaénépenhregarigseeie,voevylelaergs,evln'aOt tduooeusnjtcou;ernusnsveenprsasqolup'Oeptousedésest.p(eqtuiteestlioonng3u4e)ur: dp'oounrdele(s $\lambda$ co $<$ ur $\lambda$ te $\square^{c}$ s)
+$\frac{on}{A}$
+$\vert k_{x}\vert <$ ) transporte son énergie vers l'Ouest ; un paquet de petite longueur d'onde ( $\lambda < \lambda_{c}$)
+la transporte vers l'Est. La phase, elle, va toujours vers l'Ouest (question 34) : pour les courtes
+longueurs d'onde, phase et énergie voyagent donc en sens opposés. $\square$
 
 $v_{g} > 0$ : Est
 
@@ -808,8 +845,8 @@ $v_{g} < 0$ : Ouest $v^{g} = d\omega/dk^{x}$
 
 Figure 8: Questions 34–35 : ondes de Rossby. La vitesse de phase $\omega/k_{x}$ est négative pa $\surd$ rt t
 $\frac{ou}{A}$
-(apur-odpelaàgadteiolna ldoengpuheausredv'oernsdel'Ocruiteisqtu),e m $\lambda$ a,isl'élnaervgitieesrseemdoentgerovuerpsel'cEhsatn.ge de signe en $\vert k_{x}\vert =$ :
-$c$
+(propagation de phase vers l'Ouest), mais la vitesse de groupe change de signe en $\vert k_{x}\vert =$ :
+au-delà de la longueur d'onde critique $\lambda_{c}$, l'énergie remonte vers l'Est.
 
 **Question 36**
 

@@ -38,8 +38,9 @@ l'énoncé), est le meilleur rapport points/temps du sujet.
 Q48) : le résultat étant donné, seul le chemin est noté. Un calcul escamoté qui « retombe » sur la
 formule de l'énoncé ne rapporte rien; à l'inverse, ces questions permettent de poursuivre même
 si l'on a échoué à la précédente.
-O $\rightarrow$ rarcdIinIr.ee2dc(eaQrt4rré8ae–itQecmo5m6e)np.tlLecxeosen)q,sueQielsl3ét3io:n(Iv.s1elce(tsQepu1lr–uQsd1et4eP)cho $\rightarrow$ nyinqItu.i2negs(Qdeu1n5s–nuQojet2ta6ts)ioo $\rightarrow$ nnt cIQIo.2m19p((Qlde3xé7ve)–elQoept47pQ)em5 $\rightarrow$ 0enI(.ts3olmi(mQmi2teé7–ddQ'eu3n $N$ 6e)
-
+Ordre de traitement conseillé : I.1 (Q1–Q14) $\rightarrow$ I.2 (Q15–Q26) $\rightarrow$ II.1 (Q37–Q47) $\rightarrow$ I.3 (Q27–Q36)
+$\rightarrow$ II.2 (Q48–Q56). Les questions les plus techniques du sujet sont Q29 (développement limité d'une
+racine carrée complexe), Q33 (vecteur de Poynting en notation complexe) et Q50 (somme de $N$
 amplitudes complexes en Python).
 
 ## Partie I — Absorption vibrationnelle
@@ -52,9 +53,9 @@ amplitudes complexes en Python).
 est sans dimension, et une énergie potentielle est homogène à une énergie.
 **Rédaction.** L'exposant $-\alpha(x - x_{e})$ de l'exponentielle doit être sans dimension. Comme $x$ est
 une distance internucléaire, $x - x_{e}$ est une longueur, donc $x_{e}$ est homogène à une longueur et $\alpha$ à
-ll'aindviemrseensdi'ounnedelo $E$ ng,uce'uers.t-Làe-dfiarceteuunre $\bigl($ é $1$ ne$-$ rg $ei^{-}e^{\alpha}:^{(x-xe)}\bigr)^{2}$ étant alors sans dimension, $D$ porte à lui seul
+l'inverse d'une longueur. Le facteur $\bigl(1 - e^{-\alpha(x-xe)}\bigr)^{2}$ étant alors sans dimension, $D$ porte à lui seul
 
-$p$
+la dimension de $E_{p}$, c'est-à-dire une énergie :
 
 $[D] =$ J $, [\alpha] = m^{-1} , [x_{e}] =$ m
 
@@ -101,8 +102,8 @@ dissociation de la liaison.
 $E_{m} > D$ : état libre
 
 $)$
-$x(E_{p} D$ asymptote $Ep \rightarrow D$
-
+$x(_{p}$ asymptote $Ep \rightarrow D$
+$E D$
 $E_{m} < D$ : état lié
 $D$
 
@@ -112,13 +113,14 @@ $x_{e}$
 $x$
 
 **Figure 1** – Potentiel de Morse. $D$ est la profondeur du puits, mesurée entre le minimum $E_{p}(x_{e}) = 0$
-eptuli'saisnyfmérpietuotree $Eà_{p}D\rightarrow$. $D$ ; les deux horizontales en pointillés figurent une énergie mécanique supérieure
+et l'asymptote $E_{p} \rightarrow D$ ; les deux horizontales en pointillés figurent une énergie mécanique supérieure
+puis inférieure à $D$.
 
 Le mouvement n'est possible que là où $E_{m} \geq E_{p}(x)$, l'énergie cinétique $E_{m} - E_{p}$ étant positive.
 
 — Si $E_{m} > D$ : comme $E_{p}(x) < D < E_{m}$ pour tout $x > x_{e}$, la condition est vérifiée jusqu'à
-$x$ la $\rightarrow$ mo $+$ lé $\infty$ cu;leausecudnisspoociinet. dCe'ersetburonuésstaemt leibnrten(eoulimdietedilffeumsioounv)e.ment du côté des grandes distances,
-
+$x \rightarrow +\infty$; aucun point de rebroussement ne limite le mouvement du côté des grandes distances,
+la molécule se dissocie. C'est un état libre (ou de diffusion).
 — Si $E_{m} < D$ : l'équation $E_{p}(x) = E_{m}$ possède exactement deux solutions $x_{1} < x_{e} < x_{2}$ (la branche
 de gauche croît vers $+\infty$, la branche de droite croît vers $D > E_{m}$); le mouvement est confiné à
 $[x_{1},x_{2}]$ : c'est un état lié, la molécule oscille.
@@ -145,9 +147,8 @@ $-\alpha u 2$
 
 $g^{\prime}(u) = 2D \bigl(1 - e^{-\alpha u}\bigr)\alpha e^{-\alpha u}, g^{\prime\prime}(u) = 2D\alpha^{2}e^{-2\alpha u} - 2D\alpha^{2} \bigl(1 - e^{-\alpha u}\bigr)e^{-\alpha u}.$
 
-$E_{\frac{1}{2}}($ n $xu-=a)0_{2}f$: $g_{\prime\prime}\left(a0\right)$, $=$ ap $0$ p,l $g$ i $q^{\prime}($ u $0$ é$)$ e $=$ en $0a$ et $=g^{\prime}x^{\prime}(0$,$)$ d $=$ on $2$ n $D$ e $\alpha^{2}$. La formule de l'annexe, $f(x) \simeq f(a)+(x-a)f^{\prime}(a)+$
-
-$e$
+En $u = 0$ : $g\left(0\right) = 0$, $g^{\prime}(0) = 0$ et $g^{\prime\prime}(0) = 2D\alpha^{2}$. La formule de l'annexe, $f(x) \simeq f(a)+(x-a)f^{\prime}(a)+$
+$\frac{1}{2}(x - a)^{2}f^{\prime\prime} a$ , appliquée en $a = x_{e}$, donne
 
 $E_{p}(x) \simeq D\alpha^{2} (x - x_{e})^{2}$
 
@@ -172,7 +173,7 @@ pour que $x_{e}$ soit un minimum (et non un maximum) de $E_{p}$, donc un équili
 la question Q2. $\square$
 
 **Commentaire du correcteur.** Le signe de $k$ n'est pas une question rhétorique : il relie la Q2
-(stabilité) à la Q9 (existence d'oscillations). Si $k$ était négatif, $\mu x\ddot = -k(x - x_{e})$ conduirait à des
+(stabilité) à la Q9 (existence d'oscillations). Si $k$ était négatif, $\mu\ddot{x} = -k(x - x_{e})$ conduirait à des
 exponentielles réelles divergentes, donc à un équilibre instable et à aucune fréquence propre.
 
 **Question 6**
@@ -187,15 +188,15 @@ Si $x > x_{e}$ (ressort étiré), il tire $A$ vers $B$, c'est-à-dire vers les $
 $+k(x - x_{e})\vec{u}_{x}$ (et $-k(x - x_{e})\vec{u}_{x}$ si $x < x_{e}$, la formule couvrant les deux cas). La deuxième loi de
 Newton projetée sur $\vec{u}_{x}$ donne la **relation (1)** :
 
-$m_{A} x\ddot_{A} = k (x - x_{e})$
+$m_{A} \ddot{x}_{A} = k (x - x_{e})$
 
 $\square$
 
 **Commentaire du correcteur.** Tout se joue sur le signe, et le signe se joue sur l'orientation
 de l'axe : avec la figure 2, $A$ est à gauche de $B$, donc un ressort étiré tire $A$ vers la droite, dans le
-sens $+\vec{u}_{x}$. Écrire $m_{A}x\ddot_{A} = -k(x - x_{e})$ est l'erreur la plus courante — elle se propage jusqu'à la Q8
-et conduit à $\mu x\ddot = +k(x - x_{e})$, incompatible avec des oscillations. Le réflexe de contrôle : la somme
-$m_{A}x\ddot_{A} + m_{B}x\ddot_{B}$ doit être nulle (la molécule est isolée, son centre de masse n'accélère pas) — ce qui
+sens $+\vec{u}_{x}$. Écrire $m_{A}\ddot{x}_{A} = -k(x - x_{e})$ est l'erreur la plus courante — elle se propage jusqu'à la Q8
+et conduit à $\mu\ddot{x} = +k(x - x_{e})$, incompatible avec des oscillations. Le réflexe de contrôle : la somme
+$m_{A}\ddot{x}_{A} + m_{B}\ddot{x}_{B}$ doit être nulle (la molécule est isolée, son centre de masse n'accélère pas) — ce qui
 impose des signes opposés en Q6 et Q7.
 
 **Question 7**
@@ -205,12 +206,12 @@ opposée.
 **Rédaction.** Le ressort étiré ( $x > x_{e}$) tire $B$ vers $A$, donc vers les $x$ décroissants. La deuxième
 loi de Newton appliquée à $\{B\}$ et projetée sur $\vec{u}_{x}$ donne la **relation (2)** :
 
-$m_{B} x\ddot_{B} = -k (x - x_{e})$
+$m_{B} \ddot{x}_{B} = -k (x - x_{e})$
 
 $\square$
 
 **Commentaire du correcteur.** On peut aussi l'obtenir sans refaire de bilan, par la troisième
-loi de Newton : les forces intérieures à la molécule sont opposées, donc $m_{B}x\ddot_{B} = -m_{A}x\ddot_{A}$. Le dire
+loi de Newton : les forces intérieures à la molécule sont opposées, donc $m_{B}\ddot{x}_{B} = -m_{A}\ddot{x}_{A}$. Le dire
 explicitement est valorisé, à condition de ne pas confondre « forces opposées » et « accélérations
 opposées » — ce sont les quantités de mouvement qui se compensent, pas les accélérations, sauf si
 $m_{A} = m_{B}$.
@@ -222,27 +223,29 @@ correspondante avant de soustraire, ce qui fait apparaître naturellement $1/m_{
 masse réduite.
 **Rédaction.** Des relations (1) et (2) :
 
-$x\ddot_{A} = \frac{k}{m_{A}}(x - x_{e}), x\ddot_{B} = -\frac{k}{m_{B}}(x - x_{e}).$
+$\ddot{x}_{A} = \frac{k}{m_{A}}(x - x_{e}), \ddot{x}_{B} = -\frac{k}{m_{B}}(x - x_{e}).$
 
-Comme $x = x_{B} - x_{A}$, on a $x\ddot = x\ddot_{B} - x\ddot_{A}$, d'où
+Comme $x = x_{B} - x_{A}$, on a $\ddot{x} = \ddot{x}_{B} - \ddot{x}_{A}$, d'où
 
-$x\ddot = -k(x - x_{e})\bigl(\frac{1}{m_{A}} + \frac{1}{m_{B}}\bigr) = -\frac{k}{\mu}(x - x_{e})$ en posant $\frac{1}{\mu} = \frac{1}{m_{A}} + \frac{1}{m_{B}}.$
+$\bigl( \bigr)$
+$\ddot{x} = -k(x - x_{e}) \frac{1}{m_{A}} + \frac{1}{m_{B}} = -\frac{k}{\mu}(x - x_{e})$ en posant $\frac{1}{\mu} = \frac{1}{m_{A}} + \frac{1}{m_{B}}.$
 
 En multipliant par $\mu$ et en réordonnant :
 
-$\mu x\ddot + k x = k x_{e}$ avec $\mu = \frac{m_{A} m_{B}}{m_{A} + m_{B}}$
+$\mu\ddot{x} + k x = k x_{e}$ avec $\mu = \frac{m_{A} m_{B}}{m_{A} + m_{B}}$
 
 $\square$
 
 **Commentaire du correcteur.** La question porte un résultat imposé : c'est le passage « diviser
 par les masses puis soustraire » qui est noté, pas la formule finale. Piège d'homogénéité : $1/\mu =$
-$1$ (a$/$ t $m$ o $m^{A}$ e $+$ lo $1$ u$/$ r $md^{B}$ imdmoonbniele $\mu$) a $=$ lor $m$ s $\mu^{A}m\rightarrow^{B}m/(_{A}m,^{A}$ ce $+$ q $m$ u $i^{B}$ e$)$ s,t ebtiennolne $m$ c $o^{A}$ mp $+$ or $m$ t $e^{B}$ m;ecnotnattrtôelnedrua.pide, si $m^{B} \rightarrow \infty$
+$1/m_{A} + 1/m_{B}$ donne $\mu = m_{A}m_{B}/(m_{A} + m_{B})$, et non $m_{A} + m_{B}$ ; contrôle rapide, si $m_{B} \rightarrow \infty$
+(atome lourd immobile) alors $\mu \rightarrow m_{A}$, ce qui est bien le comportement attendu.
 
 **Question 9**
 
 **Stratégie.** L'équation de la Q8 est celle d'un oscillateur harmonique de position d'équilibre $x_{e}$.
 Le changement de variable $X = x - x_{e}$ la met sous forme canonique.
-**Rédaction.** Posons $X = x - x_{e}$ ; comme $x_{e}$ est constante, $\ddot{X} = x\ddot$ et l'équation devient
+**Rédaction.** Posons $X = x - x_{e}$ ; comme $x_{e}$ est constante, $\ddot{X} = \ddot{x}$ et l'équation devient
 
 $2 \surd$
 $\mu\ddot{X} + kX = 0 \Leftarrow\Rightarrow \ddot{X} + \omega_{0}X = 0, \omega_{0} = \frac{k}{\mu}.$
@@ -300,7 +303,7 @@ ressorts subissent le même allongement, leurs forces de rappel s'ajoutent.
 
 La force totale exercée sur le point matériel est la somme des deux forces de rappel :
 
-$F\vec = F\vec_{1} + F\vec_{2} = -k(\ell - x_{e})\vec{u}_{x} - k(\ell - x_{e})\vec{u}_{x} = -2k(\ell - x_{e})\vec{u}_{x}.$
+$\vec{F} = \vec{F}_{1} + \vec{F}_{2} = -k(\ell - x_{e})\vec{u}_{x} - k(\ell - x_{e})\vec{u}_{x} = -2k(\ell - x_{e})\vec{u}_{x}.$
 
 C'est exactement la force d'un ressort unique de longueur à vide $x_{e}$ et de raideur
 
@@ -326,8 +329,8 @@ faut surtout pas y consacrer plus. Le seul risque est d'oublier de répondre.
 
 **Question 13**
 
-ne c **S** h **t** a **r** n **a** g **t** e **é** p **g** a **ie** s**.**:Ocen sroenptrelnesdmleêrméseusldtaetuxdeatlaomQe1s0. en y substituant $k \rightarrow k_{eq}$. La masse réduite $\mu$, elle,
-
+**Stratégie.** On reprend le résultat de la Q10 en y substituant $k \rightarrow k_{eq}$. La masse réduite $\mu$, elle,
+ne change pas : ce sont les mêmes deux atomes.
 **Rédaction.** Le modèle remplace la liaison de multiplicité $p$ par un ressort unique de raideur
 $\surd$
 $k_{eq} = pk$, sans modifier les masses. La formule de la Q10 donne donc $\sigma_{0} = \frac{1}{2\pi c} \frac{k_{eq}}{\mu}$, soit :
@@ -415,7 +418,8 @@ $\frac{\partial\psi}{\partial t} = - \frac{iE}{\hslash} \varphi(x)e^{-i\frac{E}{
 
 L'équation de Schrödinger devient
 
-$i\hslash\bigl(-\frac{iE}{\hslash}\bigr)\varphi e^{-i\frac{E}{\hslash}t} = -\frac{\hslash^{2}}{2\mu} \frac{d^{2}\varphi}{dx^{2}}e^{-i\frac{E}{\hslash}t} + \frac{1}{2}\mu\omega_{0}^{2}x^{2} \varphi e^{-i\frac{E}{\hslash}t}.$
+$i\hslash -\frac{iE}{\hslash} \varphi e = -\frac{\hslash^{2}}{2\mu} \frac{d^{2}\varphi}{dx^{2}}e + \frac{1}{2}\mu\omega_{0}x \varphi e .$
+$\bigl( \bigr) -_{i\frac{E}{\hslash}t} -_{i\frac{E}{\hslash}t} 2 2 -_{i\frac{E}{\hslash}t}$
 
 Le facteur $e^{-iEt/\hslash}$ est de module 1, donc non nul pour tout $t$ : on peut simplifier par lui. Comme
 $i \times (-i) = 1$, il reste l'équation indépendante du temps
@@ -424,7 +428,8 @@ $E \varphi = -\frac{\hslash^{2}}{2\mu} \frac{d^{2}\varphi}{dx^{2}} + \frac{1}{2}
 
 En multipliant par $-\frac{2\mu}{\hslash^{2}}$ et en regroupant :
 
-$\frac{d^{2}\varphi}{dx^{2}} + \frac{2\mu}{\hslash^{2}} \bigl(E - \frac{1}{2}\mu\omega_{0}^{2}x^{2}\bigr)\varphi = 0,$
+$\frac{d^{2}\varphi}{dx^{2}} + \frac{2\mu}{\hslash^{2}} E - \frac{1}{2}\mu\omega_{0}x \varphi = 0,$
+$\bigl( 2 2\bigr)$
 
 soit, en factorisant le $\frac{1}{2}$ :
 $\frac{d^{2}\varphi(x)}{dx^{2}} + \frac{\mu}{\hslash^{2}} \bigl(2E - \mu\omega_{0}^{2}x^{2}\bigr)\varphi(x) = 0$
@@ -493,8 +498,9 @@ longueur au carré) la détecte immédiatement.
 **Rédaction.** Les points $x_{i}$ étant régulièrement espacés de $dx$, on a $x_{i\pm1} = x_{i} \pm dx$, donc $\varphi(x_{i} +$
 $dx) = \varphi_{i+1}$ et $\varphi(x_{i} - dx) = \varphi_{i-1}$. La relation de la Q17, écrite au point $x_{i}$, devient
 
-$\frac{d^{2}\varphi}{dx^{2}}\vert_{x_{i}} = \frac{\varphi_{i+1} + \varphi_{i-1} - 2\varphi_{i}}{dx^{2}}$
+$\frac{d^{2}\varphi}{dx^{2}}\vert = \frac{\varphi_{i+1} + \varphi_{i-1} - 2\varphi_{i}}{dx^{2}}$
 
+$x_{i}$
 $\square$
 
 **Commentaire du correcteur.** Simple réécriture, à ne pas négliger : c'est elle qui transforme
@@ -509,21 +515,25 @@ faire apparaître le regroupement $\frac{1}{2}\mu\omega_{0}x_{i}^{2}-\hslash(v+ 
 $E$ par $\hslash\omega_{0}(v + \frac{1}{2})$ et de factoriser $\omega_{0}$.
 
 **Rédaction.** L'équation de la Q15, écrite au point $x_{i}$, donne
-$\frac{d^{2}\varphi}{dx^{2}}\vert_{x_{i}} = -\frac{\mu}{\hslash^{2}} \bigl(2E - \mu\omega_{0}^{2}x_{i}^{2}\bigr)\varphi_{i} = \frac{\mu}{\hslash^{2}} \bigl(\mu\omega_{0}^{2}x_{i}^{2} - 2E\bigr)\varphi_{i}.$
+$\frac{d^{2}\varphi}{dx^{2}}\vert = -\frac{\mu}{\hslash^{2}} \bigl(2E - \mu\omega_{0}^{2}x_{i}^{2}\bigr)\varphi_{i} = \frac{\mu}{\hslash^{2}} \bigl(\mu\omega_{0}^{2}x_{i}^{2} - 2E\bigr)\varphi_{i}.$
 
+$x_{i}$
 En y injectant l'expression discrétisée de la Q18 :
 $\frac{\varphi_{i+1} + \varphi_{i-1} - 2\varphi_{i}}{dx^{2}} = \frac{\mu}{\hslash^{2}} \bigl(\mu\omega_{0}^{2}x_{i}^{2} - 2E\bigr)\varphi_{i},$
 
-d'où, en isolant $\varphi_{i+1}$, $\bigl( \bigr)$
-$\varphi_{i+1} = 2 + \frac{\mu dx^{2}}{\hslash^{2}} \bigl(\mu\omega_{0}^{2}x_{i}^{2} - 2E\bigr) \varphi_{i} - \varphi_{i-1}.$
+d'où, en isolant $\varphi_{i+1}$,
+$\varphi_{i+1} = 2 + \frac{\mu dx^{2}}{\hslash^{2}} \bigl(\mu\omega_{0}x_{i} - 2E\bigr) \varphi_{i} - \varphi_{i-1}.$
+$\bigl( 2 2 \bigr)$
 
-Lin'téénreierguiree e:st quantifiée : $E = \hslash\omega_{0} \bigl(v + \frac{1}{2}\bigr)$. On remplace et on factorise $2\omega_{0}$ dans la parenthèse
-
-$\mu\omega_{0}^{2}x_{i}^{2} - 2\hslash\omega_{0} \bigl(v + \frac{1}{2}\bigr) = 2\omega_{0} \bigl(\frac{1}{2}\mu\omega_{0}x_{i}^{2} - \hslash\bigl(v + \frac{1}{2}\bigr)\bigr).$
+L'énergie est quantifiée : $E = \hslash\omega_{0} \bigl(v + \frac{1}{2}\bigr)$. On remplace et on factorise $2\omega_{0}$ dans la parenthèse
+intérieure :
+$2 2 \bigl( \bigr) \bigl( 2 \bigl( \bigr)\bigr)$
+$\mu\omega_{0}x_{i} - 2\hslash\omega_{0} v + \frac{1}{2} = 2\omega_{0} \frac{1}{2}\mu\omega_{0}x_{i} - \hslash v + \frac{1}{2} .$
 
 En reportant :
 
-$\varphi_{i+1} = \bigl(2 + \frac{2\mu\omega_{0}}{\hslash^{2}} dx^{2} \bigl(\frac{1}{2} \mu\omega_{0}x_{i}^{2} - \hslash\bigl(v + \frac{1}{2}\bigr)\bigr)\bigr)\varphi_{i} - \varphi_{i-1}$
+$\bigl( 2 \bigl( 2 \bigl( \bigr)\bigr)\bigr)$
+$\varphi_{i+1} = 2 + \frac{2\mu\omega_{0}}{\hslash^{2}} dx \frac{1}{2} \mu\omega_{0}x_{i} - \hslash v + \frac{1}{2} \varphi_{i} - \varphi_{i-1}$
 
 qui est bien la relation demandée. $\square$
 
@@ -541,7 +551,8 @@ c'est le point de rebroussement classique de ce niveau, là où toute l'énergie
 $V (L) = E_{v=5}$ et on résout.
 **Rédaction.** Par définition de $L$ (figure 5) :
 
-$V (L) = \frac{1}{2}\mu\omega_{0}^{2}L^{2} = \hslash\omega_{0} \bigl(5 + \frac{1}{2}\bigr) = \frac{11}{2}\hslash\omega_{0} =\Rightarrow L^{2} = \frac{11\hslash}{\mu\omega_{0}}, L = \surd\frac{11\hslash}{\mu\omega_{0}}.$
+$2 2 \bigl( \bigr) 2 \surd$
+$V (L) = \frac{1}{2}\mu\omega_{0}L = \hslash\omega_{0} 5 + \frac{1}{2} = \frac{11}{2}\hslash\omega_{0} =\Rightarrow L = \frac{11\hslash}{\mu\omega_{0}}, L = \frac{11\hslash}{\mu\omega_{0}}.$
 
 D'où l' `instruction 1.1` :
 ```
@@ -688,46 +699,52 @@ des axes légendés.
 
 **Stratégie.** Méthode standard d'obtention d'une équation de propagation : prendre le rotationnel
 de l'équation de Maxwell–Faraday, utiliser l'identité vectorielle rappelée en annexe, puis injecter
-Maxwell–Ampère. La nullité de $div E\vec$ est donnée par l'énoncé : il faut s'en servir, pas l'admettre
+Maxwell–Ampère. La nullité de $div \vec{E}$ est donnée par l'énoncé : il faut s'en servir, pas l'admettre
 implicitement.
-**Rédaction.** On part de $-r\rightarrow ot(E\vec ) = -\partial\frac{B\vec}{\partial t}$ et on prend le rotationnel des deux membres. Le membre
+$-\rightarrow \partial_{\frac{B\vec}{\partial t}}$
+**Rédaction.** On part de $rot(\vec{E}) = -$ et on prend le rotationnel des deux membres. Le membre
 
 de gauche se transforme par l'identité de l'annexe :
-$-r\rightarrow ot\Bigl(-r\rightarrow ot(E\vec )\Bigr) = -g-ra\rightarrow d\Bigl(div E\vec \Bigr) - \Delta E\vec = -\Delta E\vec ,$
+$-\rightarrow\Bigl(-\rightarrow \Bigr) --\rightarrow\Bigl( \Bigr)$
+$rot rot(\vec{E}) = grad div \vec{E} - \Delta\vec{E} = -\Delta\vec{E},$
 
 puisque $div \frac{E\vec}{nt} = 0$ dans le milieu (première équation donnée). Le membre de droite s'obtient en
 intervertissa les dérivations spatiale et temporelle — licite car les champs sont supposés de classe
 $\mathcal{C}^{2}$ — puis en utilisant Maxwell–Ampère :
 
-$-r\rightarrow ot\Bigl(-\partial\frac{B\vec}{\partial t}\Bigr) = -\frac{\partial}{\partial t}-r\rightarrow ot(B\vec ) = -\frac{\partial}{\partial t} \Bigl(\epsilon\mu_{0}\partial\frac{E\vec}{\partial t}\Bigr) = -\epsilon\mu_{0}\frac{\partial^{2}}{\partial}\frac{E\vec}{t^{2}},$
+$\Bigl( \Bigr) \Bigl( \Bigr)$
+$-\rightarrow \partial_{\frac{B\vec}{\partial t}} -\rightarrow \partial_{\frac{E\vec}{\partial t}} \frac{E\vec}{t^{2}}$
+$rot - = -\frac{\partial}{\partial t}rot(\vec{B}) = -\frac{\partial}{\partial t} \epsilon\mu_{0} = -\epsilon\mu_{0}\frac{\partial^{2}}{\partial},$
 
 $\epsilon$ et $\mu_{0}$ étant des constantes. En égalant :
 
-$\Delta E\vec - \epsilon\mu_{0} \frac{\partial^{2}}{\partial}\frac{E\vec}{t^{2}} = \vec0$
+$\Delta\vec{E} - \epsilon\mu_{0} \frac{\partial^{2}}{\partial}\frac{E\vec}{t^{2}} = \vec{0}$
 
 $\square$
 
 **Remarque.** Cette équation ressemble à l'équation de d'Alembert, mais $\frac{\epsilon}{a}$ est complexe : elle n'a
 de sens qu'en notation complexe et, comme on va le voir, elle ne décrit p s une propagation sans
 déformation. C'est précisément ce que traduit la partie imaginaire $\epsilon_{i}$, responsable de l'absorption.
-$0$ d.irSe **C** eqc **o** uo **m**'nild **m** esp **e** to **n** ni **t** nu **a** tl **i**: **r**: **e** ll'ea **d** ns **u** nige **c** nx **o** ee **r**. **r** dD **e** o **c** ne **t** un **e** xe **u** ls **r**'ii**.** dgLnenaestfiat«éutcmeooqmiunpislcèo»teû,ateiplplfeaaprualtuisdssoeennsctt dj(u'lo'suutinbfiledierarsnalsedtli'esirdpmeanertit$-g$ iti$-r$ oé $a\rightarrow$ n, $d$ l $($ p' $d$ aa $i$ ur $v$ t $d$ r $E\vec$ e $iv)_{\frac{E\vec}{da}}$ sann $=$ ss
-
+$--\rightarrow$
+**Commentaire du correcteur.** La faute qui coûte le plus est d'oublier le terme $grad(div\vec{E})$ sans
+dire qu'il est nul : l'annexe donne l'identité complète, il faut donc justifier sa disparition par $div_{\frac{E\vec}{da}} =$
+$0$. Second point : le signe. Deux signes « moins » apparaissent (l'un dans l'identité, l'autre ns
 Maxwell–Faraday) et se compensent; une erreur ici donne une équation à solutions exponentielles
 réelles, sans propagation.
 
 **Question 28**
 
 **Stratégie.** On substitue la forme d'onde plane proposée dans l'équation de propagation. En
-notation complexe, $\partial/\partial t \rightarrow j\omega_{j}e_{(}t_{\omega t}\partial_{-}/_{k}\partial_{x)}x \rightarrow -jk$, donc $\Delta \rightarrow -k^{2}$.
-**Rédaction.** Pour $E\vec = E_{0}e \vec{u}_{y}$, qui ne dépend que de $x$ :
+notation complexe, $\partial/\partial t \rightarrow j\omega$ et $\partial/\partial x \rightarrow -jk$, donc $\Delta \rightarrow -k^{2}$.
+**Rédaction.** Pour $\vec{E} = E_{0}e^{j(\omega t-kx)}\vec{u}_{y}$, qui ne dépend que de $x$ :
 
-$\Delta E\vec = \frac{\partial^{2}}{\partial}\frac{E\vec}{x^{2}} = (-jk)^{2}E\vec = -k^{2}E\vec , \frac{\partial^{2}}{\partial}\frac{E\vec}{t^{2}} = (j\omega)^{2}E\vec = -\omega^{2}E\vec .$
+$\Delta\vec{E} = \frac{\partial^{2}}{\partial}\frac{E\vec}{x^{2}} = (-jk)^{2}\vec{E} = -k^{2}\vec{E}, \frac{\partial^{2}}{\partial}\frac{E\vec}{t^{2}} = (j\omega)^{2}\vec{E} = -\omega^{2}\vec{E}.$
 
-dL''aémqupaltitioundedneolnanQul2le7 :devient $\bigl(-k^{2} + \epsilon\mu_{0}\omega^{2}\bigr)E\vec = \vec0$. Cette égalité devant valoir pour une onde
-
+L'équation de la Q27 devient $\bigl(-k^{2} + \epsilon\mu_{0}\omega^{2}\bigr)\vec{E} = \vec{0}$. Cette égalité devant valoir pour une onde
+d'amplitude non nulle :
 $k^{2} = \epsilon\mu_{0} \omega^{2} = \mu_{0} \omega^{2} (\epsilon_{r} - j\epsilon_{i})$
 $\square$
-**Commentaire du correcteur.** Il faut préciser que l'on divise par $\frac{E\vec}{,} /= \vec0$ (sinon la relation
+**Commentaire du correcteur.** Il faut préciser que l'on divise par $\frac{E\vec}{,} /= \vec{0}$ (sinon la relation
 de dispersion n'a pas lieu d'être). Attention à la convention de l'énoncé $e^{j(\omega t-kx)}$ avec $j^{2} = -1$
 (convention des électriciens) : avec la convention des physiciens $e^{i(kx-\omega t)}$, la permittivité s'écrirait
 $\epsilon_{r} + i\epsilon_{i}$. Suivre la convention de l'énoncé est impératif, sous peine d'obtenir une onde qui s'amplifie
@@ -740,12 +757,14 @@ $1 + u/2$. Le choix de la détermination de la racine (deux racines opposées) s
 physique : l'onde se propage vers les $x$ croissants et doit s'atténuer, pas s'amplifier.
 **Rédaction.** Factorisons $\epsilon_{r}$ dans la relation de dispersion :
 
-$k^{2} = \mu_{0}\omega^{2}\epsilon_{r} \bigl(1 - j\frac{\epsilon_{i}}{\epsilon_{r}}\bigr).$
+$2 2 \bigl( \bigr)$
+$k = \mu_{0}\omega \epsilon_{r} 1 - j\frac{\epsilon_{i}}{\epsilon_{r}} .$
 
 $\sqrt{1 + u}$
 Comme $0 < \epsilon_{i} \ll \epsilon_{r}$, le nombre $u = -j\epsilon_{i}/\epsilon_{r}$ est de module petit devant 1, et $\simeq 1 + \frac{u}{2}$ à
 
-l'ordre 1 : $\sqrt{\mu_{0}\epsilon_{r}}\bigl( \bigr)$
+l'ordre 1 :
+$\sqrt{\mu_{0}\epsilon_{r}}\bigl( \bigr)$
 $k \simeq \pm\omega 1 - \frac{j}{2} \frac{\epsilon_{i}}{\epsilon_{r}} .$
 
 Choix de la déterm $i_{\prime\prime}$ nation. $\prime$ L'énoncé impose la forme $\frac{k}{ro} = k^{\prime} - jk^{\prime\prime}$ avec $k^{\prime\prime} > 0$; le champ
@@ -775,7 +794,8 @@ sans développement ne répond pas à la question, qui demande une « expression
 le module (facteur d'atténuation) et la phase.
 **Rédaction.** Avec $k = k^{\prime} - jk^{\prime\prime}$ :
 
-$E\vec (x,t) = E_{0}e^{j(\omega t-(k^{\prime}-jk^{\prime\prime})x)}\vec{u}_{y} = E_{0} e^{-k^{\prime\prime}x} e^{j(\omega t-k^{\prime}x)} \vec{u}_{y},$
+$j(\omega t-(k^{\prime}-jk^{\prime\prime})x) -k^{\prime\prime}x j(\omega t-k^{\prime}x)$
+$\vec{E}(x,t) = E_{0}e \vec{u}_{y} = E_{0} e e \vec{u}_{y},$
 
 $j\times(+jk^{\prime\prime}x) -k^{\prime\prime}x$
 puisque $e = e$ . En prenant la partie réelle ( $E_{0}$ étant choisi réel) :
@@ -832,64 +852,70 @@ définit l'indice optique du milieu.
 
 **Question 32**
 
-**Stratégie.** Le champ magnétique s'obtient de $E\vec$ par Maxwell–Faraday. En notation complexe
-et pour une onde plane, l'opération $-r\rightarrow ot$ se ramène au produit $-jk \vec{u}_{x}\wedge$, et $\partial_{t}$ à $j\omega$.
+**Stratégie.** Le champ magnétique s'obtient de $\vec{E}$ par Maxwell–Faraday. En notation complexe
+$-\rightarrow$
+et pour une onde plane, l'opération $rot$ se ramène au produit $-jk \vec{u}_{x}\wedge$, et $\partial_{t}$ à $j\omega$.
+**Rédaction.** Pour $\vec{E} = E_{y}(x)\vec{u}_{y}$ ne dépendant que de $x$ :
 
-**Rédaction.** Pour $E\vec = E_{y}(x)\vec{u}_{y}$ ne dépendant que de $x$ :
+$-\rightarrow \partial_{\frac{E}{\partial x}}y$
+$rot(\vec{E}) = \vec{u}_{z} = -jk E_{y} \vec{u}_{z}.$
 
-$-r\rightarrow ot(E\vec ) = \partial^{\frac{E}{\partial x}^{y}} \vec{u}_{z} = -jk E_{y} \vec{u}_{z}.$
+Maxwell–Faraday donne $-\partial\frac{B\vec}{\partial t} = -j\omega\vec{B}$ pour une dépendance en $e^{j\omega t}$, donc
 
-Maxwell–Faraday donne $-\partial\frac{B\vec}{\partial t} = -j\omega B\vec$ pour une dépendance en $e^{j\omega t}$, donc
-
-$-j\omega B\vec = -jk E_{y} \vec{u}_{z} =\Rightarrow B\vec = \frac{k}{\omega} E_{y} \vec{u}_{z}.$
+$-j\omega\vec{B} = -jk E_{y} \vec{u}_{z} =\Rightarrow \vec{B} = \frac{k}{\omega} E_{y} \vec{u}_{z}.$
 
 En explicitant avec $k = k^{\prime} - jk^{\prime\prime}$ :
 
-$B\vec (x,t) = \frac{k^{\prime} - jk^{\prime\prime}}{\omega} E_{0} e^{-k^{\prime\prime}x} e^{j(\omega t-k^{\prime}x)} \vec{u}_{z}$
+$\vec{B}(x,t) = \frac{k^{\prime} - jk^{\prime\prime}}{\omega} E_{0} e e \vec{u}_{z}$
+$-k^{\prime\prime}x j(\omega t-k^{\prime}x)$
 
 $\square$
 
-**Remarque.** La structure de l'onde reste celle d'une onde plane progressive : le trièdre $(\vec{u}_{x},E\vec,B\vec)$
-est direct et orthogonal. En revanche $\frac{k}{ja}/\omega$ est complexe, donc $B\vec$ est déphasé par rapport à $E\vec$ d'un
-angle $arctan(k^{\prime\prime}/k^{\prime})$ — ce qui n'arrive mais dans le vide, où $B\vec = E\vec \wedge\vec{u}_{x}/c$ est en phase avec $E\vec$. Ce
+**Remarque.** La structure de l'onde reste celle d'une onde plane progressive : le trièdre $(\vec{u}_{x},\vec{E},\vec{B})$
+est direct et orthogonal. En revanche $\frac{k}{ja}/\omega$ est complexe, donc $\vec{B}$ est déphasé par rapport à $\vec{E}$ d'un
+angle $arctan(k^{\prime\prime}/k^{\prime})$ — ce qui n'arrive mais dans le vide, où $\vec{B} = \vec{E} \wedge\vec{u}_{x}/c$ est en phase avec $\vec{E}$. Ce
 déphasage est petit ici puisque $k^{\prime\prime} \ll k^{\prime}$.
 
 $\vec$
-**Commentaire du correcteur.** On peut aussi passer par la relation de structure $B\vec = \frac{k \wedge E\vec}{\omega}$
+**Commentaire du correcteur.** On peut aussi passer par la relation de structure $\vec{B} = \frac{k \wedge E\vec}{\omega}$
 
 avec $\frac{\vec k}{eu}= \frac{k}{a}\vec{u}_{x}$, à condition de savoir qu'elle est valable en notation complexe pour une onde plane.
-L'err r l plus fréquente est d'écrire $B\vec = E\vec/c$ en oubliant que la célérité dans le milieu n'est pas
+L'err r l plus fréquente est d'écrire $\vec{B} = \vec{E}/c$ en oubliant que la célérité dans le milieu n'est pas
 $c$; l'erreur la plus coûteuse est de se tromper d'orientation ( $\vec{u}_{y} \wedge \vec{u}_{x} = -\vec{u}_{z}$) et d'obtenir un vecteur
 de Poynting dirigé vers les $x$ décroissants.
 
 **Question 33**
 
 **Stratégie.** Application directe de la fo $r_{\ast}$ mule du vecteur de Poynting moyen donnée en annexe.
-Tout le calcul se joue sur le produit $\frac{E\vec}{t.} \wedge B\vec$ : les exponentielles de phase se compensent, les expo-
+Tout le calcul se joue sur le produit $\frac{E\vec}{t.} \wedge \vec{B}$ : les exponentielles de phase se compensent, les expo-
 nentielles d'atténuation se multiplien
-**Rédaction.** D'après l'annexe, $\langle\Pi\vec \rangle = \frac{1}{2}\mathcal{R}e\Bigl(\frac{E\vec \wedge}{\mu}\frac{B\vec}{0}^{\ast}\Bigr)$. Avec les résultats des Q30 et Q32 :
+$\Bigl( \ast\Bigr)$
+**Rédaction.** D'après l'annexe, $\langle\vec{\Pi}\rangle = \frac{1}{2}\mathcal{R}e \frac{E\vec \wedge}{\mu}\frac{B\vec}{0}$ . Avec les résultats des Q30 et Q32 :
 
-$E\vec = E_{0}e^{-k^{\prime\prime}x}e^{j(\omega t-k^{\prime}x)}\vec{u}_{y}, B\vec^{\ast} = \frac{k^{\prime} + jk^{\prime\prime}}{\omega}E_{0}e^{-k^{\prime\prime}x}e^{-j(\omega t-k^{\prime}x)}\vec{u}_{z}.$
+$\vec{E} = E_{0}e e \vec{u}_{y}, \vec{B} = \frac{k^{\prime} + jk^{\prime\prime}}{\omega}E_{0}e e \vec{u}_{z}.$
+$-k^{\prime\prime}x j(\omega t-k^{\prime}x) \ast -k^{\prime\prime}x -j(\omega t-k^{\prime}x)$
 
 Le produit vectoriel donne, puisque $\vec{u}_{y} \wedge\vec{u}_{z} = \vec{u}_{x}$ et que les facteurs de phase conjugués se simplifient
 ( $e^{j\theta}e^{-j\theta} = 1$) :
-$E\vec \wedge B\vec^{\ast} = \frac{k^{\prime} + jk^{\prime\prime}}{\omega} E_{0}^{2} e^{-2k^{\prime\prime}x} \vec{u}_{x}.$
+$\vec{E} \wedge \vec{B} = \frac{k^{\prime} + jk^{\prime\prime}}{\omega} E_{0} e \vec{u}_{x}.$
+$\ast 2 -2k^{\prime\prime}x$
 
 Sa partie réelle ne retient que $k^{\prime}$ :
 
 $\prime 2 -2k^{\prime\prime}x$
-$\langle\Pi\vec \rangle = \frac{k E_{0}}{2\mu_{0}\omega} e \vec{u}_{x}.$
+$\langle\vec{\Pi}\rangle = \frac{k E_{0}}{2\mu_{0}\omega} e \vec{u}_{x}.$
 
 L'intensité lumineuse est la norme de ce vecteur, qui est bien de la forme annoncée :
 
-$I = I_{0} exp\Bigl(-\frac{x}{\delta}\Bigr)$ avec $I_{0} = \frac{k E_{0}}{2\mu_{0} \omega}^{\prime 2}$ et $\delta = \frac{1}{2k^{\prime\prime}}$
+$\Bigl( \Bigr) \prime 2$
+$I = I_{0} exp -\frac{x}{\delta}$ avec $I_{0} = \frac{k E_{0}}{2\mu_{0} \omega}$ et $\delta = \frac{1}{2k^{\prime\prime}}$
 
 $\square$
 
 **Comme** $n_{\prime}t_{\prime}$ **aire du correcteur.** Le facteur 2 sur $\delta$ est le point décisif : l'amplitude $d_{\prime\prime}$ u champ
 décroît en $e^{-k} x$, mais l'intensité, quadratique en champ, décroît deux fois plus vite, en $e^{-2k} x$. Écrire
 $\delta = 1/k^{\prime\prime}$ est l'erreur la plus répandue sur ce type de question, et ell $e_{\ast}$ se propage jusqu'à la Q35.
-Deuxième point de vigilance : la formule de l'annexe fait intervenir , le conjugué — utiliser $B\vec$
+Deuxième point de vigilance : la formule de l'annexe fait intervenir , le conjugué — utiliser $\vec{B}$
 $2_{j(\omega t-k^{\prime}x)} \frac{B\vec}{mp}$
 ferait apparaître un terme oscillant en $e$ , dont la moyenne te orelle est nulle, et donnerait
 $I = 0$. Enfin, la partie réelle se prend sur le coefficient complexe $(k^{\prime} + jk^{\prime\prime})/\omega$, dont seule la partie
@@ -898,8 +924,9 @@ réelle $k^{\prime}$ contribue au flux d'énergie moyen.
 **Question 34**
 
 **Rédaction.** La solution occupe $0 \leq x \leq e$; l'intensité en sortie de cuve est donc $I(x = e)$, soit,
-avec $\delta = 1/(\alpha c_{0})$ : $\Bigl( \Bigr)$
-$I_{s} = I_{0} exp -\frac{e}{\delta} = I_{0} e^{-\alpha c0e}$
+avec $\delta = 1/(\alpha c_{0})$ :
+$I_{s} = I_{0} exp -\frac{e}{\delta} = I_{0} e$
+$\Bigl( \Bigr) -_{\alpha c0e}$
 
 $\square$
 
@@ -1020,7 +1047,9 @@ $m_{maille} = \frac{3M(Ni) + M(Cr)}{N_{A}},$
 
 $N_{A}$ étant la constante d'Avogadro. Le volume de la maille cubique est $a^{3}$, d'où
 
-$\mu(NiCr) = m^{m}a_{3}^{aille} = \frac{3M(Ni) + M(Cr)}{N_{A} a^{3}} =\Rightarrow a = \bigl(\frac{3M(Ni) + M(Cr)}{N_{A} \mu(NiCr)}\bigr)^{1/3}$
+$m_{maille} \bigl( \bigr)^{1/3}$
+$\mu(NiCr) = 3 = \frac{3M(Ni) + M(Cr)}{N_{A} a^{3}} =\Rightarrow a = \frac{3M(Ni) + M(Cr)}{N_{A} \mu(NiCr)}$
+$a$
 
 et l'énoncé indique que l'application numérique donne $a = 350$ pm. $\square$
 
@@ -1118,8 +1147,8 @@ au gaz vaut donc
 $P_{cc} = 2\pi aLH (T_{s} - T_{a})$
 $\square$
 
-$T )\vert$ **C**: **o** c **m**'es **m** t **e** a **n** u **t** c **a** a **i** n **re** di **d** d **u** at **c** d **o** e **rr** fi **e** x **c** e **t** r **e** l **u** e **r** s**.** iLgn'éensoenlcoénélceristelnaslodiedle'éNcheawntgoen.aCvoemc umnee v $T$ ale $>$ ur $T$ ab, sloalutieg,e $\vert H$ cè $S$ d $($ e $T$ d$-$ e
-$a s a$
+**Commentaire du correcteur.** L'énoncé écrit la loi de Newton avec une valeur absolue, $\vert HS(T-$
+$T_{a})\vert$ : c'est au candidat de fixer le signe selon le sens de l'échange. Comme $T_{s} > T_{a}$, la tige cède de
 l'énergie et $P_{cc} > 0$ avec la convention choisie. Il faut être cohérent entre Q42, Q43 et Q44 : les deux
 puissances doivent être comptées dans le même sens, sinon le bilan est faux.
 

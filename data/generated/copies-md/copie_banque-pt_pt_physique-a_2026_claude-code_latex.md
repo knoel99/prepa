@@ -20,7 +20,8 @@ juste où il faut », est un Poiseuille cylindrique traité à la main par bilan
 partie III dimensionne le pompage : vitesse débitante, impossibilité physique du montage à pompe
 émergée (limite de Torricelli), puissance de la pompe par bilan énergétique, rendements, puis un
 vase d'expansion où un gaz parfait en évolution isotherme sert de tampon et fixe la durée des cycles
-m $\rightarrow$ ardcihster/ibarurtêito.nL $\rightarrow$ e fisltdoicrkeacgteeu, rcheastqudeonmcaliallocnhaéîtnaenctotmrapiltèéteavmecesuunreo $\rightarrow$ uticlodniffdéitrieonntndemu epnrtog $\rightarrow$ ramacmtioe.nneur
+marche/arrêt. Le fil directeur est donc la chaîne complète mesure $\rightarrow$ conditionnement $\rightarrow$ actionneur
+$\rightarrow$ distribution $\rightarrow$ stockage, chaque maillon étant traité avec un outil différent du programme.
 
 **Carte stratégique.** En l'absence de rapport de jury, l'ordre conseillé se déduit de la structure même
 de l'épreuve :
@@ -52,7 +53,7 @@ mouvement est rectiligne selon $(Oz)$, de vitesse $\vec{v} = v_{z} \vec{e}_{z}$.
 
 $m_{at.} o_{rganique} O$, $z = 0$
 
-$\Pi\vec F\vec = -6\pi\eta r\vec{v}$
+$\vec{\Pi}\vec{F} = -6\pi\eta r\vec{v}$
 eau claire
 
 argiles $\vec{e}^{z} m\vec{g}$
@@ -70,10 +71,10 @@ cours de décantation (à droite). L'axe $(Oz)$ est descendant.
 dans le sujet, donc à traduire vectoriellement) et la force de frottement fluide fournie par l'énoncé.
 Attention à l'orientation descendante de $\vec{e}_{z}$.
 **Rédaction.** Les trois forces s'exerçant sur la particule sont :
-— le poids $P\vec = m\vec{g} = \frac{4}{3}\pi r^{3}\rho_{0} g\vec{e}_{z}$ (dirigé vers le bas, donc selon $+\vec{e}_{z}$);
-— la poussée d'Archimède $\Pi\vec$ , opposée au poids du volume d'eau déplacé, de norme $\rho_{e}\mathcal{V}g$ et dirigée
-vers le haut : $\Pi\vec = -\frac{4}{3}\pi r^{3}\rho_{e} g\vec{e}_{z}$ ;
-— la force de fro $F\vec = -6\pi\eta r\vec{v} = -6\pi\eta r v \vec{e}$ , opposée à la vitesse.
+— le poids $\vec{P} = m\vec{g} = \frac{4}{3}\pi r^{3}\rho_{0} g\vec{e}_{z}$ (dirigé vers le bas, donc selon $+\vec{e}_{z}$);
+— la poussée d'Archimède $\vec{\Pi}$, opposée au poids du volume d'eau déplacé, de norme $\rho_{e}\mathcal{V}g$ et dirigée
+vers le haut : $\vec{\Pi} = -\frac{4}{3}\pi r^{3}\rho_{e} g\vec{e}_{z}$ ;
+— la force de fro $\vec{F} = -6\pi\eta r\vec{v} = -6\pi\eta r v \vec{e}$ , opposée à la vitesse.
 $\frac{ttement fluide z z}{P\vec = \pi r^{3}\rho g\vec e , \Pi\vec = - \pi r^{3}\rho g\vec e , F\vec = -6\pi\eta rv \vec e}$
 
 $\frac{4}{3} 0 z \frac{4}{3} e z z z$
@@ -97,8 +98,9 @@ rentiel du bocal supposé galiléen, la deuxième loi de Newton projetée sur $\
 
 $\frac{4}{3}\pi r^{3}\rho_{0} \frac{dv_{z}}{dt} = \frac{4}{3}\pi r^{3}\rho_{0}g - \frac{4}{3}\pi r^{3}\rho_{e}g - 6\pi\eta r v_{z}.$
 
-En divisant par $\frac{4}{3}\pi r^{3}\rho_{0}$ : $\bigl( \bigr)$
+En divisant par $\frac{4}{3}\pi r^{3}\rho_{0}$ :
 
+$\bigl( \bigr)$
 $\frac{dv_{z}}{dt} + \frac{9\eta}{2\rho_{0}r^{2}} v_{z} = 1 - \frac{\rho_{e}}{\rho_{0}} g$
 
 C'est une équation différentielle linéaire du premier ordre à coefficients constants avec second membre
@@ -129,7 +131,8 @@ $\frac{dv_{z}}{dt} + \frac{v_{z}}{\tau_{c}} = \frac{v_{\ell}}{\tau_{c}}$ avec $\
 On vérifie l'homogénéité : $[\rho_{0}r^{2}/\eta] = (kgm^{-3})(m^{2})/(Pas) = kg m^{-1}/(kg m^{-1}s^{-1}) = s$. On vérifie de
 même que $v_{\ell} = \tau_{c} g (1 - \rho_{e}/\rho_{0})$, ce qui est cohérent.
 La solution générale est $v_{z}(t) = Ae^{-t/\tau c} + v_{\ell}$ ; la condition initiale $v_{z}(0) = 0$ impose $A = -v_{\ell}$,
-d'où $\Bigl( -_{t/\tau c}\Bigr)$
+d'où
+$\Bigl( -_{t/\tau c}\Bigr)$
 $v_{z}(t) = v_{\ell} 1 - e$
 
 $\square$
@@ -148,9 +151,12 @@ que $\tau_{c} \propto r^{2}$ : les sables mettent $10^{7}$ fois plus de temps qu
 
 **Rédaction.** Par définition $v_{z} = dz/dt$, donc
 
-$z(t) = \int_{0}^{t} v_{\ell} \Bigl(1 - e^{-u/\tau c}\Bigr)du = v_{\ell} \Bigl[u + \tau_{c}e^{-u/\tau c}\Bigr]_{0}^{t} = v_{\ell} \Bigl[t + \tau_{c}e^{-t/\tau c} - \tau_{c}\Bigr],$
+$z(t) = \int_{0}^{t} v_{\ell} 1 - e du = v_{\ell} u + \tau_{c}e 0 = v_{\ell} t + \tau_{c}e - \tau_{c} ,$
+$\Bigl( -_{u/\tau c}\Bigr) \Bigl[ -_{u/\tau c}\Bigr]^{t} \Bigl[ -_{t/\tau c} \Bigr]$
 
-soit $z(t) = v_{\ell} \Bigl[t + \tau_{c} \Bigl(e^{-t/\tau c} - 1\Bigr)\Bigr] = v_{\ell} \Bigl[t - \tau_{c} \Bigl(1 - e^{-t/\tau c}\Bigr)\Bigr]$
+soit
+$\Bigl[ \Bigl( -_{t/\tau c} \Bigr)\Bigr] \Bigl[ \Bigl( -_{t/\tau c}\Bigr)\Bigr]$
+$z(t) = v_{\ell} t + \tau_{c} e - 1 = v_{\ell} t - \tau_{c} 1 - e$
 
 On vérifie les deux comportements limites : pour $t \ll \tau_{c}$, un développement à l'ordre 2 donne
 $z \simeq v_{\ell}t^{2}/(2\tau_{c}) = \frac{1}{2}g(1 - \rho_{e}/\rho_{0})t^{2}$, c'est-à-dire la chute « libre » corrigée de la poussée, le frottement
@@ -168,7 +174,8 @@ régimes, et elles préparent directement la question 7.
 **Rédaction.** Par définition, $\tau_{s}$ est la date à laquelle une particule partie de $z = 0$ sans vitesse
 atteint le fond, en $z = p$. En reportant $t = \tau_{s}$ dans le résultat de la question 4 :
 
-$v_{\ell} \Bigl[\tau_{s} + \tau_{c} \Bigl(e^{-\tau s/\tau c} - 1\Bigr)\Bigr] = p$
+$\Bigl[ \Bigl( -_{\tau s/\tau c} \Bigr)\Bigr]$
+$v_{\ell} \tau_{s} + \tau_{c} e - 1 = p$
 
 C'est bien l'équation annoncée. En posant $x = \tau_{s}/\tau_{c}$ et en divisant par $v_{\ell}\tau_{c}$, elle prend la forme
 adimensionnée
@@ -264,7 +271,8 @@ $p/(v_{\ell}\tau_{c})$, puisque pour les limons et les argiles le membre de droi
 $8 \cdot 10^{11}$, tous deux $\gg 1$ : la solution $x$ est donc dans le domaine $x \gg 1$ et l'approximation de la
 question 7 s'applique. Alors
 
-$f\bigl(\frac{\tau_{s}}{\tau_{c}}\bigr) \simeq \frac{\tau_{s}}{\tau_{c}} = \frac{p}{v_{\ell}\tau_{c}} =\Rightarrow \tau_{s} \simeq \frac{p}{v_{\ell}},$
+$\bigl( \bigr)$
+$f \frac{\tau_{s}}{\tau_{c}} \simeq \frac{\tau_{s}}{\tau_{c}} = \frac{p}{v_{\ell}\tau_{c}} =\Rightarrow \tau_{s} \simeq \frac{p}{v_{\ell}},$
 
 résultat physiquement limpide : la particule parcourt toute la profondeur $p$ à sa vitesse limite, la
 phase transitoire étant négligeable. Numériquement :
@@ -347,8 +355,8 @@ deux fois plus fine que le micromètre mettrait déjà quatre fois plus longtemp
 
 $a = 12$ cm (profondeur)
 $Vg = 0 V_{d} = U$
-$E = -\frac{U}{c} \vec{u}_{x}$
-$\vec V (x)$
+$\vec{E} = -\frac{U}{c} \vec{u}_{x}$
+$V (x)$
 
 $U$
 $\vec{u}_{x}$
@@ -376,7 +384,10 @@ $\square$
 **Commentaire du correcteur.** Question de mise en route, mais deux réflexes à montrer :
 préciser que « idéal » signifie que la tension délivrée est indépendante du courant débité (pas de
 résistance interne), et rappeler que la masse est un choix d'origine des potentiels, toujours possible
-qpduuuiisceqhsuatemcsopehupélroeluenrtcthaovauemtcepllaa $E\vec$ fisug $=$ uitr$-$ ee$-g$:4$-r$ l. $a$' $\rightarrow$ a $d$ rm $V$ aatuurne dseendsrpoihtyeseiqstuela. Ppolusesrp $Vo^{d}$ sit $=$ ive $U$, e $>$ lle $0$ pfioxretealuasscihla'rogreien $+$ t $Q$ at,iocne
+$--\rightarrow$
+puisque seul le champ $\vec{E} = -gradV$ a un sens physique. Poser $V_{d} = U > 0$ fixe aussi l'orientation
+du champ pour toute la suite : l'armature de droite est la plus positive, elle porte la charge $+Q$, ce
+qui est cohérent avec la figure 4.
 
 **Question 12**
 
@@ -392,19 +403,20 @@ l'approximation est acceptable (à quelques pour cent près, les effets de bord 
 de largeur $\sim c$ sur le pourtour des armatures).
 
 Invariances. Dans ce modèle, la distribution de charges (deux plans uniformément chargés, perpendiculaires à $\vec{u}_{x}$, infinis selon $y$ et $z$) est invariante par toute translation selon $\vec{u}_{y}$ et selon $\vec{u}_{z}$.
-Toutes les grandeurs physiques, donc $V$ et $E\vec$, ne peuvent dépendre que de $x$ :
+Toutes les grandeurs physiques, donc $V$ et $\vec{E}$, ne peuvent dépendre que de $x$ :
 
 $V (x,y,z) = V (x).$
 
 Symétries. Soit $M$ un point quelconque de l'espace inter-électrodes. Le plan passant par $M$ et
 contenant $\vec{u}_{x}$ et $\vec{u}_{y}$ est un plan de symétrie de la distribution de charges; il en va de même du plan
 passant par $M$ et contenant $\vec{u}_{x}$ et $\vec{u}_{z}$. Le champ électrostatique, vrai vecteur (polaire), appartient
-à tout plan de symétrie de ses sources : $E\vec(M)$ appartient donc à l'intersection de ces deux plans,
+à tout plan de symétrie de ses sources : $\vec{E}(M)$ appartient donc à l'intersection de ces deux plans,
 c'est-à-dire à la droite passant par $M$ et dirigée par $\vec{u}_{x}$. D'où
 
-$E\vec = E(x)\vec{u}_{x}$ et $V (x,y,z) = V (x)$
+$\vec{E} = E(x)\vec{u}_{x}$ et $V (x,y,z) = V (x)$
 
-(On retrouve la cohérence : $E\vec = --g-ra\rightarrow dV = -\frac{dV}{dx}\vec{u}_{x}$ n'a bien qu'une composante, selon $\vec{u}_{x}$.) $\square$
+$--\rightarrow$
+(On retrouve la cohérence : $\vec{E} = -gradV = -\frac{dV}{dx}\vec{u}_{x}$ n'a bien qu'une composante, selon $\vec{u}_{x}$.) $\square$
 
 **Commentaire du correcteur.** C'est une question de méthode : le correcteur attend le couple
 invariances/symétries, dans cet ordre, avec la phrase-clé « le champ électrostatique appartient à
@@ -438,7 +450,7 @@ l'écrire avec le bon signe et le bon $\epsilon_{0}$, l'oubli du signe moins ét
 conceptuel est l'usage de l'hypothèse d'électroneutralité, posée dès le début de l'énoncé et réutilisée
 à la question 20 : sans elle, le potentiel ne serait pas affine. Signalons une subtilité que les meilleures
 copies relèvent : le milieu est ici un **conducteur ohmique** parcouru par un courant, et non le vide;
-c'est le régime stationnaire ( $div\vec j = 0$ avec $\vec j = \gamma E\vec$ et $\gamma$ uniforme, donc $div E\vec = 0$) qui garantit
+c'est le régime stationnaire ( $div\vec{j} = 0$ avec $\vec{j} = \gamma\vec{E}$ et $\gamma$ uniforme, donc $div \vec{E} = 0$) qui garantit
 l'absence de charge en volume, ce qui referme le raisonnement de façon autonome.
 
 **Question 14**
@@ -446,10 +458,11 @@ l'absence de charge en volume, ce qui referme le raisonnement de façon autonome
 **Stratégie.** Dériver le potentiel.
 **Rédaction.** Le champ dérive du potentiel :
 
-$E\vec = --g-ra\rightarrow dV = -\frac{dV}{dx} \vec{u}_{x}.$
+$--\rightarrow$
+$\vec{E} = -gradV = -\frac{dV}{dx} \vec{u}_{x}.$
 
 Avec $V (x) = Ux/c$ :
-$E\vec = -\frac{U}{c} \vec{u}_{x}$
+$\vec{E} = -\frac{U}{c} \vec{u}_{x}$
 
 Le champ est **uniforme** dans tout l'espace inter-électrodes, de norme $E = U/c$, et dirigé selon $-\vec{u}_{x}$
 (pour $U > 0$) : il va bien des potentiels élevés (armature de droite, $V = U$) vers les potentiels faibles
@@ -458,26 +471,27 @@ en V $\cdot m^{-1}$. $\square$
 
 **Commentaire du correcteur.** La question est de pure exécution mais le **commentaire** du
 résultat compte : uniformité (conséquence de l'affinité de $V$ ), norme $U/c$, sens du champ. Erreur
-classique : oublier le signe moins de la relation champ–potentiel et conclure que $E\vec$ pointe vers $+\vec{u}_{x}$,
+classique : oublier le signe moins de la relation champ–potentiel et conclure que $\vec{E}$ pointe vers $+\vec{u}_{x}$,
 ce qui contredirait le fait que le champ « descend » les potentiels. Un schéma avec quelques lignes
 de champ parallèles (cf. figure ci-dessus) vaut une phrase de justification.
 
 **Question 15**
 
-**Stratégie.** Utiliser la loi d'Ohm locale pour obtenir $\vec j$, puis intégrer sur une section droite en
+**Stratégie.** Utiliser la loi d'Ohm locale pour obtenir $\vec{j}$, puis intégrer sur une section droite en
 **annonçant** l'orientation choisie.
 **Rédaction.** Dans le sol, conducteur ohmique de conductivité $\gamma_{sol}$, la loi d'Ohm locale s'écrit
 
-$\vec j = \gamma_{sol} E\vec = -\gamma_{sol}\frac{U}{c} \vec{u}_{x}.$
+$\vec{j} = \gamma_{sol} \vec{E} = -\gamma_{sol}\frac{U}{c} \vec{u}_{x}.$
 
 Le vecteur densité de courant est donc uniforme et dirigé selon $-\vec{u}_{x}$ : le courant circule, dans le
 sol, de l'électrode de droite (potentiel $U$) vers l'électrode de gauche (masse). Choix d'orientation :
 on oriente la surface d'intégration — une section droite $\Sigma$ de l'espace inter-électrodes, d'aire $a \times b$,
 perpendiculaire à $\vec{u}_{x}$ — par la normale $\vec{n} = -\vec{u}_{x}$, de sorte que l'intensité $I$ ainsi comptée soit positive.
-Alors $\bigl( \bigr)$
-$I = \int_{\Sigma}\int \vec j \cdot dS\vec = \int_{\Sigma}\int -\gamma_{sol}\frac{U}{c}\vec{u}_{x} \cdot (-\vec{u}_{x})dS = \gamma_{sol}\frac{U}{c} \int_{\Sigma}\int dS,$
+Alors
+$\bigl( \bigr)$
+$I = \int_{\Sigma}\int \vec{j} \cdot d\vec{S} = \int_{\Sigma}\int -\gamma_{sol}\frac{U}{c}\vec{u}_{x} \cdot (-\vec{u}_{x})dS = \gamma_{sol}\frac{U}{c} \int_{\Sigma}\int dS,$
 
-et comme $\vec j$ est uniforme sur la section d'aire $ab$ :
+et comme $\vec{j}$ est uniforme sur la section d'aire $ab$ :
 
 $I = \frac{\gamma_{sol} abU}{c} > 0$
 
@@ -487,7 +501,7 @@ compté positivement dans le sens $-\vec{u}_{x}$, c'est-à-dire de l'électrode 
 **Commentaire du correcteur.** L'énoncé insiste (« en précisant soigneusement votre choix
 d'orientation ») : un résultat sans convention explicite est ambigu au signe près, et le signe d'une
 intensité n'a de sens que relativement à une orientation. Deuxième point : la section utile est bien
-$a \times b$, la surface d'une électrode — pas $a \times c$ ni $b \times c$. Enfin, la loi d'Ohm locale ( $\vec j = \gamma E\vec$) doit être
+$a \times b$, la surface d'une électrode — pas $a \times c$ ni $b \times c$. Enfin, la loi d'Ohm locale $\vec{(j} = \gamma\vec{E}$) doit être
 citée nommément; c'est elle qui traduit la conduction dans le milieu, la loi d'Ohm intégrale $U = RI$
 n'étant que sa conséquence, obtenue à la question suivante.
 
@@ -536,7 +550,8 @@ cette question, qui vaut peu, en conditionne d'autres.
 proposé : si les points s'alignent, le modèle est validé, et la pente et l'ordonnée à l'origine donnent
 $\alpha$ et $\beta$.
 **Rédaction.** Le modèle proposé s'écrit, en passant au logarithme :
-$\rho_{sol} = \rho_{0} exp\Bigl(\frac{\alpha}{Hr} + \beta\Bigr) \Leftarrow\Rightarrow ln\bigl(\frac{\rho_{sol}}{\rho_{0}}\bigr) = \alpha \cdot \frac{1}{Hr} + \beta.$
+$\Bigl( \Bigr) \bigl( \bigr)$
+$\rho_{sol} = \rho_{0} exp \frac{\alpha}{Hr} + \beta \Leftarrow\Rightarrow ln \frac{\rho_{sol}}{\rho_{0}} = \alpha \cdot \frac{1}{Hr} + \beta.$
 
 Le modèle prédit donc une dépendance affine de $ln(\rho_{sol}/\rho_{0})$ en la variable $1/Hr$, de pente $\alpha$ et
 d'ordonnée à l'origine $\beta$. C'est exactement ce que montre le graphe de droite de la figure 5 : les
@@ -581,7 +596,8 @@ que l'argument d'une exponentielle l'est nécessairement : le préciser est atte
 monotonie.
 **Rédaction.** En combinant les questions 16 et 18 :
 
-$R(Hr) = \frac{c}{ab} \rho_{sol}(Hr) = \frac{c\rho_{0}}{ab} exp\Bigl(\frac{\alpha}{Hr} + \beta\Bigr).$
+$R(Hr) = \frac{c}{ab} \rho_{sol}(Hr) = \frac{c\rho_{0}}{ab} exp \frac{\alpha}{Hr} + \beta .$
+$\Bigl( \Bigr)$
 
 Comme $\alpha > 0$, la fonction $Hr \mapsto \alpha/Hr$ est strictement décroissante sur $\mathbb{R}_{+}^{\ast}$, l'exponentielle est
 croissante, donc $R$ est strictement décroissante avec $Hr$ : plus le sol est humide, plus il est conducteur,
@@ -589,11 +605,13 @@ donc moins il est résistant. C'est physiquement attendu (l'eau, chargée d'ions
 Par décroissance, le minimum de $R$ sur l'intervalle $[Hr_{min},Hr_{max}]$ est atteint en $Hr_{max}$ et le
 maximum en $Hr_{min}$ :
 
-$R_{min} = R(Hr_{max}) = \frac{c\rho_{0}}{ab} exp\bigl(\frac{\alpha}{Hr_{max}} + \beta\bigr), R_{max} = R(Hr_{min}) = \frac{c\rho_{0}}{ab} exp\bigl(\frac{\alpha}{Hr_{min}} + \beta\bigr)$
+$\bigl( \bigr) \bigl( \bigr)$
+$R_{min} = R(Hr_{max}) = \frac{c\rho_{0}}{ab} exp \frac{\alpha}{Hr_{max}} + \beta , R_{max} = R(Hr_{min}) = \frac{c\rho_{0}}{ab} exp \frac{\alpha}{Hr_{min}} + \beta$
 
 Le rapport de ces deux bornes ne dépend que de $\alpha$ :
 
-$\frac{R_{max}}{R_{min}} = exp\bigl[\alpha\bigl(\frac{1}{Hr_{min}} - \frac{1}{Hr_{max}}\bigr)\bigr] = exp[0,22 \times (10 - 5)] = e^{1,1} \approx 3,0.$
+$\bigl[ \bigl( \bigr)\bigr] 1_{,1}$
+$\frac{R_{max}}{R_{min}} = exp \alpha \frac{1}{Hr_{min}} - \frac{1}{Hr_{max}} = exp[0,22 \times (10 - 5)] = e \approx 3,0.$
 
 $\square$
 
@@ -765,7 +783,8 @@ $V_{E} = +V_{0}$ ou $V_{E} = -V_{0}.$
 Expression de $V_{D}$. Le nœud $D$ est relié à $B$ par $R_{1}$, à $E$ par $R_{2}$, et à l'entrée $+$ de l'ALI qui
 n'absorbe aucun courant. La loi des nœuds en $D$ s'écrit donc
 
-$\frac{V_{B} - V_{D}}{R_{1}} + \frac{V_{E} - V_{D}}{R_{2}} = 0 =\Rightarrow V_{D} \bigl(\frac{1}{R_{1}} + \frac{1}{R_{2}}\bigr) = \frac{V_{B}}{R_{1}} + \frac{V_{E}}{R_{2}},$
+$\bigl( \bigr)$
+$\frac{V_{B} - V_{D}}{R_{1}} + \frac{V_{E} - V_{D}}{R_{2}} = 0 =\Rightarrow V_{D} \frac{1}{R_{1}} + \frac{1}{R_{2}} = \frac{V_{B}}{R_{1}} + \frac{V_{E}}{R_{2}},$
 
 soit, en multipliant par $R_{1}R_{2}/(R_{1}+R_{2})$ puis en divisant haut et bas par $R_{2}$ et en posant $\alpha = R_{1}/R_{2}$ :
 
@@ -987,8 +1006,9 @@ $\frac{F c}{V_{E} = +12 V \Rightarrow V_{F} = +12 V (diode passante); V_{E} = -1
 La diode réalise donc un redressement : elle transforme le signal bipolaire $\pm12$ V en un signal $0$ ou
 $+12$ V, exactement les deux niveaux qu'accepte l'électrovanne. $\square$
 
-**Commentaire du correcteur.** L'énoncé exige « en justifiant rigoureusement votre raisonnemltaenecnsaitoran»cst:éplroaissitmtiiqévutehes,o»dpesoaucnrasnclhoenapciqruounteodceeosstledhdeyeupxvoétéhrtièafistcesa.t $\rightarrow$ Uionnceonnreéspvéqaouuntesneqcuqe'uu $\rightarrow$ inaeffivférrarmicfitecioa«ntilodanedsdipoedolieantlacsi.oshDséeerupenxacsdseeértaavlieelcss
-
+**Commentaire du correcteur.** L'énoncé exige « en justifiant rigoureusement votre raisonnement » : la méthode canonique est hypothèse $\rightarrow$ conséquence $\rightarrow$ vérification de la cohérence avec
+la caractéristique, pour chacun des deux états. Une réponse qui affirme « la diode laisse passer les
+tensions positives » sans le protocole de vérification ne vaut qu'une fraction des points. Deux détails
 comptent : préciser le sens passant à partir du symbole de la figure 6 (l'anode est du côté $E$), et
 remarquer que $V_{F} = 0$ dans l'état bloqué parce que $R_{c}$ ramène $F$ à la masse en l'absence de courant
 — sans $R_{c}$, le potentiel $V_{F}$ serait indéterminé.
@@ -1111,19 +1131,22 @@ III (question 45) : la même eau, le même fluide, mais une géométrie mille fo
 champ eulérien donné.
 **Rédaction.** L'accélération d'une particule de fluide s'obtient par la dérivée particulaire du champ
 des vitesses :
-$\vec{a} = \frac{D\vec v}{Dt} = \frac{\partial\vec v}{\partial t} +(\vec{v} \cdot -g-ra\rightarrow d)\vec{v}.$
+$--\rightarrow$
+$\vec{a} = \frac{D\vec v}{Dt} = \frac{\partial\vec v}{\partial t} +(\vec{v} \cdot grad)\vec{v}.$
 
 $=_{\vec{0}} (_{st}\{_{a}\}_{t}\{_{io}\}_{nnaire)}$
 
-Le champ étant $\vec{v} = v(r)\vec{u}_{z}$, on a $(\vec{v} \cdot -g-ra\rightarrow d) = v(r)\frac{\partial}{\partial z}$, et comme $v$ ne dépend pas de $z$ :
+$--\rightarrow$
+Le champ étant $\vec{v} = v(r)\vec{u}_{z}$, on a $(\vec{v} \cdot grad) = v(r)\frac{\partial}{\partial z}$, et comme $v$ ne dépend pas de $z$ :
 
-$(\vec{v} \cdot -g-ra\rightarrow d)\vec{v} = v(r)\frac{\partial}{\partial z} [v(r)\vec{u}_{z}] = \vec0.$
+$--\rightarrow$
+$(\vec{v} \cdot grad)\vec{v} = v(r)\frac{\partial}{\partial z} [v(r)\vec{u}_{z}] = \vec{0}.$
 
-Donc $\vec{a} = \vec0$. Qualitativement : une particule de fluide se déplace selon $\vec{u}_{z}$ uniquement, donc son
+Donc $\vec{a} = \vec{0}$. Qualitativement : une particule de fluide se déplace selon $\vec{u}_{z}$ uniquement, donc son
 rayon $r$ reste constant au cours du mouvement; or sa vitesse ne dépend que de $r$ : cette vitesse est
 donc constante en norme et en direction.
 
-$\vec{a} = \vec0 :$ mouvement rectiligne uniforme de chaque particule de fluide
+$\vec{a} = \vec{0} :$ mouvement rectiligne uniforme de chaque particule de fluide
 
 $\square$
 
@@ -1145,7 +1168,7 @@ du temps. Or, d'après la question 34, chacune de ces particules a une accélér
 quantité de mouvement individuelle constante. Par sommation, la quantité de mouvement totale
 $\vec{p}_{K} = \int\int_{(K)}\int \rho\vec{v} d\tau$ est constante :
 
-$\frac{dp\vec_{K}}{dt} = \vec0$
+$\frac{dp\vec_{K}}{dt} = \vec{0}$
 
 On peut le voir autrement, ce qui est plus robuste : l'écoulement est stationnaire et incompressible,
 donc le volume de contrôle cylindrique fixe (de rayon $r$, de longueur $e$) contient à chaque instant la
@@ -1167,7 +1190,7 @@ les actions extérieures sur $(K)$.
 **Rédaction.** Le théorème de la résultante cinétique appliqué au système fermé $(K)$ dans le
 référentiel du laboratoire (galiléen) s'écrit
 
-$\frac{dp\vec_{K}}{dt} = \sum F\vec_{ext}.$
+$\frac{dp\vec_{K}}{dt} = \sum\vec{F}_{ext}.$
 
 Compte tenu de la question 35, le membre de gauche est nul. Les actions extérieures sur $(K)$ sont :
 — les forces de pression exercées par le fluide amont sur la section d'entrée ( $z = 0$, pression $P_{int}$,
@@ -1178,7 +1201,7 @@ orientée selon $-\vec{u}_{z}$);
 — la force de viscosité exercée par le fluide extérieur ( $r^{\prime} > r$) sur la surface latérale de $(K)$, tangentielle, dirigée selon $\vec{u}_{z}$ ;
 — le poids du fluide contenu dans $(K)$ (négligé par la suite selon l'énoncé).
 
-$\vec0 = F\vec_{pression, entrée} + F\vec_{pression, sortie} + F\vec_{pression, latérale} + F\vec_{visc} + P\vec$
+$\vec{0} = \vec{F}_{pression, entrée} + \vec{F}_{pression, sortie} + \vec{F}_{pression, latérale} + \vec{F}_{visc} + \vec{P}$
 
 $\square$
 
@@ -1207,7 +1230,7 @@ $\frac{dv}{dr} < 0$. Physiquement, le fluide situé en $r^{\prime} > r$ est plus
 
 de viscosité est donc dirigée selon $-\vec{u}_{z}$. Il faut donc choisir le signe $+$ :
 
-$F\vec_{visc} = +\eta \frac{dv}{dr} S \vec{u}_{z}$ avec $S = 2\pi re, \frac{dv}{dr} < 0 \Rightarrow F\vec_{visc}$ selon $- \vec{u}_{z}$
+$\vec{F}_{visc} = +\eta \frac{dv}{dr} S \vec{u}_{z}$ avec $S = 2\pi re, \frac{dv}{dr} < 0 \Rightarrow \vec{F}_{visc}$ selon $- \vec{u}_{z}$
 
 Vérification. En reportant dans le bilan de la question 36 (poids négligé, pressions latérales radiales),
 la projection sur $\vec{u}_{z}$ donne
@@ -1257,7 +1280,7 @@ il faut commenter la forme du profil (parabolique, dit « de Poiseuille ») : c'
 **Stratégie.** Intégrer le champ de vitesse sur la section du pore en découpant en couronnes élémentaires $dS = 2\pi r dr$.
 **Rédaction.** Le débit volumique à travers une section droite du pore vaut
 
-$D_{1} = \int_{section}\int \vec{v} \cdot dS\vec = \int_{0}^{R} v(r)2\pi r dr = \frac{2\pi(P_{int} - P_{0})}{4\eta e} \int_{0}^{R}(R^{2} - r^{2})r dr.$
+$D_{1} = \int_{section}\int \vec{v} \cdot d\vec{S} = \int_{0}^{R} v(r)2\pi r dr = \frac{2\pi(P_{int} - P_{0})}{4\eta e} \int_{0}^{R}(R^{2} - r^{2})r dr.$
 
 Or $\int_{0}^{R}(R^{2}r - r^{3})dr = \frac{R^{4}}{2} - \frac{R^{4}}{4} = \frac{R^{4}}{4}$, d'où
 
@@ -1326,7 +1349,7 @@ débit à travers la section, puis appliquer.
 **Rédaction.** Définition. La vitesse débitante $v$ à travers une section droite $\Sigma$ d'aire $\Sigma$ est la
 vitesse uniforme qui transporterait le même débit volumique :
 
-$D_{p} = \int_{\Sigma}\int \vec{v} \cdot dS\vec \equiv v \Sigma =\Rightarrow v = \frac{D_{p}}{\Sigma}.$
+$D_{p} = \int_{\Sigma}\int \vec{v} \cdot d\vec{S} \equiv v \Sigma =\Rightarrow v = \frac{D_{p}}{\Sigma}.$
 
 C'est donc la moyenne spatiale de la composante normale de la vitesse sur la section.
 Application. La conduite est cylindrique de diamètre intérieur $\delta$, donc $\Sigma = \pi\delta^{2}/4$ et
@@ -1515,7 +1538,9 @@ les pertes de charge » n'est pas anodin mais reste acceptable au stade du dimen
 
 **Stratégie.** Les deux rendements sont en cascade : la puissance électrique absorbée est la puissance utile divisée par le produit des rendements.
 $\eta_{élec}$
-de r **R** ot **é** a **d** ti **a** o **c** n **ti**$-$ **o**$-_{\eta}n_{m}-._{é}-_{c}L_{a}\rightarrow$ a cphuaisînsaendcee choyndvrearusliioqnuees $\mathcal{P}$ t :uptuiliessaauncfleuéidleec.tDriqounec $\mathcal{P}_{élec} ----\rightarrow$ puissance mécanique
+**Rédacti** $o_{\eta}$ **n.** La chaîne de conversion est : puissance électrique $\mathcal{P}_{élec} ----\rightarrow$ puissance mécanique
+**méca**
+de rotation $----\rightarrow$ puissance hydraulique $\mathcal{P}$ utile au fluide. Donc
 
 $\mathcal{P}$
 $\mathcal{P} = \eta_{méca} \eta_{élec} \mathcal{P}_{élec} =\Rightarrow \mathcal{P}_{élec} =$
@@ -1622,7 +1647,8 @@ et cela indique déjà comment maximiser $\Delta V$ à la question suivante.
 strictement décroissante de $V_{min}$ : $\Delta V$ est donc maximal pour $V_{min} = 0$, c'est-à-dire lorsque le vase
 est entièrement rempli de gaz à la pression $P_{min}$. Alors
 
-$\Delta V_{max} = (1 - \alpha)V_{tot} = \bigl(1 - \frac{1,5}{6}\bigr) \times 2000 L = 0,75 \times 2000 = 1,5 \cdot 10^{3} L = 1,5 m^{3}.$
+$\bigl( \bigr) 3 3$
+$\Delta V_{max} = (1 - \alpha)V_{tot} = 1 - \frac{1,5}{6} \times 2000 L = 0,75 \times 2000 = 1,5 \cdot 10 L = 1,5 m .$
 
 Quantité de matière. Dans ces conditions, le gaz occupe tout le volume $V_{tot}$ à la pression $P_{min}$
 et à la température $T_{0}$ ; l'équation d'état des gaz parfaits donne

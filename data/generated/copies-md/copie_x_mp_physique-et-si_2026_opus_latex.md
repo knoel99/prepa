@@ -50,8 +50,9 @@ du champ de l'onde.
 **Rédaction.** Une particule de charge $q$ et de masse $m$ est soumise à la force de Lorentz. Le plasma
 étant peu dense, on néglige les chocs entre particules ; la gravité est négligeable devant les forces
 électromagnétiques. Le principe fondamental de la dynamique dans le référentiel (galiléen) lié à la
-Terre donne $\Bigl(\vec \vec \Bigr)$
-$m \frac{d\vec v}{dt} = q E(\vec{r},t) + \vec{v} \wedge B(\vec{r},t) .$
+Terre donne
+$m \frac{d\vec v}{dt} = q \vec{E}(\vec{r},t) + \vec{v} \wedge \vec{B}(\vec{r},t) .$
+$\Bigl( \Bigr)$
 
 $\square$
 
@@ -64,14 +65,14 @@ discuté en 1.b.
 **Stratégie.** On compare les ordres de grandeur des forces électrique et magnétique pour une onde
 électromagnétique en régime non relativiste.
 
-**Rédaction.** Pour une onde électromagnétique dans le vide (ou un plasma peu dense), $\Vert B\vec\Vert \simeq$
-$\Vert E\vec\Vert/c$. Le rapport des normes des forces magnétique et électrique vaut donc
+**Rédaction.** Pour une onde électromagnétique dans le vide (ou un plasma peu dense), $\Vert\vec{B}\Vert \simeq$
+$\Vert\vec{E}\Vert/c$. Le rapport des normes des forces magnétique et électrique vaut donc
 
 $\frac{\Vert q\vec v \wedge B\vec\Vert}{\Vert q E\vec\Vert} \sim \frac{v B}{E} \sim \frac{v}{c} \ll 1$
 
 car $v \ll c$. La force magnétique est négligeable devant la force électrique. L'équation du mouvement
 se simplifie en
-$m \frac{d\vec v}{dt} = q E\vec(\vec{r},t) .$
+$m \frac{d\vec v}{dt} = q \vec{E}(\vec{r},t) .$
 
 $\square$
 
@@ -83,10 +84,10 @@ et non affirmer sans justification que « le champ magnétique est faible ».
 **Stratégie.** On compare les vitesses acquises par électrons et ions sous la même force électrique,
 en régime harmonique.
 
-**Rédaction.** Sous $E\vec$, une particule acquiert une vitesse d'amplitude $\propto q/m$ (d'après 1.b, $\vec\dot{v} = \frac{q}{m}E\vec$).
+**Rédaction.** Sous $\vec{E}$, une particule acquiert une vitesse d'amplitude $\propto q/m$ (d'après 1.b, $\vec{\dot{v}} = \frac{q}{m}\vec{E}$).
 Ions et électrons portant des charges de même valeur absolue $e$, le rapport des vitesses est $v_{i}/v_{e} \sim$
 $m_{e}/m_{i}$. Or $m_{i} \gtrsim m_{p} = 1,6 \times 10^{-27}$ kg, soit $m_{e}/m_{p} \approx 5,7 \times 10^{-4} \ll 1$. Comme $n_{i} = n_{e}$, la densité
-de courant ionique $\vec j_{i} = n_{i}q_{i}\vec{v}_{i}$ est négligeable devant $\vec j_{e}$. Seuls les électrons contribuent au courant.
+de courant ionique $\vec{j}_{i} = n_{i}q_{i}\vec{v}_{i}$ est négligeable devant $\vec{j}_{e}$. Seuls les électrons contribuent au courant.
 $\square$
 
 **Commentaire du correcteur.** Piège : l'argument porte sur la masse (inertie), pas sur la charge,
@@ -95,16 +96,16 @@ identique en valeur absolue.
 **Question 2.b**
 
 **Stratégie.** On résout l'équation de 1.b en notation complexe pour l'électron ( $q = -e$, $m = m_{e}$),
-puis on forme $\vec j = n_{e}q\vec{v}$.
+puis on forme $\vec{j} = n_{e}q\vec{v}$.
 
-**Rédaction.** Avec la convention $E\vec = E\vec_{0} e^{i(\vec k\vec{\cdot r}-\omega t)}$, on a $\frac{d}{dt} \rightarrow -i\omega$. L'équation $m_{e}\vec\dot{v} = -eE\vec$ donne
+**Rédaction.** Avec la convention $\vec{E} = \vec{E}_{0} e^{i(\vec{k}\vec{\cdot r}-\omega t)}$, on a $\frac{d}{dt} \rightarrow -i\omega$. L'équation $m_{e}\vec{\dot{v}} = -e\vec{E}$ donne
 
-$-i\omega m_{e}\vec{v} = -eE\vec =\Rightarrow \vec{v} = \frac{e}{i\omega m_{e}} E\vec.$
+$-i\omega m_{e}\vec{v} = -e\vec{E} =\Rightarrow \vec{v} = \frac{e}{i\omega m_{e}} \vec{E}.$
 
 $2 2$
-La densité de courant (électrons seuls, d'après 2.a) est $\vec j = n_{e}(-e)\vec{v} = -\frac{n_{e}e}{i\omega m_{e}}E\vec = i \frac{n_{e}e}{\omega m_{e}}E\vec$. On
+La densité de courant (électrons seuls, d'après 2.a) est $\vec{j} = n_{e}(-e)\vec{v} = -\frac{n_{e}e}{i\omega m_{e}}\vec{E} = i \frac{n_{e}e}{\omega m_{e}}\vec{E}$. On
 
-identifie $\vec j = \sigma E\vec$ avec
+identifie $\vec{j} = \sigma \vec{E}$ avec
 
 $2 2 2$
 $\sigma = i \frac{n_{e}e}{m_{e} \omega} = i \frac{\epsilon_{0} \omega_{p}}{\omega} , \omega_{p}^{2} = \frac{n_{e}e}{\epsilon_{0}m_{e}}.$
@@ -112,24 +113,25 @@ $\sigma = i \frac{n_{e}e}{m_{e} \omega} = i \frac{\epsilon_{0} \omega_{p}}{\omeg
 $\square$
 
 **Commentaire du correcteur.** Piège : soigner le signe de $1/i = -i$ ; $\sigma$ est imaginaire pur, signe
-d'un milieu non dissipatif (courant en quadrature avec $E\vec$).
+d'un milieu non dissipatif (courant en quadrature avec $\vec{E}$).
 
 **Question 3.a**
 
 **Stratégie.** On injecte l'onde plane dans les équations de Maxwell (Faraday et Ampère–Maxwell)
-en notation complexe, avec $=_{\frac{\sigma}{or}\frac{E\vec}{m}}$ ; l'onde transverse ( $\vec k \cdot E\vec = 0$) fournit la relation entre $k$ et $\omega$.
+en notation complexe, avec $=_{\frac{\sigma}{or}\frac{E\vec}{m}}$ ; l'onde transverse ( $\vec{k} \cdot \vec{E} = 0$) fournit la relation entre $k$ et $\omega$.
 $\frac{\vec j}{d}$
 Le double produit vectoriel u f ulaire est utilisé.
 
-**Réda** $\vec$ **ction.** En notation complexe, $\nabla \rightarrow i\vec k$, $\partial_{t} \rightarrow -i\omega$. Maxwell–Faraday : $i\vec k \wedge E\vec = i\omega B\vec$, d'où
-$B\vec = \frac{k \wedge E\vec}{\omega}$. Maxwell–Ampère : $i\vec k \wedge B\vec = \mu_{0}\vec j + \mu_{0}\epsilon_{0}(-i\omega)E\vec$. En substituant $B\vec$ :
+**Rédaction.** En notation complexe, $\nabla \rightarrow \vec{ik}$, $\partial_{t} \rightarrow -i\omega$. Maxwell–Faraday : $\vec{ik} \wedge \vec{E} = i\omega \vec{B}$, d'où
+$\vec$
+$\vec{B} = \frac{k \wedge E\vec}{\omega}$. Maxwell–Ampère : $\vec{ik} \wedge \vec{B} = \mu_{0}\vec{j} + \mu_{0}\epsilon_{0}(-i\omega)\vec{E}$. En substituant $\vec{B}$ :
 
-$\frac{i}{\omega} \vec k \wedge (\vec k \wedge E\vec) = \mu_{0}\bigl(\sigma - i\epsilon_{0}\omega\bigr)E\vec.$
+$\frac{i}{\omega} \vec{k} \wedge (\vec{k} \wedge \vec{E}) = \mu_{0}\bigl(\sigma - i\epsilon_{0}\omega\bigr)\vec{E}.$
 
-Avec la formule du double produit vectoriel $\vec k\wedge(\vec k\wedge E\vec) = (\vec k\cdot E\vec)\vec k-k^{2}E\vec$ et la transversalité $\vec k\cdot E\vec = 0$
+Avec la formule du double produit vectoriel $\vec{k}\wedge(\vec{k}\wedge\vec{E}) = (\vec{k}\cdot\vec{E})\vec{k}-k^{2}\vec{E}$ et la transversalité $\vec{k}\cdot\vec{E} = 0$
 (structure d'onde plane dans un milieu isotrope) :
 
-$-\frac{ik^{2}}{\omega}E\vec = \mu_{0}(\sigma - i\epsilon_{0}\omega)E\vec.$
+$-\frac{ik^{2}}{\omega}\vec{E} = \mu_{0}(\sigma - i\epsilon_{0}\omega)\vec{E}.$
 
 En reportant $\sigma = i\epsilon_{0}\omega_{p}^{2}/\omega$, il vient $-ik^{2} = i\mu_{0}\epsilon_{0}\omega_{p}^{2} - i\mu_{0}\epsilon_{0}\omega^{2}$, soit, avec $\mu_{0}\epsilon_{0} = 1/c^{2}$,
 
@@ -143,7 +145,7 @@ $\omega_{p} = \frac{n_{e}e}{\epsilon_{0}m_{e}} .$
 $\square$
 
 **Commentaire du correcteur.** Pièges : citer explicitement le double produit vectoriel du
-formulaire et justifier $\vec k \cdot E\vec = 0$ ; ne pas confondre $\omega_{p}$ (propriété du milieu) avec $\omega$ (de l'onde).
+formulaire et justifier $\vec{k} \cdot \vec{E} = 0$ ; ne pas confondre $\omega_{p}$ (propriété du milieu) avec $\omega$ (de l'onde).
 
 **Question 3.b**
 
@@ -302,20 +304,21 @@ de reconnaître l'année.
 d'inertie d'entraînement (centrifuge) et de Coriolis, puis on identifie les seconds membres à des
 dérivées partielles d'une fonction $U$.
 
-**Rédaction.** Dans $\mathcal{R}_{\Omega}$ (non galiléen, $\Omega\vec = \Omega\vec{e}_{z}$ constant), pour $\vec{r} = x\vec{e}_{x} + y\vec{e}_{y}$ :
+**Rédaction.** Dans $\mathcal{R}_{\Omega}$ (non galiléen, $\vec{\Omega} = \Omega\vec{e}_{z}$ constant), pour $\vec{r} = x\vec{e}_{x} + y\vec{e}_{y}$ :
 
-$m\vec{a}_{rel} = F\vec_{grav} - m\Omega\vec \wedge (\Omega\vec \wedge \vec{r}) - 2m\Omega\vec \wedge \vec{v}_{rel}.$
+$m\vec{a}_{rel} = \vec{F}_{grav} - m\vec{\Omega} \wedge (\vec{\Omega} \wedge \vec{r}) - 2m\vec{\Omega} \wedge \vec{v}_{rel}.$
 
-Avec $-\Omega\vec \wedge (\Omega\vec \wedge \vec{r}) = \Omega^{2}\vec{r}$ et $-2\Omega\vec \wedge \vec{v} = 2\Omega y\dot \vec{e}_{x} - 2\Omega x\dot \vec{e}_{y}$, la projection donne
+Avec $-\vec{\Omega} \wedge (\vec{\Omega} \wedge \vec{r}) = \Omega^{2}\vec{r}$ et $-2\vec{\Omega} \wedge \vec{v} = 2\Omega\dot{y}\vec{e}_{x} - 2\Omega\dot{x}\vec{e}_{y}$, la projection donne
 
-$x\ddot - 2\Omega y\dot = \frac{(F_{grav})_{x}}{m} + \Omega^{2}x, y\ddot+ 2\Omega x\dot = \frac{(F_{grav})_{y}}{m} + \Omega^{2}y.$
+$\ddot{x} - 2\Omega\dot{y} = \frac{(F_{grav})_{x}}{m} + \Omega^{2}x, \ddot{y}+ 2\Omega\dot{x} = \frac{(F_{grav})_{y}}{m} + \Omega^{2}y.$
 
-Or $\frac{F\vec_{grav}}{m} = -\nabla\vec \bigl(-\frac{GM_{S}}{r_{S}} - \frac{GM_{T}}{r_{T}}\bigr)$ et $\Omega^{2}x = \frac{\partial}{\partial x}\bigl(\frac{1}{2}\Omega^{2}r^{2}\bigr)$. En posant
+Or $\frac{F\vec_{grav}}{m} = -\vec{\nabla} -\frac{GM_{S}}{r_{S}} - \frac{GM_{T}}{r_{T}}$ et $\Omega^{2}x = \frac{\partial}{\partial x}\bigl(\frac{1}{2}\Omega^{2}r^{2}\bigr)$. En posant
+$\bigl( \bigr)$
 
 $U(P) = \frac{GM_{S}}{r_{S}} + \frac{GM_{T}}{r_{T}} + \frac{1}{2}\Omega^{2}r^{2},$
 
 on obtient exactement
-$x\ddot - 2\Omega y\dot = \frac{\partial U}{\partial x}, y\ddot+ 2\Omega x\dot = \frac{\partial U}{\partial y} .$
+$\ddot{x} - 2\Omega\dot{y} = \frac{\partial U}{\partial x}, \ddot{y}+ 2\Omega\dot{x} = \frac{\partial U}{\partial y} .$
 
 $\square$
 
@@ -336,13 +339,13 @@ d'énergie potentielle effective dans $\mathcal{R}_{\Omega}$. $\square$
 
 **Question 8.a**
 
-**Stratégie.** On multiplie la première équation par $x\dot$, la seconde par $y\dot$, on somme : les termes de
+**Stratégie.** On multiplie la première équation par $\dot{x}$, la seconde par $\dot{y}$, on somme : les termes de
 Coriolis se compensent et on reconnaît une dérivée totale.
 
 **Rédaction.**
-$x\dot x\ddot + y\dot y\ddot-2\Omega x\dot y\dot + 2\Omega x\dot y\dot = x\dot \frac{\partial U}{\partial x} + y\dot\frac{\partial U}{\partial y} = \frac{dU}{dt}.$
+$\dot{x}\ddot{x} + \dot{y}\ddot{y}-\{ 2\Omega\dot{x}\dot{y}\}+\{ 2\Omega\dot{x}\dot{y}\} = \dot{x}\frac{\partial U}{\partial x} + \dot{y}\frac{\partial U}{\partial y} = \frac{dU}{dt}.$
 
-$\{ =\}\{_{0} \}$
+$=0$
 Le premier membre vaut $\frac{d}{dt}\bigl(\frac{1}{2}v^{2}\bigr)$, donc $\frac{d}{dt}\bigl(\frac{1}{2}v^{2} - U\bigr) = 0$ : la quantité $2U - v^{2}$ est conservée :
 
 $C_{J} = 2U - v^{2} =$ cste $.$
@@ -398,10 +401,12 @@ numériquement avec l'angle balayé (car $\omega = 1$).
 **Stratégie.** On cherche les extrema de $\tilde{U}(x\tilde,y\tilde)$ hors de l'axe $Ox$, en tenant compte de la dépendance
 de $\rho_{S},\rho_{T}$ en $(x\tilde,y\tilde)$. On place $S$ en $x\tilde = -\mu_{T}$ et $T$ en $x\tilde = \mu_{S}$ (barycentre à l'origine).
 
-**Rédaction.** On a $\rho_{S}^{2} = (x\tilde+\mu_{T})^{2}+y\tilde^{2}$, $\rho_{T}^{2} = (x\tilde-\mu_{S})^{2}+y\tilde^{2}$. De $\tilde{U} = \mu_{S}\Bigl(\frac{1}{\rho_{S}} + \frac{\rho_{S}}{2}^{2}\Bigr)+\mu_{T}\Bigl(\frac{1}{\rho_{T}} + \frac{\rho_{T}}{2}^{2}\Bigr)-$
+$2 2 2 2 2 2 \Bigl( 2 \Bigr) \Bigl( 2 \Bigr)$
+**Rédaction.** On a $\rho_{S} = (x\tilde+\mu_{T}) +y\tilde$ , $\rho_{T} = (x\tilde-\mu_{S}) +y\tilde$ . De $\tilde{U} = \mu_{S} \frac{1}{\rho_{S}} + \frac{\rho_{S}}{2} +\mu_{T} \frac{1}{\rho_{T}} + \frac{\rho_{T}}{2} -$
 
 $\frac{1}{2}\mu_{S}\mu_{T}$,
-$\frac{\partial U\tilde}{\partial y\tilde} = \mu_{S}\Bigl(\rho_{S} - \frac{1}{\rho^{2}}_{S}\Bigr)\frac{y\tilde}{\rho_{S}} + \mu_{T}\Bigl(\rho_{T} - \frac{1}{\rho^{2}}_{T}\Bigr)\frac{y\tilde}{\rho_{T}}.$
+$\frac{\partial U\tilde}{\partial y\tilde} = \mu_{S} \rho_{S} - \frac{1}{\rho^{2}}_{S} \frac{y\tilde}{\rho_{S}} + \mu_{T} \rho_{T} - \frac{1}{\rho^{2}}_{T} \frac{y\tilde}{\rho_{T}}.$
+$\Bigl( \Bigr) \Bigl( \Bigr)$
 
 Pour $y\tilde /= 0$, l'annulation simultanée de $\partial_{x\tilde}\tilde{U}$ et $\partial_{y\tilde}\tilde{U}$ est assurée si $\rho_{S} -\rho_{S}^{-2} = 0$ et $\rho_{T} -\rho_{T}^{-2} = 0$, soit
 
@@ -410,7 +415,8 @@ $\rho_{S} = \rho_{T} = 1 .$
 Les deux points sont donc à distance $R$ de chaque astre (triangles équilatéraux). En résolvant
 $(x\tilde + \mu_{T})^{2} + y\tilde^{2} = 1 = (x\tilde - \mu_{S})^{2} + y\tilde^{2}$ : $x\tilde = \frac{1}{2} - \mu_{T}$ et $y\tilde^{2} = \frac{3}{4}$. Ainsi
 
-$L_{4},L_{5} : (\rho_{S},\rho_{T}) = (1,1), (x\tilde,y\tilde) = \Bigl(\frac{1}{2} - \mu_{T}, \pm_{2}^{\sqrt{3}}\Bigr) .$
+$\Bigl( \sqrt{3}\Bigr)$
+$L_{4},L_{5} : (\rho_{S},\rho_{T}) = (1,1), (x\tilde,y\tilde) = \frac{1}{2} - \mu_{T}, \pm 2 .$
 
 $\square$
 
@@ -436,7 +442,8 @@ $\rho_{S} = x\tilde_{1} + \mu_{T}, \rho_{T} = \mu_{S} - x\tilde_{1},$ d'où $\rh
 
 Sur l'axe, $\partial_{x\tilde}\rho_{S} = +1$, $\partial_{x\tilde}\rho_{T} = -1$, donc l'équilibre $\partial_{x\tilde}\tilde{U} = 0$ donne
 
-$\mu_{S}\Bigl(\rho_{S} - \frac{1}{\rho^{2}}_{S}\Bigr) - \mu_{T}\Bigl(\rho_{T} - \frac{1}{\rho^{2}}_{T}\Bigr) = 0.$
+$\Bigl( \Bigr) \Bigl( \Bigr)$
+$\mu_{S} \rho_{S} - \frac{1}{\rho^{2}}_{S} - \mu_{T} \rho_{T} - \frac{1}{\rho^{2}}_{T} = 0.$
 
 $-2 3 2 -2 3$
 Avec $\rho_{S} = 1 - \rho_{T}$ : $\rho_{S} - \rho_{S} = \frac{(1 - \rho_{T}) - 1}{(1 - \rho_{T})^{2}} = \frac{-\rho_{T}(3 - 3\rho_{T} + \rho_{T})}{(1 - \rho_{T})^{2}}$ et $\rho_{T} - \rho_{T} = \frac{\rho_{T} - 1}{\rho^{2}} =$
@@ -499,7 +506,7 @@ du croisement des lignes de niveau.
 **Question 14**
 
 **Rédaction.** En $L_{4}$, $E_{p}$ est maximale : sans Coriolis, une particule écartée « glisserait » le long
-de $E_{p}$ et s'échapperait. Mais dès qu'elle acquiert une vitesse $\vec{v}$, la force de Coriolis $-2m\Omega\vec \wedge \vec{v}$,
+de $E_{p}$ et s'échapperait. Mais dès qu'elle acquiert une vitesse $\vec{v}$, la force de Coriolis $-2m\vec{\Omega} \wedge \vec{v}$,
 perpendiculaire à $\vec{v}$, incurve la trajectoire. Elle transforme la fuite en une giration autour de $L_{4}$ :
 la particule reste piégée dans une orbite bornée (épicycloïdale). C'est cette déviation systématique
 qui assure la stabilité dynamique de $L_{4}$ et $L_{5}$. $\square$
@@ -519,12 +526,12 @@ $X^{\prime\prime} = U_{xx}X + U_{xy}Y + 2Y^{\prime}, Y^{\prime\prime} = U_{xy}X 
 
 Avec le vecteur d'état $(X,Y,X^{\prime},Y^{\prime})^{T}$ :
 
-$\left(XY_{\prime}^{\prime}\right) \left( 00 00 10 01\right)\left(XY \right)$
-
+$\left(X^{\prime}\right) \left( 0 0 1 0\right)\left(X \right)$
+$Y^{\prime} 0 0 0 1 Y$
 $\left(X\prime\prime\right) = \left(U_{xx} U_{xy} 0 2\right)\left(X\prime\right).$
 
-$Y^{\prime\prime} U_{xy} U_{yy} -2 0 Y^{\prime}$
-$\{ \}\{ \}$
+$Y^{\prime\prime} \{ U_{xy} U_{y}\}_{y}\{ -2 0 \} Y^{\prime}$
+
 $\mathbf{A}$
 
 $\square$
@@ -565,8 +572,8 @@ terrestres en $L_{4}/L_{5}$, évoquée par l'énoncé.
 
 **Question 17**
 
-a **S** d **t** i **r** m **at** e **é** n **g** si **i** o **e** n**.** néOesnencaplcéuriloedleessrédeelulexs v $\Lambda$ ia( $T$ donc $=\vert\lambda T\vert$) $/$ p $\omega$ our $\mu(_{T}$ ca $\ll$ r $\tau 1=$, $\Omega$ p $t$ u)i.s on convertit les pulsations
-**réel an adim**
+**Stratégie.** On calcule les deux $\Lambda$ (donc $\vert\lambda\vert$) pour $\mu_{T} \ll 1$, puis on convertit les pulsations
+adimensionnées en périodes réelles via $T_{réel} = T_{an}/\omega_{adim}$ (car $\tau = \Omega t$).
 
 $-_{6} -_{5} \sqrt{1 - 8,1 \times 10^{-5}} -_{5}$
 **Rédaction.** Avec $27\mu_{T}(1-\mu_{T}) \approx 27\times3,0\times10 = 8,1\times10$ et $\approx 1-4,1\times10$
@@ -583,7 +590,8 @@ $T_{1} = \frac{1 an}{1} \approx 1$ an $, T_{2} = \frac{1 an}{4,5 \times 10^{-3}}
 Le mouvement combine une libration rapide de période $\approx 1$ an et une dérive lente de période
 $\approx 220$ ans ( $T_{2} > T_{1}$). $\square$
 
-**C** $1/$ **o** $\Omega$ **m**) **m** est **en** l' **t** é **a** ta **ir** p **e** e **d** d **u** éci **c** s **o** iv **r** e **re**; **c** o **t** u **e** b **u** li **r** e**.** r lePfiaègcteeu: rla $\Omega$ cofanivteprseirodnretelemspesnasdpihmyesniqsuioen.né $\rightarrow$ temps réel ( $\times u_{t} =$
+**Commentaire du correcteur.** Piège : la conversion temps adimensionné $\rightarrow$ temps réel ( $\times u_{t} =$
+$1/\Omega$) est l'étape décisive ; oublier le facteur $\Omega$ fait perdre le sens physique.
 
 ## Partie Sciences de l'Ingénieur — 2. Déploiement des panneaux
 ## solaires
@@ -664,16 +672,20 @@ dimensions perpendiculaires à l'axe considéré.
 **Stratégie.** Liaisons pivot parfaites d'axe $\vec{z}_{0}$ : le moment axial transmissible est nul, seul le ressort
 fournit un couple selon $\vec{z}_{0}$. On écrit les torseurs au point de la liaison.
 
-e **R** t **é** u **d** n **ac** m **t** o **io** m **n** e**.** nt Dsaannsscloempproobsalènmteeapxliaanle, $\vec{z};_{0}$ se $=$ ul $\vec{z}l_{2}$ e $=$ res $\vec{z}s_{3}$ o.rtLaajpouivtoet$-$ en $KO\alpha_{2} \vec{z}$ tra.nAsmu eptouinnte $O$ rés:ultante $R\vec_{0\rightarrow2}$
+**Rédaction.** Dans le problème plan, $\vec{z}_{0} = \vec{z}_{2} = \vec{z}_{3}$. La pivot en $O_{2}$ transmet une résultante $\vec{R}_{0\rightarrow2}$
+et un moment sans composante axiale ; seul le ressort ajoute $-K_{2}\alpha_{2}\vec{z}_{0}$. Au point $O_{2}$ :
 
-$2 2 0 2$
-$\{\mathcal{T}_{0\rightarrow2}\} = \Bigl\{ -KR\vec_{2}^{0\rightarrow}\alpha_{2}^{2}\vec{z}_{2} \Bigr\} .$
+$\Bigl\{ \Bigr\}$
+$\vec{R}_{0\rightarrow2}$
+$\{\mathcal{T}_{0\rightarrow2}\} = .$
+$-K_{2} \alpha_{2} \vec{z}_{2} O_{2}$
 
-$O2$
-De même, au point $O_{3}$ : $\Bigl\{ \vec \Bigr\}$
-$\{\mathcal{T}_{2\rightarrow3}\} = -KR_{3}^{2\rightarrow}\alpha_{3}^{3}\vec{z}_{2} .$
+De même, au point $O_{3}$ :
+$\Bigl\{ \Bigr\}$
+$\vec{R}_{2\rightarrow3}$
+$\{\mathcal{T}_{2\rightarrow3}\} = .$
+$-K_{3} \alpha_{3} \vec{z}_{2} O_{3}$
 
-$O3$
 (La résultante de pivot reste inconnue ; elle sera éliminée par un choix judicieux de point/système
 au théorème du moment dynamique.) $\square$
 
@@ -682,14 +694,16 @@ $-K\alpha\vec{z}_{0}$ selon l'axe.
 
 **Question 23**
 
-**Stratégie.** $O_{2}$ fixe dans $\mathcal{R}_{0}$. On compose les rotations : $\Omega\vec_{2/0} = \alpha\dot_{2}\vec{z}_{0}$, $\Omega\vec_{3/0} = (\alpha\dot_{2} + \alpha\dot_{3})\vec{z}_{0}$.
+**Stratégie.** $O_{2}$ fixe dans $\mathcal{R}_{0}$. On compose les rotations : $\vec{\Omega}_{2/0} = \dot{\alpha}_{2}\vec{z}_{0}$, $\vec{\Omega}_{3/0} = (\dot{\alpha}_{2} + \dot{\alpha}_{3})\vec{z}_{0}$.
 
 **Rédaction.**
-$V\vec_{2,0}(G_{2}) = \Omega\vec_{2/0} \wedge -O-_{2}-G\rightarrow_{2} = \alpha\dot_{2}\vec{z}_{0} \wedge \frac{L}{4}\vec{x}_{2} = \frac{L}{4}\alpha\dot_{2} \vec{y}_{2} .$
+$---\rightarrow$
+$\vec{V}_{2,0}(G_{2}) = \vec{\Omega}_{2/0} \wedge O_{2}G_{2} = \dot{\alpha}_{2}\vec{z}_{0} \wedge \frac{L}{4}\vec{x}_{2} = \frac{L}{4}\dot{\alpha}_{2} \vec{y}_{2} .$
 
-Pour $G_{3}$, $V\vec_{3,0}(O_{3} \in 2) = \alpha\dot_{2}\vec{z}_{0} \wedge \frac{L}{2}\vec{x}_{2} = \frac{L}{2}\alpha\dot_{2}\vec{y}_{2}$, puis
+Pour $G_{3}$, $\vec{V}_{3,0}(O_{3} \in 2) = \dot{\alpha}_{2}\vec{z}_{0} \wedge \frac{L}{2}\vec{x}_{2} = \frac{L}{2}\dot{\alpha}_{2}\vec{y}_{2}$, puis
 
-$V\vec_{3,0}(G_{3}) = V\vec_{3,0}(O_{3}) + \Omega\vec_{3/0} \wedge -O-_{3}-G\rightarrow_{3} = \frac{L}{2}\alpha\dot_{2} \vec{y}_{2} + \frac{L}{2}(\alpha\dot_{2} + \alpha\dot_{3})\vec{y}_{3} .$
+$---\rightarrow$
+$\vec{V}_{3,0}(G_{3}) = \vec{V}_{3,0}(O_{3}) + \vec{\Omega}_{3/0} \wedge O_{3}G_{3} = \frac{L}{2}\dot{\alpha}_{2} \vec{y}_{2} + \frac{L}{2}(\dot{\alpha}_{2} + \dot{\alpha}_{3})\vec{y}_{3} .$
 
 $\square$
 
@@ -698,17 +712,17 @@ $\square$
 
 **Question 24**
 
-**Stratégie.** On dérive dans $\mathcal{R}_{0}$ en tenant compte de $\frac{d\vec y_{2}}{dt} = -\alpha\dot_{2}\vec{x}_{2}$ et $\frac{d\vec y_{3}}{dt} = -(\alpha\dot_{2} + \alpha\dot_{3})\vec{x}_{3}$.
+**Stratégie.** On dérive dans $\mathcal{R}_{0}$ en tenant compte de $\frac{d\vec y_{2}}{dt} = -\dot{\alpha}_{2}\vec{x}_{2}$ et $\frac{d\vec y_{3}}{dt} = -(\dot{\alpha}_{2} + \dot{\alpha}_{3})\vec{x}_{3}$.
 
 **Rédaction.**
-$\vec{a}_{2,0}(G_{2}) = -\frac{L}{4}\alpha\dot_{2}^{2} \vec{x}_{2} + \frac{L}{4}\alpha\ddot_{2} \vec{y}_{2} .$
+$\vec{a}_{2,0}(G_{2}) = -\frac{L}{4}\dot{\alpha}_{2}^{2} \vec{x}_{2} + \frac{L}{4}\ddot{\alpha}_{2} \vec{y}_{2} .$
 
-$\vec{a} (G ) = -\frac{L}{2}\alpha\dot 2 \vec{x} + \frac{L}{2}\alpha\ddot \vec{y} - \frac{L}{2}(\alpha\dot + \alpha\dot )^{2} \vec{x} + \frac{L}{2}(\alpha\ddot + \alpha\ddot )\vec{y} .$
+$\vec{a} (G ) = -\frac{L}{2}\dot{\alpha}^{2} \vec{x} + \frac{L}{2}\ddot{\alpha} \vec{y} - \frac{L}{2}(\dot{\alpha} + \dot{\alpha} )^{2} \vec{x} + \frac{L}{2}(\ddot{\alpha} + \ddot{\alpha} )\vec{y} .$
 $\frac{3,0 3 2 2 2 2 2 3 3 2 3 3}{via \vec x = cos\alpha \vec x + sin\alpha \vec y , \vec y = -sin\alpha \vec x + cos\alpha \vec y .}$
 
 Projeté dans $\mathcal{R}_{2} 3 3 2 3 2 3 3 2 3 2 \square$
 
-**Commentaire du correcteur.** Piège : les termes centripètes ($-\alpha\dot^{2}$) sur $\vec{x}$ et tangentiels ( $\alpha\ddot$) sur
+**Commentaire du correcteur.** Piège : les termes centripètes ($-\dot{\alpha}^{2}$) sur $\vec{x}$ et tangentiels ( $\ddot{\alpha}$) sur
 $\vec{y}$ ; ne pas oublier la contribution de $O_{3}$ dans $\vec{a}(G_{3})$.
 
 **Question 25**
@@ -718,19 +732,23 @@ moment d'inertie et le transport.
 
 **Rédaction. Bras 2**, torseur dynamique en $O_{2}$ ( $O_{2}$ fixe) :
 
-$\{\mathcal{D}_{2/0}\}_{O2} = \Bigl\{ m_{2}\Bigl( - \frac{L}{4}\alpha\dot_{2}^{2}\vec{x}_{2} + \frac{L}{4}\alpha\ddot_{2}\vec{y}_{2}\Bigr) \Bigr\}.$
-
-$\bigl(C_{2} + m_{2}\frac{L^{2}}{16}\bigr)\alpha\ddot_{2} \vec{z}_{0}$
+$\Bigl\{ \Bigl( 2 \Bigr) \Bigr\}$
+$m_{2} - \frac{L}{4}\dot{\alpha}_{2}\vec{x}_{2} + \frac{L}{4}\ddot{\alpha}_{2}\vec{y}_{2}$
+$\{\mathcal{D}_{2/0}\}_{O2} = .$
+$\bigl(C_{2} + m_{2}\frac{L^{2}}{16}\bigr)\ddot{\alpha}_{2} \vec{z}_{0}$
 
 **Panneau 3**, torseur dynamique en $O_{3}$ : la résultante est $m_{3}\vec{a}_{3,0}(G_{3})$ et le moment dynamique axial,
-obtenu par $\vec\delta_{O3} = \vec\delta_{G3} + -O-_{3}-G\rightarrow_{3} \wedge m_{3}\vec{a}(G_{3})$, vaut
+$---\rightarrow$
+obtenu par $\vec{\delta}_{O3} = \vec{\delta}_{G3} + O_{3}G_{3} \wedge m_{3}\vec{a}(G_{3})$, vaut
 
-$\vec\delta_{O3,3/0} \cdot \vec{z}_{0} = C_{3}(\alpha\ddot_{2} + \alpha\ddot_{3}) + \frac{m_{3}L}{4}^{2}\Bigl[(\alpha\ddot_{2} + \alpha\ddot_{3}) + \alpha\ddot_{2} cos\alpha_{3} + \alpha\dot_{2}^{2} sin\alpha_{3}\Bigr].$
+$2\Bigl[ 2 \Bigr]$
+$\vec{\delta}_{O3,3/0} \cdot \vec{z}_{0} = C_{3}(\ddot{\alpha}_{2} + \ddot{\alpha}_{3}) + \frac{m_{3}L}{4} (\ddot{\alpha}_{2} + \ddot{\alpha}_{3}) + \ddot{\alpha}_{2} cos\alpha_{3} + \dot{\alpha}_{2} sin\alpha_{3} .$
 
 $\square$
 
 **Commentaire du correcteur.** Piège : $O_{3}$ n'étant ni fixe ni centre de masse, appliquer la formule
-de transport du moment dynamique $\vec\delta_{A} = \vec\delta_{G} + -A\rightarrow G \wedge m\vec{a}_{G}$.
+$-\rightarrow$
+de transport du moment dynamique $\vec{\delta}_{A} = \vec{\delta}_{G} + AG \wedge m\vec{a}_{G}$.
 
 **Question 26**
 
@@ -742,29 +760,35 @@ intérieur, alors que la forme (54) demandée contient précisément un terme $-
 son moment.
 
 **Rédaction.** Notons $\theta_{2} = \alpha_{2}$ et $\theta_{3} = \alpha_{2} + \alpha_{3}$ les angles absolus du bras $2$ et du panneau $3$,
-$\vec{u}(\theta) = cos\theta \vec{x}_{0} + sin\theta \vec{y}_{0}$ et $\vec{v}(\theta) = d\vec{u}/d\theta$. On a $-O-_{2}-O\rightarrow_{3} = \frac{L}{2}\vec{u}(\theta_{2})$ et $-O-_{3}-G\rightarrow_{3} = \frac{L}{2}\vec{u}(\theta_{3})$, d'où
+$---\rightarrow ---\rightarrow$
+$\vec{u}(\theta) = cos\theta \vec{x}_{0} + sin\theta \vec{y}_{0}$ et $\vec{v}(\theta) = d\vec{u}/d\theta$. On a $O_{2}O_{3} = \frac{L}{2}\vec{u}(\theta_{2})$ et $O_{3}G_{3} = \frac{L}{2}\vec{u}(\theta_{3})$, d'où
 
-$\vec{a}(G_{3}) = \frac{L}{2}\Bigl[\ddot{\theta_{2}}\vec{v}(\theta_{2}) - \dot{\theta}_{2}^{2}\vec{u}(\theta_{2})\Bigr] + \frac{L}{2}\Bigl[\ddot{\theta_{3}}\vec{v}(\theta_{3}) - \dot{\theta}_{3}^{2}\vec{u}(\theta_{3})\Bigr].$
+$\vec{a}(G_{3}) = \frac{L}{2} \ddot{\theta_{2}}\vec{v}(\theta_{2}) - \dot{\theta}_{2} \vec{u}(\theta_{2}) + \frac{L}{2} \ddot{\theta_{3}}\vec{v}(\theta_{3}) - \dot{\theta}_{3} \vec{u}(\theta_{3}) .$
+$\Bigl[ 2 \Bigr] \Bigl[ 2 \Bigr]$
 
 Les deux seuls produits mixtes utiles sont
 
 $\bigl(\vec{u}(\theta) \wedge \vec{v}(\varphi)\bigr)\cdot\vec{z}_{0} = cos(\varphi - \theta), \bigl(\vec{u}(\theta) \wedge \vec{u}(\varphi)\bigr)\cdot\vec{z}_{0} = sin(\varphi - \theta).$
 
-Système $\{3\}$, moment en $O_{3}$. Avec $\vec\delta_{O3,3/0}\cdot\vec{z}_{0} = C_{3}\ddot{\theta_{3}} + \bigl(-O-_{3}-G\rightarrow_{3} \wedge m_{3}\vec{a}(G_{3})\bigr)\cdot\vec{z}_{0}$ et $\theta_{3} - \theta_{2} = \alpha_{3}$ :
+$\bigl(---\rightarrow \bigr)$
+Système $\{3\}$, moment en $O_{3}$. Avec $\vec{\delta}_{O3,3/0}\cdot\vec{z}_{0} = C_{3}\ddot{\theta_{3}} + O_{3}G_{3} \wedge m_{3}\vec{a}(G_{3}) \cdot\vec{z}_{0}$ et $\theta_{3} - \theta_{2} = \alpha_{3}$ :
 
-$\bigl(-O-_{3}-G\rightarrow_{3} \wedge m_{3}\vec{a}(G_{3})\bigr)\cdot\vec{z}_{0} = \frac{m_{3}L}{4}^{2}\Bigl[\ddot{\theta_{2}} cos\alpha_{3} + \dot{\theta}_{2}^{2} sin\alpha_{3} + \ddot{\theta_{3}}\Bigr].$
+$\bigl(---\rightarrow \bigr) 2\Bigl[ 2 \Bigr]$
+$O_{3}G_{3} \wedge m_{3}\vec{a}(G_{3}) \cdot\vec{z}_{0} = \frac{m_{3}L}{4} \ddot{\theta_{2}} cos\alpha_{3} + \dot{\theta}_{2} sin\alpha_{3} + \ddot{\theta_{3}} .$
 
 Le seul moment axial extérieur étant celui du ressort, $-K_{3}\alpha_{3}$, il vient
 
-$\Bigl(C_{3} + \frac{m3L^{2}}{4}\Bigr)(\alpha\ddot_{2} + \alpha\ddot_{3}) + \frac{m_{3}L}{4}^{2}\bigl(\alpha\ddot_{2} cos\alpha_{3} + \alpha\dot_{2}^{2} sin\alpha_{3}\bigr) + K_{3}\alpha_{3} = 0.$ ( $E_{2}$)
+$\Bigl(C_{3} + \frac{m3L^{2}}{4}\Bigr)(\ddot{\alpha}_{2} + \ddot{\alpha}_{3}) + \frac{m_{3}L}{4}^{2}\bigl(\ddot{\alpha}_{2} cos\alpha_{3} + \dot{\alpha}_{2}^{2} sin\alpha_{3}\bigr) + K_{3}\alpha_{3} = 0.$ ( $E_{2}$)
 
 Système $\{2\}$ seul, moment en $O_{2}$. Le solide $3$ n'étant soumis qu'à l'action de $2$, le principe
-fmonomdaemntesntaaxliaaupxplieqxutééràieu $3$ rdsosnunre $2R\vec s^{2}o^{\rightarrow}n^{3}$ t $=$ alo $m$ r $s^{3}\vec{a}$: $(G-^{3}K),_{2}\alpha$ d $o_{2}$ n(cre $R\vec$ s $s^{3}o^{\rightarrow}r^{2}$ t $=$ de$-$ la $mc^{3}$ h $\vec{a}$ a $(\bigl(G$ r$-n^{3}-$ i$)$ è$-$,r $\rightarrow$ eappprliinqcuipéealeen), $O+^{3}K$. $\bigr)_{3}$ L $\alpha e_{3}$ s
+fondamental appliqué à $3$ donne $\vec{R}_{2\rightarrow3} = m_{3}\vec{a}(G_{3})$, donc $\vec{R}_{3\rightarrow2} = -m_{3}\vec{a}(G_{3})$, appliquée en $O_{3}$. Les
+moments axiaux extérieurs sur $2$ sont alors : $-K_{2}\alpha_{2}$ (ressort de la charnière principale), $+K_{3}\alpha_{3}$
+$\bigl(---\rightarrow \bigr)$
+(réaction du ressort de la charnière active, qui exerce $-K_{3}\alpha_{3}$ sur $3$), et $O_{2}O_{3} \wedge (-m_{3}\vec{a}(G_{3})) \cdot\vec{z}_{0}$.
+Avec $\vec{\delta}_{O2,2/0}\cdot\vec{z}_{0} = \bigl(C_{2} + \frac{m2L^{2}}{16}\bigr)\ddot{\alpha}_{2}$ :
 
-(réact $\vec$ ion du ressor $\bigl($ t de la cha $\bigr)$ rnière active, qui exerce $-K_{3}\alpha_{3}$ sur $3$), et $O_{2}O_{3} \wedge (-m_{3}\vec{a}(G_{3})) \cdot\vec{z}_{0}$.
-Avec $\delta_{O2,2/0}\cdot\vec{z}_{0} = C_{2} + \frac{m2L^{2}}{16} \alpha\ddot_{2}$ :
-
-$\Bigl(C_{2} + \frac{m_{2}L}{16}^{2}\Bigr)\alpha\ddot_{2} + \bigl(-O-_{2}-O\rightarrow_{3} \wedge m_{3}\vec{a}(G_{3})\bigr)\cdot\vec{z}_{0} + K_{2}\alpha_{2} - K_{3}\alpha_{3} = 0.$ ( $E_{1}$)
+$\Bigl( 2\Bigr) \bigl(---\rightarrow \bigr)$
+$C_{2} + \frac{m_{2}L}{16} \ddot{\alpha}_{2} + O_{2}O_{3} \wedge m_{3}\vec{a}(G_{3}) \cdot\vec{z}_{0} + K_{2}\alpha_{2} - K_{3}\alpha_{3} = 0.$ ( $E_{1}$)
 
 $\square$
 
@@ -781,30 +805,35 @@ $-m_{3}\vec{a}(G_{3})$ — que le rapport 2025 demande justement d'écrire en to
 
 **Rédaction.** L'équation ( $E_{2}$) est déjà de la forme voulue :
 
-$F \alpha\ddot_{3} + G(\alpha_{3})\alpha\ddot_{2} + H(\alpha_{3})\alpha\dot_{2}^{2} + K_{3}\alpha_{3} = 0$
+$F \ddot{\alpha}_{3} + G(\alpha_{3})\ddot{\alpha}_{2} + H(\alpha_{3})\dot{\alpha}_{2}^{2} + K_{3}\alpha_{3} = 0$
 
 avec
 
-$F = C_{3} + \frac{m_{3}L}{4}^{2}, G(\alpha_{3}) = C_{3} + \frac{m_{3}L}{4}^{2}\bigl(1 + cos\alpha_{3}\bigr), H(\alpha_{3}) = \frac{m_{3}L}{4}^{2} sin\alpha_{3}.$
+$2 2 2$
+$F = C_{3} + \frac{m_{3}L}{4}, G(\alpha_{3}) = C_{3} + \frac{m_{3}L}{4}\bigl(1 + cos\alpha_{3}\bigr), H(\alpha_{3}) = \frac{m_{3}L}{4} sin\alpha_{3}.$
 
-Pour ( $E_{1}$), on développe le produit vectoriel avec $-O-_{2}-O\rightarrow_{3} = \frac{L}{2}\vec{u}(\theta_{2})$ :
+$---\rightarrow$
+Pour ( $E_{1}$), on développe le produit vectoriel avec $O_{2}O_{3} = \frac{L}{2}\vec{u}(\theta_{2})$ :
 
-$\bigl(-O-_{2}-O\rightarrow_{3} \wedge m_{3}\vec{a}(G_{3})\bigr)\cdot\vec{z}_{0} = \frac{m_{3}L}{4}^{2}\Bigl[\ddot{\theta_{2}}\{ cos0 \}-\{\dot{\theta}_{2}^{2} sin0\}+\ddot{\theta_{3}}\{ cos\alpha_{3} \}-\{\dot{\theta}_{3}^{2} sin\alpha\}_{3}\Bigr],$
+$\bigl(---\rightarrow \bigr) 2\Bigl[ 2 2 \Bigr]$
+$O_{2}O_{3} \wedge m_{3}\vec{a}(G_{3}) \cdot\vec{z}_{0} = \frac{m_{3}L}{4} \ddot{\theta_{2}}\{ cos0 \}-\{\dot{\theta}_{2} sin0\}+\ddot{\theta_{3}}\{ cos\alpha_{3} \}-\{\dot{\theta}_{3} sin\alpha\}_{3} ,$
 
 terme $\theta2$ terme $\theta3$
 
 c'est-à-dire, en revenant aux angles relatifs ( $\theta_{2} = \alpha_{2}$, $\theta_{3} = \alpha_{2} + \alpha_{3}$),
 
-$\bigl(-O-_{2}-O\rightarrow_{3} \wedge m_{3}\vec{a}(G_{3})\bigr)\cdot\vec{z}_{0} = \frac{m_{3}L}{4}^{2}\Bigl[\alpha\ddot_{2} + (\alpha\ddot_{2} + \alpha\ddot_{3})cos\alpha_{3} - (\alpha\dot_{2} + \alpha\dot_{3})^{2} sin\alpha_{3}\Bigr].$
+$\bigl(---\rightarrow \bigr) 2\Bigl[ 2 \Bigr]$
+$O_{2}O_{3} \wedge m_{3}\vec{a}(G_{3}) \cdot\vec{z}_{0} = \frac{m_{3}L}{4} \ddot{\alpha}_{2} + (\ddot{\alpha}_{2} + \ddot{\alpha}_{3})cos\alpha_{3} - (\dot{\alpha}_{2} + \dot{\alpha}_{3}) sin\alpha_{3} .$
 
-Le terme quadratique est donc unique et porte bien la combinaison $(\alpha\dot_{2} + \alpha\dot_{3})^{2}$ du gabarit — il n'y
+Le terme quadratique est donc unique et porte bien la combinaison $(\dot{\alpha}_{2} + \dot{\alpha}_{3})^{2}$ du gabarit — il n'y
 a rien à « regrouper ». En reportant dans ( $E_{1}$) :
 
-$A(\alpha_{3})\alpha\ddot_{2} + B(\alpha_{3})\alpha\ddot_{3} - C(\alpha_{3})(\alpha\dot_{2} + \alpha\dot_{3})^{2} + K_{2}\alpha_{2} - E \alpha_{3} = 0$
+$A(\alpha_{3})\ddot{\alpha}_{2} + B(\alpha_{3})\ddot{\alpha}_{3} - C(\alpha_{3})(\dot{\alpha}_{2} + \dot{\alpha}_{3})^{2} + K_{2}\alpha_{2} - E \alpha_{3} = 0$
 
 avec, par identification,
 
-$A(\alpha_{3}) = C_{2} + \frac{m_{2}L}{16}^{2} + \frac{m_{3}L}{4}^{2}\bigl(1 + cos\alpha_{3}\bigr), B(\alpha_{3}) = \frac{m_{3}L}{4}^{2} cos\alpha_{3},$
+$2 2 2$
+$A(\alpha_{3}) = C_{2} + \frac{m_{2}L}{16} + \frac{m_{3}L}{4}\bigl(1 + cos\alpha_{3}\bigr), B(\alpha_{3}) = \frac{m_{3}L}{4} cos\alpha_{3},$
 
 $2$
 $C(\alpha_{3}) = \frac{m_{3}L}{4} sin\alpha_{3}, E = K_{3} .$
@@ -824,18 +853,19 @@ lui demande — et ne peut identifier $E$.
 mécanisme bloque chaque pivot dès que l'angle atteint $0$. Sur la figure 6, $\alpha_{2}$ atteint $0$ vers $t \approx 6,75$ s
 puis reste nul (bras verrouillé) ; $\alpha_{3}$ continue seul jusqu'à $\approx 8$ s. Il a donc fallu résoudre le modèle par
 morceaux : tant qu'aucune butée n'est atteinte, système complet ; après verrouillage de la charnière
-principale, on impose $\alpha_{2} = \alpha\dot_{2} = \alpha\ddot_{2} = 0$ et on n'intègre plus que l'équation en $\alpha_{3}$. $\square$
+principale, on impose $\alpha_{2} = \dot{\alpha}_{2} = \ddot{\alpha}_{2} = 0$ et on n'intègre plus que l'équation en $\alpha_{3}$. $\square$
 
 **Commentaire du correcteur.** Piège : identifier le changement de modèle au verrouillage
 (contrainte cinématique nouvelle).
 
 **Question 29**
 
-**R** A $t$ t $\approx$ **é** t **d** e $6$ n **a**$,$ t **c** $7$ i **t** o **i** sn **o** ( **n** àl**.** elsa $6$ Cle$,$ r $7$ ci $5$ ttuèsrreec:idteéce'edssutpraél'eraxl:'eénldeoendlcéaépfileogniuerQme3e60n)tq,u(pdiuesir'sanri $\alpha$ reêrteasenàugll $8$ etse $\alpha$,r $m^{3}$ pai $\rightarrow$ nsel.a $0$)cLoesu'arccbrhietèè—vree $\alpha$ v $\leq e_{2}$ r $8$ ss'as $t$ ne $\approx$ nsutl $7$ ed$,7$ odnèscs.
-
-$3$
+**Rédaction.** Critère de durée : le déploiement (dernier angle $\alpha_{3} \rightarrow 0$) s'achève vers $t \approx 7,7$ s.
+Attention à la lecture : c'est l'axe de la figure 6 qui s'arrête à $8$ s, pas la courbe — $\alpha_{2}$ s'annule dès
+$t \approx 6,7$ s (les $6,75$ s citées par l'énoncé en Q30), puis $\alpha_{3}$ seul termine. Le critère $\leq 8$ s est donc
 respecté avec une marge d'environ $4\%$, et non « à la limite ». Critère d'encombrement : sur la figure
-r7e,slp'oecrdtéo.nLnéees dexeutrxémexailgeendcees $Md_{3}$ uactatheiinert deensvicrhoanrg$-$ es $0,$ s $9$ o $3$ ntmd,odnocnscat $\vert y$ is $\vert f_{m}a_{a}$ i $t_{x}$ es $\approx$. $0,93$ m $< 1,0$ m : critèr $\square$ e
+7, l'ordonnée extrémale de $M_{3}$ atteint environ $-0,93$ m, donc $\vert y\vert_{max} \approx 0,93$ m $< 1,0$ m : critère
+respecté. Les deux exigences du cahier des charges sont donc satisfaites. $\square$
 
 **Commentaire du correcteur.** Piège : lire l'encombrement sur $M_{3}$ (point le plus éloigné) et non
 $O_{3}$.

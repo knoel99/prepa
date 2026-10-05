@@ -30,8 +30,8 @@ identifiées avant de rédiger :
 — questions 5 et 17 : l'argument « couple moyen nul en alimentation continue » est strictement le
 même dans les deux moteurs — il repose sur la périodicité de $C$ (resp. $L$), donc sur $\oint dC = 0$;
 — questions 8, 20 et 29 : les trois questions terminales de chaque bloc demandent d'aboutir à une
-e $f$ x;pression fournie. Ce sont des « montrer que » : il faut la chaîne complète $\langle\Gamma\rangle \rightarrow \langle P\rangle = \langle\Gamma\rangle\Omega \rightarrow$
-
+expression fournie. Ce sont des « montrer que » : il faut la chaîne complète $\langle\Gamma\rangle \rightarrow \langle P\rangle = \langle\Gamma\rangle\Omega \rightarrow$
+$f$ ;
 — questions 34 et 38 : l'énoncé impose la méthode (théorème de l'énergie cinétique) et la question 38
 renvoie explicitement à la question 34. La seule différence entre les deux est la loi d'échelle du
 courant, établie en 37.
@@ -47,23 +47,23 @@ les dérives.
 
 **Rédaction.** Les armatures portent $+q$ et $-q$ ; l'armature positive est au potentiel le plus élevé.
 La tension $u$ est prise en convention récepteur pour le condensateur, sa flèche pointe vers l'armature
-$+q$. Entre les armatures, le champ $E\vec$ est dirigé de l'armature $+q$ vers l'armature $-q$ (des potentiels
+$+q$. Entre les armatures, le champ $\vec{E}$ est dirigé de l'armature $+q$ vers l'armature $-q$ (des potentiels
 élevés vers les potentiels bas); à l'extérieur, il est nul si l'on néglige les effets de bord.
 
 armature $+q$
 
 surface $S$ en regard
-$d \sqrt{S} E\vec u > 0$
+$d \sqrt{S} \vec{E} u > 0$
 $d \ll$ :
 effets de bord négligés
 
 armature $-q$
 
-**Figure 1** – Condensateur plan : charges $\pm q$, tension $u$ en convention récepteur, champ $E\vec$ uniforme
+**Figure 1** – Condensateur plan : charges $\pm q$, tension $u$ en convention récepteur, champ $\vec{E}$ uniforme
 dirigé de l'armature positive vers l'armature négative.
 
 **Commentaire du correcteur.** Trois détails se perdent sur un schéma bâclé : la flèche de $u$ doit
-pointer vers l'armature positive (convention française : la pointe est au potentiel le plus haut), $E\vec$ doit
+pointer vers l'armature positive (convention française : la pointe est au potentiel le plus haut), $\vec{E}$ doit
 aller du $+$ vers le $-$, et le champ doit être dessiné à l'intérieur du condensateur, pas à l'extérieur
 où il est nul. L'énoncé prend soin de préciser que $u$ et $q$ seront « a priori des grandeurs algébriques
 » : le schéma fixe seulement les orientations, il ne présume pas des signes.
@@ -88,19 +88,19 @@ interne de l'armature inférieure. Chaque armature est alors assimilable à un p
 chargé. Le champ créé par un plan infini de densité $\sigma$ est, d'après le théorème de Gauss appliqué à
 un cylindre élémentaire traversant le plan et en exploitant les symétries (invariance par translation,
 plan de symétrie),
-$E\vec_{plan} = \frac{\sigma}{2\epsilon_{0}} \vec{n}_{sortant},$
+$\vec{E}_{plan} = \frac{\sigma}{2\epsilon_{0}} \vec{n}_{sortant},$
 
 $\vec{n}_{sortant}$ désignant la normale au plan orientée en s'éloignant de celui-ci. Par superposition :
 — entre les armatures, les deux contributions sont dirigées du $+$ vers le $-$ et s'ajoutent;
-— à l'extérieur, elles sont opposées et se compensent : $E\vec = \vec0$.
+— à l'extérieur, elles sont opposées et se compensent : $\vec{E} = \vec{0}$.
 
 En notant $\vec{u}_{+\rightarrow-}$ le vecteur unitaire dirigé de l'armature $+q$ vers l'armature $-q$ :
 
-$E\vec = \frac{\sigma}{\epsilon_{0}} \vec{u}_{+\rightarrow-} = \frac{q}{\epsilon_{0}S} \vec{u}_{+\rightarrow-}$
+$\vec{E} = \frac{\sigma}{\epsilon_{0}} \vec{u}_{+\rightarrow-} = \frac{q}{\epsilon_{0}S} \vec{u}_{+\rightarrow-}$
 
-Capacité. La tension est la circulation de $E\vec$ de l'armature $+$ vers l'armature $-$ :
+Capacité. La tension est la circulation de $\vec{E}$ de l'armature $+$ vers l'armature $-$ :
 
-$u = V_{+} - V_{-} = \int_{+}^{-} E\vec \cdot d\vec\ell = E d = \frac{qd}{\epsilon_{0}S},$ d'où $C = \frac{q}{u} = \frac{\epsilon_{0}S}{d}$
+$u = V_{+} - V_{-} = \int_{+}^{-} \vec{E} \cdot d\vec{\ell} = E d = \frac{qd}{\epsilon_{0}S},$ d'où $C = \frac{q}{u} = \frac{\epsilon_{0}S}{d}$
 
 $\square$
 
@@ -183,7 +183,9 @@ des ordonnées.
 
 **Rédaction.** L'énergie électrostatique stockée dans le condensateur s'écrit $E_{el} = \frac{1}{2}C(\theta_{r})u^{2}$. L'expression admise du couple est prise à $u$ constante, donc seul $C$ est dérivé :
 
-$\Gamma = \frac{\partial E_{el}}{\partial\theta_{r}}\vert_{u} = \frac{1}{2} u^{2} \frac{dC}{d\theta_{r}}$
+$\Gamma = \frac{\partial E_{el}}{\partial\theta_{r}}\vert = \frac{1}{2} u^{2} \frac{dC}{d\theta_{r}}$
+
+$u$
 
 Condition « moteur ». Le régime de rotation permanent est atteint à la vitesse $\Omega = \dot{\theta}_{r}$ ; la
 puissance mécanique moyenne fournie par le convertisseur vaut $\langle P_{m}\rangle = \langle\Gamma\rangle\Omega$. Pour que la machine
@@ -195,7 +197,8 @@ $\langle\Gamma\rangle =/ 0$ et de même signe que $\Omega,$ c'est-à-dire $\lang
 
 Tension constante? Si $u = U$ est constante, alors sur une période $\pi$ de $C$ :
 
-$\langle\Gamma\rangle = \frac{U^{2}}{2} \bigl\langle\frac{dC}{d\theta_{r}}\bigr\rangle = \frac{U^{2}}{2} \cdot \frac{1}{\pi} \int_{0}^{\pi} \frac{dC}{d\theta_{r}} d\theta_{r} = \frac{U^{2}}{2\pi}\bigl[C(\pi) - C(0)\bigr] = 0$
+$\langle\Gamma\rangle = \frac{U^{2}}{2} \frac{dC}{d\theta_{r}} = \frac{U^{2}}{2} \cdot \frac{1}{\pi} \int_{0}^{\pi} \frac{dC}{d\theta_{r}} d\theta_{r} = \frac{U^{2}}{2\pi}\bigl[C(\pi) - C(0)\bigr] = 0$
+$\bigl\langle \bigr\rangle$
 
 car $C$ est $\pi$-périodique. Donc :
 
@@ -217,13 +220,15 @@ porte bien sur le signe.
 où $C$ croît, et le laisser hors tension quand $C$ décroît : le couple n'est alors jamais négatif.
 **Rédaction.** D'après la question 4, $dC/d\theta_{r} > 0$ sur $]0,\pi/2[$ modulo $\pi$. On applique donc
 
-$u = U$ pour $\theta_{r} \in \Bigr]k\pi, k\pi + \frac{\pi}{2}\Bigl[, u = 0$ ailleurs $(k \in \mathbb{Z})$
+$u = U$ pour $\theta_{r} \in k\pi, k\pi + \frac{\pi}{2} , u = 0$ ailleurs $(k \in \mathbb{Z})$
+$\Bigr] \Bigl[$
 
 Sur ces intervalles, $dC/d\theta_{r} = \frac{C_{max} - C_{min}}{\pi/2} = \frac{2(C_{max} - C_{min})}{\pi}$, d'où un couple constant par mor-
 
 ceaux :
-$\Gamma(\theta_{r}) = \left\{\frac{U (C_{max} - C_{min})}{\pi}^{2}$ si $\theta_{r} \in \bigr]k\pi, k\pi + \frac{\pi}{2}\bigl[,$
-
+$2$
+$\left\{\frac{U (C_{max} - C_{min})}{\pi}$ si $\theta_{r} \in \bigr]k\pi, k\pi + \frac{\pi}{2}\bigl[,$
+$\Gamma(\theta_{r}) =$
 $\left\{0$ si $\theta_{r} \in \bigr]k\pi + \frac{\pi}{2}, (k + 1)\pi\bigl[.$
 
 Le couple moyen sur une période $\pi$ (le créneau occupe la moitié de la période) :
@@ -289,8 +294,9 @@ $\langle P_{m,el}\rangle = \frac{1}{2} f U^{2} (C_{max} - C_{min})$
 
 $\square$
 
-dCooint **C** têr **o** tôr **m** leeé **m** dc'r **e** hi **n** toe **t** m **a** eon **ir** ge **e** énnt **d** éii **u** etré, **c** e **o** utt **r** li **r**'lée **e** g **c**:a **t** l **e** $C$ it **u** $U$ é **r** $\langle._{2}P$ I $e_{m}$ lss $\rangle$ t'a $=$ ugni $\langle$ te $\Gamma$ d $\rangle$ é' $\Omega$ nuenjrug«sitemi,fio $f$ éne $C$ tpr $U$ aer $r_{2}$ lqauunceeo»nps:utaliasnsccaehnadcîeen $\Omega$ e— $\langle$ ( $\Gamma$ slie $\rangle$ n $\rightarrow$ ofanc $\Omega\langle$ t $\Gamma$ eu $=\Omega$ r $\rangle\pi_{\frac{1}{2}}=/f$ t $\rightarrow\langle$ r $\Gamma$ a $\rangle$ d $\langle\Omega$ u $P$ i)t $\rangle$.
-
+**Commentaire du correcteur.** Il s'agit d'un « montrer que » : la chaîne $\langle\Gamma\rangle \rightarrow \Omega = \pi f \rightarrow \langle P\rangle$
+doit être écrite en entier, et l'égalité $\langle P_{m}\rangle = \langle\Gamma\rangle\Omega$ justifiée par la constance de $\Omega$ (sinon $\langle\Gamma\Omega\rangle =/ \langle\Gamma\rangle\Omega$).
+Contrôle d'homogénéité utile : $CU^{2}$ est une énergie, $f CU^{2}$ une puissance — le facteur $\frac{1}{2}$ traduit
 qu'à chaque période le convertisseur convertit une fois l'énergie $\frac{1}{2}U^{2}\Delta C$.
 
 **Question 9**
@@ -308,7 +314,8 @@ $C_{max} = \pi\epsilon_{0}R^{2}/2d$ est inchangée.
 
 Intervalles d'alimentation. On applique $U$ là où $C$ croît, soit sur la première demi-période angulaire de chaque motif :
 
-$u = U$ pour $\theta_{r} \in \bigr]\frac{k\pi}{p}, \frac{k\pi}{p} + \frac{\pi}{2p}\bigl[, k \in \mathbb{Z}$
+$\bigr] \bigl[$
+$u = U$ pour $\theta_{r} \in \frac{k\pi}{p}, \frac{k\pi}{p} + \frac{\pi}{2p} , k \in \mathbb{Z}$
 
 Couple moyen. La pente de $C$ sur une rampe montante est $\frac{C_{max} - C_{min}}{\pi/2p} = \frac{2p(C_{max} - C_{min})}{\pi}$,
 
@@ -471,29 +478,29 @@ le rappellera.
 
 **Question 12**
 
-**Stratégie.** Comparer le comportement de $\Vert B\vec\Vert$ et de $\Vert H\vec \Vert$ au franchissement de l'interface fer/air :
+**Stratégie.** Comparer le comportement de $\Vert\vec{B}\Vert$ et de $\Vert\vec{H}\Vert$ au franchissement de l'interface fer/air :
 l'un se conserve, l'autre est divisé par la perméabilité relative.
-**Rédaction.** Dans un milieu ferromagnétique doux modélisé linéairement, $B\vec = \mu H\vec$ avec $\mu = \mu_{r}\mu_{0}$
-et $\mu_{r} \sim 10^{3}$ à $10^{5}$. Dans l'air, $B\vec = \mu_{0}H\vec$ .
+**Rédaction.** Dans un milieu ferromagnétique doux modélisé linéairement, $\vec{B} = \mu\vec{H}$ avec $\mu = \mu_{r}\mu_{0}$
+et $\mu_{r} \sim 10^{3}$ à $10^{5}$. Dans l'air, $\vec{B} = \mu_{0}\vec{H}$.
 
 Les lignes de champ traversant l'entrefer perpendiculairement aux faces polaires, le champ y
-est **normal** à l'interface. Or la composante normale de $B\vec$ se conserve à la traversée d'une interface
-(conséquence de $div B\vec = 0$, ou de la conservation du flux dans un tube de champ). Donc :
+est **normal** à l'interface. Or la composante normale de $\vec{B}$ se conserve à la traversée d'une interface
+(conséquence de $div \vec{B} = 0$, ou de la conservation du flux dans un tube de champ). Donc :
 
-$\Vert B\vec\Vert_{entrefer} \simeq \Vert B\vec\Vert_{fer}$ tandis que $\Vert H\vec \Vert_{entrefer} = \frac{\Vert B\vec\Vert}{\mu_{0}} = \mu_{r} \Vert H\vec \Vert_{fer} \gg \Vert H\vec \Vert_{fer}.$
+$\Vert\vec{B}\Vert_{entrefer} \simeq \Vert\vec{B}\Vert_{fer}$ tandis que $\Vert\vec{H}\Vert_{entrefer} = \frac{\Vert B\vec\Vert}{\mu_{0}} = \mu_{r} \Vert\vec{H}\Vert_{fer} \gg \Vert\vec{H}\Vert_{fer}.$
 
-Autrement dit : $B\vec$ a des valeurs comparables dans le fer et dans l'entrefer, et faibles dans le reste de
-l'air; $H\vec$ est au contraire quasiment nul dans le fer et très intense dans le seul entrefer.
+Autrement dit : $\vec{B}$ a des valeurs comparables dans le fer et dans l'entrefer, et faibles dans le reste de
+l'air; $\vec{H}$ est au contraire quasiment nul dans le fer et très intense dans le seul entrefer.
 
 Sur la figure 5 de l'énoncé, la simulation 1 est presque entièrement claire (valeurs faibles) et ne
 présente une zone sombre que dans la mince bande de l'entrefer; la simulation 2 montre au contraire
 des valeurs élevées dans toute la culasse statorique et dans le rotor, avec de l'air clair entre les pôles.
 Donc :
-la simulation 2 représente $\Vert B\vec\Vert$ (et la simulation 1 représente $\Vert H\vec \Vert$).
+la simulation 2 représente $\Vert\vec{B}\Vert$ (et la simulation 1 représente $\Vert\vec{H}\Vert$).
 $\square$
 
 **Commentaire du correcteur.** L'énoncé exige de « justifier la réponse » : citer la continuité
-de $B_{n}$ (ou la conservation du flux) et la relation constitutive $B\vec = \mu_{r}\mu_{0}H\vec$ est le cœur de la question.
+de $B_{n}$ (ou la conservation du flux) et la relation constitutive $\vec{B} = \mu_{r}\mu_{0}\vec{H}$ est le cœur de la question.
 Réponse fausse classique : « $B$ est grand là où les lignes de champ sont resserrées, donc dans
 l'entrefer, donc c'est la simulation 1 » — l'argument du resserrement est correct mais il ne distingue
 justement pas $B$ de $H$, qui sont proportionnels **dans un même milieu**. Ce qui les sépare, c'est le
@@ -504,15 +511,16 @@ valeurs maximales) doit être explicitement utilisé.
 
 **Stratégie.** Appliquer le théorème d'Ampère sur deux contours différents : l'un passant par les
 entrefers minces, l'autre s'aventurant dans l'air loin des pôles. Ils enlacent le même courant, donc la
-circulation de $H\vec$ est la même — mais elle se répartit sur des longueurs très différentes.
-**Rédaction.** Le fer étant de perméabilité très grande, $H\vec = B\vec/\mu$ y est négligeable devant sa
+circulation de $\vec{H}$ est la même — mais elle se répartit sur des longueurs très différentes.
+**Rédaction.** Le fer étant de perméabilité très grande, $\vec{H} = \vec{B}/\mu$ y est négligeable devant sa
 valeur dans l'air (question 12). Considérons deux contours fermés $\mathcal{C}_{1}$ et $\mathcal{C}_{2}$ enlaçant tous deux les
 deux bobinages, c'est-à-dire un courant enlacé $2Ni$ (voir question 14) :
 — $\mathcal{C}_{1}$ suit le circuit magnétique et ne traverse l'air que dans les deux entrefers, sur une longueur
 totale $2e$;
 — $\mathcal{C}_{2}$ suit le fer puis coupe l'air en dehors des pôles, sur une longueur totale $2D$, où $D$ est la distance
 typique séparant le rotor du stator hors des zones polaires, avec $D \gg e$.
-Le théorème d'Ampère, $\oint H\vec \cdot d\vec\ell = I_{enlacé}$, donne dans les deux cas (la contribution du fer étant
+$\oint$
+Le théorème d'Ampère, $\vec{H} \cdot d\vec{\ell} = I_{enlacé}$, donne dans les deux cas (la contribution du fer étant
 
 nulle) :
 $H_{entrefer} \times 2e = 2Ni$ et $H_{hors entrefer} \times 2D \simeq 2Ni,$
@@ -524,21 +532,22 @@ $B_{entrefer} H_{entrefer}$
 Le champ dans l'air en dehors des entrefers est donc négligeable. $\square$
 
 **Remarque.** Le programme admet que « les lignes de champ sortent orthogonalement à l'interface
-ildmeafnpesorsueentunenentatrnreagfvelerer»dsee:lrc'éaefitrrtaeqcutpieroonspunrriuélltaécpô(ltcuéosnacsioér)quuretesentcdceiesdtqaeunilcaepceporomnstseiintbudlieet.édLdiareefi $H$ gqu $u^{t}$ reeetle5dcedhe $B$ al $m^{n}$'é,pnaovenesctcéc $\mu$ laen $\rightarrow$ caol $\infty$ inséfi,rpqmaueri
-
+dans un entrefer » : cette propriété (conséquence de la continuité de $H_{t}$ et de $B_{n}$, avec $\mu \rightarrow \infty$, qui
+impose un angle de réfraction nul côté air) est ce qui permet de dire que le champ est canalisé par
+le fer et ne traverse l'air que sur la plus courte distance possible. La figure 5 de l'énoncé le confirme
 visuellement : les lignes de champ épousent la culasse.
 
 **Commentaire du correcteur.** La réponse « le fer canalise les lignes de champ » n'est pas
 une justification tant qu'on ne dit pas pourquoi. Deux justifications sont recevables et il faut en
 écrire une complètement : soit l'argument d'Ampère ci-dessus (quantitatif, il donne le rapport $e/D$),
-s $\oint$ o $B$ i $\vec$ t $\cdot$ l' $d$ a $\vec\ell$ rg $=$ um $\mu_{0}$ e $I$ ntddanesruéfnramctiiloienudmesaglnigéntieqsudee—chca'emstp $H\vec$ à, $\mu e^{r}$ t $\rightarrow$ non $\infty B\vec$.,Pdioèngteladecirrécdualacttiioonn v:anuet lpeacsoéucrrainret
-
+soit l'argument de réfraction des lignes de champ à $\mu_{r} \rightarrow \infty$. Piège de rédaction : ne pas écrire
+$\oint \vec{B} \cdot d\vec{\ell} = \mu_{0}I$ dans un milieu magnétique — c'est $\vec{H}$, et non $\vec{B}$, dont la circulation vaut le courant
 libre enlacé.
 
 **Question 14**
 
 **Stratégie.** Théorème d'Ampère sur une ligne de champ moyenne du circuit magnétique, avec
-$H\vec = \vec0$ dans le fer de perméabilité infinie.
+$\vec{H} = \vec{0}$ dans le fer de perméabilité infinie.
 
 **Rédaction.** Choisissons pour contour d'Ampère une ligne de champ fermée : elle part d'un pôle
 statorique, traverse le premier entrefer, parcourt le rotor, traverse le second entrefer, revient par le
@@ -547,14 +556,15 @@ second pôle et la culasse. Orientons-la dans le sens du champ.
 par $i$, et les deux enroulements sont associés de sorte que leurs ampères-tours s'ajoutent (c'est la
 condition pour créer deux pôles de polarités opposées, comme le montre la figure 4 de l'énoncé).
 Donc $I_{enlacé} = 2Ni$.
-— Cciirrccuullaattiioonnedsatnnsulllee.fer. $H\vec = B\vec/\mu$ avec $\mu \rightarrow +\infty$ et $B\vec$ fini : $H\vec = \vec0$, la contribution du fer à la
-
+— Circulation dans le fer. $\vec{H} = \vec{B}/\mu$ avec $\mu \rightarrow +\infty$ et $\vec{B}$ fini : $\vec{H} = \vec{0}$, la contribution du fer à la
+circulation est nulle.
 — Circulation dans les entrefers. Les lignes de champ y sont normales aux faces polaires (donc
 parallèles au contour) et le champ y est uniforme car $e \ll R$ : chacun des deux entrefers contribue
 $H_{a} e$.
 Le théorème d'Ampère s'écrit alors
 
-$\oint H\vec \cdot d\vec\ell = 2H_{a}e = 2Ni =\Rightarrow H_{a} = \frac{Ni}{e},$
+$\vec{H} \cdot d\vec{\ell} = 2H_{a}e = 2Ni =\Rightarrow H_{a} = \frac{Ni}{e},$
+$\oint$
 
 et comme l'entrefer est de l'air, $B_{a} = \mu_{0}H_{a}$ :
 
@@ -585,10 +595,11 @@ Si $S(\theta_{r})$ désigne l'angle total de recouvrement,
 
 $V (\theta_{r}) = S(\theta_{r})Re\ell.$
 
-$\bigl[-_{\frac{\pi}{4}}$ C$-$ as $\epsilon\theta,_{r} \frac{\pi}{4}=+k\pi\epsilon\bigr]$ (,pleôlpesôlreostotartiqourieqsuheosruizpoénriteauurx, $\bigl[p_{\frac{\pi}{4}}$ ô $+$ le $s_{\frac{\epsilon}{2}}$ s$,$ t $a_{\frac{3\pi}{4}}$ tor$-$ i $q_{\frac{\epsilon}{2}}$ u $\bigr]$ esetvel'ritnifcéaruiexu).r L $\bigl[-$ e $p_{\frac{3\pi}{4}}$ ôl $+$ e $r_{\frac{\epsilon}{2}}$ o$,$ to$-$ r $i_{\frac{\pi}{4}}$ qu$-$ e $o_{\frac{\epsilon}{2}}$ c $\bigr]$ c.uLpees
-
+Cas $\theta_{r} = k\pi$ (pôles rotoriques horizontaux, pôles statoriques verticaux). Le pôle rotorique occupe
+$\bigl[-\frac{\pi}{4} - \epsilon, \frac{\pi}{4} + \epsilon\bigr]$, le pôle statorique supérieur $\bigl[\frac{\pi}{4} + \frac{\epsilon}{2}, \frac{3\pi}{4} - \frac{\epsilon}{2}\bigr]$ et l'inférieur $\bigl[-\frac{3\pi}{4} + \frac{\epsilon}{2}, -\frac{\pi}{4} - \frac{\epsilon}{2}\bigr]$. Les
 deux recouvrements du pôle rotorique valent chacun
-$\Bigl(\frac{\pi}{4} + \epsilon\Bigr) - \Bigl(\frac{\pi}{4} + \frac{\epsilon}{2}\Bigr) = \frac{\epsilon}{2},$
+$\frac{\pi}{4} + \epsilon - \frac{\pi}{4} + \frac{\epsilon}{2} = \frac{\epsilon}{2},$
+$\Bigl( \Bigr) \Bigl( \Bigr)$
 
 soit $\epsilon$ pour ce pôle, et $2\epsilon$ pour les deux pôles rotoriques :
 
@@ -649,7 +660,8 @@ Calcul. L'énergie magnétique s'écrit $E_{ma} = \int\int\int \frac{B^{2}}{2\mu
 fini) et négligeable dans l'air hors des entrefers (question 13). Il reste, avec $B_{a} = \mu_{0}Ni/e$ uniforme
 dans les entrefers (question 14) et $V$ leur volume total (question 15) :
 
-$E_{ma} = \frac{B_{a}}{2\mu_{0}}^{2} V = \frac{1}{2\mu_{0}} \bigl(\frac{\mu_{0}Ni}{e}\bigr)^{2} V = \frac{\mu_{0}N i}{2e^{2}}^{2 2} V.$
+$2 \bigl( \bigr)^{2} 2 2$
+$E_{ma} = \frac{B_{a}}{2\mu_{0}} V = \frac{1}{2\mu_{0}} \frac{\mu_{0}Ni}{e} V = \frac{\mu_{0}N i}{2e^{2}} V.$
 
 En identifiant à $\frac{1}{2}Li^{2}$ :
 $2$
@@ -679,15 +691,18 @@ compatible avec l'hypothèse $\epsilon \ll 1$ rad, à la limite près.
 **Commentaire du correcteur.** La « définition énergétique » demandée est $E_{ma} = \frac{1}{2}Li^{2}$ :
 répondre $L = \Phi/i$ (définition par le flux) ne répond pas à la question posée, même si les deux
 définitions coïncident ici. Le point technique est l'annulation de l'énergie dans le fer : la densité
-vuoarndurtreé $B$ sq $u^{2}$ ul$/$ tea $2$ t $\mu$ dafeantusxnl.o'enEntn $B$ rfi $e^{2}$ nf$/$ e, $2$ r. $\mu$ l $a^{0}$ Édc—reirrncei'èe $B$ rse $t^{2}/$ ps $2$ oa $\mu$ ur $c_{0}$ se-qpquaueretsot $\mu$ iuotn $\rightarrow$ c(o« $\infty$ ndcuqoimur'ameiltleenàts'uavnnaenriuéelnele,'rinagldioeurcsdtoqamunecine $B$ é?ey»p)aersatplepdueflelmre eêutmnàee
-
+vaut $B^{2}/2\mu$ et non $B^{2}/2\mu_{0}$ — c'est parce que $\mu \rightarrow \infty$ qu'elle s'annule, alors que $B$ y est du même
+ordre que dans l'entrefer. Écrire $B^{2}/2\mu_{0}$ partout conduirait à une énergie dominée par le fer et à
+un résultat faux. Enfin, la dernière sous-question (« comment varie l'inductance? ») appelle une
 réponse précise — affine par morceaux, pas « sinusoïdalement » ni « progressivement ».
 
 **Question 17**
 
 **Rédaction.** L'énergie magnétique vaut $E_{ma} = \frac{1}{2}L(\theta_{r})i^{2}$ et la dérivation est faite à $i$ constant :
 
-$\Gamma = \frac{\partial E_{ma}}{\partial\theta_{r}}\vert_{i} = \frac{1}{2} i^{2} \frac{dL}{d\theta_{r}}$
+$\Gamma = \frac{\partial E_{ma}}{\partial\theta_{r}}\vert = \frac{1}{2} i^{2} \frac{dL}{d\theta_{r}}$
+
+$i$
 
 Si $i = I$ est constant, alors sur une période $\pi$ de $L$ :
 
@@ -708,12 +723,14 @@ maximale, c'est-à-dire vers l'alignement des pôles; à courant constant, le ro
 **Question 18**
 
 **Stratégie.** Comme en question 6, on n'alimente que sur les phases où l'énergie magnétique croît,
-c'est-à-dire où $dL/d\theta_{r} > 0$. $\Bigl[ \Bigr]$
+c'est-à-dire où $dL/d\theta_{r} > 0$.
+$\Bigl[ \Bigr]$
 **Rédaction.** Intervalles. D'après la figure 6 de l'énoncé, $L$ croît sur $\frac{\Delta\beta}{2}, \frac{\pi}{2} - \frac{\Delta\beta}{2}$ modulo $\pi$.
 
 On impose donc
 
-$i = I$ pour $\theta_{r} \in \bigl[k\pi + \frac{\Delta\beta}{2}, k\pi + \frac{\pi}{2} - \frac{\Delta\beta}{2}\bigr], i = 0$ ailleurs
+$\bigl[ \bigr]$
+$i = I$ pour $\theta_{r} \in k\pi + \frac{\Delta\beta}{2}, k\pi + \frac{\pi}{2} - \frac{\Delta\beta}{2} , i = 0$ ailleurs
 
 $2$
 Sur ces intervalles $\frac{dL}{d\theta_{r}} = \frac{L_{max} - L_{min}}{\pi/2 - \Delta\beta}$, d'où un couple constant $\Gamma = \frac{I (L_{max} - L_{min})}{2(\pi/2 - \Delta\beta)}$ ; ailleurs $i = 0$
@@ -800,7 +817,8 @@ par la loi de Faraday), puis changement de variable $t \rightarrow \theta_{r}$.
 **Rédaction.** Le bobinage, en convention récepteur, est le siège d'une force électromotrice induite
 $e = -\frac{d\Phi}{dt}$ (loi de Faraday), où $\Phi = L(\theta_{r})i$ est le flux propre. La loi des mailles s'écrit
 
-$u = r i - e = r i + \frac{d\Phi}{dt} = r i + \frac{d}{dt}\Bigl[L(\theta_{r})i\Bigr].$
+$u = r i - e = r i + \frac{d\Phi}{dt} = r i + \frac{d}{dt} L(\theta_{r})i .$
+$\Bigl[ \Bigr]$
 
 Ici $L$ dépend du temps par l'intermédiaire de $\theta_{r}$, et $i$ aussi :
 
@@ -810,7 +828,8 @@ En posant
 
 $\Omega = \frac{d\theta_{r}}{dt} = \dot{\theta}_{r}$ (vitesse angulaire de rotation du rotor, supposée constante en régime permanent)
 
-il vient $\bigl( \bigr)$
+il vient
+$\bigl( \bigr)$
 $r + \Omega \frac{dL}{d\theta_{r}} i(\theta_{r}) + \Omega L(\theta_{r}) \frac{di}{d\theta_{r}} = u(\theta_{r})$
 
 $\square$
@@ -821,7 +840,8 @@ $i\Omega dL/d\theta_{r}$ est précisément la force contre-électromotrice de la
 lui qui porte le transfert de puissance vers l'arbre. Contrôle : en multipliant l'équation par $i$, on
 obtient $ui = ri^{2} + \Omega i^{2}\frac{dL}{d\theta r} + \Omega Li\frac{di}{d\theta r}$, soit
 
-$ui = \{r\}i\{^{2}\} + \frac{d}{dt}\Bigl(\frac{1}{2}Li^{2}\Bigr) + \frac{1}{2} i^{2} \frac{dL}{d\theta_{r}} \Omega ,$
+$ui = \{r\}i\{\} + \frac{d}{dt} \frac{1}{2}Li + \frac{1}{2} i \frac{dL}{d\theta_{r}} \Omega ,$
+$2 \Bigl( 2\Bigr) 2$
 
 $p^{ertes} J^{oule} s_{toc}\{_{kage} \}_{m}\{_{agné}\}_{tique} = \Gamma_{\Omega}$ **:** $\{_{puiss}\}_{a}\{_{nce m}\}_{écanique}$
 
@@ -900,7 +920,8 @@ $\frac{dL}{d\theta_{r}} = \frac{L_{max} - L_{min}}{\pi/2 - \Delta\beta} = \lambd
 Équation différentielle. On reporte $u = U_{0}$ (question 22) et $dL/d\theta_{r} = \lambda$ dans la relation de la
 question 21 :
 
-$\bigl(r + \Omega\lambda\bigr)i(\theta_{r}) + \Omega L(\theta_{r}) \frac{di}{d\theta_{r}} = U_{0}$ avec $L(\theta_{r}) = L_{min} + \lambda\bigl(\theta_{r} - \frac{\Delta\beta}{2}\bigr).$
+$\bigl( \bigr)$
+$\bigl(r + \Omega\lambda\bigr)i(\theta_{r}) + \Omega L(\theta_{r}) \frac{di}{d\theta_{r}} = U_{0}$ avec $L(\theta_{r}) = L_{min} + \lambda \theta_{r} - \frac{\Delta\beta}{2} .$
 
 C'est une équation linéaire du premier ordre à coefficients non constants ( $L$ dépend de $\theta_{r}$), d'où le
 recours à une résolution numérique. $\square$
@@ -917,27 +938,32 @@ précise en listant les grandeurs attendues ( $r$, $\lambda$, $\Omega$, $L(\thet
 il doit trouver un chemin. C'est le rôle de la diode de roue libre.
 **Rédaction.** État de la diode. Le moteur étant inductif, $i$ est une fonction continue du temps :
 à l'ouverture de $T$, $i$ vaut encore $i(\pi/2 - \Delta\beta/2) > 0$ et doit continuer à circuler dans le même sens
-( $DK$: $\rightarrow$ moteur $\rightarrow B$). Le seul chemin de retour possible est $B \rightarrow D \rightarrow K$, qui est le sens passant de
-
+( $K \rightarrow$ moteur $\rightarrow B$). Le seul chemin de retour possible est $B \rightarrow D \rightarrow K$, qui est le sens passant de
+$D$ :
 $D$ devient passante (roue libre), et $u = 0$
 
-( $D$ idéale court-circuite le moteur : $V_{K} = V_{B}$). $\Bigl[ \Bigr]$
+( $D$ idéale court-circuite le moteur : $V_{K} = V_{B}$).
+$\Bigl[ \Bigr]$
 Valeurs successives de $dL/d\theta_{r}$. Sur l'intervalle $\frac{\pi}{2} - \frac{\Delta\beta}{2}, \pi + \frac{\Delta\beta}{2}$ , la figure 6 de l'énoncé donne
 
 successivement :
 
-$\left\{\right\}\left\{0$ sur $\Bigl[\Bigl[\frac{\pi}{2} - \frac{\Delta\beta}{2}, \frac{\pi}{2} + \frac{\Delta\beta}{2}\Bigr]\Bigr] (L = L_{max},$ palier haut$),$
-$\frac{dL}{d\theta_{r}} = -\lambda$ sur $\Bigl[\frac{\pi}{2} + \frac{\Delta\beta}{2}, \pi - \frac{\Delta\beta}{2}\Bigr] ($ rampe descendante$),$
+$\left\{ \Bigl[ \Bigr]$
+$\right\}\left\{0$ sur $\Bigl[\frac{\pi}{2} - \frac{\Delta\beta}{2}, \frac{\pi}{2} + \frac{\Delta\beta}{2}\Bigr] (L = L_{max},$ palier haut$),$
+$\frac{dL}{d\theta_{r}} = -\lambda$ sur $\frac{\pi}{2} + \frac{\Delta\beta}{2}, \pi - \frac{\Delta\beta}{2} ($ rampe descendante$),$
 
-$\right\}\left\{0$ sur $\pi - \frac{\Delta\beta}{2}, \pi + \frac{\Delta\beta}{2} (L = L_{min},$ palier bas$).$
+$\right\}\left\{0$ sur $\Bigl[\pi - \frac{\Delta\beta}{2}, \pi + \frac{\Delta\beta}{2}\Bigr] (L = L_{min},$ palier bas$).$
 
 Équations différentielles successives. Avec $u = 0$ dans la relation de la question 21 :
 
-(a) $\theta_{r} \in \Bigl[\frac{\pi}{2} - \frac{\Delta\beta}{2}, \frac{\pi}{2} + \frac{\Delta\beta}{2}\Bigr] : r i + \Omega L_{max}\frac{di}{d\theta_{r}} = 0,$
+(a) $\theta_{r} \in \frac{\pi}{2} - \frac{\Delta\beta}{2}, \frac{\pi}{2} + \frac{\Delta\beta}{2} : r i + \Omega L_{max}\frac{di}{d\theta_{r}} = 0,$
+$\Bigl[ \Bigr]$
 
-(b) $\theta_{r} \in \Bigl[\frac{\pi}{2} + \frac{\Delta\beta}{2},\pi - \frac{\Delta\beta}{2}\Bigr] : (r - \Omega\lambda)i + \Omega L(\theta_{r})\frac{di}{d\theta_{r}} = 0, L(\theta_{r}) = L_{max} - \lambda\Bigl(\theta_{r} - \frac{\pi}{2} - \frac{\Delta\beta}{2}\Bigr),$
+(b) $\theta_{r} \in \frac{\pi}{2} + \frac{\Delta\beta}{2},\pi - \frac{\Delta\beta}{2} : (r - \Omega\lambda)i + \Omega L(\theta_{r})\frac{di}{d\theta_{r}} = 0, L(\theta_{r}) = L_{max} - \lambda \theta_{r} - \frac{\pi}{2} - \frac{\Delta\beta}{2} ,$
+$\Bigl[ \Bigr] \Bigl( \Bigr)$
 
-(c) $\theta_{r} \in \Bigl[\pi - \frac{\Delta\beta}{2},\pi + \frac{\Delta\beta}{2}\Bigr] : r i + \Omega L_{min}\frac{di}{d\theta_{r}} = 0.$
+(c) $\theta_{r} \in \pi - \frac{\Delta\beta}{2},\pi + \frac{\Delta\beta}{2} : r i + \Omega L_{min}\frac{di}{d\theta_{r}} = 0.$
+$\Bigl[ \Bigr]$
 
 Les phases (a) et (c) sont des décroissances exponentielles en $\theta_{r}$, de « constantes d'angle » $\Omega L_{max}/r$
 et $\Omega L_{min}/r$. La phase (b) est celle où le couple devient négatif si $i$ n'est pas encore nul. $\square$
@@ -970,13 +996,13 @@ C'est exactement le défaut analysé aux questions 25 et 26.
 question 21 explique.
 (i) Front de montée très raide, à la fermeture de $T$. À cet instant $i = 0$ et $L = L_{min}$, donc
 l'équation de la question 23 donne
-$\frac{di}{d\theta_{r}}\vert_{initial} = \frac{U_{0}}{\Omega L_{min}}.$
+$\frac{di}{d\theta_{r}}\vert = \frac{U_{0}}{\Omega L_{min}}.$
 
+initial
 L'inductance est minimale : c'est la pente la plus forte de tout le cycle. La montée du courant est
 donc quasi verticale.
-$di/d$ ( $\theta$ ii) $=$ Pla $\bigl[$ t $U$ eau$-$. À $(r$ m $+$ es $\Omega$ u $\lambda$ re$)i\bigr]$ q$/$ u $\Omega$ e $Li(\theta$ cr$)$ oîtd,imleintueremreap $($ i $r$ d $+$ em $\Omega$ en $\lambda$ t$)i$ eatulgemceonutreanett $L$ te $($ n $\theta d_{r})$ vcerrosîtlaauvsaslie;ulraqpueanstie-
-$r 0 r$
-stationnaire
+(ii) Plateau. À mesure que $i$ croît, le terme $(r + \Omega\lambda)i$ augmente et $L(\theta_{r})$ croît aussi; la pente
+$di/d\theta_{r} = \bigl[U_{0} - (r + \Omega\lambda)i\bigr]/\Omega L(\theta_{r})$ diminue rapidement et le courant tend vers la valeur quasistationnaire
 $i_{\infty} = \frac{U_{0}}{r + \Omega\lambda},$
 
 d'où un plateau. Deux effets concourent à ce freinage : l'inductance qui augmente (le flux $Li$ « résiste
@@ -1051,16 +1077,15 @@ diodes sont bloquées.
 Phase 1 : $u = +U_{0}, D_{1}$ bloquée$, D_{2}$ bloquée.
 
 Phase 2 : $T_{1}$ et $T_{2}$ ouverts. Le courant $i > 0$ doit continuer à circuler de $A$ vers $B^{\prime}$ (continuité du
-cleosudraenutxddainodsels'incdonudctuainsecnet).. ELellesseuiml cphoesmenint adleorrset $V$ our $=$ es $V$ t $Be^{\prime}$ t $\rightarrow V D_{\prime}=_{2}\rightarrow V H$, d $\rightarrow$ onscou $u$ r $=$ ce $V\rightarrow-B V\rightarrow D=_{1}-\rightarrow UA$. :
-
-$A B B H B H 0$
+courant dans l'inductance). Le seul chemin de retour est $B^{\prime} \rightarrow D_{2} \rightarrow H \rightarrow$ source $\rightarrow B \rightarrow D_{1} \rightarrow A$ :
+les deux diodes conduisent. Elles imposent alors $V_{A} = V_{B}$ et $V_{B}\prime = V_{H}$, donc $u = V_{B} - V_{H} = -U_{0}$.
 
 Phase 2 : $u = -U_{0}, D_{1}$ passante$, D_{2}$ passante.
 
 Le courant traverse la source en sens inverse : l'énergie magnétique est restituée à la source.
-$A$ de: $D$ P $Dh_{1}$ avcsaoeunt3d $V$ u:i $Tt_{\prime},^{2}-$ cep $V$ aqsus $=$ ianim$-$ t,p $UT$ o $s^{1}$ e $<$ o $V$ u $0_{A}$ ve: $=$ retl.l $V$ e $L_{B}$ ee;stceotbu $V$ lr $o_{B}$ aq $\prime$ nu $=$ téeb $V$. $o_{B}$ ucplearp $T$ a $r_{2}$. $A$ D $\rightarrow$ oncm $u$ ot $=$ eu $0$ r. $\rightarrow$ La $B$ t $e^{\prime}$ n $\rightarrow$ sio $Tn^{2}$ a $\rightarrow$ no $B$ de $\rightarrow$-ca $D$ t $h^{1}$ od $\rightarrow$ e
-
-$2 B H 0$
+Phase 3 : $T_{2}$ passant, $T_{1}$ ouvert. Le courant boucle par $A \rightarrow$ moteur $\rightarrow B^{\prime} \rightarrow T_{2} \rightarrow B \rightarrow D_{1} \rightarrow$
+$A$ : $D_{1}$ conduit, ce qui impose $V_{A} = V_{B}$ ; et $V_{B}\prime = V_{B}$ par $T_{2}$. Donc $u = 0$. La tension anode-cathode
+de $D_{2}$ vaut $V_{B}\prime - V_{H} = -U_{0} < 0$ : elle est bloquée.
 
 Phase 3 : $u = 0, D_{1}$ passante$, D_{2}$ bloquée.
 
@@ -1092,7 +1117,8 @@ $i_{\infty} = U_{0}/(r + \Omega\lambda)$. La différence est entièrement dans l
 à $i$ (exponentielle) et lente, car $r$ est faible. Sur la figure 8 de l'énoncé, le courant met tout
 l'intervalle $[\pi/2,\pi]$ à s'annuler;
 
-$\Omega L(\theta_{r})\frac{di}{d\theta_{r}} = -U_{0} - \Bigl(r + \Omega\frac{dL}{d\theta_{r}}\Bigr)i \simeq -U_{0}$ tant que $U_{0} \gg \vert r - \Omega\lambda\vert i,$
+$\Omega L(\theta_{r})\frac{di}{d\theta_{r}} = -U_{0} - r + \Omega\frac{dL}{d\theta_{r}} i \simeq -U_{0}$ tant que $U_{0} \gg \vert r - \Omega\lambda\vert i,$
+$\Bigl( \Bigr)$
 
 soit une décroissance quasi linéaire et rapide, pilotée par $U_{0}$ et non plus par $r$. Sur la figure 10
 de l'énoncé, le courant s'annule dès la fin du palier $L = L_{max}$, aux alentours de $\theta_{r} \approx \pi/2+\Delta\beta/2$.
@@ -1202,11 +1228,14 @@ $E_{d} = \frac{V_{c}}{d} \approx \frac{3 \times 10^{3}}{10^{-3}} \approx 3 \time
 droite de pente $1$, cette valeur dépend peu de $d$ : elle caractérise bien l'air à $1$ bar.
 Rapport des puissances maximales. À dimensions et fréquence égales, le rapport des deux expressions de la question 29, prises à leurs valeurs maximales ( $E_{a} = E_{d}$, $B_{e} = B_{sat}$), vaut
 
-$\kappa = \frac{\langle P_{m,el}\rangle_{max}}{\langle P_{m,ma}\rangle_{max}} = \frac{\epsilon_{0}E_{d}}{B^{2}}_{\frac{1}{2\mu0} s_{at}}^{\frac{1}{2} 2} = \epsilon_{0}\mu_{0}\frac{E_{d}}{B^{2}}_{sat}^{2} = \bigl(\frac{E_{d}}{cB_{sat}}\bigr)^{2} .$
+$\frac{1}{2} 2 2 \bigl( \bigr)^{2}$
+$\kappa = \frac{\langle P_{m,el}\rangle_{max}}{\langle P_{m,ma}\rangle_{max}} = \frac{\epsilon_{0}E_{d}}{B^{2}} = \epsilon_{0}\mu_{0}\frac{E_{d}}{B^{2}} = \frac{E_{d}}{cB_{sat}} .$
+$\frac{1}{2\mu0} s_{at} s_{at}$
 
 Numériquement, $\frac{E_{d}}{c} = \frac{3 \times 10^{6}}{3 \times 10^{8}} = 10^{-2}$ T, donc
 
-$\kappa = \bigl(\frac{10^{-2}}{1}\bigr)^{2} = 10^{-4}$
+$\bigl( \bigr)^{2} -_{4}$
+$\kappa = \frac{10^{-2}}{1} = 10$
 
 Conclusion sur la faisabilité. À encombrement et fréquence égaux, un moteur électrostatique
 fonctionnant dans l'air à pression atmosphérique développe $10^{-4}$ fois la puissance d'un moteur

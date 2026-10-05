@@ -32,21 +32,20 @@ $x \mapsto th(2\beta x + h)$ est l'argument attendu.
 
 **Remarque liminaire sur l'énoncé (question 21).** La fonction
 
-$I(x) = \frac{1 + x}{2} ln\Bigl(\frac{1 + x}{2}\Bigr) + \frac{1 - x}{2} ln\Bigl(\frac{1 - x}{2}\Bigr)$
+$I(x) = \frac{1 + x}{2} ln \frac{1 + x}{2} + \frac{1 - x}{2} ln \frac{1 - x}{2}$
+$\Bigl( \Bigr) \Bigl( \Bigr)$
 
 telle qu'elle est définie dans l'énoncé vérifie $I(0) = -ln2$, alors que le calcul de la question 21 conduit
 à la limite $I(x) + ln2$ (qui vaut bien $0$ en $x = 0$, comme il se doit puisque $\mathbb{P}[S_{N} = 0]$ ne décroît pas
 exponentiellement). La normalisation cohérente avec la formule admise pour $g$ — et avec la valeur
 $g(0,0) = 0$ imposée par $G_{N}(0,0) = 0$ — est donc l'entropie relative
 
-$I(x) = I(x) + ln2 = \frac{1 + x}{2} ln(1 + x) + \frac{1 - x}{2} ln(1 - x) \geqslant 0, I(0) = 0.$
-$\widetilde \widetilde$
+$\widetilde{I}(x) = I(x) + ln2 = \frac{1 + x}{2} ln(1 + x) + \frac{1 - x}{2} ln(1 - x) \geqslant 0, \widetilde{I}(0) = 0.$
 
-Nous démontrons la question 21 sous la forme exacte $lim-\frac{1}{N} ln\mathbb{P}[S_{N} = u_{N}] = I(x) = I(x) + ln2$,
-$\widetilde$
-en le signalant, et nous utilisons $I$ dans toute la suite. Cela ne change rien aux questions 23 à 32 :
-$I$ et $I$ diffèrent d'une constante, $\widetilde{do}$ nc $I^{\prime} = I^{\prime}$, $I^{\prime\prime} = I^{\prime\prime}$, et les points où le supremum est atteint —
-seul $\widetilde{ob}$ jet des questions suivantes — sont i $\widetilde{de}$ ntiques $\widetilde{.}$
+Nous démontrons la question 21 sous la forme exacte $lim-\frac{1}{N} ln\mathbb{P}[S_{N} = u_{N}] = \widetilde{I}(x) = I(x) + ln2$,
+en le signalant, et nous utilisons $\widetilde{I}$ dans toute la suite. Cela ne change rien aux questions 23 à 32 :
+$I$ et $\widetilde{I}$ diffèrent d'une constante, donc $I^{\prime} = \widetilde{I}^{\prime}$, $I^{\prime\prime} = \widetilde{I}^{\prime\prime}$, et les points où le supremum est atteint —
+seul objet des questions suivantes — sont identiques.
 
 ## Première partie — convexité et fonction génératrice des cumulants
 
@@ -60,16 +59,18 @@ est la limite de ce taux en $0$.
 $\frac{g(x + s) - g(x)}{s} \leqslant \frac{g(x + t) - g(x)}{t}.$
 
 Posons $\alpha = s/t \in]0,1]$. Alors $x + s = (1 - \alpha)x + \alpha(x + t)$, et la convexité donne $g(x + s) \leqslant$
-d $(1$ iv$-$ ise $\alpha)$ p $g$ a $($ r $xs) +>\alpha0$. $g($ L $x$ e $+$ m $t$ ê$)$ m, ce'ecsatl-càu-dl iarvee $g$ c $(xx-+ss)$ e$-$ t $xg(-x)t\leqslant$ do $\alpha$ n $\bigl($ n $g$ e $($, $x$ p $+$ ou $t$ r$) -0 <g(sx)\leqslant\bigr) =t$, $s_{t}\bigl(g(x + t) - g(x)\bigr)$ ; on
+$(1 - \alpha)g(x) + \alpha g(x + t)$, c'est-à-dire $g(x + s) - g(x) \leqslant \alpha\bigl(g(x + t) - g(x)\bigr) = s_{t}\bigl(g(x + t) - g(x)\bigr)$ ; on
+divise par $s > 0$. Le même calcul avec $x - s$ et $x - t$ donne, pour $0 < s \leqslant t$,
 
 $\frac{g(x) - g(x - t)}{t} \leqslant \frac{g(x) - g(x - s)}{s}.$
 
-lSimoititemeanin $0$ t $e_{+}$ naesntts $h$ a $>$ bor $0$ n.eCinofmérmieeur $ge^{\prime}($ s $x$ u$)$ r $=]0,l+im\infty_{s\rightarrow}[ ;_{0}+$ en $\frac{g(x+s)-g(x)}{s}$ particulieret que ce taux est croissant en $s$, sa
+Soit maintenant $h > 0$. Comme $g^{\prime}(x) = lim_{s\rightarrow0}+ \frac{g(x+s)-g(x)}{s}$ et que ce taux est croissant en $s$, sa
+limite en $0^{+}$ est sa borne inférieure sur $]0,+\infty[$ ; en particulier
 
 $g^{\prime}(x) \leqslant \frac{g(x + h) - g(x)}{h}.$
 
-De même $g^{\prime}\left(x\right) = lim_{s\rightarrow0}+_{\prime}\frac{g(x)-g(x-s)}{s}$ est la borne supérieure du taux $s \mapsto \frac{g(x)-g(x-s)}{s}$ (décroissant
-en $s$), d'où $\frac{g x -g(x-h)}{h} \leqslant g (x)$. En regroupant,
+De même $g^{\prime}\left(x\right) = lim_{s\rightarrow0}+ \frac{g(x)-g(x-s)}{s}$ est la borne supérieure du taux $s \mapsto \frac{g(x)-g(x-s)}{s}$ (décroissant
+en $s$), d'où $\frac{g x -g(x-h)}{h} \leqslant g^{\prime}(x)$. En regroupant,
 
 $\frac{g(x) - g(x - h)}{h} \leqslant g^{\prime}(x) \leqslant \frac{g(x + h) - g(x)}{h}$
 
@@ -95,8 +96,9 @@ simple.
 
 $f_{n}\bigl(\alpha x + (1 - \alpha)y\bigr) \leqslant \alpha f_{n}(x) + (1 - \alpha)f_{n}(y).$
 
-vuLenersesti $f$ nro $($ é $\alpha$ igs $x$ asl $+$ iutié $($ t $1$ elas$-$ rng $\alpha$ ue$)$ m $y$ d$)$ éo,rn $f$ inq $($ eu $x$ e$)f$ s $($ e $\bigl(\alpha$ t $fxf^{n}\left(+y\alpha)(x1$ p $+$ a$-$ r $(\alpha$ h $1$ y$)-y$ p$)$ o $\alpha\leqslant$ t$)$ h $y$ è $\alpha)$ s $\bigr)fe^{n}($ d, $x$ e$)\bigl(f$ c $+o^{n}$ n $((x$ v $1)$ e$-\bigr)r^{n}$ g $\alpha$ een$)$ t $f$ ce $\bigl((yf$ s$)^{n}$ im. $(y$ Cp$)$ le $\bigr)$ e $c^{n}$.iLcvoeanlpavanesrtsgpaegoneutràretlsoapulesicm $\alpha$ tii$,$ vt $x$ eem$,$ d $y$ ae,nn $f$ st
-
+Les trois suites numériques $\bigl(f_{n}\left(\alpha x + (1 - \alpha)y)\bigr)_{n}$, $\bigl(f_{n}(x)\bigr)_{n}$ et $\bigl(f_{n}(y)\bigr)_{n}$ convergent respectivement
+vers $f(\alpha x+(1-\alpha)y)$, $f(x)$ et $f y)$ par hypothèse de convergence simple. Le passage à la limite dans
+une inégalité large donne $f(\alpha x + (1 - \alpha)y) \leqslant \alpha f(x) + (1 - \alpha)f(y)$. Ceci valant pour tous $\alpha,x,y$, $f$
 est convexe. $\square$
 
 **Question 3**
@@ -104,11 +106,13 @@ est convexe. $\square$
 **Stratégie.** Régulariser la valeur absolue : c'est le contre-exemple canonique, et il préfigure
 exactement ce qui se passera à la question 17.
 $\sqrt{x^{2} +}$
-**Rédaction.** Posons, pour $n \in \mathbb{N}$, $f_{n}(x) = \frac{1}{n+1}$. Chaque $f_{n}$ est $d_{\prime}e_{\prime}$ classe $\mathcal{C}^{\infty} \bigl($ su $r_{2} \mathbb{R}$
-(l'expression sous la racine est minorée par $\frac{1}{n+1} > 0$), et elle est convexe : $f_{n}(x) = \frac{1}{(n+1)} x +$
-$n^{\frac{1}{n+1}}$'est $\bigr)^{-}p^{3}a^{/}s^{2}$ d $>$ ér $0$ iv.aPbaler eanill $0$ eu(rtsau $fx^{n}($ d $x$'$)$ ac $\rightarrow$ cro $\sqrt{x^{2}}$ issem $=$ en $\vert x$ t $\vert$ vpaolaunrtt $1$ ouàtd $xr_{n}$. $o_{x}$ iLtea el $i_{-}$ t $m_{n}-i_{x}$ t $1$ eàsigmapulcehees)t. donc $f = \vert \cdot \vert$, qu $\square$ i
+**Rédaction.** Posons, pour $n \in \mathbb{N}$, $f_{n}(x) = \frac{1}{n+1}$. Chaque $f_{n}$ est de classe $\mathcal{C}^{\infty}$ sur $\mathbb{R}$
+(l'expression sous la racine est minorée par $\frac{1}{n+1} > 0$), et elle est convexe : $f_{n}^{\prime\prime}(x) = \frac{1}{(n+1)}\bigl(x^{2} +$
+$-_{3/2} \sqrt{x^{2}}$
+$\frac{1}{n+1}\bigr) > 0$. Par ailleurs $f_{n}(x) \rightarrow = \vert x\vert$ pour tout $x$. La limite simple est donc $f = \vert \cdot \vert$, qui
+n'est pas dérivable en $0$ (taux d'accroissement valant $1$ à droite et $-1$ à gauche). $\square$
 
-**Commentaire.** On peut aussi prendre $f_{n}(x) = \frac{1}{n} ln(e + e )$ ; l'écueil est de proposer une
+**Commentaire.** On peut aussi prendre $f_{n}(x) = \frac{1}{n} ln(e^{nx} + e^{-nx})$ ; l'écueil est de proposer une
 suite dont la limite n'est pas convexe, ce qui contredirait la question 2.
 
 **Question 4**
@@ -125,8 +129,8 @@ Soit $\epsilon > 0$. Comme $f$ est dérivable en $x$, on peut **d'abord** fixer 
 
 $\frac{f(x) - f(x - h)}{h} \geqslant f^{\prime}(x) - \epsilon$ et $\frac{f(x + h) - f(x)}{h} \leqslant f^{\prime}(x) + \epsilon.$
 
-Cune r $h$ anégta $n$ nt dteélsoqrume,aipso **fi** u **g** r **é** $n$, l $\geqslant$ a c $n$ on,vergence simple $f_{n} \rightarrow f$ en les trois points $x - h$, $x$, $x + h$ fournit
-$0 0$
+Ce $h$ étant désormais **figé**, la convergence simple $f_{n} \rightarrow f$ en les trois points $x - h$, $x$, $x + h$ fournit
+un rang $n_{0}$ tel que, pour $n \geqslant n_{0}$,
 
 $\frac{f_{n}(x) - f_{n}(x - h)}{h} \geqslant \frac{f(x) - f(x - h)}{h} - \epsilon$ et $\frac{f_{n}(x + h) - f_{n}(x)}{h} \leqslant \frac{f(x + h) - f(x)}{h} + \epsilon.$
 
@@ -137,8 +141,8 @@ $f^{\prime}(x) - 2\epsilon \leqslant f_{n}^{\prime}(x) \leqslant f^{\prime}(x) +
 c'est-à-dire $\vert f_{n}^{\prime}(x) - f^{\prime}(x)\vert \leqslant 2\epsilon$. Donc $f_{n}^{\prime}(x) \rightarrow f^{\prime}(x)$. $\square$
 
 **Commentaire.** Le piège est d'échanger d'emblée $lim_{n}$ et $lim_{h}$ : il faut impérativement figer $h$
-**a** sa **v** i **a** t **n** p **t** adseenfaciorreetqenuder $\bigl($ e $fn_{\prime}($ v $x$ e$)$ r $\bigr)$ s lc'ionnfivneir.geC,'eesttl'aounssnieppoeuurtqudooinlcapraésdaécctriioren $l$ e $i$ n $m\epsilon fe_{\prime}$ s $($ t $x$ i$)$ ci;llae bqounannetifi:coantenuer
-$n n n n$
+**avant** de faire tendre $n$ vers l'infini. C'est aussi pourquoi la rédaction en $\epsilon$ est ici la bonne : on ne
+sait pas encore que $\bigl(f_{n}^{\prime}(x)\bigr)_{n}$ converge, et l'on ne peut donc pas écrire $lim_{n} f_{n}^{\prime}(x)$ ; le quantificateur
 « pour tout $n \geqslant n_{0}$ » dispense de nommer une limite qui n'existe pas encore.
 
 **Question 5**
@@ -148,8 +152,9 @@ $n n n n$
 
 **Rédaction.** La matrice hessienne de $g$ en $x$ est symétrique par le théorème de Schwarz, $g$
 étant de classe $\mathcal{C}^{2}$. Soit $u \in \mathbb{R}^{d}$ et $\psi : t \mapsto g(x + tu)$, de classe $\mathcal{C}^{2}$ sur $\mathbb{R}$. Pour $\alpha \in [0,1]$ et
-$s\psi$ p$,$ o $(t\alpha$ in $s\in$ ts $+s\mathbb{R}(<$, $1 x-t$, $+\alpha)(t\alpha) s\leqslant+\alpha\psi(1(s-) +\alpha)(t1)u-=\alpha)\psi\alpha\left(tx) +$: $\psi su$ e$)$ st $+$ co $(1$ nv$-$ ex $\alpha$ e.$)($ P $x$ a $+$ r l $t$ a $u$ q$)$,uedsotniocnl1a acpopnlviqexuiéteé àde $\psi g$ enddoneunxe
-
+$s,t \in \mathbb{R}$, $x + (\alpha s + (1 - \alpha)t)u = \alpha\left(x + su) + (1 - \alpha)(x + tu)$, donc la convexité de $g$ donne
+$\psi(\alpha s + (1 - \alpha)t) \leqslant \alpha\psi(s) + (1 - \alpha)\psi t)$ : $\psi$ est convexe. Par la question 1 appliquée à $\psi$ en deux
+points $s < t$,
 $\psi^{\prime}(s) \leqslant \frac{\psi(t) - \psi(s)}{t - s} \leqslant \psi^{\prime}(t),$
 
 donc $\psi^{\prime}$ est croissante et $\psi^{\prime\prime} \geqslant 0$. Or la règle de dérivation composée donne
@@ -162,8 +167,8 @@ symétrique positive. $\square$
 **Question 6**
 
 **Stratégie.** La réciproque par le même segment : on paramètre le segment $[x,y]$ et on applique le
-critère de convexité en dimensi $o_{d}$ n $1$. $\bigl( \bigr) 2$
-**Rédaction.** Soient $x,y \in \mathbb{R}$ et $\psi(t) = g x+t(y -x)$ pour $t \in [0,1]$, de classe $\mathcal{C}$ . Le calcul de
+critère de convexité en dimension $1$.
+**Rédaction.** Soient $x,y \in \mathbb{R}^{d}$ et $\psi(t) = g\bigl(x+t(y -x)\bigr)$ pour $t \in [0,1]$, de classe $\mathcal{C}^{2}$. Le calcul de
 la question 5 donne
 $\psi^{\prime\prime}(t) =^{t}(y - x)\nabla^{2}g\bigl(x + t(y - x)\bigr)(y - x) \geqslant 0$
 
@@ -194,7 +199,8 @@ En dérivant terme à terme la somme finie, $\frac{\partial Z}{\partial\lambda_{
 $\frac{\partial\varphi}{\partial\lambda_{i}}(\lambda) = \frac{1}{Z(\lambda)} \frac{\partial Z}{\partial\lambda_{i}}(\lambda) = \frac{\mathbb{E}[X_{i}e ]}{\mathbb{E}[e^{\lambda\cdot X}]}$
 $\lambda\cdot X$
 
-En dérivant encore, avec $\frac{\partial^{2}Z}{\partial\lambda_{i}\partial\lambda_{j}} = \mathbb{E}[X_{i}X_{j}e^{\lambda\cdot X}]$ et la formule $\partial_{j}\bigl(\frac{\partial_{i}Z}{Z}\bigr) = \frac{\partial_{ij}Z}{Z}^{2} - \frac{\partial_{i}Z \partial_{j}Z}{Z^{2}}$ :
+$2$
+En dérivant encore, avec $\frac{\partial^{2}Z}{\partial\lambda_{i}\partial\lambda_{j}} = \mathbb{E}[X_{i}X_{j}e^{\lambda\cdot X}]$ et la formule $\partial_{j}\bigl(\frac{\partial_{i}Z}{Z}\bigr) = \frac{\partial_{ij}Z}{Z} - \frac{\partial_{i}Z \partial_{j}Z}{Z^{2}}$ :
 
 $\frac{\partial^{2}\varphi}{\partial\lambda_{i}\partial\lambda_{j}}(\lambda) = \frac{\mathbb{E}[X_{i}X_{j}e ]}{\mathbb{E}[e^{\lambda\cdot X}]} - \frac{\mathbb{E}[X_{i}e ]}{\mathbb{E}[e^{\lambda\cdot X}]} \cdot \frac{\mathbb{E}[X_{j}e ]}{\mathbb{E}[e^{\lambda\cdot X}]}$
 $\lambda\cdot X \lambda\cdot X \lambda\cdot X$
@@ -212,15 +218,15 @@ inclinée (tiltée) par $e^{\lambda\cdot X}$ ; une covariance est positive, et l
 **Rédaction.** Fixons $\lambda \in \mathbb{R}^{d}$ et définissons, pour toute fonction $f$ sur $V$ ,
 
 $\mathbb{E}$
-$\mathbb{E}[f(X)] := \frac{\bigl[f(X)e^{\lambda\cdot X}\bigr]}{\mathbb{E}\bigl[e\lambda\cdot X\bigr]}.$
-$\widetilde$
+$\widetilde{\mathbb{E}}[f(X)] := \frac{\bigl[f(X)e^{\lambda\cdot X}\bigr]}{\mathbb{E}\bigl[e\lambda\cdot X\bigr]}.$
 
-C'est bien une espérance : elle correspond à la loi de probabilité $p_{v} = p_{v}e^{\lambda\cdot v}/Z(\lambda)$ sur $V$ , dont les
-poids sont positifs et de somme $1$. La question 7 se réécrit $\frac{\partial^{2}\varphi}{\partial\lambda_{i}\partial\lambda_{j}}(\lambda\widetilde{)}= \mathbb{E}[X_{i}X_{j}]-\mathbb{E}[X_{i}]\mathbb{E}[X_{j}]$. Donc,
-$d \widetilde \widetilde \widetilde$
-pour $u \in \mathbb{R}$ , par bilinéarité,
+C'est bien une espérance : elle correspond à la loi de probabilité $\widetilde{p}_{v} = p_{v}e^{\lambda\cdot v}/Z(\lambda)$ sur $V$ , dont les
+poids sont positifs et de somme $1$. La question 7 se réécrit $\frac{\partial^{2}\varphi}{\partial\lambda_{i}\partial\lambda_{j}}(\lambda) = \widetilde{\mathbb{E}}[X_{i}X_{j}]-\widetilde{\mathbb{E}}[X_{i}]\widetilde{\mathbb{E}}[X_{j}]$. Donc,
 
-$tu\nabla^{2}\varphi(\lambda)u = \sum_{i,j}u_{i}u_{j}\Bigl(\mathbb{E}\widetilde[X_{i}X_{j}] - \mathbb{E}\widetilde[X_{i}]\mathbb{E}\widetilde[X_{j}]\Bigr) = \mathbb{E}\widetilde\bigl[(u \cdot X)^{2}\bigr] - \Bigl(\mathbb{E}\widetilde[u \cdot X]\Bigr)^{2} = V\widetilde ar(u \cdot X) \geqslant 0,$
+pour $u \in \mathbb{R}^{d}$, par bilinéarité,
+
+$t 2 \Bigl( \Bigr) \bigl[ 2\bigr] \Bigl( \Bigr)^{2}$
+$u\nabla \varphi(\lambda)u = \sum_{i,j}u_{i}u_{j} \widetilde{\mathbb{E}}[X_{i}X_{j}] - \widetilde{\mathbb{E}}[X_{i}]\widetilde{\mathbb{E}}[X_{j}] = \widetilde{\mathbb{E}} (u \cdot X) - \widetilde{\mathbb{E}}[u \cdot X] = \widetilde{Var}(u \cdot X) \geqslant 0,$
 
 une variance étant toujours positive. La hessienne de $\varphi$ est donc symétrique positive en tout point
 ; $\varphi$ étant de classe $\mathcal{C}^{2}$ (question 7), la question 6 donne la convexité de $\varphi$. $\square$
@@ -236,7 +242,9 @@ plus sûr que de tenter Cauchy–Schwarz coordonnée par coordonnée.
 est le produit des espérances.
 **Rédaction.** Pour $\beta = 0$, $H_{N}(0,h,a) = h\sum_{i=1}^{N} a_{i}$, donc
 
-$Z_{N}(0,h) = \mathbb{E}\Bigl[exp\Bigl(h\sum_{i=1}^{N}\sigma_{i}\Bigr)\Bigr] = \mathbb{E}\Bigl[\prod_{i=1}^{h\sigma}^{N}e i\Bigr] = \prod_{i=1}^{N}\mathbb{E}\bigl[e^{h\sigma_{i}}\bigr],$
+$N$
+$Z_{N}(0,h) = \mathbb{E} exp h\sum_{i=1}^{N}\sigma_{i} = \mathbb{E} \prod_{i=1}^{h\sigma}e = \prod_{i=1}^{N}\mathbb{E} e ,$
+$\Bigl[ \Bigl( \Bigr)\Bigr] \Bigl[ i\Bigr] \bigl[ h_{\sigma_{i}}\bigr]$
 
 l'échange étant licite car les $\sigma_{i}$ sont mutuellement indépendantes (et toutes les variables sont
 bornées). Or $\mathbb{E}[e^{h\sigma_{i}}] = \frac{1}{2}e^{h} + \frac{1}{2}e^{-h} = ch(h)$. Donc $Z_{N}(0,h) = ch(h)^{N}$, ce qui donne immédiatement
@@ -251,7 +259,8 @@ $\square$
 alors telle quelle.
 **Rédaction.** Posons
 
-$Y^{(N)} = \Bigl(\sum_{i=1}^{N-1}\sigma_{i}\sigma_{i+1} + \sigma_{N}\sigma_{1} , \sum_{i=1}^{N}\sigma_{i}\Bigr) \in \mathbb{R}^{2}.$
+$Y = \sum_{i=1}^{N-1}\sigma_{i}\sigma_{i+1} + \sigma_{N}\sigma_{1} , \sum_{i=1}^{N}\sigma_{i} \in \mathbb{R} .$
+$(_{N)} \Bigl( \Bigr) 2$
 
 C'est une variable aléatoire à valeurs dans un ensemble fini de $\mathbb{R}^{2}$ (les $\sigma_{i}$ ne prennent que les valeurs
 $\pm1$, donc $Y^{(N)}$ prend au plus $2^{N}$ valeurs). Avec $\lambda = (\beta,h)$, on a exactement $H_{N}(\beta,h,X^{(N)}) =$
@@ -269,7 +278,9 @@ l'ensemble des valeurs.
 
 **Stratégie.** Calculer trace et déterminant, écrire le polynôme caractéristique, et simplifier le
 discriminant : c'est cette simplification qui prouve qu'il est strictement positif.
-**Rédaction.** La matrice $A = \bigl(ee_{-\beta-h}^{\beta-h} ee_{\beta+h}^{-\beta+h}\bigr)$ vérifie
+$\bigl( e^{\beta-h} e^{-\beta+h}\bigr)$
+**Rédaction.** La matrice $A = -_{\beta-h} \beta_{+h}$ vérifie
+$e e$
 
 $trA = e^{\beta-h} + e^{\beta+h} = 2e^{\beta} ch(h), detA = e^{\beta-h}e^{\beta+h} - e^{-\beta+h}e^{-\beta-h} = e^{2\beta} - e^{-2\beta} = 2sh(2\beta).$
 
@@ -277,7 +288,8 @@ Son polynôme caractéristique est donc $\chi(t) = t^{2} - 2e^{\beta} ch(h)t + 2
 
 $\Delta = 4e^{2\beta} ch^{2}(h) - 8sh(2\beta) = 4\Bigl(e^{2\beta} ch^{2}(h) - \bigl(e^{2\beta} - e^{-2\beta}\bigr)\Bigr)$
 
-$= 4\Bigl(e^{2\beta}\bigl(ch^{2}(h) - 1\bigr) + e^{-2\beta}\Bigr) = 4\Bigl(e^{2\beta} sh^{2}(h) + e^{-2\beta}\Bigr),$
+$\Bigl( 2_{\beta}\bigl( 2 \bigr) -_{2\beta}\Bigr) \Bigl( 2_{\beta} 2 -_{2\beta}\Bigr)$
+$= 4 e ch (h) - 1 + e = 4 e sh (h) + e ,$
 
 en utilisant $ch^{2} -sh^{2} = 1$. Comme $e^{-2\beta} > 0$, on a $\Delta > 0$ : $A$ admet deux valeurs propres réelles
 distinctes. La plus grande est
@@ -297,12 +309,14 @@ pour $\beta \geqslant 0$ : les deux valeurs propres sont alors positives, ce qui
 termes en $h$.
 **Rédaction.** Par définition $B_{s,t} = exp(\beta st + hs)$, donc
 
-$\Bigl(\prod_{i=1}^{N-1}B_{a_{i},a_{i+1}}\Bigr)B_{a_{N},a1} = exp\Bigl(\sum_{i=1}^{N-1}\bigl(\beta a_{i}a_{i+1} + ha_{i}\bigr) + \beta a_{N}a_{1} + ha_{N}\Bigr).$
+$\prod_{i=1}^{N-1}B_{a_{i},a_{i+1}} B_{a_{N},a1} = exp \sum_{i=1}^{N-1} \beta a_{i}a_{i+1} + ha_{i} + \beta a_{N}a_{1} + ha_{N} .$
+$\Bigl( \Bigr) \Bigl( \bigl( \bigr) \Bigr)$
 
 Le premier indice de chaque facteur fournit un terme $ha_{i}$ : les $N - 1$ premiers facteurs donnent
 $h(a_{1} + \cdot\cdot\cdot + a_{N-1})$ et le dernier facteur $B_{a_{N},a1}$ donne $ha_{N}$. Au total l'exposant vaut
 
-$\beta\Bigl(\sum_{i=1}^{N-1}a_{i}a_{i+1}\Bigr) + \beta a_{N}a_{1} + h\sum_{i=1}^{N}a_{i} = H_{N}(\beta,h,a),$
+$\beta \sum_{i=1}^{N-1}a_{i}a_{i+1} + \beta a_{N}a_{1} + h\sum_{i=1}^{N}a_{i} = H_{N}(\beta,h,a),$
+$\Bigl( \Bigr)$
 
 d'où $exp\bigl(H_{N}(\beta,h,a)\bigr) = \Bigl(\prod_{i=1}^{N-1} B_{a_{i},a_{i+1}}\Bigr)B_{a_{N},a1}$. $\square$
 
@@ -331,14 +345,14 @@ $Z_{N}(\beta,h) = \mathbb{E}\bigl[e^{H_{N}(\beta,h,X^{(N)})}\bigr] = 2^{-N} \sum
 
 Indexons lignes et colonnes par $(-1,+1)$ dans cet ordre, et notons $B$ la matrice de coefficients
 $(B_{s,t})_{s,t\in\{-1,1\}}$ :
-$B = \bigl(BB_{+1,-1}^{-1,-1} BB_{+1,+1}^{-1,+1}\bigr) = \bigl(ee_{-\beta+h}^{\beta-h} ee_{\beta+h}^{-\beta-h}\bigr) =^{t}A.$
-
+$\bigl(B_{-1,-1} B_{-1,+1}\bigr) \bigl( e^{\beta-h} e^{-\beta-h}\bigr) t$
+$B = = -_{\beta+h} \beta_{+h} = A.$
+$B_{+1,-1} B_{+1,+1} e e$
 Or, par définition du produit matriciel itéré, pour tout $s \in \{-1,1\}$,
 $(B^{N})_{s,s} = \sum_{a2,...,a_{N}} B_{s,a2}B_{a2,a3} \cdot\cdot\cdot B_{a_{N},s},$
 
-si $\bigl($ b $i_{t}$ en $q_{N}$ u $\bigr)$'en so $\bigl(m_{t}$ m $a_{N}$ nt $\bigr)$ sur $s =_{N}a_{1}$ : $tr(B^{N}) = \sum_{a\in\{-1,1\}}N \bigl(\prod_{i=1}^{N-1} B_{a_{i},a_{i+1}}\bigr)B_{a_{N},a1}$. Enfin $tr(B^{N}) =$
-
-$tr ( A) = tr (A ) = tr(A )$. D'où
+si bien qu'en sommant sur $s = a_{1}$ : $tr(B^{N}) = \sum_{a\in\{-1,1\}}N \bigl(\prod_{i=1}^{N-1} B_{a_{i},a_{i+1}}\bigr)B_{a_{N},a1}$. Enfin $tr(B^{N}) =$
+$tr\bigl((^{t}A)^{N}\bigr) = tr\bigl(^{t}(A^{N})\bigr) = tr(A^{N})$. D'où
 
 $Z_{N}(\beta,h) = 2^{-N} tr\bigl(A^{N}\bigr)$
 
@@ -357,7 +371,8 @@ avec $\lambda > \mu$. $A$ étant diagonalisable (deux valeurs propres distinctes
 $\lambda^{N} + \mu^{N}$. Pour $\beta \geqslant 0$, $\lambda\mu = detA = 2sh(2\beta) \geqslant 0$ et $\lambda > 0$ (somme de $e^{\beta} chh > 0$ et d'une racine
 positive), donc $\mu \geqslant 0$, et ainsi $0 \leqslant \mu < \lambda$, c'est-à-dire $\vert\mu/\lambda\vert < 1$. Alors
 
-$F_{N}(\beta,h) = \frac{1}{N} ln\Bigl(2^{-N}\lambda^{N}\Bigl(1 + \bigl(\frac{\mu}{\lambda}\bigr)^{N}\Bigr)\Bigr) = -ln2 + ln\lambda + \frac{1}{N} ln\Bigl(1 + \bigl(\frac{\mu}{\lambda}\bigr)^{N}\Bigr).$
+$F_{N}(\beta,h) = \frac{1}{N} ln 2 \lambda 1 + \frac{\mu}{\lambda} = -ln2 + ln\lambda + \frac{1}{N} ln 1 + \frac{\mu}{\lambda} .$
+$\Bigl( -_{N} N\Bigl( \bigl( \bigr)N\Bigr)\Bigr) \Bigl( \bigl( \bigr)N\Bigr)$
 
 Comme $(\mu/\lambda)^{N} \rightarrow 0$, le dernier terme tend vers $\frac{1}{N} ln(1) = 0$ (et même $O(1/N)$). D'où
 
@@ -384,15 +399,18 @@ $(\beta,h) \mapsto e^{\beta} ch(h)$ l'est aussi. Donc $\lambda$ est de classe $\
 
 **Question 16**
 
-e **S** t **tr** d **a** é **t** ri **é** v **g** a **i** b **e** l**.** esR $\bigl($ e $F$ con $($ n $\beta$ a$,$ î $\cdot$ t$)$ r $\bigr)$ e $m$, $d_{N}$ on $=$ t l $\partial a_{h}F$ li $m_{N}$,itpeusiismapplepleiqstuedrérlaivaqbuleestpioanr l4a àqulaesstuiointe1d5e. fonctions convexes
-$N N$
+**Stratégie.** Reconnaître $m_{N} = \partial_{h}F_{N}$, puis appliquer la question 4 à la suite de fonctions convexes
+et dérivables $\bigl(F_{N}(\beta,\cdot)\bigr)_{N}$, dont la limite simple est dérivable par la question 15.
+
 **Rédaction.** À $\beta$ fixé, $Z_{N}(\beta,h) = \mathbb{E}\bigl[e^{H_{N}(\beta,h,X^{(N)})}\bigr]$ est une somme finie et $\partial_{h}H_{N}(\beta,h,a) =$
 $\sum_{i=1}^{N} a_{i}$, donc, en dérivant sous la somme finie,
 
-$\frac{\partial Z_{N}}{\partial h}(\beta,h) = \mathbb{E}\Bigl[\Bigl(\sum_{i=1}^{N}\sigma_{i}\Bigr)e^{H_{N}(\beta,h,X^{(N)})}\Bigr],$ d'où $\frac{\partial F_{N}}{\partial h}(\beta,h) = \frac{1}{N} \frac{\partial_{h}Z_{N}}{Z_{N}} = m_{N}(\beta,h).$
+$\frac{\partial Z_{N}}{\partial h}(\beta,h) = \mathbb{E} \sum_{i=1}^{N}\sigma_{i} e ,$ d'où $\frac{\partial F_{N}}{\partial h}(\beta,h) = \frac{1}{N} \frac{\partial_{h}Z_{N}}{Z_{N}} = m_{N}(\beta,h).$
+$\Bigl[\Bigl( \Bigr) H_{N(\beta,h,X}(N)_{)}\Bigr]$
 
-P $f$ en $($ ot $h$ sro$)$ anî $=$ nse $fl$ l $n^{N}$ a $\lambda$ c $(=$ o $\beta$ n$,$ v $Fh$ e$)^{N}$ x$-$ i $($ t $\beta$ é $l,n\cdot$ d$)2$ e $:$ c(hq $\mathbb{R}$ auqe $\rightarrow$ suteior $\mathbb{R}$ nes.1tr4iC)c.thiaoLqnauàequu $f$ e $n^{N}$ setiedosrntoi1ct5eo)navesetsxuderéer(iqqvuuaebeslte $f$ i,oneestt1 $f$ 0 $d_{N}$ é:r $\rightarrow$ ivlaa $f$ blcesoinmevnpelxteiomtuéetns $h$ tu.rav $\mathbb{R}$ Lea $c^{2}$
-
+Posons $f_{N} = F_{N}(\beta,\cdot) : \mathbb{R} \rightarrow \mathbb{R}$. Chaque $f_{N}$ est convexe (question 10 : la convexité sur $\mathbb{R}^{2}$
+entraîne la convexité de chaque restriction à une droite) et dérivable, et $f_{N} \rightarrow f$ simplement avec
+$f(h) = ln\lambda(\beta,h) - ln2$ (question 14). La question 15 assure que $f$ est dérivable en tout $h$. La
 question 4 donne alors $f_{N}^{\prime}(h) \rightarrow f^{\prime}(h)$, c'est-à-dire
 
 $N_{\rightarrow}lim_{+\infty}m_{N}(\beta,h) = \frac{\partial}{\partial h} ln\bigl(\lambda(\beta,h)\bigr)$
@@ -409,14 +427,21 @@ qui dérive « sous la limite » sans invoquer la question 4 perd l'essentiel.
 qui s'évanouit.
 **Rédaction.** D'après la question 11,
 
-$g_{\beta}(h) = ln\lambda(\beta,h) - \beta = ln\Bigl(e^{-\beta}\lambda(\beta,h)\Bigr) = ln\Bigl(ch(h) + \sqrt{sh^{2}(h) + e^{-4\beta}}\Bigr),$
+$\sqrt{sh^{2}(h) + e^{-4\beta}}$
+$\Bigl( -_{\beta} \Bigr) \Bigl( \Bigr)$
+$g_{\beta}(h) = ln\lambda(\beta,h) - \beta = ln e \lambda(\beta,h) = ln ch(h) + ,$
 
 $-_{\beta}\sqrt{sh^{2} h + e^{-4\beta}}_{2}$
-cpeenustiisfeqoruns)ec,t $e$ i $eo^{-}n^{4}s^{\beta}$ s $\rightarrow$ o $en^{2\beta}$ t $0s$,c $h$ oent $h$ tpina $+$ ure $e$ c $s^{-}$ o$,^{2}$ n $l^{\beta}$ t'ainr $=$ guuit $\surd$ mé ednet $\surd$ du $\cdot$ p $ln$ uisétda.ent $l$ F $n$ mix(ilonenossraé $h$ rpgua $\in$ rm $c\mathbb{R}$ e $h$ n.t $h$ sQ $\geqslant$ reus $1$ at)nad:nt $\beta$ da $\rightarrow$ ns $+$ de $\infty$ s v(oliesinloanggesdoeùs
+puisque $e e^{2\beta} sh h + e^{-2\beta} = \surd$ . Fixons $h \in \mathbb{R}$. Quand $\beta \rightarrow +\infty$ (le long des
+$-_{4\beta} \surd$
+entiers), $e \rightarrow 0$, et par continuité de $\cdot$ puis de $ln$ (les arguments restant dans des voisinages où
+ces fonctions sont continues, l'argument du $ln$ étant minoré par $chh \geqslant 1$) :
 
-$g_{\beta}(h) -_{\beta}-_{\rightarrow}--_{+}-_{\infty}\rightarrow ln\Bigl(ch(h) + \sqrt{sh^{2}(h)}\Bigr) = ln\bigl(ch(h) + \vert sh(h)\vert\bigr).$
+$\sqrt{sh^{2}(h)}$
+$g_{\beta}(h) -_{\beta}-_{\rightarrow}--_{+}-_{\infty}\rightarrow ln\Bigl(ch(h) + \Bigr) = ln\bigl(ch(h) + \vert sh(h)\vert\bigr).$
 
-$l$ O $n$ r $\bigl(ec_{\vert}h_{h}(_{\vert}\bigr)h)=+\vert h\vert\vert s$: $h(h)\vert = ch(\vert h\vert) + sh(\vert h\vert) = e^{\vert h\vert}$ (le $ch$ est pair, et $\vert shh\vert = sh\vert h\vert$). Donc $g_{\beta}(h) \rightarrow$
+Or $ch(h) + \vert sh(h)\vert = ch(\vert h\vert) + sh(\vert h\vert) = e^{\vert h\vert}$ (le $ch$ est pair, et $\vert shh\vert = sh\vert h\vert$). Donc $g_{\beta}(h) \rightarrow$
+$ln\bigl(e^{\vert h\vert}\bigr) = \vert h\vert$ :
 
 $(g_{\beta})_{\beta\in\mathbb{N}}$ converge simplement vers $h \mapsto \vert h\vert$
 
@@ -424,15 +449,15 @@ $\square$
 
 **Question 18**
 
-**S** 4 **t** d **r** o **a** n **t** n **ég** e **i** l **e** a**.** lCimhiatqeueen $gt_{\beta}$ ouestt $h$ co$/=$ nv $0$ ex. eEent d $0$ é,rilvaapbaler,itléa tlrimanitcehe $\vert$. $\cdot \vert$ Leastnodnér-iuvnaibfolermhiotrés vdieen $0$ t :enlasuqitueesdt'iuonn
-
+**Stratégie.** Chaque $g_{\beta}$ est convexe et dérivable, la limite $\vert \cdot \vert$ est dérivable hors de $0$ : la question
+4 donne la limite en tout $h /= 0$. En $0$, la parité tranche. La non-uniformité vient ensuite d'un
 argument de continuité.
 **Rédaction.** Chaque $g_{\beta}$ est dérivable (question 15) et convexe : en effet $h \mapsto ln\lambda(\beta,h)$ est, par
 la question 14, la limite simple des fonctions convexes $h \mapsto F_{N}(\beta,h) + ln2$, donc est convexe par la
 question 2 ; retrancher la constante $\beta$ ne change rien.
-quesLtiimonite4 ednon $h$ ne$/=$ d $0$ o.ncL $ga_{\prime} ($ li $h$ m$)$ i $\rightarrow$ te s $s$ i $g$ m $n($ p $h$ le$)$. $h \mapsto \vert h\vert$ est dérivable en tout $h /= 0$, de dérivée $sgn(h)$. La
+Limite en $h /= 0$. La limite simple $h \mapsto \vert h\vert$ est dérivable en tout $h /= 0$, de dérivée $sgn(h)$. La
+question 4 donne donc $g_{\beta}^{\prime}(h) \rightarrow sgn(h)$.
 
-$\beta$
 Limite en $h = 0$. La fonction $\lambda(\beta,\cdot)$ est paire ( $ch$ est paire et $sh^{2}$ aussi), donc $g_{\beta}$ est paire et
 dérivable en $0$ : $g_{\beta}^{\prime}(0) = 0$ pour tout $\beta$. La limite en $0$ vaut donc $0$.
 Ainsi $(g_{\beta}^{\prime})_{\beta\in\mathbb{N}}$ converge simplement vers
@@ -445,8 +470,8 @@ La convergence n'est pas uniforme : chaque $g_{\beta}^{\prime}$ est continue sur
 question 15) ; si la convergence était uniforme, la limite $\ell$ serait continue comme limite uniforme de
 fonctions continues. Or $\ell$ est discontinue en $0$ ( $lim_{0}+ \ell = 1 /= 0 = \ell(0)$). Contradiction. $\square$
 
-$2 h \mapsto \vert hg\vert_{0}$ (limite)
-
+$h \mapsto \vert h\vert$ (limite)
+$2 g_{0}$
 $g_{1}$
 $g_{3}$
 
@@ -456,21 +481,24 @@ $0$
 $-2.5 -2 -1.5 -1 -0.5 0 0.5 1 1.5 2 2.5$
 $h$
 
-Fqcouigiinusra»eust3ee:fdQoerum$-$ ees $1$ teioànn $+0$ s $1$ 1:.7c–Ch1a'8eqsu:te $g$ p $g^{\beta}r_{\beta}($ é $h$ cyi$)$ sée $=$ mst $l$ e $n$ pnl $\bigl($ ta $c$ tc $h$ ee $h$ (q $g$ u $+_{\beta}^{\prime}$ i $(\sqrt{sh^{2} h + e^{-4\beta}}0$ in$)$ t $=$ erd $0$ itpalar cpoanrvi $\bigr)$ teécr)og,neanvlceoerrgsueqnsuiifemorlpamleleimmdeeintsetdyvéerarisvué $\vert$ ne $h$ es $\vert$..pLenet«e
+$\sqrt{sh^{2} h + e^{-4\beta}}$
+Figure 3: Questions 17–18 : $g_{\beta}(h) = ln\bigl(chh + \bigr)$ converge simplement vers $\vert h\vert$. Le «
+coin » se forme en $0$ : chaque $g_{\beta}$ y est plate ( $g_{\beta}^{\prime}(0) = 0$ par parité), alors que la limite y a une pente
+qui saute de $-1$ à $+1$. C'est précisément ce qui interdit la convergence uniforme des dérivées.
 ## Troisième partie — champ moyen (Curie–Weiss) et transition de
 ## phase
 
 **Question 19**
 
-**Stratégie.** Le seul point délicat est $uln_{-}u \rightarrow 0$ quan $d_{+}u \rightarrow 0^{+}$ ; l'autre terme tend vers $1 \cdot ln1 = 0$.
-
-**Rédaction.** Étudions la limite en $1$ (celle en $-1$ s'en déduit car $I$ est paire : $I(-x) = I(x)$).
-Pp $x$ ao $\rightarrow$ rsocn$-$ rso $1$ i $p_{+}$ ss.a $=$ nLc $a^{\frac{1+x}{2}}$ efcoonemcttpi $q$ oanr $=$ é $I$ e$,^{\frac{1-x}{2}}$ s $q$ e $l$ p $n$.r $q$ oQl $\rightarrow$ ounagn $0$ ed. dA $x$ oin $\rightarrow$ ncsip $1Ia^{-}$ r $($, $x$ c$)p$ on $\rightarrow\rightarrow$ tin $01$ uqidtuéoanencnd $p$ p $xl$ o $n$ s $\rightarrow$ a $p$ n $\rightarrow$ t $1^{-}$, $1$ e $\cdot$ t $ln$ d $1$ e m $=$ ê $0$ m;e e $I$ t $(xq)\rightarrow\rightarrow00^{+}$ qduoanncd,
+**Stratégie.** Le seul point délicat est $ulnu \rightarrow 0$ quand $u \rightarrow 0^{+}$ ; l'autre terme tend vers $1 \cdot ln1 = 0$.
+**Rédaction.** Étudions la limite en $1^{-}$ (celle en $-1^{+}$ s'en déduit car $I$ est paire : $I(-x) = I(x)$).
+Posons $p = \frac{1+x}{2}$ et $q = \frac{1-x}{2}$. Quand $x \rightarrow 1^{-}$, $p \rightarrow 1$ donc $plnp \rightarrow 1 \cdot ln1 = 0$ ; et $q \rightarrow 0^{+}$ donc,
+par croissance comparée, $q lnq \rightarrow 0$. Ainsi $I(x) \rightarrow 0$ quand $x \rightarrow 1^{-}$, et de même $I(x) \rightarrow 0$ quand
+$x \rightarrow -1^{+}$. La fonction $I$ se prolonge donc par continuité en posant
 
 $I(-1) = I(1) = 0$
 
-(et de même $I(\pm1) = ln2$ pour la normalisation relative, cf. la remarque liminaire). $\square$
-$\widetilde$
+(et de même $\widetilde{I}(\pm1) = ln2$ pour la normalisation relative, cf. la remarque liminaire). $\square$
 
 **Question 20**
 
@@ -478,9 +506,11 @@ $\widetilde$
 **Rédaction.** Si $m$ désigne le nombre d'indices $i \leqslant N$ tels que $\sigma_{i} = 1$, alors $\sum_{i=1}^{N} \sigma_{i} = m - (N -$
 $m) = 2m - N$ et $S_{N} = \frac{2m-N}{N}$. Quand $m$ parcourt $\{0,1,...,N\}$, $S_{N}$ parcourt exactement $M_{N}$.
 Ainsi, pour $x \in/ M_{N}$, $\mathbb{P}[S_{N} = x] = 0$, et pour $x \in M_{N}$, en posant $m = \frac{N(1+x)}{2} \in \{0,...,N\}$, il y a
-$\bigl(D_{m}^{N}$ o $\bigr)$ ncconfigurations réalisant $\{S_{N} = x\}$, chacune de probabilité $2^{-N}$ (indépendance et uniformité).
-
-$\mathbb{P}[S_{N} = x] = \left\{\bigl(_{\frac{N(1+x)}{2}}N \bigr)2^{-N}$ si $x \in M_{N},$
+$\bigl(_{m}^{N}\bigr)$ configurations réalisant $\{S_{N} = x\}$, chacune de probabilité $2^{-N}$ (indépendance et uniformité).
+Donc
+$\bigl( N \bigr)$
+$\left\{ 2^{-N}$ si $x \in M_{N},$
+$\mathbb{P}[S_{N} = x] = \frac{N(1+x)}{2}$
 
 $\left\{0$ sinon.
 
@@ -492,38 +522,41 @@ $\square$
 $\frac{ule}{2\pi n}$
 polynomiaux et disparaissent après division par $N$.
 
-**Rédaction.** (Avec la normalisation $I = I + ln2$, cf. la remarque liminaire : c'est elle qui rend
-l'énoncé cohérent avec la formule admise $\widetilde{p}$ our $g$.)
-
+**Rédaction.** (Avec la normalisation $\widetilde{I}= I + ln2$, cf. la remarque liminaire : c'est elle qui rend
+l'énoncé cohérent avec la formule admise pour $g$.)
 Posons $m_{N} = \frac{N(1+u_{N})}{2}$, de sorte que $\mathbb{P}[S_{N} = u_{N}] = \bigl(_{m_{N}}^{N}\bigr)2^{-N}$. Notons $p_{N} = \frac{m_{N}}{N} = \frac{1+u_{N}}{2} \rightarrow p =$
-$N\frac{1+x}{2}-\in m]0,1\rightarrow[$ e $+$ t $\infty q_{N}$, c $=$ e q $1$ u$-$ i a $pu_{N}$ to $\rightarrow$ ris $q$ e $=$ Sti $\frac{1-x}{2}$ rling $\in$ s$]$ u $0$ r$,1$ le $[$.s Etrnoispafartcitcourliieelrl,esp:our $N$ assez grand, $m_{N} \rightarrow +\infty$ et
-
-$N$
-$\bigl(mNN\bigr) = \frac{N!}{m_{N}!(N - m_{N})!} \sim \frac{(N/e)^{N}}{m_{N} \bigl( \bigr)^{N-m}N}\sqrt{2\pi m_{N}}(m_{N}/e) \sqrt{2\pi(N - m_{N})}\sqrt{2\pi N} (N - m_{N})/e .$
+$\frac{1+x}{2} \in]0,1[$ et $q_{N} = 1 - p_{N} \rightarrow q = \frac{1-x}{2} \in]0,1[$. En particulier, pour $N$ assez grand, $m_{N} \rightarrow +\infty$ et
+$N - m_{N} \rightarrow +\infty$, ce qui autorise Stirling sur les trois factorielles :
+$\sqrt{2\pi N}$
+$= \frac{N!}{m_{N}!(N - m_{N})!} \sim \frac{(N/e)^{N}}{m_{N} \bigl( \bigr)^{N-m}N}\sqrt{2\pi m_{N}} \sqrt{2\pi(N - m_{N})} .$
+$\bigl( N \bigr)$
+$mN (m_{N}/e) (N - m_{N})/e$
 
 Les puissances de $e$ se compensent ( $e^{-N}$ au numérateur contre $e^{-m_{N}}e^{-(N-m_{N})}$ au dénominateur).
 En prenant le logarithme et en divisant par $N$ :
-$\frac{1}{N} ln\bigl(mN_{N}\bigr) = lnN - p_{N} lnm_{N} - q_{N} ln(N - m_{N}) + O\Bigl(\frac{lnN}{N}\Bigr) ,$
-
-$t_{e}\{_{rmes}\}_{e}\{_{n} \sqrt{2\pi\cdot}\}$
+$\bigl( N \bigr) \Bigl( \Bigr)$
+$\frac{1}{N} ln = lnN - p_{N} lnm_{N} - q_{N} ln(N - m_{N}) + O \frac{lnN}{N} ,$
+$m^{N} t_{e}\{_{rmes}\}_{e}\{_{n} \sqrt{2\pi\cdot}\}$
 
 où l'on a utilisé $\frac{m_{N}}{N} = p_{N}$ et $\frac{N-m_{N}}{N} = q_{N}$. Or $lnm_{N} = lnN + lnp_{N}$ et $ln(N - m_{N}) = lnN + lnq_{N}$,
 donc, puisque $p_{N} + q_{N} = 1$,
-$\frac{1}{N} ln\bigl(mN_{N}\bigr) = lnN - (p_{N} + q_{N})lnN - p_{N} lnp_{N} - q_{N} lnq_{N} + o(1) = -p_{N} lnp_{N} - q_{N} lnq_{N} + o(1).$
+$\bigl( N \bigr)$
+$\frac{1}{N} ln = lnN - (p_{N} + q_{N})lnN - p_{N} lnp_{N} - q_{N} lnq_{N} + o(1) = -p_{N} lnp_{N} - q_{N} lnq_{N} + o(1).$
+$m_{N}$
+Comme $p_{N} \rightarrow p \in]0,1[$ et $q_{N} \rightarrow q \in]0,1[$, la continuité de $u \mapsto ulnu$ sur $]0,1[$ donne $\frac{1}{N} ln\bigl(_{m_{N}}^{N}\bigr) \rightarrow$
+$-plnp - q lnq = -I(x)$. Par conséquent
+$\bigl( N \bigr)$
+$-\frac{1}{N} ln\mathbb{P}[S_{N} = u_{N}] = -\frac{1}{N} ln + ln2 -_{N}-_{\rightarrow}--_{+}-_{\infty}\rightarrow I(x) + ln2 = \widetilde{I}(x).$
+$m_{N}$
 
-C$-$ o $p$ m $ln$ m $p$ e$-p_{N}q ln\rightarrow q p=\in-]0I,(x1[)$.etP $qa_{N}$ r c $\rightarrow$ ons $q$ éq $\in$ u$]$ e $0$ n$,$ t $1[$, la continuité de $u \mapsto ulnu$ sur $]0,1[$ donne $\frac{1}{N} ln\bigl(_{m_{N}}^{N}\bigr) \rightarrow$
+$N_{\rightarrow}lim_{+\infty}-\frac{1}{N} ln\mathbb{P}[S_{N} = u_{N}] = \widetilde{I}(x) = I(x) + ln2$
 
-$-\frac{1}{N} ln\mathbb{P}[S_{N} = u_{N}] = -\frac{1}{N} ln\bigl(mN_{N}\bigr) + ln2 -_{N}-_{\rightarrow}--_{+}-_{\infty}\rightarrow I(x) + ln2 = I\widetilde(x).$
-
-$lim -\frac{1}{N} ln\mathbb{P}[S_{N} = u_{N}] = I(x) = I(x) + ln2$
-$N\rightarrow+\infty \widetilde$
 $\square$
 
 **Commentaire.** La constante $ln2$ est le point sensible de la question (cf. la remarque liminaire)
 : le contrôle immédiat est $x = 0$, où $\mathbb{P}[S_{N} = 0] \sim \surd2/(\pi N)$ ne décroît pas exponentiellement, donc
-la limite doit être nulle — ce que donne $I(0) = 0$ et non $I(0) = -ln2$. Signaler l'écart et poursuivre
-avec la normalisation cohérente est la co $\widetilde{n}$ duite attendue ; la suite du sujet n'en dépend pas, $I$ et $I$
-$\widetilde$
+la limite doit être nulle — ce que donne $\widetilde{I}(0) = 0$ et non $I(0) = -ln2$. Signaler l'écart et poursuivre
+avec la normalisation cohérente est la conduite attendue ; la suite du sujet n'en dépend pas, $I$ et $\widetilde{I}$
 ayant mêmes dérivées et mêmes points de maximum.
 
 **Question 22**
@@ -543,8 +576,8 @@ $G_{N}(\beta,h) \geqslant \beta x^{2} + hx + \frac{1}{N} ln\mathbb{P}[S_{N} = x]
 
 $\square$
 **Commentaire.** Combinée à la question 21, cette minoration donne $G_{N}(\beta,h) \geqslant \beta x^{2} + hx -$
-$I(x) - \epsilon$ pour tout $\epsilon > 0$ et tout $N$ assez grand, pour tout $x$, donc $\geqslant sup_{x} \psi_{\beta,h}(x)$ : c'est la moitié
-$\widetilde{«}$ facile » du résultat admis, et elle explique d'où sort la formule pour $g$.
+$\widetilde{I}(x) - \epsilon$ pour tout $\epsilon > 0$ et tout $N$ assez grand, pour tout $x$, donc $\geqslant sup_{x} \psi_{\beta,h}(x)$ : c'est la moitié
+« facile » du résultat admis, et elle explique d'où sort la formule pour $g$.
 
 **Question 23**
 
@@ -552,10 +585,11 @@ $\widetilde{«}$ facile » du résultat admis, et elle explique d'où sort la fo
 
 **Rédaction.** Sur $] - 1,1[$, avec $p = \frac{1+x}{2}$ et $q = \frac{1-x}{2}$,
 
-$I^{\prime}(x) = \frac{1}{2}(lnp + 1) - \frac{1}{2}(lnq + 1) = \frac{1}{2} ln \frac{1 + x}{1 - x}, I^{\prime\prime}(x) = \frac{1}{2}\Bigl(\frac{1}{1 + x} + \frac{1}{1 - x}\Bigr) = \frac{1}{1 - x^{2}}.$
+$I (x) = \frac{1}{2}(lnp + 1) - \frac{1}{2}(lnq + 1) = \frac{1}{2} ln \frac{1 + x}{1 - x}, I (x) = \frac{1}{2} \frac{1}{1 + x} + \frac{1}{1 - x} = \frac{1}{1 - x^{2}}.$
+$\prime \prime_{\prime} \Bigl( \Bigr)$
 
-(Ces expressions sont inchangées si l'on remplace $I$ par $I = I + ln2$.) Donc
-$\widetilde$
+(Ces expressions sont inchangées si l'on remplace $I$ par $\widetilde{I}= I + ln2$.) Donc
+
 $\psi_{\beta,h}^{\prime\prime}(x) = 2\beta - I^{\prime\prime}(x) = 2\beta - \frac{1}{1 - x^{2}}.$
 
 $\bullet$ Si $\beta = 0$ : $\psi^{\prime\prime}(x) = -\frac{1}{1-x^{2}} < 0$ pour tout $x \in] - 1,1[$.
@@ -571,7 +605,9 @@ $\psi_{\beta,h}^{\prime\prime}(x) \leqslant 0 \Leftarrow\Rightarrow \vert x\vert
 
 En résumé :
 
-$\beta \in \Bigl[0, \frac{1}{2}\Bigr] : \psi^{\prime\prime} \leqslant 0$ sur $] - 1,1[ (\psi$ concave$); \beta > \frac{1}{2} : \psi^{\prime\prime} \leqslant 0 \Leftarrow\Rightarrow \vert x\vert \geqslant \sqrt{1 -}\frac{1}{2\beta}$
+$\sqrt{1 -}$
+$\Bigl[ \Bigr] \prime_{\prime} \prime_{\prime}$
+$\beta \in 0, \frac{1}{2} : \psi \leqslant 0$ sur $] - 1,1[ (\psi$ concave$); \beta > \frac{1}{2} : \psi \leqslant 0 \Leftarrow\Rightarrow \vert x\vert \geqslant \frac{1}{2\beta}$
 
 $\square$
 
@@ -591,9 +627,9 @@ $\psi_{\beta,h}(x) - \psi_{\beta,h}(-x) = 2hx > 0$ pour tout $x > 0$ (car $h > 0
 
 Aucun point $x < 0$ ne peut donc être maximum (il est strictement battu par $-x > 0$). Le point $0$
 non plus : $\psi_{\beta,h}^{\prime}(0) = h > 0$, donc $\psi$ est strictement croissante au voisinage de $0$. Enfin $x = 1$ est
-eaxucvluoicsainra $\psi$ g $e^{\prime \beta,h}$ d $($ e $x1)$. $=$ Le $2\beta$ m $x$ a $+$ xi $m_{\prime}h$ u$-m^{\frac{1}{2}}$ e $ln$ s $t^{\frac{1+x}{1-x}}$ don $\rightarrow$ c a$-$ tt $\infty$ eintqueannudn $x$ p $\rightarrow$ oin $1t^{-}$ in, tdéorniecu $\psi$ r deest$]0$ st$,$ r $1$ i $[$ c,toemù e $\psi n^{\prime}$ tsd'aéncnrouilses.ante
-
-Unicité. Sur $] - 1,1[$, $\psi_{\beta,h}(x) = 0 \Leftarrow\Rightarrow \frac{1}{2} ln \frac{1+x}{1-x} = 2\beta x + h \Leftarrow\Rightarrow argth(x) = 2\beta x + h \Leftarrow\Rightarrow x =$
+exclu car $\psi_{\beta,h}^{\prime}(x) = 2\beta x + h - \frac{1}{2} ln \frac{1+x}{1-x} \rightarrow -\infty$ quand $x \rightarrow 1^{-}$, donc $\psi$ est strictement décroissante
+au voisinage de $1$. Le maximum est donc atteint en un point intérieur de $]0,1[$, où $\psi^{\prime}$ s'annule.
+Unicité. Sur $] - 1,1[$, $\psi_{\beta,h}^{\prime}(x) = 0 \Leftarrow\Rightarrow \frac{1}{2} ln \frac{1+x}{1-x} = 2\beta x + h \Leftarrow\Rightarrow argth(x) = 2\beta x + h \Leftarrow\Rightarrow x =$
 $th(2\beta x + h)$. Posons $u(x) = th(2\beta x + h) - x$ sur $[0,1]$. Pour $x \geqslant 0$ et $h > 0$, l'argument $2\beta x + h$ est
 $> 0$ ; or $th$ est concave sur $[0,+\infty[$ ( $th^{\prime\prime} = -2th(1 - th^{2}) \leqslant 0$ sur $[0,+\infty[$), donc $x \mapsto th(2\beta x + h)$
 est concave sur $[0,1]$ (composée d'une fonction concave croissante avec une fonction affine), et $u$ est
@@ -632,15 +668,16 @@ $\beta > \frac{1}{2}$, $0$ devient un minimum local et l'étude de $u(x) = th(2\
 
 **Rédaction.** Ici $\psi_{\beta,0}(x) = \beta x^{2} - I(x)$ est paire, et $\psi_{\beta,0}^{\prime}(0) = 0$.
 
-$\bullet$ Cas $\beta \in \bigl[0, \frac{1}{2}\bigr]$. Par la question 23, $\psi_{\beta,0 \prime}^{\prime\prime}(x) = 2\beta - \frac{1}{1-x^{2}} \leqslant 2\beta - 1 \leqslant 0$ sur $] - 1,1[$, avec
-égalité seulement si $\beta = \frac{1}{2}$ et $x = 0$. Donc $\psi_{\beta,0}$ est décroissante, et même strictement décroissante
+$\bullet$ Cas $\beta \in \bigl[0, \frac{1}{2}\bigr]$. Par la question 23, $\psi_{\beta,0}^{\prime\prime}(x) = 2\beta - \frac{1}{1-x^{2}} \leqslant 2\beta - 1 \leqslant 0$ sur $] - 1,1[$, avec
+égalité seulement si $\beta = \frac{1}{2}$ et $x = 0$. Donc $\psi_{\beta,0}^{\prime}$ est décroissante, et même strictement décroissante
 (sa dérivée est $< 0$ sauf en au plus un point). Comme $\psi_{\beta,0}^{\prime}(0) = 0$, on a $\psi^{\prime} > 0$ sur $]-1,0[$ et $\psi^{\prime} < 0$
 sur $]0,1[$ : $\psi_{\beta,0}$ est strictement croissante puis strictement décroissante, donc atteint son maximum
 en $0$ et seulement en $0$. On pose $x^{\ast}(\beta,0) = 0$.
 $\bullet$ Cas $\beta > \frac{1}{2}$. On a $\psi_{\beta,0}^{\prime\prime}(0) = 2\beta - 1 > 0$ : le point critique $0$ est un minimum local strict,
 donc n'est pas un maximum global (il existe des $x$ voisins de $0$ avec $\psi(x) > \psi(0)$). Par ailleurs
-nL $\psi$ u $e^{\prime \beta}l^{,0}$,m $($ o $x$ aù$)$ xi $\rightarrow$ m $\psi_{\prime}$ um$-$ s'a, $\infty$ nantqutueleiann:tdp $xx$ ar $=\rightarrow$ co $t$ n $h1$ t $(^{-}$ i $2$ n, $\beta$ ud $x$ ito$)$ én. csuÉlretulmediaocxonimsmpu $u$ am $($ c $x$ t$)$ n $[$' $=-$ es $1$ t $t,h1$ p $(]$ a, $2$ s $\beta$ l' $x$ aets$)$ tt$-$ eidno $x$ tncesnuern $1[0$ u($,$ nn $1$ i$]$ pe:onine$-$ tll $1$ einpetséatrriecpuoarnrcintaéov)ne.
-
+$\psi_{\beta,0}^{\prime}(x) \rightarrow -\infty$ quand $x \rightarrow 1^{-}$, donc le maximum n'est pas atteint en $1$ (ni en $-1$ par parité).
+Le maximum, atteint par continuité sur le compact $[-1,1]$, l'est donc en un point intérieur non
+nul, où $\psi^{\prime}$ s'annule : $x = th(2\beta x)$. Étudions $u(x) = th(2\beta x) - x$ sur $[0,1]$ : elle est concave
 (même argument qu'en Q24 : $th$ est concave sur $[0,+\infty[$), avec $u(0) = 0$, $u^{\prime}(0) = 2\beta - 1 > 0$ et
 $u(1) = th(2\beta)-1 < 0$. Comme $u$ est concave, $u^{\prime}$ est décroissante ; $u$ est donc strictement croissante
 puis strictement décroissante, ce qui, joint à $u(0) = 0$ et $u(1) < 0$, montre que $u$ s'annule sur $]0,1[$
@@ -664,9 +701,8 @@ $-0.4$
 $-1 -0.8-0.6-0.4-0.2 0 0.2 0.4 0.6 0.8 1$
 $x$
 
-Figure 5: Questions 23 et 25 : le paysage $\psi_{\beta,0} = \beta x^{2} - I(x)$. En dessous du seuil $\beta = \frac{1}{2}$, un unique
-maximum en $0$ — pas d'aimantation spontanée. Au-d $\widetilde{es}$ sus, $0$ devient un minimum local et deux
-
+Figure 5: Questions 23 et 25 : le paysage $\psi_{\beta,0} = \beta x^{2} - \widetilde{I}(x)$. En dessous du seuil $\beta = \frac{1}{2}$, un unique
+maximum en $0$ — pas d'aimantation spontanée. Au-dessus, $0$ devient un minimum local et deux
 maxima symétriques $\pm x^{\ast}$ apparaissent : le matériau s'aimante, dans un sens ou dans l'autre.
 
 **Question 26**
@@ -676,12 +712,13 @@ $(v,x) \mapsto \psi_{\beta,v}(x)$, puis invoquer l'unicité de la question 24.
 **Rédaction.** Notons $\ell = lim_{n} x^{\ast}(\beta,v_{n})$. Comme $x^{\ast}(\beta,v_{n}) \in [-1,1]$ pour tout $n$ et que $[-1,1]$
 est fermé, $\ell \in [-1,1]$. Par définition du maximum, pour tout $n$ et tout $y \in [-1,1]$,
 
-$\beta x^{\ast}(\beta,v_{n})^{2} + v_{n} x^{\ast}(\beta,v_{n}) - I\widetilde\bigl(x^{\ast}(\beta,v_{n})\bigr) \geqslant \beta y^{2} + v_{n}y - I\widetilde(y).$
+$\beta x^{\ast}(\beta,v_{n})^{2} + v_{n} x^{\ast}(\beta,v_{n}) - \widetilde{I}\bigl(x^{\ast}(\beta,v_{n})\bigr) \geqslant \beta y^{2} + v_{n}y - \widetilde{I}(y).$
 
-rLdeaasnpfsoencctecittvtieoemni $\widetilde{né}$ e $I$ nget)as,tliotcénonloatbirngtuieeen(tlse,usrpdo $[-$ euur $1$ x$,$ t $1$ om$]$ ue(tmq $y$ ube $\in$ rset $[$ si$-$ osn $1$ o$,$ n1 $1$ t9$]$,)deest f $vo^{n}$ nc $\rightarrow$ tio $h$ ns; ecnonptainssuaenstdàe l $($ a $v_{n}$ li$,$ m $xi^{\ast}$ t $($ e $\beta$ q$,$ u $v_{n}$ an$))$ de $n$ t d $\rightarrow$ e $v\infty_{n}$
+La fonction $\widetilde{I}$ est continue sur $[-1,1]$ (question 19) et $v_{n} \rightarrow h$ ; en passant à la limite quand $n \rightarrow \infty$
+dans cette inégalité large (les deux membres sont des fonctions continues de $(v_{n},x^{\ast}(\beta,v_{n}))$ et de $v_{n}$
+respectivement), on obtient, pour tout $y \in [-1,1]$,
 
-$\beta\ell^{2} + h\ell - I(\ell) \geqslant \beta y^{2} + hy - I(y),$ i.e. $\psi_{\beta,h}(\ell) \geqslant \psi_{\beta,h}(y).$
-$\widetilde \widetilde$
+$\beta\ell^{2} + h\ell - \widetilde{I}(\ell) \geqslant \beta y^{2} + hy - \widetilde{I}(y),$ i.e. $\psi_{\beta,h}(\ell) \geqslant \psi_{\beta,h}(y).$
 
 Donc $\ell$ est un maximum de $\psi_{\beta,h}$ sur $[-1,1]$. Comme $h > 0$, la question 24 assure l'unicité de ce
 maximum, d'où
@@ -692,14 +729,15 @@ $\square$
 **Question 27**
 
 **Stratégie.** Le supremum d'une famille de fonctions affines de $h$ est convexe et au-dessus de chacune
-: il suffit d'évaluer $g(\beta,h^{\prime})$ en le point optimal de $\bigl(h,_{\ast}$ et réc $\bigr)$ iproquement. $\prime$
-**Rédaction.** Par définition, $g(\beta,h) = \psi_{\beta,h} x (\beta,h)$ et, pour tout $x \in [-1,1]$, $g(\beta,h ) \geqslant$
-$\beta x^{2} + h^{\prime}x - I(x)$.
-$\widetilde$
+: il suffit d'évaluer $g(\beta,h^{\prime})$ en le point optimal de $h$, et réciproquement.
+**Rédaction.** Par définition, $g(\beta,h) = \psi_{\beta,h}\bigl(x^{\ast}(\beta,h)\bigr)$ et, pour tout $x \in [-1,1]$, $g(\beta,h^{\prime}) \geqslant$
+$\beta x^{2} + h^{\prime}x - \widetilde{I}(x)$.
 Inégalité de gauche. En prenant $x = x^{\ast}(\beta,h)$ : Allégeons la notation en posant $x^{\ast} = x^{\ast}(\beta,h)$ :
 
-$g(\beta,h^{\prime}) \geqslant \beta(x^{\ast})^{2} + h^{\prime}x^{\ast} - I(x^{\ast})$
-$= \Bigl(\beta(x^{\ast})^{2} + hx^{\ast} -\widetilde I\widetilde(x^{\ast})\Bigr)+(h^{\prime} - h)x^{\ast},$
+$g(\beta,h^{\prime}) \geqslant \beta(x^{\ast})^{2} + h^{\prime}x^{\ast} - \widetilde{I}(x^{\ast})$
+
+$\Bigl( \ast 2 \ast \ast \Bigr) \prime \ast$
+$= \beta(x ) + hx - \widetilde{I}(x ) +(h - h)x ,$
 
 $\{ =_{g}\}_{(\beta}\{_{,h)} \}$
 
@@ -731,7 +769,8 @@ $\bullet$ Si $0 \leqslant h^{\prime} < h$, on divise par $h^{\prime} - h < 0$, c
 $x^{\ast}(\beta,h^{\prime}) \leqslant \frac{g(\beta,h^{\prime}) - g(\beta,h)}{h^{\prime} - h} \leqslant x^{\ast}(\beta,h).$
 
 Dans les deux cas le taux d'accroissement est compris entre $x^{\ast}(\beta,h)$ et $x^{\ast}(\beta,h^{\prime})$. Or, par la continuité
-add'amccisreoidsseem $h^{\prime}$ e $\mapsto$ nt $xa^{\ast}$ d $($ m $\beta$ e$,$ t $h^{\prime}$ u$)$ nseurlim $[0$ i$,$ t $+$ e $\infty$ en $[$, $hx,^{\ast}$ é $($ g $\beta$ a$,$ l $he^{\prime})$ à $\rightarrow x_{\ast}(x\beta^{\ast},(h\beta),h$:$)$ quand $h^{\prime} \rightarrow h$. Par encadrement, le taux
+admise de $h^{\prime} \mapsto x^{\ast}(\beta,h^{\prime})$ sur $[0,+\infty[$, $x^{\ast}(\beta,h^{\prime}) \rightarrow x^{\ast}(\beta,h)$ quand $h^{\prime} \rightarrow h$. Par encadrement, le taux
+d'accroissement admet une limite en $h$, égale à $x^{\ast}(\beta,h)$ :
 
 $h^{\prime} \mapsto g(\beta,h^{\prime})$ est dérivable en $h > 0$ et $\frac{\partial g}{\partial h}(\beta,h) = x^{\ast}(\beta,h)$
 
@@ -752,15 +791,18 @@ $x^{\ast}(\beta,0) \leqslant \frac{g(\beta,h^{\prime}) - g(\beta,0)}{h^{\prime}}
 
 et la continuité admise de $h^{\prime} \mapsto x^{\ast}(\beta,h^{\prime})$ sur $[0,+\infty[$ donne, par encadrement, une dérivée à droite
 $g_{d}^{\prime}(\beta,0) = x^{\ast}(\beta,0)$. Par parité, la dérivée à gauche vaut $g_{g}^{\prime}(\beta,0) = -x^{\ast}(\beta,0)$.
-D'apCroènscllausqiuones.ti $g$ o $($ n $\beta$ 2$,\cdot$ 5$)$, e $xs_{\ast}$ t $(\beta$ dé$,$ r $0$ i$)$ va $=$ bl $0$ eleonrsq $0$ usei $\beta$ et $\in$ se $\bigl[$ u $0$ l$,e_{\frac{1}{2}}$ m $\bigr]$ e,nett s $xi_{\ast}x(\beta^{\ast}(,\beta0,)0>) =0$ l$-$ or $xs^{\ast}$ q $($ u $\beta$ e$,\beta0)>$, s $o_{\frac{1}{2}}$ i.t D $x^{\ast}$ o $($ n $\beta$ c$,0) = 0$.
+Conclusion. $g(\beta,\cdot)$ est dérivable en $0$ si et seulement si $x^{\ast}(\beta,0) = -x^{\ast}(\beta,0)$, soit $x^{\ast}(\beta,0) = 0$.
+D'après la question 25, $x^{\ast}(\beta,0) = 0$ lorsque $\beta \in \bigl[0, \frac{1}{2}\bigr]$, et $x^{\ast}(\beta,0) > 0$ lorsque $\beta > \frac{1}{2}$. Donc
 
-$h \mapsto g(\beta,h)$ est dérivable sur $\mathbb{R} \Leftarrow\Rightarrow \beta \in \Bigl[0, \frac{1}{2}\Bigr]$
+$\Bigl[ \Bigr]$
+$h \mapsto g(\beta,h)$ est dérivable sur $\mathbb{R} \Leftarrow\Rightarrow \beta \in 0, \frac{1}{2}$
 
 $\square$
 
 **Commentaire.** C'est la traduction mathématique de la transition de phase : au-dessus du
 seuil, l'énergie libre présente un **point anguleux** en $h = 0$, et l'aimantation $\partial_{h}g$ saute de $-x^{\ast}(\beta,0)$
-àc'e $+$ st $x^{\ast}$ le $(\beta$ m$,0$ êm$)$.eLceoipna.rallèle avec la question 18 (où $\vert h\vert$ apparaissait comme limite des $g_{\beta}$) est exact :
+à $+x^{\ast}(\beta,0)$. Le parallèle avec la question 18 (où $\vert h\vert$ apparaissait comme limite des $g_{\beta}$) est exact :
+c'est le même coin.
 
 $x^{\ast}(\beta,h) x^{\ast}(\beta,h)$
 
@@ -783,24 +825,26 @@ et dérivable, de limite $g(\beta,\cdot)$ dérivable en $h > 0$ par la question 
 
 **Rédaction.** Remarquons d'abord que
 
-$\frac{\beta}{N} \sum_{i=1 j=1}^{N N}\sum\sigma_{i}\sigma_{j} = \frac{\beta}{N}\Bigl(\sum_{i=1}^{N}\sigma_{i}\Bigr)^{2} = \beta NS_{N}^{2}, h\sum_{i=1}^{N}\sigma_{i} = hNS_{N},$
+$\frac{\beta}{N} \sum_{i=1 j=1}^{N N}\sum\sigma_{i}\sigma_{j} = \frac{\beta}{N} \sum_{i=1}^{N}\sigma_{i} = \beta NS_{N}, h\sum_{i=1}^{N}\sigma_{i} = hNS_{N},$
+$\Bigl( \Bigr)^{2} 2$
 
-dperospoorstéeeqvuaeutl'exponentielle qui apparaît est exactement $exp\bigl(\beta NS_{N}^{2} + hNS_{N}\bigr)$ et que la quantité
-
+de sorte que l'exponentielle qui apparaît est exactement $exp\bigl(\beta NS_{N}^{2} + hNS_{N}\bigr)$ et que la quantité
+proposée vaut
 $\frac{1}{Y_{N}(\beta,h)}\mathbb{E}\Bigl[S_{N} exp\bigl(\beta NS_{N}^{2} + hNS_{N}\bigr)\Bigr].$
 
-$\mathbb{E}$ O $\bigl[$ r $NYS_{N}(\beta e,xhp)(\beta=NS\mathbb{E}_{2}\bigl[e+xph(N\beta NSS_{N}^{2})\bigr]$, $+$ et $hNS_{N})\bigr]$ est une somme finie, donc dérivable en $h$ avec $\partial_{h}Y_{N} =$
+Or $Y_{N}(\beta,h) = \mathbb{E}\bigl[exp(\beta NS_{N}^{2} + hNS_{N})\bigr]$ est une somme finie, donc dérivable en $h$ avec $\partial_{h}Y_{N} =$
+$\mathbb{E}\bigl[NS_{N} exp(\beta NS_{N}^{2} + hNS_{N})\bigr]$, et
 
-$N N N$
 $\frac{\partial G_{N}}{\partial h}(\beta,h) = \frac{1}{N} \frac{\partial_{h}Y_{N}}{Y_{N}} = \frac{1}{Y_{N}(\beta,h)}\mathbb{E}\bigl[S_{N} exp(\beta NS_{N}^{2} + hNS_{N})\bigr] :$
 
-la quantité ét $u_{(N}$ d $i_{)}$ ée e $\bigl($ st $\partial_{h 2}G_{N}(\beta,h\bigr))$. $2$
-Posons $W = NS_{N}, NS_{N}$ , variable aléatoire à valeurs dans un ensemble **fini** de $\mathbb{R}$ ; avec
+la quantité étudiée est $\partial_{h}G_{N}(\beta,h)$.
+Posons $W^{(N)} = \bigl(NS_{N}^{2}, NS_{N}\bigr)$, variable aléatoire à valeurs dans un ensemble **fini** de $\mathbb{R}^{2}$ ; avec
 $\lambda = (\beta,h)$, $lnY_{N}(\beta,h) = \varphi_{W}(N)(\lambda)$ est convexe (question 8), donc $G_{N} = \frac{1}{N} lnY_{N}$ est convexe, et
 $G_{N}(\beta,\cdot)$ est convexe et dérivable sur $\mathbb{R}$. Elle converge simplement vers $g(\beta,\cdot)$ (résultat admis), qui
 est dérivable en tout $h > 0$ (question 28). La question 4 donne alors $\partial_{h}G_{N}(\beta,h) \rightarrow \partial_{h}g(\beta,h)$, soit
 
-$N_{\rightarrow}lim_{+\infty} \frac{1}{Y_{N}(\beta,h)}\mathbb{E}\Bigl[\Bigl(\frac{1}{N} \sum_{i}\sigma_{i}\Bigr)exp\Bigl(\frac{\beta}{N} \sum_{i,j}\sigma_{i}\sigma_{j} + h\sum_{i}\sigma_{i}\Bigr)\Bigr] = \frac{\partial g}{\partial h}(\beta,h) = x^{\ast}(\beta,h)$
+$N_{\rightarrow}lim_{+\infty} \frac{1}{Y_{N}(\beta,h)}\mathbb{E} \frac{1}{N} \sum_{i}\sigma_{i} exp \frac{\beta}{N} \sum_{i,j}\sigma_{i}\sigma_{j} + h\sum_{i}\sigma_{i} = \frac{\partial g}{\partial h}(\beta,h) = x (\beta,h)$
+$\Bigl[\Bigl( \Bigr) \Bigl( \Bigr)\Bigr] \ast$
 
 $\square$
 
@@ -828,16 +872,16 @@ $\square$
 
 **Stratégie.** À $\beta = \frac{1}{2}$, l'équation devient $x = th(h+x)$ : le terme d'ordre $1$ se compense exactement,
 et c'est le terme cubique du développement de $th$ qui donne l'exposant $\frac{1}{3}$. Il faut d'abord établir
-$x \rightarrow 0$. $\ast\bigl( \bigr)$
-**Rédaction.** Notons $x_{h} = x \frac{1}{2},h$ pour $h > 0$. Comme $\beta = \frac{1}{2}$, la question 31 donne
+$x \rightarrow 0$.
+**Rédaction.** Notons $x_{h} = x^{\ast}\bigl(\frac{1}{2},h\bigr)$ pour $h > 0$. Comme $\beta = \frac{1}{2}$, la question 31 donne
 
 $x_{h} = th(h + x_{h}).$
 
-**É** ad **ta** m **p** i **e** se **1** d**:** e $xh_{h}\mapsto\rightarrow x_{\ast}0\bigl(_{\frac{1}{2}}$ **qu**$,h$ **an** $\bigr)$ **d** su $h$ r $\rightarrow[0,+0^{+}\infty$**.** $[$ Pdaornnlae $x$ que $\rightarrow$ stio $xn_{\ast}(2_{\frac{1}{2}}$ 5$,$, $0)x=^{\ast}\bigl(\frac{1}{2}0,$. $0\bigr) = 0$ (cas $\beta \leqslant \frac{1}{2}$), et la continuité
+**Étape 1 :** $x_{h} \rightarrow 0$ **quand** $h \rightarrow 0^{+}$**.** Par la question 25, $x^{\ast}\bigl(\frac{1}{2},0\bigr) = 0$ (cas $\beta \leqslant \frac{1}{2}$), et la continuité
+admise de $h \mapsto x^{\ast}\bigl(\frac{1}{2},h\bigr)$ sur $[0,+\infty[$ donne $x_{h} \rightarrow x^{\ast}(\frac{1}{2},0) = 0$.
 
-$h$
-**Étape 2 : développement.** Posons $t_{h} = h + x_{h} \rightarrow 0^{+}$ (somme de deux quantités stricteme $n_{3}$ t
-positives tendant vers $0$ ; $x_{h} > 0$ par la question 24). Le développement limité $th(t) = t- \frac{t^{3}}{3} + o(t )$
+**Étape 2 : développement.** Posons $t_{h} = h + x_{h} \rightarrow 0^{+}$ (somme de deux quantités strictement
+positives tendant vers $0$ ; $x_{h} > 0$ par la question 24). Le développement limité $th(t) = t- \frac{t^{3}}{3} + o(t^{3})$
 en $0$ donne $3 3$
 $x_{h} = th(t_{h}) = t_{h} - \frac{t_{h}}{3} + o(t_{h}^{3}) = h + x_{h} - \frac{t_{h}}{3} + o(t_{h}^{3}),$
 
@@ -849,7 +893,8 @@ $h = \frac{t_{h}}{3} + o(t_{h}),$ c'est-à-dire $t_{h} \sim 3h,$ donc $t_{h} \si
 (la fonction $t \mapsto t^{1/3}$ étant continue et $t_{h} > 0$).
 **Étape 3 : conclusion.** Comme $t_{h} = h + x_{h}$ et $t_{h} \sim (3h)^{1/3}$, on a
 
-$\frac{x_{h}}{(3h)^{1/3}} = \frac{t_{h} - h}{(3h)^{1/3}} = \frac{t_{h}}{(3h)^{1/3}} - \frac{h}{(3h)^{1/3}} -_{h}-_{\rightarrow}--_{0}\rightarrow_{+} 1 - 0 = 1,$
+$\frac{x_{h}}{(3h)^{1/3}} = \frac{t_{h} - h}{(3h)^{1/3}} = \frac{t_{h}}{(3h)^{1/3}} - \frac{h}{(3h)^{1/3}} ----\rightarrow_{+} 1 - 0 = 1,$
+$h\rightarrow0$
 
 car $\frac{h}{(3h)^{1/3}} = 3^{-1/3}h^{2/3} \rightarrow 0$. D'où
 

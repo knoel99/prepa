@@ -189,7 +189,8 @@ En égalant les deux expressions :
 $-RT lnK_{1}^{\circ}(T) = \Delta_{r}H_{1}^{\circ} - T \Delta_{r}S_{1}^{\circ}$
 
 d'où
-$lnK_{1}^{\circ}(T) = -\frac{\Delta_{r}H_{1}}{RT}^{\circ} + \frac{\Delta_{r}S_{1}}{R}^{\circ}$ soit $K_{1}^{\circ}(T) = exp\bigl(\frac{\Delta_{r}S_{1}}{R}^{\circ} - \frac{\Delta_{r}H_{1}}{RT}^{\circ}\bigr)$
+$\circ \circ \circ \circ \bigl( \circ \circ\bigr)$
+$lnK_{1}(T) = -\frac{\Delta_{r}H_{1}}{RT} + \frac{\Delta_{r}S_{1}}{R}$ soit $K_{1}(T) = exp \frac{\Delta_{r}S_{1}}{R} - \frac{\Delta_{r}H_{1}}{RT}$
 
 $\square$
 
@@ -295,8 +296,9 @@ sens pour un solide pur.
 l'égalité $Q_{r} = K_{1}^{\circ}$ caractéristique de l'équilibre chimique ne peut jamais être atteinte tant que les
 deux solides sont présents : le système évolue donc dans le sens indirect jusqu'à épuisement total de
 l'un des deux réactifs.
-ndeonv **R** ciej **é** nu **d** ts **a** qj **c** ua **t** m'à **io** ad **n** isis**.** paDrar'rêaittpierorènscecQtot1me0p,élvlè'otélevuodtlieuotnli'oatnnaanstteaqsfaeu.ietPldaearsncdsoelnuesxesresvnoaslitdiionendsicdroeecetlxai(sq $A$ tuen $\rightarrow$ atnt: $R$ itl)éaetrtoé,taadclt'eaiopdnreèssdeiQopx1oy1ud,rersiudeinet
-
+**Rédaction.** D'après Q10, l'évolution se fait dans le sens indirect ( $A \rightarrow R$) et, d'après Q11, rien
+ne vient jamais arrêter cette évolution tant que les deux solides coexistent : la réaction se poursuit
+donc jusqu'à disparition complète de l'anatase. Par conservation de la quantité totale de dioxyde de
 titane ( $n(R) + n(A) = 2n = 2$ mol) :
 $\frac{0}{n(A)_{final} = 0 mol, n(R)_{final} = 2n_{0} = 2 mol}$
 
@@ -349,7 +351,9 @@ $\square$
 
 **Commentaire du correcteur.** Avec $\Delta_{r}S_{1}^{\circ} = 0$ fixée (Q8), $lnK_{1}^{\circ}(T) = -\Delta_{r}H_{1}^{\circ}/(RT)$ reste
 strictement négatif pour toute température finie : $K_{1}^{\circ}(T)$ tend vers $1$ par valeurs inférieures quand
-$T$ ifmaç $\rightarrow$ poons $+$ ears $\infty$,ymmsapaitnsosltaijqanumuea,aniescnel'pamrtaétteriiiqtneuderde'àêethxraeaucsttiegemntaeelmnétep.é:Lrlaaatcuqorueee.xsitsitoenncneeddeesmdaeunxdephquaseeslens'eesntsodbetevnaureiaqtuioendàe
+$T \rightarrow +\infty$ sans jamais l'atteindre exactement. La question ne demande que le sens de variation à
+imposer, mais la nuance mérite d'être signalée : la coexistence des deux phases n'est obtenue que de
+façon asymptotique, en pratique à haute température.
 
 **Q15. Température d'élaboration de la cellule à colorant**
 
@@ -512,8 +516,8 @@ thermodynamiquement stable sur tout intervalle de $E$.
 **Stratégie.** Pour $pH \gtrsim 8$, les domaines A et C sont directement frontaliers : c'est la frontière
 $IO_{3}^{-}/I^{-}$ pure. Il faut écrire la demi-équation redox correspondante, en équilibrant les atomes d'oxygène avec des molécules d'eau et les charges avec des protons, pour en déduire le nombre $h$ de protons
 échangés par électron et la pente attendue $-0,06(h/n)$ V par unité de pH.
-$-I$, **R** so **é** it **da** $n$ **c** $=$ **tio** $6$ **n** é**.** leDcetmroin-ésqéucahtainongéds,eertéd $3$ uacttoiomnedsedl''oioxnygièondeatàe éevnaicouneriosdouursef(odrmegerédde'o $H$ xy $O$ d,atdioonnc $+hV=\rightarrow6$
-$2$
+**Rédaction.** Demi-équation de réduction de l'ion iodate en ion iodure (degré d'oxydation $+V \rightarrow$
+$-I$, soit $n = 6$ électrons échangés, et $3$ atomes d'oxygène à évacuer sous forme de $H_{2}O$, donc $h = 6$
 protons) :
 $IO_{3}^{-} + 6H^{+} + 6e^{-} \leftrightharpoons I^{-} + 3H_{2}O$
 
@@ -632,7 +636,8 @@ nombre d'électrons échangés dans la réaction bilan.
 **Rédaction.** Avec $E^{\circ}(I_{3}^{-}/I^{-}) = 0,54$ V (Q23), $E^{\circ}(S_{4}O_{6}^{2-}/S_{2}O_{3}^{2-}) = 0,08$ V (donné) et $n = 2$
 électrons échangés (Q25) :
 
-$log K^{\circ} = \frac{n E (I_{3} /I ) - E (S_{4}O_{6} /S_{2}O_{3} )}{0,06}\bigl[ \circ - - \circ 2^{-} 2^{-} \bigr] = \frac{2 \times (0,54 - 0,08)}{0,06} = \frac{0,92}{0,06} \approx 15,3$
+$\circ \bigl[ \circ - - \circ 2- 2- \bigr]$
+$log K = \frac{n E (I_{3} /I ) - E (S_{4}O_{6} /S_{2}O_{3} )}{0,06} = \frac{2 \times (0,54 - 0,08)}{0,06} = \frac{0,92}{0,06} \approx 15,3$
 
 $K^{\circ} \approx 10^{15,3} \approx 2 \times 10^{15}$
 

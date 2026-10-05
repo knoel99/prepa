@@ -61,7 +61,7 @@ Châssis
 
 Butée
 $b_{1} b_{2} b_{3} b_{4}$
-$X\vec_{0}$
+$\vec{X}_{0}$
 
 **Figure 1** – Modélisation du pantographe (figures 11 et 29 de l'énoncé). Les cinq losanges identiques
 imposent $D = 5E$ ; les quatre ventouses sont accrochées aux nœuds $1$ à $4$ de l'axe, donc aux abscisses
@@ -134,15 +134,15 @@ châssis, donc du robot). La ventouse $1$ est accrochée au premier nœud de l'a
 l'extrémité fixe (figure 29) : son déplacement vaut donc $\Delta E$. On construit le schéma vu de dessus
 qui superpose les deux configurations, butée et robot dans la même position, comme sur la figure 13.
 
-**Rédaction.** On oriente l'axe du pantographe par $X\vec_{0}$, dirigé de la butée vers l'extrémité mobile,
+**Rédaction.** On oriente l'axe du pantographe par $\vec{X}_{0}$, dirigé de la butée vers l'extrémité mobile,
 et on prend l'extrémité fixe du pantographe pour origine; elle est immobile dans le repère du robot.
 La ventouse $i$ est portée par le $i$-ième nœud de l'axe du pantographe, d'abscisse $iE$ (figure 29). En
 particulier
 $x_{ventouse 1} = E.$
 
 Le passage de $E = 83$ mm à $E = 106$ mm déplace donc la première ventouse, par rapport au
-préhenseur, de $\bigl( \bigr)$
-$\delta_{ventouse 1} = \Delta E = 106 - 83 = 23 mm = \Delta\lambda/5 ,$
+préhenseur, de
+$\delta_{ventouse 1} = \Delta E = 106 - 83 = 23 mm \bigl(= \Delta\lambda/5\bigr),$
 
 dans le sens de l'extension du pantographe, c'est-à-dire en s'éloignant de la butée.
 
@@ -150,7 +150,7 @@ dans le sens de l'extension du pantographe, c'est-à-dire en s'éloignant de la 
 
 **Butée** $\varnothing83$ **:** $E = 83$ **mm**
 
-$X\vec_{0}$
+$\vec{X}_{0}$
 
 $\Delta E = 23$ **mm : déplacement**
 **de la ventouse 1**
@@ -182,7 +182,7 @@ ventouse recule de $\Delta E$ par rapport au robot (Q3), mais le centre de la pr
 aussi, car les bouteilles sont jointives et en appui sur la butée : leur centre est à un rayon de la butée.
 C'est la compensation de ces deux effets qui donne $\Delta_{x}$.
 
-**Rédaction.** On repère les abscisses sur $X\vec_{0}$, origine sur la butée.
+**Rédaction.** On repère les abscisses sur $\vec{X}_{0}$, origine sur la butée.
 
 Position de la première bouteille. Les bouteilles sont cylindriques, jointives (énoncé de la partie II :
 « il n'y a pas d'espace entre les bouteilles ») et la première est en appui sur la butée. Le centre de
@@ -204,7 +204,7 @@ Le décalage à affecter à la trajectoire, en valeur, est donc
 
 $\Delta_{x} = \frac{\Delta\lambda}{10}$
 
-et il s'effectue vers la butée (dans le sens $-X\vec_{0}$) lorsque le vérin sort, c'est-à-dire lorsque le diamètre
+et il s'effectue vers la butée (dans le sens $-\vec{X}_{0}$) lorsque le vérin sort, c'est-à-dire lorsque le diamètre
 des bouteilles augmente.
 Application numérique pour le passage de $83$ à $106$ mm :
 
@@ -318,9 +318,8 @@ l'intervalle réellement filtré, ce qu'il est légitime de signaler.
 
 **Question 8**
 
-**Stratégie.** Il s'agit de remonter la chaîne de transmission depuis la tension image de la vitesse moteenurrajdu $\cdot$ ss $q_{-}u_{1}$',àrléaduvcitteesusre $k$ li,npéauiirsepdoeullaiecdoeurrraoyieon: g $R$ én.ératrice tachymétrique (V $\rightarrow$ tr $\cdot$ mi $n^{-1}$), conversion
-
-$p$
+**Stratégie.** Il s'agit de remonter la chaîne de transmission depuis la tension image de la vitesse moteur jusqu'à la vitesse linéaire de la courroie : génératrice tachymétrique (V $\rightarrow$ tr $\cdot$ mi $n^{-1}$), conversion
+en rad $\cdot s^{-1}$, réducteur $k$, puis poulie de rayon $R_{p}$.
 
 **Rédaction.** La génératrice tachymétrique délivre $u = K_{gt} N_{moteur}$ avec $K_{gt}$ en $V \cdot min \cdot tr^{-1}$ et
 $N_{moteur}$ en $tr \cdot min^{-1}$, d'où
@@ -477,7 +476,8 @@ On multiplie haut et bas par le conjugué du dénominateur. En posant
 $\Delta = \bigl(1 - C_{p}\omega b_{1}\bigr)^{2} + \bigl(C_{p}\omega a_{1}\bigr)^{2} (> 0),$
 
 le numérateur devient
-$(a_{1} + jb_{1})\Bigl[(1 - C_{p}\omega b_{1}) - jC_{p}\omega a_{1}\Bigr] = \{a\}\{_{1}\} +j\Bigl[b_{1} - C_{p}\omega (a_{1}^{2} + b_{1}^{2})\Bigr],$
+$\Bigl[ \Bigr] \Bigl[ 2 2 \Bigr]$
+$(a_{1} + jb_{1}) (1 - C_{p}\omega b_{1}) - jC_{p}\omega a_{1} = \{a\}\{_{1}\} +j b_{1} - C_{p}\omega (a_{1} + b_{1}) ,$
 
 **partie réelle** $\{ p_{artie}$ **i** $\}_{m}\{_{aginaire} \}$
 
@@ -500,8 +500,9 @@ est nulle (condensateur parfait).
 **Stratégie.** $C_{s}$ est en série : les impédances s'ajoutent, et $1/(jC_{s}\omega) = -j/(C_{s}\omega)$ est un imaginaire
 pur.
 
-**Rédaction.** $\Bigl( \Bigr)$
+**Rédaction.**
 $Z_{AB} = Z_{EF} + \frac{1}{jC_{s}\omega} = a_{2} + j b_{2} - \frac{1}{C_{s}\omega} ,$
+$\Bigl( \Bigr)$
 
 d'où
 $a_{3} = a_{2}, b_{3} = b_{2} - \frac{1}{C_{s}\omega}.$
@@ -617,7 +618,9 @@ est ce qui donne son sens à toute la partie III.2 et prépare la question 21.
 
 **Rédaction.** L'énoncé donne
 $j\omega \cdot \frac{2\xi}{\omega_{0}}$
-$H(j\omega) = \frac{R_{AB}C_{t} j\omega}{1 + R_{AB}C_{t} j\omega + L_{t}C_{t}(j\omega)^{2}} = 1 + j\omega \cdot \frac{2\xi}{\omega_{0}} + \Bigl(j_{\frac{\omega}{\omega_{0}}}\Bigr)^{2}.$
+$H(j\omega) = \frac{R_{AB}C_{t} j\omega}{1 + R_{AB}C_{t} j\omega + L_{t}C_{t}(j\omega)^{2}} = 2.$
+$1 + j\omega \cdot \frac{2\xi}{\omega_{0}} + j\frac{\omega}{\omega_{0}}$
+$\Bigl( \Bigr)$
 
 L'identification des coefficients de $(j\omega)^{2}$ donne $L_{t}C_{t} = 1/\omega_{0}^{2}$, et celle des coefficients de $j\omega$ donne
 $R_{AB}C_{t} = 2\xi/\omega_{0}$. D'où
@@ -640,7 +643,8 @@ la résonance à partir des formules fournies.
 
 **Rédaction.** Posons $u = \omega/\omega_{0}$. Alors
 
-$H = \frac{2\xi ju}{1 - u^{2} + 2\xi ju}, \vert H\vert = \surd_{\frac{2\xi u}{(1 - u^{2})^{2} + (2\xi u)^{2}}}.$
+$H = \frac{2\xi ju}{1 - u^{2} + 2\xi ju}, \vert H\vert = \frac{2\xi u}{(1 - u^{2})^{2} + (2\xi u)^{2}}.$
+$\surd$
 
 Asymptote basse fréquence ( $u \ll 1$) : $\frac{H}{ha} \simeq 2\xi ju$, soit un gain $G_{dB} \simeq 20log(2\xi) + 20log u$ : une
 droite de pente $+20$ dB/décade, et une p se de $+90^{\circ}$.
@@ -680,13 +684,17 @@ $\omega_{0}$
 **Figure 7** – Diagramme de Bode en phase : $+90^{\circ}$ en basse fréquence, $0^{\circ}$ en $\omega_{0}$, $-90^{\circ}$ en haute
 fréquence. La transition est d'autant plus raide que $\xi$ est petit.
 
-sdoeitvEalaxleivsutarelne $1$ ucer(sddoe'iut $\xi$ n $0$ e: duréBns,opncafas.sneQc-eb1.a9Ln).deCemedouqduuseilecdo $\vert é^{\frac{H}{nd}}$ pe $\vert$ nocrdid-drdeeesps $\xi$ ur,ésscee'ensstttetold'uaojcnoucuirtsésysmdtéeamxcaeimtimaqluaxeemnime $u$ unmt $=$ u, $1$ nm,meqsuauexrliélmeeuqpmuaer,
-
+Existence d'une résonance. Le module $\vert \vert$ ci-dessus est toujours maximal en $u = 1$, quelle que
+$\frac{H}{nd}$
+soit la valeur de $\xi$ : un passe-bande du seco ordre présente donc systématiquement un maximum,
+de valeur $1$ (soit $0$ dB, cf. Q19). Ce qui dépend de $\xi$, c'est l'acuité de ce maximum, mesurée par
 la surtension par rapport aux asymptotes, $-20log(2\xi) = 20$ dB ici, et par le facteur de qualité
 $Q = 1/(2\xi) = 10$.
 
-$1$ ce$-$ lleL $2$ se $\xi s_{2}$ dufeosrptmapsuoslesei-stbiafr,sacpd'peusetlés-àeecs-dopinrader ol'rédnroen;ccé',es $\omega t^{r}$ p $=$ ou $\omega r^{0}$ l $\sqrt{1 - \xi^{2}}$ ui $1$ q$-$ ue $2\xi$ l $a^{2}$ ertés $Q$ o $n^{d}a^{B}$ nc $=$ e n $20$'e $l$ x $o$ i $g$ st $\bigl[$ e $1/$ q $($ u $2\xi$ e $\surd$ si le rad$)\bigr]$ ic,asnodnet
-
+$\sqrt{1 - \xi^{2}}$
+Les formules rappelées par l'énoncé, $\omega_{r} = \omega_{0} 1 - 2\xi^{2}$ et $Q_{dB} = 20log\bigl[1/(2\xi\surd )\bigr]$, sont
+celles du passe-bas du second ordre; c'est pour lui que la résonance n'existe que si le radicande
+$1 - 2\xi^{2}$ est positif, c'est-à-dire
 $\sqrt{2}$
 $\xi < \simeq 0,707.$
 $2$
@@ -734,12 +742,14 @@ de qualité $Q = 1/(2\xi) = 10$.
 Justification de son emploi. L'onduleur délivre un créneau $v_{MN}$, dont la décomposition en série
 de Fourier ne contient que des harmoniques impairs :
 
-$v_{MN}(t) = \frac{4V_{e}}{\pi}\Bigl[sin(\omega_{0}t) + \frac{1}{3} sin(3\omega_{0}t) + \frac{1}{5} sin(5\omega_{0}t) + \cdot\cdot\cdot\Bigr].$
+$v_{MN}(t) = \frac{4V_{e}}{\pi} sin(\omega_{0}t) + \frac{1}{3} sin(3\omega_{0}t) + \frac{1}{5} sin(5\omega_{0}t) + \cdot\cdot\cdot .$
+$\Bigl[ \Bigr]$
 
 Le réacteur doit être alimenté par un courant sinusoïdal haute fréquence : il faut donc ne conserver
 que le fondamental. Le filtre y parvient :
 
-$\vert H(3j\omega_{0})\vert = \surd_{\frac{2\xi \cdot 3}{(1 - 9)^{2} + (0,3)^{2}}} = \frac{0,3}{8,01} = 3,7 \cdot 10^{-2} (-28 dB),$
+$\vert H(3j\omega_{0})\vert = \frac{2\xi \cdot 3}{(1 - 9)^{2} + (0,3)^{2}} = \frac{0,3}{8,01} = 3,7 \cdot 10^{-2} (-28 dB),$
+$\surd$
 
 si bien que l'harmonique 3 ne représente plus que $\frac{1}{3} \times3,7\cdot10^{-2} \simeq 1,2 \%$ du fondamental aux bornes
 de $R_{AB}$ : la tension est quasi sinusoïdale, ce qui légitime l'hypothèse de Q22.
@@ -870,46 +880,50 @@ l'une des trois relations. La vérification par remontée de chaîne, qui tient 
 trois applications numériques enchaînées de Q22 à Q24.
 ## Partie IV — Limites dynamiques du déplacement
 
-$Z\vec_{0}$
+$\vec{Z}_{0}$
 
-$Z\vec_{1}$
-$Y\vec_{1}$
+$\vec{Z}_{1}$
+$\vec{Y}_{1}$
 $A \beta2$
 $1 B$
 
-$\alpha Y\vec_{0}$
+$\alpha$
+$\vec{Y}_{0}$
 $O$
 
-**Figure 8** – Paramétrage plan de la partie IV (figure 22) : bras $1$ en liaison pivot d'axe $(O,X\vec_{0})$ repéré
-p$--$ a $\rightarrow$ r $\alpha = (\vec Y\vec_{0},Y\vec_{1})$, avant-bras $2$ en liaison pivot d'axe $(A,X\vec_{0})$ repéré par $\beta = (Y\vec_{1},Y\vec_{2})$. $-O\rightarrow A = L_{1}Z\vec_{1}$,
+**Figure 8** – Paramétrage plan de la partie IV (figure 22) : bras $1$ en liaison pivot d'axe $(O,\vec{X}_{0})$ repéré
+$-\rightarrow$
+par $\alpha = (\vec{Y}_{0},\vec{Y}_{1})$, avant-bras $2$ en liaison pivot d'axe $(A,\vec{X}_{0})$ repéré par $\beta = (\vec{Y}_{1},\vec{Y}_{2})$. $OA = L_{1}\vec{Z}_{1}$,
+$--\rightarrow$
+$AB = L_{2}\vec{Y}_{2}$.
 
-$AB = L_{2}Y_{2}$.
-
-**Convention.** Les bases $(X\vec_{i},Y\vec_{i},Z\vec_{i})$ sont directes : on utilisera systématiquement $X\vec \wedge Y\vec = Z\vec$,
-$Y\vec \wedge Z\vec = X\vec$ , $Z\vec \wedge X\vec = Y\vec$ (et donc $X\vec \wedge Z\vec = -Y\vec$ ), pour toutes les bases $0$, $1$, $2$. Comme les deux pivots
-ont pour axe $X\vec_{0}$, on a $X\vec_{0} = X\vec_{1} = X\vec_{2}$ tout au long du mouvement : c'est un problème plan dans
-$(Y\vec_{0},Z\vec_{0})$.
+**Convention.** Les bases $(\vec{X}_{i},\vec{Y}_{i},\vec{Z}_{i})$ sont directes : on utilisera systématiquement $\vec{X} \wedge \vec{Y} = \vec{Z}$,
+$\vec{Y} \wedge\vec{Z} = \vec{X}$, $\vec{Z} \wedge\vec{X} = \vec{Y}$ (et donc $\vec{X} \wedge\vec{Z} = -\vec{Y}$ ), pour toutes les bases $0$, $1$, $2$. Comme les deux pivots
+ont pour axe $\vec{X}_{0}$, on a $\vec{X}_{0} = \vec{X}_{1} = \vec{X}_{2}$ tout au long du mouvement : c'est un problème plan dans
+$(\vec{Y}_{0},\vec{Z}_{0})$.
 
 **Question 25**
 
-**Stratégie.** $O$ est un point fixe de $R_{0}$ (sur l'axe du pivot $(O,X\vec_{0})$) et $A$ est un point fixe du
+**Stratégie.** $O$ est un point fixe de $R_{0}$ (sur l'axe du pivot $(O,\vec{X}_{0})$) et $A$ est un point fixe du
 solide $1$ : la formule du champ des vitesses d'un solide, avec un point de vitesse nulle, se réduit à
-$V\vec (A \in 1/0) = \Omega\vec (1/0) \wedge -O\rightarrow A$.
+$-\rightarrow$
+$\vec{V} (A \in 1/0) = \vec{\Omega}(1/0) \wedge OA$.
 
-**Rédaction.** Le vecteur rotation de $1$ par rapport à $0$ est $\Omega\vec (1/0) = \alpha\dot X\vec_{1}$ (dérivée de l'angle de
-pivot). Avec $-O\rightarrow A = L_{1}Z\vec_{1}$ :
+**Rédaction.** Le vecteur rotation de $1$ par rapport à $0$ est $\vec{\Omega}(1/0) = \dot{\alpha}\vec{X}_{1}$ (dérivée de l'angle de
+$-\rightarrow$
+pivot). Avec $OA = L_{1}\vec{Z}_{1}$ :
 
-$V\vec (A \in 1/0) = \alpha\dot X\vec_{1} \wedge L_{1}Z\vec_{1} = L_{1}\alpha\dot (X\vec_{1} \wedge Z\vec_{1}) = -L_{1}\alpha\dot Y\vec_{1},$
+$\vec{V} (A \in 1/0) = \dot{\alpha}\vec{X}_{1} \wedge L_{1}\vec{Z}_{1} = L_{1}\dot{\alpha}(\vec{X}_{1} \wedge \vec{Z}_{1}) = -L_{1}\dot{\alpha}\vec{Y}_{1},$
 
-puisque $X\vec_{1} \wedge Z\vec_{1} = -Y\vec_{1}$ dans une base directe. D'où
+puisque $\vec{X}_{1} \wedge \vec{Z}_{1} = -\vec{Y}_{1}$ dans une base directe. D'où
 
-$V\vec (A \in 1/0) = -L_{1} \alpha\dot Y\vec_{1}.$
+$\vec{V} (A \in 1/0) = -L_{1} \dot{\alpha}\vec{Y}_{1}.$
 
 $\square$
 
 **Commentaire du correcteur.** Deux points de vigilance : vérifier que $O$ est bien un point fixe de
 $0$ et de l'axe du pivot (ce qui autorise la formule simplifiée, sans terme de vitesse d'entraînement);
-et calculer $X\vec_{1} \wedge Z\vec_{1}$ à partir du trièdre direct plutôt que de deviner le signe — l'erreur $X\vec \wedge Z\vec = +Y\vec$
+et calculer $\vec{X}_{1} \wedge \vec{Z}_{1}$ à partir du trièdre direct plutôt que de deviner le signe — l'erreur $\vec{X} \wedge \vec{Z} = +\vec{Y}$
 est la plus fréquente ici et se propage à toutes les questions suivantes.
 
 **Question 26**
@@ -918,85 +932,92 @@ est la plus fréquente ici et se propage à toutes les questions suivantes.
 points d'un même solide, à partir du point $A$ dont la vitesse (en tant que point de $2$) est égale à
 celle calculée en Q25 (le pivot en $A$ ne permet aucune translation relative).
 
-**Rédaction.** $A$ est situé sur l'axe du pivot $(A,X\vec_{0})$ commun à $1$ et $2$ : $V\vec (A \in 2/0) = V\vec (A \in 1/0) =$
-$-L_{1}\alpha\dot Y\vec_{1}$. Le vecteur rotation de $2$ par rapport à $0$ se compose :
+**Rédaction.** $A$ est situé sur l'axe du pivot $(A,\vec{X}_{0})$ commun à $1$ et $2$ : $\vec{V} (A \in 2/0) = \vec{V} (A \in 1/0) =$
+$-L_{1}\dot{\alpha}\vec{Y}_{1}$. Le vecteur rotation de $2$ par rapport à $0$ se compose :
 
-$\Omega\vec (2/0) = \Omega\vec (2/1) + \Omega\vec (1/0) = \dot{\beta} X\vec_{2} + \alpha\dot X\vec_{1} = (\alpha\dot + \dot{\beta})X\vec_{0}$
+$\vec{\Omega}(2/0) = \vec{\Omega}(2/1) + \vec{\Omega}(1/0) = \dot{\beta} \vec{X}_{2} + \dot{\alpha}\vec{X}_{1} = (\dot{\alpha} + \dot{\beta})\vec{X}_{0}$
 
-(les deux axes de pivot sont colinéaires, $X\vec_{0} = X\vec_{1} = X\vec_{2}$). Avec $-A-\rightarrow B = L_{2}Y\vec_{2}$ :
+$--\rightarrow$
+(les deux axes de pivot sont colinéaires, $\vec{X}_{0} = \vec{X}_{1} = \vec{X}_{2}$). Avec $AB = L_{2}\vec{Y}_{2}$ :
 
-$V\vec (B \in 2/0) = V\vec (A \in 2/0) + \Omega\vec (2/0) \wedge -A-\rightarrow B = -L_{1}\alpha\dot Y\vec_{1} + (\alpha\dot + \dot{\beta})L_{2} (X\vec_{2} \wedge Y\vec_{2}).$
+$--\rightarrow$
+$\vec{V} (B \in 2/0) = \vec{V} (A \in 2/0) + \vec{\Omega}(2/0) \wedge AB = -L_{1}\dot{\alpha}\vec{Y}_{1} + (\dot{\alpha} + \dot{\beta})L_{2} (\vec{X}_{2} \wedge \vec{Y}_{2}).$
 
-Or $X\vec_{2} \wedge Y\vec_{2} = Z\vec_{2}$, d'où
-$V\vec (B \in 2/0) = -L_{1}\alpha\dot Y\vec_{1} + L_{2}(\alpha\dot + \dot{\beta})Z\vec_{2}.$
+Or $\vec{X}_{2} \wedge \vec{Y}_{2} = \vec{Z}_{2}$, d'où
+$\vec{V} (B \in 2/0) = -L_{1}\dot{\alpha}\vec{Y}_{1} + L_{2}(\dot{\alpha} + \dot{\beta})\vec{Z}_{2}.$
 
 $\square$
 
-**Commentaire du correcteur.** Le piège est de composer les rotations en oubliant que $\Omega\vec (2/0)$
-additionne les deux vitesses angulaires ( $\alpha\dot + \dot{\beta}$, pas seulement $\dot{\beta}$) : c'est parce que les deux axes de
-pivot sont parallèles ( $X\vec_{0}$) que cette somme vectorielle se réduit à une somme scalaire. Vérifier aussi
+**Commentaire du correcteur.** Le piège est de composer les rotations en oubliant que $\vec{\Omega}(2/0)$
+additionne les deux vitesses angulaires ( $\dot{\alpha} + \dot{\beta}$, pas seulement $\dot{\beta}$) : c'est parce que les deux axes de
+pivot sont parallèles ( $\vec{X}_{0}$) que cette somme vectorielle se réduit à une somme scalaire. Vérifier aussi
 que $A \in 2/0$ et $A \in 1/0$ ont la même vitesse : c'est la définition même d'une liaison pivot (pas de
 translation relative en un point de l'axe).
 
 **Question 27**
 
-**Stratégie.** On dérive terme à terme l'expression de Q26 par rapport au temps dans $R_{0}$, en n'oubliant jamais que $Y\vec_{1}$ et $Z\vec_{2}$ sont des vecteurs mobiles : leur dérivée se calcule par la formule de la
-base mobile, $d\vec{u}/dt\vert_{R0} = \Omega\vec \wedge \vec{u}$.
+**Stratégie.** On dérive terme à terme l'expression de Q26 par rapport au temps dans $R_{0}$, en n'oubliant jamais que $\vec{Y}_{1}$ et $\vec{Z}_{2}$ sont des vecteurs mobiles : leur dérivée se calcule par la formule de la
+base mobile, $d\vec{u}/dt\vert_{R0} = \vec{\Omega} \wedge \vec{u}$.
 
 **Rédaction.** Pour le premier terme,
 
-$\frac{d}{dt}\Bigl(-L_{1}\alpha\dot Y\vec_{1}\Bigr)\vert_{R0} = -L_{1}\alpha\ddot Y\vec_{1} - L_{1}\alpha\dot \Omega\vec (1/0) \wedge Y\vec_{1} = -L_{1}\alpha\ddot Y\vec_{1} - L_{1}\alpha\dot^{2} Z\vec_{1},$
+$\frac{d}{dt} -L_{1}\dot{\alpha}\vec{Y}_{1} \vert = -L_{1}\ddot{\alpha}\vec{Y}_{1} - L_{1}\dot{\alpha}\vec{\Omega}(1/0) \wedge \vec{Y}_{1} = -L_{1}\ddot{\alpha}\vec{Y}_{1} - L_{1}\dot{\alpha} \vec{Z}_{1},$
+$\Bigl( \Bigr) 2$
+$R0$
 
-car $\Omega\vec (1/0) \wedge Y\vec_{1} = \alpha\dot X\vec_{1} \wedge Y\vec_{1} = \alpha\dot Z\vec_{1}$. Pour le second terme,
+car $\vec{\Omega}(1/0) \wedge \vec{Y}_{1} = \dot{\alpha}\vec{X}_{1} \wedge \vec{Y}_{1} = \dot{\alpha}\vec{Z}_{1}$. Pour le second terme,
 
-$\frac{d}{dt}\Bigl(L_{2}(\alpha\dot + \dot{\beta})Z\vec_{2}\Bigr)\vert_{R0} = L_{2}(\alpha\ddot + \ddot{\beta})Z\vec_{2} + L_{2}(\alpha\dot + \dot{\beta})\Omega\vec (2/0) \wedge Z\vec_{2},$
+$\frac{d}{dt} L_{2}(\dot{\alpha} + \dot{\beta})\vec{Z}_{2} \vert = L_{2}(\ddot{\alpha} + \ddot{\beta})\vec{Z}_{2} + L_{2}(\dot{\alpha} + \dot{\beta})\vec{\Omega}(2/0) \wedge \vec{Z}_{2},$
+$\Bigl( \Bigr)$
+$R0$
 
-avec $\Omega\vec (2/0) \wedge Z\vec_{2} = (\alpha\dot + \dot{\beta})X\vec_{2} \wedge Z\vec_{2} = -(\alpha\dot + \dot{\beta})Y\vec_{2}$. D'où, en sommant,
+avec $\vec{\Omega}(2/0) \wedge \vec{Z}_{2} = (\dot{\alpha} + \dot{\beta})\vec{X}_{2} \wedge \vec{Z}_{2} = -(\dot{\alpha} + \dot{\beta})\vec{Y}_{2}$. D'où, en sommant,
 
-$\vec\Gamma(B \in 2/0) = -L_{1}\alpha\ddot Y\vec_{1} - L_{1}\alpha\dot^{2} Z\vec_{1} + L_{2}(\alpha\ddot + \ddot{\beta})Z\vec_{2} - L_{2}(\alpha\dot + \dot{\beta})^{2} Y\vec_{2}.$
+$\vec{\Gamma}(B \in 2/0) = -L_{1}\ddot{\alpha}\vec{Y}_{1} - L_{1}\dot{\alpha}^{2} \vec{Z}_{1} + L_{2}(\ddot{\alpha} + \ddot{\beta})\vec{Z}_{2} - L_{2}(\dot{\alpha} + \dot{\beta})^{2} \vec{Y}_{2}.$
 
 $\square$
 
-**Commentaire du correcteur.** La faute la plus coûteuse est de dériver $(\alpha\dot + \dot{\beta})Z\vec_{2}$ comme si $Z\vec_{2}$
-était fixe (on perdrait le terme d'accélération centripète $-L_{2}(\alpha\dot + \dot{\beta})^{2}Y\vec_{2}$, qui est pourtant celui qui
+**Commentaire du correcteur.** La faute la plus coûteuse est de dériver $(\dot{\alpha} + \dot{\beta})\vec{Z}_{2}$ comme si $\vec{Z}_{2}$
+était fixe (on perdrait le terme d'accélération centripète $-L_{2}(\dot{\alpha} + \dot{\beta})^{2}\vec{Y}_{2}$, qui est pourtant celui qui
 pilote toute la suite du problème). Il faut aussi garder les quatre termes séparés (deux « tangentiels
-» en $\alpha\ddot,\ddot{\beta}$, deux « centripètes » en $\alpha\dot^{2},(\alpha\dot + \dot{\beta})^{2}$) sans les regrouper prématurément : c'est ce qui
+» en $\ddot{\alpha},\ddot{\beta}$, deux « centripètes » en $\dot{\alpha}^{2},(\dot{\alpha} + \dot{\beta})^{2}$) sans les regrouper prématurément : c'est ce qui
 permet la projection propre de la question suivante.
 
 **Question 28**
 
 **Stratégie.** On se place dans la configuration $\alpha = 0,\beta = 0$ : les trois bases $0$, $1$, $2$ sont alors
-confondues ( $Y\vec_{1} = Y\vec_{2} = Y\vec_{0}$, $Z\vec_{1} = Z\vec_{2} = Z\vec_{0}$), ce qui permet de projeter directement le résultat de Q27
-sur $Y\vec_{0}$.
+confondues ( $\vec{Y}_{1} = \vec{Y}_{2} = \vec{Y}_{0}$, $\vec{Z}_{1} = \vec{Z}_{2} = \vec{Z}_{0}$), ce qui permet de projeter directement le résultat de Q27
+sur $\vec{Y}_{0}$.
 
-**Rédaction.** À $\alpha = 0$ : $Y\vec_{1} = Y\vec_{0}$, $Z\vec_{1} = Z\vec_{0}$ (la base $1$ coïncide avec la base $0$). À $\beta = 0$, la base $2$
-coïncide alors avec la base $1$, donc avec la base $0$ : $Y\vec_{2} = Y\vec_{0}$, $Z\vec_{2} = Z\vec_{0}$. En projetant le résultat de
-Q27 sur $Y\vec_{0}$, et puisque $Z\vec_{0} \cdot Y\vec_{0} = 0$ :
+**Rédaction.** À $\alpha = 0$ : $\vec{Y}_{1} = \vec{Y}_{0}$, $\vec{Z}_{1} = \vec{Z}_{0}$ (la base $1$ coïncide avec la base $0$). À $\beta = 0$, la base $2$
+coïncide alors avec la base $1$, donc avec la base $0$ : $\vec{Y}_{2} = \vec{Y}_{0}$, $\vec{Z}_{2} = \vec{Z}_{0}$. En projetant le résultat de
+Q27 sur $\vec{Y}_{0}$, et puisque $\vec{Z}_{0} \cdot \vec{Y}_{0} = 0$ :
 
-$\vec\Gamma(B \in 2/0) \cdot Y\vec_{0} = -L_{1}\alpha\ddot (Y\vec_{1} \cdot Y\vec_{0})-L_{1}\alpha\dot^{2} (Z\vec_{1} \cdot Y\vec_{0})+L_{2}(\alpha\ddot + \ddot{\beta})(Z\vec_{2} \cdot Y\vec_{0})-L_{2}(\alpha\dot + \dot{\beta})^{2} (Y\vec_{2} \cdot Y\vec_{0}),$
-$\{ =\}\{_{1} \} \{ =\}\{_{0} \} \{ =\}\{_{0} \} \{ =\}\{_{1} \}$
+$\vec{\Gamma}(B \in 2/0) \cdot \vec{Y}_{0} = -L_{1}\ddot{\alpha} (\{\vec{Y}_{1}\}\cdot\{\vec{Y}_{0}\})-L_{1}\dot{\alpha}^{2} (\{\vec{Z}_{1}\}\cdot\{\vec{Y}_{0}\})+L_{2}(\ddot{\alpha} + \ddot{\beta})\{(\vec{Z}_{2}\}\cdot\{\vec{Y}_{0}\})-L_{2}(\dot{\alpha} + \dot{\beta})^{2} (\{\vec{Y}_{2}\}\cdot\{\vec{Y}_{0}\}),$
+
+$=1 =0 =0 =1$
 
 soit
 
-$\vec\Gamma(B \in 2/0) \cdot Y\vec_{0} = -L_{1} \alpha\ddot - L_{2} (\alpha\dot + \dot{\beta})^{2} = a\alpha\ddot + b(\alpha\dot + \dot{\beta})^{2}, a = -L_{1}, b = -L_{2}.$
+$\vec{\Gamma}(B \in 2/0) \cdot \vec{Y}_{0} = -L_{1} \ddot{\alpha} - L_{2} (\dot{\alpha} + \dot{\beta})^{2} = a\ddot{\alpha} + b(\dot{\alpha} + \dot{\beta})^{2}, a = -L_{1}, b = -L_{2}.$
 
 $\square$
 
 **Commentaire du correcteur.** La difficulté n'est pas calculatoire mais logique : justifier **pourquoi**
 les trois bases coïncident en $\alpha = \beta = 0$ (et pas simplement l'affirmer) avant de projeter terme à
-terme. Une erreur fréquente est de ne mettre à zéro que $\alpha$ (en gardant $Y\vec_{2} /= Y\vec_{0}$), ce qui fait disparaître
+terme. Une erreur fréquente est de ne mettre à zéro que $\alpha$ (en gardant $\vec{Y}_{2} /= \vec{Y}_{0}$), ce qui fait disparaître
 à tort le second terme.
 
 **Question 29**
 
 **Stratégie.** Application numérique directe de la formule de Q28 avec les valeurs du tableau 1.
 
-**Rédaction.** Avec $L_{1} = 0,6$ m, $L_{2} = 0,75$ m, $\alpha\dot = \dot{\beta} = 2 rad \cdot s^{-1}$, $\alpha\ddot = 4 rad \cdot s^{-2}$ :
+**Rédaction.** Avec $L_{1} = 0,6$ m, $L_{2} = 0,75$ m, $\dot{\alpha} = \dot{\beta} = 2 rad \cdot s^{-1}$, $\ddot{\alpha} = 4 rad \cdot s^{-2}$ :
 
-$\vec\Gamma(B \in 2/0) \cdot Y\vec_{0} = -0,6 \times 4 - 0,75 \times (2 + 2)^{2} = -2,4 - 0,75 \times 16 = -2,4 - 12 = -14,4 m \cdot s^{-2} .$
+$\vec{\Gamma}(B \in 2/0) \cdot \vec{Y}_{0} = -0,6 \times 4 - 0,75 \times (2 + 2)^{2} = -2,4 - 0,75 \times 16 = -2,4 - 12 = -14,4 m \cdot s^{-2} .$
 
 En valeur absolue, l'accélération du point $B$ (donc du préhenseur et des bouteilles qu'il porte) atteint
-$14,4 m \cdot s^{-2}$ suivant $Y\vec_{0}$, à comparer à la limite de $10 m \cdot s^{-2}$ garantissant la bonne saisie. Puisque
+$14,4 m \cdot s^{-2}$ suivant $\vec{Y}_{0}$, à comparer à la limite de $10 m \cdot s^{-2}$ garantissant la bonne saisie. Puisque
 $14,4 > 10$,
 $14,4 m \cdot s^{-2} > 10 m \cdot s^{-2}.$
 
@@ -1013,21 +1034,21 @@ de Q28 : le fournir dans le tableau 1 est une donnée de contexte pour d'autres 
 piège de cette question précise.
 ## Partie V — Validation des contraintes sur l'axe linéaire
 
-$Z\vec_{0}$
+$\vec{Z}_{0}$
 $B 10 m \cdot s^{-2}$
-$\vec\Gamma_{B}$
+$\vec{\Gamma}_{B}$
 
 $Z_{G} = 200$ **mm**
 
 $G$
 $X_{G} = 100$ **mm**
 
-$X\vec_{0}$
+$\vec{X}_{0}$
 
 **Figure 9** – Repère pour la partie V : $B$ (extrémité fixe du vérin, tableau 2), $G$ le centre de gravité de
-sl'ueinvsaenmtb $Y\vec$ le $E$ (pe=rp4enbdouictueliallierse+auppanlatnogdreaplahefi,g$-B$ u$-\rightarrow G$ re) $=$, à $X$ l$'_{G}$ a $X$ c $\vec c_{0}$ é$-$ lér $Za_{G}$ ti $Z$ o $\vec n_{0}$. $\Gamma$ Tou $=$ t l $1$'e $0$ n $m$ sem $\cdot sb_{-}$ l $e_{2}$.est en translation
-
-$0 B$
+$--\rightarrow$
+l'ensemble $E$ = 4 bouteilles + pantographe, $BG = X_{G}\vec{X}_{0}-Z_{G}\vec{Z}_{0}$. Tout l'ensemble est en translation
+suivant $\vec{Y}_{0}$ (perpendiculaire au plan de la figure), à l'accélération $\Gamma_{B} = 10 m \cdot s^{-2}$.
 
 **Question 30**
 
@@ -1035,10 +1056,11 @@ $0 B$
 encastrement avec le pantographe, hypothèse de la partie) : tous ses points ont la même accélération,
 celle de son centre de gravité.
 
-**Rédaction.** La résultante dynamique d'un solide vaut, par définition, $R\vec_{D}(S/0) = m\vec\Gamma(G_{S}/0)$, où
-$G_{S}$ est le centre de gravité de $S$. Avec $\vec\Gamma(G_{b1}/0) = -\Gamma_{B} Y\vec_{0}$ (convention de l'énoncé, hypothèse de la
+**Rédaction.** La résultante dynamique d'un solide vaut, par définition, $\vec{R}_{D}(S/0) = m\vec{\Gamma}(G_{S}/0)$, où
+$G_{S}$ est le centre de gravité de $S$. Avec $\vec{\Gamma}(G_{b1}/0) = -\Gamma_{B} \vec{Y}_{0}$ (convention de l'énoncé, hypothèse de la
 partie) :
-$-R-_{D}--b_{1}-/\rightarrow0 = -m_{b} \Gamma_{B} Y\vec_{0}.$
+$-----\rightarrow$
+$R_{D} b_{1}/0 = -m_{b} \Gamma_{B} \vec{Y}_{0}.$
 
 $\square$
 
@@ -1054,43 +1076,54 @@ translation pure par rapport à $0$. Le théorème général — non l'argument 
 pour tout solide en translation, le moment cinétique (et donc le moment dynamique) calculé en son
 propre centre d'inertie est nul, quelle que soit la répartition géométrique des masses.
 
-**Rédaction.** Notons $G_{b}$ le centre d'inertie de l'ensemble $B_{tot}$. Par définition, $\sum_{i}-G-_{b}-M\rightarrow_{i}dm_{i} = \vec0$.
+$---\rightarrow$
+**Rédaction.** Notons $G_{b}$ le centre d'inertie de l'ensemble $B_{tot}$. Par définition, $\sum_{i}G_{b}M_{i} dm_{i} = \vec{0}$.
 
-Le moment cinétique de $B_{tot}$ en $G_{b}$ s'écrit, puisque tous les points ont la même vitesse $V\vec (G_{b}/0)$
+Le moment cinétique de $B_{tot}$ en $G_{b}$ s'écrit, puisque tous les points ont la même vitesse $\vec{V} (G_{b}/0)$
 (translation) :
 
-$\vec{\sigma}_{G_{b}}(B_{tot}/0) = \sum_{i}-G-_{b}-M\rightarrow_{i} \wedge dm_{i} V\vec (M_{i}/0) = \Bigl(\sum_{i}-G-_{b}-M\rightarrow_{i}dm_{i}\Bigr) \wedge V\vec (G_{b}/0) = \vec0.$
+$---\rightarrow \Bigl( ---\rightarrow \Bigr)$
+$\vec{\sigma}_{G_{b}}(B_{tot}/0) = \sum_{i}G_{b}M_{i} \wedge dm_{i} \vec{V} (M_{i}/0) = \sum_{i}G_{b}M_{i} dm_{i} \wedge \vec{V} (G_{b}/0) = \vec{0}.$
 
 Ce résultat est vrai à chaque instant, donc sa dérivée temporelle (le moment dynamique) l'est aussi :
 
-$-\delta-_{G}-_{b}-B-_{t}-_{ot}-/\rightarrow0 = \frac{d}{dt}\vec{\sigma}_{G_{b}}(B_{tot}/0) = \vec0.$
+$-------\rightarrow$
+$\delta_{G_{b}} B_{tot}/0 = \frac{d}{dt}\vec{\sigma}_{G_{b}}(B_{tot}/0) = \vec{0}.$
 
 $\square$
 
 **Commentaire du correcteur.** L'erreur classique est de croire qu'il faut, comme en Q28, invoquer
 un alignement particulier des points avec la direction de l'accélération : ce n'est pas nécessaire ici,
-cusoanlreid $G$ ce $o^{b}$ eïennscttirdlaeenncsceleanttgiroéenodm)'iqéntueririqtléiuegeid.tiuCms'eeyssltatècfmeoretmhcuéoolnersèiddmoéneréngé—éenpélraaarnllu'(élmlnitooémncdeéentp $\sum$ onuu$-G$ r$-l^{b}$ l$-$ a $M$' $\rightarrow$ eu $n^{i}d$ sce $m$ em $n^{i}$ tbrelesetd $E$ u'innaeeuritdpieeonipntitotué $G$,r.puans
+$---\rightarrow$
+car $G_{b}$ est le centre d'inertie du système considéré — la nullité de $\sum G_{b}M_{i}dm_{i}$ est une identité, pas
+une coïncidence géométrique. C'est ce théorème général (moment nul au centre d'inertie pour un
+solide en translation) qui légitime la formule donnée par l'énoncé pour l'ensemble $E$ au point $G$.
 
 **Question 32**
 
 **Stratégie.** On transporte le torseur dynamique de $E$ depuis $G$ (où il est donné, moment nul) vers
-$B$, à l'aide de la formule de transport des torseurs : $\vec\delta_{B} = \vec\delta_{G} + -B-\rightarrow G \wedge R\vec_{D}$.
+$--\rightarrow$
+$B$, à l'aide de la formule de transport des torseurs : $\vec{\delta}_{B} = \vec{\delta}_{G} + BG \wedge \vec{R}_{D}$.
 
-s **R** it **é** u **d** é **a** $Z$ **ctio** p **n** lu**.** s bDa'sapqruèes $B$ le).taAbvleecau $R\vec$ 2, $(-BE-\rightarrow G/0)==X-_{G}(X4\vec m_{0}-+Zm_{G}Z\vec)_{0}\Gamma$ ( $GY\vec$ es(tddoéncnaélé) edte $\vec\delta X_{G}(E$ h$/$ o $0$ r$)$ iz $=$ on $\vec0$ ta(ldeomnennét)e:t
+$--\rightarrow$
+**Rédaction.** D'après le tableau 2, $BG = X_{G} \vec{X}_{0} - Z_{G} \vec{Z}_{0}$ ( $G$ est décalé de $X_{G}$ horizontalement et
+situé $Z_{G}$ plus bas que $B$). Avec $\vec{R}_{D}(E/0) = -(4m_{b} + m_{p})\Gamma_{B} \vec{Y}_{0}$ (donné) et $\vec{\delta}_{G}(E/0) = \vec{0}$ (donné) :
 
-$G D b p B 0 G$
-$\vec\delta_{B}(E/0) = -B-\rightarrow G \wedge R\vec_{D}(E/0) = \bigl(X_{G}X\vec_{0} - Z_{G}Z\vec_{0}\bigr) \wedge \bigl[-(4m_{b} + m_{p})\Gamma_{B} Y\vec_{0}\bigr].$
+$\vec{\delta}_{B}(E/0) = -B-\rightarrow G \wedge \vec{R}_{D}(E/0) = \bigl(X_{G}\vec{X}_{0} - Z_{G}\vec{Z}_{0}\bigr) \wedge \bigl[-(4m_{b} + m_{p})\Gamma_{B} \vec{Y}_{0}\bigr].$
 
-En développant, avec $X\vec_{0} \wedge Y\vec_{0} = Z\vec_{0}$ et $Z\vec_{0} \wedge Y\vec_{0} = -X\vec_{0}$ :
+En développant, avec $\vec{X}_{0} \wedge \vec{Y}_{0} = \vec{Z}_{0}$ et $\vec{Z}_{0} \wedge \vec{Y}_{0} = -\vec{X}_{0}$ :
 
-$\vec\delta_{B}(E/0) = -(4m_{b} + m_{p})\Gamma_{B} \bigl(Z_{G} X\vec_{0} + X_{G} Z\vec_{0}\bigr), \Bigl\{\vec\delta-R_{B}-^{D}-(E-E-//\rightarrow00)\Bigr\}$ au point $B.$
+$\Bigl\{ -----\rightarrow \Bigr\}$
+$\bigl( \bigr) R_{D} E/0$
+$\vec{\delta}_{B}(E/0) = -(4m_{b} + m_{p})\Gamma_{B} Z_{G} \vec{X}_{0} + X_{G} \vec{Z}_{0} ,$ au point $B.$
+$\vec{\delta}_{B}(E/0)$
 
 $\square$
 
 **Commentaire du correcteur.** La formule de transport des torseurs s'applique sans restriction
 dès que l'on connaît le moment en un point (ici $G$, où il est donné nul) : nul besoin de repartir de
-la définition intégrale. L'erreur de signe sur $Z\vec_{0} \wedge Y\vec_{0} = -X\vec_{0}$ (et non $+X\vec_{0}$) est le piège principal; elle
-inverserait le signe de la composante en $X\vec_{0}$ du moment.
+la définition intégrale. L'erreur de signe sur $\vec{Z}_{0} \wedge \vec{Y}_{0} = -\vec{X}_{0}$ (et non $+\vec{X}_{0}$) est le piège principal; elle
+inverserait le signe de la composante en $\vec{X}_{0}$ du moment.
 
 **Question 33**
 
@@ -1100,19 +1133,19 @@ moments admissibles de l'annexe 4.
 **Rédaction.** Avec $m_{b} = 0,1$ kg, $m_{p} = 2$ kg (donc $4m_{b}+m_{p} = 2,4$ kg), $\Gamma_{B} = 10 m \cdot s^{-2}$, $X_{G} = 0,1$ m,
 $Z_{G} = 0,2$ m :
 
-$\vec\delta_{B}(E/0) = -2,4 \times 10 \times \bigl(0,2X\vec_{0} + 0,1Z\vec_{0}\bigr) = -4,8X\vec_{0} - 2,4Z\vec_{0} (N \cdot m).$
+$\vec{\delta}_{B}(E/0) = -2,4 \times 10 \times \bigl(0,2\vec{X}_{0} + 0,1\vec{Z}_{0}\bigr) = -4,8\vec{X}_{0} - 2,4\vec{Z}_{0} (N \cdot m).$
 
-Le moment dynamique en $B$ n'a **aucune composante suivant** $Y\vec_{0}$ (l'axe du vérin, c'est-à-dire
-l'axe de torsion) : la résultante $R\vec_{D}(E/0)$, colinéaire à $Y\vec_{0}$, ne peut produire de moment que dans le
-plan $(X\vec_{0},Z\vec_{0})$, perpendiculaire à elle. Le moment se répartit donc en deux flexions, l'une de $4,8$ N $\cdot$ m
-(suivant $X\vec_{0}$), l'autre de $2,4$ N $\cdot$ m (suivant $Z\vec_{0}$), et aucune torsion.
+Le moment dynamique en $B$ n'a **aucune composante suivant** $\vec{Y}_{0}$ (l'axe du vérin, c'est-à-dire
+l'axe de torsion) : la résultante $\vec{R}_{D}(E/0)$, colinéaire à $\vec{Y}_{0}$, ne peut produire de moment que dans le
+plan $(\vec{X}_{0},\vec{Z}_{0})$, perpendiculaire à elle. Le moment se répartit donc en deux flexions, l'une de $4,8$ N $\cdot$ m
+(suivant $\vec{X}_{0}$), l'autre de $2,4$ N $\cdot$ m (suivant $\vec{Z}_{0}$), et aucune torsion.
 
 L'annexe 4 donne trois moments admissibles : $M_{a} = 4,9$ N $\cdot$ m (torsion autour de l'axe du vérin,
 illustrée en enroulement autour de la tige), $M_{b} = 6,8$ N $\cdot$ m et $M_{c} = 11,7$ N $\cdot$ m (flexions dans les deux
 plans perpendiculaires à la tige, illustrées par un bras de levier $L$). Ici la torsion est nulle (largement
 sous $M_{a}$), et les deux flexions calculées, $4,8$ et $2,4$ N $\cdot$ m, sont **toutes deux inférieures à la plus**
 **contraignante des deux limites de flexion**, $M_{b} = 6,8$ N $\cdot$ m — et a fortiori à $M_{c} = 11,7$ N $\cdot$ m. Le
-résultat ne dépend donc pas de l'appariement exact entre $\{X\vec_{0},Z\vec_{0}\}$ et $\{M_{b},M_{c}\}$ :
+résultat ne dépend donc pas de l'appariement exact entre $\{\vec{X}_{0},\vec{Z}_{0}\}$ et $\{M_{b},M_{c}\}$ :
 
 $4,8 < 6,8 N \cdot m , 2,4 < 6,8 N \cdot m.$
 
@@ -1124,7 +1157,7 @@ $\square$
 **Commentaire du correcteur.** La question exige de nommer les trois moments de l'annexe 4 et
 de justifier lequel est comparé à quoi (torsion nulle, deux flexions modérées) : un simple « c'est bon
 » sans confrontation aux trois valeurs $M_{a},M_{b},M_{c}$ ne convainc pas. Remarquer que la composante
-suivant $Y\vec_{0}$ est structurellement nulle (résultante et bras de levier dans des directions perpendiculaires)
+suivant $\vec{Y}_{0}$ est structurellement nulle (résultante et bras de levier dans des directions perpendiculaires)
 évite d'avoir à choisir arbitrairement un appariement d'axes : la marge est confortable ( $30$ à $65\%$
 sous la limite $M_{b}$) quelle que soit la convention retenue par le constructeur pour $M_{b}$ et $M_{c}$.
 ## Partie VI — Contrôle de la position de sortie du vérin pour adapter
@@ -1238,8 +1271,8 @@ $k_{e}$
 $E(p) = k_{e} \Omega_{m}(p)$
 
 **Figure 10** – Question 38 : schéma-bloc développé de la MCC (inductance négligée). Boucle interne
-dene sfoorucsetrcaocntitorne-ésulerctlerocmouotprlieceéle $E$ c $($ t $p$ ro$)$ m $=$ ag $kn^{e}$ é $\Omega t^{m}$ iq $($ u $p$ e$)C$ s $o_{em}$ us $($ t $p$ r$)$ ai $=$ te $kà_{MC t}U_{C}^{m}I\left(pp\right)$;alveancotulp'ilnetérgérsaistteaunrt $1C/(^{r}J(pp\right)$.aOgint
-
+de force contre-électromotrice $E(p) = k_{e}\Omega_{m}(p)$ soustraite à $U_{m}\left(p\right)$; le couple résistant $C_{r}(p\right)$ agit
+en soustraction sur le couple électromagnétique $C_{em}(p) = k_{t}^{MCC}I p$ avant l'intégrateur $1/(Jp$ . On
 note $k_{t}^{MCC}$ la constante de couple de la MCC pour la distinguer du gain $k_{t}$ de la figure 24 (même
 symbole $k_{t}$ dans l'énoncé, deux grandeurs différentes).
 
@@ -1275,15 +1308,16 @@ par la figure 25.
 **Rédaction.** De $U_{m} = RI +E$ on tire $I = (U_{m} -k_{e}\Omega_{m})/R$, d'où $C_{em} = k_{t}^{MCC}(U_{m} -k_{e}\Omega_{m})/R$. En
 reportant dans $Jp\Omega_{m} = C_{em} - C_{r}$ :
 
-$Jp\Omega_{m} = \frac{k_{t}}{R}^{MCC}U_{m} - \frac{k_{t} k_{e}}{R}^{MCC}\Omega_{m} - C_{r} =\Rightarrow \Bigl(Jp + \frac{k_{t} k_{e}}{R}^{MCC}\Bigr)\Omega_{m}(p) = \frac{k_{t}}{R}^{MCC}U_{m}(p) - C_{r}(p).$
+$M^{CC} M^{CC} \Bigl( M^{CC} \Bigr) M^{CC}$
+$Jp\Omega_{m} = \frac{k_{t}}{R}U_{m} - \frac{k_{t} k_{e}}{R}\Omega_{m} - C_{r} =\Rightarrow Jp + \frac{k_{t} k_{e}}{R} \Omega_{m}(p) = \frac{k_{t}}{R}U_{m}(p) - C_{r}(p).$
 
 En factorisant par $k_{t}^{MCC}k_{e}/R$ :
 
 $1/k_{e} R 1/k_{e}$
 $\Omega_{m}(p) = U_{m}(p) - M_{CC} \cdot C_{r}(p),$
-$1 + \frac{RJ}{k^{MCC}k e} p 1 + \frac{RJ}{k^{MCC}k e} p$
+$1 + \frac{RJ}{k^{MCC}k e}_{t} p \{_{H}\}_{1}\{_{(p)}\} 1 + \frac{RJ}{k^{MCC}k e}_{t} p$
 $k_{t}$
-$t \{_{H}\}_{1}\{_{(p)}\} t$
+
 $\{ H\}_{2}\{_{(p)} \} \{ H\}_{2}\{_{(p)} \}$
 
 ce qui correspond bien à $\Omega_{m}(p) = H_{2}(p)\bigl[U_{m}(p) - H_{1}(p)C_{r}(p)\bigr]$ (figure 25), avec
@@ -1341,9 +1375,8 @@ $\square$
 
 **Commentaire du correcteur.** Il faut justifier que $k_{r}$ et $k_{ve}$ ne figurent pas dans $H_{BO}$ : le retour
 $k_{cod}$ est prélevé sur $\Theta_{m}(p)$, avant ces deux blocs (cf. la remarque de lecture en tête de partie), qui
-nin'tinégterravtieeunrnse:ntled $1$ o$/$ n $p$ c pqhuyesdiqaunes dlae rlealaMtiConC $\lambda$ e $($ t $p)$ le$/\Theta1/_{m}\left(Tp)p)$ findaulec,ohrorercstdeuerlaPbI)ouesctlel.aLsetrfuacctteuurer $p$ c $l^{2}$ é(ddeeulxa
-
-$i$
+n'interviennent donc que dans la relation $\lambda(p)/\Theta_{m}\left(p)$ finale, hors de la boucle. Le facteur $p^{2}$ (deux
+intégrateurs : le $1/p$ physique de la MCC et le $1/ T_{i}p)$ du correcteur PI) est la structure clé de la
 question 42.
 
 **Question 42**
@@ -1473,31 +1506,31 @@ chaque nœud successif du pantographe cumule une fraction croissante du déplace
 a une résultante nulle et un moment (uniforme sur tout le solide) égal à sa vitesse.
 
 **Rédaction.**
-$\bigl\{V (b /0)\bigr\} = \left\{ \Omega\vec (b1/0) = \vec0 \dot \right\}.$
-
-$\left\{ V\vec (G_{b1} \in b_{1}/0) = \frac{\lambda}{5} Y\vec_{0} \right\}$
-$1 G_{b1}$
+$\left\{ \vec{\Omega}(b_{1}/0) = \vec{0} \right\}$
+$\bigl\{V (b_{1}/0)\bigr\}_{G_{b1}} = \dot .$
+$\left\{ \vec{V} (G_{b1} \in b_{1}/0) = \frac{\lambda}{5} \vec{Y}_{0} \right\}$
 
 $\square$
 
-**Commentaire du correcteur.** Préciser $\Omega\vec (b_{1}/0) = \vec0$ n'est pas accessoire : c'est cette nullité
+**Commentaire du correcteur.** Préciser $\vec{\Omega}(b_{1}/0) = \vec{0}$ n'est pas accessoire : c'est cette nullité
 qui autorise, dans les questions suivantes, à considérer le moment cinétique comme nul et l'énergie
 cinétique comme un simple terme de translation $\frac{1}{2}mV^{2}$.
 
 **Question 46**
 
 **Stratégie.** Torseur cinétique = masse $\times$ vitesse du centre d'inertie pour la résultante, et $I_{G}(b_{1}) \cdot$
-$\Omega\vec (b_{1}/0)$ pour le moment — nul ici car $\Omega\vec = \vec0$.
+$\vec{\Omega}(b_{1}/0)$ pour le moment — nul ici car $\vec{\Omega} = \vec{0}$.
 
 **Rédaction.**
-$\bigl\{C(b_{1}/0)\bigr\}_{G_{b1}} = \left\{ \vec{p}(b_{1}/0) = m_{b} V\vec (G_{b1}/0) = \frac{m_{b}\lambda}{5}\dot Y\vec_{0} \right\}.$
-
-$\left\{ \vec{\sigma}_{G_{b1}}(b_{1}/0) = \vec0 \right\}$
+$\left\{ \dot \right\}$
+$\bigl\{ \bigr\} \vec{p}(b_{1}/0) = m_{b} \vec{V} (G_{b1}/0) = \frac{m_{b}\lambda}{5} \vec{Y}_{0}$
+$C(b_{1}/0) G_{b1} = .$
+$\left\{ \vec{\sigma}_{G_{b1}}(b_{1}/0) = \vec{0} \right\}$
 
 $\square$
 
 **Commentaire du correcteur.** Le moment cinétique est nul quel que soit l'opérateur d'inertie de
-la bouteille (forme, répartition de masse) : c'est une conséquence directe de $\Omega\vec (b_{1}/0) = \vec0$, pas d'une
+la bouteille (forme, répartition de masse) : c'est une conséquence directe de $\vec{\Omega}(b_{1}/0) = \vec{0}$, pas d'une
 hypothèse de symétrie de la bouteille.
 
 **Question 47**
@@ -1506,7 +1539,8 @@ hypothèse de symétrie de la bouteille.
 ses torseurs cinématique et cinétique; le terme de rotation est nul ici.
 
 **Rédaction.**
-$E_{c} b_{1}/0 = \frac{1}{2}\Bigl[\vec{p}(b_{1}/0) \cdot V\vec (G_{b1}/0) + \vec{\sigma}_{G_{b1}}(b_{1}/0) \cdot \Omega\vec (b_{1}/0)\Bigr] = \frac{1}{2} m_{b}\Bigl(\frac{\lambda}{5}\dot \Bigr)^{2} + 0,$
+$\Bigl[ \Bigr] \Bigl( \dot \Bigr)^{2}$
+$E_{c} b_{1}/0 = \frac{1}{2} \vec{p}(b_{1}/0) \cdot \vec{V} (G_{b1}/0) + \vec{\sigma}_{G_{b1}}(b_{1}/0) \cdot \vec{\Omega}(b_{1}/0) = \frac{1}{2} m_{b} \frac{\lambda}{5} + 0,$
 
 soit
 $\dot2$
@@ -1525,18 +1559,20 @@ la généralisation demandée en Q48.
 quatre contributions du type de Q47, avec les vitesses de Q44.
 
 **Rédaction.** Par additivité,
-$E_{c} B_{tot}/0 = \sum_{i=1}^{4} \frac{1}{2}m_{b}V_{b_{i}}^{2} = \frac{1}{2}m_{b}\Bigl[\Bigl(\frac{\lambda}{5}\dot \Bigr)^{2} + \Bigl(\frac{2\lambda}{5}\dot \Bigr)^{2} + \Bigl(\frac{3\lambda}{5}\dot \Bigr)^{2} + \Bigl(\frac{4\lambda}{5}\dot \Bigr)^{2}\Bigr] = \frac{1}{2}m_{b} \frac{\lambda^{2}}{25}\dot \bigl(1 + 4 + 9 + 16\bigr).$
+$E_{c} B_{tot}/0 = \sum_{i=1}^{4} \frac{1}{2}m_{b}V_{b_{i}} = \frac{1}{2}m_{b} \frac{\lambda}{5} + \frac{2\lambda}{5} + \frac{3\lambda}{5} + \frac{4\lambda}{5} = \frac{1}{2}m_{b} \frac{\lambda^{2}}{25} 1 + 4 + 9 + 16 .$
+$2 \Bigl[\Bigl( \dot \Bigr)^{2} \Bigl( \dot \Bigr)^{2} \Bigl( \dot \Bigr)^{2} \Bigl( \dot \Bigr)^{2}\Bigr] \dot \bigl( \bigr)$
 
 Avec $1 + 4 + 9 + 16 = 30$ :
-$E_{c} B_{tot}/0 = \frac{1}{2} m_{b} \frac{30}{25} \dot{\lambda}^{2} = \frac{1}{2}\Bigl(\frac{6}{5}m_{b}\Bigr)\dot{\lambda}^{2},$
+$E_{c} B_{tot}/0 = \frac{1}{2} m_{b} \frac{30}{25} \dot{\lambda} = \frac{1}{2} \frac{6}{5}m_{b} \dot{\lambda} ,$
+$2 \Bigl( \Bigr) 2$
 
 d'où
 $C = \frac{6}{5} m_{b} = 1,2m_{b}.$
 
 $\square$
 
-**C** ca **o** rr **m** é **maveanntta** d **ir** e **e** s **d** om **u** m **co** er **rr** ( **e** c **c** a **t** lc **e** u **u** l **r** er**.** $\bigl($ L'e $i$ r$/$ r $5$ e $\bigr)u_{2}$ r alauplliueus fdréeque $($ n $i$ t$/$ e $5$ e$)_{2}$ st) d: 'oonubolbietriedn'délreaviteraclohrasqu $C$ e $=$ vit $2$ e $m$ sse aauu
-$\sum \sum b$
+**Commentaire du correcteur.** L'erre $u_{2}$ r la plus fréquente est d'oublier d'élever chaque vitesse au
+carré **avant** de sommer (calculer $\bigl(\sum i/5\bigr)$ au lieu de $\sum(i/5)^{2}$) : on obtiendrait alors $C = 2m_{b}$ au
 lieu de $1,2m_{b}$, un facteur d'erreur significatif qui se propagerait jusqu'au choix du moteur en Q58.
 
 **Question 49**
@@ -1558,7 +1594,8 @@ Un contrôle d'homogénéité (rad $\cdot s^{-1}\times$ m $\cdot$ ra $d^{-1} =$ 
 **Stratégie.** On substitue $\dot{\lambda}$ (Q49) dans $E_{c} B_{tot}/0 = \frac{1}{2}C\dot{\lambda}^{2}$ (Q48).
 
 **Rédaction.**
-$E_{c} B_{tot}/0 = \frac{1}{2} C\Bigl(\frac{p_{vis} k_{r}}{2\pi}\Bigr)^{2}\omega_{m}^{2}.$
+$E_{c} B_{tot}/0 = \frac{1}{2} C \frac{p_{vis} k_{r}}{2\pi} \omega_{m}.$
+$\Bigl( \Bigr)^{2} 2$
 
 $\square$
 
@@ -1598,7 +1635,8 @@ du rapport de réduction, pas par le rapport lui-même.
 Q49.
 
 **Rédaction.**
-$E_{c} 5/0 = \frac{1}{2} m_{e} \dot{\lambda}^{2} = \frac{1}{2} m_{e}\Bigl(\frac{p_{vis} k_{r}}{2\pi}\Bigr)^{2}\omega_{m}^{2}.$
+$E_{c} 5/0 = \frac{1}{2} m_{e} \dot{\lambda} = \frac{1}{2} m_{e} \frac{p_{vis} k_{r}}{2\pi} \omega_{m}.$
+$2 \Bigl( \Bigr)^{2} 2$
 
 $\square$
 
@@ -1611,11 +1649,13 @@ $\square$
 négligées — et on factorise par $\omega_{m}^{2}/2$.
 
 **Rédaction.**
-$E_{c} tot/0 = E_{c} B_{tot}/0 + E_{c} 6/0 + E_{c} 7/0 + E_{c} 5/0 = \frac{1}{2}\omega_{m}^{2}\Bigl[J_{mot} + k_{r}^{2}J_{red} + (C + m_{e})\Bigl(\frac{p_{vis}k_{r}}{2\pi}\Bigr)^{2}\Bigr],$
+$E_{c} tot/0 = E_{c} B_{tot}/0 + E_{c} 6/0 + E_{c} 7/0 + E_{c} 5/0 = \frac{1}{2}\omega_{m} J_{mot} + k_{r}J_{red} + (C + m_{e}) \frac{p_{vis}k_{r}}{2\pi} ,$
+$2 \Bigl[ 2 \Bigl( \Bigr)^{2}\Bigr]$
 
 d'où, sous la forme $\frac{1}{2}J_{eq}\omega_{m}^{2}$ demandée,
 
-$J_{eq} = J_{mot} + k_{r}^{2} J_{red} + (C + m_{e})\Bigl(\frac{p_{vis} k_{r}}{2\pi}\Bigr)^{2}, C = 1,2m_{b} ($ Q48$).$
+$J_{eq} = J_{mot} + k_{r} J_{red} + (C + m_{e}) \frac{p_{vis} k_{r}}{2\pi} , C = 1,2m_{b} ($ Q48$).$
+$2 \Bigl( \Bigr)^{2}$
 
 $\square$
 
@@ -1629,13 +1669,13 @@ seulement utilisée.
 $\omega_{m} \omega_{7} = k_{r}\omega_{m} \dot{\lambda}$
 Moteur $6$ réducteur $k_{r} 7$ vis $pvis 5$ ( $me$) vers $B_{tot}$
 
-p **F** réa **i** d **g** nut **u** co **r** tge **e** ruarp **1** h **3** $ke_{r}$– $=$ etC $1$ bh$/$ oa $3$ uînt $\rightarrow$ eeilclveinissé $B$ m(aarbt.irqeu $7$ e,dineelratiepa $Jr_{r}t_{e}i_{d}$ e)V $\rightarrow$ IIé(cfirgouur/eex3t0r)ém: imtéomteoubril(ear(bsorelid $6$ e, $5$ in,emrtaiesse $J^{m}m_{e}^{ot}$)) $\rightarrow\rightarrow$
-
-$tot$
+**Figure 13** – Chaîne cinématique de la partie VII (figure 30) : moteur (arbre $6$, inertie $J_{mot}$) $\rightarrow$
+réducteur $k_{r} = 1/3 \rightarrow$ vis (arbre $7$, inertie $J_{red}$) $\rightarrow$ écrou/extrémité mobile (solide $5$, masse $m_{e}$) $\rightarrow$
+pantographe et bouteilles $B_{tot}$.
 
 **Question 55**
 
-**Stratégie.** La force de frottement $f$ (direction $X\vec_{0}$, l'axe du vérin dans cette partie) s'oppose au
+**Stratégie.** La force de frottement $f$ (direction $\vec{X}_{0}$, l'axe du vérin dans cette partie) s'oppose au
 mouvement de l'extrémité mobile; la puissance du moteur est le produit de son couple par sa vitesse
 de rotation.
 
@@ -1657,16 +1697,17 @@ le frottement, les liaisons étant par ailleurs parfaites).
 
 **Rédaction.** D'après Q54, $E_{c} tot/0 = \frac{1}{2}J_{eq} \omega_{m}^{2}$. Le théorème de l'énergie cinétique donne
 
-$\frac{d}{dt}\Bigl(\frac{1}{2}J_{eq} \omega_{m}^{2}\Bigr) = P_{m} + P_{f} =\Rightarrow J_{eq} \omega_{m} \omega\dot_{m} = C_{m} \omega_{m} - f \dot{\lambda}.$
+$\frac{d}{dt} \frac{1}{2}J_{eq} \omega_{m} = P_{m} + P_{f} =\Rightarrow J_{eq} \omega_{m} \dot{\omega}_{m} = C_{m} \omega_{m} - f \dot{\lambda}.$
+$\Bigl( 2 \Bigr)$
 
 En substituant $\dot{\lambda} = (p_{vis}k_{r}/2\pi)\omega_{m}$ (Q49) puis en divisant par $\omega_{m} /= 0$ :
 
-$J_{eq} \omega\dot_{m} = C_{m} - f \cdot \frac{p_{vis} k_{r}}{2\pi} =\Rightarrow C_{m} = J_{eq} \omega\dot_{m} + f k_{r} \frac{p_{vis}}{2\pi}.$
+$J_{eq} \dot{\omega}_{m} = C_{m} - f \cdot \frac{p_{vis} k_{r}}{2\pi} =\Rightarrow C_{m} = J_{eq} \dot{\omega}_{m} + f k_{r} \frac{p_{vis}}{2\pi}.$
 
 $\square$
 
 **Commentaire du correcteur.** La division par $\omega_{m}$ n'est licite que parce que l'on cherche une
-relation valable en régime de mouvement établi ( $\omega_{m} /= 0$) : au repos strict ( $\omega_{m} = 0$, $\omega\dot_{m} /= 0$ à
+relation valable en régime de mouvement établi ( $\omega_{m} /= 0$) : au repos strict ( $\omega_{m} = 0$, $\dot{\omega}_{m} /= 0$ à
 l'instant initial du démarrage), il faudrait revenir à la forme non divisée. C'est un point que les
 meilleures copies signalent explicitement, même si la formule finale — celle que l'énoncé donne
 d'ailleurs directement — reste identique en pratique.
@@ -1674,7 +1715,7 @@ d'ailleurs directement — reste identique en pratique.
 **Question 57**
 
 **Stratégie.** La loi de vitesse en trapèze (figure 31) impose une accélération constante $\dot{\lambda}$ pendant
-les phases de rampe; on en déduit $\omega\dot_{m}$ via Q49, puis $C_{m}$ via Q56.
+les phases de rampe; on en déduit $\dot{\omega}_{m}$ via Q49, puis $C_{m}$ via Q56.
 
 **Rédaction.** Sur la figure 31, la vitesse $V_{em} = \dot{\lambda}$ croît linéairement de $0$ à $0,7 m \cdot s^{-1}$ entre $t = 0$
 et $t = 0,5$ s :
@@ -1682,12 +1723,12 @@ $\ddot{\lambda} = \frac{0,7}{0,5} = 1,4 m \cdot s^{-2}$
 
 (valeur identique en grandeur pour la décélération finale, $t \in [0,9; 1,4]$ s). D'après Q49, $\dot{\lambda} =$
 $(p_{vis}k_{r}/2\pi)\omega_{m}$, donc en dérivant :
-$\omega\dot_{m} = \frac{2\pi}{p_{vis} k_{r}} \ddot{\lambda} = \frac{2\pi \times 1,4}{8 \cdot 10^{-3} \times} = \frac{8,80}{2,667 \cdot 10^{-3}} \simeq 3,30 \cdot 10^{3} rad \cdot s^{-2}.$
+$\dot{\omega}_{m} = \frac{2\pi}{p_{vis} k_{r}} \ddot{\lambda} = \frac{2\pi \times 1,4}{8 \cdot 10^{-3} \times} = \frac{8,80}{2,667 \cdot 10^{-3}} \simeq 3,30 \cdot 10^{3} rad \cdot s^{-2}.$
 $\frac{1}{3}$
 
 D'où, avec $J_{eq} = 15 \cdot 10^{-6} kg \cdot m^{2}$ et $f = 10$ N :
 
-$C_{m} = J_{eq} \omega\dot_{m} + f k_{r} \frac{p_{vis}}{2\pi} = 15 \cdot 10^{-6} \times 3,30 \cdot 10^{3} + 10 \times \frac{1}{3} \times \frac{8 \cdot 10^{-3}}{2\pi}$
+$C_{m} = J_{eq} \dot{\omega}_{m} + f k_{r} \frac{p_{vis}}{2\pi} = 15 \cdot 10^{-6} \times 3,30 \cdot 10^{3} + 10 \times \frac{1}{3} \times \frac{8 \cdot 10^{-3}}{2\pi}$
 
 $= 0,0495 + 0,00424 \simeq 0,0537 N \cdot m = 53,7 mN \cdot m.$
 $\square$
@@ -1739,7 +1780,7 @@ la conclusion honnête plus qu'une réponse qui forcerait un choix. Le point cl�
 critères (vitesse et couple) pour chaque référence, et non de s'arrêter au premier qui semble favorable
 (la série 3056, qui a le couple mais pas la vitesse, est le piège le plus tentant). La cause profonde est
 la combinaison $k_{r} = 1/3$ (réduction modeste) et $p_{vis} = 8$ mm (pas fin) : elle impose simultanément
-une vitesse moteur élevée et, via $J_{eq}\omega\dot_{m}$, un couple élevé — deux exigences contradictoires pour
+une vitesse moteur élevée et, via $J_{eq}\dot{\omega}_{m}$, un couple élevé — deux exigences contradictoires pour
 un micromoteur de cette gamme, dont les courbes couple-vitesse (pente $\Delta n/\Delta M$ très raide pour
 les séries rapides) ne peuvent satisfaire les deux à la fois. Une révision du réducteur (rapport plus
 important) ou du pas de vis serait la piste de reconception naturelle, mais elle sort du périmètre de

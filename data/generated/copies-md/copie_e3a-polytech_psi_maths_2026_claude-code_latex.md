@@ -92,7 +92,8 @@ forme quadratique associée en utilisant $J = u^{t}u$, qui la fait apparaître c
 scalaire et d'un carré de forme linéaire.
 **Rédaction.** $I_{n}$ et $J$ sont symétriques réelles, donc $I_{n}+J$ aussi. Soit $x = (x_{1},...,x_{n})^{t} \in \mathbb{R}^{n}$, non
 nul. Alors $n$
-$tx(I_{n} + J)x =^{t}xx +^{t}x(u^{t}u)x = \Vert x\Vert^{2} + (^{t}ux)^{2} = \sum_{k=1}^{2}x_{k} + \Bigl(\sum_{k=1}^{n}x_{k}\Bigr)^{2}.$
+$x(I_{n} + J)x = xx + x(u u)x = \Vert x\Vert + (ux) = \sum_{k=1}^{2}x_{k} + \sum_{k=1}^{n}x_{k} .$
+$t t t t 2 t 2 \Bigl( \Bigr)^{2}$
 
 Le premier terme $\Vert x\Vert^{2} > 0$ car $x /= 0$; le second terme est un carré, donc $\geq 0$. Par somme,
 
@@ -114,7 +115,9 @@ par les théorèmes usuels de régularité.
 Par somme, produit et composition de fonctions $\mathscr{C}^{\infty}$ (le carré et l'élévation au carré d'une somme
 sont polynomiales), la fonction
 
-$f(m) = \sum_{k=1}^{2}^{n}x_{k} + \Bigl(\sum_{k=1}^{n}x_{k}\Bigr)^{2} - \sum_{k=1}^{n}x_{k}$
+$n 2$
+$f(m) = \sum_{k=1}^{2}x_{k} + \sum_{k=1}^{n}x_{k} - \sum_{k=1}^{n}x_{k}$
+$\Bigl( \Bigr)$
 
 est $\mathscr{C}^{\infty}$ sur $\mathbb{R}^{n}$, donc en particulier
 
@@ -170,7 +173,8 @@ croisés ( $2$) de la hessienne, cf. question 7.1.
 
 **Stratégie.** On rassemble les $n$ dérivées partielles obtenues en 4.1 (généralisées à tout indice $i$)
 en un vecteur.
-avec **R** $u$ **éd** $=$ **a** $($ **c** $1$ **t**$,$ **io**$..$ **n**$.$**.**$,1$ P$)o_{t}$ u, r tout $i \in \left[1,n\right]$, $\partial f/\partial x_{i}(m) = 2x_{i} +2S - 1$ par le même calcul qu'en 4.1. Donc,
+**Rédaction.** Pour tout $i \in \left[1,n\right]$, $\partial f/\partial x_{i}(m) = 2x_{i} +2S - 1$ par le même calcul qu'en 4.1. Donc,
+avec $u = (1,...,1)^{t}$,
 
 $\nabla f(m) = (2x_{i} + 2S - 1)_{1\leq i\leq n} = 2m + (2S - 1)u \square$
 
@@ -193,7 +197,8 @@ Réciproquement, on vérifie que $a = \bigl(\frac{1}{2n+2},..., \frac{1}{2n+2}\b
 
 $\frac{1}{n + 1} + \frac{n}{n + 1} - 1 = 0$. Donc $f$ admet un unique point critique dans $\mathbb{R}^{n}$ :
 
-$a = \Bigl(\frac{1}{2n + 2},..., \frac{1}{2n + 2}\Bigr) \square$
+$a = \frac{1}{2n + 2},..., \frac{1}{2n + 2} \square$
+$\Bigl( \Bigr)$
 
 **Commentaire du correcteur.** La preuve d'unicité (et pas seulement l'existence) exige de
 montrer que le système force tous les $a_{i}$ à être égaux avant de résoudre : sauter cette étape et poser
@@ -203,8 +208,8 @@ directement « $a_{i} = 1/(2n + 2)$ » revient à deviner la réponse sans la d�
 
 **Stratégie.** On dérive une seconde fois les expressions de 4.2 et 4.3, généralisées à tout couple
 d'indices.
-don **R** c **édaction.** Pour tout $(i,j) \in \left[1,n\right]^{2}$, $\partial f/\partial x_{i}(m) = 2x_{i} + 2S - 1$, et $\partial S/\partial x_{j} = 1$ pour tout $j$,
-
+**Rédaction.** Pour tout $(i,j) \in \left[1,n\right]^{2}$, $\partial f/\partial x_{i}(m) = 2x_{i} + 2S - 1$, et $\partial S/\partial x_{j} = 1$ pour tout $j$,
+donc
 $\frac{\partial^{2}f}{\partial x_{j}\partial x_{i}}(m) = 2\delta_{ij} + 2,$
 
 où $\delta_{ij}$ est le symbole de Kronecker (le terme $2\delta_{ij}$ provient de la dérivée de $2x_{i}$, non nulle seulement
@@ -260,7 +265,8 @@ $\forall m \in \mathbb{R}^{n}, f(m) \geq f(a),$ avec égalité si et seulement s
 $f$ admet en $a$ un **minimum global strict** (donc local). Calculons sa valeur : avec $a_{i} = \frac{1}{2n+2}$ pour
 tout $i$ et $S = \frac{n}{2n+2}$,
 
-$f(a) = n\Bigl(\frac{1}{2n + 2}\Bigr)^{2} +\Bigl(\frac{n}{2n + 2}\Bigr)^{2} - \frac{n}{2n + 2} = \frac{n + n^{2}}{4(n + 1)^{2}}-\frac{n}{2(n + 1)} = \frac{n}{4(n + 1)}-\frac{2n}{4(n + 1)} = -\frac{n}{4(n + 1)}.$
+$f(a) = n \frac{1}{2n + 2} + \frac{n}{2n + 2} - \frac{n}{2n + 2} = \frac{n + n^{2}}{4(n + 1)^{2}}-\frac{n}{2(n + 1)} = \frac{n}{4(n + 1)}-\frac{2n}{4(n + 1)} = -\frac{n}{4(n + 1)}.$
+$\Bigl( \Bigr)^{2} \Bigl( \Bigr)^{2}$
 
 $\{ \sum_{i}^{2}\}\{_{a} \} \{ \}_{S}\{_{2} \} \{ \}_{S}\{ \}$
 
@@ -288,7 +294,8 @@ $\frac{1}{2}$
 
 Pour $x \in [-1,1]$, $2-x \in [1,3] \subset]0,+\infty[$, donc $f^{\prime}(x) < 0$ : $f$ est strictement décroissante sur $[-1,1]$.
 Ses valeurs aux bornes :
-$f(-1) = ln\Bigl(1 + \frac{1}{2}\Bigr) = ln \frac{3}{2}, f(1) = ln\Bigl(1 - \frac{1}{2}\Bigr) = ln \frac{1}{2} = -ln2.$
+$f(-1) = ln 1 + \frac{1}{2} = ln \frac{3}{2}, f(1) = ln 1 - \frac{1}{2} = ln \frac{1}{2} = -ln2.$
+$\Bigl( \Bigr) \Bigl( \Bigr)$
 
 Par stricte décroissance et continuité (théorème de la bijection monotone), $f$ réalise une bijection
 strictement décroissante de $[-1,1]$ sur $[f(1),f(-1)]$, donc
@@ -335,7 +342,8 @@ donc $f([a,b]) = [f(b),f(a)] \subset]a,b[\subset [a,b]$.
 Montrons maintenant par récurrence que pour tout $n \geq 1$, $v_{n}$ est bien défini et $v_{n} \in [a,b]$.
 Initialisation ( $n = 1$) : $v_{0} \in [-1,1]$ (hypothèse de l'énoncé), donc $v_{1} = f(v_{0})$ est bien défini et
 
-$vv_{n+}^{1}\in_{1} f=([f-(1v,_{n}1)])$ es $=$ t b $[a$ ie$,$ n $b]$.dHéfiénréi,dietté $v:_{n}s_{+}i_{1}v^{n}\in\in f(\left[aa,,bb\right])$ p $\subset$ ou $[$ r $a$ u$,$ n $b]n$ (s $\geq$ tab $1$ i,liatléorcsi- $vd^{n}$ es $\in$ su $[$ s$-$). $1,$ D $1$ o$]$ n(cqupeasrtiroéncu1r.r2e)n,cdeo,nc
+$v_{1} \in f([-1,1]) = [a,b]$. Hérédité : si $v_{n} \in \left[a,b\right]$ pour un $n \geq 1$, alors $v_{n} \in [-1,1]$ (question 1.2), donc
+$v_{n+1} = f(v_{n})$ est bien défini, et $v_{n+1} \in f( a,b ) \subset [a,b]$ (stabilité ci-dessus). Donc par récurrence,
 
 $\forall n \geq 1, v_{n}$ est bien défini et $v_{n} \in [a,b] \square$
 
@@ -370,9 +378,8 @@ et $v_{n-1}$ appartiennent tous deux à l'intervalle $[a,b]$ (donc le segment qu
 d'un intervalle).
 **Rédaction.** Remarquons $f(0) = ln(1 - 0) = ln1 = 0$, et $0 \in [a,b]$ car $a < 0 < b$ (question
 1.2). Soit $n \geq 2$ : par la question 1.3, $v_{n-1} \in [a,b]$. L'intervalle $[a,b]$ étant convexe et contenant $0$
-ePtar $v_{n}l_{-}$'i $n_{1}$,égilacliotnétdieenstalcecrsoeigsmseemnten $[$ t $m$ s $i$ fi $n$ n $(0$ is$,va_{n}p_{-}p_{1}$ l$)$ iq$,m$ ué $a$ e $x$ à $(0f,ve_{n}n_{-}t_{1}$ r$)$ e$]$. $0$ Seutr $v$ ce seg:ment, $\vert f^{\prime}\vert \leq k$ (question 1.4).
-
-$n-1$
+et $v_{n-1}$, il contient le segment $[min(0,v_{n-1}),max(0,v_{n-1})]$. Sur ce segment, $\vert f^{\prime}\vert \leq k$ (question 1.4).
+Par l'inégalité des accroissements finis appliquée à $f$ entre $0$ et $v_{n-1}$ :
 
 $\vert f(v_{n-1}) - f(0)\vert \leq k \vert v_{n-1} - 0\vert.$
 
@@ -386,8 +393,8 @@ une majoration de $\vert v_{n}\vert$ lui-même.
 
 **Question 1.6**
 
-vers **S** $0$ **tr** c **a** a **t** r **é** $k$ **gi** $<$ **e.** $1$ O. n itère l'inégalité de 1.5 pour obtenir une majoration géométrique de $\vert v_{n}\vert$, qui tend
-
+**Stratégie.** On itère l'inégalité de 1.5 pour obtenir une majoration géométrique de $\vert v_{n}\vert$, qui tend
+vers $0$ car $k < 1$.
 **Rédaction.** Par récurrence immédiate à partir de la question 1.5, pour tout $n \geq 2$ :
 
 $\vert v_{n}\vert \leq k\vert v_{n-1}\vert \leq k^{2}\vert v_{n-2}\vert \leq \cdot\cdot\cdot \leq k^{n-1}\vert v_{1}\vert.$
@@ -414,15 +421,17 @@ $k$ et une borne $M$ **indépendantes** de $x$, ce qui donne la convergence norm
 tout $n$ (même récurrence, même fonction $f$). Les questions 1.3 à 1.5 ne dépendent que de $v_{0} \in [-1,1]$
 (et non de sa valeur précise) : elles donnent donc, pour **tout** $x \in [-1,1]$ :
 — $u_{n}(x) \in [a,b]$ pour tout $n \geq 1$ (question 1.3);
-— $\vert$ it $ué_{n}$ r $($ é $x$ e$)$ c $\vert$ o $\leq$ mm $k^{n}e^{-}e^{1}$ n $\vert u1_{1}$. $($ 6 $x$)$)$. $\vert$ pour tout $n \geq 2$, où $k = \frac{1}{2-b} \in]0,1[$ ne dépend pas de $x$ (question 1.5
-
-P $u_{1}$ o $($ s $x$ o$)$ ns $=Mf(x=) \in m[aax,b(\vert]a$ p $\vert,$ o $\vert$ u $b\vert$ r$)$ to $=$ ut $\vert ax\vert \in=[-ln1,21]$ (c(aqrue $\vert a$ st $\vert$ io $=$ n 1 $ln$.1 $2$), $\approx$ on $0$ a$,6\vert9u3_{1}(>x)\vert\vert\leq b\vert M=$ p $ln$ o $u^{\frac{3}{2}}$ r $\approx$ tou $0$ t$,4x0$. $5$)D.oCncomme
+— $\vert u_{n}(x)\vert \leq k^{n-1}\vert u_{1}(x)\vert$ pour tout $n \geq 2$, où $k = \frac{1}{2-b} \in]0,1[$ ne dépend pas de $x$ (question 1.5
+itérée comme en 1.6).
+Posons $M = max(\vert a\vert,\vert b\vert) = \vert a\vert = ln2$ (car $\vert a\vert = ln2 \approx 0,693 > \vert b\vert = ln \frac{3}{2} \approx 0,405$). Comme
+$u_{1}(x) = f(x) \in [a,b]$ pour tout $x \in [-1,1]$ (question 1.1), on a $\vert u_{1}(x)\vert \leq M$ pour tout $x$. Donc
 
 $\forall n \geq 1, \forall x \in [-1,1], \vert u_{n}(x)\vert \leq k^{n-1}M$
 
 (pour $n = 1$ directement, pour $n \geq 2$ en combinant les deux points ci-dessus). En particulier,
 
-$\Vert u_{n}\Vert_{\infty,[-1,1]} =_{x\in}s_{[}u_{-}p_{1,1]}\vert u_{n}(x)\vert \leq k^{n-1}M.$
+$\Vert u_{n}\Vert_{\infty,[-1,1]} = sup \vert u_{n}(x)\vert \leq k^{n-1}M.$
+$x\in[-1,1]$
 
 La série numérique $\sum_{n\geq1} k^{n-1}M$ est géométrique de raison $k \in]0,1[$, donc convergente. Par comparaison, $\sum_{n\geq1} \Vert u_{n}\Vert_{\infty}$ converge : la série de fonctions $\sum_{n\geq1} u_{n}$ converge normalement, donc uniformément, sur $[-1,1]$.
 
@@ -488,15 +497,18 @@ $\Phi(P_{0}) = 2P_{0}, \Phi(P_{1}) = 6P_{1}, \Phi(P_{2}) = 12P_{2} - 2P_{0}.$
 
 Les trois premières colonnes de $M$ sont donc
 
-$\left(2\right) \left(0\right) \left(-02\right)$
-
-col. 1 $= \left(\left(00$.. $\right)\right),$ col. 2 $= \left(\left(60$.. $\right)\right),$ col. 3 $= \left(\left(102\right)\right).$
-
-$0$. $0$. $\left($ ... $\right)$
-
+$\left(2\right) \left(0\right) \left(-2\right)$
+$0$
+$0 6 \left(12\right)$
+$\left(0\right) \left(0\right)$
+col. 1 $= ,$ col. 2 $= ,$ col. 3 $= 0 .$
+$\left($... $\right) \left($... $\right) \left($ . $\right)$
+$\left($ .. $\right)$
+$0 0$
 $0$
 
-qPuoeusrti $j$ on $\in$ 2 $\left[3$,$,$ d $n$ on $+$ c $1$ l $\right]$ a( $j$ s-oiiètm $k$ e $=$ co $j$ lo$-$ nn $1$ e $\in$ de $\left[2M,n\right]$)n,'a $\Phi($ q $Pu_{j}e_{-}d_{1}$ e$)$ u $=$ x $j$ c $($ o $j$ effi $+$ c $1$ ie$)$ n $Pt_{j}s_{-1}$ no$-$ n $($ n $j$ u$-$ ls $1$:$)(j - 2)P_{j-3}$ d'après la
+Pour $j \in \left[3,n + 1\right]$ (soit $k = j - 1 \in \left[2,n\right]$), $\Phi(P_{j-1}) = j(j + 1)P_{j-1} - (j - 1)(j - 2)P_{j-3}$ d'après la
+question 2, donc la $j$-ième colonne de $M$ n'a que deux coefficients non nuls :
 
 $M_{j,j} = j(j + 1), M_{j-2,j} = -(j - 1)(j - 2),$ tous les autres coefficients de la colonne $j$ sont nuls
 
@@ -512,10 +524,11 @@ pour éviter un décalage d'indice.
 
 **Stratégie.** $M$ est triangulaire supérieure (question 3) : ses valeurs propres sont ses coefficients
 diagonaux, qu'il suffit de comparer pour établir qu'ils sont deux à deux distincts.
-nLoenp **R** noul **é** y **d** lns **a** ôq **c** mu **t**'e **i** a **o** uc **n** ax**.** rlaDigc'tnaéeprsirsè $\leq$ tsiq $j$ lua(elqidgu'neusent $j$ ieoemnta3ét,vrepicnoetuutreriltaloenumgtue $j$ nlat $\in$ irlie $\left[$ g $1$ ne$,$ s $n$ et $j+$ le$-1$ p $2\right]$ r,)ol:ad $M$ uciotelodsntesnde $($ o $X$ n $j$ c$-$ dter $M$ i $M$ ang$)$ nu,'ladaoidrneecscsuoepesffiévracielieeuunrtress.
-
-$j,j$
-pàrlo'ipnrdeiscseo $k$ nt $=$ ex $j$ a$-$ cte $1$ m $\in$ e $\left[$ n $0$ t$,$ s $n$ e $\right]$ s:coefficients diagonaux $M_{j,j} = j(j+1)$, $j = 1,...,n+1$, soit, en repassant
+**Rédaction.** D'après la question 3, pour tout $j \in \left[1,n + 1\right]$, la colonne $j$ de $M$ n'a de coefficients
+non nuls qu'aux lignes $\leq j$ (ligne $j$ et éventuellement ligne $j-2$) : $M$ est donc triangulaire supérieure.
+Le polynôme caractéristique d'une matrice triangulaire est le produit des $(X-M_{j,j})$, donc ses valeurs
+propres sont exactement ses coefficients diagonaux $M_{j,j} = j(j+1)$, $j = 1,...,n+1$, soit, en repassant
+à l'indice $k = j - 1 \in \left[0,n\right]$ :
 
 $\lambda_{k} = (k + 1)(k + 2), k = 0,...,n.$
 
@@ -598,48 +611,46 @@ fait, combiné à l'injectivité de $k \mapsto (k + 1)(k + 2)$, qui permet l'ide
 
 **Stratégie.** On montre que $\Phi$ commute avec l'involution $R \mapsto R(-X)$, en vérifiant l'identité sur
 l'expression explicite de $\Phi$.
-**Rédaction.** Pour $R \in E_{n}$, notons $R(X) = R(-X)$. Alors $R^{\prime}(X) = -R^{\prime}(-X)$ et $R^{\prime\prime}(X) =$
-$\prime_{\prime} \widetilde \widetilde \widetilde$
-$R (-X)$. Donc
+**Rédaction.** Pour $R \in E_{n}$, notons $\widetilde{R}(X) = R(-X)$. Alors $\widetilde{R}^{\prime}(X) = -R^{\prime}(-X)$ et $\widetilde{R}^{\prime\prime}(X) =$
+$R^{\prime\prime}(-X)$. Donc
 
-$\Phi(R)(X) = (X^{2} - 1)R^{\prime\prime}(X) + 4XR^{\prime}(X) + 2R(X) = (X^{2} - 1)R^{\prime\prime}(-X) - 4XR^{\prime}(-X) + 2R(-X).$
-$\widetilde \widetilde \widetilde \widetilde$
+$\Phi(\widetilde{R})(X) = (X^{2} - 1)\widetilde{R}^{\prime\prime}(X) + 4X\widetilde{R}^{\prime}(X) + 2\widetilde{R}(X) = (X^{2} - 1)R^{\prime\prime}(-X) - 4XR^{\prime}(-X) + 2R(-X).$
+
 D'autre part, en évaluant $\Phi(R)(Y ) = (Y^{2} - 1)R^{\prime\prime}(Y ) + 4Y R^{\prime}(Y ) + 2R(Y )$ en $Y = -X$ :
 
 $\Phi(R)(-X) = (X^{2}-1)R^{\prime\prime}(-X)+4(-X)R^{\prime}(-X)+2R(-X) = (X^{2}-1)R^{\prime\prime}(-X)-4XR^{\prime}(-X)+2R(-X).$
 
-Les deux expressions coïncident : $\Phi(R) = \widetilde{\Phi(R)}$ pour tout $R \in E_{n}$.
-$\widetilde$
+Les deux expressions coïncident : $\Phi(\widetilde{R}) = \Phi\widetilde(R)$ pour tout $R \in E_{n}$.
+
 Appliquons ceci à $R = T$, vecteur propre de $\Phi$ pour $\lambda_{k}$ : $\Phi(T) = \lambda_{k}T$, donc
 
-$\Phi(Q) = \Phi(T) = \widetilde{\Phi(T)} = \lambda_{k}T = \lambda_{k}T = \lambda_{k}Q.$
-$\widetilde \widetilde \widetilde$
+$\Phi(Q) = \Phi(\widetilde{T}) = \Phi\widetilde(T) = \widetilde{\lambda T}_{k} = \lambda_{k}\widetilde{T} = \lambda_{k}Q.$
 
 Comme $T /= 0$, $Q(X) = T(-X) /= 0$ (un polynôme non nul évalué en $-X$ reste non nul). Donc
 
 $Q$ est un vecteur propre de $\Phi$ associé à la valeur propre $\lambda_{k} \square$
 
 **Commentaire du correcteur.** La méthode efficace est de prouver l'identité opératorielle $\Phi \circ$
-$(\cdot) = (\cdot) \circ \Phi$ une fois pour toutes (elle provient de la parité de $X^{2} - 1$ et de $2$, et de l'imparité de
-$4\widetilde{X}$ dan $\widetilde{s}$ l'expression de $\Phi$), plutôt que de refaire le calcul terme à terme sur un $T$ générique.
+$(\cdot\widetilde{)} = (\cdot\widetilde{)} \circ \Phi$ une fois pour toutes (elle provient de la parité de $X^{2} - 1$ et de $2$, et de l'imparité de
+$4X$ dans l'expression de $\Phi$), plutôt que de refaire le calcul terme à terme sur un $T$ générique.
 
 **Question 8**
 
 **Stratégie.** L'espace propre $E_{\lambda_{k}}$ est une droite (question 6); on y choisit le vecteur $T$ de coefficient
 dominant $1$ et l'on montre que la relation de parité demandée est automatique, en comparant les
-coefficients dominants de $T$ et de $T$.
-de s **R** es **é** é **d** l **a** ém **ct** e **i** n **o** t **n** s**.**. PFaixrolnasq $k$ ue $\in$ st $\left[$ i $0$ o$,$ n $n$ 7 $\right]$.. $\widetilde$ 1P,a $d$ r $e$ l $g$ a $T$ qu $=$ es $k$ ti:onno6t,on $Es^{\lambda_{k}}c_{k}$ e$/=$ st $0$ unsoendcrooietffie cvieecnttordioemllein:asnoti.tP $T$ os$/=$ on $0$ s un
+coefficients dominants de $T$ et de $\widetilde{T}$.
+**Rédaction.** Fixons $k \in \left[0,n\right]$. Par la question 6, $E_{\lambda_{k}}$ est une droite vectorielle : soit $T /= 0$ un
+de ses éléments. Par la question 7.1, $deg T = k$ : notons $c_{k} /= 0$ son coefficient dominant. Posons
 
 $Q_{k} := \frac{1}{c_{k}} T,$
 
 qui est un vecteur propre de $\Phi$ pour $\lambda_{k}$ (multiple scalaire non nul de $T$), monique (coefficient
 dominant $1$) et de degré $k$.
-Montrons que $Q_{k}(-X) = (-1)^{k}Q_{k}(X)$. D'après la question 7.2, $T = T(-X)$ est aussi vecteur
-propre pour $\lambda_{k}$, donc appartient à la droite $E_{\lambda_{k}} = Vect(T)$ : il exist $\widetilde{e} \mu \in \mathbb{R}$ tel que $T = \mu T$. En
-$k \widetilde k$
-comparant les coefficients de $X$ des deux membres : le coefficient dominant de $T(X) = c_{k}X + ...$
-e $\mu$ s $ct_{k}$. $c^{k}$ D,odnocnc $c_{k}$ c $($ e$-$ lu $1$ i$)_{k}$ de $=T\mu(c-_{k}X$, e$)$ t $=c_{k}c^{k}/=(-0X$ d$)o^{k}$ nn $+$ e $\cdot\mu\cdot\cdot==(c-^{k}(1-)_{k}1$.$)^{k}$ A $X$ i $n^{k}$ si $+T.(.-. X$ es$)$ t $=c^{k}\left(--11\right)_{k}^{k}T$; $($ c $X$ elu$)$,i edtee $\mu$ n $T$ d $($ i $X$ vi$)$ saenstt
-
+Montrons que $Q_{k}(-X) = (-1)^{k}Q_{k}(X)$. D'après la question 7.2, $\widetilde{T} = T(-X)$ est aussi vecteur
+propre pour $\lambda_{k}$, donc appartient à la droite $E_{\lambda_{k}} = Vect(T)$ : il existe $\mu \in \mathbb{R}$ tel que $\widetilde{T} = \mu T$. En
+comparant les coefficients de $X^{k}$ des deux membres : le coefficient dominant de $T(X) = c_{k}X^{k} + ...$
+est $c_{k}$, donc celui de $T(-X) = c_{k}(-X)^{k} + \cdot\cdot\cdot = c_{k}(-1)^{k}X^{k} + ...$ est $c_{k}\left(-1\right)^{k}$ ; celui de $\mu T(X)$ est
+$\mu c_{k}$. Donc $c_{k}(-1)^{k} = \mu c_{k}$, et $c_{k} /= 0$ donne $\mu = (-1)^{k}$. Ainsi $T(-X) = -1 kT(X)$, et en divisant
 par $c_{k} /= 0$ :
 $Q_{k}(-X) = (-1)^{k}Q_{k}(X).$
 
@@ -725,12 +736,13 @@ sur un segment.
 
 bilinéaire : linéarité de l'intégrale en $P$ (à $Q$ fixé) et en $Q$ (à $P$ fixé), les applications $t \mapsto$
 $(1 - t^{2})P(t)Q(t)$ étant continues sur le segment $[-1,1]$ donc intégrables;
-symétrique : $(1 - t^{2})P(t)Q(t) =_{2} (1 - t^{2})Q(t_{2})P(t)$ pour tout $t$, donc $(P\vert Q) = (Q\vert P)$;
+symétrique : $(1 - t^{2})P(t)Q(t) = (1 - t^{2})Q(t)P(t)$ pour tout $t$, donc $(P\vert Q) = (Q\vert P)$;
+positive : pour $t \in [-1,1]$, $1-t^{2} \geq 0$ et $P(t)^{2} \geq 0$, donc l'intégrande de $(P\vert P)$ est $\geq 0$ sur $[-1,1]$,
+d'où $(P\vert P) = \int_{-1}^{1}(1 - t^{2})P(t)^{2} dt \geq 0$;
 
-d'oùpo $($ s $P$ it $\vert$ i $P$ ve$) =$: p $\int_{-1}^{1}$ our $(t1\in-[t-_{2})1P,1(]t$,$)_{2}1d-tt\geq\geq0$; $0$ et $P(t) \geq 0$, donc l'intégrande de $(P\vert P)$ est $\geq 0$ sur $[-1,1]$,
-
-$[$ d$-$'i $1$ nd$,$ t $1$ éég$]$ fi,rndail'eeinnt:uésglulreapslpeuornsuuonlnlsese: $($ ge $P$ mll $\vert$ e $P$ ene$)$ stte $=$ dsto $0$ nn.uclLildeaesnuftorinqccueteisomengemn $t$ ten $\mapsto$ ntu)l.l $($ eP $1$ sou$-$ urr $t[t^{2}-)\in1P,](-1t])1^{2}$ ($,$ u $1$ en $[$ s,et $1$ fo$-$ cno $t$ n $c_{2}$ tti $>$ ionnu $0$ e,codenottnipcnuo $P$ sei $($ tp $t$ i$)$ o $v_{2}$ sei $=$ tsiuv $0$ er,
-
+définie : supposons $(P\vert P) = 0$. La fonction $t \mapsto (1 - t^{2})P(t)^{2}$ est continue et positive sur
+$[-1,1]$, d'intégrale nulle : elle est donc identiquement nulle sur $[-1,1]$ (une fonction continue positive
+d'intégrale nulle sur un segment est nulle sur ce segment). Pour $t \in]-1,1[$, $1-t^{2} > 0$, donc $P(t)^{2} = 0$,
 i.e. $P(t) = 0$. Ainsi $P$ s'annule sur l'intervalle infini $] - 1,1[$ : un polynôme ayant une infinité de
 racines est nul, donc $P = 0$.
 Ainsi $(\cdot\vert\cdot)$ est bilinéaire symétrique définie positive :
@@ -762,7 +774,8 @@ $(\Phi(P)\vert Q) = -\int_{-1}^{1} \bigl[ - 2tQ(t) + (1 - t^{2})Q^{\prime}(t)\bi
 
 Seconde intégration par parties, en posant $h(t) = -2tQ(t) + (1 - t^{2})Q^{\prime}(t)$ (facteurs $h$ et $g^{\prime}$) :
 
-$(\Phi(P)\vert Q) = -\Bigl[h(t)g(t)\Bigr]_{-1}^{1} + \int_{-1}^{1} h^{\prime}(t)g(t)dt.$
+$(\Phi(P)\vert Q) = - h(t)g(t) -_{1} + \int_{-1}^{1} h (t)g(t)dt.$
+$\Bigl[ \Bigr]^{1} \prime$
 
 Le crochet est nul car $g(\pm1) = (t^{2} - 1)P(t)\vert_{t=\pm1} = 0$. Il reste
 
@@ -785,8 +798,8 @@ un point à souligner explicitement plutôt que de le laisser implicite dans le 
 
 **Question 13.2**
 
-de $\Phi$ **St** ( **r** q **a** u **t** e **é** s **g** t **i** io **e** n**.** O1n3.1c)alceutl $\Phi$ e $\left(Q\Phi(Q) i=)\vert Q\lambda_{j})Q$ deddeeul'xauftarçeon—s —etvli'aon $\Phi$ c $(Q$ o $m_{i})$ p $=$ are $\lambda,_{i}Q$ s $a_{i}$ cdh'aunntclôetsé $\lambda$, viadelauxsyàmdéetruixe
-$j j j k$
+**Stratégie.** On calcule $\left(\Phi(Q_{i})\vert Q_{j})$ de deux façons — via $\Phi(Q_{i}) = \lambda_{i}Q_{i}$ d'un côté, via la symétrie
+de $\Phi$ (question 13.1) et $\Phi Q_{j}) = \lambda_{j}Q_{j}$ de l'autre — et l'on compare, sachant les $\lambda_{k}$ deux à deux
 distincts (question 4).
 **Rédaction.** Soient $i /= j$ dans $\left[0,n\right]$. D'une part, $Q_{i}$ étant vecteur propre de $\Phi$ pour $\lambda_{i}$ :
 
@@ -796,11 +809,12 @@ D'autre part, par symétrie de $\Phi$ (question 13.1) puis $\Phi(Q_{j}) = \lambd
 
 $(\Phi(Q_{i})\vert Q_{j}) = (Q_{i}\vert\Phi(Q_{j})) = (Q_{i}\vert\lambda_{j}Q_{j}) = \lambda_{j}(Q_{i}\vert Q_{j}).$
 
-Edonnécgalant : $\lambda_{i}(Q_{i}\vert Q_{j}) = \lambda_{j}(Q_{i}\vert Q_{j})$, soit $(\lambda_{i} - \lambda_{j})(Q_{i}\vert Q_{j}) = 0$. Comme $i /= j$, $\lambda_{i} /= \lambda_{j}$ (question 4),
-
+En égalant : $\lambda_{i}(Q_{i}\vert Q_{j}) = \lambda_{j}(Q_{i}\vert Q_{j})$, soit $(\lambda_{i} - \lambda_{j})(Q_{i}\vert Q_{j}) = 0$. Comme $i /= j$, $\lambda_{i} /= \lambda_{j}$ (question 4),
+donc
 $(Q_{i}\vert Q_{j}) = 0$ pour tout $i /= j$
 
-L $\square$ a famille $\mathscr{U} = (Q_{0},...,Q_{n})$, déjà une base (question 8), est donc une base **orthogonale** pour $(\cdot\vert\cdot)$.
+La famille $\mathscr{U} = (Q_{0},...,Q_{n})$, déjà une base (question 8), est donc une base **orthogonale** pour $(\cdot\vert\cdot)$.
+$\square$
 
 **Commentaire du correcteur.** C'est l'argument standard « vecteurs propres associés à des
 valeurs propres distinctes d'un endomorphisme autoadjoint sont orthogonaux » : il repose entièrement
@@ -837,8 +851,9 @@ Questions préliminaires
 d'un polynôme de degré impair en $\pm\infty$.
 **Rédaction.** Soit $P \in \mathbb{R}[X]$ de degré impair $2m + 1$ ( $m \in \mathbb{N}$), de coefficient dominant $a /= 0$.
 Quitte à remplacer $P$ par $-P$ (qui a les mêmes racines), on peut supposer $a > 0$. Comme $deg P$ est
-e $x$ imst $\rightarrow$ pcaoirn$-$,t $\infty$ i $P$ nu $($, $x$ el$)$'seu $\sim$ xr $p^{x}$ o $\mathbb{R}^{\rightarrow}s^{+}$ a( $n^{\infty}$ fotn $a$ éct $x$ ta $i^{2}$ o $n^{m}$ n $t^{+}$ p $i^{1}$ mo $\rightarrow$ lpyani $+$ or)m $\infty$. iDaeloetn) $P$ c: $($ pi $x$ la$)$ rex $\sim$ lie $s^{x}$ t $t^{\rightarrow}$ e $h^{-}$ é $Ao^{\infty}$ rè $>a$ m $x$ e $0^{2m}$ d $t^{+}$ ee $s^{1}$ l vq $\rightarrow$ aulee$-$ u $P$ r $\infty$ s $(A$ in($)$ ctea $>$ rrm $x0é^{2}d^{m}$ ei $a^{+}$ t $i^{1}$ r $P$ e $\rightarrow$ s $(-$ ap $A-$ p$)\infty$ li $<$ ququé $0$ a.snu $P$ dr
-
+impair, $P(x) \sim_{x\rightarrow+\infty} ax^{2m+1} \rightarrow +\infty$ et $P(x) \sim_{x\rightarrow-\infty} ax^{2m+1} \rightarrow -\infty$ (car $x^{2m+1} \rightarrow -\infty$ quand
+$x \rightarrow -\infty$, l'exposant étant impair). Donc il existe $A > 0$ tel que $P(A) > 0$ et $P(-A) < 0$. $P$
+est continue sur $\mathbb{R}$ (fonction polynomiale) : par le théorème des valeurs intermédiaires appliqué sur
 $[-A,A]$, il existe $c \in [-A,A]$ tel que $P(c) = 0$. Donc
 
 tout polynôme réel de degré impair possède au moins une racine réelle $\square$
@@ -883,37 +898,40 @@ D'après la question 2, les racines de $X^{11} - 1$ sont les $\omega = e^{2ik\pi
 $10$
 les racines de $\sum_{k=0}^{k}X$ sont $\omega_{k} = e^{2ik\pi/11}, k = 1,...,10$
 
-(dix racines, simples, cohérent $a_{2}v_{i}e_{k}c_{\pi/}l_{1}e_{1}$ degré $10$ du polynôme). $\bigl( \bigr)$
-Aucune n'est réelle : $\omega_{k} = e$ est réel si et seulement si $sin \frac{2k\pi}{11} = 0$, i.e. $\frac{2k\pi}{11} \equiv 0 [\pi]$, i.e.
-d $11$ e $\vert112$. $k$.DCoonmc me $pgcd(2,11) = 1$, cela équivaut à $11 \vert k$. Pour $k \in \{1,...,10\}$, $k$ n'est jamais multiple
-
+(dix racines, simples, cohérent avec le degré $10$ du polynôme).
+Aucune n'est réelle : $\omega_{k} = e^{2ik\pi/11}$ est réel si et seulement si $sin\bigl(\frac{2k\pi}{11}\bigr) = 0$, i.e. $\frac{2k\pi}{11} \equiv 0 [\pi]$, i.e.
+$11 \vert 2k$. Comme $pgcd(2,11) = 1$, cela équivaut à $11 \vert k$. Pour $k \in \{1,...,10\}$, $k$ n'est jamais multiple
+de $11$. Donc
 aucune des dix racines de $\sum_{k=0}^{10} X^{k}$ n'est réelle $\square$
 
 **Commentaire du correcteur.** Le point technique est $pgcd(2,11) = 1$ (lemme de Gauss) qui
-pdeer $1$ m $1$ eptadremsiim $1,$ p$.$ l$.$ ifi$.,$ e $1$ r $01$. $1 \vert 2k$ en $11 \vert k$ : sans lui, on ne pourrait pas exclure directement les multiples
+permet de simplifier $11 \vert 2k$ en $11 \vert k$ : sans lui, on ne pourrait pas exclure directement les multiples
+de $11$ parmi $1,...,10$.
 
 **Le problème des dés**
 
 **Question 4**
 
 **Stratégie.** Lecture directe de l'énoncé : $U$ et $V$ sont les résultats de deux dés à six faces numérotées de $1$ à $6$.
-dan **R** s $\left[$ **é** $1$ **d**$,6$ **a** $\right]$ **c**, **t** $S$ **io** $=$ **n.** $U$ P $+$ ar $V$ dépfirnenitdiosne,s $U$ va $(\Omega$ le$)$ ur $=$ s d $V$ a $($ n $\Omega$ s$)\left[1=+\left[11,,66\right]$. $+$ C $6$ o $\right]$ m $=$ m $\left[2$ e$,1U2,\right]V$, etsocnhtaqinudeévpaelneduarndteesceett iàntvearlveaulrles
-
+**Rédaction.** Par définition, $U(\Omega) = V (\Omega) = \left[1,6\right]$. Comme $U,V$ sont indépendantes et à valeurs
+dans $\left[1,6\right]$, $S = U +V$ prend ses valeurs dans $\left[1+1,6+6\right] = \left[2,12\right]$, et chaque valeur de cet intervalle
 est effectivement atteinte (par exemple $s = U + V$ avec $U = max(1,s - 6),...$ ; plus simplement,
-$s$ po $=$ ur $\left[2$ chesat $\right]$ quatete $s$ in $\in$ t $\left[$ p $2$ a$,$ r $12(\right]1,$ e $1$ n$)$,chqouiisiasspanrotb $U$ ab $=$ ilit $k$ é, $PV(U==s -1)Pk($ a $V$ ve $=$ c $k1,)s>-0k$ p $\in$ ar $\left[1$ h$,$ y $6$ p $\right]$,opthoèssseib,leetpdoeurmtêomuet
+$s = 2$ est atteint par $(1,1)$, qui a probabilité $P(U = 1)P(V = 1) > 0$ par hypothèse, et de même
+pour chaque $s \in \left[2,12\right]$ en choisissant $U = k$, $V = s - k$ avec $k,s - k \in \left[1,6\right]$, possible pour tout
+$s \in \left[2,12\right]$). Donc
+$U(\Omega) = V (\Omega) = \left[1,6\right], S(\Omega) = \left[2,12\right] \square$
 
-$s \in 2,12$ ). Donc $\left[ \right] \left[ \right]$
-$U(\Omega) = V (\Omega) = 1,6 , S(\Omega) = 2,12 \square$
-
-mpoaiin **C** st,a **o** uu **m** stsi **m** liisq **e** au **n** ne **t** t **a** cq **i** h **r** ua **e** eq **d** uce **u** hav **c** qa **o** ul **r** eeu **re** fra **c** yc **t** e **e** e **u** ast **r** u**.** anItletefapinurtotebvaaévbreiifilcietpérrnnoobonnabsnieluuitlléleem,steqrnuictitqesumereean $S$ timnpepolpsiicetiuitvteemp—aesntsco'reréstuitrtcidleiessé $\left[$ e $2$ cp$,$ o $1$ on $2$ ud $\right]$ r,
-
+**Commentaire du correcteur.** Il faut vérifier non seulement que $S$ ne peut pas sortir de $\left[2,12\right]$,
+mais aussi que chaque valeur y est atteinte avec probabilité strictement positive — c'est ce second
+point, utilisant que chaque face a une probabilité non nulle, qui sera implicitement réutilisé pour
 donner un sens à « $S$ suit une loi uniforme sur $\left[2,12\right]$ ».
 
 **Question 5**
 
-finie **S**, **t** d **r** o **a** n **t** c **ég** u **i** n **e.** p $S$ olyéntaônmteà; vsoaulesulr'shydpaontshlè'seenseenmcabdleréfien(iu $\left[$ n $2,$ if $1$ o $2$ r $\right]$ m, esa),fcohnacqtuioenpgréonbéarbaitlriticéeveasuttu $1$ n$/$ e $11$ s.omme
-
-don **R** c $P$ **éd** $(S$ **ac** $=$ **tio** $s$ **n**$)$ **.** $=$ S $o_{\frac{1}{11}}$ usplo'huyrptootuhtès $s$ e $\in$ en $\left[2$ ca$,1$ d $2$ r $\right]$ é.eP, $S$ arsudiétfilnaitloioinu,niforme sur $\left[2,12\right]$ (qui compte $11$ éléments),
+**Stratégie.** $S$ étant à valeurs dans l'ensemble fini $\left[2,12\right]$, sa fonction génératrice est une somme
+finie, donc un polynôme; sous l'hypothèse encadrée (uniforme), chaque probabilité vaut $1/11$.
+**Rédaction.** Sous l'hypothèse encadrée, $S$ suit la loi uniforme sur $\left[2,12\right]$ (qui compte $11$ éléments),
+donc $P(S = s) = \frac{1}{11}$ pour tout $s \in \left[2,12\right]$. Par définition,
 
 $12$
 $G_{S}(t) = E(t^{S}) = \sum_{s=2}^{12}P(S = s)t^{s} = \frac{1}{11} \sum_{s=2}^{s}t ,$
@@ -946,10 +964,10 @@ $G_{S}$ est $0$ — c'est exactement ce fait, établi ici, qui armera la contrad
 
 **Question 7**
 
-cons **S** t **t** a **r** n **a** t **t**, **é** fa **g** c **ie** to**.** r $U$ isapbrleenpdarse $t$ s. valeurs dans $\left[1,6\right]$ : sa fonction génératrice est un polynôme sans terme
-
-non **R** n **é** u **d** lle **a**) **c**, **t** a **io** v **n** ec**.** Notons $pp_{k}==1$. $P$ A $(U$ lor $=$ s $k) > 0$ pour $k \in \left[1,6\right]$ (hypothèse : chaque face a une probabilité
-$\sum_{k=1}^{6} k$
+**Stratégie.** $U$ prend ses valeurs dans $\left[1,6\right]$ : sa fonction génératrice est un polynôme sans terme
+constant, factorisable par $t$.
+**Rédaction.** Notons $p_{k} = P(U = k) > 0$ pour $k \in \left[1,6\right]$ (hypothèse : chaque face a une probabilité
+non nulle), avec $\sum_{k=1}^{6} p_{k} = 1$. Alors
 
 $G_{U}(t) = \sum_{k=1}^{6}p_{k}t^{k} = t\sum_{k=1}^{6}p_{k}t^{k-1} = tQ(t), Q(t) := \sum_{k=1}^{6}p_{k}t^{k-1} = p_{1}+p_{2}t+p_{3}t^{2}+p_{4}t^{3}+p_{5}t^{4}+p_{6}t^{5}.$
 
@@ -1025,7 +1043,8 @@ découle directement, sans nouvelle hypothèse à faire.
 **Rédaction.** Le raisonnement des questions 4 à 10 n'a fait aucune hypothèse sur les probabilités
 $(p_{k})_{1\leq k\leq6}$ et $(q_{k})_{1\leq k\leq6}$ des deux dés, si ce n'est qu'elles sont strictement positives et somment à
 $1$ chacune (dés à six faces, « pas forcément équilibrés », chaque face de probabilité non nulle). Le
-rcaoinscolnunteàmcehnatqsu'aepfpoliisqàuel'dimonpcosàsitboiulittéchqouiex $S$ de $=$ p $U$ on $+$ dé $V$ ratsiuoinvedleas ldoeiuuxnidfoésrmvéersifiuarn $\left[$ t $2,$ c $1$ e $2$ s $\right]$.coDnotnracintes, et
+raisonnement s'applique donc à tout choix de pondération des deux dés vérifiant ces contraintes, et
+conclut à chaque fois à l'impossibilité que $S = U + V$ suive la loi uniforme sur $\left[2,12\right]$. Donc
 
 non : il est impossible de truquer deux dés à six faces (à faces toutes de probabilité
 $\square$

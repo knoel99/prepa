@@ -176,9 +176,10 @@ sortent par définition du cadre de l'équilibre réversible et doivent être si
 
 **Rédaction.** Considérons une protéine $P$ possédant un site unique et un ligand $L$. L'équilibre
 s'écrit
-$P + L k\leftrightharpoons_{-1} PL, K_{d} = \frac{[P][L]}{[PL]} = \frac{k_{-1}}{k_{+1}} ($ en mol $\cdot$ L $).$
+$P + L k\leftrightharpoons PL, K_{d} = \frac{[P][L]}{[PL]} = \frac{k_{-1}}{k_{+1}} ($ en mol $\cdot$ L $).$
 $k^{+1} -1$
 
+$-1$
 $K_{d}$ est la **constante de dissociation** : elle est d'autant plus petite que l'affinité est grande. Notons
 $\theta$ la fraction de sites occupés, $\theta = [PL]/([P] + [PL])$. En reportant $[PL] = [P][L]/K_{d}$ :
 
@@ -262,15 +263,19 @@ basculer l'ensemble du tétramère d'un état **T** (tendu, faible affinité, st
 entre sous-unités) vers un état **R** (relâché, forte affinité). Dans le modèle concerté de Monod, Wyman et Changeux (1965), les deux états préexistent à l'équilibre et le ligand déplace cet équilibre :
 il n'induit rien, il sélectionne.
 
-pontfisxsaatliinosn de $O_{2}$ O $2$ fixé
+ponts salins $O_{2}$ fixé
+fixation de O $2$
 (effecteur positif )
 
 $H^{+}$, CO $2$, 2,3-BPG
 (effecteurs négatifs)
-État T (tendu) État R (relâché)
-faible affinité forte affinité
+État T (tendu)
+État R (relâché)
+faible affinité
+forte affinité
 
-l **F** (iss **i** ie **g** tne **u** ta **r** Rl **e** l,o **3** sle**.** tséTreirffqaeuncest,ietduio'ronsùnaéllelgoansttoiéfmrsiqs:tuaaebllcioloissnec=netratTuéet;rlTee,s $\leftrightharpoons$ sstietReresodds'eu=finxesaipttrieoo)nt.édinees etffétercatmeuérrsiqsuoen.tLdeisstienffcetcsteduurssipteofsoitnifcstisotnanbei-l
+**Figure 3.** Transition allostérique concertée T $\leftrightharpoons$ R d'une protéine tétramérique. Les effecteurs positifs stabilisent R, les effecteurs négatifs stabilisent T; les sites de fixation des effecteurs sont distincts du site fonctionnel
+(site allostérique, d'où le nom : allos = autre, stereos = site).
 
 L'intérêt majeur de l'allostérie est qu'elle rend l'interaction **modulable par une autre mo-**lécule. L'hémoglobine en fournit trois illustrations physiologiques : le 2,3-bisphosphoglycérate
 érythrocytaire, qui se loge dans la cavité centrale de la forme T et abaisse l'affinité (adaptation
@@ -321,8 +326,8 @@ Son action commence invariablement par une interaction protéine–ligand : la f
 enzyme–substrat $ES$ dans le **site actif**, poche dont la description relève exactement de la partie I.
 Le mécanisme minimal s'écrit $k$
 $+^{1} kcat$
-$E + S k\leftrightharpoons_{-1} ES -\rightarrow E + P.$
-
+$E + S k\leftrightharpoons ES -\rightarrow E + P.$
+$-1$
 Sous l'hypothèse d'état quasi stationnaire pour $ES$, on obtient l'équation de Michaelis–Menten,
 formellement identique à l'isotherme de saturation de la partie I :
 
@@ -331,7 +336,8 @@ $v = \frac{v_{max} [S]}{K_{M} + [S]} , K_{M} = \frac{k_{-1} + k_{cat}}{k_{+1}}, 
 $\square$
 
 Le parallèle est riche d'enseignements. $K_{M}$ est la concentration de substrat donnant $v = v_{max}/2$;
-l **d** o **e** r **s** sq **s** u **i** e **te** $ks^{ca}a^{t}$ **c** $\ll$ **tif** $ks^{-}:^{1}$,à $K$ f $o^{M}$ rte $\rightarrow$ co $K$ n $c^{d}$ eenttrmateisounr,etboiuetnesunleesaeffinznyimtée.sLseopntlaetneaguagàée $vs^{m}d^{ax}$ antsraudnuictolmap **s** l **a** e **t** x **u** e **r** $E$ **at** $S$ **io** e **n** t
+lorsque $k_{cat} \ll k_{-1}$, $K_{M} \rightarrow K_{d}$ et mesure bien une affinité. Le plateau à $v_{max}$ traduit la **saturation**
+**des sites actifs** : à forte concentration, toutes les enzymes sont engagées dans un complexe $ES$ et
 
 la vitesse ne dépend plus que du nombre d'enzymes et de $k_{cat}$. C'est le même argument de finitude
 des sites qu'en partie I.
@@ -379,7 +385,8 @@ $S$
 $P$
 $kcat$
 
-$E$ (site libre) $ES$ : ajustement induit $ES^{\ddagger}$ : état de transition $E$ régénérée $+ P$
+$E$ (site libre) $ES$ : ajustement induit $\ddagger E$ régénérée $+ P$
+$ES$ : état de transition
 
 **Figure 5.** Cycle catalytique : la reconnaissance du substrat par liaisons faibles précède et conditionne la
 chimie. L'ajustement induit resserre le site autour du substrat; les mêmes liaisons faibles, mal ajustées au
@@ -416,13 +423,16 @@ cinétique saturable et michaélienne, ce qui les distingue de la diffusion simp
 (N $a^{+}$/ $K^{+}$-ATPase) couplent cette liaison à l'hydrolyse de l'ATP, lui-même ligand; les **canaux**
 **ligand-dépendants** (récepteur nicotinique de l'acétylcholine) s'ouvrent lorsqu'un ligand extracellulaire s'y fixe.
 
-milieu extracellulaire acétylcholine hormone
+acétylcholine
+hormone
+milieu extracellulaire
 
 ATP
 
 cytosol
 **perméase** $+$ **p** $o_{+}$ **mpe canal ligand-dépendant récepteur**
-GLUT : glucose Na /K -ATPase entrée de N $a^{+}$ message intracellulaire
+Na /K -ATPase $+$
+GLUT : glucose entrée de Na message intracellulaire
 
 **Figure 6.** Quatre protéines membranaires, un même principe : toutes commencent par fixer un ligand par
 liaisons faibles sur un site spécifique. Ce qui les distingue est ce que la cellule fait ensuite de l'énergie et de
@@ -441,13 +451,19 @@ motrice : l'actine (ligand macromoléculaire), l'ATP puis l'ADP + $P_{i}$ (ligan
 C $a^{2+}$ qui, en se fixant sur la troponine C, déplace la tropomyosine et démasque le site de liaison de
 l'actine.
 
-1. Tête de myosine 2. Fixation de l'ATP
-liée à l'actine (rigidité) $\Rightarrow$ détachement de l'actine
+1. Tête de myosine
+2. Fixation de l'ATP
+liée à l'actine (rigidité)
+$\Rightarrow$ détachement de l'actine
 
-libération $\Rightarrow$ Cd $a^{2}é^{+}$ ma $\rightarrow$ squtraogpeodneinsesiCtes
-de l'ADP de l'actine (condition du cycle)
+C $a^{2+} \rightarrow$ troponine C
+libération
+$\Rightarrow$ démasquage des sites
+de l'ADP
+de l'actine (condition du cycle)
 
-p4i.voLtiebméreanttio:ngldiseseP $m^{i}$ e $\Rightarrow$ nt 3. H $\Rightarrow$ ydtrêotleys«eaArTmPée $\rightarrow$ », ApiDvoPté+e $P^{i}$
+4. Libération de $P_{i} \Rightarrow$ 3. Hydrolyse ATP $\rightarrow$ ADP + $P_{i}$
+pivotement : glissement $\Rightarrow$ tête « armée », pivotée
 
 **Figure 7.** Cycle des ponts d'union : la contraction musculaire est une succession réglée de fixations et de
 détachements de ligands. C'est la réversibilité des interactions, et non leur force, qui permet le mouvement;
@@ -480,11 +496,13 @@ membranes, se fixe sur son récepteur cytosolique qui libère alors ses chaperon
 gagne le noyau et se lie à des séquences régulatrices précises.
 
 allolactose
-AMPc (glucose $\downarrow$) **sans lactose** : LacI occupe
-CAP LacI l'opérateur, transcription bloquée
+**sans lactose** : LacI occupe
+AMPc (glucose $\downarrow$)
+l'opérateur, transcription bloquée
+CAP LacI
 $\Rightarrow$ LacI change de
-consiftoermCaAtPion et pdréocmrooctheeur opérateur
-
+conformation et décroche
+site CAP promoteur opérateur
 ADN lacZ lacY lacA
 
 **Figure 8.** L'opéron lactose : un calcul logique réalisé par des équilibres de liaison. Deux ligands de petite
@@ -560,15 +578,17 @@ d'adrénaline suffisent ainsi à mobiliser le stock hépatique de glycogène (an
 
 membrane RCPG
 
-protéine G ( $\alpha$) : $\approx 10$ protéines G activées
+protéine G ( $\alpha$) :
+$\approx 10$ protéines G activées
 GDP $\rightarrow$ **GTP**
 
 **extinction du signal**
 adénylate cyclase $\bullet$ départ du ligand ( $K_{d}$)
 $\bullet$ hydrolyse du GTP
 $\bullet$ phosphodiestérase
-**AMPc** (second messager) $\approx 10^{3}$ AMPc MA $\bullet$ (iAntMerPncal $\rightarrow$ isatAioMnP)
-
+A (AMPc $\rightarrow$ AMP)
+**AMPc** (second messager) $3$
+$\approx 10$ AMPc M $\bullet$ internalisation
 PL des récepteurs
 IF
 protéine kinase A IC
@@ -606,13 +626,17 @@ de complexes immuns précipitants.
 
 **épitopes**
 
-**paratope** épitope
-domaines V V $\approx 15$ liaisons faibles
-variables (H, ioniques, vdW)
+**paratope**
+épitope
+domaines V V
+$\approx 15$ liaisons faibles
+variables
+(H, ioniques, vdW)
 sur $\approx 700 Å^{2}$
 paratope
 
-domaines constants (fragment Fc) détail de l'interface
+domaines constants (fragment Fc)
+détail de l'interface
 
 **Figure 10.** Anticorps et antigène : la reconnaissance immunitaire est une interaction protéine–ligand de
 très haute affinité. La diversité des paratopes ( $> 10^{12}$ spécificités) est engendrée avant toute rencontre avec
@@ -655,12 +679,14 @@ se fixent des métabolites témoins de l'état énergétique de la cellule. L'ex
 
 glucose
 
-fructose-6-P **activateurs** :
+**activateurs** :
+fructose-6-P
 AMP, ADP, fructose-2,6-bisP
 **PFK-1**
 et (enzyme allostérique)
 art **inhibiteurs** :
-ic fructose-1,6-bisP ATP, citrate, $H_{+}$
+i fructose-1,6-bisP $+$
+c ATP, citrate, H
 el
 te
 PT
@@ -801,8 +827,8 @@ $\blacksquare$
 1. **Le plan « par types de ligands ».** Un plan I. ions — II. petites molécules — III. macromolécules
 paraît commode mais interdit toute progression : on redit trois fois la même chose. Le plan retenu ici
 
-(cbeaqsuesi epshtylseiccor-ictèhriempiqruemesie $\rightarrow$ r df'ounnctbioonnspclaenlludlaeirseysnt $\rightarrow$ hèsme.odulation, intégration et évolution) est progressif,
-
+(bases physico-chimiques $\rightarrow$ fonctions cellulaires $\rightarrow$ modulation, intégration et évolution) est progressif,
+ce qui est le critère premier d'un bon plan de synthèse.
 2. **Le plan « une partie par discipline ».** Biochimie / physiologie animale / biologie végétale : c'est un
 découpage de programme, pas une réponse à une question. La transversalité doit se lire à l'intérieur de
 chaque partie.

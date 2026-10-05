@@ -35,12 +35,13 @@ valeur réutilisée à la question 13 pour lire le catalogue moteur. Enchaîner 
 courte et très rentable (questions 29 à 40 : toute la chaîne RDM en traction se déroule en une
 page). Traiter ensuite la partie IV, qui rapporte beaucoup mais coûte cher, et garder la partie II
 (technologie des roulements) pour la fin si l'on est peu à l'aise avec les montages en O et en X.
-— **Dépendances internes.** En partie I, tout descend de Q1–Q2 : une erreur de signe sur $\vec\Gamma_{M}+_{,2/0}\cdot\vec{x}_{2}$
-cEqounnitpsaoamnrttiinedeuIVQc,3o,QuQr4s34d(eettoRrQsDe1uM3r.)Epaunlrim.paernttiee QII4, 9Q–2Q35 $\rightarrow$ 1 : Qsa2n4s $\rightarrow$ lui,Qo2n5p $\rightarrow$ eutQn2é6afnomrmoiennstturanietecrhQaî4n4e àseQrr4é8e,.
-
+— **Dépendances internes.** En partie I, tout descend de Q1–Q2 : une erreur de signe sur $\vec{\Gamma}_{M}+_{,2/0}\cdot\vec{x}_{2}$
+contamine Q3, Q4 et Q13. En partie II, Q23 $\rightarrow$ Q24 $\rightarrow$ Q25 $\rightarrow$ Q26 forment une chaîne serrée.
+En partie IV, Q43 (torseur) alimente Q49–Q51 : sans lui, on peut néanmoins traiter Q44 à Q48,
+qui sont du cours de RDM pur.
 — **Questions les plus coûteuses.** Q9–Q11 (intégration de la traînée le long du bras puis mise en
 équation dynamique), Q21–Q22 (montage O/X : il faut savoir le cours, on ne le retrouve pas),
-Q43 (six composantes de torseur à ne pas bâcler) et Q49–Q51 (changement de base $(X\vec ,Y\vec ,Z\vec)$ où
+Q43 (six composantes de torseur à ne pas bâcler) et Q49–Q51 (changement de base $(\vec{X},\vec{Y} ,\vec{Z})$ où
 se cachent deux signes). À l'inverse, Q6, Q16, Q30, Q36, Q38, Q45 et Q46 sont des questions «
 gratuites » à ne surtout pas sauter.
 
@@ -79,38 +80,39 @@ $\frac{\vec x}{Sol (0)}O$
 **Question 1**
 
 **Stratégie.** Le point $M^{+}$ est fixe dans le solide $(2)$, qui est en rotation pure d'axe $(A,\vec{z})$ par
-rapport à $(0)$. On applique directement la formule du champ des vitesses d'un solide, $V\vec_{M}+_{,2/0} =$
-$V\vec_{A,2/0} + \Omega\vec_{2/0} \wedge AM\vec +$, avec $V\vec_{A,2/0} = \vec0$ puisque $A$ appartient à l'axe.
+rapport à $(0)$. On applique directement la formule du champ des vitesses d'un solide, $\vec{V}_{M}+_{,2/0} =$
+$\vec{V}_{A,2/0} + \vec{\Omega}_{2/0} \wedge A\vec{M}^{+}$, avec $\vec{V}_{A,2/0} = \vec{0}$ puisque $A$ appartient à l'axe.
 
-**Rédaction.** Le vecteur rotation vaut $\Omega\vec_{2/0} = \Omega(t)\vec{z}$ et $AM\vec + = L\vec{x}_{2} + y_{c}^{+} \vec{y}_{2} + z_{c}^{+} \vec{z}$. Le point $A$
-est sur l'axe de la liaison pivot, donc $V\vec_{A,2/0} = \vec0$ et
+**Rédaction.** Le vecteur rotation vaut $\vec{\Omega}_{2/0} = \Omega(t)\vec{z}$ et $A\vec{M}^{+} = L\vec{x}_{2} + y_{c}^{+} \vec{y}_{2} + z_{c}^{+} \vec{z}$. Le point $A$
+est sur l'axe de la liaison pivot, donc $\vec{V}_{A,2/0} = \vec{0}$ et
 
-$V\vec_{M}+_{,2/0} = \Omega\vec{z} \wedge \bigl(L\vec{x}_{2} + y_{c}^{+} \vec{y}_{2} + z_{c}^{+} \vec{z}\bigr).$
+$\vec{V}_{M}+_{,2/0} = \Omega\vec{z} \wedge \bigl(L\vec{x}_{2} + y_{c}^{+} \vec{y}_{2} + z_{c}^{+} \vec{z}\bigr).$
 
-Avec $\vec{z} \wedge \vec{x}_{2} = \vec{y}_{2}$, $\vec{z} \wedge \vec{y}_{2} = -\vec{x}$ et $\vec{z} \wedge \vec{z} = \vec0$ :
+Avec $\vec{z} \wedge \vec{x}_{2} = \vec{y}_{2}$, $\vec{z} \wedge \vec{y}_{2} = -\vec{x}$ et $\vec{z} \wedge \vec{z} = \vec{0}$ :
 $\frac{2}{V\vec + = -\Omega(t)y^{+}\vec x + \Omega(t)L\vec y}$
 
 $M ,2/0 c 2 2$
 $\square$
 
-**Commentaire du correcteur.** Deux fautes classiques. D'abord dériver « composante par composante » $AM\vec +$ en oubliant que la base $(\vec{x}_{2},\vec{y}_{2},\vec{z}_{2})$ tourne : le résultat serait nul, ce qui est manifestement absurde. Ensuite oublier le terme en $y_{c}^{+}$ : la cote $z_{c}^{+}$ ne produit rien (elle est portée par l'axe
+**Commentaire du correcteur.** Deux fautes classiques. D'abord dériver « composante par composante » $A\vec{M}^{+}$ en oubliant que la base $(\vec{x}_{2},\vec{y}_{2},\vec{z}_{2})$ tourne : le résultat serait nul, ce qui est manifestement absurde. Ensuite oublier le terme en $y_{c}^{+}$ : la cote $z_{c}^{+}$ ne produit rien (elle est portée par l'axe
 
 de rotation) mais $y_{c}^{+}$ produit bien une composante radiale de vitesse. Une copie qui écrit seulement
-$V\vec = L\Omega\vec{y}_{2}$ « parce que $y_{c}^{+}$ est petit » perd le bénéfice de la question suivante, où ce terme survit.
+$\vec{V} = L\Omega\vec{y}_{2}$ « parce que $y_{c}^{+}$ est petit » perd le bénéfice de la question suivante, où ce terme survit.
 
 **Question 2**
 
 **Stratégie.** On dérive le champ de vitesse obtenu en Q1 dans le repère $(0)$, donc en dérivant aussi
 les vecteurs de base : $\frac{d\vec x2}{dt}\vert_{0} = \Omega\vec{y}_{2}$ et $\frac{d\vec y2}{dt}\vert_{0} = -\Omega\vec{x}_{2}$.
 
-**Rédaction.** En partant de $V\vec_{M}+_{,2/0} = \Omega(L\vec{y}_{2} - y_{c}^{+} \vec{x}_{2})$ :
+**Rédaction.** En partant de $\vec{V}_{M}+_{,2/0} = \Omega(L\vec{y}_{2} - y_{c}^{+} \vec{x}_{2})$ :
 
-$\vec\Gamma_{M}+_{,2/0} = \frac{dV_{M}+_{,2/0}}{dt}\vec \vert = \dot{\Omega}\bigl(L\vec{y}_{2} - y_{c}^{+}\vec{x}_{2}\bigr) + \Omega\bigl(L(-\Omega\vec{x}_{2}) - y_{c}^{+} (\Omega\vec{y}_{2})\bigr).$
+$\vec + +$
+$\vec{\Gamma}_{M}+_{,2/0} = \frac{dV_{M}+_{,2/0}}{dt}\vert = \dot{\Omega}\bigl(L\vec{y}_{2} - y_{c} \vec{x}_{2}\bigr) + \Omega\bigl(L(-\Omega\vec{x}_{2}) - y_{c} (\Omega\vec{y}_{2})\bigr).$
 
 $0$
 En regroupant :
 
-$\vec\Gamma_{M}+_{,2/0} \cdot \vec{x}_{2} = -L\Omega^{2} - y_{c}^{+} \dot{\Omega}, \vec\Gamma_{M}+_{,2/0} \cdot \vec{y}_{2} = L\dot{\Omega} - y_{c}^{+} \Omega^{2}, \vec\Gamma_{M}+_{,2/0} \cdot \vec{z}_{2} = 0$
+$\vec{\Gamma}_{M}+_{,2/0} \cdot \vec{x}_{2} = -L\Omega^{2} - y_{c}^{+} \dot{\Omega}, \vec{\Gamma}_{M}+_{,2/0} \cdot \vec{y}_{2} = L\dot{\Omega} - y_{c}^{+} \Omega^{2}, \vec{\Gamma}_{M}+_{,2/0} \cdot \vec{z}_{2} = 0$
 
 $\square$
 
@@ -125,7 +127,7 @@ l'écrire explicitement, l'énoncé la demande.
 **Question 3**
 
 **Stratégie.** Le régime permanent signifie $\Omega = cte$, donc $\dot{\Omega} = 0$; il ne reste que le terme centripète.
-**Rédaction.** L'axe de mesure est porté par $\vec{x}_{2}$ et $\Gamma_{M}+ = \vec\Gamma_{M}+_{,2/0} \cdot\vec{x}_{2} = -L\Omega^{2} -y_{c}^{+}\dot{\Omega}$. En régime
+**Rédaction.** L'axe de mesure est porté par $\vec{x}_{2}$ et $\Gamma_{M}+ = \vec{\Gamma}_{M}+_{,2/0} \cdot\vec{x}_{2} = -L\Omega^{2} -y_{c}^{+}\dot{\Omega}$. En régime
 permanent $\dot{\Omega} = 0$ :
 $\Gamma_{M}+ = -L\Omega^{2}(t)$
 
@@ -138,10 +140,10 @@ côté du sens physique de la question.
 
 **Question 4**
 
-$\Gamma$ **St** $=$ **ra** $1$ **t** $0$ **é** $0$ **g** $0$ **ie** m**.** $\cdot$ O $s_{-}n_{2}$ ientve $L$ rs $=$ e $1$ lamre.lation $\vert\Gamma_{M}+\vert = L\Omega^{2}$ et l'on fait l'AN sans calculatrice à partir de
-
-$max$
-**Rédaction.** $\vert\Gamma_{M}+\vert = L\Omega_{max}^{2} = \vert\Gamma_{m \frac{ax}{\surd}}\vert$ donne
+**Stratégie.** On inverse la relation $\vert\Gamma_{M}+\vert = L\Omega^{2}$ et l'on fait l'AN sans calculatrice à partir de
+$\Gamma_{max} = 1000$ m $\cdot s^{-2}$ et $L = 1$ m.
+**Rédaction.** $\vert\Gamma_{M}+\vert = L\Omega_{max}^{2} = \vert\Gamma_{m} \vert$ donne
+$\frac{ax}{\surd}$
 
 $\Omega = \frac{\vert\Gamma_{max}\vert}{L}$
 $\frac{max}{\surd}$
@@ -156,7 +158,9 @@ $\square$
 
 **Commentaire du correcteur.** Contrôle de cohérence à faire systématiquement :
 $\Gamma_{max} = 1000$ m $\cdot s^{-2} \simeq 102g$, conforme à l'exigence 1.1.1.0 qui annonce $0$ à $100g$. Le passage
-brvaardoleu $\cdot$ us $i^{-}$ rll $s^{1}$ o,n $\rightarrow31$ fat$,6$ irt $\cdot$ megtain $3g^{-}0n^{1}2$ e,resdseturoltenetmserpéusultuvinlriesaéihepseuitèregeleleps:luqlseutefaallrcedts.eàurlaesqtue $6$ s $0$ t$/$ io $2$ n $\pi$ 1 $\simeq$ 3 — $9,5$ l $5$ e,s eetncnaodnre $2$ r $\pi$ p$/$ r $6$ o $0$ p.reLmesendteauux
+rad $\cdot s^{-1} \rightarrow$ tr $\cdot$ mi $n^{-1}$ est le seul vrai piège : le facteur est $60/2\pi \simeq 9,55$, et non $2\pi/60$. Les deux
+valeurs, $31,6$ et $302$, seront réutilisées telles quelles à la question 13 — les encadrer proprement au
+brouillon fait gagner du temps une heure plus tard.
 
 **Question 5**
 
@@ -164,8 +168,10 @@ brvaardoleu $\cdot$ us $i^{-}$ rll $s^{1}$ o,n $\rightarrow31$ fat$,6$ irt $\cdo
 distance $L$) pour $J_{e}$ ; somme pour $J_{eq}$.
 **Rédaction.** Pour le double-bras, l'énoncé impose
 
-$J_{b} = 2\int_{0}^{L} \frac{m_{b}}{L}x^{2} dx = \frac{2m_{b}}{L} \bigl[\frac{x^{3}}{3}\bigr]_{0}^{L} = \frac{2}{3}m_{b}L^{2}.$
+$2 \bigl[ \bigr]^{L} 2$
+$J_{b} = 2\int_{0}^{L} \frac{m_{b}}{L}x dx = \frac{2m_{b}}{L} \frac{x^{3}}{3} = \frac{2}{3}m_{b}L .$
 
+$0$
 Les deux étuves équipées, assimilées à des masses ponctuelles $m_{e} + m_{c}$ situées à la distance $L$ de
 l'axe, apportent $J_{e} = 2(m_{e} + m_{c})L^{2}$. En ajoutant l'inertie du rotor $J_{r}$, qui tourne à la même vitesse
 (prise directe, sans réducteur) :
@@ -184,11 +190,11 @@ configuration.
 **Question 6**
 
 **Stratégie.** Le frottement fluide s'oppose toujours au mouvement : il suffit de comparer le sens
-de $V\vec_{H}+_{,2/0}$ à celui de $\vec{y}_{2}$.
+de $\vec{V}_{H}+_{,2/0}$ à celui de $\vec{y}_{2}$.
 
-**Rédaction.** Pour $\Omega > 0$, $V\vec_{H}+_{,2}+_{/0} = \Omega\vec{z} \wedge L\vec{x}_{2} = L\Omega\vec{y}_{2}$ est dirigée selon $+\vec{y}_{2}$. La force de
+**Rédaction.** Pour $\Omega > 0$, $\vec{V}_{H}+_{,2}+_{/0} = \Omega\vec{z} \wedge L\vec{x}_{2} = L\Omega\vec{y}_{2}$ est dirigée selon $+\vec{y}_{2}$. La force de
 traînée s'oppose au déplacement relatif du solide par rapport à l'air : elle est donc portée par $-\vec{y}_{2}$.
-Or $F\vec_{a\rightarrow e}+ = \epsilon_{e} \frac{1}{2}\rho_{a}S_{e}C_{x,e}\Vert V\vec_{H}+_{,2}+_{/0}\Vert^{2}\vec{y}_{2}$ avec $\frac{1}{2}\rho_{a}S_{e}C_{x,e}\Vert V\vec \Vert^{2} > 0$; il faut donc
+Or $\vec{F}_{a\rightarrow e}+ = \epsilon_{e} \frac{1}{2}\rho_{a}S_{e}C_{x,e}\Vert\vec{V}_{H}+_{,2}+_{/0}\Vert^{2}\vec{y}_{2}$ avec $\frac{1}{2}\rho_{a}S_{e}C_{x,e}\Vert\vec{V} \Vert^{2} > 0$; il faut donc
 
 $\epsilon_{e} = -1$ pour $\Omega > 0$
 
@@ -196,9 +202,10 @@ $\square$
 
 **Commentaire du correcteur.** Question à un point, mais elle conditionne tous les signes des
 questions 8 à 11. La justification attendue tient en une ligne : « la traînée s'oppose à la vitesse, or
-$V\vec_{H}+$ est selon $+\vec{y}_{2}$ ». Il ne faut pas se contenter de cocher la case du cahier réponse : l'énoncé demande
+$\vec{V}_{H}+$ est selon $+\vec{y}_{2}$ ». Il ne faut pas se contenter de cocher la case du cahier réponse : l'énoncé demande
 explicitement « justifier la réponse ». Noter aussi le rôle du couple $(\epsilon_{e},-\epsilon_{e})$ dans les définitions de
-b $F\vec a_{a}s_{\rightarrow}e_{e}+$ touetrn $F\vec a_{a}n_{\rightarrow}$ t $e_{e}$,$-$ ce: lqeusiddeounxnéetbuiveens,ddeiuaxmcéoturaplleems ernéstisotpapnotssédees,msuêmbiessesenntsdaesutfoourcredseo $\vec{z}$ p.posées dans la
+$\vec{F}_{a\rightarrow e}+$ et $\vec{F}_{a\rightarrow e}-$ : les deux étuves, diamétralement opposées, subissent des forces opposées dans la
+base tournante, ce qui donne bien deux couples résistants de même sens autour de $\vec{z}$.
 
 **Question 7**
 
@@ -206,9 +213,9 @@ b $F\vec a_{a}s_{\rightarrow}e_{e}+$ touetrn $F\vec a_{a}n_{\rightarrow}$ t $e_{
 
 **Rédaction.**
 
-$V\vec_{K,2/0} = V\vec_{A,2/0} + \Omega\vec_{2/0} \wedge A\vec K = \Omega\vec{z} \wedge x\vec{x}_{2},$ soit $V\vec_{K,2/0} = x\Omega\vec{y}_{2}$
+$\vec{V}_{K,2/0} = \vec{V}_{A,2/0} + \vec{\Omega}_{2/0} \wedge A\vec K = \Omega\vec{z} \wedge x\vec{x}_{2},$ soit $\vec{V}_{K,2/0} = x\Omega\vec{y}_{2}$
 
-Son module vaut $\Vert V\vec_{K,2/0}\Vert = x\vert\Omega\vert$, croissant linéairement le long du bras. $\square$
+Son module vaut $\Vert\vec{V}_{K,2/0}\Vert = x\vert\Omega\vert$, croissant linéairement le long du bras. $\square$
 
 **Commentaire du correcteur.** La linéarité en $x$ est ce qui va rendre l'intégrale de la question
 9 non triviale : la pression dynamique varie en $x^{2}$ et le bras de levier en $x$, d'où un intégrande en $x^{3}$.
@@ -217,14 +224,14 @@ apprécié.
 
 **Question 8**
 
-**Stratégie.** Moment d'une force en un point : $M\vec_{A} = AH\vec + \wedge F\vec$, avec $\Vert V\vec_{H}+\Vert = L\Omega$.
+**Stratégie.** Moment d'une force en un point : $\vec{M}_{A} = A\vec{H}^{+} \wedge \vec{F}$, avec $\Vert\vec{V}_{H}+\Vert = L\Omega$.
 
-**Rédaction.** Avec $\epsilon_{e} = -1$ (Q6) et $\Vert V\vec_{H}+_{,2}+_{/0}\Vert^{2} = L^{2}\Omega^{2}$ :
+**Rédaction.** Avec $\epsilon_{e} = -1$ (Q6) et $\Vert\vec{V}_{H}+_{,2}+_{/0}\Vert^{2} = L^{2}\Omega^{2}$ :
 
-$F\vec_{a\rightarrow e}+ = -\frac{1}{2}\rho_{a}S_{e}C_{x,e}L^{2}\Omega^{2} \vec{y}_{2}, M\vec_{A,a\rightarrow e}+ = AH\vec + \wedge F\vec_{a\rightarrow e}+ = L\vec{x}_{2} \wedge \bigl(-\frac{1}{2}\rho_{a}S_{e}C_{x,e}L^{2}\Omega^{2}\vec{y}_{2}\bigr).$
+$\vec{F}_{a\rightarrow e}+ = -\frac{1}{2}\rho_{a}S_{e}C_{x,e}L^{2}\Omega^{2} \vec{y}_{2}, \vec{M}_{A,a\rightarrow e}+ = A\vec{H}^{+} \wedge \vec{F}_{a\rightarrow e}+ = L\vec{x}_{2} \wedge \bigl(-\frac{1}{2}\rho_{a}S_{e}C_{x,e}L^{2}\Omega^{2}\vec{y}_{2}\bigr).$
 
 Comme $\vec{x}_{2} \wedge \vec{y}_{2} = \vec{z}$ :
-$M\vec_{A,a\rightarrow e}+ = - \frac{1}{2} \rho_{a} S_{e} C_{x,e} L^{3} \Omega^{2} \vec{z}$
+$\vec{M}_{A,a\rightarrow e}+ = - \frac{1}{2} \rho_{a} S_{e} C_{x,e} L^{3} \Omega^{2} \vec{z}$
 
 $\square$
 
@@ -237,16 +244,16 @@ s'exprime en kg $\cdot m^{-3}\cdot m^{2}\cdot m^{3}\cdot s^{-2} =$ kg $\cdot m^{
 
 **Stratégie.** On écrit le moment élémentaire du tronçon centré en $K$, puis on intègre sur $x \in [0,L]$.
 L'intégrande est en $x^{3}$.
-**Rédaction.** Avec $\epsilon_{e} = -1$ et $\Vert V\vec_{K,2}+_{/0}\Vert^{2} = x^{2}\Omega^{2}$ :
+**Rédaction.** Avec $\epsilon_{e} = -1$ et $\Vert\vec{V}_{K,2}+_{/0}\Vert^{2} = x^{2}\Omega^{2}$ :
 
-$d\vec F_{a\rightarrow2}+ = -\frac{1}{2}\rho_{a}C_{x,b}H_{b} x^{2}\Omega^{2} dx \vec{y}_{2}, d\vec M_{A,a\rightarrow2}+ = x\vec{x}_{2} \wedge d\vec F_{a\rightarrow2}+$
+$\vec{dF}_{a\rightarrow2}+ = -\frac{1}{2}\rho_{a}C_{x,b}H_{b} x^{2}\Omega^{2} dx \vec{y}_{2}, d\vec{M}_{A,a\rightarrow2}+ = x\vec{x}_{2} \wedge \vec{dF}_{a\rightarrow2}+$
 
 $\vec \frac{1}{2} 2 3$
 $\frac{dM_{A,a\rightarrow2}+ = - \rho_{a} H_{b} C_{x,b} \Omega x dx \vec z}{L}$
 
 Par intégration sur toute la longueur du bras, $\int_{0} x^{3}dx = \frac{L^{4}}{4}$ :
 
-$M\vec_{A,a\rightarrow2}+ = - \frac{1}{8} \rho_{a} H_{b} C_{x,b} \Omega^{2} L^{4} \vec{z}$
+$\vec{M}_{A,a\rightarrow2}+ = - \frac{1}{8} \rho_{a} H_{b} C_{x,b} \Omega^{2} L^{4} \vec{z}$
 
 $\square$
 
@@ -266,7 +273,8 @@ total porté par $\vec{z}$ vaut donc
 
 $C_{aero} = 2 \times \bigl(-\frac{1}{2}\rho_{a}S_{e}C_{x,e}L^{3}\Omega^{2}\bigr) + 2 \times \bigl(-\frac{1}{8}\rho_{a}H_{b}C_{x,b}L^{4}\Omega^{2}\bigr)$
 
-$C_{aero} = -\rho_{a} \Omega^{2} L^{3} \bigl(S_{e} C_{x,e} + \frac{C_{x,b} H_{b} L}{4}\bigr)$
+$C_{aero} = -\rho_{a} \Omega L S_{e} C_{x,e} + \frac{C_{x,b} H_{b} L}{4}$
+$2 3 \bigl( \bigr)$
 
 $\square$
 
@@ -285,11 +293,13 @@ $\vec{z}$ : $J_{eq}\dot{\Omega} = \sum$ moments $\cdot \vec{z}$.
 fixe $(A,\vec{z})$, d'inertie équivalente $J_{eq}$. Les seuls moments selon $\vec{z}$ sont le couple moteur $C_{m}$ et le couple
 aérodynamique $C_{aero}$ (la liaison pivot est supposée parfaite, la pesanteur a un moment nul selon $\vec{z}$) :
 
-$J_{eq} \dot{\Omega} = C_{m} - \rho_{a}\Omega^{2}L^{3} \bigl(S_{e}C_{x,e} + \frac{C_{x,b}H_{b}L}{4}\bigr),$
+$J_{eq} \dot{\Omega} = C_{m} - \rho_{a}\Omega L S_{e}C_{x,e} + \frac{C_{x,b}H_{b}L}{4} ,$
+$2 3 \bigl( \bigr)$
 
 soit, sous la forme demandée $\dot{\Omega} + A\Omega^{2} = B$ :
 
-$A = \frac{\rho_{a} L}{J_{eq}}^{3} \bigl(S_{e} C_{x,e} + \frac{C_{x,b} H_{b} L}{4}\bigr), B = \frac{C_{m}}{J_{eq}}$
+$3 \bigl( \bigr)$
+$A = \frac{\rho_{a} L}{J_{eq}} S_{e} C_{x,e} + \frac{C_{x,b} H_{b} L}{4} , B = \frac{C_{m}}{J_{eq}}$
 
 L'équation **n'est pas linéaire** : le terme $A\Omega^{2}$ est quadratique en l'inconnue $\Omega$, ce qui interdit
 d'invoquer le principe de superposition ou une résolution par transformée de Laplace. $\square$
@@ -310,7 +320,8 @@ $\dot{\Omega} = \frac{\alpha\beta}{cosh^{2}(\beta t)} = \alpha\beta \bigl(1 - ta
 
 car $cosh^{2} -sinh^{2} = 1$ entraîne $1/cosh^{2} = 1 - tanh^{2}$. En reportant dans $\dot{\Omega} + A\Omega^{2} = B$ :
 
-$\alpha\beta + \bigl(A - \frac{\beta}{\alpha}\bigr)\Omega^{2} = B$ pour tout $t.$
+$\bigl( \bigr) 2$
+$\alpha\beta + A - \frac{\beta}{\alpha} \Omega = B$ pour tout $t.$
 
 L'identification, valable quel que soit $t$ donc quel que soit $\Omega$, impose $\beta/\alpha = A$ et $\alpha\beta = B$. On en
 tire $\alpha^{2}A = B$ puis :
@@ -396,12 +407,12 @@ intermittent, ce que l'exigence 1.4.1 (« $10$ h par jour ») contredit.
 
 **Question 14**
 
-**Stratégie.** Barycentre de deux masses ponctuelles : $OG\vec_{m} = \frac{\sum m_{i}O\vec M_{i}}{\sum mi}$, projeté dans $(\vec{x}_{2},\vec{y}_{2},\vec{z})$.
+**Stratégie.** Barycentre de deux masses ponctuelles : $O\vec{G}_{m} = \frac{\sum m_{i}O\vec M_{i}}{\sum mi}$, projeté dans $(\vec{x}_{2},\vec{y}_{2},\vec{z})$.
 
-**Rédaction.** Avec $OM\vec + = L\vec{x}_{2} + y_{c}^{+}\vec{y}_{2} + (H + z_{c}^{+})\vec{z}$ et $OM\vec - = -L\vec{x}_{2} + y_{c}^{-}\vec{y}_{2} + (H + z_{c}^{-})\vec{z}$ :
+**Rédaction.** Avec $O\vec{M}^{+} = L\vec{x}_{2} + y_{c}^{+}\vec{y}_{2} + (H + z_{c}^{+})\vec{z}$ et $O\vec{M}^{-} = -L\vec{x}_{2} + y_{c}^{-}\vec{y}_{2} + (H + z_{c}^{-})\vec{z}$ :
 
 $+ \vec + - \vec -$
-$OG\vec_{m} = \frac{m_{c} OM + m_{c} OM}{m^{+} + m^{-}},$
+$O\vec{G}_{m} = \frac{m_{c} OM + m_{c} OM}{m^{+} + m^{-}},$
 
 $c c$
 d'où, composante par composante,
@@ -421,7 +432,8 @@ seulement si $m_{c}^{+} = m_{c}^{-}$ donne d'emblée le sens physique de la proc
 
 **Question 15**
 
-de l **S** ib **t** e **r** r **a** t **t** é **é** l **g** a **i** is **e** s**.** éOlinbraeppplairqulae lliaaidsuoanliatnén«umleolbailciotémspbolosaqnutéeesdu $\leftrightarrow$ aleeffdourttsotrrsaenusrm. issibles » : chaque degré
+**Stratégie.** On applique la dualité « mobilités bloquées $\leftrightarrow$ efforts transmissibles » : chaque degré
+de liberté laissé libre par la liaison annule la composante duale du torseur.
 
 **Rédaction.**
 — Ponctuelle de normale $(P_{1},\vec{z})$ : seule la composante normale de la résultante est transmise, aucun
@@ -430,8 +442,9 @@ moment.
 — Sphère-cylindre (linéaire annulaire) d'axe $(P_{3},\vec{y})$ : la translation selon $\vec{y}$ et les trois rotations sont
 libres, donc résultante contenue dans le plan $(\vec{x},\vec{z})$ et moment nul.
 
-$\Bigl\{\mathcal{T}_{P1 (0)\rightarrow(1)}\Bigr\} = \left\{ 00 00\right\} \Bigl\{\mathcal{T}_{P2 (0)\rightarrow(1)}\Bigr\} = \left\{XY_{P2}^{P2} 00\right\} \Bigl\{\mathcal{T}_{P3 (0)\rightarrow(1)}\Bigr\} = \left\{X0^{P3} 00\right\}$
-
+$\left\{ 0 0\right\} \left\{XP_{2} 0\right\} \left\{XP_{3} 0\right\}$
+$\Bigl\{ P_{1} \Bigr\} \Bigl\{ P_{2} \Bigr\} \Bigl\{ P_{3} \Bigr\}$
+$\mathcal{T}_{(0)\rightarrow(1)} = 0 0 \mathcal{T}_{(0)\rightarrow(1)} = Y_{P2} 0 \mathcal{T}_{(0)\rightarrow(1)} = 0 0$
 $\left\{Z_{P1} 0\right\}_{P1,\mathcal{B}} \left\{Z_{P2} 0\right\}_{P2,\mathcal{B}} \left\{Z_{P3} 0\right\}_{P3,\mathcal{B}}$
 
 $\square$
@@ -469,14 +482,14 @@ faible vitesse de rotation »), mais le reprendre coûte une ligne et sécurise 
 **Question 17**
 
 **Stratégie.** Dans le cas $y_{c}^{\pm} = 0$, il ne reste que le terme en $cos\theta$ : la mesure oscille sinusoïdalement
-à la fréquence de rotati $o_{+}$ n, d' $a_{-}$ mplitude $\vert A_{P1}\vert$.
+à la fréquence de rotation, d'amplitude $\vert A_{P1}\vert$.
+**Rédaction.** Avec $y_{c}^{+} = y_{c}^{-} = 0$, $B_{P1} = 0$ et
 
-**Rédaction.** Avec $y_{c} = y_{c} = 0$, $B_{P1} = 0$ et
 $0 + -$
 $Z_{P1}(\theta) = Z_{P1} + A_{P1} cos\theta, A_{P1} = \frac{2L(m_{c} - m_{c} )g}{3R_{P}}.$
 
-Lva'éuctart au chargement symétrique est $\Delta m = \vert m_{c}^{+} - m_{c}^{-}\vert$, donc l'amplitude de l'oscillation mesurée
-
+L'écart au chargement symétrique est $\Delta m = \vert m_{c}^{+} - m_{c}^{-}\vert$, donc l'amplitude de l'oscillation mesurée
+vaut
 $\Delta F = \vert A_{P1}\vert = \frac{2L\Delta mg}{3R_{P}}$
 
 Application numérique avec $L = 1$ m, $\Delta m = 0,05$ kg, $g \simeq 9,81$ m $\cdot s^{-2}$ et $R_{P} = 0,5$ m :
@@ -654,7 +667,8 @@ $\frac{F_{A} = F_{B} = F}{0}$
 
 Résolution. Avec $\delta_{A}^{0} = F^{0}/k_{A}$ et $\delta_{B}^{0} = F /k_{B}$ :
 
-$p = F^{0} \bigl(\frac{1}{k_{A}} + \frac{1}{k_{B}}\bigr) = \frac{F^{0}}{k_{eq}} =\Rightarrow F_{A}^{0} = F_{B}^{0} = k_{eq} p$
+$p = F \frac{1}{k_{A}} + \frac{1}{k_{B}} = \frac{F^{0}}{k_{eq}} =\Rightarrow F_{A} = F_{B} = k_{eq} p$
+$0 \bigl( \bigr) 0 0$
 
 $\square$
 
@@ -662,8 +676,8 @@ $\square$
 » : même effort, déformations qui s'ajoutent, d'où une raideur équivalente $k_{eq}$ définie par $1/k_{eq} =$
 $1/k_{A} + 1/k_{B}$ comme l'énoncé le rappelle. Le piège symétrique consiste à traiter les ressorts comme
 s'ils étaient en parallèle ( $k_{eq} = k_{A} + k_{B}$) : le résultat serait $F^{0} = (k_{A} + k_{B})p$, dimensionnellement
-tcroèrsrescotumplaei)s, plahycasilqeune'menegnetnfdaruexa. uUcnuenevéprrifiécchaatirogne,imetm $k$ édi $\rightarrow$ ate $0$ lèlevetrlaedduoiuttbeie:ns.i $k_{B} \rightarrow 0$ (roulement $B$
-$eq$
+correct mais physiquement faux. Une vérification immédiate lève le doute : si $k_{B} \rightarrow 0$ (roulement $B$
+très souple), la cale n'engendre aucune précharge, et $k_{eq} \rightarrow 0$ le traduit bien.
 
 **Question 24**
 
@@ -718,7 +732,10 @@ avec ici $P_{eq} = 0,33F_{axiale}$ fourni par l'énoncé.
 **Rédaction.** Dans le cas $F_{B} = F_{B}^{min}$, l'équilibre $P_{m} = F_{A} - F_{B}$ donne $F_{A} = F_{B}^{min} + P_{m}$. Avec
 l'exposant $3$ des roulements à billes :
 
-$L_{A} = \Bigl(\frac{C_{A}}{0,33\bigl(F^{min} + P \bigr)}_{B m}\Bigr)^{3} , L_{B} = \bigl(\frac{C_{B}}{0,33F^{min}}_{B}\bigr)^{3}$ (millions de tours)
+$\Bigl( \Bigr)^{3} \bigl( \bigr)3$
+$L_{A} = \frac{C_{A}}{0,33\bigl(F^{min} + P \bigr)} , L_{B} = \frac{C_{B}}{0,33F^{min}}$ (millions de tours)
+
+$B m B$
 
 $\square$
 
@@ -804,8 +821,9 @@ l'arbre, la liaison est un encastrement.
 **Rédaction.** Le bras $(2^{+})$ est encastré sur l'arbre $(1)$ : la liaison bloque les six degrés de liberté,
 donc transmet les six composantes d'actions mécaniques :
 
-$\Bigl\{\mathcal{T}_{A + (1)\rightarrow(2 )}\Bigr\} = \left\{XY_{A}^{A} ML_{A}^{A}\right\}$
-
+$\left\{XA LA \right\}$
+$\Bigl\{ A \Bigr\}$
+$\mathcal{T}_{(1)\rightarrow(2}+_{)} = Y_{A} M_{A}$
 $\left\{Z_{A} N_{A}\right\}_{A,\mathcal{B}2}$
 
 Compte tenu du chargement particulier de cette sous-partie — purement axial, porté par $\vec{x}_{2}$, et sans
@@ -846,23 +864,26 @@ pas tous les points, faute d'indiquer quelle équation on utilise.
 
 libre selon $\vec{x}_{2}$ s'écrit
 
-$X_{A} + \frac{aL^{2}}{2} + F = 0 =\Rightarrow X_{A} = -\bigl(\frac{aL^{2}}{2} + F\bigr)$
+$X_{A} + \frac{aL^{2}}{2} + F = 0 =\Rightarrow X_{A} = - \frac{aL^{2}}{2} + F$
+$\bigl( \bigr)$
 
 $\square$
 
-alor **C** s **o** qu **m** e **m** le **e** s **n** e **t** ff **a** o **i** r **r** t **e** s **d** ce **u** nt **c** r **o** if **r** u **r** g **e** e **c** s **t** l **e** e **u** t **r** ir**.** eLnet vsiegrnsel'nexégtéartiiefuers.tUantteencodpuie: ql'uaribdroenrneetie $Xn_{A}$ t $=$ le b $+$ ra $\bigl(a$ s $Lv_{2}$ e$/$ rs $2$ l $+$'ax $F$ e $\bigr)$,
-
+**Commentaire du correcteur.** Le signe négatif est attendu : l'arbre retient le bras vers l'axe,
+alors que les efforts centrifuges le tirent vers l'extérieur. Une copie qui donne $X_{A} = +\bigl(aL^{2}/2 + F\bigr)$
 sans préciser de convention se contredit avec la figure. Le calcul de la résultante d'une charge triangulaire ( $\frac{1}{2} \times$ base $\times$ hauteur, soit $\frac{1}{2}L \times aL$) est un automatisme à posséder.
 
 **Question 32**
 
 **Stratégie.** Coupure fictive en $x$, isolement de la partie aval $[x,L]$ dont on somme les efforts
-extérieurs. $\bigl\{ \bigr\}$
-app **R** liq **é** u **d** é **a** es **ct** à **io** la **n.** paLretiteoarvseaulr $Pd_{+}$ e $=$ co $[$ h $x$ é$,$ s $L$ io$]$.nSel $\mathcal{T}o_{(}n_{P}+\vec{x}_{)\rightarrow}:_{(P}-_{)}$ est égal au torseur des actions extérieures
-$2$
+extérieurs.
+**Rédaction.** Le torseur de cohésion $\bigl\{\mathcal{T}_{(P}+_{)\rightarrow(P} -_{)}\bigr\}$ est égal au torseur des actions extérieures
+appliquées à la partie aval $P^{+} = [x,L]$. Selon $\vec{x}_{2}$ :
 
-$N(x) = \int_{x}^{L} asds + F = a\bigl[\frac{s^{2}}{2}\bigr]_{x}^{L} + F$
+$\bigl[ \bigr]^{L}$
+$N(x) = \int_{x}^{L} asds + F = a \frac{s^{2}}{2} + F$
 
+$x$
 $N(x) = \frac{a}{2} \bigl(L^{2} - x^{2}\bigr) + F$
 
 On vérifie que $N(0) = \frac{aL^{2}}{2}+F = -X_{A}$ (l'effort normal à l'encastrement équilibre bien l'action de liai-
@@ -912,13 +933,16 @@ servira de contrôle en question 35.
 
 $u(0) = 0$
 
-Par intégration de $u^{\prime}(x) = \frac{1}{ES_{b}} \bigl(F + \frac{aL^{2}}{2} - \frac{a}{2}x^{2}\bigr)$ :
+Par intégration de $u (x) = \frac{1}{ES_{b}} F + \frac{aL^{2}}{2} - \frac{a}{2}x$ :
+$\prime \bigl( 2\bigr)$
 
-$u(x) = \frac{1}{ES_{b}} \bigl[\bigl(F + \frac{aL^{2}}{2}\bigr)x - \frac{a}{6}x^{3}\bigr] +$ cte$,$
+$u(x) = \frac{1}{ES_{b}} F + \frac{aL^{2}}{2} x - \frac{a}{6}x +$ cte$,$
+$\bigl[\bigl( \bigr) 3\bigr]$
 
 et la constante est nulle d'après $u(0) = 0$. Par identification avec $u(x) = A_{0} + A_{1}x + A_{3}x^{3}$ :
 
-$A_{0} = 0, A_{1} = \frac{1}{E S_{b}} \bigl(F + \frac{aL^{2}}{2}\bigr), A_{3} = -\frac{a}{6E S_{b}}$
+$A_{0} = 0, A_{1} = \frac{1}{E S_{b}} F + \frac{aL^{2}}{2} , A_{3} = -\frac{a}{6E S_{b}}$
+$\bigl( \bigr)$
 
 $\square$
 
@@ -933,9 +957,11 @@ moins vite près du bout de bras, où l'effort normal diminue.
 **Stratégie.** Évaluer $u(L)$.
 
 **Rédaction.**
-$\Delta L = u(L) - u(0) = \frac{1}{ES_{b}} \bigl[\bigl(F + \frac{aL^{2}}{2}\bigr)L - \frac{aL^{3}}{6}\bigr] = \frac{1}{ES_{b}} \bigl[FL + \frac{aL^{3}}{2} - \frac{aL^{3}}{6}\bigr]$
+$\Delta L = u(L) - u(0) = \frac{1}{ES_{b}} F + \frac{aL^{2}}{2} L - \frac{aL^{3}}{6} = \frac{1}{ES_{b}} FL + \frac{aL^{3}}{2} - \frac{aL^{3}}{6}$
+$\bigl[\bigl( \bigr) \bigr] \bigl[ \bigr]$
 
-$\Delta L = \frac{F L}{E S_{b}} + \frac{aL^{3}}{3E S_{b}} = \frac{L}{E S_{b}} \bigl(F + \frac{aL^{2}}{3}\bigr)$
+$\Delta L = \frac{F L}{E S_{b}} + \frac{aL^{3}}{3E S_{b}} = \frac{L}{E S_{b}} F + \frac{aL^{2}}{3}$
+$\bigl( \bigr)$
 
 $\square$
 
@@ -1034,8 +1060,8 @@ la question 40.
 proposer pour chacune une action.
 **Rédaction.** Plusieurs propositions, classées par efficacité :
 1. **Compenser par la commande** l'erreur centrifuge, qui est parfaitement prédictible : la loi
-$\Delta$ ve $L$ ut $(\Omega\Gamma)=$ éta $\tilde{L}$ n $\Omega t_{2}$ coanvencue $\tilde{L}$ a $=$ na $L$ ly $\bigl($ t $1$ iq $+$ ue $\rho$ m $Le_{2}$ n $\Omega t_{2}$ ($/$ q $($ u $3$ e $E$ st$)$ i $+$ on$.$ 3$.$ 5$.\bigr)$),; iolnsurffiéstoudtencuomrriégreiqruleamcoenntsiegnne $\Omega$ deetvli'toensspe.ilOotne
-
+$\Delta L(\Omega)$ étant connue analytiquement (question 35), il suffit de corriger la consigne de vitesse. On
+veut $\Gamma = \tilde{L}\Omega^{2}$ avec $\tilde{L} = L\bigl(1 + \rho L^{2}\Omega^{2}/(3E) + ...\bigr)$; on résout numériquement en $\Omega$ et l'on pilote
 le variateur sur cette valeur corrigée. Coût nul, gain de $12$ ppm.
 2. **Mesurer la température du bras** (quelques sondes réparties sur la longueur) et appliquer la
 même correction pour le terme $\alpha_{th}\Delta T$. C'est la mesure la plus rentable, puisqu'elle attaque le
@@ -1067,7 +1093,8 @@ $\tilde{\Gamma} = \Gamma\vec{x}_{2} \cdot \vec{n}^{\prime} = \Gamma cos\psi.$
 
 Le développement limité fourni donne $cos\psi = 1 - \frac{\psi^{2}}{2} + o(\psi^{3})$, d'où
 
-$\tilde{\Gamma} = \Gamma cos\psi$ et $\tilde{\Gamma} \simeq \Gamma\bigl(1 - \frac{\psi^{2}}{2}\bigr)$ à l'ordre $2$
+$\tilde{\Gamma} = \Gamma cos\psi$ et $\tilde{\Gamma} \simeq \Gamma 1 - \frac{\psi^{2}}{2}$ à l'ordre $2$
+$\bigl( \bigr)$
 
 $\square$
 
@@ -1107,16 +1134,15 @@ explique qu'une correction mécanique par masselotte soit envisageable. Beaucoup
 
 **Stratégie.** Réduire au point $H^{+}$ les six actions listées; les trois centres de gravité sont sur l'axe
 $(H^{+},\vec{z})$, ce qui simplifie considérablement les moments.
-**Rédaction.** On note $H^{\vec{+}}G_{i} = z_{i} \vec{z}$ pour $i \in \{m,e,c\}$. Chaque point $G_{i}$ subit $F\vec_{i} = m_{i}L\Omega^{2} \vec{x}_{2} -$
+**Rédaction.** On note $H^{\vec{+}}G_{i} = z_{i} \vec{z}$ pour $i \in \{m,e,c\}$. Chaque point $G_{i}$ subit $\vec{F}_{i} = m_{i}L\Omega^{2} \vec{x}_{2} -$
 $m_{i}g \vec{z}$.
 Résultante. En sommant :
 
-$R\vec = (m_{m} + m_{e} + m_{c})L\Omega^{2} \vec{x}_{2} - (m_{m} + m_{e} + m_{c})g \vec{z}.$
+$\vec{R} = (m_{m} + m_{e} + m_{c})L\Omega^{2} \vec{x}_{2} - (m_{m} + m_{e} + m_{c})g \vec{z}.$
 
-$\vec{z}$ M $\wedge$ om $\vec{x}$ en $=$ t $\vec{y}$ en: $H^{+}$. $M\vec_{H}+ = \sum_{i} H^{\vec{+}}G_{i} \wedge F\vec_{i} = \sum_{i} z_{i}\vec{z} \wedge \bigl(m_{i}L\Omega^{2}\vec{x}_{2} - m_{i}g\vec{z}\bigr)$. Comme $\vec{z} \wedge \vec{z} = \vec0$ et
-
-$2 2 2$
-$M\vec_{H}+ = L\Omega (m_{m}z_{m} + m_{e}z_{e} + m_{c}z_{c})\vec{y}_{2}.$
+Moment en $H^{+}$. $\vec{M}_{H}+ = \sum_{i} H^{\vec{+}}G_{i} \wedge \vec{F}_{i} = \sum_{i} z_{i}\vec{z} \wedge \bigl(m_{i}L\Omega^{2}\vec{x}_{2} - m_{i}g\vec{z}\bigr)$. Comme $\vec{z} \wedge \vec{z} = \vec{0}$ et
+$\vec{z} \wedge \vec{x}_{2} = \vec{y}_{2}$ :
+$\vec{M}_{H}+ = L\Omega^{2} (m_{m}z_{m} + m_{e}z_{e} + m_{c}z_{c})\vec{y}_{2}.$
 
 D'où, dans la base $(\vec{x}_{2},\vec{y}_{2},\vec{z})$ :
 
@@ -1138,7 +1164,7 @@ on place une masse $m_{m}$ à une cote $z_{m}$ telle que son moment centrifuge c
 **Question 44**
 
 **Stratégie.** Coupure en $x$, isolement de la partie aval, qui ne porte qu'un couple pur.
-**Rédaction.** Pour le problème $(P_{1})$, la partie aval $[x,L]$ n'est soumise qu'au couple $CZ\vec$ appliqué
+**Rédaction.** Pour le problème $(P_{1})$, la partie aval $[x,L]$ n'est soumise qu'au couple $C\vec{Z}$ appliqué
 en $H^{+}$. La résultante est nulle et le moment d'un couple est indépendant du point de réduction :
 
 $N(x) = 0, T_{Y} (x) = 0, T_{Z}(x) = 0, M_{t}(x) = 0, M_{fY} (x) = 0, M_{fZ}(x) = C$
@@ -1147,15 +1173,15 @@ Sollicitations présentes : **flexion** seule (flexion pure, $M_{fZ}$ constant e
 traction/compression, pas de cisaillement, pas de torsion.
 
 Problème Traction/Compression Flexion Cisaillement Torsion
-$(P_{1})$ : couple pur $CZ\vec \boxtimes$
-$(P_{2})$ : effort transverse $FY\vec \boxtimes \boxtimes$
+$(P_{1})$ : couple pur $C\vec{Z} \boxtimes$
+$(P_{2})$ : effort transverse $F\vec{Y} \boxtimes \boxtimes$
 
 $\square$
 
 **Commentaire du correcteur.** L'énoncé insiste : « si une composante est nulle, indiquer clairement $0$ ». Laisser une case vide est traité comme une non-réponse. La distinction flexion pure (effort
 tranchant nul, $M_{f}$ constant) / flexion simple (effort tranchant non nul, $M_{f}$ variable) est du cours
-et doit être nommée. Piège : croire qu'un couple porté par $Z\vec$ produit de la torsion — la torsion
-correspond au moment porté par l'axe de la poutre, $X\vec$ , pas par $Z\vec$.
+et doit être nommée. Piège : croire qu'un couple porté par $\vec{Z}$ produit de la torsion — la torsion
+correspond au moment porté par l'axe de la poutre, $\vec{X}$, pas par $\vec{Z}$.
 
 **Question 45**
 
@@ -1201,9 +1227,9 @@ $FL^{3}/(3EI)$.
 
 **Stratégie.** Même coupure, mais la partie aval porte maintenant une force, dont le moment
 dépend du bras de levier $(L - x)$.
-**Rédaction.** La partie aval $[x,L]$ est soumise au seul effort $FY\vec$ appliqué en $H^{+}$ (abscisse $L$).
-**Résultante** : $R\vec = F Y\vec$ , donc $N = 0$, $T_{Y} = F$, $T_{Z} = 0$.
-**Moment en** $G(x)$ : $GH\vec + \wedge FY\vec = (L - x)X\vec \wedge FY\vec = F(L - x)Z\vec$ (car $X\vec \wedge Y\vec = Z\vec$), donc $M_{t} = 0$,
+**Rédaction.** La partie aval $[x,L]$ est soumise au seul effort $F\vec{Y}$ appliqué en $H^{+}$ (abscisse $L$).
+**Résultante** : $\vec{R} = F \vec{Y}$ , donc $N = 0$, $T_{Y} = F$, $T_{Z} = 0$.
+**Moment en** $G(x)$ : $G\vec{H}^{+} \wedge F\vec{Y} = (L - x)\vec{X} \wedge F\vec{Y} = F(L - x)\vec{Z}$ (car $\vec{X} \wedge \vec{Y} = \vec{Z}$), donc $M_{t} = 0$,
 $M_{fY} = 0$, $M_{fZ} = F(L - x)$.
 
 $N(x) = 0, T_{Y} (x) = F, T_{Z}(x) = 0, M_{t}(x) = 0, M_{fY} (x) = 0, M_{fZ}(x) = F (L - x)$
@@ -1219,9 +1245,9 @@ négligé dans le modèle de Bernoulli.
 
 Problème $(P_{1})$ : couple pur Problème $(P_{2})$ : effort transverse
 
-$Y\vec Y\vec FY\vec$
-$CZ\vec$
-$X\vec X\vec$
+$\vec{Y} \vec{Y} F\vec{Y}$
+$C\vec{Z}$
+$\vec{X} \vec{X}$
 $H^{+} H^{+}$
 $L L$
 $A A$
@@ -1245,26 +1271,26 @@ de calcul : ne pas s'en priver, ils valident l'ensemble de la démarche.
 **Question 49**
 
 **Stratégie.** Superposition des deux rotations, puis identification de $F$ et $C$ avec les composantes
-du torseur de la question 43 dans la base $(X\vec ,Y\vec ,Z\vec)$.
+du torseur de la question 43 dans la base $(\vec{X},\vec{Y} ,\vec{Z})$.
 
 **Rédaction.** Le problème étant linéaire, les rotations s'ajoutent :
 
 $\psi = \psi_{1}(L) + \psi_{2}(L) = \frac{C L}{E I_{GZ}} + \frac{F L^{2}}{2E I_{GZ}}$
 
-**Identification.** Le trièdre est $(X\vec = \vec{x}_{2}, Y\vec = \vec{z}_{2}, Z\vec = -\vec{y}_{2})$. Or le torseur de la question 43 s'écrit,
+**Identification.** Le trièdre est $(\vec{X} = \vec{x}_{2}, \vec{Y} = \vec{z}_{2}, \vec{Z} = -\vec{y}_{2})$. Or le torseur de la question 43 s'écrit,
 dans $(\vec{x}_{2},\vec{y}_{2},\vec{z})$, avec une résultante $X\vec{x}_{2} + Y \vec{y}_{2} + Z\vec{z}$ et un moment $L_{H}+\vec{x}_{2} + M_{H}+\vec{y}_{2} + N_{H}+\vec{z}$. Par
 conséquent :
-— l'effort transverse selon $Y\vec = \vec{z}$ est la composante $Z$ du torseur;
-— le couple selon $Z\vec = -\vec{y}$ est l' **opposé** de la composante $M$ .
+— l'effort transverse selon $\vec{Y} = \vec{z}$ est la composante $Z$ du torseur;
+— le couple selon $\vec{Z} = -\vec{y}$ est l' **opposé** de la composante $M$ .
 $\frac{2 H^{+}}{F = Z = -(m + m + m )g, C = -M + = -L\Omega^{2} (m z + m z + m z )}$
 
 $m e c H m m e e c c$
 $\square$
 
 **Commentaire du correcteur.** C'est la question où se perdent les copies : le changement de
-befisantsaedl': $($ é $\vec{x}$ ec $n^{2}$ ri$,$ rl $\vec{y}$'e $a^{2}$ e$,$ bx $\vec{z}$ sp$)$ enl $\rightarrow$ icceit $($ de $X\vec$ me$,$ me $Y\vec$ nat$,$ s $ZZ\vec$ s $\vec$ e$)=$ mino$-$ tbr $\vec{y}$ oi $l_{2}$ deueetittdauevnpecrsoi $z$ gjent $=$ eer« $z$, pml $=$ uoit $0$ nô,stoq»nuseoubdrteilee«nctvoo $\psi$ uirp $=$ l»e,$-$ leet $($ r $m$ éusnul $+$ tsae $m$ ut.l.C$)$ Lo $g$ an $L$ t $m_{2}$ r$/$ ôé $($ lte $2$ h $E$ poh $I$ dyesisq$)$ ûur $<$ ee
-
-$e c e c GZ$
+base $(\vec{x}_{2},\vec{y}_{2},\vec{z}) \rightarrow (\vec{X},\vec{Y} ,\vec{Z})$ introduit un signe « moins » sur le couple, et un seul. La méthode sûre
+est d'écrire explicitement $\vec{Z} = -\vec{y}_{2}$ et de projeter, plutôt que de « voir » le résultat. Contrôle physique
+final : en l'absence de masse mobile et avec $z_{e} = z_{c} = 0$, on obtient $\psi = -(m_{e} + m_{c})gL^{2}/(2EI_{GZ}) <$
 $0$, c'est-à-dire une rotation positive autour de $\vec{y}_{2}$, qui incline le bout de bras vers le bas — ce qui est
 bien l'effet attendu de la pesanteur. Ce contrôle vaut la peine d'être écrit : il prouve au correcteur
 que le signe a été vérifié et non deviné.
@@ -1276,7 +1302,8 @@ que le signe a été vérifié et non deviné.
 
 $\psi = \frac{L}{EI_{GZ}} \bigl[-L\Omega^{2} (m_{m}z_{m} + m_{e}z_{e} + m_{c}z_{c})\bigr] + \frac{L^{2}}{2EI_{GZ}} [-(m_{m} + m_{e} + m_{c})g]$
 
-$= -\frac{L^{2}}{EI_{GZ}} \bigl[\frac{(m_{m} + m_{e} + m_{c})g}{2} + (m_{m}z_{m} + m_{e}z_{e} + m_{c}z_{c})\Omega^{2}\bigr].$
+$= -\frac{L^{2}}{EI_{GZ}} \frac{(m_{m} + m_{e} + m_{c})g}{2} + (m_{m}z_{m} + m_{e}z_{e} + m_{c}z_{c})\Omega .$
+$\bigl[ 2\bigr]$
 
 Par identification avec $\psi = -\frac{L^{2}}{EI_{GZ}} \bigl[A + B \Omega^{2}\bigr]$ :
 
@@ -1297,7 +1324,8 @@ fausse toute la question 51 d'un facteur $2$.
 
 $m_{m}z_{m} + m_{e}z_{e} + m_{c}z_{c} = -\frac{(m_{m} + m_{e} + m_{c})g}{2\Omega^{2}}$
 
-$z_{m} = -\frac{1}{m_{m}} \bigl[\frac{(m_{m} + m_{e} + m_{c})g}{2\Omega^{2}} + m_{e}z_{e} + m_{c}z_{c}\bigr]$
+$\bigl[ \bigr]$
+$z_{m} = -\frac{1}{m_{m}} \frac{(m_{m} + m_{e} + m_{c})g}{2\Omega^{2}} + m_{e}z_{e} + m_{c}z_{c}$
 
 Application numérique avec $z_{e} = 0$, $z_{c} = 0,1$ m, $m_{e} = 100$ kg, $m_{c} = 20$ kg, $m_{m} = 40$ kg, $\Omega =$
 $30$ rad $\cdot s^{-1}$ et $g \simeq 9,81$ m $\cdot s^{-2}$ : le crochet contient deux termes homogènes à des kg $\cdot$ m :
@@ -1409,8 +1437,8 @@ $X_{c} = \frac{m_{m} g}{2\pi \eta} = \frac{40 \times 9,81}{2\pi \times 0,75} = \
 
 **Commentaire du correcteur.** Question purement d'homogénéité, redoutable parce qu'elle
 n'est pas « physique ». La méthode sûre consiste à repartir de l'expression en unités SI et à convertir
-u $\rightarrow$ nemsienuulteef;olies à $2\pi$ ladfiisnp.aLraeîtfadcete $X$ ur $1$ p $2$ a $0$ rc $=$ e q $2$ u $\times$ e l $6$ e $0$ rcéosumlbtainteeslta dceomurasnedtéoteanleto $2$ u $hr_{m}$ s petarlempiansustaegeetsnecoonndene
-$\omega$
+une seule fois à la fin. Le facteur $120 = 2 \times 60$ combine la course totale $2h_{m}$ et le passage seconde
+$\rightarrow$ minute; le $2\pi$ disparaît de $X_{\omega}$ parce que le résultat est demandé en tours par minute et non en
 rad $\cdot s^{-1}$, mais il subsiste dans $X_{c}$ où le couple reste lié à des radians. Une copie qui laisse $2\pi$ dans
 $X_{\omega}$ se trompe d'un facteur $6,28$.
 

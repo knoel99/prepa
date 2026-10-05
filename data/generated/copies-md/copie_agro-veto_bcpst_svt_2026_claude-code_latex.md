@@ -13,8 +13,8 @@ sous forme de schéma.
 **Thème et fil directeur.** L'épreuve est bâtie sur deux moitiés strictement indépendantes de 1 h 45
 chacune, chacune organisée autour d'un objet unique décliné en trois thèmes. En géologie, l'objet est
 un minéral, l'olivine $X_{2}SiO_{4}$. Le thème 1 l'utilise comme sonde de l'intérieur des planètes : de l'échantillon macroscopique (péridotite, basalte) à la structure cristalline, puis aux transitions de phase
-$\alpha$ tr $\rightarrow$ ans $\beta$ p $\rightarrow$ osi $\gamma$ tiqouniàexMpalirqsu.eLnettlhesèmdiesc2olnatipnrueintdéscsoimsmmiqeumesindéeralal mzoangemdaetitqruanes:itdiioangrtaemrrmesetrtee,rentaeirnefionliàvilneue–r
-
+$\alpha\rightarrow\beta\rightarrow\gamma$ qui expliquent les discontinuités sismiques de la zone de transition terrestre, et enfin à leur
+transposition à Mars. Le thème 2 la prend comme minéral magmatique : diagramme ternaire olivine–
 clinopyroxène–grenat pour la fusion partielle du manteau, diagramme binaire forstérite–fayalite pour
 la cristallisation et la zonation. Le thème 3 la prend comme minéral instable en surface : hydrolyse
 consommatrice de $CO_{2}$, cycle du carbone, et discussion argumentée d'un projet de géo-ingénierie
@@ -62,7 +62,8 @@ le contact net entre les deux impose de conclure à une relation enclave/magma p
 pyroxènes (opx, cpx)
 phénocristal d'olivine
 
-mpliacgrioolcitlaessede
+microlites de
+plagioclase
 verre (matrice vitreuse sombre)
 spinelle olivine (vert olive)
 
@@ -120,8 +121,8 @@ la seule dénomination : « roche sombre donc basalte » ne vaut rien, « matric
 volcanique, sombre donc basique, donc basalte » vaut tout. (ii) L'erreur classique en 1.d est d'écrire
 que la péridotite « s'est formée par cristallisation du basalte » (ou l'inverse) : le contact net et
 l'absence d'auréole réactionnelle imposent la relation enclave/magma porteur, et la relation génétique
-»cororuec«teeenstNcoeullveedllee-lCa afulésdioonnipea»rtieesltle,udnaenrsépleosnesnesdB'a $\rightarrow$ ffleAu.re(miiie)nEt,np1a.es,dréeplooncdarliesa«tidoannsprleinscoipphalieoli:telas
-
+correcte est celle de la fusion partielle, dans le sens B $\rightarrow$ A. (iii) En 1.e, répondre « dans les ophiolites
+» ou « en Nouvelle-Calédonie » est une réponse d'affleurement, pas de localisation principale : la
 localisation principale sur Terre est le manteau, qui représente environ 82 % du volume du globe.
 
 **Question 2**
@@ -161,7 +162,8 @@ $Ca_{2}SiO_{4}$ (larnite)
 
 $CaMgSiO4 CaFeSiO_{4}$
 
-oli $F$ v $o$ i $n_{92}$ e $1_{chrysolite} h_{y}o_{a}$ l $i_{l}F_{o}$ v $o_{s}i_{i}n_{6d0}e_{ér}2_{ite} f_{ayalite}$
+oli $F$ v $o$ ine 1 oli $F$ v $o$ ine 2
+$92$ chrysolite hyalosi $6$ d $0$ érite fayalite
 forstérite hortonolite ferrohortonolite
 $Mg_{2}SiO_{4}$ 0 10 30 50 70 90 100 $Fe_{2}SiO_{4}$
 forstérite % $m_{assique} d_{e} f_{er}$ fayalite
@@ -171,7 +173,8 @@ forstérite, notée $Fo_{92}$.
 — Olivine 2 : 60 % $Mg^{2+}$, 40 % $Fe^{2+} \Rightarrow$ abscisse 40 % de fer, dans le champ 30–50 % : c'est une
 hyalosidérite, notée $Fo_{60}$.
 
-dOeliFvien $\rightarrow$ e 1 **h**: **y** $F$ **a** $ol^{9}o^{2}$ **s**, **id** su **é** r **ri** l **t** a **e** j.oTinotuutreesMdegu–xFesoànt8s%urdlee Fcôeté $\rightarrow$ du **fo** t **r** r **s** i **t** a **é** n **r** g **i** l **t** e **e**,.cOarlisvainnes c2a:lc $F$ iu $om^{60}$., à 40 %
+Olivine 1 : $Fo_{92}$, sur la jointure Mg–Fe à 8 % de Fe $\rightarrow$ **forstérite**. Olivine 2 : $Fo_{60}$, à 40 %
+de Fe $\rightarrow$ **hyalosidérite**. Toutes deux sont sur le côté du triangle, car sans calcium.
 
 $\square$
 
@@ -221,8 +224,9 @@ du manteau supérieur.
 $\square$
 
 **3.b — Nature sismique des zones 1, 2 et 3.** Les zones 1, 2 et 3 correspondent à des
-sianiusflgmemxiqeiounnetasvtiedorunss5s2eb0cruo–nt5a5dl0eoskrdmdere( $Vz^{S}$:onlàaep2vr)io,tfeeostnsed $5$ e$,$ c $6$ uh $0$ ra $\rightarrow$ qnugae $6$ s$,1$ ib $5$ cruovnseqsrutsae6nm6tee0n:kt $4$ mm$,7$ ( $8$ azio $\rightarrow$ snle' $5$ o$,$ 3n $2$)d $0$.eCvereresssto4en1t0trdkaenmssdm(izsioscenoen(ta1inu),ucuuitnnéees
-
+augmentations brutales de $V_{S}$ à profondeur quasi constante : $4,78 \rightarrow 5,20$ vers 410 km (zone 1), une
+inflexion vers 520–550 km (zone 2), et $5,60 \rightarrow 6,15$ vers 660 km (zone 3). Ce sont des discontinuités
+sismiques du second ordre : la vitesse change brusquement mais l'onde reste transmise (aucune
 extinction), contrairement à une discontinuité de premier ordre comme celle de Gutenberg (2900 km)
 où $V_{S}$ s'annule.
 
@@ -255,7 +259,8 @@ deux diamants taillés en enclume, dans un milieu transmetteur de pression.
 
 force $F$
 
-laser (chauffage $T$) diamant
+laser (chauffage $T$)
+diamant
 faisceaux diffractés
 rayons X
 éch. joint métallique faisceau direct
@@ -273,8 +278,8 @@ cristalline de la phase stable au couple $(P,T)$ imposé. En balayant systémati
 et en notant, pour chaque point, quelle structure est stable, on construit point par point le diagramme
 de phases.
 
-Dcheauuxffadgiaemlaasnetrs $\rightarrow$ co $T$ mpcroinmtraônltéeu;ntréacnhsapnatrilelnocnemduinduisacmulaen $\rightarrow$ t au $P$ x draeyponlussXieu $\rightarrow$ rs **d** di **i** z **ff** a **r** i **a** n **c** es **ti** d **o** e **n** G **X** Pian;
-
+Deux diamants comprimant un échantillon minuscule $\rightarrow P$ de plusieurs dizaines de GPa;
+chauffage laser $\rightarrow T$ contrôlée; transparence du diamant aux rayons X $\rightarrow$ **diffraction X** in
 situ, qui identifie la structure cristalline stable en chaque point $(P,T)$, d'où le diagramme
 de phases.
 
@@ -283,7 +288,9 @@ $\square$
 **4.b — Lien document 4 / zones 1 à 3.** Les trois bandes colorées du document 4 se placent
 aux mêmes profondeurs que les trois zones du document 3 (410, 520–550, 660 km) et encadrent
 chacune une limite de champ de stabilité de l'olivine :
-——— zzzooonnneee 213 ((( $\approx\approx\approx 112733,,,886$––– $112844,,,621$ GGGPPPaaa,,, $\approx\approx\approx 546216000$–kk $5$ mm $50$)) k::mooll)iivv:iinnoeeliv $\alpha\gamma$ in $\rightarrow\rightarrow$ e $\beta$ borl $\rightarrow$ iivdignomeliav $\beta$ nini(tewe $\gamma$ a+d(srmlienyagigwtneoé)os;idoiwteu)s;tite.
+— zone 1 ( $\approx 13,8$– $14,2$ GPa, $\approx 410$ km) : olivine $\alpha \rightarrow$ olivine $\beta$ (wadsleyite);
+— zone 2 ( $\approx 17,8$– $18,6$ GPa, $\approx 520$– $550$ km) : olivine $\beta \rightarrow$ olivine $\gamma$ (ringwoodite);
+— zone 3 ( $\approx 23,6$– $24,1$ GPa, $\approx 660$ km) : olivine $\gamma \rightarrow$ bridgmanite + magnésiowustite.
 
 Ces transitions sont des changements de structure cristalline à composition chimique constante
 (polymorphisme), puis, pour la dernière, une dissociation. Chaque nouvelle phase est plus compacte
@@ -292,9 +299,9 @@ et la rigidité $\mu$ augmente plus vite que la masse volumique $\rho$ : $V_{S}$
 discontinuités sismiques des documents 3 sont donc l'expression sismologique des transitions de
 phase du document 4.
 
-Les zones 1, 2 et 3 du document 3 (sauts de $V_{S}$) correspondent exactement aux trois tranbesitrtiirdoiggnmisdaidtneéitapechc+arsuemesadg $\Rightarrow$ enlé' $V$ soiloivwaiuunsgetmidteeun(td6eo6.c0ukmme)n.tS4tr:uc $\alpha$ tu $\rightarrow$ res $\beta$ de(4p1lu0skemn)p,lu $\beta$ s $\rightarrow$ com $\gamma$ pa(5ct2e0s k $\Rightarrow$ m)d,en $\gamma$ si $\rightarrow$ té
-
-$S$
+Les zones 1, 2 et 3 du document 3 (sauts de $V_{S}$) correspondent exactement aux trois transitions de phase de l'olivine du document 4 : $\alpha \rightarrow \beta$ (410 km), $\beta \rightarrow \gamma$ (520 km), $\gamma \rightarrow$
+bridgmanite + magnésiowustite (660 km). Structures de plus en plus compactes $\Rightarrow$ densité
+et rigidité accrues $\Rightarrow V_{S}$ augmente.
 
 $\square$
 
@@ -306,8 +313,9 @@ Zone 1 Zone 2 Zone 3
 
 Profondeur (doc. 3) $\approx 410$ km $\approx 520$–550 km $\approx 660$ km
 Pression (doc. 4) 13,8–14,2 GPa 17,8–18,6 GPa 23,6–24,1 GPa
-TP $T$ realnunteesi(tdiineotnlearvcaoluler)be $\approx 13$ p $0\alpha$ o $0$ s $\rightarrow$–i1ti5v $\beta$ 5e0 $\circ$ C $\approx 14$ p $0\beta$ o $0$ s $\rightarrow$–i1ti6v $\gamma$ 5e0 $\circ$ C $\gamma \rightarrow\approx 1$ b **n** $6$ r $0$ **é** id $0$ **g** g– **a**.1 **t** 8+ **iv** 00 **e** $m_{\circ}$ aCgn.
-
+Transition $\alpha \rightarrow \beta \beta \rightarrow \gamma \gamma \rightarrow$ bridg. + magn.
+Pente de la courbe positive positive **négative**
+$T$ lue (intervalle) $\approx 1300$–1550 $\circ$ C $\approx 1400$–1650 $\circ$ C $\approx 1600$–1800 $\circ$ C
 $T$ retenue $\approx 1450 \circ$ C $\approx 1500 \circ$ C $\approx 1700 \circ$ C
 
 La température croît donc avec la profondeur, d'environ 1450 $\circ$ C à 410 km à environ 1700 $\circ$ C
@@ -330,8 +338,9 @@ mais ne mesure aucune température. L'expérimentation en cellule à enclume don
 $P(T)$. Le croisement des deux fournit $T$ à la profondeur considérée.
 On dispose ainsi d'un thermomètre inaccessible autrement : aucun forage n'atteint 410 km. Mieux,
 la topographie des discontinuités (leur profondeur varie latéralement de $\pm$ 10–20 km) cartographie
-lléeatsatnaratnnonsméigtaiaoltinievsve,tehrusenrlemezbiqoanusee(sdchdisaucuomdnetainlnatueriateuémd:oelnsate4p.1e0Lnetksemddeepul $\alpha$ uxs $\rightarrow$ dpisrc $\beta$ oofonénttaidnneut)i;tpéolassirptéieavnegt,iesusdenenetlzadootnrneacnceshinatiusodennesàreo6pp6op0uokssmsée,
-
+les anomalies thermiques du manteau : la pente de $\alpha \rightarrow \beta$ étant positive, une zone chaude repousse
+la transition vers le bas (discontinuité des 410 km plus profonde); la pente de la transition à 660 km
+étant négative, une zone chaude la remonte. Les deux discontinuités réagissent donc en sens opposé,
 ce qui lève l'ambiguïté entre effet thermique et effet compositionnel.
 
 Parce que l'olivine est **très abondante** (signal sismique global) et que ses transitions ont
@@ -347,7 +356,9 @@ $Mg_{2}SiO_{4} -\rightarrow$ bridgmanite $+ \{M\}g\{O\}$
 **magnésiowustite**
 La conservation des éléments impose que la bridgmanite contienne $2-1 = 1$ Mg, $1$ Si et $4-1 = 3$ O :
 
-$M$ ml'ea $g$ sg $s^{2}$ en $S$ né $iO$ tsii $e^{4}$ ulm $\rightarrow$ dudem $M$ sat $g$ rn $S$ ut $i$ ce $O$ ta $u^{3}$ ur $+$ einp $M$ féérr $g$ io $O$ evus,rk)di.toen;cc'leastblreidmgimnéarnailteleaplpuosuarbofonrdmanutlede $M$ la $g$ T $S$ e $iO$ r $r^{3}$ e, c(osinlisctaittueadnet
+$Mg_{2}SiO_{4} \rightarrow MgSiO_{3} + MgO$, donc la bridgmanite a pour formule $MgSiO_{3}$ (silicate de
+magnésium de structure pérovskite; c'est le minéral le plus abondant de la Terre, constituant
+l'essentiel du manteau inférieur).
 
 $\square$
 
@@ -391,10 +402,10 @@ transitions $\alpha \rightarrow \beta$ et $\beta \rightarrow \gamma$ de l'olivin
 **manteau péridotitique solide**
 **croûte (** $\approx 50$ **km)**
 
-**noyau A :** $\alpha \rightarrow \beta$**,** $\approx 1040$ **km**
-
-**(F** l **e** iq**,** u **N** id **i,** e **S) B :** $\beta \rightarrow \gamma$**,** $\approx 1290$ **km**
-
+**A :** $\alpha \rightarrow \beta$**,** $\approx 1040$ **km**
+**noyau**
+liquide **B :** $\beta \rightarrow \gamma$**,** $\approx 1290$ **km**
+**(Fe, Ni, S)**
 $r \approx 1830$ **km**
 **rayon total** $\approx 3390$ **km**
 
@@ -410,10 +421,11 @@ $\square$
 **Mars Terre**
 **Rayon** $\approx 3390$ **km 6371 km**
 **Noyau liquide en totalité,** $r \approx 1830$ **km liquide + graine solide (** $r = 1220$ **km)**
-**CTroannsséiqtuioennc** $\alpha$ **e** $\rightarrow\beta$ **p** $\approx$ **as** $10$ **d** $4$ **e** $0$ **dkymnamo active aujourd'hui d41y0nakmmo** $\rightarrow$ **champ magnétique global**
-
-**TTMrraaannntsseiittaiiuoonnin** $\beta\gamma$ **fé** $\rightarrow\rightarrow$ **rie** $\gamma$ **burridgmanite** $\approx$ **ainbe** $1$ **sx** $2$ **e** $9$ **ins** $0$ **tteaknmt 566266000–kk2mm900 km**
-
+**Conséquence pas de dynamo active aujourd'hui dynamo** $\rightarrow$ **champ magnétique global**
+**Transition** $\alpha\rightarrow\beta \approx 1040$ **km 410 km**
+**Transition** $\beta\rightarrow\gamma \approx 1290$ **km 520 km**
+**Transition** $\gamma\rightarrow$ **bridgmanite absente 660 km**
+**Manteau inférieur inexistant 660–2900 km**
 $V_{P}$ **maximale (manteau)** $\approx 9,5$ **km/s** $\approx 13,7$ **km/s**
 
 Interprétation des deux différences les plus riches :
@@ -431,8 +443,7 @@ possiblement monocouche).
 l'absence de champ magnétique global actuel (seules subsistent des anomalies magnétiques fossiles
 dans la croûte).
 
-Tnaromisodaicfftéivreen;c(e2s)m **t** a **ra** je **n** u **s** r **i** e **t** s **io**: **n** ( **s** 1) **dneoypahuasientdéegrla'olelimviennet blieqauuidcoeu**, **p** san **p** s **lu** g **s** ra **p** in **r** e **of** $\rightarrow$ **on** p **d** a **e** s **s** d(e10d4y0-
-
+Trois différences majeures : (1) **noyau intégralement liquide**, sans graine $\rightarrow$ pas de dynamo active; (2) transitions de phase de l'olivine beaucoup plus profondes (1040
 et 1290 km au lieu de 410 et 520 km), parce que $g$ et donc le gradient de pression sont
 plus faibles; (3) **pas de manteau inférieur** : la pression maximale du manteau martien
 ( $\approx 20$ GPa) est insuffisante pour former la bridgmanite.
@@ -607,7 +618,9 @@ l'erreur massive est de placer le magma « quelque part entre P et E » ou de d�
 d'une isotherme : le liquide est immobile à E tant que les trois phases coexistent; c'est le résidu qui se
 déplace, en s'éloignant de E. La vérification de non-épuisement du clinopyroxène ( $f_{max} = 30 \%$) est
 le raffinement qui distingue une excellente copie. (iii) En 6.f, on attend explicitement la traduction
-pcQoéntnrseotilrtoéugpeiqolnuedemqdauun'àtceolaauupmllieothiPtoi/ésQpdheé:rlliahqueqreuzeooslctiétioeannf.ieqrutiel.eR $\rightarrow$ épohnadrzrbeusreguilteemaepnpta«uvdroires,aelet »lesafanist iqdueentcifieerréPsideut
+pétrologique du couple P/Q : lherzolite fertile $\rightarrow$ harzburgite appauvrie, et le fait que ce résidu
+constitue le manteau lithosphérique océanique. Répondre seulement « dorsale » sans identifier P et
+Q ne répond qu'à la moitié de la question.
 
 **Question 7**
 
@@ -706,7 +719,8 @@ composition à laquelle elle s'est formée. Le cristal conserve un cœur magnés
 d'auréoles de plus en plus ferreuses.
 Le refroidissement d'un liquide $Fo_{80}$ produit un premier solide $Fo_{96}$ à $\approx 1845 \circ$ C, puis des
 couches de plus en plus ferreuses jusqu'à $\approx 1670 \circ$ C. La **lenteur de la diffusion à l'état**
-**s** (c **o** r **l** i **i** s **d** ta **e** lleismatpiêocnhferal'chtoiomnongééenàéils'aétcihoenlle: dleusccroisutcahl)e.s successives sont conservées $\rightarrow$ **zonation**
+**solide** empêche l'homogénéisation : les couches successives sont conservées $\rightarrow$ **zonation**
+(cristallisation fractionnée à l'échelle du cristal).
 
 $\square$
 
@@ -755,8 +769,8 @@ $\square$
 
 **Commentaire du correcteur.** La question 8.b est celle qui sépare les copies : il faut lire deux
 courbes et deux compositions conjuguées à chaque température, et surtout énoncer explicitement
-pl'raérdgiurmaietnutncicnréisttiqaul eho(dmiffougèsnioen, dleonntce $\rightarrow$ aucpuansedz'hoonmatoiognén—éisac'teiostn)lesacnœsulreqduuelraleisdoinangermamenmt,eedt'élq'ouuilbiblireer
-
+l'argument cinétique (diffusion lente $\rightarrow$ pas d'homogénéisation) sans lequel le diagramme d'équilibre
+prédirait un cristal homogène, donc aucune zonation — c'est le cœur du raisonnement, et l'oublier
 rend la réponse contradictoire avec le document 7. En 8.d, la faute d'analyse consiste à « critiquer
 le document » de façon générale (« les conditions ne sont pas naturelles ») : on attend une critique
 chiffrée (comparaison des températures) et une explication physique identifiée (nombre de constituants, eau, pression). Enfin, il faut se garder de conclure que le document est faux : il est juste
@@ -782,8 +796,9 @@ $2KAlSi_{3}O_{8(s)} + 2CO_{2} + 11H_{2}O = Al_{2}Si_{2}O_{5}(OH)_{4(s)} +2K^{+} 
 $\{ k_{ao}\}_{li}\{_{nite} \}$
 
 Points communs : dans les deux cas, l'eau chargée en $CO_{2}$ atmosphérique ou biogénique forme de
-lrh'oyamdcirpdoeelyncstael,rebrsoélnaiaciqtisiuooenn(s $C$ dee $O$ nt $d^{2}$ ree $+$ stl $H$ ers $u^{2}$ c $O$ ttéito $\leftrightharpoons$ rnaè $H$ cd $h^{2}$ rie $C$ ms $O$ ie $q^{3}$ tu $\leftrightharpoons$ leesd $H$ cu $a^{+}$ tmi $+$ oinn $H$ és, $C$ rae $O$ l $t^{- 3}$ plia)br;èrllee'esnatpurcoeatscoidndesifiranétieet,arsaquuenecnœstoulleurtrdiéoesne.la'uCal'tseéislritactauitonéne,
-
+l'acide carbonique ( $CO_{2} +H_{2}O \leftrightharpoons H_{2}CO_{3} \leftrightharpoons H^{+} +HCO_{3}^{-}$); les protons attaquent le réseau silicaté,
+rompent les liaisons entre les tétraèdres et les cations, et libèrent ces derniers en solution. C'est une
+hydrolyse, réaction de destruction chimique du minéral par l'eau acidifiée, au cœur de l'altération
 chimique.
 Différence essentielle : le membre de droite de l'équation 1 ne comporte aucune phase solide.
 Toute l'olivine passe en solution; il ne reste pas de minéral secondaire, alors que l'hydrolyse du
@@ -845,16 +860,18 @@ hydrogénocarbonate précipitent selon
 
 $Ca_{(aq)}^{2+} + 2HCO_{3 (aq)}^{-} -\rightarrow CaCO_{3(s)} + CO_{2} + H_{2}O$ (équation 2)
 
-( $H$ dq $e^{+}$ u $C$ e $+O$ l $C$'o $O$ n $p_{3}^{2}$ o $p^{-}$ ue)ru.dtLeeauuxpso $H$ siin $C$ té $O$ cc $r_{-}$ airpecitoa $C$ nls, $ao^{2}$ p $m^{+}$ oum $+$ rél $C$ sa. $O$ s $u^{2- 3}$ ite $\rightarrow$ du $C$ su $aC$ je $O$ t$,^{3}$ e,stenquteencaentttecpormécpipteitadteioln'élqiubèilriebruene $H$ m $CO$ o $l^{- 3}$ écu $\leftrightharpoons$ le
+(que l'on peut aussi écrire $Ca^{2+} + CO_{3}^{2-} \rightarrow CaCO_{3}$, en tenant compte de l'équilibre $HCO_{3}^{-} \leftrightharpoons$
+$H^{+} + CO_{3}^{2-}$). Le point capital, pour la suite du sujet, est que cette précipitation libère une molécule
+de $CO_{2}$ pour deux $HCO_{3}^{-}$ consommés.
 
-$2 3$
 Organismes assurant cette biominéralisation en domaine marin : les coccolithophoridés (algues
 unicellulaires à coccolithes, principaux producteurs de craie), les foraminifères (protistes à test calcaire), les coraux hermatypiques (Cnidaires, en symbiose avec des zooxanthelles), les mollusques
 (bivalves, gastéropodes — coquille aragonitique ou calcitique), les échinodermes, les algues rouges
 calcaires (corallinacées, maërl), les cyanobactéries (stromatolithes), les spongiaires calcaires et les
 bryozoaires.
 
-fÉoqraumatiinoinfèr2es:, $C$ co $ar^{2}a^{+}$ u $+$ x, $2$ m $H$ o $C$ llu $Os^{- 3}$ qu $\rightarrow$ es, $C$ éc $a$ h $C$ in $Oo^{3}$ de $+$ rm $C$ e $O$ s$,^{2}$ a $+$ lg $H$ u $e^{2}$ s $O$ r.oOugregsancaislmcaeisre:s,ccoycacnoloibthaocptéhroiersid. és,
+Équation 2 : $Ca^{2+} + 2HCO_{3}^{-} \rightarrow CaCO_{3} + CO_{2} + H_{2}O$. Organismes : coccolithophoridés,
+foraminifères, coraux, mollusques, échinodermes, algues rouges calcaires, cyanobactéries.
 
 $\square$
 
@@ -878,8 +895,8 @@ large mais argumenté.
 
 **10.a — Pertinence théorique de la démarche.** Bilan pour 1 mol d'olivine :
 
-(1) $Mg_{2}S_{2+}iO_{4} + 4CO_{2 -} + 4H_{2}O \rightarrow H_{4}SiO_{4} + 4HCO_{3}^{-} + 2Mg^{2+}$
-
+(1) $Mg_{2}SiO_{4} + 4CO_{2} + 4H_{2}O \rightarrow H_{4}SiO_{4} + 4HCO_{3}^{-} + 2Mg^{2+}$
+$2+ -$
 $\frac{(2) \times 2 2Ca + 4HCO_{3} \rightarrow 2CaCO_{3} + 2CO_{2} + 2H_{2}O}{somme Mg SiO + 2CO + 2H O + 2Ca^{2+} \rightarrow 2CaCO + H SiO + 2Mg^{2+}}$
 
 $2 4 2 2 3 4 4$
@@ -890,15 +907,17 @@ de grandeur : $M(Mg_{2}SiO_{4}) = 140$ g $\cdot$ mo $l^{-1}$, donc 1 tonne d'oli
 soit environ 0,6 tonne de $CO_{2}$.
 Le mécanisme n'est pas artificiel : c'est exactement le thermostat des silicates (cycle de Urey–
 Walker), régulateur naturel du climat aux échelles de temps géologiques — altération des silicates
-ilcniomgnéittnianineertnisteadupexrol $\rightarrow$ apocseiéxnepétonirqetufdea'ii:tonlqasuvs'auecrrscfaéllc'éoerceérréaanacrt $\rightarrow$ tivifiepcri(eéblclrieopmyitaeagntetioficnend)peeuctiatrsl'b,aogenintaatjteoiosuna $\rightarrow$ n(taecnsutfiorounliesssdeemdseeuvnaxtg.ufLaecast,egquéuors-i
-
+continentaux $\rightarrow$ export d'ions vers l'océan $\rightarrow$ précipitation de carbonates $\rightarrow$ enfouissement. La géoingénierie proposée ne fait qu'accélérer artificiellement ce puits, en jouant sur les deux facteurs
+limitants de la cinétique : la surface réactive (broyage fin) et l'agitation (action des vagues, qui
 renouvelle en permanence la solution au contact du grain et évite la saturation locale). De plus,
 l'olivine est le silicate le plus réactif de la série de Bowen — le premier formé est le plus loin des
 conditions de surface, donc le plus instable (loi de Goldich).
 
-E **2** tonn **m** nc **o** oem **le** db **s**'oin **d** liav **e** nint $C$ e( $O$)1$._{2}$)Le **n** at **e** ( **t** d2 **t** é) **e** m: **s** $M$ asroc $g$ u $h^{2}$ s $S$ et $i$ r $O$ ea $s^{4}$ itt $+$ etsh $2$ àé $C$ ol $O$ r'ia $q^{2}$ tu $+$ me $2$ oms $C$ ep $a$ n $h^{2}$ t $è^{+}$ rpe $+$ epr $2$ ta $H$ ir $n^{2}$ em $O$ notel $\rightarrow$ e:d $2$ e'ol $C$ llei $a$ v $C$ ainc $O$ e $c^{3}$ é( $+$ l $\approx$ èr $H$ e $0^{4},$ l $S6$ e $iO$ t **th** $d^{4}+$ e **er** $C2$ **m** $MOo_{2}gs^{2}$ **t** $p^{+}$ **a** a **t** r:
-
-**n** $\rightarrow$ **at** r **u** en **r** o **e** u **l** v **d** e **e** ll **s** em **sil** e **i** n **c** t **at** d **e** e **s** laensloelvuatniotns)a. limitation cinétique (broyage $\rightarrow$ surface spécifique; vagues
+En combinant (1) et (2) : $Mg_{2}SiO_{4}+2CO_{2}+2Ca^{2+}+2H_{2}O \rightarrow 2CaCO_{3}+H_{4}SiO_{4}+2Mg^{2+}$ :
+**2 moles de** $CO_{2}$ **nettes** soustraites à l'atmosphère par mole d'olivine ( $\approx 0,6$ t de $CO_{2}$ par
+tonne d'olivine). La démarche est théoriquement pertinente : elle accélère le **thermostat**
+**naturel des silicates** en levant sa limitation cinétique (broyage $\rightarrow$ surface spécifique; vagues
+$\rightarrow$ renouvellement de la solution).
 
 $\square$
 
@@ -1197,7 +1216,8 @@ $w$ : pas de compartimentation interne.
 feuillet dense, compatible avec une paroi et deux membranes de bactérie à Gram négatif.
 
 Deux arguments : (1) **absence de noyau** et d'organites dans $w$, alors que le noyau $n$
-d **0** e**,5** l**–** a **1** cţel **m** lul,etyhpôitqeueesdt'uvinseibbleacstuérriele. même cliché $\rightarrow$ organisation procaryote; (2) **taille de**
+de la cellule hôte est visible sur le même cliché $\rightarrow$ organisation procaryote; (2) **taille de**
+**0,5–1** ţ **m**, typique d'une bactérie.
 
 $\square$
 
@@ -1242,9 +1262,9 @@ symbiote comble une carence nutritionnelle imposée par un régime spécialisé 
 chez les Arthropodes hématophages ou phytophages (Buchnera chez les pucerons, Wigglesworthia
 chez la mouche tsé-tsé).
 
-d $B$ (2e $7$ Blna:é $2$ cp$,$ eu $2$ sns $\rightarrow$ aaiirs $1$ ee$,4$ àe $5$ nlancgmo/mmétpgaemnapsoarrnpèsthoalasnetci(ba2iroAetni:qceu89ee)%n. Dv $\rightarrow$ oitnacm6W5in%oelsbsaaBcnhsdia'Bu7 **a** n) **m**,ré **é** egt **li** im **o** W **r** eo **e** lsb **l** ta **e** rci **d** hcti **é** ae **v** m **e** foe **lo** nut **p** rn **p** hit **e** ém **m** laa **e** tB **n** o7 **t**-
-
-phage : c'est un **symbiote mutualiste**.
+$B7$ nécessaire à la métamorphose (2A : 89% $\rightarrow$ 65% sans B7), et Wolbachia fournit la B7
+(2B : $2,2 \rightarrow 1,45$ ng/mg après antibiotique). Donc Wolbachia **améliore le développement**
+de la punaise en compensant la carence en vitamines B d'un régime strictement hématophage : c'est un symbiote mutualiste.
 
 $\square$
 
@@ -1299,7 +1319,9 @@ copies suffisent), plus quantitative et ne nécessite pas de disposer d'un antic
 renseigne, lui, sur la protéine effectivement traduite — information complémentaire, non redondante.
 
 RT-PCR : rétro-transcription des ARN en ADNc, puis amplification PCR avec des amorces
-stmrpèoésicni **s** fis **e** qs **n** ue **s** ne **i** ss **b** ib **l** $\rightarrow$ **e** lee,qtmu **q** aa **u** nis **a** ti **n** ifil **t** ci **i** an **t** tf **a** ioo **t** r **i** nm **ve** e **d**. **i** s **r** Lu **e** er **c** Wl **t** a **e** etsr **d** ta **u** edrun **g** c **é** bti **n** loo **o** nt **m**.dé **e** te **v** c **i** t **r** e **a** d **l** e(sD **p** E **r** N **ot** V **é**- **i** 2 **ne** e **s** stavuenc vdiersusanàtiAcoRrpNs),:
+spécifiques $\rightarrow$ quantification **directe du génome viral** (DENV-2 est un virus à ARN),
+très **sensible** et **quantitative**. Le Western blot détecte des **protéines** avec des anticorps :
+moins sensible, mais il informe sur la traduction.
 
 $\square$
 
@@ -1463,10 +1485,11 @@ sont pénalisées.
 Le mécanisme est donc auto-amplifiant : la proportion d'individus infectés augmente à chaque génération, jusqu'à une fixation quasi complète — exactement ce qu'observe le document 4C du thème 1
 (de 10 % à plus de 90 % en un an). Ce phénomène porte le nom d'incompatibilité cytoplasmique.
 
-**P** l **E** a **as** b **pr** a **aè** c **sc** t **ie** é **t** r **e** i **q** e: **u** dl **i** eim **s** c **e** irnou **p** ise **r** e **o** mla **p** e **a** nv **g** atl **e** emu:ârltesréailnnecfsemtcivtiséesi $\times$ doenfsevomenretlhilceôatlneeo(nàpri1én0jfue0dcti%céee)ptatuoreultteoseunfteetmilraealnldetesspcirneonffiedctaténdecese,lu $\rightarrow$ eit.
-
-p $\rightarrow$ én **a** a **v** li **a** s **n** at **t** i **a** o **g** n **e** cr **s** o **é** is **le** sa **c** n **t** t **if** e d **n** e **e** s **t** fe **d** m **e** e **s** ll **f** e **e** s **m** no **e** n **lle** in **s** fe **i** c **n** t **f** é **e** e **c** s **t** à **é** m **es** e,sduorencquinevleassimonâldeseilnafepcotépsuslaetriéopna.nCd'eenstt
-
+**Parasite** : le croisement mâle infecté $\times$ femelle non infectée tue toute la descendance $\rightarrow$
+la bactérie diminue la valeur sélective de son hôte (préjudice) tout en tirant profit de lui.
+**Espèce qui se propage** : transmission verticale à 100 % par les femelles infectées, et
+pénalisation croissante des femelles non infectées à mesure que les mâles infectés se répandent
+$\rightarrow$ **avantage sélectif net des femelles infectées**, donc invasion de la population. C'est
 l' **incompatibilité cytoplasmique**.
 
 $\square$
@@ -1514,9 +1537,11 @@ $\square$
 **6b — Condition suffisante pour la survie d'un ovocyte de femelle non infectée.**
 Comparons les trois croisements avec ovocytes modifiés, tous issus de femelles non infectées fécondées
 par des mâles infectés :
-—— oocrvvoooiccsyyemtteeeenexxtppcrroiimmmapannattti $c$ b $ci$ l $id$ e $dB$; $A$ sseeuull: : $\approx\approx5 9$ % $5$, c%om $\rightarrow$ meCliedAtémsuoffiintnàonremstoaduifireér $\rightarrow$ la CviidabBilnit'éa,ppauortneivreieanu;du
-
-— olevosacyutveeteaxgper,imdoannct C $ci$ i $d$ d $A$ Aente $c$ u $i$ t $d$ r $B$ ali:se $\approx$ a $9$ u $5$ ss%i le $\rightarrow$ CliadBprséusernexcpersiumpép.lémentaire de CidB ne diminue pas
+— ovocyte exprimant $cidB$ seul : $\approx 5$ %, comme le témoin non modifié $\rightarrow$ CidB n'apporte rien;
+— ovocyte exprimant $cidA$ seul : $\approx 95$ % $\rightarrow$ CidA suffit à restaurer la viabilité, au niveau du
+croisement compatible;
+— ovocyte exprimant $cidA$ et $cidB$ : $\approx 95$ % $\rightarrow$ la présence supplémentaire de CidB ne diminue pas
+le sauvetage, donc CidA neutralise aussi le CidB surexprimé.
 
 La condition suffisante est l' **expression du gène cidA** (présence de la protéine CidA) dans
 l'ovocyte : elle restaure à elle seule un taux d'éclosion normal ( $\approx 95$ %), que $cidB$ soit ou non
@@ -1540,8 +1565,9 @@ ajoutée. 7c consiste à repérer la combinaison manquante du plan d'expérience
 **Rédaction.**
 **7a — Effet de CidB.** Le document 7A compare trois pistes contenant toutes le même mélange
 de molécules d'ADN de tailles connues (6,0 / 5,0 / 3,0 / 1,5 kb).
-——— AAADDDNNN +s+euCClii:ddlBAes::qalueusactuqrnueeabtbaraenndbdeaesnnsdo'eenssttsopvnrisétisbiedlneetne $\rightarrow$ tsiqelut'AensDeatNtueasté $\rightarrow$ dmisopli'anArDu $\rightarrow$,NdCéeigsdtrAaidnnéta'aecnlttèf(rrteaégmpmaoseinnl)t'As; DtrNop; petits
-
+— ADN seul : les quatre bandes sont présentes et nettes $\rightarrow$ l'ADN est intact (témoin);
+— ADN + CidA : les quatre bandes sont identiques au témoin $\rightarrow$ CidA n'altère pas l'ADN;
+— ADN + CidB : aucune bande n'est visible $\rightarrow$ l'ADN a disparu, dégradé en fragments trop petits
 pour être retenus/révélés sur le gel.
 CidB possède donc une activité nucléase (DNase) : elle hydrolyse les liaisons phosphodiester de
 l'ADN, quelle que soit la taille des molécules. Transposé à l'embryon d'une femelle non infectée, où
@@ -1573,8 +1599,8 @@ de l'ADN) : il exige l'interaction physique directe des deux protéines.
 ADN $\times$ ADN
 CidB CidA CidB
 **intact**
-site actif libre (sciotemapcletixfeminaascqtuiéf) $\rightarrow$ embryon viable
-
+site actif libre complexe inactif $\rightarrow$ embryon viable
+(site actif masqué)
 ADN
 **dégradé** $\rightarrow$ mort de l'embryon
 
@@ -1729,16 +1755,19 @@ futur ovocyte
 cellules nourricières
 **femelle**
 
-**vitellarium ovocyte mature**
+**ovocyte mature**
+**vitellarium**
 bactéries présentes
 les bactéries passent des cellules nourricières
 à l'ovocyte par les **ponts cytoplasmiques**
 paroi du cyste
 
-indimviédiuoaselis $+$ ation
+méiose $+$
+individualisation
 **mâle**
 
-**spermatocytes spermatozoïdes** : **aucune bactérie**
+**spermatozoïdes** : **aucune bactérie**
+**spermatocytes**
 bactéries laissées en arrière avec le
 bactéries **présentes** dans le cyste cytoplasme résiduel, puis éliminées
 au stade spermatocyte
@@ -1876,21 +1905,23 @@ chute significativement (\*) en présence de chlorpromazine — à $\approx 0,12
 $\approx 0$ à 3 jours. Or la chlorpromazine est un inhibiteur de l'endocytose : l'entrée des bactéries dans
 la cellule requiert donc l'endocytose.
 
-cellule hôte infectée multiplication **endocytose**
-( **Wolbachia** intracellulaires) intracellulaire (bactérie dans une vésicule)
+cellule hôte infectée
+multiplication **endocytose**
+( **Wolbachia** intracellulaires)
+intracellulaire (bactérie dans une vésicule)
 **chlorpromazine**
 doc. 11B (inhibiteur de
 l'endocytose)
-**mort / lyse** de la cellule **bactéries libres adhésion** à la membrane
+**bactéries libres adhésion** à la membrane
+**mort / lyse** de la cellule
 dans le milieu extracellulaire d'une cellule vivante
 doc. 11A
 
 **Bilan : cycle d'infection de cellule à cellule, sans transmission verticale**
 
-**s** C **i** y **o** c **n** leà:ucneellunloeuivneflelcetéceell $\rightarrow$ ule **ly** $\rightarrow$ **see** $\rightarrow$ **ntrbéaectpéarrieesnldiborceysto** d **s** a **e** ns(blelomquiléieeupaerxtlraacchelllourlpariorem $\rightarrow$ azi **a** n **d** e) **h** $\rightarrow$ **é-**
-
-mceulllutlieplqicuaitnioenl'iénttariatcpelalus,lacierequ $\rightarrow$ i rleynsde.p..osWsiobllbeauchnieatreastnsdmoinscsiocnap **h** a **o** b **r** le **iz** d **o**' **n** in **t** f **a** e **l** c **e** t.er de novo une
-
+Cycle : cellule infectée $\rightarrow$ **lyse** $\rightarrow$ **bactéries libres** dans le milieu extracellulaire $\rightarrow$ **adhé-**sion à une nouvelle cellule $\rightarrow$ entrée par endocytose (bloquée par la chlorpromazine) $\rightarrow$
+multiplication intracellulaire $\rightarrow$ lyse... Wolbachia est donc capable d'infecter de novo une
+cellule qui ne l'était pas, ce qui rend possible une transmission **horizontale**.
 $\square$
 
 **11b — Lien avec le document 10.** Le document 10 posait une énigme : une même espèce de
@@ -1998,21 +2029,38 @@ nœud renvoie à un document précis.
 
 **Rédaction.**
 
-**v** c **o** e **i** l **e** lu:lecsyntoopulrarsicmièeredse $\rightarrow$ l'ovpoocnyttse dW **p** e **r** o **e** flob **u** ua **v** cr **e** mhi:iasmcnêhomenzeadepespspaègrceeennrtdeéess $\rightarrow$ **m** layd **é** she **c** é **a** $\rightarrow$ s **n** io **is** nb **m** a $\rightarrow$ c **e** té **ec** ri **ne** e **ld** s **luo** li **lc** b **ay** r **i** e **tr** s **oese**
-cytopla(dsmoci.qu9Aes, $\rightarrow$ 9Co)vocyte $\rightarrow$ groupe(sdopco.ly1p0h)ylétiques (bloquée pa(rdloac.ch1l1o)rpromazine)
+**preuve** : même espèce de **mécanisme cellulaire**
+**voie** : cytoplasme de l'ovocyte
+Wolbachia chez des genres lyse $\rightarrow$ bactéries libres
+cellules nourricières $\rightarrow$ ponts
+de fourmis non apparentés $\rightarrow$ adhésion $\rightarrow$ **endocytose**
+cytoplasmiques $\rightarrow$ ovocyte
+$\rightarrow$ groupes polyphylétiques (bloquée par la chlorpromazine)
+(doc. 9A, 9C) (doc. 10) (doc. 11)
 
-**pas par le mâle** : bactéries **ve** E **ct** re **io** tm **n** o:celarugsuêtrpaenpsparoarsteitolaïde
-réséildimueinl éloerssadveeclalespcyetrompiloagsemneèse **VERTTRICAANLSEM(ImSSaItOerNnelle) THROARNIZSOMNISTSAIOLEN** bactérie d'une larve d'aleurode
+**vection** : la guêpe parasitoïde
+**pas par le mâle** : bactéries
+Eretmocerus transporte la
+éliminées avec le cytoplasme **TRANSMISSION TRANSMISSION**
+bactérie d'une larve d'aleurode
+résiduel lors de la spermiogenèse **VERTICALE (maternelle) HORIZONTALE**
 (doc. 9B) à l'autre ((dpoocn.t1e,2)nutrition)
 
 **Transmission de Wolbachia**
 **d'un hôte à l'autre**
-**(Arthropodes)** $c_{onditions : bactérie vivante,}$
-**c** d **o** e **n** s **s** c **é** en **q** d **u** a **e** n **n** c **c** e **e** d:'u1n0e0 f%emdeellela permcisosnivtaec $\rightarrow$ t $\leq$ ve4c8tehu,rcterlalunlseitoire
-infectée est infectée (doc. 5) **a** p **u** ré **t** d **r** a **e** t **s** io **v** n **o**, **i** c **e** a **s** nn **p** i **o** b **s** a **s** li **i** s **b** m **le** e **s**,
+**(Arthropodes)**
+**conditions** : bactérie vivante,
+contact $\leq$ 48 h, cellule
+**conséquence** : 100 % de la
+permissive $\rightarrow$ vecteur transitoire
+descendance d'une femelle
+**autres voies possibles**
+infectée est infectée (doc. 5)
+prédation, cannibalisme,
 trophallaxie, partage de proies
 
-**Ar** q **t** u **ic** e **u** s **l** i **a** l **t** a **io** b **n** ac **d** té **e** r **s** ie **d** a **e** t **u** te **x** in **v** t **o** la **ielsig**: **n** u **é** n **e** e **g** in **e** f **r** e **m** cti **i** o **n** n **al** a **e** cq **f** u **e** i **m** se **e** h **ll** o **e** r;izlo'inntcaolmempeanttibnileitdéecvyiteonptlahsémréidqiutaeire
+**Articulation des deux voies** : une infection acquise horizontalement ne devient héréditaire
+que si la bactérie atteint la **lignée germinale femelle** ; l'incompatibilité cytoplasmique
 (thème 2) assure ensuite son invasion rapide de la nouvelle population.
 
 Deux voies, complémentaires. **Verticale** (maternelle, stricte) : les bactéries du cytoplasme

@@ -30,8 +30,8 @@ conformité du choix du bureau d'étude.
 indépendante »; c'est vrai entre parties, faux à l'intérieur d'une partie. Ordre de traitement conseillé
 sur 5 h :
 — **Commencer par la partie IV (Q.26 à Q.39)**, la plus rentable : les questions de cours Q.28,
-vQe.r2r9o,uQill.é3e0,paQr.3l'5énàonQc.é3,8qsuei ftorauirtneintt $M$ en q $=$ ue$-$ lq $1$ u $2$ e $0$ s$,4$ l $8$ ignkeNs $\cdot$,metetla $p$ chaî $=$ ne $3$ Q $1$ .k3N1/ $\rightarrow$ m :Qm.3ê2m $\rightarrow$ e eQn.r3a3taenstt
-$C Elu$
+Q.29, Q.30, Q.35 à Q.38 se traitent en quelques lignes, et la chaîne Q.31 $\rightarrow$ Q.32 $\rightarrow$ Q.33 est
+verrouillée par l'énoncé, qui fournit $M_{C} = -120,48$ kN $\cdot$ m et $p_{Elu} = 31$ kN/m : même en ratant
 Q.26 et Q.27, on redémarre sans pénalité.
 — **Enchaîner sur la partie II (Q.1 à Q.9)** : Q.1 est longue (remplissage du document réponse
 $n^{o}$ 1, 12 colonnes) mais mécanique, et la valeur $DJU = 2500$ est imposée ensuite. Les questions
@@ -128,8 +128,8 @@ réponse qui donne le bon total sans dire d'où viennent les 365 jours est incom
 **Question 2**
 
 **Stratégie.** On écrit les dimensions de chaque grandeur, on forme le produit $U_{p} S DJU$, on
-cWonhstàakteWqhu.'il manque le facteur de conversion jour $\rightarrow$ heure et le facteur $10^{-3}$ pour passer de
-
+constate qu'il manque le facteur de conversion jour $\rightarrow$ heure et le facteur $10^{-3}$ pour passer de
+Wh à kWh.
 **Rédaction.** Dimensions des trois grandeurs :
 
 $[U_{p}] = W \cdot m^{-2} \cdot K^{-1}, [S] = m^{2}, [DJU] = K \cdot jour.$
@@ -229,7 +229,8 @@ deux voies concordent.
 **Commentaire du correcteur.** Le piège est la durée de division. Beaucoup divisent par la seule
 saison de chauffe ( $\sim 5000$ h), ce qui donne $38$ kW : c'est défendable physiquement mais contredit
 l'hypothèse explicite de l'énoncé (« homogènes sur les différents jours de l'année »). Ici le sujet
-pimarpodsees $8$ h $7$ e $6$ u $0$ rehs,; pilafsapuatrlededsirjeo.uSresc—onddipvoisinert p: alar c3o6h5édreonncneerdaeist u5n26it,éusnkWnohm $\rightarrow$ brekWsanssesfiagintiefincadtiivonis.ant
+impose $8760$ h; il faut le dire. Second point : la cohérence des unités kWh $\rightarrow$ kW se fait en divisant
+par des heures, pas par des jours — diviser par 365 donnerait 526, un nombre sans signification.
 
 **Question 6**
 
@@ -388,7 +389,8 @@ physique, loi, unités de tous les termes.
 au repos), de proche en proche, par agitation moléculaire et — dans les métaux — par les électrons
 libres : les particules de la zone chaude, plus agitées, transmettent leur énergie cinétique à leurs
 voisines sans transport de matière. Elle est gouvernée par la **loi de Fourier** :
-$\vec{\varphi} = -\lambda-g-ra\rightarrow dT$ soit, à une dimension, $\varphi = -\lambda\frac{dT}{dx},$
+$--\rightarrow$
+$\vec{\varphi} = -\lambda gradT$ soit, à une dimension, $\varphi = -\lambda\frac{dT}{dx},$
 
 avec $\varphi$ la densité de flux thermique en $W \cdot m^{-2}$, $\lambda$ la conductivité thermique du matériau en
 $W \cdot m^{-1} \cdot K^{-1}$, $dT/dx$ le gradient de température en $K \cdot m^{-1}$. Le flux total à travers une surface $S$
@@ -566,8 +568,8 @@ il faut annoncer l'orientation de l'axe $x$ : le signe de tous les résultats ul
 
 **Stratégie.** Injecter le profil affine de la Q.14 dans la loi de Fourier; puis faire apparaître la
 résistance thermique.
-**Rédaction.** L'énoncé écrit la loi de Fourier $\vec{\varphi} = -\lambda-g-ra\rightarrow dT$. En géométrie plane 1D, $-g-ra\rightarrow dT =$
-
+$--\rightarrow --\rightarrow$
+**Rédaction.** L'énoncé écrit la loi de Fourier $\vec{\varphi} = -\lambda gradT$. En géométrie plane 1D, $gradT =$
 $\frac{dT_{s}}{dx} \vec{u}_{x}$, donc
 
 $\varphi = -\lambda \frac{dT_{s}}{dx}.$
@@ -576,13 +578,17 @@ $T_{int} - T_{ext}$
 Or la Q.14 donne $\frac{dT_{s}}{dx} =$ (constante dans l'épaisseur), d'où
 $e$
 
-$\varphi = -\lambda T^{int} -e T^{ext} = \frac{\lambda}{e}\bigl(T_{ext} - T_{int}\bigr).$
+$T_{int} - T_{ext} \bigl( \bigr)$
+$\varphi = -\lambda = \frac{\lambda}{e} T_{ext} - T_{int} .$
+$e$
 
 Comme $T_{int} > T_{ext}$, $\varphi < 0$ : le flux est dirigé selon $-\vec{u}_{x}$, c'est-à-dire de l'intérieur vers l'extérieur
 — le bâtiment perd de la chaleur, ce qui est bien le sens physique attendu en hiver. En module, en
 faisant apparaître la résistance thermique surfacique $R = e/\lambda$ :
 
-$\vert\varphi\vert = \frac{\lambda}{e} \bigl(T_{int} - T_{ext}\bigr) = T^{int} -RT^{ext} (W \cdot m^{-2})$
+$\bigl( \bigr) T_{int} - T_{ext} -_{2}$
+$\vert\varphi\vert = \frac{\lambda}{e} T_{int} - T_{ext} = (W \cdot m )$
+$R$
 
 $\square$
 
@@ -602,8 +608,9 @@ oublier le signe et écrire $\varphi = \lambda\Delta T/e$ sans commenter l'orien
 **Question 16**
 
 **Stratégie.** Relier le signe au second principe de la thermodynamique.
-croi **R** ss **é** a **d** nt **a** e **c** s **ti** e **o** t **n** d**.** eLneorgmraediéegnatle$-g-r$ a $a\rightarrow$ u $d$ t $T$ auexstd,epvaarricaotniostnruscptaitoina,leumn avxeicmteaulrddeir $T$ ig.éLveesrisgnlees«te$-$ mp»értaratudrueist
-
+$--\rightarrow$
+**Rédaction.** Le gradient $gradT$ est, par construction, un vecteur dirigé vers les températures
+croissantes et de norme égale au taux de variation spatiale maximal de $T$. Le signe « $-$ » traduit
 donc le fait que la chaleur se propage spontanément dans le sens opposé au gradient, c'est-à-dire
 du chaud vers le froid. C'est l'expression locale du **second principe de la thermodynamique** :
 un transfert thermique spontané du froid vers le chaud est impossible (énoncé de Clausius), car il
@@ -612,7 +619,9 @@ correspondrait à une création négative d'entropie.
 Le signe $-$ traduit le sens spontané du transfert : du chaud vers le froid ( $2^{e}$ principe)
 
 $\square$
-poinCteonvseérqsule'inncteérpieruartiqetue $\vec{\varphi}$:vderasnsl'elxetméruieruért—udilée, b $T$ âtcimroeîtntdseelv'eixdteérdieeusravcehraslelu'irn.térieur, donc $-g-ra\rightarrow dT$
+$--\rightarrow$
+Conséquence pratique : dans le mur étudié, $T$ croît de l'extérieur vers l'intérieur, donc $gradT$
+pointe vers l'intérieur et $\vec{\varphi}$ vers l'extérieur — le bâtiment se vide de sa chaleur.
 
 **Commentaire du correcteur.** Une réponse du type « c'est une convention » est fausse : ce
 n'est pas une convention, c'est une contrainte physique. Ce qui distingue une copie sérieuse est la
@@ -636,8 +645,9 @@ On progresse de l'extérieur vers l'intérieur, $T_{i+1} = T_{i} + \varphi R_{i}
 Couche Abscisses (m) $R_{i}$ ( $m^{2}$ K/W) $\Delta T_{i} = \varphi R_{i}$ (K) $T$ en fin de couche $(^{\circ}$ C) pente $\varphi/\lambda_{i}$ (K/m)
 
 – $x = 0$ – – $-5,00$ –
-LLBaarimiqnueeeddpe'alireroincehe $000,,11\rightarrow57 \rightarrow\rightarrow0,1005,,1372$ 040,,,811065070 $+++1309,,,266499 +--1048,,,663221$ 1182484,,,736
-
+Brique pleine $0 \rightarrow 0,15$ 0,150 $+0,69 -4,31$ 4,6
+Lame d'air $0,15 \rightarrow 0,17$ 0,800 $+3,69 -0,62$ 184,7
+Laine de roche $0,17 \rightarrow 0,32$ 4,167 $+19,24 +18,62$ 128,3
 Béton armé $0,32 \rightarrow 0,52$ 0,080 $+0,37 +18,99$ 1,8
 
 $\circ$
@@ -732,12 +742,14 @@ d'épaisseur $e_{mur}$ inchangée », il s'agit bien du mur entier.
 en $n$.
 **Rédaction.** La solution proposée s'écrit
 
-$T(x,t) = T_{seq}(x) + \theta(x,t), \theta(x,t) = \sum_{n=1}^{+\infty}a_{n} exp\bigl(-\alpha_{eq}\Bigl(\frac{n\pi}{e_{mur}}\Bigr)^{2}t\bigr)sin\bigl(\frac{n\pi x}{e_{mur}}\bigr).$
+$T(x,t) = T_{seq}(x) + \theta(x,t), \theta(x,t) = \sum_{n=1}^{+\infty}a_{n} exp -\alpha_{eq} \frac{n\pi}{e_{mur}} t sin \frac{n\pi x}{e_{mur}} .$
+$\bigl( \Bigl( \Bigr)2 \bigr) \bigl( \bigr)$
 
 Chaque terme de la somme est un **mode propre** de diffusion : un profil spatial sinusoïdal fixe,
 $sin(n\pi x/e_{mur})$, dont l'amplitude décroît exponentiellement avec le temps, à la constante de temps
 
-$\tau_{n} = \frac{1}{\alpha_{eq}} \Bigl(\frac{e_{mur}}{n\pi}\Bigr)^{2} = \frac{\tau_{1}}{n^{2}}.$
+$\tau_{n} = \frac{1}{\alpha_{eq}} \frac{e_{mur}}{n\pi} = \frac{\tau_{1}}{n^{2}}.$
+$\Bigl( \Bigr)^{2}$
 
 Trois conséquences :
 (i) **Plus** $n$ **est grand, plus le mode s'éteint vite**, et très vite : $\tau_{n}$ décroît comme $1/n^{2}$. Le
@@ -749,7 +761,9 @@ qui les gomme rapidement.
 sont devenus négligeables devant lui. L'amplitude initiale $a_{n}$ étant de surcroît décroissante en $n$
 (l'énoncé précise « $a_{n}$ dépend de $n$, inversement proportionnelle »), le mode 1 est doublement
 prépondérant. C'est ce qui légitime l'étude « au premier mode » demandée en Q.22.
-(iii) **A** vdeiff **s** r **y** su **m** ssioo **p** nn **to** tph **t** re **i** o **q** rfim **u** l **e** isq **m** tuae **e** ti **n** oe **t** snt,n $\theta$ ua $($ inr $x$ e$,$ p, $t$ r$)$ olac $\rightarrow$ essos $0$ luusqtuiioranrnédvter $t$ arsn $\rightarrow$ isbilte $+$ oie $\infty$ rte,linsd'soéatnnactn.t $T($ q $x$ u$,$' $t$ u$)$ n $\rightarrow$ « $Té^{s}$ c $a^{eq}$ r $($ t $x$ »$)$ :qluai psa'erffoaicree.laLxae
+(iii) **Asymptotiquement**, $\theta(x,t) \rightarrow 0$ quand $t \rightarrow +\infty$, donc $T(x,t) \rightarrow T_{seq}(x)$ : la paroi relaxe
+vers son profil stationnaire, la solution transitoire n'étant qu'un « écart » qui s'efface. La
+diffusion thermique est un processus irréversible et lissant.
 
 $\tau_{n} = \tau_{1}/n^{2} :$ les modes élevés s'éteignent en $1/n^{2} ;$
 
@@ -760,13 +774,14 @@ $\square$
 **Commentaire du correcteur.** La question est qualitative mais attend un raisonnement **quan-**tifié : dire « les grands $n$ décroissent plus vite » sans exhiber le $1/n^{2}$ ne vaut pas grand-chose,
 car c'est justement l'exposant carré qui justifie qu'on ne garde qu'un seul mode. Ce qui distingue
 une bonne copie : relier la rapidité d'amortissement à la longueur d'onde spatiale du mode (petites
-sletrruécgtiumreesst $\rightarrow$ atifoonrtnsaigrrea.dients $\rightarrow$ diffusion rapide), et conclure explicitement sur la convergence vers
+structures $\rightarrow$ forts gradients $\rightarrow$ diffusion rapide), et conclure explicitement sur la convergence vers
+le régime stationnaire.
 
 **Question 20**
 
 **Stratégie.** Évaluer $\theta$ en $x = 0$ et $x = e_{mur}$ et vérifier que $T$ y prend bien les valeurs imposées.
-$t$. E **R** n **é** $x$ **d** $=$ **ac** $e$ **tion**:**.** $s$ E $in$ n $(nx\pi=e 0$ :$/sein(n)\pi=\times s0in/(en_{m}\pi_{ur}))==0si$ p $n$ o $0$ ur $=$ to $0$ upto $n$ ur $\in$ t $\mathbb{N}$ o $u_{\ast}$ t, d $n$ o,ndcon $\theta($ c $e\theta(0,,tt\right) == 00$ qquueell qquuee ssooiitt
-**mur mur mur mur**
+**Rédaction.** En $x = 0$ : $sin(n\pi \times 0/e_{mur}) = sin0 = 0$ pour tout $n$, donc $\theta(0,t\right) = 0$ quel que soit
+$t$. En $x = e_{mur}$ : $sin(n\pi e_{mur}/e_{mur}) = sin(n\pi) = 0$ pour tout $n \in \mathbb{N}^{\ast}$, donc $\theta(e_{mur},t = 0$ quel que soit
 $t$. Par conséquent
 
 $T(0,t) = T_{seq}(0) + 0 = T_{ext} = -5 \circ C, T(e_{mur},t) = T_{seq}(e_{mur}) + 0 = T_{int} = +19 \circ C.$
@@ -830,7 +845,8 @@ $a_{1} = \frac{2 \times 24}{\pi} = \frac{48}{\pi} = 15,28 \circ C.$
 
 Pour $n = 1$, $k_{1} = \frac{\pi}{e_{mur}} = \frac{\pi}{0,52} = 6,0415 m^{-1}$ et $k_{1}^{2} = 36,50 m^{-2}$, d'où
 
-$\theta(x,t) = \frac{48}{\pi} exp\Bigl(-\alpha_{eq} \bigl(\frac{\pi}{0,52}\bigr)^{2} t\Bigr)sin\bigl(\frac{\pi x}{0,52}\bigr) = 15,28 e^{-36,50\alpha eq t} sin(6,04x) (^{\circ}C)$
+$\Bigl( \bigl( \bigr)^{2} \Bigr) \bigl( \bigr) -_{36,50\alpha eq t} \circ$
+$\theta(x,t) = \frac{48}{\pi} exp -\alpha_{eq} \frac{\pi}{0,52} t sin \frac{\pi x}{0,52} = 15,28 e sin(6,04x) ( C)$
 
 $\square$
 
@@ -864,7 +880,10 @@ $p = \frac{2,51 - 2,68}{6,0 \times 10^{4} - 0} = \frac{-0,17}{6,0 \times 10^{4}}
 
 On en déduit
 
-$\alpha_{eq} = \frac{\vert p\vert}{k^{2}}_{1} = \vert p\vert\Bigl(\frac{e_{mur}}{\pi}\Bigr)^{2} = 2,83 \times 10^{-6} \times \bigl(\frac{0,52}{\pi}\bigr)^{2} = 2,83 \times 10^{-6} \times 2,740 \times 10^{-2}.$
+$\Bigl( \Bigr)2 -_{6} \bigl( \bigr)^{2} -_{6} -_{2}$
+$\alpha_{eq} = \frac{\vert p\vert}{k^{2}} = \vert p\vert \frac{e_{mur}}{\pi} = 2,83 \times 10 \times \frac{0,52}{\pi} = 2,83 \times 10 \times 2,740 \times 10 .$
+
+$1$
 
 $\alpha_{eq} \simeq 7,8 \times 10^{-8} m^{2} \cdot s^{-1}$
 
@@ -892,16 +911,17 @@ complet, l'association des quatre couches en série se comporte comme un matéri
 transmettre une variation thermique : c'est le déphasage recherché pour amortir les surchauffes d'été
 en fin de soirée.
 **Commentaire du correcteur.** Le piège central est de lire la pente en oubliant de diviser
-i $\theta$ pm.arTmr $k$ éo $d^{2 1}$ is,iaièetmtemedeo:nnltac.pSdreeéccocinsoidnofnpo.nièUdgrneee:l $\vert$ le $p$ irc $\vert$ et(uuernneeà $sp^{-}\pm e^{1}$ n $0$)t$,0$ ea $1$ vseuscurru $\alpha$ u $n^{eq}$ ngr( $\Delta$ aenpdhe $m$ iq $0^{2}$ u$,/1$ e $s7$)edn:o $l$ nl $n$'nacneoadmléymjsàee $\pm$ ds $6$ iiml $\%$'aexnsesuiroétn $\alpha$ anietl;llieannétanraiornneccheener
-
-**eq**
+par $k_{1}^{2}$, et donc de confondre $\vert p\vert$ (en $s^{-1}$) avec $\alpha_{eq}$ (en $m^{2}/s$) : l'analyse dimensionnelle tranche
+immédiatement. Second piège : lire une pente sur un graphique en $ln$ comme si l'axe était linéaire en
+$\theta$. Troisième : la précision. Une lecture à $\pm0,01$ sur un $\Delta$ de $0,17$ donne déjà $\pm6 \%$ sur $\alpha_{eq}$ ; annoncer
 $\alpha_{eq} = 7,763 \times 10^{-8}$ serait une fausse précision, deux chiffres significatifs suffisent et il faut le dire.
 
 **Question 24**
 
 **Stratégie.** Application directe de la définition fournie, puis conversion en jours.
 **Rédaction.** Par définition,
-$\tau_{1} = \frac{1}{\alpha_{eq}} \Bigl(\frac{e_{mur}}{\pi}\Bigr)^{2} = \frac{2,740 \times 10^{-2}}{7,8 \times 10^{-8}} = 3,52 \times 10^{5} s.$
+$\tau_{1} = \frac{1}{\alpha_{eq}} \frac{e_{mur}}{\pi} = \frac{2,740 \times 10^{-2}}{7,8 \times 10^{-8}} = 3,52 \times 10 s.$
+$\Bigl( \Bigr)^{2} 5$
 
 On retrouve bien $\tau_{1} = 1/\vert p\vert$, cohérence attendue. En jours :
 
@@ -915,15 +935,16 @@ une réduction de $63 \%$.
 **Commentaire du correcteur.** Deux points de vigilance. Le calcul : ne pas oublier le carré sur
 $e_{mur}/\pi$ ; l'énoncé écrit la formule en toutes lettres, la recopier correctement suffit. La conversion :
 $1$ jour $= 86400$ s et non $24$ ni $3600$ — l'erreur de facteur $3600$ donnerait $98$ jours, valeur que le bon
-slueensendeQvr.2a3it, rceejeqtueri.bCoeucqleuiladicsotihnégrueencuendeebloancnheacînopeiQe .:2v3é–rQifi.e2r4.que $\tau_{1} = 1/\vert p\vert$ redonne bien la pente
+sens devrait rejeter. Ce qui distingue une bonne copie : vérifier que $\tau_{1} = 1/\vert p\vert$ redonne bien la pente
+lue en Q.23, ce qui boucle la cohérence de la chaîne Q.23–Q.24.
 
 **Question 25**
 
 **Stratégie.** Sur l'annexe 6, comparer les profils aux différents temps au profil stationnaire, repérer
 à partir de quand ils deviennent confondus, et exprimer cette durée en multiples de $\tau_{1}$.
 
-la p **R** ar **é** o **d** i, **a** p **c** o **t** u **io** r **n** le**.** sRqeuleavtorensinssutranl'tasnntreaxceés6(la'évceacrt $\tau$ m $=$ ax $3$ i$,$ m $52$ al $\times\vert T1(0x_{5},$ s $t$)$)-$: $T_{seq}(x)\vert$, atteint vers le milieu de
-$1$
+**Rédaction.** Relevons sur l'annexe 6 l'écart maximal $\vert T(x,t)-T_{seq}(x)\vert$, atteint vers le milieu de
+la paroi, pour les quatre instants tracés (avec $\tau_{1} = 3,52 \times 10^{5}$ s) :
 
 $t$ (s) $10^{4} 5 \times 10^{4} 10^{5} 5 \times 10^{5}$
 $t/\tau_{1}$ 0,028 0,14 0,28 1,42
@@ -1139,7 +1160,8 @@ $M + dM - M - V dx + p\frac{(dx)^{2}}{2} = 0 =\Rightarrow \frac{dM}{dx} = V.$
 
 Vérification sur les formules de l'annexe 9. L'annexe donne, pour la travée $i$ :
 
-$M(x_{i}) = m(x_{i}) + M_{i-1}\bigl(1 - \frac{x_{i}}{L_{i}}\bigr) + M_{i}\frac{x_{i}}{L_{i}}, V (x_{i}) = v(x_{i}) + \frac{M_{i} - M_{i-1}}{L_{i}},$
+$\bigl( \bigr)$
+$M(x_{i}) = m(x_{i}) + M_{i-1} 1 - \frac{x_{i}}{L_{i}} + M_{i}\frac{x_{i}}{L_{i}}, V (x_{i}) = v(x_{i}) + \frac{M_{i} - M_{i-1}}{L_{i}},$
 
 où $m$ et $v$ sont le moment et l'effort tranchant de la travée isostatique associée (pour lesquels
 $dm/dx = v$). En dérivant la première relation :
@@ -1172,14 +1194,15 @@ portée $L$ soumise à une charge uniformément répartie $p$, la rotation aux e
 $\omega = \frac{pL^{3}}{24EI}.$
 
 (Résultat classique, retrouvé par l'intégrale de Mohr de l'annexe 10 : le produit de la parabole
-$m_{max} = pL^{2}/8$ par le triangle unité $m\bar_{max} = 1$ donne $\frac{1}{3}L \cdot \frac{pL^{2}}{8} \cdot 1 \cdot \frac{1}{EI} = \frac{pL^{3}}{24EI}$.) D'où pour les trois
+$m_{max} = pL^{2}/8$ par le triangle unité $\bar{m}_{max} = 1$ donne $\frac{1}{3}L \cdot \frac{pL^{2}}{8} \cdot 1 \cdot \frac{1}{EI} = \frac{pL^{3}}{24EI}$.) D'où pour les trois
 travées, avec $p = 31$ kN/m :
 
 $\omega_{AB} = \frac{31 \times 4,3^{3}}{24EI} = \frac{2464,7}{24EI}, \omega_{BC} = \frac{31 \times 7,5^{3}}{24EI} = \frac{13078}{24EI}, \omega_{CD} = \frac{31 \times 3,4^{3}}{24EI} = \frac{1218,4}{24EI}.$
 
 Équation des trois moments sur l'appui B (annexe 9), avec $L_{1} = L_{AB} = 4,3$ m et $L_{2} = L_{BC} =$
 $7,5$ m :
-$M_{A}L_{1} + 2M_{B} (L_{1} + L_{2}) + M_{C}L_{2} = -6EI \bigl(\omega_{BC}^{\prime} + \omega_{AB}\bigr) = -\frac{pL_{1}}{4}^{3} - \frac{pL_{2}}{4}^{3}.$
+$\prime 3 3$
+$M_{A}L_{1} + 2M_{B} (L_{1} + L_{2}) + M_{C}L_{2} = -6EI \bigl(\omega_{BC} + \omega_{AB}\bigr) = -\frac{pL_{1}}{4} - \frac{pL_{2}}{4}.$
 
 Numériquement, avec $M_{A} = 0$ :
 
@@ -1213,26 +1236,30 @@ résultat au lieu d'espérer.
 
 **Question 32**
 
-**Stratégie.** Appliquer travée par travée les formules de l'annexe 9 : $M(x) = m(x)\bigl(+ M_{i-}\bigr)_{1}(1 -$
-$x/L) + M_{i}(x/L)$ avec $m(x) = \frac{p}{2}x(L - x)$, et $V (x) = v(x) + \frac{M_{i}-M_{i-1}}{L}$ avec $v(x) = p \frac{L}{2} - x$ . On
+**Stratégie.** Appliquer travée par travée les formules de l'annexe 9 : $M(x) = m(x) + M_{i-1}(1 -$
+$x/L) + M_{i}(x/L)$ avec $m(x) = \frac{p}{2}x(L - x)$, et $V (x) = v(x) + \frac{M_{i}-M_{i-1}}{L}$ avec $v(x) = p\bigl(\frac{L}{2} - x\bigr)$. On
 repère ensuite les extrema par $V = 0$.
 **Rédaction.** Données : $p = 31$ kN/m, $M_{A} = 0$, $M_{B} = -126,36$, $M_{C} = -120,48$, $M_{D} = 0$ (kN $\cdot$ m).
 Dans chaque travée, $x$ est compté depuis l'appui de gauche.
 
 **Travée AB** ( $L = 4,3$ m) :
 
-$M(x) = 15,5x(4,3 - x) + 0 \cdot \Bigl(1 - \frac{x}{4,3}\Bigr) - 126,36 \frac{x}{4,3} = -15,5x^{2} + 37,26x$
+$M(x) = 15,5x(4,3 - x) + 0 \cdot 1 - \frac{x}{4,3} - 126,36 \frac{x}{4,3} = -15,5x + 37,26x$
+$\Bigl( \Bigr) 2$
 
-$V (x) = 31\Bigl(2,15 - x\Bigr) + \frac{-126,36 - 0}{4,3} = 37,26 - 31x$
+$V (x) = 31 2,15 - x + \frac{-126,36 - 0}{4,3} = 37,26 - 31x$
+$\Bigl( \Bigr)$
 
 $V = 0$ en $x = 1,202$ m, où $M_{max} = +22,4$ kN $\cdot$ m. Bornes : $V (0) = +37,26$ kN, $V (4,3^{-}) = -96,04$ kN;
 $M(0) = 0$, $M(4,3) = -126,36$.
 
 **Travée BC** ( $L = 7,5$ m) :
 
-$M(x) = 15,5x(7,5 - x) - 126,36\Bigl(1 - \frac{x}{7,5}\Bigr) - 120,48 \frac{x}{7,5} = -15,5x^{2} + 117,03x - 126,36$
+$M(x) = 15,5x(7,5 - x) - 126,36 1 - \frac{x}{7,5} - 120,48 \frac{x}{7,5} = -15,5x + 117,03x - 126,36$
+$\Bigl( \Bigr) 2$
 
-$V (x) = 31\Bigl(3,75 - x\Bigr) + \frac{-120,48 + 126,36}{7,5} = 117,03 - 31x$
+$V (x) = 31 3,75 - x + \frac{-120,48 + 126,36}{7,5} = 117,03 - 31x$
+$\Bigl( \Bigr)$
 
 $V = 0$ en $x = 3,775$ m, où $M_{max} = +94,6$ kN $\cdot$ m. Bornes : $V (0^{+}) = +117,03$ kN, $V (7,5^{-}) =$
 $-115,47$ kN; $M(0) = -126,36$, $M(7,5) = -120,48$. Points d'inflexion (moment nul) en $x = 1,23$ m
@@ -1240,9 +1267,11 @@ et $x = 6,32$ m.
 
 **Travée CD** ( $L = 3,4$ m) :
 
-$M(x) = 15,5x(3,4 - x) - 120,48\Bigl(1 - \frac{x}{3,4}\Bigr) + 0 = -15,5x^{2} + 88,14x - 120,48$
+$M(x) = 15,5x(3,4 - x) - 120,48 1 - \frac{x}{3,4} + 0 = -15,5x + 88,14x - 120,48$
+$\Bigl( \Bigr) 2$
 
-$V (x) = 31\Bigl(1,7 - x\Bigr) + \frac{0 + 120,48}{3,4} = 88,14 - 31x$
+$V (x) = 31 1,7 - x + \frac{0 + 120,48}{3,4} = 88,14 - 31x$
+$\Bigl( \Bigr)$
 
 $V = 0$ en $x = 2,843$ m, où $M_{max} = +4,8$ kN $\cdot$ m. Bornes : $V (0^{+}) = +88,14$ kN, $V (3,4) = -17,26$ kN;
 $M(0) = -120,48$, $M(3,4) = 0$.
@@ -1341,10 +1370,10 @@ par principe.
 
 **Stratégie.** Superposition : la flèche au milieu de la travée BC est la somme de la flèche due à
 la charge répartie $P_{flèche}$ sur poutre isostatique et de celle due aux deux moments d'extrémité $M_{b}$ et
-$M_{c}$. Chaque terme s'obtient par l'intégrale de Mohr avec le champ virtuel $m\bar$ engendré par une force
+$M_{c}$. Chaque terme s'obtient par l'intégrale de Mohr avec le champ virtuel $\bar{m}$ engendré par une force
 unité au milieu de la travée.
 **Rédaction.** Champ virtuel. Une force unité appliquée au milieu d'une poutre sur deux appuis
-simples de portée $L$ engendre un diagramme de moment triangulaire, de maximum $m\bar_{max} = L/4$ au
+simples de portée $L$ engendre un diagramme de moment triangulaire, de maximum $\bar{m}_{max} = L/4$ au
 milieu.
 Terme 1 — charge répartie. $m(x)$ est la parabole de maximum $P_{flèche}L^{2}/8$. L'intégrale de Mohr
 « parabole $\times$ triangle centré » (annexe 10, coefficient $X = \frac{5}{12}$) donne
@@ -1353,17 +1382,19 @@ $P_{flèche}L^{2} 4$
 $\delta_{1} = \frac{1}{EI_{z}} L \cdot \cdot \frac{L}{4} \cdot \frac{5}{12} = \frac{5P_{flèche} L}{384EI_{z}}.$
 $8$
 
-$M(x$ T$)$ er $=$ me $M2_{b}\bigl($— $1 -m_{\frac{x}{L}}$ o $\bigr)$ m $+$ en $M$ t $s_{c}\frac{x}{L}$ d'.eLxt'riénmtéigtréa.leLedediMagorharm«mteridaeng $M$ le $\times$ dûtràia $M$ n $g^{b}$ leetce $M$ n $t^{c}$ rées»t (lceoterffiapcièeznet l $X$ iné $=$ ai $r_{\frac{1}{4}}$ e
-
+Terme 2 — moments d'extrémité. Le diagramme de $M$ dû à $M_{b}$ et $M_{c}$ est le trapèze linéaire
+$M(x) = M_{b}\bigl(1 - \frac{x}{L}\bigr) + M_{c}\frac{x}{L}$. L'intégrale de Mohr « triangle $\times$ triangle centré » (coefficient $X = \frac{1}{4}$
 pour chacun) donne
 
-$\delta_{2} = \frac{1}{EI_{z}} \bigl[LM_{b} \frac{L}{4} \cdot \frac{1}{4} + LM_{c} \frac{L}{4} \cdot \frac{1}{4}\bigr] = \frac{(M_{b} + M_{c})L}{16EI_{z}}^{2}.$
+$\bigl[ \bigr] 2$
+$\delta_{2} = \frac{1}{EI_{z}} LM_{b} \frac{L}{4} \cdot \frac{1}{4} + LM_{c} \frac{L}{4} \cdot \frac{1}{4} = \frac{(M_{b} + M_{c})L}{16EI_{z}}.$
 
 (Contrôle : pour $M_{b} = M_{c} = M$ — diagramme rectangulaire — on retrouve $\delta_{2} = ML^{2}/(8EI_{z})$,
 valeur classique.)
 Superposition.
 
-$\delta_{f} = \frac{5P_{flèche} L_{BC}}{384EI_{z}}^{4} + \frac{M_{b} + M_{c} L_{BC}}{16EI_{z}}\bigl( \bigr) 2 = \frac{L_{BC}}{EI_{z}}^{2} \bigl[\frac{5P_{flèche} L_{BC}}{384}^{2} + \frac{M_{b} + M_{c}}{16}\bigr]$
+$4 \bigl( \bigr) 2 2 \bigl[ 2 \bigr]$
+$\delta f = \frac{5P_{flèche} L_{BC}}{384EI_{z}} + \frac{M_{b} + M_{c} L_{BC}}{16EI_{z}} = \frac{L_{BC}}{EI_{z}} \frac{5P_{flèche} L_{BC}}{384} + \frac{M_{b} + M_{c}}{16}$
 
 $\square$
 
@@ -1371,7 +1402,8 @@ Les moments $M_{b}$ et $M_{c}$ étant négatifs, le second terme est négatif : 
 réduit la flèche, conformément au commentaire de la Q.29. Application numérique avec $P_{flèche} = p =$
 $31$ kN/m, $L_{BC} = 7,5$ m, $M_{b} = -126,36$ et $M_{c} = -120,48$ kN $\cdot$ m :
 
-$\delta_{f} = \frac{1}{EI_{z}} \bigl[\frac{5 \times 31 \times 7,5^{4}}{384} + \frac{(-246,84) \times 7,5^{2}}{16}\bigr] = \frac{1277,2 - 867,8}{EI_{z}} = \frac{409,4}{EI_{z}} (kN \cdot m^{3}),$
+$\delta_{f} = \frac{1}{EI_{z}} \frac{5 \times 31 \times 7,5^{4}}{384} + \frac{(-246,84) \times 7,5^{2}}{16} = \frac{1277,2 - 867,8}{EI_{z}} = \frac{409,4}{EI_{z}} (kN \cdot m ),$
+$\bigl[ \bigr] 3$
 
 soit une flèche réduite de $68 \%$ par rapport à la travée isostatique ( $1277/EI_{z}$). À titre indicatif, pour
 une poutre $0,30\times0,60$ m en béton ( $I_{z} = 5,4\times10^{-3} m^{4}$, $E = 32$ GPa, donc $EI_{z} = 1,73\times10^{5} kN \cdot m^{2}$) :
@@ -1390,9 +1422,9 @@ $L_{BC} = 7,5$ m
 ponctuelle au milieu (à cause de la lettre « P ») alors que le dessin montre clairement une charge
 répartie — on écrirait alors $PL^{3}/48EI$ au lieu de $5PL^{4}/384EI$. Deuxième : le signe des moments.
 
-IpTlarsorsioshinaètsmaareldgé:lbelr'éibqnouonenscr;ééssudi leotmnatalneicsdie,prmuennaedis eelnxapvfroaerlsmesuiuornleabldisteotvéluireaenletenfeaénucsrfsioevnadcntètiso$-$ nqu $($ d $\vert$' $M$ ue $n^{b}P\vert$ m $+$ o $\vert$ m $M$, $e^{c}$ n $M\vert$ t$)L$ c, $h^{2}/M$ a $1$ n $6$ geoetnde $E$ obs $I$ itgien—net.
-
-**flèche** $b c z$
+Ils sont algébriques; si on les prend en valeur absolue en écrivant $-(\vert M_{b}\vert + \vert M_{c}\vert)L^{2}/16$ on obtient
+par hasard le bon résultat ici, mais la formule devient fausse dès qu'un moment change de signe.
+Troisième : l'énoncé demande une expression littérale en fonction de $P_{flèche}$, $M_{b}$, $M_{c}$ et $EI_{z}$ —
 l'application numérique est un bonus, pas la réponse. Ce qui distingue une bonne copie : le contrôle
 du cas particulier $M_{b} = M_{c}$ (encastrement parfait, $\delta = PL^{4}/384EI$) et le commentaire sur l'effet
 bénéfique de la continuité.
@@ -1486,12 +1518,13 @@ statiquement équivalente à la superposition :
 $\{P_{v}$ appliquée à l'excentricité $e\} \equiv \{P_{v}$ centrée $\} + \{$ un moment $M_{0} = P_{v} \cdot e\}.$
 
 Conséquences :
-— on passe de la **compression simple** à la **flexi** $\bigl($ **on compo** $\bigr)$ **sée** : la contrainte normale n'est plus
+— on passe de la **compression simple** à la **flexion composée** : la contrainte normale n'est plus
+$\bigl( \bigr)$
 uniforme mais vaut $\sigma(y) = \frac{P_{v}}{S} + \frac{M_{0} y}{I} = \frac{P_{v}}{S} 1 + \frac{ey S}{I}$ , avec un maximum en compression
 
 d'un côté et une réduction — voire une traction — de l'autre. La traction apparaît dès que $e$
-dsourtbdétuonnonyoanuacremntér,asligdneifilae sfiescstuiroanti(opno;ur une section carrée de côté $a$ : $\vert e\vert > a/6$), ce qui, pour
-
+sort du noyau central de la section (pour une section carrée de côté $a$ : $\vert e\vert > a/6$), ce qui, pour
+du béton non armé, signifie fissuration;
 — on aggrave le **flambement** : le moment initial $M_{0}$ vient s'ajouter au moment du second ordre
 $P_{v}\Delta$, si bien que la déformée croît dès le premier chargement. Le poteau n'a plus de charge
 de bifurcation nette : sa capacité portante est réduite et la courbe charge-déplacement est une
@@ -1564,7 +1597,8 @@ Caractéristiques de section.
 
 $S = a^{2} = 0,25 m^{2}, I = \frac{a^{4}}{12} = \frac{0,5^{4}}{12} = 5,208 \times 10^{-3} m^{4},$
 
-$i = \sqrt{2,083 \times 10^{-2}}\frac{I}{S} = \surd\frac{5,208 \times 10^{-3}}{0,25} = \surd = 0,1443 m \bigl(= \surd_{\frac{a}{12}}\bigr).$
+$\sqrt{2,083 \times 10^{-2}}\surd \bigl( \bigr)$
+$i = \frac{I}{S} = \frac{5,208 \times 10^{-3}}{0,25} = \surd = 0,1443 m = \surd_{\frac{a}{12}} .$
 
 Élancement.
 $\lambda = \frac{L_{cr}}{i} = \frac{6,60}{0,1443} = 45,7.$
@@ -1862,8 +1896,9 @@ $A_{personnes} = 30 \times 0,35 = 10,50 m^{2}.$
 
 Aire d'absorption équivalente totale de la salle comble :
 
-$\sum\alpha_{i}S_{i} = \alpha_{w_dalle} S_{dalle} +A_{personnes} = 16,135 m^{2}.$
-$\{_{0,35\times16}\}_{,}\{_{1=5,635}\} \{ 1_{0}\}_{,}\{_{50} \}$
+$\sum\alpha_{i}S_{i} = \alpha\{_{w_da}\}_{ll}\{_{e} S_{dall}\}_{e}+A\{ p_{er}\}_{s}\{_{onne}\}_{s} = 16,135 m^{2}.$
+
+$0,35\times16,1=5,635 10,50$
 
 D'où
 $T_{rev}^{comble} = \frac{0,16 \times 49,91}{16,135} = \frac{7,986}{16,135} = 0,495 s.$
@@ -1920,11 +1955,13 @@ $\alpha_{w_dalle}S_{dalle} + A_{personnes} + \alpha_{w_new}S_{new} = \frac{0,16V
 
 Élimination. En retranchant (1) de (2) :
 
-$\alpha_{w_new} S_{new} = \frac{0,16V^{2/3}}{\beta} - \frac{0,16V}{T_{rev}} = 0,16V^{2/3} \Bigl(\frac{1}{\beta} - \frac{V^{1/3}}{T_{rev}}\Bigr),$
+$\Bigl( \Bigr)$
+$\alpha_{w_new} S_{new} = \frac{0,16V^{2/3}}{\beta} - \frac{0,16V}{T_{rev}} = 0,16V^{2/3} \frac{1}{\beta} - \frac{V^{1/3}}{T_{rev}} ,$
 
 puisque $V = V^{2/3} \cdot V^{1/3}$. Finalement
 
-$\alpha_{w_new} = \frac{0,16}{S_{new}} V^{2/3} \Bigl(\frac{1}{\beta} - \frac{V^{1/3}}{T_{rev}}\Bigr)$
+$\Bigl( \Bigr)$
+$\alpha_{w_new} = \frac{0,16}{S_{new}} V^{2/3} \frac{1}{\beta} - \frac{V^{1/3}}{T_{rev}}$
 
 $\square$
 
@@ -1934,7 +1971,8 @@ je les signale plutôt que de forcer le résultat :
 — si $T_{rev}$ désigne, comme en Q.45, le temps de réverbération de la salle comble plafond absorbant
 inclus, l'élimination est exacte et le terme $+\alpha_{w_dalle}$ est en trop;
 — pour le faire apparaître, il faudrait que $T_{rev}$ désigne le temps de réverbération de la salle comble
-sans contribution $2d_{/}u_{3} \Bigl($ plafond ( $0\Bigr),16V/T_{rev} = A_{personnes}$ seul); on obtiendrait alors $\alpha_{w_new} =$
+sans contribution du plafond ( $0,16V/T_{rev} = A_{personnes}$ seul); on obtiendrait alors $\alpha_{w_new} =$
+$2_{/3} \Bigl( \Bigr)$
 $-\alpha_{w_dalle} + \frac{0,16}{Snew}V \frac{1}{\beta} - \frac{V^{1/3}}{Trev}$ , avec un signe moins, en utilisant $S_{new} = S_{dalle}$.
 
 Aucune des deux lectures ne redonne littéralement le signe « $+$ » de l'énoncé; je conserve la forme
@@ -1950,7 +1988,8 @@ le sens d'une optimisation. $\checkmark$
 Application indicative. Avec $V = 49,91 m^{3}$ ( $V^{1/3} = 3,68$ m, $V^{2/3} = 13,55 m^{2}$), $S_{new} = S_{dalle} =$
 $16,1 m^{2}$, $T_{rev} = 0,495$ s (Q.45), et en visant $T_{optimal} = 0,40$ s (soit $\beta = 0,40/3,68 = 0,1087 s/m$) :
 
-$\alpha_{w_new} = \frac{0,16 \times 13,55}{16,1} \bigl(\frac{1}{0,1087} - \frac{3,68}{0,495}\bigr) = 0,1347(9,20 - 7,43) = 0,238.$
+$\bigl( \bigr)$
+$\alpha_{w_new} = \frac{0,16 \times 13,55}{16,1} \frac{1}{0,1087} - \frac{3,68}{0,495} = 0,1347(9,20 - 7,43) = 0,238.$
 
 Un sol souple à $\alpha_{w} \simeq 0,25$ (moquette rase, sol textile) suffirait donc à ramener la salle comble de
 $0,50$ s à $0,40$ s.
@@ -2050,14 +2089,15 @@ $Q = 190$ **t**
 
 **colonne** $p_{l}^{\ast}$ **du SP18**
 **62,50 NGF — TN 0 1 2** $p_{l}^{\ast}$ **(MPa)**
-**remblais 62,00 — toit éboulis**
+**remblais**
+**62,00 — toit éboulis**
 
 **éb** $4$ **moulis**
 $8,1$
 $\frac{=}{D B = 1,80 m 2 B = 1,20}$ **60,30 — sable arg.**
 **sable arg.** $3$
-$z_{0} = 3,04$ **m** $\rightarrow p_{le}^{\ast} = 0,92$ **MPa** $\simeq 0,92$**–** $0,95$
-
+$z_{0} = 3,04$ **m** $\rightarrow p_{le}^{\ast} = 0,92$ **MPa**
+$\simeq 0,92$**–** $0,95$
 $z$ **(m)**
 
 **Commentaire du correcteur.** Quatre pièges, tous de lecture. Un : confondre la surface $S =$

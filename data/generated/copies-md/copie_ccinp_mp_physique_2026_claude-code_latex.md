@@ -30,8 +30,9 @@ doit donc tomber sur un calcul mental.
 I.2 et I.3 le sont également (seule la valeur $k = 50,0$ N $\cdot m^{-1}$ circule de I.1 vers I.2, en Q21.f). En
 partie II, la section II.2 (Q34 à Q42) se traite sans avoir établi la partie II.1, l'expression de $\epsilon_{r}$
 étant donnée.
-— d **L** Qe **e** 1s **s** 6fi. **b** ag $\rightarrow$ **l** u **o** r **c** Qe **s** s1 **e** 66 **n**.de **c** t **h** (r7 **a** e) **î** l, **n** aQt **é** i **s** o3,n4o $\rightarrow$ dùeQudn4ie1spe(erdrrisesiupornerscseoiopmnropcploeaxmgeep),l:eQQx1e170p $\rightarrow\rightarrow$ uiQQs 21a13bs((oéérqnbuearangticieoen)c,idnQuét4si5qis $\rightarrow$ umeQodm4u7èrt(erpsesuopirtutsispinleefiscantniu)tr.)e,
-
+— **Les blocs enchaînés**, où une erreur se propage : Q10 $\rightarrow$ Q13 (énergie cinétique du ressort pesant),
+Q16.a $\rightarrow$ Q16.d (relation de dispersion complexe), Q17 $\rightarrow$ Q21 (équation du sismomètre puis lecture
+des figures 6 et 7), Q34 $\rightarrow$ Q41 (dispersion complexe puis absorbance), Q45 $\rightarrow$ Q47 (puits infini).
 — **Les questions de cours pur**, à expédier sans faute et sans bavardage : Q14.a, Q15, Q22, Q26
 à Q29, Q43, Q44, Q48.
 — **Les questions les plus techniques**, à ne pas aborder en premier : Q10 et Q11 (intégration
@@ -67,12 +68,18 @@ en $z/R_{p} \ll 1$.
 **Rédaction.** La planète est une sphère de masse homogène : à l'extérieur, son champ gravitationnel est celui d'un point matériel de masse $M_{p}$ situé au centre. La masse $m$, à la distance $R_{p} + z$
 du centre, subit donc une force d'intensité
 
-$F_{grav} = \frac{GM_{p}m}{(R_{p} + z)^{2}} = \frac{GM_{p}m}{R^{2}}_{p} \bigl(1 + \frac{z}{R_{p}}\bigr)^{-2} .$
+$\bigl( \bigr)^{-2}$
+$F_{grav} = \frac{GM_{p}m}{(R_{p} + z)^{2}} = \frac{GM_{p}m}{R^{2}} 1 + \frac{z}{R_{p}} .$
+
+$p$
 
 Comme $z \ll R_{p}$, le développement limité à l'ordre un $(1 + u)^{-2} = 1 - 2u + o(u)$ appliqué à
 $u = z/R_{p} \rightarrow 0$ donne
 
-$F_{grav} \simeq mg_{o} \bigl(1 - \frac{2z}{R_{p}}\bigr)$ avec $g_{o} = \frac{GM_{p}}{R^{2}}_{p}$
+$\bigl( \bigr)$
+$F_{grav} \simeq mg_{o} 1 - \frac{2z}{R_{p}}$ avec $g_{o} = \frac{GM_{p}}{R^{2}}$
+
+$p$
 
 $g_{o}$ est bien homogène à une accélération et représente l'intensité du champ de gravitation au niveau
 du sol ( $z = 0$). $\square$
@@ -80,7 +87,8 @@ du sol ( $z = 0$). $\square$
 **Commentaire du correcteur.** Deux pièges. Le premier est d'écrire $z$ au lieu de $R_{p} + z$ au
 dénominateur : l'altitude est comptée depuis le sol, pas depuis le centre. Le second est d'oublier le
 facteur $2$ de l'exposant $-2$; c'est lui qui pilote toute la question suivante. Signaler que l'on utilise
-lé'véiqdueinvcaele.nce sphère homogène $\leftrightarrow$ masse ponctuelle est attendu : c'est un résultat de cours, pas une
+l'équivalence sphère homogène $\leftrightarrow$ masse ponctuelle est attendu : c'est un résultat de cours, pas une
+évidence.
 
 **Q1.b**
 
@@ -94,7 +102,7 @@ $z_{max} = \frac{R_{p}}{200} = \frac{4000}{200} km = 20 km$
 
 Commentaire physique. $20$ km est immense devant la taille de tout dispositif de mesure (un pendule,
 un ressort, un laboratoire, voire une montagne). Le champ de gravitation peut donc être considéré
-comme uniforme dans toutes les expériences de Major Tom : c'est exactement l'hypothèse « $F\vec = m\vec{g}_{o}$
+comme uniforme dans toutes les expériences de Major Tom : c'est exactement l'hypothèse « $\vec{F} = m\vec{g}_{o}$
 constante et uniforme » que l'énoncé pose juste après. $\square$
 
 **Commentaire du correcteur.** L'application numérique se fait de tête ( $4000/200 = 20$); écrire
@@ -108,12 +116,13 @@ des expériences, donc l'hypothèse d'uniformité est légitime ».
 est portée par $\vec{u}_{r}$ et ne travaille pas. On projette donc le principe fondamental de la dynamique sur
 $\vec{u}_{\theta}$ (ce qui élimine $T$ inconnue), puis on linéarise pour identifier la période.
 **Rédaction.** Le référentiel lié au sol est supposé galiléen. Le point $m$ décrit un cercle de centre
-$O$ et de rayon $\ell$ : en coordonnées polaires $(\vec{u}_{r},\vec{u}_{\theta})$ de la figure 1, $-O-M\rightarrow = \ell\vec{u}_{r}$ et
+$--\rightarrow$
+$O$ et de rayon $\ell$ : en coordonnées polaires $(\vec{u}_{r},\vec{u}_{\theta})$ de la figure 1, $OM = \ell\vec{u}_{r}$ et
 
 $\vec{a} = -\ell\dot{\theta}^{2} \vec{u}_{r} + \ell\ddot{\theta}\vec{u}_{\theta}.$
 
-Les forces sont la tension $T\vec = -T \vec{u}_{r}$ ( $T > 0$, le fil est tendu et ne peut que tirer vers $O$) et le poids
-$F\vec = mg_{o}(cos\theta \vec{u}_{r}-sin\theta \vec{u}_{\theta})$, puisque $F\vec$ est vertical descendant et que $\vec{u}_{r}$ fait l'angle $\theta$ avec la verticale
+Les forces sont la tension $\vec{T} = -T \vec{u}_{r}$ ( $T > 0$, le fil est tendu et ne peut que tirer vers $O$) et le poids
+$\vec{F} = mg_{o}(cos\theta \vec{u}_{r}-sin\theta \vec{u}_{\theta})$, puisque $\vec{F}$ est vertical descendant et que $\vec{u}_{r}$ fait l'angle $\theta$ avec la verticale
 descendante. Le principe fondamental de la dynamique projeté sur $\vec{u}_{\theta}$ donne $m\ell\ddot{\theta} = -mg_{o} sin\theta$, soit
 
 $\ddot{\theta}+ \frac{g_{o}}{\ell} sin\theta = 0$
@@ -134,12 +143,13 @@ réaction de l'opérateur. $\square$
 
 $O$
 
-$\vec{u}_{z} \theta T\vec$
+$\theta$
+$\vec{u}z \vec{T}$
 
 $\ell \vec{u}\theta$
 $m$
 
-$F\vec = m\vec{g}_{o} \vec{u}r$
+$\vec{F} = m\vec{g}_{o} \vec{u}r$
 
 **Figure 1** – Pendule simple : base polaire $(\vec{u}_{r},\vec{u}_{\theta})$ liée au fil. La tension est portée par $-\vec{u}_{r}$ ; seule
 la composante $-mg_{o} sin\theta$ du poids sur $\vec{u}_{\theta}$ fait tourner le pendule.
@@ -161,15 +171,16 @@ mouvement circulaire uniforme.
 **Rédaction.** Le point $M$ coïncidant décrit, dans le référentiel galiléen, un cercle de centre $H$
 (projeté de $M$ sur l'axe de rotation) et de rayon $HM = R_{p} cos\lambda$, à la vitesse angulaire constante $\Omega$.
 Son accélération d'entraînement est donc centripète :
-$\vec{a}_{e} = -\Omega^{2} -H-M\rightarrow = -\Omega^{2}R_{p} cos\lambda \vec{u}.$
+$2 --\rightarrow 2$
+$\vec{a}_{e} = -\Omega HM = -\Omega R_{p} cos\lambda \vec{u}.$
 
-La force d'inertie d'entraînement vaut $F\vec = -m\vec{a}$ :
+La force d'inertie d'entraînement vaut $\vec{F} = -m\vec{a}$ :
 $\frac{ie e}{F\vec = m\Omega^{2}R cos\lambda \vec u}$
 
 $ie p$
 
 Elle est centrifuge (dirigée selon $+\vec{u}$, de $H$ vers $M$), maximale à l'équateur ( $\lambda = 0$) et nulle aux pôles
-( $\lambda = \pm\pi/2$). Le corps étant au repos relatif, la force d'inertie de Coriolis $-2m\Omega\vec \wedge\vec{v}_{rel}$ est nulle : elle
+( $\lambda = \pm\pi/2$). Le corps étant au repos relatif, la force d'inertie de Coriolis $-2m\vec{\Omega}\wedge\vec{v}_{rel}$ est nulle : elle
 n'intervient pas ici. $\square$
 
 **Commentaire du correcteur.** L'erreur classique est le rayon du cercle décrit : c'est $R_{p} cos\lambda$
@@ -180,13 +191,13 @@ l'énoncé.
 **Q4.a**
 
 **Rédaction.** Par définition rappelée par l'énoncé, le poids est la somme de la force de gravitation
-$m\vec{g}_{o}$ et de la force d'inertie d'entraînement; comme $P\vec = m\vec{g}$,
+$m\vec{g}_{o}$ et de la force d'inertie d'entraînement; comme $\vec{P} = m\vec{g}$,
 
 $m\vec{g} = m\vec{g}_{o} + m\Omega^{2}R_{p} cos\lambda\vec{u} =\Rightarrow \vec{g} = \vec{g}_{o} + \Omega^{2}R_{p} cos\lambda \vec{u}$
 
 $\square$
 
-$\Omega\vec$
+$\vec{\Omega}$
 
 $M$
 $H \vec{u}$
@@ -276,11 +287,12 @@ oscillateur vertical.
 L'allongement du ressort vaut alors $h + x$, et la force de rappel $-k(h + x)$ sur l'axe descendant. Le
 principe fondamental de la dynamique dans le référentiel du sol (galiléen) donne
 
-$mx\ddot = mg - k(h + x) = (mg - kh) -kx,$
-$=\{_{0} d_{'a}\}_{p}\{_{rès Q}\}_{5}$
+$m\ddot{x} = mg - k(h + x) = \{(mg\}-\{ kh\}) -kx,$
+
+$=0$ **d'après Q5**
 
 soit
-$x\ddot + \frac{k}{m} x = 0$
+$\ddot{x} + \frac{k}{m} x = 0$
 
 Le mouvement est celui d'un oscillateur harmonique non amorti. $\square$
 
@@ -291,9 +303,9 @@ position moyenne du mouvement.
 **Q8**
 
 $2 \sqrt{k/m}$
-**Rédaction.** La solution générale de $x\ddot + \omega_{o}x = 0$ avec $\omega_{o} =$ est $x(t) = Acos(\omega_{o}t) +$
+**Rédaction.** La solution générale de $\ddot{x} + \omega_{o}x = 0$ avec $\omega_{o} =$ est $x(t) = Acos(\omega_{o}t) +$
 $B sin(\omega_{o}t)$. Les conditions initiales « écartée de $x_{o}$ vers le bas et lâchée sans vitesse » s'écrivent
-$x(0) = x_{o}$ et $x\dot(0) = 0$, d'où $A = x_{o}$ et $B = 0$ :
+$x(0) = x_{o}$ et $\dot{x}(0) = 0$, d'où $A = x_{o}$ et $B = 0$ :
 
 $\surd$
 $x(t) = x_{o} cos(\omega_{o}t) , \omega_{o} = \frac{k}{m}$
@@ -394,7 +406,8 @@ $E_{c}^{(m)} = \frac{1}{2}mx_{o}^{2}\Gamma^{2} sin^{2}(\Gamma t).$
 
 En ajoutant la contribution du ressort obtenue en Q10.a :
 
-$E_{c}^{tot} = \frac{1}{2} \Bigl(m + \frac{m_{o}}{3}\Bigr)x_{o}^{2}\Gamma^{2} sin^{2}(\Gamma t).$
+$E_{c} = \frac{1}{2} m + \frac{m_{o}}{3} x_{o}\Gamma sin (\Gamma t).$
+$t_{ot} \Bigl( \Bigr) 2 2 2$
 
 L'énergie potentielle totale (élastique $+$ pesanteur), repérée depuis la position d'équilibre par l'écart
 $x$, vaut $E_{p} = \frac{1}{2}k(h+x)^{2}-mg x+cte$; comme $kh = mg$ (Q5), les termes linéaires en $x$ se compensent
@@ -405,7 +418,9 @@ $E_{p} = \frac{1}{2}k x_{o}^{2} cos^{2}(\Gamma t) + cte.$
 Le système étant conservatif, $E_{c}^{tot}+E_{p}$ est constante au cours du temps. En dérivant, ou en identifiant
 les deux maxima (atteints à un quart de période d'intervalle) :
 
-$\frac{1}{2} \Bigl(m + \frac{m_{o}}{3}\Bigr)x_{o}^{2}\Gamma^{2} = \frac{1}{2}k x_{o}^{2} =\Rightarrow \Gamma^{2} = \frac{k}{m +}_{\frac{m_{o}}{3}} = \frac{k/m}{1 +}_{\frac{m_{o}}{3m}}.$
+$\frac{1}{2} m + \frac{m_{o}}{3} x_{o}\Gamma = \frac{1}{2}k x_{o} =\Rightarrow \Gamma = \frac{k}{m +} = \frac{k/m}{1 +}.$
+$\Bigl( \Bigr) 2 2 2 2$
+$\frac{m_{o}}{3} \frac{m_{o}}{3m}$
 
 $\sqrt{k/m}$
 Avec $\omega_{o} =$ :
@@ -444,7 +459,8 @@ statique — hors du cadre posé ici).
 
 $5\pi$ rad $\cdot s^{-1}$ et $\Gamma^{2}h = 0,50\pi^{2} \simeq 5,0$ m $\cdot s^{-2}$. Donc
 
-$g = (1 + \beta)\Gamma^{2}h = \bigl(1 + \frac{1}{30}\bigr) \times 5,0 = \frac{31}{30} \times 5,0 =\Rightarrow g \simeq 5,2 m \cdot s^{-2}$
+$2 \bigl( \bigr) -_{2}$
+$g = (1 + \beta)\Gamma h = 1 + \frac{1}{30} \times 5,0 = \frac{31}{30} \times 5,0 =\Rightarrow g \simeq 5,2 m \cdot s$
 
 Commentaire. La correction relative vaut $\beta = 1/30 \simeq 3,3\%$ : elle est supérieure à l'incertitude-type
 de $1,5\%$ estimée en Q6. Négliger la masse du ressort n'est donc pas légitime pour une mesure fine :
@@ -525,8 +541,10 @@ $-\frac{\omega^{2}}{c^{2}} + i\eta\omega = -k^{2},$
 $s$
 
 soit
-$k^{2} = \frac{\omega^{2}}{c^{2}}_{s} - i\eta \omega = \frac{\omega^{2}}{c^{2}}_{s} \bigl(1 - i \frac{\eta c_{s}}{\omega}^{2}\bigr)$
+$2 \bigl( 2\bigr)$
+$k = \frac{\omega^{2}}{c^{2}} - i\eta \omega = \frac{\omega^{2}}{c^{2}} 1 - i \frac{\eta c_{s}}{\omega}$
 
+$s s$
 $k$ est donc complexe : le terme en $\partial_{t}$, dissipatif, interdit une propagation sans atténuation. $\square$
 
 **Commentaire du correcteur.** La mise en facteur de $\omega^{2}/c_{s}^{2}$ n'est pas cosmétique : elle fait
@@ -540,7 +558,9 @@ $1 + u/2 + o(u)$, puis on choisit la détermination de la racine qui décrit une
 les $z > 0$ en s'atténuant.
 **Rédaction.** Posons $u = -i\eta c_{s}^{2}/\omega$, de module $\eta c_{s}^{2}/\omega \ll 1$ par hypothèse. Alors
 
-$k = \pm\frac{\omega}{c_{s}}\sqrt{2}1 - i\frac{\eta c_{s}}{\omega} = \pm\frac{\omega}{c_{s}} \bigl(1 - i \frac{\eta c_{s}}{2\omega}^{2} + o\bigl(\frac{\eta c_{s}}{\omega}^{2}\bigr)\bigr) = \pm\bigl(\frac{\omega}{c_{s}} - i \frac{\eta c_{s}}{2}\bigr).$
+$\sqrt{2} 2 2$
+$\bigl( \bigl( \bigr)\bigr) \bigl( \bigr)$
+$k = \pm\frac{\omega}{c_{s}} 1 - i\frac{\eta c_{s}}{\omega} = \pm\frac{\omega}{c_{s}} 1 - i \frac{\eta c_{s}}{2\omega} + o \frac{\eta c_{s}}{\omega} = \pm \frac{\omega}{c_{s}} - i \frac{\eta c_{s}}{2} .$
 
 On retient la détermination de partie réelle positive, qui décrit la propagation vers les $z$ croissants
 (Q15.a) :
@@ -609,12 +629,12 @@ division par $e$.
 **Q17**
 
 **Stratégie.** Le bâti $\mathcal{R}_{b}$ est en translation accélérée par rapport au référentiel galiléen de la
-planète : dans $\mathcal{R}_{b}$ il faut ajouter la force d'inertie d'entraînement $-MA\vec$ (la force de Coriolis est
+planète : dans $\mathcal{R}_{b}$ il faut ajouter la force d'inertie d'entraînement $-M\vec{A}$ (la force de Coriolis est
 nulle, la translation n'imposant aucune rotation). On écrit le PFD dans $\mathcal{R}_{b}$, puis on retranche la
 condition d'équilibre relatif pour éliminer le poids et la longueur à vide.
 **Rédaction.** Travaillons dans $\mathcal{R}_{b}$, en projection sur l'axe $(Ox)$ de vecteur unitaire $\vec{e}_{x}$ de la figure
 3. $\mathcal{R}_{b}$ est en translation (non uniforme) par rapport au référentiel de la planète, supposé galiléen : la
-force d'inertie d'entraînement vaut $-MA\vec = -M\ddot{X}\vec{e}_{x}$ et la force d'inertie de Coriolis est nulle (pas
+force d'inertie d'entraînement vaut $-M\vec{A} = -M\ddot{X}\vec{e}_{x}$ et la force d'inertie de Coriolis est nulle (pas
 de rotation d'entraînement). Le solide de masse $M$, repéré par la longueur $\ell$ du ressort, subit :
 — son poids, de projection $Mg$ sur $\vec{e}_{x}$ (orienté vers le bas sur la figure);
 — la force de rappel $-k(\ell - \ell_{o})$;
@@ -626,11 +646,11 @@ Le principe fondamental de la dynamique dans $\mathcal{R}_{b}$ s'écrit
 $M\ddot{\ell}= Mg - k(\ell - \ell_{o}) - \alpha\dot{\ell} - M\ddot{X}.$
 
 La position d'équilibre relatif $\ell_{eq}$ correspond au cas sans excitation ( $\ddot{X} = 0$, $\dot{\ell} = \ddot{\ell} = 0$) : $Mg =$
-$k(\ell_{eq} - \ell_{o})$. En posant $u = \ell - \ell_{eq}$ (donc $u\dot = \dot{\ell,} u\ddot = \ddot{\ell)}$ et en retranchant :
+$k(\ell_{eq} - \ell_{o})$. En posant $u = \ell - \ell_{eq}$ (donc $\dot{u} = \dot{\ell,} \ddot{u} = \ddot{\ell)}$ et en retranchant :
 
-$Mu\ddot = -k u - \alpha u\dot - M\ddot{X} =\Rightarrow u\ddot + \frac{\alpha}{M}u\dot + \frac{k}{M}u = -\ddot{X}.$
+$M\ddot{u} = -k u - \alpha\dot{u} - M\ddot{X} =\Rightarrow \ddot{u} + \frac{\alpha}{M}\dot{u} + \frac{k}{M}u = -\ddot{X}.$
 
-Par identification avec la forme imposée $u\ddot + \frac{\Omega_{o}}{Q}u\dot + \Omega_{o}^{2}u = -\ddot{X}$ :
+Par identification avec la forme imposée $\ddot{u} + \frac{\Omega_{o}}{Q}\dot{u} + \Omega_{o}^{2}u = -\ddot{X}$ :
 
 $\sqrt{kM}\surd$
 $\Omega_{o} = \frac{k}{M} , \frac{\Omega_{o}}{Q} = \frac{\alpha}{M} =\Rightarrow Q = \frac{M\Omega_{o}}{\alpha} =$
@@ -646,7 +666,7 @@ $\ell(t)$
 $M$
 
 $x$
-Sol $A\vec = \ddot{X} \vec{e}_{x}$
+Sol $\vec{A} = \ddot{X} \vec{e}x$
 
 **Figure 4** – Sismomètre : la masse $M$ est reliée au bâti $\mathcal{R}_{b}$ (solidaire du sol) par un ressort de raideur
 $k$ et un amortisseur de coefficient $\alpha$. C'est le déplacement relatif $u = \ell - \ell_{eq}$ de $M$ par rapport au
@@ -677,9 +697,10 @@ suivante — la fonction de transfert — n'est rien d'autre que le rapport $B/A
 **Q19**
 
 **Rédaction.** En régime sinusoïdal forcé, $\frac{X}{vi} = Ae^{i\omega t}$ donne $\ddot{X} = -\omega^{2}X$, et $u = Be^{i(\omega t+\varphi)}$ donne
-$u\dot = i\omega u$, $u\ddot = -\omega^{2}u$. L'équation de la Q17 de ent
+$\dot{u} = i\omega u$, $\ddot{u} = -\omega^{2}u$. L'équation de la Q17 de ent
 
-$\bigl(-\omega^{2} + i\frac{\omega\Omega_{o}}{Q} + \Omega_{o}^{2}\bigr)u = -\ddot{X} = +\omega^{2}X,$
+$\bigl( 2 2\bigr) 2$
+$-\omega + i\frac{\omega\Omega_{o}}{Q} + \Omega_{o} u = -\ddot{X} = +\omega X,$
 
 d'où
 $\frac{u}{X} = \frac{\omega^{2}}{2 2}.$
@@ -705,8 +726,8 @@ la figure 6 se lit comme $H(x)$.
 
 **Stratégie.** Les lignes à compléter doivent produire, en fonction de $f_{0}$ et $Q$ définis lignes 6 et
 7, le gain en décibels de la fonction de transfert de la Q19 sur la plage `frequencies`. Il faut donc
-convertir fréquence $\rightarrow$ pulsation, définir le coefficient d'amort $i_{2}$ ssement, puis écrire $G_{dB} = 20log_{10} H$.
-**Rédaction.** L'équation du sismomètre s'écrit $u\ddot + \alpha u\dot + \omega_{0}u = -\ddot{X}$ avec $\omega_{0} = 2\pi f_{0}$ et $\alpha = \omega_{0}/Q$
+convertir fréquence $\rightarrow$ pulsation, définir le coefficient d'amortissement, puis écrire $G_{dB} = 20log_{10} H$.
+**Rédaction.** L'équation du sismomètre s'écrit $\ddot{u} + \alpha\dot{u} + \omega_{0}^{2}u = -\ddot{X}$ avec $\omega_{0} = 2\pi f_{0}$ et $\alpha = \omega_{0}/Q$
 (c'est le « coefficient du filtre » de la ligne 12, homogène à l'inverse d'un temps; il vaut $\alpha_{méca}/M$
 avec les notations de la Q17). Le gain vaut alors, pour une pulsation $\omega = 2\pi f$ :
 
@@ -739,11 +760,13 @@ lignes est la faute la plus coûteuse ici.
 
 **Rédaction.** À partir de $H = \frac{x^{2}}{1 - x^{2} + ix/Q}$ avec $x = \omega/\Omega_{o} = f/f_{0}$ :
 
-— Basses fréquences ( $x \ll 1$) : le dénominateur tend vers $1$, donc $\frac{H}{2} \simeq x^{2} = \bigl(\frac{\omega}{\Omega_{o}}\bigr)^{2}$, et $H \rightarrow 0$.
+$2 \bigl( \bigr)^{2}$
+— Basses fréquences ( $x \ll 1$) : le dénominateur tend vers $1$, donc $\frac{H}{2} \simeq x = \frac{\omega}{\Omega_{o}}$ , et $H \rightarrow 0$.
 
 — Hautes fréquences ( $x \gg 1$) : le dénominateur est dominé par $-x$ , donc $H \simeq -1$, et $H \rightarrow 1$.
 
-$H_{BF} \simeq \bigl(\frac{f}{f_{0}}\bigr)^{2} -\rightarrow 0 , H_{HF} \simeq 1$
+$\bigl( \bigr)^{2}$
+$H_{BF} \simeq \frac{f}{f_{0}} -\rightarrow 0 , H_{HF} \simeq 1$
 
 $\square$
 
@@ -755,12 +778,14 @@ $1$ et non devant $x^{2}$. Avec $Q = 100$, $x/Q \ll 1$ dès que $x \ll 100$, ce 
 
 **Rédaction.** $G_{dB} = 20log_{10} H$. En basses fréquences,
 
-$G_{dB} = 20log \bigl(\frac{f}{f_{0}}\bigr)^{2} = 40log \bigl(\frac{f}{f_{0}}\bigr),$
+$\bigl( \bigr)^{2} \bigl( \bigr)$
+$G_{dB} = 20log \frac{f}{f_{0}} = 40log \frac{f}{f_{0}} ,$
 
 droite de pente $+40$ dB par décade dans le plan $(log(f/f_{0}),G_{dB})$. En hautes fréquences, $G_{dB} =$
 $20log(1) = 0$, droite horizontale :
 
-$G_{dB}^{BF} = 40log\bigl(\frac{f}{f_{0}}\bigr) , G_{dB}^{HF} = 0 dB$
+$B_{F} \bigl( \bigr) H_{F}$
+$G_{dB} = 40log \frac{f}{f_{0}} , G_{dB} = 0 dB$
 
 $\square$
 
@@ -771,7 +796,9 @@ une décade sous $f_{0} = 10$ Hz : la pente est confirmée par la figure.
 **Q21.c**
 
 **Rédaction.** Les deux asymptotes se coupent lorsque $40log(f/f_{0}) = 0$, soit $log(f/f_{0}) = 0$ et
-$f = f^{0}$ : point d'intersection : $\bigl(log\bigl(\frac{f}{f_{0}}\bigr) = 0$ c.-à-d. $f = f_{0} ; G_{dB} = 0 dB\bigr)$
+$f = f_{0}$ :
+$\bigl( \bigl( \bigr) \bigr)$
+point d'intersection : $log \frac{f}{f_{0}} = 0$ c.-à-d. $f = f_{0} ; G_{dB} = 0 dB$
 
 C'est ce point que la figure 7 matérialise par la droite verticale en pointillés étiquetée **f0**. $\square$
 
@@ -807,13 +834,16 @@ $X$
 
 $H$ est maximale là où $\Phi$ est minimale. $\Phi$ est dérivable sur $]0,+\infty[$ et
 
-$\prime \bigl[-2(1 - X) + \frac{1}{Q^{2}}\bigr]X^{2} - 2X \bigl[(1 - X)^{2} + \frac{X}{Q^{2}}\bigr] \bigl[ \bigr]$
-$\Phi (X) = 4 = \frac{1}{X^{3}} 2X - \frac{X}{Q^{2}} - 2 .$
+$\bigl[ \bigr] 2 \bigl[ 2 \bigr]$
+$-2(1 - X) + \frac{1}{Q^{2}} X - 2X (1 - X) + \frac{X}{Q^{2}} \bigl[ \bigr]$
+$\Phi^{\prime}(X) = 4 = \frac{1}{X^{3}} 2X - \frac{X}{Q^{2}} - 2 .$
 $X$
 
 (le calcul du crochet : $-2X + 2X^{2} + \frac{X}{Q^{2}} - 2 + 4X - 2X^{2} - \frac{2X}{Q^{2}} = 2X - \frac{X}{Q^{2}} - 2$.) $\Phi^{\prime}$ s'annule pour
 
-$X \bigl(2 - \frac{1}{Q^{2}}\bigr) = 2 =\Rightarrow X_{r\acute es} = \frac{2}{2 -}_{\frac{1}{Q^{2}}} = \frac{1}{1 -}_{\frac{1}{2Q^{2}}}.$
+$\bigl( \bigr)$
+$X 2 - \frac{1}{Q^{2}} = 2 =\Rightarrow X_{r\acute es} = \frac{2}{2 -} = \frac{1}{1 -}.$
+$\frac{1}{Q^{2}} \frac{1}{2Q^{2}}$
 
 $2 \sqrt{2} \prime$
 Cette solution n'est acceptable ( $X > 0$) que si $2 - 1/Q > 0$, soit $Q > 1/$ ; $\Phi$ est alors négative
@@ -823,8 +853,9 @@ $\omega_{r\acute es} = \frac{\Omega_{o}}{1 -}$ (existe si et seulement si $Q > \
 $\surd$
 $\frac{1}{2Q^{2}}$
 
-Contrairement à un $\bigl($ passe-bas $\bigr)$ du second ordre, la résonance a lieu ici au-dessus de $\Omega_{o}$. Avec $Q = 100$
-(Q21.f), $\omega_{r\acute es} \simeq \Omega_{o} 1 + \frac{1}{4Q^{2}} = \Omega_{o}(1 + 2,5 \cdot 10^{-5}) \simeq \Omega_{o} = 2\pi f_{0} \simeq 63$ rad $\cdot s^{-1}$, ce qui explique que
+Contrairement à un passe-bas du second ordre, la résonance a lieu ici au-dessus de $\Omega_{o}$. Avec $Q = 100$
+$\bigl( \bigr) -_{5} -_{1}$
+(Q21.f), $\omega_{r\acute es} \simeq \Omega_{o} 1 + \frac{1}{4Q^{2}} = \Omega_{o}(1 + 2,5 \cdot 10 ) \simeq \Omega_{o} = 2\pi f_{0} \simeq 63$ rad $\cdot$ s , ce qui explique que
 
 la figure 6 place le maximum en $x = 1$ à la précision du tracé. $\square$
 
@@ -969,16 +1000,20 @@ $C_{\ell}\frac{dT}{T} + D(\ell - \ell_{o})d\ell = 0.$
 
 $C_{\ell}$ étant indépendante de $T$, on intègre entre l'état initial $(T_{i},\ell_{i})$ et l'état final $(T_{f},\ell_{f})$ :
 
-$C_{\ell} ln \frac{T_{f}}{T_{i}} + D \bigl[\frac{(\ell - \ell_{o})}{2}^{2}\bigr]_{\ell_{i}}^{\ell_{f}} = 0 =\Rightarrow ln \frac{T_{f}}{T_{i}} = -\frac{D}{2C_{\ell}} \bigl[(\ell_{f} - \ell_{o})^{2} - (\ell_{i} - \ell_{o})^{2}\bigr],$
+$\bigl[ 2\bigr]^{\ell}f 2 2$
+$C_{\ell} ln \frac{T_{f}}{T_{i}} + D \frac{(\ell - \ell_{o})}{2} = 0 =\Rightarrow ln \frac{T_{f}}{T_{i}} = -\frac{D}{2C_{\ell}} \bigl[(\ell_{f} - \ell_{o}) - (\ell_{i} - \ell_{o}) \bigr],$
 
-d'où $\bigl( \bigr)$
-$T_{f} = T_{i} exp -\frac{D}{2C_{\ell}} \bigl[(\ell_{f} - \ell_{o})^{2} - (\ell_{i} - \ell_{o})^{2}\bigr]$
+$\ell_{i}$
+d'où
+$\bigl( 2 2 \bigr)$
+$T_{f} = T_{i} exp -\frac{D}{2C_{\ell}} \bigl[(\ell_{f} - \ell_{o}) - (\ell_{i} - \ell_{o}) \bigr]$
 
 ( $\ell_{o}$, longueur à vide, est une constante caractéristique du ressort; elle figure dans l'expression donnée
 de $dS$ et ne peut donc pas disparaître du résultat.)
-lc'oehxépCrooesnnattnratôvleeescdte $k$ n $($ cé $T$ ogh$)$ aét $=$ riefn $k$ ecte$-$. $T$ S $D_{f}$ i $T<$ l'o:n $Te_{i}$ ént:irreuefnrloeéidrteiirssessaomnrettn,atlue-adrdeeislaàsboadrtteiqsseuaerpaoriésdviittei.rosnibilneitrieaflreo(i $\vert$ d $\ell i^{f}$ t $-$ le $\ell^{o}$ r $\vert$ es $>$ so $\vert$ r $\ell t^{i}$.$-$ C $\ell'^{o}$ e $\vert$ s $\square$)t,
+Contrôle de cohérence. Si l'on étire le ressort au-delà de sa position initiale ( $\vert\ell_{f} -\ell_{o}\vert > \vert\ell_{i} -\ell_{o}\vert$),
+l'exposant est négatif et $T_{f} < T_{i}$ : un étirement adiabatique réversible refroidit le ressort. C'est
+cohérent avec $k(T) = k_{o} - DT$ : en refroidissant, le ressort se raidit. $\square$
 
-$o$
 **Commentaire du correcteur.** L'intégration de $D(\ell - \ell_{o})d\ell$ donne $\frac{D}{2}(\ell - \ell_{o})^{2}$ et non $D\ell^{2}/2$ :
 c'est la faute de calcul la plus probable. Le contrôle du sens de variation de $T$ (l'étirement refroidit)
 est une garantie peu coûteuse, et il prépare le protocole de la question suivante.
@@ -1038,9 +1073,9 @@ est invariante par toute rotation autour de $O$ : en coordonnées sphériques de
 dépend donc ni de $\theta$ ni de $\varphi$, mais seulement de $r$.
 Symétries. Tout plan contenant $O$ et $M$ est un plan de symétrie de la distribution de charges.
 Le champ électrique, vecteur vrai (polaire), appartient à tout plan de symétrie passant par le point
-considéré : $E\vec(M)$ appartient donc à l'intersection de tous ces plans, qui est la droite $(OM)$. D'où
+considéré : $\vec{E}(M)$ appartient donc à l'intersection de tous ces plans, qui est la droite $(OM)$. D'où
 
-$E\vec(M) = E(r)\vec{u}_{r}$
+$\vec{E}(M) = E(r)\vec{u}_{r}$
 
 $\square$
 
@@ -1052,16 +1087,16 @@ demande précisément de justifier « la dépendance et la direction ».
 **Q25.b**
 
 **Rédaction.** Appliquons le théorème de Gauss à la sphère $\Sigma$ de centre $O$ et de rayon $r < R_{o}$,
-fermée et orientée vers l'extérieur. Compte tenu de la forme du champ, $E\vec \cdot dS\vec = E(r)dS$ et $E(r)$ est
+fermée et orientée vers l'extérieur. Compte tenu de la forme du champ, $\vec{E} \cdot d\vec{S} = E(r)dS$ et $E(r)$ est
 constant sur $\Sigma$ :
-$\int_{\Sigma}\int_{fermée} E\vec \cdot dS\vec = E(r)4\pi r^{2} = \frac{Q_{int}}{\epsilon_{o}}.$
+$\int_{\Sigma}\int_{fermée} \vec{E} \cdot d\vec{S} = E(r)4\pi r^{2} = \frac{Q_{int}}{\epsilon_{o}}.$
 
 La charge est uniformément répartie en volume, donc la charge intérieure à $\Sigma$ est proportionnelle au
 $\frac{4}{3}$
 volume : $Q_{int} = Q_{o}\frac{\pi r^{3}}{\pi R^{3}} = Q_{o}\frac{r^{3}}{R^{3}}$. Il vient
 $\frac{4}{3} o o$
 
-$E\vec(M) = \frac{Q_{o}}{4\pi\epsilon_{o}R^{3}} r \vec{u}_{r} (r < R_{o})$
+$\vec{E}(M) = \frac{Q_{o}}{4\pi\epsilon_{o}R^{3}} r \vec{u}_{r} (r < R_{o})$
 
 $o$
 
@@ -1094,9 +1129,12 @@ tout le modèle de l'électron élastiquement lié s'effondre.
 **Rédaction.** L'électron, de charge $q_{e} = -e$ ( $e > 0$), placé à la distance $r$ du centre à l'intérieur
 de la boule positive, subit la force électrostatique
 
-$f\vec = q_{e}E\vec = -e \frac{Q_{o}}{4\pi\epsilon_{o}R^{3}}_{o} r \vec{u}_{r} = -\frac{eQ_{o}}{4\pi\epsilon_{o}R^{3}}_{o} -O-M\rightarrow,$
+$--\rightarrow$
+$\vec{f} = q_{e}\vec{E} = -e \frac{Q_{o}}{4\pi\epsilon_{o}R^{3}} r \vec{u}_{r} = -\frac{eQ_{o}}{4\pi\epsilon_{o}R^{3}} OM,$
 
-puisque $-O-M\rightarrow = r\vec{u}_{r}$. C'est exactement la forme $f\vec_{r} = -\kappa-O-M\rightarrow$ postulée par l'énoncé, avec
+$o o$
+$--\rightarrow --\rightarrow$
+puisque $OM = r\vec{u}_{r}$. C'est exactement la forme $\vec{f}_{r} = -\kappa OM$ postulée par l'énoncé, avec
 
 $\kappa = \frac{eQ_{o}}{4\pi\epsilon_{o}R^{3}} > 0$
 
@@ -1109,17 +1147,19 @@ un ressort de raideur $\kappa$, d'où le nom d'« électron élastiquement lié 
 
 **Commentaire du correcteur.** La question comporte deux demandes (« identifier » et « préciser
 l'expression ») : il faut nommer l'interaction, pas seulement calculer $\kappa$. Le signe est essentiel : $q_{e} < 0$
-et $E\vec$ centrifuge donnent une force centripète, donc un rappel — si l'on oublie le signe de la charge,
+et $\vec{E}$ centrifuge donnent une force centripète, donc un rappel — si l'on oublie le signe de la charge,
 on obtient une force répulsive et un $\kappa$ négatif, incompatible avec un oscillateur.
 
 **Q26**
 
 **Rédaction.** Comparaison terme à terme avec les équations de Maxwell dans le vide :
-— $div E\vec = 0$ au lieu de $\rho/\epsilon_{o}$ : le milieu est isolant et globalement neutre, il n'y a pas de charge
+— $div \vec{E} = 0$ au lieu de $\rho/\epsilon_{o}$ : le milieu est isolant et globalement neutre, il n'y a pas de charge
 libre ;
-— $div B\vec = 0$ : inchangée (le flux magnétique est toujours conservatif);
-—— $-r-r\rightarrow\rightarrow oottBE\vec\vec ==-\mu\partial_{o}B\epsilon\vec_{o}/\epsilon\partial_{r}t\partial E$: $\vec$ i$/$ n $\partial$ c $t$ haanugéleieu(Mdaexw $\mu_{o}$ e $\vec{\jmath}$ ll- $+$ Fa $\mu r_{o}$ a $\epsilon d_{o}$ a $\partial$ y $E\vec$ n$/$ e $\partial$ f $t$ ai:tipl ans'yinaterpvaesnidrelecomuirlaienut)l;ibre, et la seule
-
+— $div \vec{B} = 0$ : inchangée (le flux magnétique est toujours conservatif);
+$-\rightarrow$
+— $rot\vec{E} = -\partial\vec{B}/\partial t$ : inchangée (Maxwell-Faraday ne fait pas intervenir le milieu);
+$-\rightarrow$
+— $rot\vec{B} = \mu_{o}\epsilon_{o}\epsilon_{r} \partial\vec{E}/\partial t$ au lieu de $\mu_{o}\vec{\jmath} + \mu_{o}\epsilon_{o}\partial\vec{E}/\partial t$ : il n'y a pas de courant libre, et la seule
 modification est la substitution $\epsilon_{o} \rightarrow \epsilon_{o}\epsilon_{r}$.
 Seule Maxwell-Ampère change : $\epsilon_{o} -\rightarrow \epsilon_{o}\epsilon_{r}$
 
@@ -1136,59 +1176,63 @@ macroscopique du diélectrique.
 
 **Rédaction.** La phase est $\omega t - kz$ : les plans d'onde se déplacent selon $+\vec{u}_{z}$ (Q15.a). Donc :
 
-propagation selon $+ \vec{u}_{z} , \vec k = k \vec{u}_{z} ,$ polarisation rectiligne selon $\vec{u}_{x}$
+propagation selon $+ \vec{u}_{z} , \vec{k} = k \vec{u}_{z} ,$ polarisation rectiligne selon $\vec{u}_{x}$
 
-Le champ $E\vec$ garde une direction fixe $\vec{u}_{x}$ au cours du temps, d'amplitude sinusoïdale : c'est la définition
+Le champ $\vec{E}$ garde une direction fixe $\vec{u}_{x}$ au cours du temps, d'amplitude sinusoïdale : c'est la définition
 d'une polarisation rectiligne. $\square$
 
 **Commentaire du correcteur.** Les trois éléments demandés (direction de propagation, vecteur
-d'onde, direction de polarisation) doivent être donnés séparément : $\vec k$ est un vecteur, $k\vec{u}_{z}$, et non le
+d'onde, direction de polarisation) doivent être donnés séparément : $\vec{k}$ est un vecteur, $k\vec{u}_{z}$, et non le
 scalaire $k$.
 
 **Q28**
 
-trad **R** ui **é** t **d** p **a** a **c** r **t**$-$ **io** $i$ **n** $\vec k$**.**, dPoonucr $d$ u $i$ n $v$ e $E\vec$ on $=$ de$-$ p $i\vec k$ la $\cdot$ n $E\vec$ e.pLr'oégqrueasstiivoenmdeonMoacxhwroemll-aGtiaquusesednan $es^{i(\omega}$ l $e^{t-}m^{\vec k\vec{\cdot r}}$ i $l^{)}$ i,eul'osp'éécrraitte $d$ u $i$ r $v-gE\vec-ra\rightarrow=d$ s $0$ e,
-
+$i_{(\omega t-\vec{k}\vec{\cdot r})} --\rightarrow$
+**Rédaction.** Pour une onde plane progressive monochromatique en $e$ , l'opérateur $grad$ se
+traduit par $-\vec{ik}$, donc $div \vec{E} = -\vec{ik}\cdot\vec{E}$. L'équation de Maxwell-Gauss dans le milieu s'écrit $div \vec{E} = 0$,
 d'où
-$-i\vec k \cdot E\vec = 0 =\Rightarrow \vec k \cdot E\vec = 0 ,$ soit $E_{z} = 0$
+$-i\vec{k} \cdot \vec{E} = 0 =\Rightarrow \vec{k} \cdot \vec{E} = 0 ,$ soit $E_{z} = 0$
 
 Le champ électrique n'a pas de composante selon la direction de propagation $\vec{u}_{z}$ : il est transverse.
 C'est bien le cas de l'expression proposée, portée par $\vec{u}_{x}$. $\square$
 
 **Commentaire du correcteur.** Il ne suffit pas de constater que le champ donné est selon $\vec{u}_{x}$ :
 cela ne démontre rien, c'est une donnée. La démonstration part de Maxwell-Gauss et de la structure
-d'onde plane. Attention à la traduction $-\rightarrow\nabla \rightarrow -i\vec k$ (signe $-$ car la phase contient $-\vec k \cdot \vec{r}$).
+$-\rightarrow$
+d'onde plane. Attention à la traduction $\nabla \rightarrow -\vec{ik}$ (signe $-$ car la phase contient $-\vec{k} \cdot \vec{r}$).
 
 **Q29**
-$-i\omega$ **R** $B\vec$ **é**, **d** d **a**'o **c** ù **tion.** Maxwell-Faraday, $-r\rightarrow otE\vec = -\partial B\vec/\partial t$, se traduit pour une onde plane par $-i\vec k \wedge E\vec =$
-
+$-\rightarrow$
+**Rédaction.** Maxwell-Faraday, $rot\vec{E} = -\partial\vec{B}/\partial t$, se traduit pour une onde plane par $-\vec{ik} \wedge \vec{E} =$
+$-i\omega\vec{B}$, d'où
 $\vec i_{(\omega t-kz)}$
-$B\vec = \frac{k \wedge E\vec}{\omega} = \frac{k}{\omega}E_{o}e \vec{u}_{y}$
+$\vec{B} = \frac{k \wedge E\vec}{\omega} = \frac{k}{\omega}E_{o}e \vec{u}_{y}$
 
-(en utilisant $\vec{u}_{z} \wedge\vec{u}_{x} = \vec{u}_{y}$). Le produit vectoriel impose $\frac{B\vec}{ta} \perp \vec k$, donc $\vec k\cdot B\vec = 0$ : le champ magnétique
-est lui aussi transverse (on retrouve directement ce résul t par Maxwell-flux, $div B\vec = 0 \Rightarrow \vec k\cdot B\vec = 0$).
-Le trièdre $(E\vec,B\vec,\vec k)$ est direct. $\square$
+(en utilisant $\vec{u}_{z} \wedge\vec{u}_{x} = \vec{u}_{y}$). Le produit vectoriel impose $\frac{B\vec}{ta} \perp \vec{k}$, donc $\vec{k}\cdot\vec{B} = 0$ : le champ magnétique
+est lui aussi transverse (on retrouve directement ce résul t par Maxwell-flux, $div \vec{B} = 0 \Rightarrow \vec{k}\cdot\vec{B} = 0$).
+Le trièdre $(\vec{E},\vec{B},\vec{k})$ est direct. $\square$
 
-$E\vec \Vert \vec{u}_{x} \vec$
-$E = E_{o} cos(\omega t - kz)\vec{u}_{x}$
+$\vec{E} \Vert \vec{u}_{x}$
+$\vec{E} = E_{o} cos(\omega t - kz)\vec{u}_{x}$
 
-$\vec k = k\vec{u}_{z}$
+$\vec{k} = k\vec{u}_{z}$
 
-$B\vec \Vert \vec{u}_{y}$
+$\vec{B} \Vert \vec{u}_{y}$
 
-**Figure 7** – Structure de l'onde plane progressive monochromatique polarisée rectilignement : $E\vec$,
-$B\vec$ et $\vec k$ forment un trièdre direct, $E\vec$ et $B\vec$ sont tous deux orthogonaux à la direction de propagation
+**Figure 7** – Structure de l'onde plane progressive monochromatique polarisée rectilignement : $\vec{E}$,
+$\vec{B}$ et $\vec{k}$ forment un trièdre direct, $\vec{E}$ et $\vec{B}$ sont tous deux orthogonaux à la direction de propagation
 (onde transverse).
 
 **Commentaire du correcteur.** Deux exigences : la relation de structure doit être établie (par
-Maxwell-Faraday), pas récitée, et la transversalité de $B\vec$ doit être justifiée — le produit vectoriel
-suffit, mais il faut le dire. Noter que $k$ deviendra complexe en II.2 : la relation $B\vec = \vec k \wedge E\vec/\omega$ reste
+Maxwell-Faraday), pas récitée, et la transversalité de $\vec{B}$ doit être justifiée — le produit vectoriel
+suffit, mais il faut le dire. Noter que $k$ deviendra complexe en II.2 : la relation $\vec{B} = \vec{k} \wedge \vec{E}/\omega$ reste
 alors valable, ce qui servira en Q40.
 
 **Q30**
 
-**Rédaction.** Comparons les intensités des deux termes de la force de Lorentz. Avec $\Vert B\vec\Vert =$
-$\frac{k}{\omega}\Vert E\vec\Vert = \Vert\frac{E\vec}{v_{\varphi}}\Vert$ (Q29, $v_{\varphi} = \omega/k$ étant la vitesse de phase dans le milieu) :
+**Rédaction.** Comparons les intensités des deux termes de la force de Lorentz. Avec $\Vert\vec{B}\Vert =$
+$\Vert_{\frac{E\vec}{v_{\varphi}}}\Vert$
+$\frac{k}{\omega}\Vert\vec{E}\Vert =$ (Q29, $v_{\varphi} = \omega/k$ étant la vitesse de phase dans le milieu) :
 
 $\frac{\Vert q_{e}\vec v \wedge B\vec\Vert}{\Vert q_{e}E\vec\Vert} \leqslant \frac{vB}{E} = \frac{v}{v_{\varphi}}.$
 
@@ -1202,7 +1246,7 @@ ce qui suppose une amplitude $E_{o}$ pas trop grande (rayonnement d'intensité m
 
 **Commentaire du correcteur.** La clé est d'utiliser la relation de structure de la Q29 pour
 éliminer $B$ : sans elle, on compare deux grandeurs sans lien et la condition reste vide. Le majorant
-$\Vert\vec{v} \wedge B\vec\Vert \leqslant vB$ suffit, inutile de discuter l'angle.
+$\Vert\vec{v} \wedge \vec{B}\Vert \leqslant vB$ suffit, inutile de discuter l'angle.
 
 **Q31**
 
@@ -1215,7 +1259,7 @@ $\vert\Delta\varphi\vert = k d = \frac{2\pi d}{\lambda} = \frac{2\pi \times 10^{
 Le champ garde donc une phase — et une amplitude — quasiment identiques sur toute l'étendue de
 l'atome :
 
-$d/\lambda \sim 5 \cdot 10^{-4} \ll 1 =\Rightarrow E\vec(\vec{r},t) \simeq E\vec(\vec0,t) = E_{o}e^{i\omega t}\vec{u}_{x}$ à l'échelle de l'atome
+$d/\lambda \sim 5 \cdot 10^{-4} \ll 1 =\Rightarrow \vec{E}(\vec{r},t) \simeq \vec{E}(\vec{0},t) = E_{o}e^{i\omega t}\vec{u}_{x}$ à l'échelle de l'atome
 
 C'est l'approximation dipolaire électrique, qui justifie d'écrire l'équation du mouvement de l'électron
 avec un champ ne dépendant que du temps. $\square$
@@ -1227,10 +1271,11 @@ mouvement) : c'est elle qui sera utilisée en Q32.
 
 **Q32**
 
-rfléufiéd **R** reen **é**$-$ t **d** i $\alpha$ **a** el $\vec\dot{r}$ **c**, **t** d **i** eu **o** t **n** nla**.** oyLfao'urécleescudtprepoLonso,érdegenatmlzilaé $q$ ses $($ ne $E\vec$ ( $m$ Q $+$ 2 $\vec{v}$ e4t $\wedge$),d $B\vec$ iel$)$ sc $\simeq$ uhba$-$ irtg $e$ e: $E\vec$ l $q$ a $(^{e}$ lfa $=$ orpc$-$ aer $e$ td,ieeemrsataprgpenpeélétr$-$ iéq $\kappa$ up $\vec{r}$ ea,relsa $\vec{r}$ t $($ fn $t$ o$)$ érgc $=$ eligd$-O$ e$-$ ea $M\rightarrow$ bfrl.oetDdte'aamnpsernèlest
-
-$e$
-la Q30, et $E\vec$ est uniforme à l'échelle de l'atome d'après la Q31). Le principe fondamental de la
+$--\rightarrow$
+**Rédaction.** L'électron, de masse $m$ et de charge $q_{e} = -e$, est repéré par $\vec{r}(t) = OM$. Dans le
+référentiel du noyau supposé galiléen (Q24), il subit : la force de rappel $-\kappa\vec{r}$, la force de frottement
+fluide $-\alpha\vec{\dot{r}}$, et la force de Lorentz $q_{e}(\vec{E} +\vec{v}\wedge\vec{B}) \simeq -e\vec{E}$ (la partie magnétique est négligeable d'après
+la Q30, et $\vec{E}$ est uniforme à l'échelle de l'atome d'après la Q31). Le principe fondamental de la
 dynamique s'écrit alors
 $m \frac{d^{2}\vec r}{dt^{2}} + \alpha \frac{d\vec r}{dt} + \kappa\vec{r} = -eE_{o}e^{i\omega t} \vec{u}_{x}$
 
@@ -1244,15 +1289,16 @@ membre est $-eE_{o}$, pas $+eE_{o}$.
 
 **Q33**
 
-**Rédaction.** En régime sinusoïdal forcé, on cherche $\vec{r}$ oscillant à la pulsation $\omega$ : $\vec\dot{r} = i\omega\vec{r}$ et
-$\vec\ddot{r} = -\omega^{2}\vec{r}$. L'équation de la Q32 devient
+**Rédaction.** En régime sinusoïdal forcé, on cherche $\vec{r}$ oscillant à la pulsation $\omega$ : $\vec{\dot{r}} = i\omega\vec{r}$ et
+$\vec{\ddot{r}} = -\omega^{2}\vec{r}$. L'équation de la Q32 devient
 
-$\bigl(-m\omega^{2} + i\alpha\omega + \kappa\bigr)\vec{r} = -eE\vec,$
+$\bigl(-m\omega^{2} + i\alpha\omega + \kappa\bigr)\vec{r} = -e\vec{E},$
 
 soit, après division par $m /= 0$,
-$\Bigl(\frac{\kappa}{m} - \omega^{2} + i\frac{\alpha}{m}\omega\Bigr)\vec{r} = -\frac{e}{m}E\vec.$
+$\frac{\kappa}{m} - \omega + i\frac{\alpha}{m}\omega \vec{r} = -\frac{e}{m}\vec{E}.$
+$\Bigl( 2 \Bigr)$
 
-Par identification avec la forme imposée $\vec{r} = \frac{-e/m}{\omega^{2} - \omega^{2} + i\omega\omega_{o}/Q}E\vec$ :
+Par identification avec la forme imposée $\vec{r} = \frac{-e/m}{\omega^{2} - \omega^{2} + i\omega\omega_{o}/Q}\vec{E}$ :
 
 $o$
 $\frac{\kappa}{m} = \omega_{o}^{2}$ et $\frac{\alpha}{m} = \frac{\omega_{o}}{Q},$
@@ -1268,20 +1314,23 @@ $\square$
 
 **Commentaire du correcteur.** Structurellement, c'est la même identification qu'en Q17 : oscil-
 $\surd$
-pslaiuotiensu,lr $[$' $\alpha$ iad$]$ me $=$ notriktfiigc $\cdot\rightarrow$ as $t_{-}i_{1}$ o $(\omega$ n $e^{o}$,t$,$ p $[Q\surd$ a$)$ s $m$,da $\kappa$ ev$]$ ed $=$ cev $Q\surd$ in $=k$ er $g$ l $\cdot$ e $mN$ r $\kappa$ é $\cdot$ s$/m$ u $\alpha l_{-}$ t$._{1}$ aLt $=$ e. V«kégmr $\cdot$ iso $fi_{-}$ n $c_{1}$ ta.rte $\checkmark$ ironqude'h»omimopgoésneéidt'éécurtiirlee l:'é $Q$ queasttiosnancsomdipmleexne-
+lateur amorti $\rightarrow (\omega_{o},Q)$, avec $Q = m\kappa/\alpha$. Le « montrer que » impose d'écrire l'équation complexe
+puis l'identification, pas de deviner le résultat. Vérification d'homogénéité utile : $Q$ est sans dimen-
+$-_{1} \surd -_{1} -_{1}$
+sion, $[\alpha] =$ kg $\cdot$ s et $[ m\kappa] = \surd kg \cdot N \cdot m =$ kg $\cdot$ s . $\checkmark$
 
 **II.2 — Solution des équations de Maxwell et aspect énergétique**
 
 **Q34**
 
-**Rédaction.** Pour l'onde plane $E\vec = E_{o}e^{i(\omega t-kz)}\vec{u}_{x}$, on a $\Delta E\vec = \frac{\partial^{2}}{\partial}\frac{E\vec}{z^{2}} = (-ik)^{2}E\vec = -k^{2}E\vec$ et
+**Rédaction.** Pour l'onde plane $\vec{E} = E_{o}e^{i(\omega t-kz)}\vec{u}_{x}$, on a $\Delta\vec{E} = \frac{\partial^{2}}{\partial}\frac{E\vec}{z^{2}} = (-ik)^{2}\vec{E} = -k^{2}\vec{E}$ et
 
-$\frac{\partial^{2}}{\partial}\frac{E\vec}{t^{2}} = -\omega^{2}E\vec$. L'équation de propagation donnée devient
+$\frac{\partial^{2}}{\partial}\frac{E\vec}{t^{2}} = -\omega^{2}\vec{E}$. L'équation de propagation donnée devient
 
-$-k^{2}E\vec = \frac{\epsilon_{r}}{c^{2}}(-\omega^{2})E\vec =\Rightarrow k^{2} = \epsilon_{r} \frac{\omega^{2}}{c^{2}}$
+$-k^{2}\vec{E} = \frac{\epsilon_{r}}{c^{2}}(-\omega^{2})\vec{E} =\Rightarrow k^{2} = \epsilon_{r} \frac{\omega^{2}}{c^{2}}$
 
 $\square$
-**Commentaire du correcteur.** Il faut simplifier par $E\vec /= \vec0$ et noter que $\epsilon_{r}$ est complexe : $k^{2}$
+**Commentaire du correcteur.** Il faut simplifier par $\vec{E} /= \vec{0}$ et noter que $\epsilon_{r}$ est complexe : $k^{2}$
 l'est donc aussi, et $k$ ne peut plus être réel. C'est toute la suite de la partie qui en découle.
 
 **Q35**
@@ -1309,9 +1358,9 @@ décrit une atténuation et non une amplification.
 
 $i(\omega t - kz) = i(\omega t - k_{1}z) - k_{2}z,$
 
-donc $E\vec = E_{o}e^{-k2z}e^{i(\omega t-k1z)}\vec{u}_{x}$. En prenant la partie réelle ( $E_{o} \in \mathbb{R}$) :
+donc $\vec{E} = E_{o}e^{-k2z}e^{i(\omega t-k1z)}\vec{u}_{x}$. En prenant la partie réelle ( $E_{o} \in \mathbb{R}$) :
 
-$E\vec(z,t) = E_{o} e^{-k2(\omega)z} cos(\omega t - k_{1}(\omega)z) \vec{u}_{x}$
+$\vec{E}(z,t) = E_{o} e^{-k2(\omega)z} cos(\omega t - k_{1}(\omega)z) \vec{u}_{x}$
 
 L'onde se propage à la vitesse $\omega/k_{1}$ selon $+\vec{u}_{z}$ en s'atténuant exponentiellement. $\square$
 
@@ -1376,47 +1425,50 @@ de $v_{\varphi}$ en $\omega$ (équivalente à la non-linéarité de la relation 
 **Q40**
 
 **Stratégie.** Le vecteur de Poynting est quadratique en champ : on ne peut pas le calculer en
-prenant le produit des grandeurs complexes. On utilise la formule de la valeur moyenne $\langle\Pi\vec \rangle =$
-$\frac{1}{2\mu o}Re\Bigl(E\vec \wedge B\vec^{\ast}\Bigr)$, avec la relation de structure de la Q29 étendue à $k$ complexe.
+prenant le produit des grandeurs complexes. On utilise la formule de la valeur moyenne $\langle\vec{\Pi}\rangle =$
+$\Bigl( \ast\Bigr)$
+$\frac{1}{2\mu o}Re \vec{E} \wedge \vec{B}$ , avec la relation de structure de la Q29 étendue à $k$ complexe.
 
 **Rédaction.** D'après la Q29, valable pour $k$ complexe,
 
-$B\vec = \frac{k}{\omega} E_{o} e^{-k2z} e^{i(\omega t-k1z)} \vec{u}_{y}, k = k_{1} - ik_{2}.$
+$\vec{B} = \frac{k}{\omega} E_{o} e^{-k2z} e^{i(\omega t-k1z)} \vec{u}_{y}, k = k_{1} - ik_{2}.$
 
-Le vecteur de Poynting réel est $\Pi\vec = \frac{E\vec \wedge B\vec}{\mu_{o}}$ ; sa valeur moyenne temporelle, pour deux grandeurs
+Le vecteur de Poynting réel est $\vec{\Pi} = \frac{E\vec \wedge B\vec}{\mu_{o}}$ ; sa valeur moyenne temporelle, pour deux grandeurs
 
 sinusoïdales de même pulsation, vaut
 
-$\langle\Pi\vec \rangle = \frac{1}{2\mu_{o}}Re\Bigl(E\vec \wedge B\vec^{\ast}\Bigr).$
+$\langle\vec{\Pi}\rangle = \frac{1}{2\mu_{o}}Re \vec{E} \wedge \vec{B} .$
+$\Bigl( \ast\Bigr)$
 
 Or
-$E\vec \wedge B\vec^{\ast} = E_{o}e^{-k2z}e^{i(\omega t-k1z)} \frac{k^{\ast}}{\omega}E_{o}e^{-k2z}e^{-i(\omega t-k1z)} \vec{u}_{x} \wedge \vec{u}_{y} = \frac{k_{1} + ik_{2}}{\omega} E_{o}^{2} e^{-2k2z} \vec{u}_{z},$
+$\vec{E} \wedge \vec{B} = E_{o}e e \frac{k^{\ast}}{\omega}E_{o}e e \vec{u}\{_{x}\}\wedge\{\vec{u}_{y}\} = \frac{k_{1} + ik_{2}}{\omega} E_{o} e \vec{u}_{z},$
+$\ast -k2z i(\omega t-k1z) -k2z -i(\omega t-k1z) 2 -2k2z$
 
-$\{ =\}_{\vec{u}}\{_{z} \}$
-
+$=\vec{u}z$
 dont la partie réelle est $\frac{k_{1}}{\omega}E_{o}^{2}e^{-2k2z}\vec{u}_{z}$. Donc
 
 $2 -2k (\omega)z$
-$\langle\Pi\vec \rangle = \frac{k_{1}(\omega)E_{o}}{2\mu_{o} \omega} e 2 \vec{u}_{z}$
+$\langle\vec{\Pi}\rangle = \frac{k_{1}(\omega)E_{o}}{2\mu_{o} \omega} e 2 \vec{u}_{z}$
 
 Le flux d'énergie se propage selon $+\vec{u}_{z}$ et décroît sur la distance caractéristique $1/(2k_{2}) = \delta/2$ :
 l'énergie est absorbée deux fois plus vite que l'amplitude ne décroît, conformément à la Q37. $\square$
 
 **Commentaire du correcteur.** Trois fautes possibles, toutes rédhibitoires. (i) Multiplier les
-grandeurs complexes sans conj $u_{\ast}$ gaison : $\Pi\vec$ est quadratique, la notation complexe ne s'y applique
+grandeurs complexes sans conj $u_{\ast}$ gaison : $\vec{\Pi}$ est quadratique, la notation complexe ne s'y applique
 qu'avec la formule en $\frac{1}{2}Re(_{\frac{E\vec}{li}}\wedge_{\frac{B\vec}{u d}})$. (ii) Oublier que $k$ est complexe et écrire $k/\omega$ au lieu de $Re(k^{\ast})/\omega =$
 $k_{1}/\omega$. (iii) Écrire $e^{-k2z}$ au e e $e^{-2k2z}$ : c'est le produit de deux amplitudes. Le facteur $\frac{1}{2}$ vient de
 la moyenne de $cos^{2}$.
 
 **Q41**
 
-**Rédaction.** D'après la Q40, la norme de $\langle\Pi\vec \rangle$ ne dépend de $z$ que par le facteur $e^{-2k2z}$ ; à $\omega$ fixée,
+**Rédaction.** D'après la Q40, la norme de $\langle\vec{\Pi}\rangle$ ne dépend de $z$ que par le facteur $e^{-2k2z}$ ; à $\omega$ fixée,
 
 $\frac{\Vert\langle\Pi\vec \rangle(z + L)\Vert}{\Vert\langle\Pi\vec \rangle(z)\Vert} = \frac{e^{-2k2(z+L)}}{e^{-2k2z}} = e^{-2k2L},$
 
 rapport indépendant de $z$. Par conséquent
 
-$\mathcal{A}_{L} = -log_{10} \Bigl(e^{-2k2L}\Bigr) = 2k_{2}Llog_{10}(e) = \frac{2L}{ln10} k_{2},$
+$\mathcal{A}_{L} = -log_{10} e = 2k_{2}Llog_{10}(e) = \frac{2L}{ln10} k_{2},$
+$\Bigl( -_{2k2L}\Bigr)$
 
 soit
 $\mathcal{A}_{L} = \frac{2L}{ln10} k_{2}(\omega) \simeq 0,87Lk_{2}(\omega) \propto k_{2}(\omega)$
@@ -1436,7 +1488,8 @@ l'expression fournie par l'énoncé,
 
 $\Omega^{2} \frac{\omega\omega_{o}}{Q}$
 
-$\epsilon_{2} = 2 2 2 \bigl( \bigr)_{2},$
+$\epsilon_{2} = 2,$
+$2 2 2 \bigl( \bigr)$
 $(\omega_{o} - \omega ) + \frac{\omega\omega_{o}}{Q}$
 
 présente un maximum marqué au voisinage de $\omega = \omega_{o}$, d'autant plus étroit que $Q$ est grand.
@@ -1452,7 +1505,9 @@ L'absorbance donne la nature (position des raies) et la concentration (intensit�
 $\square$
 
 **Commentaire du correcteur.** La question est qualitative mais elle attend une chaîne de
-dlq'uéadb'euslolcertpi«otnicosanrea»xcpntlé'iarcpiistpeeolr:ete $\mathcal{A}$ m $r^{L}$ iileien $\rightarrow$ u. A» $k$. $t^{2}$ ten $\rightarrow$ tio $\epsilon n^{2}$ à $\rightarrow$ nerpéassonsuarnicneteernpré $\omega t^{o}$ e.rSlaeccoonnstteanntteer $\Omega$ d:el'«énoonncpéeduitt sceounlenmaîetnret
+déductions explicite : $\mathcal{A}_{L} \rightarrow k_{2} \rightarrow \epsilon_{2} \rightarrow$ résonance en $\omega_{o}$. Se contenter de « on peut connaître
+l'absorption » n'apporte rien. Attention à ne pas surinterpréter la constante $\Omega$ : l'énoncé dit seulement
+qu'elle « caractérise le milieu ».
 ## Partie III — Mesure optique et spectroscopie
 
 III.1 — Spectroscopie Ultra-Violette/Visible (UV/Vis)
@@ -1462,11 +1517,14 @@ III.1 — Spectroscopie Ultra-Violette/Visible (UV/Vis)
 **Rédaction.** Un état stationnaire est un état quantique dont la fonction d'onde s'écrit $\Psi(x,t) =$
 $\varphi(x)e^{-iEt/\hslash}$, produit d'une fonction de l'espace par une exponentielle temporelle de module $1$. Ses
 deux propriétés caractéristiques :
-—— llpa'éonuderernlgasiietvédaledeeularpprpoarbrotapibcreuilli $E$ eté)e.sdtepparréfsaeintecme eenstt idnédfiénpieen, dégaanlteeàdu $E$ t(elm'étpast:e $\vert$ s $\Psi$ t $($ é $x$ ta$,t$ t$)$ p $\vert^{2}$ ro $=$ pr $\vert\varphi$ e $($ d $x$ u$)\vert h^{2}$ a;miltonien
-
+— la densité de probabilité de présence est indépendante du temps : $\vert\Psi(x,t)\vert^{2} = \vert\varphi(x)\vert^{2}$ ;
+— l'énergie de la particule est parfaitement définie, égale à $E$ (l'état est état propre du hamiltonien
+pour la valeur propre $E$).
 $\square$
 
-dp'louns **C** df **o** reé, **m** qeu **m** lleen **e**,t **n** ed **t** é **a** spu **i** e **r** rn **e** cde **d** td **u** teu **c** nt **o** oe **r** mt **r** io **e** pn **c** s. **t** p **e** a **u** r **r.** saLephmaoste.«Csotantfioonndnraeirlees»dpeourxteessutrl' $\vert$ e $\Psi$ rr $\vert e^{2}$ u, rpadsescuorm $\Psi$ pr:élhaefnosniocntiolna
+**Commentaire du correcteur.** Le mot « stationnaire » porte sur $\vert\Psi\vert^{2}$, pas sur $\Psi$ : la fonction
+d'onde, elle, dépend du temps par sa phase. Confondre les deux est l'erreur de compréhension la
+plus fréquente sur cette notion.
 
 **Q44**
 
@@ -1532,8 +1590,8 @@ $E_{1}$
 $0 V = 0 a = 3d_{cc}$
 
 **Figure 8** – Niveaux d'énergie du puits infini de largeur $a$ appliqués au but-1,3-diène ( $N = 4$
-(c $n$ ar $=$ bo $3$ n)esc)oû: tlees $\Delta NE/2==(92-$ ni $4$ v$)$ e $E$ aux $=$ le $5$ s $E$ p.lus bas sont occupés, la transition HOMO ( $n = 2$) $\rightarrow$ LUMO
-$1 1$
+carbones) : les $N/2 = 2$ niveaux les plus bas sont occupés, la transition HOMO ( $n = 2$) $\rightarrow$ LUMO
+( $n = 3$) coûte $\Delta E = (9 - 4)E_{1} = 5E_{1}$.
 
 **Commentaire du correcteur.** Trois points font la différence. (i) Justifier $\varphi(0) = \varphi(a) = 0$
 par la continuité de la fonction d'onde et l'annulation hors du puits (le potentiel infini), et non les
@@ -1573,7 +1631,8 @@ $\square$
 
 **Commentaire du correcteur.** Deux étapes distinctes, toutes deux à écrire : le calcul de $\Delta E$
 (avec l'identification correcte de HOMO et LUMO — $n = 2$ et $n = 3$, et non $n = 1$ et $n = 2$) puis la
-cdoenlvaerfosiromnuélneefirngiaele $\rightarrow$ ( $[m$ lon $cdg_{2}$ u$/$ e $h$ u$]$ r $=$ d' $k$ on $g$ d $\cdot$ e $m$ p $\cdot$ a $sr_{-}l_{1}$ a $\cdot$ r $m$ el $a_{2}/$ ti $($ o $J$ n $\cdot$ d $s)$ e $=$ Pl $m$ an)ckes-Et iinmsmteéind.iaLteectornatsrsôulered.'homogénéité
+conversion énergie $\rightarrow$ longueur d'onde par la relation de Planck-Einstein. Le contrôle d'homogénéité
+de la formule finale ( $[mcd^{2}/h] = kg \cdot m \cdot s^{-1} \cdot m^{2}/(J \cdot s) = m$) est immédiat et rassure.
 
 **Q47.c**
 
@@ -1632,9 +1691,9 @@ la direction faisant l'angle $\theta$ avec l'axe optique tel que, dans les condi
 $x = f_{2}^{\prime} tan\theta \simeq f_{1}^{\prime} \theta (f_{2}^{\prime} = f_{1}^{\prime}).$
 
 Deux rayons parallèles à cette direction, issus de $S_{1}$ et $S_{2}$, ont depuis le plan des fentes des chemins
-oCpotmiqmueesldesoncthelamidnisffé $($ r $S$ en $S$ ce$)$ eestt $($ l $S$ a $S$ pr$)$ ojseocnttionégaduex$-S-(_{1}$ Q $S\rightarrow_{2}$ 48s)uretlaqudeirelcetsiornaydoensprpoapracgoautrieonnt, esnoistui $a$ te $sin$ de $\theta$ s.
-
-$1 2$
+$--\rightarrow$
+optiques dont la différence est la projection de $S_{1}S_{2}$ sur la direction de propagation, soit $asin\theta$.
+Comme les chemins $(SS_{1})$ et $(SS_{2})$ sont égaux (Q48) et que les rayons parcourent ensuite des
 chemins optiques égaux jusqu'à $M$ (stigmatisme de $\mathcal{L}_{2}$) :
 
 $\delta(M) = (SS_{1}M) - (SS_{2}M) = asin\theta \simeq a\theta,$
@@ -1703,7 +1762,8 @@ $C_{1}$ — c'est-à-dire du côté du bras dont le chemin optique est le plus g
 général : la frange centrale se déplace vers le bras « retardé », de sorte que le supplément de chemin
 optique soit compensé par un raccourcissement du trajet géométrique. $\square$
 
-$\vert x0I\vert$
+$I$
+$\vert x_{0}\vert$
 
 $x$ (sur l'écran)
 
@@ -1727,8 +1787,8 @@ Il passe donc continûment de
 
 $p_{i} = 0 ($ les deux cuves identiques, Q50$)$ à $p_{f} = \frac{(n_{gaz} - 1)\ell}{\lambda} (C_{2}$ vide$).$
 
-Ll'éennoonmcébrperédceisfreaqnugeesl'binritlelannsitteés eqsuti mdéafixliemntaldeevàaln'éttlaetcfiapntael,urceesqtuliaevsatricaothioénrednet l:'o $p$ rdr $=$ e, $N\vert p_{f}$ e$-$ st $p_{i}$ b $\vert$ ie $=$ n $N$ un;
-$f$
+Le nombre de franges brillantes qui défilent devant le capteur est la variation de l'ordre, $\vert p_{f}-p_{i}\vert = N$ ;
+l'énoncé précise que l'intensité est maximale à l'état final, ce qui est cohérent : $p_{f} = N$ est bien un
 entier. D'où
 $\frac{(n_{gaz} - 1)\ell}{\lambda} = N =\Rightarrow n_{gaz} = 1 + \frac{N\lambda}{\ell}$
 

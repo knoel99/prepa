@@ -48,7 +48,8 @@ on la projette sur $\vec{e}_{x}$ puisque le problème est unidimensionnel, et on
 grandeur en imposant l'homogénéité de la relation.
 **Rédaction.** La loi de Fick relie le vecteur densité de courant de particules au gradient de
 concentration :
-$\vec{\jmath}(x,t) = -D -g-ra\rightarrow dC(x,t)$ soit ici $j(x,t) = -D \frac{\partial C}{\partial x}(x,t)$
+$--\rightarrow$
+$\vec{\jmath}(x,t) = -D gradC(x,t)$ soit ici $j(x,t) = -D \frac{\partial C}{\partial x}(x,t)$
 
 le signe $-$ traduisant que la diffusion transporte les particules des zones concentrées vers les zones
 diluées.
@@ -108,7 +109,8 @@ il sort plus qu'il n'entre et $C$ doit diminuer, ce que traduit bien le signe ob
 **Rédaction.** Le substrat est homogène : $D$ est uniforme. En reportant $j = -D \partial C/\partial x$ (question
 Q1) dans le bilan de la question Q2 :
 
-$\frac{\partial C}{\partial t} + \frac{\partial}{\partial x}\bigl(-D\frac{\partial C}{\partial x}\bigr) = 0 =\Rightarrow \frac{\partial C}{\partial t}(x,t) = D \frac{\partial^{2}C}{\partial x^{2}}(x,t)$
+$\frac{\partial C}{\partial t} + \frac{\partial}{\partial x} -D\frac{\partial C}{\partial x} = 0 =\Rightarrow \frac{\partial C}{\partial t}(x,t) = D \frac{\partial^{2}C}{\partial x^{2}}(x,t)$
+$\bigl( \bigr)$
 
 C'est l'équation de la diffusion (ou équation de Fick), formellement identique à l'équation de la
 chaleur. $\square$
@@ -179,7 +181,8 @@ la démarche est cohérente, elle mérite une ligne.
 $\surd$
 **Rédaction.** Par définition, $C(0,t) = \alpha/ t$, donc
 
-$C(p,t) = \frac{1}{e} C(0,t) \Leftarrow\Rightarrow \surd\frac{\alpha}{t} exp\bigl(-\frac{p^{2}}{4Dt}\bigr) = \frac{1}{e} \cdot \surd\frac{\alpha}{t} \Leftarrow\Rightarrow exp\bigl(-\frac{p^{2}}{4Dt}\bigr) = e^{-1}.$
+$C(p,t) = \frac{1}{e} C(0,t) \Leftarrow\Rightarrow \surd\frac{\alpha}{t} exp -\frac{p^{2}}{4Dt} = \frac{1}{e} \cdot \surd\frac{\alpha}{t} \Leftarrow\Rightarrow exp -\frac{p^{2}}{4Dt} = e .$
+$\bigl( \bigr) \bigl( \bigr) -_{1}$
 
 L'exponentielle réelle étant injective, $\frac{p^{2}}{4Dt} = 1$, et comme $p > 0$ :
 
@@ -350,8 +353,8 @@ la réaction (1) consomme une mole de gaz et n'en produit aucune : $\Delta n_{ga
 désordre du système diminue, donc $\Delta_{r}S_{1}^{\circ} < 0$. $\square$
 
 **Commentaire du correcteur.** La justification doit porter sur la variation de la quantité de
-mmaatisièérechgoauzeeudsèes, sqeuu'luncreitrèéraecfitiaobnleco: ncosemrvpetelrelnesommborleesdteotmaloelses( $2$ d $\rightarrow$ e g $1$ a)z.dEonrrneeuircidleacbaolcnunlefcroéqnucleunstieon:
-
+matière gazeuse, seul critère fiable : compter les moles totales ( $2 \rightarrow 1$) donne ici la bonne conclusion
+mais échoue dès qu'une réaction conserve le nombre de moles de gaz. Erreur de calcul fréquente :
 oublier l'entropie du silicium solide, ou additionner au lieu de retrancher les réactifs.
 ### Q12.
 
@@ -365,7 +368,10 @@ $O_{2}$ dans l'atmosphère. La donnée $182 \times 298 = 54236$ est fournie pré
 $\Delta_{r}G_{1}^{\circ}(298) = \Delta_{r}H_{1}^{\circ} - T \Delta_{r}S_{1}^{\circ} = -877400 - 298 \times (-182,0) = -877400 + 54236 J \cdot mol^{-1},$
 
 $\circ -1$
-L $2,$ a $48$ co $\times$ ns $1$ t $0a_{3}$ nt $J$ e $\cdot$ t $m$ he $o$ r $l_{-}m_{1}$ o:dynamique $d^{\frac{\Delta_{r}G_{1}(298) \simeq -823 kJ \cdot mol}{\circ \bigl(}}$'équilibre vaut $K = exp - \Delta_{r}G_{1}^{\circ}/RT\bigr)$, avec $RT \simeq 8,31 \times 298 \simeq$
+$\frac{\Delta_{r}G_{1}(298) \simeq -823 kJ \cdot mol}{\circ \bigl(}$
+
+La constante thermodynamique d'équilibre vaut $K = exp - \Delta_{r}G_{1}^{\circ}/RT\bigr)$, avec $RT \simeq 8,31 \times 298 \simeq$
+$2,48 \times 10^{3} J \cdot mol^{-1}$ :
 
 $lnK^{\circ} = \frac{823 \times 10^{3}}{2,48 \times 10^{3}} \simeq 3,3 \times 10^{2} =\Rightarrow K^{\circ} \simeq e^{332} \sim 10^{144}.$
 
@@ -382,7 +388,8 @@ Pour obtenir du silicium libre, il faut donc réaliser la réaction inverse, don
 standard vaut $+823 kJ \cdot mol^{-1}$ : elle n'est en aucun cas spontanée et doit être forcée par un apport
 d'énergie électrique. L'opération d'électrométallurgie à mettre en œuvre est une **électrolyse** : dans
 un électrolyseur, on impose un courant qui provoque la **réduction** de $Si^{IV}$ (silice fondue ou dissoute
-détaannstudnégbaagiénàdle'asneolsdef.ondus) en $Si_{(s)}$ à la **cathode**, selon $SiO_{2} + 4e^{-} \rightarrow Si + 2O^{2-}$, le dioxygène
+dans un bain de sels fondus) en $Si_{(s)}$ à la **cathode**, selon $SiO_{2} + 4e^{-} \rightarrow Si + 2O^{2-}$, le dioxygène
+étant dégagé à l'anode.
 
 Réaction quantitative; obtention de Si par **électrolyse** (réduction cathodique de la silice).
 
@@ -425,7 +432,8 @@ $i = i_{C} + i_{R} = C \frac{dU_{s}}{dt} + \frac{U_{s}}{R}.$ (b)
 
 En reportant (b) dans (a) :
 
-$U_{e} = L\frac{d}{dt}\bigl(C \frac{dU_{s}}{dt} + \frac{U_{s}}{R}\bigr) + U_{s} = LC \frac{d U_{s}}{dt^{2}}^{2} + \frac{L}{R} \frac{dU_{s}}{dt} + U_{s}.$
+$\bigl( \bigr) 2$
+$U_{e} = L\frac{d}{dt} C \frac{dU_{s}}{dt} + \frac{U_{s}}{R} + U_{s} = LC \frac{d U_{s}}{dt^{2}} + \frac{L}{R} \frac{dU_{s}}{dt} + U_{s}.$
 
 En divisant par $LC$ :
 $2$
@@ -445,8 +453,9 @@ caractéristique du circuit $LC$). $\square$
 **Commentaire du correcteur.** Le facteur de qualité est ici $R$ et non $\frac{1}{R}$ : le
 $\sqrt{C/L} \sqrt{L/C}$
 conducteur ohmique est en parallèle, pas en série, et l'amortissement est d'autant plus faible que $R$
-éedscutue $R$ girl $L$ aen $C$ sdtsd(éq'rouieuabnelsdite $R$ rl'lee $\rightarrow$ rrceo $\infty$ uurr,allanetpcidlruacsnucsito $C$ û $L$ t $C$ deuansne'sesdltaepllolauispdaaersmtinoeœrtIuiIIde,tsc, $Q$ acre $\rightarrow$ eqlul $\infty$ ei cd)o.éngÉtrcaarmdireienle'déeqQum1a4étmieotnoiQràe1ll5'ao.rfLdo'rraemuuutrnlee.
-
+est grand (quand $R \rightarrow \infty$, le circuit $LC$ n'est plus amorti et $Q \rightarrow \infty$). Écrire de mémoire la formule
+du $RLC$ série est l'erreur la plus coûteuse de la partie III, car elle contamine Q14 et Q15. L'autre
+écueil est d'oublier le courant dans $C$ dans la loi des nœuds, ce qui dégrade l'équation à l'ordre un.
 Le test de cohérence $R \rightarrow \infty$ prend cinq secondes et sécurise tout le reste.
 ### Q14.
 
@@ -473,22 +482,24 @@ temps $t$ (s) $\cdot10^{-2}$
 propre $\omega_{0} \sim 6 \times 10^{2} rad \cdot s^{-1}$ : dépassement de $60 \%$ pour $Q = 3$, montée la plus rapide sans
 dépassement pour $Q = 0,5$, montée lente pour $Q = 0,2$.
 
-**Rédaction.** L' $é_{2}$ q $\bigl($ uation c $\bigr)$ aractéristique associée à l'équation de Q13 est $r^{2} + \frac{\omega0}{Q}r + \omega_{0}^{2} = 0$, de
-discriminant $\Delta = \omega_{0} \frac{1}{Q^{2}} - 4$ . Trois cas :
+**Rédaction.** L'équation caractéristique associée à l'équation de Q13 est $r^{2} + \frac{\omega0}{Q}r + \omega_{0}^{2} = 0$, de
+discriminant $\Delta = \omega_{0}^{2}\bigl(\frac{1}{Q^{2}} - 4\bigr)$. Trois cas :
 
 (i) $Q = 3 > 1/2$ : $\Delta < 0$, régime **pseudo-périodique**. La réponse oscille autour de la valeur
 finale $1 V$ avec dépassement. Seule la figure **4b** présente des oscillations : elle correspond donc à
 $Q = 3$. Contrôle quantitatif : pour un second ordre cteur d'amortissement $\xi = \frac{1}{2Q} = \frac{1}{6}$, le
-4pubrne.mprieemr ideérpmasasxemimeunmt ràela $1$ t $+$ if v $0$ a$,5$ u $9$ t $\simeq D^{1}1,=6 Vexp$: $\bigl($ c'$-$ est $\pi\xi$ e$/$ x $\sqrt{35}$ ac $t^{\frac{de fa}{1 - \xi^{2}}}$ ement $\bigr)$ l $=$'or $e$ d $x$ o $p$ n $($ n$-$ é $\pi$ e$/$ d $\surd$ u p$)$ re $\simeq$ mi $ee^{-}r^{0}p^{,5}i^{3}$ c $\simeq$ de $0$ l$,$ a $59$ fi,gsuoriet
-
+$\bigl( \sqrt{35}\frac{de fa}{1 - \xi^{2}}\bigr) \surd -_{0,53}$
+premier dépassement relatif vaut $D_{1} = exp - \pi\xi/ = exp(-\pi/ ) \simeq e \simeq 0,59$, soit
+un premier maximum à $1 + 0,59 \simeq 1,6 V$ : c'est exactement l'ordonnée du premier pic de la figure
+4b.
 (ii) $Q = 1/2$ : $\Delta = 0$, régime **critique**. La réponse est monotone (racine double $r = -\omega_{0}$), et
 c'est celle qui atteint le régime permanent le plus vite sans dépassement : $U_{s}(t) = 1-(1+\omega_{0}t)e^{-\omega0t}$.
 
 (iii) $Q = 0,2 < \Delta > 0$, régime **apériodique**. Les deux racines sont réelles négatives,
 $r_{1,2} = -\omega_{0}\bigl(\frac{1}{2Q} \mp \surd^{\frac{1/2 :}{- 1}}\frac{1}{4Q^{2}} \bigr)$, et c'est la racine la plus petite en valeur absolue, $r_{1} \simeq -0,21\omega_{0}$, qui
 
-ipmlupsolsoenlga qleunete $1$ u$/$ r $\omega$ d.e l'établissement, avec un temps caractéristique $1/\vert r_{1}\vert \simeq 4,8/\omega_{0}$, presque cinq fois
-$0$
+impose la lenteur de l'établissement, avec un temps caractéristique $1/\vert r_{1}\vert \simeq 4,8/\omega_{0}$, presque cinq fois
+plus long que $1/\omega_{0}$.
 Les figures 4a et 4c sont toutes deux monotones; comme les trois circuits ont la même $\omega_{0}$, c'est
 la rapidité qui les départage : 4a atteint son régime permanent vers $t \simeq 10 ms$, 4c seulement vers
 $t \simeq 40 ms$. Donc
@@ -527,8 +538,8 @@ $2$
 $H(j\omega) = \frac{U_{s}}{U_{e}} = \frac{\omega_{0}}{-\omega^{2} + j + \omega^{2}} = \frac{1}{1 - x^{2} + j}, x = \frac{\omega}{\omega_{0}}.$
 $\frac{\omega0\omega}{Q} 0 \frac{x}{Q}$
 
-Sstornictaermguemntenptosviatiuvte, $\varphi$ d $=$ on$-$ c $\varphi ar=g\bigl(1--\pi/x2^{2}$ s $+$ i e $jt^{\frac{x}{Q}}$ s $\bigr)$ e.ulCemomenmtesi $x$ l $>$ a p $0$ aerttie $Q$ ré $>$ el $0$ le, elastpnaurtlliee :imaginaire $x/Q$ est
-
+Son argument vaut $\varphi = -arg\bigl(1 - x^{2} + j\frac{x}{Q}\bigr)$. Comme $x > 0$ et $Q > 0$, la partie imaginaire $x/Q$ est
+strictement positive, donc $\varphi = -\pi/2$ si et seulement si la partie réelle est nulle :
 $\varphi = -\frac{\pi}{2} \Leftarrow\Rightarrow 1 - x^{2} = 0 \Leftarrow\Rightarrow x = 1 \Leftarrow\Rightarrow \omega = \omega_{0}.$
 
 L'essai a donc été mené exactement à la pulsation propre :
@@ -550,7 +561,9 @@ est courte pour qui voit que $\Delta t = T/4$. Les points se perdent principalem
 déphasage à l'envers (le retard temporel de la sortie correspond à un déphasage négatif ); identifier
 $\omega_{0}$ à la pulsation de résonance en amplitude, qui vaut $\omega_{r} = \omega_{0}\surd1 - \frac{1}{2Q^{2}} /= \omega_{0}$ — alors que le critère
 
-dagnreanppohhniaçqsauene,tsluqmiu,êemd«oentsnoieult' $\omega$ ee $x^{0}$ dpeéloxmiatacarttceihomenemnretês;mteeetinpccoaonrmtcilpeulllrèeetes $Q$.era $=$ p $2$ risseanesn dcéommopntter»er, i $\vert^{\frac{H}{l f}}($ a $j$ u $\omega t^{0}$ é$)\vert$ cr $=$ ire $Q$ le.sLl'eécntounrceés
+de phase, lui, donne $\omega_{0}$ exactement; et conclure $Q = 2$ sans démontrer $\vert_{\frac{H}{l f}}(j\omega_{0})\vert = Q$. L'énoncé
+annonçant que « toute démarche même partielle sera prise en compte », i aut écrire les lectures
+graphiques même si l'exploitation reste incomplète.
 
 **III.2 — Conception d'un hacheur simple**
 ### Q16.
@@ -730,7 +743,8 @@ $I_{1} = \frac{E}{U} I_{R} = \frac{I_{R}}{1 - \alpha}$
 
 Numériquement : $I_{1} = \frac{5}{0,4} = 12,5 A$. Le hacheur élève la tension ( $12 \rightarrow 30 V$) et abaisse d'autant
 
-liedécaol,uraannatlo(g $1$ u $2$ e$,5$ à $\rightarrow$ cel $5$ ui $A$ d)',unletprarondsfuoirtm $U$ a $I$ teuétraennt aclotnesrenravtéif.: c'est le comportement d'un convertisseu $\square$ r
+le courant ( $12,5 \rightarrow 5 A$), le produit $UI$ étant conservé : c'est le comportement d'un convertisseur
+idéal, analogue à celui d'un transformateur en alternatif. $\square$
 
 **Commentaire du correcteur.** La conclusion $I_{1} > I_{R}$ doit être cohérente avec $E > U$ ; un
 résultat donnant $I_{1} < I_{R}$ signale une inversion et doit être repris immédiatement. Il faut justifier
@@ -815,7 +829,9 @@ que $K_{2}$ est bloquée, sans quoi le circuit $RC$ isolé n'a pas lieu d'être.
 par $E$. La contrainte $\Delta E \leq \Delta E_{max}$ donne alors la capacité minimale. On vérifie enfin la cohérence
 des approximations.
 **Rédaction.** D'après la question Q23, la tension décroît de $E_{max}$ à $E_{min} = u_{c}(\alpha T) = E_{max}e^{-\alpha T/\tau}$,
-donc $\Delta E = E_{max} - E_{min} = E_{max}\Bigl(1 - e^{-\alpha T/\tau}\Bigr).$
+donc
+$\Bigl( -_{\alpha T/\tau}\Bigr)$
+$\Delta E = E_{max} - E_{min} = E_{max} 1 - e .$
 
 Première approximation. L'énoncé impose $\tau = RC \gg T$, donc a fortiori $\alpha T/\tau \ll 1$; le développement
 limité $e^{-u} = 1 - u + o(u)$ donne
@@ -858,23 +874,25 @@ diélectrique et magnétique ( $\epsilon_{r} = \mu_{r} = 1$).
 $\rho = 0$. Ses propriétés diélectriques et magnétiques étant celles du vide, on conserve $\epsilon_{0}$ et $\mu_{0}$. Les
 équations de Maxwell s'écrivent donc, en tout point du conducteur :
 
-Maxwell–Gauss : $div E\vec = 0,$
+Maxwell–Gauss : $div \vec{E} = 0,$
 
-Maxwell–flux : $div B\vec = 0,$
+Maxwell–flux : $div \vec{B} = 0,$
 
-Maxwell–Faraday : $-r\rightarrow otE\vec = -\frac{\partial B\vec}{\partial t},$
+Maxwell–Faraday : $rot\vec{E} = -\frac{\partial B\vec}{\partial t},$
+$-\rightarrow$
 
-Maxwell–Ampère : $-r\rightarrow otB\vec = \mu_{0}\vec{\jmath}+ \mu_{0}\epsilon_{0}\frac{\partial E\vec}{\partial t}.$
+Maxwell–Ampère : $rot\vec{B} = \mu_{0}\vec{\jmath}+ \mu_{0}\epsilon_{0}\frac{\partial E\vec}{\partial t}.$
+$-\rightarrow$
 
 La loi d'Ohm locale, valable dans un conducteur ohmique de conductivité $\gamma$, complète le système :
 
-$\vec{\jmath} = \gamma E\vec$
+$\vec{\jmath} = \gamma \vec{E}$
 
 $\square$
 
 **Commentaire du correcteur.** Une copie qui recopie les quatre équations générales sans faire
 disparaître $\rho$ ne montre pas qu'elle a lu l'énoncé : la neutralité électrique du conducteur est une
-donnée, et c'est elle qui rendra $div E\vec = 0$ utilisable en Q27. Il faut également citer $\epsilon_{r} = \mu_{r} = 1$ pour
+donnée, et c'est elle qui rendra $div \vec{E} = 0$ utilisable en Q27. Il faut également citer $\epsilon_{r} = \mu_{r} = 1$ pour
 justifier l'emploi de $\mu_{0}$ et $\epsilon_{0}$. Enfin la loi d'Ohm locale est demandée : l'oublier coûte des points
 immédiats.
 ### Q26.
@@ -883,9 +901,9 @@ immédiats.
 régime sinusoïdal, où la dérivation temporelle revient à multiplier par $j\omega$. Le rapport obtenu, $\epsilon_{0}\omega/\gamma$,
 se majore avec la fréquence maximale annoncée ( $10 GHz$) et une conductivité métallique typique
 tirée du tableau des résistivités.
-Am **R** pè **é** r **d** e **a** v **c** a **t** le **io** n **n** t **.** En notation complexe, $\partial/\partial t \rightarrow j\omega$. Les modules des deux termes de Maxwell–
-
-$\Vert\mu_{0}\vec{\jmath}\Vert = \mu_{0}\gamma \Vert E\vec\Vert$ et $\Vert\mu_{0}\epsilon_{0}\frac{\partial E\vec}{\partial t}\Vert = \mu_{0}\epsilon_{0} \omega \Vert E\vec\Vert,$
+**Rédaction.** En notation complexe, $\partial/\partial t \rightarrow j\omega$. Les modules des deux termes de Maxwell–
+Ampère valent
+$\Vert\mu_{0}\vec{\jmath}\Vert = \mu_{0}\gamma \Vert\vec{E}\Vert$ et $\Vert\mu_{0}\epsilon_{0}\frac{\partial E\vec}{\partial t}\Vert = \mu_{0}\epsilon_{0} \omega \Vert\vec{E}\Vert,$
 
 d'où le rapport, indépendant de l'amplitude du champ :
 
@@ -901,7 +919,8 @@ $\frac{2\pi\epsilon_{0}f}{\gamma} \leq \frac{2\pi \times 8,85 \times 10^{-12} \t
 Le courant de déplacement est donc totalement négligeable devant le courant de conduction dans
 tout le domaine de fréquences considéré, et Maxwell–Ampère se simplifie en
 
-$-r\rightarrow otB\vec = \mu_{0}\vec{\jmath} = \mu_{0}\gamma E\vec$
+$-\rightarrow$
+$rot\vec{B} = \mu_{0}\vec{\jmath} = \mu_{0}\gamma \vec{E}$
 
 (approximation des régimes quasi stationnaires magnétique dans le conducteur). $\square$
 
@@ -916,35 +935,42 @@ sous cette forme que l'équation servira en Q27.
 
 **Stratégie.** C'est la démonstration classique de l'équation de diffusion du champ : on prend le
 rotationnel de Maxwell–Faraday, on utilise la formule d'analyse vectorielle fournie en fin d'énoncé,
-on annule la divergence grâce à Q25 et on remplace $-r\rightarrow otB\vec$ par sa forme simplifiée de Q26.
+$-\rightarrow$
+on annule la divergence grâce à Q25 et on remplace $rot\vec{B}$ par sa forme simplifiée de Q26.
 
 **Rédaction.** Prenons le rotationnel des deux membres de Maxwell–Faraday :
 
-$-r\rightarrow ot\Bigl(-r\rightarrow otE\vec\Bigr) = -\frac{\partial}{\partial t}\Bigl(-r\rightarrow otB\vec\Bigr),$
+$rot rot\vec{E} = -\frac{\partial}{\partial t} rot\vec{B} ,$
+$-\rightarrow\Bigl(-\rightarrow \Bigr) \Bigl(-\rightarrow \Bigr)$
 
 l'interversion des dérivations spatiale et temporelle étant licite, les champs étant supposés de classe
 $\mathcal{C}^{2}$.
-$--\rightarrow$ M $\bigl($ embr $\vec$ e $\bigr)$ de ga $\vec$ uche. La f $\vec$ ormule d'analyse vectorielle donnée en fin d'énoncé s'écrit $-r\rightarrow ot\bigl(-r\rightarrow otA\vec\bigr) =$
+$-\rightarrow\bigl(-\rightarrow \bigr)$
+Membre de gauche. La formule d'analyse vectorielle donnée en fin d'énoncé s'écrit $rot rot\vec{A} =$
+$--\rightarrow\bigl( \bigr)$
+$grad div \vec{A} - \Delta\vec{A}$. Or $div \vec{E} = 0$ (question Q25, le conducteur est neutre), donc
 
-$grad div A - \Delta A$. Or $div E = 0$ (question Q25, le conducteur est neutre), donc
+$-\rightarrow\Bigl(-\rightarrow \Bigr)$
+$rot rot\vec{E} = -\Delta\vec{E}.$
 
-$-r\rightarrow ot\Bigl(-r\rightarrow otE\vec\Bigr) = -\Delta E\vec.$
+$-\rightarrow$
+Membre de droite. D'après la question Q26, $rot\vec{B} = \mu_{0}\gamma\vec{E}$, donc
 
-Membre de droite. D'après la question Q26, $-r\rightarrow otB\vec = \mu_{0}\gamma E\vec$, donc
+$-\frac{\partial}{\partial t} rot\vec{B} = -\mu_{0}\gamma \frac{\partial E\vec}{\partial t}.$
+$\Bigl(-\rightarrow \Bigr)$
 
-$-\frac{\partial}{\partial t}\Bigl(-r\rightarrow otB\vec\Bigr) = -\mu_{0}\gamma \frac{\partial E\vec}{\partial t}.$
+En égalant : $-\Delta\vec{E} = -\mu_{0}\gamma \frac{\partial E\vec}{\partial t}$, soit
 
-En égalant : $-\Delta E\vec = -\mu_{0}\gamma \frac{\partial E\vec}{\partial t}$, soit
-
-$\Delta E\vec - \mu_{0}\gamma \frac{\partial E\vec}{\partial t} = \vec0$ donc $\alpha = \mu_{0}\gamma$
+$\Delta\vec{E} - \mu_{0}\gamma \frac{\partial E\vec}{\partial t} = \vec{0}$ donc $\alpha = \mu_{0}\gamma$
 
 $\square$
 
 **Commentaire du correcteur.** Deux justifications sont indispensables et souvent escamotées :
-f $d$ a $i$ u $v$ t $E\vec$ e d $=$ e $0$ fo(nqduicoenxsigisetelaànceountsrearlviteérdleuccoounrdaunctteduerd, éeptlancoenmleenvtidete)àeotblt'ienntierrvuenresiéoqnu$-r$ a $\rightarrow o$ t $t$ io $\partial n_{t}$ c $=$ on $\partial t_{t}$ e$-r$ n $\rightarrow o$ a $t$ n. tLàa
-
+$-\rightarrow -\rightarrow$
+$div \vec{E} = 0$ (qui exige la neutralité du conducteur, et non le vide) et l'interversion $rot\partial_{t} = \partial_{t} rot$. La
+faute de fond consiste à conserver le courant de déplacement et à obtenir une équation contenant à
 la fois $\partial_{t}$ et $\partial_{t}^{2}$, puis à « oublier » le terme gênant : le travail de simplification a été fait en Q26, il
-faut s'en servir. Attention enfin au signe : c'est bien un $-$ devant $\mu_{0}\gamma\partial_{t}E\vec$, conformément à la forme
+faut s'en servir. Attention enfin au signe : c'est bien un $-$ devant $\mu_{0}\gamma\partial_{t}\vec{E}$, conformément à la forme
 imposée par l'énoncé.
 ### Q28.
 
@@ -974,15 +1000,15 @@ de propagation bien définie, mais un étalement irréversible). L'analogie avec
 le meilleur exemple à citer, puisque le sujet vient de la traiter.
 ### Q29.
 
-e $kt_{2} \partial=S_{t}$ **t**$-\rightarrow$ **r** $j$ **a** $\mu j$ **té** $\omega\gamma$ **g** p $\omega$ **ie** o**.** eunOr nuchnroeeipsooinsrsdtaeenltpallafaonrremacpeirncoeogmrpehpsysleisvxiqeeuhdeaomrnmennéotenaipqcaucreepl'stéeanboplnreoc.péadgaenasnlt'ésqeuloantio $\vec{e}n_{z}$.dOenQr2é7so:u $\Delta$ t e $\rightarrow$ ns$-u^{\frac{k}{it}}e^{2}$
+**Stratégie.** On reporte la forme complexe donnée par l'énoncé dans l'équation de Q27 : $\Delta \rightarrow -_{\frac{k}{it}}^{2}$
+et $\partial_{t} \rightarrow j\omega$ pour une onde plane progressive harmonique se propageant selon $\vec{e}_{z}$. On résout ensu e
+$k^{2} = -j\mu_{0}\gamma\omega$ en choisissant la racine physiquement acceptable.
+**Rédaction.** Avec $\vec{E} = E_{0}e^{j(\omega t-kz)}\vec{e}_{x}$, qui ne dépend que de $z$ :
 
-$0$
-**Rédaction.** Avec $E\vec = E_{0}e^{j(\omega t-kz)}\vec{e}_{x}$, qui ne dépend que de $z$ :
+$\Delta\vec{E} = \frac{\partial^{2}}{\partial}\frac{E\vec}{z^{2}} = -k^{2} \vec{E}, \partial\frac{E\vec}{\partial t} = j\omega \vec{E}.$
 
-$\Delta E\vec = \frac{\partial^{2}}{\partial}\frac{E\vec}{z^{2}} = -k^{2} E\vec, \partial\frac{E\vec}{\partial t} = j\omega E\vec.$
-
-Lre'léaqtuioantiodne ddiespQe2rs7iodnev:ient $\bigl( - k^{2} - j\mu_{0}\gamma\omega\bigr)E\vec = \vec0$, vraie pour tout $z$ et tout $t$ avec $E\vec /= \vec0$, d'où la
-
+L'équation de Q27 devient $\bigl( - k^{2} - j\mu_{0}\gamma\omega\bigr)\vec{E} = \vec{0}$, vraie pour tout $z$ et tout $t$ avec $\vec{E} /= \vec{0}$, d'où la
+relation de dispersion :
 $k^{2} = -j \mu_{0}\gamma \omega$
 
 $\surd 2 2 -_{j\pi/2}$
@@ -994,8 +1020,8 @@ $\delta$
 Il faut choisir la racine physiquement acceptable. Avec $\frac{k}{u} = \frac{1 - j}{\delta}$, on a $e^{-jkz} = e^{-z/\delta}e^{-jz/\delta}$ :
 
 l'amplitude décroît quand $z$ croît, ce qui convient pour ne onde entrant dans le conducteur en
-é $z$ c $=$ art $0$ éee.tDs'oyncatténuant. L'autre racine donnerait une amplitude divergente en $z \rightarrow +\infty$ et doit être
-
+$z = 0$ et s'y atténuant. L'autre racine donnerait une amplitude divergente en $z \rightarrow +\infty$ et doit être
+écartée. Donc
 $\surd$
 $k = \frac{1 - j}{\delta}, \delta = \frac{2}{\mu_{0}\gamma\omega}$
 
@@ -1018,18 +1044,20 @@ qui sont deux propriétés distinctes (toutes deux présentes ici).
 
 **Stratégie.** Il suffit d'injecter la valeur de $\frac{k}{si}$ trouvée en Q29 dans la forme complexe donnée par
 l'énoncé, en séparant module et phase; la den té de courant s'en déduit par la loi d'Ohm locale.
-**Rédaction.** En reportant $k = \frac{1 - j}{\delta}$ dans $E\vec = E_{0}e^{j(\omega t-kz)}\vec{e}_{x}$ :
+**Rédaction.** En reportant $k = \frac{1 - j}{\delta}$ dans $\vec{E} = E_{0}e^{j(\omega t-kz)}\vec{e}_{x}$ :
 
 $-jkz = -j\frac{(1 - j)z}{\delta} = -\frac{z}{\delta} - j\frac{z}{\delta},$
 
 d'où
-$E\vec(z,t) = E_{0} e^{-z/\delta} e^{j}(^{\omega t-^{z}}\delta)\vec{e}_{x}$
+$\vec{E}(z,t) = E_{0} e^{-z/\delta} e^{j}(^{\omega t-^{z}}\delta)\vec{e}_{x}$
 
-La loi d'Ohm locale $\vec{\jmath} = \gamma E\vec$ (question Q25) donne immédiatement
+La loi d'Ohm locale $\vec{\jmath} = \gamma\vec{E}$ (question Q25) donne immédiatement
 
 $\vec{\jmath}(z,t) = \gamma E_{0} e^{-z/\delta} e^{j}(^{\omega t-^{z}}\delta)\vec{e}_{x}$
 
-caEovnuecrgarlnaatnpdsroeonuftorsn **e** d **n** reé **p** ue **h** lrl **a**,e **s** sa **e** v:e( $E$ cl $\vec$ elma $=$ illo $E$ in $e^{0}$ ug $eu^{-}$ ee $s^{z}$ u $t^{/}r^{\delta}$ p $c$ uc $o$ ar $s$ er $\bigl($ am $\omega$ cet $t$ né$-$ rtis $o^{\frac{z}{\delta}}$ thi $\bigr)$ qm $\vec{e}u^{x}$ ieqeu $\delta$ te.) $\vec{\jmath}$, $=$ et l $\gamma$ e $E$ u $r^{0}ea^{-}m^{z/}p^{\delta}$ li $c$ t $o$ u $s$ d $\bigl($ e $\omega$ d $t$ é$-$ cr $o^{\frac{z}{\delta}}$ î $\bigr)$ t $\vec{e}e^{x}$ x:polenecnhtaimellpemeten $\square$ let
+En grandeurs réelles : $\vec{E} = E_{0}e^{-z/\delta} cos\bigl(\omega t - \frac{z}{\delta}\bigr)\vec{e}_{x}$ et $\vec{\jmath} = \gamma E_{0}e^{-z/\delta} cos\bigl(\omega t - \frac{z}{\delta}\bigr)\vec{e}_{x}$ : le champ et le
+courant sont **en phase** (le milieu est purement ohmique), et leur amplitude décroît exponentiellement
+avec la profondeur, avec la longueur caractéristique $\delta$. $\square$
 
 **Commentaire du correcteur.** La séparation du terme réel (atténuation $e^{-z/\delta}$) et du terme
 imaginaire (propagation, déphasage $-z/\delta$) doit être visible : c'est elle qui donne son sens physique
@@ -1063,21 +1091,21 @@ $\surd$
 du conducteur. C'est une longueur : elle s'exprime en **mètres** (m). Le contrôle dimensionnel est
 immédiat sur l'expression $e^{-z/\delta}$, dont l'argument doit être sans dimension.
 Pour $z \gg \delta$, le facteur $e^{-z/\delta}$ tend très rapidement vers $0$ : dès $z = 5\delta$, l'amplitude est divisée
-par $e^{5} \simeq 150$. Les champs $E\vec$ et $B\vec$ — et donc aussi $\vec{\jmath} = \gamma E\vec$ — sont donc **pratiquement nuls en**
+par $e^{5} \simeq 150$. Les champs $\vec{E}$ et $\vec{B}$ — et donc aussi $\vec{\jmath} = \gamma\vec{E}$ — sont donc **pratiquement nuls en**
 **profondeur** : l'onde ne pénètre pas dans le conducteur, elle reste confinée dans une couche superficielle d'épaisseur de l'ordre de quelques $\delta$. C'est l' effet de peau; il justifie qu'à haute fréquence le
 
 courant ne circule qu'en surface des conducteurs, et c'est le principe même du blindage étudié dans
 la suite.
-$\delta$ : épaisseur de peau, en m; pour $z \gg \delta, E\vec \rightarrow \vec0$ et $B\vec \rightarrow \vec0.$
+$\delta$ : épaisseur de peau, en m; pour $z \gg \delta, \vec{E} \rightarrow \vec{0}$ et $\vec{B} \rightarrow \vec{0}.$
 
 $\square$
 
 **Remarque.** Maxwell–Faraday permet de retrouver l'amplitude du champ magnétique admise par
-l'énoncé. Avec $E\vec = \frac{E}{m}_{x}\vec{e}_{x}$ ne dépendan $\surd t_{\frac{q}{2}}$ ue de $z$, $-r\rightarrow ot_{\frac{E\vec}{ne}} = \partial\frac{E}{\partial z}^{x}\vec{e}_{y} = -j_{\frac{k}{de}}E\surd_{x \frac{\vec e_{y}}{2}}$, et $-\partial_{t\frac{B\vec}{d}} = -j\omega_{\frac{B}{cé}^{y}}\vec{e}_{y}$,
-
-d'où $\frac{B}{ur}_{y} = \frac{k}{\omega}_{\frac{E}{\propto}^{x}}._{-}L_{j}e_{\pi/4}$ odule $\vert_{\frac{k}{e}}\vert/\omega =\vec /(\delta\omega)$ redon bien l'am $\vec$ plitu $E_{0}/(\delta\omega)$ e l'énon ; le
-
-facte $\frac{k}{ce}/\omega e$ indiqu que $B$ est en retard de $\pi/4$ sur $E$. Ce signe de déphasage est sans
+$-\rightarrow \partial_{\frac{E}{\partial z}x}$
+l'énoncé. Avec $\vec{E} = \frac{E}{m}_{x}\vec{e}_{x}$ ne dépendant ue de $z$, $rot_{\frac{E\vec}{ne}} = \vec{e}_{y} = -j_{\frac{k}{de}}E_{x}$ , et $-\partial_{t\frac{B\vec}{d}} = -j\omega_{\frac{B}{cé}^{y}}\vec{e}_{y}$,
+$\frac{k}{\omega} \vert \vert \surd\frac{q}{2} \surd\frac{\vec e_{y}}{2}$
+d'où $\frac{B}{ur}_{y} = \frac{E}{\propto}_{x}$. Le odule $\frac{k}{e} /\omega = /(\delta\omega)$ redon bien l'amplitu $E_{0}/(\delta\omega)$ e l'énon ; le
+facte $\frac{k}{ce}/\omega e^{-j\pi/4}$ indiqu que $\vec{B}$ est en retard de $\pi/4$ sur $\vec{E}$. Ce signe de déphasage est sans
 inciden sur les questions Q34 à Q36, où seule intervient la valeur moyenne d'un produit de deux
 cosinus déphasés, qui ne dépend que du cosinus de l'écart de phase, fonction paire. On conserve donc
 dans la suite l'expression fournie par l'énoncé.
@@ -1098,8 +1126,8 @@ $\delta = \frac{2}{\mu_{0}\gamma\omega} = \frac{1}{\pi\mu_{0}\gamma f} \propto \
 
 Elle décroît quand la fréquence croît : à épaisseur de dépôt fixée, l'atténuation $e^{-e_{dep}/\delta}$ est d'autant
 plus forte que $f$ est grande. L'écrantage est donc **plus efficace en haute fréquence**; c'est aux
-besatssinesopfréérqaunetn).ces qu'il est difficile (pour un champ continu, $\delta \rightarrow \infty$ et l'écrantage par effet de peau
-
+basses fréquences qu'il est difficile (pour un champ continu, $\delta \rightarrow \infty$ et l'écrantage par effet de peau
+est inopérant).
 Application numérique à $f = 1 MHz$. Prenons le cuivre, dont la résistivité figure dans les données :
 $\gamma = 1/(17 \times 10^{-9}) \simeq 6 \times 10^{7} S \cdot m^{-1}$. Avec $\omega = 2\pi f \simeq 6,3 \times 10^{6} rad \cdot s^{-1}$ :
 
@@ -1129,9 +1157,9 @@ puissances de dix; la racine carrée de $4,3 \times 10^{-9}$ se traite en écriv
 **Stratégie.** Question qualitative : le champ met en mouvement les porteurs de charge du conducteur, et ce mouvement est dissipatif. On relie explicitement l'atténuation à la dissipation, ce que les
 questions suivantes vont quantifier.
 **Rédaction.** Le champ électrique de l'onde met en mouvement les porteurs de charge libres du
-conducteur : il apparaît une densité de courant induite $\vec{\jmath} = \gamma E\vec$ (courants de Foucault). Le conducteur
+conducteur : il apparaît une densité de courant induite $\vec{\jmath} = \gamma\vec{E}$ (courants de Foucault). Le conducteur
 étant ohmique, ce courant s'accompagne d'une dissipation par **effet Joule**, de puissance volumique
-moyenne $\langle\vec{\jmath}\cdot E\vec\rangle = \gamma\langle E^{2}\rangle > 0$.
+moyenne $\langle\vec{\jmath}\cdot \vec{E}\rangle = \gamma\langle E^{2}\rangle > 0$.
 
 L'énergie électromagnétique transportée par l'onde est donc convertie irréversiblement en énergie
 thermique au fur et à mesure de sa pénétration : c'est cette dissipation qui **atténue** l'onde, d'où le
@@ -1143,31 +1171,38 @@ $\square$
 
 **Commentaire du correcteur.** Il faut nommer l'effet Joule, et non se contenter de « l'onde est
 absorbée » ou « les charges s'opposent au champ ». Une confusion à éviter : dans un conducteur
-p(raérsfiasittif)(, $\gamma$ d $\rightarrow$ onc $\infty$ d)e,c $\delta$ on $\rightarrow$ duc $0$ tievtitél'ofinndiee,eqsutirpérfloédcuhiite icsai nl'sabdsiossripptaiotino.n; c'est bien le caractère ohmique
+parfait ( $\gamma \rightarrow \infty$), $\delta \rightarrow 0$ et l'onde est réfléchie sans dissipation; c'est bien le caractère ohmique
+(résistif), donc de conductivité finie, qui produit ici l'absorption.
 ### Q34.
 
 **Stratégie.** La puissance électromagnétique entrant à travers une section est le flux du vecteur de
-Poynting. On construit $\Pi\vec = \frac{E\vec\wedge B\vec}{\mu0}$ avec les champs réels, on en prend la valeur moyenne temporelle à
+Poynting. On construit $\vec{\Pi} = \frac{E\vec\wedge B\vec}{\mu0}$ avec les champs réels, on en prend la valeur moyenne temporelle à
 l'aide de la formule de linéarisation fournie en fin d'énoncé, puis on évalue en $z = 0^{+}$ et on exprime
 le résultat dans les variables demandées en éliminant $\delta$.
 **Rédaction.** Les champs réels s'écrivent, en posant $\theta = \omega t - \frac{z}{\delta}$ :
 
-$E\vec = E_{0}e^{-z/\delta} cos\theta \vec{e}_{x}, B\vec = \sqrt{2}\frac{E_{0}}{\delta\omega}e^{-z/\delta} cos\Bigl(\theta + \frac{\pi}{4}\Bigr)\vec{e}_{y}.$
+$\sqrt{2}$
+$\vec{E} = E_{0}e cos\theta \vec{e}_{x}, \vec{B} = \frac{E_{0}}{\delta\omega}e cos \theta + \frac{\pi}{4} \vec{e}_{y}.$
+$-_{z/\delta} -_{z/\delta} \Bigl( \Bigr)$
 
 Le vecteur de Poynting vaut, puisque $\vec{e}_{x} \wedge \vec{e}_{y} = \vec{e}_{z}$ :
-$\Pi\vec = \frac{E\vec \wedge B\vec}{\mu_{0}} = \sqrt{2}\frac{E_{0}}{\mu_{0}\delta\omega}^{2}e^{-2z/\delta} cos\theta cos\Bigl(\theta + \frac{\pi}{4}\Bigr)\vec{e}_{z}.$
+$\sqrt{2} 2$
+$\vec{\Pi} = \frac{E\vec \wedge B\vec}{\mu_{0}} = \frac{E_{0}}{\mu_{0}\delta\omega}e cos\theta cos \theta + \frac{\pi}{4} \vec{e}_{z}.$
+$-_{2z/\delta} \Bigl( \Bigr)$
 
-La formule $cosacosb = \frac{1}{2}\bigl(cos(a - b) + cos(a + b)\bigr)$ donnée dans l'énoncé fo $\sqrt{2}$ urnit
-
-$\Bigl\langle cos\theta cos\Bigl(\theta + \frac{\pi}{4}\Bigr)\Bigr\rangle = \frac{1}{2} cos \frac{\pi}{4} + \frac{1}{2}\Bigl\langle cos\Bigl(2\theta + \frac{\pi}{4}\Bigr)\Bigr\rangle = 4 ,$
-
+La formule $cosacosb = \frac{1}{2}\bigl(cos(a - b) + cos(a + b)\bigr)$ donnée dans l'énoncé fournit
+$\sqrt{2}$
+$cos\theta cos \theta + \frac{\pi}{4} = \frac{1}{2} cos \frac{\pi}{4} + \frac{1}{2} cos 2\theta + \frac{\pi}{4} = ,$
+$\Bigl\langle \Bigl( \Bigr)\Bigr\rangle \Bigl\langle \Bigl( \Bigr)\Bigr\rangle$
+$4$
 la moyenne temporelle d'un cosinus de pulsation $2\omega$ étant nulle sur une période. Donc
 $\sqrt{2}_{2}\surd 2$
-$\bigl\langle\Pi\vec \bigr\rangle = \frac{2E_{0}}{\mu_{0}\delta\omega} \cdot 4 e^{-2z/\delta} \vec{e}_{z} = \frac{E_{0}}{2\mu_{0}\delta\omega} e^{-2z/\delta} \vec{e}_{z}.$
+$\bigl\langle\vec{\Pi}\bigr\rangle = \frac{2E_{0}}{\mu_{0}\delta\omega} \cdot e^{-2z/\delta} \vec{e}_{z} = \frac{E_{0}}{2\mu_{0}\delta\omega} e^{-2z/\delta} \vec{e}_{z}.$
+$4$
 
-La puissance moyenne entrant par la section $S$ située en $z = 0^{+}$, orientée selon $\vec{e}_{z}$, est le flux de $\langle\Pi\vec \rangle$
-à travers cette section : $\bigl\langle \bigr\rangle 2$
-$\mathcal{P}_{ent} = \Pi\vec (0) \cdot S \vec{e}_{z} = \frac{E_{0} S}{2\mu_{0} \delta \omega}.$
+La puissance moyenne entrant par la section $S$ située en $z = 0^{+}$, orientée selon $\vec{e}_{z}$, est le flux de $\langle\vec{\Pi}\rangle$
+à travers cette section : $2$
+$\mathcal{P}_{ent} = \bigl\langle\vec{\Pi}(0)\bigr\rangle \cdot S \vec{e}_{z} = \frac{E_{0} S}{2\mu_{0} \delta \omega}.$
 
 $\surd$
 Il reste à éliminer $\delta$ : $\frac{1}{\delta} = \frac{\mu_{0}\gamma\omega}{2}$, donc
@@ -1187,15 +1222,15 @@ les $z$ croissants. $\square$
 
 **Commentaire du correcteur.** Deux pièges de méthode. (i) On ne peut pas calculer un
 produit de deux gr $a_{\ast}$ ndeurs en notation complexe : il faut revenir aux champs réels (ou utiliser
-$\langle\Pi\vec \rangle = \frac{1}{2\mu0}Re(_{\frac{E\vec}{es}} \wedge \frac{B\vec}{rè} )$, ce qui revient au même). Prendre le produit des parties réelles des expres-
+$\langle\vec{\Pi}\rangle = \frac{1}{2\mu0}Re(_{\frac{E\vec}{es}} \wedge \frac{B\vec}{rè} )$, ce qui revient au même). Prendre le produit des parties réelles des expres-
 sions complex ap s coup est le calcul juste; multiplier les complexes entre eux ne l'est pas. (ii) Le
-déphasage de $\pi/4$ entre $E\vec$ et $B\vec$ interdit d'écrire $\langle EB\rangle = E_{0}B_{0}/2$ : le facteur est $\frac{E0B0}{2} cos \frac{\pi}{4}$. Enfin
+déphasage de $\pi/4$ entre $\vec{E}$ et $\vec{B}$ interdit d'écrire $\langle EB\rangle = E_{0}B_{0}/2$ : le facteur est $\frac{E0B0}{2} cos \frac{\pi}{4}$. Enfin
 le sujet impose les variables de la réponse ( $E_{0},\mu_{0},\gamma,\omega,S$) : laisser $\delta$ dans le résultat final ne répond
 pas à la question.
 ### Q35.
 
 **Stratégie.** La puissance dissipée par effet Joule dans un volume élémentaire est l'intégrale de la
-puissance volumique $\vec{\jmath}\cdot E\vec$. On prend sa valeur moyenne temporelle, en utilisant $\langle cos^{2}\rangle = 1/2$.
+puissance volumique $\vec{\jmath}\cdot \vec{E}$. On prend sa valeur moyenne temporelle, en utilisant $\langle cos^{2}\rangle = 1/2$.
 
 conducteur ohmique, section droite $S$
 
@@ -1210,7 +1245,7 @@ $O z z + dz$
 entrant et sortant est dissipée par effet Joule dans la tranche.
 
 **Rédaction.** La puissance volumique instantanée cédée par le champ aux porteurs de charge est
-$p_{J} = \vec{\jmath} \cdot E\vec = \gamma E^{2}$ (loi d'Ohm locale, question Q25). Avec l'expression réelle du champ obtenue en
+$p_{J} = \vec{\jmath} \cdot \vec{E} = \gamma E^{2}$ (loi d'Ohm locale, question Q25). Avec l'expression réelle du champ obtenue en
 Q30 :
 $p_{J}(z,t) = \gamma E_{0}^{2}e^{-2z/\delta} cos^{2}\Bigl(\omega t - \frac{z}{\delta}\Bigr), \bigl\langle p_{J}\bigr\rangle = \frac{\gamma E_{0}}{2}^{2} e^{-2z/\delta},$
 
@@ -1227,7 +1262,7 @@ la première épaisseur de peau. $\square$
 **Commentaire du correcteur.** Le facteur $2$ dans l'exponentielle est le point de contrôle : une
 puissance est quadratique en champ, donc son atténuation caractéristique est $\delta/2$ et non $\delta$. La
 deuxième erreur classique est d'oublier le $\frac{1}{2}$ de la moyenne du $cos^{2}$, ou de l'appliquer deux fois.
-Enfin, la puissance dissipée par effet Joule en volume s'écrit $\vec{\jmath}\cdot E\vec$ : chercher à passer par $RI^{2}$ n'a pas
+Enfin, la puissance dissipée par effet Joule en volume s'écrit $\vec{\jmath}\cdot\vec{E}$ : chercher à passer par $RI^{2}$ n'a pas
 de sens ici, faute de circuit filiforme.
 
 ### Q36.
@@ -1239,7 +1274,10 @@ appelle « conclure ».
 s'obtient en sommant les contributions de toutes les tranches; l'intégrale converge car $e^{-2z/\delta}$ est
 intégrable sur $[0,+\infty[$ :
 
-$\mathcal{P}_{J} = \int_{0}^{+\infty} \frac{\gamma E_{0}S}{2}^{2}e^{-2z/\delta} dz = \frac{\gamma E_{0}S}{2}^{2} \bigl[-\frac{\delta}{2}e^{-2z/\delta}\bigr]_{0}^{+\infty} = \frac{\gamma E_{0} S \delta}{4}^{2}.$
+$2 -_{2z/\delta} 2 \bigl[ -_{2z/\delta}\bigr]^{+\infty} 2$
+$\mathcal{P}_{J} = \int_{0}^{+\infty} \frac{\gamma E_{0}S}{2}e dz = \frac{\gamma E_{0}S}{2} -\frac{\delta}{2}e = \frac{\gamma E_{0} S \delta}{4}.$
+
+$0$
 
 $\surd$
 En remplaçant $\delta = \frac{2}{\mu_{0}\gamma\omega}$ :
@@ -1257,9 +1295,8 @@ par la section $S$ en $z = 0^{+}$, calculée à la question Q34 :
 
 $\mathcal{P}_{J} = \mathcal{P}_{ent}.$
 
-Toute la puissance électromagnétique qui pénètre dans le conducteur y est donc intégralement diss $z$ ip $\rightarrow$ ée $+$ p $\infty$ ar e(lff'éenteJroguielen;eils'na'cecnumsuublesisptaesr:ieennemnopyreonfnoendseuurru, ncee pqéuriioedste,cloehbérileannt éanveercgé $\Pi\vec$ tiq $\rightarrow$ ue $\vec0$ esqtusatnad-
-
-tionnaire). L'étude quantitative valide donc la réponse qualitative de la question Q33 : **c'est bien**
+Toute la puissance électromagnétique qui pénètre dans le conducteur y est donc intégralement dissipée par effet Joule; il n'en subsiste rien en profondeur, ce qui est cohérent avec $\vec{\Pi} \rightarrow \vec{0}$ quand
+$z \rightarrow +\infty$ (l'énergie ne s'accumule pas : en moyenne sur une période, le bilan énergétique est stationnaire). L'étude quantitative valide donc la réponse qualitative de la question Q33 : c'est bien
 **l'effet Joule qui est à l'origine de l'atténuation de l'onde**, et c'est lui qui rend possible le
 blindage électromagnétique recherché en Q32. $\square$
 

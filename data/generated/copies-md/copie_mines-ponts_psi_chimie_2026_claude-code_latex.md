@@ -197,7 +197,8 @@ l'anode, les cations ( $Na^{+}$, $H^{+}$) vers la cathode. $\square$
 
 $+ -$
 A G Trait plein : **sens du**
-$e^{-}$ **générateur courant** $i$**.**
+**courant** $i$**.**
+$e^{-}$ **générateur**
 $i e^{-}$ Tirets : **sens de**
 **déplacement des**
 **électrons (opposé).**
@@ -314,9 +315,11 @@ système lent, mais cette information n'est pas fournie : on ne chiffre pas le d
 Lecture de la figure 3, de la gauche vers la droite. Les quatre portions se lisent alors sans ambiguïté :
 
 Portion de la courbe Réaction électrochimique correspondante
-ppmalualigreerca $0$ ct$,$ a $2$ htoh $V$ doid $<$ qiuq $E$ eue( $<E$ ( $E0$ t$,$ r $7\lesssim$ èsV $0$ n$,2$ égVat)if) $O2$ au $H_{2}c^{+}+$ un $+2$ e $H2$ r $é^{+}ea^{-}$ c $+$ t $\rightarrow$ i $2$ on $eH^{-}p^{2}$ o $\rightarrow$ ssi $Hb_{2}$ le $O:_{2}i = 0$
-
-pmaulireranaondoidqiuqeue( $E$ ( $E\gtrsim\gtrsim1,07,7$ VV) ) $F2eH_{2}^{2+}O\rightarrow\rightarrow FeO_{2}^{3+}++4eH^{- +} + 4e^{-}$
+mur cathodique ( $E$ très négatif) $2H^{+} + 2e^{-} \rightarrow H_{2}$
+palier cathodique ( $E \lesssim 0,2$ V) $O_{2} + 2H^{+} + 2e^{-} \rightarrow H_{2}O_{2}$
+plage $0,2 V < E < 0,7$ V aucune réaction possible : $i = 0$
+palier anodique ( $E \gtrsim 0,7$ V) $Fe^{2+} \rightarrow Fe^{3+} + e^{-}$
+mur anodique ( $E \gtrsim 1,7$ V) $2H_{2}O \rightarrow O_{2} + 4H^{+} + 4e^{-}$
 
 $i$ (mA) $2_{H2O} \rightarrow O_{2} +_{4H}+ +_{4e}-$
 
@@ -329,8 +332,8 @@ $\frac{0,2 V 1,7 V}{-0,5 1 1,5 2}\frac{0,68 V}{0,5}$
 $E$ (V)
 $i = 0$
 
-$O^{2}$ p $+$ ali $2$ e $H$ r $+$ lim $+$ it $2$ é $ep^{-}$ a $\rightarrow$ r $[OH^{2}]O^{2}$
-$2$
+$O2 + 2H^{+} + 2e^{-} \rightarrow H2O2$
+palier limité par $[O2]$
 $2H^{+} + 2e^{-} \rightarrow H2$
 
 **Figure 5** – Courbe intensité-potentiel reproduite et annotée. Les potentiels de début de vague valent
@@ -341,13 +344,15 @@ large plage de courant nul entre $0,2$ V et $0,7$ V.
 $\square$
 
 **Commentaire du correcteur.** C'est la première question réellement discriminante, et elle tend
-ptdrueorifesemrp(eiIènIgIte)as.:nPoudnreiqmsuyieset.rèDmpeieèugxreiaèp:miédecerpirdieèogunetne:uovnuabgseuliueelrdmde'earmépdpbulriceqtuieoesnrt l $F$ pe $e$ r $s^{3}é^{+}$ ssuen $\rightarrow$ rpto $F$ nt $e$ e $e^{2}n^{+}$ dtio.enLlsnaeestqopluul'atucinoeenr ldnaeemrcéoid-nvutacigetiunoetn,pdiacesi
-
+trois pièges. Premier piège : écrire une vague de réduction $Fe^{3+} \rightarrow Fe^{2+}$. La solution ne contient pas
+de fer(III) : un système rapide dont un seul membre est présent ne donne qu'une demi-vague, ici
+purement anodique. Deuxième piège : oublier d'appliquer les surpotentiels et placer la réduction de
 $O_{2}$ à $0,69$ V. On obtient alors deux vagues superposées vers $0,68$ V, et la plage de courant nul de la
 figure 3 devient inexplicable; c'est le signe qu'on n'a pas utilisé les données cinétiques de l'énoncé,
 qui occupent pourtant un paragraphe entier. Troisième piège : attribuer la vague cathodique à
-pdlaroénrcnéidseéumlceteisnoutnrps $O$ uo $r^{2}$ teln $\rightarrow$ atiper $H$ l $o^{2}$ cd $O$ autch(to $4$ iod $e$ n $i^{-}$ q)dueep.lpuUetrnôotxdyqedurne'àiedr $O$' $h^{2}$ pyod $\rightarrow$ irnotg $H$ èd $n^{2}$ e $O$ e, $v^{2}$ iegt(i $2$ lca $e$' $n^{-}$ ecs)et;,llepeucproerumopceléendt $O$ é $f_{2}$ oé$/$ lre $H$ m $c_{2}$ te $O$ rl $o_{2}$ m-Fdaeoinsntotcnol'ûértneeopunoxcseé:
-
+la réduction $O_{2} \rightarrow H_{2}O$ ( $4e^{-}$) plutôt qu'à $O_{2} \rightarrow H_{2}O_{2}$ ( $2e^{-}$); le procédé électro-Fenton repose
+précisément sur la production de peroxyde d'hydrogène, et c'est le couple $O_{2}/H_{2}O_{2}$ dont l'énoncé
+donne le surpotentiel cathodique. Un dernier point de vigilance, purement formel mais coûteux :
 respecter la convention de signe (courant anodique positif, cathodique négatif) et écrire des demiéquations équilibrées en charge et en élément, en incluant $H^{+}$ puisqu'on travaille en milieu acide.
 ### Q6
 
@@ -357,13 +362,12 @@ question précédente le potentiel de début de la vague cathodique désirée ( 
 anodique désiré ( $O_{2}$), et on soustrait.
 
 **Rédaction.** On veut simultanément, d'après l'énoncé :
-— $\eta$ **à l** $\approx$ **a** $-$ **c** $0$ **a**$,$ **t** $5$ **h** V **od**), **e** ce:tt $Oe_{2}$ ré $+$ du $2$ c $H$ t $i^{+}$ on $+$ n $2$ e $es^{-}$ e p $\rightarrow$ rod $H$ u $i_{2}$ t $Oq_{2}$ u.'àLepasrytsirtèdmee étant lent (surpotentiel cathodique
-
-$c$
+— **à la cathode** : $O_{2} + 2H^{+} + 2e^{-} \rightarrow H_{2}O_{2}$. Le système étant lent (surpotentiel cathodique
+$\eta_{c} \approx -0,5$ V), cette réduction ne se produit qu'à partir de
 $E_{cathode} \approx E^{\circ}(O_{2}/H_{2}O_{2}) + \eta_{c} = 0,69 - 0,5 \approx 0,2 V;$
 
-— **à** ce **l** t**'** t **a** e **n** o **o** x **d** y **e** da:t $2$ io $Hn_{2}O$ ne $\rightarrow$ se $O$ p $r_{2}$ o $+$ d $4$ u $H$ i $t^{+}$ q $+$ u' $4$ à $ep^{-}$ a.rLtiersdyestème étant lent (surpotentiel anodique $\eta_{a} \approx +0,5$ V),
-
+— **à l'anode** : $2H_{2}O \rightarrow O_{2}+4H^{+}+4e^{-}$. Le système étant lent (surpotentiel anodique $\eta_{a} \approx +0,5$ V),
+cette oxydation ne se produit qu'à partir de
 $E_{anode} \approx E^{\circ}(O_{2}/H_{2}O) + \eta_{a} = 1,23 + 0,5 \approx 1,7 V.$
 
 La tension minimale à appliquer entre les deux électrodes est donc
@@ -448,8 +452,8 @@ puis répartir ces doublets en liaisons et doublets non liants de façon à sati
 
 **Rédaction.** Ion sulfate $SO_{4}^{2-}$. Nombre d'électrons de valence :
 
-$n_{e} = 6 +4 \times 6+ 2 = 32,$ soit $16$ doublets.
-$\{\}_{S}\{\} \{_{4}\}_{O}\{ \} c_{ha}\{_{r}\}_{g}\{_{e}\}_{2-}$
+$n_{e} = \{\}6\{\}+\{4\}\times\{6\}+ \{\}2\{\} = 32,$ soit $16$ doublets.
+$S 4O$ charge $2-$
 
 Deux écritures sont possibles.
 — Structure respectant strictement l'octet : quatre liaisons simples $S - O$ et trois doublets non liants
@@ -514,15 +518,18 @@ cinq nombres d'oxydation et de croiser les deux critères.
 $+I$, celui de $O$ vaut $-II$, et que la somme des nombres d'oxydation est égale à la charge de l'édifice.
 
 Espèce n.o.(Fe) Justification
-$Fe^{3}\left(_{aq)}^{+} +III$ ion monoatomique : n.o. $=$ cha $r_{-}$ ge
+$Fe_{aq)}^{3+} +III$ ion monoatomique : n.o. $=$ charge
+$\left( -$
 $Fe OH)_{3(s)} +III x + 3 \times (-I) = 0$ pour trois $OH$
-$Fe^{2}\left(_{aq)}^{+} +II$ ion monoatomique : n.o. $=$ char $g_{-}$ e
+$Fe_{aq)}^{2+} +II$ ion monoatomique : n.o. $=$ charge
+$\left( -$
 $Fe OH)_{2(s)} +II x + 2 \times (-I) = 0$ pour deux $OH$
 $Fe_{(s)} 0$ corps simple
 
 Attribution. Trois nombres d'oxydation distincts, donc trois « étages » horizontaux : $+III$ en haut,
 $+II$ au milieu, $0$ en bas. Dans chaque étage à deux espèces, l'ion soluble est à gauche (pH acide)
-efatvlo'hriysdéeropxayrdel'asuoglimdeenàtadtrioointed(epH $[OH$ b $a_{-}$ s$]$ i.quDe')o,ùp:uisque la précipitation $Fe^{n+} + nOH^{-} \rightarrow Fe(OH)_{n}$ est
+et l'hydroxyde solide à droite (pH basique), puisque la précipitation $Fe^{n+} + nOH^{-} \rightarrow Fe(OH)_{n}$ est
+favorisée par l'augmentation de $[OH^{-}]$. D'où :
 
 $\mathbf{A} = Fe_{(aq)}^{3+} (+III) \mathbf{B} = Fe(OH)_{3(s)} (+III)$
 $\mathbf{C} = Fe_{(aq)}^{2+} (+II) \mathbf{D} = Fe(OH)_{2(s)} (+II) \mathbf{E} = Fe_{(s)} (0)$
@@ -641,8 +648,9 @@ $pH_{précipitation} \approx 2,7$
 Cohérence avec le protocole. L'expérience est conduite à pH $= 2$, donc à un pH inférieur au pH de
 début de précipitation. Le fer(III) reste donc entièrement en solution : aucun précipité de $Fe(OH)_{3}$
 ne se forme. C'est indispensable au procédé, car le fer doit rester disponible en solution pour boucler
-cpleormocdypucrcleetniodcnatpdaoleuyrrtqaiqduuioceiau $F$ l'xé $en^{2}h^{+}$ oynd $\rightarrow$ créoxp $F$ yr $e$ é $l^{3}$ e $c^{+}$.is **L** e $\rightarrow$ **e** q **s** u $F$ **c** e $eo^{2}$ l $n^{+}$ e **d** p: **it** Hu **io** nd **n** ep **s** sr **d** édc **u** eipu **p** ixt **r** é **o** so **t** lel **o** u **c** rt **o** eiot **l** in **e** rse **s** r **o** aa **n** ité **t** tdé **d** u **o** a **n** jmu **c** silti **c** ée **o** u **h** àe **é** $2$ t **re** sp **n** tao **t** rp **es** pq,eureeatlqitlu'oelnas
-
+le cycle catalytique $Fe^{2+} \rightarrow Fe^{3+} \rightarrow Fe^{2+}$ : un précipité le retirerait du milieu et stopperait la
+production de radicaux hydroxyle. **Les conditions du protocole sont donc cohérentes**, et l'on
+comprend pourquoi l'énoncé précise que le pH des deux solutions a été ajusté à $2$ par quelques
 gouttes d'acide sulfurique. $\square$
 
 **Remarque.** La marge est étroite : $2,7 - 2 = 0,7$ unité de pH seulement. Dans le bécher, le fer est
@@ -769,7 +777,8 @@ plutôt que la masquer, est exactement ce qu'on attend d'une copie qui « estime
 les conditions de validité — c'est ce dernier point qui s'omet le plus facilement alors qu'il fait partie
 de l'énoncé de la loi.
 
-**Rédaction.** Pour une solution contenant une espèce absorbante de concentration $c$, travers $\bigl($ ée p $\bigr)$ ar
+**Rédaction.** Pour une solution contenant une espèce absorbante de concentration $c$, traversée par
+$\bigl( \bigr)$
 un faisceau monochromatique de longueur d'onde $\lambda$, l' **absorbance** est définie par $A = log \frac{I_{0}}{I}$ ,
 
 où $I_{0}$ est l'intensité lumineuse incidente et $I$ l'intensité transmise. La **loi de Beer-Lambert** s'écrit
@@ -903,7 +912,8 @@ $\frac{[BM](t_{99})}{[BM]_{0}} = \frac{A(t_{99})}{A_{0}} = 10^{-2}.$
 
 D'après $ln \frac{A}{A_{0}} = -k t$ (question Q15) :
 
-$t_{99} = \frac{1}{k} ln\bigl(\frac{A_{0}}{A}\bigr) = \frac{ln(10^{2})}{k} = \frac{2ln10}{k} \approx \frac{2 \times 2,3}{2,23 \cdot 10^{-3}} = \frac{4,6}{2,23 \cdot 10^{-3}} s.$
+$t_{99} = \frac{1}{k} ln \frac{A_{0}}{A} = \frac{ln(10^{2})}{k} = \frac{2ln10}{k} \approx \frac{2 \times 2,3}{2,23 \cdot 10^{-3}} = \frac{4,6}{2,23 \cdot 10^{-3}} s.$
+$\bigl( \bigr)$
 
 Le quotient se mène de tête : $4,6/2,23 \approx 2,06$, donc
 
@@ -1080,8 +1090,8 @@ $NO_{3}^{-} \rightarrow N2 \uparrow$
 
 insufflation d'air
 
-Q21–Q22 (aérobie) : $C2H6O_{-}+ 3O2 \rightarrow_{+}2CO2 + 3H2O$
-Q23–Q26 (anaérobie) : $5C2H6O + 12NO_{3} + 12H \rightarrow 10CO2 + 6N2 + 21H2O$
+Q21–Q22 (aérobie) : $C2H6O + 3O2 \rightarrow 2CO2 + 3H2O$
+Q23–Q26 (anaérobie) : $5C2H6O + 12NO_{3}^{-} + 12H^{+} \rightarrow 10CO2 + 6N2 + 21H2O$
 
 **Figure 14** – Principe des deux étages du traitement biologique étudiés dans cette partie : en milieu
 aérobie le dioxygène dissous sert d'oxydant, en milieu anaérobie ce sont les ions nitrate, dont la
@@ -1220,10 +1230,10 @@ les nombres d'oxydation : $2 \times (5 - 0) = 10$.
 Potentiel de Nernst. Pour un couple d'équation $\alpha Ox+\cdot\cdot\cdot+ne^{-} = \beta Red+...$, on a $E = E^{\circ} +$
 $\frac{0,06}{n} log \frac{\prod aox}{\prod ared}$ à $298$ K, l'eau (solvant) n'apparaissant pas. Ici $n = 10$ et $E^{\circ}(NO_{3}^{-}/N_{2}) = 1,25$ V :
 
-$\left(\bigl(_{\frac{[NO_{3} ]}{c^{\circ}}}- \bigr)^{2} \bigl(_{\frac{[H^{+}]}{c^{\circ}}}\bigr)^{12}\right)$
-
-$E_{1} = 1,25 + \frac{0,06}{10} log\left(\left( \right)\right)$
-$\frac{P(N_{2})}{P^{\circ}}$
+$\left(\bigl( - \bigr)^{2} \bigl( \bigr)^{12}\right)$
+$\frac{[NO_{3} ]}{c^{\circ}} \frac{[H^{+}]}{c^{\circ}}$
+$E_{1} = 1,25 + \frac{0,06}{10} log\left( \right)$
+$\left( \frac{P(N_{2})}{P^{\circ}} \right)$
 
 soit, en développant et en faisant apparaître le pH :
 $-$
@@ -1263,9 +1273,9 @@ Contrôle : $2$ C, $4$ O et $12$ H de chaque côté, charge nulle. Cohérence é
 électrons, conforme au décompte de la question Q21.
 Potentiel de Nernst. Avec $n = 12$ et $E^{\circ}(CO /C H O) = -0,33$ V :
 $\frac{2 2 6}{\left(\bigl( \bigr)^{2} \bigl( \bigr)^{12}\right)}$
-$E_{2} = -0,33 + \frac{0,06}{12} log\left(\left( \frac{P(CO_{2})}{P^{\circ}} \frac{[H^{+}]}{c^{\circ}} \right)\right)$
-
-$\frac{[C_{2}H_{6}O]}{c^{\circ}}$
+$\frac{P(CO_{2})}{P^{\circ}} \frac{[H^{+}]}{c^{\circ}}$
+$E_{2} = -0,33 + \frac{0,06}{12} log\left( \right)$
+$\left( \frac{[C_{2}H_{6}O]}{c^{\circ}} \right)$
 
 soit, en développant :
 

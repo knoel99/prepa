@@ -87,7 +87,8 @@ $\square$
 1 sclérenchyme
 3 phloème (externe)
 
-2 parenchyme 4 xylème (interne)
+2 parenchyme
+4 xylème (interne)
 
 parenchyme
 5 faisceau cribro-vasculaire
@@ -164,8 +165,8 @@ $G = \frac{8,5 mm}{100 \mu m} \approx 85 ($ ordre de grandeur $\times 10^{2})$
 
 $\square$
 
-**Commentaire du correcteur.** Deux erreurs coûtent cher. La première est l'oubli de la conversmseioecnnont:dd $\mu$ eemel'sot $\rightarrow$ bdjeemctcio(f $\times$ n:f $1$ ol $0$ e $n^{-}$ d $g^{6}$ rr)eoesgstriosmssesmmisse $\rightarrow$ enmtmedn'ut(n $\times$ (es $1$ a $0$ p $n^{-}$ h $s^{3}$ o)dto;imgurneanpfshaiociente,iumrrapp $1$ rp $0$ i $m^{3}$ oréétegdadreéépdedenoudnxndleoen $\times$ lga $8$ u $5$ teau $0$ i $0$ rlls $0$ e),dea'tbimegrrpraranendstsi.isosLnea-,
-
+**Commentaire du correcteur.** Deux erreurs coûtent cher. La première est l'oubli de la conversion : $\mu$ m $\rightarrow$ m ( $\times10^{-6}$) et mm $\rightarrow$ m ( $\times10^{-3}$); un facteur $10^{3}$ égaré donne $\times85000$, aberrant. La
+seconde est de confondre grossissement (sans dimension, rapport de deux longueurs) et grandissement de l'objectif : le grossissement d'une photographie imprimée dépend de la taille d'impression,
 ce qui explique qu'on attende un ordre de grandeur, pas une valeur au pour-cent près. Un candidat
 prudent écrit « de l'ordre de $10^{2}$ » et justifie sa mesure; un candidat brillant ajoute le contrôle de
 cohérence sur le diamètre de la racine, qui prouve que le résultat a un sens biologique.
@@ -186,7 +187,8 @@ hyphes pénètrent dans les cellules corticales et s'y ramifient en arbuscules, 
 membrane plasmique, qui s'invagine en membrane périarbusculaire) et les ectomycorhizes (manteau
 fongique externe et réseau de Hartig intercellulaire, sans pénétration cellulaire).
 
-Symbiocsheamrapciingneo $\leftrightarrow$ n$;$ cehaaum $+$ pipgnhoonsp$:$ haptheo $\rightarrow$ tospylnatnhtéetats $\rightarrow$
+Symbiose racine $\leftrightarrow$ champignon $:$ photosynthétats $\rightarrow$
+champignon$;$ eau $+$ phosphate $\rightarrow$ plante
 
 $\square$
 
@@ -195,7 +197,8 @@ spore vésicule
 
 cortex externe
 
-mycélium cortex interne
+cortex interne
+mycélium
 extraracinaire
 arbuscule
 sucres, **lipides** (plante $\rightarrow$ champignon)
@@ -340,8 +343,9 @@ les plantes mycorhizées; $a /= b$ et $A /= B$ : les deux effets du phosphore so
 
 Analyse.
 — À mycorhization donnée, **diviser le phosphore par 10 réduit la sensibilité** : $-33 \%$ chez le
-— À $P$ no$/$ nt $1$ e- $0$ nme(y $5$ uc $5$ ro $\rightarrow$ rehniz $7$ pé)h.(o $8$ s $2$ ph $\rightarrow$ ore $55$ d)o,n$-$ n $7$ é $5$ e, $\%$ **la** ch **m** e **y** z **c** le **or** m **h** y **iz** co **a** r **t** h **io** iz **n** é ( **p** $2$ **r** $8$ **o** $\rightarrow$ **tèg** $7$ **e**).: $-66 \%$ à $P$ ( $82 \rightarrow 28$), $-87 \%$ à
-
+non-mycorhizé ( $82 \rightarrow 55$), $-75 \%$ chez le mycorhizé ( $28 \rightarrow 7$).
+— À teneur en phosphore donnée, **la mycorhization protège** : $-66 \%$ à $P$ ( $82 \rightarrow 28$), $-87 \%$ à
+$P/10$ ( $55 \rightarrow 7$).
 — Les deux facteurs **interagissent** : le bénéfice de la mycorhization est plus grand en sol pauvre
 en phosphore. Le rapport non-mycorhizé/mycorhizé passe de $82/28 = 2,9$ à $55/7 = 7,9$.
 Interprétation. Un sol riche en phosphate réprime la symbiose mycorhizienne : quand la plante
@@ -475,7 +479,8 @@ puis séquençage massivement parallèle, le nombre de lectures alignées sur un
 expression. Il ne nécessite aucune sonde et détecte les transcrits non prévus.
 
 **hybridation**
-Puce à ADN :flAuDorNesccemnacreq $\propto$ uétsa$-$ u$-$ x$--$ d$-$'A$-$ R$-\rightarrow$ Nmsondes fixées $\rightarrow$
+Puce à ADN : ADNc marqués $-------\rightarrow$ sondes fixées $\rightarrow$
+fluorescence $\propto$ taux d'ARNm
 
 $\square$
 
@@ -486,8 +491,9 @@ sachant que régulations post-transcriptionnelles, traductionnelles et post-trad
 découpler ARNm et protéines.
 
 **Commentaire du correcteur.** La consigne « 5 lignes max » interdit la digression mais n'autorise pas le télégramme : citer « puce à ADN » sans dire ce qui s'hybride à quoi ne vaut guère de
-ptseoocnihndntesiq. $\rightarrow$ uLeasscijgounlsoatnelnsqeumavaneirtstifiéqbéu.riaPnle'iaèdngeeallyfarséreqénupteoqnnuts'eu: endsétpcelratiirctehnuaoînnmeebéArleeRcdtNermogpèh $\rightarrow$ noersAè,sDaelNoorcus mquunaeerqlPuaéCq $\rightarrow$ Ruesqhtuyioabnrnitdeixtaaitgitoievn«esd—uer
-
+points. La colonne vertébrale de la réponse est la chaîne ARNm $\rightarrow$ ADNc marqué $\rightarrow$ hybridation sur
+sonde $\rightarrow$ signal quantifié. Piège fréquent : décrire une électrophorèse ou une PCR quantitative —
+techniques justes mais qui n'analysent qu'un petit nombre de gènes, alors que la question exige « de
 nombreux gènes simultanément ». Second piège : oublier de mentionner le lavage, étape qui assure
 la spécificité du signal.
 
@@ -645,8 +651,8 @@ total; le flux d'eau dans le xylème s'accroît, la tension augmente, et $\Psi_{
 — **Hypothèse de l'ajustement osmotique.** Le supplément de photosynthèse se traduit par une
 accumulation de solutés osmotiquement actifs (sucres solubles, polyols) dans les cellules foliaires;
 $\Psi_{s}$ diminue, donc $\Psi_{l}$ aussi. Loin d'être un symptôme de souffrance, cet abaissement est alors
-uadnaspotlatdiefv:enilumsaalién,ttieonutt leengprarédsieernvtansotl $\rightarrow$ la fteuuriglleesceetnpcee.rmet de continuer à prélever de l'eau dans
-
+adaptatif : il maintient le gradient sol $\rightarrow$ feuille et permet de continuer à prélever de l'eau dans
+un sol devenu salé, tout en préservant la turgescence.
 Un test simple départagerait les deux : mesurer séparément $\Psi_{s}$ (par cryoscopie ou sur suc extrait)
 et la surface foliaire. Le plafonnement à S2 suggère qu'une limite physiologique est atteinte au-delà
 de laquelle la plante ne peut plus abaisser $\Psi_{l}$ sans perdre sa turgescence.
@@ -753,8 +759,8 @@ $\square$
 **Commentaire du correcteur.** Le mot « globalement » de l'énoncé autorise à ne pas s'appesantir sur le cas A-S1, où l'effet s'inverse légèrement : il faut néanmoins le signaler plutôt que de
 l'escamoter — une tendance affirmée sans réserve alors qu'une paire la contredit sonne faux. L'erreur
 de fond consiste à s'arrêter au constat sans répondre à la seconde moitié de la question : « en quoi
-cefiesntt lce'eafflmeletppqliuetuu'utdn-eilc:êot $0$ rr$,$ re $2$ ecbMtéenPuérafi,cqshuoeeirtc?hu»en.;Ldl'aiaxrcièghmuamîeneednettuldargevelasacreicanatcvieoitn $\rightarrow$ atinioodnuu,vietperltupusarerraslrateo,smeaslaittniuiqtnué.ebL $\rightarrow$ oanumpsh.yocNtooorsthyoinznatshteièonsne-
-
+cet effet peut-il être bénéfique? ». La chaîne turgescence $\rightarrow$ ouverture stomatique $\rightarrow$ photosynthèse
+est celle qu'un correcteur cherche; l'argument de la cavitation, plus rare, est un bonus. Notons enfin l'amplitude : $0,2$ MPa, soit un dixième de la variation induite par la salinité. La mycorhization
 atténue, elle ne supprime pas.
 
 **Partie 1.3 — Bactéries de la rhizosphère et croissance du blé**
@@ -771,13 +777,15 @@ inapte à la fixation, et la transcription démarre : l'opéron est inductible. 
 est répressible par son produit final. Dans le document 7A, l'opéron cloné dirige la synthèse de la
 phénazine : les enzymes de la voie de biosynthèse sont ainsi exprimées de façon coordonnée.
 
-un ARNPmropmoolytecuisrtr $+$ onoipqéureat $\rightarrow$ eu $n$ r $+$ pr $n$ otgéèinneess c $\rightarrow$ orégulées
+Promoteur $+$ opérateur $+ n$ gènes $\rightarrow$
+un ARNm polycistronique $\rightarrow n$ protéines corégulées
 
 $\square$
 
 ARNm polycistronique unique
 
-lacI promoteouprérateur lacZ lacY lacA
+promoteouprérateur
+lacI lacZ lacY lacA
 
 répresseur (levé par l'allolactose)
 
@@ -1030,8 +1038,8 @@ transfert.
 **Commentaire du correcteur.** L'argument faible, très répandu, est « les séquences se ressemblent beaucoup, donc il y a eu transfert ». Une forte identité peut aussi refléter une conservation
 par sélection purifiante. L'argument fort, et le seul décisif, est topologique : la séquence végétale
 est emboîtée à l'intérieur du clade fongique, position incompatible avec une transmission verticale.
-fDaeituexnièmreemeaxriqgueanncteq:ujueslteifigeèrnleeessetnrsédpuantdrauncshfeerztd(echnaommpbirgenuoxnE $\rightarrow$ picphlalonëteetetchneozndl''ainuvterressec)h, acme qpuigenlo'onns
-
+Deuxième exigence : justifier le sens du transfert (champignon $\rightarrow$ plante et non l'inverse), ce que l'on
+fait en remarquant que le gène est répandu chez de nombreux Epichloë et chez d'autres champignons
 plus lointains, alors qu'il n'est présent que chez Thinopyrum parmi les Poacées. Enfin, l'énoncé écrit
 « Fbh7 » là où il s'agit de Fhb7 : simple coquille, à signaler d'un mot.
 
@@ -1050,7 +1058,8 @@ la spécificité du signal; (5) on observe au microscope à fluorescence : chaqu
 une copie de la séquence recherchée, à sa position réelle sur le chromosome. Un contre-colorant (ici
 le DAPI, en bleu) révèle l'ensemble de l'ADN et permet de compter les chromosomes.
 
-Dénaturation $\rightarrow$ sonde lmavoangoeb $\rightarrow$ rinflmuoarreqsucéeenc $\rightarrow$ e lhoycbarliisdéaetion complémentaire $\rightarrow$
+Dénaturation $\rightarrow$ sonde monobrin marquée $\rightarrow$ hybridation complémentaire $\rightarrow$
+lavage $\rightarrow$ fluorescence localisée
 
 $\square$
 
@@ -1252,14 +1261,16 @@ en a besoin.
 $50$ ans.
 — Communauté I ( $9$ ans) : herbacées seules, $80 \%$; ni arbustes ni arbres. Stade herbacé pionnier.
 — Communauté II ( $20$ ans) : les arbustes dominent ( $85 \%$), les herbacées régressent fortement
-— (Ch $8$ eo $0$ rmb $\rightarrow$ amcué $3$ en $0$ sa $\%$ uret)ém, loIenIsItean(rb $5$ t $0$ ràesa $4$ ns $0$ os) $\%$ nt:.eSlnetcsaodareerbfaorbreessestnrietecsr.o.uSvtaredneta $9$ rb $5$ u $\%$ sti,f l(efsruatricbéues)t.es retombent à $25 \%$, les
-
+( $80 \rightarrow 30 \%$), les arbres sont encore absents. Stade arbustif (fruticée).
+— Communauté III ( $50$ ans) : les arbres recouvrent $95 \%$, les arbustes retombent à $25 \%$, les
+herbacées remontent à $40 \%$. Stade forestier.
 Le recouvrement total passe de $80 \%$ à $115 \%$ puis $160 \%$ : la structure verticale se complexifie, de
 une à trois strates.
 Interprétation. Il s'agit d'une **succession écologique secondaire** : après l'abandon des cultures,
 le milieu — qui a conservé son sol et une banque de graines — est recolonisé selon une séquence
-llpeaemlroéuitlesieenut $\rightarrow$ iaounfrpeunrtoieficaétued, $\rightarrow$ uatstfuoéinrvêuatna.ttLi(oeancmcduoetmseueuxlratetrinêomneesdtsedthmoeuarbtmlieèi.rqeuDeo'sar)gb.aoEnridnqsuluaei,tfeaacmlialéiltciaootmriaoptnéiot:intciodhneaqlpauoesutrsrtulaacdteluurmmeoieèdtriedfiee:
-
+pelouse $\rightarrow$ fruticée $\rightarrow$ forêt. Le moteur en est double. D'abord la facilitation : chaque stade modifie
+le milieu au profit du suivant (accumulation de matière organique, amélioration de la structure et de
+la rétention en eau, atténuation des extrêmes thermiques). Ensuite la compétition pour la lumière :
 les espèces de plus grande taille interceptent le rayonnement au détriment des plus basses, ce qui
 explique l'effondrement des herbacées au stade II, puis celui des arbustes au stade III. La légère
 remontée des herbacées au stade $50$ ans traduit l'installation d'un cortège d'espèces sciaphiles de
@@ -1270,7 +1281,8 @@ méthode commode mais qui suppose que les parcelles ne diffèrent que par leur �
 même exposition, même usage antérieur, mêmes sources de propagules. Cette hypothèse n'est pas
 vérifiée ici, et trois parcelles sont peu pour l'assurer.
 
-Sfourcecsetsièsiroen(5se0caonnsd)a;irfeac:ilhitearbtiaocnéepu(9isacnosm)p $\rightarrow$ étaitribounsptiovuer(l2a0launmsi)è $\rightarrow$ re
+Succession secondaire : herbacée (9 ans) $\rightarrow$ arbustive (20 ans) $\rightarrow$
+forestière (50 ans); facilitation puis compétition pour la lumière
 
 $\square$
 
@@ -1356,7 +1368,8 @@ différents. Cette partition des niches, à laquelle s'ajoutent l'hétérogéné
 perturbations modérées (pâturage, chablis, sécheresses) qui empêchent tout compétiteur d'atteindre
 la domination totale, permet la coexistence. L'espèce dominante change, mais les anciennes se maintiennent dans le sous-bois.
 
-$S : 10 \rightarrow$ co $2$ l $5$ o$;$ ni $H$ s $a^{\prime}$ ti$:$ o $0$ n$,6+\rightarrow$ pa $0$ r$,$ t $8$ it $5$ i$;$ on $E$ d $\approx$ es $0$ n$,6$ ichcoesnstante$;$
+$S : 10 \rightarrow 25; H^{\prime} : 0,6 \rightarrow 0,85; E \approx 0,6$ constante$;$
+colonisation $+$ partition des niches
 
 $\square$
 
@@ -1554,15 +1567,18 @@ plus marqué sous forêt, où la respiration racinaire, plus intense en surface,
 plus forte, accentuent à la fois la dissolution superficielle et la reprécipitation profonde — ce qui rend
 compte de l'écart observé à la question 12b.
 
-$2HCO_{3}^{-} :$ disso $C$ lu $a$ t $C$ io $On^{3}$ e $+$ n $C$ su $O$ r $f^{2}$ ac $+$ e, $Hr^{2}$ e $O$ pré $\leftrightharpoons$ cip $C$ it $aa^{2}t^{+}$ io $+$ n en profondeur
+$CaCO_{3} + CO_{2} + H_{2}O \leftrightharpoons Ca^{2+}+$
+$2HCO_{3}^{-} :$ dissolution en surface, reprécipitation en profondeur
 
 $\square$
 
 horizon de surface : $pCO_{2}$ élevée
 (respiration) $\Rightarrow$ **dissolution**
 
-migration de $Ca^{2+}$ et $HCO_{3}^{-}$ teneur en
-avec l'eau gravitaire profond $C$ eu $in$ r $org$ croissante
+$2^{+} -$ teneur en
+migration de $Ca$ et $HCO_{3}$
+profondeur
+avec l'eau gravitaire $Cinorg$ croissante
 
 $pCO_{2}$ faible, évaporation
 $\Rightarrow$ **reprécipitation de** $CaCO3$
@@ -2027,7 +2043,8 @@ protégés par des grillages ». Rien, dans ce sujet, n'est écrit par hasard.
 **Question 16a**
 
 **Stratégie.** On demande d'expliquer deux résultats opposés ( $76 \%$ contre $1,2 \%$) en croisant deux
-dcroociussmanenctes.(dCoocn. s1t5r)ui $\rightarrow$ re apboounrdcahnacqeueenesrpégèécneélraatcihoanînneatcuormelplelè(tdeo:cg.e1r6m).ination (doc. 14) $\rightarrow$ survie et
+documents. Construire pour chaque espèce la chaîne complète : germination (doc. 14) $\rightarrow$ survie et
+croissance (doc. 15) $\rightarrow$ abondance en régénération naturelle (doc. 16).
 
 **Rédaction.** Balanites aegyptiaca : $76 \%$ des jeunes plants installés naturellement. Les deux
 étapes du cycle lui sont favorables. Au document 14, elle germe à $71 \%$, l'un des meilleurs taux. Au
@@ -2184,12 +2201,13 @@ Causes secondaires. La litière elle-même, brune, recouvre le sol et l'assombri
 l'ombre des arbres maintient le sol plus humide, or un sol humide paraît toujours plus sombre qu'un
 sol sec, ce qui abaisse encore son albédo.
 
-Litière $\rightarrow$ humificastoiol nfo $\rightarrow$ ncéhu(cmoumsmberusno-unsouirndeahnêstrla'hieo)rizon de surface $\Rightarrow$
+Litière $\rightarrow$ humification $\rightarrow$ humus brun-noir dans l'horizon de surface $\Rightarrow$
+sol foncé (comme sous une hêtraie)
 
 $\square$
 
-scoolm» **C** pno **o** s' **m** eitxi **m** ponl **e** iq **n** $\rightarrow$ u **t** e **a** h **i** q **r** uu **e** me **d** ilfia **u** ccao **c** tui **o** ol **r** en **r** u. **e** rU **c** s **t** nu **e** ep **u** er **r** ér**.** fipcLoineesllemeqoeuttitcsrléeancesositntothierunemt,epudas,es el«at lcleaosucfleheuuaiîrlnledesuàtsooémclrbliuerien-mteseêttmrleiet.ciLèoru'eavnr $\rightarrow$ aelnotdgéilee-
-
+**Commentaire du correcteur.** Le mot clé est humus, et la chaîne à écrire est litière $\rightarrow$ décomposition $\rightarrow$ humification. Une réponse qui se contente de « les feuilles tombent et recouvrent le
+sol » n'explique que la couleur superficielle et transitoire, pas la couleur du sol lui-même. L'analogie
 demandée doit être nommée : citer une forêt tempérée concrète (hêtraie, chênaie) et son horizon de
 surface sombre coûte une ligne et satisfait exactement la consigne. À éviter : parler de « terreau »,
 terme horticole imprécis.
@@ -2216,12 +2234,14 @@ ouverture de l'ostiole
 $\square$
 
 cellule de garde $CO^{2} H^{2}O$
-(chlorophyllienne) paroi épaissie
+paroi épaissie
+(chlorophyllienne)
 côté ostiole
 
 épiderme ostiole épiderme
 
-chambre chloroplaste
+chambre
+chloroplaste
 sous-stomatique
 $K^{+}$, $Cl^{-}$, malate $\rightarrow \Psi s$ diminue $\rightarrow$ entrée d'eau $\rightarrow$ turgescence
 $\rightarrow$ courbure des cellules (paroi inégalement épaissie) $\rightarrow$ **ouverture**
@@ -2283,30 +2303,32 @@ dire par quel bilan physique chacun agit sur le climat, puis composer les effets
 masquer les antagonismes.
 **Rédaction.** Les quatre paramètres agissent sur le climat régional par trois voies : le bilan radiatif,
 le bilan d'eau, et la dynamique de la couche limite atmosphérique.
-dàolna1cs.udArafvlabacénedtoaegt(e $0$ t$,$ ed $1$ n'éd $\rightarrow$ nàer $0$ rg$,$ éi $0$ ce $1$ hs)ao.ulLaffiaerres.ulTorcfoaauclteeemsaercnbhtoo.rsCéees'eérsgétflallé'eecshffiepttadr—iaxislflooeuuisvresm,ntoceicnloasnatdrc'eicn-rifonrîtaturloi'tuéinfgee—rg:iqeeulldieislaipmbosintoierbblleee
-
+1. Albédo ( $0,1 \rightarrow 0,01$). La surface arborée réfléchit dix fois moins d'infrarouge : elle absorbe
+donc davantage d'énergie solaire. Toutes choses égales par ailleurs, cela accroît l'énergie disponible
+à la surface et tend à réchauffer localement. C'est l'effet — souvent contre-intuitif — qui limite le
 bénéfice climatique du reboisement des hautes latitudes.
-sem2e.ntCeonulehuurmduus,sodlo(n $3$ c $\rightarrow$ la $4$ c)a.uEselleprno'xeismt palaesduenlfaacbtaeiusrseindd'éaplbeénddoa.nEt l:lec'essigtnla'ilnedeicnatoeuutrredeunl'esnorlicphliuss-
-
+2. Couleur du sol ( $3 \rightarrow 4$). Elle n'est pas un facteur indépendant : c'est l'indicateur de l'enrichissement en humus, donc la cause proximale de la baisse d'albédo. Elle signale en outre un sol plus
 riche en matière organique, donc plus poreux et retenant mieux l'eau, ce qui augmente le réservoir
 hydrique disponible pour l'évapotranspiration entre deux pluies.
-de r3a.yIonndniecme deentsuinrftaecrecefpotliéaipraer( $2$ le $\rightarrow$ feu $6$ i)l.laUgnee(seutrnfaocne fpoalirailreestorloinsuf)o,isdpalvuasngtaragneddeesipghnoifitoes:ydnatvhaènseta—ge
-
+3. Indice de surface foliaire ( $2 \rightarrow 6$). Une surface foliaire trois fois plus grande signifie : davantage
+de rayonnement intercepté par le feuillage (et non par le sol nu), davantage de photosynthèse —
 donc davantage de $CO_{2}$ prélevé et stocké dans la biomasse et le sol, ce qui agit sur le climat global
 — et surtout, associée à la conductance, une évapotranspiration bien supérieure. S'y ajoute un effet
 mécanique : un couvert arboré est beaucoup plus rugueux qu'une strate herbacée, ce qui freine le
 vent près du sol (moins d'érosion éolienne) mais accroît la turbulence et les échanges verticaux avec
 l'atmosphère.
-ldaesmu4r.ofiCatcioéen(deqtuucdetesatnli'ocaenirs1tp7ordmo)ca.htIielq;ueneet(r $4$ éusn $\rightarrow$ uelth $2$ eu,:mmuiandiisflfiuccoaxutdivoeenrctdh $8$ eal $\rightarrow$ leaurb $12$ ala)st.seeLneatetflmuaoxcscdpru'hé,èvrdaeop.noctruannsrpeifrraotiidoinssaeumgemnetndtee
-
+4. Conductance stomatique ( $4 \rightarrow 2$, mais couvert $8 \rightarrow 12$). Le flux d'évapotranspiration augmente
+de moitié (question 17d). Il en résulte : un flux de chaleur latente accru, donc un refroidissement de
+la surface et de l'air proche; et une humidification de la basse atmosphère.
 Composition des effets. Deux forçages de signes opposés se combinent — réchauffement par
 l'albédo, refroidissement par l'évapotranspiration. Sous les latitudes tropicales, où le rayonnement
 est intense et l'eau le facteur limitant, c'est en général le second qui domine : le bilan attendu est
 un abaissement des températures diurnes maximales et une atténuation des extrêmes thermiques.
 Surtout, l'humidité supplémentaire injectée dans la couche limite, jointe à la turbulence accrue,
 favorise la convection et le recyclage continental des précipitations : une part de l'eau transpirée
-rplaeltusosimmdub'élevaateipnoonptlrGuaiGnesWpsuirrcahltaeiorrcnéhg $\rightarrow$ eioànpq.luuIaslnsdt'eéifitpaelbru,liieett $\rightarrow$ aqluoprisleuxuspndleieq **r** uv **é** ée **t** gr **r** aé **o** itta **a** tu **c** in **t** o **i** en **o** b **n**—ai **p** sqs **o** ue **s** id **i** e **t** es **i** t **v** la **e** exp—arcotbpealmubseilnidtteéledvé'régévésétunaltetaimotneqnu $\rightarrow$ tes
-
+retombe en pluie sur la région. Il s'établit alors une **rétroaction positive** — plus de végétation $\rightarrow$
+plus d'évapotranspiration $\rightarrow$ plus de pluie $\rightarrow$ plus de végétation — qui est exactement le résultat que
+la simulation GGW cherche à quantifier, et qui expliquerait une baisse de la probabilité d'événements
 climatiques extrêmes (sécheresses, vagues de chaleur). À ces effets régionaux s'ajoute la contribution
 globale du stockage de carbone dans la biomasse et les sols restaurés.
 Réserves. Il s'agit d'une simulation : les paramètres mesurés sont peu nombreux (quatre), supposés uniformes sur $15$ km de large et plusieurs milliers de kilomètres de long, et la végétation est
@@ -2324,10 +2346,13 @@ chaleur latente $\uparrow$ humidité de l'air $\uparrow$
 **refroidissement** convection, **pluies** $\uparrow$
 
 évapotranspiration $\uparrow$
-ab **r** s **é** o **c** r **h** p **a** ti **u** on **ffe** s **m** ola **e** i **n** re **t** $\uparrow$ ( $gs\times$ LAI : $8 \rightarrow 12$) érotsuiorbnuéloenliceenn $\uparrow$ e $\downarrow$
+absorption solaire $\uparrow$ ( $gs\times$ LAI : $8 \rightarrow 12$) turbulence $\uparrow$
+**réchauffement** érosion éolienne $\downarrow$
 
 LAI $\uparrow$ rétroaction
-( $0$ a$,1$ lb $\rightarrow$ édo $0,0\downarrow1$) ( $2 \rightarrow 6$) rugosité $\uparrow$ **positive**
+albédo $\downarrow$ ( $2 \rightarrow 6$) **positive**
+rugosité $\uparrow$
+( $0,1 \rightarrow 0,01$)
 
 végétation
 restaurée (GGW)

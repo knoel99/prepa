@@ -43,52 +43,49 @@ aller simple vers l'erreur.
 
 **Stratégie.** Question de mise en place : il ne s'agit pas de dessiner joliment mais de fixer les
 conventions dont dépendent les quinze questions suivantes. On place l'électron en $O$, on construit
-$M$ à partir de $(r,\theta,\varphi)$ avec $\theta$ compté depuis $e_{z}$ et $\varphi$ depuis $e_{x}$ dans le plan $(O,e_{x},e_{y})$, et on trace la
-base sphérique locale **au point** $M$, pas à l'ori $\widehat{gi}$ ne. $\widehat \widehat \widehat$
-
+$M$ à partir de $(r,\theta,\varphi)$ avec $\theta$ compté depuis $\widehat{e}_{z}$ et $\varphi$ depuis $\widehat{e}_{x}$ dans le plan $(O,\widehat{e}_{x},\widehat{e}_{y})$, et on trace la
+base sphérique locale **au point** $M$, pas à l'origine.
 **Rédaction.** Avec $\theta \in [0,\pi/2]$ et $\varphi \in [0,\pi/2[$, le point $M$ est dans le huitième d'espace $x \geqslant 0$,
-$y \geqslant 0$, $z \geqslant 0$ (les bords sont atteints : $y = 0$ pour $\varphi = 0$, et $M$ est sur l'axe $(O,e_{z})$ pour $\theta = 0$, où
-la base sphérique n'est d'ailleurs plus définie de façon univoque; on se place do $\widehat{n}$ c à l'intérieur du
+$y \geqslant 0$, $z \geqslant 0$ (les bords sont atteints : $y = 0$ pour $\varphi = 0$, et $M$ est sur l'axe $(O,\widehat{e}_{z})$ pour $\theta = 0$, où
+la base sphérique n'est d'ailleurs plus définie de façon univoque; on se place donc à l'intérieur du
+domaine, avec $\theta \in]0,\pi/2]$, pour tracer $(\widehat{e}_{r},\widehat{e}_{\theta},\widehat{e}_{\varphi})$). Ses coordonnées cartésiennes sont
 
-domaine, avec $\theta \in]0,\pi/2]$, pour tracer $(e_{r},e_{\theta},e_{\varphi})$). Ses coordonnées cartésiennes sont
-$\widehat \widehat \widehat$
 $x = r sin\theta cos\varphi, y = r sin\theta sin\varphi, z = r cos\theta.$
-lLleeass $r$ ebnacssreodisespssah $\varphi$ nétrcsiqr, $\widehat{oi}$ u $e_{\theta}$ esselaosntctatsla.enE $($ gl $e\widehat{e}l^{r}$ en$,\widehat{t}$ d $ea^{\theta}$ é$,$ up $e\widehat$ e $m^{\varphi}$ n$)$ déredisdtuiedpniordeincattnes $M$ elet:soecrn'tehssotdneuosnr $\theta$ me cbéreaos;ie $\widehat{ss}e^{r}$ **l** a **o** n **c** e **a** tsst **le**,p $\widehat{.}eo_{\varphi}$ rttéanpgaernt$-O-$ a $M\rightarrow$ u peatrdalilrèigleédvaenrss
+$--\rightarrow$
+La base sphérique locale $(\widehat{e}_{r},\widehat{e}_{\theta},\widehat{e}_{\varphi})$ est directe et orthonormée; $\widehat{e}_{r}$ est porté par $OM$ et dirigé vers
+les $r$ croissants, $\widehat{e}_{\theta}$ est tangent au méridien dans le sens des $\theta$ croissants, $\widehat{e}_{\varphi}$ tangent au parallèle dans
+le sens des $\varphi$ croissants. Elle dépend du point $M$ : c'est une base **locale**.
 
 $z$
 
-$\theta M e\widehat^{r} e\widehat^{\varphi}$
-
-$e_{z}$
-$-e \widehat r$
+$\theta \widehat{e}^{r} \widehat{e}\varphi$
+$M$
+$\widehat{e}_{z}$
+$-e r$
 
 $y$
-$O ey e\theta$
-$e_{x} \varphi \widehat \widehat$
-$\widehat$
+$O \widehat{e}y \widehat{e}\theta$
+$\widehat{e}_{x} \varphi$
 
 $x$
 
 **Figure 1** – L'électron ponctuel en $O$, le point $M$ de coordonnées sphériques $(r,\theta,\varphi)$ avec $\theta \in [0,\pi/2]$
-et $\varphi \in [0,\pi/2[$, et la base sphérique locale $(e_{r},e_{\theta},e_{\varphi})$ attachée à $M$.
-$\widehat \widehat \widehat$
+et $\varphi \in [0,\pi/2[$, et la base sphérique locale $(\widehat{e}_{r},\widehat{e}_{\theta},\widehat{e}_{\varphi})$ attachée à $M$.
 
 $\square$
 
 **Commentaire du correcteur.** Deux fautes de figure coûtent cher parce qu'elles se propagent :
-dessiner $(e_{r},e_{\theta},e_{\varphi})$ à l'origine au lieu de $M$ (la base sphérique n'a de sens qu'au point courant),
-et oriente $\widehat{r} e_{\widehat{\theta}}$ « $\widehat$ vers le haut ». Ici $\theta$ est compté **depuis** $e_{z}$, donc $e_{\theta}$ pointe vers l'équateur, c'està-dire vers $\widehat{le}$ bas dès que $\theta < \pi/2$ — l'énoncé le confi $\widehat{r}$ me lui- $\widehat{mê}$ me en rappelant en Q18 que
-
-$e_{z} = cos\theta e_{r} - sin\theta e_{\theta}$. Vérification immédiate : le trièdre $(e_{r},e_{\theta},e_{\varphi})$ doit être direct.
-$\widehat \widehat \widehat \widehat \widehat \widehat$
+dessiner $(\widehat{e}_{r},\widehat{e}_{\theta},\widehat{e}_{\varphi})$ à l'origine au lieu de $M$ (la base sphérique n'a de sens qu'au point courant),
+et orienter $\widehat{e}_{\theta}$ « vers le haut ». Ici $\theta$ est compté **depuis** $\widehat{e}_{z}$, donc $\widehat{e}_{\theta}$ pointe vers l'équateur, c'està-dire vers le bas dès que $\theta < \pi/2$ — l'énoncé le confirme lui-même en rappelant en Q18 que
+$\widehat{e}_{z} = cos\theta \widehat{e}_{r} - sin\theta \widehat{e}_{\theta}$. Vérification immédiate : le trièdre $(\widehat{e}_{r},\widehat{e}_{\theta},\widehat{e}_{\varphi})$ doit être direct.
 
 **Question 2**
 
 **Stratégie.** Champ d'une charge ponctuelle : résultat de cours, à donner avec le signe correct.
-est **Rédaction.** L'électron porte la charge $q = -e$ ( $e > 0$). Le champ créé en $M$ tel que $-O-M\rightarrow = r e\widehat_{r}$
-
-$E\vec(M) = \frac{-e}{4\pi\varepsilon_{0} r^{2}} e_{r} = -\frac{\chi}{r^{2}} e_{r}$ avec $\chi = \frac{e}{4\pi\varepsilon_{0}}.$
-$\widehat \widehat$
+$--\rightarrow$
+**Rédaction.** L'électron porte la charge $q = -e$ ( $e > 0$). Le champ créé en $M$ tel que $OM = r \widehat{e}_{r}$
+est
+$\vec{E}(M) = \frac{-e}{4\pi\varepsilon_{0} r^{2}} \widehat{e}_{r} = -\frac{\chi}{r^{2}} \widehat{e}_{r}$ avec $\chi = \frac{e}{4\pi\varepsilon_{0}}.$
 
 Le champ est radial et rentrant : il est dirigé vers l'électron, comme il se doit pour une charge
 négative. $\square$
@@ -105,7 +102,7 @@ sphérique, aucun autre découpage n'est utile. Le point de la question est la d
 
 **Rédaction.** La densité volumique d'énergie électrique s'écrit
 
-$w = \frac{1}{2} \varepsilon_{0} E\vec \cdot E\vec = \frac{1}{2} \varepsilon_{0}E^{2}$ soit ici $w(r) = \frac{\varepsilon_{0}}{2} \frac{e^{2}}{16\pi^{2}\varepsilon^{2}r^{4}} = \frac{e^{2}}{32\pi^{2}\varepsilon_{0} r^{4}}.$
+$w = \frac{1}{2} \varepsilon_{0} \vec{E} \cdot \vec{E} = \frac{1}{2} \varepsilon_{0}E^{2}$ soit ici $w(r) = \frac{\varepsilon_{0}}{2} \frac{e^{2}}{16\pi^{2}\varepsilon^{2}r^{4}} = \frac{e^{2}}{32\pi^{2}\varepsilon_{0} r^{4}}.$
 
 $0$
 Le champ ne dépend que de $r$ : on intègre sur des coquilles $d\tau = 4\pi r^{2}dr$,
@@ -122,8 +119,10 @@ voisinage immédiat de la charge, là où $E \sim 1/r^{2}$ n'est plus intégrabl
 donner une taille finie à l'électron. $\square$
 
 **Commentaire du correcteur.** Trois erreurs classiques. (i) Écrire $w = \frac{1}{2}\varepsilon_{0}E^{2}$ sans dire que
-c'est la densité volumique : la question demande explicitement « en fonction de $E\vec$ et $\varepsilon_{0}$ ». (ii)
-Cpdh'oiynnstcielqruuprereédt«aetlli'aoinnqt,uégpersaatsiloeunnd.ir(véieisir)uglNetae»tpdsaaesnpcsloudnsic.rleuroeù: l:'écn'eosntcéenéc $r$ rit $\rightarrow$ « $0$ C,opnacsluàrel»'i,ncfienqi,ueitapc'peesltletouunte lpehsreanses
+c'est la densité volumique : la question demande explicitement « en fonction de $\vec{E}$ et $\varepsilon_{0}$ ». (ii)
+Conclure « l'intégrale diverge » sans dire où : c'est en $r \rightarrow 0$, pas à l'infini, et c'est tout le sens
+physique de la question. (iii) Ne pas conclure : l'énoncé écrit « Conclure », ce qui appelle une phrase
+d'interprétation, pas un résultat de plus.
 
 **Question 4**
 
@@ -132,28 +131,32 @@ sur une sphère de rayon $r$, en distinguant $r < r_{e}$ et $r > r_{e}$. On repr
 la Q3, cette fois convergent, en n'oubliant pas la contribution intérieure.
 **Rédaction.** Symétries et invariances. La distribution (boule de rayon $r_{e}$, densité $\rho$ uniforme,
 centrée en $O$) est invariante par toute rotation autour de $O$ : elle est à symétrie sphérique. Tout plan
-contenant $O$ et $M$ est plan de symétrie de la distribution, donc $E\vec(M)$ appartient à leur intersection,
-la droite $(OM)$ : $E\vec = E(r)e_{r}$. L'invariance par rotation impose que $E$ ne dépende ni de $\theta$ ni de $\varphi$.
-$\widehat$
-Théorème de Gauss sur la sphère $\mathcal{S}_{r}$ de centre $O$ et de rayon $r$, orientée vers l'extérieur : $\int_{\mathcal{S}r}\int E\vec \cdot$
-$dS\vec = Q_{int}(r)/\varepsilon_{0}$ (surface fermée), soit $4\pi r^{2}E(r) = Q_{int}(r)/\varepsilon_{0}$. La charge totale vaut $-e$, donc
+contenant $O$ et $M$ est plan de symétrie de la distribution, donc $\vec{E}(M)$ appartient à leur intersection,
+la droite $(OM)$ : $\vec{E} = E(r)\widehat{e}_{r}$. L'invariance par rotation impose que $E$ ne dépende ni de $\theta$ ni de $\varphi$.
+Théorème de Gauss sur la sphère $\mathcal{S}_{r}$ de centre $O$ et de rayon $r$, orientée vers l'extérieur : $\int_{\mathcal{S}r}\int \vec{E} \cdot$
+$d\vec{S} = Q_{int}(r)/\varepsilon_{0}$ (surface fermée), soit $4\pi r^{2}E(r) = Q_{int}(r)/\varepsilon_{0}$. La charge totale vaut $-e$, donc
 $\rho = -3e/(4\pi r_{e}^{3})$ et $Q_{int}(r) = -e(r/r_{e})^{3}$ pour $r \leqslant r_{e}$, $Q_{int}(r) = -e$ pour $r \geqslant r_{e}$. D'où
 
-$E\vec(M) = -\frac{e}{4\pi\varepsilon_{0}} \frac{r}{r^{3}} e_{r} (r \leqslant r_{e}), E\vec(M) = -\frac{e}{4\pi\varepsilon_{0} r^{2}} e_{r} (r \geqslant r_{e}).$
-$e \widehat \widehat$
+$\vec{E}(M) = -\frac{e}{4\pi\varepsilon_{0}} \frac{r}{r^{3}} \widehat{e}_{r} (r \leqslant r_{e}), \vec{E}(M) = -\frac{e}{4\pi\varepsilon_{0} r^{2}} \widehat{e}_{r} (r \geqslant r_{e}).$
+
+$e$
 
 Le champ est continu en $r = r_{e}$ (la charge est répartie en volume, il n'y a pas de nappe surfacique)
 et nul en $O$.
 
 Énergie. On somme $w = \frac{1}{2}\varepsilon_{0}E^{2}$ sur les deux domaines :
 
-$W_{int} = \int_{0}^{re} \frac{\varepsilon_{0}}{2} \bigl(\frac{er}{4\pi\varepsilon_{0}r^{3}}_{e}\bigr)^{2} 4\pi r^{2} dr = \frac{e^{2}}{8\pi\varepsilon_{0}r^{6}}\int_{e 0}^{re} r^{4}dr = \frac{e^{2}}{40\pi\varepsilon_{0}r_{e}},$
+$\bigl( \bigr)^{2} 2 4$
+$W_{int} = \int_{0}^{re} \frac{\varepsilon_{0}}{2} \frac{er}{4\pi\varepsilon_{0}r^{3}} 4\pi r dr = \frac{e^{2}}{8\pi\varepsilon_{0}r^{6}}\int_{e 0}^{re} r dr = \frac{e^{2}}{40\pi\varepsilon_{0}r_{e}},$
 
-$W_{ext} = \int_{re}^{+\infty} \frac{\varepsilon_{0}}{2} \bigl(\frac{e}{4\pi\varepsilon_{0}r^{2}}\bigr)^{2} 4\pi r^{2} dr = \frac{e^{2}}{8\pi\varepsilon_{0}} \int_{re}^{+\infty} \frac{dr}{r^{2}} = \frac{e^{2}}{8\pi\varepsilon_{0}r_{e}}.$
+$e$
+$\bigl( \bigr)^{2} 2$
+$W_{ext} = \int_{re}^{+\infty} \frac{\varepsilon_{0}}{2} \frac{e}{4\pi\varepsilon_{0}r^{2}} 4\pi r dr = \frac{e^{2}}{8\pi\varepsilon_{0}} \int_{re}^{+\infty} \frac{dr}{r^{2}} = \frac{e^{2}}{8\pi\varepsilon_{0}r_{e}}.$
 
 Les deux intégrales convergent (en $0$ l'intégrande est $\propto r^{4}$, en $+\infty$ il est $\propto r^{-2}$). En sommant :
 
-$W_{e} = W_{int} + W_{ext} = \frac{e^{2}}{8\pi\varepsilon_{0}r_{e}} \bigl(1 + \frac{1}{5}\bigr) = \frac{3e^{2}}{20\pi\varepsilon_{0} r_{e}} = \frac{3}{5} \frac{e\chi}{r_{e}}$
+$W_{e} = W_{int} + W_{ext} = \frac{e^{2}}{8\pi\varepsilon_{0}r_{e}} 1 + \frac{1}{5} = \frac{3e^{2}}{20\pi\varepsilon_{0} r_{e}} = \frac{3}{5} \frac{e\chi}{r_{e}}$
+$\bigl( \bigr)$
 
 $\square$
 
@@ -209,15 +212,18 @@ la question.
 
 **Stratégie.** Restitution du postulat de Born. Il faut dire trois choses : c'est une densité, elle est
 volumique de probabilité, et elle est normalisée.
-paurétso **R** eun **é** rc **d** ed **a** e **c** d $M$ **t** e **io** l'v **n** éal**.** eucStterloonn :lelapopsrtoublaabtilditeé Bdoernle, t $\vert\Psi$ ro $($ u $M$ ve$,$ r $t)$ à $\vert^{2}$ l'eisntstlaantde $t$ nsdiaténsvoulnumvoiqluuemedeélpérmoebnabtailiirteé $d$ d $\tau$ e
-
+**Rédaction.** Selon le postulat de Born, $\vert\Psi(M,t)\vert^{2}$ est la densité volumique de probabilité de
+présence de l'électron : la probabilité de le trouver à l'instant $t$ dans un volume élémentaire $d\tau$
+autour de $M$ vaut
 $2$
 $\frac{dP(M,t) = \vert\Psi(M,t)\vert d\tau}{2}$
 
-La fonction d'onde est normalisée $p_{2}$ ar $\int_{-3}\int_{espace}\int \vert\Psi(M,t)\vert d\tau = 1$ (l'électron est quelque part avec
-cceormtiptuledxee),,nc'eesqtupiafisxme le'suunriatbélde.e $\vert\Psi\vert$ : $m$ . Seul le module carré a un sens physique : $\Psi$ elle-mêm $\square$ e,
+La fonction d'onde est normalisée par $\int_{-3}\int_{espace}\int \vert\Psi(M,t)\vert d\tau = 1$ (l'électron est quelque part avec
+certitude), ce qui fixe l'unité de $\vert\Psi\vert^{2}$ : $m$ . Seul le module carré a un sens physique : $\Psi$ elle-même,
+complexe, n'est pas mesurable. $\square$
 
-dneeullxe **C** m **o** de **m** éntat **m** i:ls **e** c **n**'qe **t** us **a** it **i** d **r** u **e** inset **d** ind **u** geun **c** e **o** sin **r** tt **r** é, **e** u **c** inl **t** ef **e** a **u** rué **r** tp**.** olDenisvreoelau«pmp $\vert\Psi$ eri $\vert$ s $é^{2}$ eléedms'tuelnnateaprirréoepb.oaLnbasielnitcoéormdmepaprliirsséaest.eionncee»t le'ustnfitaéux $md^{-}i^{3}$ mseonnstiolnes-
+**Commentaire du correcteur.** Dire « $\vert\Psi\vert^{2}$ est la probabilité de présence » est faux dimensionnellement : c'est une densité, il faut le volume élémentaire. La normalisation et l'unité $m^{-3}$ sont les
+deux détails qui distinguent une réponse apprise d'une réponse comprise.
 
 **Question 7**
 
@@ -229,7 +235,7 @@ et l'état lié étant de quantité de mouvement moyenne nulle, l'écart-type d'
 **Rédaction.** L'électron est localisé autour du noyau dans une région de taille $a$ : $\Delta x \simeq a$. La
 relation d'indétermination de Heisenberg sous la forme retenue par l'énoncé, $\Delta x\Delta p \simeq \hslash$, donne alors
 $\Delta p \simeq \hslash/a$.
-Dans un état lié stationnaire, l'électron ne dérive pas : $\langle\vec{p}\rangle = \vec0$. L'écart-type de l'impulsion vaut
+Dans un état lié stationnaire, l'électron ne dérive pas : $\langle\vec{p}\rangle = \vec{0}$. L'écart-type de l'impulsion vaut
 donc $\Delta p = \surd\langle p^{2}\rangle - \langle p\rangle^{2} = \surd\langle p^{2}\rangle$ :
 $\simeq \frac{\hslash}{a}$
 $\sqrt{\langle p^{2}\rangle}$
@@ -239,7 +245,7 @@ L'énergie cinétique moyenne s'en déduit par $\mathcal{E}_{c} = p^{2}/2m_{e}$ 
 $\langle\mathcal{E}_{c}\rangle = \frac{\langle p^{2}\rangle}{2m_{e}} \simeq \frac{\hslash^{2}}{2m_{e} a^{2}}$
 
 $\square$
-**Commentaire du correcteur.** Le point à ne pas escamoter $\vec{p}\rangle = \vec0$ : sans lui, rien n'autorise
+**Commentaire du correcteur.** Le point à ne pas escamoter $\vec{p}\rangle = \vec{0}$ : sans lui, rien n'autorise
 $\frac{est \langle}{\langle p^{2}\rangle}$
 à confondre l'écart-type $\Delta p$ et la valeur quadratique moyenne $\surd$ , et c'est précisément le pas que
 
@@ -273,11 +279,12 @@ pas négociable.
 vérifie qu'il s'agit bien d'un minimum (l'énoncé parle de « celle qui minimise »).
 **Rédaction.** Sur $]0,+\infty[$, la fonction $a \mapsto \langle\mathcal{E}_{m}\rangle(a)$ est dérivable et
 
-$\frac{d\langle\mathcal{E}_{m}\rangle}{da} = -\frac{\hslash^{2}}{m_{e} a^{3}} + \frac{e\chi}{a^{2}} = \frac{1}{a^{3}} \bigl(e\chi a - \frac{\hslash^{2}}{m_{e}}\bigr).$
+$\frac{d\langle\mathcal{E}_{m}\rangle}{da} = -\frac{\hslash^{2}}{m_{e} a^{3}} + \frac{e\chi}{a^{2}} = \frac{1}{a^{3}} e\chi a - \frac{\hslash^{2}}{m_{e}} .$
+$\bigl( \bigr)$
 
 Cette dérivée s'annule une seule fois, en $a = a_{0}$, elle est négative avant et positive après : $\langle\mathcal{E}_{m}\rangle$
-$+$ dé $\infty$ cr)o.îtOpnuiosbctireonîtt, $a_{0}$ est bien un minimum (global sur $]0,+\infty[$, car $\langle\mathcal{E}_{m}\rangle \rightarrow +\infty$ en $0^{+}$ et $\rightarrow 0^{-}$ en
-
+décroît puis croît, $a_{0}$ est bien un minimum (global sur $]0,+\infty[$, car $\langle\mathcal{E}_{m}\rangle \rightarrow +\infty$ en $0^{+}$ et $\rightarrow 0^{-}$ en
+$+\infty$). On obtient
 $a_{0} = \frac{\hslash^{2}}{m_{e} e\chi} = \frac{4\pi\varepsilon_{0}\hslash}{m_{e} e^{2}}$
 $2$
 
@@ -293,9 +300,8 @@ qu'une inégalité qualitative suffit à fixer la taille de la matière ordinair
 
 $\vert\rangle_{0,}$
 $m$
-$\mathcal{E}\langle\vert\rangle/$
-
-$m$
+$\mathcal{E}\langle\vert$
+$\rangle/_{m}$
 $\mathcal{E}\langle 2 2$
 $+\hslash /2m_{e}a$
 
@@ -357,25 +363,27 @@ facteur $(1/137)^{2}$, ce qui justifie a posteriori le traitement non relativist
 **Question 11**
 
 **Stratégie.** Cours. On écrit les quatre équations de Maxwell dans le vide sans charge ni courant,
-on prend le rotationnel de Maxwell-Faraday et on utilise l'identité $r\vec ot(r\vec otA\vec) = gr\vec ad(divA\vec) - \Delta\vec A\vec$
+on prend le rotationnel de Maxwell-Faraday et on utilise l'identité $r\vec{o}t(r\vec{o}t\vec{A}) = g\vec{ra}d(div\vec{A}) - \vec{\Delta}\vec{A}$
 fournie en données.
-**Rédaction.** Dans le vide ( $\rho = 0$, $\vec j = \vec0$) :
+**Rédaction.** Dans le vide ( $\rho = 0$, $\vec{j} = \vec{0}$) :
 
-$div E\vec = 0$ (Maxwell-Gauss)$, div B\vec = 0$ (Maxwell-Thomson)$,$
+$div \vec{E} = 0$ (Maxwell-Gauss)$, div \vec{B} = 0$ (Maxwell-Thomson)$,$
 
-$r\vec otE\vec = -\frac{\partial B\vec}{\partial t}$ (Maxwell-Faraday)$, r\vec otB\vec = \mu_{0}\varepsilon_{0}\frac{\partial E\vec}{\partial t}$ (Maxwell-Ampère)$.$
+$r\vec{o}t\vec{E} = -\frac{\partial B\vec}{\partial t}$ (Maxwell-Faraday)$, r\vec{o}t\vec{B} = \mu_{0}\varepsilon_{0}\frac{\partial E\vec}{\partial t}$ (Maxwell-Ampère)$.$
 
-Prenons le rotationnel de Maxwell-Faraday. D'une part, avec l'identité donnée et $div E\vec = 0$ :
-$r\vec ot(r\vec otE\vec) = gr\vec ad(divE\vec) - \Delta\vec E\vec = -\Delta\vec E\vec$. D'autre part, les champs étant supposés de classe $\mathcal{C}^{2}$,
-on intervertit les dérivations spa $\Bigl($ tiale et $\Bigr)$ temporelle :
-$r\vec ot -\frac{\partial B\vec}{\partial t} = -\frac{\partial}{\partial t} \Bigl(r\vec otB\vec\Bigr) = -\mu_{0}\varepsilon_{0}\frac{\partial^{2}E\vec}{\partial t^{2}}.$
+Prenons le rotationnel de Maxwell-Faraday. D'une part, avec l'identité donnée et $div \vec{E} = 0$ :
+$r\vec{o}t(r\vec{o}t\vec{E}) = g\vec{ra}d(div\vec{E}) - \vec{\Delta}\vec{E} = -\vec{\Delta}\vec{E}$. D'autre part, les champs étant supposés de classe $\mathcal{C}^{2}$,
+on intervertit les dérivations spatiale et temporelle :
+$\Bigl( \Bigr)$
+$r\vec{o}t -\frac{\partial B\vec}{\partial t} = -\frac{\partial}{\partial t} r\vec{o}t\vec{B} = -\mu_{0}\varepsilon_{0}\frac{\partial^{2}E\vec}{\partial t^{2}}.$
+$\Bigl( \Bigr)$
 
 En égalant :
-$\Delta\vec E\vec - \frac{1}{c^{2}} \frac{\partial^{2}E\vec}{\partial t^{2}} = \vec0$ avec $c = \sqrt{0 0}\frac{1}{\mu \varepsilon}$
+$\vec{\Delta}\vec{E} - \frac{1}{c^{2}} \frac{\partial^{2}E\vec}{\partial t^{2}} = \vec{0}$ avec $c = \sqrt{0 0}\frac{1}{\mu \varepsilon}$
 
 Nom. C'est l'équation de d'Alembert (équation d'onde non dispersive).
 Réversibilité temporelle. L'équation ne contient que la dérivée seconde en temps : le changement
-$t \mapsto -t$ laisse $\partial^{2}/\partial t^{2}$ invariant, donc si $E\vec(M,t)$ est solution, $E\vec(M,-t)$ l'est aussi. L'équation est
+$t \mapsto -t$ laisse $\partial^{2}/\partial t^{2}$ invariant, donc si $\vec{E}(M,t)$ est solution, $\vec{E}(M,-t)$ l'est aussi. L'équation est
 **réversible**. (Il en irait autrement d'une équation de diffusion, du premier ordre en temps, qui elle
 est irréversible.)
 Autre domaine. On rencontre la même équation en **acoustique** : la surpression $p_{1}(M,t)$ dans un
@@ -388,68 +396,66 @@ transversal $y(x,t)$ d'une corde vibrante, avec $c = \surd T/\mu$.) $\square$
 
 **Commentaire du correcteur.** L'énoncé pose cinq questions en une : équations, équation de
 propagation, nom, réversibilité, analogie. Une copie qui n'en traite que trois perd les deux autres, et
-ce sont les plus rapides. Deux points techniques : il faut invoquer $div E\vec = 0$ pour tuer le terme de
+ce sont les plus rapides. Deux points techniques : il faut invoquer $div \vec{E} = 0$ pour tuer le terme de
 gradient (sinon l'équation obtenue est fausse en présence de charges), et il faut justifier l'interversion
 des dérivées — c'est le théorème de Schwarz, qui suppose la régularité des champs.
 
 **Question 12**
 
 **Stratégie.** On lit la structure de l'onde sur la phase $\omega t - kz$, puis on injecte l'expression dans
-l'équation de d'Alembert pour obtenir la relation de dispersion. On n'oublie pas de vérifier $div E\vec = 0$,
+l'équation de d'Alembert pour obtenir la relation de dispersion. On n'oublie pas de vérifier $div \vec{E} = 0$,
 qui est une contrainte indépendante.
 
 **Rédaction.** Direction de propagation. La phase est $\phi = \omega t-kz$ ; à phase constante, $z$ croît avec
-$t$ (puisque $k > 0$ et $\omega > 0$). L'onde se propage **selon** $+e_{z}$.
-$\widehat$
-Polarisation. Le champ garde une direction fixe, $e_{x}$, et son amplitude est une sinusoïde réelle :
-la polarisation est **rectiligne, selon** $e_{x}$. $\widehat$
-$\widehat$
+$t$ (puisque $k > 0$ et $\omega > 0$). L'onde se propage **selon** $+\widehat{e}_{z}$.
+Polarisation. Le champ garde une direction fixe, $\widehat{e}_{x}$, et son amplitude est une sinusoïde réelle :
+la polarisation est **rectiligne, selon** $\widehat{e}_{x}$.
 Pourquoi une O.P.P.H. **Plane** : la phase ne dépend de la position que par $z$, donc les surfaces
 équiphases sont les plans $z =$ cte, sur lesquels le champ est uniforme (il ne dépend ni de $x$ ni de $y$).
 **Progressive** : le champ ne dépend de $z$ et $t$ que par la combinaison $t - z/c$ (une fois la relation
 de dispersion établie), donc le profil se translate sans déformation. **Harmonique** : la dépendance
 temporelle est sinusoïdale à une unique pulsation $\omega$.
 $2$
-Relation de dispersion. $E\vec = E_{0} cos(\omega t - kz)e_{x}$ ne dépend que de $z$ et $t$, donc $\Delta\vec E\vec = \frac{\partial E_{x}}{\partial z^{2}}e_{x} =$
-$\widehat \widehat$
-$-k^{2}E_{0} cos(\omega t - kz)e_{x}$ et $\frac{\partial^{2}E\vec}{\partial t^{2}} = -\omega^{2}E_{0} cos(\omega t - kz)e_{x}$. L'équation de d'Alembert impose donc,
-pour tout $(z,t)$, $\bigl(-k^{\widehat{2}} + \omega^{2}/c^{2}\bigr)E_{0} cos(\omega t - kz) = 0$, soi $\widehat$ t
+Relation de dispersion. $\vec{E} = E_{0} cos(\omega t - kz)\widehat{e}_{x}$ ne dépend que de $z$ et $t$, donc $\vec{\Delta}\vec{E} = \frac{\partial E_{x}}{\partial z^{2}}\widehat{e}_{x} =$
+
+$-k^{2}E_{0} cos(\omega t - kz)\widehat{e}_{x}$ et $\frac{\partial^{2}E\vec}{\partial t^{2}} = -\omega^{2}E_{0} cos(\omega t - kz)\widehat{e}_{x}$. L'équation de d'Alembert impose donc,
+
+pour tout $(z,t)$, $\bigl(-k^{2} + \omega^{2}/c^{2}\bigr)E_{0} cos(\omega t - kz) = 0$, soit
 
 $k^{2} = \frac{\omega^{2}}{c^{2}}$ et, puisque $k > 0$ et $\omega > 0, k = \frac{\omega}{c}$
 
-Il faut de plus vérifier Maxwell-Gauss : $div E\vec = \partial E_{x}/\partial x = 0$ puisque $E_{x}$ ne dépend pas de $x$ — la
+Il faut de plus vérifier Maxwell-Gauss : $div \vec{E} = \partial E_{x}/\partial x = 0$ puisque $E_{x}$ ne dépend pas de $x$ — la
 condition est satisfaite, la solution est bien acceptable. La relation $\omega = ck$ est linéaire : la vitesse de
 phase $v_{\phi} = \omega/k = c$ est indépendante de $\omega$, le vide est non dispersif. $\square$
 
-**Commentaire du correcteur.** L'oubli fréquent est $div E\vec = 0$ : ici elle est satisfaite d'office,
-mais c'est justement parce que $E\vec$ est transverse à $e_{z}$ ; si l'on avait proposé $E\vec = E_{0} cos(\omega t-kz)e_{z}$, la
-même équation de d'Alembert serait vérifiée et p $\widehat{o}$ urtant l'onde serait inacceptable. Il faut do $\widehat{n}$ c le
-
+**Commentaire du correcteur.** L'oubli fréquent est $div \vec{E} = 0$ : ici elle est satisfaite d'office,
+mais c'est justement parce que $\vec{E}$ est transverse à $\widehat{e}_{z}$ ; si l'on avait proposé $\vec{E} = E_{0} cos(\omega t-kz)\widehat{e}_{z}$, la
+même équation de d'Alembert serait vérifiée et pourtant l'onde serait inacceptable. Il faut donc le
 dire. Second point : « Vérifier qu'elle est acceptable à condition que » appelle une double implication
 de fait — on montre que la relation de dispersion est nécessaire et suffisante; il suffit ici d'exhiber
 l'équivalence, l'annulation devant valoir pour tout $(z,t)$.
 
 **Question 13**
 
-**Stratégie.** On obtient $B\vec$ par Maxwell-Faraday, en intégrant en temps. La constante d'intégration
+**Stratégie.** On obtient $\vec{B}$ par Maxwell-Faraday, en intégrant en temps. La constante d'intégration
 (champ statique superposé) est nulle pour une onde.
-**Rédaction.** Pour $E\vec = E_{x}(z,t)e_{x}$,
-$r\vec otE\vec = \bigl(\frac{\partial E_{z}}{\partial y} - \frac{\partial E_{y}}{\partial z}\bigr)e\widehat_{x}+\bigl(\frac{\partial E_{x}}{\partial z} \widehat- \frac{\partial E_{z}}{\partial x}\bigr)e\widehat_{y}+\bigl(\frac{\partial E_{y}}{\partial x} - \frac{\partial E_{x}}{\partial y}\bigr)e\widehat_{z} = \frac{\partial E_{x}}{\partial z} e\widehat_{y} = k E_{0} sin(\omega t-kz)e\widehat_{y}.$
+**Rédaction.** Pour $\vec{E} = E_{x}(z,t)\widehat{e}_{x}$,
 
-Maxwell-Faraday donne alors $\frac{\partial B\vec}{\partial t} = -kE_{0} sin(\omega t - kz)e_{y}$, qui s'intègre en $B\vec = \frac{kE_{0}}{\omega} cos(\omega t - kz)e_{y}$
-$\widehat$
-(la constante d'intégration, champ statique, est nulle p $\widehat{ou}$ r une onde). Avec $k/\omega = 1/c$ :
+$\bigl( \bigr) \bigl( \bigr) \bigl( \bigr)$
+$r\vec{o}t\vec{E} = \frac{\partial E_{z}}{\partial y} - \frac{\partial E_{y}}{\partial z} \widehat{e}_{x}+ \frac{\partial E_{x}}{\partial z} - \frac{\partial E_{z}}{\partial x} \widehat{e}_{y}+ \frac{\partial E_{y}}{\partial x} - \frac{\partial E_{x}}{\partial y} \widehat{e}_{z} = \frac{\partial E_{x}}{\partial z} \widehat{e}_{y} = k E_{0} sin(\omega t-kz)\widehat{e}_{y}.$
 
-$B\vec(M,t) = \frac{E_{0}}{c} cos(\omega t - kz)e_{y} = \frac{e_{z} \wedge E\vec(M,t)}{c}\widehat$
-$\widehat$
+Maxwell-Faraday donne alors $\frac{\partial B\vec}{\partial t} = -kE_{0} sin(\omega t - kz)\widehat{e}_{y}$, qui s'intègre en $\vec{B} = \frac{kE_{0}}{\omega} cos(\omega t - kz)\widehat{e}_{y}$
+
+(la constante d'intégration, champ statique, est nulle pour une onde). Avec $k/\omega = 1/c$ :
+
+$\vec{B}(M,t) = \frac{E_{0}}{c} cos(\omega t - kz)\widehat{e}_{y} = \frac{e_{z} \wedge E\vec(M,t)}{c}\widehat$
 
 Caractéristiques de l'onde.
-— Onde **transverse électromagnétique** : $E\vec \perp e_{z}$ et $B\vec \perp e_{z}$ ; aucun des deux champs n'a de
-composante longitudinale. $\widehat \widehat$
-— $(E\vec,B\vec,e_{z})$ forme un trièdre **direct** et orthogonal; on a la structure locale de l'onde plane $B\vec =$
-$\vec k \wedge E\vec/\widehat{\omega}$ avec $\vec k = ke_{z}$.
-— Les deux champs so $\widehat{n}$ t **en phase** et de normes liées par $\Vert B\vec\Vert = \Vert E\vec\Vert/c$ (donc $B_{0} \ll E_{0}$ en unités
-
+— Onde **transverse électromagnétique** : $\vec{E} \perp \widehat{e}_{z}$ et $\vec{B} \perp \widehat{e}_{z}$ ; aucun des deux champs n'a de
+composante longitudinale.
+— $(\vec{E},\vec{B},\widehat{e}_{z})$ forme un trièdre **direct** et orthogonal; on a la structure locale de l'onde plane $\vec{B} =$
+$\vec{k} \wedge \vec{E}/\omega$ avec $\vec{k} = k\widehat{e}_{z}$.
+— Les deux champs sont **en phase** et de normes liées par $\Vert\vec{B}\Vert = \Vert\vec{E}\Vert/c$ (donc $B_{0} \ll E_{0}$ en unités
 SI, ce qui explique que la force magnétique de Lorentz soit négligeable devant la force électrique
 pour une charge non relativiste).
 
@@ -457,51 +463,46 @@ pour une charge non relativiste).
 $\square$
 
 $x$
-$E\vec$
+$\vec{E}$
 
 $z$
 
-$y B\vec$
-$(E\vec,B\vec,e_{z})$ direct, $\Vert B\vec\Vert = \Vert E\vec\Vert/c$
-$\widehat$
-**Figure 4** – Structure de l'O.P.P.H. à un instant donné : $E\vec$ selon $e_{x}$, $B\vec$ selon $e_{y}$, en phase, propagation
-selon $+e_{z}$. Les deux champs s'annulent aux mêmes abscisses, $\widehat{c}$ e qui est $\widehat{la}$ signature du caractère
-progres $\widehat{sif}$ (une onde stationnaire les mettrait en quadrature).
+$y \vec{B}$
+$(\vec{E},\vec{B},\widehat{e}_{z})$ direct, $\Vert\vec{B}\Vert = \Vert\vec{E}\Vert/c$
+
+**Figure 4** – Structure de l'O.P.P.H. à un instant donné : $\vec{E}$ selon $\widehat{e}_{x}$, $\vec{B}$ selon $\widehat{e}_{y}$, en phase, propagation
+selon $+\widehat{e}_{z}$. Les deux champs s'annulent aux mêmes abscisses, ce qui est la signature du caractère
+progressif (une onde stationnaire les mettrait en quadrature).
 
 **Commentaire du correcteur.** L'erreur mécanique la plus fréquente est le calcul du rotationnel :
-pour $E\vec = E_{x}(z)e_{x}$, le résultat est $+\partial_{z}E_{x} e_{y}$ et non $-\partial_{z}E_{x} e_{y}$. Le contrôle est immédiat et doit être
-fait : le trièdre $\widehat{(E}\vec,B\vec,e_{z})$ obtenu doit êtr $\widehat{e}$ direct, ici $e_{x} \wedge \widehat{e_{y}} = e_{z}$. Autre exigence : « Résumer les
-principales caractérist $\widehat{iq}$ ues » n'est pas une invitation $\widehat$ à la $\widehat$ para $\widehat{p}$ hrase — on attend transversalité,
-
+pour $\vec{E} = E_{x}(z)\widehat{e}_{x}$, le résultat est $+\partial_{z}E_{x} \widehat{e}_{y}$ et non $-\partial_{z}E_{x} \widehat{e}_{y}$. Le contrôle est immédiat et doit être
+fait : le trièdre $(\vec{E},\vec{B},\widehat{e}_{z})$ obtenu doit être direct, ici $\widehat{e}_{x} \wedge \widehat{e}_{y} = \widehat{e}_{z}$. Autre exigence : « Résumer les
+principales caractéristiques » n'est pas une invitation à la paraphrase — on attend transversalité,
 trièdre direct, phase, rapport des normes.
 
 **Question 14**
 
-**Stratégie.** Vecteur de Poynting $\Pi\vec = E\vec \wedge B\vec/\mu_{0}$, puis moyenne temporelle en utilisant $\langle cos^{2}\rangle =$
+**Stratégie.** Vecteur de Poynting $\vec{\Pi} = \vec{E} \wedge \vec{B}/\mu_{0}$, puis moyenne temporelle en utilisant $\langle cos^{2}\rangle =$
 $1/2$, puis flux à travers $\mathscr{S}$ .
 
 **Rédaction.**
 
-$\Pi\vec = \frac{E\vec \wedge B\vec}{\mu_{0}} = \frac{1}{\mu_{0}} E_{0} cos(\omega t - kz) \frac{E_{0}}{c} cos(\omega t - kz)(e_{x} \wedge e_{y})$
-$\widehat \widehat$
+$\vec{\Pi} = \frac{E\vec \wedge B\vec}{\mu_{0}} = \frac{1}{\mu_{0}} E_{0} cos(\omega t - kz) \frac{E_{0}}{c} cos(\omega t - kz)(\widehat{e}_{x} \wedge \widehat{e}_{y})$
 
 $2 2 2 2$
-$\Pi\vec (M,t) = \frac{E_{0}}{\mu_{0}c} cos (\omega t - kz)e_{z} = \varepsilon_{0} cE_{0} cos (\omega t - kz)e_{z}$
-$\widehat \widehat$
+$\vec{\Pi}(M,t) = \frac{E_{0}}{\mu_{0}c} cos (\omega t - kz)\widehat{e}_{z} = \varepsilon_{0} cE_{0} cos (\omega t - kz)\widehat{e}_{z}$
 
 (on a utilisé $\mu_{0}\varepsilon_{0}c^{2} = 1$, donc $1/\mu_{0}c = \varepsilon_{0}c$). Le vecteur de Poynting est dirigé selon la propagation,
 et de signe constant : l'onde transporte l'énergie uniquement vers les $z$ croissants.
-La moyenne temporelle de $cos^{2}$ sur une période vaut $1/2$, donc $\langle\Pi\vec \rangle = \frac{1}{2}\varepsilon_{0}cE_{0}^{2} e_{z}$. La surface $\mathscr{S}$
-étant orthogonale à $e_{z}$ et orientée selon $e_{z}$, $\Pi\vec$ y est uniforme et le flux vaut $\widehat$
-$\widehat$
+La moyenne temporelle de $cos^{2}$ sur une période vaut $1/2$, donc $\langle\vec{\Pi}\rangle = \frac{1}{2}\varepsilon_{0}cE_{0}^{2} \widehat{e}_{z}$. La surface $\mathscr{S}$
+étant orthogonale à $\widehat{e}_{z}$ et orientée selon $e_{z}$, $\vec{\Pi}$ y est uniforme et le flux vaut
 $\frac{\widehat}{\vec 2}$
-$\langle\mathcal{P}\rangle = \langle\Pi\rangle \cdot \mathscr{S} e_{z} = \frac{1}{2} \varepsilon_{0} cE_{0} \mathscr{S}$
-$\widehat$
+$\langle\mathcal{P}\rangle = \langle\Pi\rangle \cdot \mathscr{S} \widehat{e}_{z} = \frac{1}{2} \varepsilon_{0} cE_{0} \mathscr{S}$
 
 $\square$
 
 **Commentaire du correcteur.** $\langle cos^{2}\rangle = 1/2$ : le facteur $1/2$ est le plus oublié de tout l'électromagnétisme. Vérification dimensionnelle recommandée : $\varepsilon_{0}cE_{0}^{2}$ est en $F \cdot m^{-1} \cdot m \cdot s^{-1} \cdot V^{2} \cdot m^{-2} =$
-$W \cdot m^{-2}$, donc $\langle\mathcal{P}\rangle$ est bien une puissance. Attention enfin à ne pas confondre $\langle\Pi\vec \rangle$ (surfacique) et
+$W \cdot m^{-2}$, donc $\langle\mathcal{P}\rangle$ est bien une puissance. Attention enfin à ne pas confondre $\langle\vec{\Pi}\rangle$ (surfacique) et
 $\langle\mathcal{P}\rangle$ (intégrée) : l'énoncé demande la seconde, en fonction de $\mathscr{S}$ .
 
 **Question 15**
@@ -525,109 +526,102 @@ macroscopique.
 **Question 16**
 
 **Stratégie.** Le cœur de la partie II. On compte les photons contenus dans le cylindre de longueur
-$cdt$ s'appuyant sur $\mathscr{S}$ , on identifie l'énergie qui traverse $\mathscr{S}$ au flux de $\Pi\vec$ , puis on donne à chaque
+$cdt$ s'appuyant sur $\mathscr{S}$ , on identifie l'énergie qui traverse $\mathscr{S}$ au flux de $\vec{\Pi}$, puis on donne à chaque
 photon son impulsion $\mathcal{E}_{\gamma}/c$ (masse nulle) pour construire la densité volumique d'impulsion.
-**Rédaction.** Énergie traversant $\mathscr{S}$ . Pendant $dt$, les photons qui franchissent $\mathscr{S}$ sont ceux contenus dans le cylindre de base $\mathscr{S}$ et de longueur $cdt$ (tous se déplacent à $c$ selon $e_{z}$), soit $n_{\gamma} \mathscr{S} cdt$
-photons. D'où $\widehat$
-
+**Rédaction.** Énergie traversant $\mathscr{S}$ . Pendant $dt$, les photons qui franchissent $\mathscr{S}$ sont ceux contenus dans le cylindre de base $\mathscr{S}$ et de longueur $cdt$ (tous se déplacent à $c$ selon $\widehat{e}_{z}$), soit $n_{\gamma} \mathscr{S} cdt$
+photons. D'où
 $\delta\mathcal{E} = n_{\gamma} h\nu \mathscr{S} cdt$
 
 Lien avec le vecteur de Poynting. Par définition du vecteur de Poynting, l'énergie électromagnétique
-traversant $\mathscr{S}$ pendant $dt$ vaut $\delta\mathcal{E} = \langle\Pi\vec \rangle\cdot\mathscr{S} e_{z} dt = \Vert\langle\Pi\vec \rangle\Vert\mathscr{S} dt$. En identifiant les deux expressions :
+traversant $\mathscr{S}$ pendant $dt$ vaut $\delta\mathcal{E} = \langle\vec{\Pi}\rangle\cdot\mathscr{S} e_{z} dt = \Vert\langle\vec{\Pi}\rangle\Vert\mathscr{S} dt$. En identifiant les deux expressions :
 $\frac{\widehat}{\Vert\langle\Pi\vec \rangle\Vert = n_{\gamma} h\nu c}$
 
-c'est-à-dire : la densité volumique d'énergie électromagnétique $u = \Vert\langle\Pi\vec \rangle\Vert/c$ vaut $n_{\gamma}h\nu$, ce qui était
+c'est-à-dire : la densité volumique d'énergie électromagnétique $u = \Vert\langle\vec{\Pi}\rangle\Vert/c$ vaut $n_{\gamma}h\nu$, ce qui était
 attendu.
 $\sqrt{p\vec \cdot p\vec c^{2} + m^{2}c^{4}}$
 Densité volumique d'impulsion. Le photon est de masse nulle : la relation $\mathcal{E} =$
 donne avec $m = 0$
-$\mathcal{E}_{\gamma} = \Vert\vec{p}_{\gamma}\Vert c =\Rightarrow \vec{p}_{\gamma} = \frac{h\nu}{c} e_{z}$
-$\widehat$
+$\mathcal{E}_{\gamma} = \Vert\vec{p}_{\gamma}\Vert c =\Rightarrow \vec{p}_{\gamma} = \frac{h\nu}{c} \widehat{e}_{z}$
+
 (la direction est celle de la propagation). En multipliant par le nombre de photons par unité de
 volume :
-$\vec{p}_{\gamma,vol} = n_{\gamma} \frac{h\nu}{c} e_{z} = \frac{\Vert\langle\Pi\vec \rangle\Vert}{c^{2}} e_{z} = \frac{\langle\Pi\vec \rangle}{c^{2}} = \frac{\langle E\vec \wedge B\vec\rangle}{\mu_{0}c^{2}}.$
-$\widehat \widehat$
+$\vec{p}_{\gamma,vol} = n_{\gamma} \frac{h\nu}{c} \widehat{e}_{z} = \frac{\Vert\langle\Pi\vec \rangle\Vert}{c^{2}} \widehat{e}_{z} = \frac{\langle\Pi\vec \rangle}{c^{2}} = \frac{\langle E\vec \wedge B\vec\rangle}{\mu_{0}c^{2}}.$
+
 Comme $\mu_{0}c^{2} = 1/\varepsilon_{0}$, on identifie
 
-$\vec{p}_{\gamma,vol} = \xi E\vec \wedge B\vec$ avec $\xi = \varepsilon_{0} = \frac{1}{\mu_{0}c^{2}}$
+$\vec{p}_{\gamma,vol} = \xi \vec{E} \wedge \vec{B}$ avec $\xi = \varepsilon_{0} = \frac{1}{\mu_{0}c^{2}}$
 
 Interprétation. Le champ électromagnétique n'est pas seulement un réservoir d'énergie : il possède
-une impulsion répartie en volume, de densité $\varepsilon_{0}E\vec \wedge B\vec = \Pi\vec /c^{2}$. C'est ce résultat, et lui seul, qui
+une impulsion répartie en volume, de densité $\varepsilon_{0}\vec{E} \wedge \vec{B} = \vec{\Pi}/c^{2}$. C'est ce résultat, et lui seul, qui
 permettra de dénouer le paradoxe de la partie II.B. $\square$
 
 **Commentaire du correcteur.** Le raisonnement du « cylindre $cdt$ » doit être écrit : c'est lui
 qui fait apparaître le facteur $c$, et c'est ce facteur $c$ qui, combiné à $p = \mathcal{E}/c$, produit le $1/c^{2}$ final. Une
 copie qui écrit directement $\delta\mathcal{E} = n_{\gamma}h\nu \mathscr{S}$ (sans $cdt$) obtient une équation dimensionnellement fausse
 et un $\xi$ faux. Attention aussi à la moyenne : $n_{\gamma}$ désigne un nombre moyen par unité de volume, donc
-c'est $\langle\Pi\vec \rangle$ qui lui est relié; la relation $\vec{p}_{vol} = \varepsilon_{0}E\vec \wedge B\vec$ vaut, elle, instantanément.
+c'est $\langle\vec{\Pi}\rangle$ qui lui est relié; la relation $\vec{p}_{vol} = \varepsilon_{0}\vec{E} \wedge \vec{B}$ vaut, elle, instantanément.
 
 **II.B — Mise en rotation d'une coquille par extinction d'un moment magnétique**
 
 **Question 17**
 
-**Stratégie.** On raisonne sur la source réelle, la spire de courant d'axe $(O,e_{z})$, et non sur le
-vecteur $\vec{s}$ (qui est un pseudo-vecteur : lui appliquer directement les règles de sym $\widehat{ét}$ rie conduit à des
-
+**Stratégie.** On raisonne sur la source réelle, la spire de courant d'axe $(O,\widehat{e}_{z})$, et non sur le
+vecteur $\vec{s}$ (qui est un pseudo-vecteur : lui appliquer directement les règles de symétrie conduit à des
 contresens). On énonce les invariances, puis les plans de symétrie et d'antisymétrie des courants,
 puis on applique le principe de Curie au champ électrique induit, qui est un vrai vecteur.
-**Rédaction.** La source. Le moment $\vec{s}(t) = s(t)e_{z}$ est créé par une petite spire circulaire de centre
-$O$, contenue dans le plan $(O,e_{x},e_{y})$ et d'axe $(O,e\widehat{z)}$, parcourue par un courant $i(t)$.
-$\widehat \widehat \widehat$
-Invariance. La spire est invariante par toute rotation autour de $(O,e_{z})$ : aucune grandeur créée
-par elle ne dépend de $\varphi$. $\widehat$
-
+**Rédaction.** La source. Le moment $\vec{s}(t) = s(t)\widehat{e}_{z}$ est créé par une petite spire circulaire de centre
+$O$, contenue dans le plan $(O,\widehat{e}_{x},\widehat{e}_{y})$ et d'axe $(O,\widehat{e}_{z})$, parcourue par un courant $i(t)$.
+Invariance. La spire est invariante par toute rotation autour de $(O,\widehat{e}_{z})$ : aucune grandeur créée
+par elle ne dépend de $\varphi$.
 Plans remarquables des courants.
-— Tout plan contenant l'axe $(O,e_{z})$ — par exemple le plan méridien $\Pi^{\ast} = (O,e_{r},e_{z})$ passant par $M$
-— transforme la spire en elle-m $\widehat{ê}$ me mais inverse le sens du courant : c'est un $\widehat{p}$ la $\widehat{n}$ d' **antisymétrie**
-
+— Tout plan contenant l'axe $(O,\widehat{e}_{z})$ — par exemple le plan méridien $\Pi^{\ast} = (O,\widehat{e}_{r},\widehat{e}_{z})$ passant par $M$
+— transforme la spire en elle-même mais inverse le sens du courant : c'est un plan d' **antisymétrie**
 de la distribution de courants.
-— Le plan de la spire $(O,e_{x},e_{y})$ laisse le courant invariant : c'est un plan de **symétrie** des courants.
-$\widehat \widehat$
+— Le plan de la spire $(O,\widehat{e}_{x},\widehat{e}_{y})$ laisse le courant invariant : c'est un plan de **symétrie** des courants.
 Principe de Curie. Le champ électrique induit est un vrai vecteur (vecteur polaire), engendré
 par la même distribution de courants. Les symétries des causes se retrouvent dans les effets :
-— $M$ appartient au plan d'antisymétrie $\Pi^{\ast} = (O,e_{r},e_{z})$; un vrai vecteur créé par une distribution
-admettant $\Pi^{\ast}$ comme plan d'antisymétrie est, $\widehat{e}$ n $\widehat{t}$ out point de $\Pi^{\ast}$, **orthogonal** à ce plan. Or
-— L $\Pi'^{\ast}$ inevsatrieanngceendpraér proatra $($ t $e\widehat{io}^{r}$ n$,e\widehat{a}^{\theta})$ ut:oduorndce $E\vec(O(M,e\widehat,_{z}t\right)$ ienstterpdoirttétopuatre $e\widehat{d}^{\varphi}$ é.pendance en $\varphi$.
-
+— $M$ appartient au plan d'antisymétrie $\Pi^{\ast} = (O,\widehat{e}_{r},\widehat{e}_{z})$; un vrai vecteur créé par une distribution
+admettant $\Pi^{\ast}$ comme plan d'antisymétrie est, en tout point de $\Pi^{\ast}$, **orthogonal** à ce plan. Or
+$\Pi^{\ast}$ est engendré par $(\widehat{e}_{r},\widehat{e}_{\theta})$ : donc $\vec{E}(M,t\right)$ est porté par $\widehat{e}_{\varphi}$.
+— L'invariance par rotation autour de $(O,\widehat{e}_{z}$ interdit toute dépendance en $\varphi$.
 Ainsi
-$E\vec(M,t) = E_{\varphi}(r,\theta,t)e_{\varphi}$
-$\widehat$
-Contrôle de cohérence. Le champ $B\vec$ donné par l'énoncé se réécrit, avec $\vec{s} = se_{z} = s(cos\theta e_{r}-sin\theta e_{\theta})$ :
-$\widehat \widehat \widehat$
-$B\vec(M,t) = \frac{\mu_{0} s(t)}{4\pi r^{3}}\bigl(2cos\theta e\widehat_{r} + sin\theta e\widehat_{\theta}\bigr),$
+$\vec{E}(M,t) = E_{\varphi}(r,\theta,t)\widehat{e}_{\varphi}$
 
-sans composante selon $e_{\varphi}$ et sans dépendance en $\varphi$ — exactement le comportement complémentaire
-attendu pour un pseud $\widehat{o}$-vecteur : $B\vec$ est contenu dans le plan d'antisymétrie des courants, là où $E\vec$
+Contrôle de cohérence. Le champ $\vec{B}$ donné par l'énoncé se réécrit, avec $\vec{s} = s\widehat{e}_{z} = s(cos\theta \widehat{e}_{r}-sin\theta \widehat{e}_{\theta})$ :
 
+$\vec{B}(M,t) = \frac{\mu_{0} s(t)}{4\pi r^{3}}\bigl(2cos\theta \widehat{e}_{r} + sin\theta \widehat{e}_{\theta}\bigr),$
+
+sans composante selon $\widehat{e}_{\varphi}$ et sans dépendance en $\varphi$ — exactement le comportement complémentaire
+attendu pour un pseudo-vecteur : $\vec{B}$ est contenu dans le plan d'antisymétrie des courants, là où $\vec{E}$
 lui est orthogonal. $\square$
 
 **Commentaire du correcteur.** La faute décisive est d'appliquer à $\vec{s}$ les règles valables pour
 un vecteur ordinaire : $\vec{s}$ est axial, et le plan qui « contient » $\vec{s}$ est justement celui où le courant
 s'inverse. C'est pour cela que l'énoncé conseille explicitement de « raisonner sur la spire de courant
 ». Deuxième exigence : l'énoncé demande de montrer l'indépendance en $\varphi$ — l'invariance par rotation
-doit être énoncée comme telle, ce n'est pas une évidence gratuite. Le calcul explicite de $B\vec$ dans la
+doit être énoncée comme telle, ce n'est pas une évidence gratuite. Le calcul explicite de $\vec{B}$ dans la
 base sphérique n'est pas demandé, mais il vaut d'être fait : il sert directement en Q18 et confirme la
 direction trouvée.
 
 **Question 18**
 
-**Stratégie.** La forme intégrale de Maxwell-Faraday relie la circulation de $E\vec$ le long de $\Gamma$ au flux
-de $B\vec$ à travers une surface quelconque s'appuyant sur $\Gamma$. Le choix de la calotte sphérique de rayon
-$a$ est le bon : $B\vec \cdot dS\vec$ n'y fait intervenir que la composante radiale, la seule simple.
+**Stratégie.** La forme intégrale de Maxwell-Faraday relie la circulation de $\vec{E}$ le long de $\Gamma$ au flux
+de $\vec{B}$ à travers une surface quelconque s'appuyant sur $\Gamma$. Le choix de la calotte sphérique de rayon
+$a$ est le bon : $\vec{B} \cdot d\vec{S}$ n'y fait intervenir que la composante radiale, la seule simple.
 
-**Rédaction.** Maxwell-Faraday. $r\vec otE\vec = -\frac{\partial B\vec}{\partial t}$. Pour un contour fermé $\Gamma$ fixe s'appuyant sur une
+**Rédaction.** Maxwell-Faraday. $r\vec{o}t\vec{E} = -\frac{\partial B\vec}{\partial t}$. Pour un contour fermé $\Gamma$ fixe s'appuyant sur une
 
 surface $\mathscr{S}$ orientée de manière cohérente (règle du tire-bouchon), le théorème de Stokes donne la
 
 forme intégrale
-$\oint_{\Gamma} E\vec \cdot d\vec\ell = -\frac{d}{dt} \int_{\mathscr{S}}\int B\vec \cdot dS\vec = -\frac{d\Phi}{dt}$
+$\vec{E} \cdot d\vec{\ell} = -\frac{d}{dt} \int_{\mathscr{S}}\int \vec{B} \cdot d\vec{S} = -\frac{d\Phi}{dt}$
+$\oint_{\Gamma}$
 
 (la dérivée temporelle peut sortir de l'intégrale car $\Gamma$ et $\mathscr{S}$ sont fixes).
-Flux à travers la calotte. $\Gamma$ est orienté selon $e_{\varphi}$ ; d'après la règle du tire-bouchon, la calotte $\mathscr{S}$
-qu'il faut retenir est celle qui contient le pôle nor $\widehat{d,}$ orientée par la normale sortante $e_{r}$. Sur la sphère
-$2 \prime \prime \prime \widehat \prime$
-de rayon $a$, $dS\vec = a sin\theta d\theta d\varphi e_{r}$, et d'après le calcul de la Q17 $B\vec \cdot e_{r} = \frac{\mu_{0}s(t)}{4\pi a^{3}} 2cos\theta$ . Ainsi
-$\widehat \widehat$
+Flux à travers la calotte. $\Gamma$ est orienté selon $\widehat{e}_{\varphi}$ ; d'après la règle du tire-bouchon, la calotte $\mathscr{S}$
+qu'il faut retenir est celle qui contient le pôle nord, orientée par la normale sortante $\widehat{e}_{r}$. Sur la sphère
+de rayon $a$, $d\vec{S} = a^{2} sin\theta^{\prime} d\theta^{\prime} d\varphi^{\prime} \widehat{e}_{r}$, et d'après le calcul de la Q17 $\vec{B} \cdot \widehat{e}_{r} = \frac{\mu_{0}s(t)}{4\pi a^{3}} 2cos\theta^{\prime}$. Ainsi
+
 $\theta \prime 2 \prime \prime \prime \prime \prime$
 $\Phi = \int_{0}^{2\pi}d\varphi\int_{0}^{\prime} \frac{\mu_{0}s(t)}{4\pi a^{3}} 2cos\theta a sin\theta d\theta = \frac{\mu_{0}s(t)}{a} \int_{0}^{\theta} cos\theta sin\theta d\theta .$
 
@@ -637,62 +631,60 @@ $\Phi = \frac{\mu_{0} s(t)}{2a} sin^{2} \theta =\Rightarrow n = 2$
 
 $\square$
 
-$z er$
-$\widehat$
+$z \widehat{e}r$
+
 calotte $\mathscr{S}$
 
 $\frac{\rho = asin\theta}{\theta}$
 $\Gamma$
 
 $a$
-$e_{\varphi}$
-$\widehat \vec{s}(t)$
+$\widehat{e}_{\varphi}$
+$\vec{s}(t)$
 
 $O$
 
 **Figure 5** – La coquille de rayon $a$, le dipôle $\vec{s}(t)$ en $O$ et le cercle $\Gamma$ tracé à la colatitude $\theta$, de
-rayon $\rho = asin\theta$, orienté selon $e_{\varphi}$. La surface de calcul du flux est la calotte $\mathscr{S}$ s'appuyant sur $\Gamma$ et
-contenant le pôle nord, orienté $\widehat{e}$ par $e_{r}$ conformément à la règle du tire-bouchon.
-$\widehat$
+rayon $\rho = asin\theta$, orienté selon $\widehat{e}_{\varphi}$. La surface de calcul du flux est la calotte $\mathscr{S}$ s'appuyant sur $\Gamma$ et
+contenant le pôle nord, orientée par $\widehat{e}_{r}$ conformément à la règle du tire-bouchon.
 
 **Commentaire du correcteur.** Trois pièges. (i) L'orientation : si l'on choisit la calotte sud
-(également valable), sa normale est $-e_{r}$ et le flux change de signe; le signe de $E_{\varphi}$ à la Q19 suivrait,
-mais la circulation de $E\vec$ changerait a $\widehat{u}$ ssi de signe et le résultat final serait identique. Il faut sim-
-
+(également valable), sa normale est $-\widehat{e}_{r}$ et le flux change de signe; le signe de $E_{\varphi}$ à la Q19 suivrait,
+mais la circulation de $\vec{E}$ changerait aussi de signe et le résultat final serait identique. Il faut sim-
 plement rester cohérent d'un bout à l'autre. (ii) Ne prendre que le terme en $2cos\theta$ : la composante
-$sin\theta e_{\theta}$ ne contribue pas au flux à travers une portion de sphère (elle est tangente), c'est précisément
-l'int $\widehat{ér}$ êt du choix de surface. (iii) La formule dipolaire est donnée « loin de $O$ » et on l'applique en
-
+$sin\theta \widehat{e}_{\theta}$ ne contribue pas au flux à travers une portion de sphère (elle est tangente), c'est précisément
+l'intérêt du choix de surface. (iii) La formule dipolaire est donnée « loin de $O$ » et on l'applique en
 $r = a$ : c'est licite parce que la spire génératrice est petite devant $a$ — cela mérite une ligne, l'énoncé
 encourageant à signaler les initiatives prises.
 
 **Question 19**
 
-**Stratégie.** On combine la direction trouvée en Q17 ( $E\vec = E_{\varphi}e_{\varphi}$, sans dépendance en $\varphi$) et le flux
-de la Q18 : la circulation le long de $\Gamma$ se calcule alors trivialemen $\widehat{t,}$ et l'équation de Maxwell-Faraday
+**Stratégie.** On combine la direction trouvée en Q17 ( $\vec{E} = E_{\varphi}\widehat{e}_{\varphi}$, sans dépendance en $\varphi$) et le flux
+de la Q18 : la circulation le long de $\Gamma$ se calcule alors trivialement, et l'équation de Maxwell-Faraday
 
 intégrale livre $E_{\varphi}$.
 **Rédaction.** Reprenons le calcul de la Q18 pour un rayon $r$ quelconque : le flux à travers la
 calotte sphérique de rayon $r$ limitée par le cercle de colatitude $\theta$ vaut $\Phi(r,\theta,t) = \frac{\mu_{0}s(t)}{2r} sin^{2} \theta$ (le
 
 calcul est identique, $a$ étant remplacé par $r$).
-D'après la Q17, $E\vec = E_{\varphi}(r,\theta,t)e_{\varphi}$. Le long du cercle de rayon $r sin\theta$, $d\vec\ell = r sin\theta d\varphi e_{\varphi}$ et $E_{\varphi}$ est
-constant (indépendant de $\varphi$), donc $\widehat \widehat$
+D'après la Q17, $\vec{E} = E_{\varphi}(r,\theta,t)\widehat{e}_{\varphi}$. Le long du cercle de rayon $r sin\theta$, $d\vec{\ell} = r sin\theta d\varphi\widehat{e}_{\varphi}$ et $E_{\varphi}$ est
+constant (indépendant de $\varphi$), donc
 
-$\oint_{\Gamma} E\vec \cdot d\vec\ell = 2\pi r sin\theta E_{\varphi}(r,\theta,t).$
+$\oint_{\Gamma}$
+$\vec{E} \cdot d\vec{\ell} = 2\pi r sin\theta E_{\varphi}(r,\theta,t).$
 
 L'équation de Maxwell-Faraday intégrale donne alors
 
-$2\pi r sin\theta E_{\varphi} = -\frac{d}{dt} \bigl(\frac{\mu_{0}s(t)}{2r} sin^{2} \theta\bigr) = -\frac{\mu_{0} sin \theta}{2r}^{2} \frac{ds}{dt},$
+$\bigl( 2 \bigr) 2$
+$2\pi r sin\theta E_{\varphi} = -\frac{d}{dt} \frac{\mu_{0}s(t)}{2r} sin \theta = -\frac{\mu_{0} sin \theta}{2r} \frac{ds}{dt},$
 
 soit
 
-$E\vec(M,t) = -\frac{\mu_{0}}{4\pi r^{2}} sin\theta \frac{ds}{dt} e_{\varphi}$ et, sur la coquille $(r = a), E\vec = -\frac{\mu_{0} sin\theta}{4\pi a^{2}} \frac{ds}{dt} e_{\varphi}$
-$\widehat \widehat$
+$\vec{E}(M,t) = -\frac{\mu_{0}}{4\pi r^{2}} sin\theta \frac{ds}{dt} \widehat{e}_{\varphi}$ et, sur la coquille $(r = a), \vec{E} = -\frac{\mu_{0} sin\theta}{4\pi a^{2}} \frac{ds}{dt} \widehat{e}_{\varphi}$
 
 Vérification de signe. Pendant l'extinction, $ds/dt < 0$ : $E_{\varphi} > 0$, le champ induit est orienté selon
-$+e_{\varphi}$. C'est cohérent avec la loi de modération de Lenz : le champ induit tend à faire circuler des
-c $\widehat{ha}$ rges positives dans le sens qui recrée le flux disparaissant. $\square$
+$+\widehat{e}_{\varphi}$. C'est cohérent avec la loi de modération de Lenz : le champ induit tend à faire circuler des
+charges positives dans le sens qui recrée le flux disparaissant. $\square$
 
 **Commentaire du correcteur.** Le résultat n'a de sens que parce que $E_{\varphi}$ ne dépend pas de $\varphi$
 (Q17) : c'est ce qui permet de sortir $E_{\varphi}$ de la circulation. Il faut le dire, sinon la ligne $\oint = 2\pi r sin\theta E_{\varphi}$
@@ -707,15 +699,15 @@ moment par rapport à un axe se calcule par le bras de levier : seule la composa
 la force contribue.
 **Rédaction.** L'élément de surface $d\mathscr{S}$ de la coquille porte la charge $dq = \sigma d\mathscr{S}$ et subit la force
 électrique
-$dF\vec_{e} = \sigma d\mathscr{S} E\vec = -\frac{\mu_{0} \sigma sin\theta}{4\pi a^{2}} \frac{ds}{dt} d\mathscr{S} e_{\varphi}$
+$d\vec{F}_{e} = \sigma d\mathscr{S} \vec{E} = -\frac{\mu_{0} \sigma sin\theta}{4\pi a^{2}} \frac{ds}{dt} d\mathscr{S} e_{\varphi}$
 $\frac{\widehat}{--\rightarrow}$
 
-Le moment de cette force par rapport à l'axe $(O,e_{z})$ vaut, avec $OM = ae_{r}$ :
-$\widehat \widehat$
-$d\mathscr{M}_{e,z} = \Bigl(-O-M\rightarrow \wedge dF\vec_{e}\Bigr) \cdot e\widehat_{z} = (ae\widehat_{r} \wedge dF_{\varphi} e\widehat_{\varphi}) \cdot e\widehat_{z} = -adF_{\varphi} e\widehat_{\theta} \cdot e\widehat_{z} = asin\theta dF_{\varphi},$
+Le moment de cette force par rapport à l'axe $(O,\widehat{e}_{z})$ vaut, avec $OM = a\widehat{e}_{r}$ :
+$\Bigl(--\rightarrow \Bigr)$
+$d\mathscr{M}_{e,z} = OM \wedge d\vec{F}_{e} \cdot \widehat{e}_{z} = (a\widehat{e}_{r} \wedge dF_{\varphi} \widehat{e}_{\varphi}) \cdot \widehat{e}_{z} = -adF_{\varphi} \widehat{e}_{\theta} \cdot \widehat{e}_{z} = asin\theta dF_{\varphi},$
 
-puisque $e_{r} \wedge e_{\varphi} = -e_{\theta}$ et $e_{\theta} \cdot e_{z} = -sin\theta$. On reconnaît le bras de levier $asin\theta$, distance de $M$ à
-l'axe. Av $\widehat{e}$ c $d\widehat{\mathscr{S}} = a^{2} \widehat{si}n\theta d\widehat{\theta} d\widehat{\varphi}$:
+puisque $\widehat{e}_{r} \wedge \widehat{e}_{\varphi} = -\widehat{e}_{\theta}$ et $\widehat{e}_{\theta} \cdot \widehat{e}_{z} = -sin\theta$. On reconnaît le bras de levier $asin\theta$, distance de $M$ à
+l'axe. Avec $d\mathscr{S} = a^{2} sin\theta d\theta d\varphi$ :
 
 $d\mathscr{M}_{e,z} = -\frac{\mu_{0} \sigma a}{4\pi} \frac{ds}{dt} sin^{3} \theta d\theta d\varphi$
 
@@ -725,7 +717,8 @@ $\square$
 champ (Q19), un du bras de levier, un de l'élément de surface. C'est elle qui justifie que l'énoncé
 fournisse $\int_{0}^{\pi} sin^{3} xdx = 4/3$; obtenir autre chose que $sin^{3} \theta$ est le signal d'une erreur en amont.
 Second point : le moment par rapport à un axe est un scalaire (projection du moment vectoriel sur
-$e\widehat_{z}$); il ne faut pas confondre $d\mathscr{M}_{e,z}$ avec $\Vert-O-M\rightarrow \wedge dF\vec_{e}\Vert$.
+$--\rightarrow$
+$\widehat{e}_{z}$); il ne faut pas confondre $d\mathscr{M}_{e,z}$ avec $\Vert OM \wedge d\vec{F}_{e}\Vert$.
 
 **Question 21**
 
@@ -740,8 +733,8 @@ $\mathscr{M} = -\frac{2}{3} \mu \sigma a \frac{ds}{dt}$
 $\frac{e,z 0}{c \mathscr{M}_{e,z} > 0 (pour \sigma > 0}$
 
 Pendant l'extinction $ds/dt < 0$, don ) : le moment tend à faire tourner la
-coquille dans le sens direct autour de $e_{z}$. $\square$
-$\widehat$
+coquille dans le sens direct autour de $\widehat{e}_{z}$. $\square$
+
 **Commentaire du correcteur.** Deux bornes à ne pas manquer : $\theta$ va de $0$ à $\pi$ (toute la sphère,
 pas seulement la calotte de la Q18) et $\varphi$ de $0$ à $2\pi$. Une intégration sur $[0,\pi/2]$ donnerait la moitié.
 Remarquer que $\mathscr{M}_{e,z}$ ne dépend pas de $\theta$ ni de la géométrie fine : c'est un résultat global, ce qui
@@ -750,11 +743,10 @@ rend la Q22 immédiate.
 **Question 22**
 
 **Stratégie.** Théorème du moment cinétique appliqué au solide en rotation autour de l'axe fixe
-$(O,e_{z})$ : $J\omega\dot = \mathscr{M}_{z}$. L'équation s'intègre directement car le second membre est une dérivée exacte.
-$\widehat$
-**Rédaction.** La coquille est un solide en rotation autour de l'axe fixe $(O,e_{z})$, de moment d'inertie
-$J = \frac{2}{3}ma^{2}$ ; son moment cinétique par rapport à cet axe vaut $L_{z} = J\omega$ où $\omega\widehat{e}$ st sa vitesse angulaire.
+$(O,\widehat{e}_{z})$ : $J\dot{\omega} = \mathscr{M}_{z}$. L'équation s'intègre directement car le second membre est une dérivée exacte.
 
+**Rédaction.** La coquille est un solide en rotation autour de l'axe fixe $(O,\widehat{e}_{z})$, de moment d'inertie
+$J = \frac{2}{3}ma^{2}$ ; son moment cinétique par rapport à cet axe vaut $L_{z} = J\omega$ où $\omega$ est sa vitesse angulaire.
 Le théorème du moment cinétique scalaire (référentiel galiléen, axe fixe), en ne retenant que l'action
 électrique, s'écrit
 $J \frac{d\omega}{dt} = \mathscr{M}_{e,z} =\Rightarrow \frac{2}{3}ma^{2} \frac{d\omega}{dt} = -\frac{2}{3}\mu_{0}\sigma a \frac{ds}{dt},$ soit $\frac{d\omega}{dt} = -\frac{\mu_{0}\sigma}{ma} \frac{ds}{dt}.$
@@ -766,52 +758,52 @@ $\omega_{F} - 0 = -\frac{\mu_{0}\sigma}{ma} (0 - s_{0}) =\Rightarrow \omega_{F} 
 
 Remarquable : $\omega_{F}$ ne dépend ni de la durée de l'extinction, ni de la loi $s(t)$ suivie — seule compte
 la variation totale de $s$.
-Pourquoi la force magnétique ne contribue pas au moment selon $(O,e_{z})$. Un élément de charge
-$dq$ situé en $M = ae_{r}$ a la vitesse $\vec{v} = \omega e_{z} \wedge ae_{r} = \omega asin\theta e_{\varphi}$ (car $e_{z}\widehat\wedge e_{r} = sin\theta e_{\varphi}$) : elle est
-$\vec \widehat \widehat \widehat$
-orthoradiale. Or $B \widehat{n'}$ a de composantes qu $\widehat{e}$ selo $\widehat{n}e_{r}$ et $e_{\theta}$ (Q17 $\widehat{).}$ Donc
-$\widehat \widehat$
-$\vec{v} \wedge B\vec = \omega asin\theta e_{\varphi} \wedge (B_{r}e_{r} + B_{\theta}e_{\theta}) = \omega asin\theta (B_{r} e_{\theta} - B_{\theta} e_{r}),$
-$\widehat \widehat \widehat \widehat \widehat$
-puisque $e_{\varphi} \wedge e_{r} = e_{\theta}$ et $e_{\varphi} \wedge e_{\theta} = -e_{r}$. La force magnétique $dq\vec{v} \wedge B\vec$ n'a donc **aucune composante**
-**selon** $e\widehat{\varphi.}$ O $\widehat{r}$ on $\widehat{a}$ vu $\widehat$ en $\widehat{Q}$ 20 q $\widehat{ue}$ seule la composante orthoradiale contribue au moment par
-rappor $\widehat{t}$ à $(O,e_{z})$ (les composantes selon $e_{r}$ et $e_{\theta}$ donnent un moment orthogonal à $e_{z}$ ou nul). La
-force magnéti $\widehat{qu}$ e ne contribue donc pas à $\widehat\mathscr{M}_{z}$. $\widehat \widehat \square$
+Pourquoi la force magnétique ne contribue pas au moment selon $(O,\widehat{e}_{z})$. Un élément de charge
+$dq$ situé en $M = a\widehat{e}_{r}$ a la vitesse $\vec{v} = \omega \widehat{e}_{z} \wedge a\widehat{e}_{r} = \omega asin\theta \widehat{e}_{\varphi}$ (car $\widehat{e}_{z} \wedge \widehat{e}_{r} = sin\theta \widehat{e}_{\varphi}$) : elle est
+orthoradiale. Or $\vec{B}$ n'a de composantes que selon $\widehat{e}_{r}$ et $\widehat{e}_{\theta}$ (Q17). Donc
+
+$\vec{v} \wedge \vec{B} = \omega asin\theta \widehat{e}_{\varphi} \wedge (B_{r}\widehat{e}_{r} + B_{\theta}\widehat{e}_{\theta}) = \omega asin\theta (B_{r} \widehat{e}_{\theta} - B_{\theta} \widehat{e}_{r}),$
+
+puisque $\widehat{e}_{\varphi} \wedge\widehat{e}_{r} = \widehat{e}_{\theta}$ et $\widehat{e}_{\varphi} \wedge\widehat{e}_{\theta} = -\widehat{e}_{r}$. La force magnétique $dq\vec{v} \wedge\vec{B}$ n'a donc **aucune composante**
+**selon** $\widehat{e}_{\varphi}$. Or on a vu en Q20 que seule la composante orthoradiale contribue au moment par
+rapport à $(O,\widehat{e}_{z})$ (les composantes selon $\widehat{e}_{r}$ et $\widehat{e}_{\theta}$ donnent un moment orthogonal à $\widehat{e}_{z}$ ou nul). La
+force magnétique ne contribue donc pas à $\mathscr{M}_{z}$. $\square$
 
 **Commentaire du correcteur.** Le point de rigueur est de prouver que la force magnétique
 n'a pas de composante orthoradiale, produits vectoriels écrits en toutes lettres, et non de l'affirmer.
-L'argument « $\vec{v}\wedge B\vec$ est perpendiculaire à $\vec{v}$ donc ne travaille pas » est hors sujet : ne pas travailler et ne
+L'argument « $\vec{v}\wedge\vec{B}$ est perpendiculaire à $\vec{v}$ donc ne travaille pas » est hors sujet : ne pas travailler et ne
 pas exercer de moment sont deux propriétés distinctes. Enfin, l'intégration doit se faire entre les deux
 états, non par une résolution de l'équation différentielle : c'est ce qui rend le résultat indépendant
 de la loi d'extinction, ce qui mérite d'être souligné.
 
 **Question 23**
 
-**Stratégie.** La partie II.A a établi que le champ possède une impulsion volumique $\varepsilon_{0}E\vec \wedge B\vec$. Il
-suffit d'en déduire un moment cinétique volumique $-O-M\rightarrow \wedge \Bigl(\varepsilon_{0}E\vec \wedge B\vec\Bigr)$ et de le calculer dans l'état
+**Stratégie.** La partie II.A a établi que le champ possède une impulsion volumique $\varepsilon_{0}\vec{E} \wedge \vec{B}$. Il
+$--\rightarrow \Bigl( \Bigr)$
+suffit d'en déduire un moment cinétique volumique $OM \wedge \varepsilon_{0}\vec{E} \wedge \vec{B}$ et de le calculer dans l'état
 
 initial. Le paradoxe se dissout si ce moment cinétique de champ vaut exactement $J\omega_{F}$.
 **Rédaction.** L'idée. Le système $\{\vec{s}$ - coquille $\}$ n'est pas constitué de la seule matière : il contient
 aussi le champ électromagnétique. D'après la Q16, celui-ci porte une densité volumique d'impulsion
-$\varepsilon_{0}E\vec \wedge B\vec$, donc une densité volumique de moment cinétique $-O-M\rightarrow \wedge \Bigl(\varepsilon_{0}E\vec \wedge B\vec\Bigr)$. Le moment cinétique
+$--\rightarrow \Bigl( \Bigr)$
+$\varepsilon_{0}\vec{E} \wedge \vec{B}$, donc une densité volumique de moment cinétique $OM \wedge \varepsilon_{0}\vec{E} \wedge \vec{B}$ . Le moment cinétique
 
 total (matière $+$ champ) se conserve; ce qui semble apparaître dans la coquille a simplement été
 prélevé sur le champ.
 Vérification quantitative. Dans l'état initial ( $s = s_{0}$ constant, coquille immobile) coexistent :
 — le champ électrostatique de la coquille de charge $Q = 4\pi a^{2}\sigma$ : nul pour $r < a$ (théorème de
-Gauss, charge intérieure nulle) et $E\vec = \frac{Q}{4\pi\varepsilon_{0}r^{2}}e_{r} = \frac{\sigma a^{2}}{\varepsilon_{0}r^{2}}e_{r}$ pour $r > a$;
-$\widehat \widehat$
-— le champ magnétostatique du dipôle, $B\vec = \frac{\mu_{0}s_{0}}{4\pi r^{3}} (2cos\theta e_{r} + sin\theta e_{\theta})$.
-$\widehat \widehat$
-La densité volumique d'impulsion vaut, pour $r > a$ (elle est nulle à l'intérieur où $E\vec = \vec0$), avec
-$e_{r} \wedge e_{r} = \vec0$ et $e_{r} \wedge e_{\theta} = e_{\varphi}$ :
-$\widehat \widehat \widehat \widehat \widehat$
-$2$
-$\vec{p}_{vol} = \varepsilon_{0}E\vec \wedge B\vec = \frac{\mu_{0} \sigma a s_{0} sin\theta}{4\pi r^{5}} e_{\varphi}.$
-$\widehat$
+Gauss, charge intérieure nulle) et $\vec{E} = \frac{Q}{4\pi\varepsilon_{0}r^{2}}\widehat{e}_{r} = \frac{\sigma a^{2}}{\varepsilon_{0}r^{2}}\widehat{e}_{r}$ pour $r > a$;
 
-Elle est purement orthoradiale : l'impulsion du champ « tourne » autour de l'axe $(O,e_{z})$. Son moment
-par rapport à cet axe utilise le même bras de levier $r sin\theta$ qu'en Q20, et $d\tau = r^{2} si\widehat{n}\theta dr d\theta d\varphi$ :
+— le champ magnétostatique du dipôle, $\vec{B} = \frac{\mu_{0}s_{0}}{4\pi r^{3}} (2cos\theta \widehat{e}_{r} + sin\theta \widehat{e}_{\theta})$.
+
+La densité volumique d'impulsion vaut, pour $r > a$ (elle est nulle à l'intérieur où $\vec{E} = \vec{0}$), avec
+$\widehat{e}_{r} \wedge \widehat{e}_{r} = \vec{0}$ et $\widehat{e}_{r} \wedge \widehat{e}_{\theta} = \widehat{e}_{\varphi}$ :
+
+$2$
+$\vec{p}_{vol} = \varepsilon_{0}\vec{E} \wedge \vec{B} = \frac{\mu_{0} \sigma a s_{0} sin\theta}{4\pi r^{5}} \widehat{e}_{\varphi}.$
+
+Elle est purement orthoradiale : l'impulsion du champ « tourne » autour de l'axe $(O,\widehat{e}_{z})$. Son moment
+par rapport à cet axe utilise le même bras de levier $r sin\theta$ qu'en Q20, et $d\tau = r^{2} sin\theta dr d\theta d\varphi$ :
 
 $L_{champ,z} = \int_{a}^{+\infty}\int_{0}^{\pi}\int_{0}^{2\pi}(r sin\theta) \frac{\mu_{0}\sigma a s_{0} sin\theta}{4\pi r^{5}} r sin\theta dr d\theta d\varphi$
 $2 2$
@@ -831,35 +823,36 @@ $J \omega_{F} = L_{champ,z}$
 Résolution du paradoxe. Avant l'extinction, la coquille est immobile mais le système n'a pas un
 moment cinétique nul : le champ en porte exactement $\frac{2}{3}\mu_{0}\sigma as_{0}$, stocké dans la région $r > a$ où
 coexistent le champ électrique de la coquille et le champ magnétique du dipôle. Quand $s$ s'éteint,
-Li $B\vec$ nec $\rightarrow$ ommo $\vec$ p $0$ mleeettntdleucimnsyéotsmitqèeumneett.coitnaélteiqstuecodnusecrhvéamàpchsa'aqnuneuilnest:ainlta; léetépainratdégorxaelenmeevnetnatritanqsuféerdé'uànlainmveanttiaèirr $\square$ ee.
+$\vec{B} \rightarrow \vec{0}$ et le moment cinétique du champ s'annule : il a été intégralement transféré à la matière.
+Le moment cinétique total est conservé à chaque instant; le paradoxe ne venait que d'un inventaire
+incomplet du système. $\square$
 
 $z$
 
-$E\vec$
+$\vec{E}$
 
 sortant $\vec{p}_{vol}$ rentrant
 $\vec{s}_{0}$
 
 $O$
-$E\vec = \vec0$
+$\vec{E} = \vec{0}$
 
-$B\vec$
+$\vec{B}$
 
 **Figure 6** – État initial : le champ électrique radial de la coquille et le champ magnétique du dipôle
-coexistent pour $r > a$. Leur produit vectoriel $\vec{p}_{vol} = \varepsilon_{0}E\vec \wedge B\vec$ est orthoradial, porté par $+e_{\varphi}$. Dans
-cette coupe méridienne (abscisse orientée par la distance à l'axe, ordonnée par $e_{z}$), le caract $\widehat{èr}$ e direct
-du trièdre cylindrique impose $e_{\varphi}$ rentrant à droite et sortant à gauche : l'impu $\widehat{lsi}$ on du champ tourne
-autour de $(O,e_{z})$ dans le sen $\widehat{s}$ direct et porte le moment cinétique $\frac{2}{3}\mu_{0}\sigma as_{0}$ qui sera restitué à la
-coquille. $\widehat$
+coexistent pour $r > a$. Leur produit vectoriel $\vec{p}_{vol} = \varepsilon_{0}\vec{E} \wedge \vec{B}$ est orthoradial, porté par $+\widehat{e}_{\varphi}$. Dans
+cette coupe méridienne (abscisse orientée par la distance à l'axe, ordonnée par $\widehat{e}_{z}$), le caractère direct
+du trièdre cylindrique impose $\widehat{e}_{\varphi}$ rentrant à droite et sortant à gauche : l'impulsion du champ tourne
+autour de $(O,\widehat{e}_{z})$ dans le sens direct et porte le moment cinétique $\frac{2}{3}\mu_{0}\sigma as_{0}$ qui sera restitué à la
+coquille.
 
 **Commentaire du correcteur.** L'énoncé demande une explication « qualitative » : la seule
-mention du moment cinétique du champ, appuyée sur $\varepsilon_{0}E\vec \wedge B\vec$, répond à la question. Le calcul
+mention du moment cinétique du champ, appuyée sur $\varepsilon_{0}\vec{E} \wedge \vec{B}$, répond à la question. Le calcul
 ci-dessus n'est pas exigé, mais il est court et il transforme une intuition en preuve — l'égalité exacte
-$J\omega_{F} = L_{champ,z}$ est le meilleur argument possible. Attention à un détail décisif : $E\vec$ est nul à l'intérieur
+$J\omega_{F} = L_{champ,z}$ est le meilleur argument possible. Attention à un détail décisif : $\vec{E}$ est nul à l'intérieur
 de la coquille (charge portée en surface), donc l'intégrale part de $r = a$ et non de $r = 0$ — c'est ce
 qui la rend convergente et donne le bon coefficient. Enfin, ne pas invoquer une « force magnétique
-oubliée » : la Q22 vient d'établir qu'elle ne produit aucun moment selon $e_{z}$.
-$\widehat$
+oubliée » : la Q22 vient d'établir qu'elle ne produit aucun moment selon $\widehat{e}_{z}$.
 ## Partie III — La force de l'électron sur lui-même
 
 **III.A — Moment cinétique d'un atome**
@@ -872,17 +865,17 @@ force sur l'électron.
 **Rédaction.** Le noyau porte la charge $+e$ uniformément répartie dans la boule de centre $O$ et de
 rayon $a$. Le calcul de la Q4 (mêmes symétries, même théorème de Gauss) donne pour $r \leqslant a$
 
-$E\vec_{noy}(M) = \frac{e}{4\pi\varepsilon_{0}} \frac{r}{a^{3}} e\widehat_{r} = \frac{e}{4\pi\varepsilon_{0} a^{3}} -O-M\rightarrow$
+$--\rightarrow$
+$\vec{E}_{noy}(M) = \frac{e}{4\pi\varepsilon_{0}} \frac{r}{a^{3}} \widehat{e}_{r} = \frac{e}{4\pi\varepsilon_{0} a^{3}} OM$
 
 (champ « de rappel », proportionnel à la distance au centre, dirigé vers l'extérieur pour une charge
 positive).
-la foLr'céeleqcutr'oilns,udbeitchvaaurgte $-e$, se déplaçant sur $(O,e\widehat_{x})$ à l'abscisse $x$, occupe la position $-O-M\rightarrow = xe\widehat_{x}$ ;
+$--\rightarrow$
+L'électron, de charge $-e$, se déplaçant sur $(O,\widehat{e}_{x})$ à l'abscisse $x$, occupe la position $OM = x\widehat{e}_{x}$ ;
+la force qu'il subit vaut
+$\vec{F}_{noy} = (-e)\vec{E}_{noy} = -\frac{e^{2}}{4\pi\varepsilon_{0} a^{3}} x\widehat{e}_{x}.$
 
-$F\vec_{noy} = (-e)E\vec_{noy} = -\frac{e^{2}}{4\pi\varepsilon_{0} a^{3}} xe_{x}.$
-$\widehat$
-
-En identifiant à $F\vec_{noy} = -m_{e}\omega_{0}^{2} xe_{x}$ :
-$\widehat$
+En identifiant à $\vec{F}_{noy} = -m_{e}\omega_{0}^{2} x\widehat{e}_{x}$ :
 
 $\omega_{0}^{2} = \frac{e^{2}}{4\pi\varepsilon_{0} m_{e} a^{3}} = \frac{e\chi}{m_{e} a^{3}} =\Rightarrow \omega_{0} = \surd_{\frac{e}{4\pi\varepsilon_{0} m_{e} a^{3}}}$
 
@@ -891,21 +884,21 @@ harmonique, ce qui est tout l'intérêt du modèle. $\square$
 
 **Commentaire du correcteur.** Le signe est ici doublement piégeux : le champ du noyau est
 sortant (charge $+e$) mais la force sur l'électron est rentrante (charge $-e$), d'où le rappel. Deuxième
-piège : la formule $F\vec = -m_{e}\omega_{0}^{2}xe_{x}$ n'est valable que tant que l'électron reste à l'intérieur de la boule
-(p $\vert$ r $x$ e $\vert$ m $\leqslant$ ier $a$)c;asa,um-daeilsàlelapfroérccieserredeset $\widehat{vi}$ leengtennerewtdoenvieinginlaenecne $1$ q$/$ u $ri^{2}$ d.iLst'iénngounecéunsee cpolapciee.implicitement dans le
+piège : la formule $\vec{F} = -m_{e}\omega_{0}^{2}x\widehat{e}_{x}$ n'est valable que tant que l'électron reste à l'intérieur de la boule
+( $\vert x\vert \leqslant a$); au-delà la force redevient newtonienne en $1/r^{2}$. L'énoncé se place implicitement dans le
+premier cas, mais le préciser est le genre de vigilance qui distingue une copie.
 
 **Question 25**
 
 **Stratégie.** Oscillateur harmonique, conditions initiales données : résolution immédiate. L'énergie
 mécanique est constante en l'absence de rayonnement, sa moyenne est donc elle-même.
-**Rédaction.** Le principe fondamental de la dynamique projeté sur $e_{x}$ donne $m_{e}x\ddot = -m_{e}\omega_{0}^{2}x$,
-soit $x\ddot + \omega_{0}^{2}x = 0$. La solution générale est $x(t) = Acos(\omega_{0}t) + B sin(\omega_{0}t)\widehat{;} x(0) = x_{0}$ impose $A = x_{0}$
-
-et $x\dot(0) = 0$ impose $B = 0$ :
+**Rédaction.** Le principe fondamental de la dynamique projeté sur $\widehat{e}_{x}$ donne $m_{e}\ddot{x} = -m_{e}\omega_{0}^{2}x$,
+soit $\ddot{x} + \omega_{0}^{2}x = 0$. La solution générale est $x(t) = Acos(\omega_{0}t) + B sin(\omega_{0}t)$; $x(0) = x_{0}$ impose $A = x_{0}$
+et $\dot{x}(0) = 0$ impose $B = 0$ :
 $\frac{x(t) = x_{0} cos(\omega_{0}t)}{2 2}$
 
-L'énergie mécanique vaut $\mathcal{E} = \frac{1}{2}m_{e}x\dot^{2} + \frac{1}{2}m_{e}\omega_{0}x$ (l'énergie potentielle associée à $F\vec_{noy} = -m_{e}\omega_{0}^{2}xe_{x}$
-est $\mathcal{E}_{p} = \frac{1}{2}m_{e}\omega_{0}^{2}x^{2}$, nulle en $x = 0$). En remplaçant : $\widehat$
+L'énergie mécanique vaut $\mathcal{E} = \frac{1}{2}m_{e}\dot{x}^{2} + \frac{1}{2}m_{e}\omega_{0}x$ (l'énergie potentielle associée à $\vec{F}_{noy} = -m_{e}\omega_{0}^{2}x\widehat{e}_{x}$
+est $\mathcal{E}_{p} = \frac{1}{2}m_{e}\omega_{0}^{2}x^{2}$, nulle en $x = 0$). En remplaçant :
 
 $\mathcal{E} = \frac{1}{2}m_{e}\omega_{0}^{2}x_{0}^{2} sin^{2}(\omega_{0}t) + \frac{1}{2}m_{e}\omega_{0}^{2}x_{0}^{2} cos^{2}(\omega_{0}t) = \frac{1}{2}m_{e}\omega_{0}^{2}x_{0}^{2},$
 
@@ -925,7 +918,7 @@ calcul : $\langle\mathcal{E}_{c}\rangle = \langle\mathcal{E}_{p}\rangle = \frac{
 **Stratégie.** On applique Larmor à l'accélération de l'électron oscillant, on moyenne sur une
 période, puis on exprime le résultat au moyen de $\langle\mathcal{E}\rangle$ pour obtenir une équation différentielle du
 premier ordre — c'est le régime quasi-statique décrit par l'énoncé.
-**Rédaction.** L'accélération vaut $\gamma = x\ddot = -\omega_{0}^{2}x_{0} cos(\omega_{0}t)$, donc $\langle\gamma^{2}\rangle = \omega_{0}^{4}x_{0}^{2}\langle cos^{2}\rangle = \frac{1}{2}\omega_{0}^{4}x_{0}^{2}$. La
+**Rédaction.** L'accélération vaut $\gamma = \ddot{x} = -\omega_{0}^{2}x_{0} cos(\omega_{0}t)$, donc $\langle\gamma^{2}\rangle = \omega_{0}^{4}x_{0}^{2}\langle cos^{2}\rangle = \frac{1}{2}\omega_{0}^{4}x_{0}^{2}$. La
 formule de Larmor donne $2 4 2$
 $\langle\mathcal{P}\rangle = \frac{e^{2}\langle\gamma^{2}\rangle}{6\pi\varepsilon_{0}c^{3}} = \frac{e \omega_{0}x_{0}}{12\pi\varepsilon_{0}c^{3}}.$
 
@@ -993,22 +986,23 @@ en $s^{-1}$).
 
 **Question 28**
 
-**Stratégie.** On calcule la puissance moyenne de $F\vec_{rad}$ sur une période et on l'intègre par parties;
-le terme tout intégré s'annule par périodicité, et il reste $-m_{e}\tau\langle x\ddot^{2}\rangle$, à comparer à Larmor.
-$\vec$ ...
-**Rédaction.** La puissance instantanée de $F_{rad} = m_{e}\tau x e_{x}$ sur l'électron de vitesse $\vec{v} = x\dot e_{x}$ vaut
-$\vec$ ... $\widehat$
-$\mathcal{P}_{rad} = F_{rad} \cdot\vec{v} = m_{e}\tau x x\dot$. Sa moyenne sur une période $T_{0} \widehat{s'}$ intègre par parties, en posant $u = x\dot$ et
+**Stratégie.** On calcule la puissance moyenne de $\vec{F}_{rad}$ sur une période et on l'intègre par parties;
+le terme tout intégré s'annule par périodicité, et il reste $-m_{e}\tau\langle\ddot{x}^{2}\rangle$, à comparer à Larmor.
+...
+**Rédaction.** La puissance instantanée de $\vec{F}_{rad} = m_{e}\tau x \widehat{e}_{x}$ sur l'électron de vitesse $\vec{v} = \dot{x}\widehat{e}_{x}$ vaut
+...
+$\mathcal{P}_{rad} = \vec{F}_{rad} \cdot\vec{v} = m_{e}\tau x \dot{x}$. Sa moyenne sur une période $T_{0}$ s'intègre par parties, en posant $u = \dot{x}$ et
 $\prime$ ... $\prime 1$
-$v = x$ (donc $u = x\ddot$ et $v = x\ddot$), toutes ces fonctions étant de classe $\mathcal{C}$ et $T_{0}$-périodiques :
+$v = x$ (donc $u = \ddot{x}$ et $v = \ddot{x}$), toutes ces fonctions étant de classe $\mathcal{C}$ et $T_{0}$-périodiques :
 
 $\left( \right)$
-$\langle\mathcal{P}_{rad}\rangle = \frac{m_{e}\tau}{T_{0}} \int_{0}^{T0}$ . $x$.. $x\dot dt = \frac{m_{e}\tau}{T_{0}} \left(\Bigl[x\ddot x\dot\Bigr]_{0}^{T0} -\int_{0}^{T0} x\ddot^{2} dt\right) = -m_{e} \tau \langle x\ddot^{2}\rangle = -m_{e} \tau \langle\gamma^{2}\rangle,$
+$\langle\mathcal{P}_{rad}\rangle = \frac{m_{e}\tau}{T_{0}} \int_{0}^{T0} x \dot{x}dt = \frac{m_{e}\tau}{T_{0}} \left( \ddot{x}\dot{x} 0 -\int_{0}^{T0} \ddot{x} dt\right) = -m_{e} \tau \langle\ddot{x} \rangle = -m_{e} \tau \langle\gamma \rangle,$
+... $\Bigl[ \Bigr]^{T0} 2 2 2$
 
 $\{ =\}\{_{0} \}$
 
-le crochet étant nul parce que $x\ddot x\dot$ prend la même valeur en $0$ et en $T_{0}$ (périodicité). La puissance
-moyenne de $F\vec_{rad}$ est donc négative : c'est bien une force de freinage.
+le crochet étant nul parce que $\ddot{x}\dot{x}$ prend la même valeur en $0$ et en $T_{0}$ (périodicité). La puissance
+moyenne de $\vec{F}_{rad}$ est donc négative : c'est bien une force de freinage.
 
 L'énergie perdue par l'électron est celle rayonnée : $\langle\mathcal{P}\rangle = -\langle\mathcal{P}_{rad}\rangle = m_{e}\tau\langle\gamma^{2}\rangle$. En confrontant à
 la formule de Larmor $\langle\mathcal{P}\rangle = e^{2}\langle\gamma^{2}\rangle/6\pi\varepsilon_{0}c^{3}$, valable pour toute valeur de $\langle\gamma^{2}\rangle$, on identifie
@@ -1021,9 +1015,9 @@ la seconde égalité résultant de $\Gamma = e^{2}\omega_{0}^{2}/6\pi\varepsilon
 $10^{-31} \simeq 6,3 \times 10^{-24}$ s. $\square$
 
 **Commentaire du correcteur.** L'annulation du terme tout intégré doit être justifiée par la
-périodicité de $x\ddot x\dot$ ; c'est le seul point technique de la question et l'énoncé l'annonce en écrivant «
+périodicité de $\ddot{x}\dot{x}$; c'est le seul point technique de la question et l'énoncé l'annonce en écrivant «
 grâce à une intégration par parties ». Piège de signe : $\langle\mathcal{P}_{rad}\rangle$ est négative et $\langle\mathcal{P}\rangle$ positive — ce sont
-deux quantités opposées, pas égales. Enfin, $F\vec_{rad}$ ne reproduit la perte d'énergie qu'en moyenne sur
+deux quantités opposées, pas égales. Enfin, $\vec{F}_{rad}$ ne reproduit la perte d'énergie qu'en moyenne sur
 une période, pas instantanément : ce n'est pas une force de freinage ordinaire, et l'énoncé prend
 d'ailleurs soin d'écrire « moyennée sur une période d'oscillation $T_{0}$ ».
 
@@ -1052,17 +1046,17 @@ satisfaite.
 Équation à l'ordre 1. L'équation complète du mouvement est
 
 $2$ ... $2$ ...
-$m_{e}x\ddot = -m_{e}\omega_{0}x + m_{e}\tau x \Leftarrow\Rightarrow x\ddot + \omega_{0}x = \tau x .$
+$m_{e}\ddot{x} = -m_{e}\omega_{0}x + m_{e}\tau x \Leftarrow\Rightarrow \ddot{x} + \omega_{0}x = \tau x .$
 
 Le second membre est un infiniment petit d'ordre 1 : on peut y remplacer $x$ par sa valeur d'ordre
-0, l'erreur commise étant d'ordre 2. À l'ordre 0, $x\ddot = -\omega_{0}^{2}x$; en dérivant cette relation une fois,
+0, l'erreur commise étant d'ordre 2. À l'ordre 0, $\ddot{x} = -\omega_{0}^{2}x$; en dérivant cette relation une fois,
 ... $2$
-$x = -\omega_{0}x\dot$. En reportant :
-$x\ddot + \tau \omega_{0}^{2} x\dot + \omega_{0}^{2} x = 0$
+$x = -\omega_{0}\dot{x}$. En reportant :
+$\ddot{x} + \tau \omega_{0}^{2} \dot{x} + \omega_{0}^{2} x = 0$
 
-C'est l'équation canonique d'un oscillateur harmonique amorti, $x\ddot+ \frac{\omega_{0}}{Q}x\dot +\omega_{0}^{2}x = 0$, par identification
+C'est l'équation canonique d'un oscillateur harmonique amorti, $\ddot{x}+ \frac{\omega_{0}}{Q}\dot{x}+\omega_{0}^{2}x = 0$, par identification
 
-du coefficient de $x\dot$ :
+du coefficient de $\dot{x}$ :
 $\frac{\omega_{0}}{Q} = \tau \omega_{0}^{2} =\Rightarrow Q = \frac{1}{\tau \omega_{0}} = \frac{\omega_{0}}{\Gamma}$
 
 Application numérique.
@@ -1078,9 +1072,10 @@ d'autre part $1/Q = \Gamma/\omega_{0} \simeq 2,4\times10^{-8}$ est la largeur sp
 $\Delta\lambda/\lambda_{0} = 1/Q$), soit $\Delta\lambda \simeq \lambda_{0}/Q \simeq 1,2 \times 10^{-14}$ m. C'est la finesse intrinsèque des raies spectrales
 atomiques. $\square$
 ... $2$
-dil'onre **C** drv **o** ea **m** u2t. **m** Lq **e** eu **n** ed **t** ip **a** rea **ir** re **e** cxep **d** ql **u** iucie **c** t **o** e. $x$ m **r**.. **r** e **e** fin **c** gt **t** ue **e** rs **u** et **r** uc**.** enLiqqeuupeeomli'néentnotdnédcliéacnadstemuesnatntldaeerlmépgeairtdi«méjeiàtnédsd''oauriddreraemnt1pd,la'luc'eenrmereeéuntrutdin $x$ edd $\rightarrow$ uuitme$-$ oé $\omega$ u $t^{0}$ av $x\dot$ net-:
-
-ment à l'ordre 0 ». Sans cette précaution, l'équation exacte du troisième ordre possède des solutions
+**Commentaire du correcteur.** Le point délicat est la légitimité du remplacement $x \rightarrow -\omega_{0}\dot{x}$ :
+...
+il ne vaut que parce que $x$ figure uniquement dans un terme déjà d'ordre 1, l'erreur induite étant
+d'ordre 2. Le dire explicitement est ce que l'énoncé demande par « en s'aidant d'une étude du mouvement à l'ordre 0 ». Sans cette précaution, l'équation exacte du troisième ordre possède des solutions
 parasites en $e^{t/\tau}$ (« solutions auto-accélérées ») dépourvues de sens physique : c'est précisément ce
 que le traitement perturbatif évite. Piège d'identification : la forme canonique fait intervenir $\omega_{0}/Q$
 et non $2\lambda$ ou $\omega_{0}Q$; un contrôle rapide — plus l'amortissement est faible, plus $Q$ est grand — évite
@@ -1101,72 +1096,74 @@ n'ait diminué de moitié.
 
 **Question 30**
 
-**Stratégie.** On applique la formule d'opérateur $(A\vec \cdot gr\vec ad)B\vec$ fournie en données, avec $A\vec = \vec{v}$ et
-$B\vec = F\vec_{noy}$. La force du noyau étant centrale et radiale, ne dépendant que de $r$, la plupart des termes
+**Stratégie.** On applique la formule d'opérateur $(\vec{A} \cdot g\vec{ra}d)\vec{B}$ fournie en données, avec $\vec{A} = \vec{v}$ et
+$\vec{B} = \vec{F}_{noy}$. La force du noyau étant centrale et radiale, ne dépendant que de $r$, la plupart des termes
 s'annulent.
 **Rédaction.** La force du noyau dérive de $\mathcal{E}_{p}(r)$ :
 
-$F\vec_{noy} = -gr\vec ad\mathcal{E}_{p}(r) = -\frac{d\mathcal{E}_{p}}{dr} e_{r},$
-$\widehat$
+$\vec{F}_{noy} = -g\vec{ra}d\mathcal{E}_{p}(r) = -\frac{d\mathcal{E}_{p}}{dr} \widehat{e}_{r},$
 
 c'est-à-dire $F_{noy,r}(r) = -\mathcal{E}_{p}^{\prime}(r)$ et $F_{noy,\theta} = 0$, avec une dépendance en $r$ seulement.
 
-En polaires, $\vec{v} = r\dot e_{r} + r\dot{\theta} e_{\theta}$. La formule donnée, appliquée avec $A\vec = \vec{v}$ et $B\vec = F\vec_{noy}$, s'écrit
-$(\vec{v} \cdot gr\vec ad)F\vec_{no}\widehat_{y} = \bigl(v_{r}\widehat\frac{\partial F_{r}}{\partial r} + \frac{v_{\theta}}{r} \frac{\partial F_{r}}{\partial\theta} - \frac{v_{\theta}F_{\theta}}{r}\bigr)e\widehat_{r} + \bigl(v_{r}\frac{\partial F_{\theta}}{\partial r} + \frac{v_{\theta}}{r} \frac{\partial F_{\theta}}{\partial\theta} + \frac{v_{\theta}F_{r}}{r}\bigr)e\widehat_{\theta},$
+En polaires, $\vec{v} = \dot{r} \widehat{e}_{r} + r\dot{\theta} \widehat{e}_{\theta}$. La formule donnée, appliquée avec $\vec{A} = \vec{v}$ et $\vec{B} = \vec{F}_{noy}$, s'écrit
 
-$\{ = r_{\dot F^{\prime}(r}\}_{)}\{_{+ 0 - 0} \} \{ = 0 + 0\}_{+}\{_{\dot{\theta} F} (_{r)} \}$
-$r r$
+$\bigl( \bigr) \bigl( \bigr)$
+$(\vec{v} \cdot g\vec{ra}d)\vec{F}_{noy} = v_{r}\frac{\partial F_{r}}{\partial r} + \frac{v_{\theta}}{r} \frac{\partial F_{r}}{\partial\theta} - \frac{v_{\theta}F_{\theta}}{r} \widehat{e}_{r} + v_{r}\frac{\partial F_{\theta}}{\partial r} + \frac{v_{\theta}}{r} \frac{\partial F_{\theta}}{\partial\theta} + \frac{v_{\theta}F_{r}}{r} \widehat{e}_{\theta},$
+
+$\{ = \dot{r}_{F_{r}^{\prime}(r}\}_{)}\{_{+ 0 - 0} \} \{ = 0 + 0\}_{+}\{_{\dot{\theta} Fr(r)} \}$
 
 les annulations venant de $F_{\theta} \equiv 0$ et de $\partial F_{r}/\partial\theta = 0$ ( $F_{r}$ ne dépend que de $r$). Donc
 
-$F\vec_{rad} = \tau\Bigl(-r\dot \mathcal{E}_{p}^{\prime\prime}(r)e\widehat_{r} - \dot{\theta} \mathcal{E}_{p}^{\prime}(r)e\widehat_{\theta}\Bigr),$
+$\Bigl( \prime_{\prime} \prime \Bigr)$
+$\vec{F}_{rad} = \tau -\dot{r} \mathcal{E}_{p}(r)\widehat{e}_{r} - \dot{\theta} \mathcal{E}_{p}(r)\widehat{e}_{\theta} ,$
 
 et la résultante des forces subies par l'électron s'écrit
 
-$F\vec = F\vec_{noy} + F\vec_{rad} = -\bigl[\frac{d\mathcal{E}_{p}}{dr} + \tau r\dot \frac{d \mathcal{E}_{p}}{dr^{2}}^{2}\bigr]e\widehat_{r} - \tau \dot{\theta} \frac{d\mathcal{E}_{p}}{dr} e\widehat_{\theta}$
+$\bigl[ 2 \bigr]$
+$\vec{F} = \vec{F}_{noy} + \vec{F}_{rad} = - \frac{d\mathcal{E}_{p}}{dr} + \tau \dot{r} \frac{d \mathcal{E}_{p}}{dr^{2}} \widehat{e}_{r} - \tau \dot{\theta} \frac{d\mathcal{E}_{p}}{dr} \widehat{e}_{\theta}$
 
 Le fait notable est l'apparition d'une composante orthoradiale : c'est elle, et elle seule, qui pourra
 modifier le moment cinétique (Q31). $\square$
-**Commentaire du correcteur.** La formule de $(A\vec \cdot gr\vec ad)B\vec$ est fournie précisément parce qu'elle
+**Commentaire du correcteur.** La formule de $(\vec{A}\cdot g\vec{ra}d)\vec{B}$ est fournie précisément parce qu'elle
 n'est pas au programme : il faut la recopier et l'appliquer terme à terme, en justifiant chaque
 annulation. Le terme le plus facile à perdre est $+v_{\theta}F_{r}/r$ dans la composante orthoradiale : il ne
-provient pas d'une dérivation de $F\vec$ mais de la variation de la base polaire ( $de_{r}/d\theta = e_{\theta}$). Or c'est lui
-qui porte toute la partie III — l'oublier annule la composante $e_{\theta}$ et rend les $\widehat{Q}$ 31 et Q $\widehat{3}$ 2 impossibles.
-$\widehat$
+provient pas d'une dérivation de $\vec{F}$ mais de la variation de la base polaire ( $d\widehat{e}_{r}/d\theta = \widehat{e}_{\theta}$). Or c'est lui
+qui porte toute la partie III — l'oublier annule la composante $\widehat{e}_{\theta}$ et rend les Q31 et Q32 impossibles.
 
 **Question 31**
 
 **Stratégie.** Théorème du moment cinétique en $O$ (point fixe d'un référentiel galiléen). Seule la
-composante orthoradiale de $F\vec$ produit un moment; on relie ensuite $\dot{\theta}$ à $L\vec_{O}$ pour obtenir une équation
+composante orthoradiale de $\vec{F}$ produit un moment; on relie ensuite $\dot{\theta}$ à $\vec{L}_{O}$ pour obtenir une équation
 fermée.
-**Rédaction.** Le mouvement étant plan, avec $-O-M\rightarrow = r e\widehat_{r}$ et $\vec{v} = r\dot e\widehat_{r} + r\dot{\theta} e\widehat_{\theta}$ :
+$--\rightarrow$
+**Rédaction.** Le mouvement étant plan, avec $OM = r \widehat{e}_{r}$ et $\vec{v} = \dot{r} \widehat{e}_{r} + r\dot{\theta} \widehat{e}_{\theta}$ :
 
-$L\vec_{O} = -O-M\rightarrow \wedge m_{e}\vec{v} = r e\widehat_{r} \wedge m_{e}(r\dot e\widehat_{r} + r\dot{\theta} e\widehat_{\theta}) = m_{e} r^{2}\dot{\theta} e\widehat_{z}.$
+$--\rightarrow 2$
+$\vec{L}_{O} = OM \wedge m_{e}\vec{v} = r \widehat{e}_{r} \wedge m_{e}(\dot{r} \widehat{e}_{r} + r\dot{\theta} \widehat{e}_{\theta}) = m_{e} r \dot{\theta} \widehat{e}_{z}.$
 
 Le théorème du moment cinétique en $O$, point fixe du référentiel galiléen d'étude, donne
 
-$\frac{dL\vec_{O}}{dt} = -O-M\rightarrow \wedge F\vec = r e\widehat_{r} \wedge (F_{r} e\widehat_{r} + F_{\theta} e\widehat_{\theta}) = r F_{\theta} e\widehat_{z}.$
+$\frac{dL\vec_{O}}{dt} = OM \wedge \vec{F} = r \widehat{e}_{r} \wedge (F_{r} \widehat{e}_{r} + F_{\theta} \widehat{e}_{\theta}) = r F_{\theta} \widehat{e}_{z}.$
+$--\rightarrow$
 
 D'après la Q30, $F_{\theta} = -\tau\dot{\theta} \mathcal{E}_{p}^{\prime}(r)$, donc
 
-$\frac{dL\vec_{O}}{dt} = -\tau r \dot{\theta} \frac{d\mathcal{E}_{p}}{dr} e_{z}.$
-$\widehat$
+$\frac{dL\vec_{O}}{dt} = -\tau r \dot{\theta} \frac{d\mathcal{E}_{p}}{dr} \widehat{e}_{z}.$
 
-Or $L\vec_{O} = m_{e}r^{2}\dot{\theta} e_{z}$, donc $\dot{\theta} e_{z} = \frac{L\vec_{O}}{m_{e}r^{2}}$ (le mouvement étant supposé non radial, $r /= 0$). En substi-
-$\widehat \widehat$
+Or $\vec{L}_{O} = m_{e}r^{2}\dot{\theta} \widehat{e}_{z}$, donc $\dot{\theta} \widehat{e}_{z} = \frac{L\vec_{O}}{m_{e}r^{2}}$ (le mouvement étant supposé non radial, $r /= 0$). En substi-
+
 tuant :
 $\frac{dL\vec_{O}}{dt} = -\tau r \frac{d\mathcal{E}_{p}}{dr} \cdot \frac{L\vec_{O}}{m_{e} r^{2}},$
 
 soit exactement la forme annoncée :
 
-$\frac{dL\vec_{O}}{dt} = f(r) \frac{d\mathcal{E}_{p}(r)}{dr} L\vec_{O}$ avec $f(r) = -\frac{\tau}{m_{e} r}$
+$\frac{dL\vec_{O}}{dt} = f(r) \frac{d\mathcal{E}_{p}(r)}{dr} \vec{L}_{O}$ avec $f(r) = -\frac{\tau}{m_{e} r}$
 
 $\square$
-**Commentaire du correcteur.** La composante radiale de $F\vec$ ne doit pas être oubliée dans le
-calcul puis constatée nulle en moment : $e_{r} \wedge e_{r} = \vec0$, il faut l'écrire. Deuxième point : l'égalité
-$\dot{\theta}e_{z} = L\vec_{O}/(m_{e}r^{2})$ suppose $r /= 0$ — c'est l $\widehat{e}$ cas $\widehat{d}$ égénéré à exclure, l'électron passant par le centre.
-E $\widehat{n}$ fin, remarquer que $f(r) < 0$ dès que $\mathcal{E}_{p}$ est croissante (force attractive) : le moment cinétique
-
+**Commentaire du correcteur.** La composante radiale de $\vec{F}$ ne doit pas être oubliée dans le
+calcul puis constatée nulle en moment : $\widehat{e}_{r} \wedge \widehat{e}_{r} = \vec{0}$, il faut l'écrire. Deuxième point : l'égalité
+$\dot{\theta}\widehat{e}_{z} = \vec{L}_{O}/(m_{e}r^{2})$ suppose $r /= 0$ — c'est le cas dégénéré à exclure, l'électron passant par le centre.
+Enfin, remarquer que $f(r) < 0$ dès que $\mathcal{E}_{p}$ est croissante (force attractive) : le moment cinétique
 décroît toujours, ce qui est physiquement obligatoire pour un rayonnement.
 
 **Question 32**
@@ -1174,16 +1171,16 @@ décroît toujours, ce qui est physiquement obligatoire pour un rayonnement.
 **Stratégie.** On spécialise la relation de la Q31 au rappel harmonique. Le facteur $r$ se simplifie
 exactement, ce qui donne une équation différentielle linéaire à coefficient constant : c'est le miracle
 du potentiel harmonique.
-**Rédaction.** Si $F\vec_{noy} = -m_{e}\omega_{0}^{2}r e_{r}$, alors $F_{r} = -\mathcal{E}_{p}^{\prime}(r) = -m_{e}\omega_{0}^{2}r$, donc $\frac{d\mathcal{E}_{p}}{dr} = m_{e}\omega_{0}^{2}r$ (et
-$2 2 \widehat$
-$\mathcal{E}_{p}(r) = \frac{1}{2}m_{e}\omega_{0}r$ , à une constante près). La relation de la Q31 devient
+**Rédaction.** Si $\vec{F}_{noy} = -m_{e}\omega_{0}^{2}r \widehat{e}_{r}$, alors $F_{r} = -\mathcal{E}_{p}^{\prime}(r) = -m_{e}\omega_{0}^{2}r$, donc $\frac{d\mathcal{E}_{p}}{dr} = m_{e}\omega_{0}^{2}r$ (et
 
-$\frac{dL\vec_{O}}{dt} = -\frac{\tau}{m_{e}r} \cdot m_{e}\omega_{0}^{2}r L\vec_{O} = -\tau \omega_{0}^{2} L\vec_{O} = -\Gamma L\vec_{O},$
+$\mathcal{E}_{p}(r) = \frac{1}{2}m_{e}\omega_{0}^{2}r^{2}$, à une constante près). La relation de la Q31 devient
+
+$\frac{dL\vec_{O}}{dt} = -\frac{\tau}{m_{e}r} \cdot m_{e}\omega_{0}^{2}r \vec{L}_{O} = -\tau \omega_{0}^{2} \vec{L}_{O} = -\Gamma\vec{L}_{O},$
 
 où l'on a reconnu $\Gamma = \tau\omega_{0}^{2}$ (Q28). Le coefficient étant constant, chaque composante s'intègre en une
-exponentielle, la direction de $L\vec_{O}$ restant fixe :
+exponentielle, la direction de $\vec{L}_{O}$ restant fixe :
 
-$L\vec_{O}(t) = L\vec_{O}(0) e^{-\Gamma t}$
+$\vec{L}_{O}(t) = \vec{L}_{O}(0) e^{-\Gamma t}$
 
 Durée caractéristique.
 $\tau_{L} = \frac{1}{\Gamma} = \frac{1}{\tau \omega^{2}} \simeq 1,1 \times 10^{-8}$ s
@@ -1192,9 +1189,11 @@ $0$
 pour la raie bleue — la même constante de temps que celle de l'énergie (Q26), ce qui est cohérent :
 l'orbite se contracte en conservant sa forme.
 Où passe le moment cinétique perdu? Il est emporté par le champ électromagnétique rayonné. La
-partie II a établi que le champ possède une densité volumique d'impulsion $\varepsilon_{0}E\vec \wedge B\vec$, donc une densité
-cmviorolcumumleaniiqtrueceiensdétetpiqmoulaoermtisoeétnactli,rccmiunaléattiiirèqerumee $+$ en$-O-$ tc $M\rightarrow$ hdaam $\wedge$ nsp $($,l $\varepsilon'^{0}$ sa $E$ e $\vec$ xec $\wedge$ oent $B\vec$ ste$)$ rra;vnelse:pcora'reytseotneenffxeeamcctteievnmetmedne'tnutlnedméuleémcctaornmoinsemnetencdimnuéoptuiaqvrueamed.oeLxneet
-
+partie II a établi que le champ possède une densité volumique d'impulsion $\varepsilon_{0}\vec{E}\wedge\vec{B}$, donc une densité
+$--\rightarrow$
+volumique de moment cinétique $OM \wedge (\varepsilon_{0}\vec{E} \wedge \vec{B})$; le rayonnement d'un électron en mouvement
+circulaire est polarisé circulairement dans l'axe et transporte effectivement du moment cinétique. Le
+moment cinétique total, matière $+$ champ, se conserve : c'est exactement le mécanisme du paradoxe
 de la partie II.B, ici pris dans l'autre sens (la matière cède au champ ce que la coquille recevait de
 lui). $\square$
 
@@ -1209,21 +1208,18 @@ III.B où $r(t)$ suit une loi en racine cubique.
 
 **Question 33**
 
-**Stratégie.** Trois demandes distinctes : la force, l'uniformité (projection du PFD sur $e_{\theta}$), puis $v$,
-$T$ et $\mathcal{E}$ par la projection sur $e_{r}$ et un bilan énergétique. $\widehat$
-$\widehat$
+**Stratégie.** Trois demandes distinctes : la force, l'uniformité (projection du PFD sur $\widehat{e}_{\theta}$), puis $v$,
+$T$ et $\mathcal{E}$ par la projection sur $\widehat{e}_{r}$ et un bilan énergétique.
 **Rédaction.** Force coulombienne exercée par le noyau (charge $+Ze$) sur l'électron (charge $-e$) à
 la distance $r$ :
-$F\vec = -\frac{Z e^{2}}{4\pi\varepsilon_{0} r^{2}} e_{r} = -\frac{Z e\chi}{r^{2}} e_{r}$
-$\widehat \widehat$
+$\vec{F} = -\frac{Z e^{2}}{4\pi\varepsilon_{0} r^{2}} \widehat{e}_{r} = -\frac{Z e\chi}{r^{2}} \widehat{e}_{r}$
 
 attractive, centrale, newtonienne.
-Mouvement uniforme. En coordonnées polaires, l'accélération s'écrit $\vec{a} = (r\ddot-r\dot{\theta}^{2})e_{r}+(r\ddot{\theta}+2r\dot\dot{\theta})e_{\theta}$.
-L'orbite étant circulaire, $r$ est constant : $r\dot = r\ddot = 0$ et $\vec{a} = -r\dot{\theta}^{2}e_{r} + r\ddot{\theta}e_{\theta}$. Le PF $\widehat{D}$ projeté sur $\widehat{e}_{\theta}$
-donne $m_{e}r\ddot{\theta} = F_{\theta} = 0$ (la force est purement radiale), donc $\ddot{\theta} =\widehat{0}$ : $\dot{\theta}$ e $\widehat{st}$ constant, le mouveme $\widehat{n}$ t
-
+Mouvement uniforme. En coordonnées polaires, l'accélération s'écrit $\vec{a} = (\ddot{r}-r\dot{\theta}^{2})\widehat{e}_{r}+(r\ddot{\theta}+2\dot{r}\dot{\theta})\widehat{e}_{\theta}$.
+L'orbite étant circulaire, $r$ est constant : $\dot{r} = \ddot{r} = 0$ et $\vec{a} = -r\dot{\theta}^{2}\widehat{e}_{r} + r\ddot{\theta}\widehat{e}_{\theta}$. Le PFD projeté sur $\widehat{e}_{\theta}$
+donne $m_{e}r\ddot{\theta} = F_{\theta} = 0$ (la force est purement radiale), donc $\ddot{\theta} = 0$ : $\dot{\theta}$ est constant, le mouvement
 circulaire est **uniforme**.
-Vitesse et période. La projection du PFD sur $e\widehat_{r}$ donne $-m_{e}\frac{v^{2}}{r} = -\frac{Ze\chi}{r^{2}}$ (avec $v = r\vert\dot{\theta}\vert$), soit
+Vitesse et période. La projection du PFD sur $\widehat{e}_{r}$ donne $-m_{e}\frac{v^{2}}{r} = -\frac{Ze\chi}{r^{2}}$ (avec $v = r\vert\dot{\theta}\vert$), soit
 
 $\surd \surd$
 $v = \frac{Z e\chi}{m_{e} r} = \frac{Ze^{2}}{4\pi\varepsilon_{0}m_{e}r}$
@@ -1257,8 +1253,7 @@ $\frac{v^{2}}{r} = \frac{Ze\chi}{m_{e} r^{2}}$ d'après la Q33. La formule de La
 
 $\mathcal{P} = \frac{e^{2}\gamma^{2}}{6\pi\varepsilon_{0}c^{3}} = \frac{e^{2}}{6\pi\varepsilon_{0}m_{e}c^{3}} m_{e} \frac{Z^{2}e^{2}\chi^{2}}{m^{2}r^{4}} = \frac{\tau Z^{2}e^{2}\chi^{2}}{m_{e} r^{4}}.$
 
-$e$
-$\{ =\}\{_{\tau} \}$
+$\{ =\}\{_{\tau} \} e$
 
 Par ailleurs $\mathcal{E}(r) = -\frac{Ze\chi}{2r}$ donc $\frac{d\mathcal{E}}{dt} = \frac{Ze\chi}{2r^{2}} \frac{dr}{dt}$. Le bilan $d\mathcal{E}/dt = -\mathcal{P}$ s'écrit alors
 
@@ -1289,7 +1284,8 @@ Nombre de tours. La fréquence instantanée est $\nu(r) = \frac{1}{T(r)} = \frac
 
 nombre de tours vaut $N = \int_{0}^{tc} \nu dt$; on change de variable grâce à $dt = -r^{2}dr/K$ :
 
-$N = \frac{1}{2\pi} \int_{r0}^{0} \sqrt{r}\frac{Ze\chi}{m_{e}r^{3}} \bigl(-\frac{r^{2}}{K}\bigr)dr = \frac{1}{2\pi K}\surd\frac{Ze\chi}{m_{e}} \int_{0}^{r0} \surd dr = \frac{1}{3\pi K}\surd\frac{Ze\chi}{m_{e}} r_{0}^{3/2}.$
+$N = \frac{1}{2\pi} \int_{r0}^{0} \frac{Ze\chi}{m_{e}r^{3}} -\frac{r^{2}}{K} dr = \frac{1}{2\pi K} \frac{Ze\chi}{m_{e}} \int_{0}^{r0} dr = \frac{1}{3\pi K} \frac{Ze\chi}{m_{e}} r_{0} .$
+$\sqrt{r}\bigl( \bigr) \surd \surd \surd 3_{/2}$
 
 En remplaçant $K = 2\tau Ze\chi/m_{e}$, il vient la forme compacte
 
@@ -1314,7 +1310,9 @@ $\frac{r0 t}{noyau +Ze} x$
 $= 0$
 
 **Figure 8** – Trajectoire en spirale de l'électron rayonnant évolutions représentées, contre
-b $2,$ r $0$ ut $\times$ ale $1$ m $0^{5}$ enetnàrél'aalpitpér)o.cLhee drauynonoyasuui,to $r$ ù $(\theta$ la$)$ p $=$ uis $\bigl($ s $ra^{3 0}n^{/2}$ ce$-$ r $a^{\frac{3K}{2}}$ yon $\theta\surd$ n $é^{\frac{(sept r}{m_{e}/Ze\chi}}$ e diverge $\bigr)^{2}c^{/}o^{3}$ m:mlae $1$ co$/$ n $rt^{4}$ r.action s'accélère
+$2,0 \times 10^{5}$ en réalité). Le rayon suit $r(\theta) = \bigl(r_{0}^{3/2} - \frac{3K}{2}\theta\surd^{\frac{(sept r}{m_{e}/Ze\chi}}\bigr)^{2/3}$ : la contraction s'accélère
+
+brutalement à l'approche du noyau, où la puissance rayonnée diverge comme $1/r^{4}$.
 
 **Commentaire du correcteur.** Quatre pièges. (i) Le signe : $dr/dt < 0$, l'orbite se contracte
 — si l'on trouve $+K$, c'est que le signe de $d\mathcal{E}/dr$ a été manqué. (ii) L'accélération à injecter dans

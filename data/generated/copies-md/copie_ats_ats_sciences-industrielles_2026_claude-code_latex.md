@@ -103,8 +103,9 @@ $\square$
 
 **Commentaire du correcteur.** Deux erreurs classiques. (i) Utiliser le rayon à la place du
 diamètre, ou écrire $\pi D^{2}$ sans le facteur $1/4$ : le résultat est alors faux d'un facteur 4. (ii) Rater la
-urcéonsnuvrléetsraustilotianntcmocr $o^{3}$ rre $\rightarrow$ rcetcectmme $e^{3}$ xnp:trlieemxféparcditmaenuésrnelaestmse $1$ ar $0$ a $u^{6}$,vpapaiasssep $1$ ur $0$ ni $s^{2}$ itneénie $1$ sc $0$ t $o^{3}$,m.spLelt'oéenn»ol)na,ccénooinmnsipvgoansleoergli'ésuénn.éirOtaénlednedoustoesrrutaijeeet(nc(fim« $n^{3}$ t$/$ qosuu)et;
-
+conversion $m^{3} \rightarrow$ c $m^{3}$ : le facteur est $10^{6}$, pas $10^{2}$ ni $10^{3}$. L'énoncé impose l'unité de sortie (c $m^{3}/$ s);
+un résultat correct exprimé dans la mauvaise unité est, selon la consigne générale du sujet (« tout
+résultat incorrectement exprimé ne sera pas pris en compte »), non valorisé. On notera enfin que
 l'on néglige ici la fuite au clapet anti-retour, ce que l'énoncé autorise implicitement.
 
 **Question 3**
@@ -158,12 +159,12 @@ $t_{3} = t_{1} = 0,6$ s; la phase 2 est à vitesse constante $v_{max} = 0,6$ m/s
 à la question suivante, vaut $t_{2} = 0,12$ s. L'allure demandée est donc le trapèze suivant (le profil
 d'accélération associé est ajouté en pointillé pour montrer les trois phases) :
 
-$vmax = 0,6$ **phase 2 :** $x\ddot = 0$
+$vmax = 0,6$ **phase 2 :** $\ddot{x} = 0$
 
 )s
 / $0_{,4}$
 m(
-$\dot{x} p_{hase}$ **1 :** $x_{\ddot} = +_{amax} p_{hase}$ **3 :** $x_{\ddot} = -_{amax}$
+$\dot{x} p_{hase}$ **1 :** $\ddot{x} = +_{amax} p_{hase}$ **3 :** $\ddot{x} = -_{amax}$
 $0,2$
 
 $00 0,2 0,4 0,6 ,72 1,0 ,32$
@@ -182,14 +183,14 @@ $\square$
 avec les axes nommés et unités, les trois phases repérées, et surtout les grandeurs caractéristiques
 ( $v_{max}$, $t_{1}$, $t_{f/o}$) portées sur les axes. Un trapèze « flottant », sans valeurs, ne prouve rien. L'erreur
 conceptuelle à éviter est de tracer un profil de position (courbe en S) ou d'accélération (créneaux) :
-l'énoncé écrit $x\dot = f(t)$. Enfin, la symétrie accélération/décélération est imposée par l'énoncé, elle
+l'énoncé écrit $\dot{x} = f(t)$. Enfin, la symétrie accélération/décélération est imposée par l'énoncé, elle
 n'est pas à démontrer.
 
 **Question 6**
 
 **Stratégie.** Découper la distance $\Delta x$ en trois contributions (accélération, palier, décélération) et
 en déduire la durée du palier, puis la durée totale.
-**Rédaction.** Phase 1 : partant du repos avec $x\ddot = a_{max}$, la vitesse $v_{max}$ est atteinte au bout de
+**Rédaction.** Phase 1 : partant du repos avec $\ddot{x} = a_{max}$, la vitesse $v_{max}$ est atteinte au bout de
 
 $2 2$
 $t_{1} = \frac{v_{max}}{a_{max}} = \frac{0,6}{1} = 0,6$ s$, d_{1} = \frac{1}{2}a_{max}t_{1} = \frac{v_{max}}{2a_{max}} = \frac{0,36}{2} = 0,18$ m$.$
@@ -201,7 +202,8 @@ $d_{2} = \Delta x - d_{1} - d_{3} = 0,432 - 0,18 - 0,18 = 0,072$ m$, t_{2} = \fr
 
 D'où la durée minimale de fermeture (ou d'ouverture) :
 
-$t_{f/o} = t_{1} + t_{2} + t_{3} = \frac{2v_{max}}{a_{max}} + \frac{1}{v_{max}} \bigl(\Delta x - \frac{v_{max}}{a_{max}}^{2}\bigr) = \frac{\Delta x}{v_{max}} + \frac{v_{max}}{a_{max}}$
+$\bigl( 2 \bigr)$
+$t_{f/o} = t_{1} + t_{2} + t_{3} = \frac{2v_{max}}{a_{max}} + \frac{1}{v_{max}} \Delta x - \frac{v_{max}}{a_{max}} = \frac{\Delta x}{v_{max}} + \frac{v_{max}}{a_{max}}$
 
 $t_{f/o} = \frac{\Delta x}{v_{max}} + \frac{v_{max}}{a_{max}} = 0,72 + 0,60 = 1,32$ s
 
@@ -223,8 +225,10 @@ de plastification/dosage étant en temps masqué.
 **Rédaction.** Les quatre étapes se succèdent sans recouvrement, la fermeture et l'ouverture ayant
 la même durée $t_{f/o}$ :
 
-$t_{cycl} = t_{f/o} + t_{i} + t_{f/o} + t_{e} = 2t_{f/o} + t_{i} + t_{e}.$
-$f_{er}\{_{m}\}_{e}\{_{t}\}_{ure} i_{n}\{_{je}\}_{c}\{_{ti}\}_{on} o_{u}\{_{v}\}_{er}\{_{t}\}_{ure} é_{j}\{_{e}\}_{ct}\{_{i}\}_{on}$
+$t_{cycl} = \{t_{f}\}\{_{/o}\} + \{\}t\{_{i}\} + \{t_{f}\}\{_{/o}\} + \{\}t_{e}\{\} = 2t_{f/o} + t_{i} + t_{e}.$
+
+injection éjection
+fermeture ouverture
 
 Application numérique :
 
@@ -266,7 +270,7 @@ absorbera l'allongement du temps d'injection sur des pièces plus épaisses. Ne 
 convient » sans citer les deux valeurs comparées.
 ## Partie 3 : étude géométrique et cinématique
 
-Rappel du paramétrage (figure 7) : $O\vec A = \lambda\vec{x}_{0} + h\vec{y}_{0}$, $O\vec B = e\vec{x}_{3}$, $A\vec B = d\vec{x}_{2}$, $O\vec C = 2e\vec{x}_{3}$,
+Rappel du paramétrage (figure 7) : $\vec{O}A = \lambda\vec{x}_{0} + h\vec{y}_{0}$, $\vec{O}B = e\vec{x}_{3}$, $\vec{A}B = d\vec{x}_{2}$, $\vec{O}C = 2e\vec{x}_{3}$,
 $C\vec D = L\vec{x}_{4}$, avec $\beta = (\vec{x}_{0},\vec{x}_{2})$, $\theta = (\vec{x}_{0},\vec{x}_{3})$, $\varphi = (\vec{x}_{0},\vec{x}_{4})$. Les solides sont : $0$ bâti, $1$ écrou, $2$
 biellette, $3$ manivelle, $4$ bielle, $5$ moule mobile, $6$ vis.
 
@@ -305,21 +309,22 @@ notée.
 
 **Question 10**
 
-$\vec{x}$ e **S** t **t** $\vec{y}$ **rat** à **é** l **g**'a **ie** id**.** eÉdcerisrerellaatrieolnastidoen ldaeqCuehsatsiloens 9su. r le cycle fermé $O \rightarrow A \rightarrow B \rightarrow O$ puis projeter sur
-$0 0$
+**Stratégie.** Écrire la relation de Chasles sur le cycle fermé $O \rightarrow A \rightarrow B \rightarrow O$ puis projeter sur
+$\vec{x}_{0}$ et $\vec{y}_{0}$ à l'aide des relations de la question 9.
 **Rédaction.** Le cycle $OABO$ est fermé, donc
 
-$O\vec A + A\vec B + B\vec O = \vec0 \Leftarrow\Rightarrow \lambda\vec{x}_{0} + h\vec{y}_{0} + d\vec{x}_{2} - e\vec{x}_{3} = \vec0.$
+$\vec{O}A + \vec{A}B + \vec{B}O = \vec{0} \Leftarrow\Rightarrow \lambda\vec{x}_{0} + h\vec{y}_{0} + d\vec{x}_{2} - e\vec{x}_{3} = \vec{0}.$
 
 En projetant sur $\vec{x}_{0}$ puis sur $\vec{y}_{0}$ :
 
-$\Bigl\{\lambda + dcos\beta - ecos\theta = 0$
+$\Bigl\{$
+$\lambda + dcos\beta - ecos\theta = 0$
 
 $h + dsin\beta - esin\theta = 0$
 
 $\square$
-**Commentaire du correcteur.** Le point technique est le signe de $B\vec O = -O\vec B$ : l'énoncé donne
-$O\vec B$, pas $B\vec O$. Une erreur ici change $P$ et $R$ à la question 11 et rend l'exploitation impossible.
+**Commentaire du correcteur.** Le point technique est le signe de $\vec{B}O = -\vec{O}B$ : l'énoncé donne
+$\vec{O}B$, pas $\vec{B}O$. Une erreur ici change $P$ et $R$ à la question 11 et rend l'exploitation impossible.
 Deuxième point : la fermeture doit être écrite vectoriellement d'abord, puis projetée — l'énoncé
 le demande explicitement en deux temps, et un candidat qui écrit directement les deux équations
 scalaires perd la moitié des points. On notera que $h$ et $d$ ne sont pas donnés numériquement : c'est
@@ -332,8 +337,8 @@ $sin^{2} \beta = 1$ élimine $\beta$.
 
 **Rédaction.** Le système précédent se réécrit
 
-$\Bigl\{dcos\beta = ecos\theta - \lambda$
-
+$\Bigl\{$
+$dcos\beta = ecos\theta - \lambda$
 $dsin\beta = esin\theta - h$
 
 En élevant au carré et en sommant, le terme de gauche vaut $d^{2}(cos^{2} \beta + sin^{2} \beta) = d^{2}$ :
@@ -376,14 +381,17 @@ $cos\psi cos\theta + sin\psi sin\theta = \frac{R}{P^{2} + Q^{2}}.$
 $\surd$
 
 D'après la formule rappelée $cos(x-y) = cosxcosy+sinxsiny$, le membre de gauche vaut $cos(\theta-\psi)$,
-d'où $\Bigl( \Bigr)$
+d'où
+$\Bigl( \Bigr)$
 $cos(\theta - \psi) = \sqrt{\surd}_{\frac{R}{P^{2} + Q^{2}}}=\Rightarrow \theta - \psi = \pm arccos \frac{R}{P^{2} + Q^{2}} .$
 
 $\sqrt{P^{2} + Q^{2}} \sqrt{P^{2} + Q^{2}}$
 Comme $\psi$ est l'angle tel que $cos\psi = P/$ et $sin\psi = Q/$ , on peut l'écrire $\psi =$
 $atan2(Q,P)$ (soit $arctan(Q/P)$ pour $P > 0$), et finalement
 
-$\theta = atan2(Q,P) \pm arccos\Bigl(\surd_{\frac{R}{P^{2} + Q^{2}}}\Bigr) = arctan\frac{2eh}{2e\lambda} \pm arccos\frac{\lambda^{2} + h^{2} 2 d^{2}}{2e}\surd_{\frac{+ e -}{\lambda^{2} + h^{2}}}$
+$\Bigl( \Bigr)$
+$\theta = atan2(Q,P) \pm arccos \frac{R}{P^{2} + Q^{2}} = arctan\frac{2eh}{2e\lambda} \pm arccos\frac{\lambda^{2} + h^{2} 2 d^{2}}{2e}\surd_{\frac{+ e -}{\lambda^{2} + h^{2}}}$
+$\surd$
 
 $\square$
 
@@ -392,7 +400,9 @@ traduit les deux configurations symétriques du mécanisme (coude « en haut » 
 construction réelle qui tranche, et la courbe de la figure 8 correspond à une seule des deux branches.
 (ii) $arctan(Q/P)$ seul est insuffisant car $arctan$ ne distingue pas $\psi$ de $\psi + \pi$ ; comme $\lambda$ change de
 signe pendant le mouvement, $P$ aussi, donc la détermination doit être précisée (d'où $atan2$). (iii)
-Lseix'gepnxlaoislietterenrec»set:dui'nnuuntveirlaesiodlpueltuciohs.nerLcs'huéepnrpooànscleé'in $\vert$ i $R$ vned $\vert$ ri $\leq$ sqeur $\surd$ e. l $P$ u $i^{2}$-m $+$ ê $Qm^{2}$ e, qcounedciteitotne dexepfreersmsieotnureestdu« mtréocpanciosmmpele—xe làa
+L'existence d'une solution suppose $\vert R\vert \leq \surd P^{2} + Q^{2}$, condition de fermeture du mécanisme — la
+signaler est un vrai plus. L'énoncé indique lui-même que cette expression est « trop complexe à
+exploiter » : inutile de chercher à l'inverser.
 
 **Question 13**
 
@@ -432,9 +442,8 @@ $\dot{\lambda}_{moy} = \frac{\Delta\lambda}{\Delta t} = 0,25$ m/s
 $\square$
 
 **Commentaire du correcteur.** Rien de technique, mais deux points de rigueur : la conversion
-mtromuv $\rightarrow$ é $t$ m (l $=$'én $1$ o$,3$ n $2$ césipmopuorselel **m** e **o** ré **u** s **l** u **e**.ltLates«deenuxmv/asle»u)r,sentelasecocohnétrreendcieseanvtecpalas :p $\Delta$ ar $t$ ti $=$ e 2 $1$,$,2$ oùs le'sotnicaivauint
-
-$f/o$
+mm $\rightarrow$ m (l'énoncé impose le résultat « en m/s »), et la cohérence avec la partie 2, où l'on avait
+trouvé $t_{f/o} = 1,32$ s pour le **moule**. Les deux valeurs ne se contredisent pas : $\Delta t = 1,2$ s est ici un
 cahier des charges de pré-dimensionnement portant sur l' **écrou**, phases d'accélération négligées, alors
 que 1,32 s intégrait le trapèze de vitesse du moule. Signaler cette différence de périmètre montre
 qu'on ne calcule pas en aveugle.
@@ -490,11 +499,11 @@ le besoin avec de la marge. Signaler cette confrontation est valorisé.
 
 **Question 17**
 
-**Stratégie.** Pour $\theta = 90^{\circ}$, $O\vec C$ est vertical et $O\vec D$ horizontal : le triangle $OCD$ est rectangle en
+**Stratégie.** Pour $\theta = 90^{\circ}$, $\vec{O}C$ est vertical et $O\vec D$ horizontal : le triangle $OCD$ est rectangle en
 $O$, Pythagore suffit.
 **Rédaction.** Le moule $5$ étant en translation selon $\vec{x}_{0}$, le point $D$ décrit l'axe $(O,\vec{x}_{0})$ : $O\vec D =$
-$\Vert O\vec D\Vert\vec{x}_{0}$. Par ailleurs $O\vec D = O\vec C + C\vec D = 2e\vec{x}_{3} + L\vec{x}_{4}$.
-Pour $\theta = 90^{\circ}$, $\vec{x}_{3} = \vec{y}_{0}$ donc $O\vec C = 2e\vec{y}_{0}$ est perpendiculaire à $O\vec D$ : le triangle $OCD$ est rectangle
+$\Vert O\vec D\Vert\vec{x}_{0}$. Par ailleurs $O\vec D = \vec{O}C + C\vec D = 2e\vec{x}_{3} + L\vec{x}_{4}$.
+Pour $\theta = 90^{\circ}$, $\vec{x}_{3} = \vec{y}_{0}$ donc $\vec{O}C = 2e\vec{y}_{0}$ est perpendiculaire à $O\vec D$ : le triangle $OCD$ est rectangle
 en $O$, d'hypoténuse $CD = L$ :
 
 $2 2 2 \sqrt{L^{2} - 4e^{2}}$
@@ -522,15 +531,15 @@ $\square$
 **Commentaire du correcteur.** L'énoncé oriente explicitement vers « l'étude du triangle $OCD$
 » : il faut donc tracer ce triangle et justifier l'angle droit, plutôt que de se lancer dans une projection
 vectorielle générale (qui marche aussi, via $2esin\theta + Lsin\varphi = 0$, mais coûte trois lignes de plus). Le
-piège numérique est $\Vert O\vec C\Vert = 2e = 300$ mm et non $e = 150$ mm : le facteur 2 est dans la donnée
-$O\vec C = 2e\vec{x}_{3}$. Avec $e$ au lieu de $2e$ on trouve 371 mm et l'amplitude finale est fausse. Vérification de
+piège numérique est $\Vert\vec{O}C\Vert = 2e = 300$ mm et non $e = 150$ mm : le facteur 2 est dans la donnée
+$\vec{O}C = 2e\vec{x}_{3}$. Avec $e$ au lieu de $2e$ on trouve 371 mm et l'amplitude finale est fausse. Vérification de
 bon sens : $2e < L$, sinon le triangle n'existerait pas.
 
 **Question 18**
 
 **Stratégie.** Même méthode pour $\theta = 0^{\circ}$ : les trois points sont alignés sur $\vec{x}_{0}$, puis faire la différence
 des deux positions extrêmes.
-**Rédaction.** Pour $\theta = 0^{\circ}$, $\vec{x}_{3} = \vec{x}_{0}$, donc $O\vec C = 2e\vec{x}_{0}$ : le point $C$ est sur l'axe $(O,\vec{x}_{0})$, tout
+**Rédaction.** Pour $\theta = 0^{\circ}$, $\vec{x}_{3} = \vec{x}_{0}$, donc $\vec{O}C = 2e\vec{x}_{0}$ : le point $C$ est sur l'axe $(O,\vec{x}_{0})$, tout
 comme $D$. Le triangle $OCD$ est alors aplati, $\varphi = 0$ et $\vec{x}_{4} = \vec{x}_{0}$ :
 
 $\Vert O\vec D\Vert_{\theta=0}\circ = 2e + L = 2 \times 150 + 400 = 700$ mm$.$
@@ -582,8 +591,9 @@ $\square$
 **Commentaire du correcteur.** La confusion série/parallèle est la faute reine de cette question.
 Le critère est purement topologique : deux liaisons sont en parallèle si elles relient le même couple
 de solides, en série si elles se succèdent par l'intermédiaire d'un solide tiers. Ici $J$ et $K$ joignent $0$ à
-$1$ lgar:alppiahairesaodlnloèiléteq.puEoivrnatelreren,vtpaenouc $0$ h$/$ re $1$ ch $0$ uan $\rightarrow$ qeue $6$ boa $\rightarrow$ urêct $1$ lee,(pfleeirvmnootémepu—dise hcla'éellsiictaoicsïedotnatl,ees)obenosutacxuleeneeqtucshioarnîennpedoienlnetsm:éuréinceae,naqirusêmitfeeoérutmtiqieluea.evtLéeeec
-
+$1$ : parallèle. En revanche $0 \rightarrow 6 \rightarrow 1$ (pivot puis hélicoïdale) est une chaîne en série, qui forme avec
+la liaison équivalente $0/1$ une boucle fermée — c'est cette boucle qui rend le mécanisme utile. Le
+graphe doit porter, pour chaque arête, le nom de la liaison, son axe et son point : une arête étiquetée
 seulement « liaison » ne vaut rien.
 
 **Question 20**
@@ -595,11 +605,11 @@ quatre (dualité, la somme fait toujours 6).
 (rotation autour de $\vec{x}_{0}$) et $v_{1}$ (translation selon $\vec{x}_{0}$); les quatre inconnues statiques transmissibles
 sont les deux composantes de résultante et les deux composantes de moment perpendiculaires à
 l'axe :
-$\{\mathcal{T}_{0\rightarrow1}\}_{K} = \left\{\left\{ ZY0_{K} MN0_{K} \right\}\right\} \{\mathcal{V}_{1/0}\}_{K} = \left\{\left\{ \omega00^{1} v00^{1} \right\}\right\}$
+$\left\{ 0 0 \right\} \left\{ \omega1 v1 \right\}$
+$\{\mathcal{T}_{0\rightarrow1}\}_{K} = Y_{K} M_{K} \{\mathcal{V}_{1/0}\}_{K} = 0 0$
+$\left\{ Z_{K} N_{K} \right\}_{K,(\vec{x}0\vec{,y}0\vec{,z}0)} \left\{ 0 0 \right\}_{K,(\vec{x}0\vec{,y}0\vec{,z}0)}$
 
-$K K K,(\vec{x}0\vec{,y}0\vec{,z}0) K,(\vec{x}0\vec{,y}0\vec{,z}0)$
-
-soit vectoriellement $R\vec_{0\rightarrow1} = Y_{K}\vec{y}_{0}+Z_{K}\vec{z}_{0}$, $M\vec_{K,0\rightarrow1} = M_{K}\vec{y}_{0}+N_{K}\vec{z}_{0}$, et $\Omega\vec_{1/0} = \omega_{1}\vec{x}_{0}$, $V\vec_{K\in1/0} = v_{1}\vec{x}_{0}$.
+soit vectoriellement $\vec{R}_{0\rightarrow1} = Y_{K}\vec{y}_{0}+Z_{K}\vec{z}_{0}$, $\vec{M}_{K,0\rightarrow1} = M_{K}\vec{y}_{0}+N_{K}\vec{z}_{0}$, et $\vec{\Omega}_{1/0} = \omega_{1}\vec{x}_{0}$, $\vec{V}_{K\in1/0} = v_{1}\vec{x}_{0}$.
 
 Pivot glissant d'axe $(K,\vec{x}_{0}) : 2$ mobilités$, 4$ inconnues statiques$, X_{K} = 0$ et $L_{K} = 0$
 
@@ -619,21 +629,22 @@ point et la base d'écriture, sans lesquels un torseur n'a aucun sens.
 appartient à l'intersection des deux torseurs cinématiques. On écrit celui de $K$, on le transporte en
 $J$ et on impose la forme autorisée en $J$.
 **Rédaction.** Les deux liaisons étant en parallèle, on a $\{\mathcal{V}_{1/0}\}_{éq} = \{\mathcal{V}_{1/0}\}_{J} \cap \{\mathcal{V}_{1/0}\}_{K}$.
-Partons du torseur écrit en $K$ : $\Omega\vec_{1/0} = \omega_{1}\vec{x}_{0}$ et $V\vec_{K\in1/0} = v_{1}\vec{x}_{0}$. Transportons-le en $J$. La donnée
-$K\vec L = L\vec J = a\vec{z}_{0}$ donne $K\vec J = 2a\vec{z}_{0}$, et la formule de changement de point s'écrit
+Partons du torseur écrit en $K$ : $\vec{\Omega}_{1/0} = \omega_{1}\vec{x}_{0}$ et $\vec{V}_{K\in1/0} = v_{1}\vec{x}_{0}$. Transportons-le en $J$. La donnée
+$\vec{K}L = \vec{L}J = a\vec{z}_{0}$ donne $\vec{K}J = 2a\vec{z}_{0}$, et la formule de changement de point s'écrit
 
-$V\vec_{J\in1/0} = V\vec_{K\in1/0} + \Omega\vec_{1/0} \wedge K\vec J = v_{1}\vec{x}_{0} + \omega_{1}\vec{x}_{0} \wedge 2a\vec{z}_{0} = v_{1}\vec{x}_{0} - 2a\omega_{1} \vec{y}_{0}$
+$\vec{V}_{J\in1/0} = \vec{V}_{K\in1/0} + \vec{\Omega}_{1/0} \wedge \vec{K}J = v_{1}\vec{x}_{0} + \omega_{1}\vec{x}_{0} \wedge 2a\vec{z}_{0} = v_{1}\vec{x}_{0} - 2a\omega_{1} \vec{y}_{0}$
 
 (car $\vec{x}_{0} \wedge \vec{z}_{0} = -\vec{y}_{0}$).
-Or la liaison en $J$ est elle aussi un pivot glissant d'axe $(J,\vec{x}_{0})$ : elle impose $V\vec_{J\in1/0}$ colinéaire à
+Or la liaison en $J$ est elle aussi un pivot glissant d'axe $(J,\vec{x}_{0})$ : elle impose $\vec{V}_{J\in1/0}$ colinéaire à
 $\vec{x}_{0}$, donc sa composante sur $\vec{y}_{0}$ est nulle :
 
 $-2a\omega_{1} = 0 =\Rightarrow \omega_{1} = 0 (a /= 0).$
 
 Il reste
-$\{\mathcal{V}_{1/0}\}_{éq} = \left\{\left\{ 000 v00^{1} \right\}\right\}$
+$\left\{ 0 v1 \right\}$
+$\{\mathcal{V}_{1/0}\}_{éq} = 0 0$
+$\left\{ 0 0 \right\}_{\forall P,(\vec{x}0\vec{,y}0\vec{,z}0)}$
 
-$\forall P,(\vec{x}0\vec{,y}0\vec{,z}0)$
 un torseur de résultante nulle et de moment uniforme $v_{1}\vec{x}_{0}$ : c'est un **torseur couple**, donc un
 mouvement de translation rectiligne de direction $\vec{x}_{0}$. Dualement, la liaison équivalente transmet 5
 inconnues statiques ( $X = 0$ seul est nul).
@@ -645,15 +656,15 @@ $\square$
 **Commentaire du correcteur.** Le point décisif est que les deux axes sont parallèles mais
 distincts : deux pivots glissants coaxiaux redonneraient un simple pivot glissant (liaison hyperstatique
 de degré 4), alors que deux axes décalés de $2a$ suppriment la rotation et laissent une glissière. La
-démonstration exige donc d'utiliser $K\vec J /= \vec0$; un candidat qui « voit » le résultat sans transporter
-le torseur ne prouve rien. Attention aussi au signe du produit vectoriel et au fait que $K\vec J = 2a\vec{z}_{0}$
+démonstration exige donc d'utiliser $\vec{K}J /= \vec{0}$; un candidat qui « voit » le résultat sans transporter
+le torseur ne prouve rien. Attention aussi au signe du produit vectoriel et au fait que $\vec{K}J = 2a\vec{z}_{0}$
 et non $a\vec{z}_{0}$ (le point $L$ est au milieu). La méthode statique est acceptable mais plus longue : il faut
 alors sommer les deux torseurs statiques et réduire au même point. Le résultat est cohérent avec la
 fonction attendue : l'écrou doit être guidé en translation pure pour que la liaison hélicoïdale en $L$
 transforme la rotation de la vis en translation.
 ## Partie 5 : dimensionnement du moteur
 
-Données : $J_{m} = 15 \cdot 10^{-4}$ kg $\cdot m^{2}$, $r = \omega_{v}/\omega_{m} = Z_{m}/Z_{6} = 1/3$, $i = \dot{\lambda}/x\dot$, $p_{v} = 0,03$ m/tr,
+Données : $J_{m} = 15 \cdot 10^{-4}$ kg $\cdot m^{2}$, $r = \omega_{v}/\omega_{m} = Z_{m}/Z_{6} = 1/3$, $i = \dot{\lambda}/\dot{x}$, $p_{v} = 0,03$ m/tr,
 $g = 9,81$ m/ $s^{2}$ selon $-\vec{y}_{0}$, liaisons parfaites et rendements unitaires, masses et inerties des pièces $1$,
 $2$, $2^{\prime}$, $3$, $3^{\prime}$, $4$, $4^{\prime}$ négligées, $M$ masse de la partie mobile du moule $5$.
 
@@ -670,7 +681,8 @@ $m_{v} = \rho V = \rho \frac{\pi d_{v}}{4} L_{v}.$
 
 Le moment d'inertie autour de son axe de révolution s'écrit alors
 
-$J_{v} = \frac{m_{v}R}{2}^{2} = \frac{1}{2} \bigl(\rho\frac{\pi d_{v}L_{v}}{4}^{2}\bigr)\bigl(\frac{d_{v}}{2}\bigr)^{2} = \frac{\rho\pi d_{v} L_{v}}{32}^{4}$
+$2 \bigl( 2 \bigr)\bigl( \bigr)^{2} 4$
+$Jv = \frac{m_{v}R}{2} = \frac{1}{2} \rho\frac{\pi d_{v}L_{v}}{4} \frac{d_{v}}{2} = \frac{\rho\pi d_{v} L_{v}}{32}$
 
 $2 4$
 $J_{v} = \frac{m_{v}d_{v}}{8} = \frac{\pi\rho L_{v} d_{v}}{32}$
@@ -693,20 +705,20 @@ le diamètre de la vis multiplie son inertie par 16, ce qui est l'argument physi
 — système vis/écrou de pas $p_{v}$ : $\dot{\lambda} = \frac{p_{v}}{2\pi} \omega_{v}$ ( $\omega_{v}$ en rad/s);
 
 $\dot \dot$
-— genouillère : $i = \frac{\lambda}{x\dot}$, donc $x\dot = \frac{\lambda}{i}$.
+— genouillère : $i = \frac{\lambda}{x\dot}$, donc $\dot{x} = \frac{\lambda}{i}$.
 
 En composant :
-$x\dot = \frac{p_{v} r}{2\pi i} \omega$
+$\dot{x} = \frac{p_{v} r}{2\pi i} \omega$
 $\frac{m}{-3}$
 
-On pose ensuite $x\dot = k \omega_{m}$ avec $k = \frac{p_{v}r}{2\pi i} = 2,4 \cdot 10$ m (par radian), ce qui correspond à $i \simeq 0,66$
+On pose ensuite $\dot{x} = k \omega_{m}$ avec $k = \frac{p_{v}r}{2\pi i} = 2,4 \cdot 10$ m (par radian), ce qui correspond à $i \simeq 0,66$
 
 — valeur cohérente avec les parties précédentes puisque $\Delta\lambda/\Delta x = 300/435,4 = 0,69$. $\square$
 
 **Commentaire du correcteur.** Ici les vitesses de rotation sont notées $\omega$ et sont « en rad/s »
 d'après l'énoncé : le facteur de conversion du pas est donc $2\pi$ et non 60 (contrairement à la question
 15, qui travaillait en tr/min). Passer de l'une à l'autre sans le dire est la faute la plus coûteuse de
-la partie. Second piège : le rapport $i$ est défini comme $\dot{\lambda}/x\dot$, donc il apparaît au dénominateur —
+la partie. Second piège : le rapport $i$ est défini comme $\dot{\lambda}/\dot{x}$, donc il apparaît au dénominateur —
 l'inverser change $k$ d'un facteur $i^{2} \simeq 0,44$ et fausse $C_{m}$. Vérifier la cohérence numérique de $k$ avec les
 données de la partie 3, comme ci-dessus, est exactement le type de contrôle attendu d'un ingénieur.
 
@@ -716,10 +728,10 @@ données de la partie 3, comme ci-dessus, est exactement le type de contrôle at
 moule), puis tout exprimer en fonction de $\omega_{m}$ et factoriser.
 **Rédaction.** Les masses et inerties de $1$, $2$, $2^{\prime}$, $3$, $3^{\prime}$, $4$, $4^{\prime}$ étant négligées, seuls trois termes
 subsistent : l'arbre moteur en rotation ( $J_{m}$, $\omega_{m}$), la vis $6$ en rotation ( $J_{v}$, $\omega_{v}$) et le moule $5$ en
-translation ( $M$, $x\dot$) :
-$E_{c}(S/0) = \frac{1}{2}J_{m}\omega_{m}^{2} + \frac{1}{2}J_{v}\omega_{v}^{2} + \frac{1}{2}Mx\dot^{2}.$
+translation ( $M$, $\dot{x}$) :
+$E_{c}(S/0) = \frac{1}{2}J_{m}\omega_{m}^{2} + \frac{1}{2}J_{v}\omega_{v}^{2} + \frac{1}{2}M\dot{x}^{2}.$
 
-Avec $\omega_{v} = r\omega_{m}$ et $x\dot = k \omega_{m}$ :
+Avec $\omega_{v} = r\omega_{m}$ et $\dot{x} = k \omega_{m}$ :
 
 $E_{c}(S/0) = \frac{1}{2} \bigl(J_{m} + r^{2}J_{v} + Mk^{2}\bigr)\omega_{m}^{2}$
 
@@ -733,8 +745,8 @@ $\square$
 une inertie ramenée à l'arbre moteur est multipliée par $r^{2}$, une masse par $k^{2}$. Écrire $rJ_{v}$ ou $kM$
 est l'erreur la plus fréquente, et elle est dimensionnellement détectable ( $[Mk^{2}] =$ kg $\cdot m^{2}$, cohérent
 avec une inertie; $[Mk]$ ne l'est pas). Deuxième point : le moule $5$ est en translation, donc son
-énergie cinétique est $\frac{1}{2}Mx\dot^{2}$ sans terme de rotation — inutile de chercher son inertie. Enfin, l'énoncé
-demande l'énergie « en fonction de $\omega_{m}$ » : laisser $\omega_{v}$ ou $x\dot$ dans la réponse ne répond pas à la question.
+énergie cinétique est $\frac{1}{2}M\dot{x}^{2}$ sans terme de rotation — inutile de chercher son inertie. Enfin, l'énoncé
+demande l'énergie « en fonction de $\omega_{m}$ » : laisser $\omega_{v}$ ou $\dot{x}$ dans la réponse ne répond pas à la question.
 Numériquement $J_{eq} = 2 \cdot 10^{-2}$ kg $\cdot m^{2}$ est fourni ensuite, soit plus de treize fois $J_{m}$ : c'est la masse
 du moule ramenée à l'arbre qui domine.
 
@@ -748,7 +760,7 @@ travaillent.
 Puissances extérieures.
 — Couple moteur $C_{m}$ appliqué sur l'arbre moteur : $\mathcal{P} = C_{m} \omega_{m} /= 0$.
 — Pesanteur : le moule $5$ est en translation selon $\vec{x}_{0}$ horizontal, or $\vec{g} = -g \vec{y}_{0}$ est vertical, donc
-$\mathcal{P}_{pes} = M\vec{g} \cdot x\dot \vec{x}_{0} = 0$. Les autres pièces sont de masse négligée.
+$\mathcal{P}_{pes} = M\vec{g} \cdot \dot{x}\vec{x}_{0} = 0$. Les autres pièces sont de masse négligée.
 — Liaisons de $S$ avec le bâti $0$ (pivot en $M$, glissière équivalente $0/1$, guidage du moule $5$) : ces
 liaisons sont parfaites et le bâti est fixe, donc leur puissance est nulle.
 Puissances intérieures. Toutes les liaisons internes à $S$ (hélicoïdale $6/1$, pivots en $A$, $B$, $C$, $D$)
@@ -762,7 +774,7 @@ $\square$
 donnant directement le résultat : on attend la mention explicite de la pesanteur et sa puissance nulle
 (avec la justification : mouvement horizontal), ainsi que la mention des liaisons parfaites. C'est là
 que l'énoncé rentabilise l'hypothèse « rendements égaux à 1 ». Le piège est d'oublier que le poids
-ne travaille pas : un candidat qui ajoute $-Mgx\dot$ obtient un couple moteur surestimé de plusieurs
+ne travaille pas : un candidat qui ajoute $-Mg\dot{x}$ obtient un couple moteur surestimé de plusieurs
 newton-mètres. À l'inverse, oublier la puissance intérieure nulle fait perdre la moitié des points : la
 question demande explicitement les deux.
 
@@ -774,14 +786,14 @@ question demande explicitement les deux.
 appliqué à $S$ s'écrit
 $\frac{dE_{c}(S/0)}{dt} = \mathcal{P}_{ext\rightarrow S} + \mathcal{P}_{int à S}.$
 
-Or $E_{c} = \frac{1}{2}J_{eq}\omega_{m}^{2}$ avec $J_{eq}$ constante, donc $\frac{dE_{c}}{dt} = J_{eq} \omega_{m} \omega\dot_{m}$. En reportant le bilan de la question
+Or $E_{c} = \frac{1}{2}J_{eq}\omega_{m}^{2}$ avec $J_{eq}$ constante, donc $\frac{dE_{c}}{dt} = J_{eq} \omega_{m} \dot{\omega}_{m}$. En reportant le bilan de la question
 
 25 :
-$J_{eq} \omega_{m} \omega\dot_{m} = C_{m} \omega_{m}.$
+$J_{eq} \omega_{m} \dot{\omega}_{m} = C_{m} \omega_{m}.$
 
 En simplifiant par $\omega_{m} /= 0$ (le mouvement est effectivement en cours) :
 
-$C_{m} = J_{eq} \omega\dot_{m}$
+$C_{m} = J_{eq} \dot{\omega}_{m}$
 
 $\square$
 
@@ -798,13 +810,13 @@ verrouillage.
 **Stratégie.** Convertir l'accélération linéaire imposée au moule en accélération angulaire moteur
 via $k$, puis appliquer la relation précédente.
 
-**Rédaction.** De $x\dot = k \omega_{m}$ avec $k$ constant, on tire par dérivation $x\ddot = k \omega\dot_{m}$, donc
-$\omega\dot_{m} = \frac{x\ddot}{k} = \frac{1}{2,4 \cdot 10^{-3}} = 416,7$ rad/s $.$
+**Rédaction.** De $\dot{x} = k \omega_{m}$ avec $k$ constant, on tire par dérivation $\ddot{x} = k \dot{\omega}_{m}$, donc
+$\dot{\omega}_{m} = \frac{x\ddot}{k} = \frac{1}{2,4 \cdot 10^{-3}} = 416,7$ rad/s $.$
 $2$
 
 D'où le couple moteur nécessaire :
 
-$C_{m} = J_{eq} \omega\dot_{m} = 2 \cdot 10^{-2} \times 416,7$
+$C_{m} = J_{eq} \dot{\omega}_{m} = 2 \cdot 10^{-2} \times 416,7$
 
 $C_{m} = \frac{J_{eq} x\ddot}{k} \simeq 8,3$ N $\cdot$ m
 
@@ -948,8 +960,9 @@ $\square$
 
 **Commentaire du correcteur.** Deux fautes classiques et symétriques : prendre le diamètre
 comme bras de levier ( $v = \pi d^{2}N/60$... erreur dimensionnelle) ou oublier le facteur 60 de la conversion
-avtrui/ttemrsesimne ea $\rightarrow$ ndtm.tiIrsl/ssif.baulLetaeésfgtoardlmeomunlenenétempennréémcmiosmteer/cshlens:iquuunneitré $v$ éssu $=$ dltaa $\pi$ nt $d$ se $N$ lnesamqvu/eescllec $N$ somleapnafortérrm/àsul2ees0t0eslmta mvma/lêasmbceloe,nchdpouusiitesqàéuceurintlaee
-
+tr/min $\rightarrow$ tr/s. La formule mnémotechnique $v = \pi dN$ avec $N$ en tr/s est la même chose écrite
+autrement. Il faut également préciser les unités dans lesquelles la formule est valable, puisque la
+vitesse admissible est donnée en mm/s : un résultat en m/s comparé à 200 mm/s conduit à une
 conclusion inversée.
 
 **Question 33**
@@ -1008,8 +1021,9 @@ $\square$
 
 **Commentaire du correcteur.** La question est un « montrer que » : il faut donc partir d'un
 principe (loi des nœuds) et non de la formule à démontrer. La correspondance des analogues doit
-qrêétusr'eiustnaaennnmcoeinssceoéneetn:es $\theta$ né $\leftrightarrow$ rpiear $u$ da,oll $P$ nè $n^{t}l^{h}$ eer $\leftrightarrow$—ait $i$ c,u'e $C$ ns $e^{t}t^{h}$ cs $\leftrightarrow$ oetmt $C$ emte(o $i$ pd $=$ oelso $C$ tgei $d$ em $u$ qp$/$ ué $d$ ir $t$ a)d,tou $R$ nrn $e^{th}$ se $\leftrightarrow$ eutnu $R$ ens(eo $i$ mé $=$ qmu $u$ ea$/$ td $R$ ioe)ns.dtLeoeutaxcloepnmudieesnnstasandtcieffeusé,rreaenltotrleas.
-
+être annoncée : $\theta \leftrightarrow u$, $P_{th} \leftrightarrow i$, $C_{th} \leftrightarrow C$ ( $i = C du/dt$), $R_{th} \leftrightarrow R$ ( $i = u/R$). Le condensateur et la
+résistance sont en parallèle — c'est cette topologie qui donne une somme des deux puissances, alors
+qu'une mise en série donnerait une somme des températures et une équation totalement différente.
 Interprétation physique à donner en une phrase : le terme capacitif est la chaleur accumulée par
 l'ensemble fourreau/vis, le terme résistif la fuite vers l'air à travers l'isolant. Noter enfin que $\theta$ est
 en fait un écart de température à l'ambiante, ce que l'énoncé confirme plus loin.
@@ -1020,7 +1034,8 @@ en fait un écart de température à l'ambiante, ce que l'énoncé confirme plus
 conditions de Heaviside (conditions initiales nulles), puis factoriser.
 **Rédaction.** Sous les conditions de Heaviside, $\mathcal{L}[d\theta/dt] = p\theta(p)$, donc
 
-$P_{th}(p) = \frac{\theta(p)}{R_{th}} + C_{th} p\theta(p) = \theta(p)\bigl(\frac{1}{R_{th}} + C_{th} p\bigr) = \theta(p) \frac{1 + R_{th}C_{th} p}{R_{th}}.$
+$\bigl( \bigr)$
+$P_{th}(p) = \frac{\theta(p)}{R_{th}} + C_{th} p\theta(p) = \theta(p) \frac{1}{R_{th}} + C_{th} p = \theta(p) \frac{1 + R_{th}C_{th} p}{R_{th}}.$
 
 D'où la fonction de transfert
 $H(p) = \frac{\theta(p)}{P_{th}(p)} = \frac{R_{th}}{1 + R_{th}C_{th} p}$
@@ -1130,8 +1145,8 @@ ruine la question 44.
 
 **Question 40**
 
-de l **S** a **t** v **r** a **a** l **t** e **é** u **g** r **i** fi **e** n**.** aElerr;elu'errsrteautriqrueela=tivleimeistterdaepp $\epsilon($ o $t$ r$)$ té $=$ e $\theta à_{c}($ l' $t$ a$)$ m$-$ p $\theta$ l $($ i $t$ t$)$ udqeuadnedla $t \rightarrow$ con $\infty$ sig, noeb.tenue par le théorème
-
+**Stratégie.** Erreur statique = limite de $\epsilon(t) = \theta_{c}(t)-\theta(t)$ quand $t \rightarrow \infty$, obtenue par le théorème
+de la valeur finale; l'erreur relative est rapportée à l'amplitude de la consigne.
 **Rédaction.** Avec $\theta_{c}(p) = \theta_{c}/p$ (échelon d'amplitude $\theta_{c}$) :
 
 $\epsilon(p) = \theta_{c}(p) - \theta(p) = \bigl(1 - FTBF_{1}(p)\bigr)\theta_{c}(p) = \frac{1 + R_{th}C_{th}p}{1 + K_{p}R_{th} + R_{th}C_{th}p} \cdot \frac{\theta_{c}}{p}.$
@@ -1188,11 +1203,12 @@ un intégrateur.
 ouverte est de classe $\geq 1$, c'est-à-dire si elle contient un intégrateur $1/p$. Un correcteur **intégral**
 $C(p) = K_{i}/p$, ou plus sûrement **proportionnel-intégral**
 
-$C(p) = K_{p} \bigl(1 + \frac{1}{T_{i} p}\bigr) = K_{p} \frac{1 + T_{i}p}{T_{i}p},$
+$\bigl( \bigr)$
+$C(p) = K_{p} 1 + \frac{1}{T_{i} p} = K_{p} \frac{1 + T_{i}p}{T_{i}p},$
 
 porte la boucle ouverte en classe 1 : l'erreur statique devient nulle, et ce indépendamment de la valeur
-d $p$ u $\rightarrow$ ga $0$ i.n proportionnel, puisque $\epsilon_{\infty} = lim_{p\rightarrow0} p\cdot\theta_{c}/(1+C(p)H(p)) = 0$ dès que $C(p)H(p) \rightarrow \infty$ quand
-
+du gain proportionnel, puisque $\epsilon_{\infty} = lim_{p\rightarrow0} p\cdot\theta_{c}/(1+C(p)H(p)) = 0$ dès que $C(p)H(p) \rightarrow \infty$ quand
+$p \rightarrow 0$.
 Un correcteur **intégral** (ou proportionnel-intégral, PI)
 $\square$
 
@@ -1240,18 +1256,19 @@ ambiante, perturbation faible).
 **Question 44**
 
 **Stratégie.** $P_{th}$ est la sortie du correcteur, donc $P_{th} = K_{p}\epsilon$ avec $\epsilon = \theta_{c} -\theta$ ; il suffit de reprendre
-l'expression de $\epsilon(p)$. $\bigl($
-$FTB$ **R** $F$ **éd** $(p$ **a**$)$ **c** $\bigr)$ **t**, **io** so **n** i**.** t D'après le schéma-blocs, $P_{th}(p) = K_{p} \epsilon(p)$ et $\epsilon(p) = \theta_{c}(p) - \theta(p) = \theta_{c}(p) 1 -$
-$1$
+l'expression de $\epsilon(p)$.
+**Rédaction.** D'après le schéma-blocs, $P_{th}(p) = K_{p} \epsilon(p)$ et $\epsilon(p) = \theta_{c}(p) - \theta(p) = \theta_{c}(p)\bigl(1 -$
+$FTBF_{1}(p)\bigr)$, soit
 $P_{th}(p) = \frac{K_{p}}{1 + K_{p}H(p)} \theta_{c}(p).$
 
-En explicitant $H(p)$ : $\bigl( \bigr)$
+En explicitant $H(p)$ :
+$\bigl( \bigr)$
 $P_{th}(p) = \frac{K_{p} 1 + R_{th}C_{th} p}{1 + K_{p}R_{th} + R_{th}C_{th} p} \theta_{c}(p)$
 
 $\square$
 
-fonc **C** ti **o** o **m** n **m** de **e** s **n** e **t** n **a** s **i** i **r** b **e** ilit **d** é **u** de **co** l **r** a **re** co **c** m **te** m **ur** a**.** ndCeet»te: feollnecteisotnddeegtariannsstfearttiqcuoens $K$ ign$/$ e $(1\rightarrow+ K$ com $R$ ma$)$ n $\simeq$ de $1$ e$/$ s $R$ t la $=$ «
-$p p th th$
+**Commentaire du correcteur.** Cette fonction de transfert consigne $\rightarrow$ commande est la «
+fonction de sensibilité de la commande » : elle est de gain statique $K_{p}/(1 + K_{p}R_{th}) \simeq 1/R_{th} =$
 $57$ W/K en basse fréquence, mais de gain $K_{p} = 60000$ en haute fréquence, à cause du zéro en $-1/\tau$.
 C'est précisément cet écart de quatre décades qui explique le résultat catastrophique de la question
 45. Erreur classique : écrire $P_{th} = K_{p}\theta_{c}$ en oubliant le bouclage, ou confondre $\epsilon$ et $\theta$. Le contrôle de
@@ -1289,13 +1306,15 @@ sature à 30 kW, la montée devient limitée par la physique et non plus par l'a
 **Rédaction.** Tant que la commande calculée dépasse 30 kW, les colliers délivrent $P_{th} = P_{max} =$
 $30$ kW constants : le système fonctionne en **boucle ouverte saturée**, régi par
 
-$30000 = \frac{\theta}{R_{th}} + C_{th}\dot{\theta} =\Rightarrow \theta(t) = R_{th}P_{max} \Bigl(1 - e^{-t/\tau}\Bigr) = 526,8\Bigl(1 - e^{-t/2775}\Bigr)$ řC$.$
+$30000 = \frac{\theta}{R_{th}} + C_{th}\dot{\theta} =\Rightarrow \theta(t) = R_{th}P_{max} 1 - e = 526,8 1 - e$ řC$.$
+$\Bigl( -_{t/\tau}\Bigr) \Bigl( -_{t/2775}\Bigr)$
 
 La pente initiale vaut $\dot{\theta}(0) = P_{max}/C_{th} = 30000/158000 = 0,19$ K/s : il faut donc au minimum
 $220/0,19 \simeq 1160$ s pour atteindre 220 řC, et en tenant compte des pertes, la relation ci-dessus donne
 $\theta = 209$ řC (95 % de 220) pour
 
-$t_{r5\%} = -\tau ln\bigl(1 - \frac{209}{526,8}\bigr) = 2775 \times 0,505 \simeq 1,4 \cdot 10^{3}$ s$.$
+$\bigl( \bigr) 3$
+$t_{r5\%} = -\tau ln 1 - \frac{209}{526,8} = 2775 \times 0,505 \simeq 1,4 \cdot 10$ s$.$
 
 Le temps de réponse est très fortement **augmenté** : $t_{r5\%} \simeq 1,4 \cdot 10^{3}$ s $\simeq 23$ min$,$ au lieu de $7,9$ s
 
@@ -1384,7 +1403,8 @@ cette distinction est le meilleur signe de compréhension du sujet dans toute la
 ## Partie 8 : alimentation de la machine d'entraînement de la vis du
 ## fourreau
 
-ondCulheauîrnteriépthuadsiééep:lerinéseeaoundaelt $\rightarrow$ ernmataicfh $u$ i $n_{1}($ e $t)$ as $\rightarrow$ yncphornotned.e diodes ( $u_{2}$) $\rightarrow$ filtre ( $u_{3} \simeq E = 200$ V) $\rightarrow$
+Chaîne étudiée : réseau alternatif $u_{1}(t) \rightarrow$ pont de diodes ( $u_{2}$) $\rightarrow$ filtre ( $u_{3} \simeq E = 200$ V) $\rightarrow$
+onduleur triphasé pleine onde $\rightarrow$ machine asynchrone.
 
 **Question 49**
 
@@ -1398,8 +1418,7 @@ sinusoïde alternative $\pm325$ V, $u_{1}(t)$ tension du réseau, avant redresse
 $\frac{s}{2}$
 $325/ \simeq 230$ V, sa fréquence $50$ Hz
 
-arirocdhees $1$ p $0$ omsistives $0 \rightarrow 325$ V, pé- $u_{2}(t)$ smoerntite ddouubpleonatltderendaniocdee,sd:onrcedsriegsnsea-l
-
+arches positives $0 \rightarrow 325$ V, pé- $u_{2}(t)$ sortie du pont de diodes : redresseriode $10$ ms ment double alternance, donc signal
 toujours positif et fréquence doublée
 ( $100$ Hz)
 
@@ -1550,8 +1569,8 @@ $\square$
 **Commentaire du correcteur.** Un « montrer que » se démontre : partir des trois définitions,
 faire la combinaison, invoquer explicitement l'hypothèse d'équilibre. Faire suivre par « par permutation circulaire » est légitime et économise du temps, à condition de le dire. Le point de vigilance est
 l'orientation des tensions composées : le document donne $u_{31} = v_{3} -v_{1}$ et non $v_{1} -v_{3}$ ; inverser cette
-cdoensvternotiisonexcphraesnsgieonlse osibgtneenudees $vv_{1}$ auett rbuiienne $\frac{1}{3}$ le $\bigl(($ t $u$ racé$-$ d $u$ e la$) +$ qu $($ e $u$ stio$-$ n 5 $u$ 4. $)$ C $+$ on $($ t $u$ rôle$-$ im $u$ mé$)\bigr)$ dia $=$ t $0$:,lacoshoémremnet
-$12 31 23 12 31 23$
+convention change le signe de $v_{1}$ et ruine le tracé de la question 54. Contrôle immédiat : la somme
+des trois expressions obtenues vaut bien $\frac{1}{3}\bigl((u_{12} - u_{31}) + (u_{23} - u_{12}) + (u_{31} - u_{23})\bigr) = 0$, cohérent
 avec l'hypothèse.
 
 **Question 54**
@@ -1562,7 +1581,9 @@ avec l'hypothèse.
 
 $\frac{\pi}{3} \frac{\pi}{3} \frac{2\pi}{3} \frac{2\pi}{3} \frac{4\pi}{3} \frac{4\pi}{3} \frac{5\pi}{3} \frac{5\pi}{3}$
 $\frac{\omega t [0, ] [ , ] [ ,\pi] [\pi, ] [ , ] [ ,2\pi]}{v_{1} = u_{12} - u_{31} E/3 2E/3 E/3 -E/3 -2E/3 -E/3}$
-$vv_{3}^{2} == \frac{1}{3 1}_{\frac{1}{3}}^{3}\left((uu_{31}^{23} -- uu_{23}^{12}\right)) -E2E/3/3 --EE//33 -E2E/3/3 -2EE//33 EE//33 -2EE//33$
+$\frac{1}{3 1}\left( \right)$
+$v_{2} = 3 u_{23} - u_{12} -2E/3 -E/3 E/3 2E/3 E/3 -E/3$
+$v_{3} = \frac{1}{3}(u_{31} - u_{23}) E/3 -E/3 -2E/3 -E/3 E/3 2E/3$
 
 $\frac{2E}{3} v_{1}$
 
@@ -1778,8 +1799,8 @@ de parité à 0 : cohérent.
 Reconstitution du mot de 16 bits. La convention « poids faible d'abord » s'applique aussi aux
 octets : la trame 1 porte l'octet de poids faible, la trame 2 celui de poids fort.
 
-Position $= 01100011 01000001 = 6341_{16}$
-$t_{ram}\{_{e 2,}\}_{p}\{_{oids}\}_{fort} t_{ram}\{_{e 1,} \}_{p}\{_{oids} \}_{faible}$
+Position $= \{0110\}\{0011\} 0\{100\}\{0001\} = 6341_{16}$
+trame 2, poids fort trame 1, poids faible
 
 $3 2\frac{N = 0110001101000001_{2} = 6341_{16} = 25409_{10}}{+ 4 \times 16 + 1 = 24576 + 768 + 64 + 1 = 25409.}$
 En effet $6 \times 16 + 3 \times 16 \square$

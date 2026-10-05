@@ -32,8 +32,8 @@ Q32) et la partie II.A (Q15–Q18) sont les blocs au meilleur rapport points/tem
 courtes, données toutes fournies, aucune dépendance amont.
 — À l'intérieur de la partie I, les dépendances sont réelles : Q5 dépend de Q3–Q4, Q7–Q8 dépendent
 de Q5, Q10 dépend de Q9, Q11–Q13 dépendent de Q10. Rater Q5 (l'équation de réaction $2H_{2}A+$
-$O$ e $s_{2}$ t $\rightarrow$ cou $2$ rt $Q$ e. $+2H_{2}O$) coûte mécaniquement Q7 et Q8; c'est la question à sécuriser en priorité, elle
-
+$O_{2} \rightarrow 2Q+2H_{2}O$) coûte mécaniquement Q7 et Q8; c'est la question à sécuriser en priorité, elle
+est courte.
 — Q10 et Q11 sont les deux questions les plus coûteuses de la partie I (établissement complet de la
 loi de vitesse, puis régression sur quatre points). Q9 se traite très vite; si le temps manque, on
 peut admettre le résultat de Q10 (l'énoncé le donne) et enchaîner directement sur Q11–Q13, qui
@@ -100,7 +100,8 @@ supplémentaires placent la charge en ortho et en para :
 
 $O^{-}$ O
 
-$\leftarrow\rightarrow -$
+$-$
+$\leftarrow\rightarrow$
 
 phénolatfeorme limite (charge en ortho)
 
@@ -180,7 +181,8 @@ frontière ( $[Q] = [H_{2}A]$) donnée dans la légende de la figure 2.
 $Q/H_{2}A$, de demi-équation $Q + 2H^{+} + 2e^{-} = H_{2}A$, avec $n = 2$ électrons échangés. La relation de
 Nernst s'écrit (concentrations rapportées à $c^{\circ} = 1$ mol $\cdot L^{-1}$) :
 
-$E = E^{\circ}(Q/H_{2}A) + \frac{0,06}{2} log\bigl(\frac{[Q][H^{+}]^{2}}{[H_{2}A]}\bigr) = E^{\circ} + 0,03 log \frac{[Q]}{[H_{2}A]} + 0,03 \times 2log[H^{+}].$
+$E = E (Q/H_{2}A) + \frac{0,06}{2} log \frac{[Q][H^{+}]^{2}}{[H_{2}A]} = E + 0,03 log \frac{[Q]}{[H_{2}A]} + 0,03 \times 2log[H ].$
+$\circ \bigl( \bigr) \circ +$
 
 Or $log[H^{+}] = -pH$, et à la frontière $[Q] = [H_{2}A]$ (le terme logarithmique s'annule) :
 
@@ -304,9 +306,9 @@ simplifient, puis identifier $SP_{1}$ et $SP_{2}$ par conservation des élément
 **Rédaction.** Sommons membre à membre les quatre actes (les deux premiers étant des équilibres,
 on les somme dans le sens direct) :
 
-$EO_{2}E+E+HOO_{2}AP^{2} \leftrightharpoons\leftrightharpoons\rightarrow EEEOOO_{2}^{2}+PQ + SP$
-
-$2 1$
+$E + O_{2} \leftrightharpoons EO_{2}$
+$EO_{2} + H_{2}A \leftrightharpoons EO_{2}P$
+$EO_{2}P \rightarrow EO + Q + SP_{1}$
 $\frac{EO + H_{2}A \rightarrow E + Q + SP_{2}}{O_{2} + 2H_{2}A \rightarrow 2Q + SP_{1} + SP_{2}}$
 
 $E$ apparaît des deux côtés et se simplifie : l'enzyme est bien un **catalyseur**, régénérée en fin de
@@ -407,11 +409,10 @@ l'ordonnée à l'origine donne $V_{m}$ et la pente $K_{m2}$.
 
 **Rédaction.** En inversant (2) :
 
-$K_{m2} \bigl(K_{m1} + [O_{2}] + \frac{[O_{2}][H_{2}A]}{K_{m2}}\bigr)$
+$\bigl( \bigr)$
+$K_{m2} K_{m1} + [O_{2}] + \frac{[O_{2}][H_{2}A]}{K_{m2}}$
 $\frac{1}{v} = = \frac{K_{m2} (K_{m1} + [O_{2}])}{V_{m}[O_{2}]} \times\frac{1}{[H_{2}A]} + \frac{1}{V_{m}} .$
-$V_{m} [O_{2}][H_{2}A]$
-$\{ \}a\{ \} \{\}\{\}$
-$b$
+$V^{m} [O^{2}][H^{2}A] \{ \}a\{ \} \{\}b\{\}$
 
 $\frac{1}{v_{0}} = a \frac{1}{[H_{2}A]_{0}} + b$ avec $a = \frac{K_{m2}(K_{m1} + [O_{2}]_{0})}{V_{m}[O_{2}]_{0}}, b = \frac{1}{V_{m}}$
 
@@ -474,7 +475,8 @@ $\frac{V_{m}}{K_{m2}}[O_{2}][H_{2}A]$
 $v = .$
 $K_{m1} + [O_{2}] + \frac{[O_{2}][H_{2}A]}{K_{m2}}$
 
-Si $[O\bigl(_{2}] \gg K\bigr)_{m1}$, le terme $K_{m1}$ est négligeable devant $[O_{2}]$; le dénominateur devient
+Si $[O_{2}] \gg K_{m1}$, le terme $K_{m1}$ est négligeable devant $[O_{2}]$; le dénominateur devient
+$\bigl( \bigr)$
 $[O_{2}] 1 + \frac{[H_{2}A]}{K_{m2}}$ . Si de plus $[H_{2}A] \gg K_{m2}$, alors $1$ est négligeable devant $[H_{2}A]/K_{m2}$ et le dé-
 
 nominateur se réduit à $[O_{2}][H_{2}A]/K_{m2}$, qui est exactement le facteur figurant au numérateur. Il
@@ -626,7 +628,8 @@ l'obtient par $\Delta_{r}G^{\circ} = -RT lnK^{\circ}$ après avoir calculé $\De
 $\Delta_{r}G^{\circ} = \Delta_{r}H^{\circ}-T \Delta_{r}S^{\circ} = 42,0\times10^{3}-298\times105,3 = 42,0\times10^{3}-31,4\times10^{3} = +1,06\times10^{4} J \cdot mol^{-1}.$
 
 Le produit de solubilité est la constante d'équilibre associée :
-$K_{s} = exp\bigl(-\frac{\Delta_{r}G}{RT}^{\circ}\bigr) = exp\bigl(-\frac{1,062 \times 10^{4}}{8,314 \times 298}\bigr) = e^{-4,29}$
+$\bigl( \circ\bigr) \bigl( \bigr) -_{4,29}$
+$K_{s} = exp -\frac{\Delta_{r}G}{RT} = exp -\frac{1,062 \times 10^{4}}{8,314 \times 298} = e$
 
 $-2$
 $\frac{K_{s}(298 K) = 1,4 \times 10}{fine_{(s)} = cafine_{(aq)} et l'activ}$
@@ -765,8 +768,8 @@ c'est la vraie idée du document 2.
 
 **Question 21**
 
-l **S** a **t** p **ra** ri **t** s **é** e **g** d **ie**'e**.** ssRaeimdeon $1$ t $0$ e $0$ r mlaLch $\rightarrow$ aînqeua:nvtoitluémdeanésquleisva $5$ l $0$ e $0$ ntm $\rightarrow$ L dqeuafinlttritaét d $\rightarrow$'acmidaess $\rightarrow$ e $\rightarrow$ qupaonutritcéendteagceafméiansesidqaunes.
-
+**Stratégie.** Remonter la chaîne : volume équivalent $\rightarrow$ quantité d'acide $\rightarrow$ quantité de caféine dans
+la prise d'essai de $100$ mL $\rightarrow$ quantité dans les $500$ mL de filtrat $\rightarrow$ masse $\rightarrow$ pourcentage massique.
 **Rédaction.** Étape 1 — quantité d'acide versée à l'équivalence.
 
 $n(CH_{3}SO_{3}H) = C V_{éq} = 1,0 \times 10^{-3} \times 4,0 \times 10^{-3} = 4,0 \times 10^{-6} mol.$
@@ -883,8 +886,9 @@ soit $4,5 \times 10^{-4}$ mol $\cdot L^{-1}$ — concentration effectivement fai
 **Commentaire du correcteur.** La question comporte le mot « après avoir validé », donc l'analyse
 des résidus est obligatoire et doit porter sur l'absence de structure, pas seulement sur la petitesse
 des écarts (des résidus petits mais alignés en arc invalideraient le modèle). Sur la seconde partie,
-lpBeueipesros-eiLnattrmanbcoeetrért $I$ e $»_{f}$ steeslnat fhcoohnracsîtnsioeunj $m$ etd': $\rightarrow$ ulnae $n$ flmu $\rightarrow$ oarses $C$ sece $\rightarrow$ entcen $I^{f}$ onn'àesdtv'uoplnauesmcle'oanbccoseonnrstbtraaannttcioe:n, c.l''éRensétopncocenédqfruoeui r«enxicpt'leeisqxtupuerenqsesuéelmoile'odnnet
-
+le point noté est la chaîne $m \rightarrow n \rightarrow C \rightarrow I_{f}$ à volume constant : c'est ce qui explique que l'on
+puisse tracer $I_{f}$ en fonction d'une masse et non d'une concentration. Répondre « c'est une loi de
+Beer-Lambert » est hors sujet : la fluorescence n'est pas l'absorbance, l'énoncé fournit expressément
 sa propre relation.
 
 **Question 25**
@@ -992,8 +996,9 @@ réglementaires et de cadence.
 
 **Question 28**
 
-**S** rPe **t** rpe **r** él **a** or **t** eg **é** r, **g** lpe **i** u **e** c**.** isaIrddbeeosnnstieinfiaeersryllmaeécptorrnoiqfidugueuitrcardtéeiéo,lnacl $($ ra $S$ ésd$)$ seuirmctspieosonsqédueuaptgraerrosluu'épbnesotcnitacuréba.notnsysleel(ocnétleosnerè $\rightarrow$ glesaldceooClashenco–nIndgaoirled)–,
-
+**Stratégie.** Identifier le produit de la réduction du groupe carbonyle (cétone $\rightarrow$ alcool secondaire),
+repérer le carbone asymétrique créé, classer ses quatre substituants selon les règles de Cahn–Ingold–
+Prelog, puis dessiner la configuration $(S)$ imposée par l'énoncé.
 **Rédaction.** L'acétophénone $1$, $C_{6}H_{5}-CO-CH_{3}$, est réduite en 1-phényléthanol
 $C_{6}H_{5}-CHOH-CH_{3}$. Le carbone qui portait la double liaison $C=O$ devient asymétrique : il
 porte $OH$, $C_{6}H_{5}$, $CH_{3}$ et $H$, quatre substituants différents.
@@ -1004,7 +1009,8 @@ Classement CIP.
 entouré de $(C,C,C)$ (aromatique, duplication de la double liaison), celui du méthyle de $(H,H,H)$.
 Donc $C_{6}H_{5}$ : priorité **2**; $CH_{3}$ : priorité **3**.
 — $H$ ( $Z = 1$) : priorité **4**.
-(Pionuverrslae dcoesnfiagiguurialtleiosnd' $($ u $S$ n$)$ e, ml'eonncthrea)înleomrseqnute $1H\rightarrow$ poi $2$ nt $\rightarrow$ e à $3$ l'adroriitèrêetr:e vu dans le sens trigonométrique
+Pour la configuration $(S)$, l'enchaînement $1 \rightarrow 2 \rightarrow 3$ doit être vu dans le sens trigonométrique
+(inverse des aiguilles d'une montre) lorsque $H$ pointe à l'arrière :
 
 OH
 1
@@ -1062,9 +1068,8 @@ $(C_{S} - C_{R})$ — donc à l'excès énantiomérique — est impossible.
 **Question 30**
 
 **Stratégie.** Relier $C_{S}-C_{R}$ à l'excès énantiomérique et $C_{S}+C_{R}$ à la concentration en alcool total, ellemême donnée par le taux d'avancement appliqué à la quantité initiale d'acétophénone; le changement
-d **R** ti'ou **é** m **d** niè **a** tr **c** ées **t** s **i** m **o** o **n** not**.** lalÉiartemap $\leftrightarrow$ êem1me—amssaifsqasuiereemianoptlrapoiardreau $M$ îittrele, $e$ sr $e$ ia.pbDpieo'narptqru $M$ èe $s^{1}$ lQ$/$ e $M$ 2ra $9^{S}$ p,.p $\alpha$ o $=$ rt d $[\alpha$ e$]s_{S}$ c $\ell$ o $($ n $C$ c $e_{S}$ n$-$ tra $Ct_{R}$ io$)$ n.sOernlmesadsseeuxesténéagna-l
-
-$S$
+d'unités molaire $\leftrightarrow$ massique introduit le rapport $M_{1}/M_{S}$.
+**Rédaction.** Étape 1 — faire apparaître $ee$. D'après Q29, $\alpha = [\alpha]_{S} \ell(C_{S} - C_{R})$. Or les deux énantiomères ont la même masse molaire $M_{S}$, si bien que le rapport des concentrations en masse est égal
 au rapport des concentrations molaires :
 
 $ee = \frac{[S] - [R]}{[S] + [R]} = \frac{C_{S} - C_{R}}{C_{S} + C_{R}} =\Rightarrow C_{S} - C_{R} = ee \times (C_{S} + C_{R}).$
@@ -1098,8 +1103,8 @@ directement, mais se déduit de $M_{1}$).
 
 imposée par celle de $[\alpha]$).
 
-— Md'hayssderomgoèlnaei,reddoencl'a $M$ lcoo $=$ l : $M$ la ré $+$ du $2$ c $M$ tio $($ n $H)C==O12\rightarrow0,4C+H-2,O0 H=$ c $1$ o $2$ r $2$ r$,$ e $4$ sp $g$ o $\cdot$ n $m$ d $o$ à $l_{-}$ l$'_{1}$ ad(dc'ietisotnpdoeurdecuexlaaqtoume elas
-$S 1$
+— Masse molaire de l'alcool : la réduction $C=O \rightarrow CH-OH$ correspond à l'addition de deux atomes
+d'hydrogène, donc $M_{S} = M_{1} + 2M(H) = 120,4 + 2,0 = 122,4 g \cdot mol^{-1}$ (c'est pour cela que la
 masse molaire de l'hydrogène figure dans les données).
 Application numérique (carotte : $\tau = 0,97$, $\alpha = -0,77^{\circ}$, $\ell = 20$ dm, $[\alpha]^{S} = -42 \circ \cdot mL \cdot g^{-1} \cdot dm^{-1}$) :
 $ee = \frac{-0,77}{(-42) \times 20 \times 0,97 \times 1,0 \times 10^{-3}} \times \frac{120,4}{122,4} = \frac{-0,77}{-0,8148} \times 0,9837 = 0,945 \times 0,984$
@@ -1260,8 +1265,9 @@ comme variante mais il faut alors le justifier.
 
 **Question 36**
 
-cc **S** éa **t** tt **r** oa **a** nly **t** e **é** se **g** et **i** a **e** co**.** iudLvear.etrleancsyfcolremcahtrioomn a $7$ ne $\rightarrow$. L $8$ e emstécla'hnyidsmroelyessetacceilduei,dcelals'saicqéutea,l dfoerlm'héydenrolQys3e3 d:'uelnlealcibétèarleelna
-
+**Stratégie.** La transformation $7 \rightarrow 8$ est l'hydrolyse acide de l'acétal formé en Q33 : elle libère la
+cétone et ouvre le cycle chromane. Le mécanisme est celui, classique, de l'hydrolyse d'un acétal en
+catalyse acide.
 **Rédaction.** Le composé $8$ est le produit d'ouverture : la fonction acétal en $C_{2}$ redevient une cétone,
 la liaison $C_{2}-O_{1}$ est rompue et l'oxygène $O_{1}$ redevient un **phénol libre**; l'ester acétique, lui, est
 conservé (il est bien moins réactif que l'acétal vis-à-vis d'une hydrolyse acide douce), ce qui différencie
@@ -1594,9 +1600,9 @@ avec les deux carbones asymétriques.
 
 $15 =^{t}BuO-CH_{2}-C_{\ast}H(CH_{3})-(CH_{2})_{3}-C_{\ast}H(CH_{3})-CH_{2}-CO_{2}Et$
 
-$4 =^{t}BuO-CH_{2}-C_{\ast}H(CH_{3})-(CH_{2})_{3}-C_{\ast}H(CH_{3})-CH_{2}-CH_{2}-CH_{2}-CH(CH_{3})_{2}$
-$\{$ à $c_{on}\}_{s}\{_{truire} \}$
+$4 =^{t}BuO-CH_{2}-C_{\ast}H(CH_{3})-(CH_{2})_{3}-C_{\ast}H(CH_{3})-CH_{2}-\{CH_{2}-CH_{2}\}-\{CH(CH_{3})\}_{2}$
 
+à construire
 Les deux molécules sont identiques jusqu'au $CH_{2}$ qui précède la fonction ester. Il faut donc, sur
 le carbone de l'ester : (i) le réduire au degré d'oxydation d'un $CH_{2}$, et (ii) lui greffer un fragment
 2-méthylpropyle $-CH_{2}-CH(CH_{3})_{2}$ (quatre atomes de carbone). La stratégie combine donc une

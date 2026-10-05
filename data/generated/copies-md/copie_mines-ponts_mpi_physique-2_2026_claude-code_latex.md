@@ -19,7 +19,8 @@ moyenne est nulle. La partie **III** exploite la loi de force obtenue ( $\langle
 point : théorème de l'énergie cinétique, frottement quadratique puis linéaire, et intégration numérique
 par schéma d'Euler. La partie **IV**, indépendante, fait un bilan thermique de l'anneau chauffé par
 effet Joule et refroidi par conducto-convection.
-mouLveemfielndtir $\rightarrow$ ectéecuhraueffstemdeonntc, cuhnaequcehamînaeilluonniqfouuern:isgséaonmt él'ternietrédeudcuhasumivpan $\rightarrow$ t. induction $\rightarrow$ force $\rightarrow$
+Le fil directeur est donc une chaîne unique : géométrie du champ $\rightarrow$ induction $\rightarrow$ force $\rightarrow$
+mouvement $\rightarrow$ échauffement, chaque maillon fournissant l'entrée du suivant.
 
 **Carte stratégique** (déduite de la structure du sujet, aucun barème n'étant connu). Les quatre
 parties sont explicitement déclarées indépendantes. Trois observations :
@@ -48,35 +49,35 @@ calcul ultérieur, afin de ne pas propager l'arrondi.
 **Question 1**
 
 **Stratégie.** On applique le principe de Curie sous sa forme opérationnelle : les invariances de
-la distribution de courants fixent les variables dont dépendent les composantes de $B\vec$, les plans
+la distribution de courants fixent les variables dont dépendent les composantes de $\vec{B}$, les plans
 de symétrie et d'antisymétrie fixent sa direction. Le solénoïde infini est modélisé par un bobinage
 cylindrique de rayon $b$ portant $n$ spires par unité de longueur, chacune parcourue par $I$ dans le sens
 $+\vec{e}_{\theta}$ (le programme MPI n'introduisant pas les distributions de courants surfaciques, on ne raisonne
 pas sur une nappe de courant).
 **Rédaction.** Invariances. La distribution de courants est invariante par toute rotation d'axe
 $(Oz)$ et par toute translation le long de $(Oz)$ (le solénoïde est infini et uniformément bobiné). Les
-composantes de $B\vec$ dans la base cylindrique ne dépendent donc ni de $\theta$ ni de $z$ :
+composantes de $\vec{B}$ dans la base cylindrique ne dépendent donc ni de $\theta$ ni de $z$ :
 
-$B\vec(M) = B_{r}(r)\vec{e}_{r} + B_{\theta}(r)\vec{e}_{\theta} + B_{z}(r)\vec{e}_{z}.$
+$\vec{B}(M) = B_{r}(r)\vec{e}_{r} + B_{\theta}(r)\vec{e}_{\theta} + B_{z}(r)\vec{e}_{z}.$
 
 Antisymétrie. Soit $\Pi^{\ast}$ un plan contenant l'axe $(Oz)$ et le point $M$. En tout point de $\Pi^{\ast}$ la densité
 de courant, orthoradiale, est orthogonale à $\Pi^{\ast}$ : la réflexion par rapport à $\Pi^{\ast}$ conserve la distribution
 géométrique mais renverse le sens des courants. $\Pi^{\ast}$ est donc un plan d'antisymétrie de la distribution.
 Le champ magnétique étant un pseudo-vecteur, il appartient à tout plan d'antisymétrie passant par
-le point considéré : $B\vec(M) \in \Pi^{\ast} = (M,\vec{e}_{r},\vec{e}_{z})$, d'où $B_{\theta} = 0$.
+le point considéré : $\vec{B}(M) \in \Pi^{\ast} = (M,\vec{e}_{r},\vec{e}_{z})$, d'où $B_{\theta} = 0$.
 
 Symétrie. Soit $\Pi$ le plan perpendiculaire à $(Oz)$ passant par $M$. La réflexion par rapport à $\Pi$
 laisse invariant le bobinage (infini) et conserve $\vec{e}_{\theta}$, qui lui est tangent : $\Pi$ est un plan de symétrie
 de la distribution. Le champ magnétique est alors orthogonal à tout plan de symétrie passant par le
-point : $B\vec(M) \perp \Pi$, d'où $B_{r} = 0$. Finalement
+point : $\vec{B}(M) \perp \Pi$, d'où $B_{r} = 0$. Finalement
 
-$B\vec(M) = B(r)\vec{e}_{z}$
+$\vec{B}(M) = B(r)\vec{e}_{z}$
 
 $\square$
 
 **Commentaire du correcteur.** Deux pièges. D'abord la confusion entre les deux règles : pour un
-plan de symétrie des courants, $B\vec$ est orthogonal au plan; pour un plan d'antisymétrie, $B\vec$ est contenu
-dans le plan. C'est l'inverse du champ électrostatique, parce que $B\vec$ est un pseudo-vecteur. Ensuite,
+plan de symétrie des courants, $\vec{B}$ est orthogonal au plan; pour un plan d'antisymétrie, $\vec{B}$ est contenu
+dans le plan. C'est l'inverse du champ électrostatique, parce que $\vec{B}$ est un pseudo-vecteur. Ensuite,
 il faut deux arguments distincts : le plan méridien seul ne donne que $B_{\theta} = 0$ et laisserait subsister
 une composante radiale; c'est le caractère infini du solénoïde (donc l'existence des plans $z =$ cte)
 qui l'élimine. Cette composante $B_{r}$ n'est nulle que pour le solénoïde infini — tout le problème est
@@ -85,15 +86,15 @@ bâti sur le fait qu'elle ne l'est plus dès qu'on coupe le solénoïde (questio
 **Question 2**
 
 **Stratégie.** Le champ est axial et ne dépend que de $r$ : un contour rectangulaire contenu dans
-u $\bigl(B$ n $($ p $r$ la$)$ n$-$ m $B$ é $($ r $r$ idi$)$ e $\bigr)$ n $h$,.àOdneeunx pcôlatcées upnarcaôlltèéleàs là'in $($ t $O$ é $z$ ri$)$ e,utrraentslf'oarumtreelàa lc'eirxctuélraietiuorn, oeùn luencehsaimmppleestdisffuéprpenocsée
-$1 2$
+un plan méridien, à deux côtés parallèles à $(Oz)$, transforme la circulation en une simple différence
+$\bigl(B(r_{1}) - B(r_{2})\bigr)h$. On en place un côté à l'intérieur et l'autre à l'extérieur, où le champ est supposé
 nul.
 **Rédaction.** Soit le contour fermé orienté $ABCD$ du plan $(\vec{e}_{r},\vec{e}_{z})$ représenté ci-dessous : $AB$ et
 $CD$ sont parallèles à $\vec{e}_{z}$, de longueur $h$, aux rayons $r < b$ et $r^{\prime} > b$; $BC$ et $DA$ sont radiaux.
 
 $z$
 
-$B\vec$
+$\vec{B}$
 
 $B C$
 
@@ -107,11 +108,11 @@ $-b b$
 **Figure 1** – Coupe méridienne du solénoïde infini ( $\odot$ : courant sortant, $\otimes$ : courant entrant, conformément à la figure 2 de l'énoncé, où le courant circule dans le sens $+\vec{e}_{\theta}$) et contour d'Ampère $ABCD$,
 de côté $AB$ intérieur et de côté $CD$ extérieur, tous deux parallèles à $\vec{e}_{z}$ et de longueur $h$.
 
-**Théorème d'Ampère** (régime stationnaire, milieu de perméabilité $\mu_{0}$) : la circulation de $B\vec$ le
+**Théorème d'Ampère** (régime stationnaire, milieu de perméabilité $\mu_{0}$) : la circulation de $\vec{B}$ le
 long d'un contour fermé orienté $\mathcal{C}$ vaut $\mu_{0}$ fois l'intensité enlacée, comptée algébriquement avec
-l'orientation transverse déduite de $\mathcal{C}$ par la règle du tire-bouchon : $\oint_{\mathcal{C}} B\vec \cdot d\vec\ell = \mu_{0}I_{enl}$.
+l'orientation transverse déduite de $\mathcal{C}$ par la règle du tire-bouchon : $\oint_{\mathcal{C}} \vec{B} \cdot d\vec{\ell} = \mu_{0}I_{enl}$.
 
-Les côtés radiaux $BC$ et $DA$ ne contribuent pas ( $B\vec \cdot \vec{e}_{r} = 0$ d'après la question 1). Sur $AB$,
+Les côtés radiaux $BC$ et $DA$ ne contribuent pas ( $\vec{B} \cdot \vec{e}_{r} = 0$ d'après la question 1). Sur $AB$,
 parcouru dans le sens $+\vec{e}_{z}$ : $+B(r)h$; sur $CD$, parcouru dans le sens $-\vec{e}_{z}$ : $-B(r^{\prime})h = 0$ par
 hypothèse. Le contour enlace les $nh$ spires comprises entre les deux altitudes, parcourues par $I$ dans
 le sens $+\vec{e}_{\theta}$, soit $I_{enl} = nhI$. D'où $B(r)h = \mu nhI$ :
@@ -122,8 +123,8 @@ Le champ intérieur est donc **uniforme**. $\square$
 **Commentaire du correcteur.** Trois exigences de rédaction sur cette question de cours : (i)
 énoncer que les côtés radiaux ne contribuent pas, et **pourquoi** (c'est la question 1 qui le donne); (ii)
 compter les spires enlacées, $nh$ et non $n$ ou $h$; (iii) cohérence de l'orientation entre le contour et le
-courant — le sens de $B\vec$ (ici $+\vec{e}_{z}$) est imposé par le sens de $I$ lu sur la figure 2 de l'énoncé. Écrire
-$B\vec = \mu_{0}nI\vec{e}_{z}$ sans discuter ce sens est acceptable à condition d'avoir précisé que $I > 0$ est compté
+courant — le sens de $\vec{B}$ (ici $+\vec{e}_{z}$) est imposé par le sens de $I$ lu sur la figure 2 de l'énoncé. Écrire
+$\vec{B} = \mu_{0}nI\vec{e}_{z}$ sans discuter ce sens est acceptable à condition d'avoir précisé que $I > 0$ est compté
 dans le sens $+\vec{e}_{\theta}$. Enfin, l'uniformité du champ à l'intérieur est un résultat du calcul ( $B$ ne dépend
 pas de $r$) et non une hypothèse.
 
@@ -132,10 +133,11 @@ pas de $r$) et non une hypothèse.
 **Stratégie.** Les milieux magnétiques ne figurent pas au programme de la filière MPI : c'est
 l'énoncé lui-même qui introduit la perméabilité relative $\mu_{r}$. La seule lecture accessible est la définition
 même de $\mu_{r}$ : à distribution de courants inchangée, le remplacement du vide par un milieu magnétique
-l2i.néOanireapdpelipqeuremeénasbuiliitteénruelmatéirviequ $\mu e_{r}$ mreevnite.nt à substituer $\mu_{0} \rightarrow \mu = \mu_{r}\mu_{0}$ dans le résultat de la question
-
+linéaire de perméabilité relative $\mu_{r}$ revient à substituer $\mu_{0} \rightarrow \mu = \mu_{r}\mu_{0}$ dans le résultat de la question
+2. On applique ensuite numériquement.
 **Rédaction.** La distribution de courants (celle du bobinage) est inchangée, et le noyau remplit
-tout l'intérieur du solénoïde. En substit $u_{\frac{0 r 0}{B\vec = \mu_{r}\mu_{0}nI \vec e_{z}}}$ ant $\mu \rightarrow \mu \mu$ dans le résultat de la question 2 :
+tout l'intérieur du solénoïde. En substituant $\mu \rightarrow \mu \mu$ dans le résultat de la question 2 :
+$\frac{0 r 0}{B\vec = \mu_{r}\mu_{0}nI \vec e_{z}}$
 
 Le champ est multiplié par $\mu_{r} = 100$. Numériquement, avec $\mu_{0}nI = 4\pi \cdot 10^{-7} \times 10^{3} \times 10,0 =$
 $4\pi \cdot 10^{-3} \simeq 1,26 \cdot 10^{-2} T$ :
@@ -146,40 +148,42 @@ $\square$
 
 **Commentaire du correcteur.** L'application numérique se fait sans calculatrice : $4\pi \cdot 10^{-7} \times$
 $10^{3} \times 10 = 4\pi \cdot 10^{-3}$, et $400\pi \cdot 10^{-3} \simeq 1,26$. Deux pièges. Le premier est l'oubli pur et simple du
-qfaucete $n$ urc $\mu h_{r}$ anogue,).àLl'einsveecrosne,dsoenstapphpylisciqatuieon: d $\mu$ eux $=$ fo $1$ i $0$ s $0$ (ucnoensftoainstdeasnts u $\mu n_{0} \rightarrow$ mo $\mu$ d $è_{r}$ l $\mu e_{0}$,liunnéaeirfeo,isaelonrscrqouya'unnt
-$r$
+facteur $\mu_{r}$ ou, à l'inverse, son application deux fois (une fois dans $\mu_{0} \rightarrow \mu_{r}\mu_{0}$, une fois en croyant
+que $n$ change). Le second est physique : $\mu_{r} = 100$ constant est un modèle linéaire, alors qu'un
 ferromagnétique sature typiquement vers $1$ à $2T$; l'ordre de grandeur obtenu est justement celui de
 la saturation, ce qui indique que le modèle linéaire est ici à la limite de sa validité. Le signaler est un
 plus, pas une obligation. Attention enfin à l'unité : le tesla, jamais le gauss ni le henry. Sur le fond,
 la question sort du programme de la filière (ni la perméabilité relative, ni l'excitation magnétique
-$H\vec$ , ni l'aimantation n'y figurent) : il n'est donc pas attendu d'introduire $H\vec$ , seule la substitution
+$\vec{H}$, ni l'aimantation n'y figurent) : il n'est donc pas attendu d'introduire $\vec{H}$, seule la substitution
 $\mu_{0} \rightarrow \mu_{r}\mu_{0}$, admise avec la donnée de $\mu_{r}$, est exigible.
 
 **Question 4**
 
 **Stratégie.** Les quatre équations sont à restituer exactement, avec leurs noms. La conservation
-du flux se déduit de $div B\vec = 0$ par le théorème de Green-Ostrogradski, dont il faut vérifier les
+du flux se déduit de $div \vec{B} = 0$ par le théorème de Green-Ostrogradski, dont il faut vérifier les
 hypothèses (volume borné, champ de classe $\mathcal{C}^{1}$).
 
 **Rédaction.** Dans un milieu de perméabilité $\mu_{0}$ et de permittivité $\epsilon_{0}$, avec les sources $\rho$ et $\vec{\jmath}$ :
 
-Maxwell-Gauss : $div E\vec = \frac{\rho}{\epsilon_{0}}$ Maxwell-Faraday : $-r\rightarrow otE\vec = -\frac{\partial B\vec}{\partial t}$
+Maxwell-Gauss : $div \vec{E} = \frac{\rho}{\epsilon_{0}}$ Maxwell-Faraday : $rot\vec{E} = -\frac{\partial B\vec}{\partial t}$
+$-\rightarrow$
 
-Maxwell-Thomson (flux) : $div B\vec = 0$ Maxwell-Ampère : $-r\rightarrow otB\vec = \mu_{0}\vec{\jmath}+ \mu_{0}\epsilon_{0}\frac{\partial E\vec}{\partial t}$
+Maxwell-Thomson (flux) : $div \vec{B} = 0$ Maxwell-Ampère : $rot\vec{B} = \mu_{0}\vec{\jmath}+ \mu_{0}\epsilon_{0}\frac{\partial E\vec}{\partial t}$
+$-\rightarrow$
 
-Soit $\mathcal{S}$ une surface fermée, orientée vers l'extérieur, délimitant un volume borné $\mathcal{V}$ sur lequel $B\vec$
+Soit $\mathcal{S}$ une surface fermée, orientée vers l'extérieur, délimitant un volume borné $\mathcal{V}$ sur lequel $\vec{B}$
 est de classe $\mathcal{C}^{1}$. Le théorème de Green-Ostrogradski s'applique et donne
 
-$\phi_{B} = \int_{\mathcal{S}}\int B\vec \cdot dS\vec = \int\int_{\mathcal{V}}\int div B\vec d\tau = \int\int_{\mathcal{V}}\int 0d\tau = 0.$
+$\phi_{B} = \int_{\mathcal{S}}\int \vec{B} \cdot d\vec{S} = \int\int_{\mathcal{V}}\int div \vec{B} d\tau = \int\int_{\mathcal{V}}\int 0d\tau = 0.$
 
-Le flux de $B\vec$ à travers toute surface fermée est nul : $B\vec$ est à flux conservatif.
+Le flux de $\vec{B}$ à travers toute surface fermée est nul : $\vec{B}$ est à flux conservatif.
 
 $\square$
 
 **Commentaire du correcteur.** L'équation de Maxwell-Ampère est celle qu'on écorche : le terme
-de courant de déplacement $\mu_{0}\epsilon_{0} \partial_{t}E\vec$ est indispensable (c'est lui qui rend le système compatible avec
+de courant de déplacement $\mu_{0}\epsilon_{0} \partial_{t}\vec{E}$ est indispensable (c'est lui qui rend le système compatible avec
 la conservation de la charge). Attention aussi au signe de Maxwell-Faraday. Enfin, la conséquence
-pratique de $\phi_{B} = 0$ mérite d'être énoncée puisque c'est elle qu'on utilisera : le flux de $B\vec$ à travers
+pratique de $\phi_{B} = 0$ mérite d'être énoncée puisque c'est elle qu'on utilisera : le flux de $\vec{B}$ à travers
 une surface ouverte ne dépend que du contour sur lequel elle s'appuie — c'est ce qui autorise à parler
 du « flux à travers un circuit » sans préciser la surface choisie.
 
@@ -209,8 +213,9 @@ sommet et par la surface latérale.
 
 Le flux sortant se décompose en trois termes :
 
-$\pi r^{2}B_{z}(z + dz) - \pi r^{2}B_{z}(z) + 2\pi r dz B_{r}(r,z) = 0,$
-$\{_{disque}\}_{su}\{_{périeur}\}$ d $\{_{isque}\}_{in}\{_{férieu}\}_{r} \{_{surface}\}\{_{latérale}\}$
+$\{\pi r^{2}B_{z}\}(z\{ + dz\}) -\{ \pi r\}^{2}\{B_{z}(z\}) + 2\{\pi r dz\}B\{_{r}(r,z\}) = 0,$
+
+disque supérieur disque inférieur surface latérale
 
 où l'on a assimilé $B_{z}$ à sa valeur sur l'axe sur chacun des deux disques (licite au premier ordre en
 $r$) et $B_{r}$ à sa valeur en $(r,z)$ sur la couronne latérale, d'aire $2\pi r dz$. En divisant par $2\pi r dz$ et en
@@ -219,9 +224,11 @@ $B_{r}(r,z) = -\frac{r}{2} \frac{dB_{z}}{dz}(z)$
 
 C'est l'équation cherchée liant $B_{r}$ et $B_{z}$. Il reste à dériver l'expression admise. Pour tout $z$,
 
-$\frac{d}{dz}\bigl(\surd_{\frac{z}{b^{2} + z^{2}}}\bigr) = \surd_{\frac{1}{b^{2} + z^{2}}} - \frac{z^{2}}{(b^{2} + z^{2})^{3/2}} = \frac{(b^{2} + z^{2}) - z^{2}}{(b^{2} + z^{2})^{3/2}} = \frac{b^{2}}{(b^{2} + z^{2})^{3/2}},$
+$\frac{d}{dz} \surd_{\frac{z}{b^{2} + z^{2}}} = \surd_{\frac{1}{b^{2} + z^{2}}} - \frac{z^{2}}{(b^{2} + z^{2})^{3/2}} = \frac{(b^{2} + z^{2}) - z^{2}}{(b^{2} + z^{2})^{3/2}} = \frac{b^{2}}{(b^{2} + z^{2})^{3/2}},$
+$\bigl( \bigr)$
 
-donc, avec $B_{z}(z) = \frac{\mu_{0}nI}{2}\Bigl(1 - \surd_{\frac{z}{b^{2} + z^{2}}}\Bigr)$,
+donc, avec $B_{z}(z) = \frac{\mu_{0}nI}{2} 1 - \surd_{\frac{z}{b^{2} + z^{2}}}$ ,
+$\Bigl( \Bigr)$
 
 $\frac{dB_{z}}{dz} = -\frac{\mu_{0}nI}{2} \frac{b^{2}}{(b^{2} + z^{2})^{3/2}}$ et $B_{r}(r,z) = \frac{\mu_{0}nI r}{4} \frac{b^{2}}{(b^{2} + z^{2})^{3/2}}$
 
@@ -242,7 +249,7 @@ du solénoïde infini — c'est le résultat de cours sur l'extrémité d'un sol
 **Stratégie.** On développe les deux composantes pour $z \gg b$ en ne conservant que le terme
 dominant; pour $B_{z}$, dont l'expression est une différence de deux termes qui se compensent, il faut
 un développement limité à l'ordre 2 en $b/z$. L'équation des lignes de champ suit de la colinéarité
-$d\vec\ell \wedge B\vec = \vec0$.
+$d\vec{\ell}\wedge \vec{B} = \vec{0}$.
 
 **Rédaction.** Pour $z \gg b$, $(b^{2} + z^{2})^{3/2} = z^{3}\bigl(1 + b^{2}/z^{2}\bigr)^{3/2} \sim z^{3}$, donc
 
@@ -252,14 +259,15 @@ $B_{r}(r,z) \simeq \frac{\mu_{0}nI b}{4} \frac{r}{z^{3}}$
 Pour $B_{z}$, le terme entre parenthèses est une forme indéterminée $1 - 1$ à l'ordre $0$ : on développe.
 Avec $u = b^{2}/z^{2} \rightarrow 0$ et $(1 + u)^{-1/2} = 1 - \frac{u}{2} + o(u)$ :
 
-$1 - \surd_{\frac{z}{b^{2} + z^{2}}} = 1 - \bigl(1 + u\bigr)^{-1/2} = \frac{u}{2} + o(u) = \frac{b^{2}}{2z^{2}} + o\bigl(\frac{b^{2}}{z^{2}}\bigr),$ d'où $B_{z}(z) \simeq \frac{\mu_{0}nI b}{4}^{2} \frac{1}{z^{2}}$
+$-_{1/2} \bigl( \bigr) 2$
+$1 - \surd_{\frac{z}{b^{2} + z^{2}}} = 1 - \bigl(1 + u\bigr) = \frac{u}{2} + o(u) = \frac{b^{2}}{2z^{2}} + o \frac{b^{2}}{z^{2}} ,$ d'où $B_{z}(z) \simeq \frac{\mu_{0}nI b}{4} \frac{1}{z^{2}}$
 
-Lignes de champ. Un déplacement élémentaire le long d'une ligne de champ s'écrit $d\vec\ell = dr\vec{e}_{r} +$
-$r d\theta\vec{e}_{\theta}+dz\vec{e}_{z}$, et $B\vec = B_{r}\vec{e}_{r}+B_{z}\vec{e}_{z}$ (question 1 : $B_{\theta} = 0$). La condition $d\vec\ell\wedge B\vec = \vec0$ donne, composante
+Lignes de champ. Un déplacement élémentaire le long d'une ligne de champ s'écrit $d\vec{\ell} = dr\vec{e}_{r} +$
+$r d\theta\vec{e}_{\theta}+dz\vec{e}_{z}$, et $\vec{B} = B_{r}\vec{e}_{r}+B_{z}\vec{e}_{z}$ (question 1 : $B_{\theta} = 0$). La condition $d\vec{\ell}\wedge\vec{B} = \vec{0}$ donne, composante
 par composante,
-$r d\theta B_{z} = 0 , dz B_{r} - dr B_{z} = 0 , -r d\theta B_{r} = 0.$
-$\{ \}_{\vec{e}r}\{ \} \{ \}_{\vec{e}_{\theta}}\{ \} \{ \}_{\vec{e}z}\{ \}$
+$r\{ d\theta B\}\{_{z} = 0\} , \{dz B_{r} -\}d\{r B_{z} = 0\} , -\{ r d\theta\}B\{_{r} = 0\}.$
 
+$\vec{e}r \vec{e}_{\theta} \vec{e}z$
 Les première et troisième donnent $d\theta = 0$ : les lignes de champ sont contenues dans un plan méridien.
 La deuxième s'écrit, en un point où $r /= 0$ et $z /= 0$ (l'axe $r = 0$ est lui-même une ligne de champ,
 traitée à part) :
@@ -296,7 +304,7 @@ toute réponse contenant encore $\mu_{0}$, $n$, $I$ ou $b$ est fausse. Enfin, la
 
 naturellement comme $lnk$ : écrire directement $r = kz$ sans passer par les logarithmes, ou intégrer
 sans préciser qu'on travaille en $r > 0$, $z > 0$, sont des raccourcis à éviter. Le tracé doit être orienté
-(sens de $B\vec$, ici vers les $z$ croissants puisque $B_{z} > 0$) et montrer l'évasement.
+(sens de $\vec{B}$, ici vers les $z$ croissants puisque $B_{z} > 0$) et montrer l'évasement.
 ## II. Lévitation magnétique
 
 **Question 7**
@@ -316,9 +324,9 @@ selon $+\vec{e}_{z}$ ;
 selon $+\vec{e}_{z}$ lorsque $i_{1} > 0$, donc $\Phi_{1}$ est du signe de $i_{1}$ ;
 (iii) on regarde le signe de $d\Phi_{1}/dt$; le courant induit crée un flux propre de signe opposé à cette
 variation.
-dhAeaiunuxsti.,cLlooourrrssaqqnuutees $\vert\vert i$ s $i^{1}$ o $\vert\vert$ nctdréaocnîrtto,iîplte,ar $i$ flaullexèsltiensadueutcctoleenustrrdaceirruoexîtdceeinrmcuvêaimtlseeussreigarnbeespooqluuuseesee $i$ ntte $i^{2}$ t—leesslt'acdnirencesuiaigtunseess'oatpttcpihoraesnséstéà. v $i^{1}$ er:sleles
-
-$1 2 1$
+Ainsi, lorsque $\vert i_{1}\vert$ croît, le flux inducteur croît en valeur absolue et $i_{2}$ est de signe opposé à $i_{1}$ : les
+deux courants sont antiparallèles et les deux circuits se repoussent — l'anneau est chassé vers le
+haut. Lorsque $\vert i_{1}\vert$ décroît, $i_{2}$ est au contraire de même signe que $i_{1}$ et les circuits s'attirent.
 
 Lenz : le courant induit s'oppose à la variation du flux;
 sens obtenu en orientant le circuit puis en étudiant le signe de $d\Phi_{1}/dt.$
@@ -345,13 +353,15 @@ est négligeable devant la période, l'ARQS magnétique s'applique et le champ p
 la valeur donnée par les formules statiques évaluées avec le courant instantané. En substituant
 $I \rightarrow i_{1}(t) = I_{1} cos(\omega t)$ dans les résultats de la question 5, on obtient, au voisinage de l'axe et pour
 
-$z > 0$ : $\bigl( \bigr)$
-$B\vec(r,z,t) = \frac{\mu_{0}ni_{1}(t)r}{4} \frac{b^{2}}{(b^{2} + z^{2})^{3/2}} \vec{e}_{r} + \frac{\mu_{0}ni_{1}(t)}{2} 1 - \surd_{\frac{z}{b^{2} + z^{2}}} \vec{e}_{z}$
+$z > 0$ :
+$\vec{B}(r,z,t) = \frac{\mu_{0}ni_{1}(t)r}{4} \frac{b^{2}}{(b^{2} + z^{2})^{3/2}} \vec{e}_{r} + \frac{\mu_{0}ni_{1}(t)}{2} 1 - \surd_{\frac{z}{b^{2} + z^{2}}} \vec{e}_{z}$
+$\bigl( \bigr)$
 
 avec $i_{1}(t) = I_{1} cos(\omega t)$. $\square$
 
-gleraste **C** uui **o** lt **m** epo: **m** inel **e** tle **n** d **t** es **a** uf **i** po **r** pn **e** ods **d** de **u** el'lA **c** a **o** Rq **r** Qu **re** eSs **c**,t **t** iq **e** ou **u** n'. **r** il**.** DfLaeuuatxsnauoubmtsrtmeitsueértcieoutneijlu $I$ ss:t $\rightarrow$ infiee $ir^{1}$ d $($ op $t$ na$)$ nreeusrtnqeiumceomlmaédpciaoarmtaeip,soomsnaandist'éeecalhlxeeilalnel'see.s(Ctal'poeasrsts
-
+**Commentaire du correcteur.** La substitution $I \rightarrow i_{1}(t)$ est immédiate, mais elle n'est pas
+gratuite : elle suppose l'ARQS, qu'il faut nommer et justifier par une comparaison d'échelles. C'est
+le seul point de fond de la question. Deux autres écueils : ne donner que la composante axiale (alors
 que c'est la composante radiale qui produira la force axiale, cf. question 12), et introduire ici le
 facteur $\mu_{r}$ du noyau — l'énoncé demande $M(z)$ en fonction de $\mu_{0}$, $n$, $a$, $b$ et $z$ à la question suivante,
 donc sans $\mu_{r}$ : on reste sur le modèle de la partie I sans noyau.
@@ -366,10 +376,10 @@ Faraday.
 la bobine à travers l'anneau vaut, en assimilant $B_{z}$ à sa valeur sur l'axe sur tout le disque de rayon
 $a$ (approximation de la question 5, licite car $a$ est petit devant l'échelle de variation transverse du
 champ) :
-$\Phi_{1\rightarrow2} = \int_{disque}\int B\vec \cdot dS\vec \simeq \pi a^{2} B_{z}(z,t) = \frac{\mu_{0}n\pi a}{2}^{2} \bigl(1 - \surd_{\frac{z}{b^{2} + z^{2}}}\bigr) i_{1}(t).$
+$2 2 \bigl( \bigr)$
+$\Phi_{1\rightarrow2} = \int_{disque}\int \vec{B} \cdot d\vec{S} \simeq \pi a B_{z}(z,t) = \frac{\mu_{0}n\pi a}{2} 1 - \surd_{\frac{z}{b^{2} + z^{2}}} i_{1}(t).$
 
-$\{ \}\{ \}$
-$M(z)$
+$\{ M\}(\{z) \}$
 
 Le flux total à travers l'anneau est donc $\Phi = M(z)i_{1} + Li_{2}$, l'anneau étant immobile ( $z$ fixé) et
 indéformable, de sorte que $M$ et $L$ sont des constantes du temps.
@@ -380,7 +390,8 @@ fermée sur elle-même, la loi des mailles s'écrit $e = Ri_{2}$ (convention gé
 $Ri_{2} = -M(z)\frac{di_{1}}{dt} - L\frac{di_{2}}{dt} \Leftarrow\Rightarrow Ri_{2}(t) + L\frac{di_{2}}{dt}(t) + M(z)\frac{di_{1}}{dt}(t) = 0$
 
 avec
-$M(z) = \frac{\mu_{0}n\pi a}{2}^{2} \bigl(1 - \surd_{\frac{z}{b^{2} + z^{2}}}\bigr)$
+$2 \bigl( \bigr)$
+$M(z) = \frac{\mu_{0}n\pi a}{2} 1 - \surd_{\frac{z}{b^{2} + z^{2}}}$
 
 $\square$
 
@@ -396,7 +407,7 @@ piège, l'approximation faite sur le flux : on remplace $B_{z}(r,z)$ par $B_{z}(
 qui doit être dit; le rayon $a$ de l'anneau vaut ici $a = 1cm$ contre $b = 5cm$, l'approximation est
 raisonnable mais pas exacte. Troisième piège, les signes : la loi de Faraday porte un signe $-$, et
 l'orientation de l'anneau doit être cohérente avec celle utilisée pour le flux. Enfin $M$ dépend de $z$
-mais pas de $t$ ici, l'anneau étant à altitude fixée; si l'anneau se déplaçait, un terme $i_{1} (dM/dz)z\dot$
+mais pas de $t$ ici, l'anneau étant à altitude fixée; si l'anneau se déplaçait, un terme $i_{1} (dM/dz)\dot{z}$
 apparaîtrait, ce qui sortirait du cadre du circuit fixe.
 
 **Question 10**
@@ -418,7 +429,8 @@ $I_{2}(z) = \surd_{\frac{M(z)\omega I_{1}}{R^{2} + L^{2}\omega^{2}}}$
 
 Phase. Écrivons $I_{2} = I_{2} e^{j\varphi}$. En multipliant numérateur et dénominateur par le conjugué :
 
-$I_{2} = \frac{-jM\omega I_{1} (R - jL\omega)}{R^{2} + L^{2}\omega^{2}} = \frac{M\omega I_{1} - L\omega - jR}{R^{2} + L^{2}\omega^{2}}\bigl( \bigr) = I_{2} \cdot \surd_{\frac{-L\omega - jR}{R^{2} + L^{2}\omega^{2}}},$
+$\bigl( \bigr)$
+$I_{2} = \frac{-jM\omega I_{1} (R - jL\omega)}{R^{2} + L^{2}\omega^{2}} = \frac{M\omega I_{1} - L\omega - jR}{R^{2} + L^{2}\omega^{2}} = I_{2} \cdot \surd_{\frac{-L\omega - jR}{R^{2} + L^{2}\omega^{2}}},$
 
 d'où, par identification des parties réelle et imaginaire,
 
@@ -458,15 +470,15 @@ déphasage est très proche de $-\pi/2$, ce qui rendra la force moyenne faible m
 **Stratégie.** On écrit la force de Laplace élémentaire sur un élément de l'anneau, on projette, et
 on intègre sur $\theta$ : la composante radiale est portée par $\vec{e}_{r}$, dont l'intégrale sur un tour est nulle. C'est
 un argument de symétrie de révolution, qu'on peut mener par le calcul.
-**Rédaction.** Un élément de l'anneau situé à l'angle $\theta$ est $d\vec\ell = ad\theta\vec{e}_{\theta}$ ; il est parcouru par $i_{2}$ et
-plongé dans le champ extérieur $B\vec(a,z,t) = B_{r}\vec{e}_{r} +B_{z}\vec{e}_{z}$, dont les composantes ne dépendent pas de
+**Rédaction.** Un élément de l'anneau situé à l'angle $\theta$ est $d\vec{\ell} = ad\theta\vec{e}_{\theta}$ ; il est parcouru par $i_{2}$ et
+plongé dans le champ extérieur $\vec{B}(a,z,t) = B_{r}\vec{e}_{r} +B_{z}\vec{e}_{z}$, dont les composantes ne dépendent pas de
 $\theta$ (question 1). La force de Laplace élémentaire vaut
 
-$dF\vec = i_{2} d\vec\ell \wedge B\vec = i_{2} ad\theta \bigl(B_{r} \vec{e}_{\theta} \wedge \vec{e}_{r} + B_{z} \vec{e}_{\theta} \wedge \vec{e}_{z}\bigr) = i_{2} ad\theta \bigl( - B_{r} \vec{e}_{z} + B_{z} \vec{e}_{r}\bigr),$
+$d\vec{F} = i_{2} d\vec{\ell}\wedge \vec{B} = i_{2} ad\theta \bigl(B_{r} \vec{e}_{\theta} \wedge \vec{e}_{r} + B_{z} \vec{e}_{\theta} \wedge \vec{e}_{z}\bigr) = i_{2} ad\theta \bigl( - B_{r} \vec{e}_{z} + B_{z} \vec{e}_{r}\bigr),$
 
 en utilisant $\vec{e}_{\theta} \wedge \vec{e}_{r} = -\vec{e}_{z}$ et $\vec{e}_{\theta} \wedge \vec{e}_{z} = \vec{e}_{r}$. La composante radiale de la résultante est donc
 
-$F\vec_{radiale} = i_{2} aB_{z} \int_{0}^{2\pi} \vec{e}_{r}(\theta)d\theta = i_{2} aB_{z} \int_{0}^{2\pi} \bigl(cos\theta\vec{e}_{x} + sin\theta\vec{e}_{y}\bigr)d\theta = \vec0,$
+$\vec{F}_{radiale} = i_{2} aB_{z} \int_{0}^{2\pi} \vec{e}_{r}(\theta)d\theta = i_{2} aB_{z} \int_{0}^{2\pi} \bigl(cos\theta\vec{e}_{x} + sin\theta\vec{e}_{y}\bigr)d\theta = \vec{0},$
 
 puisque $\int_{0}^{2\pi} cos\theta d\theta = \int_{0}^{2\pi} sin\theta d\theta = 0$.
 
@@ -499,7 +511,8 @@ $B_{r}(a,z,t) = \frac{\mu_{0}nI_{1}a}{4} \frac{b^{2}}{(b^{2} + z^{2})^{3/2}} cos
 donc $2 2$
 $F_{z}(t) = -\frac{\pi\mu_{0}nI_{1} I_{2}(z)a b}{2(b^{2} + z^{2})^{3/2}} cos(\omega t)cos(\omega t + \varphi).$
 
-L $\frac{1}{2}\bigl[$ a $c$ m $os$ o $\varphi$ ye $+$ nn $c$ e $os$ t $($ e $2$ m $\omega$ p $t$ o $+$ re $\varphi$ ll$)$ e $\bigr]$,seutrluanmeopyéerniondeed $T$ u s $=$ ec $2$ o $\pi$ nd$/\omega$ tesremcea,lsciunlueseonïdlainl édaeripsualnstat:io $c$ n $os2(\omega\omega t$,$)$ e $c$ s $o$ t $s$ n $(\omega$ ul $t$ le $+$. A $\varphi$ i$)$ n $=$ si
+La moyenne temporelle sur une période $T = 2\pi/\omega$ se calcule en linéarisant : $cos(\omega t)cos(\omega t + \varphi) =$
+$\frac{1}{2}\bigl[cos\varphi+cos(2\omega t+\varphi)\bigr]$, et la moyenne du second terme, sinusoïdal de pulsation $2\omega$, est nulle. Ainsi
 
 $\langle cos(\omega t)cos(\omega t + \varphi)\rangle_{t} = \frac{1}{2} cos\varphi$ et
 
@@ -530,7 +543,7 @@ avec l'énoncé, qui parle d'une force « ascendante ».
 
 $z$
 
-$\langle F_{z}\rangle_{t} > 0 B_{z} B\vec$
+$\langle F_{z}\rangle_{t} > 0 B_{z} \vec{B}$
 
 **anneau,** $i_{2}(t)$**, rayon** $a B^{r}$
 
@@ -564,7 +577,8 @@ et tend vers $0$ lorsque $R \rightarrow \infty$. La solution pratique et radical
 
 fendre l'anneau (une entaille radiale) : le circuit est ouvert, $i_{2} = 0,$ et l'anneau ne décolle pas.
 
-À défaut, remplacer l'anneau de cuivre par un anneau beaucoup plus résistif (alliage à faible conduct $\square$ ivité, section plus faible), de sorte que $R \gg L\omega$ : $cos\varphi \rightarrow 0$ et la force moyenne devient négligeable.
+À défaut, remplacer l'anneau de cuivre par un anneau beaucoup plus résistif (alliage à faible conductivité, section plus faible), de sorte que $R \gg L\omega$ : $cos\varphi \rightarrow 0$ et la force moyenne devient négligeable.
+$\square$
 
 **Commentaire du correcteur.** La question comporte deux temps, et le second n'a de sens
 qu'appuyé sur le premier : il faut dire pourquoi l'anneau fendu ne saute pas, à savoir que le courant
@@ -632,7 +646,10 @@ de $z_{0}$ à $\ell$ pour $W_{1}$, et le poids étant constant, $W_{2} = -mg(\el
 vertical le long du barreau.
 **Rédaction.** Travail de la force de Laplace moyenne. Le déplacement étant $d\vec{r} = dz\vec{e}_{z}$ :
 
-$W_{1} = \int_{z0}^{\ell} \frac{K^{\prime}}{z^{5}} dz = K^{\prime} \bigl[-\frac{1}{4z^{4}}\bigr]_{z0}^{\ell} = \frac{K^{\prime}}{4} \bigl(\frac{1}{z^{4}}_{0} - \frac{1}{\ell^{4}}\bigr).$
+$\prime \bigl[ \bigr]^{\ell} \bigl( \bigr)$
+$W_{1} = \int_{z0}^{\ell} \frac{K^{\prime}}{z^{5}} dz = K -\frac{1}{4z^{4}} = \frac{K^{\prime}}{4} \frac{1}{z^{4}} - \frac{1}{\ell^{4}} .$
+
+$z_{0} 0$
 
 Avec $z_{0} = 5 \cdot 10^{-2} m$ : $z_{0}^{4} = 6,25 \cdot 10^{-6} m^{4}$, donc $1/z_{0}^{4} = 1,6 \cdot 10^{5} m^{-4}$, tandis que $1/\ell^{4} = 1m^{-4}$ est
 totalement négligeable devant lui. Ainsi
@@ -694,7 +711,7 @@ de l'expérience — le résultat n'est pas absurde.
 $\vec{v} = v\vec{e}_{z}$ avec $v > 0$, donc $\Vert\vec{v}\Vert\vec{v} = v^{2}\vec{e}_{z}$ et l'équation scalaire est à variables séparables. La primitive
 fait apparaître un arctangente; on en déduit $t_{1}$.
 **Rédaction.** Équation du mouvement. Dans le référentiel terrestre supposé galiléen, l'anneau
-(point matériel de masse $m$) subit son poids et le frottement $f\vec = -\alpha v\vec{v}$ :
+(point matériel de masse $m$) subit son poids et le frottement $\vec{f} = -\alpha v\vec{v}$ :
 
 $m\frac{d\vec v}{dt} = m\vec{g} - \alpha\Vert\vec{v}\Vert\vec{v}$
 
@@ -708,16 +725,19 @@ $\frac{dv}{g + \beta v^{2}} = -dt.$
 
 Posons $v_{\ell} = \sqrt{g\beta}g/\beta$ (vitesse limite de chute) et $\omega_{0} = \surd = g/v_{\ell}$. Alors $g + \beta v^{2} = g\bigl(1 + (v/v_{\ell})^{2}\bigr)$ et
 
-$\frac{1}{\omega_{0}} \frac{d(v/v_{\ell})}{1 + (v/v_{\ell})^{2}} = -dt =\Rightarrow \frac{1}{\omega_{0}} arctan\bigl(\frac{v}{v_{\ell}}\bigr) = -t +$ cte$.$
+$\bigl( \bigr)$
+$\frac{1}{\omega_{0}} \frac{d(v/v_{\ell})}{1 + (v/v_{\ell})^{2}} = -dt =\Rightarrow \frac{1}{\omega_{0}} arctan \frac{v}{v_{\ell}} = -t +$ cte$.$
 
 La condition initiale $v(0) = v_{0}$ fixe la constante, d'où
 
-$v(t) = v_{\ell} tan\bigl(arctan \frac{v_{0}}{v_{\ell}} - \omega_{0}t\bigr), v_{\ell} = \sqrt{g\beta}\frac{g}{\beta}, \omega_{0} = \surd$
+$\bigl( \bigr) \sqrt{g\beta}$
+$v(t) = v_{\ell} tan arctan \frac{v_{0}}{v_{\ell}} - \omega_{0}t , v_{\ell} = \frac{g}{\beta}, \omega_{0} = \surd$
 
 valable tant que $v \geq 0$, c'est-à-dire sur la phase ascendante.
 **Temps de montée.** $v(t_{1}) = 0$ équivaut à $arctan(v_{0}/v_{\ell}) - \omega_{0}t_{1} = 0$ :
 
-$t_{1} = \surd_{\frac{1}{g\beta}} arctan\Bigl(v_{0}\surd\frac{\beta}{g}\Bigr)$
+$\Bigl( \surd \Bigr)$
+$t_{1} = \surd_{\frac{1}{g\beta}} arctan v_{0} \frac{\beta}{g}$
 
 $-_{5} -_{6} 2 -_{2} \sqrt{\beta/g} -_{3} -_{1}$
 Application mérique : $\beta/g = 2 \cdot 10 /9,81 \simeq 2,0 \cdot 10 s \cdot m$ , donc $\simeq 1,4 \cdot 10 s \cdot m$
@@ -733,9 +753,9 @@ Le est donc totalement négligeable ici : la vitesse limite associée vaut $v_{\
 $\frac{frottement}{9,81/2 \cdot 10^{-5}} 2 -_{1}$
 $\surd \simeq 7 \cdot 10 m \cdot s$ , très au-dessus de $v_{0}$. $\square$
 
-**Commentaire du correcteur.** Le piège central est le module : $f\vec = -\alpha v\vec{v}$ avec $v = \Vert\vec{v}\Vert \geq 0$
-signifie que le frottement s'oppose **toujours** au mouvement. À la montée l'équation est $v\dot = -g -\beta v^{2}$
-(les deux termes freinent), à la descente elle devient $v\dot = -g + \beta v^{2}$ : écrire une seule équation
+**Commentaire du correcteur.** Le piège central est le module : $\vec{f} = -\alpha v\vec{v}$ avec $v = \Vert\vec{v}\Vert \geq 0$
+signifie que le frottement s'oppose **toujours** au mouvement. À la montée l'équation est $\dot{v} = -g -\beta v^{2}$
+(les deux termes freinent), à la descente elle devient $\dot{v} = -g + \beta v^{2}$ : écrire une seule équation
 valable partout est faux, et c'est pourquoi l'énoncé demande explicitement de résoudre « dans la
 partie ascendante ». Ensuite, l'intégration : penser à la forme $\int du/(1 + u^{2}) = arctanu$ suppose de
 factoriser $g$ ; poser d'emblée $v_{\ell}$ et $\omega_{0}$ évite les erreurs de constantes. Enfin l'application numérique
@@ -744,7 +764,7 @@ qui valide à la fois le calcul et l'ordre de grandeur.
 
 **Question 18**
 
-**Stratégie.** Même loi de Newton, mais avec le frottement linéaire $f\vec = -\gamma\vec{v}$ qui, lui, se projette
+**Stratégie.** Même loi de Newton, mais avec le frottement linéaire $\vec{f} = -\gamma\vec{v}$ qui, lui, se projette
 sans difficulté sur chaque axe : les deux équations se découplent.
 **Rédaction.** La deuxième loi de Newton s'écrit $m \frac{d\vec v}{dt} = m\vec{g} - \gamma\vec{v}$ avec $\vec{g} = -g\vec{e}_{z}$. En projetant
 
@@ -752,9 +772,11 @@ sur $\vec{e}_{x}$ et $\vec{e}_{z}$, et puisque $\vec{v} = v_{x}\vec{e}_{x} + v_{
 
 $\frac{dv_{x}}{dt} = -\frac{\gamma}{m} v_{x} , \frac{dv_{z}}{dt} = -g - \frac{\gamma}{m} v_{z}$
 
-avec les conditions initiales $v_{x}(0) = v_{0} cos\theta$ et $v_{z}(0) = v_{0} sin_{-}\theta_{\gamma}._{t/}L_{m}$ e système est décou $\Bigl($ plé et linéaire; il s'intègre d'ailleurs analytiquement en $v_{x}(t) = v_{0} cos\theta e$ et $v_{z}(t) = -\frac{mg}{\gamma} + v_{0} sin\theta +$
+avec les conditions initiales $v_{x}(0) = v_{0} cos\theta$ et $v_{z}(0) = v_{0} sin\theta$. Le système est découplé et linéaire; il s'intègre d'ailleurs analytiquement en $v_{x}(t) = v_{0} cos\theta e$ et $v_{z}(t) = -\frac{mg}{\gamma} + v_{0} sin\theta +$
+$-_{\gamma t/m} \Bigl($
 
-$\frac{mg}{\gamma}\Bigr)e^{-\gamma t/m}$, ce qui servira à contrôler l'intégration numérique. $\square$
+$\frac{mg}{\gamma} e$ , ce qui servira à contrôler l'intégration numérique. $\square$
+$\Bigr) -_{\gamma t/m}$
 
 **Commentaire du correcteur.** L'intérêt de la linéarisation doit être vu : le modèle quadratique
 $-\alpha v\vec{v}$ ne se projette pas simplement (chaque composante fait intervenir $\surd v_{x}^{2} + v_{z}^{2}$, les équations
@@ -954,11 +976,11 @@ sans $cos(\omega t)$ ni $\vec{e}_{\theta}$ répond incomplètement.
 **Question 24**
 
 **Stratégie.** La puissance volumique dissipée par effet Joule dans un conducteur ohmique de
-conductivité $\gamma$ est $p = \vec{\jmath}\cdot E\vec = j^{2}/\gamma$ (loi d'Ohm locale $\vec{\jmath} = \gamma E\vec$). Il reste à moyenner un $cos^{2}$.
-**Rédaction.** La loi d'Ohm locale donne $E\vec = \vec{\jmath}_{2}/\gamma$, donc la puissance volumique instantanée
+conductivité $\gamma$ est $p = \vec{\jmath}\cdot \vec{E} = j^{2}/\gamma$ (loi d'Ohm locale $\vec{\jmath} = \gamma\vec{E}$). Il reste à moyenner un $cos^{2}$.
+**Rédaction.** La loi d'Ohm locale donne $\vec{E} = \vec{\jmath}_{2}/\gamma$, donc la puissance volumique instantanée
 dissipée vaut
 $2 2 2$
-$p(t) = \vec{\jmath}_{2} \cdot E\vec = \frac{j_{2}(t)}{\gamma} = \frac{I_{2} cos (\omega t)}{\gamma e^{2}d^{2}}.$
+$p(t) = \vec{\jmath}_{2} \cdot \vec{E} = \frac{j_{2}(t)}{\gamma} = \frac{I_{2} cos (\omega t)}{\gamma e^{2}d^{2}}.$
 
 La valeur moyenne de $cos^{2}$ sur une période vaut $1/2$ (linéarisation : $cos^{2} x = \frac{1}{2}(1 + cos2x)$, et
 $\langle cos2\omega t\rangle_{t} = 0$), d'où
@@ -1017,9 +1039,9 @@ moyenne $2\pi a$) et de masse $\rho V$ , est un solide indéformable de capacit�
 énergie interne vaut $U = \rho V cT(t)$ à une constante près. Le premier principe appliqué à l'anneau
 entier, entre $t$ et $t + dt$, s'écrit (travail des forces de pression nul, solide indéformable) :
 
-$\rho V c \frac{dT}{dt} = p_{J} V - 4\pi adh(T - T_{0}).$
+$\rho V c \frac{dT}{dt} = p\{_{J}\}\{V\} -\{ 4\pi adh\}\{(T - T_{0}\}).$
 
-$\{_{Jo}\}_{u}\{_{le}\} \{_{conducto}\}_{-c}\{_{onvection}\}$
+**Joule conducto-convection**
 
 En divisant par $\rho V c = \rho c2\pi aed$ :
 
@@ -1056,7 +1078,8 @@ puis condition initiale. On compare enfin l'asymptote à la température de fusi
 La solution générale de l'équation homogène est $\Theta_{h} = \lambda e^{-t/\tau}$, et $\Theta_{p} = A\tau$ est solution particulière
 constante. Avec la condition initiale $T(0) = T_{0}$, soit $\Theta(0) = 0$, on trouve $\lambda = -A\tau$ :
 
-$T(t) = T_{0} + A\tau \Bigl(1 - e^{-t/\tau}\Bigr)$
+$\Bigl( -_{t/\tau}\Bigr)$
+$T(t) = T_{0} + A\tau 1 - e$
 
 La température croît de façon monotone et tend, pour $t \gg \tau$, vers la valeur asymptotique
 

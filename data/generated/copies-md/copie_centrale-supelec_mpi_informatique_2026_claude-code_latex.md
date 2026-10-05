@@ -47,8 +47,9 @@ chaîne qui mène à la décidabilité), Q38–Q39 (le certificat polynomial). C
 se joue le haut du classement : Q32 et Q38 sont deux raisonnements par induction structurelle dont
 la rédaction complète demande de la place.
 
-sm **C** a **o** otid **n** saf **v** au **e** cx **n** ti **t** iom **i** n **o** b **n** aruiq **d** um **e** éos **r** n **é** (dl **d** ae **a** p $i$ **c**,r **t** o $\vert$ **i** $\varphi$ **o** fo $\vert$ **n** nl**.** daetuDarialmlnesoddteaolu $\varphi$ et)ec;olaomnmcoaeptiaoer,ubj $\mathbb{U}$ roeu, $=$ rest $m(mSd^{\mathbb{U}}d(,(\varphi R\varphi)^{\mathbb{U}})\leq)$ led $N$ nésooimgùnb $N$ ereuemnstauxlneimivneaorlmsd,b' $\mathbb{U}$ orepé $\vert$ t $=$ ro $a^{i}$ tta $\varphi$ eludrlaes
-
+**Convention de rédaction.** Dans toute la copie, $\mathbb{U} = (S_{\mathbb{U}},R_{\mathbb{U}})$ désigne un univers, $\mathbb{U} \vert=_{i} \varphi$ la
+satisfaction au monde $i$, $\vert\varphi\vert$ la taille de $\varphi$ comme arbre, et $md(\varphi)$ le nombre maximal d'opérateurs
+modaux imbriqués (la profondeur modale) ; on a toujours $md(\varphi) \leq N$ où $N$ est le nombre total de
 symboles $\square$ et $\diamond$ de $\varphi$.
 ## Partie A — Base de données (SQL)
 
@@ -58,12 +59,12 @@ du $i$-ième conseiller. Le vocabulaire déontique se traduit alors directement 
 • une proposition est possible (autorisée) si elle est vraie pour au moins un `Monde` $\in \{1,...,20\}$ ;
 • elle est obligatoire si elle est vraie pour les vingt mondes idéaux.
 
-obligatoire $=$ **vrai pour les 20** possible $=$ **vrai pour au moins 1**
-$\{\}\{\}$
+obligatoire $=$ **vrai pour les 20** $\{\}\{$ p $\}$ ossible $=$ **vrai pour au moins 1**
 
 **Monde 0 1 2 3** $\cdot\cdot\cdot$ **20**
 
-monde réel mondes idéaux des 20 conseillers
+monde réel
+mondes idéaux des 20 conseillers
 
 Figure 1: Les 21 mondes de la base. Les quantificateurs déontiques portent sur les mondes $1$ à $20$
 seulement ; le monde $0$ n'intervient que dans les questions qui opposent explicitement le devoir-être
@@ -302,8 +303,8 @@ $\mathcal{P}$
 
 3
 
-Fesitgu $\mathcal{E}r_{\ast}$ e $\bigl(\mathcal{P}$ 2: L $\cup$'a $\mathcal{A}$ ut $($ o $\mathcal{A}$ m $\cup$ at $\{$ e `_` d $\}$ e$)_{\ast}$ l $\bigr)$'én: oanpcréè.sÉavtaotirs asacucetpétlaenstess(pdaocuembleenctesr,culen) l:ex $1$ è,m $2$ eetes $3$ t.sLoiet luannegapgaerernecthonèsneu,
-
+Figure 2: L'automate de l'énoncé. États acceptants (double cercle) : $1$, $2$ et $3$. Le langage reconnu
+est $\mathcal{E}^{\ast}\bigl(\mathcal{P} \cup \mathcal{A}(\mathcal{A} \cup \{$ `_` $\})^{\ast}\bigr)$ : après avoir sauté les espacements, un lexème est soit une parenthèse,
 soit un identificateur commençant par une lettre.
 
 **Rédaction.**
@@ -411,13 +412,14 @@ chacune des cinq règles produit les parenthèses par paires, donc par induction
 dérivation, tout mot dérivé contient autant de `(` que de `)`, et tout préfixe en contient au moins
 autant de `(`.
 Supposons $A \Rightarrow^{\ast} m_{1}$. La première règle utilisée est l'une des suivantes.
-•• $AA \rightarrow\rightarrow E$ `(` $E$, p`)` u:isim: possible, $m_{1}$ ne commence pas par `(`.
+• $A \rightarrow$ `(` $E$ `)` : impossible, $m_{1}$ ne commence pas par `(`.
+• $A \rightarrow E$, puis :
+**–** $E \rightarrow n$ : impossible, $m_{1}$ a sept lettres terminales et non une ;
+**–** $E \rightarrow$ `non` $A$ ou $E \rightarrow$ `doit` $A$ : impossible, $m_{1}$ commence par $n$ ;
 
-**––** $EE \rightarrow\rightarrow n$ `no`: `n` i $A$ mpoouss $E$ ib $\rightarrow$ le, `d` $mo_{1}$ `it` a $A$ sep:timlepttorsessibtleer,m $m$ inacleosmemt ennocneupnaer ; $n$ ;
-$1$
-
-**–** so $E$ euuv $\rightarrow$ lreano $A$ tcecu `e` ert `t` rea $A$ nucceu: nd $m$ ee $f^{1}$ `e` e `t` rsm,'écacenritqreau,iitilim $u$ n'p `e` e `t` osts $v$ epa $u$ avs $=$ ebci $n$ e $A$ n `d` p `o` $\Rightarrow$ a `i` r $t^{\ast}$ en `(` $u$ th $n$ eéts:é $A$ c,ed $\Rightarrow$ omn $o^{\ast}$ ctn $v$ c'.oesntOtipernas $m$ t d $u^{1}$ énrceiovpnaatbirleeenntdtheuè $A$ nsee.
-
+**–** $E \rightarrow A$ `et` $A$ : $m_{1}$ s'écrirait $u$ `et` $v$ avec $A \Rightarrow^{\ast} u$ et $A \Rightarrow^{\ast} v$. Or $m_{1}$ contient une
+seule occurrence de `et`, ce qui impose $u = n$ `doit (` $n$ : ce mot contient une parenthèse
+ouvrante et aucune fermante, il n'est pas bien parenthésé, donc n'est pas dérivable de $A$.
 Contradiction.
 Donc $m_{1} \in/ L(G)$.
 Supposons $E \Rightarrow^{\ast} m_{1}$ dans $H$. Les trois règles de $E$ donnent respectivement un mot égal à $n$, un
@@ -442,8 +444,9 @@ $H$. $\square$
 **Commentaire du correcteur.** La réponse ne vaut que par sa justification : il ne suffit pas d'écrire
 « $m_{1}$ n'est pas une formule bien formée ». L'argument efficace tient en deux mots — le premier
 terminal du mot détermine la (les) règle(s) applicable(s) — et le bon parenthésage est l'invariant
-qmbuieo'ntilvffooarluomtnétpaeminreasmeisrecànotmé«npomonrcateelrfuopnromu `e` ér `t` »énli(omdneinupexarrfeponrrtomhpuérsleeéms, ecjunetxqtlauaperoè $H$ sgéleeisn $E$ tsearn $\rightarrow$ dsitc $A$ o:n `e` lne `t` esc $A$ tde.euurNx),orttéeaprnodqniusseesq $m$ un $e^{1}$ ég $m$ eas $t_{2}$ tiveuesnst
-
+qu'il faut penser à énoncer pour éliminer proprement la règle $E \rightarrow A$ `et` $A$. Noter que $m_{1}$ est un
+mot volontairement « mal formé » (deux formules juxtaposées sans connecteur), tandis que $m_{2}$ est
+bien formé mais comporte un `et` non parenthésé, ce que $H$ interdit : les deux réponses négatives
 n'ont pas la même cause.
 
 **Question 11**
@@ -453,22 +456,23 @@ complète en montrant l'inclusion $L(H) \subseteq L(G)$, qui décrit exactement 
 
 **Rédaction.** Les deux grammaires n'engendrent pas le même langage. En effet $m_{2} \in L(G)$ et
 $m_{2} \in/ L(H)$ d'après la question 10, ce qui suffit à conclure. Un contre-exemple plus court est le mot
-ud `(` ne $n$ sep`)` paa:rreeinlnttehhsètèsseeenso.guevnrdarnétpeaerst $GE$ v $\rightarrow$ ia $A$ `(` $B\rightarrow$`)` a `(` v $E$ ec`)` $B$ pu $\rightarrow$ is $EE$ `e` $\rightarrow$ `t` $En$,,aqluoirsimqpuoesdealansp $H$ réselancseeudl'eunrè `e` g `t` leàplr'oindtuéirsiaeuntr
-
+`(` $n$ `)` : il est engendré par $G$ via $A \rightarrow$ `(` $E$`)` puis $E \rightarrow n$, alors que dans $H$ la seule règle produisant
+une parenthèse ouvrante est $E \rightarrow$ `(` $B$`)` avec $B \rightarrow E$ `et` $E$, qui impose la présence d'un `et` à l'intérieur
+des parenthèses.
 On a de plus l'inclusion $L(H) \subseteq L(G)$, ce qui précise la comparaison. Montrons par induction
 structurelle sur la dérivation la propriété
 
 $\mathcal{P} : \bigl(E \Rightarrow_{H}^{\ast} w \Rightarrow A \Rightarrow_{G}^{\ast} w\bigr)$ et $\bigl(C \Rightarrow_{H}^{\ast} w \Rightarrow A \Rightarrow_{G}^{\ast} w\bigr)$ et $\bigl(B \Rightarrow_{H}^{\ast} w \Rightarrow E \Rightarrow_{G}^{\ast} w\bigr).$
 
 On raisonne sur la dernière règle appliquée en tête.
-••• $EEE \rightarrow\rightarrow\rightarrow n$ `(` $CB$::`)` dcaaovnnesccl $G$ u $B$ s,io $A\Rightarrow$ n $\Rightarrow_{H}^{\ast}$ im $uE$ m:é $\Rightarrow$ dpiaa $n$ rt.ehyppaorthhyèpseotdh'èinsedudc'tiniodnuc $E$ tio $\Rightarrow n_{G}^{\ast}$ su $u$ r, $C$ do.nc $A \Rightarrow_{G}$ `(` $E$`)` $\Rightarrow_{G}^{\ast}$ `(` $u$`)`.
+• $E \rightarrow n$ : dans $G$, $A \Rightarrow E \Rightarrow n$.
+• $E \rightarrow$ `(` $B$`)` avec $B \Rightarrow_{H}^{\ast} u$ : par hypothèse d'induction $E \Rightarrow_{G}^{\ast} u$, donc $A \Rightarrow_{G}$ `(` $E$`)` $\Rightarrow_{G}^{\ast}$ `(` $u$`)`.
+• $E \rightarrow C$ : conclusion immédiate par hypothèse d'induction sur $C$.
+• $B \rightarrow E_{1}$ `et` $E_{2}$ avec $E_{i} \Rightarrow_{H}^{\ast} u_{i}$ : par hypothèse d'induction $A \Rightarrow_{G}^{\ast} u_{i}$, donc $E \Rightarrow_{G} A$ `et` $A \Rightarrow_{G}^{\ast}$
+$u_{1}$ `et` $u_{2}$.
 
-• $Bu \rightarrow$ `et` $Eu_{1}$. `et` $E_{2}$ avec $E_{i} \Rightarrow_{H}^{\ast} u_{i}$ : par hypothèse d'induction $A \Rightarrow_{G}^{\ast} u_{i}$, donc $E \Rightarrow_{G} A$ `et` $A \Rightarrow_{G}^{\ast}$
-
-$1 2$
-
-• $C$ `non` $\rightarrow u$ `n`. `o` M `n` ê $E$ maevcehco $E$ se $\Rightarrow$ p $o_{H}^{\ast}$ ur $uC$: p $\rightarrow$ ar `d` h `o` y `i` p `t` o $E$ th.èse d'induction $A \Rightarrow_{G}^{\ast} u$, donc $A \Rightarrow_{G} E \Rightarrow_{G}$ `non` $A \Rightarrow_{G}^{\ast}$
-
+• $C \rightarrow$ `non` $E$ avec $E \Rightarrow_{H}^{\ast} u$ : par hypothèse d'induction $A \Rightarrow_{G}^{\ast} u$, donc $A \Rightarrow_{G} E \Rightarrow_{G}$ `non` $A \Rightarrow_{G}^{\ast}$
+`non` $u$. Même chose pour $C \rightarrow$ `doit` $E$.
 D'où $L(H) \subseteq L(G)$, l'inclusion étant stricte. $\square$
 
 Contrôle. Un analyseur exhaustif écrit pour l'occasion (comptage des arbres de dérivation par
@@ -518,12 +522,13 @@ Figure 3: Les deux arbres de dérivation du mot `non` $n$ `et` $n$ dans la gramm
 
 La grammaire $H$ n'est pas ambiguë. Justification brève. Soit $w \in L(H)$, non vide. Le premier
 terminal de $w$ détermine la première règle appliquée depuis $E$ :
-•• ssii cc''eesstt $n$ `(`,, sseeuullee $EE \rightarrow\rightarrow$ `(` $nB$ e`)` steastppalpicpalibclaeb,leet;alors $w = n$ ;
-
+• si c'est $n$, seule $E \rightarrow n$ est applicable, et alors $w = n$ ;
+• si c'est `(`, seule $E \rightarrow$ `(` $B$`)` est applicable ;
 • si c'est `non` (resp. `doit`), seules $E \rightarrow C$ puis $C \rightarrow$ `non` $E$ (resp. $C \rightarrow$ `doit` $E$) le sont.
 
-Iqinludneue $L$ crt $($ ei $H$ ostn$)$ esedusortnlsacalànosnjugpsurtéeiufifirexre—q:uuaenulcm'uuonnticmditeoét $L$ d $($ de $H$ ela$)L$ e $($ ds $H$ étc$)$ soounipt'ee $n$ st,dsaponriéstfiulxanermèstgorltiecbt $B$ iedn $\rightarrow$'upn $E$ ar $a^{1}$ eun `e` ttr `t` heé. $Es^{2}$ éC.ceEolamllsem'ovebinetçnieatnndtteppaacerr
-
+Il ne reste donc à justifier que l'unicité de la découpe dans la règle $B \rightarrow E_{1}$ `et` $E_{2}$. Elle vient de ce
+que $L(H)$ est sans préfixe : aucun mot de $L(H)$ n'est préfixe strict d'un autre. Cela s'obtient par
+induction sur la longueur — un mot de $L(H)$ est soit $n$, soit un mot bien parenthésé commençant par
 `(` et se terminant à la parenthèse fermante qui lui correspond, soit `non` $u$ ou `doit` $u$ avec $u \in L(H)$.
 Si $u_{1}$ `et` $u_{2} = v_{1}$ `et` $v_{2}$ avec $u_{1},v_{1} \in L(H)$, l'un des deux est préfixe de l'autre, donc $u_{1} = v_{1}$, puis
 $u_{2} = v_{2}$ : la découpe est unique, et l'arbre de dérivation aussi. $\square$
@@ -544,7 +549,8 @@ donner l'argument (le premier lexème décide) et non un simple « on voit que �
 **Question 13**
 
 **Stratégie.** On est dans la branche où `derive_E` a produit une première formule `f1` et où le lexème
-rseucivoallnetr leesst d `L` e `e` u `x` x `_e` fo `t` rm: ulalesrèpgaler $B$ le c $\rightarrow$ on $E$ str `e` u `t` cte $E$ urim `Et` p.ose d'analyser un second $E$ sur le reste `q`, puis de
+suivant est `Lex_et` : la règle $B \rightarrow E$ `et` $E$ impose d'analyser un second $E$ sur le reste `q`, puis de
+recoller les deux formules par le constructeur `Et`.
 
 **Rédaction.** Le « bloc de code 1 » de la ligne 16 est
 
@@ -571,7 +577,8 @@ et cette répartition des rôles doit être respectée sous peine d'incohérence
 
 **Question 14**
 
-t **S** o **t** u **r** t **at** a **é** u **g** tr **ie** e**.** casLeastrèugnlee $C$ err $\rightarrow$ eur `no` d `n` e $E$ syn $\vert$ t `d` a `o` x `i` e `t`. $E$ se filtre directement sur la tête de la liste de lexèmes ;
+**Stratégie.** La règle $C \rightarrow$ `non` $E \vert$ `doit` $E$ se filtre directement sur la tête de la liste de lexèmes ;
+tout autre cas est une erreur de syntaxe.
 
 **Rédaction.** Le « bloc de code 2 » de la ligne 21 est
 ```
@@ -726,7 +733,8 @@ et sans effet.
 **Stratégie.** Les trois contraintes de l'énoncé — remplacer les implications, ne pas modifier `f`, ne
 partager aucun emplacement mémoire — imposent une copie profonde : chaque nœud du résultat est
 alloué par `cree_formule`, y compris pour les feuilles. On construit récursivement les copies des deux
-ssoonuts-raercborpesié,spàuils'idonenatsiqseume.ble selon l'opérateur : $\varphi \rightarrow \psi$ devient $\neg\varphi \vee \psi$, tous les autres opérateurs
+sous-arbres, puis on assemble selon l'opérateur : $\varphi \rightarrow \psi$ devient $\neg\varphi \vee \psi$, tous les autres opérateurs
+sont recopiés à l'identique.
 
 **Rédaction.**
 ```
@@ -797,7 +805,8 @@ la bonne réponse, et non un pis-aller.
 
 **Question 21**
 
-**S** $\square$ **t** $Q$ **ra**. **t** I **é** l **g** s **i** u **e** ffi**.** t dOonncapdp'ulinquseuclcaesdséefiunriftaiountif:. $\mathbb{E} \vert=_{i} \square\square Q$ demande que tout successeur de $i$ satisfasse
+**Stratégie.** On applique la définition : $\mathbb{E} \vert=_{i} \square\square Q$ demande que tout successeur de $i$ satisfasse
+$\square Q$. Il suffit donc d'un successeur fautif.
 
 $\neg P,Q$
 
@@ -823,7 +832,8 @@ Cet univers n'est pas un modèle de $\square\square Q$ au monde $i$. $\square$
 dans tous les mondes accessibles en une ou deux étapes ». Elle signifie « $Q$ est vraie dans tous les
 mondes accessibles en exactement deux étapes ». Ici les mondes à distance $2$ de $i$ sont $l$ (via $j$) et
 $l$ (via $k$), et $Q$ y est fausse : la réponse est négative, mais pour cette raison-là. Noter aussi que
-l $k$'é)n:ocn'ceéstguanrabntoint c $\mathbb{E}$ on $\vert=$ t $r_{i}$ ô $\neg$ le $Q$ d $\wedge$ e l $\square$ ec $Q$ tu, rceedquuidesessvinéraifivaenstudrelaréfipgounrdere( $Q$. est fausse en $i$, vraie en $j$ et en
+l'énoncé garantit $\mathbb{E} \vert=_{i} \neg Q \wedge \square Q$, ce qui se vérifie sur la figure ( $Q$ est fausse en $i$, vraie en $j$ et en
+$k$) : c'est un bon contrôle de lecture du dessin avant de répondre.
 
 **Question 22**
 
@@ -831,7 +841,8 @@ l $k$'é)n:ocn'ceéstguanrabntoint c $\mathbb{E}$ on $\vert=$ t $r_{i}$ ô $\neg
 $P \wedge \square\neg P$.
 
 **Rédaction.** Prenons le successeur $k$ de $i$.
-•• $\mathbb{E}\mathbb{E} \vert\vert==_{k}^{k} \square P\neg$: $P$ la:vlaeluseautilosnucdcees $k$ seeustr $($ d $P$ e$,kQ$ e$)$,std $l$ o,ndce $P$ vaylueasttiovnra $($ i $\neg$ e. $P,\neg Q)$, dans lequel $\neg P$ est vraie.
+• $\mathbb{E} \vert=_{k} P$ : la valuation de $k$ est $(P,Q)$, donc $P$ y est vraie.
+• $\mathbb{E} \vert=_{k} \square\neg P$ : le seul successeur de $k$ est $l$, de valuation $(\neg P,\neg Q)$, dans lequel $\neg P$ est vraie.
 
 Donc $\mathbb{E} \vert=_{k} P \wedge \square\neg P$, et comme $R_{\mathbb{E}}(i,k)$,
 
@@ -847,20 +858,19 @@ et 22 ont été confirmées en exécutant la fonction `satisfaction2` de la ques
 
 **Question 23**
 
-l **S** $P$ a **tr** cs **a** ooin **t** t **é** c **g** lfua **i** us **e** is**.** osneD $\square$ àe $P$ duixsvtrcaaonincese.trP $1$ uoceuttirovn $\neg$ rsa $\theta i_{1}$ ee,xàiplldifcaiisuttteasna.cuePco $2$ ou,nrctre $\theta a^{1}$ qirue $=$ i $\square$ i $\square$ n $\square$ t $\square$ e $P$ r $P$ dvit $\rightarrow$ ratioe $\square$ ue $P$ ttu, $\square$ nlei $P$ vpefrlaususrséssflieme:xpiilfleefeatsuitmtddpeoonsreecnuqdnureee
-
+**Stratégie.** Deux constructions explicites. Pour $\theta_{1} = \square\square P \rightarrow \square P$, le plus simple est de rendre
+la conclusion $\square P$ vraie. Pour $\neg\theta_{1}$, il faut au contraire $\square\square P$ vraie et $\square P$ fausse : il faut donc que
+$P$ soit fausse à distance $1$ et vraie à distance $2$, ce qui interdit tout univers réflexif et impose une
 « chaîne ».
 
 **Rédaction.** $\theta_{1}$ est satisfiable. Soit $\mathbb{U}_{1}$ l'univers à un seul monde $w$, muni de l'unique arc $(w,w)$, et
 de la valuation rendant $P$ vraie. La condition de sérialité (tout monde a un successeur) est vérifiée.
-cLoensceluusliosuncvcreassiee,udrodnec $w\mathbb{U}$ es $\vert=$ t $w\theta$, o.ù $P$ est vraie, donc $\mathbb{U}_{1} \vert=_{w} \square P$ ; l'implication $\square\square P \rightarrow \square P$ a sa
-
-$1 w 1$
+Le seul successeur de $w$ est $w$, où $P$ est vraie, donc $\mathbb{U}_{1} \vert=_{w} \square P$ ; l'implication $\square\square P \rightarrow \square P$ a sa
+conclusion vraie, donc $\mathbb{U}_{1} \vert=_{w} \theta_{1}$.
 $\neg\theta_{1}$ est satisfiable. Soit $\mathbb{U}_{2}$ défini par $S = \{i,j,k\}$, $R = \{(i,j),(j,k),(k,k)\}$, $P$ fausse en $i$ et en
 $j$, vraie en $k$. Chaque monde a un successeur.
-• d $\mathbb{U}o_{2}$ n $\vert$ c $=\mathbb{U}_{i}\square\vert\square=P\square$: $P$ l'.unique successeur de $i$ est $j$ ; l'unique successeur de $j$ est $k$, où $P$ est vraie,
-
-$2 j$
+• $\mathbb{U}_{2} \vert=_{i} \square\square P$ : l'unique successeur de $i$ est $j$ ; l'unique successeur de $j$ est $k$, où $P$ est vraie,
+donc $\mathbb{U}_{2} \vert=_{j} \square P$.
 • $\mathbb{U}_{2} /\vert=_{i} \square P$ : le successeur $j$ de $i$ ne satisfait pas $P$.
 
 L'implication a donc une prémisse vraie et une conclusion fausse : $\mathbb{U}_{2} /\vert=_{i} \theta_{1}$, c'est-à-dire $\mathbb{U}_{2} \vert=_{i} \neg\theta_{1}$.
@@ -876,8 +886,9 @@ $P \neg P \neg P P \neg P$
 
 $w i j k i \neg P P$
 $\mathbb{U}1 \mathbb{U}2 c$
-$\vert=w \theta1, \vert=w \theta2 \vert=i \neg\theta1$ et $\vert=i \neg\theta2 \mathbb{U}b$
-$\vert=i \theta1$ e $t^{3} /\vert=i \theta2$
+$\vert=w \theta1, \vert=w \theta2 \vert=i \neg\theta1$ et $\vert=i \neg\theta2 b$
+$\mathbb{U}3$
+$\vert=i \theta1$ et $/\vert=i \theta2$
 
 Figure 7: Les trois univers utilisés aux questions 23 à 25. À gauche, un modèle commun de $\theta_{1}$ et
 $\theta_{2}$ ; au centre, un modèle commun de $\neg\theta_{1}$ et $\neg\theta_{2}$ ; à droite, le contre-modèle de la question 25, où
@@ -885,37 +896,36 @@ $\theta_{1}$ est vraie et $\theta_{2}$ fausse.
 
 **Commentaire du correcteur.** Trois précautions rendent la réponse complète. D'abord, un
 univers doit être sériel : l'énoncé impose que tout monde ait au moins un successeur, et un
-«pcorpénmtarries-vseaexce:umritepénled»r)qeue $\square$ sit $P$ l'hovourrbasliiedeésfi(upnffiaitrti.oenEx.nemfiEnpn,lselu'ei $i$ txeh $\rightarrow$,ibsai $j$ ttiioasnfvaeidcr'eu $j$ nusnuaenniisvmespruslcicncae'estssiotenuurnn,e'oopùbrlei $\square$ gue $P$ vepasqesureaàistsialvt'orisanfiaeviréeernifisae $j$
-
+contre-exemple qui l'oublie (par exemple $i \rightarrow j$ avec $j$ sans successeur, où $\square P$ serait vraie en $j$
+« par vacuité ») est hors définition. Ensuite, satisfaire une implication n'oblige pas à satisfaire sa
+prémisse : rendre $\square P$ vraie suffit. Enfin, l'exhibition d'un univers n'est une preuve que si l'on vérifie
 explicitement la formule dessus, monde par monde ; le dessin seul ne démontre rien.
 
 **Question 24**
 
-$\square$ **St** $P$ **ra** $\rightarrow$ **tég** $P$ **i**. **e.** Le $\theta p_{2}$ re $=$ m $\square$ ie $($ r $\square$ u $P$ niv $\rightarrow$ ers $P$ d$)$ eeslat uquneesotibolnig2a3tiocnon:veiellneteesntcvorraei.ePenou $i$ rs $\neg$ i $\theta$ tou $\equiv$ t s $\diamond$ u $($ c $\square$ ce $P$ ss $\wedge$ eu $\neg$ r $P$ d$)$ e, $i$ ilsfaatuistfauint
-
-$2$
+**Stratégie.** $\theta_{2} = \square(\square P \rightarrow P)$ est une obligation : elle est vraie en $i$ si tout successeur de $i$ satisfait
+$\square P \rightarrow P$. Le premier univers de la question 23 convient encore. Pour $\neg\theta_{2} \equiv \diamond(\square P \wedge\neg P)$, il faut un
 successeur où $P$ est fausse mais où $\square P$ est vraie : c'est exactement la situation du monde $j$ de $\mathbb{U}_{2}$.
 
 **Rédaction.** $\theta_{2}$ est satisfiable. Reprenons $\mathbb{U}_{1}$ (un monde $w$, arc $(w,w)$, $P$ vraie). Le seul successeur
-dsuecc $w$ esessetur $w$ s d;eo $w$ r $\mathbb{U}$ s $a_{1}$ ti $\vert$ s $=$ f $a_{w}$ isa $P$ n,td $\square$ o $P$ nc $\rightarrow$ l'i $P$ m,polincaatio $\mathbb{U}$ n $\vert\square=P \theta\rightarrow$. $P$ y est vraie (conclusion vraie). Tous les
-
-$1 w 2$
+de $w$ est $w$ ; or $\mathbb{U}_{1} \vert=_{w} P$, donc l'implication $\square P \rightarrow P$ y est vraie (conclusion vraie). Tous les
+successeurs de $w$ satisfaisant $\square P \rightarrow P$, on a $\mathbb{U}_{1} \vert=_{w} \theta_{2}$.
 $\neg\theta_{2}$ est satisfiable. Reprenons $\mathbb{U}_{2}$ ( $S = \{i,j,k\}$, $R = \{(i,j),(j,k),(k,k)\}$, $P$ fausse en $i$ et $j$,
 vraie en $k$). Le monde $j$ est un successeur de $i$ et :
-•• $\mathbb{U}\mathbb{U}_{2} /\vert\vert==_{j} P\square P$. , car l'unique successeur de $j$ est $k$, où $P$ est vraie ;
+• $\mathbb{U}_{2} \vert=_{j} \square P$, car l'unique successeur de $j$ est $k$, où $P$ est vraie ;
+• $\mathbb{U}_{2} /\vert=_{j} P$.
 
-$2 j$
-$\mathbb{U}$ Don$/\vert=$ c $\mathbb{U}\theta_{2}$,$/\vert=$ c$'_{j}$ es $($ t $\square$-à $P$-di $\rightarrow$ re $\mathbb{U}P)\vert=$: l $\neg$ e $\theta$ m.onde $i$ possède un successeur qui ne satisfait pas $\square P \rightarrow P$, d'où
-
-$2 i 2 2 i 2$
+Donc $\mathbb{U}_{2} /\vert=_{j} (\square P \rightarrow P)$ : le monde $i$ possède un successeur qui ne satisfait pas $\square P \rightarrow P$, d'où
+$\mathbb{U}_{2} /\vert=_{i} \theta_{2}$, c'est-à-dire $\mathbb{U}_{2} \vert=_{i} \neg\theta_{2}$.
 
 $\theta_{2}$ et $\neg\theta_{2}$ sont toutes deux satisfiables.
 
 $\square$
 
 **Commentaire du correcteur.** La négation d'une obligation est une possibilité : $\neg\square\varphi \equiv \diamond\neg\varphi$,
-eéetvtiiotceùi d $\neg P$ e $\theta^{2}$ etsâ $\equiv$ ttop $\diamond$ no $\neg$ nue $($ rr $\square$ ta: $P$ not $\rightarrow$ nobs $P$ alii$)$ gta $\equiv$ atloo $\diamond$ irr $($ se $\square$ p— $P$ ré $\wedge$ cuins $\neg$ ée $P$ ms$)$ ie.tnuTtartcaieodnquuidr'eiellffaaauunttéeg,caoctneiosqtnruuaiivreaesn,ttulendepsrucohcpceoercssshmeeurêrmleoeùcod $P$ netrleaes-tlmofgaoiudqsèusleee
-
+et ici $\neg\theta_{2} \equiv \diamond\neg(\square P \rightarrow P) \equiv \diamond(\square P \wedge \neg P)$. Traduire la négation avant de chercher le contre-modèle
+évite de tâtonner : on sait alors précisément ce qu'il faut construire, un successeur où $P$ est fausse
+et où $P$ est pourtant obligatoire — une situation de faute, ce qui est le propos même de la logique
 déontique. Économie appréciable : le même univers $\mathbb{U}_{2}$ sert pour $\neg\theta_{1}$ et $\neg\theta_{2}$.
 
 **Question 25**
@@ -925,27 +935,24 @@ hypothèse sur l'univers. Le sens réciproque se réfute par un contre-modèle ;
 implication, le plus économique est de rendre sa prémisse $\square\square P$ fausse, ce qui la satisfait sans
 contrainte, tout en installant à côté la faute qui met $\theta_{2}$ en défaut.
 
-$\square$ **R** $($ **é** $\square$ **d** $P$ **act** $\rightarrow$ **ion** $P$**.** $)$. $\theta_{1}$ Meosnttcroonnsséq $\mathbb{U}$ ue $\vert=$ nce $\square$ lo $\square$ gi $P$ que $\rightarrow$ de $\square P\theta_{2}$.. SSuopitpo $($ s $\mathbb{U}$ o$,$ n $i$ s$) \mathbb{U}$ un $\vert=$ mo $\square$ dè $\square$ le $P$ deet $\theta s_{2}$ o,itc'e $j$ stu-nà-dsiurcece $\mathbb{U}$ sse $\vert=$ u $r_{i}$
-
-$i i$
+**Rédaction.** $\theta_{1}$ est conséquence logique de $\theta_{2}$. Soit $(\mathbb{U},i)$ un modèle de $\theta_{2}$, c'est-à-dire $\mathbb{U} \vert=_{i}$
+$\square(\square P \rightarrow P)$. Montrons $\mathbb{U} \vert=_{i} \square\square P \rightarrow \square P$. Supposons $\mathbb{U} \vert=_{i} \square\square P$ et soit $j$ un successeur
 quelconque de $i$.
-•• DDee $\mathbb{U}\mathbb{U} \vert\vert==_{i}^{i} \square\theta_{2}\square$ o $P$ n toinreti $\mathbb{U}$ re $\vert=\mathbb{U}_{j} \vert=\square^{j}P\square\rightarrow P$. $P$.
+• De $\mathbb{U} \vert=_{i} \square\square P$ on tire $\mathbb{U} \vert=_{j} \square P$.
+• De $\mathbb{U} \vert=_{i} \theta_{2}$ on tire $\mathbb{U} \vert=_{j} \square P \rightarrow P$.
 
-PL'airmmploicdautsiopnon $\theta$ enesstsédmonacntsiaqtuisef,a $\mathbb{U}$ ite $\vert=$ e $n_{j} Pi$..TCouetcimvoadlaènlet dpeou $\theta$ r teosuttaisnuscicuesnsemurod $j$ èldeed $i$ e, $\theta$ on. a $\mathbb{U} \vert=_{i} \square P$.
-
-$1 2 1$
+Par modus ponens sémantique, $\mathbb{U} \vert=_{j} P$. Ceci valant pour tout successeur $j$ de $i$, on a $\mathbb{U} \vert=_{i} \square P$.
+L'implication $\theta_{1}$ est donc satisfaite en $i$. Tout modèle de $\theta_{2}$ est ainsi un modèle de $\theta_{1}$.
 $\theta_{2}$ n'est pas conséquence logique de $\theta_{1}$. Soit $\mathbb{U}_{3}$ l'univers
 
 $S = \{i,a,b,c\}, R = \{(i,a),(i,b),(a,a),(b,c),(c,c)\},$
 
 muni de la valuation rendant $P$ fausse en $i$, $a$ et $b$, et vraie en $c$. Chaque monde a au moins un
 successeur.
-• $\mathbb{U}$ i $l_{3}$ s'$/\vert=$ e $n_{a}$ su $\square$ it $P\mathbb{U}$: l$/\vert$' $=$ uni $\square$ qu $\square$ e $P$ s.ucLcaespsreéumr idsese $a$ deest $\theta a$,étoaùnt $P$ faeustssfea,u $\mathbb{U}$ sse $\vert$. $=$ Co $\theta$ m.me $a$ est un successeur de $i$,
-
-$3 i 1 3 i 1$
-• e $\mathbb{U}t_{3}$ c $\vert=$ o $m_{b}$ m $\square$ e $Pb$ (le'sutnuiqnuesuscuccecsessesuerurdede $i$, $b\mathbb{U}$ est$/\vert=c$, o $\theta$ ù. $P$ est vraie) et $\mathbb{U}_{3} /\vert=_{b} P$. Donc $\mathbb{U}_{3} /\vert=_{b} (\square P \rightarrow P)$,
-
-$3 i 2$
+• $\mathbb{U}_{3} /\vert=_{a} \square P$ : l'unique successeur de $a$ est $a$, où $P$ est fausse. Comme $a$ est un successeur de $i$,
+il s'ensuit $\mathbb{U}_{3} /\vert=_{i} \square\square P$. La prémisse de $\theta_{1}$ étant fausse, $\mathbb{U}_{3} \vert=_{i} \theta_{1}$.
+• $\mathbb{U}_{3} \vert=_{b} \square P$ (l'unique successeur de $b$ est $c$, où $P$ est vraie) et $\mathbb{U}_{3} /\vert=_{b} P$. Donc $\mathbb{U}_{3} /\vert=_{b} (\square P \rightarrow P)$,
+et comme $b$ est un successeur de $i$, $\mathbb{U}_{3} /\vert=_{i} \theta_{2}$.
 Le couple $(\mathbb{U}_{3},i)$ est donc un modèle de $\theta_{1}$ qui n'est pas un modèle de $\theta_{2}$.
 
 $\theta_{1}$ est conséquence logique de $\theta_{2},$ mais $\theta_{2}$ n'est pas conséquence logique de $\theta_{1}.$
@@ -960,8 +967,9 @@ Le contre-modèle $\mathbb{U}_{3}$ a été vérifié de même.
 23–24) répond à la seconde moitié de la question : il satisfait $\neg\theta_{1}$ et $\neg\theta_{2}$, donc il n'est modèle
 d'aucune des deux et ne prouve rien. Il faut vraiment un univers où $\theta_{1}$ est vraie et $\theta_{2}$ fausse, d'où
 le branchement de $\mathbb{U}_{3}$ : une branche ( $a$) casse la prémisse de $\theta_{1}$, l'autre ( $b$) installe la faute qui
-cecos'etnsttvraeslduidirtec $\theta$ e $»^{2}$ t.t:eLcdaeéssfiednceiotunioxdneén(etroorneucutérsmecosotdïnèdlceeidcdeoenntf $\psi$ obneidesrtnemi«coi, $\varphi$ dmèelesatidsceosen $\varphi$ us)léqqleuue'pinlrcefeamuliotegrriqaeuissteonddnéefie $\psi$ rn.i»Opaanvrerlceem«sau $\psi$ rjqet $\rightarrow$ u,ere $\varphi$ at
-
+contredit $\theta_{2}$. La seconde erreur est de confondre « $\varphi$ est conséquence logique de $\psi$ » avec « $\psi \rightarrow \varphi$
+est valide » : ces deux énoncés coïncident bien ici, mais seul le premier est défini par le sujet, et
+c'est sur cette définition (tout modèle de $\psi$ est modèle de $\varphi$) qu'il faut raisonner. On remarquera
 enfin que la démonstration du premier sens n'utilise à aucun moment la sérialité : elle vaut dans
 n'importe quel graphe de mondes.
 
@@ -981,7 +989,9 @@ se distribuant sur les deux membres. $\square$
 
 **Commentaire du correcteur.** Une question de rappel ne se néglige pas : il faut écrire les deux
 lois, et pas seulement l'une d'elles. Dans le cadre de ce sujet, elles sont valables en chaque monde
-dcàa'ull'cniuntluépnrriiveoueprross,di'tpuiuoninesnqmeuleoadlpeapsliltciqéla.uuéseessaduemlaonddéefin $i$ i;tico'nestdece $\mathbb{U}$ qu $\vert=i^{i}$ aputoourris $\wedge$ e,à $\vee$ s'eetn $\neg$ sersvoinrtàexlaacqtueemsteinotncseulilveasndtue
+d'un univers, puisque les clauses de la définition de $\mathbb{U} \vert=_{i}$ pour $\wedge$, $\vee$ et $\neg$ sont exactement celles du
+calcul propositionnel appliquées au monde $i$ ; c'est ce qui autorise à s'en servir à la question suivante
+à l'intérieur d'une modalité.
 
 **Question 27**
 
@@ -993,9 +1003,9 @@ réduite de $\neg\varphi$, sans quoi le cas $\varphi = \neg\psi$ ne se referme p
 
 $\neg\square\varphi \equiv \diamond\neg\varphi$ et $\neg\diamond\varphi \equiv \square\neg\varphi.$
 
-$\mathbb{U}$ Psurce $\vert=$ cuevses $\neg$.e $\varphi$ uSro; $j$ itcd' $\mathbb{U}$ eest $i$ usneaxtuainscftiavesemsresen $\varphi$ ett, $\mathbb{U}$ c $i$'eu $\vert=$ snt-mà $\diamond$-od $\neg$ ni $\varphi$ rde.eq.LuPa'ialsreexdcioésfintendieutiniodnseu,nc $\mathbb{U}$ tcite $\vert$ é $=$ ss $s^{i}$ e'u $\neg$ orb $\square$ t $j\varphi$ iednestig $i$ dnteeifilmequêqmeu' $\mathbb{U}$ eile$/\vert$ e $=$ n $s_{j}$ té $\varphi$ fcah,uacxn'egqsetua-eàn-ttdoliuerest
-
-$j i$
+Preuve. Soit $\mathbb{U}$ un univers et $i$ un monde. Par définition, $\mathbb{U} \vert=_{i} \neg\square\varphi$ signifie qu'il est faux que tout
+successeur $j$ de $i$ satisfasse $\varphi$, c'est-à-dire qu'il existe un successeur $j$ de $i$ tel que $\mathbb{U} /\vert=_{j} \varphi$, c'est-à-dire
+$\mathbb{U} \vert=_{j} \neg\varphi$ ; c'est exactement $\mathbb{U} \vert=_{i} \diamond\neg\varphi$. La seconde identité s'obtient de même en échangeant les
 quantificateurs. $\diamond$
 
 Lemme 2 (double négation). $\neg\neg\varphi \equiv \varphi$ : immédiat, la clause de $\neg$ est une négation booléenne.
@@ -1026,8 +1036,8 @@ de connecteurs.
 • $\varphi = \neg\psi$ : $r(\varphi) = n(\psi) \equiv \neg\psi = \varphi$ et $n(\varphi) = r(\psi) \equiv \psi \equiv \neg\neg\psi = \neg\varphi$ par le lemme 2.
 • $\varphi = \psi \wedge \chi$ : $r(\varphi) \equiv \psi \wedge \chi$ par le lemme 3, et $n(\varphi) = n(\psi) \vee n(\chi) \equiv \neg\psi \vee \neg\chi \equiv \neg(\psi \wedge \chi)$ par
 De Morgan (question 26). Cas $\vee$ symétrique.
-• $\varphi\neg\psi=\vee\psi\chi\rightarrow\equiv\chi\varphi$:; leatd $\neg$ é $\varphi$ fin $\equiv$ iti $\neg$ on $(\neg$ m $\psi$ ê $\vee$ m $\chi$ e$)$ d $\equiv$ e la $\psi$ s $\wedge$ at $\neg$ is $\chi$ fapcatiroDn edoMnnoreg $\varphi$ an $\equiv$ et $\neg$ d $\psi$ o $\vee$ u $\chi$ bl,edn'oéùga $r$ t $($ i $\varphi$ o$)$ n, $=$ ce $n($ q $\psi$ u$)$ i $\vee$ es $r$ t $(\chi$ b$)$ ie $\equiv$ n
-
+• $\varphi = \psi \rightarrow \chi$ : la définition même de la satisfaction donne $\varphi \equiv \neg\psi\vee\chi$, d'où $r(\varphi) = n(\psi)\vee r(\chi) \equiv$
+$\neg\psi \vee \chi \equiv \varphi$ ; et $\neg\varphi \equiv \neg(\neg\psi \vee \chi) \equiv \psi \wedge \neg\chi$ par De Morgan et double négation, ce qui est bien
 $n(\varphi)$.
 • $\varphi = \square\psi$ : $r(\varphi) = \square r(\psi) \equiv \square\psi$ par le lemme 3, et $n(\varphi) = \diamond n(\psi) \equiv \diamond\neg\psi \equiv \neg\square\psi$ par les
 lemmes 3 et 1. Cas $\diamond$ symétrique.
@@ -1038,9 +1048,10 @@ Toute formule déontique admet une forme réduite équivalente.
 
 $\square$
 
-$\rho(\varphi$ T$)$ a $\leq$ ill $\rho$ e $($ d $\psi$ u$) +$ rés $\rho$ u $($ l $\chi$ ta$)$ t $+$. E $2$ npnooutranutn $\rho$ c $($ o $\varphi$ n$)$ n $=$ ect $\vert r$ e $($ u $\varphi$ r$)$ b $\vert$ i $+$ na $\vert n$ ir $($ e $\varphi$, $)\rho\vert$, $(\varphi$ le$)$ s $\leq$ rel $\rho$ a $($ t $\psi$ io$)$ n $+$ s c $2$ i-dpeosusrusundocnonnennetct $\rho$ e $($ u $P$ r$)$ u $=$ na $2$ ireet.
-
-Uesntedreéccouûrrtelninceéaiimrem. éCdeiapteoindtonsnerev $\rho$ ir $($ a $\varphi$ à$) =$ la $O$ qu $($ e $\vert\varphi$ st $\vert$ i$)$ o,ndo3n9.c $\vert r(\varphi)\vert = O(\vert\varphi\vert)$ : la mise sous forme réduite
+Taille du résultat. En notant $\rho(\varphi) = \vert r(\varphi)\vert + \vert n(\varphi)\vert$, les relations ci-dessus donnent $\rho(P) = 2$ et
+$\rho(\varphi) \leq \rho(\psi) + \rho(\chi) + 2$ pour un connecteur binaire, $\rho(\varphi) \leq \rho(\psi) + 2$ pour un connecteur unaire.
+Une récurrence immédiate donne $\rho(\varphi) = O(\vert\varphi\vert)$, donc $\vert r(\varphi)\vert = O(\vert\varphi\vert)$ : la mise sous forme réduite
+est de coût linéaire. Ce point servira à la question 39.
 
 **Commentaire du correcteur.** L'induction simple « toute formule est équivalente à une formule
 réduite » ne passe pas : dans le cas $\varphi = \neg\psi$, l'hypothèse d'induction donne une réduite pour $\psi$,
@@ -1137,8 +1148,8 @@ pour $\square$) est une commodité, pas une nécessité ; ce qui est en revanche
 considérer que les $j$ tels que `u->matrice[i][j]` vaut `true`. Le traitement du cas `NON` exploite la
 réduction : puisque $f$ est réduite, le fils d'un `NON` est nécessairement une variable, ce qui évite d'écrire
 une récursion. Un appel récursif `!satisfaction2(u, i, f->gauche)` donnerait le même résultat
-elet grerastpehrea,itucnor $\square$ reccotû;tle'a $O$ ss $($ e $N$ rt$)$ ioanpdpoelcsu,md'eonùte $O$ l' $($ h $N$ y $p_{\vert\varphi}o_{\vert})$ thdèasnesdleelp'éirneoncacés.siClo'omnpnleexmitéém: osaïsnesphaysp—othcè'seestsucer
-
+et resterait correct ; l'assertion documente l'hypothèse de l'énoncé. Complexité : sans hypothèse sur
+le graphe, un $\square$ coûte $O(N)$ appels, d'où $O(N^{\vert\varphi\vert})$ dans le pire cas si l'on ne mémoïse pas — c'est ce
 coût que la question 37 fera tomber grâce à la totalité de l'univers.
 
 **IV — Décidabilité de la satisfiabilité d'une formule déontique**
@@ -1262,19 +1273,21 @@ prochain indice libre, mais l'énoncé impose la signature `univers *arborescent
 
 **Question 32**
 
-**S** lca' **t** e **r** ss **a** tat **t** ci **é** se **g** faq **i** c **e** ut**.** iiopnOerenmnevutenudtem:roan $\mathbb{U}$ idsoe $\vert=$ nn $n^{i}$ ee $\varphi$ rd«é $\Rightarrow$ pseon $A$ uds- $\vert=$ aqr $u^{r}$ ber $\varphi$ ed.epDalareuspoxauristn-ieagrrdbéudreieg»nr.atspE.hneDsua'aictbceeosursdnibeuleinnddleeupmcutmiiosencdesetmrulooccntaduleirteél—le:
-
+**Stratégie.** On veut : $\mathbb{U} \vert=_{i} \varphi \Rightarrow A \vert=_{r} \varphi$. Deux ingrédients. D'abord un lemme de localité :
+la satisfaction en un monde ne dépend que de la partie du graphe accessible depuis ce monde —
+c'est ce qui permet de raisonner « sous-arbre par sous-arbre ». Ensuite une induction structurelle
 sur $\varphi$ ; c'est ici que l'hypothèse « $\varphi$ réduite » est décisive, car sans négation devant les modalités,
 l'implication ne se retourne jamais et une induction à sens unique suffit.
 
 **Rédaction.** On note $A_{n}(j)$ l'univers `arborescent(U, n, j)` et $md(\varphi)$ la profondeur modale de
-$m\varphi$, $d$ d $(\diamond$ éfi $\psi$ n$)$ ie $=$ p $1$ a $+$ r $mmdd\left(P\psi\right)$. $=$ O $m$ n $d$ a $($ é $\neg$ v $P$ id$)$ em $=$ m $0$ e,n $m$ t $dm(\psi d(\wedge\varphi)\chi\leq) =N$, $m$ o $d$ ù $(\psi N\vee$ es $\chi$ t$)$ le $=$ no $m$ m $a$ b $x$ r $($ e $m$ d $d$ e $\psi$ s$,$ y $m$ m $d$ b $\chi$ ol$)$ eset $\square m$ e $d$ t $(\diamond\square$ d $\psi$ e$) \varphi=$.
-
+$\varphi$, définie par $md\left(P\right) = md(\neg P) = 0$, $md(\psi \wedge \chi) = md(\psi \vee \chi) = max(md\psi,md\chi)$ et $md(\square\psi) =$
+$md(\diamond\psi) = 1+md \psi$ . On a évidemment $md(\varphi) \leq N$, où $N$ est le nombre de symboles $\square$ et $\diamond$ de $\varphi$.
 Lemme de localité. Soient $\mathbb{V}$ et $\mathbb{W}$ deux univers, $x$ un monde de $\mathbb{V}$, $y$ un monde de $\mathbb{W}$. Si
 la restriction de $\mathbb{V}$ aux mondes accessibles depuis $x$ (arcs et valuations compris) est isomorphe,
 par un isomorphisme envoyant $x$ sur $y$, à la restriction de $\mathbb{W}$ aux mondes accessibles depuis $y$,
-lapelrsoorpssuocpscioteuisorsnetnuoerusllteedsefno $x$ er,mdqéuuplieens $\varphi$ od,net $\mathbb{V}$ nta $\vert$ c $=$ qc $u^{x}$ ees $\varphi$ sdibe $\Leftrightarrow$ lleas $\mathbb{W}$ vdael $\vert$ p $=$ uu $a^{y}$ tisi $\varphi$ o $x$ n. ePdtered $x$ uo,vneett. ll'Ieinssodcmulacoutrispoenhsimsimmomedacélodenisasnteeervsfeounrlet $\varphi$ sins:toeulresvs-egncrliaarpuqhsueeess
-
+alors pour toute formule $\varphi$, $\mathbb{V} \vert=_{x} \varphi \Leftrightarrow \mathbb{W} \vert=_{y} \varphi$. Preuve. Induction immédiate sur $\varphi$ : les clauses
+propositionnelles ne dépendent que de la valuation de $x$, et les clauses modales ne font intervenir que
+les successeurs de $x$, qui sont accessibles depuis $x$ et dont l'isomorphisme conserve les sous-graphes
 accessibles. $\diamond$
 
 En particulier, dans $A_{n}(j)$ avec $n \geq 1$, les successeurs de la racine $r$ sont exactement les racines
@@ -1293,16 +1306,19 @@ Démonstration, par induction structurelle sur la formule réduite $\varphi$.
 • $\varphi = P$ ou $\varphi = \neg P$. Alors $md(\varphi) = 0$ et, quel que soit $n \geq 0$, la racine de $A_{n}(j)$ est une copie
 du monde $j$ : elle a la même valuation. Donc $A_{n}(j) \vert=_{r} \varphi$.
 
-• dL $\varphi$'ei $=$ ncda $\psi$ usc $\varphi\wedge$ tio $=\chi$ n. $\psi$ (Oa $\vee$ un $\chi$ maeê $n$ smte $\geq$ id $n$ e $m$ net $d$ ti $($ qa $\varphi$ uu$)$ e,m $\geq$ aêv $m$ mec $d$ e $($ u $j\psi$ n)$)$ sdeeoutnl $n$ ndee $\geq$ s $A$ d $m_{n}$ e $(dj$ u $()$ x $\chi\vert=$ c$)$. $o_{r}$ nD $\psi$ joeient $\mathbb{U}$ ts $A$. $\vert=_{n}(^{j}j\psi) \vert=$ e $t_{r} \mathbb{U}\chi$, $\vert=$ d$'^{j}$ où $\chi$, $Al_{n}$'h $($ y $j$ p$)$ o $\vert=$ t $h_{r}$ è $\varphi$ se.
+• $\varphi = \psi \wedge \chi$. On a $n \geq md(\varphi) \geq md(\psi)$ et $n \geq md(\chi)$. De $\mathbb{U} \vert=_{j} \psi$ et $\mathbb{U} \vert=_{j} \chi$, l'hypothèse
+d'induction (au même $n$ et au même $j$) donne $A_{n}(j) \vert=_{r} \psi$ et $A_{n}(j) \vert=_{r} \chi$, d'où $A_{n}(j) \vert=_{r} \varphi$.
+Le cas $\varphi = \psi \vee \chi$ est identique, avec un seul des deux conjoints.
 
 • $\varphi = \square\psi$. Alors $n \geq md(\varphi) = 1 + md(\psi) \geq 1$. Soit $r^{\prime}$ un successeur quelconque de $r$ dans
 $A_{n}(j)$ : par construction $r^{\prime} = r_{k}$ est la racine de $A_{n-1}(k)$ pour un certain successeur $k$ de $j$
-$A$ d $Aa_{n}n_{-}($ s $j_{1})(\mathbb{U}k\vert=$.$)$ D $\vert=\square e_{r}\psi_{k}\mathbb{U}$. $\psi\vert=,^{j}$ p $\square$ ui $\psi$ s $($ o $\ast$ n$)$ tdiroenn $\mathbb{U}$ e $\vert=A_{n}^{k}(\psi j)$; $\vert$ c $=o_{r}m_{k}$ m $\psi$ e. $n$ T$-$ ou $1$ s $\geq$ les $m$ s $d$ u $($ c $\psi$ ce$)$ s,sle'huyrspodtehè $r$ sesadt'iisnfadiusactniton $\psi$,doonnnae
+dans $\mathbb{U}$. De $\mathbb{U} \vert=_{j} \square\psi$ on tire $\mathbb{U} \vert=_{k} \psi$ ; comme $n - 1 \geq md(\psi)$, l'hypothèse d'induction donne
+$A_{n-1}(k) \vert=_{r_{k}} \psi$, puis $(\ast)$ donne $A_{n}(j) \vert=_{r_{k}} \psi$. Tous les successeurs de $r$ satisfaisant $\psi$, on a
+$A_{n}(j) \vert=_{r} \square\psi$.
 
-$n r$
-• $\varphi$ DLao $=$ nrca $\diamond$ c $A\psi$ in.e $($ M $jr)_{k}$ ê $\vert=$ mdee $\diamond An\psi_{n}\geq_{-}._{1}(1k$.$)$ Deest $\mathbb{U}$ un $\vert=s^{j}$ u $\diamond$ cc $\psi$ esosenutrirdeel $r$'exdiasntesn $A$ c $e_{n}($ d $j$'$)$ u,netsuccocmesmseeucri- $k$ dedsesu $j$ s a $Av_{n}$ ec $(j\mathbb{U}) \vert=\vert=_{r_{k}}^{k} \psi\psi$..
-
-$n r$
+• $\varphi = \diamond\psi$. Même $n \geq 1$. De $\mathbb{U} \vert=_{j} \diamond\psi$ on tire l'existence d'un successeur $k$ de $j$ avec $\mathbb{U} \vert=_{k} \psi$.
+La racine $r_{k}$ de $A_{n-1}(k)$ est un successeur de $r$ dans $A_{n}(j)$, et comme ci-dessus $A_{n}(j) \vert=_{r_{k}} \psi$.
+Donc $A_{n}(j) \vert=_{r} \diamond\psi$.
 
 Appliquée à $j = i$ et $n = N \geq md(\varphi)$, la proposition donne exactement l'énoncé :
 
@@ -1335,9 +1351,7 @@ entre eux qui préserve les valuations et envoie racine sur racine. Le lemme de 
 32 s'applique alors : deux univers arborescents identiques satisfont exactement les mêmes formules
 en leurs racines.
 
-ensePmabrleco $\mathcal{C}$ nsdtreusct $A$ i $o_{\prime}$ n, $($ l $k$'e$)$ n,s $k$ empbalrecoduersansotulse-sarsburcecsescsoenusresrvdées $j$ s,outsellaqureactionuet d $Ae_{\prime} A_{n}^{\prime}\left(kj\right)$ seusptpurinmséouesst-
-
-$n-1 n-1$
+Par construction, l'ensemble des sous-arbres conservés sous la racine de $A_{n}^{\prime}\left(j\right)$ est un sousensemble $\mathcal{C}$ des $A_{n-1}^{\prime}(k)$, $k$ parcourant les successeurs de $j$, tel que tout $A_{n-1}^{\prime} k$ supprimé est
 identique à un élément de $\mathcal{C}$.
 Reprenons alors mot pour mot la démonstration de la question 32, en remplaçant $A_{n}$ par $A_{n}^{\prime}$.
 Seuls deux cas changent.
@@ -1346,9 +1360,8 @@ Seuls deux cas changent.
 racines considérées en question 32. La conclusion « tous les successeurs satisfont $\psi$ » reste
 donc acquise : on en vérifie moins.
 
-• $\varphi A_{\prime}= \diamond(k\psi)$. $\vert=$ Il e $\psi$ xiesntesuanrascuicncee.ssSeiu $A$ r $\prime k$ de $(kj)$ daaéntsé $\mathbb{U}$ coanvseecrv $\mathbb{U}$ é, $\vert=$ c$'_{k}$ es $\psi$ t,tdeormnci,npé.arSihnyopno,tihlèaseédté'insudpupctriiomné,
-
-$n-1 n-1$
+• $\varphi = \diamond\psi$. Il existe un successeur $k$ de $j$ dans $\mathbb{U}$ avec $\mathbb{U} \vert=_{k} \psi$, donc, par hypothèse d'induction,
+$A_{n-1}^{\prime}(k) \vert= \psi$ en sa racine. Si $A_{n-1}^{\prime}(k)$ a été conservé, c'est terminé. Sinon, il a été supprimé
 parce qu'il est identique à un sous-arbre conservé $T \in \mathcal{C}$ ; par le lemme de localité, $T$ satisfait
 $\psi$ en sa racine, laquelle est un successeur de la racine de $A_{n}^{\prime}(j)$. Donc $A_{n}^{\prime}(j) \vert=_{r} \diamond\psi$.
 
@@ -1380,14 +1393,14 @@ fini, donc la décidabilité.
 Étape 1. On calcule $\varphi^{\prime} = r(\varphi)$, formule réduite équivalente à $\varphi$ (question 27) ; le calcul est
 explicite et termine. Comme $\varphi \equiv \varphi^{\prime}$, elles ont les mêmes modèles : $\varphi$ est satisfiable si et seulement
 si $\varphi^{\prime}$ l'est. Soit $N$ le nombre de symboles $\square$ et $\diamond$ de $\varphi^{\prime}$, et $X_{a1},...,X_{am}$ les variables qui y figurent
-( $m \leq \vert\varphi^{\prime}\vert$). $\prime$
-
-Étape 2 (restriction aux variables utiles). Une induction immédiate sur $\varphi$ montre que la valeur
-Ovdaenri $\mathbb{U}$ apbe $\vert=$ lu $e^{x}$ ts : $\varphi$ d $o^{\prime}$ ilnnnce,'ydséaapnpeslnucdsh,aqenungeec $2$ r $h_{m}$ alaqmuseoantmidsoefanscdpteioos $x$ ns,,ibqrlueesme. pdleascevralecuhrasquperismesonpdaer lpeasrvsaariarbesletsric $X$ t $i^{a}o^{1}$ n$,.$ à$..,$ c $X$ e $s^{am}m$.
-
-D $A_{\prime}$'acpÉortnèassptelreus3itq(useaesnsptasicosenosudse3-2arreebctrhe3es3rcfahrpèerpefilsinqiiud)é.eenstSiauqvpuepecsocsveoétntrseifi $\varphi$ pe $r^{\prime}A$ os $f_{\prime}$ aotn $\vert=$ idsfieua $\varphi$ b $r_{\prime}$ l. $N$ e :O $\geq$ ri,l $m$ àe $d$ x $($ vi $\varphi$ sat $l^{\prime}$ eu$)$,a $($ tl $\mathbb{U}$'iuo$,$ nn $i$ is$)$ verarevssetcarre $\mathbb{U}$ binotr $\vert$ e $=$ es $s^{i}$ cae $\varphi$ un $x^{\prime}$ t.
-
-$r$
+( $m \leq \vert\varphi^{\prime}\vert$).
+Étape 2 (restriction aux variables utiles). Une induction immédiate sur $\varphi^{\prime}$ montre que la valeur
+de $\mathbb{U} \vert=_{x} \varphi^{\prime}$ ne dépend, en chaque monde $x$, que des valeurs prises par les variables $X_{a1},...,X_{am}$.
+On peut donc, sans changer la satisfaction, remplacer chaque monde par sa restriction à ces $m$
+variables : il n'y a plus que $2^{m}$ mondes possibles.
+Étape 3 (espace de recherche fini). Supposons $\varphi^{\prime}$ satisfiable : il existe $(\mathbb{U},i)$ avec $\mathbb{U} \vert=_{i} \varphi^{\prime}$.
+D'après les questions 32 et 33 appliquées avec cette profondeur $N \geq md(\varphi^{\prime})$, l'univers arborescent
+$A^{\prime}$ construit sans sous-arbres frères identiques vérifie $A^{\prime} \vert=_{r} \varphi^{\prime}$. Or, à valuations restreintes aux
 
 $m$ variables utiles, l'ensemble $\mathcal{T}_{n}$ des univers arborescents de profondeur $n$ sans sous-arbres frères
 identiques est fini : en notant $f(n) = \vert\mathcal{T}_{n}\vert$,
@@ -1396,8 +1409,9 @@ $f(0) = 2^{m}, f(n + 1) = 2^{m}\bigl(2^{f(n)} - 1\bigr),$
 
 car un tel arbre est déterminé par la valuation de sa racine et par l'ensemble, non vide, de ses sousarbres de profondeur $n$ (non vide car $\mathbb{U}$ est sérial, tout monde a un successeur). Ces ensembles sont
 finis et explicitement énumérables.
-puanrivÉle'traaslpgfieonr4ii)t(.hamOlgenordriéethplmoaneqd)u.oeOustinioséninlu'2um9n,èrqdeuesilettsees $f$ rtm $($ s $N$ irné$)$ euéstlsoéimut,jeonnuotrsnsd(serién $\mathcal{T}$ c $o^{N}$ unr.s;iopnousrucrhlaacustnr,uocntutreestdee $T$ la $\vert=$ f $o^{ra}r^{c}m^{in}u^{e}$ l $\varphi$ e$,^{\prime}$
-
+Étape 4 (algorithme). On énumère les $f(N)$ éléments de $\mathcal{T}_{N}$ ; pour chacun, on teste $T \vert=_{racine} \varphi^{\prime}$
+par l'algorithme de la question 29, qui termine toujours (récursion sur la structure de la formule,
+univers fini). On répond oui si l'un des tests réussit, non sinon.
 Correction de l'algorithme. Si un test réussit, $T$ est un univers (fini, non vide, et sérial : les
 feuilles bouclent sur elles-mêmes, les nœuds internes ont au moins un fils) et $\varphi^{\prime}$ y est satisfaite : $\varphi^{\prime}$,
 donc $\varphi$, est satisfiable. Réciproquement, si $\varphi^{\prime}$ est satisfiable, l'étape 3 fournit un élément de $\mathcal{T}_{N}$ sur
@@ -1427,14 +1441,16 @@ déontique.
 **Rédaction.** Sens direct. Si `DSat` est NP-complet, il est en particulier dans NP : c'est la définition
 même de la NP-complétude (être dans NP et être NP-difficile).
 Sens réciproque. Supposons `DSat` $\in$ NP. Il reste à montrer que `DSat` est NP-difficile.
-C $\rightarrow$ onestiddéersonvasrliaabrléeds,uscatinosn $\square$ idneni t $\diamond$ it)éa $\varphi$ sso $\mapsto$ cie $\varphi$ l,aqmuiêmàeufnoermfourlme uvlueepcroompomsietifoonrnmeulllee (dbéâotnietiqsuuer. $\wedge$ E,ll $\vee$ e,e $\neg$ st,
-
+Considérons la réduction identité $\varphi \mapsto \varphi$, qui à une formule propositionnelle (bâtie sur $\wedge$, $\vee$, $\neg$,
+$\rightarrow$ et des variables, sans $\square$ ni $\diamond$) associe la même formule vue comme formule déontique. Elle est
 calculable en temps linéaire. Montrons qu'elle réduit `Sat` à `DSat`.
 • Si $\varphi$ est satisfiable au sens propositionnel par une valuation $v$, soit $\mathbb{U}$ l'univers à un seul monde
 $w$ de valuation $v$, muni de l'arc $(w,w)$ : c'est bien un univers (non vide, sérial). Une induction
-ismi $v$ mséadtiiastfeaistu $\varphi$ r. $\varphi$ D—oncqu $\varphi$ i $\in$ ne `D` c `S` om `at` p.orte aucune modalité — montre que $\mathbb{U} \vert=_{w} \varphi$ si et seulement
-
-• lRqauévecailpleuroamtqoiuonendmedee $x$ n $x$ t),.ssDaito $\mathbb{U}$ isnfc $\vert$ a $=$ i $\varphi t^{x} \varphi\varphi\in$ a `S` puo `a` u `t` ser.nusnpuronpivoesritsio $\mathbb{U}$ nneetlu(nlesmcolnaudsee $x$ s,dlea $\wedge$ m,ê $\vee$ m,e $\neg$ i,n $\rightarrow$ duncteiofonnmt ionntterreveqnuier
+immédiate sur $\varphi$ — qui ne comporte aucune modalité — montre que $\mathbb{U} \vert=_{w} \varphi$ si et seulement
+si $v$ satisfait $\varphi$. Donc $\varphi \in$ `DSat`.
+• Réciproquement, si $\mathbb{U} \vert=_{x} \varphi$ pour un univers $\mathbb{U}$ et un monde $x$, la même induction montre que
+la valuation de $x$ satisfait $\varphi$ au sens propositionnel (les clauses de $\wedge$, $\vee$, $\neg$, $\rightarrow$ ne font intervenir
+que le monde $x$). Donc $\varphi \in$ `Sat`.
 
 Ainsi `Sat` $\leq_{p}$ `DSat`. Comme `Sat` est NP-complet (théorème de Cook-Levin), tout problème de NP
 se réduit polynomialement à `Sat`, donc à `DSat` par composition de deux réductions polynomiales :
@@ -1458,13 +1474,11 @@ d'une formule qui affirme à la fois $P$ et l'obligation de $\neg P$.
 
 **Rédaction.** Posons $\varphi = P \wedge \square\neg P$.
 $\varphi$ est satisfiable. Soit $\mathbb{U}$ défini par $S = \{i,j\}$, $R = \{(i,j),(j,j)\}$, $P$ vraie en $i$ et fausse en $j$.
-Cdo'ensct $\mathbb{U}$ un $\vert=$ un $\square$ iv $\neg$ e $P$ rs.(Anoinnsivi $\mathbb{U}$ de $\vert=$, sé $\varphi$ ri.al). On a $\mathbb{U} \vert=_{i} P$, et le seul successeur de $i$ est $j$, où $\neg P$ est vraie,
-
-$i i$
+C'est un univers (non vide, sérial). On a $\mathbb{U} \vert=_{i} P$, et le seul successeur de $i$ est $j$, où $\neg P$ est vraie,
+donc $\mathbb{U} \vert=_{i} \square\neg P$. Ainsi $\mathbb{U} \vert=_{i} \varphi$.
 $\varphi$ n'est satisfiable dans aucun univers total. Soit $\mathbb{U}$ un univers total et $i$ un de ses mondes. Par
-tdoatnaslitlaé,cll'aaursce $($ d $i,$ e $i)\square$ e)x,icsteeq. uSiiclo'onntreadvairiatit $\mathbb{U}\mathbb{U}\vert=\vert=_{i}\square P\neg$. $P$ D, aolnocrs $\mathbb{U}$ en$/\vert=$ pa $\varphi$ r,tipcouulirerto $\mathbb{U}$ ut $\vert=m_{i}$ o $\neg$ n $P$ de( $i$ endeprteonuatnutn $j$ iv $=$ ers $i$
-
-$i i$
+totalité, l'arc $(i,i)$ existe. Si l'on avait $\mathbb{U} \vert=_{i} \square\neg P$, alors en particulier $\mathbb{U} \vert=_{i} \neg P$ (en prenant $j = i$
+dans la clause de $\square$), ce qui contredirait $\mathbb{U} \vert=_{i} P$. Donc $\mathbb{U} /\vert=_{i} \varphi$, pour tout monde $i$ de tout univers
 total.
 $\varphi = P \wedge \square\neg P$ est satisfiable, mais dans aucun univers total.
 
@@ -1489,8 +1503,9 @@ donc, par programmation dynamique ascendante sur les sous-formules, un tableau $
 sous-formule coûte $O(N)$.
 
 **Rédaction.** Soit $\mathbb{U}$ un univers total à $N$ mondes et $\varphi$ une formule réduite ; notons $\psi_{1},...,\psi_{s}$
-$s$ se $a$ s $t[1$ s$.$ o$.$ u $s]$ s $[$- $0$ fo$..$ r $N$ mu$-$ le $1$ s$]$, ooùrd $s$ o $a$ n $t[$ n $t]$ é $[$ e $j$ s$]$ vpaaurdtraail $\mathbb{U}$ le $\vert=$ cro $\psi$ iss.ante, avec $s \leq \vert\varphi\vert$. On remplit un tableau booléen
-$j t$
+ses sous-formules, ordonnées par taille croissante, avec $s \leq \vert\varphi\vert$. On remplit un tableau booléen
+$sat[1..s][0..N - 1]$ où $sat[t][j]$ vaudra $\mathbb{U} \vert=_{j} \psi_{t}$.
+
 Observation (totalité). Comme tout monde est successeur de tout monde,
 
 $\mathbb{U} \vert=_{j} \square\psi \Leftarrow\Rightarrow \forall k \in S, \mathbb{U} \vert=_{k} \psi, \mathbb{U} \vert=_{j} \diamond\psi \Leftarrow\Rightarrow \exists k \in S, \mathbb{U} \vert=_{k} \psi,$
@@ -1501,27 +1516,30 @@ Remplissage. Pour $t = 1$ à $s$, selon la forme de $\psi_{t}$ :
 • $\psi_{t} = \neg P$ : la négation de la précédente — coût $O(N)$.
 • $\psi_{t} = \psi_{a} \wedge \psi_{b}$ (ou $\vee$) : $sat[t][j] = sat[a][j] \&\& sat[b][j]$ (ou $\Vert$), les indices $a,b < t$ car $\psi_{a},\psi_{b}$
 sont plus petites — coût $O(N)$.
-• $\psi$ t $o_{t}$ u $=$ t $j\square$— $\psi_{a}$ c:oûotn $O$ ca $(N$ lcu$)$.le en $O(N)$ le booléen $c = \bigwedge_{k\in S} sat[a][k]$, puis on pose $sat[t][j] = c$ pour
-
+• $\psi_{t} = \square\psi_{a}$ : on calcule en $O(N)$ le booléen $c = \bigwedge_{k\in S} sat[a][k]$, puis on pose $sat[t][j] = c$ pour
+tout $j$ — coût $O(N)$.
 • $\psi_{t} = \diamond\psi_{a}$ : de même avec un $\bigvee$ — coût $O(N)$.
 
-lCehcaoqûutetsootuals-efsotrmule coûte donc $O(N)$ opérations élémentaires, et il y a au plus $\vert\varphi\vert$ sous-formules :
-
+Chaque sous-formule coûte donc $O(N)$ opérations élémentaires, et il y a au plus $\vert\varphi\vert$ sous-formules :
+le coût total est
 $\frac{O(N \vert\varphi\vert)}{] où \psi = \varphi.}$
 
 et la réponse à la question posée est $sat[s][i s$ L'espace occupé est également $O(N\vert\varphi\vert)$. $\square$
 
 **Commentaire du correcteur.** C'est la totalité qui fait tomber la complexité et elle doit être
 invoquée explicitement. Sans elle, l'évaluation d'un $\square$ demande de parcourir les successeurs du
-lmm'aoéltnghodoreidtechomtureraanrnéstfc,éurcrasebiflqenueaisïtfdodcnleansleasiq $N$ quueeps:tairodcnèosu2rq9su, 'dqueunie $N$ nveamlmeouénrmdeoesrstispceaarlrcieusnolé,ueess-ptfolubrsmieienuulreps,irfdeooiesnn,ccoo $O$ nre $($ l. $N$ a $L^{2}$ rea $\vert\varphi$ np $\vert$ g$)$ oein—dtadneest
-
+monde courant, ce qui donne $N$ parcours de $N$ mondes par sous-formule, donc $O(N^{2}\vert\varphi\vert)$ — et
+l'algorithme récursif naïf de la question 29, qui ne mémorise rien, est bien pire encore. Le point de
+méthode transférable est classique : dès qu'une valeur est calculée plusieurs fois, on la range dans
 un tableau et on remplit par taille croissante. Il faut enfin remarquer que $\varphi$ est réduite, donc que le
 cas $\neg$ ne se présente que devant une variable : cela évite d'avoir à traiter la négation d'une modalité.
 
 **Question 38**
 
 **Stratégie.** Un témoignage doit conserver, pour chaque sous-formule $\diamond\psi$ de $\varphi$, au moins un monde
-où $\psi$ est vraie. On en choisit donc un seul par sous-formule $\diamond\psi$, on ajoute $i$, et l'on prend le soussfgoarratmipshfeaecrétinidodunuitieets.t—prtéostearlv,épeu, icsequqeui $\mathbb{U}$ sel'efsati.t Opanr oubnteieinntdauuctpiolnusà $\vert\varphi$ se $\vert$ n $+$ s $1$ unmiqouned,eàs.nRoeusvteeaàu mpeornmtrieser qpuaer llaa
+où $\psi$ est vraie. On en choisit donc un seul par sous-formule $\diamond\psi$, on ajoute $i$, et l'on prend le sousgraphe induit — total, puisque $\mathbb{U}$ l'est. On obtient au plus $\vert\varphi\vert + 1$ mondes. Reste à montrer que la
+satisfaction est préservée, ce qui se fait par une induction à sens unique, à nouveau permise par la
+forme réduite.
 
 **Rédaction.** Soit $\varphi$ réduite, $\mathbb{U}$ total à $N$ mondes, $i$ un monde avec $\mathbb{U} \vert=_{i} \varphi$.
 Construction. Pour chaque sous-formule de $\varphi$ de la forme $\diamond\psi$ telle qu'il existe au moins un
@@ -1537,11 +1555,10 @@ induit. Enfin, pour toute sous-formule $\diamond\psi$ de $\varphi$ ayant au moin
 en est un et appartient à $S_{T}$. C'est aussi un univers licite : non vide (il contient $i$) et sérial (par
 totalité, chaque monde a au moins l'arc vers lui-même).
 
-$\vert\varphi\vert$. **T** D **a** o **il** n **le** c**.** $\vert S$ Le $\vert$ n $\leq$ om $\vert\varphi$ b $\vert$ r $+$ e d $1$ e:sloausta-fiollremeuslteslindéeailrae,fodromnec $\diamond$ po $\psi$ lyensotmauialpel,uesnle $\vert\varphi$ n $\vert$.ombre de nœuds de $\varphi$, soit
-
-$T$
-**de** $\varphi T$ **e** $\vert=$ **t** $t_{i}$ **o** $\varphi$ **u.t m** M **o** o **n** n **d** tr **e** o $x$ ns $\in$ p $S$ ar **,** in $\mathbb{U}$ du $\vert=$ ctio $\chi$ n $\Rightarrow$ str $T$ uc $\vert=$ ture $\chi$ ll**.** e la propriété : **pour toute sous-formule (réduite)** $\chi$
-$T x x$
+**Taille.** Le nombre de sous-formules de la forme $\diamond\psi$ est au plus le nombre de nœuds de $\varphi$, soit
+$\vert\varphi\vert$. Donc $\vert S_{T}\vert \leq \vert\varphi\vert + 1$ : la taille est linéaire, donc polynomiale, en $\vert\varphi\vert$.
+$T \vert=_{i} \varphi$**.** Montrons par induction structurelle la propriété : **pour toute sous-formule (réduite)** $\chi$
+**de** $\varphi$ **et tout monde** $x \in S_{T}$**,** $\mathbb{U} \vert=_{x} \chi \Rightarrow T \vert=_{x} \chi$**.**
 
 • $\chi = P$ ou $\chi = \neg P$ : les valuations sont identiques dans $T$ et dans $\mathbb{U}$.
 
@@ -1550,9 +1567,9 @@ $T x x$
 • $\chi = \square\chi_{1}$ : soit $y$ un successeur de $x$ dans $T$. Alors $y \in S_{T}$ et $(x,y)$ est un arc de $\mathbb{U}$, donc
 $\mathbb{U} \vert=_{y} \chi_{1}$ puisque $\mathbb{U} \vert=_{x} \square\chi_{1}$ ; par hypothèse d'induction $T \vert=_{y} \chi_{1}$. Donc $T \vert=_{x} \square\chi_{1}$.
 
-• é $\chi k$ ta $=$ n $\in$ t $\diamond$ t $S$ o $\chi t^{1}$ alv:,étrdoifieuet $\mathbb{U}\mathbb{U}$ m $\vert$ o $=\vert=n^{x}$ de $\diamond$ e $\chi\chi s^{1}$ t os;unpcacterirsehseylup'eroxtdihsetèes $x$ ne)c.deL'idna'dusuoncutmsi-ofononrd $T$ meu $\vert=$ l $k$ e d $\diamond$ e $\chi\chi_{1}\mathbb{U}$ d.aeCv $\varphi$ eocma $\mathbb{U}$ mdoe $\vert=$ n $Tc^{k}$ ue $\chi$ n $s^{1}$ ttté(olm'tuaonli,niv, $k$ eerst
-
-$\chi1 T k_{\chi1} 1 k_{\chi1} 1 \chi1$
+• $\chi = \diamond\chi_{1}$ : de $\mathbb{U} \vert=_{x} \diamond\chi_{1}$ on tire l'existence d'un monde $k$ de $\mathbb{U}$ avec $\mathbb{U} \vert=_{k} \chi_{1}$ (l'univers
+étant total, tout monde est successeur de $x$). La sous-formule $\diamond\chi_{1}$ de $\varphi$ a donc un témoin, et
+$k_{\chi1} \in S_{T}$ vérifie $\mathbb{U} \vert=_{k\chi_{1}} \chi_{1}$ ; par hypothèse d'induction $T \vert=_{k\chi_{1}} \chi_{1}$. Comme $T$ est total, $k_{\chi1}$
 est un successeur de $x$ dans $T$ : $T \vert=_{x} \diamond\chi_{1}$.
 
 Appliquée à $\chi = \varphi$ et $x = i \in S_{T}$, la propriété donne $T \vert=_{i} \varphi$.
@@ -1561,7 +1578,8 @@ Il existe un témoignage $T$ de $\varphi$ contenant $i,$ de taille $\leq \vert\v
 
 $\square$
 
-$\mathbb{U}$ **total,** $N$ **mondes** $T$ **total,** $\leq \vert\varphi\vert + 1$ **mondes**
+$T$ **total,** $\leq \vert\varphi\vert + 1$ **mondes**
+$\mathbb{U}$ **total,** $N$ **mondes**
 
 $i k^{\psi}1 i k_{\psi}$
 $1$
@@ -1590,25 +1608,29 @@ même réduction depuis **Sat** qu'à la question 35.
 **Rédaction. Total-DSat** $\in$ NP. Soit $\varphi$ une formule déontique de taille $n$.
 
 • Certificat. On propose le couple $(T,i)$ où $T$ est un univers total dont les mondes sont des
-rvéadluuaitteiodnes $\varphi$ re),stertei $i$ nlt'eusnaduexsevsamriaobnldeess.deCo $\varphi$ m, mavee $\vert$ c $\varphi a_{\prime}\vert$ u $=$ p $O$ lu $($ s $n\vert\varphi(^{\prime}$ q $\vert$ u $+$ es $1$ tiomno2n7d)eest(q $\varphi u^{\prime}$ eécthaanqtuleamfoornmdee
-se code par au plus $n$ bits, la taille du certificat est $O(n^{2}\right)$ : elle est polynomiale.
+valuations restreintes aux variables de $\varphi$, avec au plus $\vert\varphi^{\prime}\vert + 1$ mondes ( $\varphi^{\prime}$ étant la forme
+réduite de $\varphi$), et $i$ l'un de ses mondes. Comme $\vert\varphi^{\prime}\vert = O(n\right)$ (question 27) et que chaque monde
+se code par au plus $n$ bits, la taille du certificat est $O(n^{2}$ : elle est polynomiale.
 
 • Vérification. On calcule $\varphi^{\prime} = r(\varphi)$ en temps $O(n)$ ; on vérifie que $T$ est total (toutes les cases
-$O$ de $(\vert$ l $T$ a $\vert$ m $\cdot \vert$ a $\varphi t_{\prime}$ r $\vert)$ ic $=$ e à $O($ **t** $nr_{2}$ **u**$)$ **e**.)Leento $O$ u $($ t $ne^{2}$ s$)$ t;poonlynéovmaluiael. $T \vert=_{i} \varphi^{\prime}$ par l'algorithme de la question 37 en
+de la matrice à **true**) en $O(n^{2})$ ; on évalue $T \vert=_{i} \varphi^{\prime}$ par l'algorithme de la question 37 en
+$O(\vert T\vert \cdot \vert\varphi^{\prime}\vert) = O(n^{2})$. Le tout est polynomial.
 
 • Complétude et validité du certificat. Si $\varphi \in$ **Total-DSat**, il existe un univers total $B$ et
-dOuenn $\varphi$ m $p^{\prime}$ eoucnotdneetne $x$ noaaunvtterce $x$,r $B$ etsot $\vert=$ rte $a^{x}$ iln, $\varphi$ dd,reedtloeansicllvea $B$ l $\leq$ u $\vert$ a $=$ t $\vert\varphi^{x}$ i $o^{\prime}$ n $\vert\varphi$ s $+^{\prime}$ a; $1$ ul,xaavqvauerceias $T$ tbiloen $\vert=$ s $x$ d3e8 $\varphi\varphi f^{\prime}o_{\prime}$ u:srancn'ietsstachlouarnnsgcueernrtlitafiécmsaaottiigsafncaaccgetpeiotné $T$..
-
-$\varphi$ Ré $\in$ ci **T** pr **o** o **t** q **a** u **l** em**-D** e **S** nt **a**, **t** s.i un certificat est accepté, $T$ est un univers total avec $T \vert=_{i} \varphi^{\prime} \equiv \varphi$, donc
+un monde $x$ avec $B \vert=_{x} \varphi$, donc $B \vert=_{x} \varphi^{\prime}$ ; la question 38 fournit alors un témoignage $T$
+de $\varphi^{\prime}$ contenant $x$, total, de taille $\leq \vert\varphi^{\prime}\vert + 1$, avec $T \vert=_{x} \varphi^{\prime}$ : c'est un certificat accepté.
+On peut en outre restreindre les valuations aux variables de $\varphi^{\prime}$ sans changer la satisfaction.
+Réciproquement, si un certificat est accepté, $T$ est un univers total avec $T \vert=_{i} \varphi^{\prime} \equiv \varphi$, donc
+$\varphi \in$ **Total-DSat**.
 
 Donc **Total-DSat** $\in$ NP.
 **Total-DSat** est NP-difficile. On reprend la réduction identité de la question 35, de **Sat** vers
 **Total-DSat**. Soit $\varphi$ une formule propositionnelle.
 • Si une valuation $v$ satisfait $\varphi$, l'univers à un seul monde $w$ de valuation $v$ muni de l'arc $(w,w)$
-seastnstomtaold(alleitsée.uDl oconucp $\varphi$ le $\in$ de **To** m **t** o **a** n **l** d**-** e **D** s **S** es **a** t **t** $($. $w,w)$ et l'arc y est), et $\mathbb{U} \vert=_{w} \varphi$ par induction sur $\varphi$,
-
-• Rpréocpiporsoitqiounemneeln, tp,osuir $B$ la $\vert=m_{x}$ êm $\varphi$ e praoiusronu.n univers total $B$, la valuation de $x$ satisfait $\varphi$ au sens
-
+est total (le seul couple de mondes est $(w,w)$ et l'arc y est), et $\mathbb{U} \vert=_{w} \varphi$ par induction sur $\varphi$,
+sans modalité. Donc $\varphi \in$ **Total-DSat**.
+• Réciproquement, si $B \vert=_{x} \varphi$ pour un univers total $B$, la valuation de $x$ satisfait $\varphi$ au sens
+propositionnel, pour la même raison.
 La réduction est calculable en temps linéaire, donc **Sat** $\leq_{p}$ **Total-DSat**, et **Sat** étant NP-complet
 (Cook-Levin), **Total-DSat** est NP-difficile.
 
@@ -1632,7 +1654,8 @@ donc à tout séquent $\Gamma \dashv A$ dès que $A \in \Gamma$.
 
 **Question 40**
 
-**S** $A$ **t**$,$ **r** $B$ **at** $\dashv$ **ég** $A$ **ie** $\wedge$**.** $B$ L. eCbetutteecsotnujonnecitmiopnlisc'aintitornod:uoitnpl'airntIr $\wedge$ odàupitaprtairr Id $\rightarrow$ e d, eduexuxaxfoioism, ecse.qui ramène à prouver
+**Stratégie.** Le but est une implication : on l'introduit par I $\rightarrow$, deux fois, ce qui ramène à prouver
+$A,B \dashv A \wedge B$. Cette conjonction s'introduit par I $\wedge$ à partir de deux axiomes.
 
 **Rédaction.**
 Ax Ax
@@ -1647,7 +1670,8 @@ première et $\Gamma = \{A\}$ pour la seconde. $\square$
 **Commentaire du correcteur.** L'arbre se construit de bas en haut : on part du but et on applique
 les règles à l'envers, jusqu'à tomber sur des axiomes. Chaque trait doit porter le nom de la règle
 utilisée — c'est ce qui distingue un arbre de preuve d'un empilement de séquents. On veillera à ce
-qnu'eexilgeecloensterèxgtleess'TenEricohuisRseAbAie:nl'àéncohnacqéueesIt $\rightarrow$ int:uliatiofonrnmisutleemiennttrovdauliidtee.passe à gauche du $\dashv$. Rien ici
+que le contexte s'enrichisse bien à chaque I $\rightarrow$ : la formule introduite passe à gauche du $\dashv$. Rien ici
+n'exige les règles TE ou RAA : l'énoncé est intuitionnistement valide.
 
 **Question 41**
 
@@ -1685,12 +1709,15 @@ produit $\perp$ à partir de $A$ et $\neg A$) avec I $\neg$ (qui décharge l'hyp
 
 **Stratégie.** Les deux sens se traitent par le même schéma : on part d'un théorème propositionnel
 prouvable sans contexte, on le « modalise » par D1, puis on distribue le $\square$ sur l'implication par
-Dde2s,ceentdla'onnt ucotinlicsleutleptahréodreèsmEe $\rightarrow$ de. lLaeqsueensstiomno4n0ta.nt utilise $(A \wedge B) \rightarrow A$ et $(A \wedge B) \rightarrow B$ ; le sens
+D2, et l'on conclut par des E $\rightarrow$. Le sens montant utilise $(A \wedge B) \rightarrow A$ et $(A \wedge B) \rightarrow B$ ; le sens
+descendant utilise le théorème de la question 40.
 
-théorèm $\dashv$ e p $\varphi$ ro $\rightarrow$ po $\psi$ sitionnel $\dashv \square($ D $\varphi$ 1 $\rightarrow \psi) \dashv \square\varphi$ D $\rightarrow$ 2 $\square\psi$ E $\rightarrow \Gamma$ av $\dashv$ ec $\square\Gamma\psi\dashv \square\varphi$
+théorème propositionnel D1 D2 E $\rightarrow$ avec $\Gamma \dashv \square\varphi$
+$\dashv \varphi \rightarrow \psi \dashv \square(\varphi \rightarrow \psi) \dashv \square\varphi \rightarrow \square\psi \Gamma \dashv \square\psi$
 
 Figure 10: Le schéma de raisonnement commun aux deux implications de la question 42 : D1
-tcroanncslupsoirotne. uLna rtèhgéloerèAmffesedratnàs rleeplmacoenrdleesidsééqaul,enDts2 slaensdicsotnritbeuxetesduarnsl'ilme pcloincatetxiotne, $\Gamma$ E. $\rightarrow$ en tire la
+transporte un théorème dans le monde idéal, D2 le distribue sur l'implication, E $\rightarrow$ en tire la
+conclusion. La règle Aff sert à replacer les séquents sans contexte dans le contexte $\Gamma$.
 
 **Rédaction.** Sens 1 : $\dashv \square(A \wedge B) \rightarrow (\square A \wedge \square B)$.
 
@@ -1717,16 +1744,17 @@ $\rho_{2} = \frac{\Gamma \dashv \square(A \wedge B)}{\Gamma \dashv \square B}$ E
 puis l'on conclut :
 $\frac{\rho_{1} \rho_{2}}{\Gamma \dashv \square A \wedge \square B}$ I $\wedge$
 
-$\dashv \square(A \wedge B) \rightarrow (\square A \wedge \square B)$ I $\rightarrow$
+I $\rightarrow$
+$\dashv \square(A \wedge B) \rightarrow (\square A \wedge \square B)$
 
-Sens 2 : $\dashv (\square A \wedge \square B) \rightarrow \square(A \wedge B)$. $\bigl( \bigr)$
+Sens 2 : $\dashv (\square A \wedge \square B) \rightarrow \square(A \wedge B)$.
 
-prouOvné psaanrts dcounttheéxotreè,mDe1dpeulias Dqu2esdtoionnne4n0t, $\dashv A \rightarrow B \rightarrow (A \wedge B)$ , que l'on note $\pi_{40}$. Comme il est
-
+On part du théorème de la question 40, $\dashv A \rightarrow \bigl(B \rightarrow (A \wedge B)\bigr)$, que l'on note $\pi_{40}$. Comme il est
+prouvé sans contexte, D1 puis D2 donnent
 $\frac{\pi_{40}}{\Bigl( \bigl( \bigr)\Bigr)}$ D1
-$\tau_{3} = \dashv \square A \rightarrow B \rightarrow (A \wedge B)$ D2
-
-$\dashv \square A \rightarrow \square\bigl(B \rightarrow (A \wedge B)\bigr)$
+$\dashv \square A \rightarrow B \rightarrow (A \wedge B)$
+$\tau_{3} = \bigl( \bigr)$ D2
+$\dashv \square A \rightarrow \square B \rightarrow (A \wedge B)$
 
 Ax Ax
 Posons $\Delta = \{\square A \wedge \square B\}$, et notons $\alpha = \frac{\Delta \dashv \square A \wedge \square B}{\Delta \dashv \square A} E_{1}\wedge$ et $\beta = \frac{\Delta \dashv \square A \wedge \square B}{\Delta \dashv \square B} E_{2}\wedge$.
@@ -1734,7 +1762,8 @@ Posons $\Delta = \{\square A \wedge \square B\}$, et notons $\alpha = \frac{\Del
 On obtient successivement
 $\frac{\tau_{3}}{\Delta \dashv \square A \rightarrow \square\bigl(B \rightarrow (A \wedge B)\bigr)}$ Aff $\alpha$
 
-$\gamma = \Delta \dashv \square\bigl(B \rightarrow (A \wedge B)\bigr)$ E $\rightarrow$
+$\gamma = \bigl( \bigr)$ E $\rightarrow$
+$\Delta \dashv \square B \rightarrow (A \wedge B)$
 
 puis
 $\delta = \frac{\gamma}{\Delta \dashv \square B \rightarrow \square(A \wedge B)}$ D2
@@ -1743,9 +1772,11 @@ $\delta = \frac{\gamma}{\Delta \dashv \square B \rightarrow \square(A \wedge B)}
 
 $\frac{\delta \beta}{\Delta \dashv \square(A \wedge B)}$ E $\rightarrow$
 
-$\dashv (\square A \wedge \square B) \rightarrow \square(A \wedge B)$ I $\rightarrow$
+I $\rightarrow$
+$\dashv (\square A \wedge \square B) \rightarrow \square(A \wedge B)$
 
-danLs eles sdyesutxèmséeq $D$ ue.nts demandés étant prouvés, l'équivalence $\square(A \wedge B) \leftrightarrow (\square A \wedge \square B)$ est établie
+Les deux séquents demandés étant prouvés, l'équivalence $\square(A \wedge B) \leftrightarrow (\square A \wedge \square B)$ est établie
+dans le système $D$.
 
 $\dashv \square(A \wedge B) \rightarrow (\square A \wedge \square B)$ et $\dashv (\square A \wedge \square B) \rightarrow \square(A \wedge B).$
 

@@ -34,8 +34,8 @@ la plus guidée (Q41 à Q46 sont une succession de « montrer que » où le rés
 rattrapables même en cas de blocage).
 — À l'intérieur de la partie I, la sous-partie I.1 (Q1 à Q7) est purement mathématique et ne dépend
 de rien; I.2 (Q8, Q9) est courte et très rentable; I.3 (Q10 à Q17) est la plus technique de la copie
-e $\rightarrow$ t eQn1ch4a $\rightarrow$ îneQm15éc $\rightarrow$ aniQqu1e7.du solide puis automatique — la seule vraie dépendance interne est Q13
-
+et enchaîne mécanique du solide puis automatique — la seule vraie dépendance interne est Q13
+$\rightarrow$ Q14 $\rightarrow$ Q15 $\rightarrow$ Q17.
 — Les questions les plus coûteuses en temps sont **Q17** (fonction de transfert en boucle ouverte
 avec une boucle interne de force contre-électromotrice, puis discussion de précision), **Q25** (angle
 orienté d'une rotation de $\mathbb{R}^{3}$, où le signe se paye) et **Q46** (conditions initiales à imposer ordre
@@ -62,7 +62,8 @@ $[0,2\pi]$ tels que, en posant $m = R_{e}(\theta_{-})$ et $M = R_{e}(\theta_{+})
 
 $\forall\theta \in [0,2\pi], m \leqslant R_{e}(\theta) \leqslant M.$
 
-Soit maintenant $\theta \in \mathbb{R}$ quelconque. En posant $k = \bigl\lfloor\frac{\theta}{2\pi}\bigr\rfloor \in \mathbb{Z}$ et $\theta_{0} = \theta - 2k\pi$, on a $\theta_{0} \in [0,2\pi[\subset$
+$\bigl\lfloor \bigr\rfloor$
+Soit maintenant $\theta \in \mathbb{R}$ quelconque. En posant $k = \frac{\theta}{2\pi} \in \mathbb{Z}$ et $\theta_{0} = \theta - 2k\pi$, on a $\theta_{0} \in [0,2\pi[\subset$
 
 $[0,2\pi]$, et la $2\pi$-périodicité donne $R_{e}(\theta) = R_{e}(\theta_{0}) \in [m,M]$. Donc $R_{e}$ est bornée sur $\mathbb{R}$, par les mêmes
 bornes, et ces bornes y sont encore atteintes (en $\theta_{\pm}$).
@@ -190,10 +191,11 @@ résout donc au sens des **moindres carrés**.
 $1 \leqslant i \leqslant m$. Comme $R_{e}$ dépend linéairement de $c$, on pose la matrice de conception (ou matrice du
 modèle)
 
-$\left(11 ccooss\left(\theta\theta_{2}^{1}\right) ccooss\left(22\theta\theta_{2}^{1}\right) \cdot\cdot\cdot\cdot\cdot\cdot ccooss\left(\left(NN -- 11\right)\theta\theta_{2}^{1}\right)\right) \left(r_{1} \right)$
-
-$M = \left(\left($... ... ... ... $\right)\right) \in \mathcal{M}m,N(\mathbb{R}), r = \left($ ... $\right).$
-
+$\left(1 cos\left(\theta_{1}\right) cos\left(2\theta_{1}\right) \cdot\cdot\cdot cos\left(\left(N - 1\right)\theta_{1}\right)\right) \left( \right)$
+$r_{1}$
+$1 cos \theta_{2} cos 2\theta_{2} \cdot\cdot\cdot cos N - 1 \theta_{2}$ .
+$M = \left($. . . . $\right) \in \mathcal{M}_{m,N}(\mathbb{R}), r = \left($ .. $\right).$
+$\left($.. .. .. .. $\right)$
 $1 cos(\theta_{m}) cos(2\theta_{m}) \cdot\cdot\cdot cos\bigl((N - 1)\theta_{m}\bigr) r^{m}$
 
 Le système $Mc = r$ est surdéterminé ( $m \gg N$) et n'a pas de solution en général (les mesures sont
@@ -292,7 +294,8 @@ Le centre d'inertie d'un solide homogène appartient à tout plan de symétrie m
 de $\int y dm$ ou $\int z dm$ porte sur une fonction impaire sur un domaine symétrique, donc s'annule).
 Donc $G \in \{z = 0\} \cap \{y = 0\}$ :
 
-$G \in (O,\vec{x})$ c'est-à-dire $-O-\rightarrow G = x_{G} \vec{x}.$
+$--\rightarrow$
+$G \in (O,\vec{x})$ c'est-à-dire $OG = x_{G} \vec{x}.$
 
 $\square$
 
@@ -303,7 +306,8 @@ Ensuite utiliser les deux plans : un seul plan de symétrie place $G$ dans un pl
 — une copie qui n'invoque que la parité de $R_{e}$ n'a démontré que la moitié du résultat. Le lien avec
 Q3 est essentiel : c'est bien la condition de symétrie établie en Q3 qui fournit le second plan, et ce
 raisonnement sera recyclé tel quel en Q10 pour annuler les produits d'inertie. Remarque utile pour
-la suite : rien n'impose $x_{G} = 0$; on notera plus loin $-G-\rightarrow O = c\vec{x}$, ce qui signifie exactement $x_{G} = -c$.
+$--\rightarrow$
+la suite : rien n'impose $x_{G} = 0$; on notera plus loin $GO = c\vec{x}$, ce qui signifie exactement $x_{G} = -c$.
 
 I.2 — Équilibre d'un flotteur
 
@@ -316,20 +320,23 @@ poids ne produit rien), qui donne le résultat demandé.
 d'application $G$, et la poussée d'Archimède, de résultante $\rho V g\vec{x}_{0}$ et de point d'application $C$.
 Équation de résultante.
 
-$-mg\vec{x}_{0} + \rho V g\vec{x}_{0} = \vec0 =\Rightarrow m = \rho V$
+$-mg\vec{x}_{0} + \rho V g\vec{x}_{0} = \vec{0} =\Rightarrow m = \rho V$
 
 (condition de flottaison : le tirant d'eau s'ajuste pour que le volume immergé $V$ déplace un poids
 d'eau égal au poids du flotteur).
 Équation de moment au point $G$. Le poids est un glisseur de point $G$ : son moment en $G$ est nul.
 Reste
-$\mathcal{M}\vec G = -G-\rightarrow C \wedge \rho V g \vec{x}_{0}. -\rightarrow -\rightarrow$
-
+$--\rightarrow$
+$\vec{\mathcal{M}}_{G} = GC \wedge \rho V g \vec{x}_{0}.$
+$-\rightarrow -\rightarrow$
 Or $Z$ est le projeté orthogonal de ur la droite $(C,\vec{x}_{0})$, donc $ZC$ est colinéaire à $\vec{x}_{0}$ et $GZ$ lui
-e$-$ s $\rightarrow$ t orthogon $\vec$ al : $-G\rightarrow Z = GZ \vec{y}_{0}$ avec $\frac{G s}{GZ}= -G\rightarrow Z \cdot \vec{y}_{0}$. En décomposant $-G-\rightarrow C = -G\rightarrow Z + -Z\rightarrow C$ et en utilisant
-
-$ZC \wedge \vec{x}_{0} = 0$ :
-$\mathcal{M}\vec G = GZ \rho V g (\vec{y}_{0} \wedge \vec{x}_{0}) = -\rho V g GZ \vec{z}_{0}.$
-L'équilibre impose $\mathcal{M}\vec G = \vec0$, donc $GZ = 0$, c'est-à-dire $-G\rightarrow Z = \vec0$ :
+$-\rightarrow \frac{G s}{GZ} -\rightarrow --\rightarrow -\rightarrow -\rightarrow$
+est orthogonal : $GZ = GZ \vec{y}_{0}$ avec $= GZ \cdot \vec{y}_{0}$. En décomposant $GC = GZ + ZC$ et en utilisant
+$-\rightarrow$
+$ZC \wedge \vec{x}_{0} = \vec{0}$ :
+$\vec{\mathcal{M}}_{G} = GZ \rho V g (\vec{y}_{0} \wedge \vec{x}_{0}) = -\rho V g GZ \vec{z}_{0}.$
+$-\rightarrow$
+L'équilibre impose $\vec{\mathcal{M}}_{G} = \vec{0}$, donc $GZ = 0$, c'est-à-dire $GZ = \vec{0}$ :
 
 équilibre $=\Rightarrow G = Z,$ i.e. $G \in (C,\vec{x}_{0}) : G$ et $C$ sur la même verticale.
 
@@ -372,14 +379,15 @@ instable.
 exactement les points critiques de $E_{p}$, c'est-à-dire les positions d'équilibre (d'après Q8, l'équilibre
 équivaut à $GZ = 0$).
 — **Point** $A$ : $\theta = 0$, $GZ(0) = 0$ et $E_{p}$ y présente un minimum (local). C'est la **position d'équilibre**
-e **s** n **ta** g **b** en **le** drseuurnmceorupcalelmqeui:r $G$ ameètne $C$ vesorsnt $A$ s.ur la même verticale, et toute inclinaison $0 < \vert\theta\vert < \theta_{C}$
-
+**stable** sur mer calme : $G$ et $C$ sont sur la même verticale, et toute inclinaison $0 < \vert\theta\vert < \theta_{C}$
+engendre un couple qui ramène vers $A$.
 — **Point** $C$ : $\theta = \theta_{C}$, $GZ(\theta_{C}) = 0$ et $E_{p}$ y présente un maximum. C'est une **position d'équili**
 $\frac{bre}{GZ}$
 **instable** : $\theta_{C}$ est l'angle limite de stabilité statique, dit angle de chavirement. Au-delà,
 change de signe et le couple, au lieu de redresser, fait chavirer le flotteur.
 — **Point** $B$ : $0 < \theta_{B} < \theta_{C}$, et $GZ$ y est maximal — c'est donc le point de couple de redressement
-mesatxuimn aclou(eptleledpeoriendtrdes'isneflmeexniotn: d **l'** e **a** $E$ **n** $g_{p}$, **le** où **d** s **e** a **g** p **î** e **t** n **e** te **va** es **d** t **i** l **m** a p **in** lu **u** s **e** f **r** o,rtlee)fl. oCtotemumr ere $\vert$ v $\theta i_{B}$ en $\vert$ t $<$ v $\theta e_{C}$ rs, $A$ le.couple
+maximal (et le point d'inflexion de $E_{p}$, où sa pente est la plus forte). Comme $\vert\theta_{B}\vert < \theta_{C}$, le couple
+est un couple de redressement : **l'angle de gîte va diminuer**, le flotteur revient vers $A$.
 
 $A :$ équilibre stable $(\theta = 0) C :$ équilibre instable $(\theta = \theta_{C},$ chavirement$) B : \theta$ diminue
 $\square$
@@ -412,7 +420,10 @@ I.3 — Stabilité dynamique
 annuler ceux-ci grâce aux deux plans de symétrie matérielle déjà identifiés en Q7.
 **Rédaction.** Dans la base $(\vec{x},\vec{y},\vec{z})$, la matrice d'inertie au point $O$ s'écrit
 
-$I_{f}(O) = \left(\left(--AEF --BDF --CDE\right)\right),$ avec $D = \int_{\mathcal{D}} yz dm, E = \int_{\mathcal{D}} zxdm, F = \int_{\mathcal{D}} xy dm.$
+$\left( A -F -E\right)$
+$I_{f}(O) = \left(-F B -D\right),$ avec $D = \int_{\mathcal{D}} yz dm, E = \int_{\mathcal{D}} zxdm, F = \int_{\mathcal{D}} xy dm.$
+
+$-E -D C$
 
 D'après Q7, le flotteur admet deux plans de symétrie matérielle passant par $O$ :
 — le plan $(O,\vec{x},\vec{y})$, d'équation $z = 0$ : le domaine est invariant par $z \mapsto -z$ et les intégrandes de
@@ -422,9 +433,9 @@ et $F = \int xy$ sont impaires en $y$, donc $D = F = 0$.
 
 Les trois produits d'inertie sont donc nuls :
 
-$D = E = F = 0 =\Rightarrow I_{f}(O) = \left(\left(A00^{f} B00_{f} C00 \right)\right)$
-
-$f (\vec{x}\vec{,y}\vec{,z})$
+$\left(A_{f} 0 0 \right)$
+$D = E = F = 0 =\Rightarrow I_{f}(O) = \left( 0 B_{f} 0 \right)$
+$0 0 C_{f} (_{\vec{x}\vec{,y}\vec{,z})}$
 
 $\square$
 
@@ -453,11 +464,12 @@ donne $B_{s} = \int (z^{2} + x^{2})dm = \int (z^{2} + y^{2})dm = A_{s}$.
 $(\vec{u},\vec{v},\vec{z})$ de troisième vecteur $\vec{z}$ : d'où la notation $(-,-,\vec{z})$ de l'énoncé, et la validité de la forme
 annoncée dans la base $(\vec{x},\vec{y},\vec{z})$ en particulier.
 
-$I_{s}(O) = \left(\left(A00^{s} A00_{s} C00 \right)\right)$
+$\left(A_{s} 0 0 \right)$
+$I_{s}(O) = \left( 0 A_{s} 0 \right)$
+$0 0 C_{s} (_{\vec{x}\vec{,y}\vec{,z})}$
 
-$s (\vec{x}\vec{,y}\vec{,z})$
-
-À titre ind $i_{2}$ catif, pour un $\Bigl($ c $y_{2}$ lindre $\Bigr)$ plein homogène de masse $m_{s}$, de rayon $R_{i}$ et de hauteur $\ell$ :
+À titre indicatif, pour un cylindre plein homogène de masse $m_{s}$, de rayon $R_{i}$ et de hauteur $\ell$ :
+$2 \Bigl( 2 \Bigr)$
 $C_{s} = \frac{1}{2}m_{s}R_{i}$ et $A_{s} = \frac{ms}{4} R_{i} + \frac{\ell^{2}}{3}$ . $\square$
 
 **Commentaire du correcteur.** La question a deux volets et beaucoup de copies n'en traitent
@@ -475,19 +487,19 @@ $\vec{z}$, c'est $C_{s}$ (et non $A_{s}$) qui vaut $\frac{1}{2}m_{s}R_{i}^{2}$.
 au sens de l'indice.
 **Rédaction.** La composition des mouvements donne
 
-$\Omega\vec_{s/0} = \Omega\vec_{s/f} + \Omega\vec_{f/0} = -\Omega\vec_{f/s} + \Omega\vec_{f/0} = -\omega_{m}\vec{z} + \dot{\theta}\vec{z}.$
+$\vec{\Omega}_{s/0} = \vec{\Omega}_{s/f} + \vec{\Omega}_{f/0} = -\vec{\Omega}_{f/s} + \vec{\Omega}_{f/0} = -\omega_{m}\vec{z} + \dot{\theta}\vec{z}.$
 
-$\Omega\vec_{s/0} = (\dot{\theta} - \omega_{m})\vec{z}$
+$\vec{\Omega}_{s/0} = (\dot{\theta} - \omega_{m})\vec{z}$
 
 $\square$
-**Vérification.** L'équation admise pour le segment, $C_{s}(\ddot{\theta} - \omega\dot_{m}) + C_{m} = 0$, s'interprète alors
+**Vérification.** L'équation admise pour le segment, $C_{s}(\ddot{\theta} - \dot{\omega}_{m}) + C_{m} = 0$, s'interprète alors
 exactement : c'est le théorème du moment dynamique appliqué au segment en $O$, projeté sur $\vec{z}$. En
-edffyenta,mleiqsueegmenen $O$ t éptraonjettdéesurérv $\vec{z}$ olvuatuiotn $C$ d$'_{\frac{d}{dt}}$ ax $\bigl($ e $\Omega\vec(O,\cdot\vec{z}\vec{z}\right)$ e $=$ t e $C$ n $($ r $\ddot{\theta}$ o$-$ ta $\omega$ t $\dot$ ion$)$,aeuttloeusreduel mceotmaexnetfiexxet,érsioenurmsuomivaenntt
-$s s/0 s m$
+effet, le segment étant de révolution d'axe $(O,\vec{z}\right)$ et en rotation autour de cet axe fixe, son moment
+dynamique en $O$ projeté sur $\vec{z}$ vaut $C_{s}\frac{d}{dt}\bigl(\vec{\Omega}_{s/0} \cdot\vec{z} = C_{s}(\ddot{\theta}-\dot{\omega}_{m})$, et le seul moment extérieur suivant
 $\vec{z}$ est celui exercé par le flotteur sur le segment, soit $-C_{m}$ (principe des actions réciproques). La
 cohérence avec l'énoncé confirme le signe trouvé.
-**Commentaire du correcteur.** Le seul piège est le signe : $\Omega\vec_{s/f} = -\Omega\vec_{f/s}$. Une copie qui écrit
-$\Omega\vec_{s/0} = (\dot{\theta}+\omega_{m})\vec{z}$ se contredira ensuite avec l'équation admise — et c'est justement cette contradiction
+**Commentaire du correcteur.** Le seul piège est le signe : $\vec{\Omega}_{s/f} = -\vec{\Omega}_{f/s}$. Une copie qui écrit
+$\vec{\Omega}_{s/0} = (\dot{\theta}+\omega_{m})\vec{z}$ se contredira ensuite avec l'équation admise — et c'est justement cette contradiction
 qui doit servir de garde-fou. Le réflexe payant, ici comme ailleurs dans le sujet, est de contrôler son
 résultat contre une donnée ultérieure de l'énoncé : les concepteurs fournissent l'équation du segment
 précisément pour que le candidat puisse valider Q12 seul. Signaler cette vérification en une ligne est
@@ -497,19 +509,22 @@ un signe de maturité, pas une perte de temps.
 
 **Stratégie.** Théorème du moment dynamique appliqué au flotteur au point $O$ (fixe dans le référentiel galiléen), projeté sur $\vec{z}$. Trois actions extérieures : couple moteur, poids, poussée d'Archimède.
 **Rédaction.** $O$ est fixe dans le référentiel galiléen et le moment dynamique du flotteur en $O$
-est donné : $\vec\delta_{O,f/0} = C_{f}\ddot{\theta}\vec{z}$. Comme la rotation a lieu autour de $(O,\vec{z})$, on a $\vec{z}_{0} = \vec{z}$. Écrivons les
+est donné : $\vec{\delta}_{O,f/0} = C_{f}\ddot{\theta}\vec{z}$. Comme la rotation a lieu autour de $(O,\vec{z})$, on a $\vec{z}_{0} = \vec{z}$. Écrivons les
 moments en $O$ projetés sur $\vec{z}$.
-tionCeosutp $C$ le m. oteur. $C\vec_{s\rightarrow f} = C_{m}\vec{z}_{0} = C_{m}\vec{z}$ : un couple a le même moment en tout point, sa contribu-
+Couple moteur. $\vec{C}_{s\rightarrow f} = C_{m}\vec{z}_{0} = C_{m}\vec{z}$ : un couple a le même moment en tout point, sa contribu-
+tion est $C_{m}$.
+$--\rightarrow --\rightarrow$
+Poids. $GO = c\vec{x}$ donc $OG = -c\vec{x}$, et avec $\theta = (\vec{x}_{0},\vec{x})$ on a $\vec{x} = cos\theta \vec{x}_{0} + sin\theta \vec{y}_{0}$, d'où
+$\vec{x} \wedge \vec{x}_{0} = sin\theta (\vec{y}_{0} \wedge \vec{x}_{0}) = -sin\theta\vec{z}$. Ainsi
 
-$m$
-$\vec{x} \wedge$ P $\vec{x}$ oi $=$ ds. $sin-G-\rightarrow\theta O(\vec{y}=\wedge c\vec{x}\vec{x})$ d $=$ on$-$ c $s-Oi-n\rightarrow G\theta\vec{z}=$. A$-$ in $c$ s $\vec{x}$ i , et avec $\theta = (\vec{x}_{0},\vec{x})$ on a $\vec{x} = cos\theta \vec{x}_{0} + sin\theta \vec{y}_{0}$, d'où
+$\Bigl(--\rightarrow \Bigr)$
+$OG \wedge (-mg\vec{x}_{0}) \cdot \vec{z} = mg c(\vec{x} \wedge \vec{x}_{0}) \cdot \vec{z} = -mgcsin\theta.$
 
-$0 0 0$
-$\Bigl(-O-\rightarrow G \wedge (-mg\vec{x}_{0})\Bigr) \cdot \vec{z} = mg c(\vec{x} \wedge \vec{x}_{0}) \cdot \vec{z} = -mgcsin\theta.$
+$--\rightarrow --\rightarrow$
+Poussée d'Archimède. $CO = a\vec{x}_{0} + b\vec{y}_{0}$ donc $OC = -a\vec{x}_{0} - b\vec{y}_{0}$, et
 
-Poussée d'Archimède. $-C-\rightarrow O = a\vec{x}_{0} + b\vec{y}_{0}$ donc $-O-\rightarrow C = -a\vec{x}_{0} - b\vec{y}_{0}$, et
-
-$\Bigl(-O-\rightarrow C \wedge \rho V g\vec{x}_{0}\Bigr) \cdot \vec{z} = \rho V g (-b)(\vec{y}_{0} \wedge \vec{x}_{0}) \cdot \vec{z} = +\rho V g b.$
+$\Bigl(--\rightarrow \Bigr)$
+$OC \wedge \rho V g\vec{x}_{0} \cdot \vec{z} = \rho V g (-b)(\vec{y}_{0} \wedge \vec{x}_{0}) \cdot \vec{z} = +\rho V g b.$
 
 Le théorème du moment dynamique donne donc
 
@@ -519,8 +534,9 @@ $\square$
 
 **Commentaire du correcteur.** Trois pièges se cumulent. (i) Le couple moteur : c'est un couple,
 son moment ne dépend pas du point de réduction; chercher un « bras de levier » est une faute
-dcoenccheapntugeerlled.e(isii)gLnee sinenvesrdseestvoeuctteleurcsopmopsoitritoenm:eln'étn(oénqcuéildibornenseta$-G-$ b $\rightarrow O$ leettra$-C-$ n $\rightarrow O$ sf,oprmasé$-O$ e$-\rightarrow$ n $G$ ientst$-O$ a$-\rightarrow$ b $C$ le—). (oiuiib)lLieer
-
+$--\rightarrow --\rightarrow --\rightarrow --\rightarrow$
+conceptuelle. (ii) Le sens des vecteurs position : l'énoncé donne $GO$ et $CO$, pas $OG$ et $OC$ — oublier
+de changer de signe inverse tout le comportement (équilibre stable transformé en instable). (iii) Le
 produit vectoriel $\vec{y}_{0} \wedge\vec{x}_{0} = -\vec{z}$, déjà rencontré en Q8, où il joue le même rôle. Une réponse complète
 mentionne aussi que la liaison pivot, parfaite hors motorisation, ne transmet aucun autre moment
 suivant $\vec{z}$ : c'est ce qui légitime de n'écrire que $C_{m}$. Enfin, le résultat doit se relire comme « inertie
@@ -529,16 +545,20 @@ précisément ce dernier terme.
 
 **Question 14**
 
-**Stratégie.** Calculer $GZ = -G\rightarrow Z \cdot \vec{y}_{0}$ sans d$-$ é $\rightarrow$ termine$--$ r $\rightarrow Z$, en remarquant que $-Z\rightarrow C$ est colinéaire à
-
+$-\rightarrow -\rightarrow$
+**Stratégie.** Calculer $GZ = GZ \cdot \vec{y}_{0}$ sans déterminer $Z$, en remarquant que $ZC$ est colinéaire à
+$-\rightarrow --\rightarrow$
 $\vec{x}_{0}$, donc orthogonal à $\vec{y}_{0}$ : on peut remplacer $GZ$ par $GC$ dans le produit scalaire.
-**Rédaction.** P$-$ a $\rightarrow$ r définition de $Z$ (projeté orthogonal de $G$ sur $(C,\vec{x}_{0})$), le vecteur $-Z\rightarrow C$ est coli-
-
+$-\rightarrow$
+**Rédaction.** Par définition de $Z$ (projeté orthogonal de $G$ sur $(C,\vec{x}_{0})$), le vecteur $ZC$ est coli-
+$-\rightarrow$
 néaire à $\vec{x}_{0}$, donc $ZC \cdot \vec{y}_{0} = 0$ et
 
-$GZ = -G\rightarrow Z \cdot \vec{y}_{0} = \bigl(-G-\rightarrow C + -C\rightarrow Z\bigr) \cdot \vec{y}_{0} = -G-\rightarrow C \cdot \vec{y}_{0}.$
+$-\rightarrow \bigl(--\rightarrow -\rightarrow\bigr) --\rightarrow$
+$GZ = GZ \cdot \vec{y}_{0} = GC + CZ \cdot \vec{y}_{0} = GC \cdot \vec{y}_{0}.$
 
-Or $-G-\rightarrow C = -G-\rightarrow O + -O-\rightarrow C = c\vec{x} - a\vec{x}_{0} - b\vec{y}_{0}$, avec $\vec{x} \cdot \vec{y}_{0} = sin\theta$, $\vec{x}_{0} \cdot \vec{y}_{0} = 0$ et $\vec{y}_{0} \cdot \vec{y}_{0} = 1$. D'où
+$--\rightarrow --\rightarrow --\rightarrow$
+Or $GC = GO + OC = c\vec{x} - a\vec{x}_{0} - b\vec{y}_{0}$, avec $\vec{x} \cdot \vec{y}_{0} = sin\theta$, $\vec{x}_{0} \cdot \vec{y}_{0} = 0$ et $\vec{y}_{0} \cdot \vec{y}_{0} = 1$. D'où
 
 $GZ = csin\theta - b.$
 
@@ -550,8 +570,10 @@ $\square$
 **Cohérence avec Q13.** L'équation de Q13 se réécrit alors $C_{f}\ddot{\theta} = C_{m}-mg(csin\theta-b) = C_{m}-\Gamma$ :
 le couple de redressement s'oppose bien au couple moteur dans le bilan, ce qui valide simultanément
 les signes de Q13 et de Q14.
-cdoenps **C** trro **o** uj **m** ectt **m** éion **e** or **n** gt **t** hé **a** oo **i** mg **r** o **e** éntar **d** ilq **u** puae **c** r **o** dfa **r** ei **r** t $Z$ **e** e **c** me **t** te **e** n **u** fta **r** i**.** tinLgua'tagilsnete.urcLeuendpqeouipnartrotdjdeéc'lhitcieoauntree(s;rtesmalenpsslaeeclnleesr, do$-G$ en $\rightarrow Z$ lsaepclaaornncv$-G$ e$-$ e $\rightarrow C$ ndta)ionénsvui:tneavcteaoclucutlael
-
+$-\rightarrow --\rightarrow$
+**Commentaire du correcteur.** L'astuce de projection (remplacer $GZ$ par $GC$) évite toute
+construction géométrique de $Z$ et fait gagner un quart d'heure; sans elle, on se lance dans un calcul
+de projeté orthogonal parfaitement inutile. Le point délicat est le sens de la convention : avec la
 définition de l'énoncé, $\Gamma$ est l'opposé du moment suivant $\vec{z}$ du système poids + Archimède — c'est
 pourquoi l'équation linéarisée de Q15 s'écrit $C_{f}\ddot{\theta} = C_{m} - K_{x}\theta$ avec un signe moins. Une copie qui
 trouve $\Gamma = mg(b - csin\theta)$ n'est pas fausse « au signe près » : elle rendra $K_{x} < 0$ en Q15, donc un
@@ -562,18 +584,20 @@ comme ci-dessus, est ce qui sépare une réponse juste d'une réponse juste et c
 
 **Stratégie.** Développer $\Gamma$ au premier ordre en $\theta$ autour de la position d'équilibre $\theta = 0$. Il
 faut linéariser les deux dépendances en $\theta$ : celle de $sin\theta$, mais aussi celle de $b$, qui est la position
-transversale du centre de carène et qui varie avec la gîte. $\bigl( \bigr)$
-**Rédaction.** On part de $C_{f}\ddot{\theta} = C_{m} - \Gamma$ avec $\Gamma(\theta) = mg csin\theta - b(\theta)$ .
+transversale du centre de carène et qui varie avec la gîte.
+**Rédaction.** On part de $C_{f}\ddot{\theta} = C_{m} - \Gamma$ avec $\Gamma(\theta) = mg\bigl(csin\theta - b(\theta)\bigr)$.
 
 Position d'équilibre. En $\theta = 0$, d'après Q8, $G$ et $C$ sont sur la même verticale, donc $GZ(0) = 0$,
 ce qui impose $b(0) = 0$ : le centre de carène est dans le plan $(G,\vec{x}_{0})$.
-$b(0)$ D $=$ év $0$ e,lo $b$ p $($ p $\theta$ e$)$ m $=$ en $b_{\prime}$ t $(0$ a$)$ u $\theta$ p $+$ re $o$ m $($ i $\theta$ e$)$ r. oDrodnrec. Pour $\vert\theta\vert \ll \theta_{C}$ : $sin\theta = \theta + o(\theta)$ et, $b$ étant dérivable en $0$ avec
+Développement au premier ordre. Pour $\vert\theta\vert \ll \theta_{C}$ : $sin\theta = \theta + o(\theta)$ et, $b$ étant dérivable en $0$ avec
+$b(0) = 0$, $b(\theta) = b^{\prime}(0)\theta + o(\theta)$. Donc
 
 $\Gamma(\theta) = mg\bigl(c - b^{\prime}(0)\bigr)\theta + o(\theta),$
 
 et l'équation de la dynamique du flotteur devient, au premier ordre,
 
-$C_{f}\ddot{\theta} = C_{m} - K_{x}\theta$ avec $K_{x} = mg \bigl(c - \frac{db}{d\theta}(0)\bigr) = mg \frac{dGZ}{d\theta}(0)$
+$\bigl( \bigr)$
+$C_{f}\ddot{\theta} = C_{m} - K_{x}\theta$ avec $K_{x} = mg c - \frac{db}{d\theta}(0) = mg \frac{dGZ}{d\theta}(0)$
 
 $\square$
 
@@ -590,8 +614,8 @@ l'annotation $K_{x}\theta_{C}^{2}/4$ portée sur la figure 4.
 une constante.
 **Commentaire du correcteur.** Question honnêtement ambiguë, et c'est là que se joue la différence. L'énoncé introduit $a$ et $b$ comme s'il s'agissait de constantes; si on les traite ainsi, la linéarisation laisse un terme constant $+mgb$ qui interdit d'obtenir la forme demandée $C_{f}\ddot{\theta} = C_{m} - K_{x}\theta$
 — sauf si $b = 0$, auquel cas $K_{x} = mgc$. La lecture physiquement correcte est que $b$ dépend de $\theta$
-(otbotuietnlteaplroorpso $K$ s de $=$ I. $m$ 2 $g$ e $\bigl($ s $c$ t $-$ qu $be_{\prime}($ l $0$ e$)$ c $\bigr)$ e,nct'erestd-àe-dcairreèn $m$ e $g$ sefodiséplalapceenatveecà lla'ogriîgtein)eetdes'a $G$ n $Z$ nu. lLeeàs ld'éequuxilriébproen;soens
-$x$
+(tout le propos de I.2 est que le centre de carène se déplace avec la gîte) et s'annule à l'équilibre; on
+obtient alors $K_{x} = mg\bigl(c - b^{\prime}(0)\bigr)$, c'est-à-dire $mg$ fois la pente à l'origine de $GZ$. Les deux réponses
 doivent être présentées, avec l'argument qui les départage : c'est exactement le genre de « raisons
 des initiatives » que la consigne liminaire du sujet demande d'expliciter. Ce qui serait sanctionné,
 en revanche, c'est de linéariser $sin\theta$ en oubliant purement et simplement le terme $b$.
@@ -632,10 +656,11 @@ déplace d'un cran l'exigence sur la classe du correcteur.
 
 $M(p) = \frac{K_{t}}{R + Lp} ($ moteur$), G_{m}(p) = \frac{1}{C_{f}p^{2} + K_{x}} ($ mécanique$),$
 
-$H(p) = \frac{K_{e} (C_{f} + C_{s})p + K_{x}}{C_{s}p}\bigl[ 2 \bigr] ($ retour de force contre-électromotrice$).$
+$\bigl[ 2 \bigr]$
+$H(p) = \frac{K_{e} (C_{f} + C_{s})p + K_{x}}{C_{s}p} ($ retour de force contre-électromotrice$).$
 
 Origine du bloc $H$. Ce bloc traduit la force contre-électromotrice $e = K_{e}\omega_{m}$. En effet, l'équation
-du segment donne $\omega\dot_{m} = \ddot{\theta}+ \frac{Cm}{Cs}$ et celle du flotteur $C_{m} = C_{f}\ddot{\theta}+K_{x}\theta$, d'où $\omega\dot_{m} = \frac{(C_{f}+Cs)\theta\ddot+Kx\theta}{Cs}$, soit
+du segment donne $\dot{\omega}_{m} = \ddot{\theta}+ \frac{Cm}{Cs}$ et celle du flotteur $C_{m} = C_{f}\ddot{\theta}+K_{x}\theta$, d'où $\dot{\omega}_{m} = \frac{(C_{f}+Cs)\theta\ddot+Kx\theta}{Cs}$, soit
 
 en Laplace (conditions initiales nulles) $\Omega_{m}(p) = \frac{(C_{f}+Cs)p^{2}+Kx}{Csp}\Theta(p)$ et $E(p) = K_{e}\Omega_{m}(p) = H(p)\Theta(p)$.
 
@@ -662,19 +687,22 @@ $FTBO(p) \sim \frac{K_{capt}C_{s}}{K_{e}K_{x}} pC(p).$
 
 La boucle ouverte porte donc un **zéro à l'origine** qui « consomme » une intégration. Vérification
 physique : à tension $u$ constante et en régime permanent, $i$ puis $C_{m}$ sont constants; l'équation du
-segment donne $\omega\dot_{m} = C_{m}/C_{s}$ constant, donc $\omega_{m}$ et $e = K_{e}\omega_{m}$ rampent, ce qui contredit $u$ constante
+segment donne $\dot{\omega}_{m} = C_{m}/C_{s}$ constant, donc $\omega_{m}$ et $e = K_{e}\omega_{m}$ rampent, ce qui contredit $u$ constante
 sauf si $C_{m} = 0$; et alors $K_{x}\theta = C_{m} = 0$, donc $\theta = 0$. Une tension constante ne peut donc pas
 maintenir un angle non nul : le gain statique de la chaîne directe est nul, exactement ce que dit le
 zéro à l'origine.
 
-— Écm'ceohsitne-lsào-n $2$ d.idree csoi n $p$ s $C$ ig $($ n $p$ e$)$. pLo'esrsrèeduerusntatpiôqlueeàesl'tonriuglilneesi: eilt fsaeuutledmoennctqsui e $FTCB(pO)($ a $p$ i$)$ t $\rightarrow$ un $\infty$ pôqleuadn'dor $p$ dr $\rightarrow$ e a $0$ u,
-
+— Échelon de consigne. L'erreur statique est nulle si et seulement si $FTBO(p) \rightarrow \infty$ quand $p \rightarrow 0$,
+c'est-à-dire si $pC(p)$ possède un pôle à l'origine : il faut donc que $C(p)$ ait un pôle d'ordre au
+moins $2$.
 — Échelon de perturbation. Le calcul analogue donne
 
 $\frac{\Theta}{C_{r}} = \frac{-C_{s} p(R + Lp)}{C p(R + Lp)(C p^{2} + K ) + K K \bigl[(C + C )p^{2} + K \bigr] + C pK K C(p)}.$
 
 $s f x e t f s x s t capt$
-dPdeoonuccrlap $C$ ss $a^{r}$ es $(p\geqslant$ la$) 0=$ co: $n^{\frac{c0}{p}}$ latr,palieenrtttheuérdobiramètmeionensideoesntnladaénvjtaàel.eruejretfiéneaglerâdcoenanue $1\theta/(p\infty$ c$)$ on $=$ te $l$ n $imu^{p}d^{\rightarrow}a^{0}$ n $p$ s $\Theta H($. $p$ C$)$ e $=$ tt $0$ e edxèisgeqnucee $C$ n'eesstt
+Pour $C_{r}(p) = \frac{c0}{p}$, le théorème de la valeur finale donne $\theta(\infty) = lim_{p\rightarrow0} p\Theta(p) = 0$ dès que $C$ est
+de classe $\geqslant 0$ : la perturbation est déjà rejetée grâce au $1/p$ contenu dans $H$. Cette exigence n'est
+donc pas la contrainte dimensionnante.
 
 classe minimale de $C(p) : 2$ (double intégration)
 
@@ -716,13 +744,15 @@ II.1 — Espace des configurations
 puis substituer $\alpha = -\frac{\pi}{2}$.
 
 **Rédaction.** Dans la base orthonormée directe $(\vec{x},\vec{y},\vec{z})$, la rotation d'axe $Vect(\vec{z})$ orienté par $\vec{z}$
-et d'angle $\alpha$ a pour matrice $\left(cos\alpha -sin\alpha 0\right)$
-
-$\left(sin0\alpha co0s\alpha 10\right).$
-
+et d'angle $\alpha$ a pour matrice
+$\left(cos\alpha -sin\alpha 0\right)$
+$\left(sin\alpha cos\alpha 0\right).$
+$0 0 1$
 Pour $\alpha = -\frac{\pi}{2}$ : $cos\alpha = 0$ et $sin\alpha = -1$, donc
 
-$R_{2} = \left(\left(-001 001 100\right)\right)$
+$\left( 0 1 0\right)$
+$R_{2} = \left(-1 0 0\right)$
+$0 0 1$
 
 $\square$
 
@@ -741,12 +771,15 @@ secondes qui sécurisent les quatre questions suivantes, toutes construites sur 
 
 **Stratégie.** La configuration est entièrement déterminée par la rotation (donnée par Q18) et par
 la position de la tête (donnée par l'énoncé); il ne reste qu'à assembler le bloc.
-**Rédaction.** La position 2 s'obtient depuis la référence par la rotat $\left($ ion$-1$ d $\right)$'axe $Vect(\vec{z})$ et d'angle
+**Rédaction.** La position 2 s'obtient depuis la référence par la rotation d'axe $Vect(\vec{z})$ et d'angle
+$\left(-1\right)$
+$-\frac{\pi}{2}$, de matrice $R_{2}$, et la tête est placée en $M_{2} = (-1,3,1)$, donc $p_{2} = \left( 3 \right)$. D'où
+$1$
 
-$-\frac{\pi}{2}$, de matrice $R_{2}$, et la tête est placée en $M_{2} = (-1,3,1)$, donc $p_{2} = \left( 31 \right)$. D'où
-
-$g_{2} = \bigl(0R_{1,3}^{2} p1^{2}\bigr) = \left(\left(-001 001 100 -311\right)\right) \in SE(3)$
-
+$\left( 0 1 0 -1\right)$
+$\bigl(R_{2} p_{2}\bigr) -1 0 0 3$
+$g_{2} = = \left( \right) \in SE(3)$
+$0_{1,3} 1 0 0 1 1$
 $\frac{0 0 0 1}{3}$
 
 On vérifie que $R_{2} \in SO_{3}(\mathbb{R})$ (colonnes orthonormées, $det = 1$) et $p_{2} \in \mathbb{R}$ , donc $g_{2}$ appartient bien
@@ -769,15 +802,17 @@ $\vec{x}_{3} = -\vec{x}, \vec{y}_{3} = \vec{y}, \vec{z}_{3} = -\vec{z}$
 (le serpent regarde toujours dans la direction $\vec{y}$, mais il est retourné : le haut de sa tête pointe vers
 le bas). La matrice de passage a pour colonnes les coordonnées de $(\vec{x}_{3},\vec{y}_{3},\vec{z}_{3})$ dans $(\vec{x},\vec{y},\vec{z})$ :
 
-$R_{3} = \left(\left(-001 010 -001\right)\right), detR_{3} = (-1) \times 1 \times (-1) = 1,$
+$\left(-1 0 0 \right)$
+$R_{3} = \left( 0 1 0 \right), detR_{3} = (-1) \times 1 \times (-1) = 1,$
+$0 0 -1$
 
 et $R_{3}^{\top}R_{3} = I_{3}$ : $R_{3} \in SO_{3}(\mathbb{R})$. C'est la rotation d'axe $Vect(\vec{y})$ et d'angle $\pi$ (le demi-tour autour de
 la direction de la tête, c'est-à-dire un roulis de $180^{\circ}$). Avec $M_{3} = (5,2,0)$ :
 
-$\left(-01 01 00 52\right)$
-
-$g_{3} = \left( 0 0 -1 0\right) \in SE(3)$
-
+$\left(-1 0 0 5\right)$
+$0 1 0 2$
+$g_{3} = \left( \right) \in SE(3)$
+$0 0 -1 0$
 $0 0 0 1$
 
 $\square$
@@ -794,16 +829,23 @@ sauvegarde; il doit être écrit. Bonne pratique complémentaire : nommer la rot
 **Stratégie.** Décomposer $g_{4}$ en sa partie rotation et sa partie translation, identifier la rotation par
 sa forme canonique, et préciser l'ordre dans lequel les deux opérations s'appliquent.
 **Rédaction.** On lit
-$g_{4} = \bigl(0R_{1,3}^{4} p1^{4}\bigr), R_{4} = \left(\left(_{2}^{\sqrt{2} \sqrt{\surd} \frac{2}{2}}-_{2}^{\sqrt{2} \frac{2}{2}} 00\right)\right), p_{4} = \left(\left(123\right)\right).$
+$\sqrt{2} \sqrt{2}$
+$\left(\sqrt{\surd}- 0\right) \left(1\right)$
+$\bigl(R_{4} p_{4}\bigr) \frac{2}{2} \frac{2}{2}$
+$g_{4} = , R_{4} = \left( 2 2 0\right), p_{4} = \left(2\right).$
+$0_{1,3} 1$
+$0 0 1 3$
 
-$0 0 1$
 $\sqrt{2} \sqrt{2}$
 La matrice $R_{4}$ a exactement la forme canonique rappelée en Q18 avec $cos\alpha = 2$ et $sin\alpha = 2$ , soit
 $\alpha = \frac{\pi}{4}$ : c'est la rotation d'axe $Vect(\vec{z})$ orienté par $\vec{z}$ et d'angle $+\frac{\pi}{4}$. On vérifie $detR_{4} = \frac{1}{2} + \frac{1}{2} = 1$.
 
-Comme l'action sur un point de coordonnées $X$ s'écrit en coordonnées homogènes $\bigl(X1 \bigr) \mapsto$
-
-$\bigl(R^{4}X1+ p^{4}\bigr)$, la tête subit successivement :
+$\bigl(X\bigr)$
+Comme l'action sur un point de coordonnées $X$ s'écrit en coordonnées homogènes $\mapsto$
+$1$
+$\bigl(R_{4}X + p_{4}\bigr)$
+, la tête subit successivement :
+$1$
 
 1. une rotation d'axe $Vect(\vec{z})$ orienté par $\vec{z},$ d'angle $+ \frac{\pi}{4} (45^{\circ},$ lacet à gauche$);$
 
@@ -825,12 +867,14 @@ de déplacements » : la question n'est pas seulement calculatoire.
 **Question 22**
 
 **Stratégie.** Utiliser la caractérisation la plus économique : une matrice réelle est orthogonale si
-et seulement si ses colonnes forment une fam $\left($ ille orthono $\right)$ rmée pour le produit scalaire canonique.
-$2 -1 -2$
-**Rédaction.** Notons $R = \frac{1}{3}A$ avec $A = \left(21 -22 12 \right)$, et $C_{1},C_{2},C_{3}$ les colonnes de $R$ :
+et seulement si ses colonnes forment une famille orthonormée pour le produit scalaire canonique.
+$\left(2 -1 -2\right)$
+**Rédaction.** Notons $R = \frac{1}{3}A$ avec $A = \left(2 2 1 \right)$, et $C_{1},C_{2},C_{3}$ les colonnes de $R$ :
+$1 -2 2$
 
 $\left(2\right) \left(-1\right) \left(-2\right)$
-$C_{1} = \frac{1}{3} \left(21\right), C_{2} = \frac{1}{3} \left(-22\right), C_{3} = \frac{1}{3} \left( 12 \right).$
+$C_{1} = \frac{1}{3} \left(2\right), C_{2} = \frac{1}{3} \left( 2 \right), C_{3} = \frac{1}{3} \left( 1 \right).$
+$1 -2 2$
 
 Normes. $\Vert C_{1}\Vert^{2} = \frac{4+4+1}{9} = 1$, $\Vert C_{2}\Vert^{2} = \frac{1+4+4}{9} = 1$, $\Vert C_{3}\Vert^{2} = \frac{4+1+4}{9} = 1$.
 Produits scalaires. $\langle C_{1},C_{2}\rangle = \frac{-2+4-2}{9} = 0$, $\langle C_{1},C_{3}\rangle = \frac{-4+2+2}{9} = 0$, $\langle C_{2},C_{3}\rangle = \frac{2+2-4}{9} = 0$.
@@ -854,14 +898,19 @@ c'est la définition même du produit matriciel transposé.
 dimension $3$.
 **Rédaction.** Développons $detA$ selon la première ligne :
 
-$detA = 2\vert-22 21\vert-(-1)\vert21 12\vert+(-2)\vert21 -22\vert = 2(4+2)+1(4-1)-2(-4-2) = 12+3+12 = 27.$
+$detA = 2\vert \vert-(-1)\vert \vert+(-2)\vert \vert = 2(4+2)+1(4-1)-2(-4-2) = 12+3+12 = 27.$
+$2 1 2 1 2 2$
+$-2 2 1 2 1 -2$
 
-D $1$ o:nc $detR = det\bigl(\frac{1}{3}A\bigr) = \bigl(\frac{1}{3}\bigr)^{3} detA = \frac{27}{27} = 1$. Comme $R$ est orthogonale (Q22) et de déterminant
-
+Donc $detR = det\bigl(\frac{1}{3}A\bigr) = \bigl(\frac{1}{3}\bigr)^{3} detA = \frac{27}{27} = 1$. Comme $R$ est orthogonale (Q22) et de déterminant
+$1$ :
 $R \in SO_{3}(\mathbb{R})$
 
-$d_{\frac{1}{27}}$ u. d **C** Céo **o** tne **m** rtmr **m** ôiln **e** ea **n** gn **t** rt **a** a **i** te **r** us **e** tit **d** p:a **u** $R$ r **c** cé **o** ot **r** lao **r** nn **e** tn **c** oe **t** r, **e** t **u** eht **r** o**.** gmoLunelatslieepu,lil $d$ evr $et$ rlae $R$ isr $=$ tirsoq $\pm$ ius $1$ ec;eooslbtotnden'néeicsrripuranere $d$ a $\frac{1}{3}et$ um $\bigl($ t $r^{\frac{1}{3}}$ ue $A$ ltv $\bigr)$ iapl $=$ leiu $e^{\frac{1}{3}}$ rle $d$ si $e$ dg $t$ né $A$ taelre:mluainnleianneétrarrpeiuat $\square$ érr
+$\square$
 
+**Commentaire du correcteur.** Le seul vrai risque est d'écrire $det\bigl(\frac{1}{3}A\bigr) = \frac{1}{3} detA$ : la linéarité
+du déterminant est par colonne, et multiplier les trois colonnes par $\frac{1}{3}$ multiplie le déterminant par
+$\frac{1}{27}$. Contrôle gratuit : $R$ étant orthogonale, $detR = \pm1$; obtenir une autre valeur signale une erreur
 de calcul. On peut d'ailleurs se dispenser du calcul complet en remarquant que $C_{3} = C_{1} \wedge C_{2}$ (à
 vérifier), ce qui prouve directement que la base est orthonormée directe, donc $detR = 1$.
 
@@ -881,7 +930,8 @@ donc $z = -x$, puis $y = -x+2x = x$. La troisième ligne est alors vérifiée : 
 des solutions est donc la droite vectorielle
 
 $\left( 1 \right)$
-$ker(R - I_{3}) = Vect\left(-11\right),$
+$ker(R - I_{3}) = Vect\left( 1 \right),$
+$-1$
 
 de dimension $1$ (donc $R /= I_{3}$, ce qui confirme qu'il s'agit d'une rotation d'angle non nul). En
 choisissant le vecteur dont le premier coefficient vaut $1$ :
@@ -903,15 +953,16 @@ troisième contrainte, sous peine de conclure à tort que la seule solution est 
 on prend un vecteur $\vec{w}$ orthogonal à l'axe et on lit $sin\theta$ dans le produit mixte $det(\vec{u},\vec{w},R\vec{w})$, où $\vec{u}$
 est le vecteur unitaire de l'axe.
 **Rédaction.** Cosinus par la trace. Pour une rotation d'angle $\theta$, $tr(R) = 1 + 2cos\theta$. Ici $tr(R) =$
-$\frac{2+2+2}{3} = 2$, donc $\Bigl\{ \Bigr\}$
+$\frac{2+2+2}{3} = 2$, donc
 $cos\theta = \frac{tr(R) - 1}{2} = \frac{1}{2} =\Rightarrow \theta \in \frac{\pi}{3}, -\frac{\pi}{3} .$
+$\Bigl\{ \Bigr\}$
 
 Sinus par le produit mixte. Posons $\vec{u} = \frac{\vec a}{\Vert\vec a\Vert} = \surd\frac{1}{3}(1,1,-1)$ et choisissons $\vec{w} = (1,-1,0)$, qui
 vérifie $\vec{w} \cdot\vec{a} = 1 - 1 - 0 = 0$, donc $\vec{w} \perp \vec{u}$, et $\Vert\vec{w}\Vert^{2} = 2$. Alors
 
-$R\vec{w} = \frac{1}{3} \left(22 -21 -12\right)\left(-11\right) = \frac{1}{3} \left(30\right) = \left(10\right).$
-
-$\left(1 -2 2 \right)\left( 0 \right) \left(3\right) \left(1\right)$
+$\left(2 -1 -2\right)\left( 1 \right) \left(3\right) \left(1\right)$
+$R\vec{w} = \frac{1}{3} \left(2 2 1 \right)\left(-1\right) = \frac{1}{3} \left(0\right) = \left(0\right).$
+$1 -2 2 0 3 1$
 
 Pour $\vec{w}$ orthogonal à l'axe, la décomposition d'une rotation donne $R\vec{w} = cos\theta \vec{w}+sin\theta (\vec{u}\wedge\vec{w})$, d'où,
 en formant le produit vectoriel avec $\vec{w}$ puis le produit scalaire avec $\vec{u}$ :
@@ -932,9 +983,10 @@ $2 \frac{a}{3} \surd$
 $I_{3} + sin\theta [\vec{u}]_{\wedge} + (1 - cos\theta)[\vec{u}]_{\wedge}$ ; le coefficient $(1,2)$ vaut alors $-\frac{\surd}{2} \cdot \frac{1}{3} + \frac{1}{2} \cdot \frac{1}{3} = -\frac{1}{2} + \frac{1}{6} = -\frac{1}{3}$, qui
 
 est bien le coefficient de $R$.
-cp'aerst **C** $\vec{a}$ r) **o** é **m** spigo **m** nnad **e** lr **n** ee **t** e **a** àx **i** a **r** mc **e** ote **d** itm **u** iée, **c** ne **o** tt **r** c **r** lee **e** t **c** me **t** no **e** jt **u** eu **r** «**.**.rDLeaterutoxruavecererren»uerddseognlu'néeenttoqenunceté $\vert\theta$ (a $\vert$ nv:sercléapl'odinnéstdiersretma«ninc $\theta$ ea $=$ tsio $u^{\frac{\pi}{3}}$ nr l»d'ousraiseningstndaetisi:ocounusfisbixloiéener,
-
-$\surd\frac{da}{3}$
+**Commentaire du correcteur.** La trace ne donne que $\vert\theta\vert$ : répondre « $\theta = \frac{\pi}{3}$ » sans discussion,
+c'est répondre à moitié, et le mot « retrouver » de l'énoncé (avec l'insistance sur l'orientation fixée
+par $\vec{a}$) signale exactement cet enjeu. Deux erreurs guettent $\surd$ ns la détermination du signe : oublier
+$\frac{da}{3}$
 de normaliser $\vec{a}$ (le produit mixte est alors multiplié par et le sinus sort de $[-1,1]$, ce qui doit
 alerter), et choisir un $\vec{w}$ non orthogonal à l'axe (la formule ne s'applique plus). Toute méthode
 équivalente est acceptable : calculer directement $R\vec{w}$ et comparer à $\vec{w}$ et $\vec{u} \wedge \vec{w}$, ou observer le signe
@@ -946,8 +998,8 @@ et sécurise toute la fin de la partie.
 **Stratégie.** Assembler Q24 et Q25 pour lire $R$, puis appliquer la même grammaire qu'en Q21 :
 rotation d'abord, translation ensuite.
 **Rédaction.** D'après Q22 et Q23, $R \in SO_{3}(\mathbb{R})$ : c'est la matrice d'une rotation $r$. D'après Q24
-son axe est $V\bigl(ect(\vec{a})$ av $\bigr)$ ec $\vec{a} = (1,1,-1)$, et d'après Q25 son angle vaut $-\frac{\pi}{3}$ pour cette orientation.
-$R p$
+son axe est $Vect(\vec{a})$ avec $\vec{a} = (1,1,-1)$, et d'après Q25 son angle vaut $-\frac{\pi}{3}$ pour cette orientation.
+$\bigl( R p\bigr)$
 Comme $g_{5} =$ agit par $X \mapsto RX + p$ :
 $0_{1,3} 1$
 
@@ -976,13 +1028,15 @@ II.2 — Intérêt d'une telle modélisation
 **Stratégie.** Appliquer la formule admise à deux éléments de $SE(3)$ (donc avec $a = b = 1$), puis
 vérifier que les deux blocs obtenus ont la forme requise, en utilisant que $SO_{3}(\mathbb{R})$ est un groupe.
 
-**Rédaction.** Soient $g = \bigl(0R_{1,3} p1\bigr)$ et $h = \bigl(0S_{1,3} 1q\bigr)$ deux éléments de $SE(3)$, avec $R,S \in$
-
+$\bigl( R p\bigr) \bigl( S q\bigr)$
+**Rédaction.** Soient $g =$ et $h =$ deux éléments de $SE(3)$, avec $R,S \in$
+$0_{1,3} 1 0_{1,3} 1$
 $SO_{3}(\mathbb{R})$ et $p,q \in \mathbb{R}^{3}$. La formule admise, avec $a = b = 1$, donne
 
-$gh = \bigl(0RS Rq1+ p\bigr).$
+$\bigl(RS Rq + p\bigr)$
+$gh = .$
+$0_{1,3} 1$
 
-$1,3$
 Bloc rotation. $(RS)^{\top}(RS) = S^{\top}R^{\top}RS = S^{\top}I_{3}S = I_{3}$, donc $RS$ est orthogonale; et $det(RS) =$
 $detR detS = 1 \times 1 = 1$. Donc $RS \in SO_{3}(\mathbb{R})$.
 Bloc translation. $Rq + p$ est somme de deux vecteurs de $\mathbb{R}^{3}$, donc appartient à $\mathbb{R}^{3}$.
@@ -1024,8 +1078,8 @@ finie et doit être cité comme tel.
 **Question 29**
 
 **Stratégie.** Poser l'inverse sous la forme indiquée, écrire $gh = I_{4}$ avec la formule admise, et
-identifier bloc par bloc. $\bigl( \bigr)$
-$S q$
+identifier bloc par bloc.
+$\bigl( S q\bigr)$
 **Rédaction.** Cherchons $h =$ telle que $gh = I_{4}$. La formule admise (avec $a = 1$) donne
 $0_{1,3} b$
 
@@ -1034,10 +1088,12 @@ $gh = \bigl(0RS Rq +b bp\bigr) = \bigl(0I_{3} 0_{3}1_{,1}\bigr) \Leftarrow\Right
 $1^{,3} 1^{,3} \right\}\left\{Rq + p = 0_{3,1}.$
 
 De $RS = I_{3}$ on tire $S = R^{-1} = R^{\top}$ (car $R$ est orthogonale); de $Rq = -p$ on tire $q = -R^{-1}p = -R^{\top}p$.
-Réciproquement, avec ces valeurs, la même formule donne aussi $hg = \bigl(R0_{1,}^{\top}R_{3} R^{\top}p +1(-R^{\top}p)\bigr) = I_{4}$.
-
+$\bigl(R^{\top}R R^{\top}p + (-R^{\top}p)\bigr)$
+Réciproquement, avec ces valeurs, la même formule donne aussi $hg = = I_{4}$.
+$0_{1,3} 1$
 Donc
-$g_{-1} = \bigl(R^{\top} -R^{\top}p\bigr)$
+$-_{1} \bigl(R^{\top} -R^{\top}p\bigr)$
+$g =$
 $\frac{0_{1,3} 1}{-1}$
 
 Stabilité par passage à l'inverse. $R^{\top} = R$ est orthogonale ( $(R^{\top})^{\top}R^{\top} = RR^{\top} = I_{3}$) et $det(R^{\top}) =$
@@ -1064,18 +1120,21 @@ II.3 — Simulateur
 et son signe immédiats.
 **Rédaction.** Pour $t \in [0,\tau]$,
 
-$f(t) = \frac{1}{160} \bigl(\frac{t^{4}}{4} - \frac{\tau t^{3}}{2} + \frac{\tau^{2}t^{2}}{4}\bigr) = \frac{t^{4} - 2\tau t^{3} + \tau^{2}t^{2}}{640} = \frac{t^{2}\bigl(t^{2} - 2\tau t + \tau^{2}\bigr)}{640} = \frac{t^{2}(t - \tau)^{2}}{640}$
+$f(t) = \frac{1}{160} \frac{t^{4}}{4} - \frac{\tau t^{3}}{2} + \frac{\tau^{2}t^{2}}{4} = \frac{t^{4} - 2\tau t^{3} + \tau^{2}t^{2}}{640} = \frac{t^{2}\bigl(t^{2} - 2\tau t + \tau^{2}\bigr)}{640} = \frac{t^{2}(t - \tau)^{2}}{640}$
+$\bigl( \bigr)$
 
 $f$ est polynomiale, donc de classe $\mathscr{C}^{\infty}$, et
 
 $f^{\prime}(t) = \frac{2t(t - \tau)^{2} + 2t^{2}(t - \tau)}{640} = \frac{2t(t - \tau)\bigl[(t - \tau) + t\bigr]}{640} = \frac{t(t - \tau)(2t - \tau)}{320}.$
 
-SPuorur $[0t,\tau\in]$, $\bigr]l_{\frac{\tau}{2}}$ e$,$ s $\tau$ r $\bigl[$ ac:in $t$ e $>$ s d $0$ e, $tf-^{\prime}$ s $\tau$ on $<$ t $00$,, $\frac{\tau}{2}2t$ e$-$ t $\tau\tau$. P $>$ o $0$ u,rd $t$ o $\in$ nc $\bigr]0f,_{\prime}\frac{\tau}{2}(t\bigl[)$: $<t >0$. $0$, $t-\tau < 0$, $2t-\tau < 0$, donc $f^{\prime}(t) > 0$.
+Sur $[0,\tau]$, les racines de $f^{\prime}$ sont $0$, $\frac{\tau}{2}$ et $\tau$. Pour $t \in \bigr]0, \frac{\tau}{2}\bigl[$ : $t > 0$, $t-\tau < 0$, $2t-\tau < 0$, donc $f^{\prime}(t) > 0$.
+Pour $t \in \bigr]\frac{\tau}{2},\tau\bigl[$ : $t > 0$, $t - \tau < 0$, $2t - \tau > 0$, donc $f^{\prime}(t) < 0$.
 
 Enfin $f(0) = f(\tau) = 0$ et
 
 $2 2$
-$f\Bigl(\frac{\tau}{2}\Bigr) = \frac{\bigl( \bigr) \bigl( - \tau\bigr)}{640}^{\frac{\tau}{2} \frac{\tau}{2}} = \frac{\cdot}{640}^{\frac{\tau^{2}}{4} \frac{\tau^{2}}{4}} = \frac{\tau^{4}}{10240} \tau^{=}=^{10} \frac{10000}{10240} = \frac{1000}{1024} = \frac{125}{128}$
+$\Bigl( \Bigr) \frac{\tau}{2} \frac{\tau}{2} \frac{\tau^{2}}{4} \frac{\tau^{2}}{4} \tau_{=10}$
+$f \frac{\tau}{2} = \frac{\bigl( \bigr) \bigl( - \tau\bigr)}{640} = \frac{\cdot}{640} = \frac{\tau^{4}}{10240} = \frac{10000}{10240} = \frac{1000}{1024} = \frac{125}{128}$
 
 fraction irréductible ( $125 = 5^{3}$ et $128 = 2^{7}$ sont premiers entre eux).
 
@@ -1104,9 +1163,9 @@ la symétrie de la courbe par rapport à la droite $t = \frac{\tau}{2}$.
 **Rédaction.** Pour tout $t \in [0,\tau]$,
 $f(\tau - t) = \frac{(\tau - t)^{2}(\tau - t - \tau)^{2}}{640} = \frac{(\tau - t)^{2}t^{2}}{640} = f(t),$
 
-d $fo_{\prime}($ n $0$ c$)$ l $=$ a c $fo_{\prime}$ u $(\tau$ rb$)$ e $=$ es $ft_{\prime}$ s $\bigl(y_{\frac{\tau}{2}}$ m $\bigr)$ é $=$ triq $0$ ueetp $f$ ar rap $=$ p $o_{\frac{125}{128}}$ rt à $\simeq$ la $0$ d$,9$ r $7$ o $7$ it,eovnerotbictaielent $t$ u $=$ ne $\frac{\tau}{2}$ « $=$ c $5$ lo.cAhvee»c $f$ à $(0$ tr$)$ o $=$ is $f$ ta $($ n $\tau$ g$)$ e $=$ nt $0$ s,
+donc la courbe est symétrique par rapport à la droite verticale $t = \frac{\tau}{2} = 5$. Avec $f(0) = f(\tau) = 0$,
+$f^{\prime}(0) = f^{\prime}(\tau) = f^{\prime}\bigl(\frac{\tau}{2}\bigr) = 0$ et $f_{max} = \frac{125}{128} \simeq 0,977$, on obtient une « cloche » à trois tange $n_{\surd}$ t s
 $\prime_{\prime} \frac{e}{3}$
-$max \surd$
 horizontales. Les points d'inflexion s'obtiennent en annulant $f (t) = \frac{6t^{2}-6\tau t+\tau^{2}}{320}$, soit $t = \tau \frac{3\pm}{6}$,
 c'est-à-dire $t \simeq 2,11$ s et $t \simeq 7,89$ s.
 
@@ -1141,8 +1200,8 @@ graphe sur $[\tau,2\tau] =$ translaté de $\tau$ de l'arc initial, puis symétri
 
 Comme l'arc initial est lui-même symétrique par rapport à $t = \frac{\tau}{2}$ (Q31), cette transformation coïncide
 avec la symétrie centrale de centre $(\tau,0)$ : $f(2\tau - t) = -f(\tau - t) = -f(t)$.
-pfléécrhiIonidttielqerupceroé:rtpa $f$ ts $($ io $t$ dn $+$'u.n $2$ L $\tau$ ca$)$ ôtr $=$ éelpa$-$ te $f$ ino $($ dn $t$ a $+$ n $f$ t $(\tau t\tau\right) ===f1-0(tf)$ s., $(t$ pL$-$ uaisl $\tau$ os$)$ iydsmiegénctriofiimqeumeqamuneedn $f$ et ddeésectrl'i $\tau$ at**-** u **a** utn **n** ree **ti** co **p** ôn **é** tdé **r** u **i** p **o** lae **d** tn **i** i **q** dona **u** n **e** lta, t $1$ dé $0$ oranslce; u $2$ qn $\tau$ ue-i
-
+Interprétation. La relation $f(t\right) = -f(t - \tau)$ signifie que $f$ est $\tau$**-antipériodique**, donc $2\tau$périodique : $f(t + 2\tau) = -f(t + \tau = f(t)$. La loi de commande décrit une ondulation latérale qui
+fléchit le corps d'un côté pendant $\tau = 10$ s, puis symétriquement de l'autre côté pendant $10$ s; une
 période complète de nage dure $2\tau = 20$ s.
 Qualité du raccord. En $t = \tau$ : $f(\tau^{-}) = 0$ et $f(\tau^{+}) = -f(0) = 0$; de même $f^{\prime}(\tau^{-}) = 0$ et
 $f^{\prime}(\tau^{+}) = -f^{\prime}(0) = 0$. La loi est donc de classe $\mathscr{C}^{1}$ sur $\mathbb{R}$ : il n'y a ni discontinuité de position ni
@@ -1223,10 +1282,11 @@ $\frac{A}{O} \vec{y}_{0} \vec{y}_{0}$
 $\vec{y}_{1}$
 $\vec{x}_{0} \theta$
 $\vec{x}_{1}$
-$T\vec$
+$\vec{T}$
 $G \odot\frac{\theta}{1} \vec{x}0$
 $\vec{z}_{0} = \vec{z}$
-$\vec{x}1 -A\rightarrow G = \ell\vec{x}_{1}$
+$-\rightarrow$
+$\vec{x}1 AG = \ell\vec{x}_{1}$
 
 $m\vec{g}$
 
@@ -1234,21 +1294,25 @@ Paramétrage du pendule simple à base mobile ( $\vec{x}_{0}$ dirigé vers le ba
 
 **Question 34**
 
-**Stratégie.** Écrire $-O-\rightarrow G$ dans la base mobile, puis dériver deux fois en tenant compte de $\frac{d\vec x1}{dt} = \dot{\theta} \vec{y}_{1}$
-
+$--\rightarrow$
+**Stratégie.** Écrire $OG$ dans la base mobile, puis dériver deux fois en tenant compte de $\frac{d\vec x1}{dt} = \dot{\theta} \vec{y}_{1}$
 et $\frac{d\vec y1}{dt} = -\dot{\theta}\vec{x}_{1}$.
 
-**Rédaction.** Par$-\rightarrow$ construction $-O\rightarrow A = \lambda\vec{y}_{0}$ (à un vecteur constant suivant $\vec{x}_{0}$ près, sans influence
-
+$-\rightarrow$
+**Rédaction.** Par construction $OA = \lambda\vec{y}_{0}$ (à un vecteur constant suivant $\vec{x}_{0}$ près, sans influence
+$-\rightarrow$
 sur les dérivées) et $AG = \ell\vec{x}_{1}$, avec $\ell$ constant (fil inextensible). Donc
-$-O-\rightarrow G = \lambda\vec{y}_{0} + \ell\vec{x}_{1}.$
+$--\rightarrow$
+$OG = \lambda\vec{y}_{0} + \ell\vec{x}_{1}.$
 
-La base $(\vec{x}_{1},\vec{y}_{1},\vec{z}_{0})$ tourne à la vitesse $\dot{\theta}\vec{z}_{0}$ par rapport à $\mathcal{R}_{0}$, donc $\Bigl[\frac{d\vec x1}{dt}\Bigr]_{\mathcal{R}0} = \dot{\theta} \vec{y}_{1}$ et $\Bigl[\frac{d\vec y1}{dt}\Bigr]_{\mathcal{R}0} = -\dot{\theta}\vec{x}_{1}$.
-
+$\Bigl[ \Bigr] \Bigl[ \Bigr]$
+La base $(\vec{x}_{1},\vec{y}_{1},\vec{z}_{0})$ tourne à la vitesse $\dot{\theta}\vec{z}_{0}$ par rapport à $\mathcal{R}_{0}$, donc $\frac{d\vec x1}{dt} \mathcal{R} = \dot{\theta} \vec{y}_{1}$ et $\frac{d\vec y1}{dt} \mathcal{R} = -\dot{\theta}\vec{x}_{1}$.
+$0 0$
 Il vient
-$V\vec (G/\mathcal{R}_{0}) = \dot{\lambda}\vec{y}_{0} + \ell\dot{\theta} \vec{y}_{1},$
+$\vec{V} (G/\mathcal{R}_{0}) = \dot{\lambda}\vec{y}_{0} + \ell\dot{\theta} \vec{y}_{1},$
 
-puis $\vec{a}(G/\mathcal{R} ) = \ddot{\lambda}\vec{y} + \ell\ddot{\theta}\vec{y} + \ell\dot{\theta}\bigl(-\dot{\theta}\vec{x} \bigr).$
+puis
+$\vec{a}(G/\mathcal{R} ) = \ddot{\lambda}\vec{y} + \ell\ddot{\theta}\vec{y} + \ell\dot{\theta}\bigl(-\dot{\theta}\vec{x} \bigr).$
 $\frac{0 0 1 1}{\vec a(G/\mathcal{R} ) = \lambda\ddot\vec y + \ell\theta\ddot\vec y - \ell\theta\dot^{2}\vec x}$
 
 $0 0 1 1$
@@ -1265,14 +1329,14 @@ dont on peut se passer.
 
 **Question 35**
 
-**Stratégie.** Le travail élémentaire est $\delta W = F\vec \cdot V\vec (G)dt$; projeter $\vec{x}_{0}$ sur la base mobile. Pour
+**Stratégie.** Le travail élémentaire est $\delta W = \vec{F} \cdot \vec{V} (G)dt$; projeter $\vec{x}_{0}$ sur la base mobile. Pour
 la conservativité, remonter à la définition : un champ de pesanteur uniforme dérive toujours d'une
 énergie potentielle.
 **Rédaction.** D'après la figure 7, $\vec{x}_{0}$ est dirigé vers le bas, donc $\vec{g} = g \vec{x}_{0}$ et le poids vaut $m\vec{g} =$
 $mg \vec{x}_{0}$. Avec $\vec{x}_{1} = cos\theta \vec{x}_{0} + sin\theta \vec{y}_{0}$ et $\vec{y}_{1} = -sin\theta \vec{x}_{0} + cos\theta \vec{y}_{0}$, on a $\vec{x}_{0} \cdot \vec{y}_{0} = 0$ et $\vec{x}_{0} \cdot \vec{y}_{1} = -sin\theta$.
-D'où $\left( \right)$
-
-$\delta W = m\vec{g} \cdot V\vec (G/\mathcal{R}_{0})dt = mg \left(\dot{\lambda} \vec{x}\{_{0}\}\cdot\{\vec{y}\}_{0}+\ell\dot{\theta} \vec{x}\{_{0}\}\cdot\{\vec{y}\}_{1}\right)dt,$
+D'où
+$\left( \right)$
+$\delta W = m\vec{g} \cdot \vec{V} (G/\mathcal{R}_{0})dt = mg \left(\dot{\lambda} \vec{x}\{_{0}\}\cdot\{\vec{y}\}_{0}+\ell\dot{\theta} \vec{x}\{_{0}\}\cdot\{\vec{y}\}_{1}\right)dt,$
 
 $\frac{=0}{\delta W = -mg\ell sin\theta d\theta}$
 $=-sin\theta$
@@ -1282,15 +1346,17 @@ Conservativité. On reconnaît une différentielle exacte : $\delta W = d\bigl(m
 $E_{p}(\theta) = -mg\ell cos\theta +$ cste
 
 Plus rigoureusement : le champ de pesanteur est uniforme et indépendant du temps, donc le poids
-$G$ dé.riIvcei toujours de l'énergie potentielle $E_{p} = -m\vec{g} \cdot -O-\rightarrow G +$ cste, qui ne dépend que de la position de
-
-$-m\vec{g} \cdot -O-\rightarrow G = -mg \vec{x}_{0} \cdot \bigl(\lambda\vec{y}_{0} + \ell\vec{x}_{1}\bigr) = -mg\ell cos\theta,$
+$--\rightarrow$
+dérive toujours de l'énergie potentielle $E_{p} = -m\vec{g} \cdot OG +$ cste, qui ne dépend que de la position de
+$G$. Ici
+$--\rightarrow \bigl( \bigr)$
+$-m\vec{g} \cdot OG = -mg \vec{x}_{0} \cdot \lambda\vec{y}_{0} + \ell\vec{x}_{1} = -mg\ell cos\theta,$
 
 la contribution de $\lambda$ étant nulle car $\vec{g} \perp \vec{y}_{0}$. **Le poids est donc conservatif**, et son énergie
 potentielle ne dépend même pas du mouvement du support. $\square$
 
 **Remarque.** En revanche, la tension du fil travaille ici, contrairement au pendule simple classique :
-$T\vec \cdot V\vec (G) = -T \vec{x}_{1} \cdot (\dot{\lambda}\vec{y}_{0} + \ell\dot{\theta}\vec{y}_{1}) = -T\dot{\lambda}sin\theta /= 0$ dès que le support bouge. La liaison pivot est
+$\vec{T} \cdot \vec{V} (G) = -T \vec{x}_{1} \cdot (\dot{\lambda}\vec{y}_{0} + \ell\dot{\theta}\vec{y}_{1}) = -T\dot{\lambda}sin\theta /= 0$ dès que le support bouge. La liaison pivot est
 parfaite, mais son point d'attache est mobile : un bilan énergétique naïf « la tension ne travaille pas
 » serait donc faux, ce qui explique que l'énoncé passe par le principe fondamental de la dynamique
 et non par un théorème de l'énergie.
@@ -1299,8 +1365,10 @@ et non par un théorème de l'énergie.
 piège : on est tenté de répondre « non, la force n'est pas conservative puisque le support bouge ».
 C'est faux. Le caractère conservatif est une propriété du champ de force (ici uniforme et stationnaire),
 pas des conditions aux limites du problème; le mouvement du support modifie la trajectoire, pas la
-mnpaaotrnucterreeqduqeeul $\vec{g}$'aoenfostracoecr.otLhmaopgrroéipnsaollnasàed $\vec{y}$ ic $ff_{0}$ o.émrLepanlècrteeemedanortnqrenueele $E$ ss $u^{p}$ rd $=$ elau$-$ xte $m$ fno $\vec{g}$ sri $\cdot$ co$-O$ e$-$ n $\rightarrow$ s $G$, —qeutiecetollneesltltearateevsaqtiullaeet,lteeensttedrulmeeceiomenntpr $\lambda$ leicpdiotiseinpmtaerqnautît,i
-
+$--\rightarrow$
+nature de la force. La réponse complète donne $E_{p} = -m\vec{g}\cdot OG$ et constate que le terme en $\lambda$ disparaît
+parce que $\vec{g}$ est orthogonal à $\vec{y}_{0}$. La remarque sur la tension, qui elle travaille, est le contrepoint qui
+montre qu'on a compris la différence entre les deux forces — et elle est attendue implicitement,
 puisque c'est ce qui empêche d'utiliser la conservation de l'énergie mécanique dans la suite.
 
 **Question 36**
@@ -1308,7 +1376,7 @@ puisque c'est ce qui empêche d'utiliser la conservation de l'énergie mécaniqu
 **Stratégie.** La tension est portée par $\vec{x}_{1}$ : c'est donc la projection du principe fondamental de la
 dynamique sur $\vec{x}_{1}$ qui l'isole (la projection sur $\vec{y}_{1}$, elle, l'élimine et donne l'équation du mouvement
 (4)).
-**Rédaction.** La masse $m$ est soumise à son poids $mg \vec{x}_{0}$ et à la tension du fil $T\vec = -T \vec{x}_{1}$ (avec
+**Rédaction.** La masse $m$ est soumise à son poids $mg \vec{x}_{0}$ et à la tension du fil $\vec{T} = -T \vec{x}_{1}$ (avec
 $T \geqslant 0$ : le fil ne peut que tirer $G$ vers $A$). Le principe fondamental de la dynamique dans le référentiel
 galiléen s'écrit $m\vec{a}(G/\mathcal{R}_{0}) = mg \vec{x}_{0} - T \vec{x}_{1}$.
 Projection sur $\vec{x}_{1}$. Avec Q34 et $\vec{y}_{0} \cdot \vec{x}_{1} = sin\theta$, $\vec{y}_{1} \cdot \vec{x}_{1} = 0$, $\vec{x}_{0} \cdot \vec{x}_{1} = cos\theta$ :
@@ -1335,7 +1403,7 @@ pendule simple.
 $\dot{\theta}$ n'est pas éliminable dans le cas général — le dire explicitement est plus valorisé que d'écrire une
 formule fausse en supprimant le terme centrifuge. La bonne réponse comporte donc trois éléments :
 le choix de la projection (sur $\vec{x}_{1}$, la seule direction où $T$ apparaît isolée), l'expression obtenue, et le
-protocole d'obtention de $\dot{\theta}$ par résolution de (4). L'erreur de signe sur le sens de $T\vec$ est la seconde
+protocole d'obtention de $\dot{\theta}$ par résolution de (4). L'erreur de signe sur le sens de $\vec{T}$ est la seconde
 source de perte de points : un fil tire, il ne pousse pas.
 
 **Question 37**
@@ -1380,7 +1448,8 @@ Solution générale. $\theta(t) = Acos(\omega t) + B sin(\omega t) + K sin(\Omeg
 Conditions initiales. $\theta(0) = A = 0$. Puis $\dot{\theta}(t) = B\omega cos(\omega t) + K\Omega cos(\Omega t)$ donne $\dot{\theta}(0) = B\omega +$
 $K\Omega = 0$, soit $B = -\frac{K\Omega}{\omega}$. Finalement
 
-$\theta(t) = \frac{\Gamma}{\omega^{2} - \Omega^{2}} \bigl(sin(\Omega t) - \frac{\Omega}{\omega} sin(\omega t)\bigr) = \frac{X\Omega^{2}}{g - \ell\Omega^{2}} \Bigl(sin(\Omega t) - \Omega\surd\frac{\ell}{g} sin\bigl(\surd\frac{g}{\ell} t\bigr)\Bigr)$
+$\bigl( \bigr) \Bigl( \surd \bigl(\surd \bigr)\Bigr)$
+$\theta(t) = \frac{\Gamma}{\omega^{2} - \Omega^{2}} sin(\Omega t) - \frac{\Omega}{\omega} sin(\omega t) = \frac{X\Omega^{2}}{g - \ell\Omega^{2}} sin(\Omega t) - \Omega \frac{\ell}{g} sin \frac{g}{\ell} t$
 
 $\square$
 
@@ -1403,10 +1472,11 @@ En posant $u(t) = tcos(\omega t)$ :
 $u^{\prime}(t) = cos(\omega t) - \omega tsin(\omega t), u^{\prime\prime}(t) = -2\omega sin(\omega t) - \omega^{2}tcos(\omega t),$
 
 donc $u^{\prime\prime} + \omega^{2}u = -2\omega sin(\omega t)$. Ainsi $\theta_{p} = \mu u$ convient pour $-2\mu\omega = \Gamma$, c'est-à-dire $\mu = -\frac{\Gamma}{2\omega}$.
-La solution générale est $\theta(t) = Acos(\omega\bigl(t)+B sin(\omega t)-\frac{\Gamma}{2\omega}tco\bigr)s(\omega t)$. Les conditions initiales donnent
-$\theta(0) = A = 0$, puis $\dot{\theta}(t) = B\omega cos(\omega t)-\frac{\Gamma}{2\omega} cos(\omega t)-\omega tsin(\omega t)$ et $\dot{\theta}(0) = B\omega-\frac{\Gamma}{2\omega} = 0$, soit $B = \frac{\Gamma}{2\omega^{2}}$.
+La solution générale est $\theta(t) = Acos(\omega t)+B sin(\omega t)-\frac{\Gamma}{2\omega}tcos(\omega t)$. Les conditions initiales donnent
+$\theta(0) = A = 0$, puis $\dot{\theta}(t) = B\omega cos(\omega t)-\frac{\Gamma}{2\omega}\bigl(cos(\omega t)-\omega tsin(\omega t)\bigr)$ et $\dot{\theta}(0) = B\omega-\frac{\Gamma}{2\omega} = 0$, soit $B = \frac{\Gamma}{2\omega^{2}}$.
 
-$\theta(t) = \frac{\Gamma}{2\omega^{2}}\Bigl(sin(\omega t) - \omega tcos(\omega t)\Bigr), \omega = \surd\frac{g}{\ell}, \Gamma = \frac{X\Omega^{2}}{\ell} = \frac{Xg}{\ell^{2}}$
+$\theta(t) = \frac{\Gamma}{2\omega^{2}} sin(\omega t) - \omega tcos(\omega t) , \omega = \frac{g}{\ell}, \Gamma = \frac{X\Omega^{2}}{\ell} = \frac{Xg}{\ell^{2}}$
+$\Bigl( \Bigr) \surd$
 
 $\square$
 
@@ -1423,7 +1493,8 @@ lignes et sécurise Q40.
 en $tcos(\omega t)$ non borné de l'autre. Conclure sur la validité du modèle.
 **Rédaction.** Cas $\Omega /= \omega$. La solution est une somme de deux sinusoïdes, donc **bornée** :
 
-$\vert\theta(t)\vert \leqslant \frac{\vert\Gamma\vert}{\vert\omega^{2} - \Omega^{2}\vert} \bigl(1 + \frac{\Omega}{\omega}\bigr)$ pour tout $t.$
+$\bigl( \bigr)$
+$\vert\theta(t)\vert \leqslant \frac{\vert\Gamma\vert}{\vert\omega^{2} - \Omega^{2}\vert} 1 + \frac{\Omega}{\omega}$ pour tout $t.$
 
 Le mouvement est quasi-périodique (périodique si et seulement si $\Omega/\omega \in \mathbb{Q}$). Deux comportements
 limites méritent d'être signalés :
@@ -1434,8 +1505,9 @@ ments, l'enveloppe de $\theta$ oscillant lentement à la pulsation $\frac{\vert\
 Cas $\Omega = \omega$ (résonance). Le terme $-\frac{\Gamma}{2\omega}tcos(\omega t)$ est un **terme séculaire** : l'amplitude croît
 linéairement avec le temps et $\theta$ n'est pas bornée. Le balancier s'amplifie indéfiniment.
 Conséquences.
-— Lnam'aesodtritvpieslrsugesmenveacnelatbe(slfetrou(tintlefmaaruetnedftrasacivttisdrqeuuveemunoxirddèàelell'':éeqdauuèas)t,qiqouunei( $\vert$ l4 $\theta$ im) $\vert$ cicteoesmrsaepitldèl't'êaet)mr,epepltietltu'iodtn,elàaa uldinneeépavlrauilsseauntriéogfinlnigdieéemtQoa3ui7st
-
+— La divergence est un artefact du modèle : dès que $\vert\theta\vert$ cesse d'être petit, la linéarisation de Q37
+n'est plus valable (il faudrait revenir à l'équation (4) complète), et l'on a de plus négligé tout
+amortissement (frottements visqueux de l'eau), qui limiterait l'amplitude à une valeur finie mais
 élevée.
 — Physiquement, le robot TRIX doit donc **éviter** que la pulsation de la houle soit voisine de sa
 $\frac{NA}{g/\ell}$
@@ -1490,16 +1562,18 @@ $\square$
 
 **Commentaire du correcteur.** La nuance décisive, et c'est elle qui donne son sens à toute la
 suite du sujet, est que ce développement est valable à $t$ fixé (ou uniformément sur tout intervalle
-bbdieoerntneémqudpeestlà'eamlpappqrsuo)e,xlimlmeala'itésino **p** on **a** n **s** cseé **u** cd **n** oé **i** ng **fo** srat **r** ad **m** tee **é** rd **m** aè,s **e** a **n** qp **t** urèe **s** s **u** $t$ Q **r** d4e $\mathbb{R}$ 6v,i:eqlnautemdleeajtlo'eorrarmdtireoenséddceuu $1$ lar$/$ ei $\delta$ rs.eteCdce'eovsnitetnieetxnadtc'uotenrmdfraeecnt $1$ te,lu'eértc $\vert$ hc $t\vert$'e,elslseti
-
+borné de temps), mais **pas uniformément sur** $\mathbb{R}$ : la majoration du reste contient un facteur $\vert t\vert$, si
+bien que l'approximation se dégrade dès que $t$ devient de l'ordre de $1/\delta$. C'est exactement l'échelle
+de temps à laquelle l'énoncé constatera, après Q46, que le terme séculaire devient d'ordre $1$, et c'est
 la raison d'être de la méthode de Poincaré–Lindstedt de III.2.2. Une copie qui écrit simplement
 « $\Omega \simeq \omega$ donc $cos2\Omega t \simeq cos2\omega t$ » obtient le résultat sans en voir la limite; le mot « montrer »
 demande les deux inégalités classiques.
 
 **Question 42**
 
-d $O$' $($ o $\delta$ r $S_{2}$ d$)$ **t** r **r** eg **a** r $0$ **t** â, **é** cp **g** eu **i** a **e** isu**.** rSfeaumcbtpsetluiatrcue $\delta$ erre $c\theta$ n $o^{\delta}s$ p $(=$ r $2$ é $\Omega\theta$ f $a^{0}t)$ c $+$ tpe $\delta$ au $\theta$ r $r^{1}$. $+coOs\left(2\delta\omega^{2})t)$ d $+$ an $O$ s $($ ( $\delta$ 6$)$),(Qut4il1i)seernqcuoen $\theta s^{0}$ taatnannutlequeexal'cetrermeuerntrelt'éoqmubaetioenn
-
+**Stratégie.** Substituer $\theta_{\delta} = \theta_{0}+\delta\theta_{1}+O\left(\delta^{2})$ dans (6), utiliser que $\theta_{0}$ annule exactement l'équation
+d'ordre $0$, puis remplacer $cos(2\Omega t)$ par $cos 2\omega t)+O(\delta)$ (Q41) en constatant que l'erreur retombe en
+$O(\delta^{2})$ grâce au facteur $\delta$ en préfacteur.
 **Rédaction.** On a $\theta_{\delta} = \theta_{0} + \delta\theta_{1} +_{\delta\rightarrow}O_{0}(\delta^{2})$ avec $\theta_{1}$ de classe $\mathscr{C}^{2}$, donc $\ddot{\theta_{\delta}} = \ddot{\theta_{0}} + \delta\ddot{\theta_{1}} +_{\delta\rightarrow}O_{0}(\delta^{2})$.
 
 Membre de gauche.
@@ -1535,10 +1609,12 @@ Avec $a = 2\omega t$ et $b = \omega t$ :
 $cos(2\omega t)cos(\omega t) = \frac{1}{2}\bigl[cos(\omega t) + cos(3\omega t)\bigr], cos(2\omega t)sin(\omega t) = \frac{1}{2}\bigl[sin(3\omega t) - sin(\omega t)\bigr].$
 
 En reportant dans l'équation (8) :
-$\ddot{\theta_{1}} + \omega^{2}\theta_{1} = -\omega^{2} \bigl[\frac{A}{2}\bigl(cos(3\omega t) + cos(\omega t)\bigr) + \frac{B}{2}\bigl(sin(3\omega t) - sin(\omega t)\bigr)\bigr],$
+$2 2 \bigl[ \bigr]$
+$\ddot{\theta_{1}} + \omega \theta_{1} = -\omega \frac{A}{2}\bigl(cos(3\omega t) + cos(\omega t)\bigr) + \frac{B}{2}\bigl(sin(3\omega t) - sin(\omega t)\bigr) ,$
 
-soit $\Bigl( \Bigr)$
-$\ddot{\theta_{1}}(t) + \omega^{2}\theta_{1}(t) = -\frac{\omega^{2}}{2} Acos(3\omega t) + Acos(\omega t) + B sin(3\omega t) - B sin(\omega t)$
+soit
+$\ddot{\theta_{1}}(t) + \omega \theta_{1}(t) = -\frac{\omega^{2}}{2} Acos(3\omega t) + Acos(\omega t) + B sin(3\omega t) - B sin(\omega t)$
+$2 \Bigl( \Bigr)$
 
 $\square$
 
@@ -1639,19 +1715,19 @@ Ordre $0$. $\theta_{0}(t) = Acos(\omega t) + B sin(\omega t)$ donne $\theta_{0}(
 
 $A = \Theta_{0}, B = 0, \theta_{0}(t) = \Theta_{0} cos(\omega t).$
 
-Ordre $1$. Avec $A = \Theta_{0}$ et $B = 0$, la solution particulière de Q45 devient $\theta_{1}(t) = \frac{\Theta0}{16} cos(3\omega t) -$
-$\widetilde$
-$\frac{\Theta0\omega}{4}tsin(\omega t)$. La solution générale de (8) est $\theta_{1} = \theta_{1} + \alpha cos(\omega t) + \beta sin(\omega t)$. Or
-$\widetilde$
-$\theta\widetilde_{1}(0) = \frac{\Theta_{0}}{16}, \dot{\theta}\widetilde_{1}(t) = -\frac{3\omega\Theta_{0}}{16} sin(3\omega t) - \frac{\Theta_{0}\omega}{4}\bigl(sin(\omega t) + \omega tcos(\omega t)\bigr) =\Rightarrow \dot{\theta}\widetilde_{1}(0) = 0.$
+Ordre $1$. Avec $A = \Theta_{0}$ et $B = 0$, la solution particulière de Q45 devient $\widetilde{\theta}_{1}(t) = \frac{\Theta0}{16} cos(3\omega t) -$
+$\frac{\Theta0\omega}{4}tsin(\omega t)$. La solution générale de (8) est $\theta_{1} = \widetilde{\theta}_{1} + \alpha cos(\omega t) + \beta sin(\omega t)$. Or
+
+$\widetilde{\theta}_{1}(0) = \frac{\Theta_{0}}{16}, \widetilde{\dot{\theta}}_{1}(t) = -\frac{3\omega\Theta_{0}}{16} sin(3\omega t) - \frac{\Theta_{0}\omega}{4}\bigl(sin(\omega t) + \omega tcos(\omega t)\bigr) =\Rightarrow \widetilde{\dot{\theta}}_{1}(0) = 0.$
 
 Les conditions $\theta_{1}(0) = 0$ et $\dot{\theta}_{1}(0) = 0$ donnent donc $\frac{\Theta0}{16} + \alpha = 0$ et $\beta\omega = 0$, soit $\alpha = -\frac{\Theta0}{16}$ et $\beta = 0$.
-Finalement $\bigl( \bigr)$
-$\theta_{1}(t) = \frac{\Theta_{0}}{16} cos(3\omega t) - cos(\omega t) - \frac{\Theta_{0}\omega}{4} tsin(\omega t),$
+Finalement
+$\theta_{1}(t) = \frac{\Theta_{0}}{16}\bigl(cos(3\omega t) - cos(\omega t)\bigr) - \frac{\Theta_{0}\omega}{4} tsin(\omega t),$
 
 d'où
 
-$\forall t \in \mathbb{R}, \theta_{\delta}(t) = \Theta_{0} cos(\omega t) + \delta \bigl(\frac{\Theta_{0}}{16}\bigl(cos(3\omega t) - cos(\omega t)\bigr) - \frac{\Theta_{0}\omega}{4} tsin(\omega t)\bigr) +_{\delta\rightarrow}O_{0}(\delta^{2})$
+$\bigl( \bigr) 2$
+$\forall t \in \mathbb{R}, \theta_{\delta}(t) = \Theta_{0} cos(\omega t) + \delta \frac{\Theta_{0}}{16}\bigl(cos(3\omega t) - cos(\omega t)\bigr) - \frac{\Theta_{0}\omega}{4} tsin(\omega t) +_{\delta\rightarrow}O_{0}(\delta )$
 
 $\square$
 
@@ -1660,8 +1736,9 @@ en deux temps qu'il ne faut pas confondre. Premier temps : les conditions initia
 pas sur $\theta_{0}$ seule; comme elles doivent être vraies pour tout $\delta$ petit, on les répartit ordre par ordre,
 ce qui donne $\theta_{1}(0) = 0$ et $\dot{\theta}_{1}(0) = 0$ — argument d'unicité du développement asymptotique qu'il
 faut nommer. Second temps : la solution de (8) trouvée en Q45 est une solution particulière ; si on
-Cfso'e'renmstucolle'netrfiernenautlere,.laoLnpelnureésspufrleétuqattuepsneatseli,staeettnisesflualeiitreeesc $\theta$ t $o^{1}$ dm $(0$ émt$)$ eec $=$ tlae $0$ bsleeutjiemitl mml'iéandndiqaiqtuueemelee:nlttaeerpmneteviét$-$ eri $fi^{\frac{\Theta0}{16}}$ coarn $c$ rt $o$ e $s$ c $\theta(t_{\delta}\omega$ i $($ o $0t$ n $\right)$ hd $=$ aur $\Theta$ m $r_{0}$ éossnuuilqtraultae.
-
+s'en contente, on ne peut pas satisfaire $\theta_{1}(0) = 0$ et il manque le terme $-\frac{\Theta0}{16} cos(\omega t\right)$ du résultat.
+C'est l'erreur la plus fréquente, et elle est détectable immédiatement en vérifiant $\theta_{\delta}(0 = \Theta_{0}$ sur la
+formule finale. Le résultat se lit ensuite comme le sujet l'indique : la petite correction harmonique
 en $3\omega$ est inoffensive, mais le terme séculaire $-\delta\frac{\Theta0\omega}{4}tsin(\omega t)$ cesse d'être une « petite correction »
 dès que $t \sim \frac{1}{\delta}$, ce qui ruine le développement — d'où la méthode suivante.
 
@@ -1673,7 +1750,9 @@ III.2.2 — Utilisation de la méthode de Poincaré–Lindstedt
 $tr(M)X + det(M)$.
 **Rédaction.** Posons, pour alléger,
 
-$u = \frac{\omega\delta}{4}, v = \Omega - \omega, M = \bigl(uv --uv\bigr).$
+$\bigl(u -v\bigr)$
+$u = \frac{\omega\delta}{4}, v = \Omega - \omega, M = .$
+$v -u$
 
 Alors $tr(M) = u - u = 0$ et $det(M) = u \times (-u) - (-v) \times v = v^{2} - u^{2}$. Le polynôme caractéristique
 vaut donc
@@ -1686,10 +1765,12 @@ $\lambda_{\pm} = \pm \frac{\omega\delta}{4} - (\Omega - \omega)^{2}$
 
 au sens suivant :
 $\sqrt{u^{2} - v^{2}}$
-— si $\vert\frac{\omega\delta}{4}\vert > \vert\Omega - \omega\vert$ : deux valeurs propres **réelles** distinctes $\pm r$ avec $r = > 0$;
-— si $\frac{\omega\delta}{4\surd}_{\frac{< \vert\Omega-}{v^{2} - u^{2}}}\omega\vert$ : deux valeurs propres **complexes conjuguées** purement imaginaires $\pm i\varphi$ avec
-— s $\varphi$ i $=\vert\frac{\omega\delta}{4}\vert = \vert\Omega - >\omega\vert0$:; $0$ est valeur propre double.
-
+— si $\frac{\omega\delta}{4} > \vert\Omega - \omega\vert$ : deux valeurs propres **réelles** distinctes $\pm r$ avec $r = > 0$;
+$\vert \vert$
+— si $\frac{\omega\delta}{4\surd} \omega\vert$ : deux valeurs propres **complexes conjuguées** purement imaginaires $\pm i\varphi$ avec
+$\frac{< \vert\Omega-}{v^{2} - u^{2}}$
+$\varphi = > 0$;
+— si $\vert\frac{\omega\delta}{4}\vert = \vert\Omega - \omega\vert$ : $0$ est valeur propre double.
 $\square$
 
 **Commentaire du correcteur.** Le piège est le calcul du déterminant : les termes anti-diagonaux
@@ -1705,7 +1786,8 @@ pas d'amortissement possible — cohérent avec l'absence de frottement dans le 
 
 **Stratégie.** Utiliser la condition nécessaire de diagonalisabilité dans $\mathcal{M}_{2}(\mathbb{R})$ : le polynôme caractéristique doit être scindé sur $\mathbb{R}$.
 
-$X^{2}$ **R** $+$ **é** $($ **d** $v^{2}$ **ac**$-$ **ti** $uo^{2}$ **n**$)$**.** nS'aupapuocsuonnes r $\vert a^{\frac{\omega\delta}{4}}$ ci $\vert$ ne $<$ ré $\vert\Omega$ ell$-$ e ( $\omega$ s $\vert$ o,mcm'eset-dà'-udnireca $\vert$ r $u$ r $\vert$ é $<$ et $\vert$ d $v$' $\vert$ u. nAlroéresl $v$ s $t^{2}$ ri$-$ ct $u$ e $m^{2}$ e $>$ nt $0$ peotsi $\chi$ t $i^{M}$ f). $(X$ O$)$ r $=$ si
+**Rédaction.** Supposons $\vert\frac{\omega\delta}{4}\vert < \vert\Omega - \omega\vert$, c'est-à-dire $\vert u\vert < \vert v\vert$. Alors $v^{2} - u^{2} > 0$ et $\chi_{M}(X) =$
+$X^{2} + (v^{2} - u^{2})$ n'a aucune racine réelle (somme d'un carré et d'un réel strictement positif). Or si
 
 $M$ était diagonalisable dans $\mathcal{M}_{2}(\mathbb{R})$, elle serait semblable à une matrice diagonale réelle $diag(\lambda_{1},\lambda_{2})$
 avec $\lambda_{1},\lambda_{2} \in \mathbb{R}$, et son polynôme caractéristique $(X-\lambda_{1})(X-\lambda_{2})$ serait scindé sur $\mathbb{R}$ : contradiction.
@@ -1730,22 +1812,24 @@ les trajectoires du système $\dot{X} = MX$ sont des ellipses, ce qui est exacte
 **Stratégie.** Deux valeurs propres complexes distinctes en dimension $2$ entraînent la diagonalisabilité dans $\mathcal{M}_{2}(\mathbb{C})$; il suffit ensuite d'exhiber $P$ pour être complet.
 
 $\sqrt{2 \bigl( \bigr)^{2}}$
-vvaallee **R** uurr **é** ss **d** pp **a** rr **c** oo **t** pp **i** rr **o** ee **n** ss**.** ddPeisot $M$ sinoncstsoens $\varphi$ te $=i$ s $\varphi$ t deita $(\Omega-$ go $i-$ n $\varphi$ a, $\omega$ lid$)$ siasb$-$ tilnec $d^{\frac{\omega\delta}{4}}$ teasnspu $\in\mathcal{M}$ is $\mathbb{R}$ qu $(^{\ast +}\mathbb{C}$ e($)\varphi$ b:ie$/=$ inl $0$ edx.éiUsfitnneiedcmoanract $\vert$ r $uP$ ic $\vert$ e $<\in$ d $G$ e $\vert vL\mathcal{M}\vert$). $(_{2}$ D $\mathbb{C}(\mathbb{C}$'$)$ a$)$ pterplèlosessQqéud4e7a,ntle $2$ s
-
+**Rédaction.** Posons $\varphi = (\Omega - \omega) - \frac{\omega\delta}{4} \in \mathbb{R}_{+}^{\ast}$ (bien défini car $\vert u\vert < \vert v\vert$). D'après Q47, les
+valeurs propres de $M$ sont $i\varphi$ et $-i\varphi$, distinctes puisque $\varphi /= 0$. Une matrice de $\mathcal{M}_{2}(\mathbb{C})$ possédant $2$
+valeurs propres distinctes est diagonalisable dans $\mathcal{M} (\mathbb{C})$ : il existe donc $P \in GL (\mathbb{C})$ telle que
 $\frac{2 2}{\bigl( \bigr)}\sqrt{\bigl( \bigr)^{2}}$
 
 $M = PDP , D = , \varphi = (\Omega - \omega) - \frac{\omega\delta}{4} \in \mathbb{R}$
 $-_{1} i\varphi 0 2$
 $0 -i\varphi$
 
-Détermination explicite de $P$. Pour la valeur propre $i\varphi$, $\bigl($ le s $v$ ystè $\bigr)$ me $(M - i\varphi I_{2})X =\bigl(0$ s $v$'écr $\bigr)$ it
-
+Détermination explicite de $P$. Pour la valeur propre $i\varphi$, le système $(M - i\varphi I_{2})X = 0$ s'écrit
+$\bigl( v \bigr) \bigl( v \bigr)$
 $(u - i\varphi)x - vy = 0$, dont une solution non nulle est $X_{+} =$ ; de même $X_{-} =$
 $u - i\varphi u + i\varphi$
 pour $-i\varphi$. On peut donc prendre
 
-$P = \bigl(u -vi\varphi u +vi\varphi\bigr), detP = v (u + i\varphi) - v (u - i\varphi) = 2iv\varphi /= 0$
-
+$\bigl( v v \bigr)$
+$P = , detP = v (u + i\varphi) - v (u - i\varphi) = 2iv\varphi /= 0$
+$u - i\varphi u + i\varphi$
 (car $\vert v\vert > \vert u\vert \geqslant 0$ donne $v /= 0$), ce qui confirme $P \in GL_{2}(\mathbb{C})$. $\square$
 
 **Commentaire du correcteur.** Il suffit en principe d'invoquer le critère « $n$ valeurs propres distinctes en dimension $n$ », et l'énoncé ne demande que l'existence de $P$. Mais donner $P$ explicitement
@@ -1759,15 +1843,17 @@ se reconstruisent à partir des solutions complexes.
 
 **Stratégie.** Changer d'inconnue par $Y = P^{-1}X$ pour découpler le système, résoudre les deux
 équations scalaires du premier ordre, puis revenir à $X = PY$ en majorant.
-clas **R** se **é** $\mathscr{C}$ **d** $a_{1}$. **ct** C **i** o **o** m **n.** mSeo $P$ it e $X$ stucnoensstoalnuttei,on réelle de (10), $\dot{X} = MX$. Posons $Y = P^{-1}X : \mathbb{R} \rightarrow \mathbb{C}^{2}$, de
+**Rédaction.** Soit $X$ une solution réelle de (10), $\dot{X} = MX$. Posons $Y = P^{-1}X : \mathbb{R} \rightarrow \mathbb{C}^{2}$, de
+classe $\mathscr{C}^{1}$. Comme $P$ est constante,
 
 $\dot{Y} = P^{-1}\dot{X} = P^{-1}MX = P^{-1}\bigl(PDP^{-1}\bigr)X = D P^{-1}X = DY.$
 
 Le système $\dot{Y} = DY$ est diagonal, donc découplé : en notant $Y = (y_{1},y_{2})^{\top}$,
 
-$\Bigl\{y\dot_{1}(\tau) = i\varphi y_{1}(\tau) =\Rightarrow \Bigl\{y_{1}(\tau) = y_{1}(0)e_{-i\varphi\tau}^{i\varphi\tau}$
-
-$y\dot_{2}(\tau) = -i\varphi y_{2}(\tau) y_{2}(\tau) = y_{2}(0)e .$
+$\Bigl\{ \Bigl\{ i_{\varphi\tau}$
+$\dot{y}_{1}(\tau) = i\varphi y_{1}(\tau) y_{1}(\tau) = y_{1}(0)e$
+$=\Rightarrow -_{i\varphi\tau}$
+$\dot{y}_{2}(\tau) = -i\varphi y_{2}(\tau) y_{2}(\tau) = y_{2}(0)e .$
 
 Puisque $\varphi \in \mathbb{R}$, $\vert e^{\pm i\varphi\tau}\vert = 1$ pour tout $\tau$, donc
 
@@ -1789,8 +1875,9 @@ $\frac{2\pi}{\varphi}$-périodiques en $\tau$ : l'amplitude module lentement (ba
 
 **Commentaire du correcteur.** Trois points de rigueur font la différence. (i) Justifier que $\dot{Y} =$
 $DY$ , ce qui exige que $P$ soit constante (une matrice de passage dépendant de $\tau$ ferait apparaître
-lu»'hnsyatpneosrtméhceèrsireseu $\vert$ p $u$ l'p $\vert$ inl $<$ éémg $\vert$ a $v$ el $\vert$ ni.tté(aiitirir)ei)aR.neg(viuie)lnaUiirretdieleissc $Y$ earmà $\vert e$ o $X^{i}t^{\varphi}e^{\tau}$ pl $\vert$'aa $=$ rrguu $1$ nm,eeemtnatd.jooOnranctairopanpprpeéxeclpieelrircaqituaeue:s $\varphi$ dsiirleaestc«ordnéocenllucs—i $X$ once'psethstybsotioqrnuuéteee,
-
+un terme supplémentaire). (ii) Utiliser $\vert e^{i\varphi\tau}\vert = 1$, et donc rappeler que $\varphi$ est réel — c'est toute
+l'hypothèse $\vert u\vert < \vert v\vert$. (iii) Revenir de $Y$ à $X$ par une majoration explicite : dire « donc $X$ est bornée
+» sans écrire l'inégalité triangulaire escamote l'argument. On appréciera aussi la conclusion physique,
 que le sujet appelle en Q52 : bornitude de $(x,y)$ équivaut à l'absence de résonance paramétrique.
 
 **Question 51**
@@ -1798,15 +1885,17 @@ que le sujet appelle en Q52 : bornitude de $(x,y)$ équivaut à l'absence de ré
 **Stratégie.** Refaire le raisonnement de Q49–Q50 dans le cas des valeurs propres réelles opposées :
 la matrice est alors diagonalisable dans $\mathcal{M}_{2}(\mathbb{R})$ et une exponentielle réelle croissante apparaît.
 
-**Rédaction.** Supposons $\vert\frac{\omega\delta}{4}\vert > \vert\Omega\sqrt{u^{2} - v^{2}}- \omega\vert$, soit $\vert u_{\frac{\vert > \vert v\vert. D'après Q}{\bigl( \bigr)^{2} 2}}$ 47, $M$ possède deux valeurs
-pyveracotpe $2$ ruevrssarlpéeeurlorlpsesrpedrsiosrptéirenelcsst $V$ desis $\pm,$ ti $V$ n $r$ catvteesel,cs $Mr$ qu $=$ eeslta dsoialugotinoan $=$ ligs $\surd$ aébnlé $e^{\frac{\omega\delta}{4}}$ radleand$-$ se $(\mathcal{M}$ ( $\Omega$ 1 $0_{2}-$) $(\mathbb{R}$ s $\omega$' $\right)$ éc:r $>$ iivl e $0$ e.xiCstoem $Q$ me $\in dGimL_{2}=(\mathbb{R}2)$ eettqdue'isl
-
-$+ -$
+**Rédaction.** Supposons $\vert\frac{\omega\delta}{4}\vert > \vert\Omega - \omega\vert$, soit $\vert u$ 47, $M$ possède deux valeurs
+$\sqrt{u^{2} - v^{2}} \surd\frac{\vert > \vert v\vert. D'après Q}{\bigl( \bigr)^{2} 2}$
+propres réelles distinctes $\pm r$ avec $r = = \frac{\omega\delta}{4} - (\Omega - \omega\right) > 0$. Comme $dim = 2$ et qu'il
+y a $2$ valeurs propres distinctes, $M$ est diagonalisable dans $\mathcal{M}_{2}(\mathbb{R}$ : il existe $Q \in GL_{2}(\mathbb{R})$ et des
+vecteurs propres réels $V_{+},V_{-}$ tels que la solution générale de (10) s'écrive
 
 $X(\tau) = c_{+} e^{r\tau} V_{+} + c_{-} e^{-r\tau} V_{-}, (c_{+},c_{-}) \in \mathbb{R}^{2}.$
 
 Dès que $c_{+} /= 0$ — ce qui est le cas pour toute condition initiale hors de la droite $Vect(V_{-})$, donc «
-gaéuntéermiqpusemphenytsiq»u—e $\tau$, $\Vert=X\delta(t\tau$:$)\Vert \rightarrow +\infty$ quand $\tau \rightarrow +\infty$, et ce de façon **exponentielle**. En revenant
+génériquement » —, $\Vert X(\tau)\Vert \rightarrow +\infty$ quand $\tau \rightarrow +\infty$, et ce de façon **exponentielle**. En revenant
+au temps physique $\tau = \delta t$ :
 
 $\sqrt{\bigl( \bigr)^{2} 2}$
 $\Vert X\Vert \sim \vert c_{+}\vert\Vert V_{+}\Vert e^{r\delta t}$ avec $r\delta = \delta \frac{\omega\delta}{4} - (\Omega - \omega) > 0 :$
@@ -1816,15 +1905,17 @@ instabilité, résonance paramétrique.
 $\sqrt{x^{2} + y^{2}}$
 Physiquement, l'amplitude du roulis $2$ croît exponentiellement : le robot s'écarte de sa
 position d'équilibre et finit par dépasser l'angle de chavirement $\theta_{C}$ de la partie I.
-nboonrnCnéa.usLllleaim,fdritooenn.tcSièinr $\vert$ o $e^{\frac{\omega\delta}{4}}$ nap $\vert$ dp $=$ iaagr $\vert$ ot $\Omega$ ine$-$ anlt $\omega$ isd $\vert$ ao(benltec, $M$ aeut$/=$ d $X$ o $0($ m) $\tau$,a$)0$ in $=$ eest $($ i $I$ n $v_{2}$ sat $+$ laebu $\tau$ lre $M$ p. r$)$ o $X$ p $($ r $0$ e$)$ dcoruobîtleleinté $M$ ai $r^{2}$ e $=$ me $0$ n:t $M$—etsotunjoiluprostennot $\square$ ne
+Cas limite. Si $\vert\frac{\omega\delta}{4}\vert = \vert\Omega-\omega\vert$ (et $M /= 0$), $0$ est valeur propre double et $M^{2} = 0$ : $M$ est nilpotente
+non nulle, donc non diagonalisable, et $X(\tau) = (I_{2} + \tau M)X(0)$ croît linéairement — toujours non
+borné. La frontière appartient donc au domaine instable. $\square$
 
 **Commentaire du correcteur.** La question, formulée en « préciser ce qu'il advient », attend
 une réponse structurée : nature des valeurs propres, forme des solutions, conclusion de stabilité, et
 retour au temps physique. Deux nuances valorisées. D'abord la restriction « génériquement » : il
 existe bien des conditions initiales, celles portées par $Vect(V_{-})$, pour lesquelles la solution tend vers
 $0$; mais toute perturbation, si petite soit-elle, en fait sortir — c'est la définition même de l'instabilité.
-EstnasbuiliitteéldeecQas52frdonotitièdroen $\vert$ c $u\vert$ p $=$ ort $\vert v$ er $\vert$,ssuoruuvneentinoéugballiiét,éosùtrilcatec.roEinssfiann,clee dtaeuvxiendte lcirnoéiasisraenc:ela $r\delta$ coenstclmusaioxnimdael
-
+Ensuite le cas frontière $\vert u\vert = \vert v\vert$, souvent oublié, où la croissance devient linéaire : la conclusion de
+stabilité de Q52 doit donc porter sur une inégalité stricte. Enfin, le taux de croissance $r\delta$ est maximal
 pour $\Omega = \omega$ exactement, où il vaut $\frac{\omega\delta^{2}}{4}$ : c'est le cœur de la « langue d'instabilité » de Mathieu.
 
 **Question 52**
@@ -1833,7 +1924,8 @@ pour $\Omega = \omega$ exactement, où il vaut $\frac{\omega\delta^{2}}{4}$ : c'
 de $\omega$, puis confronter ce résultat au cahier des charges du robot.
 **Rédaction.** En rassemblant Q50 et Q51 (avec $\delta > 0$, paramètre de perturbation) :
 
-stabilité $\Leftarrow\Rightarrow \vert\Omega - \omega\vert > \frac{\omega\delta}{4} \Leftarrow\Rightarrow \Omega \in/ \bigl[ \omega \bigl(1 - \frac{\delta}{4}\bigr), \omega \bigl(1 + \frac{\delta}{4}\bigr) \bigr], \omega = \surd\frac{g}{\ell}$
+$\bigl[ \bigl( \bigr) \bigl( \bigr) \bigr] \surd$
+stabilité $\Leftarrow\Rightarrow \vert\Omega - \omega\vert > \frac{\omega\delta}{4} \Leftarrow\Rightarrow \Omega \in/ \omega 1 - \frac{\delta}{4} , \omega 1 + \frac{\delta}{4} , \omega = \frac{g}{\ell}$
 
 Autrement dit, le robot est **stable pour toutes les pulsations d'excitation situées hors d'une**
 **bande étroite**, centrée sur sa pulsation propre $\omega$ et de demi-largeur relative $\frac{\delta}{4}$ ; il est **instable à**
@@ -1842,8 +1934,8 @@ Autrement dit, le robot est **stable pour toutes les pulsations d'excitation sit
 Conclusion sur l'emploi du robot NATRIX.
 — Il n'est **pas** utilisable en toutes situations de navigation : il existe des états de mer — ceux dont
 la pulsation de modulation tombe dans la bande ci-dessus — pour lesquels la stabilisation passive
-jéacmhoauise., quelle que soit la petitesse de $\delta$. La bande se rétrécit quand $\delta \rightarrow 0$, mais elle ne disparaît
-
+échoue, quelle que soit la petitesse de $\delta$. La bande se rétrécit quand $\delta \rightarrow 0$, mais elle ne disparaît
+jamais.
 — La divergence est toutefois lente : le temps caractéristique de croissance est $\frac{1}{r\delta} \geqslant \frac{4}{\omega\delta^{2}}$, très grand
 devant la période propre puisque $\delta$ est petit. Il reste donc du temps pour agir.
 — C'est précisément le rôle de l'asservissement de la partie I : en actionnant les flotteurs des modules

@@ -50,7 +50,8 @@ mécaniquement Q48 et Q49.
 Données : $V = 8,0$ L, $V_{eau} = 1,0$ L, $\theta_{0} = 20^{\circ}$ C ( $T_{0} = 293$ K), $P_{0} = 1$ atm $\simeq 1,0$ bar, $M =$
 $18$ g $\cdot$ mo $l^{-1}$, $\rho = 1$ kg $\cdot L^{-1}$, $R = 8,31$ J $\cdot K^{-1}\cdot$ mo $l^{-1}$, et la relation de Duperray
 
-$P_{s}(\theta) = P_{0} \bigl(\frac{\theta}{100}\bigr)^{4} , \theta$ en $\circ C.$
+$\bigl( \bigr)^{4} \circ$
+$P_{s}(\theta) = P_{0} \frac{\theta}{100} , \theta$ en $C.$
 
 Le volume gazeux vaut $V_{gaz} = V - V_{eau} = 7,0$ L.
 
@@ -62,7 +63,8 @@ Duperray.
 **Rédaction.** Sous une pression extérieure $P_{0} = 1$ atm, l'eau bout à la température $\theta_{eb}$ telle que
 $P_{s}(\theta_{eb}) = P_{0}$, soit
 
-$P_{0} \bigl(\frac{\theta_{eb}}{100}\bigr)^{4} = P_{0} \Leftarrow\Rightarrow \bigl(\frac{\theta_{eb}}{100}\bigr)^{4} = 1 \Leftarrow\Rightarrow \theta_{eb} = 100^{\circ}C.$
+$\bigl( \bigr)^{4} \bigl( \bigr)^{4} \circ$
+$P_{0} \frac{\theta_{eb}}{100} = P_{0} \Leftarrow\Rightarrow \frac{\theta_{eb}}{100} = 1 \Leftarrow\Rightarrow \theta_{eb} = 100 C.$
 
 $\theta_{eb} = 100^{\circ}C (T_{eb} = 373 K)$
 
@@ -82,11 +84,13 @@ réinjecte cette pression dans la relation de Duperray, en résolvant en $\theta
 **Rédaction.** En régime de fonctionnement, la soupape maintient à l'intérieur de la cocotte une
 pression $P = P_{0} + \Delta P$. L'eau y bout donc à la température $\theta_{1}$ telle que $P_{s}(\theta_{1}) = P_{0} + \Delta P$ :
 
-$P_{0} \bigl(\frac{\theta_{1}}{100}\bigr)^{4} = P_{0} + \Delta P =\Rightarrow \theta_{1} = 100\bigl(\frac{P_{0} + \Delta P}{P_{0}}\bigr)^{1/4} .$
+$\bigl( \bigr)^{4} \bigl( \bigr)^{1/4}$
+$P_{0} \frac{\theta_{1}}{100} = P_{0} + \Delta P =\Rightarrow \theta_{1} = 100 \frac{P_{0} + \Delta P}{P_{0}} .$
 
 Numériquement, avec $P_{0} = 1,0$ bar et $\Delta P = 1,0$ bar : $\theta_{1} = 100 \times 2^{1/4} = 100 \times 1,189$, soit
 
-$\theta_{1} = 100\bigl(1 + \frac{\Delta P}{P_{0}}\bigr)^{1/4} \simeq 1,19 \times 10^{2 \circ}C (T_{1} \simeq 392 K)$
+$\bigl( \bigr)^{1/4} 2 \circ$
+$\theta_{1} = 100 1 + \frac{\Delta P}{P_{0}} \simeq 1,19 \times 10 C (T_{1} \simeq 392 K)$
 
 $\square$
 
@@ -231,14 +235,14 @@ champ. Une copie qui fait ce lien gagne beaucoup. Piège de forme : donner $\lam
 **Rédaction.** L'antenne émet à une fréquence unique et bien déterminée $f = 3$ GHz : le spectre de
 l'onde se réduit à une seule composante, l'onde est donc monochromatique (« d'une seule couleur », au
 sens d'une seule fréquence). Les champs associés dépendent du temps selon une fonction sinusoïdale
-du type $E\vec(M,t) = E\vec_{0} cos(\omega t -\vec k \cdot\vec{r} + \varphi)$ avec $\omega = 2\pi f = 1,9 \times 10^{10}$ rad $\cdot s^{-1}$ : l'onde est sinusoïdale.
+du type $\vec{E}(M,t) = \vec{E}_{0} cos(\omega t -\vec{k} \cdot\vec{r} + \varphi)$ avec $\omega = 2\pi f = 1,9 \times 10^{10}$ rad $\cdot s^{-1}$ : l'onde est sinusoïdale.
 
 une seule fréquence $f \Rightarrow$ monochromatique$;$ dépendance en $cos(\omega t + \varphi) \Rightarrow$ sinusoïdale
 
 $\square$
 
 **Commentaire du correcteur.** Attention à ne pas confondre monochromatique et polarisée (qui
-concerne la direction de $E\vec$), ni avec plane (qui concerne la géométrie des surfaces d'onde). Une onde
+concerne la direction de $\vec{E}$), ni avec plane (qui concerne la géométrie des surfaces d'onde). Une onde
 rigoureusement monochromatique est une idéalisation : un train d'onde de durée finie $\Delta t$ possède
 une largeur spectrale $\Delta f \sim 1/\Delta t$. Le mentionner est un plus, à condition de ne pas s'y perdre : la
 question vaut peu de points et doit être expédiée en trois lignes.
@@ -250,9 +254,9 @@ la deuxième loi de Newton sur $\vec{e}_{x}$ en sommant les trois forces donnée
 **Rédaction.** Système : l'électron, ponctuel, de masse $m$ et de charge $q = -e$. Référentiel : celui
 du noyau fixe, supposé galiléen. Bilan des forces (le poids est négligé) :
 
-$F\vec_{las} = -kx\vec{e}_{x}, F\vec_{fr} = -\frac{m}{\tau} \frac{dx}{dt} \vec{e}_{x}, F\vec_{lec} = qE_{0} cos(\omega t)\vec{e}_{x}.$
+$\vec{F}_{las} = -kx\vec{e}_{x}, \vec{F}_{fr} = -\frac{m}{\tau} \frac{dx}{dt} \vec{e}_{x}, \vec{F}_{lec} = qE_{0} cos(\omega t)\vec{e}_{x}.$
 
-La deuxième loi de Newton $m\frac{d^{2}\vec r}{dt^{2}} = \sum F\vec$, projetée sur $\vec{e}_{x}$, donne
+La deuxième loi de Newton $m\frac{d^{2}\vec r}{dt^{2}} = \sum\vec{F}$, projetée sur $\vec{e}_{x}$, donne
 
 $m\frac{d^{2}x}{dt^{2}} = -kx - \frac{m}{\tau} \frac{dx}{dt} + qE_{0} cos(\omega t),$
 
@@ -262,15 +266,15 @@ $m\frac{d^{2}x}{dt^{2}} + \frac{m}{\tau} \frac{dx}{dt} + kx = qE_{0} cos(\omega 
 
 $\square$
 
-$F\vec_{lec}$
-$\oplus$ **électron** $F\vec lqas= -e$**, masse** $m$
+$\vec{F}_{lec}$
+$\oplus$ **électron** $\vec{F}lqas= -e$**, masse** $m$
 $x$
 $O$ **: noyau**
 $\frac{+e (fixe) \vec}{x(t)}Ffr$
 
 **Commentaire du correcteur.** Trois exigences de rédaction, souvent négligées, sont attendues :
 préciser le système, le référentiel et sa nature galiléenne. Sur le fond, le piège est le signe de la charge :
-la force électrique s'écrit $qE\vec$ avec $q = -e < 0$, donc l'électron est poussé dans le sens **opposé** au
+la force électrique s'écrit $q\vec{E}$ avec $q = -e < 0$, donc l'électron est poussé dans le sens **opposé** au
 champ. Beaucoup de copies écrivent $+eE_{0} cos(\omega t)$; l'erreur ne change pas l'amplitude $A_{m}$ (question
 11) mais décale la phase $\varphi$ de $\pi$. Ne pas oublier non plus que les forces de rappel et de frottement
 s'écrivent avec un signe $-$ **déjà inclus** dans l'énoncé : les recopier avec un signe supplémentaire est
@@ -279,7 +283,7 @@ une faute grave (l'oscillateur deviendrait instable).
 **Question 9**
 
 **Stratégie.** Diviser par $m$ et identifier la forme canonique de l'oscillateur harmonique amorti
-forcé, $x\ddot + \frac{\omega0}{Q}x\dot + \omega_{0}^{2}x = f(t)$.
+forcé, $\ddot{x} + \frac{\omega0}{Q}\dot{x} + \omega_{0}^{2}x = f(t)$.
 
 **Rédaction.** En divisant l'équation précédente par $m$ :
 
@@ -293,9 +297,9 @@ $\frac{d^{2}x}{dt^{2}} + \frac{\omega_{0}}{Q} \frac{dx}{dt} + \omega_{0}x = \fra
 
 $\square$
 
-**Commentaire du correcteur.** La « forme canonique » suppose un coefficient $1$ devant $x\ddot$ :
+**Commentaire du correcteur.** La « forme canonique » suppose un coefficient $1$ devant $\ddot{x}$ :
 oublier de diviser par $m$ est l'erreur la plus fréquente. On peut aussi écrire le terme d'amortissement
-$2\lambda x\dot$ avec $\lambda = 1/(2\tau)$, mais la forme avec $Q$ est préférable ici car $\tau$ est déjà un temps : $Q = \omega_{0}\tau$
+$2\lambda\dot{x}$ avec $\lambda = 1/(2\tau)$, mais la forme avec $Q$ est préférable ici car $\tau$ est déjà un temps : $Q = \omega_{0}\tau$
 compare la durée d'amortissement à la période propre, et le lecteur voit immédiatement que $Q \gg 1$
 correspond à un oscillateur peu amorti.
 
@@ -304,7 +308,7 @@ correspond à un oscillateur peu amorti.
 **Stratégie.** La pulsation propre est celle des oscillations libres non amorties : on annule le frottement et l'excitation, et on reconnaît l'équation de l'oscillateur harmonique. Une vérification dimensionnelle confirme.
 
 **Rédaction.** En l'absence de frottement ( $1/\tau = 0$) et d'excitation ( $E_{0} = 0$), l'équation se réduit
-à $x\ddot+ \frac{k}{m}x = 0$, équation de l'oscillateur harmonique dont les solutions sont sinusoïdales de pulsation
+à $\ddot{x}+ \frac{k}{m}x = 0$, équation de l'oscillateur harmonique dont les solutions sont sinusoïdales de pulsation
 
 $\omega_{0}$ telle que $\omega_{0}^{2} = k/m$ :
 $\surd$
@@ -331,18 +335,20 @@ représentée par $\frac{qE_{0}}{m}e^{j\omega t}$. En régime permanent (le rég
 
 la dérivation temporelle revient à multiplier par $j\omega$ :
 
-$\bigl(-\omega^{2} + \frac{j\omega}{\tau} + \omega_{0}^{2}\bigr)X = \frac{qE_{0}}{m} =\Rightarrow X = \frac{qE_{0}/m}{\bigl(\omega^{2} - \omega^{2}\bigr) + j}_{\frac{\omega}{\tau}}.$
-
-$0$
+$\bigl( 2 2\bigr)$
+$-\omega + \frac{j\omega}{\tau} + \omega_{0} X = \frac{qE_{0}}{m} =\Rightarrow X = \frac{qE_{0}/m}{\bigl(\omega^{2} - \omega^{2}\bigr) + j}.$
+$0 \frac{\omega}{\tau}$
 
 En prenant le module (avec $q = -e$, donc $\vert q\vert = e$) :
 
-$A_{m} = \vert X\vert = \surd_{\frac{eE_{0}/m}{\bigl( 2 2\bigr)^{2}}}$
+$A_{m} = \vert X\vert = \frac{eE_{0}/m}{\bigl( 2 2\bigr)^{2}}$
+$\surd$
 $\omega_{0} - \omega + \frac{\omega^{2}}{\tau^{2}}$
 
-edt'oeùn prenant l'argument, $\phi = arg(qE_{0}/m)-arg\bigl(\omega_{0}^{2} - \omega^{2} + j\omega/\tau\bigr)$. Comme $q < 0$, $arg(qE_{0}/m) = \pi$,
-
-$\phi = \pi - arctan\bigl(\frac{\omega/\tau}{\omega^{2} - \omega^{2}}\bigr) [$ modulo $2\pi],$ pour $\omega < \omega_{0}$
+et en prenant l'argument, $\phi = arg(qE_{0}/m)-arg\bigl(\omega_{0}^{2} - \omega^{2} + j\omega/\tau\bigr)$. Comme $q < 0$, $arg(qE_{0}/m) = \pi$,
+d'où
+$\bigl( \bigr)$
+$\phi = \pi - arctan \frac{\omega/\tau}{\omega^{2} - \omega^{2}} [$ modulo $2\pi],$ pour $\omega < \omega_{0}$
 
 $\frac{0}{: A est l'amplitude de l'élongation en régime si}$
 Noms de ces termes $m$ **nusoïdal forcé** (ou
@@ -351,7 +357,7 @@ $\square$
 
 Cas du four à micro-ondes : ici $\omega \ll \omega_{0}$ et $\omega/\tau \ll \omega_{0}^{2}$, d'où $A_{m} \simeq eE_{0}/(m\omega_{0}^{2}) = eE_{0}/k$ et $\phi \simeq \pi$ :
 l'électron suit le champ quasi instantanément, en opposition de phase avec lui (il est de charge
-négative). Le dipôle induit $\vec{p} = qx\vec{e}_{x}$ est donc en phase avec $E\vec$, et le léger retard dû au frottement ( $\phi$
+négative). Le dipôle induit $\vec{p} = qx\vec{e}_{x}$ est donc en phase avec $\vec{E}$, et le léger retard dû au frottement ( $\phi$
 un peu inférieur à $\pi$) est précisément ce qui produit la dissipation, donc l'échauffement de l'aliment.
 
 $Q = 5$
@@ -368,9 +374,9 @@ $0 0.5 1 1.5 2 2.5$
 $\omega/\omega_{0}$
 
 **Commentaire du correcteur.** La méthode complexe doit être énoncée : dire qu'on cherche
-$x$ lsaig $=$ snoe $R$ lud $e$ te $($ i $o_{\frac{x}{q}}$ n$)$.dpTaanrrostiislcauppliièhègraeessee..n((ii)ri)éOgÉiumcbreliirepere $\phi$ rqmu $=$ ea$-$ n $A$ e $a_{m}$ n $r$ t $c$ e $t$ ss $a$ ot $n$ up $($ s$.$ af$.$ ro$.)$ rcmosnaevncesondmtiisopcnluetxpeeor,silqteiuvseeig, $d$ nc$/$ ee $d$ d $t$ qeu $\rightarrow$ i $\omega o_{2}j$ b$-\omega$ li,g $\omega$ e $e_{2}$ tà:sulraerptfooounrttcetqrioulnee
-
-$0$
+la solution particulière en régime permanent sous forme complexe, que $d/dt \rightarrow j\omega$, et surtout que
+$x = Re(_{\frac{x}{q}})$. Trois pièges. (i) Oublier que $A_{m}$ est par convention positive, ce qui oblige à reporter le
+signe de dans la phase. (ii) Écrire $\phi = -arctan(...)$ sans discuter le signe de $\omega_{0}^{2} - \omega^{2}$ : la fonction
 $arctan$ ne couvre que $] - \pi/2,\pi/2[$, or le déphasage balaie tout un intervalle de largeur $\pi$ q $\surd$ u nd
 $\frac{a}{2}$
 $\frac{e 0 à +\infty. (i}{1 - 1/(2Q^{2})}$
@@ -390,8 +396,9 @@ par agitation thermique (collisions entre molécules, vibrations du réseau — 
 conduction dans le vide).
 — Il est spontanément dirigé des zones chaudes vers les zones froides, conformément au deuxième
 principe : c'est un phénomène irréversible, générateur d'entropie.
-— Itlheesrtmdiqéucreit(epnarWla $\cdot$ m **l** $o_{-}i_{1}$ **d** $\cdot$ K $e_{-}F_{1}$ **o**) **u**; **r** le **ie** s **r** ig $\vec{\jmath_{t}}n_{h}$ e $=--$ tr $\lambda$ ad$-g-$ u $ra\rightarrow$ it $d$ p $T$ r,élciinsééamireentetlelopcoailne,topùré $\lambda$ cé $>$ de $0$ nte.st la conductivité
-
+$--\rightarrow$
+— Il est décrit par la **loi de Fourier** $\vec{\jmath_{t}}_{h} = -\lambda gradT$, linéaire et locale, où $\lambda > 0$ est la conductivité
+thermique (en W $\cdot m^{-1}\cdot K^{-1}$); le signe $-$ traduit précisément le point précédent.
 — C'est un phénomène diffusif : le temps caractéristique varie comme le carré de la distance ( $\tau =$
 $L^{2}/D_{th}$), et non linéairement. La conduction est donc très efficace à petite échelle et très lente à
 grande échelle.
@@ -433,7 +440,8 @@ $m = \rho V = \rho \cdot \frac{4}{3}\pi R^{3} \propto R^{3}.$
 
 En comparant les deux préparations, de masses $m$ et $2m$ :
 
-$\frac{2m}{m} = \bigl(\frac{R_{2}}{R_{1}}\bigr)^{3} = 2 =\Rightarrow R_{2} = 2^{1/3}R_{1} \simeq 1,26R_{1}$
+$\bigl( \bigr)^{3} 1_{/3}$
+$\frac{2m}{m} = \frac{R_{2}}{R_{1}} = 2 =\Rightarrow R_{2} = 2 R_{1} \simeq 1,26R_{1}$
 
 $\square$
 
@@ -450,7 +458,8 @@ cœur : $\Delta t \propto R^{2}/D_{th}$, avec $D_{th}$ identique pour les deux p
 la longueur caractéristique $L = R$; le temps de cuisson est donc $\Delta t = R^{2}/D_{th}$. Les deux préparations
 étant de même nature, $D_{th}$ est commun, d'où
 
-$\frac{\Delta t_{2}}{\Delta t_{1}} = \bigl(\frac{R_{2}}{R_{1}}\bigr)^{2} = \Bigl(2^{1/3}\Bigr)^{2} = 2^{2/3}.$
+$\bigl( \bigr)^{2} \Bigl( 1_{/3}\Bigr)2 2_{/3}$
+$\frac{\Delta t_{2}}{\Delta t_{1}} = \frac{R_{2}}{R_{1}} = 2 = 2 .$
 
 $\Delta t_{2} = 2^{a} \Delta t_{1}$ avec $a = \frac{2}{3} \simeq 0,67, 2^{2/3} \simeq 1,59$
 
@@ -567,8 +576,10 @@ $0 \tau th 2\tau_{th} 3\tau_{th} 4\tau_{th} 5\tau_{th}$
 
 $t$
 
-La courbe part de $T_{i}$ à $t = 0$ avec une pente initiale $\bigl(\frac{dT}{dt}\bigr)_{0} = \frac{T_{f} - T_{i}}{\tau_{th}} > 0$, croît de façon monotone
+La courbe part de $T_{i}$ à $t = 0$ avec une pente initiale $\frac{dT}{dt} = \frac{T_{f} - T_{i}}{\tau_{th}} > 0$, croît de façon monotone
+$\bigl( \bigr)$
 
+$0$
 et concave, et tend asymptotiquement vers $T_{f}$ sans jamais l'atteindre. La tangente à l'origine coupe
 l'asymptote à $t = \tau_{th}$ ; à $t = 5\tau_{th}$ l'écart résiduel ne vaut plus que $0,7\%$ de l'écart initial. $\square$
 
@@ -588,13 +599,15 @@ $T(\Delta t) = T_{f} - (T_{f} - T_{i})e^{-\Delta t/\tau_{th}} \Leftarrow\Rightar
 
 En passant au logarithme népérien (l'argument est bien dans $]0,1]$ puisque $T_{i} \leq T(\Delta t) < T_{f}$) :
 
-$\Delta t = \tau_{th} ln\bigl(\frac{T_{f} - T_{i}}{T_{f} - T(\Delta t)}\bigr) = \frac{mc}{hS} ln\bigl(\frac{T_{f} - T_{i}}{T_{f} - T(\Delta t)}\bigr)$
+$\Delta t = \tau_{th} ln \frac{T_{f} - T_{i}}{T_{f} - T(\Delta t)} = \frac{mc}{hS} ln \frac{T_{f} - T_{i}}{T_{f} - T(\Delta t)}$
+$\bigl( \bigr) \bigl( \bigr)$
 
 $\square$
 
 **Commentaire du correcteur.** Bien vérifier le sens de la fraction : le numérateur doit être le
-**p** $T$ d **l** é $($ **u** f $\Delta$ **s** au $t$ **g**$)$ t **ra** s $\rightarrow$ **n** tr **d** u $T$ c $d_{f}$ teu:srevdliesdueerxlléaacacturetmiss,spopénroauàtrubrqaeussedeuletefolmougpraéerrilatlethu-mmreeê.msPoeiiètdgepemonsauitnmidf.éerrOiaqniutenuo:ntleatreafmoqrpmuseuinl $\Delta$ efi $t$ nesi $\rightarrow$,t cter $+$ èqs $\infty$ usieqneussaitbnlldee
-
+**plus grand** des deux écarts, pour que le logarithme soit positif. On notera que $\Delta t \rightarrow +\infty$ quand
+$T(\Delta t) \rightarrow T_{f}$ : viser la température du four elle-même demanderait un temps infini, ce qui est le
+défaut structurel de la cuisson à basse température. Piège numérique : la formule est très sensible
 à $T_{f} - T(\Delta t)$, écart de deux grandeurs proches — d'où l'intérêt culinaire d'un four nettement plus
 chaud que la cible.
 
@@ -604,18 +617,20 @@ chaud que la cible.
 l'intégrale d'une exponentielle est immédiate.
 **Rédaction.** D'après Q18, $T_{f}-T(t) = (T_{f}-T_{i})e^{-t/\tau_{th}}$, donc $\Phi_{cc}(t) = hS(T_{f}-T_{i})e^{-t/\tau_{th}}$. L'énergie
 thermique reçue pendant $\Delta t$ vaut
-$Q = \int_{0}^{\Delta t} \Phi_{cc}(t)dt = hS (T_{f} - T_{i})\int_{0}^{\Delta t} e^{-t/\tau_{th}}dt = hS (T_{f} - T_{i})\tau_{th} \Bigl(1 - e^{-\Delta t/\tau_{th}}\Bigr).$
+$Q = \int_{0}^{\Delta t} \Phi_{cc}(t)dt = hS (T_{f} - T_{i})\int_{0}^{\Delta t} e dt = hS (T_{f} - T_{i})\tau_{th} 1 - e .$
+$-_{t/\tau_{th}} \Bigl( -_{\Delta t/\tau_{th}}\Bigr)$
 
 Comme $hS \tau_{th} = hS \cdot \frac{mc}{hS} = mc$ :
 
-$Q = mc(T_{f} - T_{i})\Bigl(1 - e^{-hS\Delta t/(mc)}\Bigr)$
+$\Bigl( -_{hS\Delta t/(mc)}\Bigr)$
+$Q = mc(T_{f} - T_{i}) 1 - e$
 
 $\square$
 
 Contrôle. On peut retrouver ce résultat sans intégrale : le premier principe entre $0$ et $\Delta t$ donne
 directement $Q = \Delta U = mc(T(\Delta t) - T_{i})$, et en remplaçant $T(\Delta t)$ par son expression on retombe
-spuorurlapmorêtmeretfoourtmluelec.orPpasrdaeill $T$ euràs $TQ$. $\rightarrow mc(T_{f} - T_{i})$ quand $\Delta t \rightarrow \infty$ : c'est bien l'énergie nécessaire
-$i f$
+sur la même formule. Par ailleurs $Q \rightarrow mc(T_{f} - T_{i})$ quand $\Delta t \rightarrow \infty$ : c'est bien l'énergie nécessaire
+pour porter tout le corps de $T_{i}$ à $T_{f}$.
 **Commentaire du correcteur.** L'énoncé impose « par intégration du flux » : le contrôle par
 le premier principe est un bonus, pas un substitut. Deux erreurs fréquentes : intégrer $hS(T_{f} - T)$
 en traitant $T$ comme une constante (ce qui donnerait $Q = hS(T_{f} - T_{i})\Delta t$, faux et non borné), et
@@ -633,7 +648,8 @@ conductivité $\lambda$, chauffé en volume par une puissance moyenne uniforme $
 puis définir et unifier chaque grandeur.
 **Rédaction.** La loi de Fourier relie le vecteur densité de flux thermique au gradient de température :
 
-$\vec{\jmath_{t}}_{h} = -\lambda-g-ra\rightarrow dT$ soit, ici (problème unidimensionnel d'axe $Ox) \vec{\jmath_{t}}_{h} = -\lambda\frac{dT}{dx} \vec{e}_{x}$
+$--\rightarrow$
+$\vec{\jmath_{t}}_{h} = -\lambda gradT$ soit, ici (problème unidimensionnel d'axe $Ox) \vec{\jmath_{t}}_{h} = -\lambda\frac{dT}{dx} \vec{e}_{x}$
 
 Le flux thermique traversant la section $S$ (normale à $\vec{e}_{x}$) s'en déduit : $\Phi(x) = \vec{\jmath_{t}}_{h} \cdot \vec{e}_{x} S = -\lambda S\frac{dT}{dx}$.
 
@@ -706,8 +722,9 @@ symétrie, l'autre est un choix arbitraire.
 **Rédaction.** Le script impose en $x = 0$ deux conditions, nécessaires et suffisantes pour lancer
 l'intégration numérique d'une équation différentielle du second ordre :
 
-— `dTsurdt0 = 0`, c'est-à-dire $\frac{dT}{dx}\vert_{x=0} = 0$. Cette condition est **physiquement fondée** : par sy-
+— `dTsurdt0 = 0`, c'est-à-dire $\frac{dT}{dx}\vert = 0$. Cette condition est **physiquement fondée** : par sy-
 
+$x=0$
 métrie $x \mapsto -x$ du problème (source uniforme, échanges identiques sur les deux faces), $T$ est une
 fonction paire, donc sa dérivée est impaire et s'annule en $0$. C'est aussi la traduction du fait que
 $x = 0$ est le maximum de température : aucun flux ne traverse le plan médian.
@@ -750,7 +767,9 @@ $Y = (T,dT/dx)$, son déballage, et le renvoi de sa dérivée.
 résoudre que des systèmes du premier ordre : on ramène donc l'équation du second ordre à un
 système de deux équations du premier ordre en introduisant le vecteur d'état
 
-$Y (x) = \left(\left(_{\frac{dT}{dx}}T((xx))\right)\right).$
+$\left( T(x) \right)$
+$Y (x) = \left( \right).$
+$\frac{dT}{dx}(x)$
 
 — Ligne 19 : `def derivee(Y,x):` déclare une fonction de deux arguments, le vecteur d'état `Y` et la
 variable d'intégration `x`, dans cet ordre imposé par `odeint`.
@@ -758,8 +777,9 @@ variable d'intégration `x`, dans cet ordre imposé par `odeint`.
 ( $T$) et à `dTsurdt` la seconde ( $dT/dx$).
 — Ligne 21 : `return dTsurdt,-P/(2*e*S*Lambda)` renvoie la dérivée du vecteur d'état, $\frac{dY}{dx} =$
 
-$\bigl(dd_{2}TT//ddxx_{2}\bigr)$. La première composante est immédiate; la seconde est fournie par l'équation diffé-
-
+$\bigl( dT/dx \bigr)$
+$2 2$ . La première composante est immédiate; la seconde est fournie par l'équation diffé-
+$d T/dx$
 rentielle de la question 23, $\frac{d^{2}T}{dx^{2}} = -\frac{\mathcal{P}}{2eS\lambda}$, ici une constante.
 
 $\square$
@@ -900,7 +920,8 @@ $A_{2} = T(e) + \frac{\mathcal{P}e}{4S\lambda}.$
 
 D'où le profil complet :
 
-$T(x) = T(e) + \frac{\mathcal{P}}{4eS\lambda} \bigl(e^{2} - x^{2}\bigr) = T(e) + \frac{\mathcal{P}e}{4S\lambda} \bigl(1 - \frac{x^{2}}{e^{2}}\bigr)$
+$T(x) = T(e) + \frac{\mathcal{P}}{4eS\lambda} \bigl(e - x \bigr) = T(e) + \frac{\mathcal{P}e}{4S\lambda} 1 - \frac{x^{2}}{e^{2}}$
+$2 2 \bigl( \bigr)$
 
 $\square$
 
@@ -912,8 +933,9 @@ $\checkmark$ et $dT/dx(0) = 0 \checkmark$. La forme factorisée $1 - x^{2}/e^{2}
 **Question 32**
 
 **Stratégie.** Le maximum d'une parabole de concavité négative et de sommet en $x = 0$ est atteint
-en $x = 0$. $\bigl( \bigr)$
+en $x = 0$.
 **Rédaction.** $T(x) = T(e) + \frac{\mathcal{P}e}{4S\lambda} 1 - \frac{x^{2}}{e^{2}}$ est une fonction paire, décroissante sur $[0,e]$, donc
+$\bigl( \bigr)$
 
 maximale en $x = 0$ :
 $T_{max} = T(0) = T(e) + \frac{\mathcal{P}e}{4S\lambda}$
@@ -932,7 +954,8 @@ correcte et une réponse complète.
 **Stratégie.** Appliquer $\Phi = -\lambda S dT/dx$ au profil trouvé, puis évaluer en $x = e$.
 **Rédaction.** En dérivant le profil de la question 31 : $\frac{dT}{dx} = -\frac{\mathcal{P}}{2eS\lambda} x$, donc
 
-$\Phi(x) = -\lambda S\frac{dT}{dx} = -\lambda S \times \bigl(-\frac{\mathcal{P}x}{2eS\lambda}\bigr)$
+$\bigl( \bigr)$
+$\Phi(x) = -\lambda S\frac{dT}{dx} = -\lambda S \times -\frac{\mathcal{P}x}{2eS\lambda}$
 
 $\Phi(x) = \frac{\mathcal{P}}{2e} x$ et $\Phi(e) = \frac{\mathcal{P}}{2}$
 
@@ -964,7 +987,8 @@ $\frac{\mathcal{P}}{2} = hS (T(e) - T_{0}) =\Rightarrow T(e) = T_{0} + \frac{\ma
 
 Température maximale. En reportant dans le résultat de la question 32 :
 
-$T_{max} = T_{0} + \frac{\mathcal{P}}{2hS} + \frac{\mathcal{P}e}{4S\lambda} = T_{0} + \frac{\mathcal{P}}{S} \bigl(\frac{1}{2h} + \frac{e}{4\lambda}\bigr)$
+$\bigl( \bigr)$
+$T_{max} = T_{0} + \frac{\mathcal{P}}{2hS} + \frac{\mathcal{P}e}{4S\lambda} = T_{0} + \frac{\mathcal{P}}{S} \frac{1}{2h} + \frac{e}{4\lambda}$
 
 $\square$
 
@@ -992,8 +1016,8 @@ $T(e) = 293 + 1000 = 1,29 \times 10^{3} K T_{max} = 293 + 1000 + 50 = 1,34 \time
 Contribution Expression Valeur
 
 Température extérieure $T_{0} 293$ K
-GSaruatdiceonntdiunctteorn-ceon(cvœecutrif $\rightarrow$ à lf'ainctee)rface $\mathcal{P}\mathcal{P}e//\left(24hSS\lambda\right) 1,0 5\times01$ K $0^{3}$ K
-
+Saut conducto-convectif à l'interface $\mathcal{P}/\left(2hS\right) 1,0 \times 10^{3}$ K
+Gradient interne (cœur $\rightarrow$ face) $\mathcal{P}e/ 4S\lambda 50$ K
 **Total** $T_{max} 1,34 \times 10^{3}$ **K**
 
 $\square$
@@ -1103,8 +1127,8 @@ $\Delta P$.
 
 **Question 39**
 
-les d **S** e **t** u **r** x **at** e **é** x **g** p **i** r **e** e**.** ssDioénfisndiran $Rs_{h}$ lepsarloaisnadloongnieéeasv.ec la résistance électrique ( $\Delta P \leftrightarrow U$, $D_{v} \leftrightarrow I$), puis lire
-
+**Stratégie.** Définir $R_{h}$ par analogie avec la résistance électrique ( $\Delta P \leftrightarrow U$, $D_{v} \leftrightarrow I$), puis lire
+les deux expressions dans les lois données.
 **Rédaction.** Définition. Par analogie avec la loi d'Ohm $U = RI$, on définit la résistance hydraulique d'un élément par
 $\Delta P = R_{h} D_{v},$ soit $R_{h} = \frac{\Delta P}{D_{v}},$
 
@@ -1137,7 +1161,8 @@ que les chutes de pression s'additionnent :
 
 $\Delta P = \Delta P_{1} + \Delta P_{2} = R_{h1}D_{v} + R_{h2}D_{v} = (R_{h1} + R_{h2})D_{v}.$
 
-$\Delta P = R_{h} D_{v}$ avec $R_{h} = R_{h1} + R_{h2} = \frac{\eta H}{KS} + \frac{\beta\eta}{K} = \frac{\eta}{K} \bigl(\frac{H}{S} + \beta\bigr)$
+$\bigl( \bigr)$
+$\Delta P = R_{h} D_{v}$ avec $R_{h} = R_{h1} + R_{h2} = \frac{\eta H}{KS} + \frac{\beta\eta}{K} = \frac{\eta}{K} \frac{H}{S} + \beta$
 
 $\square$
 
@@ -1180,11 +1205,13 @@ $H = \alpha h = \frac{\alpha V}{S}.$
 
 En reportant dans le résultat de la question 40 et en utilisant $D_{v} = dV/dt$ :
 
-$\Delta P = \frac{\eta}{K} \bigl(\frac{H}{S} + \beta\bigr) \frac{dV}{dt} = \frac{\eta}{K} \bigl(\frac{\alpha V}{S^{2}} + \beta\bigr) \frac{dV}{dt}.$
+$\bigl( \bigr) \bigl( \bigr)$
+$\Delta P = \frac{\eta}{K} \frac{H}{S} + \beta \frac{dV}{dt} = \frac{\eta}{K} \frac{\alpha V}{S^{2}} + \beta \frac{dV}{dt}.$
 
 $\Delta P$ étant maintenue constante, on sépare les variables :
 
-$dt = \frac{\eta}{K \Delta P} \bigl(\frac{\alpha V}{S^{2}} + \beta\bigr)dV = \frac{\eta \alpha}{K \Delta P S^{2}} V dV + \frac{\eta \beta}{K \Delta P} dV.$
+$\bigl( \bigr)$
+$dt = \frac{\eta}{K \Delta P} \frac{\alpha V}{S^{2}} + \beta dV = \frac{\eta \alpha}{K \Delta P S^{2}} V dV + \frac{\eta \beta}{K \Delta P} dV.$
 
 $\{ \}_{A}\{ \} \{ \}_{B}\{ \}$
 
@@ -1347,8 +1374,9 @@ et la mention du plan d'incidence, souvent omise alors qu'elle constitue la prem
 **Stratégie.** Tracer le prisme d'angle au sommet $90^{\circ}$, la goutte sur la face supérieure, le rayon
 rasant qui se réfracte en $I$ vers l'intérieur du verre, sa propagation rectiligne jusqu'à la face de sortie,
 et la réfraction en $J$.
-lriaqpup **R** idro **é** e)c **d** h **a** eet **ct** ds **i** ee **on** rlaé**.** frnLaoecrtmreaayelnoen $I$ àavlraerrivsfaelc'reinatsséuarnpiteéursirueurdrulea,pdfraioscnmetesi,ulppfléauritsieurl'érafenrig(nlageneg $\alpha$ nlt.e(Idl $N$'sine $>$ cpid $n$ reo)np:caelgee $ir^{1}$ eany $\rightarrow$ souni $9$ tr $0$ e $é^{\circ}$ ferdnaacnltiésgnsleee
-
+**Rédaction.** Le rayon arrive rasant sur la face supérieure (angle d'incidence $i_{1} \rightarrow 90^{\circ}$ dans le
+liquide) et se réfracte en $I$ vers l'intérieur du prisme, plus réfringent ( $N > n$) : le rayon réfracté se
+rapproche de la normale à la face supérieure, dont il fait l'angle $\alpha$. Il se propage ensuite en ligne
 droite dans le verre jusqu'à rencontrer la face de sortie, perpendiculaire à la précédente, en $J$, où il
 attaque sous l'angle d'incidence $\beta$ compté depuis la normale à cette seconde face. Il sort enfin dans
 l'air en faisant l'angle $\theta$ avec la normale à la face de sortie, laquelle est parallèle à la direction du

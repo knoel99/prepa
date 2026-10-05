@@ -155,8 +155,8 @@ retenue = s // 2
 `return res`
 
 Correction : notons $u = \sum_{i<n} u_{i}2^{i}$ et $v = \sum_{i<n} v_{i}2^{i}$. On montre par récurrence sur $i$ l'invariant :
-a $\bigl($ près le tour $i,_{j}\bigr)$ la liste `res` cod $e_{i+}l_{1}$ es $i + 1$ bits de poids faibles de $u + v$ et l'on $a_{j}\sum_{j\leq i}(_{n}u_{j} + v_{j})2^{j} =$
-$\sum_{j\leq i}$ `res` $[j]2 +$ `retenue` $\cdot 2$ . À la sortie de boucle, $u + v = \sum_{j<n}$ `res` $[j]2 + r 2$ ; le dernier
+après le tour $i$, la liste `res` code les $i + 1$ bits de poids faibles de $u + v$ et l'on a $\sum_{j\leq i}(u_{j} + v_{j})2^{j} =$
+$\bigl(\sum_{j\leq i}$ `res` $[j]2^{j}\bigr) +$ `retenue` $\cdot 2^{i+1}$. À la sortie de boucle, $u + v = \sum_{j<n}$ `res` $[j]2^{j} + r 2^{n}$ ; le dernier
 `append` ajoute le chiffre $r \in \{0,1\}$ de rang $n$, de sorte que `res` code exactement $u + v$. La fonction
 construit bien une nouvelle liste et ne modifie pas ses arguments. Elle est linéaire en $n$.
 $\square$
@@ -190,8 +190,8 @@ ajouter les zéros en tête ( `[0]*k + lst_bits`) multiplierait la valeur par $2
 sont en début de liste — c'est d'ailleurs l'opération de la Q10, qu'il ne faut surtout pas confondre
 avec celle-ci. Second point, plus subtil : écrire `assert size > len(lst_bits)` (inégalité stricte)
 rendrait la fonction inutilisable dans le code de la Q11, où `complement(lst1, n)` est appelée avec
-l $n$ a $=$ bo $m$ nn $a$ e $x($ l $\vert$ e $l$ c $s$ t $tu_{1}\vert$ r$,$ e $\vert ls$ d $te_{2}\vert$ «$)$, sduopnécriaeuverc»égicail.itEénpfionu,rl'la'unnneexdeesdudepurxoglirsatmesmaeu nm'aouintos.riLse'in `a` é `s` g `s` a `e` l `r` it `t` é qlauregesaensts
-
+$n = max(\vert lst_{1}\vert,\vert lst_{2}\vert)$, donc avec égalité pour l'une des deux listes au moins. L'inégalité large est
+la bonne lecture de « supérieur » ici. Enfin, l'annexe du programme n'autorise `assert` que sans
 message.
 
 **Question 6**
@@ -251,7 +251,8 @@ theorem ») n'étant au programme, on procède par division par $4^{p}$ et téle
 d coûtent $O(k)$ : il existe donc $\lambda > 0$ tel que leur coût total soit majoré par $\lambda k$. L'étape b lance 4
 multiplications récursives sur des listes de taille $k/2$. D'où, pour $k \geq 2$ :
 
-$C(k) = 4C\bigl(\frac{k}{2}\bigr) + \lambda k, C(1) = c_{0}.$
+$\bigl( \bigr)$
+$C(k) = 4C \frac{k}{2} + \lambda k, C(1) = c_{0}.$
 
 **Résolution.** On suppose $k = 2^{p}$ et on pose $D_{p} = C(2^{p})/4^{p}$. L'équation devient
 
@@ -288,7 +289,8 @@ que $d_{u} \times d_{v}$ et $f_{u} \times f_{v}$ y figurent deux fois chacun mai
 
 **Rédaction.** L'égalité (2) s'écrit
 
-$u \times v = \{d_{u}\}\{d\}_{v}+b^{k/2}\Bigl(\{f_{u}\}\{f\}_{v}+d\{_{u}\}\{d\}_{v}-(\{f_{u} - d_{u}\})\{(f_{v} - d_{v}\})\Bigr) + b^{k} f\{_{u}\}\{f\}_{v}.$
+$k_{/2}\Bigl( \Bigr) k$
+$u \times v = \{d_{u}\}\{d\}_{v}+b \{f_{u}\}\{f\}_{v}+d\{_{u}\}\{d\}_{v}-(\{f_{u} - d_{u}\})\{(f_{v} - d_{v}\}) + b f\{_{u}\}\{f\}_{v}.$
 
 $P1 P2 P1 P_{3} P2$
 
@@ -300,12 +302,12 @@ $3$ multiplications récursives distinctes
 portant chacune sur des nombres codés par au plus $k/2$ chiffres (les différences $f_{u}-d_{u}$ et $f_{v}-d_{v}$ sont
 de valeur absolue $< b^{k/2}$). Les autres opérations — découpage, deux soustractions et une addition sur
 $k/2$ chiffres, décalages par $b^{k/2}$ et $b^{k}$, recollement — restent linéaires en $k$. L'équation de complexité
-est donc $\bigl( \bigr)$
+est donc
+$\bigl( \bigr)$
 $C(k) = 3C \frac{k}{2} + \lambda k.$
 
-(Le mê $m_{p}$ e télesco $p_{p}$ age qu $\bigl($' $e_{l}n_{og_{2}}Q_{3}$ 7 $\bigr)$, avec $D_{p} = C(2^{p})/3^{p}$, donne $D_{p} = c_{0} + \lambda\sum_{j=1}^{p}(2/3)^{j} \leq c_{0} + 2\lambda$,
-
-d'où $C(2 ) = O(3 ) = O k$ , ce que l'énoncé admet.)
+(Le même télescopage qu'en Q7, avec $D_{p} = C(2^{p})/3^{p}$, donne $D_{p} = c_{0} + \lambda\sum_{j=1}^{p}(2/3)^{j} \leq c_{0} + 2\lambda$,
+d'où $C(2^{p}) = O(3^{p}) = O\bigl(k^{log_{2} 3}\bigr)$, ce que l'énoncé admet.)
 $\square$
 
 **Commentaire du correcteur.** Le mot important de la question est « distinctes » : on peut
@@ -419,9 +421,9 @@ $\mathbb{N}$.
 **Remarque.** Les listes de bits ne codent que des entiers positifs, alors que $f_{u} -d_{u}$ et $f_{v} -d_{v}$ peuvent
 être négatifs. La fonction `sub_bit_lst` admise par l'énoncé doit donc être comprise comme opérant
 sur des valeurs signées. Si l'on veut n'employer que des listes d'entiers positifs, il suffit de traiter les
-sol'inagpnlp'easejloàruéptceaursrtisni:foosnun—rccaeplscuuvilsaeqleu $\vert$ u $fe^{u}$ r $($ s$-f$ ab $d-s^{u}$ o $\vert d$ luete$)$ s $(\vert$, $ffe^{v}$ t$--$ l' $d$ o $dn^{v})\vert$ s $=$ (oeun $\pm$ stc $\vert$ r $f$ oamit$-$ p $P$ a $d_{3}$ ras $\vert$ ni $\vert$ t $f$ leds$-$'daeb $d$ uox $\vert$ r.ddLileffesénrodemenucbxersenodonm'tabplerpeemsl)sê,mroéencusliragsnnifcese,,
-
-$u u v v u u v v$
+signes à part : on calcule $\vert f_{u} - d_{u}\vert$ et $\vert f_{v} - d_{v}\vert$ (en comparant d'abord les deux nombres), on lance
+l'appel récursif sur ces valeurs absolues, et l'on soustrait $P_{3}$ si les deux différences ont le même signe,
+on l'ajoute sinon — puisque $(f_{u} - d_{u})(f_{v} - d_{v}) = \pm\vert f_{u} - d_{u}\vert\vert f_{v} - d_{v}\vert$. Le nombre d'appels récursifs,
 donc la complexité, est inchangé. Les deux versions ont été exécutées et testées sur des couples
 d'entiers tirés au hasard jusqu'à $2^{12}$, ainsi que sur $123456789\times987654321 = 121932631112635269$.
 
@@ -466,8 +468,9 @@ pour clés. Il faut le dire, et préciser le coût du test d'appartenance.
 associée étant arbitraire et sans signification (par exemple le booléen `true`, ou n'importe quelle
 constante). Tester si un mot appartient à l'ensemble revient alors à tester la présence de la clé
 correspondante dans le dictionnaire. Avec une table de hachage, ce test coûte le calcul du haché
-dcleouxûitcmoeogstrt,apsinohdiitqéup $O$ ee $($,n $\vert$ id $m$ lac $\vert$ n$)$ otûotdùeu $\vert Om$ n $($ o $\vert h$ m$)$ esbctroemladpelaornmagiosutoesnusrstdodecukmémso.otstA,,vspeoucitisu $O$ nu $($ n $\vert$ a $m$ erb $\vert$ cr $l$ o $o$ em $g$ bp $n$ ian$)$ rapairoiseuorndueennreacmrhboeryrecehénqenuesiul $O$ irb $($ rl $1$ é'o$)$ dr:derl $n$ ee
-
+du mot, soit $O(\vert m\vert)$ où $\vert m\vert$ est la longueur du mot, puis une comparaison en moyenne $O(1)$ : le
+coût est indépendant du nombre de mots stockés. Avec un arbre binaire de recherche sur l'ordre
+lexicographique, il coûte $O(h)$ comparaisons de mots, soit $O(\vert m\vert log n)$ pour un arbre équilibré de $n$
 mots.
 $\square$
 
@@ -699,8 +702,9 @@ liste d'enfants est épuisée.
 
 $f(t) = 1_{b=true} + \sum_{j=1}^{p}f(t_{j}).$
 
-SS $b$ iifi $pp$ xé $=\geq$) $01$ fo,,ullerenstidrtoeliuasxièfomprrmeemmulioeetraisfnmdnooonntincféseed $f$.o $($ n $t)$ n $=$ ent $f(ft(_{1}t\right)+=f1($ `N` s `o` i `d` $b$ `e` v $($ a $b$ u$,[$ t $(ct_{2}$ `r`$,$ `u` $te_{2})$ e$;$ t$..0.]$ s$)$ i$)$ n,oent :unlaefroércmuurrleenecset svuérrifi $p$ é(eà.
-
+Si $p = 0$, les deux premiers motifs donnent $f(t\right) = 1$ si $b$ vaut `true` et $0$ sinon : la formule est vérifiée.
+Si $p \geq 1$, le troisième motif donne $f(t) = f(t_{1} + f($ `Node` $(b,[(c_{2},t_{2});...]))$, et une récurrence sur $p$ (à
+$b$ fixé) fournit la formule annoncée.
 Cette relation caractérise le nombre de nœuds portant `true` : la fonction ajoute $1$ pour la racine
 si elle est marquée, puis somme sur les sous-arbres. Or, dans un trie, le chemin qui mène de la racine
 à un nœud donné est unique et l'étiquette de ce chemin est un mot; les nœuds marqués `true` sont
@@ -747,7 +751,8 @@ seulement si la racine porte `true` : c'est la définition, et c'est ce que renv
 mot $c \cdot w$ appartient au trie si et seulement si la racine a un enfant étiqueté $c$ et si $w$ appartient
 à ce sous-arbre; `is_in_children` parcourt la liste des enfants et renvoie `false` si aucune étiquette
 ne vaut $c$, ce qui est correct puisque les enfants absents de la liste sont les enfants vides. Coût : au
-pcolumsp $\vert$ a $m$ ra $\vert$ idsoesncsendteecs,arcahcatcèurnese. parcourant une liste d'enfants de longueur au plus $\vert\Sigma\vert$, soit $O(\vert m\vert \cdot \vert\Sigma\vert)$
+plus $\vert m\vert$ descentes, chacune parcourant une liste d'enfants de longueur au plus $\vert\Sigma\vert$, soit $O(\vert m\vert \cdot \vert\Sigma\vert)$
+comparaisons de caractères.
 
 $\square$
 
@@ -959,8 +964,9 @@ notée $Q_{1}$.
 
 — Hauteur $3$ : $q_{\epsilon}$ est seul dans sa classe $Q_{0}$ (aucun autre état n'a la signature $\{($ `c`$,Q_{1}),($ `p`$,Q_{1})\}$).
 **c**$,$ **p a r**$,$ **l**
-crLee'caqouuntinoemasîttatbeexieaqncut $\{$ oe `c` tmi$,$ e `p` enn $\}$ t $\{$ t `a` ale $\}$ d $\{$ po `r` an$,$ r `l` ct $\}$ a4g $=$ eéd $\{$ te $c$ a $a$ ts $r$ su$,$ ffi $c$ a $a$ ux $l$ e$,$ ls $p$ ie $a$ qu $r$ u$,$ id $p$ me $al$ a $\}9$ n.:qCu $Q$ e $a^{0}$ nit'$-$ ea$-$ sut$-\rightarrow$ ptrluie $Q$ s $(^{1}$ uQn$-$ 2$-$ a $\rightarrow$ 4r)b. $Q$ rA $e^{2}$ p:pl$-$ e$-$ lis$-$ q $\rightarrow$ cuhéee $F$ ma,iunastvrseiecerd $F$ eejofiliagnnQael1.n4tI,,l
-
+L'automate quotient a donc 4 états au lieu de $9$ : $Q_{0} ---\rightarrow Q_{1} --\rightarrow Q_{2} ---\rightarrow F$, avec $F$ final. Il
+reconnaît bien $\{$ `c`$,$ `p` $\}\{$ `a` $\}\{$ `r`$,$ `l` $\} = \{car,cal,par,pal\}$. Ce n'est plus un arbre : les chemins se rejoignent,
+ce qui est exactement le partage de suffixes qui manquait au trie (Q24). Appliquée au trie de la Q14,
 la même démarche fusionnerait notamment $q_{bottie}$ avec $q_{routie}$ et $q_{bottin}$ avec $q_{routin}$, faisant disparaître
 la duplication du fragment -ier/-ine.
 
@@ -999,7 +1005,8 @@ entièrement justifiée par la définition de $E$ et par le résultat admis par 
 Dans tout ce problème, une valuation $v$ affecte à chaque variable propositionnelle une valeur de
 vérité ( $V$ ou $F$); elle s'étend de façon unique aux formules par les tables de vérité des connecteurs,
 avec $v(\top) = V$ et $v(\perp) = F$. Deux formules $A$ et $B$ sont équivalentes, ce qu'on note $A \equiv B$, lorsque
-$v$ fo $($ r $A$ m$)$ u $=$ les $v($ d $B$ e$)\Gamma$ psoautristfaoiutte $F$ v.aluation $v$. On note $\Gamma \vert= F$ lorsque toute valuation qui satisfait toutes les
+$v(A) = v(B)$ pour toute valuation $v$. On note $\Gamma \vert= F$ lorsque toute valuation qui satisfait toutes les
+formules de $\Gamma$ satisfait $F$.
 
 **Lemme de remplacement.** Si $A \equiv A^{\prime}$ et $B \equiv B^{\prime}$, alors $\neg A \equiv \neg A^{\prime}$, et $A \star B \equiv A^{\prime} \star B^{\prime}$
 pour $\star \in \{\wedge,\vee,\rightarrow\}$.
@@ -1024,8 +1031,8 @@ $V F F F F$
 $F V V V V$
 $F F V V V$
 
-dLeess vcoalroianbnleessddeon $A$ t $\rightarrow$ dép $B$ enedtednet $\neg$ le $A$ s $\vee$ d $B$ eucxofïonrcmiduelnets.sCurolmesmqeulaatrvealliegunreds,ecv'eésrti-tàé-ddi'ruenpeofuorrmtouuletenveadluéapteinodn
-
+Les colonnes de $A \rightarrow B$ et de $\neg A\vee B$ coïncident sur les quatre lignes, c'est-à-dire pour toute valuation
+des variables dont dépendent les deux formules. Comme la valeur de vérité d'une formule ne dépend
 que des valeurs affectées à ses variables, $v(A \rightarrow B) = v(\neg A \vee B)$ pour toute valuation $v$ :
 
 $A \rightarrow B \equiv \neg A \vee B.$
@@ -1054,14 +1061,16 @@ Les deux dernières colonnes coïncident, donc
 
 $\neg A \equiv A \rightarrow \perp.$
 
-Affaauuutsxrs;eemeslieleenttessdetuitlde:omnoecunift,aslueissssoedneeuaxnxatcéftocerémmdeeunnltteseqssutoavnnrtdaéiq $A$ eutiesvosatnlevcnrotaneisseé.,qOcu'neenstpt-eàfau-udtxirl,eeodvrirsraoeinescaeonxnsasctétaqebumleeennt:te $A$ sqtu $\rightarrow$ taonud $\perp$ jo $\neg$ uers $A$ st
-
+Autrement dit : oui, les deux formules sont équivalentes. On peut le dire sans table : $A \rightarrow \perp$ est
+fausse si et seulement si son antécédent est vrai et son conséquent faux, or son conséquent est toujours
+faux; elle est donc fausse exactement quand $A$ est vraie, c'est-à-dire vraie exactement quand $\neg A$
 l'est.
 $\square$
 
 **Commentaire du correcteur.** Piège de lecture : l'énoncé introduit deux formules $A$ et $B$ mais
 $B$ n'apparaît pas dans la question — inutile de doubler la table. Cette équivalence est la clé de la
-Qle3c3on:neellcetemuron $\neg$ trne'aqureienlapneérgdaut,iopnouersvtudéqfiun'iilsscaobnlseeràvepalartcirondseta $\rightarrow$ nteet $\perp$ d.e $\perp$, donc qu'un système sans
+Q33 : elle montre que la négation est définissable à partir de $\rightarrow$ et de $\perp$, donc qu'un système sans
+le connecteur $\neg$ n'a rien perdu, pourvu qu'il conserve la constante $\perp$.
 
 **Question 31**
 
@@ -1076,10 +1085,10 @@ $V F F V V$
 $F V V F V$
 $F F V F V$
 
-D $(A$ ét $\rightarrow$ ail $B$ de$)$ s $\rightarrow$ deu $A$ xaligunnesanletsécmédoeinnst ifmaumxéedtiavtaeus.tL $V$ ig;naelo2r(s $A\varphi$ varapieo,u $B$ r afnatuéscséed)e:n $A$ t $V\rightarrow$ e $B$ t peosutrfacuosnsseé,qduoennct
-
-$A$ ant $=$ écé $V$ d,endtovnrcai $\varphi$, dvoanuct v $V$ au. tL $F$ ign; e $\varphi$ s a3aeltor4s u( $A$ n afnatuéscséed)e:nt $(A$ fau $\rightarrow$ x e $B$ t $)$ va $\rightarrow$ ut $AV$ .a un conséquent faux et un
-
+Détail des deux lignes les moins immédiates. Ligne 2 ( $A$ vraie, $B$ fausse) : $A \rightarrow B$ est fausse, donc
+$(A \rightarrow B) \rightarrow A$ a un antécédent faux et vaut $V$ ; alors $\varphi$ a pour antécédent $V$ et pour conséquent
+$A = V$ , donc $\varphi$ vaut $V$ . Lignes 3 et 4 ( $A$ fausse) : $(A \rightarrow B) \rightarrow A$ a un conséquent faux et un
+antécédent vrai, donc vaut $F$ ; $\varphi$ a alors un antécédent faux et vaut $V$ .
 La dernière colonne ne contient que des $V$ :
 
 $\varphi$ est une tautologie : toute valuation en est un modèle.
@@ -1089,15 +1098,16 @@ du problème.
 $\square$
 
 **Commentaire du correcteur.** « Détailler » la table signifie faire figurer les colonnes intermédiaires : une table à deux colonnes ( $A,B$ et $\varphi$) ne montre pas le calcul. Le piège de calcul est le
-pteinaorncesonntuhcsléuusesalilgoeens,:ea $\varphi$ sltorn«s'eqtsautu'pitcaoislloe $($ gs $A$ iep $\rightarrow$ a»re( $B$ notu$)$ hè $\rightarrow$ «sefs $($ o $A$ rsmo $\rightarrow$ nutlet $A$ ov$)$ ua,tleeidtseél'c»imr)it;pelrsiéc—patoinioldnfraeaus«tsoleeclsileereàesspdteroscatiteteirs.dfiLaaenbslmeloe»ts eacstottnetvnredonup-
-
+parenthésage : $\varphi$ n'est pas $(A \rightarrow B) \rightarrow (A \rightarrow A)$, et l'implication associe à droite dans les conventions usuelles, alors qu'ici les parenthèses sont toutes écrites — il faut les respecter. Le mot attendu
+en conclusion est « tautologie » (ou « formule valide »); répondre « elle est satisfiable » est trop
 faible.
 
 **Question 32**
 
 **Stratégie.** Induction structurelle sur les formules de $S_{P}$. Les cas de base sont immédiats, les cas
-éf $\neg$ oqruemtivu $\rightarrow$ alleesanuocebssstieq;nutueoeusl'toplnaervtérharyivpfiaeoiltphcaèorsnetsaidsb'tilenedàdueéclvtimiéorinint.eér. L $\vee$ eeltem $\wedge$ maue dperorfietmdpela $\neg$ ceemte $\rightarrow$ nt,acuetqouriesefoàusrunbisssteintutedreluexs
-
+$\neg$ et $\rightarrow$ aussi; tout le travail consiste à éliminer $\vee$ et $\wedge$ au profit de $\neg$ et $\rightarrow$, ce que fournissent deux
+équivalences que l'on vérifie par table de vérité. Le lemme de remplacement autorise à substituer les
+formules obtenues par hypothèse d'induction.
 **Rédaction.** Deux équivalences préalables.
 
 $\frac{A B A \vee B \neg A \rightarrow B \neg B A \rightarrow \neg B \neg(A \rightarrow \neg B) A \wedge B}{V V V V F F V V}$
@@ -1111,21 +1121,23 @@ Les colonnes 3 et 4 coïncident, ainsi que les colonnes 7 et 8 :
 $A \vee B \equiv \neg A \rightarrow B, A \wedge B \equiv \neg(A \rightarrow \neg B).$
 
 Induction. Pour une formule $F$ de $S_{P}$, notons $\mathcal{P}(F)$ la propriété : « il existe une formule $F^{\prime}$ de $S_{P}$
-séuqruilvaaldeénfitneitàio $F$ n eintdnu'cuttiivliesadnet $S$ qu.e les connecteurs $\neg$ et $\rightarrow$ ». On raisonne par induction structurelle
-$P$
+équivalente à $F$ et n'utilisant que les connecteurs $\neg$ et $\rightarrow$ ». On raisonne par induction structurelle
+sur la définition inductive de $S_{P}$.
 — Cas de base. Si $F$ vaut $\top$, $\perp$, ou est une variable propositionnelle, elle ne contient aucun connecteur : $F^{\prime} = F$ convient.
 
-— dCeasre $F$ mp $=$ la $\neg$ ce $A$ m.ePnat,r $\neg$ h $A$ yp $\equiv$ oth $\neg$ è $A$ s $e_{\prime}$,de'tin $\neg$ d $Au_{\prime}$ ctnio'unt,il $A$ ise $\equiv$ qu $Ae^{\prime} \neg$ aveetc $\rightarrow A^{\prime}$ :n $F$' $u_{\prime}$ t $=$ ilis $\neg$ a $A$ n $t_{\prime}$ qcounev $\neg$ ienett. $\rightarrow$. Par le lemme
+— Cas $F = \neg A$. Par hypothèse d'induction, $A \equiv A^{\prime}$ avec $A^{\prime}$ n'utilisant que $\neg$ et $\rightarrow$. Par le lemme
+de remplacement, $\neg A \equiv \neg A^{\prime}$, et $\neg A^{\prime}$ n'utilise que $\neg$ et $\rightarrow$ : $F^{\prime} = \neg A^{\prime}$ convient.
 
-— **C** $A$ **a** $\rightarrow$ **s** $FB=\equiv AA_{\prime}\rightarrow\rightarrow BB._{\prime}$ A:v $F$ e $c_{\prime} =AA\equiv_{\prime} \rightarrow A^{\prime} B$ e $t_{\prime} B$ con $\equiv$ vi $B$ e $n^{\prime}$ td. onnés par l'hypothèse d'induction, le lemme donne
+— **Cas** $F = A \rightarrow B$**.** Avec $A \equiv A^{\prime}$ et $B \equiv B^{\prime}$ donnés par l'hypothèse d'induction, le lemme donne
+$A \rightarrow B \equiv A^{\prime} \rightarrow B^{\prime}$ : $F^{\prime} = A^{\prime} \rightarrow B^{\prime}$ convient.
 
 — **Cas** $F = A \vee B$**.** Le lemme donne $A \vee B \equiv A^{\prime} \vee B^{\prime}$, et l'équivalence préalable, appliquée aux
 formules $A^{\prime}$ et $B^{\prime}$, donne $A^{\prime} \vee B^{\prime} \equiv \neg A^{\prime} \rightarrow B^{\prime}$. Par transitivité de $\equiv$, $F^{\prime} = \neg A^{\prime} \rightarrow B^{\prime}$ convient.
 
-— **C** $\neg$ **a** e **s** t $F\rightarrow=$. $A \wedge B$**.** De même, $A \wedge B \equiv A^{\prime} \wedge B^{\prime} \equiv \neg(A^{\prime} \rightarrow \neg B^{\prime})$, et $F^{\prime} = \neg(A^{\prime} \rightarrow \neg B^{\prime})$ n'utilise que
-
-L $\rightarrow$'i,nddouncction est complète : toute formule de $S_{P}$ est équivalente à une formule n'utilisant que $\neg$ et
-
+— **Cas** $F = A \wedge B$**.** De même, $A \wedge B \equiv A^{\prime} \wedge B^{\prime} \equiv \neg(A^{\prime} \rightarrow \neg B^{\prime})$, et $F^{\prime} = \neg(A^{\prime} \rightarrow \neg B^{\prime})$ n'utilise que
+$\neg$ et $\rightarrow$.
+L'induction est complète : toute formule de $S_{P}$ est équivalente à une formule n'utilisant que $\neg$ et
+$\rightarrow$, donc
 $\{\neg,\rightarrow\}$ est un système complet de connecteurs.
 
 $\square$
@@ -1133,75 +1145,84 @@ $\square$
 **Commentaire du correcteur.** C'est la question où le **format** de la preuve compte autant que
 son contenu : l'énoncé demande une induction sur les formules, il faut donc annoncer la propriété
 $\mathcal{P}$, traiter tous les cas de base et tous les constructeurs, et ne pas se contenter d'exhiber les deux
-é $Bq_{\prime}$ ui:vaillefnacuets.dL'aebpoordintretmecphlnaicqeure $A$ qupealr'o $An_{\prime}$ esectam $B$ optearle $Bp_{\prime}$ lu(slesmoumveendteesrtemlepplaascseamgeendte), $A$ pu $\vee$ is $B$ aàpp $\neg$ l $A$ i $q^{\prime}$ u $\rightarrow$ er
-
+équivalences. Le point technique que l'on escamote le plus souvent est le passage de $A \vee B$ à $\neg A^{\prime} \rightarrow$
+$B^{\prime}$ : il faut d'abord remplacer $A$ par $A^{\prime}$ et $B$ par $B^{\prime}$ (lemme de remplacement), puis appliquer
 l'équivalence — l'appliquer directement à $A$ et $B$ laisserait $\vee$ ou $\wedge$ à l'intérieur de $A$ et $B$. Enfin,
 $\top$ et $\perp$ ne sont pas des connecteurs mais des constantes de la syntaxe : elles ont le droit de rester
 (elles figurent d'ailleurs dans $S_{I}$).
 
 **Question 33**
 
-le $\neg$ **S** r **t** e **r** s **a** t **t** a **é** n **g** t **i** a **e** u**.** Oprnofientcdheaî $\rightarrow$ neeltesddee $\perp$ ux. résultats précédents : la Q32 ramène à $\{\neg,\rightarrow\}$, la Q30 élimine
-
+**Stratégie.** On enchaîne les deux résultats précédents : la Q32 ramène à $\{\neg,\rightarrow\}$, la Q30 élimine
+le $\neg$ restant au profit de $\rightarrow$ et de $\perp$.
 **Rédaction.** Soit $F$ une formule de $S_{P}$. Par la Q32, il existe $F^{\prime}$ équivalente à $F$ n'utilisant que
-lseusrc $F$ o $n_{\prime}$ nqeuc'tileuexrsis $\neg$ teeutn $\rightarrow$ e fo(ertmluelses $F$ y $m_{\prime\prime}$ bdoele $S$ s $\top$ é,qu $\perp$ iveatlednetsevàar $F$ i $a_{\prime}$.bles). Montrons par induction structurelle
-$I$
+les connecteurs $\neg$ et $\rightarrow$ (et les symboles $\top$, $\perp$ et des variables). Montrons par induction structurelle
+sur $F^{\prime}$ qu'il existe une formule $F^{\prime\prime}$ de $S_{I}$ équivalente à $F^{\prime}$.
 — si $F^{\prime}$ est $\top$, $\perp$ ou une variable, elle appartient déjà à $S_{I}$ : $F^{\prime\prime} = F^{\prime}$ ;
 
-— sdie $F$ r $e^{\prime}$ m $=$ p $A$ lac $\rightarrow$ em $B$ e,ntl'hdyopnontehè $Fs_{\prime}$ e $\equiv$ d'i $An_{\prime}d_{\prime}$ u $\rightarrow$ cti $B$ o $n_{\prime\prime}$,dqounineest $Au^{\prime\prime},$ n $Be^{\prime}f^{\prime}$ odrmanusle $S_{I}$ deéq $S$ uiv;alentes à $A$ et $B$, et le lemme
+— si $F^{\prime} = A \rightarrow B$, l'hypothèse d'induction donne $A^{\prime\prime},B^{\prime\prime}$ dans $S_{I}$ équivalentes à $A$ et $B$, et le lemme
+de remplacement donne $F^{\prime} \equiv A^{\prime\prime} \rightarrow B^{\prime\prime}$, qui est une formule de $S_{I}$ ;
 
-$I$
-— si $F^{\prime} = \neg A$, l'hypothèse d'induction donne $A^{\prime\prime}$ dans $S_{I}$ équivalente à $A$; par le lemme de rempcolancveimenetn:tc $\neg$'e $A$ st $\equiv$ bie $\neg$ n $Au^{\prime\prime}$ n,eeft $o_{\prime\prime}$ rpmarullead $Q_{\prime}e_{\prime}$ 3 $S0_{I}$,apppuliisqquuéee $Aà^{\prime\prime}A$ e $t^{\prime\prime}$, $\perp\neg$ e $An^{\prime\prime}$ so $\equiv$ nt $Ae^{\prime\prime}$ t $\rightarrow$ que $\perp S._{I}$ Deostncst $F$ a $b^{\prime\prime}$ le $=$ pa $Ar^{\prime\prime}\rightarrow\rightarrow$. $\perp$
-
-Par transitivité de $\equiv$, $F \equiv F$ avec $F \in S_{I}$ :
+— si $F^{\prime} = \neg A$, l'hypothèse d'induction donne $A^{\prime\prime}$ dans $S_{I}$ équivalente à $A$; par le lemme de remplacement $\neg A \equiv \neg A^{\prime\prime}$, et par la Q30 appliquée à $A^{\prime\prime}$, $\neg A^{\prime\prime} \equiv A^{\prime\prime} \rightarrow \perp$. Donc $F^{\prime\prime} = A^{\prime\prime} \rightarrow \perp$
+convient : c'est bien une formule de $S_{I}$, puisque $A^{\prime\prime}$ et $\perp$ en sont et que $S_{I}$ est stable par $\rightarrow$.
+Par transitivité de $\equiv$, $F \equiv F^{\prime\prime}$ avec $F^{\prime\prime} \in S_{I}$ :
 
 toute formule de $S_{P}$ admet une formule de $S_{I}$ équivalente.
 
-Ljoeinctalacuuxl pcounresmtaennttesim $\top$ pelitca $\perp$ ti,oensnteulnn'seyststdèomneccpoamspmleotindseecxopnrnesescitfequurse.le calcul propositionnel : $\{\rightarrow\}$,
-
+Le calcul purement implicationnel n'est donc pas moins expressif que le calcul propositionnel : $\{\rightarrow\}$,
+joint aux constantes $\top$ et $\perp$, est un système complet de connecteurs.
 $\square$
 
 **Commentaire du correcteur.** La question porte le mot « justifier » : citer les deux questions
 antérieures ne suffit pas, il faut dire **comment** on les compose, et en particulier que le remplacement
-cpdoeénri $\neg$ sme $A$ rèvtepreaerxàp $A$ élivci $\rightarrow$ itteerm $\perp$:ecnsrteo $\perp$ ifraeietqtuà $\top$'itl;ofusaatuentsssl $\perp$ ees,plpaesrsoreféorsnuadluteasustrissdederae $\perp$ itl.afaLfuaoxrdm(étufiolneuitt—eiofnodrd'moeùu $S$ le $l_{I}$'innd'douuntcinltiéiseoannp.taErqrulr'eéenu $\rightarrow$ orndceeét
-
+de $\neg A$ par $A \rightarrow \perp$ se fait à toutes les profondeurs de la formule — d'où l'induction. Erreur de
+périmètre à éviter : croire qu'il faut se passer aussi de $\perp$. La définition de $S_{I}$ donnée par l'énoncé
+conserve explicitement $\perp$ et $\top$; sans $\perp$, le résultat serait faux (toute formule n'utilisant que $\rightarrow$ et
 des variables est vraie quand toutes ses variables sont vraies, donc $\neg p$ ne serait pas exprimable).
 
 **Question 34**
 
 **Stratégie.** Trois preuves en déduction naturelle restreinte. Le réflexe est de raisonner **de bas en**
-**h** uon **a** n **u** ea **t** pfo:prplmioquuulreepe $B$ lriomuq-vu $\rightarrow$ eir.n $\Gamma$ D'ea $\dashv$ stn $A$ spla $\rightarrow$ estdr $B$ oai,nssioènmleaepcsopénlqitqueuxeenteti,,nltoarnol-oc $\rightarrow$ ihedreecthPieleirurecnseetefoimàurppnlriioctuautvnieoerni $\Gamma$ m $X,A$ pl $\rightarrow$ i $\dashv$ ca $B$ t $B$ io;ndpidospounortnoiibbltlfeeanueittr
-
+**haut** : pour prouver $\Gamma \dashv A \rightarrow B$, on applique intro- $\rightarrow$ et il reste à prouver $\Gamma,A \dashv B$ ; pour obtenir
+une formule $B$ qui n'est pas dans le contexte, on cherche une implication $X \rightarrow B$ disponible et
+on applique elim- $\rightarrow$. Dans le troisième séquent, la loi de Peirce fournit une implication dont il faut
 prouver l'antécédent : c'est la seule manière d'utiliser un axiome sans prémisse.
 **Rédaction. 1.** $A \dashv (A \rightarrow B) \rightarrow B$**.** Notons $\Gamma_{1} = A, A \rightarrow B$.
 
 ax ax
-$\frac{\Gamma_{1} \dashv A \rightarrow B \Gamma_{1} \dashv A}{\Gamma_{1} \dashv B}A \dashv (A \rightarrow B) \rightarrow B$ elim- $\rightarrow$ intro- $\rightarrow$
+$\frac{\Gamma_{1} \dashv A \rightarrow B \Gamma_{1} \dashv A}{\Gamma_{1} \dashv B}$ elim- $\rightarrow$
+
+intro- $\rightarrow$
+$A \dashv (A \rightarrow B) \rightarrow B$
 
 **2.** $A \rightarrow B, B \rightarrow C \dashv A \rightarrow C$**.** Notons $\Gamma_{2} = A \rightarrow B, B \rightarrow C$.
 
 ax ax
-ax $\frac{\Gamma_{2},A \dashv A \rightarrow B \Gamma_{2},A \dashv A}{\Gamma_{2},A \dashv B}$ elim- $\rightarrow$ elim- $\rightarrow$
-$\frac{\Gamma_{2},A \dashv B \rightarrow C}{\Gamma_{2},A \dashv C}$
+ax $\frac{\Gamma_{2},A \dashv A \rightarrow B \Gamma_{2},A \dashv A}{\Gamma_{2},A \dashv B}$ elim- $\rightarrow$
+$\frac{\Gamma_{2},A \dashv B \rightarrow C}{\Gamma_{2},A \dashv C}$ elim- $\rightarrow$
 
-$\Gamma_{2} \dashv A \rightarrow C$ intro- $\rightarrow$
+intro- $\rightarrow$
+$\Gamma_{2} \dashv A \rightarrow C$
 
-alaprloè **3** si**.** di $($ ne $A$ trP $\rightarrow$ oe-i $\rightarrow$ r $B$ c,e$)$ à $(\rightarrow($ c $C$ e $C$ ll $\rightarrow$ e$,$ d $AB$ e $\rightarrow)\Delta\rightarrow C\dashv CC\dashv)$. $C\rightarrow$ O**.** rN $C$ doatrnoasnmsleè $\Gamma$ n $c^{3}$ eo $=$ nlate $($ px $A$ rtee $\rightarrow$ u $\Delta$ ve $B$ od$)$ ne $\rightarrow$ d $C$ is $C$ pà$,$ ocs $A$ eell $\rightarrow$ deed $CA$ e $($ e $\rightarrow C$ t $\Delta C\rightarrow=$ e $B$ t $\Gamma)d^{3}$ e $\rightarrow, CCC\rightarrow\rightarrow$, c $B$' $B$ e,s.tdL-oà'n-iddcéirdeee,:
-
+**3.** $(A \rightarrow B) \rightarrow C, A \rightarrow C \dashv C$**.** Notons $\Gamma_{3} = (A \rightarrow B) \rightarrow C, A \rightarrow C$ et $\Delta = \Gamma_{3}, C \rightarrow B$. L'idée :
+la loi de Peirce $((C \rightarrow B) \rightarrow C) \rightarrow C$ ramène la preuve de $C$ à celle de $(C \rightarrow B) \rightarrow C$, c'est-à-dire,
+après intro- $\rightarrow$, à celle de $\Delta \dashv C$. Or dans le contexte $\Delta$ on dispose de $A \rightarrow C$ et de $C \rightarrow B$, donc de
 $A \rightarrow B$ par le point 2; avec $(A \rightarrow B) \rightarrow C$, cela donne $C$.
 Notons $\pi$ l'arbre de preuve de $\Delta \dashv A \rightarrow B$, copie de celui du point 2 avec le contexte $\Delta$ :
 
 ax ax
-ax $\frac{\Delta,A \dashv A \rightarrow C \Delta,A \dashv A}{\Delta,A \dashv C}$ elim- $\rightarrow$ elim- $\rightarrow$
-$\frac{\Delta,A \dashv C \rightarrow B}{\Delta,A \dashv B}$
+ax $\frac{\Delta,A \dashv A \rightarrow C \Delta,A \dashv A}{\Delta,A \dashv C}$ elim- $\rightarrow$
+$\frac{\Delta,A \dashv C \rightarrow B}{\Delta,A \dashv B}$ elim- $\rightarrow$
 
-$\pi = \Delta \dashv A \rightarrow B$ intro- $\rightarrow$
+$\pi =$ intro- $\rightarrow$
+$\Delta \dashv A \rightarrow B$
 
 L'arbre complet est alors :
 
 ax $\pi$
-Peirce $\frac{\Delta \dashv (A \rightarrow B) \rightarrow C}{\Delta \dashv C}$ elim- $\rightarrow$ intro- $\rightarrow$
+$\frac{\Delta \dashv (A \rightarrow B) \rightarrow C}{\Delta \dashv C}$ elim- $\rightarrow$
 
+Peirce intro- $\rightarrow$
 $\frac{\Gamma_{3} \dashv ((C \rightarrow B) \rightarrow C) \rightarrow C \Gamma_{3} \dashv (C \rightarrow B) \rightarrow C}{\Gamma_{3} \dashv C}$ elim- $\rightarrow$
 
 $\square$
@@ -1210,9 +1231,11 @@ $\square$
 d'un arbre de preuve : nommer la règle à chaque barre; écrire le contexte complet à chaque séquent
 (les règles de $D_{I}$ ne comportent pas d'affaiblissement, mais la règle ax est donnée sous la forme
 $\Gamma,A \dashv A$, ce qui autorise un contexte arbitraire autour de la formule invoquée); et respecter l'ordre
-ddduoesnttproroéinsmiènimseseepseséudqteuteeilnrimetr-e $\rightarrow$ pstard—t'ieqml'uipm'elonpyleipcrraoltauiovlnaonidtd'aseboPonredair,nctseéocn:écda'eennstttécu $($ é $C$ ndea $\rightarrow$ nxtioe $B$ mn$)$ seu, $\rightarrow$ itdeo $C$.nScpuuornuleer affoepunpidllil,qeluadeerdileffi'nacrsbuurlitteée,
-
-leoligmiq-u $\rightarrow$ e.inCthueitricohnenrisàtep,reotuvc'eerst $C$ prséacnisséPmeeirnctel'eisntdivcoautéionà ld'éocnhneéce:plaerslé'éqnuoenncté3. n'est pas prouvable en
+des prémisses de elim- $\rightarrow$ — l'implication d'abord, son antécédent ensuite. Sur le fond, la difficulté
+du troisième séquent est d'employer la loi de Peirce : c'est un axiome, donc une feuille de l'arbre,
+dont on ne peut tirer parti qu'en prouvant son antécédent $(C \rightarrow B) \rightarrow C$ pour appliquer ensuite
+elim- $\rightarrow$. Chercher à prouver $C$ sans Peirce est voué à l'échec : le séquent 3 n'est pas prouvable en
+logique intuitionniste, et c'est précisément l'indication donnée par l'énoncé.
 
 **Question 35**
 
@@ -1222,23 +1245,28 @@ sémantique en passant des prémisses à la conclusion), puis on vérifie les qu
 par une, en distinguant les règles sans prémisse (dont la conclusion doit être valide en soi) des deux
 autres.
 **Rédaction.** Définition. Une règle de prémisses $\Gamma_{1} \dashv F_{1},...,\Gamma_{k} \dashv F_{k}$ et de conclusion $\Gamma \dashv F$
-efpasaitrttcijocaurmrleiaecirts,epulanosersserqrèugedle':asssasiner $\Gamma$ s $t^{i}$ ipor $\vert=$ nésm $F$ sié $s^{i}$ smpeao(nuutrniqtauoxeuimtome $i$ n,et)alveorsratsiec $\Gamma$ sorà $\vert$ r $=$ euc $F$ tnee.sAaisuestterrsetemiuolneenmstéedmnitta,nsituisnqaeuecrmoèngeclneltucsfoiaorunrsesc $\Gamma$ et.e $\dashv$ En $F$ ne
-
+est correcte lorsque : si $\Gamma_{i} \vert= F_{i}$ pour tout $i$, alors $\Gamma \vert= F$. Autrement dit, une règle correcte ne
+fait jamais passer d'assertions sémantiquement vraies à une assertion sémantiquement fausse. En
+particulier, une règle sans prémisse (un axiome) est correcte si et seulement si sa conclusion $\Gamma \dashv F$
 vérifie $\Gamma \vert= F$.
 
 Vérification des quatre règles de $D_{I}$.
 — **ax** : $\Gamma,A \dashv A$, sans prémisse. Soit $v$ une valuation satisfaisant toutes les formules de $\Gamma\cup\{A\}$; en
 particulier $v$ satisfait $A$. Donc $\Gamma,A \vert= A$ : la règle est correcte.
 
-— **P** $($ ta $($ **e** $A$ u **i** t **r** $\rightarrow$ o **c** l **e** o $B$ g:ie$)\Gamma\rightarrow$: t $\dashv$ o $A$ u $()$ t $($ e $\rightarrow A$ va $A\rightarrow$ lu:a $B$ ltai$)$ ornè $\rightarrow$ glale $A$ sea$)$ stti $\rightarrow$ scfoari $A$ tr,e,cetsnea.npsarptircéumliiesrset.ouDt'eapvraèlsualtaioQn3s1a,ticsefattiseanfotrm $\Gamma$.uDleoensct $\Gamma$ un $\vert=$ e
+— **Peirce** : $\Gamma \dashv ((A \rightarrow B) \rightarrow A) \rightarrow A$, sans prémisse. D'après la Q31, cette formule est une
+tautologie : toute valuation la satisfait, en particulier toute valuation satisfaisant $\Gamma$. Donc $\Gamma \vert=$
+$((A \rightarrow B) \rightarrow A) \rightarrow A$ : la règle est correcte.
 
-— **e** veté **li** r **m** sitoé**-** it $\rightarrow$ d $v$ e: $\rightarrow$ upnr,eéumvnaieslusimeastpi $\Gamma$ olinc $\dashv$ ast $A$ aiotin $\rightarrow$ sfvar $B$ isaaieenttd $\Gamma$' $\Gamma$ a.n $\dashv$ tAé $A$ lco,érdcseonn $v$ t $($ c $A$ lvurs $\rightarrow$ aioina $B\Gamma$ u$)$ n $\dashv=$ c $B$ o $V$ n.sSéequtup $v$ ep $($ no $A$ ts$)$ ovnr $=$ asi, $\Gamma V$ d $\vert=$;ond $A$ c'a $v$ p $\rightarrow($ r $B$ ès $B)$ l $=$ aet $V$ ta $\Gamma$.bA $\vert$ l $=$ ein $A$ dsei,
-
+— **elim-** $\rightarrow$ : prémisses $\Gamma \dashv A \rightarrow B$ et $\Gamma \dashv A$, conclusion $\Gamma \dashv B$. Supposons $\Gamma \vert= A \rightarrow B$ et $\Gamma \vert= A$,
+et soit $v$ une valuation satisfaisant $\Gamma$. Alors $v(A \rightarrow B) = V$ et $v(A) = V$ ; d'après la table de
+vérité de $\rightarrow$, une implication vraie d'antécédent vrai a un conséquent vrai, donc $v(B) = V$ . Ainsi
 $\Gamma \vert= B$.
 
-— s **in** at **t** i **r** s **o** fa**-** i $\rightarrow$ san:tpr $\Gamma$ é.mDisesuex $\Gamma$ c$,$ a $A$ s. $\dashv$ Si $Bv$, $($ c $A$ o$)$ nc $=$ lu $F$ sio, nal $\Gamma$ or $\dashv$ s $vA(A\rightarrow\rightarrow B$. $B$ S$)$ u $=$ pp $V$ osopnasr $\Gamma$ la$,A$ ta $\vert$ b $=$ le $B$ deetvséoriitté $v$. uSnie $v$ v $(A$ alua $=$ ti $V$ on,
-aDlaonrss $v$ lessadtiesufaxitcatosu $v$ t $($ e $A$ s l $\rightarrow$ es f $B$ or$)$ m $=$ ul $V$ es, ddeon $\Gamma$ c $\cup\Gamma\{\vert A=\}A$, d $\rightarrow$ onc $Bv$. $(B) = V$ par hypothèse, et $v(A \rightarrow B\right) = V$ .
-
+— **intro-** $\rightarrow$ : prémisse $\Gamma,A \dashv B$, conclusion $\Gamma \dashv A \rightarrow B$. Supposons $\Gamma,A \vert= B$ et soit $v$ une valuation
+satisfaisant $\Gamma$. Deux cas. Si $v(A) = F$, alors $v(A \rightarrow B) = V$ par la table de vérité. Si $v(A\right) = V$ ,
+alors $v$ satisfait toutes les formules de $\Gamma\cup\{A\}$, donc $v(B) = V$ par hypothèse, et $v(A \rightarrow B = V$ .
+Dans les deux cas $v(A \rightarrow B) = V$ , donc $\Gamma \vert= A \rightarrow B$.
 Les quatre règles de $D_{I}$ sont donc correctes. $\square$
 
 **Commentaire du correcteur.** La définition doit être donnée avec précision : la correction est
@@ -1246,12 +1274,13 @@ une implication (si les prémisses sont des conséquences sémantiques, alors la
 « la conclusion est vraie ». Les deux vérifications qui rapportent sont celles des règles sans prémisse,
 souvent oubliées au prétexte qu'elles n'ont rien au-dessus de la barre : c'est justement là qu'il faut
 travailler, et la correction de l'axiome de Peirce n'est rien d'autre que le résultat de la Q31 — il faut
-ceintderrocitetotùe qlauedsétfiionnit.ioPnoudreiln'itmrop-l $\rightarrow$ ica,tliaondimsjaotnécrtiieolnledeestcraéselsluemr $v$ en $(A$ t $)$ uteislitséine.dispensable : c'est l'unique
+citer cette question. Pour intro- $\rightarrow$, la disjonction de cas sur $v(A)$ est indispensable : c'est l'unique
+endroit où la définition de l'implication matérielle est réellement utilisée.
 
 **Question 36**
 
-stru **S** ct **t** u **r** r **a** e **t** l **é** le **gi** s **e** u**.** rLl'aarrbépreondseepersetulvaec,olrareccotriroenctdiuonsydsetècmhaeq:u $\Gamma$ e $\vert$ r $=$ èg $F$ le. aLsasujurasntitficl'ahtéiroéndsiteéf.ait par induction
-
+**Stratégie.** La réponse est la correction du système : $\Gamma \vert= F$. La justification se fait par induction
+structurelle sur l'arbre de preuve, la correction de chaque règle assurant l'hérédité.
 **Rédaction.** S'il existe une preuve de $\Gamma \dashv F$ dans un système dont toutes les règles sont correctes,
 alors
 $\Gamma \vert= F : F$ est conséquence sémantique de $\Gamma,$
@@ -1260,12 +1289,13 @@ c'est-à-dire que toute valuation qui satisfait toutes les formules de $\Gamma$ 
 Justification. Par induction structurelle sur l'arbre de preuve. Un arbre de preuve est soit une
 feuille, conclusion d'une règle sans prémisse, soit un nœud dont les sous-arbres sont des preuves
 des prémisses d'une règle. Si l'arbre est une feuille, sa conclusion $\Gamma \dashv F$ est celle d'une règle sans
-pdreésmséisqsuee,nctosr $\Gamma$ rec $\dashv$ te $F$ padrohnytploesthsèosues,-adrobnrces $\Gamma$ so $\vert=$ nt $F$ d.eSsipnroenu,vleas;dperanrièhryeproètghlèeseapdp'ilniqduuécetiaonp,o $\Gamma$ ur $\vert=$ pr $F$ émpisosuesr
-$i i i i$
+prémisse, correcte par hypothèse, donc $\Gamma \vert= F$. Sinon, la dernière règle appliquée a pour prémisses
+des séquents $\Gamma_{i} \dashv F_{i}$ dont les sous-arbres sont des preuves; par hypothèse d'induction, $\Gamma_{i} \vert= F_{i}$ pour
 tout $i$; la règle étant correcte, sa conclusion vérifie $\Gamma \vert= F$. $\square$
 
-àsyndti **C** satx **o** ine **m**/gsu **m** éem **e** r **n** asn **t** o **a** tiig **i** q **r** nu **e** eeu. **d** sLe **u** ma **c** eju **o** nst **r** t **r** idfi **e** e **c** ca **t** l **e** tai **u** op **r** nr**.** otLiueevnatmbeionlitttéreox(ia $\dashv$ sc)ltig:enstetosu«mt caloeisnpdséroqoitbulemènmecneetisroéenmpnoaesnretli'sqiunurdeuc»cett(itonenodtsaiustrtioilnn'actr $\vert=$ ibor)ne,
-
+**Commentaire du correcteur.** Le mot exact est « conséquence sémantique » (notation $\vert=$),
+à distinguer soigneusement de la prouvabilité ( $\dashv$) : tout le problème repose sur cette distinction
+syntaxe/sémantique. La justification tient en trois lignes mais doit mentionner l'induction sur l'arbre
 de preuve, seule façon de propager la correction des règles; « par récurrence sur le nombre de règles
 
 » est acceptable si la rédaction est claire. Attention à ne pas énoncer la réciproque (complétude) :
@@ -1277,33 +1307,35 @@ qui est demandé ici.
 **Stratégie.** Un argument sémantique est demandé : on montre que le séquent conclu n'est pas une
 conséquence sémantique, en exhibant une valuation qui satisfait $\Gamma$ sans satisfaire la conclusion. La
 correction (Q35, Q36) interdit alors qu'un tel arbre existe. On localise ensuite la règle mal appliquée.
-valu **R** at **é** i **d** on **ac** $v$ **ti** d **o** é **n** fi**.** niLe'aprabrre prétend établir $\Gamma \dashv A \rightarrow C$ avec $\Gamma = \{A \rightarrow B, C \rightarrow B\}$. Considérons la
-
+**Rédaction.** L'arbre prétend établir $\Gamma \dashv A \rightarrow C$ avec $\Gamma = \{A \rightarrow B, C \rightarrow B\}$. Considérons la
+valuation $v$ définie par
 $v(A) = V, v(B) = V, v(C) = F.$
 
-AsDalotonirscsfa $v$ it $(A$ tou $\rightarrow$ tes $B$ l$)$ es $=$ fo $V$ rm(ualnestédcéed $\Gamma$ en.tEent rceovnasnécqhueen $v$ t $(A$ vra $\rightarrow$ is) $C$ e$)$ t $=v(CF$, $\rightarrow$ pui $B$ sq$)$ u $=$ e $vV(A$ ($)$ an $=$ té $V$ cédeetn $v$ t $($ f $C$ au$)$ x $=$) : $Fv$.
-
+Alors $v(A \rightarrow B) = V$ (antécédent et conséquent vrais) et $v(C \rightarrow B) = V$ (antécédent faux) : $v$
+satisfait toutes les formules de $\Gamma$. En revanche $v(A \rightarrow C) = F$, puisque $v(A) = V$ et $v(C) = F$.
+Donc
 $\Gamma /\vert= A \rightarrow C.$
 
-Orerctlee,slarèQgl3e6s edmonpnloeyraéeits $\Gamma$ (a $\vert=$ x, $A$ eli $\rightarrow$ m- $C\rightarrow$,,cientqruoe- $\rightarrow$ la)vsaolunattcioonrre $v$ ccteosnt(rQed3i5t).;Ls'iarl'barreberestédtaointcunnéecepsrseauirveemceonrt-
-
+Or les règles employées (ax, elim- $\rightarrow$, intro- $\rightarrow$) sont correctes (Q35); si l'arbre était une preuve correcte, la Q36 donnerait $\Gamma \vert= A \rightarrow C$, ce que la valuation $v$ contredit. L'arbre est donc nécessairement
 incorrect.
-et $\Gamma$ L$,$ o $A$ ca $\dashv$ lis $C$ at $\rightarrow$ ion $B$ depolaurfacuotnec.lLu'raev $\Gamma$ an$,$ t $A$-d $\dashv$ er $C$ ni.èMreaéitsaepleimp-r $\rightarrow$ étecnodncalpuptlilqeuceornesléiqmu-e $\rightarrow$ nt adu'uxnperéimmpislsiceast $\Gamma$ io$,$ n $A$ d $\dashv$ on $B$ t
-
-onlen'sesadteppuraxosupuvrénéeml'arisènsgteléescé $B$ ddeeen $D$ t $t_{I}C$:, de $\rightarrow$ te i $C$ l $B$ n $\rightarrow$'seosn $B$ ttpevatrsadcieeosr $C$ rae,lcootrns: taqivureeec $B$ llaa—cvoaneluctlauntsoiiononnl' $v$ i $C$ ncviee-sdrtseesf.asuCusse,serq.auiisosnatniesmfaeitnt $\Gamma$ i $\cup$ nv $\{$ e $A$ rs $\}$ é,
-
+Localisation de la faute. L'avant-dernière étape prétend appliquer elim- $\rightarrow$ aux prémisses $\Gamma,A \dashv B$
+et $\Gamma,A \dashv C \rightarrow B$ pour conclure $\Gamma,A \dashv C$. Mais elim- $\rightarrow$ conclut le conséquent d'une implication dont
+on a prouvé l'antécédent : de $C \rightarrow B$ et de $C$, on tire $B$ — et non l'inverse. Ce raisonnement inversé
+n'est pas une règle de $D_{I}$, et il n'est pas correct : avec la valuation $v$ ci-dessus, qui satisfait $\Gamma\cup\{A\}$,
+les deux prémisses $B$ et $C \rightarrow B$ sont vraies alors que la conclusion $C$ est fausse.
 $\square$
 
 **Commentaire du correcteur.** La question impose l'argument sémantique : donner la valuation, vérifier ligne à ligne qu'elle satisfait les deux hypothèses et réfute la conclusion, puis invoquer
-lstaiyoncntoardxreeiqc $C$ tuieo) $\rightarrow$ n,.mD $B$ êimraeevseesciull $C$'eamjfoeaunuttses«re,l:caolr'mèimgmlpeeleiccliia-mtdie-o $\rightarrow$ snsueesss,tteamnlroairclshaipvtrplaaliiqer,uéépeeton»cs'reeé.sptLocenepdqièàugiceôpdteéerm(ccae'letcsutàluelnastavlra'géluuvamatlueionant-
-
+la correction. Dire seulement « la règle elim- $\rightarrow$ est mal appliquée » répond à côté (c'est un argument
+syntaxique), même si l'ajouter, comme ci-dessus, enrichit la réponse. Le piège de calcul est l'évaluation de $C \rightarrow B$ avec $C$ fausse : l'implication est alors vraie, et c'est ce qui permet à la valuation
 de satisfaire $\Gamma$. La faute logique commise par l'arbre porte d'ailleurs un nom : c'est l'affirmation du
 conséquent.
 
 **Question 38**
 
-$\rightarrow$ con, t **S** dr **t** ea **r** dp **a** icr **t** ot **é** ou **g** ivr **ie** eer,**.** eO $B$ tnldavarenèusgtllee $A$ eclàoimnpt-ae $\perp$ xrttdieréeldinverri $($ ec $A$ hni' $\rightarrow$ idmep $BA$ o$)$ r.t $\rightarrow$ eOqr $A$ uceel:lceilofnosturemffixutteledc,'ooebnnttiepenanirtrtià $A$ cul $\rightarrow$ aliefro $B$ i $B$ s,. $A$ donetc, $\neg$ p $A$ ar:iinlterost-
-
+**Stratégie.** On veut $A$ à partir de $(A \rightarrow B) \rightarrow A$ : il suffit d'obtenir $A \rightarrow B$, donc, par intro-
+$\rightarrow$, de prouver $B$ dans le contexte enrichi de $A$. Or ce contexte contient à la fois $A$ et $\neg A$ : il est
+contradictoire, et la règle elim- $\perp$ délivre n'importe quelle formule, en particulier $B$.
 **Rédaction.** Notons $\Gamma = (A \rightarrow B) \rightarrow A, \neg A$.
 
 ax ax
@@ -1313,13 +1345,14 @@ elim- $\perp$
 ax $\frac{\Gamma,A \dashv B}{\Gamma \dashv A \rightarrow B}$ intro- $\rightarrow$
 $\frac{\Gamma \dashv (A \rightarrow B) \rightarrow A}{\Gamma \dashv A}$ elim- $\rightarrow$
 
-T $(A$ ou $\rightarrow$ tes $B$ l$)$ es $\rightarrow$ rè $A$ gl$,$ es $\neg$ e $A$ m $\dashv$ pl $A$ oyéeesst (daoxn,ceplirmou- $\neg$ va, belleimd-a $\perp$ n,si $D$ ntro.- $\rightarrow$, elim- $\rightarrow$) appartiennent à $D_{P}$ : le séquent
-$P$
+Toutes les règles employées (ax, elim- $\neg$, elim- $\perp$, intro- $\rightarrow$, elim- $\rightarrow$) appartiennent à $D_{P}$ : le séquent
+$(A \rightarrow B) \rightarrow A, \neg A \dashv A$ est donc prouvable dans $D_{P}$.
 $\square$
 
 **Commentaire du correcteur.** Le mouvement à trouver est le détour : pour obtenir $A$, on ne
-dcchoeneertcleihxmet-e $\perp$ pdaes(vee $A$ xnfadanilrsteoccotqneumtordealndibtic,ettoo)n,irqefauub'nirleiqnfueoeifsa $AA$ ut $\rightarrow$ apjoa $B$ ustcéao,fin $B$ nfosdn'edobrdetéiacelnveetncgchrleaetrruali'ithseoymnpenonettmhè—esnetc $($'pe $A$ satr $\rightarrow$ ll''ua $B$ sbas$)$ gue $\rightarrow$ rdtye $A$ p:i.qiLcuiee,
-
+cherche pas $A$ directement, on fabrique $A \rightarrow B$ afin de déclencher l'hypothèse $(A \rightarrow B) \rightarrow A$. Le
+contexte devenant contradictoire une fois $A$ ajouté, $B$ s'obtient gratuitement — c'est l'usage typique
+de elim- $\perp$ (ex falso quodlibet), qu'il ne faut pas confondre avec le raisonnement par l'absurde : ici,
 on ne conclut rien « par l'absurde », on utilise seulement qu'une contradiction prouve tout. Noter
 qu'aucune des règles employées n'est la règle ra : le résultat vaut donc aussi dans le système $D$ de
 la Q40.
@@ -1327,10 +1360,12 @@ la Q40.
 **Question 39**
 
 **Stratégie.** Montrer que la loi de Peirce est dérivable dans $D_{P}$, c'est construire, avec les seules
-plreèrgéslméeqsiusdseeen)t. $D$ d $O^{P}$ en,luaanpQep3lpi8qr.ueuevientdreo- $\Gamma\rightarrow\dashv$, p $(($ u $A$ is $\rightarrow$ le r $B$ ai$)$ so $\rightarrow$ nn $A$ em$) \rightarrow$ ent $A$ paproul'rabtsouurtdceo,nettelx'oten $\Gamma$ re(tcoemttbeereèxgalectne'maepnatssduer
-
-ulanraè **R** rgb **é** ler **d** ea **a** dx **c** e **t** s **i** pu **o** rr **n** e**.** luevSseod,itenuo $\Gamma$ xtéufon $\pi r_{3}$ m $c_{8}$ o,undlteuesxs $($ té $A$ equq $\rightarrow$ eunet $B$ lc $\Gamma$ o$)^{\prime}$ n$,\rightarrow$ q $\neg$ u $AA$ e, $\dashv$ eett $A$ p $\neg$:o $A$ lsa,onqpsurei $\Gamma$ u $a^{\prime}$ vp $=$ epéa $\Gamma$ crr$,$ tiite $($ en $A$ nàe $\rightarrow$ lnat $B$ Qto3$)$ u8 $\rightarrow$ tnes' $A$ udt.ielLuisxae Qaeun38ecffofneottuerqxnutieet
-
+règles de $D_{P}$, une preuve de $\Gamma \dashv ((A \rightarrow B) \rightarrow A) \rightarrow A$ pour tout contexte $\Gamma$ (cette règle n'a pas de
+prémisse). On applique intro- $\rightarrow$, puis le raisonnement par l'absurde, et l'on retombe exactement sur
+le séquent de la Q38.
+**Rédaction.** Soit $\Gamma$ un contexte quelconque, et posons $\Gamma^{\prime} = \Gamma, (A \rightarrow B) \rightarrow A$. La Q38 fournit
+un arbre de preuve, noté $\pi_{38}$, du séquent $\Gamma^{\prime},\neg A \dashv A$ : la preuve écrite à la Q38 n'utilise en effet que
+la règle ax sur les deux formules $(A \rightarrow B) \rightarrow A$ et $\neg A$, qui appartiennent toutes deux au contexte
 $\Gamma^{\prime},\neg A$; elle est donc valable avec ce contexte élargi.
 
 $\frac{\pi_{38}}{\Gamma^{\prime},\neg A \dashv A}$ ax
@@ -1339,9 +1374,8 @@ $\frac{\Gamma^{\prime},\neg A \dashv \neg A}{\Gamma^{\prime},\neg A \dashv \perp
 ra
 $\frac{\Gamma^{\prime} \dashv A}{\Gamma \dashv ((A \rightarrow B) \rightarrow A) \rightarrow A}$ intro- $\rightarrow$
 
-(Tloaubtaersrleesinrtèegrlmesédeimaiprleoeysétesla—règalxe,realim: d-e $\neg$, $\Gamma r^{\prime},$ a $\neg$, $A$ int $\dashv$ ro $\perp$- $\rightarrow$ o,nptliures $\Gamma$ c $e^{\prime}$ l $\dashv$ les $A$ d;ela $\pi$ bar—re sinonfétrideeusrerèegsltesindtreo $D$- $\rightarrow$):.
-
-$38 P$
+(la barre intermédiaire est la règle ra : de $\Gamma^{\prime},\neg A \dashv \perp$ on tire $\Gamma^{\prime} \dashv A$; la barre inférieure est intro- $\rightarrow$).
+Toutes les règles employées — ax, elim- $\neg$, ra, intro- $\rightarrow$, plus celles de $\pi_{38}$ — sont des règles de $D_{P}$ :
 
 la loi de Peirce est dérivable dans $D_{P}.$
 
@@ -1359,8 +1393,9 @@ Q38.
 
 **Stratégie.** Réciproque de la Q39 : dans $D$ (qui n'a plus ra mais a Peirce), on suppose donnée
 une preuve de $\Gamma,\neg A \dashv \perp$ et l'on veut $\Gamma \dashv A$. L'instance de Peirce indiquée ramène le but à $\Gamma \dashv$
-$(A$ e $A$ stp $\rightarrow$ dairs $\perp$ pelo$)$ inm $\rightarrow$ ib- $\perp$ l $A$ e.),,doonnlce, cpoanrfirnotnrtoe- $\rightarrow$ à $\neg$, à $\neg A\Gamma,$— $A \rightarrow$ qu $\perp$ e l $\dashv$ a p $A$ r.éDmaisnssecfeoucronnittepxater,ionntrfoa-b $\neg$ ri—queet $\neg$ l $A$'on(ctairre $A\perp\rightarrow$, d $\perp$ onyc
-
+$(A \rightarrow \perp) \rightarrow A$, donc, par intro- $\rightarrow$, à $\Gamma,A \rightarrow \perp \dashv A$. Dans ce contexte, on fabrique $\neg A$ (car $A \rightarrow \perp$ y
+est disponible), on le confronte à $\neg\neg A$ — que la prémisse fournit par intro- $\neg$ — et l'on tire $\perp$, donc
+$A$ par elim- $\perp$.
 **Rédaction.** Supposons donnée une preuve de la prémisse $\Gamma,\neg A \dashv \perp$.
 Étape 1. La règle intro- $\neg$ appliquée à cette prémisse donne
 
@@ -1370,7 +1405,10 @@ $\frac{\Gamma,\neg A \dashv \perp}{\Gamma \dashv \neg\neg A}$ intro- $\neg$
 Étape 2. Posons $\Gamma^{\prime} = \Gamma, A \rightarrow \perp$. On prouve d'abord $\Gamma^{\prime} \dashv \neg A$ :
 
 ax ax
-$\frac{\Gamma^{\prime},A \dashv A \rightarrow \perp \Gamma^{\prime},A \dashv A}{\Gamma^{\prime},A \dashv \perp}\Gamma_{\prime} \dashv \neg A$ elim- $\rightarrow$ intro- $\neg$
+$\frac{\Gamma^{\prime},A \dashv A \rightarrow \perp \Gamma^{\prime},A \dashv A}{\Gamma^{\prime},A \dashv \perp}$ elim- $\rightarrow$
+
+$\prime$ intro- $\neg$
+$\Gamma \dashv \neg A$
 
 Par ailleurs, l'étape 1 et la règle d'affaiblissement donnent $\Gamma^{\prime} \dashv \neg\neg A$. La règle elim- $\neg$, appliquée à la
 formule $\neg A$ (c'est-à-dire avec les prémisses $\Gamma^{\prime} \dashv \neg A$ et $\Gamma^{\prime} \dashv \neg\neg A$), donne $\Gamma^{\prime} \dashv \perp$, puis elim- $\perp$ donne
@@ -1380,12 +1418,13 @@ $\frac{\Gamma^{\prime} \dashv \neg A \Gamma^{\prime} \dashv \neg\neg A}{\Gamma^{
 $\prime$ elim- $\perp$
 $\Gamma \dashv A$
 
-est uÉntaapxeio3m. Peadrei $D$ nt,rod-o $\rightarrow$ nc, $\Gamma\Gamma \dashv\dashv \left((AA\rightarrow\rightarrow\perp\perp\right)\rightarrow\rightarrow AA$.$)$ L $\rightarrow$'in $A$ st;aenlcime -d $\rightarrow$ e lcaolnociludte:Peirce $((A \rightarrow \perp) \rightarrow A) \rightarrow A$
+Étape 3. Par intro- $\rightarrow$, $\Gamma \dashv \left(A \rightarrow \perp\right)\rightarrow A$. L'instance de la loi de Peirce $((A \rightarrow \perp) \rightarrow A) \rightarrow A$
+est un axiome de $D$, donc $\Gamma \dashv (A \rightarrow \perp \rightarrow A) \rightarrow A$; elim- $\rightarrow$ conclut :
 
 Peirce $\frac{\Gamma^{\prime} \dashv A}{\Gamma \dashv (A \rightarrow \perp) \rightarrow A}$ intro- $\rightarrow$
 $\frac{\Gamma \dashv ((A \rightarrow \perp) \rightarrow A) \rightarrow A}{\Gamma \dashv A}$ elim- $\rightarrow$
 
-tTioenunteesntleàs $D$ rè,gleetsluatrilèigséleesra—n'aaxj,amaffa,isinéttréo-e $\neg$ m,pelloiymé-e $\neg$:, elim- $\perp$, intro- $\rightarrow$, elim- $\rightarrow$ et Peirce — appar-
+Toutes les règles utilisées — ax, aff, intro- $\neg$, elim- $\neg$, elim- $\perp$, intro- $\rightarrow$, elim- $\rightarrow$ et Peirce — appartiennent à $D$, et la règle ra n'a jamais été employée :
 
 le raisonnement par l'absurde est dérivable dans $D.$
 
@@ -1394,11 +1433,13 @@ $\square$
 **Commentaire du correcteur.** La question est la plus technique du problème; trois points la
 décident. (i) Il faut partir de la prémisse supposée $\Gamma,\neg A \dashv \perp$ et non la reprouver : c'est la définition
 même de la dérivabilité rappelée par l'énoncé. (ii) L'instance de Peirce suggérée impose de prendre
-$B$ pdiosut$:=$ irnqcu $\perp$ toe,isde—lolneclj'oéduqeeufilvaeairrleeônlaecpedpesaér $\neg$ ma $A$ îat,rnetmiqlaauisefoadrtmeteulnalteiQo $A$ n3,0 $\rightarrow A$ ne $\rightarrow\perp$ ped $\perp$ ramnestet $\neg$ lep $A$ acsosnodtneetxldteeesu:éxcchf'eoasrntmgeluarleQdsa3sn0ysnqtuaunxieieqpxupreemliuqevuneet,
-
+$B := \perp$, donc de faire apparaître la formule $A \rightarrow \perp$ dans le contexte : c'est la Q30 qui explique
+pourquoi elle joue le rôle de $\neg A$, mais attention, $A \rightarrow \perp$ et $\neg A$ sont deux formules syntaxiquement
+distinctes — l'équivalence sémantique de la Q30 ne permet pas de les échanger dans une preuve,
 il faut passer de l'une à l'autre par intro- $\neg$, comme à l'étape 2. (iii) Le passage du contexte $\Gamma$ au
 contexte $\Gamma^{\prime}$ requiert l'affaiblissement, présent dans $D_{P}$ donc dans $D$. On peut, en variante, employer
-ltaourtèegsleprcéuste,ndteosntdal'nésno $D$ n.cé a montré qu'elle est dérivable à partir de ax, intro- $\rightarrow$ et elim- $\rightarrow$, règles
+la règle cut, dont l'énoncé a montré qu'elle est dérivable à partir de ax, intro- $\rightarrow$ et elim- $\rightarrow$, règles
+toutes présentes dans $D$.
 
 **Question 41**
 
@@ -1443,7 +1484,8 @@ correction des règles (Q35)
 puis induction sur la preuve (Q36)
 
 **Syntaxe Sémantique**
-**(arbre** $\Gamma$ **d** $\dashv$ **e** $F$ **preuve) (va** $\Gamma$ **lu** $\vert=$ **ati** $F$ **ons)**
+$\Gamma \dashv F \Gamma \vert= F$
+**(arbre de preuve) (valuations)**
 
 complétude : hors programme,
 non utilisée ici

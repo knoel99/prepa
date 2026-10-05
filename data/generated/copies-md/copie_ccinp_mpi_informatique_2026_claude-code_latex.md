@@ -47,10 +47,12 @@ de l'annexe B.
 vérifier en temps polynomial à l'aide d'un certificat. Il faut donc exhiber un certificat de taille
 polynomiale et un algorithme de vérification polynomial; il n'y a rien à dire sur la résolution du
 problème.
-moi **R** ns **é** c **d** e **a** ll **c** e **ti** d **o** e **n** l**.** aSmoaittruicneediensstcaonûctes, $($ s $G$ o$,$ it $k)\Omega($ d $ne_{2})$ **T** b **S** i **P** ts,. avec $G = (S,A,c)$ et $n = \vert S\vert$. Sa taille est au
+**Rédaction.** Soit une instance $(G,k)$ de **TSP**, avec $G = (S,A,c)$ et $n = \vert S\vert$. Sa taille est au
+moins celle de la matrice des coûts, soit $\Omega(n^{2})$ bits.
 
-d $n$ e $+$ lC' $1$ ineserttniatfinicecarest..dOen $\left[0$ p$,$ r $n$ op$-$ os $1$ e $\right]$,lasositui $O$ te $(n\sigma lo=g(ns)^{0},$ b $si^{1}$ ts$,.$:$..$ la$,st^{n}a^{-}$ i $l^{1}$ l$,$ e $sd^{n}$ u$)$ dceerstsifiocmamt eestts bpiaerncopuorluysn.oEmlliealceoemnpcoerltlee
-
+Certificat. On propose la suite $\sigma = (s_{0},s_{1},...,s_{n-1},s_{n})$ des sommets parcourus. Elle comporte
+$n + 1$ entiers de $\left[0,n - 1\right]$, soit $O(nlog n)$ bits : la taille du certificat est bien polynomiale en celle
+de l'instance.
 Vérification. On exécute successivement :
 
 (i) $s_{n} = s_{0}$ : $O(1)$;
@@ -85,9 +87,9 @@ programme et n'a pas à figurer ici.
 
 **Stratégie.** C'est la question 1 privée de sa dernière ligne : le même certificat convient, sans le
 contrôle de coût.
-ccoernts **R** iifis **é** cta **d** et **a** àl **c** ac **t** o **i** sn **o** ut **n** irtô**.** elSe $\sigma$ ro $=$ i $s$ t $(G=s_{0}=,s..$, $(.S$ q$,$ u$,sAe_{n-}()s_{1}$ u$,,s$ n$._{n}$ e$.).$ idn$,$ e $s$ sstasnocm$)$ eemsdteeuts **C** nde **y** up **c** ec **l** ry **e** mc**-** lu **H** e,t **a** ad **m** teio **i** t **l** na **t** idl **o** lee **n** $SO$ **ie** $($ ( **n** $n$ t,a $l$ b $on$ l $g$ e $=$ a $n$ u$)\vert$ bd $S$ ie $\vert$ t.sb.OoLonalépverénersni,fid $O$ ca $($ pt $n$ oio$)$ u)nr,
-
-$n 0 0 n-1$
+**Rédaction.** Soit $G = (S,A)$ une instance de **Cycle-Hamiltonien**, $n = \vert S\vert$. On prend pour
+certificat la suite $\sigma = (s_{0},...,s_{n-1},s_{n})$ des sommets du cycle, de taille $O(nlog n)$ bits. La vérification
+consiste à contrôler $s_{n} = s_{0}$, que $(s_{0},...,s_{n-1})$ est une permutation de $S$ (tableau de booléens, $O(n)$),
 et que $\{s_{i},s_{i+1}\} \in A$ pour $0 \leq i \leq n - 1$ ( $n$ tests d'adjacence, $O(n)$ avec une matrice d'adjacence).
 Ces tests réussissent pour un certain $\sigma$ si et seulement si $G$ possède un cycle hamiltonien. Le coût
 
@@ -107,15 +109,15 @@ ne contient ni $c$ ni $k$.
 **Stratégie.** Il s'agit de compter les opérations de la construction (i)–(iii) et de vérifier que le
 résultat lui-même est de taille polynomiale — les deux sont nécessaires, car un algorithme polynomial
 ne peut pas produire une sortie super-polynomiale.
-don **R** c m **éd** a **a** jo **c** r **t** e **i** r **on** p**.** arNuontopnsol $n$ yn $=$ ôm $\vert S$ e $\vert$.enLa $n$ tasuilffiletd.e l'instance $G$ est au moins $n$ (il faut écrire les sommets),
+**Rédaction.** Notons $n = \vert S\vert$. La taille de l'instance $G$ est au moins $n$ (il faut écrire les sommets),
+donc majorer par un polynôme en $n$ suffit.
+Taille de la sortie. $G^{\prime}$ est le graphe complet sur $S^{\prime} = S$ : il a $n$ sommets et $\bigl(_{2}^{n}\bigr) = \frac{n(n - 1)}{2}$
 
-Taille de la sortie. $G^{\prime}$ est le graphe complet sur $S^{\prime} = S$ : il a $n$ sommets et $\bigl(_{2}^{n}\bigr) = \frac{n(n - 1)}{2}_{2}$
-
-arêtes, chacune munie d'un coût valant $1$ ou $2$, donc codé sur un bit. La sortie occupe $O(n )$ bits,
+arêtes, chacune munie d'un coût valant $1$ ou $2$, donc codé sur un bit. La sortie occupe $O(n^{2})$ bits,
 plus $O(log n)$ bits pour $k = n$.
 Coût de la construction. On suppose $G$ donné par sa matrice d'adjacence (sinon on la construit
-erenm $O$ pl $($ i $n$ s $s^{2}$ a $+$ ge) $\vert$. $A$ O $\vert)$ nàpapracrotuirrtdaelsorlsistleess $\bigl($ d $n_{2}$' $\bigr)$ adpjaaicreensc $\{$ e, $s,$ e $t$ n $\}$; $O$ p $($ o $nu^{2}$ r$)$ cphoaucurnle'i,nuitniaalicscaètsioàn laetm $O$ a $($ t $\vert$ r $A$ ic $\vert$ e$)$ epnou $O$ r $(1$ le$)$
-
+en $O(n^{2} + \vert A\vert)$ à partir des listes d'adjacence, en $O(n^{2})$ pour l'initialisation et $O(\vert A\vert)$ pour le
+remplissage). On parcourt alors les $\bigl(_{2}^{n}\bigr)$ paires $\{s,t\}$; pour chacune, un accès à la matrice en $O(1)$
 décide si l'on écrit $1$ ou $2$. Enfin $k = \vert S\vert = n$ se calcule en $O(1)$. Au total
 
 $O(n^{2})$ opérations élémentaires, soit un temps polynomial en la taille de $G$
@@ -136,9 +138,8 @@ complexité ».
 (les sommets sont les mêmes) et on calcule son coût : chaque arête empruntée existe dans $G$, donc
 coûte $1$.
 **Rédaction.** Supposons que $G = (S,A)$ possède un cycle hamiltonien $H = (s_{0},s_{1},...,s_{n-1},s_{0})$,
-où $n = \vert S\vert$ e $t_{\prime}s_{0},...,s_{n-1}$ s $o_{\prime}$ nt les $n$ sommets de $S$, deux à deux distincts.
-
-Comme $S = S$ et que $G$ est complet, la même suite $(s_{0},...,s_{n-1},s_{0})$ est un cycle hamiltonien
+où $n = \vert S\vert$ et $s_{0},...,s_{n-1}$ sont les $n$ sommets de $S$, deux à deux distincts.
+Comme $S^{\prime} = S$ et que $G^{\prime}$ est complet, la même suite $(s_{0},...,s_{n-1},s_{0})$ est un cycle hamiltonien
 de $G^{\prime}$ : elle passe une fois et une seule par chacun des $n$ sommets et revient à son point de départ.
 Ce cycle emprunte exactement $n$ arêtes, $\{s_{0},s_{1}\},\{s_{1},s_{2}\},...,\{s_{n-1},s_{0}\}$.
 
@@ -155,8 +156,8 @@ Il existe donc dans $G^{\prime}$ un cycle hamiltonien de coût $\leq k$ :
 $\square$
 
 **Commentaire du correcteur.** La seule subtilité est le décompte des arêtes : un cycle hamiltonien sur $n$ sommets a $n$ arêtes et non $n-1$, car il faut ajouter l'arête de retour. C'est précisément
-cdeeudxécsoemnspt(eQq4ueitreQn5d).leOsneupirle $k$ nd $=$ ra $\vert S$ g $\vert$ arjduesteé,gaeltemleecnotnàfonnedrpeaasvéeccri $n$ re$-$ q $1$ ueca«ss $G$ e leatr $G$ é $d_{\prime}$ uocnttiolnesdamnêsmleess
-
+ce décompte qui rend le seuil $k = \vert S\vert$ juste, et le confondre avec $n - 1$ casse la réduction dans les
+deux sens (Q4 et Q5). On prendra garde également à ne pas écrire que « $G$ et $G^{\prime}$ ont les mêmes
 arêtes » : $G^{\prime}$ est complet, il en a en général davantage — ce sont les **sommets** qui coïncident.
 
 **Question 5**
@@ -164,13 +165,13 @@ arêtes » : $G^{\prime}$ est complet, il en a en général davantage — ce son
 **Stratégie.** Sens réciproque. L'argument est un encadrement : dans $G^{\prime}$ tout cycle hamiltonien a
 exactement $n$ arêtes de coût $1$ ou $2$, donc de coût total au moins $n$. Un cycle de coût $\leq k = n$ est
 donc de coût exactement $n$, ce qui force toutes ses arêtes à coûter $1$, c'est-à-dire à exister dans $G$.
-un c **R** yc **é** l **d** e **a** h **c** a **t** m **io** i **n** lt**.** onSiuepnp $H$ o $s_{\prime}$ o $=$ ns $($ q $s$ u$,$ e$.$ **T**$..$ **S**$,$ **P** $s$ rép$,s$ on$)$ ddeeV $G$ r $a_{\prime}$ itseulrqlu'ien $c$ st $($ a $Hn_{\prime}$ c$)$ e $\leq(Gn^{\prime}$.$,k)$ avec $k = \vert S\vert = n$ : il existe
-
-$0 n-1 0$
+**Rédaction.** Supposons que **TSP** réponde Vrai sur l'instance $(G^{\prime},k)$ avec $k = \vert S\vert = n$ : il existe
+un cycle hamiltonien $H^{\prime} = (s_{0},...,s_{n-1},s_{0})$ de $G^{\prime}$ tel que $c(H^{\prime}) \leq n$.
 $H^{\prime}$ emprunte exactement $n$ arêtes. D'après la règle (ii), chacune a un coût dans $\{1,2\}$, donc
 $c(H^{\prime}) \geq n$. Avec l'hypothèse $c(H^{\prime}) \leq n$, on obtient $c(H^{\prime}) = n$.
 Écrivons $c(H^{\prime}) = \sum_{i=0}^{n-1} c(s_{i},s_{i+1})$ avec $s_{n} = s_{0}$ et $c(s_{i},s_{i+1}) \geq 1$ pour tout $i$. Si l'une de ces $n$
-v $i$ a $\in$ le $\left[$ u $0$ r$,$ s $n$ v$-$ ala $1$ i $\right]$ t. $2$, la somme serait au moins $n + 1 > n$ : c'est exclu. Donc $c(s_{i},s_{i+1}) = 1$ pour tout
+valeurs valait $2$, la somme serait au moins $n + 1 > n$ : c'est exclu. Donc $c(s_{i},s_{i+1}) = 1$ pour tout
+$i \in \left[0,n - 1\right]$.
 
 Par la règle (ii) lue en sens inverse, un coût $1$ signifie exactement que l'arête existe dans $G$ :
 $\{s_{i},s_{i+1}\} \in A$ pour tout $i$. La suite $(s_{0},...,s_{n-1},s_{0})$ est donc un cycle de $G$, et comme $S^{\prime} = S$ elle
@@ -178,9 +179,9 @@ passe une fois et une seule par chaque sommet de $S$ : c'est un cycle hamiltonie
 
 **Cycle-Hamiltonien** répond Vrai sur $G.$
 
-A **C** v **y** e **c** c **l** l **e** a**-H** qu **a** e **m** st **i** i **l** o **t** n **on** 4 **ie** et **n** l $\leq$ a q **T** ue **S** s **P** tio. n 3, la construction $G \mapsto (G^{\prime},\vert S\vert)$ est une réduction polynomia $\square$ le
+Avec la question 4 et la question 3, la construction $G \mapsto (G^{\prime},\vert S\vert)$ est une réduction polynomiale
+**Cycle-Hamiltonien** $\leq_{p}$ **TSP**. $\square$
 
-$p$
 **Commentaire du correcteur.** C'est ici que se joue la réduction, et l'argument attendu est
 l'encadrement $n \leq c(H^{\prime}) \leq n$, pas un raisonnement au cas par cas. Deux erreurs à éviter : conclure
 trop vite que « le coût minimal vaut $n$ donc toutes les arêtes sont de coût $1$ » sans écrire l'inégalité
@@ -211,15 +212,17 @@ $e_{1} = \{\alpha,\delta\}, e_{2} = \{\beta,\delta\}, e_{3} = \{\gamma,\delta\},
 
 Cas $m = 2$. Soit $S_{c}$ une couverture avec $\vert S_{c}\vert \leq 2$.
 — Si $\delta \in/ S_{c}$ : les quatre arêtes $e_{1},e_{2},e_{3},e_{4}$ doivent être couvertes par leur autre extrémité, donc
-— S $\{$ (e $\alpha$ il $\delta$ l$,$ e $\beta$ s $\in,$ n $\gamma S$'$,o_{c}\varepsilon$ n: $\}$ t $\delta\subseteq$ acuo $S$ cu $u^{c}$ vneretee $\vert eSx_{1}^{c}$ t$,\vert$ r $e$ é $\geq_{2}$ m$,e4$ i $t_{3}$ é $>,ec_{4}2$ omm: maimisupnnoeis $e$ s$:_{5}$ i $\{$ b $\alpha=$ le$,$. $\{\beta\alpha\},\cap\beta\{\}\gamma$ n$,$ i $\varepsilon\}e_{6}==\emptyset\{$), $\gamma$ d$,$ o $\varepsilon\}$ n.cCleesscdoeuuvxriarrêdteemsasonndtedaiusjmoinotiness
-
+$\{\alpha,\beta,\gamma,\varepsilon\} \subseteq S_{c}$ et $\vert S_{c}\vert \geq 4 > 2$ : impossible.
+— Si $\delta \in S_{c}$ : $\delta$ couvre $e_{1},e_{2},e_{3},e_{4}$ mais ni $e_{5} = \{\alpha,\beta\}$ ni $e_{6} = \{\gamma,\varepsilon\}$. Ces deux arêtes sont disjointes
+(elles n'ont aucune extrémité commune : $\{\alpha,\beta\}\cap\{\gamma,\varepsilon\} = \emptyset$), donc les couvrir demande au moins
 deux sommets supplémentaires et $\vert S_{c}\vert \geq 3 > 2$ : impossible.
 
 Les deux cas étant exhaustifs :
 pour $m = 2,$ **Couverture-Sommet** répond Faux.
 
 Cas $m = 3$. Prenons $S_{c} = \{\delta,\alpha,\gamma\}$. Vérification arête par arête : $e_{1},e_{2},e_{3},e_{4}$ contiennent $\delta$ ;
-$e_{5} = \{\alpha,\beta\} c_{\frac{6 c}{pour m = 3, Couverture-Sommet répond Vrai, avec S_{c} = \{\alpha,\gamma,\delta\}.}}$ ontient $\alpha$; $e = \{\gamma,\varepsilon\}$ contient $\gamma$. Les six arêtes sont couvertes et $\vert S \vert = 3 \leq 3$ :
+$e_{5} = \{\alpha,\beta\}$ contient $\alpha$; $e = \{\gamma,\varepsilon\}$ contient $\gamma$. Les six arêtes sont couvertes et $\vert S \vert = 3 \leq 3$ :
+$\frac{6 c}{pour m = 3, Couverture-Sommet répond Vrai, avec S_{c} = \{\alpha,\gamma,\delta\}.}$
 
 (Les ensembles $\{\beta,\gamma,\delta\}$, $\{\alpha,\varepsilon,\delta\}$ et $\{\beta,\varepsilon,\delta\}$ conviennent aussi.) $\square$
 
@@ -236,7 +239,8 @@ confirme ( $2 + 2 + 2 + 4 + 2 = 12 = 2\vert A\vert$).
 horizontaux de six sommets, puis les quatre arêtes croisées $\{\beta_{3},\delta_{1}\}$, $\{\delta_{3},\beta_{1}\}$, $\{\beta_{6},\delta_{4}\}$, $\{\delta_{6},\beta_{4}\}$. La
 disposition imposée par l'énoncé (les $\beta_{i}$ sur une ligne, les $\delta_{i}$ dessous, chacun à la verticale de l'autre)
 est celle qui rend visible la symétrie du gadget.
-$\left[1,6$ **R** $\right]\}$ **éd** ( $1$ **a** $2$ **ct** s **i** o **o** m **n** m**.** Petosu)re $et_{2} = (\beta,\delta)$, l'ensemble des sommets est $S_{e2} = \{\beta_{i}(e_{2}), i \in \left[1,6\right]\}\cup\{\delta_{i}(e_{2}), i \in$
+**Rédaction.** Pour $e_{2} = (\beta,\delta)$, l'ensemble des sommets est $S_{e2} = \{\beta_{i}(e_{2}), i \in \left[1,6\right]\}\cup\{\delta_{i}(e_{2}), i \in$
+$\left[1,6\right]\}$ ( $12$ sommets) et
 
 $A_{e2} = \bigl\{\{\beta_{i},\beta_{i+1}\}\bigr\}_{i\in\left[1,5\right]} \cup\bigl\{\{\delta_{i},\delta_{i+1}\}\bigr\}_{i\in\left[1,5\right]} \cup\bigl\{\{\{\beta_{3},\delta_{1}\}\},\{\{\delta_{3},\beta_{1}\}\bigr\}\}\cup\bigl\{\{\{\beta_{6},\delta_{4}\}\},\{\{\delta_{6},\beta_{4}\}\bigr\}\},$
 
@@ -253,8 +257,9 @@ obliques sont $\{\beta_{3},\delta_{1}\}$, $\{\delta_{3},\beta_{1}\}$, $\{\beta_{
 des arêtes supplémentaires dans $G^{\prime}$.
 
 **Commentaire du correcteur.** La question se joue entièrement sur la lecture de la formule
-ddfaoaunnsnsseal.neDst ed $A$ u $e^{e}$ xux:colsenestnrisôn)ld,eisectàesufandireeesisnayvrsêettréesmisoanctrioeqinuséefemasitennuetn:soctonomtutppataesurtslryeesmgaérrtaêrptiqehsueeo,sbdtpoeannrtuehlasa(sq $1$ au $4$ red,svt(ai $3$ olen $\rightarrow$ ur8q $1$ dueeevtli'e $6$ énn $\rightarrow$ dornac $4$ iét,
-
+donnant $A_{e}$ : les indices des arêtes croisées ne sont pas symétriques par hasard ( $3 \rightarrow 1$ et $6 \rightarrow 4$,
+dans les deux sens), et une inversion en fait un tout autre graphe, dont la question 8 deviendrait
+fausse. Deux contrôles à faire systématiquement : compter les arêtes obtenues ( $14$, valeur que l'énoncé
 donne — c'est un contrôle gratuit), et vérifier que les quatre sommets $\beta_{1},\delta_{1},\beta_{6},\delta_{6}$ sont bien aux
 extrémités du dessin, puisque ce sont eux qui seront reliés au reste de $G^{\prime}$.
 
@@ -277,9 +282,8 @@ Les extrémités $s_{3},s_{4},t_{3},t_{4}$ des quatre segments ne figurant pas p
 Discussion. Deux cas selon que $\{s_{3},s_{4}\}$ est empruntée.
 — $\{s_{3},s_{4}\}$ empruntée. Alors $s_{4}$ a déjà ses deux arêtes ( $s_{3}$ et $s_{5}$), donc $\{t_{6},s_{4}\}$ ne l'est pas et $t_{6}$ est
 une extrémité. Reste à raccorder $t_{3}$ et $t_{4}$. Ou bien $\{t_{3},t_{4}\}$ est empruntée : on obtient les deux
-cohneombitnisen $st_{1}$ l $\rightsquigarrow$'un $si_{6}$ qu(ecôcthée $s$ m)ient $tt_{1}\rightsquigarrow\rightsquigarrow tt_{6}$ p(caôsstaén $t$ t) p—artrtaovuetrlseéega **(c** d**)** g.etO—u btireanv $\{$ er $ss_{1}$ é$,$ e $t_{3}$ **(** $\}$ **b** e**)** t. $\{s_{6},t_{4}\}$ le sont :
-
-$1 6$
+chemins $s_{1} \rightsquigarrow s_{6}$ (côté $s$) et $t_{1} \rightsquigarrow t_{6}$ (côté $t$) — traversée **(c)**. Ou bien $\{s_{1},t_{3}\}$ et $\{s_{6},t_{4}\}$ le sont :
+on obtient l'unique chemin $t_{1} \rightsquigarrow t_{6}$ passant par tout le gadget — traversée **(b)**.
 — $\{s_{3},s_{4}\}$ non empruntée. Alors $s_{3}$ est raccordé par $\{s_{3},t_{1}\}$ et $s_{4}$ par $\{t_{6},s_{4}\}$. Les segments se
 recollent en deux chemins $s_{1}-s_{2}-s_{3}-t_{1}-t_{2}-t_{3}$ et $t_{4}-t_{5}-t_{6}-s_{4}-s_{5}-s_{6}$. L'extrémité $t_{3}$ doit
 encore être raccordée : par $\{s_{1},t_{3}\}$ elle refermerait le premier chemin en un cycle de longueur $6$,
@@ -329,8 +333,8 @@ la construction et avec la liste des quatre sommets concernés.
 arêtes incidentes de $\gamma$ et de $\delta$ sur la figure 1, puis fixer un ordre — l'énoncé le laisse arbitraire, il
 suffit de l'annoncer.
 **Rédaction.** Sur la figure 1, $\gamma$ est incident à $e_{3}$ et $e_{6}$, donc $d(\gamma) = 2$; $\delta$ est incident à $e_{1},e_{2},e_{3},e_{4}$,
-donc $d(\delta) = 4$. $\bigl\{ \bigr\}$
-L'étape (iii) construit $A_{s} = \{s_{6}(e_{s[j]}),s_{1}(e_{s[j+1]})\} j_{\in\left[1,d(s)-1\right]}$, où $e_{s[1]},...,e_{s[d(s)]}$ énumèrent les
+donc $d(\delta) = 4$.
+L'étape (iii) construit $A_{s} = \bigl\{\{s_{6}(e_{s[j]}),s_{1}(e_{s[j+1]})\}\bigr\}_{j\in\left[1,d(s)-1\right]}$, où $e_{s[1]},...,e_{s[d(s)]}$ énumèrent les
 arêtes incidentes à $s$ dans un ordre arbitraire. Choisissons l'ordre croissant des indices.
 Pour $\gamma$, avec $e_{\gamma[1]} = e_{3}$ et $e_{\gamma[2]} = e_{6}$, il y a $d(\gamma) - 1 = 1$ arête :
 
@@ -355,20 +359,21 @@ chemin (traits pointillés).
 **Commentaire du correcteur.** Deux points de rigueur. D'une part, la notation $\gamma_{i}(e)$ n'a de
 sens que si $\gamma$ est une extrémité de $e$ : écrire $\gamma_{6}(e_{1})$ n'aurait aucun sens, $e_{1} = \{\alpha,\delta\}$. D'autre part,
 l'ordre des arêtes incidentes est arbitraire mais doit être annoncé : $A_{\delta}$ dépend de cet ordre, et ne pas
-lseoidtir $1$ eplaoiusrse $\gamma$ laetré $3$ ppoonuser i $\delta$ nd—étuernmcihneéme.inEnsfiunr $d$ le $(s$ c$)$ argdaidngaeltsseacobnietnrô $d$ le $(s$ i$)$ m$-$ m $1$ édairaêtteemsednetl:ia $\vert A$ is $o_{s}\vert$ n $=$. $d(s)-1$,
+le dire laisse la réponse indéterminée. Enfin le cardinal se contrôle immédiatement : $\vert A_{s}\vert = d(s)-1$,
+soit $1$ pour $\gamma$ et $3$ pour $\delta$ — un chemin sur $d(s)$ gadgets a bien $d(s) - 1$ arêtes de liaison.
 
 **Question 10**
 
 **Stratégie.** Même méthode qu'en question 3 : borner la taille de $G^{\prime}$, puis le coût de sa construction. Ici les quatre étapes se comptent séparément, et le total s'exprime en $\vert S\vert$, $\vert A\vert$ et $m \leq \vert S\vert$.
-dcheagnr **R** ég **é** e $0$ **d** rn **a** lae **ct** rfi **i** ég **o** pu **n** or**.** nesNdeoadtnoesn **C** asu **o** $n$ c **u** u $=$ **v** n **e** $\vert$ g $S$ **r** a **t** $\vert$ d **u** egt **r** e **e** t $p$**-** e $=$ **S** t **o** n $\vert A$ **m**'a $\vert$ **m** p. **e** pO **t** anr.tTpieeonuuttsàsleuaspup $d$ c $($ uo $s$ sn$)$ eersao $G$ rnêtstaea,nloosrnssop $\geq$ meum $1$ t,eclteeirsqeoutliéirde:orunennnes $O$ oum $($ n $n$ ms$)$ eesntasdnàes
-
+**Rédaction.** Notons $n = \vert S\vert$ et $p = \vert A\vert$. On peut supposer $G$ sans sommet isolé : un sommet de
+degré $0$ ne figure dans aucun gadget et n'appartient à aucune arête, on peut le retirer en $O(n)$ sans
+changer la réponse de **Couverture-Sommet**. Tous les $d(s)$ sont alors $\geq 1$, ce qui donne un sens à
 $e_{s[1]}$ et $e_{s[d(s)]}$.
 Taille de $G^{\prime}$. Par construction,
 
 $\vert S^{\prime}\vert = m + 12p, \vert A^{\prime}\vert = \{1\}4\{p\} +\sum_{s\in S}\bigl(d(s) - 1\bigr)+ \{2m\}\{n\} .$
 
-étape (ii) étape (iv)
-$\{ é_{tap}\}_{e}\{_{(iii)} \}$
+$é^{tape} (^{ii)} \{ é_{tap}\}_{e}\{_{(iii)} \} é^{tape} (^{iv)}$
 
 Or $\sum_{s\in S} d(s) = 2p$ (lemme des poignées de main), donc la somme de l'étape (iii) vaut $2p - n$. Avec
 $m \leq n$ :
@@ -392,8 +397,9 @@ $O(n^{2} + p)$ opérations élémentaires : $G^{\prime}$ se construit en temps p
 
 $\square$
 
-qdu'oiu **C** ébv **o** lii **m** eter **m** lu'én **e** te **n** a **t** pm **a** ea **ir** (j **e** iovr)a **d**,t **u** qioun **c** i **o** eg **r** sr **r** to **e** sl **c** sai **t** èp **e** r **u** leu **r** sd**.** uvLotelyuplmeemin $\sum_{s}$ meues $($ ed $d($ e( $s$ s $2)m$ p$-$ o $n$ i $1$ ga$)$ nréê $\leq$ etse $n$ sd) $\cdot$ ee $n$ tm.qaLuiani, fà(a $\sum_{s}$ uetllee $d$ l $($ sa $s$ eu$)$ pll $=$ eu,si $2$ mc $\vert$ o $A$ pû $\vert$ ot)seeeussltee lts'eeorrumatiietl
-
+**Commentaire du correcteur.** Le lemme des poignées de main ( $\sum_{s} d(s) = 2\vert A\vert$) est l'outil
+qui évite une majoration grossière du type $\sum_{s}(d(s) - 1) \leq n \cdot n$. La faute la plus coûteuse serait
+d'oublier l'étape (iv), qui est la plus volumineuse ( $2mn$ arêtes) et qui, à elle seule, impose le terme
 $n^{2}$. Comme en question 3, il ne suffit pas de compter les opérations : il faut aussi constater que la
 sortie est de taille polynomiale, sans quoi le reste de la chaîne de réductions s'effondrerait.
 
@@ -408,13 +414,14 @@ sortie est de taille polynomiale, sans quoi le reste de la chaîne de réduction
 (2) **Couverture-Sommet** $\leq_{p}$ **Cycle-Hamiltonien** : l'application $(G,m) \mapsto G^{\prime}$ de la section I.2
 se calcule en temps polynomial (question 10) et vérifie « $G^{\prime}$ a un cycle hamiltonien $\Leftarrow\Rightarrow G$ a
 une couverture de sommets de taille $\leq m$ » (équivalence admise par l'énoncé);
-(3) tr **C** eé **y** mci **c** pp **l** rso **e** pq**-H** oule **a** y)n **m**;o **i** m **lt** ia **o** l **n** ( **i** q **e** u **n** es $\leq$ ti $o^{p}$ n **T** 3 **S**) **P** et :vél'raifipeplli'céaqtuioivnal $G$ enc $\mapsto$ e pa $(G$ r $l^{\prime}$ e$,$ s $\vert S$ q $\vert$ u$)$ edsteiolnass4ec(tsieonns dI.i1rescet)ceatlc5u(leseenns
-
+(3) **Cycle-Hamiltonien** $\leq_{p}$ **TSP** : l'application $G \mapsto (G^{\prime},\vert S\vert)$ de la section I.1 se calcule en
+temps polynomial (question 3) et vérifie l'équivalence par les questions 4 (sens direct) et 5 (sens
+réciproque);
 (4) **Couverture-Sommet** est **NP**-complet (admis).
 
 Transitivité. Soient $f$ calculable en temps $\leq P(N)$ et $g$ en temps $\leq Q(N)$, $P$ et $Q$ polynomiaux
-eLteccraolicsuslandtes. $g($ C $f$ o $($ m $x)$ m$)$ ecouûnteadlgoonrcitahumpeluesn $P$ te $($ m $\vert x$ p $\vert)$ s $+PQ(N\bigl(P)($ é $\vert x$ cr $\vert)$ it $\bigr)$,aquuipelusts p $P$ o $($ l $N$ yn$)$ osmyimalbeonle $\vert$ s $x$, $\vert\vert$; $f$ e $($ t $x)x\vert \in\leq\mathcal{A}P(\Leftarrow\vert x\Rightarrow\vert)$.
-
+et croissants. Comme un algorithme en temps $P(N)$ écrit au plus $P(N)$ symboles, $\vert f(x)\vert \leq P(\vert x\vert)$.
+Le calcul de $g(f(x))$ coûte donc au plus $P(\vert x\vert)+Q\bigl(P(\vert x\vert)\bigr)$, qui est polynomial en $\vert x\vert$; et $x \in \mathcal{A} \Leftarrow\Rightarrow$
 $f(x) \in \mathcal{B} \Leftarrow\Rightarrow g(f(x)) \in \mathcal{C}$. Donc $\leq_{p}$ est transitive.
 En composant (2) et (3) : **Couverture-Sommet** $\leq_{p}$ **TSP**.
 Conclusion. Soit $\mathcal{L} \in \mathbf{N}\mathbf{P}$ quelconque. Comme **Couverture-Sommet** est **NP**-complet, $\mathcal{L} \leq_{p}$
@@ -429,7 +436,8 @@ de l'appartenance à **NP** est la faute la plus fréquente sur ce type de quest
 que la question 1 avait préparée. Second point : le sens des réductions. On réduit un problème
 connu difficile vers le problème étudié, jamais l'inverse; réduire **TSP** vers **Couverture-Sommet**
 ne prouverait que la facilité relative de **TSP**. Enfin, la transitivité de $\leq_{p}$ se justifie en deux lignes
-(mlaaims al'jéocrrairteiocnoû $\vert f$ te $(x$ p$)$ e $\vert$ u $\leq$. $P(\vert x\vert)$ en est la clé) : l'invoquer sans preuve est acceptable si on la nomme,
+(la majoration $\vert f(x)\vert \leq P(\vert x\vert)$ en est la clé) : l'invoquer sans preuve est acceptable si on la nomme,
+mais l'écrire coûte peu.
 
 **I.4 — 2-approximation du problème TSP**
 
@@ -441,8 +449,7 @@ qui est demandé. Le programme de MPI en cite un : Kruskal.
 **Rédaction.** Algorithme. On utilise l' **algorithme de Kruskal**. Il trie les arêtes par coût croissant, puis les examine dans cet ordre en conservant celles dont les deux extrémités appartiennent à
 deux composantes connexes différentes de la forêt déjà construite, et en fusionnant alors ces deux
 
-rceocmtipoonsarenpteoss.eIslusr'alrarêptreoparpiréètsé adveocirourepteen: ul'a $\vert$ r $S$ ê $\vert$ t$-$ e d $1$ eacroêûtetsm. Cin'iemstaludn'uanlgeorciotuhpmeeagplpoaurttoinen, tdoànutnlaarcborre-
-
+composantes. Il s'arrête après avoir retenu $\vert S\vert - 1$ arêtes. C'est un algorithme glouton, dont la correction repose sur la propriété de coupe : l'arête de coût minimal d'une coupe appartient à un arbre
 couvrant minimal.
 Complexité. Notons $n = \vert S\vert$ et $p = \vert A\vert$.
 
@@ -477,9 +484,9 @@ en $O(plog p)$ masque le coût réel $O(n^{2} log n)$.
 **Stratégie.** Un cycle hamiltonien privé d'une arête est un chemin qui passe par tous les sommets,
 donc un arbre couvrant particulier. La minimalité de $T$ conclut, à condition d'avoir observé que les
 coûts sont positifs.
-$($ e $sn_{0},$ s **R** u $s_{1}$ p **é**$,$ p **d**$.$ r$.$ **a** i$.$ m **c**$,$ **t** $s$ a $i_{n}$ n $o_{-}$ t $n_{1}$**.** l$,$'a $s$ S $r_{0}$ uê$)$ ptepuno $\{$ s $s$ ocyncsl$,$ e $ns$ h $=\}$ a.m $\vert S$ il $\vert$ to $\geq$ nie $3$ n(soapntsimqaulo, ietil sno'iyt a $P$ p $=$ as $(sd_{0}$ e$,sc_{1}$ y$,$ c$.$ le$..$ h$,sa_{n}m_{-}i_{1}$ lt$)$ olneiecnh)e.mSionito $H$ b $t^{\ast}$ en $=$ u
-
-$n-1 0$
+**Rédaction.** Supposons $n = \vert S\vert \geq 3$ (sans quoi il n'y a pas de cycle hamiltonien). Soit $H^{\ast} =$
+$(s_{0},s_{1},...,s_{n-1},s_{0})$ un cycle hamiltonien optimal, et soit $P = (s_{0},s_{1},...,s_{n-1})$ le chemin obtenu
+en supprimant l'arête $\{s_{n-1},s_{0}\}$.
 $P$ est un arbre couvrant de $G$. Le graphe $(S,P)$ a $n$ sommets, $n - 1$ arêtes, et il est connexe
 puisque $P$ est un chemin qui passe par tous les sommets; un graphe connexe à $n$ sommets et $n - 1$
 arêtes est un arbre. Il couvre $S$ par construction.
@@ -495,7 +502,8 @@ $\square$
 **Commentaire du correcteur.** Deux justifications sont indispensables et souvent escamotées.
 D'abord que le chemin obtenu est bien un arbre couvrant : c'est ce qui autorise à lui appliquer la
 minimalité de $T$. Ensuite la positivité de $c$ : sans elle, le retrait d'une arête pourrait augmenter le
-cl'oinûvte.rIscei : $cT: S$ es $\times$ t m $S$ o $\rightarrow$ ins $\mathbb{N}$ colentgraariannttqitu,eet $Hi_{\ast}$ l f(aiul tn'lae pdairse.àEêntrfienu, nl'icnyécglael)i,tédoenstcbmieonin $c$ s $(T$ ch$)$ e $\leq$ r. $c(H^{\ast})$ et non
+coût. Ici $c : S \times S \rightarrow \mathbb{N}$ le garantit, et il faut le dire. Enfin, l'inégalité est bien $c(T) \leq c(H^{\ast})$ et non
+l'inverse : $T$ est moins contraint que $H^{\ast}$ (il n'a pas à être un cycle), donc moins cher.
 
 **Question 14**
 
@@ -529,8 +537,8 @@ donc $14 = 2 \times 7$ arêtes empruntées. $\square$
 
 **Commentaire du correcteur.** Il faut vraiment démontrer que chaque arête est parcourue deux
 fois : c'est l'unique contenu de la question, et l'affirmer sans récurrence sur la structure de l'arbre
-rfaeivrieenfitguàraedr.mOetntrneolteerraéseunltfiant.qLuee c $L$ onnt'reôsltepdaeslcoengquueeurpr $\vert$ o $L$ d $\vert$ u $=$ ira $2n$ la$-$ fo $1$ ncetsitonun **df** g **s** arddee-floauqiumesmtiéodnia1t9, à:
-
+revient à admettre le résultat. Le contrôle de longueur $\vert L\vert = 2n - 1$ est un garde-fou immédiat, à
+faire figurer. On notera enfin que $L$ n'est pas ce que produira la fonction **dfs** de la question 19 :
 celle-ci n'enregistre qu'une occurrence par sommet, c'est-à-dire directement le résultat de la question
 16.
 
@@ -538,8 +546,8 @@ celle-ci n'enregistre qu'une occurrence par sommet, c'est-à-dire directement le
 
 **Stratégie.** C'est exactement l'inégalité triangulaire, appliquée au sommet que l'on supprime et
 à ses deux voisins dans $L$. L'hypothèse « $G$ complet » sert à garantir que l'arête de raccourci existe.
-som **R** m **é** e **d** t **a** $v$ **ct** a **io** p **n** pa**.** rÉaicsrsievoanusm $L$ o $=$ ins $(vu_{0}$ n$,$ e $v_{1}$ a$,$ u$.$ t$.$ r$.$ e$,v$ f $o_{q})$ isadvaencs $vL_{q}$. $=$ P $vo_{0}$ so(nlas racine). Soit $j \in \left[1,q - 1\right]$ tel que le
-$j$
+**Rédaction.** Écrivons $L = (v_{0},v_{1},...,v_{q})$ avec $v_{q} = v_{0}$ (la racine). Soit $j \in \left[1,q - 1\right]$ tel que le
+sommet $v_{j}$ apparaisse au moins une autre fois dans $L$. Posons
 
 $L^{\prime} = (v_{0},...,v_{j-1},v_{j+1},...,v_{q}).$
 
@@ -630,8 +638,9 @@ calculée en temps polynomial.
 d'optimisation.
 — Majoration. Chaque suppression opérée en question 16 est une application de la question 15,
 qui ne fait pas croître le coût. Par une récurrence immédiate sur le nombre de suppressions,
-—— $c$ MT $($ e $H$ imn$)$ opr $\leq$ satd $c$ ieo $($ n $L$ c.$)$ a. $H$ lcA $u^{\ast}$ vl.eéctKalnrautqsdkueaelscteoinûont $O$ o1 $($ p4 $n$ t$,_{2}$ im $cl(o$ a $Lg$ l$)n$ e $\leq)$ t $H$ ( $2$ q $c$ u $($ a $H$ edsm $t^{\ast}$ i$)$ oi,snsdi'1bo2lùe),, $cc($ p $(H$ a $H$ r$)c^{\ast}$ o $\leq)$ u $\leq$ r $2$ s $cc\left($ e $H$ n $H^{\ast}$ p $\right)$.r.ofondeur de $T$ en $O(n_{2})$
-
+$c(H) \leq c(L)$. Avec la question 14, $c(L) \leq 2c(H^{\ast})$, d'où $c(H) \leq 2c\left(H^{\ast}\right)$.
+— Minoration. $H^{\ast}$ étant de coût optimal et $H$ admissible, $c(H^{\ast}) \leq c H$ .
+— Temps de calcul. Kruskal en $O(n^{2} log n)$ (question 12), parcours en profondeur de $T$ en $O(n^{2})$
 avec la représentation par tableau de parents de la question 19, suppressions en $O(n)$ : le total
 est polynomial.
 Finalement
@@ -958,7 +967,9 @@ récurrence sur $n \in \mathbb{N}$ la propriété
 $\mathcal{P}(n) : \forall i \in \left[0,2^{n} - 1\right], t_{i}^{\prime} = t_{i}.$
 
 Initialisation. $\mathcal{P}(0)$ : les deux définitions posent $t_{0} = t_{0}^{\prime} = 0$.
-$\geq$ dan $n$ Lsse $\{$ om $0$ n$,$ tm $1$ ne $\}$ u.elSst.olAi'télco $i$ rri $\in$ stu $2\left[r^{n}0$ e$,+$ b $2^{n}$ i $i$ n $=-$ air $11$ e $\right]\cdot$.e $2$ s $É^{n}$ tc $+$ urin $\sum_{k<n}$ vioqnuse) $i$. $d=D_{k}2$ o $\sum_{k<n}^{k}$ ncest l' $dé^{k}$ c $2$ r $i^{k}$ tu; rceombimnaeir $i$ e $<$ de $22^{n n}$, $+$ to $i$ u(slelesschchiffiffrersessodn'itnbdiiecne
+Lemme. Soit $i \in \left[0,2^{n} - 1\right]$. Écrivons $i = \sum_{k<n} d_{k}2^{k}$ ; comme $i < 2^{n}$, tous les chiffres d'indice
+$\geq n$ sont nuls. Alors $2^{n} +i = 1\cdot2^{n} +\sum_{k<n} d_{k}2^{k}$ est l'écriture binaire de $2^{n} +i$ (les chiffres sont bien
+dans $\{0,1\}$ et l'écriture binaire est unique). Donc
 
 $b_{2}n_{+i} = b_{i} + 1.$
 
@@ -966,13 +977,13 @@ Par suite $b_{2}n_{+i}$ est impair si et seulement si $b_{i}$ est pair, c'est-à
 
 $t_{2}n_{+i} = t_{i}.$ ( $\star$)
 
-Hérédit $é_{n}$. S $u_{\prime}$ pposons $\mathcal{P}(n)$. Soit $j \in \left[0,2^{n+1} - 1\right]$.
+Hérédité. Supposons $\mathcal{P}(n)$. Soit $j \in \left[0,2^{n+1} - 1\right]$.
+— Si $j < 2^{n}$ : $t_{j}^{\prime} = t_{j}$ par $\mathcal{P}(n)$.
+— Si $2^{n} \leq j < 2^{n+1}$ : écrivon $= 2^{n} + i$ avec $i \in \left[0,2^{n} - \right]$. La définition 2 pose $t_{2}^{\prime}n_{+i} = t_{i}^{\prime}$, et
+$t_{i}^{\prime} = t_{i}$ par $\mathcal{P}(n)$, donc $t_{j}^{\prime} =^{\frac{s j}{t_{i}}}$. Or $(\star)$ donne $t_{j} = t_{2}n_{+i} = \frac{1}{t_{i}}$. Donc $t_{j}^{\prime} = t_{j}$.
 
-— Si $j < 2$ : $t_{j} = t_{j}$ par $\mathcal{P}(n)$.
-— S $t_{\prime}$ i $=2^{n}t \leq$ pa $j$ r $<\mathcal{P}(2n^{n})^{+},^{1}$ d:onéccr $t$ i $v_{\prime}$ o $=n_{\frac{s j}{t_{i}}}$. O $=$ r $2(^{n}\star)+$ d $i$ onanveec $ti =\in t\left[0_{n},2^{n}=-_{\frac{1}{t_{i}}}$. $\right]$.DLoancd $té_{\prime}$ fin $=$ it $t$ io.n 2 pose $t_{2}^{\prime}n_{+i} = t_{i}^{\prime}$, et
-
-$i i j j 2 +i j j$
-Apoinusri $n\mathcal{P}$ a $($ s $n$ se $+$ z $1$ g$)$ raensdt v: raie, et $\mathcal{P}(n)$ vaut pour tout $n$. Comme tout entier $j$ appartient à $\left[0,2^{n} - 1\right]$
+Ainsi $\mathcal{P}(n + 1)$ est vraie, et $\mathcal{P}(n)$ vaut pour tout $n$. Comme tout entier $j$ appartient à $\left[0,2^{n} - 1\right]$
+pour $n$ assez grand :
 
 les définitions 1 et 2 définissent la même suite, et $T_{n+1} = T_{n} T_{n}.$
 
@@ -1141,15 +1152,17 @@ exhaustive confirme qu'il n'y a aucun mot binaire sans carré de longueur compri
 
 les deux mots ci-dessus sont les seuls de longueur $3$.) $\square$
 
-sTahnus **C** e-c **o** Ma **m** ror **m** rése **e** a)r **n**.b **t** Li **a** tar **ir** a **e** diries **d** mjo **u** enn **c** ctt **o** i **r** olo **r** n **e** n **c** g« **t** s **e** de **u** exu **r** ix**.** stLelen'atttrrg(eucs'mecseotnntjsuédscétuectmiisviefensetsétugqnaueleesa, $\vert$ p $\Sigma$ opu $\vert$ li $=$ caal $2$ ttieo:rnnsaucnrlcatesrso»iiqsuelesettdterexehsla,adusesutsiitvmeeodetets
-
+**Commentaire du correcteur.** L'argument décisif est que $\vert\Sigma\vert = 2$ : sur trois lettres, des mots
+sans carré arbitrairement longs existent (c'est justement une application classique de la suite de
+Thue-Morse). La disjonction « deux lettres consécutives égales, ou alternance » est exhaustive et
 courte; y ajouter une énumération des $16$ mots de longueur $4$ n'est pas faux mais nettement plus
 lourd. Ne pas oublier la première phrase : un mot de longueur $\geq 4$ contient un facteur de longueur
 $4$, et un facteur d'un facteur est un facteur.
 
 **Question 31**
 
-reco **S** n **t** s **r** tr **a** u **t** i **é** s **g** a **i** n **e** t**.** laOlnistcealacuulreet $\vert$ o $m$ u $\vert$ r$/$, $2$ e,tpruenisvouineelefornesctteiotnelrqécuuerl.sive prélève les $k$ premiers éléments en
+**Stratégie.** On calcule $\vert m\vert/2$, puis une fonction récursive prélève les $k$ premiers éléments en
+reconstruisant la liste au retour, et renvoie le reste tel quel.
 
 **Rédaction.**
 
@@ -1167,25 +1180,29 @@ reco **S** n **t** s **r** tr **a** u **t** i **é** s **g** a **i** n **e** t**
 11
 12 let divise_mot m = prefixe (longueur m / 2) m
 ```
-parCréocrurercretinocne.s `l` u `o` r `n` $k$ `gu` $\geq$ `eu` $0$ `r` qcualec,uslie $\vert\vert mm\vert\vert\geq$ pa $k$ r,r `p` é `r` cu `e` r `f` r `i` e `x` n `e` ce `k` im `m` mréednviaotiee sluercloaupstlreu $($ c $g$ t$,$ u $d$ r$)$ e odùe l $g$ aelissttefo. rMmoéndtreosn $k$ s
-
+Correction. `longueur` calcule $\vert m\vert$ par récurrence immédiate sur la structure de la liste. Montrons
+par récurrence sur $k \geq 0$ que, si $\vert m\vert \geq k$, `prefixe k m` renvoie le couple $(g,d)$ où $g$ est formé des $k$
 premiers éléments de $m$ et $d$ des suivants, avec $m = g @d$ :
 — $k = 0$ : la ligne 7 renvoie $([],m)$, correct.
-— $k$ dper $>$ ermé $0$ cieu:rrarmleonorscrce $m$ elae$/=$ ud. $[$ éc$]$,oduopnacge $m$ d $=$ e $qx$ e$:$ n$: q(k$ av$-$ ec $1\vert)q\vert$ p $=$ rem $\vert m$ ie $\vert$ r$-$ s $1$ élé $\geq$ m $k$ en$-$ t $1$ s.eLtarelisgtne,ep1u0isobretipelnatcepa $x$ r ehnyptoêttehèdsue
-
-CLpaaormslim'génneaot $\vert$ n $m$ ucré $\vert$ eeeessstttpp `i` ao `n` ir `t` rt,é `l` $k$ e `i` p $=$ `s` a `t` r $\vert m$`-p>r` $\vert/$ `e` $2$ `ifni` v `tx` é `e` r `l` i;fi `i` e `dsit` $\vert$ `v` $m$ `i*` $\vert$ `s` $\geq$ `ei_nm` $k$ `to` e `tl` t `i` nl `s` e'e `t` sn.dCeesoutmxqpmuleeoxrliceteépa:oui $O$ xnt $($ o $\vert$ nd $m$ t'e $\vert)$ lna.tLrméaeê,rméacevuelrcosni $k$ ognu $=$ edu $\vert$ e $m$ rm $\vert\vert/$ a $m2$ n $\vert$.d$/$ é $\square2$ e.
+— $k > 0$ : alors $m /= []$, donc $m = x :: q$ avec $\vert q\vert = \vert m\vert-1 \geq k-1$. La ligne 10 obtient par hypothèse
+de récurrence le découpage de $q$ en $(k - 1)$ premiers éléments et reste, puis replace $x$ en tête du
+premier morceau.
+Comme $\vert m\vert$ est pair, $k = \vert m\vert/2$ vérifie $\vert m\vert \geq k$ et les deux morceaux ont la même longueur $\vert m\vert/2$.
+La signature est `int list -> int list * int list`. Complexité : $O(\vert m\vert)$. La récursion demandée
+par l'énoncé est portée par `prefixe`; `divise_mot` n'en est que le point d'entrée, avec $k = \vert m\vert/2$. $\square$
 
 **Commentaire du correcteur.** La ligne 10 est le cœur de la question : on ne peut pas construire
 $g$ « à l'endroit » en descendant, il faut récupérer le couple du résultat récursif et lui ajouter $x$ en
 tête au retour — c'est le schéma habituel des fonctions récursives sur les listes en OCaml. Deux
 garde-fous : le cas `[]` de la ligne 9 rend la fonction totale même si l'appel est mal formé (l'énoncé
-seutp `l` p `o` o `n` s `g` e `u` $\vert$ `e` $m$ `ur` $\vert$ p `m` air`/` e, `2` msa'iasnuanlyesfeonbcietnioncoqmumi lèev `(` e `l` u `o` n `n` e `gu` ex `e` c `u` e `r` pt `m` i`)` on`/` no `2` n. dOenmpaenudtéeauesstsipulutsiligsêenra `L` n `i` t `s` e `t` q`.` u `l`' `e` u `n` ti `g` l `t` e) `h`;,
-
+suppose $\vert m\vert$ paire, mais une fonction qui lève une exception non demandée est plus gênante qu'utile);
+et `longueur m / 2` s'analyse bien comme `(longueur m) / 2`. On peut aussi utiliser `List.length`,
 qui figure à l'annexe B du programme.
 
 **Question 32**
 
-deux **St** m **ra** o **t** it **é** i **g** és **ie** f**.** ouOrnniteesspteard `d`'a `i` b `v` o `i` r `s` d `e_` la `mo` p `t` araiutémdoey $\vert$ e $m$ n $\vert$ dc'oumnemceoml'épnaornaciséolnerdéecmurasnivdee,élpéumisenotnpcaormépléamreenlet.s
+**Stratégie.** On teste d'abord la parité de $\vert m\vert$ comme l'énoncé le demande, puis on compare les
+deux moitiés fournies par `divise_mot` au moyen d'une comparaison récursive élément par élément.
 
 **Rédaction.**
 
@@ -1203,15 +1220,17 @@ deux **St** m **ra** o **t** it **é** i **g** és **ie** f**.** ouOrnniteesspte
 11 egales g d
 ```
 Correction. `egales` teste l'égalité de deux listes par récurrence sur leur longueur commune; la
-l $wm$ ig$.w$ n $=$ e( $w$ 5d$.$ or $w$ nentévlqoauieilvo `f` an `a` ug `l` tu `s` eà `e` u«rqu $2$ le $\vert$ a $w$ sn $\vert$ ddeeeusltxlepsmanior'ieot)niét:slpdaaesli $m$ glanesmo8ênmtreeéngvlaoolnieegsud»eo,uncrc'.eScstoi-r $\vert$ àr $m$-edc $\vert$ itreeesmtàeimn `e` t `g` p `af` a `la` ir `el` e `ss`, `e` $m$ `g`. Sn `d` ie. $\vert m$ Lpae $\vert$ usetisgtsn'péacatriuirrreee,
-
+ligne 5 renvoie `false` quand elles n'ont pas la même longueur. Si $\vert m\vert$ est impaire, $m$ ne peut s'écrire
+$w.w$ (dont la longueur $2\vert w\vert$ est paire) : la ligne 8 renvoie donc correctement `false`. Si $\vert m\vert$ est paire,
+$m = w.w$ équivaut à « les deux moitiés de $m$ sont égales », c'est-à-dire à `egales g d`. La signature
 est `int list -> bool` et la complexité $O(\vert m\vert)$.
 Cas limite. Pour $m = []$ la fonction renvoie `true` : c'est conforme à la définition 5 de l'énoncé,
 qui autorise $w = \epsilon$. Dans un test de non-existence de carré (question 30), c'est bien entendu des
 carrés non vides qu'il s'agit. $\square$
 
-»diff: é **C** srae **o** nn **m** stec **m** se **e** ett **n** es **t** `e` t **a**, `g` **i** `ad` **r** `l` **e** `iev` **d** `si` **u** `s` r `e` e **c** `_` n **o** `m` v **r** `o` e **r** `t` r **e** r **c** da **t** iét **e** co **u** `f` u **r** `a` p**.** `l` e `s` Lr `e`'aé,intdouonnncnémadnoettmdpaeanrdloecnhegaxunpecluiecriltiaemmbpeoannirtnedeeenr«édpveoéunrxsifiemer—oqrcumeeaa $\vert$ ui $m$ sx $\vert$ pdeoesuttrapiaullinerees
-
+**Commentaire du correcteur.** L'énoncé demande explicitement de « vérifier que $\vert m\vert$ est paire
+» : sans ce test, `divise_mot` découperait un mot de longueur impaire en deux morceaux de tailles
+différentes et `egales` renverrait `false`, donnant par chance la bonne réponse — mais pour une
 mauvaise raison, et la copie serait sanctionnée sur la rigueur, pas sur le résultat. On peut aussi
 écrire `g = d` : l'égalité structurelle d'OCaml compare bien les listes d'entiers; la version explicite a
 l'avantage de ne rien supposer sur la sémantique de `=`.
@@ -1299,10 +1318,12 @@ l'indice $l$.
 
 **Stratégie.** L'énoncé suggère la méthode : parcourir les longueurs de facteurs, et pour chaque
 longueur chercher deux occurrences qui se chevauchent. Traduisons la définition. Si $m$ contient $xyz$
-aednveeupcxo $x$ so $y$ ictci $=$ ounr $y$ r $iz$ en,(qcpueosisoeésngtsa $x$ l $\ell$ e $y$ s $=$)de $\vert$ e $x$ stl $y$ oé $\vert$ ngegatul $d$ eàu $=$ cre $\vert\ell$ l $x$ ud $\vert$ ié:ccoaamlolérmesse $1$ nd $\leq$ çea $d$ n $d$ t $\in\leq$ en $\left[\ell1$ p$-,\ell$ o $1$ s$-$,itei $1$ to $\right]$ nlee $i$ tf $+$ atce $d$ tnea(uqnrutdideeaslntosn $y$ g $zm$ u).efuRoruérc $\ell$ nipcisorsomeqnmuteeumnnçeantnett,l
-
+avec $xy = yz$, posons $\ell = \vert xy\vert$ et $d = \vert x\vert$ : alors $1 \leq d \leq \ell-1$, et le facteur de longueur $\ell$ commençant
+en position $i$ (qui est $xy$) est égal à celui commençant en position $i+d$ (qui est $yz$). Réciproquement,
+deux occurrences égales de longueur $\ell$ décalées de $d \in \left[1,\ell - 1\right]$ et tenant dans $m$ fournissent un tel
 $xyz$. La fonction énumère donc les triplets $(\ell,i,d)$.
-$i \geq$ **R** $0$ **é** e **d** t **a** $d$ **c** $\in$ **tio** $\left[1$ **n**$,$**.** $\ell$ T$-$ ra $1$ d $\right]$ utcetlisoqnu.e $mi +$ es $d$ t $+$ un $\ell$ e $\leq$ nt $\vert$ r $m$ el $\vert$ aectement si et seulement s'il existe des entiers $\ell \geq 2$,
+**Rédaction.** Traduction. $m$ est un entrelacement si et seulement s'il existe des entiers $\ell \geq 2$,
+$i \geq 0$ et $d \in \left[1,\ell - 1\right]$ tels que $i + d + \ell \leq \vert m\vert$ et
 
 $m[i; i + \ell) = m[i + d; i + d + \ell).$
 
@@ -1351,8 +1372,9 @@ d'abord le triplet tout aussi valide $\ell = 3$, $i = 0$, $d = 2$ (deux occurren
 $2$), et renvoie **true** à ce moment-là. $\square$
 
 **Commentaire du correcteur.** La difficulté est de traduire la définition en conditions sur des
-ioLnnedsiccthereosricashvbeaonàrtntders'oé(ics $d$ rip $\leq$ raer $\ell$ ua$-$ nme $1$ ètlpirgoenuserinqddueéecpo $y$ ednsedoia:tnsntasonnestvlaild'orene,l $d$ aétc $\geq$ iroint $1$ u $\vert$ p $x$ no $\vert$ eu $=$ rfoq $\vert$ n $z$ uc $\vert$ et $=$ i $x$ on $d$ etf(a $z$ cuolsnesseséoqoiueunetnin,cu $i$ e $+$ tdil $d$ eem $+\vert x$ e $\ell y$ n $\leq\vert$ t $=$ l $n$ o $\vert$ up $y$ r $z$ od $\vert$ ue)r.,
-
+indices avant d'écrire une ligne de code : sans la relation $\vert x\vert = \vert z\vert = d$ (conséquence de $\vert xy\vert = \vert yz\vert$),
+on cherche à trois paramètres indépendants et l'on écrit une fonction fausse ou inutilement lourde.
+Les trois bornes ( $d \leq \ell-1$ pour que $y$ soit non vide, $d \geq 1$ pour que $x$ et $z$ le soient, $i+d+\ell \leq n$ pour
 que $xyz$ tienne dans $m$) doivent apparaître explicitement; en oublier une donne des faux positifs ou
 des faux négatifs. Enfin, chercher $\ell$ à partir de $2$ et non de $1$ : un facteur $xy$ d'une seule lettre ne
 peut pas se découper en $x$ et $y$ tous deux non vides.
@@ -1383,8 +1405,8 @@ des entrelacements sans cube, par exemple $01010$ ( $x = 01$, $y = 0$, $z = 10$)
 
 **Question 37**
 
-$\vert y\vert =$ **St** $1$ **r**, **a** d **té** is **g** o **i** n **e** s**.** $y$ L' $=$ ind $a$ i.cLat'éioqnuaatdiomnis $x$ e $a$ r $=$ am $a$ è $z$ nedilteaclaosrsgqénuéerlael mà outn $u$ ch $=$ ev $x$ a $a$ ucchoemmmeenntcde'uetnefinseitulpearle $a$ tt;reen:
-
+**Stratégie.** L'indication admise ramène le cas général à un chevauchement d'une seule lettre :
+$\vert y\vert = 1$, disons $y = a$. L'équation $xa = az$ dit alors que le mot $u = xa$ commence et finit par $a$; en
 substituant $az$ à $xa$ dans $xyz$, on fait apparaître $x$ deux fois, et comme $x$ commence par $a$ on obtient
 la forme $avava$.
 **Rédaction.** Supposons $m$ entrelacement : il contient un facteur $xyz$ avec $x,y,z$ non vides et
@@ -1438,13 +1460,13 @@ la chaîne, le dernier bloc de $0m0$ vaut $00$ : contradiction.
 $a_{2i}a_{2i+1} \in \{01,10\},$ c'est-à-dire $a_{2i+1} = a_{2i}.$ ( $H$)
 
 Cas de $0m0$. Notons $c_{0}c_{1} \cdot\cdot\cdot c_{2n+1}$ ce mot : $c_{0} = 0$, $c_{j} = a_{j-1}$ pour $1 \leq j \leq 2n$, et $c_{2n+1} =$
-$0\{$. $01$ S$,$ u $1$ p $0$ p $\}$ opsoonusr tpoaurtl $i$'a $\in$ bs $\left[$ u $0$ r$,$ d $n$ e $\right]$ q—u'icl'eesxti-sàt-ediuren,epéucirsiqtuuere $bc_{0}=c_{1}c\cdot\cdot$, $\cdot$ a $cv_{2}e_{n}c_{+1} = b_{0}b_{1} \cdot\cdot\cdot b_{2n+1}$ avec $b_{2i}b_{2i+1} \in$
-$j j$
+$0$. Supposons par l'absurde qu'il existe une écriture $c_{0}c_{1} \cdot\cdot\cdot c_{2n+1} = b_{0}b_{1} \cdot\cdot\cdot b_{2n+1}$ avec $b_{2i}b_{2i+1} \in$
+$\{01,10\}$ pour tout $i \in \left[0,n\right]$ — c'est-à-dire, puisque $b_{j} = c_{j}$, avec
 
 $c_{2i}c_{2i+1} \in \{01,10\}$ pour tout $i \in \left[0,n\right].$ ( $H^{\prime}$)
 
-Montron $s_{\prime}$ par récurrence sur $i \in \left[0,n - 1\right]$ que $a_{2i} = 1$ et $a_{2i+1} = 0$.
-— $i = 0$. $(H )$ en $i = 0$ nne $c_{0}c_{1} \in \{01,10\}$; or $c_{0} = 0$, donc $c_{0}c_{1} = 01$ et $a_{0} = c_{1} = 1$. Puis $(H)$
+Montrons par récurrence sur $i \in \left[0,n - 1\right]$ que $a_{2i} = 1$ et $a_{2i+1} = 0$.
+— $i = 0$. $(H^{\prime})$ en $i = 0$ nne $c_{0}c_{1} \in \{01,10\}$; or $c_{0} = 0$, donc $c_{0}c_{1} = 01$ et $a_{0} = c_{1} = 1$. Puis $(H)$
 en $i = 0$ donne $a_{1} = \frac{do}{0}a = 0$.
 
 — Hérédité. Soit $i \leq n - 2$ et supposons $a_{2i} = 1$, $a_{2i+1} = 0$. Le bloc d'indice $i + 1$ de $(H^{\prime})$ est
@@ -1457,8 +1479,8 @@ $c_{2n}c_{2n+1} = a_{2n-1} 0 = 00 = 00 \in/ \{01,10\},$
 ce qui contredit $(H^{\prime})$. (Pour $n = 0$, $m = \epsilon$ et $0m0 = 00$ contredit directement $(H^{\prime})$.)
 
 Cas de $1m1$. Le raisonnement est le même en échangeant les rôles de $0$ et de $1$ : le premier bloc
-vpaouutr $1$ t $0$ o,utd' $i$ où $\in a\left[_{0}0,=n 0-$, $1$ p $\right]$ u;isle $(H$ de$)$ rndioenrnbelo $ac_{1}$ v $=$ au $1$ d,reatitunaleorrséc $c$ urr $c$ ence id $=$ en $a$ tique $1$ do $=$ nn $1$ e $1a=_{2i} 1=1 0\in/$, $a\{0_{2i}1_{+},_{1}10=\}1$:
-$2n 2n+1 2n-1$
+vaut $10$, d'où $a_{0} = 0$, puis $(H)$ donne $a_{1} = 1$, et une récurrence identique donne $a_{2i} = 0$, $a_{2i+1} = 1$
+pour tout $i \in \left[0,n - 1\right]$; le dernier bloc vaudrait alors $c_{2n}c_{2n+1} = a_{2n-1} 1 = 11 = 11 \in/ \{01,10\}$ :
 contradiction.
 
 ni $0m0$ ni $1m1$ ne se décompose en blocs de $\{01,10\}$ alignés sur les positions paires.
@@ -1484,8 +1506,9 @@ n'est pas couvert par la récurrence; et le cas dégénéré $n = 0$ mérite sa 
 
 **Stratégie.** Le mot $\mu(m)$ est concaténation de blocs $\mu(m_{j}) \in \{01,10\}$ alignés sur les positions
 paires. Si $\mu(m)$ est un entrelacement, la question 37 y place un facteur $avava$, et l'indication admise
-moduiêtmiqmuepepa $\vert$ ai $v$ rr $\vert$ eiteé(s,itleietmsltp'oadniércr,aedlméoondnc'utqenueàel $m\vert$ e $a$ t $v$ tsr $\vert$ eele)os.ntDpqaauniers.clLeetsetsedtepruoaxirsitcoéacsecsuotnrrpeoanbircteeies(nldetefda $a$ acnstoseun $m$ rt eauslotnrasflaiàcgtndeéeussrupdroesleiltasiobfnolosrmcdsee)
-
+dit que $\vert v\vert$ est impair, donc que $\vert av\vert$ est pair. Les trois occurrences de $a$ sont alors à des positions de
+même parité, et l'on remonte à $m$ selon que cette parité est paire (le facteur est aligné sur les blocs)
+ou impaire (il est décalé d'une lettre). Dans les deux cas on obtient dans $m$ un facteur de la forme
 $bV bV b$, c'est-à-dire un entrelacement.
 **daction.** Notons $m = m_{0}m_{1} \cdot\cdot\cdot m_{q-1}$ et $\mu(m) = \mu(m_{0})\mu(m_{1})\cdot\cdot\cdot\mu(m_{q-1})$. Le bloc $\mu(m_{j}) =$
 $m_{j}^{\frac{Ré}{j}}m$ occupe les positions $2j$ et $2j + 1$ de $\mu(m)$; en particulier
@@ -1495,8 +1518,9 @@ $\mu(m)_{2j} = m_{j}$ pour tout $j.$ ( $B$)
 Notons aussi que $\mu$ est injective sur les mots de même longueur : par $(B)$, $m$ se reconstruit à partir
 de $\mu(m)$ en lisant une lettre sur deux.
 Supposons $\mu(m)$ entrelacement. Par la question 37, il contient un facteur $av av a$ avec $a \in \Sigma$,
-$v$ faadc $\in$ mte $\Sigma$ iu $s^{\ast}$ er,;s $\vert$ é' $v$ éc $\vert$ crrievistotn $x$ ism $x\mu$ p $a($ a $m$:irl$)$ e;s $=$ ptor $w$ sooi $($ ns $a$ s $av\vert av$ s $v$ o $\vert a$ n $=)$ t $z2$ a $r$ uext$-p$ p $1$ o $=$ asiv $\vert$ te $w$ ioc $\vert$ n $r$ lsa $\geq p$ p, $1$ o $p$.si $+$ Atilo $2$ on $r$ rsed $x$ te $p:$ l $=$ a $+$ p $a4$ r $vr$ em,etsiotèurdeteelselotdntergeum $a$ eêu.mrPe $2$ a $r$ rp,al'priaintidériecq,auetetio $p$ lne.
-
+$v \in \Sigma^{\ast}$ ; écrivons $\mu(m) = w (avava)z$ et $p = \vert w\vert$ la position de la première lettre $a$. Par l'indication
+admise, $\vert v\vert$ est impair; posons $\vert v\vert = 2r - 1$ avec $r \geq 1$. Alors $x := av$ est de longueur $2r$, paire, et le
+facteur s'écrit $xxa$ : les trois $a$ sont aux positions $p$, $p + 2r$ et $p + 4r$, toutes de même parité que $p$.
 Cas 1 : $p$ pair, $p = 2q_{0}$. Alors $x$ occupe les positions $2q_{0},...,2q_{0} + 2r - 1$, soit exactement les
 blocs d'indices $q_{0},...,q_{0}+r-1$ : $x = \mu(X)$ avec $X = m_{q0} \cdot\cdot\cdot m_{q0+r-1}$, de longueur $r \geq 1$. La seconde
 occurrence de $x$ occupe les blocs $q_{0}+r,...,q_{0}+2r-1$, donc $x = \mu(X^{\prime})$ avec $X^{\prime} = m_{q0+r} \cdot\cdot\cdot m_{q0+2r-1}$ ;
@@ -1513,8 +1537,8 @@ posons $b = a = m_{q0}$. Le facteur $avava$ occupe les positions $2q_{0} + 1$ à
 $av av a = m_{q0} \cdot \mu(N), N := m_{q0+1} \cdot\cdot\cdot m_{q0+2r},$
 
 car les positions $2q_{0} + 2$ à $2q_{0} + 4r + 1$ sont exactement les blocs $q_{0} + 1,...,q_{0} + 2r$ (soit $2r$ blocs,
-$4$ d $r$ eulxetctroepsi)esetde $\vert vvaava$ s $\vert$ o $=$ nt $2$ a $($ l $2$ ig $r$ n$-$ ée $1$ s$)$ s $+$ ur $2$ le $=$ s $4$ b $r$ lo.cAs,indsoin $\mu$ c $(Nva)==\mu v(aVv)a$ av $=$ ec $(vVa)=(vma)$ avec $\cdot\cdot\vert\cdot vma\vert = 2r$ d'puanireep:alrets,
-$q0+1 q0+r$
+$4r$ lettres) et $\vert vava\vert = 2(2r - 1) + 2 = 4r$. Ainsi $\mu(N) = v av a = (va)(va)$ avec $\vert va\vert = 2r$ paire : les
+deux copies de $va$ sont alignées sur les blocs, donc $va = \mu(V )$ avec $V = m_{q0+1} \cdot\cdot\cdot m_{q0+r}$ d'une part,
 $va = \mu(V^{\prime})$ avec $V^{\prime} = m_{q0+r+1} \cdot\cdot\cdot m_{q0+2r}$ d'autre part; par injectivité $V^{\prime} = V$ et
 
 $N = V V, \vert V \vert = r \geq 1.$
@@ -1544,13 +1568,15 @@ cas $p$ impair $m$ contient $bV V = bW bW b$
 
 $a = mq_{0}$
 
-**F** spoa **i** n **g** irt **u**:l **r** el **e** sesb **1** dl **2** oecu–sxQ $\mu$ cu $($ o $m$ eps $i_{j}$ te$)$ iso,ndael3ig9 $a$ n $v$ (éis(llcusausstrr $p$ éleepsapiporou)sroitu $r$ io $=$ dnes $2v$,p $a$ asoi(ricetas $\vert$.s $v$ C $\vert p=$ oimm $3$ mp).aeiLr $\vert$)e $v$ st $\vert$ opemastibreeimsntdpeeaxicra,acs $\vert$ te $a$ es $v$ m $\vert$ een $=$ ncta $\vert$ ds $v$ ur $a$ ér $\vert$ eds $=$ eesn $2$ b $r$ gloreacssst
-
+**Figure 12** – Question 39 (illustrée pour $r = 2$, soit $\vert v\vert = 3$). Les paires de cases encadrées en gras
+sont les blocs $\mu(m_{j})$, alignés sur les positions paires. Comme $\vert v\vert$ est impair, $\vert av\vert = \vert va\vert = 2r$ est
+pair : les deux copies de $av$ (cas $p$ pair) ou de $va$ (cas $p$ impair) tombent exactement sur des blocs
 entiers, et l'injectivité de $\mu$ permet de les relever en facteurs de $m$.
 
 **Commentaire du correcteur.** C'est la question la plus technique de la partie, et tout y repose
-sds'uearldiugénnpeearrqatuit(elssetusiroonluedsbelbielporacrrsie.tvéDie:enustaxnàrsénlfl'eienxtdreaiscitaàetriaovqnouiared:lmadiimssetoin(i $\vert$ tg $v$ iué $\vert$ eidrmulpepasridro)eb,ul $\vert$ èx $a$ m $v$ c $\vert$ ea)ps,oseuetlrorjnauistltaiêfipterarerilit'miénpdjeaecirtlaievtpitroéiseidnteion $\mu$ ne
-
+sur une question de parité : sans l'indication admise ( $\vert v\vert$ impair), $\vert av\vert$ pourrait être impair et rien ne
+s'alignerait sur les blocs. Deux réflexes à avoir : distinguer les deux cas selon la parité de la position
+de départ (les oublier revient à ne traiter que la moitié du problème), et justifier l'injectivité de $\mu$
 (lecture d'une lettre sur deux, $(B)$) avant de « relever » un facteur de $\mu(m)$ en un facteur de $m$.
 On notera que dans le cas dégénéré $r = 1$ le facteur obtenu est $\alpha\alpha\alpha$, un cube — cohérent avec la
 question 36.

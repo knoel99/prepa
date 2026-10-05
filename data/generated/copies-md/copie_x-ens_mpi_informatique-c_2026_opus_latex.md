@@ -33,12 +33,14 @@ est courte et abordable ; la partie IV réutilise intensément Q17, Q19, Q21, Q2
 signifie « toute exécution reste dans $I$ ». On relie cela à la clôture $\delta(s,\alpha) \in I$ ; l'absence d'état
 terminal sert à fabriquer une exécution infinie prolongeant un pas donné.
 $\alpha0 \alpha1$
-iunnfini **R** niev **é**.a **d** rM **a** ia **c** on **t** nt **i**,t **o** r $s$ **n** on**.** s(ap $=$)a $\Rightarrow$ r $\delta($ r( $s$ ébc)$,$ u. $\alpha$ rSr$)$ eon $\in$ itce $II$.quDuneoin $s$ n $c_{i}$ v $\in$ a $tr$ r $aI$ ia $c$.n $e$ Ot $(\pi$ ne$)$ ta $=ss\in(_{0}s=I)$. $\in s$ S $\in$ o $Ii_{\omega}$ t $I$. $=\pi$ S$:P$ i $ss._{i}^{0}=$ A $\in$ i $s$ n $I$ s$-$,i $\rightarrow$ a $s$ lo $\vert=sr^{1}$ s $P-\alpha\rightarrow._{i} \in\cdot\cdot\mathcal{D}\cdot(su_{i}$ n$)$ eeet,xé $I$ cuéttaionnt
-
-$i+1 i i i$
-C $\pi$ oàm(pbma)r $\Rightarrow$ eti $T$ (radn)e.'a $s$ Sacuuopcmpuonmseoéntnaçsta $s$ ntet $\vert$ r $=$ pmai $P$ rna $s$ pl,$-\rightarrow o_{\alpha}\mathcal{D}$ ur $s(x_{\prime}$ t$)$ opuu$/=$ tis $\varnothing s$ pr $\in$ poolo $I$ un.rgtSéoeouitatr $x$ b $s$ i;t $\in$ roan $I$ irceeomtne $\alpha$ snttr $\in$ u(iàt $\mathcal{D}$ cd $($ ho $s$ a$)$ nqc;uuepnoéestoaentxséocn $su^{\prime}$ tci $=$ hooni $\delta$ si $($ int $s$ fi$,$ u $\alpha$ nni$)$ ee.
-
-aincvtaiorniandti.sponible). Puisque $s \vert= P$, on a $trace(\pi) \in I^{\omega}$, donc en particulier $s^{\prime} \in I$. Donc $I$ est u $\square$ n
+**Rédaction.** (a) $\Rightarrow$ (b). Soit $I$ un invariant et $s \in I$. Soit $\pi : s_{0}=s -\rightarrow s_{1} -\rightarrow \cdot\cdot\cdot$ une exécution
+infinie. Montrons par récurrence que $s_{i} \in I$. On a $s_{0} = s \in I$. Si $s_{i} \in I$, alors $\alpha_{i} \in \mathcal{D}(s_{i})$ et, $I$ étant
+un invariant, $s_{i+1} = \delta(s_{i},\alpha_{i}) \in I$. Donc $trace(\pi) = (s_{i}) \in I^{\omega} = P$. Ainsi $s \vert= P$.
+(b) $\Rightarrow$ (a). Supposons $s \vert= P$ pour tout $s \in I$. Soit $s \in I$ et $\alpha \in \mathcal{D}(s)$ ; posons $s^{\prime} = \delta(s,\alpha)$.
+Comme $T$ n'a aucun état terminal$,_{\alpha}\mathcal{D}(x) /= \varnothing$ pour tout $x$ ; on construit donc une exécution infinie
+$\pi$ à partir de $s$ commençant par $s -\rightarrow s^{\prime}$ puis prolongée arbitrairement (à chaque état on choisit une
+action disponible). Puisque $s \vert= P$, on a $trace(\pi) \in I^{\omega}$, donc en particulier $s^{\prime} \in I$. Donc $I$ est un
+invariant. $\square$
 
 **Commentaire.** Le seul point technique est d'utiliser explicitement l'absence d'état terminal
 dans (b) $\Rightarrow$ (a) pour garantir l'existence d'une exécution infinie ; sans cette hypothèse l'implication
@@ -49,14 +51,16 @@ tombe.
 **Stratégie.** Appliquer la définition : $P$ est de sûreté ssi tout mot hors de $P$ possède un préfixe «
 fatal » (interdisant toute complétion). On teste chaque propriété.
 **Rédaction.** On suppose $\vert S\vert \geq 2$.
-tdoaunt $P$ s $w^{1}w_{\prime}=$., C $w\hat\{$ o $wwm_{\prime}:$ mcoe $\exists$ n $s$ t $S$ i$,$ een $\vert$ s $w$ tt $\vert$ c $fi^{s}$ hna $=$ iq, uu $0$ e $\}$ népetsratétfi,dxedeosfinûncrei $\vert$ t $ww\hat$ é $\hat$. $wc_{\prime}$ oS $\vert$ noti $\geq$ tien $w1$ tp $\in$ d$/$ oéu $P$ jà $r^{1}$ ut:onucethoa $s$ cqc:uue $w$ r $\hat$ r $w$ éet $n_{\prime}$ ac $\in$ t$/$ ea $P$ dpep.cah **S** raa **û** qî **r** tu **e** ea **t** u **é** é**.** tmato.inAslournsepfoouirs
+$P_{1} = \{w : \exists s, \vert w\vert_{s} = 0\}$ est de sûreté. Soit $w \in/ P_{1}$ : chaque état apparaît au moins une fois
+dans $w$. Comme $S$ est fini, un préfixe fini $w\hat$ contient déjà une occurrence de chaque état. Alors pour
+tout $w^{\prime}$, $w\hat w^{\prime}$ contient chaque état, donc $\vert w\hat w^{\prime}\vert_{s} \geq 1$ pour tout $s$ : $w\hat w^{\prime} \in/ P_{1}$. **Sûreté.**
 
-$s 1$
-(l'poons $P$ s $é^{2}$ inbu $=$ lem, $\{$ è $\vert w$ r $S$ e $\vert:$ i $\geq$ nd $\forall2$ é $s$)fi$,$ n: $\vert$ i $w$ m $\vert w\vert e^{s}\vert n_{b}=$ t $=$ t $+$ o $0$ u $\infty$ sdl $\}$ oensnc'éet $w$ satt $\in/$ spaa $P$ s $p_{2}$ pd.aeMrtsiaûeirnsettpéào. $P$ uSro.tiotAuu $b$ tc $\in$ purn $S$ éfip;xréepfir $w$ x $\hat$ eendonen'es $w$ st $w$, flae $=$ tam $a$ lo $a$:t $a$ **p** $w\cdot\hat$ **a** $\cdot$ **s** $(\cdot sd_{1}$ a $s$ **e** $v_{2}$ e **s** c $\cdot$ **û** $\cdot a\cdot$ **r**$)$ **e**$/=$ **t** o **é** ù $b$**.**
-
-$2$
-é $w$ ta $\in/$ t $P$ q $P^{3}u_{3}=$ e(lcc $\{$ oh $w$ naqq$:$ uu $\exists$ ee) $s$ é$,$ otna $\vert w$ to $\vert$ i $b^{s}$ nt $<$ fiienn $+$ imt $\infty w$ e $\hat$ n $\}w$ t $n_{\prime}$ s'doeaustnvsepnalets)q.dueePlsoûuurnretatéou.utOrtenpératéafi $S$ t $x^{\omega}b$ e $\backslash/=$ fi $P$ n $a^{3}$ i $=$ n $w\hat$',a $\{$ pe $w$ npa$:$ pr $\forall$ ar $s$ eî$,$ tnaq $\vert w$ nut $\vert e^{s}w$ d $=a^{\prime}$ n $=+$ s $\infty aw\hat^{\omega}\}$ (( $=$ fianv $P$ ie $m^{2}$ c.e $a$ nStou)int:
-
+$P_{2} = \{w : \forall s, \vert w\vert_{s} = +\infty\}$ n'est pas de sûreté. Soit $b \in S$ ; prenons $w = aaa\cdot\cdot\cdot$ avec $a /= b$
+(possible, $\vert S\vert \geq 2$) : $\vert w\vert_{b} = 0$ donc $w \in/ P_{2}$. Mais pour tout préfixe $w\hat$ de $w$, le mot $w\hat (s_{1}s_{2} \cdot\cdot\cdot)$ où
+l'on énumère indéfiniment tous les états appartient à $P_{2}$. Aucun préfixe n'est fatal : **pas de sûreté.**
+$P_{3} = \{w : \exists s, \vert w\vert_{s} < +\infty\}$ n'est pas de sûreté. On a $S^{\omega} \backslash P_{3} = \{w : \forall s, \vert w\vert_{s} = +\infty\} = P_{2}$. Soit
+$w \in/ P_{3}$ (chaque état infiniment souvent). Pour tout préfixe fini $w\hat$, en prenant $w^{\prime} = a^{\omega}$ (avec $a$ un
+état quelconque) on obtient $w\hat w^{\prime}$ dans lequel un autre état $b /= a$ n'apparaît que dans $w\hat$ (finiment) :
 donc $w\hat w^{\prime} \in P_{3}$. Aucun préfixe fatal : **pas de sûreté.**
 Conclusion : **seule** $P_{1}$ **est une propriété de sûreté.** $\square$
 
@@ -65,21 +69,24 @@ Conclusion : **seule** $P_{1}$ **est une propriété de sûreté.** $\square$
 **Question 3**
 
 **Stratégie.** Ici $\Sigma = S = \{a,b\}$. Chaque propriété est une invariance sur les préfixes, donc de sûreté.
-DOFnAcaqlcuualned $\hat{P_{i}}$ il (rpersétefixbeosrninét.erdits minimaux) via le « déséquilibre » $d = \vert u\vert_{a} - \vert u\vert_{b}$ et on construit un
+On calcule $\hat{P_{i}}$ (préfixes interdits minimaux) via le « déséquilibre » $d = \vert u\vert_{a} - \vert u\vert_{b}$ et on construit un
+DFA quand il reste borné.
 
 **Rédaction.**
-$b_{n}a$. $PD_{1}=$ on $\{$ c $w\hat{P}: =\forall ub_{\ast}\preceq a$, $w$ **r**$,$ **ég** $\vert u$ **u** $\vert l_{a}$ **ie** $=$ **r**. $0\} = \{b^{\omega}\}$. Un préfixe est interdit ssi il contient un $a$ ; le minimal est
+$P_{1} = \{w : \forall u \preceq w, \vert u\vert_{a} = 0\} = \{b^{\omega}\}$. Un préfixe est interdit ssi il contient un $a$ ; le minimal est
+$b^{n}a$. Donc $\hat{P}_{1} = b^{\ast}a$, **régulier**.
 
-$1$
-est b $Po_{2}$ n $=$; $\{$ il $w$ d$:$ ev $\forall$ ie $u$ nt $\preceq$ in $w$ t$,$ er $\vert$ d $\vert u$ it $\vert_{a}$ d$-$ ès $\vert u$ qu $\vert_{b}$ e $\vert \leq\vert d\vert1=\}$. $2$ L,ecedéqsuéiqduoilnibnreeu $d$ nrDesFteAdfiannis. $\{$ **R**$-$ **é** $1$ **g**$,$ **u** $0,$ **li** $1$ **e** $\}$ **r.** tant que le préfixe
-
-Un $P$ p $r_{4}$ é $=$ fix $\{$ e $w$ es$:$ t i $\forall$ n $u$ te $\preceq$ rd $w$ it$,$ d $\vert$ è $u$ s $\vert_{a}$ qu $\leq$ e $\vert eu\vert=_{b}\leq-1\vert u$ o $\vert_{a}$ u $+e =1\}$. $2$ P: obsoornnsé, $e$ **r** $=$ **ég** $\vert$ **u** $u\vert l_{b}$ **ie**$-$ **r**. $\vert u\vert_{a}$ ; la contrainte est $e \in \{0,1\}$.
-
-mdein $wP$ i $m^{3}$ va $=$ élreifi $\{$ st $w$ e a $d:$ tt $\leq$ e $\forall$ in $u0$ t. $\preceq$ laS $w$ pur$,$ pepm $\vert u$ ois $\vert è^{a}$ orne $\leq$ sfo $\hat{P}\vert$ i $u$ s $\vert^{b}$ qr $\}$ uégenu' $d$ elise $=$ tr,p $1$ ad,sec'rleéosgntu-glàiu-èedrueir.redIlecesi p $d$ moom $\leq$ tps $0$ a $w$ ge $a$ esto $p$ ùr.eq $d$ Lu $($ e $w$ is$)$ m; $=$ olte $0z$ pert $=$ éfitox $b$ u $e_{p}$ t $ai_{p}$ n $p_{+}$ t $r_{1}$ eérfidexsiett
-
-$3$
+$P_{2} = \{w : \forall u \preceq w, \vert\vert u\vert_{a} - \vert u\vert_{b}\vert \leq 1\}$. Le déséquilibre $d$ reste dans $\{-1,0,1\}$ tant que le préfixe
+est bon ; il devient interdit dès que $\vert d\vert = 2$, ce qui donne un DFA fini. **Régulier.**
+$P_{4} = \{w : \forall u \preceq w, \vert u\vert_{a} \leq \vert u\vert_{b} \leq \vert u\vert_{a} + 1\}$. Posons $e = \vert u\vert_{b} - \vert u\vert_{a}$ ; la contrainte est $e \in \{0,1\}$.
+Un préfixe est interdit dès que $e = -1$ ou $e = 2$ : borné, **régulier**.
+$P_{3} = \{w : \forall u \preceq w, \vert u\vert_{a} \leq \vert u\vert_{b}\}$ n'est pas régulière. Ici $d \leq 0$ est requis ; le préfixe interdit
+minimal est atteint la première fois que $d = 1$, c'est-à-dire les mots $wa$ où $d(w) = 0$ et tout préfixe
+de $w$ vérifie $d \leq 0$. Supposons $\hat{P}_{3}$ régulier, de longueur de pompage $p$. Le mot $z = b^{p}a^{p+1}$ est
 dans $\hat{P}_{3}$ (car $b^{p}a^{p}$ garde $d \leq 0$ et $d = 0$, puis un dernier $a$ fait $d = 1$ pour la première fois). Une
-dp **N** ér **o** écfio **n** mxe **r** p **é** so **g** as **u** nits **l** i **i** o **e** lan **r.** d $z$ e $=$ rni $x$ è $y$ re $z^{\prime}$ leatvterce $\vert$ e $x$ s $y$ t $\vert b\leq^{p+}p^{k}$, $a\vert^{p}y$ a $\vert$ v $\geq$ ec $1d$ d $=$ on$-$ ne $ky<=0b:^{k}$ c(e $k$ n $\geq$'es $1$ t) p; laulsorusn $x$ p $yr^{2}$ é $zfi^{\prime}$ x $=$ e $b$ i $n^{p+}$ t $e^{k}$ r $ad^{p}i^{+}t^{1}$ m, idnoinmta $\square$ lle.
+décomposition $z = xyz^{\prime}$ avec $\vert xy\vert \leq p$, $\vert y\vert \geq 1$ donne $y = b^{k}$ ( $k \geq 1$) ; alors $xy^{2}z^{\prime} = b^{p+k}a^{p+1}$, dont le
+préfixe sans la dernière lettre est $b^{p+k}a^{p}$ avec $d = -k < 0$ : ce n'est plus un préfixe interdit minimal.
+**Non régulier.** $\square$
 
 $a$
 $a$
@@ -90,9 +97,8 @@ $b a$
 
 $\pm2$
 
-Fdeig $\hat{P}$ uree1st: $bD_{\ast}$ F $a$ A; creecluoindneai $\hat{P}$ ssanetst $\hat{P}a_{2}$ n:aléotgaute=avdeécsé $e$ q $\in$ uil $\{$ ib $0,$ re $1\}d$.) $\in \{-1,0,1\}$, acceptation dès $\vert d\vert = 2$. (Celui
-
-$1 4$
+Figure 1: DFA reconnaissant $\hat{P}_{2}$ : état = déséquilibre $d \in \{-1,0,1\}$, acceptation dès $\vert d\vert = 2$. (Celui
+de $\hat{P}_{1}$ est $b^{\ast}a$ ; celui de $\hat{P}_{4}$ est analogue avec $e \in \{0,1\}$.)
 
 **Commentaire.** Le piège classique est de croire $P_{3}$ régulière : détecter $\vert u\vert_{a} \leq \vert u\vert_{b}$ sur tous les
 
@@ -141,8 +147,8 @@ exactement quand un état visité — donc accessible, y compris $s_{0}$ lui-mê
 $0$) — vérifie `target`. Le résultat est donc correct.
 Terminaison. Chaque état est marqué au plus une fois avant récurrence ; le nombre d'états étant
 fini et `visited.(s)` bloquant les revisites, il n'y a pas de boucle infinie.
-parcCooumrtplseaxiltiés.te `A` d `r` e `r` t `a` r `y` a`.` n `m` s `a` it `k` i `e` oncso(û `t` t`.` e `n` $O$ `ex` $($ `t` $\vert S$ e $\vert)$ n. $O$ C $($ h $1)$ a)q.ueEnétantoteasnttt $m$ rait $=$ é une $\vert\mathcal{D}$ fo $($ i $s$ s$)\vert$ etl,e pnooumrbcrheatcoutna,l odne
-$\sum_{s}$
+Complexité. `Array.make` coûte $O(\vert S\vert)$. Chaque état est traité une fois et, pour chacun, on
+parcourt sa liste de transitions ( `t.next` en $O(1)$). En notant $m = \sum_{s} \vert\mathcal{D}(s)\vert$ le nombre total de
 transitions, le coût est $O(\vert S\vert + m)$, soit $O(\vert S\vert \cdot \vert A\vert)$ au pire. $\square$
 
 **Commentaire.** Deux étourderies fréquentes : oublier le tableau `visited` (non-terminaison en
@@ -153,22 +159,24 @@ exception, tous au programme.
 
 **Stratégie.** Faire le produit de $T$ avec l'automate $\mathcal{A}$ (déterministe, complet, sur l'alphabet $S$) qui
 lit la trace. Détecter un état acceptant de $\mathcal{A}$ revient à trouver un préfixe interdit de la trace.
-$(S_{\prime},$ **R** $A$ **é**$,$ **d** $\mathcal{D}a_{\prime},$ **c** $\delta t_{\prime}$ **i**$)$ **o**: **n.** Notons $\mathcal{A} = (Q,S,q_{init},F,\delta_{\mathcal{A}})$, avec $\delta_{\mathcal{A}} : Q \times S \rightarrow Q$ totale. On pose $T_{\mathcal{A}} =$
+**Rédaction.** Notons $\mathcal{A} = (Q,S,q_{init},F,\delta_{\mathcal{A}})$, avec $\delta_{\mathcal{A}} : Q \times S \rightarrow Q$ totale. On pose $T_{\mathcal{A}} =$
+$(S^{\prime},A,\mathcal{D}^{\prime},\delta^{\prime})$ :
 
 $S^{\prime} = S \times Q, \mathcal{D}^{\prime}\bigl((s,q)\bigr) = \mathcal{D}(s), \delta^{\prime}\bigl((s,q),\alpha\bigr) = \bigl(\delta(s,\alpha), \delta_{\mathcal{A}}(q,\delta(s,\alpha))\bigr),$
 
 $\iota(s) = \bigl(s, \delta_{\mathcal{A}}(q_{init},s)\bigr), C = S \times F.$
 
 $\alpha0$
-Avaiuntsi $\delta l_{\ast}$ a $($ c $q$ om$,$ p $s$ os $s$ an $\cdot$ t $\cdot$ e $\cdot sQ)$ «alpitrè»s l $k$ apsausit.eOdnesséutpaptossveis $P$ ité$/=$ s : $\varnothing$ le(il.oen. g $\epsilon$ d $\in/$'u $\hat{P}$ ne, dexoénccu $q$ tion $\in/s_{0}F-$) $\rightarrow$; $s$ s $i_{1}$ n $\cdot$ o $\cdot$ n $\cdot$,toelulet
-$\mathcal{A} init 0 1 k init$
+Ainsi la composante $Q$ « lit » la suite des états visités : le long d'une exécution $s_{0} -\rightarrow s_{1} \cdot\cdot\cdot$, elle
+vaut $\delta_{\mathcal{A}}^{\ast}(q_{init},s_{0}s_{1} \cdot\cdot\cdot s_{k})$ après $k$ pas. On suppose $P /= \varnothing$ (i.e. $\epsilon \in/ \hat{P}$, donc $q_{init} \in/ F$) ; sinon tout
 état à partir duquel une exécution infinie existe est trivialement $/\vert= P$.
 Équivalence. Rappelons $P = \{w :$ aucun préfixe de $w$ n'est dans $\hat{P}\}$, donc $w \in/ P$ ssi un préfixe
 $u$ de $w$ vérifie $u \in \hat{P} = L(\mathcal{A})$.
 
-$($ tr $s$ ac$,($ e $\delta\Rightarrow_{\ast}$ e $()$ s $q$ tSdi a $s,$ n $u/\vert$ s $=))LP\in(\mathcal{A}$, $C$ u$)$,n: ed $C$'eoxùeéstc $\delta u_{\mathcal{A}}^{\ast}$ atc $($ i $q$ c $o_{i}$ e $n_{n}s_{it}$ si$,$ inb $u$ fil$)$ eni $\in$ dee $\pi F$ pu.diseLp $\iota$'u $($ e $s$ ixs$)$ é.c $s$ uatio $t$ n $rac$ c $e$ o $($ r $\pi$ re$)$ sp $\in/$ o $P$ nda; nutne pdraénfisxe $T_{\mathcal{A}}u$ m $=$ è $sn^{0}$ e $\cdot$ d $\cdot\cdot$ e $s^{k}\iota(sd_{0}$ e$)$ laà
+$(\Rightarrow)$ Si $s /\vert= P$, une exécution infinie $\pi$ depuis $s$ a $trace(\pi) \in/ P$ ; un préfixe $u = s_{0} \cdot\cdot\cdot s_{k}$ de la
+trace est dans $L(\mathcal{A})$, d'où $\delta_{\mathcal{A}}^{\ast}(q_{init},u) \in F$. L'exécution correspondante dans $T_{\mathcal{A}}$ mène de $\iota(s_{0})$ à
+$(s_{k},\delta_{\mathcal{A}}^{\ast}(q_{init},u)) \in C$ : $C$ est accessible depuis $\iota(s)$.
 
-$k \mathcal{A} init$
 $(\Leftarrow)$ Si $C$ est accessible depuis $\iota(s)$, une exécution finie de $T_{\mathcal{A}}$ mène de $\iota(s)$ à un $(s_{k},q)$ avec
 $q \in F$ ; le mot $u = s_{0} \cdot\cdot\cdot s_{k} \in L(\mathcal{A}) = \hat{P}$ est un préfixe interdit. Comme $T$ n'a pas d'état terminal,
 on prolonge cette exécution finie en une exécution infinie $\pi$ depuis $s$, dont la trace admet $u$ comme
@@ -194,17 +202,18 @@ Figure 2: Lecture retenue du système de la figure 2 (comptage des étiquettes :
 
 **Question 7**
 
-**S** su **t** r **ra** u **t** n **ég** cy **ie** c**.** le $s$ n $\vert$' $=$ est $\Phi a^{\omega}$ cc(Qes1si)b $\Leftrightarrow$ le ( $s$ Qe8s)t. dans un invariant $\subseteq \Phi$ ; $s \vert= EA\Phi \Leftrightarrow$ aucun état hors de $\Phi$ situé
-
+**Stratégie.** $s \vert= \Phi^{\omega}$ (Q1) $\Leftrightarrow s$ est dans un invariant $\subseteq \Phi$ ; $s \vert= EA\Phi \Leftrightarrow$ aucun état hors de $\Phi$ situé
+sur un cycle n'est accessible (Q8).
 **Rédaction.** $\Phi = \{s_{2},s_{4},s_{5},s_{6}\}$ ; hors de $\Phi$ : $s_{0},s_{1},s_{3}$.
-$\Phi^{\omega}$. Le p $l_{\beta}$ us grand invariant incl $u_{\omega}$ s dans $\Phi$ est $\{s_{4},s_{5},s_{6}\}$ ( $s_{4} \rightarrow s_{6} \rightarrow s_{4}$, $s_{5} \rightarrow s_{5},s_{6}$) ; $s_{2}$ en est
-
+$\Phi^{\omega}$. Le plus grand invariant inclus dans $\Phi$ est $\{s_{4},s_{5},s_{6}\}$ ( $s_{4} \rightarrow s_{6} \rightarrow s_{4}$, $s_{5} \rightarrow s_{5},s_{6}$) ; $s_{2}$ en est
+$\beta \omega$
 exclu car $s_{2} -\rightarrow s_{3} \in/ \Phi$. Donc $s \vert= \Phi \Leftarrow\Rightarrow s \in \{s_{4},s_{5},s_{6}\}$.
 
 $\beta$
-r $s$ e $\vert$ v $=$ i $E$ e $E$ n $AA$ t $\Phi\Phi$ j.amL $\Leftarrow$ ea $\Rightarrow$ siséstu $s$ art $\in$ sluh $\{$ i $s$ o-mr$,$ sê $s$ dme$,$ e $s\Phi$. $,$ Ds $s$ uo$,$ nr $s$ cun $s\}$.$/\vert$ c $=$ yc $E$ l $A$ e $\Phi$: $s\Leftarrow^{1}$ ( $\Rightarrow$ bou $sc_{1}$ lees $st^{1}$ a$-\rightarrow$ cce $ss^{1}$ si)b;le $s^{0}$ denp'uaispa $s$ s, id.ee.p $s$ ré $\in$ dé $\{$ c $se_{0}$ s$,$ s $se_{1}$ u $\}$ r., A $s^{3}$ inn $\square$ sei
+$EA\Phi$. Les états hors de $\Phi$ sur un cycle : $s_{1}$ (boucle $s_{1} -\rightarrow s_{1}$) ; $s_{0}$ n'a pas de prédécesseur, $s_{3}$ ne
+revient jamais sur lui-même. Donc $s /\vert= EA\Phi \Leftarrow\Rightarrow s_{1}$ est accessible depuis $s$, i.e. $s \in \{s_{0},s_{1}\}$. Ainsi
+$s \vert= EA\Phi \Leftarrow\Rightarrow s \in \{s_{2},s_{3},s_{4},s_{5},s_{6}\}$. $\square$
 
-$2 3 4 5 6$
 **Commentaire.** Cohérence attendue : $\{s_{4},s_{5},s_{6}\} \subseteq \{s_{2},...,s_{6}\}$ ( $\Phi^{\omega} \Rightarrow EA\Phi$). Le graphe ayant
 été reconstitué à partir du dessin, on l'a explicité.
 
@@ -215,9 +224,9 @@ sens réciproque utilise la finitude de $S$ (pigeonhole) pour extraire un cycle.
 **Rédaction.** $(\Leftarrow)$ Soit $s^{\prime}$ accessible depuis $s$, $s^{\prime} \in/ \Phi$, avec une exécution non nulle de $s^{\prime}$ à $s^{\prime}$.
 On construit l'exécution infinie : aller de $s$ à $s^{\prime}$, puis répéter le cycle. La trace visite $s^{\prime} \in/ \Phi$ à une
 infinité de positions, donc ne vérifie pas $\exists i\forall j \geq i, w_{j} \in \Phi$ : elle n'est pas dans $EA\Phi$. D'où $s /\vert= EA\Phi$.
-dl'eexpé $(\Rightarrow$ cousi$)$ ttiioSonins $s$ qu $p/\vert=$ itt $<E$ e $A\Phi p\Phi$,in $<$ ufinn $\cdot$ ei $\cdot$ m $\cdot$ exe;néctilusteoisuotnveaincntcfi.ens $S$ sieibé $\pi$ lteadndeteppfiuuniisis, $ss$ u,nae $t$ mt $ra$ êlem $ce$ se $($ e $\pi$ gé$)$ mta $\in/$ etn $Est^{\prime}A$ d $\in/\Phi$ e, $\Phi\pi$ i.aee.pnpt $\forall$ rae $i$ r $\exists$ a $pj$ ît $\geq$ àetu $ip,$ ne $s^{j}$ eins $\in$ t$/$ finu $\Phi$ intée:
-
-$1 2 1 2$
+$(\Rightarrow)$ Si $s /\vert= EA\Phi$, une exécution infinie $\pi$ depuis $s$ a $trace(\pi) \in/ EA\Phi$, i.e. $\forall i\exists j \geq i, s_{j} \in/ \Phi$ :
+l'exécution quitte $\Phi$ infiniment souvent. $S$ étant fini, un même état $s^{\prime} \in/ \Phi$ apparaît à une infinité
+de positions $p_{1} < p_{2} < \cdot\cdot\cdot$ ; il est accessible depuis $s$, et le segment de $\pi$ entre $p_{1}$ et $p_{2}$ est une
 exécution non nulle de $s^{\prime}$ à $s^{\prime}$. $\square$
 
 **Commentaire.** Il faut invoquer explicitement la finitude de $S$ pour le tiroir des états.
@@ -241,9 +250,9 @@ récursifs partant de $x$ : $y$ est un descendant de $x$. Réciproquement, si $y
 de $x$, l'appel sur $y$ a lieu à l'intérieur de celui sur $x$.
 (P2) Théorème du chemin blanc : si $y$ est atteignable depuis $x$ par un chemin dont tous
 les sommets (hors $x$) sont non découverts à l'instant $d(x)$, alors $y$ est un descendant de
-$x$ d $z$ e.sRceéencsdutarurnentndcdeeeslsucueir-nmldaêalmnotne.gduPeeou $x$ ur,r $\ell$ d $\ell$ od $\geq$ nucc $1$ h $J$:empainr $\subset$ h $x$ y $J=$ po $z$ t $p^{0}$ haè $\rightarrow$ rse( $\cdot$ Pd $\cdot$ e1 $\cdot$) $\rightarrow$ r.écL $zu^{\ell}$'rar $=$ recn $y$ c $z$.ePaopup $\rightarrow$ rliq $\ell z$ u $=$ éee $0$ sa,tu $y$ ep $=$ xraém $x$ fiixenseét,
-
-$\ell-1 z_{\ell-1} x \ell-1 \ell$
+$x$. Récurrence sur la longueur $\ell$ du chemin $x = z_{0} \rightarrow \cdot\cdot\cdot \rightarrow z_{\ell} = y$. Pour $\ell = 0$, $y = x$ est
+descendant de lui-même. Pour $\ell \geq 1$ : par hypothèse de récurrence appliquée au préfixe,
+$z_{\ell-1}$ est un descendant de $x$, donc $J_{z_{\ell-1}} \subset J_{x}$ par (P1). L'arc $z_{\ell-1} \rightarrow z_{\ell}$ est examiné
 pendant l'appel sur $z_{\ell-1}$. Or $z_{\ell}$ n'est pas découvert à l'instant $d(x) \leq d(z_{\ell-1})$ ; il l'est
 donc soit pendant $J_{z_{\ell-1}}$ — et il en est alors un descendant, donc un descendant de $x$ —
 soit à l'examen de cet arc même, qui le rend fils de $z_{\ell-1}$. Dans les deux cas $z_{\ell}$ est un
@@ -251,27 +260,28 @@ descendant de $x$.
 
 **Rédaction.** Le parcours produit un arbre couvrant les états accessibles ; notons $d,f$ les dates
 de découverte et de fin. L'énumération postfixe avec la condition (b) énumère les états dans l'ordre
-c $y$ ro $=$ iss $s$ antdadness $Tf$.: « $s_{1}$ avant $s_{2}$ » $\Leftarrow\Rightarrow f(s_{1}) < f(s_{2})$. Soit une exécution $s_{1} = y_{0} \rightarrow y_{1} \rightarrow \cdot\cdot\cdot \rightarrow$
-$k 2$
+croissant des $f$ : « $s_{1}$ avant $s_{2}$ » $\Leftarrow\Rightarrow f(s_{1}) < f(s_{2})$. Soit une exécution $s_{1} = y_{0} \rightarrow y_{1} \rightarrow \cdot\cdot\cdot \rightarrow$
+$y_{k} = s_{2}$ dans $T$.
 
 Comme $f(s_{2}) > f(s_{1})$, $s_{2}$ n'est pas un descendant de $s_{1}$ (un descendant finit avant son ancêtre).
 Par le théorème des parenthèses, deux cas.
-cyclCeapsar(i) $s$ :. $s_{1}$ descendant de $s_{2}$. Il existe un chemin d'arbre $s_{2} \rightsquigarrow s_{1}$ ; avec $s_{1} \rightsquigarrow s_{2}$, on obtient un
-
-$1$
+Cas (i) : $s_{1}$ descendant de $s_{2}$. Il existe un chemin d'arbre $s_{2} \rightsquigarrow s_{1}$ ; avec $s_{1} \rightsquigarrow s_{2}$, on obtient un
+cycle par $s_{1}$.
 Cas (ii) : intervalles disjoints. Alors $f(s_{1}) < d(s_{2})$, donc $s_{2}$ est blanc à l'instant $d(s_{1})$. Si tous
 les $y_{1},...,y_{k}$ étaient blancs en $d(s_{1})$, le théorème du chemin blanc ferait de $s_{2}$ un descendant de
-$sP^{1}$ r,endo'onùs $jf($ m $s^{2}$ a$)$ xi $<$ ma $f$ l $(sa^{1}$ v$)$ ec: caebttseurpdreo.prDiéotnéc; uconm $ym^{j}$ e( $js_{2}\geq$ es $1$ t)belsatndcéejnà $d$ d $($ é $sc_{1}$ o$)$ u,voenrtae $j$ n $<d(kse^{1}$ t$) d$: $(dy_{j}(_{+}y_{1}^{j}\right) <> dd\left(ss_{1}^{1}\right)$..
-
-$y$ Coesntsibdléarnocnsenl'a $\tau$ r,c i $yl_{j}$ d $\rightarrow$ evie $yn_{j+}t_{1}$ d,eesxceanmdiannétpdeend $y$ anettl' $d$ ex $y$ plor$)$ at $<$ ion $f($ d $y$ e $)y_{j}$;,sàinuonn i $d$ n $($ s $y$ tant$) \tau<\leq\tau f\leq(yf_{j})($. $y$ S$)$ i.
-Dp $d^{j}$ a **e** $a^{+}$ r **s** $n^{1}$ **c** sl **e** e **n** let **d** sh **a** édo **n** er **t** uèmx **de** ecad $y$ se.s $f$ I $($ pl $ya^{j}$ er$)$ xein $>$ stthe $d$ èa $($ sl $y$ eo $s^{j}r^{+}$, $s^{1}$ l'u$)$ inn $>$ tcehr $d$ ve $($ am $sl^{1}$ lie$)$ n.ddeA$'^{j}$ av $s$ re $b_{1}$ cree $d$ s $\left($ t $yy^{j}e^{+ j}\rightsquigarrow$ m$)^{1}$ b $<s$ oî,t $d$ é $($ e $s$ t $d^{1}$ la$)e^{j}$,npsorncéefialxuei $d(s$ d $ye^{j})=y_{j}<^{j}y,^{+1}$ d $d\rightarrow$ o $($ n $s^{1}$ c $\cdot)\cdot s\cdot<_{1}\rightarrow$ **e** $f$ **s** $y($ **t** $y^{j}$ ( **u**$)^{j}$ d **n** e:
-
-$j j 1 1 0 j$
+$s_{1}$, d'où $f(s_{2}) < f(s_{1})$ : absurde. Donc un $y_{j}$ ( $j \geq 1$) est déjà découvert en $d(s_{1})$ : $d(y_{j}\right) < d\left(s_{1}\right)$.
+Prenons $j$ maximal avec cette propriété ; comme $s_{2}$ est blanc en $d(s_{1})$, on a $j < k$ et $d(y_{j+1} > d s_{1}$ .
+Considérons l'arc $y_{j} \rightarrow y_{j+1}$, examiné pendant l'exploration de $y_{j}$, à un instant $\tau \leq f(y_{j})$. Si
+$y_{j+1}$ est blanc en $\tau$, il devient descendant de $y_{j}$ et $d\left(y_{j+1}) < f(y_{j})$ ; sinon $d(y_{j+1}) < \tau \leq f(y_{j})$.
+Dans les deux cas $f(y_{j}) > d(y_{j+1}) > d(s_{1})$. Avec $d y_{j}) < d(s_{1})$, on a $d(y_{j}) < d(s_{1}) < f(y_{j})$ :
+par le théorème des parenthèses, l'intervalle de $s_{1}$ est emboîté dans celui de $y_{j}$, donc $s_{1}$ **est un**
+**descendant de** $y_{j}$. Il existe alors un chemin d'arbre $y_{j} \rightsquigarrow s_{1}$, et le préfixe $s_{1} = y_{0} \rightarrow \cdot\cdot\cdot \rightarrow y_{j}$ (de
 longueur $j \geq 1$) est un chemin $s_{1} \rightsquigarrow y_{j}$. Composés, ils donnent un cycle non nul par $s_{1}$.
 Dans tous les cas, $s_{1}$ fait un cycle sur lui-même. $\square$
 
 **Commentaire.** C'est la question la plus dure de la partie. Erreur à éviter : croire que «
-$f$ ra $($ c $si^{1}$ n$)$ e $<$ du $f($ p $sa^{2}$ r$)$ coeutrcshiemmpionrt $se^{1}$) $\rightsquigarrow$; se $su^{2}$ l»«f $so_{1}$ rcseur«u $sn^{2}$ cayncclêetr»eedste v $sr^{1}$ a»i, e—t cc''eessttcfeauqxu'eilnfaguétnévriasler(.le sommet
+$f(s_{1}) < f(s_{2})$ et chemin $s_{1} \rightsquigarrow s_{2}$ » force « $s_{2}$ ancêtre de $s_{1}$ » — c'est faux en général (le sommet
+racine du parcours importe) ; seul « $s_{1}$ sur un cycle » est vrai, et c'est ce qu'il faut viser.
 
 **Question 10**
 
@@ -321,22 +331,26 @@ dont tous les états intermédiaires étaient non marqués au début de l'appel.
 indispensable : le tableau `marked` étant partagé entre tous les parcours (l'énoncé précise qu'« un
 état ne sera traité par `inner_visit` qu'au plus une fois lors de tous les appels à `cycle_check` »),
 si `marked.(start)` vaut déjà `true` le corps de `inner_visit` est entièrement sauté et l'appel est
-utdrnaivnnisaoll-aeompper—neutvyseactdoisemfacpiotrreirs.eclEotrniosqnpuaderet `s` ic `vt` u `ea` l `rr` ie `it` r `f`,p `yF` o, `o` rqt `u` ue `n` i `d` un $\Rightarrow$ n'ees `s` bt `t` od `a` uo `r` cn `t` lece `s` ps `t` at `a` ss `r` ua `t` rff $\rightarrow$ eucnt `s` éce `t` y. `a` c `r` le `t`,;cca'sesotùle(isi)euelstsevnidseutdiolinséc
+un no-op — y compris lorsque `start` porte une boucle `start` $\rightarrow$ `start`, cas où (ii) est vide donc
+trivialement satisfaite. En particulier, `Found` $\Rightarrow$ `start` est sur un cycle ; c'est le seul sens utilisé
+dans la preuve de correction de `verify`, qui n'est donc pas affectée.
 
 Correction de `cycle_check`. `inner_visit` n'atteint que des états accessibles depuis `start` ; grâce
 à $(\mathcal{C})$, s'arrêter sur un état déjà marqué ne fait rien perdre (tout son accessible est déjà marqué).
 L'arc testé « `s'=start` » détecte précisément le retour vers `start`. Sans `Found`, tout accessible
 depuis `start` finit marqué, d'où $(\mathcal{C})$ préservée.
-`phi` C $s$ o $=$ rre `t` c `r` t `u` io `e` n $\}$.de `verify`. On montre : `verify t phi s0` $=$ `true` $\Leftarrow\Rightarrow s_{0} \vert= EA\varphi$, où $\varphi = \{s :$
-
-aétcacte $($ ss $\Leftarrow$)s.ibPil.eaer.dle `F` ap `o` us `u` pi `n` sé `d` c $s\Rightarrow i_{0}$ ficea $s$ t $t^{0}$ io $\neg/\vert=$ n `p`, `h` $E$ `si` $A$ `t` $(s$ `a` $\varphi t$ `r` $a)$ `t` $r$: $\in/t)$ `F` $\varphi$ ( `o` c `u` eas `n` rt `d` a `c` ec `y` sc `c` te `l` sl `e` sei `_` vb `c` él `h` ee `e` ep `c` te `k` nsudnra'enustnt uacnypcp `c` lee `y` l,é `c` de `l` o `e` pn `_` ac `c` r `h` p `eo` a `cu` r `kt` Q `esr` 8 `t_`, `ai` $s$ `rtte`$/\vert=$ `r` où $E$ qu $A$ `s` e $\varphi$ `ta`.s `r` u `t` r ceesst
-
-$0$
-aacpcpe $($ es $\Rightarrow$ lsliebil `c`.ee `y`,. `c` s `l` ua `e` rb `_` s `c` ue `h` nn `e` c `c` cey `k` dc $($ l $s$ e $e_{\star}$,$)$ `F`.e `o` x `u` Mi `n` s `d` toe $\Rightarrow$ n.trP $so^{0}$ nars $\vert=$ mqiu $E$'c $A$ aeus $\varphi$ c$)$ éutn:atéssut,apstpooditsuo $s$ n $c^{\star}$ sylce $sl^{0}$ ep$/\vert$ dr $=$ eem $Esi_{\star}A$ er $\varphi$ n.d'easPntasmrl'aQorrq8d,uréeunàpoécstetatfitxinhes.otras `v` n `e` dt `r` e `i`: `f` $\varphi$ s `y` i,
-
+Correction de `verify`. On montre : `verify t phi s0` $=$ `true` $\Leftarrow\Rightarrow s_{0} \vert= EA\varphi$, où $\varphi = \{s :$
+`phi` $s =$ `true` $\}$.
+$(\Leftarrow$ i.e. `Found` $\Rightarrow s_{0} /\vert= EA\varphi)$ : `Found` est levée pendant un `cycle_check start` où `start` est
+accessible depuis $s_{0}$ et $\neg$ `phi` $(start)$ (car `cycle_check` n'est appelée par `outer_iter` que sur ces
+états). Par la spécification, `start` $\in/ \varphi$ est accessible et sur un cycle, donc par Q8, $s_{0} /\vert= EA\varphi$.
+$(\Rightarrow$ i.e. absence de `Found` $\Rightarrow s_{0} \vert= EA\varphi)$ : supposons $s_{0} /\vert= EA\varphi$. Par Q8, un état hors de $\varphi$,
+accessible, sur un cycle, existe. Parmi ces états, soit $s^{\star}$ le premier dans l'ordre postfixe. `verify`
+appelle `cycle_check` $(s^{\star})$. Montrons qu'aucun état du cycle de $s^{\star}$ n'est marqué à cet instant : si
 $z$ (sur le cycle) était marqué, il l'aurait été pendant un `cycle_check` $(start^{\prime})$ antérieur (donc $start^{\prime}$
-ePétnaurémn **Q** uém **9** réé(ar(év $s$ a $t$ a $a$ nv $r$ ta $tsn^{\star \prime}$ ta)v, $sa_{\star}$ dn':toù $sc^{\star}$ eu)lanectcohcnehtmermeindiin $s$ t) $t$,l $a$ a $rsttm^{\prime}a\rightsquigarrow r$ in $t^{\prime}$ im $z$ esa;tlcitsoéumrdmuene $s_{\star}z$ c.y $\rightsquigarrow$ cDleo $sn^{\star}$; co(lrlee $s$ l $t$ co $a$ yn $r$ cg $t$ l $e^{\prime}$ deudsetcy $s$ a $c_{\star}$ clceee)ss,tsoiebnnletaièe $s$ rt $t$ e $a$ hm $r$ o $t$ e $r^{\prime}$ ns $\rightsquigarrow$ tdne $so^{\star}\varphi$ n.
-
+énuméré avant $s^{\star}$), d'où un chemin $start^{\prime} \rightsquigarrow z$ ; comme $z \rightsquigarrow s^{\star}$ (le long du cycle), on a $start^{\prime} \rightsquigarrow s^{\star}$.
+Par **Q9** (( $start^{\prime}$ avant $s^{\star}$) et chemin), $start^{\prime}$ est sur un cycle ; or $start^{\prime}$ est accessible et hors de $\varphi$
+et énuméré avant $s^{\star}$ : cela contredit la minimalité de $s^{\star}$. Donc le cycle de $s^{\star}$ est entièrement non
 marqué, `inner_visit` le parcourt et trouve l'arc de retour : `Found` est levée, contradiction. Donc
 $s_{0} \vert= EA\varphi$. $\square$
 
@@ -354,11 +368,13 @@ $0 1 2$
 
 Figure 3: Contre-exemple à l'ordre préfixe. Réponse correcte : `false` ( $1$ est sur un cycle).
 
-E $0,$ n $1,$ Lp $2$'rééstfiaaxntes, $1$ ja `o` (hm `u` o `t` ar `e` is `r` s `_` dt `i` er `t` o $\varphi$ `e` u `r`,vearacpcdep'saesrlilcbelvede)'raesbst $0$ ors(ducra `c` rl `y` e $0$ `c` c `l` ny `e`'c `_` el `c` set `h` $1$ `e` s `c` u $\rightarrow$ `k` r $($ a $02$ u$)\rightarrow$ c:un $1$ le,cdypocalnercc),oluadrorsnépcinoatneusrcenuecnoedrer `F` ep `o` cu `u` tie `n` s `d` e $0$.stEm `f` na `a` sr `l` uq `s` iut `e` ee.
-
+L'état $1$ (hors de $\varphi$, accessible) est sur le cycle $1 \rightarrow 2 \rightarrow 1$, donc la réponse correcte est `false`.
+En préfixe, `outer_iter` appelle d'abord `cycle_check` $(0)$ : le parcours interne depuis $0$ marque
+$0,1,2$ sans jamais trouver d'arc vers $0$ (car $0$ n'est sur aucun cycle), donc aucune `Found`. Ensuite
 `cycle_check` $(1)$ et `cycle_check` $(2)$ ne font rien ( $1,2$ déjà marqués). `verify` renvoie `true` : incorrect.
-eds'utnElenvcyépeco,lesr,téfipaxlooenr,ssle'é $s$ `f` n $ta$ `a` u $r$ `l` m $ts_{\prime}$ é `e` rsaoctoiitrornleuceit-smet.ê $2$ Lm$,1$'ea$,$ r $0$ sguu:rm `c` u `y` en `c` n `l` tc `e` dy `_` ec `c` le `h` Q `e` 9; `ck` ce' $($ xe $2$ isg$)$ teavtqrtuaeeiinestni $1s$ p $t$ po $a$ us $r$ it $t$ s $o^{\prime}$ lr('datrrreac,i $1$ tféa $\rightarrow$ utôx $2$ t)e $=$ nat $s$ pt $t$ er $a$ ién $r$ fi $t$ tx:uen `F` ( `o` iéc `u` ti `n` a `d` $0$ t
-
+En postfixe, l'énumération est $2,1,0$ : `cycle_check` $(2)$ atteint $1$ puis l'arc $1 \rightarrow 2 = start$ : `Found`
+est levée, réponse `false` correcte. L'argument de Q9 exige que si $start^{\prime}$ (traité tôt) atteint un état
+d'un cycle, alors $start^{\prime}$ soit lui-même sur un cycle ; c'est vrai en postordre, faux en préfixe (ici $0$
 atteint le cycle sans être dessus). $\square$
 
 **Commentaire.** Le contre-exemple minimal doit faire marquer prématurément le cycle par un
@@ -427,7 +443,7 @@ pthread_create(&threads[k], &attr, local_max,
 for (int k = 0; k < nb_threads; k++)
 pthread_join(threads[k], NULL);
 ```
-`printf("m == %d` $\$ `n", m);`
+`printf("m == %d\n", m);`
 
 `free(threads);`
 `free(array);`
@@ -449,7 +465,8 @@ sous-tableaux partitionnent `array`, donc chaque valeur est traitée par exactem
 propre à chaque thread : c'est un entrelacement de deux suites de longueur $4$. Aucune instruction
 ne bloque, donc tout entrelacement est valide.
 **Rédaction.** Une exécution de longueur $8$ correspond au choix des $4$ positions occupées par les
-instructions du thread $j1$ parmi $8$ (les autres étant celles du thread $2$), soit $\bigl(_{4}^{8}\bigr) = 70$ exécutions
+instructions du thread $1$ parmi $8$ (les autres étant celles du thread $2$), soit $\bigl(_{4}^{8}\bigr) = 70$ exécutions
+$j$
 distinctes (les actions $t_{i}$ étant deux à deux distinctes, deux entrelacements différents donnent des
 mots d'actions différents). $\square$
 
@@ -484,12 +501,14 @@ dépendantes) est l'objectif ; on donne un état témoin de non-commutation.
 **Stratégie.** Récurrence sur $i$, en utilisant (A2) (les $\alpha_{i}$ sont indépendantes de $X$, donc de $\alpha$) et la
 conservation de disponibilité par une action indépendante.
 $\alpha0 \alpha n$
-$\alpha \leftrightarrow$ **Ré** $X$ **da** p **c** o **t** u **i** r **on** to**.** utL $i$'e $\leq$ xé $n$ cu;ticoonm $sm_{0}$ e$-\alpha\rightarrow\in\cdot X\cdot\cdot$,$-$ o$-\rightarrow$ n a $s_{n}\alpha_{+1}\leftrightarrow$ a $\alpha$ to(uette $\alpha$ s s$/=$ es $\alpha$ a)c.tions hors de $X$, donc par (A2)
-$i i i$
-c $\alpha$ la $\in$ uRs $\mathcal{D}$ eé $($ cd $\delta$ u $($'ri $s$ nred$,$ n $\alpha$ écpe$)$ e$)$ n: $=$ d $\alpha$ a $\mathcal{D}$ n $\in$ c $($ e $sX$ « $\subseteq$ e$)$ x, $\mathcal{D}$ édc $($'u $s$ o $t^{0}$ ùe$)$ r. $\alpha\alpha$ S $\in u_{i}$ p $\mathcal{D}$ npe $($ o $s$ cshona$)$ ns.g $\alpha$ eD $\in$ opna $\mathcal{D}$ cs $(\alpha$ l $sa^{i}\in)$ di( $\mathcal{D}$ s $i$ p $(\leq$ o $s$ n$)n$ ibp)i.oliutCérotdmoeum $\alpha$ te $i$ » $\alpha\leq^{i}$ d $\in n$ on $+\mathcal{D}$ ne $(1s$. $\alpha^{i}) \in$ et $\mathcal{D}\alpha(^{i}s\leftrightarrow_{i}) \alpha\Leftarrow$, $\Rightarrow\square$ la
+**Rédaction.** L'exécution $s_{0} -\rightarrow \cdot\cdot\cdot --\rightarrow s_{n+1}$ a toutes ses actions hors de $X$, donc par (A2)
+$\alpha_{i} \leftrightarrow X$ pour tout $i \leq n$ ; comme $\alpha \in X$, on a $\alpha_{i} \leftrightarrow \alpha$ (et $\alpha /= \alpha_{i}$).
+Récurrence : $\alpha \in X \subseteq \mathcal{D}(s_{0})$. Supposons $\alpha \in \mathcal{D}(s_{i})$ ( $i \leq n$). Comme $\alpha_{i} \in \mathcal{D}(s_{i})$ et $\alpha_{i} \leftrightarrow \alpha$, la
+clause d'indépendance « exécuter $\alpha_{i}$ ne change pas la disponibilité de $\alpha$ » donne $\alpha \in \mathcal{D}(s_{i}) \Leftarrow\Rightarrow$
+$\alpha \in \mathcal{D}(\delta(s_{i},\alpha_{i})) = \mathcal{D}(s_{i+1})$, d'où $\alpha \in \mathcal{D}(s_{i+1})$. Donc $\alpha \in \mathcal{D}(s_{i})$ pour tout $i \leq n + 1$. $\square$
 
-$i i i+1 i+1 i$
-non **C** ce **o** l **m** le **m** de **en** co **t** m **ai** m **re** u**.** taBtiieonn)u.tiliser la symétrie de $\leftrightarrow$ et la clause de conservation de disponibilité (et
+**Commentaire.** Bien utiliser la symétrie de $\leftrightarrow$ et la clause de conservation de disponibilité (et
+non celle de commutation).
 
 **Question 18**
 
@@ -497,13 +516,13 @@ non **C** ce **o** l **m** le **m** de **en** co **t** m **ai** m **re** u**.** 
 pas d'exécution évitant toutes ses actions).
 **Rédaction.** En $s_{0}$ : $\mathcal{D}(s_{0}) = \{t_{1}^{1},t_{2}^{1}\}$. L'action $t_{1}^{1}$ est purement locale au thread 1, donc
 indépendante de toutes les actions du thread 2 ( $t_{2}^{1},t_{2}^{2},t_{2}^{3},t_{2}^{4}$). Une exécution depuis $s_{0}$ évitant $t_{1}^{1}$
-n **p**' **e** e **r** m **s** p **is** l **t** o **a** ie **nt** qu **m** e **i** d **n** e **i** s **m** a **a** c **l** ti(osninsgdluetothnr)e.aPda2r,styomuétetrsie $\leftrightarrow\{tt_{1 1}^{1}\}$:l'(eAst2)auesssti.satisfaite, (A1) aussi. Donc $\{t_{1}^{1}\}$ est
+n'emploie que des actions du thread 2, toutes $\leftrightarrow t_{1}^{1}$ : (A2) est satisfaite, (A1) aussi. Donc $\{t_{1}^{1}\}$ est
+**persistant minimal** (singleton). Par symétrie $\{t_{2}^{1}\}$ l'est aussi.
 
-$2$
 $3 3 3 t^{3 2} t^{4 2} 3 4$
-p(éecrrsEiitsnutar $s$ e $n^{1}$ td.:eE $\mathcal{D}$ `m` n) $(s$ n $r^{1}$ e'$)$ evsa $=$ tncp $\{$ h $ta^{1}$ es$,\mathcal{D}t$ i $n^{2}(\}$ d $s$.ép$)\{$ e $t=n^{1}\}$ d $\{$ an $t$ n$'_{3}$ te$,$ es $tt_{3}$ d $\}$ peaes $ts_{1}^{3}$ tp(pelreescritssuitsratenatndte: :l `m`'e)t,xoéuvctiuoeltaaioncnttio( $s$ A $n^{1}$ 2$-$ d $\rightarrow$)i.sp $\cdot$ Do$-$ en $\rightarrow$ imb $\cdot$ lêe $\cdot$ m $\cdot$ eenév $\{s$ i $tt_{2}^{3}$ e $\}$ é $tt^{1}$ na'nmetsatdisapna $t^{2}$ ss
-
-$1 1 2 1$
+En $s_{1}$ : $\mathcal{D}(s_{1}) = \{t_{1},t_{2}\}$. $\{t_{1}\}$ n'est pas persistant : l'exécution $s_{1} -\rightarrow \cdot -\rightarrow \cdot\cdot\cdot$ évite $t_{1}$ mais $t_{2}$
+(écriture de `m`) n'est pas indépendante de $t_{1}^{3}$ (lecture de `m`), violant (A2). De même $\{t_{2}^{3}\}$ n'est pas
+persistant. En revanche $\mathcal{D}(s_{1}) = \{t_{1}^{3},t_{2}^{3}\}$ est persistant : toute action disponible en $s_{1}$ étant dans
 $\mathcal{D}(s_{1})$, il n'existe aucune exécution non vide depuis $s_{1}$ n'employant que des actions hors de $\mathcal{D}(s_{1})$
 ; (A2) est vide. Aucun sous-ensemble propre non vide n'étant persistant, $\{t_{1}^{3},t_{2}^{3}\}$ est **persistant**
 **minimal**. $\square$
@@ -519,20 +538,23 @@ $X(s_{0})$ serait disponible en $s_{t}$ terminal). Puis récurrence.
 **Rédaction.** Récurrence sur la longueur $m$ d'une exécution de $s_{0}$ à $s_{t}$.
 $m = 0$ : $s_{0} = s_{t}$, exécution vide, $\alpha_{i} \in X(s_{i})$ vide vraie.
 $\beta_{0} \beta m-1$
-$\mathcal{D}$ qu $($ e $sm_{0}s) \geq/=$ est $1\varnothing$ t,:er(smAoi1itn)a $\rho$ dl.o$:$ nD $sn^{0}$ oen$-$ c $\rightarrow X$ u $($ n $s\cdot_{0}\cdot\beta)\cdot -/=-\in-\varnothing\rightarrow X$; $(sso^{t}$ n.$)$ Sp; irseoaniutdc $k$ u $\alpha$ nm $\in\beta$ i $n^{i}X$ im $\in($ a $sXl_{0}$,$)($ d $s$ e $e^{0}$ t$)$ s,Qoar1lt7oerdsqoutnoenu $\beta$ es $,$ l $\alpha$ e$.$ s$.\in.\beta,^{i}\mathcal{D}\beta\in/(s_{t}X)$, $\in(/sc^{0}X$ o$)$ n $($ t; $s$ rec$)$ do.misPamnaetr
-
-$t k 0 0 k-1 0$
-g(dAaeu2cc)hh,ae $\beta q^{j}$ (ud $\leftrightarrow$ eia $\beta$ m $X_{j}$ a( $($ n $jst^{0}<)$ d $\ni$' $k$ in) $\beta d^{k}$ eétppdeoniusdrpao $j$ nnc $<$ ieb) $k$ le:, teootnuptoabdrtuQieln1ot7ng $\beta,^{k}$ o $\in$ n $\mathcal{D}$ pe $(su^{i}$ t$)$ lpaofuarir $i$ e $\leq$ co $k$ m.mCuotmermseuc $\beta c^{k}$ esessitveinmdeénptenvderasntlae
+$m \geq 1$ : soit $\rho : s_{0} -\rightarrow \cdot\cdot\cdot ---\rightarrow s_{t}$. Si aucun $\beta_{i} \in X(s_{0})$, alors tous les $\beta_{i} \in/ X(s_{0})$ ; comme
+$\mathcal{D}(s_{0}) /= \varnothing$, (A1) donne $X(s_{0}) /= \varnothing$ ; on prend $\alpha \in X(s_{0})$ et Q17 donne $\alpha \in \mathcal{D}(s_{t})$, contredisant
+que $s_{t}$ est terminal. Donc un $\beta_{k} \in X(s_{0})$ ; soit $k$ minimal, de sorte que $\beta_{0},...,\beta_{k-1} \in/ X(s_{0})$. Par
+(A2), $\beta_{j} \leftrightarrow X(s_{0}) \ni \beta_{k}$ pour $j < k$, et par Q17 $\beta_{k} \in \mathcal{D}(s_{i})$ pour $i \leq k$. Comme $\beta_{k}$ est indépendante
+de chaque $\beta_{j}$ ( $j < k$) et disponible tout du long, on peut la faire commuter successivement vers la
+gauche (diamant d'indépendance) : on obtient
 
 $\beta_{k} \prime \beta_{0} \beta k-1 \beta k+1 \beta m-1$
 $s_{0} -\rightarrow s_{0} -\rightarrow \cdot\cdot\cdot ---\rightarrow---\rightarrow \cdot\cdot\cdot ---\rightarrow s_{t},$
 
 exécution de même longueur $m$, atteignant le même $s_{t}$, dont la première action $\beta_{k} \in X(s_{0})$. Elle
 $\beta^{k} \prime \prime$
-s'écrit $s_{0} -\rightarrow s_{0} \rightsquigarrow s_{t}$ où le suffixe est de longueur $m -_{\prime}1$ et $s_{t}$ reste terminal accessible dep $u_{\beta}i_{k}$ s $s_{0 \prime}$.
+s'écrit $s_{0} -\rightarrow s_{0} \rightsquigarrow s_{t}$ où le suffixe est de longueur $m - 1$ et $s_{t}$ reste terminal accessible depuis $s_{0}$.
+$\prime \beta^{k} \prime$
+Par hypothèse de récurrence, il existe une exécution de $s_{0}$ à $s_{t}$ suivant $X$ ; en préfixant par $s_{0} -\rightarrow s_{0}$
+(avec $\beta_{k} \in X(s_{0})$), on obtient l'exécution voulue. $\square$
 
-P(aavrechy $\beta$ po $\in$ th $X$ èse $(s$ de$)$)r,éocnurorbenticeen,till'eexxiésctuetuionne vexoéucluueti.on de $s_{0}$ à $s_{t}$ suivant $X$ ; en préfixant par $s_{0} -\rightarrow s\square_{0}$
-$k 0$
 **Commentaire.** Difficile : l'exclusion du cas « aucune action de $X(s_{0})$ » repose entièrement sur
 Q17 et sur le caractère terminal de $s_{t}$.
 
@@ -564,15 +586,16 @@ $\square$
 **Stratégie.** Double sens. Sens direct : un échange adjacent d'actions indépendantes ne change pas
 les relations directes. Sens réciproque : récurrence, en montrant que la première lettre de $u$ est
 minimale pour $<_{u}$ et peut donc être remontée en tête de $v$.
-nauecmu **R** no **é** ed **d** irfi **a** ee **c** la **t** lt' **i** oi **o** or **n** nd**.** rde $($ i $\Rightarrow$ rreecl$)$ at $\sim$ teifdedas'ntasuelnc'uugnennecdporaméiermepeadredalleenststérlce'ahsu,atnsrageuefsm $(x$ o $a$ t $a,$. $bb)$ L $y$ e;s $\rightsquigarrow$ orre $xa$ la $b\leftrightarrow$ t $a$ io $yb$ n,sadvdoeinrcecc $a$ ctee $\leftrightarrow$ tst(e $b$ d.poUanicnrelteneulerépccrlhôoatdnuugrieet
-
+**Rédaction.** $(\Rightarrow) \sim$ est engendrée par les échanges $xaby \rightsquigarrow xbay$ avec $a \leftrightarrow b$. Un tel échange
+ne modifie l'ordre relatif d'aucune paire de lettres, sauf $(a,b)$ ; or $a \leftrightarrow b$, donc cette paire ne produit
+aucune relation directe dans l'un comme dans l'autre mot. Les relations directes (donc leur clôture
 transitive) coïncident : $<_{u} = <_{v}$. Par transitivité de l'égalité, $u \sim v \Rightarrow <_{u} = <_{v}$.
 $(\Leftarrow)$ Récurrence sur $n$. Cas $n \leq 1$ trivial. Soit $n \geq 1$, $<_{u} = <_{v}$, mêmes lettres. La première
 lettre $a := u_{0}$ est minimale pour $<_{u}$ : les relations directes issues de la position $0$ sont toutes de la
 
-$v$ faolor $\leftrightarrow$ mrse $ava_{i}$ p $<<o_{v}u^{u}$ r $au$ t( $o^{j}$ r,uetdlao $i$ tni $<$ ocn $p$ ri,deienrtencl't'oeens,t $i$ p $<<$ e $u^{u}$ t $pa$)r,.emdSooonnictte $vpr_{i}$ l $a<$ a $e_{u}$ pn $a$ otspêittaieorndheydp $v$ eop $a$ thadèrsaéencsh: a $v$ inm.gpePososdusi'rbalcteotiu(o $a$ tns $i$ mi $<$ nindi $p$ ém,paeslined) $v$. $a^{i}$ nD$/\leftrightarrow$ toesn $a$ c:,
-
-$i$
+forme $a <_{u} u_{j}$, donc rien n'est $<_{u} a$. Soit $p$ la position de $a$ dans $v$. Pour tout $i < p$, si $v_{i} /\leftrightarrow a$,
+alors $v_{i} <_{v} a$ (relation directe, $i < p$), donc $v_{i} <_{u} a$ par hypothèse : impossible ( $a$ minimale). Donc
+$v_{i} \leftrightarrow a$ pour tout $i < p$, et l'on peut remonter $a$ en tête de $v$ par échanges d'actions indépendantes :
 $v \sim a \cdot v^{\prime}$, où $v^{\prime}$ est $v$ privé de $a$. Écrivons $u = a \cdot u^{\prime\prime}$. Les mots $u^{\prime\prime}$ et $v^{\prime}$ ont mêmes lettres, longueur
 $n - 1$, et $<_{u}\prime\prime$ (resp. $<_{v}\prime$) est la restriction de $<_{u}$ (resp. $<_{v}$) aux lettres $/= a$ ; comme $<_{u} = <_{v}$, on
 a $<_{u}\prime\prime = <_{v}\prime$. Par récurrence $u^{\prime\prime} \sim v^{\prime}$, donc $u = au^{\prime\prime} \sim av^{\prime} \sim v$. $\square$
@@ -602,11 +625,12 @@ $t_{2}^{2} t_{2}^{2} t_{1}^{2} t^{1}1$
 
 $J K L M$
 
-sFuigpuprreim4é: dSaynsstè $Tm_{<}$ e. $T$. Valeurs finales : $J(v=9), K(v=6), L(v=1), M(v=7)$. Arc rouge $B \rightarrow D$ :
+Figure 4: Système $T$. Valeurs finales : $J(v=9), K(v=6), L(v=1), M(v=7)$. Arc rouge $B \rightarrow D$ :
+supprimé dans $T^{<}$.
 
 Valeurs : $A(a=0,v=0)$, $B(b=2,v=0)$, $C(a=0,v=1)$, $D(a=0,b=2,v=0)$, $E(b=2,v=6)$,
-$FJ\left(va==90),$, $bK=3(,vv==61)$,$)$, $L(Gv(=a1=)0$, $,Mb=(v2=,v7=)$. $1)$, $H(a=0,b=2,v=6)$, $I(a=6,b=2,v=6)$, puis les terminaux
-
+$F\left(a=0,b=3,v=1)$, $G(a=0,b=2,v=1)$, $H(a=0,b=2,v=6)$, $I(a=6,b=2,v=6)$, puis les terminaux
+$J v=9)$, $K(v=6)$, $L(v=1)$, $M(v=7)$.
 b. Indépendance : $t_{1}^{1},t_{1}^{2}$ (même thread) dépendantes ; $t_{2}^{1},t_{2}^{2}$ dépendantes ; toute paire contenant
 une écriture de `v` ( $t_{1}^{2}$ ou $t_{2}^{2}$) et une autre action touchant `v` est dépendante. **Seule paire**
 **indépendante :** $\{t_{1}^{1},t_{2}^{1}\}$ (les deux lectures). Ordre $t_{1}^{1} < t_{1}^{2} < t_{2}^{1} < t_{2}^{2}$.
@@ -614,10 +638,10 @@ Partant de $(s_{0},\varnothing)$, tous les états gardent $Z = \varnothing$ sauf
 
 sur $t_{1}^{1} : Z^{\prime} = \varnothing (t_{1}^{1}$ minimal$) \Rightarrow (A,\varnothing);$ sur $t_{2}^{1} : Z^{\prime} = \{t_{1}^{1}\} \Rightarrow (B,\{t_{1}^{1}\}),$
 
-ca $r_{t}t_{11}^{1} \leftrightarrow t_{2}^{1}$ et $t_{1}^{1} < t_{2}^{1}$ : $t_{1}^{1}$ est mis en veille. En $(B,\{t_{1}^{1}\})$, $\mathcal{D}^{<} = \mathcal{D}(B) \backslash \{t_{1}^{1}\} = \{t_{2}^{2}\}$ : l $a_{t^{2}}$ transition
-
-$B$ Tou$-\rightarrow$ s le $D$ s a **d** u **i** t **s** r **p** es **ar** é **a** ta **ît** ts(caorcnsreoruvegne)t.leCurosmtmraens $ti_{2}$ tio$/\leftrightarrow$ ns $t_{1}$ a,velca $Z$ ve $=$ ille $\varnothing$ s.e vide ensuite : $(B,\{t_{1}\}) -\rightarrow (E,\varnothing)$.
-$1 2 1 1 2$
+car $t_{1}^{1} \leftrightarrow t_{2}^{1}$ et $t_{1}^{1} < t_{2}^{1}$ : $t_{1}^{1}$ est mis en veille. En $(B,\{t_{1}^{1}\})$, $\mathcal{D}^{<} = \mathcal{D}(B) \backslash \{t_{1}^{1}\} = \{t_{2}^{2}\}$ : la transition
+$t^{1 1} 2 1 1 t^{2 2}$
+$B -\rightarrow D$ **disparaît** (arc rouge). Comme $t_{2} /\leftrightarrow t_{1}$, la veille se vide ensuite : $(B,\{t_{1}\}) -\rightarrow (E,\varnothing)$.
+Tous les autres états conservent leurs transitions avec $Z = \varnothing$.
 
 Conséquence : les $6$ entrelacements de $T$ sont réduits aux $4$ exécutions
 
@@ -630,20 +654,22 @@ atteignables (cohérent avec Q19).
 
 **Question 23**
 
-**S** flea **t** ir **r** pe **a** re **t** gm **é** li **g** sie **i** s **e** er**.** rp $\alpha$ Doioànutgbadlueecshdeeéns:sacovcnioarodQbt2ai1evn.etcUu $u$ n $n_{<}$ emdfooéutcor $\sim$ nmit $u$ pousstnirteiicottneelml $u$ e $e^{1}$ n $\beta$ dt $u$ é $c^{2}$ po $\alpha$ lmu $us^{3}$ ppoaesvtiteitico.n $\alpha$ R, é $<$ lcaip $\beta$ cr,ooï $\alpha$ qnuc $\leftrightarrow$ iedme $\beta$ nen $u$ ct $e^{2}$, dpsieesr $u$ mo$/=$ erdt $u$ r $d^{<}$ ees,
-
+**Stratégie.** Double sens via Q21. Une décomposition $u_{1}\beta u_{2}\alpha u_{3}$ avec $\alpha < \beta$, $\alpha \leftrightarrow \beta u_{2}$ permet de
+faire glisser $\alpha$ à gauche : on obtient un mot $\sim u$ strictement plus petit. Réciproquement, si $u /= u^{<}$,
+le premier point de désaccord avec $u^{<}$ fournit une telle décomposition, la coïncidence des ordres
 induits (Q21) forçant les indépendances.
-Eobnti **R** fean **é** its **d** a $u$ **a** nt **c** $\sim$ **t** c **i** o **o** $u$ m **n** $\alpha$**.** m $\beta$ u $(u\Rightarrow$ te $u$ rp $\alpha$ a $=$ rv$:$ ecr $u$ os $n_{\prime}$.tlarOagprao $u$ usécehet$)$ e $u$ S $à_{\prime}$ utporpnatovseloresnps $ur_{2}u$ éfip $=$ xuei $u$ s $c^{1}$ o $\beta\beta$ m $u$ (m $é^{2}$ c $\alpha$ uh $u$ n $a^{3}$ n $u$ gaev,sepcdu' $\alpha$ iasc $<$ t $\beta$ ioc $\beta$ nosnetitnre $\alpha$ dé $\alpha$ p $\leftrightarrow$ eanv $\beta$ de,acn $\alpha\alpha$ te $\leftrightarrow$ s $<$), $u\beta o^{2}$ n:.
-
-$1 2 3 1$
+**Rédaction.** $(\Rightarrow$ par contraposée$)$ Supposons $u = u_{1}\beta u_{2}\alpha u_{3}$ avec $\alpha < \beta$ et $\alpha \leftrightarrow \beta$, $\alpha \leftrightarrow u_{2}$.
+En faisant commuter $\alpha$ vers la gauche à travers $u_{2}$ puis $\beta$ (échanges d'actions indépendantes), on
+obtient $u \sim u_{1}\alpha\beta u_{2}u_{3} =: u^{\prime}$. Or $u$ et $u^{\prime}$ ont le préfixe commun $u_{1}$, puis $\beta$ contre $\alpha$ avec $\alpha < \beta$ :
 $u^{\prime} < u$ lexicographiquement. Donc $u /= u^{<}$.
 $(\Leftarrow$ par contraposée$)$ Supposons $u /= u^{<}$ ; soit $w = u^{<} < u$, $w \sim u$. Au premier indice $k$ de
 désaccord, $w_{k} < u_{k}$ ; posons $\alpha = w_{k}$, $\beta = u_{k}$ ( $\alpha < \beta$). Dans $u$, la lettre $\alpha$ apparaît en une position
 $m > k$, d'où $u = u_{1}\beta u_{2}\alpha u_{3}$ avec $u_{1} = u_{0} \cdot\cdot\cdot u_{k-1}$, $\beta = u_{k}$, $u_{2} = u_{k+1} \cdot\cdot\cdot u_{m-1}$, $\alpha = u_{m}$. Montrons
-m( $\alpha$ siê $\leftrightarrow$ tmuée $\beta$ e, teaotpur $\alpha$ tèes $\leftrightarrow$ l $k$ et) $u$ t. $r^{2}$ eS. i $c$ P $\beta$ daer$/\leftrightarrow u$ Q $\alpha$ 2e1,s,ot $<$ ne $n^{u}$ atu $=$ rrea $<\beta$ i $t^{w}$ e $\beta$ t. $\alpha<D_{u}$ dana $\alpha$ nsse $u$ t $u$, $\beta\alpha$ (d $<$ por $n_{w}$ écc $\beta$ èadv,aecno $\alpha$ tnt $\alpha$;r)ed,daeinstsaan $w$ ptr,è $<\alpha s_{u}$ l(a $=$ epno $<$ p $s_{w}$ iotsi;iotndioo $k$ nndc $k$ a) $\alpha$ nps $\leftrightarrow$ r $w$ éc $\beta$ (èd.doeDn $\beta$ ce
-
-$2$
-vaopurèluse $\alpha$ e)x;isstie. $c /\leftrightarrow \alpha$, on aurait $c <_{u} \alpha$ et $\alpha <_{w} c$ : contradiction. Donc $\alpha \leftrightarrow u_{2}$. La décompositio $\square$ n
+$\alpha \leftrightarrow \beta$ et $\alpha \leftrightarrow u_{2}$. Par Q21, $<_{u} = <_{w}$. Dans $u$, $\beta$ précède $\alpha$ ; dans $w$, $\alpha$ (en position $k$) précède $\beta$
+(située après $k$). Si $\beta /\leftrightarrow \alpha$, on aurait $\beta <_{u} \alpha$ et $\alpha <_{w} \beta$, contredisant $<_{u} = <_{w}$ ; donc $\alpha \leftrightarrow \beta$. De
+même, toute lettre $c$ de $u_{2}$ est entre $\beta$ et $\alpha$ dans $u$ (donc avant $\alpha$), et après la position $k$ dans $w$ (donc
+après $\alpha$) ; si $c /\leftrightarrow \alpha$, on aurait $c <_{u} \alpha$ et $\alpha <_{w} c$ : contradiction. Donc $\alpha \leftrightarrow u_{2}$. La décomposition
+voulue existe. $\square$
 
 **Commentaire.** L'usage de Q21 ( $<_{u}=<_{v}$) est le levier des deux sens.
 
@@ -653,25 +679,26 @@ vaopurèluse $\alpha$ e)x;isstie. $c /\leftrightarrow \alpha$, on aurait $c <_{u
 » une action $\alpha < \beta$ indépendante, et cette action reste endormie tant que l'on n'exécute que des
 actions indépendantes d'elle (les lettres de $u_{2}$).
 $u \prime \prime < <$
-; pa **R** r Q **éd** 2 **a** 3 **c**, **t** $u$ **io** $=$ **n.** $u$ a $\beta$. $u$ So $\alpha$ it $u(s$ a$,$ v $Z$ e$)$ c $-\rightarrow\alpha <(s\beta,$, $Z\alpha)\leftrightarrow$ da $\beta$ n,s $\alpha T \leftrightarrow$, $uu=$. S $uo_{0}$ i $\cdot$ t $\cdot k\cdot u=_{n-}\vert_{1}u$. $\vert$ Slu'éptpaopseonosùp $\beta$ ar $=$ l' $u$ abseusrtdeex $u$ éc$/=$ ut $u$ ée,
-$1 2 3 2 1 k$
-à $\alpha$ lé'étatantt $($ e $sx_{k}$ é$,$ c $Zu_{k}$ té$)$ e. jCuosmtemaepr $\alpha$ ès $\leftrightarrow u \beta$, $u$ e $l_{2}$ l,eeexsétcduitsepro $\beta$ nibplueisen $u_{2}s$ ne: m $\alpha$ o $\in$ di $\mathcal{D}$ fi $($ e $s$ p$)$ a.sOlar,deisnpeoxnéibcuiltitaéntde $\beta$, $\alpha$ (Q17) ;
-$2 k k$
+**Rédaction.** a. Soit $(s,Z) -\rightarrow (s ,Z )$ dans $T$ , $u = u_{0} \cdot\cdot\cdot u_{n-1}$. Supposons par l'absurde $u /= u$
+; par Q23, $u = u_{1}\beta u_{2}\alpha u_{3}$ avec $\alpha < \beta$, $\alpha \leftrightarrow \beta$, $\alpha \leftrightarrow u_{2}$. Soit $k = \vert u_{1}\vert$ l'étape où $\beta = u_{k}$ est exécutée,
+à l'état $(s_{k},Z_{k})$. Comme $\alpha \leftrightarrow \beta u_{2}$, exécuter $\beta$ puis $u_{2}$ ne modifie pas la disponibilité de $\alpha$ (Q17) ;
+$\alpha$ étant exécutée juste après $u_{2}$, elle est disponible en $s_{k}$ : $\alpha \in \mathcal{D}(s_{k})$. Or, en exécutant $\beta$,
 
 $Z_{k+1} = \{\gamma \in Z_{k} \vert \beta \leftrightarrow \gamma\} \cup \{\gamma \in \mathcal{D}(s_{k}) \vert \beta \leftrightarrow \gamma, \gamma < \beta\} \ni \alpha,$
 
-cdaarns $\beta$ l $\leftrightarrow$ a v $\alpha$ eiellte $\alpha$ ( $\alpha< \in\beta$. $\{$ E $\gamma n_{\prime}$ s $\in$ uit $Z$ e, à $\vert \gamma$ cha $\leftrightarrow$ qu $\gamma e_{\prime}$ e $\}$ x).écuDtoionnc,d'auunemloemttreent $\gamma$ dd'eex $ué_{2}$ cu(atevrec $\alpha\gamma$, $\leftrightarrow\alpha$ e $\alpha$ s)t, d $\alpha$ aensst lcaonvseeirllveée:
-
+car $\beta \leftrightarrow \alpha$ et $\alpha < \beta$. Ensuite, à chaque exécution d'une lettre $\gamma$ de $u_{2}$ (avec $\gamma \leftrightarrow \alpha$), $\alpha$ est conservée
+dans la veille ( $\alpha \in \{\gamma^{\prime} \in Z \vert \gamma \leftrightarrow \gamma^{\prime}\}$). Donc, au moment d'exécuter $\alpha$, $\alpha$ est dans la veille :
 $\alpha \in/ \mathcal{D}^{<} = \mathcal{D} \backslash Z$, ce qui interdit sa transition. Contradiction. Donc $u = u^{<}$.
 
 $u \prime < u^{<} \prime$
-$T$. bM. oSnotriton $s$ s $-\rightarrow$ que $su_{<}$ daensst $T$ ex. écCuotambmleed $u$ ans $\sim T_{<}u$ deetpquuise $(\sim s,\varnothing$ pr$)$ é.seNrvoetolenss e $w$ xtr $=$ ém $ui_{<}$ tés;, o $s$ n$--$ a $\rightarrow ws=$ da $wn_{<}$ s
-
+b. Soit $s -\rightarrow s$ dans $T$. Comme $u \sim u$ et que $\sim$ préserve les extrémités, $s --\rightarrow s$ dans
+$T$. Montrons que $u^{<}$ est exécutable dans $T^{<}$ depuis $(s,\varnothing)$. Notons $w = u^{<}$ ; on a $w = w^{<}$
 (idempotence). Supposons qu'une lettre $w_{j}$ soit bloquée par la veille, i.e. $w_{j} \in Z_{j}$. Comme $Z_{0} = \varnothing$,
-$w$ e $wt^{j}$ e $\leftrightarrow$ yllee $w$ syte.esntAtrrineésestiéà $w$ eua $=$ nuex $\cdot$ é $\cdot$ ét $\cdot$ ta $w$ appe $w$ es $i i<+\cdot1j\cdot,\cdot$ ($.w$ e$.$ x$.$ é$,$ c $j$ u$-w$ t $1$ io, $\cdot$ nc $\cdot$ h $\cdot$ daesq'ué $w$ c $e^{i}$ r)ietxvé $u$ iacu $\beta$ ltai $u$ osne $\alpha$ cdo $u$ end $w$ e $a_{\ell}$ vc(el $i$ ca $<$ u $\beta$ se $\ell=<$: $wwj)^{j}$, l $u\leftrightarrow$ a c $=w$ o $n^{i}w$ seetrv $w$ a $\cdot n^{j}\cdot$ t $\cdot<$, $w$ d $w$ o $n^{i}$ c,;
-
-$j \ell i i+1 j-1 j 1 2 3 i 2 i+1 j-1$
-$\alpha = w_{j u},_{<}\alpha <_{\prime}\beta$ et $\alpha \leftrightarrow \beta u_{2 <}$. Par Q23, $w /= w^{<}$ : contradiction. Donc aucune lettre n'est bloquée, et
+$w_{j}$ y est entrée à une étape $i < j$ (exécution de $w_{i}$) via la seconde clause : $w_{j} \leftrightarrow w_{i}$ et $w_{j} < w_{i}$ ;
+et elle y est restée aux étapes $i+1,...,j-1$, chaque exécution de $w_{\ell}$ ( $i < \ell < j$) la conservant, donc
+$w_{j} \leftrightarrow w_{\ell}$. Ainsi $w = \cdot\cdot\cdot w_{i} w_{i+1} \cdot\cdot\cdot w_{j-1} w_{j} \cdot\cdot\cdot$ s'écrit $u_{1} \beta u_{2} \alpha u_{3}$ avec $\beta = w_{i}$, $u_{2} = w_{i+1} \cdot\cdot\cdot w_{j-1}$,
+$\alpha = w_{j}$, $\alpha < \beta$ et $\alpha \leftrightarrow \beta u_{2}$. Par Q23, $w /= w^{<}$ : contradiction. Donc aucune lettre n'est bloquée, et
+$u^{<} \prime <$
 $(s,\varnothing) --\rightarrow (s ,Z)$ dans $T$ pour un certain $Z$. $\square$
 
 **Commentaire.** Aboutissement du sujet : la mise en veille garde exactement un représentant

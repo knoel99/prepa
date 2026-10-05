@@ -102,8 +102,8 @@ négativement et donc stabilisé par un excès d'ions H $O^{-}$, qui est en mili
 **Question 4 Stratégie.** Sur le segment horizontal (pH $< 4$), la frontière ne dépend que du potentiel
 d'oxydoréduction du couple A $l^{3+}$/Al, à la concentration de tracé $c_{T}$. La formule de Nernst à la
 frontière permet de remonter à $E^{\circ}$.
-Ner **R** ns **é** t **daction.** Le couple est $Al^{3+}(aq) + 3e^{-} \rightarrow Al(s)$ ( $n = 3$ électrons échangés), de potentiel de
-
+**Rédaction.** Le couple est $Al^{3+}(aq) + 3e^{-} \rightarrow Al(s)$ ( $n = 3$ électrons échangés), de potentiel de
+Nernst
 $E = E^{\circ} + \frac{0,06}{3} log \bigl[Al^{3+}\bigr].$
 
 À la frontière A/D, $[Al^{3+}] = c_{T} = 1,00 \cdot 10^{-2} mol \cdot L^{-1}$ par convention de tracé, et la lecture
@@ -127,7 +127,8 @@ $2Al(s) + 6H^{+}(aq) -\rightarrow 2Al^{3+}(aq) + 3H_{2}(g)$
 échange $n = 6$ électrons. Avec $E^{\circ}(H^{+}/H_{2}) = 0$ V (donnée) et $E^{\circ}(Al^{3+}/Al) = -1,66$ V (Q4), la
 formule reliant $K^{\circ}$ aux potentiels standard donne
 
-$log K^{\circ} = \frac{n E (H /H_{2}) - E (Al /Al)}{0,06}\bigl( \circ + \circ 3^{+} \bigr) = \frac{6 \times \bigl(0 - (-1,66)\bigr)}{0,06} = \frac{6 \times 1,66}{0,06} = 166,$
+$\circ \bigl( \circ + \circ 3+ \bigr)$
+$log K = \frac{n E (H /H_{2}) - E (Al /Al)}{0,06} = \frac{6 \times \bigl(0 - (-1,66)\bigr)}{0,06} = \frac{6 \times 1,66}{0,06} = 166,$
 
 $K^{\circ} = 10^{166} .$
 
@@ -264,7 +265,8 @@ $mw_{HNO3} = m_{liq} x_{liq} + m_{vap} x_{vap}, m_{liq} + m_{vap} = m.$
 
 En posant $m_{vap} = m - m_{liq}$ :
 
-$0,20 = 0,30 \frac{m_{liq}}{m} + 0,05\Bigl(1 - \frac{m_{liq}}{m}\Bigr) =\Rightarrow 0,25 \frac{m_{liq}}{m} = 0,15 =\Rightarrow \frac{m_{liq}}{m} = 0,60.$
+$0,20 = 0,30 \frac{m_{liq}}{m} + 0,05 1 - \frac{m_{liq}}{m} =\Rightarrow 0,25 \frac{m_{liq}}{m} = 0,15 =\Rightarrow \frac{m_{liq}}{m} = 0,60.$
+$\Bigl( \Bigr)$
 
 $m_{liq} = 0,60 kg , m_{vap} = 0,40 kg$
 
@@ -388,7 +390,8 @@ cathodique retenue (Q13), les deux étant atteintes au même courant.
 $-_{1,80}$ **V** $i 1_{,39}$ **V**
 
 **O** $2$**/H** $2$ **O**
-**anode : Al/[Al(OH)** $4]^{-}$ **(jamais atteinte)**
+$-$ **(jamais atteinte)**
+**anode : Al/[Al(OH)** $4$**]**
 
 $E$
 
@@ -552,9 +555,9 @@ molaire réagi $Qc_{0} X$ :
 
 $\mathcal{P}_{chimique} = -\Delta_{r}H^{\circ}\times Qc_{0} X = 65 kJ \cdot mol^{-1}\times300 L \cdot min^{-1}\times1,0 mol \cdot L^{-1}\times0,80 = 15600 kJ \cdot min^{-1}.$
 
-Puissance thermique absorbée par le débit massique $m\dot = \rho Q = 300 kg \cdot min^{-1}$ :
+Puissance thermique absorbée par le débit massique $\dot{m} = \rho Q = 300 kg \cdot min^{-1}$ :
 
-$\mathcal{P}_{sensible} = m\dot C_{moy} \Delta T = 300 \times 5 \times \Delta T = 1500\Delta T (kJ \cdot min^{-1}).$
+$\mathcal{P}_{sensible} = \dot{m}C_{moy} \Delta T = 300 \times 5 \times \Delta T = 1500\Delta T (kJ \cdot min^{-1}).$
 
 Bilan adiabatique ( $\mathcal{P}_{chimique} = \mathcal{P}_{sensible}$) :
 
@@ -638,8 +641,9 @@ axiale du ligand pontant hydroxo (Q25-27).
 **Question 25 Stratégie.** Construire qualitativement les OM de H $O^{-}$ à partir des orbitales de
 valence $2s(O)$, $2p(O)$ et $1s(H)$, en ne retenant que les interactions dont l'écart énergétique est
 inférieur à $10$ eV (consigne de l'énoncé).
-e $\vert$ V$-$, $1$ **R** i $7$ n **é**$,$ t $6$ **d** e$-$ r **a** a **c** c $($ **t**$-$ t **i** i **o** o $1$ **n** n $3,$**.** $6$ nÉ$)$ é $\vert$ gc $=$ alirgt $4$ és$,$ e $0$ d:eiVs $2$ p $s$ o( $(<$ n $O$ ib $1)$ l $0$ erseeVs:t,e $\vert E$ inn $($ to $2$ enr $sa^{O}$ lci$)$ tai$-$ notne $E$,r $($ ed $1$ toe $sn^{H}$ uub$)$ el $\vert$ e)t. $=$ Slie $\vert$ bu$-$ rlee $3$ lp $3$'or$,9$ orbf$-$ oitna $($ dl$-$)e; $123p\vert,E6$ d$)($ e $\vert2p$ l $='_{O}$ ox$)2$ y$-0$ g$,$ è $3E$ nee $($ V $1$ o $sr_{H}$ (ie $>)$ n $\vert$ t $1$ é $=0$ e
-
+**Rédaction.** Écarts disponibles : $\vert E(2s_{O}) - E(1s_{H})\vert = \vert - 33,9 - (-13,6)\vert = 20,3$ eV ( $> 10$
+eV, interaction négligée : $2s(O)$ reste non liante, doublet libre profond); $\vert E(2p_{O}) - E(1s_{H})\vert =$
+$\vert - 17,6 - (-13,6)\vert = 4,0$ eV ( $< 10$ eV, interaction retenue). Seule l'orbitale $2p$ de l'oxygène orientée
 le long de la liaison O–H (disons $2p_{z}^{O}$) interagit avec $1s_{H}$ : elle donne une combinaison liante $\sigma_{OH}$
 (basse) et antiliante $\sigma_{OH}^{\ast}$ (haute, vide). Les deux autres orbitales $2p$ de l'oxygène, perpendiculaires à
 l'axe O–H, n'ont pas de partenaire sur H (orbitale $1s$, non directionnelle) : elles restent **non liantes**,
@@ -735,8 +739,9 @@ OH (priorité 1, atome O directement lié) $>$ COOH voisin, dont l'atome de carb
 4).
 Sur la figure 8 (chaîne en zigzag), l'hydrogène implicite de chaque stéréocentre est représenté
 en arrière (convention de la figure, OH en triangle plein vers l'avant) : on regarde donc directement la figure, H étant déjà placé à l'opposé de l'observateur. Sur C2 (sommet bas du zigzag, OH
-pCzioHgizn(aOtgaH,nOt)CHvOerpOsoHlienetbananhst-aavuvetar-nsdtrl)eoi:theea)nu,tlp-eaasvreacnnosut)dr,aeunrtnot $1$ raat $\rightarrow$ iisoonn $2$ ne $\rightarrow$ setm **h** $3$ e **o** n( **r** tO **a** i **i** dH **r** e **e** net:ni **C** qbu **2** aes **=** ( $\rightarrow$ O **R** HC.eSOnuOrhH **C** au **3** etn( $\rightarrow$ shomaCumOt-eOgtaHhuacvhuoetisd $\rightarrow$ iun
-
+pointant vers le bas-avant) : en parcourant $1 \rightarrow 2 \rightarrow 3$ (OH en bas $\rightarrow$ COOH en haut-gauche $\rightarrow$
+CH(OH)COOH en haut-droite), le sens de rotation est **horaire** : **C2 = R**. Sur **C3** (sommet haut du
+zigzag, OH pointant vers le haut-avant), un raisonnement identique (OH en haut $\rightarrow$ COOH voisin
 en bas-droite $\rightarrow$ CH(OH)COOH en bas-gauche) donne également le sens **horaire** : **C3 = R**.
 
 $(2R,3R)$
@@ -757,8 +762,9 @@ extrémités), ce qui produit une forme méso.
 
 $3$ stéréoisomères de configuration
 
-——— m $\left(22$ é $RS$ s$,,$ o $33S(R2\right)R$,,n$,$ n $3$ oo $S$ tté$)$ é« $\equiv$ «(( $($–+ $2$) $S$)»$,$ » $3$: $R$ (él$)$ n'aa:cnaitdciehominraaèltr.uerdeul);précédent;
-
+— $\left(2R,3R\right)$, noté « (+) » (l'acide naturel);
+— $2S,3S$ , noté « (–) » : énantiomère du précédent;
+— méso $(2R,3S) \equiv (2S,3R)$ : achiral.
 Les deux premiers sont énantiomères l'un de l'autre; chacun est diastéréoisomère du méso. $\square$
 
 **Commentaire du correcteur.** L'erreur la plus fréquente est de compter $4$ stéréoisomères en
@@ -883,8 +889,9 @@ un doublet par simple examen de la connectivité sans vérifier l'équivalence p
 **I.3 – Formation du succinimide 4**
 
 **Question 36 Stratégie.** La lithine (LiOH) en large excès (4 équiv.) hydrolyse les DEUX esters du
-pcoemrtpeodseé $C$ 1 e $H$ n m, siloieitu $2$ b $\times$ asi $C$ qu $H$ e :)c'ceosntfiurnmeesalapopneirfitceadtieosnd.eLuexbgilraonupdeesfoétrhmyulele. ( $C_{22}H_{26}O_{6} \rightarrow C_{18}H_{18}O_{6}$,
-$4 8 2 4$
+composé 1 en milieu basique : c'est une saponification. Le bilan de formule ( $C_{22}H_{26}O_{6} \rightarrow C_{18}H_{18}O_{6}$,
+perte de $C_{4}H_{8}$, soit $2 \times C_{2}H_{4}$) confirme la perte des deux groupes éthyle.
+
 **Rédaction.** Réaction : **saponification** (hydrolyse basique des deux fonctions ester en acides
 carboxyliques, après acidification finale).
 $Ph$
@@ -930,7 +937,8 @@ organique peu polaire. L'acidification à pH $= 2$ (très inférieur aux pKa des
 protone intégralement les deux fonctions carboxylate en acide carboxylique neutre, moins polaire,
 donc extractible par l'éthanoate d'éthyle.
 **Choix de 4 extractions de** $100$ **mL plutôt qu'une seule de** $400$ **mL :** à volume total de
-solvant fixé, la fraction de soluté non $\bigl($ extraite ap $\bigr)r_{n}$ ès $n$ extractions successives de volume $v$ chacune
+solvant fixé, la fraction de soluté non extraite ap $r_{n}$ ès $n$ extractions successives de volume $v$ chacune
+$\bigl( \bigr)$
 (loi de partage, coefficient $K$) vaut $\frac{V_{aq}}{V_{aq} + Kv}$ , une fonction décroissante de $n$ à volume total
 
 $nv$ fixé : **fractionner l'extraction en plusieurs petits volumes est toujours plus efficace**
@@ -1031,7 +1039,8 @@ $\pi$, donc de nombre d'onde plus faible qu'un ester ou une cétone isolés, qui
 haut de cette plage). $\square$
 
 **Commentaire du correcteur.** Justifier la position basse (et non seulement l'appartenance à
-ulaneplraégpeo)ndseu cCo=mOplèàte $1$ d $6$' $7$ u $5$ ne $cm$ r $é^{-}p^{1}$ onpsaerqlauicsoenjcuognatiesnotne adme irdeeco $n$ p $($ ie $N$ r$)$ la $\rightarrow$ do $\pi n^{\ast}$ n $(C$ ée $=$. $O)$ est ce qui distingue
+la plage) du C=O à $1675 cm^{-1}$ par la conjugaison amide $n(N) \rightarrow \pi^{\ast}(C = O)$ est ce qui distingue
+une réponse complète d'une réponse qui se contente de recopier la donnée.
 
 **Question 44 Stratégie.** La séquence NaB $H_{4}$/MeOH puis APTS/EtOH transforme un imide symétrique en éther d'énamide (N,O-acétal) : réduction partielle d'un carbonyle en hémiaminal, puis
 substitution de l'OH par l'éthanol via un ion N-acyliminium, catalysée en milieu acide.
@@ -1046,7 +1055,8 @@ catalyseur APTS.
 hémiaminal $-^{H}2^{O} (^{APTS)}$ ion N-acyliminium $+EtOH$ composé 9
 (après étape 1) (stabilisé par conjugaison)(éther, après piégeage par EtOH)
 
-**F** ancu **i** y **g** cll **u** iémo **r** pi **e** nhiiu **9** lem.– (Mstaécbailnisisémpearsilme pdloifiuéble $8$ t $\rightarrow$ de l $9$'a:zoitoeniestatlieoncarabciodnoy-lceatvaoliyssinée), dpeuils'hpéimégieaamgienaplarenl'éitohnanNo-l
+**Figure 9** – Mécanisme simplifié $8 \rightarrow 9$ : ionisation acido-catalysée de l'hémiaminal en ion Nacyliminium (stabilisé par le doublet de l'azote et le carbonyle voisin), puis piégeage par l'éthanol
+nucléophile.
 
 $\square$
 
@@ -1101,7 +1111,8 @@ excès, attaque l'aldéhyde (carbonyle plus électrophile, sans encombrement en 
 ou catalysée par un acide faible) donnant l'énone conjuguée $\alpha,\beta$-insaturée attendue (composé 12).
 
 **Cr** $O_{3},$ **pyridine** $1)$ **acétone, NaOH**
-$11 ---------\rightarrow$ aldéhyde $---_{2}-_{)}-_{\Delta}-_{,}-_{-}-_{H}-_{2}-_{O}-\rightarrow 12$
+$11 ---------\rightarrow$ aldéhyde $-----------\rightarrow 12$
+$2) \Delta, -H2O$
 
 $\square$
 

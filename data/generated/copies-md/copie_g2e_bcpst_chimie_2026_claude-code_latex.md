@@ -159,7 +159,7 @@ Géométrie. Autour de l'atome d'aluminium on compte $3$ doublets liants et aucu
 liant : le type VSEPR est $AX_{3}E_{0}$. Les trois directions de liaison se repoussent au maximum dans
 l'espace : elles sont coplanaires et font entre elles des angles de $120^{\circ}$.
 
-Autour de Al : type $AX_{3}E_{0} \Rightarrow$ géométrie triangulaire plane, angles $\widehat{ClAlC}l = 120^{\circ}$
+Autour de Al : type $AX_{3}E_{0} \Rightarrow$ géométrie triangulaire plane, angles $C\widehat lAlCl = 120^{\circ}$
 
 $\square$
 
@@ -211,12 +211,15 @@ $-2.50 2 4 6 8 10 12 14$
 **pH**
 
 Domaine Espèce n.o. de l'élément Nature du domaine
-**A** $Fe^{3}\left(_{aq)}^{+} +III$ prédominance
+**A** $Fe_{aq)}^{3+} +III$ prédominance
+$\left($
 **B** $Fe OH)_{3}(s) +III$ existence
-**C** $Fe^{2}\left(_{aq)}^{+} +II$ prédominance
+**C** $Fe_{aq)}^{2+} +II$ prédominance
+$\left($
 **D** $Fe OH)_{2}(s) +II$ existence
 **E** $Fe(s) 0$ existence
-**1** $Al^{3}\left(_{aq)}^{+} +III$ prédominance
+**1** $Al_{aq)}^{3+} +III$ prédominance
+$\left($
 **2** $Al OH)_{3}(s) +III$ existence
 **3** $[Al(OH)_{4}]_{(aq)}^{-} +III$ prédominance
 **4** $Al(s) 0$ existence
@@ -258,9 +261,9 @@ $K_{s,1} = 1,0 \cdot 10^{-32}$ soit $pK_{s,1} = 32$
 $\square$
 
 **Commentaire du correcteur.** Question courte mais stratégique : $K_{s,1}$ est réutilisé aux questions 9 et 21, une erreur ici se propage sur tout le problème. Trois pièges. (i) Oublier l'exposant $3$
-sdouuer $[CH[HOO/^{-}3^{-}]$:$]$:s—luerlp'uernroredeuufrirotnldateipèsrluoelsusfébrpiélaqitruéaennetstteu,ndeeélfileensdipoàèncpenaedrit $1$ si $0$ sr $o^{-}$ d $u^{1}e^{2}$ tseaiduo'nulisneudsuodlesido $1$ el $0$ i, $d^{-}$ i $e^{3}$ l$.^{2}$ n.('i(yiiii)a)PUprateisnliddsereerp $\left[$ a $HAr^{3}lt^{3}Oa^{+}g^{+}]$ e$]=$ àau $C$ p $a_{T}$ lir$/$ etu $2$ s
-
-$T$
+sur $[HO^{-}]$ — l'erreur la plus fréquente, elle donne $10^{-12}$ au lieu de $10^{-32}$. (ii) Utiliser $\left[H_{3}O^{+}]$ au lieu
+de $[HO^{-}]$ : le produit de solubilité est défini à partir des ions du solide. (iii) Prendre $Al^{3+}] = C_{T}/2$
+ou $C_{T}/3$ : sur une frontière séparant une espèce dissoute d'un solide, il n'y a pas de partage à parts
 égales, toute la matière dissoute est encore sous forme de cation, d'où $[Al^{3+}] = C_{T}$. La convention
 de tracé est rappelée sous la figure, il faut la citer.
 
@@ -274,9 +277,8 @@ $K_{s,1}$ et de $\beta$.
 $Al(OH)_{3}(s) + HO_{(aq)}^{-} = [Al(OH)_{4}]_{(aq)}^{-}$
 
 Vérification : $1$ Al de chaque côté; oxygène $3 + 1 = 4$; hydrogène $3 + 1 = 4$; charge $-1$ de chaque
-c $N$ ô $at_{+}$ é. $+$ (E $[A$ n $l$ t $($ e $O$ rm $H)$ es$]_{-}$ de, lr'éioanctisfosdriéuemlleémtaenntt sinpetrcotadtueiutsr,.)on peut aussi écrire $Al(OH)_{3}(s) + Na^{+} + HO^{-} \rightarrow$
-
-$4$
+côté. (En termes de réactifs réellement introduits, on peut aussi écrire $Al(OH)_{3}(s) + Na^{+} + HO^{-} \rightarrow$
+$Na^{+} + [Al(OH)_{4}]^{-}$, l'ion sodium étant spectateur.)
 Constante associée. En combinant $Al(OH)_{3}(s) = Al^{3+} + 3HO^{-}$ ( $K_{s,1}$) et $Al^{3+} + 4HO^{-} =$
 $[Al(OH)_{4}]^{-}$ ( $\beta$) :
 
@@ -412,8 +414,8 @@ oxydation réduction
 électrolyte : mélange $AlCl3$ + dérivé azoté chloré, $60 \circ C$
 
 Anode et cathode en mode générateur. La pile débite : elle fonctionne en générateur. L'aluminium
-**p** s' **ô** ox **le** yd **n** e **é** ( **g** $A$ **a** $l$ **t** $\rightarrow$ **if**. $A$ Le $l(I$ d $I$ i $I$ o$)$ x $+$ yg $3$ è $en^{-}$ e),seilrliébdèuriet làesl'éaluectrteroénlsecdtarondsele, qcuiricucaitpetextléersieéulerc:trco'ensst :l'c **a**' **n** es **o** t **d** l **e** a, **c** e **a** t **t** c **h**'e **o** s **d** t **e** le,
-
+s'oxyde ( $Al \rightarrow Al(III)+3e^{-}$), il libère les électrons dans le circuit extérieur : c'est l' **anode**, et c'est le
+**pôle négatif**. Le dioxygène se réduit à l'autre électrode, qui capte les électrons : c'est la **cathode**,
 et c'est le **pôle positif**.
 
 anode $=$ pôle$- = Al(s) ;$ cathode $=$ pôle $+ =$ électrode à $O_{2}$
@@ -456,8 +458,9 @@ $4Al(s) + 3O_{2}(g) + 6H_{2}O(\ell) = 4Al(OH)_{3}(s)$
 
 **Commentaire du correcteur.** L'expression « en milieu basique » n'est pas décorative : elle
 interdit de faire apparaître $H^{+}$ ou $H_{3}O^{+}$ dans les demi-équations. Le réflexe correct est d'équilibrer
-dla'leooxrsysigmqèpunleeifialeevreccloeus $H$ p $H^{2}$ l $O$ e $Oi_{-}$ pmupdisoasnlé'shyelsedtrbo $A$ igla $l$ è $($ nn $O$ e $H$ gal$)$ o $v_{3}$ be$/$ ca $A$ l $H$, $l$ c $O$ (e $l^{-}$'iqo.unDi e $A$ lua $l$ i $x^{3}s^{+}$ seernru'eenuxerissétfqeruépaqatuiseonnatueesxpa:Hcétcedreimrelaa $A$ isp $l$ in $\rightarrow$ leo)n $A$; re $lé^{3}$ t $d^{+}$ uo $+$ uitbe $3$ l.i $e$ e $I^{-}$ rl
-
+l'oxygène avec $H_{2}O$ puis l'hydrogène avec $HO^{-}$. Deux erreurs fréquentes : écrire $Al \rightarrow Al^{3+} + 3e^{-}$
+alors que le couple imposé est $Al(OH)_{3}/Al$ (l'ion $Al^{3+}$ n'existe pas au pH de la pile); et oublier
+de simplifier les $HO^{-}$ dans le bilan global, ce qui laisse une équation exacte mais non réduite. Il
 est très apprécié de préciser le nombre d'électrons échangés $n = 12$ : la question 13 en a besoin
 immédiatement.
 
@@ -638,12 +641,14 @@ $Al^{3+}$ commence à précipiter et « bloque » la montée. Le point $b$ marqu
 fin de la neutralisation de l'acide fort et l'apparition du précipité blanc $Al(OH)_{3}(s)$ — ce qui est
 cohérent avec la figure 1, où la frontière $Al^{3+}/Al(OH)_{3}$ est à $pH = 4$.
 — **Portion** $c$ ( $2 < V < 11 mL$, palier à $pH \simeq 3,8$– $4,4$ suivi du saut vertical en $V = 11 mL$) : c'est
-pleasHppèercésectsitp $A$ aitm $la^{3}$ p $t^{+}$ ioonentnéd $A$ ea $l($ ul $O$'tho $H$ yud$)r_{3}$ r $($ od $s$ xe$)$ y $4$ cdoeeetxdin'saetleucnmrto,iîntl'iéuqqmuue,ilti $A$ rbè $lr^{3}$ s $e^{+}$ lhe $+$ nétté $3$ erm $H$ oge $O$ n $è^{-}$ nt.e $\rightarrow$ Lime $A$ tpro $l$ o $($ su $O$ eb $H[$ l $H$ e$)O^{3}$ s $($' $a^{-}s)$ c$].^{3}$ ceT $=$ natnu $K$ t $e_{s}q_{,}t_{1}$ ou$/$ ue $[A$ tle $la^{3}$ s $u^{+}$ d$]$ loe:unlxge
-
+la précipitation de l'hydroxyde d'aluminium, $Al^{3+} + 3HO^{-} \rightarrow Al(OH)_{3}(s)$. Tant que les deux
+espèces $Al^{3+}$ et $Al(OH)_{3}(s)$ coexistent, l'équilibre hétérogène impose $[HO^{-}]^{3} = K_{s,1}/[Al^{3+}]$ : le
+pH est tamponné autour de $4$ et ne croît que très lentement. Le trouble s'accentue tout au long
 de la portion. Le saut brutal en $V = V_{éq,2} = 11 mL$ signale la disparition du dernier ion $Al^{3+}$.
 — **Portion** $d$ ( $V > 11 mL$, pH de $\simeq 10$ à $12$) : c'est la redissolution du précipité par excès d'ions
-hmsoyildliidreoeuxdysi'dsépec,alarmairîactni.tiAfepusr-todagetrileoàsn,sliadveesmolu'eadnmetpaehjtooutréetrdéieeevediseetnet $A$ nl $l$ i $($ em $O$ xpc $H$ èid$)s^{3}$ eet:vl $A$ eer $l$ sp $(O$ H $1H4$ r$)$ e $m^{3}$ p $($ r $Ls$ e$)$,n $+$ dquu $H$ ann $O$ e $d^{-}$ crl $\rightarrow$ eoisds $[$ ea $A$ rnn $l($ ci $O$ eer $H$ dge$)r^{4}$ ta$]i^{-}$ itnr.aLdgeee
-
+hydroxyde, manifestation de l'amphotérie de $Al(OH)_{3}$ : $Al(OH)_{3}(s) + HO^{-} \rightarrow [Al(OH)_{4}]^{-}$. Le
+milieu s'éclaircit progressivement et redevient limpide vers $14 mL$, quand le dernier grain de
+solide disparaît. Au-delà, la soude ajoutée est en excès et le pH reprend une croissance de titrage
 « au-delà de l'équivalence ».
 
 Attribution des courbes O2 et O3 . Ce sont des pourcentages d'espèces en solution :
@@ -884,16 +889,19 @@ chaîne verticale, carbone $n^{\circ}$ 1 en haut; les tourner de $90^{\circ}$ in
 
 **Question 23**
 
-$2$ ho $\rightarrow$ ri **S** z $3$ o **tr** nd **a** taa **t** nl **é** es **g**,l **i** pa **e** o**.** rienCptlreaéssvseeenrrstallet'soiobqnsuedaretvra **F** ete **i** s **s** uu **c** rb **h**:s **e** tli **r** etus—aenntessnlupna'dorouilbteslaiarlonèrgtslpeêsatsrCeqIuPine,vlpe'hrusyiésd.rliorgeèlnee,sepnlascdéesurortuantieonlia $1$ iso $\rightarrow$ n
-
+**Stratégie.** Classer les quatre substituants par les règles CIP, puis lire le sens de rotation $1 \rightarrow$
+$2 \rightarrow 3$ dans la représentation de **Fischer** — en n'oubliant pas que l'hydrogène, placé sur une liaison
+horizontale, pointe vers l'observateur : le sens lu doit alors être inversé.
 **Rédaction.** Carbone $C_{2}$. Substituants : $OH$, $C_{1}$ (le carbone de $CHO$), $C_{3}$, $H$.
 — $OH$ : atome $O$ ( $Z = 8$), priorité **1**.
 — $C_{1}$ du groupe $CHO$ : la double liaison $C=O$ se duplique, l'ensemble des atomes liés est $(O,O,H)$.
-——— C $CHo^{3}$:m:pppraioorrratieitséo $O$ n **4** $H$.:, $(CO^{4},$, $OH,$, $H$ s$)$ oi $>$ t $\left(OO,,CC,,HH\right)$.au deuxième atome. Donc $C_{1}$ est **2** et $C_{3}$ est **3**.
-
+— $C_{3}$ : porte $OH$, $C_{4}$, $H$, soit $\left(O,C,H\right)$.
+— Comparaison : $(O,O,H) > O,C,H$ au deuxième atome. Donc $C_{1}$ est **2** et $C_{3}$ est **3**.
+— $H$ : priorité **4**.
 Dans la projection de **Fischer** du D-mannose, $C_{2}$ porte $OH$ à gauche, $H$ à droite, $C_{1}$ en haut et $C_{3}$
-mfeanuobnttairnse.v,Lesreosiettrr.uanjet« $ORH$ a(pgpaaurcehnet)» $\rightarrow$. M $Ca^{1}$ is( $H$ ha,ustu)r $\rightarrow$ un $Ce^{3}$ lia(ibsaosn)hseorpizaornctoaulret, desatndsilreigséenvserdsels'oabisgeurivllaetseudr'u:niel
-
+en bas. Le trajet $OH$ (gauche) $\rightarrow C_{1}$ (haut) $\rightarrow C_{3}$ (bas) se parcourt dans le sens des aiguilles d'une
+montre, soit un « $R$ apparent ». Mais $H$, sur une liaison horizontale, est dirigé vers l'observateur : il
+faut inverser.
 $C_{2} :$ configuration $S$
 
 Carbone $C_{5}$. Substituants : $OH$, $C_{4}$, $C_{6}$, $H$.
@@ -901,7 +909,9 @@ Carbone $C_{5}$. Substituants : $OH$, $C_{4}$, $C_{6}$, $H$.
 — $C_{4}$ : porte $OH$, $C_{3}$, $H$, soit $(O,C,H)$.
 — $C_{6}$ ( $CH_{2}OH$) : porte $OH$, $H$, $H$, soit $(O,H,H)$.
 — $(O,C,H) > (O,H,H)$ : $C_{4}$ est **2**, $C_{6}$ est **3**, $H$ est **4**.
-h $\rightarrow$ Sourr $C$ iz $l_{4}$ aon(phtraaolujdet)cotn $\rightarrow$ iconv $C$, $e_{6}C$ rs $(^{5}$ bl'paasov)ratnseet, $O$ poa $H$ nrcàionuvdrertrosidetae:,ns $H$ leàsgeanuscthreig,o $Cn^{4}$ omenéthraiquute,, $C$ s $o^{6}$ itenunba«s. $S$ Laeptpraarjeetnt $O$ » $H$; ( $H$ dréotiatne)t
+Sur la projection, $C_{5}$ porte $OH$ à droite, $H$ à gauche, $C_{4}$ en haut, $C_{6}$ en bas. Le trajet $OH$ (droite)
+$\rightarrow C_{4}$ (haut) $\rightarrow C_{6}$ (bas) se parcourt dans le sens trigonométrique, soit un « $S$ apparent »; $H$ étant
+horizontal donc vers l'avant, on inverse :
 
 $C_{5} :$ configuration $R$
 
@@ -1035,7 +1045,8 @@ que l'énoncé prend la peine de définir dans la table des abréviations.
 **Stratégie.** Comparer **B** et **C** : deux $OH$ voisins ont été remplacés par un acétal cyclique à
 cinq chaînons portant deux méthyles — c'est un acétonide (isopropylidène). Proposer les réactifs
 d'acétalisation et justifier le choix du couple d'hydroxyles.
-la p **R** ro **é** p **d** a **a** n **c** o **t** n **i** e **on** (d**.** ioLxeoplaansesa $2$ g$,$ e $2$- $\mathbf{B}$ dim $\rightarrow$ ét $\mathbf{C}$ hyelsét),lal'aplrcootoelctsieocnondduadirieolre $Cs^{3}$ ta$-$ n $Ct^{4}$ etsol'uésthfoerrmsielydlé'aéctéatnalt ccyocnlsiqeruveéds.e
+**Rédaction.** Le passage $\mathbf{B} \rightarrow \mathbf{C}$ est la protection du diol $C_{3}-C_{4}$ sous forme d'acétal cyclique de
+la propanone (dioxolane $2,2$-diméthylé), l'alcool secondaire restant et l'éther silylé étant conservés.
 
 **Réactifs et conditions proposés** (deux protocoles équivalents) :
 — propanone (acétone) en large excès, jouant à la fois le rôle de réactif et de solvant, avec une
@@ -1093,13 +1104,16 @@ L'eau, en large excès, déplace l'équilibre dans le sens de l'hydrolyse. L'aci
 température basse : un acide fort concentré à chaud clive également l'éther silylé $OTBDPS$, qui doit
 être conservé jusqu'à la dernière étape (rendement observé : $72 \%$, cohérent avec une chimiosélectivité
 imparfaite).
-de lM'acéécatanli.sme ( $\mathbf{D} \rightarrow \mathbf{E}$). On note $R$ et $R^{\prime}$ les deux carbones du cycle pyranose portant les oxygènes
+Mécanisme ( $\mathbf{D} \rightarrow \mathbf{E}$). On note $R$ et $R^{\prime}$ les deux carbones du cycle pyranose portant les oxygènes
+de l'acétal.
 
 (1) **protonation d'un oxygène** (2) **rupture** $C-O$ **: ion oxocarbénium**
 
-$R-O-C^{\vert}(CH3)2-O^{+}(H)-R^{\prime} R-O^{+}=C(CH_{3})_{2} + HO-R^{\prime}$
-$\vert$
-$\leftarrow-^{H}-3^{O}--^{+}- actal$ **(le** $OH$ **de** $R^{\prime}$ **est libéré)**
+$\vert + \prime + \prime$
+$R-O-C_{\vert}(CH3)2-O(H)-R R-O=C(CH_{3})_{2} + HO-R$
+
+$H3^{O^{+}}$ **(le** $OH$ **de** $R^{\prime}$ **est libéré)**
+$\leftarrow----- actal$
 
 (3) **addition de** $H2O$ **puis déprotonation** (4) **idem sur la seconde liaison** $C-O$
 
@@ -1133,8 +1147,9 @@ garantit que **E** ait bien la configuration dessinée par l'énoncé.
 
 **Question 28**
 
-dbeesn **S** zdy **t** el **r** uiq **a** xu **té** he **g** ypd **i** a **e** rr**.** oxbLyaalseesbfadonerqt **E** euepruédaiesgi $B$ rté $n$ a— $B$ ct $r$ iloa»n.ssCtrf'uoecsuttrunurineeedeseny **G** nttêhtleèesdedietd.esu **W** je **i** t **ll** d **i** o **a** n **m** n **s** e **o** l **n** a. cIllére:st«e aàlcdoéoclid $\rightarrow$ er léetqhueerl
-
+**Stratégie.** La banque de réactions fournie en tête de sujet donne la clé : « alcool $\rightarrow$ éther
+benzylique par base forte puis $BnBr$ ». C'est une synthèse de **Williamson**. Il reste à décider lequel
+des deux hydroxyles de **E** réagit — la structure de **G** le dit.
 **Rédaction.** Structure de F. Un seul équivalent de LDA et un seul équivalent de $BnBr$ : il y
 a mono-benzylation. Le composé **G**, obtenu par oxydation de **F**, porte une cétone en $C_{3}$ (position
 voisine du carbone portant le groupe allyle) et un $OBn$ en $C_{4}$. C'est donc l'hydroxyle de $C_{4}$ qui a
@@ -1178,21 +1193,23 @@ attaque dorsale, état de transition à cinq liaisons partielles, départ simult
 Ce carbone est primaire (donc peu encombré) et benzylique (l'état de transition est stabilisé par
 conjugaison avec le noyau aromatique) : la substitution est particulièrement rapide.
 Régiosélectivité. L'hydroxyle de $C_{3}$ est encadré par $C_{2}$, qui porte le groupe allyle, tandis que celui
-dldeoenp $C$ cl $u^{4}$ lsana'mcacoepisnossuibrelnevcopoismoiunbrrqélaue' $S$ u: nc' $2$ e $C$.st $He^{2}$ ll(e $Cq^{5}$ u,ideésstoxdyépgérontéolnoéres pdaerllaasbéaqsueenvocelu $\mathbf{C}$ min $\rightarrow$ eu $\mathbf{D}$ se),.eLtasopnosailtciooonla $Ct^{4}$ e eess $\square$ tt
+de $C_{4}$ n'a pour voisin qu'un $CH_{2}$ ( $C_{5}$, désoxygéné lors de la séquence $\mathbf{C} \rightarrow \mathbf{D}$). La position $C_{4}$ est
+donc la moins encombrée : c'est elle qui est déprotonée par la base volumineuse, et son alcoolate est
+le plus accessible pour la $S_{N}2$. $\square$
 
-$N$
 **Commentaire du correcteur.** La banque de réactions placée en page 2 n'est pas décorative :
 elle indique explicitement le couple « base forte puis $BnBr$ ». Ne pas s'en servir revient à refuser
-$R$ uDne$-$ eu $O$ xai $B$ dd $n$ éetoaesffiltserfatapeu.pxLo,relt'aemnlcétocdoaelnsinspemuoetinrdetsoei:sttjêuutsrnteifinéeucrrcilltéeoecpnahrdialeecuttxèrroteepnmfopanisbn:leuéccelrtéiorl'peiohdniilre $H$ ed $c^{+}$ tuelmLibDeénArtép $R$ daé$-$ rtr $O$ suo $H$ inra $+$ eint $B$ cloa $n$ m $B$ bb $r$ ars $\rightarrow$ ee-.
-
-ment (sinon, pourquoi ne pas prendre $NaOH$?), et signaler que le carbone attaqué est primaire et
+une aide offerte. Le mécanisme doit être écrit en deux temps : écrire directement $R-OH + BnBr \rightarrow$
+$R-OBn$ est faux, l'alcool neutre est un nucléophile trop faible et l'ion $H^{+}$ libéré détruirait la base.
+Deux détails apportent des points : justifier le caractère non nucléophile du LDA par son encombrement (sinon, pourquoi ne pas prendre $NaOH$?), et signaler que le carbone attaqué est primaire et
 benzylique, ce qui favorise doublement la $S_{N}2$. Sur la régiosélectivité, il faut être honnête : l'argument stérique est cohérent mais c'est la structure de G donnée par l'énoncé qui tranche — le dire
 ainsi vaut mieux que d'inventer une règle générale.
 
 **Question 29**
 
 **Stratégie.** Une oxydation se démontre par le calcul du nombre d'oxydation du carbone fonctionnel avant et après, ou par le décompte des liaisons $C-O$ / $C-H$.
-cleulpo **R** lnus **é** s **d** lée **a** len **c** c **t** ot **i** rm **o** ob **n** nré**.** egLadat'ioftxr(ya $O$ ndsa $>$ ftoior $C$ mn $>$ adtei $H$ ocn)ee $\mathbf{F}$ ctae $\rightarrow$ rnbon $\mathbf{G}$ nee,cchoeanmnpagttetarnli'tbaulrciaoennotlplseoesucoérnleudcnateriroleniaspisodorentéc $C$ hpa$-$ aqr $C$ u $C$ e$:^{3}$ liaeinsocnétàonl'ea.tComale-
+**Rédaction.** La transformation $\mathbf{F} \rightarrow \mathbf{G}$ change l'alcool secondaire porté par $C_{3}$ en cétone. Calculons le nombre d'oxydation de ce carbone, en attribuant les électrons de chaque liaison à l'atome
+le plus électronégatif ( $O > C > H$) et en ne comptant rien pour une liaison $C-C$ :
 
 liaisons de $C_{3}$ contributions n.o.
 
@@ -1300,9 +1317,9 @@ du carbonyle et l'active.) Il se forme un alcoolate de bromomagnésium.
 l'alcool tertiaire.
 Précautions expérimentales.
 — **Anhydricité absolue** pendant l'étape 1. L'organomagnésien est une base très forte ( $pK_{A}$ du
-c $C$ doi $H$ éu $t_{4}$ ph $\uparrow$ lyel $+$ i $C$ qu $HMe^{4}g/$ a $(CO$ n $H$ h $Hy^{- 3})$ d $B$ r $\simeq$ e $r$.( $5$ Dd $0$ i)'sot:ùillalé: mvseuorrirnesdroirdeeiustérmach/cebéeedn'àezaol'upéhtouéunveodn'eaetl)c,roeaoftlrmoleiodsdipeéhtsrèouruietsisnceoelroutnrea $C$ n( $N$ t $Hd^{3}M$ eoug $g$ a $BA$ z $rr$ s $+$)eoc $H$, $u^{2}$ é $O$ ttuhb $\rightarrow$ eer
-
-$2$
+couple $CH_{4}/CH_{3}^{-} \simeq 50$) : la moindre trace d'eau ou d'alcool le détruit selon $CH_{3}MgBr+H_{2}O \rightarrow$
+$CH_{4}\uparrow + Mg(OH)Br$. D'où : verrerie séchée à l'étuve et refroidie sous courant de gaz sec, éther
+diéthylique anhydre (distillé sur sodium/benzophénone), atmosphère inerte ( $N_{2}$ ou $Ar$) ou tube
 de garde à $CaCl_{2}$ sur le réfrigérant à reflux.
 — **Absence de fonction à hydrogène mobile sur le substrat** : c'est précisément pourquoi
 tous les hydroxyles ont été protégés (éther benzylique, éther silylé) avant cette étape — sans
@@ -1378,24 +1395,23 @@ suivante, dont la réponse repose sur l'orthogonalité des groupes protecteurs.
 **Stratégie.** Relire la séquence complète en se demandant, à chaque étape, ce qui serait arrivé à
 l'alcool primaire s'il était resté libre. La réponse tient en un mot — protection — mais elle doit être
 argumentée étape par étape, puis reliée à la notion d'orthogonalité.
-rôle **R** es **é** t **d** t **a** r **c** ip **ti** le **o**. **n.** L'étape $\mathbf{A} \rightarrow \mathbf{B}$ est une protection sélective et temporaire de l'alcool primaire. Son
-
+**Rédaction.** L'étape $\mathbf{A} \rightarrow \mathbf{B}$ est une protection sélective et temporaire de l'alcool primaire. Son
+rôle est triple.
 (i) Masquer la fonction la plus réactive. L'alcool primaire est, de tous les hydroxyles de **A**, le
 plus accessible : il réagirait préférentiellement à presque chaque étape de la suite. Sans protection :
-—— ààetll''lééettamappoeein $\mathbf{E}\mathbf{B}$ s $\rightarrow$ e $\rightarrow$ nc $\mathbf{F}\mathbf{C}$ om,,ibillrsépear—artitilcabipemenrzoayniltoé-àbenelanpzfryoilroamrtiiatoétn,iopsnéuldies'cqatuciveétela'ealsnlc(o $C$ moléalsateenragpiertidmpeearridréeugieeos;itsolme pèrluess)n;ucléophile
-
-$4$
-— àbolx'éytlaiqpuee $\mathbf{F}$; $\rightarrow \mathbf{G}$, il serait oxydé par $CrO_{3}$ en aldéhyde puis, en présence d'eau, en acide car-
-
+— à l'étape $\mathbf{B} \rightarrow \mathbf{C}$, il participerait à la formation d'acétals (mélange de régioisomères);
+— à l'étape $\mathbf{E} \rightarrow \mathbf{F}$, il serait benzylé en priorité, puisque l'alcoolate primaire est le plus nucléophile
+et le moins encombré — la mono-benzylation sélective en $C_{4}$ serait perdue;
+— à l'étape $\mathbf{F} \rightarrow \mathbf{G}$, il serait oxydé par $CrO_{3}$ en aldéhyde puis, en présence d'eau, en acide carboxylique;
 — à l'étape $\mathbf{G} \rightarrow \mathbf{H}$, son hydrogène mobile détruirait l'organomagnésien par réaction acido-basique.
 
 (ii) Différencier des fonctions chimiquement voisines. Le composé **A** porte quatre alcools. En
 silylant le seul alcool primaire, on transforme un problème de chimiosélectivité insoluble en une
 situation maîtrisable : il ne reste plus que trois alcools secondaires, que la stéréochimie du substrat
 suffit ensuite à discriminer (acétonide sur le seul cis-diol, question 26).
-cboennd(ziyiitliii)oqnuAesqsu(urireetnri'raélff'oeprcatthreohgnoyindlar'oaligctééé.tnooLnleyidsgeero( $H$ ruep/tei $P$ réT $d$,$-$ BluD $C$ i,P).SeLnseems ritelriteoiuirseappcraiodrteelecastqioiuonensusxs,flounqotureudsroteinoc(néot2ar7tph)eong $\mathbf{H}$ ionl' $\rightarrow$ aéltehs $\mathbf{I}$ e)r,:
-
-$2$
+(iii) Assurer l'orthogonalité. Le groupe TBDPS se retire par les ions fluorure (étape $\mathbf{H} \rightarrow \mathbf{I}$),
+condition qui n'affecte ni l'acétonide (retiré, lui, en milieu acide aqueux, question 27) ni l'éther
+benzylique (retiré par hydrogénolyse $H_{2}$/ $Pd-C$). Les trois protections sont donc orthogonales :
 chacune peut être ôtée sans toucher aux autres, ce qui permet de libérer les fonctions dans l'ordre
 voulu. C'est exactement ce que fait la fin de la séquence, l'alcool primaire étant régénéré en dernier,
 au moment où l'assemblage du synthon **4** l'exige.
@@ -1408,8 +1424,8 @@ $\square$
 **Commentaire du correcteur.** « Au regard de l'ensemble de la séquence » : la réponse attendue
 n'est pas « c'est une protection » (une ligne, peu de points) mais une relecture argumentée de la
 synthèse. Le meilleur plan est celui adopté ici : ce qui se passerait sans la protection, étape par
-déteapl'eo,rgpauniosmlaagnnoétsioienndp'aorrtuhnog $O$ on $H$ aliltibé.reU)netcal'nédtaidpaet $\mathbf{F}$ qu $\rightarrow$ i ci $\mathbf{G}$ te (asuurmoxoyindsatli'oéntaepne a $\mathbf{G}$ cid $\rightarrow$ e) $\mathbf{H}$ mo(ndtersetrquuc'tiilona
-
+étape, puis la notion d'orthogonalité. Un candidat qui cite au moins l'étape $\mathbf{G} \rightarrow \mathbf{H}$ (destruction
+de l'organomagnésien par un $OH$ libre) et l'étape $\mathbf{F} \rightarrow \mathbf{G}$ (suroxydation en acide) montre qu'il a
 compris la logique d'une synthèse totale. Le mot orthogonal, s'il est employé, doit être défini : trois
 groupes protecteurs sont orthogonaux quand les conditions de retrait de chacun laissent les autres
 intacts — ici fluorure / acide aqueux / hydrogénolyse, trois familles de conditions sans recouvrement.

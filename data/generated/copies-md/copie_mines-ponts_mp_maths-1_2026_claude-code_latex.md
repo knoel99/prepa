@@ -89,17 +89,20 @@ dont le dénominateur ne s'annule pas sur $\mathbb{R}_{+}^{\star}$), et $exp$ es
 $\varphi = exp\circ u$ est de classe $\mathcal{C}^{\infty}$ sur $\mathbb{R}_{+}^{\star}$.
 Montrons par récurrence sur $n \in \mathbb{N}$ la propriété
 
-$\mathcal{P}(n) : \exists P_{n} \in \mathbb{R}[X], \forall x \in \mathbb{R}_{+}^{\star}, \varphi^{(n)}(x) = P_{n}\bigl(\frac{1}{x}\bigr)e^{-1/x}.$
+$\star (_{n)} \bigl( \bigr) -_{1/x}$
+$\mathcal{P}(n) : \exists P_{n} \in \mathbb{R}[X], \forall x \in \mathbb{R}_{+}, \varphi (x) = P_{n} \frac{1}{x} e .$
 
 Initialisation. Pour $n = 0$ : $\varphi^{(0)}(x) = \varphi(x) = e^{-1/x}$, donc $\mathcal{P}(0)$ est vraie avec $P_{0} = 1$.
 Hérédité. Supposons $\mathcal{P}(n)$ vraie, avec un polynôme $P_{n}$. Les fonctions $x \mapsto P_{n}(1/x)$ et $x \mapsto e^{-1/x}$
 sont dérivables sur $\mathbb{R}_{+}^{\star}$, et pour $x \in \mathbb{R}_{+}^{\star}$ :
 
-$\frac{d}{dx} \bigl[P_{n}\bigl(\frac{1}{x}\bigr)\bigr] = -\frac{1}{x^{2}} P_{n}^{\prime}\bigl(\frac{1}{x}\bigr), \frac{d}{dx} \Bigl[e^{-1/x}\Bigr] = \frac{1}{x^{2}} e^{-1/x}.$
+$\bigl[ \bigl( \bigr)\bigr] \prime\bigl( \bigr) \Bigl[ -_{1/x}\Bigr] -_{1/x}$
+$\frac{d}{dx} P_{n} \frac{1}{x} = -\frac{1}{x^{2}} P_{n} \frac{1}{x} , \frac{d}{dx} e = \frac{1}{x^{2}} e .$
 
 Par la formule de dérivation d'un produit,
 
-$\varphi^{(n+1)}(x) = \bigl[-\frac{1}{x^{2}}P_{n}^{\prime}\bigl(\frac{1}{x}\bigr) + \frac{1}{x^{2}}P_{n}\bigl(\frac{1}{x}\bigr)\bigr]e^{-1/x} = P_{n+1}\bigl(\frac{1}{x}\bigr)e^{-1/x},$
+$(_{n+1)} \bigl[ \prime\bigl( \bigr) \bigl( \bigr)\bigr] -_{1/x} \bigl( \bigr) -_{1/x}$
+$\varphi (x) = -\frac{1}{x^{2}}P_{n} \frac{1}{x} + \frac{1}{x^{2}}P_{n} \frac{1}{x} e = P_{n+1} \frac{1}{x} e ,$
 
 où $P_{n+1} = X^{2} (P_{n} - P_{n}^{\prime})$ est bien un polynôme à coefficients réels. Donc $\mathcal{P}(n + 1)$ est vraie.
 Conclusion. Par récurrence, $\mathcal{P}(n)$ est vraie pour tout $n \in \mathbb{N}$, avec la relation explicite $P_{0} = 1$ et
@@ -122,26 +125,29 @@ savoir que $\varphi^{(n+1)}$ admet une limite en $0$, et cette limite se calcule
 
 **Rédaction.** Établissons d'abord le lemme de limite :
 
-pour tout $P \in \mathbb{R}[X], P\bigl(\frac{1}{x}\bigr)e^{-1/x} -_{x}-_{\rightarrow}--_{0}\rightarrow_{+} 0.$ ( $\star$)
-
-E(lal'necxeopffmoeptn,oeesninttiiepolnolesdalne'estml $t$ ipm $=$ oirt $1$ te$/$ es $x$ sd,uoornntnoaeu $t($ t $\star$ e $\rightarrow)$ f.o $+$ n $\infty$ ctioqnuapnodly $x$ no $\rightarrow$ mi $0a^{+}$ le,)e.tC $P$ o $($ m $t)$ m $e^{-}e^{t}x\rightarrow\mapsto0 1$ p$/$ a $x$ r ctreonidssavnercses $+$ c $\infty$ omepnar $0é^{+}$ es,
-
+$\bigl( \bigr) -_{1/x}$
+pour tout $P \in \mathbb{R}[X], P \frac{1}{x} e ----\rightarrow_{+} 0.$ ( $\star$)
+$x\rightarrow0$
+En effet, en posant $t = 1/x$, on a $t \rightarrow +\infty$ quand $x \rightarrow 0^{+}$, et $P(t)e^{-t} \rightarrow 0$ par croissances comparées
+(l'exponentielle l'emporte sur toute fonction polynomiale). Comme $x \mapsto 1/x$ tend vers $+\infty$ en $0^{+}$,
+la composition des limites donne $(\star)$.
 Montrons maintenant par récurrence sur $n \in \mathbb{N}$ la propriété
 
 $\mathcal{Q}(n) : \varphi$ est de classe $\mathcal{C}^{n}$ sur $\mathbb{R}, \varphi^{(n)}(0) = 0,$ et $\varphi^{(n)}(x) = 0$ pour $x < 0.$
 
 Initialisation. $\varphi$ est nulle sur $\mathbb{R}_{-}^{\star}$ donc continue en tout point de $\mathbb{R}_{-}^{\star}$, continue sur $\mathbb{R}_{+}^{\star}$ d'après la
-qavueecst $P$ ion $=$ 1 $1$,.eDt oennc $0\varphi$: e $\varphi$ s $($ t $x$ c$)$ o $\rightarrow$ ntin $0$ u $=$ e s $\varphi$ u $($ r $0)\mathbb{R}$ q:u $\mathcal{Q}$ an $($ d $0)x$ es $\rightarrow$ t v $0r^{-}$ aie(f.onction nulle) et quand $x \rightarrow 0^{+}$ d'après $(\star)$
+question 1, et en $0$ : $\varphi(x) \rightarrow 0 = \varphi(0)$ quand $x \rightarrow 0^{-}$ (fonction nulle) et quand $x \rightarrow 0^{+}$ d'après $(\star)$
+avec $P = 1$. Donc $\varphi$ est continue sur $\mathbb{R}$ : $\mathcal{Q}(0)$ est vraie.
 
 Hérédité. Supposons $\mathcal{Q}(n)$ vraie. La fonction $\varphi^{(n)}$ est continue sur $\mathbb{R}$, et elle est dérivable sur $\mathbb{R}^{\star}$ :
-sur $\mathbb{R}_{-}^{\star}$ ell $e_{-}e_{1}s_{/}t_{x}$ nulle donc de dérivée nulle; sur $\mathbb{R}_{+}^{\star}$, la question 1 donne $\bigl(\varphi^{(n)}\bigr)^{\prime} (x) = \varphi^{(n+1)}(x) =$
+sur $\mathbb{R}_{-}^{\star}$ elle est nulle donc de dérivée nulle; sur $\mathbb{R}_{+}^{\star}$, la question 1 donne $\bigl(\varphi^{(n)}\bigr)^{\prime} (x) = \varphi^{(n+1)}(x) =$
+$P_{n+1}(1/x)e^{-1/x}$. D'après $(\star)$,
 
-$P_{n+1}(1/x)e$ . D'après $(\star)$,
+$\varphi^{(n+1)}(x) ----\rightarrow_{+} 0$ et $\varphi^{(n+1)}(x) ----\rightarrow_{-} 0.$
+$x\rightarrow0 x\rightarrow0$
 
-$\varphi^{(n+1)}(x) -_{x}-_{\rightarrow}--_{0}\rightarrow_{+} 0$ et $\varphi^{(n+1)}(x) -_{x}-_{\rightarrow}--_{0}\rightarrow_{-} 0.$
-
-Adeinlasi l $\varphi$ i $m^{(n}i^{)}$ teesdtecolantdiénruievéseuras $\mathbb{R}$ s,udreéraivloarbslequsuer $\varphi\mathbb{R}_{(n)}^{\star}$, eetstsadédréivriavbéleeaednm $0$ etavlaecli $\bigl($ m $\varphi$ i $t_{(n}e_{)}$ fi $\bigr)_{\prime}$ n $($ i $0$ e$)0=$ en $0$, $0$ e.tLqeutehé $\varphi o_{(}r_{n}è_{+}m_{1}e_{)}$
-
+Ainsi $\varphi^{(n)}$ est continue sur $\mathbb{R}$, dérivable sur $\mathbb{R}^{\star}$, et sa dérivée admet la limite $fi_{\prime}$ nie $0$ en $0$. Le théorème
+de la limite de la dérivée assure alors que $\varphi^{(n)}$ est dérivable en $0$ avec $\bigl(\varphi^{(n)}\bigr) (0) = 0$, et que $\varphi^{(n+1)}$
 est continue en $0$. Comme $\varphi^{(n+1)}$ est par ailleurs continue sur $\mathbb{R}^{\star}$, $\varphi$ est de classe $\mathcal{C}^{n+1}$ sur $\mathbb{R}$, avec
 $\varphi^{(n+1)}(0) = 0$ et $\varphi^{(n+1)}$ nulle sur $\mathbb{R}_{-}^{\star}$ : $\mathcal{Q}(n + 1)$ est vraie.
 Conclusion. $\varphi$ est de classe $\mathcal{C}^{n}$ sur $\mathbb{R}$ pour tout $n \in \mathbb{N}$, donc $\varphi$ est de classe $\mathcal{C}^{\infty}$ sur $\mathbb{R}$, et
@@ -152,8 +158,9 @@ qui ne converge vers $\varphi$ sur aucun voisinage de $0$ : $\varphi$ est $\math
 en $0$. C'est l'exemple canonique qui sépare ces deux notions.
 
 **Commentaire du correcteur.** C'est la première question réellement sélective du sujet. Trois
-plearrroleiuumvreisteanuoduemslipaeuadrxaélriasivsceéonen,ttspionrioutbituaénbdlce'uas.lnc(upi)lroeClxoopnnlgicceliumtreeenddtee, tp«aau $\varphi$ s $x^{(}l^{n}$ a $d^{)}($'da $x$ éc$)$ rci $\rightarrow$ rvoaibs $0$ isleqitmuéaeennndt. $0x$ (;i $\rightarrow$ ii)l fF $0$ aau»itrqesoulieat $\varphi$ lreéectsuhtrér $\mathcal{C}$ oe $r^{\infty}$ nècm:eec«edlàae
-
+erreurs nous paraissent probables. (i) Conclure de « $\varphi^{(n)}(x) \rightarrow 0$ quand $x \rightarrow 0$ » que $\varphi$ est $\mathcal{C}^{\infty}$ : cela
+prouve au mieux la continuité d'un prolongement, pas la dérivabilité en $0$; il faut soit le théorème de
+la limite de la dérivée, soit un calcul explicite de taux d'accroissement. (ii) Faire la récurrence « à
 l'envers », en supposant $\varphi^{(n)}(0) = 0$ sans avoir établi que $\varphi^{(n)}$ existe sur $\mathbb{R}$ tout entier. (iii) Oublier
 la limite à gauche, pourtant immédiate. Point de vigilance de rédaction : énoncer le théorème de la
 limite de la dérivée avec ses trois hypothèses (continuité en $0$, dérivabilité sur un voisinage épointé,
@@ -192,7 +199,8 @@ $c d$
 strictement positive sur $]c,d[$, identiquement nulle hors de $]c,d[$. C'est le « poids test » localisé de la
 question 4.
 
-**Commentaire du correcteur.** Question courte, où le seul risque e $\Bigl($ st de propos $\Bigr)$ er une fonction
+**Commentaire du correcteur.** Question courte, où le seul risque est de proposer une fonction
+$\Bigl( \Bigr)$
 qui ne convient pas. Deux tentations à écarter : la fonction $x \mapsto exp -\frac{1}{(x-c)(d-x)}$ prolongée par
 $0$ — correcte, mais dont le caractère $\mathcal{C}^{\infty}$ demanderait une nouvelle étude de raccord, alors que la
 question 2 vient précisément de faire ce travail pour $\varphi$ — et les fonctions polynomiales par morceaux
@@ -321,12 +329,12 @@ L'un au moins des deux cas se produit pour une infinité d'indices $n$; quitte �
 sous-suite, on peut supposer que c'est toujours le premier (le second cas se traite identiquement en
 remplaçant $(z_{0},\eta,U)$ par $(z_{0}^{\prime},\eta^{\prime},V )$).
 
-d $[x$ e B$,$ L $x$ oalzs$]$ auneisotte-Wf $($ e $x$ e $r^{n}$ mie$)$ rése,ts $\ell$ rta $\in$ sàs $[$,v $x$ aolne$,$ u $x$ presu$]$.dtaennselxetrsaeigrme eunnte $[$ s $xo^{A}$ u$,$ s $x$- $s^{B}$ u$]$ i,tedo $\bigl($ n $xc_{\sigma(}e_{n}l_{)}$ l $\bigr)$ e ceosntvbeorgrnenéete:, dde'alpimrèistele $\ell$.thCéoomrèmmee
-
-$A$ P $o^{B}$ sons $u_{n} = z_{0}\bigl(x_{\sigma(n)}\bigr)^{A}+\epsilon_{\sigma(n)}^{B}\eta\bigl(x_{\sigma(n)}\bigr)$. Comme $z_{0}$ et $\eta$ sont continues sur $[x_{A},x_{B}]$ et que $\vert\epsilon_{\sigma(n)}\vert <$
-
-o $\frac{1}{\sigma(n)}$ btie $\rightarrow$ nt $0$, et comme $\eta$ est bornée sur le segment $[x_{A},x_{B}]$ (fonction continue sur un compact), on
-
+La suite $(x_{n})$ est à valeurs dans le segment $[x_{A},x_{B}]$, donc elle est bornée : d'après le théorème
+de Bolzano-Weierstrass, on peut en extraire une sous-suite $\bigl(x_{\sigma(n)}\bigr)$ convergente, de limite $\ell$. Comme
+$[x_{A},x_{B}]$ est fermé, $\ell \in [x_{A},x_{B}]$.
+Posons $u_{n} = z_{0}\bigl(x_{\sigma(n)}\bigr)+\epsilon_{\sigma(n)}\eta\bigl(x_{\sigma(n)}\bigr)$. Comme $z_{0}$ et $\eta$ sont continues sur $[x_{A},x_{B}]$ et que $\vert\epsilon_{\sigma(n)}\vert <$
+$\frac{1}{\sigma(n)} \rightarrow 0$, et comme $\eta$ est bornée sur le segment $[x_{A},x_{B}]$ (fonction continue sur un compact), on
+obtient
 $u_{n} -_{n}-_{\rightarrow}--_{+}-_{\infty}\rightarrow z_{0}(\ell) + 0 \cdot \eta(\ell) = z_{0}(\ell).$
 
 Or, par construction, $u_{n} \in \mathbb{R}\backslash U$ pour tout $n$. L'ensemble $U$ étant ouvert, son complémentaire $\mathbb{R}\backslash U$
@@ -349,9 +357,9 @@ $x$
 $x_{A} x_{B}$
 
 **Figure 4** – Le principe des variations : on déforme la courbe extrémale $z_{0}$ en $y_{\epsilon} = z_{0} + \epsilon\eta$ avec
-d $\eta$ p $($ ee $x$ t $[i^{A}x$ t$)$ la$,=x$ co $\eta$ u $(]x$ rq $b^{B}$ ue$)$ i dr $=$ eénf $0$ od,rmldeeé«esoraerstsseteezqdupaeentlisetsl»aexbutanrniéfdmoerimtaédesmerniesss $x$ tieb.nlet fi $U$ xé(eest.sLaapeqnuteestdioanns6 $V$ d)it: qcu'eestploaucro $\vert$ m $\epsilon\vert$ paascsietéz
-
-$A B$
+$\eta(x_{A}) = \eta(x_{B}) = 0$, de sorte que les extrémités restent fixées. La question 6 dit que pour $\vert\epsilon\vert$ assez
+petit la courbe déformée reste dans la bande admissible $U$ (et sa pente dans $V$ ) : c'est la compacité
+de $[x_{A},x_{B}]$ qui rend le « assez petit » uniforme en $x$.
 
 **Commentaire du correcteur.** Question la plus délicate de la partie II, et probablement l'une
 des plus discriminantes du sujet. L'indication de l'énoncé (absurde $+$ Bolzano-Weierstrass) doit être
@@ -377,15 +385,16 @@ de conclure sur chaque $] - \beta,\beta[$.
 
 $F(\epsilon,x) = f\bigl(x, z_{0}(x) + \epsilon\eta(x), z_{0}^{\prime}(x) + \epsilon\eta^{\prime}(x)\bigr) = f\bigl(x,y_{\epsilon}(x),y_{\epsilon}^{\prime}(x)\bigr),$
 
-dqueideésrtivbaietinondédfiensi ipnutiésgqruaele $ys_{\epsilon}$ à $\in$ p $\mathcal{C}$ arpaomuèrt $\vert$ r $\epsilon$ e $\vert$. $\leq \beta < \alpha$ (question 6). Vérifions les hypothèses du théorème
-
+qui est bien défini puisque $y_{\epsilon} \in \mathcal{C}$ pour $\vert\epsilon\vert \leq \beta < \alpha$ (question 6). Vérifions les hypothèses du théorème
+de dérivation des intégrales à paramètre.
 (i) Intégrabilité à $\epsilon$ fixé. Pour tout $\epsilon \in [-\beta,\beta]$, $x \mapsto F(\epsilon,x)$ est continue sur le segment $[x_{A},x_{B}]$
 (question 5 appliquée à $y_{\epsilon} \in \mathcal{C}$), donc intégrable sur $[x_{A},x_{B}]$.
 (ii) Régularité en $\epsilon$ à $x$ fixé. Fixons $x \in [x_{A},x_{B}]$. L'application
 
 $G_{x} : \epsilon \mapstochar-\rightarrow \bigl(x, z_{0}(x) + \epsilon\eta(x), z_{0}^{\prime}(x) + \epsilon\eta^{\prime}(x)\bigr)$
 
-e(astveacffilanecoennv $\epsilon$ e,ntdioonncddeepcrloalsosneg $\mathcal{C}$ e $m^{1}$,eàntvaélneounrscédeaenns t $[x$ ê $t^{A}$ e$,$ d $xe^{B}]$ p $\times$ ar $U$ tie $\times$). $V$ Paproluarrè $\vert\epsilon$ g $\vert$ le $\leq$ d $\beta$ e ;la $f$ cyhaeîsnted(edécrlaivsasetio $\mathcal{C}n^{1}$
+est affine en $\epsilon$, donc de classe $\mathcal{C}^{1}$, à valeurs dans $[x_{A},x_{B}] \times U \times V$ pour $\vert\epsilon\vert \leq \beta$ ; $f$ y est de classe $\mathcal{C}^{1}$
+(avec la convention de prolongement énoncée en tête de partie). Par la règle de la chaîne (dérivation
 
 d'une fonction composée le long d'un arc), $\epsilon \mapsto F(\epsilon,x)$ est de classe $\mathcal{C}^{1}$ sur $] - \beta,\beta[$ et
 
@@ -416,7 +425,8 @@ est établie, et elle est indépendante de $\epsilon$.
 Conclusion. Le théorème de dérivation sous le signe intégral s'applique : $\varphi$ est de classe $\mathcal{C}^{1}$ sur
 $] - \beta,\beta[$ et, pour tout $\epsilon \in] - \beta,\beta[$,
 
-$\varphi^{\prime}(\epsilon) = \int_{x_{A}}^{x_{B}} \bigl[\eta(x)\frac{\partial f}{\partial y}\bigl(x,y_{\epsilon}(x),y_{\epsilon}^{\prime}(x)\bigr) + \eta^{\prime}(x)\frac{\partial f}{\partial z}\bigl(x,y_{\epsilon}(x),y_{\epsilon}^{\prime}(x)\bigr)\bigr]dx.$
+$\varphi (\epsilon) = \int_{x_{A}}^{x_{B}} \eta(x)\frac{\partial f}{\partial y}\bigl(x,y_{\epsilon}(x),y_{\epsilon}(x)\bigr) + \eta (x)\frac{\partial f}{\partial z}\bigl(x,y_{\epsilon}(x),y_{\epsilon}(x)\bigr) dx.$
+$\prime \bigl[ \prime \prime \prime \bigr]$
 
 Ceci vaut pour tout $\beta \in]0,\alpha[$; comme tout point de $] - \alpha,\alpha[$ appartient à un tel $] - \beta,\beta[$ et que la
 classe $\mathcal{C}^{1}$ est une propriété locale, $\varphi$ est de classe $\mathcal{C}^{1}$ sur $] - \alpha,\alpha[$ et y vérifie la formule annoncée. $\square$
@@ -427,17 +437,17 @@ seule hypothèse de domination : les trois autres sont des vérifications de rou
 de $K_{\beta}$ (image continue du compact $[-\beta,\beta]\times[x_{A},x_{B}]$) qui donne la borne, et c'est exactement pour
 cela que l'énoncé a pris soin, en question 6, de fournir un $\alpha$ uniforme. Deuxième point de vigilance :
 le programme précise que l'on vérifie la domination sur tout segment du domaine du paramètre —
-dd'oomùinlaerressutrric$]$ t$-$ ion $\alpha,$ à $\alpha\left[-$ t $\beta$ o$,$ u $\beta$ t$]$,enptuieisr leestreuconlelefmauentet pdaermloéctahloitdée,demlêamcelassisele $\mathcal{C}^{1}$ ré;slu'oltmatetfitrnealetesptréletenbdonre.
-
+d'où la restriction à $\left[-\beta,\beta]$, puis le recollement par localité de la classe $\mathcal{C}^{1}$ ; l'omettre et prétendre
+dominer sur $] - \alpha,\alpha$ tout entier est une faute de méthode, même si le résultat final est le bon.
 Troisième point : la dérivation de la composée doit faire apparaître les trois termes de la règle de la
 chaîne, dont le premier ( $\partial f/\partial x \times 0$) est nul — le dire évite de laisser croire qu'on l'a oublié.
 
 **Question 8**
 
 **Stratégie.** Deux étapes. D'abord, transporter l'hypothèse d'extremum de $T$ en $z_{0}$ sur la fonction
-edfan'iur $0$ ne,edpviosapirnaitarbainîltetrée $\varphi$ ri $\eta$ e$:_{\prime}$ upproaàurruso $\vert$ n $\epsilon$ ne $\vert$ iipnnettteéirgtv,raa $y$ lt $l^{\epsilon}$ ieoendsetpdpaérrofipcnahirtetioidenes,; $z$ ll $i^{0}$ eciptthoeéucorarrè $\Vert$ m $x\cdot$ e $\Vert\mapsto^{\infty}$ de, $\partial$ dF $f$ oe$/$ nr $\partial$ mc $z$ a $(\varphi x$ t$,$ ad $z$ domn $(x$ ne$)$ et$,$ u $\varphi z_{\prime}n^{\prime}\left(x0$ e $\right)$ x$)$ t $=$ rees $0$ mt.udEmencslluoaisctsaeel,
-
-$0 0$
+d'une variable $\varphi$ : pour $\vert\epsilon\vert$ petit, $y_{\epsilon}$ est proche de $z_{0}$ pour $\Vert \cdot \Vert_{\infty}$, donc $\varphi$ admet un extremum local
+en $0$, point intérieur à son intervalle de définition; le théorème de Fermat donne $\varphi^{\prime}\left(0\right) = 0$. Ensuite,
+faire disparaître $\eta^{\prime}$ par une intégration par parties, licite car $x \mapsto \partial f/\partial z(x,z_{0}(x),z_{0}^{\prime} x )$ est de classe
 $\mathcal{C}^{1}$, les termes de bord s'annulant grâce à $\eta(x_{A}) = \eta(x_{B}) = 0$.
 
 **Rédaction.** Étape 1 : $\varphi^{\prime}(0) = 0$. Par hypothèse, $T$ admet un extremum local en $z_{0}$ ; traitons le
@@ -446,7 +456,8 @@ existe donc $r > 0$ tel que
 
 $\forall y \in \mathcal{C}, \Vert y - z_{0}\Vert_{\infty} \leq r =\Rightarrow T(y) \geq T(z_{0}).$
 
-Posons $\alpha^{\prime} = min\bigl(\alpha, \frac{r}{\Vert\eta\Vert_{\infty} + 1}\bigr) > 0$. Pour $\vert\epsilon\vert < \alpha^{\prime}$, on a $y_{\epsilon} \in \mathcal{C}$ (question 6, car $\alpha^{\prime} \leq \alpha$) et
+$\prime \bigl( \bigr) \prime \prime$
+Posons $\alpha = min \alpha, \frac{r}{\Vert\eta\Vert_{\infty} + 1} > 0$. Pour $\vert\epsilon\vert < \alpha$ , on a $y_{\epsilon} \in \mathcal{C}$ (question 6, car $\alpha \leq \alpha$) et
 
 $\Vert y_{\epsilon} - z_{0}\Vert_{\infty} = \Vert\epsilon\eta\Vert_{\infty} = \vert\epsilon\vert\Vert\eta\Vert_{\infty} \leq \frac{r\Vert\eta\Vert_{\infty}}{\Vert\eta\Vert_{\infty} + 1} \leq r,$
 
@@ -455,31 +466,38 @@ $] - \alpha,\alpha[$ et $\varphi$ est dérivable en $0$ (question 7) : d'après 
 dérivée en un extremum local intérieur), $\varphi^{\prime}(0) = 0$. Avec la formule de la question 7 prise en $\epsilon = 0$,
 et puisque $y_{0} = z_{0}$ et $y_{0}^{\prime} = z_{0}^{\prime}$ pour $\epsilon = 0$ :
 
-$\int_{x_{A}}^{x_{B}} \bigl[\eta(x)\frac{\partial f}{\partial y}\bigl(x,z_{0}(x),z_{0}^{\prime}(x)\bigr) + \eta^{\prime}(x)\frac{\partial f}{\partial z}\bigl(x,z_{0}(x),z_{0}^{\prime}(x)\bigr)\bigr]dx = 0.$ (1)
+$\int_{x_{A}}^{x_{B}} \eta(x)\frac{\partial f}{\partial y}\bigl(x,z_{0}(x),z_{0}(x)\bigr) + \eta (x)\frac{\partial f}{\partial z}\bigl(x,z_{0}(x),z_{0}(x)\bigr) dx = 0.$ (1)
+$\bigl[ \prime \prime \prime \bigr]$
 
 Étape 2 : intégration par parties. Posons
 
 $w : x \mapstochar-\rightarrow \frac{\partial f}{\partial z}\bigl(x,z_{0}(x),z_{0}^{\prime}(x)\bigr).$
 
 L'application $x \mapsto (x,z_{0}(x),z_{0}^{\prime}(x))$ est de classe $\mathcal{C}^{1}$ sur $[x_{A},x_{B}]$ (car $z_{0}$ est de classe $\mathcal{C}^{2}$), et $\partial f/\partial z$ est
-de classe $\mathcal{C}^{1}$ (car $f$ est de classe $\mathcal{C}^{2}$). P $\Bigl[$ ar compositi $o_{\prime}$ n, $w\Bigr]$ est de classe $\mathcal{C}^{1}$ sur $[x_{A},x_{B}]$, et sa dérivée
+de classe $\mathcal{C}^{1}$ (car $f$ est de classe $\mathcal{C}^{2}$). Par composition, $w$ est de classe $\mathcal{C}^{1}$ sur $[x_{A},x_{B}]$, et sa dérivée
+$\Bigl[ \prime \Bigr]$
 est précisément la quantité notée $\frac{d}{dx} \frac{\partial f}{\partial z}(x,z_{0}(x),z_{0}(x))$ dans l'énoncé (dérivée totale le long de
 
 la courbe, à ne pas confondre avec une dérivée partielle). La fonction $\eta$ est de classe $\mathcal{C}^{2}$, donc $\mathcal{C}^{1}$.
 L'intégration par parties sur le segment $[x_{A},x_{B}]$ donne alors
 
-$\int_{x_{A}}^{x_{B}} \eta^{\prime}(x)w(x)dx = \Bigl[\eta(x)w(x)\Bigr]_{x_{A}}^{x_{B}} - \int_{x_{A}}^{x_{B}} \eta(x)w^{\prime}(x)dx = -\int_{x_{A}}^{x_{B}} \eta(x)w^{\prime}(x)dx,$
+$\int_{x_{A}}^{x_{B}} \eta (x)w(x)dx = \eta(x)w(x) x - \int_{x_{A}}^{x_{B}} \eta(x)w (x)dx = -\int_{x_{A}}^{x_{B}} \eta(x)w (x)dx,$
+$\prime \Bigl[ \Bigr]^{x}B \prime \prime$
+
+$A$
 
 le crochet étant nul puisque $\eta(x_{A}) = \eta(x_{B}) = 0$. En reportant dans $(1)$ :
 
-$\int_{x_{A}}^{x_{B}} \bigl[\frac{\partial f}{\partial y}\bigl(x,z_{0}(x),z_{0}^{\prime}(x)\bigr) - \frac{d}{dx} \bigl(\frac{\partial f}{\partial z}\bigl(x,z_{0}(x),z_{0}^{\prime}(x)\bigr)\bigr)\bigr]\eta(x)dx = 0$
+$\int_{x_{A}}^{x_{B}} \frac{\partial f}{\partial y}\bigl(x,z_{0}(x),z_{0}(x)\bigr) - \frac{d}{dx} \frac{\partial f}{\partial z}\bigl(x,z_{0}(x),z_{0}(x)\bigr) \eta(x)dx = 0$
+$\bigl[ \prime \bigl( \prime \bigr)\bigr]$
 
 et ceci pour toute fonction $\eta$ de classe $\mathcal{C}^{2}$ sur $[x_{A},x_{B}]$ vérifiant $\eta(x_{A}) = \eta(x_{B}) = 0$. $\square$
 
 **Commentaire du correcteur.** Question charnière : c'est ici que l'hypothèse d'extremum est
 utilisée, et c'est la seule fois du sujet. Ce que nous surveillerions de près : (i) la justification que $\varphi$ a
-undnee Fepxeertumrteamptauesmsêttlofraecuapxlaeesnnsé $0$ us—noeuisblofsarilnueetncr(eelal;ief(roinil)actnliaoonrmm $t$ een $\mapsto\Vert$ ti $\cdot$ o $t\Vert n^{\infty}$ suqrdue $[$ e $0$ l$,0$'é $1$ ne$]$ soytnacinédtmàére $\vert$ i $\epsilon$ te $\vert$ u,urcneàmquiln'iiintmtieeunrmvtaelenlneu: $0$ nlesealintghsnéqeourmèemasiaes
-
+un extremum local en $0$ — il faut relier la norme $\Vert\cdot\Vert_{\infty}$ de l'énoncé à $\vert\epsilon\vert$, ce qui tient en une ligne mais
+ne peut pas être passé sous silence; (ii) la mention que $0$ est intérieur à l'intervalle : le théorème
+de Fermat est faux en une borne (la fonction $t \mapsto t$ sur $[0,1]$ y admet un minimum en $0$ sans que sa
 dérivée s'y annule), et l'omission de cette vérification nous paraît l'erreur la plus probable; (iii) la
 régularité $\mathcal{C}^{1}$ de $w$, indispensable à l'intégration par parties, et qui consomme à la fois l'hypothèse
 « $z_{0}$ de classe $\mathcal{C}^{2}$ » et l'hypothèse « $f$ de classe $\mathcal{C}^{2}$ » — deux hypothèses qui ne servent qu'ici, ce
@@ -491,7 +509,8 @@ et 10 illisibles.
 
 **Stratégie.** La relation de la question 8 dit exactement que la fonction continue
 
-$g : x \mapsto \frac{\partial f}{\partial y}\bigl(x,z_{0}(x),z_{0}^{\prime}(x)\bigr) - \frac{d}{dx} \bigl(\frac{\partial f}{\partial z}\bigl(x,z_{0}(x),z_{0}^{\prime}(x)\bigr)\bigr)$
+$\prime \bigl( \prime \bigr)$
+$g : x \mapsto \frac{\partial f}{\partial y}\bigl(x,z_{0}(x),z_{0}(x)\bigr) - \frac{d}{dx} \frac{\partial f}{\partial z}\bigl(x,z_{0}(x),z_{0}(x)\bigr)$
 
 est « orthogonale » à toutes les fonctions test. C'est la situation de la partie I : il ne reste qu'à vérifier
 les hypothèses du lemme, en particulier que les fonctions $h \in \mathcal{C}^{\infty}$ nulles au bord sont admissibles
@@ -512,7 +531,8 @@ La fonction $g$ est continue sur $[x_{A},x_{B}]$ avec $x_{A} < x_{B}$, et son in
 classe $\mathcal{C}^{\infty}$ nulle aux extrémités est nulle : la question 4 (lemme fondamental du calcul variationnel,
 appliqué avec $a = x_{A}$, $b = x_{B}$ et $f := g$) donne $g \equiv 0$ sur $[x_{A},x_{B}]$, c'est-à-dire
 
-$\forall x \in [x_{A},x_{B}], \frac{\partial f}{\partial y}\bigl(x,z_{0}(x),z_{0}^{\prime}(x)\bigr) - \frac{d}{dx} \bigl(\frac{\partial f}{\partial z}\bigl(x,z_{0}(x),z_{0}^{\prime}(x)\bigr)\bigr) = 0.$
+$\prime \bigl( \prime \bigr)$
+$\forall x \in [x_{A},x_{B}], \frac{\partial f}{\partial y}\bigl(x,z_{0}(x),z_{0}(x)\bigr) - \frac{d}{dx} \frac{\partial f}{\partial z}\bigl(x,z_{0}(x),z_{0}(x)\bigr) = 0.$
 
 C'est l'équation d'Euler-Lagrange. $\square$
 
@@ -549,7 +569,8 @@ $H^{\prime}(x) = \frac{\partial f}{\partial x} +z_{0}^{\prime}\frac{\partial f}{
 
 $=_{0} p_{a}\{_{r}\}_{h}\{_{y}\}_{pothèse}$
 
-$= z_{0}^{\prime}\frac{\partial f}{\partial y} + z_{0}^{\prime\prime}\frac{\partial f}{\partial z} - z_{0}^{\prime\prime}\frac{\partial f}{\partial z} - z_{0}^{\prime} w^{\prime} = z_{0}^{\prime}(x)\bigl[\frac{\partial f}{\partial y}\bigl(x,z_{0},z_{0}^{\prime}\bigr) - w^{\prime}(x)\bigr].$
+$\prime \prime_{\prime} \prime_{\prime} \prime \prime \prime \bigl[ \prime \prime \bigr]$
+$= z_{0}\frac{\partial f}{\partial y} + z_{0} \frac{\partial f}{\partial z} - z_{0} \frac{\partial f}{\partial z} - z_{0} w = z_{0}(x) \frac{\partial f}{\partial y}\bigl(x,z_{0},z_{0}\bigr) - w (x) .$
 
 Or, d'après l'équation d'Euler-Lagrange (question 9), le crochet est nul en tout point de $[x_{A},x_{B}]$,
 donc en tout point de $]x_{A},x_{B}[$. Ainsi $H^{\prime}(x) = 0$ pour tout $x \in]x_{A},x_{B}[$.
@@ -703,11 +724,13 @@ $\sqrt{\prime2}$
 $\prime \prime2 \prime2$
 $K = \frac{1 + y_{0}}{y_{0}} - y_{0} \cdot \frac{\prime}{0 y}\sqrt{0}_{\frac{y_{0}}{1 + y^{\prime2}}}\sqrt{0}= \frac{(1 + y_{0}}{y \surd 0}\sqrt{\surd 0}_{\frac{) - y_{0}}{1 + y^{\prime2}}}= \frac{1}{y_{0}(1 + y^{\prime2})}.$
 
-Lélaevqeuraanutictaérr $yé_{0}($ p $x$ u$)$ i $\bigl($ s $1$ i $+$ nve $yr_{0}^{\prime}$ s $($ e $x$ r$)^{2}$: $\bigr)$ est strictement positive (car $y_{0}(x) > 0$), donc $K > 0$ et l'on peut
+La quantité $y_{0}(x)\bigl(1 + y_{0}^{\prime}(x)^{2}\bigr)$ est strictement positive (car $y_{0}(x) > 0$), donc $K > 0$ et l'on peut
+élever au carré puis inverser :
 
 $\forall x \in]x_{A},x_{B}[, y_{0}(x)\bigl(1 + y_{0}^{\prime}(x)^{2}\bigr) = \frac{1}{K^{2}} =: C.$
 
-Econnfisnta,nlatefoégnaclteioàn $Cx$ s $\mapsto$ ur $y]^{0}x(_{A}x,)x\bigl(1_{B}+[$, e $yl^{\prime 0}$ le $(x$ v$)a^{2}$ u $\bigr)$ teesntccoornet $C$ inueens $xu_{A}$ r $[$ e $xt^{A}$ e$,$ n $x^{B}x]_{B}$ (pcaarr $yp^{0}$ asessatgdeeàcllaaslsime i $\mathcal{C}$ t $e^{2}$). D: oétnacnt
+Enfin, la fonction $x \mapsto y_{0}(x)\bigl(1 + y_{0}^{\prime}(x)^{2}\bigr)$ est continue sur $[x_{A},x_{B}]$ (car $y_{0}$ est de classe $\mathcal{C}^{2}$) : étant
+constante égale à $C$ sur $]x_{A},x_{B}[$, elle vaut encore $C$ en $x_{A}$ et en $x_{B}$ par passage à la limite. Donc
 
 $\exists C \in \mathbb{R}, \forall x \in [x_{A},x_{B}], y_{0}(x)\bigl(1 + y_{0}^{\prime}(x)^{2}\bigr) = C$
 
@@ -741,15 +764,18 @@ $\mathcal{C}^{\infty}$ à dénominateur non nul) et
 
 $cotan^{\prime}(x) = \frac{-sin^{2}(x) - cos^{2}(x)}{sin^{2}(x)} = -\frac{1}{sin^{2}(x)} < 0.$
 
-D $co$ o $s$ n $(x$ c$)co\rightarrow tan1$ eestt $s$ c $i$ o $n$ n $($ t $x$ i$)$ nu $\rightarrow$ e e $0t_{+}$ s,trdicotnecm $c$ e $o$ n $t$ t $a$ d $n$ é $($ c $x$ r$)$ o $\rightarrow$ issa $+$ nt $\infty$ e s;uqru$]$ a $0$ n$,\pi$ d $[$. $x$ S $\rightarrow$ es l $\pi$ i $m_{-}$ i,te $c$ s $os$ a $($ u $x$ x$)$ b $\rightarrow$ orn$-$ e $1$ s :eqtu $s$ a $in$ n $($ d $xx) \rightarrow\rightarrow 00_{+}^{+}$,,
+Donc $cotan$ est continue et strictement décroissante sur $]0,\pi[$. Ses limites aux bornes : quand $x \rightarrow 0^{+}$,
+$cos(x) \rightarrow 1$ et $sin(x) \rightarrow 0^{+}$, donc $cotan(x) \rightarrow +\infty$; quand $x \rightarrow \pi^{-}$, $cos(x) \rightarrow -1$ et $sin(x) \rightarrow 0^{+}$,
+donc $cotan(x) \rightarrow -\infty$. D'après le théorème de la bijection (fonction continue et strictement monotone
+sur un intervalle), $cotan$ réalise une bijection de $]0,\pi[$ sur l'intervalle image
 
-dsuorncun $co$ i $t$ n $a$ t $n$ e $($ r $x$ va$)$ l $\rightarrow$ le),$-c\infty ot$. $a$ D $n$'raéparlèisseleutnheéobrièjemcteiodne ldaeb$]$ i $0$ je$,$ c $\pi$ t $[$ iosnur(flo'innctteirovnalcloenitminaugeeet strictement monotone
+$\bigr] \bigl[$
+$lim_{-} cotan(x), lim_{+} cotan(x) = ] - \infty,+\infty[ = \mathbb{R}.$
+$x\rightarrow\pi x\rightarrow0$
 
-$\bigr]_{x}l_{\rightarrow}im_{\pi^{-}} cotan(x), xl_{\rightarrow}im_{0^{+}} cotan(x)\bigl[ = ] - \infty,+\infty[ = \mathbb{R}.$
+On note $arccotan : \mathbb{R} \rightarrow]0,\pi[$ sa bijection réciproque; elle est continue et strictement décroissante.
 
-On note $arccotan : \mathbb{R} \rightarrow]0,\pi[$ sa bijection réciproque; elle est continue et str $i_{2}$ ctement décroissante.
-
-Dérivée de la réciproque. $cotan$ est dérivable sur $]0,\pi[$ et sa dérivée $-1/sin$ ne s'annule en aucun
+Dérivée de la réciproque. $cotan$ est dérivable sur $]0,\pi[$ et sa dérivée $-1/sin^{2}$ ne s'annule en aucun
 point de $]0,\pi[$. Donc $arccotan$ est dérivable en tout point de $\mathbb{R}$, et pour $t \in \mathbb{R}$ :
 
 $arccotan^{\prime}(t) = \frac{1}{cotan^{\prime} \bigl(arccotan(t)\bigr)} = -sin^{2} \bigl(arccotan(t)\bigr).$
@@ -796,19 +822,23 @@ $\prime 0 2$
 en fonction de $cotan(\theta/2) = y_{0}$ : la formule de duplication $1 - cos\theta = 2sin (\theta/2)$ et l'identité
 $1 + cotan^{2} = 1/sin^{2}$ font le lien immédiatement.
 
-**R** (q **é** u **d** es **a** t **c** io **t** n **io** 1 **n** 3**.**) :Soit $x \in [x_{A},x_{B}]$. Posons $\theta = \theta(x) = 2arccotan\bigl(y_{0}^{\prime}(x)\bigr)$. Par définition de $arccotan$
-
-$\frac{\theta}{2} = arccotan\bigl(y_{0}^{\prime}(x)\bigr) \in]0,\pi[$ et $cotan\bigl(\frac{\theta}{2}\bigr) = y_{0}^{\prime}(x).$
+**Rédaction.** Soit $x \in [x_{A},x_{B}]$. Posons $\theta = \theta(x) = 2arccotan\bigl(y_{0}^{\prime}(x)\bigr)$. Par définition de $arccotan$
+(question 13) :
+$\prime \bigl( \bigr) \prime$
+$\frac{\theta}{2} = arccotan\bigl(y_{0}(x)\bigr) \in]0,\pi[$ et $cotan \frac{\theta}{2} = y_{0}(x).$
 
 En particulier $\theta(x) \in]0,2\pi[$ et $sin(\theta/2) /= 0$.
 D'une part, la formule de duplication $cos(2u) = 1 - 2sin^{2} u$ appliquée à $u = \theta/2$ donne
 
-$1 - cos\theta = 2sin^{2}\bigl(\frac{\theta}{2}\bigr).$
+$2\bigl( \bigr)$
+$1 - cos\theta = 2sin \frac{\theta}{2} .$
 
 D'autre part, l'identité $1 + cotan^{2}(u) = \frac{1}{sin^{2} u}$ (valable car $sinu /= 0$), appliquée à $u = \theta/2$, donne
 
-$sin^{2}\bigl(\frac{\theta}{2}\bigr) = \frac{1}{1 + cotan^{2}(\theta/2)} = \frac{1}{1 + y^{\prime}(x)^{2}}_{0},$ d'où $1 - cos\bigl(\theta(x)\bigr) = \frac{2}{1 + y^{\prime}(x)^{2}}_{0}.$
+$2\bigl( \bigr)$
+$sin \frac{\theta}{2} = \frac{1}{1 + cotan^{2}(\theta/2)} = \frac{1}{1 + y^{\prime}(x)^{2}},$ d'où $1 - cos\bigl(\theta(x)\bigr) = \frac{2}{1 + y^{\prime}(x)^{2}}.$
 
+$0 0$
 Enfin, la question 12 avec $C = 2$ s'écrit $y_{0}(x)\bigl(1 + y_{0}^{\prime}(x)^{2}\bigr) = 2$, et comme $1 + y_{0}^{\prime}(x)^{2} /= 0$ :
 
 $y_{0}(x) = \frac{2}{1 + y^{\prime}(x)^{2}}.$
@@ -835,33 +865,36 @@ toute la suite.
 
 **Question 15**
 
-**S** rqiu **t** ve **r** és **a** et **t** ie **é** os **g** nt **ie** n1**.** 4ull—eO,ncc'eechsqte-uràci-hddeioreànnqmeuoe $yn_{\prime}\theta$ t $r^{\prime}=($ e $x$ r$)\theta$ q $\bigl(_{\prime}1$ u $s$ e $i-nx\theta co\mapsto$— $s\theta(\theta$ e $x($ t $x)\right)$ on$-=$ l $s1$ a $i$. $n$ c $($ Po $\theta$ on $($ u $x$ frr$)$ o$)$ nl'$-$ toeb $x$ tàeen $y$ sit $r_{\prime}$,c $=$ oonn $c$ sd $o$ taé $ta$ nri $n$ tve $($ e, $\theta/$ lda $2$ o$)$ nr,ecleanqtuiouentsiladiseadnléat-
-
-$0 0$
+**Stratégie.** On cherche à montrer que $x \mapsto \theta(x\right) - sin(\theta(x)) - x$ est constante, donc que sa dérivée est nulle, c'est-à-dire que $\theta^{\prime}(x)\bigl(1 - cos\theta(x) = 1$. Pour l'obtenir, on dérive la relation de la
+question 14 — ce qui donne $y_{0}^{\prime} = \theta^{\prime} sin\theta$ — et on la confronte à $y_{0}^{\prime} = cotan(\theta/2)$, en utilisant
 $sin\theta = 2sin(\theta/2)cos(\theta/2)$. La division par $cos(\theta/2)$ doit être justifiée : c'est ici qu'intervient l'hypothèse $y_{0}^{\prime} < 0$.
 
 **Rédaction.** Régularité de $\theta$. $y_{0}$ est de classe $\mathcal{C}^{2}$, donc $y_{0}^{\prime}$ est de classe $\mathcal{C}^{1}$ sur $[x_{A},x_{B}]$; $arccotan$
 est dérivable sur $\mathbb{R}$, de dérivée $t \mapsto -1/(1 + t^{2})$ continue (question 13), donc de classe $\mathcal{C}^{1}$ sur $\mathbb{R}$. Par
 composition, $\theta = 2arccotan\circ y_{0}^{\prime}$ est de classe $\mathcal{C}^{1}$ sur $[x_{A},x_{B}]$.
 Une relation entre $\theta^{\prime}$ et $\theta$. Dérivons l'égalité $y_{0}(x) = 1 - cos(\theta(x))$ de la question 14 : pour tout
-$x \in [x_{A},x_{B}]$, $\bigl( \bigr) \bigl( \bigr)$
-$y_{0}^{\prime}(x) = \theta^{\prime}(x) sin\bigl(\theta(x)\bigr) = 2\theta^{\prime}(x) sin \frac{\theta(x)}{2} cos \frac{\theta(x)}{2} .$
+$x \in [x_{A},x_{B}]$,
+$\prime \prime \prime \bigl( \bigr) \bigl( \bigr)$
+$y_{0}(x) = \theta (x) sin\bigl(\theta(x)\bigr) = 2\theta (x) sin \frac{\theta(x)}{2} cos \frac{\theta(x)}{2} .$
 
-Par ailleurs, par définition de $\theta$, $y_{0}^{\prime}(x) = cotan\Bigl(\frac{\theta(x)}{2}\Bigr) = \frac{cos(\theta(x)/2)}{sin(\theta(x)/2)}$. En égalant et en multipliant
+Par ailleurs, par définition de $\theta$, $y_{0}(x) = cotan \frac{\theta(x)}{2} = \frac{cos(\theta(x)/2)}{sin(\theta(x)/2)}$. En égalant et en multipliant
+$\prime \Bigl( \Bigr)$
 
 les deux membres par $sin(\theta(x)/2) /= 0$ :
 
-$cos\bigl(\frac{\theta(x)}{2}\bigr) = 2\theta^{\prime}(x) sin^{2}\bigl(\frac{\theta(x)}{2}\bigr)cos\bigl(\frac{\theta(x)}{2}\bigr).$ (2)
+$\bigl( \bigr) \prime 2\bigl( \bigr) \bigl( \bigr)$
+$cos \frac{\theta(x)}{2} = 2\theta (x) sin \frac{\theta(x)}{2} cos \frac{\theta(x)}{2} .$ (2)
 
 Simplification par $cos(\theta/2)$. Soit $x \in]x_{A},x_{B}]$. L'énoncé impose $y_{0}^{\prime}(x) < 0$, donc $cotan(\theta(x)/2) < 0$
 avec $\theta(x)/2 \in]0,\pi[$ : comme $sin(\theta(x)/2) > 0$ sur $]0,\pi[$, on en déduit $cos(\theta(x)/2) < 0$, en particulier
 $cos(\theta(x)/2) /= 0$. On peut donc simplifier $(2)$ par $cos(\theta(x)/2)$ :
 
-$1 = 2\theta^{\prime}(x)sin^{2}\bigl(\frac{\theta(x)}{2}\bigr) = \theta^{\prime}(x)\bigl(1 - cos\theta(x)\bigr),$
+$\prime 2\bigl( \bigr) \prime$
+$1 = 2\theta (x)sin \frac{\theta(x)}{2} = \theta (x)\bigl(1 - cos\theta(x)\bigr),$
 
-en réutilisant $1 - cos\theta = 2sin^{2}(\theta/2)$. $\bigl( \bigr) 1$
+en réutilisant $1 - cos\theta = 2sin^{2}(\theta/2)$.
 
-Conclusion. Posons $\Lambda(x) = \theta(x) - sin \theta(x) - x$, fonction de classe $\mathcal{C}$ sur $[x_{A},x_{B}]$. Pour $x \in$
+Conclusion. Posons $\Lambda(x) = \theta(x) - sin\bigl(\theta(x)\bigr) - x$, fonction de classe $\mathcal{C}^{1}$ sur $[x_{A},x_{B}]$. Pour $x \in$
 $]x_{A},x_{B}]$ :
 
 $\Lambda^{\prime}(x) = \theta^{\prime}(x) - \theta^{\prime}(x)cos\bigl(\theta(x)\bigr) - 1 = \theta^{\prime}(x)\bigl(1 - cos\theta(x)\bigr) - 1 = 1 - 1 = 0.$
@@ -872,7 +905,8 @@ $[x_{A},x_{B}]$ tout entier. Ainsi
 
 $\exists c \in \mathbb{R}, \forall x \in [x_{A},x_{B}], x = \theta(x) - sin\bigl(\theta(x)\bigr) + c.$
 
-Adeutcryecmloeïndet.dit, la courbe cherchée admet le paramétrage $\theta \mapsto \bigl(\theta -sin\theta +c, 1-cos\theta\bigr)$ : c'est un ar $\square$ c
+Autrement dit, la courbe cherchée admet le paramétrage $\theta \mapsto \bigl(\theta -sin\theta +c, 1-cos\theta\bigr)$ : c'est un arc
+de cycloïde. $\square$
 
 $y$
 
@@ -912,8 +946,9 @@ $x$
 
 $x = 0 x = 1$
 
-**F** adue **ig** tso **u** auv **r** ro **e** nd,e **8** dl'–'aaxiLreea $(2O$ c $\pi$ a $x$ t $\int_{0}^{1})$ é,nso $y$'ï $\surd$ adpe $1$ p:u $+$ ys $y$ u $a_{\prime}$ n $r_{2}$ fta $d$ sc $x$ uermelniengsiemdnedaulrexée(cqepuracerlsetlsiaounrnsoitt1aé6tdieo'tnab1d8sce)i.slLsaeescrh $0$ aayeîontne $1$ t.mteCin' $x$ eims $\mapsto$ tall $a^{\frac{1}{c}}1$ f$/c$ o $hc$ rm $\bigl($ e $c$ se $($ t $x$ dau$-$ ttfi $e^{\frac{1}{2}}$ iln$)$ m $\bigr)$ t
-
+**Figure 8** – La caténoïde : surface engendrée par la rotation de la chaînette $x \mapsto \frac{1}{c} ch\bigl(c(x - \frac{1}{2})\bigr)$
+autour de l'axe $(Ox)$, s'appuyant sur les deux cercles unité d'abscisses $0$ et $1$. C'est la forme du film
+de savon, d'aire $2\pi \int_{0}^{1} y\surd1 + y^{\prime2} dx$ minimale (questions 16 et 18). Le rayon minimal $1/c$ est atteint
 au col, en $x = 1/2$, par symétrie.
 
 **Question 16**
@@ -978,11 +1013,11 @@ est possible ».
 Monotonie. Pour $x > 0$, $e^{x} > 1 > e^{-x}$ donc $sh(x) > 0$; et $sh(0) = 0$. Ainsi $ch^{\prime} > 0$ sur $\mathbb{R}_{+}^{\star}$ : $ch$
 est continue sur $\mathbb{R}_{+}$ et strictement croissante sur $\mathbb{R}_{+}$ (sa dérivée est strictement positive sauf en un
 point isolé).
-Bornes. $ch(0) = 1$ et $ch(x) \geq \frac{e^{x}}{2} \rightarrow +\infty$ quand $x \rightarrow +\infty$. $\bigl[ \bigl[$
+Bornes. $ch(0) = 1$ et $ch(x) \geq \frac{e^{x}}{2} \rightarrow +\infty$ quand $x \rightarrow +\infty$.
 
-D'après le théorème de la bijection, $ch$ réalise une bijection de $\mathbb{R}_{+}$ sur l'intervalle $ch(0),lim_{+\infty} ch =$
-$[1,+\infty[$. On note $argch : [1,+\infty[\rightarrow \mathbb{R}_{+}$ sa réciproque, continu $e_{\prime}$ et strictement croissante.
-Dérivabilité de la réciproque. $ch$ est dérivable sur $\mathbb{R}_{+}$ et $ch = sh$ ne s'annule sur $\mathbb{R}_{+}$ qu'en $0$,
+D'après le théorème de la bijection, $ch$ réalise une bijection de $\mathbb{R}_{+}$ sur l'intervalle $\bigl[ch(0),lim_{+\infty} ch\bigl[ =$
+$[1,+\infty[$. On note $argch : [1,+\infty[\rightarrow \mathbb{R}_{+}$ sa réciproque, continue et strictement croissante.
+Dérivabilité de la réciproque. $ch$ est dérivable sur $\mathbb{R}_{+}$ et $ch^{\prime} = sh$ ne s'annule sur $\mathbb{R}_{+}$ qu'en $0$,
 dont l'image est $ch(0) = 1$. Donc $argch$ est dérivable en tout point de $]1,+\infty[$, et n'est pas dérivable
 en $1$ : son taux d'accroissement en $1$ tend vers $+\infty$, puisque $ch^{\prime}(0) = 0$ (la courbe de $argch$ y admet
 une demi-tangente verticale). Pour $t > 1$, en posant $u = argch(t) > 0$ :
@@ -1015,9 +1050,9 @@ invoquer un quelconque « résultat connu » sur $argch$. Points de vigilance : 
 $[1,+\infty[$, fermé en $1$ (la borne est atteinte, en $x = 0$); écrire $]1,+\infty[$ est une faute qui se paie ensuite
 en question 18; (ii) la non-dérivabilité en $1$ doit être signalé $\surd$ e st exactement ce que demande
 $\frac{— c'e}{t^{2} - 1}$
-lq $e_{2}u_{u}$ e« dloornsn $q_{u}$ eue $u$ c $>$ ela $0$.eSstigpnoaslosinbsleau»s;si(iqiui)e lle'ocnalpceuultdeexp $sh$ li $($ c $u$ it$)$ er $=argch(t) =$ ex $ln$ ig $\bigl($ e $t +$ de $\surd$ t $t$ r $2$ an$-$ ch $1$ e $\bigr)$ relne rséigsonlev,ancet
-
-$e - 2te + 1 = 0$; ce n'est pas demandé, mais c'est une vérification indépendante utile.
+le « lorsque cela est possible »; (iii) le calcul de $sh(u) =$ exige de $\surd$ trancher le signe, ce
+que donne $u > 0$. Signalons aussi que l'on peut expliciter $argch(t) = ln\bigl(t + t^{2} - 1\bigr)$ en résolvant
+$e^{2u} - 2te^{u} + 1 = 0$; ce n'est pas demandé, mais c'est une vérification indépendante utile.
 
 **Question 18**
 
@@ -1040,14 +1075,18 @@ non trivial de $[0,1]$ sur lequel $y_{0}^{\prime} > 0$ et $c^{2}y_{0}^{2} > 1$. 
 $y_{0}^{\prime}(x) > 0$ : $\sqrt{c^{2}y_{0}(x)^{2} - 1}$
 $\forall x \in I, y_{0}^{\prime}(x) = > 0.$
 
-d $c$ é $yr_{0}$ i $($ Iv $x$ na$)$ tbélg $\in$ era$]$ e $1$ tt$,$ io $+$ dne $\infty$. $a$ P $[r$,o $g$ ds $c$ o $h$ on,ms $u$ a $u$ ien $($ s $x$ et$)$ dd $=$ eérd $a$ iv $r$ éa $g$ rbi $c$ vl $h$ ea $\bigl($ bs $c$ iul $y$ ir $t^{0}$ é $(Ix$ de$)$ et $\bigr) a$ p $r$ o $g$ u $c$ r $hx$ (q $\in$ ue $I$ st:ioc'nes1t7l)i.ciPtearcacrom $cyp^{0}$ o $($ s $x$ i$)$ ti $>$ on $1$ d $\geq$'un $1$ e, eftonmctêimone
+Intégration. Posons $u(x) = argch\bigl(cy_{0}(x)\bigr)$ pour $x \in I$ : c'est licite car $cy_{0}(x) > 1 \geq 1$, et même
+$cy_{0}(x) \in]1,+\infty[$, domaine de dérivabilité de $argch$ (question 17). Par composition d'une fonction
+dérivable et de $argch$, $u$ est dérivable sur $I$ et
 
 $u^{\prime}(x) = \sqrt{c^{2}y_{0}(x)^{2} - 1}\frac{\prime}{cy (x) - 1}_{\frac{cy_{0}(x)}{\bigl( \bigr)^{2}}} = \frac{c}{\surd} = c.$
 $\sqrt{c^{2}y_{0}(x)^{2} - 1}$
 
 $0$
 
-$u$ rAé $($ ic $x$ ni$)$ psir $=$ o $uq^{\prime}c$ u $x-$ e $+$, $c$ e $b$ t $=$ p $cx$ o $0$ u $+$ rsut $b$ ro $=$ ul'ti $u$ n $x($ t $x$ e $\in$ r$)$ v $I\geq$ a,ll $0$ ce')e $I$ s:,t-dào-dnicre $xar\mapsto gchu\left(xc)y_{0}-(xc)x\bigr) =$ y e $c$ s $x$ t $+$ co $b$ n. sEtnanctoem:piolseaxnitstpea $b$ r $c\in h \mathbb{R}$ (bitjeelctqioune
+Ainsi $u^{\prime} - c = 0$ sur l'intervalle $I$, donc $x \mapsto u\left(x) - cx$ y est constante : il existe $b \in \mathbb{R}$ tel que
+$u(x) = cx + b$ pour tout $x \in I$, c'est-à-dire $argch cy_{0}(x)\bigr) = cx + b$. En composant par $ch$ (bijection
+réciproque, et $cx + b = u(x) \geq 0$) :
 
 $\forall x \in I, y_{0}(x) = \frac{1}{c} ch(cx + b) = \frac{e^{cx+b} + e^{-(cx+b)}}{2c}, (b,c) \in \mathbb{R} \times \mathbb{R}_{+}^{\star}.$
 
@@ -1056,9 +1095,9 @@ $ch^{2}(cx + b) = c^{2}y_{0}^{2}$ : la relation de la question 16 est bien satis
 chaînette, et la surface de révolution associée la caténoïde annoncée.
 Confirmation de l'incompatibilité des hypothèses. Si l'on prenait les hypothèses de l'énoncé à la
 lettre, on aurait $I = [0,1]$ et $y_{0} = \frac{1}{c} ch(cx+b)$ sur $[0,1]$; les conditions au bord s'écriraient $ch(b) = c$
-eàcto $x$ m $ch$ m $=($ e $c1+c//=2b$,$)0$ d, $=$ oinl $c$ cr,edsdté'ecorù $b$ o $=$ i $c$ s $h$ s$-$ a $(b$ n $c)$ t$/$ e $2=$.pLu $ch$ ias $($ f $c$ corn $+$ ocits $b$ is$)$ oa,nndtsoeenr:ac,ietl $c$ la $h$ elocérotsan $x$ ntrt $\mapsto$ edpiat $\frac{1}{c}$ ir $cy$ e $h_{\prime}\bigl($ e $>c$ t $(x$ in $0-$ jescu $\frac{1}{2}$ tr$)$ i $\bigr)$ v $[$,e $0$ s$,$ ys $1$ um$]$ r.éL $\mathbb{R}$ tr $e^{+}$ isq,uh $\vert$ ey $b\vert$ ppoa $=$ trhr $\vert$ è $c$ aspe $+$ pso $b$ dr $\vert$ et;
-
-$0$
+et $ch(c + b) = c$, d'où $ch(b) = ch(c + b)$, donc, $ch$ étant paire et injective sur $\mathbb{R}_{+}$, $\vert b\vert = \vert c + b\vert$;
+comme $c /= 0$, il reste $b = -c/2$. La fonction serait alors $x \mapsto \frac{1}{c} ch\bigl(c(x- \frac{1}{2})\bigr)$, symétrique par rapport
+à $x = 1/2$, donc décroissante puis croissante : elle contredit $y_{0}^{\prime} > 0$ sur $[0,1]$. Les hypothèses de
 l'énoncé sont donc bien contradictoires, et l'expression encadrée ci-dessus est la réponse attendue,
 valable sur tout sous-intervalle où elles sont satisfaites.
 Le profil complet de la caténoïde (hors énoncé). On peut déterminer $y_{0}$ sur $[0,1]$ sans l'hypothèse
@@ -1068,9 +1107,9 @@ $\forall x \in [0,1], y_{0}^{\prime}(x)\bigl(y_{0}^{\prime\prime}(x) - c^{2}y_{0
 
 Notons $Z = \{x \in [0,1], y_{0}^{\prime}(x) = 0\}$. Si $Z$ est d'intérieur vide, l'ouvert $[0,1]\backslash Z$ est dense, la fonction
 continue $y_{0}^{\prime\prime} -c^{2}y_{0}$ y est nulle, donc nulle sur $[0,1]$ tout entier. On a alors $y_{0}^{\prime\prime} = c^{2}y_{0}$ sur $[0,1]$, si bien
-qpavueeremc $yxe^{0}$ teds $=$ t'éd $u$ cer$/$ i $c$ lra.efS $A$ oirma $=$ ue $\frac{1}{c}$ c $A$ o $ch$ n $c(h$ t $u$ r $($ a $c)$ i $x$ ree$)$ t $+ZBB$ c $=s$ o $h$ n$-($ t $c$ i $\frac{1}{c}$ e $x$ n $s)h$ t; $($ lu $u$ en$)$ rei(npàtoeurrntvdasalilgnensne $1$ og $+$ nlo $y$ t $b^{\prime 0}r^{2}$ aivl $=$ ipar $c$ l, $è^{2}$ s $yy)^{2 0}$, ddyooennsncte $y$ c $c_{0}o^{2}($ n $(x$ s $A)$ t $a^{2}=-$ nt $\frac{1}{c}B$ e $c^{2}$ e $h)$ t $\bigl(=$ l $c$ a $(x1$ r,e$-$ lcae $x$ tq $i_{0}$ o$)$ un $\bigr)$ i
-
-$0 0$
+que $y_{0}$ est de la forme $Ach(cx)+B sh(cx)$; le report dans $1+y_{0}^{\prime2} = c^{2}y_{0}^{2}$ donne $c^{2}(A^{2}-B^{2}) = 1$, ce qui
+permet d'écrire $A = \frac{1}{c} ch(u)$ et $B = -\frac{1}{c} sh(u)$ (à un signe global près), donc $y_{0}(x) = \frac{1}{c} ch\bigl(c(x - x_{0})\bigr)$
+avec $x_{0} = u/c$. Si au contraire $Z$ contient un intervalle non trivial, $y_{0}$ y est constante et la relation
 de la question 16 y impose $y_{0} \equiv 1/c$; un tel palier ne peut se raccorder de façon $\mathcal{C}^{2}$ à un arc de
 chaînette (la dérivée seconde vaudrait $0$ du côté du palier et $c /= 0$ de l'autre), donc $y_{0}$ est constante
 sur $[0,1]$ entier. Il reste donc deux possibilités : la chaînette $y_{0} = \frac{1}{c} ch(c(x - x_{0}))$ sur $[0,1]$, ou la
@@ -1080,7 +1119,8 @@ $\frac{d}{dx}(\partial f/\partial z) = 0$), ce qui rappelle que Beltrami est une
 et non un équivalent. Pour la chaînette, les conditions $y_{0}(0) = y_{0}(1) = 1$ donnent $x_{0} = 1/2$ par le
 calcul ci-dessus, et il reste l'équation $ch(c/2) = c$ d'inconnue $c > 0$ :
 
-$y_{0}(x) = \frac{1}{c} ch\bigl(c\bigl(x - \frac{1}{2}\bigr)\bigr),$ avec $ch\Bigl(\frac{c}{2}\Bigr) = c.$
+$\bigl( \bigl( \bigr)\bigr) \Bigl( \Bigr)$
+$y_{0}(x) = \frac{1}{c} ch c x - \frac{1}{2} ,$ avec $ch \frac{c}{2} = c.$
 
 Cette dernière équation admet exactement deux solutions strictement positives (l'étude de $c \mapsto$
 $ch(c/2) - c$, convexe, de dérivée $\frac{1}{2} sh(c/2) - 1$ s'annulant en un unique point, montre qu'elle décroît

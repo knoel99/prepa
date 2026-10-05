@@ -277,14 +277,15 @@ $E_{2/3}$ (pour qu'il ne soit pas oxydé), ce qui est impossible. $NO_{2}^{-}$ n
 et se dismute : il est à la fois oxydé en $NO_{3}^{-}$ et réduit en $NO$. En combinant une oxydation (2
 électrons cédés) et deux réductions (1 électron capté chacune) :
 
-$\Bigl\{NO_{2}^{-}\bigl( + H_{2 -}O -\rightarrow_{+}NO_{3 -}^{-}+ 2H^{+} + 2e^{-} \bigr)$
-
-$2 \times NO_{2} + 2H + e -\rightarrow NO + H_{2}O$
+$\Bigl\{ - - + -$
+$NO_{2} + H_{2}O -\rightarrow NO_{3} + 2H + 2e$
+$2 \times \bigl(NO_{2}^{-} + 2H^{+} + e^{-} -\rightarrow NO + H_{2}O\bigr)$
 
 $- + -$
 $\frac{3NO_{2} (aq) + 2H (aq) -\rightarrow NO_{3} (aq) + 2NO(g) + H_{2}O(\ell)}{- + -}$
 
-rséoaitc,tieonnfdaeisa **d** n **i** t **sm** ap **u** p **t** a **a** r **t** a **i** î **o** t **n** re(ll''iaoznotoexo $+$ nIiIuImse, $3$ ré $N$ p $O$ a $r_{2}$ tit $+$ e $2$ n $H+_{3}$ V $O$ et $\rightarrow+$ I $N$ I) $O$. $3 + 2NO(g) + 3H_{2}O$. C'est un $\square$ e
+soit, en faisant apparaître l'ion oxonium, $3NO_{2} + 2H_{3}O \rightarrow NO_{3} + 2NO(g) + 3H_{2}O$. C'est une
+réaction de **dismutation** (l'azote $+$ III se répartit en $+$ V et $+$ II). $\square$
 
 **Commentaire du correcteur.** Vérifier l'équilibrage avant d'encadrer : 6 atomes d'oxygène à
 gauche, $3 + 2 + 1 = 6$ à droite ; 2 hydrogènes de chaque côté ; charge $-3 + 2 = -1$ à gauche, $-1$ à
@@ -374,7 +375,8 @@ fil de W $\frac{I}{de, +)}$ ollaston platine
 ( **ano** générate( **c** u **a** r **thode**, $-$)
 
 sens du courant dans l'électrolyte
-$Ag \rightarrow$ (o $A$ xy $gd^{+}$ a $+$ tio $en^{-}$) $2$ (r $H$ é $d^{+}$ u $+$ ct $2$ io $en^{-}$) $\rightarrow H^{2}$
+$Ag \rightarrow Ag^{+} + e^{-} 2H^{+} + 2e^{-} \rightarrow H_{2}$
+(oxydation) (réduction)
 
 bain d'acide nitrique dilué ( $H^{+}, NO_{3}^{-}$)
 
@@ -487,8 +489,8 @@ puissance Joule dissipée dans la tranche. Les échanges latéraux avec l'air et
 négligés d'après l'énoncé : les seules faces d'échange sont les deux sections droites.
 Un développement au premier ordre donne $\Phi(x) - \Phi(x + dx) = -\frac{\partial\Phi}{\partial x} dx = -S\frac{\partial j_{x}}{\partial x-}dx$. La loi de
 
-Fourier, valable dans un solide isotrope de conductivité $\lambda$ uniforme, s'écrit $\vec{\jmath} = -\lambda g-ra\rightarrow dT$, soit ici
-
+$-\rightarrow$
+Fourier, valable dans un solide isotrope de conductivité $\lambda$ uniforme, s'écrit $\vec{\jmath} = -\lambda gradT$, soit ici
 $j_{x} = -\lambda \frac{\partial T}{\partial x}$, d'où
 
 $-S\frac{\partial j_{x}}{\partial x} = \lambda S \frac{\partial^{2}T}{\partial x^{2}}.$
@@ -607,7 +609,10 @@ sommet. Une parabole « à main levée » sans graduation ni valeur du maximum n
 d'abord $J$.
 **Rédaction.**
 
-$\langle\theta_{hc}\rangle = \frac{1}{2L} \int_{-L}^{L} \frac{J}{2}(L^{2} - x^{2})dx = \frac{J}{4L} \bigl[L^{2}x - \frac{x^{3}}{3}\bigr]_{-L}^{L} = \frac{J}{4L} \cdot \frac{4L^{3}}{3},$
+$2 2 \bigl[ 2 \bigr]^{L}$
+$\langle\theta_{hc}\rangle = \frac{1}{2L} \int_{-L}^{L} \frac{J}{2}(L - x )dx = \frac{J}{4L} L x - \frac{x^{3}}{3} = \frac{J}{4L} \cdot \frac{4L^{3}}{3},$
+
+$-L$
 
 $2 2$
 $\langle\theta_{hc}\rangle = \frac{JL^{2}}{3} = \frac{\rho_{0}I_{0}L}{3\lambda S^{2}} = \frac{2}{3} \theta_{max}$
@@ -675,7 +680,9 @@ $\Phi = G_{c}\bigl(\theta_{ec}(0) - \theta_{1}\bigr)$ et $\Phi = G_{e} \theta_{1
 
 En éliminant $\theta_{1} = \Phi/G_{e}$ dans la première :
 
-$\Phi\bigl(1 + \frac{G_{c}}{G_{e}}\bigr) = G_{c} \theta_{ec}(0) =\Rightarrow \Phi = \frac{1}{+}_{\frac{1}{G_{c}} \frac{1}{G_{e}}} \theta_{ec}(0).$
+$\bigl( \bigr)$
+$\Phi 1 + \frac{G_{c}}{G_{e}} = G_{c} \theta_{ec}(0) =\Rightarrow \Phi = \frac{1}{+} \theta_{ec}(0).$
+$\frac{1}{G_{c}} \frac{1}{G_{e}}$
 
 Le flux est donc bien proportionnel à $\theta_{ec}(0)$, $\Phi = G\theta_{ec}(0)$, avec, en reportant $G_{e} = 2\pi\lambda_{e}b$ :
 
@@ -687,7 +694,8 @@ parce que le même flux traverse les deux éléments. $\square$
 filament $\theta_{ec}(0)$ en $x = 0$
 
 $\Phi G_{c}$ (contact)
-$\frac{0}{T_{1} b}T \rightarrow T$ à l'infini
+$T \rightarrow T$ à l'infini
+$\frac{0}{T_{1} b}$
 
 échantillon, $\lambda_{e} G_{e} = 2\pi\lambda_{e}b$
 
@@ -768,10 +776,12 @@ $-\frac{J}{2}L^{2} + uD + D = 0 =\Rightarrow D = \frac{J}{2} \frac{L^{2}}{1 + u}
 
 D'où, pour $x > 0$ :
 
-$\theta_{ec}(x) = \frac{J}{2} \bigl(-x^{2} + \frac{u}{1 + u} Lx + \frac{L^{2}}{1 + u}\bigr)$ avec $u = \frac{GL}{2\lambda S}$
+$\theta_{ec}(x) = \frac{J}{2} -x + \frac{u}{1 + u} Lx + \frac{L^{2}}{1 + u}$ avec $u = \frac{GL}{2\lambda S}$
+$\bigl( 2 \bigr)$
 
-Vérifications. (a) $\theta_{ec}^{\prime\prime} = -J \checkmark$; (b) en $x = L$ : $\frac{J}{2}\bigl( - L^{2} +_{2}\frac{uL^{2}}{1+u}_{2}+ \frac{L^{2}}{1+u}\bigr) = \frac{J}{2}L^{2}\bigl( - 1 + \frac{u+1}{1+u}\bigr) = 0 \checkmark$; (c)
-s $[G$ i $uL/\rightarrow(\lambda0S)$ ($]$ c $=$ ont $W$ ac $\cdot$ t $K$ c $o_{-}u_{1}$ p $\cdot$ é $m$, $/G(W\rightarrow\cdot0m)_{-}o_{1}$ n $\cdot$ r $K$ e $t_{-}$ r $o_{1}$ u $\cdot$ v $me_{2}\theta)_{e}=_{c}=1 \checkmark\frac{J}{2}($. $L - x ) = \theta_{hc} \checkmark$; (d) $u$ est sans dimension $\square$:
+Vérifications. (a) $\theta_{ec}^{\prime\prime} = -J \checkmark$; (b) en $x = L$ : $\frac{J}{2}\bigl( - L^{2} + \frac{uL^{2}}{1+u} + \frac{L^{2}}{1+u}\bigr) = \frac{J}{2}L^{2}\bigl( - 1 + \frac{u+1}{1+u}\bigr) = 0 \checkmark$; (c)
+si $u \rightarrow 0$ (contact coupé, $G \rightarrow 0$) on retrouve $\theta_{ec} = \frac{J}{2}(L^{2} - x^{2}) = \theta_{hc} \checkmark$; (d) $u$ est sans dimension :
+$[GL/(\lambda S)] = W \cdot K^{-1} \cdot m/(W \cdot m^{-1} \cdot K^{-1} \cdot m^{2}) = 1 \checkmark$. $\square$
 
 **Commentaire du correcteur.** La vérification (c) est le meilleur garde-fou : à contact rompu,
 la solution doit redonner exactement le profil hors contact. La question est un « en déduire que »
@@ -790,7 +800,8 @@ $x_{m} = \frac{uL}{2(1 + u)} \in ]0,L/2[.$
 
 Valeurs remarquables :
 
-$\theta_{ec}(0) = \frac{JL^{2}}{2(1 + u)} < \theta_{hc}(0) = \frac{JL^{2}}{2}, \theta_{ec}(x_{m}) = \frac{JL^{2}}{2} \bigl[\frac{1}{1 + u} + \frac{u^{2}}{4(1 + u)^{2}}\bigr], \theta_{ec}(L) = 0.$
+$\theta_{ec}(0) = \frac{JL^{2}}{2(1 + u)} < \theta_{hc}(0) = \frac{JL^{2}}{2}, \theta_{ec}(x_{m}) = \frac{JL^{2}}{2} \frac{1}{1 + u} + \frac{u^{2}}{4(1 + u)^{2}} , \theta_{ec}(L) = 0.$
+$\bigl[ \bigr]$
 
 Le problème est symétrique par rapport à $x = 0$ (les deux moitiés jouent le même rôle), donc $\theta_{ec}$
 est **paire** ; mais sa dérivée est discontinue en $0$ ( $\theta_{ec}^{\prime}(0^{\pm}) = \pm\frac{J}{2} \frac{uL}{1+u}$) : le profil présente un **point**
@@ -830,7 +841,8 @@ croire que le maximum reste en $x = 0$.
 fonction affine.
 **Rédaction.** Pour $x > 0$, avec Q16 et Q23 :
 
-$\Delta\theta(x) = \frac{J}{2} \bigl(-x^{2} + \frac{u}{1 + u}Lx + \frac{L^{2}}{1 + u}\bigr) - \frac{J}{2}\bigl(L^{2} - x^{2}\bigr) = \frac{J}{2} \bigl(\frac{u}{1 + u}Lx + \frac{L^{2}}{1 + u} - L^{2}\bigr).$
+$\Delta\theta(x) = \frac{J}{2} -x + \frac{u}{1 + u}Lx + \frac{L^{2}}{1 + u} - \frac{J}{2}\bigl(L - x \bigr) = \frac{J}{2} \frac{u}{1 + u}Lx + \frac{L^{2}}{1 + u} - L .$
+$\bigl( 2 \bigr) 2 2 \bigl( 2\bigr)$
 
 Or $\frac{L^{2}}{1 + u} - L^{2} = -\frac{u}{1 + u}L^{2}$, d'où
 
@@ -853,7 +865,10 @@ rapport avec $\langle\theta_{hc}\rangle = JL^{2}/3$ (Q18).
 
 **Rédaction.** $\Delta\theta$ étant paire,
 
-$\langle\Delta\theta\rangle = \frac{1}{2L} \int_{-L}^{L} \Delta\theta dx = \frac{1}{L} \int_{0}^{L} \frac{J}{2} \frac{u}{1 + u}L(x - L)dx = \frac{J}{2} \frac{u}{1 + u} \bigl[\frac{x^{2}}{2} - Lx\bigr]_{0}^{L} = \frac{J}{2} \frac{u}{1 + u} \bigl(-\frac{L^{2}}{2}\bigr),$
+$\bigl[ \bigr]^{L} \bigl( \bigr)$
+$\langle\Delta\theta\rangle = \frac{1}{2L} \int_{-L}^{L} \Delta\theta dx = \frac{1}{L} \int_{0}^{L} \frac{J}{2} \frac{u}{1 + u}L(x - L)dx = \frac{J}{2} \frac{u}{1 + u} \frac{x^{2}}{2} - Lx = \frac{J}{2} \frac{u}{1 + u} -\frac{L^{2}}{2} ,$
+
+$0$
 
 $\langle\Delta\theta\rangle = - \frac{JL^{2}}{4} \frac{u}{1 + u} < 0$
 
@@ -861,11 +876,13 @@ En rapportant à $\langle\theta_{hc}\rangle = \frac{JL^{2}}{3}$ (Q18), les grand
 
 $\frac{\vert\langle\Delta\theta\rangle\vert}{\langle\theta_{hc}\rangle} = \frac{JL^{2}u/[4(1 + u)]}{JL^{2}/3} = \frac{3}{4} \frac{u}{1 + u}$
 
-Cesettt **b** e **or** f **n** o **é** nc **p** t **a** io **r** n $75$ de $\%u$, cqruoeîltledequ $0$ e(scoointtlaactqunaulli,té $u$ d $=$ u $0$ c)onàt $3$ a$/$ c $4$ t.(contact parfait, $u \rightarrow \infty$) : le signal relat $\square$ if
+Cette fonction de $u$ croît de $0$ (contact nul, $u = 0$) à $3/4$ (contact parfait, $u \rightarrow \infty$) : le signal relatif
+est **borné par** $75 \%$, quelle que soit la qualité du contact. $\square$
 
 **Commentaire du correcteur.** Le résultat remarquable est que le rapport ne dépend que de
 $u$ : ni de $I_{0}$, ni de $L$, ni de la résistivité. C'est ce qui rend la figure 5 de l'énoncé universelle et
-leexpcolonittraôblleeneantuQr2el8;—obitlenfairutunlerdaiprpeoerxtpsluicpitéermieuenrtà. $3$ V$/$ é $4$ risfiiegrnalelesrdaietuuxnleimeirtreesur(. $u \rightarrow 0$ et $u \rightarrow \infty$) est
+exploitable en Q28 — il faut le dire explicitement. Vérifier les deux limites ( $u \rightarrow 0$ et $u \rightarrow \infty$) est
+le contrôle naturel ; obtenir un rapport supérieur à $3/4$ signalerait une erreur.
 
 **Question 27**
 
@@ -893,7 +910,9 @@ Elle est en revanche très discriminante entre $0,02$ et $2 W \cdot m^{-1} \cdot
 où $G_{e} \lesssim G_{c}$. $\square$
 
 **Commentaire du correcteur.** L'explication doit être menée sur les résistances en série et non
-pdnaieffrdéureenmnvtasan.gduUeenp«easrçéappsooauntrsuqeruecoh»iiffl:erécse'ie,gsnctoa $1$ ml$/$ em $G$ s $t^{e}$ e $\rightarrow$ gcri-ad $0$ nedqs,suumisf,aaivistaudptiosumpraiqreuauoîxtirqeilu $\lambda$'e $u^{e}$ sntdelaer $u$ gm.uêmPmieèengtepqdouuearlleidtcaetutuirxfe. m: al'téénroianucxé
+par un vague « ça sature » : c'est $1/G_{e} \rightarrow 0$ qui fait disparaître $\lambda_{e}$ de $u$. Piège de lecture : l'énoncé
+ne demande pas pourquoi le signal est grand, mais pourquoi il est le même pour deux matériaux
+différents. Une réponse chiffrée, comme ci-dessus, vaut mieux qu'un argument qualitatif.
 
 **Question 28 (question à prise d'initiative)**
 
@@ -939,11 +958,11 @@ $0.5$ modèle : $b = 2,8 \mu m$, $G_{c} = 1,3 \cdot 10^{-5}$ W/K
 mesures relevées sur la figure 5
 $\rangle_{c} 0.4$ saturation $r\infty$
 $h$
-$\langle\vert\rangle\theta/ 0.3$
-
+$\langle\theta/ 0.3$
+$\vert\rangle$
 $\theta$
-$\langle\vert\Delta 0.2$
-
+$\langle\Delta 0.2$
+$\vert$
 $0.1$
 
 $0 -_{1} 0 1 2$
@@ -985,7 +1004,8 @@ $t_{erm}\{_{e}\}_{c}\{_{on}\}_{tinu} t_{erm}\{_{e à la}\}_{p}\{_{ulsation}\}_{2
 Les deux contributions ont la même amplitude, égale à la moitié de la puissance linéique du régime
 continu de la partie B. L'équation de la diffusion thermique (Q13) devient donc
 
-$\mu cS \frac{\partial T}{\partial t} = \lambda S \frac{\partial^{2}T}{\partial x^{2}} + \frac{\rho_{0}I_{0}}{2S}^{2}\bigl[1 + cos(2\omega t)\bigr]$
+$2$
+$\mu cS \frac{\partial T}{\partial t} = \lambda S \frac{\partial^{2}T}{\partial x^{2}} + \frac{\rho_{0}I_{0}}{2S}\bigl[1 + cos(2\omega t)\bigr]$
 
 ou, en divisant par $\lambda S$ et en faisant apparaître $J = \rho_{0}I_{0}^{2}/(\lambda S^{2})$ et $\theta = T - T_{0}$ :
 
@@ -1038,7 +1058,8 @@ $\langle\theta\rangle(t) = \langle\theta_{DC}\rangle + \bigl\langle\theta_{AC}(x
 
 D'où, avec $R_{p}(t) = R_{0}\bigl(1 + a\langle\theta\rangle(t)\bigr)$ :
 
-$R_{p}(t) = R_{0}\Bigl[1 + a\langle\theta_{DC}\rangle + a\langle\theta_{AC}\rangle cos(2\omega t + \phi)\Bigr]$
+$\Bigl[ \Bigr]$
+$R_{p}(t) = R_{0} 1 + a\langle\theta_{DC}\rangle + a\langle\theta_{AC}\rangle cos(2\omega t + \phi)$
 
 La résistance de la pointe oscille donc à la pulsation $2\omega$ autour de la valeur moyenne $R_{0}(1+a\langle\theta_{DC}\rangle)$.
 $\square$
@@ -1056,7 +1077,8 @@ linéarisation de $cos(2\omega t + \phi)cos(\omega t)$ fait apparaître $\omega$
 méthode.
 **Rédaction.** La tension aux bornes de la pointe vaut $u(t) = R_{p}(t)i(t)$ :
 
-$u(t) = R_{0}\Bigl[1 + a\langle\theta_{DC}\rangle + a\langle\theta_{AC}\rangle cos(2\omega t + \phi)\Bigr]I_{0} cos(\omega t).$
+$\Bigl[ \Bigr]$
+$u(t) = R_{0} 1 + a\langle\theta_{DC}\rangle + a\langle\theta_{AC}\rangle cos(2\omega t + \phi) I_{0} cos(\omega t).$
 
 Le produit se linéarise par $cospcosq = \frac{1}{2}[cos(p + q) + cos(p - q)]$ :
 
@@ -1078,17 +1100,17 @@ l'échauffement alternatif sur la puissance Joule qui l'engendre. $\square$
 
 **Commentaire du correcteur.** Trois points de contrôle. (i) $U_{3\omega}$ porte un facteur $\frac{1}{2}$ issu
 de la linéarisation ; l'oublier fausse d'un facteur 2 la détermination de $R$ en Q37 et Q42. (ii)
-ll $U$ a' $o^{3}n^{\omega}$ fig $\propto$ pueru $Ie^{0}$ t6 $\times$ é,ce $J$ rtir $\propto$ leee $I$ sn $i^{3 0}$ gtnrpeaul $\phi$ iesrqeupter $\varphi$ o $\langle$ u $\theta v^{A}e^{C}$ »q $\rangle$:u $\propto$ l'ao $J$ nré $\propto$ apco $I$ o $n^{2 0}$ mse:pecrs'iestsllte'éeggxraaalciptthée,em.àe(nciotiin)cdeLitq'iéuonenojnduc'saétvidofieiermlp'aornrisddeolen«ncoléaeurr $\vert$ ae $U$ ln $a^{3}t^{\omega}$ tic$/$ oo $I$ n $m^{3 0}\vert$ qmudeee
-
-$3\omega$
+$U_{3\omega} \propto I_{0} \times J \propto I_{0}^{3}$ puisque $\langle\theta_{AC}\rangle \propto J \propto I_{0}^{2}$ : c'est exactement ce que justifie l'ordonnée $\vert U_{3\omega}/I_{0}^{3}\vert$ de
+la figure 6, et le signaler prouve qu'on a compris le graphe. (iii) L'énoncé demande « la relation que
+l'on peut écrire entre $\phi$ et $\varphi_{3\omega}$ » : la réponse est l'égalité, à condition d'avoir pris le courant comme
 référence de phase — ce qu'il faut dire.
 
 **Question 33**
 
-**S** $\mathfrak{R}$ **t** $\mathfrak{e}$ **r** $\bigl(a_{\frac{\theta}{t}}t_{A}é_{C}$ **g** $($ **i** $x$ **e**$)$**.** $e2$ P $j\omega$ as $t\bigr)$ sedraenns nl'oéqtautaitoinoncodme plaleQxe29p,oeutridlaensteiufileer pleasrttieermaletseronsacitlilvaent:ss(ulabsptaitrutieerc $\theta$ on $=$ tin $\theta^{D}$ u $e^{C}($ é $x$ ta$)$ n $+$ t
-
-déjà raitée en Q30). $\bigl( 2_{j\omega t}\bigr)$
-**Rédaction.** Reportons $\theta(x,t) = \theta_{DC}(x) + \mathfrak{R}\mathfrak{e} \theta_{AC}(x)e$ dans
+**Stratégie.** Passer en notation complexe pour la seule partie alternative : substituer $\theta = \theta_{DC}(x) +$
+$\mathfrak{R}\mathfrak{e}\bigl(_{\frac{\theta}{t}^{AC}}(x)e^{2j\omega t}\bigr)$ dans l'équation de la Q29, et identifier les termes oscillants (la partie continue étant
+déjà raitée en Q30).
+**Rédaction.** Reportons $\theta(x,t) = \theta_{DC}(x) + \mathfrak{R}\mathfrak{e}\bigl(\theta_{AC}(x)e^{2j\omega t}\bigr)$ dans
 
 $\mu c \frac{\partial\theta}{\partial t} = \lambda \frac{\partial^{2}\theta}{\partial x^{2}} + \frac{\lambda J}{2}\bigl[1 + cos(2\omega t)\bigr].$
 
@@ -1105,9 +1127,10 @@ $\frac{d A_{C}}{d 2}\frac{\theta}{x} - m \theta_{AC}(x) = -\frac{J}{2}, m = 2j\o
 
 $\square$
 
-s $su_{-}b_{1}$ t **C** $\cdot$ il **o** $J$ it **m** é $\cdot m$ **m**$:_{-}e_{3}$ **n** c $\cdot$ **t**' $K$ e **a** s $i_{-}$ t $r_{1}$ **e**$/$ la $(W$ **d** p **u** u $\cdot$ l $m$ s **c** $a_{-}$ **o** $t_{1}$ **r** io **r** $\cdot$ n **e** $Kc_{-}$ **t** th $e_{1}$ e **u**$)$ r **r** m $=$**.** iquLe,a dsouub,bsdtleiotnudcteionceel $\partial$ ls $e^{t}$ t d $\rightarrow$ uenc $2$ ol $j$ u' $\omega$ irnavn(eetr.tse ndoC'nuonne $j$ tr $\omega$ ôl)olenegs:uteu $[l_{\frac{m}{r}}$'u $n^{2}$—$]$ iqul $=$ ae
-
-$\frac{m^{-2} \checkmark}{\lambda/(\omega\mu c)} \frac{m}{ct} \surd\frac{bi}{2}$
+**Commentaire du correcteur.** La substitution $\partial_{t} \rightarrow 2j\omega$ (et non $j\omega$) est l'unique
+subtilité : c'est la pulsation thermique, double de celle du courant. Contrôle : $[_{\frac{m}{r}}^{2}] =$
+$\frac{m^{-2} \checkmark}{\lambda/(\omega\mu c)} \frac{bi}{2}$
+$s^{-1} \cdot J \cdot m^{-3} \cdot K^{-1}/(W \cdot m^{-1} \cdot K^{-1}) =$ , donc $\frac{m}{ct}$ est $\surd$ en l'inverse d'une longueu — la
 longueur de diffusion thermique $\delta = \surd$ , à un fa eur près.
 
 **Question 34**
@@ -1126,7 +1149,8 @@ $\frac{J}{2m^{2}} + \alpha e^{mL} + \beta e^{-mL} = 0, \frac{J}{2m^{2}} + \alpha
 La différence donne $(\alpha-\beta)(e^{mL} -e^{-mL}) = 0$, donc $\alpha = \beta$ (pour $\omega /= 0$, $e^{mL} /= e^{-mL}$) — la solution
 est paire, comme le problème. La somme donne alors $\alpha = -\frac{J}{2m^{2}} \frac{1}{e^{mL} + e^{-mL}}$, d'où
 
-$\theta_{AC}(x) = \frac{J}{2m^{2}} \bigl(1 - \frac{e x + e^{-} x}{e L + e^{-} L}^{\frac{m}{m} \frac{m}{m}}\bigr)$
+$\theta_{AC}(x) = \frac{J}{2m^{2}} 1 - \frac{e x + e^{-} x}{e L + e^{-} L}$
+$\bigl( \frac{m}{m} \frac{m}{m} \bigr)$
 
 qui est bien l'expression annoncée par l'énoncé. $\square$
 
@@ -1140,9 +1164,13 @@ plus 1 au centre, l'échauffement alternatif est maximal au milieu comme le cont
 **Stratégie.** Intégrer l'expression de la Q34 sur $[-L,L]$ ; seule l'intégrale des exponentielles demande
 un calcul, et elle fait apparaître la tangente hyperbolique.
 **Rédaction.**
-$\int_{-L}^{L} \bigl(e^{mx} + e^{-mx}\bigr)dx = \bigl[\frac{e^{mx} - e^{-mx}}{m}\bigr]_{-L}^{L} = \frac{2\bigl(e^{mL} - e^{-mL}\bigr)}{m}.$
+$m_{x} -_{mx} \bigl[ \bigr]^{L}$
+$\int_{-L}^{L} \bigl(e + e \bigr)dx = \frac{e^{mx} - e^{-mx}}{m} = \frac{2\bigl(e^{mL} - e^{-mL}\bigr)}{m}.$
 
-D'où $\langle\theta_{AC}\rangle = \frac{1}{2L} \int^{L} \theta_{AC}(x)dx = \frac{J}{2m^{2}} \bigl(1 - \frac{1}{2L} \cdot \frac{2}{m} \cdot \frac{e L - e^{-} L}{e L + e^{-} L}^{\frac{m}{m} \frac{m}{m}}\bigr),$
+$-L$
+D'où
+$\langle\theta_{AC}\rangle = \frac{1}{2L} \int^{L} \theta_{AC}(x)dx = \frac{J}{2m^{2}} 1 - \frac{1}{2L} \cdot \frac{2}{m} \cdot \frac{e L - e^{-} L}{e L + e^{-} L} ,$
+$\bigl( \frac{m}{m} \frac{m}{m} \bigr)$
 
 $\frac{-L}{\bigl( \bigr) \bigl( \bigr)}$
 $\langle\theta_{AC}\rangle = \frac{J}{2m^{2}} 1 - \frac{1}{mL} \frac{e L - e^{-} L}{e L + e^{-} L} = \frac{J}{2m^{2}} 1 - \frac{tanh( L)}{m}\frac{m}{L}$
@@ -1152,27 +1180,30 @@ $\square$
 
 **Commentaire du correcteur.** On garde l'écriture en exponentielles, celle de l'énoncé : elle
 permet d'utiliser le développement limité de la Q36 sans détour, et évite d'invoquer une fonction
-$0$ h,ypceerqbuoilicqoumepde'anrsgeulme e $1$ n$/$ t $mc_{2}$ omdipvleerxgee.ntC—ontlraôlleimdietecobhaésrseenfcreéq:ulaenpcaereenstthfiènsiee,tecnodmvmeerse $0$ llequdaonitdl' $m$ êt $L$ re $\rightarrow$.
+hyperbolique d'argument complexe. Contrôle de cohérence : la parenthèse tend vers $0$ quand $mL \rightarrow$
+$0$, ce qui compense le $1/m^{2}$ divergent — la limite basse fréquence est finie, comme elle doit l'être.
 
 **Question 36**
 
 **Coquille de l'énoncé.** Le développement limité fourni, $\frac{e^{x}-e^{-x}}{e^{x}+e^{-x}} = x - \frac{x^{3}}{6} + o(x^{3})$, est erroné : le
 coefficient du terme cubique vaut $-\frac{1}{3}$ et non $-\frac{1}{6}$. En effet
 
-$\frac{e^{x} - e^{-x}}{e^{x} + e^{-x}} = x + \frac{x^{3}}{6} + o(x_{2}^{3}) = \bigl(x + \frac{x^{3}}{6}\bigr)\bigl(1 - \frac{x^{2}}{2}\bigr) + o(x^{3}) = x - \frac{x^{3}}{3} + o(x^{3}).$
-
-$1 + \frac{x^{2}}{2} + o(x )$
+$x + \frac{x^{3}}{6} + o(x^{3}) \bigl( \bigr)\bigl( \bigr) 3 3$
+$\frac{e^{x} - e^{-x}}{e^{x} + e^{-x}} = = x + \frac{x^{3}}{6} 1 - \frac{x^{2}}{2} + o(x ) = x - \frac{x^{3}}{3} + o(x ).$
+$1 + \frac{x^{2}}{2} + o(x^{2})$
 
 La résolution ci-dessous utilise le développement correct ; une vérification physique indépendante en
 confirme le résultat.
-où l **S** e **t** t **r** e **a** rm **té** e **gi** d **e** o**.** mBinaassnetsafprépqaureanîtc,elsessigdneuifixep $\vert_{\frac{m}{re}}L$ m $\vert$ ie $\ll$ rs $1$ or:dorensdséevceolompppeenlsaapnat.renthèse de la Q35 à l'ordre
-
+**Stratégie.** Basses fréquences signifie $\vert_{\frac{m}{re}}L\vert \ll 1$ : on développe la parenthèse de la Q35 à l'ordre
+où le terme dominant apparaît, les deux p miers ordres se compensant.
 **Rédaction.** Posons $y = mL$, avec $\vert y\vert \rightarrow 0$ quand $\omega \rightarrow 0$. Alors
 
-$\frac{1}{y} \frac{e^{y} - e^{-y}}{e^{y} + e^{-y}} = \frac{1}{y} \bigl(y - \frac{y^{3}}{3} + o(y^{3})\bigr) = 1 - \frac{y^{2}}{3} + o(y^{2}),$
+$\frac{1}{y} \frac{e^{y} - e^{-y}}{e^{y} + e^{-y}} = \frac{1}{y} y - \frac{y^{3}}{3} + o(y ) = 1 - \frac{y^{2}}{3} + o(y ),$
+$\bigl( 3 \bigr) 2$
 
-d'où $\bigl( 2 2 \bigr)$
+d'où
 $\langle\theta_{AC}\rangle = \frac{J}{2m^{2}} \frac{m^{2}L^{2}}{3} + o(m L ) --_{\omega}-_{\rightarrow}-_{0}\rightarrow \frac{JL^{2}}{6}.$
+$\bigl( 2 2 \bigr)$
 
 La limite est réelle et positive : $\langle\theta_{AC}\rangle \rightarrow JL^{2}/6$ et $\phi \rightarrow 0$. En reportant dans la Q32 :
 
@@ -1206,7 +1237,8 @@ $2 2 2 3 3 2 3 3$
 $U_{3\omega,BF} = \frac{aI_{0}L}{12} \cdot \frac{2\rho_{0}L}{S} \cdot \frac{\rho_{0}I_{0}}{\lambda S^{2}} = \frac{a\rho_{0} I_{0} L}{6\lambda S^{3}} = \frac{a\rho_{0} I_{0} L}{6\pi^{3}\lambda R^{6}}.$
 
 D'où
-$R = \bigl(\frac{a\rho_{0} I_{0} L}{6\pi^{3} \lambda U_{3\omega,BF}}^{2 3 3}\bigr)^{1/6}$
+$\bigl( 2 3 3 \bigr)^{1/6}$
+$R = \frac{a\rho_{0} I_{0} L}{6\pi^{3} \lambda U_{3\omega,BF}}$
 
 Contrôles. (i) $U_{3\omega,BF} \propto I_{0}^{3}$, donc $R$ ne dépend pas de $I_{0}$ : la mesure est indépendante du courant
 choisi, c'est bien ce que suppose la figure 6 en portant $U_{3\omega}/I_{0}^{3}$. (ii) $R$ décroît quand $U_{3\omega,BF}$ croît :
@@ -1221,12 +1253,13 @@ y sont tous deux enfouis.
 
 **Question 38**
 
-d **S** e **tr** m **at** o **é** d **g** u **ie** le**.** 1H,audtoenscfrléequteernmcees csoigrnreificteif $\vert_{\frac{m}{e}}$ n $L\vert1\gg/(m1 L$: $)$ latteanndgevnetreshzyépreor,beotliqiluenteenredstveerqsuuenelacosnoslutatniotne
-
+**Stratégie.** Hautes fréquences signifie $\vert_{\frac{m}{e}}L\vert \gg 1$ : la tangente hyperbolique tend vers une constante
+de module 1, donc le terme correctif n $1/(mL)$ tend vers zéro, et il ne reste que la solution
 particulière.
 **Rédaction.** Quand $\omega \rightarrow \infty$, $\vert m\vert \rightarrow \infty$ et
 
-$\vert\frac{1}{mL} \frac{e L - e^{-} L}{e L + e^{-} L}^{\frac{m}{m} \frac{m}{m}}\vert \leqslant \frac{C}{\vert m\vert L} -\rightarrow 0$
+$\vert\frac{1}{mL} \frac{e L - e^{-} L}{e L + e^{-} L}\vert \leqslant \frac{C}{\vert m\vert L} -\rightarrow 0$
+$\frac{m}{m} \frac{m}{m}$
 
 (le quotient d'exponentielles reste borné, sa limite étant de module 1 puisque $\mathfrak{R}\mathfrak{e}(m) > 0$). Il reste
 
@@ -1311,7 +1344,8 @@ sont du bon ordre de grandeur pour la géométrie nominale.
 **Rédaction.** Relevés sur la figure 6 (les valeurs sont lues sur les graduations logarithmiques) :
 
 $f$ (Hz) 2 10 100 300 1000 10000
-$\vert AUr^{3}g^{\omega}(/UI_{3\omega}^{3 0}\vert/$ ( $IV_{3 0}\cdot)$ A $(_{\circ}^{-})^{3}$) 206 $-$ 2 $5$ 5 $-2$ 2 $6$ 3 $-5$ 1 $5$ 5 $-$ 5 $7$, $7$ 7 $-$ 0, $9$ 63 $4$
+$\vert U_{3\omega}/I_{0}^{3}\vert$ (V $\cdot A^{-3}$) 26 25 23 15 5,7 0,63
+$Arg(U_{3\omega}/I_{0}^{3}) (^{\circ}$) 0 $-5 -26 -55 -77 -94$
 
 (a) Régime basses fréquences. Entre $2$ et $100$ Hz l'amplitude varie de moins de $10 \%$ : c'est bien
 un plateau, conformément à la Q36 qui prévoit une limite finie indépendante de $\omega$. La phase y est
@@ -1354,8 +1388,8 @@ plateau $U_{3\omega,BF}/I_{0}^{3} = 25,5f^{c} \simeq 2,3 \cdot 10^{2}$ Hz
 $3$)
 $-$
 $\cdot$ A $10^{1}$
-$3\vert$ V $(_{0}$
-
+V(
+$3\vert_{0}$
 $I$
 $/_{\omega}$
 $3$ pente $-1$
@@ -1415,7 +1449,8 @@ $\frac{L \simeq 1,2 \times 10 m = 1,2 \times 10 \mu m}{a valeur nominale 100 \mu
 soit environ $15 \%$ de plus que l
 Rayon $R$. La Q37, écrite avec la grandeur portée en ordonnée sur la figure 6, $K \equiv U_{3\omega,BF}/I_{0}^{3} =$
 $25,5 V \cdot A^{-3}$ :
-$R = \bigl(\frac{a\rho_{0} L}{6\pi^{3}\lambda K}^{2 3}\bigr)^{1/6} .$
+$\bigl( 2 3 \bigr)^{1/6}$
+$R = \frac{a\rho_{0} L}{6\pi^{3}\lambda K} .$
 
 Numériquement, avec $L = 1,15 \times 10^{-4}$ m donc $L^{3} = 1,52 \times 10^{-12} m^{3}$ :
 
@@ -1531,14 +1566,15 @@ fait par $e = (R_{2} + R_{p})i$, une substitution qui doit être écrite.
 terme constant et un terme à $2\omega$ ; le produit par $i(t)$ engendre un fondamental (issu des deux)
 et une harmonique 3 (issue du seul terme à $2\omega$). Le fondamental est énorme tant que le terme
 constant subsiste : on annule ce terme constant en équilibrant le pont à la température moyenne de
-fonctionnement. $\bigl[ \bigr]$
-**Rédaction.** Avec $R_{p}(t) = R_{0} 1 + a\langle\theta_{DC}\rangle + a\langle\theta_{AC}\rangle cos(2\omega t + \phi)$ (Q31), posons
+fonctionnement.
+**Rédaction.** Avec $R_{p}(t) = R_{0}\bigl[1 + a\langle\theta_{DC}\rangle + a\langle\theta_{AC}\rangle cos(2\omega t + \phi)\bigr]$ (Q31), posons
 
 $\mathcal{R} \equiv R_{1}R_{0}\bigl(1 + a\langle\theta_{DC}\rangle\bigr) - R_{2}R_{c}$ (partie constante du numérateur).
 
 Alors, avec $i(t) = I_{0} cos\omega t$ et la linéarisation de la Q32,
 
-$v(t) = \frac{I_{0}}{R_{c} + R_{1}} \bigl[\mathcal{R}cos\omega t + \frac{aR_{1}R_{0}\langle\theta_{AC}\rangle}{2}\Bigl(cos(\omega t + \phi) + cos(3\omega t + \phi)\Bigr)\bigr].$
+$\bigl[ \Bigl( \Bigr)\bigr]$
+$v(t) = \frac{I_{0}}{R_{c} + R_{1}} \mathcal{R}cos\omega t + \frac{aR_{1}R_{0}\langle\theta_{AC}\rangle}{2} cos(\omega t + \phi) + cos(3\omega t + \phi) .$
 
 Les amplitudes des deux harmoniques utiles valent donc
 
@@ -1548,7 +1584,8 @@ Tant que $\mathcal{R}$ est de l'ordre de $R_{1}R_{0}$, on retrouve le rapport $V
 l'énoncé. Pour ramener ce rapport à l'unité, il faut et il suffit d'annuler $\mathcal{R}$, c'est-à-dire d' **équilibrer**
 **le pont à la température moyenne de fonctionnement** :
 
-$\mathcal{R} = 0 \Leftarrow\Rightarrow R_{c} = \frac{R_{1}R_{0} 1 + a\langle\theta_{DC}\rangle}{R_{2}}\bigl( \bigr)$
+$\bigl( \bigr)$
+$\mathcal{R} = 0 \Leftarrow\Rightarrow R_{c} = \frac{R_{1}R_{0} 1 + a\langle\theta_{DC}\rangle}{R_{2}}$
 
 Il reste alors $V_{\omega} = V_{3\omega}$ exactement : le fondamental résiduel, engendré par le battement entre
 l'oscillation thermique à $2\omega$ et le courant à $\omega$, ne peut pas être supprimé — mais il est du même
