@@ -30,12 +30,19 @@ from rest_framework.throttling import AnonRateThrottle, UserRateThrottle
 from rest_framework.views import APIView
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
-from .models import DiscussionMessage, DiscussionThread, ancre_question_valide
+from .models import (
+    DiscussionMessage,
+    DiscussionThread,
+    ModificationHumaine,
+    ancre_question_valide,
+)
 from .permissions import AuteurOuStaff, LectureOuverteEcritureCompte, StaffSeulement
 from .serializers import (
     MessageCreationSerializer,
     MessageSerializer,
     MessageStaffSerializer,
+    ModificationCreationSerializer,
+    ModificationSerializer,
     SignalementSerializer,
     ThreadCreationSerializer,
     ThreadSerializer,
@@ -155,6 +162,27 @@ class FilsEpreuveView(_VueDiscussion, generics.ListCreateAPIView):
             )
         fil.nb_messages = 1
         return Response(ThreadSerializer(fil).data, status=status.HTTP_201_CREATED)
+
+
+class ModificationsEpreuveView(_VueDiscussion, APIView):
+    """POST : la personne soumet le nouveau contenu des blocs choisis (issue #86).
+
+    N'écrit ni `DiscussionThread.blocs` ni `ancre_question`. Ne réécrit pas
+    le Markdown source. Pas de lecture ici : la liste et les votes sont #91.
+    """
+
+    @extend_schema(request=ModificationCreationSerializer, responses={201: ModificationSerializer})
+    def post(self, request, slug: str):
+        epreuve = _epreuve(slug)
+        saisie = ModificationCreationSerializer(data=request.data)
+        saisie.is_valid(raise_exception=True)
+        modification = ModificationHumaine.objects.create(
+            epreuve_slug=epreuve.slug,
+            blocs=saisie.validated_data["blocs"],
+            contenu=saisie.validated_data["contenu"],
+            auteur=request.user,
+        )
+        return Response(ModificationSerializer(modification).data, status=status.HTTP_201_CREATED)
 
 
 class FilView(_VueDiscussion, generics.RetrieveDestroyAPIView):
