@@ -123,8 +123,12 @@ async function lireDiscussions<T>(chemin: string): Promise<T> {
  * Fils visibles d'une épreuve, le plus actif d'abord (première page : 100 fils).
  * `cache` : l'onglet (compteur) et la liste partagent un seul appel par rendu.
  */
-export const listerFils = cache(async (slug: string): Promise<Paginated<DiscussionFil>> => {
-  return lireDiscussions(`epreuves/${encodeURIComponent(slug)}/`);
+export const listerFils = cache(async (
+  slug: string,
+  ancreQuestion?: string | null,
+): Promise<Paginated<DiscussionFil>> => {
+  const query = ancreQuestion ? `?ancre_question=${encodeURIComponent(ancreQuestion)}` : "";
+  return lireDiscussions(`epreuves/${encodeURIComponent(slug)}/${query}`);
 });
 
 export async function detailFil(id: number): Promise<DiscussionFil> {

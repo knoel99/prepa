@@ -149,6 +149,10 @@ Ce que Render fournit (et qu'on utilise) :
    - `Abonnement(user, statut, stripe_customer_id, stripe_subscription_id)`
    - `CopieDeposee(user, epreuve, fichier_url, note_ia, rapport_json, statut)`
    - `Commentaire(user, epreuve, ancre_question, contenu, parent)` — les fils.
+     Réalisé par `DiscussionThread` : `ancre_question` (optionnel, vide si le fil
+     porte sur l'épreuve) est l'id stable du titre (`h2`, `h3` ou `h4`) produit
+     par le rendu de la copie. Les messages du fil sont le `contenu` ; le fil
+     est le `parent`.
 3. **Vérification académique** : à la confirmation d'email, si le domaine matche →
    `verifie=True`. Re-vérification si changement d'email. Badge « ✓ vérifié »
    uniquement sur cette base.

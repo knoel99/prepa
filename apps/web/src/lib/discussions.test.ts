@@ -4,13 +4,16 @@ import { describe, it } from "node:test";
 import {
   CORPS_MAX,
   TITRE_MAX,
+  ancreQuestionValide,
   dateCourte,
   erreurCorps,
   erreurSaisieFil,
+  hrefAncreCopie,
   hrefDiscussions,
   libelleAuteur,
   libelleNbFils,
   libelleNbMessages,
+  lireAncreQuestion,
   lireIdFil,
   messageErreurApi,
   nbFils,
@@ -25,6 +28,24 @@ describe("adresse des discussions", () => {
       "/epreuves/ccinp_mp_maths-1_2024?doc=discussions&thread=12",
     );
     assert.equal(hrefDiscussions("a", null), "/epreuves/a?doc=discussions");
+    assert.equal(
+      hrefDiscussions("ccinp_mpi_maths-1_2026", null, "exercice-i-requêtes-sql-question-1"),
+      "/epreuves/ccinp_mpi_maths-1_2026?doc=discussions&ancre_question=exercice-i-requ%C3%AAtes-sql-question-1",
+    );
+    assert.equal(
+      hrefAncreCopie("ccinp_mpi_maths-1_2026", "exercice-i-requêtes-sql"),
+      "/epreuves/ccinp_mpi_maths-1_2026?doc=copie#exercice-i-requ%C3%AAtes-sql",
+    );
+  });
+
+  it("n'accepte qu'un id de titre", () => {
+    assert.equal(ancreQuestionValide("exercice-i-requêtes-sql-question-1"), true);
+    assert.equal(ancreQuestionValide("partie-a-question-1-2"), true);
+    assert.equal(ancreQuestionValide(""), false);
+    assert.equal(ancreQuestionValide("Pas un slug"), false);
+    assert.equal(ancreQuestionValide("a--b"), false);
+    assert.equal(lireAncreQuestion("  partie-a-question-1  "), "partie-a-question-1");
+    assert.equal(lireAncreQuestion("Question 1"), null);
   });
 
   it("ne garde qu'un identifiant entier positif", () => {
@@ -77,6 +98,14 @@ describe("saisie", () => {
     assert.match(erreurSaisieFil({ titre: "a".repeat(TITRE_MAX + 1), corps: "x" }) ?? "", /trop long/);
     assert.equal(erreurSaisieFil({ titre: "Question 3", corps: "   " }), "Le message est vide.");
     assert.equal(erreurSaisieFil({ titre: "Question 3", corps: "Pourquoi ?" }), null);
+    assert.equal(
+      erreurSaisieFil({ titre: "Question 3", corps: "Pourquoi ?", ancreQuestion: "Pas un slug" }),
+      "Ancre de question invalide.",
+    );
+    assert.equal(
+      erreurSaisieFil({ titre: "Question 3", corps: "Pourquoi ?", ancreQuestion: "question-1-a" }),
+      null,
+    );
     assert.match(erreurCorps("a".repeat(CORPS_MAX + 1)) ?? "", /trop long/);
   });
 

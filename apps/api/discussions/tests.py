@@ -203,8 +203,10 @@ class EcritureTests(_Base):
     def test_creation_fil_avec_premier_message(self):
         fil = self.creer_fil(titre="  Question 2  ", corps="  Indice ?  ")
         self.assertEqual(fil["titre"], "Question 2")
+        self.assertEqual(fil["ancre_question"], "")
         self.assertEqual(fil["nb_messages"], 1)
         objet = DiscussionThread.objects.get(pk=fil["id"])
+        self.assertEqual(objet.ancre_question, "")
         self.assertEqual(objet.auteur, self.ada)
         message = objet.messages.get()
         self.assertEqual(message.corps, "Indice ?")
@@ -260,6 +262,37 @@ class EcritureTests(_Base):
         )
         self.assertEqual(reponse.status_code, 201, reponse.content)
         self.assertEqual(reponse.json()["epreuve_slug"], "ccinp_mp_maths-1_2024")
+
+    def test_ancre_question_sur_un_titre(self):
+        ancre = "exercice-i-requêtes-sql-question-1"
+        fil = self.creer_fil()
+        # Le helper n'envoie pas l'ancre : on poste explicitement.
+        reponse = self.post(
+            f"{BASE}/epreuves/{SLUG}/",
+            {"titre": "Sur la question 1", "corps": "Pourquoi ?", "ancre_question": f"  {ancre}  "},
+            self.ada,
+        )
+        self.assertEqual(reponse.status_code, 201, reponse.content)
+        self.assertEqual(reponse.json()["ancre_question"], ancre)
+        objet = DiscussionThread.objects.get(pk=reponse.json()["id"])
+        self.assertEqual(objet.ancre_question, ancre)
+
+        liste = self.get(f"{BASE}/epreuves/{SLUG}/?ancre_question={ancre}")
+        self.assertEqual(liste.status_code, 200)
+        self.assertEqual([ligne["id"] for ligne in liste.json()["results"]], [reponse.json()["id"]])
+        # Un fil sans ancre (celui du helper) ne sort pas de ce filtre.
+        self.assertNotIn(fil["id"], [ligne["id"] for ligne in liste.json()["results"]])
+        # Sans filtre, les deux fils restent.
+        self.assertEqual(self.get(f"{BASE}/epreuves/{SLUG}/").json()["count"], 2)
+
+        refuse = self.post(
+            f"{BASE}/epreuves/{SLUG}/",
+            {"titre": "Titre correct", "corps": "x", "ancre_question": "Pas un slug"},
+            self.ada,
+        )
+        self.assertEqual(refuse.status_code, 400)
+        invalide = self.get(f"{BASE}/epreuves/{SLUG}/?ancre_question=Pas%20un")
+        self.assertEqual(invalide.status_code, 400)
 
 
 class PlafondTests(_Base):

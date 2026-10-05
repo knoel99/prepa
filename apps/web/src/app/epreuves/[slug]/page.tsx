@@ -6,7 +6,7 @@ import { hrefAliasEpreuve } from "@/lib/adresseEpreuve";
 import { libelleBanque } from "@/lib/banques";
 import { libelleFiliere } from "@/lib/filieres";
 import { voisinesDansLaFamille } from "@/lib/groupesCatalogue";
-import { DOC_DISCUSSIONS, hrefDiscussions, lireIdFil } from "@/lib/discussions";
+import { DOC_DISCUSSIONS, hrefDiscussions, lireAncreQuestion, lireIdFil } from "@/lib/discussions";
 import { lireSessionPublique } from "@/lib/session";
 import { Discussions } from "@/components/Discussions";
 import { JsonLd } from "@/components/JsonLd";
@@ -76,7 +76,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
       return metaPage({
         titre: `Discussions — ${titreEpreuve(ep)}`,
         description: `Questions et échanges sur ${titreEpreuve(ep)}.`,
-        canonical: hrefDiscussions(ep.slug, lireIdFil(sp.thread)),
+        canonical: hrefDiscussions(ep.slug, lireIdFil(sp.thread), lireAncreQuestion(sp.ancre_question)),
         noindex: true,
       });
     }
@@ -164,7 +164,12 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
         nbFils={nbFils}
         discussions={
           ongletDiscussions ? (
-            <Discussions slug={ep.slug} fil={lireIdFil(sp.thread)} session={session} />
+            <Discussions
+              slug={ep.slug}
+              fil={lireIdFil(sp.thread)}
+              ancreQuestion={lireAncreQuestion(sp.ancre_question)}
+              session={session}
+            />
           ) : null
         }
       />

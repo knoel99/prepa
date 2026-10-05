@@ -75,6 +75,8 @@ export interface DiscussionFil {
   id: number;
   epreuve_slug: string;
   titre: string;
+  /** Id du titre visé (`h2`, `h3` ou `h4`). Vide : le fil porte sur l'épreuve entière. */
+  ancre_question: string;
   /** Null si le compte a été supprimé. Pas de pseudonyme côté API. */
   auteur_id: number | null;
   cree_a: string;

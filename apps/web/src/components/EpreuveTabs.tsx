@@ -209,6 +209,7 @@ export function EpreuveTabs({
         )}
         {sectionCopie && modeCopies === "direct" && (
           <VarianteDirecte
+            slug={slug}
             variante={copiesCommentees[0]}
             baseHref={href("copie")}
             vue={vue}
@@ -240,10 +241,12 @@ export function EpreuveTabs({
 }
 
 function VarianteDirecte({
+  slug,
   variante,
   baseHref,
   vue,
 }: {
+  slug: string;
   variante: CopieCommentee | undefined;
   baseHref: string;
   vue: VueDocument;
@@ -256,7 +259,7 @@ function VarianteDirecte({
       <OptionsAffichage corps={corps} pdf={pdf} />
       {corps && (
         <div id={ANCRE_MARKDOWN}>
-          <DocumentPanneau contenu={corps} baseHref={baseHref} vue={vue} />
+          <DocumentPanneau contenu={corps} baseHref={baseHref} vue={vue} slug={slug} />
         </div>
       )}
     </>
@@ -294,6 +297,7 @@ function ListeVariantes({
                 contenu={corps}
                 baseHref={hrefCorrige(slug, choisie.variante)}
                 vue={vue}
+                slug={slug}
               />
             </div>
           )}
@@ -341,6 +345,7 @@ function CopiesSansCle({
                 contenu={choisie.contenu}
                 baseHref={hrefCorrige(slug, String(choisie.id))}
                 vue={vue}
+                slug={slug}
               />
             </div>
           </>
@@ -356,7 +361,7 @@ function CopiesSansCle({
       <OptionsAffichage corps={corps} pdf={pdf} />
       {corps && (
         <div id={ANCRE_MARKDOWN}>
-          <DocumentPanneau contenu={corps} baseHref={baseHref} vue={vue} />
+          <DocumentPanneau contenu={corps} baseHref={baseHref} vue={vue} slug={slug} />
         </div>
       )}
     </>

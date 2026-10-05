@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ApiException, detailFil, listerFils, listerMessages } from "@/lib/api";
 import {
   dateCourte,
+  hrefAncreCopie,
   hrefDiscussions,
   libelleAuteur,
   libelleNbFils,
@@ -50,33 +51,59 @@ function InviteConnexion({ action }: { action: string }) {
 export async function Discussions({
   slug,
   fil,
+  ancreQuestion = null,
   session,
 }: {
   slug: string;
   fil: number | null;
+  /** Titre de la copie visé par `?ancre_question=`. */
+  ancreQuestion?: string | null;
   session: SessionPublique | null;
 }) {
   if (fil !== null) return <FilOuvert slug={slug} id={fil} session={session} />;
-  return <ListeFils slug={slug} session={session} />;
+  return <ListeFils slug={slug} session={session} ancreQuestion={ancreQuestion} />;
 }
 
-async function ListeFils({ slug, session }: { slug: string; session: SessionPublique | null }) {
+async function ListeFils({
+  slug,
+  session,
+  ancreQuestion,
+}: {
+  slug: string;
+  session: SessionPublique | null;
+  ancreQuestion: string | null;
+}) {
   let fils: DiscussionFil[];
   let total: number;
   try {
-    const page = await listerFils(slug);
+    const page = await listerFils(slug, ancreQuestion);
     fils = page.results;
     total = page.count;
   } catch {
     return <Indisponible />;
   }
+  const surTitre = ancreQuestion
+    ? total === 0
+      ? "Aucun fil sur ce titre."
+      : `${libelleNbFils(total)} sur ce titre, le plus actif d'abord.`
+    : total === 0
+      ? "Aucun fil pour cette épreuve. Posez la première question."
+      : `${libelleNbFils(total)}, le plus actif d'abord.`;
   return (
     <section className="mt-3" aria-label="Fils de discussion">
-      <p className={DISCRET}>
-        {total === 0
-          ? "Aucun fil pour cette épreuve. Posez la première question."
-          : `${libelleNbFils(total)}, le plus actif d'abord.`}
-      </p>
+      {ancreQuestion && (
+        <p className={DISCRET}>
+          Titre{" "}
+          <Link href={hrefAncreCopie(slug, ancreQuestion)} className={LIEN}>
+            {ancreQuestion}
+          </Link>
+          .{" "}
+          <Link href={hrefDiscussions(slug)} className={LIEN}>
+            Tous les fils
+          </Link>
+        </p>
+      )}
+      <p className={DISCRET}>{surTitre}</p>
       {fils.length > 0 && (
         <ul className="mt-2 divide-y divide-[#ededed] overflow-hidden rounded-lg border border-[#ededed] bg-white">
           {fils.map((f) => (
@@ -85,7 +112,14 @@ async function ListeFils({ slug, session }: { slug: string; session: SessionPubl
                 href={hrefDiscussions(slug, f.id)}
                 className="flex items-baseline justify-between gap-3 px-3 py-2 hover:bg-[#efefef]"
               >
-                <span className="min-w-0 truncate font-medium text-[#0a0a0a]"># {f.titre}</span>
+                <span className="min-w-0">
+                  <span className="block truncate font-medium text-[#0a0a0a]"># {f.titre}</span>
+                  {f.ancre_question ? (
+                    <span className="block truncate font-mono text-[11px] text-[#8a8a8a]">
+                      {f.ancre_question}
+                    </span>
+                  ) : null}
+                </span>
                 <span className="shrink-0 font-mono text-[11px] text-[#8a8a8a] tabular-nums">
                   {libelleNbMessages(f.nb_messages)} · {dateCourte(f.dernier_message_a)}
                 </span>
@@ -99,7 +133,7 @@ async function ListeFils({ slug, session }: { slug: string; session: SessionPubl
       )}
       <h2 className="mt-6 text-[13px] font-medium">Nouveau fil</h2>
       {session ? (
-        <FormulaireNouveauFil slug={slug} />
+        <FormulaireNouveauFil slug={slug} ancreQuestion={ancreQuestion} />
       ) : (
         <InviteConnexion action="ouvrir un fil" />
       )}
@@ -169,6 +203,15 @@ async function FilOuvert({
       <p className={DISCRET}>
         Ouvert par {libelleAuteur(fil.auteur_id, moi)} · {dateCourte(fil.cree_a)} ·{" "}
         {libelleNbMessages(fil.nb_messages)}
+        {fil.ancre_question ? (
+          <>
+            {" "}
+            ·{" "}
+            <Link href={hrefAncreCopie(slug, fil.ancre_question)} className={LIEN}>
+              {fil.ancre_question}
+            </Link>
+          </>
+        ) : null}
       </p>
       {messages.length === 0 ? (
         <p className={`mt-4 ${DISCRET}`}>Tous les messages de ce fil ont été supprimés.</p>

@@ -12,9 +12,15 @@ Si un compte est supprimé, ses fils et messages restent, sans auteur
 
 Tables `discussion_thread` et `discussion_message` : le préfixe `discussion_`
 les range dans le schéma Postgres `catalogue` (voir `comptes.postgres`).
+
+`ancre_question` est l'id stable du titre commenté (`h2`, `h3` ou `h4`).
+Vide : le fil porte sur l'épreuve entière. C'est le champ `ancre_question`
+du modèle `Commentaire` décrit dans `docs/COMPTES-ET-RENDER.md`.
 """
 
 from __future__ import annotations
+
+import re
 
 from django.conf import settings
 from django.db import models
@@ -22,6 +28,14 @@ from django.utils import timezone
 
 TITRE_MAX = 200
 CORPS_MAX = 10_000
+# Même alphabet que `ancre()` côté front : le id d'un h2, h3 ou h4.
+ANCRE_MAX = 500
+_ANCRE = re.compile(r"^[0-9a-z_À-ɏ]+(?:-[0-9a-z_À-ɏ]+)*\Z")
+
+
+def ancre_question_valide(valeur: str) -> bool:
+    """Vrai si `valeur` est un id de titre produit par le rendu de la copie."""
+    return bool(valeur) and len(valeur) <= ANCRE_MAX and _ANCRE.fullmatch(valeur) is not None
 
 
 class DiscussionThread(models.Model):
@@ -29,6 +43,8 @@ class DiscussionThread(models.Model):
 
     epreuve_slug = models.SlugField(max_length=160)
     titre = models.CharField(max_length=TITRE_MAX)
+    # Vide : le fil porte sur l'épreuve. Sinon, id stable du titre (h2, h3 ou h4).
+    ancre_question = models.CharField(max_length=ANCRE_MAX, blank=True, default="")
     auteur = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.SET_NULL,
@@ -48,6 +64,10 @@ class DiscussionThread(models.Model):
             models.Index(
                 fields=["epreuve_slug", "-dernier_message_a"],
                 name="discussion_thread_epreuve",
+            ),
+            models.Index(
+                fields=["epreuve_slug", "ancre_question"],
+                name="discussion_thread_ancre",
             ),
         ]
         verbose_name = "fil de discussion"

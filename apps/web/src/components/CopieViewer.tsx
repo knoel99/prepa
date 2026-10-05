@@ -9,19 +9,19 @@ export { ancre } from "@/lib/htmlCopie";
  * la réponse serveur n'embarque ni le HTML des formules, ni de MathML,
  * ni l'arbre `node`, ni une description React des spans.
  */
-export function CopieViewer({ contenu }: { contenu: string }) {
+export function CopieViewer({ contenu, slug }: { contenu: string; slug?: string }) {
   const [html, setHtml] = useState<string | null>(null);
 
   useEffect(() => {
     let ignore = false;
     import("@/lib/htmlCopie").then(({ htmlCopie }) => {
-      const rendu = htmlCopie(contenu);
+      const rendu = htmlCopie(contenu, slug ? { slug } : undefined);
       if (!ignore) setHtml(rendu);
     });
     return () => {
       ignore = true;
     };
-  }, [contenu]);
+  }, [contenu, slug]);
 
   useEffect(() => {
     if (!html) return;

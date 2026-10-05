@@ -4,7 +4,14 @@ from __future__ import annotations
 
 from rest_framework import serializers
 
-from .models import CORPS_MAX, TITRE_MAX, DiscussionMessage, DiscussionThread
+from .models import (
+    ANCRE_MAX,
+    CORPS_MAX,
+    TITRE_MAX,
+    DiscussionMessage,
+    DiscussionThread,
+    ancre_question_valide,
+)
 
 TITRE_MIN = 3
 
@@ -30,6 +37,7 @@ class ThreadSerializer(serializers.ModelSerializer):
             "id",
             "epreuve_slug",
             "titre",
+            "ancre_question",
             "auteur_id",
             "cree_a",
             "dernier_message_a",
@@ -43,12 +51,23 @@ class ThreadCreationSerializer(serializers.Serializer):
 
     titre = serializers.CharField(trim_whitespace=False, max_length=TITRE_MAX + 100)
     corps = serializers.CharField(trim_whitespace=False, max_length=CORPS_MAX + 100)
+    ancre_question = serializers.CharField(
+        required=False, allow_blank=True, trim_whitespace=True, max_length=ANCRE_MAX + 100
+    )
 
     def validate_titre(self, valeur: str) -> str:
         return _texte(valeur, nom="Titre", minimum=TITRE_MIN, maximum=TITRE_MAX)
 
     def validate_corps(self, valeur: str) -> str:
         return _texte(valeur, nom="Message", minimum=1, maximum=CORPS_MAX)
+
+    def validate_ancre_question(self, valeur: str) -> str:
+        propre = (valeur or "").strip()
+        if not propre:
+            return ""
+        if not ancre_question_valide(propre):
+            raise serializers.ValidationError("Ancre de question invalide.")
+        return propre
 
 
 class MessageSerializer(serializers.ModelSerializer):
