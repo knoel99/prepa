@@ -73,7 +73,7 @@ export function EpreuveTabs({
       ["rapport", "Rapport", dispo.rapport, `/epreuves/${slug}?doc=rapport`],
       [
         "copie",
-        "Copie commentée",
+        "Corrigés",
         voirCopie,
         dispo.copie ? `/epreuves/${slug}?doc=copie` : `/epreuves/${slug}?doc=corrige`,
       ],
