@@ -140,3 +140,77 @@ function preparerCopie(slug?: string) {
     });
   };
 }
+
+/**
+ * Formules KaTeX.
+ * - Une formule qui ne passe pas reste en source, en gris lisible (pas de rouge).
+ * - `strict: "ignore"` : les accents et symboles Unicode en mode math
+ *   (é, °, «) sont rendus sans avertissement dans la console.
+ * - Quelques macros courantes absentes de KaTeX (\R, \N et \Z existent déjà).
+ */
+export const GRIS_ERREUR = "#6b6b6b";
+
+export const MACROS: Record<string, string> = {
+  "\\C": "\\mathbb{C}",
+  "\\Q": "\\mathbb{Q}",
+  "\\abs": "\\left\\lvert #1 \\right\\rvert",
+  "\\norm": "\\left\\lVert #1 \\right\\rVert",
+  // Relevés dans les copies (inventaire KaTeX) :
+  // `x \mapstochar-\rightarrow f(x)` (conversion PDF de ↦), `\lambdabar_C`
+  // (longueur de Compton réduite), `\pi^\*` (astérisque échappé pour Markdown).
+  "\\mapstochar": "\\mathrel{\\vert}",
+  "\\lambdabar": "{\\bar{\\lambda}}",
+  "\\*": "{*}",
+};
+
+function optionsKatex() {
+  // KaTeX écrit dans `macros` (\gdef) : une copie par rendu.
+  return { errorColor: GRIS_ERREUR, strict: "ignore" as const, macros: { ...MACROS } };
+}
+
+/**
+ * Délimiteurs que remark-math ne lit pas, ramenés à `$` / `$$`.
+ * Rien n'est réécrit sur R2 : seulement la chaîne passée au rendu.
+ * - `\( … \)` (même ligne) devient `$ … $` ;
+ * - `\[ … \]` devient `$$ … $$` (bloc si `\[` et `\]` sont seuls sur leur ligne) ;
+ *   `\\[2pt]` (saut de ligne dans une matrice) n'est pas touché ;
+ * - `\begin{align}` … `\end{align}` hors de toute formule est enveloppé dans `$$` ;
+ * - `$$a = …` ouvert en début de ligne et fermé quelques lignes plus bas
+ *   (`… = b$$`) : remark-math y voit une clôture `$$` dont la première ligne
+ *   serait l'info, et la formule avalait la suite. On remet `$$` seul sur
+ *   sa ligne, avant et après.
+ * Les blocs de code et le code en ligne sont laissés tels quels.
+ */
+export function normaliserMaths(contenu: string): string {
+  if (!/\\[([]|\\begin\{|^[ \t]*\$\$/m.test(contenu)) return contenu;
+  const morceaux = contenu.split(/(^[ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?^[ \t]*\2[ \t]*$)/m);
+  let sortie = "";
+  for (let i = 0; i < morceaux.length; i += 3) {
+    sortie += normaliserTexte(morceaux[i]);
+    if (i + 1 < morceaux.length) sortie += morceaux[i + 1];
+  }
+  return sortie;
+}
+
+const DISPLAY_SUR_LIGNES = /^([ \t]*)\$\$([^\n$]*\S[^\n$]*)\n((?:(?![ \t]*\n)[^\n]*\n)*?)([^\n]*?)\$\$[ \t]*$/gm;
+/** `\[` seul sur sa ligne … `\]` seul sur sa ligne, sans ligne vide entre les deux. */
+const CROCHETS_BLOC = /^([ \t]*)\\\[[ \t]*\n((?:(?!\n[ \t]*\n)[\s\S])*?)\n[ \t]*\\\][ \t]*$/gm;
+const ENV_HORS_FORMULE = /^([ \t]*)\\begin\{(align|equation|gather|multline)(\*?)\}([\s\S]*?)\\end\{\2\3\}/gm;
+
+function normaliserTexte(texte: string): string {
+  const codes: string[] = [];
+  let t = texte.replace(/(`+)[^`]*?\1/g, (code) => `\u0000${codes.push(code) - 1}\u0000`);
+  t = t.replace(DISPLAY_SUR_LIGNES, (_, retrait: string, premiere: string, milieu: string, derniere: string) => {
+    const corps = `${retrait}${premiere}\n${milieu}${derniere}`.replace(/\n[ \t]*$/, "");
+    return `${retrait}$$\n${corps}\n${retrait}$$`;
+  });
+  t = t.replace(CROCHETS_BLOC, "$1$$$$\n$2\n$1$$$$");
+  t = t.replace(/(?<!\\)\\\[([^\n]+?)(?<!\\)\\\]/g, (_, dedans: string) => `$$${dedans}$$`);
+  t = t.replace(/(?<!\\)\\\(([^\n]+?)(?<!\\)\\\)/g, (tout, dedans: string) => (dedans.includes("$") ? tout : `$${dedans}$`));
+  t = t.replace(ENV_HORS_FORMULE, (tout, retrait: string, _env, _etoile, _corps, decalage: number, chaine: string) => {
+    const debut = Math.max(chaine.lastIndexOf("\n\n", decalage), 0);
+    const dollars = chaine.slice(debut, decalage).match(/(?<!\\)\$/g)?.length ?? 0;
+    return dollars % 2 === 0 ? `${retrait}$$\n${tout}\n${retrait}$$` : tout;
+  });
+  return t.replace(/\u0000(\d+)\u0000/g, (_, n: string) => codes[Number(n)]);
+}
