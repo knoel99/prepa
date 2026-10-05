@@ -1162,7 +1162,23 @@ def _maths_de(atomes: list[Atome]) -> str:
 
 
 def _est_delim(a: Atome) -> bool:
-    return a.texte.startswith(("\\big", "\\Big", "\\left", "\\right", "\\vert"))
+    """Pièce *extensible* dont le bbox ne couvre souvent que le sommet.
+
+    Ne pas y mettre ``\\vert``, ``\\left``/``\\right``/``\\big``, ni les glyphes
+    ``parenleft``/``parenright`` ordinaires : ils élargissaient le seuil à 14 pt et
+    fusionnaient deux lignes de corps (~13,5 pt) → texte entrelacé lettre à lettre.
+    Seules les extensions CMEX (braceex, …) justifient ce seuil.
+    """
+    prefixes = (
+        "braceex",
+        "bracehtip",
+        "bracemid",
+        "parenex",
+        "bracketex",
+        "braceleftmid",
+        "bracerightmid",
+    )
+    return any(a.nom.startswith(p) for p in prefixes)
 
 
 def _lignes(atomes: list[Atome]) -> list[list[Atome]]:
