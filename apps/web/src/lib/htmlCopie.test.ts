@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
+import { carteLignes } from "./blocsCopie.ts";
 import {
   GRIS_ERREUR,
   SEUIL_CALCUL_LONG,
@@ -477,8 +478,9 @@ describe("ancres de titre, indépendantes du viewport", () => {
 
   it("ne choisit ni le niveau ni l'id selon la largeur", () => {
     const source = readFileSync(new URL("./htmlCopie.ts", import.meta.url), "utf8");
+    const blocs = readFileSync(new URL("./blocsCopie.ts", import.meta.url), "utf8");
     const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
-    assert.equal(/\b(matchMedia|innerWidth|innerHeight|visualViewport)\b/.test(source), false);
+    assert.equal(/\b(matchMedia|innerWidth|innerHeight|visualViewport)\b/.test(source + blocs), false);
     assert.match(source, /tag === "h2"/);
     assert.match(source, /noeud\.properties\.id = ancre\(toText\(noeud\)\)/);
     assert.match(css, /text-size-adjust:\s*100%/);
@@ -486,5 +488,144 @@ describe("ancres de titre, indépendantes du viewport", () => {
     assert.match(css, /\.copie-prose h3 \{[^}]*font-size:\s*1\.125rem/);
     assert.match(css, /\.copie-prose h4 \{[^}]*font-size:\s*1\.0625rem/);
     assert.doesNotMatch(css, /@media[^{]*\{[^}]*copie-prose h[234]/);
+  });
+});
+
+type Bloc = { tag: string; id: string; ligne: number; fin: number; ancre: string };
+
+function blocsDe(html: string): Bloc[] {
+  return [...html.matchAll(/<(p|h[1-6]|li|div|pre|hr|blockquote|table|tr)\b([^>]*)>/g)].flatMap((m) => {
+    const attrs = m[2] ?? "";
+    const id = /data-bloc="([^"]*)"/.exec(attrs)?.[1];
+    if (!id) return [];
+    const ligne = Number(/data-ligne="(\d+)"/.exec(attrs)?.[1] ?? "0");
+    const fin = Number(/data-ligne-fin="(\d+)"/.exec(attrs)?.[1] ?? ligne);
+    const ancreId = /data-ancre="([^"]*)"/.exec(attrs)?.[1] ?? "";
+    return [{ tag: m[1]!, id, ligne, fin, ancre: ancreId }];
+  });
+}
+
+/** Chaque ligne non vide est couverte par un seul bloc ; les vides, par aucun. */
+function assertCouverture(md: string, html: string) {
+  const blocs = blocsDe(html);
+  assert.equal(new Set(blocs.map((b) => b.id)).size, blocs.length);
+  const lignes = md.split("\n");
+  for (let i = 0; i < lignes.length; i++) {
+    const n = i + 1;
+    const couverts = blocs.filter((b) => b.ligne <= n && n <= b.fin);
+    assert.equal(couverts.length, lignes[i]!.trim() ? 1 : 0, `ligne ${n} : ${JSON.stringify(lignes[i])}`);
+  }
+}
+
+describe("blocs : une ligne Markdown = un bloc", () => {
+  it("sans l'option, le HTML ne porte pas de data-bloc", () => {
+    const html = htmlCopie("## Question 1\n\nUne phrase.");
+    assert.equal(html.includes("data-bloc"), false);
+    assert.equal(html.includes("bloc-suite"), false);
+  });
+
+  it("découpe un paragraphe, et laisse l'id de titre inchangé", () => {
+    const md = ["## Question 1.a", "", "Soit $x$ un scalaire. La suite", "continue ici.", ""].join("\n");
+    const html = htmlCopie(md, { blocs: true, slug: "ccinp_mpi_maths-1_2026" });
+    assertCouverture(md, html);
+    assert.deepEqual(
+      blocsDe(html).map((b) => ({ tag: b.tag, id: b.id, ancre: b.ancre })),
+      [
+        { tag: "h2", id: "l1", ancre: "question-1-a" },
+        { tag: "p", id: "l3", ancre: "" },
+        { tag: "p", id: "l4", ancre: "" },
+      ],
+    );
+    assert.match(html, /<h2\b[^>]*\bid="question-1-a"/);
+    assert.match(html, /data-ancre="question-1-a"/);
+    assert.match(html, /class="ancre-commentaire"/);
+    assert.match(html, /<p\b[^>]*class="[^"]*\bbloc-suite\b[^"]*"[^>]*>continue ici\./);
+    assert.match(html, /class="katex"/);
+    assert.equal(htmlCopie(md, { blocs: true }), htmlCopie(md, { blocs: true }));
+  });
+
+  it("une formule sur plusieurs lignes reste un seul bloc KaTeX", () => {
+    const md = ["Avant.", "$$", "a = b", "$$", "Après."].join("\n");
+    const html = htmlCopie(md, { blocs: true });
+    assertCouverture(md, html);
+    assert.equal(html.includes("katex-error"), false);
+    const formule = blocsDe(html).find((b) => b.id === "l2-4");
+    assert.ok(formule);
+    assert.equal(formule.tag, "div");
+    assert.match(html, /class="katex-display"/);
+    assert.equal((html.match(/data-bloc="/g) ?? []).length, 3);
+  });
+
+  it("un calcul long promu en aligned reste la ligne d'origine", () => {
+    const formule =
+      "$\\Delta_r S^{\\circ} = S_m^{\\circ}(CaO) + S_m^{\\circ}(CO_2) - S_m^{\\circ}(CaCO_3) = 38,1 + 213,7 - 92,9 = +158,9$";
+    const md = ["Avant.", formule, "", "Après."].join("\n");
+    const html = htmlCopie(md, { blocs: true });
+    assertCouverture(md, html);
+    assert.equal(html.includes("katex-error"), false);
+    assert.match(html, /class="katex-display"/);
+    assert.deepEqual(
+      blocsDe(html).map((b) => b.id),
+      ["l1", "l2", "l4"],
+    );
+  });
+
+  it("aligne \\begin{align} sur les lignes d'origine, pas sur les $$ ajoutés", () => {
+    const md = ["On a", "\\begin{align}", "a &= b \\\\", "&= c", "\\end{align}", "(fin)"].join("\n");
+    const normalise = decouperCalculsLongs(normaliserMaths(md));
+    assert.deepEqual(carteLignes(md, normalise), [1, 2, 2, 3, 4, 5, 5, 6]);
+    const html = htmlCopie(md, { blocs: true });
+    assertCouverture(md, html);
+    assert.equal(html.includes("katex-error"), false);
+    assert.deepEqual(
+      blocsDe(html).map((b) => b.id),
+      ["l1", "l2-5", "l6"],
+    );
+  });
+
+  it("une puce coupée sur deux lignes fait deux blocs, une seule pastille", () => {
+    const md = ["- si $u = 0$, alors", "  $Gx = 0$ ;", "- fini."].join("\n");
+    const html = htmlCopie(md, { blocs: true });
+    assertCouverture(md, html);
+    assert.equal((html.match(/<li\b/g) ?? []).length, 2);
+    assert.equal(html.includes("<li") && html.includes("data-bloc"), true);
+    const blocs = blocsDe(html);
+    assert.equal(blocs.filter((b) => b.tag === "li").length, 0);
+    assert.deepEqual(
+      blocs.map((b) => b.id),
+      ["l1", "l2", "l3"],
+    );
+    assert.match(html, /bloc-suite/);
+    assert.equal(html.includes("katex-error"), false);
+  });
+
+  it("un bloc de code est un seul bloc, et le HTML brut reste une ligne de texte", () => {
+    const md = ["```", "x".repeat(80), "```", "", "<table><tr><td>a</td></tr></table>"].join("\n");
+    const html = htmlCopie(md, { blocs: true });
+    assertCouverture(md, html);
+    assert.match(html, /<pre\b[^>]*data-bloc="l1-3"/);
+    assert.match(html, /data-ligne="1"/);
+    assert.match(html, /data-ligne-fin="3"/);
+    // Pas de <table> vivant : le HTML brut redevient du texte, sur son bloc.
+    assert.equal(html.includes("<table"), false);
+    assert.match(html, /data-bloc="l5"[^>]*>[^<]*table/);
+  });
+
+  it("la démo couvre chaque ligne, ancres h2 comprises, KaTeX intact", () => {
+    const md = readFileSync(
+      new URL("../../../api/catalog/fixtures/demo/copie_demo_mp_maths-a_2024_corrige.md", import.meta.url),
+      "utf8",
+    );
+    const html = htmlCopie(md, { blocs: true, slug: "x_mp_maths-a_2024" });
+    assertCouverture(md, html);
+    assert.equal(html.includes("katex-error"), false);
+    assert.match(html, /class="katex-display"/);
+    assert.match(html, /<h2\b[^>]*\bid="question-1"/);
+    assert.match(html, /data-ancre="question-1"/);
+    assert.match(html, /<h2\b[^>]*\bid="question-2a"/);
+    const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
+    assert.match(css, /\.copie-prose \.bloc \{[^}]*min-width: 0;/);
+    assert.match(css, /\.copie-prose \.bloc \{[^}]*max-width: 100%;/);
+    assert.match(css, /\.copie-prose \.bloc-suite \{[^}]*margin-top: 0;/);
   });
 });

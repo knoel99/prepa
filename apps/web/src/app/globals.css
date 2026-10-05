@@ -247,6 +247,25 @@ a {
 }
 
 /*
+ * Une ligne Markdown = un bloc (copie commentée). Le bloc ne doit pas
+ * élargir la colonne : les formules et les tableaux défilent toujours
+ * dans leur cadre. Une phrase coupée sur plusieurs lignes source garde
+ * la marge d'un seul paragraphe — les suites ne s'écartent pas.
+ */
+.copie-prose .bloc {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.copie-prose .bloc-suite {
+  margin-top: 0;
+}
+
+.copie-prose .bloc:has(+ .bloc-suite) {
+  margin-bottom: 0;
+}
+
+/*
  * Copie (vue Lecture) au téléphone : rien ne doit élargir <main>.
  * Texte et liens coupent n'importe où (chaînes sans espace, longues URL).
  * Blocs de code, formules display et tableaux défilent dans leur cadre.

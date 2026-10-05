@@ -12,6 +12,7 @@ import { unified } from "unified";
 import { SKIP, visit } from "unist-util-visit";
 import type { VFile } from "vfile";
 
+import { carteLignes, decouperEnLignes, marquerBlocs } from "./blocsCopie.ts";
 import { hrefDiscussions, slugValide } from "./discussions.ts";
 
 /** Slug d'ancre partagé avec le sommaire (CopieSelector). */
@@ -79,15 +80,13 @@ function ajouterCommentaire(noeud: Element, slug: string, id: string) {
  * `h2` : slug du libellé seul, comme avant (les fils déjà posés visent cet id).
  * `h3` et `h4` : slug du parent + libellé, puis `-2`, `-3` si le id est pris.
  */
-function preparerCopie(slug?: string) {
+function preparerCopie(slug?: string, origine?: number[]) {
   const slugOk = slug && slugValide(slug) ? slug : "";
   return (arbre: Root) => {
     const pris = new Set<string>();
     let idH2 = "";
     let idH3 = "";
     visit(arbre, (noeud, index, parent) => {
-      delete noeud.position;
-
       if (noeud.type === "raw" && parent && typeof index === "number" && "value" in noeud) {
         const texte: ElementContent = { type: "text", value: String(noeud.value ?? "") };
         parent.children[index] = texte;
@@ -97,8 +96,14 @@ function preparerCopie(slug?: string) {
       if (noeud.type !== "element") return;
 
       const classe = CLASSES[noeud.tagName];
-      if (classe && noeud.properties.className == null) {
-        noeud.properties.className = classe.split(" ");
+      const classesActuelles = Array.isArray(noeud.properties.className)
+        ? noeud.properties.className.map(String)
+        : [];
+      const suite = classesActuelles.includes("bloc-suite");
+      // `bloc-suite` est posé avant les classes de prose : on les ajoute,
+      // sans écraser un className déjà fourni (KaTeX).
+      if (classe && (noeud.properties.className == null || suite)) {
+        noeud.properties.className = suite ? [...classe.split(" "), "bloc-suite"] : classe.split(" ");
       }
       const tag = noeud.tagName;
       if (tag === "h1") {
@@ -137,6 +142,11 @@ function preparerCopie(slug?: string) {
         const valeur = noeud.properties[cle];
         noeud.properties[cle] = defaultUrlTransform(String(valeur || ""));
       }
+    });
+    if (origine) marquerBlocs(arbre, origine);
+    // `position` ne part pas dans le HTML : c'était la prop `node`.
+    visit(arbre, (noeud) => {
+      delete noeud.position;
     });
   };
 }
@@ -571,19 +581,25 @@ function preparerFormules() {
 
 /**
  * Dessine une copie dans le navigateur, à partir du Markdown.
- * Un seul bloc HTML, formules comprises. Ce n'est pas le HTML servi :
+ * Formules comprises. Ce n'est pas le HTML servi :
  * CopieViewer ne l'appelle que dans un effet, après le chargement.
+ *
+ * `blocs` (copie commentée, issue #84) : une ligne d'origine = un
+ * `[data-bloc]`. Sans l'option, le HTML reste celui d'avant.
  */
-export function htmlCopie(contenu: string, options?: { slug?: string }): string {
+export function htmlCopie(contenu: string, options?: { slug?: string; blocs?: boolean }): string {
+  const normalise = decouperCalculsLongs(normaliserMaths(contenu));
+  const origine = options?.blocs ? carteLignes(contenu, normalise) : undefined;
   const fichier = unified()
     .use(remarkParse)
     .use(remarkMath)
+    .use(decouperEnLignes, { actif: Boolean(origine) })
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(preparerFormules)
     .use(rehypeKatex, optionsKatex())
-    .use(preparerCopie, options?.slug)
+    .use(preparerCopie, options?.slug, origine)
     .use(rehypeStringify)
-    .processSync(decouperCalculsLongs(normaliserMaths(contenu)));
+    .processSync(normalise);
 
   return String(fichier);
 }
