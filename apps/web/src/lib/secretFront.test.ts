@@ -69,7 +69,7 @@ describe("rewrite et lectures SSR", () => {
   it("posent l'en-tête côté serveur, pas dans la réponse au navigateur", () => {
     const proxy = readFileSync(new URL("../proxy.ts", import.meta.url), "utf8");
     assert.match(proxy, /poserSecretFront\(entetes\)/);
-    assert.match(proxy, /NextResponse\.next\(\{ request: \{ headers: entetes \} \}\)/);
+    assert.match(proxy, /NextResponse\.rewrite\(destination, \{ request: \{ headers: entetes \} \}\)/);
     assert.doesNotMatch(proxy, /headers\.set\(\s*NOM_ENTETE_FRONT/);
 
     const lectures = readFileSync(new URL("./api.ts", import.meta.url), "utf8");

@@ -74,8 +74,9 @@ async function proxy(
   }
   const suffixe = path.join("/");
   const recherche = request.nextUrl.search;
-  // Django (APPEND_SLASH) exige le slash final ; on le force ici pour éviter
-  // la boucle 301 quand Next retire le slash en amont.
+  // Repli si le proxy ne réécrit pas. Le chemin réel est `src/proxy.ts`,
+  // qui garde le slash reçu. Ici les segments n'ont pas le slash final :
+  // on le remet pour les vues Django qui l'exigent.
   const cible = `${origineApi()}/api/${suffixe}/${recherche}`;
 
   const entetesRequete = nettoyerEntetes(request.headers);
