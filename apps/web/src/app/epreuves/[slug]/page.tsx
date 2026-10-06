@@ -155,6 +155,14 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
           {libelleBanque(ep.concours)} · {libelleFiliere(ep.filiere)} · {ep.annee}
         </p>
         <h1 className="mt-1 text-[15px] font-medium tracking-tight">{ep.matiere}</h1>
+        <p className="mt-2">
+          <Link
+            href={`/compte/depots/nouveau?epreuve=${encodeURIComponent(ep.slug)}`}
+            className="text-[#737373] underline decoration-[#e0e0e0] underline-offset-2 hover:decoration-[#0a0a0a]"
+          >
+            Déposer ma copie
+          </Link>
+        </p>
       </header>
       <VoisinesEpreuve precedente={precedente} suivante={suivante} />
       <EpreuveTabs

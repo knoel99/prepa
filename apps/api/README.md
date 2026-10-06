@@ -5,7 +5,9 @@ serveur Next (`X-Bellecopie-Front` / `BELLECOPIE_FRONT_SECRET`).
 Le moteur (sous `src/bellecopie/`) génère les copies IA hors-ligne ; une pipeline
 d'ingestion indépendante pousse documents et copies en base ; cette API les **sert**.
 Les comptes V1 (`/api/auth/`, mot de passe, SimpleJWT) sont appelés par le BFF Next,
-pas par le navigateur. Pas de paiement, pas de dépôt de copie, pas d'appel IA.
+pas par le navigateur. Pas de paiement. Le dépôt d'une copie (voie IA) est noté
+par un placeholder local, remplaçable par `NOTATEUR_DEPOT` — pas d'appel modèle
+par défaut.
 
 ## Architecture
 
@@ -15,7 +17,8 @@ apps/api/
 ├── catalog/       épreuves (ExamContext), copies IA (GeneratedCopy),
 │                  API REST lecture seule
 ├── comptes/       inscription, jetons, export, suppression, schémas Postgres
-└── discussions/   fils et messages par épreuve (lecture publique, écriture par compte)
+├── discussions/   fils et messages par épreuve (lecture publique, écriture par compte)
+└── depots/        copie déposée par un compte, notation indicative (schéma auth)
 ```
 
 - **`catalog`** — deux modèles. `ExamContext` = une épreuve (concours × filière ×
@@ -47,6 +50,20 @@ apps/api/
   Plafond d'écriture par compte : `API_THROTTLE_DISCUSSION` (défaut `20/min`).
   Les POST qui appellent le rédacteur ont le leur : `API_THROTTLE_REDACTION_IA`
   (défaut `5/min`). Un dépôt de contenu seul reste au plafond de discussion.
+- **`depots`** — `Depot` (table `auth_depot`, schéma Postgres `auth` : le rôle
+  lecture du catalogue ne voit pas le texte). Routes `/api/catalog/depots/`
+  (secret du front + jeton) : `GET|POST` la liste du compte, `GET <id>/` le
+  détail. Markdown collé ou fichier `.md` / `.txt` / `.pdf` (texte via `pypdf`,
+  pas d'OCR). Voie `ia` seulement ; `expert` répond 400 (« bientôt »). Statuts
+  `en_file` → `en_cours` → `note` ou `echec`. `DEPOT_PLANIFICATION=inline`
+  (défaut) note dans la requête avec le placeholder de `depots.notation`
+  (barème 6+1, score recalculé, `note_jury` et fidélité vides). `file` laisse
+  la ligne en attente : `python manage.py noter_depots` (`--relancer`,
+  `--debloquer`). Accroche d'un vrai juge : `settings.NOTATEUR_DEPOT` ou
+  `BELLECOPIE_NOTATEUR_DEPOT=module.fonction` — callable
+  `(contenu, *, epreuve_slug) -> dict`, forme décrite dans `depots/notation.py`.
+  Un modèle lent doit rester en `file` (gunicorn, 60 s). Plafond :
+  `API_THROTTLE_DEPOT` (défaut `10/min`). `Cache-Control: no-store`.
 - **`config`** — settings 12-factor (variables d'env, repli SQLite en dev,
   `DJANGO_SECRET_KEY` obligatoire hors DEBUG, throttling anonyme) ; `/healthz` pour la
   sonde Render (200 seulement si Postgres répond à `SELECT 1`, sinon 503).

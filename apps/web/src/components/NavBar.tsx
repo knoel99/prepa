@@ -16,7 +16,10 @@ export async function NavBar() {
         <nav className="entete-compte" aria-label="Navigation">
           <BoutonNavigation href="/entrainement">S&apos;entraîner</BoutonNavigation>
           {session ? (
-            <BoutonNavigation href="/compte">Compte</BoutonNavigation>
+            <>
+              <BoutonNavigation href="/compte/depots">Mes dépôts</BoutonNavigation>
+              <BoutonNavigation href="/compte">Compte</BoutonNavigation>
+            </>
           ) : (
             <>
               <BoutonNavigation href="/compte/inscription">Inscription</BoutonNavigation>

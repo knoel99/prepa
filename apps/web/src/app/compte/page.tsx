@@ -76,6 +76,16 @@ function CompteConnecte({
         <p className="mt-3 text-sm text-neutral-800">Adresse confirmée. Le rôle vérifié est attribué.</p>
       ) : null}
       <section className="mt-10">
+        <h2 className="font-serif text-xl">Mes dépôts</h2>
+        <p className="mt-3 max-w-xl text-sm text-neutral-600">
+          Déposez votre copie sur une épreuve du catalogue. La voie IA renvoie un retour structuré
+          sur le barème 6+1. La voie expert humain n&apos;est pas encore ouverte.
+        </p>
+        <div className="mt-4">
+          <BoutonNavigation href="/compte/depots">Voir mes dépôts</BoutonNavigation>
+        </div>
+      </section>
+      <section className="mt-10">
         <h2 className="font-serif text-xl">Rôle vérifié</h2>
         {role === "verifie" ? (
           <p className="mt-3 max-w-xl text-sm text-neutral-600">
