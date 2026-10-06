@@ -19,7 +19,9 @@ function Mention() {
       <p className="mt-3">
         Données : adresse e-mail, mot de passe haché s&apos;il a été choisi, identifiant stable du
         fournisseur lorsqu&apos;un compte Google, Apple, GitHub ou ChatGPT est utilisé, dates de
-        création et de dernière connexion, indicateur actif. Pas de date de naissance,
+        création et de dernière connexion, indicateur actif. Lorsqu&apos;une copie est déposée, son
+        texte et la notation associée sont conservés jusqu&apos;à la suppression du compte. Pas de
+        date de naissance,
         d&apos;établissement ni de téléphone. Destinataire : Render, hébergeur en région Francfort,
         sous-traitant. Un transfert vers les États-Unis peut avoir lieu ; il est couvert par le
         EU-US Data Privacy Framework.

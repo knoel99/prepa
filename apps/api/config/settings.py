@@ -9,6 +9,7 @@ fournir DATABASE_URL, DJANGO_SECRET_KEY et DJANGO_ALLOWED_HOSTS.
 
 from __future__ import annotations
 
+import importlib
 import os
 import re
 from collections.abc import Mapping
@@ -90,6 +91,7 @@ INSTALLED_APPS = [
     "comptes",
     "discussions",
     "entrainement",
+    "depots",
 ]
 
 # Même valeur que sur bellecopie-front. Vide : /api/catalog/ est refusé.
@@ -241,6 +243,9 @@ REST_FRAMEWORK = {
         "entrainement": os.getenv("API_THROTTLE_ENTRAINEMENT", "5/min"),
         # Validation ou annulation d'un corrigé, par compte vérifié.
         "validation": os.getenv("API_THROTTLE_VALIDATION", "30/min"),
+        # Dépôt d'une copie, par compte. Le placeholder est local ; un notateur
+        # branché plus tard peut appeler un modèle, d'où un plafond bas.
+        "depot": os.getenv("API_THROTTLE_DEPOT", "10/min"),
     },
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
 }
@@ -356,3 +361,34 @@ EMAIL_TIMEOUT = _env_int("EMAIL_TIMEOUT", 10, minimum=1, maximum=120)
 DEFAULT_FROM_EMAIL = (
     os.getenv("DEFAULT_FROM_EMAIL") or "La Belle Copie <ne-pas-repondre@labellecopie.fr>"
 ).strip()
+
+# Dépôt de copie : un PDF jusqu'à 8 Mo. Le défaut Django (2,5 Mo) répondrait
+# avant la vue, hors JSON.
+DATA_UPLOAD_MAX_MEMORY_SIZE = 9 * 1024 * 1024
+
+# inline : le placeholder note dans la requête. file : la ligne reste `en_file`
+# jusqu'à `manage.py noter_depots` (un modèle lent dépasse le timeout gunicorn).
+DEPOT_PLANIFICATION = (os.getenv("DEPOT_PLANIFICATION") or "inline").strip().lower()
+if DEPOT_PLANIFICATION not in {"inline", "file"}:
+    raise ImproperlyConfigured("DEPOT_PLANIFICATION vaut « inline » ou « file ».")
+
+
+def _notateur_depot():
+    """Callable `BELLECOPIE_NOTATEUR_DEPOT=module.fonction`, ou None (placeholder)."""
+    chemin = (os.getenv("BELLECOPIE_NOTATEUR_DEPOT") or "").strip()
+    if not chemin:
+        return None
+    module_nom, _, attribut = chemin.rpartition(".")
+    if not module_nom or not attribut:
+        raise ImproperlyConfigured("BELLECOPIE_NOTATEUR_DEPOT doit être un chemin module.fonction.")
+    try:
+        module = importlib.import_module(module_nom)
+        fonction = getattr(module, attribut)
+    except (ImportError, AttributeError) as exc:
+        raise ImproperlyConfigured("BELLECOPIE_NOTATEUR_DEPOT est introuvable.") from exc
+    if not callable(fonction):
+        raise ImproperlyConfigured("BELLECOPIE_NOTATEUR_DEPOT n'est pas appelable.")
+    return fonction
+
+
+NOTATEUR_DEPOT = _notateur_depot()

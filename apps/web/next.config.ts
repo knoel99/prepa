@@ -3,6 +3,12 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // `make dev` cite localhost et 127.0.0.1 : les deux doivent charger le JS de dev.
   allowedDevOrigins: ["127.0.0.1"],
+  // Une copie PDF tient jusqu'à 8 Mo, comme le plafond de l'API.
+  experimental: {
+    serverActions: {
+      bodySizeLimit: "8mb",
+    },
+  },
   turbopack: {
     root: import.meta.dirname,
   },
