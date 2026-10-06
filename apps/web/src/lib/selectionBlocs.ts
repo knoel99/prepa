@@ -4,6 +4,7 @@
  * Geste, calqué sur Notion et une liste système :
  * - clic — ce bloc seul ;
  * - maj+clic — la plage depuis l'ancre ;
+ * - glisser en majuscule — la même plage, jusqu'au bloc sous le pointeur ;
  * - cmd+clic (macOS) ou ctrl+clic — ajoute ou retire ce bloc ;
  * - cmd/ctrl+maj+clic — ajoute la plage ;
  * - au doigt, un appui long équivaut au cmd+clic ;
@@ -73,6 +74,33 @@ export function gestePointeur(id: string, mod: { shift: boolean; toggle: boolean
   if (mod.shift) return { type: "plage", id };
   if (mod.toggle) return { type: "basculer", id };
   return { type: "remplacer", id };
+}
+
+/**
+ * Avec majuscule ou cmd/ctrl, le clic sélectionne les blocs même si du texte est surligné.
+ * Un glisser sans modificateur, qui ne fait que surligner, ne change pas les blocs.
+ */
+export function ignorerClicPourTexte(mod: { shift: boolean; toggle: boolean }, texteEtendu: boolean): boolean {
+  return texteEtendu && !mod.shift && !mod.toggle;
+}
+
+/**
+ * Geste modifié, du bloc pressé au bloc relâché (ils diffèrent si l'on glisse).
+ * Sans sélection, la majuscule ancre le bloc pressé puis étend jusqu'au relâché.
+ */
+export function preparerGesteModifie(
+  etat: EtatSelection,
+  ordre: readonly string[],
+  presse: string,
+  relache: string | null,
+  mod: { shift: boolean; toggle: boolean },
+): EtatSelection {
+  const cible = relache && ordre.includes(relache) ? relache : presse;
+  let base = etat;
+  if (mod.shift && etat.ids.length === 0) {
+    base = reduireSelection(base, ordre, { type: "remplacer", id: presse });
+  }
+  return reduireSelection(base, ordre, gestePointeur(cible, mod));
 }
 
 function libelleBloc(id: string): string {
@@ -207,6 +235,16 @@ function ordreBlocs(article: ParentNode): string[] {
   return ids;
 }
 
+function blocSousLePointeur(
+  article: HTMLElement,
+  e: { clientX: number; clientY: number; target: EventTarget | null },
+): HTMLElement | null {
+  const vu = document.elementFromPoint(e.clientX, e.clientY);
+  const direct = vu ? blocDuPointeur(article, vu) : null;
+  if (direct) return direct;
+  return blocDuPointeur(article, e.target);
+}
+
 function blocDuPointeur(article: HTMLElement, cible: EventTarget | null): HTMLElement | null {
   const el = cible instanceof Element ? cible : cible instanceof Node ? cible.parentElement : null;
   if (!el || !article.contains(el)) return null;
@@ -234,6 +272,9 @@ export function brancherSelectionBlocs(article: HTMLElement, options: OptionsBra
   let etat: EtatSelection = SELECTION_VIDE;
   const mac = appareilMac();
   let gesteEnAttente: { id: string; shift: boolean; toggle: boolean } | null = null;
+  let dernierBloc: string | null = null;
+  /** Clic nu qui suit un geste modifié : il ne doit pas réduire la plage à un bloc. */
+  let avalerClicNu = false;
   let avalerClic = false;
   let avalerProchainClic = false;
   let bloquerMenu = false;
@@ -300,6 +341,7 @@ export function brancherSelectionBlocs(article: HTMLElement, options: OptionsBra
 
   const surPointeurBas = (e: PointerEvent) => {
     if (e.button !== 0) return;
+    avalerClicNu = false;
     const bloc = blocDuPointeur(article, e.target);
     if (!bloc?.dataset.bloc) return;
     const id = bloc.dataset.bloc;
@@ -328,19 +370,34 @@ export function brancherSelectionBlocs(article: HTMLElement, options: OptionsBra
     if (!e.shiftKey && !toggle) return;
     e.preventDefault();
     avalerClic = true;
+    dernierBloc = id;
     gesteEnAttente = { id, shift: e.shiftKey, toggle };
+  };
+
+  const surPointeurBouge = (e: PointerEvent) => {
+    if (!gesteEnAttente) return;
+    const bloc = blocSousLePointeur(article, e);
+    if (bloc?.dataset.bloc) dernierBloc = bloc.dataset.bloc;
   };
 
   const surPointeurHaut = (e: PointerEvent) => {
     annulerAppui();
     sessionTactile = false;
     const attendu = gesteEnAttente;
+    const vu = dernierBloc;
     gesteEnAttente = null;
+    dernierBloc = null;
     if (attendu && e.type !== "pointercancel") {
-      const bloc = blocDuPointeur(article, e.target);
-      if (bloc?.dataset.bloc === attendu.id) {
-        appliquer(reduireSelection(etat, ordreBlocs(article), gestePointeur(attendu.id, attendu)), true);
-      }
+      const bloc = blocSousLePointeur(article, e);
+      avalerClicNu = true;
+      appliquer(
+        preparerGesteModifie(etat, ordreBlocs(article), attendu.id, bloc?.dataset.bloc ?? vu, {
+          shift: attendu.shift,
+          toggle: attendu.toggle,
+        }),
+        true,
+      );
+      window.getSelection()?.removeAllRanges();
     }
     if (avalerClic) {
       requestAnimationFrame(() => {
@@ -350,25 +407,33 @@ export function brancherSelectionBlocs(article: HTMLElement, options: OptionsBra
   };
 
   const surClic = (e: MouseEvent) => {
-    if (avalerClic || avalerProchainClic) {
+    const toggle = modificateurBascule(e, mac);
+    if (avalerClic || avalerProchainClic || (avalerClicNu && !e.shiftKey && !toggle)) {
       avalerClic = false;
       avalerProchainClic = false;
+      avalerClicNu = false;
       e.preventDefault();
       return;
     }
     if (e.button !== 0) return;
     const sel = window.getSelection();
-    if (sel && !sel.isCollapsed && sel.anchorNode && article.contains(sel.anchorNode)) return;
+    const texteEtendu = Boolean(sel && !sel.isCollapsed && sel.anchorNode && article.contains(sel.anchorNode));
+    if (ignorerClicPourTexte({ shift: e.shiftKey, toggle }, texteEtendu)) return;
     const bloc = blocDuPointeur(article, e.target);
     if (!bloc?.dataset.bloc) {
       if (e.target instanceof Element && e.target.closest("a, button, input, textarea, select")) return;
       appliquer(reduireSelection(etat, ordreBlocs(article), { type: "vider" }), true);
       return;
     }
-    const toggle = modificateurBascule(e, mac);
-    if (e.shiftKey || toggle) e.preventDefault();
+    if (e.shiftKey || toggle) {
+      e.preventDefault();
+      sel?.removeAllRanges();
+    }
     appliquer(
-      reduireSelection(etat, ordreBlocs(article), gestePointeur(bloc.dataset.bloc, { shift: e.shiftKey, toggle })),
+      preparerGesteModifie(etat, ordreBlocs(article), bloc.dataset.bloc, bloc.dataset.bloc, {
+        shift: e.shiftKey,
+        toggle,
+      }),
       true,
     );
   };
@@ -429,6 +494,7 @@ export function brancherSelectionBlocs(article: HTMLElement, options: OptionsBra
 
   peindre(etat);
   article.addEventListener("pointerdown", surPointeurBas);
+  article.addEventListener("pointermove", surPointeurBouge);
   article.addEventListener("pointerup", surPointeurHaut);
   article.addEventListener("pointercancel", surPointeurHaut);
   article.addEventListener("click", surClic);
@@ -438,6 +504,7 @@ export function brancherSelectionBlocs(article: HTMLElement, options: OptionsBra
   return () => {
     annulerAppui();
     article.removeEventListener("pointerdown", surPointeurBas);
+    article.removeEventListener("pointermove", surPointeurBouge);
     article.removeEventListener("pointerup", surPointeurHaut);
     article.removeEventListener("pointercancel", surPointeurHaut);
     article.removeEventListener("click", surClic);
