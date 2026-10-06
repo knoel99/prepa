@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { BoutonNavigation } from "@/components/BoutonNavigation";
 import { lireSessionPublique } from "@/lib/session";
@@ -65,6 +66,11 @@ function CompteConnecte({
       <p className="mt-4 text-neutral-600">
         Connecté, rôle <span className="text-neutral-900">{libelleRole(role)}</span>. L&apos;e-mail
         n&apos;est pas dans le cookie de session : il est dans l&apos;export.
+      </p>
+      <p className="mt-3">
+        <Link href="/entrainement" className="underline">
+          S&apos;entraîner : générer un sujet inédit
+        </Link>
       </p>
       {confirme && role === "verifie" ? (
         <p className="mt-3 text-sm text-neutral-800">Adresse confirmée. Le rôle vérifié est attribué.</p>

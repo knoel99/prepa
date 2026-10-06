@@ -3,6 +3,7 @@
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 
+import { destinationApresCompte } from "@/lib/entrainement";
 import { entetesInternes, origineApi } from "@/lib/origine";
 import { MESSAGE_INDISPONIBLE, fetchAvecReprise, messageConnexion } from "@/lib/reprise";
 import { effacerCookie, jetonAcces, poserSession, revoquerRefresh } from "@/lib/session";
@@ -59,7 +60,7 @@ export async function connecter(
   if (!email || !password) return { erreur: "Indiquez l'e-mail et le mot de passe." };
   const echec = await obtenirJeton(email, password);
   if (echec) return echec;
-  redirect("/compte");
+  redirect(destinationApresCompte(String(form.get("ensuite") ?? "")));
 }
 
 export async function inscrire(
@@ -88,7 +89,7 @@ export async function inscrire(
   if (echec) {
     return { erreur: "Compte créé. La connexion a échoué : réessayez depuis le formulaire." };
   }
-  redirect("/compte");
+  redirect(destinationApresCompte(String(form.get("ensuite") ?? "")));
 }
 
 export async function demanderVerification(

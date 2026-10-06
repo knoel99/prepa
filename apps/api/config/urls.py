@@ -61,6 +61,7 @@ urlpatterns = [
     path("healthz", healthz),
     # Avant le catalogue : même préfixe, donc même secret du front (middleware).
     path("api/catalog/discussions/", include("discussions.urls")),
+    path("api/catalog/entrainement/", include("entrainement.urls")),
     path("api/catalog/", include("catalog.urls")),
     path("api/auth/", include("comptes.urls")),
     path("api/schema/", SchemaSiDebug.as_view(), name="schema"),

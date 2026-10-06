@@ -98,6 +98,14 @@ export default async function Accueil({
             Catalogue
           </Link>
         </h1>
+        <p className="m-0 mt-1">
+          <Link
+            href="/entrainement"
+            className="inline-flex min-h-8 items-center rounded-md px-2.5 text-[13px]"
+          >
+            S&apos;entraîner
+          </Link>
+        </p>
       </aside>
       <div className="flex min-h-0 min-w-0 flex-1 flex-col px-0 py-4 text-[13px] leading-normal sm:px-6 sm:py-5">
         {horsLigne ? (

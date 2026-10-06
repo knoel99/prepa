@@ -13,7 +13,8 @@ export async function NavBar() {
         <Link href="/" className="text-lg tracking-tight">
           La Belle Copie
         </Link>
-        <nav className="entete-compte" aria-label="Compte">
+        <nav className="entete-compte" aria-label="Navigation">
+          <BoutonNavigation href="/entrainement">S&apos;entraîner</BoutonNavigation>
           {session ? (
             <BoutonNavigation href="/compte">Compte</BoutonNavigation>
           ) : (

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { destinationApresCompte } from "@/lib/entrainement";
 import { premierParam } from "@/lib/seo";
 
 import { Parcours } from "../parcours";
@@ -17,5 +18,12 @@ export default async function PageConnexion({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const params = await searchParams;
-  return <Parcours mode="connexion" erreur={premierParam(params.erreur)} />;
+  const ensuite = destinationApresCompte(premierParam(params.ensuite) ?? "");
+  return (
+    <Parcours
+      mode="connexion"
+      erreur={premierParam(params.erreur)}
+      ensuite={ensuite === "/compte" ? undefined : ensuite}
+    />
+  );
 }

@@ -146,8 +146,32 @@ class ExportView(_VueCompte):
                 "fournisseurs": sorted(
                     user.identites_externes.values_list("fournisseur", flat=True)
                 ),
+                "sujets_entrainement": _sujets_entrainement(user),
             }
         )
+
+
+def _sujets_entrainement(user) -> list[dict]:
+    """Export du compte : les sujets inédits lui appartiennent."""
+    from entrainement.models import SujetInedit
+
+    return [
+        {
+            "slug": sujet.slug,
+            "concours": sujet.concours,
+            "filiere": sujet.filiere,
+            "matiere": sujet.matiere,
+            "annee": sujet.annee,
+            "theme": sujet.theme,
+            "epreuve": sujet.epreuve,
+            "mode": sujet.mode,
+            "cree_le": sujet.cree_le,
+            "contenu": sujet.contenu,
+            "copie": sujet.copie,
+            "notice": sujet.notice,
+        }
+        for sujet in SujetInedit.objects.filter(auteur=user)
+    ]
 
 
 def _revoquer_tout(user) -> None:

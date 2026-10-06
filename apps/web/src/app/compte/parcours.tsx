@@ -39,9 +39,11 @@ function Mention() {
 export async function Parcours({
   mode,
   erreur,
+  ensuite,
 }: {
   mode: "connexion" | "inscription";
   erreur?: string;
+  ensuite?: string;
 }) {
   const session = await lireSessionPublique();
   if (session) redirect("/compte");
@@ -64,7 +66,11 @@ export async function Parcours({
       {mode === "inscription" ? <Mention /> : null}
       <section className="mt-10">
         <h2 className="font-serif text-xl">E-mail et mot de passe</h2>
-        {mode === "connexion" ? <FormulaireConnexion /> : <FormulaireInscription />}
+        {mode === "connexion" ? (
+          <FormulaireConnexion ensuite={ensuite} />
+        ) : (
+          <FormulaireInscription ensuite={ensuite} />
+        )}
       </section>
       <BoutonsFournisseurs config={fournisseurs} depuis={mode} />
     </div>
