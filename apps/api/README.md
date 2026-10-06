@@ -45,6 +45,8 @@ apps/api/
   DELETE = soft-delete par l'auteur ou le staff ; `signale` lu et écrit par le staff
   seulement (`is_staff`), jamais exposé au public. `Cache-Control: no-store`.
   Plafond d'écriture par compte : `API_THROTTLE_DISCUSSION` (défaut `20/min`).
+  Les POST qui appellent le rédacteur ont le leur : `API_THROTTLE_REDACTION_IA`
+  (défaut `5/min`). Un dépôt de contenu seul reste au plafond de discussion.
 - **`config`** — settings 12-factor (variables d'env, repli SQLite en dev,
   `DJANGO_SECRET_KEY` obligatoire hors DEBUG, throttling anonyme) ; `/healthz` pour la
   sonde Render (200 seulement si Postgres répond à `SELECT 1`, sinon 503).

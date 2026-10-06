@@ -13,6 +13,8 @@ et ne s'écrit que par le staff. Les réponses portent `Cache-Control: no-store`
 
 from __future__ import annotations
 
+from collections.abc import Mapping
+
 from catalog.corpus_v1 import filtrer_v1
 from catalog.models import ExamContext
 from catalog.views import epreuve_par_slug
@@ -77,14 +79,39 @@ class EcritureDiscussion(UserRateThrottle):
     scope = "discussion"
 
 
+class EcritureRedactionIa(UserRateThrottle):
+    """Plafond par compte des POST qui appellent `rediger`.
+
+    Toutes les requêtes arrivent de la même IP (le BFF), comme pour
+    `EcritureDiscussion`. La portée est séparée : ces requêtes peuvent
+    facturer Anthropic. Un dépôt de contenu seul reste sur `discussion`.
+    """
+
+    scope = "redaction_ia"
+
+
+def _appel_redacteur(request) -> bool:
+    """Vrai si ce POST va appeler `rediger` (une `demande`, sans `contenu`)."""
+    donnees = request.data
+    if not isinstance(donnees, Mapping):
+        return False
+    return "demande" in donnees and "contenu" not in donnees
+
+
+def _throttles_ecriture(request, *, redacteur: bool):
+    if request.method in SAFE_METHODS:
+        return [AnonRateThrottle()]
+    if redacteur:
+        return [EcritureRedactionIa()]
+    return [EcritureDiscussion()]
+
+
 class _VueDiscussion:
     authentication_classes = [JWTEcriture]
     permission_classes = [LectureOuverteEcritureCompte]
 
     def get_throttles(self):
-        if self.request.method in SAFE_METHODS:
-            return [AnonRateThrottle()]
-        return [EcritureDiscussion()]
+        return _throttles_ecriture(self.request, redacteur=False)
 
     def finalize_response(self, request, response, *args, **kwargs):
         response = super().finalize_response(request, response, *args, **kwargs)
@@ -248,6 +275,12 @@ class RedactionsIaEpreuveView(_VueDiscussion, APIView):
     aucune mention d'IA n'est servie au public (#60).
     """
 
+    def get_throttles(self):
+        # Seule une demande déclenche `rediger`. Le dépôt de contenu seul
+        # reste au plafond `discussion`.
+        redacteur = self.request.method == "POST" and _appel_redacteur(self.request)
+        return _throttles_ecriture(self.request, redacteur=redacteur)
+
     @extend_schema(request=DemandeRedactionSerializer, responses={201: RedactionIaSerializer})
     def post(self, request, slug: str):
         epreuve = _epreuve(slug)
@@ -285,6 +318,10 @@ class RedactionsIaEpreuveView(_VueDiscussion, APIView):
 
 class RedactionIaMessagesView(_VueDiscussion, APIView):
     """POST : un autre tour du chat. La réponse de l'IA est un message écrit."""
+
+    def get_throttles(self):
+        # Chaque POST valide appelle `rediger`.
+        return _throttles_ecriture(self.request, redacteur=self.request.method == "POST")
 
     @extend_schema(
         request=MessageRedactionCreationSerializer, responses={201: RedactionIaSerializer}
