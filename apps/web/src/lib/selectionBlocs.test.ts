@@ -5,8 +5,10 @@ import { describe, it } from "node:test";
 import {
   SELECTION_VIDE,
   gestePointeur,
+  ignorerClicPourTexte,
   messageSelection,
   modificateurBascule,
+  preparerGesteModifie,
   reduireSelection,
 } from "./selectionBlocs.ts";
 
@@ -88,6 +90,33 @@ describe("sélection de blocs", () => {
     assert.equal(reduireSelection(tout, ORDRE, { type: "remplacer", id: "l99" }), tout);
     assert.equal(reduireSelection(tout, ORDRE, { type: "vider" }), SELECTION_VIDE);
     assert.equal(reduireSelection(SELECTION_VIDE, ORDRE, { type: "vider" }), SELECTION_VIDE);
+  });
+
+  it("le surlignage de texte laisse passer maj et cmd, et bloque le clic nu", () => {
+    assert.equal(ignorerClicPourTexte({ shift: false, toggle: false }, true), true);
+    assert.equal(ignorerClicPourTexte({ shift: true, toggle: false }, true), false);
+    assert.equal(ignorerClicPourTexte({ shift: false, toggle: true }, true), false);
+    assert.equal(ignorerClicPourTexte({ shift: true, toggle: true }, true), false);
+    assert.equal(ignorerClicPourTexte({ shift: false, toggle: false }, false), false);
+  });
+
+  it("glisser en majuscule prend la plage jusqu'au bloc relâché", () => {
+    const vide = preparerGesteModifie(SELECTION_VIDE, ORDRE, "l2", "l5", { shift: true, toggle: false });
+    assert.deepEqual(vide.ids, ["l2", "l3", "l4", "l5"]);
+    assert.equal(vide.ancre, "l2");
+    assert.equal(vide.actif, "l5");
+
+    const ancre = reduireSelection(SELECTION_VIDE, ORDRE, { type: "remplacer", id: "l1" });
+    const suite = preparerGesteModifie(ancre, ORDRE, "l3", "l5", { shift: true, toggle: false });
+    assert.deepEqual(suite.ids, ["l1", "l2", "l3", "l4", "l5"]);
+    assert.equal(suite.ancre, "l1");
+
+    const meme = preparerGesteModifie(SELECTION_VIDE, ORDRE, "l4", "l4", { shift: true, toggle: false });
+    assert.deepEqual(meme.ids, ["l4"]);
+
+    const ajoute = preparerGesteModifie(ancre, ORDRE, "l1", "l4", { shift: false, toggle: true });
+    assert.deepEqual(ajoute.ids, ["l1", "l4"]);
+    assert.equal(ajoute.ancre, "l4");
   });
 
   it("les gestes du pointeur et la plateforme", () => {
