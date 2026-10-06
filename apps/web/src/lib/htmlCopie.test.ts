@@ -128,6 +128,34 @@ describe("html d'une copie", () => {
   });
 });
 
+describe("classes KaTeX préfixées", () => {
+  it("le HTML du pipeline porte katex-base et katex-strut, jamais la classe nue base", () => {
+    const html = htmlCopie(
+      [
+        "Fraction $\\frac{a}{b}$, racine $\\sqrt{x}$, vecteur $\\vec{v}$.",
+        "",
+        "$$",
+        "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}",
+        "$$",
+        "",
+        "$$",
+        "\\begin{aligned}",
+        "\\vec{u} &= \\frac{\\sqrt{2}}{2} \\\\",
+        "&= \\sqrt{\\frac{1}{2}}",
+        "\\end{aligned}",
+        "$$",
+      ].join("\n"),
+    );
+    const jetons = [...html.matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1]!.split(/\s+/));
+    assert.equal(html.includes("katex-error"), false);
+    assert.ok(jetons.includes("katex-base"));
+    assert.ok(jetons.includes("katex-strut"));
+    assert.equal(jetons.includes("base"), false);
+    assert.equal(jetons.includes("strut"), false);
+    assert.equal(/class="base"/.test(html), false);
+  });
+});
+
 describe("formules KaTeX lisibles", () => {
   it("une formule illisible reste en source grise, sans rouge ni exception", () => {
     const html = htmlCopie("Avant $\\frac{a$ après, et $\\inconnue x$.");
