@@ -78,6 +78,58 @@ class SubjectRequest:
         return "_".join(_slugify(p) for p in parts)
 
 
+@dataclass
+class SujetTexte:
+    """Sujet, copie de référence et notice, avant l'écriture disque du CLI."""
+
+    sujet: str | None
+    copie: str | None
+    notice: str | None
+    brut: str
+    meta: dict
+    nom: str
+    model: str
+
+
+def generer_sujet_memoire(
+    commande: SubjectRequest,
+    provider_name: str = "opus",
+    max_tokens: int = 64000,
+    effort: str = "high",
+    suffixe: str = "",
+    *,
+    afficher: bool = False,
+) -> SujetTexte:
+    """Appelle le fournisseur et découpe les balises. N'écrit aucun fichier.
+
+    C'est le cœur partagé par le CLI (`generate_subject`) et la surface
+    « S'entraîner ». `afficher` reprend la ligne de progression du CLI.
+    """
+    provider = get_provider(provider_name)
+    system = prompts.subject_system_prompt(commande.concours, commande.matiere, commande.filiere)
+    instructions = prompts.subject_user_instructions(
+        commande.themes, commande.niveau, commande.nb_questions, commande.consignes
+    )
+    nom = f"{provider.name}{suffixe}"
+    if afficher:
+        print(f"[{nom}] modèle={provider.model} effort={effort} — sujet {commande.slug()}…")
+    res = provider.generate(system, instructions, commande.documents(), max_tokens, effort)
+    texte = res.text
+    if not texte.strip():
+        raise RuntimeError(
+            f"[{nom}] réponse vide (stop_reason={res.meta.get('stop_reason')}) : rien n'est écrit."
+        )
+    return SujetTexte(
+        sujet=extract("sujet", texte),
+        copie=extract("copie", texte),
+        notice=extract("notice", texte),
+        brut=texte,
+        meta=dict(res.meta),
+        nom=nom,
+        model=provider.model,
+    )
+
+
 def generate_subject(
     commande: SubjectRequest,
     provider_name: str = "opus",
@@ -86,25 +138,19 @@ def generate_subject(
     suffixe: str = "",
 ) -> Path:
     """Génère un sujet d'entraînement inédit avec sa copie IA de référence et sa notice."""
-    provider = get_provider(provider_name)
-    system = prompts.subject_system_prompt(commande.concours, commande.matiere, commande.filiere)
-    instructions = prompts.subject_user_instructions(
-        commande.themes, commande.niveau, commande.nb_questions, commande.consignes
+    produit = generer_sujet_memoire(
+        commande,
+        provider_name=provider_name,
+        max_tokens=max_tokens,
+        effort=effort,
+        suffixe=suffixe,
+        afficher=True,
     )
-
-    nom = f"{provider.name}{suffixe}"
-    print(f"[{nom}] modèle={provider.model} effort={effort} — sujet {commande.slug()}…")
-    res = provider.generate(system, instructions, commande.documents(), max_tokens, effort)
-    texte = res.text
-
-    if not texte.strip():
-        raise RuntimeError(
-            f"[{nom}] réponse vide (stop_reason={res.meta.get('stop_reason')}) : rien n'est écrit."
-        )
-
-    sujet_md = extract("sujet", texte)
-    copie_md = extract("copie", texte)
-    notice_md = extract("notice", texte)
+    texte = produit.brut
+    sujet_md = produit.sujet
+    copie_md = produit.copie
+    notice_md = produit.notice
+    nom = produit.nom
 
     config.SUBJECTS_DIR.mkdir(parents=True, exist_ok=True)
     slug = commande.slug()
@@ -117,7 +163,7 @@ def generate_subject(
         secours.write_text(texte, encoding="utf-8")
         print(
             f"[{nom}] Balise(s) <{'>, <'.join(manquantes)}> introuvable(s) "
-            f"(stop={res.meta.get('stop_reason')}) — réponse brute conservée : {secours.name}"
+            f"(stop={produit.meta.get('stop_reason')}) — réponse brute conservée : {secours.name}"
         )
 
     sortie_sujet = config.SUBJECTS_DIR / f"sujet_{slug}_{nom}.md"
@@ -146,7 +192,7 @@ def generate_subject(
         commande,
         nom,
         slug,
-        res.meta,
+        produit.meta,
         sortie_sujet,
         sortie_copie,
         sortie_notice,
@@ -254,10 +300,27 @@ EPREUVES: dict[str, dict] = {
 }
 
 
-def _construire_commande(epreuve: str, args: argparse.Namespace) -> SubjectRequest:
+def commande_pour_epreuve(
+    epreuve: str,
+    annee: int,
+    *,
+    themes: list[str] | None = None,
+    eviter: list[str] | None = None,
+    niveau: str | None = None,
+    nb_questions: int | None = None,
+    programmes: list[Path] | None = None,
+    reference: Path | None = None,
+    rapports_reference: list[Path] | None = None,
+    sans_rapports: bool = False,
+) -> SubjectRequest:
+    """Assemble la commande du moteur pour une épreuve connue (`A` ou `B`)."""
+    if epreuve not in EPREUVES:
+        raise ValueError(f"épreuve inconnue : {epreuve!r}")
     spec = EPREUVES[epreuve]
-    reference = args.reference or spec["reference"]
-    rapports = [] if args.sans_rapports else (args.rapports_reference or spec["rapports"])
+    reference = reference or spec["reference"]
+    rapports = [] if sans_rapports else (rapports_reference or spec["rapports"])
+    themes = list(themes or [])
+    eviter = list(eviter or [])
 
     consignes = list(spec["consignes"])
     if rapports:
@@ -269,26 +332,39 @@ def _construire_commande(epreuve: str, args: argparse.Namespace) -> SubjectReque
         consignes.append(
             "Le thème du sujet ne doit pas reprendre celui du sujet de référence fourni."
         )
-    if args.eviter:
-        consignes.append("Thèmes à éviter en outre : " + ", ".join(args.eviter) + ".")
+    if eviter:
+        consignes.append("Thèmes à éviter en outre : " + ", ".join(eviter) + ".")
 
     # Programme du millésime cible (réforme 2021 appliquée dès la session 2023).
-    programmes = args.programmes or programme_pour_annee(
-        args.annee, spec["matiere"], spec["filiere"]
-    )
+    programmes = programmes or programme_pour_annee(annee, spec["matiere"], spec["filiere"])
 
     return SubjectRequest(
         concours=spec["concours"],
         filiere=spec["filiere"],
         matiere=spec["matiere"],
-        annee=args.annee,
+        annee=annee,
         programmes=programmes,
-        themes=args.themes,
-        niveau=args.niveau,
-        nb_questions=args.nb_questions,
+        themes=themes,
+        niveau=niveau,
+        nb_questions=nb_questions,
         references=[reference],
         rapports_reference=rapports,
         consignes=consignes,
+    )
+
+
+def _construire_commande(epreuve: str, args: argparse.Namespace) -> SubjectRequest:
+    return commande_pour_epreuve(
+        epreuve,
+        args.annee,
+        themes=args.themes,
+        eviter=args.eviter,
+        niveau=args.niveau,
+        nb_questions=args.nb_questions,
+        programmes=args.programmes or None,
+        reference=args.reference,
+        rapports_reference=args.rapports_reference or None,
+        sans_rapports=args.sans_rapports,
     )
 
 

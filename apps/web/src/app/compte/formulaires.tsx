@@ -41,10 +41,11 @@ function Champ({
   );
 }
 
-export function FormulaireConnexion() {
+export function FormulaireConnexion({ ensuite }: { ensuite?: string }) {
   const [etat, action, enCours] = useActionState(connecter, vide);
   return (
     <form action={action} className="mt-4 flex max-w-sm flex-col gap-3">
+      {ensuite ? <input type="hidden" name="ensuite" value={ensuite} /> : null}
       <Champ id="login-email" name="email" label="E-mail" type="email" autoComplete="username" />
       <Champ
         id="login-password"
@@ -61,10 +62,11 @@ export function FormulaireConnexion() {
   );
 }
 
-export function FormulaireInscription() {
+export function FormulaireInscription({ ensuite }: { ensuite?: string }) {
   const [etat, action, enCours] = useActionState(inscrire, vide);
   return (
     <form action={action} className="mt-4 flex max-w-sm flex-col gap-3">
+      {ensuite ? <input type="hidden" name="ensuite" value={ensuite} /> : null}
       <Champ id="signup-email" name="email" label="E-mail" type="email" autoComplete="email" />
       <Champ
         id="signup-password"

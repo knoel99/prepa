@@ -89,6 +89,7 @@ INSTALLED_APPS = [
     "catalog",
     "comptes",
     "discussions",
+    "entrainement",
 ]
 
 # Même valeur que sur bellecopie-front. Vide : /api/catalog/ est refusé.
@@ -235,6 +236,9 @@ REST_FRAMEWORK = {
         # POST qui appellent le rédacteur, par compte. Le dépôt de contenu
         # seul reste sur `discussion`. Défaut bas : l'appel peut être payant.
         "redaction_ia": os.getenv("API_THROTTLE_REDACTION_IA", "5/min"),
+        # Génération d'un sujet inédit, par compte. Hors-ligne, aucun appel ;
+        # avec BELLECOPIE_GENERATEUR_SUJET=moteur, la requête peut facturer.
+        "entrainement": os.getenv("API_THROTTLE_ENTRAINEMENT", "5/min"),
         # Validation ou annulation d'un corrigé, par compte vérifié.
         "validation": os.getenv("API_THROTTLE_VALIDATION", "30/min"),
     },

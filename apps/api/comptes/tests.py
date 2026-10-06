@@ -38,6 +38,7 @@ class SchemaSqlTests(TestCase):
         self.assertEqual(schema_pour_table("discussion_message"), SCHEMA_CATALOGUE)
         self.assertEqual(schema_pour_table("auth_user"), SCHEMA_AUTH)
         self.assertEqual(schema_pour_table("auth_identite_externe"), SCHEMA_AUTH)
+        self.assertEqual(schema_pour_table("auth_sujet_inedit"), SCHEMA_AUTH)
         self.assertEqual(schema_pour_table("django_migrations"), SCHEMA_AUTH)
         self.assertEqual(schema_pour_table("django_session"), SCHEMA_AUTH)
         self.assertEqual(schema_pour_table("token_blacklist_outstandingtoken"), SCHEMA_AUTH)

@@ -7,12 +7,13 @@ décide seulement *comment produire*.
 - copy : ExamContext + produce_copy() (copie IA ; corrigé si le rapport du jury est injecté,
   ou mode brut touriste) ;
 - subject : SubjectRequest + generate_subject() (sujet d'entraînement inédit type X).
+  generer_sujet_memoire() est le même appel sans écriture disque.
 """
 
 from __future__ import annotations
 
 from .copy import ExamContext, GeneratedCopy, documents_programmes, generate_copy, produce_copy
-from .subject import SubjectRequest, generate_subject
+from .subject import SubjectRequest, commande_pour_epreuve, generate_subject, generer_sujet_memoire
 
 __all__ = [
     "ExamContext",
@@ -21,5 +22,7 @@ __all__ = [
     "produce_copy",
     "generate_copy",
     "SubjectRequest",
+    "commande_pour_epreuve",
     "generate_subject",
+    "generer_sujet_memoire",
 ]
