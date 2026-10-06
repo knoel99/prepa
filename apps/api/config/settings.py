@@ -250,6 +250,7 @@ SIMPLE_JWT = {
 }
 
 # Schéma OpenAPI + Swagger UI (drf-spectacular) : introspection des vues DRF.
+# /api/schema/ et /api/docs/ ne répondent que si DEBUG (config.urls).
 SPECTACULAR_SETTINGS = {
     "TITLE": "La Belle Copie — API catalogue",
     "DESCRIPTION": (
