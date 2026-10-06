@@ -232,6 +232,9 @@ REST_FRAMEWORK = {
         "auth": os.getenv("API_THROTTLE_AUTH", "30/min"),
         # Écritures des discussions, par compte (le BFF partage une seule IP).
         "discussion": os.getenv("API_THROTTLE_DISCUSSION", "20/min"),
+        # POST qui appellent le rédacteur, par compte. Le dépôt de contenu
+        # seul reste sur `discussion`. Défaut bas : l'appel peut être payant.
+        "redaction_ia": os.getenv("API_THROTTLE_REDACTION_IA", "5/min"),
         # Validation ou annulation d'un corrigé, par compte vérifié.
         "validation": os.getenv("API_THROTTLE_VALIDATION", "30/min"),
     },

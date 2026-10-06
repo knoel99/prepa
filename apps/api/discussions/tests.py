@@ -31,7 +31,7 @@ from discussions.models import (
     RedactionIa,
 )
 from discussions.redacteur import RedactionImpossible
-from discussions.views import EcritureDiscussion
+from discussions.views import EcritureDiscussion, EcritureRedactionIa
 
 User = get_user_model()
 
@@ -376,6 +376,59 @@ class PlafondTests(_Base):
             self.assertEqual(self.post(chemin, {"corps": "x"}, self.ada).status_code, 201)
             # La lecture ne consomme pas ce plafond.
             self.assertEqual(self.get(chemin).status_code, 200)
+
+    def test_la_redaction_ia_a_sa_portee(self):
+        """Le POST qui appelle le rédacteur consomme `redaction_ia`.
+
+        Un message de fil ne consomme pas cette portée.
+        """
+        self.assertEqual(EcritureRedactionIa.scope, "redaction_ia")
+        self.assertEqual(
+            settings.REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]["redaction_ia"],
+            "5/min",
+        )
+        fil = self.creer_fil()
+        chemin_fil = f"{BASE}/fils/{fil['id']}/messages/"
+        chemin_ia = f"{BASE}/epreuves/{SLUG}/redactions-ia/"
+        cache.clear()
+        with mock.patch("discussions.views.rediger", return_value="texte") as redacteur:
+            ouvert = self.post(chemin_ia, {"blocs": ["l12"], "demande": "ouvre"}, self.ada)
+            self.assertEqual(ouvert.status_code, 201, ouvert.content)
+            pk = ouvert.json()["id"]
+            for numero in range(4):
+                suite = self.post(
+                    f"{chemin_ia}{pk}/messages/",
+                    {"demande": f"tour {numero}"},
+                    self.ada,
+                )
+                self.assertEqual(suite.status_code, 201, suite.content)
+            self.assertEqual(redacteur.call_count, 5)
+            bloque = self.post(
+                f"{chemin_ia}{pk}/messages/",
+                {"demande": "sixième"},
+                self.ada,
+            )
+            self.assertEqual(bloque.status_code, 429)
+            autre = self.post(chemin_ia, {"blocs": ["l12"], "demande": "encore"}, self.ada)
+            self.assertEqual(autre.status_code, 429)
+            self.assertEqual(redacteur.call_count, 5)
+
+        cle_ia = f"throttle_redaction_ia_{self.ada.pk}"
+        cle_discussion = f"throttle_discussion_{self.ada.pk}"
+        self.assertEqual(len(cache.get(cle_ia)), 5)
+        self.assertIsNone(cache.get(cle_discussion))
+
+        for _ in range(6):
+            message = self.post(chemin_fil, {"corps": "x"}, self.ada)
+            self.assertEqual(message.status_code, 201, message.content)
+        self.assertIsNotNone(cache.get(cle_discussion))
+        self.assertEqual(len(cache.get(cle_ia)), 5)
+
+        contenu = self.post(chemin_ia, {"blocs": ["l12"], "contenu": "Mon texte."}, self.ada)
+        self.assertEqual(contenu.status_code, 201, contenu.content)
+        edition = self.post(f"{chemin_ia}{pk}/contenu/", {"contenu": "Ma phrase."}, self.ada)
+        self.assertEqual(edition.status_code, 200, edition.content)
+        self.assertEqual(len(cache.get(cle_ia)), 5)
 
 
 class SoftDeleteTests(_Base):
@@ -838,6 +891,9 @@ class RedactionIaTests(_Base):
             {"blocs": ["l12"], "demande": "x", "origine": "y" * (CONTENU_MAX + 1)},
             {"blocs": [f"l{i}" for i in range(1, 402)], "demande": "x"},
         ):
+            # Une demande invalide a la forme d'un appel au rédacteur : elle
+            # compte dans son plafond (5/min). On isole chaque cas.
+            cache.clear()
             with mock.patch("discussions.views.rediger", return_value="texte"):
                 reponse = self.post(self.CHEMIN, donnees, self.ada)
             self.assertEqual(reponse.status_code, 400, donnees)
