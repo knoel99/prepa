@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import base64
 import json
+import logging
 import time
 import urllib.error
 import urllib.request
@@ -37,6 +38,8 @@ from .identite import (
     VerificationFournisseurEchouee,
     resoudre_compte,
 )
+
+log = logging.getLogger(__name__)
 
 # Découverte publiée par la page Sign in with ChatGPT. Les autres URL en sortent.
 DECOUVERTE_OPENAI = "https://auth.openai.com/.well-known/openid-configuration"
@@ -204,11 +207,13 @@ def _verifier_jeton_google(credential: str, client_id: str) -> dict:
     """verify_oauth2_token, comme l'exemple Python de la page Google.
 
     L'import reste local : une bibliothèque absente ferme Google, pas le mot de passe.
+    La cause (ImportError) est journalisée ; la réponse HTTP reste neutre.
     """
     try:
         from google.auth.transport import requests as demandes_google
         from google.oauth2 import id_token
     except ImportError as exc:
+        log.exception("Vérification Google impossible : %s: %s", type(exc).__name__, exc)
         raise FournisseurIndisponible from exc
     try:
         info = id_token.verify_oauth2_token(credential, demandes_google.Request(), client_id)

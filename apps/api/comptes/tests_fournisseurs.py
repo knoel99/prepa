@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import builtins
 import json
 import os
 import time
+from contextlib import contextmanager
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
@@ -59,6 +61,23 @@ def _paire_ec():
 
 def _jeton(pem: str, claims: dict) -> str:
     return jwt.encode(claims, pem, algorithm="ES256", headers={"kid": "cle-test", "alg": "ES256"})
+
+
+@contextmanager
+def _import_transport_google_absent(message="No module named 'requests'"):
+    """Simule l'ImportError de google.auth.transport.requests, paquet installé ou non."""
+    original = builtins.__import__
+
+    def importe(nom, *args, **kwargs):
+        depuis = kwargs.get("fromlist")
+        if depuis is None and len(args) >= 3:
+            depuis = args[2]
+        if nom == "google.auth.transport" and depuis and "requests" in depuis:
+            raise ImportError(message)
+        return original(nom, *args, **kwargs)
+
+    with patch("builtins.__import__", side_effect=importe):
+        yield
 
 
 class HttpFaux:
@@ -240,6 +259,64 @@ class FournisseursApiTests(TestCase):
             format="json",
         )
         self.assertEqual(jeton.status_code, 401)
+
+    def test_google_jeton_invalide_echoue_la_verification(self):
+        self._poser(GOOGLE_CLIENT_ID="client-google.apps.googleusercontent.com")
+        with patch(
+            "google.oauth2.id_token.verify_oauth2_token",
+            side_effect=ValueError("Wrong number of segments in token"),
+        ) as verifie:
+            reponse = self.client.post(
+                "/api/auth/google/",
+                {"credential": "entete.corps.signature"},
+                format="json",
+            )
+        self.assertEqual(reponse.status_code, 400)
+        self.assertEqual(reponse.json()["code"], "verification")
+        verifie.assert_called_once()
+        self.assertEqual(verifie.call_args.args[0], "entete.corps.signature")
+        self.assertEqual(verifie.call_args.args[2], "client-google.apps.googleusercontent.com")
+
+    def test_google_jeton_valide_ouvre_une_session(self):
+        self._poser(GOOGLE_CLIENT_ID="client-google.apps.googleusercontent.com")
+        claims = {
+            "iss": "https://accounts.google.com",
+            "sub": "sujet-reel",
+            "email": "ada@example.com",
+            "aud": "client-google.apps.googleusercontent.com",
+        }
+        with patch("google.oauth2.id_token.verify_oauth2_token", return_value=claims) as verifie:
+            reponse = self.client.post(
+                "/api/auth/google/",
+                {"credential": "entete.corps.signature"},
+                format="json",
+            )
+        self.assertEqual(reponse.status_code, 200, reponse.content)
+        verifie.assert_called_once()
+        self.assertFalse(reponse.json()["mot_de_passe"])
+        self.assertEqual(User.objects.get().email, "ada@example.com")
+
+    def test_google_import_absent_journalise_sans_fuir(self):
+        self._poser(GOOGLE_CLIENT_ID="client-google.apps.googleusercontent.com")
+        message = "The requests library is not installed"
+        with (
+            _import_transport_google_absent(message),
+            self.assertLogs("comptes.verification", level="ERROR") as journal,
+        ):
+            reponse = self.client.post(
+                "/api/auth/google/",
+                {"credential": "entete.corps.signature"},
+                format="json",
+            )
+        self.assertEqual(reponse.status_code, 503)
+        corps = reponse.json()
+        self.assertEqual(corps["code"], "fournisseur_absent")
+        self.assertEqual(corps["detail"], "Ce fournisseur n'est pas configuré.")
+        self.assertNotIn(message, reponse.content.decode())
+        self.assertNotIn("ImportError", reponse.content.decode())
+        texte = "\n".join(journal.output)
+        self.assertIn("ImportError", texte)
+        self.assertIn(message, texte)
 
     def test_github_echange_et_profil_sans_autre_url(self):
         self._poser(GITHUB_CLIENT_ID="id-github", GITHUB_CLIENT_SECRET="secret-github")
