@@ -1,8 +1,10 @@
-"""Identité externe et confirmation d'adresse.
+"""Identité externe, confirmation d'adresse et réinitialisation du mot de passe.
 
 Le sujet du fournisseur, pas l'e-mail, est la clé stable d'une identité externe.
 La confirmation d'adresse est un autre fait : un lien à usage unique, puis une
 ligne `VerificationEmail` qui seule peut porter le rôle vérifié.
+Le lien de réinitialisation est un troisième fait, distinct : il change le mot
+de passe, pas le rôle.
 """
 
 from __future__ import annotations
@@ -80,3 +82,25 @@ class VerificationEmail(models.Model):
 
     class Meta:
         db_table = "auth_verification_email"
+
+
+class JetonReinitialisation(models.Model):
+    """Lien « mot de passe oublié » : empreinte du secret, usage unique, expiration.
+
+    Même forme que le lien de confirmation d'adresse. Un nouveau lien invalide
+    les précédents encore ouverts. Le secret ne quitte pas la signature.
+    """
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="jetons_reinitialisation",
+    )
+    empreinte = models.CharField(max_length=64, unique=True)
+    email = models.EmailField()
+    cree_le = models.DateTimeField(auto_now_add=True)
+    expire_le = models.DateTimeField()
+    utilise_le = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        db_table = "auth_jeton_reinitialisation"

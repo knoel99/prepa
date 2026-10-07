@@ -6,6 +6,8 @@ import logging
 from contextlib import suppress
 
 from django.conf import settings
+from django.contrib.auth import get_user_model
+from django.core.exceptions import ValidationError as ErreurValidation
 from django.utils import timezone
 from rest_framework import status
 from rest_framework.exceptions import PermissionDenied
@@ -19,7 +21,7 @@ from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.views import TokenRefreshView
 
 from .config_fournisseurs import config_fournisseurs
-from .courriel import envoyer_lien_confirmation
+from .courriel import envoyer_lien_confirmation, envoyer_lien_reinitialisation
 from .domaines import DomaineRefuse
 from .identite import (
     EmailFournisseurAbsent,
@@ -29,9 +31,19 @@ from .identite import (
     emettre_jetons,
 )
 from .jeton_email import JetonInvalide, consommer_jeton, emettre_jeton
+from .jeton_mdp import JetonInvalide as JetonMdpInvalide
+from .jeton_mdp import appliquer as appliquer_reinitialisation
+from .jeton_mdp import emettre_jeton as emettre_jeton_mdp
+from .jeton_mdp import invalider_ouverts as invalider_jetons_mdp
 from .models import JetonVerificationEmail, VerificationEmail
 from .role import ROLE_ETUDIANT, ROLE_VERIFIE, role_de
-from .serializers import InscriptionSerializer, JetonSerializer
+from .serializers import (
+    ChangementMotDePasseSerializer,
+    DemandeReinitialisationSerializer,
+    InscriptionSerializer,
+    JetonSerializer,
+    ReinitialisationSerializer,
+)
 from .verification import (
     terminer_apple,
     terminer_github,
@@ -42,6 +54,13 @@ from .verification import (
 )
 
 log = logging.getLogger(__name__)
+User = get_user_model()
+
+# Même phrase que le compte existe ou non : la réponse ne sert pas d'oracle.
+_DETAIL_REINITIALISATION = (
+    "Si un compte avec mot de passe correspond à cette adresse, "
+    "un lien de réinitialisation a été envoyé."
+)
 
 _ERREURS_FOURNISSEUR = (
     FournisseurIndisponible,
@@ -293,6 +312,103 @@ class ConfirmerEmailView(VueInterne):
             corps["refresh"] = emis["refresh"]
             corps["mot_de_passe"] = emis["mot_de_passe"]
         return Response(corps, status=status.HTTP_200_OK)
+
+
+class DemanderReinitialisationView(VueInterne):
+    """E-mail → lien, seulement si le compte a un mot de passe.
+
+    L'absence de compte, un compte inactif ou un compte sans mot de passe
+    reçoivent la même réponse. Un échec SMTP, lui, n'est pas maquillé en succès.
+    """
+
+    def post(self, request):
+        serializer = DemandeReinitialisationSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        email = serializer.validated_data["email"]
+        user = User.objects.filter(email__iexact=email, is_active=True).first()
+        if user is not None and user.has_usable_password():
+            jeton = emettre_jeton_mdp(user)
+            try:
+                envoyer_lien_reinitialisation(user, jeton)
+            except Exception:
+                log.exception("Envoi du lien de réinitialisation impossible.")
+                invalider_jetons_mdp(user)
+                return Response(
+                    {
+                        "detail": "L'envoi du lien a échoué. Réessayez plus tard.",
+                        "code": "envoi_echoue",
+                    },
+                    status=status.HTTP_503_SERVICE_UNAVAILABLE,
+                )
+        return Response({"detail": _DETAIL_REINITIALISATION}, status=status.HTTP_200_OK)
+
+
+class ReinitialiserMotDePasseView(VueInterne):
+    """Consomme le lien et révoque les jetons de renouvellement encore ouverts."""
+
+    def post(self, request):
+        serializer = ReinitialisationSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        try:
+            user = appliquer_reinitialisation(
+                serializer.validated_data["jeton"],
+                serializer.validated_data["password"],
+            )
+        except ErreurValidation as exc:
+            return Response({"password": list(exc.messages)}, status=status.HTTP_400_BAD_REQUEST)
+        except JetonMdpInvalide:
+            return Response(
+                {
+                    "detail": (
+                        "Ce lien de réinitialisation n'est plus valable. Demandez-en un nouveau."
+                    ),
+                    "code": "jeton_invalide",
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        _revoquer_tout(user)
+        return Response(
+            {"detail": "Mot de passe mis à jour.", "id": user.pk},
+            status=status.HTTP_200_OK,
+        )
+
+
+class ChangerMotDePasseView(_VueCompte):
+    """Mot de passe actuel exigé. Un compte de fournisseur, sans mot de passe, est refusé."""
+
+    def post(self, request):
+        user = request.user
+        if not user.has_usable_password():
+            return Response(
+                {
+                    "detail": (
+                        "Ce compte n'a pas de mot de passe : il est ouvert par un fournisseur."
+                    ),
+                    "code": "sans_mot_de_passe",
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        ancien = request.data.get("password")
+        if not isinstance(ancien, str) or not user.check_password(ancien):
+            return Response(
+                {"detail": "Mot de passe actuel incorrect."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        serializer = ChangementMotDePasseSerializer(data=request.data, context={"request": request})
+        serializer.is_valid(raise_exception=True)
+        user.set_password(serializer.validated_data["nouveau"])
+        user.save(update_fields=["password"])
+        _revoquer_tout(user)
+        emis = emettre_jetons(user)
+        return Response(
+            {
+                "detail": "Mot de passe mis à jour.",
+                "access": emis["access"],
+                "refresh": emis["refresh"],
+                "mot_de_passe": True,
+            },
+            status=status.HTTP_200_OK,
+        )
 
 
 def _erreur_fournisseur(exc: Exception) -> Response:

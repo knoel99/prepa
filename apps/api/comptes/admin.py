@@ -1,6 +1,11 @@
 from django.contrib import admin
 
-from .models import IdentiteExterne, JetonVerificationEmail, VerificationEmail
+from .models import (
+    IdentiteExterne,
+    JetonReinitialisation,
+    JetonVerificationEmail,
+    VerificationEmail,
+)
 
 
 @admin.register(IdentiteExterne)
@@ -19,6 +24,13 @@ class VerificationEmailAdmin(admin.ModelAdmin):
 
 @admin.register(JetonVerificationEmail)
 class JetonVerificationEmailAdmin(admin.ModelAdmin):
+    list_display = ("user", "email", "cree_le", "expire_le", "utilise_le")
+    search_fields = ("email",)
+    readonly_fields = ("empreinte", "cree_le", "expire_le", "utilise_le")
+
+
+@admin.register(JetonReinitialisation)
+class JetonReinitialisationAdmin(admin.ModelAdmin):
     list_display = ("user", "email", "cree_le", "expire_le", "utilise_le")
     search_fields = ("email",)
     readonly_fields = ("empreinte", "cree_le", "expire_le", "utilise_le")

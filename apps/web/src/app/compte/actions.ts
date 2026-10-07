@@ -6,7 +6,13 @@ import { redirect } from "next/navigation";
 import { destinationApresCompte } from "@/lib/entrainement";
 import { entetesInternes, origineApi } from "@/lib/origine";
 import { MESSAGE_INDISPONIBLE, fetchAvecReprise, messageConnexion } from "@/lib/reprise";
-import { effacerCookie, jetonAcces, poserSession, revoquerRefresh } from "@/lib/session";
+import {
+  effacerCookie,
+  jetonAcces,
+  lireSessionPublique,
+  poserSession,
+  revoquerRefresh,
+} from "@/lib/session";
 
 export type EtatFormulaire = { erreur?: string; info?: string };
 
@@ -150,6 +156,100 @@ export async function confirmerAdresse(
     });
   }
   redirect("/compte?confirme=1");
+}
+
+export async function demanderReinitialisation(
+  _etat: EtatFormulaire,
+  form: FormData,
+): Promise<EtatFormulaire> {
+  const email = String(form.get("email") ?? "").trim();
+  if (!email) return { erreur: "Indiquez l'adresse e-mail du compte." };
+  const reponse = await fetch(`${origineApi()}/api/auth/mot-de-passe/oublie/`, {
+    method: "POST",
+    headers: entetesInternes({ "Content-Type": "application/json" }),
+    body: JSON.stringify({ email }),
+    cache: "no-store",
+  });
+  if (!reponse.ok) {
+    return { erreur: await messageErreur(reponse, "Envoi du lien impossible.") };
+  }
+  const corps = (await reponse.json()) as { detail?: unknown };
+  return {
+    info:
+      typeof corps.detail === "string"
+        ? corps.detail
+        : "Si un compte avec mot de passe correspond à cette adresse, un lien a été envoyé.",
+  };
+}
+
+export async function reinitialiserMotDePasse(
+  _etat: EtatFormulaire,
+  form: FormData,
+): Promise<EtatFormulaire> {
+  const jeton = String(form.get("jeton") ?? "").trim();
+  const password = String(form.get("password") ?? "");
+  const confirmation = String(form.get("confirmation") ?? "");
+  if (!jeton) return { erreur: "Ce lien de réinitialisation est incomplet." };
+  if (!password) return { erreur: "Indiquez le nouveau mot de passe." };
+  if (password !== confirmation) return { erreur: "Les deux mots de passe diffèrent." };
+  const reponse = await fetch(`${origineApi()}/api/auth/mot-de-passe/reinitialiser/`, {
+    method: "POST",
+    headers: entetesInternes({ "Content-Type": "application/json" }),
+    body: JSON.stringify({ jeton, password, confirmation }),
+    cache: "no-store",
+  });
+  if (!reponse.ok) {
+    return { erreur: await messageErreur(reponse, "Réinitialisation impossible.") };
+  }
+  const corps = (await reponse.json()) as { id?: unknown };
+  const session = await lireSessionPublique();
+  if (session && corps.id === session.id) await effacerCookie();
+  redirect("/compte/connexion?reinitialise=1");
+}
+
+export async function changerMotDePasse(
+  _etat: EtatFormulaire,
+  form: FormData,
+): Promise<EtatFormulaire> {
+  const password = String(form.get("password") ?? "");
+  const nouveau = String(form.get("nouveau") ?? "");
+  const confirmation = String(form.get("confirmation") ?? "");
+  if (!password) return { erreur: "Indiquez le mot de passe actuel." };
+  if (!nouveau) return { erreur: "Indiquez le nouveau mot de passe." };
+  if (nouveau !== confirmation) return { erreur: "Les deux mots de passe diffèrent." };
+  const access = await jetonAcces();
+  if (!access) {
+    await effacerCookie();
+    redirect("/compte/connexion");
+  }
+  const reponse = await fetch(`${origineApi()}/api/auth/mot-de-passe/`, {
+    method: "POST",
+    headers: entetesInternes({
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${access}`,
+    }),
+    body: JSON.stringify({ password, nouveau, confirmation }),
+    cache: "no-store",
+  });
+  if (!reponse.ok) {
+    return { erreur: await messageErreur(reponse, "Changement impossible.") };
+  }
+  const corps = (await reponse.json()) as {
+    detail?: unknown;
+    access?: string;
+    refresh?: string;
+    mot_de_passe?: boolean;
+  };
+  if (corps.access && corps.refresh) {
+    await poserSession({
+      access: corps.access,
+      refresh: corps.refresh,
+      motDePasse: corps.mot_de_passe !== false,
+    });
+  }
+  return {
+    info: typeof corps.detail === "string" ? corps.detail : "Mot de passe mis à jour.",
+  };
 }
 
 export async function deconnecter(): Promise<void> {

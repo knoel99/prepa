@@ -19,11 +19,13 @@ export default async function PageConnexion({
 }) {
   const params = await searchParams;
   const ensuite = destinationApresCompte(premierParam(params.ensuite) ?? "");
+  const reinitialise = premierParam(params.reinitialise) === "1";
   return (
     <Parcours
       mode="connexion"
       erreur={premierParam(params.erreur)}
       ensuite={ensuite === "/compte" ? undefined : ensuite}
+      info={reinitialise ? "Mot de passe mis à jour. Vous pouvez vous connecter." : undefined}
     />
   );
 }

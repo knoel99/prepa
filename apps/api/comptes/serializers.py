@@ -75,3 +75,46 @@ class JetonSerializer(TokenObtainPairSerializer):
             "access": str(rafraichissement.access_token),
             "refresh": str(rafraichissement),
         }
+
+
+class DemandeReinitialisationSerializer(serializers.Serializer):
+    email = serializers.EmailField()
+
+    def validate_email(self, valeur: str) -> str:
+        return valeur.strip().lower()
+
+
+class ReinitialisationSerializer(serializers.Serializer):
+    jeton = serializers.CharField()
+    password = serializers.CharField(write_only=True, trim_whitespace=False)
+    confirmation = serializers.CharField(write_only=True, trim_whitespace=False)
+
+    def validate(self, attrs):
+        if attrs["password"] != attrs["confirmation"]:
+            raise serializers.ValidationError(
+                {"confirmation": ["Les deux mots de passe diffèrent."]}
+            )
+        return attrs
+
+
+class ChangementMotDePasseSerializer(serializers.Serializer):
+    """`password` est l'actuel, comme à la suppression. `nouveau` est le suivant."""
+
+    nouveau = serializers.CharField(write_only=True, trim_whitespace=False)
+    confirmation = serializers.CharField(write_only=True, trim_whitespace=False)
+
+    def validate(self, attrs):
+        if attrs["nouveau"] != attrs["confirmation"]:
+            raise serializers.ValidationError(
+                {"confirmation": ["Les deux mots de passe diffèrent."]}
+            )
+        user = self.context["request"].user
+        try:
+            validate_password(attrs["nouveau"], user=user)
+        except ErreurValidation as exc:
+            raise serializers.ValidationError({"nouveau": list(exc.messages)}) from exc
+        if user.check_password(attrs["nouveau"]):
+            raise serializers.ValidationError(
+                {"nouveau": ["Le nouveau mot de passe doit différer de l'actuel."]}
+            )
+        return attrs
