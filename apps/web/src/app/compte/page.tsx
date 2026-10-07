@@ -98,11 +98,12 @@ function CompteConnecte({
       <section className="mt-10">
         <h2 className="font-serif text-xl">Vos données</h2>
         <p className="mt-3 max-w-xl text-sm text-neutral-600">
-          L&apos;export contient l&apos;e-mail, le rôle, l&apos;état du compte, les dates et les
-          fournisseurs liés. Il ne contient pas le mot de passe.
+          Export de vos données : e-mail, rôle, état du compte, dates, fournisseurs liés, sujets
+          d&apos;entraînement, dépôts de copies et discussions auxquelles vous avez participé. Le
+          mot de passe n&apos;est pas inclus.
         </p>
         <a className="btn btn-entete mt-4 inline-flex items-center" href="/compte/export">
-          Télécharger l&apos;export JSON
+          Télécharger l&apos;export de vos données
         </a>
       </section>
       <section className="mt-10">

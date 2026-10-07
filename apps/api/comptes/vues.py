@@ -147,6 +147,8 @@ class ExportView(_VueCompte):
                     user.identites_externes.values_list("fournisseur", flat=True)
                 ),
                 "sujets_entrainement": _sujets_entrainement(user),
+                "depots": _depots(user),
+                "discussions": _discussions(user),
             }
         )
 
@@ -171,6 +173,94 @@ def _sujets_entrainement(user) -> list[dict]:
             "notice": sujet.notice,
         }
         for sujet in SujetInedit.objects.filter(auteur=user)
+    ]
+
+
+# Borne du modèle Depot : un dépôt accepté tient dans l'export. Au-delà, extrait.
+_CONTENU_DEPOT_EXPORT_MAX = 100_000
+_EXTRAIT_DEPOT_EXPORT = 2_000
+
+
+def _note_export(valeur):
+    if valeur is None:
+        return None
+    return float(valeur)
+
+
+def _depots(user) -> list[dict]:
+    """Dépôts du compte courant. Pas de fichier hors base : le texte est `contenu`."""
+    from depots.models import CONTENU_MAX, Depot
+
+    plafond = min(_CONTENU_DEPOT_EXPORT_MAX, CONTENU_MAX)
+    lignes = []
+    for depot in Depot.objects.filter(auteur=user).order_by("cree_le", "id"):
+        contenu = depot.contenu or ""
+        complet = len(contenu) <= plafond
+        ligne = {
+            "id": depot.pk,
+            "epreuve_slug": depot.epreuve_slug,
+            "voie": depot.voie,
+            "format_source": depot.format_source,
+            "nom_fichier": depot.nom_fichier,
+            "statut": depot.statut,
+            "moteur": depot.moteur,
+            "score_qualite_20": _note_export(depot.score_qualite_20),
+            "note_jury_20": _note_export(depot.note_jury_20),
+            "synthese": depot.synthese,
+            "verdict": depot.verdict,
+            "erreur": depot.erreur,
+            "cree_le": depot.cree_le,
+            "note_le": depot.note_le,
+            "lien": f"/compte/depots/{depot.pk}",
+            "contenu_complet": complet,
+        }
+        if complet:
+            ligne["contenu"] = contenu
+        else:
+            ligne["contenu_longueur"] = len(contenu)
+            ligne["contenu_extrait"] = contenu[:_EXTRAIT_DEPOT_EXPORT]
+            ligne["reference"] = f"depot:{depot.pk}"
+        lignes.append(ligne)
+    return lignes
+
+
+def _discussions(user) -> list[dict]:
+    """Fils créés ou rejoints par le compte, et seulement ses messages."""
+    from discussions.models import DiscussionMessage, DiscussionThread, blocs_liste
+
+    ids = set(DiscussionThread.objects.filter(auteur=user).values_list("pk", flat=True))
+    ids.update(DiscussionMessage.objects.filter(auteur=user).values_list("thread_id", flat=True))
+    if not ids:
+        return []
+    fils = DiscussionThread.objects.filter(pk__in=ids).order_by("cree_a", "id")
+    par_fil: dict[int, list] = {fil.pk: [] for fil in fils}
+    messages = DiscussionMessage.objects.filter(auteur=user, thread_id__in=ids).order_by(
+        "cree_a", "id"
+    )
+    for message in messages:
+        par_fil[message.thread_id].append(
+            {
+                "id": message.pk,
+                "auteur_id": message.auteur_id,
+                "corps": message.corps,
+                "cree_a": message.cree_a,
+                "soft_deleted": message.soft_deleted,
+            }
+        )
+    return [
+        {
+            "id": fil.pk,
+            "epreuve_slug": fil.epreuve_slug,
+            "titre": fil.titre,
+            "ancre_question": fil.ancre_question,
+            "blocs": blocs_liste(fil.blocs),
+            "auteur_id": fil.auteur_id,
+            "cree_a": fil.cree_a,
+            "dernier_message_a": fil.dernier_message_a,
+            "soft_deleted": fil.soft_deleted,
+            "messages": par_fil[fil.pk],
+        }
+        for fil in fils
     ]
 
 
