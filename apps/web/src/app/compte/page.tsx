@@ -6,11 +6,12 @@ import { lireSessionPublique } from "@/lib/session";
 import { premierParam } from "@/lib/seo";
 
 import { deconnecter } from "./actions";
-import { FormulaireSuppression, FormulaireVerification } from "./formulaires";
+import { FormulaireMotDePasse, FormulaireSuppression, FormulaireVerification } from "./formulaires";
 
 export const metadata: Metadata = {
   title: "Compte",
-  description: "Export et suppression du compte. La lecture du catalogue reste publique.",
+  description:
+    "Mot de passe, export et suppression du compte. La lecture du catalogue reste publique.",
 };
 
 export const dynamic = "force-dynamic";
@@ -105,6 +106,10 @@ function CompteConnecte({
         <a className="btn btn-entete mt-4 inline-flex items-center" href="/compte/export">
           Télécharger l&apos;export de vos données
         </a>
+      </section>
+      <section className="mt-10">
+        <h2 className="font-serif text-xl">Mot de passe</h2>
+        <FormulaireMotDePasse motDePasse={motDePasse} />
       </section>
       <section className="mt-10">
         <h2 className="font-serif text-xl">Session</h2>

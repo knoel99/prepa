@@ -27,4 +27,15 @@ urlpatterns = [
     ),
     path("export/", vues.ExportView.as_view(), name="auth-export"),
     path("compte/", vues.SuppressionView.as_view(), name="auth-suppression"),
+    path(
+        "mot-de-passe/oublie/",
+        vues.DemanderReinitialisationView.as_view(),
+        name="auth-mot-de-passe-oublie",
+    ),
+    path(
+        "mot-de-passe/reinitialiser/",
+        vues.ReinitialiserMotDePasseView.as_view(),
+        name="auth-mot-de-passe-reinitialiser",
+    ),
+    path("mot-de-passe/", vues.ChangerMotDePasseView.as_view(), name="auth-mot-de-passe"),
 ]

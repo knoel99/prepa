@@ -42,10 +42,12 @@ export async function Parcours({
   mode,
   erreur,
   ensuite,
+  info,
 }: {
   mode: "connexion" | "inscription";
   erreur?: string;
   ensuite?: string;
+  info?: string;
 }) {
   const session = await lireSessionPublique();
   if (session) redirect("/compte");
@@ -60,6 +62,7 @@ export async function Parcours({
       <p className="mt-4 max-w-xl text-neutral-600">
         La consultation des sujets, rapports et corrigés ne demande pas de compte.
       </p>
+      {info ? <p className="mt-4 max-w-xl text-sm text-neutral-800">{info}</p> : null}
       {message ? (
         <p className="mt-4 max-w-xl text-sm text-[#6b2d2d]" role="alert">
           {message}
