@@ -80,8 +80,8 @@ describe("groupes du catalogue", () => {
         ["X-ENS", 3],
         ["Mines-Ponts", 1],
         ["Centrale-Supélec", 1],
-        ["agro-veto", 1],
-        ["ccinp", 1],
+        ["Agro-Véto", 1],
+        ["CCINP", 1],
         ["Démo", 1],
       ],
     );

@@ -34,8 +34,20 @@ describe("libellé de matière", () => {
 
   it("laisse le repli quand l'identifiant n'est pas dans la table", () => {
     assert.equal(libelleMatiere("biologie"), "Biologie");
-    assert.equal(libelleMatiere("esh"), "Esh");
-    assert.equal(libelleMatiere("physique-b---chimie"), "physique-b---chimie");
+    assert.equal(libelleMatiere("anglais"), "Anglais");
+    assert.equal(libelleMatiere("foo---bar"), "foo---bar");
+  });
+
+  it("met les sigles connus en capitales, mot par mot", () => {
+    assert.equal(libelleMatiere("esh"), "ESH");
+    assert.equal(libelleMatiere("hggmc"), "HGGMC");
+    assert.equal(libelleMatiere("svt"), "SVT");
+    assert.equal(libelleMatiere("physique-et-si"), "Physique et SI");
+  });
+
+  it("affiche Physique B avec un tiret demi-cadratin", () => {
+    assert.equal(libelleMatiere("physique-b---chimie"), "Physique B – Chimie");
+    assert.equal(libelleMatiere("physique-b---thermodynamique"), "Physique B – Thermodynamique");
   });
 
   it("laisse un nom déjà rédigé", () => {

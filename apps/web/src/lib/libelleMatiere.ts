@@ -12,12 +12,16 @@ const SIGLES = new Set([
   "ect",
   "lv1",
   "lv2",
+  "esh",
+  "hggmc",
+  "svt",
+  "si",
 ]);
 
 /**
- * Identifiants, parmi les 67 matières publiées, dont le slug perd un accent.
- * La graphie est celle du repli (capitale initiale, petits mots en minuscules),
- * avec l'accent remis. Tout autre identifiant suit le repli.
+ * Identifiants, parmi les matières publiées, dont le repli mot à mot est faux.
+ * Accents perdus par le slug, ou tirets vides (`physique-b---chimie`) que le
+ * motif de slug refuse. Tout autre identifiant suit le repli.
  */
 const EXCEPTIONS: Readonly<Record<string, string>> = {
   "composition-francaise": "Composition française",
@@ -38,6 +42,8 @@ const EXCEPTIONS: Readonly<Record<string, string>> = {
     "Modélisation de systèmes physiques ou chimiques",
   "modelisation-et-ingenierie-numerique": "Modélisation et ingénierie numérique",
   "modelisation-mathematique-et-informatique": "Modélisation mathématique et informatique",
+  "physique-b---chimie": "Physique B – Chimie",
+  "physique-b---thermodynamique": "Physique B – Thermodynamique",
   redaction: "Rédaction",
   "synthese-de-textes": "Synthèse de textes",
 };

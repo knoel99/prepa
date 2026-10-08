@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import {
+  alignerMatieres,
   anneePourListe,
   anneeRetenue,
   casesDuPanneau,
@@ -353,7 +354,7 @@ describe("filtres à plusieurs valeurs", () => {
       "X-ENS",
       "Mines-Ponts",
       "Centrale-Supélec",
-      "ccinp",
+      "CCINP",
     ]);
     const etat: EtatFiltres = { ...etatVide(), concours: ["x-ens"] };
     assert.equal(tagsActifs(etat, [2026])[0]?.libelle, "X-ENS");
@@ -495,5 +496,68 @@ describe("menu de filtre : libellé et recherche", () => {
       assert.equal(correspondFiltreListe(affiche, "composition-francaise", requete), true);
       assert.equal(correspondFiltreListe("Chimie A", "chimie-a", requete), false);
     }
+  });
+});
+
+describe("valeurs de filtre publiées", () => {
+  const stock = [
+    fiche("X-ENS", "MP", "Maths A", 2026),
+    fiche("X-ENS", "PC", "maths-a", 2026),
+    fiche("X-ENS", "MP", "maths-b", 2026),
+    fiche("banque-pt", "MP", "physique-b---chimie", 2026),
+    fiche("banque-pt", "MP", "physique-b---thermodynamique", 2026),
+    fiche("hec", "ECG", "esh", 2026),
+    fiche("hec", "ECG", "hggmc", 2026),
+    fiche("agro-veto", "BCPST", "svt", 2026),
+    fiche("banque-pt", "MP", "physique-et-si", 2026),
+    fiche("ccinp", "MP", "composition-francaise", 2026),
+    fiche("agro-veto", "TB", "Chimie", 2026),
+  ];
+
+  it("ne garde qu'un Maths A, sous le slug stable", () => {
+    assert.equal(optionsFiltres(stock).matieres.includes("maths-a"), true);
+    assert.equal(optionsFiltres(stock).matieres.includes("Maths A"), false);
+    assert.deepEqual(alignerMatieres(["Maths A", "maths-a"], optionsFiltres(stock).matieres), [
+      "maths-a",
+    ]);
+    for (const demande of ["maths-a", "Maths A"]) {
+      assert.deepEqual(
+        filtrerCatalogue(stock, { ...etatVide(), matiere: [demande] }, [2026])
+          .map((ep) => ep.matiere)
+          .sort(),
+        ["Maths A", "maths-a"],
+      );
+    }
+    const doubles = { ...etatVide(), matiere: ["Maths A", "maths-a"] };
+    const tags = tagsActifs(doubles, [2026]).filter((tag) => tag.cle === "matiere");
+    assert.equal(tags.length, 1);
+    assert.equal(tags[0]?.libelle, "Maths A");
+    assert.deepEqual(retirerTag(doubles, { cle: "matiere", valeur: "Maths A" }).matiere, []);
+  });
+
+  it("affiche les libellés de Physique B et les sigles", () => {
+    const libelles = new Map(
+      optionsFiltres(stock).matieres.map((valeur) => [valeur, libelleOptionFiltre("matiere", valeur)]),
+    );
+    assert.equal(libelles.get("physique-b---chimie"), "Physique B – Chimie");
+    assert.equal(libelles.get("physique-b---thermodynamique"), "Physique B – Thermodynamique");
+    assert.equal(libelles.get("esh"), "ESH");
+    assert.equal(libelles.get("hggmc"), "HGGMC");
+    assert.equal(libelles.get("svt"), "SVT");
+    assert.equal(libelles.get("physique-et-si"), "Physique et SI");
+    assert.equal(libelles.get("composition-francaise"), "Composition française");
+  });
+
+  it("« francais », « française » et « FRANÇAIS » donnent la même liste", () => {
+    const annees = [2026];
+    const listes = ["francais", "française", "FRANÇAIS"].map((q) =>
+      filtrerCatalogue(stock, { ...etatVide(), q }, annees)
+        .map((ep) => ep.slug)
+        .sort(),
+    );
+    assert.deepEqual(listes[0], listes[1]);
+    assert.deepEqual(listes[1], listes[2]);
+    assert.ok(listes[0]?.includes("ccinp-MP-composition-francaise-2026"));
+    assert.equal(listes[0]?.includes("agro-veto-TB-Chimie-2026"), false);
   });
 });

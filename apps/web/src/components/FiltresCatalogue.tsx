@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import {
+  alignerMatieres,
   casesDuPanneau,
   compteFiltre,
   correspondFiltreListe,
@@ -29,8 +30,16 @@ type Props = {
 const DELAI_CASES = 250;
 const DELAI_RECHERCHE = 300;
 
-/** Les panneaux concours et filière parlent en libellés, pas en segments stockés. */
-function valeursAffichees(cle: CleFiltre, valeurs: readonly string[]): string[] {
+/**
+ * Concours et filière parlent en libellés.
+ * La matière ramène l'alias d'adresse (« Maths A ») sur le slug publié (« maths-a »).
+ */
+function valeursAffichees(
+  cle: CleFiltre,
+  valeurs: readonly string[],
+  publiees: readonly string[],
+): string[] {
+  if (cle === "matiere") return alignerMatieres(valeurs, publiees);
   if (cle !== "concours" && cle !== "filiere") return [...valeurs];
   const vus = new Set<string>();
   const sortie: string[] = [];
@@ -183,16 +192,18 @@ export function FiltresCatalogue({ options, etat, nombre }: Props) {
     const publiees = publieesDe(cle);
     const deja = new Set(publiees);
     const courant = cle === "annee" ? etatRef.current.annees : etatRef.current[cle];
-    const courantAffiche = valeursAffichees(cle, courant);
+    const courantAffiche = valeursAffichees(cle, courant, publiees);
     setListe([...courantAffiche.filter((valeur) => !deja.has(valeur)), ...publiees]);
-    setCochees(valeursAffichees(cle, casesDuPanneau(etatRef.current, cle, options.annees)));
+    setCochees(valeursAffichees(cle, casesDuPanneau(etatRef.current, cle, options.annees), publiees));
     setFiltreListe("");
     setMenu(cle);
   }
 
   function appliquer(cle: CleFiltre, nouvelles: string[]) {
     const suivant = validerPanneau(etatRef.current, cle, nouvelles, options.annees);
-    setCochees(valeursAffichees(cle, casesDuPanneau(suivant, cle, options.annees)));
+    setCochees(
+      valeursAffichees(cle, casesDuPanneau(suivant, cle, options.annees), publieesDe(cle)),
+    );
     naviguer(suivant, DELAI_CASES);
   }
 
