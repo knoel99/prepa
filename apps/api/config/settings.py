@@ -233,7 +233,8 @@ REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_RATES": {
         "anon": os.getenv("API_THROTTLE_ANON", "600/min"),
         "auth": os.getenv("API_THROTTLE_AUTH", "30/min"),
-        # Essais faux du mot de passe actuel (changement), par compte.
+        # Essais faux du mot de passe actuel, par compte, partagés entre
+        # POST /api/auth/mot-de-passe/ et DELETE /api/auth/compte/.
         # Bas : une session volée ne doit pas servir d'oracle illimité.
         "changement_mot_de_passe": os.getenv("API_THROTTLE_CHANGEMENT_MOT_DE_PASSE", "5/min"),
         # Écritures des discussions, par compte (le BFF partage une seule IP).
