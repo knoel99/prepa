@@ -11,6 +11,7 @@ from datetime import timedelta
 from unittest.mock import patch
 from urllib.parse import unquote
 
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core import mail
 from django.core.cache import cache
@@ -292,4 +293,59 @@ class MotDePasseApiTests(TestCase):
         self.assertEqual(reponse.status_code, 400, reponse.content)
         self.assertEqual(reponse.json()["code"], "sans_mot_de_passe")
         self.assertIn("fournisseur", reponse.json()["detail"])
+        self.assertFalse(User.objects.get(pk=user.pk).has_usable_password())
+
+    def _changer(self, access: str, password: str, *, confirmation: str | None = None):
+        self.client.credentials(HTTP_AUTHORIZATION=f"Bearer {access}")
+        return self.client.post(
+            "/api/auth/mot-de-passe/",
+            {
+                "password": password,
+                "nouveau": NOUVEAU,
+                "confirmation": NOUVEAU if confirmation is None else confirmation,
+            },
+            format="json",
+        )
+
+    def test_essais_faux_du_mot_de_passe_actuel_plafonnes_par_compte(self):
+        taux = settings.REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]["changement_mot_de_passe"]
+        self.assertEqual(taux, "5/min")
+        nombre = int(taux.split("/")[0])
+        ada = self._compte()
+        self._compte("bob@example.com")
+        acces_ada = self._jeton().json()["access"]
+        acces_bob = self._jeton(email="bob@example.com").json()["access"]
+        cle_ada = f"throttle_changement_mot_de_passe_{ada.pk}"
+
+        # Mot de passe actuel juste, refusé plus loin : ne consomme pas le plafond.
+        validation = self._changer(acces_ada, MOT_DE_PASSE, confirmation="pas-le-meme-mot")
+        self.assertEqual(validation.status_code, 400, validation.content)
+        self.assertIsNone(cache.get(cle_ada))
+
+        for _ in range(nombre):
+            mauvais = self._changer(acces_ada, "pas-le-bon")
+            self.assertEqual(mauvais.status_code, 400, mauvais.content)
+            self.assertEqual(mauvais.json()["detail"], "Mot de passe actuel incorrect.")
+
+        bloque = self._changer(acces_ada, "encore-faux")
+        self.assertEqual(bloque.status_code, 429, bloque.content)
+        self.assertEqual(len(cache.get(cle_ada)), nombre)
+        self.assertTrue(User.objects.get(pk=ada.pk).check_password(MOT_DE_PASSE))
+
+        # Même adresse (le client de test, comme le BFF) : l'autre compte n'est pas touché.
+        autre = self._changer(acces_bob, "pas-le-bon")
+        self.assertEqual(autre.status_code, 400, autre.content)
+        self.assertEqual(autre.json()["detail"], "Mot de passe actuel incorrect.")
+        self.assertEqual(len(cache.get(cle_ada)), nombre)
+
+    def test_compte_sans_mot_de_passe_ignore_le_plafond_des_essais(self):
+        user = self._compte("oauth@example.com")
+        user.set_unusable_password()
+        user.save(update_fields=["password"])
+        emis = emettre_jetons(user)
+        for _ in range(6):
+            reponse = self._changer(emis["access"], MOT_DE_PASSE)
+            self.assertEqual(reponse.status_code, 400, reponse.content)
+            self.assertEqual(reponse.json()["code"], "sans_mot_de_passe")
+        self.assertIsNone(cache.get(f"throttle_changement_mot_de_passe_{user.pk}"))
         self.assertFalse(User.objects.get(pk=user.pk).has_usable_password())
