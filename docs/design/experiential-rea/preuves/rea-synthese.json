@@ -1,0 +1,110 @@
+{
+  "outil": "REA (rea-agents) 5.0.0, Node 22.22.2, Chrome 148.0.7778.96 headless, CDP 127.0.0.1:9222",
+  "date": "2026-10-08",
+  "cible": "https://platform.experientiallabs.ai/models",
+  "evidences": [
+    {
+      "operation": "inspect_web_page",
+      "evidence_id": "ev_d9a47ff68b4f5105252c72613f266edba316d1896e8b259dca6276df50625e17",
+      "completude": "policy_filtered",
+      "conditions": [
+        "attach_limited",
+        "policy_filtered"
+      ]
+    },
+    {
+      "operation": "analyze_web_bundle (--fetch-source-maps)",
+      "evidence_id": "ev_e8f2b702ae468c846857d7e268c18a994ed2e0438c02695ea16bd53aa8b554d3",
+      "completude": "partial"
+    },
+    {
+      "operation": "capture_web_screenshot",
+      "evidence_id": "ev_88550b8afa4d74e0423cb8f592fcf456660763a8e0ddbb0448d16a523ef18484",
+      "completude": "complete_within_window"
+    }
+  ],
+  "dom": {
+    "noeuds": 2365
+  },
+  "accessibilite": {
+    "noeuds": 1811,
+    "roles": {
+      "StaticText": 361,
+      "InlineTextBox": 361,
+      "generic": 224,
+      "image": 131,
+      "button": 81,
+      "row": 56,
+      "cell": 55,
+      "link": 49,
+      "deletion": 22,
+      "checkbox": 20,
+      "columnheader": 11,
+      "navigation": 3,
+      "LabelText": 2,
+      "RootWebArea": 1,
+      "complementary": 1,
+      "main": 1,
+      "alert": 1,
+      "searchbox": 1,
+      "table": 1,
+      "dialog": 1,
+      "rowgroup": 1,
+      "textbox": 1,
+      "Iframe": 1
+    }
+  },
+  "ressources_meme_origine": {
+    "Script": {
+      "nombre": 26,
+      "octets": 1360885
+    },
+    "Font": {
+      "nombre": 2,
+      "octets": 52396
+    },
+    "Stylesheet": {
+      "nombre": 2,
+      "octets": 143128
+    }
+  },
+  "scripts_analyses": 27,
+  "empreintes": [
+    [
+      "Next.js",
+      "high"
+    ],
+    [
+      "React",
+      "medium"
+    ]
+  ],
+  "source_maps": {
+    "status": "unavailable",
+    "requested": 0,
+    "processed": 0,
+    "items": 0
+  },
+  "parametres_url_lus_par_le_bundle": [
+    "dir",
+    "from",
+    "grain",
+    "models",
+    "range",
+    "sort",
+    "to"
+  ],
+  "stockage": {
+    "localStorage_cles": 0,
+    "remarque": "cles relevees par Playwright, pas par REA : voir le dossier"
+  },
+  "limites_rea": [
+    "Observation starts when REA attaches; prior network and console activity is unavailable.",
+    "Raw network headers, bodies, cookies, storage values, console objects, and WebSocket payloads are never retained; explicitly requested primitive console text is retained verbatim, while payload captures retain value-free shapes.",
+    "Source maps are reported only as declarative URLs and are not fetched.",
+    "URL-less scripts and console events without an allowed source URL are excluded because their origin cannot be proven.",
+    "Static bundle findings are observations or bounded inferences; REA does not execute captured JavaScript.",
+    "String-built routes and endpoints, encrypted configuration, and server-side behavior may remain unknown.",
+    "Page-declared WebMCP metadata is untrusted and is never registered or invoked as an REA tool."
+  ]
+}
