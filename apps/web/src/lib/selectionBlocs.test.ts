@@ -147,8 +147,10 @@ describe("sélection de blocs", () => {
     const debut = css.indexOf('.copie-prose [data-bloc][data-selectionne="true"]');
     assert.ok(debut >= 0);
     const regle = css.slice(debut, css.indexOf("}", debut));
-    assert.match(regle, /background:\s*#f3eaea;/);
-    assert.match(regle, /box-shadow:\s*inset 3px 0 0 #6b2d2d;/);
+    assert.match(regle, /background:\s*var\(--color-sanguine-doux\);/);
+    assert.match(regle, /box-shadow:\s*inset 3px 0 0 var\(--color-sanguine\);/);
+    assert.match(css, /--color-sanguine-doux:\s*#f3eaea;/);
+    assert.match(css, /--color-sanguine:\s*#6b2d2d;/);
     assert.equal(/margin|padding|width/.test(regle), false);
     assert.match(css, /@media \(hover: hover\) \{\s*\n\s*\.copie-prose \[data-bloc\]:hover/);
   });
