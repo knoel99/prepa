@@ -6,11 +6,14 @@ import { appliquerValidations } from "@/lib/validationCorrige";
 import { hrefAliasEpreuve } from "@/lib/adresseEpreuve";
 import { libelleBanque } from "@/lib/banques";
 import { libelleFiliere } from "@/lib/filieres";
+import { hrefFiltres, toutSupprimer } from "@/lib/filtres";
+import { libelleMatiere } from "@/lib/libelleMatiere";
 import { voisinesDansLaFamille } from "@/lib/groupesCatalogue";
 import { DOC_DISCUSSIONS, hrefDiscussions, lireAncreQuestion, lireIdFil } from "@/lib/discussions";
 import { lireSessionPublique } from "@/lib/session";
 import { Discussions } from "@/components/Discussions";
 import { JsonLd } from "@/components/JsonLd";
+import { Pastille } from "@/components/Pastille";
 import { EpreuveTabs } from "@/components/EpreuveTabs";
 import { VoisinesEpreuve } from "@/components/VoisinesEpreuve";
 import type { VueDocument } from "@/components/DocumentPanneau";
@@ -142,55 +145,81 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
     suivante = null;
   }
 
+  // Copie lue en vue Lecture : la fiche réserve une colonne de marge au sommaire (≥ 1280 px).
+  const avecMarge =
+    !ongletDiscussions && (ref.actif === "copie" || ref.actif === "corrige") && vue === "lecture";
+  const banque = libelleBanque(ep.concours);
+  const filiere = libelleFiliere(ep.filiere);
+  const parBanque = { ...toutSupprimer(), concours: [ep.concours] };
+
   return (
-    <div className="mx-auto max-w-3xl px-4 py-4 text-[13px] sm:px-6 sm:py-5">
-      {!ref.noindex && !ongletDiscussions && (
-        <JsonLd data={donneesFilAriane(`${ep.matiere} ${ep.annee}`, ref.canonical)} />
-      )}
-      <Link href="/" className="text-[#737373] underline decoration-[#e0e0e0] underline-offset-2 hover:decoration-[#0a0a0a]">
-        ← Catalogue
-      </Link>
-      <header className="mt-3">
-        <p className="font-mono text-[10px] font-medium tracking-[0.12em] text-[#8a8a8a] uppercase">
-          {libelleBanque(ep.concours)} · {libelleFiliere(ep.filiere)} · {ep.annee}
-        </p>
-        <h1 className="mt-1 text-[15px] font-medium tracking-tight">{ep.matiere}</h1>
-        <p className="mt-2">
-          <Link
-            href={`/compte/depots/nouveau?epreuve=${encodeURIComponent(ep.slug)}`}
-            className="text-[#737373] underline decoration-[#e0e0e0] underline-offset-2 hover:decoration-[#0a0a0a]"
-          >
-            Déposer ma copie
-          </Link>
-        </p>
-      </header>
-      <VoisinesEpreuve precedente={precedente} suivante={suivante} />
-      <EpreuveTabs
-        slug={ep.slug}
-        sujetUrl={ep.sujet_url}
-        rapportUrl={ep.rapport_url}
-        cleSujetPdf={ep.cle_sujet_pdf}
-        cleRapportPdf={ep.cle_rapport_pdf}
-        copies={copies}
-        session={session}
-        copiesCommentees={ep.copies_commentees}
-        stock={stockDe(ep)}
-        texteStocke={texteStocke}
-        actif={ref.actif}
-        vue={vue}
-        corrige={premierParam(sp.corrige) ?? premierParam(sp.variante)}
-        nbFils={nbFils}
-        discussions={
-          ongletDiscussions ? (
-            <Discussions
-              slug={ep.slug}
-              fil={lireIdFil(sp.thread)}
-              ancreQuestion={lireAncreQuestion(sp.ancre_question)}
-              session={session}
-            />
-          ) : null
-        }
-      />
+    <div className="cadre">
+      <div className={avecMarge ? "fiche fiche--avec-marge" : "fiche"}>
+        {avecMarge ? <div id="fiche-marge" className="fiche__marge" /> : null}
+        <div className="min-w-0">
+          {!ref.noindex && !ongletDiscussions && (
+            <JsonLd data={donneesFilAriane(`${ep.matiere} ${ep.annee}`, ref.canonical)} />
+          )}
+          <nav aria-label="Fil d'Ariane">
+            <ol className="fil-ariane">
+              <li>
+                <Link href="/">Catalogue</Link>
+              </li>
+              <li>
+                <Link href={hrefFiltres(parBanque)}>{banque}</Link>
+              </li>
+              <li>
+                <Link href={hrefFiltres({ ...parBanque, filiere: [ep.filiere] })}>{filiere}</Link>
+              </li>
+            </ol>
+          </nav>
+          <header className="fiche__entete">
+            <div className="fiche__titre">
+              <h1 className="titre-page">{libelleMatiere(ep.matiere)}</h1>
+              <p className="fiche__pastilles">
+                <Pastille>{banque}</Pastille>
+                <Pastille>{filiere}</Pastille>
+                <Pastille>{ep.annee}</Pastille>
+              </p>
+            </div>
+            <div className="fiche__actions">
+              <VoisinesEpreuve precedente={precedente} suivante={suivante} />
+              <Link
+                href={`/compte/depots/nouveau?epreuve=${encodeURIComponent(ep.slug)}`}
+                className="capsule"
+              >
+                Déposer ma copie
+              </Link>
+            </div>
+          </header>
+          <EpreuveTabs
+            slug={ep.slug}
+            sujetUrl={ep.sujet_url}
+            rapportUrl={ep.rapport_url}
+            cleSujetPdf={ep.cle_sujet_pdf}
+            cleRapportPdf={ep.cle_rapport_pdf}
+            copies={copies}
+            session={session}
+            copiesCommentees={ep.copies_commentees}
+            stock={stockDe(ep)}
+            texteStocke={texteStocke}
+            actif={ref.actif}
+            vue={vue}
+            corrige={premierParam(sp.corrige) ?? premierParam(sp.variante)}
+            nbFils={nbFils}
+            discussions={
+              ongletDiscussions ? (
+                <Discussions
+                  slug={ep.slug}
+                  fil={lireIdFil(sp.thread)}
+                  ancreQuestion={lireAncreQuestion(sp.ancre_question)}
+                  session={session}
+                />
+              ) : null
+            }
+          />
+        </div>
+      </div>
     </div>
   );
 }

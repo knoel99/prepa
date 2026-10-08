@@ -15,19 +15,19 @@ import { CORPS_MAX, TITRE_MAX, TITRE_MIN } from "@/lib/discussions";
 const vide: EtatDiscussion = {};
 
 const CHAMP =
-  "w-full rounded-md border border-[#e0e0e0] bg-white px-2.5 py-1.5 text-[13px] focus:border-[#0a0a0a] focus:outline-none";
+  "champ";
 
 function Retour({ etat }: { etat: EtatDiscussion }) {
   if (etat.erreur) {
     return (
-      <p className="text-[12px] text-[#6b2d2d]" role="alert">
+      <p className="text-[12px] text-danger" role="alert">
         {etat.erreur}
       </p>
     );
   }
   if (etat.info) {
     return (
-      <p className="text-[12px] text-[#168a49]" role="status">
+      <p className="text-[12px] text-accent-encre" role="status">
         {etat.info}
       </p>
     );
@@ -48,7 +48,7 @@ export function FormulaireNouveauFil({
     <form action={action} className="mt-4 flex flex-col gap-2" aria-label="Nouveau fil">
       {ancre ? <input type="hidden" name="ancre_question" value={ancre} /> : null}
       <label className="flex flex-col gap-1" htmlFor="fil-titre">
-        <span className="text-[12px] text-[#737373]">Titre</span>
+        <span className="text-[12px] text-gris">Titre</span>
         <input
           id="fil-titre"
           name="titre"
@@ -62,7 +62,7 @@ export function FormulaireNouveauFil({
         />
       </label>
       <label className="flex flex-col gap-1" htmlFor="fil-corps">
-        <span className="text-[12px] text-[#737373]">Premier message</span>
+        <span className="text-[12px] text-gris">Premier message</span>
         <textarea
           id="fil-corps"
           name="corps"
@@ -86,7 +86,7 @@ export function FormulaireReponse({ slug, fil }: { slug: string; fil: number }) 
   return (
     <form action={action} className="mt-4 flex flex-col gap-2" aria-label="Répondre">
       <label className="flex flex-col gap-1" htmlFor="reponse-corps">
-        <span className="text-[12px] text-[#737373]">Votre réponse</span>
+        <span className="text-[12px] text-gris">Votre réponse</span>
         <textarea
           id="reponse-corps"
           name="corps"
@@ -106,7 +106,7 @@ export function FormulaireReponse({ slug, fil }: { slug: string; fil: number }) 
 }
 
 const LIEN_ACTION =
-  "cursor-pointer border-0 bg-transparent p-0 text-[12px] text-[#737373] underline decoration-[#e0e0e0] underline-offset-2 hover:text-[#0a0a0a] hover:decoration-[#0a0a0a] disabled:opacity-50";
+  "cursor-pointer border-0 bg-transparent p-0 text-[12px] text-gris underline decoration-filet-fort underline-offset-2 hover:text-encre hover:decoration-encre disabled:opacity-50";
 
 function BoutonAction({
   action,

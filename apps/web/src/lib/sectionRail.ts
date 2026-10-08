@@ -1,7 +1,6 @@
 export type SectionRail =
   | "catalogue"
   | "entrainement"
-  | "methode"
   | "depots"
   | "compte"
   | "connexion"
@@ -15,7 +14,6 @@ function sous(chemin: string, racine: string): boolean {
 export function sectionRail(chemin: string): SectionRail | null {
   if (chemin === "/" || sous(chemin, "/epreuves")) return "catalogue";
   if (sous(chemin, "/entrainement")) return "entrainement";
-  if (sous(chemin, "/methode")) return "methode";
   if (sous(chemin, "/compte/depots")) return "depots";
   if (sous(chemin, "/compte/connexion")) return "connexion";
   if (sous(chemin, "/compte/inscription")) return "inscription";

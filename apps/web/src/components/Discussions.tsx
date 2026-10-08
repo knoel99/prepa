@@ -23,8 +23,8 @@ import {
   SupprimerMessage,
 } from "./FormulairesDiscussion";
 
-const LIEN = "underline decoration-[#e0e0e0] underline-offset-2 hover:decoration-[#0a0a0a]";
-const DISCRET = "text-[12px] text-[#737373]";
+const LIEN = "lien";
+const DISCRET = "text-[12px] text-gris";
 
 function Indisponible() {
   return <p className={`mt-4 ${DISCRET}`}>Les discussions n&apos;ont pas répondu. Rechargez la page.</p>;
@@ -118,27 +118,27 @@ async function ListeFils({
       )}
       <p className={DISCRET}>{surTitre}</p>
       {fils.length > 0 && (
-        <ul className="mt-2 divide-y divide-[#ededed] overflow-hidden rounded-lg border border-[#ededed] bg-white">
+        <ul className="mt-2 divide-y divide-filet overflow-hidden rounded-lg border border-filet bg-surface">
           {fils.map((f) => (
             <li key={f.id}>
               <Link
                 href={hrefDiscussions(slug, f.id)}
-                className="flex items-baseline justify-between gap-3 px-3 py-2 hover:bg-[#efefef]"
+                className="flex items-baseline justify-between gap-3 px-3 py-2 hover:bg-survol"
               >
                 <span className="min-w-0">
-                  <span className="block truncate font-medium text-[#0a0a0a]"># {f.titre}</span>
+                  <span className="block truncate font-medium text-encre"># {f.titre}</span>
                   {f.ancre_question ? (
-                    <span className="block truncate font-mono text-[11px] text-[#8a8a8a]">
+                    <span className="block truncate font-mono text-[11px] text-gris">
                       {f.ancre_question}
                     </span>
                   ) : null}
                   {blocsDuFil(f.blocs).length > 0 ? (
-                    <span className="block truncate text-[11px] text-[#8a8a8a]">
+                    <span className="block truncate text-[11px] text-gris">
                       {libelleBlocs(blocsDuFil(f.blocs))}
                     </span>
                   ) : null}
                 </span>
-                <span className="shrink-0 font-mono text-[11px] text-[#8a8a8a] tabular-nums">
+                <span className="shrink-0 font-mono text-[11px] text-gris tabular-nums">
                   {libelleNbMessages(f.nb_messages)} · {dateCourte(f.dernier_message_a)}
                 </span>
               </Link>
@@ -169,7 +169,7 @@ async function FilOuvert({
   session: SessionPublique | null;
 }) {
   const retour = (
-    <Link href={hrefDiscussions(slug)} className={`${LIEN} text-[12px] text-[#737373]`}>
+    <Link href={hrefDiscussions(slug)} className={`${LIEN} text-[12px] text-gris`}>
       ← Tous les fils
     </Link>
   );
@@ -240,17 +240,17 @@ async function FilOuvert({
       {messages.length === 0 ? (
         <p className={`mt-4 ${DISCRET}`}>Tous les messages de ce fil ont été supprimés.</p>
       ) : (
-        <ol className="mt-3 divide-y divide-[#ededed] overflow-hidden rounded-lg border border-[#ededed] bg-white">
+        <ol className="mt-3 divide-y divide-filet overflow-hidden rounded-lg border border-filet bg-surface">
           {messages.map((m) => {
             const auteur = moi !== null && m.auteur_id === moi;
             return (
               <li key={m.id} id={`message-${m.id}`} className="px-3 py-2">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3">
                   <p className="text-[12px]">
-                    <span className="font-medium text-[#0a0a0a]">
+                    <span className="font-medium text-encre">
                       {libelleAuteur(m.auteur_id, moi)}
                     </span>{" "}
-                    <span className="font-mono text-[11px] text-[#8a8a8a]">
+                    <span className="font-mono text-[11px] text-gris">
                       {dateCourte(m.cree_a)}
                     </span>
                   </p>

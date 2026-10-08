@@ -1,6 +1,9 @@
 import { liensAffichage, type LienPdf } from "@/lib/affichageFiche";
 
-/** Markdown à côté du PDF. L'un ou l'autre peut manquer : la rangée suit. */
+/**
+ * Markdown à côté du PDF, en boutons compacts. L'un ou l'autre peut manquer :
+ * la rangée suit. Le libellé long du PDF reste le nom accessible.
+ */
 export function OptionsAffichage({
   corps,
   pdf,
@@ -11,22 +14,18 @@ export function OptionsAffichage({
   const liens = liensAffichage(corps, pdf);
   if (liens.length === 0) return null;
   return (
-    <div
-      className={liens.length > 1 ? "mt-4 flex flex-wrap gap-x-6 gap-y-2" : "mt-4"}
-      role="group"
-      aria-label="Affichage"
-    >
+    <div className="barre-document__actions" role="group" aria-label="Affichage">
       {liens.map((lien) => (
         <a
           key={lien.kind}
           href={lien.href}
           data-affichage={lien.kind}
-          className="underline"
+          className="bouton"
           {...(lien.externe
-            ? { target: "_blank", rel: "noopener noreferrer" }
+            ? { target: "_blank", rel: "noopener noreferrer", "aria-label": lien.label }
             : { "aria-current": "true" as const })}
         >
-          {lien.label}
+          {lien.kind === "pdf" ? "PDF" : lien.label}
         </a>
       ))}
     </div>

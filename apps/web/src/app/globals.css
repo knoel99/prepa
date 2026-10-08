@@ -1210,6 +1210,35 @@ td.catalogue__annee {
   margin-right: 0.25rem;
   color: var(--color-gris);
   content: "/";
+  content: "/" / "";
+}
+
+.fiche__entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-top: 0.5rem;
+}
+
+.fiche__titre {
+  min-width: 0;
+}
+
+.fiche__pastilles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0.5rem 0 0;
+}
+
+.fiche__actions,
+.voisines {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .fil-ariane a {

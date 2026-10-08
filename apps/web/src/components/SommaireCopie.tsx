@@ -9,6 +9,7 @@ import {
   type MouseEvent,
   type RefObject,
 } from "react";
+import { createPortal } from "react-dom";
 
 import {
   arborescence,
@@ -22,8 +23,9 @@ import {
  *
  * Le contenu du sommaire ne dépend pas de la largeur : les mêmes ancres
  * à 390 px et à 1280 px. Seul le chrome change. En dessous de 1280 px,
- * le volet est un tiroir fermé par défaut (la copie reste visible).
- * Au-dessus, il reste dans la marge gauche.
+ * le volet est un tiroir fermé par défaut (la copie reste visible), ancré
+ * au bord du rail. Au-dessus, il passe dans la colonne de marge que la
+ * fiche réserve (`#fiche-marge`) et y reste collant.
  *
  * Il vit hors de l'article : un clic ici ne sélectionne pas un bloc et
  * ne passe pas au-dessus de la barre `QuestionBlocs`.
@@ -39,6 +41,16 @@ function abonnerLarge(cb: () => void) {
 
 function largeActuel() {
   return window.matchMedia(REQUETE_LARGE).matches;
+}
+
+const ID_MARGE = "fiche-marge";
+
+function sansAbonnement() {
+  return () => {};
+}
+
+function margeActuelle() {
+  return document.getElementById(ID_MARGE);
 }
 
 function Liste({
@@ -78,14 +90,16 @@ export function SommaireCopie({
   articleRef: RefObject<HTMLElement | null>;
 }) {
   const large = useSyncExternalStore(abonnerLarge, largeActuel, () => false);
+  const marge = useSyncExternalStore(sansAbonnement, margeActuelle, () => null);
+  const enMarge = large && marge !== null;
   const [ouvert, setOuvert] = useState(false);
   const [courant, setCourant] = useState<string | null>(null);
   const panneauId = useId();
   const boutonRef = useRef<HTMLButtonElement>(null);
   const panneauRef = useRef<HTMLElement>(null);
   const corpsRef = useRef<HTMLDivElement>(null);
-  const tiroir = ouvert && !large;
-  const montrer = large || tiroir;
+  const tiroir = ouvert && !enMarge;
+  const montrer = enMarge || tiroir;
   const arbre = arborescence(entrees);
 
   useEffect(() => {
@@ -159,8 +173,41 @@ export function SommaireCopie({
     } else {
       event.preventDefault();
     }
-    if (!large) setOuvert(false);
+    if (!enMarge) setOuvert(false);
   }
+
+  const panneau = (
+    <nav
+      ref={panneauRef}
+      id={panneauId}
+      className={enMarge ? "sommaire sommaire--marge" : "sommaire"}
+      data-ouvert={tiroir ? "true" : "false"}
+      tabIndex={-1}
+      aria-label="Sommaire de la copie"
+      aria-hidden={montrer ? undefined : true}
+      inert={!montrer}
+      onKeyDown={(event) => {
+        if (event.key !== "Escape" || !tiroir) return;
+        event.preventDefault();
+        event.stopPropagation();
+        fermer();
+      }}
+    >
+      <div className="sommaire__entete">
+        <p className="sommaire__titre">Sommaire</p>
+        {!enMarge ? (
+          <button type="button" className="sommaire__fermer" data-fermer onClick={fermer}>
+            Fermer
+          </button>
+        ) : null}
+      </div>
+      <div ref={corpsRef} className="sommaire__corps">
+        <Liste noeuds={arbre} courant={courant} onAller={onAller} />
+      </div>
+    </nav>
+  );
+
+  if (enMarge) return createPortal(panneau, marge);
 
   return (
     <>
@@ -168,7 +215,7 @@ export function SommaireCopie({
         <button
           ref={boutonRef}
           type="button"
-          className="sommaire-bouton"
+          className="bouton"
           aria-expanded={tiroir}
           aria-controls={panneauId}
           aria-label={tiroir ? "Fermer le sommaire" : "Ouvrir le sommaire"}
@@ -180,34 +227,7 @@ export function SommaireCopie({
       {tiroir ? (
         <button type="button" className="sommaire-fond" aria-label="Fermer le sommaire" onClick={fermer} />
       ) : null}
-      <nav
-        ref={panneauRef}
-        id={panneauId}
-        className="sommaire"
-        data-ouvert={tiroir ? "true" : "false"}
-        tabIndex={-1}
-        aria-label="Sommaire de la copie"
-        aria-hidden={montrer ? undefined : true}
-        inert={!montrer}
-        onKeyDown={(event) => {
-          if (event.key !== "Escape" || !tiroir) return;
-          event.preventDefault();
-          event.stopPropagation();
-          fermer();
-        }}
-      >
-        <div className="sommaire__entete">
-          <p className="sommaire__titre">Sommaire</p>
-          {!large ? (
-            <button type="button" className="sommaire__fermer" data-fermer onClick={fermer}>
-              Fermer
-            </button>
-          ) : null}
-        </div>
-        <div ref={corpsRef} className="sommaire__corps">
-          <Liste noeuds={arbre} courant={courant} onAller={onAller} />
-        </div>
-      </nav>
+      {panneau}
     </>
   );
 }

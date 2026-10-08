@@ -24,15 +24,15 @@ export function ancre(texte: string): string {
 }
 
 const CLASSES: Record<string, string> = {
-  h2: "scroll-mt-24 mt-12 border-t border-plume/10 pt-8 font-display text-xl font-semibold text-plume",
-  h3: "scroll-mt-24 mt-7 font-display text-lg font-medium text-plume",
-  h4: "scroll-mt-24 mt-5 font-display font-semibold text-plume",
+  h2: "scroll-mt-24 mt-12 border-t border-filet pt-8 font-display text-xl font-semibold text-encre",
+  h3: "scroll-mt-24 mt-7 font-display text-lg font-medium text-encre",
+  h4: "scroll-mt-24 mt-5 font-display font-semibold text-encre",
   p: "my-5 leading-[1.9]",
   ul: "my-5 list-disc pl-6",
   ol: "my-5 list-decimal pl-6",
   strong: "font-semibold",
-  blockquote: "my-6 border-l-2 border-sanguine pl-4 italic text-plume/70",
-  hr: "my-10 border-plume/10",
+  blockquote: "my-6 border-l-2 border-sanguine pl-4 italic text-encre-douce",
+  hr: "my-10 border-filet",
 };
 
 /** Premier identifiant libre : le libellé nu, puis `-2`, `-3`, … */
@@ -107,6 +107,9 @@ function preparerCopie(slug?: string, origine?: number[]) {
       }
       const tag = noeud.tagName;
       if (tag === "h1") {
+        // Le h1 de la page est le nom de l'épreuve : le `#` du document devient un titre visuel.
+        noeud.tagName = "p";
+        noeud.properties.className = [...classesActuelles, "document__titre"];
         idH2 = "";
         idH3 = "";
       } else if (tag === "h2") {

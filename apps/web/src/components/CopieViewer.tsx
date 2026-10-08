@@ -80,7 +80,7 @@ export function CopieViewer({
       {slug && sommaire.length > 0 ? <SommaireCopie entrees={sommaire} articleRef={articleRef} /> : null}
       <article
         ref={articleRef}
-        className="copie-prose min-w-0 max-w-full text-[1rem] leading-relaxed text-plume"
+        className="copie-prose min-w-0 max-w-full text-[1rem] leading-relaxed text-encre"
         {...(html ? { dangerouslySetInnerHTML: { __html: html } } : {})}
       />
       {slug ? (

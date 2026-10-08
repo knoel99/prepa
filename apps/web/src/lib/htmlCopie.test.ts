@@ -658,3 +658,12 @@ describe("blocs : une ligne Markdown = un bloc", () => {
     assert.match(css, /\.copie-prose \.bloc-suite \{[^}]*margin-top: 0;/);
   });
 });
+
+describe("un seul h1 par page", () => {
+  it("le titre `#` du document devient un paragraphe de titre", () => {
+    const html = htmlCopie("# Corrigé de l'épreuve\n\n## Partie I\n\nTexte.");
+    assert.equal(html.includes("<h1"), false);
+    assert.match(html, /<p class="document__titre">Corrigé de l'épreuve<\/p>/);
+    assert.match(html, /<h2 [^>]*id="partie-i"/);
+  });
+});

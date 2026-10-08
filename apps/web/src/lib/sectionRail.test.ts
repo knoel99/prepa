@@ -17,13 +17,13 @@ describe("section active du rail", () => {
   });
 
   it("un préfixe homonyme ne compte pas", () => {
-    assert.equal(sectionRail("/methodes"), null);
+    assert.equal(sectionRail("/entrainements"), null);
     assert.equal(sectionRail("/epreuvesx"), null);
   });
 
   it("page exacte puis section", () => {
     assert.equal(ariaCourant("/", "/", "catalogue"), "page");
     assert.equal(ariaCourant("/epreuves/a", "/", "catalogue"), "true");
-    assert.equal(ariaCourant("/methode", "/", "catalogue"), undefined);
+    assert.equal(ariaCourant("/entrainement", "/", "catalogue"), undefined);
   });
 });
