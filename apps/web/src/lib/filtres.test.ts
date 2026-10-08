@@ -5,6 +5,8 @@ import {
   anneePourListe,
   anneeRetenue,
   casesDuPanneau,
+  compteFiltre,
+  effacerFiltres,
   estCatalogueEntier,
   estVueDefaut,
   etatDesFiltres,
@@ -426,5 +428,40 @@ describe("filtres à plusieurs valeurs", () => {
       retirerTag({ ...etatVide(), filiere: ["mp", "MP", "pc"] }, { cle: "filiere", valeur: "MP" }).filiere,
       ["pc"],
     );
+  });
+});
+
+describe("barre d'outils : Effacer et compteurs", () => {
+  it("Effacer vide les pastilles et le corrigé mais garde la recherche", () => {
+    const etat: EtatFiltres = {
+      concours: ["X-ENS"],
+      filiere: ["MP"],
+      matiere: ["Maths A"],
+      annees: ["2024"],
+      q: "maths",
+      corrige: true,
+    };
+    assert.deepEqual(effacerFiltres(etat), { ...toutSupprimer(), q: "maths" });
+    assert.equal(hrefFiltres(effacerFiltres(etat)), "/?q=maths");
+  });
+
+  it("le compteur d'une pastille suit ses tags", () => {
+    const options = optionsFiltres(catalogueMathsA());
+    const etat: EtatFiltres = {
+      ...toutSupprimer(),
+      concours: ["X-ENS"],
+      annees: ["2024", "2023"],
+      q: "maths",
+    };
+    const tags = tagsActifs(etat, options.annees);
+    assert.equal(compteFiltre(tags, "concours"), 1);
+    assert.equal(compteFiltre(tags, "annee"), 2);
+    assert.equal(compteFiltre(tags, "filiere"), 0);
+  });
+
+  it("l'année par défaut n'allume pas la pastille Année", () => {
+    const options = optionsFiltres(catalogueMathsA());
+    const tags = tagsActifs({ ...toutSupprimer(), annees: ["2026"] }, options.annees);
+    assert.equal(compteFiltre(tags, "annee"), 0);
   });
 });

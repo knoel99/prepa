@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { compteursDiscussions, listerCatalogueComplet } from "@/lib/api";
+import { TITRE_ACCUEIL_VISIBLE } from "@/lib/arbitrages";
 import {
   estCatalogueEntier,
   etatDesFiltres,
@@ -86,61 +87,41 @@ export default async function Accueil({
   const nbFils = await fils;
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-[#fafafa] sm:flex-row">
+    <div className="cadre flex h-full min-h-0 flex-col gap-4">
       {page === 1 && <JsonLd data={donneesOrganisation()} />}
-      <aside className="shrink-0 border-b border-[#ededed] px-4 py-3 sm:w-40 sm:border-r sm:border-b-0 sm:px-3 sm:py-4">
-        <h1 className="m-0 text-[13px] font-medium">
-          <Link
-            href="/"
-            aria-current="page"
-            className="inline-flex min-h-8 items-center rounded-md bg-[#eafaf0] px-2.5 text-[13px] font-medium text-[#168a49]"
-          >
-            Catalogue
-          </Link>
-        </h1>
-        <p className="m-0 mt-1">
-          <Link
-            href="/entrainement"
-            className="inline-flex min-h-8 items-center rounded-md px-2.5 text-[13px]"
-          >
-            S&apos;entraîner
-          </Link>
+      <h1 className={TITRE_ACCUEIL_VISIBLE ? "titre-page" : "sr-only"}>Catalogue</h1>
+      {horsLigne ? (
+        <p className="texte-aide m-0">
+          Le catalogue n&apos;a pas répondu. Lancez <code>make dev</code> (API sur le port 8000),
+          puis rechargez.
         </p>
-      </aside>
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col px-0 py-4 text-[13px] leading-normal sm:px-6 sm:py-5">
-        {horsLigne ? (
-          <p className="px-4 text-[#737373] sm:px-0">
-            Le catalogue n&apos;a pas répondu. Lancez <code>make dev</code> (API sur le port 8000),
-            puis rechargez.
-          </p>
-        ) : stockCount === 0 ? (
-          <p className="px-4 text-[#737373] sm:px-0">
-            Aucune épreuve en base. <code>make dev</code> sème la démo et le catalogue Maths A.
-          </p>
-        ) : (
-          <>
-            <div className="shrink-0 px-4 sm:px-0">
-              <FiltresCatalogue options={options} etat={etat} nombre={count} />
+      ) : stockCount === 0 ? (
+        <p className="texte-aide m-0">
+          Aucune épreuve en base. <code>make dev</code> sème la démo et le catalogue Maths A.
+        </p>
+      ) : (
+        <>
+          <div className="shrink-0">
+            <FiltresCatalogue options={options} etat={etat} nombre={count} />
+          </div>
+          {epreuves.length === 0 ? (
+            <div className="catalogue__etat-vide rounded-lg border border-filet bg-surface">
+              <p className="m-0">Aucune épreuve ne correspond à ces critères.</p>
+              <Link href={hrefFiltres(toutSupprimer())} className="bouton">
+                Effacer les filtres
+              </Link>
             </div>
-            {epreuves.length === 0 ? (
-              <p className="mt-6 px-4 text-[#737373] sm:px-0">
-                Aucune épreuve ne correspond à ces critères.{" "}
-                <Link href={hrefFiltres(toutSupprimer())} className="underline">
-                  Tout supprimer
-                </Link>
-              </p>
-            ) : (
-              <div className="mt-2 min-h-0 w-full min-w-0 flex-1">
-                <TableauCatalogue
-                  epreuves={epreuves}
-                  nbFils={nbFils}
-                  annuaireEntier={estCatalogueEntier(etat, options.annees)}
-                />
-              </div>
-            )}
-          </>
-        )}
-      </div>
+          ) : (
+            <div className="min-h-0 w-full min-w-0 flex-1">
+              <TableauCatalogue
+                epreuves={epreuves}
+                nbFils={nbFils}
+                annuaireEntier={estCatalogueEntier(etat, options.annees)}
+              />
+            </div>
+          )}
+        </>
+      )}
     </div>
   );
 }

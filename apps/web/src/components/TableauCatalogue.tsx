@@ -3,15 +3,20 @@
 import Link from "next/link";
 import { useId, useState } from "react";
 
+import { DENSITE_CATALOGUE } from "@/lib/arbitrages";
 import { etiquetteCopieCommentee } from "@/lib/copiesAffichage";
 import { hrefDiscussions, libelleNbFils, nbFils as lireNbFils } from "@/lib/discussions";
 import { libelleFiliere } from "@/lib/filieres";
+import { ANNEE_DEFAUT } from "@/lib/filtres";
 import {
   familleOuverte,
   grouperParFamille,
   organiserAnnuaireEntier,
 } from "@/lib/groupesCatalogue";
+import { libelleMatiere } from "@/lib/libelleMatiere";
 import type { CompteursDiscussions, EpreuveList } from "@/lib/types";
+
+import { Pastille } from "./Pastille";
 
 /**
  * Filière, Matière, Année, Sujet, Corrigés, Rapport du jury, Discussions.
@@ -39,12 +44,17 @@ function rapportPresent(ep: EpreuveList): boolean {
 }
 
 function Tiret() {
-  return <span className="text-[#c4c4c4]">—</span>;
+  return (
+    <span className="catalogue__vide">
+      <span aria-hidden="true">—</span>
+      <span className="sr-only">non disponible</span>
+    </span>
+  );
 }
 
 function LienPiece({ href, label }: { href: string; label: string }) {
   return (
-    <Link href={href} className="underline decoration-[#e0e0e0] underline-offset-2 hover:decoration-[#0a0a0a]">
+    <Link href={href} className="lien">
       {label}
     </Link>
   );
@@ -53,7 +63,17 @@ function LienPiece({ href, label }: { href: string; label: string }) {
 function CelluleCopie({ ep }: { ep: EpreuveList }) {
   const label = etiquetteCopieCommentee(ep);
   if (!label) return <Tiret />;
-  return <LienPiece href={`/epreuves/${ep.slug}`} label={label} />;
+  return (
+    <Link href={`/epreuves/${ep.slug}`} className="pastille pastille--accent">
+      {label}
+    </Link>
+  );
+}
+
+/** Rapport absent : la session en cours l'attend encore, les autres n'en auront pas. */
+function RapportAbsent({ annee }: { annee: number }) {
+  if (String(annee) === ANNEE_DEFAUT) return <Pastille>À paraître</Pastille>;
+  return <Tiret />;
 }
 
 /** Nombre de fils de l'épreuve (`GET compteurs/`), lien vers l'onglet Discussions. */
@@ -62,7 +82,7 @@ function CelluleDiscussions({ slug, nombre }: { slug: string; nombre: number }) 
   return (
     <Link
       href={hrefDiscussions(slug)}
-      className="underline decoration-[#e0e0e0] underline-offset-2 tabular-nums hover:decoration-[#0a0a0a]"
+      className="lien tabular-nums"
       title={libelleNbFils(nombre)}
     >
       {nombre}
@@ -71,7 +91,7 @@ function CelluleDiscussions({ slug, nombre }: { slug: string; nombre: number }) 
   );
 }
 
-function Chevron({ ouvert }: { ouvert: boolean }) {
+function Chevron() {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -84,15 +104,36 @@ function Chevron({ ouvert }: { ouvert: boolean }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className={ouvert ? "rotate-0" : "-rotate-90"}
+      className="catalogue__groupe-chevron"
     >
       <path d="m6 9 6 6 6-6" />
     </svg>
   );
 }
 
+/** Glyphe des groupes mis en avant : une coche, dessinée ici. */
+function Coche() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="12"
+      height="12"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M5 12.5 10 17.5 19 7" />
+    </svg>
+  );
+}
+
 function LigneEpreuve({ ep, nbFils }: { ep: EpreuveList; nbFils: number }) {
   const filiere = libelleFiliere(ep.filiere);
+  const matiere = libelleMatiere(ep.matiere);
   return (
     <tr className="catalogue__ligne">
       <td className="catalogue__filiere" title={filiere}>
@@ -101,10 +142,11 @@ function LigneEpreuve({ ep, nbFils }: { ep: EpreuveList; nbFils: number }) {
       <td className="catalogue__matiere">
         <Link
           href={`/epreuves/${ep.slug}`}
-          className="catalogue__matiere-lien font-medium text-[#0a0a0a] hover:underline"
-          title={ep.matiere}
+          className="catalogue__matiere-lien font-medium text-encre hover:underline"
+          title={matiere}
         >
-          {ep.matiere}
+          <span className="catalogue__prefixe">{filiere} · </span>
+          {matiere}
         </Link>
       </td>
       <td className="catalogue__annee">{ep.annee}</td>
@@ -118,7 +160,7 @@ function LigneEpreuve({ ep, nbFils }: { ep: EpreuveList; nbFils: number }) {
         {rapportPresent(ep) ? (
           <LienPiece href={`/epreuves/${ep.slug}?doc=rapport`} label="Rapport du jury" />
         ) : (
-          <Tiret />
+          <RapportAbsent annee={ep.annee} />
         )}
       </td>
       <td className="catalogue__discussions">
@@ -146,21 +188,20 @@ function GroupeFamille({
   const nombre = epreuves.length;
   return (
     <tbody id={corps}>
-      <tr className={surbrillance ? "catalogue__groupe catalogue__groupe--vive" : "catalogue__groupe"}>
+      <tr className={surbrillance ? "catalogue__groupe catalogue__groupe--vedette" : "catalogue__groupe"}>
         <th colSpan={COLONNES.length} scope="rowgroup" className="catalogue__groupe-cellule">
           <button
             type="button"
-            className={`flex w-full text-left text-[13px] font-medium ${
-              surbrillance ? "text-[#168a49]" : "text-[#0a0a0a]"
-            }`}
+            className="catalogue__groupe-bouton"
             aria-expanded={ouvert}
             aria-controls={corps}
             onClick={() => setOuvert((valeur) => !valeur)}
           >
             <span className="catalogue__groupe-label">
-              <Chevron ouvert={ouvert} />
+              <Chevron />
+              {surbrillance ? <Coche /> : null}
               <span>{famille}</span>
-              <span className="font-mono text-[11px] font-normal text-[#8a8a8a] tabular-nums">{nombre}</span>
+              <span className="catalogue__groupe-nombre">{nombre}</span>
               <span className="sr-only">{nombre === 1 ? "épreuve" : "épreuves"}</span>
             </span>
           </button>
@@ -193,7 +234,10 @@ function CadreCatalogue({
   compteurs: CompteursDiscussions;
 }) {
   return (
-    <div className="catalogue h-full w-full max-w-full overflow-auto border border-[#ededed] bg-white sm:rounded-lg">
+    <div
+      className="catalogue h-full w-full max-w-full overflow-auto rounded-lg border border-filet bg-surface"
+      data-densite={DENSITE_CATALOGUE}
+    >
       <table className="catalogue__table" aria-label="Catalogue">
         <colgroup>
           {COLONNES.map((colonne) => (

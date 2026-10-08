@@ -331,6 +331,16 @@ export function toutSupprimer(): EtatFiltres {
   };
 }
 
+/** « Effacer » de la barre : vide les pastilles et le corrigé, garde la recherche. */
+export function effacerFiltres(etat: EtatFiltres): EtatFiltres {
+  return { ...toutSupprimer(), q: etat.q };
+}
+
+/** Nombre de valeurs actives d'une pastille, tel que l'affichent les tags. */
+export function compteFiltre(tags: readonly TagFiltre[], cle: CleFiltre): number {
+  return tags.filter((tag) => tag.cle === cle).length;
+}
+
 /**
  * Cases cochées à l'ouverture du panneau.
  * Sans année, ou avec seulement 2026, seule 2026 est cochée.
