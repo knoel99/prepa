@@ -225,6 +225,17 @@ a {
   font-weight: 500;
 }
 
+/* Petit téléphone : la marque cède sa place, « Catalogue » mène déjà à l'accueil. */
+@media (max-width: 479.98px) {
+  .rail__marque {
+    display: none;
+  }
+
+  .rail__lien {
+    padding: 0 8px;
+  }
+}
+
 @media (min-width: 900px) {
   .coque {
     grid-template-columns: var(--largeur-rail) minmax(0, 1fr);
@@ -659,7 +670,7 @@ textarea.champ {
   color: var(--color-encre);
 }
 
-.barre__bascule {
+.barre .barre__bascule {
   display: none;
 }
 
@@ -878,7 +889,7 @@ textarea.champ {
  * pastilles masquées jusqu'au clic. Les popovers prennent toute la largeur.
  */
 @media (max-width: 639.98px) {
-  .barre__bascule {
+  .barre .barre__bascule {
     display: inline-flex;
   }
 
@@ -1282,7 +1293,7 @@ td.catalogue__annee {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 0.75rem;
-  margin-top: 1rem;
+  margin: 0 0 0.75rem;
 }
 
 .choix-corriges__titre {
