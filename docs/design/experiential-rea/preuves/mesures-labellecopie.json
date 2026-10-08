@@ -1,0 +1,953 @@
+{
+  "accueil.desktop.doc": {
+    "title": "La Belle Copie",
+    "lang": "fr",
+    "h1": [
+      "Catalogue"
+    ],
+    "skip": 0,
+    "bodyBg": "rgb(255, 255, 255)",
+    "mainBg": "rgba(0, 0, 0, 0)",
+    "fontBody": "system-ui 16.8px",
+    "scrollW": 1440,
+    "tables": 1,
+    "rows": 185,
+    "rowH": 27,
+    "groupH": 27,
+    "aside": [
+      0,
+      69,
+      160,
+      831
+    ],
+    "header": [
+      1440,
+      69
+    ],
+    "ariaSort": 0,
+    "reduceMotion": 1,
+    "media": [
+      "(min-width: 640px)",
+      "(max-width: 479px)",
+      "(min-width: 1280px)"
+    ],
+    "darkRules": 0
+  },
+  "accueil.desktop.url": "https://labellecopie.fr/",
+  "catalogue.desktop.doc": {
+    "title": "La Belle Copie",
+    "lang": "fr",
+    "h1": [
+      "Catalogue"
+    ],
+    "skip": 0,
+    "bodyBg": "rgb(255, 255, 255)",
+    "mainBg": "rgba(0, 0, 0, 0)",
+    "fontBody": "system-ui 16.8px",
+    "scrollW": 1440,
+    "tables": 1,
+    "rows": 48,
+    "rowH": 27,
+    "groupH": 27,
+    "aside": [
+      0,
+      69,
+      160,
+      831
+    ],
+    "header": [
+      1440,
+      69
+    ],
+    "ariaSort": 0,
+    "reduceMotion": 1,
+    "media": [
+      "(min-width: 640px)",
+      "(max-width: 479px)",
+      "(min-width: 1280px)"
+    ],
+    "darkRules": 0
+  },
+  "catalogue.desktop.url": "https://labellecopie.fr/?q=maths",
+  "fiche.desktop.doc": {
+    "title": "X-ENS MP Maths A 2026 — La Belle Copie",
+    "lang": "fr",
+    "h1": [
+      "Maths A",
+      "Sujet — Mathématiques A, filières MP-MPI — X / ENS — 2026"
+    ],
+    "skip": 0,
+    "bodyBg": "rgb(255, 255, 255)",
+    "mainBg": "rgba(0, 0, 0, 0)",
+    "fontBody": "system-ui 16.8px",
+    "scrollW": 1440,
+    "tables": 0,
+    "rows": 0,
+    "rowH": null,
+    "groupH": null,
+    "aside": null,
+    "header": [
+      1440,
+      69
+    ],
+    "ariaSort": 0,
+    "reduceMotion": 1,
+    "media": [
+      "(min-width: 640px)",
+      "(max-width: 479px)",
+      "(min-width: 1280px)"
+    ],
+    "darkRules": 0
+  },
+  "fiche.desktop.url": "https://labellecopie.fr/epreuves/x-ens_mp_maths-a_2026?doc=sujet",
+  "copie.desktop.doc": {
+    "title": "X-ENS MP Maths A 2026 — La Belle Copie",
+    "lang": "fr",
+    "h1": [
+      "Maths A",
+      "X-ENS – Mathématiques A – Filière MP – 2026"
+    ],
+    "skip": 0,
+    "bodyBg": "rgb(255, 255, 255)",
+    "mainBg": "rgba(0, 0, 0, 0)",
+    "fontBody": "system-ui 16.8px",
+    "scrollW": 1440,
+    "tables": 0,
+    "rows": 0,
+    "rowH": null,
+    "groupH": null,
+    "aside": null,
+    "header": [
+      1440,
+      69
+    ],
+    "ariaSort": 0,
+    "reduceMotion": 1,
+    "media": [
+      "(min-width: 640px)",
+      "(max-width: 479px)",
+      "(min-width: 1280px)"
+    ],
+    "darkRules": 0
+  },
+  "copie.desktop.url": "https://labellecopie.fr/epreuves/x-ens_mp_maths-a_2026?doc=corrige",
+  "compte-connexion.desktop.doc": {
+    "title": "Connexion — La Belle Copie",
+    "lang": "fr",
+    "h1": [
+      "Connexion"
+    ],
+    "skip": 0,
+    "bodyBg": "rgb(255, 255, 255)",
+    "mainBg": "rgba(0, 0, 0, 0)",
+    "fontBody": "system-ui 16.8px",
+    "scrollW": 1440,
+    "tables": 0,
+    "rows": 0,
+    "rowH": null,
+    "groupH": null,
+    "aside": null,
+    "header": [
+      1440,
+      69
+    ],
+    "ariaSort": 0,
+    "reduceMotion": 1,
+    "media": [
+      "(min-width: 640px)",
+      "(max-width: 479px)",
+      "(min-width: 1280px)"
+    ],
+    "darkRules": 0
+  },
+  "compte-connexion.desktop.url": "https://labellecopie.fr/compte/connexion",
+  "compte-inscription.desktop.doc": {
+    "title": "Inscription — La Belle Copie",
+    "lang": "fr",
+    "h1": [
+      "Inscription"
+    ],
+    "skip": 0,
+    "bodyBg": "rgb(255, 255, 255)",
+    "mainBg": "rgba(0, 0, 0, 0)",
+    "fontBody": "system-ui 16.8px",
+    "scrollW": 1440,
+    "tables": 0,
+    "rows": 0,
+    "rowH": null,
+    "groupH": null,
+    "aside": null,
+    "header": [
+      1440,
+      69
+    ],
+    "ariaSort": 0,
+    "reduceMotion": 1,
+    "media": [
+      "(min-width: 640px)",
+      "(max-width: 479px)",
+      "(min-width: 1280px)"
+    ],
+    "darkRules": 0
+  },
+  "compte-inscription.desktop.url": "https://labellecopie.fr/compte/inscription",
+  "body": {
+    "_tag": "body",
+    "_rect": [
+      0,
+      0,
+      1440,
+      900
+    ],
+    "font-family": "system-ui",
+    "font-size": "16.8px",
+    "font-weight": "400",
+    "line-height": "27.72px",
+    "color": "rgb(26, 26, 26)",
+    "background-color": "rgb(255, 255, 255)",
+    "border-top-color": "rgb(26, 26, 26)",
+    "border-bottom-color": "rgb(26, 26, 26)",
+    "height": "900px",
+    "outline-color": "rgb(26, 26, 26)"
+  },
+  "entete": {
+    "_tag": "header",
+    "_rect": [
+      0,
+      0,
+      1440,
+      69
+    ],
+    "font-family": "system-ui",
+    "font-size": "16.8px",
+    "font-weight": "400",
+    "line-height": "27.72px",
+    "color": "rgb(26, 26, 26)",
+    "background-color": "rgb(250, 250, 250)",
+    "border-top-color": "rgb(237, 237, 237)",
+    "border-bottom-color": "rgb(237, 237, 237)",
+    "height": "69px",
+    "outline-color": "rgb(26, 26, 26)"
+  },
+  "entete.bouton": {
+    "_tag": "button",
+    "_rect": [
+      1090,
+      12,
+      104,
+      44
+    ],
+    "font-family": "system-ui",
+    "font-size": "14.4px",
+    "font-weight": "400",
+    "line-height": "23.76px",
+    "color": "rgb(26, 26, 26)",
+    "background-color": "rgb(255, 255, 255)",
+    "border-top-width": "1px",
+    "border-top-color": "rgb(212, 212, 212)",
+    "border-bottom-color": "rgb(212, 212, 212)",
+    "padding-top": "7.2px",
+    "padding-right": "14.4px",
+    "padding-bottom": "7.2px",
+    "padding-left": "14.4px",
+    "height": "44px",
+    "outline-color": "rgb(26, 26, 26)",
+    "text-align": "center"
+  },
+  "rail": {
+    "_tag": "aside",
+    "_rect": [
+      0,
+      69,
+      160,
+      831
+    ],
+    "font-family": "system-ui",
+    "font-size": "16.8px",
+    "font-weight": "400",
+    "line-height": "27.72px",
+    "color": "rgb(26, 26, 26)",
+    "border-top-color": "rgb(237, 237, 237)",
+    "border-bottom-color": "rgb(237, 237, 237)",
+    "padding-top": "16px",
+    "padding-right": "12px",
+    "padding-bottom": "16px",
+    "padding-left": "12px",
+    "height": "831px",
+    "outline-color": "rgb(26, 26, 26)"
+  },
+  "rail.actif": {
+    "_tag": "a",
+    "_rect": [
+      12,
+      85,
+      82,
+      32
+    ],
+    "font-family": "system-ui",
+    "font-size": "13px",
+    "font-weight": "500",
+    "line-height": "21.45px",
+    "color": "rgb(26, 26, 26)",
+    "background-color": "rgb(234, 250, 240)",
+    "border-top-color": "rgb(26, 26, 26)",
+    "border-bottom-color": "rgb(26, 26, 26)",
+    "border-radius": "6px",
+    "padding-right": "10px",
+    "padding-left": "10px",
+    "height": "32px",
+    "outline-color": "rgb(26, 26, 26)"
+  },
+  "rail.inactif": {
+    "_tag": "a",
+    "_rect": [
+      12,
+      121,
+      86,
+      32
+    ],
+    "font-family": "system-ui",
+    "font-size": "13px",
+    "font-weight": "400",
+    "line-height": "21.45px",
+    "color": "rgb(26, 26, 26)",
+    "border-top-color": "rgb(26, 26, 26)",
+    "border-bottom-color": "rgb(26, 26, 26)",
+    "border-radius": "6px",
+    "padding-right": "10px",
+    "padding-left": "10px",
+    "height": "32px",
+    "outline-color": "rgb(26, 26, 26)"
+  },
+  "recherche": {
+    "_tag": "input",
+    "_rect": [
+      184,
+      89,
+      288,
+      30
+    ],
+    "font-family": "system-ui",
+    "font-size": "13px",
+    "font-weight": "400",
+    "line-height": "19.5px",
+    "color": "rgb(10, 10, 10)",
+    "background-color": "rgb(255, 255, 255)",
+    "border-top-width": "1px",
+    "border-top-color": "rgb(224, 224, 224)",
+    "border-bottom-color": "rgb(224, 224, 224)",
+    "border-radius": "6px",
+    "padding-right": "10px",
+    "padding-left": "32px",
+    "height": "30px",
+    "outline-color": "rgb(10, 10, 10)"
+  },
+  "filtre.pastille": {
+    "_tag": "button",
+    "_rect": [
+      184,
+      127,
+      98,
+      30
+    ],
+    "font-family": "system-ui",
+    "font-size": "12.5px",
+    "font-weight": "600",
+    "line-height": "18.75px",
+    "color": "rgb(82, 82, 82)",
+    "background-color": "rgb(255, 255, 255)",
+    "border-top-width": "1px",
+    "border-top-color": "rgb(224, 224, 224)",
+    "border-bottom-color": "rgb(224, 224, 224)",
+    "border-radius": "6px",
+    "padding-right": "10px",
+    "padding-left": "10px",
+    "height": "30px",
+    "outline-color": "rgb(82, 82, 82)",
+    "text-align": "center"
+  },
+  "compteur": {
+    "_tag": "span",
+    "_rect": [
+      1337,
+      134,
+      79,
+      17
+    ],
+    "font-family": "ui-monospace",
+    "font-size": "11px",
+    "font-weight": "400",
+    "line-height": "16.5px",
+    "color": "rgb(138, 138, 138)",
+    "border-top-color": "rgb(138, 138, 138)",
+    "border-bottom-color": "rgb(138, 138, 138)",
+    "height": "16.5px",
+    "outline-color": "rgb(138, 138, 138)"
+  },
+  "tableau.cadre": {
+    "_tag": "div",
+    "_rect": [
+      184,
+      165,
+      1232,
+      715
+    ],
+    "font-family": "system-ui",
+    "font-size": "13px",
+    "font-weight": "400",
+    "line-height": "19.5px",
+    "color": "rgb(26, 26, 26)",
+    "background-color": "rgb(255, 255, 255)",
+    "border-top-width": "1px",
+    "border-top-color": "rgb(237, 237, 237)",
+    "border-bottom-color": "rgb(237, 237, 237)",
+    "border-radius": "8px",
+    "height": "715px",
+    "outline-color": "rgb(26, 26, 26)"
+  },
+  "th": {
+    "_tag": "th",
+    "_rect": [
+      185,
+      166,
+      62,
+      23
+    ],
+    "font-family": "ui-monospace",
+    "font-size": "10px",
+    "font-weight": "500",
+    "line-height": "12px",
+    "letter-spacing": "1.2px",
+    "text-transform": "uppercase",
+    "color": "rgb(138, 138, 138)",
+    "background-color": "rgb(255, 255, 255)",
+    "border-top-color": "rgb(138, 138, 138)",
+    "border-bottom-color": "rgb(237, 237, 237)",
+    "padding-top": "5px",
+    "padding-right": "6px",
+    "padding-bottom": "5px",
+    "padding-left": "6px",
+    "height": "23px",
+    "box-shadow": "rgb(237, 237, 237) 0px 1px 0px 0px",
+    "outline-color": "rgb(138, 138, 138)",
+    "text-align": "left",
+    "position": "sticky"
+  },
+  "groupe.tr": {
+    "_tag": "tr",
+    "_rect": [
+      185,
+      189,
+      1230,
+      27
+    ],
+    "font-family": "system-ui",
+    "font-size": "13px",
+    "font-weight": "400",
+    "line-height": "15.6px",
+    "color": "rgb(26, 26, 26)",
+    "border-top-color": "rgb(26, 26, 26)",
+    "border-bottom-color": "rgb(26, 26, 26)",
+    "height": "26.5938px",
+    "outline-color": "rgb(26, 26, 26)",
+    "text-align": "left"
+  },
+  "groupe.bouton": {
+    "_tag": "button",
+    "_rect": [
+      185,
+      189,
+      1230,
+      26
+    ],
+    "font-family": "system-ui",
+    "font-size": "13px",
+    "font-weight": "500",
+    "line-height": "15.6px",
+    "color": "rgb(10, 10, 10)",
+    "border-top-color": "rgb(10, 10, 10)",
+    "border-bottom-color": "rgb(10, 10, 10)",
+    "height": "25.5938px",
+    "outline-color": "rgb(10, 10, 10)",
+    "text-align": "left"
+  },
+  "ligne.tr": {
+    "_tag": "tr",
+    "_rect": [
+      185,
+      216,
+      1230,
+      27
+    ],
+    "font-family": "system-ui",
+    "font-size": "13px",
+    "font-weight": "400",
+    "line-height": "15.6px",
+    "color": "rgb(26, 26, 26)",
+    "background-color": "rgb(255, 255, 255)",
+    "border-top-color": "rgb(26, 26, 26)",
+    "border-bottom-color": "rgb(26, 26, 26)",
+    "height": "26.5938px",
+    "outline-color": "rgb(26, 26, 26)",
+    "text-align": "left"
+  },
+  "ligne.td": {
+    "_tag": "td",
+    "_rect": [
+      185,
+      216,
+      62,
+      27
+    ],
+    "font-family": "system-ui",
+    "font-size": "13px",
+    "font-weight": "400",
+    "line-height": "15.6px",
+    "color": "rgb(26, 26, 26)",
+    "border-top-color": "rgb(26, 26, 26)",
+    "border-bottom-color": "rgb(237, 237, 237)",
+    "padding-top": "5px",
+    "padding-right": "6px",
+    "padding-bottom": "5px",
+    "padding-left": "6px",
+    "height": "26.5938px",
+    "outline-color": "rgb(26, 26, 26)",
+    "text-align": "left"
+  },
+  "ligne.lien-nom": {
+    "_tag": "a",
+    "_rect": [
+      253,
+      221,
+      52,
+      16
+    ],
+    "font-family": "system-ui",
+    "font-size": "13px",
+    "font-weight": "500",
+    "line-height": "15.6px",
+    "color": "rgb(26, 26, 26)",
+    "border-top-color": "rgb(26, 26, 26)",
+    "border-bottom-color": "rgb(26, 26, 26)",
+    "height": "15.5938px",
+    "outline-color": "rgb(26, 26, 26)",
+    "text-align": "left"
+  },
+  "ligne.lien-piece": {
+    "_tag": "a",
+    "_rect": [
+      525,
+      219,
+      31,
+      18
+    ],
+    "font-family": "system-ui",
+    "font-size": "13px",
+    "font-weight": "400",
+    "line-height": "15.6px",
+    "color": "rgb(26, 26, 26)",
+    "border-top-color": "rgb(26, 26, 26)",
+    "border-bottom-color": "rgb(26, 26, 26)",
+    "outline-color": "rgb(26, 26, 26)",
+    "text-align": "left"
+  },
+  "_focus": [
+    {
+      "tag": "a",
+      "name": "La Belle Copie",
+      "outline": "auto 1px rgb(16, 16, 16)",
+      "border": "rgb(26, 26, 26)"
+    },
+    {
+      "tag": "button",
+      "name": "S'entraîner",
+      "outline": "auto 1px rgb(16, 16, 16)",
+      "border": "rgb(212, 212, 212)"
+    },
+    {
+      "tag": "button",
+      "name": "Inscription",
+      "outline": "auto 1px rgb(16, 16, 16)",
+      "border": "rgb(212, 212, 212)"
+    },
+    {
+      "tag": "button",
+      "name": "Connexion",
+      "outline": "auto 1px rgb(16, 16, 16)",
+      "border": "rgb(212, 212, 212)"
+    },
+    {
+      "tag": "a",
+      "name": "Catalogue",
+      "outline": "auto 1px rgb(16, 16, 16)",
+      "border": "rgb(26, 26, 26)"
+    },
+    {
+      "tag": "a",
+      "name": "S'entraîner",
+      "outline": "auto 1px rgb(16, 16, 16)",
+      "border": "rgb(26, 26, 26)"
+    },
+    {
+      "tag": "input",
+      "name": "Recherche",
+      "outline": "none 1px rgb(16, 16, 16)",
+      "border": "rgb(22, 138, 73)"
+    },
+    {
+      "tag": "button",
+      "name": "Concours",
+      "outline": "auto 1px rgb(16, 16, 16)",
+      "border": "rgb(224, 224, 224)"
+    },
+    {
+      "tag": "button",
+      "name": "Filière",
+      "outline": "auto 1px rgb(16, 16, 16)",
+      "border": "rgb(224, 224, 224)"
+    },
+    {
+      "tag": "button",
+      "name": "Matière",
+      "outline": "auto 1px rgb(16, 16, 16)",
+      "border": "rgb(224, 224, 224)"
+    }
+  ],
+  "recherche.focus": {
+    "_tag": "input",
+    "_rect": [
+      184,
+      89,
+      288,
+      30
+    ],
+    "font-family": "system-ui",
+    "font-size": "13px",
+    "font-weight": "400",
+    "line-height": "19.5px",
+    "color": "rgb(10, 10, 10)",
+    "background-color": "rgb(255, 255, 255)",
+    "border-top-width": "1px",
+    "border-top-color": "rgb(22, 138, 73)",
+    "border-bottom-color": "rgb(22, 138, 73)",
+    "border-radius": "6px",
+    "padding-right": "10px",
+    "padding-left": "32px",
+    "height": "30px",
+    "outline-color": "rgb(16, 16, 16)"
+  },
+  "fiche.h1": {
+    "_tag": "h1",
+    "_rect": [
+      360,
+      143,
+      720,
+      25
+    ],
+    "font-family": "system-ui",
+    "font-size": "15px",
+    "font-weight": "500",
+    "line-height": "24.75px",
+    "letter-spacing": "-0.375px",
+    "color": "rgb(26, 26, 26)",
+    "border-top-color": "rgb(26, 26, 26)",
+    "border-bottom-color": "rgb(26, 26, 26)",
+    "height": "24.75px",
+    "outline-color": "rgb(26, 26, 26)"
+  },
+  "fiche.surtitre": {
+    "_tag": "p",
+    "_rect": [
+      360,
+      122,
+      720,
+      17
+    ],
+    "font-family": "ui-monospace",
+    "font-size": "10px",
+    "font-weight": "500",
+    "line-height": "16.5px",
+    "letter-spacing": "1.2px",
+    "text-transform": "uppercase",
+    "color": "rgb(138, 138, 138)",
+    "border-top-color": "rgb(138, 138, 138)",
+    "border-bottom-color": "rgb(138, 138, 138)",
+    "height": "16.5px",
+    "outline-color": "rgb(138, 138, 138)"
+  },
+  "onglet.actif": {
+    "_tag": "a",
+    "_rect": [
+      411,
+      247,
+      52,
+      41
+    ],
+    "font-family": "system-ui",
+    "font-size": "13px",
+    "font-weight": "400",
+    "line-height": "21.45px",
+    "color": "rgb(26, 26, 26)",
+    "border-top-color": "rgb(26, 26, 26)",
+    "border-bottom-color": "rgb(26, 26, 26)",
+    "padding-top": "8.8px",
+    "padding-bottom": "8.8px",
+    "height": "41.0312px",
+    "outline-color": "rgb(26, 26, 26)"
+  },
+  "onglet.inactif": {
+    "_tag": "a",
+    "_rect": [
+      360,
+      247,
+      31,
+      41
+    ],
+    "font-family": "system-ui",
+    "font-size": "13px",
+    "font-weight": "400",
+    "line-height": "21.45px",
+    "color": "rgb(95, 95, 95)",
+    "border-top-color": "rgb(95, 95, 95)",
+    "padding-top": "8.8px",
+    "padding-bottom": "8.8px",
+    "height": "41.0312px",
+    "outline-color": "rgb(95, 95, 95)"
+  },
+  "pastille.corrige": {
+    "absent": true
+  },
+  "capsule": {
+    "absent": true
+  },
+  "prose": {
+    "_tag": "article",
+    "_rect": [
+      360,
+      398,
+      720,
+      31790
+    ],
+    "font-family": "system-ui",
+    "font-size": "16px",
+    "font-weight": "400",
+    "line-height": "28px",
+    "color": "rgb(26, 26, 26)",
+    "border-top-color": "rgb(26, 26, 26)",
+    "border-bottom-color": "rgb(26, 26, 26)",
+    "height": "31790px",
+    "outline-color": "rgb(26, 26, 26)"
+  },
+  "prose.h2": {
+    "_tag": "h2",
+    "_rect": [
+      360,
+      1819,
+      720,
+      61
+    ],
+    "font-family": "ui-serif",
+    "font-size": "20px",
+    "font-weight": "600",
+    "line-height": "28px",
+    "color": "rgb(26, 26, 26)",
+    "border-top-width": "1px",
+    "border-top-color": "oklab(0.217785 0.00000996143 0.00000435114 / 0.1)",
+    "border-bottom-color": "oklab(0.217785 0.00000996143 0.00000435114 / 0.1)",
+    "padding-top": "32px",
+    "height": "61px",
+    "outline-color": "rgb(26, 26, 26)"
+  },
+  "accueil.mobile.doc": {
+    "title": "La Belle Copie",
+    "lang": "fr",
+    "h1": [
+      "Catalogue"
+    ],
+    "skip": 0,
+    "bodyBg": "rgb(255, 255, 255)",
+    "mainBg": "rgba(0, 0, 0, 0)",
+    "fontBody": "system-ui 16.8px",
+    "scrollW": 605,
+    "tables": 1,
+    "rows": 185,
+    "rowH": 27,
+    "groupH": 27,
+    "aside": [
+      0,
+      105,
+      390,
+      93
+    ],
+    "header": [
+      390,
+      105
+    ],
+    "ariaSort": 0,
+    "reduceMotion": 1,
+    "media": [
+      "(min-width: 640px)",
+      "(max-width: 479px)",
+      "(min-width: 1280px)"
+    ],
+    "darkRules": 0
+  },
+  "accueil.mobile.url": "https://labellecopie.fr/",
+  "catalogue.mobile.doc": {
+    "title": "La Belle Copie",
+    "lang": "fr",
+    "h1": [
+      "Catalogue"
+    ],
+    "skip": 0,
+    "bodyBg": "rgb(255, 255, 255)",
+    "mainBg": "rgba(0, 0, 0, 0)",
+    "fontBody": "system-ui 16.8px",
+    "scrollW": 450,
+    "tables": 1,
+    "rows": 48,
+    "rowH": 27,
+    "groupH": 27,
+    "aside": [
+      0,
+      105,
+      390,
+      93
+    ],
+    "header": [
+      390,
+      105
+    ],
+    "ariaSort": 0,
+    "reduceMotion": 1,
+    "media": [
+      "(min-width: 640px)",
+      "(max-width: 479px)",
+      "(min-width: 1280px)"
+    ],
+    "darkRules": 0
+  },
+  "catalogue.mobile.url": "https://labellecopie.fr/?q=maths",
+  "fiche.mobile.doc": {
+    "title": "X-ENS MP Maths A 2026 — La Belle Copie",
+    "lang": "fr",
+    "h1": [
+      "Maths A",
+      "Sujet — Mathématiques A, filières MP-MPI — X / ENS — 2026"
+    ],
+    "skip": 0,
+    "bodyBg": "rgb(255, 255, 255)",
+    "mainBg": "rgba(0, 0, 0, 0)",
+    "fontBody": "system-ui 16.8px",
+    "scrollW": 390,
+    "tables": 0,
+    "rows": 0,
+    "rowH": null,
+    "groupH": null,
+    "aside": null,
+    "header": [
+      390,
+      105
+    ],
+    "ariaSort": 0,
+    "reduceMotion": 1,
+    "media": [
+      "(min-width: 640px)",
+      "(max-width: 479px)",
+      "(min-width: 1280px)"
+    ],
+    "darkRules": 0
+  },
+  "fiche.mobile.url": "https://labellecopie.fr/epreuves/x-ens_mp_maths-a_2026?doc=sujet",
+  "copie.mobile.doc": {
+    "title": "X-ENS MP Maths A 2026 — La Belle Copie",
+    "lang": "fr",
+    "h1": [
+      "Maths A",
+      "X-ENS – Mathématiques A – Filière MP – 2026"
+    ],
+    "skip": 0,
+    "bodyBg": "rgb(255, 255, 255)",
+    "mainBg": "rgba(0, 0, 0, 0)",
+    "fontBody": "system-ui 16.8px",
+    "scrollW": 390,
+    "tables": 0,
+    "rows": 0,
+    "rowH": null,
+    "groupH": null,
+    "aside": null,
+    "header": [
+      390,
+      105
+    ],
+    "ariaSort": 0,
+    "reduceMotion": 1,
+    "media": [
+      "(min-width: 640px)",
+      "(max-width: 479px)",
+      "(min-width: 1280px)"
+    ],
+    "darkRules": 0
+  },
+  "copie.mobile.url": "https://labellecopie.fr/epreuves/x-ens_mp_maths-a_2026?doc=corrige",
+  "compte-connexion.mobile.doc": {
+    "title": "Connexion — La Belle Copie",
+    "lang": "fr",
+    "h1": [
+      "Connexion"
+    ],
+    "skip": 0,
+    "bodyBg": "rgb(255, 255, 255)",
+    "mainBg": "rgba(0, 0, 0, 0)",
+    "fontBody": "system-ui 16.8px",
+    "scrollW": 390,
+    "tables": 0,
+    "rows": 0,
+    "rowH": null,
+    "groupH": null,
+    "aside": null,
+    "header": [
+      390,
+      105
+    ],
+    "ariaSort": 0,
+    "reduceMotion": 1,
+    "media": [
+      "(min-width: 640px)",
+      "(max-width: 479px)",
+      "(min-width: 1280px)"
+    ],
+    "darkRules": 0
+  },
+  "compte-connexion.mobile.url": "https://labellecopie.fr/compte/connexion",
+  "compte-inscription.mobile.doc": {
+    "title": "Inscription — La Belle Copie",
+    "lang": "fr",
+    "h1": [
+      "Inscription"
+    ],
+    "skip": 0,
+    "bodyBg": "rgb(255, 255, 255)",
+    "mainBg": "rgba(0, 0, 0, 0)",
+    "fontBody": "system-ui 16.8px",
+    "scrollW": 390,
+    "tables": 0,
+    "rows": 0,
+    "rowH": null,
+    "groupH": null,
+    "aside": null,
+    "header": [
+      390,
+      105
+    ],
+    "ariaSort": 0,
+    "reduceMotion": 1,
+    "media": [
+      "(min-width: 640px)",
+      "(max-width: 479px)",
+      "(min-width: 1280px)"
+    ],
+    "darkRules": 0
+  },
+  "compte-inscription.mobile.url": "https://labellecopie.fr/compte/inscription"
+}
