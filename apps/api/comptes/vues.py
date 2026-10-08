@@ -13,7 +13,7 @@ from rest_framework import status
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
-from rest_framework.throttling import AnonRateThrottle
+from rest_framework.throttling import AnonRateThrottle, UserRateThrottle
 from rest_framework.views import APIView
 from rest_framework_simplejwt.authentication import JWTAuthentication
 from rest_framework_simplejwt.exceptions import TokenError
@@ -463,8 +463,37 @@ class ReinitialiserMotDePasseView(VueInterne):
         )
 
 
+class EssaisMotDePasseActuel(UserRateThrottle):
+    """Plafond des mots de passe actuels faux, par compte.
+
+    `PorteeAuth` est un `AnonRateThrottle` : DRF ne l'applique pas à une
+    requête déjà authentifiée, et le BFF présente toujours la même adresse.
+    La clé est l'identifiant du compte. Le plafond n'est consommé que par
+    `noter_echec`, appelé quand le mot de passe actuel est refusé — un
+    changement réussi ou un compte sans mot de passe ne compte pas.
+    """
+
+    scope = "changement_mot_de_passe"
+
+    def allow_request(self, request, view):
+        view.essais_mot_de_passe = self
+        return super().allow_request(request, view)
+
+    def throttle_success(self):
+        # `allow_request` enregistre d'habitude chaque passage. Ici, seul
+        # un essai faux doit compter : la vue appelle `noter_echec`.
+        return True
+
+    def noter_echec(self) -> None:
+        if getattr(self, "key", None) is None:
+            return
+        super().throttle_success()
+
+
 class ChangerMotDePasseView(_VueCompte):
     """Mot de passe actuel exigé. Un compte de fournisseur, sans mot de passe, est refusé."""
+
+    throttle_classes = [EssaisMotDePasseActuel]
 
     def post(self, request):
         user = request.user
@@ -480,6 +509,7 @@ class ChangerMotDePasseView(_VueCompte):
             )
         ancien = request.data.get("password")
         if not isinstance(ancien, str) or not user.check_password(ancien):
+            self.essais_mot_de_passe.noter_echec()
             return Response(
                 {"detail": "Mot de passe actuel incorrect."},
                 status=status.HTTP_400_BAD_REQUEST,
