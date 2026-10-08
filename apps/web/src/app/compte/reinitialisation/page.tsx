@@ -19,13 +19,13 @@ export default async function PageReinitialisation({
 }) {
   const jeton = premierParam((await searchParams).jeton) ?? "";
   return (
-    <div className="mx-auto max-w-3xl px-6 py-12">
-      <h1 className="font-serif text-3xl tracking-tight">
+    <div className="cadre mx-auto max-w-3xl">
+      <h1 className="titre-page">
         {jeton ? "Nouveau mot de passe" : "Mot de passe oublié"}
       </h1>
       {jeton ? <FormulaireNouveauMotDePasse jeton={jeton} /> : <FormulaireOubli />}
       <p className="mt-8 text-sm">
-        <Link href="/compte/connexion" className="text-neutral-600 underline">
+        <Link href="/compte/connexion" className="lien text-gris">
           Retour à la connexion
         </Link>
       </p>

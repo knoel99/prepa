@@ -18,8 +18,8 @@ export default async function PageVerification({
 }) {
   const jeton = premierParam((await searchParams).jeton) ?? "";
   return (
-    <div className="mx-auto max-w-3xl px-6 py-12">
-      <h1 className="font-serif text-3xl tracking-tight">Confirmation d&apos;adresse</h1>
+    <div className="cadre mx-auto max-w-3xl">
+      <h1 className="titre-page">Confirmation d&apos;adresse</h1>
       <FormulaireConfirmation jeton={jeton} />
     </div>
   );

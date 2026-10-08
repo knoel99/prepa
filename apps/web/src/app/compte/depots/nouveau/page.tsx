@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { BoutonNavigation } from "@/components/BoutonNavigation";
 import { detailEpreuve } from "@/lib/api";
 import { slugValide } from "@/lib/discussions";
 import { premierParam } from "@/lib/seo";
@@ -27,15 +26,15 @@ export default async function PageNouveauDepot({
   const slug = slugValide(brut) ? brut : "";
   if (!session) {
     return (
-      <div className="mx-auto max-w-3xl px-6 py-12">
-        <h1 className="font-serif text-3xl tracking-tight">Déposer une copie</h1>
-        <p className="mt-4 max-w-xl text-neutral-600">
+      <div className="cadre mx-auto max-w-3xl">
+        <h1 className="titre-page">Déposer une copie</h1>
+        <p className="mt-4 max-w-xl text-gris">
           Connectez-vous pour déposer une copie et recevoir une notation. La lecture du catalogue
           reste ouverte sans compte.
         </p>
         <div className="mt-8 flex flex-wrap gap-2">
-          <BoutonNavigation href="/compte/connexion">Connexion</BoutonNavigation>
-          <BoutonNavigation href="/compte/inscription">Inscription</BoutonNavigation>
+          <Link href="/compte/connexion" className="bouton">Connexion</Link>
+          <Link href="/compte/inscription" className="bouton">Inscription</Link>
         </div>
       </div>
     );
@@ -52,23 +51,23 @@ export default async function PageNouveauDepot({
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-6 py-12">
+    <div className="cadre mx-auto max-w-3xl">
       <p>
         <Link
           href="/compte/depots"
-          className="text-neutral-500 underline decoration-neutral-300 underline-offset-2"
+          className="lien text-gris text-[13px]"
         >
           ← Mes dépôts
         </Link>
       </p>
-      <h1 className="mt-4 font-serif text-3xl tracking-tight">Déposer une copie</h1>
-      <p className="mt-4 max-w-xl text-neutral-600">
+      <h1 className="mt-4 titre-page">Déposer une copie</h1>
+      <p className="mt-4 max-w-xl text-gris">
         La notation suit le barème 6+1. Tant que le correcteur modèle n&apos;est pas branché, le
         retour est indicatif : il structure les critères, il ne juge pas le fond.
       </p>
       <FormulaireDepot slugInitial={slug} libelleEpreuve={libelle} />
-      <p className="mt-6 text-sm text-neutral-600">
-        <Link href="/" className="underline decoration-neutral-300 underline-offset-2">
+      <p className="mt-6 text-sm text-gris">
+        <Link href="/" className="lien">
           Choisir une épreuve dans le catalogue
         </Link>
       </p>
