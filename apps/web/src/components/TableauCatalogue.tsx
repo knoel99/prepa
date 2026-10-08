@@ -44,7 +44,7 @@ function Tiret() {
 
 function LienPiece({ href, label }: { href: string; label: string }) {
   return (
-    <Link href={href} className="underline decoration-[#e0e0e0] underline-offset-2 hover:decoration-[#0a0a0a]">
+    <Link href={href} prefetch={false} className="underline decoration-[#e0e0e0] underline-offset-2 hover:decoration-[#0a0a0a]">
       {label}
     </Link>
   );
@@ -62,6 +62,7 @@ function CelluleDiscussions({ slug, nombre }: { slug: string; nombre: number }) 
   return (
     <Link
       href={hrefDiscussions(slug)}
+      prefetch={false}
       className="underline decoration-[#e0e0e0] underline-offset-2 tabular-nums hover:decoration-[#0a0a0a]"
       title={libelleNbFils(nombre)}
     >
@@ -101,6 +102,7 @@ function LigneEpreuve({ ep, nbFils }: { ep: EpreuveList; nbFils: number }) {
       <td className="catalogue__matiere">
         <Link
           href={`/epreuves/${ep.slug}`}
+          prefetch={false}
           className="catalogue__matiere-lien font-medium text-[#0a0a0a] hover:underline"
           title={ep.matiere}
         >

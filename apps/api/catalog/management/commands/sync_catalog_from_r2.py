@@ -17,6 +17,7 @@ from django.core.exceptions import ImproperlyConfigured
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
+from catalog.cache_markdown import vider_cache_markdown
 from catalog.document_store import client_s3, parametres_r2
 from catalog.models import ExamContext
 from catalog.sync_r2 import (
@@ -90,8 +91,12 @@ class Command(BaseCommand):
         if plan.a_un_diff:
             with transaction.atomic():
                 ecrire(plan)
+            # Après le commit : un corps mis en cache sur l'ancienne clé
+            # ne doit pas survivre au déplacement des chemins.
+            vider_cache_markdown()
         if moves:
             deplacer_objets(moves)
+            vider_cache_markdown()
 
 
 def deplacer_objets(moves) -> None:
