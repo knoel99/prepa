@@ -102,8 +102,11 @@ describe("sommaire lu sur les titres rendus", () => {
     assert.ok(sommaire >= 0 && article > sommaire && question > article);
 
     assert.match(css, /\.sommaire \{[^}]*position:\s*fixed/);
-    assert.match(css, /\.sommaire \{[^}]*transform:\s*translateX\(-105%\)/);
+    assert.match(css, /\.sommaire \{[^}]*left:\s*var\(--largeur-rail\)/);
+    assert.match(css, /\.sommaire \{[^}]*transform:\s*translateX\(calc\(-105% - var\(--largeur-rail\)\)\)/);
+    assert.match(css, /\.sommaire--marge \{[^}]*position:\s*sticky/);
     assert.match(css, /@media \(min-width: 1280px\) \{[\s\S]*?\.sommaire-barre \{\s*display:\s*none;/);
     assert.match(css, /\.question-bloc \{[^}]*z-index:\s*30/);
+    assert.match(css, /\.question-bloc \{[^}]*left:\s*var\(--largeur-rail\)/);
   });
 });

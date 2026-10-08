@@ -90,7 +90,8 @@ describe("html d'une copie", () => {
     const viewer = readFileSync(new URL("../components/CopieViewer.tsx", import.meta.url), "utf8");
     assert.match(viewer, /className="copie-prose min-w-0 max-w-full /);
     const layout = readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8");
-    assert.match(layout, /<main className="[^"]*\bmin-w-0\b[^"]*"/);
+    assert.match(layout, /<main [^>]*className="coque__contenu"/);
+    assert.match(regle(".coque__contenu"), /min-width: 0;/);
 
     const html = htmlCopie(["```", "x".repeat(200), "```", "", "$$", "a+b", "$$"].join("\n"));
     assert.match(html, /<pre>/);
