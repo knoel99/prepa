@@ -17,7 +17,9 @@ from catalog.filieres import LIBELLES, decouper_liste
 from catalog.management.commands.sync_catalog_from_r2 import Command
 from catalog.models import ExamContext, GeneratedCopy
 from catalog.sync_periodique import (
+    DELAI_PREMIER_PASSAGE,
     INTERVALLE_SECONDES,
+    _boucle,
     _prendre_verrou,
     est_processus_web,
     passer_une_fois,
@@ -685,8 +687,20 @@ class SyncCatalogTests(TestCase):
 class SyncPeriodiqueTests(TestCase):
     def test_intervalle_et_pas_de_fil_hors_gunicorn(self):
         self.assertEqual(INTERVALLE_SECONDES, 15 * 60)
+        self.assertGreaterEqual(DELAI_PREMIER_PASSAGE, 10)
+        self.assertLess(DELAI_PREMIER_PASSAGE, INTERVALLE_SECONDES)
         self.assertFalse(est_processus_web())
         self.assertFalse(_prendre_verrou())
+
+    def test_la_boucle_attend_avant_de_charger_la_commande(self):
+        """Le sommeil précède tout import de la commande : /healthz n'est pas bloqué."""
+        with (
+            patch("catalog.sync_periodique.time.sleep") as dormir,
+            patch("catalog.sync_periodique._tourner") as tourner,
+        ):
+            _boucle()
+        dormir.assert_called_once_with(DELAI_PREMIER_PASSAGE)
+        tourner.assert_called_once_with()
 
     def test_verrou_libre_lance_la_commande_puis_le_relache(self):
         with (

@@ -42,10 +42,17 @@ services:
     # qui la réutilise et répond 502. /dev/shm : le heartbeat ne dépend pas
     # du disque, saturé au déploiement. graceful-timeout reste sous
     # maxShutdownDelaySeconds pour sortir avant le SIGKILL.
-    startCommand: "cd apps/api && BELLECOPIE_DB_RUNTIME=1 gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 3 --timeout 60 --graceful-timeout 25 --keep-alive 5 --worker-tmp-dir /dev/shm"
+    # 2 workers : 3 saturaient ~430 Mio au repos sur 512. threads 2 bascule
+    # sur gthread (client S3 et cache de fiches sont thread-safe) : la boucle
+    # principale envoie le heartbeat pendant une lecture R2. max-requests
+    # recycle le worker, la RSS montait sans redescendre. Pas de --preload :
+    # le fil de sync naît dans wsgi.py et ne doit pas tourner dans le maître.
+    startCommand: "cd apps/api && BELLECOPIE_DB_RUNTIME=1 gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --threads 2 --max-requests 500 --max-requests-jitter 100 --timeout 60 --graceful-timeout 25 --keep-alive 5 --worker-tmp-dir /dev/shm"
     healthCheckPath: /healthz
     maxShutdownDelaySeconds: 45
     envVars:
+      - key: MALLOC_ARENA_MAX          # glibc : trop d'arenas pour 512 Mio ; 2 suffisent
+        value: "2"
       - key: DJANGO_DEBUG
         value: "false"
       - key: PYTHON_VERSION                # fige la version Python (sinon défaut Render, mouvant)

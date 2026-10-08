@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import io
 import tempfile
+import threading
+import time
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 from urllib.parse import urlparse
@@ -25,10 +27,12 @@ from catalog.document_store import (
     LocalDocumentStore,
     R2DocumentStore,
     client_r2,
+    client_s3,
     envoyer_arbre,
     exiger_cle_publiee,
     get_document_store,
     normaliser_cle,
+    oublier_client_s3,
 )
 from catalog.models import ExamContext, GeneratedCopy
 
@@ -160,6 +164,8 @@ class R2StoreTests(SimpleTestCase):
         )
 
     def test_client_region_auto_signature_v4(self):
+        oublier_client_s3()
+        self.addCleanup(oublier_client_s3)
         with (
             override_settings(
                 R2_BUCKET="bucket",
@@ -251,6 +257,77 @@ class R2StoreTests(SimpleTestCase):
             },
         )
         paginator.paginate.assert_called_once_with(Bucket="bucket", Prefix="annales/")
+
+    def test_un_seul_client_reutilise_y_compris_entre_threads(self):
+        """Deux lectures, huit fils : un seul appel à boto3, un seul objet."""
+        oublier_client_s3()
+        self.addCleanup(oublier_client_s3)
+        arguments = {
+            "endpoint_url": "https://example.r2.cloudflarestorage.com",
+            "access_key_id": "id",
+            "secret_access_key": "secret",
+        }
+        cree: list[MagicMock] = []
+
+        def fabrique(*_args, **_kwargs):
+            client = MagicMock()
+            cree.append(client)
+            time.sleep(0.02)
+            return client
+
+        resultats: list[MagicMock] = []
+        garde = threading.Lock()
+
+        def appel():
+            client = client_s3(**arguments)
+            with garde:
+                resultats.append(client)
+
+        with patch("boto3.client", side_effect=fabrique):
+            fils = [threading.Thread(target=appel) for _ in range(8)]
+            for fil in fils:
+                fil.start()
+            for fil in fils:
+                fil.join(timeout=5)
+            encore = client_s3(**arguments)
+        self.assertTrue(all(not fil.is_alive() for fil in fils))
+        self.assertEqual(len(cree), 1)
+        self.assertEqual({id(client) for client in resultats}, {id(cree[0])})
+        self.assertIs(encore, cree[0])
+
+    def test_un_autre_secret_remplace_le_client_sans_en_garder_deux(self):
+        oublier_client_s3()
+        self.addCleanup(oublier_client_s3)
+        premier, second = MagicMock(), MagicMock()
+        with patch("boto3.client", side_effect=[premier, second]) as fabrique:
+            ancien = client_s3(
+                endpoint_url="https://example.r2.cloudflarestorage.com",
+                access_key_id="id",
+                secret_access_key="ancien",
+            )
+            nouveau = client_s3(
+                endpoint_url="https://example.r2.cloudflarestorage.com",
+                access_key_id="id",
+                secret_access_key="nouveau",
+            )
+            encore = client_s3(
+                endpoint_url="https://example.r2.cloudflarestorage.com",
+                access_key_id="id",
+                secret_access_key="nouveau",
+            )
+        self.assertIs(ancien, premier)
+        self.assertIs(nouveau, second)
+        self.assertIs(encore, second)
+        self.assertEqual(fabrique.call_count, 2)
+
+    def test_deux_stores_partagent_le_client(self):
+        oublier_client_s3()
+        self.addCleanup(oublier_client_s3)
+        with patch("boto3.client", return_value=MagicMock()) as fabrique:
+            gauche = self._store()._client()
+            droite = self._store()._client()
+        self.assertIs(gauche, droite)
+        self.assertEqual(fabrique.call_count, 1)
 
     def test_cle_invalide_sans_reseau(self):
         store = self._store()

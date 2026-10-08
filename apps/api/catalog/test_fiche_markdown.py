@@ -16,6 +16,7 @@ from botocore.exceptions import ClientError
 from django.core.cache import cache
 from django.test import TestCase, override_settings
 
+from catalog.cache_markdown import vider_cache_markdown
 from catalog.client_front import AvecFront
 from catalog.models import ExamContext
 
@@ -42,6 +43,8 @@ class FicheMarkdownTests(AvecFront, TestCase):
         self.ctx.enable()
         self.addCleanup(self.ctx.disable)
         cache.clear()
+        vider_cache_markdown()
+        self.addCleanup(vider_cache_markdown)
 
     def _ecrire(self, relatif: str, contenu: str) -> None:
         chemin = self.racine / relatif
