@@ -14,8 +14,28 @@ describe("libellé de matière", () => {
   it("garde les petits mots en minuscules", () => {
     assert.equal(
       libelleMatiere("modelisation-de-systemes-physiques-ou-chimiques"),
-      "Modelisation de systemes physiques ou chimiques",
+      "Modélisation de systèmes physiques ou chimiques",
     );
+  });
+
+  it("remet l'accent des identifiants concernés", () => {
+    assert.equal(libelleMatiere("composition-francaise"), "Composition française");
+    assert.equal(libelleMatiere("francais"), "Français");
+    assert.equal(libelleMatiere("francais-a"), "Français A");
+    assert.equal(libelleMatiere("geologie"), "Géologie");
+    assert.equal(libelleMatiere("genie-civil"), "Génie civil");
+    assert.equal(libelleMatiere("culture-generale"), "Culture générale");
+    assert.equal(libelleMatiere("humanites"), "Humanités");
+    assert.equal(libelleMatiere("redaction"), "Rédaction");
+    assert.equal(libelleMatiere("synthese-de-textes"), "Synthèse de textes");
+    assert.equal(libelleMatiere("maths-appliquees"), "Maths appliquées");
+    assert.equal(libelleMatiere("informatique-et-modelisation"), "Informatique et modélisation");
+  });
+
+  it("laisse le repli quand l'identifiant n'est pas dans la table", () => {
+    assert.equal(libelleMatiere("biologie"), "Biologie");
+    assert.equal(libelleMatiere("esh"), "Esh");
+    assert.equal(libelleMatiere("physique-b---chimie"), "physique-b---chimie");
   });
 
   it("laisse un nom déjà rédigé", () => {

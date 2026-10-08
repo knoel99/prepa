@@ -470,7 +470,7 @@ describe("barre d'outils : Effacer et compteurs", () => {
 
 describe("menu de filtre : libellé et recherche", () => {
   it("affiche le libellé de la matière et garde l'identifiant", () => {
-    assert.equal(libelleOptionFiltre("matiere", "composition-francaise"), "Composition francaise");
+    assert.equal(libelleOptionFiltre("matiere", "composition-francaise"), "Composition française");
     assert.equal(libelleOptionFiltre("matiere", "chimie-a"), "Chimie A");
     assert.equal(libelleOptionFiltre("matiere", "Maths A"), "Maths A");
     assert.equal(libelleOptionFiltre("annee", "2024"), "2024");
@@ -483,6 +483,7 @@ describe("menu de filtre : libellé et recherche", () => {
       { identifiant: "maths-a", libelle: "Maths A" },
     ];
     const affiche = libelleOptionFiltre("matiere", "composition-francaise");
+    assert.equal(affiche, "Composition française");
     for (const requete of ["français", "francais", "FRANÇAIS"]) {
       const trouves = menu.filter((option) =>
         correspondFiltreListe(option.libelle, option.identifiant, requete),

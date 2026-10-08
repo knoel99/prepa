@@ -15,11 +15,41 @@ const SIGLES = new Set([
 ]);
 
 /**
+ * Identifiants, parmi les 67 matières publiées, dont le slug perd un accent.
+ * La graphie est celle du repli (capitale initiale, petits mots en minuscules),
+ * avec l'accent remis. Tout autre identifiant suit le repli.
+ */
+const EXCEPTIONS: Readonly<Record<string, string>> = {
+  "composition-francaise": "Composition française",
+  "culture-generale": "Culture générale",
+  francais: "Français",
+  "francais-a": "Français A",
+  "francais-b": "Français B",
+  "francais-philosophie": "Français philosophie",
+  "genie-civil": "Génie civil",
+  geologie: "Géologie",
+  humanites: "Humanités",
+  "informatique-et-modelisation": "Informatique et modélisation",
+  "maths-2-appliquees": "Maths 2 appliquées",
+  "maths-appliquees": "Maths appliquées",
+  "methodes-de-calcul-et-raisonnement": "Méthodes de calcul et raisonnement",
+  modelisation: "Modélisation",
+  "modelisation-de-systemes-physiques-ou-chimiques":
+    "Modélisation de systèmes physiques ou chimiques",
+  "modelisation-et-ingenierie-numerique": "Modélisation et ingénierie numérique",
+  "modelisation-mathematique-et-informatique": "Modélisation mathématique et informatique",
+  redaction: "Rédaction",
+  "synthese-de-textes": "Synthèse de textes",
+};
+
+/**
  * Libellé lisible d'une matière que l'API renvoie en slug (« chimie-a »,
  * « maths-pc ») : espaces, capitale initiale, lettre d'épreuve et sigle
  * de filière en capitales. Un nom déjà rédigé passe tel quel.
  */
 export function libelleMatiere(matiere: string): string {
+  const exception = EXCEPTIONS[matiere];
+  if (exception) return exception;
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(matiere)) return matiere;
   return matiere
     .split("-")
