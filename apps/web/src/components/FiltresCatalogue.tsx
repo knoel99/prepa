@@ -140,6 +140,7 @@ export function FiltresCatalogue({ options, etat, nombre }: Props) {
   const [menu, setMenu] = useState<CleFiltre | null>(null);
   const [liste, setListe] = useState<string[]>([]);
   const [cochees, setCochees] = useState<string[]>([]);
+  const [filtreListe, setFiltreListe] = useState("");
   const [replies, setReplies] = useState(true);
 
   useEffect(() => {
@@ -191,6 +192,7 @@ export function FiltresCatalogue({ options, etat, nombre }: Props) {
     const courantAffiche = valeursAffichees(cle, courant);
     setListe([...courantAffiche.filter((valeur) => !deja.has(valeur)), ...publiees]);
     setCochees(valeursAffichees(cle, casesDuPanneau(etatRef.current, cle, options.annees)));
+    setFiltreListe("");
     setMenu(cle);
   }
 
@@ -218,6 +220,33 @@ export function FiltresCatalogue({ options, etat, nombre }: Props) {
   function effacer() {
     setMenu(null);
     naviguer(effacerFiltres(etatRef.current), 0);
+  }
+
+  const requeteListe = filtreListe.trim().toLocaleLowerCase("fr");
+  const listeVisible = requeteListe
+    ? liste.filter((valeur) => valeur.toLocaleLowerCase("fr").includes(requeteListe))
+    : liste;
+
+  function selectionnerTout(cle: CleFiltre) {
+    if (!requeteListe) {
+      appliquer(cle, liste);
+      return;
+    }
+    const ensemble = new Set(cochees);
+    for (const valeur of listeVisible) ensemble.add(valeur);
+    appliquer(cle, [...ensemble]);
+  }
+
+  function deselectionnerTout(cle: CleFiltre) {
+    if (!requeteListe) {
+      appliquer(cle, []);
+      return;
+    }
+    const retirees = new Set(listeVisible);
+    appliquer(
+      cle,
+      cochees.filter((valeur) => !retirees.has(valeur)),
+    );
   }
 
   const tags = tagsActifs(etat, options.annees);
@@ -323,29 +352,45 @@ export function FiltresCatalogue({ options, etat, nombre }: Props) {
                     aria-labelledby={idPastille}
                     className="popover-filtre"
                   >
+                    {liste.length > 8 && (
+                      <label className="popover-filtre__recherche">
+                        <span className="sr-only">Filtrer la liste {label}</span>
+                        <input
+                          type="search"
+                          value={filtreListe}
+                          placeholder="Filtrer la liste…"
+                          autoComplete="off"
+                          onChange={(event) => setFiltreListe(event.target.value)}
+                        />
+                      </label>
+                    )}
                     {liste.length === 0 ? (
-                      <p className="m-0 px-3 py-2 text-[12.5px] text-gris">Aucune valeur publiée.</p>
+                      <p className="popover-filtre__vide">Aucune valeur publiée.</p>
+                    ) : listeVisible.length === 0 ? (
+                      <p className="popover-filtre__vide">Aucune correspondance.</p>
                     ) : (
                       <fieldset className="popover-filtre__liste">
                         <legend className="sr-only">{label}</legend>
-                        {liste.map((valeur) => (
-                          <label key={valeur} className="popover-filtre__option">
-                            <input
-                              type="checkbox"
-                              checked={cochees.includes(valeur)}
-                              onChange={(event) => basculer(cle, valeur, event.target.checked)}
-                            />
-                            {valeur}
-                          </label>
-                        ))}
+                        <div className="popover-filtre__defilement">
+                          {listeVisible.map((valeur) => (
+                            <label key={valeur} className="popover-filtre__option">
+                              <input
+                                type="checkbox"
+                                checked={cochees.includes(valeur)}
+                                onChange={(event) => basculer(cle, valeur, event.target.checked)}
+                              />
+                              {valeur}
+                            </label>
+                          ))}
+                        </div>
                       </fieldset>
                     )}
                     {liste.length > 1 && (
                       <div className="popover-filtre__pied">
-                        <button type="button" onClick={() => appliquer(cle, liste)}>
+                        <button type="button" onClick={() => selectionnerTout(cle)}>
                           Tout sélectionner
                         </button>
-                        <button type="button" onClick={() => appliquer(cle, [])}>
+                        <button type="button" onClick={() => deselectionnerTout(cle)}>
                           Tout désélectionner
                         </button>
                       </div>

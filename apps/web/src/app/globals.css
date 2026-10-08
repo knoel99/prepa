@@ -134,10 +134,20 @@ a {
 .coque {
   display: grid;
   height: 100dvh;
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: var(--hauteur-barre) minmax(0, 1fr);
+  grid-template-areas:
+    "rail compte"
+    "contenu contenu";
+}
+
+/* Le rail et le compte deviennent les cases de la coque. */
+.coque__chrome {
+  display: contents;
 }
 
 .coque__contenu {
+  grid-area: contenu;
   min-width: 0;
   min-height: 0;
   max-width: 100%;
@@ -149,19 +159,33 @@ a {
   outline: none;
 }
 
-/* Barre supérieure sous 900 px. */
+/* Barre supérieure sous 900 px : navigation à gauche, compte à droite. */
 .rail {
+  grid-area: rail;
   display: flex;
   align-items: center;
   gap: 0.25rem;
   min-width: 0;
   height: var(--hauteur-barre);
-  padding: 0 var(--cadre-pad-x);
+  padding: 0 0.25rem 0 var(--cadre-pad-x);
   box-sizing: border-box;
   border-bottom: 1px solid var(--color-filet);
   background: var(--color-fond);
   overflow-x: auto;
   scrollbar-width: none;
+}
+
+.coque__compte {
+  grid-area: compte;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  height: var(--hauteur-barre);
+  padding-right: var(--cadre-pad-x);
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--color-filet);
+  background: var(--color-fond);
 }
 
 .rail::-webkit-scrollbar {
@@ -178,20 +202,13 @@ a {
   white-space: nowrap;
 }
 
-.rail__nav,
-.rail__bas {
+.rail__nav {
   display: flex;
   align-items: center;
   gap: 1px;
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.rail__bas {
-  margin-left: auto;
-  padding-left: 0.5rem;
-  border-left: 1px solid var(--color-filet);
 }
 
 .rail__lien {
@@ -220,9 +237,16 @@ a {
   font-weight: 500;
 }
 
-.rail__lien--compte {
-  color: var(--color-encre-douce);
-  font-weight: 500;
+/* Inscription : capsule, pour qu'elle se distingue de Connexion. */
+.rail__inscription {
+  min-height: 28px;
+  margin-left: 4px;
+  padding: 0 12px;
+  font-size: 12.5px;
+}
+
+.rail__inscription[aria-current] {
+  box-shadow: inset 0 0 0 2px var(--color-accent);
 }
 
 /* Petit téléphone : la marque cède sa place, « Catalogue » mène déjà à l'accueil. */
@@ -239,19 +263,32 @@ a {
 @media (min-width: 900px) {
   .coque {
     grid-template-columns: var(--largeur-rail) minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas:
+      "rail compte"
+      "rail contenu";
   }
 
   .rail {
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    height: 100dvh;
-    padding: clamp(1rem, 3vh, 1.25rem) 1rem;
+    height: auto;
+    min-height: 0;
+    align-self: stretch;
+    padding: clamp(0.75rem, 2vh, 1.25rem) 1rem;
     border-right: 1px solid var(--color-filet);
     border-bottom: 0;
     overflow-x: hidden;
     overflow-y: auto;
+  }
+
+  .coque__compte {
+    height: auto;
+    min-height: 52px;
+    gap: 0.25rem;
+    padding: 0.75rem clamp(1rem, 3vw, 1.75rem);
+    border-bottom: 1px solid var(--color-filet);
   }
 
   .rail__marque {
@@ -262,18 +299,9 @@ a {
     padding: 0 10px;
   }
 
-  .rail__nav,
-  .rail__bas {
+  .rail__nav {
     flex-direction: column;
     align-items: stretch;
-  }
-
-  .rail__bas {
-    margin-top: auto;
-    margin-left: 0;
-    padding: 0.75rem 0 0;
-    border-top: 1px solid var(--color-filet);
-    border-left: 0;
   }
 
   .rail__lien {
@@ -787,23 +815,75 @@ textarea.champ {
   z-index: 20;
   display: flex;
   flex-direction: column;
-  min-width: 13rem;
-  max-height: 20rem;
+  min-width: 16rem;
+  max-width: min(20rem, calc(100vw - 2rem));
+  max-height: min(20rem, calc(100dvh - var(--hauteur-barre) - 7.5rem));
   box-sizing: border-box;
+  overflow: hidden;
   border: 1px solid var(--color-filet);
   border-radius: 8px;
   background: var(--color-surface);
   box-shadow: var(--shadow-popover);
 }
 
+.popover-filtre__recherche {
+  display: block;
+  flex-shrink: 0;
+  padding: 8px 8px 0;
+}
+
+.popover-filtre__recherche input {
+  display: block;
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  border: 1px solid var(--color-filet);
+  border-radius: 6px;
+  background: var(--color-fond);
+  color: var(--color-encre);
+  font: inherit;
+  font-size: 16px;
+}
+
+.popover-filtre__recherche input:focus {
+  border-color: var(--color-accent);
+}
+
+@media (min-width: 640px) {
+  .popover-filtre__recherche input {
+    font-size: 12.5px;
+  }
+}
+
 .popover-filtre__liste {
+  display: flex;
+  flex-direction: column;
   min-height: 0;
-  flex: 1;
+  min-inline-size: 0;
+  flex: 1 1 auto;
   margin: 0;
-  padding: 4px 0;
+  padding: 0;
   border: 0;
+  overflow: hidden;
+}
+
+.popover-filtre__defilement {
+  min-height: 0;
+  max-height: min(14rem, calc(100dvh - var(--hauteur-barre) - 12rem));
+  padding: 4px 0;
   overflow-y: auto;
   overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-filet-fort) transparent;
+  scrollbar-gutter: stable;
+}
+
+.popover-filtre__vide {
+  margin: 0;
+  padding: 8px 12px 10px;
+  color: var(--color-gris);
+  font-size: 12.5px;
 }
 
 .popover-filtre__option {
@@ -914,6 +994,7 @@ textarea.champ {
   .popover-filtre {
     right: 0;
     min-width: 0;
+    max-width: none;
   }
 }
 
