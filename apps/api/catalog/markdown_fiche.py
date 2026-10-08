@@ -12,6 +12,7 @@ from pathlib import Path
 from django.conf import settings
 from django.core.exceptions import ImproperlyConfigured
 
+from .cache_markdown import cache_markdown
 from .document_store import (
     CleInvalide,
     DocumentIllisible,
@@ -67,6 +68,9 @@ def _lire_local(cle: str) -> str | None:
 def _lire_r2(cle: str) -> str | None:
     if variables_r2_manquantes():
         return None
+    trouve = cache_markdown.lire(cle)
+    if trouve is not None:
+        return trouve
     try:
         store = R2DocumentStore(
             bucket=settings.R2_BUCKET,
@@ -75,7 +79,7 @@ def _lire_r2(cle: str) -> str | None:
             secret_access_key=settings.R2_SECRET_ACCESS_KEY,
             presign_ttl=settings.R2_PRESIGN_TTL_SECONDS,
         )
-        return store.lire_texte(cle)
+        texte = store.lire_texte(cle)
     except (
         CleInvalide,
         DocumentIllisible,
@@ -85,3 +89,6 @@ def _lire_r2(cle: str) -> str | None:
         OSError,
     ):
         return None
+    if texte and texte.strip():
+        cache_markdown.ecrire(cle, texte)
+    return texte

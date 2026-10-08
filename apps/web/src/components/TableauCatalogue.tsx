@@ -54,7 +54,7 @@ function Tiret() {
 
 function LienPiece({ href, label }: { href: string; label: string }) {
   return (
-    <Link href={href} className="lien">
+    <Link href={href} prefetch={false} className="lien">
       {label}
     </Link>
   );
@@ -64,7 +64,7 @@ function CelluleCopie({ ep }: { ep: EpreuveList }) {
   const label = etiquetteCopieCommentee(ep);
   if (!label) return <Tiret />;
   return (
-    <Link href={`/epreuves/${ep.slug}`} className="pastille pastille--accent">
+    <Link href={`/epreuves/${ep.slug}`} prefetch={false} className="pastille pastille--accent">
       {label}
     </Link>
   );
@@ -82,6 +82,7 @@ function CelluleDiscussions({ slug, nombre }: { slug: string; nombre: number }) 
   return (
     <Link
       href={hrefDiscussions(slug)}
+      prefetch={false}
       className="lien tabular-nums"
       title={libelleNbFils(nombre)}
     >
@@ -142,6 +143,7 @@ function LigneEpreuve({ ep, nbFils }: { ep: EpreuveList; nbFils: number }) {
       <td className="catalogue__matiere">
         <Link
           href={`/epreuves/${ep.slug}`}
+          prefetch={false}
           className="catalogue__matiere-lien font-medium text-encre hover:underline"
           title={matiere}
         >

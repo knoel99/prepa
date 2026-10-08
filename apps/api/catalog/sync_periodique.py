@@ -12,6 +12,11 @@ suffit. Il n'y a pas de service cron, et pas d'appel en fin de
 Chaque worker gunicorn importerait le fil. ``pg_try_advisory_lock`` n'en
 laisse qu'un exécuter la commande. Les autres passent leur tour. Hors
 Postgres, le fil ne lance rien : le verrou n'existe pas.
+
+Le fil est lancé à l'import de ``wsgi.py``, mais le premier passage attend
+``DELAI_PREMIER_PASSAGE``. Charger boto3 et lister R2 pendant ce chargement
+prend le verrou d'import : le worker ne répond plus à ``/healthz`` et
+gunicorn le tue (``WORKER TIMEOUT``).
 """
 
 from __future__ import annotations
@@ -25,8 +30,12 @@ from django.core.management import call_command
 
 logger = logging.getLogger(__name__)
 
-# 15 minutes. Le premier passage a lieu au démarrage du worker, puis à ce rythme.
+# 15 minutes entre deux passages, une fois le worker en service.
 INTERVALLE_SECONDES = 15 * 60
+# Le worker finit d'importer, ouvre le port et répond à /healthz avant que
+# ce fil ne charge la commande. Au-dessus du délai de sonde Render (5 s),
+# en dessous du timeout gunicorn (60 s).
+DELAI_PREMIER_PASSAGE = 20
 # Couple stable, propre à cette commande. Pas une clé métier.
 _CLE_VERROU = (7482, 1081)
 
@@ -66,6 +75,11 @@ def passer_une_fois() -> None:
 
 
 def _boucle() -> None:
+    time.sleep(DELAI_PREMIER_PASSAGE)
+    _tourner()
+
+
+def _tourner() -> None:
     from django.db import connections
 
     while True:

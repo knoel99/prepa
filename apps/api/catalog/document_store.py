@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import os
 import re
+import threading
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -141,8 +142,44 @@ def parametres_r2() -> dict[str, str]:
     }
 
 
+# Un seul client par process. Le créer à chaque lecture (fiche Markdown)
+# laisse des pools urllib3 que glibc ne rend pas : la RSS monte jusqu'au
+# SIGKILL. Le client boto3 est thread-safe ; la création, non, d'où le verrou.
+_client_s3 = None
+_client_s3_identite: tuple[str, str, str] | None = None
+_verrou_client_s3 = threading.Lock()
+
+
 def client_s3(*, endpoint_url: str, access_key_id: str, secret_access_key: str):
-    """Client boto3 pointé sur un endpoint S3 compatible (R2 : région `auto`)."""
+    """Client boto3 partagé, pointé sur un endpoint S3 compatible (R2 : région `auto`).
+
+    Même triplet (endpoint, clé, secret) : le même objet. Un autre triplet
+    remplace le précédent. Il n'y en a donc jamais plus d'un dans le process.
+    """
+    global _client_s3, _client_s3_identite
+    identite = (endpoint_url, access_key_id, secret_access_key)
+    with _verrou_client_s3:
+        if _client_s3 is not None and _client_s3_identite == identite:
+            return _client_s3
+        client = _creer_client_s3(
+            endpoint_url=endpoint_url,
+            access_key_id=access_key_id,
+            secret_access_key=secret_access_key,
+        )
+        _client_s3 = client
+        _client_s3_identite = identite
+        return client
+
+
+def oublier_client_s3() -> None:
+    """Oublie le client partagé. Les tests s'en servent pour isoler un appel."""
+    global _client_s3, _client_s3_identite
+    with _verrou_client_s3:
+        _client_s3 = None
+        _client_s3_identite = None
+
+
+def _creer_client_s3(*, endpoint_url: str, access_key_id: str, secret_access_key: str):
     import boto3
     from botocore.config import Config
 
