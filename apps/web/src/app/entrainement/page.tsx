@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { BoutonNavigation } from "@/components/BoutonNavigation";
 import { dateCourte } from "@/lib/discussions";
 import {
   ETIQUETTE,
@@ -28,9 +27,9 @@ export default async function PageEntrainement() {
   const charge = session ? await chargerListe() : null;
 
   return (
-    <div className="mx-auto max-w-3xl px-6 py-12">
-      <h1 className="font-serif text-3xl tracking-tight">S&apos;entraîner</h1>
-      <p className="mt-4 max-w-xl border border-[#ededed] bg-[#fafafa] px-3 py-2 text-sm leading-relaxed">
+    <div className="cadre mx-auto max-w-3xl">
+      <h1 className="titre-page">S&apos;entraîner</h1>
+      <p className="mt-4 max-w-xl rounded-lg border border-filet bg-surface px-3 py-2 text-sm leading-relaxed">
         <strong>{ETIQUETTE}.</strong> Ces sujets ne sont pas des annales officielles. Le catalogue
         des sujets authentiques reste à part.
       </p>
@@ -38,24 +37,24 @@ export default async function PageEntrainement() {
         <>
           <FormulaireSujet />
           <section className="mt-12">
-            <h2 className="font-serif text-xl">Vos sujets inédits</h2>
+            <h2 className="titre-section">Vos sujets inédits</h2>
             {charge?.erreur ? (
-              <p className="mt-3 text-sm text-[#6b2d2d]" role="alert">
+              <p className="mt-3 text-sm text-danger" role="alert">
                 {charge.erreur}
               </p>
             ) : null}
             {charge && charge.sujets.length === 0 && !charge.erreur ? (
-              <p className="mt-3 text-sm text-neutral-600">Aucun sujet pour l&apos;instant.</p>
+              <p className="mt-3 text-sm text-gris">Aucun sujet pour l&apos;instant.</p>
             ) : null}
             {charge && charge.sujets.length > 0 ? (
-              <ul className="mt-4 divide-y divide-[#ededed] border-y border-[#ededed]">
+              <ul className="mt-4 divide-y divide-filet border-y border-filet">
                 {charge.sujets.map((sujet) => (
                   <li key={sujet.slug} className="py-3">
-                    <Link href={hrefPartie(sujet.slug, "sujet")} className="underline">
+                    <Link href={hrefPartie(sujet.slug, "sujet")} className="lien">
                       {libelleConcoursInedit(sujet.concours)} {libelleFiliere(sujet.filiere)}{" "}
                       {sujet.matiere} {sujet.annee}
                     </Link>
-                    <p className="mt-1 text-sm text-neutral-600">
+                    <p className="mt-1 text-sm text-gris">
                       {sujet.etiquette}
                       {sujet.theme ? ` — ${sujet.theme}` : ""} — {libelleMode(sujet.mode)} —{" "}
                       {dateCourte(sujet.cree_le)}
@@ -68,17 +67,17 @@ export default async function PageEntrainement() {
         </>
       ) : (
         <>
-          <p className="mt-4 max-w-xl text-neutral-600">
+          <p className="mt-4 max-w-xl text-gris">
             La génération est liée au compte, pour retrouver le sujet ensuite. La lecture du
             catalogue, elle, reste ouverte.
           </p>
           <div className="mt-8 flex flex-wrap gap-2">
-            <BoutonNavigation href="/compte/connexion?ensuite=/entrainement">
+            <Link href="/compte/connexion?ensuite=/entrainement" className="bouton">
               Connexion
-            </BoutonNavigation>
-            <BoutonNavigation href="/compte/inscription?ensuite=/entrainement">
+            </Link>
+            <Link href="/compte/inscription?ensuite=/entrainement" className="bouton">
               Inscription
-            </BoutonNavigation>
+            </Link>
           </div>
         </>
       )}

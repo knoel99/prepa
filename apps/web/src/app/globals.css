@@ -1,21 +1,83 @@
 @import "tailwindcss";
 @import "katex/dist/katex.min.css";
 
-/* Consultation : fond blanc, texte noir, peu de chrome. */
-
+/*
+ * Tokens sémantiques (docs/design/experiential-rea.md, §13).
+ * Chaque --color-x de @theme donne bg-x, text-x, border-x.
+ * Aucune couleur en dur dans les composants : un mode sombre se posera
+ * plus tard dans un seul bloc prefers-color-scheme qui redéfinit ces tokens.
+ */
 @theme {
+  /* Point en attente d'arbitrage (police Geist) : c'est ce token qui basculera. */
   --font-sans: system-ui, ui-sans-serif, "Segoe UI", Helvetica, Arial, sans-serif;
-  --font-display: ui-serif, Georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  /* Prose de copie seulement. */
+  --font-display: ui-serif, Georgia, "Times New Roman", serif;
 
-  --color-encre: #1a1a1a;
-  --color-craie: #1a1a1a;
-  --color-brume: #5f5f5f;
-  --color-plume: #1a1a1a;
-  --color-papier: #ffffff;
+  --color-fond: #fafafa;
+  --color-surface: #ffffff;
+  --color-surface-douce: #f5f5f5;
+  --color-survol: #efefef;
+  --color-presse: #f1f1f1;
+
+  --color-filet: #ededed;
+  --color-filet-fort: #e0e0e0;
+  --color-filet-focus: #bdbdbd;
+
+  --color-encre: #0a0a0a;
+  --color-encre-douce: rgb(10 10 10 / 0.66);
+  /* Texte secondaire : ≥ 4,5:1 sur fond, surface, surface douce et survol. */
+  --color-gris: #6b6b6b;
+  /* Non-texte uniquement (chevrons, loupe, icônes). */
+  --color-gris-pale: #8f8f8f;
+
+  /* Bordures, icônes, anneaux de focus. */
+  --color-accent: #168a49;
+  /* Texte sur accent-doux, ou fond sous un texte blanc. */
+  --color-accent-encre: #13793f;
+  --color-accent-doux: #eafaf0;
+  --color-accent-filet: rgb(22 138 73 / 0.4);
+
+  /* Sélection des blocs de la copie (et rien d'autre). */
   --color-sanguine: #6b2d2d;
-  --color-corail: #6b2d2d;
-  --color-menthe: #1a1a1a;
+  --color-sanguine-doux: #f3eaea;
+  --color-danger: #b42318;
+
+  --shadow-popover: 0 6px 20px rgb(20 20 18 / 0.08);
+  --shadow-overlay: 0 18px 50px rgb(20 20 18 / 0.14);
+
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-sortie: cubic-bezier(0, 0, 0.2, 1);
+}
+
+/*
+ * Un seul seuil pour la coque : 900 px. En dessous, barre supérieure ;
+ * à partir de 900 px, rail à gauche. Les règles « max » s'arrêtent à
+ * 899.98px : aucune largeur n'est dans les deux cas, ni dans aucun.
+ */
+:root {
+  --largeur-rail: 0px;
+  --hauteur-barre: 48px;
+  --cadre-pad-x: clamp(1rem, 3vw, 1.75rem);
+  --cadre-pad-y: clamp(1.25rem, 4vh, 1.875rem);
+  --duree-rapide: 150ms;
+  --duree-rail: 160ms;
+  --transition-couleurs: color var(--duree-rapide) var(--ease-standard),
+    background-color var(--duree-rapide) var(--ease-standard),
+    border-color var(--duree-rapide) var(--ease-standard);
+}
+
+@media (min-width: 900px) {
+  :root {
+    --largeur-rail: 208px;
+    --hauteur-barre: 0px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --largeur-rail: 240px;
+  }
 }
 
 html {
@@ -23,11 +85,13 @@ html {
 }
 
 body {
-  background: #fff;
-  color: #1a1a1a;
+  background: var(--color-fond);
+  color: var(--color-encre);
   font-family: var(--font-sans);
-  font-size: 1.05rem;
-  line-height: 1.65;
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
 }
 
 a {
@@ -38,33 +102,1270 @@ a {
   font-family: var(--font-mono);
 }
 
-.feuille {
-  margin-top: 1.5rem;
+/* Un seul anneau de focus, partout. Les champs gardent en plus leur bordure accent. */
+:where(a, button, [role="tab"], summary, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
-.segments {
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}
+
+/* ---------------------------------------------------------------- Coque */
+
+.evitement {
+  position: absolute;
+  top: -100px;
+  left: 8px;
+  z-index: 60;
+}
+
+.evitement:focus {
+  position: fixed;
+  top: 8px;
+}
+
+.coque {
+  display: grid;
+  height: 100dvh;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: var(--hauteur-barre) minmax(0, 1fr);
+  grid-template-areas:
+    "rail compte"
+    "contenu contenu";
+}
+
+/* Le rail et le compte deviennent les cases de la coque. */
+.coque__chrome {
+  display: contents;
+}
+
+.coque__contenu {
+  grid-area: contenu;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  overflow-y: auto;
+  background: var(--color-fond);
+}
+
+.coque__contenu:focus {
+  outline: none;
+}
+
+/* Barre supérieure sous 900 px : navigation à gauche, compte à droite. */
+.rail {
+  grid-area: rail;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+  height: var(--hauteur-barre);
+  padding: 0 0.25rem 0 var(--cadre-pad-x);
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--color-filet);
+  background: var(--color-fond);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.coque__compte {
+  grid-area: compte;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  height: var(--hauteur-barre);
+  padding-right: var(--cadre-pad-x);
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--color-filet);
+  background: var(--color-fond);
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+.rail__marque {
+  flex-shrink: 0;
+  margin-right: 0.5rem;
+  color: var(--color-encre);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.rail__nav {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rail__lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  border-radius: 6px;
+  color: var(--color-gris);
+  font-size: 13px;
+  line-height: 1.5;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: var(--transition-couleurs);
+}
+
+.rail__lien:hover {
+  background: var(--color-survol);
+  color: var(--color-encre);
+}
+
+.rail__lien[aria-current] {
+  background: var(--color-accent-doux);
+  color: var(--color-accent-encre);
+  font-weight: 500;
+}
+
+/* Inscription : capsule, pour qu'elle se distingue de Connexion. */
+.rail__inscription {
+  min-height: 28px;
+  margin-left: 4px;
+  padding: 0 12px;
+  font-size: 12.5px;
+}
+
+.rail__inscription[aria-current] {
+  box-shadow: inset 0 0 0 2px var(--color-accent);
+}
+
+/* Petit téléphone : la marque cède sa place, « Catalogue » mène déjà à l'accueil. */
+@media (max-width: 479.98px) {
+  .rail__marque {
+    display: none;
+  }
+
+  .rail__lien {
+    padding: 0 8px;
+  }
+}
+
+@media (min-width: 900px) {
+  .coque {
+    grid-template-columns: var(--largeur-rail) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas:
+      "rail compte"
+      "rail contenu";
+  }
+
+  .rail {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    height: auto;
+    min-height: 0;
+    align-self: stretch;
+    padding: clamp(0.75rem, 2vh, 1.25rem) 1rem;
+    border-right: 1px solid var(--color-filet);
+    border-bottom: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .coque__compte {
+    height: auto;
+    min-height: 52px;
+    gap: 0.25rem;
+    padding: 0.75rem clamp(1rem, 3vw, 1.75rem);
+    border-bottom: 1px solid var(--color-filet);
+  }
+
+  .rail__marque {
+    display: flex;
+    align-items: center;
+    min-height: 30px;
+    margin: 0 0 1rem;
+    padding: 0 10px;
+  }
+
+  .rail__nav {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .rail__lien {
+    display: flex;
+    min-height: 34px;
+    padding: 7px 10px;
+  }
+}
+
+/* Cadre de contenu : marges fluides, mêmes valeurs sur toutes les pages. */
+.cadre {
+  box-sizing: border-box;
+  padding: var(--cadre-pad-y) var(--cadre-pad-x);
+}
+
+.titre-page {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+}
+
+.titre-section {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.texte-aide {
+  color: var(--color-gris);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.texte-erreur {
+  color: var(--color-danger);
+  font-size: 13px;
+}
+
+.texte-info {
+  color: var(--color-accent-encre);
+  font-size: 13px;
+}
+
+.surface {
+  border: 1px solid var(--color-filet);
+  border-radius: 8px;
+  background: var(--color-surface);
+}
+
+/* ------------------------------------------------------------- Boutons */
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 36px;
+  padding: 0 0.75rem;
+  box-sizing: border-box;
+  border: 1px solid var(--color-filet-fort);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-encre);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: var(--transition-couleurs);
+}
+
+@media (min-width: 640px) {
+  .bouton {
+    min-height: 30px;
+  }
+}
+
+.bouton:hover {
+  background: var(--color-survol);
+}
+
+.bouton--large {
+  width: 100%;
+  min-height: 40px;
+  font-size: 14px;
+}
+
+.bouton--valide {
+  border-color: var(--color-accent-filet);
+  color: var(--color-accent-encre);
+}
+
+.bouton--erreur {
+  color: var(--color-danger);
+}
+
+/* Action primaire : capsule noire, seulement là où l'on agit. */
+.capsule {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.75rem;
+  padding: 0.15rem 0.8rem;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-encre);
+  color: #fff;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: var(--transition-couleurs);
+}
+
+.capsule:hover {
+  background: #262626;
+  color: #fff;
+}
+
+.capsule--large {
+  width: 100%;
+  min-height: 40px;
+  font-size: 14px;
+}
+
+.bouton:disabled,
+.capsule:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Lien discret souligné d'un filet. */
+.lien {
+  text-decoration: underline;
+  text-decoration-color: var(--color-filet-fort);
+  text-underline-offset: 2px;
+  transition: var(--transition-couleurs);
+}
+
+.lien:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Contrôle segmenté : onglets, Lecture/Source, Toutes/Avec corrigé. */
+.selecteur {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  min-height: 30px;
+  padding: 2px;
+  box-sizing: border-box;
+  border: 1px solid var(--color-filet);
+  border-radius: 8px;
+  background: var(--color-surface);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.selecteur::-webkit-scrollbar {
+  display: none;
+}
+
+.selecteur__option {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-gris);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 200ms var(--ease-standard), background-color 200ms var(--ease-standard);
+}
+
+@media (min-width: 640px) {
+  .selecteur__option {
+    padding: 0 14px;
+  }
+}
+
+.selecteur__option:hover {
+  color: var(--color-encre);
+}
+
+.selecteur__option[aria-pressed="true"],
+.selecteur__option[aria-selected="true"],
+.selecteur__option[aria-current="page"] {
+  background: var(--color-encre);
+  color: #fff;
+}
+
+/* Pastilles de statut (19 px). */
+.pastille {
+  display: inline-flex;
+  align-items: center;
+  min-height: 19px;
+  padding: 1px 6px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pastille--accent {
+  background: var(--color-accent-doux);
+  color: var(--color-accent-encre);
+}
+
+.pastille--neutre {
+  background: var(--color-surface-douce);
+  color: var(--color-gris);
+}
+
+.pastille--pleine {
+  padding-inline: 8px;
+  background: var(--color-accent-encre);
+  color: #fff;
+}
+
+a.pastille:hover {
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------- Champs */
+
+.champ {
+  display: block;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  border: 1px solid var(--color-filet-fort);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-encre);
+  font: inherit;
+  /* 16 px au téléphone : iOS ne zoome pas sur le champ. */
+  font-size: 16px;
+  transition: var(--transition-couleurs);
+}
+
+textarea.champ {
+  padding-block: 0.5rem;
+  line-height: 1.45;
+}
+
+.champ::placeholder {
+  color: var(--color-gris);
+}
+
+.champ:focus {
+  border-color: var(--color-accent);
+}
+
+@media (min-width: 640px) {
+  .champ {
+    font-size: 14px;
+  }
+}
+
+.champ-groupe {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.champ-groupe__libelle {
+  color: var(--color-encre);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+/* Séparateur « ou » entre fournisseurs et e-mail. */
+.separateur {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+  color: var(--color-gris);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.separateur::before,
+.separateur::after {
+  flex: 1;
+  height: 1px;
+  background: var(--color-filet);
+  content: "";
+}
+
+/* Carte formulaire (connexion, inscription). */
+.carte-formulaire {
+  width: min(400px, 100%);
+  margin-inline: auto;
+}
+
+.carte-formulaire__entete {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--color-filet);
+}
+
+.carte-formulaire__corps {
+  padding: 1.5rem;
+}
+
+@media (max-width: 639.98px) {
+  .carte-formulaire__entete {
+    padding: 0.875rem 1rem;
+  }
+
+  .carte-formulaire__corps {
+    padding: 1rem;
+  }
+}
+
+.fournisseurs {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+/* -------------------------------------------------- Barre d'outils du catalogue */
+
+.barre {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.barre__rangee {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
-  border-bottom: 1px solid #e6e6e6;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-.segments__btn {
-  margin-bottom: -1px;
+.barre__filtres {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.barre__compteur {
+  margin-left: auto;
+  color: var(--color-gris);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.barre__effacer {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 30px;
+  padding: 0 4px;
   border: 0;
-  border-bottom: 2px solid transparent;
   background: transparent;
-  padding: 0.55rem 0;
-  color: #5f5f5f;
+  color: var(--color-gris);
   font: inherit;
-  text-decoration: none;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: var(--transition-couleurs);
+}
+
+.barre__effacer:hover {
+  color: var(--color-encre);
+}
+
+.barre .barre__bascule {
+  display: none;
+}
+
+.barre__selecteur {
+  margin-left: auto;
+}
+
+.recherche-zone {
+  position: relative;
+  display: block;
+  flex: 1 1 11rem;
+  min-width: 11rem;
+  max-width: 20rem;
+}
+
+.recherche-zone__loupe {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  color: var(--color-gris-pale);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.recherche {
+  display: block;
+  width: 100%;
+  height: 34px;
+  padding: 0 12px 0 36px;
+  box-sizing: border-box;
+  border: 1px solid var(--color-filet);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-encre);
+  font: inherit;
+  font-size: 16px;
+  transition: var(--transition-couleurs);
+}
+
+@media (min-width: 640px) {
+  .recherche {
+    font-size: 13px;
+  }
+}
+
+.recherche::placeholder {
+  color: var(--color-gris);
+}
+
+.recherche:focus {
+  border-color: var(--color-accent);
+}
+
+.filtre-zone {
+  position: relative;
+}
+
+.filtre {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border: 1px solid var(--color-filet);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-encre-douce);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: var(--transition-couleurs);
+}
+
+.filtre:hover,
+.filtre[aria-expanded="true"] {
+  border-color: var(--color-filet-fort);
+  color: var(--color-encre);
+}
+
+.filtre--actif,
+.filtre--actif:hover,
+.filtre--actif[aria-expanded="true"] {
+  border-color: var(--color-accent-filet);
+  background: var(--color-accent-doux);
+  color: var(--color-accent-encre);
+}
+
+.filtre__compte {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.filtre__chevron {
+  color: var(--color-gris-pale);
+  transition: transform var(--duree-rapide) var(--ease-standard);
+}
+
+.filtre--actif .filtre__chevron {
+  color: currentColor;
+}
+
+.filtre[aria-expanded="true"] .filtre__chevron {
+  transform: rotate(180deg);
+}
+
+.popover-filtre {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  min-width: 16rem;
+  max-width: min(20rem, calc(100vw - 2rem));
+  max-height: min(20rem, calc(100dvh - var(--hauteur-barre) - 7.5rem));
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid var(--color-filet);
+  border-radius: 8px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-popover);
+}
+
+.popover-filtre__recherche {
+  display: block;
+  flex-shrink: 0;
+  padding: 8px 8px 0;
+}
+
+.popover-filtre__recherche input {
+  display: block;
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  border: 1px solid var(--color-filet);
+  border-radius: 6px;
+  background: var(--color-fond);
+  color: var(--color-encre);
+  font: inherit;
+  font-size: 16px;
+}
+
+.popover-filtre__recherche input:focus {
+  border-color: var(--color-accent);
+}
+
+@media (min-width: 640px) {
+  .popover-filtre__recherche input {
+    font-size: 12.5px;
+  }
+}
+
+.popover-filtre__liste {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-inline-size: 0;
+  flex: 1 1 auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+}
+
+.popover-filtre__defilement {
+  min-height: 0;
+  max-height: min(14rem, calc(100dvh - var(--hauteur-barre) - 12rem));
+  padding: 4px 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-filet-fort) transparent;
+  scrollbar-gutter: stable;
+}
+
+.popover-filtre__vide {
+  margin: 0;
+  padding: 8px 12px 10px;
+  color: var(--color-gris);
+  font-size: 12.5px;
+}
+
+.popover-filtre__option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 6px 12px;
+  box-sizing: border-box;
+  color: var(--color-encre-douce);
+  font-size: 12.5px;
+  line-height: 1.3;
   cursor: pointer;
 }
 
-.segments__btn[aria-selected="true"],
-.segments__btn[aria-pressed="true"] {
-  border-bottom-color: #1a1a1a;
-  color: #1a1a1a;
+.popover-filtre__option:hover {
+  background: var(--color-survol);
+}
+
+.popover-filtre__option:has(input:checked) {
+  color: var(--color-encre);
+}
+
+.popover-filtre__option input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--color-accent-encre);
+}
+
+.popover-filtre__pied {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  padding: 6px 12px;
+  border-top: 1px solid var(--color-filet);
+}
+
+.popover-filtre__pied button {
+  min-height: 24px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--color-gris);
+  font: inherit;
+  font-size: 12.5px;
+  text-decoration: underline;
+  text-decoration-color: var(--color-filet-fort);
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.popover-filtre__pied button:hover {
+  color: var(--color-encre);
+}
+
+.tag-recherche {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding-right: 0;
+}
+
+.tag-recherche button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  margin: -3px 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/*
+ * Au téléphone (< 640 px) : recherche et bouton « Filtres » sur une ligne,
+ * pastilles masquées jusqu'au clic. Les popovers prennent toute la largeur.
+ */
+@media (max-width: 639.98px) {
+  .barre .barre__bascule {
+    display: inline-flex;
+  }
+
+  .barre[data-filtres="replies"] .filtre-zone,
+  .barre[data-filtres="replies"] .barre__effacer,
+  .barre[data-filtres="replies"] .barre__selecteur {
+    display: none;
+  }
+
+  .barre__selecteur {
+    margin-left: 0;
+  }
+
+  .barre__filtres {
+    position: relative;
+  }
+
+  .filtre-zone {
+    position: static;
+  }
+
+  .popover-filtre {
+    right: 0;
+    min-width: 0;
+    max-width: none;
+  }
+}
+
+/* ---------------------------------------------------------------- Catalogue */
+
+/*
+ * Catalogue : un seul tableau, au téléphone comme au bureau.
+ * Aucune colonne n'est figée : en-têtes et cellules défilent ensemble.
+ * Matière serre le nom jusqu'à 224 px : les noms courants tiennent en entier.
+ * Densité (arbitrage en attente, #118) : `data-densite="compacte"` garde les
+ * lignes et les groupes à ~27 px ; `aeree` les passe à ~40 et 32 px.
+ * Les liens restent des cibles d'au moins 24 px (WCAG 2.5.8).
+ */
+.catalogue {
+  --cat-matiere: 224px;
+  --cat-annee: 48px;
+  --cat-sujet: 56px;
+  --cat-copie: 84px;
+  --cat-rapport: 124px;
+  --cat-discussions: 104px;
+  --cat-pad-y: 0.3125rem;
+  --cat-pad-x: 0.375rem;
+  --cat-groupe-pad-y: var(--cat-pad-y);
+  overscroll-behavior-x: contain;
+  scrollbar-gutter: stable;
+}
+
+.catalogue[data-densite="aeree"] {
+  --cat-pad-y: 0.625rem;
+  --cat-pad-x: 0.75rem;
+  --cat-groupe-pad-y: 0.375rem;
+}
+
+.catalogue__table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: auto;
+  font-size: 13px;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.catalogue[data-densite="aeree"] .catalogue__table {
+  line-height: 1.5;
+}
+
+.catalogue__table th,
+.catalogue__table td {
+  box-sizing: border-box;
+  padding: var(--cat-pad-y) var(--cat-pad-x);
+  vertical-align: middle;
+  border-bottom: 1px solid var(--color-filet);
+  background-clip: padding-box;
+}
+
+/*
+ * width: 1% : Filière et Matière restent à la largeur du texte, même si
+ * le tableau occupe tout le cadre. Le surplus va à Rapport du jury (largeur
+ * auto) ; Discussions, en dernier, garde une largeur fixe.
+ */
+col.catalogue__filiere,
+.catalogue__filiere {
+  width: 1%;
+  max-width: max-content;
+  white-space: nowrap;
+}
+
+col.catalogue__matiere,
+.catalogue__matiere {
+  width: 1%;
+  max-width: var(--cat-matiere);
+}
+
+.catalogue__matiere-lien {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.catalogue__prefixe {
+  display: none;
+  color: var(--color-gris);
+  font-weight: 400;
+}
+
+col.catalogue__annee,
+.catalogue__annee {
+  width: var(--cat-annee);
+  min-width: var(--cat-annee);
+  max-width: var(--cat-annee);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+col.catalogue__sujet,
+.catalogue__sujet {
+  width: var(--cat-sujet);
+  min-width: var(--cat-sujet);
+}
+
+col.catalogue__copie,
+.catalogue__copie {
+  width: var(--cat-copie);
+  min-width: var(--cat-copie);
+}
+
+col.catalogue__rapport,
+.catalogue__rapport {
+  width: auto;
+  min-width: var(--cat-rapport);
+}
+
+col.catalogue__discussions,
+.catalogue__discussions {
+  width: var(--cat-discussions);
+  min-width: var(--cat-discussions);
+}
+
+.catalogue__sujet,
+.catalogue__rapport,
+.catalogue__copie,
+.catalogue__discussions {
+  white-space: nowrap;
+}
+
+.catalogue__entete {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-block: 10px !important;
+  background-color: var(--color-surface);
+  box-shadow: 0 1px 0 var(--color-filet);
+  color: var(--color-encre);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.catalogue__table > thead th:last-child,
+.catalogue__ligne > td:last-child {
+  padding-right: 1rem;
+}
+
+.catalogue__table > thead th:first-child,
+.catalogue__ligne > td:first-child {
+  padding-left: 0.75rem;
+}
+
+.catalogue__ligne {
+  background: var(--color-surface);
+  transition: background-color var(--duree-rapide) var(--ease-standard);
+}
+
+.catalogue__ligne:hover {
+  background: var(--color-survol);
+}
+
+td.catalogue__annee {
+  color: var(--color-encre);
+}
+
+.catalogue__vide {
+  color: var(--color-gris);
+}
+
+/* Spécificité de `.catalogue__table th` : sans elle, le padding des cellules
+ * s'ajoutait à celui du libellé. */
+.catalogue__table .catalogue__groupe-cellule {
+  padding: 0;
+  background: color-mix(in srgb, var(--color-surface-douce) 60%, var(--color-surface));
+  font-weight: normal;
+}
+
+.catalogue__groupe-bouton {
+  display: flex;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--color-encre);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.catalogue__groupe-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  max-width: 100%;
+  padding: var(--cat-groupe-pad-y) 1rem var(--cat-groupe-pad-y) 0.75rem;
+  font-weight: 600;
+}
+
+.catalogue__groupe-chevron {
+  color: var(--color-gris-pale);
+  transition: transform var(--duree-rapide) var(--ease-standard);
+}
+
+.catalogue__groupe-bouton[aria-expanded="false"] .catalogue__groupe-chevron {
+  transform: rotate(-90deg);
+}
+
+.catalogue__groupe-nombre {
+  color: var(--color-gris);
+  font-size: 12px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.catalogue__groupe--vedette .catalogue__groupe-label {
+  color: var(--color-accent-encre);
+}
+
+.catalogue__etat-vide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 3rem 1rem;
+  color: var(--color-gris);
+  font-size: 13px;
+  text-align: center;
+}
+
+/*
+ * Au téléphone : Matière (filière en préfixe), Année et Corrigés.
+ * Filière, Sujet, Rapport et Discussions restent dans la fiche.
+ */
+@media (max-width: 639.98px) {
+  .catalogue__filiere,
+  .catalogue__sujet,
+  .catalogue__rapport,
+  .catalogue__discussions {
+    display: none;
+  }
+
+  col.catalogue__matiere,
+  .catalogue__matiere {
+    width: auto;
+    max-width: none;
+  }
+
+  .catalogue__matiere-lien {
+    max-width: calc(100vw - 13rem);
+  }
+
+  .catalogue__prefixe {
+    display: inline;
+  }
+}
+
+/* ------------------------------------------------------------------ Fiche */
+
+.fiche {
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+.fiche__marge {
+  display: none;
+}
+
+/*
+ * Copie en vue Lecture, à partir de 1280 px : le sommaire occupe une vraie
+ * colonne de la grille de la fiche, à droite du rail (plus de `fixed`).
+ */
+@media (min-width: 1280px) {
+  .fiche--avec-marge {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 48rem);
+    column-gap: 1.5rem;
+    max-width: calc(14rem + 1.5rem + 48rem);
+  }
+
+  .fiche--avec-marge > .fiche__marge {
+    display: block;
+  }
+
+  /* Avant hydratation : pas de bouton « Sommaire » quand la marge l'accueille. */
+  .fiche--avec-marge .sommaire-barre {
+    display: none;
+  }
+}
+
+.fil-ariane {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  color: var(--color-gris);
+  font-size: 12.5px;
+  list-style: none;
+}
+
+.fil-ariane li + li::before {
+  margin-right: 0.25rem;
+  color: var(--color-gris);
+  content: "/";
+  content: "/" / "";
+}
+
+.fiche__entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-top: 0.5rem;
+}
+
+.fiche__titre {
+  min-width: 0;
+}
+
+.fiche__pastilles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0.5rem 0 0;
+}
+
+.fiche__actions,
+.voisines {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.fil-ariane a {
+  text-decoration: none;
+}
+
+.fil-ariane a:hover {
+  color: var(--color-encre);
+  text-decoration: underline;
+}
+
+.barre-document {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.barre-document__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.feuille {
+  padding: 1.5rem;
+}
+
+@media (max-width: 639.98px) {
+  .feuille {
+    padding: 1rem;
+  }
 }
 
 /* Plusieurs corrigés : pastilles-liens sous l'onglet, une ligne qui passe à la ligne. */
@@ -73,16 +1374,13 @@ a {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 0.75rem;
-  margin-top: 1rem;
+  margin: 0 0 0.75rem;
 }
 
 .choix-corriges__titre {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #8a8a8a;
+  color: var(--color-gris);
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .choix-corriges__liste {
@@ -100,103 +1398,37 @@ a {
   gap: 0.375rem;
   min-height: 1.75rem;
   padding: 0.125rem 0.625rem;
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--color-filet-fort);
   border-radius: 999px;
-  background: #fff;
-  color: #3f3f3f;
+  background: var(--color-surface);
+  color: var(--color-encre-douce);
   font-size: 13px;
   text-decoration: none;
   white-space: nowrap;
+  transition: var(--transition-couleurs);
 }
 
 .choix-corriges__lien:hover {
-  border-color: #0a0a0a;
+  border-color: var(--color-encre);
 }
 
 .choix-corriges__lien[aria-current="page"] {
-  border-color: #0a0a0a;
-  background: #0a0a0a;
+  border-color: var(--color-encre);
+  background: var(--color-encre);
   color: #fff;
 }
 
 .choix-corriges__pdf {
   font-family: var(--font-mono);
   font-size: 10px;
-  color: #8a8a8a;
+  color: var(--color-gris);
 }
 
 .choix-corriges__lien[aria-current="page"] .choix-corriges__pdf {
-  color: #c4c4c4;
-}
-
-.btn {
-  border: 1px solid #d4d4d4;
-  background: #fff;
-  padding: 0.35rem 0.7rem;
-  font: inherit;
-  font-size: 0.9rem;
-  cursor: pointer;
-}
-
-.btn:hover {
-  border-color: #1a1a1a;
-}
-
-/* Action primaire : capsule noire, seulement là où l'on agit. */
-.capsule {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 1.75rem;
-  padding: 0.15rem 0.8rem;
-  border: 0;
-  border-radius: 999px;
-  background: #0a0a0a;
-  color: #fff;
-  font-size: 12.5px;
-  font-weight: 600;
-  line-height: 1.2;
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.capsule:hover {
-  background: #262626;
   color: #fff;
 }
 
-.capsule:focus-visible {
-  outline: 2px solid #168a49;
-  outline-offset: 2px;
-}
-
-.btn-entete {
-  min-height: 2.75rem;
-  padding: 0.45rem 0.9rem;
-  white-space: nowrap;
-  color: #1a1a1a;
-}
-
-.entete-compte {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.5rem;
-  margin-left: auto;
-}
-
-.entete-compte form {
-  margin: 0;
-}
-
-.fournisseurs {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.75rem;
-  margin-top: 1rem;
-}
+/* ------------------------------------------------------------------ Copie */
 
 /*
  * Hiérarchie figée, hors de toute media query.
@@ -222,6 +1454,15 @@ a {
   font-size: 1.0625rem;
   font-weight: 600;
   line-height: 1.4;
+}
+
+/* Le `#` du Markdown : titre du document, pas un second h1 de page. */
+.copie-prose .document__titre {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 .copie-prose a {
@@ -272,17 +1513,17 @@ a {
  */
 @media (hover: hover) {
   .copie-prose [data-bloc]:hover {
-    background: #f7f7f7;
+    background: var(--color-surface-douce);
   }
 }
 
 .copie-prose [data-bloc][data-selectionne="true"] {
-  background: #f3eaea;
-  box-shadow: inset 3px 0 0 #6b2d2d;
+  background: var(--color-sanguine-doux);
+  box-shadow: inset 3px 0 0 var(--color-sanguine);
 }
 
 .copie-prose [data-bloc]:focus-visible {
-  outline: 2px solid #6b2d2d;
+  outline: 2px solid var(--color-sanguine);
   outline-offset: 2px;
 }
 
@@ -356,6 +1597,7 @@ a {
  * en gris moyen sur fond blanc, sans rouge.
  */
 .copie-prose .katex-error {
+  /* Même valeur que GRIS_ERREUR (lib/htmlCopie.ts), posée aussi en style inline par KaTeX. */
   color: #6b6b6b;
   background: transparent;
   font-family: var(--font-mono);
@@ -398,191 +1640,23 @@ a {
 }
 
 /*
- * Catalogue : un seul tableau, au téléphone comme au bureau.
- * Aucune colonne n'est figée : en-têtes et cellules défilent ensemble.
- * Filière serre le sigle. Matière serre le nom jusqu'à 224 px : les noms
- * courants tiennent en entier, le slug
- * modelisation-de-systemes-physiques-ou-chimiques (qui forçait ~325 px)
- * est coupé. Année, Sujet, Corrigés, Rapport du jury et Discussions gardent
- * au moins la largeur de leur libellé.
- * Compact : lignes et en-têtes de groupe à ~27 px (33 et 49 avant),
- * colonnes de pièces serrées sur leur libellé. Les liens restent des
- * cibles d'au moins 24 px (WCAG 2.5.8).
- */
-.catalogue {
-  --cat-matiere: 224px;
-  --cat-annee: 48px;
-  --cat-sujet: 56px;
-  --cat-copie: 76px;
-  --cat-rapport: 124px;
-  --cat-discussions: 104px;
-  --cat-pad-y: 0.3125rem;
-  --cat-pad-x: 0.375rem;
-  overscroll-behavior-x: contain;
-}
-
-.catalogue__table {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  table-layout: auto;
-  font-size: 13px;
-  line-height: 1.2;
-  text-align: left;
-}
-
-.catalogue__table th,
-.catalogue__table td {
-  box-sizing: border-box;
-  padding: var(--cat-pad-y) var(--cat-pad-x);
-  vertical-align: middle;
-  border-bottom: 1px solid #ededed;
-  background-clip: padding-box;
-}
-
-/*
- * width: 1% : Filière et Matière restent à la largeur du texte, même si
- * le tableau occupe tout le cadre. Le surplus va à Rapport du jury (largeur
- * auto) ; Discussions, en dernier, garde une largeur fixe.
- * Matière est plafonnée : au-delà, le lien est coupé.
- */
-col.catalogue__filiere,
-.catalogue__filiere {
-  width: 1%;
-  max-width: max-content;
-  white-space: nowrap;
-}
-
-col.catalogue__matiere,
-.catalogue__matiere {
-  width: 1%;
-  max-width: var(--cat-matiere);
-}
-
-.catalogue__matiere-lien {
-  display: inline-block;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  vertical-align: bottom;
-}
-
-col.catalogue__annee,
-.catalogue__annee {
-  width: var(--cat-annee);
-  min-width: var(--cat-annee);
-  max-width: var(--cat-annee);
-}
-
-col.catalogue__sujet,
-.catalogue__sujet {
-  width: var(--cat-sujet);
-  min-width: var(--cat-sujet);
-}
-
-col.catalogue__copie,
-.catalogue__copie {
-  width: var(--cat-copie);
-  min-width: var(--cat-copie);
-}
-
-col.catalogue__rapport,
-.catalogue__rapport {
-  width: auto;
-  min-width: var(--cat-rapport);
-}
-
-col.catalogue__discussions,
-.catalogue__discussions {
-  width: var(--cat-discussions);
-  min-width: var(--cat-discussions);
-}
-
-.catalogue__sujet,
-.catalogue__rapport,
-.catalogue__copie,
-.catalogue__discussions {
-  white-space: nowrap;
-}
-
-.catalogue__entete {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  background-color: #fff;
-  box-shadow: 0 1px 0 #ededed;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #8a8a8a;
-  white-space: nowrap;
-}
-
-.catalogue__table > thead th:last-child,
-.catalogue__ligne > td:last-child {
-  padding-right: 1rem;
-}
-
-.catalogue__ligne {
-  background: #fff;
-}
-
-.catalogue__ligne:hover {
-  background: #efefef;
-}
-
-td.catalogue__annee {
-  font-variant-numeric: tabular-nums;
-  color: #0a0a0a;
-}
-
-/* Spécificité de `.catalogue__table th` : sans elle, le padding des cellules
- * s'ajoutait à celui du libellé (ligne de groupe à 49 px). */
-.catalogue__table .catalogue__groupe-cellule {
-  padding: 0;
-  background: #fafafa;
-  font-weight: normal;
-}
-
-.catalogue__groupe--vive .catalogue__groupe-cellule {
-  background: #eafaf0;
-}
-
-.catalogue__groupe-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  width: max-content;
-  max-width: 100%;
-  padding: var(--cat-pad-y) 0.75rem;
-  background: #fafafa;
-}
-
-.catalogue__groupe--vive .catalogue__groupe-label {
-  background: #eafaf0;
-}
-
-/*
  * Question sur la sélection (issue #88). La barre est fixe en bas de
  * l'écran : le défilement de la copie se fait dans <main>, pas dans la
- * page. Le filet sanguine reprend celui du bloc choisi. Le cadre a la
- * même largeur que la fiche (max-w-3xl, px-4 puis px-6).
+ * page. À partir de 900 px, elle commence après le rail et ne le recouvre
+ * jamais. Le filet sanguine reprend celui du bloc choisi.
  */
 .question-bloc {
   position: fixed;
   z-index: 30;
   right: 0;
   bottom: 0;
-  left: 0;
+  left: var(--largeur-rail);
   box-sizing: border-box;
   max-width: 100%;
   max-height: min(70vh, 28rem);
   overflow: auto;
-  border-top: 3px solid #6b2d2d;
-  background: #fff;
+  border-top: 3px solid var(--color-sanguine);
+  background: var(--color-surface);
   box-shadow: 0 -8px 24px rgba(10, 10, 10, 0.06);
   padding-top: 0.75rem;
   padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
@@ -598,6 +1672,20 @@ td.catalogue__annee {
 @media (min-width: 640px) {
   .question-bloc__cadre {
     padding-inline: 1.5rem;
+  }
+}
+
+/*
+ * Copie avec sommaire en marge (≥ 1280 px) : la colonne de lecture est
+ * décalée de la moitié de la marge (14rem + 1.5rem) dans la grille centrée.
+ * Le cadre de la barre suit cette colonne.
+ */
+@media (min-width: 1280px) {
+  body:has(.fiche--avec-marge) .question-bloc__cadre {
+    --grille-fiche: min(63.5rem, 100% - 2 * var(--cadre-pad-x));
+    width: calc(var(--grille-fiche) - 15.5rem);
+    margin-left: calc((100% - var(--grille-fiche)) / 2 + 15.5rem);
+    padding-inline: 0;
   }
 }
 
@@ -627,7 +1715,7 @@ td.catalogue__annee {
 
 .question-bloc__compte {
   display: block;
-  color: #0a0a0a;
+  color: var(--color-encre);
   font-size: 13px;
   font-weight: 600;
 }
@@ -635,7 +1723,7 @@ td.catalogue__annee {
 .question-bloc__meta {
   display: block;
   overflow: hidden;
-  color: #737373;
+  color: var(--color-gris);
   font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -670,20 +1758,20 @@ td.catalogue__annee {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  color: #737373;
+  color: var(--color-gris);
   font-size: 12px;
 }
 
 .question-bloc__contenu {
   min-height: 8rem;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   line-height: 1.45;
   white-space: pre-wrap;
 }
 
 .question-bloc__aide {
   margin: 0;
-  color: #737373;
+  color: var(--color-gris);
   font-size: 12px;
 }
 
@@ -707,7 +1795,7 @@ td.catalogue__annee {
 .question-bloc__bulle {
   margin: 0;
   border-radius: 0.4rem;
-  background: #f5f5f5;
+  background: var(--color-surface-douce);
   padding: 0.45rem 0.6rem;
   font-size: 13px;
   line-height: 1.45;
@@ -715,27 +1803,27 @@ td.catalogue__annee {
 }
 
 .question-bloc__bulle--ia {
-  border: 1px solid #eadfdf;
-  background: #f7f1f1;
+  border: 1px solid var(--color-sanguine-doux);
+  background: var(--color-sanguine-doux);
 }
 
 .question-bloc__role {
   display: block;
   margin-bottom: 0.15rem;
-  color: #737373;
+  color: var(--color-gris);
   font-size: 11px;
   font-weight: 600;
 }
 
 .question-bloc__erreur {
   margin: 0;
-  color: #6b2d2d;
+  color: var(--color-danger);
   font-size: 12px;
 }
 
 .question-bloc__info {
   margin: 0.55rem 0 0;
-  color: #168a49;
+  color: var(--color-accent-encre);
   font-size: 12px;
 }
 
@@ -751,36 +1839,36 @@ td.catalogue__annee {
   border: 0;
   background: transparent;
   padding: 0;
-  color: #737373;
+  color: var(--color-gris);
   font: inherit;
   font-size: 12px;
   text-decoration: underline;
-  text-decoration-color: #e0e0e0;
+  text-decoration-color: var(--color-filet-fort);
   text-underline-offset: 2px;
   cursor: pointer;
 }
 
 .question-bloc__annuler:hover {
-  color: #0a0a0a;
-  text-decoration-color: #0a0a0a;
+  color: var(--color-encre);
+  text-decoration-color: var(--color-encre);
 }
 
 .question-bloc__invite {
   margin: 0.55rem 0 0;
-  color: #737373;
+  color: var(--color-gris);
   font-size: 12px;
 }
 
 .question-bloc__invite a {
   color: inherit;
   text-decoration: underline;
-  text-decoration-color: #e0e0e0;
+  text-decoration-color: var(--color-filet-fort);
   text-underline-offset: 2px;
 }
 
 .question-bloc__invite a:hover {
-  color: #0a0a0a;
-  text-decoration-color: #0a0a0a;
+  color: var(--color-encre);
+  text-decoration-color: var(--color-encre);
 }
 
 .question-bloc-reserve {
@@ -803,42 +1891,24 @@ td.catalogue__annee {
 
 /*
  * Sommaire des titres (issue #157). Les liens visent les `id` déjà
- * rendus. Sous 1280 px : tiroir fermé (translate hors écran), la copie
- * reste lisible ; un bouton sticky l'ouvre. À partir de 1280 px : volet
- * dans la marge gauche de la fiche (max-w-3xl), le bouton disparaît.
+ * rendus. Tiroir fermé (translate hors écran) tant que la fiche n'a pas
+ * de marge : sous 900 px il part du bord gauche, de 900 à 1279 px il
+ * part du bord droit du rail. Un bouton sticky l'ouvre. À partir de
+ * 1280 px, il vit dans la colonne de marge de la fiche (`.sommaire--marge`).
  * z-index sous la barre de question (30) : elle reste cliquable.
  */
 .sommaire-barre {
   position: sticky;
   top: 0;
   z-index: 20;
-  padding: 0.15rem 0 0.65rem;
-  background: #fff;
+  margin: -0.25rem 0 0.75rem;
+  padding: 0.25rem 0;
+  background: var(--color-surface);
 }
 
-.sommaire-bouton,
 .sommaire__fermer,
 .sommaire__lien {
   font: inherit;
-}
-
-.sommaire-bouton {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  padding: 0.35rem 0.9rem;
-  border: 1px solid #e0e0e0;
-  border-radius: 999px;
-  background: #fff;
-  color: #1a1a1a;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.sommaire-bouton:hover,
-.sommaire__fermer:hover {
-  border-color: #1a1a1a;
 }
 
 .sommaire-fond {
@@ -847,7 +1917,7 @@ td.catalogue__annee {
   inset: 0;
   border: 0;
   padding: 0;
-  background: rgba(10, 10, 10, 0.28);
+  background: rgba(10, 10, 10, 0.2);
   cursor: pointer;
 }
 
@@ -856,27 +1926,44 @@ td.catalogue__annee {
   z-index: 28;
   top: 0;
   bottom: 0;
-  left: 0;
+  left: var(--largeur-rail);
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
   width: min(18.5rem, calc(100vw - 3rem));
   max-width: 100%;
   overflow: hidden;
-  border-right: 1px solid #e6e6e6;
-  background: #fff;
-  box-shadow: 8px 0 24px rgba(10, 10, 10, 0.08);
+  border-right: 1px solid var(--color-filet);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-overlay);
   padding: 0.85rem 0.75rem 0.75rem;
   pointer-events: none;
   visibility: hidden;
-  transform: translateX(-105%);
-  transition: transform 180ms ease;
+  transform: translateX(calc(-105% - var(--largeur-rail)));
+  transition: transform 180ms var(--ease-sortie);
 }
 
 .sommaire[data-ouvert="true"] {
   pointer-events: auto;
   visibility: visible;
   transform: none;
+}
+
+.sommaire--marge {
+  position: sticky;
+  top: var(--cadre-pad-y);
+  bottom: auto;
+  left: auto;
+  z-index: 1;
+  width: 100%;
+  max-height: calc(100dvh - 2 * var(--cadre-pad-y));
+  border: 1px solid var(--color-filet);
+  border-radius: 8px;
+  box-shadow: none;
+  pointer-events: auto;
+  visibility: visible;
+  transform: none;
+  transition: none;
 }
 
 .sommaire:focus {
@@ -890,16 +1977,14 @@ td.catalogue__annee {
   justify-content: space-between;
   gap: 0.5rem;
   margin-bottom: 0.35rem;
+  padding-left: 10px;
 }
 
 .sommaire__titre {
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #8a8a8a;
+  color: var(--color-gris);
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .sommaire__fermer {
@@ -908,11 +1993,15 @@ td.catalogue__annee {
   border: 0;
   background: transparent;
   padding: 0.35rem 0.5rem;
-  color: #3f3f3f;
+  color: var(--color-gris);
   font-size: 13px;
   text-decoration: underline;
   text-underline-offset: 2px;
   cursor: pointer;
+}
+
+.sommaire__fermer:hover {
+  color: var(--color-encre);
 }
 
 .sommaire__corps {
@@ -924,7 +2013,14 @@ td.catalogue__annee {
   padding-bottom: 6rem;
 }
 
+.sommaire--marge .sommaire__corps {
+  padding-bottom: 0.25rem;
+}
+
 .sommaire__liste {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -937,74 +2033,31 @@ td.catalogue__annee {
 .sommaire__lien {
   display: flex;
   align-items: center;
-  min-height: 2.75rem;
-  padding: 0.35rem 0.45rem;
-  border-radius: 0.25rem;
-  color: #3f3f3f;
+  min-height: 32px;
+  padding: 6px 10px;
+  box-sizing: border-box;
+  border-radius: 6px;
+  color: var(--color-gris);
   font-size: 13px;
   line-height: 1.35;
   text-decoration: none;
+  transition: var(--transition-couleurs);
 }
 
 .sommaire__item--h2 > .sommaire__lien {
-  color: #1a1a1a;
-  font-weight: 600;
-}
-
-.sommaire__item--h4 > .sommaire__lien {
-  color: #5f5f5f;
+  color: var(--color-encre);
+  font-weight: 500;
 }
 
 .sommaire__lien[aria-current="location"] {
-  color: #0a0a0a;
+  background: var(--color-presse);
+  color: var(--color-encre);
   font-weight: 600;
-  background: #f7f4f4;
-  box-shadow: inset 2px 0 0 #6b2d2d;
 }
 
 @media (hover: hover) {
   .sommaire__lien:hover {
-    background: #f7f7f7;
-  }
-}
-
-.sommaire-bouton:focus-visible,
-.sommaire__fermer:focus-visible,
-.sommaire__lien:focus-visible,
-.sommaire-fond:focus-visible {
-  outline: 2px solid #168a49;
-  outline-offset: 2px;
-}
-
-@media (min-width: 1280px) {
-  .sommaire-barre {
-    display: none;
-  }
-
-  .sommaire-fond {
-    display: none;
-  }
-
-  .sommaire__fermer {
-    display: none;
-  }
-
-  .sommaire {
-    top: 4.75rem;
-    bottom: 0.75rem;
-    left: max(0.75rem, calc((100% - 48rem) / 2 - 14.75rem));
-    width: 14rem;
-    border: 1px solid #ededed;
-    border-radius: 0.75rem;
-    box-shadow: none;
-    pointer-events: auto;
-    visibility: visible;
-    transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sommaire {
-    transition: none;
+    background: var(--color-survol);
+    color: var(--color-encre);
   }
 }

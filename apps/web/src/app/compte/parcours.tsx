@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 
 import { BoutonsFournisseurs } from "@/components/Fournisseurs";
+import { MENTION_RGPD_AVANT_FORMULAIRE } from "@/lib/arbitrages";
 import { lireFournisseurs } from "@/lib/configCompte";
 import { texteErreur } from "@/lib/messagesCompte";
 import { lireSessionPublique } from "@/lib/session";
@@ -9,8 +10,10 @@ import { FormulaireConnexion, FormulaireInscription } from "./formulaires";
 
 function Mention() {
   return (
-    <section className="mt-10 max-w-xl text-sm leading-relaxed text-neutral-600">
-      <h2 className="font-serif text-xl text-neutral-900">Mention d&apos;information</h2>
+    <section className="texte-aide text-[12.5px]" aria-labelledby="mention-information">
+      <h2 id="mention-information" className="titre-section text-encre">
+        Mention d&apos;information
+      </h2>
       <p className="mt-3">
         L&apos;éditeur de La Belle Copie est responsable du traitement. Le compte sert à vous
         identifier lorsque une fonction le demande. La lecture du catalogue reste ouverte sans
@@ -54,30 +57,47 @@ export async function Parcours({
   const fournisseurs = await lireFournisseurs();
   const message = texteErreur(erreur);
 
+  const mentionAvant = mode === "inscription" && MENTION_RGPD_AVANT_FORMULAIRE;
+  const mentionApres = mode === "inscription" && !MENTION_RGPD_AVANT_FORMULAIRE;
+
   return (
-    <div className="mx-auto max-w-3xl px-6 py-12">
-      <h1 className="font-serif text-3xl tracking-tight">
-        {mode === "connexion" ? "Connexion" : "Inscription"}
-      </h1>
-      <p className="mt-4 max-w-xl text-neutral-600">
-        La consultation des sujets, rapports et corrigés ne demande pas de compte.
-      </p>
-      {info ? <p className="mt-4 max-w-xl text-sm text-neutral-800">{info}</p> : null}
-      {message ? (
-        <p className="mt-4 max-w-xl text-sm text-[#6b2d2d]" role="alert">
-          {message}
-        </p>
-      ) : null}
-      {mode === "inscription" ? <Mention /> : null}
-      <section className="mt-10">
-        <h2 className="font-serif text-xl">E-mail et mot de passe</h2>
-        {mode === "connexion" ? (
-          <FormulaireConnexion ensuite={ensuite} />
-        ) : (
-          <FormulaireInscription ensuite={ensuite} />
-        )}
-      </section>
-      <BoutonsFournisseurs config={fournisseurs} depuis={mode} />
+    <div className="cadre">
+      <div className="carte-formulaire surface">
+        <div className="carte-formulaire__entete">
+          <h1 className="m-0 text-[17px] font-semibold tracking-tight">
+            {mode === "connexion" ? "Connexion" : "Inscription"}
+          </h1>
+          <p className="texte-aide m-0 mt-1">
+            La consultation des sujets, rapports et corrigés ne demande pas de compte.
+          </p>
+        </div>
+        <div className="carte-formulaire__corps">
+          {info ? <p className="texte-info m-0 mb-4">{info}</p> : null}
+          {message ? (
+            <p className="texte-erreur m-0 mb-4" role="alert">
+              {message}
+            </p>
+          ) : null}
+          {mentionAvant ? (
+            <div className="mb-6">
+              <Mention />
+            </div>
+          ) : null}
+          <BoutonsFournisseurs config={fournisseurs} depuis={mode} />
+          <section aria-label="E-mail et mot de passe">
+            {mode === "connexion" ? (
+              <FormulaireConnexion ensuite={ensuite} />
+            ) : (
+              <FormulaireInscription ensuite={ensuite} />
+            )}
+          </section>
+          {mentionApres ? (
+            <div className="mt-6">
+              <Mention />
+            </div>
+          ) : null}
+        </div>
+      </div>
     </div>
   );
 }

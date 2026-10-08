@@ -7,16 +7,15 @@ import { libelleBanque } from "@/lib/banques";
 import { libelleFiliere } from "@/lib/filieres";
 import {
   casesDuPanneau,
-  estVueDefaut,
+  compteFiltre,
+  effacerFiltres,
   hrefFiltres,
   retirerTag,
   tagsActifs,
-  toutSupprimer,
   validerPanneau,
   type CleFiltre,
   type EtatFiltres,
   type OptionsFiltres,
-  type TagFiltre,
 } from "@/lib/filtres";
 
 type Props = {
@@ -25,6 +24,10 @@ type Props = {
   /** Nombre d'épreuves de la vue courante, affiché à droite des pastilles. */
   nombre: number;
 };
+
+/** Regroupe les cases cochées d'affilée en une seule navigation. */
+const DELAI_CASES = 250;
+const DELAI_RECHERCHE = 300;
 
 function libelleZone(cle: CleFiltre, valeur: string): string {
   if (cle === "concours") return libelleBanque(valeur);
@@ -53,13 +56,7 @@ const ZONES: { cle: CleFiltre; label: string }[] = [
   { cle: "annee", label: "Année" },
 ];
 
-function libelleRetrait(tag: TagFiltre): string {
-  if (tag.cle === "q") return `Retirer la recherche ${tag.valeur}`;
-  if (tag.cle === "corrige") return "Retirer le filtre copie commentée";
-  return `Retirer ${tag.libelle}`;
-}
-
-function Chevron({ ouvert }: { ouvert: boolean }) {
+function Chevron() {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -72,67 +69,109 @@ function Chevron({ ouvert }: { ouvert: boolean }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className={ouvert ? "rotate-180" : undefined}
+      className="filtre__chevron"
     >
       <path d="m6 9 6 6 6-6" />
     </svg>
   );
 }
 
+function Loupe() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="recherche-zone__loupe"
+    >
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </svg>
+  );
+}
+
 /**
- * Filtres du catalogue. Une zone ouvre les valeurs publiées ; la validation
- * pose des tags. La croix d'un tag retire ce filtre tout de suite.
+ * Barre d'outils du catalogue. Rangée 1 : recherche et « Toutes | Avec
+ * corrigé ». Rangée 2 : une pastille par filtre, qui ouvre un menu ancré ;
+ * chaque case s'applique tout de suite (URL remplacée, menu ouvert).
+ * Au téléphone, les pastilles se replient derrière « Filtres ».
  */
 export function FiltresCatalogue({ options, etat, nombre }: Props) {
   const router = useRouter();
-  const titrePanneau = useId();
-  const zone = useRef<HTMLDivElement>(null);
+  const idPastilles = useId();
+  const idMenu = useId();
+  const pastilles = useRef<Partial<Record<CleFiltre, HTMLButtonElement | null>>>({});
+
   const [recherche, setRecherche] = useState(etat.q);
-  // Recolle le champ à l'URL quand `q` change (retour arrière, croix, tout supprimer).
+  // Recolle le champ à l'URL quand `q` change (retour arrière, croix, Effacer).
   const [qVu, setQVu] = useState(etat.q);
   if (etat.q !== qVu) {
     setQVu(etat.q);
     setRecherche(etat.q);
   }
-  const debounce = useRef<ReturnType<typeof setTimeout> | null>(null);
-  // État d'URL connu, mis à jour tout de suite dans `aller` pour qu'un second
-  // changement (debounce de la recherche) ne perde pas le premier.
+
+  // État d'URL connu, avancé tout de suite à chaque geste : deux cases cochées
+  // d'affilée, ou une case puis la recherche, ne s'écrasent pas.
   const etatRef = useRef(etat);
+  // Adresse demandée et pas encore rendue : des props plus anciennes qu'elle
+  // ne ramènent pas etatRef en arrière (une fois ; la suivante resynchronise).
+  const demande = useRef<string | null>(null);
   useEffect(() => {
-    etatRef.current = etat;
+    const enAvance = demande.current !== null && demande.current !== hrefFiltres(etat);
+    demande.current = null;
+    if (!enAvance) etatRef.current = etat;
   }, [etat]);
 
-  const [panneau, setPanneau] = useState<CleFiltre | null>(null);
-  const [liste, setListe] = useState<string[]>([]);
-  const [cochees, setCochees] = useState<string[]>([]);
-
+  const minuterie = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(
     () => () => {
-      if (debounce.current) clearTimeout(debounce.current);
+      if (minuterie.current) clearTimeout(minuterie.current);
     },
     [],
   );
 
+  const [menu, setMenu] = useState<CleFiltre | null>(null);
+  const [liste, setListe] = useState<string[]>([]);
+  const [cochees, setCochees] = useState<string[]>([]);
+  const [filtreListe, setFiltreListe] = useState("");
+  const [replies, setReplies] = useState(true);
+
   useEffect(() => {
-    if (!panneau) return;
+    if (!menu) return;
+    const ouvert = menu;
     function surCle(event: KeyboardEvent) {
-      if (event.key === "Escape") setPanneau(null);
+      if (event.key !== "Escape") return;
+      setMenu(null);
+      pastilles.current[ouvert]?.focus();
     }
-    function surPointer(event: MouseEvent) {
-      if (!zone.current?.contains(event.target as Node)) setPanneau(null);
+    function surPointer(event: PointerEvent) {
+      const cible = event.target as Node;
+      const zone = pastilles.current[ouvert]?.parentElement;
+      if (zone && !zone.contains(cible)) setMenu(null);
     }
     document.addEventListener("keydown", surCle);
-    document.addEventListener("mousedown", surPointer);
+    document.addEventListener("pointerdown", surPointer);
     return () => {
       document.removeEventListener("keydown", surCle);
-      document.removeEventListener("mousedown", surPointer);
+      document.removeEventListener("pointerdown", surPointer);
     };
-  }, [panneau]);
+  }, [menu]);
 
-  function aller(suivant: EtatFiltres, fermerPanneau = true) {
+  function naviguer(suivant: EtatFiltres, delai: number) {
     etatRef.current = suivant;
-    if (fermerPanneau) setPanneau(null);
-    router.push(hrefFiltres(suivant));
+    const href = hrefFiltres(suivant);
+    demande.current = href;
+    if (minuterie.current) clearTimeout(minuterie.current);
+    const partir = () => router.replace(href, { scroll: false });
+    if (delai === 0) partir();
+    else minuterie.current = setTimeout(partir, delai);
   }
 
   function publieesDe(cle: CleFiltre): string[] {
@@ -143,8 +182,8 @@ export function FiltresCatalogue({ options, etat, nombre }: Props) {
   }
 
   function ouvrir(cle: CleFiltre) {
-    if (panneau === cle) {
-      setPanneau(null);
+    if (menu === cle) {
+      setMenu(null);
       return;
     }
     const publiees = publieesDe(cle);
@@ -153,212 +192,232 @@ export function FiltresCatalogue({ options, etat, nombre }: Props) {
     const courantAffiche = valeursAffichees(cle, courant);
     setListe([...courantAffiche.filter((valeur) => !deja.has(valeur)), ...publiees]);
     setCochees(valeursAffichees(cle, casesDuPanneau(etatRef.current, cle, options.annees)));
-    setPanneau(cle);
+    setFiltreListe("");
+    setMenu(cle);
   }
 
-  function basculer(valeur: string, coche: boolean) {
-    setCochees((courantes) => {
-      if (coche) return courantes.includes(valeur) ? courantes : [...courantes, valeur];
-      return courantes.filter((item) => item !== valeur);
-    });
+  function appliquer(cle: CleFiltre, nouvelles: string[]) {
+    const suivant = validerPanneau(etatRef.current, cle, nouvelles, options.annees);
+    setCochees(valeursAffichees(cle, casesDuPanneau(suivant, cle, options.annees)));
+    naviguer(suivant, DELAI_CASES);
+  }
+
+  function basculer(cle: CleFiltre, valeur: string, coche: boolean) {
+    const base = cochees.filter((item) => item !== valeur);
+    appliquer(cle, coche ? [...base, valeur] : base);
   }
 
   function majRecherche(valeur: string) {
     setRecherche(valeur);
-    if (debounce.current) clearTimeout(debounce.current);
-    debounce.current = setTimeout(() => {
-      aller({ ...etatRef.current, q: valeur.trim() }, false);
-    }, 300);
+    naviguer({ ...etatRef.current, q: valeur.trim() }, DELAI_RECHERCHE);
   }
 
-  function retirer(tag: TagFiltre) {
-    if (debounce.current) clearTimeout(debounce.current);
-    if (tag.cle === "q") setRecherche("");
-    aller(retirerTag(etatRef.current, tag));
-  }
-
-  function supprimerTout() {
-    if (debounce.current) clearTimeout(debounce.current);
+  function effacerRecherche() {
     setRecherche("");
-    aller(toutSupprimer());
+    naviguer(retirerTag(etatRef.current, { cle: "q", valeur: etatRef.current.q }), 0);
   }
 
-  function valider() {
-    if (!panneau) return;
-    aller(validerPanneau(etatRef.current, panneau, cochees, options.annees));
+  function effacer() {
+    setMenu(null);
+    naviguer(effacerFiltres(etatRef.current), 0);
+  }
+
+  const requeteListe = filtreListe.trim().toLocaleLowerCase("fr");
+  const listeVisible = requeteListe
+    ? liste.filter((valeur) => valeur.toLocaleLowerCase("fr").includes(requeteListe))
+    : liste;
+
+  function selectionnerTout(cle: CleFiltre) {
+    if (!requeteListe) {
+      appliquer(cle, liste);
+      return;
+    }
+    const ensemble = new Set(cochees);
+    for (const valeur of listeVisible) ensemble.add(valeur);
+    appliquer(cle, [...ensemble]);
+  }
+
+  function deselectionnerTout(cle: CleFiltre) {
+    if (!requeteListe) {
+      appliquer(cle, []);
+      return;
+    }
+    const retirees = new Set(listeVisible);
+    appliquer(
+      cle,
+      cochees.filter((valeur) => !retirees.has(valeur)),
+    );
   }
 
   const tags = tagsActifs(etat, options.annees);
+  const nbActifs = tags.filter((tag) => tag.cle !== "q").length;
   const montrerCorrige = options.avecCorrige || etat.corrige;
-  const montrerTout = !estVueDefaut(etat);
-  const zoneOuverte = ZONES.find((zoneFiltre) => zoneFiltre.cle === panneau);
-
-  const compte =
-    nombre.toLocaleString("fr-FR") + " épreuve" + (nombre === 1 ? "" : "s");
+  const compte = `${nombre.toLocaleString("fr-FR")} épreuve${nombre === 1 ? "" : "s"}`;
 
   return (
-    <div ref={zone}>
+    <div className="barre" data-filtres={replies ? "replies" : "ouverts"}>
       <form
-        className="flex flex-col gap-2"
+        className="barre__rangee"
         role="search"
         aria-label="Filtrer le catalogue"
         action="/"
         method="get"
         onSubmit={(event) => {
           event.preventDefault();
-          if (debounce.current) clearTimeout(debounce.current);
-          aller({ ...etatRef.current, q: recherche.trim() });
+          naviguer({ ...etatRef.current, q: recherche.trim() }, 0);
         }}
       >
-        <label className="relative block w-full max-w-72">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="13"
-            height="13"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-[#a3a3a3]"
-          >
-            <circle cx="11" cy="11" r="8" />
-            <path d="m21 21-4.3-4.3" />
-          </svg>
+        <label className="recherche-zone">
+          <Loupe />
           <input
             type="search"
             name="q"
             placeholder="Rechercher (matière, concours, année)…"
-            className="h-[30px] w-full rounded-md border border-[#e0e0e0] bg-white pr-2.5 pl-8 text-[13px] text-[#0a0a0a] outline-none placeholder:text-[#a3a3a3] focus:border-[#168a49]"
+            className="recherche"
             value={recherche}
             onChange={(event) => majRecherche(event.target.value)}
             aria-label="Recherche"
           />
         </label>
-        <div className="flex flex-wrap items-center gap-1.5">
-          {etat.concours.map((valeur) => (
-            <input key={`concours-${valeur}`} type="hidden" name="concours" value={valeur} />
-          ))}
-          {etat.filiere.map((valeur) => (
-            <input key={`filiere-${valeur}`} type="hidden" name="filiere" value={valeur} />
-          ))}
-          {etat.matiere.map((valeur) => (
-            <input key={`matiere-${valeur}`} type="hidden" name="matiere" value={valeur} />
-          ))}
-          {etat.annees.map((valeur) => (
-            <input key={`annee-${valeur}`} type="hidden" name="annee" value={valeur} />
-          ))}
+        <button
+          type="button"
+          className={`filtre barre__bascule${nbActifs > 0 ? " filtre--actif" : ""}`}
+          aria-expanded={!replies}
+          aria-controls={idPastilles}
+          onClick={() => setReplies((valeur) => !valeur)}
+        >
+          Filtres
+          {nbActifs > 0 ? <span className="filtre__compte">{nbActifs}</span> : null}
+          <Chevron />
+        </button>
+        {montrerCorrige && (
+          <div className="selecteur barre__selecteur" role="group" aria-label="Copies">
+            <button
+              type="button"
+              className="selecteur__option"
+              aria-pressed={!etat.corrige}
+              onClick={() => naviguer({ ...etatRef.current, corrige: false }, 0)}
+            >
+              Toutes
+            </button>
+            <button
+              type="button"
+              className="selecteur__option"
+              aria-pressed={etat.corrige}
+              onClick={() => naviguer({ ...etatRef.current, corrige: true }, 0)}
+            >
+              Avec corrigé
+            </button>
+          </div>
+        )}
+      </form>
+
+      <div className="barre__rangee">
+        <div id={idPastilles} className="barre__filtres">
           {ZONES.map(({ cle, label }) => {
             const publiees = publieesDe(cle);
             const courant = cle === "annee" ? etat.annees : etat[cle];
             if (publiees.length === 0 && courant.length === 0) return null;
-            const ouvert = panneau === cle;
+            const ouvert = menu === cle;
+            const actifs = compteFiltre(tags, cle);
+            const idPastille = `${idMenu}-${cle}`;
             return (
-              <button
-                key={cle}
-                type="button"
-                className={`inline-flex min-h-[30px] cursor-pointer items-center gap-1.5 rounded-md border bg-white px-2.5 text-[12.5px] font-semibold hover:text-[#0a0a0a] ${
-                  ouvert ? "border-[#0a0a0a] text-[#0a0a0a]" : "border-[#e0e0e0] text-[#525252]"
-                }`}
-                aria-expanded={ouvert}
-                aria-haspopup="dialog"
-                aria-controls={ouvert ? titrePanneau : undefined}
-                onClick={() => ouvrir(cle)}
-              >
-                {label}
-                <Chevron ouvert={ouvert} />
-              </button>
+              <div key={cle} className="filtre-zone">
+                <button
+                  id={idPastille}
+                  ref={(noeud) => {
+                    pastilles.current[cle] = noeud;
+                  }}
+                  type="button"
+                  className={`filtre${actifs > 0 ? " filtre--actif" : ""}`}
+                  aria-expanded={ouvert}
+                  aria-haspopup="dialog"
+                  aria-controls={ouvert ? `${idPastille}-menu` : undefined}
+                  onClick={() => ouvrir(cle)}
+                >
+                  {label}
+                  {actifs > 0 ? (
+                    <span className="filtre__compte">
+                      {actifs}
+                      <span className="sr-only"> actif{actifs === 1 ? "" : "s"}</span>
+                    </span>
+                  ) : null}
+                  <Chevron />
+                </button>
+                {ouvert && (
+                  <div
+                    id={`${idPastille}-menu`}
+                    role="dialog"
+                    aria-modal="false"
+                    aria-labelledby={idPastille}
+                    className="popover-filtre"
+                  >
+                    {liste.length > 8 && (
+                      <label className="popover-filtre__recherche">
+                        <span className="sr-only">Filtrer la liste {label}</span>
+                        <input
+                          type="search"
+                          value={filtreListe}
+                          placeholder="Filtrer la liste…"
+                          autoComplete="off"
+                          onChange={(event) => setFiltreListe(event.target.value)}
+                        />
+                      </label>
+                    )}
+                    {liste.length === 0 ? (
+                      <p className="popover-filtre__vide">Aucune valeur publiée.</p>
+                    ) : listeVisible.length === 0 ? (
+                      <p className="popover-filtre__vide">Aucune correspondance.</p>
+                    ) : (
+                      <fieldset className="popover-filtre__liste">
+                        <legend className="sr-only">{label}</legend>
+                        <div className="popover-filtre__defilement">
+                          {listeVisible.map((valeur) => (
+                            <label key={valeur} className="popover-filtre__option">
+                              <input
+                                type="checkbox"
+                                checked={cochees.includes(valeur)}
+                                onChange={(event) => basculer(cle, valeur, event.target.checked)}
+                              />
+                              {valeur}
+                            </label>
+                          ))}
+                        </div>
+                      </fieldset>
+                    )}
+                    {liste.length > 1 && (
+                      <div className="popover-filtre__pied">
+                        <button type="button" onClick={() => selectionnerTout(cle)}>
+                          Tout sélectionner
+                        </button>
+                        <button type="button" onClick={() => deselectionnerTout(cle)}>
+                          Tout désélectionner
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
             );
           })}
-          {montrerCorrige && (
-            <label className="flex items-center gap-1.5 text-[12.5px] text-[#525252]">
-              <input
-                type="checkbox"
-                name="corrige"
-                value="1"
-                checked={etat.corrige}
-                onChange={(event) => aller({ ...etatRef.current, corrige: event.target.checked })}
-              />
-              Avec copie commentée
-            </label>
-          )}
-          {montrerTout && (
-            <button
-              type="button"
-              onClick={supprimerTout}
-              className="text-[12.5px] text-[#737373] underline hover:text-[#0a0a0a]"
-            >
-              Tout supprimer
+          {nbActifs > 0 && (
+            <button type="button" className="barre__effacer" onClick={effacer}>
+              <span aria-hidden="true">×</span> Effacer
             </button>
           )}
-          <span className="ml-auto font-mono text-[11px] whitespace-nowrap text-[#8a8a8a] tabular-nums">
-            {compte}
+        </div>
+        {etat.q && (
+          <span className="pastille pastille--neutre tag-recherche">
+            Recherche : {etat.q}
+            <button type="button" aria-label={`Retirer la recherche ${etat.q}`} onClick={effacerRecherche}>
+              ×
+            </button>
           </span>
-        </div>
-      </form>
-
-      {zoneOuverte && (
-        <div
-          id={titrePanneau}
-          role="dialog"
-          aria-modal="false"
-          aria-label={zoneOuverte.label}
-          className="mt-2 rounded-md border border-[#e0e0e0] bg-white p-3"
-        >
-          <div className="flex flex-wrap gap-3 text-[13px]">
-            <button type="button" className="underline" onClick={() => setCochees(liste)}>
-              Tout sélectionner
-            </button>
-            <button type="button" className="underline" onClick={() => setCochees([])}>
-              Tout désélectionner
-            </button>
-          </div>
-          {liste.length === 0 ? (
-            <p className="mt-3 text-[13px] text-[#737373]">Aucune valeur publiée.</p>
-          ) : (
-            <ul className="mt-3 grid max-h-64 grid-cols-1 gap-1 overflow-y-auto sm:grid-cols-2">
-              {liste.map((valeur) => (
-                <li key={valeur}>
-                  <label className="flex items-center gap-2 text-[13px]">
-                    <input
-                      type="checkbox"
-                      checked={cochees.includes(valeur)}
-                      onChange={(event) => basculer(valeur, event.target.checked)}
-                    />
-                    {valeur}
-                  </label>
-                </li>
-              ))}
-            </ul>
-          )}
-          <button type="button" className="capsule mt-3" onClick={valider}>
-            Valider
-          </button>
-        </div>
-      )}
-
-      {tags.length > 0 && (
-        <ul className="mt-2 flex flex-wrap gap-1.5" aria-label="Filtres actifs">
-          {tags.map((tag) => (
-            <li
-              key={`${tag.cle}:${tag.valeur}`}
-              className="flex items-center gap-1 rounded-md border border-[#e0e0e0] bg-white px-2 py-0.5 text-[12.5px]"
-            >
-              <span className="max-w-xs truncate">{tag.libelle}</span>
-              <button
-                type="button"
-                className="px-0.5 text-base leading-none text-[#737373] hover:text-[#0a0a0a]"
-                aria-label={libelleRetrait(tag)}
-                onClick={() => retirer(tag)}
-              >
-                ×
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
+        )}
+        <span className="barre__compteur" role="status">
+          {compte}
+        </span>
+      </div>
     </div>
   );
 }

@@ -90,7 +90,8 @@ describe("html d'une copie", () => {
     const viewer = readFileSync(new URL("../components/CopieViewer.tsx", import.meta.url), "utf8");
     assert.match(viewer, /className="copie-prose min-w-0 max-w-full /);
     const layout = readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8");
-    assert.match(layout, /<main className="[^"]*\bmin-w-0\b[^"]*"/);
+    assert.match(layout, /<main [^>]*className="coque__contenu"/);
+    assert.match(regle(".coque__contenu"), /min-width: 0;/);
 
     const html = htmlCopie(["```", "x".repeat(200), "```", "", "$$", "a+b", "$$"].join("\n"));
     assert.match(html, /<pre>/);
@@ -655,5 +656,14 @@ describe("blocs : une ligne Markdown = un bloc", () => {
     assert.match(css, /\.copie-prose \.bloc \{[^}]*min-width: 0;/);
     assert.match(css, /\.copie-prose \.bloc \{[^}]*max-width: 100%;/);
     assert.match(css, /\.copie-prose \.bloc-suite \{[^}]*margin-top: 0;/);
+  });
+});
+
+describe("un seul h1 par page", () => {
+  it("le titre `#` du document devient un paragraphe de titre", () => {
+    const html = htmlCopie("# Corrigé de l'épreuve\n\n## Partie I\n\nTexte.");
+    assert.equal(html.includes("<h1"), false);
+    assert.match(html, /<p class="document__titre">Corrigé de l'épreuve<\/p>/);
+    assert.match(html, /<h2 [^>]*id="partie-i"/);
   });
 });

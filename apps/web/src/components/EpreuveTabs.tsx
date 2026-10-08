@@ -1,23 +1,23 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { hrefDocument } from "@/lib/api";
-import { ANCRE_MARKDOWN, type LienPdf } from "@/lib/affichageFiche";
+import type { LienPdf } from "@/lib/affichageFiche";
 import { corrigeOuvert, hrefCorrige, modeAffichageCopies } from "@/lib/copiesAffichage";
 import { hrefDiscussions } from "@/lib/discussions";
 import { ongletDisponible, type Onglet, type StockDocuments } from "@/lib/onglets";
 import type { SessionPublique } from "@/lib/session";
 import type { CopieCommentee, CopieDetail } from "@/lib/types";
 import { PanneauValidation } from "./ValidationCorrige";
-import { DocumentPanneau, type VueDocument } from "./DocumentPanneau";
-import { OptionsAffichage } from "./OptionsAffichage";
+import { DocumentOuPdf, type VueDocument } from "./DocumentPanneau";
+import { OngletsClavier } from "./OngletsClavier";
 
 export type { Onglet } from "@/lib/onglets";
 export { ongletActif, ongletDisponible } from "@/lib/onglets";
 
 function LienDocument({ href, label }: { href: string; label: string }) {
   return (
-    <p className="mt-4">
-      <a href={href} target="_blank" rel="noopener noreferrer" className="underline">
+    <p className="mt-4 mb-0 text-[13px]">
+      <a href={href} target="_blank" rel="noopener noreferrer" className="lien">
         {label}
       </a>
     </p>
@@ -131,46 +131,55 @@ export function EpreuveTabs({
   const libelleDiscussions = nbFils ? `Discussions ${nbFils}` : "Discussions";
 
   const sectionCopie = !discussionsOuvertes && (actif === "copie" || actif === "corrige");
+  const aucunChoisi =
+    !discussionsOuvertes && !onglets.some(([id]) => (id === "copie" ? sectionCopie : actif === id));
   const href = (id: Onglet) => `/epreuves/${slug}?doc=${id}`;
   const pdfStock: LienPdf | null = stock.copiePdf
     ? { href: hrefDocument(`copies/${slug}.pdf`), label: "Ouvrir le PDF de la copie" }
     : null;
 
   return (
-    <div className="mt-4">
-      <div role="tablist" aria-label="Documents" className="segments">
-        {onglets.map(([id, label, , lien]) => (
-          <Link
-            key={id}
-            href={lien}
-            role="tab"
-            aria-selected={!discussionsOuvertes && (id === "copie" ? sectionCopie : actif === id)}
-            className="segments__btn"
-          >
-            {label}
-          </Link>
-        ))}
+    <div className="mt-5">
+      <OngletsClavier>
+        {onglets.map(([id, label, , lien], index) => {
+          const choisi = !discussionsOuvertes && (id === "copie" ? sectionCopie : actif === id);
+          // Sans onglet choisi, le premier reste atteignable au clavier.
+          const atteignable = choisi || (index === 0 && aucunChoisi);
+          return (
+            <Link
+              key={id}
+              href={lien}
+              role="tab"
+              aria-selected={choisi}
+              tabIndex={atteignable ? 0 : -1}
+              className="selecteur__option"
+            >
+              {label}
+            </Link>
+          );
+        })}
         <Link
           href={hrefDiscussions(slug)}
           role="tab"
           aria-selected={discussionsOuvertes}
-          className="segments__btn"
+          tabIndex={discussionsOuvertes ? 0 : -1}
+          className="selecteur__option"
         >
           {libelleDiscussions}
         </Link>
-      </div>
+      </OngletsClavier>
 
       {discussionsOuvertes ? (
-        <div role="tabpanel" className="pt-2" data-doc="discussions">
+        <div role="tabpanel" className="pt-4" data-doc="discussions">
           {discussions}
         </div>
       ) : !actif || onglets.length === 0 ? (
-        <p className="mt-6 text-[13px] text-[#737373]">Aucun document pour cette épreuve.</p>
+        <p className="texte-aide mt-6">Aucun document pour cette épreuve.</p>
       ) : (
-      <div role="tabpanel" className="pt-2" data-doc={sectionCopie ? "copie" : actif}>
+      <div role="tabpanel" className="pt-4" data-doc={sectionCopie ? "copie" : actif}>
         {actif === "sujet" && (
           <>
-            <OptionsAffichage
+            <DocumentOuPdf
               corps={texteStocke}
               pdf={
                 stock.sujetPdf
@@ -180,18 +189,15 @@ export function EpreuveTabs({
                     }
                   : null
               }
+              baseHref={href("sujet")}
+              vue={vue}
             />
-            {texteStocke && (
-              <div id={ANCRE_MARKDOWN}>
-                <DocumentPanneau contenu={texteStocke} baseHref={href("sujet")} vue={vue} />
-              </div>
-            )}
             {sujetUrl && <LienDocument href={sujetUrl} label="Ouvrir le sujet (banque d'origine)" />}
           </>
         )}
         {actif === "rapport" && (
           <>
-            <OptionsAffichage
+            <DocumentOuPdf
               corps={texteStocke}
               pdf={
                 stock.rapportPdf
@@ -201,12 +207,9 @@ export function EpreuveTabs({
                     }
                   : null
               }
+              baseHref={href("rapport")}
+              vue={vue}
             />
-            {texteStocke && (
-              <div id={ANCRE_MARKDOWN}>
-                <DocumentPanneau contenu={texteStocke} baseHref={href("rapport")} vue={vue} />
-              </div>
-            )}
             {rapportUrl && (
               <LienDocument href={rapportUrl} label="Ouvrir le rapport de jury (banque d'origine)" />
             )}
@@ -268,14 +271,7 @@ function VarianteDirecte({
   const corps = variante.markdown?.trim() ? variante.markdown : null;
   const pdf = pdfDe(variante.cle_pdf);
   return (
-    <>
-      <OptionsAffichage corps={corps} pdf={pdf} />
-      {corps && (
-        <div id={ANCRE_MARKDOWN}>
-          <DocumentPanneau contenu={corps} baseHref={baseHref} vue={vue} slug={slug} connecte={connecte} />
-        </div>
-      )}
-    </>
+    <DocumentOuPdf corps={corps} pdf={pdf} baseHref={baseHref} vue={vue} slug={slug} connecte={connecte} />
   );
 }
 
@@ -304,20 +300,14 @@ function ListeVariantes({
     <>
       <SelecteurCorriges slug={slug} choix={choix} ouvert={ouverte} />
       {choisie && (
-        <>
-          <OptionsAffichage corps={corps} pdf={pdfDe(choisie.cle_pdf)} />
-          {corps && (
-            <div id={ANCRE_MARKDOWN}>
-              <DocumentPanneau
-                contenu={corps}
-                baseHref={hrefCorrige(slug, choisie.variante)}
-                vue={vue}
-                slug={slug}
-                connecte={connecte}
-              />
-            </div>
-          )}
-        </>
+        <DocumentOuPdf
+          corps={corps}
+          pdf={pdfDe(choisie.cle_pdf)}
+          baseHref={hrefCorrige(slug, choisie.variante)}
+          vue={vue}
+          slug={slug}
+          connecte={connecte}
+        />
       )}
     </>
   );
@@ -356,18 +346,14 @@ function CopiesSansCle({
       <>
         <SelecteurCorriges slug={slug} choix={choix} ouvert={ouverte} />
         {choisie && (
-          <>
-            <OptionsAffichage corps={choisie.contenu} pdf={pdf} />
-            <div id={ANCRE_MARKDOWN}>
-              <DocumentPanneau
-                contenu={choisie.contenu}
-                baseHref={hrefCorrige(slug, String(choisie.id))}
-                vue={vue}
-                slug={slug}
-                connecte={connecte}
-              />
-            </div>
-          </>
+          <DocumentOuPdf
+            corps={choisie.contenu}
+            pdf={pdf}
+            baseHref={hrefCorrige(slug, String(choisie.id))}
+            vue={vue}
+            slug={slug}
+            connecte={connecte}
+          />
         )}
       </>
     );
@@ -376,13 +362,6 @@ function CopiesSansCle({
   const corps = avecTexte[0]?.contenu ?? texteStocke;
   if (!corps && !pdf) return null;
   return (
-    <>
-      <OptionsAffichage corps={corps} pdf={pdf} />
-      {corps && (
-        <div id={ANCRE_MARKDOWN}>
-          <DocumentPanneau contenu={corps} baseHref={baseHref} vue={vue} slug={slug} connecte={connecte} />
-        </div>
-      )}
-    </>
+    <DocumentOuPdf corps={corps} pdf={pdf} baseHref={baseHref} vue={vue} slug={slug} connecte={connecte} />
   );
 }

@@ -43,7 +43,7 @@ declare global {
 function Message({ texte }: { texte: string | null }) {
   if (!texte) return null;
   return (
-    <p className="text-sm text-[#6b2d2d]" role="alert">
+    <p className="text-sm text-danger" role="alert">
       {texte}
     </p>
   );
@@ -189,7 +189,7 @@ function Demarrage({
   return (
     <form action={`/compte/oauth/${fournisseur}`} method="get">
       <input type="hidden" name="depuis" value={depuis} />
-      <button className="btn btn-entete" type="submit">
+      <button className="bouton bouton--large" type="submit">
         {libelle}
       </button>
     </form>
@@ -205,8 +205,7 @@ export function BoutonsFournisseurs({
 }) {
   if (!config.google && !config.apple && !config.github && !config.openai) return null;
   return (
-    <section className="mt-10">
-      <h2 className="font-serif text-xl">Avec un fournisseur</h2>
+    <section aria-label="Avec un fournisseur">
       <div className="fournisseurs">
         {config.google ? <BoutonGoogle clientId={config.google.clientId} /> : null}
         {config.apple ? <BoutonApple clientId={config.apple.clientId} depuis={depuis} /> : null}
@@ -217,6 +216,9 @@ export function BoutonsFournisseurs({
           <Demarrage fournisseur="openai" depuis={depuis} libelle="Sign in with ChatGPT" />
         ) : null}
       </div>
+      <p className="separateur" aria-hidden="true">
+        ou
+      </p>
     </section>
   );
 }

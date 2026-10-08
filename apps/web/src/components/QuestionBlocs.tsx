@@ -31,7 +31,7 @@ const vide: EtatDiscussion = {};
 const videRedaction: EtatRedaction = {};
 
 const CHAMP =
-  "w-full rounded-md border border-[#e0e0e0] bg-white px-2.5 py-1.5 text-[13px] focus:border-[#0a0a0a] focus:outline-none";
+  "champ";
 
 type Panneau = "question" | "humain" | "ia" | null;
 

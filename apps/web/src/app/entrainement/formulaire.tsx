@@ -13,12 +13,12 @@ export function FormulaireSujet() {
   return (
     <form action={action} className="mt-6 flex max-w-lg flex-col gap-3">
       <label className="flex flex-col gap-1 text-sm" htmlFor="epreuve">
-        <span className="text-neutral-500">Épreuve</span>
+        <span className="text-gris">Épreuve</span>
         <select
           id="epreuve"
           name="epreuve"
           defaultValue="A"
-          className="border border-neutral-300 bg-white px-2 py-1 text-base"
+          className="champ"
         >
           {EPREUVES.map((ligne) => (
             <option key={ligne.valeur} value={ligne.valeur}>
@@ -28,12 +28,12 @@ export function FormulaireSujet() {
         </select>
       </label>
       <label className="flex flex-col gap-1 text-sm" htmlFor="annee">
-        <span className="text-neutral-500">Session de style</span>
+        <span className="text-gris">Session de style</span>
         <select
           id="annee"
           name="annee"
           defaultValue="2026"
-          className="border border-neutral-300 bg-white px-2 py-1 text-base"
+          className="champ"
         >
           {ANNEES.map((annee) => (
             <option key={annee} value={annee}>
@@ -43,18 +43,18 @@ export function FormulaireSujet() {
         </select>
       </label>
       <label className="flex flex-col gap-1 text-sm" htmlFor="theme">
-        <span className="text-neutral-500">Thème (facultatif)</span>
+        <span className="text-gris">Thème (facultatif)</span>
         <input
           id="theme"
           name="theme"
           type="text"
           maxLength={200}
           placeholder="réduction des endomorphismes"
-          className="border border-neutral-300 px-2 py-1 text-base"
+          className="champ"
         />
       </label>
       {etat.erreur ? (
-        <p className="text-sm text-[#6b2d2d]" role="alert">
+        <p className="text-sm text-danger" role="alert">
           {etat.erreur}
         </p>
       ) : null}

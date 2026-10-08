@@ -28,10 +28,10 @@ export function PanneauValidation({
       {lignes.map((ligne, index) => (
         <li key={ligne.id} className="flex flex-wrap items-center gap-2">
           {lignes.length > 1 ? (
-            <span className="text-[12px] text-[#737373]">Corrigé {index + 1}</span>
+            <span className="text-[12px] text-gris">Corrigé {index + 1}</span>
           ) : null}
           {ligne.badge ? (
-            <span className="inline-flex items-center rounded-full border border-[#1a1a1a] px-2 py-0.5 text-[11px] font-medium tracking-wide">
+            <span className="inline-flex items-center rounded-full border border-encre px-2 py-0.5 text-[11px] font-medium tracking-wide">
               {TEXTE_BADGE_VALIDATION}
             </span>
           ) : null}
@@ -63,11 +63,11 @@ function Formulaire({
   const [etat, envoyer, enCours] = useActionState(action, vide);
   return (
     <form action={envoyer} className="flex flex-wrap items-center gap-2">
-      <button className="btn" type="submit" disabled={enCours}>
+      <button className="bouton" type="submit" disabled={enCours}>
         {libelle}
       </button>
       {etat.erreur ? (
-        <p className="text-[12px] text-[#6b2d2d]" role="alert">
+        <p className="text-[12px] text-danger" role="alert">
           {etat.erreur}
         </p>
       ) : null}

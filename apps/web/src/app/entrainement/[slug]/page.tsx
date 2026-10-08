@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { BoutonNavigation } from "@/components/BoutonNavigation";
 import { DocumentPanneau, type VueDocument } from "@/components/DocumentPanneau";
 import { dateCourte } from "@/lib/discussions";
 import {
@@ -53,16 +52,16 @@ export default async function PageSujetInedit({ params, searchParams }: Props) {
   const session = await lireSessionPublique();
   if (!session) {
     return (
-      <div className="mx-auto max-w-3xl px-6 py-12">
-        <h1 className="font-serif text-3xl tracking-tight">Sujet d&apos;entraînement inédit</h1>
-        <p className="mt-4 max-w-xl text-neutral-600">
+      <div className="cadre mx-auto max-w-3xl">
+        <h1 className="titre-page">Sujet d&apos;entraînement inédit</h1>
+        <p className="mt-4 max-w-xl text-gris">
           Connectez-vous pour rouvrir ce sujet. Il n&apos;apparaît pas dans le catalogue des
           annales.
         </p>
         <div className="mt-8">
-          <BoutonNavigation href={`/compte/connexion?ensuite=/entrainement/${slug}`}>
+          <Link href={`/compte/connexion?ensuite=/entrainement/${slug}`} className="bouton">
             Connexion
-          </BoutonNavigation>
+          </Link>
         </div>
       </div>
     );
@@ -72,13 +71,13 @@ export default async function PageSujetInedit({ params, searchParams }: Props) {
   if ("statut" in charge && charge.statut === 404) notFound();
   if ("erreur" in charge) {
     return (
-      <div className="mx-auto max-w-3xl px-6 py-12">
-        <h1 className="font-serif text-3xl tracking-tight">Sujet inédit</h1>
-        <p className="mt-4 text-sm text-[#6b2d2d]" role="alert">
+      <div className="cadre mx-auto max-w-3xl">
+        <h1 className="titre-page">Sujet inédit</h1>
+        <p className="mt-4 text-sm text-danger" role="alert">
           {charge.erreur}
         </p>
         <p className="mt-6">
-          <Link href="/entrainement" className="underline">
+          <Link href="/entrainement" className="lien">
             Retour aux sujets
           </Link>
         </p>
@@ -97,34 +96,34 @@ export default async function PageSujetInedit({ params, searchParams }: Props) {
   const baseHref = `/entrainement/${sujet.slug}?partie=${partie}`;
 
   return (
-    <div className="mx-auto max-w-3xl px-6 py-12">
+    <div className="cadre mx-auto max-w-3xl">
       <p className="text-sm">
-        <Link href="/entrainement" className="underline">
+        <Link href="/entrainement" className="lien">
           S&apos;entraîner
         </Link>
       </p>
-      <h1 className="mt-4 font-serif text-3xl tracking-tight">
+      <h1 className="mt-4 titre-page">
         {libelleConcoursInedit(sujet.concours)} {libelleFiliere(sujet.filiere)} {sujet.matiere}{" "}
         {sujet.annee}
       </h1>
-      <p className="mt-4 border border-[#ededed] bg-[#fafafa] px-3 py-2 text-sm leading-relaxed">
+      <p className="mt-4 rounded-lg border border-filet bg-surface px-3 py-2 text-sm leading-relaxed">
         <strong>{sujet.etiquette}.</strong> Ce document n&apos;est pas une annale officielle du
         concours. {libelleMode(sujet.mode)}
         {sujet.theme ? ` — thème : ${sujet.theme}` : ""}. {dateCourte(sujet.cree_le)}.
       </p>
-      <div className="segments mt-8" role="group" aria-label="Partie du sujet inédit">
+      <nav className="selecteur mt-6 mb-4" aria-label="Partie du sujet inédit">
         <Link
           href={hrefPartie(sujet.slug, "sujet")}
-          className="segments__btn"
-          aria-selected={partie === "sujet"}
+          className="selecteur__option"
+          aria-current={partie === "sujet" ? "page" : undefined}
         >
           Sujet
         </Link>
         {sujet.copie.trim() ? (
           <Link
             href={hrefPartie(sujet.slug, "copie")}
-            className="segments__btn"
-            aria-selected={partie === "copie"}
+            className="selecteur__option"
+            aria-current={partie === "copie" ? "page" : undefined}
           >
             Copie de référence
           </Link>
@@ -132,13 +131,13 @@ export default async function PageSujetInedit({ params, searchParams }: Props) {
         {sujet.notice.trim() ? (
           <Link
             href={hrefPartie(sujet.slug, "notice")}
-            className="segments__btn"
-            aria-selected={partie === "notice"}
+            className="selecteur__option"
+            aria-current={partie === "notice" ? "page" : undefined}
           >
             Notice
           </Link>
         ) : null}
-      </div>
+      </nav>
       <DocumentPanneau contenu={textePartie(partie, sujet)} baseHref={baseHref} vue={vue} />
     </div>
   );

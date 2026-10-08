@@ -78,6 +78,9 @@ class FicheMarkdownTests(AvecFront, TestCase):
         onglets = (
             Path(__file__).resolve().parents[3] / "apps/web/src/components/EpreuveTabs.tsx"
         ).read_text(encoding="utf-8")
+        panneau = (
+            Path(__file__).resolve().parents[3] / "apps/web/src/components/DocumentPanneau.tsx"
+        ).read_text(encoding="utf-8")
         affichage = (
             Path(__file__).resolve().parents[3] / "apps/web/src/lib/affichageFiche.ts"
         ).read_text(encoding="utf-8")
@@ -85,7 +88,9 @@ class FicheMarkdownTests(AvecFront, TestCase):
         self.assertNotIn("markdownStocke", source)
         self.assertNotIn("annales/${ep.slug}/sujet.md", source)
         self.assertNotIn("annales/${slug}/sujet.md", onglets)
-        self.assertEqual(onglets.count("<OptionsAffichage"), 6)
+        # Chaque section passe par DocumentOuPdf, qui pose OptionsAffichage avec ou sans texte.
+        self.assertEqual(onglets.count("<DocumentOuPdf"), 6)
+        self.assertEqual(panneau.count("<OptionsAffichage"), 2)
         self.assertIn("liensAffichage", affichage)
         self.assertNotIn("generate_presigned_url", affichage)
         self.assertNotIn("annales/${slug}", affichage)
