@@ -3,13 +3,13 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
-import { libelleBanque } from "@/lib/banques";
-import { libelleFiliere } from "@/lib/filieres";
 import {
   casesDuPanneau,
   compteFiltre,
+  correspondFiltreListe,
   effacerFiltres,
   hrefFiltres,
+  libelleOptionFiltre,
   retirerTag,
   tagsActifs,
   validerPanneau,
@@ -29,19 +29,13 @@ type Props = {
 const DELAI_CASES = 250;
 const DELAI_RECHERCHE = 300;
 
-function libelleZone(cle: CleFiltre, valeur: string): string {
-  if (cle === "concours") return libelleBanque(valeur);
-  if (cle === "filiere") return libelleFiliere(valeur);
-  return valeur;
-}
-
 /** Les panneaux concours et filière parlent en libellés, pas en segments stockés. */
 function valeursAffichees(cle: CleFiltre, valeurs: readonly string[]): string[] {
   if (cle !== "concours" && cle !== "filiere") return [...valeurs];
   const vus = new Set<string>();
   const sortie: string[] = [];
   for (const valeur of valeurs) {
-    const libelle = libelleZone(cle, valeur);
+    const libelle = libelleOptionFiltre(cle, valeur);
     if (vus.has(libelle)) continue;
     vus.add(libelle);
     sortie.push(libelle);
@@ -222,10 +216,13 @@ export function FiltresCatalogue({ options, etat, nombre }: Props) {
     naviguer(effacerFiltres(etatRef.current), 0);
   }
 
-  const requeteListe = filtreListe.trim().toLocaleLowerCase("fr");
-  const listeVisible = requeteListe
-    ? liste.filter((valeur) => valeur.toLocaleLowerCase("fr").includes(requeteListe))
-    : liste;
+  const requeteListe = filtreListe.trim();
+  const listeVisible =
+    requeteListe && menu
+      ? liste.filter((valeur) =>
+          correspondFiltreListe(libelleOptionFiltre(menu, valeur), valeur, requeteListe),
+        )
+      : liste;
 
   function selectionnerTout(cle: CleFiltre) {
     if (!requeteListe) {
@@ -379,7 +376,7 @@ export function FiltresCatalogue({ options, etat, nombre }: Props) {
                                 checked={cochees.includes(valeur)}
                                 onChange={(event) => basculer(cle, valeur, event.target.checked)}
                               />
-                              {valeur}
+                              {libelleOptionFiltre(cle, valeur)}
                             </label>
                           ))}
                         </div>

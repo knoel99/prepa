@@ -6,12 +6,14 @@ import {
   anneeRetenue,
   casesDuPanneau,
   compteFiltre,
+  correspondFiltreListe,
   effacerFiltres,
   estCatalogueEntier,
   estVueDefaut,
   etatDesFiltres,
   filtrerCatalogue,
   hrefFiltres,
+  libelleOptionFiltre,
   lireFiltres,
   optionsFiltres,
   optionsMenus,
@@ -463,5 +465,34 @@ describe("barre d'outils : Effacer et compteurs", () => {
     const options = optionsFiltres(catalogueMathsA());
     const tags = tagsActifs({ ...toutSupprimer(), annees: ["2026"] }, options.annees);
     assert.equal(compteFiltre(tags, "annee"), 0);
+  });
+});
+
+describe("menu de filtre : libellé et recherche", () => {
+  it("affiche le libellé de la matière et garde l'identifiant", () => {
+    assert.equal(libelleOptionFiltre("matiere", "composition-francaise"), "Composition francaise");
+    assert.equal(libelleOptionFiltre("matiere", "chimie-a"), "Chimie A");
+    assert.equal(libelleOptionFiltre("matiere", "Maths A"), "Maths A");
+    assert.equal(libelleOptionFiltre("annee", "2024"), "2024");
+  });
+
+  it("« français », « francais » et « FRANÇAIS » trouvent Composition française", () => {
+    const menu = [
+      { identifiant: "chimie-a", libelle: "Chimie A" },
+      { identifiant: "composition-francaise", libelle: "Composition française" },
+      { identifiant: "maths-a", libelle: "Maths A" },
+    ];
+    const affiche = libelleOptionFiltre("matiere", "composition-francaise");
+    for (const requete of ["français", "francais", "FRANÇAIS"]) {
+      const trouves = menu.filter((option) =>
+        correspondFiltreListe(option.libelle, option.identifiant, requete),
+      );
+      assert.deepEqual(
+        trouves.map((option) => option.libelle),
+        ["Composition française"],
+      );
+      assert.equal(correspondFiltreListe(affiche, "composition-francaise", requete), true);
+      assert.equal(correspondFiltreListe("Chimie A", "chimie-a", requete), false);
+    }
   });
 });

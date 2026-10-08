@@ -1,5 +1,6 @@
 import { banquesAffichees, libelleBanque } from "./banques.ts";
 import { filieresAffichees, libelleFiliere, partiesSimples } from "./filieres.ts";
+import { libelleMatiere } from "./libelleMatiere.ts";
 import type { EpreuveList } from "./types";
 
 /** Année de l'accueil quand l'adresse n'en donne pas. */
@@ -86,6 +87,34 @@ function insensible(a: string, b: string): boolean {
 
 function contient(valeur: string, aiguille: string): boolean {
   return valeur.toLocaleLowerCase("fr").includes(aiguille.toLocaleLowerCase("fr"));
+}
+
+/**
+ * Libellé d'une case de menu. L'identifiant stocké dans l'adresse ne change pas.
+ * Concours et filière réutilisent leurs tables ; la matière, `libelleMatiere`.
+ */
+export function libelleOptionFiltre(cle: CleFiltre, valeur: string): string {
+  if (cle === "concours") return libelleBanque(valeur);
+  if (cle === "filiere") return libelleFiliere(valeur);
+  if (cle === "matiere") return libelleMatiere(valeur);
+  return valeur;
+}
+
+/**
+ * Forme comparable du champ « Filtrer la liste… ».
+ * NFD sépare les accents, qui sont ensuite retirés ; la casse est ignorée.
+ */
+export function normaliserFiltreListe(valeur: string): string {
+  return valeur.normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase("fr");
+}
+
+/** Vrai si la requête est contenue dans le libellé ou dans l'identifiant. */
+export function correspondFiltreListe(libelle: string, identifiant: string, requete: string): boolean {
+  const aiguille = normaliserFiltreListe(requete.trim());
+  if (!aiguille) return true;
+  const forme = normaliserFiltreListe(libelle);
+  const cle = normaliserFiltreListe(identifiant);
+  return forme.includes(aiguille) || cle.includes(aiguille);
 }
 
 function anneeValide(valeur: string): boolean {
