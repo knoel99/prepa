@@ -349,3 +349,101 @@ class MotDePasseApiTests(TestCase):
             self.assertEqual(reponse.json()["code"], "sans_mot_de_passe")
         self.assertIsNone(cache.get(f"throttle_changement_mot_de_passe_{user.pk}"))
         self.assertFalse(User.objects.get(pk=user.pk).has_usable_password())
+
+    def _supprimer(
+        self,
+        access: str,
+        password: str | None = None,
+        *,
+        confirmation: str | None = None,
+    ):
+        self.client.credentials(HTTP_AUTHORIZATION=f"Bearer {access}")
+        corps: dict = {}
+        if password is not None:
+            corps["password"] = password
+        if confirmation is not None:
+            corps["confirmation"] = confirmation
+        return self.client.delete("/api/auth/compte/", corps, format="json")
+
+    def test_essais_faux_a_la_suppression_plafonnes_par_compte(self):
+        taux = settings.REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]["changement_mot_de_passe"]
+        self.assertEqual(taux, "5/min")
+        nombre = int(taux.split("/")[0])
+        ada = self._compte()
+        self._compte("bob@example.com")
+        acces_ada = self._jeton().json()["access"]
+        acces_bob = self._jeton(email="bob@example.com").json()["access"]
+        cle_ada = f"throttle_changement_mot_de_passe_{ada.pk}"
+
+        for _ in range(nombre):
+            mauvais = self._supprimer(acces_ada, "pas-le-bon")
+            self.assertEqual(mauvais.status_code, 400, mauvais.content)
+            self.assertEqual(mauvais.json()["detail"], "Mot de passe incorrect.")
+
+        bloque = self._supprimer(acces_ada, "encore-faux")
+        self.assertEqual(bloque.status_code, 429, bloque.content)
+        self.assertEqual(len(cache.get(cle_ada)), nombre)
+        self.assertTrue(User.objects.filter(pk=ada.pk).exists())
+        self.assertTrue(User.objects.get(pk=ada.pk).check_password(MOT_DE_PASSE))
+
+        # Même adresse (le client de test, comme le BFF) : l'autre compte n'est pas touché.
+        autre = self._supprimer(acces_bob, "pas-le-bon")
+        self.assertEqual(autre.status_code, 400, autre.content)
+        self.assertEqual(autre.json()["detail"], "Mot de passe incorrect.")
+        self.assertEqual(len(cache.get(cle_ada)), nombre)
+        self.assertTrue(User.objects.filter(pk=ada.pk).exists())
+
+    def test_budget_partage_entre_changement_et_suppression(self):
+        taux = settings.REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]["changement_mot_de_passe"]
+        nombre = int(taux.split("/")[0])
+        ada = self._compte()
+        acces = self._jeton().json()["access"]
+        cle = f"throttle_changement_mot_de_passe_{ada.pk}"
+
+        for _ in range(nombre - 1):
+            changement = self._changer(acces, "pas-le-bon")
+            self.assertEqual(changement.status_code, 400, changement.content)
+            self.assertEqual(changement.json()["detail"], "Mot de passe actuel incorrect.")
+
+        suppression = self._supprimer(acces, "encore-faux")
+        self.assertEqual(suppression.status_code, 400, suppression.content)
+        self.assertEqual(suppression.json()["detail"], "Mot de passe incorrect.")
+        self.assertEqual(len(cache.get(cle)), nombre)
+
+        bloque_suppression = self._supprimer(acces, "encore-faux")
+        self.assertEqual(bloque_suppression.status_code, 429, bloque_suppression.content)
+        bloque_changement = self._changer(acces, "encore-faux")
+        self.assertEqual(bloque_changement.status_code, 429, bloque_changement.content)
+        self.assertEqual(len(cache.get(cle)), nombre)
+        self.assertTrue(User.objects.get(pk=ada.pk).check_password(MOT_DE_PASSE))
+
+    def test_compte_sans_mot_de_passe_ignore_le_plafond_a_la_suppression(self):
+        user = self._compte("oauth@example.com")
+        user.set_unusable_password()
+        user.save(update_fields=["password"])
+        emis = emettre_jetons(user)
+        for _ in range(6):
+            reponse = self._supprimer(emis["access"], confirmation="autre")
+            self.assertEqual(reponse.status_code, 400, reponse.content)
+            self.assertEqual(reponse.json()["detail"], "Confirmez la suppression du compte.")
+        cle = f"throttle_changement_mot_de_passe_{user.pk}"
+        self.assertIsNone(cache.get(cle))
+        self.assertTrue(User.objects.filter(pk=user.pk).exists())
+        supprime = self._supprimer(emis["access"], confirmation="supprimer")
+        self.assertEqual(supprime.status_code, 204, supprime.content)
+        self.assertIsNone(cache.get(cle))
+        self.assertFalse(User.objects.filter(pk=user.pk).exists())
+
+    def test_suppression_reussie_apres_essais_faux_sous_le_plafond(self):
+        user = self._compte()
+        acces = self._jeton().json()["access"]
+        cle = f"throttle_changement_mot_de_passe_{user.pk}"
+        for _ in range(4):
+            mauvais = self._supprimer(acces, "pas-le-bon")
+            self.assertEqual(mauvais.status_code, 400, mauvais.content)
+            self.assertEqual(mauvais.json()["detail"], "Mot de passe incorrect.")
+        self.assertEqual(len(cache.get(cle)), 4)
+        supprime = self._supprimer(acces, MOT_DE_PASSE)
+        self.assertEqual(supprime.status_code, 204, supprime.content)
+        self.assertEqual(len(cache.get(cle)), 4)
+        self.assertFalse(User.objects.filter(pk=user.pk).exists())

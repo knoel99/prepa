@@ -290,12 +290,46 @@ def _revoquer_tout(user) -> None:
         BlacklistedToken.objects.get_or_create(token=en_cours)
 
 
+class EssaisMotDePasseActuel(UserRateThrottle):
+    """Plafond des mots de passe actuels faux, par compte.
+
+    `PorteeAuth` est un `AnonRateThrottle` : DRF ne l'applique pas à une
+    requête déjà authentifiée, et le BFF présente toujours la même adresse.
+    La clé est l'identifiant du compte. Le même budget couvre
+    POST /api/auth/mot-de-passe/ et DELETE /api/auth/compte/. Le plafond
+    n'est consommé que par `noter_echec`, appelé quand le mot de passe
+    actuel est refusé — un changement réussi, une suppression réussie ou
+    un compte sans mot de passe ne compte pas.
+    """
+
+    scope = "changement_mot_de_passe"
+
+    def allow_request(self, request, view):
+        view.essais_mot_de_passe = self
+        return super().allow_request(request, view)
+
+    def throttle_success(self):
+        # `allow_request` enregistre d'habitude chaque passage. Ici, seul
+        # un essai faux doit compter : la vue appelle `noter_echec`.
+        return True
+
+    def noter_echec(self) -> None:
+        if getattr(self, "key", None) is None:
+            return
+        super().throttle_success()
+
+
 class SuppressionView(_VueCompte):
+    """Supprime le compte. Un mot de passe actuel faux compte dans le plafond partagé."""
+
+    throttle_classes = [EssaisMotDePasseActuel]
+
     def delete(self, request):
         user = request.user
         if user.has_usable_password():
             mot_de_passe = request.data.get("password") or ""
             if not user.check_password(mot_de_passe):
+                self.essais_mot_de_passe.noter_echec()
                 return Response(
                     {"detail": "Mot de passe incorrect."},
                     status=status.HTTP_400_BAD_REQUEST,
@@ -461,33 +495,6 @@ class ReinitialiserMotDePasseView(VueInterne):
             {"detail": "Mot de passe mis à jour.", "id": user.pk},
             status=status.HTTP_200_OK,
         )
-
-
-class EssaisMotDePasseActuel(UserRateThrottle):
-    """Plafond des mots de passe actuels faux, par compte.
-
-    `PorteeAuth` est un `AnonRateThrottle` : DRF ne l'applique pas à une
-    requête déjà authentifiée, et le BFF présente toujours la même adresse.
-    La clé est l'identifiant du compte. Le plafond n'est consommé que par
-    `noter_echec`, appelé quand le mot de passe actuel est refusé — un
-    changement réussi ou un compte sans mot de passe ne compte pas.
-    """
-
-    scope = "changement_mot_de_passe"
-
-    def allow_request(self, request, view):
-        view.essais_mot_de_passe = self
-        return super().allow_request(request, view)
-
-    def throttle_success(self):
-        # `allow_request` enregistre d'habitude chaque passage. Ici, seul
-        # un essai faux doit compter : la vue appelle `noter_echec`.
-        return True
-
-    def noter_echec(self) -> None:
-        if getattr(self, "key", None) is None:
-            return
-        super().throttle_success()
 
 
 class ChangerMotDePasseView(_VueCompte):
