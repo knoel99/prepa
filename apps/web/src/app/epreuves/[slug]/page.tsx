@@ -186,6 +186,8 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
               <VoisinesEpreuve precedente={precedente} suivante={suivante} />
               <Link
                 href={`/compte/depots/nouveau?epreuve=${encodeURIComponent(ep.slug)}`}
+                // Pas de préchargement au viewport : la vue de fiche ne rend pas le dépôt.
+                prefetch={false}
                 className="capsule"
               >
                 Déposer ma copie
