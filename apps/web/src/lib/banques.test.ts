@@ -10,12 +10,48 @@ describe("libellé de banque", () => {
     }
   });
 
-  it("affiche Mines-Ponts et Centrale-Supélec, et laisse les autres tels quels", () => {
+  it("affiche Mines-Ponts et Centrale-Supélec, et laisse Démo tel quel", () => {
     assert.equal(libelleBanque("mines-ponts"), "Mines-Ponts");
     assert.equal(libelleBanque("centrale-supelec"), "Centrale-Supélec");
     assert.equal(libelleBanque("Centrale-Supélec"), "Centrale-Supélec");
-    assert.equal(libelleBanque("ccinp"), "ccinp");
     assert.equal(libelleBanque("Démo"), "Démo");
+  });
+
+  it("donne leur graphie officielle aux onze concours du filtre", () => {
+    const officiels: Readonly<Record<string, string>> = {
+      "X-ENS": "X-ENS",
+      "Mines-Ponts": "Mines-Ponts",
+      "Centrale-Supélec": "Centrale-Supélec",
+      "agro-veto": "Agro-Véto",
+      ats: "ATS",
+      "banque-pt": "Banque PT",
+      ccinp: "CCINP",
+      "e3a-polytech": "e3a-Polytech",
+      ens: "ENS",
+      g2e: "G2E",
+      hec: "HEC",
+    };
+    assert.equal(Object.keys(officiels).length, 11);
+    for (const [stocke, libelle] of Object.entries(officiels)) {
+      assert.equal(libelleBanque(stocke), libelle);
+    }
+    assert.deepEqual(
+      banquesAffichees([...Object.keys(officiels), "Démo", "x", "x-ens", "centrale-supelec"]),
+      [
+        "X-ENS",
+        "Mines-Ponts",
+        "Centrale-Supélec",
+        "Agro-Véto",
+        "ATS",
+        "Banque PT",
+        "CCINP",
+        "e3a-Polytech",
+        "ENS",
+        "G2E",
+        "HEC",
+        "Démo",
+      ],
+    );
   });
 
   it("ordonne X-ENS, Mines-Ponts, Centrale-Supélec, puis le reste, Démo en dernier", () => {
@@ -30,7 +66,7 @@ describe("libellé de banque", () => {
         "mines-ponts",
         "x-ens",
       ]),
-      ["X-ENS", "Mines-Ponts", "Centrale-Supélec", "agro-veto", "ccinp", "Démo"],
+      ["X-ENS", "Mines-Ponts", "Centrale-Supélec", "Agro-Véto", "CCINP", "Démo"],
     );
   });
 });

@@ -3,13 +3,14 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
-import { libelleBanque } from "@/lib/banques";
-import { libelleFiliere } from "@/lib/filieres";
 import {
+  alignerMatieres,
   casesDuPanneau,
   compteFiltre,
+  correspondFiltreListe,
   effacerFiltres,
   hrefFiltres,
+  libelleOptionFiltre,
   retirerTag,
   tagsActifs,
   validerPanneau,
@@ -29,19 +30,21 @@ type Props = {
 const DELAI_CASES = 250;
 const DELAI_RECHERCHE = 300;
 
-function libelleZone(cle: CleFiltre, valeur: string): string {
-  if (cle === "concours") return libelleBanque(valeur);
-  if (cle === "filiere") return libelleFiliere(valeur);
-  return valeur;
-}
-
-/** Les panneaux concours et filière parlent en libellés, pas en segments stockés. */
-function valeursAffichees(cle: CleFiltre, valeurs: readonly string[]): string[] {
+/**
+ * Concours et filière parlent en libellés.
+ * La matière ramène l'alias d'adresse (« Maths A ») sur le slug publié (« maths-a »).
+ */
+function valeursAffichees(
+  cle: CleFiltre,
+  valeurs: readonly string[],
+  publiees: readonly string[],
+): string[] {
+  if (cle === "matiere") return alignerMatieres(valeurs, publiees);
   if (cle !== "concours" && cle !== "filiere") return [...valeurs];
   const vus = new Set<string>();
   const sortie: string[] = [];
   for (const valeur of valeurs) {
-    const libelle = libelleZone(cle, valeur);
+    const libelle = libelleOptionFiltre(cle, valeur);
     if (vus.has(libelle)) continue;
     vus.add(libelle);
     sortie.push(libelle);
@@ -189,16 +192,18 @@ export function FiltresCatalogue({ options, etat, nombre }: Props) {
     const publiees = publieesDe(cle);
     const deja = new Set(publiees);
     const courant = cle === "annee" ? etatRef.current.annees : etatRef.current[cle];
-    const courantAffiche = valeursAffichees(cle, courant);
+    const courantAffiche = valeursAffichees(cle, courant, publiees);
     setListe([...courantAffiche.filter((valeur) => !deja.has(valeur)), ...publiees]);
-    setCochees(valeursAffichees(cle, casesDuPanneau(etatRef.current, cle, options.annees)));
+    setCochees(valeursAffichees(cle, casesDuPanneau(etatRef.current, cle, options.annees), publiees));
     setFiltreListe("");
     setMenu(cle);
   }
 
   function appliquer(cle: CleFiltre, nouvelles: string[]) {
     const suivant = validerPanneau(etatRef.current, cle, nouvelles, options.annees);
-    setCochees(valeursAffichees(cle, casesDuPanneau(suivant, cle, options.annees)));
+    setCochees(
+      valeursAffichees(cle, casesDuPanneau(suivant, cle, options.annees), publieesDe(cle)),
+    );
     naviguer(suivant, DELAI_CASES);
   }
 
@@ -222,10 +227,13 @@ export function FiltresCatalogue({ options, etat, nombre }: Props) {
     naviguer(effacerFiltres(etatRef.current), 0);
   }
 
-  const requeteListe = filtreListe.trim().toLocaleLowerCase("fr");
-  const listeVisible = requeteListe
-    ? liste.filter((valeur) => valeur.toLocaleLowerCase("fr").includes(requeteListe))
-    : liste;
+  const requeteListe = filtreListe.trim();
+  const listeVisible =
+    requeteListe && menu
+      ? liste.filter((valeur) =>
+          correspondFiltreListe(libelleOptionFiltre(menu, valeur), valeur, requeteListe),
+        )
+      : liste;
 
   function selectionnerTout(cle: CleFiltre) {
     if (!requeteListe) {
@@ -379,7 +387,7 @@ export function FiltresCatalogue({ options, etat, nombre }: Props) {
                                 checked={cochees.includes(valeur)}
                                 onChange={(event) => basculer(cle, valeur, event.target.checked)}
                               />
-                              {valeur}
+                              {libelleOptionFiltre(cle, valeur)}
                             </label>
                           ))}
                         </div>

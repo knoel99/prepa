@@ -13,6 +13,14 @@ const LIBELLES: Readonly<Record<string, string>> = {
   "mines-ponts": "Mines-Ponts",
   "centrale-supelec": "Centrale-Supélec",
   "centrale-supélec": "Centrale-Supélec",
+  "agro-veto": "Agro-Véto",
+  ats: "ATS",
+  "banque-pt": "Banque PT",
+  ccinp: "CCINP",
+  "e3a-polytech": "e3a-Polytech",
+  ens: "ENS",
+  g2e: "G2E",
+  hec: "HEC",
 };
 
 /** Têtes de liste, dans l'ordre d'affichage. */

@@ -147,6 +147,34 @@ class ApiTests(AvecFront, TestCase):
         self.assertEqual(r2022.json()["count"], 1)
         self.assertEqual(self.client.get("/api/catalog/epreuves/", {"q": "zzz"}).json()["count"], 0)
 
+    def test_recherche_ignore_accents(self):
+        """francais, française et FRANÇAIS voient les mêmes épreuves."""
+        ExamContext.objects.create(
+            concours="CCINP",
+            filiere="MP",
+            matiere="composition-francaise",
+            annee=2026,
+            slug="ccinp_mp_composition-francaise_2026",
+        )
+        ExamContext.objects.create(
+            concours="Agro-Véto",
+            filiere="TB",
+            matiere="Chimie",
+            annee=2026,
+            slug="agro-veto_tb_chimie_2026",
+        )
+        vus = []
+        for q in ("francais", "française", "FRANÇAIS"):
+            reponse = self.client.get("/api/catalog/epreuves/", {"q": q})
+            self.assertEqual(reponse.status_code, 200)
+            vus.append([ligne["slug"] for ligne in reponse.json()["results"]])
+        self.assertGreater(len(vus[0]), 0)
+        self.assertEqual(vus[0], vus[1])
+        self.assertEqual(vus[1], vus[2])
+        self.assertIn("ccinp_mp_composition-francaise_2026", vus[0])
+        self.assertNotIn("agro-veto_tb_chimie_2026", vus[0])
+        self.assertNotIn("x-ens_mp_maths-a_2022", vus[0])
+
     def test_banques_visibles_liste_detail_redirection(self):
         ExamContext.objects.create(
             concours="HEC",

@@ -1,5 +1,6 @@
 import { banquesAffichees, libelleBanque } from "./banques.ts";
 import { filieresAffichees, libelleFiliere, partiesSimples } from "./filieres.ts";
+import { libelleMatiere } from "./libelleMatiere.ts";
 import type { EpreuveList } from "./types";
 
 /** Année de l'accueil quand l'adresse n'en donne pas. */
@@ -76,16 +77,84 @@ function lireValeurs(
   return uniques(liste);
 }
 
-function uniquesTries(valeurs: string[]): string[] {
-  return [...new Set(valeurs.filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
+/** Slug stable d'URL : segments non vides, sans capitale. */
+const SLUG_MATIERE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+function representantMatiere(valeurs: readonly string[]): string {
+  const distinctes = [...new Set(valeurs)];
+  const slugs = distinctes
+    .filter((valeur) => SLUG_MATIERE.test(valeur))
+    .sort((a, b) => a.localeCompare(b, "fr"));
+  const ecrit = [...distinctes].sort((a, b) => a.localeCompare(b, "fr"));
+  return slugs[0] ?? ecrit[0] ?? "";
 }
 
-function insensible(a: string, b: string): boolean {
-  return a.localeCompare(b, "fr", { sensitivity: "accent" }) === 0;
+/**
+ * Une entrée de menu par libellé normalisé.
+ * « Maths A » et « maths-a » n'en font qu'une ; l'adresse garde le slug.
+ */
+export function matieresAffichees(matieres: readonly string[]): string[] {
+  const groupes = new Map<string, string[]>();
+  for (const brut of matieres) {
+    const valeur = brut.trim();
+    if (!valeur) continue;
+    const cle = normaliserFiltreListe(libelleMatiere(valeur));
+    const liste = groupes.get(cle);
+    if (liste) liste.push(valeur);
+    else groupes.set(cle, [valeur]);
+  }
+  return [...groupes.values()]
+    .map((valeurs) => representantMatiere(valeurs))
+    .sort((a, b) => libelleMatiere(a).localeCompare(libelleMatiere(b), "fr"));
 }
 
-function contient(valeur: string, aiguille: string): boolean {
-  return valeur.toLocaleLowerCase("fr").includes(aiguille.toLocaleLowerCase("fr"));
+/**
+ * Ramène une matière d'adresse sur le slug publié du même libellé.
+ * Sans équivalent publié, la valeur d'origine reste.
+ */
+export function alignerMatieres(
+  demandees: readonly string[],
+  publiees: readonly string[],
+): string[] {
+  const vus = new Set<string>();
+  const sortie: string[] = [];
+  for (const demande of demandees) {
+    const cle = normaliserFiltreListe(libelleMatiere(demande));
+    const canonique =
+      publiees.find((publiee) => normaliserFiltreListe(libelleMatiere(publiee)) === cle) ?? demande;
+    if (vus.has(canonique)) continue;
+    vus.add(canonique);
+    sortie.push(canonique);
+  }
+  return sortie;
+}
+
+/**
+ * Libellé d'une case de menu. L'identifiant stocké dans l'adresse ne change pas.
+ * Concours et filière réutilisent leurs tables ; la matière, `libelleMatiere`.
+ */
+export function libelleOptionFiltre(cle: CleFiltre, valeur: string): string {
+  if (cle === "concours") return libelleBanque(valeur);
+  if (cle === "filiere") return libelleFiliere(valeur);
+  if (cle === "matiere") return libelleMatiere(valeur);
+  return valeur;
+}
+
+/**
+ * Forme comparable du champ « Filtrer la liste… ».
+ * NFD sépare les accents, qui sont ensuite retirés ; la casse est ignorée.
+ */
+export function normaliserFiltreListe(valeur: string): string {
+  return valeur.normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase("fr");
+}
+
+/** Vrai si la requête est contenue dans le libellé ou dans l'identifiant. */
+export function correspondFiltreListe(libelle: string, identifiant: string, requete: string): boolean {
+  const aiguille = normaliserFiltreListe(requete.trim());
+  if (!aiguille) return true;
+  const forme = normaliserFiltreListe(libelle);
+  const cle = normaliserFiltreListe(identifiant);
+  return forme.includes(aiguille) || cle.includes(aiguille);
 }
 
 function anneeValide(valeur: string): boolean {
@@ -108,7 +177,7 @@ export function optionsFiltres(epreuves: readonly EpreuveList[]): OptionsFiltres
   return {
     concours: banquesAffichees(epreuves.map((ep) => ep.concours)),
     filieres: filieresAffichees(epreuves.map((ep) => ep.filiere)),
-    matieres: uniquesTries(epreuves.map((ep) => ep.matiere)),
+    matieres: matieresAffichees(epreuves.map((ep) => ep.matiere)),
     annees: [...new Set(epreuves.map((ep) => ep.annee))].sort((a, b) => b - a),
     avecCorrige: epreuves.some((ep) => ep.has_corrige),
   };
@@ -280,7 +349,13 @@ export function tagsActifs(etat: EtatFiltres, anneesPubliees: readonly number[])
     filieresVues.add(libelle);
     tags.push({ cle: "filiere", valeur, libelle });
   }
-  for (const valeur of etat.matiere) tags.push({ cle: "matiere", valeur, libelle: valeur });
+  const matieresVues = new Set<string>();
+  for (const valeur of etat.matiere) {
+    const cle = normaliserFiltreListe(libelleMatiere(valeur));
+    if (matieresVues.has(cle)) continue;
+    matieresVues.add(cle);
+    tags.push({ cle: "matiere", valeur, libelle: libelleMatiere(valeur) });
+  }
   if (!anneeEstDefaut(etat.annees) && !couvreToutesLesAnnees(etat.annees, anneesPubliees)) {
     for (const valeur of [...etat.annees].sort(comparerAnnee)) {
       tags.push({ cle: "annee", valeur, libelle: valeur });
@@ -307,6 +382,15 @@ export function retirerTag(etat: EtatFiltres, tag: Pick<TagFiltre, "cle" | "vale
     return {
       ...etat,
       filiere: etat.filiere.filter((valeur) => libelleFiliere(valeur) !== libelle),
+    };
+  }
+  if (tag.cle === "matiere") {
+    const cle = normaliserFiltreListe(libelleMatiere(tag.valeur));
+    return {
+      ...etat,
+      matiere: etat.matiere.filter(
+        (valeur) => normaliserFiltreListe(libelleMatiere(valeur)) !== cle,
+      ),
     };
   }
   return avecValeurs(
@@ -413,18 +497,23 @@ function respecteFiliere(stockee: string, demandees: readonly string[]): boolean
   return demandees.some((demande) => presentes.includes(libelleFiliere(demande)));
 }
 
-function respecte(valeur: string, demandees: readonly string[], mode: "exact" | "contient"): boolean {
+function cleMatiere(valeur: string): string {
+  return normaliserFiltreListe(libelleMatiere(valeur));
+}
+
+/** Même libellé : « Maths A » et « maths-a » couvrent les deux valeurs stockées. */
+function respecteMatiere(stockee: string, demandees: readonly string[]): boolean {
   if (demandees.length === 0) return true;
-  return demandees.some((demande) =>
-    mode === "exact" ? insensible(valeur, demande) : contient(valeur, demande),
-  );
+  const cle = cleMatiere(stockee);
+  return demandees.some((demande) => cleMatiere(demande) === cle);
 }
 
 function correspondRecherche(ep: EpreuveList, q: string): boolean {
-  if (contient(ep.matiere, q) || contient(ep.concours, q) || contient(libelleBanque(ep.concours), q)) {
-    return true;
-  }
-  return /^\d+$/.test(q) && ep.annee === Number(q);
+  const brut = q.trim();
+  const aiguille = normaliserFiltreListe(brut);
+  const champs = [ep.matiere, libelleMatiere(ep.matiere), ep.concours, libelleBanque(ep.concours)];
+  if (aiguille && champs.some((champ) => normaliserFiltreListe(champ).includes(aiguille))) return true;
+  return /^\d+$/.test(brut) && ep.annee === Number(brut);
 }
 
 /**
@@ -456,7 +545,7 @@ export function filtrerCatalogue(
     if (annees && !annees.includes(String(ep.annee))) return false;
     if (!respecteConcours(ep.concours, etat.concours)) return false;
     if (!respecteFiliere(ep.filiere, etat.filiere)) return false;
-    if (!respecte(ep.matiere, etat.matiere, "contient")) return false;
+    if (!respecteMatiere(ep.matiere, etat.matiere)) return false;
     if (etat.corrige && !ep.has_corrige) return false;
     if (etat.q && !correspondRecherche(ep, etat.q)) return false;
     return true;

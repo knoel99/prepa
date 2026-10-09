@@ -13,6 +13,8 @@ par `GET /api/catalog/documents/<clé>`.
 
 from __future__ import annotations
 
+import unicodedata
+
 from django.db.models import Count, Exists, OuterRef, Prefetch, Q
 from django.http import Http404, HttpResponseRedirect
 from rest_framework import generics
@@ -41,6 +43,19 @@ _FILTRES = {
 
 # Durée de fraîcheur des réponses JSON publiques (le contenu ne bouge qu'à l'ingestion).
 _MAX_AGE_JSON = 60
+
+
+def normaliser_recherche(valeur: str) -> str:
+    """Forme comparable d'une recherche : NFD, diacritiques retirés, casse repliée.
+
+    Calculée dans l'application, sur la requête et sur le texte stocké.
+    Pas d'extension ``unaccent`` : le même résultat sous SQLite et Postgres.
+    """
+    decompose = unicodedata.normalize("NFD", valeur or "")
+    sans_diacritiques = "".join(
+        car for car in decompose if not unicodedata.category(car).startswith("M")
+    )
+    return sans_diacritiques.casefold()
 
 
 def _annoter(qs):
@@ -100,13 +115,27 @@ class ExamContextListView(_CachePublicMixin, _DocumentsMixin, generics.ListAPIVi
             value = self.request.query_params.get(param)
             if value:
                 qs = qs.filter(**{lookup: value})
-        # Recherche plein-champ simple : matière, concours ou année.
+        # Recherche plein-champ : matière, concours ou année, sans tenir
+        # compte des accents. Le filtre se fait en mémoire sur les lignes
+        # déjà sélectionnées, puis on restreint par clé primaire pour que
+        # la pagination DRF reste un queryset.
         q = (self.request.query_params.get("q") or "").strip()
         if q:
-            crit = Q(matiere__icontains=q) | Q(concours__icontains=q)
-            if q.isdigit():
-                crit |= Q(annee=int(q))
-            qs = qs.filter(crit)
+            aiguille = normaliser_recherche(q)
+            annee = int(q) if q.isdigit() else None
+            ids = [
+                ep.pk
+                for ep in qs.iterator()
+                if (annee is not None and ep.annee == annee)
+                or (
+                    aiguille
+                    and (
+                        aiguille in normaliser_recherche(ep.matiere)
+                        or aiguille in normaliser_recherche(ep.concours)
+                    )
+                )
+            ]
+            qs = qs.filter(pk__in=ids) if ids else qs.none()
         # Le filtre sur l'annotation `has_corrige_annote` peut perdre le tri du modèle.
         return qs.order_by("-annee", "concours", "filiere", "matiere")
 
