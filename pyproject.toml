@@ -11,7 +11,7 @@ requires-python = ">=3.10"
 license = { file = "LICENSE" }
 authors = [{ name = "Noel Kim", email = "noel.kim99@gmail.com" }]
 dependencies = [
-    "anthropic>=0.49",
+    "anthropic>=0.87",
     "python-dotenv>=1.0",
 ]
 
