@@ -359,10 +359,23 @@ def _utilisateur_si_jeton(request):
     return user if user.is_active else None
 
 
+class DemandesVerificationEmail(UserRateThrottle):
+    """Plafond des demandes de lien de confirmation, par compte.
+
+    `PorteeAuth` est un `AnonRateThrottle` : DRF ne l'applique pas à une
+    requête déjà authentifiée (`get_cache_key` renvoie `None`), et le BFF
+    présente toujours la même adresse. Chaque POST authentifié qui atteint
+    la vue consomme le quota — envoi réussi, échec SMTP, ou retour sans
+    message (adresse déjà confirmée, adresse absente, domaine refusé).
+    """
+
+    scope = "verification_email"
+
+
 class DemanderVerificationEmailView(_VueCompte):
     """Envoie le lien. Un domaine hors liste est refusé, sans e-mail."""
 
-    throttle_classes = [PorteeAuth]
+    throttle_classes = [DemandesVerificationEmail]
 
     def post(self, request):
         user = request.user
