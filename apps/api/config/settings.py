@@ -237,6 +237,9 @@ REST_FRAMEWORK = {
         # POST /api/auth/mot-de-passe/ et DELETE /api/auth/compte/.
         # Bas : une session volée ne doit pas servir d'oracle illimité.
         "changement_mot_de_passe": os.getenv("API_THROTTLE_CHANGEMENT_MOT_DE_PASSE", "5/min"),
+        # Demandes de lien de confirmation, par compte. PorteeAuth (anon)
+        # ne s'applique pas à une session déjà ouverte, et le BFF partage une IP.
+        "verification_email": os.getenv("API_THROTTLE_VERIFICATION_EMAIL", "5/min"),
         # Écritures des discussions, par compte (le BFF partage une seule IP).
         "discussion": os.getenv("API_THROTTLE_DISCUSSION", "20/min"),
         # POST qui appellent le rédacteur, par compte. Le dépôt de contenu

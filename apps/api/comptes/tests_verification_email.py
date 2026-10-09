@@ -11,6 +11,7 @@ from unittest.mock import patch
 from urllib.parse import unquote
 
 from config.settings import _liste_domaines
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core import mail
 from django.core.cache import cache
@@ -243,3 +244,60 @@ class VerificationEmailApiTests(TestCase):
         self.assertEqual(reponse.status_code, 200)
         self.assertEqual(reponse.json()["role"], ROLE_VERIFIE)
         self.assertEqual(mail.outbox, [])
+
+    def _demander_avec(self, access: str):
+        return self.client.post(
+            "/api/auth/verification-email/",
+            {},
+            format="json",
+            HTTP_AUTHORIZATION=f"Bearer {access}",
+        )
+
+    def test_demandes_de_confirmation_plafonnees_par_compte(self):
+        taux = settings.REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]["verification_email"]
+        self.assertEqual(taux, "5/min")
+        nombre = int(taux.split("/")[0])
+        ada = self._compte("ada@cnrs.fr")
+        bob = self._compte("bob@inria.fr")
+        acces_ada = self._jeton_acces("ada@cnrs.fr")
+        acces_bob = self._jeton_acces("bob@inria.fr")
+        cle_ada = f"throttle_verification_email_{ada.pk}"
+        mail.outbox.clear()
+
+        for _ in range(nombre):
+            envoi = self._demander_avec(acces_ada)
+            self.assertEqual(envoi.status_code, 200, envoi.content)
+            self.assertIn("envoyé", envoi.json()["detail"])
+
+        bloque = self._demander_avec(acces_ada)
+        self.assertEqual(bloque.status_code, 429, bloque.content)
+        self.assertEqual(len(cache.get(cle_ada)), nombre)
+        self.assertEqual(len(mail.outbox), nombre)
+
+        # Même adresse (le client de test, comme le BFF) : l'autre compte n'est pas touché.
+        autre = self._demander_avec(acces_bob)
+        self.assertEqual(autre.status_code, 200, autre.content)
+        self.assertEqual(len(mail.outbox), nombre + 1)
+        self.assertEqual(len(cache.get(cle_ada)), nombre)
+        self.assertEqual(len(cache.get(f"throttle_verification_email_{bob.pk}")), 1)
+
+    def test_echec_smtp_consomme_aussi_le_plafond(self):
+        taux = settings.REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]["verification_email"]
+        nombre = int(taux.split("/")[0])
+        ada = self._compte("ada@cea.fr")
+        acces = self._jeton_acces("ada@cea.fr")
+        cle = f"throttle_verification_email_{ada.pk}"
+
+        with patch("comptes.vues.envoyer_lien_confirmation", side_effect=OSError("smtp")):
+            for _ in range(nombre):
+                echec = self._demander_avec(acces)
+                self.assertEqual(echec.status_code, 503, echec.content)
+                self.assertEqual(echec.json()["code"], "envoi_echoue")
+            bloque = self._demander_avec(acces)
+            self.assertEqual(bloque.status_code, 429, bloque.content)
+
+        self.assertEqual(mail.outbox, [])
+        self.assertEqual(len(cache.get(cle)), nombre)
+        self.assertFalse(
+            JetonVerificationEmail.objects.filter(user=ada, utilise_le__isnull=True).exists()
+        )
