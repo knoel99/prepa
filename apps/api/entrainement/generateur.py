@@ -2,7 +2,10 @@
 
 Sans `BELLECOPIE_GENERATEUR_SUJET=moteur` et `ANTHROPIC_API_KEY`, le texte est
 un exemple hors-ligne : la page reste utilisable, aucun appel n'est facturé.
-La clé seule ne suffit pas, comme pour le rédacteur des discussions.
+La clé Anthropic seule ne suffit pas, comme pour le rédacteur des discussions.
+
+Si `OPENROUTER_API_KEY` est posée (et que le drapeau moteur n'est pas armé),
+le sujet est rédigé par un modèle OpenRouter ``:free``. Pas de programme chargé.
 
 Le process Django ne charge pas le `.env` du CLI. Si la variable n'est pas
 dans l'environnement, elle est lue dans le `.env` de la racine du dépôt
@@ -24,7 +27,7 @@ from pathlib import Path
 
 from django.conf import settings
 
-from .models import ETIQUETTE, MODE_HORS_LIGNE, MODE_MOTEUR
+from .models import ETIQUETTE, MODE_HORS_LIGNE, MODE_MOTEUR, MODE_OPENROUTER
 
 _DRAPEAU = "BELLECOPIE_GENERATEUR_SUJET"
 _CLE = "ANTHROPIC_API_KEY"
@@ -34,7 +37,11 @@ _JETONS = "BELLECOPIE_GENERATEUR_SUJET_MAX_TOKENS"
 
 
 class GenerationImpossible(Exception):
-    """Le moteur a été demandé et n'a pas produit de sujet enregistrable."""
+    """La génération demandée n'a pas produit de sujet enregistrable."""
+
+    def __init__(self, message: str, *, statut: int = 503) -> None:
+        super().__init__(message)
+        self.statut = statut
 
 
 @dataclass(frozen=True)
@@ -207,6 +214,40 @@ def _appeler_moteur(demande: Demande) -> Production:
     )
 
 
+def _appeler_openrouter(demande: Demande) -> Production:
+    """Sujet court via OpenRouter. N'ouvre pas le moteur ni le catalogue."""
+    from ia_gratuite.client import IaGratuiteErreur
+    from ia_gratuite.sujet import STYLES, rediger_sujet
+
+    spec = STYLES.get(demande.epreuve)
+    if spec is None:
+        raise GenerationImpossible("Cette épreuve n'est pas proposée.")
+    try:
+        reponse, sujet, copie, notice = rediger_sujet(
+            epreuve=demande.epreuve,
+            annee=demande.annee,
+            theme=demande.theme,
+        )
+    except IaGratuiteErreur as exc:
+        raise GenerationImpossible(str(exc), statut=exc.statut) from exc
+    if not sujet.strip():
+        raise GenerationImpossible("Le modèle gratuit n'a pas renvoyé de sujet.")
+    return Production(
+        contenu=sujet,
+        copie=copie,
+        notice=notice,
+        mode=MODE_OPENROUTER,
+        meta={
+            "moteur": "openrouter",
+            "model": reponse.modele,
+            "epreuve": demande.epreuve,
+        },
+        concours=spec["concours"],
+        filiere=spec["filiere"],
+        matiere=spec["matiere"],
+    )
+
+
 def produire(demande: Demande) -> Production:
     """Sujet Markdown. Lève `GenerationImpossible` si le moteur demandé échoue."""
     injecte = getattr(settings, "GENERATEUR_SUJET", None)
@@ -219,6 +260,8 @@ def produire(demande: Demande) -> Production:
         if not _reglage(_CLE):
             return _exemple(demande, [_CLE])
         return _appeler_moteur(demande)
+    if _reglage("OPENROUTER_API_KEY"):
+        return _appeler_openrouter(demande)
     secrets = [_DRAPEAU + "=moteur"]
     if not _reglage(_CLE):
         secrets.append(_CLE)

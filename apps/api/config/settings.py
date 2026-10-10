@@ -248,6 +248,8 @@ REST_FRAMEWORK = {
         # Génération d'un sujet inédit, par compte. Hors-ligne, aucun appel ;
         # avec BELLECOPIE_GENERATEUR_SUJET=moteur, la requête peut facturer.
         "entrainement": os.getenv("API_THROTTLE_ENTRAINEMENT", "5/min"),
+        # Aide sur un corrigé ou une question, par compte. Modèles :free seulement.
+        "aide_ia": os.getenv("API_THROTTLE_AIDE_IA", "5/min"),
         # Validation ou annulation d'un corrigé, par compte vérifié.
         "validation": os.getenv("API_THROTTLE_VALIDATION", "30/min"),
         # Dépôt d'une copie, par compte. Le placeholder est local ; un notateur

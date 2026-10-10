@@ -17,6 +17,7 @@ from django.db import models
 ETIQUETTE = "Sujet d'entraînement inédit — non officiel"
 MODE_HORS_LIGNE = "hors-ligne"
 MODE_MOTEUR = "moteur"
+MODE_OPENROUTER = "openrouter"
 THEME_MAX = 200
 
 
