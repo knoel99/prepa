@@ -5,8 +5,7 @@
  */
 
 import { readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 
 export const SLUG_SUJET_EXEMPLE = "demo_mp_maths-a_2024";
 
@@ -30,34 +29,23 @@ export type ApercuSujet = {
   mention: string;
 };
 
-function candidatsSujet(): string[] {
-  const ici = dirname(fileURLToPath(import.meta.url));
-  const nom = "sujet_demo_mp_maths-a_2024.md";
-  return [
-    // Source non bundlé : apps/web/src/lib → racine du dépôt.
-    join(ici, "../../../..", FICHIER_SUJET_EXEMPLE),
-    // `next start` et `npm test` : le répertoire courant est apps/web.
-    join(process.cwd(), "..", "api/catalog/fixtures/demo", nom),
-    // Répertoire courant = racine du dépôt.
-    join(process.cwd(), FICHIER_SUJET_EXEMPLE),
-  ];
-}
+const NOM_SUJET = "sujet_demo_mp_maths-a_2024.md";
 
 let memoire: string | null = null;
 
-/** Corps Markdown du sujet d'exemple, lu sur le disque. */
+/**
+ * Corps Markdown du sujet d'exemple.
+ * Chemin littéral : `npm test` et `next start` partent de apps/web,
+ * un lancement depuis la racine du dépôt reste couvert.
+ */
 export function lireSujetExemple(): string {
   if (memoire !== null) return memoire;
-  const essais: string[] = [];
-  for (const chemin of candidatsSujet()) {
-    try {
-      memoire = readFileSync(chemin, "utf8");
-      return memoire;
-    } catch {
-      essais.push(chemin);
-    }
+  try {
+    memoire = readFileSync(join(process.cwd(), "../api/catalog/fixtures/demo", NOM_SUJET), "utf8");
+  } catch {
+    memoire = readFileSync(join(process.cwd(), "apps/api/catalog/fixtures/demo", NOM_SUJET), "utf8");
   }
-  throw new Error(`Sujet d'exemple introuvable (${essais.join(", ")}).`);
+  return memoire;
 }
 
 /** Titre `#` du sujet, tel qu'il est écrit dans le fichier. */

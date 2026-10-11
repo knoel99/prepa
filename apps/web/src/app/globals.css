@@ -2190,3 +2190,39 @@ td.catalogue__annee {
   gap: 0.5rem;
   margin-top: 0.75rem;
 }
+
+/* Sous 900 px la barre du haut mange de la hauteur : on resserre l'aperçu
+   pour garder le bouton d'inscription dans le premier écran à 390 px. */
+@media (max-width: 899.98px) {
+  .apercu-sujet section {
+    margin-top: 0.65rem;
+  }
+
+  .apercu-sujet__feuille {
+    padding: 0.5rem 0.75rem 0.45rem;
+  }
+
+  .apercu-sujet__corps .document__titre {
+    margin-bottom: 0.25rem;
+  }
+
+  .apercu-sujet__corps h2 {
+    margin-top: 0.35rem;
+  }
+
+  .apercu-sujet__corps .katex-display {
+    margin-block: 0.2rem;
+  }
+
+  .apercu-sujet__promesse {
+    margin-top: 0.45rem;
+  }
+
+  .apercu-sujet__actions {
+    margin-top: 0.45rem;
+  }
+
+  .apercu-sujet .texte-aide {
+    margin-top: 0.35rem;
+  }
+}
