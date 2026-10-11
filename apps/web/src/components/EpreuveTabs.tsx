@@ -2,14 +2,15 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { hrefDocument } from "@/lib/api";
 import type { LienPdf } from "@/lib/affichageFiche";
-import { corrigeOuvert, hrefCorrige, modeAffichageCopies } from "@/lib/copiesAffichage";
+import { badgeVariante, hrefSignalerErreur, texteBadgeIa } from "@/lib/badgeCorrige";
+import { corrigeOuvert, hrefCorrige, libelleCorrige, modeAffichageCopies } from "@/lib/copiesAffichage";
 import { hrefDiscussions } from "@/lib/discussions";
 import { ongletDisponible, type Onglet, type StockDocuments } from "@/lib/onglets";
 import type { SessionPublique } from "@/lib/session";
 import type { CopieCommentee, CopieDetail } from "@/lib/types";
 import { DemandeAide } from "./DemandeAide";
 import { PanneauValidation } from "./ValidationCorrige";
-import { DocumentOuPdf, type VueDocument } from "./DocumentPanneau";
+import { DocumentOuPdf, type EnteteCorrige, type VueDocument } from "./DocumentPanneau";
 import { OngletsClavier } from "./OngletsClavier";
 
 export type { Onglet } from "@/lib/onglets";
@@ -25,12 +26,8 @@ function LienDocument({ href, label }: { href: string; label: string }) {
   );
 }
 
-function libellePublic(nom: string, index: number, total: number): string {
-  const bas = nom.trim().toLocaleLowerCase("fr");
-  if (!nom.trim() || bas.includes("corrig") || bas.includes("copie ia") || bas === "ia") {
-    return total === 1 ? "Corrigé" : `Corrigé ${index + 1}`;
-  }
-  return nom.trim();
+function enteteCorrige(slug: string, badge: string | null): EnteteCorrige {
+  return { badge, signalement: hrefSignalerErreur(slug) };
 }
 
 type ChoixCorrige = { cle: string; libelle: string; pdf: boolean };
@@ -231,6 +228,7 @@ export function EpreuveTabs({
           <VarianteDirecte
             slug={slug}
             variante={copiesCommentees[0]}
+            copies={copies}
             baseHref={href("copie")}
             vue={vue}
             connecte={session !== null}
@@ -239,6 +237,7 @@ export function EpreuveTabs({
         {sectionCopie && modeCopies === "liste" && (
           <ListeVariantes
             slug={slug}
+            copies={copies}
             copiesCommentees={copiesCommentees}
             demandee={corrige}
             vue={vue}
@@ -269,12 +268,14 @@ export function EpreuveTabs({
 function VarianteDirecte({
   slug,
   variante,
+  copies,
   baseHref,
   vue,
   connecte,
 }: {
   slug: string;
   variante: CopieCommentee | undefined;
+  copies: CopieDetail[];
   baseHref: string;
   vue: VueDocument;
   connecte: boolean;
@@ -283,18 +284,28 @@ function VarianteDirecte({
   const corps = variante.markdown?.trim() ? variante.markdown : null;
   const pdf = pdfDe(variante.cle_pdf);
   return (
-    <DocumentOuPdf corps={corps} pdf={pdf} baseHref={baseHref} vue={vue} slug={slug} connecte={connecte} />
+    <DocumentOuPdf
+      corps={corps}
+      pdf={pdf}
+      baseHref={baseHref}
+      vue={vue}
+      slug={slug}
+      connecte={connecte}
+      entete={enteteCorrige(slug, badgeVariante(variante.variante, copies))}
+    />
   );
 }
 
 function ListeVariantes({
   slug,
+  copies,
   copiesCommentees,
   demandee,
   vue,
   connecte,
 }: {
   slug: string;
+  copies: CopieDetail[];
   copiesCommentees: CopieCommentee[];
   demandee: string | undefined;
   vue: VueDocument;
@@ -303,9 +314,10 @@ function ListeVariantes({
   const ouverte = corrigeOuvert(copiesCommentees, demandee);
   const choisie = copiesCommentees.find((item) => item.variante === ouverte) ?? null;
   const corps = choisie?.markdown?.trim() ? choisie.markdown : null;
+  const masques = copies.flatMap((copie) => [copie.provider, copie.model]);
   const choix = copiesCommentees.map((item, index) => ({
     cle: item.variante,
-    libelle: libellePublic(item.variante, index, copiesCommentees.length),
+    libelle: libelleCorrige(item.variante, index, copiesCommentees.length, masques),
     pdf: Boolean(item.cle_pdf),
   }));
   return (
@@ -319,6 +331,7 @@ function ListeVariantes({
           vue={vue}
           slug={slug}
           connecte={connecte}
+          entete={enteteCorrige(slug, badgeVariante(choisie.variante, copies))}
         />
       )}
     </>
@@ -351,7 +364,7 @@ function CopiesSansCle({
     const choisie = avecTexte.find((copie) => String(copie.id) === ouverte) ?? null;
     const choix = avecTexte.map((copie, index) => ({
       cle: String(copie.id),
-      libelle: libellePublic(copie.provider, index, avecTexte.length),
+      libelle: libelleCorrige("", index, avecTexte.length),
       pdf: false,
     }));
     return (
@@ -365,6 +378,7 @@ function CopiesSansCle({
             vue={vue}
             slug={slug}
             connecte={connecte}
+            entete={enteteCorrige(slug, texteBadgeIa(choisie))}
           />
         )}
       </>
@@ -374,6 +388,14 @@ function CopiesSansCle({
   const corps = avecTexte[0]?.contenu ?? texteStocke;
   if (!corps && !pdf) return null;
   return (
-    <DocumentOuPdf corps={corps} pdf={pdf} baseHref={baseHref} vue={vue} slug={slug} connecte={connecte} />
+    <DocumentOuPdf
+      corps={corps}
+      pdf={pdf}
+      baseHref={baseHref}
+      vue={vue}
+      slug={slug}
+      connecte={connecte}
+      entete={enteteCorrige(slug, avecTexte[0] ? texteBadgeIa(avecTexte[0]) : null)}
+    />
   );
 }

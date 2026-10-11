@@ -1426,6 +1426,144 @@ td.catalogue__annee {
   gap: 0.5rem;
 }
 
+/* Corrigé : badge en tête, signalement, outils repliés au téléphone. */
+.entete-corrige {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  min-width: 0;
+  margin: 0 0 0.75rem;
+}
+
+.badge-ia {
+  max-width: 100%;
+  margin: 0;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--color-accent-filet);
+  border-radius: 999px;
+  background: var(--color-accent-doux);
+  color: var(--color-accent-encre);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.entete-corrige__signaler {
+  font-size: 13px;
+}
+
+.menu-outils__bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 0.65rem;
+  box-sizing: border-box;
+  border: 1px solid var(--color-filet-fort);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-encre);
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  list-style: none;
+}
+
+.menu-outils__bouton::-webkit-details-marker {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .document-corrige .menu-outils__bouton {
+    display: none;
+  }
+
+  .document-corrige .menu-outils,
+  .document-corrige .menu-outils:not([open]) > .menu-outils__panneau,
+  .document-corrige .menu-outils[open] > .menu-outils__panneau {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+  }
+}
+
+@media (max-width: 639.98px) {
+  .document-corrige .copie-prose p.bloc:not(.document__titre) {
+    display: inline;
+    margin-block: 0;
+  }
+
+  .document-corrige .copie-prose p.bloc-suite::before,
+  .document-corrige .copie-prose li > .bloc-suite:not(:has(.katex-display))::before {
+    content: " ";
+  }
+
+  .document-corrige .copie-prose p.bloc:not(.bloc-suite):not(.document__titre)::before {
+    content: "";
+    display: block;
+    height: 1.25rem;
+  }
+
+  /* Une puce coupée sur plusieurs lignes source rejoint le même paragraphe.
+     Une formule centrée dans la puce reste un bloc. */
+  .document-corrige .copie-prose li > .bloc:not(:has(.katex-display)) {
+    display: inline;
+  }
+
+  .document-corrige {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 0.5rem;
+    align-items: start;
+  }
+
+  .document-corrige .entete-corrige {
+    grid-column: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .document-corrige .barre-document {
+    grid-column: 2;
+    grid-row: 1;
+    position: relative;
+    justify-content: flex-end;
+    margin-bottom: 0.5rem;
+  }
+
+  .document-corrige .surface {
+    grid-column: 1 / -1;
+  }
+
+  .document-corrige .menu-outils {
+    position: relative;
+  }
+
+  .document-corrige .menu-outils[open] > .menu-outils__panneau {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 0.25rem);
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    min-width: 12rem;
+    padding: 0.5rem;
+    border: 1px solid var(--color-filet);
+    border-radius: 8px;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-popover);
+  }
+}
+
 .feuille {
   padding: 1.5rem;
 }
