@@ -4,13 +4,14 @@ import { describe, it } from "node:test";
 import { ariaCourant, sectionRail } from "./sectionRail.ts";
 
 describe("section active du rail", () => {
-  it("le catalogue couvre l'accueil et les fiches", () => {
-    assert.equal(sectionRail("/"), "catalogue");
+  it("le catalogue est /epreuves, pas l'accueil", () => {
+    assert.equal(sectionRail("/"), null);
+    assert.equal(sectionRail("/epreuves"), "catalogue");
     assert.equal(sectionRail("/epreuves/x-ens_mp_maths-a_2024"), "catalogue");
   });
 
-  it("Mes dépôts l'emporte sur Compte", () => {
-    assert.equal(sectionRail("/compte/depots/nouveau"), "depots");
+  it("les dépôts restent dans le compte", () => {
+    assert.equal(sectionRail("/compte/depots/nouveau"), "compte");
     assert.equal(sectionRail("/compte"), "compte");
     assert.equal(sectionRail("/compte/verification"), "compte");
     assert.equal(sectionRail("/compte/connexion"), "connexion");
@@ -28,8 +29,9 @@ describe("section active du rail", () => {
   });
 
   it("page exacte puis section", () => {
-    assert.equal(ariaCourant("/", "/", "catalogue"), "page");
-    assert.equal(ariaCourant("/epreuves/a", "/", "catalogue"), "true");
-    assert.equal(ariaCourant("/entrainement", "/", "catalogue"), undefined);
+    assert.equal(ariaCourant("/epreuves", "/epreuves", "catalogue"), "page");
+    assert.equal(ariaCourant("/epreuves/a", "/epreuves", "catalogue"), "true");
+    assert.equal(ariaCourant("/", "/epreuves", "catalogue"), undefined);
+    assert.equal(ariaCourant("/entrainement", "/epreuves", "catalogue"), undefined);
   });
 });

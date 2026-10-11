@@ -24,9 +24,9 @@ from catalog.models import ExamContext, GeneratedCopy
 
 class PageSizeTests(TestCase):
     def test_page_size_aligne_avec_le_front(self):
-        """L'accueil suit les pages de l'API. Il n'embarque plus une taille locale."""
+        """Le catalogue suit les pages de l'API. Il n'embarque plus une taille locale."""
         racine = Path(__file__).resolve().parents[3]
-        page_tsx = racine / "apps" / "web" / "src" / "app" / "page.tsx"
+        page_tsx = racine / "apps" / "web" / "src" / "app" / "epreuves" / "page.tsx"
         api_ts = racine / "apps" / "web" / "src" / "lib" / "api.ts"
         if not page_tsx.exists():  # API installée hors du monorepo : rien à vérifier
             self.skipTest("front absent")

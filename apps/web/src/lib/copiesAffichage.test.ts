@@ -6,6 +6,7 @@ import {
   corrigeParDefaut,
   etiquetteCopieCommentee,
   hrefCorrige,
+  libelleCorrige,
   modeAffichageCopies,
 } from "./copiesAffichage.ts";
 import type { EpreuveList } from "./types.ts";
@@ -65,6 +66,14 @@ describe("affichage des copies commentées", () => {
   it("l'adresse d'un corrigé garde doc=copie", () => {
     assert.equal(hrefCorrige("x_mp_maths-b_2026", "opus"), "/epreuves/x_mp_maths-b_2026?doc=copie&corrige=opus");
     assert.equal(hrefCorrige("s", "a b/c"), "/epreuves/s?doc=copie&corrige=a%20b%2Fc");
+  });
+
+  it("ne montre ni la source ni l'auteur dans le sélecteur", () => {
+    assert.equal(libelleCorrige("", 0, 2), "Corrigé 1");
+    assert.equal(libelleCorrige("opus", 1, 3, ["opus", "claude-opus-4-8"]), "Corrigé 2");
+    assert.equal(libelleCorrige("opus-latex", 0, 2, ["opus"]), "Corrigé 1");
+    assert.equal(libelleCorrige("copie IA", 0, 1), "Corrigé");
+    assert.equal(libelleCorrige("cours", 0, 2, ["opus"]), "cours");
   });
 
   it("le catalogue ne pose qu'un lien, sans nommer une variante officielle", () => {

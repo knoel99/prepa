@@ -13,6 +13,7 @@ import {
   estVueDefaut,
   etatDesFiltres,
   filtrerCatalogue,
+  cibleAncienCatalogue,
   hrefFiltres,
   libelleOptionFiltre,
   lireFiltres,
@@ -273,7 +274,7 @@ describe("filtres à plusieurs valeurs", () => {
     const etatAccueil = etatDesFiltres(accueil);
     assert.equal(anneePourListe(accueil.annee, accueil.anneeInvalide), "2026");
     assert.equal(plusieursValeurs(accueil), false);
-    assert.equal(hrefFiltres(etatAccueil), "/");
+    assert.equal(hrefFiltres(etatAccueil), "/epreuves");
     assert.deepEqual(tagsActifs(etatAccueil, options.annees), []);
     assert.equal(estVueDefaut(etatAccueil), true);
     assert.equal(estCatalogueEntier(etatAccueil, options.annees), false);
@@ -290,7 +291,7 @@ describe("filtres à plusieurs valeurs", () => {
     assert.equal(tout.corrige, false);
     assert.deepEqual(tout.concours, []);
     assert.deepEqual(tagsActifs(tout, options.annees), []);
-    assert.equal(hrefFiltres(tout), "/");
+    assert.equal(hrefFiltres(tout), "/epreuves");
     assert.deepEqual(
       filtrerCatalogue(catalogue, tout, options.annees).map((ep) => ep.annee),
       [2026],
@@ -445,7 +446,7 @@ describe("barre d'outils : Effacer et compteurs", () => {
       corrige: true,
     };
     assert.deepEqual(effacerFiltres(etat), { ...toutSupprimer(), q: "maths" });
-    assert.equal(hrefFiltres(effacerFiltres(etat)), "/?q=maths");
+    assert.equal(hrefFiltres(effacerFiltres(etat)), "/epreuves?q=maths");
   });
 
   it("le compteur d'une pastille suit ses tags", () => {
@@ -559,5 +560,18 @@ describe("valeurs de filtre publiées", () => {
     assert.deepEqual(listes[1], listes[2]);
     assert.ok(listes[0]?.includes("ccinp-MP-composition-francaise-2026"));
     assert.equal(listes[0]?.includes("agro-veto-TB-Chimie-2026"), false);
+  });
+});
+
+describe("ancienne adresse du catalogue", () => {
+  it("ne redirige l'accueil que si un filtre de catalogue est présent", () => {
+    assert.equal(cibleAncienCatalogue({}), null);
+    assert.equal(cibleAncienCatalogue({ utm: "campagne" }), null);
+    assert.equal(cibleAncienCatalogue({ q: "" }), null);
+    assert.equal(cibleAncienCatalogue({ q: "maths" }), "/epreuves?q=maths");
+    assert.equal(
+      cibleAncienCatalogue({ annee: ["2024", "2023"], page: "2" }),
+      "/epreuves?annee=2024&annee=2023&page=2",
+    );
   });
 });

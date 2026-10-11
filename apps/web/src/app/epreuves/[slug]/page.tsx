@@ -6,7 +6,7 @@ import { appliquerValidations } from "@/lib/validationCorrige";
 import { hrefAliasEpreuve } from "@/lib/adresseEpreuve";
 import { libelleBanque } from "@/lib/banques";
 import { libelleFiliere } from "@/lib/filieres";
-import { hrefFiltres, toutSupprimer } from "@/lib/filtres";
+import { CHEMIN_CATALOGUE, hrefFiltres, toutSupprimer } from "@/lib/filtres";
 import { libelleMatiere } from "@/lib/libelleMatiere";
 import { voisinesDansLaFamille } from "@/lib/groupesCatalogue";
 import { DOC_DISCUSSIONS, hrefDiscussions, lireAncreQuestion, lireIdFil } from "@/lib/discussions";
@@ -165,7 +165,7 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
           <nav aria-label="Fil d'Ariane">
             <ol className="fil-ariane">
               <li>
-                <Link href="/">Catalogue</Link>
+                <Link href={CHEMIN_CATALOGUE}>Catalogue</Link>
               </li>
               <li>
                 <Link href={hrefFiltres(parBanque)}>{banque}</Link>
