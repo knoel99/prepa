@@ -21,6 +21,8 @@ const LIBELLES: Readonly<Record<string, string>> = {
   ens: "ENS",
   g2e: "G2E",
   hec: "HEC",
+  // Le slug perd l'accent : `demo_mp_…` s'affiche « Démo », comme la valeur stockée.
+  demo: "Démo",
 };
 
 /** Têtes de liste, dans l'ordre d'affichage. */

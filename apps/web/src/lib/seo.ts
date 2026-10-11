@@ -88,23 +88,46 @@ export function referencementEpreuve(
   return { noindex, canonical, actif };
 }
 
+export const IMAGE_ACCUEIL = "/og-image.png";
+
+/** Visuel statique de l'accueil, fichier `public/og-image.png` (1200×630). */
+export const IMAGE_ACCUEIL_META = {
+  url: IMAGE_ACCUEIL,
+  width: 1200,
+  height: 630,
+  alt: "La Belle Copie. Des corrigés et des copies, commentés, pour les concours.",
+};
+
+export function urlAbsolue(chemin: string): string {
+  return new URL(chemin, SITE_URL).href;
+}
+
 export function metaPage(opts: {
   titre: string;
   titreAbsolu?: boolean;
   description: string;
   canonical: string;
   noindex?: boolean;
+  image?: { url: string; width: number; height: number; alt: string };
 }): Metadata {
+  const url = urlAbsolue(opts.canonical);
   return {
     title: opts.titreAbsolu ? { absolute: opts.titre } : opts.titre,
     description: opts.description,
-    alternates: { canonical: opts.canonical },
+    alternates: { canonical: url },
     ...(opts.noindex ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       ...OG,
       title: opts.titre,
       description: opts.description,
-      url: opts.canonical,
+      url,
+      ...(opts.image ? { images: [opts.image] } : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: opts.titre,
+      description: opts.description,
+      ...(opts.image ? { images: [opts.image] } : {}),
     },
   };
 }

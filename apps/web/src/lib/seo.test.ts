@@ -1,0 +1,47 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+
+import { DESCRIPTION_SITE, IMAGE_ACCUEIL_META, metaPage } from "./seo.ts";
+
+describe("balises de partage", () => {
+  it("donne à une fiche son adresse, pas celle de l'accueil", () => {
+    const meta = metaPage({
+      titre: "Agro-Véto BCPST Anglais 2026",
+      description:
+        "Agro-Véto BCPST Anglais 2026. Énoncé, rapport de jury et documents du catalogue.",
+      canonical: "/epreuves/agro-veto_bcpst_anglais_2026",
+    });
+    assert.equal(
+      meta.alternates?.canonical,
+      "https://labellecopie.fr/epreuves/agro-veto_bcpst_anglais_2026",
+    );
+    assert.equal(meta.openGraph?.url, "https://labellecopie.fr/epreuves/agro-veto_bcpst_anglais_2026");
+    assert.equal(meta.openGraph?.title, "Agro-Véto BCPST Anglais 2026");
+    assert.equal(
+      meta.openGraph?.description,
+      "Agro-Véto BCPST Anglais 2026. Énoncé, rapport de jury et documents du catalogue.",
+    );
+    assert.deepEqual(meta.twitter, {
+      card: "summary_large_image",
+      title: "Agro-Véto BCPST Anglais 2026",
+      description:
+        "Agro-Véto BCPST Anglais 2026. Énoncé, rapport de jury et documents du catalogue.",
+    });
+    assert.equal(meta.openGraph?.images, undefined);
+  });
+
+  it("pose l'image statique 1200×630 sur l'accueil", () => {
+    const meta = metaPage({
+      titre: "La Belle Copie",
+      titreAbsolu: true,
+      description: DESCRIPTION_SITE,
+      canonical: "/",
+      image: IMAGE_ACCUEIL_META,
+    });
+    assert.equal(meta.openGraph?.url, "https://labellecopie.fr/");
+    assert.deepEqual(meta.openGraph?.images, [IMAGE_ACCUEIL_META]);
+    assert.deepEqual(meta.twitter?.images, [IMAGE_ACCUEIL_META]);
+    assert.equal(IMAGE_ACCUEIL_META.width, 1200);
+    assert.equal(IMAGE_ACCUEIL_META.height, 630);
+  });
+});
