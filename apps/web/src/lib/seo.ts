@@ -109,12 +109,15 @@ export function urlAbsolue(chemin: string): string {
 export function metaPage(opts: {
   titre: string;
   titreAbsolu?: boolean;
+  /** Titre Open Graph et Twitter. Défaut : le titre de page, sans le nom du site. */
+  titrePartage?: string;
   description: string;
   canonical: string;
   noindex?: boolean;
   image?: { url: string; width: number; height: number; alt: string };
 }): Metadata {
   const url = urlAbsolue(opts.canonical);
+  const titrePartage = opts.titrePartage ?? opts.titre;
   return {
     title: opts.titreAbsolu ? { absolute: opts.titre } : opts.titre,
     description: opts.description,
@@ -122,14 +125,14 @@ export function metaPage(opts: {
     ...(opts.noindex ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       ...OG,
-      title: opts.titre,
+      title: titrePartage,
       description: opts.description,
       url,
       ...(opts.image ? { images: [opts.image] } : {}),
     },
     twitter: {
       card: "summary_large_image",
-      title: opts.titre,
+      title: titrePartage,
       description: opts.description,
       ...(opts.image ? { images: [opts.image] } : {}),
     },

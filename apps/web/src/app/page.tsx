@@ -77,7 +77,7 @@ export default async function Accueil({
         </h1>
         {sousTitre ? <p className="landing__sous">{sousTitre}</p> : null}
         <div className="landing__ctas">
-          <Link href={HREF_INSCRIPTION} className="capsule landing__cta">
+          <Link href={HREF_INSCRIPTION} prefetch={false} className="capsule landing__cta">
             {LIBELLE_CTA}
           </Link>
           <Link href={HREF_FORFAITS} className="lien landing__forfait">
@@ -191,7 +191,7 @@ export default async function Accueil({
           {TITRE_APPEL}
         </h2>
         <p className="landing__sous">{DETAIL_APPEL}</p>
-        <Link href={HREF_INSCRIPTION} className="capsule landing__cta">
+        <Link href={HREF_INSCRIPTION} prefetch={false} className="capsule landing__cta">
           {LIBELLE_CTA}
         </Link>
       </section>

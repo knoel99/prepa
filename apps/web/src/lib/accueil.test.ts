@@ -110,11 +110,14 @@ describe("pages", () => {
     const accueil = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
     const catalogue = readFileSync(new URL("../app/epreuves/page.tsx", import.meta.url), "utf8");
     assert.match(accueil, /listerEpreuves\(/);
-    assert.match(accueil, /sousTitreAccueil\(/);
+    assert.match(accueil, /page\.count/);
+    assert.match(accueil, /sousTitreAccueil\(nombre\)/);
     assert.match(accueil, /pageTarifs\(/);
     assert.doesNotMatch(accueil, /listerCatalogueComplet/);
     assert.doesNotMatch(accueil, /Lecture seule/);
     assert.doesNotMatch(accueil, /\b176\b/);
+    assert.doesNotMatch(accueil, /["'`]N épreuves/);
+    assert.doesNotMatch(accueil, /sousTitreAccueil\(\s*["'`]N["'`]\s*\)/);
     assert.match(catalogue, /listerCatalogueComplet/);
     assert.match(catalogue, /canonical: "\/epreuves"/);
     assert.doesNotMatch(catalogue, /const PAGE_SIZE/);
