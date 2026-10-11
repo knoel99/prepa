@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawn, type ChildProcess } from "node:child_process";
-import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
+import { createServer, type AddressInfo, type IncomingMessage, type ServerResponse } from "node:http";
 import { once } from "node:events";
 import path from "node:path";
 import { after, before, describe, it } from "node:test";
@@ -47,13 +47,17 @@ function repondreAmont(req: IncomingMessage, res: ServerResponse) {
   else res.end(corps);
 }
 
-async function portLibre(): Promise<number> {
+function portDe(serveur: ReturnType<typeof createServer>): number {
+  const adresse = serveur.address();
+  if (!adresse || typeof adresse === "string") throw new Error("port introuvable");
+  return (adresse as AddressInfo).port;
+}
+
+async function reserverPort(): Promise<number> {
   const serveur = createServer();
   serveur.listen(0, "127.0.0.1");
   await once(serveur, "listening");
-  const adresse = serveur.address();
-  if (!adresse || typeof adresse === "string") throw new Error("port introuvable");
-  const port = adresse.port;
+  const port = portDe(serveur);
   serveur.close();
   await once(serveur, "close");
   return port;
@@ -111,11 +115,13 @@ function detail(sauts: Saut[]): string {
 
 describe("slash du proxy /api", { timeout: 180_000 }, () => {
   before(async () => {
-    portAmont = await portLibre();
-    portFront = await portLibre();
     amont = createServer(repondreAmont);
-    amont.listen(portAmont, "127.0.0.1");
+    amont.listen(0, "127.0.0.1");
     await once(amont, "listening");
+    portAmont = portDe(amont);
+    // Réservé pendant que l'amont écoute : sinon le noyau peut rendre
+    // le même port aux deux, et Next s'arrête (EADDRINUSE).
+    portFront = await reserverPort();
 
     front = spawn(
       process.execPath,
