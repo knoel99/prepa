@@ -1,6 +1,6 @@
 /**
  * Demande d'explication sur un corrigé ou une question de sujet.
- * Le modèle n'est affiché que s'il se termine par `:free`.
+ * Le modèle affiché est un identifiant OpenRouter (`fournisseur/modèle`).
  */
 
 export const DEMANDE_MAX = 2_000;
@@ -30,11 +30,15 @@ export function erreurAide(cible: string, demande: string, ancre: string): strin
   return null;
 }
 
-/** Réponse d'aide lisible, ou null si la forme n'est pas un modèle gratuit. */
+/** `fournisseur/modèle`, suffixe facultatif. Même forme que le client API. */
+const IDENTIFIANT_MODELE =
+  /^[A-Za-z0-9][A-Za-z0-9._-]{0,64}\/[A-Za-z0-9][A-Za-z0-9._:-]{0,120}$/;
+
+/** Réponse d'aide lisible, ou null si l'identifiant de modèle est illisible. */
 export function lireReponse(valeur: unknown): ReponseAide | null {
   if (!valeur || typeof valeur !== "object") return null;
   const objet = valeur as { reponse?: unknown; modele?: unknown };
   if (typeof objet.reponse !== "string" || !objet.reponse.trim()) return null;
-  if (typeof objet.modele !== "string" || !objet.modele.endsWith(":free")) return null;
+  if (typeof objet.modele !== "string" || !IDENTIFIANT_MODELE.test(objet.modele)) return null;
   return { reponse: objet.reponse, modele: objet.modele };
 }

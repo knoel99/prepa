@@ -116,7 +116,7 @@ export function EpreuveTabs({
   discussions?: ReactNode;
   /** Session publique : le bouton de validation ne s'affiche que pour le rôle vérifié. */
   session?: SessionPublique | null;
-  /** Modèle gratuit armé (clé OpenRouter présente). Sinon le formulaire reste éteint. */
+  /** Aide armée (clé OpenRouter présente). Sinon le formulaire reste éteint. */
   aideActive?: boolean;
 }) {
   const discussionsOuvertes = discussions !== null && discussions !== undefined;

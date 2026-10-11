@@ -58,7 +58,7 @@ export function destinationApresCompte(brut: string): string {
 
 export function libelleMode(mode: string): string {
   if (mode === "moteur") return "Produit par le moteur";
-  if (mode === "openrouter") return "Modèle gratuit";
+  if (mode === "openrouter") return "Rédigé par un modèle";
   return "Exemple hors-ligne";
 }
 

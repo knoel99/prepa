@@ -17,6 +17,7 @@ from pathlib import Path
 from unittest import mock
 
 from catalog.models import ExamContext, GeneratedCopy
+from comptes.models import Abonnement
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
@@ -34,6 +35,7 @@ from ia_gratuite.client import (
     _dotenv,
     completer,
     disponible,
+    modele_du_forfait,
     modele_gratuit,
 )
 from ia_gratuite.models import ConsommationJour
@@ -48,6 +50,9 @@ _ENV_VIDE = {
     "OPENROUTER_API_KEY": "",
     "BELLECOPIE_OPENROUTER_MODELE": "",
     "BELLECOPIE_OPENROUTER_MODELE_SECOURS": "",
+    "BELLECOPIE_OPENROUTER_MODELE_PRO": "",
+    "BELLECOPIE_OPENROUTER_MODELE_MAX5": "",
+    "BELLECOPIE_OPENROUTER_MODELE_MAX20": "",
     "BELLECOPIE_OPENROUTER_URL": "",
     "BELLECOPIE_OPENROUTER_PLAFOND_JOUR": "",
     "BELLECOPIE_OPENROUTER_QUOTA_COMPTE_JOUR": "",
@@ -85,6 +90,31 @@ class ModeleTests(SimpleTestCase):
         ):
             with self.assertRaises(ModeleRefuse):
                 modele_gratuit(refuse)
+
+    def test_reglage_par_forfait_et_refus_du_gratuit(self):
+        _dotenv.cache_clear()
+        with mock.patch.dict(os.environ, _ENV_VIDE):
+            self.assertEqual(modele_du_forfait("gratuit"), MODELE)
+            self.assertEqual(modele_du_forfait("pro"), MODELE)
+            self.assertEqual(modele_du_forfait("inconnu"), MODELE)
+            os.environ["BELLECOPIE_OPENROUTER_MODELE_PRO"] = "test/pro"
+            os.environ["BELLECOPIE_OPENROUTER_MODELE_MAX5"] = "test/max5"
+            os.environ["BELLECOPIE_OPENROUTER_MODELE_MAX20"] = "test/max20"
+            self.assertEqual(modele_du_forfait("gratuit"), MODELE)
+            self.assertTrue(modele_du_forfait("gratuit").endswith(":free"))
+            self.assertEqual(modele_du_forfait("pro"), "test/pro")
+            self.assertEqual(modele_du_forfait("max5"), "test/max5")
+            self.assertEqual(modele_du_forfait("max20"), "test/max20")
+            os.environ["BELLECOPIE_OPENROUTER_MODELE_PRO"] = "vendor/autre:free"
+            self.assertEqual(modele_du_forfait("pro"), "vendor/autre:free")
+            os.environ["BELLECOPIE_OPENROUTER_MODELE"] = "openai/gpt-4o"
+            with self.assertRaises(ModeleRefuse):
+                modele_du_forfait("gratuit")
+            os.environ["BELLECOPIE_OPENROUTER_MODELE"] = ""
+            os.environ["BELLECOPIE_OPENROUTER_MODELE_MAX5"] = "pas un modele"
+            with self.assertRaises(ModeleRefuse):
+                modele_du_forfait("max5")
+            self.assertEqual(modele_du_forfait("gratuit"), MODELE)
 
 
 class DecoupageTests(SimpleTestCase):
@@ -192,6 +222,7 @@ class ClientTests(TestCase):
             completer(compte="1", systeme="s", utilisateur="u")
         self.assertEqual(capture.exception.statut, 503)
         self.assertNotIn("panne", str(capture.exception))
+        self.assertEqual(len(http.corps), 1)
 
     def test_url_hors_boucle_locale_n_envoie_pas_la_cle(self):
         os.environ["OPENROUTER_API_KEY"] = CLE_TEST
@@ -261,6 +292,169 @@ class TransportLocalTests(TestCase):
         self.assertEqual(autorisation, f"Bearer {CLE_TEST}")
         self.assertEqual(json.loads(corps)["model"], MODELE)
         self.assertNotIn("openrouter.ai", url)
+
+
+@override_settings(IA_GRATUITE_HTTP=None)
+class ForfaitModeleTests(TestCase):
+    """Chaque forfait appelle son réglage. Le payant retombe sur le :free de secours."""
+
+    def setUp(self):
+        _dotenv.cache_clear()
+        self._env = mock.patch.dict(os.environ, {**_ENV_VIDE, "OPENROUTER_API_KEY": CLE_TEST})
+        self._env.start()
+        self.addCleanup(self._env.stop)
+
+    def _compte(self, forfait: str) -> str:
+        user = User.objects.create_user(
+            f"{forfait}-modele@example.com",
+            f"{forfait}-modele@example.com",
+            "x" * 12,
+        )
+        if forfait != "gratuit":
+            Abonnement.objects.create(user=user, forfait=forfait, statut="actif")
+        return str(user.pk)
+
+    def test_chaque_forfait_appelle_son_reglage(self):
+        os.environ["BELLECOPIE_OPENROUTER_MODELE_PRO"] = "test/pro"
+        os.environ["BELLECOPIE_OPENROUTER_MODELE_MAX5"] = "test/max5"
+        os.environ["BELLECOPIE_OPENROUTER_MODELE_MAX20"] = "test/max20"
+        attendus = {
+            "gratuit": MODELE,
+            "pro": "test/pro",
+            "max5": "test/max5",
+            "max20": "test/max20",
+        }
+        for forfait, modele in attendus.items():
+            http = _Http([(200, f"texte {forfait}")])
+            with override_settings(IA_GRATUITE_HTTP=http):
+                recu = completer(
+                    compte=self._compte(forfait), systeme="s", utilisateur="question élève"
+                )
+            self.assertEqual(recu.texte, f"texte {forfait}")
+            self.assertEqual(recu.modele, modele)
+            self.assertEqual(json.loads(http.corps[0])["model"], modele)
+            self.assertNotIn(CLE_TEST.encode(), http.corps[0])
+        self.assertTrue(attendus["gratuit"].endswith(":free"))
+        self.assertNotIn("test/", attendus["gratuit"])
+
+    def test_payant_sans_reglage_reste_sur_le_free(self):
+        http = _Http([(200, "gratuit")])
+        with override_settings(IA_GRATUITE_HTTP=http):
+            recu = completer(compte=self._compte("pro"), systeme="s", utilisateur="u")
+        self.assertEqual(recu.modele, MODELE)
+        self.assertTrue(recu.modele.endswith(":free"))
+        self.assertTrue(disponible())
+
+    def test_forfait_inconnu_ne_declenche_pas_le_payant(self):
+        os.environ["BELLECOPIE_OPENROUTER_MODELE_PRO"] = "test/pro"
+        user = User.objects.create_user("etoile@example.com", "etoile@example.com", "x" * 12)
+        Abonnement.objects.create(user=user, forfait="etoile", statut="actif")
+        http = _Http([(200, "reste gratuit")])
+        with override_settings(IA_GRATUITE_HTTP=http):
+            recu = completer(compte=str(user.pk), systeme="s", utilisateur="u")
+        self.assertEqual(recu.modele, MODELE)
+        self.assertEqual(json.loads(http.corps[0])["model"], MODELE)
+
+    def test_identifiant_invalide_n_appelle_pas(self):
+        os.environ["BELLECOPIE_OPENROUTER_MODELE_PRO"] = "pas un modele"
+
+        def transport(url, corps, delai):
+            raise AssertionError(url)
+
+        with override_settings(IA_GRATUITE_HTTP=transport), self.assertRaises(ModeleRefuse):
+            completer(compte=self._compte("pro"), systeme="s", utilisateur="u")
+        self.assertEqual(ConsommationJour.objects.count(), 0)
+        self.assertTrue(disponible())
+
+    def test_repli_429_ou_erreur_vers_le_secours_free(self):
+        os.environ["BELLECOPIE_OPENROUTER_MODELE_PRO"] = "test/pro"
+        compte = self._compte("pro")
+        for statut in (429, 500, 402):
+            http = _Http([(statut, "panne amont"), (200, f"repli {statut}")])
+            with (
+                override_settings(IA_GRATUITE_HTTP=http),
+                self.assertLogs("ia_gratuite.client", level="INFO") as journal,
+            ):
+                recu = completer(compte=compte, systeme="s", utilisateur="ne-pas-journaliser")
+            self.assertEqual(recu.texte, f"repli {statut}")
+            self.assertEqual(recu.modele, SECOURS)
+            self.assertTrue(recu.modele.endswith(":free"))
+            self.assertEqual(
+                [json.loads(corps)["model"] for corps in http.corps],
+                ["test/pro", SECOURS],
+            )
+            texte = "\n".join(journal.output)
+            self.assertIn("forfait=pro", texte)
+            self.assertIn("repli=oui", texte)
+            self.assertNotIn("ne-pas-journaliser", texte)
+            self.assertNotIn("panne amont", texte)
+            self.assertNotIn(CLE_TEST, texte)
+
+    def test_echec_du_payant_puis_du_secours_nest_pas_un_500(self):
+        os.environ["BELLECOPIE_OPENROUTER_MODELE_MAX20"] = "test/max20"
+        os.environ["BELLECOPIE_OPENROUTER_MODELE_MAX5"] = "test/max5"
+        http = _Http([(500, "panne"), (503, "encore")])
+        with (
+            override_settings(IA_GRATUITE_HTTP=http),
+            self.assertRaises(AppelInterrompu) as capture,
+        ):
+            completer(compte=self._compte("max20"), systeme="s", utilisateur="u")
+        self.assertEqual(capture.exception.statut, 503)
+        self.assertNotIn("panne", str(capture.exception))
+        self.assertEqual(len(http.corps), 2)
+
+        http_plein = _Http([(429, ""), (429, "")])
+        with (
+            override_settings(IA_GRATUITE_HTTP=http_plein),
+            self.assertRaises(QuotaGratuit) as sature,
+        ):
+            completer(compte=self._compte("max5"), systeme="s", utilisateur="u")
+        self.assertEqual(sature.exception.statut, 429)
+        self.assertIn("saturé", str(sature.exception))
+        self.assertEqual(json.loads(http_plein.corps[0])["model"], "test/max5")
+        self.assertEqual(json.loads(http_plein.corps[1])["model"], SECOURS)
+
+    def test_journal_du_succes_sans_contenu(self):
+        os.environ["BELLECOPIE_OPENROUTER_MODELE_PRO"] = "test/pro"
+
+        def transport(url, corps, delai):
+            return 200, json.dumps(
+                {
+                    "choices": [{"message": {"content": "réponse"}}],
+                    "usage": {"prompt_tokens": 11, "completion_tokens": 7, "cost": 0.02},
+                }
+            ).encode()
+
+        with (
+            override_settings(IA_GRATUITE_HTTP=transport),
+            self.assertLogs("ia_gratuite.client", level="INFO") as journal,
+        ):
+            recu = completer(
+                compte=self._compte("pro"), systeme="s", utilisateur="ne-pas-journaliser"
+            )
+        self.assertEqual(recu.modele, "test/pro")
+        texte = "\n".join(journal.output)
+        self.assertIn("forfait=pro", texte)
+        self.assertIn("modele=test/pro", texte)
+        self.assertIn("jetons_entree=11", texte)
+        self.assertIn("jetons_sortie=7", texte)
+        self.assertIn("cout=0.02", texte)
+        self.assertIn("repli=non", texte)
+        self.assertNotIn("ne-pas-journaliser", texte)
+        self.assertNotIn(CLE_TEST, texte)
+
+    def test_le_payant_utilise_la_cle_unique(self):
+        os.environ["BELLECOPIE_OPENROUTER_MODELE_MAX5"] = "test/max5"
+        serveur = _Serveur()
+        self.addCleanup(serveur.close)
+        hote, port = serveur.httpd.server_address
+        os.environ["BELLECOPIE_OPENROUTER_URL"] = f"http://{hote}:{port}/v1/chat/completions"
+        recu = completer(compte=self._compte("max5"), systeme="s", utilisateur="bonjour")
+        self.assertEqual(recu.modele, "test/max5")
+        self.assertEqual(len(serveur.recu), 1)
+        autorisation, corps = serveur.recu[0]
+        self.assertEqual(autorisation, f"Bearer {CLE_TEST}")
+        self.assertEqual(json.loads(corps)["model"], "test/max5")
 
 
 def _epreuve(slug: str, **extra) -> ExamContext:
@@ -441,6 +635,63 @@ class AideTests(_Api):
         )
         self.assertEqual(sature.status_code, 429)
         self.assertIn("saturé", sature.json()["detail"])
+
+    def test_aide_selon_le_forfait_et_repli_sans_500(self):
+        os.environ["BELLECOPIE_OPENROUTER_MODELE_PRO"] = "test/pro"
+        Abonnement.objects.create(user=self.ada, forfait="pro", statut="actif")
+        pro = self.post(
+            {
+                "epreuve_slug": self.epreuve.slug,
+                "cible": "corrige",
+                "demande": "Pourquoi la symétrie ?",
+            },
+            self.ada,
+        )
+        self.assertEqual(pro.status_code, 200, pro.content)
+        self.assertEqual(pro.json()["modele"], "test/pro")
+        self.assertEqual(json.loads(self.http.corps[-1])["model"], "test/pro")
+
+        gratuit = self.post(
+            {
+                "epreuve_slug": self.epreuve.slug,
+                "cible": "corrige",
+                "demande": "Et sans forfait ?",
+            },
+            self.bob,
+        )
+        self.assertEqual(gratuit.status_code, 200, gratuit.content)
+        self.assertEqual(gratuit.json()["modele"], MODELE)
+        self.assertTrue(gratuit.json()["modele"].endswith(":free"))
+
+        self.http.corps.clear()
+        self.http.reponses = [(500, "panne amont"), (200, "texte de repli")]
+        repli = self.post(
+            {
+                "epreuve_slug": self.epreuve.slug,
+                "cible": "corrige",
+                "demande": "Encore la symétrie ?",
+            },
+            self.ada,
+        )
+        self.assertEqual(repli.status_code, 200, repli.content)
+        self.assertEqual(repli.json()["modele"], SECOURS)
+        self.assertEqual(repli.json()["reponse"], "texte de repli")
+        self.assertNotIn("panne", repli.content.decode())
+        self.assertNotIn(CLE_TEST, repli.content.decode())
+
+        self.http.corps.clear()
+        self.http.reponses = [(402, "credit"), (503, "secours aussi")]
+        echec = self.post(
+            {
+                "epreuve_slug": self.epreuve.slug,
+                "cible": "corrige",
+                "demande": "Une dernière ?",
+            },
+            self.ada,
+        )
+        self.assertEqual(echec.status_code, 503, echec.content)
+        self.assertNotEqual(echec.status_code, 500)
+        self.assertNotIn("credit", echec.content.decode())
 
     def test_garde_compte_epreuve_et_plafond(self):
         sans_jeton = self.post(

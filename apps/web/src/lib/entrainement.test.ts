@@ -54,7 +54,7 @@ describe("demande de sujet", () => {
 describe("libellés", () => {
   it("distingue l'exemple du moteur, et X de X-ENS", () => {
     assert.equal(libelleMode("moteur"), "Produit par le moteur");
-    assert.equal(libelleMode("openrouter"), "Modèle gratuit");
+    assert.equal(libelleMode("openrouter"), "Rédigé par un modèle");
     assert.equal(libelleMode("hors-ligne"), "Exemple hors-ligne");
     assert.equal(libelleConcoursInedit("X"), "X");
     assert.equal(libelleConcoursInedit("X-ENS"), "X-ENS");

@@ -39,7 +39,7 @@ export default async function PageEntrainement() {
           <FormulaireSujet />
           {(await aideActive()) ? (
             <p className="mt-3 max-w-lg text-sm text-gris">
-              Un modèle gratuit rédige le sujet. Ce n&apos;est pas une annale officielle.
+              Un modèle rédige le sujet. Ce n&apos;est pas une annale officielle.
             </p>
           ) : (
             <p className="mt-3 max-w-lg text-sm text-gris">
