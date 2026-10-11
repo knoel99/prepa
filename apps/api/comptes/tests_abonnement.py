@@ -1,0 +1,548 @@
+"""Abonnement Stripe simulé : signature locale, aucun appel réseau.
+
+Le SDK n'est pas importé au chargement de Django. Les tests du webhook
+l'importent au moment de vérifier la signature, comme la vue.
+"""
+
+from __future__ import annotations
+
+import ast
+import hashlib
+import hmac
+import json
+import sys
+import time
+from pathlib import Path
+from unittest.mock import patch
+
+from django.contrib.auth import get_user_model
+from django.core.exceptions import ImproperlyConfigured
+from django.db import connection
+from django.db.migrations.executor import MigrationExecutor
+from django.db.migrations.loader import MigrationLoader
+from django.test import Client, TestCase, TransactionTestCase, override_settings
+from rest_framework.test import APIClient
+from rest_framework_simplejwt.tokens import AccessToken
+
+from comptes.abonnement import est_abonne, forfait_de
+from comptes.models import Abonnement, EvenementStripe
+from comptes.postgres import SCHEMA_AUTH, schema_pour_table
+from comptes.stripe_reglages import paiement_ouvert, refuser_cle_live
+
+if "stripe" in sys.modules:  # le chargement des tests suit celui de Django
+    raise RuntimeError(
+        "stripe est importé au démarrage. Le SDK ne doit entrer que dans comptes.stripe_vues._sdk."
+    )
+
+User = get_user_model()
+
+SECRET = "whsec_test"
+REGLAGES = {
+    "STRIPE_SECRET_KEY": "sk_test_clef",
+    "STRIPE_WEBHOOK_SECRET": SECRET,
+    "STRIPE_PRICE_PRO": "price_pro",
+    "STRIPE_PRICE_MAX5": "price_max5",
+    "STRIPE_PRICE_MAX20": "price_max20",
+    "BELLECOPIE_ORIGINE_PUBLIQUE": "http://127.0.0.1:3000",
+}
+FERME = {
+    "STRIPE_SECRET_KEY": "",
+    "STRIPE_WEBHOOK_SECRET": "",
+    "STRIPE_PRICE_PRO": "",
+    "STRIPE_PRICE_MAX5": "",
+    "STRIPE_PRICE_MAX20": "",
+}
+
+
+def signer(payload: bytes, secret: str = SECRET, moment: int | None = None) -> str:
+    horodatage = int(time.time()) if moment is None else moment
+    mac = hmac.new(
+        secret.encode(),
+        f"{horodatage}.".encode() + payload,
+        hashlib.sha256,
+    ).hexdigest()
+    return f"t={horodatage},v1={mac}"
+
+
+def evenement(
+    type_evt: str,
+    objet: dict,
+    identifiant: str = "evt_1",
+    *,
+    live: bool = False,
+) -> dict:
+    corps = {
+        "id": identifiant,
+        "object": "event",
+        "type": type_evt,
+        "livemode": live,
+        "data": {"object": objet},
+    }
+    return corps
+
+
+class _Session:
+    def __init__(self, url: str):
+        self.url = url
+
+
+class _FauxStripe:
+    api_key = None
+    max_network_retries = 0
+    checkout_params = None
+    portail_params = None
+
+    class checkout:
+        class Session:
+            @staticmethod
+            def create(**kwargs):
+                _FauxStripe.checkout_params = kwargs
+                return _Session("https://checkout.stripe.com/c/pay/cs_test_abc")
+
+    class billing_portal:
+        class Session:
+            @staticmethod
+            def create(**kwargs):
+                _FauxStripe.portail_params = kwargs
+                return _Session("https://billing.stripe.com/p/session/test_abc")
+
+
+def _sdk_faux():
+    return _FauxStripe
+
+
+class CleEtImportTests(TestCase):
+    def test_cle_live_refusee_sans_la_reveler(self):
+        with self.assertRaises(ImproperlyConfigured) as capture:
+            refuser_cle_live("  sk_live_ne_pas_afficher")
+        self.assertNotIn("ne_pas_afficher", str(capture.exception))
+        refuser_cle_live("")
+        refuser_cle_live("sk_test_ok")
+
+    def test_sdk_absent_des_imports_de_module(self):
+        racine = Path(__file__).resolve().parents[1]
+        fichiers = [
+            racine / "config" / "settings.py",
+            racine / "config" / "urls.py",
+            racine / "config" / "wsgi.py",
+            racine / "comptes" / "models.py",
+            racine / "comptes" / "abonnement.py",
+            racine / "comptes" / "stripe_reglages.py",
+            racine / "comptes" / "stripe_vues.py",
+            racine / "comptes" / "accroche_openrouter.py",
+        ]
+        for chemin in fichiers:
+            arbre = ast.parse(chemin.read_text())
+            for noeud in arbre.body:
+                if isinstance(noeud, ast.Import):
+                    noms = [alias.name.split(".")[0] for alias in noeud.names]
+                    self.assertNotIn("stripe", noms, chemin.name)
+                if isinstance(noeud, ast.ImportFrom) and noeud.module:
+                    self.assertNotEqual(noeud.module.split(".")[0], "stripe", chemin.name)
+
+    def test_tables_dans_le_schema_auth(self):
+        self.assertEqual(schema_pour_table("auth_abonnement"), SCHEMA_AUTH)
+        self.assertEqual(schema_pour_table("auth_evenement_stripe"), SCHEMA_AUTH)
+        self.assertEqual(Abonnement._meta.db_table, "auth_abonnement")
+        self.assertEqual(EvenementStripe._meta.db_table, "auth_evenement_stripe")
+
+    def test_migration_reversible(self):
+        migration = MigrationLoader(connection).get_migration("comptes", "0005_abonnement")
+        self.assertTrue(migration.operations)
+        self.assertTrue(all(operation.reversible for operation in migration.operations))
+
+
+class ReversibiliteMigrationTests(TransactionTestCase):
+    def test_aller_retour(self):
+        executor = MigrationExecutor(connection)
+        try:
+            executor.migrate([("comptes", "0004_jeton_reinitialisation")])
+            executor.loader.build_graph()
+            tables = set(connection.introspection.table_names())
+            self.assertNotIn("auth_abonnement", tables)
+            self.assertNotIn("auth_evenement_stripe", tables)
+            executor = MigrationExecutor(connection)
+            executor.migrate([("comptes", "0005_abonnement")])
+            tables = set(connection.introspection.table_names())
+            self.assertIn("auth_abonnement", tables)
+            self.assertIn("auth_evenement_stripe", tables)
+        finally:
+            MigrationExecutor(connection).migrate([("comptes", "0005_abonnement")])
+
+
+@override_settings(**FERME)
+class PaiementFermeTests(TestCase):
+    def setUp(self):
+        self.client = APIClient()
+        self.user = User.objects.create_user(
+            username="ada@example.com",
+            email="ada@example.com",
+            password="phrase-de-passe-solide",
+        )
+        jeton = AccessToken.for_user(self.user)
+        self.client.credentials(HTTP_AUTHORIZATION=f"Bearer {jeton}")
+
+    def test_disponibilite_et_checkout_sans_cles(self):
+        self.assertFalse(paiement_ouvert())
+        drapeau = self.client.get("/api/stripe/disponibilite/")
+        self.assertEqual(drapeau.status_code, 200)
+        self.assertEqual(drapeau.json(), {"actif": False})
+        self.assertEqual(drapeau["Cache-Control"], "no-store")
+        with patch("comptes.stripe_vues._sdk") as sdk:
+            checkout = self.client.post(
+                "/api/auth/abonnement/checkout/",
+                {"forfait": "pro"},
+                format="json",
+            )
+        self.assertEqual(checkout.status_code, 503)
+        sdk.assert_not_called()
+
+    def test_webhook_sans_secret_rejete_avant_le_sdk(self):
+        with patch("comptes.stripe_vues._sdk") as sdk:
+            reponse = self.client.generic(
+                "POST",
+                "/api/stripe/webhook/",
+                data=b"{}",
+                content_type="application/json",
+                HTTP_STRIPE_SIGNATURE="t=1,v1=non",
+            )
+        self.assertEqual(reponse.status_code, 400)
+        sdk.assert_not_called()
+
+    def test_jeu_incomplet(self):
+        with override_settings(STRIPE_SECRET_KEY="sk_test_clef", STRIPE_PRICE_PRO="price_pro"):
+            self.assertFalse(paiement_ouvert())
+
+
+@override_settings(**REGLAGES)
+class WebhookTests(TestCase):
+    def setUp(self):
+        self.client = APIClient()
+        self.user = User.objects.create_user(
+            username="ada@example.com",
+            email="ada@example.com",
+            password="phrase-de-passe-solide",
+        )
+
+    def _poster(self, corps: dict, *, signature: str | None = None, **extra):
+        payload = json.dumps(corps, separators=(",", ":")).encode()
+        entete = signer(payload) if signature is None else signature
+        return self.client.generic(
+            "POST",
+            "/api/stripe/webhook/",
+            data=payload,
+            content_type="application/json",
+            HTTP_STRIPE_SIGNATURE=entete,
+            **extra,
+        )
+
+    def test_signature_invalide(self):
+        corps = evenement("checkout.session.completed", {"mode": "subscription"})
+        payload = json.dumps(corps, separators=(",", ":")).encode()
+        reponse = self._poster(corps, signature="t=1,v1=deadbeef")
+        self.assertEqual(reponse.status_code, 400)
+        ancien = self._poster(
+            corps,
+            signature=signer(payload, moment=int(time.time()) - 1000),
+        )
+        self.assertEqual(ancien.status_code, 400)
+        self.assertFalse(Abonnement.objects.filter(user=self.user).exists())
+        manque = self.client.generic(
+            "POST",
+            "/api/stripe/webhook/",
+            data=payload,
+            content_type="application/json",
+        )
+        self.assertEqual(manque.status_code, 400)
+
+    def test_creation_renouvellement_changement_resiliation(self):
+        with patch("comptes.abonnement.a_la_confirmation_du_paiement") as accroche:
+            creation = evenement(
+                "checkout.session.completed",
+                {
+                    "mode": "subscription",
+                    "payment_status": "paid",
+                    "client_reference_id": str(self.user.pk),
+                    "customer": "cus_test_1",
+                    "subscription": "sub_test_1",
+                    "metadata": {"user_id": str(self.user.pk), "forfait": "pro"},
+                },
+                identifiant="evt_creation",
+            )
+            self.assertEqual(self._poster(creation).status_code, 200)
+            self.assertEqual(forfait_de(self.user), "pro")
+            self.assertTrue(est_abonne(self.user))
+            ligne = Abonnement.objects.get(user=self.user)
+            self.assertEqual(ligne.statut, "actif")
+            self.assertEqual(ligne.stripe_customer_id, "cus_test_1")
+            self.assertEqual(ligne.stripe_subscription_id, "sub_test_1")
+            accroche.assert_called_once_with(
+                utilisateur_id=self.user.pk,
+                forfait="pro",
+                evenement="creation",
+            )
+
+            self.assertEqual(self._poster(creation).status_code, 200)
+            self.assertEqual(accroche.call_count, 1)
+
+            facture = evenement(
+                "invoice.paid",
+                {
+                    "billing_reason": "subscription_cycle",
+                    "customer": "cus_test_1",
+                    "subscription": "sub_test_1",
+                    "lines": {"data": [{"price": {"id": "price_pro"}}]},
+                },
+                identifiant="evt_cycle",
+            )
+            self.assertEqual(self._poster(facture).status_code, 200)
+            self.assertEqual(forfait_de(self.user), "pro")
+            accroche.assert_called_with(
+                utilisateur_id=self.user.pk,
+                forfait="pro",
+                evenement="renouvellement",
+            )
+
+            changement = evenement(
+                "customer.subscription.updated",
+                {
+                    "id": "sub_test_1",
+                    "customer": "cus_test_1",
+                    "status": "active",
+                    "metadata": {"user_id": str(self.user.pk), "forfait": "pro"},
+                    "items": {"data": [{"price": {"id": "price_max5"}}]},
+                },
+                identifiant="evt_change",
+            )
+            self.assertEqual(self._poster(changement).status_code, 200)
+            self.assertEqual(forfait_de(self.user), "max5")
+            accroche.assert_called_with(
+                utilisateur_id=self.user.pk,
+                forfait="max5",
+                evenement="changement",
+            )
+
+            impaye = evenement(
+                "customer.subscription.updated",
+                {
+                    "id": "sub_test_1",
+                    "customer": "cus_test_1",
+                    "status": "past_due",
+                    "metadata": {"user_id": str(self.user.pk)},
+                    "items": {"data": [{"price": {"id": "price_max5"}}]},
+                },
+                identifiant="evt_du",
+            )
+            self.assertEqual(self._poster(impaye).status_code, 200)
+            self.assertEqual(Abonnement.objects.get(user=self.user).statut, "impaye")
+            self.assertTrue(est_abonne(self.user))
+            self.assertEqual(accroche.call_count, 3)
+
+            suppression = evenement(
+                "customer.subscription.deleted",
+                {
+                    "id": "sub_test_1",
+                    "customer": "cus_test_1",
+                    "status": "canceled",
+                    "metadata": {"user_id": str(self.user.pk), "forfait": "max5"},
+                },
+                identifiant="evt_fin",
+            )
+            self.assertEqual(self._poster(suppression).status_code, 200)
+            ligne = Abonnement.objects.get(user=self.user)
+            self.assertEqual(ligne.forfait, "gratuit")
+            self.assertEqual(ligne.statut, "resilie")
+            self.assertEqual(ligne.stripe_subscription_id, "")
+            self.assertEqual(ligne.stripe_customer_id, "cus_test_1")
+            self.assertFalse(est_abonne(self.user))
+            self.assertEqual(accroche.call_count, 3)
+
+    def test_paiement_non_confirme_et_live_ignores(self):
+        with patch("comptes.abonnement.a_la_confirmation_du_paiement") as accroche:
+            attente = evenement(
+                "checkout.session.completed",
+                {
+                    "mode": "subscription",
+                    "payment_status": "unpaid",
+                    "metadata": {"user_id": str(self.user.pk), "forfait": "pro"},
+                },
+                identifiant="evt_unpaid",
+            )
+            self.assertEqual(self._poster(attente).status_code, 200)
+            self.assertEqual(forfait_de(self.user), "gratuit")
+            live = evenement(
+                "checkout.session.completed",
+                {
+                    "mode": "subscription",
+                    "payment_status": "paid",
+                    "metadata": {"user_id": str(self.user.pk), "forfait": "max20"},
+                },
+                identifiant="evt_live",
+                live=True,
+            )
+            self.assertEqual(self._poster(live).status_code, 200)
+            self.assertEqual(forfait_de(self.user), "gratuit")
+            accroche.assert_not_called()
+
+    def test_facture_nouvelle_forme(self):
+        Abonnement.objects.create(
+            user=self.user,
+            forfait="pro",
+            statut="actif",
+            stripe_customer_id="cus_test_1",
+            stripe_subscription_id="sub_test_1",
+        )
+        corps = evenement(
+            "invoice.paid",
+            {
+                "billing_reason": "subscription_cycle",
+                "customer": "cus_test_1",
+                "parent": {"subscription_details": {"subscription": "sub_test_1"}},
+                "lines": {"data": [{"pricing": {"price_details": {"price": "price_pro"}}}]},
+            },
+            identifiant="evt_parent",
+        )
+        with patch("comptes.abonnement.a_la_confirmation_du_paiement") as accroche:
+            self.assertEqual(self._poster(corps).status_code, 200)
+        accroche.assert_called_once_with(
+            utilisateur_id=self.user.pk,
+            forfait="pro",
+            evenement="renouvellement",
+        )
+
+    def test_webhook_public_derriere_un_proxy(self):
+        corps = evenement(
+            "checkout.session.completed",
+            {
+                "mode": "subscription",
+                "payment_status": "paid",
+                "metadata": {"user_id": str(self.user.pk), "forfait": "pro"},
+                "customer": "cus_proxy",
+                "subscription": "sub_proxy",
+            },
+            identifiant="evt_proxy",
+        )
+        payload = json.dumps(corps, separators=(",", ":")).encode()
+        client = Client(enforce_csrf_checks=True)
+        with override_settings(DEBUG=False, ALLOWED_HOSTS=["testserver"]):
+            reponse = client.generic(
+                "POST",
+                "/api/stripe/webhook/",
+                data=payload,
+                content_type="application/json",
+                HTTP_STRIPE_SIGNATURE=signer(payload),
+                HTTP_X_FORWARDED_FOR="203.0.113.4",
+            )
+        self.assertEqual(reponse.status_code, 200)
+        self.assertEqual(forfait_de(self.user), "pro")
+
+
+@override_settings(**REGLAGES)
+class CheckoutTests(TestCase):
+    def setUp(self):
+        self.client = APIClient()
+        self.user = User.objects.create_user(
+            username="ada@example.com",
+            email="ada@example.com",
+            password="phrase-de-passe-solide",
+        )
+        jeton = AccessToken.for_user(self.user)
+        self.client.credentials(HTTP_AUTHORIZATION=f"Bearer {jeton}")
+        _FauxStripe.checkout_params = None
+        _FauxStripe.portail_params = None
+
+    def test_checkout_abonnement_puis_portail(self):
+        self.assertTrue(paiement_ouvert())
+        self.assertEqual(self.client.get("/api/stripe/disponibilite/").json(), {"actif": True})
+        with patch("comptes.stripe_vues._sdk", _sdk_faux):
+            reponse = self.client.post(
+                "/api/auth/abonnement/checkout/",
+                {"forfait": "pro"},
+                format="json",
+            )
+        self.assertEqual(reponse.status_code, 200)
+        self.assertEqual(reponse.json()["url"], "https://checkout.stripe.com/c/pay/cs_test_abc")
+        params = _FauxStripe.checkout_params
+        self.assertEqual(params["mode"], "subscription")
+        self.assertEqual(params["line_items"], [{"price": "price_pro", "quantity": 1}])
+        self.assertEqual(params["client_reference_id"], str(self.user.pk))
+        self.assertEqual(params["customer_email"], "ada@example.com")
+        self.assertNotIn("customer", params)
+        self.assertEqual(
+            params["success_url"],
+            "http://127.0.0.1:3000/abonnement/merci?session_id={CHECKOUT_SESSION_ID}",
+        )
+        self.assertEqual(params["cancel_url"], "http://127.0.0.1:3000/abonnement/annule")
+        self.assertEqual(params["metadata"]["forfait"], "pro")
+        self.assertEqual(params["subscription_data"]["metadata"]["user_id"], str(self.user.pk))
+
+        lecture = self.client.get("/api/auth/abonnement/")
+        self.assertEqual(
+            lecture.json(),
+            {"forfait": "gratuit", "statut": "aucun", "portail": False},
+        )
+        Abonnement.objects.create(
+            user=self.user,
+            forfait="pro",
+            statut="actif",
+            stripe_customer_id="cus_ada",
+            stripe_subscription_id="sub_ada",
+        )
+        with patch("comptes.stripe_vues._sdk", _sdk_faux):
+            conflit = self.client.post(
+                "/api/auth/abonnement/checkout/",
+                {"forfait": "max20"},
+                format="json",
+            )
+            portail = self.client.post("/api/auth/abonnement/portail/", {}, format="json")
+        self.assertEqual(conflit.status_code, 409)
+        self.assertEqual(portail.status_code, 200)
+        self.assertTrue(portail.json()["url"].startswith("https://billing.stripe.com/"))
+        self.assertEqual(_FauxStripe.portail_params["customer"], "cus_ada")
+        self.assertEqual(_FauxStripe.portail_params["return_url"], "http://127.0.0.1:3000/compte")
+        etat = self.client.get("/api/auth/abonnement/").json()
+        self.assertEqual(etat["forfait"], "pro")
+        self.assertTrue(etat["portail"])
+
+    def test_reprise_apres_resiliation_reutilise_le_client(self):
+        Abonnement.objects.create(
+            user=self.user,
+            forfait="gratuit",
+            statut="resilie",
+            stripe_customer_id="cus_ada",
+            stripe_subscription_id="",
+        )
+        with patch("comptes.stripe_vues._sdk", _sdk_faux):
+            reponse = self.client.post(
+                "/api/auth/abonnement/checkout/",
+                {"forfait": "max20"},
+                format="json",
+            )
+        self.assertEqual(reponse.status_code, 200)
+        self.assertEqual(_FauxStripe.checkout_params["customer"], "cus_ada")
+        self.assertNotIn("customer_email", _FauxStripe.checkout_params)
+        self.assertEqual(
+            _FauxStripe.checkout_params["line_items"],
+            [{"price": "price_max20", "quantity": 1}],
+        )
+
+    def test_export_porte_le_forfait_pas_les_identifiants_stripe(self):
+        export = self.client.get("/api/auth/export/")
+        self.assertEqual(export.json()["abonnement"], {"forfait": "gratuit", "statut": "aucun"})
+        self.assertNotIn("cus_", str(export.json()["abonnement"]))
+
+    def test_forfait_inconnu_et_anonyme(self):
+        with patch("comptes.stripe_vues._sdk", _sdk_faux):
+            inconnu = self.client.post(
+                "/api/auth/abonnement/checkout/",
+                {"forfait": "etoile"},
+                format="json",
+            )
+        self.assertEqual(inconnu.status_code, 400)
+        self.client.credentials()
+        anonyme = self.client.post(
+            "/api/auth/abonnement/checkout/",
+            {"forfait": "pro"},
+            format="json",
+        )
+        self.assertEqual(anonyme.status_code, 401)

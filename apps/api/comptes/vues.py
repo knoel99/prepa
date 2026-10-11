@@ -20,6 +20,7 @@ from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.views import TokenRefreshView
 
+from .abonnement import forfait_de, statut_de
 from .config_fournisseurs import config_fournisseurs
 from .courriel import envoyer_lien_confirmation, envoyer_lien_reinitialisation
 from .domaines import DomaineRefuse
@@ -168,6 +169,7 @@ class ExportView(_VueCompte):
                 "sujets_entrainement": _sujets_entrainement(user),
                 "depots": _depots(user),
                 "discussions": _discussions(user),
+                "abonnement": {"forfait": forfait_de(user), "statut": statut_de(user)},
             }
         )
 
