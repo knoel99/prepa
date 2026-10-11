@@ -12,6 +12,7 @@ import { libelleFiliere } from "@/lib/filieres";
 import { aideActive } from "@/lib/aideServeur";
 import { lireSessionPublique } from "@/lib/session";
 
+import { ApercuAnonyme } from "./apercu";
 import { FormulaireSujet } from "./formulaire";
 import { chargerListe } from "./lecture";
 
@@ -30,12 +31,12 @@ export default async function PageEntrainement() {
   return (
     <div className="cadre mx-auto max-w-3xl">
       <h1 className="titre-page">S&apos;entraîner</h1>
-      <p className="mt-4 max-w-xl rounded-lg border border-filet bg-surface px-3 py-2 text-sm leading-relaxed">
-        <strong>{ETIQUETTE}.</strong> Ces sujets ne sont pas des annales officielles. Le catalogue
-        des sujets authentiques reste à part.
-      </p>
       {session ? (
         <>
+          <p className="mt-4 max-w-xl rounded-lg border border-filet bg-surface px-3 py-2 text-sm leading-relaxed">
+            <strong>{ETIQUETTE}.</strong> Ces sujets ne sont pas des annales officielles. Le
+            catalogue des sujets authentiques reste à part.
+          </p>
           <FormulaireSujet />
           {(await aideActive()) ? (
             <p className="mt-3 max-w-lg text-sm text-gris">
@@ -77,20 +78,7 @@ export default async function PageEntrainement() {
           </section>
         </>
       ) : (
-        <>
-          <p className="mt-4 max-w-xl text-gris">
-            La génération est liée au compte, pour retrouver le sujet ensuite. La lecture du
-            catalogue, elle, reste ouverte.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-2">
-            <Link href="/compte/connexion?ensuite=/entrainement" className="bouton">
-              Connexion
-            </Link>
-            <Link href="/compte/inscription?ensuite=/entrainement" className="bouton">
-              Inscription
-            </Link>
-          </div>
-        </>
+        <ApercuAnonyme />
       )}
     </div>
   );

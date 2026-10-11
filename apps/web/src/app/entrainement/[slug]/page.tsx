@@ -59,7 +59,11 @@ export default async function PageSujetInedit({ params, searchParams }: Props) {
           annales.
         </p>
         <div className="mt-8">
-          <Link href={`/compte/connexion?ensuite=/entrainement/${slug}`} className="bouton">
+          <Link
+            href={`/compte/connexion?ensuite=/entrainement/${slug}`}
+            prefetch={false}
+            className="bouton"
+          >
             Connexion
           </Link>
         </div>

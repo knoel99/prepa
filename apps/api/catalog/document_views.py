@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import logging
 
+from config.limitation import limiter_lecture
 from django.core.exceptions import ImproperlyConfigured
 from django.http import FileResponse, HttpResponse, HttpResponseRedirect, JsonResponse
 from django.urls import reverse
@@ -139,6 +140,7 @@ def _rediriger_cle_plate(request, store, cle: str):
 
 
 @require_GET
+@limiter_lecture
 def document_contenu(request, cle: str):
     """Sert une clé de l'arbre publié. 404 unique pour clé interdite et objet absent."""
     fmt = (request.GET.get("format") or "").strip().lower()

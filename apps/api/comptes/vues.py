@@ -5,15 +5,23 @@ from __future__ import annotations
 import logging
 from contextlib import suppress
 
+from config.limitation import (
+    LectureAnonyme,
+    MarquePortee,
+    ParEmail,
+    ParJeton,
+    PlafondSite,
+    verifier_plafonds,
+)
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError as ErreurValidation
 from django.utils import timezone
 from rest_framework import status
-from rest_framework.exceptions import PermissionDenied
+from rest_framework.exceptions import AuthenticationFailed, PermissionDenied
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
-from rest_framework.throttling import AnonRateThrottle, UserRateThrottle
+from rest_framework.throttling import AnonRateThrottle, SimpleRateThrottle, UserRateThrottle
 from rest_framework.views import APIView
 from rest_framework_simplejwt.authentication import JWTAuthentication
 from rest_framework_simplejwt.exceptions import TokenError
@@ -76,8 +84,72 @@ except ImportError:  # pragma: no cover - l'app blacklist est installée en V1
     OutstandingToken = None
 
 
-class PorteeAuth(AnonRateThrottle):
+class PorteeAuth(MarquePortee, AnonRateThrottle):
+    """Liens rares (confirmation, réinitialisation consommée), par IP du BFF."""
+
     scope = "auth"
+
+
+class PorteeFournisseur(MarquePortee, AnonRateThrottle):
+    """Échange avec un fournisseur. Toutes les requêtes viennent du BFF."""
+
+    scope = "fournisseur"
+
+
+class EssaisConnexion(ParEmail):
+    """Échecs de connexion, par adresse. Un mot de passe juste ne compte pas.
+
+    ``PorteeAuth`` compterait l'IP du BFF : un essai faux bloquerait les autres
+    étudiants, et un attaquant partagerait leur budget.
+    """
+
+    scope = "connexion"
+
+    def allow_request(self, request, view):
+        view.essais_connexion = self
+        return super().allow_request(request, view)
+
+    def throttle_success(self):
+        return True
+
+    def noter_echec(self) -> None:
+        if getattr(self, "key", None) is None:
+            return
+        SimpleRateThrottle.throttle_success(self)
+
+
+class Inscriptions(ParEmail):
+    """Créations de compte, par adresse e-mail."""
+
+    scope = "inscription"
+
+
+class DemandesReinitialisation(ParEmail):
+    """Demandes de lien, par adresse. L'envoi réel ne concerne que les comptes."""
+
+    scope = "reinitialisation"
+
+
+class Rafraichissements(ParJeton):
+    """Renouvellement, par empreinte du jeton. Chaque session a son budget."""
+
+    scope = "rafraichissement"
+
+
+class Revocations(ParJeton):
+    scope = "revocation"
+
+
+class AuthAnonyme(PlafondSite):
+    """Plafond commun du site pour l'inscription, la connexion et le lien oublié."""
+
+    scope = "auth_anonyme"
+
+
+class ExportsCompte(MarquePortee, UserRateThrottle):
+    """Export du compte, par identifiant. Le BFF partage une adresse."""
+
+    scope = "export"
 
 
 class VueInterne(APIView):
@@ -86,13 +158,16 @@ class VueInterne(APIView):
     Le BFF joint le réseau privé (sans cet en-tête) ou présente
     ``X-Bellecopie-Front`` (même secret que le catalogue) si un proxy
     a posé X-Forwarded-For — ex. API_ORIGIN encore sur l'URL publique.
+
+    Pas de plafond par IP ici : le BFF présente toujours la même adresse.
+    Chaque vue sensible choisit sa clé (adresse, jeton ou compte).
     """
 
     # JWTAuthentication fournit l'en-tête WWW-Authenticate : DRF laisse alors
     # les identifiants invalides en 401 (sinon il les rabat en 403).
     authentication_classes = [JWTAuthentication]
     permission_classes = [AllowAny]
-    throttle_classes = [PorteeAuth]
+    throttle_classes: list = []
 
     def initial(self, request, *args, **kwargs):
         if not settings.DEBUG and request.META.get("HTTP_X_FORWARDED_FOR"):
@@ -106,6 +181,11 @@ class VueInterne(APIView):
 
 
 class InscriptionView(VueInterne):
+    throttle_classes = [Inscriptions, AuthAnonyme]
+
+    def check_throttles(self, request):
+        verifier_plafonds(self, request, Inscriptions, AuthAnonyme)
+
     def post(self, request):
         serializer = InscriptionSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -114,17 +194,30 @@ class InscriptionView(VueInterne):
 
 
 class JetonView(VueInterne):
+    throttle_classes = [EssaisConnexion, AuthAnonyme]
+
+    def check_throttles(self, request):
+        verifier_plafonds(self, request, EssaisConnexion, AuthAnonyme)
+
     def post(self, request):
         serializer = JetonSerializer(data=request.data, context={"request": request})
-        serializer.is_valid(raise_exception=True)
+        try:
+            serializer.is_valid(raise_exception=True)
+        except AuthenticationFailed:
+            self.essais_connexion.noter_echec()
+            raise
         return Response(serializer.validated_data, status=status.HTTP_200_OK)
 
 
 class RafraichirView(VueInterne, TokenRefreshView):
     """Rotation + blacklist de l'ancien refresh (réglages SIMPLE_JWT)."""
 
+    throttle_classes = [Rafraichissements]
+
 
 class RevoquerView(VueInterne):
+    throttle_classes = [Revocations]
+
     def post(self, request):
         brut = request.data.get("refresh")
         if brut:
@@ -147,6 +240,8 @@ class MoiView(_VueCompte):
 
 
 class ExportView(_VueCompte):
+    throttle_classes = [ExportsCompte]
+
     def get(self, request):
         user = request.user
         verification = VerificationEmail.objects.filter(user=user).first()
@@ -290,7 +385,7 @@ def _revoquer_tout(user) -> None:
         BlacklistedToken.objects.get_or_create(token=en_cours)
 
 
-class EssaisMotDePasseActuel(UserRateThrottle):
+class EssaisMotDePasseActuel(MarquePortee, UserRateThrottle):
     """Plafond des mots de passe actuels faux, par compte.
 
     `PorteeAuth` est un `AnonRateThrottle` : DRF ne l'applique pas à une
@@ -359,7 +454,7 @@ def _utilisateur_si_jeton(request):
     return user if user.is_active else None
 
 
-class DemandesVerificationEmail(UserRateThrottle):
+class DemandesVerificationEmail(MarquePortee, UserRateThrottle):
     """Plafond des demandes de lien de confirmation, par compte.
 
     `PorteeAuth` est un `AnonRateThrottle` : DRF ne l'applique pas à une
@@ -423,6 +518,8 @@ class DemanderVerificationEmailView(_VueCompte):
 class ConfirmerEmailView(VueInterne):
     """Le clic sur le lien : le jeton est la preuve, le compte n'a pas à être ouvert."""
 
+    throttle_classes = [PorteeAuth]
+
     def post(self, request):
         try:
             user = consommer_jeton(request.data.get("jeton"))
@@ -454,9 +551,16 @@ class ConfirmerEmailView(VueInterne):
 class DemanderReinitialisationView(VueInterne):
     """E-mail → lien, seulement si le compte a un mot de passe.
 
+    Le plafond est par adresse : le BFF ne distingue pas les clients.
+
     L'absence de compte, un compte inactif ou un compte sans mot de passe
     reçoivent la même réponse. Un échec SMTP, lui, n'est pas maquillé en succès.
     """
+
+    throttle_classes = [DemandesReinitialisation, AuthAnonyme]
+
+    def check_throttles(self, request):
+        verifier_plafonds(self, request, DemandesReinitialisation, AuthAnonyme)
 
     def post(self, request):
         serializer = DemandeReinitialisationSerializer(data=request.data)
@@ -482,6 +586,8 @@ class DemanderReinitialisationView(VueInterne):
 
 class ReinitialiserMotDePasseView(VueInterne):
     """Consomme le lien et révoque les jetons de renouvellement encore ouverts."""
+
+    throttle_classes = [PorteeAuth]
 
     def post(self, request):
         serializer = ReinitialisationSerializer(data=request.data)
@@ -596,6 +702,8 @@ def _erreur_fournisseur(exc: Exception) -> Response:
 class ConfigFournisseursView(VueInterne):
     """Quels boutons afficher. Jamais de secret dans cette réponse."""
 
+    throttle_classes = [LectureAnonyme]
+
     def get(self, request):
         cfg = config_fournisseurs()
         return Response(
@@ -609,6 +717,8 @@ class ConfigFournisseursView(VueInterne):
 
 
 class _VueCode(VueInterne):
+    throttle_classes = [PorteeFournisseur]
+
     def _repondre(self, exc: Exception) -> Response:
         return _erreur_fournisseur(exc)
 

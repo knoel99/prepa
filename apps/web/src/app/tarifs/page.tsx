@@ -8,6 +8,7 @@ const offre = pageTarifs();
 
 export const metadata: Metadata = metaPage({
   titre: offre.titre,
+  titrePartage: "Tarifs · La Belle Copie",
   description: offre.description,
   canonical: "/tarifs",
 });
