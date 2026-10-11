@@ -20,8 +20,11 @@ const POLITIQUE_RAPPORT = [
 describe("en-têtes de sécurité", () => {
   it("publie HSTS, nosniff, le cadre et une CSP en rapport seulement", async () => {
     assert.equal(nextConfig.poweredByHeader, false);
-    assert.equal(typeof nextConfig.headers, "function");
-    const routes = await nextConfig.headers();
+    const headers = nextConfig.headers;
+    if (typeof headers !== "function") {
+      assert.fail("headers() manque");
+    }
+    const routes = await headers();
     assert.deepEqual(
       routes.map((route) => route.source),
       ["/:path*"],
