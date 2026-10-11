@@ -18,7 +18,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 import dj_database_url
-from comptes.stripe_reglages import refuser_cle_live
+from comptes.stripe_reglages import verifier_cle
 from django.core.exceptions import ImproperlyConfigured
 
 # Identifiant de compte Cloudflare : alphanumérique, jamais une URL.
@@ -406,10 +406,10 @@ def _notateur_depot():
 
 NOTATEUR_DEPOT = _notateur_depot()
 
-# Stripe, mode test seulement. Une clé sk_live_ empêche le process de démarrer.
-# Sans ces variables, le paiement reste fermé : pas d'erreur au boot.
+# STRIPE_MODE=test par défaut. test refuse sk_live_, live refuse sk_test_.
+# Sans clé, le paiement reste fermé : pas d'erreur au boot.
 _STRIPE_SECRET_KEY = (os.getenv("STRIPE_SECRET_KEY") or "").strip()
-refuser_cle_live(_STRIPE_SECRET_KEY)
+STRIPE_MODE = verifier_cle(os.getenv("STRIPE_MODE"), _STRIPE_SECRET_KEY)
 STRIPE_SECRET_KEY = _STRIPE_SECRET_KEY
 STRIPE_WEBHOOK_SECRET = (os.getenv("STRIPE_WEBHOOK_SECRET") or "").strip()
 STRIPE_PRICE_PRO = (os.getenv("STRIPE_PRICE_PRO") or "").strip()

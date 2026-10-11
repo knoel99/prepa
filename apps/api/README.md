@@ -5,7 +5,7 @@ serveur Next (`X-Bellecopie-Front` / `BELLECOPIE_FRONT_SECRET`).
 Le moteur (sous `src/bellecopie/`) génère les copies IA hors-ligne ; une pipeline
 d'ingestion indépendante pousse documents et copies en base ; cette API les **sert**.
 Les comptes V1 (`/api/auth/`, mot de passe, SimpleJWT) sont appelés par le BFF Next,
-pas par le navigateur. L'abonnement Stripe est en mode test (voir plus bas).
+pas par le navigateur. L'abonnement Stripe suit STRIPE_MODE (voir plus bas).
 Le dépôt d'une copie (voie IA) est noté par un placeholder local,
 remplaçable par `NOTATEUR_DEPOT` — pas d'appel modèle
 par défaut.
@@ -124,12 +124,15 @@ SQLite suffit (`DATABASE_URL` absent).
 `make dev` enchaîne migrate, `ingest_annales` (manifeste, sans `--dir`) et le semis
 de démo, puis l'API :8000 et le front :3000. Le semis « Démo » reste lisible.
 
-## Abonnement Stripe (mode test)
+## Abonnement Stripe
 
-Checkout, webhook et portail client. Aucune clé dans le dépôt : `STRIPE_SECRET_KEY`
-(`sk_test_` seulement — `sk_live_` empêche le démarrage), `STRIPE_WEBHOOK_SECRET`,
+Checkout, webhook et portail client. Aucune clé dans le dépôt. `STRIPE_MODE`
+vaut `test` par défaut : `sk_live_` empêche alors le démarrage. `STRIPE_MODE=live`
+accepte `sk_live_` et refuse `sk_test_`. Le mode est journalisé au démarrage,
+jamais la clé. Variables : `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`,
 `STRIPE_PRICE_PRO`, `STRIPE_PRICE_MAX5`, `STRIPE_PRICE_MAX20`. Sans ce jeu, le
-paiement reste fermé.
+paiement reste fermé. En live, les prix et le secret de webhook sont ceux du
+tableau de bord live, pas ceux de test. Un événement d'un autre mode est ignoré.
 
 Le SDK `stripe` n'est importé que dans `comptes/stripe_vues.py` (`_sdk`), au
 premier checkout, portail ou webhook. Le reste du process ne le charge pas.

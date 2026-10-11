@@ -27,7 +27,7 @@ from rest_framework_simplejwt.tokens import AccessToken
 from comptes.abonnement import est_abonne, forfait_de
 from comptes.models import Abonnement, EvenementStripe
 from comptes.postgres import SCHEMA_AUTH, schema_pour_table
-from comptes.stripe_reglages import paiement_ouvert, refuser_cle_live
+from comptes.stripe_reglages import journaliser_mode, paiement_ouvert, verifier_cle
 
 if "stripe" in sys.modules:  # le chargement des tests suit celui de Django
     raise RuntimeError(
@@ -112,12 +112,51 @@ def _sdk_faux():
 
 
 class CleEtImportTests(TestCase):
-    def test_cle_live_refusee_sans_la_reveler(self):
+    def test_quatre_combinaisons_de_mode(self):
+        combinaisons = (
+            ("test", "sk_test_ne_pas_afficher", False),
+            ("test", "  sk_live_ne_pas_afficher", True),
+            ("live", "sk_live_ne_pas_afficher", False),
+            ("live", "sk_test_ne_pas_afficher", True),
+        )
+        for mode, cle, refuse in combinaisons:
+            with self.subTest(mode=mode, refuse=refuse):
+                if refuse:
+                    with self.assertRaises(ImproperlyConfigured) as capture:
+                        verifier_cle(mode, cle)
+                    message = str(capture.exception)
+                    self.assertNotIn("ne_pas_afficher", message)
+                    self.assertIn(f"STRIPE_MODE={mode}", message)
+                else:
+                    self.assertEqual(verifier_cle(mode, cle), mode)
+                    with self.assertLogs("comptes.stripe_reglages", level="INFO") as journal:
+                        journaliser_mode(mode)
+                    rendu = "\n".join(journal.output)
+                    self.assertIn(f"Stripe : mode {mode}.", rendu)
+                    self.assertNotIn("ne_pas_afficher", rendu)
+                    self.assertNotIn("sk_", rendu)
+        self.assertEqual(verifier_cle("", ""), "test")
+        self.assertEqual(verifier_cle(None, None), "test")
         with self.assertRaises(ImproperlyConfigured) as capture:
-            refuser_cle_live("  sk_live_ne_pas_afficher")
+            verifier_cle("sk_live_ne_pas_afficher", "sk_live_ne_pas_afficher")
         self.assertNotIn("ne_pas_afficher", str(capture.exception))
-        refuser_cle_live("")
-        refuser_cle_live("sk_test_ok")
+
+    def test_paiement_ouvert_suit_les_quatre_combinaisons(self):
+        complet_test = {**REGLAGES, "STRIPE_MODE": "test"}
+        complet_live = {
+            **REGLAGES,
+            "STRIPE_MODE": "live",
+            "STRIPE_SECRET_KEY": "sk_live_clef",
+        }
+        with override_settings(**complet_test):
+            self.assertTrue(paiement_ouvert())
+        with override_settings(**complet_live):
+            self.assertTrue(paiement_ouvert())
+        with override_settings(**{**REGLAGES, "STRIPE_MODE": "live"}):
+            self.assertFalse(paiement_ouvert())
+        croise = {**REGLAGES, "STRIPE_MODE": "test", "STRIPE_SECRET_KEY": "sk_live_clef"}
+        with override_settings(**croise):
+            self.assertFalse(paiement_ouvert())
 
     def test_sdk_absent_des_imports_de_module(self):
         racine = Path(__file__).resolve().parents[1]
@@ -383,6 +422,39 @@ class WebhookTests(TestCase):
             self.assertEqual(self._poster(live).status_code, 200)
             self.assertEqual(forfait_de(self.user), "gratuit")
             accroche.assert_not_called()
+
+    @override_settings(STRIPE_MODE="live", STRIPE_SECRET_KEY="sk_live_clef")
+    def test_mode_live_applique_levenement_live(self):
+        with patch("comptes.abonnement.a_la_confirmation_du_paiement") as accroche:
+            live = evenement(
+                "checkout.session.completed",
+                {
+                    "mode": "subscription",
+                    "payment_status": "paid",
+                    "metadata": {"user_id": str(self.user.pk), "forfait": "pro"},
+                    "customer": "cus_live_1",
+                    "subscription": "sub_live_1",
+                },
+                identifiant="evt_live_ok",
+                live=True,
+            )
+            self.assertEqual(self._poster(live).status_code, 200)
+            self.assertEqual(forfait_de(self.user), "pro")
+            accroche.assert_called_once()
+            essai = evenement(
+                "checkout.session.completed",
+                {
+                    "mode": "subscription",
+                    "payment_status": "paid",
+                    "metadata": {"user_id": str(self.user.pk), "forfait": "max20"},
+                    "customer": "cus_test_1",
+                    "subscription": "sub_test_1",
+                },
+                identifiant="evt_test_ignore",
+            )
+            self.assertEqual(self._poster(essai).status_code, 200)
+            self.assertEqual(forfait_de(self.user), "pro")
+            self.assertEqual(accroche.call_count, 1)
 
     def test_facture_nouvelle_forme(self):
         Abonnement.objects.create(
