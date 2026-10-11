@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { PiedDePage } from "@/components/PiedDePage";
 import { Rail } from "@/components/Rail";
 import { DESCRIPTION_SITE, SITE_URL } from "@/lib/seo";
 
@@ -42,6 +43,7 @@ export default function RootLayout({
           <main id="contenu" tabIndex={-1} className="coque__contenu">
             {children}
           </main>
+          <PiedDePage />
         </div>
       </body>
     </html>

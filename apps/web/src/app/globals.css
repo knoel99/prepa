@@ -135,10 +135,11 @@ a {
   display: grid;
   height: 100dvh;
   grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-rows: var(--hauteur-barre) minmax(0, 1fr);
+  grid-template-rows: var(--hauteur-barre) minmax(0, 1fr) auto;
   grid-template-areas:
     "rail compte"
-    "contenu contenu";
+    "contenu contenu"
+    "pied pied";
 }
 
 /* Le rail et le compte deviennent les cases de la coque. */
@@ -157,6 +158,30 @@ a {
 
 .coque__contenu:focus {
   outline: none;
+}
+
+.coque__pied {
+  grid-area: pied;
+  min-width: 0;
+  border-top: 1px solid var(--color-filet);
+  background: var(--color-fond);
+}
+
+.pied__liens {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0.5rem var(--cadre-pad-x);
+  list-style: none;
+}
+
+.pied__liens a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  font-size: 13px;
 }
 
 /* Barre supérieure sous 900 px : navigation à gauche, compte à droite. */
@@ -282,10 +307,11 @@ a {
 @media (min-width: 900px) {
   .coque {
     grid-template-columns: var(--largeur-rail) minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
     grid-template-areas:
       "rail compte"
-      "rail contenu";
+      "rail contenu"
+      "rail pied";
   }
 
   .rail {
