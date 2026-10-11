@@ -92,6 +92,7 @@ INSTALLED_APPS = [
     "discussions",
     "entrainement",
     "depots",
+    "ia_gratuite",
 ]
 
 # Même valeur que sur bellecopie-front. Vide : /api/catalog/ est refusé.

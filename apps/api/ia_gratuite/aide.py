@@ -135,7 +135,7 @@ def _texte_sujet(epreuve: ExamContext) -> str:
     return texte
 
 
-def expliquer(*, slug: str, cible: str, ancre: str, demande: str) -> ReponseGratuite:
+def expliquer(*, slug: str, cible: str, ancre: str, demande: str, compte: str) -> ReponseGratuite:
     """Explication. ``demande`` est déjà bornée par la vue."""
     epreuve = _epreuve(slug)
     if cible == CIBLE_CORRIGE:
@@ -159,4 +159,4 @@ def expliquer(*, slug: str, cible: str, ancre: str, demande: str) -> ReponseGrat
         f"Extrait :\n{passage}\n\n"
         f"Question de l'élève :\n{demande.strip()}\n"
     )
-    return completer(systeme=_SYSTEME, utilisateur=utilisateur, jetons=_JETONS)
+    return completer(systeme=_SYSTEME, utilisateur=utilisateur, compte=compte, jetons=_JETONS)

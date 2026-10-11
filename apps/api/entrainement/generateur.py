@@ -214,7 +214,7 @@ def _appeler_moteur(demande: Demande) -> Production:
     )
 
 
-def _appeler_openrouter(demande: Demande) -> Production:
+def _appeler_openrouter(demande: Demande, compte: str) -> Production:
     """Sujet court via OpenRouter. N'ouvre pas le moteur ni le catalogue."""
     from ia_gratuite.client import IaGratuiteErreur
     from ia_gratuite.sujet import STYLES, rediger_sujet
@@ -227,6 +227,7 @@ def _appeler_openrouter(demande: Demande) -> Production:
             epreuve=demande.epreuve,
             annee=demande.annee,
             theme=demande.theme,
+            compte=compte,
         )
     except IaGratuiteErreur as exc:
         raise GenerationImpossible(str(exc), statut=exc.statut) from exc
@@ -248,8 +249,11 @@ def _appeler_openrouter(demande: Demande) -> Production:
     )
 
 
-def produire(demande: Demande) -> Production:
-    """Sujet Markdown. Lève `GenerationImpossible` si le moteur demandé échoue."""
+def produire(demande: Demande, *, compte: str = "") -> Production:
+    """Sujet Markdown. Lève `GenerationImpossible` si le moteur demandé échoue.
+
+    ``compte`` sert au quota journalier de la voie OpenRouter.
+    """
     injecte = getattr(settings, "GENERATEUR_SUJET", None)
     if callable(injecte):
         produit = injecte(demande)
@@ -261,7 +265,7 @@ def produire(demande: Demande) -> Production:
             return _exemple(demande, [_CLE])
         return _appeler_moteur(demande)
     if _reglage("OPENROUTER_API_KEY"):
-        return _appeler_openrouter(demande)
+        return _appeler_openrouter(demande, compte)
     secrets = [_DRAPEAU + "=moteur"]
     if not _reglage(_CLE):
         secrets.append(_CLE)

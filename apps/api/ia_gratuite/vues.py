@@ -74,7 +74,13 @@ class AideView(_SansCache, APIView):
                 status=400,
             )
         try:
-            reponse = expliquer(slug=slug, cible=cible, ancre=ancre, demande=demande)
+            reponse = expliquer(
+                slug=slug,
+                cible=cible,
+                ancre=ancre,
+                demande=demande,
+                compte=str(request.user.pk),
+            )
         except DocumentAideAbsent as exc:
             return Response({"detail": str(exc)}, status=404)
         except IaGratuiteErreur as exc:

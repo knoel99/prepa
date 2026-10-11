@@ -197,7 +197,9 @@ def _texte_choix(document: object) -> str:
     raise AppelInterrompu("Le modèle gratuit n'a pas abouti. Réessayez.")
 
 
-def _un_appel(cle: str, modele: str, *, systeme: str, utilisateur: str, jetons: int) -> str:
+def _un_appel(
+    cle: str, modele: str, *, url: str, systeme: str, utilisateur: str, jetons: int
+) -> str:
     corps = json.dumps(
         {
             "model": modele,
@@ -210,7 +212,7 @@ def _un_appel(cle: str, modele: str, *, systeme: str, utilisateur: str, jetons: 
         },
         ensure_ascii=False,
     ).encode()
-    statut, brut = _envoyer(url_completion(), corps, cle)
+    statut, brut = _envoyer(url, corps, cle)
     if len(brut) > _PLAFOND_REPONSE:
         raise AppelInterrompu("Le modèle gratuit n'a pas abouti. Réessayez.")
     if statut == 429:
@@ -224,16 +226,26 @@ def _un_appel(cle: str, modele: str, *, systeme: str, utilisateur: str, jetons: 
     return _texte_choix(document)
 
 
-def completer(*, systeme: str, utilisateur: str, jetons: int = _JETONS_DEFAUT) -> ReponseGratuite:
-    """Texte du modèle gratuit. Lève une ``IaGratuiteErreur`` montrable."""
+def completer(
+    *, systeme: str, utilisateur: str, compte: str, jetons: int = _JETONS_DEFAUT
+) -> ReponseGratuite:
+    """Texte du modèle gratuit. Lève une ``IaGratuiteErreur`` montrable.
+
+    ``compte`` est l'identifiant du compte (le plafond du jour est global, le
+    quota est par compte). La réservation a lieu avant l'appel HTTP.
+    """
+    from ia_gratuite.quota import reserver, reserver_repli
+
     cle = reglage("OPENROUTER_API_KEY")
     if not cle:
         raise CleAbsente("La fonction n'est pas activée : la clé OpenRouter est absente.")
     principal, secours = modeles()
+    url = url_completion()
+    reserver(compte)
     try:
         return ReponseGratuite(
             texte=_un_appel(
-                cle, principal, systeme=systeme, utilisateur=utilisateur, jetons=jetons
+                cle, principal, url=url, systeme=systeme, utilisateur=utilisateur, jetons=jetons
             ),
             modele=principal,
         )
@@ -241,9 +253,12 @@ def completer(*, systeme: str, utilisateur: str, jetons: int = _JETONS_DEFAUT) -
         pass
     if secours == principal:
         raise QuotaGratuit("Le modèle gratuit est saturé. Réessayez dans une minute.")
+    reserver_repli()
     try:
         return ReponseGratuite(
-            texte=_un_appel(cle, secours, systeme=systeme, utilisateur=utilisateur, jetons=jetons),
+            texte=_un_appel(
+                cle, secours, url=url, systeme=systeme, utilisateur=utilisateur, jetons=jetons
+            ),
             modele=secours,
         )
     except _QuotaInterne as exc:

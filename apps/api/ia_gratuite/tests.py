@@ -11,6 +11,7 @@ import json
 import os
 import tempfile
 import threading
+from datetime import date
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from unittest import mock
@@ -35,6 +36,7 @@ from ia_gratuite.client import (
     disponible,
     modele_gratuit,
 )
+from ia_gratuite.models import ConsommationJour
 from ia_gratuite.sujet import decouper
 
 User = get_user_model()
@@ -47,6 +49,8 @@ _ENV_VIDE = {
     "BELLECOPIE_OPENROUTER_MODELE": "",
     "BELLECOPIE_OPENROUTER_MODELE_SECOURS": "",
     "BELLECOPIE_OPENROUTER_URL": "",
+    "BELLECOPIE_OPENROUTER_PLAFOND_JOUR": "",
+    "BELLECOPIE_OPENROUTER_QUOTA_COMPTE_JOUR": "",
     "BELLECOPIE_GENERATEUR_SUJET": "",
     "ANTHROPIC_API_KEY": "",
 }
@@ -125,7 +129,7 @@ class _Http:
 
 
 @override_settings(IA_GRATUITE_HTTP=None)
-class ClientTests(SimpleTestCase):
+class ClientTests(TestCase):
     def setUp(self):
         _dotenv.cache_clear()
         self._env = mock.patch.dict(os.environ, _ENV_VIDE)
@@ -140,7 +144,7 @@ class ClientTests(SimpleTestCase):
             override_settings(IA_GRATUITE_HTTP=transport),
             self.assertRaises(CleAbsente) as capture,
         ):
-            completer(systeme="s", utilisateur="u")
+            completer(compte="1", systeme="s", utilisateur="u")
         self.assertEqual(capture.exception.statut, 503)
         self.assertIn("absente", str(capture.exception))
         self.assertFalse(disponible())
@@ -153,14 +157,14 @@ class ClientTests(SimpleTestCase):
             raise AssertionError("appel")
 
         with override_settings(IA_GRATUITE_HTTP=transport), self.assertRaises(ModeleRefuse):
-            completer(systeme="s", utilisateur="u")
+            completer(compte="1", systeme="s", utilisateur="u")
         self.assertFalse(disponible())
 
     def test_repli_429_puis_message_si_les_deux_saturent(self):
         os.environ["OPENROUTER_API_KEY"] = CLE_TEST
         http = _Http([(429, ""), (200, "explication de secours")])
         with override_settings(IA_GRATUITE_HTTP=http):
-            recu = completer(systeme="s", utilisateur="question élève")
+            recu = completer(compte="1", systeme="s", utilisateur="question élève")
         self.assertEqual(recu.texte, "explication de secours")
         self.assertEqual(recu.modele, SECOURS)
         self.assertTrue(recu.modele.endswith(":free"))
@@ -174,7 +178,7 @@ class ClientTests(SimpleTestCase):
             override_settings(IA_GRATUITE_HTTP=http_plein),
             self.assertRaises(QuotaGratuit) as capture,
         ):
-            completer(systeme="s", utilisateur="u")
+            completer(compte="1", systeme="s", utilisateur="u")
         self.assertEqual(capture.exception.statut, 429)
         self.assertIn("saturé", str(capture.exception))
 
@@ -185,7 +189,7 @@ class ClientTests(SimpleTestCase):
             override_settings(IA_GRATUITE_HTTP=http),
             self.assertRaises(AppelInterrompu) as capture,
         ):
-            completer(systeme="s", utilisateur="u")
+            completer(compte="1", systeme="s", utilisateur="u")
         self.assertEqual(capture.exception.statut, 503)
         self.assertNotIn("panne", str(capture.exception))
 
@@ -197,7 +201,7 @@ class ClientTests(SimpleTestCase):
             raise AssertionError(url)
 
         with override_settings(IA_GRATUITE_HTTP=transport), self.assertRaises(AppelInterrompu):
-            completer(systeme="s", utilisateur="u")
+            completer(compte="1", systeme="s", utilisateur="u")
 
 
 class _Serveur(threading.Thread):
@@ -232,7 +236,7 @@ class _Serveur(threading.Thread):
         self.httpd.server_close()
 
 
-class TransportLocalTests(SimpleTestCase):
+class TransportLocalTests(TestCase):
     def test_urllib_reste_sur_la_boucle_locale(self):
         _dotenv.cache_clear()
         serveur = _Serveur()
@@ -242,13 +246,14 @@ class TransportLocalTests(SimpleTestCase):
         with mock.patch.dict(
             os.environ,
             {
+                **_ENV_VIDE,
                 "OPENROUTER_API_KEY": CLE_TEST,
                 "BELLECOPIE_OPENROUTER_URL": url,
                 "BELLECOPIE_OPENROUTER_MODELE": MODELE,
                 "BELLECOPIE_OPENROUTER_MODELE_SECOURS": SECOURS,
             },
         ):
-            recu = completer(systeme="systeme court", utilisateur="bonjour")
+            recu = completer(compte="1", systeme="systeme court", utilisateur="bonjour")
         self.assertEqual(recu.texte, "réponse locale")
         self.assertEqual(recu.modele, MODELE)
         self.assertEqual(len(serveur.recu), 1)
@@ -552,3 +557,134 @@ class SujetGratuitTests(_Api):
         self.assertIn("Trop de sujets", bloque.json()["detail"])
         autre = self.post({"epreuve": "B", "annee": 2020}, self.bob)
         self.assertEqual(autre.status_code, 201, autre.content)
+
+
+@override_settings(IA_GRATUITE_HTTP=None)
+class QuotaJournalierTests(_Api):
+    """Le plafond du site et le quota du compte s'arrêtent avant OpenRouter."""
+
+    def setUp(self):
+        super().setUp()
+        self.epreuve = _epreuve("demo-quota-maths")
+        GeneratedCopy.objects.create(
+            epreuve=self.epreuve,
+            provider="demo",
+            model="demo",
+            contenu="## Question 1\n\nSymétrie, marqueur corrigé.\n",
+            avec_rapport_jury=True,
+            published=True,
+        )
+
+    def _aide(self, user, demande="Pourquoi ?"):
+        with override_settings(IA_GRATUITE_HTTP=self.http):
+            return self.client.post(
+                "/api/catalog/ia/aide/",
+                {
+                    "epreuve_slug": self.epreuve.slug,
+                    "cible": "corrige",
+                    "demande": demande,
+                },
+                format="json",
+                **self._entetes(user),
+            )
+
+    def _sujet(self, user):
+        with override_settings(IA_GRATUITE_HTTP=self.http):
+            return self.client.post(
+                "/api/catalog/entrainement/sujets/",
+                {"epreuve": "A", "annee": 2026, "theme": "réduction"},
+                format="json",
+                **self._entetes(user),
+            )
+
+    def test_plafond_du_site_bloque_tout_le_monde(self):
+        os.environ["BELLECOPIE_OPENROUTER_PLAFOND_JOUR"] = "1"
+        os.environ["BELLECOPIE_OPENROUTER_QUOTA_COMPTE_JOUR"] = "10"
+        premier = self._aide(self.ada)
+        self.assertEqual(premier.status_code, 200, premier.content)
+        self.assertEqual(len(self.http.corps), 1)
+        second = self._aide(self.bob, "Et pour Bob ?")
+        self.assertEqual(second.status_code, 429, second.content)
+        self.assertIn("Revenez demain", second.json()["detail"])
+        self.assertIn("plafond", second.json()["detail"])
+        self.assertEqual(len(self.http.corps), 1)
+
+    def test_quota_du_compte_laisse_passer_un_autre(self):
+        os.environ["BELLECOPIE_OPENROUTER_PLAFOND_JOUR"] = "50"
+        os.environ["BELLECOPIE_OPENROUTER_QUOTA_COMPTE_JOUR"] = "1"
+        premier = self._aide(self.ada)
+        self.assertEqual(premier.status_code, 200, premier.content)
+        bloque = self._aide(self.ada, "Encore.")
+        self.assertEqual(bloque.status_code, 429, bloque.content)
+        self.assertIn("Revenez demain", bloque.json()["detail"])
+        self.assertIn("quota", bloque.json()["detail"])
+        autre = self._aide(self.bob, "Bob demande.")
+        self.assertEqual(autre.status_code, 200, autre.content)
+        self.assertEqual(len(self.http.corps), 2)
+        ada = ConsommationJour.objects.get(portee="compte", compte=str(self.ada.pk))
+        self.assertEqual(ada.appels, 1)
+
+    def test_le_lendemain_repart_a_zero(self):
+        os.environ["BELLECOPIE_OPENROUTER_QUOTA_COMPTE_JOUR"] = "1"
+        self.assertEqual(self._aide(self.ada).status_code, 200)
+        self.assertEqual(self._aide(self.ada, "Encore.").status_code, 429)
+        with mock.patch("ia_gratuite.quota.jour_courant", return_value=date(2099, 1, 2)):
+            lendemain = self._aide(self.ada, "Le lendemain.")
+        self.assertEqual(lendemain.status_code, 200, lendemain.content)
+        self.assertEqual(len(self.http.corps), 2)
+
+    def test_repli_compte_deux_fois_le_site_une_fois_le_compte(self):
+        os.environ["BELLECOPIE_OPENROUTER_PLAFOND_JOUR"] = "2"
+        os.environ["BELLECOPIE_OPENROUTER_QUOTA_COMPTE_JOUR"] = "5"
+        self.http.reponses = [(429, ""), (200, "explication de secours")]
+        recu = self._aide(self.ada)
+        self.assertEqual(recu.status_code, 200, recu.content)
+        self.assertEqual(len(self.http.corps), 2)
+        site = ConsommationJour.objects.get(portee="site", compte="")
+        compte = ConsommationJour.objects.get(portee="compte", compte=str(self.ada.pk))
+        self.assertEqual(site.appels, 2)
+        self.assertEqual(compte.appels, 1)
+        bloque = self._aide(self.bob, "Trop tard.")
+        self.assertEqual(bloque.status_code, 429)
+        self.assertIn("Revenez demain", bloque.json()["detail"])
+        self.assertEqual(len(self.http.corps), 2)
+
+    def test_dernier_slot_ne_tente_pas_le_secours(self):
+        os.environ["BELLECOPIE_OPENROUTER_PLAFOND_JOUR"] = "1"
+        self.http.reponses = [(429, ""), (200, "ne doit pas partir")]
+        recu = self._aide(self.ada)
+        self.assertEqual(recu.status_code, 429, recu.content)
+        self.assertIn("Revenez demain", recu.json()["detail"])
+        self.assertEqual(len(self.http.corps), 1)
+        self.assertNotIn(b"ne doit pas partir", self.http.corps[0])
+
+    def test_sujet_et_aide_partagent_le_plafond(self):
+        from entrainement.models import SujetInedit
+
+        os.environ["BELLECOPIE_OPENROUTER_PLAFOND_JOUR"] = "1"
+        self.http.reponses = [
+            (
+                200,
+                "<<<SUJET>>>\nÉnoncé.\n<<<COPIE>>>\nPiste.\n<<<NOTICE>>>\nPiège.\n",
+            )
+        ]
+        self.assertEqual(self._aide(self.ada).status_code, 200)
+        sujet = self._sujet(self.bob)
+        self.assertEqual(sujet.status_code, 429, sujet.content)
+        self.assertIn("Revenez demain", sujet.json()["detail"])
+        self.assertEqual(SujetInedit.objects.count(), 0)
+        self.assertEqual(len(self.http.corps), 1)
+
+    def test_refus_et_cle_absente_ne_comptent_pas(self):
+        os.environ["BELLECOPIE_OPENROUTER_MODELE"] = "openai/gpt-4o"
+        refuse = self._aide(self.ada)
+        self.assertEqual(refuse.status_code, 503)
+        self.assertEqual(ConsommationJour.objects.count(), 0)
+        self.assertEqual(self.http.corps, [])
+
+        os.environ["BELLECOPIE_OPENROUTER_MODELE"] = ""
+        os.environ["OPENROUTER_API_KEY"] = ""
+        eteint = self._aide(self.ada, "Toujours là ?")
+        self.assertEqual(eteint.status_code, 503)
+        self.assertEqual(ConsommationJour.objects.count(), 0)
+        self.assertEqual(self.http.corps, [])

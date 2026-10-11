@@ -101,7 +101,7 @@ class SujetsView(_VueSujet, generics.ListCreateAPIView):
             theme=donnees.get("theme") or "",
         )
         try:
-            produit = produire(demande)
+            produit = produire(demande, compte=str(request.user.pk))
         except GenerationImpossible as exc:
             return Response({"detail": str(exc)}, status=exc.statut)
         sujet = enregistrer(request.user, demande, produit)

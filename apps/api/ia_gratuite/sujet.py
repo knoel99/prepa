@@ -71,7 +71,9 @@ def decouper(brut: str) -> tuple[str, str, str]:
     return sujet, copie, notice
 
 
-def rediger_sujet(*, epreuve: str, annee: int, theme: str) -> tuple[ReponseGratuite, str, str, str]:
+def rediger_sujet(
+    *, epreuve: str, annee: int, theme: str, compte: str
+) -> tuple[ReponseGratuite, str, str, str]:
     """Appelle le modèle. ``epreuve`` est déjà « A » ou « B »."""
     spec = STYLES[epreuve]
     theme_propre = " ".join(theme.split()) or "laissé au modèle"
@@ -83,6 +85,6 @@ def rediger_sujet(*, epreuve: str, annee: int, theme: str) -> tuple[ReponseGratu
         f"Style : {spec['style']}\n"
         f"Thème demandé : {theme_propre}\n"
     )
-    reponse = completer(systeme=_SYSTEME, utilisateur=utilisateur, jetons=_JETONS)
+    reponse = completer(systeme=_SYSTEME, utilisateur=utilisateur, compte=compte, jetons=_JETONS)
     sujet, copie, notice = decouper(reponse.texte)
     return reponse, sujet, copie, notice
