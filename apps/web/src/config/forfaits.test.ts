@@ -6,7 +6,7 @@ import {
   IDS_FORFAIT,
   formaterPrix,
   pageTarifs,
-  texteQuotaFenetre,
+  quotasNonAffiches,
   type CarteTarif,
 } from "./forfaits.ts";
 
@@ -22,13 +22,13 @@ function visible(): string {
     page.titre,
     page.description,
     page.phrase,
+    page.note,
     ...page.cartes.flatMap((ligne) => [
       ligne.nom,
       ligne.ligne,
       ligne.prix,
       ligne.periode ?? "",
       ligne.engagement ?? "",
-      ligne.quota ?? "",
       ...ligne.points,
       ligne.action.libelle,
       ligne.action.type === "lien" ? ligne.action.href : "",
@@ -52,15 +52,6 @@ describe("affichage d'un prix", () => {
   });
 });
 
-describe("quota d'une fenêtre", () => {
-  it("écrit le nombre de demandes, la fenêtre et la semaine", () => {
-    assert.equal(
-      texteQuotaFenetre(2, 5, 7),
-      "2 demandes IA par fenêtre de 5 h et 7 par semaine",
-    );
-  });
-});
-
 describe("page des forfaits", () => {
   it("publie la grille dans l'ordre, avec des noms distincts des identifiants", () => {
     const page = pageTarifs();
@@ -73,14 +64,18 @@ describe("page des forfaits", () => {
       ["Gratuit", "Pro", "Max x5", "Max x20"],
     );
     assert.equal(page.phrase, "Le catalogue, les sujets et les corrigés sont les mêmes pour tous.");
+    assert.equal(
+      page.note,
+      "Les limites d'usage se réinitialisent régulièrement et peuvent varier.",
+    );
     assert.equal(page.cartes.filter((ligne) => ligne.misEnAvant).map((ligne) => ligne.id).join(), "max5");
   });
 
-  it("affiche les prix, les quotas et le suivi décidés pour chaque forfait", () => {
+  it("affiche les prix et un usage vague, sans les quotas chiffrés", () => {
     assert.equal(carte("gratuit").prix, "0 €");
     assert.equal(carte("gratuit").periode, null);
     assert.equal(carte("gratuit").engagement, null);
-    assert.equal(carte("gratuit").ligne, "3 demandes IA par jour, sans suivi");
+    assert.equal(carte("gratuit").ligne, "Usage limité de l'IA");
     assert.deepEqual(carte("gratuit").points, ["Catalogue", "Sujets", "Corrigés", "Entraînement"]);
     assert.deepEqual(carte("gratuit").action, {
       type: "lien",
@@ -91,21 +86,46 @@ describe("page des forfaits", () => {
     assert.equal(carte("pro").prix, "4,99 €");
     assert.equal(carte("pro").periode, "/mois");
     assert.equal(carte("pro").engagement, "Sans engagement");
-    assert.equal(carte("pro").ligne, "10 demandes IA par fenêtre de 5 h et 60 par semaine, sans suivi");
+    assert.equal(carte("pro").ligne, "Plus d'usage de l'IA que Gratuit");
     assert.deepEqual(carte("pro").points, ["Dépôt de copies"]);
     assert.equal(carte("pro").action.type, "attente");
 
     assert.equal(carte("max5").prix, "24,99 €");
-    assert.equal(carte("max5").ligne, "5 fois Pro, avec le suivi");
-    assert.equal(carte("max5").quota, "50 demandes IA par fenêtre de 5 h et 300 par semaine");
-    assert.deepEqual(carte("max5").points, ["Dépôt et suivi des copies"]);
+    assert.equal(carte("max5").ligne, "5 fois plus d'usage que Pro");
+    assert.deepEqual(carte("max5").points, [
+      "Dépôt et suivi des copies",
+      "Corrections de copies par des enseignants incluses",
+    ]);
 
     assert.equal(carte("max20").prix, "99,99 €");
-    assert.equal(carte("max20").ligne, "20 fois Pro, avec le suivi");
-    assert.equal(carte("max20").quota, "200 demandes IA par fenêtre de 5 h et 1200 par semaine");
+    assert.equal(carte("max20").ligne, "20 fois plus d'usage que Pro");
+    assert.deepEqual(carte("max20").points, [
+      "Dépôt et suivi des copies",
+      "Corrections de copies par des enseignants incluses",
+    ]);
     assert.equal(carte("max20").misEnAvant, false);
     assert.equal(carte("pro").action.libelle, "Bientôt disponible");
     assert.equal(carte("max20").action.libelle, "Bientôt disponible");
+  });
+
+  it("ne montre pas les quotas chiffrés ni la rémunération des corrections", () => {
+    const texte = visible();
+    const chiffres = [
+      quotasNonAffiches.gratuit.demandesJour,
+      quotasNonAffiches.pro.fenetre,
+      quotasNonAffiches.pro.semaine,
+      quotasNonAffiches.max5.fenetre,
+      quotasNonAffiches.max5.semaine,
+      quotasNonAffiches.max20.fenetre,
+      quotasNonAffiches.max20.semaine,
+    ];
+    for (const nombre of chiffres) {
+      assert.equal(texte.includes(String(nombre)), false);
+    }
+    assert.equal(texte.includes("par jour"), false);
+    assert.equal(texte.includes("par fenêtre"), false);
+    assert.equal(texte.includes("par semaine"), false);
+    assert.equal(/rémunér|part du forfait/i.test(texte), false);
   });
 
   it("n'annonce ni une IA sans limite, ni un modèle nommé, ni une filière", () => {

@@ -32,7 +32,6 @@ export default function Tarifs() {
               {carte.periode ? <span className="forfait__periode">{carte.periode}</span> : null}
             </p>
             {carte.engagement ? <p className="texte-aide m-0">{carte.engagement}</p> : null}
-            {carte.quota ? <p className="m-0 text-sm">{carte.quota}</p> : null}
             <ul className="forfait__points">
               {carte.points.map((point) => (
                 <li key={point}>{point}</li>
@@ -56,6 +55,7 @@ export default function Tarifs() {
           </article>
         ))}
       </div>
+      <p className="texte-aide mt-4 mb-0 max-w-xl">{offre.note}</p>
       <section className="mt-12 max-w-xl" aria-labelledby="questions-tarifs">
         <h2 id="questions-tarifs" className="titre-section">
           Questions

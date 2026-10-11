@@ -2,16 +2,41 @@ export const IDS_FORFAIT = ["gratuit", "pro", "max5", "max20"] as const;
 
 export type IdForfait = (typeof IDS_FORFAIT)[number];
 
-const DEMANDES_JOUR = 3;
-
 const PRO = { fenetre: 10, heures: 5, semaine: 60 } as const;
 
 const FACTEURS = { max5: 5, max20: 20 } as const;
+
+export const quotasNonAffiches = {
+  gratuit: { demandesJour: 3 },
+  pro: PRO,
+  max5: {
+    fenetre: PRO.fenetre * FACTEURS.max5,
+    heures: PRO.heures,
+    semaine: PRO.semaine * FACTEURS.max5,
+  },
+  max20: {
+    fenetre: PRO.fenetre * FACTEURS.max20,
+    heures: PRO.heures,
+    semaine: PRO.semaine * FACTEURS.max20,
+  },
+} as const;
+
+const CORRECTIONS_ENSEIGNANTS: Record<IdForfait, boolean> = {
+  gratuit: false,
+  pro: false,
+  max5: true,
+  max20: true,
+};
+
+const LIBELLE_CORRECTIONS = "Corrections de copies par des enseignants incluses";
 
 const PRIX_CENTIMES = { gratuit: 0, pro: 499, max5: 2499, max20: 9999 } as const;
 
 const PHRASE =
   "Le catalogue, les sujets et les corrigés sont les mêmes pour tous.";
+
+const NOTE_LIMITES =
+  "Les limites d'usage se réinitialisent régulièrement et peuvent varier.";
 
 const SANS_ENGAGEMENT = "Sans engagement";
 
@@ -32,7 +57,6 @@ export type CarteTarif = {
   readonly prix: string;
   readonly periode: "/mois" | null;
   readonly engagement: typeof SANS_ENGAGEMENT | null;
-  readonly quota: string | null;
   readonly points: readonly string[];
   readonly misEnAvant: boolean;
   readonly action: ActionTarif;
@@ -48,6 +72,7 @@ export type PageTarifs = {
   readonly titre: "Tarifs";
   readonly description: string;
   readonly phrase: string;
+  readonly note: string;
   readonly cartes: readonly CarteTarif[];
   readonly questions: readonly QuestionTarif[];
 };
@@ -57,10 +82,6 @@ export function formaterPrix(centimes: number): string {
   const reste = Math.abs(centimes % 100);
   if (reste === 0) return `${euros} €`;
   return `${euros},${String(reste).padStart(2, "0")} €`;
-}
-
-export function texteQuotaFenetre(demandes: number, heures: number, semaine: number): string {
-  return `${demandes} demandes IA par fenêtre de ${heures} h et ${semaine} par semaine`;
 }
 
 function nomDe(id: IdForfait): string {
@@ -83,13 +104,13 @@ function nomDe(id: IdForfait): string {
 function ligneDe(id: IdForfait): string {
   switch (id) {
     case "gratuit":
-      return `${DEMANDES_JOUR} demandes IA par jour, sans suivi`;
+      return "Usage limité de l'IA";
     case "pro":
-      return `${texteQuotaFenetre(PRO.fenetre, PRO.heures, PRO.semaine)}, sans suivi`;
+      return "Plus d'usage de l'IA que Gratuit";
     case "max5":
-      return `${FACTEURS.max5} fois Pro, avec le suivi`;
+      return `${FACTEURS.max5} fois plus d'usage que Pro`;
     case "max20":
-      return `${FACTEURS.max20} fois Pro, avec le suivi`;
+      return `${FACTEURS.max20} fois plus d'usage que Pro`;
     default: {
       const inconnu: never = id;
       return inconnu;
@@ -97,26 +118,7 @@ function ligneDe(id: IdForfait): string {
   }
 }
 
-function quotaDe(id: IdForfait): string | null {
-  switch (id) {
-    case "gratuit":
-    case "pro":
-      return null;
-    case "max5":
-    case "max20":
-      return texteQuotaFenetre(
-        PRO.fenetre * FACTEURS[id],
-        PRO.heures,
-        PRO.semaine * FACTEURS[id],
-      );
-    default: {
-      const inconnu: never = id;
-      return inconnu;
-    }
-  }
-}
-
-function pointsDe(id: IdForfait): readonly string[] {
+function pointsDeBase(id: IdForfait): readonly string[] {
   switch (id) {
     case "gratuit":
       return ["Catalogue", "Sujets", "Corrigés", "Entraînement"];
@@ -132,6 +134,11 @@ function pointsDe(id: IdForfait): readonly string[] {
   }
 }
 
+function pointsDe(id: IdForfait): readonly string[] {
+  const base = pointsDeBase(id);
+  return CORRECTIONS_ENSEIGNANTS[id] ? [...base, LIBELLE_CORRECTIONS] : base;
+}
+
 function carteDe(id: IdForfait): CarteTarif {
   const centimes = PRIX_CENTIMES[id];
   const payant = centimes > 0;
@@ -142,7 +149,6 @@ function carteDe(id: IdForfait): CarteTarif {
     prix: formaterPrix(centimes),
     periode: payant ? "/mois" : null,
     engagement: payant ? SANS_ENGAGEMENT : null,
-    quota: quotaDe(id),
     points: pointsDe(id),
     misEnAvant: id === "max5",
     action:
@@ -164,6 +170,7 @@ export function pageTarifs(): PageTarifs {
     titre: "Tarifs",
     description: descriptionDe(cartes.map((carte) => carte.nom)),
     phrase: PHRASE,
+    note: NOTE_LIMITES,
     cartes,
     questions: [
       {
