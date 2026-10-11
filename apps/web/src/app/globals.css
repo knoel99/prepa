@@ -51,13 +51,13 @@
 }
 
 /*
- * Un seul seuil pour la coque : 900 px. En dessous, barre supérieure ;
- * à partir de 900 px, rail à gauche. Les règles « max » s'arrêtent à
- * 899.98px : aucune largeur n'est dans les deux cas, ni dans aucun.
+ * Barre supérieure sur toutes les largeurs. 900 px : les liens tiennent
+ * à côté du logo ; en dessous, ils passent dans le menu. `--largeur-rail`
+ * reste à 0 : le sommaire et la barre de question partent du bord gauche.
  */
 :root {
   --largeur-rail: 0px;
-  --hauteur-barre: 48px;
+  --hauteur-barre: 56px;
   --cadre-pad-x: clamp(1rem, 3vw, 1.75rem);
   --cadre-pad-y: clamp(1.25rem, 4vh, 1.875rem);
   --duree-rapide: 150ms;
@@ -65,19 +65,6 @@
   --transition-couleurs: color var(--duree-rapide) var(--ease-standard),
     background-color var(--duree-rapide) var(--ease-standard),
     border-color var(--duree-rapide) var(--ease-standard);
-}
-
-@media (min-width: 900px) {
-  :root {
-    --largeur-rail: 208px;
-    --hauteur-barre: 0px;
-  }
-}
-
-@media (min-width: 1280px) {
-  :root {
-    --largeur-rail: 240px;
-  }
 }
 
 html {
@@ -134,16 +121,11 @@ a {
 .coque {
   display: grid;
   height: 100dvh;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: var(--hauteur-barre) minmax(0, 1fr);
   grid-template-areas:
-    "rail compte"
-    "contenu contenu";
-}
-
-/* Le rail et le compte deviennent les cases de la coque. */
-.coque__chrome {
-  display: contents;
+    "entete"
+    "contenu";
 }
 
 .coque__contenu {
@@ -159,59 +141,44 @@ a {
   outline: none;
 }
 
-/* Barre supérieure sous 900 px : navigation à gauche, compte à droite. */
-.rail {
-  grid-area: rail;
+/* En-tête : logo, liens, compte. Le menu ne s'ouvre qu'en dessous de 900 px.
+   Le nom n'est pas `.barre` : cette classe est la barre d'outils du catalogue. */
+.entete {
+  position: relative;
+  z-index: 40;
   display: flex;
+  flex-direction: row;
   align-items: center;
   gap: 0.25rem;
+  grid-area: entete;
   min-width: 0;
   height: var(--hauteur-barre);
-  padding: 0 0.25rem 0 var(--cadre-pad-x);
-  box-sizing: border-box;
-  border-bottom: 1px solid var(--color-filet);
-  background: var(--color-fond);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.coque__compte {
-  grid-area: compte;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 2px;
-  height: var(--hauteur-barre);
-  padding-right: var(--cadre-pad-x);
+  padding: 0 var(--cadre-pad-x);
   box-sizing: border-box;
   border-bottom: 1px solid var(--color-filet);
   background: var(--color-fond);
 }
 
-.rail::-webkit-scrollbar {
-  display: none;
-}
-
-.rail__marque {
+.entete__marque {
   flex-shrink: 0;
   margin-right: 0.5rem;
   color: var(--color-encre);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
+  letter-spacing: -0.02em;
   text-decoration: none;
   white-space: nowrap;
 }
 
-.rail__nav {
-  display: flex;
+.entete__liens {
+  display: none;
   align-items: center;
   gap: 1px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  min-width: 0;
 }
 
-.rail__lien {
+.entete__lien,
+.entete__texte {
   display: inline-flex;
   align-items: center;
   min-height: 32px;
@@ -220,113 +187,118 @@ a {
   border-radius: 6px;
   color: var(--color-gris);
   font-size: 13px;
+  font-weight: 500;
   line-height: 1.5;
   text-decoration: none;
   white-space: nowrap;
   transition: var(--transition-couleurs);
 }
 
-.rail__lien:hover {
+.entete__lien:hover,
+.entete__texte:hover {
   background: var(--color-survol);
   color: var(--color-encre);
 }
 
-.rail__lien[aria-current] {
+.entete__lien[aria-current],
+.entete__texte[aria-current] {
   background: var(--color-accent-doux);
   color: var(--color-accent-encre);
-  font-weight: 500;
 }
 
-/* Inscription : capsule, pour qu'elle se distingue de Connexion. */
-.rail__inscription {
-  min-height: 28px;
-  margin-left: 4px;
-  padding: 0 12px;
+.entete__actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+  min-width: 0;
+}
+
+.entete__cta {
+  flex-shrink: 0;
+  min-height: 32px;
+  padding: 0 0.7rem;
   font-size: 12.5px;
 }
 
-.rail__inscription[aria-current] {
+.entete__cta[aria-current] {
   box-shadow: inset 0 0 0 2px var(--color-accent);
 }
 
-/* Petit téléphone : la marque cède sa place, « Catalogue » mène déjà à l'accueil.
-   Navigation et compte sur deux lignes, sinon « Tarifs » sort de l'écran à 390 px. */
-@media (max-width: 479.98px) {
-  .coque {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: var(--hauteur-barre) var(--hauteur-barre) minmax(0, 1fr);
-    grid-template-areas:
-      "rail"
-      "compte"
-      "contenu";
-  }
+.entete__sortie {
+  border: 0;
+  background: transparent;
+  padding: 0 10px;
+  min-height: 32px;
+  color: var(--color-gris);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: var(--transition-couleurs);
+}
 
-  .rail {
-    border-bottom: 0;
-  }
+.entete__sortie:hover {
+  color: var(--color-encre);
+}
 
-  .rail__marque {
+.entete__burger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-encre);
+  cursor: pointer;
+}
+
+.entete__burger:hover {
+  background: var(--color-survol);
+}
+
+.entete__menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0.5rem var(--cadre-pad-x) 0.75rem;
+  border-bottom: 1px solid var(--color-filet);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-popover);
+}
+
+.entete__menu .entete__lien,
+.entete__sortie--menu {
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 40px;
+  text-align: left;
+}
+
+@media (max-width: 899.98px) {
+  .entete__connexion,
+  .entete__session {
     display: none;
-  }
-
-  .rail__lien {
-    padding: 0 8px;
-  }
-
-  .coque__compte {
-    justify-content: flex-start;
-    padding-left: var(--cadre-pad-x);
   }
 }
 
 @media (min-width: 900px) {
-  .coque {
-    grid-template-columns: var(--largeur-rail) minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr);
-    grid-template-areas:
-      "rail compte"
-      "rail contenu";
-  }
-
-  .rail {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    height: auto;
-    min-height: 0;
-    align-self: stretch;
-    padding: clamp(0.75rem, 2vh, 1.25rem) 1rem;
-    border-right: 1px solid var(--color-filet);
-    border-bottom: 0;
-    overflow-x: hidden;
-    overflow-y: auto;
-  }
-
-  .coque__compte {
-    height: auto;
-    min-height: 52px;
-    gap: 0.25rem;
-    padding: 0.75rem clamp(1rem, 3vw, 1.75rem);
-    border-bottom: 1px solid var(--color-filet);
-  }
-
-  .rail__marque {
+  .entete__liens {
     display: flex;
-    align-items: center;
-    min-height: 30px;
-    margin: 0 0 1rem;
-    padding: 0 10px;
   }
 
-  .rail__nav {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .rail__lien {
-    display: flex;
-    min-height: 34px;
-    padding: 7px 10px;
+  .entete__burger,
+  .entete__menu {
+    display: none;
   }
 }
 
@@ -1710,8 +1682,8 @@ td.catalogue__annee {
 /*
  * Question sur la sélection (issue #88). La barre est fixe en bas de
  * l'écran : le défilement de la copie se fait dans <main>, pas dans la
- * page. À partir de 900 px, elle commence après le rail et ne le recouvre
- * jamais. Le filet sanguine reprend celui du bloc choisi.
+ * page. Elle part du bord gauche : il n'y a plus de rail.
+ * Le filet sanguine reprend celui du bloc choisi.
  */
 .question-bloc {
   position: fixed;
@@ -1960,8 +1932,8 @@ td.catalogue__annee {
 /*
  * Sommaire des titres (issue #157). Les liens visent les `id` déjà
  * rendus. Tiroir fermé (translate hors écran) tant que la fiche n'a pas
- * de marge : sous 900 px il part du bord gauche, de 900 à 1279 px il
- * part du bord droit du rail. Un bouton sticky l'ouvre. À partir de
+ * de marge : il part sous la barre du haut, du bord gauche. Un bouton
+ * sticky l'ouvre. À partir de
  * 1280 px, il vit dans la colonne de marge de la fiche (`.sommaire--marge`).
  * z-index sous la barre de question (30) : elle reste cliquable.
  */
@@ -1982,7 +1954,7 @@ td.catalogue__annee {
 .sommaire-fond {
   position: fixed;
   z-index: 27;
-  inset: 0;
+  inset: var(--hauteur-barre) 0 0 0;
   border: 0;
   padding: 0;
   background: rgba(10, 10, 10, 0.2);
@@ -1992,7 +1964,7 @@ td.catalogue__annee {
 .sommaire {
   position: fixed;
   z-index: 28;
-  top: 0;
+  top: var(--hauteur-barre);
   bottom: 0;
   left: var(--largeur-rail);
   display: flex;
@@ -2127,5 +2099,218 @@ td.catalogue__annee {
   .sommaire__lien:hover {
     background: var(--color-survol);
     color: var(--color-encre);
+  }
+}
+
+/* --------------------------------------------------------------- Accueil */
+
+.landing {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4vh, 3rem);
+  width: 100%;
+  max-width: 68rem;
+  margin-inline: auto;
+}
+
+.landing__hero,
+.landing__appel {
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.landing__sur {
+  margin: 0 0 0.5rem;
+  color: var(--color-accent-encre);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.landing__titre {
+  margin: 0;
+  max-width: 26ch;
+  font-family: var(--font-sans);
+  font-size: clamp(1.6rem, 4.2vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.landing__sous {
+  margin: 0.75rem 0 0;
+  max-width: 56ch;
+  color: var(--color-gris);
+  font-size: clamp(0.95rem, 1.6vw, 1.0625rem);
+  line-height: 1.5;
+}
+
+.landing__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.landing__cta {
+  min-height: 40px;
+  padding: 0 1rem;
+  font-size: 14px;
+}
+
+.landing__forfait {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-accent-encre);
+  text-underline-offset: 3px;
+}
+
+.landing__entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.landing__grille,
+.landing__etapes,
+.landing__apercu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.landing__grille li,
+.landing__etapes li {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-filet);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.landing__grille b,
+.landing__etapes b,
+.landing__fiche-titre {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.landing__grille span,
+.landing__etapes span,
+.landing__fiche-meta {
+  color: var(--color-gris);
+  font-size: 13px;
+}
+
+.landing__etapes {
+  counter-reset: etape;
+}
+
+.landing__etapes li {
+  counter-increment: etape;
+}
+
+.landing__etapes li::before {
+  content: counter(etape);
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--color-accent-encre);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.landing__fiche {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-height: 100%;
+  padding: 0.9rem 1rem;
+  text-decoration: none;
+  transition: var(--transition-couleurs);
+}
+
+.landing__fiche:hover {
+  background: var(--color-survol);
+}
+
+.landing__faq {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 1rem 0 0;
+}
+
+.landing__faq dt {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.landing__faq dd {
+  margin: 0.25rem 0 0;
+  color: var(--color-gris);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.landing__appel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.landing__appel .landing__sous {
+  margin: 0;
+}
+
+.landing__pied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--color-filet);
+}
+
+.landing__pied ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.landing__pied a {
+  color: var(--color-gris);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.landing__pied a:hover {
+  color: var(--color-encre);
+}
+
+.landing__pied-marque {
+  color: var(--color-encre);
+  font-weight: 600;
+}
+
+/* À 390 px le logo, le bouton plein et le burger tiennent sur une ligne. */
+@media (max-width: 420px) {
+  .entete__marque {
+    margin-right: 0.25rem;
+    font-size: 13px;
+  }
+
+  .capsule.entete__cta {
+    padding-inline: 0.55rem;
   }
 }
