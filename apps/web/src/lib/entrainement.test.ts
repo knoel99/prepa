@@ -35,7 +35,7 @@ describe("demande de sujet", () => {
     assert.match(erreurDemande("A", "2026", "x".repeat(201)) ?? "", /trop long/);
   });
 
-  it("ne renvoie qu'à l'entraînement", () => {
+  it("limite le retour aux pages prévues", () => {
     assert.equal(destinationApresCompte("/entrainement"), "/entrainement");
     assert.equal(destinationApresCompte(`/entrainement/${"ab".repeat(16)}`), `/entrainement/${"ab".repeat(16)}`);
     assert.equal(destinationApresCompte("/epreuves/demo_mp_maths-a_2024?doc=copie"), "/epreuves/demo_mp_maths-a_2024?doc=copie");
@@ -45,6 +45,9 @@ describe("demande de sujet", () => {
     assert.equal(destinationApresCompte("/entrainement/../compte"), "/compte");
     assert.equal(destinationApresCompte("//entrainement"), "/compte");
     assert.equal(destinationApresCompte(""), "/compte");
+    assert.equal(destinationApresCompte("/tarifs"), "/tarifs");
+    assert.equal(destinationApresCompte("/tarifs/pro"), "/compte");
+    assert.equal(destinationApresCompte("/tarifs?next=/admin"), "/compte");
   });
 });
 

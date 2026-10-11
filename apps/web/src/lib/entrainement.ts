@@ -15,7 +15,7 @@ export const ANNEES = [2026, 2024, 2022, 2020] as const;
 
 const SLUG = /^[a-f0-9]{32}$/;
 const ENSUITE =
-  /^\/entrainement(?:\/[a-f0-9]{32})?$|^\/epreuves\/[a-z0-9][a-z0-9_-]{0,158}(?:\?doc=(?:sujet|copie|corrige))?$/i;
+  /^\/(?:entrainement(?:\/[a-f0-9]{32})?|tarifs)$|^\/epreuves\/[a-z0-9][a-z0-9_-]{0,158}(?:\?doc=(?:sujet|copie|corrige))?$/i;
 
 export type SujetResume = {
   slug: string;
@@ -50,7 +50,7 @@ export function erreurDemande(epreuve: string, annee: string, theme: string): st
   return null;
 }
 
-/** Retour après connexion : seulement cette surface, jamais une URL externe. */
+/** Retour après connexion : entraînement, fiche ou tarifs. Jamais une URL externe. */
 export function destinationApresCompte(brut: string): string {
   const valeur = brut.trim();
   return ENSUITE.test(valeur) ? valeur : "/compte";
