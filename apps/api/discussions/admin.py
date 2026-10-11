@@ -28,8 +28,9 @@ class DiscussionThreadAdmin(admin.ModelAdmin):
         "auteur",
         "dernier_message_a",
         "soft_deleted",
+        "masque",
     )
-    list_filter = ("soft_deleted",)
+    list_filter = ("soft_deleted", "masque")
     search_fields = ("epreuve_slug", "titre", "ancre_question", "blocs")
     readonly_fields = ("auteur", "cree_a")
     inlines = [MessageInline]

@@ -119,11 +119,16 @@ class _VueDiscussion:
         return response
 
 
+def _fils_publics():
+    """Fils lisibles par le public. Un fil masqué reste en base."""
+    return DiscussionThread.objects.filter(soft_deleted=False, masque=False)
+
+
 def _fils_visibles():
     # Tri explicite : Django n'applique pas Meta.ordering à une requête agrégée
     # (GROUP BY), la liste sortait dans l'ordre de la base.
     return (
-        DiscussionThread.objects.filter(soft_deleted=False)
+        _fils_publics()
         .annotate(nb_messages=Count("messages", filter=Q(messages__soft_deleted=False)))
         .order_by("-dernier_message_a", "-id")
     )
@@ -152,16 +157,12 @@ class CompteursView(_VueDiscussion, APIView):
 
     Une seule requête agrégée au lieu d'un appel par ligne du catalogue. Seules
     les épreuves qui ont au moins un fil visible figurent dans la réponse.
+    Un fil masqué n'est pas compté.
     """
 
     @extend_schema(responses={200: {"type": "object", "additionalProperties": {"type": "integer"}}})
     def get(self, request):
-        lignes = (
-            DiscussionThread.objects.filter(soft_deleted=False)
-            .order_by()
-            .values("epreuve_slug")
-            .annotate(nb=Count("id"))
-        )
+        lignes = _fils_publics().order_by().values("epreuve_slug").annotate(nb=Count("id"))
         return Response({ligne["epreuve_slug"]: ligne["nb"] for ligne in lignes})
 
 
@@ -375,7 +376,7 @@ class MessagesFilView(_VueDiscussion, generics.ListCreateAPIView):
     serializer_class = MessageSerializer
 
     def _fil(self) -> DiscussionThread:
-        return get_object_or_404(DiscussionThread, pk=self.kwargs["pk"], soft_deleted=False)
+        return get_object_or_404(_fils_publics(), pk=self.kwargs["pk"])
 
     def get_queryset(self):
         fil = self._fil()
@@ -407,7 +408,7 @@ class MessageView(_VueDiscussion, generics.GenericAPIView):
 
     def get_queryset(self):
         return DiscussionMessage.objects.select_related("thread").filter(
-            soft_deleted=False, thread__soft_deleted=False
+            soft_deleted=False, thread__soft_deleted=False, thread__masque=False
         )
 
     def get_permissions(self):
