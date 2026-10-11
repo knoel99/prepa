@@ -3,7 +3,7 @@ from __future__ import annotations
 from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
-from .cles import assembler, segments_epreuve
+from .cles import assembler, cle_pdf_fiche, segments_epreuve
 from .corpus_v1 import urls_officielles
 from .markdown_fiche import lire_markdown
 from .models import ExamContext, GeneratedCopy
@@ -187,14 +187,6 @@ class ExamContextListSerializer(serializers.ModelSerializer):
         return self._url(obj, "rapport_url")
 
 
-def _cle_annale(obj: ExamContext, role: str, ext: str) -> str | None:
-    suffixe = f"/{role}.{ext}"
-    for cle in obj.cles_annales or []:
-        if isinstance(cle, str) and cle.endswith(suffixe):
-            return cle
-    return None
-
-
 class ExamContextDetailSerializer(ExamContextListSerializer):
     """Détail d'une épreuve avec ses copies publiées (contenu inclus, gratuit).
 
@@ -229,13 +221,27 @@ class ExamContextDetailSerializer(ExamContextListSerializer):
             qs = obj.copies.filter(published=True)
         return CopieDetailSerializer(qs, many=True).data
 
-    @extend_schema_field(serializers.CharField(allow_null=True))
-    def get_cle_sujet_pdf(self, obj: ExamContext) -> str | None:
-        return _cle_annale(obj, "sujet", "pdf")
+    @extend_schema_field(serializers.CharField())
+    def get_cle_sujet_pdf(self, obj: ExamContext) -> str:
+        return cle_pdf_fiche(
+            obj.concours,
+            obj.filiere,
+            obj.matiere,
+            obj.annee,
+            obj.cles_annales,
+            "sujet",
+        )
 
-    @extend_schema_field(serializers.CharField(allow_null=True))
-    def get_cle_rapport_pdf(self, obj: ExamContext) -> str | None:
-        return _cle_annale(obj, "rapport", "pdf")
+    @extend_schema_field(serializers.CharField())
+    def get_cle_rapport_pdf(self, obj: ExamContext) -> str:
+        return cle_pdf_fiche(
+            obj.concours,
+            obj.filiere,
+            obj.matiere,
+            obj.annee,
+            obj.cles_annales,
+            "rapport",
+        )
 
     @extend_schema_field(serializers.CharField(allow_null=True))
     def get_sujet_markdown(self, obj: ExamContext) -> str | None:
