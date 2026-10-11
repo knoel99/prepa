@@ -63,6 +63,31 @@ export function partiesSimples(filiere: string): string[] | null {
   return trouvees;
 }
 
+/**
+ * Première filière simple d'une liste, sinon le segment en minuscules.
+ * ``mp`` reste ``mp``. ``mp-pc-psi`` donne ``mp``. Un morceau inconnu
+ * (``mp-info``) n'est pas une liste : le segment est renvoyé tel quel.
+ */
+export function filiereCanonique(segment: string): string {
+  const brut = segment.trim().toLocaleLowerCase("fr");
+  if (!brut) return "";
+  let reste = brut;
+  const trouvees: string[] = [];
+  while (reste.length > 0) {
+    if (reste.startsWith("-")) return brut;
+    const match = SIGLES.find((sigle) => reste === sigle || reste.startsWith(`${sigle}-`));
+    if (!match) return brut;
+    trouvees.push(match);
+    reste = reste.slice(match.length);
+    if (reste.startsWith("-")) {
+      reste = reste.slice(1);
+      if (!reste) return brut;
+    }
+  }
+  if (trouvees.length < 2) return brut;
+  return trouvees[0] ?? brut;
+}
+
 /** Une graphie par filière simple, en ordre alphabétique français. */
 export function filieresAffichees(filieres: readonly string[]): string[] {
   const vues = new Set<string>();

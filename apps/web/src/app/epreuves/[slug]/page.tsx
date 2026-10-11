@@ -199,6 +199,12 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
           </header>
           <EpreuveTabs
             slug={ep.slug}
+            identite={{
+              concours: ep.concours,
+              filiere: ep.filiere,
+              matiere: ep.matiere,
+              annee: ep.annee,
+            }}
             sujetUrl={ep.sujet_url}
             rapportUrl={ep.rapport_url}
             cleSujetPdf={ep.cle_sujet_pdf}
