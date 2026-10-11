@@ -14,7 +14,8 @@ export const EPREUVES = [
 export const ANNEES = [2026, 2024, 2022, 2020] as const;
 
 const SLUG = /^[a-f0-9]{32}$/;
-const ENSUITE = /^\/entrainement(?:\/[a-f0-9]{32})?$/;
+const ENSUITE =
+  /^\/(?:entrainement(?:\/[a-f0-9]{32})?|tarifs)$|^\/epreuves\/[a-z0-9][a-z0-9_-]{0,158}(?:\?doc=(?:sujet|copie|corrige))?$/i;
 
 export type SujetResume = {
   slug: string;
@@ -49,14 +50,16 @@ export function erreurDemande(epreuve: string, annee: string, theme: string): st
   return null;
 }
 
-/** Retour après connexion : seulement cette surface, jamais une URL externe. */
+/** Retour après connexion : entraînement, fiche ou tarifs. Jamais une URL externe. */
 export function destinationApresCompte(brut: string): string {
   const valeur = brut.trim();
   return ENSUITE.test(valeur) ? valeur : "/compte";
 }
 
 export function libelleMode(mode: string): string {
-  return mode === "moteur" ? "Produit par le moteur" : "Exemple hors-ligne";
+  if (mode === "moteur") return "Produit par le moteur";
+  if (mode === "openrouter") return "Modèle gratuit";
+  return "Exemple hors-ligne";
 }
 
 /** X reste X : Maths B n'est pas une épreuve X-ENS. */

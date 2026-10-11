@@ -35,19 +35,26 @@ describe("demande de sujet", () => {
     assert.match(erreurDemande("A", "2026", "x".repeat(201)) ?? "", /trop long/);
   });
 
-  it("ne renvoie qu'à l'entraînement", () => {
+  it("limite le retour aux pages prévues", () => {
     assert.equal(destinationApresCompte("/entrainement"), "/entrainement");
     assert.equal(destinationApresCompte(`/entrainement/${"ab".repeat(16)}`), `/entrainement/${"ab".repeat(16)}`);
+    assert.equal(destinationApresCompte("/epreuves/demo_mp_maths-a_2024?doc=copie"), "/epreuves/demo_mp_maths-a_2024?doc=copie");
+    assert.equal(destinationApresCompte("/epreuves/demo_mp_maths-a_2024?doc=sujet"), "/epreuves/demo_mp_maths-a_2024?doc=sujet");
+    assert.equal(destinationApresCompte("/epreuves/demo_mp_maths-a_2024?doc=admin"), "/compte");
     assert.equal(destinationApresCompte("https://example.com"), "/compte");
     assert.equal(destinationApresCompte("/entrainement/../compte"), "/compte");
     assert.equal(destinationApresCompte("//entrainement"), "/compte");
     assert.equal(destinationApresCompte(""), "/compte");
+    assert.equal(destinationApresCompte("/tarifs"), "/tarifs");
+    assert.equal(destinationApresCompte("/tarifs/pro"), "/compte");
+    assert.equal(destinationApresCompte("/tarifs?next=/admin"), "/compte");
   });
 });
 
 describe("libellés", () => {
   it("distingue l'exemple du moteur, et X de X-ENS", () => {
     assert.equal(libelleMode("moteur"), "Produit par le moteur");
+    assert.equal(libelleMode("openrouter"), "Modèle gratuit");
     assert.equal(libelleMode("hors-ligne"), "Exemple hors-ligne");
     assert.equal(libelleConcoursInedit("X"), "X");
     assert.equal(libelleConcoursInedit("X-ENS"), "X-ENS");

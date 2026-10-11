@@ -20,6 +20,9 @@ export async function Rail() {
           <LienRail href="/entrainement" section="entrainement">
             S&apos;entraîner
           </LienRail>
+          <LienRail href="/tarifs" section="tarifs">
+            Tarifs
+          </LienRail>
           {session ? (
             <LienRail href="/compte/depots" section="depots">
               Mes dépôts
