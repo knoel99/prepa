@@ -7,12 +7,13 @@ ne porte que la date : pas de nom, pas d'adresse.
 from __future__ import annotations
 
 from comptes.role import ROLE_VERIFIE, role_de
+from config.limitation import LectureAnonyme, MarquePortee
 from django.db import IntegrityError, transaction
 from django.http import Http404
 from django.utils import timezone
 from rest_framework.permissions import AllowAny, BasePermission
 from rest_framework.response import Response
-from rest_framework.throttling import AnonRateThrottle, UserRateThrottle
+from rest_framework.throttling import UserRateThrottle
 from rest_framework.views import APIView
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
@@ -31,7 +32,7 @@ class RoleVerifie(BasePermission):
         )
 
 
-class ValidationEcriture(UserRateThrottle):
+class ValidationEcriture(MarquePortee, UserRateThrottle):
     scope = "validation"
 
 
@@ -64,7 +65,7 @@ class ValidationsEpreuveView(APIView):
 
     authentication_classes: list = []
     permission_classes = [AllowAny]
-    throttle_classes = [AnonRateThrottle]
+    throttle_classes = [LectureAnonyme]
 
     def get(self, request, slug: str):
         epreuve = _epreuve(slug)

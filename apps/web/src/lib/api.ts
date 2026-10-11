@@ -84,7 +84,7 @@ export async function listerEpreuvesToutes(
   return epreuves;
 }
 
-/** Catalogue sans filtre, pages suivies — sert à dériver les options de l'accueil. */
+/** Catalogue sans filtre, pages suivies — sert à dériver les options de /epreuves. */
 export async function listerCatalogueComplet(): Promise<{
   epreuves: EpreuveList[];
   count: number;

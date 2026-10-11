@@ -51,6 +51,9 @@ proxifiées vers `API_ORIGIN` (défaut `http://127.0.0.1:8000`).
 | `/compte/inscription` | E-mail et mot de passe, et les fournisseurs configurés |
 | `/epreuves/[slug]` | Fiche : onglets Sujet, Rapport, Corrigé, Copie lorsqu'ils existent, et Discussions |
 | `/epreuves/[slug]?doc=discussions` | Fils de l'épreuve ; `&thread=<id>` ouvre un fil (non indexé) |
+| `/mentions-legales` | Éditeur, adresse, contact et hébergeur |
+| `/confidentialite` | Données du compte, des dépôts, des sujets inédits et des discussions |
+| `/cgv` | Conditions de vente et droit de rétractation de 14 jours |
 
 Le corrigé et la copie se lisent en Markdown (KaTeX) ou en source. Sujet et rapport
 ouvrent l'URL officielle de la banque.

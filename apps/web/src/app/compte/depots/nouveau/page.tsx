@@ -67,7 +67,7 @@ export default async function PageNouveauDepot({
       </p>
       <FormulaireDepot slugInitial={slug} libelleEpreuve={libelle} />
       <p className="mt-6 text-sm text-gris">
-        <Link href="/" className="lien">
+        <Link href="/epreuves" className="lien">
           Choisir une épreuve dans le catalogue
         </Link>
       </p>

@@ -4,14 +4,37 @@ import { ANCRE_MARKDOWN, type LienPdf } from "@/lib/affichageFiche";
 
 import { CopieViewer } from "./CopieViewer";
 import { CopierBouton } from "./CopierBouton";
+import { MenuOutils } from "./MenuOutils";
 import { OptionsAffichage } from "./OptionsAffichage";
 
 export type VueDocument = "lecture" | "source";
+
+/** En-tête d'un corrigé : badge déjà calculé, lien vers le fil existant. */
+export type EnteteCorrige = {
+  badge: string | null;
+  signalement: string;
+};
+
+function Entete({ entete }: { entete: EnteteCorrige }) {
+  return (
+    <div className="entete-corrige">
+      {entete.badge ? (
+        <p className="badge-ia" data-badge="redige-ia">
+          {entete.badge}
+        </p>
+      ) : null}
+      <a className="lien entete-corrige__signaler" href={entete.signalement}>
+        Signaler une erreur
+      </a>
+    </div>
+  );
+}
 
 /**
  * Consultation d'un document déjà chargé : Lecture (Markdown + KaTeX) ou Source.
  * La bascule est un lien (`?vue=`) pour rester lisible sans état client.
  * Une seule barre d'outils : la vue à gauche ; Markdown, PDF et Copier à droite.
+ * Sur un corrigé, cette barre se replie dans « … » au téléphone.
  */
 export function DocumentPanneau({
   contenu,
@@ -20,6 +43,7 @@ export function DocumentPanneau({
   pdf = null,
   slug,
   connecte = false,
+  entete = null,
 }: {
   contenu: string;
   baseHref: string;
@@ -29,6 +53,8 @@ export function DocumentPanneau({
   slug?: string;
   /** Compte ouvert : la question sur une sélection peut être publiée. */
   connecte?: boolean;
+  /** Corrigé : badge, signalement, menu d'outils au téléphone. */
+  entete?: EnteteCorrige | null;
 }) {
   const lien = (v: VueDocument, label: string) => (
     <Link
@@ -40,17 +66,24 @@ export function DocumentPanneau({
     </Link>
   );
 
+  const outils = (
+    <>
+      <div className="selecteur" role="group" aria-label="Vue du document">
+        {lien("lecture", "Lecture")}
+        {lien("source", "Source")}
+      </div>
+      <div className="barre-document__actions">
+        <OptionsAffichage corps={contenu} pdf={pdf} />
+        <CopierBouton texte={contenu} />
+      </div>
+    </>
+  );
+
   return (
-    <div id={ANCRE_MARKDOWN}>
+    <div id={ANCRE_MARKDOWN} className={entete ? "document-corrige" : undefined}>
+      {entete ? <Entete entete={entete} /> : null}
       <div className="barre-document">
-        <div className="selecteur" role="group" aria-label="Vue du document">
-          {lien("lecture", "Lecture")}
-          {lien("source", "Source")}
-        </div>
-        <div className="barre-document__actions">
-          <OptionsAffichage corps={contenu} pdf={pdf} />
-          <CopierBouton texte={contenu} />
-        </div>
+        {entete ? <MenuOutils>{outils}</MenuOutils> : outils}
       </div>
 
       <div className="surface feuille">
@@ -68,11 +101,12 @@ export function DocumentPanneau({
 
 /**
  * Corps présent : la barre du document porte aussi le PDF. Sans corps,
- * le PDF reste seul, en bouton.
+ * le PDF reste seul, en bouton. L'en-tête du corrigé reste au-dessus.
  */
 export function DocumentOuPdf({
   corps,
   pdf,
+  entete = null,
   ...panneau
 }: {
   corps: string | null;
@@ -81,7 +115,14 @@ export function DocumentOuPdf({
   vue: VueDocument;
   slug?: string;
   connecte?: boolean;
+  entete?: EnteteCorrige | null;
 }) {
-  if (corps) return <DocumentPanneau contenu={corps} pdf={pdf} {...panneau} />;
-  return <OptionsAffichage corps={null} pdf={pdf} />;
+  if (corps) return <DocumentPanneau contenu={corps} pdf={pdf} entete={entete} {...panneau} />;
+  if (!pdf && !entete) return null;
+  return (
+    <div className={entete ? "document-corrige" : undefined}>
+      {entete ? <Entete entete={entete} /> : null}
+      <OptionsAffichage corps={null} pdf={pdf} />
+    </div>
+  );
 }

@@ -9,11 +9,12 @@ from __future__ import annotations
 
 import uuid
 
+from config.limitation import LectureAnonyme, MarquePortee
 from django.db import transaction
 from rest_framework import generics, status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
-from rest_framework.throttling import AnonRateThrottle, UserRateThrottle
+from rest_framework.throttling import UserRateThrottle
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from .generateur import Demande, GenerationImpossible, Production, produire
@@ -22,7 +23,7 @@ from .serializers import DemandeSujetSerializer, SujetDetailSerializer, SujetRes
 from .stockage import cle_inedit, deposer_inedit
 
 
-class EcritureEntrainement(UserRateThrottle):
+class EcritureEntrainement(MarquePortee, UserRateThrottle):
     """Plafond par compte : toutes les requêtes arrivent de la même IP (le BFF)."""
 
     scope = "entrainement"
@@ -35,14 +36,7 @@ class _VueSujet:
     def get_throttles(self):
         if self.request.method == "POST":
             return [EcritureEntrainement()]
-        return [AnonRateThrottle()]
-
-    def throttled(self, request, wait):
-        from rest_framework.exceptions import Throttled
-
-        if request.method == "POST":
-            raise Throttled(detail="Trop de sujets d'affilée : réessayez dans une minute.")
-        super().throttled(request, wait)
+        return [LectureAnonyme()]
 
     def finalize_response(self, request, response, *args, **kwargs):
         response = super().finalize_response(request, response, *args, **kwargs)
