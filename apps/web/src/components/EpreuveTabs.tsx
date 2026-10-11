@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { hrefDocument } from "@/lib/api";
+import { hrefPdfAnnale, type IdentiteEpreuve } from "@/lib/clePdf";
 import type { LienPdf } from "@/lib/affichageFiche";
 import { badgeVariante, hrefSignalerErreur, texteBadgeIa } from "@/lib/badgeCorrige";
 import { corrigeOuvert, hrefCorrige, libelleCorrige, modeAffichageCopies } from "@/lib/copiesAffichage";
@@ -75,6 +76,7 @@ function pdfDe(cle: string | null | undefined): LienPdf | null {
 
 export function EpreuveTabs({
   slug,
+  identite,
   sujetUrl,
   rapportUrl,
   cleSujetPdf,
@@ -92,6 +94,7 @@ export function EpreuveTabs({
   aideActive = false,
 }: {
   slug: string;
+  identite: IdentiteEpreuve;
   sujetUrl?: string | null;
   rapportUrl?: string | null;
   cleSujetPdf?: string | null;
@@ -187,7 +190,7 @@ export function EpreuveTabs({
               pdf={
                 stock.sujetPdf
                   ? {
-                      href: hrefDocument(cleSujetPdf || `annales/${slug}/sujet.pdf`),
+                      href: hrefPdfAnnale(cleSujetPdf, identite, "sujet"),
                       label: "Ouvrir le PDF du sujet",
                     }
                   : null
@@ -208,7 +211,7 @@ export function EpreuveTabs({
               pdf={
                 stock.rapportPdf
                   ? {
-                      href: hrefDocument(cleRapportPdf || `annales/${slug}/rapport.pdf`),
+                      href: hrefPdfAnnale(cleRapportPdf, identite, "rapport"),
                       label: "Ouvrir le PDF du rapport",
                     }
                   : null

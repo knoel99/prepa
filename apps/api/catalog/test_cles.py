@@ -2,14 +2,21 @@
 
 from __future__ import annotations
 
+import re
 import tempfile
 from pathlib import Path
 
 from django.core.cache import cache
-from django.test import TestCase, override_settings
+from django.test import SimpleTestCase, TestCase, override_settings
 
 from bellecopie.corpus.index import slug
-from catalog.cles import assembler, correspondre, segments_epreuve
+from catalog.cles import (
+    assembler,
+    cle_pdf_fiche,
+    correspondre,
+    reecrire_cle_plate,
+    segments_epreuve,
+)
 from catalog.client_front import AvecFront
 from catalog.models import ExamContext, GeneratedCopy
 
@@ -210,3 +217,112 @@ class FicheVariantesTests(AvecFront, TestCase):
         self.assertTrue(detail["has_sujet_markdown"])
         self.assertIsNone(detail["sujet_markdown"])
         self.assertEqual(detail["copies_commentees"], [])
+
+
+_CLE_PLATE = re.compile(r"^annales/[^/]+/(sujet|rapport)\.pdf$")
+_CLE_HIERARCHIQUE = re.compile(r"^annales/[^/]+/[^/]+/[^/]+/\d{4}/(sujet|rapport)\.pdf$")
+_CLE_PARTAGEE = "annales/x-ens_mp-pc-psi_informatique-b_2024/sujet.pdf"
+_CLE_CANON_PARTAGEE = "annales/x-ens/mp/informatique-b/2024/sujet.pdf"
+
+
+class ConstructionClePdfTests(SimpleTestCase):
+    def test_ccinp_physique_sans_cle_stockee(self):
+        self.assertEqual(
+            cle_pdf_fiche("CCINP", "MP", "Physique", 2026, [], "sujet"),
+            "annales/ccinp/mp/physique/2026/sujet.pdf",
+        )
+        self.assertIsNone(reecrire_cle_plate("annales/pas-une-annee/sujet.pdf"))
+
+    def test_cle_plate_reecrite_sous_la_premiere_filiere(self):
+        self.assertEqual(reecrire_cle_plate(_CLE_PARTAGEE), _CLE_CANON_PARTAGEE)
+        self.assertEqual(
+            cle_pdf_fiche("X-ENS", "PC", "Informatique B", 2024, [_CLE_PARTAGEE], "sujet"),
+            _CLE_CANON_PARTAGEE,
+        )
+
+    def test_cle_hierarchique_stockee_prime(self):
+        cle = "annales/ccinp/mp/francais-philosophie/2026/sujet.pdf"
+        self.assertEqual(
+            cle_pdf_fiche("ccinp", "TSI", "français-philosophie", 2026, [cle], "sujet"),
+            cle,
+        )
+
+    def test_matiere_accentuee(self):
+        self.assertEqual(
+            cle_pdf_fiche("Centrale-Supélec", "MP", "Chimie générale", 2025, None, "rapport"),
+            "annales/centrale-supelec/mp/chimie-generale/2025/rapport.pdf",
+        )
+
+
+class CatalogueSansCheminPlatTests(AvecFront, TestCase):
+    """Chaque fiche du catalogue publie un PDF d'annale à barres obliques."""
+
+    @classmethod
+    def setUpTestData(cls):
+        ExamContext.objects.create(
+            concours="CCINP",
+            filiere="MP",
+            matiere="Physique",
+            annee=2026,
+            slug="ccinp_mp_physique_2026",
+        )
+        ExamContext.objects.create(
+            concours="X-ENS",
+            filiere="MP",
+            matiere="Maths A",
+            annee=2024,
+            slug="x-ens_mp_maths-a_2024",
+            cles_annales=["annales/x-ens/mp/maths-a/2024/sujet.pdf"],
+        )
+        ExamContext.objects.create(
+            concours="ccinp",
+            filiere="TSI",
+            matiere="français-philosophie",
+            annee=2026,
+            slug="ccinp_tsi_francais-philosophie_2026",
+            cles_annales=["annales/ccinp/mp/francais-philosophie/2026/sujet.pdf"],
+        )
+        ExamContext.objects.create(
+            concours="Centrale-Supélec",
+            filiere="MP",
+            matiere="Chimie générale",
+            annee=2025,
+            slug="centrale-supelec_mp_chimie-generale_2025",
+        )
+        for filiere, slug_filiere in (("MP", "mp"), ("PC", "pc"), ("PSI", "psi")):
+            ExamContext.objects.create(
+                concours="X-ENS",
+                filiere=filiere,
+                matiere="Informatique B",
+                annee=2024,
+                slug=f"x-ens_{slug_filiere}_informatique-b_2024",
+                cles_annales=[_CLE_PARTAGEE],
+            )
+
+    def test_construction_et_balayage_du_catalogue(self):
+        attendus = {
+            "ccinp_mp_physique_2026": "annales/ccinp/mp/physique/2026/sujet.pdf",
+            "x-ens_mp_maths-a_2024": "annales/x-ens/mp/maths-a/2024/sujet.pdf",
+            "ccinp_tsi_francais-philosophie_2026": (
+                "annales/ccinp/mp/francais-philosophie/2026/sujet.pdf"
+            ),
+            "centrale-supelec_mp_chimie-generale_2025": (
+                "annales/centrale-supelec/mp/chimie-generale/2025/sujet.pdf"
+            ),
+            "x-ens_mp_informatique-b_2024": _CLE_CANON_PARTAGEE,
+            "x-ens_pc_informatique-b_2024": _CLE_CANON_PARTAGEE,
+            "x-ens_psi_informatique-b_2024": _CLE_CANON_PARTAGEE,
+        }
+        epreuves = list(ExamContext.objects.all())
+        self.assertEqual(len(epreuves), len(attendus))
+        self.assertEqual({ep.slug for ep in epreuves}, set(attendus))
+        for epreuve in epreuves:
+            detail = self.client.get(f"/api/catalog/epreuves/{epreuve.slug}/")
+            self.assertEqual(detail.status_code, 200, epreuve.slug)
+            corps = detail.json()
+            self.assertEqual(corps["cle_sujet_pdf"], attendus[epreuve.slug])
+            for champ in ("cle_sujet_pdf", "cle_rapport_pdf"):
+                cle = corps[champ]
+                self.assertRegex(cle, _CLE_HIERARCHIQUE)
+                self.assertNotRegex(cle, _CLE_PLATE)
+                self.assertNotIn(f"annales/{epreuve.slug}/", cle)

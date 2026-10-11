@@ -564,7 +564,10 @@ class SyncCatalogTests(TestCase):
         detail = ClientFront().get(f"/api/catalog/epreuves/{slug_liste}/")
         self.assertEqual(detail.status_code, 200, detail.content)
         self.assertEqual(detail.json()["slug"], "x-ens_mp_informatique-b_2024")
-        self.assertEqual(detail.json()["cle_sujet_pdf"], cle)
+        self.assertEqual(
+            detail.json()["cle_sujet_pdf"],
+            "annales/x-ens/mp/informatique-b/2024/sujet.pdf",
+        )
 
     def test_retire_la_ligne_liste_et_rattache_la_copie(self):
         source = ExamContext.objects.create(
