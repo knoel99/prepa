@@ -9,11 +9,12 @@ pour `manage.py noter_depots`.
 
 from __future__ import annotations
 
+from config.limitation import LectureAnonyme, MarquePortee
 from django.conf import settings
 from rest_framework import generics, status
 from rest_framework.permissions import SAFE_METHODS, BasePermission
 from rest_framework.response import Response
-from rest_framework.throttling import AnonRateThrottle, UserRateThrottle
+from rest_framework.throttling import UserRateThrottle
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from .models import Depot
@@ -30,7 +31,7 @@ class CompteActif(BasePermission):
         return bool(user and user.is_authenticated and user.is_active)
 
 
-class EcritureDepot(UserRateThrottle):
+class EcritureDepot(MarquePortee, UserRateThrottle):
     """Plafond par compte : toutes les requêtes arrivent de la même IP (le BFF)."""
 
     scope = "depot"
@@ -42,7 +43,7 @@ class _ReponsePrivee:
 
     def get_throttles(self):
         if self.request.method in SAFE_METHODS:
-            return [AnonRateThrottle()]
+            return [LectureAnonyme()]
         return [EcritureDepot()]
 
     def finalize_response(self, request, response, *args, **kwargs):

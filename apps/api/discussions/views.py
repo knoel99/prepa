@@ -18,6 +18,7 @@ from collections.abc import Mapping
 from catalog.corpus_v1 import filtrer_v1
 from catalog.models import ExamContext
 from catalog.views import epreuve_par_slug
+from config.limitation import LectureAnonyme, MarquePortee
 from django.db import transaction
 from django.db.models import Count, Q
 from django.http import Http404
@@ -28,7 +29,7 @@ from rest_framework import generics, status
 from rest_framework.exceptions import ValidationError
 from rest_framework.permissions import SAFE_METHODS
 from rest_framework.response import Response
-from rest_framework.throttling import AnonRateThrottle, UserRateThrottle
+from rest_framework.throttling import UserRateThrottle
 from rest_framework.views import APIView
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
@@ -73,13 +74,13 @@ class JWTEcriture(JWTAuthentication):
         return super().authenticate(request)
 
 
-class EcritureDiscussion(UserRateThrottle):
+class EcritureDiscussion(MarquePortee, UserRateThrottle):
     """Plafond par compte : toutes les requêtes arrivent de la même IP (le BFF)."""
 
     scope = "discussion"
 
 
-class EcritureRedactionIa(UserRateThrottle):
+class EcritureRedactionIa(MarquePortee, UserRateThrottle):
     """Plafond par compte des POST qui appellent `rediger`.
 
     Toutes les requêtes arrivent de la même IP (le BFF), comme pour
@@ -100,7 +101,7 @@ def _appel_redacteur(request) -> bool:
 
 def _throttles_ecriture(request, *, redacteur: bool):
     if request.method in SAFE_METHODS:
-        return [AnonRateThrottle()]
+        return [LectureAnonyme()]
     if redacteur:
         return [EcritureRedactionIa()]
     return [EcritureDiscussion()]

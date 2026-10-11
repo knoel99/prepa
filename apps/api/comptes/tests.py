@@ -10,6 +10,7 @@ from decimal import Decimal
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
+from django.core.cache import cache
 from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.test import TestCase, override_settings
@@ -81,6 +82,7 @@ class SchemaSqlTests(TestCase):
 
 class AuthApiTests(TestCase):
     def setUp(self):
+        cache.clear()
         self.client = APIClient()
 
     def _inscrire(self, email="ada@example.com", password=MOT_DE_PASSE):

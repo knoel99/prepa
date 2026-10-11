@@ -230,16 +230,38 @@ REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.AllowAny"],
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 100,  # l'accueil suit les pages (apps/web/src/lib/api.ts)
-    "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.AnonRateThrottle"],
+    "DEFAULT_THROTTLE_CLASSES": ["config.limitation.LectureAnonyme"],
+    "EXCEPTION_HANDLER": "config.limitation.gestionnaire_exceptions",
     "DEFAULT_THROTTLE_RATES": {
+        # Lecture du catalogue, par adresse. Large : une navigation d'étudiant
+        # ne doit pas s'y heurter. Les vues fonction (sujet, document) partagent
+        # cette portée.
         "anon": os.getenv("API_THROTTLE_ANON", "600/min"),
+        # Lien de confirmation et lien de réinitialisation consommé, par IP.
+        # Ces gestes sont rares ; le BFF n'y distingue pas les clients.
         "auth": os.getenv("API_THROTTLE_AUTH", "30/min"),
+        # Échecs de POST /api/auth/jeton/, par adresse e-mail. Un succès ne compte pas.
+        "connexion": os.getenv("API_THROTTLE_CONNEXION", "10/min"),
+        # Inscription, connexion et demande de réinitialisation, tous clients
+        # confondus. Le BFF partage une IP : la clé n'est pas l'adresse du client.
+        "auth_anonyme": os.getenv("API_THROTTLE_AUTH_ANONYME", "300/min"),
+        # POST /api/auth/inscription/, par adresse e-mail.
+        "inscription": os.getenv("API_THROTTLE_INSCRIPTION", "10/min"),
+        # POST /api/auth/mot-de-passe/oublie/, par adresse e-mail.
+        "reinitialisation": os.getenv("API_THROTTLE_REINITIALISATION", "5/min"),
+        # POST /api/auth/jeton/rafraichir/, par empreinte du jeton.
+        "rafraichissement": os.getenv("API_THROTTLE_RAFRAICHISSEMENT", "30/min"),
+        # POST /api/auth/jeton/revoquer/, par empreinte du jeton.
+        "revocation": os.getenv("API_THROTTLE_REVOCATION", "30/min"),
+        # Connexion fournisseur, par IP du BFF.
+        "fournisseur": os.getenv("API_THROTTLE_FOURNISSEUR", "120/min"),
+        # GET /api/auth/export/, par compte.
+        "export": os.getenv("API_THROTTLE_EXPORT", "10/min"),
         # Essais faux du mot de passe actuel, par compte, partagés entre
         # POST /api/auth/mot-de-passe/ et DELETE /api/auth/compte/.
         # Bas : une session volée ne doit pas servir d'oracle illimité.
         "changement_mot_de_passe": os.getenv("API_THROTTLE_CHANGEMENT_MOT_DE_PASSE", "5/min"),
-        # Demandes de lien de confirmation, par compte. PorteeAuth (anon)
-        # ne s'applique pas à une session déjà ouverte, et le BFF partage une IP.
+        # Demandes de lien de confirmation, par compte. Le BFF partage une IP.
         "verification_email": os.getenv("API_THROTTLE_VERIFICATION_EMAIL", "5/min"),
         # Écritures des discussions, par compte (le BFF partage une seule IP).
         "discussion": os.getenv("API_THROTTLE_DISCUSSION", "20/min"),
@@ -249,7 +271,8 @@ REST_FRAMEWORK = {
         # Génération d'un sujet inédit, par compte. Hors-ligne, aucun appel ;
         # avec BELLECOPIE_GENERATEUR_SUJET=moteur, la requête peut facturer.
         "entrainement": os.getenv("API_THROTTLE_ENTRAINEMENT", "5/min"),
-        # Aide sur un corrigé ou une question, par compte. Modèles :free seulement.
+        # Aide sur un corrigé ou une question, par compte et par minute.
+        # Les quotas du jour (BELLECOPIE_OPENROUTER_*) sont un autre plafond.
         "aide_ia": os.getenv("API_THROTTLE_AIDE_IA", "5/min"),
         # Validation ou annulation d'un corrigé, par compte vérifié.
         "validation": os.getenv("API_THROTTLE_VALIDATION", "30/min"),

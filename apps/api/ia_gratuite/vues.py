@@ -6,6 +6,7 @@ le plafond DRF est par utilisateur, et le BFF partage une adresse.
 
 from __future__ import annotations
 
+from config.limitation import LectureAnonyme, MarquePortee
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.throttling import UserRateThrottle
@@ -16,7 +17,7 @@ from .aide import DEMANDE_MAX, DocumentAideAbsent, ancre_valide, expliquer
 from .client import IaGratuiteErreur, disponible
 
 
-class AideEcriture(UserRateThrottle):
+class AideEcriture(MarquePortee, UserRateThrottle):
     """Plafond par compte. Toutes les requêtes arrivent du BFF, même adresse."""
 
     scope = "aide_ia"
@@ -28,18 +29,13 @@ class _SansCache:
         response["Cache-Control"] = "no-store"
         return response
 
-    def throttled(self, request, wait):
-        from rest_framework.exceptions import Throttled
-
-        raise Throttled(detail="Trop de demandes d'aide : réessayez dans une minute.")
-
 
 class DisponibiliteView(_SansCache, APIView):
     """GET : la fonction est-elle armée ? Ni la clé, ni le nom du modèle."""
 
     authentication_classes: list = []
     permission_classes = [AllowAny]
-    throttle_classes: list = []
+    throttle_classes = [LectureAnonyme]
 
     def get(self, request):
         return Response({"active": disponible()})
