@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { Rail } from "@/components/Rail";
+import { Barre } from "@/components/Barre";
+import { PiedDePage } from "@/components/PiedDePage";
 import { DESCRIPTION_SITE, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -38,10 +39,11 @@ export default function RootLayout({
           Aller au contenu
         </a>
         <div className="coque">
-          <Rail />
+          <Barre />
           <main id="contenu" tabIndex={-1} className="coque__contenu">
             {children}
           </main>
+          <PiedDePage />
         </div>
       </body>
     </html>

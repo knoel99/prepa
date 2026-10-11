@@ -46,6 +46,14 @@ const LIBELLE_ATTENTE = "Bientôt disponible";
 
 export const HREF_INSCRIPTION_TARIFS = "/compte/inscription?ensuite=/tarifs";
 
+export const HREF_CONNEXION_TARIFS = "/compte/connexion?ensuite=/tarifs";
+
+export const LIBELLE_ABONNEMENT = "S'abonner";
+
+export const LIBELLE_PORTAIL = "Changer de forfait";
+
+export const LIBELLE_ACTUEL = "Forfait actuel";
+
 export type ActionTarif =
   | { readonly type: "lien"; readonly href: string; readonly libelle: string }
   | { readonly type: "attente"; readonly libelle: typeof LIBELLE_ATTENTE };
@@ -162,6 +170,59 @@ function descriptionDe(noms: readonly string[]): string {
   const liste =
     noms.length < 2 ? noms.join("") : `${noms.slice(0, -1).join(", ")} et ${noms[noms.length - 1]}`;
   return `${liste}. ${PHRASE}`;
+}
+
+export type DecisionTarif =
+  | { readonly type: "lien"; readonly href: string; readonly libelle: string }
+  | { readonly type: "attente"; readonly libelle: typeof LIBELLE_ATTENTE }
+  | {
+      readonly type: "abonnement";
+      readonly forfait: Exclude<IdForfait, "gratuit">;
+      readonly libelle: typeof LIBELLE_ABONNEMENT;
+    }
+  | { readonly type: "portail"; readonly libelle: typeof LIBELLE_PORTAIL }
+  | { readonly type: "actuel"; readonly libelle: typeof LIBELLE_ACTUEL };
+
+/** Bouton d'un forfait payant. Fermé, c'est le bouton désactivé d'aujourd'hui. */
+export function decisionTarif(
+  id: IdForfait,
+  options: { paiementOuvert: boolean; forfaitCompte: IdForfait | null },
+): DecisionTarif {
+  if (id === "gratuit") {
+    return { type: "lien", href: HREF_INSCRIPTION_TARIFS, libelle: LIBELLE_INSCRIPTION };
+  }
+  if (!options.paiementOuvert) {
+    return { type: "attente", libelle: LIBELLE_ATTENTE };
+  }
+  const compte = options.forfaitCompte;
+  if (compte === null) {
+    return { type: "lien", href: HREF_CONNEXION_TARIFS, libelle: LIBELLE_ABONNEMENT };
+  }
+  if (compte === id) {
+    return { type: "actuel", libelle: LIBELLE_ACTUEL };
+  }
+  if (compte !== "gratuit") {
+    return { type: "portail", libelle: LIBELLE_PORTAIL };
+  }
+  return { type: "abonnement", forfait: id, libelle: LIBELLE_ABONNEMENT };
+}
+
+export function reponseMoyensPaiement(paiementOuvert: boolean): string {
+  if (paiementOuvert) return "Carte bancaire, en abonnement mensuel sans engagement.";
+  return "Le paiement n'est pas encore ouvert.";
+}
+
+export function nomForfait(id: string): string {
+  switch (id) {
+    case "pro":
+      return "Pro";
+    case "max5":
+      return "Max x5";
+    case "max20":
+      return "Max x20";
+    default:
+      return "Gratuit";
+  }
 }
 
 export function pageTarifs(): PageTarifs {

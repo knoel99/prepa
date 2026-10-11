@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import vues
+from . import stripe_vues, vues
 
 urlpatterns = [
     path("inscription/", vues.InscriptionView.as_view(), name="auth-inscription"),
@@ -15,6 +15,17 @@ urlpatterns = [
     path("jeton/rafraichir/", vues.RafraichirView.as_view(), name="auth-rafraichir"),
     path("jeton/revoquer/", vues.RevoquerView.as_view(), name="auth-revoquer"),
     path("moi/", vues.MoiView.as_view(), name="auth-moi"),
+    path("abonnement/", stripe_vues.AbonnementView.as_view(), name="auth-abonnement"),
+    path(
+        "abonnement/checkout/",
+        stripe_vues.CheckoutView.as_view(),
+        name="auth-abonnement-checkout",
+    ),
+    path(
+        "abonnement/portail/",
+        stripe_vues.PortailView.as_view(),
+        name="auth-abonnement-portail",
+    ),
     path(
         "verification-email/",
         vues.DemanderVerificationEmailView.as_view(),

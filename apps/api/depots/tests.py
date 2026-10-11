@@ -332,6 +332,9 @@ class DepotApiTests(_Base):
             self.assertEqual(self.deposer().status_code, 201)
             bloque = self.deposer()
             self.assertEqual(bloque.status_code, 429)
+            self.assertIn("dépôts", bloque.json()["detail"])
+            self.assertNotIn("Requête ralentie", bloque.json()["detail"])
+            self.assertRegex(bloque["Retry-After"], r"^[1-9][0-9]*$")
         self.assertEqual(Depot.objects.filter(auteur=self.ada).count(), 2)
 
     @override_settings(DEPOT_PLANIFICATION="file")

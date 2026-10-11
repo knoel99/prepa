@@ -4,6 +4,7 @@ import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { destinationApresCompte } from "@/lib/entrainement";
+import { validerSaisieInscription } from "@/lib/inscription";
 import { entetesInternes, origineApi } from "@/lib/origine";
 import { MESSAGE_INDISPONIBLE, fetchAvecReprise, messageConnexion } from "@/lib/reprise";
 import {
@@ -75,12 +76,12 @@ export async function inscrire(
 ): Promise<EtatFormulaire> {
   const email = String(form.get("email") ?? "").trim();
   const password = String(form.get("password") ?? "");
-  const confirmation = String(form.get("confirmation") ?? "");
-  if (form.get("quinze") !== "oui") {
-    return { erreur: "Le service ne s'adresse pas aux moins de 15 ans." };
-  }
-  if (!email || !password) return { erreur: "Indiquez l'e-mail et le mot de passe." };
-  if (password !== confirmation) return { erreur: "Les deux mots de passe diffèrent." };
+  const erreurSaisie = validerSaisieInscription({
+    email,
+    password,
+    quinze: form.get("quinze"),
+  });
+  if (erreurSaisie) return { erreur: erreurSaisie };
 
   const cree = await fetch(`${origineApi()}/api/auth/inscription/`, {
     method: "POST",

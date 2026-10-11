@@ -5,8 +5,9 @@ serveur Next (`X-Bellecopie-Front` / `BELLECOPIE_FRONT_SECRET`).
 Le moteur (sous `src/bellecopie/`) génère les copies IA hors-ligne ; une pipeline
 d'ingestion indépendante pousse documents et copies en base ; cette API les **sert**.
 Les comptes V1 (`/api/auth/`, mot de passe, SimpleJWT) sont appelés par le BFF Next,
-pas par le navigateur. Pas de paiement. Le dépôt d'une copie (voie IA) est noté
-par un placeholder local, remplaçable par `NOTATEUR_DEPOT` — pas d'appel modèle
+pas par le navigateur. L'abonnement Stripe est en mode test (voir plus bas).
+Le dépôt d'une copie (voie IA) est noté par un placeholder local,
+remplaçable par `NOTATEUR_DEPOT` — pas d'appel modèle
 par défaut.
 
 ## Architecture
@@ -122,6 +123,31 @@ SQLite suffit (`DATABASE_URL` absent).
 
 `make dev` enchaîne migrate, `ingest_annales` (manifeste, sans `--dir`) et le semis
 de démo, puis l'API :8000 et le front :3000. Le semis « Démo » reste lisible.
+
+## Abonnement Stripe (mode test)
+
+Checkout, webhook et portail client. Aucune clé dans le dépôt : `STRIPE_SECRET_KEY`
+(`sk_test_` seulement — `sk_live_` empêche le démarrage), `STRIPE_WEBHOOK_SECRET`,
+`STRIPE_PRICE_PRO`, `STRIPE_PRICE_MAX5`, `STRIPE_PRICE_MAX20`. Sans ce jeu, le
+paiement reste fermé.
+
+Le SDK `stripe` n'est importé que dans `comptes/stripe_vues.py` (`_sdk`), au
+premier checkout, portail ou webhook. Le reste du process ne le charge pas.
+
+- `GET /api/stripe/disponibilite/` — `{actif: true|false}`, sans secret.
+- `POST /api/stripe/webhook/` — signature Stripe, corps brut. Public (Stripe
+  n'a pas le secret du front). Signature invalide : 400. Événement `livemode`
+  ignoré. Crée, renouvelle, change ou résilie le forfait (`gratuit`, `pro`,
+  `max5`, `max20`) sur `auth_abonnement`.
+- `GET /api/auth/abonnement/`, `POST …/checkout/`, `POST …/portail/` — BFF, jeton.
+
+`comptes/accroche_openrouter.py` est appelé à la confirmation d'un paiement
+(création, renouvellement, changement). Il ne fait rien : l'issue #237 y créera
+la clé OpenRouter de l'abonné. Le verrouillage des fonctions réservées n'est
+pas fait ici ; `est_abonne` lit seulement le statut.
+
+Essai local, aucun paiement réel : `stripe listen --forward-to localhost:8000/api/stripe/webhook/`
+puis la clé `whsec_…` affichée dans `STRIPE_WEBHOOK_SECRET`. Carte `4242…`.
 
 Pour reproduire la prod, exporter `DATABASE_URL` (Postgres) et `DJANGO_DEBUG=false`.
 Tests : `python manage.py test` (SQLite, hors-ligne, aucun réseau).

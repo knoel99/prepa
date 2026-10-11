@@ -3,8 +3,11 @@ import { filieresAffichees, libelleFiliere, partiesSimples } from "./filieres.ts
 import { libelleMatiere } from "./libelleMatiere.ts";
 import type { EpreuveList } from "./types";
 
-/** Année de l'accueil quand l'adresse n'en donne pas. */
+/** Année du catalogue quand l'adresse n'en donne pas. */
 export const ANNEE_DEFAUT = "2026";
+
+/** Le catalogue vit sur `/epreuves` ; l'accueil est la page d'arrivée. */
+export const CHEMIN_CATALOGUE = "/epreuves";
 
 export type OptionsFiltres = {
   concours: string[];
@@ -482,7 +485,28 @@ export function serialiserFiltres(etat: EtatFiltres): string {
 
 export function hrefFiltres(etat: EtatFiltres): string {
   const serie = serialiserFiltres(etat);
-  return serie ? `/?${serie}` : "/";
+  return serie ? `${CHEMIN_CATALOGUE}?${serie}` : CHEMIN_CATALOGUE;
+}
+
+const CLES_ANCIEN_ACCUEIL = ["concours", "filiere", "matiere", "annee", "q", "corrige", "page"] as const;
+
+/**
+ * Ancienne adresse du catalogue (`/?q=…`). `null` si l'accueil n'a rien à
+ * transférer : les autres paramètres (campagne, etc.) restent sur `/`.
+ */
+export function cibleAncienCatalogue(
+  sp: Record<string, string | string[] | undefined>,
+): string | null {
+  const params = new URLSearchParams();
+  for (const cle of CLES_ANCIEN_ACCUEIL) {
+    const brut = sp[cle];
+    if (brut === undefined) continue;
+    for (const valeur of Array.isArray(brut) ? brut : [brut]) {
+      if (valeur !== "") params.append(cle, valeur);
+    }
+  }
+  const serie = params.toString();
+  return serie ? `${CHEMIN_CATALOGUE}?${serie}` : null;
 }
 
 function respecteConcours(stockee: string, demandees: readonly string[]): boolean {

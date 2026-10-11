@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
-import { DESCRIPTION_SITE, IMAGE_ACCUEIL_META, metaPage } from "./seo.ts";
+import { DESCRIPTION_CATALOGUE, DESCRIPTION_SITE, IMAGE_ACCUEIL_META, metaPage } from "./seo.ts";
 
 describe("balises de partage", () => {
   it("donne à une fiche son adresse, pas celle de l'accueil", () => {
@@ -43,5 +44,22 @@ describe("balises de partage", () => {
     assert.deepEqual(meta.twitter?.images, [IMAGE_ACCUEIL_META]);
     assert.equal(IMAGE_ACCUEIL_META.width, 1200);
     assert.equal(IMAGE_ACCUEIL_META.height, 630);
+    assert.doesNotMatch(DESCRIPTION_SITE, /Lecture seule/);
+    assert.doesNotMatch(DESCRIPTION_CATALOGUE, /Lecture seule/);
+    assert.match(DESCRIPTION_SITE, /rapports de jury/);
+  });
+
+  it("nomme le site dans le titre de partage des tarifs", () => {
+    const meta = metaPage({
+      titre: "Tarifs",
+      titrePartage: "Tarifs · La Belle Copie",
+      description: "Forfaits.",
+      canonical: "/tarifs",
+    });
+    assert.equal(meta.title, "Tarifs");
+    assert.equal(meta.openGraph?.title, "Tarifs · La Belle Copie");
+    assert.equal(meta.twitter?.title, "Tarifs · La Belle Copie");
+    const page = readFileSync(new URL("../app/tarifs/page.tsx", import.meta.url), "utf8");
+    assert.match(page, /titrePartage: "Tarifs · La Belle Copie"/);
   });
 });

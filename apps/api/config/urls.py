@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 
+from comptes.stripe_vues import disponibilite, webhook_stripe
 from django.conf import settings
 from django.contrib import admin
 from django.db import connection
@@ -66,6 +67,10 @@ urlpatterns = [
     path("api/catalog/depots/", include("depots.urls")),
     path("api/catalog/", include("catalog.urls")),
     path("api/auth/", include("comptes.urls")),
+    # Hors /api/auth/ : Stripe appelle l'API en public, sans jeton ni secret de front.
+    # Hors /api/catalog/ : le middleware du front ne s'applique pas.
+    path("api/stripe/disponibilite/", disponibilite, name="stripe-disponibilite"),
+    path("api/stripe/webhook/", webhook_stripe, name="stripe-webhook"),
     path("api/schema/", SchemaSiDebug.as_view(), name="schema"),
     path("api/docs/", DocsSiDebug.as_view(url_name="schema"), name="swagger-ui"),
 ]

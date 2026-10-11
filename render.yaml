@@ -19,6 +19,9 @@
 #   (DJANGO_SECRET_KEY, DATABASE_URL et AUTH_SESSION_SECRET sont générés par le Blueprint)
 #   bellecopie-api et bellecopie-front : BELLECOPIE_FRONT_SECRET, la MÊME valeur,
 #     saisie au dashboard (sync: false, pas de generateValue — Render en ferait deux).
+#   bellecopie-api : STRIPE_SECRET_KEY (sk_test_ seulement ; sk_live_ refuse le boot),
+#     STRIPE_WEBHOOK_SECRET, STRIPE_PRICE_PRO, STRIPE_PRICE_MAX5, STRIPE_PRICE_MAX20.
+#     Posés au dashboard après le go, jamais dans ce fichier.
 
 services:
   - type: web

@@ -104,3 +104,62 @@ class JetonReinitialisation(models.Model):
 
     class Meta:
         db_table = "auth_jeton_reinitialisation"
+
+
+class Abonnement(models.Model):
+    """Forfait du compte. Gratuit tant qu'aucun abonnement Stripe n'est ouvert.
+
+    Le forfait est la donnée métier (`gratuit`, `pro`, `max5`, `max20`).
+    Le statut dit si le paiement Stripe est en cours, en échec ou résilié.
+    """
+
+    FORFAIT_GRATUIT = "gratuit"
+    FORFAITS = (
+        ("gratuit", "Gratuit"),
+        ("pro", "Pro"),
+        ("max5", "Max x5"),
+        ("max20", "Max x20"),
+    )
+    STATUTS = (
+        ("aucun", "Aucun"),
+        ("actif", "Actif"),
+        ("impaye", "Impayé"),
+        ("resilie", "Résilié"),
+    )
+
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="abonnement",
+    )
+    forfait = models.CharField(max_length=16, choices=FORFAITS, default=FORFAIT_GRATUIT)
+    statut = models.CharField(max_length=16, choices=STATUTS, default="aucun")
+    stripe_customer_id = models.CharField(max_length=255, blank=True, default="")
+    stripe_subscription_id = models.CharField(max_length=255, blank=True, default="")
+    mis_a_jour_le = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        db_table = "auth_abonnement"
+        constraints = [
+            models.UniqueConstraint(
+                fields=["stripe_customer_id"],
+                condition=~models.Q(stripe_customer_id=""),
+                name="auth_abonnement_customer_unique",
+            ),
+            models.UniqueConstraint(
+                fields=["stripe_subscription_id"],
+                condition=~models.Q(stripe_subscription_id=""),
+                name="auth_abonnement_subscription_unique",
+            ),
+        ]
+
+
+class EvenementStripe(models.Model):
+    """Événement déjà appliqué. Stripe réessaie : le même identifiant ne réécrit rien."""
+
+    identifiant = models.CharField(max_length=255, unique=True)
+    type = models.CharField(max_length=64, blank=True, default="")
+    recu_le = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "auth_evenement_stripe"

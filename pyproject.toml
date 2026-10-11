@@ -32,6 +32,7 @@ web = [                                  # site de consultation : apps/api/ (Dja
     "pypdf>=4.0",                        # dépôt de copie : PDF → texte, sans OCR
     "google-auth[requests]>=2.36",       # jeton GIS ; transport.requests exige l'extra requests
     "cryptography>=42",                  # signature ES256 du secret client Apple
+    "stripe>=11",                        # abonnement, importé seulement dans les vues concernées
 ]
 capacite = ["sympy>=1.12"]               # grading symbolique/numérique (bellecopie.benchmark.capacite)
 # Fournisseurs compatibles OpenAI (openai, gemini, mistral, deepseek, zai, nvidia, kimi).
