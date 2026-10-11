@@ -2129,3 +2129,100 @@ td.catalogue__annee {
     color: var(--color-encre);
   }
 }
+
+/* ------------------------------------------------- Aperçu /entrainement */
+
+.apercu-sujet__origine {
+  margin: 0 0 0.5rem;
+  color: var(--color-gris);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.apercu-sujet__feuille {
+  padding: 0.85rem 1rem 1rem;
+}
+
+.apercu-sujet__corps {
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.apercu-sujet__corps .document__titre {
+  margin: 0 0 0.45rem;
+  font-size: 1.05rem;
+}
+
+.apercu-sujet__corps h2 {
+  margin-top: 0.7rem;
+  padding-top: 0;
+  border-top: 0;
+  font-size: 1rem;
+}
+
+.apercu-sujet__corps p,
+.apercu-sujet__corps blockquote {
+  margin-top: 0.35rem;
+  margin-bottom: 0;
+  line-height: 1.45;
+}
+
+.apercu-sujet__corps blockquote {
+  padding-left: 0.7rem;
+}
+
+.apercu-sujet__corps .katex-display {
+  margin-block: 0.4rem;
+  font-size: 0.85em;
+}
+
+.apercu-sujet__promesse {
+  margin: 0.85rem 0 0;
+  max-width: 36rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.apercu-sujet__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+/* Sous 900 px la barre du haut mange de la hauteur : on resserre l'aperçu
+   pour garder le bouton d'inscription dans le premier écran à 390 px. */
+@media (max-width: 899.98px) {
+  .apercu-sujet section {
+    margin-top: 0.65rem;
+  }
+
+  .apercu-sujet__feuille {
+    padding: 0.5rem 0.75rem 0.45rem;
+  }
+
+  .apercu-sujet__corps .document__titre {
+    margin-bottom: 0.25rem;
+  }
+
+  .apercu-sujet__corps h2 {
+    margin-top: 0.35rem;
+  }
+
+  .apercu-sujet__corps .katex-display {
+    margin-block: 0.2rem;
+  }
+
+  .apercu-sujet__promesse {
+    margin-top: 0.45rem;
+  }
+
+  .apercu-sujet__actions {
+    margin-top: 0.45rem;
+  }
+
+  .apercu-sujet .texte-aide {
+    margin-top: 0.35rem;
+  }
+}
