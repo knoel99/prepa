@@ -39,6 +39,7 @@ _TAUX = {
     "aide_ia": "5/min",
     "validation": "30/min",
     "depot": "10/min",
+    "abonnement": "10/min",
 }
 
 
