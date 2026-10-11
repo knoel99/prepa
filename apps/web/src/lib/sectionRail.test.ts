@@ -19,6 +19,12 @@ describe("section active du rail", () => {
   it("un préfixe homonyme ne compte pas", () => {
     assert.equal(sectionRail("/entrainements"), null);
     assert.equal(sectionRail("/epreuvesx"), null);
+    assert.equal(sectionRail("/tarification"), null);
+  });
+
+  it("la page des tarifs est sa propre section", () => {
+    assert.equal(sectionRail("/tarifs"), "tarifs");
+    assert.equal(ariaCourant("/tarifs", "/tarifs", "tarifs"), "page");
   });
 
   it("page exacte puis section", () => {
