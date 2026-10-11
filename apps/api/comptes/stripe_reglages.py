@@ -4,11 +4,20 @@
 le démarrage ; en ``live``, une clé ``sk_test_`` l'empêche. Une clé vide laisse
 le paiement fermé. Sans le jeu complet (secret de webhook et trois prix), les
 boutons des tarifs ne s'activent pas.
+
+La première demande qui a besoin de l'état de paiement lit chaque prix en HTTP
+(``GET /v1/prices``) et compare ``livemode`` au mode. Le résultat est gardé
+dans le processus. Ce n'est pas fait au démarrage.
 """
 
 from __future__ import annotations
 
+import json
 import logging
+import re
+import threading
+import urllib.error
+import urllib.request
 
 from django.core.exceptions import ImproperlyConfigured
 
@@ -23,6 +32,29 @@ _ATTRIBUT_PRIX = {
     "max20": "STRIPE_PRICE_MAX20",
 }
 _PREFIXE = {"test": "sk_test_", "live": "sk_live_"}
+_ID_PRIX = re.compile(r"\Aprice_[A-Za-z0-9]+\Z")
+_DELAI_PRIX_SECONDES = 3
+_URL_PRIX = "https://api.stripe.com/v1/prices/"
+_cache_prix: dict[tuple[str, str, str, str], bool] = {}
+_verrou_prix = threading.Lock()
+
+
+class _SansRedirection(urllib.request.HTTPRedirectHandler):
+    """La clé ne suit pas une redirection."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: ARG002
+        return None
+
+
+class _PrixIntrouvable(Exception):
+    pass
+
+
+class _PrixIllisible(Exception):
+    pass
+
+
+_ouvreur = urllib.request.build_opener(_SansRedirection)
 
 
 def verifier_cle(mode: str | None, cle: str | None) -> str:
@@ -51,8 +83,99 @@ def journaliser_mode(mode: str) -> None:
     log.info("Stripe : mode %s.", mode)
 
 
+def _empreinte_prix() -> tuple[str, str, str, str] | None:
+    from django.conf import settings
+
+    mode = (getattr(settings, "STRIPE_MODE", "") or "test").strip().lower()
+    if mode not in MODES:
+        return None
+    prix = tuple(prix_de(forfait) for forfait in FORFAITS_PAYANTS)
+    if not all(prix):
+        return None
+    return (mode, *prix)
+
+
+def _lire_prix(identifiant: str, cle: str) -> dict:
+    """GET du prix. N'écrit ni la clé ni le corps dans une exception métier."""
+    if not _ID_PRIX.fullmatch(identifiant):
+        raise _PrixIntrouvable
+    requete = urllib.request.Request(
+        _URL_PRIX + identifiant,
+        headers={
+            "Authorization": f"Bearer {cle}",
+            "Accept": "application/json",
+            "User-Agent": "bellecopie",
+        },
+        method="GET",
+    )
+    try:
+        with _ouvreur.open(requete, timeout=_DELAI_PRIX_SECONDES) as reponse:
+            statut = int(getattr(reponse, "status", 200))
+            brut = reponse.read(1 << 16)
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404:
+            raise _PrixIntrouvable from exc
+        raise _PrixIllisible from exc
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        raise _PrixIllisible from exc
+    if statut == 404:
+        raise _PrixIntrouvable
+    if statut >= 400:
+        raise _PrixIllisible
+    try:
+        document = json.loads(brut.decode())
+    except (UnicodeError, json.JSONDecodeError) as exc:
+        raise _PrixIllisible from exc
+    if not isinstance(document, dict):
+        raise _PrixIllisible
+    return document
+
+
+def _controler_prix(mode: str, cle: str) -> bool:
+    """Faux si un prix manque ou n'a pas le ``livemode`` du mode. Jamais d'exception."""
+    attendu = mode == "live"
+    for forfait in FORFAITS_PAYANTS:
+        variable = _ATTRIBUT_PRIX[forfait]
+        try:
+            document = _lire_prix(prix_de(forfait), cle)
+        except _PrixIntrouvable:
+            log.error("Stripe : %s est introuvable (mode %s).", variable, mode)
+            return False
+        except _PrixIllisible:
+            log.error("Stripe : lecture de %s impossible (mode %s).", variable, mode)
+            return False
+        except Exception:
+            log.error("Stripe : lecture de %s impossible (mode %s).", variable, mode)
+            return False
+        if document.get("livemode") is not attendu:
+            log.error("Stripe : %s n'appartient pas au mode %s.", variable, mode)
+            return False
+    return True
+
+
+def _prix_conformes() -> bool:
+    """Une fois par jeu de prix, dans ce processus. Pas d'appel au démarrage."""
+    from django.conf import settings
+
+    empreinte = _empreinte_prix()
+    if empreinte is None:
+        return False
+    with _verrou_prix:
+        if empreinte in _cache_prix:
+            return _cache_prix[empreinte]
+        mode = empreinte[0]
+        cle = (settings.STRIPE_SECRET_KEY or "").strip()
+        try:
+            ok = _controler_prix(mode, cle)
+        except Exception:
+            log.error("Stripe : contrôle des prix impossible (mode %s).", mode)
+            ok = False
+        _cache_prix[empreinte] = ok
+        return ok
+
+
 def paiement_ouvert() -> bool:
-    """Vrai si la clé a le préfixe du mode et que webhook et prix sont posés."""
+    """Vrai si la clé, le webhook et les prix du mode actif sont en place."""
     from django.conf import settings
 
     mode = (getattr(settings, "STRIPE_MODE", "") or "test").strip().lower()
@@ -62,7 +185,9 @@ def paiement_ouvert() -> bool:
         return False
     if not (settings.STRIPE_WEBHOOK_SECRET or "").strip():
         return False
-    return all(prix_de(forfait) for forfait in FORFAITS_PAYANTS)
+    if not all(prix_de(forfait) for forfait in FORFAITS_PAYANTS):
+        return False
+    return _prix_conformes()
 
 
 def prix_de(forfait: str) -> str:

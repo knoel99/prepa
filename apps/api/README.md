@@ -132,7 +132,12 @@ accepte `sk_live_` et refuse `sk_test_`. Le mode est journalisé au démarrage,
 jamais la clé. Variables : `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`,
 `STRIPE_PRICE_PRO`, `STRIPE_PRICE_MAX5`, `STRIPE_PRICE_MAX20`. Sans ce jeu, le
 paiement reste fermé. En live, les prix et le secret de webhook sont ceux du
-tableau de bord live, pas ceux de test. Un événement d'un autre mode est ignoré.
+tableau de bord live, pas ceux de test. Au premier appel qui demande si le
+paiement est ouvert (tarifs ou checkout), chaque `STRIPE_PRICE_*` est lu en
+HTTP (`GET /v1/prices`, sans le SDK) et son `livemode` est comparé au mode.
+Un prix introuvable ou d'un autre mode laisse les boutons « Bientôt disponible »
+et un journal d'erreur nomme la variable, jamais la clé. Le résultat est gardé
+dans le processus. Un événement d'un autre mode est ignoré.
 
 Le SDK `stripe` n'est importé que dans `comptes/stripe_vues.py` (`_sdk`), au
 premier checkout, portail ou webhook. Le reste du process ne le charge pas.
