@@ -164,6 +164,86 @@ class LecturePubliqueTests(_Base):
         self.assertEqual(titres, ["Troisième", "Premier", "Second"])
 
 
+class MasquagePublicTests(_Base):
+    """Un fil masqué sort de la fiche et du compteur, et y revient si on le démasque."""
+
+    def test_fil_masque_absent_de_la_fiche_et_du_compteur(self):
+        visible = self.creer_fil(titre="Question 1")
+        fil_qa = self.creer_fil(titre="QA export smoke fil contenu")
+        self.creer_fil(self.bob, titre="Question 5")
+        DiscussionThread.objects.filter(pk=fil_qa["id"]).update(masque=True)
+        self.assertTrue(DiscussionThread.objects.filter(pk=fil_qa["id"], masque=True).exists())
+        self.assertEqual(DiscussionMessage.objects.filter(thread_id=fil_qa["id"]).count(), 1)
+
+        liste = self.get(f"{BASE}/epreuves/{SLUG}/")
+        self.assertEqual(liste.status_code, 200)
+        corps = liste.json()
+        titres = [fil["titre"] for fil in corps["results"]]
+        self.assertEqual(corps["count"], 2)
+        self.assertEqual(titres, ["Question 5", "Question 1"])
+        self.assertNotIn(b"QA export smoke fil contenu", liste.content)
+        self.assertNotIn(b"masque", liste.content)
+        self.assertEqual(self.get(f"{BASE}/compteurs/").json(), {SLUG: 2})
+        self.assertEqual(self.get(f"{BASE}/fils/{fil_qa['id']}/").status_code, 404)
+        self.assertEqual(self.get(f"{BASE}/fils/{fil_qa['id']}/messages/").status_code, 404)
+        reponse = self.post(f"{BASE}/fils/{fil_qa['id']}/messages/", {"corps": "suite"}, self.ada)
+        self.assertEqual(reponse.status_code, 404)
+        detail = self.get(f"{BASE}/fils/{visible['id']}/")
+        self.assertEqual(detail.status_code, 200)
+        self.assertNotIn(b"masque", detail.content)
+
+        DiscussionThread.objects.filter(pk=fil_qa["id"]).update(masque=False)
+        self.assertFalse(DiscussionThread.objects.get(pk=fil_qa["id"]).masque)
+        liste = self.get(f"{BASE}/epreuves/{SLUG}/").json()
+        self.assertEqual(liste["count"], 3)
+        self.assertIn(fil_qa["id"], [fil["id"] for fil in liste["results"]])
+        self.assertEqual(self.get(f"{BASE}/compteurs/").json(), {SLUG: 3})
+        self.assertEqual(self.get(f"{BASE}/fils/{fil_qa['id']}/").status_code, 200)
+        messages = self.get(f"{BASE}/fils/{fil_qa['id']}/messages/")
+        self.assertEqual(messages.status_code, 200)
+        self.assertEqual(messages.json()["count"], 1)
+
+    def test_migration_ne_masque_que_les_deux_fils_qa(self):
+        import importlib
+
+        from django.apps import apps
+
+        migration = importlib.import_module("discussions.migrations.0006_masque")
+        SLUG_QA = migration.SLUG_QA
+        TITRES_QA = migration.TITRES_QA
+
+        def poser(slug, titre, **extra):
+            return DiscussionThread.objects.create(
+                epreuve_slug=slug, titre=titre, auteur=self.ada, **extra
+            )
+
+        qa_export = poser(SLUG_QA, TITRES_QA[0])
+        qa_courte = poser(SLUG_QA, TITRES_QA[1])
+        meme_titre_ailleurs = poser("x-ens_mp_maths-a_2024", TITRES_QA[0])
+        voisin = poser(SLUG_QA, "Convergence de la série")
+        deja_masque = poser("x-ens_mp_physique_2026", "Autre fil", masque=True)
+
+        migration.masquer(apps, None)
+        for fil in (qa_export, qa_courte, meme_titre_ailleurs, voisin, deja_masque):
+            fil.refresh_from_db()
+        self.assertTrue(qa_export.masque)
+        self.assertTrue(qa_courte.masque)
+        self.assertFalse(meme_titre_ailleurs.masque)
+        self.assertFalse(voisin.masque)
+        self.assertTrue(deja_masque.masque)
+        self.assertEqual(DiscussionThread.objects.filter(pk=qa_export.pk).count(), 1)
+        self.assertEqual(DiscussionThread.objects.filter(pk=qa_courte.pk).count(), 1)
+
+        migration.demasquer(apps, None)
+        for fil in (qa_export, qa_courte, meme_titre_ailleurs, voisin, deja_masque):
+            fil.refresh_from_db()
+        self.assertFalse(qa_export.masque)
+        self.assertFalse(qa_courte.masque)
+        self.assertFalse(meme_titre_ailleurs.masque)
+        self.assertFalse(voisin.masque)
+        self.assertTrue(deja_masque.masque)
+
+
 class CompteursTests(_Base):
     def test_nombre_de_fils_visibles_par_epreuve(self):
         self.assertEqual(self.get(f"{BASE}/compteurs/").json(), {})

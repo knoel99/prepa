@@ -7,6 +7,8 @@ disparaître si une ligne d'épreuve est recréée. La vue vérifie que le slug 
 
 Rien n'est effacé par l'API. Un auteur ou un membre du staff pose `soft_deleted` ;
 le contenu reste en base pour la modération. `signale` est réservé au staff.
+`masque` retire un fil de la lecture publique (fiche et compteur) sans le
+supprimer : le remettre à faux le réaffiche.
 Si un compte est supprimé, ses fils et messages restent, sans auteur
 (`auteur_id` à NULL).
 
@@ -152,6 +154,8 @@ class DiscussionThread(models.Model):
     # Date du dernier message visible ou non : tri des fils, pas un audit.
     dernier_message_a = models.DateTimeField(default=timezone.now)
     soft_deleted = models.BooleanField(default=False)
+    # Hors lecture publique. La ligne reste ; faux la réaffiche.
+    masque = models.BooleanField(default=False)
 
     class Meta:
         db_table = "discussion_thread"
