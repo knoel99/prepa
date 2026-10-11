@@ -26,7 +26,14 @@ from entrainement.stockage import CleIneditRefusee, cle_inedit, deposer_inedit
 User = get_user_model()
 
 BASE = "/api/catalog/entrainement/sujets/"
-_SANS_MOTEUR = {"BELLECOPIE_GENERATEUR_SUJET": "", "ANTHROPIC_API_KEY": ""}
+_SANS_MOTEUR = {
+    "BELLECOPIE_GENERATEUR_SUJET": "",
+    "ANTHROPIC_API_KEY": "",
+    "OPENROUTER_API_KEY": "",
+    "BELLECOPIE_OPENROUTER_MODELE": "",
+    "BELLECOPIE_OPENROUTER_MODELE_SECOURS": "",
+    "BELLECOPIE_OPENROUTER_URL": "",
+}
 
 
 class _Base(TestCase):

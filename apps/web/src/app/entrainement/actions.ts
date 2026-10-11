@@ -42,11 +42,13 @@ export async function genererSujet(_etat: EtatSujet, form: FormData): Promise<Et
   } catch {
     return { erreur: "La génération n'a pas répondu. Réessayez." };
   }
+  const brut = await reponse.json().catch(() => null);
   if (reponse.status === 401) return { erreur: "Session expirée : reconnectez-vous." };
   if (reponse.status === 429) {
-    return { erreur: "Trop de sujets d'affilée : réessayez dans une minute." };
+    return {
+      erreur: messageErreurApi(brut, "Trop de sujets d'affilée : réessayez dans une minute."),
+    };
   }
-  const brut = await reponse.json().catch(() => null);
   if (!reponse.ok) {
     return { erreur: messageErreurApi(brut, "Le sujet n'a pas pu être généré.") };
   }

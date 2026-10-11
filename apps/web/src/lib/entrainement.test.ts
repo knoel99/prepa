@@ -38,6 +38,9 @@ describe("demande de sujet", () => {
   it("ne renvoie qu'à l'entraînement", () => {
     assert.equal(destinationApresCompte("/entrainement"), "/entrainement");
     assert.equal(destinationApresCompte(`/entrainement/${"ab".repeat(16)}`), `/entrainement/${"ab".repeat(16)}`);
+    assert.equal(destinationApresCompte("/epreuves/demo_mp_maths-a_2024?doc=copie"), "/epreuves/demo_mp_maths-a_2024?doc=copie");
+    assert.equal(destinationApresCompte("/epreuves/demo_mp_maths-a_2024?doc=sujet"), "/epreuves/demo_mp_maths-a_2024?doc=sujet");
+    assert.equal(destinationApresCompte("/epreuves/demo_mp_maths-a_2024?doc=admin"), "/compte");
     assert.equal(destinationApresCompte("https://example.com"), "/compte");
     assert.equal(destinationApresCompte("/entrainement/../compte"), "/compte");
     assert.equal(destinationApresCompte("//entrainement"), "/compte");
@@ -48,6 +51,7 @@ describe("demande de sujet", () => {
 describe("libellés", () => {
   it("distingue l'exemple du moteur, et X de X-ENS", () => {
     assert.equal(libelleMode("moteur"), "Produit par le moteur");
+    assert.equal(libelleMode("openrouter"), "Modèle gratuit");
     assert.equal(libelleMode("hors-ligne"), "Exemple hors-ligne");
     assert.equal(libelleConcoursInedit("X"), "X");
     assert.equal(libelleConcoursInedit("X-ENS"), "X-ENS");
