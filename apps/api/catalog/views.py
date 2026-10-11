@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import unicodedata
 
+from config.limitation import limiter_lecture
 from django.db.models import Count, Exists, OuterRef, Prefetch, Q
 from django.http import Http404, HttpResponseRedirect
 from rest_framework import generics
@@ -230,21 +231,25 @@ def _rediriger_officiel(request, slug: str, type_doc: str):
     return HttpResponseRedirect(url)
 
 
+@limiter_lecture
 def sujet_pdf(request, slug: str):
     """Redirection vers le PDF officiel du sujet (banque d'origine)."""
     return _rediriger_officiel(request, slug, TYPE_SUJET)
 
 
+@limiter_lecture
 def rapport_pdf(request, slug: str):
     """Redirection vers le PDF officiel du rapport de jury."""
     return _rediriger_officiel(request, slug, TYPE_RAPPORT)
 
 
+@limiter_lecture
 def sujet_markdown(request, slug: str):
     """Le sujet n'est pas rehébergé — lecture à la source officielle."""
     raise Http404("le sujet n'est pas hébergé sur ce site")
 
 
+@limiter_lecture
 def rapport_markdown(request, slug: str):
     """Le rapport n'est pas rehébergé — lecture à la source officielle."""
     raise Http404("le rapport n'est pas hébergé sur ce site")
