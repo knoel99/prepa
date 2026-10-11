@@ -14,6 +14,7 @@ from django.http import FileResponse, HttpResponse, HttpResponseRedirect, JsonRe
 from django.urls import reverse
 from django.views.decorators.http import require_GET
 
+from .cles import reecrire_cle_plate
 from .document_store import (
     CleInvalide,
     DocumentIllisible,
@@ -118,6 +119,25 @@ def _servir_markdown(request, store, cle: str, fmt: str):
     return reponse
 
 
+def _rediriger_cle_plate(request, store, cle: str):
+    """Ancien ``annales/<slug>/sujet.pdf`` absent : vers la clé à barres, si elle existe.
+
+    L'objet encore rangé sous l'ancienne clé continue d'être servi tel quel.
+    """
+    canonique = reecrire_cle_plate(cle)
+    if not canonique or canonique == cle:
+        return None
+    if store.existe(cle) or not store.existe(canonique):
+        return None
+    cible = reverse("catalog:document", kwargs={"cle": canonique})
+    query = request.META.get("QUERY_STRING", "")
+    if query:
+        cible = f"{cible}?{query}"
+    redirection = HttpResponseRedirect(cible)
+    redirection["Cache-Control"] = "private, no-store"
+    return _hors_index(redirection)
+
+
 @require_GET
 def document_contenu(request, cle: str):
     """Sert une clé de l'arbre publié. 404 unique pour clé interdite et objet absent."""
@@ -127,6 +147,9 @@ def document_contenu(request, cle: str):
     try:
         cle_ok = exiger_cle_publiee(cle)
         store = get_document_store()
+        alias = _rediriger_cle_plate(request, store, cle_ok)
+        if alias is not None:
+            return alias
         if content_type_pour(cle_ok) == "application/pdf":
             return _servir_pdf(request, store, cle_ok, fmt)
         return _servir_markdown(request, store, cle_ok, fmt)
