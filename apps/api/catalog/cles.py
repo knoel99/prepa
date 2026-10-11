@@ -49,6 +49,74 @@ def cle_annale(segments: tuple[str, str, str, str], role: str, ext: str) -> str:
     return f"annales/{concours}/{filiere}/{matiere}/{annee}/{role}.{ext}"
 
 
+# ``annales/<slug>/sujet.pdf`` : un seul segment, le slug à tirets bas.
+_CLE_ANNALE_PLATE = re.compile(
+    r"annales/([^/]+)/(sujet|rapport)\.(pdf|md|markdown)\Z",
+    re.IGNORECASE,
+)
+# ``annales/<concours>/<filière>/<matière>/<année>/sujet.pdf``.
+_CLE_PDF_HIERARCHIQUE = re.compile(
+    r"annales/[^/]+/[^/]+/[^/]+/\d{4}/(?:sujet|rapport)\.pdf\Z",
+    re.IGNORECASE,
+)
+
+
+def reecrire_cle_plate(cle: str) -> str | None:
+    """Ancienne clé ``annales/<slug>/sujet.pdf`` vers la clé à barres obliques.
+
+    ``None`` si la clé n'est pas de cette forme, ou si le slug ne se découpe pas.
+    Une liste de filières est rangée sous sa première filière simple.
+    """
+    if not isinstance(cle, str):
+        return None
+    match = _CLE_ANNALE_PLATE.fullmatch(cle.strip())
+    if match is None:
+        return None
+    segments = decouper_slug(match.group(1))
+    if segments is None:
+        return None
+    concours, filiere, matiere, annee = segments
+    canon = (
+        _slugify(concours),
+        filiere_canonique(_slugify(filiere)),
+        _slugify(matiere),
+        _slugify(annee),
+    )
+    if not all(canon):
+        return None
+    return cle_annale(canon, match.group(2).lower(), match.group(3).lower())
+
+
+def cle_pdf_fiche(
+    concours: str,
+    filiere: str,
+    matiere: str,
+    annee: int | str,
+    cles_annales: list | None,
+    role: str,
+) -> str:
+    """Clé publique du PDF. Toujours ``annales/<c>/<f>/<m>/<année>/<rôle>.pdf``.
+
+    Une clé déjà hiérarchique stockée sur la fiche prime : le fichier partagé
+    vit sous la première filière, pas sous chaque sigle. Une clé plate
+    ``annales/<slug>/…`` est réécrite. Sinon la clé se déduit de l'identité.
+    """
+    suffixe = f"/{role}.pdf"
+    stockees = [
+        brute.strip()
+        for brute in (cles_annales or [])
+        if isinstance(brute, str) and brute.strip().lower().endswith(suffixe)
+    ]
+    for cle in stockees:
+        if _CLE_PDF_HIERARCHIQUE.fullmatch(cle):
+            return cle
+    for cle in stockees:
+        reecrite = reecrire_cle_plate(cle)
+        if reecrite and reecrite.lower().endswith(suffixe):
+            return reecrite
+    return cle_annale(segments_epreuve(concours, filiere, matiere, annee), role, "pdf")
+
+
 def cle_copie(segments: tuple[str, str, str, str], variante: str, ext: str) -> str:
     concours, filiere, matiere, annee = segments
     return f"copies/{concours}/{filiere}/{matiere}/{annee}/{variante}.{ext}"
