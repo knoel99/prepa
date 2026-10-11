@@ -6,6 +6,7 @@ import {
   HREF_CONFIDENTIALITE,
   LIBELLE_QUINZE,
   MENTION_RGPD,
+  NOM_LIEN_CONFIDENTIALITE,
   ensuiteFormulaire,
   validerSaisieInscription,
 } from "./inscription.ts";
@@ -21,12 +22,14 @@ describe("inscription allégée", () => {
     assert.equal(texte.includes("ne demande pas de compte"), false);
   });
 
-  it("résume le RGPD en une phrase, avec le lien de la politique", () => {
+  it("résume le RGPD en une ligne, avec le lien de la politique", () => {
     assert.equal(MENTION_RGPD.includes("\n"), false);
+    assert.equal(MENTION_RGPD.length < 70, true);
     assert.match(MENTION_RGPD, /Finalité/);
     assert.match(MENTION_RGPD, /Base légale/);
     assert.match(MENTION_RGPD, /6\(1\)\(b\)/);
     assert.equal(HREF_CONFIDENTIALITE, "/confidentialite");
+    assert.equal(NOM_LIEN_CONFIDENTIALITE, "Politique de confidentialité");
     assert.match(LIBELLE_QUINZE, /15 ans/);
   });
 

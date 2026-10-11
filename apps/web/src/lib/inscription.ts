@@ -15,9 +15,15 @@ export const AVANTAGES_COMPTE = [
 /** Route prévue par #217. La page peut arriver dans une autre PR. */
 export const HREF_CONFIDENTIALITE = "/confidentialite";
 
-/** Une phrase : finalité, puis base légale. Le lien suit dans la page. */
-export const MENTION_RGPD =
-  "Finalité : vous identifier pour le service demandé. Base légale : exécution du service demandé (article 6(1)(b) du RGPD).";
+/**
+ * Une seule ligne dans la carte (400 px). La finalité et la base légale
+ * sont nommées ; le détail est sur la politique de confidentialité.
+ */
+export const MENTION_RGPD = "Finalité : vous identifier. Base légale : art. 6(1)(b).";
+
+/** Visible dans la ligne. Le nom accessible reste complet. */
+export const LIBELLE_LIEN_CONFIDENTIALITE = "Politique";
+export const NOM_LIEN_CONFIDENTIALITE = "Politique de confidentialité";
 
 export const LIBELLE_QUINZE = "J'ai au moins 15 ans et j'ai lu la mention ci-dessus.";
 

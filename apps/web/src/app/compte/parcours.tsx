@@ -3,7 +3,13 @@ import { redirect } from "next/navigation";
 
 import { BoutonsFournisseurs } from "@/components/Fournisseurs";
 import { lireFournisseurs } from "@/lib/configCompte";
-import { AVANTAGES_COMPTE, HREF_CONFIDENTIALITE, MENTION_RGPD } from "@/lib/inscription";
+import {
+  AVANTAGES_COMPTE,
+  HREF_CONFIDENTIALITE,
+  LIBELLE_LIEN_CONFIDENTIALITE,
+  MENTION_RGPD,
+  NOM_LIEN_CONFIDENTIALITE,
+} from "@/lib/inscription";
 import { texteErreur } from "@/lib/messagesCompte";
 import { lireSessionPublique } from "@/lib/session";
 
@@ -54,8 +60,12 @@ export async function Parcours({
           {mode === "inscription" ? (
             <p className="mention-rgpd">
               {MENTION_RGPD}{" "}
-              <Link href={HREF_CONFIDENTIALITE} className="lien">
-                Politique de confidentialité
+              <Link
+                href={HREF_CONFIDENTIALITE}
+                className="lien"
+                aria-label={NOM_LIEN_CONFIDENTIALITE}
+              >
+                {LIBELLE_LIEN_CONFIDENTIALITE}
               </Link>
             </p>
           ) : null}
