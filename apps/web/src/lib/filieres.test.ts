@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { filieresAffichees, libelleFiliere, partiesSimples } from "./filieres.ts";
+import { filiereCanonique, filieresAffichees, libelleFiliere, partiesSimples } from "./filieres.ts";
 import { titreEpreuve } from "./seo.ts";
 
 describe("graphie des filières", () => {
@@ -74,6 +74,13 @@ describe("graphie des filières", () => {
     ]);
     assert.equal(liste.includes("MP-MPI"), false);
     assert.equal(liste.includes("X-ENS"), false);
+  });
+
+  it("range une liste sous sa première filière simple", () => {
+    assert.equal(filiereCanonique("mp"), "mp");
+    assert.equal(filiereCanonique("MP"), "mp");
+    assert.equal(filiereCanonique("mp-pc-psi"), "mp");
+    assert.equal(filiereCanonique("mp-info"), "mp-info");
   });
 
   it("ne traite pas X-ENS comme une filière dans le titre affiché", () => {

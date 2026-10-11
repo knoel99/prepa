@@ -483,6 +483,27 @@ class VueDocumentsTests(AvecFront, SimpleTestCase):
         chemin = urlparse(meta.json()["url"]).path
         self.assertEqual(_flux(self.client.get(chemin)), b"%PDF-1.4 local")
 
+    def test_chemin_plat_absent_renvoie_vers_la_cle_hierarchique(self):
+        dossier = self.racine / "annales" / "ccinp" / "mp" / "physique" / "2026"
+        dossier.mkdir(parents=True)
+        (dossier / "sujet.pdf").write_bytes(b"%PDF-1.4 canon")
+        ancien = self.client.get("/api/catalog/documents/annales/ccinp_mp_physique_2026/sujet.pdf")
+        self.assertEqual(ancien.status_code, 302)
+        self.assertEqual(
+            urlparse(ancien["Location"]).path,
+            "/api/catalog/documents/annales/ccinp/mp/physique/2026/sujet.pdf",
+        )
+        self.assertIn("no-store", ancien["Cache-Control"])
+        suivi = self.client.get(urlparse(ancien["Location"]).path)
+        self.assertEqual(suivi.status_code, 200)
+        self.assertEqual(_flux(suivi), b"%PDF-1.4 canon")
+
+        introuvable = self.client.get(
+            "/api/catalog/documents/annales/ccinp_mp_physique_2099/sujet.pdf"
+        )
+        self.assertEqual(introuvable.status_code, 404)
+        self.assertEqual(introuvable.json()["detail"], "document introuvable")
+
     def test_404_absent_invalide_et_methode(self):
         absent = self.client.get("/api/catalog/documents/copies/personne.md")
         self.assertEqual(absent.status_code, 404)
