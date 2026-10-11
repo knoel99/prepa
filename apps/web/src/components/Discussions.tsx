@@ -149,7 +149,9 @@ async function ListeFils({
       {total > fils.length && (
         <p className={`mt-2 ${DISCRET}`}>Seuls les {fils.length} fils les plus actifs sont listés.</p>
       )}
-      <h2 className="mt-6 text-[13px] font-medium">Nouveau fil</h2>
+      <h2 id="nouveau-fil" className="mt-6 text-[13px] font-medium">
+        Nouveau fil
+      </h2>
       {session ? (
         <FormulaireNouveauFil slug={slug} ancreQuestion={ancreQuestion} />
       ) : (
