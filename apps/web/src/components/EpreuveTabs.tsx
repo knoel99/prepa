@@ -222,7 +222,15 @@ export function EpreuveTabs({
           </>
         )}
         {sectionCopie && (
-          <PanneauValidation slug={slug} copies={copies} role={session?.role ?? null} />
+          <PanneauValidation
+            slug={slug}
+            copies={copies.map(({ id, avec_rapport_jury, validation }) => ({
+              id,
+              avec_rapport_jury,
+              validation,
+            }))}
+            role={session?.role ?? null}
+          />
         )}
         {sectionCopie && modeCopies === "direct" && (
           <VarianteDirecte

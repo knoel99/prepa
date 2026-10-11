@@ -13,15 +13,24 @@ export function MenuOutils({ children }: { children: ReactNode }) {
   useEffect(() => {
     const details = ref.current;
     if (!details) return;
+    const bureau = window.matchMedia("(min-width: 640px)");
+
+    // Au bureau le menu est toujours ouvert : les outils restent au clavier.
+    // Le CSS masque le bouton « … ». Au téléphone, il reste fermé.
+    function aligner() {
+      if (bureau.matches && details) details.open = true;
+    }
+    aligner();
+    bureau.addEventListener("change", aligner);
 
     function fermerSiDehors(event: PointerEvent) {
-      if (!details?.open) return;
+      if (!details?.open || bureau.matches) return;
       if (event.target instanceof Node && details.contains(event.target)) return;
       details.open = false;
     }
 
     function surTouche(event: KeyboardEvent) {
-      if (event.key !== "Escape" || !details?.open) return;
+      if (event.key !== "Escape" || !details?.open || bureau.matches) return;
       details.open = false;
       details.querySelector("summary")?.focus();
     }
@@ -29,6 +38,7 @@ export function MenuOutils({ children }: { children: ReactNode }) {
     document.addEventListener("pointerdown", fermerSiDehors);
     document.addEventListener("keydown", surTouche);
     return () => {
+      bureau.removeEventListener("change", aligner);
       document.removeEventListener("pointerdown", fermerSiDehors);
       document.removeEventListener("keydown", surTouche);
     };
