@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 
-import { MENTION_RGPD_AVANT_FORMULAIRE } from "@/lib/arbitrages";
+import { LIBELLE_QUINZE } from "@/lib/inscription";
 
 import {
   changerMotDePasse,
@@ -77,32 +77,61 @@ export function FormulaireConnexion({ ensuite }: { ensuite?: string }) {
   );
 }
 
+function ChampMotDePasse({
+  id,
+  label,
+  autoComplete,
+  name,
+}: {
+  id: string;
+  label: string;
+  autoComplete: string;
+  name: string;
+}) {
+  const [visible, setVisible] = useState(false);
+  return (
+    <div className="champ-groupe">
+      <label className="champ-groupe__libelle" htmlFor={id}>
+        {label}
+      </label>
+      <div className="champ-motdepasse">
+        <input
+          id={id}
+          name={name}
+          type={visible ? "text" : "password"}
+          autoComplete={autoComplete}
+          required
+          className="champ"
+        />
+        <button
+          type="button"
+          className="champ-motdepasse__bascule"
+          aria-pressed={visible}
+          aria-label={visible ? "Masquer le mot de passe" : "Afficher le mot de passe"}
+          onClick={() => setVisible((etat) => !etat)}
+        >
+          {visible ? "Masquer" : "Afficher"}
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export function FormulaireInscription({ ensuite }: { ensuite?: string }) {
   const [etat, action, enCours] = useActionState(inscrire, vide);
   return (
     <form action={action} className="flex flex-col gap-4">
       {ensuite ? <input type="hidden" name="ensuite" value={ensuite} /> : null}
       <Champ id="signup-email" name="email" label="E-mail" type="email" autoComplete="email" />
-      <Champ
+      <ChampMotDePasse
         id="signup-password"
         name="password"
         label="Mot de passe"
-        type="password"
-        autoComplete="new-password"
-      />
-      <Champ
-        id="signup-confirmation"
-        name="confirmation"
-        label="Confirmation"
-        type="password"
         autoComplete="new-password"
       />
       <label className="flex items-start gap-2 text-[13px]" htmlFor="quinze">
         <input id="quinze" name="quinze" type="checkbox" value="oui" className="mt-1 accent-accent-encre" required />
-        <span>
-          J&apos;ai au moins 15 ans et j&apos;ai lu la mention{" "}
-          {MENTION_RGPD_AVANT_FORMULAIRE ? "ci-dessus" : "ci-dessous"}.
-        </span>
+        <span>{LIBELLE_QUINZE}</span>
       </label>
       {etat.erreur ? (
         <p className="texte-erreur m-0" role="alert">

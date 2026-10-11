@@ -123,6 +123,25 @@ class AuthApiTests(TestCase):
         faible = self._inscrire(email="autre@example.com", password="123")
         self.assertEqual(faible.status_code, 400)
 
+    def test_inscription_sans_confirmation_garde_la_longueur_minimale(self):
+        # Le champ confirmation n'existe plus : une valeur divergente est ignorée.
+        # Un mot de passe trop court reste refusé par le validateur Django.
+        different = self.client.post(
+            "/api/auth/inscription/",
+            {
+                "email": "ada@example.com",
+                "password": MOT_DE_PASSE,
+                "confirmation": "pas-le-meme-mot-de-passe",
+            },
+            format="json",
+        )
+        self.assertEqual(different.status_code, 201)
+        self.assertTrue(User.objects.get(email="ada@example.com").check_password(MOT_DE_PASSE))
+        court = self._inscrire(email="court@example.com", password="court")
+        self.assertEqual(court.status_code, 400)
+        self.assertIn("password", court.json())
+        self.assertNotIn("confirmation", court.json())
+
     def test_identifiants_invalides_et_compte_inactif(self):
         self._inscrire()
         mauvais = self._jeton(password="pas-le-bon-mot-de-passe")
