@@ -12,7 +12,13 @@ import {
   toutSupprimer,
   type OptionsFiltres,
 } from "@/lib/filtres";
-import { DESCRIPTION_SITE, donneesOrganisation, metaPage, numeroPage } from "@/lib/seo";
+import {
+  DESCRIPTION_SITE,
+  donneesOrganisation,
+  IMAGE_ACCUEIL_META,
+  metaPage,
+  numeroPage,
+} from "@/lib/seo";
 import type { CompteursDiscussions, EpreuveList } from "@/lib/types";
 import { FiltresCatalogue } from "@/components/FiltresCatalogue";
 import { JsonLd } from "@/components/JsonLd";
@@ -31,6 +37,7 @@ export async function generateMetadata({
       titreAbsolu: true,
       description: DESCRIPTION_SITE,
       canonical: `/?page=${page}`,
+      image: IMAGE_ACCUEIL_META,
     });
   }
   return metaPage({
@@ -38,6 +45,7 @@ export async function generateMetadata({
     titreAbsolu: true,
     description: DESCRIPTION_SITE,
     canonical: "/",
+    image: IMAGE_ACCUEIL_META,
   });
 }
 

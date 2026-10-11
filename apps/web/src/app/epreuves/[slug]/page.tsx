@@ -12,6 +12,7 @@ import { voisinesDansLaFamille } from "@/lib/groupesCatalogue";
 import { DOC_DISCUSSIONS, hrefDiscussions, lireAncreQuestion, lireIdFil } from "@/lib/discussions";
 import { aideActive } from "@/lib/aideServeur";
 import { lireSessionPublique } from "@/lib/session";
+import { BoutonPartager } from "@/components/BoutonPartager";
 import { Discussions } from "@/components/Discussions";
 import { JsonLd } from "@/components/JsonLd";
 import { Pastille } from "@/components/Pastille";
@@ -185,6 +186,7 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
             </div>
             <div className="fiche__actions">
               <VoisinesEpreuve precedente={precedente} suivante={suivante} />
+              <BoutonPartager chemin={ref.canonical} titre={titreEpreuve(ep)} />
               <Link
                 href={`/compte/depots/nouveau?epreuve=${encodeURIComponent(ep.slug)}`}
                 // Pas de préchargement au viewport : la vue de fiche ne rend pas le dépôt.

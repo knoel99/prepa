@@ -15,6 +15,7 @@ describe("libellé de banque", () => {
     assert.equal(libelleBanque("centrale-supelec"), "Centrale-Supélec");
     assert.equal(libelleBanque("Centrale-Supélec"), "Centrale-Supélec");
     assert.equal(libelleBanque("Démo"), "Démo");
+    assert.equal(libelleBanque("demo"), "Démo");
   });
 
   it("donne leur graphie officielle aux onze concours du filtre", () => {
