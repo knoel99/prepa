@@ -155,6 +155,7 @@ class CleEtImportTests(TestCase):
             "STRIPE_SECRET_KEY": "sk_live_clef",
         }
         stripe_reglages._cache_prix.clear()
+        stripe_reglages._echec_prix.clear()
         with patch("comptes.stripe_reglages._lire_prix", side_effect=lire):
             with override_settings(**complet_test):
                 self.assertTrue(paiement_ouvert())
@@ -247,6 +248,7 @@ def _http_404(url: str) -> urllib.error.HTTPError:
 class PrixHttpTests(TestCase):
     def setUp(self):
         stripe_reglages._cache_prix.clear()
+        stripe_reglages._echec_prix.clear()
         self.client = APIClient()
         self.user = User.objects.create_user(
             username="ada@example.com",
@@ -324,6 +326,37 @@ class PrixHttpTests(TestCase):
         self.assertIn("introuvable", texte)
         self.assertNotIn("sk_test_clef", texte)
         self.assertEqual(texte.count("introuvable"), 1)
+        self.assertEqual(stripe_reglages._cache_prix, set())
+
+    def test_echec_retente_apres_une_minute_puis_succes_en_cache(self):
+        horloge = {"t": 1_000.0}
+        appels = []
+
+        def ouvrir(requete, timeout):
+            del timeout
+            appels.append(requete.full_url)
+            if len(appels) == 1:
+                raise TimeoutError
+            return _ReponseHttp(b'{"livemode":false}')
+
+        with (
+            patch.object(stripe_reglages._ouvreur, "open", ouvrir),
+            patch("comptes.stripe_reglages.time.monotonic", lambda: horloge["t"]),
+            self.assertLogs("comptes.stripe_reglages", level="ERROR") as journal,
+        ):
+            self.assertFalse(paiement_ouvert())
+            self.assertFalse(paiement_ouvert())
+            self.assertEqual(len(appels), 1)
+            horloge["t"] += stripe_reglages._REPRISE_PRIX_SECONDES - 1
+            self.assertFalse(paiement_ouvert())
+            self.assertEqual(len(appels), 1)
+            horloge["t"] += 1
+            self.assertTrue(paiement_ouvert())
+            self.assertTrue(paiement_ouvert())
+        self.assertEqual(len(appels), 4)
+        self.assertEqual(len(stripe_reglages._cache_prix), 1)
+        self.assertEqual(stripe_reglages._echec_prix, {})
+        self.assertNotIn("sk_", "\n".join(journal.output))
 
     def test_delai_depasse_ferme_sans_500(self):
         def ouvrir(_requete, _timeout):
@@ -691,6 +724,7 @@ class CheckoutTests(TestCase):
         _FauxStripe.checkout_params = None
         _FauxStripe.portail_params = None
         stripe_reglages._cache_prix.clear()
+        stripe_reglages._echec_prix.clear()
         lecture = patch("comptes.stripe_reglages._lire_prix", return_value={"livemode": False})
         lecture.start()
         self.addCleanup(lecture.stop)

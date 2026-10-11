@@ -6,8 +6,9 @@ le paiement fermé. Sans le jeu complet (secret de webhook et trois prix), les
 boutons des tarifs ne s'activent pas.
 
 La première demande qui a besoin de l'état de paiement lit chaque prix en HTTP
-(``GET /v1/prices``) et compare ``livemode`` au mode. Le résultat est gardé
-dans le processus. Ce n'est pas fait au démarrage.
+(``GET /v1/prices``) et compare ``livemode`` au mode. Seul un succès est gardé
+dans le processus. Un échec est retenté au plus une fois par minute. Ce n'est
+pas fait au démarrage.
 """
 
 from __future__ import annotations
@@ -16,6 +17,7 @@ import json
 import logging
 import re
 import threading
+import time
 import urllib.error
 import urllib.request
 
@@ -34,8 +36,11 @@ _ATTRIBUT_PRIX = {
 _PREFIXE = {"test": "sk_test_", "live": "sk_live_"}
 _ID_PRIX = re.compile(r"\Aprice_[A-Za-z0-9]+\Z")
 _DELAI_PRIX_SECONDES = 3
+_REPRISE_PRIX_SECONDES = 60
 _URL_PRIX = "https://api.stripe.com/v1/prices/"
-_cache_prix: dict[tuple[str, str, str, str], bool] = {}
+# Succès seulement. Les échecs sont dans ``_echec_prix`` (horodatage monotonic).
+_cache_prix: set[tuple[str, str, str, str]] = set()
+_echec_prix: dict[tuple[str, str, str, str], float] = {}
 _verrou_prix = threading.Lock()
 
 
@@ -154,7 +159,7 @@ def _controler_prix(mode: str, cle: str) -> bool:
 
 
 def _prix_conformes() -> bool:
-    """Une fois par jeu de prix, dans ce processus. Pas d'appel au démarrage."""
+    """Succès mis en cache. Un échec n'est retenté qu'après une minute."""
     from django.conf import settings
 
     empreinte = _empreinte_prix()
@@ -162,7 +167,11 @@ def _prix_conformes() -> bool:
         return False
     with _verrou_prix:
         if empreinte in _cache_prix:
-            return _cache_prix[empreinte]
+            return True
+        maintenant = time.monotonic()
+        dernier = _echec_prix.get(empreinte)
+        if dernier is not None and maintenant - dernier < _REPRISE_PRIX_SECONDES:
+            return False
         mode = empreinte[0]
         cle = (settings.STRIPE_SECRET_KEY or "").strip()
         try:
@@ -170,7 +179,11 @@ def _prix_conformes() -> bool:
         except Exception:
             log.error("Stripe : contrôle des prix impossible (mode %s).", mode)
             ok = False
-        _cache_prix[empreinte] = ok
+        if ok:
+            _cache_prix.add(empreinte)
+            _echec_prix.pop(empreinte, None)
+        else:
+            _echec_prix[empreinte] = maintenant
         return ok
 
 

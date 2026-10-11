@@ -136,8 +136,9 @@ tableau de bord live, pas ceux de test. Au premier appel qui demande si le
 paiement est ouvert (tarifs ou checkout), chaque `STRIPE_PRICE_*` est lu en
 HTTP (`GET /v1/prices`, sans le SDK) et son `livemode` est comparé au mode.
 Un prix introuvable ou d'un autre mode laisse les boutons « Bientôt disponible »
-et un journal d'erreur nomme la variable, jamais la clé. Le résultat est gardé
-dans le processus. Un événement d'un autre mode est ignoré.
+et un journal d'erreur nomme la variable, jamais la clé. Seul un succès est
+gardé dans le processus ; un échec est retenté au plus une fois par minute.
+Un événement d'un autre mode est ignoré.
 
 Le SDK `stripe` n'est importé que dans `comptes/stripe_vues.py` (`_sdk`), au
 premier checkout, portail ou webhook. Le reste du process ne le charge pas.
