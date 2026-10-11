@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawn, type ChildProcess } from "node:child_process";
-import { createServer, type AddressInfo, type IncomingMessage, type ServerResponse } from "node:http";
+import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { once } from "node:events";
 import path from "node:path";
 import { after, before, describe, it } from "node:test";
@@ -50,7 +50,7 @@ function repondreAmont(req: IncomingMessage, res: ServerResponse) {
 function portDe(serveur: ReturnType<typeof createServer>): number {
   const adresse = serveur.address();
   if (!adresse || typeof adresse === "string") throw new Error("port introuvable");
-  return (adresse as AddressInfo).port;
+  return adresse.port;
 }
 
 async function reserverPort(): Promise<number> {
