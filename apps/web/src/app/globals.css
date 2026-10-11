@@ -279,11 +279,12 @@ a {
 @media (max-width: 479.98px) {
   .coque {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: var(--hauteur-barre) var(--hauteur-barre) minmax(0, 1fr);
+    grid-template-rows: var(--hauteur-barre) var(--hauteur-barre) minmax(0, 1fr) auto;
     grid-template-areas:
       "rail"
       "compte"
-      "contenu";
+      "contenu"
+      "pied";
   }
 
   .rail {
