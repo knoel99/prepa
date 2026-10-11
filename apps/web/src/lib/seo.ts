@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { libelleBanque } from "./banques.ts";
+import { CHEMIN_CATALOGUE } from "./filtres.ts";
 import { libelleFiliere } from "./filieres.ts";
 import { ongletActif, type Onglet } from "./onglets.ts";
 import type { EpreuveList } from "./types.ts";
@@ -7,7 +8,10 @@ import type { EpreuveList } from "./types.ts";
 export const SITE_URL = "https://labellecopie.fr";
 
 export const DESCRIPTION_SITE =
-  "Catalogue public des sujets de concours, des rapports de jury et des copies commentées. Lecture seule, sans compte.";
+  "Sujets de concours, rapports de jury, copies commentées et corrigés, pour savoir ce que le jury attend.";
+
+export const DESCRIPTION_CATALOGUE =
+  "Liste des épreuves : sujets, rapports de jury, copies commentées et corrigés.";
 
 const OG = {
   type: "website" as const,
@@ -151,7 +155,7 @@ export function donneesFilAriane(nom: string, chemin: string) {
         "@type": "ListItem",
         position: 1,
         name: "Catalogue",
-        item: `${SITE_URL}/`,
+        item: `${SITE_URL}${CHEMIN_CATALOGUE}`,
       },
       {
         "@type": "ListItem",

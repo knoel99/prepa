@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { DESCRIPTION_SITE, IMAGE_ACCUEIL_META, metaPage } from "./seo.ts";
+import { DESCRIPTION_CATALOGUE, DESCRIPTION_SITE, IMAGE_ACCUEIL_META, metaPage } from "./seo.ts";
 
 describe("balises de partage", () => {
   it("donne à une fiche son adresse, pas celle de l'accueil", () => {
@@ -43,5 +43,8 @@ describe("balises de partage", () => {
     assert.deepEqual(meta.twitter?.images, [IMAGE_ACCUEIL_META]);
     assert.equal(IMAGE_ACCUEIL_META.width, 1200);
     assert.equal(IMAGE_ACCUEIL_META.height, 630);
+    assert.doesNotMatch(DESCRIPTION_SITE, /Lecture seule/);
+    assert.doesNotMatch(DESCRIPTION_CATALOGUE, /Lecture seule/);
+    assert.match(DESCRIPTION_SITE, /rapports de jury/);
   });
 });

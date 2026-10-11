@@ -6,7 +6,7 @@ export default function NotFound() {
       <h1 className="titre-page">Page introuvable</h1>
       <p className="mt-3 text-gris">Cette adresse ne correspond à aucune épreuve.</p>
       <p className="mt-6">
-        <Link href="/" className="lien">
+        <Link href="/epreuves" className="lien">
           Retour au catalogue
         </Link>
       </p>
