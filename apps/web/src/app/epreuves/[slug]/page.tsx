@@ -10,6 +10,7 @@ import { hrefFiltres, toutSupprimer } from "@/lib/filtres";
 import { libelleMatiere } from "@/lib/libelleMatiere";
 import { voisinesDansLaFamille } from "@/lib/groupesCatalogue";
 import { DOC_DISCUSSIONS, hrefDiscussions, lireAncreQuestion, lireIdFil } from "@/lib/discussions";
+import { aideActive } from "@/lib/aideServeur";
 import { lireSessionPublique } from "@/lib/session";
 import { BoutonPartager } from "@/components/BoutonPartager";
 import { Discussions } from "@/components/Discussions";
@@ -211,6 +212,7 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
             vue={vue}
             corrige={premierParam(sp.corrige) ?? premierParam(sp.variante)}
             nbFils={nbFils}
+            aideActive={await aideActive()}
             discussions={
               ongletDiscussions ? (
                 <Discussions

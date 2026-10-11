@@ -37,6 +37,13 @@ class _VueSujet:
             return [EcritureEntrainement()]
         return [AnonRateThrottle()]
 
+    def throttled(self, request, wait):
+        from rest_framework.exceptions import Throttled
+
+        if request.method == "POST":
+            raise Throttled(detail="Trop de sujets d'affilée : réessayez dans une minute.")
+        super().throttled(request, wait)
+
     def finalize_response(self, request, response, *args, **kwargs):
         response = super().finalize_response(request, response, *args, **kwargs)
         response["Cache-Control"] = "no-store"
@@ -94,9 +101,9 @@ class SujetsView(_VueSujet, generics.ListCreateAPIView):
             theme=donnees.get("theme") or "",
         )
         try:
-            produit = produire(demande)
+            produit = produire(demande, compte=str(request.user.pk))
         except GenerationImpossible as exc:
-            return Response({"detail": str(exc)}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
+            return Response({"detail": str(exc)}, status=exc.statut)
         sujet = enregistrer(request.user, demande, produit)
         return Response(SujetDetailSerializer(sujet).data, status=status.HTTP_201_CREATED)
 

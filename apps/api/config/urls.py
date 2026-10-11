@@ -62,6 +62,7 @@ urlpatterns = [
     # Avant le catalogue : même préfixe, donc même secret du front (middleware).
     path("api/catalog/discussions/", include("discussions.urls")),
     path("api/catalog/entrainement/", include("entrainement.urls")),
+    path("api/catalog/ia/", include("ia_gratuite.urls")),
     path("api/catalog/depots/", include("depots.urls")),
     path("api/catalog/", include("catalog.urls")),
     path("api/auth/", include("comptes.urls")),

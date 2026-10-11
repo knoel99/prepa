@@ -9,6 +9,7 @@ import {
   libelleMode,
 } from "@/lib/entrainement";
 import { libelleFiliere } from "@/lib/filieres";
+import { aideActive } from "@/lib/aideServeur";
 import { lireSessionPublique } from "@/lib/session";
 
 import { FormulaireSujet } from "./formulaire";
@@ -36,6 +37,16 @@ export default async function PageEntrainement() {
       {session ? (
         <>
           <FormulaireSujet />
+          {(await aideActive()) ? (
+            <p className="mt-3 max-w-lg text-sm text-gris">
+              Un modèle gratuit rédige le sujet. Ce n&apos;est pas une annale officielle.
+            </p>
+          ) : (
+            <p className="mt-3 max-w-lg text-sm text-gris">
+              La clé OpenRouter est absente : un exemple hors-ligne est enregistré, aucun modèle
+              n&apos;est appelé.
+            </p>
+          )}
           <section className="mt-12">
             <h2 className="titre-section">Vos sujets inédits</h2>
             {charge?.erreur ? (
