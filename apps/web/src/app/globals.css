@@ -249,14 +249,33 @@ a {
   box-shadow: inset 0 0 0 2px var(--color-accent);
 }
 
-/* Petit téléphone : la marque cède sa place, « Catalogue » mène déjà à l'accueil. */
+/* Petit téléphone : la marque cède sa place, « Catalogue » mène déjà à l'accueil.
+   Navigation et compte sur deux lignes, sinon « Tarifs » sort de l'écran à 390 px. */
 @media (max-width: 479.98px) {
+  .coque {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--hauteur-barre) var(--hauteur-barre) minmax(0, 1fr);
+    grid-template-areas:
+      "rail"
+      "compte"
+      "contenu";
+  }
+
+  .rail {
+    border-bottom: 0;
+  }
+
   .rail__marque {
     display: none;
   }
 
   .rail__lien {
     padding: 0 8px;
+  }
+
+  .coque__compte {
+    justify-content: flex-start;
+    padding-left: var(--cadre-pad-x);
   }
 }
 
@@ -352,6 +371,55 @@ a {
   border: 1px solid var(--color-filet);
   border-radius: 8px;
   background: var(--color-surface);
+}
+
+.grille-forfaits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.forfait {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--color-filet);
+  border-radius: 8px;
+  background: var(--color-surface);
+}
+
+.forfait--avant {
+  border-color: var(--color-accent-filet);
+  background: var(--color-accent-doux);
+}
+
+.forfait__prix {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.forfait__periode {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-gris);
+}
+
+.forfait__points {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.forfait__action {
+  margin-top: auto;
 }
 
 /* ------------------------------------------------------------- Boutons */
