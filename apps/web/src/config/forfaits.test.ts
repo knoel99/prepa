@@ -2,11 +2,15 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import {
+  HREF_CONNEXION_TARIFS,
   HREF_INSCRIPTION_TARIFS,
   IDS_FORFAIT,
+  decisionTarif,
   formaterPrix,
+  nomForfait,
   pageTarifs,
   quotasNonAffiches,
+  reponseMoyensPaiement,
   type CarteTarif,
 } from "./forfaits.ts";
 
@@ -137,5 +141,48 @@ describe("page des forfaits", () => {
     assert.equal(texte.includes("max5"), false);
     assert.equal(texte.includes("max20"), false);
     assert.equal(HREF_INSCRIPTION_TARIFS, "/compte/inscription?ensuite=/tarifs");
+  });
+});
+
+describe("boutons de paiement", () => {
+  it("reste désactivé tant que Stripe n'est pas ouvert", () => {
+    const ferme = { paiementOuvert: false, forfaitCompte: null };
+    assert.deepEqual(decisionTarif("pro", ferme), carte("pro").action);
+    assert.deepEqual(decisionTarif("max5", ferme), { type: "attente", libelle: "Bientôt disponible" });
+    assert.deepEqual(decisionTarif("max20", { paiementOuvert: false, forfaitCompte: "pro" }), {
+      type: "attente",
+      libelle: "Bientôt disponible",
+    });
+    assert.deepEqual(decisionTarif("gratuit", { paiementOuvert: true, forfaitCompte: null }), {
+      type: "lien",
+      href: HREF_INSCRIPTION_TARIFS,
+      libelle: "S'inscrire",
+    });
+    assert.equal(reponseMoyensPaiement(false), "Le paiement n'est pas encore ouvert.");
+  });
+
+  it("ouvre l'abonnement, la connexion ou le portail selon le compte", () => {
+    assert.deepEqual(decisionTarif("pro", { paiementOuvert: true, forfaitCompte: null }), {
+      type: "lien",
+      href: HREF_CONNEXION_TARIFS,
+      libelle: "S'abonner",
+    });
+    assert.equal(HREF_CONNEXION_TARIFS, "/compte/connexion?ensuite=/tarifs");
+    assert.deepEqual(decisionTarif("max5", { paiementOuvert: true, forfaitCompte: "gratuit" }), {
+      type: "abonnement",
+      forfait: "max5",
+      libelle: "S'abonner",
+    });
+    assert.deepEqual(decisionTarif("pro", { paiementOuvert: true, forfaitCompte: "pro" }), {
+      type: "actuel",
+      libelle: "Forfait actuel",
+    });
+    assert.deepEqual(decisionTarif("max20", { paiementOuvert: true, forfaitCompte: "pro" }), {
+      type: "portail",
+      libelle: "Changer de forfait",
+    });
+    assert.equal(reponseMoyensPaiement(true), "Carte bancaire, en abonnement mensuel sans engagement.");
+    assert.equal(nomForfait("max20"), "Max x20");
+    assert.equal(nomForfait("inconnu"), "Gratuit");
   });
 });

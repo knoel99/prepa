@@ -167,9 +167,13 @@ Ce que Render fournit (et qu'on utilise) :
 3. **Vérification académique** : à la confirmation d'email, si le domaine matche →
    `verifie=True`. Re-vérification si changement d'email. Badge « ✓ vérifié »
    uniquement sur cette base.
-4. **Premium** : Stripe Checkout (abonnement) + webhook `checkout.session.completed`
-   / `customer.subscription.*` → `Abonnement.statut`. La correction approfondie =
-   paiement one-shot Stripe, versé au correcteur (Stripe Connect à terme).
+4. **Abonnement** : Stripe Checkout (mode subscription) + webhook signé
+   (`checkout.session.completed`, `invoice.paid`, `customer.subscription.updated`,
+   `customer.subscription.deleted`) → forfait du compte (`gratuit`, `pro`, `max5`,
+   `max20`). Mode test seulement. Le portail client sert à changer ou résilier.
+   `comptes.accroche_openrouter` est le point d'accroche de #237 (clé OpenRouter),
+   non implémenté. La correction approfondie = paiement one-shot Stripe, versé au
+   correcteur (Stripe Connect à terme).
 5. **CSRF** : le front SSR passe le cookie ; garder le middleware Django standard.
 6. **RGPD** : région Frankfurt déjà bonne ; ajouter export + suppression de compte
    (le design l'annonce : « suppression du compte et des données en un clic »).

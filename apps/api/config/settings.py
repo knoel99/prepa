@@ -18,6 +18,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 import dj_database_url
+from comptes.stripe_reglages import refuser_cle_live
 from django.core.exceptions import ImproperlyConfigured
 
 # Identifiant de compte Cloudflare : alphanumérique, jamais une URL.
@@ -279,6 +280,8 @@ REST_FRAMEWORK = {
         # Dépôt d'une copie, par compte. Le placeholder est local ; un notateur
         # branché plus tard peut appeler un modèle, d'où un plafond bas.
         "depot": os.getenv("API_THROTTLE_DEPOT", "10/min"),
+        # Checkout et portail Stripe, par compte. Le webhook n'est pas dans DRF.
+        "abonnement": os.getenv("API_THROTTLE_ABONNEMENT", "10/min"),
     },
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
 }
@@ -425,3 +428,13 @@ def _notateur_depot():
 
 
 NOTATEUR_DEPOT = _notateur_depot()
+
+# Stripe, mode test seulement. Une clé sk_live_ empêche le process de démarrer.
+# Sans ces variables, le paiement reste fermé : pas d'erreur au boot.
+_STRIPE_SECRET_KEY = (os.getenv("STRIPE_SECRET_KEY") or "").strip()
+refuser_cle_live(_STRIPE_SECRET_KEY)
+STRIPE_SECRET_KEY = _STRIPE_SECRET_KEY
+STRIPE_WEBHOOK_SECRET = (os.getenv("STRIPE_WEBHOOK_SECRET") or "").strip()
+STRIPE_PRICE_PRO = (os.getenv("STRIPE_PRICE_PRO") or "").strip()
+STRIPE_PRICE_MAX5 = (os.getenv("STRIPE_PRICE_MAX5") or "").strip()
+STRIPE_PRICE_MAX20 = (os.getenv("STRIPE_PRICE_MAX20") or "").strip()
