@@ -98,6 +98,15 @@ export function BarreNavigation({ connecte }: { connecte: boolean }) {
 
   return (
     <header className="entete" ref={racine}>
+      {ouvert ? (
+        <button
+          type="button"
+          className="entete__voile"
+          aria-label="Fermer le menu"
+          tabIndex={-1}
+          onClick={() => setOuvert(false)}
+        />
+      ) : null}
       <Link href="/" className="entete__marque">
         La Belle Copie
       </Link>

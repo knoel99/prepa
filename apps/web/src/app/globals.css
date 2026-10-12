@@ -122,14 +122,15 @@ a {
   display: grid;
   height: 100dvh;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: var(--hauteur-barre) minmax(0, 1fr) auto;
+  grid-template-rows: var(--hauteur-barre) minmax(0, 1fr);
   grid-template-areas:
     "entete"
-    "contenu"
-    "pied";
+    "contenu";
 }
 
 .coque__contenu {
+  display: flex;
+  flex-direction: column;
   grid-area: contenu;
   min-width: 0;
   min-height: 0;
@@ -142,11 +143,38 @@ a {
   outline: none;
 }
 
+/* Dans le flux du contenu : en bas de l'écran si la page est courte,
+   après le contenu dès qu'elle dépasse. Jamais fixé par-dessus. */
 .coque__pied {
-  grid-area: pied;
+  flex-shrink: 0;
+  width: 100%;
+  margin-top: auto;
   min-width: 0;
   border-top: 1px solid var(--color-filet);
   background: var(--color-fond);
+}
+
+/* La barre de question reste fixe : le pied doit pouvoir défiler au-dessus.
+   Les hauteurs suivent celles de .question-bloc-reserve. */
+.coque__contenu:has(.question-bloc-reserve) .coque__pied {
+  margin-bottom: 12.5rem;
+}
+
+@media (min-width: 640px) {
+  .coque__contenu:has(
+      .question-bloc-reserve:not(.question-bloc-reserve--ouverte, .question-bloc-reserve--chat)
+    )
+    .coque__pied {
+    margin-bottom: 7.5rem;
+  }
+}
+
+.coque__contenu:has(.question-bloc-reserve--ouverte) .coque__pied {
+  margin-bottom: min(70vh, 28rem);
+}
+
+.coque__contenu:has(.question-bloc-reserve--chat) .coque__pied {
+  margin-bottom: min(85vh, 40rem);
 }
 
 .pied__liens {
@@ -287,8 +315,23 @@ a {
   background: var(--color-survol);
 }
 
+/* Voile sous la barre : assombrit la page. Le panneau, au-dessus, est opaque. */
+.entete__voile {
+  position: fixed;
+  z-index: 1;
+  top: var(--hauteur-barre);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border: 0;
+  padding: 0;
+  background: rgb(10 10 10 / 0.2);
+  cursor: pointer;
+}
+
 .entete__menu {
   position: absolute;
+  z-index: 2;
   top: 100%;
   right: 0;
   left: 0;
@@ -322,7 +365,8 @@ a {
   }
 
   .entete__burger,
-  .entete__menu {
+  .entete__menu,
+  .entete__voile {
     display: none;
   }
 }
@@ -2468,7 +2512,9 @@ td.catalogue__annee {
   font-size: 14px;
 }
 
-.landing__forfait {
+/* Lien secondaire : le même que « Voir les forfaits » sous l'accroche. */
+.landing__forfait,
+.landing__entete .lien {
   font-size: 14px;
   font-weight: 600;
   color: var(--color-accent-encre);

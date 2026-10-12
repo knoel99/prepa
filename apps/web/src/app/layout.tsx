@@ -42,8 +42,8 @@ export default function RootLayout({
           <Barre />
           <main id="contenu" tabIndex={-1} className="coque__contenu">
             {children}
+            <PiedDePage />
           </main>
-          <PiedDePage />
         </div>
       </body>
     </html>

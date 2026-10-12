@@ -28,18 +28,19 @@ describe("pages légales", () => {
     assert.equal(PLACEHOLDER_KIM, "[À COMPLÉTER PAR KIM]");
   });
 
-  it("place le pied sous le contenu", () => {
+  it("place le pied dans le flux, sous le contenu", () => {
     const layout = source("../app/layout.tsx");
-    assert.match(layout, /<main [^>]*className="coque__contenu"/);
-    assert.match(layout, /<PiedDePage/);
+    assert.match(layout, /<main [^>]*className="coque__contenu">[\s\S]*<PiedDePage \/>\s*<\/main>/);
   });
 
-  it("garde le rail et la troisième rangée", () => {
+  it("ne fige pas le pied dans une rangée de la coque", () => {
     const css = source("../app/globals.css");
-    assert.match(css, /grid-area:\s*pied/);
+    assert.equal(/grid-area:\s*pied/.test(css), false);
+    assert.match(css, /\.coque__pied\s*\{[^}]*margin-top:\s*auto/);
     const contenu = css.match(/\.coque__contenu\s*\{[^}]*\}/);
     assert.ok(contenu);
     assert.match(contenu[0], /min-width:\s*0/);
+    assert.match(contenu[0], /overflow-y:\s*auto/);
   });
 
   it("décrit le droit de rétractation", () => {
