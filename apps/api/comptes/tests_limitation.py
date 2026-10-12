@@ -39,6 +39,8 @@ _TAUX = {
     "aide_ia": "5/min",
     "validation": "30/min",
     "depot": "10/min",
+    # Checkout et portail Stripe (#254), même valeur que settings.
+    "abonnement": "10/min",
 }
 
 
