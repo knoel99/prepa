@@ -1,5 +1,8 @@
 """Plafond du jour pour la clé OpenRouter unique du site.
 
+Les forfaits payants passent par la même clé et les mêmes compteurs.
+Au plafond, rien ne part : ce n'est pas un volume illimité.
+
 OpenRouter compte les modèles ``:free`` pour toute la clé : 20 requêtes par
 minute, 50 par jour, ou 1 000 par jour si la clé a au moins 10 crédits.
 Le throttle DRF reste par compte et par minute. Ici, deux compteurs en plus,

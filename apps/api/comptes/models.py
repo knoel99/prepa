@@ -136,6 +136,10 @@ class Abonnement(models.Model):
     statut = models.CharField(max_length=16, choices=STATUTS, default="aucun")
     stripe_customer_id = models.CharField(max_length=255, blank=True, default="")
     stripe_subscription_id = models.CharField(max_length=255, blank=True, default="")
+    # Vrai une fois qu'une clôture a été écrite par ce code (l'identifiant est
+    # dans AbonnementClos). Les lignes plus anciennes restent fausses : elles
+    # n'ont plus d'identifiant à comparer.
+    clos_enregistre = models.BooleanField(default=False)
     mis_a_jour_le = models.DateTimeField(auto_now=True)
 
     class Meta:
@@ -154,8 +158,27 @@ class Abonnement(models.Model):
         ]
 
 
+class AbonnementClos(models.Model):
+    """Abonnement Stripe terminé. Cet identifiant ne rouvre plus un forfait.
+
+    ``canceled`` et ``incomplete_expired`` sont définitifs : un nouvel achat
+    reçoit un autre ``sub_``. On garde l'identifiant ici parce que la ligne
+    ``Abonnement`` l'efface à la résiliation, pour pouvoir en porter un nouveau.
+    """
+
+    stripe_subscription_id = models.CharField(max_length=255, unique=True)
+    clos_le = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "auth_abonnement_clos"
+
+
 class EvenementStripe(models.Model):
-    """Événement déjà appliqué. Stripe réessaie : le même identifiant ne réécrit rien."""
+    """Événement déjà appliqué. Stripe réessaie : le même identifiant ne réécrit rien.
+
+    Deux identifiants distincts peuvent arriver dans le désordre. Empêcher
+    la réouverture d'un abonnement clos se fait dans ``AbonnementClos``.
+    """
 
     identifiant = models.CharField(max_length=255, unique=True)
     type = models.CharField(max_length=64, blank=True, default="")

@@ -13,6 +13,7 @@ import json
 import sys
 import time
 import urllib.error
+from datetime import datetime, timezone
 from email.message import Message
 from pathlib import Path
 from unittest.mock import patch
@@ -28,7 +29,7 @@ from rest_framework_simplejwt.tokens import AccessToken
 
 from comptes import stripe_reglages
 from comptes.abonnement import est_abonne, forfait_de
-from comptes.models import Abonnement, EvenementStripe
+from comptes.models import Abonnement, AbonnementClos, EvenementStripe
 from comptes.postgres import SCHEMA_AUTH, schema_pour_table
 from comptes.stripe_reglages import journaliser_mode, paiement_ouvert, verifier_cle
 
@@ -198,13 +199,16 @@ class CleEtImportTests(TestCase):
     def test_tables_dans_le_schema_auth(self):
         self.assertEqual(schema_pour_table("auth_abonnement"), SCHEMA_AUTH)
         self.assertEqual(schema_pour_table("auth_evenement_stripe"), SCHEMA_AUTH)
+        self.assertEqual(schema_pour_table("auth_abonnement_clos"), SCHEMA_AUTH)
         self.assertEqual(Abonnement._meta.db_table, "auth_abonnement")
         self.assertEqual(EvenementStripe._meta.db_table, "auth_evenement_stripe")
+        self.assertEqual(AbonnementClos._meta.db_table, "auth_abonnement_clos")
 
     def test_migration_reversible(self):
-        migration = MigrationLoader(connection).get_migration("comptes", "0005_abonnement")
-        self.assertTrue(migration.operations)
-        self.assertTrue(all(operation.reversible for operation in migration.operations))
+        for nom in ("0005_abonnement", "0006_abonnement_clos"):
+            migration = MigrationLoader(connection).get_migration("comptes", nom)
+            self.assertTrue(migration.operations)
+            self.assertTrue(all(operation.reversible for operation in migration.operations))
 
 
 class ReversibiliteMigrationTests(TransactionTestCase):
@@ -222,7 +226,7 @@ class ReversibiliteMigrationTests(TransactionTestCase):
             self.assertIn("auth_abonnement", tables)
             self.assertIn("auth_evenement_stripe", tables)
         finally:
-            MigrationExecutor(connection).migrate([("comptes", "0005_abonnement")])
+            MigrationExecutor(connection).migrate([("comptes", "0006_abonnement_clos")])
 
 
 class _ReponseHttp:
@@ -464,6 +468,64 @@ class WebhookTests(TestCase):
             password="phrase-de-passe-solide",
         )
 
+    def _session(self, subscription: str, identifiant: str, forfait: str = "pro") -> dict:
+        return evenement(
+            "checkout.session.completed",
+            {
+                "mode": "subscription",
+                "payment_status": "paid",
+                "client_reference_id": str(self.user.pk),
+                "customer": "cus_test_1",
+                "subscription": subscription,
+                "metadata": {"user_id": str(self.user.pk), "forfait": forfait},
+            },
+            identifiant=identifiant,
+        )
+
+    def _maj(self, subscription: str, identifiant: str, statut: str, prix: str) -> dict:
+        return evenement(
+            "customer.subscription.updated",
+            {
+                "id": subscription,
+                "customer": "cus_test_1",
+                "status": statut,
+                "metadata": {"user_id": str(self.user.pk), "forfait": "pro"},
+                "items": {"data": [{"price": {"id": prix}}]},
+            },
+            identifiant=identifiant,
+        )
+
+    def _facture(
+        self,
+        subscription: str,
+        identifiant: str,
+        raison: str = "subscription_cycle",
+        prix: str = "price_pro",
+    ) -> dict:
+        return evenement(
+            "invoice.paid",
+            {
+                "billing_reason": raison,
+                "customer": "cus_test_1",
+                "subscription": subscription,
+                "metadata": {"user_id": str(self.user.pk), "forfait": "pro"},
+                "lines": {"data": [{"price": {"id": prix}}]},
+            },
+            identifiant=identifiant,
+        )
+
+    def _suppression(self, subscription: str, identifiant: str) -> dict:
+        return evenement(
+            "customer.subscription.deleted",
+            {
+                "id": subscription,
+                "customer": "cus_test_1",
+                "status": "canceled",
+                "metadata": {"user_id": str(self.user.pk), "forfait": "pro"},
+            },
+            identifiant=identifiant,
+        )
+
     def _poster(self, corps: dict, *, signature: str | None = None, **extra):
         payload = json.dumps(corps, separators=(",", ":")).encode()
         entete = signer(payload) if signature is None else signature
@@ -678,6 +740,152 @@ class WebhookTests(TestCase):
         with patch("comptes.abonnement.a_la_confirmation_du_paiement") as accroche:
             self.assertEqual(self._poster(corps).status_code, 200)
         accroche.assert_called_once_with(
+            utilisateur_id=self.user.pk,
+            forfait="pro",
+            evenement="renouvellement",
+        )
+
+    def test_evenement_perime_apres_resiliation_ne_rouvre_pas(self):
+        with patch("comptes.abonnement.a_la_confirmation_du_paiement") as accroche:
+            creation = self._poster(self._session("sub_test_1", "evt_creation"))
+            self.assertEqual(creation.status_code, 200)
+            fin = self._poster(self._suppression("sub_test_1", "evt_fin"))
+            self.assertEqual(fin.status_code, 200)
+            self.assertEqual(accroche.call_count, 1)
+            facture_sans_id = self._facture("sub_test_1", "evt_paid_sans_id")
+            facture_sans_id["data"]["object"].pop("subscription")
+            perimes = (
+                self._maj("sub_test_1", "evt_actif_tardif", "active", "price_pro"),
+                self._maj("sub_test_1", "evt_impaye_tardif", "past_due", "price_pro"),
+                self._facture("sub_test_1", "evt_paid_tardif"),
+                self._facture("sub_test_1", "evt_paid_creation", "subscription_create"),
+                facture_sans_id,
+                self._session("sub_test_1", "evt_checkout_tardif"),
+            )
+            for corps in perimes:
+                self.assertEqual(self._poster(corps).status_code, 200)
+                ligne = Abonnement.objects.get(user=self.user)
+                self.assertEqual(ligne.forfait, "gratuit")
+                self.assertEqual(ligne.statut, "resilie")
+                self.assertEqual(ligne.stripe_subscription_id, "")
+                self.assertEqual(ligne.stripe_customer_id, "cus_test_1")
+                self.assertFalse(est_abonne(self.user))
+                self.assertEqual(accroche.call_count, 1)
+            self.assertTrue(
+                AbonnementClos.objects.filter(stripe_subscription_id="sub_test_1").exists()
+            )
+
+    def test_reabonnement_apres_resiliation(self):
+        with patch("comptes.abonnement.a_la_confirmation_du_paiement") as accroche:
+            creation = self._poster(self._session("sub_test_1", "evt_creation"))
+            self.assertEqual(creation.status_code, 200)
+            fin = self._poster(self._suppression("sub_test_1", "evt_fin"))
+            self.assertEqual(fin.status_code, 200)
+            # created antérieur à l'écriture locale de la résiliation : le
+            # webhook de clôture peut être traité après le nouvel achat.
+            reprise = self._session("sub_test_2", "evt_reprise", "max5")
+            reprise["created"] = int(datetime(2020, 1, 1, tzinfo=timezone.utc).timestamp())
+            self.assertEqual(self._poster(reprise).status_code, 200)
+            ligne = Abonnement.objects.get(user=self.user)
+            self.assertEqual(ligne.forfait, "max5")
+            self.assertEqual(ligne.statut, "actif")
+            self.assertEqual(ligne.stripe_subscription_id, "sub_test_2")
+            self.assertEqual(ligne.stripe_customer_id, "cus_test_1")
+            self.assertTrue(est_abonne(self.user))
+            accroche.assert_called_with(
+                utilisateur_id=self.user.pk,
+                forfait="max5",
+                evenement="creation",
+            )
+            self.assertEqual(accroche.call_count, 2)
+
+            for corps in (
+                self._maj("sub_test_1", "evt_actif_tardif", "active", "price_pro"),
+                self._facture("sub_test_1", "evt_paid_tardif"),
+                self._maj("sub_test_1", "evt_annule_tardif", "canceled", "price_pro"),
+            ):
+                self.assertEqual(self._poster(corps).status_code, 200)
+                ligne = Abonnement.objects.get(user=self.user)
+                self.assertEqual(ligne.forfait, "max5")
+                self.assertEqual(ligne.statut, "actif")
+                self.assertEqual(ligne.stripe_subscription_id, "sub_test_2")
+                self.assertTrue(est_abonne(self.user))
+                self.assertEqual(accroche.call_count, 2)
+
+            cycle = self._facture("sub_test_2", "evt_cycle_2", prix="price_max5")
+            self.assertEqual(self._poster(cycle).status_code, 200)
+            ligne = Abonnement.objects.get(user=self.user)
+            self.assertEqual(ligne.stripe_subscription_id, "sub_test_2")
+            self.assertEqual(ligne.forfait, "max5")
+            accroche.assert_called_with(
+                utilisateur_id=self.user.pk,
+                forfait="max5",
+                evenement="renouvellement",
+            )
+            self.assertFalse(
+                AbonnementClos.objects.filter(stripe_subscription_id="sub_test_2").exists()
+            )
+
+    def test_resiliation_anterieure_au_registre_ignore_le_perime(self):
+        """Résiliation déjà écrite sans identifiant : seul ``created`` départage.
+
+        Avant le registre, la ligne effaçait ``stripe_subscription_id``. Un
+        événement plus vieux que cette écriture ne rouvre pas. Un checkout
+        plus récent, autre identifiant, reste un réabonnement.
+        """
+        ligne = Abonnement.objects.create(
+            user=self.user,
+            forfait="gratuit",
+            statut="resilie",
+            stripe_customer_id="cus_test_1",
+            stripe_subscription_id="",
+        )
+        resilie_le = datetime(2024, 6, 1, tzinfo=timezone.utc)
+        Abonnement.objects.filter(pk=ligne.pk).update(mis_a_jour_le=resilie_le)
+        ancien = int(datetime(2024, 5, 1, tzinfo=timezone.utc).timestamp())
+        recent = int(datetime(2024, 7, 1, tzinfo=timezone.utc).timestamp())
+        with patch("comptes.abonnement.a_la_confirmation_du_paiement") as accroche:
+            actif = self._maj("sub_test_1", "evt_actif_ancien", "active", "price_pro")
+            actif["created"] = ancien
+            paye = self._facture("sub_test_1", "evt_paid_ancien")
+            paye["created"] = ancien
+            self.assertEqual(self._poster(actif).status_code, 200)
+            self.assertEqual(self._poster(paye).status_code, 200)
+            self.assertEqual(Abonnement.objects.get(user=self.user).statut, "resilie")
+            self.assertFalse(est_abonne(self.user))
+            accroche.assert_not_called()
+
+            reprise = self._session("sub_test_2", "evt_reprise", "max5")
+            reprise["created"] = recent
+            self.assertEqual(self._poster(reprise).status_code, 200)
+        ligne = Abonnement.objects.get(user=self.user)
+        self.assertEqual(ligne.forfait, "max5")
+        self.assertEqual(ligne.statut, "actif")
+        self.assertEqual(ligne.stripe_subscription_id, "sub_test_2")
+        accroche.assert_called_once_with(
+            utilisateur_id=self.user.pk,
+            forfait="max5",
+            evenement="creation",
+        )
+
+    def test_facture_ancienne_sur_abonnement_ouvert_confirme_le_renouvellement(self):
+        """Une facture plus ancienne qu'une mise à jour reste un paiement.
+
+        Comparer seulement ``created`` ferait sauter ce renouvellement : Stripe
+        émet souvent la facture avant ``customer.subscription.updated``.
+        """
+        with patch("comptes.abonnement.a_la_confirmation_du_paiement") as accroche:
+            creation = self._poster(self._session("sub_test_1", "evt_creation"))
+            self.assertEqual(creation.status_code, 200)
+            maj = self._maj("sub_test_1", "evt_periode", "active", "price_pro")
+            maj["created"] = 1_700_000_100
+            facture = self._facture("sub_test_1", "evt_cycle")
+            facture["created"] = 1_700_000_000
+            self.assertEqual(self._poster(maj).status_code, 200)
+            self.assertEqual(self._poster(facture).status_code, 200)
+        self.assertEqual(forfait_de(self.user), "pro")
+        self.assertEqual(Abonnement.objects.get(user=self.user).statut, "actif")
+        accroche.assert_called_with(
             utilisateur_id=self.user.pk,
             forfait="pro",
             evenement="renouvellement",
