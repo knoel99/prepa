@@ -5,7 +5,8 @@ import { cookies } from "next/headers";
 
 import { NOM_COOKIE } from "./cookie";
 import { entetesInternes, origineApi } from "./origine";
-import { effacerSessionApresRafraichissement, fetchAvecReprise } from "./reprise";
+import { issueDuRafraichissement } from "./rafraichissement";
+import { fetchAvecReprise } from "./reprise";
 
 const DUREE_SECONDES = 60 * 60 * 24;
 
@@ -155,7 +156,11 @@ export async function lireSessionPublique(): Promise<SessionPublique | null> {
   return { id: session.id, role: session.role, motDePasse: session.motDePasse };
 }
 
-async function rafraichir(session: SessionScellee): Promise<string | null> {
+type ResultatRafraichissement =
+  | { ok: true; access: string }
+  | { ok: false; effacer: boolean };
+
+async function rafraichir(session: SessionScellee): Promise<ResultatRafraichissement> {
   let reponse: Response;
   try {
     reponse = await fetchAvecReprise(`${origineApi()}/api/auth/jeton/rafraichir/`, {
@@ -165,32 +170,51 @@ async function rafraichir(session: SessionScellee): Promise<string | null> {
       cache: "no-store",
     }, { delaiMs: 20_000 });
   } catch {
-    return null;
+    return { ok: false, effacer: false };
   }
-  if (!reponse.ok) {
-    if (effacerSessionApresRafraichissement(reponse.status)) await effacerCookie();
-    return null;
-  }
-  const corps = (await reponse.json()) as { access?: string; refresh?: string };
-  if (!corps.access) {
-    await effacerCookie();
-    return null;
+  const issu = await issueDuRafraichissement(reponse);
+  if (!issu.ok) {
+    if (issu.effacer) await effacerCookie();
+    return { ok: false, effacer: issu.effacer };
   }
   await poserSession({
-    access: corps.access,
-    refresh: corps.refresh ?? session.refresh,
+    access: issu.access,
+    refresh: issu.refresh ?? session.refresh,
     motDePasse: session.motDePasse,
   });
-  return corps.access;
+  return { ok: true, access: issu.access };
+}
+
+export type MotifJeton = "absent" | "expire" | "indisponible";
+
+/**
+ * Jeton d'accès encore accepté, ou le motif du refus.
+ * `expire` : la session était là, le renouvellement est refusé.
+ */
+export async function jetonAccesOuMotif(): Promise<
+  { ok: true; access: string } | { ok: false; motif: MotifJeton }
+> {
+  const session = await lireSessionScellee();
+  if (!session) return { ok: false, motif: "absent" };
+  const margeMs = 15_000;
+  if (session.accessExp * 1000 > Date.now() + margeMs) return { ok: true, access: session.access };
+  const issu = await rafraichir(session);
+  if (issu.ok) return { ok: true, access: issu.access };
+  return { ok: false, motif: issu.effacer ? "expire" : "indisponible" };
 }
 
 /** Jeton d'accès encore accepté par Django, en rafraîchissant le cookie si besoin. */
 export async function jetonAcces(): Promise<string | null> {
+  const issu = await jetonAccesOuMotif();
+  return issu.ok ? issu.access : null;
+}
+
+/** Renouvelle même si l'accès en cookie paraît encore valable (refus 401 de l'API). */
+export async function rafraichirJeton(): Promise<string | null> {
   const session = await lireSessionScellee();
   if (!session) return null;
-  const margeMs = 15_000;
-  if (session.accessExp * 1000 > Date.now() + margeMs) return session.access;
-  return rafraichir(session);
+  const issu = await rafraichir(session);
+  return issu.ok ? issu.access : null;
 }
 
 /**
