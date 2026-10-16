@@ -3,17 +3,25 @@
 Pas d'appel réseau et pas de SDK : les vues vérifient la signature, puis
 appellent ``traiter``. L'accroche OpenRouter (#237) est appelée ici, après
 l'écriture, et seulement pour un paiement confirmé.
+
+Stripe ne garantit pas l'ordre des webhooks et réessaie plusieurs jours.
+Un abonnement clos (identifiant enregistré dans ``AbonnementClos``) n'est
+plus rouvert par un événement « active » ou « paid » qui le concerne.
+Un nouvel abonnement porte un autre identifiant. Si la résiliation date
+d'avant ce registre, on s'appuie sur ``created`` : plus vieux que la
+résiliation, l'événement est périmé ; plus récent, c'est un nouvel achat.
 """
 
 from __future__ import annotations
 
 import logging
+from datetime import datetime, timedelta, timezone
 
 from django.contrib.auth import get_user_model
 from django.db import transaction
 
 from .accroche_openrouter import a_la_confirmation_du_paiement
-from .models import Abonnement, EvenementStripe
+from .models import Abonnement, AbonnementClos, EvenementStripe
 from .stripe_reglages import FORFAITS_PAYANTS, forfait_du_prix
 
 log = logging.getLogger(__name__)
@@ -26,6 +34,9 @@ STATUT_RESILIE = "resilie"
 
 _STATUTS_OUVERTS = {STATUT_ACTIF, STATUT_IMPAYE}
 _RAISONS_FACTURE = {"subscription_cycle", "subscription_create", "subscription_update"}
+# ``created`` est en secondes. La marge couvre ce grain et un petit écart
+# d'horloge, pour une résiliation antérieure au registre seulement.
+_MARGE_ANTERIORITE = timedelta(seconds=5)
 
 
 def forfait_de(user) -> str:
@@ -105,12 +116,13 @@ def _identifiant(evenement: dict) -> str:
 def _appliquer(evenement: dict) -> None:
     type_evt = evenement.get("type")
     objet = _objet(evenement)
+    cree = _cree(evenement)
     if type_evt == "checkout.session.completed":
-        _checkout(objet)
+        _checkout(objet, cree)
     elif type_evt == "invoice.paid":
-        _facture(objet)
+        _facture(objet, cree)
     elif type_evt == "customer.subscription.updated":
-        _abonnement_maj(objet)
+        _abonnement_maj(objet, cree)
     elif type_evt == "customer.subscription.deleted":
         _abonnement_supprime(objet)
 
@@ -123,7 +135,15 @@ def _objet(evenement: dict) -> dict:
     return objet if isinstance(objet, dict) else {}
 
 
-def _checkout(session: dict) -> None:
+def _cree(evenement: dict) -> int | None:
+    """Horodatage Stripe (secondes), ou None s'il est absent."""
+    valeur = evenement.get("created")
+    if isinstance(valeur, bool) or not isinstance(valeur, int) or valeur < 0:
+        return None
+    return valeur
+
+
+def _checkout(session: dict, cree: int | None) -> None:
     if session.get("mode") != "subscription":
         return
     if session.get("payment_status") not in {"paid", "no_payment_required"}:
@@ -149,10 +169,11 @@ def _checkout(session: dict) -> None:
         customer_id=_identite(session.get("customer")),
         subscription_id=_identite(session.get("subscription")),
         accroche="" if deja else "creation",
+        evenement_cree=cree,
     )
 
 
-def _facture(facture: dict) -> None:
+def _facture(facture: dict, cree: int | None) -> None:
     raison = facture.get("billing_reason")
     if raison not in _RAISONS_FACTURE:
         return
@@ -184,10 +205,11 @@ def _facture(facture: dict) -> None:
         customer_id=customer_id,
         subscription_id=subscription_id or None,
         accroche=accroche,
+        evenement_cree=cree,
     )
 
 
-def _abonnement_maj(abonnement: dict) -> None:
+def _abonnement_maj(abonnement: dict, cree: int | None) -> None:
     customer_id = _identite(abonnement.get("customer"))
     subscription_id = _identite(abonnement.get("id"))
     user = _utilisateur(abonnement.get("metadata"), "", customer_id, subscription_id)
@@ -196,7 +218,7 @@ def _abonnement_maj(abonnement: dict) -> None:
         return
     statut_stripe = str(abonnement.get("status") or "")
     if statut_stripe in {"canceled", "incomplete_expired"}:
-        _resilier(user, customer_id)
+        _resilier(user, customer_id, subscription_id)
         return
     if statut_stripe == "incomplete":
         return
@@ -215,6 +237,7 @@ def _abonnement_maj(abonnement: dict) -> None:
             customer_id=customer_id,
             subscription_id=subscription_id or None,
             accroche="",
+            evenement_cree=cree,
         )
         return
     if statut_stripe not in {"active", "trialing"}:
@@ -235,6 +258,7 @@ def _abonnement_maj(abonnement: dict) -> None:
         customer_id=customer_id,
         subscription_id=subscription_id or None,
         accroche=accroche,
+        evenement_cree=cree,
     )
 
 
@@ -245,10 +269,28 @@ def _abonnement_supprime(abonnement: dict) -> None:
     if user is None:
         log.warning("Résiliation sans compte correspondant.")
         return
-    _resilier(user, customer_id)
+    _resilier(user, customer_id, subscription_id)
 
 
-def _resilier(user, customer_id: str) -> None:
+def _resilier(user, customer_id: str, subscription_id: str) -> None:
+    """Clôt cet identifiant Stripe, puis retire le forfait s'il est encore le sien.
+
+    Un événement de clôture en retard ne doit pas effacer un abonnement plus
+    récent déjà enregistré pour le même compte.
+    """
+    _verrouiller(user)
+    if subscription_id:
+        AbonnementClos.objects.get_or_create(stripe_subscription_id=subscription_id)
+    ligne = _ligne(user)
+    courant = ligne.stripe_subscription_id if ligne is not None else ""
+    if courant and courant != subscription_id:
+        log.info(
+            "Résiliation Stripe %s ignorée : le compte %s porte %s.",
+            subscription_id or "sans identifiant",
+            user.pk,
+            courant,
+        )
+        return
     _ecrire(
         user,
         forfait=FORFAIT_GRATUIT,
@@ -259,6 +301,52 @@ def _resilier(user, customer_id: str) -> None:
     )
 
 
+def _verrouiller(user) -> None:
+    """Sérialise les webhooks du compte. La ligne d'abonnement peut ne pas exister."""
+    pk = getattr(user, "pk", None)
+    if not pk:
+        return
+    get_user_model().objects.select_for_update().filter(pk=pk).first()
+
+
+def _ouverture_bloquee(user, subscription_id: str | None, cree: int | None) -> bool:
+    """Vrai si cette écriture payante rouvrirait un abonnement Stripe déjà clos.
+
+    L'identifiant clos est refusé même si un achat plus récent est en place :
+    l'événement ancien ne doit ni remplacer cet achat, ni relancer OpenRouter.
+    Un compte résilié sans identifiant dans l'événement ne se rouvre pas non plus.
+
+    Si la résiliation est antérieure à ce registre, l'identifiant n'est plus en
+    base. On compare alors ``created`` à l'heure de cette résiliation : un
+    événement plus vieux est périmé, un plus récent est un nouvel abonnement.
+    """
+    identifiant = (subscription_id or "").strip()
+    if identifiant and _abonnement_clos(identifiant):
+        return True
+    ligne = _ligne(user)
+    if ligne is None or ligne.statut != STATUT_RESILIE:
+        return False
+    if not identifiant:
+        return True
+    # Clôture écrite ici : l'identifiant inconnu est un nouvel abonnement.
+    # On ne le compare pas à l'heure locale, un webhook de résiliation peut
+    # être traité après la création du suivant.
+    if ligne.clos_enregistre:
+        return False
+    return _anterieur_a_la_resiliation(ligne, cree)
+
+
+def _anterieur_a_la_resiliation(ligne, cree: int | None) -> bool:
+    if cree is None or ligne.mis_a_jour_le is None:
+        return False
+    moment = datetime.fromtimestamp(cree, tz=timezone.utc)
+    return moment + _MARGE_ANTERIORITE <= ligne.mis_a_jour_le
+
+
+def _abonnement_clos(subscription_id: str) -> bool:
+    return AbonnementClos.objects.filter(stripe_subscription_id=subscription_id).exists()
+
+
 def _ecrire(
     user,
     *,
@@ -267,13 +355,31 @@ def _ecrire(
     customer_id: str,
     subscription_id: str | None,
     accroche: str,
+    evenement_cree: int | None = None,
 ) -> None:
     """``subscription_id`` vide efface l'abonnement. ``None`` le laisse en place.
 
     Sans accroche explicite, le passage à un forfait payant actif (ou d'un
     forfait payant à un autre) confirme quand même le paiement pour #237.
     Le renouvellement, lui, est passé par l'appelant : le forfait ne change pas.
+
+    Une écriture payante est abandonnée si l'identifiant Stripe est déjà clos,
+    si le compte est résilié sans identifiant dans l'événement, ou si la
+    résiliation est antérieure au registre et que ``created`` est plus vieux.
+    L'accroche OpenRouter n'est alors pas appelée.
     """
+    _verrouiller(user)
+    if (
+        forfait in FORFAITS_PAYANTS
+        and statut in _STATUTS_OUVERTS
+        and _ouverture_bloquee(user, subscription_id, evenement_cree)
+    ):
+        log.info(
+            "Abonnement Stripe %s clos : forfait inchangé pour le compte %s.",
+            (subscription_id or "").strip() or "sans identifiant",
+            user.pk,
+        )
+        return
     avant_forfait = forfait_de(user)
     avant_abonne = est_abonne(user)
     ligne, creee = Abonnement.objects.get_or_create(
@@ -283,6 +389,7 @@ def _ecrire(
             "statut": statut,
             "stripe_customer_id": customer_id,
             "stripe_subscription_id": subscription_id or "",
+            "clos_enregistre": statut == STATUT_RESILIE,
         },
     )
     if not creee:
@@ -292,6 +399,8 @@ def _ecrire(
             ligne.stripe_customer_id = customer_id
         if subscription_id is not None:
             ligne.stripe_subscription_id = subscription_id
+        if statut == STATUT_RESILIE:
+            ligne.clos_enregistre = True
         ligne.save()
     if not accroche and forfait in FORFAITS_PAYANTS and statut == STATUT_ACTIF:
         if not avant_abonne:
