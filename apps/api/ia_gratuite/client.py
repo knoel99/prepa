@@ -1,15 +1,24 @@
 """Client HTTP vers OpenRouter, sans SDK.
 
-La clé vient de ``OPENROUTER_API_KEY`` (environnement, sinon le ``.env`` de la
-racine). Un identifiant qui ne finit pas par ``:free`` est refusé avant tout
-appel. Sur 429, un second modèle ``:free`` est essayé une fois. Le corps lu
-est borné : la réponse ne peut pas gonfler le process.
+Une seule clé, ``OPENROUTER_API_KEY`` (environnement, sinon le ``.env`` de la
+racine), sert tous les forfaits. Le forfait du compte choisit le modèle :
+
+- ``BELLECOPIE_OPENROUTER_MODELE`` pour ``gratuit`` (suffixe ``:free`` obligatoire) ;
+- ``BELLECOPIE_OPENROUTER_MODELE_PRO``, ``_MAX5`` et ``_MAX20`` pour les forfaits
+  payants. Une variable vide laisse ce forfait sur le modèle ``:free`` du gratuit :
+  aucun identifiant payant n'est écrit dans le code.
+
+Sur 429, ou sur une erreur d'un modèle qui n'est pas ``:free``, le secours
+``BELLECOPIE_OPENROUTER_MODELE_SECOURS`` est essayé une fois. L'échec reste une
+erreur montrable. Le corps lu est borné : la réponse ne peut pas gonfler le process.
 """
 
 from __future__ import annotations
 
 import json
+import logging
 import os
+import re
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
@@ -19,6 +28,8 @@ from urllib.parse import urlsplit
 
 from django.conf import settings
 
+log = logging.getLogger(__name__)
+
 URL_DEFAUT = "https://openrouter.ai/api/v1/chat/completions"
 MODELE_DEFAUT = "google/gemma-4-31b-it:free"
 MODELE_SECOURS_DEFAUT = "nvidia/nemotron-3-super-120b-a12b:free"
@@ -27,6 +38,16 @@ _DELAI_SECONDES = 20
 # Au-delà, on abandonne : un modèle gratuit ne doit pas remplir la RAM.
 _PLAFOND_REPONSE = 64 * 1024
 _JETONS_DEFAUT = 1200
+_FORFAIT_GRATUIT = "gratuit"
+_FORFAITS = (_FORFAIT_GRATUIT, "pro", "max5", "max20")
+# Un seul endroit : forfait payant → variable d'environnement.
+_REGLAGES_PAYANTS = {
+    "pro": "BELLECOPIE_OPENROUTER_MODELE_PRO",
+    "max5": "BELLECOPIE_OPENROUTER_MODELE_MAX5",
+    "max20": "BELLECOPIE_OPENROUTER_MODELE_MAX20",
+}
+# fournisseur/modèle, suffixe facultatif. Pas d'espace, pas d'URL.
+_IDENTIFIANT = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,64}/[A-Za-z0-9][A-Za-z0-9._:-]{0,120}$")
 
 
 class IaGratuiteErreur(Exception):
@@ -105,13 +126,57 @@ def modele_gratuit(identifiant: str) -> str:
     return propre
 
 
+def _modele_ouvert(identifiant: str) -> str:
+    """Identifiant payant. La valeur refusée n'est pas recopiée : elle peut être n'importe quoi."""
+    propre = identifiant.strip()
+    if not _IDENTIFIANT.fullmatch(propre) or propre.endswith(_SUFFIXE):
+        raise ModeleRefuse("Modèle refusé : l'identifiant OpenRouter du forfait est invalide.")
+    return propre
+
+
+def modele_secours() -> str:
+    """Secours ``:free``. Validé même si l'appel n'aura pas à s'en servir."""
+    return modele_gratuit(reglage("BELLECOPIE_OPENROUTER_MODELE_SECOURS") or MODELE_SECOURS_DEFAUT)
+
+
+def _modele_gratuit_regle() -> str:
+    return modele_gratuit(reglage("BELLECOPIE_OPENROUTER_MODELE") or MODELE_DEFAUT)
+
+
 def modeles() -> tuple[str, str]:
-    """Paire (principal, secours). Les deux sont validés, même si la clé manque."""
-    principal = modele_gratuit(reglage("BELLECOPIE_OPENROUTER_MODELE") or MODELE_DEFAUT)
-    secours = modele_gratuit(
-        reglage("BELLECOPIE_OPENROUTER_MODELE_SECOURS") or MODELE_SECOURS_DEFAUT
-    )
-    return principal, secours
+    """Paire (principal gratuit, secours). Les deux sont validés, même si la clé manque."""
+    return _modele_gratuit_regle(), modele_secours()
+
+
+def modele_du_forfait(forfait: str) -> str:
+    """Modèle du forfait. Payant non réglé, ou forfait inconnu : le ``:free`` du gratuit.
+
+    Un compte gratuit ne lit pas les variables des forfaits payants.
+    """
+    if forfait in _REGLAGES_PAYANTS:
+        brut = reglage(_REGLAGES_PAYANTS[forfait])
+        if brut:
+            if brut.endswith(_SUFFIXE):
+                return modele_gratuit(brut)
+            return _modele_ouvert(brut)
+    return _modele_gratuit_regle()
+
+
+def forfait_du_compte(compte: str) -> str:
+    """Forfait enregistré. Absent, illisible ou hors grille : gratuit."""
+    identifiant = str(compte).strip()
+    if not identifiant.isdigit():
+        return _FORFAIT_GRATUIT
+    from comptes.abonnement import forfait_de
+    from django.contrib.auth import get_user_model
+
+    user = get_user_model().objects.filter(pk=int(identifiant)).first()
+    if user is None:
+        return _FORFAIT_GRATUIT
+    forfait = forfait_de(user)
+    if forfait not in _FORFAITS:
+        return _FORFAIT_GRATUIT
+    return forfait
 
 
 def disponible() -> bool:
@@ -199,7 +264,7 @@ def _texte_choix(document: object) -> str:
 
 def _un_appel(
     cle: str, modele: str, *, url: str, systeme: str, utilisateur: str, jetons: int
-) -> str:
+) -> tuple[str, dict]:
     corps = json.dumps(
         {
             "model": modele,
@@ -223,43 +288,93 @@ def _un_appel(
         document = json.loads(brut.decode())
     except (UnicodeError, json.JSONDecodeError) as exc:
         raise AppelInterrompu("Le modèle gratuit n'a pas abouti. Réessayez.") from exc
-    return _texte_choix(document)
+    usage = document.get("usage") if isinstance(document, dict) else None
+    return _texte_choix(document), usage if isinstance(usage, dict) else {}
+
+
+def _mesure(valeur: object) -> str:
+    """Nombre journalisable. Le reste, y compris un booléen, devient ``n/d``."""
+    if type(valeur) is int:
+        return str(valeur)
+    if type(valeur) is float and valeur == valeur and valeur not in {float("inf"), float("-inf")}:
+        return str(valeur)
+    return "n/d"
+
+
+def _journaliser(forfait: str, modele: str, usage: dict, *, repli: bool) -> None:
+    """Forfait, modèle, jetons, coût. Pas le texte, pas le compte, pas la clé."""
+    log.info(
+        "ia forfait=%s modele=%s jetons_entree=%s jetons_sortie=%s cout=%s repli=%s",
+        forfait,
+        modele,
+        _mesure(usage.get("prompt_tokens")),
+        _mesure(usage.get("completion_tokens")),
+        _mesure(usage.get("cost")),
+        "oui" if repli else "non",
+    )
+
+
+def _repli_voulu(modele: str, exc: Exception) -> bool:
+    """429 de n'importe quel modèle, ou toute erreur d'un modèle qui n'est pas ``:free``."""
+    if isinstance(exc, _QuotaInterne):
+        return True
+    return not modele.endswith(_SUFFIXE)
 
 
 def completer(
     *, systeme: str, utilisateur: str, compte: str, jetons: int = _JETONS_DEFAUT
 ) -> ReponseGratuite:
-    """Texte du modèle gratuit. Lève une ``IaGratuiteErreur`` montrable.
+    """Texte du modèle du forfait. Lève une ``IaGratuiteErreur`` montrable.
 
-    ``compte`` est l'identifiant du compte (le plafond du jour est global, le
-    quota est par compte). La réservation a lieu avant l'appel HTTP.
+    ``compte`` est l'identifiant du compte : il sert au quota du jour et à lire
+    le forfait. La réservation a lieu avant l'appel HTTP. Un modèle payant qui
+    échoue retombe sur le secours ``:free``, sans laisser passer une exception brute.
     """
     from ia_gratuite.quota import reserver, reserver_repli
 
     cle = reglage("OPENROUTER_API_KEY")
     if not cle:
         raise CleAbsente("La fonction n'est pas activée : la clé OpenRouter est absente.")
-    principal, secours = modeles()
+    forfait = forfait_du_compte(compte)
+    principal = modele_du_forfait(forfait)
+    secours = modele_secours()
+    if forfait == _FORFAIT_GRATUIT and not principal.endswith(_SUFFIXE):
+        raise ModeleRefuse(
+            "Modèle refusé : seul un identifiant OpenRouter terminé par :free est accepté."
+        )
     url = url_completion()
     reserver(compte)
-    try:
-        return ReponseGratuite(
-            texte=_un_appel(
-                cle, principal, url=url, systeme=systeme, utilisateur=utilisateur, jetons=jetons
-            ),
-            modele=principal,
+
+    def envoyer(modele: str) -> tuple[str, dict]:
+        return _un_appel(
+            cle, modele, url=url, systeme=systeme, utilisateur=utilisateur, jetons=jetons
         )
-    except _QuotaInterne:
-        pass
-    if secours == principal:
-        raise QuotaGratuit("Le modèle gratuit est saturé. Réessayez dans une minute.")
-    reserver_repli()
+
     try:
-        return ReponseGratuite(
-            texte=_un_appel(
-                cle, secours, url=url, systeme=systeme, utilisateur=utilisateur, jetons=jetons
-            ),
-            modele=secours,
+        texte, usage = envoyer(principal)
+    except (_QuotaInterne, AppelInterrompu) as exc:
+        if not _repli_voulu(principal, exc):
+            raise
+        if secours == principal:
+            if isinstance(exc, _QuotaInterne):
+                raise QuotaGratuit(
+                    "Le modèle gratuit est saturé. Réessayez dans une minute."
+                ) from exc
+            raise
+        log.info(
+            "ia forfait=%s modele=%s issue=%s",
+            forfait,
+            principal,
+            "429" if isinstance(exc, _QuotaInterne) else "erreur",
         )
-    except _QuotaInterne as exc:
-        raise QuotaGratuit("Le modèle gratuit est saturé. Réessayez dans une minute.") from exc
+        reserver_repli()
+        try:
+            texte, usage = envoyer(secours)
+        except _QuotaInterne as exc_secours:
+            raise QuotaGratuit(
+                "Le modèle gratuit est saturé. Réessayez dans une minute."
+            ) from exc_secours
+        _journaliser(forfait, secours, usage, repli=True)
+        return ReponseGratuite(texte=texte, modele=secours)
+    _journaliser(forfait, principal, usage, repli=False)
+    return ReponseGratuite(texte=texte, modele=principal)

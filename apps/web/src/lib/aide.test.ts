@@ -13,12 +13,17 @@ describe("demande d'aide", () => {
     assert.match(erreurAide("corrige", "Pourquoi ?", "I.2") ?? "", /numéro/);
   });
 
-  it("n'affiche que un modèle au suffixe :free", () => {
+  it("affiche un identifiant OpenRouter, gratuit ou payant", () => {
     assert.deepEqual(lireReponse({ reponse: "Le rang.", modele: "google/gemma-4-31b-it:free" }), {
       reponse: "Le rang.",
       modele: "google/gemma-4-31b-it:free",
     });
-    assert.equal(lireReponse({ reponse: "payant", modele: "openai/gpt-4o" }), null);
+    assert.deepEqual(lireReponse({ reponse: "payant", modele: "openai/gpt-4o" }), {
+      reponse: "payant",
+      modele: "openai/gpt-4o",
+    });
+    assert.equal(lireReponse({ reponse: "x", modele: "pas-de-slash" }), null);
+    assert.equal(lireReponse({ reponse: "x", modele: "openai/gpt 4" }), null);
     assert.equal(lireReponse({ reponse: " ", modele: "a:free" }), null);
     assert.equal(lireReponse(null), null);
   });
