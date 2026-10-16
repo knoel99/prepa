@@ -170,7 +170,8 @@ Ce que Render fournit (et qu'on utilise) :
 4. **Abonnement** : Stripe Checkout (mode subscription) + webhook signé
    (`checkout.session.completed`, `invoice.paid`, `customer.subscription.updated`,
    `customer.subscription.deleted`) → forfait du compte (`gratuit`, `pro`, `max5`,
-   `max20`). Mode test seulement. Le portail client sert à changer ou résilier.
+   `max20`). `STRIPE_MODE=test` par défaut ; `live` exige une clé, des prix et un
+   webhook live. Le portail client sert à changer ou résilier.
    `comptes.accroche_openrouter` est le point d'accroche de #237 (clé OpenRouter),
    non implémenté. La correction approfondie = paiement one-shot Stripe, versé au
    correcteur (Stripe Connect à terme).

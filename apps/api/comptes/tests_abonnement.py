@@ -12,7 +12,9 @@ import hmac
 import json
 import sys
 import time
+import urllib.error
 from datetime import datetime, timezone
+from email.message import Message
 from pathlib import Path
 from unittest.mock import patch
 
@@ -25,10 +27,11 @@ from django.test import Client, TestCase, TransactionTestCase, override_settings
 from rest_framework.test import APIClient
 from rest_framework_simplejwt.tokens import AccessToken
 
+from comptes import stripe_reglages
 from comptes.abonnement import est_abonne, forfait_de
 from comptes.models import Abonnement, AbonnementClos, EvenementStripe
 from comptes.postgres import SCHEMA_AUTH, schema_pour_table
-from comptes.stripe_reglages import paiement_ouvert, refuser_cle_live
+from comptes.stripe_reglages import journaliser_mode, paiement_ouvert, verifier_cle
 
 if "stripe" in sys.modules:  # le chargement des tests suit celui de Django
     raise RuntimeError(
@@ -113,12 +116,64 @@ def _sdk_faux():
 
 
 class CleEtImportTests(TestCase):
-    def test_cle_live_refusee_sans_la_reveler(self):
+    def test_quatre_combinaisons_de_mode(self):
+        combinaisons = (
+            ("test", "sk_test_ne_pas_afficher", False),
+            ("test", "  sk_live_ne_pas_afficher", True),
+            ("live", "sk_live_ne_pas_afficher", False),
+            ("live", "sk_test_ne_pas_afficher", True),
+        )
+        for mode, cle, refuse in combinaisons:
+            with self.subTest(mode=mode, refuse=refuse):
+                if refuse:
+                    with self.assertRaises(ImproperlyConfigured) as capture:
+                        verifier_cle(mode, cle)
+                    message = str(capture.exception)
+                    self.assertNotIn("ne_pas_afficher", message)
+                    self.assertIn(f"STRIPE_MODE={mode}", message)
+                else:
+                    self.assertEqual(verifier_cle(mode, cle), mode)
+                    with self.assertLogs("comptes.stripe_reglages", level="INFO") as journal:
+                        journaliser_mode(mode)
+                    rendu = "\n".join(journal.output)
+                    self.assertIn(f"Stripe : mode {mode}.", rendu)
+                    self.assertNotIn("ne_pas_afficher", rendu)
+                    self.assertNotIn("sk_", rendu)
+        self.assertEqual(verifier_cle("", ""), "test")
+        self.assertEqual(verifier_cle(None, None), "test")
         with self.assertRaises(ImproperlyConfigured) as capture:
-            refuser_cle_live("  sk_live_ne_pas_afficher")
+            verifier_cle("sk_live_ne_pas_afficher", "sk_live_ne_pas_afficher")
         self.assertNotIn("ne_pas_afficher", str(capture.exception))
-        refuser_cle_live("")
-        refuser_cle_live("sk_test_ok")
+
+    def test_paiement_ouvert_suit_les_quatre_combinaisons(self):
+        def lire(_identifiant, cle):
+            return {"livemode": str(cle).startswith("sk_live_")}
+
+        complet_test = {**REGLAGES, "STRIPE_MODE": "test"}
+        complet_live = {
+            **REGLAGES,
+            "STRIPE_MODE": "live",
+            "STRIPE_SECRET_KEY": "sk_live_clef",
+        }
+        stripe_reglages._cache_prix.clear()
+        stripe_reglages._echec_prix.clear()
+        with patch("comptes.stripe_reglages._lire_prix", side_effect=lire):
+            with override_settings(**complet_test):
+                self.assertTrue(paiement_ouvert())
+            with override_settings(**complet_live):
+                self.assertTrue(paiement_ouvert())
+            with override_settings(**{**REGLAGES, "STRIPE_MODE": "live"}):
+                self.assertFalse(paiement_ouvert())
+            croise = {**REGLAGES, "STRIPE_MODE": "test", "STRIPE_SECRET_KEY": "sk_live_clef"}
+            with override_settings(**croise):
+                self.assertFalse(paiement_ouvert())
+
+    def test_controle_prix_absent_du_demarrage(self):
+        racine = Path(__file__).resolve().parents[1]
+        for relatif in ("config/settings.py", "config/wsgi.py", "comptes/apps.py"):
+            texte = (racine / relatif).read_text()
+            self.assertNotIn("api.stripe.com", texte, relatif)
+            self.assertNotIn("_prix_conformes", texte, relatif)
 
     def test_sdk_absent_des_imports_de_module(self):
         racine = Path(__file__).resolve().parents[1]
@@ -174,6 +229,189 @@ class ReversibiliteMigrationTests(TransactionTestCase):
             MigrationExecutor(connection).migrate([("comptes", "0006_abonnement_clos")])
 
 
+class _ReponseHttp:
+    def __init__(self, corps: bytes, status: int = 200):
+        self.status = status
+        self._corps = corps
+
+    def read(self, _taille=-1):
+        return self._corps
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_args):
+        return False
+
+
+def _http_404(url: str) -> urllib.error.HTTPError:
+    return urllib.error.HTTPError(url, 404, "Not Found", Message(), None)
+
+
+@override_settings(**REGLAGES, STRIPE_MODE="test")
+class PrixHttpTests(TestCase):
+    def setUp(self):
+        stripe_reglages._cache_prix.clear()
+        stripe_reglages._echec_prix.clear()
+        self.client = APIClient()
+        self.user = User.objects.create_user(
+            username="ada@example.com",
+            email="ada@example.com",
+            password="phrase-de-passe-solide",
+        )
+        jeton = AccessToken.for_user(self.user)
+        self.client.credentials(HTTP_AUTHORIZATION=f"Bearer {jeton}")
+
+    def test_trois_prix_du_mode_puis_cache(self):
+        appels = []
+
+        def ouvrir(requete, timeout):
+            appels.append((requete.full_url, requete.get_header("Authorization"), timeout))
+            return _ReponseHttp(b'{"id":"price_x","livemode":false}')
+
+        with patch.object(stripe_reglages._ouvreur, "open", ouvrir):
+            self.assertTrue(paiement_ouvert())
+            self.assertEqual(self.client.get("/api/stripe/disponibilite/").json(), {"actif": True})
+            self.assertTrue(paiement_ouvert())
+        self.assertEqual(
+            [url for url, _auth, _delai in appels],
+            [
+                "https://api.stripe.com/v1/prices/price_pro",
+                "https://api.stripe.com/v1/prices/price_max5",
+                "https://api.stripe.com/v1/prices/price_max20",
+            ],
+        )
+        self.assertTrue(all(auth == "Bearer sk_test_clef" for _url, auth, _delai in appels))
+        delais = [delai for _url, _auth, delai in appels]
+        self.assertEqual(delais, [stripe_reglages._DELAI_PRIX_SECONDES] * 3)
+
+    def test_prix_live_en_mode_test_ferme_sans_500(self):
+        def ouvrir(requete, timeout):
+            del timeout
+            if requete.full_url.endswith("price_pro"):
+                return _ReponseHttp(b'{"livemode":true,"secret":"sk_test_clef"}')
+            return _ReponseHttp(b'{"livemode":false}')
+
+        with patch.object(stripe_reglages._ouvreur, "open", ouvrir):
+            with self.assertLogs("comptes.stripe_reglages", level="ERROR") as journal:
+                self.assertFalse(paiement_ouvert())
+            drapeau = self.client.get("/api/stripe/disponibilite/")
+            with patch("comptes.stripe_vues._sdk") as sdk:
+                checkout = self.client.post(
+                    "/api/auth/abonnement/checkout/",
+                    {"forfait": "pro"},
+                    format="json",
+                )
+        self.assertEqual(drapeau.status_code, 200)
+        self.assertEqual(drapeau.json(), {"actif": False})
+        self.assertEqual(checkout.status_code, 503)
+        sdk.assert_not_called()
+        texte = "\n".join(journal.output)
+        self.assertIn("STRIPE_PRICE_PRO", texte)
+        self.assertIn("mode test", texte)
+        self.assertNotIn("sk_test_clef", texte)
+        self.assertNotIn("price_pro", texte)
+
+    def test_prix_introuvable_nomme_la_variable(self):
+        def ouvrir(requete, timeout):
+            del timeout
+            if requete.full_url.endswith("price_max5"):
+                raise _http_404(requete.full_url)
+            return _ReponseHttp(b'{"livemode":false}')
+
+        with (
+            patch.object(stripe_reglages._ouvreur, "open", ouvrir),
+            self.assertLogs("comptes.stripe_reglages", level="ERROR") as journal,
+        ):
+            self.assertFalse(paiement_ouvert())
+            self.assertFalse(paiement_ouvert())
+        texte = "\n".join(journal.output)
+        self.assertIn("STRIPE_PRICE_MAX5", texte)
+        self.assertIn("introuvable", texte)
+        self.assertNotIn("sk_test_clef", texte)
+        self.assertEqual(texte.count("introuvable"), 1)
+        self.assertEqual(stripe_reglages._cache_prix, set())
+
+    def test_echec_retente_apres_une_minute_puis_succes_en_cache(self):
+        horloge = {"t": 1_000.0}
+        appels = []
+
+        def ouvrir(requete, timeout):
+            del timeout
+            appels.append(requete.full_url)
+            if len(appels) == 1:
+                raise TimeoutError
+            return _ReponseHttp(b'{"livemode":false}')
+
+        with (
+            patch.object(stripe_reglages._ouvreur, "open", ouvrir),
+            patch("comptes.stripe_reglages.time.monotonic", lambda: horloge["t"]),
+            self.assertLogs("comptes.stripe_reglages", level="ERROR") as journal,
+        ):
+            self.assertFalse(paiement_ouvert())
+            self.assertFalse(paiement_ouvert())
+            self.assertEqual(len(appels), 1)
+            horloge["t"] += stripe_reglages._REPRISE_PRIX_SECONDES - 1
+            self.assertFalse(paiement_ouvert())
+            self.assertEqual(len(appels), 1)
+            horloge["t"] += 1
+            self.assertTrue(paiement_ouvert())
+            self.assertTrue(paiement_ouvert())
+        self.assertEqual(len(appels), 4)
+        self.assertEqual(len(stripe_reglages._cache_prix), 1)
+        self.assertEqual(stripe_reglages._echec_prix, {})
+        self.assertNotIn("sk_", "\n".join(journal.output))
+
+    def test_delai_depasse_ferme_sans_500(self):
+        def ouvrir(_requete, _timeout):
+            raise TimeoutError
+
+        with patch.object(stripe_reglages._ouvreur, "open", ouvrir):
+            with self.assertLogs("comptes.stripe_reglages", level="ERROR") as journal:
+                self.assertFalse(paiement_ouvert())
+            drapeau = self.client.get("/api/stripe/disponibilite/")
+        self.assertEqual(drapeau.status_code, 200)
+        self.assertEqual(drapeau.json(), {"actif": False})
+        texte = "\n".join(journal.output)
+        self.assertIn("STRIPE_PRICE_PRO", texte)
+        self.assertIn("impossible", texte)
+        self.assertNotIn("sk_", texte)
+
+    def test_mode_live_exige_livemode(self):
+        appels = []
+
+        def ouvrir(requete, timeout):
+            del timeout
+            appels.append(requete.get_header("Authorization"))
+            return _ReponseHttp(b'{"livemode":true}')
+
+        live = {**REGLAGES, "STRIPE_MODE": "live", "STRIPE_SECRET_KEY": "sk_live_clef"}
+        with (
+            override_settings(**live),
+            patch.object(stripe_reglages._ouvreur, "open", ouvrir),
+        ):
+            self.assertTrue(paiement_ouvert())
+        self.assertEqual(appels, ["Bearer sk_live_clef"] * 3)
+
+    def test_identifiant_illisible_sans_reseau(self):
+        with (
+            patch.object(stripe_reglages._ouvreur, "open") as ouvrir,
+            override_settings(STRIPE_PRICE_PRO="sk_test_clef"),
+            self.assertLogs("comptes.stripe_reglages", level="ERROR") as journal,
+        ):
+            self.assertFalse(paiement_ouvert())
+        ouvrir.assert_not_called()
+        texte = "\n".join(journal.output)
+        self.assertIn("STRIPE_PRICE_PRO", texte)
+        self.assertNotIn("sk_test_clef", texte)
+
+    def test_redirection_non_suivie(self):
+        gestionnaire = stripe_reglages._SansRedirection()
+        self.assertIsNone(
+            gestionnaire.redirect_request(None, None, 302, "", None, "https://ailleurs")
+        )
+
+
 @override_settings(**FERME)
 class PaiementFermeTests(TestCase):
     def setUp(self):
@@ -214,8 +452,10 @@ class PaiementFermeTests(TestCase):
         sdk.assert_not_called()
 
     def test_jeu_incomplet(self):
-        with override_settings(STRIPE_SECRET_KEY="sk_test_clef", STRIPE_PRICE_PRO="price_pro"):
+        reglage = override_settings(STRIPE_SECRET_KEY="sk_test_clef", STRIPE_PRICE_PRO="price_pro")
+        with patch("comptes.stripe_reglages._ouvreur.open") as ouvrir, reglage:
             self.assertFalse(paiement_ouvert())
+        ouvrir.assert_not_called()
 
 
 @override_settings(**REGLAGES)
@@ -446,6 +686,39 @@ class WebhookTests(TestCase):
             self.assertEqual(forfait_de(self.user), "gratuit")
             accroche.assert_not_called()
 
+    @override_settings(STRIPE_MODE="live", STRIPE_SECRET_KEY="sk_live_clef")
+    def test_mode_live_applique_levenement_live(self):
+        with patch("comptes.abonnement.a_la_confirmation_du_paiement") as accroche:
+            live = evenement(
+                "checkout.session.completed",
+                {
+                    "mode": "subscription",
+                    "payment_status": "paid",
+                    "metadata": {"user_id": str(self.user.pk), "forfait": "pro"},
+                    "customer": "cus_live_1",
+                    "subscription": "sub_live_1",
+                },
+                identifiant="evt_live_ok",
+                live=True,
+            )
+            self.assertEqual(self._poster(live).status_code, 200)
+            self.assertEqual(forfait_de(self.user), "pro")
+            accroche.assert_called_once()
+            essai = evenement(
+                "checkout.session.completed",
+                {
+                    "mode": "subscription",
+                    "payment_status": "paid",
+                    "metadata": {"user_id": str(self.user.pk), "forfait": "max20"},
+                    "customer": "cus_test_1",
+                    "subscription": "sub_test_1",
+                },
+                identifiant="evt_test_ignore",
+            )
+            self.assertEqual(self._poster(essai).status_code, 200)
+            self.assertEqual(forfait_de(self.user), "pro")
+            self.assertEqual(accroche.call_count, 1)
+
     def test_facture_nouvelle_forme(self):
         Abonnement.objects.create(
             user=self.user,
@@ -658,6 +931,11 @@ class CheckoutTests(TestCase):
         self.client.credentials(HTTP_AUTHORIZATION=f"Bearer {jeton}")
         _FauxStripe.checkout_params = None
         _FauxStripe.portail_params = None
+        stripe_reglages._cache_prix.clear()
+        stripe_reglages._echec_prix.clear()
+        lecture = patch("comptes.stripe_reglages._lire_prix", return_value={"livemode": False})
+        lecture.start()
+        self.addCleanup(lecture.stop)
 
     def test_checkout_abonnement_puis_portail(self):
         self.assertTrue(paiement_ouvert())

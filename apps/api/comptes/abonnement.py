@@ -78,6 +78,21 @@ def abonnement_en_cours(user) -> bool:
     return ligne.statut in _STATUTS_OUVERTS
 
 
+def _hors_mode(evenement: dict) -> bool:
+    """Vrai si l'événement n'est pas du mode configuré.
+
+    En ``test``, un événement live est ignoré. En ``live``, un événement de
+    test (ou sans ``livemode``) est ignoré.
+    """
+    from django.conf import settings
+
+    live = evenement.get("livemode") is True
+    mode = (getattr(settings, "STRIPE_MODE", "test") or "test").strip().lower()
+    if mode == "live":
+        return not live
+    return live
+
+
 def traiter(evenement: dict) -> None:
     """Applique l'événement. Un identifiant déjà vu ne réécrit rien."""
     if not isinstance(evenement, dict):
@@ -85,8 +100,8 @@ def traiter(evenement: dict) -> None:
     identifiant = _identifiant(evenement)
     if not identifiant:
         raise ValueError("Événement sans identifiant.")
-    if evenement.get("livemode") is True:
-        log.warning("Événement Stripe live ignoré (%s).", evenement.get("type"))
+    if _hors_mode(evenement):
+        log.warning("Événement Stripe ignoré : hors du mode configuré (%s).", _type(evenement))
         EvenementStripe.objects.get_or_create(
             identifiant=identifiant,
             defaults={"type": _type(evenement)},
