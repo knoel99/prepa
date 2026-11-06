@@ -8,6 +8,7 @@ import { corrigeOuvert, hrefCorrige, libelleCorrige, modeAffichageCopies } from 
 import {
   LIBELLES_MODE,
   MODES_CORRIGE,
+  USAGE_MODE_CORRIGE,
   aDesCorrigesPublies,
   copiesOrigine,
   corrigesPublies,
@@ -307,13 +308,6 @@ export function EpreuveTabs({
   );
 }
 
-/** Phrase d'usage sous la bascule (docs/CORRIGES.md, « Pourquoi deux corrigés »). */
-const USAGE_MODE = {
-  brut: "Réponses complètes dans la numérotation du sujet : pour vérifier et s'autocorriger.",
-  guide:
-    "Cherchez d'abord seul. En cas de blocage, ouvrez une indication, réessayez, puis seulement la solution.",
-} as const;
-
 /**
  * Onglet Corrigé à deux modes : bascule segmentée Brut | Guidé
  * (`?doc=corrige&mode=brut|guide`, `brut` par défaut). Un mode absent
@@ -362,7 +356,7 @@ function CorrigesPublies({
             ),
           )}
         </div>
-        <p className="bascule-corrige__usage">{USAGE_MODE[mode]}</p>
+        <p className="bascule-corrige__usage">{USAGE_MODE_CORRIGE[mode]}</p>
       </div>
       <DocumentOuPdf
         key={mode}

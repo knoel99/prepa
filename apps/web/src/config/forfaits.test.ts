@@ -10,6 +10,7 @@ import {
   nomForfait,
   normaliserForfait,
   pageTarifs,
+  prixMinimumPayant,
   quotasNonAffiches,
   reponseMoyensPaiement,
   type CarteTarif,
@@ -54,6 +55,12 @@ describe("affichage d'un prix", () => {
     assert.equal(formaterPrix(100), "1 €");
     assert.equal(formaterPrix(1), "0,01 €");
     assert.equal(formaterPrix(1234), "12,34 €");
+  });
+
+  it("donne le prix payant le plus bas, pour l'accueil", () => {
+    assert.equal(prixMinimumPayant(), "4,99 €");
+    const payants = pageTarifs().cartes.filter((carte) => carte.periode !== null);
+    assert.ok(payants.some((carte) => carte.prix === prixMinimumPayant()));
   });
 });
 

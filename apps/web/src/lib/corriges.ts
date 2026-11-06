@@ -13,6 +13,16 @@ export const MODES_CORRIGE: readonly ModeCorrige[] = ["brut", "guide"];
 
 export const LIBELLES_MODE: Record<ModeCorrige, string> = { brut: "Brut", guide: "Guidé" };
 
+/**
+ * Phrase d'usage sous la bascule (docs/CORRIGES.md, « Pourquoi deux corrigés »).
+ * Partagée par la fiche (`EpreuveTabs`) et l'accueil (consigne du spécimen).
+ */
+export const USAGE_MODE_CORRIGE = {
+  brut: "Réponses complètes dans la numérotation du sujet : pour vérifier et s'autocorriger.",
+  guide:
+    "Cherchez d'abord seul. En cas de blocage, ouvrez une indication, réessayez, puis seulement la solution.",
+} as const satisfies Record<ModeCorrige, string>;
+
 type AvecNature = Pick<CopieDetail, "avec_rapport_jury" | "contenu"> & { nature?: NatureCopie };
 
 export function natureDe(copie: { nature?: NatureCopie }): NatureCopie {

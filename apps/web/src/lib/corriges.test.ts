@@ -1,7 +1,14 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { aDesCorrigesPublies, copiesOrigine, corrigesPublies, hrefModeCorrige, modeCorrige } from "./corriges.ts";
+import {
+  USAGE_MODE_CORRIGE,
+  aDesCorrigesPublies,
+  copiesOrigine,
+  corrigesPublies,
+  hrefModeCorrige,
+  modeCorrige,
+} from "./corriges.ts";
 import { ongletActif, ongletDisponible } from "./onglets.ts";
 import { dispoListe } from "./seo.ts";
 import type { CopieDetail, EpreuveList, NatureCopie } from "./types.ts";
@@ -83,5 +90,15 @@ describe("corrigés publiés", () => {
       nb_copies: 1,
     } as unknown as EpreuveList;
     assert.deepEqual(dispoListe(ligne), { sujet: false, rapport: false, corrige: true, copie: false });
+  });
+});
+
+describe("phrase d'usage des deux corrigés", () => {
+  it("garde les textes de la bascule, partagés avec l'accueil", () => {
+    assert.deepEqual(USAGE_MODE_CORRIGE, {
+      brut: "Réponses complètes dans la numérotation du sujet : pour vérifier et s'autocorriger.",
+      guide:
+        "Cherchez d'abord seul. En cas de blocage, ouvrez une indication, réessayez, puis seulement la solution.",
+    });
   });
 });

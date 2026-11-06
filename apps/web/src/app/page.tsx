@@ -2,38 +2,61 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { permanentRedirect } from "next/navigation";
 
-import { pageTarifs } from "@/config/forfaits";
-import { listerEpreuves } from "@/lib/api";
+import { IconeCoche, IconeFleche, IconeUsage } from "@/components/IconesAccueil";
+import { JsonLd } from "@/components/JsonLd";
+import { Pastille } from "@/components/Pastille";
+import { SpecimenCorrige } from "@/components/SpecimenCorrige";
+import { prixMinimumPayant } from "@/config/forfaits";
+import { paiementOuvert } from "@/lib/abonnement";
 import {
-  DETAIL_APPEL,
-  ETAPES_ACCUEIL,
+  CHAPO_ACCUEIL,
+  HORS_LIGNE_RECENTES,
   HREF_CATALOGUE,
   HREF_FORFAITS,
   HREF_INSCRIPTION,
+  LEAD_METHODE,
+  LEGENDE_SORTIE,
   LIBELLE_CATALOGUE,
   LIBELLE_CTA,
-  LIBELLE_FORFAITS,
-  LIENS_PIED,
-  POINTS_ACCUEIL,
-  QUESTIONS_ACCUEIL,
-  SURTITRE_ACCUEIL,
+  LIBELLE_LECTURE,
+  LIBELLE_TARIFS,
+  LIMITES_ACCUEIL,
+  MICRO_CTA,
+  MODES_ACCUEIL,
+  NOTE_MODES,
+  PASTILLE_SORTIE,
+  REPERES_ACCUEIL,
+  SOURCES_CORRIGE,
   TITRE_ACCUEIL,
   TITRE_APPEL,
+  TITRE_COMPTE,
+  TITRE_LIMITES,
+  TITRE_METHODE,
+  TITRE_QUESTIONS,
+  TITRE_RECENTES,
+  TITRE_SORTIE,
+  VIDE_RECENTES,
   apercuEpreuves,
-  sousTitreAccueil,
+  detailAppel,
+  epreuveAvecGuide,
+  leadCompte,
+  lienSpecimen,
+  phraseTarifsAccueil,
+  piecesEpreuve,
+  questionsAccueil,
+  surtitreAccueil,
+  usagesCompte,
+  type EtatAccueil,
 } from "@/lib/accueil";
-import { cibleAncienCatalogue } from "@/lib/filtres";
+import { aideActive } from "@/lib/aideServeur";
+import { listerEpreuves } from "@/lib/api";
+import { HREF_INSCRIPTION_ENTRAINEMENT } from "@/lib/apercuEntrainement";
 import { libelleBanque } from "@/lib/banques";
+import { cibleAncienCatalogue } from "@/lib/filtres";
 import { libelleFiliere } from "@/lib/filieres";
 import { libelleMatiere } from "@/lib/libelleMatiere";
-import {
-  DESCRIPTION_SITE,
-  donneesOrganisation,
-  IMAGE_ACCUEIL_META,
-  metaPage,
-} from "@/lib/seo";
-import type { EpreuveList } from "@/lib/types";
-import { JsonLd } from "@/components/JsonLd";
+import { DESCRIPTION_SITE, donneesOrganisation, IMAGE_ACCUEIL_META, metaPage } from "@/lib/seo";
+import { lireSpecimen } from "@/lib/specimenCorrige";
 
 export const metadata: Metadata = metaPage({
   titre: "La Belle Copie",
@@ -52,91 +75,86 @@ export default async function Accueil({
   const ancienne = cibleAncienCatalogue(sp);
   if (ancienne) permanentRedirect(ancienne);
 
-  let nombre: number | null = null;
-  let apercu: EpreuveList[] = [];
-  let horsLigne = false;
-  try {
-    // Première page : le `count` est l'effectif du catalogue, sans tout charger.
-    const page = await listerEpreuves();
-    nombre = Number.isInteger(page.count) ? page.count : null;
-    apercu = apercuEpreuves(page.results);
-  } catch {
-    horsLigne = true;
-    nombre = null;
-  }
-  const sousTitre = nombre === null ? null : sousTitreAccueil(nombre);
-  const offre = pageTarifs();
+  // Un seul appel au catalogue (première page, triée -annee) ; les drapeaux retombent à false.
+  const [page, ouvert, entrainementActif] = await Promise.all([
+    listerEpreuves().catch(() => null),
+    paiementOuvert(),
+    aideActive(),
+  ]);
+  const horsLigne = page === null;
+  const nombre = page && Number.isInteger(page.count) ? page.count : null;
+  const recentes = page ? apercuEpreuves(page.results) : [];
+  const guide = page ? epreuveAvecGuide(page.results) : null;
+  const specimen = lireSpecimen();
+  const etat: EtatAccueil = { paiementOuvert: ouvert, entrainementActif };
 
   return (
-    <div className="cadre landing">
+    <div className="cadre accueil">
       <JsonLd data={donneesOrganisation()} />
-      <section className="landing__hero surface" aria-labelledby="accroche">
-        <p className="landing__sur">{SURTITRE_ACCUEIL}</p>
-        <h1 id="accroche" className="landing__titre">
-          {TITRE_ACCUEIL}
-        </h1>
-        {sousTitre ? <p className="landing__sous">{sousTitre}</p> : null}
-        <div className="landing__ctas">
-          <Link href={HREF_INSCRIPTION} prefetch={false} className="capsule landing__cta">
-            {LIBELLE_CTA}
-          </Link>
-          <Link href={HREF_FORFAITS} className="lien landing__forfait">
-            {LIBELLE_FORFAITS}
-          </Link>
+
+      <section
+        className={specimen ? "accueil__hero" : "accueil__hero accueil__hero--seul"}
+        aria-labelledby="accroche"
+      >
+        <div className="accueil__accroche">
+          <p className="accueil__sur">{surtitreAccueil(nombre)}</p>
+          <h1 id="accroche" className="accueil__titre">
+            {TITRE_ACCUEIL}
+          </h1>
+          <p className="accueil__chapo">{CHAPO_ACCUEIL}</p>
+          <div className="accueil__actions">
+            <Link href={HREF_CATALOGUE} className="capsule accueil__cta">
+              {LIBELLE_LECTURE}
+            </Link>
+            <Link
+              href={HREF_INSCRIPTION}
+              prefetch={false}
+              className="bouton accueil__cta accueil__cta--inscription"
+            >
+              {LIBELLE_CTA}
+            </Link>
+          </div>
+          <ul className="accueil__reperes" role="list">
+            {REPERES_ACCUEIL.map((texte) => (
+              <li key={texte}>
+                <IconeCoche />
+                {texte}
+              </li>
+            ))}
+          </ul>
         </div>
+        {specimen ? <SpecimenCorrige specimen={specimen} lien={lienSpecimen(guide)} /> : null}
       </section>
 
-      <section aria-labelledby="benefices">
-        <h2 id="benefices" className="titre-section">
-          Ce que vous y trouvez
-        </h2>
-        <ul className="landing__grille">
-          {POINTS_ACCUEIL.map((point) => (
-            <li key={point.titre}>
-              <b>{point.titre}</b>
-              <span>{point.detail}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section aria-labelledby="methode">
-        <h2 id="methode" className="titre-section">
-          Comment ça marche
-        </h2>
-        <ol className="landing__etapes">
-          {ETAPES_ACCUEIL.map((etape) => (
-            <li key={etape.titre}>
-              <b>{etape.titre}</b>
-              <span>{etape.detail}</span>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section aria-labelledby="apercu">
-        <div className="landing__entete">
-          <h2 id="apercu" className="titre-section">
-            Quelques épreuves
+      <section className="accueil__bloc" aria-labelledby="recentes">
+        <div className="accueil__tete">
+          <h2 id="recentes" className="accueil__h2">
+            {TITRE_RECENTES}
           </h2>
-          <Link href={HREF_CATALOGUE} className="lien">
+          <Link href={HREF_CATALOGUE} className="lien accueil__lien">
             {LIBELLE_CATALOGUE}
           </Link>
         </div>
         {horsLigne ? (
-          <p className="texte-aide">
-            Le catalogue n&apos;a pas répondu. La liste reste sur la page des épreuves.
-          </p>
-        ) : apercu.length === 0 ? (
-          <p className="texte-aide">Aucune épreuve n&apos;est publiée pour le moment.</p>
+          <p className="texte-aide accueil__message">{HORS_LIGNE_RECENTES}</p>
+        ) : recentes.length === 0 ? (
+          <p className="texte-aide accueil__message">{VIDE_RECENTES}</p>
         ) : (
-          <ul className="landing__apercu">
-            {apercu.map((ep) => (
+          <ul className="accueil__fiches" role="list">
+            {recentes.map((ep) => (
               <li key={ep.slug}>
-                <Link href={`/epreuves/${ep.slug}`} className="landing__fiche surface">
-                  <span className="landing__fiche-titre">{libelleMatiere(ep.matiere)}</span>
-                  <span className="landing__fiche-meta">
+                <Link href={`/epreuves/${ep.slug}`} className="accueil__fiche">
+                  <span className="accueil__fiche-titre">{libelleMatiere(ep.matiere)}</span>
+                  <IconeFleche className="accueil__fiche-fleche" />
+                  <span className="accueil__fiche-meta">
                     {libelleBanque(ep.concours)} · {libelleFiliere(ep.filiere)} · {ep.annee}
+                  </span>
+                  <span className="accueil__fiche-pieces">
+                    {piecesEpreuve(ep).map((p) => (
+                      <Pastille key={p.libelle} ton={p.ton}>
+                        {p.libelle}
+                      </Pastille>
+                    ))}
                   </span>
                 </Link>
               </li>
@@ -145,71 +163,137 @@ export default async function Accueil({
         )}
       </section>
 
-      <section aria-labelledby="forfaits">
-        <div className="landing__entete">
-          <h2 id="forfaits" className="titre-section">
-            Forfaits
-          </h2>
-          <Link href={HREF_FORFAITS} className="lien">
-            {LIBELLE_FORFAITS}
-          </Link>
-        </div>
-        <p className="landing__sous">{offre.phrase}</p>
-        <div className="grille-forfaits">
-          {offre.cartes.map((carte) => (
-            <article
-              key={carte.id}
-              className={carte.misEnAvant ? "forfait forfait--avant" : "forfait"}
-            >
-              <h3 className="titre-section">{carte.nom}</h3>
-              <p className="forfait__prix">
-                {carte.prix}
-                {carte.periode ? <span className="forfait__periode"> {carte.periode}</span> : null}
-              </p>
-              <p className="texte-aide m-0">{carte.ligne}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section aria-labelledby="questions">
-        <h2 id="questions" className="titre-section">
-          Questions
+      <section className="accueil__bloc" id="methode" aria-labelledby="methode-titre">
+        <h2 id="methode-titre" className="accueil__h2">
+          {TITRE_METHODE}
         </h2>
-        <dl className="landing__faq">
-          {QUESTIONS_ACCUEIL.map((question) => (
-            <div key={question.question}>
-              <dt>{question.question}</dt>
-              <dd>{question.reponse}</dd>
+        <p className="accueil__lead">{LEAD_METHODE}</p>
+        <div className="flux">
+          <div className="flux__sources">
+            {SOURCES_CORRIGE.map((groupe) => (
+              <div key={groupe.id} className="flux__groupe">
+                <p className="flux__legende">{groupe.legende}</p>
+                <ul className="flux__entrees" role="list">
+                  {groupe.pieces.map((p) => (
+                    <li
+                      key={p.id}
+                      className={p.id === "rapport" ? "flux__piece flux__piece--jury" : "flux__piece"}
+                    >
+                      <h3 className="flux__titre">{p.titre}</h3>
+                      <p className="flux__texte">{p.detail}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <div className="flux__fleche" aria-hidden="true">
+            <IconeFleche />
+          </div>
+          <div className="flux__groupe flux__groupe--sortie">
+            <p className="flux__legende">{LEGENDE_SORTIE}</p>
+            <div className="flux__piece flux__piece--ia">
+              <div className="flux__haut">
+                <h3 className="flux__titre">{TITRE_SORTIE}</h3>
+                <Pastille ton="ia">{PASTILLE_SORTIE}</Pastille>
+              </div>
+              <dl className="flux__modes">
+                {MODES_ACCUEIL.map((m) => (
+                  <div key={m.mode}>
+                    <dt>{m.mode}</dt>
+                    <dd>{m.detail}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="flux__note">{NOTE_MODES}</p>
             </div>
-          ))}
-        </dl>
-      </section>
-
-      <section className="landing__appel surface" aria-labelledby="appel">
-        <h2 id="appel" className="titre-section">
-          {TITRE_APPEL}
-        </h2>
-        <p className="landing__sous">{DETAIL_APPEL}</p>
-        <Link href={HREF_INSCRIPTION} prefetch={false} className="capsule landing__cta">
-          {LIBELLE_CTA}
-        </Link>
-      </section>
-
-      <footer className="landing__pied">
-        <Link href="/" className="landing__pied-marque">
-          La Belle Copie
-        </Link>
-        <nav aria-label="Pied de page">
-          <ul>
-            {LIENS_PIED.map((lien) => (
-              <li key={lien.href}>
-                <Link href={lien.href}>{lien.libelle}</Link>
+          </div>
+        </div>
+        <aside className="limites" aria-labelledby="limites-titre">
+          <h3 id="limites-titre" className="limites__titre">
+            {TITRE_LIMITES}
+          </h3>
+          <ul className="limites__liste" role="list">
+            {LIMITES_ACCUEIL.map((l) => (
+              <li key={l.titre}>
+                <b>{l.titre}</b> {l.detail}
               </li>
             ))}
           </ul>
-        </nav>
-      </footer>
+        </aside>
+      </section>
+
+      <section className="accueil__bloc accueil__compte" aria-labelledby="compte">
+        <div className="accueil__compte-tete">
+          <h2 id="compte" className="accueil__h2">
+            {TITRE_COMPTE}
+          </h2>
+          <p className="accueil__lead">{leadCompte(etat)}</p>
+        </div>
+        <ul className="usages" role="list">
+          {usagesCompte(etat).map((u) => (
+            <li key={u.id} className="usages__item">
+              <IconeUsage id={u.id} className="usages__icone" />
+              <h3 className="usages__titre">{u.titre}</h3>
+              <p className="usages__texte">{u.detail}</p>
+              {u.lien ? (
+                <Link href={u.lien.href} className="lien usages__lien">
+                  {u.lien.libelle}
+                </Link>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+        <div className="accueil__compte-action">
+          <div className="accueil__actions">
+            <Link
+              href={etat.entrainementActif ? HREF_INSCRIPTION_ENTRAINEMENT : HREF_INSCRIPTION}
+              prefetch={false}
+              className="capsule accueil__cta"
+            >
+              {LIBELLE_CTA}
+            </Link>
+          </div>
+          <p className="accueil__micro">{MICRO_CTA}</p>
+          <p className="accueil__tarifs">
+            {phraseTarifsAccueil(prixMinimumPayant(), etat.paiementOuvert)}{" "}
+            <Link href={HREF_FORFAITS} className="lien">
+              {LIBELLE_TARIFS}
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      <section className="accueil__bloc accueil__questions" aria-labelledby="questions">
+        <h2 id="questions" className="accueil__h2">
+          {TITRE_QUESTIONS}
+        </h2>
+        <div className="faq">
+          {questionsAccueil(etat.paiementOuvert).map((q) => (
+            <details key={q.question} className="faq__item">
+              <summary className="faq__question">{q.question}</summary>
+              <p className="faq__reponse">{q.reponse}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section className="accueil__appel" aria-labelledby="appel">
+        <div>
+          <h2 id="appel" className="accueil__h2">
+            {TITRE_APPEL}
+          </h2>
+          <p className="accueil__lead">{detailAppel(etat)}</p>
+        </div>
+        <div className="accueil__actions">
+          <Link href={HREF_INSCRIPTION} prefetch={false} className="capsule accueil__cta">
+            {LIBELLE_CTA}
+          </Link>
+          <Link href={HREF_CATALOGUE} className="lien accueil__second">
+            {LIBELLE_CATALOGUE}
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

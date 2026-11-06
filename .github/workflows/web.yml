@@ -6,10 +6,12 @@ on:
   push:
     paths:
       - "apps/web/**"
+      - "apps/api/catalog/fixtures/demo/**"
       - ".github/workflows/web.yml"
   pull_request:
     paths:
       - "apps/web/**"
+      - "apps/api/catalog/fixtures/demo/**"
       - ".github/workflows/web.yml"
 
 concurrency:

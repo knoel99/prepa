@@ -8,6 +8,9 @@
 import { hrefDiscussions } from "./discussions.ts";
 import type { CopieDetail } from "./types.ts";
 
+/** Mention par défaut, reprise telle quelle par l'accueil (`lib/accueil.ts`). */
+export const BADGE_IA_NON_VERIFIE = "Rédigé par IA, non vérifié";
+
 export type ProvenanceCorrige = Pick<
   CopieDetail,
   "avec_rapport_jury" | "provider" | "model" | "validation" | "nature"
@@ -37,7 +40,7 @@ export function texteBadgeIa(copie: ProvenanceCorrige): string | null {
   if (!copie.provider.trim() || !copie.model.trim()) return null;
   const brut = copie.validation?.validee_le;
   const date = typeof brut === "string" ? dateVerification(brut) : null;
-  if (!date) return "Rédigé par IA, non vérifié";
+  if (!date) return BADGE_IA_NON_VERIFIE;
   return `Rédigé par IA, vérifié le ${date}`;
 }
 

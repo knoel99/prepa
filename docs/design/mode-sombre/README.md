@@ -57,6 +57,7 @@ Texte ≥ 4,5:1, éléments non textuels utiles (anneau de focus, filets d'encad
 | Encadré Piège : titre / fond — filet / fond | — | 9,30 — 6,37 |
 | Encadré Jury : titre / fond — filet / fond | 8,72 — | 9,04 — 5,26 |
 | Légende de figure / fond | 6,58 | 11,23 |
+| marge / surface (filet de marge du spécimen, accueil) | 3,03 | 3,03 |
 
 Le thème clair n'a pas été retouché : ses valeurs sont celles de `master`. Les filets décoratifs
 (`--color-filet*`) ne portent pas d'information seuls et restent sous 3:1, comme avant.
