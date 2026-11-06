@@ -54,6 +54,8 @@ annales/<slug>/rapport.pdf
 annales/<slug>/rapport.md
 copies/<slug>.md
 copies/<slug>.pdf
+corriges/<slug>/brut.md
+corriges/<slug>/guide.md
 programmes/<nom>.pdf
 programmes/<nom>.md
 ```
@@ -177,6 +179,8 @@ fichiers du moteur restent à leur place.
 | mêmes motifs pour les autres matières de `IDENTITES_ANNALES` (page de garde de `scripts/generer_corriges_2026.sh` : Maths B est `X`, pas `X-ENS`) | `annales/<slug>/sujet.*` et `…/rapport.*` |
 | `data/sources/annales/<slug>/{sujet,rapport}.{pdf,md}` déjà nommés ainsi (banques externes) | la même clé |
 | copie retenue dans `data/generated/copies/` | `copies/<slug>.md` ; `copies/<slug>.pdf` si un PDF jumeau existe |
+| `data/generated/corriges/corrige-brut_<slug>.md` (désigné par `corrige_<slug>.meta.json`) | `corriges/<slug>/brut.md` |
+| `data/generated/corriges/corrige-guide_<slug>.md` | `corriges/<slug>/guide.md` |
 | `data/sources/programmes/<fichier>.md` (ou `.pdf`) | `programmes/<fichier>.md` |
 
 Une seule clé `copies/<slug>.*` par épreuve. S'il y a plusieurs fournisseurs,
@@ -186,6 +190,12 @@ autres runs restent en base (`GeneratedCopy`, une ligne par provider) via
 `ingest_catalog`. Un `.tex` n'est pas servi : seul son `.pdf` compilé part.
 `README.md`, les liens symboliques et les extensions hors PDF / Markdown
 ne partent pas.
+
+Corrigés ([`CORRIGES.md`](CORRIGES.md)) : le `<slug>` est recalculé depuis le champ
+`epreuve` de la méta, comme à l'ingestion. Seuls `brut.md` et `guide.md` sont publiés
+sous `corriges/<slug>/` ; la revue reste locale et en base (`analyse`). Le site lit le
+corps des corrigés en base (`GeneratedCopy.contenu`), ces objets R2 en sont la copie
+servable (`GET /api/catalog/documents/corriges/<slug>/guide.md`).
 
 Le Markdown des copies **en base** n'est pas remplacé par cet envoi :
 `GeneratedCopy.contenu` continue d'être rempli par `ingest_catalog`.

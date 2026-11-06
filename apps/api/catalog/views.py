@@ -26,7 +26,7 @@ from .alias_identite import identite_canonique
 from .cles import decouper_slug
 from .corpus_v1 import filtrer_v1, urls_officielles
 from .filieres import decouper_liste
-from .models import ExamContext, GeneratedCopy, ValidationCorrige
+from .models import NATURES_CORRIGE, ExamContext, GeneratedCopy, NatureCopie, ValidationCorrige
 from .presence import cles_publiees
 from .serializers import ExamContextDetailSerializer, ExamContextListSerializer
 
@@ -60,19 +60,30 @@ def normaliser_recherche(valeur: str) -> str:
 
 
 def _annoter(qs):
-    """Annotations communes liste/détail : compte de copies et présence d'un corrigé.
+    """Annotations communes liste/détail : compte de copies et présence des corrigés.
+
+    `nb_copies` ne compte que les copies d'origine (`nature=copie`) : les deux
+    corrigés publiés ont leurs propres drapeaux. `has_corrige` reste vrai pour
+    une ancienne copie générée avec le rapport du jury, et l'est aussi dès qu'un
+    corrigé brut ou guidé est publié. Trois sous-requêtes `EXISTS` corrélées et
+    un `COUNT` : une seule requête SQL pour toute la page (pas de N+1).
 
     Les drapeaux de fichiers (Markdown, PDF) ne sont pas des annotations SQL :
     ils décrivent le store, via `cles_publiees` posé dans le contexte serializer.
     """
-    publiees = Q(copies__published=True)
+    publiees = Q(copies__published=True, copies__nature=NatureCopie.COPIE)
+
+    def _existe(**filtre):
+        return Exists(
+            GeneratedCopy.objects.filter(epreuve=OuterRef("pk"), published=True, **filtre)
+        )
+
     return qs.annotate(
         nb_copies_annote=Count("copies", filter=publiees),
-        has_corrige_annote=Exists(
-            GeneratedCopy.objects.filter(epreuve=OuterRef("pk"), published=True).filter(
-                avec_rapport_jury=True
-            )
-        ),
+        has_corrige_brut_annote=_existe(nature=NatureCopie.CORRIGE_BRUT),
+        has_corrige_guide_annote=_existe(nature=NatureCopie.CORRIGE_GUIDE),
+        has_corrige_annote=_existe(nature__in=NATURES_CORRIGE)
+        | _existe(nature=NatureCopie.COPIE, avec_rapport_jury=True),
     )
 
 

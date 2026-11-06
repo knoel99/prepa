@@ -12,6 +12,7 @@ import { unified } from "unified";
 import { SKIP, visit } from "unist-util-visit";
 import type { VFile } from "vfile";
 
+import { alertesCorrige } from "./alertesCorrige.ts";
 import { carteLignes, decouperEnLignes, marquerBlocs } from "./blocsCopie.ts";
 import { hrefDiscussions, slugValide } from "./discussions.ts";
 
@@ -590,7 +591,14 @@ function preparerFormules() {
  * `blocs` (copie commentée, issue #84) : une ligne d'origine = un
  * `[data-bloc]`. Sans l'option, le HTML reste celui d'avant.
  */
-export function htmlCopie(contenu: string, options?: { slug?: string; blocs?: boolean }): string {
+/**
+ * `guide` : corrigé guidé, indications et solutions repliées (`alertesCorrige`).
+ * Sans lui, les alertes `> [!…]` restent des encadrés visibles.
+ */
+export function htmlCopie(
+  contenu: string,
+  options?: { slug?: string; blocs?: boolean; guide?: boolean },
+): string {
   const normalise = decouperCalculsLongs(normaliserMaths(contenu));
   const origine = options?.blocs ? carteLignes(contenu, normalise) : undefined;
   const fichier = unified()
@@ -601,6 +609,7 @@ export function htmlCopie(contenu: string, options?: { slug?: string; blocs?: bo
     .use(preparerFormules)
     .use(rehypeKatex, optionsKatex())
     .use(preparerCopie, options?.slug, origine)
+    .use(alertesCorrige, { guide: options?.guide })
     .use(rehypeStringify)
     .processSync(normalise);
 

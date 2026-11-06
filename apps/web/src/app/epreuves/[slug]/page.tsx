@@ -20,6 +20,7 @@ import { EpreuveTabs } from "@/components/EpreuveTabs";
 import { VoisinesEpreuve } from "@/components/VoisinesEpreuve";
 import type { VueDocument } from "@/components/DocumentPanneau";
 import { ongletDisponible, type Onglet, type StockDocuments } from "@/lib/onglets";
+import { copiesOrigine } from "@/lib/corriges";
 import type { EpreuveDetail, EpreuveList } from "@/lib/types";
 import {
   descriptionEpreuve,
@@ -65,7 +66,7 @@ function texteActif(ep: EpreuveDetail, actif: Onglet | null): string | null {
   if (actif === "sujet") return texteOuRien(ep.sujet_markdown);
   if (actif === "rapport") return texteOuRien(ep.rapport_markdown);
   if ((actif === "copie" || actif === "corrige") && ep.copies_commentees.length === 0) {
-    if (!ep.copies.some((c) => c.contenu.trim())) {
+    if (!copiesOrigine(ep.copies).some((c) => c.contenu.trim())) {
       return texteOuRien(ep.copie_markdown);
     }
   }
@@ -217,6 +218,7 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
             actif={ref.actif}
             vue={vue}
             corrige={premierParam(sp.corrige) ?? premierParam(sp.variante)}
+            mode={premierParam(sp.mode)}
             nbFils={nbFils}
             aideActive={await aideActive()}
             discussions={

@@ -5,6 +5,9 @@ Une **copie IA** est la production de l'IA-candidate. Quand elle a été génér
 rapport du jury de l'épreuve (`avec_rapport_jury`), c'est un **corrigé** ; sinon, une
 copie IA. La distinction est exposée via la propriété `type`.
 
+Depuis `docs/CORRIGES.md`, une épreuve publie aussi deux **corrigés** relus : `nature`
+vaut `corrige_brut` ou `corrige_guide` (la copie d'origine garde `nature=copie`).
+
 Le `slug` d'une `ExamContext` est le même que celui produit par le moteur
 (`bellecopie.corpus.index.slug`) et par les noms de fichiers `copie_<slug>_<provider>.md`,
 ce qui permet à `ingest_catalog` de rapprocher fichiers et lignes de base sans ambiguïté.
@@ -65,16 +68,35 @@ class ExamContext(models.Model):
         return f"{self.concours} {self.filiere} {self.matiere} {self.annee}"
 
 
+class NatureCopie(models.TextChoices):
+    """Ce que la ligne publie : la copie IA d'origine ou l'un des deux corrigés.
+
+    `corrige_brut` et `corrige_guide` suivent le contrat de `docs/CORRIGES.md`
+    (fichiers de `data/generated/corriges/`). `copie` couvre tout l'historique,
+    y compris les copies générées avec le rapport du jury (`avec_rapport_jury`).
+    """
+
+    COPIE = "copie", "copie IA"
+    CORRIGE_BRUT = "corrige_brut", "corrigé brut"
+    CORRIGE_GUIDE = "corrige_guide", "corrigé guidé"
+
+
+NATURES_CORRIGE = (NatureCopie.CORRIGE_BRUT, NatureCopie.CORRIGE_GUIDE)
+
+
 class GeneratedCopy(models.Model):
     """Une copie IA pré-générée (gratuite) rattachée à une épreuve.
 
     Une épreuve peut avoir plusieurs copies (une par provider/run) ; une seule est
-    typiquement publiée. `avec_rapport_jury` distingue un corrigé (rapport du jury de
-    l'épreuve injecté) d'une copie IA ordinaire. Le métrage de coût provient de la `meta`.
+    typiquement publiée. `nature` dit ce que la ligne publie (copie IA d'origine,
+    corrigé brut, corrigé guidé). `avec_rapport_jury` reste un indicateur de
+    provenance : le rapport du jury de l'épreuve a été injecté à la génération.
+    Le métrage de coût provient de la `meta`.
     """
 
     epreuve = models.ForeignKey(ExamContext, on_delete=models.CASCADE, related_name="copies")
     provider = models.CharField(max_length=32)  # "opus", "sonnet", …
+    nature = models.CharField(max_length=16, choices=NatureCopie.choices, default=NatureCopie.COPIE)
     model = models.CharField(max_length=64)  # "claude-opus-4-8", …
     contenu = models.TextField()  # copie Markdown (LaTeX inline)
     analyse = models.TextField(blank=True)  # audit question → rapport de jury
@@ -87,14 +109,17 @@ class GeneratedCopy(models.Model):
 
     class Meta:
         db_table = "catalogue_copieia"
-        unique_together = [("epreuve", "provider")]
+        unique_together = [("epreuve", "provider", "nature")]
         ordering = ["-published", "provider"]
         verbose_name = "copie IA"
         verbose_name_plural = "copies IA"
 
     @property
     def type(self) -> str:
-        """Libellé à deux termes : « corrigé » si le rapport du jury a été injecté."""
+        """Libellé historique à deux termes : « corrigé » si le rapport du jury a été
+        injecté ou si la ligne est un corrigé publié (brut ou guidé)."""
+        if self.nature in NATURES_CORRIGE:
+            return "corrigé"
         return "corrigé" if self.avec_rapport_jury else "copie IA"
 
     def __str__(self) -> str:

@@ -429,15 +429,21 @@ class SeedDemoTests(AvecFront, TestCase):
     def test_seed_puis_reseed_idempotent(self):
         call_command("seed_demo")
         self.assertEqual(ExamContext.objects.count(), 2)
-        self.assertEqual(GeneratedCopy.objects.count(), 2)
+        self.assertEqual(GeneratedCopy.objects.count(), 4)
 
         maths = ExamContext.objects.get(slug="demo_mp_maths-a_2024")
         types = {c.type for c in maths.copies.all()}
         self.assertEqual(types, {"corrigé", "copie IA"})
+        natures = sorted(maths.copies.values_list("nature", flat=True))
+        self.assertEqual(natures, ["copie", "copie", "corrige_brut", "corrige_guide"])
+        guide = maths.copies.get(nature="corrige_guide")
+        for marque in ("[!INDICATION]", "#### Solution", "[!METHODE]", "[!PIEGE]"):
+            self.assertIn(marque, guide.contenu)
+        self.assertIn("Revue", guide.analyse)
 
         call_command("seed_demo")
         self.assertEqual(ExamContext.objects.count(), 2)
-        self.assertEqual(GeneratedCopy.objects.count(), 2)
+        self.assertEqual(GeneratedCopy.objects.count(), 4)
 
     def test_demo_lisible(self):
         """Le semis de démo est consultable : c'est le catalogue local du front."""
@@ -448,7 +454,14 @@ class SeedDemoTests(AvecFront, TestCase):
         self.assertEqual(detail.status_code, 200)
         corps = detail.json()
         self.assertTrue(corps["has_corrige"])
-        self.assertEqual(len(corps["copies"]), 2)
+        self.assertTrue(corps["has_corrige_brut"])
+        self.assertTrue(corps["has_corrige_guide"])
+        self.assertEqual(corps["nb_copies"], 2)
+        self.assertEqual(len(corps["copies"]), 4)
+        self.assertEqual(
+            sorted(c["nature"] for c in corps["copies"]),
+            ["copie", "copie", "corrige_brut", "corrige_guide"],
+        )
 
 
 class IngestDocumentsTests(TestCase):

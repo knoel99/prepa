@@ -44,6 +44,7 @@ export function DocumentPanneau({
   slug,
   connecte = false,
   entete = null,
+  guide = false,
 }: {
   contenu: string;
   baseHref: string;
@@ -55,6 +56,8 @@ export function DocumentPanneau({
   connecte?: boolean;
   /** Corrigé : badge, signalement, menu d'outils au téléphone. */
   entete?: EnteteCorrige | null;
+  /** Corrigé guidé : indications et solutions repliées en vue Lecture. */
+  guide?: boolean;
 }) {
   const lien = (v: VueDocument, label: string) => (
     <Link
@@ -88,7 +91,7 @@ export function DocumentPanneau({
 
       <div className="surface feuille">
         {vue === "lecture" ? (
-          <CopieViewer contenu={contenu} slug={slug} connecte={connecte} />
+          <CopieViewer contenu={contenu} slug={slug} connecte={connecte} guide={guide} />
         ) : (
           <pre className="overflow-x-auto text-[0.9rem] leading-relaxed whitespace-pre-wrap">
             {contenu}
@@ -116,6 +119,7 @@ export function DocumentOuPdf({
   slug?: string;
   connecte?: boolean;
   entete?: EnteteCorrige | null;
+  guide?: boolean;
 }) {
   if (corps) return <DocumentPanneau contenu={corps} pdf={pdf} entete={entete} {...panneau} />;
   if (!pdf && !entete) return null;

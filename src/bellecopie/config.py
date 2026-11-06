@@ -35,7 +35,10 @@ CAPACITY_SOURCES_DIR = _resolve_dir(SOURCES_DIR, "capacity", "capacite")
 
 # Sorties (data/generated).
 GENERATED_DIR = ROOT / "data" / "generated"
-COPIES_DIR = _resolve_dir(GENERATED_DIR, "copies", "corriges")
+# Plus de repli legacy sur `corriges/` : ce nom désigne désormais les corrigés publiés.
+COPIES_DIR = GENERATED_DIR / "copies"
+# Corrigés publiés (brut + guidé + revue + .meta.json), contrat docs/CORRIGES.md.
+CORRIGES_DIR = GENERATED_DIR / "corriges"
 SUBJECTS_DIR = _resolve_dir(GENERATED_DIR, "subjects", "sujets")
 EVALUATIONS_DIR = GENERATED_DIR / "evaluations"  # comparaisons + évaluations de copies
 CHARTS_DIR = _resolve_dir(GENERATED_DIR, "charts", "graphiques")

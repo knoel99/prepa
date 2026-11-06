@@ -10,7 +10,7 @@ import type { CopieDetail } from "./types.ts";
 
 export type ProvenanceCorrige = Pick<
   CopieDetail,
-  "avec_rapport_jury" | "provider" | "model" | "validation"
+  "avec_rapport_jury" | "provider" | "model" | "validation" | "nature"
 >;
 
 /** Date de vérification déjà enregistrée, en français, sans heure. */
@@ -32,7 +32,8 @@ export function dateVerification(iso: string): string | null {
  * corrigé, et pour un corrigé humain (source ou auteur vide).
  */
 export function texteBadgeIa(copie: ProvenanceCorrige): string | null {
-  if (!copie.avec_rapport_jury) return null;
+  const corrigePublie = copie.nature === "corrige_brut" || copie.nature === "corrige_guide";
+  if (!copie.avec_rapport_jury && !corrigePublie) return null;
   if (!copie.provider.trim() || !copie.model.trim()) return null;
   const brut = copie.validation?.validee_le;
   const date = typeof brut === "string" ? dateVerification(brut) : null;

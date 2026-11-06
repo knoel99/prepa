@@ -1,0 +1,87 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+
+import { aDesCorrigesPublies, copiesOrigine, corrigesPublies, hrefModeCorrige, modeCorrige } from "./corriges.ts";
+import { ongletActif, ongletDisponible } from "./onglets.ts";
+import { dispoListe } from "./seo.ts";
+import type { CopieDetail, EpreuveList, NatureCopie } from "./types.ts";
+
+function copie(id: number, nature?: NatureCopie, avec_rapport_jury = false, contenu = "texte"): CopieDetail {
+  return {
+    id,
+    type: nature && nature !== "copie" ? "corrigé" : avec_rapport_jury ? "corrigé" : "copie IA",
+    nature,
+    avec_rapport_jury,
+    provider: "p",
+    model: "m",
+    published: true,
+    cout_usd: null,
+    contenu,
+    analyse: "",
+    meta: {},
+  };
+}
+
+describe("corrigés publiés", () => {
+  it("sépare copies d'origine et corrigés", () => {
+    const copies = [copie(1), copie(2, "corrige_brut"), copie(3, "corrige_guide"), copie(4, "copie", true)];
+    assert.deepEqual(copiesOrigine(copies).map((c) => c.id), [1, 4]);
+    const { brut, guide } = corrigesPublies(copies);
+    assert.equal(brut?.id, 2);
+    assert.equal(guide?.id, 3);
+  });
+
+  it("repli : une ancienne copie avec rapport du jury tient le rôle du brut", () => {
+    const { brut, guide } = corrigesPublies([copie(1, undefined, true), copie(3, "corrige_guide")]);
+    assert.equal(brut?.id, 1);
+    assert.equal(guide?.id, 3);
+    // Sans guidé, pas de repli : l'épreuve garde l'affichage historique.
+    assert.equal(corrigesPublies([copie(1, undefined, true)]).brut, null);
+    assert.equal(aDesCorrigesPublies([copie(1, undefined, true)]), false);
+  });
+
+  it("mode : brut par défaut, un mode absent bascule sur l'autre", () => {
+    assert.equal(modeCorrige(undefined, { brut: 1, guide: 1 }), "brut");
+    assert.equal(modeCorrige("guide", { brut: 1, guide: 1 }), "guide");
+    assert.equal(modeCorrige("brut", { brut: null, guide: 1 }), "guide");
+    assert.equal(modeCorrige("guide", { brut: 1, guide: null }), "brut");
+    assert.equal(modeCorrige("n'importe", { brut: 1, guide: 1 }), "brut");
+    assert.equal(modeCorrige(undefined, { brut: null, guide: null }), null);
+    assert.equal(hrefModeCorrige("s", "guide"), "/epreuves/s?doc=corrige&mode=guide");
+  });
+
+  it("onglets : Corrigé et Copie IA distincts quand des corrigés sont publiés", () => {
+    const dispo = ongletDisponible(null, null, [copie(1, undefined, true), copie(2, "corrige_brut")]);
+    assert.equal(dispo.corrige, true);
+    assert.equal(dispo.copie, true, "la copie avec rapport du jury reste sous Copie IA");
+    assert.equal(ongletActif(undefined, dispo), "corrige");
+    const seul = ongletDisponible(null, null, [copie(2, "corrige_guide")]);
+    assert.equal(seul.copie, false);
+  });
+
+  it("onglets : affichage historique inchangé sans corrigé publié", () => {
+    const dispo = ongletDisponible(null, null, [copie(1, undefined, true)]);
+    assert.deepEqual(dispo, { sujet: false, rapport: false, corrige: true, copie: false });
+  });
+
+  it("liste : nb_copies ne compte que les copies d'origine", () => {
+    const ligne = {
+      slug: "s",
+      sujet_url: null,
+      rapport_url: null,
+      has_sujet_markdown: false,
+      has_rapport_markdown: false,
+      has_sujet_pdf: false,
+      has_rapport_pdf: false,
+      has_copie_markdown: false,
+      has_copie_pdf: false,
+      copies_commentees: [],
+      has_corrige: true,
+      has_corrige_brut: true,
+      has_corrige_guide: true,
+      nb_copies: 1,
+    } as unknown as EpreuveList;
+    assert.deepEqual(dispoListe(ligne), { sujet: false, rapport: false, corrige: true, copie: true });
+    assert.equal(dispoListe({ ...ligne, nb_copies: 0 }).copie, false);
+  });
+});

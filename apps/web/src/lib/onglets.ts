@@ -1,3 +1,4 @@
+import { aDesCorrigesPublies, copiesOrigine } from "./corriges.ts";
 import type { CopieCommentee, CopieDetail } from "./types";
 
 export type Onglet = "sujet" | "rapport" | "corrige" | "copie";
@@ -19,13 +20,22 @@ export function ongletDisponible(
   stock: StockDocuments = {},
   copiesCommentees: Pick<CopieCommentee, "variante">[] = [],
 ): Record<Onglet, boolean> {
-  const corrige = copies.some((c) => c.avec_rapport_jury);
-  const copieBase = copies.some((c) => !c.avec_rapport_jury);
   const copieStock = Boolean(stock.copieMarkdown) || Boolean(stock.copiePdf);
   const enregistrees = copiesCommentees.length > 0;
-  return {
+  const base = {
     sujet: Boolean(sujetUrl) || Boolean(stock.sujetMarkdown) || Boolean(stock.sujetPdf),
     rapport: Boolean(rapportUrl) || Boolean(stock.rapportMarkdown) || Boolean(stock.rapportPdf),
+  };
+  if (aDesCorrigesPublies(copies)) {
+    // Corrigés brut / guidé publiés : onglet Corrigé à deux modes, et l'onglet
+    // Copie IA montre toutes les copies d'origine, avec rapport du jury ou non.
+    const origine = copiesOrigine(copies);
+    return { ...base, corrige: true, copie: origine.length > 0 || enregistrees || copieStock };
+  }
+  const corrige = copies.some((c) => c.avec_rapport_jury);
+  const copieBase = copies.some((c) => !c.avec_rapport_jury);
+  return {
+    ...base,
     corrige,
     // La clé plate ne dit pas s'il s'agit d'un corrigé : pas de second onglet.
     // Les variantes enregistrées, elles, s'affichent toutes sous l'onglet Corrigés.

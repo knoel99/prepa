@@ -47,6 +47,7 @@ def plan_canonique(
     annales_dir: Path | None,
     copies_dir: Path | None,
     programmes_dir: Path | None,
+    corriges_dir: Path | None = None,
     annee_min: int | None = None,
     annee_max: int | None = None,
 ) -> tuple[list[FichierLocal], list[str]]:
@@ -55,7 +56,8 @@ def plan_canonique(
     Un dossier ``None`` ou absent est ignoré. Les liens symboliques ne
     partent pas. Une clé déjà retenue n'est pas écrasée : le premier
     fichier gagne (annales du moteur, puis fichiers déjà nommés
-    ``sujet.pdf`` / ``rapport.pdf``, puis copies, puis programmes).
+    ``sujet.pdf`` / ``rapport.pdf``, puis copies, puis corrigés, puis
+    programmes).
     """
     cible: dict[str, FichierLocal] = {}
     ignores: list[str] = []
@@ -67,6 +69,8 @@ def plan_canonique(
         _annales_deja_canoniques(annales_dir, cible, ignores)
     if copies_dir is not None and copies_dir.is_dir():
         _copies(copies_dir, cible, ignores)
+    if corriges_dir is not None and corriges_dir.is_dir():
+        _corriges(corriges_dir, cible, ignores)
     if programmes_dir is not None and programmes_dir.is_dir():
         _programmes(programmes_dir, cible, ignores)
 
@@ -204,6 +208,37 @@ def _lire_candidat(copies_dir, meta_path, lire_meta, ignores):
     nature = "corrigé" if meta.get("est_corrige") else "copie IA"
     label = f"{provider or '?'} {nature} ({copie_path.name})"
     return sg, rang, md, pdf, label
+
+
+# Contrat docs/CORRIGES.md : clé de `sorties` → nom de l'objet sous corriges/<slug>/.
+_CORRIGES = (("corrige_brut", "brut.md"), ("corrige_guide", "guide.md"))
+
+
+def _corriges(corriges_dir: Path, cible: dict[str, FichierLocal], ignores: list[str]) -> None:
+    """``corriges/<slug>/brut.md`` et ``corriges/<slug>/guide.md`` par méta du contrat.
+
+    Le slug est recalculé depuis ``epreuve`` (comme ``ingest_catalog``), pas lu
+    dans le champ ``slug`` ni dans le nom du fichier. La revue reste locale et
+    en base (``analyse``) : elle ne part pas sur R2.
+    """
+    for meta_path in sorted(corriges_dir.glob("corrige_*.meta.json")):
+        if meta_path.is_symlink() or not meta_path.is_file():
+            continue
+        try:
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+            ep = meta["epreuve"]
+            sorties = meta["sorties"]
+            sg = slug(ep["concours"], ep["filiere"], ep["matiere"], int(ep["annee"]))
+        except (json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
+            ignores.append(f"{meta_path.name} : méta illisible ({exc})")
+            continue
+        for cle, nom in _CORRIGES:
+            fichier = sorties.get(cle)
+            chemin = corriges_dir / fichier if fichier else None
+            if chemin is None or chemin.is_symlink() or not chemin.is_file():
+                ignores.append(f"{meta_path.name} : {cle} introuvable ({fichier})")
+                continue
+            _ajouter(cible, ignores, chemin, f"corriges/{sg}/{nom}")
 
 
 def _programmes(programmes_dir: Path, cible: dict[str, FichierLocal], ignores: list[str]) -> None:

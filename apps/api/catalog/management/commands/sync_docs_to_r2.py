@@ -5,8 +5,10 @@ Deux modes :
 - **miroir** (défaut) : recopie un arbre déjà rangé selon les clés du store
   (``annales/<slug>/sujet.pdf``, ``copies/<slug>.md``, …) ;
 - **canonique** (``--canonique``) : lit le corpus du moteur
-  (``data/sources/annales``, ``data/generated/copies``, ``data/sources/programmes``)
-  et le projette vers ces mêmes clés. Les fichiers locaux ne sont pas renommés.
+  (``data/sources/annales``, ``data/generated/copies``, ``data/generated/corriges``,
+  ``data/sources/programmes``) et le projette vers ces mêmes clés (les corrigés vers
+  ``corriges/<slug>/brut.md`` et ``corriges/<slug>/guide.md``). Les fichiers locaux
+  ne sont pas renommés.
 
 La commande cible toujours R2, quel que soit ``DOCUMENT_STORAGE`` (sélecteur
 de lecture). ``--dry-run`` n'ouvre pas de session et n'exige pas de secret.
@@ -45,8 +47,8 @@ class Command(BaseCommand):
             "--canonique",
             action="store_true",
             help=(
-                "projette le corpus moteur vers annales/<slug>/, copies/<slug> "
-                "et programmes/ (au lieu de recopier --dir tel quel)"
+                "projette le corpus moteur vers annales/<slug>/, copies/<slug>, "
+                "corriges/<slug>/ et programmes/ (au lieu de recopier --dir tel quel)"
             ),
         )
         parser.add_argument(
@@ -66,6 +68,12 @@ class Command(BaseCommand):
             type=Path,
             default=None,
             help="mode canonique : copies générées (défaut : data/generated/copies)",
+        )
+        parser.add_argument(
+            "--corriges-dir",
+            type=Path,
+            default=None,
+            help="mode canonique : corrigés brut/guidé (défaut : data/generated/corriges)",
         )
         parser.add_argument(
             "--programmes-dir",
@@ -140,8 +148,14 @@ class Command(BaseCommand):
 
         annales = self._dossier(options["annales_dir"], config.ANNALES_DIR, "annales")
         copies = self._dossier(options["copies_dir"], config.COPIES_DIR, "copies")
+        corriges = self._dossier(options["corriges_dir"], config.CORRIGES_DIR, "corriges")
         programmes = self._dossier(options["programmes_dir"], config.PROGRAMMES_DIR, "programmes")
-        return plan_canonique(annales_dir=annales, copies_dir=copies, programmes_dir=programmes)
+        return plan_canonique(
+            annales_dir=annales,
+            copies_dir=copies,
+            corriges_dir=corriges,
+            programmes_dir=programmes,
+        )
 
     def _dossier(self, explicite: Path | None, defaut: Path, etiquette: str) -> Path | None:
         if explicite is not None:

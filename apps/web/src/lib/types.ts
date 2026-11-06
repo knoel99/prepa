@@ -20,6 +20,10 @@ export interface EpreuveList {
   copies_commentees: CopieCommentee[];
   nb_copies: number;
   has_corrige: boolean;
+  /** Corrigé brut publié (`nature=corrige_brut`). Absent : réponse antérieure. */
+  has_corrige_brut?: boolean;
+  /** Corrigé guidé publié (`nature=corrige_guide`). */
+  has_corrige_guide?: boolean;
   sujet_url: string | null;
   rapport_url: string | null;
 }
@@ -32,9 +36,14 @@ export interface CopieCommentee {
   markdown?: string | null;
 }
 
+/** Ce que publie la ligne (`GeneratedCopy.nature`, docs/CORRIGES.md). */
+export type NatureCopie = "copie" | "corrige_brut" | "corrige_guide";
+
 export interface CopieDetail {
   id: number;
   type: "corrigé" | "copie IA";
+  /** Absent sur une réponse antérieure au champ : vaut `copie`. */
+  nature?: NatureCopie;
   avec_rapport_jury: boolean;
   provider: string;
   model: string;
