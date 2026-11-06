@@ -63,7 +63,7 @@ describe("accroche de l'accueil", () => {
     assert.equal(HREF_INSCRIPTION, "/compte/inscription");
     assert.equal(LIBELLE_FORFAITS, "Voir les forfaits");
     assert.equal(HREF_FORFAITS, "/tarifs");
-    assert.equal(LIBELLE_CATALOGUE, "Voir tout le catalogue");
+    assert.equal(LIBELLE_CATALOGUE, "Voir tous les sujets et corrigés");
     assert.equal(HREF_CATALOGUE, "/epreuves");
     assert.deepEqual(
       LIENS_NAV.map((lien) => lien.href),

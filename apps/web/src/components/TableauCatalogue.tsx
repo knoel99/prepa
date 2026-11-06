@@ -240,7 +240,7 @@ function CadreCatalogue({
       className="catalogue h-full w-full max-w-full overflow-auto rounded-lg border border-filet bg-surface"
       data-densite={DENSITE_CATALOGUE}
     >
-      <table className="catalogue__table" aria-label="Catalogue">
+      <table className="catalogue__table" aria-label="Sujets et corrigés">
         <colgroup>
           {COLONNES.map((colonne) => (
             <col key={colonne.id} className={colonne.classe} />

@@ -9,7 +9,7 @@ export const LIBELLE_CTA = "Commencer gratuitement";
 
 export const LIBELLE_FORFAITS = "Voir les forfaits";
 
-export const LIBELLE_CATALOGUE = "Voir tout le catalogue";
+export const LIBELLE_CATALOGUE = "Voir tous les sujets et corrigés";
 
 export const HREF_INSCRIPTION = "/compte/inscription";
 
@@ -22,7 +22,7 @@ export const HREF_COMPTE = "/compte";
 export const HREF_CATALOGUE = CHEMIN_CATALOGUE;
 
 export const LIENS_NAV = [
-  { href: HREF_CATALOGUE, libelle: "Catalogue", section: "catalogue" },
+  { href: HREF_CATALOGUE, libelle: "Sujets et corrigés", section: "catalogue" },
   { href: "/entrainement", libelle: "S'entraîner", section: "entrainement" },
   { href: HREF_FORFAITS, libelle: "Tarifs", section: "tarifs" },
 ] as const satisfies readonly { href: string; libelle: string; section: SectionRail }[];
@@ -90,7 +90,7 @@ export const TITRE_APPEL = "Créer un compte";
 export const DETAIL_APPEL = "L'inscription est gratuite. Le compte sert à l'entraînement et au dépôt d'une copie.";
 
 export const LIENS_PIED = [
-  { href: HREF_CATALOGUE, libelle: "Catalogue" },
+  { href: HREF_CATALOGUE, libelle: "Sujets et corrigés" },
   { href: "/entrainement", libelle: "S'entraîner" },
   { href: HREF_FORFAITS, libelle: "Tarifs" },
   { href: HREF_CONNEXION, libelle: "Connexion" },

@@ -1,4 +1,4 @@
-import { aDesCorrigesPublies, copiesOrigine } from "./corriges.ts";
+import { aDesCorrigesPublies } from "./corriges.ts";
 import type { CopieCommentee, CopieDetail } from "./types";
 
 export type Onglet = "sujet" | "rapport" | "corrige" | "copie";
@@ -27,10 +27,9 @@ export function ongletDisponible(
     rapport: Boolean(rapportUrl) || Boolean(stock.rapportMarkdown) || Boolean(stock.rapportPdf),
   };
   if (aDesCorrigesPublies(copies)) {
-    // Corrigés brut / guidé publiés : onglet Corrigé à deux modes, et l'onglet
-    // Copie IA montre toutes les copies d'origine, avec rapport du jury ou non.
-    const origine = copiesOrigine(copies);
-    return { ...base, corrige: true, copie: origine.length > 0 || enregistrees || copieStock };
+    // Corrigés brut / guidé publiés : un seul onglet « Corrigé IA » à deux modes.
+    // L'ancienne copie d'origine faisait doublon : plus d'onglet Copie IA.
+    return { ...base, corrige: true, copie: false };
   }
   const corrige = copies.some((c) => c.avec_rapport_jury);
   const copieBase = copies.some((c) => !c.avec_rapport_jury);

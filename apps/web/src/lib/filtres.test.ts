@@ -6,6 +6,7 @@ import {
   anneePourListe,
   anneeRetenue,
   casesDuPanneau,
+  compteAffiche,
   compteFiltre,
   correspondFiltreListe,
   effacerFiltres,
@@ -463,10 +464,19 @@ describe("barre d'outils : Effacer et compteurs", () => {
     assert.equal(compteFiltre(tags, "filiere"), 0);
   });
 
-  it("l'année par défaut n'allume pas la pastille Année", () => {
+  it("l'année par défaut ne pose pas de tag mais allume la pastille Année", () => {
     const options = optionsFiltres(catalogueMathsA());
-    const tags = tagsActifs({ ...toutSupprimer(), annees: ["2026"] }, options.annees);
-    assert.equal(compteFiltre(tags, "annee"), 0);
+    for (const annees of [[], ["2026"]]) {
+      const etat = { ...toutSupprimer(), annees };
+      const tags = tagsActifs(etat, options.annees);
+      assert.equal(compteFiltre(tags, "annee"), 0, "pas de tag : « Effacer » reste caché");
+      assert.equal(compteAffiche(tags, etat, "annee"), 1, "2026 est signalé comme filtre");
+      assert.equal(compteAffiche(tags, etat, "concours"), 0);
+    }
+    const toutes = { ...toutSupprimer(), annees: options.annees.map(String) };
+    assert.equal(compteAffiche(tagsActifs(toutes, options.annees), toutes, "annee"), 0);
+    const deux = { ...toutSupprimer(), annees: ["2024", "2023"] };
+    assert.equal(compteAffiche(tagsActifs(deux, options.annees), deux, "annee"), 2);
   });
 });
 

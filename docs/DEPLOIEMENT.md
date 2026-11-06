@@ -71,7 +71,7 @@ Le build de `bellecopie-api` exécute `collectstatic + migrate + seed_demo`. Une
 - le site front affiche le catalogue (le serveur Next pose l'en-tête, pas le navigateur)
 
 Puis ouvrir l'URL du service **front** (`https://bellecopie-front.onrender.com`) : la home,
-`/epreuves` (2 épreuves), et une fiche épreuve avec ses onglets Sujet / Rapport / Corrigé / Copie IA.
+`/epreuves` (2 épreuves), et une fiche épreuve avec ses onglets Sujet / Rapport / Corrigé IA.
 
 ## 4. Domaine personnalisé
 

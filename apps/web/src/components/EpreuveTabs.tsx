@@ -131,8 +131,9 @@ export function EpreuveTabs({
   const discussionsOuvertes = discussions !== null && discussions !== undefined;
   const dispo = ongletDisponible(sujetUrl, rapportUrl, copies, stock, copiesCommentees);
   const modeCopies = modeAffichageCopies(copiesCommentees.length);
-  // Corrigés brut / guidé publiés : un onglet Corrigé à deux modes, séparé de
-  // l'onglet Copie IA. Sinon, l'affichage historique (un onglet « Corrigés »).
+  // Corrigés brut / guidé publiés : un seul onglet « Corrigé IA » à deux modes
+  // (l'ancienne copie d'origine faisait doublon). Sinon, l'affichage historique,
+  // sous le même libellé.
   const publies = aDesCorrigesPublies(copies);
   const origine = publies ? copiesOrigine(copies) : copies;
   const voirCopie = dispo.copie || dispo.corrige;
@@ -141,15 +142,14 @@ export function EpreuveTabs({
       ? [
           ["sujet", "Sujet", dispo.sujet, `/epreuves/${slug}?doc=sujet`],
           ["rapport", "Rapport", dispo.rapport, `/epreuves/${slug}?doc=rapport`],
-          ["corrige", "Corrigé", dispo.corrige, `/epreuves/${slug}?doc=corrige`],
-          ["copie", "Copie IA", dispo.copie, `/epreuves/${slug}?doc=copie`],
+          ["corrige", "Corrigé IA", dispo.corrige, `/epreuves/${slug}?doc=corrige`],
         ]
       : [
           ["sujet", "Sujet", dispo.sujet, `/epreuves/${slug}?doc=sujet`],
           ["rapport", "Rapport", dispo.rapport, `/epreuves/${slug}?doc=rapport`],
           [
             "copie",
-            "Corrigés",
+            "Corrigé IA",
             voirCopie,
             dispo.copie ? `/epreuves/${slug}?doc=copie` : `/epreuves/${slug}?doc=corrige`,
           ],

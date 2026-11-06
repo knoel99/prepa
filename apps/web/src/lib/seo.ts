@@ -50,12 +50,12 @@ export function dispoListe(ep: EpreuveList): Record<Onglet, boolean> {
   const copieStock = ep.has_copie_markdown || ep.has_copie_pdf;
   const enregistrees = ep.copies_commentees.length > 0;
   if (ep.has_corrige_brut || ep.has_corrige_guide) {
-    // `nb_copies` ne compte alors que les copies d'origine (`nature=copie`).
+    // Corrigés publiés : un seul onglet « Corrigé IA », pas de copie d'origine en doublon.
     return {
       sujet: Boolean(ep.sujet_url) || ep.has_sujet_markdown || ep.has_sujet_pdf,
       rapport: Boolean(ep.rapport_url) || ep.has_rapport_markdown || ep.has_rapport_pdf,
       corrige: true,
-      copie: ep.nb_copies > 0 || enregistrees || copieStock,
+      copie: false,
     };
   }
   const copieBase = ep.nb_copies > (ep.has_corrige ? 1 : 0);
@@ -166,7 +166,7 @@ export function donneesFilAriane(nom: string, chemin: string) {
       {
         "@type": "ListItem",
         position: 1,
-        name: "Catalogue",
+        name: "Sujets et corrigés",
         item: `${SITE_URL}${CHEMIN_CATALOGUE}`,
       },
       {
