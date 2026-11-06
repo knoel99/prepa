@@ -83,6 +83,7 @@ class ExamContextListSerializer(serializers.ModelSerializer):
     has_corrige_brut_tex = serializers.SerializerMethodField()
     has_corrige_guide_pdf = serializers.SerializerMethodField()
     has_corrige_guide_tex = serializers.SerializerMethodField()
+    has_sujet_tex = serializers.SerializerMethodField()
     copies_commentees = serializers.SerializerMethodField()
     sujet_url = serializers.SerializerMethodField()
     rapport_url = serializers.SerializerMethodField()
@@ -110,6 +111,7 @@ class ExamContextListSerializer(serializers.ModelSerializer):
             "has_corrige_brut_tex",
             "has_corrige_guide_pdf",
             "has_corrige_guide_tex",
+            "has_sujet_tex",
             "copies_commentees",
             "sujet_url",
             "rapport_url",
@@ -223,6 +225,11 @@ class ExamContextListSerializer(serializers.ModelSerializer):
     @extend_schema_field(serializers.BooleanField())
     def get_has_corrige_guide_tex(self, obj: ExamContext) -> bool:
         return self._presence(obj).corrige_guide_tex
+
+    # Source LaTeX du sujet (`annales/<slug>/sujet.tex`), même inventaire du store.
+    @extend_schema_field(serializers.BooleanField())
+    def get_has_sujet_tex(self, obj: ExamContext) -> bool:
+        return self._presence(obj).sujet_tex
 
     @extend_schema_field(_VarianteListeSerializer(many=True))
     def get_copies_commentees(self, obj: ExamContext) -> list[dict[str, str | None]]:

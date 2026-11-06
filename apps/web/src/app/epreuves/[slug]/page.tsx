@@ -53,6 +53,7 @@ function stockDe(ep: EpreuveDetail): StockDocuments {
     corrigeBrutTex: Boolean(ep.has_corrige_brut_tex),
     corrigeGuidePdf: Boolean(ep.has_corrige_guide_pdf),
     corrigeGuideTex: Boolean(ep.has_corrige_guide_tex),
+    sujetTex: Boolean(ep.has_sujet_tex),
   };
 }
 

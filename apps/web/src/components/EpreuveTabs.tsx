@@ -16,7 +16,12 @@ import {
   modeCorrige,
 } from "@/lib/corriges";
 import { hrefDiscussions } from "@/lib/discussions";
-import { ongletDisponible, type Onglet, type StockDocuments } from "@/lib/onglets";
+import {
+  ongletDisponible,
+  sourceLatexSujet,
+  type Onglet,
+  type StockDocuments,
+} from "@/lib/onglets";
 import type { SessionPublique } from "@/lib/session";
 import type { CopieCommentee, CopieDetail } from "@/lib/types";
 import { DemandeAide } from "./DemandeAide";
@@ -234,6 +239,7 @@ export function EpreuveTabs({
                     }
                   : null
               }
+              latex={sourceLatexSujet(slug, stock)}
               baseHref={href("sujet")}
               vue={vue}
             />
