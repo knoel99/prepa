@@ -59,7 +59,8 @@ export function SpecimenCorrige({
           <details className="specimen__jury">
             <summary>
               <span>
-                {ETIQUETTE_JURY} <span className="specimen__jury-precision">· {PRECISION_JURY}</span>
+                {ETIQUETTE_JURY}
+                <span className="specimen__jury-precision"> · {PRECISION_JURY}</span>
               </span>
             </summary>
             <div

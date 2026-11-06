@@ -47,3 +47,18 @@ export function liensAffichage(corps: string | null, pdf: LienPdf | null): LienA
   }
   return liens;
 }
+
+/**
+ * Hôte d'un lien externe (énoncé, rapport du jury), sans `www.` :
+ * « vmaths.fr », « ens.psl.eu ». La plupart des énoncés anciens viennent
+ * d'une archive publique, pas de la banque : on nomme le site réel.
+ * URL illisible : « site externe ».
+ */
+export function hoteDocument(url: string): string {
+  try {
+    const hote = new URL(url).hostname.replace(/^www\./, "");
+    return hote || "site externe";
+  } catch {
+    return "site externe";
+  }
+}

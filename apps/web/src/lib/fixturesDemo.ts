@@ -4,22 +4,20 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-/** `npm test` et `next start` partent de apps/web ; un lancement depuis la racine reste couvert. */
-const DOSSIERS = ["../api/catalog/fixtures/demo", "apps/api/catalog/fixtures/demo"] as const;
-
 /** Un nom de fichier Markdown nu : ni dossier, ni remontée. */
 const NOM_FIXTURE = /^[a-z0-9_.-]+\.md$/i;
 
-/** Contenu d'une fixture de démonstration. Lève si le nom est refusé ou le fichier introuvable. */
+/**
+ * Contenu d'une fixture de démonstration. Lève si le nom est refusé ou le fichier introuvable.
+ * `npm test` et `next start` partent de apps/web ; un lancement depuis la racine reste couvert.
+ */
 export function lireFixtureDemo(nom: string): string {
   if (!NOM_FIXTURE.test(nom) || nom.includes("..")) throw new Error(`Fixture refusée : ${nom}`);
-  let erreur: unknown = null;
-  for (const dossier of DOSSIERS) {
-    try {
-      return readFileSync(join(process.cwd(), dossier, nom), "utf8");
-    } catch (e) {
-      erreur = e;
-    }
+  // Chemins littéraux : une boucle ou une variable de dossier fait tracer
+  // tout le projet par Turbopack (« Dynamic filesystem access »).
+  try {
+    return readFileSync(join(process.cwd(), "../api/catalog/fixtures/demo", nom), "utf8");
+  } catch {
+    return readFileSync(join(process.cwd(), "apps/api/catalog/fixtures/demo", nom), "utf8");
   }
-  throw erreur;
 }

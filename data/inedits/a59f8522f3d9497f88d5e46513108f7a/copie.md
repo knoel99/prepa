@@ -1,0 +1,1 @@
+Piste : polynôme $(X-1)^2$.

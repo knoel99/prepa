@@ -2,6 +2,12 @@ import { headers } from "next/headers";
 
 import { poserSecretFront } from "./secretFront";
 
+/**
+ * Délai maximal des drapeaux publics (paiement, IA) : une API qui accepte la
+ * connexion sans répondre ne bloque pas la page. Au-delà, le drapeau vaut false.
+ */
+export const DELAI_DRAPEAU_MS = 3_000;
+
 /** Origine Django (réseau privé en prod, loopback en dev). Jamais exposée au navigateur. */
 
 export function origineApi(): string {

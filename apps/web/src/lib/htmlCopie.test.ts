@@ -659,6 +659,51 @@ describe("blocs : une ligne Markdown = un bloc", () => {
   });
 });
 
+describe("ponctuation collée aux formules en ligne", () => {
+  const colles = (html: string): string[] =>
+    [...html.matchAll(/<span class="math-colle">([\s\S]*?)<\/span>(?= |<\/p>|$)/g)].map((m) => m[1]!);
+  const sansKatex = (fragment: string): string =>
+    fragment.replace(/<span class="katex">[\s\S]*<\/span>/, "K");
+
+  it("« ici ($\\|y\\|=0$) : » : parenthèses et deux-points dans un seul span", () => {
+    const html = htmlCopie("sert ici ($\\|y\\|=0$) : donc");
+    assert.equal(colles(html).length, 1);
+    assert.equal(sansKatex(colles(html)[0]!), "(K)\u00a0:");
+    assert.match(html, /sert ici <span class="math-colle">\(<span class="katex">/);
+    assert.match(html, /\)\u00a0:<\/span> donc<\/p>/);
+  });
+
+  it("« $Gx=0$ ; si » : l'espace avant le point-virgule devient insécable", () => {
+    const html = htmlCopie("$Gx=0$ ; si");
+    assert.equal(colles(html).length, 1);
+    assert.equal(sansKatex(colles(html)[0]!), "K\u00a0;");
+    assert.match(html, /\u00a0;<\/span> si<\/p>/);
+    assert.equal(html.includes(" ;"), false);
+  });
+
+  it("guillemets, virgule, point : chaque formule garde sa ponctuation", () => {
+    const html = htmlCopie("a $x$, $y$ et « $z$ ».");
+    assert.deepEqual(colles(html).map(sansKatex), ["K,", "«\u00a0K\u00a0»."]);
+    // La formule sans ponctuation voisine n'est pas enveloppée.
+    assert.match(html, /,<\/span> <span class="katex">/);
+  });
+
+  it("aucune formule centrée n'est enveloppée", () => {
+    const html = htmlCopie(["Avant :", "", "$$", "a = b", "$$", "", "Puis $$c = d$$.", ""].join("\n"));
+    assert.match(html, /class="katex-display"/);
+    assert.equal(html.includes("math-colle"), false);
+  });
+
+  it("la règle CSS empêche la coupure sans faire déborder la formule", () => {
+    const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
+    assert.match(css, /\n\.copie-prose \.math-colle \{\n  white-space: nowrap;\n\}/);
+    assert.match(
+      css,
+      /\n\.copie-prose \.math-colle > \.katex \{\n  max-width: calc\(100% - 1\.5em\);\n  white-space: normal;\n\}/,
+    );
+  });
+});
+
 describe("un seul h1 par page", () => {
   it("le titre `#` du document devient un paragraphe de titre", () => {
     const html = htmlCopie("# Corrigé de l'épreuve\n\n## Partie I\n\nTexte.");

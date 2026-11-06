@@ -2012,6 +2012,21 @@ td.catalogue__annee {
   display: none;
 }
 
+/*
+ * Ponctuation collée à une formule en ligne (`collerPonctuationMaths`,
+ * lib/htmlCopie.ts) : ni « ( » seule en fin de ligne, ni « . » ou « ; »
+ * seuls en début de ligne. La formule garde sa propre coupure interne
+ * (white-space: normal) et laisse la place de la ponctuation collée.
+ */
+.copie-prose .math-colle {
+  white-space: nowrap;
+}
+
+.copie-prose .math-colle > .katex {
+  max-width: calc(100% - 1.5em);
+  white-space: normal;
+}
+
 /* Formule centrée : c'est .katex-display qui défile, la formule reste un bloc. */
 .copie-prose .katex-display > .katex {
   display: block;
@@ -2660,8 +2675,9 @@ td.catalogue__annee {
 }
 
 @media (min-width: 1024px) {
+  /* 28rem : à 1024 px, le titre tient sur trois lignes et les deux boutons sur une. */
   .accueil__hero {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-columns: minmax(28rem, 5fr) minmax(0, 6fr);
     column-gap: clamp(2.5rem, 4vw, 3.5rem);
   }
 
@@ -2766,6 +2782,13 @@ td.catalogue__annee {
   min-width: 0;
 }
 
+/* Sur une colonne (moins de 1024 px), la feuille garde la longueur de ligne de 768 px. */
+@media (max-width: 1023.98px) {
+  .specimen {
+    max-width: 46rem;
+  }
+}
+
 .specimen__entete {
   display: flex;
   flex-wrap: wrap;
@@ -2867,6 +2890,12 @@ td.catalogue__annee {
 .specimen .copie-prose p {
   margin-block: 0.25rem;
   line-height: 1.6;
+}
+
+/* Le jeu de 2 px que KaTeX laisse après un indice ou un exposant : sans lui,
+   la formule défile de 2 px et devient un arrêt de tabulation vide. */
+.specimen .copie-prose .katex {
+  padding-inline-end: 2px;
 }
 
 .specimen__notations {
@@ -3299,6 +3328,16 @@ td.catalogue__annee {
   color: var(--color-gris);
   font-size: 13px;
   line-height: 1.5;
+}
+
+/* Seul lien inséré dans une phrase : le soulignement doit atteindre 3:1. */
+.accueil__tarifs .lien {
+  text-decoration-color: var(--color-gris-pale);
+}
+
+/* Même spécificité que la règle ci-dessus, placée après : le survol reste visible. */
+.accueil__tarifs .lien:hover {
+  text-decoration-color: currentColor;
 }
 
 .usages {

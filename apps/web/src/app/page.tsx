@@ -36,10 +36,9 @@ import {
   TITRE_RECENTES,
   TITRE_SORTIE,
   VIDE_RECENTES,
-  apercuEpreuves,
   detailAppel,
-  epreuveAvecGuide,
   leadCompte,
+  lireCatalogueAccueil,
   lienSpecimen,
   phraseTarifsAccueil,
   piecesEpreuve,
@@ -81,10 +80,7 @@ export default async function Accueil({
     paiementOuvert(),
     aideActive(),
   ]);
-  const horsLigne = page === null;
-  const nombre = page && Number.isInteger(page.count) ? page.count : null;
-  const recentes = page ? apercuEpreuves(page.results) : [];
-  const guide = page ? epreuveAvecGuide(page.results) : null;
+  const { horsLigne, nombre, recentes, guide } = lireCatalogueAccueil(page);
   const specimen = lireSpecimen();
   const etat: EtatAccueil = { paiementOuvert: ouvert, entrainementActif };
 
@@ -172,8 +168,10 @@ export default async function Accueil({
           <div className="flux__sources">
             {SOURCES_CORRIGE.map((groupe) => (
               <div key={groupe.id} className="flux__groupe">
-                <p className="flux__legende">{groupe.legende}</p>
-                <ul className="flux__entrees" role="list">
+                <p id={`flux-${groupe.id}`} className="flux__legende">
+                  {groupe.legende}
+                </p>
+                <ul className="flux__entrees" role="list" aria-labelledby={`flux-${groupe.id}`}>
                   {groupe.pieces.map((p) => (
                     <li
                       key={p.id}

@@ -180,12 +180,41 @@ export function apercuEpreuves<T extends EpreuveApercu>(
   return [...premiers, ...reste].slice(0, taille);
 }
 
+export type CatalogueAccueil<T> = {
+  /** Vrai si l'API n'a pas répondu ou a répondu autre chose qu'une page de catalogue. */
+  horsLigne: boolean;
+  /** Effectif du catalogue (`count`), `null` s'il est absent ou invalide. */
+  nombre: number | null;
+  recentes: T[];
+  guide: T | null;
+};
+
+/**
+ * Lit la première page du catalogue pour l'accueil. Une réponse inattendue
+ * (pas de tableau `results`) compte comme hors ligne : la page reste rendue,
+ * sans 500.
+ */
+export function lireCatalogueAccueil<T extends EpreuveList>(page: unknown): CatalogueAccueil<T> {
+  const brut = page as { count?: unknown; results?: unknown } | null | undefined;
+  if (!brut || typeof brut !== "object" || !Array.isArray(brut.results)) {
+    return { horsLigne: true, nombre: null, recentes: [], guide: null };
+  }
+  const resultats = brut.results as T[];
+  const nombre = typeof brut.count === "number" && Number.isInteger(brut.count) ? brut.count : null;
+  return {
+    horsLigne: false,
+    nombre,
+    recentes: apercuEpreuves(resultats),
+    guide: epreuveAvecGuide(resultats),
+  };
+}
+
 // ------------------------------------------- Méthode et limites (§2.3)
 
 export const TITRE_METHODE = "Comment un corrigé est rédigé";
 
 export const LEAD_METHODE = fr(
-  "Le corrigé part des documents de l'épreuve sans les remplacer : l'énoncé et, s'il est paru, le rapport du jury restent sur la fiche, à côté de lui.",
+  "Le corrigé s'ajoute aux documents de l'épreuve sans les remplacer : la fiche garde le lien vers l'énoncé et, dès sa parution, vers le rapport du jury.",
 );
 
 export const SOURCES_CORRIGE = [
@@ -207,8 +236,7 @@ export const SOURCES_CORRIGE = [
       {
         id: "programme",
         titre: "Le programme de l'année",
-        detail:
-          "Le programme officiel en vigueur l'année du concours, pour s'en tenir aux outils au programme.",
+        detail: "Le texte officiel en vigueur l'année du concours, pour s'en tenir aux outils qu'il prévoit.",
       },
       {
         id: "rapport",
@@ -262,7 +290,7 @@ export const LIMITES_ACCUEIL = [
   {
     titre: "Pas toujours appuyé sur le rapport.",
     detail:
-      "Un corrigé peut avoir été rédigé sans le rapport du jury, en particulier avant sa parution. Lisez le rapport à côté quand la fiche le propose.",
+      "Un corrigé peut avoir été rédigé sans le rapport du jury, en particulier avant sa parution. Quand la fiche le propose, lisez aussi le rapport, après avoir cherché.",
   },
 ] as const;
 
@@ -280,17 +308,20 @@ export const LIBELLE_TARIFS = "Voir les tarifs";
 /** Ce que le compte permet aujourd'hui, selon que la génération de sujets est branchée. */
 export function resumeUsages(etat: Pick<EtatAccueil, "entrainementActif">): string {
   return etat.entrainementActif
-    ? "vous entraîner et poser vos questions"
-    : "poser vos questions et signaler une erreur";
+    ? "vous entraîner et à poser vos questions"
+    : "poser vos questions et à signaler les erreurs";
 }
 
 export function leadCompte(etat: Pick<EtatAccueil, "entrainementActif">): string {
   return `La lecture reste libre. Le compte sert à ${resumeUsages(etat)}.`;
 }
 
-/** « Maths A et Maths B », tiré de EPREUVES : jamais en dur. */
+/** « Maths A (X-ENS, filière MP) et Maths B (X, filière MP-MPI) », tiré de EPREUVES : jamais en dur. */
 export function epreuvesEntrainement(): string {
-  const noms = EPREUVES.map((e) => e.libelle.split(" — ")[0]!.trim());
+  const noms = EPREUVES.map((e) => {
+    const [nom, precision] = e.libelle.split(" — ");
+    return precision ? `${nom!.trim()} (${precision.trim()})` : nom!.trim();
+  });
   return noms.length < 2 ? noms.join("") : `${noms.slice(0, -1).join(", ")} et ${noms[noms.length - 1]}`;
 }
 
@@ -317,7 +348,8 @@ export function usagesCompte(etat: Pick<EtatAccueil, "entrainementActif">): read
       detail: fr(
         `Un sujet au format du concours, sur le thème de votre choix. Pour l'instant : ${epreuvesEntrainement()}. Ce n'est pas une annale : il porte la mention « ${ETIQUETTE} ». Le nombre de sujets est limité.`,
       ),
-      lien: { href: "/entrainement", libelle: "Voir un aperçu de sujet" },
+      // L'aperçu montre le sujet Démo du catalogue, pas un sujet inédit : on parle du format.
+      lien: { href: "/entrainement", libelle: "Voir le format d'un sujet" },
     },
     discussions,
   ];
@@ -354,7 +386,7 @@ export function questionsAccueil(paiementOuvert: boolean): readonly { question: 
     {
       question: "Ce sont bien les sujets des concours ?",
       reponse:
-        "Oui. Chaque fiche renvoie vers l'énoncé publié par la banque et, lorsque la banque l'a publié, vers le rapport du jury. Seul le corrigé est rédigé ici.",
+        "Oui. Chaque fiche renvoie vers l'énoncé officiel, sur le site de la banque ou, à défaut, sur une archive publique qui le reproduit ; de même pour le rapport du jury, une fois paru. Sur une fiche d'épreuve, seul le corrigé est rédigé ici.",
     },
     {
       question: "Corrigé brut ou corrigé guidé : lequel lire ?",
@@ -369,7 +401,7 @@ export function questionsAccueil(paiementOuvert: boolean): readonly { question: 
     {
       question: "Peut-on partager une fiche avec sa classe ?",
       reponse:
-        "Oui. Chaque épreuve a une adresse stable, lisible sans compte. Le corrigé reste une aide de travail non officielle ; une erreur se signale dans les discussions publiques de l'épreuve.",
+        "Oui. Chaque fiche a une adresse stable et se lit sans compte. Le corrigé reste une aide de travail non officielle ; une erreur se signale dans les discussions publiques de l'épreuve.",
     },
   ].map((q) => ({ question: fr(q.question), reponse: fr(q.reponse) }));
 }
@@ -379,5 +411,5 @@ export function questionsAccueil(paiementOuvert: boolean): readonly { question: 
 export const TITRE_APPEL = "Lecture libre, inscription gratuite.";
 
 export function detailAppel(etat: Pick<EtatAccueil, "entrainementActif">): string {
-  return `Commencez par un sujet du catalogue. Le compte sert ensuite à ${resumeUsages(etat)}.`;
+  return fr(`Les sujets se lisent dès maintenant ; le compte gratuit sert à ${resumeUsages(etat)}.`);
 }

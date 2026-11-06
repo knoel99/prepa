@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { hrefDocument } from "@/lib/api";
 import { hrefPdfAnnale, type IdentiteEpreuve } from "@/lib/clePdf";
-import type { LienPdf } from "@/lib/affichageFiche";
+import { hoteDocument, type LienPdf } from "@/lib/affichageFiche";
 import { badgeVariante, hrefSignalerErreur, texteBadgeIa } from "@/lib/badgeCorrige";
 import { corrigeOuvert, hrefCorrige, libelleCorrige, modeAffichageCopies } from "@/lib/copiesAffichage";
 import {
@@ -233,7 +233,9 @@ export function EpreuveTabs({
             {texteStocke ? (
               <DemandeAide slug={slug} cible="question" active={aideActive} connecte={connecte} />
             ) : null}
-            {sujetUrl && <LienDocument href={sujetUrl} label="Ouvrir le sujet (banque d'origine)" />}
+            {sujetUrl && (
+              <LienDocument href={sujetUrl} label={`Ouvrir le sujet (${hoteDocument(sujetUrl)})`} />
+            )}
           </>
         )}
         {actif === "rapport" && (
@@ -252,7 +254,10 @@ export function EpreuveTabs({
               vue={vue}
             />
             {rapportUrl && (
-              <LienDocument href={rapportUrl} label="Ouvrir le rapport de jury (banque d'origine)" />
+              <LienDocument
+                href={rapportUrl}
+                label={`Ouvrir le rapport du jury (${hoteDocument(rapportUrl)})`}
+              />
             )}
           </>
         )}

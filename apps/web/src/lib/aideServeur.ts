@@ -1,4 +1,4 @@
-import { entetesInternes, origineApi } from "./origine";
+import { DELAI_DRAPEAU_MS, entetesInternes, origineApi } from "./origine";
 
 /** La clé reste sur l'API. Ici, seulement le drapeau public. */
 export async function aideActive(): Promise<boolean> {
@@ -8,6 +8,7 @@ export async function aideActive(): Promise<boolean> {
     reponse = await fetch(`${origineApi()}/api/catalog/ia/disponibilite/`, {
       headers: entetes,
       cache: "no-store",
+      signal: AbortSignal.timeout(DELAI_DRAPEAU_MS),
     });
   } catch {
     return false;

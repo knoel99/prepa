@@ -49,6 +49,7 @@ import {
   fr,
   leadCompte,
   lienSpecimen,
+  lireCatalogueAccueil,
   phraseTarifsAccueil,
   piecesEpreuve,
   questionsAccueil,
@@ -270,13 +271,43 @@ describe("honnêteté", () => {
       ["entrainement", "discussions"],
     );
     const entrainement = actifs.find((u) => u.id === "entrainement");
-    assert.ok(entrainement?.detail.includes("Maths A et Maths B"));
+    assert.ok(entrainement?.detail.includes("Maths A (X-ENS, filière MP) et Maths B (X, filière MP-MPI)"));
     assert.ok(entrainement?.detail.includes(ETIQUETTE));
     for (const etat of ETATS) {
       for (const usage of usagesCompte(etat)) {
         assert.doesNotMatch(`${usage.titre} ${usage.detail}`, /Déposer/);
       }
     }
+    assert.equal(
+      actifs.find((u) => u.id === "entrainement")?.lien?.libelle,
+      "Voir le format d'un sujet",
+    );
+  });
+
+  it("l'appel final ne contredit pas sa capsule d'inscription", () => {
+    for (const etat of ETATS) {
+      assert.doesNotMatch(detailAppel(etat), /Commencez par un sujet/);
+      assert.ok(detailAppel(etat).startsWith("Les sujets se lisent dès maintenant\u00a0; le compte gratuit sert à "));
+      assert.ok(leadCompte(etat).startsWith("La lecture reste libre. Le compte sert à "));
+    }
+    // Deux infinitifs coordonnés : la préposition « à » est reprise.
+    assert.equal(
+      leadCompte({ entrainementActif: true }),
+      "La lecture reste libre. Le compte sert à vous entraîner et à poser vos questions.",
+    );
+    assert.equal(
+      leadCompte({ entrainementActif: false }),
+      "La lecture reste libre. Le compte sert à poser vos questions et à signaler les erreurs.",
+    );
+  });
+
+  it("la provenance des énoncés n'est pas attribuée à la seule banque", () => {
+    const provenance = questionsAccueil(true).find((q) => q.question.startsWith("Ce sont bien les sujets"));
+    assert.ok(provenance);
+    assert.match(provenance.reponse, /archive publique/);
+    assert.doesNotMatch(provenance.reponse, /publié par la banque/);
+    assert.match(provenance.reponse, /Sur une fiche d'épreuve, seul le corrigé est rédigé ici\./);
+    assert.match(LEAD_METHODE, /la fiche garde le lien vers l'énoncé/);
   });
 });
 
@@ -312,6 +343,18 @@ describe("fonctions de l'accueil", () => {
       apercuEpreuves(stock, 2).map((ep) => ep.slug),
       ["a26", "p26"],
     );
+  });
+
+  it("catalogue de l'accueil : une réponse inattendue compte comme hors ligne, sans lever", () => {
+    for (const brut of [null, undefined, "x", 42, {}, { path: "/api/catalog/epreuves/" }, { count: 3, results: null }]) {
+      assert.deepEqual(lireCatalogueAccueil(brut), { horsLigne: true, nombre: null, recentes: [], guide: null });
+    }
+    const vu = lireCatalogueAccueil({ count: 12, results: [epreuve({ slug: "a" })] });
+    assert.equal(vu.horsLigne, false);
+    assert.equal(vu.nombre, 12);
+    assert.deepEqual(vu.recentes.map((ep) => ep.slug), ["a"]);
+    assert.equal(lireCatalogueAccueil({ count: "12", results: [] }).nombre, null);
+    assert.equal(lireCatalogueAccueil({ count: 1.5, results: [] }).nombre, null);
   });
 
   it("aperçu : la Démo seulement en dernier recours", () => {
@@ -372,7 +415,7 @@ describe("fonctions de l'accueil", () => {
   });
 
   it("épreuves d'entraînement tirées de EPREUVES", () => {
-    assert.equal(epreuvesEntrainement(), "Maths A et Maths B");
+    assert.equal(epreuvesEntrainement(), "Maths A (X-ENS, filière MP) et Maths B (X, filière MP-MPI)");
   });
 });
 
@@ -382,7 +425,7 @@ describe("sources des pages", () => {
   it("l'accueil lit le count, le paiement, l'IA, le spécimen et le prix à l'exécution", () => {
     for (const appel of [
       /listerEpreuves\(/,
-      /page\.count/,
+      /lireCatalogueAccueil\(page\)/,
       /surtitreAccueil\(nombre\)/,
       /paiementOuvert\(/,
       /aideActive\(/,
