@@ -60,3 +60,36 @@ export function modeCorrige(
 export function hrefModeCorrige(slug: string, mode: ModeCorrige): string {
   return `/epreuves/${slug}?doc=corrige&mode=${mode}`;
 }
+
+/** Drapeaux de fichiers d'export (`has_corrige_<mode>_<pdf|tex>` de l'API). */
+export type ExportsDisponibles = {
+  corrigeBrutPdf?: boolean;
+  corrigeBrutTex?: boolean;
+  corrigeGuidePdf?: boolean;
+  corrigeGuideTex?: boolean;
+};
+
+export type LienExport = { href: string; label: string };
+
+const NOM_MODE: Record<ModeCorrige, string> = { brut: "corrigé brut", guide: "corrigé guidé" };
+
+/**
+ * Liens « PDF » et « Source LaTeX » du mode affiché, seulement s'ils existent.
+ * Même préfixe que `hrefDocument` : `/api/catalog/documents/corriges/<slug>/<mode>.<ext>`.
+ */
+export function exportsCorrige(
+  slug: string,
+  mode: ModeCorrige,
+  dispo: ExportsDisponibles,
+): { pdf: LienExport | null; latex: LienExport | null } {
+  const suffixe = mode === "brut" ? "Brut" : "Guide";
+  const base = `/api/catalog/documents/corriges/${slug}/${mode}`;
+  return {
+    pdf: dispo[`corrige${suffixe}Pdf`]
+      ? { href: `${base}.pdf`, label: `Ouvrir le PDF du ${NOM_MODE[mode]}` }
+      : null,
+    latex: dispo[`corrige${suffixe}Tex`]
+      ? { href: `${base}.tex`, label: `Ouvrir la source LaTeX du ${NOM_MODE[mode]}` }
+      : null,
+  };
+}

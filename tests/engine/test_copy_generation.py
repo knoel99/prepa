@@ -29,7 +29,10 @@ class _FakeProvider:
 
 def _epreuve(rapport: Path | None = None) -> ExamContext:
     return ExamContext(
-        concours="X-ENS", filiere="MP", matiere="Maths A", annee=2022,
+        concours="X-ENS",
+        filiere="MP",
+        matiere="Maths A",
+        annee=2022,
         sujet=Path("/inexistant/sujet.pdf"),  # jamais lu : le provider est simulé
         rapport=rapport,
     )

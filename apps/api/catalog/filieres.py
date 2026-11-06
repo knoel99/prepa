@@ -82,3 +82,16 @@ def filiere_canonique(segment: str) -> str:
     if liste:
         return liste[0]
     return (segment or "").strip().lower()
+
+
+def slugs_par_filiere(ep: dict) -> list[str]:
+    """Slugs des fiches par filière d'une épreuve commune (vide si filière simple)."""
+    from bellecopie.corpus.index import _slugify
+    from bellecopie.corpus.index import slug as canonical_slug
+
+    liste = decouper_liste(_slugify(str(ep.get("filiere") or "")))
+    if not liste:
+        return []
+    return [
+        canonical_slug(ep["concours"], LIBELLES[f], ep["matiere"], int(ep["annee"])) for f in liste
+    ]

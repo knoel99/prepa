@@ -9,7 +9,7 @@ export const ANCRE_MARKDOWN = "corps-markdown";
 export type LienPdf = { href: string; label: string };
 
 export type LienAffichage = {
-  kind: "markdown" | "pdf";
+  kind: "markdown" | "pdf" | "latex";
   href: string;
   label: string;
   /** Le PDF quitte la page. Le Markdown reste une ancre vers le corps. */
@@ -24,10 +24,14 @@ export function corpsAffichable(texte: string | null | undefined): string | null
 }
 
 /**
- * Markdown puis PDF, dans cet ordre, seulement ceux qui existent.
+ * Markdown, PDF puis source LaTeX, dans cet ordre, seulement ceux qui existent.
  * Sans corps, l'option Markdown est absente. Le PDF déjà connu reste.
  */
-export function liensAffichage(corps: string | null, pdf: LienPdf | null): LienAffichage[] {
+export function liensAffichage(
+  corps: string | null,
+  pdf: LienPdf | null,
+  latex: LienPdf | null = null,
+): LienAffichage[] {
   const liens: LienAffichage[] = [];
   if (corpsAffichable(corps)) {
     liens.push({
@@ -44,6 +48,9 @@ export function liensAffichage(corps: string | null, pdf: LienPdf | null): LienA
       label: pdf.label,
       externe: true,
     });
+  }
+  if (latex) {
+    liens.push({ kind: "latex", href: latex.href, label: latex.label, externe: true });
   }
   return liens;
 }

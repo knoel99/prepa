@@ -41,6 +41,7 @@ export function DocumentPanneau({
   baseHref,
   vue,
   pdf = null,
+  latex = null,
   slug,
   connecte = false,
   entete = null,
@@ -50,6 +51,8 @@ export function DocumentPanneau({
   baseHref: string;
   vue: VueDocument;
   pdf?: LienPdf | null;
+  /** Source LaTeX (corrigé publié), à côté du PDF. */
+  latex?: LienPdf | null;
   /** Présent sur une copie : les titres portent un lien « Commenter ». */
   slug?: string;
   /** Compte ouvert : la question sur une sélection peut être publiée. */
@@ -76,7 +79,7 @@ export function DocumentPanneau({
         {lien("source", "Source")}
       </div>
       <div className="barre-document__actions">
-        <OptionsAffichage corps={contenu} pdf={pdf} />
+        <OptionsAffichage corps={contenu} pdf={pdf} latex={latex} />
         <CopierBouton texte={contenu} />
       </div>
     </>
@@ -109,11 +112,13 @@ export function DocumentPanneau({
 export function DocumentOuPdf({
   corps,
   pdf,
+  latex = null,
   entete = null,
   ...panneau
 }: {
   corps: string | null;
   pdf: LienPdf | null;
+  latex?: LienPdf | null;
   baseHref: string;
   vue: VueDocument;
   slug?: string;
@@ -121,12 +126,13 @@ export function DocumentOuPdf({
   entete?: EnteteCorrige | null;
   guide?: boolean;
 }) {
-  if (corps) return <DocumentPanneau contenu={corps} pdf={pdf} entete={entete} {...panneau} />;
-  if (!pdf && !entete) return null;
+  if (corps)
+    return <DocumentPanneau contenu={corps} pdf={pdf} latex={latex} entete={entete} {...panneau} />;
+  if (!pdf && !latex && !entete) return null;
   return (
     <div className={entete ? "document-corrige" : undefined}>
       {entete ? <Entete entete={entete} /> : null}
-      <OptionsAffichage corps={null} pdf={pdf} />
+      <OptionsAffichage corps={null} pdf={pdf} latex={latex} />
     </div>
   );
 }

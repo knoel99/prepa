@@ -48,3 +48,23 @@ describe("option Markdown à côté du PDF", () => {
     assert.equal(corpsAffichable(undefined), null);
   });
 });
+
+describe("source LaTeX d'un corrigé", () => {
+  it("vient après le PDF, en lien externe", () => {
+    const latex = { href: "/api/catalog/documents/corriges/s/brut.tex", label: "Source" };
+    const liens = liensAffichage("Corps.", PDF, latex);
+    assert.deepEqual(
+      liens.map((lien) => lien.kind),
+      ["markdown", "pdf", "latex"],
+    );
+    assert.equal(liens[2]?.href, latex.href);
+    assert.equal(liens[2]?.externe, true);
+  });
+
+  it("absente par défaut", () => {
+    assert.deepEqual(
+      liensAffichage("Corps.", PDF).map((lien) => lien.kind),
+      ["markdown", "pdf"],
+    );
+  });
+});

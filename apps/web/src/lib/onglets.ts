@@ -11,6 +11,11 @@ export type StockDocuments = {
   rapportPdf?: boolean;
   copieMarkdown?: boolean;
   copiePdf?: boolean;
+  /** Exports PDF et LaTeX des corrigés publiés, par mode. */
+  corrigeBrutPdf?: boolean;
+  corrigeBrutTex?: boolean;
+  corrigeGuidePdf?: boolean;
+  corrigeGuideTex?: boolean;
 };
 
 export function ongletDisponible(

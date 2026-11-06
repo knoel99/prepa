@@ -49,6 +49,10 @@ function stockDe(ep: EpreuveDetail): StockDocuments {
     rapportPdf: ep.has_rapport_pdf,
     copieMarkdown: ep.has_copie_markdown || Boolean(texteOuRien(ep.copie_markdown)),
     copiePdf: ep.has_copie_pdf,
+    corrigeBrutPdf: Boolean(ep.has_corrige_brut_pdf),
+    corrigeBrutTex: Boolean(ep.has_corrige_brut_tex),
+    corrigeGuidePdf: Boolean(ep.has_corrige_guide_pdf),
+    corrigeGuideTex: Boolean(ep.has_corrige_guide_tex),
   };
 }
 

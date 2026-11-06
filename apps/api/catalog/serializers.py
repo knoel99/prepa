@@ -79,6 +79,10 @@ class ExamContextListSerializer(serializers.ModelSerializer):
     has_rapport_pdf = serializers.SerializerMethodField()
     has_copie_markdown = serializers.SerializerMethodField()
     has_copie_pdf = serializers.SerializerMethodField()
+    has_corrige_brut_pdf = serializers.SerializerMethodField()
+    has_corrige_brut_tex = serializers.SerializerMethodField()
+    has_corrige_guide_pdf = serializers.SerializerMethodField()
+    has_corrige_guide_tex = serializers.SerializerMethodField()
     copies_commentees = serializers.SerializerMethodField()
     sujet_url = serializers.SerializerMethodField()
     rapport_url = serializers.SerializerMethodField()
@@ -102,6 +106,10 @@ class ExamContextListSerializer(serializers.ModelSerializer):
             "has_rapport_pdf",
             "has_copie_markdown",
             "has_copie_pdf",
+            "has_corrige_brut_pdf",
+            "has_corrige_brut_tex",
+            "has_corrige_guide_pdf",
+            "has_corrige_guide_tex",
             "copies_commentees",
             "sujet_url",
             "rapport_url",
@@ -197,6 +205,24 @@ class ExamContextListSerializer(serializers.ModelSerializer):
     @extend_schema_field(serializers.BooleanField())
     def get_has_copie_pdf(self, obj: ExamContext) -> bool:
         return self._presence(obj).copie_pdf
+
+    # Exports du corrigé (PDF, source LaTeX) : clés exactes `corriges/<slug>/<mode>.<ext>`
+    # dans l'inventaire du store, comme les autres drapeaux de fichiers (pas de N+1).
+    @extend_schema_field(serializers.BooleanField())
+    def get_has_corrige_brut_pdf(self, obj: ExamContext) -> bool:
+        return self._presence(obj).corrige_brut_pdf
+
+    @extend_schema_field(serializers.BooleanField())
+    def get_has_corrige_brut_tex(self, obj: ExamContext) -> bool:
+        return self._presence(obj).corrige_brut_tex
+
+    @extend_schema_field(serializers.BooleanField())
+    def get_has_corrige_guide_pdf(self, obj: ExamContext) -> bool:
+        return self._presence(obj).corrige_guide_pdf
+
+    @extend_schema_field(serializers.BooleanField())
+    def get_has_corrige_guide_tex(self, obj: ExamContext) -> bool:
+        return self._presence(obj).corrige_guide_tex
 
     @extend_schema_field(_VarianteListeSerializer(many=True))
     def get_copies_commentees(self, obj: ExamContext) -> list[dict[str, str | None]]:
