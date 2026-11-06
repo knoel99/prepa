@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { ANCRE_MARKDOWN, corpsAffichable, liensAffichage } from "./affichageFiche.ts";
+import { ANCRE_MARKDOWN, corpsAffichable, hoteDocument, liensAffichage } from "./affichageFiche.ts";
 
 const PDF = {
   href: "/api/catalog/documents/annales/x-ens_mp_maths-a_2025/sujet.pdf",
@@ -46,6 +46,16 @@ describe("option Markdown à côté du PDF", () => {
     assert.deepEqual(liensAffichage(null, null), []);
     assert.equal(corpsAffichable(null), null);
     assert.equal(corpsAffichable(undefined), null);
+  });
+});
+
+describe("hôte d'un lien externe", () => {
+  it("nomme le site réel, sans www, et retombe sur « site externe »", () => {
+    assert.equal(hoteDocument("https://www.vmaths.fr/sujets/x2019.pdf"), "vmaths.fr");
+    assert.equal(hoteDocument("https://www.ens.psl.eu/rapport.pdf"), "ens.psl.eu");
+    assert.equal(hoteDocument("https://bibmath.net/r.pdf"), "bibmath.net");
+    assert.equal(hoteDocument("pas une url"), "site externe");
+    assert.equal(hoteDocument(""), "site externe");
   });
 });
 

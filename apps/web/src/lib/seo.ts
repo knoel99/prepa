@@ -8,7 +8,7 @@ import type { EpreuveList } from "./types.ts";
 export const SITE_URL = "https://labellecopie.fr";
 
 export const DESCRIPTION_SITE =
-  "Sujets de concours, rapports de jury, copies commentées et corrigés, pour savoir ce que le jury attend.";
+  "Sujets des concours scientifiques, rapports du jury et corrigés rédigés par IA, réunis par épreuve. Lecture libre, sans compte.";
 
 export const DESCRIPTION_CATALOGUE =
   "Liste des épreuves : sujets, rapports de jury, copies commentées et corrigés.";

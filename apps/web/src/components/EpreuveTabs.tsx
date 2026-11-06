@@ -2,12 +2,13 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { hrefDocument } from "@/lib/api";
 import { hrefPdfAnnale, type IdentiteEpreuve } from "@/lib/clePdf";
-import type { LienPdf } from "@/lib/affichageFiche";
+import { hoteDocument, type LienPdf } from "@/lib/affichageFiche";
 import { badgeVariante, hrefSignalerErreur, texteBadgeIa } from "@/lib/badgeCorrige";
 import { corrigeOuvert, hrefCorrige, libelleCorrige, modeAffichageCopies } from "@/lib/copiesAffichage";
 import {
   LIBELLES_MODE,
   MODES_CORRIGE,
+  USAGE_MODE_CORRIGE,
   aDesCorrigesPublies,
   copiesOrigine,
   corrigesPublies,
@@ -246,7 +247,9 @@ export function EpreuveTabs({
             {texteStocke ? (
               <DemandeAide slug={slug} cible="question" active={aideActive} connecte={connecte} />
             ) : null}
-            {sujetUrl && <LienDocument href={sujetUrl} label="Ouvrir le sujet (banque d'origine)" />}
+            {sujetUrl && (
+              <LienDocument href={sujetUrl} label={`Ouvrir le sujet (${hoteDocument(sujetUrl)})`} />
+            )}
           </>
         )}
         {actif === "rapport" && (
@@ -265,7 +268,10 @@ export function EpreuveTabs({
               vue={vue}
             />
             {rapportUrl && (
-              <LienDocument href={rapportUrl} label="Ouvrir le rapport de jury (banque d'origine)" />
+              <LienDocument
+                href={rapportUrl}
+                label={`Ouvrir le rapport du jury (${hoteDocument(rapportUrl)})`}
+              />
             )}
           </>
         )}
@@ -321,13 +327,6 @@ export function EpreuveTabs({
   );
 }
 
-/** Phrase d'usage sous la bascule (docs/CORRIGES.md, « Pourquoi deux corrigés »). */
-const USAGE_MODE = {
-  brut: "Réponses complètes dans la numérotation du sujet : pour vérifier et s'autocorriger.",
-  guide:
-    "Cherchez d'abord seul. En cas de blocage, ouvrez une indication, réessayez, puis seulement la solution.",
-} as const;
-
 /**
  * Onglet Corrigé à deux modes : bascule segmentée Brut | Guidé
  * (`?doc=corrige&mode=brut|guide`, `brut` par défaut). Un mode absent
@@ -380,7 +379,7 @@ function CorrigesPublies({
             ),
           )}
         </div>
-        <p className="bascule-corrige__usage">{USAGE_MODE[mode]}</p>
+        <p className="bascule-corrige__usage">{USAGE_MODE_CORRIGE[mode]}</p>
       </div>
       <DocumentOuPdf
         key={mode}

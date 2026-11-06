@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
 import {
+  BADGE_IA_NON_VERIFIE,
   badgeVariante,
   dateVerification,
   hrefSignalerErreur,
@@ -28,7 +29,8 @@ describe("badge rédigé par IA", () => {
   });
 
   it("dit non vérifié quand la date manque ou est illisible", () => {
-    assert.equal(texteBadgeIa({ ...IA, validation: null }), "Rédigé par IA, non vérifié");
+    assert.equal(BADGE_IA_NON_VERIFIE, "Rédigé par IA, non vérifié");
+    assert.equal(texteBadgeIa({ ...IA, validation: null }), BADGE_IA_NON_VERIFIE);
     assert.equal(texteBadgeIa({ ...IA, validation: undefined }), "Rédigé par IA, non vérifié");
     assert.equal(
       texteBadgeIa({ ...IA, validation: { validee_le: "   " } }),

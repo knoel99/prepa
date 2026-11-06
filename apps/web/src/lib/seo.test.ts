@@ -46,7 +46,8 @@ describe("balises de partage", () => {
     assert.equal(IMAGE_ACCUEIL_META.height, 630);
     assert.doesNotMatch(DESCRIPTION_SITE, /Lecture seule/);
     assert.doesNotMatch(DESCRIPTION_CATALOGUE, /Lecture seule/);
-    assert.match(DESCRIPTION_SITE, /rapports de jury/);
+    assert.match(DESCRIPTION_SITE, /rapports du jury/);
+    assert.match(DESCRIPTION_SITE, /rédigés par IA/);
   });
 
   it("nomme le site dans le titre de partage des tarifs", () => {

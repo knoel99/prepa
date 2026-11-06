@@ -41,7 +41,9 @@ export function ApercuAnonyme() {
           J&apos;ai déjà un compte
         </Link>
       </div>
-      <p className="texte-aide mt-3 mb-0">{ETIQUETTE}.</p>
+      <p className="texte-aide mt-3 mb-0">
+        Les sujets générés portent la mention «&nbsp;{ETIQUETTE}&nbsp;».
+      </p>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import { normaliserForfait, type IdForfait } from "@/config/forfaits";
 
-import { entetesInternes, origineApi } from "./origine";
+import { DELAI_DRAPEAU_MS, entetesInternes, origineApi } from "./origine";
 import { jetonAccesSansRafraichir } from "./session";
 
 export type EtatAbonnement = {
@@ -15,6 +15,7 @@ export async function paiementOuvert(): Promise<boolean> {
     const reponse = await fetch(`${origineApi()}/api/stripe/disponibilite/`, {
       headers: entetesInternes(),
       cache: "no-store",
+      signal: AbortSignal.timeout(DELAI_DRAPEAU_MS),
     });
     if (!reponse.ok) return false;
     const brut = (await reponse.json().catch(() => null)) as { actif?: unknown } | null;

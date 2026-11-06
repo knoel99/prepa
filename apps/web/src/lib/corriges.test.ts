@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import {
+  USAGE_MODE_CORRIGE,
   aDesCorrigesPublies,
   copiesOrigine,
   corrigesPublies,
@@ -90,6 +91,16 @@ describe("corrigés publiés", () => {
       nb_copies: 1,
     } as unknown as EpreuveList;
     assert.deepEqual(dispoListe(ligne), { sujet: false, rapport: false, corrige: true, copie: false });
+  });
+});
+
+describe("phrase d'usage des deux corrigés", () => {
+  it("garde les textes de la bascule, partagés avec l'accueil", () => {
+    assert.deepEqual(USAGE_MODE_CORRIGE, {
+      brut: "Réponses complètes dans la numérotation du sujet : pour vérifier et s'autocorriger.",
+      guide:
+        "Cherchez d'abord seul. En cas de blocage, ouvrez une indication, réessayez, puis seulement la solution.",
+    });
   });
 });
 

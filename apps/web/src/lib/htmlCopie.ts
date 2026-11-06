@@ -584,6 +584,65 @@ function preparerFormules() {
   };
 }
 
+/** Ouvrante en fin de texte, juste avant une formule : `(`, `[`, `«`, plus une espace éventuelle. */
+const OUVRANTE_AVANT = /[(\[«][  ]?$/;
+/** Fermantes et ponctuation en tête de texte, juste après une formule : `)`, `.`, ` ;`, ` »`… */
+const FERMANTE_APRES = /^(?:[\s ]*[)\].,;:!?»])+/;
+
+const estFormuleEnLigne = (noeud: ElementContent): noeud is Element =>
+  noeud.type === "element" && noeud.tagName === "span" && classesDe(noeud).includes("katex");
+
+/**
+ * Après KaTeX : une formule en ligne est un inline-block, et le navigateur
+ * peut couper la ligne juste avant ou juste après elle. La parenthèse
+ * ouvrante restait seule en fin de ligne, le point ou le « ; » partait
+ * seul au début de la suivante.
+ * La ponctuation collée à la formule passe avec elle dans un
+ * `<span class="math-colle">` (`white-space: nowrap` en CSS). Les blancs
+ * de part et d'autre deviennent insécables (typographie française :
+ * `$Gx=0$ ; si`, `« $z$ »`). Les formules centrées ne sont pas touchées.
+ */
+function collerPonctuationMaths() {
+  return (arbre: Root) => {
+    visit(arbre, "element", (noeud) => {
+      const classes = classesDe(noeud);
+      if (classes.includes("katex") || classes.includes("katex-display") || classes.includes("math-colle")) {
+        return SKIP;
+      }
+      if (!noeud.children.some(estFormuleEnLigne)) return;
+      const enfants: ElementContent[] = [];
+      for (let i = 0; i < noeud.children.length; i++) {
+        const enfant = noeud.children[i]!;
+        if (!estFormuleEnLigne(enfant)) {
+          if (enfant.type !== "text" || enfant.value) enfants.push(enfant);
+          continue;
+        }
+        const colle: ElementContent[] = [];
+        const avant = enfants[enfants.length - 1];
+        const ouvrante = avant?.type === "text" ? OUVRANTE_AVANT.exec(avant.value) : null;
+        if (avant?.type === "text" && ouvrante) {
+          avant.value = avant.value.slice(0, -ouvrante[0].length);
+          if (!avant.value) enfants.pop();
+          colle.push({ type: "text", value: ouvrante[0].replace(" ", "\u00a0") });
+        }
+        colle.push(enfant);
+        const apres = noeud.children[i + 1];
+        const fermante = apres?.type === "text" ? FERMANTE_APRES.exec(apres.value) : null;
+        if (apres?.type === "text" && fermante) {
+          apres.value = apres.value.slice(fermante[0].length);
+          colle.push({ type: "text", value: fermante[0].replace(/[\s ]+/g, " ") });
+        }
+        enfants.push(
+          colle.length > 1
+            ? { type: "element", tagName: "span", properties: { className: ["math-colle"] }, children: colle }
+            : enfant,
+        );
+      }
+      noeud.children = enfants;
+    });
+  };
+}
+
 /**
  * Dessine une copie dans le navigateur, à partir du Markdown.
  * Formules comprises. Ce n'est pas le HTML servi :
@@ -609,6 +668,7 @@ export function htmlCopie(
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(preparerFormules)
     .use(rehypeKatex, optionsKatex())
+    .use(collerPonctuationMaths)
     .use(preparerCopie, options?.slug, origine)
     .use(figuresCorrige)
     .use(alertesCorrige, { guide: options?.guide })

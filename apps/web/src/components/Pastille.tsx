@@ -1,6 +1,9 @@
-export type TonPastille = "accent" | "neutre" | "pleine";
+export type TonPastille = "accent" | "neutre" | "pleine" | "jury" | "ia";
 
-/** Étiquette en pilule. `pleine` est réservée à un seul usage à la fois. */
+/**
+ * Étiquette en pilule. `pleine` est réservée à un seul usage à la fois ;
+ * `jury` (sanguine) marque le rapport du jury, `ia` (tirets) ce que rédige l'IA.
+ */
 export function Pastille({
   ton = "neutre",
   className,

@@ -102,6 +102,11 @@ export function formaterPrix(centimes: number): string {
   return `${euros},${String(reste).padStart(2, "0")} €`;
 }
 
+/** Prix mensuel le plus bas parmi les forfaits payants (« 4,99 € »), tiré de PRIX_CENTIMES. */
+export function prixMinimumPayant(): string {
+  return formaterPrix(Math.min(...Object.values(PRIX_CENTIMES).filter((centimes) => centimes > 0)));
+}
+
 function nomDe(id: IdForfait): string {
   switch (id) {
     case "gratuit":

@@ -4,8 +4,7 @@
  * et aucun modèle n'est appelé.
  */
 
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { lireFixtureDemo } from "./fixturesDemo.ts";
 
 export const SLUG_SUJET_EXEMPLE = "demo_mp_maths-a_2024";
 
@@ -34,17 +33,12 @@ const NOM_SUJET = "sujet_demo_mp_maths-a_2024.md";
 let memoire: string | null = null;
 
 /**
- * Corps Markdown du sujet d'exemple.
- * Chemin littéral : `npm test` et `next start` partent de apps/web,
- * un lancement depuis la racine du dépôt reste couvert.
+ * Corps Markdown du sujet d'exemple (`lireFixtureDemo` : depuis apps/web,
+ * ou depuis la racine du dépôt). Mémoïsé.
  */
 export function lireSujetExemple(): string {
   if (memoire !== null) return memoire;
-  try {
-    memoire = readFileSync(join(process.cwd(), "../api/catalog/fixtures/demo", NOM_SUJET), "utf8");
-  } catch {
-    memoire = readFileSync(join(process.cwd(), "apps/api/catalog/fixtures/demo", NOM_SUJET), "utf8");
-  }
+  memoire = lireFixtureDemo(NOM_SUJET);
   return memoire;
 }
 

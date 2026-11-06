@@ -38,9 +38,11 @@
   --color-accent-doux: #eafaf0;
   --color-accent-filet: rgb(22 138 73 / 0.4);
 
-  /* Sélection des blocs de la copie (et rien d'autre). */
+  /* Sélection des blocs de la copie et marques du jury (encadrés, accueil). */
   --color-sanguine: #6b2d2d;
   --color-sanguine-doux: #f3eaea;
+  /* Filet de marge de la feuille-spécimen (accueil). Décor, jamais sous un texte ; ≥ 3:1 sur surface. */
+  --color-marge: rgb(107 45 45 / 0.55);
   --color-danger: #b42318;
 
   /* Texte posé sur un fond encre (capsule, option choisie) ou accent-encre. */
@@ -114,6 +116,7 @@ html {
   --color-accent-filet: rgb(63 191 117 / 0.45);
   --color-sanguine: #e3a3a3;
   --color-sanguine-doux: #33201f;
+  --color-marge: rgb(227 163 163 / 0.5);
   --color-danger: #ff8a80;
   --color-sur-encre: #121315;
   --color-encre-survol: #d0d0d0;
@@ -161,6 +164,7 @@ html {
     --color-accent-filet: rgb(63 191 117 / 0.45);
     --color-sanguine: #e3a3a3;
     --color-sanguine-doux: #33201f;
+    --color-marge: rgb(227 163 163 / 0.5);
     --color-danger: #ff8a80;
     --color-sur-encre: #121315;
     --color-encre-survol: #d0d0d0;
@@ -767,6 +771,19 @@ a {
   padding-inline: 8px;
   background: var(--color-accent-encre);
   color: var(--color-sur-accent);
+}
+
+/* Le rapport du jury : même sanguine que l'encadré « Attentes du jury ». */
+.pastille--jury {
+  background: var(--alerte-jury-fond);
+  color: var(--alerte-jury-titre);
+}
+
+/* Ce que rédige l'IA : tirets, comme une solution repliée. */
+.pastille--ia {
+  border: 1px dashed var(--color-filet-focus);
+  background: transparent;
+  color: var(--color-encre-douce);
 }
 
 a.pastille:hover {
@@ -1995,6 +2012,21 @@ td.catalogue__annee {
   display: none;
 }
 
+/*
+ * Ponctuation collée à une formule en ligne (`collerPonctuationMaths`,
+ * lib/htmlCopie.ts) : ni « ( » seule en fin de ligne, ni « . » ou « ; »
+ * seuls en début de ligne. La formule garde sa propre coupure interne
+ * (white-space: normal) et laisse la place de la ponctuation collée.
+ */
+.copie-prose .math-colle {
+  white-space: nowrap;
+}
+
+.copie-prose .math-colle > .katex {
+  max-width: calc(100% - 1.5em);
+  white-space: normal;
+}
+
 /* Formule centrée : c'est .katex-display qui défile, la formule reste un bloc. */
 .copie-prose .katex-display > .katex {
   display: block;
@@ -2608,206 +2640,860 @@ td.catalogue__annee {
 }
 
 /* --------------------------------------------------------------- Accueil */
+/*
+ * Accroche + spécimen de corrigé guidé, puis blocs séparés par un filet.
+ * Couleurs : jetons uniquement. La règle `.entete__marque` (420 px) qui
+ * suit n'est pas propre à l'accueil : elle reste en place.
+ */
 
-.landing {
+.accueil {
+  --accueil-espace: clamp(3rem, 1.5rem + 4.5vw, 5.5rem);
+  --accueil-h1: clamp(1.875rem, 1.2rem + 2vw, 2.625rem);
+  --accueil-h2: clamp(1.25rem, 1rem + 0.9vw, 1.625rem);
+  --accueil-chapo: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
   display: flex;
   flex-direction: column;
-  gap: clamp(2rem, 4vh, 3rem);
+  gap: var(--accueil-espace);
   width: 100%;
-  max-width: 68rem;
+  max-width: calc(72rem + 2 * var(--cadre-pad-x));
   margin-inline: auto;
 }
 
-.landing__hero,
-.landing__appel {
-  padding: clamp(1.25rem, 4vw, 2.5rem);
-}
-
-.landing__sur {
-  margin: 0 0 0.5rem;
-  color: var(--color-accent-encre);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.landing__titre {
+/* Listes sans puces : `role="list"` garde la sémantique. Spécificité 0,1,0 : les classes plus bas l'emportent. */
+.accueil :where(ul[role="list"], ol[role="list"]) {
   margin: 0;
-  max-width: 26ch;
-  font-family: var(--font-sans);
-  font-size: clamp(1.6rem, 4.2vw, 2.5rem);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-}
-
-.landing__sous {
-  margin: 0.75rem 0 0;
-  max-width: 56ch;
-  color: var(--color-gris);
-  font-size: clamp(0.95rem, 1.6vw, 1.0625rem);
-  line-height: 1.5;
-}
-
-.landing__ctas {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 0.75rem;
-  margin-top: 1.25rem;
-}
-
-.landing__cta {
-  min-height: 40px;
-  padding: 0 1rem;
-  font-size: 14px;
-}
-
-/* Lien secondaire : le même que « Voir les forfaits » sous l'accroche. */
-.landing__forfait,
-.landing__entete .lien {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--color-accent-encre);
-  text-underline-offset: 3px;
-}
-
-.landing__entete {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-}
-
-.landing__grille,
-.landing__etapes,
-.landing__apercu {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-  gap: 0.75rem;
-  margin: 1rem 0 0;
   padding: 0;
   list-style: none;
 }
 
-.landing__grille li,
-.landing__etapes li {
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--color-filet);
+/* Accroche */
+.accueil__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  /* 28rem : à 1024 px, le titre tient sur trois lignes et les deux boutons sur une. */
+  .accueil__hero {
+    grid-template-columns: minmax(28rem, 5fr) minmax(0, 6fr);
+    column-gap: clamp(2.5rem, 4vw, 3.5rem);
+  }
+
+  .accueil__hero--seul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .accueil__accroche {
+    padding-top: 2.25rem;
+  }
+}
+
+.accueil__sur {
+  margin: 0 0 0.75rem;
+  color: var(--color-accent-encre);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.accueil__titre {
+  margin: 0;
+  max-width: 20ch;
+  font-size: var(--accueil-h1);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.accueil__chapo {
+  margin: 1rem 0 0;
+  max-width: 46ch;
+  color: var(--color-encre-douce);
+  font-size: var(--accueil-chapo);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.accueil__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* Posée sur .capsule ou .bouton : cible tactile de 44 px partout. */
+.accueil__cta {
+  min-height: 44px;
+  padding-inline: 1.125rem;
   font-size: 14px;
+}
+
+.accueil__second {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-encre);
+  font-size: 14px;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 479.98px) {
+  .accueil__actions > .accueil__cta {
+    flex: 1 1 100%;
+  }
+
+  /* La barre affiche déjà « Commencer gratuitement » juste au-dessus. */
+  .accueil__hero .accueil__cta--inscription {
+    display: none;
+  }
+}
+
+.accueil__reperes {
+  display: grid;
+  gap: 0.375rem;
+  margin-top: 1.25rem;
+  color: var(--color-gris);
+  font-size: 13px;
   line-height: 1.45;
 }
 
-.landing__grille b,
-.landing__etapes b,
-.landing__fiche-titre {
-  display: block;
-  font-size: 14px;
-  font-weight: 600;
+.accueil__reperes li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
 }
 
-.landing__grille span,
-.landing__etapes span,
-.landing__fiche-meta {
-  color: var(--color-gris);
+.accueil__reperes svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 0.125rem;
+  color: var(--color-accent);
+}
+
+/* Spécimen : feuille de copie double, pli pointillé, filet de marge. */
+.specimen {
+  min-width: 0;
+}
+
+/* Sur une colonne (moins de 1024 px), la feuille garde la longueur de ligne de 768 px. */
+@media (max-width: 1023.98px) {
+  .specimen {
+    max-width: 46rem;
+  }
+}
+
+.specimen__entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.375rem 1rem;
+}
+
+.specimen__titre {
+  margin: 0;
   font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
-.landing__etapes {
-  counter-reset: etape;
+.specimen__consigne {
+  margin: 0.375rem 0 0.875rem;
+  max-width: 62ch;
+  color: var(--color-gris);
+  font-size: 12.5px;
+  line-height: 1.5;
 }
 
-.landing__etapes li {
-  counter-increment: etape;
+.specimen__feuille {
+  --marge-x: 2.25rem;
+  position: relative;
+  margin: 0 5px 5px 0;
+  border: 1px solid var(--color-filet-fort);
+  border-radius: 8px;
+  background: var(--color-surface);
+  /* Seconde feuille : un trait décalé sans flou, pas une ombre d'élévation. */
+  box-shadow:
+    5px 5px 0 -1px var(--color-surface-douce),
+    5px 5px 0 0 var(--color-filet-fort);
 }
 
-.landing__etapes li::before {
-  content: counter(etape);
-  display: block;
-  margin-bottom: 0.35rem;
-  color: var(--color-accent-encre);
+.specimen__bandeau {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.375rem 0.75rem;
+  padding: 0.75rem 0.875rem;
+  border-bottom: 1px dashed var(--color-filet-fort);
+}
+
+.specimen__question {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.specimen__corps {
+  display: grid;
+  gap: 0.875rem;
+  padding: 0.875rem 0.875rem 1rem;
+}
+
+@media (min-width: 640px) {
+  .specimen__feuille::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--marge-x);
+    width: 1px;
+    background: var(--color-marge);
+  }
+
+  .specimen__bandeau {
+    padding: 0.75rem 1.25rem 0.75rem calc(var(--marge-x) + 1rem);
+  }
+
+  .specimen__corps {
+    padding: 1rem 1.25rem 1.25rem calc(var(--marge-x) + 1rem);
+  }
+}
+
+.specimen__piece {
+  min-width: 0;
+}
+
+.specimen__etiquette {
+  margin: 0 0 0.125rem;
+  color: var(--color-gris);
   font-size: 12px;
   font-weight: 600;
+  line-height: 1.4;
 }
 
-.landing__fiche {
+/* Les utilitaires de htmlCopie (my-5, leading-[1.9]) sont en @layer : ces règles l'emportent. */
+.specimen .copie-prose {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.specimen .copie-prose p {
+  margin-block: 0.25rem;
+  line-height: 1.6;
+}
+
+/* Le jeu de 2 px que KaTeX laisse après un indice ou un exposant : sans lui,
+   la formule défile de 2 px et devient un arrêt de tabulation vide. */
+.specimen .copie-prose .katex {
+  padding-inline-end: 2px;
+}
+
+.specimen__notations {
+  color: var(--color-encre-douce);
+}
+
+.specimen .copie-prose .katex-display {
+  margin-block: 0.375rem;
+  font-size: 0.95em;
+}
+
+.specimen .copie-prose :is(.alerte, details.solution) {
+  margin: 0.5rem 0;
+}
+
+.specimen .copie-prose details.solution > h4:first-of-type {
+  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+}
+
+.specimen__jury {
+  border-left: 3px solid var(--alerte-jury-filet);
+  border-radius: 0 6px 6px 0;
+  background: var(--alerte-jury-fond);
+}
+
+.specimen__jury > summary {
   display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  min-height: 100%;
-  padding: 0.9rem 1rem;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  color: var(--alerte-jury-titre);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+  list-style: none;
+}
+
+.specimen__jury > summary::-webkit-details-marker {
+  display: none;
+}
+
+.specimen__jury > summary::before {
+  content: "";
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform var(--duree-rapide) var(--ease-standard);
+}
+
+.specimen__jury[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.specimen__jury-precision {
+  font-weight: 500;
+}
+
+.specimen__jury-corps {
+  padding: 0 0.75rem 0.625rem;
+}
+
+.specimen__mention {
+  margin: 0.75rem 0 0;
+  max-width: 64ch;
+  color: var(--color-gris);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.specimen__suite {
+  margin: 0.25rem 0 0;
+}
+
+.specimen__lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--color-accent-encre);
+  font-size: 13px;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+/* Blocs */
+.accueil__bloc {
+  padding-top: clamp(1.75rem, 1rem + 2vw, 2.5rem);
+  border-top: 1px solid var(--color-filet);
+}
+
+.accueil__tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+}
+
+.accueil__h2 {
+  margin: 0;
+  font-size: var(--accueil-h2);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.accueil__lead {
+  margin: 0.625rem 0 0;
+  max-width: 62ch;
+  color: var(--color-gris);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.accueil__lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-accent-encre);
+  font-size: 14px;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.accueil__message {
+  margin: 1rem 0 0;
+}
+
+/* Épreuves récentes */
+.accueil__fiches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.accueil__fiche {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 0.75rem;
+  height: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0.875rem 1rem 1rem;
+  border: 1px solid var(--color-filet);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-encre);
   text-decoration: none;
   transition: var(--transition-couleurs);
 }
 
-.landing__fiche:hover {
-  background: var(--color-survol);
+.accueil__fiche-titre {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
 }
 
-.landing__faq {
+.accueil__fiche-fleche {
+  width: 14px;
+  height: 14px;
+  margin-top: 0.2rem;
+  color: var(--color-gris-pale);
+  transition:
+    transform var(--duree-rapide) var(--ease-standard),
+    color var(--duree-rapide) var(--ease-standard);
+}
+
+.accueil__fiche-meta {
+  grid-column: 1 / -1;
+  color: var(--color-gris);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.accueil__fiche-pieces {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+}
+
+.accueil__fiche-pieces:empty {
+  display: none;
+}
+
+@media (hover: hover) {
+  .accueil__fiche:hover {
+    border-color: var(--color-filet-focus);
+  }
+
+  .accueil__fiche:hover .accueil__fiche-titre {
+    text-decoration: underline;
+    text-decoration-color: var(--color-filet-focus);
+    text-underline-offset: 3px;
+  }
+
+  .accueil__fiche:hover .accueil__fiche-fleche {
+    transform: translateX(2px);
+    color: var(--color-encre);
+  }
+}
+
+@media (max-width: 639.98px) {
+  .accueil__fiches > li:nth-child(n + 5) {
+    display: none;
+  }
+}
+
+/* Méthode : documents de l'épreuve → corrigé rédigé par IA */
+.flux {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.flux__sources {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.flux__groupe {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  margin: 1rem 0 0;
+  gap: 0.5rem;
+  min-width: 0;
 }
 
-.landing__faq dt {
-  font-size: 14px;
+.flux__legende {
+  margin: 0;
+  color: var(--color-gris);
+  font-size: 12px;
   font-weight: 600;
+  line-height: 1.4;
 }
 
-.landing__faq dd {
+.flux__entrees {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.flux__piece {
+  min-width: 0;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--color-filet);
+  border-radius: 8px;
+  background: var(--color-surface);
+}
+
+.flux__piece--jury {
+  border-left: 3px solid var(--alerte-jury-filet);
+}
+
+.flux__piece--ia {
+  flex: 1;
+  padding: 1rem 1.125rem;
+  border: 1px dashed var(--color-filet-focus);
+}
+
+.flux__haut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+}
+
+.flux__titre {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.flux__texte {
   margin: 0.25rem 0 0;
   color: var(--color-gris);
   font-size: 14px;
   line-height: 1.5;
 }
 
-.landing__appel {
+.flux__fleche {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  justify-content: center;
+  color: var(--color-gris-pale);
+}
+
+.flux__fleche svg {
+  width: 20px;
+  height: 20px;
+  transform: rotate(90deg);
+}
+
+.flux__modes {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0.875rem 0 0;
+}
+
+.flux__modes > div {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.flux__modes dt {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: var(--color-surface-douce);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.flux__modes dd {
+  margin: 0;
+  color: var(--color-encre-douce);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.flux__note {
+  margin: 0.75rem 0 0;
+  color: var(--color-gris);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media (min-width: 900px) {
+  .flux {
+    grid-template-columns: minmax(0, 3fr) 2.5rem minmax(0, 2fr);
+    align-items: stretch;
+  }
+
+  .flux__fleche {
+    align-self: center;
+  }
+
+  .flux__fleche svg {
+    transform: none;
+  }
+}
+
+.limites {
+  margin-top: 1.25rem;
+  padding: 1rem 1.125rem 1.125rem;
+  border-radius: 8px;
+  background: var(--color-surface-douce);
+}
+
+.limites__titre {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.limites__liste {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.625rem;
+  color: var(--color-encre-douce);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.limites__liste b {
+  color: var(--color-encre);
+  font-weight: 600;
+}
+
+@media (min-width: 640px) {
+  .limites__liste {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+}
+
+/* Compte */
+.accueil__compte {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "tete" "usages" "action";
+  gap: 1.25rem;
+}
+
+@media (min-width: 900px) {
+  .accueil__compte {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "tete usages" "action usages";
+    column-gap: clamp(2rem, 4vw, 4rem);
+  }
+}
+
+.accueil__compte-tete {
+  grid-area: tete;
+}
+
+.accueil__compte-action {
+  grid-area: action;
+  align-self: start;
+}
+
+.accueil__compte-action .accueil__actions {
+  margin-top: 0;
+}
+
+.accueil__micro {
+  margin: 0.5rem 0 0;
+  color: var(--color-gris);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.accueil__tarifs {
+  margin: 1rem 0 0;
+  max-width: 46ch;
+  color: var(--color-gris);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Seul lien inséré dans une phrase : le soulignement doit atteindre 3:1. */
+.accueil__tarifs .lien {
+  text-decoration-color: var(--color-gris-pale);
+}
+
+/* Même spécificité que la règle ci-dessus, placée après : le survol reste visible. */
+.accueil__tarifs .lien:hover {
+  text-decoration-color: currentColor;
+}
+
+.usages {
+  grid-area: usages;
+  display: grid;
+  align-content: start;
   gap: 0.75rem;
 }
 
-.landing__appel .landing__sous {
-  margin: 0;
+.usages__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.25rem 0.875rem;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--color-filet);
+  border-radius: 8px;
+  background: var(--color-surface);
 }
 
-.landing__pied {
-  display: flex;
-  flex-wrap: wrap;
+.usages__icone {
+  grid-row: 1 / span 3;
+  width: 20px;
+  height: 20px;
+  margin-top: 0.125rem;
+  color: var(--color-gris-pale);
+}
+
+.usages__titre,
+.usages__texte,
+.usages__lien {
+  grid-column: 2;
+}
+
+.usages__titre {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.usages__texte {
+  margin: 0;
+  color: var(--color-encre-douce);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.usages__lien {
+  justify-self: start;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 1.5rem;
-  padding-top: 0.25rem;
+  min-height: 32px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Questions */
+.accueil__questions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+@media (min-width: 900px) {
+  .accueil__questions {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+  }
+}
+
+.faq__item {
   border-top: 1px solid var(--color-filet);
 }
 
-.landing__pied ul {
+.faq__item:last-child {
+  border-bottom: 1px solid var(--color-filet);
+}
+
+.faq__question {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 1rem;
-  margin: 0;
-  padding: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3rem;
+  padding: 0.625rem 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
   list-style: none;
 }
 
-.landing__pied a {
-  color: var(--color-gris);
-  font-size: 13px;
-  text-decoration: none;
+.faq__question::-webkit-details-marker {
+  display: none;
 }
 
-.landing__pied a:hover {
-  color: var(--color-encre);
+.faq__question::after {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.25rem;
+  border-right: 2px solid var(--color-gris-pale);
+  border-bottom: 2px solid var(--color-gris-pale);
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform var(--duree-rapide) var(--ease-standard);
 }
 
-.landing__pied-marque {
-  color: var(--color-encre);
-  font-weight: 600;
+.faq__item[open] > .faq__question::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+@media (hover: hover) {
+  .faq__question:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--color-filet-fort);
+    text-underline-offset: 3px;
+  }
+}
+
+.faq__reponse {
+  margin: 0 0 1rem;
+  max-width: 65ch;
+  color: var(--color-encre-douce);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Appel final */
+.accueil__appel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: clamp(1.25rem, 1rem + 2vw, 2rem);
+  border: 1px solid var(--color-filet);
+  border-radius: 8px;
+  background: var(--color-surface);
+}
+
+.accueil__appel .accueil__actions {
+  margin-top: 0;
+}
+
+@media (min-width: 900px) {
+  .accueil__appel {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .accueil__appel .accueil__actions {
+    flex: none;
+  }
 }
 
 /* À 390 px le logo, le bouton plein et le burger tiennent sur une ligne. */

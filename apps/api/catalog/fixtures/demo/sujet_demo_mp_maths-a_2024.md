@@ -1,7 +1,7 @@
 # Épreuve de Mathématiques A — Démo MP 2024
 
 > **Document de démonstration.** Ce sujet illustre le fonctionnement du site (rendu
-> LaTeX, copie de la source, tuteur de lecture). Il est rédigé dans l'esprit d'une
+> LaTeX, copie de la source). Il est rédigé dans l'esprit d'une
 > épreuve de type X / X-ENS, en beaucoup plus court.
 
 **Durée : 4 heures.** L'usage de la calculatrice est interdit. Toute affirmation doit
