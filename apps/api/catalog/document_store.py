@@ -38,6 +38,7 @@ _CLE_PUBLIEE = re.compile(
     rf"|annales/{_SEGMENT}/{_SEGMENT}/{_SEGMENT}/{_ANNEE}/{_ROLE_ANNALE}\.{_EXT_PUBLIEE}"
     rf"|copies/{_SEGMENT}\.{_EXT_PUBLIEE}"
     rf"|copies/{_SEGMENT}/{_SEGMENT}/{_SEGMENT}/{_ANNEE}/{_SEGMENT}\.{_EXT_PUBLIEE}"
+    rf"|corriges/{_SEGMENT}/(?:brut|guide)\.(?:md|markdown)"
     rf"|programmes/{_SEGMENT}\.{_EXT_PUBLIEE})\Z",
     re.IGNORECASE,
 )
@@ -100,7 +101,7 @@ def normaliser_prefixe(prefix: str) -> str:
 
 
 def exiger_cle_publiee(cle: str) -> str:
-    """Clé normalisée limitée à l'arbre publié (annales, copies, programmes).
+    """Clé normalisée limitée à l'arbre publié (annales, copies, corriges, programmes).
 
     Une clé hors de ces formes lève `CleInvalide`, comme une traversée : la
     vue HTTP répond alors 404, sans ouvrir le stockage.
