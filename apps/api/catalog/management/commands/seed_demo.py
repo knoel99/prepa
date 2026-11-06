@@ -1,7 +1,8 @@
 """Semis du contenu de démonstration versionné (fixtures/demo).
 
 Rend le site démontrable sans corpus ni clé API : deux épreuves fictives « Démo »
-avec un corrigé et une copie IA (seul contenu hébergé). Idempotent.
+avec un corrigé et une copie IA (seul contenu hébergé), plus un corrigé brut et un
+corrigé guidé (`nature`, docs/CORRIGES.md) pour Maths A. Idempotent.
 
     python manage.py seed_demo
 """
@@ -13,7 +14,7 @@ from pathlib import Path
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
-from catalog.models import ExamContext, GeneratedCopy
+from catalog.models import ExamContext, GeneratedCopy, NatureCopie
 
 FIXTURES = Path(__file__).resolve().parents[2] / "fixtures" / "demo"
 
@@ -30,6 +31,12 @@ EPREUVES = [
             ("demo", "copie_demo_mp_maths-a_2024_corrige.md", True),
             ("demo-brut", "copie_demo_mp_maths-a_2024_copie-ia.md", False),
         ],
+        # Corrigés publiés : (nature, fichier). La revue sert d'`analyse` aux deux.
+        "corriges": [
+            (NatureCopie.CORRIGE_BRUT, "corrige-brut_demo_mp_maths-a_2024.md"),
+            (NatureCopie.CORRIGE_GUIDE, "corrige-guide_demo_mp_maths-a_2024.md"),
+        ],
+        "revue": "revue_demo_mp_maths-a_2024.md",
     },
     {
         "slug": "demo_mp_physique_2023",
@@ -68,6 +75,7 @@ class Command(BaseCommand):
                 GeneratedCopy.objects.update_or_create(
                     epreuve=epreuve,
                     provider=provider,
+                    nature=NatureCopie.COPIE,
                     defaults=dict(
                         model="demo",
                         contenu=contenu,
@@ -75,6 +83,25 @@ class Command(BaseCommand):
                         meta={"demo": True},
                     ),
                 )
-            self.stdout.write(f"  ✓ {epreuve} ({len(spec['copies'])} copie(s))")
+
+            corriges = spec.get("corriges", [])
+            revue = spec.get("revue")
+            analyse = (FIXTURES / revue).read_text(encoding="utf-8") if revue else ""
+            for nature, nom in corriges:
+                GeneratedCopy.objects.update_or_create(
+                    epreuve=epreuve,
+                    provider="demo",
+                    nature=nature,
+                    defaults=dict(
+                        model="demo",
+                        contenu=(FIXTURES / nom).read_text(encoding="utf-8"),
+                        analyse=analyse,
+                        avec_rapport_jury=False,
+                        meta={"demo": True},
+                    ),
+                )
+            self.stdout.write(
+                f"  ✓ {epreuve} ({len(spec['copies'])} copie(s), {len(corriges)} corrigé(s))"
+            )
 
         self.stdout.write(self.style.SUCCESS("Contenu de démonstration semé (idempotent)."))
