@@ -166,7 +166,7 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
           <nav aria-label="Fil d'Ariane">
             <ol className="fil-ariane">
               <li>
-                <Link href={CHEMIN_CATALOGUE}>Catalogue</Link>
+                <Link href={CHEMIN_CATALOGUE}>Sujets et corrigés</Link>
               </li>
               <li>
                 <Link href={hrefFiltres(parBanque)}>{banque}</Link>

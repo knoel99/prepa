@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import {
   alignerMatieres,
   casesDuPanneau,
+  compteAffiche,
   compteFiltre,
   correspondFiltreListe,
   effacerFiltres,
@@ -259,6 +260,8 @@ export function FiltresCatalogue({ options, etat, nombre }: Props) {
 
   const tags = tagsActifs(etat, options.annees);
   const nbActifs = tags.filter((tag) => tag.cle !== "q").length;
+  // Compteur de « Filtres » (téléphone) : compte aussi l'année 2026 par défaut.
+  const nbSignales = nbActifs + (compteAffiche(tags, etat, "annee") - compteFiltre(tags, "annee"));
   const montrerCorrige = options.avecCorrige || etat.corrige;
   const compte = `${nombre.toLocaleString("fr-FR")} épreuve${nombre === 1 ? "" : "s"}`;
 
@@ -289,13 +292,13 @@ export function FiltresCatalogue({ options, etat, nombre }: Props) {
         </label>
         <button
           type="button"
-          className={`filtre barre__bascule${nbActifs > 0 ? " filtre--actif" : ""}`}
+          className={`filtre barre__bascule${nbSignales > 0 ? " filtre--actif" : ""}`}
           aria-expanded={!replies}
           aria-controls={idPastilles}
           onClick={() => setReplies((valeur) => !valeur)}
         >
           Filtres
-          {nbActifs > 0 ? <span className="filtre__compte">{nbActifs}</span> : null}
+          {nbSignales > 0 ? <span className="filtre__compte">{nbSignales}</span> : null}
           <Chevron />
         </button>
         {montrerCorrige && (
@@ -327,7 +330,7 @@ export function FiltresCatalogue({ options, etat, nombre }: Props) {
             const courant = cle === "annee" ? etat.annees : etat[cle];
             if (publiees.length === 0 && courant.length === 0) return null;
             const ouvert = menu === cle;
-            const actifs = compteFiltre(tags, cle);
+            const actifs = compteAffiche(tags, etat, cle);
             const idPastille = `${idMenu}-${cle}`;
             return (
               <div key={cle} className="filtre-zone">

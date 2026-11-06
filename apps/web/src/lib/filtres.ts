@@ -429,6 +429,21 @@ export function compteFiltre(tags: readonly TagFiltre[], cle: CleFiltre): number
 }
 
 /**
+ * Compteur affiché sur une pastille. L'année 2026 retenue par défaut est un
+ * vrai filtre (la liste ne montre qu'elle) : la pastille Année la signale,
+ * même sans tag ni paramètre d'adresse.
+ */
+export function compteAffiche(
+  tags: readonly TagFiltre[],
+  etat: EtatFiltres,
+  cle: CleFiltre,
+): number {
+  const compte = compteFiltre(tags, cle);
+  if (cle === "annee" && compte === 0 && anneeEstDefaut(etat.annees)) return 1;
+  return compte;
+}
+
+/**
  * Cases cochées à l'ouverture du panneau.
  * Sans année, ou avec seulement 2026, seule 2026 est cochée.
  * Toutes les années publiées écrites dans l'adresse restent cochées :

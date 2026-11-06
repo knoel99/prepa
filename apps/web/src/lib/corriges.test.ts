@@ -50,11 +50,12 @@ describe("corrigés publiés", () => {
     assert.equal(hrefModeCorrige("s", "guide"), "/epreuves/s?doc=corrige&mode=guide");
   });
 
-  it("onglets : Corrigé et Copie IA distincts quand des corrigés sont publiés", () => {
+  it("onglets : corrigés publiés, un seul onglet Corrigé IA, sans doublon Copie IA", () => {
     const dispo = ongletDisponible(null, null, [copie(1, undefined, true), copie(2, "corrige_brut")]);
     assert.equal(dispo.corrige, true);
-    assert.equal(dispo.copie, true, "la copie avec rapport du jury reste sous Copie IA");
+    assert.equal(dispo.copie, false, "l'ancienne copie d'origine n'a plus d'onglet");
     assert.equal(ongletActif(undefined, dispo), "corrige");
+    assert.equal(ongletActif("copie", dispo), "corrige", "?doc=copie retombe sur le corrigé");
     const seul = ongletDisponible(null, null, [copie(2, "corrige_guide")]);
     assert.equal(seul.copie, false);
   });
@@ -64,7 +65,7 @@ describe("corrigés publiés", () => {
     assert.deepEqual(dispo, { sujet: false, rapport: false, corrige: true, copie: false });
   });
 
-  it("liste : nb_copies ne compte que les copies d'origine", () => {
+  it("liste : corrigés publiés, pas d'onglet Copie IA", () => {
     const ligne = {
       slug: "s",
       sujet_url: null,
@@ -81,7 +82,6 @@ describe("corrigés publiés", () => {
       has_corrige_guide: true,
       nb_copies: 1,
     } as unknown as EpreuveList;
-    assert.deepEqual(dispoListe(ligne), { sujet: false, rapport: false, corrige: true, copie: true });
-    assert.equal(dispoListe({ ...ligne, nb_copies: 0 }).copie, false);
+    assert.deepEqual(dispoListe(ligne), { sujet: false, rapport: false, corrige: true, copie: false });
   });
 });

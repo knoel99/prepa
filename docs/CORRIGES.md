@@ -250,12 +250,13 @@ Parades, dans l'ordre de préférence :
   vers `GET /api/catalog/figures/corriges/<slug>/<nom>.svg` (Django lit la clé R2). Le front met
   chaque figure sur une carte à fond blanc, légende dessous, lien « Ouvrir en grand ».
   `--fiches-par-filiere` rattache un corrigé d'épreuve commune à chaque fiche par filière.
-- **Front** : l'onglet **Corrigé** propose une bascule **Brut | Guidé**
+- **Front** : l'onglet **Corrigé IA** propose une bascule **Brut | Guidé**
   (`/epreuves/<slug>?doc=corrige&mode=guide`, `brut` par défaut). En mode guidé, chaque
   `[!INDICATION]` est **repliée** (« Indication 1 », « Indication 2 »…) et chaque `#### Solution`
   aussi (« Voir la solution »), avec un bouton « Tout déplier ». `[!METHODE]`, `[!PIEGE]` et
   `[!JURY]` sont des encadrés stylés et toujours visibles. La vue Source reste le Markdown brut.
-  L'onglet **Copie IA** garde la copie d'origine.
+  Il n'y a plus d'onglet **Copie IA** : la copie d'origine faisait doublon avec le corrigé
+  (`?doc=copie` retombe sur l'onglet Corrigé IA).
 
 Sources : collection *Annales des concours* (H&K), préface et corrigés E3A/Mines PSI 2013 ;
 éléments de correction UPSTI ; Education Endowment Foundation, *Improving Mathematics in Key

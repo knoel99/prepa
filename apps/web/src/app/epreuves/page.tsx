@@ -26,14 +26,14 @@ export async function generateMetadata({
   const page = numeroPage(sp.page);
   if (page > 1) {
     return metaPage({
-      titre: `Catalogue, page ${page} — La Belle Copie`,
+      titre: `Sujets et corrigés, page ${page} — La Belle Copie`,
       titreAbsolu: true,
       description: DESCRIPTION_CATALOGUE,
       canonical: `/epreuves?page=${page}`,
     });
   }
   return metaPage({
-    titre: "Catalogue — La Belle Copie",
+    titre: "Sujets et corrigés — La Belle Copie",
     titreAbsolu: true,
     description: DESCRIPTION_CATALOGUE,
     canonical: "/epreuves",
@@ -85,7 +85,7 @@ export default async function Catalogue({
 
   return (
     <div className="cadre flex h-full min-h-0 flex-col gap-4">
-      <h1 className={TITRE_ACCUEIL_VISIBLE ? "titre-page" : "sr-only"}>Catalogue</h1>
+      <h1 className={TITRE_ACCUEIL_VISIBLE ? "titre-page" : "sr-only"}>Sujets et corrigés</h1>
       {horsLigne ? (
         <p className="texte-aide m-0">
           Le catalogue n&apos;a pas répondu. Lancez <code>make dev</code> (API sur le port 8000),

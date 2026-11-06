@@ -83,12 +83,12 @@ export function etiquetteCopieCommentee(
     | "has_copie_markdown"
     | "has_copie_pdf"
   >,
-): "Corrigés" | null {
+): "Corrigé IA" | null {
   const presente =
     ep.copies_commentees.length > 0 ||
     ep.has_corrige ||
     ep.nb_copies > 0 ||
     ep.has_copie_markdown ||
     ep.has_copie_pdf;
-  return presente ? "Corrigés" : null;
+  return presente ? "Corrigé IA" : null;
 }

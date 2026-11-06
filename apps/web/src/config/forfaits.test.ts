@@ -81,7 +81,7 @@ describe("page des forfaits", () => {
     assert.equal(carte("gratuit").periode, null);
     assert.equal(carte("gratuit").engagement, null);
     assert.equal(carte("gratuit").ligne, "Usage limité de l'IA");
-    assert.deepEqual(carte("gratuit").points, ["Catalogue", "Sujets", "Corrigés", "Entraînement"]);
+    assert.deepEqual(carte("gratuit").points, ["Sujets et rapports de jury", "Corrigés IA", "Entraînement"]);
     assert.deepEqual(carte("gratuit").action, {
       type: "lien",
       href: "/compte/inscription?ensuite=/tarifs",

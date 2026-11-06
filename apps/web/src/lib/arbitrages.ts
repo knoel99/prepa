@@ -13,5 +13,5 @@
 /** A4 / #118 : « compacte » garde les lignes à ~27 px ; « aeree » les passe à ~40 px. */
 export const DENSITE_CATALOGUE: "compacte" | "aeree" = "compacte";
 
-/** A1 : titre « Catalogue » de la page des épreuves visible, ou réservé au lecteur d'écran. */
+/** A1 : titre « Sujets et corrigés » de la page des épreuves visible, ou réservé au lecteur d'écran. */
 export const TITRE_ACCUEIL_VISIBLE = true;
