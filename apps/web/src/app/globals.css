@@ -4,8 +4,8 @@
 /*
  * Tokens sémantiques (docs/design/experiential-rea.md, §13).
  * Chaque --color-x de @theme donne bg-x, text-x, border-x.
- * Aucune couleur en dur dans les composants : un mode sombre se posera
- * plus tard dans un seul bloc prefers-color-scheme qui redéfinit ces tokens.
+ * Aucune couleur en dur dans les composants ni ici hors des blocs de jetons :
+ * le mode sombre (plus bas, « Mode sombre ») ne fait que redéfinir ces tokens.
  */
 @theme {
   /* Point en attente d'arbitrage (police Geist) : c'est ce token qui basculera. */
@@ -43,8 +43,16 @@
   --color-sanguine-doux: #f3eaea;
   --color-danger: #b42318;
 
+  /* Texte posé sur un fond encre (capsule, option choisie) ou accent-encre. */
+  --color-sur-encre: #ffffff;
+  --color-encre-survol: #262626;
+  --color-sur-accent: #ffffff;
+  /* Voile sous un menu ou un volet ouvert. */
+  --color-voile: rgb(10 10 10 / 0.2);
+
   --shadow-popover: 0 6px 20px rgb(20 20 18 / 0.08);
   --shadow-overlay: 0 18px 50px rgb(20 20 18 / 0.14);
+  --shadow-barre-basse: 0 -8px 24px rgb(10 10 10 / 0.06);
 
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-sortie: cubic-bezier(0, 0, 0.2, 1);
@@ -67,8 +75,117 @@
     border-color var(--duree-rapide) var(--ease-standard);
 }
 
+/* ---------------------------------------------------------- Mode sombre */
+
+/*
+ * Trois choix (`lib/theme.ts`, cookie `theme`) :
+ * - Système : pas d'attribut, on suit `prefers-color-scheme` ;
+ * - Clair : `data-theme="light"`, posé par le layout serveur ;
+ * - Sombre : `data-theme="dark"`, idem — aucun flash, aucun script inline.
+ * Les deux blocs ci-dessous sont identiques (vérifié par `lib/theme.test.ts`).
+ * Paires de contraste vérifiées : docs/design/mode-sombre/README.md.
+ * Les figures des corrigés restent sur carte blanche (SVG à fond clair).
+ */
 html {
+  color-scheme: light dark;
+}
+
+:root[data-theme="light"] {
   color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-fond: #121315;
+  --color-surface: #1a1b1e;
+  --color-surface-douce: #202125;
+  --color-survol: #27282c;
+  --color-presse: #2c2d31;
+  --color-filet: #2c2d32;
+  --color-filet-fort: #45474e;
+  --color-filet-focus: #6a6d75;
+  --color-encre: #ececec;
+  --color-encre-douce: rgb(236 236 236 / 0.72);
+  --color-gris: #a3a3a3;
+  --color-gris-pale: #80838a;
+  --color-accent: #3fbf75;
+  --color-accent-encre: #6fd69a;
+  --color-accent-doux: #12301f;
+  --color-accent-filet: rgb(63 191 117 / 0.45);
+  --color-sanguine: #e3a3a3;
+  --color-sanguine-doux: #33201f;
+  --color-danger: #ff8a80;
+  --color-sur-encre: #121315;
+  --color-encre-survol: #d0d0d0;
+  --color-sur-accent: #0a0a0a;
+  --color-voile: rgb(0 0 0 / 0.55);
+  --shadow-popover: 0 6px 20px rgb(0 0 0 / 0.45);
+  --shadow-overlay: 0 18px 50px rgb(0 0 0 / 0.6);
+  --shadow-barre-basse: 0 -8px 24px rgb(0 0 0 / 0.4);
+  --alerte-indication-fond: #1f2124;
+  --alerte-indication-filet: #3a3d42;
+  --alerte-indication-titre: #ececec;
+  --alerte-methode-fond: #10281a;
+  --alerte-methode-filet: #3fbf75;
+  --alerte-methode-titre: #7fdca5;
+  --alerte-piege-fond: #2d2110;
+  --alerte-piege-filet: #e0952e;
+  --alerte-piege-titre: #f3be74;
+  --alerte-jury-fond: #2b1a1a;
+  --alerte-jury-filet: #c77d7d;
+  --alerte-jury-titre: #e8b2b2;
+  --solution-filet: #3a3d42;
+  --figure-carte-fond: #ffffff;
+  --figure-carte-filet: #3a3d42;
+  --figure-legende: #c9c9c9;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-fond: #121315;
+    --color-surface: #1a1b1e;
+    --color-surface-douce: #202125;
+    --color-survol: #27282c;
+    --color-presse: #2c2d31;
+    --color-filet: #2c2d32;
+    --color-filet-fort: #45474e;
+    --color-filet-focus: #6a6d75;
+    --color-encre: #ececec;
+    --color-encre-douce: rgb(236 236 236 / 0.72);
+    --color-gris: #a3a3a3;
+    --color-gris-pale: #80838a;
+    --color-accent: #3fbf75;
+    --color-accent-encre: #6fd69a;
+    --color-accent-doux: #12301f;
+    --color-accent-filet: rgb(63 191 117 / 0.45);
+    --color-sanguine: #e3a3a3;
+    --color-sanguine-doux: #33201f;
+    --color-danger: #ff8a80;
+    --color-sur-encre: #121315;
+    --color-encre-survol: #d0d0d0;
+    --color-sur-accent: #0a0a0a;
+    --color-voile: rgb(0 0 0 / 0.55);
+    --shadow-popover: 0 6px 20px rgb(0 0 0 / 0.45);
+    --shadow-overlay: 0 18px 50px rgb(0 0 0 / 0.6);
+    --shadow-barre-basse: 0 -8px 24px rgb(0 0 0 / 0.4);
+    --alerte-indication-fond: #1f2124;
+    --alerte-indication-filet: #3a3d42;
+    --alerte-indication-titre: #ececec;
+    --alerte-methode-fond: #10281a;
+    --alerte-methode-filet: #3fbf75;
+    --alerte-methode-titre: #7fdca5;
+    --alerte-piege-fond: #2d2110;
+    --alerte-piege-filet: #e0952e;
+    --alerte-piege-titre: #f3be74;
+    --alerte-jury-fond: #2b1a1a;
+    --alerte-jury-filet: #c77d7d;
+    --alerte-jury-titre: #e8b2b2;
+    --solution-filet: #3a3d42;
+    --figure-carte-fond: #ffffff;
+    --figure-carte-filet: #3a3d42;
+    --figure-legende: #c9c9c9;
+  }
 }
 
 body {
@@ -325,7 +442,7 @@ a {
   left: 0;
   border: 0;
   padding: 0;
-  background: rgb(10 10 10 / 0.2);
+  background: var(--color-voile);
   cursor: pointer;
 }
 
@@ -523,7 +640,7 @@ a {
   border: 0;
   border-radius: 999px;
   background: var(--color-encre);
-  color: #fff;
+  color: var(--color-sur-encre);
   font: inherit;
   font-size: 12.5px;
   font-weight: 600;
@@ -535,8 +652,8 @@ a {
 }
 
 .capsule:hover {
-  background: #262626;
-  color: #fff;
+  background: var(--color-encre-survol);
+  color: var(--color-sur-encre);
 }
 
 .capsule--large {
@@ -618,7 +735,7 @@ a {
 .selecteur__option[aria-selected="true"],
 .selecteur__option[aria-current="page"] {
   background: var(--color-encre);
-  color: #fff;
+  color: var(--color-sur-encre);
 }
 
 /* Pastilles de statut (19 px). */
@@ -649,7 +766,7 @@ a {
 .pastille--pleine {
   padding-inline: 8px;
   background: var(--color-accent-encre);
-  color: #fff;
+  color: var(--color-sur-accent);
 }
 
 a.pastille:hover {
@@ -1711,7 +1828,7 @@ td.catalogue__annee {
 .choix-corriges__lien[aria-current="page"] {
   border-color: var(--color-encre);
   background: var(--color-encre);
-  color: #fff;
+  color: var(--color-sur-encre);
 }
 
 .choix-corriges__pdf {
@@ -1721,7 +1838,7 @@ td.catalogue__annee {
 }
 
 .choix-corriges__lien[aria-current="page"] .choix-corriges__pdf {
-  color: #fff;
+  color: var(--color-sur-encre);
 }
 
 /* ------------------------------------------------------------------ Copie */
@@ -1893,8 +2010,9 @@ td.catalogue__annee {
  * en gris moyen sur fond blanc, sans rouge.
  */
 .copie-prose .katex-error {
-  /* Même valeur que GRIS_ERREUR (lib/htmlCopie.ts), posée aussi en style inline par KaTeX. */
-  color: #6b6b6b;
+  /* GRIS_ERREUR (lib/htmlCopie.ts) est posé en style inline par KaTeX ; le jeton
+     l'emporte pour rester lisible en sombre (#6b6b6b n'y fait que 3,6:1). */
+  color: var(--color-gris) !important;
   background: transparent;
   font-family: var(--font-mono);
   font-size: 0.9em;
@@ -1953,7 +2071,7 @@ td.catalogue__annee {
   overflow: auto;
   border-top: 3px solid var(--color-sanguine);
   background: var(--color-surface);
-  box-shadow: 0 -8px 24px rgba(10, 10, 10, 0.06);
+  box-shadow: var(--shadow-barre-basse);
   padding-top: 0.75rem;
   padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
 }
@@ -2247,7 +2365,7 @@ td.catalogue__annee {
   inset: var(--hauteur-barre) 0 0 0;
   border: 0;
   padding: 0;
-  background: rgba(10, 10, 10, 0.2);
+  background: var(--color-voile);
   cursor: pointer;
 }
 
@@ -2709,9 +2827,7 @@ td.catalogue__annee {
  * `[!METHODE]` / `[!PIEGE]` / `[!JURY]` toujours visibles, indications et
  * solutions repliées en mode guidé (`lib/alertesCorrige.ts`).
  *
- * Couleurs en jetons `--alerte-*` : le site est en thème clair
- * (`color-scheme: light`) ; la variante sombre est déjà posée sous
- * `[data-theme="dark"]`, pour le jour où le site aura son thème sombre.
+ * Couleurs en jetons `--alerte-*` : variante sombre dans le bloc « Mode sombre ».
  */
 :root {
   --alerte-indication-fond: var(--color-surface-douce);
@@ -2729,21 +2845,6 @@ td.catalogue__annee {
   --solution-filet: var(--color-filet-fort);
 }
 
-[data-theme="dark"] {
-  --alerte-indication-fond: #1f2124;
-  --alerte-indication-filet: #3a3d42;
-  --alerte-indication-titre: #ececec;
-  --alerte-methode-fond: #10281a;
-  --alerte-methode-filet: #3fbf75;
-  --alerte-methode-titre: #7fdca5;
-  --alerte-piege-fond: #2d2110;
-  --alerte-piege-filet: #e0952e;
-  --alerte-piege-titre: #f3be74;
-  --alerte-jury-fond: #2b1a1a;
-  --alerte-jury-filet: #c77d7d;
-  --alerte-jury-titre: #e8b2b2;
-  --solution-filet: #3a3d42;
-}
 
 .bascule-corrige {
   display: flex;
@@ -2922,11 +3023,6 @@ td.catalogue__annee {
   --figure-legende: var(--color-encre-douce);
 }
 
-[data-theme="dark"] {
-  --figure-carte-fond: #ffffff;
-  --figure-carte-filet: #3a3d42;
-  --figure-legende: #c9c9c9;
-}
 
 .copie-prose figure.figure-corrige {
   margin: 1.75rem 0;
@@ -2970,5 +3066,81 @@ td.catalogue__annee {
 @media (max-width: 639.98px) {
   .copie-prose .figure-corrige__carte {
     padding: 0.5rem;
+  }
+}
+
+/* Sélecteur de thème (`components/SelecteurTheme.tsx`) : trois boutons à
+   bascule. Compact (icônes) dans la barre dès 900 px, avec libellés dans le
+   menu en dessous. */
+.selecteur-theme {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--color-filet-fort);
+  border-radius: 999px;
+  background: var(--color-surface);
+}
+
+.selecteur-theme__option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0 0.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-gris);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-couleurs);
+}
+
+.selecteur-theme__option:hover {
+  background: var(--color-survol);
+  color: var(--color-encre);
+}
+
+.selecteur-theme__option[aria-pressed="true"] {
+  background: var(--color-encre);
+  color: var(--color-sur-encre);
+}
+
+.selecteur-theme--compact .selecteur-theme__option {
+  padding: 0;
+}
+
+/* Libellé gardé pour les lecteurs d'écran, masqué à l'œil en mode compact. */
+.selecteur-theme--compact .selecteur-theme__libelle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.entete__theme {
+  margin-right: 0.25rem;
+}
+
+.entete__theme-menu {
+  align-self: flex-start;
+  margin-top: 0.5rem;
+}
+
+.entete__theme-menu .selecteur-theme__option {
+  min-height: 36px;
+}
+
+@media (max-width: 899.98px) {
+  .entete__theme {
+    display: none;
   }
 }

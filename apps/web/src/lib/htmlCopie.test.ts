@@ -124,7 +124,7 @@ describe("html d'une copie", () => {
     assert.match(pre, /scrollbar-width: none;/);
     assert.match(css, /\.copie-prose pre::-webkit-scrollbar \{[\s\S]*?display: none;/);
     const erreur = regle(".copie-prose .katex-error");
-    assert.match(erreur, /color: #6b6b6b;/);
+    assert.match(erreur, /color: var\(--color-gris\) !important;/);
     assert.match(erreur, /background: transparent;/);
   });
 });
