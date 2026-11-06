@@ -19,6 +19,7 @@ from pathlib import Path
 
 from bellecopie import config
 from bellecopie.corpus.index import ANNEE_MIN, chemins_epreuve, slug
+from catalog.corriges import cle_figure, nom_valide, slug_source
 from catalog.document_store import CleInvalide, FichierLocal, normaliser_cle
 
 # (concours, filière, matière) — ordre du calendrier des écrits, page de garde.
@@ -219,7 +220,8 @@ def _corriges(corriges_dir: Path, cible: dict[str, FichierLocal], ignores: list[
 
     Le slug est recalculé depuis ``epreuve`` (comme ``ingest_catalog``), pas lu
     dans le champ ``slug`` ni dans le nom du fichier. La revue reste locale et
-    en base (``analyse``) : elle ne part pas sur R2.
+    en base (``analyse``) : elle ne part pas sur R2. Les figures
+    (``figures/<slug source>/*.svg``) partent sous ``corriges/<slug source>/figures/``.
     """
     for meta_path in sorted(corriges_dir.glob("corrige_*.meta.json")):
         if meta_path.is_symlink() or not meta_path.is_file():
@@ -239,6 +241,27 @@ def _corriges(corriges_dir: Path, cible: dict[str, FichierLocal], ignores: list[
                 ignores.append(f"{meta_path.name} : {cle} introuvable ({fichier})")
                 continue
             _ajouter(cible, ignores, chemin, f"corriges/{sg}/{nom}")
+        _figures(corriges_dir, slug_source(meta, sg), cible, ignores)
+
+
+def _figures(
+    corriges_dir: Path, sg: str, cible: dict[str, FichierLocal], ignores: list[str]
+) -> None:
+    """``figures/<slug>/<nom>.svg`` → ``corriges/<slug>/figures/<nom>.svg``.
+
+    Seuls les SVG au premier niveau partent : ``src/`` (sources du dessin) et tout
+    nom hors kebab-case ASCII restent locaux.
+    """
+    dossier = corriges_dir / "figures" / sg
+    if dossier.is_symlink() or not dossier.is_dir():
+        return
+    for chemin in sorted(dossier.iterdir()):
+        if chemin.is_dir() or chemin.suffix.lower() != ".svg":
+            continue
+        if not nom_valide(chemin.stem) or chemin.suffix != ".svg":
+            ignores.append(f"{chemin} : nom de figure hors contrat (kebab-case ASCII .svg)")
+            continue
+        _ajouter(cible, ignores, chemin, cle_figure(sg, chemin.stem))
 
 
 def _programmes(programmes_dir: Path, cible: dict[str, FichierLocal], ignores: list[str]) -> None:
