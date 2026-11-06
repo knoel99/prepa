@@ -11,12 +11,23 @@ Lit aussi les **corrigés publiés** de `bellecopie.config.CORRIGES_DIR`
 lignes, `nature=corrige_brut` et `nature=corrige_guide`, avec `analyse` = la revue
 (`revue_<slug>.md`). Le slug est recalculé depuis `epreuve`, jamais lu tel quel.
 
+Figures (docs/CORRIGES.md, « Figures ») : dans le brut et le guidé, chaque
+`](figures/<slug source>/<nom>.svg)` devient `](/figures/corriges/<slug source>/<nom>.svg)`
+(`catalog.corriges.reecrire_figures`, idempotente) ; la liste `figures` de la méta est
+recopiée dans `meta`. Une image hors contrat est laissée telle quelle et signalée.
+
+`--fiches-par-filiere` : un corrigé d'épreuve commune (filière composite `MP-MPI`) est
+en plus rattaché à chaque fiche par filière **déjà en base** (`…_mp_…`, `…_mpi_…`),
+celles que la sync périodique R2 conserve. Le contenu est le même (URL de figures
+indépendantes de la fiche).
+
 Réexécutable : un même (épreuve, provider, nature) est mis à jour, pas dupliqué.
 
     python manage.py ingest_catalog                 # copies + corrigés (config)
     python manage.py ingest_catalog --dir /chemin   # répertoire des copies explicite
     python manage.py ingest_catalog --corriges-dir /chemin
     python manage.py ingest_catalog --dry-run       # n'écrit rien, affiche le plan
+    python manage.py ingest_catalog --corriges-dir /chemin --fiches-par-filiere
 """
 
 from __future__ import annotations
@@ -28,6 +39,8 @@ from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
 from catalog.corpus_v1 import urls_officielles
+from catalog.corriges import figures_meta, reecrire_figures, slug_source
+from catalog.filieres import LIBELLES, decouper_liste
 from catalog.models import ExamContext, GeneratedCopy, NatureCopie
 
 # Contrat docs/CORRIGES.md : clé de `sorties` → nature de la ligne.
@@ -70,6 +83,64 @@ def _epreuve(ep: dict) -> ExamContext:
     return epreuve
 
 
+def slugs_par_filiere(ep: dict) -> list[str]:
+    """Slugs des fiches par filière d'une épreuve commune (vide si filière simple)."""
+    from bellecopie.corpus.index import _slugify
+    from bellecopie.corpus.index import slug as canonical_slug
+
+    liste = decouper_liste(_slugify(str(ep.get("filiere") or "")))
+    if not liste:
+        return []
+    return [
+        canonical_slug(ep["concours"], LIBELLES[f], ep["matiere"], int(ep["annee"])) for f in liste
+    ]
+
+
+def preparer_corrige(
+    meta: dict, lignes: list[tuple[str, str]], slug_recalcule: str, avertir=None
+) -> tuple[list[tuple[str, str]], dict]:
+    """Réécrit les figures de chaque ligne et recopie `figures` dans la méta (pur)."""
+    source = slug_source(meta, slug_recalcule)
+    prets = [
+        (nature, reecrire_figures(contenu, source, avertir=avertir).contenu)
+        for nature, contenu in lignes
+    ]
+    meta = {**meta, "figures": figures_meta(meta), "slug_source": source}
+    return prets, meta
+
+
+def ecrire_corrige(
+    epreuve: ExamContext,
+    *,
+    provider: str,
+    modele: dict,
+    lignes: list[tuple[str, str]],
+    analyse: str,
+    meta: dict,
+) -> tuple[int, int]:
+    """Upsert des lignes `(nature, contenu)` d'un corrigé sur une fiche. (créés, mis à jour)."""
+    crees = maj = 0
+    for nature, contenu in lignes:
+        _, created = GeneratedCopy.objects.update_or_create(
+            epreuve=epreuve,
+            provider=provider,
+            nature=nature,
+            defaults=dict(
+                model=str(modele.get("model") or ""),
+                contenu=contenu,
+                analyse=analyse,
+                meta=meta,
+                # Provenance : le corrigé relit une copie, il n'injecte pas
+                # le rapport 2026 (inexistant). Faux, sauf méta explicite.
+                avec_rapport_jury=bool(meta.get("avec_rapport_jury", False)),
+                cout_usd=meta.get("cout_usd"),
+            ),
+        )
+        crees += int(created)
+        maj += int(not created)
+    return crees, maj
+
+
 class Command(BaseCommand):
     help = "Ingère les copies IA pré-générées (data/generated/copies) dans le catalogue."
 
@@ -85,6 +156,14 @@ class Command(BaseCommand):
             type=Path,
             default=None,
             help="répertoire des corrigés brut/guidé (défaut : bellecopie.config.CORRIGES_DIR)",
+        )
+        parser.add_argument(
+            "--fiches-par-filiere",
+            action="store_true",
+            help=(
+                "rattache aussi les corrigés d'épreuves communes (MP-MPI…) à chaque "
+                "fiche par filière déjà en base"
+            ),
         )
         parser.add_argument(
             "--dry-run",
@@ -111,7 +190,7 @@ class Command(BaseCommand):
         if repertoire is not None and repertoire.exists():
             self._copies(repertoire, options["dry_run"])
         if corriges is not None and corriges.exists():
-            self._corriges(corriges, options["dry_run"])
+            self._corriges(corriges, options["dry_run"], options["fiches_par_filiere"])
 
     def _copies(self, repertoire: Path, dry_run: bool) -> None:
         from bellecopie.corpus.index import slug as canonical_slug
@@ -192,7 +271,7 @@ class Command(BaseCommand):
             )
         )
 
-    def _corriges(self, repertoire: Path, dry_run: bool) -> None:
+    def _corriges(self, repertoire: Path, dry_run: bool, par_filiere: bool = False) -> None:
         """Deux lignes (brut, guidé) par `corrige_<slug>.meta.json` du contrat."""
         from bellecopie.corpus.index import slug as canonical_slug
 
@@ -238,31 +317,41 @@ class Command(BaseCommand):
             if not lignes:
                 continue
 
+            lignes, meta = preparer_corrige(
+                meta,
+                lignes,
+                slug,
+                avertir=lambda m, n=meta_path.name: self.stderr.write(f"  [warn] {n} : {m}"),
+            )
+            cibles = slugs_par_filiere(ep) if par_filiere else []
+
             if dry_run:
                 for nature, contenu in lignes:
                     self.stdout.write(f"  [dry] {slug} / {provider} [{nature}] ({len(contenu)} c.)")
+                for autre in cibles:
+                    self.stdout.write(f"  [dry]   + rattaché à {autre}")
                 continue
 
             with transaction.atomic():
                 epreuve = _epreuve({**ep, "annee": int(ep["annee"])})
-                for nature, contenu in lignes:
-                    _, created = GeneratedCopy.objects.update_or_create(
-                        epreuve=epreuve,
+                fiches = [epreuve]
+                for autre in cibles:
+                    fiche = ExamContext.objects.filter(slug=autre).first()
+                    if fiche is None:
+                        self.stderr.write(f"  [warn] {meta_path.name} : fiche {autre} absente")
+                        continue
+                    fiches.append(fiche)
+                for fiche in fiches:
+                    c, m = ecrire_corrige(
+                        fiche,
                         provider=provider,
-                        nature=nature,
-                        defaults=dict(
-                            model=str(modele.get("model") or ""),
-                            contenu=contenu,
-                            analyse=analyse,
-                            meta=meta,
-                            # Provenance : le corrigé relit une copie, il n'injecte pas
-                            # le rapport 2026 (inexistant). Faux, sauf méta explicite.
-                            avec_rapport_jury=bool(meta.get("avec_rapport_jury", False)),
-                            cout_usd=meta.get("cout_usd"),
-                        ),
+                        modele=modele,
+                        lignes=lignes,
+                        analyse=analyse,
+                        meta=meta,
                     )
-                    crees += int(created)
-                    maj += int(not created)
+                    crees += c
+                    maj += m
 
         if dry_run:
             self.stdout.write(
