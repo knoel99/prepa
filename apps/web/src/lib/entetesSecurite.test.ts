@@ -27,7 +27,7 @@ describe("en-têtes de sécurité", () => {
     const routes = await headers();
     assert.deepEqual(
       routes.map((route) => route.source),
-      ["/:path*"],
+      ["/((?!figures/corriges/).*)", "/figures/corriges/:path*"],
     );
     const poses = routes[0]?.headers ?? [];
     const entetes = Object.fromEntries(poses.map((entete) => [entete.key, entete.value]));
@@ -42,5 +42,21 @@ describe("en-têtes de sécurité", () => {
       "Content-Security-Policy-Report-Only": POLITIQUE_RAPPORT,
     });
     assert.equal(entetes["Content-Security-Policy"].includes("script-src"), false);
+  });
+
+  it("les figures SVG des corrigés ont leur propre CSP, sans rapport", async () => {
+    const routes = await (nextConfig.headers as () => Promise<{ source: string; headers: { key: string; value: string }[] }[]>)();
+    const tout = new RegExp(`^${routes[0]!.source}$`);
+    assert.equal(tout.test("/figures/corriges/s_2026/a.svg"), false);
+    assert.equal(tout.test("/epreuves/s_2026"), true);
+    assert.equal(tout.test("/figures"), true);
+    const entetes = Object.fromEntries(routes[1]!.headers.map((e) => [e.key, e.value]));
+    assert.equal(
+      entetes["Content-Security-Policy"],
+      "default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src data:",
+    );
+    assert.equal(entetes["Content-Security-Policy-Report-Only"], undefined);
+    assert.equal(entetes["X-Content-Type-Options"], "nosniff");
+    assert.equal(entetes["Strict-Transport-Security"], "max-age=31536000; includeSubDomains");
   });
 });
