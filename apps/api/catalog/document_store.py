@@ -25,6 +25,8 @@ _EXTENSIONS = {
     # Figures des corrigés (corriges/<slug>/figures/<nom>.svg) : servies par
     # GET /api/catalog/figures/corriges/…, jamais par la vue documents.
     ".svg": "image/svg+xml",
+    # Source LaTeX des corrigés (corriges/<slug>/{brut,guide}.tex), servie en texte.
+    ".tex": "text/x-tex; charset=utf-8",
 }
 
 # Plafond R2 (1024 octets UTF-8).
@@ -41,7 +43,9 @@ _CLE_PUBLIEE = re.compile(
     rf"|annales/{_SEGMENT}/{_SEGMENT}/{_SEGMENT}/{_ANNEE}/{_ROLE_ANNALE}\.{_EXT_PUBLIEE}"
     rf"|copies/{_SEGMENT}\.{_EXT_PUBLIEE}"
     rf"|copies/{_SEGMENT}/{_SEGMENT}/{_SEGMENT}/{_ANNEE}/{_SEGMENT}\.{_EXT_PUBLIEE}"
-    rf"|corriges/{_SEGMENT}/(?:brut|guide)\.(?:md|markdown)"
+    rf"|corriges/{_SEGMENT}/(?:brut|guide)\.(?:md|markdown|pdf|tex)"
+    # Sujet transcrit en LaTeX (campagne 2026) : source et PDF recompilé, à côté du PDF officiel.
+    rf"|annales/{_SEGMENT}/sujet\.tex|annales/{_SEGMENT}/sujet-latex\.pdf"
     rf"|programmes/{_SEGMENT}\.{_EXT_PUBLIEE})\Z",
     re.IGNORECASE,
 )
@@ -67,7 +71,7 @@ def normaliser_cle(cle: str) -> str:
     """Valide une clé et la renvoie inchangée si elle est servable.
 
     Lève `CleInvalide` pour tout chemin absolu, segment `.` / `..`, séparateur
-    anti-slash, ou extension hors PDF / Markdown / SVG. Une clé interdite et une clé
+    anti-slash, ou extension hors PDF / Markdown / SVG / LaTeX. Une clé interdite et une clé
     absente produisent le même 404 côté HTTP.
     """
     if not isinstance(cle, str) or not cle or cle.strip() != cle:

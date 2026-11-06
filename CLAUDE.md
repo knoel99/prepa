@@ -41,6 +41,7 @@ bellecopie campagne --plan                          # matrice modèle × niveau 
 bellecopie graphiques                               # figures dans data/generated/charts/
 bash scripts/generer_copies_x.sh --matiere "Maths A"   # génération en lot
 bash scripts/generer_corriges_2026.sh                  # les 12 épreuves X/X-ENS 2026, LaTeX+PDF
+bellecopie exporter-corriges --pdf                     # corrigés brut/guidé → .tex + .pdf (pandoc, lualatex ; make corriges-pdf)
 ```
 
 > **Tests** : `pytest` (extra `dev`, sympy via extra `capacite`) couvre les fonctions pures hors-ligne — grader déterministe, génération en mémoire, `llm/common` (retries, meta, mémoïsation PDF), composeur de niveaux. L'API Django se teste via `cd apps/api && python manage.py test` (SQLite, zéro réseau — la démo `seed_demo` sert de jeu de données e2e). La CI GitHub Actions est filtrée par chemins : `ci.yml` (Python) et `web.yml` (front) ne tournent que si leurs fichiers changent.

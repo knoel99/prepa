@@ -7,9 +7,12 @@ Deux modes :
 - **canonique** (``--canonique``) : lit le corpus du moteur
   (``data/sources/annales``, ``data/generated/copies``, ``data/generated/corriges``,
   ``data/sources/programmes``) et le projette vers ces mêmes clés (les corrigés vers
-  ``corriges/<slug>/brut.md`` et ``corriges/<slug>/guide.md``, leurs figures
-  ``figures/<slug>/<nom>.svg`` vers ``corriges/<slug>/figures/<nom>.svg``, sans
-  ``src/``). Les fichiers locaux ne sont pas renommés. Réexécuter réécrit les mêmes clés.
+  ``corriges/<slug>/brut.md`` et ``corriges/<slug>/guide.md``, leurs exports
+  ``corrige-<nature>_<slug>.{pdf,tex}`` vers ``corriges/<slug>/<nature>.{pdf,tex}``
+  quand ils existent — aussi sous le slug de chaque fiche par filière pour une
+  épreuve commune —, leurs figures ``figures/<slug>/<nom>.svg`` vers
+  ``corriges/<slug>/figures/<nom>.svg``, sans ``src/``). Les fichiers locaux ne
+  sont pas renommés. Réexécuter réécrit les mêmes clés.
 
 La commande cible toujours R2, quel que soit ``DOCUMENT_STORAGE`` (sélecteur
 de lecture). ``--dry-run`` n'ouvre pas de session et n'exige pas de secret.
@@ -86,6 +89,15 @@ class Command(BaseCommand):
             help="mode canonique : programmes (défaut : data/sources/programmes)",
         )
         parser.add_argument(
+            "--sujets-latex-dir",
+            type=Path,
+            default=None,
+            help=(
+                "mode canonique : sujets transcrits en LaTeX (<slug>/sujet.{tex,pdf}) "
+                "→ annales/<slug>/sujet.tex et sujet-latex.pdf (défaut : aucun)"
+            ),
+        )
+        parser.add_argument(
             "--prefix",
             default="",
             help="préfixe ajouté aux clés (ex. backup). Vide = clés telles quelles",
@@ -154,11 +166,15 @@ class Command(BaseCommand):
         copies = self._dossier(options["copies_dir"], config.COPIES_DIR, "copies")
         corriges = self._dossier(options["corriges_dir"], config.CORRIGES_DIR, "corriges")
         programmes = self._dossier(options["programmes_dir"], config.PROGRAMMES_DIR, "programmes")
+        sujets_latex = None
+        if options.get("sujets_latex_dir") is not None:
+            sujets_latex = self._dossier(options["sujets_latex_dir"], Path(), "sujets LaTeX")
         return plan_canonique(
             annales_dir=annales,
             copies_dir=copies,
             corriges_dir=corriges,
             programmes_dir=programmes,
+            sujets_latex_dir=sujets_latex,
         )
 
     def _dossier(self, explicite: Path | None, defaut: Path, etiquette: str) -> Path | None:

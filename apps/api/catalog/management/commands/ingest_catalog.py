@@ -40,7 +40,7 @@ from django.db import transaction
 
 from catalog.corpus_v1 import urls_officielles
 from catalog.corriges import figures_meta, reecrire_figures, slug_source
-from catalog.filieres import LIBELLES, decouper_liste
+from catalog.filieres import slugs_par_filiere
 from catalog.models import ExamContext, GeneratedCopy, NatureCopie
 
 # Contrat docs/CORRIGES.md : clé de `sorties` → nature de la ligne.
@@ -81,19 +81,6 @@ def _epreuve(ep: dict) -> ExamContext:
         ),
     )
     return epreuve
-
-
-def slugs_par_filiere(ep: dict) -> list[str]:
-    """Slugs des fiches par filière d'une épreuve commune (vide si filière simple)."""
-    from bellecopie.corpus.index import _slugify
-    from bellecopie.corpus.index import slug as canonical_slug
-
-    liste = decouper_liste(_slugify(str(ep.get("filiere") or "")))
-    if not liste:
-        return []
-    return [
-        canonical_slug(ep["concours"], LIBELLES[f], ep["matiere"], int(ep["annee"])) for f in liste
-    ]
 
 
 def preparer_corrige(

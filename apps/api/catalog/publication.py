@@ -15,12 +15,14 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from pathlib import Path
 
 from bellecopie import config
 from bellecopie.corpus.index import ANNEE_MIN, chemins_epreuve, slug
 from catalog.corriges import cle_figure, nom_valide, slug_source
 from catalog.document_store import CleInvalide, FichierLocal, normaliser_cle
+from catalog.filieres import slugs_par_filiere
 
 # (concours, filière, matière) — ordre du calendrier des écrits, page de garde.
 IDENTITES_ANNALES: tuple[tuple[str, str, str], ...] = (
@@ -49,6 +51,7 @@ def plan_canonique(
     copies_dir: Path | None,
     programmes_dir: Path | None,
     corriges_dir: Path | None = None,
+    sujets_latex_dir: Path | None = None,
     annee_min: int | None = None,
     annee_max: int | None = None,
 ) -> tuple[list[FichierLocal], list[str]]:
@@ -74,6 +77,8 @@ def plan_canonique(
         _corriges(corriges_dir, cible, ignores)
     if programmes_dir is not None and programmes_dir.is_dir():
         _programmes(programmes_dir, cible, ignores)
+    if sujets_latex_dir is not None and sujets_latex_dir.is_dir():
+        _sujets_latex(sujets_latex_dir, cible, ignores)
 
     return [cible[cle] for cle in sorted(cible)], ignores
 
@@ -213,6 +218,8 @@ def _lire_candidat(copies_dir, meta_path, lire_meta, ignores):
 
 # Contrat docs/CORRIGES.md : clé de `sorties` → nom de l'objet sous corriges/<slug>/.
 _CORRIGES = (("corrige_brut", "brut.md"), ("corrige_guide", "guide.md"))
+# Exports générés à côté du Markdown (`bellecopie exporter-corriges`), facultatifs.
+_EXPORTS = (".pdf", ".tex")
 
 
 def _corriges(corriges_dir: Path, cible: dict[str, FichierLocal], ignores: list[str]) -> None:
@@ -222,6 +229,13 @@ def _corriges(corriges_dir: Path, cible: dict[str, FichierLocal], ignores: list[
     dans le champ ``slug`` ni dans le nom du fichier. La revue reste locale et
     en base (``analyse``) : elle ne part pas sur R2. Les figures
     (``figures/<slug source>/*.svg``) partent sous ``corriges/<slug source>/figures/``.
+
+    Les exports PDF et LaTeX (``corrige-brut_<slug>.pdf`` / ``.tex`` à côté du
+    Markdown) partent sous ``corriges/<slug>/brut.pdf`` / ``brut.tex`` quand ils
+    existent. Pour une épreuve commune, ils partent aussi sous le slug de chaque
+    fiche par filière (``slugs_par_filiere``, comme le Markdown rattaché par
+    ``ingest_catalog --fiches-par-filiere``) : la présence se lit alors par clé
+    exacte, sans table de correspondance.
     """
     for meta_path in sorted(corriges_dir.glob("corrige_*.meta.json")):
         if meta_path.is_symlink() or not meta_path.is_file():
@@ -241,7 +255,25 @@ def _corriges(corriges_dir: Path, cible: dict[str, FichierLocal], ignores: list[
                 ignores.append(f"{meta_path.name} : {cle} introuvable ({fichier})")
                 continue
             _ajouter(cible, ignores, chemin, f"corriges/{sg}/{nom}")
+            _exports(chemin, [sg, *slugs_par_filiere(ep)], nom, cible, ignores)
         _figures(corriges_dir, slug_source(meta, sg), cible, ignores)
+
+
+def _exports(
+    markdown: Path,
+    slugs: list[str],
+    nom: str,
+    cible: dict[str, FichierLocal],
+    ignores: list[str],
+) -> None:
+    """``corrige-<nature>_<slug>.{pdf,tex}`` → ``corriges/<slug>/<nature>.{pdf,tex}``."""
+    nature = Path(nom).stem
+    for ext in _EXPORTS:
+        chemin = markdown.with_suffix(ext)
+        if chemin.is_symlink() or not chemin.is_file():
+            continue
+        for sg in dict.fromkeys(slugs):
+            _ajouter(cible, ignores, chemin, f"corriges/{sg}/{nature}{ext}")
 
 
 def _figures(
@@ -279,3 +311,35 @@ def _programmes(programmes_dir: Path, cible: dict[str, FichierLocal], ignores: l
                 continue
             relatif = chemin.relative_to(programmes_dir).as_posix()
             _ajouter(cible, ignores, chemin, f"programmes/{relatif}")
+
+
+# Sujets transcrits en LaTeX : `<dossier>/<slug>/sujet.{tex,pdf}` (branche de données).
+_SUJETS_LATEX = (("sujet.tex", "sujet.tex"), ("sujet.pdf", "sujet-latex.pdf"))
+_SLUG_EPREUVE = re.compile(r"[a-z0-9][a-z0-9.-]*_[a-z0-9][a-z0-9.-]*_[a-z0-9][a-z0-9.-]*_\d{4}\Z")
+
+
+def _sujets_latex(dossier: Path, cible: dict[str, FichierLocal], ignores: list[str]) -> None:
+    """``<slug>/sujet.tex`` → ``annales/<slug>/sujet.tex`` ; ``sujet.pdf`` → ``sujet-latex.pdf``.
+
+    Le PDF recompilé ne remplace jamais ``sujet.pdf`` (le sujet officiel reste
+    le document affiché). Pour une épreuve commune (``ccinp_mp-mpi-…``), les deux
+    fichiers partent aussi sous le slug de chaque fiche par filière, comme les
+    exports des corrigés : la présence se lit par clé exacte. Les figures et le
+    préambule restent hors R2.
+    """
+    for sous in sorted(dossier.iterdir()):
+        if sous.is_symlink() or not sous.is_dir():
+            continue
+        sg = sous.name
+        if not _SLUG_EPREUVE.match(sg):
+            ignores.append(f"{sous} : dossier hors forme <concours>_<filiere>_<matiere>_<annee>")
+            continue
+        concours, filiere, matiere, annee = sg.split("_")
+        ep = {"concours": concours, "filiere": filiere, "matiere": matiere, "annee": annee}
+        try:
+            slugs = [sg, *slugs_par_filiere(ep)]
+        except KeyError:
+            slugs = [sg]
+        for source, nom in _SUJETS_LATEX:
+            for cle_slug in dict.fromkeys(slugs):
+                _ajouter(cible, ignores, sous / source, f"annales/{cle_slug}/{nom}")

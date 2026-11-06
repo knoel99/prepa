@@ -6,6 +6,7 @@ import {
   aDesCorrigesPublies,
   copiesOrigine,
   corrigesPublies,
+  exportsCorrige,
   hrefModeCorrige,
   modeCorrige,
 } from "./corriges.ts";
@@ -100,5 +101,28 @@ describe("phrase d'usage des deux corrigés", () => {
       guide:
         "Cherchez d'abord seul. En cas de blocage, ouvrez une indication, réessayez, puis seulement la solution.",
     });
+  });
+});
+
+describe("exports PDF et LaTeX du corrigé", () => {
+  it("liens du mode affiché, seulement s'ils existent", () => {
+    const dispo = { corrigeBrutPdf: true, corrigeBrutTex: true, corrigeGuidePdf: true };
+    assert.deepEqual(exportsCorrige("ccinp_mp_physique_2026", "brut", dispo), {
+      pdf: {
+        href: "/api/catalog/documents/corriges/ccinp_mp_physique_2026/brut.pdf",
+        label: "Ouvrir le PDF du corrigé brut",
+      },
+      latex: {
+        href: "/api/catalog/documents/corriges/ccinp_mp_physique_2026/brut.tex",
+        label: "Ouvrir la source LaTeX du corrigé brut",
+      },
+    });
+    const guide = exportsCorrige("s", "guide", dispo);
+    assert.equal(guide.pdf?.href, "/api/catalog/documents/corriges/s/guide.pdf");
+    assert.equal(guide.latex, null);
+  });
+
+  it("rien de publié : aucun lien", () => {
+    assert.deepEqual(exportsCorrige("s", "guide", {}), { pdf: null, latex: null });
   });
 });

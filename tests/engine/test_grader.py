@@ -14,15 +14,21 @@ from bellecopie.benchmark import grader
 # --- Extraction de la réponse finale -------------------------------------------------------
 
 
-@pytest.mark.parametrize("texte, attendu", [
-    (r"Donc la limite vaut \boxed{\sqrt{6}}.", r"\sqrt{6}"),
-    (r"calcul... \boxed{1} puis on recommence \boxed{42}", "42"),       # dernier boxed
-    (r"\boxed{\frac{a}{b} + \frac{c}{d}}", r"\frac{a}{b} + \frac{c}{d}"),  # accolades imbriquées
-    ("Après réflexion.\nRéponse : 24", "24"),                            # marqueur textuel
-    ("RÉPONSE FINALE = B", "B"),
-    ("je ne conclus pas dans le bon format", None),                      # rien d'exploitable
-    ("", None),
-])
+@pytest.mark.parametrize(
+    "texte, attendu",
+    [
+        (r"Donc la limite vaut \boxed{\sqrt{6}}.", r"\sqrt{6}"),
+        (r"calcul... \boxed{1} puis on recommence \boxed{42}", "42"),  # dernier boxed
+        (
+            r"\boxed{\frac{a}{b} + \frac{c}{d}}",
+            r"\frac{a}{b} + \frac{c}{d}",
+        ),  # accolades imbriquées
+        ("Après réflexion.\nRéponse : 24", "24"),  # marqueur textuel
+        ("RÉPONSE FINALE = B", "B"),
+        ("je ne conclus pas dans le bon format", None),  # rien d'exploitable
+        ("", None),
+    ],
+)
 def test_extraire_reponse(texte, attendu):
     assert grader.extraire_reponse(texte) == attendu
 
@@ -30,14 +36,17 @@ def test_extraire_reponse(texte, attendu):
 # --- numeric -------------------------------------------------------------------------------
 
 
-@pytest.mark.parametrize("pred, gold, ok", [
-    (r"\sqrt{6}", r"\sqrt{6}", True),
-    ("2.449489", r"\sqrt{6}", True),     # ~sqrt(6) dans la tolérance par défaut ? non (1e-6)
-    ("1", "1", True),
-    (r"\frac{1}{2}", "0.5", True),
-    ("5050", "5050", True),
-    ("23", "24", False),
-])
+@pytest.mark.parametrize(
+    "pred, gold, ok",
+    [
+        (r"\sqrt{6}", r"\sqrt{6}", True),
+        ("2.449489", r"\sqrt{6}", True),  # ~sqrt(6) dans la tolérance par défaut ? non (1e-6)
+        ("1", "1", True),
+        (r"\frac{1}{2}", "0.5", True),
+        ("5050", "5050", True),
+        ("23", "24", False),
+    ],
+)
 def test_numeric(pred, gold, ok):
     # tolérance large pour l'approx décimale volontaire de sqrt(6).
     tol = 1e-3 if pred.startswith("2.449") else 1e-6
@@ -63,13 +72,16 @@ def test_expr_fonctions_latex():
 # --- expr (équivalence symbolique) ---------------------------------------------------------
 
 
-@pytest.mark.parametrize("pred, gold, ok", [
-    ("2*x+1", "1+2*x", True),                       # commutativité
-    ("2*x*ln(x) + x", "x + 2*x*log(x)", True),      # ln == log en sympy
-    ("(x-2)*(x-3)", "x^2 - 5*x + 6", True),         # forme factorisée vs développée
-    ("cos(x)^2 + sin(x)^2", "1", True),             # identité trigonométrique
-    ("x+1", "x+2", False),
-])
+@pytest.mark.parametrize(
+    "pred, gold, ok",
+    [
+        ("2*x+1", "1+2*x", True),  # commutativité
+        ("2*x*ln(x) + x", "x + 2*x*log(x)", True),  # ln == log en sympy
+        ("(x-2)*(x-3)", "x^2 - 5*x + 6", True),  # forme factorisée vs développée
+        ("cos(x)^2 + sin(x)^2", "1", True),  # identité trigonométrique
+        ("x+1", "x+2", False),
+    ],
+)
 def test_expr(pred, gold, ok):
     assert grader.corriger_reponse("expr", pred, gold).correct is ok
 
@@ -77,20 +89,26 @@ def test_expr(pred, gold, ok):
 # --- exact / choix -------------------------------------------------------------------------
 
 
-@pytest.mark.parametrize("pred, gold, ok", [
-    ("Oui", "oui", True),
-    (r"$S_4$", "S_4", True),
-    ("non", "oui", False),
-])
+@pytest.mark.parametrize(
+    "pred, gold, ok",
+    [
+        ("Oui", "oui", True),
+        (r"$S_4$", "S_4", True),
+        ("non", "oui", False),
+    ],
+)
 def test_exact(pred, gold, ok):
     assert grader.corriger_reponse("exact", pred, gold).correct is ok
 
 
-@pytest.mark.parametrize("pred, gold, ok", [
-    ("B", "B", True),
-    ("la reponse est B)", "B", True),
-    ("C", "B", False),
-])
+@pytest.mark.parametrize(
+    "pred, gold, ok",
+    [
+        ("B", "B", True),
+        ("la reponse est B)", "B", True),
+        ("C", "B", False),
+    ],
+)
 def test_choix(pred, gold, ok):
     assert grader.corriger_reponse("choix", pred, gold).correct is ok
 

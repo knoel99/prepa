@@ -1,0 +1,158 @@
+# Publication sur R2 d'une branche de données (corrigés PDF/LaTeX ou sujets LaTeX).
+#
+# Lancement manuel uniquement (jamais sur pull_request) :
+#   gh workflow run publication-r2.yml -f branche=corriges-pdf-2026 -f type=corriges
+#
+# Le code vient toujours de `master` ; la branche de données ne fournit que des fichiers.
+# Pour `corriges`, le dossier publié réunit le Markdown et les figures SVG des tags
+# `archive/figures-2026-lot-*` et les `.tex`/`.pdf` de la branche de données. Les autres
+# familles (annales, copies, programmes) reçoivent des dossiers vides : rien d'autre ne part.
+# L'API relit R2 toutes les 15 min (`sync_catalog_from_r2`) : aucun accès à Postgres ici.
+name: Publication R2
+
+on:
+  workflow_dispatch:
+    inputs:
+      branche:
+        description: "Branche de données (ex. corriges-pdf-2026, sujets-latex-2026)"
+        required: true
+        type: string
+      type:
+        description: "Famille de documents à publier"
+        required: true
+        type: choice
+        options:
+          - corriges
+          - sujets
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publication-r2
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    name: Publication ${{ inputs.type }}
+    runs-on: ubuntu-latest
+    env:
+      BRANCHE: ${{ inputs.branche }}
+      TYPE: ${{ inputs.type }}
+    steps:
+      - name: Valider les entrées
+        run: |
+          if ! printf '%s' "$BRANCHE" | grep -Eq '^[A-Za-z0-9._/-]{1,100}$'; then
+            echo "::error::nom de branche invalide"; exit 1
+          fi
+
+      - name: Extraire le code (master)
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          path: code
+          fetch-depth: 0
+
+      - name: Extraire la branche de données
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branche }}
+          path: donnees
+          lfs: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer le code
+        working-directory: code
+        run: pip install -e '.[web]'
+
+      - name: Vérifier les secrets R2 (sans les afficher)
+        env:
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
+          R2_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT_URL }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          manque=""
+          [ -n "$R2_BUCKET$R2_BUCKET_NAME" ] || manque="$manque R2_BUCKET"
+          [ -n "$R2_ENDPOINT_URL$R2_ENDPOINT$R2_ACCOUNT_ID" ] || manque="$manque R2_ENDPOINT_URL|R2_ACCOUNT_ID"
+          [ -n "$R2_ACCESS_KEY_ID" ] || manque="$manque R2_ACCESS_KEY_ID"
+          [ -n "$R2_SECRET_ACCESS_KEY" ] || manque="$manque R2_SECRET_ACCESS_KEY"
+          if [ -n "$manque" ]; then
+            echo "::error::secrets R2 absents :$manque (Settings → Secrets and variables → Actions)"
+            exit 1
+          fi
+
+      - name: Reconstituer le dossier à publier
+        run: |
+          set -euo pipefail
+          mkdir -p publication/annales publication/copies publication/programmes publication/corriges
+          case "$TYPE" in
+            corriges)
+              # Markdown, méta et figures SVG : tags d'archive des lots de figures.
+              tags=$(git -C code tag -l 'archive/figures-2026-lot-*')
+              [ -n "$tags" ] || { echo "::error::aucun tag archive/figures-2026-lot-*"; exit 1; }
+              for t in $tags; do
+                git -C code archive "$t" data/generated/corriges \
+                  | tar -x -C publication/corriges --strip-components=3
+              done
+              # Exports PDF/LaTeX (et figures PDF) : branche de données, par-dessus.
+              src=donnees/data/generated/corriges
+              [ -d "$src" ] || { echo "::error::$src absent de la branche"; exit 1; }
+              cp -R "$src"/. publication/corriges/
+              echo "Markdown : $(ls publication/corriges/corrige-*.md | wc -l)"
+              echo "PDF      : $(ls publication/corriges/corrige-*.pdf | wc -l)"
+              echo "LaTeX    : $(ls publication/corriges/corrige-*.tex | wc -l)"
+              ;;
+            sujets)
+              src=donnees/data/generated/sujets-latex
+              [ -d "$src" ] || { echo "::error::$src absent de la branche"; exit 1; }
+              if ! (cd code/apps/api && DJANGO_DEBUG=true DATABASE_URL= \
+                    python manage.py sync_docs_to_r2 --help | grep -q -- '--sujets-latex-dir'); then
+                echo "::error::sync_docs_to_r2 ne prend pas encore --sujets-latex-dir (PR front/sujets-latex à fusionner)"
+                exit 1
+              fi
+              mkdir -p publication/sujets-latex
+              cp -R "$src"/. publication/sujets-latex/
+              ;;
+            *) echo "::error::type inconnu"; exit 1 ;;
+          esac
+
+      - name: Plan d'envoi (dry-run)
+        working-directory: code/apps/api
+        run: |
+          set -euo pipefail
+          args=(--canonique
+                --annales-dir "$GITHUB_WORKSPACE/publication/annales"
+                --copies-dir "$GITHUB_WORKSPACE/publication/copies"
+                --corriges-dir "$GITHUB_WORKSPACE/publication/corriges"
+                --programmes-dir "$GITHUB_WORKSPACE/publication/programmes")
+          if [ "$TYPE" = sujets ]; then
+            args+=(--sujets-latex-dir "$GITHUB_WORKSPACE/publication/sujets-latex")
+          fi
+          printf '%s\n' "${args[@]}" > "$RUNNER_TEMP/args"
+          DJANGO_DEBUG=true DATABASE_URL= python manage.py sync_docs_to_r2 "${args[@]}" --dry-run \
+            > "$RUNNER_TEMP/plan.txt"
+          head -n 1 "$RUNNER_TEMP/plan.txt"
+          cut -f1 "$RUNNER_TEMP/plan.txt" | sed -n '2,$p' | cut -d/ -f3 | sort | uniq -c | sort -rn | head -20
+
+      - name: Envoi réel vers R2
+        working-directory: code/apps/api
+        env:
+          DOCUMENT_STORAGE: ${{ secrets.DOCUMENT_STORAGE }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
+          R2_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT_URL }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          set -euo pipefail
+          mapfile -t args < "$RUNNER_TEMP/args"
+          DJANGO_DEBUG=true DATABASE_URL= python manage.py sync_docs_to_r2 "${args[@]}"

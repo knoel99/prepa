@@ -62,6 +62,7 @@ help:
 	@echo "    make bellecopie ARGS=\"...\"  Lance la CLI avec arguments (ex: make bellecopie ARGS=\"corpus --status\")"
 	@echo "    make corpus-status         Raccourci : bellecopie corpus --status"
 	@echo "    make generer-copies        Lance scripts/generer_copies_x.sh (ARGS supportés)"
+	@echo "    make corriges-pdf          Corrigés brut/guidé → LaTeX + PDF (CORRIGES=dossier)"
 	@echo ""
 	@echo "  API Django (apps/api)"
 	@echo "    make api-migrate           python manage.py migrate"
@@ -184,6 +185,13 @@ bellecopie prepa:
 .PHONY: corpus-status
 corpus-status:
 	$(BELLECOPIE) corpus --status
+
+.PHONY: corriges-pdf
+# Corrigés brut/guidé → .tex + .pdf à côté des Markdown (pandoc, lualatex, rsvg-convert).
+# CORRIGES=<dossier> (défaut data/generated/corriges), ARGS="--slug … --taches 4".
+CORRIGES ?= data/generated/corriges
+corriges-pdf:
+	$(BELLECOPIE) exporter-corriges --dossier $(CORRIGES) --pdf --bilan $(CORRIGES)/BILAN-PDF.md $(ARGS)
 
 .PHONY: generer-copies
 generer-copies:

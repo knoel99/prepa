@@ -150,3 +150,22 @@ Render n'envoie pas les fichiers.
 - Le contenu de **démonstration** (`manage.py seed_demo`, fixtures versionnées) est
   semé au build Render : le catalogue n'est jamais vide, même avant la première
   vraie ingestion.
+
+## Publication R2 depuis GitHub Actions (`publication-r2.yml`)
+
+Sans poste ni accès à Postgres : `gh workflow run publication-r2.yml -f branche=<branche de
+données> -f type=corriges|sujets`. Le code vient de `master`, la branche ne fournit que les
+fichiers. Pour `corriges`, le dossier réunit le Markdown et les SVG des tags
+`archive/figures-2026-lot-*` et les `.tex`/`.pdf` de la branche ; les autres familles reçoivent
+des dossiers vides. Le journal montre d'abord le `--dry-run`, puis l'envoi réel. Secrets lus dans
+`secrets.R2_*` (et `DOCUMENT_STORAGE`) ; s'ils manquent, le job échoue sans rien afficher.
+L'API relit R2 toutes les 15 min (`sync_catalog_from_r2`).
+
+### Sujets transcrits en LaTeX
+
+`sync_docs_to_r2 --canonique --sujets-latex-dir <dossier>` envoie `<slug>/sujet.tex` vers
+`annales/<slug>/sujet.tex` et `<slug>/sujet.pdf` vers `annales/<slug>/sujet-latex.pdf` (jamais
+sur `sujet.pdf` : le PDF officiel reste le document affiché), aussi sous le slug de chaque fiche
+par filière pour une épreuve commune. Figures et préambule restent hors R2. Le catalogue lit la
+présence dans l'inventaire du store (`has_sujet_tex`) et l'onglet Sujet affiche alors un lien
+« Source LaTeX ». Publication : `publication-r2.yml` avec `type=sujets`.

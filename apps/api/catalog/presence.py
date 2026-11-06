@@ -20,7 +20,7 @@ logger = logging.getLogger(__name__)
 
 _CACHE_SUCCES = 60
 _CACHE_ECHEC = 15
-_PREFIXES = ("annales", "copies")
+_PREFIXES = ("annales", "copies", "corriges")
 
 
 @dataclass(frozen=True)
@@ -33,6 +33,13 @@ class PresenceDocuments:
     rapport_pdf: bool = False
     copie_md: bool = False
     copie_pdf: bool = False
+    # Exports d'un corrigé publié (`bellecopie exporter-corriges`) : PDF et source LaTeX.
+    corrige_brut_pdf: bool = False
+    corrige_brut_tex: bool = False
+    corrige_guide_pdf: bool = False
+    corrige_guide_tex: bool = False
+    # Sujet transcrit en LaTeX : `annales/<slug>/sujet.tex` (le PDF officiel reste affiché).
+    sujet_tex: bool = False
 
 
 def _cle_cache() -> str:
@@ -42,7 +49,10 @@ def _cle_cache() -> str:
 
 
 def cles_publiees() -> frozenset[str]:
-    """Clés `annales/` et `copies/` du store. Ensemble vide si le stockage est en panne."""
+    """Clés `annales/`, `copies/` et `corriges/` du store.
+
+    Ensemble vide si le stockage est en panne.
+    """
     cle = _cle_cache()
     trouve = cache.get(cle)
     if isinstance(trouve, frozenset):
@@ -100,6 +110,11 @@ def presence_pour(
         rapport_pdf=_present(cles, *annale("rapport", "pdf")),
         copie_md=copie_md,
         copie_pdf=copie_pdf,
+        corrige_brut_pdf=f"corriges/{slug}/brut.pdf" in cles,
+        corrige_brut_tex=f"corriges/{slug}/brut.tex" in cles,
+        corrige_guide_pdf=f"corriges/{slug}/guide.pdf" in cles,
+        corrige_guide_tex=f"corriges/{slug}/guide.tex" in cles,
+        sujet_tex=f"annales/{slug}/sujet.tex" in cles,
     )
 
 

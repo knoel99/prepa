@@ -24,6 +24,13 @@ export interface EpreuveList {
   has_corrige_brut?: boolean;
   /** Corrigé guidé publié (`nature=corrige_guide`). */
   has_corrige_guide?: boolean;
+  /** Exports du corrigé (`corriges/<slug>/<mode>.pdf|.tex` dans le store). Absent : faux. */
+  has_corrige_brut_pdf?: boolean;
+  has_corrige_brut_tex?: boolean;
+  has_corrige_guide_pdf?: boolean;
+  has_corrige_guide_tex?: boolean;
+  /** Sujet transcrit en LaTeX (`annales/<slug>/sujet.tex` dans le store). Absent : faux. */
+  has_sujet_tex?: boolean;
   sujet_url: string | null;
   rapport_url: string | null;
 }
