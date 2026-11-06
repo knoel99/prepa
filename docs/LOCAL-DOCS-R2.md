@@ -42,7 +42,7 @@ les poser dans le dashboard Render.
 Une clé est un chemin POSIX relatif, sans segment `.` ni `..`, sans séparateur
 `\`, sans caractère de contrôle, au plus 1024 octets UTF-8. Extensions
 servies : `.pdf`, `.md`, `.markdown` (casse ignorée pour l'extension, conservée
-dans la clé). Toute autre forme répond **404**, comme un objet absent — la
+dans la clé), plus `.svg` pour les seules figures des corrigés (voir plus bas). Toute autre forme répond **404**, comme un objet absent — la
 réponse ne distingue pas une clé interdite d'un fichier manquant.
 
 Arbre publié (c'est aussi ce que sert `GET /api/catalog/documents/<clé>`) :
@@ -56,6 +56,7 @@ copies/<slug>.md
 copies/<slug>.pdf
 corriges/<slug>/brut.md
 corriges/<slug>/guide.md
+corriges/<slug>/figures/<nom>.svg   ← servi par /api/catalog/figures/…, pas par /documents/
 programmes/<nom>.pdf
 programmes/<nom>.md
 ```
@@ -181,6 +182,7 @@ fichiers du moteur restent à leur place.
 | copie retenue dans `data/generated/copies/` | `copies/<slug>.md` ; `copies/<slug>.pdf` si un PDF jumeau existe |
 | `data/generated/corriges/corrige-brut_<slug>.md` (désigné par `corrige_<slug>.meta.json`) | `corriges/<slug>/brut.md` |
 | `data/generated/corriges/corrige-guide_<slug>.md` | `corriges/<slug>/guide.md` |
+| `data/generated/corriges/figures/<slug>/<nom>.svg` (pas `src/`) | `corriges/<slug>/figures/<nom>.svg` (`image/svg+xml`) |
 | `data/sources/programmes/<fichier>.md` (ou `.pdf`) | `programmes/<fichier>.md` |
 
 Une seule clé `copies/<slug>.*` par épreuve. S'il y a plusieurs fournisseurs,
@@ -196,6 +198,23 @@ Corrigés ([`CORRIGES.md`](CORRIGES.md)) : le `<slug>` est recalculé depuis le 
 sous `corriges/<slug>/` ; la revue reste locale et en base (`analyse`). Le site lit le
 corps des corrigés en base (`GeneratedCopy.contenu`), ces objets R2 en sont la copie
 servable (`GET /api/catalog/documents/corriges/<slug>/guide.md`).
+
+Figures des corrigés ([`CORRIGES.md`](CORRIGES.md#figures)) : `figures/<slug>/<nom>.svg`
+part sous `corriges/<slug>/figures/<nom>.svg` avec `Content-Type: image/svg+xml`.
+`<slug>` est le slug **source** (champ `slug` de la méta, sinon recalculé), y compris
+composite (`centrale-supelec_mp-mpi_maths-1_2026`). Seuls les SVG au premier niveau
+au nom kebab-case ASCII partent : `src/` (sources du dessin) reste local. Relancer
+réécrit les mêmes clés. La sync périodique (`sync_catalog_from_r2`) ne lit que
+`annales/` et `copies/` : elle ignore `corriges/`.
+
+`GET /api/catalog/figures/corriges/<slug>/<nom>.svg` (secret du front requis, comme
+tout `/api/catalog/`) lit cette clé via le store (local ou R2, jamais de redirection
+pré-signée) et répond `image/svg+xml`, `X-Content-Type-Options: nosniff`,
+`Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src data:`,
+`Cache-Control: public, max-age=86400, stale-while-revalidate=604800`. Slug ou nom hors
+regex, objet absent : **404** (`no-store`). Plus de 2 Mo : **413**. Le navigateur, lui,
+appelle l'URL même origine `/figures/corriges/<slug>/<nom>.svg`, une route Next qui
+relaie avec l'en-tête secret. La vue `documents/` continue de refuser toute clé `.svg`.
 
 Le Markdown des copies **en base** n'est pas remplacé par cet envoi :
 `GeneratedCopy.contenu` continue d'être rempli par `ingest_catalog`.

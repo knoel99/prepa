@@ -98,6 +98,33 @@ Render n'envoie pas les fichiers.
    `sync_docs_to_r2 --canonique` pousse en plus `corriges/<slug>/brut.md` et
    `corriges/<slug>/guide.md` (option `--corriges-dir`) ; la revue reste en base.
 
+   **Figures** ([`CORRIGES.md`](CORRIGES.md#figures)). `sync_docs_to_r2 --canonique`
+   envoie `figures/<slug>/<nom>.svg` vers `corriges/<slug>/figures/<nom>.svg`, sans
+   `src/`. `ingest_catalog` réécrit, dans le brut et le guidé,
+   `](figures/<slug>/<nom>.svg)` en `](/figures/corriges/<slug>/<nom>.svg)`
+   (`catalog.corriges.reecrire_figures`, pure et idempotente) et recopie `figures` dans
+   `meta` (plus `slug_source`). Une image hors contrat est laissée telle quelle et
+   signalée (`[warn] … image hors contrat`). `<slug>` est le slug source de la méta :
+   l'URL ne dépend pas de la fiche qui affiche le corrigé.
+
+   **Épreuves communes → fiches par filière.** Un corrigé dont la filière est une liste
+   (`MP-MPI`, slug `centrale-supelec_mp-mpi_maths-1_2026`) entre d'abord sur la fiche
+   composite. En prod, la sync périodique R2 supprime ces fiches composites et ne garde
+   que les fiches par filière (`…_mp_…`, `…_mpi_…`). Jusqu'ici on rattachait les
+   corrigés à la main dans un `manage.py shell`. C'est désormais une option :
+
+   ```bash
+   python manage.py ingest_catalog --corriges-dir /chemin/corriges --fiches-par-filiere --dry-run
+   python manage.py ingest_catalog --corriges-dir /chemin/corriges --fiches-par-filiere
+   ```
+
+   Pour chaque méta à filière composite, les deux lignes (brut, guidé) sont upsertées
+   aussi sur chaque fiche par filière **déjà en base** (une fiche absente est signalée,
+   jamais créée). Le contenu est le même partout, figures réécrites vers le slug
+   source. Idempotent (upsert `(épreuve, provider, nature)`). Les fonctions
+   `preparer_corrige` / `ecrire_corrige` / `slugs_par_filiere` de la commande sont
+   réutilisables depuis un script si besoin.
+
    Pour viser la production, exporter `DATABASE_URL` (URL **externe** du
    Postgres Render) et les `R2_*` déjà posées sur le service API.
    `DOCUMENT_STORAGE=r2` reste le réglage de **lecture** de l'API Render ;

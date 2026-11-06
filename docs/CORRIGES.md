@@ -110,8 +110,9 @@ Règles :
 - **Markdown + maths KaTeX** : `$…$` en ligne, `$$…$$` en bloc. Environnements KaTeX uniquement
   (`aligned`, `cases`, `pmatrix`, `array`, `\boxed`, `\underbrace`…). Pas de `\begin{align}` nu, de
   `\newcommand`, de TikZ ni de paquet LaTeX.
-- **Figures** : un schéma indispensable est décrit en texte précis, en tableau Markdown ou en bloc
-  ` ```text ` (ASCII). Le site ne rend pas TikZ.
+- **Figures** : un schéma indispensable est un **SVG autonome** (section « Figures » ci-dessous). À
+  défaut, il est décrit en texte précis, en tableau Markdown ou en bloc ` ```text `. Le site ne rend
+  pas TikZ.
 - Encadrés = **alertes de style GitHub** (`> [!INDICATION]`, `> [!METHODE]`, `> [!PIEGE]`,
   `> [!JURY]`). Le texte reste lisible tel quel en vue Source, et le front les met en forme (voir
   plus bas).
@@ -152,13 +153,103 @@ Slug canonique = `bellecopie.corpus.index.slug` (ex. `ccinp_mp_maths-1_2026`).
 garder le même slug que la base. Le champ `questions` donne le nombre de questions du sujet, c'est
 aussi le nombre de questions traitées dans chacun des deux corrigés.
 
+## Figures
+
+Contrat entre les sessions de production (skill `schematic-figure`, prompt
+`docs/prompts/figures-lot.md`) et la plateforme.
+
+### Fichiers
+
+| Fichier | Contenu |
+|---|---|
+| `figures/<slug>/<nom>.svg` | SVG **autonome** publié (sous `data/generated/corriges/`) |
+| `figures/<slug>/src/<nom>/…` | sources du dessin (script, PNG de contrôle) : **jamais publiées** |
+
+- `<slug>` est le slug **source**, celui du champ `slug` de la méta, y compris pour une épreuve
+  commune (`centrale-supelec_mp-mpi_maths-1_2026`).
+- `<nom>` est en kebab-case ASCII : `[a-z0-9]+(-[a-z0-9]+)*`, au plus 80 caractères, extension
+  `.svg` en minuscules (`q12-circuit-rlc.svg`). Tout autre nom n'est pas publié.
+- La méta gagne `"figures": [{"fichier": "figures/<slug>/<nom>.svg", "question": "12", "legende": "…"}]`,
+  une entrée par figure citée, ni plus ni moins.
+
+### Syntaxe dans le brut et le guidé
+
+Chaque figure est un **paragraphe seul** (ligne vide avant et après), chemin relatif à
+`data/generated/corriges/` :
+
+```markdown
+![Figure 3 — Circuit RLC série en régime sinusoïdal forcé](figures/ccinp_mp_physique_2026/q12-circuit-rlc.svg)
+```
+
+- Le texte entre crochets est à la fois l'`alt` (accessibilité) et la **légende** affichée sous la
+  figure : « Figure N — … », en **texte simple** (pas de `$…$` : il ne serait pas rendu).
+  Unicode autorisé (`v₁`, `θ`, `→`).
+- Dans le guidé, la figure se place là où elle sert : dans une `#### Solution` (elle est repliée
+  avec la solution) ou dans une indication (repliée avec elle). Le même SVG peut servir au brut et
+  au guidé.
+- Une image au milieu d'une phrase reste une petite image en ligne : à éviter.
+
+### Interdits
+
+`scripts/verifier_corriges.py` les refuse (erreur bloquante) :
+
+- `<svg>` ou `<img>` écrits en HTML dans le Markdown : le site neutralise le HTML brut et
+  l'afficherait **comme du texte** ;
+- image `data:` (vidée au rendu), chemin absolu (`/…`), URL externe (`https://…`), chemin vers un
+  autre slug ou vers `src/`, fichier absent ;
+- figure citée mais absente de `meta.figures`, ou déclarée mais jamais citée ;
+- dans le SVG : `<script>`, `<foreignObject>`, attribut `on…=`, `javascript:`, et toute
+  référence externe (`href`, `xlink:href`, `src` ou `url(…)` qui n'est ni `#ancre` ni `data:`).
+
+Au-delà de **400 Ko**, le contrôle alerte (le serveur refuse au-delà de 2 Mo).
+
+### Polices et formules (skill `schematic-figure`)
+
+Un SVG affiché par `<img>` est isolé : le navigateur n'y charge **aucune ressource externe**, ni
+police, ni image, même de la même origine. Constat sur le skill (`foundation/tools/render.mjs`,
+lu le 2026-11-06) :
+
+- les étiquettes sont des `<text>` vivants. Familles par défaut : `Arial, Helvetica, sans-serif`
+  (texte), `Cambria, "Times New Roman", serif` (maths) ; en mode « latex »,
+  `'Latin Modern Roman', 'Latin Modern Math'`, déclarées en `@font-face` dans `engine/page.html`,
+  **hors** du SVG ;
+- l'export SVG sérialise le `<svg>` et n'embarque que les `<image>` (en `data:`). Les polices ne
+  sont **ni embarquées ni converties** en tracés. Le PNG et le PDF, eux, sont rendus avec les
+  bonnes polices.
+
+Conséquence, vérifiée dans Chromium par la route réelle (`/figures/corriges/…` dans un `<img>`) :
+un SVG qui **nomme** Latin Modern, ou qui la déclare par `url('/…otf')`, s'affiche avec une police
+de repli (la police externe n'est même pas demandée) ; les positions ayant été calculées sur
+Latin Modern, des étiquettes peuvent se chevaucher. Le même SVG avec un `@font-face` en `data:`
+s'affiche au pixel près comme la référence. La CSP de la route (`font-src data:`) l'autorise.
+
+Parades, dans l'ordre de préférence :
+
+1. **Polices système** (défaut du skill, sans mode « latex ») : rendu proche du PNG, écarts de
+   métrique mineurs. Laisser une marge autour des étiquettes.
+2. **Police embarquée et sous-ensemblée** : ajouter dans le `<svg>` un
+   `<style>@font-face{font-family:'Latin Modern Roman';src:url(data:font/woff2;base64,…)}</style>`
+   restreint aux glyphes utilisés (`pyftsubset … --flavor=woff2 --text=…`). Une police complète
+   pèse 100 à 700 Ko : sans sous-ensemble, l'alerte 400 Ko tombe. Attention, `lmroman10-*` ne
+   contient pas le grec : les lettres grecques viennent de `latinmodern-math`.
+3. **Texte vectorisé** : convertir les `<text>` en `<path>`
+   (`inkscape --export-text-to-path --export-plain-svg`). Rendu identique au PNG, plus de
+   texte sélectionnable : l'`alt` (légende) porte alors seul l'accessibilité.
+
 ## Plateforme
 
 - **Modèle** : `GeneratedCopy.nature` ∈ {`copie`, `corrige_brut`, `corrige_guide`} (défaut `copie`),
   unicité `(epreuve, provider, nature)`. `avec_rapport_jury` reste un indicateur de provenance.
 - **Ingestion** : `ingest_catalog` lit aussi `data/generated/corriges/corrige_*.meta.json` et
   upsert deux lignes (`corrige_brut`, `corrige_guide`) avec `analyse` = contenu de `revue_<slug>.md`.
-- **R2** : `sync_docs_to_r2 --canonique` pousse `corriges/<slug>/brut.md` et `corriges/<slug>/guide.md`.
+- **R2** : `sync_docs_to_r2 --canonique` pousse `corriges/<slug>/brut.md`, `corriges/<slug>/guide.md`
+  et les figures `corriges/<slug>/figures/<nom>.svg`.
+- **Figures** : `ingest_catalog` (et `seed_demo`) réécrit `](figures/<slug>/<nom>.svg)` en
+  `](/figures/corriges/<slug>/<nom>.svg)` (`catalog.corriges.reecrire_figures`). Cette URL est
+  servie **même origine** par une route Next (`app/figures/corriges/[slug]/[fichier]`) qui relaie
+  vers `GET /api/catalog/figures/corriges/<slug>/<nom>.svg` (Django lit la clé R2). Le front met
+  chaque figure sur une carte à fond blanc, légende dessous, lien « Ouvrir en grand ».
+  `--fiches-par-filiere` rattache un corrigé d'épreuve commune à chaque fiche par filière.
 - **Front** : l'onglet **Corrigé** propose une bascule **Brut | Guidé**
   (`/epreuves/<slug>?doc=corrige&mode=guide`, `brut` par défaut). En mode guidé, chaque
   `[!INDICATION]` est **repliée** (« Indication 1 », « Indication 2 »…) et chaque `#### Solution`
