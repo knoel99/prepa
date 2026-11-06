@@ -11,6 +11,7 @@ import {
   aDesCorrigesPublies,
   copiesOrigine,
   corrigesPublies,
+  exportsCorrige,
   hrefModeCorrige,
   modeCorrige,
 } from "@/lib/corriges";
@@ -210,7 +211,14 @@ export function EpreuveTabs({
       <div role="tabpanel" className="pt-4" data-doc={sectionCopie ? "copie" : actif}>
         {sectionCorrige && (
           <>
-            <CorrigesPublies slug={slug} copies={copies} demande={mode} vue={vue} connecte={connecte} />
+            <CorrigesPublies
+              slug={slug}
+              copies={copies}
+              demande={mode}
+              vue={vue}
+              connecte={connecte}
+              stock={stock}
+            />
             <DemandeAide slug={slug} cible="corrige" active={aideActive} connecte={connecte} />
           </>
         )}
@@ -325,17 +333,21 @@ function CorrigesPublies({
   demande,
   vue,
   connecte,
+  stock,
 }: {
   slug: string;
   copies: CopieDetail[];
   demande: string | undefined;
   vue: VueDocument;
   connecte: boolean;
+  stock: StockDocuments;
 }) {
   const dispo = corrigesPublies(copies);
   const mode = modeCorrige(demande, dispo);
   if (!mode) return null;
   const choisi = dispo[mode]!;
+  // PDF et source LaTeX du mode affiché (`bellecopie exporter-corriges`), s'ils existent.
+  const exports = exportsCorrige(slug, mode, stock);
   return (
     <>
       <div className="bascule-corrige">
@@ -367,7 +379,8 @@ function CorrigesPublies({
       <DocumentOuPdf
         key={mode}
         corps={choisi.contenu}
-        pdf={null}
+        pdf={exports.pdf}
+        latex={exports.latex}
         baseHref={hrefModeCorrige(slug, mode)}
         vue={vue}
         slug={slug}

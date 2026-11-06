@@ -1,7 +1,14 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { aDesCorrigesPublies, copiesOrigine, corrigesPublies, hrefModeCorrige, modeCorrige } from "./corriges.ts";
+import {
+  aDesCorrigesPublies,
+  copiesOrigine,
+  corrigesPublies,
+  exportsCorrige,
+  hrefModeCorrige,
+  modeCorrige,
+} from "./corriges.ts";
 import { ongletActif, ongletDisponible } from "./onglets.ts";
 import { dispoListe } from "./seo.ts";
 import type { CopieDetail, EpreuveList, NatureCopie } from "./types.ts";
@@ -83,5 +90,28 @@ describe("corrigés publiés", () => {
       nb_copies: 1,
     } as unknown as EpreuveList;
     assert.deepEqual(dispoListe(ligne), { sujet: false, rapport: false, corrige: true, copie: false });
+  });
+});
+
+describe("exports PDF et LaTeX du corrigé", () => {
+  it("liens du mode affiché, seulement s'ils existent", () => {
+    const dispo = { corrigeBrutPdf: true, corrigeBrutTex: true, corrigeGuidePdf: true };
+    assert.deepEqual(exportsCorrige("ccinp_mp_physique_2026", "brut", dispo), {
+      pdf: {
+        href: "/api/catalog/documents/corriges/ccinp_mp_physique_2026/brut.pdf",
+        label: "Ouvrir le PDF du corrigé brut",
+      },
+      latex: {
+        href: "/api/catalog/documents/corriges/ccinp_mp_physique_2026/brut.tex",
+        label: "Ouvrir la source LaTeX du corrigé brut",
+      },
+    });
+    const guide = exportsCorrige("s", "guide", dispo);
+    assert.equal(guide.pdf?.href, "/api/catalog/documents/corriges/s/guide.pdf");
+    assert.equal(guide.latex, null);
+  });
+
+  it("rien de publié : aucun lien", () => {
+    assert.deepEqual(exportsCorrige("s", "guide", {}), { pdf: null, latex: null });
   });
 });

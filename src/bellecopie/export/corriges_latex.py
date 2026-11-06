@@ -76,6 +76,66 @@ def _fin_code_en_ligne(texte: str, i: int) -> int:
     return m.end() if m else -1
 
 
+_COUPURES_MATHRM = ("\\longrightarrow", "\\rightleftharpoons", "\\rightarrow", "\\to", "+", "=")
+
+
+def couper_mathrm(formule: str) -> str:
+    """`\\mathrm{A + B = C}` → `\\mathrm{A} + \\mathrm{B} = \\mathrm{C}` (même rendu).
+
+    Une équation chimique écrite d'un bloc dans `\\mathrm{…}` est un groupe : TeX ne
+    peut pas la couper en fin de ligne et elle déborde dans la marge. Sortir les
+    opérateurs de premier niveau du groupe rend les coupures possibles après `+`, `=`
+    ou une flèche, sans changer l'affichage. Un `+` d'exposant (`HO^+`, `{+}`) reste.
+    """
+    coeur = formule.strip()
+    if not coeur.startswith("\\mathrm{") or not coeur.endswith("}"):
+        return formule
+    interieur = coeur[len("\\mathrm{") : -1]
+    profondeur, morceaux, debut, i = 0, [], 0, 0
+    while i < len(interieur):
+        c = interieur[i]
+        if c == "\\":
+            commande = next(
+                (
+                    op
+                    for op in _COUPURES_MATHRM
+                    if op.startswith("\\") and interieur.startswith(op, i)
+                ),
+                None,
+            )
+            if (
+                commande
+                and profondeur == 0
+                and not interieur[i + len(commande) : i + len(commande) + 1].isalpha()
+            ):
+                morceaux += [interieur[debut:i], commande]
+                i += len(commande)
+                debut = i
+                continue
+            i += 2
+            continue
+        if c == "{":
+            profondeur += 1
+        elif c == "}":
+            profondeur -= 1
+            if profondeur < 0:
+                return formule
+        elif c in "+=" and profondeur == 0 and (i == 0 or interieur[i - 1] not in "^_"):
+            morceaux += [interieur[debut:i], c]
+            debut = i + 1
+        i += 1
+    if profondeur != 0 or not morceaux:
+        return formule
+    morceaux.append(interieur[debut:])
+    sortie = []
+    for k, morceau in enumerate(morceaux):
+        if k % 2:
+            sortie.append(f" {morceau} ")
+        elif morceau.strip():
+            sortie.append("\\mathrm{" + morceau.strip() + "}")
+    return "".join(sortie).strip()
+
+
 def _normaliser_paragraphe(texte: str) -> str:
     """Réécrit les maths en ligne `$…$` d'un paragraphe en `\\(…\\)`.
 
@@ -132,7 +192,7 @@ def _normaliser_paragraphe(texte: str) -> str:
             if coeur.endswith("\\"):
                 coeur += " "
             if coeur:
-                sortie.append("\\(" + coeur + "\\)")
+                sortie.append("\\(" + couper_mathrm(coeur) + "\\)")
             else:
                 sortie.append(texte[i : j + 1])
             i = j + 1

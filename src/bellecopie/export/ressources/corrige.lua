@@ -74,10 +74,54 @@ local function Image(img)
 end
 
 -- Code en ligne : \texttt (listings refuse l'Unicode dans \lstinline : « → », « … »).
+-- Un long code sans espace (SMILES, chemin) peut se couper après la ponctuation.
 local function Code(c)
   local brut = pandoc.write(pandoc.Pandoc({ pandoc.Plain({ pandoc.Code(c.text) }) }), "latex")
   brut = brut:gsub("%s+$", "")
+  if #c.text > 16 then
+    brut = brut:gsub("([=,;:/%(%)])", "%1\\allowbreak{}")
+    brut = brut:gsub("({%]})", "%1\\allowbreak{}")
+  end
   return pandoc.RawInline("latex", brut)
+end
+
+-- Tableaux : pandoc garde des colonnes `l` (sans retour à la ligne) quand le Markdown
+-- est étroit, et règle les largeurs sur les tirets de la ligne d'en-tête sinon. Si le
+-- contenu dépasse la ligne, on donne des largeurs relatives tirées du contenu.
+local LARGEUR_LIGNE = 92 -- caractères environ, corps 11 pt sur 16,6 cm
+
+local function longueur_cellule(cellule)
+  local texte = pandoc.utils.stringify(cellule.contents)
+  return utf8.len(texte) or #texte
+end
+
+local function Table(t)
+  local n = #t.colspecs
+  if n == 0 then return nil end
+  local maxi = {}
+  for i = 1, n do maxi[i] = 3 end
+  local function mesurer(lignes)
+    for _, ligne in ipairs(lignes) do
+      for i, cellule in ipairs(ligne.cells) do
+        if i <= n then maxi[i] = math.max(maxi[i], longueur_cellule(cellule)) end
+      end
+    end
+  end
+  mesurer(t.head.rows)
+  for _, corps in ipairs(t.bodies) do mesurer(corps.body) end
+  local total = 0
+  for i = 1, n do total = total + maxi[i] end
+  if total + 3 * n <= LARGEUR_LIGNE then return nil end
+  -- Largeur ∝ racine de la longueur : une colonne courte reste lisible.
+  local poids, somme = {}, 0
+  for i = 1, n do
+    poids[i] = math.sqrt(maxi[i])
+    somme = somme + poids[i]
+  end
+  for i = 1, n do
+    t.colspecs[i] = { t.colspecs[i][1], 0.97 * poids[i] / somme }
+  end
+  return t
 end
 
 local function Math(m)
@@ -149,7 +193,7 @@ end
 
 -- Parcours dans l'ordre du document (le compteur d'indications en dépend).
 function Pandoc(doc)
-  doc = doc:walk({ Math = Math, Image = Image, Code = Code })
+  doc = doc:walk({ Math = Math, Image = Image, Code = Code, Table = Table })
   local blocs = pandoc.List()
   for _, b in ipairs(doc.blocks) do
     if b.t == "Header" then
