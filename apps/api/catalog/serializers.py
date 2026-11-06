@@ -1,12 +1,13 @@
 from __future__ import annotations
 
+from django.db.models import Q
 from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
 from .cles import assembler, cle_pdf_fiche, segments_epreuve
 from .corpus_v1 import urls_officielles
 from .markdown_fiche import lire_markdown
-from .models import ExamContext, GeneratedCopy
+from .models import NATURES_CORRIGE, ExamContext, GeneratedCopy, NatureCopie
 from .presence import PresenceDocuments, cles_publiees, presence_pour
 
 
@@ -40,6 +41,7 @@ class CopieDetailSerializer(serializers.ModelSerializer):
         fields = (
             "id",
             "type",
+            "nature",
             "avec_rapport_jury",
             "provider",
             "model",
@@ -68,7 +70,9 @@ class ExamContextListSerializer(serializers.ModelSerializer):
     du store passé dans le contexte (`cles_documents`), pas une colonne."""
 
     nb_copies = serializers.SerializerMethodField()
-    has_corrige = serializers.BooleanField(source="has_corrige_annote", read_only=True)
+    has_corrige = serializers.SerializerMethodField()
+    has_corrige_brut = serializers.SerializerMethodField()
+    has_corrige_guide = serializers.SerializerMethodField()
     has_sujet_markdown = serializers.SerializerMethodField()
     has_rapport_markdown = serializers.SerializerMethodField()
     has_sujet_pdf = serializers.SerializerMethodField()
@@ -90,6 +94,8 @@ class ExamContextListSerializer(serializers.ModelSerializer):
             "has_sujet",
             "has_rapport",
             "has_corrige",
+            "has_corrige_brut",
+            "has_corrige_guide",
             "has_sujet_markdown",
             "has_rapport_markdown",
             "has_sujet_pdf",
@@ -121,6 +127,32 @@ class ExamContextListSerializer(serializers.ModelSerializer):
     def _variantes(self, obj: ExamContext) -> list[dict[str, str | None]]:
         return assembler(list(obj.cles_copies or []))
 
+    def _drapeau(self, obj: ExamContext, annotation: str, **filtre) -> bool:
+        """Annotation posée par `views._annoter`, sinon requête (serializer hors vue)."""
+        valeur = getattr(obj, annotation, None)
+        if valeur is None:
+            valeur = obj.copies.filter(published=True, **filtre).exists()
+        return bool(valeur)
+
+    @extend_schema_field(serializers.BooleanField())
+    def get_has_corrige(self, obj: ExamContext) -> bool:
+        valeur = getattr(obj, "has_corrige_annote", None)
+        if valeur is None:
+            valeur = (
+                obj.copies.filter(published=True)
+                .filter(Q(nature__in=NATURES_CORRIGE) | Q(avec_rapport_jury=True))
+                .exists()
+            )
+        return bool(valeur)
+
+    @extend_schema_field(serializers.BooleanField())
+    def get_has_corrige_brut(self, obj: ExamContext) -> bool:
+        return self._drapeau(obj, "has_corrige_brut_annote", nature=NatureCopie.CORRIGE_BRUT)
+
+    @extend_schema_field(serializers.BooleanField())
+    def get_has_corrige_guide(self, obj: ExamContext) -> bool:
+        return self._drapeau(obj, "has_corrige_guide_annote", nature=NatureCopie.CORRIGE_GUIDE)
+
     @extend_schema_field(serializers.IntegerField())
     def get_nb_copies(self, obj: ExamContext) -> int:
         """Copies publiées en base, sinon le nombre de variantes enregistrées.
@@ -130,7 +162,7 @@ class ExamContextListSerializer(serializers.ModelSerializer):
         """
         n = getattr(obj, "nb_copies_annote", None)
         if n is None:
-            n = obj.copies.filter(published=True).count()
+            n = obj.copies.filter(published=True, nature=NatureCopie.COPIE).count()
         n = int(n)
         if n:
             return n
