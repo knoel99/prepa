@@ -19,7 +19,7 @@ import type { CompteursDiscussions, EpreuveList } from "@/lib/types";
 import { Pastille } from "./Pastille";
 
 /**
- * Filière, Matière, Année, Sujet, Corrigés, Rapport du jury, Discussions.
+ * Filière, Matière, Année, Sujet, Corrigé IA, Rapport du jury, Discussions.
  * Aucune colonne n'est figée : le tableau, en-têtes compris, défile
  * horizontalement d'un bloc. Filière serre le sigle. Matière serre le nom,
  * avec un plafond : le slug modelisation-de-systemes-physiques-ou-chimiques
@@ -30,7 +30,7 @@ const COLONNES = [
   { id: "matiere", label: "Matière", classe: "catalogue__matiere" },
   { id: "annee", label: "Année", classe: "catalogue__annee" },
   { id: "sujet", label: "Sujet", classe: "catalogue__sujet" },
-  { id: "copie", label: "Corrigés", classe: "catalogue__copie" },
+  { id: "copie", label: "Corrigé IA", classe: "catalogue__copie" },
   { id: "rapport", label: "Rapport du jury", classe: "catalogue__rapport" },
   { id: "discussions", label: "Discussions", classe: "catalogue__discussions" },
 ] as const;

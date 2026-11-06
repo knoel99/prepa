@@ -139,7 +139,7 @@ function ligneDe(id: IdForfait): string {
 function pointsDeBase(id: IdForfait): readonly string[] {
   switch (id) {
     case "gratuit":
-      return ["Catalogue", "Sujets", "Corrigés", "Entraînement"];
+      return ["Sujets et rapports de jury", "Corrigés IA", "Entraînement"];
     case "pro":
       return ["Dépôt de copies"];
     case "max":
