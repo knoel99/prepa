@@ -6,10 +6,16 @@ métadonnées jumelles `copie_<slug>_<provider>.meta.json` (et l'ancien préfixe
 rapproche chaque copie de son épreuve via le `slug` canonique (`bellecopie.corpus.index.slug`),
 et upsert `ExamContext` + `GeneratedCopy`.
 
-Réexécutable : un même (épreuve, provider) est mis à jour, pas dupliqué.
+Lit aussi les **corrigés publiés** de `bellecopie.config.CORRIGES_DIR`
+(`corrige_<slug>.meta.json`, contrat `docs/CORRIGES.md`) : chaque méta donne deux
+lignes, `nature=corrige_brut` et `nature=corrige_guide`, avec `analyse` = la revue
+(`revue_<slug>.md`). Le slug est recalculé depuis `epreuve`, jamais lu tel quel.
 
-    python manage.py ingest_catalog                 # depuis bellecopie.config.COPIES_DIR
-    python manage.py ingest_catalog --dir /chemin   # répertoire explicite
+Réexécutable : un même (épreuve, provider, nature) est mis à jour, pas dupliqué.
+
+    python manage.py ingest_catalog                 # copies + corrigés (config)
+    python manage.py ingest_catalog --dir /chemin   # répertoire des copies explicite
+    python manage.py ingest_catalog --corriges-dir /chemin
     python manage.py ingest_catalog --dry-run       # n'écrit rien, affiche le plan
 """
 
@@ -22,7 +28,46 @@ from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
 from catalog.corpus_v1 import urls_officielles
-from catalog.models import ExamContext, GeneratedCopy
+from catalog.models import ExamContext, GeneratedCopy, NatureCopie
+
+# Contrat docs/CORRIGES.md : clé de `sorties` → nature de la ligne.
+_SORTIES_CORRIGE = (
+    ("corrige_brut", NatureCopie.CORRIGE_BRUT),
+    ("corrige_guide", NatureCopie.CORRIGE_GUIDE),
+)
+
+
+def _est_meta_corrige(path: Path) -> bool:
+    """Méta au format des corrigés publiés (et non une ancienne copie `corrige_…`)."""
+    try:
+        sorties = json.loads(path.read_text(encoding="utf-8")).get("sorties") or {}
+    except (OSError, json.JSONDecodeError, AttributeError):
+        return False
+    return isinstance(sorties, dict) and any(cle in sorties for cle, _ in _SORTIES_CORRIGE)
+
+
+def _epreuve(ep: dict) -> ExamContext:
+    """Upsert de l'épreuve (slug canonique recalculé, URL officielles du manifeste)."""
+    from bellecopie.corpus.index import slug as canonical_slug
+
+    slug = canonical_slug(ep["concours"], ep["filiere"], ep["matiere"], ep["annee"])
+    sujet_url, rapport_url = urls_officielles(
+        ep["concours"], ep["filiere"], ep["matiere"], ep["annee"]
+    )
+    epreuve, _ = ExamContext.objects.update_or_create(
+        slug=slug,
+        defaults=dict(
+            concours=ep["concours"],
+            filiere=ep["filiere"],
+            matiere=ep["matiere"],
+            annee=ep["annee"],
+            has_sujet=bool(sujet_url),
+            has_rapport=bool(rapport_url),
+            sujet_url=sujet_url,
+            rapport_url=rapport_url,
+        ),
+    )
+    return epreuve
 
 
 class Command(BaseCommand):
@@ -36,20 +81,39 @@ class Command(BaseCommand):
             help="répertoire des copies (défaut : bellecopie.config.COPIES_DIR)",
         )
         parser.add_argument(
+            "--corriges-dir",
+            type=Path,
+            default=None,
+            help="répertoire des corrigés brut/guidé (défaut : bellecopie.config.CORRIGES_DIR)",
+        )
+        parser.add_argument(
             "--dry-run",
             action="store_true",
             help="n'écrit rien en base ; affiche seulement ce qui serait ingéré",
         )
 
     def handle(self, *args, **options) -> None:
+        from bellecopie import config  # import différé : dépend du package moteur installé
+
         repertoire: Path | None = options["dir"]
-        if repertoire is None:
-            from bellecopie import config  # import différé : dépend du package moteur installé
+        corriges: Path | None = options["corriges_dir"]
+        # Un répertoire explicite doit exister, et seuls les répertoires explicites
+        # sont lus (`--dir` seul n'ingère pas les corrigés du poste). Sans option, les
+        # deux défauts de config sont lus ; un défaut absent est simplement ignoré.
+        for explicite in (repertoire, corriges):
+            if explicite is not None and not explicite.exists():
+                raise CommandError(f"Répertoire introuvable : {explicite}")
+        if repertoire is None and corriges is None:
+            repertoire, corriges = config.COPIES_DIR, config.CORRIGES_DIR
+            if not repertoire.exists() and not corriges.exists():
+                raise CommandError(f"Répertoire introuvable : {repertoire} (ni {corriges})")
 
-            repertoire = config.COPIES_DIR
-        if not repertoire.exists():
-            raise CommandError(f"Répertoire introuvable : {repertoire}")
+        if repertoire is not None and repertoire.exists():
+            self._copies(repertoire, options["dry_run"])
+        if corriges is not None and corriges.exists():
+            self._corriges(corriges, options["dry_run"])
 
+    def _copies(self, repertoire: Path, dry_run: bool) -> None:
         from bellecopie.corpus.index import slug as canonical_slug
         from bellecopie.generation.meta import PREFIXES, lire_meta
 
@@ -57,7 +121,8 @@ class Command(BaseCommand):
         metas, vus = [], set()
         for pfx in PREFIXES:
             for p in sorted(repertoire.glob(f"{pfx}*.meta.json")):
-                if p.name not in vus:
+                # Un corrigé publié rangé là par erreur n'est pas une ancienne copie.
+                if p.name not in vus and not _est_meta_corrige(p):
                     vus.add(p.name)
                     metas.append(p)
         if not metas:
@@ -94,32 +159,18 @@ class Command(BaseCommand):
 
             slug = canonical_slug(ep["concours"], ep["filiere"], ep["matiere"], ep["annee"])
             provider = modele.get("provider", "opus")
-            sujet_url, rapport_url = urls_officielles(
-                ep["concours"], ep["filiere"], ep["matiere"], ep["annee"]
-            )
 
-            if options["dry_run"]:
+            if dry_run:
                 kind = "corrigé" if avec_rapport else "copie IA"
                 self.stdout.write(f"  [dry] {slug} / {provider} [{kind}] ({len(contenu)} c.)")
                 continue
 
             with transaction.atomic():
-                epreuve, _ = ExamContext.objects.update_or_create(
-                    slug=slug,
-                    defaults=dict(
-                        concours=ep["concours"],
-                        filiere=ep["filiere"],
-                        matiere=ep["matiere"],
-                        annee=ep["annee"],
-                        has_sujet=bool(sujet_url),
-                        has_rapport=bool(rapport_url),
-                        sujet_url=sujet_url,
-                        rapport_url=rapport_url,
-                    ),
-                )
+                epreuve = _epreuve(ep)
                 _, created = GeneratedCopy.objects.update_or_create(
                     epreuve=epreuve,
                     provider=provider,
+                    nature=NatureCopie.COPIE,
                     defaults=dict(
                         model=modele.get("model", ""),
                         contenu=contenu,
@@ -132,11 +183,94 @@ class Command(BaseCommand):
             crees += int(created)
             maj += int(not created)
 
-        if options["dry_run"]:
+        if dry_run:
             self.stdout.write(self.style.SUCCESS(f"Dry-run : {len(metas)} méta(s) examinée(s)."))
             return
         self.stdout.write(
             self.style.SUCCESS(
                 f"Ingestion terminée : {crees} créé(s), {maj} mis à jour, {ignores} ignoré(s)."
+            )
+        )
+
+    def _corriges(self, repertoire: Path, dry_run: bool) -> None:
+        """Deux lignes (brut, guidé) par `corrige_<slug>.meta.json` du contrat."""
+        from bellecopie.corpus.index import slug as canonical_slug
+
+        metas = [p for p in sorted(repertoire.glob("corrige_*.meta.json")) if p.is_file()]
+        if not metas:
+            self.stdout.write(self.style.WARNING(f"Aucun corrige_*.meta.json dans {repertoire}"))
+            return
+
+        crees = maj = ignores = 0
+        for meta_path in metas:
+            try:
+                meta = json.loads(meta_path.read_text(encoding="utf-8"))
+                ep = meta["epreuve"]
+                sorties = meta["sorties"]
+                modele = meta.get("modele") or {}
+                slug = canonical_slug(
+                    ep["concours"], ep["filiere"], ep["matiere"], int(ep["annee"])
+                )
+            except (json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
+                self.stderr.write(f"  [skip] {meta_path.name} : méta illisible ({exc})")
+                ignores += 1
+                continue
+            if meta.get("slug") and meta["slug"] != slug:
+                self.stderr.write(
+                    f"  [warn] {meta_path.name} : slug {meta['slug']!r} ≠ {slug!r} "
+                    "(recalculé depuis epreuve, c'est lui qui fait foi)"
+                )
+
+            revue_nom = sorties.get("revue") or f"revue_{slug}.md"
+            revue_path = repertoire / revue_nom
+            analyse = revue_path.read_text(encoding="utf-8") if revue_path.is_file() else ""
+            provider = str(modele.get("provider") or "claude-code")
+
+            lignes = []
+            for cle, nature in _SORTIES_CORRIGE:
+                nom = sorties.get(cle)
+                chemin = repertoire / nom if nom else None
+                if chemin is None or not chemin.is_file():
+                    self.stderr.write(f"  [skip] {meta_path.name} : {cle} absent ({nom})")
+                    ignores += 1
+                    continue
+                lignes.append((nature, chemin.read_text(encoding="utf-8")))
+            if not lignes:
+                continue
+
+            if dry_run:
+                for nature, contenu in lignes:
+                    self.stdout.write(f"  [dry] {slug} / {provider} [{nature}] ({len(contenu)} c.)")
+                continue
+
+            with transaction.atomic():
+                epreuve = _epreuve({**ep, "annee": int(ep["annee"])})
+                for nature, contenu in lignes:
+                    _, created = GeneratedCopy.objects.update_or_create(
+                        epreuve=epreuve,
+                        provider=provider,
+                        nature=nature,
+                        defaults=dict(
+                            model=str(modele.get("model") or ""),
+                            contenu=contenu,
+                            analyse=analyse,
+                            meta=meta,
+                            # Provenance : le corrigé relit une copie, il n'injecte pas
+                            # le rapport 2026 (inexistant). Faux, sauf méta explicite.
+                            avec_rapport_jury=bool(meta.get("avec_rapport_jury", False)),
+                            cout_usd=meta.get("cout_usd"),
+                        ),
+                    )
+                    crees += int(created)
+                    maj += int(not created)
+
+        if dry_run:
+            self.stdout.write(
+                self.style.SUCCESS(f"Dry-run corrigés : {len(metas)} méta(s) examinée(s).")
+            )
+            return
+        self.stdout.write(
+            self.style.SUCCESS(
+                f"Corrigés : {crees} créé(s), {maj} mis à jour, {ignores} ignoré(s)."
             )
         )
