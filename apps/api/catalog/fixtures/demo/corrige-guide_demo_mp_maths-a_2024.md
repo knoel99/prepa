@@ -4,10 +4,7 @@
 
 ## Présentation du sujet
 
-Sujet court d'algèbre bilinéaire autour des **matrices de Gram**. La partie I relie la matrice de Gram au
-rang de la famille ; la partie II en tire la formule de la distance à un sous-espace, puis un calcul.
-Notions : produit scalaire, théorème du rang, projection orthogonale, déterminant. Les questions 1, 2b et 5
-sont abordables et ne doivent pas être laissées de côté.
+Sujet court d'algèbre bilinéaire autour des **matrices de Gram**. La partie I relie la matrice de Gram au rang de la famille ; la partie II en tire la formule de la distance à un sous-espace, puis un calcul. Notions : produit scalaire, théorème du rang, projection orthogonale, déterminant. Les questions 1, 2b et 5 sont abordables et ne doivent pas être laissées de côté.
 
 ## Partie I — Propriétés générales
 
@@ -40,14 +37,12 @@ $$x^\top G x = \sum_{i,j} x_i x_j \langle v_i, v_j \rangle = \Big\lVert \sum_{i=
 
 #### Solution
 
-Avec $u(x) = \sum_i x_i v_i$ : si $u(x) = 0$ alors $Gx = 0$ ; si $Gx = 0$ alors
-$\lVert u(x) \rVert^2 = x^\top G x = 0$. Donc $\ker G = \ker u$ et, par le théorème du rang,
+Avec $u(x) = \sum_i x_i v_i$ : si $u(x) = 0$ alors $Gx = 0$ ; si $Gx = 0$ alors $\lVert u(x) \rVert^2 = x^\top G x = 0$. Donc $\ker G = \ker u$ et, par le théorème du rang,
 
 $$\boxed{\operatorname{rg} G = \operatorname{rg}(v_1, \dots, v_p).}$$
 
 > [!PIEGE]
-> Le caractère **défini** du produit scalaire sert ici ($\lVert y \rVert = 0 \Rightarrow y = 0$) : il faut le citer
-> au moment où on l'utilise.
+> Le caractère **défini** du produit scalaire sert ici ($\lVert y \rVert = 0 \Rightarrow y = 0$) : il faut le citer au moment où on l'utilise.
 
 ### Question 2b
 
@@ -56,8 +51,7 @@ $$\boxed{\operatorname{rg} G = \operatorname{rg}(v_1, \dots, v_p).}$$
 
 #### Solution
 
-D'après 2a, $G$ est inversible si et seulement si $\operatorname{rg}(v_1, \dots, v_p) = p$, c'est-à-dire si et
-seulement si la famille est libre.
+D'après 2a, $G$ est inversible si et seulement si $\operatorname{rg}(v_1, \dots, v_p) = p$, c'est-à-dire si et seulement si la famille est libre.
 
 ## Partie II — Distance à un sous-espace
 
@@ -70,12 +64,10 @@ On ramène la distance au déterminant par des opérations sur les colonnes.
 
 #### Solution
 
-Le théorème de la projection orthogonale donne un unique $p_F(x) \in F$ avec $x - p_F(x) \in F^\perp$, soit
-les **équations normales** $\langle x - p_F(x), v_j \rangle = 0$ pour tout $j$.
+Le théorème de la projection orthogonale donne un unique $p_F(x) \in F$ avec $x - p_F(x) \in F^\perp$, soit les **équations normales** $\langle x - p_F(x), v_j \rangle = 0$ pour tout $j$.
 
 > [!JURY]
-> Les équations normales sont attendues explicitement : une simple mention de « projeté orthogonal » ne suffit
-> pas à obtenir les points de la question.
+> Les équations normales sont attendues explicitement : une simple mention de « projeté orthogonal » ne suffit pas à obtenir les points de la question.
 
 ### Question 4
 
@@ -87,15 +79,12 @@ les **équations normales** $\langle x - p_F(x), v_j \rangle = 0$ pour tout $j$.
 
 #### Solution
 
-Avec $p_F(x) = \sum_j a_j v_j$ et $h = x - p_F(x)$, on retranche $\sum_j a_j C_j$ à la dernière colonne : elle
-devient $(\langle v_1, h \rangle, \dots, \langle v_p, h \rangle, \langle x, h \rangle) = (0, \dots, 0, \lVert h \rVert^2)$.
-En développant,
+Avec $p_F(x) = \sum_j a_j v_j$ et $h = x - p_F(x)$, on retranche $\sum_j a_j C_j$ à la dernière colonne : elle devient $(\langle v_1, h \rangle, \dots, \langle v_p, h \rangle, \langle x, h \rangle) = (0, \dots, 0, \lVert h \rVert^2)$. En développant,
 
 $$\boxed{d(x, F)^2 = \frac{\det G(v_1, \dots, v_p, x)}{\det G(v_1, \dots, v_p)}.}$$
 
 > [!METHODE]
-> Les opérations élémentaires sur les colonnes sont le bon outil pour faire « disparaître » une
-> composante dans un déterminant.
+> Les opérations élémentaires sur les colonnes sont le bon outil pour faire « disparaître » une composante dans un déterminant.
 
 ### Question 5
 
