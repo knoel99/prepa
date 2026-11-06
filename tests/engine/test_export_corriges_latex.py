@@ -42,7 +42,7 @@ def test_espaces_internes_retires_comme_remark_math():
 
 
 def test_dollar_suivi_d_un_chiffre():
-    assert normaliser_maths("en S$_\\text{N}$2.") == "en S\\(_\\text{N}\\)2."
+    assert normaliser_maths("en S$_\\text{N}$2.") == "en S\\(_{\\text{N}}\\)2."
 
 
 def test_espace_latex_final_conserve():
@@ -250,3 +250,41 @@ def test_export_complet_pdf(tmp_path):
     assert all(r.ok for r in resultats), [(r.message, r.diagnostic) for r in resultats]
     assert (tmp_path / f"corrige-guide_{slug}.pdf").exists()
     assert (tmp_path / f"figures/{slug}/q1.pdf").exists()
+
+
+# --- Ajustements LaTeX des formules (sans changer le rendu) -------------------------
+
+
+def test_couper_mathrm_equation_chimique():
+    from bellecopie.export.corriges_latex import couper_mathrm
+
+    assert couper_mathrm(r"\mathrm{NH_3 + HO^- = A{-}B}") == (
+        r"\mathrm{NH_3} + \mathrm{HO^-} = \mathrm{A{-}B}"
+    )
+    assert couper_mathrm(r"\mathrm{Li^+}") == r"\mathrm{Li^+}"
+    assert couper_mathrm(r"\mathrm{a}+\mathrm{b}") == r"\mathrm{a}+\mathrm{b}"
+    assert couper_mathrm(r"\mathrm{A \to B}") == r"\mathrm{A} \to \mathrm{B}"
+
+
+def test_proteger_indices():
+    from bellecopie.export.corriges_latex import proteger_indices
+
+    assert proteger_indices(r"\delta_\mathcal{C}(q)") == r"\delta_{\mathcal{C}}(q)"
+    assert proteger_indices(r"x^\text{a{b}}_{y}") == r"x^{\text{a{b}}}_{y}"
+    assert proteger_indices(r"x_{\mathcal C}") == r"x_{\mathcal C}"
+
+
+def test_couper_listes_longues_seulement():
+    from bellecopie.export.corriges_latex import couper_listes
+
+    court = r"f(x,y)"
+    assert couper_listes(court) == court
+    longue = ",".join(rf"\{{{i},{i + 1}\}}" for i in range(12))
+    sortie = couper_listes(longue)
+    assert sortie.count(r"\allowbreak") == 23  # entre les ensembles et dedans
+    assert sortie.replace(r"\allowbreak ", "") == longue
+
+
+def test_normalisation_applique_les_ajustements():
+    assert normaliser_maths(r"$\delta_\mathcal{C}$") == r"\(\delta_{\mathcal{C}}\)"
+    assert normaliser_maths("$$x_\\mathbb{R}$$") == "$$x_{\\mathbb{R}}$$"

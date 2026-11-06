@@ -136,6 +136,70 @@ def couper_mathrm(formule: str) -> str:
     return "".join(sortie).strip()
 
 
+_COMMANDE_ARGUMENT = re.compile(
+    r"([_^])\s*(\\(?:mathcal|mathbb|mathrm|mathbf|mathscr|mathfrak|mathsf|mathtt|mathit"
+    r"|boldsymbol|text|textrm|textbf|textit|operatorname|vec|hat|bar|tilde|overline)\s*)\{"
+)
+
+
+def proteger_indices(formule: str) -> str:
+    """`x_\\mathcal{C}` → `x_{\\mathcal{C}}` : KaTeX l'accepte, LaTeX (unicode-math) non."""
+    morceaux: list[str] = []
+    debut = 0
+    for m in _COMMANDE_ARGUMENT.finditer(formule):
+        if m.start() < debut:
+            continue
+        # Fin de l'argument entre accolades (équilibré).
+        profondeur, j = 0, m.end() - 1
+        while j < len(formule):
+            c = formule[j]
+            if c == "\\":
+                j += 2
+                continue
+            if c == "{":
+                profondeur += 1
+            elif c == "}":
+                profondeur -= 1
+                if profondeur == 0:
+                    break
+            j += 1
+        if j >= len(formule):
+            continue
+        morceaux += [formule[debut : m.start()], m.group(1), "{", formule[m.start(2) : j + 1], "}"]
+        debut = j + 1
+    morceaux.append(formule[debut:])
+    resultat = "".join(morceaux)
+    # Une commande peut en contenir une autre (`_\\text{\\mathrm{…}}` n'arrive pas, mais
+    # `_\\vec{x}_\\mathrm{a}` si) : une seconde passe ne change rien d'autre.
+    return resultat if resultat == formule else proteger_indices(resultat)
+
+
+def couper_listes(formule: str, seuil: int = 60) -> str:
+    """Longue formule en ligne : coupure permise après les virgules de premier niveau.
+
+    TeX ne coupe une formule en ligne qu'après un opérateur ou une relation ; une liste
+    `\\{0,2\\},\\{0,3\\},…` déborde sinon (cellules de tableau surtout).
+    """
+    if len(formule) <= seuil:
+        return formule
+    sortie, profondeur, i = [], 0, 0
+    while i < len(formule):
+        c = formule[i]
+        if c == "\\":
+            sortie.append(formule[i : i + 2])
+            i += 2
+            continue
+        if c == "{":
+            profondeur += 1
+        elif c == "}":
+            profondeur -= 1
+        sortie.append(c)
+        if c == "," and profondeur == 0:
+            sortie.append("\\allowbreak ")
+        i += 1
+    return "".join(sortie)
+
+
 def _normaliser_paragraphe(texte: str) -> str:
     """Réécrit les maths en ligne `$…$` d'un paragraphe en `\\(…\\)`.
 
@@ -170,7 +234,7 @@ def _normaliser_paragraphe(texte: str) -> str:
                 if fin < 0:
                     sortie.append(texte[i:])
                     break
-                sortie.append(texte[i : fin + 2])
+                sortie.append("$$" + proteger_indices(texte[i + 2 : fin]) + "$$")
                 i = fin + 2
                 continue
             # Dollar simple : chercher le prochain `$` simple non échappé.
@@ -192,7 +256,7 @@ def _normaliser_paragraphe(texte: str) -> str:
             if coeur.endswith("\\"):
                 coeur += " "
             if coeur:
-                sortie.append("\\(" + couper_mathrm(coeur) + "\\)")
+                sortie.append("\\(" + couper_listes(couper_mathrm(proteger_indices(coeur))) + "\\)")
             else:
                 sortie.append(texte[i : j + 1])
             i = j + 1

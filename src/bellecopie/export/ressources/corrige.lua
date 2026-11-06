@@ -85,6 +85,27 @@ local function Code(c)
   return pandoc.RawInline("latex", brut)
 end
 
+-- Long mot sans espace coupé de tirets (chaîne carbonée « CH₃–CO–CH(OTBS)–CH₂–… ») :
+-- coupure permise après chaque tiret.
+local TIRETS = { [0x2D] = true, [0x2013] = true, [0x2014] = true }
+
+local function Str(el)
+  local n = utf8.len(el.text)
+  if n == nil or n < 24 then return nil end
+  local res, courant, coupe = pandoc.List(), {}, false
+  for _, code in utf8.codes(el.text) do
+    courant[#courant + 1] = utf8.char(code)
+    if TIRETS[code] then
+      res:insert(pandoc.Str(table.concat(courant)))
+      res:insert(pandoc.RawInline("latex", "\\allowbreak{}"))
+      courant, coupe = {}, true
+    end
+  end
+  if not coupe then return nil end
+  if #courant > 0 then res:insert(pandoc.Str(table.concat(courant))) end
+  return res
+end
+
 -- Tableaux : pandoc garde des colonnes `l` (sans retour à la ligne) quand le Markdown
 -- est étroit, et règle les largeurs sur les tirets de la ligne d'en-tête sinon. Si le
 -- contenu dépasse la ligne, on donne des largeurs relatives tirées du contenu.
@@ -193,7 +214,7 @@ end
 
 -- Parcours dans l'ordre du document (le compteur d'indications en dépend).
 function Pandoc(doc)
-  doc = doc:walk({ Math = Math, Image = Image, Code = Code, Table = Table })
+  doc = doc:walk({ Math = Math, Image = Image, Code = Code, Table = Table, Str = Str })
   local blocs = pandoc.List()
   for _, b in ipairs(doc.blocks) do
     if b.t == "Header" then
