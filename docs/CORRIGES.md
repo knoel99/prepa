@@ -258,6 +258,91 @@ Parades, dans l'ordre de préférence :
   Il n'y a plus d'onglet **Copie IA** : la copie d'origine faisait doublon avec le corrigé
   (`?doc=copie` retombe sur l'onglet Corrigé IA).
 
+## Export LaTeX et PDF
+
+Chaque corrigé publié existe aussi en **LaTeX** et en **PDF**, téléchargeables depuis l'onglet
+**Corrigé IA** (liens « PDF » et « Source LaTeX » du mode affiché, Brut ou Guidé).
+
+### Choix : le Markdown reste la source unique
+
+Le `.tex` est **généré** à partir du Markdown, jamais rédigé à part : un LaTeX écrit par un
+modèle divergerait du site à la première correction, coûterait 280 rédactions et ajouterait un
+risque d'erreur. Toute correction se fait dans le Markdown (pipeline des corrigés), puis on
+régénère. Le `.tex` produit reste lisible et se livre tel quel.
+
+Chaîne (`src/bellecopie/export/corriges_latex.py`, `bellecopie exporter-corriges`,
+`make corriges-pdf`) :
+
+1. **Préparation en Python** (fonctions pures, testées hors ligne) : le titre `# …` passe dans
+   l'en-tête du gabarit ; les maths en ligne `$…$` sont relues avec les règles de remark-math
+   (celles du site) et réécrites en `\(…\)`, car pandoc refuse `$V = $` ou `S$_\text{N}$2` que
+   le site affiche ; une équation chimique écrite d'un bloc dans `\mathrm{A + B = C}` est
+   découpée en `\mathrm{A} + \mathrm{B} = \mathrm{C}` (même rendu, mais coupable en fin de ligne).
+2. **pandoc** (`markdown+tex_math_single_backslash-raw_tex-raw_html`, `--listings`) avec le
+   gabarit `export/ressources/corrige.latex` et le filtre `export/ressources/corrige.lua` :
+   - `> [!INDICATION|METHODE|PIEGE|JURY]` → encadrés `tcolorbox` titrés (« Indication N »,
+     « Méthode », « Piège », « Jury »), en niveaux de gris, coupables entre deux pages ;
+     indications numérotées par question ;
+   - indications et `#### Solution` **visibles** (le PDF s'imprime : rien n'est replié) ;
+   - figure `figures/<slug>/<nom>.svg` → PDF vectoriel (`rsvg-convert -f pdf`, à côté du SVG,
+     `figures/<slug>/<nom>.pdf`), centrée, largeur ≤ `\linewidth`, légende = texte alt (sans
+     second numéro) ; `figure[H]` hors encadré, `\captionof*` dans un encadré ;
+   - équation hors texte → `\equationajustee{…}` : réduite à la largeur de ligne si elle
+     déborde (`\tag` excepté) ;
+   - code en ligne en `\texttt` (listings refuse l'Unicode dans `\lstinline`), avec coupures
+     après la ponctuation pour les longues chaînes (SMILES) ; blocs de code en `listings`
+     (coupure des lignes longues) ;
+   - tableaux dont le contenu dépasse la ligne : largeurs de colonnes tirées du contenu.
+3. **lualatex** via `latexmk` (Latin Modern, `unicode-math`, babel français, A4). Les glyphes
+   absents de Latin Modern (indices Unicode `O₂`, flèches, filets de schémas texte) viennent de
+   DejaVu par la table de repli de luaotfload. Les macros propres à KaTeX (`\R`, `\N`, `\dd`,
+   `\llbracket`…) sont définies dans le gabarit, **jamais** en éditant les corrigés.
+   En-tête : nature, banque · filière · matière · année, « Corrigé IA relu — La Belle Copie »,
+   URL de la fiche (première filière pour une épreuve commune) ; pied de page `n / N`.
+
+Sorties à côté des Markdown : `corrige-{brut,guide}_<slug>.{tex,pdf}` et
+`figures/<slug>/<nom>.pdf`. Le journal de chaque compilation est analysé (pages, « Missing $ »,
+images manquantes, débordements > 20 pt, erreurs) et résumé dans `BILAN-PDF.md`
+(`--bilan`). Les fichiers de construction restent dans `.construction/`.
+
+Outils : `pandoc` ≥ 3, `latexmk` + `lualatex` (`texlive-luatex texlive-latex-extra
+texlive-lang-french texlive-science texlive-fonts-recommended`), `rsvg-convert`
+(`librsvg2-bin`), polices DejaVu.
+
+### Ce que le pilote a montré
+
+Pilote sur six épreuves (X-ENS MP Maths A, CCINP MP Physique avec figures, X-ENS PC Chimie A,
+CCINP MP Informatique, CCINP PSI SI, CCINP Français-philosophie), PDF relus page par page :
+
+- babel-french rend `!` actif : une couleur `black!50` évaluée dans le document (listings,
+  encadrés) casse la compilation. Le gabarit n'utilise que des gris **nommés** ;
+- `upquote` de listings échoue sous lualatex : retiré ;
+- `\lstinline` refuse `→` ou `…` : code en ligne en `\texttt` ;
+- l'italique de Latin Modern Mono est trop espacé : commentaires de code en gris droit ;
+- le titre du Markdown répète la nature (« · Corrigé guidé ») : retiré du titre, la nature
+  est au-dessus ;
+- formules chimiques d'un bloc en `\mathrm{…}`, tableaux à colonnes `l` et SMILES en
+  `\texttt` débordaient : corrigés par les trois traitements décrits plus haut.
+
+### Publication
+
+- `sync_docs_to_r2 --canonique` envoie `corriges/<slug>/{brut,guide}.{pdf,tex}` quand les
+  exports existent à côté des Markdown ; pour une épreuve commune, aussi sous le slug de
+  chaque fiche par filière (`slugs_par_filiere`). Les PDF de figures ne partent pas : la
+  source LaTeX se compile avec le dossier `figures/` local.
+- L'API expose `has_corrige_{brut,guide}_{pdf,tex}` (inventaire du store, comme les autres
+  drapeaux de fichiers, sans requête par ligne) ; `GET /api/catalog/documents/corriges/<slug>/
+  <mode>.pdf` sert le PDF comme les autres (redirection pré-signée sur R2, flux `inline`
+  en local, nom `corrige-<mode>_<slug>.pdf`) ; `.tex` est servi en `text/plain; charset=utf-8`,
+  `inline`, `nosniff`.
+- Front : dans l'onglet Corrigé IA, boutons « PDF » et « Source LaTeX » à côté de
+  « Markdown », pour le mode affiché, seulement s'ils existent
+  (captures : `docs/captures/corrige-pdf-{brut,guide}.png`).
+
+### Limites connues
+
+- Bilan du corpus 2026 en cours (compilation des 280 documents) : complété à la fin de l'export.
+
 Sources : collection *Annales des concours* (H&K), préface et corrigés E3A/Mines PSI 2013 ;
 éléments de correction UPSTI ; Education Endowment Foundation, *Improving Mathematics in Key
 Stages 2 and 3* (exemples travaillés) ; Sweller et Renkl sur le *fading*.
