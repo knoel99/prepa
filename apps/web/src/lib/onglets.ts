@@ -16,7 +16,21 @@ export type StockDocuments = {
   corrigeBrutTex?: boolean;
   corrigeGuidePdf?: boolean;
   corrigeGuideTex?: boolean;
+  /** Source LaTeX du sujet (transcription), lien discret à côté du PDF officiel. */
+  sujetTex?: boolean;
 };
+
+/** Lien « Source LaTeX » de l'onglet Sujet, seulement si la transcription existe. */
+export function sourceLatexSujet(
+  slug: string,
+  stock: StockDocuments,
+): { href: string; label: string } | null {
+  if (!stock.sujetTex) return null;
+  return {
+    href: `/api/catalog/documents/annales/${slug}/sujet.tex`,
+    label: "Ouvrir la source LaTeX du sujet (transcription)",
+  };
+}
 
 export function ongletDisponible(
   sujetUrl: string | null | undefined,

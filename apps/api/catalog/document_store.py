@@ -44,6 +44,8 @@ _CLE_PUBLIEE = re.compile(
     rf"|copies/{_SEGMENT}\.{_EXT_PUBLIEE}"
     rf"|copies/{_SEGMENT}/{_SEGMENT}/{_SEGMENT}/{_ANNEE}/{_SEGMENT}\.{_EXT_PUBLIEE}"
     rf"|corriges/{_SEGMENT}/(?:brut|guide)\.(?:md|markdown|pdf|tex)"
+    # Sujet transcrit en LaTeX (campagne 2026) : source et PDF recompilé, à côté du PDF officiel.
+    rf"|annales/{_SEGMENT}/sujet\.tex|annales/{_SEGMENT}/sujet-latex\.pdf"
     rf"|programmes/{_SEGMENT}\.{_EXT_PUBLIEE})\Z",
     re.IGNORECASE,
 )

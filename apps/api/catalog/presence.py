@@ -38,6 +38,8 @@ class PresenceDocuments:
     corrige_brut_tex: bool = False
     corrige_guide_pdf: bool = False
     corrige_guide_tex: bool = False
+    # Sujet transcrit en LaTeX : `annales/<slug>/sujet.tex` (le PDF officiel reste affiché).
+    sujet_tex: bool = False
 
 
 def _cle_cache() -> str:
@@ -112,6 +114,7 @@ def presence_pour(
         corrige_brut_tex=f"corriges/{slug}/brut.tex" in cles,
         corrige_guide_pdf=f"corriges/{slug}/guide.pdf" in cles,
         corrige_guide_tex=f"corriges/{slug}/guide.tex" in cles,
+        sujet_tex=f"annales/{slug}/sujet.tex" in cles,
     )
 
 
