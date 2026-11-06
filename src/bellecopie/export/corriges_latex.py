@@ -186,9 +186,57 @@ def accents_en_texte(formule: str) -> str:
     return _MOT_ACCENTUE.sub(lambda m: "\\text{" + m.group(0) + "}", formule)
 
 
+_ALPHABETS = "mathrm|mathcal|mathbb|mathbf|mathscr|mathfrak|mathsf|mathtt|mathit|boldsymbol"
+_INDICE_SANS_ACCOLADES = re.compile(
+    rf"([_^])\s*(\\(?:{_ALPHABETS})\s*)([A-Za-z0-9]|\\[A-Za-z]+)(?![A-Za-z])"
+)
+_ALPHABET_OUVERT = re.compile(rf"\\(?:{_ALPHABETS})\s*\{{")
+
+
+def _fin_groupe(formule: str, ouvrante: int) -> int:
+    """Indice de l'accolade fermante appariée à celle en `ouvrante`, ou -1."""
+    profondeur, j = 0, ouvrante
+    while j < len(formule):
+        c = formule[j]
+        if c == "\\":
+            j += 2
+            continue
+        if c == "{":
+            profondeur += 1
+        elif c == "}":
+            profondeur -= 1
+            if profondeur == 0:
+                return j
+        j += 1
+    return -1
+
+
+def isoler_alphabets(formule: str) -> str:
+    """Rend explicites deux tolérances de KaTeX que LaTeX (unicode-math) refuse.
+
+    * `E_\\mathrm p` → `E_{\\mathrm p}` (argument d'indice sans accolades) ;
+    * `\\mathrm{I_3^-}_{(aq)}` → `{\\mathrm{I_3^-}}_{(aq)}` : avec `mathrm=sym`,
+      l'indice suivant s'accrocherait au dernier atome du groupe (« Double subscript »).
+    """
+    formule = _INDICE_SANS_ACCOLADES.sub(r"\1{\2\3}", formule)
+    sortie, debut = [], 0
+    for m in _ALPHABET_OUVERT.finditer(formule):
+        if m.start() < debut:
+            continue
+        fin = _fin_groupe(formule, m.end() - 1)
+        if fin < 0:
+            continue
+        suite = formule[fin + 1 :].lstrip()
+        if suite[:1] in ("_", "^"):
+            sortie += [formule[debut : m.start()], "{", formule[m.start() : fin + 1], "}"]
+            debut = fin + 1
+    sortie.append(formule[debut:])
+    return "".join(sortie)
+
+
 def ajuster_formule(formule: str) -> str:
-    """Ajustements communes aux maths en ligne et hors texte (rendu inchangé)."""
-    return accents_en_texte(proteger_indices(formule))
+    """Ajustements communs aux maths en ligne et hors texte (rendu inchangé)."""
+    return accents_en_texte(isoler_alphabets(proteger_indices(formule)))
 
 
 def couper_listes(formule: str, seuil: int = 60) -> str:
@@ -663,6 +711,30 @@ def exporter(
         return list(pool.map(un, travaux))
 
 
+def resultats_existants(
+    dossier: Path, sortie: Path | None = None, slugs: list[str] | None = None
+) -> list[Resultat]:
+    """Relit les journaux de `.construction/` sans recompiler (bilan après reprise partielle)."""
+    sortie = sortie or dossier
+    resultats = []
+    for meta in charger_metas(dossier, slugs):
+        for nature in NATURES:
+            nom = f"corrige-{nature}_{meta['slug']}"
+            r = Resultat(slug=meta["slug"], nature=nature)
+            tex, pdf = sortie / f"{nom}.tex", sortie / f"{nom}.pdf"
+            journal = sortie / ".construction" / nom / f"{nom}.log"
+            r.tex = tex if tex.exists() else None
+            if journal.exists():
+                r.diagnostic = analyser_journal(
+                    journal.read_text(encoding="utf-8", errors="replace")
+                )
+            r.pdf = pdf if pdf.exists() and r.diagnostic and r.diagnostic.pages else None
+            if r.pdf is None:
+                r.message = "pas de PDF produit"
+            resultats.append(r)
+    return resultats
+
+
 def main(argv: list[str] | None = None) -> int:
     from .. import config
 
@@ -678,7 +750,21 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--pdf", action="store_true", help="compile aussi le PDF (lualatex)")
     p.add_argument("--taches", type=int, default=None, help="compilations en parallèle")
     p.add_argument("--bilan", type=Path, default=None, help="écrit le bilan Markdown ici")
+    p.add_argument(
+        "--bilan-seul",
+        action="store_true",
+        help="ne compile rien : relit les journaux existants et écrit le bilan (--bilan)",
+    )
     args = p.parse_args(argv)
+
+    if args.bilan_seul:
+        resultats = resultats_existants(args.dossier, args.sortie, args.slugs)
+        bilan = bilan_markdown(resultats)
+        if args.bilan:
+            args.bilan.write_text(bilan, encoding="utf-8")
+        else:
+            print(bilan)
+        return 0 if all(r.pdf for r in resultats) else 1
 
     manquants = outils_manquants(args.pdf)
     if manquants:
@@ -710,6 +796,7 @@ __all__ = [
     "figures_citees",
     "normaliser_maths",
     "preparer_markdown",
+    "resultats_existants",
     "slug_site",
     "variables_gabarit",
 ]

@@ -296,3 +296,31 @@ def test_accents_en_texte():
     assert accents_en_texte(r"E_{consommée}=\alpha") == r"E_{\text{consommée}}=\alpha"
     assert accents_en_texte(r"x_{max}") == r"x_{max}"
     assert normaliser_maths("$D_{bâti}$") == r"\(D_{\text{bâti}}\)"
+
+
+def test_isoler_alphabets():
+    from bellecopie.export.corriges_latex import isoler_alphabets
+
+    assert (
+        isoler_alphabets(r"\chi_\mathrm I=E_\mathrm p(r)") == r"\chi_{\mathrm I}=E_{\mathrm p}(r)"
+    )
+    assert isoler_alphabets(r"\mathrm{I_3^-}_{(aq)}") == r"{\mathrm{I_3^-}}_{(aq)}"
+    assert isoler_alphabets(r"\mathrm{d}x + \mathrm{dr}") == r"\mathrm{d}x + \mathrm{dr}"
+
+
+def test_resultats_existants_relit_les_journaux(tmp_path):
+    from bellecopie.export.corriges_latex import resultats_existants
+
+    slug = META["slug"]
+    (tmp_path / f"corrige_{slug}.meta.json").write_text(json.dumps(META), encoding="utf-8")
+    nom = f"corrige-brut_{slug}"
+    (tmp_path / f"{nom}.tex").write_text("x", encoding="utf-8")
+    (tmp_path / f"{nom}.pdf").write_bytes(b"%PDF")
+    journal = tmp_path / ".construction" / nom
+    journal.mkdir(parents=True)
+    (journal / f"{nom}.log").write_text(
+        "Output written on x.pdf (7 pages, 1 bytes).\n", encoding="utf-8"
+    )
+    brut, guide = resultats_existants(tmp_path)
+    assert brut.ok and brut.diagnostic.pages == 7
+    assert guide.pdf is None and guide.message == "pas de PDF produit"
