@@ -130,7 +130,7 @@ Checkout, webhook et portail client. Aucune clé dans le dépôt. `STRIPE_MODE`
 vaut `test` par défaut : `sk_live_` empêche alors le démarrage. `STRIPE_MODE=live`
 accepte `sk_live_` et refuse `sk_test_`. Le mode est journalisé au démarrage,
 jamais la clé. Variables : `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`,
-`STRIPE_PRICE_PRO`, `STRIPE_PRICE_MAX5`, `STRIPE_PRICE_MAX20`. Sans ce jeu, le
+`STRIPE_PRICE_PRO`, `STRIPE_PRICE_MAX`, `STRIPE_PRICE_ULTRA`. Sans ce jeu, le
 paiement reste fermé. En live, les prix et le secret de webhook sont ceux du
 tableau de bord live, pas ceux de test. Au premier appel qui demande si le
 paiement est ouvert (tarifs ou checkout), chaque `STRIPE_PRICE_*` est lu en
@@ -147,7 +147,7 @@ premier checkout, portail ou webhook. Le reste du process ne le charge pas.
 - `POST /api/stripe/webhook/` — signature Stripe, corps brut. Public (Stripe
   n'a pas le secret du front). Signature invalide : 400. Événement `livemode`
   ignoré. Crée, renouvelle, change ou résilie le forfait (`gratuit`, `pro`,
-  `max5`, `max20`) sur `auth_abonnement`.
+  `max`, `ultra`) sur `auth_abonnement`.
 - `GET /api/auth/abonnement/`, `POST …/checkout/`, `POST …/portail/` — BFF, jeton.
 
 `comptes/accroche_openrouter.py` est appelé à la confirmation d'un paiement

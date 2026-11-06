@@ -21,8 +21,8 @@
 #     saisie au dashboard (sync: false, pas de generateValue — Render en ferait deux).
 #   bellecopie-api : STRIPE_MODE (test par défaut ; live explicite),
 #     STRIPE_SECRET_KEY (sk_test_ en test, sk_live_ en live ; le préfixe inverse
-#     refuse le boot), STRIPE_WEBHOOK_SECRET, STRIPE_PRICE_PRO, STRIPE_PRICE_MAX5,
-#     STRIPE_PRICE_MAX20. En live : prix live et whsec_ de l'endpoint live.
+#     refuse le boot), STRIPE_WEBHOOK_SECRET, STRIPE_PRICE_PRO, STRIPE_PRICE_MAX,
+#     STRIPE_PRICE_ULTRA. En live : prix live et whsec_ de l'endpoint live.
 #     Posés au dashboard, jamais dans ce fichier.
 
 services:

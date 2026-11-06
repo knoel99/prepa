@@ -4,7 +4,7 @@ Une seule clé, ``OPENROUTER_API_KEY`` (environnement, sinon le ``.env`` de la
 racine), sert tous les forfaits. Le forfait du compte choisit le modèle :
 
 - ``BELLECOPIE_OPENROUTER_MODELE`` pour ``gratuit`` (suffixe ``:free`` obligatoire) ;
-- ``BELLECOPIE_OPENROUTER_MODELE_PRO``, ``_MAX5`` et ``_MAX20`` pour les forfaits
+- ``BELLECOPIE_OPENROUTER_MODELE_PRO``, ``_MAX`` et ``_ULTRA`` pour les forfaits
   payants. Une variable vide laisse ce forfait sur le modèle ``:free`` du gratuit :
   aucun identifiant payant n'est écrit dans le code.
 
@@ -39,12 +39,17 @@ _DELAI_SECONDES = 20
 _PLAFOND_REPONSE = 64 * 1024
 _JETONS_DEFAUT = 1200
 _FORFAIT_GRATUIT = "gratuit"
-_FORFAITS = (_FORFAIT_GRATUIT, "pro", "max5", "max20")
+_FORFAITS = (_FORFAIT_GRATUIT, "pro", "max", "ultra")
 # Un seul endroit : forfait payant → variable d'environnement.
 _REGLAGES_PAYANTS = {
     "pro": "BELLECOPIE_OPENROUTER_MODELE_PRO",
-    "max5": "BELLECOPIE_OPENROUTER_MODELE_MAX5",
-    "max20": "BELLECOPIE_OPENROUTER_MODELE_MAX20",
+    "max": "BELLECOPIE_OPENROUTER_MODELE_MAX",
+    "ultra": "BELLECOPIE_OPENROUTER_MODELE_ULTRA",
+}
+# Anciens noms (forfaits « max5 » / « max20 ») lus en repli si le nouveau est vide.
+_ANCIENS_REGLAGES = {
+    "max": "BELLECOPIE_OPENROUTER_MODELE_MAX5",
+    "ultra": "BELLECOPIE_OPENROUTER_MODELE_MAX20",
 }
 # fournisseur/modèle, suffixe facultatif. Pas d'espace, pas d'URL.
 _IDENTIFIANT = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,64}/[A-Za-z0-9][A-Za-z0-9._:-]{0,120}$")
@@ -155,6 +160,8 @@ def modele_du_forfait(forfait: str) -> str:
     """
     if forfait in _REGLAGES_PAYANTS:
         brut = reglage(_REGLAGES_PAYANTS[forfait])
+        if not brut and forfait in _ANCIENS_REGLAGES:
+            brut = reglage(_ANCIENS_REGLAGES[forfait])
         if brut:
             if brut.endswith(_SUFFIXE):
                 return modele_gratuit(brut)

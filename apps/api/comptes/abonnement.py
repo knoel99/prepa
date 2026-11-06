@@ -22,7 +22,7 @@ from django.db import transaction
 
 from .accroche_openrouter import a_la_confirmation_du_paiement
 from .models import Abonnement, AbonnementClos, EvenementStripe
-from .stripe_reglages import FORFAITS_PAYANTS, forfait_du_prix
+from .stripe_reglages import FORFAITS_PAYANTS, forfait_du_prix, normaliser_forfait
 
 log = logging.getLogger(__name__)
 
@@ -478,7 +478,7 @@ def _meta(valeur) -> dict:
 
 
 def _forfait_metadata(metadata) -> str:
-    forfait = str(_meta(metadata).get("forfait") or "").strip()
+    forfait = normaliser_forfait(_meta(metadata).get("forfait"))
     if forfait in FORFAITS_PAYANTS:
         return forfait
     return ""

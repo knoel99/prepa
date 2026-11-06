@@ -436,5 +436,8 @@ STRIPE_MODE = verifier_cle(os.getenv("STRIPE_MODE"), _STRIPE_SECRET_KEY)
 STRIPE_SECRET_KEY = _STRIPE_SECRET_KEY
 STRIPE_WEBHOOK_SECRET = (os.getenv("STRIPE_WEBHOOK_SECRET") or "").strip()
 STRIPE_PRICE_PRO = (os.getenv("STRIPE_PRICE_PRO") or "").strip()
-STRIPE_PRICE_MAX5 = (os.getenv("STRIPE_PRICE_MAX5") or "").strip()
-STRIPE_PRICE_MAX20 = (os.getenv("STRIPE_PRICE_MAX20") or "").strip()
+# Anciens noms (forfaits « max5 » / « max20 », renommés Max / Ultra) acceptés en repli.
+STRIPE_PRICE_MAX = (os.getenv("STRIPE_PRICE_MAX") or os.getenv("STRIPE_PRICE_MAX5") or "").strip()
+STRIPE_PRICE_ULTRA = (
+    os.getenv("STRIPE_PRICE_ULTRA") or os.getenv("STRIPE_PRICE_MAX20") or ""
+).strip()

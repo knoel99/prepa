@@ -8,8 +8,8 @@ import { jetonAcces } from "@/lib/session";
 const CHECKOUT = /^https:\/\/checkout\.stripe\.com\//i;
 const PORTAIL = /^https:\/\/billing\.stripe\.com\//i;
 
-function forfaitPayant(valeur: string): valeur is "pro" | "max5" | "max20" {
-  return valeur === "pro" || valeur === "max5" || valeur === "max20";
+function forfaitPayant(valeur: string): valeur is "pro" | "max" | "ultra" {
+  return valeur === "pro" || valeur === "max" || valeur === "ultra";
 }
 
 function urlAutorisee(brut: unknown, motif: RegExp): string | null {

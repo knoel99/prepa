@@ -25,13 +25,16 @@ from django.core.exceptions import ImproperlyConfigured
 
 log = logging.getLogger(__name__)
 
-FORFAITS_PAYANTS = ("pro", "max5", "max20")
+FORFAITS_PAYANTS = ("pro", "max", "ultra")
+# Codes d'avant le renommage (2026-11) : ils restent dans les métadonnées Stripe des
+# abonnements et sessions créés avant, et peuvent arriver d'un front pas encore redéployé.
+ANCIENS_CODES = {"max5": "max", "max20": "ultra"}
 MODES = ("test", "live")
 
 _ATTRIBUT_PRIX = {
     "pro": "STRIPE_PRICE_PRO",
-    "max5": "STRIPE_PRICE_MAX5",
-    "max20": "STRIPE_PRICE_MAX20",
+    "max": "STRIPE_PRICE_MAX",
+    "ultra": "STRIPE_PRICE_ULTRA",
 }
 _PREFIXE = {"test": "sk_test_", "live": "sk_live_"}
 _ID_PRIX = re.compile(r"\Aprice_[A-Za-z0-9]+\Z")
@@ -60,6 +63,12 @@ class _PrixIllisible(Exception):
 
 
 _ouvreur = urllib.request.build_opener(_SansRedirection)
+
+
+def normaliser_forfait(valeur) -> str:
+    """Code de forfait courant ; ``max5`` → ``max``, ``max20`` → ``ultra``."""
+    texte = str(valeur or "").strip()
+    return ANCIENS_CODES.get(texte, texte)
 
 
 def verifier_cle(mode: str | None, cle: str | None) -> str:

@@ -8,6 +8,7 @@ import {
   decisionTarif,
   formaterPrix,
   nomForfait,
+  normaliserForfait,
   pageTarifs,
   quotasNonAffiches,
   reponseMoyensPaiement,
@@ -65,14 +66,14 @@ describe("page des forfaits", () => {
     );
     assert.deepEqual(
       page.cartes.map((ligne) => ligne.nom),
-      ["Gratuit", "Pro", "Max x5", "Max x20"],
+      ["Gratuit", "Pro", "Max", "Ultra"],
     );
     assert.equal(page.phrase, "Le catalogue, les sujets et les corrigés sont les mêmes pour tous.");
     assert.equal(
       page.note,
       "Les limites d'usage se réinitialisent régulièrement et peuvent varier.",
     );
-    assert.equal(page.cartes.filter((ligne) => ligne.misEnAvant).map((ligne) => ligne.id).join(), "max5");
+    assert.equal(page.cartes.filter((ligne) => ligne.misEnAvant).map((ligne) => ligne.id).join(), "max");
   });
 
   it("affiche les prix et un usage vague, sans les quotas chiffrés", () => {
@@ -94,22 +95,22 @@ describe("page des forfaits", () => {
     assert.deepEqual(carte("pro").points, ["Dépôt de copies"]);
     assert.equal(carte("pro").action.type, "attente");
 
-    assert.equal(carte("max5").prix, "24,99 €");
-    assert.equal(carte("max5").ligne, "5 fois plus d'usage que Pro");
-    assert.deepEqual(carte("max5").points, [
+    assert.equal(carte("max").prix, "24,99 €");
+    assert.equal(carte("max").ligne, "5 fois plus d'usage que Pro");
+    assert.deepEqual(carte("max").points, [
       "Dépôt et suivi des copies",
       "Corrections de copies par des enseignants incluses",
     ]);
 
-    assert.equal(carte("max20").prix, "99,99 €");
-    assert.equal(carte("max20").ligne, "20 fois plus d'usage que Pro");
-    assert.deepEqual(carte("max20").points, [
+    assert.equal(carte("ultra").prix, "99,99 €");
+    assert.equal(carte("ultra").ligne, "20 fois plus d'usage que Pro");
+    assert.deepEqual(carte("ultra").points, [
       "Dépôt et suivi des copies",
       "Corrections de copies par des enseignants incluses",
     ]);
-    assert.equal(carte("max20").misEnAvant, false);
+    assert.equal(carte("ultra").misEnAvant, false);
     assert.equal(carte("pro").action.libelle, "Bientôt disponible");
-    assert.equal(carte("max20").action.libelle, "Bientôt disponible");
+    assert.equal(carte("ultra").action.libelle, "Bientôt disponible");
   });
 
   it("ne montre pas les quotas chiffrés ni la rémunération des corrections", () => {
@@ -118,10 +119,10 @@ describe("page des forfaits", () => {
       quotasNonAffiches.gratuit.demandesJour,
       quotasNonAffiches.pro.fenetre,
       quotasNonAffiches.pro.semaine,
-      quotasNonAffiches.max5.fenetre,
-      quotasNonAffiches.max5.semaine,
-      quotasNonAffiches.max20.fenetre,
-      quotasNonAffiches.max20.semaine,
+      quotasNonAffiches.max.fenetre,
+      quotasNonAffiches.max.semaine,
+      quotasNonAffiches.ultra.fenetre,
+      quotasNonAffiches.ultra.semaine,
     ];
     for (const nombre of chiffres) {
       assert.equal(texte.includes(String(nombre)), false);
@@ -138,8 +139,8 @@ describe("page des forfaits", () => {
     assert.equal(/\b(haiku|opus|sonnet|claude|gpt)\b/i.test(texte), false);
     assert.equal(/sp[eé]|filière|niveau/i.test(texte), false);
     assert.equal(texte.includes("next="), false);
-    assert.equal(texte.includes("max5"), false);
-    assert.equal(texte.includes("max20"), false);
+    assert.equal(texte.includes("max"), false);
+    assert.equal(texte.includes("ultra"), false);
     assert.equal(HREF_INSCRIPTION_TARIFS, "/compte/inscription?ensuite=/tarifs");
   });
 });
@@ -148,8 +149,8 @@ describe("boutons de paiement", () => {
   it("reste désactivé tant que Stripe n'est pas ouvert", () => {
     const ferme = { paiementOuvert: false, forfaitCompte: null };
     assert.deepEqual(decisionTarif("pro", ferme), carte("pro").action);
-    assert.deepEqual(decisionTarif("max5", ferme), { type: "attente", libelle: "Bientôt disponible" });
-    assert.deepEqual(decisionTarif("max20", { paiementOuvert: false, forfaitCompte: "pro" }), {
+    assert.deepEqual(decisionTarif("max", ferme), { type: "attente", libelle: "Bientôt disponible" });
+    assert.deepEqual(decisionTarif("ultra", { paiementOuvert: false, forfaitCompte: "pro" }), {
       type: "attente",
       libelle: "Bientôt disponible",
     });
@@ -168,21 +169,28 @@ describe("boutons de paiement", () => {
       libelle: "S'abonner",
     });
     assert.equal(HREF_CONNEXION_TARIFS, "/compte/connexion?ensuite=/tarifs");
-    assert.deepEqual(decisionTarif("max5", { paiementOuvert: true, forfaitCompte: "gratuit" }), {
+    assert.deepEqual(decisionTarif("max", { paiementOuvert: true, forfaitCompte: "gratuit" }), {
       type: "abonnement",
-      forfait: "max5",
+      forfait: "max",
       libelle: "S'abonner",
     });
     assert.deepEqual(decisionTarif("pro", { paiementOuvert: true, forfaitCompte: "pro" }), {
       type: "actuel",
       libelle: "Forfait actuel",
     });
-    assert.deepEqual(decisionTarif("max20", { paiementOuvert: true, forfaitCompte: "pro" }), {
+    assert.deepEqual(decisionTarif("ultra", { paiementOuvert: true, forfaitCompte: "pro" }), {
       type: "portail",
       libelle: "Changer de forfait",
     });
     assert.equal(reponseMoyensPaiement(true), "Carte bancaire, en abonnement mensuel sans engagement.");
-    assert.equal(nomForfait("max20"), "Max x20");
+    assert.equal(nomForfait("ultra"), "Ultra");
     assert.equal(nomForfait("inconnu"), "Gratuit");
+    assert.equal(nomForfait("max5"), "Max");
+    assert.equal(nomForfait("max20"), "Ultra");
+    assert.equal(normaliserForfait("max5"), "max");
+    assert.equal(normaliserForfait("max20"), "ultra");
+    assert.equal(normaliserForfait("ultra"), "ultra");
+    assert.equal(normaliserForfait("inconnu"), null);
+    assert.equal(normaliserForfait(undefined), null);
   });
 });

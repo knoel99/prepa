@@ -51,6 +51,8 @@ _ENV_VIDE = {
     "BELLECOPIE_OPENROUTER_MODELE": "",
     "BELLECOPIE_OPENROUTER_MODELE_SECOURS": "",
     "BELLECOPIE_OPENROUTER_MODELE_PRO": "",
+    "BELLECOPIE_OPENROUTER_MODELE_MAX": "",
+    "BELLECOPIE_OPENROUTER_MODELE_ULTRA": "",
     "BELLECOPIE_OPENROUTER_MODELE_MAX5": "",
     "BELLECOPIE_OPENROUTER_MODELE_MAX20": "",
     "BELLECOPIE_OPENROUTER_URL": "",
@@ -98,22 +100,27 @@ class ModeleTests(SimpleTestCase):
             self.assertEqual(modele_du_forfait("pro"), MODELE)
             self.assertEqual(modele_du_forfait("inconnu"), MODELE)
             os.environ["BELLECOPIE_OPENROUTER_MODELE_PRO"] = "test/pro"
-            os.environ["BELLECOPIE_OPENROUTER_MODELE_MAX5"] = "test/max5"
-            os.environ["BELLECOPIE_OPENROUTER_MODELE_MAX20"] = "test/max20"
+            os.environ["BELLECOPIE_OPENROUTER_MODELE_MAX"] = "test/max"
+            os.environ["BELLECOPIE_OPENROUTER_MODELE_ULTRA"] = "test/ultra"
             self.assertEqual(modele_du_forfait("gratuit"), MODELE)
             self.assertTrue(modele_du_forfait("gratuit").endswith(":free"))
             self.assertEqual(modele_du_forfait("pro"), "test/pro")
-            self.assertEqual(modele_du_forfait("max5"), "test/max5")
-            self.assertEqual(modele_du_forfait("max20"), "test/max20")
+            self.assertEqual(modele_du_forfait("max"), "test/max")
+            self.assertEqual(modele_du_forfait("ultra"), "test/ultra")
+            # Anciens noms de variables, lus seulement si le nouveau est vide.
+            os.environ["BELLECOPIE_OPENROUTER_MODELE_MAX20"] = "test/ancien-ultra"
+            self.assertEqual(modele_du_forfait("ultra"), "test/ultra")
+            os.environ["BELLECOPIE_OPENROUTER_MODELE_ULTRA"] = ""
+            self.assertEqual(modele_du_forfait("ultra"), "test/ancien-ultra")
             os.environ["BELLECOPIE_OPENROUTER_MODELE_PRO"] = "vendor/autre:free"
             self.assertEqual(modele_du_forfait("pro"), "vendor/autre:free")
             os.environ["BELLECOPIE_OPENROUTER_MODELE"] = "openai/gpt-4o"
             with self.assertRaises(ModeleRefuse):
                 modele_du_forfait("gratuit")
             os.environ["BELLECOPIE_OPENROUTER_MODELE"] = ""
-            os.environ["BELLECOPIE_OPENROUTER_MODELE_MAX5"] = "pas un modele"
+            os.environ["BELLECOPIE_OPENROUTER_MODELE_MAX"] = "pas un modele"
             with self.assertRaises(ModeleRefuse):
-                modele_du_forfait("max5")
+                modele_du_forfait("max")
             self.assertEqual(modele_du_forfait("gratuit"), MODELE)
 
 
@@ -316,13 +323,13 @@ class ForfaitModeleTests(TestCase):
 
     def test_chaque_forfait_appelle_son_reglage(self):
         os.environ["BELLECOPIE_OPENROUTER_MODELE_PRO"] = "test/pro"
-        os.environ["BELLECOPIE_OPENROUTER_MODELE_MAX5"] = "test/max5"
-        os.environ["BELLECOPIE_OPENROUTER_MODELE_MAX20"] = "test/max20"
+        os.environ["BELLECOPIE_OPENROUTER_MODELE_MAX"] = "test/max"
+        os.environ["BELLECOPIE_OPENROUTER_MODELE_ULTRA"] = "test/ultra"
         attendus = {
             "gratuit": MODELE,
             "pro": "test/pro",
-            "max5": "test/max5",
-            "max20": "test/max20",
+            "max": "test/max",
+            "ultra": "test/ultra",
         }
         for forfait, modele in attendus.items():
             http = _Http([(200, f"texte {forfait}")])
@@ -391,14 +398,14 @@ class ForfaitModeleTests(TestCase):
             self.assertNotIn(CLE_TEST, texte)
 
     def test_echec_du_payant_puis_du_secours_nest_pas_un_500(self):
-        os.environ["BELLECOPIE_OPENROUTER_MODELE_MAX20"] = "test/max20"
-        os.environ["BELLECOPIE_OPENROUTER_MODELE_MAX5"] = "test/max5"
+        os.environ["BELLECOPIE_OPENROUTER_MODELE_ULTRA"] = "test/ultra"
+        os.environ["BELLECOPIE_OPENROUTER_MODELE_MAX"] = "test/max"
         http = _Http([(500, "panne"), (503, "encore")])
         with (
             override_settings(IA_GRATUITE_HTTP=http),
             self.assertRaises(AppelInterrompu) as capture,
         ):
-            completer(compte=self._compte("max20"), systeme="s", utilisateur="u")
+            completer(compte=self._compte("ultra"), systeme="s", utilisateur="u")
         self.assertEqual(capture.exception.statut, 503)
         self.assertNotIn("panne", str(capture.exception))
         self.assertEqual(len(http.corps), 2)
@@ -408,10 +415,10 @@ class ForfaitModeleTests(TestCase):
             override_settings(IA_GRATUITE_HTTP=http_plein),
             self.assertRaises(QuotaGratuit) as sature,
         ):
-            completer(compte=self._compte("max5"), systeme="s", utilisateur="u")
+            completer(compte=self._compte("max"), systeme="s", utilisateur="u")
         self.assertEqual(sature.exception.statut, 429)
         self.assertIn("saturé", str(sature.exception))
-        self.assertEqual(json.loads(http_plein.corps[0])["model"], "test/max5")
+        self.assertEqual(json.loads(http_plein.corps[0])["model"], "test/max")
         self.assertEqual(json.loads(http_plein.corps[1])["model"], SECOURS)
 
     def test_journal_du_succes_sans_contenu(self):
@@ -444,17 +451,17 @@ class ForfaitModeleTests(TestCase):
         self.assertNotIn(CLE_TEST, texte)
 
     def test_le_payant_utilise_la_cle_unique(self):
-        os.environ["BELLECOPIE_OPENROUTER_MODELE_MAX5"] = "test/max5"
+        os.environ["BELLECOPIE_OPENROUTER_MODELE_MAX"] = "test/max"
         serveur = _Serveur()
         self.addCleanup(serveur.close)
         hote, port = serveur.httpd.server_address
         os.environ["BELLECOPIE_OPENROUTER_URL"] = f"http://{hote}:{port}/v1/chat/completions"
-        recu = completer(compte=self._compte("max5"), systeme="s", utilisateur="bonjour")
-        self.assertEqual(recu.modele, "test/max5")
+        recu = completer(compte=self._compte("max"), systeme="s", utilisateur="bonjour")
+        self.assertEqual(recu.modele, "test/max")
         self.assertEqual(len(serveur.recu), 1)
         autorisation, corps = serveur.recu[0]
         self.assertEqual(autorisation, f"Bearer {CLE_TEST}")
-        self.assertEqual(json.loads(corps)["model"], "test/max5")
+        self.assertEqual(json.loads(corps)["model"], "test/max")
 
 
 def _epreuve(slug: str, **extra) -> ExamContext:
