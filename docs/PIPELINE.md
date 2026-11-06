@@ -14,6 +14,7 @@ Render n'envoie pas les fichiers.
 │  bellecopie copie …           génère les copies IA / corrigés  → data/generated/ │
 │                                                                             │
 │  manage.py ingest_catalog     copies MD  → catalog.GeneratedCopy            │
+│                               + corrigés brut/guidé (data/generated/corriges)│
 │  manage.py ingest_annales     épreuves   → catalog.ExamContext + URL banque │
 │  manage.py sync_docs_to_r2    PDF / MD   → Cloudflare R2 (clés canoniques)  │
 │      --canonique              (make pipeline-r2 ; pas sur le service Render)│
@@ -68,8 +69,34 @@ Render n'envoie pas les fichiers.
    `x-ens_mp_maths-a_<année>`. Les URL du manifeste sont stockées sur `ExamContext` ;
    l'API de lecture les sert depuis Postgres. Le Markdown des copies va dans
    `GeneratedCopy`. Les PDF et les `.md` fichiers partent vers R2 sous
-   `annales/<slug>/…`, `copies/<slug>.…`, `programmes/…`
+   `annales/<slug>/…`, `copies/<slug>.…`, `corriges/<slug>/…`, `programmes/…`
    ([`LOCAL-DOCS-R2.md`](LOCAL-DOCS-R2.md)).
+
+4. **Corrigés brut et guidé** (contrat [`CORRIGES.md`](CORRIGES.md)). Les sessions de
+   production déposent, par épreuve, dans `data/generated/corriges/`
+   (`config.CORRIGES_DIR`) : `corrige-brut_<slug>.md`, `corrige-guide_<slug>.md`,
+   `revue_<slug>.md` et `corrige_<slug>.meta.json`. `make pipeline` les ingère avec
+   les copies :
+
+   ```bash
+   python scripts/verifier_corriges.py                 # contrôle de forme d'abord
+   python manage.py ingest_catalog --dry-run           # copies + corrigés, sans écrire
+   python manage.py ingest_catalog                     # les deux répertoires de config
+   python manage.py ingest_catalog --corriges-dir /chemin/corriges   # corrigés seuls
+   ```
+
+   Chaque méta donne **deux lignes** `GeneratedCopy` : `nature=corrige_brut` et
+   `nature=corrige_guide`, avec `analyse` = le contenu de la revue et `provider` /
+   `model` repris de `modele`. Le slug est **recalculé** par
+   `bellecopie.corpus.index.slug` depuis `epreuve` (un champ `slug` divergent est
+   signalé et ignoré). L'upsert porte sur `(épreuve, provider, nature)` : relancer met
+   à jour, ne duplique pas, et ne touche pas la copie d'origine (`nature=copie`) du
+   même provider. Un fichier manquant n'empêche pas l'autre corrigé d'entrer. Avec
+   `--dir` ou `--corriges-dir`, seuls les répertoires explicites sont lus. La copie
+   d'origine reste ingérée depuis `data/generated/copies/` (`COPIES_DIR` n'a plus de
+   repli sur l'ancien nom `corriges/`, désormais réservé à ces corrigés).
+   `sync_docs_to_r2 --canonique` pousse en plus `corriges/<slug>/brut.md` et
+   `corriges/<slug>/guide.md` (option `--corriges-dir`) ; la revue reste en base.
 
    Pour viser la production, exporter `DATABASE_URL` (URL **externe** du
    Postgres Render) et les `R2_*` déjà posées sur le service API.
@@ -90,6 +117,9 @@ Render n'envoie pas les fichiers.
   manifeste, pas un fichier stocké. `has_sujet_markdown`, `has_rapport_markdown`
   et les drapeaux PDF (`has_sujet_pdf`, `has_rapport_pdf`, `has_copie_markdown`,
   `has_copie_pdf`) reflètent le store (`annales/<slug>/…`, `copies/<slug>.*`).
+  `has_corrige_brut` / `has_corrige_guide` reflètent la base (`GeneratedCopy.nature`) ;
+  `has_corrige` vaut vrai pour l'un des deux ou pour une ancienne copie générée avec
+  le rapport du jury. `nb_copies` ne compte que les copies d'origine.
 - Le contenu de **démonstration** (`manage.py seed_demo`, fixtures versionnées) est
   semé au build Render : le catalogue n'est jamais vide, même avant la première
   vraie ingestion.
