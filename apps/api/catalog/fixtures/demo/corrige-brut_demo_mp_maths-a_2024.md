@@ -28,6 +28,8 @@ $G$ est inversible si et seulement si $\operatorname{rg} G = p$, soit (2a) $\ope
 
 $F$ est de dimension finie : le théorème de la projection orthogonale donne l'existence et l'unicité de $p_F(x) \in F$ tel que $x - p_F(x) \in F^\perp$. Comme $F = \operatorname{Vect}(v_1, \dots, v_p)$, c'est équivalent aux **équations normales** : $\langle x - p_F(x), v_j \rangle = 0$ pour tout $j$.
 
+![Figure 1 — Projection orthogonale de x sur F : h = x − p(x) est orthogonal à v₁ et v₂](figures/demo_mp_maths-a_2024/q3-projection-orthogonale.svg)
+
 ### Question 4
 
 Écrivons $p_F(x) = \sum_j a_j v_j$ et $h = x - p_F(x)$. Retranchons à la dernière colonne de $G(v_1, \dots, v_p, x)$ la combinaison $\sum_j a_j C_j$ (le déterminant ne change pas). Ses coefficients deviennent $\langle v_i, h \rangle = 0$ pour $i \le p$, et $\langle x, h \rangle = \lVert h \rVert^2$ en bas (car $\langle p_F(x), h \rangle = 0$). En développant selon cette colonne,

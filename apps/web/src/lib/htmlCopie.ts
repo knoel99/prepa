@@ -14,6 +14,7 @@ import type { VFile } from "vfile";
 
 import { alertesCorrige } from "./alertesCorrige.ts";
 import { carteLignes, decouperEnLignes, marquerBlocs } from "./blocsCopie.ts";
+import { figuresCorrige } from "./figuresCorrige.ts";
 import { hrefDiscussions, slugValide } from "./discussions.ts";
 
 /** Slug d'ancre partagé avec le sommaire (CopieSelector). */
@@ -609,6 +610,7 @@ export function htmlCopie(
     .use(preparerFormules)
     .use(rehypeKatex, optionsKatex())
     .use(preparerCopie, options?.slug, origine)
+    .use(figuresCorrige)
     .use(alertesCorrige, { guide: options?.guide })
     .use(rehypeStringify)
     .processSync(normalise);

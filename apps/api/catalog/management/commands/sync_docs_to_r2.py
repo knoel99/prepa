@@ -7,8 +7,9 @@ Deux modes :
 - **canonique** (``--canonique``) : lit le corpus du moteur
   (``data/sources/annales``, ``data/generated/copies``, ``data/generated/corriges``,
   ``data/sources/programmes``) et le projette vers ces mêmes clés (les corrigés vers
-  ``corriges/<slug>/brut.md`` et ``corriges/<slug>/guide.md``). Les fichiers locaux
-  ne sont pas renommés.
+  ``corriges/<slug>/brut.md`` et ``corriges/<slug>/guide.md``, leurs figures
+  ``figures/<slug>/<nom>.svg`` vers ``corriges/<slug>/figures/<nom>.svg``, sans
+  ``src/``). Les fichiers locaux ne sont pas renommés. Réexécuter réécrit les mêmes clés.
 
 La commande cible toujours R2, quel que soit ``DOCUMENT_STORAGE`` (sélecteur
 de lecture). ``--dry-run`` n'ouvre pas de session et n'exige pas de secret.
@@ -40,7 +41,7 @@ from catalog.publication import plan_canonique
 
 
 class Command(BaseCommand):
-    help = "Envoie les PDF et Markdown locaux vers Cloudflare R2."
+    help = "Envoie les PDF, Markdown et figures SVG locaux vers Cloudflare R2."
 
     def add_arguments(self, parser) -> None:
         parser.add_argument(
@@ -73,7 +74,10 @@ class Command(BaseCommand):
             "--corriges-dir",
             type=Path,
             default=None,
-            help="mode canonique : corrigés brut/guidé (défaut : data/generated/corriges)",
+            help=(
+                "mode canonique : corrigés brut/guidé et leurs figures SVG "
+                "(défaut : data/generated/corriges)"
+            ),
         )
         parser.add_argument(
             "--programmes-dir",

@@ -66,6 +66,8 @@ On ramène la distance au déterminant par des opérations sur les colonnes.
 
 Le théorème de la projection orthogonale donne un unique $p_F(x) \in F$ avec $x - p_F(x) \in F^\perp$, soit les **équations normales** $\langle x - p_F(x), v_j \rangle = 0$ pour tout $j$.
 
+![Figure 1 — Projection orthogonale de x sur F : h = x − p(x) est orthogonal à v₁ et v₂](figures/demo_mp_maths-a_2024/q3-projection-orthogonale.svg)
+
 > [!JURY]
 > Les équations normales sont attendues explicitement : une simple mention de « projeté orthogonal » ne suffit pas à obtenir les points de la question.
 

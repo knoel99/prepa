@@ -5,8 +5,10 @@
     python3 scripts/verifier_corriges.py ccinp_mp_maths-1_2026  # un ou plusieurs slugs
 
 Code de sortie 1 si une erreur bloquante est trouvée. Ne juge pas le fond : il vérifie
-la présence des fichiers, la méta, la structure imposée et les constructions que KaTeX
-ne rend pas.
+la présence des fichiers, la méta, la structure imposée, les constructions que KaTeX
+ne rend pas, et les figures (docs/CORRIGES.md, « Figures ») : chaque image pointe vers
+un `figures/<slug>/<nom>.svg` existant, pas de `<svg>`/`<img>`/`data:`/chemin absolu,
+concordance avec `meta.figures`, SVG sans script, gestionnaire `on…=` ni lien externe.
 """
 
 from __future__ import annotations
@@ -31,6 +33,24 @@ INTERDITS = [
     r"\\section\{",
 ]
 ENCADRE = re.compile(r"^> \[!(INDICATION|METHODE|PIEGE|JURY)\]", re.M)
+
+# Figures (même motif que apps/api/catalog/corriges.py).
+NOM_FIGURE = r"[a-z0-9]+(?:-[a-z0-9]+)*"
+IMAGE = re.compile(r"!\[(?P<alt>(?:\\.|[^\]\\])*)\]\((?P<cible>[^)\s]*)(?:\s+\"[^\"]*\")?\)")
+HTML_IMAGE = re.compile(r"<\s*(svg|img)\b", re.I)
+FIGURE_ALERTE_OCTETS = 400 * 1024
+SVG_INTERDITS = [
+    (re.compile(r"<\s*script\b", re.I), "élément <script>"),
+    (re.compile(r"<[^>]*\son[a-z]+\s*=", re.I), "gestionnaire d'événement on…="),
+    (re.compile(r"<\s*foreignObject\b", re.I), "élément <foreignObject>"),
+    (re.compile(r"javascript:", re.I), "URL javascript:"),
+]
+# href / xlink:href / src / url(...) vers autre chose qu'une ancre interne ou data:.
+SVG_LIEN = re.compile(
+    r"""(?:\b(?:xlink:)?href|\bsrc)\s*=\s*["'](?!\s*(?:#|data:))([^"']*)["']"""
+    r"""|url\(\s*["']?(?!\s*(?:#|data:))([^)"']+)""",
+    re.I,
+)
 
 
 def _sans_code(texte: str) -> str:
@@ -106,6 +126,74 @@ def verifier(slug: str) -> tuple[list[str], list[str]]:
         )
     if len(brut) < 4000:
         alertes.append(f"brut très court ({len(brut)} c.)")
+    e, a = verifier_figures(slug, meta, {"brut": brut, "guidé": guide})
+    return erreurs + e, alertes + a
+
+
+def verifier_svg(chemin: Path) -> tuple[list[str], list[str]]:
+    """Un SVG publiable : rien d'exécutable, rien d'externe. Poids au-delà de 400 Ko : alerte."""
+    erreurs: list[str] = []
+    alertes: list[str] = []
+    donnees = chemin.read_bytes()
+    texte = donnees.decode("utf-8", errors="replace")
+    if "<svg" not in texte:
+        erreurs.append(f"{chemin.name} : pas d'élément <svg>")
+    for motif, libelle in SVG_INTERDITS:
+        if motif.search(texte):
+            erreurs.append(f"{chemin.name} : {libelle} interdit")
+    for m in SVG_LIEN.finditer(texte):
+        cible = (m.group(1) or m.group(2) or "").strip()
+        erreurs.append(f"{chemin.name} : référence externe interdite ({cible[:60]})")
+    if len(donnees) > FIGURE_ALERTE_OCTETS:
+        alertes.append(f"{chemin.name} : {len(donnees) // 1024} Ko (> 400 Ko), à alléger")
+    return erreurs, alertes
+
+
+def verifier_figures(slug: str, meta: dict, textes: dict[str, str]) -> tuple[list[str], list[str]]:
+    erreurs: list[str] = []
+    alertes: list[str] = []
+    attendu = re.compile(rf"figures/{re.escape(slug)}/({NOM_FIGURE})\.svg")
+    citees: set[str] = set()
+    for etiquette, texte in textes.items():
+        corps = _sans_code(texte)
+        if HTML_IMAGE.search(corps):
+            erreurs.append(
+                f"{etiquette} : <svg>/<img> en HTML brut interdit (le site l'affiche en texte)"
+            )
+        for m in IMAGE.finditer(corps):
+            cible = m.group("cible")
+            if cible.startswith("data:"):
+                erreurs.append(f"{etiquette} : image data: interdite")
+                continue
+            if cible.startswith("/") or "://" in cible:
+                erreurs.append(f"{etiquette} : chemin absolu ou externe interdit ({cible})")
+                continue
+            trouve = attendu.fullmatch(cible)
+            if trouve is None:
+                erreurs.append(
+                    f"{etiquette} : image hors contrat ({cible}), attendu figures/{slug}/<nom>.svg"
+                )
+                continue
+            if not (DOSSIER / cible).is_file():
+                erreurs.append(f"{etiquette} : figure absente ({cible})")
+            if not m.group("alt").strip():
+                alertes.append(f"{etiquette} : figure sans légende ({cible})")
+            citees.add(cible)
+
+    declarees = {f.get("fichier") for f in meta.get("figures") or [] if isinstance(f, dict)}
+    for manquante in sorted(citees - declarees):
+        erreurs.append(f"méta : figure citée mais absente de figures[] ({manquante})")
+    for orpheline in sorted(declarees - citees):
+        erreurs.append(f"méta : figures[] déclare une figure non citée ({orpheline})")
+
+    dossier = DOSSIER / "figures" / slug
+    if dossier.is_dir():
+        for svg in sorted(dossier.glob("*.svg")):
+            e, a = verifier_svg(svg)
+            erreurs += e
+            alertes += a
+            if f"figures/{slug}/{svg.name}" not in citees:
+                alertes.append(f"{svg.name} : présent mais cité par aucun corrigé")
     return erreurs, alertes
 
 

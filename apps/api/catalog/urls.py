@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from django.urls import path
 
-from .document_views import document_contenu
+from .document_views import document_contenu, figure_corrige
 from .validation_vues import ValidationCopieView, ValidationsEpreuveView
 from .views import (
     ExamContextDetailView,
@@ -37,4 +37,10 @@ urlpatterns = [
     # Contenu fichier (PDF stream ou redirect R2, Markdown texte/JSON). Pas de slash
     # final : même raison que sujet/rapport (proxy Next qui retire le /).
     path("documents/<path:cle>", document_contenu, name="document"),
+    # Figures SVG des corrigés : slug et nom validés dans la vue (404 sinon).
+    path(
+        "figures/corriges/<str:slug>/<str:fichier>",
+        figure_corrige,
+        name="figure-corrige",
+    ),
 ]
