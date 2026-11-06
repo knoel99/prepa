@@ -109,7 +109,7 @@ class JetonReinitialisation(models.Model):
 class Abonnement(models.Model):
     """Forfait du compte. Gratuit tant qu'aucun abonnement Stripe n'est ouvert.
 
-    Le forfait est la donnée métier (`gratuit`, `pro`, `max5`, `max20`).
+    Le forfait est la donnée métier (`gratuit`, `pro`, `max`, `ultra`).
     Le statut dit si le paiement Stripe est en cours, en échec ou résilié.
     """
 
@@ -117,8 +117,8 @@ class Abonnement(models.Model):
     FORFAITS = (
         ("gratuit", "Gratuit"),
         ("pro", "Pro"),
-        ("max5", "Max x5"),
-        ("max20", "Max x20"),
+        ("max", "Max"),
+        ("ultra", "Ultra"),
     )
     STATUTS = (
         ("aucun", "Aucun"),

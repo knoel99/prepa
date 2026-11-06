@@ -1,4 +1,4 @@
-import { IDS_FORFAIT, type IdForfait } from "@/config/forfaits";
+import { normaliserForfait, type IdForfait } from "@/config/forfaits";
 
 import { entetesInternes, origineApi } from "./origine";
 import { jetonAccesSansRafraichir } from "./session";
@@ -24,10 +24,6 @@ export async function paiementOuvert(): Promise<boolean> {
   }
 }
 
-function estForfait(valeur: unknown): valeur is IdForfait {
-  return typeof valeur === "string" && (IDS_FORFAIT as readonly string[]).includes(valeur);
-}
-
 export async function lireAbonnement(): Promise<EtatAbonnement | null> {
   const access = await jetonAccesSansRafraichir();
   if (!access) return null;
@@ -42,9 +38,10 @@ export async function lireAbonnement(): Promise<EtatAbonnement | null> {
       statut?: unknown;
       portail?: unknown;
     };
-    if (!estForfait(brut.forfait)) return null;
+    const forfait = normaliserForfait(brut.forfait);
+    if (forfait === null) return null;
     return {
-      forfait: brut.forfait,
+      forfait,
       statut: typeof brut.statut === "string" ? brut.statut : "aucun",
       portail: brut.portail === true,
     };

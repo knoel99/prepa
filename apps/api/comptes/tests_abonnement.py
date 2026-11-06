@@ -45,16 +45,16 @@ REGLAGES = {
     "STRIPE_SECRET_KEY": "sk_test_clef",
     "STRIPE_WEBHOOK_SECRET": SECRET,
     "STRIPE_PRICE_PRO": "price_pro",
-    "STRIPE_PRICE_MAX5": "price_max5",
-    "STRIPE_PRICE_MAX20": "price_max20",
+    "STRIPE_PRICE_MAX": "price_max",
+    "STRIPE_PRICE_ULTRA": "price_ultra",
     "BELLECOPIE_ORIGINE_PUBLIQUE": "http://127.0.0.1:3000",
 }
 FERME = {
     "STRIPE_SECRET_KEY": "",
     "STRIPE_WEBHOOK_SECRET": "",
     "STRIPE_PRICE_PRO": "",
-    "STRIPE_PRICE_MAX5": "",
-    "STRIPE_PRICE_MAX20": "",
+    "STRIPE_PRICE_MAX": "",
+    "STRIPE_PRICE_ULTRA": "",
 }
 
 
@@ -277,8 +277,8 @@ class PrixHttpTests(TestCase):
             [url for url, _auth, _delai in appels],
             [
                 "https://api.stripe.com/v1/prices/price_pro",
-                "https://api.stripe.com/v1/prices/price_max5",
-                "https://api.stripe.com/v1/prices/price_max20",
+                "https://api.stripe.com/v1/prices/price_max",
+                "https://api.stripe.com/v1/prices/price_ultra",
             ],
         )
         self.assertTrue(all(auth == "Bearer sk_test_clef" for _url, auth, _delai in appels))
@@ -315,7 +315,7 @@ class PrixHttpTests(TestCase):
     def test_prix_introuvable_nomme_la_variable(self):
         def ouvrir(requete, timeout):
             del timeout
-            if requete.full_url.endswith("price_max5"):
+            if requete.full_url.endswith("price_max"):
                 raise _http_404(requete.full_url)
             return _ReponseHttp(b'{"livemode":false}')
 
@@ -326,7 +326,7 @@ class PrixHttpTests(TestCase):
             self.assertFalse(paiement_ouvert())
             self.assertFalse(paiement_ouvert())
         texte = "\n".join(journal.output)
-        self.assertIn("STRIPE_PRICE_MAX5", texte)
+        self.assertIn("STRIPE_PRICE_MAX", texte)
         self.assertIn("introuvable", texte)
         self.assertNotIn("sk_test_clef", texte)
         self.assertEqual(texte.count("introuvable"), 1)
@@ -612,15 +612,15 @@ class WebhookTests(TestCase):
                     "customer": "cus_test_1",
                     "status": "active",
                     "metadata": {"user_id": str(self.user.pk), "forfait": "pro"},
-                    "items": {"data": [{"price": {"id": "price_max5"}}]},
+                    "items": {"data": [{"price": {"id": "price_max"}}]},
                 },
                 identifiant="evt_change",
             )
             self.assertEqual(self._poster(changement).status_code, 200)
-            self.assertEqual(forfait_de(self.user), "max5")
+            self.assertEqual(forfait_de(self.user), "max")
             accroche.assert_called_with(
                 utilisateur_id=self.user.pk,
-                forfait="max5",
+                forfait="max",
                 evenement="changement",
             )
 
@@ -631,7 +631,7 @@ class WebhookTests(TestCase):
                     "customer": "cus_test_1",
                     "status": "past_due",
                     "metadata": {"user_id": str(self.user.pk)},
-                    "items": {"data": [{"price": {"id": "price_max5"}}]},
+                    "items": {"data": [{"price": {"id": "price_max"}}]},
                 },
                 identifiant="evt_du",
             )
@@ -646,7 +646,7 @@ class WebhookTests(TestCase):
                     "id": "sub_test_1",
                     "customer": "cus_test_1",
                     "status": "canceled",
-                    "metadata": {"user_id": str(self.user.pk), "forfait": "max5"},
+                    "metadata": {"user_id": str(self.user.pk), "forfait": "max"},
                 },
                 identifiant="evt_fin",
             )
@@ -658,6 +658,24 @@ class WebhookTests(TestCase):
             self.assertEqual(ligne.stripe_customer_id, "cus_test_1")
             self.assertFalse(est_abonne(self.user))
             self.assertEqual(accroche.call_count, 3)
+
+    def test_ancien_code_dans_les_metadonnees(self):
+        # Abonnement ouvert avant le renommage : metadata.forfait vaut encore « max5 ».
+        with patch("comptes.abonnement.a_la_confirmation_du_paiement"):
+            ancien = evenement(
+                "checkout.session.completed",
+                {
+                    "mode": "subscription",
+                    "payment_status": "paid",
+                    "metadata": {"user_id": str(self.user.pk), "forfait": "max5"},
+                    "customer": "cus_ancien",
+                    "subscription": "sub_ancien",
+                },
+                identifiant="evt_ancien_code",
+            )
+            self.assertEqual(self._poster(ancien).status_code, 200)
+        self.assertEqual(forfait_de(self.user), "max")
+        self.assertTrue(est_abonne(self.user))
 
     def test_paiement_non_confirme_et_live_ignores(self):
         with patch("comptes.abonnement.a_la_confirmation_du_paiement") as accroche:
@@ -677,7 +695,7 @@ class WebhookTests(TestCase):
                 {
                     "mode": "subscription",
                     "payment_status": "paid",
-                    "metadata": {"user_id": str(self.user.pk), "forfait": "max20"},
+                    "metadata": {"user_id": str(self.user.pk), "forfait": "ultra"},
                 },
                 identifiant="evt_live",
                 live=True,
@@ -709,7 +727,7 @@ class WebhookTests(TestCase):
                 {
                     "mode": "subscription",
                     "payment_status": "paid",
-                    "metadata": {"user_id": str(self.user.pk), "forfait": "max20"},
+                    "metadata": {"user_id": str(self.user.pk), "forfait": "ultra"},
                     "customer": "cus_test_1",
                     "subscription": "sub_test_1",
                 },
@@ -783,18 +801,18 @@ class WebhookTests(TestCase):
             self.assertEqual(fin.status_code, 200)
             # created antérieur à l'écriture locale de la résiliation : le
             # webhook de clôture peut être traité après le nouvel achat.
-            reprise = self._session("sub_test_2", "evt_reprise", "max5")
+            reprise = self._session("sub_test_2", "evt_reprise", "max")
             reprise["created"] = int(datetime(2020, 1, 1, tzinfo=timezone.utc).timestamp())
             self.assertEqual(self._poster(reprise).status_code, 200)
             ligne = Abonnement.objects.get(user=self.user)
-            self.assertEqual(ligne.forfait, "max5")
+            self.assertEqual(ligne.forfait, "max")
             self.assertEqual(ligne.statut, "actif")
             self.assertEqual(ligne.stripe_subscription_id, "sub_test_2")
             self.assertEqual(ligne.stripe_customer_id, "cus_test_1")
             self.assertTrue(est_abonne(self.user))
             accroche.assert_called_with(
                 utilisateur_id=self.user.pk,
-                forfait="max5",
+                forfait="max",
                 evenement="creation",
             )
             self.assertEqual(accroche.call_count, 2)
@@ -806,20 +824,20 @@ class WebhookTests(TestCase):
             ):
                 self.assertEqual(self._poster(corps).status_code, 200)
                 ligne = Abonnement.objects.get(user=self.user)
-                self.assertEqual(ligne.forfait, "max5")
+                self.assertEqual(ligne.forfait, "max")
                 self.assertEqual(ligne.statut, "actif")
                 self.assertEqual(ligne.stripe_subscription_id, "sub_test_2")
                 self.assertTrue(est_abonne(self.user))
                 self.assertEqual(accroche.call_count, 2)
 
-            cycle = self._facture("sub_test_2", "evt_cycle_2", prix="price_max5")
+            cycle = self._facture("sub_test_2", "evt_cycle_2", prix="price_max")
             self.assertEqual(self._poster(cycle).status_code, 200)
             ligne = Abonnement.objects.get(user=self.user)
             self.assertEqual(ligne.stripe_subscription_id, "sub_test_2")
-            self.assertEqual(ligne.forfait, "max5")
+            self.assertEqual(ligne.forfait, "max")
             accroche.assert_called_with(
                 utilisateur_id=self.user.pk,
-                forfait="max5",
+                forfait="max",
                 evenement="renouvellement",
             )
             self.assertFalse(
@@ -855,16 +873,16 @@ class WebhookTests(TestCase):
             self.assertFalse(est_abonne(self.user))
             accroche.assert_not_called()
 
-            reprise = self._session("sub_test_2", "evt_reprise", "max5")
+            reprise = self._session("sub_test_2", "evt_reprise", "max")
             reprise["created"] = recent
             self.assertEqual(self._poster(reprise).status_code, 200)
         ligne = Abonnement.objects.get(user=self.user)
-        self.assertEqual(ligne.forfait, "max5")
+        self.assertEqual(ligne.forfait, "max")
         self.assertEqual(ligne.statut, "actif")
         self.assertEqual(ligne.stripe_subscription_id, "sub_test_2")
         accroche.assert_called_once_with(
             utilisateur_id=self.user.pk,
-            forfait="max5",
+            forfait="max",
             evenement="creation",
         )
 
@@ -977,7 +995,7 @@ class CheckoutTests(TestCase):
         with patch("comptes.stripe_vues._sdk", _sdk_faux):
             conflit = self.client.post(
                 "/api/auth/abonnement/checkout/",
-                {"forfait": "max20"},
+                {"forfait": "ultra"},
                 format="json",
             )
             portail = self.client.post("/api/auth/abonnement/portail/", {}, format="json")
@@ -1001,7 +1019,7 @@ class CheckoutTests(TestCase):
         with patch("comptes.stripe_vues._sdk", _sdk_faux):
             reponse = self.client.post(
                 "/api/auth/abonnement/checkout/",
-                {"forfait": "max20"},
+                {"forfait": "ultra"},
                 format="json",
             )
         self.assertEqual(reponse.status_code, 200)
@@ -1009,7 +1027,20 @@ class CheckoutTests(TestCase):
         self.assertNotIn("customer_email", _FauxStripe.checkout_params)
         self.assertEqual(
             _FauxStripe.checkout_params["line_items"],
-            [{"price": "price_max20", "quantity": 1}],
+            [{"price": "price_ultra", "quantity": 1}],
+        )
+
+    def test_checkout_accepte_lancien_code(self):
+        with patch("comptes.stripe_vues._sdk", _sdk_faux):
+            reponse = self.client.post(
+                "/api/auth/abonnement/checkout/",
+                {"forfait": "max20"},
+                format="json",
+            )
+        self.assertEqual(reponse.status_code, 200)
+        self.assertEqual(
+            _FauxStripe.checkout_params["line_items"],
+            [{"price": "price_ultra", "quantity": 1}],
         )
 
     def test_export_porte_le_forfait_pas_les_identifiants_stripe(self):

@@ -1,36 +1,46 @@
-export const IDS_FORFAIT = ["gratuit", "pro", "max5", "max20"] as const;
+export const IDS_FORFAIT = ["gratuit", "pro", "max", "ultra"] as const;
 
 export type IdForfait = (typeof IDS_FORFAIT)[number];
 
+/** Codes d'avant le renommage (2026-11) : `max5` → « Max », `max20` → « Ultra ». */
+const ANCIENS_CODES: Readonly<Record<string, IdForfait>> = { max5: "max", max20: "ultra" };
+
+/** Code courant, ancien code converti, ou `null` si la valeur n'est pas un forfait. */
+export function normaliserForfait(valeur: unknown): IdForfait | null {
+  if (typeof valeur !== "string") return null;
+  const code = ANCIENS_CODES[valeur] ?? valeur;
+  return (IDS_FORFAIT as readonly string[]).includes(code) ? (code as IdForfait) : null;
+}
+
 const PRO = { fenetre: 10, heures: 5, semaine: 60 } as const;
 
-const FACTEURS = { max5: 5, max20: 20 } as const;
+const FACTEURS = { max: 5, ultra: 20 } as const;
 
 export const quotasNonAffiches = {
   gratuit: { demandesJour: 3 },
   pro: PRO,
-  max5: {
-    fenetre: PRO.fenetre * FACTEURS.max5,
+  max: {
+    fenetre: PRO.fenetre * FACTEURS.max,
     heures: PRO.heures,
-    semaine: PRO.semaine * FACTEURS.max5,
+    semaine: PRO.semaine * FACTEURS.max,
   },
-  max20: {
-    fenetre: PRO.fenetre * FACTEURS.max20,
+  ultra: {
+    fenetre: PRO.fenetre * FACTEURS.ultra,
     heures: PRO.heures,
-    semaine: PRO.semaine * FACTEURS.max20,
+    semaine: PRO.semaine * FACTEURS.ultra,
   },
 } as const;
 
 const CORRECTIONS_ENSEIGNANTS: Record<IdForfait, boolean> = {
   gratuit: false,
   pro: false,
-  max5: true,
-  max20: true,
+  max: true,
+  ultra: true,
 };
 
 const LIBELLE_CORRECTIONS = "Corrections de copies par des enseignants incluses";
 
-const PRIX_CENTIMES = { gratuit: 0, pro: 499, max5: 2499, max20: 9999 } as const;
+const PRIX_CENTIMES = { gratuit: 0, pro: 499, max: 2499, ultra: 9999 } as const;
 
 const PHRASE =
   "Le catalogue, les sujets et les corrigés sont les mêmes pour tous.";
@@ -98,10 +108,10 @@ function nomDe(id: IdForfait): string {
       return "Gratuit";
     case "pro":
       return "Pro";
-    case "max5":
-      return `Max x${FACTEURS.max5}`;
-    case "max20":
-      return `Max x${FACTEURS.max20}`;
+    case "max":
+      return "Max";
+    case "ultra":
+      return "Ultra";
     default: {
       const inconnu: never = id;
       return inconnu;
@@ -115,10 +125,10 @@ function ligneDe(id: IdForfait): string {
       return "Usage limité de l'IA";
     case "pro":
       return "Plus d'usage de l'IA que Gratuit";
-    case "max5":
-      return `${FACTEURS.max5} fois plus d'usage que Pro`;
-    case "max20":
-      return `${FACTEURS.max20} fois plus d'usage que Pro`;
+    case "max":
+      return `${FACTEURS.max} fois plus d'usage que Pro`;
+    case "ultra":
+      return `${FACTEURS.ultra} fois plus d'usage que Pro`;
     default: {
       const inconnu: never = id;
       return inconnu;
@@ -132,8 +142,8 @@ function pointsDeBase(id: IdForfait): readonly string[] {
       return ["Catalogue", "Sujets", "Corrigés", "Entraînement"];
     case "pro":
       return ["Dépôt de copies"];
-    case "max5":
-    case "max20":
+    case "max":
+    case "ultra":
       return ["Dépôt et suivi des copies"];
     default: {
       const inconnu: never = id;
@@ -158,7 +168,7 @@ function carteDe(id: IdForfait): CarteTarif {
     periode: payant ? "/mois" : null,
     engagement: payant ? SANS_ENGAGEMENT : null,
     points: pointsDe(id),
-    misEnAvant: id === "max5",
+    misEnAvant: id === "max",
     action:
       id === "gratuit"
         ? { type: "lien", href: HREF_INSCRIPTION_TARIFS, libelle: LIBELLE_INSCRIPTION }
@@ -213,13 +223,13 @@ export function reponseMoyensPaiement(paiementOuvert: boolean): string {
 }
 
 export function nomForfait(id: string): string {
-  switch (id) {
+  switch (normaliserForfait(id)) {
     case "pro":
       return "Pro";
-    case "max5":
-      return "Max x5";
-    case "max20":
-      return "Max x20";
+    case "max":
+      return "Max";
+    case "ultra":
+      return "Ultra";
     default:
       return "Gratuit";
   }

@@ -169,8 +169,11 @@ Ce que Render fournit (et qu'on utilise) :
    uniquement sur cette base.
 4. **Abonnement** : Stripe Checkout (mode subscription) + webhook signé
    (`checkout.session.completed`, `invoice.paid`, `customer.subscription.updated`,
-   `customer.subscription.deleted`) → forfait du compte (`gratuit`, `pro`, `max5`,
-   `max20`). `STRIPE_MODE=test` par défaut ; `live` exige une clé, des prix et un
+   `customer.subscription.deleted`) → forfait du compte (`gratuit`, `pro`, `max`,
+   `ultra`). Ces deux codes remplacent `max5` / `max20` (2026-11, migration
+   `comptes.0007`) : les anciens codes reçus dans les métadonnées Stripe sont convertis, et
+   `STRIPE_PRICE_MAX5` / `STRIPE_PRICE_MAX20` (comme `BELLECOPIE_OPENROUTER_MODELE_MAX5/MAX20`)
+   restent lus en repli si les nouveaux noms sont vides. `STRIPE_MODE=test` par défaut ; `live` exige une clé, des prix et un
    webhook live. Le portail client sert à changer ou résilier.
    `comptes.accroche_openrouter` est le point d'accroche de #237 (clé OpenRouter),
    non implémenté. La correction approfondie = paiement one-shot Stripe, versé au

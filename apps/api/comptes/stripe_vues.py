@@ -24,7 +24,7 @@ from .abonnement import (
     statut_de,
     traiter,
 )
-from .stripe_reglages import FORFAITS_PAYANTS, paiement_ouvert, prix_de
+from .stripe_reglages import FORFAITS_PAYANTS, normaliser_forfait, paiement_ouvert, prix_de
 from .vues import _VueCompte
 
 log = logging.getLogger(__name__)
@@ -124,7 +124,7 @@ class CheckoutView(_VueCompte):
         if not paiement_ouvert():
             return _json({"detail": "Le paiement n'est pas ouvert."}, status=503)
         donnees = request.data if isinstance(request.data, dict) else {}
-        forfait = str(donnees.get("forfait") or "").strip()
+        forfait = normaliser_forfait(donnees.get("forfait"))
         if forfait not in FORFAITS_PAYANTS:
             return _json({"detail": "Forfait inconnu."}, status=400)
         if abonnement_en_cours(request.user):
