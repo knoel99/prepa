@@ -67,3 +67,16 @@ Le thème clair n'a pas été retouché : ses valeurs sont celles de `master`. L
 `prefers-color-scheme` émulé), bureau 1280 px et téléphone 390 px : accueil, catalogue, fiche
 en onglet Corrigé IA mode guidé (épreuve de démo `seed_demo`, figures et encadrés), Tarifs,
 Connexion.
+
+Fichiers : `{clair,sombre}-{bureau,390}-{accueil,epreuves,fiche-corrige-guide,fiche-corrige-deplie,tarifs,connexion}.png`,
+plus `sombre-390-menu-theme.png` (sélecteur dans le menu) et `sombre-bureau-epreuves-filtre.png`
+(popover de filtre, case native). La fiche demandée (`ccinp_pc_physique_2026`) n'existe pas dans
+l'API locale : captures sur l'épreuve de démo `demo_mp_maths-a_2024`.
+
+Non-régression du thème clair : comparaison pixel à pixel avec `master` (mêmes pages, mêmes
+tailles). Au téléphone, les 6 captures sont identiques ; au bureau, la seule zone qui diffère est
+le sélecteur ajouté dans la barre (x 879–973, y 11–45). Les captures `master` ne sont pas versionnées.
+
+Vérifié aussi dans Chromium : sélection au clavier (Tab + Entrée) → `aria-pressed`, `data-theme`
+et cookie posés ; après rechargement, le serveur rend directement `data-theme="dark"` ; retour à
+Système → attribut retiré, cookie `systeme`.
