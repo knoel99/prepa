@@ -13,6 +13,9 @@ import {
   LIENS_NAV,
 } from "@/lib/accueil";
 import { ariaCourant, type SectionRail } from "@/lib/sectionRail";
+import type { ChoixTheme } from "@/lib/theme";
+
+import { SelecteurTheme } from "./SelecteurTheme";
 
 function IconeMenu({ ouvert }: { ouvert: boolean }) {
   return (
@@ -63,9 +66,10 @@ function LienBarre({
   );
 }
 
-export function BarreNavigation({ connecte }: { connecte: boolean }) {
+export function BarreNavigation({ connecte, theme }: { connecte: boolean; theme: ChoixTheme }) {
   const chemin = usePathname() ?? "";
   const [ouvert, setOuvert] = useState(false);
+  const [choixTheme, setChoixTheme] = useState<ChoixTheme>(theme);
   const racine = useRef<HTMLElement>(null);
   const burger = useRef<HTMLButtonElement>(null);
   const menuId = useId();
@@ -118,6 +122,7 @@ export function BarreNavigation({ connecte }: { connecte: boolean }) {
         ))}
       </nav>
       <div className="entete__actions">
+        <SelecteurTheme choix={choixTheme} onChoix={setChoixTheme} className="selecteur-theme--compact entete__theme" />
         {connecte ? (
           <LienBarre href={HREF_COMPTE} section="compte" chemin={chemin} className="entete__texte">
             Compte
@@ -189,6 +194,7 @@ export function BarreNavigation({ connecte }: { connecte: boolean }) {
               Connexion
             </LienBarre>
           )}
+          <SelecteurTheme choix={choixTheme} onChoix={setChoixTheme} className="entete__theme-menu" />
         </nav>
       ) : null}
     </header>
