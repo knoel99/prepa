@@ -21,6 +21,7 @@ from bellecopie import config
 from bellecopie.corpus.index import ANNEE_MIN, chemins_epreuve, slug
 from catalog.corriges import cle_figure, nom_valide, slug_source
 from catalog.document_store import CleInvalide, FichierLocal, normaliser_cle
+from catalog.filieres import slugs_par_filiere
 
 # (concours, filière, matière) — ordre du calendrier des écrits, page de garde.
 IDENTITES_ANNALES: tuple[tuple[str, str, str], ...] = (
@@ -213,6 +214,8 @@ def _lire_candidat(copies_dir, meta_path, lire_meta, ignores):
 
 # Contrat docs/CORRIGES.md : clé de `sorties` → nom de l'objet sous corriges/<slug>/.
 _CORRIGES = (("corrige_brut", "brut.md"), ("corrige_guide", "guide.md"))
+# Exports générés à côté du Markdown (`bellecopie exporter-corriges`), facultatifs.
+_EXPORTS = (".pdf", ".tex")
 
 
 def _corriges(corriges_dir: Path, cible: dict[str, FichierLocal], ignores: list[str]) -> None:
@@ -222,6 +225,13 @@ def _corriges(corriges_dir: Path, cible: dict[str, FichierLocal], ignores: list[
     dans le champ ``slug`` ni dans le nom du fichier. La revue reste locale et
     en base (``analyse``) : elle ne part pas sur R2. Les figures
     (``figures/<slug source>/*.svg``) partent sous ``corriges/<slug source>/figures/``.
+
+    Les exports PDF et LaTeX (``corrige-brut_<slug>.pdf`` / ``.tex`` à côté du
+    Markdown) partent sous ``corriges/<slug>/brut.pdf`` / ``brut.tex`` quand ils
+    existent. Pour une épreuve commune, ils partent aussi sous le slug de chaque
+    fiche par filière (``slugs_par_filiere``, comme le Markdown rattaché par
+    ``ingest_catalog --fiches-par-filiere``) : la présence se lit alors par clé
+    exacte, sans table de correspondance.
     """
     for meta_path in sorted(corriges_dir.glob("corrige_*.meta.json")):
         if meta_path.is_symlink() or not meta_path.is_file():
@@ -241,7 +251,25 @@ def _corriges(corriges_dir: Path, cible: dict[str, FichierLocal], ignores: list[
                 ignores.append(f"{meta_path.name} : {cle} introuvable ({fichier})")
                 continue
             _ajouter(cible, ignores, chemin, f"corriges/{sg}/{nom}")
+            _exports(chemin, [sg, *slugs_par_filiere(ep)], nom, cible, ignores)
         _figures(corriges_dir, slug_source(meta, sg), cible, ignores)
+
+
+def _exports(
+    markdown: Path,
+    slugs: list[str],
+    nom: str,
+    cible: dict[str, FichierLocal],
+    ignores: list[str],
+) -> None:
+    """``corrige-<nature>_<slug>.{pdf,tex}`` → ``corriges/<slug>/<nature>.{pdf,tex}``."""
+    nature = Path(nom).stem
+    for ext in _EXPORTS:
+        chemin = markdown.with_suffix(ext)
+        if chemin.is_symlink() or not chemin.is_file():
+            continue
+        for sg in dict.fromkeys(slugs):
+            _ajouter(cible, ignores, chemin, f"corriges/{sg}/{nature}{ext}")
 
 
 def _figures(

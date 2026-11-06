@@ -1,8 +1,10 @@
-"""GET /api/catalog/documents/<clé> — contenu PDF ou Markdown (local ou R2).
+"""GET /api/catalog/documents/<clé> — contenu PDF, Markdown ou LaTeX (local ou R2).
 
 Ne remplace pas les routes d'épreuve : sujet/rapport restent des redirections
 vers la banque, et le Markdown des copies publiées reste `GeneratedCopy.contenu`.
-Seules les clés de l'arbre publié (annales, copies, programmes) sont lues.
+Seules les clés de l'arbre publié (annales, copies, corrigés, programmes) sont lues.
+Les exports d'un corrigé (``corriges/<slug>/{brut,guide}.{pdf,tex}``) suivent le même
+chemin : le PDF comme les autres PDF, la source LaTeX en texte brut affiché en ligne.
 
 GET /api/catalog/figures/corriges/<slug>/<nom>.svg — figure SVG d'un corrigé
 (clé ``corriges/<slug>/figures/<nom>.svg``), même origine, en-têtes stricts.
@@ -11,6 +13,7 @@ GET /api/catalog/figures/corriges/<slug>/<nom>.svg — figure SVG d'un corrigé
 from __future__ import annotations
 
 import logging
+import re
 from pathlib import Path
 
 from config.limitation import limiter_lecture
@@ -60,8 +63,17 @@ def _hors_index(reponse):
     return reponse
 
 
+_EXPORT_CORRIGE = re.compile(r"corriges/([^/]+)/(brut|guide)\.(pdf|tex)\Z")
+
+
 def _nom_fichier(cle: str) -> str:
-    nom = cle.rsplit("/", 1)[-1]
+    # `corriges/<slug>/brut.pdf` s'enregistre sous `corrige-brut_<slug>.pdf`.
+    export = _EXPORT_CORRIGE.match(cle)
+    nom = (
+        f"corrige-{export.group(2)}_{export.group(1)}.{export.group(3)}"
+        if export
+        else cle.rsplit("/", 1)[-1]
+    )
     propre = "".join(caractere for caractere in nom if caractere not in '"\r\n\\')
     return propre or "document"
 
@@ -124,6 +136,21 @@ def _servir_markdown(request, store, cle: str, fmt: str):
     return reponse
 
 
+def _servir_latex(request, store, cle: str, fmt: str):
+    """Source LaTeX d'un corrigé : texte brut UTF-8, affiché dans l'onglet (inline)."""
+    if fmt in ("url", "stream"):
+        return _erreur(400, "format non applicable")
+    texte = store.lire_texte(cle)
+    if _veut_json(request, fmt):
+        reponse = _json({"cle": cle, "content_type": "text/x-tex", "contenu": texte})
+    else:
+        reponse = HttpResponse(texte, content_type="text/plain; charset=utf-8")
+        reponse["Content-Disposition"] = f'inline; filename="{_nom_fichier(cle)}"'
+        reponse["X-Content-Type-Options"] = "nosniff"
+    reponse["Cache-Control"] = "public, max-age=3600"
+    return _hors_index(reponse)
+
+
 def _rediriger_cle_plate(request, store, cle: str):
     """Ancien ``annales/<slug>/sujet.pdf`` absent : vers la clé à barres, si elle existe.
 
@@ -156,8 +183,11 @@ def document_contenu(request, cle: str):
         alias = _rediriger_cle_plate(request, store, cle_ok)
         if alias is not None:
             return alias
-        if content_type_pour(cle_ok) == "application/pdf":
+        type_contenu = content_type_pour(cle_ok)
+        if type_contenu == "application/pdf":
             return _servir_pdf(request, store, cle_ok, fmt)
+        if type_contenu.startswith("text/x-tex"):
+            return _servir_latex(request, store, cle_ok, fmt)
         return _servir_markdown(request, store, cle_ok, fmt)
     except CleInvalide:
         return _introuvable()

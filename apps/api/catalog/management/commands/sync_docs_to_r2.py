@@ -7,9 +7,12 @@ Deux modes :
 - **canonique** (``--canonique``) : lit le corpus du moteur
   (``data/sources/annales``, ``data/generated/copies``, ``data/generated/corriges``,
   ``data/sources/programmes``) et le projette vers ces mêmes clés (les corrigés vers
-  ``corriges/<slug>/brut.md`` et ``corriges/<slug>/guide.md``, leurs figures
-  ``figures/<slug>/<nom>.svg`` vers ``corriges/<slug>/figures/<nom>.svg``, sans
-  ``src/``). Les fichiers locaux ne sont pas renommés. Réexécuter réécrit les mêmes clés.
+  ``corriges/<slug>/brut.md`` et ``corriges/<slug>/guide.md``, leurs exports
+  ``corrige-<nature>_<slug>.{pdf,tex}`` vers ``corriges/<slug>/<nature>.{pdf,tex}``
+  quand ils existent — aussi sous le slug de chaque fiche par filière pour une
+  épreuve commune —, leurs figures ``figures/<slug>/<nom>.svg`` vers
+  ``corriges/<slug>/figures/<nom>.svg``, sans ``src/``). Les fichiers locaux ne
+  sont pas renommés. Réexécuter réécrit les mêmes clés.
 
 La commande cible toujours R2, quel que soit ``DOCUMENT_STORAGE`` (sélecteur
 de lecture). ``--dry-run`` n'ouvre pas de session et n'exige pas de secret.

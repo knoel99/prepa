@@ -10,6 +10,7 @@ Sous-commandes :
   bellecopie campagne      — benchmark modèle × niveau × effort (benchmark.campaign)
   bellecopie capacite      — benchmark capacité, réponses fermées (benchmark.capacity)
   bellecopie graphiques    — figures de campagne (benchmark.charts)
+  bellecopie exporter-corriges — corrigés brut/guidé en LaTeX et PDF (export.corriges_latex)
 
 Exemples :
 
@@ -163,6 +164,7 @@ _USAGE = (
     "  capacite       benchmark capacité (réponses fermées, correction déterministe)\n"
     "  graphiques     figures de campagne\n"
     "  aerer          ligne vide autour d'une phrase à deux notations mathématiques\n"
+    "  exporter-corriges  corrigés brut/guidé → LaTeX (pandoc) → PDF (lualatex)\n"
 )
 
 
@@ -212,6 +214,10 @@ def main(argv: list[str] | None = None) -> int:
         from .conversion.aeration import main as aerer
 
         return aerer(rest)
+    if cmd == "exporter-corriges":
+        from .export import corriges_latex
+
+        return corriges_latex.main(rest)
 
     print(f"Commande inconnue : {cmd!r}\n\n{_USAGE}", file=sys.stderr)
     return 1
