@@ -3,17 +3,21 @@
 Ne remplace pas les routes d'épreuve : sujet/rapport restent des redirections
 vers la banque, et le Markdown des copies publiées reste `GeneratedCopy.contenu`.
 Seules les clés de l'arbre publié (annales, copies, programmes) sont lues.
+
+GET /api/catalog/figures/corriges/<slug>/<nom>.svg — figure SVG d'un corrigé
+(clé ``corriges/<slug>/figures/<nom>.svg``), même origine, en-têtes stricts.
 """
 
 from __future__ import annotations
 
 import logging
+from pathlib import Path
 
 from config.limitation import limiter_lecture
 from django.core.exceptions import ImproperlyConfigured
 from django.http import FileResponse, HttpResponse, HttpResponseRedirect, JsonResponse
 from django.urls import reverse
-from django.views.decorators.http import require_GET
+from django.views.decorators.http import require_GET, require_safe
 
 from .cles import reecrire_cle_plate
 from .document_store import (
@@ -168,3 +172,76 @@ def document_contenu(request, cle: str):
         cause = type(exc.__cause__).__name__ if exc.__cause__ else type(exc).__name__
         logger.warning("lecture document impossible (%s)", cause)
         return _erreur(502, "stockage indisponible")
+
+
+# --- Figures des corrigés -------------------------------------------------------------
+
+# Un SVG ouvert directement dans un onglet ne doit rien exécuter ni charger.
+CSP_FIGURE = "default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src data:"
+# Une journée en cache partagé, une semaine de service périmé pendant la revalidation.
+CACHE_FIGURE = "public, max-age=86400, stale-while-revalidate=604800"
+# Plafond de lecture : le contrôle de forme alerte dès 400 Ko.
+FIGURE_MAX_OCTETS = 2 * 1024 * 1024
+_DEMO_FIGURES = Path(__file__).resolve().parent / "fixtures" / "demo" / "figures"
+
+
+def _lire_figure(store, slug: str, nom: str) -> bytes:
+    from .corriges import cle_figure
+
+    try:
+        flux = store.ouvrir_binaire(cle_figure(slug, nom))
+    except DocumentIntrouvable:
+        # Démo versionnée (seed_demo, `make dev`) : servie sans passer par le store.
+        demo = _DEMO_FIGURES / slug / f"{nom}.svg"
+        if slug.startswith("demo_") and demo.is_file() and not demo.is_symlink():
+            return demo.read_bytes()[: FIGURE_MAX_OCTETS + 1]
+        raise
+    try:
+        return flux.read(FIGURE_MAX_OCTETS + 1)
+    finally:
+        flux.close()
+
+
+def _figure_introuvable() -> HttpResponse:
+    reponse = HttpResponse(
+        "figure introuvable", status=404, content_type="text/plain; charset=utf-8"
+    )
+    reponse["Cache-Control"] = "no-store"
+    reponse["X-Content-Type-Options"] = "nosniff"
+    return reponse
+
+
+@require_safe
+@limiter_lecture
+def figure_corrige(request, slug: str, fichier: str):
+    """GET /api/catalog/figures/corriges/<slug>/<nom>.svg — SVG d'un corrigé publié.
+
+    Slug et nom validés par regex stricte (``catalog.corriges``) : tout autre chemin
+    répond 404 sans ouvrir le stockage. Lit la clé ``corriges/<slug>/figures/<nom>.svg``
+    du store (disque local ou R2) et la renvoie telle quelle, même origine que le site.
+    """
+    from .corriges import nom_valide, slug_valide
+
+    nom = fichier[: -len(".svg")] if fichier.endswith(".svg") else ""
+    if not slug_valide(slug) or not nom_valide(nom):
+        return _figure_introuvable()
+    try:
+        contenu = _lire_figure(get_document_store(), slug, nom)
+    except (CleInvalide, DocumentIntrouvable):
+        return _figure_introuvable()
+    except ImproperlyConfigured:
+        logger.warning("stockage documents non configuré")
+        return _erreur(503, "stockage non configuré")
+    except StockageIndisponible as exc:
+        cause = type(exc.__cause__).__name__ if exc.__cause__ else type(exc).__name__
+        logger.warning("lecture figure impossible (%s)", cause)
+        return _erreur(502, "stockage indisponible")
+    if len(contenu) > FIGURE_MAX_OCTETS:
+        logger.warning("figure trop lourde : %s/%s", slug, nom)
+        return _erreur(413, "figure trop lourde")
+    reponse = HttpResponse(contenu, content_type="image/svg+xml")
+    reponse["X-Content-Type-Options"] = "nosniff"
+    reponse["Content-Security-Policy"] = CSP_FIGURE
+    reponse["Cache-Control"] = CACHE_FIGURE
+    reponse["Content-Length"] = str(len(contenu))
+    return _hors_index(reponse)
