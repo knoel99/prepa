@@ -341,7 +341,28 @@ CCINP MP Informatique, CCINP PSI SI, CCINP Français-philosophie), PDF relus pag
 
 ### Limites connues
 
-- Bilan du corpus 2026 en cours (compilation des 280 documents) : complété à la fin de l'export.
+Corpus 2026 (140 épreuves) : **280/280 PDF compilés**, 4 803 pages, 561 figures converties ;
+zéro « Missing $ », zéro image ou glyphe manquant, aucun débordement au-delà de 20 pt
+(`BILAN-PDF.md` sur la branche de données `corriges-pdf-2026`). Limites :
+
+- **Fautes de la source** : elles ne sont pas réparées par l'export. Une seule en 2026,
+  `agro-veto_tb_physique-chimie_2026` (`SO_4^{2-}_{(aq)}`, double indice, que KaTeX refuse
+  aussi) : le PDF sort, LaTeX ignore le second indice. La correction passe par le pipeline
+  des corrigés, puis on régénère.
+- **Tolérances de KaTeX réécrites** (rendu identique, Markdown intact) : `$x $`, `$…$2`,
+  `_\mathcal{C}`, `_\mathrm p`, `\mathrm{I_3^-}_{(aq)}`, mots accentués en formule
+  (`E_{consommée}` → `\text{consommée}`). Une autre tolérance de KaTeX non prévue sortirait en
+  erreur LaTeX dans le bilan : l'ajouter à `ajuster_formule`, pas au corrigé.
+- **Équations très longues** : réduites à la largeur de la ligne, donc en plus petit corps ;
+  les listes longues en ligne se coupent après les virgules, même à l'intérieur d'un ensemble.
+- **Largeurs de tableaux** estimées sur le nombre de caractères (racine carrée), sans
+  mesure du rendu : une colonne de formules peut rester un peu étroite.
+- **Schémas en texte** (` ```text `) : police à chasse fixe avec repli DejaVu pour les filets ;
+  un dessin plus large que la page est coupé à la ligne par listings.
+- **Source LaTeX publiée seule** : elle référence `figures/<slug>/<nom>.pdf`, qui ne part pas
+  sur R2. Pour recompiler, reprendre la branche de données (ou régénérer les PDF de figures).
+- **Durée** : environ 70 minutes pour les 280 documents sur 4 cœurs (latexmk, 2 ou 3 passes).
+  `--slug` pour une reprise ciblée, `--bilan-seul` pour refaire le bilan sans recompiler.
 
 Sources : collection *Annales des concours* (H&K), préface et corrigés E3A/Mines PSI 2013 ;
 éléments de correction UPSTI ; Education Endowment Foundation, *Improving Mathematics in Key
