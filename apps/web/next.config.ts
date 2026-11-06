@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 import { entetesSecurite } from "./src/lib/entetesSecurite.ts";
+import { CSP_FIGURE } from "./src/lib/figures.ts";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -20,7 +21,17 @@ const nextConfig: NextConfig = {
   // `src/proxy.ts` rétablit ce 308 pour tout chemin hors `/api`.
   skipTrailingSlashRedirect: true,
   async headers() {
-    return [{ source: "/:path*", headers: entetesSecurite() }];
+    return [
+      // Tout sauf les figures SVG des corrigés : leur CSP est plus stricte, et Next
+      // ne laisse pas une route remplacer un en-tête posé ici.
+      { source: "/((?!figures/corriges/).*)", headers: entetesSecurite() },
+      {
+        source: "/figures/corriges/:path*",
+        headers: entetesSecurite()
+          .filter((entete) => !entete.key.startsWith("Content-Security-Policy"))
+          .concat([{ key: "Content-Security-Policy", value: CSP_FIGURE }]),
+      },
+    ];
   },
 };
 
