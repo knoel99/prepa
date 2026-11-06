@@ -5,6 +5,15 @@ import { hrefPdfAnnale, type IdentiteEpreuve } from "@/lib/clePdf";
 import type { LienPdf } from "@/lib/affichageFiche";
 import { badgeVariante, hrefSignalerErreur, texteBadgeIa } from "@/lib/badgeCorrige";
 import { corrigeOuvert, hrefCorrige, libelleCorrige, modeAffichageCopies } from "@/lib/copiesAffichage";
+import {
+  LIBELLES_MODE,
+  MODES_CORRIGE,
+  aDesCorrigesPublies,
+  copiesOrigine,
+  corrigesPublies,
+  hrefModeCorrige,
+  modeCorrige,
+} from "@/lib/corriges";
 import { hrefDiscussions } from "@/lib/discussions";
 import { ongletDisponible, type Onglet, type StockDocuments } from "@/lib/onglets";
 import type { SessionPublique } from "@/lib/session";
@@ -88,6 +97,7 @@ export function EpreuveTabs({
   actif,
   vue,
   corrige,
+  mode,
   nbFils = null,
   discussions = null,
   session = null,
@@ -107,6 +117,8 @@ export function EpreuveTabs({
   vue: VueDocument;
   /** Stem demandé (`?corrige=`). */
   corrige?: string;
+  /** Mode du corrigé publié demandé (`?mode=brut|guide`). */
+  mode?: string;
   /** Nombre de fils de l'épreuve, affiché dans l'onglet. Null : inconnu (API muette). */
   nbFils?: number | null;
   /** Panneau Discussions quand `?doc=discussions` est demandé, sinon null. */
@@ -119,27 +131,40 @@ export function EpreuveTabs({
   const discussionsOuvertes = discussions !== null && discussions !== undefined;
   const dispo = ongletDisponible(sujetUrl, rapportUrl, copies, stock, copiesCommentees);
   const modeCopies = modeAffichageCopies(copiesCommentees.length);
+  // Corrigés brut / guidé publiés : un onglet Corrigé à deux modes, séparé de
+  // l'onglet Copie IA. Sinon, l'affichage historique (un onglet « Corrigés »).
+  const publies = aDesCorrigesPublies(copies);
+  const origine = publies ? copiesOrigine(copies) : copies;
   const voirCopie = dispo.copie || dispo.corrige;
-  const onglets = (
-    [
-      ["sujet", "Sujet", dispo.sujet, `/epreuves/${slug}?doc=sujet`],
-      ["rapport", "Rapport", dispo.rapport, `/epreuves/${slug}?doc=rapport`],
-      [
-        "copie",
-        "Corrigés",
-        voirCopie,
-        dispo.copie ? `/epreuves/${slug}?doc=copie` : `/epreuves/${slug}?doc=corrige`,
-      ],
-    ] as const
-  ).filter(([, , present]) => present);
+  const onglets: [Onglet, string, boolean, string][] = (
+    publies
+      ? [
+          ["sujet", "Sujet", dispo.sujet, `/epreuves/${slug}?doc=sujet`],
+          ["rapport", "Rapport", dispo.rapport, `/epreuves/${slug}?doc=rapport`],
+          ["corrige", "Corrigé", dispo.corrige, `/epreuves/${slug}?doc=corrige`],
+          ["copie", "Copie IA", dispo.copie, `/epreuves/${slug}?doc=copie`],
+        ]
+      : [
+          ["sujet", "Sujet", dispo.sujet, `/epreuves/${slug}?doc=sujet`],
+          ["rapport", "Rapport", dispo.rapport, `/epreuves/${slug}?doc=rapport`],
+          [
+            "copie",
+            "Corrigés",
+            voirCopie,
+            dispo.copie ? `/epreuves/${slug}?doc=copie` : `/epreuves/${slug}?doc=corrige`,
+          ],
+        ]
+  ).filter(([, , present]) => present) as [Onglet, string, boolean, string][];
   const libelleDiscussions = nbFils ? `Discussions ${nbFils}` : "Discussions";
 
-  const sectionCopie = !discussionsOuvertes && (actif === "copie" || actif === "corrige");
-  const aucunChoisi =
-    !discussionsOuvertes && !onglets.some(([id]) => (id === "copie" ? sectionCopie : actif === id));
+  const sectionCorrige = !discussionsOuvertes && publies && actif === "corrige";
+  const sectionCopie =
+    !discussionsOuvertes && (actif === "copie" || (!publies && actif === "corrige"));
+  const ongletChoisi = (id: Onglet) => (id === "copie" ? sectionCopie : actif === id);
+  const aucunChoisi = !discussionsOuvertes && !onglets.some(([id]) => ongletChoisi(id));
   const href = (id: Onglet) => `/epreuves/${slug}?doc=${id}`;
   const connecte = session !== null;
-  const aUnCorrige = copies.some((copie) => copie.avec_rapport_jury && copie.contenu.trim());
+  const aUnCorrige = origine.some((copie) => copie.avec_rapport_jury && copie.contenu.trim());
   const pdfStock: LienPdf | null = stock.copiePdf
     ? { href: hrefDocument(`copies/${slug}.pdf`), label: "Ouvrir le PDF de la copie" }
     : null;
@@ -148,7 +173,7 @@ export function EpreuveTabs({
     <div className="mt-5">
       <OngletsClavier>
         {onglets.map(([id, label, , lien], index) => {
-          const choisi = !discussionsOuvertes && (id === "copie" ? sectionCopie : actif === id);
+          const choisi = !discussionsOuvertes && ongletChoisi(id);
           // Sans onglet choisi, le premier reste atteignable au clavier.
           const atteignable = choisi || (index === 0 && aucunChoisi);
           return (
@@ -183,6 +208,12 @@ export function EpreuveTabs({
         <p className="texte-aide mt-6">Aucun document pour cette épreuve.</p>
       ) : (
       <div role="tabpanel" className="pt-4" data-doc={sectionCopie ? "copie" : actif}>
+        {sectionCorrige && (
+          <>
+            <CorrigesPublies slug={slug} copies={copies} demande={mode} vue={vue} connecte={connecte} />
+            <DemandeAide slug={slug} cible="corrige" active={aideActive} connecte={connecte} />
+          </>
+        )}
         {actif === "sujet" && (
           <>
             <DocumentOuPdf
@@ -227,7 +258,7 @@ export function EpreuveTabs({
         {sectionCopie && (
           <PanneauValidation
             slug={slug}
-            copies={copies.map(({ id, avec_rapport_jury, validation }) => ({
+            copies={origine.map(({ id, avec_rapport_jury, validation }) => ({
               id,
               avec_rapport_jury,
               validation,
@@ -239,7 +270,7 @@ export function EpreuveTabs({
           <VarianteDirecte
             slug={slug}
             variante={copiesCommentees[0]}
-            copies={copies}
+            copies={origine}
             baseHref={href("copie")}
             vue={vue}
             connecte={session !== null}
@@ -248,7 +279,7 @@ export function EpreuveTabs({
         {sectionCopie && modeCopies === "liste" && (
           <ListeVariantes
             slug={slug}
-            copies={copies}
+            copies={origine}
             copiesCommentees={copiesCommentees}
             demandee={corrige}
             vue={vue}
@@ -258,7 +289,7 @@ export function EpreuveTabs({
         {sectionCopie && modeCopies === "aucune" && (
           <CopiesSansCle
             slug={slug}
-            copies={copies}
+            copies={origine}
             texteStocke={texteStocke}
             pdf={pdfStock}
             demandee={corrige}
@@ -273,6 +304,78 @@ export function EpreuveTabs({
       </div>
       )}
     </div>
+  );
+}
+
+/** Phrase d'usage sous la bascule (docs/CORRIGES.md, « Pourquoi deux corrigés »). */
+const USAGE_MODE = {
+  brut: "Réponses complètes dans la numérotation du sujet : pour vérifier et s'autocorriger.",
+  guide:
+    "Cherchez d'abord seul. En cas de blocage, ouvrez une indication, réessayez, puis seulement la solution.",
+} as const;
+
+/**
+ * Onglet Corrigé à deux modes : bascule segmentée Brut | Guidé
+ * (`?doc=corrige&mode=brut|guide`, `brut` par défaut). Un mode absent
+ * reste affiché, désactivé, et la page montre l'autre.
+ */
+function CorrigesPublies({
+  slug,
+  copies,
+  demande,
+  vue,
+  connecte,
+}: {
+  slug: string;
+  copies: CopieDetail[];
+  demande: string | undefined;
+  vue: VueDocument;
+  connecte: boolean;
+}) {
+  const dispo = corrigesPublies(copies);
+  const mode = modeCorrige(demande, dispo);
+  if (!mode) return null;
+  const choisi = dispo[mode]!;
+  return (
+    <>
+      <div className="bascule-corrige">
+        <div className="selecteur" role="group" aria-label="Type de corrigé">
+          {MODES_CORRIGE.map((m) =>
+            dispo[m] ? (
+              <Link
+                key={m}
+                href={hrefModeCorrige(slug, m)}
+                aria-current={m === mode ? "page" : undefined}
+                className="selecteur__option"
+              >
+                {LIBELLES_MODE[m]}
+              </Link>
+            ) : (
+              <span
+                key={m}
+                aria-disabled="true"
+                className="selecteur__option selecteur__option--absent"
+                title="Pas encore publié pour cette épreuve"
+              >
+                {LIBELLES_MODE[m]}
+              </span>
+            ),
+          )}
+        </div>
+        <p className="bascule-corrige__usage">{USAGE_MODE[mode]}</p>
+      </div>
+      <DocumentOuPdf
+        key={mode}
+        corps={choisi.contenu}
+        pdf={null}
+        baseHref={hrefModeCorrige(slug, mode)}
+        vue={vue}
+        slug={slug}
+        connecte={connecte}
+        guide={mode === "guide"}
+        entete={enteteCorrige(slug, texteBadgeIa(choisi))}
+      />
+    </>
   );
 }
 

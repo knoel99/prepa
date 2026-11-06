@@ -89,7 +89,8 @@ class FicheMarkdownTests(AvecFront, TestCase):
         self.assertNotIn("annales/${ep.slug}/sujet.md", source)
         self.assertNotIn("annales/${slug}/sujet.md", onglets)
         # Chaque section passe par DocumentOuPdf, qui pose OptionsAffichage avec ou sans texte.
-        self.assertEqual(onglets.count("<DocumentOuPdf"), 6)
+        # Sections historiques (6) et le corrigé brut | guidé (1).
+        self.assertEqual(onglets.count("<DocumentOuPdf"), 7)
         self.assertEqual(panneau.count("<OptionsAffichage"), 2)
         self.assertIn("liensAffichage", affichage)
         self.assertNotIn("generate_presigned_url", affichage)

@@ -47,9 +47,18 @@ export function descriptionEpreuve(ep: {
 
 /** Présence des onglets à partir de la liste (sans le corps des copies). */
 export function dispoListe(ep: EpreuveList): Record<Onglet, boolean> {
-  const copieBase = ep.nb_copies > (ep.has_corrige ? 1 : 0);
   const copieStock = ep.has_copie_markdown || ep.has_copie_pdf;
   const enregistrees = ep.copies_commentees.length > 0;
+  if (ep.has_corrige_brut || ep.has_corrige_guide) {
+    // `nb_copies` ne compte alors que les copies d'origine (`nature=copie`).
+    return {
+      sujet: Boolean(ep.sujet_url) || ep.has_sujet_markdown || ep.has_sujet_pdf,
+      rapport: Boolean(ep.rapport_url) || ep.has_rapport_markdown || ep.has_rapport_pdf,
+      corrige: true,
+      copie: ep.nb_copies > 0 || enregistrees || copieStock,
+    };
+  }
+  const copieBase = ep.nb_copies > (ep.has_corrige ? 1 : 0);
   return {
     sujet: Boolean(ep.sujet_url) || ep.has_sujet_markdown || ep.has_sujet_pdf,
     rapport: Boolean(ep.rapport_url) || ep.has_rapport_markdown || ep.has_rapport_pdf,
