@@ -10,10 +10,11 @@
 \usepackage{fontspec}
 \usepackage[math-style=TeX,bold-style=TeX]{unicode-math}
 % Repli pour les glyphes absents de Latin Modern (indices et exposants Unicode,
-% flèches, filets des schémas en texte, symboles) : DejaVu.
+% flèches, filets des schémas en texte, symboles) : DejaVu, puis Latin Modern Math
+% (ℓ, lettres mathématiques Unicode des légendes).
 \directlua{
-  luaotfload.add_fallback("repliTexte", {"DejaVuSerif:mode=harf;", "DejaVuSans:mode=harf;"})
-  luaotfload.add_fallback("repliMono", {"DejaVuSansMono:mode=harf;", "DejaVuSans:mode=harf;"})
+  luaotfload.add_fallback("repliTexte", {"DejaVuSerif:mode=harf;", "DejaVuSans:mode=harf;", "file:latinmodern-math.otf:mode=harf;"})
+  luaotfload.add_fallback("repliMono", {"DejaVuSansMono:mode=harf;", "DejaVuSans:mode=harf;", "file:latinmodern-math.otf:mode=harf;"})
 }
 \setmainfont{Latin Modern Roman}[RawFeature={fallback=repliTexte}]
 \setsansfont{Latin Modern Sans}[RawFeature={fallback=repliTexte}]

@@ -288,3 +288,11 @@ def test_couper_listes_longues_seulement():
 def test_normalisation_applique_les_ajustements():
     assert normaliser_maths(r"$\delta_\mathcal{C}$") == r"\(\delta_{\mathcal{C}}\)"
     assert normaliser_maths("$$x_\\mathbb{R}$$") == "$$x_{\\mathbb{R}}$$"
+
+
+def test_accents_en_texte():
+    from bellecopie.export.corriges_latex import accents_en_texte
+
+    assert accents_en_texte(r"E_{consommée}=\alpha") == r"E_{\text{consommée}}=\alpha"
+    assert accents_en_texte(r"x_{max}") == r"x_{max}"
+    assert normaliser_maths("$D_{bâti}$") == r"\(D_{\text{bâti}}\)"

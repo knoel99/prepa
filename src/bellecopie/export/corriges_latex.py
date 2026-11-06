@@ -174,6 +174,23 @@ def proteger_indices(formule: str) -> str:
     return resultat if resultat == formule else proteger_indices(resultat)
 
 
+_MOT_ACCENTUE = re.compile(r"(?<![\\A-Za-z])[A-Za-zÀ-ÖØ-öø-ÿœŒ]*[À-ÖØ-öø-ÿœŒ][A-Za-zÀ-ÖØ-öø-ÿœŒ]*")
+
+
+def accents_en_texte(formule: str) -> str:
+    """Mot accentué dans une formule (`E_{consommée}`) → `\\text{consommée}`.
+
+    KaTeX affiche ces lettres en police de texte ; en mode mathématique LaTeX, elles
+    n'existent pas dans la police (glyphe perdu). Un `\\text{…}` redondant est sans effet.
+    """
+    return _MOT_ACCENTUE.sub(lambda m: "\\text{" + m.group(0) + "}", formule)
+
+
+def ajuster_formule(formule: str) -> str:
+    """Ajustements communes aux maths en ligne et hors texte (rendu inchangé)."""
+    return accents_en_texte(proteger_indices(formule))
+
+
 def couper_listes(formule: str, seuil: int = 60) -> str:
     """Longue formule en ligne : coupure permise après les virgules de premier niveau.
 
@@ -234,7 +251,7 @@ def _normaliser_paragraphe(texte: str) -> str:
                 if fin < 0:
                     sortie.append(texte[i:])
                     break
-                sortie.append("$$" + proteger_indices(texte[i + 2 : fin]) + "$$")
+                sortie.append("$$" + ajuster_formule(texte[i + 2 : fin]) + "$$")
                 i = fin + 2
                 continue
             # Dollar simple : chercher le prochain `$` simple non échappé.
@@ -256,7 +273,7 @@ def _normaliser_paragraphe(texte: str) -> str:
             if coeur.endswith("\\"):
                 coeur += " "
             if coeur:
-                sortie.append("\\(" + couper_listes(couper_mathrm(proteger_indices(coeur))) + "\\)")
+                sortie.append("\\(" + couper_listes(couper_mathrm(ajuster_formule(coeur))) + "\\)")
             else:
                 sortie.append(texte[i : j + 1])
             i = j + 1
@@ -392,6 +409,7 @@ class Diagnostic:
             self.pages > 0
             and not self.missing_dollar
             and not self.images_manquantes
+            and not self.caracteres_manquants
             and not self.erreurs
             and not self.overfull_au_dela()
         )
@@ -448,6 +466,8 @@ def _remarques(r: Resultat | None) -> list[str]:
         rem.append(f"{r.nature} : {d.missing_dollar} « Missing $ »")
     if d.images_manquantes:
         rem.append(f"{r.nature} : image(s) manquante(s) {', '.join(d.images_manquantes)}")
+    if d.caracteres_manquants:
+        rem.append(f"{r.nature} : glyphe(s) absent(s) {' '.join(d.caracteres_manquants)}")
     grands = d.overfull_au_dela()
     if grands:
         rem.append(f"{r.nature} : {len(grands)} débordement(s) > 20 pt (max {max(grands):.0f} pt)")
@@ -468,7 +488,7 @@ def bilan_markdown(resultats: list[Resultat], titre: str = "Bilan de l'export PD
         f"# {titre}",
         "",
         f"{reussis}/{total} documents compilés, dont {propres} sans avertissement bloquant "
-        "(zéro « Missing $ », zéro image manquante, aucun débordement > 20 pt).",
+        "(zéro « Missing $ », zéro image ni glyphe manquant, aucun débordement > 20 pt).",
         "",
         "| slug | brut | guidé | pages | remarques |",
         "|---|---|---|---|---|",
