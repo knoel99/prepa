@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img" aria-labelledby="titre">
+  <title id="titre">Projection orthogonale de x sur le plan F</title>
+  <defs>
+    <marker id="fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/>
+    </marker>
+    <marker id="fleche-rouge" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9b2c2c"/>
+    </marker>
+  </defs>
+  <rect width="480" height="300" fill="#ffffff"/>
+  <!-- Plan F en perspective -->
+  <polygon points="40,230 300,260 450,180 190,150" fill="#e8eef7" stroke="#5b6b82" stroke-width="1.5"/>
+  <text x="410" y="215" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="22" fill="#334155">F</text>
+  <!-- Vecteurs générateurs -->
+  <line x1="150" y1="205" x2="240" y2="215" stroke="#5b6b82" stroke-width="2" marker-end="url(#fleche)"/>
+  <text x="225" y="235" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="17" fill="#334155">v<tspan font-size="12" dy="4">1</tspan></text>
+  <line x1="150" y1="205" x2="205" y2="172" stroke="#5b6b82" stroke-width="2" marker-end="url(#fleche)"/>
+  <text x="168" y="168" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="17" fill="#334155">v<tspan font-size="12" dy="4">2</tspan></text>
+  <!-- x, son projeté et h -->
+  <line x1="150" y1="205" x2="320" y2="45" stroke="#1f2937" stroke-width="2.5" marker-end="url(#fleche)"/>
+  <text x="300" y="38" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" font-size="20" fill="#1f2937">x</text>
+  <line x1="150" y1="205" x2="320" y2="200" stroke="#1f2937" stroke-width="2.5" marker-end="url(#fleche)"/>
+  <text x="300" y="228" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="17" fill="#1f2937">p<tspan font-size="12" dy="4">F</tspan><tspan dy="-4">(x)</tspan></text>
+  <line x1="320" y1="200" x2="320" y2="50" stroke="#9b2c2c" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#fleche-rouge)"/>
+  <text x="330" y="125" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="17" fill="#9b2c2c">h = x − p<tspan font-size="12" dy="4">F</tspan><tspan dy="-4">(x)</tspan></text>
+  <!-- Angle droit -->
+  <polyline points="320,186 334,186 334,199" fill="none" stroke="#9b2c2c" stroke-width="1.5"/>
+  <circle cx="150" cy="205" r="3" fill="#1f2937"/>
+  <text x="128" y="200" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#1f2937">0</text>
+</svg>

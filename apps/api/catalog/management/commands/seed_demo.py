@@ -4,6 +4,12 @@ Rend le site démontrable sans corpus ni clé API : deux épreuves fictives « D
 avec un corrigé et une copie IA (seul contenu hébergé), plus un corrigé brut et un
 corrigé guidé (`nature`, docs/CORRIGES.md) pour Maths A. Idempotent.
 
+Les corrigés de démo portent une figure SVG versionnée
+(`fixtures/demo/figures/<slug>/<nom>.svg`) : leurs liens relatifs passent par
+`catalog.corriges.reecrire_figures`, comme à l'ingestion, et la vue figure sert ce
+fichier pour les slugs `demo_…` quand le store n'en a pas. `make dev` montre donc
+la fonctionnalité de bout en bout.
+
     python manage.py seed_demo
 """
 
@@ -14,6 +20,7 @@ from pathlib import Path
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
+from catalog.corriges import reecrire_figures
 from catalog.models import ExamContext, GeneratedCopy, NatureCopie
 
 FIXTURES = Path(__file__).resolve().parents[2] / "fixtures" / "demo"
@@ -94,7 +101,9 @@ class Command(BaseCommand):
                     nature=nature,
                     defaults=dict(
                         model="demo",
-                        contenu=(FIXTURES / nom).read_text(encoding="utf-8"),
+                        contenu=reecrire_figures(
+                            (FIXTURES / nom).read_text(encoding="utf-8"), spec["slug"]
+                        ).contenu,
                         analyse=analyse,
                         avec_rapport_jury=False,
                         meta={"demo": True},
