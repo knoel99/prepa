@@ -3,7 +3,10 @@ import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
 import {
+  ATTRIBUT_BARRE_SELECTION,
+  EVENEMENT_VIDER_SELECTION,
   SELECTION_VIDE,
+  effacerDepuisDocument,
   gestePointeur,
   ignorerClicPourTexte,
   messageSelection,
@@ -153,5 +156,35 @@ describe("sélection de blocs", () => {
     assert.match(css, /--color-sanguine:\s*#6b2d2d;/);
     assert.equal(/margin|padding|width/.test(regle), false);
     assert.match(css, /@media \(hover: hover\) \{\s*\n\s*\.copie-prose \[data-bloc\]:hover/);
+  });
+  it("un clic ou Échap hors de la copie et de la barre efface la sélection", () => {
+    const article = { nom: "article" } as unknown as EventTarget;
+    const barre = { hasAttribute: (nom: string) => nom === ATTRIBUT_BARRE_SELECTION } as unknown as EventTarget;
+    const ailleurs = { hasAttribute: () => false } as unknown as EventTarget;
+    const doc = {} as EventTarget;
+    // Marge, en-tête, sommaire : la barre se ferme.
+    assert.equal(effacerDepuisDocument([ailleurs, doc], article, { selection: 2 }), true);
+    // Dans la copie : l'article gère lui-même le clic.
+    assert.equal(effacerDepuisDocument([ailleurs, article, doc], article, { selection: 2 }), false);
+    // Dans la barre (bouton retiré entre-temps par React : le chemin est figé à l'envoi).
+    assert.equal(effacerDepuisDocument([ailleurs, barre, doc], article, { selection: 2 }), false);
+    // Rien de choisi, clic secondaire ou modifié : rien à faire.
+    assert.equal(effacerDepuisDocument([ailleurs], article, { selection: 0 }), false);
+    assert.equal(effacerDepuisDocument([ailleurs], article, { selection: 1, bouton: 2 }), false);
+    assert.equal(effacerDepuisDocument([ailleurs], article, { selection: 1, modifie: true }), false);
+  });
+
+  it("la barre a un bouton Fermer, écoute Échap et branche le vidage", () => {
+    const barre = readFileSync(new URL("../components/QuestionBlocs.tsx", import.meta.url), "utf8");
+    assert.match(barre, /className="question-bloc__fermer"/);
+    assert.match(barre, /aria-label="Fermer et désélectionner"/);
+    assert.match(barre, /\[ATTRIBUT_BARRE_SELECTION\]/);
+    assert.match(barre, /new CustomEvent\(EVENEMENT_VIDER_SELECTION\)/);
+    assert.match(barre, /onKeyDown=\{surTouche\}/);
+    const source = readFileSync(new URL("./selectionBlocs.ts", import.meta.url), "utf8");
+    assert.match(source, /article\.addEventListener\(EVENEMENT_VIDER_SELECTION/);
+    assert.match(source, /document\.addEventListener\("click", surClicDocument\)/);
+    assert.match(source, /document\.removeEventListener\("click", surClicDocument\)/);
+    assert.equal(EVENEMENT_VIDER_SELECTION, "bellecopie:vider-selection");
   });
 });
