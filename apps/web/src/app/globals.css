@@ -1959,10 +1959,42 @@ td.catalogue__annee {
 }
 
 .question-bloc__cadre {
+  position: relative;
   box-sizing: border-box;
   width: min(48rem, 100%);
   margin-inline: auto;
   padding-inline: 1rem;
+}
+
+/* Bouton « Fermer » : coin haut droit de la barre, hors du flux des actions. */
+.question-bloc__fermer {
+  position: absolute;
+  top: -0.35rem;
+  right: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  padding: 0;
+  color: var(--color-gris);
+  font: inherit;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.question-bloc__fermer:hover {
+  background: var(--color-sanguine-doux);
+  color: var(--color-encre);
+}
+
+.question-bloc__fermer:focus-visible {
+  outline: 2px solid var(--color-sanguine);
+  outline-offset: 2px;
 }
 
 @media (min-width: 640px) {
@@ -1991,6 +2023,8 @@ td.catalogue__annee {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+  /* Place du bouton « Fermer ». */
+  padding-right: 2.75rem;
 }
 
 .question-bloc__boutons {

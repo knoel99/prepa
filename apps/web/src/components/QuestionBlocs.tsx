@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useEffect, useId, useRef, useState, type RefObject } from "react";
+import { useActionState, useEffect, useId, useRef, useState, type KeyboardEvent, type RefObject } from "react";
 import { createPortal } from "react-dom";
 
 import {
@@ -14,7 +14,13 @@ import {
 import { contenuDesBlocs, type LignesBloc } from "@/lib/editionHumaine";
 import { ancreDeLaSelection, libelleBlocs, type RepereBloc } from "@/lib/questionBlocs";
 import { type EtatRedaction } from "@/lib/redactionIa";
-import { EVENEMENT_SELECTION_BLOCS, blocsSelectionnes, type DetailSelectionBlocs } from "@/lib/selectionBlocs";
+import {
+  ATTRIBUT_BARRE_SELECTION,
+  EVENEMENT_SELECTION_BLOCS,
+  EVENEMENT_VIDER_SELECTION,
+  blocsSelectionnes,
+  type DetailSelectionBlocs,
+} from "@/lib/selectionBlocs";
 
 /**
  * Barre des blocs sélectionnés.
@@ -149,11 +155,27 @@ export function QuestionBlocs({
     setPanneau("ia");
   };
   const occupe = iaEnCours || depotEnCours;
+  /** Désélectionne tout : la barre disparaît, le foyer revient à la copie. */
+  const fermer = () => {
+    const article = articleRef.current;
+    if (!article) return;
+    article.dispatchEvent(new CustomEvent(EVENEMENT_VIDER_SELECTION));
+    article.querySelector<HTMLElement>('[data-bloc][tabindex="0"]')?.focus({ preventScroll: true });
+  };
+  const surTouche = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== "Escape") return;
+    // Échap ferme d'abord le panneau ouvert, puis, au second appui, la barre.
+    event.preventDefault();
+    if (panneau !== null) setPanneau(null);
+    else fermer();
+  };
   const barre = (
       <div
         className={panneau === "ia" ? "question-bloc question-bloc--chat" : "question-bloc"}
         role="region"
         aria-label="Actions sur les blocs sélectionnés"
+        {...{ [ATTRIBUT_BARRE_SELECTION]: "" }}
+        onKeyDown={surTouche}
       >
         <div className="question-bloc__cadre">
           <div className="question-bloc__ligne">
@@ -163,6 +185,15 @@ export function QuestionBlocs({
               </span>
               <span className="question-bloc__meta">{libelle}</span>
             </p>
+            <button
+              type="button"
+              className="question-bloc__fermer"
+              onClick={fermer}
+              aria-label="Fermer et désélectionner"
+              title="Fermer (Échap)"
+            >
+              <span aria-hidden="true">×</span>
+            </button>
             {connecte && panneau === null ? (
               <div className="question-bloc__boutons">
                 <button

@@ -9,7 +9,8 @@
  * - cmd/ctrl+maj+clic — ajoute la plage ;
  * - au doigt, un appui long équivaut au cmd+clic ;
  * - flèches — déplacent le bloc actif ; maj+flèche étend la plage ;
- * - Échap, ou un clic dans la marge — efface.
+ * - Échap (où que soit le foyer), un clic hors de la copie et de la barre,
+ *   ou le bouton « Fermer » de la barre — efface.
  *
  * Un lien « Commenter » (ou tout lien autre que l'ancre du titre) garde
  * son comportement. Glisser pour sélectionner du texte ne change pas
@@ -38,6 +39,33 @@
  */
 
 export const EVENEMENT_SELECTION_BLOCS = "bellecopie:selection-blocs";
+
+/** À envoyer sur l'article pour tout désélectionner (bouton « Fermer » de la barre). */
+export const EVENEMENT_VIDER_SELECTION = "bellecopie:vider-selection";
+
+/** Posé sur la barre des blocs (portée dans `body`) : un clic dedans garde la sélection. */
+export const ATTRIBUT_BARRE_SELECTION = "data-barre-selection";
+
+/**
+ * Un clic ou un Échap reçu par le document (hors de l'article) efface-t-il la sélection ?
+ * Non s'il vient de la barre, si rien n'est choisi, ou pour un clic modifié/secondaire.
+ * `chemin` est `composedPath()` : figé à l'envoi, il reste juste quand React retire le
+ * bouton cliqué (« Poser une question », « Annuler ») avant que le clic n'atteigne le document.
+ */
+export function effacerDepuisDocument(
+  chemin: readonly EventTarget[],
+  article: EventTarget,
+  ev: { selection: number; bouton?: number; modifie?: boolean },
+): boolean {
+  if (ev.selection === 0) return false;
+  if ((ev.bouton ?? 0) !== 0 || ev.modifie) return false;
+  for (const noeud of chemin) {
+    if (noeud === article) return false;
+    const el = noeud as { hasAttribute?: (nom: string) => boolean };
+    if (typeof el.hasAttribute === "function" && el.hasAttribute(ATTRIBUT_BARRE_SELECTION)) return false;
+  }
+  return true;
+}
 
 export type DetailSelectionBlocs = {
   /** Valeurs `data-bloc`, ordre du document. */
@@ -492,7 +520,32 @@ export function brancherSelectionBlocs(article: HTMLElement, options: OptionsBra
     );
   };
 
+  const vider = () => appliquer(reduireSelection(etat, ordreBlocs(article), { type: "vider" }), true);
+
+  const surVider = () => vider();
+
+  /** Clic n'importe où hors de la copie et de la barre : la barre se ferme. */
+  const surClicDocument = (e: MouseEvent) => {
+    const modifie = e.shiftKey || e.metaKey || e.ctrlKey || e.altKey;
+    if (!effacerDepuisDocument(e.composedPath(), article, { selection: etat.ids.length, bouton: e.button, modifie })) {
+      return;
+    }
+    vider();
+  };
+
+  /** Échap hors de l'article (foyer sur la page, un lien, la barre sans panneau ouvert). */
+  const surClavierDocument = (e: KeyboardEvent) => {
+    if (e.key !== "Escape" || e.defaultPrevented) return;
+    if (!effacerDepuisDocument(e.composedPath(), article, { selection: etat.ids.length })) return;
+    const cible = e.target instanceof Element ? e.target : null;
+    if (cible?.closest("input, textarea, select, [contenteditable='true'], dialog")) return;
+    vider();
+  };
+
   peindre(etat);
+  article.addEventListener(EVENEMENT_VIDER_SELECTION, surVider);
+  document.addEventListener("click", surClicDocument);
+  document.addEventListener("keydown", surClavierDocument);
   article.addEventListener("pointerdown", surPointeurBas);
   article.addEventListener("pointermove", surPointeurBouge);
   article.addEventListener("pointerup", surPointeurHaut);
@@ -503,6 +556,9 @@ export function brancherSelectionBlocs(article: HTMLElement, options: OptionsBra
 
   return () => {
     annulerAppui();
+    article.removeEventListener(EVENEMENT_VIDER_SELECTION, surVider);
+    document.removeEventListener("click", surClicDocument);
+    document.removeEventListener("keydown", surClavierDocument);
     article.removeEventListener("pointerdown", surPointeurBas);
     article.removeEventListener("pointermove", surPointeurBouge);
     article.removeEventListener("pointerup", surPointeurHaut);
