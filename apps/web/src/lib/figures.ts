@@ -5,7 +5,7 @@
  * Mêmes motifs que `catalog.corriges` côté API.
  */
 
-const SLUG = /^[a-z0-9]+(?:[._-][a-z0-9]+)*$/;
+const SLUG = /^[a-z0-9]+(?:(?:[._]|-+)[a-z0-9]+)*$/;
 const NOM = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export const CSP_FIGURE = "default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src data:";

@@ -26,8 +26,9 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 # Slug canonique (bellecopie.corpus.index.slug) : minuscules ASCII, chiffres, `_ - .`
-# entre deux caractères alphanumériques. Jamais `..` ni séparateur en tête/fin.
-MOTIF_SLUG = r"[a-z0-9]+(?:[._-][a-z0-9]+)*"
+# entre deux caractères alphanumériques. Les tirets peuvent se suivre (« physique-b---chimie »,
+# issu de « Physique B - Chimie ») ; jamais `..`, `__` ni séparateur en tête/fin.
+MOTIF_SLUG = r"[a-z0-9]+(?:(?:[._]|-+)[a-z0-9]+)*"
 # Nom de figure : kebab-case ASCII (`q12-circuit-rlc`).
 MOTIF_NOM = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 

@@ -96,8 +96,10 @@ describe("route des figures : validation", () => {
   it("accepte le contrat, refuse le reste", async () => {
     const { figureValide, cheminApiFigure } = await import("./figures.ts");
     assert.equal(figureValide("centrale-supelec_mp-mpi_maths-1_2026", "q12-circuit-rlc.svg"), "q12-circuit-rlc");
+    assert.equal(figureValide("banque-pt_pt_physique-b---chimie_2026", "q1.svg"), "q1");
     for (const [slug, fichier] of [
       ["a..b", "a.svg"],
+      ["a-", "a.svg"],
       ["A_b", "a.svg"],
       ["ok_2026", "Q1.svg"],
       ["ok_2026", "q_1.svg"],

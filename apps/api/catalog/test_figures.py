@@ -88,9 +88,14 @@ class ReecritureTests(TestCase):
             reecrire_figures("x", "../etc")
 
     def test_validateurs_et_cles(self):
-        for ok in (SLUG_DEMO, COMPOSITE, "x-ens_mp_maths-a_2024"):
+        for ok in (
+            SLUG_DEMO,
+            COMPOSITE,
+            "x-ens_mp_maths-a_2024",
+            "banque-pt_pt_physique-b---chimie_2026",
+        ):
             self.assertTrue(slug_valide(ok), ok)
-        for ko in ("", "A_b", "a..b", "-a", "a/b", "a_", "é", "a" * 121):
+        for ko in ("", "A_b", "a..b", "a__b", "-a", "a-", "a/b", "a_", "é", "a" * 121):
             self.assertFalse(slug_valide(ko), ko)
         for ok in ("q12-circuit-rlc", "a", "fig1"):
             self.assertTrue(nom_valide(ok), ok)
