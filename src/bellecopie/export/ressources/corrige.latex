@@ -8,7 +8,8 @@
 \ifLuaTeX\else\errmessage{Ce document se compile avec lualatex}\fi
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage{fontspec}
-\usepackage[math-style=TeX,bold-style=TeX]{unicode-math}
+% mathrm=sym : \mathrm prend ses glyphes dans la police mathématique (ℓ, μ, Ω), comme KaTeX.
+\usepackage[math-style=TeX,bold-style=TeX,mathrm=sym]{unicode-math}
 % Repli pour les glyphes absents de Latin Modern (indices et exposants Unicode,
 % flèches, filets des schémas en texte, symboles) : DejaVu, puis Latin Modern Math
 % (ℓ, lettres mathématiques Unicode des légendes).
