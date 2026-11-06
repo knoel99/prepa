@@ -2876,3 +2876,65 @@ td.catalogue__annee {
   margin-top: 0.25rem;
 }
 
+
+/*
+ * Figures des corrigés (docs/CORRIGES.md, « Figures », `lib/figuresCorrige.ts`).
+ * Carte à fond blanc dans les deux thèmes : les SVG sont dessinés pour un fond
+ * clair. Pleine largeur utile, jamais de débordement horizontal au téléphone.
+ */
+:root {
+  --figure-carte-fond: #ffffff;
+  --figure-carte-filet: var(--color-filet);
+  --figure-legende: var(--color-encre-douce);
+}
+
+[data-theme="dark"] {
+  --figure-carte-fond: #ffffff;
+  --figure-carte-filet: #3a3d42;
+  --figure-legende: #c9c9c9;
+}
+
+.copie-prose figure.figure-corrige {
+  margin: 1.75rem 0;
+  max-width: 100%;
+}
+
+.copie-prose .figure-corrige__carte {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.9rem;
+  background: var(--figure-carte-fond);
+  border: 1px solid var(--figure-carte-filet);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.copie-prose .figure-corrige__image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.copie-prose .figure-corrige__legende {
+  margin-top: 0.5rem;
+  color: var(--figure-legende);
+  font-size: 0.9em;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.copie-prose .figure-corrige__agrandir {
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-size: 0.85em;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 639.98px) {
+  .copie-prose .figure-corrige__carte {
+    padding: 0.5rem;
+  }
+}
