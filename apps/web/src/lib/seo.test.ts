@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
+import { MARQUE } from "./marque.ts";
 import { DESCRIPTION_CATALOGUE, DESCRIPTION_SITE, IMAGE_ACCUEIL_META, metaPage } from "./seo.ts";
 
 describe("balises de partage", () => {
@@ -14,9 +15,9 @@ describe("balises de partage", () => {
     });
     assert.equal(
       meta.alternates?.canonical,
-      "https://labellecopie.fr/epreuves/agro-veto_bcpst_anglais_2026",
+      "https://sujet-corriges.ai/epreuves/agro-veto_bcpst_anglais_2026",
     );
-    assert.equal(meta.openGraph?.url, "https://labellecopie.fr/epreuves/agro-veto_bcpst_anglais_2026");
+    assert.equal(meta.openGraph?.url, "https://sujet-corriges.ai/epreuves/agro-veto_bcpst_anglais_2026");
     assert.equal(meta.openGraph?.title, "Agro-Véto BCPST Anglais 2026");
     assert.equal(
       meta.openGraph?.description,
@@ -33,13 +34,13 @@ describe("balises de partage", () => {
 
   it("pose l'image statique 1200×630 sur l'accueil", () => {
     const meta = metaPage({
-      titre: "La Belle Copie",
+      titre: MARQUE,
       titreAbsolu: true,
       description: DESCRIPTION_SITE,
       canonical: "/",
       image: IMAGE_ACCUEIL_META,
     });
-    assert.equal(meta.openGraph?.url, "https://labellecopie.fr/");
+    assert.equal(meta.openGraph?.url, "https://sujet-corriges.ai/");
     assert.deepEqual(meta.openGraph?.images, [IMAGE_ACCUEIL_META]);
     assert.deepEqual(meta.twitter?.images, [IMAGE_ACCUEIL_META]);
     assert.equal(IMAGE_ACCUEIL_META.width, 1200);
@@ -53,14 +54,14 @@ describe("balises de partage", () => {
   it("nomme le site dans le titre de partage des tarifs", () => {
     const meta = metaPage({
       titre: "Tarifs",
-      titrePartage: "Tarifs · La Belle Copie",
+      titrePartage: `Tarifs · ${MARQUE}`,
       description: "Forfaits.",
       canonical: "/tarifs",
     });
     assert.equal(meta.title, "Tarifs");
-    assert.equal(meta.openGraph?.title, "Tarifs · La Belle Copie");
-    assert.equal(meta.twitter?.title, "Tarifs · La Belle Copie");
+    assert.equal(meta.openGraph?.title, `Tarifs · ${MARQUE}`);
+    assert.equal(meta.twitter?.title, `Tarifs · ${MARQUE}`);
     const page = readFileSync(new URL("../app/tarifs/page.tsx", import.meta.url), "utf8");
-    assert.match(page, /titrePartage: "Tarifs · La Belle Copie"/);
+    assert.match(page, /titrePartage: `Tarifs · \$\{MARQUE\}`/);
   });
 });

@@ -1,6 +1,6 @@
-# La Belle Copie
+# Sujets et corrigés.ai
 
-> Catalogue public de sujets de concours, de rapports de jury et de copies IA. Lecture seule, sans compte.
+> Catalogue public de sujets de concours, de rapports de jury et de corrigés rédigés par IA. Lecture libre, sans compte.
 
 Le site affiche des épreuves déjà publiées. L'énoncé et le rapport restent ceux de la banque d'origine ; la fiche renvoie vers ces PDF. Une copie rédigée avec le rapport du jury de l'épreuve est un corrigé : elle reste lisible et n'est pas proposée à l'indexation.
 
@@ -8,14 +8,14 @@ L'adresse d'une épreuve est `/epreuves/{slug}`. Quand un énoncé est lié et q
 
 ## Catalogue
 
-- [Accueil](https://labellecopie.fr/): liste des épreuves publiées
+- [Accueil](https://sujet-corriges.ai/): liste des épreuves publiées
 
 ## Informations légales
 
-- [Mentions légales](https://labellecopie.fr/mentions-legales): éditeur, adresse, contact et hébergeur
-- [Confidentialité](https://labellecopie.fr/confidentialite): données du compte, des dépôts, des sujets inédits et des discussions
-- [CGV](https://labellecopie.fr/cgv): conditions de vente et droit de rétractation
+- [Mentions légales](https://sujet-corriges.ai/mentions-legales): éditeur, adresse, contact et hébergeur
+- [Confidentialité](https://sujet-corriges.ai/confidentialite): données du compte, des dépôts, des sujets inédits et des discussions
+- [CGV](https://sujet-corriges.ai/cgv): conditions de vente et droit de rétractation
 
 ## Optional
 
-- [Méthode](https://labellecopie.fr/methode): redirection vers le catalogue
+- [Méthode](https://sujet-corriges.ai/methode): redirection vers le catalogue

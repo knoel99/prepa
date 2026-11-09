@@ -1,4 +1,4 @@
-"""Configuration Django du site de consultation La Belle Copie.
+"""Configuration Django du site de consultation Sujets et corrigés.ai.
 
 Lecture intégrale par variables d'environnement (12-factor). Sans variable,
 DEBUG est éteint et les hôtes se limitent à la boucle locale : un process
@@ -71,11 +71,32 @@ ALLOWED_HOSTS = [
 _hote_render = (os.getenv("RENDER_EXTERNAL_HOSTNAME") or "").strip()
 if _hote_render and _hote_render not in ALLOWED_HOSTS and "*" not in ALLOWED_HOSTS:
     ALLOWED_HOSTS.append(_hote_render)
+# Marque affichée (e-mails, titres, schéma OpenAPI) et origine publique par défaut.
+# Changer la graphie ici suffit côté API ; côté front : apps/web/src/lib/marque.ts.
+# Les identifiants techniques (`bellecopie`, `BELLECOPIE_*`) ne changent pas.
+BELLECOPIE_MARQUE = "Sujets et corrigés.ai"
+BELLECOPIE_SITE_URL = "https://sujet-corriges.ai"
+# Domaines publics servis par le front : le nouveau et l'ancien (redirigé en 301).
+DOMAINES_PUBLICS = (
+    "sujet-corriges.ai",
+    "www.sujet-corriges.ai",
+    "labellecopie.fr",
+    "www.labellecopie.fr",
+)
+# Le front relaie /api/* (webhook Stripe compris) : les hôtes publics sont acceptés
+# en plus de la liste saisie au dashboard.
+for _hote in DOMAINES_PUBLICS:
+    if _hote not in ALLOWED_HOSTS and "*" not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(_hote)
 _csrf_env = [o for o in os.getenv("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",") if o]
 # Front Next.js (proxy /api) : origine du navigateur en dev et en prod.
 CSRF_TRUSTED_ORIGINS = _csrf_env or (
     ["http://localhost:3000", "http://127.0.0.1:3000"] if DEBUG else []
 )
+# Les deux domaines publics restent de confiance, même si la variable est posée.
+for _origine in (f"https://{h}" for h in DOMAINES_PUBLICS):
+    if _origine not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(_origine)
 SESSION_COOKIE_SAMESITE = "Lax"
 
 INSTALLED_APPS = [
@@ -300,7 +321,7 @@ SIMPLE_JWT = {
 # Schéma OpenAPI + Swagger UI (drf-spectacular) : introspection des vues DRF.
 # /api/schema/ et /api/docs/ ne répondent que si DEBUG (config.urls).
 SPECTACULAR_SETTINGS = {
-    "TITLE": "La Belle Copie — API catalogue",
+    "TITLE": f"{BELLECOPIE_MARQUE} — API catalogue",
     "DESCRIPTION": (
         "API publique en lecture seule : catalogue des épreuves ingérées, détail, "
         "liens officiels sujet/rapport, corrigés hébergés, "
@@ -364,7 +385,7 @@ def _origine_publique() -> str:
     """Origine du lien envoyé par e-mail. Jamais lue dans la requête (pas d'URL ouverte)."""
     brut = (os.getenv("BELLECOPIE_ORIGINE_PUBLIQUE") or "").strip().rstrip("/")
     if not brut:
-        brut = "http://127.0.0.1:3000" if DEBUG else "https://labellecopie.fr"
+        brut = "http://127.0.0.1:3000" if DEBUG else BELLECOPIE_SITE_URL
     morceaux = urlsplit(brut)
     if morceaux.scheme not in {"http", "https"} or not morceaux.hostname:
         raise ImproperlyConfigured("BELLECOPIE_ORIGINE_PUBLIQUE doit être une origine http(s).")
@@ -394,8 +415,10 @@ EMAIL_HOST_USER = (os.getenv("EMAIL_HOST_USER") or "").strip()
 EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD") or ""
 EMAIL_USE_TLS = _env_bool("EMAIL_USE_TLS", default=True)
 EMAIL_TIMEOUT = _env_int("EMAIL_TIMEOUT", 10, minimum=1, maximum=120)
+# Adresse sur l'ancien domaine : c'est le seul dont l'envoi est configuré.
+# Seul le nom affiché suit la marque.
 DEFAULT_FROM_EMAIL = (
-    os.getenv("DEFAULT_FROM_EMAIL") or "La Belle Copie <ne-pas-repondre@labellecopie.fr>"
+    os.getenv("DEFAULT_FROM_EMAIL") or f"{BELLECOPIE_MARQUE} <ne-pas-repondre@labellecopie.fr>"
 ).strip()
 
 # Dépôt de copie : un PDF jusqu'à 8 Mo. Le défaut Django (2,5 Mo) répondrait

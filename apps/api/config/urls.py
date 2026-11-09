@@ -1,4 +1,4 @@
-"""URLs racine du site de consultation La Belle Copie."""
+"""URLs racine du site de consultation Sujets et corrigés.ai."""
 
 from __future__ import annotations
 

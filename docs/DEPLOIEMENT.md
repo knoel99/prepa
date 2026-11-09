@@ -1,4 +1,4 @@
-# Déploiement — La Belle Copie
+# Déploiement — Sujets et corrigés.ai
 
 Mise en ligne du **site de consultation** sur Render, avec un nom de domaine
 personnalisé. Ce document est le runbook de référence ; la configuration vit dans
@@ -95,6 +95,19 @@ Les schémas `auth` / `catalogue` et les rôles `bellecopie_runtime` /
 runtime que lorsque `DATABASE_URL_RUNTIME` est posée dans le dashboard — procédure
 et flux de login : [`COMPTES-ET-RENDER.md`](COMPTES-ET-RENDER.md). Pas de deuxième
 base, pas de secret dans le dépôt.
+
+## 4 bis. Domaine canonique et ancien domaine
+
+- Domaine canonique : **`sujet-corriges.ai`** (`SITE_URL` dans `apps/web/src/lib/marque.ts`,
+  `BELLECOPIE_SITE_URL` dans `apps/api/config/settings.py`).
+- L'ancien domaine `labellecopie.fr` (et `www.`) reste attaché au front : Next le redirige
+  en **301** vers `https://sujet-corriges.ai`, chemin et query conservés
+  (`redirectionsDomaine()`, `next.config.ts`). Ne sont **pas** redirigés : `/api/*`
+  (webhook Stripe, relais du catalogue), `/healthz` et `/_next/*`.
+- L'API accepte les deux domaines dans `ALLOWED_HOSTS` et `CSRF_TRUSTED_ORIGINS`
+  (ajoutés à la liste du dashboard). Elle n'a pas de CORS : le navigateur ne parle qu'au front.
+- Les e-mails partent sous le nom « Sujets et corrigés.ai », adresse
+  `ne-pas-repondre@labellecopie.fr` (seul domaine dont l'envoi est configuré).
 
 ## 5. Coûts et option économique
 

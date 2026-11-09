@@ -104,7 +104,7 @@ def test_variables_gabarit():
     v = variables_gabarit(META, "guide", "CCINP MP — Physique 2026 · Corrigé guidé")
     assert v["nature"] == "Corrigé guidé"
     assert v["titre"] == "CCINP MP — Physique 2026"
-    assert v["url"] == "https://labellecopie.fr/epreuves/ccinp_mp_physique_2026"
+    assert v["url"] == "https://sujet-corriges.ai/epreuves/ccinp_mp_physique_2026"
     assert (v["concours"], v["filiere"], v["matiere"], v["annee"]) == (
         "CCINP",
         "MP",

@@ -1,4 +1,4 @@
-# Makefile — point d'entrée unique pour build, test, développement et déploiement de La Belle Copie
+# Makefile — point d'entrée unique pour build, test, développement et déploiement de Sujets et corrigés.ai
 #
 # Conventions :
 # - Tout se pilote depuis la racine du dépôt.
@@ -42,7 +42,7 @@ NODE_MIN_PATCH := 0
 .PHONY: help
 help:
 	@echo ""
-	@echo "La Belle Copie — Makefile (point d'entrée unique)"
+	@echo "Sujets et corrigés.ai — Makefile (point d'entrée unique)"
 	@echo ""
 	@echo "  Setup & environnement"
 	@echo "    make setup                 Crée le venv et installe tout (dev + web + providers + ocr + viz)"
@@ -132,7 +132,7 @@ install: venv
 .PHONY: setup
 setup: check-node venv copy-env install web-install
 	@echo ""
-	@echo "✅ Environnement La Belle Copie prêt."
+	@echo "✅ Environnement Sujets et corrigés.ai prêt."
 	@echo "   Activez le venv : source $(VENV)/bin/activate"
 	@echo "   Ou utilisez directement les cibles (Makefile utilise les chemins absolus vers .venv/bin/*)."
 	@echo ""
@@ -343,7 +343,7 @@ build-deploy: venv
 .PHONY: deploy
 deploy:
 	@echo ""
-	@echo "=== Déploiement La Belle Copie ==="
+	@echo "=== Déploiement Sujets et corrigés.ai ==="
 	@echo ""
 	@echo "API + Postgres (render.yaml) :"
 	@echo "  - Push sur la branche master → déploiement automatique par Render."
