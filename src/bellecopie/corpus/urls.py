@@ -32,12 +32,18 @@ def urls_epreuve(
         ):
             return ep.sujet_url, ep.rapport_url
 
-    if concours not in ("X-ENS", "X"):
+    if concours.upper() not in ("X-ENS", "X"):
         return None, None
 
-    try:
-        chemins = chemins_epreuve(matiere, annee)
-    except ValueError:
+    # Une fiche créée par `sync_catalog_from_r2` porte les segments de la clé R2
+    # (`x-ens`, `informatique-b`) au lieu des libellés (`X-ENS`, `Informatique B`).
+    for candidat in dict.fromkeys((matiere, matiere.replace("-", " "))):
+        try:
+            chemins = chemins_epreuve(candidat, annee)
+            break
+        except ValueError:
+            continue
+    else:
         return None, None
 
     base = config.SOURCES_DIR.as_posix()

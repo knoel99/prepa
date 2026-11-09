@@ -32,3 +32,21 @@ def test_filiere_hors_epreuve_commune(monkeypatch):
         "https://exemple.invalid/maths.pdf",
         None,
     )
+
+
+def test_fiche_x_aux_libelles_de_cle_r2():
+    """Fiche par filière créée depuis R2 : `x-ens` / `informatique-b` (prod, 2026-11)."""
+    attendu = urls.urls_epreuve("X-ENS", "MP-PC-PSI", "Informatique B", 2026)
+    assert attendu[0]
+    for filiere in ("mp", "pc", "psi"):
+        assert urls.urls_epreuve("x-ens", filiere, "informatique-b", 2026) == attendu
+    assert urls.urls_epreuve("x", "mp", "physique-et-si", 2026) == urls.urls_epreuve(
+        "X", "MP", "Physique et SI", 2026
+    )
+    assert urls.urls_epreuve("x-ens", "mp", "matiere-inconnue", 2026) == (None, None)
+
+
+def test_fiche_externe_aux_libelles_de_cle_r2(monkeypatch):
+    monkeypatch.setattr(urls, "BANQUES_EXTERNES", [_COMMUNE, _PROPRE])
+    attendu = ("https://exemple.invalid/francais.pdf", "https://exemple.invalid/rapport.pdf")
+    assert urls.urls_epreuve("banque-test", "pc", "francais", 2026) == attendu
