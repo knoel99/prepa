@@ -2,10 +2,14 @@
 #
 # Lancement manuel uniquement (jamais sur pull_request) :
 #   gh workflow run publication-r2.yml -f branche=corriges-pdf-2026 -f type=corriges
+#   (dry_run=true par défaut : plan seul ; -f dry_run=false pour l'envoi réel)
 #
 # Le code vient toujours de `master` ; la branche de données ne fournit que des fichiers.
 # Pour `corriges`, le dossier publié réunit le Markdown et les figures SVG des tags
-# `archive/figures-2026-lot-*` et les `.tex`/`.pdf` de la branche de données. Les autres
+# `archive/figures-2026-lot-*` et les `.tex`/`.pdf` de la branche de données. Quand la
+# branche de données porte aussi le Markdown (ex. `donnees/corriges-sans-marque`), c'est
+# lui qui prime sur celui des tags. Le contenu publié ne doit porter aucune marque :
+# l'étape de vérification échoue sinon (`bellecopie.export.sans_marque`). Les autres
 # familles (annales, copies, programmes) reçoivent des dossiers vides : rien d'autre ne part.
 # L'API relit R2 toutes les 15 min (`sync_catalog_from_r2`) : aucun accès à Postgres ici.
 name: Publication R2
@@ -24,6 +28,11 @@ on:
         options:
           - corriges
           - sujets
+      dry_run:
+        description: "Plan seul, sans envoi (décocher pour l'envoi réel)"
+        required: false
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -102,8 +111,10 @@ jobs:
                   | tar -x -C publication/corriges --strip-components=3
               done
               # Exports PDF/LaTeX (et figures PDF) : branche de données, par-dessus.
+              # Son Markdown (corrige-*.md, méta) remplace celui des tags quand il existe.
               src=donnees/data/generated/corriges
               [ -d "$src" ] || { echo "::error::$src absent de la branche"; exit 1; }
+              echo "Markdown de la branche (prioritaire) : $(ls "$src"/corrige-*.md 2>/dev/null | wc -l)"
               cp -R "$src"/. publication/corriges/
               echo "Markdown : $(ls publication/corriges/corrige-*.md | wc -l)"
               echo "PDF      : $(ls publication/corriges/corrige-*.pdf | wc -l)"
@@ -122,6 +133,18 @@ jobs:
               ;;
             *) echo "::error::type inconnu"; exit 1 ;;
           esac
+
+      - name: Vérifier l'absence de marque dans le contenu publié
+        working-directory: code
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          fichiers=("$GITHUB_WORKSPACE"/publication/corriges/corrige-*.md
+                    "$GITHUB_WORKSPACE"/publication/corriges/corrige-*.tex
+                    "$GITHUB_WORKSPACE"/publication/sujets-latex/*/*.tex)
+          [ ${#fichiers[@]} -gt 0 ] || exit 0
+          python -m bellecopie.export.sans_marque --verifier "${fichiers[@]}" \
+            || { echo "::error::marque trouvée dans le contenu à publier"; exit 1; }
 
       - name: Plan d'envoi (dry-run)
         working-directory: code/apps/api
@@ -142,6 +165,7 @@ jobs:
           cut -f1 "$RUNNER_TEMP/plan.txt" | sed -n '2,$p' | cut -d/ -f3 | sort | uniq -c | sort -rn | head -20
 
       - name: Envoi réel vers R2
+        if: ${{ !inputs.dry_run }}
         working-directory: code/apps/api
         env:
           DOCUMENT_STORAGE: ${{ secrets.DOCUMENT_STORAGE }}

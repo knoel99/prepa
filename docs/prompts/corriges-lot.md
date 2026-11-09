@@ -4,7 +4,7 @@
 > Le numéro de lot est le seul paramètre. Une session relancée sur le même lot reprend là où la
 > précédente s'est arrêtée.
 
-Tu travailles sur **La Belle Copie** (dépôt `knoel99/prepa`). Ta mission : pour chaque épreuve
+Tu travailles sur le dépôt `knoel99/prepa` (site de sujets et corrigés de concours). Ta mission : pour chaque épreuve
 de **ton lot**, **relire la copie IA existante**, puis produire un **corrigé brut** et un
 **corrigé guidé** conformes à `docs/CORRIGES.md`. Tu travailles sans surveillance : ne pose pas de
 question, tranche toi-même et consigne tes choix dans les fichiers de revue.

@@ -1,0 +1,93 @@
+# Retire la marque des copies IA déjà publiées sur R2 (`copies/…`).
+#
+# Lancement manuel uniquement :
+#   gh workflow run nettoyage-marque-r2.yml -f branche=donnees/corriges-sans-marque
+#   (dry_run=true par défaut : plan seul ; -f dry_run=false pour réécrire)
+#
+# Le code vient de `master` (`manage.py nettoyer_marque_r2`). La branche de données
+# fournit les PDF recompilés depuis les sources `.tex` nettoyées
+# (`data/generated/copies/copie_<slug>_<variante>_latex.{pdf,meta.json}`).
+# Seuls les objets qui portent la marque sont réécrits ; chaque original est d'abord
+# copié sous `sauvegarde/2026-11-09/<clé>`. Aucun accès à Postgres, aucun secret affiché.
+name: Nettoyage marque R2
+
+on:
+  workflow_dispatch:
+    inputs:
+      branche:
+        description: "Branche de données qui porte les PDF recompilés"
+        required: true
+        type: string
+        default: donnees/corriges-sans-marque
+      prefixe:
+        description: "Préfixe R2 à parcourir"
+        required: false
+        type: string
+        default: copies/
+      dry_run:
+        description: "Plan seul, sans écriture (décocher pour réécrire)"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publication-r2
+  cancel-in-progress: false
+
+jobs:
+  nettoyer:
+    name: Nettoyage ${{ inputs.prefixe }}
+    runs-on: ubuntu-latest
+    env:
+      BRANCHE: ${{ inputs.branche }}
+      PREFIXE: ${{ inputs.prefixe }}
+    steps:
+      - name: Valider les entrées
+        run: |
+          printf '%s' "$BRANCHE" | grep -Eq '^[A-Za-z0-9._/-]{1,100}$' \
+            || { echo "::error::nom de branche invalide"; exit 1; }
+          printf '%s' "$PREFIXE" | grep -Eq '^(copies|corriges|annales)/$' \
+            || { echo "::error::préfixe refusé"; exit 1; }
+
+      - name: Extraire le code (master)
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          path: code
+
+      - name: Extraire la branche de données
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branche }}
+          path: donnees
+          lfs: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer le code et poppler (pdftotext, pdfinfo)
+        working-directory: code
+        run: |
+          sudo apt-get install -y -q poppler-utils > /dev/null
+          pip install -e '.[web]'
+
+      - name: Nettoyer
+        working-directory: code/apps/api
+        env:
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
+          R2_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT_URL }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          args=(--prefixe "$PREFIXE" --pdf-dir "$GITHUB_WORKSPACE/donnees/data/generated/copies")
+          if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          DJANGO_DEBUG=true DATABASE_URL= python manage.py nettoyer_marque_r2 "${args[@]}"

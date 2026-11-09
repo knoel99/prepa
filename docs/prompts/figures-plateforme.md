@@ -2,7 +2,7 @@
 
 > Lancement : la routine fait `git fetch origin && git checkout corriges-figures`, puis lit ce fichier.
 
-Tu travailles sur **La Belle Copie** (dépôt `knoel99/prepa`). En parallèle, dix sessions ajoutent
+Tu travailles sur le dépôt `knoel99/prepa` (site de sujets et corrigés de concours). En parallèle, dix sessions ajoutent
 des **schémas SVG** aux corrigés brut et guidé 2026 (prompt `docs/prompts/figures-lot.md`). Ta
 mission : que ces figures **s'affichent sur le site** et passent par la pipeline (fichiers →
 R2 → base → front). Tu ne touches pas à `data/`. Tu travailles sans surveillance : ne pose pas de

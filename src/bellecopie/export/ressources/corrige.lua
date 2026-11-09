@@ -1,4 +1,4 @@
--- Filtre pandoc des corrigés publiés (La Belle Copie) : Markdown KaTeX → LaTeX.
+-- Filtre pandoc des corrigés publiés : Markdown KaTeX → LaTeX.
 --
 -- * alertes `> [!INDICATION|METHODE|PIEGE|JURY]` → encadrés tcolorbox titrés,
 --   indications numérotées par question (remise à zéro à chaque titre de niveau ≤ 2
