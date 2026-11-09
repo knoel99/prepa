@@ -34,7 +34,7 @@ GABARIT = RESSOURCES / "corrige.latex"
 FILTRE = RESSOURCES / "corrige.lua"
 
 NATURES: dict[str, str] = {"brut": "Corrigé brut", "guide": "Corrigé guidé"}
-URL_SITE = "https://labellecopie.fr/epreuves/"
+URL_SITE = "https://sujet-corriges.ai/epreuves/"
 
 # Lecture pandoc : maths `$…$`/`$$…$$` et `\(…\)` (produit par `normaliser_maths`), sans
 # LaTeX ni HTML brut (le site les neutralise : le PDF doit montrer la même chose).

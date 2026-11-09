@@ -42,8 +42,8 @@ ETAT = "etat-de-test-assez-long"
 NONCE = "nonce-de-test-assez-long"
 DEFI = "a" * 43
 REDIRECT_GITHUB = "http://127.0.0.1:3000/compte/oauth/github/retour"
-REDIRECT_APPLE = "https://labellecopie.fr/compte/oauth/apple/retour"
-REDIRECT_OPENAI = "https://labellecopie.fr/compte/oauth/openai/retour"
+REDIRECT_APPLE = "https://sujet-corriges.ai/compte/oauth/apple/retour"
+REDIRECT_OPENAI = "https://sujet-corriges.ai/compte/oauth/openai/retour"
 
 
 def _paire_ec():

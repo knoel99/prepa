@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { PLACEHOLDER_KIM } from "@/lib/pagesLegales";
+import { ADRESSE_EXPEDITEUR, MARQUE } from "@/lib/marque";
 import { metaPage } from "@/lib/seo";
 
 export const metadata: Metadata = metaPage({
@@ -70,7 +71,7 @@ export default function Confidentialite() {
             réinitialise le mot de passe.
           </p>
           <p className="mt-3">
-            L&apos;expéditeur est La Belle Copie &lt;ne-pas-repondre@labellecopie.fr&gt;. Cette
+            L&apos;expéditeur est {MARQUE} &lt;{ADRESSE_EXPEDITEUR}&gt;. Cette
             adresse ne reçoit pas de courrier. Aucun prestataire de messagerie n&apos;est nommé.
           </p>
           <p className="mt-3">

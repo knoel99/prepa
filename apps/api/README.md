@@ -1,4 +1,4 @@
-# apps/api — API de consultation de La Belle Copie (Django)
+# apps/api — API de consultation de Sujets et corrigés.ai (Django)
 
 Surcouche web du moteur `bellecopie`. Le catalogue est en lecture, réservé au
 serveur Next (`X-Bellecopie-Front` / `BELLECOPIE_FRONT_SECRET`).

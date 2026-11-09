@@ -56,9 +56,10 @@ import { libelleFiliere } from "@/lib/filieres";
 import { libelleMatiere } from "@/lib/libelleMatiere";
 import { DESCRIPTION_SITE, donneesOrganisation, IMAGE_ACCUEIL_META, metaPage } from "@/lib/seo";
 import { lireSpecimen } from "@/lib/specimenCorrige";
+import { MARQUE } from "@/lib/marque";
 
 export const metadata: Metadata = metaPage({
-  titre: "La Belle Copie",
+  titre: MARQUE,
   titreAbsolu: true,
   description: DESCRIPTION_SITE,
   canonical: "/",

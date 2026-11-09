@@ -69,7 +69,7 @@ export const SURTITRE_ACCUEIL = "Classes prépas scientifiques";
 export const TITRE_ACCUEIL = `Les sujets de concours, avec rapports${INSECABLE}du${INSECABLE}jury et corrigés.`;
 
 export const CHAPO_ACCUEIL =
-  "Les énoncés et, une fois parus, les rapports du jury sont ceux que publient les banques de concours. Les corrigés sont rédigés par IA, question par question, dans la numérotation du sujet.";
+  "Les énoncés et, une fois parus, les rapports du jury sont ceux que publient les banques de concours. Le texte affiché de l'énoncé est transcrit par IA. Les corrigés sont rédigés par IA, question par question, dans la numérotation du sujet.";
 
 /** Capsule de l'accroche : la lecture, pas l'inscription. */
 export const LIBELLE_LECTURE = "Voir les sujets et corrigés";
@@ -386,7 +386,7 @@ export function questionsAccueil(paiementOuvert: boolean): readonly { question: 
     {
       question: "Ce sont bien les sujets des concours ?",
       reponse:
-        "Oui. Chaque fiche renvoie vers l'énoncé officiel, sur le site de la banque ou, à défaut, sur une archive publique qui le reproduit ; de même pour le rapport du jury, une fois paru. Sur une fiche d'épreuve, seul le corrigé est rédigé ici.",
+        "Oui. Chaque fiche renvoie vers l'énoncé officiel, sur le site de la banque ou, à défaut, sur une archive publique qui le reproduit ; de même pour le rapport du jury, une fois paru. Sur une fiche d'épreuve, le texte de l'énoncé est transcrit par IA depuis le PDF officiel, qui fait foi, et le corrigé est rédigé par IA.",
     },
     {
       question: "Corrigé brut ou corrigé guidé : lequel lire ?",

@@ -1,4 +1,4 @@
-# apps/web — interface web de La Belle Copie
+# apps/web — interface web de Sujets et corrigés.ai
 
 Application Next.js (App Router) : le **site de consultation** des sujets, rapports de
 jury et corrigés IA, et le **BFF** des comptes (`/compte`). La lecture reste publique.

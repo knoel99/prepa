@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 import { entetesSecurite } from "./src/lib/entetesSecurite.ts";
 import { CSP_FIGURE } from "./src/lib/figures.ts";
+import { redirectionsDomaine } from "./src/lib/marque.ts";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -20,6 +21,11 @@ const nextConfig: NextConfig = {
   // On le coupe pour que `/api/.../` arrive intact chez Django (APPEND_SLASH).
   // `src/proxy.ts` rétablit ce 308 pour tout chemin hors `/api`.
   skipTrailingSlashRedirect: true,
+  // Anciens domaines → domaine canonique, en 301 (chemin et query conservés).
+  // Exclus : /api (webhooks Stripe, relais du catalogue), /healthz, /_next.
+  async redirects() {
+    return redirectionsDomaine();
+  },
   async headers() {
     return [
       // Tout sauf les figures SVG des corrigés : leur CSP est plus stricte, et Next

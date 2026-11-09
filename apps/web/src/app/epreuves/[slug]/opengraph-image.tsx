@@ -1,8 +1,9 @@
 import { ImageResponse } from "next/og";
 
 import { vignetteDepuisSlug } from "@/lib/vignetteEpreuve";
+import { MARQUE } from "@/lib/marque";
 
-export const alt = "Fiche d'épreuve — La Belle Copie";
+export const alt = `Fiche d'épreuve — ${MARQUE}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const runtime = "nodejs";
@@ -67,7 +68,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
               background: "#168a49",
             }}
           />
-          <div style={{ fontSize: 28, letterSpacing: "-0.025em" }}>La Belle Copie</div>
+          <div style={{ fontSize: 28, letterSpacing: "-0.025em" }}>{MARQUE}</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div
