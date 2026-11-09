@@ -118,7 +118,7 @@ def _copie(argv: list[str]) -> int:
     sujet = args.sujet
     rapport = args.rapport
     if sujet is None:
-        ce = corpus.chemins_epreuve(args.matiere, args.annee)
+        ce = corpus.chemins_epreuve(args.matiere, args.annee, args.concours, args.filiere)
         sujet = ce.sujet
         if rapport is None:
             rapport = ce.rapport if ce.rapport.exists() else None

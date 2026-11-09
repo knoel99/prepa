@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 from bellecopie.corpus import millesime
-from bellecopie.corpus.index import chemins_epreuve
+from bellecopie.corpus.banques import BANQUES_EXTERNES
+from bellecopie.corpus.index import chemins_epreuve, slug
 
 
 def test_nommage_des_epreuves_hors_mp_historique():
@@ -21,6 +22,41 @@ def test_nommage_des_epreuves_hors_mp_historique():
     }
     for matiere, fin in attendus.items():
         assert chemins_epreuve(matiere, 2026).sujet.as_posix().endswith(fin), matiere
+
+
+def test_banques_hors_x_resolues_au_dossier_telecharge():
+    """Hors X, `chemins_epreuve` doit viser exactement le fichier que pose le manifeste
+    des banques — sinon la génération ne trouve jamais le sujet téléchargé."""
+    assert BANQUES_EXTERNES, "catalogue de banques vide"
+    for ep in BANQUES_EXTERNES:
+        ce = chemins_epreuve(ep.matiere, ep.annee, ep.concours, ep.filiere)
+        assert ce.sujet.as_posix().endswith(f"{ep.dossier}/sujet.pdf"), ep
+        assert ce.rapport.as_posix().endswith(f"{ep.dossier}/rapport.pdf"), ep
+
+
+def test_catalogue_sans_collision_de_slug():
+    """Deux épreuves de même slug écriraient dans le même fichier : la seconde écraserait
+    la première au téléchargement, en silence."""
+    slugs = [slug(e.concours, e.filiere, e.matiere, e.annee) for e in BANQUES_EXTERNES]
+    doublons = {s for s in slugs if slugs.count(s) > 1}
+    assert not doublons, doublons
+
+
+def test_modelisation_ccinp_selon_la_filiere():
+    """« Modélisation » est de l'ingénierie numérique en PSI/TSI mais de la physique-chimie
+    en PC/TPC : l'intitulé long doit gagner sur le préfixe court."""
+    assert millesime._normaliser_matiere("Modélisation") == "si"
+    assert millesime._normaliser_matiere("Modélisation et ingénierie numérique") == "si"
+    assert (
+        millesime._normaliser_matiere("Modélisation de systèmes physiques ou chimiques")
+        == "physique"
+    )
+
+
+def test_epreuves_sans_programme_officiel():
+    """Français / langues : pas de programme injectable, mais pas d'exception non plus."""
+    assert millesime.programme_pour_annee(2026, "Français", "MP") == []
+    assert millesime.programme_pour_annee(2026, "LV1 Anglais", "PSI") == []
 
 
 def test_programme_suit_la_filiere(monkeypatch):

@@ -213,11 +213,58 @@ CORPUS: dict[str, str] = {
     "programmes/programme_mp2i_info_2021.pdf": "https://prepas.org/ups.php?document=88",
     "programmes/programme_mpi_info_2021.pdf": "https://prepas.org/ups.php?document=88",
     "programmes/programme_pcsi_maths_2021.pdf": "https://www.bibmath.net/ressources/mathsup/programme-PCSI.pdf",
+    # La PCSI est la seule voie dont l'arrêté 2021 sépare physique et chimie en deux
+    # annexes ; le ministère ne les publie qu'à l'intérieur d'un PDF de 125 p. regroupant
+    # les quatre annexes — on prend donc les découpages UPS (mêmes documents).
+    # (L'id 75, ancien « programme-pcsi_chimie », est une entrée morte : 0 octet.)
+    "programmes/programme_pcsi_physique_2021.pdf": "https://prepas.org/ups.php?document=15",
+    "programmes/programme_pcsi_chimie_2021.pdf": "https://prepas.org/ups.php?document=13",
     "programmes/programme_pc_maths_2021.pdf": "https://prepas.org/ups.php?document=91",
     "programmes/programme_pc_physique_2021.pdf": "https://prepas.org/ups.php?document=92",
     "programmes/programme_pc_chimie_2021.pdf": "https://prepas.org/ups.php?document=90",
     # Informatique « tronc commun » MP-PC-PSI-PT : le programme de l'épreuve Info B.
     "programmes/programme_mp_info-tc_2021.pdf": "https://prepas.org/ups.php?document=72",
+    # Sciences industrielles de l'ingénieur (épreuves SI des Mines-Ponts) : deux documents
+    # officiels mutualisés seulement, MPSI-MP et PCSI-PSI — d'où l'URL répétée (la
+    # déduplication est faite à la résolution, cf. `millesime.programme_pour_annee`).
+    "programmes/programme_mpsi_si_2021.pdf": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/textes/cpge/cpge-mathematiques-physique-sciences-de-lingenieur-mpsi-mp/mp-cycle-complet-2021/18309-mpsi-et-mp-sciences-industrielles-de-lingenieur-2021.pdf",
+    "programmes/programme_mp_si_2021.pdf": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/textes/cpge/cpge-mathematiques-physique-sciences-de-lingenieur-mpsi-mp/mp-cycle-complet-2021/18309-mpsi-et-mp-sciences-industrielles-de-lingenieur-2021.pdf",
+    "programmes/programme_pcsi_si_2021.pdf": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/textes/cpge/cpge-physique-chimie-sciences-de-lingenieur-pcsi-psi/psi-cycle-complet-2021/18314-pcsi-et-psi-sciences-industrielles-de-lingenieur-2021.pdf",
+    "programmes/programme_psi_si_2021.pdf": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/textes/cpge/cpge-physique-chimie-sciences-de-lingenieur-pcsi-psi/psi-cycle-complet-2021/18314-pcsi-et-psi-sciences-industrielles-de-lingenieur-2021.pdf",
+    # Filières PSI et TSI (ouverture aux Mines-Ponts, session 2026) — mêmes ids
+    # prepas.org, titre discipline-filière lu en page 1. La PSI n'a pas de programme
+    # de sup propre : sa sup est la PCSI (déjà présente).
+    "programmes/programme_psi_maths_2021.pdf": "https://prepas.org/ups.php?document=93",
+    "programmes/programme_psi_physique_2021.pdf": "https://prepas.org/ups.php?document=94",
+    # TSI : prepas.org ne publie que le document de spé (maths, physique-chimie) et
+    # deux documents « TSI 1 et 2 » (informatique, SI) qui couvrent les deux années.
+    "programmes/programme_tsi_maths_2021.pdf": "https://prepas.org/ups.php?document=102",
+    "programmes/programme_tsi_physique_2021.pdf": "https://prepas.org/ups.php?document=103",
+    "programmes/programme_tsi_chimie_2021.pdf": "https://prepas.org/ups.php?document=103",
+    "programmes/programme_tsi_info_2021.pdf": "https://prepas.org/ups.php?document=101",
+    "programmes/programme_tsi_si_2021.pdf": "https://prepas.org/ups.php?document=104",
+    # Filières PT et TPC (ouverture Banque PT / CCINP, session 2026). Les ids ne sont pas
+    # dans la plage 69-96 : la table complète filière × discipline est publiée sur
+    # prepas.org/index.php?rubrique=53 — titre discipline-filière relu en page 1.
+    # PT : les SII et l'informatique sont des documents « PTSI et PT » communs aux deux
+    # années (URL répétée, la déduplication est faite à la résolution).
+    "programmes/programme_ptsi_maths_2021.pdf": "https://prepas.org/ups.php?document=17",
+    "programmes/programme_pt_maths_2021.pdf": "https://prepas.org/ups.php?document=95",
+    "programmes/programme_ptsi_physique_2021.pdf": "https://prepas.org/ups.php?document=18",
+    "programmes/programme_pt_physique_2021.pdf": "https://prepas.org/ups.php?document=96",
+    "programmes/programme_ptsi_si_2021.pdf": "https://prepas.org/ups.php?document=19",
+    "programmes/programme_pt_si_2021.pdf": "https://prepas.org/ups.php?document=19",
+    "programmes/programme_ptsi_info_2021.pdf": "https://prepas.org/ups.php?document=72",
+    "programmes/programme_pt_info_2021.pdf": "https://prepas.org/ups.php?document=72",
+    # TPC : documents séparés par année (TPC1 / TPC2), sauf l'informatique, commune.
+    "programmes/programme_tpc1_maths_2021.pdf": "https://prepas.org/ups.php?document=27",
+    "programmes/programme_tpc_maths_2021.pdf": "https://prepas.org/ups.php?document=98",
+    "programmes/programme_tpc1_physique_2021.pdf": "https://prepas.org/ups.php?document=28",
+    "programmes/programme_tpc_physique_2021.pdf": "https://prepas.org/ups.php?document=99",
+    "programmes/programme_tpc1_chimie_2021.pdf": "https://prepas.org/ups.php?document=26",
+    "programmes/programme_tpc_chimie_2021.pdf": "https://prepas.org/ups.php?document=97",
+    "programmes/programme_tpc1_info_2021.pdf": "https://prepas.org/ups.php?document=100",
+    "programmes/programme_tpc_info_2021.pdf": "https://prepas.org/ups.php?document=100",
 }
 
 # Banques externes (HEC/ECG…) : documents officiels téléchargeables, décrits dans

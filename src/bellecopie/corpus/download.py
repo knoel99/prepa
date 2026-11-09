@@ -8,8 +8,10 @@ sauf --force.
 from __future__ import annotations
 
 import argparse
+import io
 import shutil
 import urllib.request
+import zipfile
 
 from .. import config
 from ..llm.common import relancer_api
@@ -21,12 +23,24 @@ _TIMEOUT_S = 30
 
 
 def _telecharger(url: str, dest) -> None:
-    """Télécharge `url` vers `dest` (timeout, User-Agent, relance sur erreur transitoire)."""
+    """Télécharge `url` vers `dest` (timeout, User-Agent, relance sur erreur transitoire).
+
+    Une URL de la forme `…/archive.zip#chemin/interne.pdf` télécharge l'archive et en
+    extrait le seul membre voulu : le Concours Mines-Ponts ne publie les sujets de
+    sciences industrielles qu'en `.zip` (l'énoncé y voisine avec le document réponse).
+    """
+    url, _, membre = url.partition("#")
 
     def _essai() -> None:
         req = urllib.request.Request(url, headers={"User-Agent": _USER_AGENT})
-        with urllib.request.urlopen(req, timeout=_TIMEOUT_S) as reponse, dest.open("wb") as f:
-            shutil.copyfileobj(reponse, f)
+        with urllib.request.urlopen(req, timeout=_TIMEOUT_S) as reponse:
+            if not membre:
+                with dest.open("wb") as f:
+                    shutil.copyfileobj(reponse, f)
+                return
+            # ponytail : archive lue en mémoire — les zips du corpus font < 10 Mo.
+            with zipfile.ZipFile(io.BytesIO(reponse.read())) as archive:
+                dest.write_bytes(archive.read(membre))
 
     relancer_api(_essai, nom="corpus")
 

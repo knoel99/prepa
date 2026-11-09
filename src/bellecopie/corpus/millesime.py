@@ -31,8 +31,35 @@ _MATIERE_CODE = {
     # Info B est l'épreuve de tronc commun MP-PC-PSI : son programme n'est pas
     # l'option informatique de la MP mais le tronc commun (fichier `info-tc`).
     "informatique b": "info-tc",
+    # Idem aux Mines-Ponts : l'« informatique commune » MP/PC/PSI relève du tronc commun.
+    "informatique commune": "info-tc",
     "informatique c": "info",
     "chimie": "chimie",
+    # Banques hors X : intitulés numérotés (« Mathématiques 2 », « Physique 1 ») — captés
+    # par le repli sur préfixe — et épreuves de sciences industrielles.
+    "si": "si",
+    "sciences industrielles": "si",
+    "sciences de l'ingenieur": "si",
+    "sciences de l'ingénieur": "si",
+    # La « modélisation » du CCINP est de la physique-chimie en PC/TPC, de l'ingénierie
+    # numérique en PSI/TSI : la clé la plus longue est testée d'abord (ordre d'insertion).
+    "modélisation de systèmes physiques": "physique",
+    "modelisation": "si",
+    "modélisation": "si",
+    # Épreuves sans programme officiel de CPGE exploitable (le « programme » de français
+    # est un thème annuel, celui de LV n'existe pas) : catalogue oui, injection non.
+    # Code vide ⇒ `programme_pour_annee` renvoie [] au lieu de lever.
+    "francais": "",
+    "français": "",
+    "philosophie": "",
+    "redaction": "",
+    "rédaction": "",
+    "langue vivante": "",
+    "lv1": "",
+    "lv2": "",
+    "anglais": "",
+    "allemand": "",
+    "espagnol": "",
 }
 
 # Niveaux de programme (sup, spé) par filière — les fichiers sont nommés
@@ -44,7 +71,16 @@ _FILIERE_NIVEAUX = {
     "PC": ("pcsi", "pc"),
     "PSI": ("pcsi", "psi"),
     "MP-PC-PSI": ("mpsi", "mp"),
+    # TSI / TPC : un seul document par discipline, couvrant les deux années (cf. manifest).
+    "TSI": ("tsi", "tsi"),
+    "TPC": ("tpc1", "tpc"),
+    "PT": ("ptsi", "pt"),
 }
+
+# Filières dont aucun programme officiel n'est au corpus (ATS, BCPST et TB ne sont pas des
+# CPGE MPSI/PCSI…) : on renvoie [] plutôt que de laisser le repli injecter le programme MP,
+# qui serait un contresens. Le sujet reste au catalogue et la copie reste générable.
+_FILIERES_SANS_PROGRAMME = {"ATS", "BCPST", "TB"}
 
 
 def _normaliser_matiere(matiere: str) -> str:
@@ -77,7 +113,11 @@ def programme_pour_annee(annee: int, matiere: str = "maths", filiere: str = "MP"
 
     Repli automatique sur le millésime 2013 quand le 2021 n'est pas disponible.
     """
+    if filiere.strip().upper() in _FILIERES_SANS_PROGRAMME:
+        return []
     code = _normaliser_matiere(matiere)
+    if not code:  # épreuve sans programme officiel (français, langues)
+        return []
     year2021 = annee > config.MILLESIME_BASCULE
     niveaux = _FILIERE_NIVEAUX.get(filiere.strip().upper(), ("mpsi", "mp"))
     programmes: list[Path] = []
@@ -85,8 +125,17 @@ def programme_pour_annee(annee: int, matiere: str = "maths", filiere: str = "MP"
         p = _resoudre(level, code, year2021)
         if p is None and year2021:
             p = _resoudre(level, code, False)  # repli millésime 2013
+        if p is None and code == "info":
+            # Hors MP/MPI, « informatique » désigne le tronc commun MP-PC-PSI-PT, pas
+            # l'option informatique de la MP : ce repli passe AVANT le repli filière, qui
+            # servirait sinon le programme de l'option (contresens de périmètre).
+            p = _resoudre(level, "info-tc", year2021) or _resoudre("mp", "info-tc", year2021)
         if p is None and level != repli:
             p = _resoudre(repli, code, year2021)  # repli filière (MP fait foi)
-        if p is not None:
+        if p is None and code == "chimie":
+            # Seule la PC a un programme de chimie séparé : ailleurs (chimie MP, PSI…) la
+            # chimie est une partie du document officiel « Physique-chimie » de la filière.
+            p = _resoudre(level, "physique", year2021)
+        if p is not None and p not in programmes:  # TSI : sup et spé pointent le même document
             programmes.append(p)
     return programmes
