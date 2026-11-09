@@ -7,6 +7,11 @@ gardent un document de ce préfixe : zéro écriture, aucun retrait.
 ``--dry-run`` affiche le diff et n'écrit rien. Sans écart, aucune écriture,
 y compris ``updated_at``. Le passage qui écrit tient dans une transaction.
 
+Ensuite, le Markdown des corrigés publiés (``corriges/<slug>/{brut,guide}.md``)
+est relu quand son ETag a changé, et ``contenu`` mis à jour en base
+(``catalog.sync_corriges``). Indépendant du premier passage : l'un peut
+échouer sans bloquer l'autre.
+
     python manage.py sync_catalog_from_r2
     python manage.py sync_catalog_from_r2 --dry-run
 """
@@ -18,8 +23,10 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 
 from catalog.cache_markdown import vider_cache_markdown
-from catalog.document_store import client_s3, parametres_r2
+from catalog.document_store import client_s3, parametres_r2, variables_r2_manquantes
 from catalog.models import ExamContext
+from catalog.sync_corriges import decrire as decrire_corriges
+from catalog.sync_corriges import rafraichir_corriges
 from catalog.sync_r2 import (
     ListeInutilisable,
     appliquer_deplacements,
@@ -63,6 +70,30 @@ class Command(BaseCommand):
         )
 
     def handle(self, *args, **options) -> None:
+        self._fiches(options)
+        self._corriges(options)
+
+    def _corriges(self, options) -> None:
+        # Sans R2 (dev, tests), rien à relire : les corrigés viennent d'ingest_catalog.
+        if variables_r2_manquantes():
+            return
+        try:
+            params = parametres_r2()
+            client = client_s3(
+                endpoint_url=params["endpoint_url"],
+                access_key_id=params["access_key_id"],
+                secret_access_key=params["secret_access_key"],
+            )
+            bilan = rafraichir_corriges(client, params["bucket"], dry_run=options["dry_run"])
+        except (ImproperlyConfigured, ListeInutilisable) as exc:
+            self.stderr.write(f"Corrigés : liste inutilisable ({exc}). Aucune écriture.")
+            return
+        for ligne in decrire_corriges(bilan):
+            self.stdout.write(ligne)
+        if bilan.mis_a_jour and not options["dry_run"]:
+            vider_cache_markdown()
+
+    def _fiches(self, options) -> None:
         try:
             annales, copies = charger_listes()
             brut = set(annales) | set(copies)

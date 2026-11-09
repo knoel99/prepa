@@ -156,10 +156,28 @@ Render n'envoie pas les fichiers.
 Sans poste ni accès à Postgres : `gh workflow run publication-r2.yml -f branche=<branche de
 données> -f type=corriges|sujets`. Le code vient de `master`, la branche ne fournit que les
 fichiers. Pour `corriges`, le dossier réunit le Markdown et les SVG des tags
-`archive/figures-2026-lot-*` et les `.tex`/`.pdf` de la branche ; les autres familles reçoivent
-des dossiers vides. Le journal montre d'abord le `--dry-run`, puis l'envoi réel. Secrets lus dans
-`secrets.R2_*` (et `DOCUMENT_STORAGE`) ; s'ils manquent, le job échoue sans rien afficher.
-L'API relit R2 toutes les 15 min (`sync_catalog_from_r2`).
+`archive/figures-2026-lot-*` et les `.tex`/`.pdf` de la branche ; quand la branche porte aussi le
+Markdown (`donnees/corriges-sans-marque`), il prime sur celui des tags. Les autres familles
+reçoivent des dossiers vides. `dry_run` vaut `true` par défaut : le journal montre le plan et
+rien ne part ; relancer avec `-f dry_run=false` pour l'envoi réel. Une étape refuse tout contenu
+qui porte encore une marque ou un nom de site (`bellecopie.export.sans_marque --verifier`).
+Secrets lus dans `secrets.R2_*` (et `DOCUMENT_STORAGE`) ; s'ils manquent, le job échoue sans rien
+afficher.
+
+L'API relit R2 toutes les 15 min (`sync_catalog_from_r2`) : les fiches (`annales/`, `copies/`),
+puis le **Markdown des corrigés** (`corriges/<slug>/{brut,guide}.md`). Quand l'ETag d'un objet
+diffère de `meta["r2_etag"]` de la ligne, l'objet est relu, les liens de figures réécrits comme à
+l'ingestion, et `GeneratedCopy.contenu` mis à jour (`catalog/sync_corriges.py`). Republier un
+corrigé sur R2 suffit donc à changer ce que le site affiche, en 15 min au plus. La revue
+(`analyse`) ne part pas sur R2 : seul `ingest_catalog` la met à jour.
+
+### Copies IA déjà publiées (`nettoyage-marque-r2.yml`)
+
+`gh workflow run nettoyage-marque-r2.yml -f branche=donnees/corriges-sans-marque` lance
+`manage.py nettoyer_marque_r2` sur `copies/` : les objets texte qui portent la marque sont
+nettoyés, les PDF marqués remplacés par les PDF recompilés de la branche
+(`data/generated/copies/copie_<slug>_<variante>_latex.{pdf,meta.json}`). Chaque original
+modifié est d'abord copié sous `sauvegarde/2026-11-09/<clé>`. `dry_run=true` par défaut.
 
 ### Sujets transcrits en LaTeX
 
