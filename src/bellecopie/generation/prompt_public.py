@@ -454,10 +454,17 @@ def decrire_production(p: Production) -> list[str]:
     modele = libelle_modele(p.copie_modele) if p.copie_modele else ""
     niveau = _NIVEAUX.get(p.copie_niveau, "")
     copie = "1. Une première copie IA a été rédigée"
-    copie += f" par {modele}" if modele else " (modèle non consigné dans nos métadonnées)"
-    copie += f", {niveau}" if niveau else " (documents fournis non consignés)"
+    copie += f" par {modele}" if modele else ""
+    copie += f", {niveau}" if niveau else ""
     if p.copie_effort:
         copie += f", effort de réflexion « {p.copie_effort} »"
+    manquants = [
+        nom for nom, val in (("le modèle", modele), ("les documents fournis", niveau)) if not val
+    ]
+    if manquants:
+        pluriel = len(manquants) > 1 or not niveau
+        verbe = "ne sont pas consignés" if pluriel else "n'est pas consigné"
+        copie += f" ; {' et '.join(manquants)} {verbe} dans nos métadonnées"
     etapes.append(copie + ".")
     relecture = "2. Cette copie a été relue question par question"
     relecture += f" par {libelle_modele(p.corrige_modele)}" if p.corrige_modele else ""

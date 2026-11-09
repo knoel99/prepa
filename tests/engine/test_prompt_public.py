@@ -168,7 +168,10 @@ def test_production_honnete():
     assert "Claude Opus 5.5" in lignes[1] and "session antérieure" in lignes[1]
     assert "1 schéma a ensuite été dessiné et inséré" in lignes[2]
     inconnu = _mines(production=Production(a_corrige=True))["production"][0]
-    assert "non consigné" in inconnu
+    assert inconnu == (
+        "1. Une première copie IA a été rédigée ; le modèle et les documents fournis "
+        "ne sont pas consignés dans nos métadonnées."
+    )
     sans = _mines()["production"]
     assert len(sans) == 1 and "Aucun corrigé" in sans[0]
 
