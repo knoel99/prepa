@@ -301,6 +301,22 @@ export function reparerConversion(tex: string): string {
   return r;
 }
 
+/**
+ * Une formule en ligne hors de la copie (titres du Sommaire) : mêmes
+ * options et macros que `rehypeKatex` ci-dessous, même réparation sûre.
+ * `null` si KaTeX la refuse : l'appelant affiche alors le texte brut
+ * (pas de source grise dans un lien de navigation).
+ */
+export function formuleEnLigne(tex: string): string | null {
+  // L'annotation porte déjà la source passée à KaTeX (conversion réparée).
+  const source = reparerFormule(tex) ?? tex;
+  try {
+    return katex.renderToString(source, { ...optionsKatex(), displayMode: false, throwOnError: true });
+  } catch {
+    return null;
+  }
+}
+
 function passe(tex: string, displayMode: boolean): boolean {
   try {
     katex.renderToString(tex, { ...optionsKatex(), displayMode, throwOnError: true });
