@@ -1,7 +1,14 @@
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
-import { ApiException, detailEpreuve, lireValidations, listerEpreuvesToutes, listerFils } from "@/lib/api";
+import {
+  ApiException,
+  detailEpreuve,
+  lirePrompt,
+  lireValidations,
+  listerEpreuvesToutes,
+  listerFils,
+} from "@/lib/api";
 import { appliquerValidations } from "@/lib/validationCorrige";
 import { hrefAliasEpreuve } from "@/lib/adresseEpreuve";
 import { libelleBanque } from "@/lib/banques";
@@ -14,6 +21,8 @@ import { aideActive } from "@/lib/aideServeur";
 import { lireSessionPublique } from "@/lib/session";
 import { BoutonPartager } from "@/components/BoutonPartager";
 import { Discussions } from "@/components/Discussions";
+import { PromptPublic } from "@/components/PromptPublic";
+import { DOC_PROMPT, hrefPrompt, modePrompt, type PromptPublic as DonneesPrompt } from "@/lib/promptPublic";
 import { JsonLd } from "@/components/JsonLd";
 import { Pastille } from "@/components/Pastille";
 import { EpreuveTabs } from "@/components/EpreuveTabs";
@@ -92,6 +101,15 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
         noindex: true,
       });
     }
+    if (premierParam(sp.doc) === DOC_PROMPT) {
+      // Variante d'outil de la fiche : lisible, pas proposée à l'indexation.
+      return metaPage({
+        titre: `Prompt — ${titreEpreuve(ep)}`,
+        description: `Documents à joindre et prompts pour rédiger le corrigé de ${titreEpreuve(ep)} avec votre IA.`,
+        canonical: hrefPrompt(ep.slug),
+        noindex: true,
+      });
+    }
     const ref = referencementEpreuve(ep.slug, premierParam(sp.doc), dispoDe(ep));
     return metaPage({
       titre: titreEpreuve(ep),
@@ -125,10 +143,21 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
 
   const ref = referencementEpreuve(ep.slug, doc, dispoDe(ep));
   const ongletDiscussions = doc === DOC_DISCUSSIONS;
-  const texteStocke = ongletDiscussions ? null : texteActif(ep, ref.actif);
+  // L'onglet Prompt n'existe que pour une fiche qui a un sujet.
+  const ongletPrompt = doc === DOC_PROMPT && dispoDe(ep).sujet;
+  const panneauAPart = ongletDiscussions || ongletPrompt;
+  const texteStocke = panneauAPart ? null : texteActif(ep, ref.actif);
+  let donneesPrompt: DonneesPrompt | null = null;
+  if (ongletPrompt) {
+    try {
+      donneesPrompt = await lirePrompt(ep.slug);
+    } catch {
+      donneesPrompt = null;
+    }
+  }
   const session = await lireSessionPublique();
   let copies = ep.copies;
-  if (!ongletDiscussions && ep.copies.some((copie) => copie.avec_rapport_jury)) {
+  if (!panneauAPart && ep.copies.some((copie) => copie.avec_rapport_jury)) {
     try {
       copies = appliquerValidations(ep.copies, await lireValidations(ep.slug));
     } catch {
@@ -155,7 +184,7 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
 
   // Copie lue en vue Lecture : la fiche réserve une colonne de marge au sommaire (≥ 1280 px).
   const avecMarge =
-    !ongletDiscussions && (ref.actif === "copie" || ref.actif === "corrige") && vue === "lecture";
+    !panneauAPart && (ref.actif === "copie" || ref.actif === "corrige") && vue === "lecture";
   const banque = libelleBanque(ep.concours);
   const filiere = libelleFiliere(ep.filiere);
   const parBanque = { ...toutSupprimer(), concours: [ep.concours] };
@@ -165,7 +194,7 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
       <div className={avecMarge ? "fiche fiche--avec-marge" : "fiche"}>
         {avecMarge ? <div id="fiche-marge" className="fiche__marge" /> : null}
         <div className="min-w-0">
-          {!ref.noindex && !ongletDiscussions && (
+          {!ref.noindex && !panneauAPart && (
             <JsonLd data={donneesFilAriane(`${ep.matiere} ${ep.annee}`, ref.canonical)} />
           )}
           <nav aria-label="Fil d'Ariane">
@@ -226,6 +255,11 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
             mode={premierParam(sp.mode)}
             nbFils={nbFils}
             aideActive={await aideActive()}
+            prompt={
+              ongletPrompt ? (
+                <PromptPublic slug={ep.slug} donnees={donneesPrompt} mode={modePrompt(premierParam(sp.mode))} />
+              ) : null
+            }
             discussions={
               ongletDiscussions ? (
                 <Discussions

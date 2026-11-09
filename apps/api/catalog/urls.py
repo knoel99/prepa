@@ -3,6 +3,7 @@ from __future__ import annotations
 from django.urls import path
 
 from .document_views import document_contenu, figure_corrige
+from .prompt_vue import PromptEpreuveView
 from .validation_vues import ValidationCopieView, ValidationsEpreuveView
 from .views import (
     ExamContextDetailView,
@@ -18,6 +19,8 @@ app_name = "catalog"
 urlpatterns = [
     path("epreuves/", ExamContextListView.as_view(), name="epreuve-list"),
     path("epreuves/<slug:slug>/", ExamContextDetailView.as_view(), name="epreuve-detail"),
+    # Onglet « Prompt » : documents à joindre et prompts pour reproduire le corrigé.
+    path("epreuves/<slug:slug>/prompt/", PromptEpreuveView.as_view(), name="epreuve-prompt"),
     path(
         "epreuves/<slug:slug>/validations/",
         ValidationsEpreuveView.as_view(),
