@@ -22,6 +22,15 @@ def urls_epreuve(
     for ep in BANQUES_EXTERNES:
         if canonical_slug(ep.concours, ep.filiere, ep.matiere, ep.annee) == sg:
             return ep.sujet_url, ep.rapport_url
+    # Épreuve commune (filière composée « MP-MPI-PC-PSI ») : en production, la fiche
+    # composite est remplacée par une fiche par filière (`ingest_catalog
+    # --fiches-par-filiere`). La fiche `…_mp_…` reprend les URL de l'épreuve commune.
+    for ep in BANQUES_EXTERNES:
+        filieres = ep.filiere.split("-")
+        if len(filieres) > 1 and any(
+            canonical_slug(ep.concours, f, ep.matiere, ep.annee) == sg for f in filieres
+        ):
+            return ep.sujet_url, ep.rapport_url
 
     if concours not in ("X-ENS", "X"):
         return None, None
