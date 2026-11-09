@@ -1,5 +1,5 @@
 % Gabarit pandoc des corrigés publiés (brut et guidé). Contenu sans marque ni nom de site.
-% Généré par `bellecopie exporter-corriges` ; compilation : lualatex (latexmk -lualatex).
+% Compilation : lualatex (latexmk -lualatex).
 % Le Markdown reste la source unique : ne pas éditer ce fichier .tex à la main.
 \documentclass[11pt,a4paper]{article}
 

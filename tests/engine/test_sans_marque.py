@@ -39,6 +39,12 @@ def test_preambule_et_consigne_auteur_neutres():
     assert "\\author{Copie rédigée par IA}" in source
 
 
+def test_gabarit_sans_nom_d_outil_interne():
+    # Le .tex publié recopie le gabarit : ni nom de paquet, ni commande interne.
+    gabarit = (RACINE / "src/bellecopie/export/ressources/corrige.latex").read_text()
+    assert not re.search(r"bellecopie|exporter-corriges|data/generated", gabarit)
+
+
 def test_gabarit_pdf_sans_marque_ni_url():
     gabarit = (RACINE / "src/bellecopie/export/ressources/corrige.latex").read_text()
     assert "pdfauthor={Rédigé par IA}" in gabarit
