@@ -7,7 +7,16 @@ import { useEffect, useRef, useState } from "react";
  * avec retour visuel : vert si copié, rouge si refus du navigateur. Pensé pour
  * « coller dans un chatbot tiers » : un clic, tout le document, aucune sélection.
  */
-export function CopierBouton({ texte, label = "Copier" }: { texte: string; label?: string }) {
+export function CopierBouton({
+  texte,
+  label = "Copier",
+  cible = "la source Markdown",
+}: {
+  texte: string;
+  label?: string;
+  /** Ce qui est copié, lu par les lecteurs d'écran après le libellé. */
+  cible?: string;
+}) {
   const [etat, setEtat] = useState<"repos" | "copie" | "erreur">("repos");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -43,7 +52,7 @@ export function CopierBouton({ texte, label = "Copier" }: { texte: string; label
       ) : (
         <>
           {label}
-          <span className="sr-only"> la source Markdown</span>
+          <span className="sr-only"> {cible}</span>
         </>
       )}
     </button>

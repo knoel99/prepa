@@ -3830,3 +3830,100 @@ td.catalogue__annee {
     display: none;
   }
 }
+
+/* Onglet « Prompt » d'une fiche : documents à joindre, prompt à copier, production. */
+.prompt-public {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.prompt-public__chapo {
+  margin: 0.375rem 0 0;
+  max-width: 44rem;
+  color: var(--color-encre-douce);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.prompt-public__bloc {
+  min-width: 0;
+  padding: 1rem;
+}
+
+.prompt-public__entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.prompt-public__titre {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.prompt-public__titre--suite {
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.prompt-public__documents,
+.prompt-public__liste {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.prompt-public__documents {
+  list-style: disc;
+}
+
+ol.prompt-public__liste {
+  list-style: decimal;
+}
+
+ul.prompt-public__liste {
+  list-style: disc;
+}
+
+.prompt-public__note,
+.prompt-public__note-bloc {
+  color: var(--color-gris);
+}
+
+.prompt-public__note-bloc {
+  margin: 0.75rem 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.prompt-public__prompt {
+  max-height: 32rem;
+  margin: 0;
+  overflow: auto;
+  padding: 0.75rem;
+  border: 1px solid var(--color-filet);
+  border-radius: 6px;
+  background: var(--color-surface-douce);
+  color: var(--color-encre);
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.prompt-public__prompt:focus-visible {
+  outline: 2px solid var(--color-encre);
+  outline-offset: 2px;
+}
+
+.prompt-public__bloc > .prompt-public__titre:first-child {
+  margin-bottom: 0.5rem;
+}
