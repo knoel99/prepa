@@ -124,7 +124,7 @@ MINES_PONTS_2026: dict[str, tuple[str, ...]] = {
         "Informatique commune aux filières MP, PC et PSI",
         "Annexes » Informatique commune MP, PC et PSI",
     ),
-    "mines-ponts_mp-mpi-pc-psi_francais_2026": ("Français", "Annexes » Français"),
+    # Français : rapport indépendant (le rapport commun n'y renvoie que par un lien).
     "mines-ponts_mp-mpi-pc-psi_langue-vivante_2026": ("Langues Vivantes",),
 }
 

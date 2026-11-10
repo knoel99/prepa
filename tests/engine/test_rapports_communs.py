@@ -67,7 +67,8 @@ def test_tables_couvrent_les_epreuves_du_registre():
         if e.annee == 2026 and e.concours in ("Mines-Ponts", "ATS")
     }
     mines = {s for s, e in registre.items() if e.concours == "Mines-Ponts"}
-    assert set(MINES_PONTS_2026) == mines
+    # Le Français Mines-Ponts a son propre rapport (pas d'extrait du rapport commun).
+    assert set(MINES_PONTS_2026) == mines - {"mines-ponts_mp-mpi-pc-psi_francais_2026"}
     # Génie civil ATS : « Rapport non disponible pour la session 2026 ».
     ats = {s for s, e in registre.items() if e.concours == "ATS" and e.rapport_url}
     assert set(ATS_2026) == ats
