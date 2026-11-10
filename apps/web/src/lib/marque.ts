@@ -12,8 +12,8 @@ export const SITE_URL = "https://sujet-corriges.ai";
 export const DOMAINES_HISTORIQUES = ["labellecopie.fr", "www.labellecopie.fr"] as const;
 
 /**
- * Chemins jamais redirigés depuis un ancien domaine : l'API (webhooks Stripe,
- * relais du catalogue), la sonde Render et les ressources de build.
+ * Chemins jamais redirigés depuis un ancien domaine : l'API (relais du
+ * catalogue), la sonde Render et les ressources de build.
  * `(?!…)` est évalué sur le chemin sans le slash initial.
  */
 const EXCLUS = "(?!api(?:/|$)|healthz(?:/|$)|_next/)";
@@ -41,3 +41,10 @@ export function redirectionsDomaine() {
  * l'envoi est configuré. Seul le nom affiché (MARQUE) a changé.
  */
 export const ADRESSE_EXPEDITEUR = "ne-pas-repondre@labellecopie.fr";
+
+/**
+ * Dépôt GitHub public des corrigés, annoncé sur /contribuer. Tant que
+ * `DEPOT_CORRIGES_OUVERT` est faux, la page dit « bientôt », sans lien ni licence.
+ */
+export const DEPOT_CORRIGES_URL = "https://github.com/knoel99/corriges-concours";
+export const DEPOT_CORRIGES_OUVERT: boolean = false;

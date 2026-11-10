@@ -11,8 +11,11 @@ export { SITE_URL };
 export const DESCRIPTION_SITE =
   "Sujets des concours scientifiques transcrits par IA, rapports du jury et corrigés rédigés par IA, réunis par épreuve. Lecture libre, sans compte.";
 
+/** Titre de la page `/epreuves` (le catalogue), distinct de la marque. */
+export const TITRE_CATALOGUE = "Annales corrigées";
+
 export const DESCRIPTION_CATALOGUE =
-  "Liste des épreuves : sujets, rapports de jury, copies commentées et corrigés.";
+  "Annales corrigées des concours : sujets, rapports de jury et corrigés, épreuve par épreuve.";
 
 const OG = {
   type: "website" as const,
@@ -167,7 +170,7 @@ export function donneesFilAriane(nom: string, chemin: string) {
       {
         "@type": "ListItem",
         position: 1,
-        name: "Sujets et corrigés",
+        name: TITRE_CATALOGUE,
         item: `${SITE_URL}${CHEMIN_CATALOGUE}`,
       },
       {
