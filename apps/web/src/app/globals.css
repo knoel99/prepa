@@ -267,12 +267,22 @@ a {
 /* Dans le flux du contenu : en bas de l'écran si la page est courte,
    après le contenu dès qu'elle dépasse. Jamais fixé par-dessus. */
 .coque__pied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
   flex-shrink: 0;
   width: 100%;
   margin-top: auto;
   min-width: 0;
   border-top: 1px solid var(--color-filet);
   background: var(--color-fond);
+}
+
+/* Le thème a quitté le bandeau au bureau : il vit ici (et dans le menu téléphone). */
+.pied__theme {
+  margin: 0.25rem var(--cadre-pad-x);
 }
 
 /* La barre de question reste fixe : le pied doit pouvoir défiler au-dessus.
@@ -283,7 +293,7 @@ a {
 
 @media (min-width: 640px) {
   .coque__contenu:has(
-      .question-bloc-reserve:not(.question-bloc-reserve--ouverte, .question-bloc-reserve--chat)
+      .question-bloc-reserve:not(.question-bloc-reserve--ouverte)
     )
     .coque__pied {
     margin-bottom: 7.5rem;
@@ -292,10 +302,6 @@ a {
 
 .coque__contenu:has(.question-bloc-reserve--ouverte) .coque__pied {
   margin-bottom: min(70vh, 28rem);
-}
-
-.coque__contenu:has(.question-bloc-reserve--chat) .coque__pied {
-  margin-bottom: min(85vh, 40rem);
 }
 
 .pied__liens {
@@ -391,13 +397,70 @@ a {
 
 .entete__cta {
   flex-shrink: 0;
+  gap: 0.35rem;
   min-height: 32px;
-  padding: 0 0.7rem;
+  margin-left: 0.25rem;
+  padding: 0 0.8rem;
   font-size: 12.5px;
 }
 
 .entete__cta[aria-current] {
   box-shadow: inset 0 0 0 2px var(--color-accent);
+}
+
+/* Recherche du bandeau : formulaire GET vers /epreuves (paramètre q). */
+.entete__recherche {
+  position: relative;
+  display: none;
+  flex: 0 1 15rem;
+  min-width: 9rem;
+  margin-left: auto;
+}
+
+.entete__recherche-loupe {
+  position: absolute;
+  top: 50%;
+  left: 11px;
+  display: inline-flex;
+  color: var(--color-gris);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.entete__recherche-champ {
+  display: block;
+  width: 100%;
+  height: 32px;
+  padding: 0 12px 0 33px;
+  box-sizing: border-box;
+  border: 1px solid var(--color-filet-fort);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-encre);
+  font: inherit;
+  font-size: 13px;
+  transition: var(--transition-couleurs);
+}
+
+.entete__recherche-champ::placeholder {
+  color: var(--color-gris);
+}
+
+.entete__recherche-champ:focus {
+  border-color: var(--color-accent);
+}
+
+.entete__recherche--panneau {
+  display: block;
+  flex: none;
+  max-width: none;
+  margin: 0;
+}
+
+/* 16 px sur téléphone : iOS ne zoome pas au focus. */
+.entete__recherche--panneau .entete__recherche-champ {
+  height: 40px;
+  font-size: 16px;
 }
 
 .entete__sortie {
@@ -418,12 +481,12 @@ a {
   color: var(--color-encre);
 }
 
-.entete__burger {
+.entete__icone {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   flex-shrink: 0;
   border: 0;
   border-radius: 6px;
@@ -432,7 +495,8 @@ a {
   cursor: pointer;
 }
 
-.entete__burger:hover {
+.entete__icone:hover,
+.entete__icone[aria-expanded="true"] {
   background: var(--color-survol);
 }
 
@@ -450,19 +514,24 @@ a {
   cursor: pointer;
 }
 
-.entete__menu {
+/* Panneaux téléphone sous la barre : menu ou champ de recherche. */
+.entete__panneau {
   position: absolute;
   z-index: 2;
   top: 100%;
   right: 0;
   left: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 0.5rem var(--cadre-pad-x) 0.75rem;
+  padding: 0.75rem var(--cadre-pad-x);
   border-bottom: 1px solid var(--color-filet);
   background: var(--color-surface);
   box-shadow: var(--shadow-popover);
+}
+
+.entete__menu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 0.5rem;
 }
 
 .entete__menu .entete__lien,
@@ -473,20 +542,25 @@ a {
   text-align: left;
 }
 
+/* Spécificité 0,2,0 : l'emporte sur `.capsule`, déclarée plus bas. */
 @media (max-width: 899.98px) {
-  .entete__connexion,
-  .entete__session {
+  .entete .entete__bureau {
     display: none;
   }
 }
 
 @media (min-width: 900px) {
-  .entete__liens {
+  .entete__liens,
+  .entete__recherche {
     display: flex;
   }
 
-  .entete__burger,
-  .entete__menu,
+  .entete__recherche--panneau {
+    display: block;
+  }
+
+  .entete .entete__mobile,
+  .entete__panneau,
   .entete__voile {
     display: none;
   }
@@ -533,55 +607,6 @@ a {
   border: 1px solid var(--color-filet);
   border-radius: 8px;
   background: var(--color-surface);
-}
-
-.grille-forfaits {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
-  gap: 0.75rem;
-  margin-top: 1.5rem;
-}
-
-.forfait {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  min-width: 0;
-  padding: 1rem;
-  border: 1px solid var(--color-filet);
-  border-radius: 8px;
-  background: var(--color-surface);
-}
-
-.forfait--avant {
-  border-color: var(--color-accent-filet);
-  background: var(--color-accent-doux);
-}
-
-.forfait__prix {
-  margin: 0;
-  font-size: 1.35rem;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-.forfait__periode {
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--color-gris);
-}
-
-.forfait__points {
-  margin: 0;
-  padding-left: 1.1rem;
-  font-size: 0.875rem;
-  line-height: 1.45;
-}
-
-.forfait__action {
-  margin-top: auto;
 }
 
 /* ------------------------------------------------------------- Boutons */
@@ -658,6 +683,13 @@ a {
 .capsule:hover {
   background: var(--color-encre-survol);
   color: var(--color-sur-encre);
+}
+
+/* Bouton « Faire un don » de /soutenir. */
+.capsule--don {
+  min-height: 40px;
+  padding-inline: 1.25rem;
+  font-size: 14px;
 }
 
 .capsule--large {
@@ -2255,46 +2287,6 @@ td.catalogue__annee {
   font-size: 12px;
 }
 
-.question-bloc--chat {
-  max-height: min(85vh, 40rem);
-}
-
-.question-bloc__fil {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  max-height: 10rem;
-  margin: 0;
-  overflow: auto;
-}
-
-.question-bloc__fil:empty {
-  display: none;
-}
-
-.question-bloc__bulle {
-  margin: 0;
-  border-radius: 0.4rem;
-  background: var(--color-surface-douce);
-  padding: 0.45rem 0.6rem;
-  font-size: 13px;
-  line-height: 1.45;
-  white-space: pre-wrap;
-}
-
-.question-bloc__bulle--ia {
-  border: 1px solid var(--color-sanguine-doux);
-  background: var(--color-sanguine-doux);
-}
-
-.question-bloc__role {
-  display: block;
-  margin-bottom: 0.15rem;
-  color: var(--color-gris);
-  font-size: 11px;
-  font-weight: 600;
-}
-
 .question-bloc__erreur {
   margin: 0;
   color: var(--color-danger);
@@ -2359,12 +2351,8 @@ td.catalogue__annee {
   height: min(70vh, 28rem);
 }
 
-.question-bloc-reserve--chat {
-  height: min(85vh, 40rem);
-}
-
 @media (min-width: 640px) {
-  .question-bloc-reserve:not(.question-bloc-reserve--ouverte, .question-bloc-reserve--chat) {
+  .question-bloc-reserve:not(.question-bloc-reserve--ouverte) {
     height: 7.5rem;
   }
 }
@@ -2559,103 +2547,6 @@ td.catalogue__annee {
   }
 }
 
-/* ------------------------------------------------- Aperçu /entrainement */
-
-.apercu-sujet__origine {
-  margin: 0 0 0.5rem;
-  color: var(--color-gris);
-  font-size: 13px;
-  line-height: 1.45;
-}
-
-.apercu-sujet__feuille {
-  padding: 0.85rem 1rem 1rem;
-}
-
-.apercu-sujet__corps {
-  font-size: 0.875rem;
-  line-height: 1.45;
-}
-
-.apercu-sujet__corps .document__titre {
-  margin: 0 0 0.45rem;
-  font-size: 1.05rem;
-}
-
-.apercu-sujet__corps h2 {
-  margin-top: 0.7rem;
-  padding-top: 0;
-  border-top: 0;
-  font-size: 1rem;
-}
-
-.apercu-sujet__corps p,
-.apercu-sujet__corps blockquote {
-  margin-top: 0.35rem;
-  margin-bottom: 0;
-  line-height: 1.45;
-}
-
-.apercu-sujet__corps blockquote {
-  padding-left: 0.7rem;
-}
-
-.apercu-sujet__corps .katex-display {
-  margin-block: 0.4rem;
-  font-size: 0.85em;
-}
-
-.apercu-sujet__promesse {
-  margin: 0.85rem 0 0;
-  max-width: 36rem;
-  font-size: 0.9375rem;
-  line-height: 1.45;
-}
-
-.apercu-sujet__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 0.75rem;
-}
-
-/* Sous 900 px la barre du haut mange de la hauteur : on resserre l'aperçu
-   pour garder le bouton d'inscription dans le premier écran à 390 px. */
-@media (max-width: 899.98px) {
-  .apercu-sujet section {
-    margin-top: 0.65rem;
-  }
-
-  .apercu-sujet__feuille {
-    padding: 0.5rem 0.75rem 0.45rem;
-  }
-
-  .apercu-sujet__corps .document__titre {
-    margin-bottom: 0.25rem;
-  }
-
-  .apercu-sujet__corps h2 {
-    margin-top: 0.35rem;
-  }
-
-  .apercu-sujet__corps .katex-display {
-    margin-block: 0.2rem;
-  }
-
-  .apercu-sujet__promesse {
-    margin-top: 0.45rem;
-  }
-
-  .apercu-sujet__actions {
-    margin-top: 0.45rem;
-  }
-
-  .apercu-sujet .texte-aide {
-    margin-top: 0.35rem;
-  }
-}
-
 /* --------------------------------------------------------------- Accueil */
 /*
  * Accroche + spécimen de corrigé guidé, puis blocs séparés par un filet.
@@ -2763,11 +2654,6 @@ td.catalogue__annee {
 @media (max-width: 479.98px) {
   .accueil__actions > .accueil__cta {
     flex: 1 1 100%;
-  }
-
-  /* La barre affiche déjà « Commencer gratuitement » juste au-dessus. */
-  .accueil__hero .accueil__cta--inscription {
-    display: none;
   }
 }
 
@@ -3339,24 +3225,6 @@ td.catalogue__annee {
   line-height: 1.45;
 }
 
-.accueil__tarifs {
-  margin: 1rem 0 0;
-  max-width: 46ch;
-  color: var(--color-gris);
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-/* Seul lien inséré dans une phrase : le soulignement doit atteindre 3:1. */
-.accueil__tarifs .lien {
-  text-decoration-color: var(--color-gris-pale);
-}
-
-/* Même spécificité que la règle ci-dessus, placée après : le survol reste visible. */
-.accueil__tarifs .lien:hover {
-  text-decoration-color: currentColor;
-}
-
 .usages {
   grid-area: usages;
   display: grid;
@@ -3513,16 +3381,13 @@ td.catalogue__annee {
   }
 }
 
-/* À 390 px le logo, le bouton plein et le burger tiennent sur une ligne. */
+/* À 390 px le logo, la loupe et le burger tiennent sur une ligne. */
 @media (max-width: 420px) {
   .entete__marque {
     margin-right: 0.25rem;
     font-size: 13px;
   }
 
-  .capsule.entete__cta {
-    padding-inline: 0.55rem;
-  }
 }
 
 /*
@@ -3773,8 +3638,8 @@ td.catalogue__annee {
 }
 
 /* Sélecteur de thème (`components/SelecteurTheme.tsx`) : trois boutons à
-   bascule. Compact (icônes) dans la barre dès 900 px, avec libellés dans le
-   menu en dessous. */
+   bascule. Compact (icônes) dans le pied de page, avec libellés dans le menu
+   téléphone. */
 .selecteur-theme {
   display: inline-flex;
   align-items: center;
@@ -3829,10 +3694,6 @@ td.catalogue__annee {
   white-space: nowrap;
 }
 
-.entete__theme {
-  margin-right: 0.25rem;
-}
-
 .entete__theme-menu {
   align-self: flex-start;
   margin-top: 0.5rem;
@@ -3842,11 +3703,6 @@ td.catalogue__annee {
   min-height: 36px;
 }
 
-@media (max-width: 899.98px) {
-  .entete__theme {
-    display: none;
-  }
-}
 
 /* Onglet « Prompt » d'une fiche : documents à joindre, prompt à copier, production. */
 .prompt-public {
