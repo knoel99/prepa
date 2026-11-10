@@ -6,8 +6,20 @@ Une base Postgres (`bellecopie-db`, plan Basic déjà en place), deux schémas, 
 rôles. Django est la source de vérité des comptes. Next est un BFF : le navigateur
 ne parle qu'à l'origine du front, et ne stocke pas les JWT.
 
-Le reste de ce document (allauth, Redis, worker, Stripe, dépôt de copies,
-e-mail académique) est un **horizon**. Il n'est pas la V1.
+Le reste de ce document (allauth, Redis, worker, e-mail académique) est un
+**horizon**. Il n'est pas la V1.
+
+**Décision 2026-11 : site gratuit, sans IA intégrée.** Plus d'abonnement (des dons
+via un lien de paiement Stripe, `BELLECOPIE_LIEN_DON` sur `bellecopie-front`), plus
+de sujet d'entraînement, d'aide IA, de chat « Demander à l'IA » ni de dépôt de copie
+noté. Les tables `auth_abonnement`, `auth_abonnement_clos`, `auth_evenement_stripe`
+(`comptes.0008`), `discussion_redaction_ia`, `discussion_redaction_message`
+(`discussions.0007`), `auth_depot` (`depots.0002`), `auth_sujet_inedit`
+(`entrainement.0002`) `auth_ia_gratuite_jour` (`ia_gratuite.0002`) sont supprimées
+par migration (le `search_path` `auth, catalogue, public` résout les noms). Les apps
+`depots`, `entrainement` et `ia_gratuite` ne gardent que `apps.py` et `migrations/` :
+à retirer d'`INSTALLED_APPS` après déploiement de la migration de suppression. Les
+pistes Stripe, dépôt et correction IA ci-dessous sont abandonnées.
 
 ### Schémas et rôles
 
@@ -71,8 +83,7 @@ sur le réseau privé sans cet en-tête, le secret reste optionnel.
 
 ### Hors périmètre V1
 
-OAuth, magic link, vérification d'e-mail, dépôt ou notation de copies, rôles
-correcteur / Premium / Stripe, bannière cookies, RLS, deuxième base, SEO /
+OAuth, magic link, vérification d'e-mail, rôles correcteur, bannière cookies, RLS, deuxième base, SEO /
 `llms.txt`, cron de purge (la durée de deux ans est écrite dans la mention ;
 l'avertissement par e-mail attend un canal HTTPS, le SMTP Free étant bloqué).
 
@@ -113,10 +124,10 @@ débloque » (gratuit / Premium ✦ / statut vérifié). Lecture = toujours sans
 bellecopie-front (Next.js SSR)  ← navigateur (cookies de session)
         │ proxy /api (API_ORIGIN interne — existant)
 bellecopie-api (Django + gunicorn)
-        │                    ├── bellecopie-db (Postgres — users, rôles, copies, fils, abonnements)
+        │                    ├── bellecopie-db (Postgres — users, rôles, copies, fils)
         │                    ├── bellecopie-kv (Render Key Value — sessions, rate-limit, cache)   [nouveau]
 bellecopie-worker (background worker Django-RQ)                                                    [nouveau]
-        └── corrections IA, envoi d'emails, génération — hors requête HTTP
+        └── envoi d'emails — hors requête HTTP
 cron jobs Render : ingestion hebdo du corpus, relances, nettoyage tokens          [nouveau]
 ```
 
@@ -125,16 +136,15 @@ Ce que Render fournit (et qu'on utilise) :
   `basic-256mb` à un plan avec sauvegardes point-in-time avant l'ouverture des comptes.
 - **Key Value (Redis managé)** — backend de sessions Django + file Django-RQ +
   rate-limiting (tentatives de connexion). Plan free/starter suffit au début.
-- **Background workers** — un service `type: worker` qui exécute Django-RQ : la
-  correction IA d'une copie (30–120 s) ne doit jamais bloquer gunicorn.
+- **Background workers** — un service `type: worker` qui exécute Django-RQ : un
+  envoi lent ne doit jamais bloquer gunicorn.
 - **Cron jobs** — `bellecopie corpus`/`make pipeline` planifiés (ingestion), purge
   des tokens de vérification expirés.
-- **Env groups** — regrouper les secrets partagés web/worker (clés LLM, Stripe,
-  Resend, `DJANGO_SECRET_KEY`).
+- **Env groups** — regrouper les secrets partagés web/worker (Resend,
+  `DJANGO_SECRET_KEY`).
 - **Autoscaling & health checks** — déjà en place ; garder `/healthz`.
 - Ce que Render **ne fournit pas** : envoi d'emails (prendre **Resend** ou Brevo —
-  domaine vérifié, DKIM), paiement (**Stripe** Checkout + webhooks), stockage objet
-  pour les copies uploadées (**Cloudflare R2** ou S3 eu-central — Render n'a pas de
+  domaine vérifié, DKIM), stockage objet (**Cloudflare R2** — Render n'a pas de
   stockage objet ; le disque persistant Render est mono-service, insuffisant ici).
 
 ## Implémentation Django (bellecopie-api)
@@ -146,8 +156,6 @@ Ce que Render fournit (et qu'on utilise) :
 2. **Modèle** :
    - `Profile(user, role: etudiant|correcteur, verifie: bool, etablissement: str?, etablissement_affiche: bool)`
    - `DomaineAcademique(pattern)` — la même regex que le design, en données.
-   - `Abonnement(user, statut, stripe_customer_id, stripe_subscription_id)`
-   - `CopieDeposee(user, epreuve, fichier_url, note_ia, rapport_json, statut)`
    - `Commentaire(user, epreuve, ancre_question, contenu, parent)` — les fils.
      Réalisé par `DiscussionThread` : `ancre_question` (optionnel, vide si le fil
      porte sur l'épreuve) est l'id stable du titre (`h2`, `h3` ou `h4`) produit
@@ -159,27 +167,11 @@ Ce que Render fournit (et qu'on utilise) :
      (issue #86). Mêmes ids de blocs, nouveau texte rédigé par la personne.
      Table `discussion_modification`. Elle ne remplit pas `blocs` ni
      `ancre_question` d'un fil, et ne réécrit pas le Markdown source.
-   - `RedactionIa(user, epreuve, blocs, messages, contenu)` — mode IA écrit
-     (issue #87). Chat sur les mêmes ids : la personne demande par écrit,
-     l'IA répond par un message, ou la personne dépose son texte.
-     Tables `discussion_redaction_ia` et `discussion_redaction_message`.
-     Pas de fil, pas de badge public, pas de réécriture du Markdown source.
 3. **Vérification académique** : à la confirmation d'email, si le domaine matche →
    `verifie=True`. Re-vérification si changement d'email. Badge « ✓ vérifié »
    uniquement sur cette base.
-4. **Abonnement** : Stripe Checkout (mode subscription) + webhook signé
-   (`checkout.session.completed`, `invoice.paid`, `customer.subscription.updated`,
-   `customer.subscription.deleted`) → forfait du compte (`gratuit`, `pro`, `max`,
-   `ultra`). Ces deux codes remplacent `max5` / `max20` (2026-11, migration
-   `comptes.0007`) : les anciens codes reçus dans les métadonnées Stripe sont convertis, et
-   `STRIPE_PRICE_MAX5` / `STRIPE_PRICE_MAX20` (comme `BELLECOPIE_OPENROUTER_MODELE_MAX5/MAX20`)
-   restent lus en repli si les nouveaux noms sont vides. `STRIPE_MODE=test` par défaut ; `live` exige une clé, des prix et un
-   webhook live. Le portail client sert à changer ou résilier.
-   `comptes.accroche_openrouter` est le point d'accroche de #237 (clé OpenRouter),
-   non implémenté. La correction approfondie = paiement one-shot Stripe, versé au
-   correcteur (Stripe Connect à terme).
-5. **CSRF** : le front SSR passe le cookie ; garder le middleware Django standard.
-6. **RGPD** : région Frankfurt déjà bonne ; ajouter export + suppression de compte
+4. **CSRF** : le front SSR passe le cookie ; garder le middleware Django standard.
+5. **RGPD** : région Frankfurt déjà bonne ; ajouter export + suppression de compte
    (le design l'annonce : « suppression du compte et des données en un clic »).
 
 ## Modifications render.yaml (delta)
@@ -187,7 +179,7 @@ Ce que Render fournit (et qu'on utilise) :
 ```yaml
 services:
   # … bellecopie-api : ajouter envVars REDIS_URL (fromService bellecopie-kv),
-  #   RESEND_API_KEY / STRIPE_* / R2_* via env group « bellecopie-secrets »
+  #   RESEND_API_KEY / R2_* via env group « bellecopie-secrets »
 
   - type: keyvalue
     name: bellecopie-kv
@@ -220,12 +212,10 @@ services:
   const `emailAcad`). Server Actions ou POST vers `/api/auth/...` proxifié.
 - NavBar : « Se connecter » (ghost) quand déconnecté ; avatar/initiale + menu quand
   connecté (le design montre l'état déconnecté).
-- Gating : boutons « ✦ Expliquer à partir du cours », dépôt de copie, réponse dans
-  un fil → redirigent vers `/compte` si anonyme, vers Stripe Checkout si non-Premium.
+- Gating : réponse dans un fil, « Modifier » → redirigent vers `/compte` si anonyme.
 
 ## Ordre de livraison conseillé
 
 1. Key Value + allauth + page /compte (comptes gratuits, fils en écriture).
 2. Vérification académique + badges ✓ (table des domaines).
-3. Worker + upload copies (R2) + correction IA en file.
-4. Stripe (Premium, puis correction approfondie).
+3. Worker (envois d'e-mails hors requête).

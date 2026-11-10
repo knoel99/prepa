@@ -52,8 +52,15 @@ proxifiées vers `API_ORIGIN` (défaut `http://127.0.0.1:8000`).
 | `/epreuves/[slug]` | Fiche : onglets Sujet, Rapport, Corrigé, Copie lorsqu'ils existent, et Discussions |
 | `/epreuves/[slug]?doc=discussions` | Fils de l'épreuve ; `&thread=<id>` ouvre un fil (non indexé) |
 | `/mentions-legales` | Éditeur, adresse, contact et hébergeur |
-| `/confidentialite` | Données du compte, des dépôts, des sujets inédits et des discussions |
-| `/cgv` | Conditions de vente et droit de rétractation de 14 jours |
+| `/confidentialite` | Données du compte et des discussions ; Stripe comme prestataire des dons |
+| `/epreuves` | Annales corrigées : recherche (`?q=`, aussi depuis le bandeau), filtres |
+| `/contribuer` | Signaler une erreur, proposer une modification, poser une question ; dépôt GitHub annoncé |
+| `/soutenir` | Dons : bouton vers le lien Stripe de `BELLECOPIE_LIEN_DON`, sinon « bientôt » |
+
+Pages retirées, redirigées en 308 (`src/lib/redirections.ts`) : `/tarifs` et
+`/abonnement/*` → `/soutenir`, `/entrainement*` → `/epreuves`, `/cgv` →
+`/mentions-legales`, `/compte/depots/*` → `/compte`. Le site ne vend rien et
+n'intègre aucune IA.
 
 Le corrigé et la copie se lisent en Markdown (KaTeX) ou en source. Sujet et rapport
 ouvrent l'URL officielle de la banque.
