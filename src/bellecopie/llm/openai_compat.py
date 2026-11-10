@@ -373,13 +373,20 @@ class OpenAICompatibleProvider:
                             file=sys.stderr,
                             flush=True,
                         )
-                    if getattr(delta, "content", None):
+                    contenu = getattr(delta, "content", None)
+                    if isinstance(contenu, list):
+                        # Mistral renvoie le delta en blocs typés là où les autres
+                        # distributeurs envoient une chaîne : on ne garde que le texte.
+                        contenu = "".join(
+                            getattr(bloc, "text", "") or "" for bloc in contenu if bloc is not None
+                        )
+                    if contenu:
                         if phase != "text":
                             phase = "text"
                             print(
                                 f"\n[{self.name}] rédaction…", end="", file=sys.stderr, flush=True
                             )
-                        buf.append(delta.content)
+                        buf.append(contenu)
                         txt = "".join(buf)
                         total = len(set(Q_AUDIT.findall(txt)))
                         done = len(set(Q_COPIE.findall(txt)))

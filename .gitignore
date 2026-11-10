@@ -230,6 +230,10 @@ __marimo__/
 /data/generated/copies/*.tex
 /data/generated/copies/*.json
 /data/generated/copies/*.jsonl
+# Sous-produits de compilation pdflatex
+/data/generated/copies/*.aux
+/data/generated/copies/*.log
+/data/generated/copies/*.out
 # Repli legacy (avant renommage corriges/ → copies/)
 /data/generated/corriges/*.md
 /data/generated/corriges/*.pdf

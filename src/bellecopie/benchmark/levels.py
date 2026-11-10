@@ -64,7 +64,7 @@ def _annales_documents(concours, filiere, matiere, annee, programmes, sujet) -> 
     """
     docs = documents_programmes(programmes)
     n_socle = len(docs)
-    for ante in corpus.annales_anterieures(matiere, annee):
+    for ante in corpus.annales_anterieures(matiere, annee, concours, filiere):
         ref = f"{matiere} {ante.annee}"
         docs.append(Document(f"sujet_{ante.annee}", f"Sujet antérieur — {ref}", ante.sujet))
         docs.append(Document(f"rapport_{ante.annee}", f"Rapport antérieur — {ref}", ante.rapport))
@@ -82,7 +82,7 @@ def composer(niveau: str, concours: str, filiere: str, matiere: str, annee: int)
     if niveau not in LEVELS:
         raise ValueError(f"niveau inconnu : {niveau!r} (attendu : {', '.join(LEVELS)})")
 
-    ce = corpus.chemins_epreuve(matiere, annee)
+    ce = corpus.chemins_epreuve(matiere, annee, concours, filiere)
     programmes = corpus.programme_pour_annee(annee, matiere, filiere)
 
     # touriste : modèle nu, sujet seul.
