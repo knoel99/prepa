@@ -249,9 +249,10 @@ class SyncCatalogTests(TestCase):
         _commande(annales, copies)
 
         creee = ExamContext.objects.get(slug="centrale-supelec_mp_maths-1_2026")
-        self.assertEqual(creee.concours, "centrale-supelec")
-        self.assertEqual(creee.filiere, "mp")
-        self.assertEqual(creee.matiere, "maths-1")
+        # Libellés du registre pour cette épreuve-là (Maths 1 MP-MPI), pas ceux de la voisine.
+        self.assertEqual(creee.concours, "Centrale-Supélec")
+        self.assertEqual(creee.filiere, "MP")
+        self.assertEqual(creee.matiere, "Maths 1")
         self.assertEqual(creee.annee, 2026)
         self.assertNotEqual(creee.matiere, voisine.matiere)
         self.assertNotEqual(creee.concours, voisine.concours)
@@ -264,6 +265,65 @@ class SyncCatalogTests(TestCase):
         self.assertEqual(voisine.concours, "X-ENS")
         self.assertEqual(voisine.sujet_url, "https://banque.example/sujet")
         self.assertEqual(ExamContext.objects.count(), 2)
+
+    def test_hors_registre_garde_les_segments_de_cle(self):
+        _commande({"annales/centrale-supelec/mp/maths-9/2026/sujet.pdf"}, set())
+        creee = ExamContext.objects.get(slug="centrale-supelec_mp_maths-9_2026")
+        self.assertEqual(
+            (creee.concours, creee.filiere, creee.matiere), ("centrale-supelec", "mp", "maths-9")
+        )
+
+    def test_libelles_en_slug_corriges_sans_toucher_au_saisi(self):
+        """Prod 2026-11 : fiches par filière créées avec les segments de clé R2."""
+        en_slug = ExamContext.objects.create(
+            concours="x-ens",
+            filiere="pc",
+            matiere="informatique-b",
+            annee=2026,
+            slug="x-ens_pc_informatique-b_2026",
+            has_sujet=True,
+        )
+        saisie = ExamContext.objects.create(
+            concours="CentraleSupélec",
+            filiere="MP",
+            matiere="maths-1",
+            annee=2026,
+            slug="centrale-supelec_mp_maths-1_2026",
+            has_sujet=True,
+        )
+        hors_registre = ExamContext.objects.create(
+            concours="mines-ponts",
+            filiere="mpi",
+            matiere="informatique-commune",
+            annee=2026,
+            slug="mines-ponts_mpi_informatique-commune_2026",
+            has_sujet=True,
+        )
+        annales = {
+            "annales/x-ens/pc/informatique-b/2026/sujet.pdf",
+            "annales/centrale-supelec/mp/maths-1/2026/sujet.pdf",
+            "annales/mines-ponts/mpi/informatique-commune/2026/sujet.pdf",
+        }
+        sortie, _ = _commande(annales, set(), dry_run=True)
+        self.assertIn("libellés « X-ENS / PC / Informatique B »", sortie)
+        en_slug.refresh_from_db()
+        self.assertEqual(en_slug.matiere, "informatique-b")  # dry-run : rien d'écrit
+
+        _commande(annales, set())
+        for fiche in (en_slug, saisie, hors_registre):
+            fiche.refresh_from_db()
+        self.assertEqual(
+            (en_slug.concours, en_slug.filiere, en_slug.matiere), ("X-ENS", "PC", "Informatique B")
+        )
+        self.assertEqual(en_slug.slug, "x-ens_pc_informatique-b_2026")
+        # Libellé saisi à la main conservé ; seul le champ resté en slug change.
+        self.assertEqual((saisie.concours, saisie.matiere), ("CentraleSupélec", "Maths 1"))
+        # Hors registre (l'informatique commune Mines-Ponts ne couvre pas la MPI) : inchangé.
+        self.assertEqual(hors_registre.matiere, "informatique-commune")
+
+        # Second passage : aligné, aucune écriture.
+        sortie, _ = _commande(annales, set(), dry_run=True)
+        self.assertNotIn("libellés", sortie)
 
     def test_met_a_jour_sans_ecraser_la_cle_plate(self):
         epreuve = ExamContext.objects.create(
@@ -439,10 +499,13 @@ class SyncCatalogTests(TestCase):
                 self.assertFalse(ExamContext.objects.filter(slug=SLUG_CCINP).exists())
                 self.assertFalse(ExamContext.objects.filter(filiere=FILIERE_CCINP).exists())
                 lignes = list(
-                    ExamContext.objects.filter(matiere="francais-philosophie", annee=2026)
+                    ExamContext.objects.filter(slug__in=[_slug_ccinp(s) for s in SIGLES_CCINP])
                 )
                 self.assertEqual(len(lignes), len(SIGLES_CCINP))
-                self.assertEqual({ligne.filiere for ligne in lignes}, set(SIGLES_CCINP))
+                self.assertEqual(
+                    {ligne.filiere for ligne in lignes}, {LIBELLES[s] for s in SIGLES_CCINP}
+                )
+                self.assertEqual({ligne.matiere for ligne in lignes}, {"Français-philosophie"})
                 self.assertEqual(
                     {ligne.slug for ligne in lignes},
                     {_slug_ccinp(s) for s in SIGLES_CCINP},
@@ -461,7 +524,7 @@ class SyncCatalogTests(TestCase):
                 self.assertEqual(detail.status_code, 200, detail.content)
                 corps = detail.json()
                 self.assertEqual(corps["slug"], _slug_ccinp("mp"))
-                self.assertEqual(corps["filiere"], "mp")
+                self.assertEqual(corps["filiere"], "MP")
                 self.assertEqual(corps["copies_commentees"][0]["markdown"], PHRASE_CCINP)
                 self.assertEqual(corps["copies_commentees"][0]["cle_md"], CANON_CCINP_MD)
                 self.assertEqual(corps["copies_commentees"][0]["cle_pdf"], CANON_CCINP_PDF)
@@ -612,11 +675,11 @@ class SyncCatalogTests(TestCase):
         existante.refresh_from_db()
         self.assertEqual(existante.slug, _slug_ccinp("mp"))
         self.assertEqual(existante.filiere, "MP")
-        self.assertEqual(existante.concours, "ccinp")
+        # Les segments restés en slug prennent les libellés du registre.
+        self.assertEqual(existante.concours, "CCINP")
+        self.assertEqual(existante.matiere, "Français-philosophie")
         self.assertEqual(
-            ExamContext.objects.filter(
-                matiere="francais-philosophie", annee=2026, filiere__iexact="mp"
-            ).count(),
+            ExamContext.objects.filter(slug=_slug_ccinp("mp")).count(),
             1,
         )
         self.assertEqual(ExamContext.objects.count(), len(SIGLES_CCINP))
