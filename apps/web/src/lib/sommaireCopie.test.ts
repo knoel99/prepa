@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
-import { htmlCopie } from "./htmlCopie.ts";
-import { arborescence, extraireSommaire, hrefAncre } from "./sommaireCopie.ts";
+import { formuleEnLigne, htmlCopie } from "./htmlCopie.ts";
+import { arborescence, extraireSommaire, hrefAncre, texteDeTex } from "./sommaireCopie.ts";
 
 describe("sommaire lu sur les titres rendus", () => {
   it("reprend les id h2–h4, sans le lien Commenter ni un second slug", () => {
@@ -41,7 +41,73 @@ describe("sommaire lu sur les titres rendus", () => {
     assert.equal(sommaire[2]?.id, "partie-i-oscillateurs-question-1-a");
   });
 
-  it("affiche la source TeX d'un titre, pas le MathML en double", () => {
+  it("rend les maths d'un titre avec KaTeX, texte brut propre à côté", () => {
+    const md = [
+      "## I. Quelques propriétés de $\\mathrm{O}_n(\\mathbb{R})$",
+      "",
+      "## II. Calcul différentiel sur \\(\\mathrm{O}_n(\\mathbb{R})\\) et $\\mathrm{SL}_n(\\mathbb{R})$",
+      "",
+      "### Question 3 : $\\abs{x} \\leq \\norm{M}$",
+    ].join("\n");
+    const html = htmlCopie(md, { blocs: true, slug: "mines-ponts_mp_maths-2_2026" });
+    const [i, ii, q3] = extraireSommaire(html, formuleEnLigne);
+
+    // Texte brut : ni `\mathrm`, ni `\mathbb`, ni `$` — sûr dans un attribut.
+    assert.equal(i?.titre, "I. Quelques propriétés de O_n(ℝ)");
+    assert.equal(ii?.titre, "II. Calcul différentiel sur O_n(ℝ) et SL_n(ℝ)");
+    assert.equal(q3?.titre, "Question 3 : |x| ≤ ‖M‖");
+    for (const e of [i, ii, q3]) {
+      assert.equal(/\\|\$/.test(e?.titre ?? ""), false);
+      assert.ok(e?.titreHtml);
+      // Le HTML affiché est celui de KaTeX, sans source TeX visible hors annotation.
+      assert.match(e.titreHtml, /<span class="katex">/);
+      const visible = e.titreHtml.replace(/<annotation\b[\s\S]*?<\/annotation>/g, "").replace(/<[^>]+>/g, "");
+      assert.equal(visible.includes("\\mathrm"), false);
+      assert.equal(e.titreHtml.includes("Commenter"), false);
+      assert.equal(/<script|\son\w+=/i.test(e.titreHtml), false);
+    }
+    assert.ok(i?.titreHtml?.startsWith("I. Quelques propriétés de <span class=\"katex\">"));
+    // Les macros du lecteur (\abs, \norm) passent : pas de repli.
+    assert.equal(q3?.titreHtml?.includes("katex-error"), false);
+    assert.match(q3?.titreHtml ?? "", /<annotation encoding="application\/x-tex">\\abs\{x\}/);
+    // Ancres inchangées : elles viennent du HTML de la copie.
+    assert.match(html, new RegExp(`\\bid="${i?.id}"`));
+  });
+
+  it("retombe sur le texte brut si une formule ne se rend pas, sans planter", () => {
+    const html = htmlCopie("## Partie $\\inconnue{x}$ et $y^2$\n", { blocs: true, slug: "x" });
+    const [entree] = extraireSommaire(html, (tex) => (tex.includes("inconnue") ? null : formuleEnLigne(tex)));
+    assert.equal(entree?.titre, "Partie inconnue x et y^2");
+    assert.match(entree?.titreHtml ?? "", /^Partie inconnue x et <span class="katex">/);
+    const [leve] = extraireSommaire(
+      htmlCopie("## $a+b$\n", { blocs: true, slug: "x" }),
+      () => {
+        throw new Error("KaTeX");
+      },
+    );
+    assert.equal(leve?.titre, "a+b");
+    assert.equal(leve?.titreHtml, "a+b");
+    // Sans moteur ni formule : pas de HTML, le texte suffit.
+    assert.equal(extraireSommaire(htmlCopie("## Partie I\n", { blocs: true, slug: "x" }), formuleEnLigne)[0]?.titreHtml, undefined);
+  });
+
+  it("échappe le texte autour des formules et ignore gras et code", () => {
+    const html = htmlCopie("## **A** < `B` & $x$\n", { blocs: true, slug: "x" });
+    const [entree] = extraireSommaire(html, formuleEnLigne);
+    assert.equal(entree?.titre, "A < B & x");
+    assert.ok(entree?.titreHtml?.startsWith("A &lt; B &amp; <span"));
+  });
+
+  it("lit une formule en texte brut", () => {
+    assert.equal(texteDeTex("\\mathrm{SL}_n(\\mathbb{R})"), "SL_n(ℝ)");
+    assert.equal(texteDeTex("\\mathcal{M}_n(\\mathbb K) \\to \\R"), "M_n(𝕂) → ℝ");
+    assert.equal(texteDeTex("\\left( \\frac{a}{b} \\right)"), "( (a)/(b) )");
+    assert.equal(texteDeTex("\\operatorname{Tr}(A^{\\top})"), "Tr(A^⊤)");
+    assert.equal(texteDeTex("(z_n)_{n\\in\\mathbb{N}}"), "(z_n)_(n∈ℕ)");
+    assert.equal(texteDeTex("e^{i\\theta}"), "e^(iθ)");
+  });
+
+  it("garde un texte brut lisible du titre, sans le MathML en double", () => {
     const html = htmlCopie("#### a. $f(x) = x^2$\n", { blocs: true, slug: "x" });
     const id = /<h4\b[^>]*\sid="([^"]*)"/.exec(html)?.[1] ?? "";
     const [entree] = extraireSommaire(html);
@@ -95,6 +161,13 @@ describe("sommaire lu sur les titres rendus", () => {
     assert.match(ui, /aria-label="Sommaire de la copie"/);
     assert.match(ui, /aria-expanded/);
     assert.match(ui, /hrefAncre/);
+    // Corrigé guidé : un lien vers « Solution » ouvre le `<details>` replié,
+    // et un titre replié (sans boîte) ne devient pas le titre courant.
+    assert.match(ui, /closest\("details"\)[\s\S]*?\.open = true/);
+    assert.match(ui, /getClientRects\(\)\.length > 0/);
+    // Formules : HTML KaTeX dans le lien, texte brut dans `title` / `aria-label`.
+    assert.match(ui, /title=\{noeud\.titre\}/);
+    assert.match(viewer, /extraireSommaire\(rendu, formuleEnLigne\)/);
 
     const sommaire = viewer.indexOf("<SommaireCopie");
     const article = viewer.indexOf("<article");

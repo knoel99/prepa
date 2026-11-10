@@ -2524,6 +2524,23 @@ td.catalogue__annee {
   transition: var(--transition-couleurs);
 }
 
+/* Libellé avec formules (KaTeX) : il passe à la ligne dans la largeur du volet. */
+.sommaire__libelle {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Une formule plus large que le volet défile seule, sans pousser le volet. */
+.sommaire__libelle .katex {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: middle;
+  font-size: 1.05em;
+  scrollbar-width: none;
+}
+
 .sommaire__item--h2 > .sommaire__lien {
   color: var(--color-encre);
   font-weight: 500;

@@ -1,12 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 
 import { QuestionBlocs } from "@/components/QuestionBlocs";
 import { SommaireCopie } from "@/components/SommaireCopie";
 import { CLASSE_REPLIABLE } from "@/lib/alertesCorrige";
 import { brancherSelectionBlocs } from "@/lib/selectionBlocs";
-import { extraireSommaire } from "@/lib/sommaireCopie";
+import { extraireSommaire, type EntreeSommaire } from "@/lib/sommaireCopie";
 
 export { ancre } from "@/lib/htmlCopie";
 
@@ -20,7 +20,9 @@ export { ancre } from "@/lib/htmlCopie";
  * `QuestionBlocs` pose une question, ouvre le mode humain ou le chat
  * de rédaction sur cette sélection (mêmes ids, rien dans l'URL).
  * `SommaireCopie` saute aux titres déjà ancrés (`id` / `data-ancre`),
- * hors de l'article pour ne pas changer la sélection.
+ * hors de l'article pour ne pas changer la sélection. Ses titres sont lus
+ * sur le HTML rendu, et leurs formules repassent par KaTeX (`formuleEnLigne`,
+ * mêmes options et macros), dans le même import différé que la copie.
  *
  * Corrigé guidé (`guide`) : indications et solutions arrivent repliées
  * (`<details>`, `alertesCorrige.ts`) ; un bouton les déplie ou replie toutes.
@@ -40,19 +42,21 @@ export function CopieViewer({
   guide?: boolean;
 }) {
   const [html, setHtml] = useState<string | null>(null);
+  const [sommaire, setSommaire] = useState<EntreeSommaire[]>([]);
   const [nbReplis, setNbReplis] = useState(0);
   const [toutOuvert, setToutOuvert] = useState(false);
   const idArticle = useId();
   const articleRef = useRef<HTMLElement>(null);
   const annonceRef = useRef<HTMLParagraphElement>(null);
-  const sommaire = useMemo(() => (html && slug ? extraireSommaire(html) : []), [html, slug]);
 
   useEffect(() => {
     let ignore = false;
-    import("@/lib/htmlCopie").then(({ htmlCopie }) => {
+    import("@/lib/htmlCopie").then(({ htmlCopie, formuleEnLigne }) => {
       // `blocs` seulement sur une copie : sujet et rapport n'ont pas de slug.
       const rendu = htmlCopie(contenu, slug ? { slug, blocs: true, guide } : { guide });
-      if (!ignore) setHtml(rendu);
+      if (ignore) return;
+      setHtml(rendu);
+      setSommaire(slug ? extraireSommaire(rendu, formuleEnLigne) : []);
     });
     return () => {
       ignore = true;
