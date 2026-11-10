@@ -14,7 +14,7 @@ def _par_annee():
     return {ligne.annee: ligne for ligne in lignes_maths_a()}
 
 
-def test_manifeste_complet_sauf_rapport_2026():
+def test_manifeste_complet():
     lignes = _par_annee()
     assert set(lignes) == set(range(2010, 2027))
     for annee, ligne in lignes.items():
@@ -23,20 +23,18 @@ def test_manifeste_complet_sauf_rapport_2026():
         assert ligne.matiere == MATIERE
         assert ligne.slug == f"x-ens_mp_maths-a_{annee}"
         assert ligne.sujet_url
-        if annee == 2026:
-            assert ligne.rapport_url is None
-        else:
-            assert ligne.rapport_url
+        assert ligne.rapport_url
         chemins = chemins_epreuve(MATIERE, annee)
         assert ligne.sujet_local is chemins.sujet.is_file()
         assert ligne.rapport_local is chemins.rapport.is_file()
 
 
-def test_markdown_signale_le_trou_2026():
+def test_markdown_couverture_complete():
     texte = markdown_couverture(lignes_maths_a())
     assert "x-ens_mp_maths-a_2026" in texte
-    assert "sans URL de rapport : 2026" in texte
-    assert texte.count("polytechnique.edu") >= 1
+    assert "Rapport de jury connu au manifeste : **17/17**" in texte
+    assert "sans URL de rapport" not in texte
+    assert texte.count("polytechnique.edu") >= 2
 
 
 def test_detecte_un_corrige_local(tmp_path):

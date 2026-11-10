@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 from django.conf import settings
 from django.test import TestCase, override_settings
@@ -85,10 +86,10 @@ class PromptVueTests(TestCase):
         types = [d["type"] for d in corps["documents"]]
         self.assertEqual(types[:2], ["sujet", "rapport"])
         # L'URL officielle du registre (`corpus/banques.py`) prime sur le PDF hébergé.
-        sujet_officiel, _ = urls_epreuve("Mines-Ponts", "MP", "Maths 2", 2026)
-        self.assertTrue(sujet_officiel)
+        sujet_officiel, rapport_officiel = urls_epreuve("Mines-Ponts", "MP", "Maths 2", 2026)
+        self.assertTrue(sujet_officiel and rapport_officiel)
         self.assertEqual(corps["documents"][0]["url"], sujet_officiel)
-        self.assertIsNone(corps["documents"][1]["url"])
+        self.assertEqual(corps["documents"][1]["url"], rapport_officiel)
         self.assertIn("Corrigé brut", corps["prompts"]["brut"])
         self.assertIn("Corrigé guidé", corps["prompts"]["guide"])
         production = " ".join(corps["production"])
@@ -116,7 +117,10 @@ class PromptVueTests(TestCase):
             annee=2025,
             rapport_url="https://banque.example/rapport-2025.pdf",
         )
-        rapport = self._get(SLUG).json()["documents"][1]
+        # Registre sans rapport 2026 pour cette épreuve (cas des banques pas encore parues).
+        sujet_officiel, _ = urls_epreuve("Mines-Ponts", "MP", "Maths 2", 2026)
+        with patch("catalog.serializers.urls_officielles", return_value=(sujet_officiel, "")):
+            rapport = self._get(SLUG).json()["documents"][1]
         self.assertEqual(rapport["type"], "rapport_anterieur")
         self.assertEqual(rapport["url"], "https://banque.example/rapport-2025.pdf")
 

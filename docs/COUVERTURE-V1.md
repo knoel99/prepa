@@ -8,15 +8,14 @@ Maths A est l'épreuve commune X + ENS, filière MP. Le catalogue la range sous 
 
 - Sessions : **17** (2010–2026).
 - Sujet connu au manifeste : **17/17**.
-- Rapport de jury connu au manifeste : **16/17**.
+- Rapport de jury connu au manifeste : **17/17**.
 - PDF sujet présents sur ce disque : **0/17**.
 - PDF rapport présents sur ce disque : **0/17**.
 - Sessions avec un corrigé généré (`.meta.json`) : **0/17**.
-- Années avec sujet et sans URL de rapport : 2026 (rapport non publié au manifeste).
 
 Les énoncés et les copies générées ne sont pas versionnés (`.gitignore`, droit d'auteur des banques). Sur un checkout public, les colonnes PDF et corrigés valent donc « — ». Un poste qui a déjà le corpus les voit ici sans nouvelle collecte.
 
-Les runs historiques Maths A 2022 (opus, sonnet, haiku) sont décrits dans `docs/BILAN.md` et `INVENTAIRE.md`. La session 2026 documentée dans `INVENTAIRE.md` est une copie au niveau programme : le rapport n'est pas publié, ce n'est pas un corrigé. Ces fichiers ne sont pas dans le dépôt.
+Les runs historiques Maths A 2022 (opus, sonnet, haiku) sont décrits dans `docs/BILAN.md` et `INVENTAIRE.md`. La session 2026 documentée dans `INVENTAIRE.md` est une copie au niveau programme, produite avant la parution du rapport 2026 (relevé le 2026-11-10) : ce n'est pas un corrigé. Ces fichiers ne sont pas dans le dépôt.
 
 ## Détail
 
@@ -38,4 +37,4 @@ Les runs historiques Maths A 2022 (opus, sonnet, haiku) sont décrits dans `docs
 | 2023 | `x-ens_mp_maths-a_2023` | www.polytechnique.edu | www.polytechnique.edu | — | — | — | — |
 | 2024 | `x-ens_mp_maths-a_2024` | www.polytechnique.edu | www.polytechnique.edu | — | — | — | — |
 | 2025 | `x-ens_mp_maths-a_2025` | www.polytechnique.edu | www.polytechnique.edu | — | — | — | — |
-| 2026 | `x-ens_mp_maths-a_2026` | www.polytechnique.edu | — | — | — | — | — |
+| 2026 | `x-ens_mp_maths-a_2026` | www.polytechnique.edu | www.polytechnique.edu | — | — | — | — |

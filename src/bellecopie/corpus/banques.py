@@ -14,7 +14,7 @@ corrigés, pas la rediffusion.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from .index import slug
 
@@ -109,7 +109,7 @@ def _mines(filiere: str, matiere: str, fichier: str) -> EpreuveExterne:
     aucun motif régulier n'existe — maths, chimie et informatique sont déposées en
     `2026/04/` avec des tirets, la physique en `2026/05/` avec des underscores et
     l'année, et les sciences industrielles seulement en archive `.zip`.
-    Rapports de jury 2026 non publiés (parution à l'automne) → `rapport_url=None`.
+    Rapport de jury 2026 : document commun à toutes les épreuves, cf. `RAPPORTS_2026`.
     """
     return EpreuveExterne("Mines-Ponts", filiere, matiere, 2026, f"{_CCMP}/{fichier}")
 
@@ -362,19 +362,325 @@ AGRO_VETO_2026 = [
     ]
 ]
 
-# Toutes les épreuves de banques externes connues (union des sessions/banques).
-# Rapports de jury 2026 : aucun n'est publié à ce jour (parution à l'automne) — les copies
-# produites sont donc des copies IA « programme », pas des corrigés calés sur le jury.
+# Rapports de jury 2026, relevés le 2026-11-10 sur le site de chaque banque (page de garde
+# contrôlée : rapport, session 2026, bonne épreuve et bonne filière). Une banque qui publie un
+# rapport commun (Mines-Ponts : un seul document de 115 pages ; ATS : un seul ; LV de la
+# Banque PT et du CCINP : toutes langues) donne la même URL à chaque épreuve couverte.
+# Non publiés à cette date : Centrale-Supélec (rapports par filière, 2025 au plus récent),
+# CCINP TPC et TSI Physique-chimie / Sciences industrielles, G2E (rapport global).
+# Attention : le rapport Mines-Ponts dépasse les 100 pages de l'API PDF d'Anthropic ; pour
+# un niveau `jury`, en extraire la section de l'épreuve.
+RAPPORTS_2026: dict[str, str] = {
+    "agro-veto_bcpst_anglais_2026": (
+        "https://concours-agro-veto.fr/sites/default/files/media/2026-09/rapport-lvo-anglais-cpge-bcpst-2026.pdf"
+    ),
+    "agro-veto_bcpst_biologie_2026": (
+        "https://concours-agro-veto.fr/sites/default/files/media/2026-09/rapport-biologie%2C-epreuve-de-synthese-cpge-bcpst-2026.pdf"
+    ),
+    "agro-veto_bcpst_chimie_2026": (
+        "https://concours-agro-veto.fr/sites/default/files/media/2026-09/rapport-chimie-cpge-bcpst-2026.pdf"
+    ),
+    "agro-veto_bcpst_humanites_2026": (
+        "https://concours-agro-veto.fr/sites/default/files/media/2026-09/rapport-humanites-cpge-bcpst-2026.pdf"
+    ),
+    "agro-veto_bcpst_maths_2026": (
+        "https://concours-agro-veto.fr/sites/default/files/media/2026-09/rapport-mcr-cpge-bcpst-2026.pdf"
+    ),
+    "agro-veto_bcpst_modelisation-mathematique-et-informatique_2026": (
+        "https://concours-agro-veto.fr/sites/default/files/media/2026-09/rapport-mmi-cpge-bcpst-2026.pdf"
+    ),
+    "agro-veto_bcpst_physique_2026": (
+        "https://concours-agro-veto.fr/sites/default/files/media/2026-09/rapport-physique-cpge-bcpst-2026.pdf"
+    ),
+    "agro-veto_bcpst_svt_2026": (
+        "https://concours-agro-veto.fr/sites/default/files/media/2026-09/rapport-svt-sur-support-de-documents-cpge-bcpst-2026.pdf"
+    ),
+    "agro-veto_tb_algorithmique-et-informatique_2026": (
+        "https://concours-agro-veto.fr/sites/default/files/media/2026-09/rapport-de-jury_ecrit_algo-info_relu_le.pdf"
+    ),
+    "agro-veto_tb_anglais_2026": (
+        "https://concours-agro-veto.fr/sites/default/files/media/2026-09/modele_rapport-de-jury_ecrit_anglais_relu_le.pdf"
+    ),
+    "agro-veto_tb_biotechnologies_2026": (
+        "https://concours-agro-veto.fr/sites/default/files/media/2026-09/rapport-epreuve-ecrite-biotechnologies-2026_relu_le.pdf"
+    ),
+    "agro-veto_tb_composition-francaise_2026": (
+        "https://concours-agro-veto.fr/sites/default/files/media/2026-09/rapport-de-jury_ecrit_francais_relu_le.pdf"
+    ),
+    "agro-veto_tb_methodes-de-calcul-et-raisonnement_2026": (
+        "https://concours-agro-veto.fr/sites/default/files/media/2026-09/rapport-mcr-tb-2026_godey_relu_le.pdf"
+    ),
+    "agro-veto_tb_physique-chimie_2026": (
+        "https://concours-agro-veto.fr/sites/default/files/media/2026-09/rapport-de-jury_ecrit_physique-chimie_relu_le.pdf"
+    ),
+    "agro-veto_tb_svt_2026": (
+        "https://concours-agro-veto.fr/sites/default/files/media/2026-09/rapport-de-jury_ecrit_svt_relu_le.pdf"
+    ),
+    "ats_ats_anglais_2026": (
+        "https://www.concoursats.fr/pdfs/ats/annales/2026/Rapport_Jury_ATS_2026.pdf"
+    ),
+    "ats_ats_francais_2026": (
+        "https://www.concoursats.fr/pdfs/ats/annales/2026/Rapport_Jury_ATS_2026.pdf"
+    ),
+    "ats_ats_genie-civil_2026": (
+        "https://www.concoursats.fr/pdfs/ats/annales/2026/Rapport_Jury_ATS_2026.pdf"
+    ),
+    "ats_ats_maths_2026": (
+        "https://www.concoursats.fr/pdfs/ats/annales/2026/Rapport_Jury_ATS_2026.pdf"
+    ),
+    "ats_ats_physique_2026": (
+        "https://www.concoursats.fr/pdfs/ats/annales/2026/Rapport_Jury_ATS_2026.pdf"
+    ),
+    "ats_ats_sciences-industrielles_2026": (
+        "https://www.concoursats.fr/pdfs/ats/annales/2026/Rapport_Jury_ATS_2026.pdf"
+    ),
+    "banque-pt_pt_francais-a_2026": (
+        "https://www.banquept.fr/documents/ecrit/rapport/2026/rapport_fra_a_ecrit_2026.pdf"
+    ),
+    "banque-pt_pt_francais-b_2026": (
+        "https://www.banquept.fr/documents/ecrit/rapport/2026/rapport_fra_b_ecrit_2026.pdf"
+    ),
+    "banque-pt_pt_informatique-et-modelisation_2026": (
+        "https://www.banquept.fr/documents/ecrit/rapport/2026/rapport_info_model_ecrit_2026.pdf"
+    ),
+    "banque-pt_pt_langue-vivante-a_2026": (
+        "https://www.banquept.fr/documents/ecrit/rapport/2026/rapport_lv_a_ecrit_2026.pdf"
+    ),
+    "banque-pt_pt_langue-vivante-b_2026": (
+        "https://www.banquept.fr/documents/ecrit/rapport/2026/rapport_lv_b_ecrit_2026.pdf"
+    ),
+    "banque-pt_pt_maths-a_2026": (
+        "https://www.banquept.fr/documents/ecrit/rapport/2026/rapport_math_a_ecrit_2026.pdf"
+    ),
+    "banque-pt_pt_maths-b_2026": (
+        "https://www.banquept.fr/documents/ecrit/rapport/2026/rapport_math_b_ecrit_2026.pdf"
+    ),
+    "banque-pt_pt_maths-c_2026": (
+        "https://www.banquept.fr/documents/ecrit/rapport/2026/rapport_math_c_ecrit_2026.pdf"
+    ),
+    "banque-pt_pt_physique-a_2026": (
+        "https://www.banquept.fr/documents/ecrit/rapport/2026/rapport_phys_a_ecrit_2026.pdf"
+    ),
+    "banque-pt_pt_physique-b---chimie_2026": (
+        "https://www.banquept.fr/documents/ecrit/rapport/2026/rapport_phys_b_ecrit_2026.pdf"
+    ),
+    "banque-pt_pt_physique-b---thermodynamique_2026": (
+        "https://www.banquept.fr/documents/ecrit/rapport/2026/rapport_phys_b_ecrit_2026.pdf"
+    ),
+    "banque-pt_pt_sciences-industrielles-a_2026": (
+        "https://www.banquept.fr/documents/ecrit/rapport/2026/rapport_si_a_ecrit_2026.pdf"
+    ),
+    "banque-pt_pt_sciences-industrielles-b_2026": (
+        "https://www.banquept.fr/documents/ecrit/rapport/2026/rapport_si_b_ecrit_2026.pdf"
+    ),
+    "banque-pt_pt_sciences-industrielles-c_2026": (
+        "https://www.banquept.fr/documents/ecrit/rapport/2026/rapport_si_c_ecrit_2026.pdf"
+    ),
+    "ccinp_mp-mpi-pc-psi-tpc-tsi_anglais_2026": (
+        "https://www.concours-commun-inp.fr/_resource/annales%20%C3%A9crits/2026/Ep%20communes/LV_ECRIT_2026_05.10.pdf"
+    ),
+    "ccinp_mp-mpi-pc-psi-tpc-tsi_francais-philosophie_2026": (
+        "https://www.concours-commun-inp.fr/_resource/annales%20%C3%A9crits/2026/Ep%20communes/Rapport%20FP%202026.pdf"
+    ),
+    "ccinp_mp_informatique_2026": (
+        "https://www.concours-commun-inp.fr/_resource/annales%20%C3%A9crits/2026/MP/MP_ECRIT_Informatique%202026_30.09.pdf"
+    ),
+    "ccinp_mp_maths-1_2026": (
+        "https://www.concours-commun-inp.fr/_resource/annales%20%C3%A9crits/2026/MP/MP_ECRIT_Maths_1_2026_FINAL.pdf"
+    ),
+    "ccinp_mp_maths-2_2026": (
+        "https://www.concours-commun-inp.fr/_resource/annales%20%C3%A9crits/2026/MP/MP_ECRIT_Maths_2_2026_30.07_FINAL.pdf"
+    ),
+    "ccinp_mp_physique-chimie_2026": (
+        "https://www.concours-commun-inp.fr/_resource/annales%20%C3%A9crits/2026/MP/MP_ECRIT_PhysiqueChimie_2026_18.09.pdf"
+    ),
+    "ccinp_mp_physique_2026": (
+        "https://www.concours-commun-inp.fr/_resource/annales%20%C3%A9crits/2026/MP/MP_ECRIT_Physique_2026_FINAL.pdf"
+    ),
+    "ccinp_mp_sciences-industrielles_2026": (
+        "https://www.concours-commun-inp.fr/_resource/annales%20%C3%A9crits/2026/MP/MP_ECRIT_SI_2026_01.10.pdf"
+    ),
+    "ccinp_mpi_informatique_2026": (
+        "https://www.concours-commun-inp.fr/_resource/annales%20%C3%A9crits/2026/MPI/MPI_ECRIT_Informatique_2026_FINAL.pdf"
+    ),
+    "ccinp_mpi_maths-1_2026": (
+        "https://www.concours-commun-inp.fr/_resource/annales%20%C3%A9crits/2026/MPI/MPI_ECRIT_Maths_1_2026_FINAL2.pdf"
+    ),
+    "ccinp_mpi_maths-2_2026": (
+        "https://www.concours-commun-inp.fr/_resource/annales%20%C3%A9crits/2026/MPI/MPI_ECRIT_Maths_2_2026_30.07_FINAL.pdf"
+    ),
+    "ccinp_mpi_physique-chimie_2026": (
+        "https://www.concours-commun-inp.fr/_resource/annales%20%C3%A9crits/2026/MPI/MPI_ECRIT_PhysiqueChimie_2026_18.09.pdf"
+    ),
+    "ccinp_pc_chimie_2026": (
+        "https://www.concours-commun-inp.fr/_resource/annales%20%C3%A9crits/2026/PC/2026_Rapport%20final_ECRIT_CHIMIE_PC.pdf"
+    ),
+    "ccinp_pc_informatique_2026": (
+        "https://www.concours-commun-inp.fr/_resource/annales%20%C3%A9crits/2026/PC/CCINP_PC_RAPPORT_INFORMATIQUE_2026.pdf"
+    ),
+    "ccinp_pc_maths_2026": (
+        "https://www.concours-commun-inp.fr/_resource/annales%20%C3%A9crits/2026/PC/CCINP_PC_RAPPORT_MATHEMATIQUES_2026.pdf"
+    ),
+    "ccinp_pc_modelisation-de-systemes-physiques-ou-chimiques_2026": (
+        "https://www.concours-commun-inp.fr/_resource/annales%20%C3%A9crits/2026/PC/CCINP_PC_RAPPORT_MODELISATION_2026.pdf"
+    ),
+    "ccinp_pc_physique_2026": (
+        "https://www.concours-commun-inp.fr/_resource/annales%20%C3%A9crits/2026/PC/CCINP_PC_RAPPORT_PHYSIQUE_2026.pdf"
+    ),
+    "ccinp_psi_informatique_2026": (
+        "https://www.concours-commun-inp.fr/_resource/annales%20%C3%A9crits/2026/PSI/Rapport%20Informatique%20PSI%202026.pdf"
+    ),
+    "ccinp_psi_maths_2026": (
+        "https://www.concours-commun-inp.fr/_resource/annales%20%C3%A9crits/2026/PSI/Rapport%20Mathematiques%20PSI%202026.pdf"
+    ),
+    "ccinp_psi_modelisation-et-ingenierie-numerique_2026": (
+        "https://www.concours-commun-inp.fr/_resource/annales%20%C3%A9crits/2026/PSI/Rapport%20Modelisation%20PSI%202026.pdf"
+    ),
+    "ccinp_psi_physique-chimie_2026": (
+        "https://www.concours-commun-inp.fr/_resource/annales%20%C3%A9crits/2026/PSI/Rapport%20Physique-Chimie%20PSI%202026.pdf"
+    ),
+    "ccinp_psi_sciences-industrielles_2026": (
+        "https://www.concours-commun-inp.fr/_resource/annales%20%C3%A9crits/2026/PSI/Rapport%20SI%20PSI%202026.pdf"
+    ),
+    "ccinp_tsi_informatique_2026": (
+        "https://www.concours-commun-inp.fr/_resource/annales%20%C3%A9crits/2026/TSI/Rapport%20Epreuves%20%C3%A9crites%20TSI%202026%20-%20Informatique%20VF.pdf"
+    ),
+    "ccinp_tsi_maths_2026": (
+        "https://www.concours-commun-inp.fr/_resource/annales%20%C3%A9crits/2026/TSI/Rapport%20Epreuves%20%C3%A9crites%20TSI%202026%20-%20Math%C3%A9matiques%20VF.pdf"
+    ),
+    "ccinp_tsi_modelisation_2026": (
+        "https://www.concours-commun-inp.fr/_resource/annales%20%C3%A9crits/2026/TSI/Rapport%20Epreuves%20%C3%A9crites%20TSI%202026%20-%20Mod%C3%A9lisation%20VF.pdf"
+    ),
+    "e3a-polytech_mp_maths_2026": (
+        "https://www.e3a-polytech.fr/wp-content/uploads/2026/07/Rapport_MP_Math_2026.pdf"
+    ),
+    "e3a-polytech_mp_physique-chimie_2026": (
+        "https://www.e3a-polytech.fr/wp-content/uploads/2026/07/rapport_MPI_Physique-Chimie_2026.pdf"
+    ),
+    "e3a-polytech_mpi_maths_2026": (
+        "https://www.e3a-polytech.fr/wp-content/uploads/2026/07/Rapport_MPI_Math_2026.pdf"
+    ),
+    "e3a-polytech_mpi_physique-chimie_2026": (
+        "https://www.e3a-polytech.fr/wp-content/uploads/2026/07/rapport_MPI_Physique-Chimie_2026-1.pdf"
+    ),
+    "e3a-polytech_pc_maths_2026": (
+        "https://www.e3a-polytech.fr/wp-content/uploads/2026/07/Rapport_PC_Math_2026.pdf"
+    ),
+    "e3a-polytech_pc_physique-chimie_2026": (
+        "https://www.e3a-polytech.fr/wp-content/uploads/2026/07/rapport_PC_Physique-Chimie_2026.pdf"
+    ),
+    "e3a-polytech_psi_maths_2026": (
+        "https://www.e3a-polytech.fr/wp-content/uploads/2026/07/Rapport_PSI_Math_2026.pdf"
+    ),
+    "e3a-polytech_psi_physique-chimie_2026": (
+        "https://www.e3a-polytech.fr/wp-content/uploads/2026/07/rapport_PSI_Physique-chimie_2026.pdf"
+    ),
+    "mines-ponts_mp-mpi-pc-psi_francais_2026": (
+        "https://concoursminesponts.fr/wp-content/uploads/2026/09/Rapport-Final-Ecrit-2026-VF.pdf"
+    ),
+    "mines-ponts_mp-mpi-pc-psi_langue-vivante_2026": (
+        "https://concoursminesponts.fr/wp-content/uploads/2026/09/Rapport-Final-Ecrit-2026-VF.pdf"
+    ),
+    "mines-ponts_mp-pc-psi_informatique-commune_2026": (
+        "https://concoursminesponts.fr/wp-content/uploads/2026/09/Rapport-Final-Ecrit-2026-VF.pdf"
+    ),
+    "mines-ponts_mp_chimie_2026": (
+        "https://concoursminesponts.fr/wp-content/uploads/2026/09/Rapport-Final-Ecrit-2026-VF.pdf"
+    ),
+    "mines-ponts_mp_informatique_2026": (
+        "https://concoursminesponts.fr/wp-content/uploads/2026/09/Rapport-Final-Ecrit-2026-VF.pdf"
+    ),
+    "mines-ponts_mp_maths-1_2026": (
+        "https://concoursminesponts.fr/wp-content/uploads/2026/09/Rapport-Final-Ecrit-2026-VF.pdf"
+    ),
+    "mines-ponts_mp_maths-2_2026": (
+        "https://concoursminesponts.fr/wp-content/uploads/2026/09/Rapport-Final-Ecrit-2026-VF.pdf"
+    ),
+    "mines-ponts_mp_physique-1_2026": (
+        "https://concoursminesponts.fr/wp-content/uploads/2026/09/Rapport-Final-Ecrit-2026-VF.pdf"
+    ),
+    "mines-ponts_mp_physique-2_2026": (
+        "https://concoursminesponts.fr/wp-content/uploads/2026/09/Rapport-Final-Ecrit-2026-VF.pdf"
+    ),
+    "mines-ponts_mp_sciences-industrielles_2026": (
+        "https://concoursminesponts.fr/wp-content/uploads/2026/09/Rapport-Final-Ecrit-2026-VF.pdf"
+    ),
+    "mines-ponts_mpi_informatique-1_2026": (
+        "https://concoursminesponts.fr/wp-content/uploads/2026/09/Rapport-Final-Ecrit-2026-VF.pdf"
+    ),
+    "mines-ponts_mpi_informatique-2_2026": (
+        "https://concoursminesponts.fr/wp-content/uploads/2026/09/Rapport-Final-Ecrit-2026-VF.pdf"
+    ),
+    "mines-ponts_mpi_maths-1_2026": (
+        "https://concoursminesponts.fr/wp-content/uploads/2026/09/Rapport-Final-Ecrit-2026-VF.pdf"
+    ),
+    "mines-ponts_mpi_maths-2_2026": (
+        "https://concoursminesponts.fr/wp-content/uploads/2026/09/Rapport-Final-Ecrit-2026-VF.pdf"
+    ),
+    "mines-ponts_mpi_physique-1_2026": (
+        "https://concoursminesponts.fr/wp-content/uploads/2026/09/Rapport-Final-Ecrit-2026-VF.pdf"
+    ),
+    "mines-ponts_mpi_physique-2_2026": (
+        "https://concoursminesponts.fr/wp-content/uploads/2026/09/Rapport-Final-Ecrit-2026-VF.pdf"
+    ),
+    "mines-ponts_pc_chimie_2026": (
+        "https://concoursminesponts.fr/wp-content/uploads/2026/09/Rapport-Final-Ecrit-2026-VF.pdf"
+    ),
+    "mines-ponts_pc_maths-1_2026": (
+        "https://concoursminesponts.fr/wp-content/uploads/2026/09/Rapport-Final-Ecrit-2026-VF.pdf"
+    ),
+    "mines-ponts_pc_maths-2_2026": (
+        "https://concoursminesponts.fr/wp-content/uploads/2026/09/Rapport-Final-Ecrit-2026-VF.pdf"
+    ),
+    "mines-ponts_pc_physique-1_2026": (
+        "https://concoursminesponts.fr/wp-content/uploads/2026/09/Rapport-Final-Ecrit-2026-VF.pdf"
+    ),
+    "mines-ponts_pc_physique-2_2026": (
+        "https://concoursminesponts.fr/wp-content/uploads/2026/09/Rapport-Final-Ecrit-2026-VF.pdf"
+    ),
+    "mines-ponts_psi_chimie_2026": (
+        "https://concoursminesponts.fr/wp-content/uploads/2026/09/Rapport-Final-Ecrit-2026-VF.pdf"
+    ),
+    "mines-ponts_psi_maths-1_2026": (
+        "https://concoursminesponts.fr/wp-content/uploads/2026/09/Rapport-Final-Ecrit-2026-VF.pdf"
+    ),
+    "mines-ponts_psi_maths-2_2026": (
+        "https://concoursminesponts.fr/wp-content/uploads/2026/09/Rapport-Final-Ecrit-2026-VF.pdf"
+    ),
+    "mines-ponts_psi_physique-1_2026": (
+        "https://concoursminesponts.fr/wp-content/uploads/2026/09/Rapport-Final-Ecrit-2026-VF.pdf"
+    ),
+    "mines-ponts_psi_physique-2_2026": (
+        "https://concoursminesponts.fr/wp-content/uploads/2026/09/Rapport-Final-Ecrit-2026-VF.pdf"
+    ),
+    "mines-ponts_psi_sciences-industrielles_2026": (
+        "https://concoursminesponts.fr/wp-content/uploads/2026/09/Rapport-Final-Ecrit-2026-VF.pdf"
+    ),
+}
+
+
+def _avec_rapport(epreuve: EpreuveExterne) -> EpreuveExterne:
+    url = RAPPORTS_2026.get(slug(epreuve.concours, epreuve.filiere, epreuve.matiere, epreuve.annee))
+    return replace(epreuve, rapport_url=url) if url and not epreuve.rapport_url else epreuve
+
+
+# Toutes les épreuves de banques externes connues (union des sessions/banques). Les copies
+# 2026 ont été produites avant la parution des rapports : ce sont des copies IA « programme ».
 BANQUES_EXTERNES: list[EpreuveExterne] = [
     *HEC_2025,
-    *MINES_2026,
-    *CENTRALE_2026,
-    *CCINP_2026,
-    *E3A_2026,
-    *BANQUE_PT_2026,
-    *ATS_2026,
-    *G2E_2026,
-    *AGRO_VETO_2026,
+    *(
+        _avec_rapport(epreuve)
+        for epreuve in (
+            *MINES_2026,
+            *CENTRALE_2026,
+            *CCINP_2026,
+            *E3A_2026,
+            *BANQUE_PT_2026,
+            *ATS_2026,
+            *G2E_2026,
+            *AGRO_VETO_2026,
+        )
+    ),
 ]
 
 

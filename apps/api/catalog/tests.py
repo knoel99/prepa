@@ -405,7 +405,7 @@ class UrlsOfficiellesTests(AvecFront, TestCase):
         self.assertEqual(r.status_code, 302)
         self.assertEqual(r["Location"], "https://exemple.test/sujet.pdf")
 
-    def test_rapport_2026_sans_url(self):
+    def test_rapport_2026_redirige_vers_la_banque(self):
         ExamContext.objects.create(
             concours="X-ENS",
             filiere="MP",
@@ -414,10 +414,10 @@ class UrlsOfficiellesTests(AvecFront, TestCase):
             slug="x-ens_mp_maths-a_2026",
             has_sujet=True,
         )
-        self.assertEqual(
-            self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2026/rapport").status_code,
-            404,
-        )
+        # Rapport 2026 publié par l'X (relevé le 2026-11-10) : redirection comme le sujet.
+        rapport = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2026/rapport")
+        self.assertEqual(rapport.status_code, 302)
+        self.assertIn("polytechnique.edu", rapport["Location"])
         sujet = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2026/sujet")
         self.assertEqual(sujet.status_code, 302)
         self.assertIn("polytechnique.edu", sujet["Location"])
@@ -768,8 +768,8 @@ class IngestAnnalesV1Tests(AvecFront, TestCase):
 
         y2026 = ExamContext.objects.get(slug="x-ens_mp_maths-a_2026")
         self.assertTrue(y2026.has_sujet)
-        self.assertFalse(y2026.has_rapport)
-        self.assertEqual(y2026.rapport_url, "")
+        self.assertTrue(y2026.has_rapport)
+        self.assertIn("polytechnique.edu", y2026.rapport_url)
 
         # Idempotent, et la lecture API sert l'URL stockée.
         call_command("ingest_annales")
