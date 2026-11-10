@@ -199,3 +199,17 @@ def test_rapport_de_la_session_precedente_quand_celui_de_l_annee_manque():
     assert "le rapport du jury 2025 de la même épreuve" in r["prompts"]["brut"]
     assert "cite-le « rapport 2025 »" in r["prompts"]["guide"]
     assert "<fidelite_au_rapport>" not in r["prompts"]["brut"]
+
+
+def test_matieres_du_registre_2026_sans_erreur():
+    """Matières des banques 2026 (SI, modélisation, LV) : jamais de KeyError."""
+    for filiere, matiere in (
+        ("PSI", "Sciences industrielles"),
+        ("PC", "Modélisation de systèmes physiques"),
+        ("MP", "Langue vivante"),
+        ("ATS", "Mathématiques"),
+    ):
+        liens = programmes(filiere, matiere, 2026)
+        assert liens and all(lien.libelle for lien in liens)
+    assert programmes("ATS", "Mathématiques", 2026)[0].url is None
+    assert programmes("MP", "Anglais", 2026)[0].url is None
