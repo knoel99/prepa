@@ -44,6 +44,7 @@ _LIBELLE_CODE = {
     "info": "informatique",
     "info-tc": "informatique (tronc commun)",
     "chimie": "chimie",
+    "si": "sciences industrielles de l'ingénieur",
 }
 _NIVEAUX = {
     "touriste": "à partir du sujet seul",
@@ -183,7 +184,7 @@ def programmes(filiere: str, matiere: str, annee: int) -> list[Lien]:
     disque : le lien est l'URL publique du manifeste. Filière ou matière hors table :
     aucun lien, une note dit quoi joindre.
     """
-    from ..corpus.millesime import _FILIERE_NIVEAUX
+    from ..corpus.millesime import _FILIERE_NIVEAUX, _FILIERES_SANS_PROGRAMME
 
     code = _code_matiere(matiere)
     filieres = [f for f in filiere.upper().split("-") if f]
@@ -191,7 +192,8 @@ def programmes(filiere: str, matiere: str, annee: int) -> list[Lien]:
     if filiere.upper() in _FILIERE_NIVEAUX:
         niveaux = _FILIERE_NIVEAUX[filiere.upper()]
     recent = annee > config.MILLESIME_BASCULE
-    if code is None or niveaux is None:
+    # Code vide : épreuve sans programme officiel (français, langues), cf. `millesime`.
+    if not code or niveaux is None or filiere.strip().upper() in _FILIERES_SANS_PROGRAMME:
         return [
             Lien(
                 "programme",
@@ -211,7 +213,8 @@ def programmes(filiere: str, matiere: str, annee: int) -> list[Lien]:
         for nv, millesime, cle in candidats:
             url = CORPUS.get(cle)
             if url:
-                libelle = f"Programme officiel {nv.upper()} — {_LIBELLE_CODE[code]} ({millesime})"
+                discipline = _LIBELLE_CODE.get(code, code)
+                libelle = f"Programme officiel {nv.upper()} — {discipline} ({millesime})"
                 if all(lien.url != url for lien in liens):
                     liens.append(Lien("programme", libelle, url))
                 break
@@ -219,7 +222,7 @@ def programmes(filiere: str, matiere: str, annee: int) -> list[Lien]:
         liens.append(
             Lien(
                 "programme",
-                f"Programme officiel {filiere} — {_LIBELLE_CODE[code]}",
+                f"Programme officiel {filiere} — {_LIBELLE_CODE.get(code, code)}",
                 None,
                 "À joindre : le programme officiel en vigueur l'année du concours.",
             )

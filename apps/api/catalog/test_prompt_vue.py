@@ -8,6 +8,7 @@ from pathlib import Path
 from django.conf import settings
 from django.test import TestCase, override_settings
 
+from bellecopie.corpus.urls import urls_epreuve
 from catalog.models import ExamContext, GeneratedCopy, NatureCopie
 
 SLUG = "mines-ponts_mp_maths-2_2026"
@@ -83,10 +84,10 @@ class PromptVueTests(TestCase):
         self.assertEqual(corps["slug"], SLUG)
         types = [d["type"] for d in corps["documents"]]
         self.assertEqual(types[:2], ["sujet", "rapport"])
-        self.assertEqual(
-            corps["documents"][0]["url"],
-            "/api/catalog/documents/annales/mines-ponts/mp/maths-2/2026/sujet.pdf",
-        )
+        # L'URL officielle du registre (`corpus/banques.py`) prime sur le PDF hébergé.
+        sujet_officiel, _ = urls_epreuve("Mines-Ponts", "MP", "Maths 2", 2026)
+        self.assertTrue(sujet_officiel)
+        self.assertEqual(corps["documents"][0]["url"], sujet_officiel)
         self.assertIsNone(corps["documents"][1]["url"])
         self.assertIn("Corrigé brut", corps["prompts"]["brut"])
         self.assertIn("Corrigé guidé", corps["prompts"]["guide"])
@@ -121,3 +122,15 @@ class PromptVueTests(TestCase):
 
     def test_slug_inconnu(self):
         self.assertEqual(self._get("inconnue_mp_maths_2026").status_code, 404)
+
+
+class LienDocumentTests(TestCase):
+    def test_officiel_puis_pdf_heberge(self):
+        from catalog.prompt_vue import PREFIXE_DOCUMENTS, _lien
+
+        cle = "annales/mines-ponts/mp/maths-2/2026/sujet.pdf"
+        self.assertEqual(
+            _lien("https://banque.example/s.pdf", True, cle), "https://banque.example/s.pdf"
+        )
+        self.assertEqual(_lien(None, True, cle), PREFIXE_DOCUMENTS + cle)
+        self.assertIsNone(_lien(None, False, cle))
