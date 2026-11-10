@@ -367,7 +367,8 @@ AGRO_VETO_2026 = [
 # rapport commun (Mines-Ponts : un seul document de 115 pages ; ATS : un seul ; LV de la
 # Banque PT et du CCINP : toutes langues) donne la même URL à chaque épreuve couverte.
 # Non publiés à cette date : Centrale-Supélec (rapports par filière, 2025 au plus récent),
-# CCINP TPC et TSI Physique-chimie / Sciences industrielles, G2E (rapport global).
+# CCINP TPC et TSI Physique-chimie / Sciences industrielles, G2E (rapport global), et le
+# Génie civil ATS (« Rapport non disponible pour la session 2026 », p. 52 du rapport ATS).
 # Attention : le rapport Mines-Ponts dépasse les 100 pages de l'API PDF d'Anthropic ; pour
 # un niveau `jury`, en extraire la section de l'épreuve.
 RAPPORTS_2026: dict[str, str] = {
@@ -420,9 +421,6 @@ RAPPORTS_2026: dict[str, str] = {
         "https://www.concoursats.fr/pdfs/ats/annales/2026/Rapport_Jury_ATS_2026.pdf"
     ),
     "ats_ats_francais_2026": (
-        "https://www.concoursats.fr/pdfs/ats/annales/2026/Rapport_Jury_ATS_2026.pdf"
-    ),
-    "ats_ats_genie-civil_2026": (
         "https://www.concoursats.fr/pdfs/ats/annales/2026/Rapport_Jury_ATS_2026.pdf"
     ),
     "ats_ats_maths_2026": (
