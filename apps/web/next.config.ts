@@ -3,17 +3,12 @@ import type { NextConfig } from "next";
 import { entetesSecurite } from "./src/lib/entetesSecurite.ts";
 import { CSP_FIGURE } from "./src/lib/figures.ts";
 import { redirectionsDomaine } from "./src/lib/marque.ts";
+import { redirectionsRetraits } from "./src/lib/redirections.ts";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   // `make dev` cite localhost et 127.0.0.1 : les deux doivent charger le JS de dev.
   allowedDevOrigins: ["127.0.0.1"],
-  // Une copie PDF tient jusqu'à 8 Mo, comme le plafond de l'API.
-  experimental: {
-    serverActions: {
-      bodySizeLimit: "8mb",
-    },
-  },
   turbopack: {
     root: import.meta.dirname,
   },
@@ -22,9 +17,10 @@ const nextConfig: NextConfig = {
   // `src/proxy.ts` rétablit ce 308 pour tout chemin hors `/api`.
   skipTrailingSlashRedirect: true,
   // Anciens domaines → domaine canonique, en 301 (chemin et query conservés).
-  // Exclus : /api (webhooks Stripe, relais du catalogue), /healthz, /_next.
+  // Exclus : /api (relais du catalogue), /healthz, /_next.
+  // Puis les pages retirées (abonnement, entraînement, CGV, dépôts), en 308.
   async redirects() {
-    return redirectionsDomaine();
+    return [...redirectionsDomaine(), ...redirectionsRetraits()];
   },
   async headers() {
     return [

@@ -17,7 +17,6 @@ import { CHEMIN_CATALOGUE, hrefFiltres, toutSupprimer } from "@/lib/filtres";
 import { libelleMatiere } from "@/lib/libelleMatiere";
 import { voisinesDansLaFamille } from "@/lib/groupesCatalogue";
 import { DOC_DISCUSSIONS, hrefDiscussions, lireAncreQuestion, lireIdFil } from "@/lib/discussions";
-import { aideActive } from "@/lib/aideServeur";
 import { lireSessionPublique } from "@/lib/session";
 import { BoutonPartager } from "@/components/BoutonPartager";
 import { Discussions } from "@/components/Discussions";
@@ -37,6 +36,7 @@ import {
   metaPage,
   premierParam,
   referencementEpreuve,
+  TITRE_CATALOGUE,
   titreEpreuve,
 } from "@/lib/seo";
 
@@ -200,7 +200,7 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
           <nav aria-label="Fil d'Ariane">
             <ol className="fil-ariane">
               <li>
-                <Link href={CHEMIN_CATALOGUE}>Sujets et corrigés</Link>
+                <Link href={CHEMIN_CATALOGUE}>{TITRE_CATALOGUE}</Link>
               </li>
               <li>
                 <Link href={hrefFiltres(parBanque)}>{banque}</Link>
@@ -222,14 +222,6 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
             <div className="fiche__actions">
               <VoisinesEpreuve precedente={precedente} suivante={suivante} />
               <BoutonPartager chemin={ref.canonical} titre={titreEpreuve(ep)} />
-              <Link
-                href={`/compte/depots/nouveau?epreuve=${encodeURIComponent(ep.slug)}`}
-                // Pas de préchargement au viewport : la vue de fiche ne rend pas le dépôt.
-                prefetch={false}
-                className="capsule"
-              >
-                Déposer ma copie
-              </Link>
             </div>
           </header>
           <EpreuveTabs
@@ -254,7 +246,6 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
             corrige={premierParam(sp.corrige) ?? premierParam(sp.variante)}
             mode={premierParam(sp.mode)}
             nbFils={nbFils}
-            aideActive={await aideActive()}
             prompt={
               ongletPrompt ? (
                 <PromptPublic slug={ep.slug} donnees={donneesPrompt} mode={modePrompt(premierParam(sp.mode))} />

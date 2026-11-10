@@ -8,7 +8,7 @@ import { metaPage } from "@/lib/seo";
 export const metadata: Metadata = metaPage({
   titre: "Politique de confidentialité",
   description:
-    "Données enregistrées par le compte, les dépôts, les sujets inédits et les discussions.",
+    "Données enregistrées par le compte et les discussions, et prestataire des dons.",
   canonical: "/confidentialite",
 });
 
@@ -80,27 +80,6 @@ export default function Confidentialite() {
         </section>
 
         <section className="surface p-5">
-          <h2 className="titre-section">Dépôt de copie</h2>
-          <p className="mt-3">
-            Le dépôt conserve le texte de la copie. Le fichier PDF n&apos;est pas conservé.
-          </p>
-          <p className="mt-3">
-            Sont aussi conservés le nom du fichier, l&apos;épreuve, le verdict, la note, le score
-            de qualité, une synthèse, un message d&apos;erreur si la notation échoue, et les dates.
-          </p>
-          <p className="mt-3">Le dépôt est supprimé avec le compte.</p>
-        </section>
-
-        <section className="surface p-5">
-          <h2 className="titre-section">Sujet inédit</h2>
-          <p className="mt-3">
-            Le thème, l&apos;énoncé, la copie, la notice et des métadonnées techniques sont
-            enregistrés.
-          </p>
-          <p className="mt-3">Le sujet est supprimé avec le compte.</p>
-        </section>
-
-        <section className="surface p-5">
           <h2 className="titre-section">Discussions</h2>
           <p className="mt-3">Le titre et le texte sont enregistrés.</p>
           <p className="mt-3">
@@ -119,9 +98,8 @@ export default function Confidentialite() {
             l&apos;export JSON.
           </p>
           <p className="mt-3">
-            Ce sont les modifications apportées à une copie, les brouillons rédigés avec un modèle,
-            les messages de cette rédaction, et l&apos;enregistrement qu&apos;un corrigé a été
-            validé ou annulé.
+            Ce sont les modifications proposées sur un corrigé et l&apos;enregistrement qu&apos;un
+            corrigé a été validé ou annulé.
           </p>
         </section>
 
@@ -156,14 +134,13 @@ export default function Confidentialite() {
         <section className="surface p-5">
           <h2 className="titre-section">Prestataires</h2>
           <p className="mt-3">
-            Des prestataires n&apos;interviennent que s&apos;ils sont configurés. Ils sont absents du
-            déploiement par défaut.
+            Le site n&apos;intègre aucune IA : ni le compte ni les discussions ne sont envoyés à un
+            modèle.
           </p>
           <p className="mt-3">
-            Si la rédaction assistée est activée, le texte part chez Anthropic. Si la génération de
-            sujet est activée, la demande part au moteur. Si la notation d&apos;un dépôt est
-            activée, le texte déposé part au notateur. Sans cette configuration, rien n&apos;est
-            envoyé.
+            Les dons passent par une page de paiement Stripe, hors du site. Stripe y recueille les
+            données du paiement sous sa propre politique de confidentialité ; le site n&apos;en
+            reçoit pas le détail et ne relie pas un don à un compte.
           </p>
         </section>
 
@@ -219,8 +196,8 @@ export default function Confidentialite() {
         </section>
       </div>
       <p className="mt-6">
-        Pas de mesure d&apos;audience, pas de suivi d&apos;erreurs, pas de paiement, pas de lettre
-        d&apos;information.
+        Pas de mesure d&apos;audience, pas de suivi d&apos;erreurs, pas de paiement sur le site, pas
+        de lettre d&apos;information.
       </p>
     </div>
   );

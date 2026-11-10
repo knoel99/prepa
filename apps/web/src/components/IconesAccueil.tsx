@@ -46,8 +46,8 @@ export function IconeFleche({ className }: Props) {
   );
 }
 
-/** Usages du compte : feuille et croix (entraînement), bulle (discussions). */
-export function IconeUsage({ id, className }: Props & { id: "entrainement" | "discussions" }) {
+/** Usages du compte : crayon (contribuer), bulle (discussions). */
+export function IconeUsage({ id, className }: Props & { id: "contribuer" | "discussions" }) {
   return (
     <svg
       className={className}
@@ -59,10 +59,10 @@ export function IconeUsage({ id, className }: Props & { id: "entrainement" | "di
       strokeWidth="1.6"
       {...TRAIT}
     >
-      {id === "entrainement" ? (
+      {id === "contribuer" ? (
         <>
-          <rect x="5" y="3" width="14" height="18" rx="2" />
-          <path d="M12 9v6M9 12h6" />
+          <path d="M4 20h4L19 9l-4-4L4 16v4z" />
+          <path d="M13.5 6.5l4 4" />
         </>
       ) : (
         <>

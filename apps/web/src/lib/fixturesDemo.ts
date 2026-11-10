@@ -1,5 +1,5 @@
 // Lecture des fixtures de démonstration versionnées (apps/api/catalog/fixtures/demo).
-// Serveur uniquement (node:fs) : l'aperçu de /entrainement et le spécimen de l'accueil.
+// Serveur uniquement (node:fs) : le spécimen de l'accueil.
 
 import { readFileSync } from "node:fs";
 import { join } from "node:path";

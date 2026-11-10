@@ -2,15 +2,13 @@
 //
 // Module pur, importé aussi par `BarreNavigation` (composant client) : aucune
 // lecture de fichier ni rendu Markdown ici. Le spécimen vit dans `specimenCorrige.ts`.
-// Aucun chiffre en dur : le seul effectif affiché est le `count` de l'API, le
-// prix vient de `config/forfaits.ts`, l'état du paiement et de l'IA de l'API.
+// Aucun chiffre en dur : le seul effectif affiché est le `count` de l'API.
 
 import type { SectionRail } from "./sectionRail.ts";
 import { BADGE_IA_NON_VERIFIE } from "./badgeCorrige.ts";
 import { libelleBanque } from "./banques.ts";
 import { etiquetteCopieCommentee } from "./copiesAffichage.ts";
 import { hrefModeCorrige, USAGE_MODE_CORRIGE } from "./corriges.ts";
-import { EPREUVES, ETIQUETTE } from "./entrainement.ts";
 import { ANNEE_DEFAUT, CHEMIN_CATALOGUE } from "./filtres.ts";
 import { libelleFiliere } from "./filieres.ts";
 import { libelleMatiere } from "./libelleMatiere.ts";
@@ -27,13 +25,13 @@ export function fr(texte: string): string {
 
 // ------------------------------------------------------------------ Liens
 
-export const LIBELLE_CTA = "Commencer gratuitement";
-
-export const LIBELLE_CATALOGUE = "Voir tous les sujets et corrigés";
+export const LIBELLE_CATALOGUE = "Voir toutes les annales corrigées";
 
 export const HREF_INSCRIPTION = "/compte/inscription";
 
-export const HREF_FORFAITS = "/tarifs";
+export const HREF_SOUTENIR = "/soutenir";
+
+export const HREF_CONTRIBUER = "/contribuer";
 
 export const HREF_CONNEXION = "/compte/connexion";
 
@@ -41,11 +39,21 @@ export const HREF_COMPTE = "/compte";
 
 export const HREF_CATALOGUE = CHEMIN_CATALOGUE;
 
+/** Liens du bandeau, dans l'ordre. « Soutenir » est le bouton plein, à part. */
 export const LIENS_NAV = [
-  { href: HREF_CATALOGUE, libelle: "Sujets et corrigés", section: "catalogue" },
-  { href: "/entrainement", libelle: "S'entraîner", section: "entrainement" },
-  { href: HREF_FORFAITS, libelle: "Tarifs", section: "tarifs" },
+  { href: HREF_CATALOGUE, libelle: "Annales", section: "catalogue" },
+  // /methode redirige vers cette section de l'accueil : le lien y va directement.
+  { href: "/#methode", libelle: "Méthode", section: "methode" },
+  { href: HREF_CONTRIBUER, libelle: "Contribuer", section: "contribuer" },
 ] as const satisfies readonly { href: string; libelle: string; section: SectionRail }[];
+
+export const LIBELLE_SOUTENIR = "Soutenir";
+
+/** Champ de recherche du bandeau (GET /epreuves?q=…). */
+export const PLACEHOLDER_RECHERCHE = "Rechercher une épreuve…";
+
+/** Second bouton de l'accroche, après la lecture. */
+export const LIBELLE_CONTRIBUER = "Comment contribuer";
 
 // ------------------------------------------------------------- Utilitaires
 
@@ -71,12 +79,12 @@ export const TITRE_ACCUEIL = `Les sujets de concours, avec rapports${INSECABLE}d
 export const CHAPO_ACCUEIL =
   "Les énoncés et, une fois parus, les rapports du jury sont ceux que publient les banques de concours. Le texte affiché de l'énoncé est transcrit par IA. Les corrigés sont rédigés par IA, question par question, dans la numérotation du sujet.";
 
-/** Capsule de l'accroche : la lecture, pas l'inscription. */
-export const LIBELLE_LECTURE = "Voir les sujets et corrigés";
+/** Capsule de l'accroche : la lecture. */
+export const LIBELLE_LECTURE = "Voir les annales corrigées";
 
 export const REPERES_ACCUEIL = [
   "Lecture libre, sans compte",
-  "Inscription gratuite, sans moyen de paiement",
+  "Gratuit, financé par des dons",
   fr("Corrigés non officiels, avec un lien « Signaler une erreur »"),
 ] as const;
 
@@ -110,7 +118,7 @@ export const MENTION_SPECIMEN = fr(
   "Spécimen de format : sujet et rapport de démonstration écrits pour le site, pas une épreuve officielle. Le rendu est celui des corrigés guidés publiés.",
 );
 
-export const LIBELLE_SPECIMEN_REPLI = "Parcourir les sujets et corrigés";
+export const LIBELLE_SPECIMEN_REPLI = "Parcourir les annales corrigées";
 
 /** Vrai corrigé guidé publié (jamais la Démo), sinon le catalogue. */
 export function lienSpecimen(ep: EpreuveList | null): { href: string; libelle: string } {
@@ -135,7 +143,7 @@ export function epreuveAvecGuide<T extends EpreuveList>(epreuves: readonly T[]):
 export const TITRE_RECENTES = "Épreuves récentes";
 
 export const HORS_LIGNE_RECENTES =
-  "Le catalogue ne répond pas pour le moment. Les épreuves restent accessibles depuis la page Sujets et corrigés.";
+  "Le catalogue ne répond pas pour le moment. Les épreuves restent accessibles depuis la page Annales corrigées.";
 
 export const VIDE_RECENTES = "Aucune épreuve n'est publiée pour le moment.";
 
@@ -284,7 +292,7 @@ export const LIMITES_ACCUEIL = [
     // Le lien mène à l'onglet Discussions de la fiche (`hrefSignalerErreur`) :
     // plusieurs fils possibles, lecture libre, ouverture d'un fil avec un compte.
     detail: fr(
-      "Calcul faux, étape sautée, justification trop rapide : relisez chaque ligne. Le lien « Signaler une erreur » ouvre les discussions publiques de l'épreuve ; y écrire demande un compte gratuit.",
+      "Calcul faux, étape sautée, justification trop rapide : relisez chaque ligne. Le lien « Signaler une erreur » ouvre les discussions publiques de l'épreuve ; y écrire demande un compte.",
     ),
   },
   {
@@ -294,89 +302,53 @@ export const LIMITES_ACCUEIL = [
   },
 ] as const;
 
-// ------------------------------------------- Avec un compte gratuit (§2.4)
+// ------------------------------------------- Un site communautaire (§2.4)
 
-export type EtatAccueil = { paiementOuvert: boolean; entrainementActif: boolean };
+export const TITRE_COMPTE = "Un site gratuit et communautaire";
 
-export const TITRE_COMPTE = "Avec un compte gratuit";
-
-export const MICRO_CTA = "Inscription gratuite, sans moyen de paiement.";
-
-/** La page s'appelle Tarifs. */
-export const LIBELLE_TARIFS = "Voir les tarifs";
-
-/** Ce que le compte permet aujourd'hui, selon que la génération de sujets est branchée. */
-export function resumeUsages(etat: Pick<EtatAccueil, "entrainementActif">): string {
-  return etat.entrainementActif
-    ? "vous entraîner et à poser vos questions"
-    : "poser vos questions et à signaler les erreurs";
-}
-
-export function leadCompte(etat: Pick<EtatAccueil, "entrainementActif">): string {
-  return `La lecture reste libre. Le compte sert à ${resumeUsages(etat)}.`;
-}
-
-/** « Maths A (X-ENS, filière MP) et Maths B (X, filière MP-MPI) », tiré de EPREUVES : jamais en dur. */
-export function epreuvesEntrainement(): string {
-  const noms = EPREUVES.map((e) => {
-    const [nom, precision] = e.libelle.split(" — ");
-    return precision ? `${nom!.trim()} (${precision.trim()})` : nom!.trim();
-  });
-  return noms.length < 2 ? noms.join("") : `${noms.slice(0, -1).join(", ")} et ${noms[noms.length - 1]}`;
-}
+export const LEAD_COMPTE =
+  "La lecture reste libre. Un compte sert à poser vos questions et à proposer des corrections.";
 
 export type UsageCompte = {
-  id: "entrainement" | "discussions";
+  id: "discussions" | "contribuer";
   titre: string;
   detail: string;
   lien?: { href: string; libelle: string };
 };
 
-export function usagesCompte(etat: Pick<EtatAccueil, "entrainementActif">): readonly UsageCompte[] {
-  const discussions: UsageCompte = {
+export const USAGES_COMPTE: readonly UsageCompte[] = [
+  {
     id: "discussions",
     titre: "Poser une question, signaler une erreur",
     detail:
       "Ouvrez un fil dans les discussions publiques de l'épreuve, au besoin sur une question précise du corrigé. Les fils se lisent sans compte.",
-  };
-  if (!etat.entrainementActif) return [discussions];
-  return [
-    {
-      id: "entrainement",
-      titre: "S'entraîner sur un sujet inédit",
-      // Plafond par compte et par jour, le même pour tous les forfaits (API ia_gratuite/quota.py).
-      detail: fr(
-        `Un sujet au format du concours, sur le thème de votre choix. Pour l'instant : ${epreuvesEntrainement()}. Ce n'est pas une annale : il porte la mention « ${ETIQUETTE} ». Le nombre de sujets est limité.`,
-      ),
-      // L'aperçu montre le sujet Démo du catalogue, pas un sujet inédit : on parle du format.
-      lien: { href: "/entrainement", libelle: "Voir le format d'un sujet" },
-    },
-    discussions,
-  ];
-}
+  },
+  {
+    id: "contribuer",
+    titre: "Proposer une modification",
+    detail: fr(
+      "Sur un passage du corrigé, le bouton « Modifier » permet de proposer une rédaction corrigée ou plus claire.",
+    ),
+    lien: { href: HREF_CONTRIBUER, libelle: "Comment contribuer" },
+  },
+];
 
-/**
- * Prix tiré de PRIX_CENTIMES ; état du paiement lu à l'exécution.
- * « Portent sur l'usage de l'IA » : le forfait choisit le modèle appelé
- * (API ia_gratuite/client.py) ; les compteurs du jour sont encore communs.
- */
-export function phraseTarifsAccueil(prixMin: string, paiementOuvert: boolean): string {
-  const prix = prixMin.replace(/ €$/, `${INSECABLE}€`);
-  const suite = paiementOuvert ? "Sans engagement." : "Le paiement n'est pas encore ouvert.";
-  return fr(`Forfaits payants à partir de ${prix} par mois : ils portent sur l'usage de l'IA, pas sur la lecture. ${suite}`);
-}
+export const MICRO_SOUTIEN = fr(
+  "Le site est gratuit : les dons financent l'hébergement et la génération des corrigés.",
+);
+
+export const LIBELLE_DON = "Soutenir le site";
 
 // --------------------------------------------- Questions fréquentes (§2.5)
 
 export const TITRE_QUESTIONS = "Questions fréquentes";
 
-export function questionsAccueil(paiementOuvert: boolean): readonly { question: string; reponse: string }[] {
+export function questionsAccueil(): readonly { question: string; reponse: string }[] {
   return [
     {
-      question: "Faut-il un compte ou un forfait pour lire ?",
-      reponse: `Non. Sujets, rapports du jury et corrigés se lisent sans compte, et le catalogue est le même pour tous. Les forfaits payants portent sur l'usage de l'IA${
-        paiementOuvert ? ", sans engagement." : " ; leur paiement n'est pas encore ouvert."
-      }`,
+      question: "Faut-il un compte ou payer pour lire ?",
+      reponse:
+        "Non. Sujets, rapports du jury et corrigés se lisent sans compte, gratuitement, et le catalogue est le même pour tous. Le site ne vend rien : il vit de dons.",
     },
     {
       question: "Qui rédige les corrigés ?",
@@ -394,11 +366,6 @@ export function questionsAccueil(paiementOuvert: boolean): readonly { question: 
         "Le guidé pendant que vous cherchez : indications de plus en plus précises, solution repliée, encadrés Méthode, Piège et Attentes du jury. Le brut après coup, pour vérifier vos réponses. Selon les épreuves, une version ou les deux sont publiées.",
     },
     {
-      question: "Peut-on faire noter sa copie ?",
-      reponse:
-        "Pas encore de façon fiable. Le dépôt de copie existe, mais son retour reste indicatif : il organise les critères du barème et ne juge pas encore le fond. La page Tarifs précise les forfaits qui le comprennent.",
-    },
-    {
       question: "Peut-on partager une fiche avec sa classe ?",
       reponse:
         "Oui. Chaque fiche a une adresse stable et se lit sans compte. Le corrigé reste une aide de travail non officielle ; une erreur se signale dans les discussions publiques de l'épreuve.",
@@ -408,8 +375,8 @@ export function questionsAccueil(paiementOuvert: boolean): readonly { question: 
 
 // ---------------------------------------------------- Appel final (§2.6)
 
-export const TITRE_APPEL = "Lecture libre, inscription gratuite.";
+export const TITRE_APPEL = "Lecture libre, site gratuit.";
 
-export function detailAppel(etat: Pick<EtatAccueil, "entrainementActif">): string {
-  return fr(`Les sujets se lisent dès maintenant ; le compte gratuit sert à ${resumeUsages(etat)}.`);
-}
+export const DETAIL_APPEL = fr(
+  "Les sujets se lisent dès maintenant, sans compte. Pour aider : signaler une erreur, proposer une modification ou soutenir l'hébergement.",
+);

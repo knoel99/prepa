@@ -7,17 +7,19 @@ import {
   LIBELLE_QUINZE,
   MENTION_RGPD,
   NOM_LIEN_CONFIDENTIALITE,
+  destinationApresCompte,
   ensuiteFormulaire,
   validerSaisieInscription,
 } from "./inscription.ts";
 
 describe("inscription allégée", () => {
-  it("annonce trois avantages, sans promesse d'aide sans limite", () => {
+  it("annonce trois usages communautaires, sans IA ni promesse sans limite", () => {
     assert.equal(AVANTAGES_COMPTE.length, 3);
     const texte = AVANTAGES_COMPTE.join(" ");
-    assert.match(texte, /entraîner sur des sujets générés/);
-    assert.match(texte, /aide sur un corrigé/);
-    assert.match(texte, /Déposer sa copie/);
+    assert.match(texte, /question sur un corrigé/);
+    assert.match(texte, /Signaler une erreur/);
+    assert.match(texte, /modification d'un passage/);
+    assert.doesNotMatch(texte, /entraîner|Déposer|aide/i);
     assert.equal(/illimit|sans limite/i.test(texte), false);
     assert.equal(texte.includes("ne demande pas de compte"), false);
   });
@@ -65,13 +67,23 @@ describe("inscription allégée", () => {
   });
 
   it("conserve le paramètre ensuite", () => {
-    assert.equal(ensuiteFormulaire("/entrainement"), "/entrainement");
-    assert.equal(ensuiteFormulaire("/tarifs"), "/tarifs");
+    assert.equal(ensuiteFormulaire("/entrainement"), undefined);
+    assert.equal(ensuiteFormulaire("/tarifs"), undefined);
     assert.equal(
       ensuiteFormulaire("/epreuves/demo_mp_maths-a_2024?doc=copie"),
       "/epreuves/demo_mp_maths-a_2024?doc=copie",
     );
     assert.equal(ensuiteFormulaire("https://example.com"), undefined);
     assert.equal(ensuiteFormulaire(""), undefined);
+  });
+
+  it("ne renvoie qu'à une fiche d'épreuve, jamais ailleurs", () => {
+    assert.equal(destinationApresCompte("/epreuves/demo_mp_maths-a_2024?doc=sujet"), "/epreuves/demo_mp_maths-a_2024?doc=sujet");
+    assert.equal(destinationApresCompte(" /epreuves/demo_mp_maths-a_2024 "), "/epreuves/demo_mp_maths-a_2024");
+    assert.equal(destinationApresCompte("/epreuves/demo_mp_maths-a_2024?doc=admin"), "/compte");
+    assert.equal(destinationApresCompte("https://example.com"), "/compte");
+    assert.equal(destinationApresCompte("//epreuves/a"), "/compte");
+    assert.equal(destinationApresCompte("/epreuves/../compte"), "/compte");
+    assert.equal(destinationApresCompte(""), "/compte");
   });
 });

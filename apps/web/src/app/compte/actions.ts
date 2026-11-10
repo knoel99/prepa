@@ -3,7 +3,7 @@
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 
-import { destinationApresCompte } from "@/lib/entrainement";
+import { destinationApresCompte } from "@/lib/inscription";
 import { validerSaisieInscription } from "@/lib/inscription";
 import { entetesInternes, origineApi } from "@/lib/origine";
 import { MESSAGE_INDISPONIBLE, fetchAvecReprise, messageConnexion } from "@/lib/reprise";

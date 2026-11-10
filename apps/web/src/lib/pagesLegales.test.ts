@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { HREF_RETRACTATION, LIENS_LEGAUX, PLACEHOLDER_KIM } from "./pagesLegales.ts";
+import { LIENS_LEGAUX, PLACEHOLDER_KIM } from "./pagesLegales.ts";
 
 const ici = dirname(fileURLToPath(import.meta.url));
 
@@ -13,15 +13,11 @@ function source(relatif: string): string {
 }
 
 describe("pages légales", () => {
-  it("liste les trois liens dans l'ordre", () => {
+  it("liste les deux liens dans l'ordre, sans CGV (plus aucune vente)", () => {
     assert.deepEqual(
       LIENS_LEGAUX.map((lien) => lien.href),
-      ["/mentions-legales", "/confidentialite", "/cgv"],
+      ["/mentions-legales", "/confidentialite"],
     );
-  });
-
-  it("pointe la rétractation", () => {
-    assert.equal(HREF_RETRACTATION, "/cgv#droit-de-retractation");
   });
 
   it("garde le placeholder de Kim", () => {
@@ -30,7 +26,7 @@ describe("pages légales", () => {
 
   it("place le pied dans le flux, sous le contenu", () => {
     const layout = source("../app/layout.tsx");
-    assert.match(layout, /<main [^>]*className="coque__contenu">[\s\S]*<PiedDePage \/>\s*<\/main>/);
+    assert.match(layout, /<main [^>]*className="coque__contenu">[\s\S]*<PiedDePage theme=\{choix\} \/>\s*<\/main>/);
   });
 
   it("ne fige pas le pied dans une rangée de la coque", () => {
@@ -43,12 +39,11 @@ describe("pages légales", () => {
     assert.match(contenu[0], /overflow-y:\s*auto/);
   });
 
-  it("décrit le droit de rétractation", () => {
-    const cgv = source("../app/cgv/page.tsx");
-    assert.match(cgv, /Droit de rétractation/);
-    assert.match(cgv, /id=\{ANCRE_RETRACTATION\}/);
-    assert.match(cgv, /href=\{`#\$\{ANCRE_RETRACTATION\}`\}/);
-    assert.match(cgv, /14/);
+  it("porte le sélecteur de thème dans le pied de page", () => {
+    const pied = source("../components/PiedDePage.tsx");
+    assert.match(pied, /ThemePied/);
+    const layout = source("../app/layout.tsx");
+    assert.match(layout, /<PiedDePage theme=\{choix\} \/>/);
   });
 
   it("laisse le contact à compléter sans nommer l'hébergeur", () => {
