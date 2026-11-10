@@ -2,7 +2,7 @@
 
 > Lancement : `claude --cloud "Exécute docs/prompts/corriges-plateforme.md (branche corriges-deux-types)."`
 
-Tu travailles sur **La Belle Copie** (dépôt `knoel99/prepa`). Ta mission : adapter la plateforme
+Tu travailles sur le dépôt `knoel99/prepa` (site de sujets et corrigés de concours). Ta mission : adapter la plateforme
 (API Django, ingestion, R2, front Next.js) pour qu'elle accueille **deux corrigés par épreuve**,
 un **brut** et un **guidé**, selon la section « Plateforme » de `docs/CORRIGES.md`. D'autres
 sessions produisent les fichiers en parallèle : tu ne touches pas à `data/`. Tu travailles sans

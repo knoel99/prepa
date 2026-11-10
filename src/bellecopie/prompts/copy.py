@@ -294,8 +294,9 @@ ni en retirer :
 Puis \begin{document}, le corps, et \end{document}.
 
 Structure du corps :
-- un \title{...} / \author{...} / \date{...} suivi de \maketitle, où le titre porte le
-  concours, l'épreuve, la filière et l'année ;
+- un \title{...} / \author{Copie rédigée par IA} / \date{...} suivi de \maketitle, où le
+  titre porte le concours, l'épreuve, la filière et l'année ; aucun nom de site, de marque
+  ni de chemin de fichier, ni dans l'auteur ni ailleurs ;
 - \section*{} pour les parties du sujet, \subsection*{} pour les questions, en respectant
   strictement la numérotation de l'énoncé ;
 - les blocs méthodologiques (Stratégie, Rédaction, Commentaire du correcteur, ou les

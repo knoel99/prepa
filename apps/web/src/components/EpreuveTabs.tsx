@@ -17,6 +17,7 @@ import {
   modeCorrige,
 } from "@/lib/corriges";
 import { hrefDiscussions } from "@/lib/discussions";
+import { hrefPrompt } from "@/lib/promptPublic";
 import {
   ongletDisponible,
   sourceLatexSujet,
@@ -107,6 +108,7 @@ export function EpreuveTabs({
   mode,
   nbFils = null,
   discussions = null,
+  prompt = null,
   session = null,
   aideActive = false,
 }: {
@@ -130,12 +132,17 @@ export function EpreuveTabs({
   nbFils?: number | null;
   /** Panneau Discussions quand `?doc=discussions` est demandé, sinon null. */
   discussions?: ReactNode;
+  /** Panneau Prompt quand `?doc=prompt` est demandé, sinon null. */
+  prompt?: ReactNode;
   /** Session publique : le bouton de validation ne s'affiche que pour le rôle vérifié. */
   session?: SessionPublique | null;
   /** Aide armée (clé OpenRouter présente). Sinon le formulaire reste éteint. */
   aideActive?: boolean;
 }) {
+  // Discussions et Prompt sont des panneaux à part : l'un ou l'autre, jamais les deux.
   const discussionsOuvertes = discussions !== null && discussions !== undefined;
+  const promptOuvert = !discussionsOuvertes && prompt !== null && prompt !== undefined;
+  const panneauAPart = discussionsOuvertes || promptOuvert;
   const dispo = ongletDisponible(sujetUrl, rapportUrl, copies, stock, copiesCommentees);
   const modeCopies = modeAffichageCopies(copiesCommentees.length);
   // Corrigés brut / guidé publiés : un seul onglet « Corrigé IA » à deux modes
@@ -164,11 +171,11 @@ export function EpreuveTabs({
   ).filter(([, , present]) => present) as [Onglet, string, boolean, string][];
   const libelleDiscussions = nbFils ? `Discussions ${nbFils}` : "Discussions";
 
-  const sectionCorrige = !discussionsOuvertes && publies && actif === "corrige";
+  const sectionCorrige = !panneauAPart && publies && actif === "corrige";
   const sectionCopie =
-    !discussionsOuvertes && (actif === "copie" || (!publies && actif === "corrige"));
+    !panneauAPart && (actif === "copie" || (!publies && actif === "corrige"));
   const ongletChoisi = (id: Onglet) => (id === "copie" ? sectionCopie : actif === id);
-  const aucunChoisi = !discussionsOuvertes && !onglets.some(([id]) => ongletChoisi(id));
+  const aucunChoisi = !panneauAPart && !onglets.some(([id]) => ongletChoisi(id));
   const href = (id: Onglet) => `/epreuves/${slug}?doc=${id}`;
   const connecte = session !== null;
   const aUnCorrige = origine.some((copie) => copie.avec_rapport_jury && copie.contenu.trim());
@@ -180,7 +187,7 @@ export function EpreuveTabs({
     <div className="mt-5">
       <OngletsClavier>
         {onglets.map(([id, label, , lien], index) => {
-          const choisi = !discussionsOuvertes && ongletChoisi(id);
+          const choisi = !panneauAPart && ongletChoisi(id);
           // Sans onglet choisi, le premier reste atteignable au clavier.
           const atteignable = choisi || (index === 0 && aucunChoisi);
           return (
@@ -196,6 +203,17 @@ export function EpreuveTabs({
             </Link>
           );
         })}
+        {dispo.sujet ? (
+          <Link
+            href={hrefPrompt(slug)}
+            role="tab"
+            aria-selected={promptOuvert}
+            tabIndex={promptOuvert ? 0 : -1}
+            className="selecteur__option"
+          >
+            Prompt
+          </Link>
+        ) : null}
         <Link
           href={hrefDiscussions(slug)}
           role="tab"
@@ -210,6 +228,10 @@ export function EpreuveTabs({
       {discussionsOuvertes ? (
         <div role="tabpanel" className="pt-4" data-doc="discussions">
           {discussions}
+        </div>
+      ) : promptOuvert ? (
+        <div role="tabpanel" className="pt-4" data-doc="prompt">
+          {prompt}
         </div>
       ) : !actif || onglets.length === 0 ? (
         <p className="texte-aide mt-6">Aucun document pour cette épreuve.</p>

@@ -34,7 +34,6 @@ GABARIT = RESSOURCES / "corrige.latex"
 FILTRE = RESSOURCES / "corrige.lua"
 
 NATURES: dict[str, str] = {"brut": "Corrigé brut", "guide": "Corrigé guidé"}
-URL_SITE = "https://labellecopie.fr/epreuves/"
 
 # Lecture pandoc : maths `$…$`/`$$…$$` et `\(…\)` (produit par `normaliser_maths`), sans
 # LaTeX ni HTML brut (le site les neutralise : le PDF doit montrer la même chose).
@@ -415,12 +414,10 @@ def slug_site(epreuve: dict, slug: str) -> str:
 def variables_gabarit(meta: dict, nature: str, titre: str) -> dict[str, str]:
     """Variables pandoc (`-V`) du gabarit, déjà échappées pour LaTeX."""
     ep = meta.get("epreuve") or {}
-    slug = meta["slug"]
     libelle = NATURES[nature]
     # La nature est déjà affichée au-dessus du titre : « … · Corrigé guidé » ferait doublon.
     titre = re.sub(r"\s*·\s*Corrigé\s+(brut|guidé)\s*$", "", titre, flags=re.I)
     titre = titre or f"{ep.get('concours', '')} {ep.get('filiere', '')} — {ep.get('matiere', '')}"
-    url = URL_SITE + slug_site(ep, slug)
     return {
         "nature": libelle,
         "titre": echapper_latex(titre),
@@ -429,7 +426,6 @@ def variables_gabarit(meta: dict, nature: str, titre: str) -> dict[str, str]:
         "filiere": echapper_latex(str(ep.get("filiere", ""))),
         "matiere": echapper_latex(str(ep.get("matiere", ""))),
         "annee": echapper_latex(str(ep.get("annee", ""))),
-        "url": url,
     }
 
 

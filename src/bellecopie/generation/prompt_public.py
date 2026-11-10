@@ -1,0 +1,536 @@
+"""Prompt public : de quoi reproduire nos corrigés avec sa propre IA.
+
+Fonction pure, sans réseau ni base : `prompt_public(...)` reçoit l'épreuve, les liens
+des documents officiels et les métadonnées de production, et rend :
+
+- `documents` : les pièces à joindre (sujet, rapport du jury s'il existe, programmes
+  officiels du bon millésime et de la bonne filière), avec leurs liens ;
+- `prompts` : un prompt « brut » et un prompt « guidé », prêts à copier ;
+- `production` / `conseils` : comment nous avons produit ce corrigé, et comment s'y prendre.
+
+Les prompts **dérivent** des vrais prompts du dépôt, sans les recopier :
+
+- l'en-tête, les règles de rédaction et la fidélité au rapport viennent de
+  `bellecopie.prompts.copy` (balises `<regles_de_redaction>`, `<fidelite_au_rapport>`) ;
+- les règles du corrigé brut, la structure et les règles du guidé, et le format commun
+  viennent de `docs/CORRIGES.md` (sections « Corrigé brut — règles », « Corrigé guidé —
+  structure imposée », « Format technique »).
+
+Le texte rendu est agnostique : ni marque, ni nom de site, ni chemin ou outil interne
+(`_nettoyer` retire les renvois au dépôt ; les tests le vérifient).
+
+La chaîne réelle est consignée dans `docs/PROMPT-PUBLIC.md`.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from functools import lru_cache
+from pathlib import Path
+
+from .. import config
+from ..corpus.manifest import CORPUS
+from ..prompts import copy as prompts_copy
+
+DOCTRINE = Path(__file__).resolve().parents[3] / "docs" / "CORRIGES.md"
+
+AVERTISSEMENT = "*Corrigé rédigé par IA, non officiel. Signalez toute erreur.*"
+
+# Matière → code de programme (même table que `corpus.millesime`, sans lecture disque).
+_LIBELLE_CODE = {
+    "maths": "mathématiques",
+    "physique": "physique-chimie",
+    "info": "informatique",
+    "info-tc": "informatique (tronc commun)",
+    "chimie": "chimie",
+    "si": "sciences industrielles de l'ingénieur",
+}
+_NIVEAUX = {
+    "touriste": "à partir du sujet seul",
+    "programme": "à partir du sujet et des programmes officiels, sans rapport du jury",
+    "annales": "à partir du sujet, des programmes officiels et des annales antérieures",
+    "jury": (
+        "à partir du sujet, des programmes officiels, des annales antérieures et du "
+        "rapport du jury de l'épreuve"
+    ),
+}
+
+
+@dataclass(frozen=True)
+class Lien:
+    """Un document à joindre."""
+
+    type: str  # sujet | rapport | rapport_anterieur | programme
+    libelle: str
+    url: str | None
+    note: str = ""
+
+    def en_dict(self) -> dict:
+        return {"type": self.type, "libelle": self.libelle, "url": self.url, "note": self.note}
+
+
+@dataclass
+class Production:
+    """Métadonnées utiles de la copie IA source et du corrigé (sous-ensemble des métas)."""
+
+    copie_modele: str = ""
+    copie_niveau: str = ""
+    copie_effort: str = ""
+    corrige_modele: str = ""
+    rapport_reference: bool = False
+    figures: int = 0
+    a_corrige: bool = False
+    autres: dict = field(default_factory=dict)
+
+
+# --------------------------------------------------------------------------- dérivation
+
+
+def _balise(texte: str, nom: str) -> str:
+    m = re.search(rf"<{nom}>\n?(.*?)\n?</{nom}>", texte, re.S)
+    if m is None:
+        raise ValueError(f"balise <{nom}> introuvable dans le prompt du moteur")
+    return m.group(1).strip()
+
+
+def _items_numerotes(bloc: str) -> list[str]:
+    """Items « N. texte » d'une liste numérotée (texte replié sur une ligne)."""
+    items: list[str] = []
+    for ligne in bloc.splitlines():
+        m = re.match(r"^\s*\d+\.\s+(.*)$", ligne)
+        if m:
+            items.append(m.group(1).strip())
+        elif items and ligne.strip():
+            items[-1] += " " + ligne.strip()
+    return items
+
+
+@lru_cache(maxsize=1)
+def _doctrine() -> str:
+    return DOCTRINE.read_text(encoding="utf-8")
+
+
+def _section(titre: str) -> str:
+    """Corps d'une section `## titre` de la doctrine, blocs de code compris."""
+    lignes = _doctrine().splitlines()
+    dedans, dans_code, corps = False, False, []
+    for ligne in lignes:
+        if ligne.startswith("```"):
+            dans_code = not dans_code
+        if not dans_code and ligne.startswith("## ") and not ligne.startswith("```"):
+            if dedans:
+                break
+            dedans = ligne[3:].strip() == titre
+            continue
+        if dedans:
+            corps.append(ligne)
+    if not corps:
+        raise ValueError(f"section « {titre} » introuvable dans {DOCTRINE.name}")
+    return "\n".join(corps).strip()
+
+
+def _puces(bloc: str) -> list[str]:
+    """Puces `- …` (texte replié sur une ligne), hors blocs de code."""
+    puces: list[str] = []
+    dans_code = False
+    for ligne in bloc.splitlines():
+        if ligne.startswith("```"):
+            dans_code = not dans_code
+            continue
+        if dans_code:
+            continue
+        if ligne.startswith("- "):
+            puces.append(ligne[2:].strip())
+        elif puces and ligne.startswith("  ") and ligne.strip():
+            puces[-1] += " " + ligne.strip()
+    return puces
+
+
+_RENVOIS_INTERNES = re.compile(
+    r"\s*\((?:[^()]|\([^()]*\))*?(?:manifeste|tests?/|scripts/|data/|\.py\b|skill|"
+    r"sessions?\b)(?:[^()]|\([^()]*\))*\)"
+)
+
+
+def _nettoyer(texte: str, millesime: str) -> str:
+    """Retire les renvois au dépôt et adapte le millésime du programme."""
+    texte = _RENVOIS_INTERNES.sub("", texte)
+    texte = re.sub(r"Les rapports 20\d\d n'existent pas encore\.\s*", "", texte)
+    # Renvois au rendu du site (vue Source, front) : sans objet pour une autre IA.
+    texte = re.sub(r"\s*Le texte reste lisible[^.]*\.", "", texte)
+    texte = re.sub(r"\s*\(voir plus bas\)", "", texte)
+    texte = texte.replace("(programme 2021)", f"(programme {millesime})")
+    return texte
+
+
+# --------------------------------------------------------------------------- documents
+
+
+def _code_matiere(matiere: str) -> str | None:
+    from ..corpus.millesime import _normaliser_matiere
+
+    try:
+        return _normaliser_matiere(matiere)
+    except ValueError:
+        return None
+
+
+def programmes(filiere: str, matiere: str, annee: int) -> list[Lien]:
+    """Programmes officiels (première et seconde année) du bon millésime, avec lien.
+
+    Même résolution que le moteur (`corpus.millesime`) : programme 2021 après la
+    bascule, repli 2013, repli MPSI/MP pour un niveau manquant ; mais sans lecture
+    disque : le lien est l'URL publique du manifeste. Filière ou matière hors table :
+    aucun lien, une note dit quoi joindre.
+    """
+    from ..corpus.millesime import _FILIERE_NIVEAUX, _FILIERES_SANS_PROGRAMME
+
+    code = _code_matiere(matiere)
+    filieres = [f for f in filiere.upper().split("-") if f]
+    niveaux = next((_FILIERE_NIVEAUX[f] for f in filieres if f in _FILIERE_NIVEAUX), None)
+    if filiere.upper() in _FILIERE_NIVEAUX:
+        niveaux = _FILIERE_NIVEAUX[filiere.upper()]
+    recent = annee > config.MILLESIME_BASCULE
+    # Code vide : épreuve sans programme officiel (français, langues), cf. `millesime`.
+    if not code or niveaux is None or filiere.strip().upper() in _FILIERES_SANS_PROGRAMME:
+        return [
+            Lien(
+                "programme",
+                f"Programme officiel de la filière {filiere}",
+                None,
+                "À joindre : le programme officiel de la filière en vigueur l'année du "
+                "concours (Bulletin officiel), s'il porte sur cette matière.",
+            )
+        ]
+    liens: list[Lien] = []
+    for niveau, repli in zip(niveaux, ("mpsi", "mp"), strict=True):
+        candidats = []
+        for nv in dict.fromkeys((niveau, repli)):
+            if recent:
+                candidats.append((nv, "2021", f"programmes/programme_{nv}_{code}_2021.pdf"))
+            candidats.append((nv, "2013", f"programmes/programme_{nv}_{code}.pdf"))
+        for nv, millesime, cle in candidats:
+            url = CORPUS.get(cle)
+            if url:
+                discipline = _LIBELLE_CODE.get(code, code)
+                libelle = f"Programme officiel {nv.upper()} — {discipline} ({millesime})"
+                if all(lien.url != url for lien in liens):
+                    liens.append(Lien("programme", libelle, url))
+                break
+    if not liens:
+        liens.append(
+            Lien(
+                "programme",
+                f"Programme officiel {filiere} — {_LIBELLE_CODE.get(code, code)}",
+                None,
+                "À joindre : le programme officiel en vigueur l'année du concours.",
+            )
+        )
+    return liens
+
+
+def documents(
+    *,
+    filiere: str,
+    matiere: str,
+    annee: int,
+    sujet_url: str | None,
+    rapport_url: str | None,
+    rapport_anterieur_url: str | None = None,
+) -> list[Lien]:
+    """Pièces à joindre : sujet, rapport du jury (ou son absence), programmes officiels."""
+    pieces = [
+        Lien(
+            "sujet",
+            "Sujet officiel (PDF)",
+            sujet_url,
+            "" if sujet_url else "Énoncé officiel à récupérer sur le site de la banque.",
+        )
+    ]
+    if rapport_url:
+        pieces.append(Lien("rapport", "Rapport du jury de l'épreuve (PDF)", rapport_url))
+    elif rapport_anterieur_url:
+        pieces.append(
+            Lien(
+                "rapport_anterieur",
+                f"Rapport du jury {annee - 1} de la même épreuve (PDF)",
+                rapport_anterieur_url,
+                "Le rapport de cette session n'est pas encore paru.",
+            )
+        )
+    else:
+        pieces.append(
+            Lien(
+                "rapport",
+                "Rapport du jury",
+                None,
+                "Pas de rapport du jury publié pour cette session : le prompt s'en passe.",
+            )
+        )
+    return [*pieces, *programmes(filiere, matiere, annee)]
+
+
+# --------------------------------------------------------------------------- prompts
+
+
+def _libelle_documents(pieces: list[Lien]) -> str:
+    noms = []
+    for p in pieces:
+        if p.type == "sujet":
+            noms.append("le sujet officiel (il fait foi)")
+        elif p.type == "rapport" and p.url:
+            noms.append("le rapport du jury de cette épreuve")
+        elif p.type == "rapport_anterieur" and p.url:
+            noms.append(p.libelle.replace(" (PDF)", "").replace("Rapport", "le rapport", 1))
+        elif p.type == "programme" and p.url:
+            noms.append(p.libelle.replace("Programme officiel", "le programme officiel"))
+    return " ; ".join(noms) if noms else "le sujet officiel (il fait foi)"
+
+
+def _regles(matiere: str, programmes_joints: list[str]) -> list[str]:
+    regles = _items_numerotes(_balise(prompts_copy._SYSTEM_BODY, "regles_de_redaction"))
+    if _code_matiere(matiere) != "maths":
+        # Les règles 1, 3, 5, 6 et 7 sont propres à l'analyse et à l'algèbre.
+        regles = [r for i, r in enumerate(regles, 1) if i in {2, 4, 8, 9, 10}]
+    perimetre = ", ".join(programmes_joints) if programmes_joints else "officiels de la filière"
+    return [
+        re.sub(r"programmes MPSI et MP fournis", f"programmes {perimetre} joints", r)
+        for r in regles
+    ]
+
+
+def _format_commun(millesime: str) -> list[str]:
+    puces = _puces(_section("Format technique (commun aux deux)"))
+    gardees = []
+    for p in puces:
+        if p.startswith("**Figures**"):
+            gardees.append(
+                "**Figures** : un schéma indispensable est décrit en texte précis, en tableau "
+                "Markdown ou en bloc ` ```text `."
+            )
+        elif "avertissement" in p:
+            gardees.append(
+                f"Une première ligne de titre `# …`, puis une ligne d'avertissement en "
+                f"italique : `{AVERTISSEMENT}`"
+            )
+        else:
+            gardees.append(_nettoyer(p, millesime))
+    return gardees
+
+
+def _bloc(nom: str, contenu: str) -> str:
+    return f"<{nom}>\n{contenu.strip()}\n</{nom}>"
+
+
+def _liste(items: list[str], numerotee: bool = False) -> str:
+    if numerotee:
+        return "\n".join(f"{i}. {t}" for i, t in enumerate(items, 1))
+    return "\n".join(f"- {t}" for t in items)
+
+
+def construire_prompts(
+    *,
+    concours: str,
+    filiere: str,
+    matiere: str,
+    annee: int,
+    pieces: list[Lien],
+) -> dict[str, str]:
+    """Les deux prompts (brut, guidé), dérivés du moteur et de la doctrine."""
+    millesime = "2021" if annee > config.MILLESIME_BASCULE else "2013"
+    avec_rapport = any(p.type == "rapport" and p.url for p in pieces)
+    anterieur = any(p.type == "rapport_anterieur" and p.url for p in pieces)
+    noms_programmes = [
+        p.libelle.removeprefix("Programme officiel ").split(" — ")[0]
+        for p in pieces
+        if p.type == "programme" and p.url
+    ]
+    entete = prompts_copy._ENTETES["concours"].format(
+        concours=concours, matiere=matiere, filiere=filiere
+    )
+    titre = f"{concours} {filiere} — {matiere} {annee}"
+    joints = _bloc(
+        "documents",
+        f"Je joins à ce message : {_libelle_documents(pieces)}. Le PDF du sujet fait foi "
+        "pour l'énoncé, la numérotation et les données.",
+    )
+    regles = _bloc("regles_de_redaction", _liste(_regles(matiere, noms_programmes), True))
+    fidelite = (
+        _bloc("fidelite_au_rapport", _balise(prompts_copy._SYSTEM_BODY, "fidelite_au_rapport"))
+        if avec_rapport
+        else _bloc(
+            "rapport_du_jury",
+            f"Le rapport du jury {annee - 1} de la même épreuve est joint. Il renseigne sur les "
+            "attentes et les erreurs fréquentes, pas sur ce sujet : cite-le « rapport "
+            f"{annee - 1} » et n'en tire aucune statistique pour ce sujet.",
+        )
+        if anterieur
+        else _bloc(
+            "rapport_du_jury",
+            "Aucun rapport du jury n'est joint. N'attribue au jury aucune statistique, "
+            "aucune remarque et aucune citation : les mises en garde sont les tiennes.",
+        )
+    )
+    format_commun = _bloc("format", _liste(_format_commun(millesime)))
+
+    brut_section = _section("Corrigé brut — règles")
+    regles_brut = _nettoyer(_liste(_items_numerotes(brut_section), True), millesime)
+    guide_section = _section("Corrigé guidé — structure imposée")
+    structure = re.search(r"```\n(.*?)```", guide_section, re.S)
+    if structure is None:
+        raise ValueError("structure du corrigé guidé introuvable dans la doctrine")
+    regles_guide = [_nettoyer(p, millesime) for p in _puces(guide_section.split("Règles :", 1)[-1])]
+    verification = (
+        "Avant de clore chaque question, refais les calculs (au besoin avec un outil de "
+        "calcul), vérifie les hypothèses de chaque théorème et la cohérence des unités. "
+        "Traite la dernière question avec le même soin que la première."
+    )
+
+    brut = "\n\n".join(
+        [
+            entete,
+            joints,
+            regles,
+            fidelite,
+            _bloc("corrige_brut", regles_brut),
+            format_commun,
+            _bloc(
+                "tache",
+                f"Rédige le corrigé brut intégral du sujet joint, en Markdown. Première ligne : "
+                f"`# {titre} · Corrigé brut`, puis la ligne `{AVERTISSEMENT}`. Toutes les "
+                f"questions, dans l'ordre et la numérotation exacte du sujet. {verification}",
+            ),
+        ]
+    )
+    guide = "\n\n".join(
+        [
+            entete,
+            joints,
+            regles,
+            fidelite,
+            _bloc(
+                "corrige_guide",
+                "Structure imposée :\n\n```\n"
+                + structure.group(1)
+                .replace("<Concours>", concours)
+                .replace("<Filière>", filiere)
+                .replace("<Matière>", matiere)
+                .replace("<Année>", str(annee))
+                .rstrip()
+                + "\n```\n\nRègles :\n"
+                + _liste(regles_guide),
+            ),
+            format_commun,
+            _bloc(
+                "tache",
+                f"Rédige le corrigé guidé intégral du sujet joint, en Markdown, selon la "
+                f"structure imposée. Première ligne : `# {titre} · Corrigé guidé`, puis la "
+                f"ligne `{AVERTISSEMENT}`. Toutes les questions, dans la numérotation exacte "
+                f"du sujet. {verification}",
+            ),
+        ]
+    )
+    return {"brut": brut, "guide": guide}
+
+
+# --------------------------------------------------------------------------- production
+
+
+def libelle_modele(identifiant: str) -> str:
+    """`claude-opus-4-8` → `Claude Opus 4.8` ; identifiant inconnu rendu tel quel."""
+    m = re.fullmatch(r"claude-([a-z]+)-(\d+)(?:-(\d+))?(?:-\d{8})?", identifiant or "")
+    if m is None:
+        return identifiant
+    version = m.group(2) + (f".{m.group(3)}" if m.group(3) else "")
+    return f"Claude {m.group(1).capitalize()} {version}"
+
+
+def decrire_production(p: Production) -> list[str]:
+    """Étapes réellement suivies pour cette épreuve, d'après les métadonnées."""
+    if not p.a_corrige:
+        return [
+            "Aucun corrigé n'est encore publié pour cette épreuve : les prompts ci-dessus "
+            "sont ceux que nous utiliserions."
+        ]
+    etapes = []
+    modele = libelle_modele(p.copie_modele) if p.copie_modele else ""
+    niveau = _NIVEAUX.get(p.copie_niveau, "")
+    copie = "1. Une première copie IA a été rédigée"
+    copie += f" par {modele}" if modele else ""
+    copie += f", {niveau}" if niveau else ""
+    if p.copie_effort:
+        copie += f", effort de réflexion « {p.copie_effort} »"
+    manquants = [
+        nom for nom, val in (("le modèle", modele), ("les documents fournis", niveau)) if not val
+    ]
+    if manquants:
+        pluriel = len(manquants) > 1 or not niveau
+        verbe = "ne sont pas consignés" if pluriel else "n'est pas consigné"
+        copie += f" ; {' et '.join(manquants)} {verbe} dans nos métadonnées"
+    etapes.append(copie + ".")
+    relecture = "2. Cette copie a été relue question par question"
+    relecture += f" par {libelle_modele(p.corrige_modele)}" if p.corrige_modele else ""
+    relecture += (
+        " : chaque raisonnement refait indépendamment, les calculs vérifiés, puis réécrit en "
+        "corrigé brut et en corrigé guidé"
+    )
+    if p.rapport_reference:
+        relecture += ", avec le rapport du jury d'une session antérieure de la même épreuve"
+    etapes.append(relecture + ".")
+    if p.figures:
+        etapes.append(
+            f"3. {p.figures} schéma{'s' if p.figures > 1 else ''} "
+            f"{'ont' if p.figures > 1 else 'a'} ensuite été dessiné{'s' if p.figures > 1 else ''}"
+            " et inséré" + ("s" if p.figures > 1 else "") + " dans les deux corrigés."
+        )
+    etapes.append(
+        "Les prompts ci-dessus condensent ces étapes en une seule demande : ils reprennent "
+        "nos règles de rédaction et le format publié, pas mot pour mot nos consignes internes."
+    )
+    return etapes
+
+
+CONSEILS = [
+    "Joignez les PDF eux-mêmes plutôt qu'un lien : l'IA doit lire l'énoncé, ses figures et "
+    "ses données.",
+    "Si la fenêtre de contexte est courte, traitez le sujet partie par partie : même prompt, "
+    "en ajoutant « Ne traite que la partie N » et en recollant les réponses.",
+    "Demandez ensuite une relecture : « Refais chaque calcul indépendamment et signale toute "
+    "divergence avec ta première réponse ». C'est l'étape qui corrige le plus d'erreurs.",
+    "Vérifiez vous-même les applications numériques et les résultats encadrés ; une IA peut "
+    "se tromper avec assurance.",
+    "Le corrigé guidé se lit dans l'ordre : chercher seul, ouvrir une indication, réessayer, "
+    "puis seulement lire la solution.",
+]
+
+
+def prompt_public(
+    *,
+    concours: str,
+    filiere: str,
+    matiere: str,
+    annee: int,
+    sujet_url: str | None,
+    rapport_url: str | None,
+    rapport_anterieur_url: str | None = None,
+    production: Production | None = None,
+) -> dict:
+    """Tout le contenu de l'onglet « Prompt » d'une fiche (voir le module)."""
+    pieces = documents(
+        filiere=filiere,
+        matiere=matiere,
+        annee=annee,
+        sujet_url=sujet_url,
+        rapport_url=rapport_url,
+        rapport_anterieur_url=rapport_anterieur_url,
+    )
+    prompts = construire_prompts(
+        concours=concours, filiere=filiere, matiere=matiere, annee=annee, pieces=pieces
+    )
+    return {
+        "documents": [p.en_dict() for p in pieces],
+        "prompts": prompts,
+        "production": decrire_production(production or Production()),
+        "conseils": list(CONSEILS),
+    }

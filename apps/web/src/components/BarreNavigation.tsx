@@ -16,6 +16,7 @@ import { ariaCourant, type SectionRail } from "@/lib/sectionRail";
 import type { ChoixTheme } from "@/lib/theme";
 
 import { SelecteurTheme } from "./SelecteurTheme";
+import { MARQUE } from "@/lib/marque";
 
 function IconeMenu({ ouvert }: { ouvert: boolean }) {
   return (
@@ -112,7 +113,7 @@ export function BarreNavigation({ connecte, theme }: { connecte: boolean; theme:
         />
       ) : null}
       <Link href="/" className="entete__marque">
-        La Belle Copie
+        {MARQUE}
       </Link>
       <nav className="entete__liens" aria-label="Navigation principale">
         {LIENS_NAV.map((lien) => (

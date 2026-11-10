@@ -4,7 +4,7 @@
 > `git show origin/corriges-figures:docs/prompts/figures-lot.md`. Une session relancée sur le même
 > lot reprend là où la précédente s'est arrêtée.
 
-Tu travailles sur **La Belle Copie** (dépôt `knoel99/prepa`). Les 140 épreuves 2026 ont déjà un
+Tu travailles sur le dépôt `knoel99/prepa` (site de sujets et corrigés de concours). Les 140 épreuves 2026 ont déjà un
 **corrigé brut** et un **corrigé guidé** (Markdown + KaTeX, `docs/CORRIGES.md`). Lors de leur
 rédaction, les figures TikZ des copies IA source ont été remplacées par des descriptions en mots.
 Ta mission, pour chaque épreuve de **ton lot** : **réanalyser** le sujet, la copie IA source et les

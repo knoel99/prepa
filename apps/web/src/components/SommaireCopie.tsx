@@ -72,8 +72,15 @@ function Liste({
             data-sommaire-id={noeud.id}
             aria-current={courant === noeud.id ? "location" : undefined}
             onClick={(event) => onAller(event, noeud.id)}
+            title={noeud.titre}
+            aria-label={noeud.titreHtml ? noeud.titre : undefined}
           >
-            {noeud.titre}
+            {noeud.titreHtml ? (
+              // HTML produit par KaTeX et texte échappé (`sommaireCopie.ts`), comme l'article.
+              <span className="sommaire__libelle" dangerouslySetInnerHTML={{ __html: noeud.titreHtml }} />
+            ) : (
+              noeud.titre
+            )}
           </a>
           {noeud.enfants.length > 0 ? <Liste noeuds={noeud.enfants} courant={courant} onAller={onAller} /> : null}
         </li>
@@ -113,7 +120,9 @@ export function SommaireCopie({
         if (vus.has(entree.id)) continue;
         vus.add(entree.id);
         const el = document.getElementById(entree.id);
-        if (el) liste.push(el);
+        // Titre dans un `<details>` replié (« Solution » du corrigé guidé) :
+        // pas de boîte, il ne doit pas devenir le titre courant.
+        if (el && el.getClientRects().length > 0) liste.push(el);
       }
       return liste;
     };
@@ -167,6 +176,8 @@ export function SommaireCopie({
   function onAller(event: MouseEvent<HTMLAnchorElement>, id: string) {
     const cible = document.getElementById(id);
     if (cible) {
+      // Corrigé guidé : la solution visée est repliée, on ouvre ses `<details>`.
+      for (let p = cible.closest("details"); p; p = p.parentElement?.closest("details") ?? null) p.open = true;
       cible.scrollIntoView({ block: "start" });
       if (!cible.hasAttribute("tabindex")) cible.setAttribute("tabindex", "-1");
       cible.focus({ preventScroll: true });

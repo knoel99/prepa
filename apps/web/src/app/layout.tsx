@@ -12,6 +12,7 @@ import {
   schemaCouleurs,
   type ChoixTheme,
 } from "@/lib/theme";
+import { MARQUE } from "@/lib/marque";
 
 /** Le layout lit déjà la session (`Barre`) : lire ce cookie ne change pas le mode de rendu. */
 async function choixTheme(): Promise<ChoixTheme> {
@@ -21,15 +22,15 @@ async function choixTheme(): Promise<ChoixTheme> {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "La Belle Copie",
-    template: "%s — La Belle Copie",
+    default: MARQUE,
+    template: `%s — ${MARQUE}`,
   },
   description: DESCRIPTION_SITE,
   openGraph: {
     type: "website",
-    siteName: "La Belle Copie",
+    siteName: MARQUE,
     locale: "fr_FR",
-    title: "La Belle Copie",
+    title: MARQUE,
     description: DESCRIPTION_SITE,
     url: "/",
   },

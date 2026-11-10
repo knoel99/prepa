@@ -9,6 +9,7 @@ import type {
   Paginated,
 } from "./types";
 import { origineApi } from "./origine";
+import type { PromptPublic } from "./promptPublic";
 import { fetchAvecReprise } from "./reprise";
 import { poserSecretFront } from "./secretFront";
 
@@ -178,3 +179,13 @@ export function hrefDocument(cle: string): string {
 }
 
 export { ApiException };
+
+/** Onglet « Prompt » : documents à joindre et prompts brut / guidé (même cache que la fiche). */
+export const lirePrompt = cache(async (slug: string): Promise<PromptPublic> => {
+  const r = await fetchAvecReprise(
+    `${baseUrl()}/catalog/epreuves/${encodeURIComponent(slug)}/prompt/`,
+    { headers: entetesCatalogue(), next: { revalidate: 60 } },
+    { delaiMs: DELAI_API_MS },
+  );
+  return parseJson(r);
+});

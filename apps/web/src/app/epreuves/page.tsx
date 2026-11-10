@@ -16,6 +16,7 @@ import { DESCRIPTION_CATALOGUE, metaPage, numeroPage } from "@/lib/seo";
 import type { CompteursDiscussions, EpreuveList } from "@/lib/types";
 import { FiltresCatalogue } from "@/components/FiltresCatalogue";
 import { TableauCatalogue } from "@/components/TableauCatalogue";
+import { MARQUE } from "@/lib/marque";
 
 export async function generateMetadata({
   searchParams,
@@ -26,14 +27,14 @@ export async function generateMetadata({
   const page = numeroPage(sp.page);
   if (page > 1) {
     return metaPage({
-      titre: `Sujets et corrigés, page ${page} — La Belle Copie`,
+      titre: `Toutes les épreuves, page ${page} — ${MARQUE}`,
       titreAbsolu: true,
       description: DESCRIPTION_CATALOGUE,
       canonical: `/epreuves?page=${page}`,
     });
   }
   return metaPage({
-    titre: "Sujets et corrigés — La Belle Copie",
+    titre: `Toutes les épreuves — ${MARQUE}`,
     titreAbsolu: true,
     description: DESCRIPTION_CATALOGUE,
     canonical: "/epreuves",

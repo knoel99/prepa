@@ -1,6 +1,6 @@
 # Démo MP — Maths A 2024 · Corrigé guidé
 
-*Corrigé rédigé par IA (La Belle Copie), non officiel. Signalez toute erreur.*
+*Corrigé rédigé par IA, non officiel. Signalez toute erreur.*
 
 ## Présentation du sujet
 

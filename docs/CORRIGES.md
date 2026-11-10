@@ -23,7 +23,7 @@ efficaces quand on introduit une méthode, puis il faut **retirer progressivemen
 pour que l'élève porte lui-même le raisonnement. Donner des indications avant la réponse limite la
 dépendance au corrigé.
 
-Choix pour La Belle Copie :
+Choix retenus :
 
 | | Corrigé brut | Corrigé guidé |
 |---|---|---|
@@ -117,7 +117,8 @@ Règles :
   `> [!JURY]`). Le texte reste lisible tel quel en vue Source, et le front les met en forme (voir
   plus bas).
 - Une première ligne de titre `# …`, puis une ligne d'avertissement en italique :
-  `*Corrigé rédigé par IA (La Belle Copie), non officiel. Signalez toute erreur.*`
+  `*Corrigé rédigé par IA, non officiel. Signalez toute erreur.*` (aucune marque ni nom de
+  site dans le contenu publié : `tests/engine/test_sans_marque.py`)
 - Encodage UTF-8, français soigné, sans emoji.
 
 ## Contrat de fichiers
@@ -297,8 +298,9 @@ Chaîne (`src/bellecopie/export/corriges_latex.py`, `bellecopie exporter-corrige
    absents de Latin Modern (indices Unicode `O₂`, flèches, filets de schémas texte) viennent de
    DejaVu par la table de repli de luaotfload. Les macros propres à KaTeX (`\R`, `\N`, `\dd`,
    `\llbracket`…) sont définies dans le gabarit, **jamais** en éditant les corrigés.
-   En-tête : nature, banque · filière · matière · année, « Corrigé IA relu — La Belle Copie »,
-   URL de la fiche (première filière pour une épreuve commune) ; pied de page `n / N`.
+   En-tête : nature, banque · filière · matière · année, « Corrigé rédigé par IA, non officiel »,
+   sans marque, nom de site ni URL (métadonnées PDF : `pdfauthor` « Rédigé par IA ») ; pied de
+   page `n / N`.
 
 Sorties à côté des Markdown : `corrige-{brut,guide}_<slug>.{tex,pdf}` et
 `figures/<slug>/<nom>.pdf`. Le journal de chaque compilation est analysé (pages, « Missing $ »,

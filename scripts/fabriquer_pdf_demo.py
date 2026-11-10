@@ -64,7 +64,7 @@ PDFS = {
     "sujet_demo_mp_maths-a_2024.pdf": [
         "Épreuve de Mathématiques A - Démo MP 2024",
         "",
-        "Ce PDF est un document de DÉMONSTRATION du site La Belle Copie.",
+        "Ce PDF est un document de DÉMONSTRATION du site Sujets et corrigés.ai.",
         "Il illustre le parcours « consulter le sujet en PDF ».",
         "",
         "Le sujet complet (avec les formules rendues en LaTeX) est",
@@ -76,7 +76,7 @@ PDFS = {
     "rapport_demo_mp_maths-a_2024.pdf": [
         "Rapport du jury - Démo MP 2024 (Maths A)",
         "",
-        "Ce PDF est un document de DÉMONSTRATION du site La Belle Copie.",
+        "Ce PDF est un document de DÉMONSTRATION du site Sujets et corrigés.ai.",
         "",
         "Le rapport complet est disponible dans l'onglet Rapport",
         "de la page de l'épreuve, en version texte copiable.",
@@ -84,7 +84,7 @@ PDFS = {
     "sujet_demo_mp_physique_2023.pdf": [
         "Épreuve de Physique - Démo MP 2023",
         "",
-        "Ce PDF est un document de DÉMONSTRATION du site La Belle Copie.",
+        "Ce PDF est un document de DÉMONSTRATION du site Sujets et corrigés.ai.",
         "",
         "Problème : oscillateurs couplés et modes propres,",
         "puis analogie électrique (circuits LC couplés).",

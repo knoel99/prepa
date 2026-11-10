@@ -126,8 +126,20 @@ class ExamPaths:
         return self.sujet.exists() and self.rapport.exists()
 
 
-def chemins_epreuve(matiere: str, annee: int) -> ExamPaths:
-    """Chemins (sujet, rapport) d'une épreuve donnée — existants ou non."""
+def chemins_epreuve(
+    matiere: str, annee: int, concours: str = "X-ENS", filiere: str = "MP"
+) -> ExamPaths:
+    """Chemins (sujet, rapport) d'une épreuve donnée — existants ou non.
+
+    Hors X / X-ENS (Centrale, Mines-Ponts, CCINP, e3a, Banque PT, HEC…), la nomenclature
+    X ne s'applique pas : les documents sont déposés par `corpus.banques` sous
+    `annales/<slug>/{sujet,rapport}.pdf`. On n'importe pas `banques` ici (il importe
+    `slug` d'ici) — le dossier se déduit du slug, qui est la seule convention partagée.
+    """
+    if concours not in ("X", "X-ENS"):
+        base = config.ANNALES_DIR / slug(concours, filiere, matiere, annee)
+        return ExamPaths(annee, base / "sujet.pdf", base / "rapport.pdf")
+
     spec = _spec(matiere)
     sousdossier = spec["sousdossier"].format(annee=annee)
     pfx = spec.get("prefixe") or _prefixe(annee, spec["mpmpi"])
@@ -138,11 +150,13 @@ def chemins_epreuve(matiere: str, annee: int) -> ExamPaths:
     return ExamPaths(annee, sujet, rapport)
 
 
-def annales_anterieures(matiere: str, annee: int) -> list[ExamPaths]:
+def annales_anterieures(
+    matiere: str, annee: int, concours: str = "X-ENS", filiere: str = "MP"
+) -> list[ExamPaths]:
     """Annales (sujet + rapport présents) de la même épreuve, pour les années < `annee`."""
     out = []
     for y in range(ANNEE_MIN, annee):
-        ce = chemins_epreuve(matiere, y)
+        ce = chemins_epreuve(matiere, y, concours, filiere)
         if ce.complet():
             out.append(ce)
     return out

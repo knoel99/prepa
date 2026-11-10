@@ -158,3 +158,26 @@ def test_pdf_b64_memoise(tmp_path):
     pdf.write_bytes(b"%PDF-1.4 contenu modifie et rallonge")
     d2 = anthropic_provider._pdf_b64(pdf)
     assert d2 != d1
+
+
+# --- Flux des fournisseurs compatibles OpenAI --------------------------------------------
+
+
+def test_suivre_accepte_un_delta_en_blocs():
+    """Mistral renvoie `delta.content` en blocs typés là où les autres envoient une chaîne :
+    les deux formes doivent aboutir au même texte (sinon TypeError en pleine génération)."""
+    from types import SimpleNamespace as N
+
+    from bellecopie.llm.openai_compat import OpenAICompatibleProvider
+
+    def chunk(contenu, finish=None):
+        return N(usage=None, choices=[N(delta=N(content=contenu), finish_reason=finish)])
+
+    flux = [
+        chunk("Bonjour "),  # forme chaîne (OpenAI, Gemini…)
+        chunk([N(text="le "), N(text="monde")]),  # forme blocs (Mistral)
+        chunk(None, finish="stop"),
+    ]
+    texte, finish, _ = OpenAICompatibleProvider._suivre(N(name="test"), flux)
+    assert texte == "Bonjour le monde"
+    assert finish == "stop"

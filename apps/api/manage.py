@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Utilitaire de ligne de commande Django pour le SaaS La Belle Copie (apps/api/)."""
+"""Utilitaire de ligne de commande Django pour le SaaS Sujets et corrigés.ai (apps/api/)."""
 
 from __future__ import annotations
 

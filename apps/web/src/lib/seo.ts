@@ -4,18 +4,19 @@ import { CHEMIN_CATALOGUE } from "./filtres.ts";
 import { libelleFiliere } from "./filieres.ts";
 import { ongletActif, type Onglet } from "./onglets.ts";
 import type { EpreuveList } from "./types.ts";
+import { MARQUE, SITE_URL } from "./marque.ts";
 
-export const SITE_URL = "https://labellecopie.fr";
+export { SITE_URL };
 
 export const DESCRIPTION_SITE =
-  "Sujets des concours scientifiques, rapports du jury et corrigés rédigés par IA, réunis par épreuve. Lecture libre, sans compte.";
+  "Sujets des concours scientifiques transcrits par IA, rapports du jury et corrigés rédigés par IA, réunis par épreuve. Lecture libre, sans compte.";
 
 export const DESCRIPTION_CATALOGUE =
   "Liste des épreuves : sujets, rapports de jury, copies commentées et corrigés.";
 
 const OG = {
   type: "website" as const,
-  siteName: "La Belle Copie",
+  siteName: MARQUE,
   locale: "fr_FR",
 };
 
@@ -108,7 +109,7 @@ export const IMAGE_ACCUEIL_META = {
   url: IMAGE_ACCUEIL,
   width: 1200,
   height: 630,
-  alt: "La Belle Copie. Des corrigés et des copies, commentés, pour les concours.",
+  alt: `${MARQUE}. Sujets de concours et corrigés rédigés par IA.`,
 };
 
 export function urlAbsolue(chemin: string): string {
@@ -152,7 +153,7 @@ export function donneesOrganisation() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "La Belle Copie",
+    name: MARQUE,
     url: SITE_URL,
     description: DESCRIPTION_SITE,
   };

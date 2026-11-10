@@ -24,10 +24,10 @@ def envoyer_lien_confirmation(user, jeton: str) -> None:
     lien = f"{origine}/compte/verification?jeton={quote(jeton, safe='')}"
     duree = _duree_lien()
     send_mail(
-        subject="Confirmez votre adresse — La Belle Copie",
+        subject=f"Confirmez votre adresse — {settings.BELLECOPIE_MARQUE}",
         message=(
             "Bonjour,\n\n"
-            "Pour attribuer le rôle vérifié à votre compte La Belle Copie, "
+            f"Pour attribuer le rôle vérifié à votre compte {settings.BELLECOPIE_MARQUE}, "
             "ouvrez ce lien puis confirmez qu'il s'agit bien de votre adresse :\n\n"
             f"{lien}\n\n"
             f"Le lien expire dans {duree} et ne sert qu'une fois.\n"
@@ -44,10 +44,11 @@ def envoyer_lien_reinitialisation(user, jeton: str) -> None:
     lien = f"{origine}/compte/reinitialisation?jeton={quote(jeton, safe='')}"
     duree = _duree_lien()
     send_mail(
-        subject="Réinitialisation du mot de passe — La Belle Copie",
+        subject=f"Réinitialisation du mot de passe — {settings.BELLECOPIE_MARQUE}",
         message=(
             "Bonjour,\n\n"
-            "Pour choisir un nouveau mot de passe sur La Belle Copie, ouvrez ce lien :\n\n"
+            "Pour choisir un nouveau mot de passe sur "
+            f"{settings.BELLECOPIE_MARQUE}, ouvrez ce lien :\n\n"
             f"{lien}\n\n"
             f"Le lien expire dans {duree} et ne sert qu'une fois.\n"
             "Si vous n'avez pas demandé cette réinitialisation, ignorez ce message.\n"

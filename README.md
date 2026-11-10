@@ -1,4 +1,4 @@
-# La Belle Copie
+# Sujets et corrigés.ai
 
 > Anciennement `prepa` — le slug technique (package Python, CLI, services) est `bellecopie`.
 

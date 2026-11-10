@@ -29,7 +29,7 @@ def test_annales_documents_cache_apres_la_derniere_annale(monkeypatch, tmp_path)
         ExamPaths(2020, tmp_path / "s2020.pdf", tmp_path / "r2020.pdf"),
         ExamPaths(2021, tmp_path / "s2021.pdf", tmp_path / "r2021.pdf"),
     ]
-    monkeypatch.setattr(bellecopie.corpus, "annales_anterieures", lambda m, a: annales)
+    monkeypatch.setattr(bellecopie.corpus, "annales_anterieures", lambda m, a, c, f: annales)
     monkeypatch.setattr(bellecopie.corpus, "copie_existante", lambda c, f, m, a: None)
 
     programmes = [tmp_path / "prog.md"]
@@ -46,7 +46,7 @@ def test_annales_documents_cache_apres_la_derniere_annale(monkeypatch, tmp_path)
 
 def test_annales_documents_sans_annales(monkeypatch, tmp_path):
     """Sans annale sur disque, aucun point de cache supplémentaire n'est posé."""
-    monkeypatch.setattr(bellecopie.corpus, "annales_anterieures", lambda m, a: [])
+    monkeypatch.setattr(bellecopie.corpus, "annales_anterieures", lambda m, a, c, f: [])
     monkeypatch.setattr(bellecopie.corpus, "copie_existante", lambda c, f, m, a: None)
 
     programmes = [tmp_path / "prog.md"]

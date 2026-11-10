@@ -12,12 +12,13 @@ import {
 import { lireAbonnement, paiementOuvert } from "@/lib/abonnement";
 import { lireSessionPublique } from "@/lib/session";
 import { metaPage, premierParam } from "@/lib/seo";
+import { MARQUE } from "@/lib/marque";
 
 const offre = pageTarifs();
 
 export const metadata: Metadata = metaPage({
   titre: offre.titre,
-  titrePartage: "Tarifs · La Belle Copie",
+  titrePartage: `Tarifs · ${MARQUE}`,
   description: offre.description,
   canonical: "/tarifs",
 });

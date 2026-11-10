@@ -306,7 +306,7 @@ describe("honnêteté", () => {
     assert.ok(provenance);
     assert.match(provenance.reponse, /archive publique/);
     assert.doesNotMatch(provenance.reponse, /publié par la banque/);
-    assert.match(provenance.reponse, /Sur une fiche d'épreuve, seul le corrigé est rédigé ici\./);
+    assert.match(provenance.reponse, /le texte de l'énoncé est transcrit par IA depuis le PDF officiel, qui fait foi, et le corrigé est rédigé par IA\./);
     assert.match(LEAD_METHODE, /la fiche garde le lien vers l'énoncé/);
   });
 });
