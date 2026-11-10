@@ -6,12 +6,10 @@ base, à R2 ni au secret du front. Côté prod, seules les pages publiques ont s
 `/figures/corriges/…`. Données brutes : [`audit-prod-2026.tsv`](audit-prod-2026.tsv), une ligne
 par fiche.
 
-> **Domaine.** Pendant le relevé, `labellecopie.fr` s'est mis à répondre `301` vers
-> `sujet-corriges.ai` sur tous les chemins (accueil, fiches, sitemap, figures). L'accueil y est
-> rebrandé (« Sujets et corrigés.ai », canonique `https://sujet-corriges.ai`), ce qui correspond à
-> la branche `marque-sujets-corriges` (master + 1 commit, poussée à 16 h 31). Les fiches, elles,
-> annonçaient encore « — La Belle Copie » et un canonique `labellecopie.fr`. Le relevé a suivi les
-> redirections : même API, même R2, mêmes résultats.
+> **Mise à jour du 2026-11-10.** #273 (registre), #274 (marque et domaine) et #282 sont sur
+> master et déployées : le canonique est `https://sujet-corriges.ai` et `labellecopie.fr` redirige
+> en 301 (chemin conservé). Cette branche ajoute ensuite les rapports de jury 2026 et la correction
+> des libellés en slug (voir « Suite donnée »).
 
 ## Périmètre
 
@@ -55,8 +53,8 @@ pas de publication à relancer.
 |---|---|---|---|---|
 | Pas de lien officiel du sujet, hors X | 162 | 136 | registre 2026 non fusionné (#273) ; pour les 38 fiches par filière, en plus, résolution par slug exact | corrigé ici (code) + fusion par le propriétaire |
 | Pas de lien officiel du sujet, X Informatique B | 3 | 1 | fiches créées depuis R2 avec libellés en slug (`x-ens`, `informatique-b`) | corrigé ici (code), fusion par le propriétaire |
-| Pas de rapport 2026 | 176 | 148 | aucune URL de rapport 2026 au registre ni au manifeste | propriétaire (veille éditoriale) |
-| Matière affichée en slug | 44 | 16 | `sync_catalog_from_r2` crée la fiche à partir des segments de clé R2 | propriétaire (base) |
+| Pas de rapport 2026 | 176 | 148 | aucune URL de rapport 2026 au registre ni au manifeste | relevé le 2026-11-10 : 107 épreuves renseignées, 41 non publiées |
+| Matière affichée en slug | 44 | 16 | `sync_catalog_from_r2` crée la fiche à partir des segments de clé R2 | corrigé ici (sync), sans écriture directe en base |
 | URL officielle morte | 0 | 0 | — | — |
 | Fichier manquant sur R2 | 0 | 0 | — | — |
 
@@ -85,29 +83,40 @@ titre exacte du Markdown les trouve tous affichés.
 Tests : `tests/engine/test_urls_officielles.py`. `ruff`, `pytest` et `manage.py test` passent,
 sur master comme sur la branche #273.
 
-### Nécessite le propriétaire
+### Suite donnée (2026-11-10)
 
-1. **Fusionner #273** (registre des 136 épreuves hors X), puis cette PR. Sans #273,
-   `BANQUES_EXTERNES` ne contient que HEC 2025 : `urls_officielles` ne trouve rien, et 162 fiches
-   restent sans lien vers la banque. Le repli du sérialiseur s'applique ensuite **sans écriture en
-   base**, car l'URL est résolue à la lecture.
-2. **Rapports de jury 2026** : aucune URL au registre (`rapport_url=None` partout) ni au manifeste X
-   (`""`). Le registre note « parution à l'automne ». À relever banque par banque, avec vérification
-   de la page de garde, avant de les ajouter (#273 ou suite). C'est aussi une décision éditoriale :
-   les `[!JURY]` des corrigés citent les rapports 2025.
-3. **Libellés en slug sur 44 fiches** (« CCINP MP francais-philosophie 2026 », « X-ENS PC
-   informatique-b 2026 »…) : les 38 fiches par filière des épreuves communes et 6 fiches de langue
-   (Anglais Agro-Véto BCPST/TB, ATS, Centrale TSI ; LV A/B Banque PT). `sync_catalog_from_r2`
-   (`catalog/sync_r2.py`, `_poser_ligne` → `Creation`) reprend les segments de la clé R2. Il faut
-   remettre les libellés en base (`concours`, `matiere` ; liste dans le TSV, colonne
-   `matiere_en_slug`), et décider si la sync doit reprendre les libellés de la fiche composite
-   qu'elle remplace. Une modification de la sync de prod n'a pas été tentée ici : elle tourne toutes
-   les 15 min et écrit en base.
-4. **Langues sans corrigé** : 8 épreuves (voir Périmètre), alors que la LV commune Mines-Ponts en a
-   un. Décision éditoriale.
-5. **Domaine** : la redirection `labellecopie.fr` → `sujet-corriges.ai` est en place alors que la
-   branche `marque-sujets-corriges` n'est pas sur master. Vérifier que c'est voulu. Les fiches et
-   le sitemap annoncent encore `labellecopie.fr` en canonique.
+1. **#273 fusionnée** et déployée : `mines-ponts_mp_maths-2_2026` affiche « Ouvrir le sujet
+   (concoursminesponts.fr) ». Les fiches par filière des épreuves communes et
+   `x-ens_{mp,pc,psi}_informatique-b_2026` attendent les correctifs `urls.py` de cette branche.
+2. **Rapports de jury 2026** relevés sur le site de chaque banque, page de garde contrôlée et
+   URL vérifiée (`206`, `application/pdf`). Détail : [`rapports-2026.tsv`](rapports-2026.tsv).
+   - Renseignés : **107 épreuves sur 148**. Hors X, 95 dans `corpus/banques.py`
+     (`RAPPORTS_2026`) : Mines-Ponts 27, CCINP 25, ATS 6, e3a-Polytech 8, Banque PT 14,
+     Agro-Véto 15. X / X-ENS, 12 dans le manifeste.
+   - Documents communs : Mines-Ponts publie **un seul** rapport de 115 pages pour toutes les
+     épreuves écrites, ATS un seul de 52 pages, et la LV de la Banque PT et du CCINP couvre toutes
+     les langues. Chaque épreuve couverte pointe vers ce document. Le rapport Mines-Ponts dépasse
+     le plafond de 100 pages de l'API PDF d'Anthropic : pour un niveau `jury`, il faut en extraire
+     la section de l'épreuve.
+   - **Non publiés au 2026-11-10** (à revérifier) : Centrale-Supélec, 28 épreuves (rapports par
+     filière, le plus récent est 2025) ; CCINP TPC (5), TSI Physique-chimie et TSI SI ; G2E (6,
+     rapport global).
+   - Le serializer résout `rapport_url` à la lecture : l'onglet Rapport apparaît sans écriture
+     en base. Les corrigés 2026 restent des copies IA « programme » : ils ont été produits avant
+     la parution des rapports.
+3. **Libellés en slug** : `sync_catalog_from_r2` reprend désormais les libellés du registre
+   (`catalog/libelles_registre.py`), pour la même épreuve uniquement : identité exacte, slug
+   inchangé, et seuls les champs encore au format segment sont réécrits. Les 44 fiches seront
+   corrigées au premier passage de la sync après le déploiement. Le `--dry-run` les liste
+   (« libellés « X-ENS / PC / Informatique B » »).
+
+### Reste au propriétaire
+
+1. **Langues sans corrigé** : 8 épreuves (voir Périmètre), alors que la LV commune Mines-Ponts en a
+   un. C'est une décision éditoriale.
+2. **Rapports non publiés** : refaire le relevé quand Centrale, CCINP TPC/TSI et G2E auront publié.
+3. **Corrigés « jury »** : les rapports 2026 étant parus, il faut décider s'il faut régénérer
+   les corrigés au niveau `jury` (les encadrés `[!JURY]` actuels citent les rapports 2025).
 
 ## Méthode
 
