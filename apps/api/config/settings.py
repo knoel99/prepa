@@ -9,7 +9,6 @@ fournir DATABASE_URL, DJANGO_SECRET_KEY et DJANGO_ALLOWED_HOSTS.
 
 from __future__ import annotations
 
-import importlib
 import os
 import re
 from collections.abc import Mapping
@@ -18,7 +17,6 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 import dj_database_url
-from comptes.stripe_reglages import verifier_cle
 from django.core.exceptions import ImproperlyConfigured
 
 # Identifiant de compte Cloudflare : alphanumérique, jamais une URL.
@@ -83,7 +81,7 @@ DOMAINES_PUBLICS = (
     "labellecopie.fr",
     "www.labellecopie.fr",
 )
-# Le front relaie /api/* (webhook Stripe compris) : les hôtes publics sont acceptés
+# Le front relaie /api/* : les hôtes publics sont acceptés
 # en plus de la liste saisie au dashboard.
 for _hote in DOMAINES_PUBLICS:
     if _hote not in ALLOWED_HOSTS and "*" not in ALLOWED_HOSTS:
@@ -112,6 +110,9 @@ INSTALLED_APPS = [
     "catalog",
     "comptes",
     "discussions",
+    # Apps réduites à `apps.py` + `migrations/` : leur dernière migration supprime
+    # les tables (fonctions retirées). À retirer d'INSTALLED_APPS après déploiement
+    # de la migration de suppression.
     "entrainement",
     "depots",
     "ia_gratuite",
@@ -287,22 +288,8 @@ REST_FRAMEWORK = {
         "verification_email": os.getenv("API_THROTTLE_VERIFICATION_EMAIL", "5/min"),
         # Écritures des discussions, par compte (le BFF partage une seule IP).
         "discussion": os.getenv("API_THROTTLE_DISCUSSION", "20/min"),
-        # POST qui appellent le rédacteur, par compte. Le dépôt de contenu
-        # seul reste sur `discussion`. Défaut bas : l'appel peut être payant.
-        "redaction_ia": os.getenv("API_THROTTLE_REDACTION_IA", "5/min"),
-        # Génération d'un sujet inédit, par compte. Hors-ligne, aucun appel ;
-        # avec BELLECOPIE_GENERATEUR_SUJET=moteur, la requête peut facturer.
-        "entrainement": os.getenv("API_THROTTLE_ENTRAINEMENT", "5/min"),
-        # Aide sur un corrigé ou une question, par compte et par minute.
-        # Les quotas du jour (BELLECOPIE_OPENROUTER_*) sont un autre plafond.
-        "aide_ia": os.getenv("API_THROTTLE_AIDE_IA", "5/min"),
         # Validation ou annulation d'un corrigé, par compte vérifié.
         "validation": os.getenv("API_THROTTLE_VALIDATION", "30/min"),
-        # Dépôt d'une copie, par compte. Le placeholder est local ; un notateur
-        # branché plus tard peut appeler un modèle, d'où un plafond bas.
-        "depot": os.getenv("API_THROTTLE_DEPOT", "10/min"),
-        # Checkout et portail Stripe, par compte. Le webhook n'est pas dans DRF.
-        "abonnement": os.getenv("API_THROTTLE_ABONNEMENT", "10/min"),
     },
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
 }
@@ -419,48 +406,4 @@ EMAIL_TIMEOUT = _env_int("EMAIL_TIMEOUT", 10, minimum=1, maximum=120)
 # Seul le nom affiché suit la marque.
 DEFAULT_FROM_EMAIL = (
     os.getenv("DEFAULT_FROM_EMAIL") or f"{BELLECOPIE_MARQUE} <ne-pas-repondre@labellecopie.fr>"
-).strip()
-
-# Dépôt de copie : un PDF jusqu'à 8 Mo. Le défaut Django (2,5 Mo) répondrait
-# avant la vue, hors JSON.
-DATA_UPLOAD_MAX_MEMORY_SIZE = 9 * 1024 * 1024
-
-# inline : le placeholder note dans la requête. file : la ligne reste `en_file`
-# jusqu'à `manage.py noter_depots` (un modèle lent dépasse le timeout gunicorn).
-DEPOT_PLANIFICATION = (os.getenv("DEPOT_PLANIFICATION") or "inline").strip().lower()
-if DEPOT_PLANIFICATION not in {"inline", "file"}:
-    raise ImproperlyConfigured("DEPOT_PLANIFICATION vaut « inline » ou « file ».")
-
-
-def _notateur_depot():
-    """Callable `BELLECOPIE_NOTATEUR_DEPOT=module.fonction`, ou None (placeholder)."""
-    chemin = (os.getenv("BELLECOPIE_NOTATEUR_DEPOT") or "").strip()
-    if not chemin:
-        return None
-    module_nom, _, attribut = chemin.rpartition(".")
-    if not module_nom or not attribut:
-        raise ImproperlyConfigured("BELLECOPIE_NOTATEUR_DEPOT doit être un chemin module.fonction.")
-    try:
-        module = importlib.import_module(module_nom)
-        fonction = getattr(module, attribut)
-    except (ImportError, AttributeError) as exc:
-        raise ImproperlyConfigured("BELLECOPIE_NOTATEUR_DEPOT est introuvable.") from exc
-    if not callable(fonction):
-        raise ImproperlyConfigured("BELLECOPIE_NOTATEUR_DEPOT n'est pas appelable.")
-    return fonction
-
-
-NOTATEUR_DEPOT = _notateur_depot()
-
-# STRIPE_MODE=test par défaut. test refuse sk_live_, live refuse sk_test_.
-# Sans clé, le paiement reste fermé : pas d'erreur au boot.
-_STRIPE_SECRET_KEY = (os.getenv("STRIPE_SECRET_KEY") or "").strip()
-STRIPE_MODE = verifier_cle(os.getenv("STRIPE_MODE"), _STRIPE_SECRET_KEY)
-STRIPE_SECRET_KEY = _STRIPE_SECRET_KEY
-STRIPE_WEBHOOK_SECRET = (os.getenv("STRIPE_WEBHOOK_SECRET") or "").strip()
-STRIPE_PRICE_PRO = (os.getenv("STRIPE_PRICE_PRO") or "").strip()
-# Anciens noms (forfaits « max5 » / « max20 », renommés Max / Ultra) acceptés en repli.
-STRIPE_PRICE_MAX = (os.getenv("STRIPE_PRICE_MAX") or os.getenv("STRIPE_PRICE_MAX5") or "").strip()
-STRIPE_PRICE_ULTRA = (
-    os.getenv("STRIPE_PRICE_ULTRA") or os.getenv("STRIPE_PRICE_MAX20") or ""
 ).strip()

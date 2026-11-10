@@ -33,11 +33,7 @@ MESSAGES = {
     "changement_mot_de_passe": "Trop de tentatives. Réessayez dans une minute.",
     "verification_email": "Trop de demandes de confirmation. Réessayez dans une minute.",
     "discussion": "Trop d'écritures d'affilée : réessayez dans une minute.",
-    "redaction_ia": "Trop de rédactions d'affilée. Réessayez dans une minute.",
-    "entrainement": "Trop de sujets d'affilée : réessayez dans une minute.",
-    "aide_ia": "Trop de demandes d'aide : réessayez dans une minute.",
     "validation": "Trop de validations. Réessayez dans un instant.",
-    "depot": "Trop de dépôts d'affilée : réessayez dans une minute.",
 }
 
 
@@ -49,7 +45,6 @@ def gestionnaire_exceptions(exc, context):
     """Remplace le texte DRF (« Requête ralentie ») par une phrase française.
 
     L'en-tête ``Retry-After`` est déjà posé par DRF quand l'attente est connue.
-    Les 429 des quotas du jour (OpenRouter) ne passent pas par ``Throttled``.
     """
     from rest_framework.views import exception_handler
 

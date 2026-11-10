@@ -28,7 +28,6 @@ from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.views import TokenRefreshView
 
-from .abonnement import forfait_de, statut_de
 from .config_fournisseurs import config_fournisseurs
 from .courriel import envoyer_lien_confirmation, envoyer_lien_reinitialisation
 from .domaines import DomaineRefuse
@@ -261,83 +260,9 @@ class ExportView(_VueCompte):
                 "fournisseurs": sorted(
                     user.identites_externes.values_list("fournisseur", flat=True)
                 ),
-                "sujets_entrainement": _sujets_entrainement(user),
-                "depots": _depots(user),
                 "discussions": _discussions(user),
-                "abonnement": {"forfait": forfait_de(user), "statut": statut_de(user)},
             }
         )
-
-
-def _sujets_entrainement(user) -> list[dict]:
-    """Export du compte : les sujets inédits lui appartiennent."""
-    from entrainement.models import SujetInedit
-
-    return [
-        {
-            "slug": sujet.slug,
-            "concours": sujet.concours,
-            "filiere": sujet.filiere,
-            "matiere": sujet.matiere,
-            "annee": sujet.annee,
-            "theme": sujet.theme,
-            "epreuve": sujet.epreuve,
-            "mode": sujet.mode,
-            "cree_le": sujet.cree_le,
-            "contenu": sujet.contenu,
-            "copie": sujet.copie,
-            "notice": sujet.notice,
-        }
-        for sujet in SujetInedit.objects.filter(auteur=user)
-    ]
-
-
-# Borne du modèle Depot : un dépôt accepté tient dans l'export. Au-delà, extrait.
-_CONTENU_DEPOT_EXPORT_MAX = 100_000
-_EXTRAIT_DEPOT_EXPORT = 2_000
-
-
-def _note_export(valeur):
-    if valeur is None:
-        return None
-    return float(valeur)
-
-
-def _depots(user) -> list[dict]:
-    """Dépôts du compte courant. Pas de fichier hors base : le texte est `contenu`."""
-    from depots.models import CONTENU_MAX, Depot
-
-    plafond = min(_CONTENU_DEPOT_EXPORT_MAX, CONTENU_MAX)
-    lignes = []
-    for depot in Depot.objects.filter(auteur=user).order_by("cree_le", "id"):
-        contenu = depot.contenu or ""
-        complet = len(contenu) <= plafond
-        ligne = {
-            "id": depot.pk,
-            "epreuve_slug": depot.epreuve_slug,
-            "voie": depot.voie,
-            "format_source": depot.format_source,
-            "nom_fichier": depot.nom_fichier,
-            "statut": depot.statut,
-            "moteur": depot.moteur,
-            "score_qualite_20": _note_export(depot.score_qualite_20),
-            "note_jury_20": _note_export(depot.note_jury_20),
-            "synthese": depot.synthese,
-            "verdict": depot.verdict,
-            "erreur": depot.erreur,
-            "cree_le": depot.cree_le,
-            "note_le": depot.note_le,
-            "lien": f"/compte/depots/{depot.pk}",
-            "contenu_complet": complet,
-        }
-        if complet:
-            ligne["contenu"] = contenu
-        else:
-            ligne["contenu_longueur"] = len(contenu)
-            ligne["contenu_extrait"] = contenu[:_EXTRAIT_DEPOT_EXPORT]
-            ligne["reference"] = f"depot:{depot.pk}"
-        lignes.append(ligne)
-    return lignes
 
 
 def _discussions(user) -> list[dict]:

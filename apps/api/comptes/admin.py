@@ -1,19 +1,11 @@
 from django.contrib import admin
 
 from .models import (
-    Abonnement,
     IdentiteExterne,
     JetonReinitialisation,
     JetonVerificationEmail,
     VerificationEmail,
 )
-
-
-@admin.register(Abonnement)
-class AbonnementAdmin(admin.ModelAdmin):
-    list_display = ("user", "forfait", "statut", "mis_a_jour_le")
-    search_fields = ("user__email", "stripe_customer_id")
-    readonly_fields = ("mis_a_jour_le", "stripe_customer_id", "stripe_subscription_id")
 
 
 @admin.register(IdentiteExterne)

@@ -5,9 +5,7 @@ from django.contrib import admin
 from .models import (
     DiscussionMessage,
     DiscussionThread,
-    MessageRedactionIa,
     ModificationHumaine,
-    RedactionIa,
 )
 
 
@@ -41,29 +39,3 @@ class ModificationHumaineAdmin(admin.ModelAdmin):
     list_display = ("id", "epreuve_slug", "blocs", "auteur", "cree_a")
     search_fields = ("epreuve_slug", "blocs", "contenu")
     readonly_fields = ("epreuve_slug", "blocs", "contenu", "auteur", "cree_a")
-
-
-class MessageRedactionInline(admin.TabularInline):
-    model = MessageRedactionIa
-    extra = 0
-    fields = ("role", "corps", "cree_a")
-    readonly_fields = ("role", "corps", "cree_a")
-    show_change_link = True
-
-
-@admin.register(RedactionIa)
-class RedactionIaAdmin(admin.ModelAdmin):
-    """Staff seulement. `redacteur` n'est pas montré sur le site public."""
-
-    list_display = ("id", "epreuve_slug", "blocs", "redacteur", "auteur", "cree_a")
-    search_fields = ("epreuve_slug", "blocs", "contenu")
-    readonly_fields = ("epreuve_slug", "blocs", "contenu", "redacteur", "auteur", "cree_a")
-    inlines = [MessageRedactionInline]
-
-
-@admin.register(DiscussionMessage)
-class DiscussionMessageAdmin(admin.ModelAdmin):
-    list_display = ("id", "thread", "auteur", "cree_a", "soft_deleted", "signale")
-    list_filter = ("signale", "soft_deleted")
-    search_fields = ("thread__epreuve_slug", "corps")
-    readonly_fields = ("thread", "auteur", "corps", "cree_a")
