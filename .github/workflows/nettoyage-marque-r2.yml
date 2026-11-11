@@ -1,10 +1,10 @@
 # Retire la marque des copies IA déjà publiées sur R2 (`copies/…`).
 #
 # Lancement manuel uniquement :
-#   gh workflow run nettoyage-marque-r2.yml -f branche=donnees/corriges-sans-marque
+#   gh workflow run nettoyage-marque-r2.yml -f branche=archive/donnees/corriges-sans-marque
 #   (dry_run=true par défaut : plan seul ; -f dry_run=false pour réécrire)
 #
-# Le code vient de `master` (`manage.py nettoyer_marque_r2`). La branche de données
+# Le code vient de `master` (`manage.py nettoyer_marque_r2`). La branche (ou le tag) de données
 # fournit les PDF recompilés depuis les sources `.tex` nettoyées
 # (`data/generated/copies/copie_<slug>_<variante>_latex.{pdf,meta.json}`).
 # Seuls les objets qui portent la marque sont réécrits ; chaque original est d'abord
@@ -15,10 +15,10 @@ on:
   workflow_dispatch:
     inputs:
       branche:
-        description: "Branche de données qui porte les PDF recompilés"
+        description: "Branche ou tag de données qui porte les PDF recompilés"
         required: true
         type: string
-        default: donnees/corriges-sans-marque
+        default: archive/donnees/corriges-sans-marque
       prefixe:
         description: "Préfixe R2 à parcourir"
         required: false

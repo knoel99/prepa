@@ -1,13 +1,13 @@
 # Publication sur R2 d'une branche de données (corrigés PDF/LaTeX ou sujets LaTeX).
 #
 # Lancement manuel uniquement (jamais sur pull_request) :
-#   gh workflow run publication-r2.yml -f branche=corriges-pdf-2026 -f type=corriges
+#   gh workflow run publication-r2.yml -f branche=archive/donnees/revision-jury-2026 -f type=corriges
 #   (dry_run=true par défaut : plan seul ; -f dry_run=false pour l'envoi réel)
 #
 # Le code vient toujours de `master` ; la branche de données ne fournit que des fichiers.
 # Pour `corriges`, le dossier publié réunit le Markdown et les figures SVG des tags
 # `archive/figures-2026-lot-*` et les `.tex`/`.pdf` de la branche de données. Quand la
-# branche de données porte aussi le Markdown (ex. `donnees/corriges-sans-marque`), c'est
+# branche de données porte aussi le Markdown (ex. `archive/donnees/revision-jury-2026`), c'est
 # lui qui prime sur celui des tags. Le contenu publié ne doit porter aucune marque :
 # l'étape de vérification échoue sinon (`bellecopie.export.sans_marque`). Les autres
 # familles (annales, copies, programmes) reçoivent des dossiers vides : rien d'autre ne part.
@@ -18,7 +18,7 @@ on:
   workflow_dispatch:
     inputs:
       branche:
-        description: "Branche de données (ex. corriges-pdf-2026, sujets-latex-2026)"
+        description: "Branche ou tag de données (ex. archive/donnees/revision-jury-2026, archive/sujets-latex-2026)"
         required: true
         type: string
       type:
