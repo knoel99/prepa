@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import {
   ApiException,
   detailEpreuve,
+  lireMarkdownFiche,
   lirePrompt,
   lireValidations,
   listerEpreuvesToutes,
@@ -52,11 +53,11 @@ function texteOuRien(valeur: string | null | undefined): string | null {
 
 function stockDe(ep: EpreuveDetail): StockDocuments {
   return {
-    sujetMarkdown: ep.has_sujet_markdown || Boolean(texteOuRien(ep.sujet_markdown)),
-    rapportMarkdown: ep.has_rapport_markdown || Boolean(texteOuRien(ep.rapport_markdown)),
+    sujetMarkdown: ep.has_sujet_markdown,
+    rapportMarkdown: ep.has_rapport_markdown,
     sujetPdf: ep.has_sujet_pdf,
     rapportPdf: ep.has_rapport_pdf,
-    copieMarkdown: ep.has_copie_markdown || Boolean(texteOuRien(ep.copie_markdown)),
+    copieMarkdown: ep.has_copie_markdown,
     copiePdf: ep.has_copie_pdf,
     corrigeBrutPdf: Boolean(ep.has_corrige_brut_pdf),
     corrigeBrutTex: Boolean(ep.has_corrige_brut_tex),
@@ -76,12 +77,12 @@ function dispoDe(ep: EpreuveDetail) {
   );
 }
 
-function texteActif(ep: EpreuveDetail, actif: Onglet | null): string | null {
-  if (actif === "sujet") return texteOuRien(ep.sujet_markdown);
-  if (actif === "rapport") return texteOuRien(ep.rapport_markdown);
+async function texteActif(ep: EpreuveDetail, actif: Onglet | null): Promise<string | null> {
+  if (actif === "sujet") return texteOuRien(await lireMarkdownFiche(ep.slug, "sujet"));
+  if (actif === "rapport") return texteOuRien(await lireMarkdownFiche(ep.slug, "rapport"));
   if ((actif === "copie" || actif === "corrige") && ep.copies_commentees.length === 0) {
     if (!copiesOrigine(ep.copies).some((c) => c.contenu.trim())) {
-      return texteOuRien(ep.copie_markdown);
+      return texteOuRien(await lireMarkdownFiche(ep.slug, "copie"));
     }
   }
   return null;
@@ -146,7 +147,7 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
   // L'onglet Prompt n'existe que pour une fiche qui a un sujet.
   const ongletPrompt = doc === DOC_PROMPT && dispoDe(ep).sujet;
   const panneauAPart = ongletDiscussions || ongletPrompt;
-  const texteStocke = panneauAPart ? null : texteActif(ep, ref.actif);
+  const texteStocke = panneauAPart ? null : await texteActif(ep, ref.actif);
   let donneesPrompt: DonneesPrompt | null = null;
   if (ongletPrompt) {
     try {

@@ -215,7 +215,10 @@ class FicheVariantesTests(AvecFront, TestCase):
         detail = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2024/").json()
         self.assertTrue(detail["has_sujet_pdf"])
         self.assertTrue(detail["has_sujet_markdown"])
-        self.assertIsNone(detail["sujet_markdown"])
+        self.assertNotIn("sujet_markdown", detail)
+        route = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2024/sujet/markdown")
+        self.assertEqual(route.status_code, 404)
+        self.assertNotIn(PHRASE_VOISINE, route.content.decode())
         self.assertEqual(detail["copies_commentees"], [])
 
 

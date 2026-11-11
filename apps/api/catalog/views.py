@@ -7,8 +7,10 @@ et `Vary: X-Bellecopie-Front` (posé par le middleware, pour les caches partagé
 
 Les listes sont annotées (pas de N+1 SQL). La présence des fichiers est un
 inventaire du store, pas une lecture par épreuve. Les routes historiques
-`sujet` / `rapport` redirigent vers la banque ; le fichier stocké est servi
-par `GET /api/catalog/documents/<clé>`.
+`sujet` / `rapport` redirigent vers la banque. Le Markdown lu depuis le
+chemin stocké (`chemin_*_md`) part sur `…/sujet/markdown`,
+`…/rapport/markdown` et `…/copie/markdown`, pas dans le JSON de la fiche.
+Le fichier adressé par sa clé reste `GET /api/catalog/documents/<clé>`.
 """
 
 from __future__ import annotations
@@ -17,7 +19,7 @@ import unicodedata
 
 from config.limitation import limiter_lecture
 from django.db.models import Count, Exists, OuterRef, Prefetch, Q
-from django.http import Http404, HttpResponseRedirect
+from django.http import Http404, HttpResponse, HttpResponseRedirect
 from rest_framework import generics
 
 from bellecopie.corpus.index import _slugify
@@ -26,6 +28,7 @@ from .alias_identite import identite_canonique
 from .cles import decouper_slug
 from .corpus_v1 import filtrer_v1, urls_officielles
 from .filieres import decouper_liste
+from .markdown_fiche import lire_markdown
 from .models import NATURES_CORRIGE, ExamContext, GeneratedCopy, NatureCopie, ValidationCorrige
 from .presence import cles_publiees
 from .serializers import ExamContextDetailSerializer, ExamContextListSerializer
@@ -254,13 +257,28 @@ def rapport_pdf(request, slug: str):
     return _rediriger_officiel(request, slug, TYPE_RAPPORT)
 
 
+def _markdown_stocke(slug: str, champ: str) -> HttpResponse:
+    ep = epreuve_par_slug(filtrer_v1(ExamContext.objects.all()), slug)
+    if ep is None:
+        raise Http404
+    texte = lire_markdown(getattr(ep, champ) or "")
+    if not texte:
+        raise Http404
+    reponse = HttpResponse(texte, content_type="text/markdown; charset=utf-8")
+    reponse["Cache-Control"] = "public, max-age=60"
+    return reponse
+
+
 @limiter_lecture
 def sujet_markdown(request, slug: str):
-    """Le sujet n'est pas rehébergé — lecture à la source officielle."""
-    raise Http404("le sujet n'est pas hébergé sur ce site")
+    return _markdown_stocke(slug, "chemin_sujet_md")
 
 
 @limiter_lecture
 def rapport_markdown(request, slug: str):
-    """Le rapport n'est pas rehébergé — lecture à la source officielle."""
-    raise Http404("le rapport n'est pas hébergé sur ce site")
+    return _markdown_stocke(slug, "chemin_rapport_md")
+
+
+@limiter_lecture
+def copie_markdown(request, slug: str):
+    return _markdown_stocke(slug, "chemin_copie_md")
