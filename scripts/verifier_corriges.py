@@ -73,6 +73,34 @@ def _commun(nom: str, texte: str) -> list[str]:
     return err
 
 
+_EN_LIGNE = re.compile(r"(?<![$\\])\$(?!\$)[^$\n]+?(?<!\\)\$(?!\$)")
+_BLOC = re.compile(r"\$\$(.+?)\$\$", re.S)
+_RELATION = re.compile(r"(?<![<>!\\])=|\\(?:le|ge|leq|geq|iff|Rightarrow|Longrightarrow)\b")
+#: Au-delà, la ligne est trop dense (doctrine : « Formules aérées » ; un paragraphe Markdown
+#: tient sur une ligne, d'où un seuil plus large que les trois formules par phrase).
+MAX_EN_LIGNE = 6
+MAX_RELATIONS_BLOC = 2
+
+
+def densite(nom: str, texte: str) -> list[str]:
+    """Alertes d'aération : formules en ligne entassées, égalités enchaînées dans un bloc."""
+    alertes: list[str] = []
+    corps = _sans_code(texte)
+    for bloc in _BLOC.findall(corps):
+        if "\\\\" in bloc or "\\begin{cases}" in bloc:
+            continue
+        n = len(_RELATION.findall(bloc))
+        if n > MAX_RELATIONS_BLOC or (n >= 2 and re.search(r"\\q?quad", bloc)):
+            extrait = " ".join(bloc.split())[:70]
+            alertes.append(f"{nom} : {n} relations sur une ligne de bloc, à découper : {extrait}")
+    sans_blocs = _BLOC.sub("", corps)
+    for numero, ligne in enumerate(sans_blocs.splitlines(), 1):
+        n = len(_EN_LIGNE.findall(ligne))
+        if n > MAX_EN_LIGNE:
+            alertes.append(f"{nom} : {n} formules en ligne au paragraphe {numero}, à aérer")
+    return alertes
+
+
 def verifier(slug: str) -> tuple[list[str], list[str]]:
     erreurs: list[str] = []
     alertes: list[str] = []
@@ -126,6 +154,7 @@ def verifier(slug: str) -> tuple[list[str], list[str]]:
         )
     if len(brut) < 4000:
         alertes.append(f"brut très court ({len(brut)} c.)")
+    alertes += densite("brut", brut) + densite("guidé", guide)
     e, a = verifier_figures(slug, meta, {"brut": brut, "guidé": guide})
     return erreurs + e, alertes + a
 

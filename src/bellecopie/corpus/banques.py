@@ -364,10 +364,12 @@ AGRO_VETO_2026 = [
 
 # Rapports de jury 2026, relevés le 2026-11-10 sur le site de chaque banque (page de garde
 # contrôlée : rapport, session 2026, bonne épreuve et bonne filière). Une banque qui publie un
-# rapport commun (Mines-Ponts : un seul document de 115 pages ; ATS : un seul ; LV de la
+# rapport commun (Mines-Ponts : un seul document de 115 pages, sauf le Français, publié à part ;
+# ATS : un seul ; LV de la
 # Banque PT et du CCINP : toutes langues) donne la même URL à chaque épreuve couverte.
 # Non publiés à cette date : Centrale-Supélec (rapports par filière, 2025 au plus récent),
-# CCINP TPC et TSI Physique-chimie / Sciences industrielles, G2E (rapport global).
+# CCINP TPC et TSI Physique-chimie / Sciences industrielles, G2E (rapport global), et le
+# Génie civil ATS (« Rapport non disponible pour la session 2026 », p. 52 du rapport ATS).
 # Attention : le rapport Mines-Ponts dépasse les 100 pages de l'API PDF d'Anthropic ; pour
 # un niveau `jury`, en extraire la section de l'épreuve.
 RAPPORTS_2026: dict[str, str] = {
@@ -420,9 +422,6 @@ RAPPORTS_2026: dict[str, str] = {
         "https://www.concoursats.fr/pdfs/ats/annales/2026/Rapport_Jury_ATS_2026.pdf"
     ),
     "ats_ats_francais_2026": (
-        "https://www.concoursats.fr/pdfs/ats/annales/2026/Rapport_Jury_ATS_2026.pdf"
-    ),
-    "ats_ats_genie-civil_2026": (
         "https://www.concoursats.fr/pdfs/ats/annales/2026/Rapport_Jury_ATS_2026.pdf"
     ),
     "ats_ats_maths_2026": (
@@ -576,7 +575,7 @@ RAPPORTS_2026: dict[str, str] = {
         "https://www.e3a-polytech.fr/wp-content/uploads/2026/07/rapport_PSI_Physique-chimie_2026.pdf"
     ),
     "mines-ponts_mp-mpi-pc-psi_francais_2026": (
-        "https://concoursminesponts.fr/wp-content/uploads/2026/09/Rapport-Final-Ecrit-2026-VF.pdf"
+        "https://concoursminesponts.fr/wp-content/uploads/2026/07/Rapport-Final-Ecrit-Francais-2026.pdf"
     ),
     "mines-ponts_mp-mpi-pc-psi_langue-vivante_2026": (
         "https://concoursminesponts.fr/wp-content/uploads/2026/09/Rapport-Final-Ecrit-2026-VF.pdf"

@@ -97,10 +97,11 @@ Règles :
   structure de preuve). Pour une question immédiate, une indication courte suffit.
 - `[!METHODE]`, `[!PIEGE]` et `[!JURY]` **ne sont pas systématiques** : on ne les met que s'ils
   apportent quelque chose. Il faut viser la densité d'H&K, pas le remplissage.
-- **Pas de fausse citation du jury.** Les rapports 2026 n'existent pas encore. Un bloc `[!JURY]`
-  s'appuie soit sur un rapport antérieur de la même épreuve (colonne `rapport_reference` du
-  manifeste, à citer « rapport 2025 »), soit sur des exigences générales de rédaction formulées
-  sans guillemets ni attribution. On n'invente jamais une phrase de rapport.
+- **Pas de fausse citation du jury.** Un bloc `[!JURY]` s'appuie sur le rapport du jury de la
+  même épreuve : celui de la session quand il est paru (« rapport 2026 »), sinon le plus récent
+  d'une session antérieure (« rapport 2025 »), ou sur des exigences générales de rédaction
+  formulées sans guillemets ni attribution. Une citation entre guillemets reproduit le rapport mot
+  pour mot. On n'invente jamais une phrase de rapport.
 - Épreuves littéraires et de langues : la présentation analyse les textes et le thème. Les
   « questions » sont les étapes du travail (comprendre le sujet, problématiser, construire le plan,
   rédiger l'introduction…), chacune avec ses indications, puis le devoir complet en solution.
@@ -110,6 +111,11 @@ Règles :
 - **Markdown + maths KaTeX** : `$…$` en ligne, `$$…$$` en bloc. Environnements KaTeX uniquement
   (`aligned`, `cases`, `pmatrix`, `array`, `\boxed`, `\underbrace`…). Pas de `\begin{align}` nu, de
   `\newcommand`, de TikZ ni de paquet LaTeX.
+- **Formules aérées** : une seule relation par ligne. Un calcul en plusieurs étapes va dans un bloc
+  `$$\begin{aligned} … \end{aligned}$$`, une étape par ligne (`\\`), et non dans une suite de
+  `=` ou de `$…$` sur une même ligne. Pas plus de trois formules en ligne par phrase, et des
+  paragraphes courts : au-delà, on passe en bloc ou on coupe la phrase. On n'enchaîne pas plusieurs
+  égalités dans un même bloc avec `\quad` ou une virgule.
 - **Figures** : un schéma indispensable est un **SVG autonome** (section « Figures » ci-dessous). À
   défaut, il est décrit en texte précis, en tableau Markdown ou en bloc ` ```text `. Le site ne rend
   pas TikZ.
