@@ -32,10 +32,7 @@ logger = logging.getLogger(__name__)
 
 # 15 minutes entre deux passages, une fois le worker en service.
 INTERVALLE_SECONDES = 15 * 60
-# Le worker finit d'importer, ouvre le port et répond à /healthz avant que
-# ce fil ne charge la commande. Au-dessus du délai de sonde Render (5 s),
-# en dessous du timeout gunicorn (60 s).
-DELAI_PREMIER_PASSAGE = 20
+DELAI_PREMIER_PASSAGE = 5 * 60
 # Couple stable, propre à cette commande. Pas une clé métier.
 _CLE_VERROU = (7482, 1081)
 
