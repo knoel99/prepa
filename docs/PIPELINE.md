@@ -153,16 +153,22 @@ Render n'envoie pas les fichiers.
 
 ## Publication R2 depuis GitHub Actions (`publication-r2.yml`)
 
-Sans poste ni accès à Postgres : `gh workflow run publication-r2.yml -f branche=<branche de
+Sans poste ni accès à Postgres : `gh workflow run publication-r2.yml -f branche=<branche ou tag de
 données> -f type=corriges|sujets`. Le code vient de `master`, la branche ne fournit que les
 fichiers. Pour `corriges`, le dossier réunit le Markdown et les SVG des tags
 `archive/figures-2026-lot-*` et les `.tex`/`.pdf` de la branche ; quand la branche porte aussi le
-Markdown (`donnees/corriges-sans-marque`), il prime sur celui des tags. Les autres familles
+Markdown (`archive/donnees/revision-jury-2026`), il prime sur celui des tags. Les autres familles
 reçoivent des dossiers vides. `dry_run` vaut `true` par défaut : le journal montre le plan et
 rien ne part ; relancer avec `-f dry_run=false` pour l'envoi réel. Une étape refuse tout contenu
 qui porte encore une marque ou un nom de site (`bellecopie.export.sans_marque --verifier`).
 Secrets lus dans `secrets.R2_*` (et `DOCUMENT_STORAGE`) ; s'ils manquent, le job échoue sans rien
 afficher.
+
+**Données archivées.** Les branches de données ne sont jamais mergées dans `master` : une fois
+publiées, elles sont gardées en tag `archive/<branche>` puis supprimées. Version en ligne depuis le
+2026-11-11 : `archive/donnees/revision-jury-2026` (140 corrigés 2026 révisés avec les rapports de
+jury) ; la précédente, `archive/donnees/corriges-sans-marque`, sert de retour arrière (republier
+ce tag rétablit les corrigés d'avant la révision).
 
 L'API relit R2 toutes les 15 min (`sync_catalog_from_r2`) : les fiches (`annales/`, `copies/`),
 puis le **Markdown des corrigés** (`corriges/<slug>/{brut,guide}.md`). Quand l'ETag d'un objet
@@ -173,7 +179,7 @@ corrigé sur R2 suffit donc à changer ce que le site affiche, en 15 min au plus
 
 ### Copies IA déjà publiées (`nettoyage-marque-r2.yml`)
 
-`gh workflow run nettoyage-marque-r2.yml -f branche=donnees/corriges-sans-marque` lance
+`gh workflow run nettoyage-marque-r2.yml -f branche=archive/donnees/corriges-sans-marque` lance
 `manage.py nettoyer_marque_r2` sur `copies/` : les objets texte qui portent la marque sont
 nettoyés, les PDF marqués remplacés par les PDF recompilés de la branche
 (`data/generated/copies/copie_<slug>_<variante>_latex.{pdf,meta.json}`). Chaque original

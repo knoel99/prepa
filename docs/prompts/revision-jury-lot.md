@@ -1,3 +1,5 @@
+> **Terminé le 2026-11-11** : les branches citées ci-dessous sont archivées en tags `archive/…`.
+
 # Prompt — session cloud « révision jury 2026, lot NN »
 
 > Lancement : « Exécute docs/prompts/revision-jury-lot.md (branche donnees/revision-jury-2026)

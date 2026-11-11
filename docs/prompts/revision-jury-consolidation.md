@@ -1,3 +1,7 @@
+> **Terminé le 2026-11-11** : lots consolidés, publiés sur R2, branches archivées en tags
+> `archive/revision-jury-2026-lot-NN` et `archive/donnees/revision-jury-2026`. Pour rejouer ce
+> prompt, recréer d'abord les branches depuis ces tags.
+
 # Prompt — session cloud « révision jury 2026 : consolidation »
 
 Tu travailles sur le dépôt `knoel99/prepa`. Dix sessions ont révisé les corrigés 2026 avec les
