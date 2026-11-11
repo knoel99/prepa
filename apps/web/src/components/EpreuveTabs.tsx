@@ -26,7 +26,6 @@ import {
 } from "@/lib/onglets";
 import type { SessionPublique } from "@/lib/session";
 import type { CopieCommentee, CopieDetail } from "@/lib/types";
-import { DemandeAide } from "./DemandeAide";
 import { PanneauValidation } from "./ValidationCorrige";
 import { DocumentOuPdf, type EnteteCorrige, type VueDocument } from "./DocumentPanneau";
 import { OngletsClavier } from "./OngletsClavier";
@@ -110,7 +109,6 @@ export function EpreuveTabs({
   discussions = null,
   prompt = null,
   session = null,
-  aideActive = false,
 }: {
   slug: string;
   identite: IdentiteEpreuve;
@@ -136,8 +134,6 @@ export function EpreuveTabs({
   prompt?: ReactNode;
   /** Session publique : le bouton de validation ne s'affiche que pour le rôle vérifié. */
   session?: SessionPublique | null;
-  /** Aide armée (clé OpenRouter présente). Sinon le formulaire reste éteint. */
-  aideActive?: boolean;
 }) {
   // Discussions et Prompt sont des panneaux à part : l'un ou l'autre, jamais les deux.
   const discussionsOuvertes = discussions !== null && discussions !== undefined;
@@ -178,7 +174,6 @@ export function EpreuveTabs({
   const aucunChoisi = !panneauAPart && !onglets.some(([id]) => ongletChoisi(id));
   const href = (id: Onglet) => `/epreuves/${slug}?doc=${id}`;
   const connecte = session !== null;
-  const aUnCorrige = origine.some((copie) => copie.avec_rapport_jury && copie.contenu.trim());
   const pdfStock: LienPdf | null = stock.copiePdf
     ? { href: hrefDocument(`copies/${slug}.pdf`), label: "Ouvrir le PDF de la copie" }
     : null;
@@ -247,7 +242,6 @@ export function EpreuveTabs({
               connecte={connecte}
               stock={stock}
             />
-            <DemandeAide slug={slug} cible="corrige" active={aideActive} connecte={connecte} />
           </>
         )}
         {actif === "sujet" && (
@@ -266,9 +260,6 @@ export function EpreuveTabs({
               baseHref={href("sujet")}
               vue={vue}
             />
-            {texteStocke ? (
-              <DemandeAide slug={slug} cible="question" active={aideActive} connecte={connecte} />
-            ) : null}
             {sujetUrl && (
               <LienDocument href={sujetUrl} label={`Ouvrir le sujet (${hoteDocument(sujetUrl)})`} />
             )}
@@ -340,9 +331,6 @@ export function EpreuveTabs({
             connecte={session !== null}
           />
         )}
-        {sectionCopie && aUnCorrige ? (
-          <DemandeAide slug={slug} cible="corrige" active={aideActive} connecte={connecte} />
-        ) : null}
       </div>
       )}
     </div>

@@ -6,16 +6,18 @@ import { useEffect, useId, useRef, useState } from "react";
 
 import { deconnecter } from "@/app/compte/actions";
 import {
+  HREF_CATALOGUE,
   HREF_COMPTE,
   HREF_CONNEXION,
-  HREF_INSCRIPTION,
-  LIBELLE_CTA,
+  HREF_SOUTENIR,
+  LIBELLE_SOUTENIR,
   LIENS_NAV,
+  PLACEHOLDER_RECHERCHE,
 } from "@/lib/accueil";
 import { ariaCourant, type SectionRail } from "@/lib/sectionRail";
 import type { ChoixTheme } from "@/lib/theme";
 
-import { SelecteurTheme } from "./SelecteurTheme";
+import { SelecteurTheme, useChoixThemePartage } from "./SelecteurTheme";
 import { MARQUE } from "@/lib/marque";
 
 function IconeMenu({ ouvert }: { ouvert: boolean }) {
@@ -47,6 +49,78 @@ function IconeMenu({ ouvert }: { ouvert: boolean }) {
   );
 }
 
+function Loupe({ taille = 15 }: { taille?: number }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={taille}
+      height={taille}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <circle cx="11" cy="11" r="6.5" />
+      <path d="m16 16 4.5 4.5" />
+    </svg>
+  );
+}
+
+function Coeur() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="13"
+      height="13"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M12 20.5s-7.5-4.6-9.3-9.1C1.4 8 3.6 4.5 7.1 4.5c2 0 3.5 1.1 4.9 2.8 1.4-1.7 2.9-2.8 4.9-2.8 3.5 0 5.7 3.5 4.4 6.9-1.8 4.5-9.3 9.1-9.3 9.1Z" />
+    </svg>
+  );
+}
+
+/**
+ * Formulaire GET vers le catalogue, avec le paramètre `q` qu'il lit déjà :
+ * fonctionne sans JavaScript (la CSP autorise `form-action 'self'`).
+ */
+function FormulaireRecherche({
+  className,
+  idChamp,
+  champ,
+}: {
+  className: string;
+  idChamp: string;
+  champ?: React.Ref<HTMLInputElement>;
+}) {
+  return (
+    <form role="search" aria-label="Rechercher une épreuve" action={HREF_CATALOGUE} method="get" className={className}>
+      <label htmlFor={idChamp} className="sr-only">
+        Rechercher une épreuve
+      </label>
+      <span className="entete__recherche-loupe">
+        <Loupe />
+      </span>
+      <input
+        ref={champ}
+        id={idChamp}
+        type="search"
+        name="q"
+        placeholder={PLACEHOLDER_RECHERCHE}
+        className="entete__recherche-champ"
+        autoComplete="off"
+        enterKeyHint="search"
+      />
+      <button type="submit" className="sr-only">
+        Rechercher
+      </button>
+    </form>
+  );
+}
+
 function LienBarre({
   href,
   section,
@@ -67,30 +141,41 @@ function LienBarre({
   );
 }
 
+type Panneau = "menu" | "recherche" | null;
+
 export function BarreNavigation({ connecte, theme }: { connecte: boolean; theme: ChoixTheme }) {
   const chemin = usePathname() ?? "";
-  const [ouvert, setOuvert] = useState(false);
+  const [panneau, setPanneau] = useState<Panneau>(null);
   const [choixTheme, setChoixTheme] = useState<ChoixTheme>(theme);
+  useChoixThemePartage(setChoixTheme);
   const racine = useRef<HTMLElement>(null);
   const burger = useRef<HTMLButtonElement>(null);
+  const loupe = useRef<HTMLAnchorElement>(null);
+  const champMobile = useRef<HTMLInputElement>(null);
   const menuId = useId();
-  const [cheminMenu, setCheminMenu] = useState(chemin);
-  if (chemin !== cheminMenu) {
-    setCheminMenu(chemin);
-    setOuvert(false);
+  const rechercheId = useId();
+  const [cheminPanneau, setCheminPanneau] = useState(chemin);
+  if (chemin !== cheminPanneau) {
+    setCheminPanneau(chemin);
+    setPanneau(null);
   }
 
   useEffect(() => {
-    if (!ouvert) return;
+    if (panneau === "recherche") champMobile.current?.focus();
+  }, [panneau]);
+
+  useEffect(() => {
+    if (panneau === null) return;
     function surCle(event: KeyboardEvent) {
       if (event.key !== "Escape") return;
-      setOuvert(false);
-      burger.current?.focus();
+      const retour = panneau === "menu" ? burger.current : loupe.current;
+      setPanneau(null);
+      retour?.focus();
     }
     function surPointer(event: PointerEvent) {
       const cible = event.target;
       if (cible instanceof Node && racine.current && !racine.current.contains(cible)) {
-        setOuvert(false);
+        setPanneau(null);
       }
     }
     document.addEventListener("keydown", surCle);
@@ -99,17 +184,27 @@ export function BarreNavigation({ connecte, theme }: { connecte: boolean; theme:
       document.removeEventListener("keydown", surCle);
       document.removeEventListener("pointerdown", surPointer);
     };
-  }, [ouvert]);
+  }, [panneau]);
+
+  const lienCompte = connecte ? (
+    <LienBarre href={HREF_COMPTE} section="compte" chemin={chemin} className="entete__texte">
+      Compte
+    </LienBarre>
+  ) : (
+    <LienBarre href={HREF_CONNEXION} section="connexion" chemin={chemin} className="entete__texte">
+      Connexion
+    </LienBarre>
+  );
 
   return (
     <header className="entete" ref={racine}>
-      {ouvert ? (
+      {panneau ? (
         <button
           type="button"
           className="entete__voile"
-          aria-label="Fermer le menu"
+          aria-label={panneau === "menu" ? "Fermer le menu" : "Fermer la recherche"}
           tabIndex={-1}
-          onClick={() => setOuvert(false)}
+          onClick={() => setPanneau(null)}
         />
       ) : null}
       <Link href="/" className="entete__marque">
@@ -122,52 +217,58 @@ export function BarreNavigation({ connecte, theme }: { connecte: boolean; theme:
           </LienBarre>
         ))}
       </nav>
+      <FormulaireRecherche className="entete__recherche" idChamp={`${rechercheId}-bureau`} />
       <div className="entete__actions">
-        <SelecteurTheme choix={choixTheme} onChoix={setChoixTheme} className="selecteur-theme--compact entete__theme" />
-        {connecte ? (
-          <LienBarre href={HREF_COMPTE} section="compte" chemin={chemin} className="entete__texte">
-            Compte
-          </LienBarre>
-        ) : (
-          <LienBarre
-            href={HREF_CONNEXION}
-            section="connexion"
-            chemin={chemin}
-            className="entete__texte entete__connexion"
-          >
-            Connexion
-          </LienBarre>
-        )}
-        {connecte ? (
-          <form action={deconnecter} className="entete__session">
-            <button type="submit" className="entete__sortie">
-              Se déconnecter
-            </button>
-          </form>
-        ) : (
-          <LienBarre
-            href={HREF_INSCRIPTION}
-            section="inscription"
-            chemin={chemin}
-            className="capsule entete__cta"
-          >
-            {LIBELLE_CTA}
-          </LienBarre>
-        )}
+        <span className="entete__bureau">{lienCompte}</span>
+        <LienBarre href={HREF_SOUTENIR} section="soutenir" chemin={chemin} className="capsule entete__cta entete__bureau">
+          <Coeur />
+          {LIBELLE_SOUTENIR}
+        </LienBarre>
+        {/* Téléphone : un lien vers le catalogue sans JavaScript, le champ sous la barre avec. */}
+        <Link
+          ref={loupe}
+          href={HREF_CATALOGUE}
+          className="entete__icone entete__mobile"
+          role="button"
+          aria-expanded={panneau === "recherche"}
+          aria-controls={rechercheId}
+          onClick={(event) => {
+            event.preventDefault();
+            setPanneau((p) => (p === "recherche" ? null : "recherche"));
+          }}
+          onKeyDown={(event) => {
+            // Rôle bouton : Espace l'active aussi (Entrée passe déjà par le clic).
+            if (event.key !== " ") return;
+            event.preventDefault();
+            setPanneau((p) => (p === "recherche" ? null : "recherche"));
+          }}
+        >
+          <Loupe taille={18} />
+          <span className="sr-only">{panneau === "recherche" ? "Fermer la recherche" : "Rechercher une épreuve"}</span>
+        </Link>
         <button
           ref={burger}
           type="button"
-          className="entete__burger"
-          aria-expanded={ouvert}
+          className="entete__icone entete__mobile"
+          aria-expanded={panneau === "menu"}
           aria-controls={menuId}
-          onClick={() => setOuvert((valeur) => !valeur)}
+          onClick={() => setPanneau((p) => (p === "menu" ? null : "menu"))}
         >
-          <IconeMenu ouvert={ouvert} />
-          <span className="sr-only">{ouvert ? "Fermer le menu" : "Ouvrir le menu"}</span>
+          <IconeMenu ouvert={panneau === "menu"} />
+          <span className="sr-only">{panneau === "menu" ? "Fermer le menu" : "Ouvrir le menu"}</span>
         </button>
       </div>
-      {ouvert ? (
-        <nav id={menuId} className="entete__menu" aria-label="Menu">
+      {panneau === "recherche" ? (
+        <div id={rechercheId} className="entete__panneau">
+          <FormulaireRecherche
+            className="entete__recherche entete__recherche--panneau"
+            idChamp={`${rechercheId}-mobile`}
+            champ={champMobile}
+          />
+        </div>
+      ) : null}
+      {panneau === "menu" ? (
+        <nav id={menuId} className="entete__panneau entete__menu" aria-label="Menu">
           {LIENS_NAV.map((lien) => (
             <LienBarre
               key={lien.href}
@@ -179,19 +280,22 @@ export function BarreNavigation({ connecte, theme }: { connecte: boolean; theme:
               {lien.libelle}
             </LienBarre>
           ))}
+          <LienBarre href={HREF_SOUTENIR} section="soutenir" chemin={chemin} className="entete__lien">
+            {LIBELLE_SOUTENIR}
+          </LienBarre>
           {connecte ? (
-            <form action={deconnecter}>
-              <button type="submit" className="entete__sortie entete__sortie--menu">
-                Se déconnecter
-              </button>
-            </form>
+            <>
+              <LienBarre href={HREF_COMPTE} section="compte" chemin={chemin} className="entete__lien">
+                Compte
+              </LienBarre>
+              <form action={deconnecter}>
+                <button type="submit" className="entete__sortie entete__sortie--menu">
+                  Se déconnecter
+                </button>
+              </form>
+            </>
           ) : (
-            <LienBarre
-              href={HREF_CONNEXION}
-              section="connexion"
-              chemin={chemin}
-              className="entete__lien"
-            >
+            <LienBarre href={HREF_CONNEXION} section="connexion" chemin={chemin} className="entete__lien">
               Connexion
             </LienBarre>
           )}

@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect } from "react";
+
 import {
   attributTheme,
   CHOIX_THEME,
@@ -46,6 +48,20 @@ function Icone({ choix }: { choix: ChoixTheme }) {
   );
 }
 
+/** Événement émis à chaque choix : le pied de page et le menu restent d'accord. */
+const EVENEMENT_THEME = "bellecopie:theme";
+
+/** Suit les choix faits par un autre sélecteur de la page. */
+export function useChoixThemePartage(surChoix: (choix: ChoixTheme) => void) {
+  useEffect(() => {
+    function ecouter(event: Event) {
+      surChoix((event as CustomEvent<ChoixTheme>).detail);
+    }
+    window.addEventListener(EVENEMENT_THEME, ecouter);
+    return () => window.removeEventListener(EVENEMENT_THEME, ecouter);
+  }, [surChoix]);
+}
+
 /** Pose le thème sur `<html>` sans recharger, mémorise le cookie, met à jour les méta. */
 export function appliquerTheme(choix: ChoixTheme) {
   const racine = document.documentElement;
@@ -63,12 +79,14 @@ export function appliquerTheme(choix: ChoixTheme) {
     if (media) meta.media = media;
     document.head.appendChild(meta);
   }
+  window.dispatchEvent(new CustomEvent(EVENEMENT_THEME, { detail: choix }));
 }
 
 /**
  * Trois boutons à bascule (`aria-pressed`) dans un groupe nommé : Système,
- * Clair, Sombre. Contrôlé : la barre garde le choix (initialisé depuis le
- * cookie lu par le layout serveur), partagé entre la barre et le menu.
+ * Clair, Sombre. Contrôlé : le pied de page et le menu téléphone gardent
+ * chacun le choix (initialisé depuis le cookie lu par le layout serveur),
+ * accordés par `useChoixThemePartage`.
  */
 export function SelecteurTheme({
   choix,

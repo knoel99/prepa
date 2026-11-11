@@ -6,22 +6,21 @@ import { IconeCoche, IconeFleche, IconeUsage } from "@/components/IconesAccueil"
 import { JsonLd } from "@/components/JsonLd";
 import { Pastille } from "@/components/Pastille";
 import { SpecimenCorrige } from "@/components/SpecimenCorrige";
-import { prixMinimumPayant } from "@/config/forfaits";
-import { paiementOuvert } from "@/lib/abonnement";
 import {
   CHAPO_ACCUEIL,
   HORS_LIGNE_RECENTES,
   HREF_CATALOGUE,
-  HREF_FORFAITS,
-  HREF_INSCRIPTION,
+  HREF_CONTRIBUER,
+  HREF_SOUTENIR,
   LEAD_METHODE,
   LEGENDE_SORTIE,
   LIBELLE_CATALOGUE,
-  LIBELLE_CTA,
+  LEAD_COMPTE,
+  LIBELLE_CONTRIBUER,
+  LIBELLE_DON,
   LIBELLE_LECTURE,
-  LIBELLE_TARIFS,
   LIMITES_ACCUEIL,
-  MICRO_CTA,
+  MICRO_SOUTIEN,
   MODES_ACCUEIL,
   NOTE_MODES,
   PASTILLE_SORTIE,
@@ -36,20 +35,15 @@ import {
   TITRE_RECENTES,
   TITRE_SORTIE,
   VIDE_RECENTES,
-  detailAppel,
-  leadCompte,
+  DETAIL_APPEL,
+  USAGES_COMPTE,
   lireCatalogueAccueil,
   lienSpecimen,
-  phraseTarifsAccueil,
   piecesEpreuve,
   questionsAccueil,
   surtitreAccueil,
-  usagesCompte,
-  type EtatAccueil,
 } from "@/lib/accueil";
-import { aideActive } from "@/lib/aideServeur";
 import { listerEpreuves } from "@/lib/api";
-import { HREF_INSCRIPTION_ENTRAINEMENT } from "@/lib/apercuEntrainement";
 import { libelleBanque } from "@/lib/banques";
 import { cibleAncienCatalogue } from "@/lib/filtres";
 import { libelleFiliere } from "@/lib/filieres";
@@ -75,15 +69,10 @@ export default async function Accueil({
   const ancienne = cibleAncienCatalogue(sp);
   if (ancienne) permanentRedirect(ancienne);
 
-  // Un seul appel au catalogue (première page, triée -annee) ; les drapeaux retombent à false.
-  const [page, ouvert, entrainementActif] = await Promise.all([
-    listerEpreuves().catch(() => null),
-    paiementOuvert(),
-    aideActive(),
-  ]);
+  // Un seul appel au catalogue (première page, triée -annee).
+  const page = await listerEpreuves().catch(() => null);
   const { horsLigne, nombre, recentes, guide } = lireCatalogueAccueil(page);
   const specimen = lireSpecimen();
-  const etat: EtatAccueil = { paiementOuvert: ouvert, entrainementActif };
 
   return (
     <div className="cadre accueil">
@@ -103,12 +92,8 @@ export default async function Accueil({
             <Link href={HREF_CATALOGUE} className="capsule accueil__cta">
               {LIBELLE_LECTURE}
             </Link>
-            <Link
-              href={HREF_INSCRIPTION}
-              prefetch={false}
-              className="bouton accueil__cta accueil__cta--inscription"
-            >
-              {LIBELLE_CTA}
+            <Link href={HREF_CONTRIBUER} className="bouton accueil__cta accueil__cta--second">
+              {LIBELLE_CONTRIBUER}
             </Link>
           </div>
           <ul className="accueil__reperes" role="list">
@@ -227,10 +212,10 @@ export default async function Accueil({
           <h2 id="compte" className="accueil__h2">
             {TITRE_COMPTE}
           </h2>
-          <p className="accueil__lead">{leadCompte(etat)}</p>
+          <p className="accueil__lead">{LEAD_COMPTE}</p>
         </div>
         <ul className="usages" role="list">
-          {usagesCompte(etat).map((u) => (
+          {USAGES_COMPTE.map((u) => (
             <li key={u.id} className="usages__item">
               <IconeUsage id={u.id} className="usages__icone" />
               <h3 className="usages__titre">{u.titre}</h3>
@@ -245,21 +230,11 @@ export default async function Accueil({
         </ul>
         <div className="accueil__compte-action">
           <div className="accueil__actions">
-            <Link
-              href={etat.entrainementActif ? HREF_INSCRIPTION_ENTRAINEMENT : HREF_INSCRIPTION}
-              prefetch={false}
-              className="capsule accueil__cta"
-            >
-              {LIBELLE_CTA}
+            <Link href={HREF_SOUTENIR} className="capsule accueil__cta">
+              {LIBELLE_DON}
             </Link>
           </div>
-          <p className="accueil__micro">{MICRO_CTA}</p>
-          <p className="accueil__tarifs">
-            {phraseTarifsAccueil(prixMinimumPayant(), etat.paiementOuvert)}{" "}
-            <Link href={HREF_FORFAITS} className="lien">
-              {LIBELLE_TARIFS}
-            </Link>
-          </p>
+          <p className="accueil__micro">{MICRO_SOUTIEN}</p>
         </div>
       </section>
 
@@ -268,7 +243,7 @@ export default async function Accueil({
           {TITRE_QUESTIONS}
         </h2>
         <div className="faq">
-          {questionsAccueil(etat.paiementOuvert).map((q) => (
+          {questionsAccueil().map((q) => (
             <details key={q.question} className="faq__item">
               <summary className="faq__question">{q.question}</summary>
               <p className="faq__reponse">{q.reponse}</p>
@@ -282,14 +257,14 @@ export default async function Accueil({
           <h2 id="appel" className="accueil__h2">
             {TITRE_APPEL}
           </h2>
-          <p className="accueil__lead">{detailAppel(etat)}</p>
+          <p className="accueil__lead">{DETAIL_APPEL}</p>
         </div>
         <div className="accueil__actions">
-          <Link href={HREF_INSCRIPTION} prefetch={false} className="capsule accueil__cta">
-            {LIBELLE_CTA}
+          <Link href={HREF_CATALOGUE} className="capsule accueil__cta">
+            {LIBELLE_LECTURE}
           </Link>
-          <Link href={HREF_CATALOGUE} className="lien accueil__second">
-            {LIBELLE_CATALOGUE}
+          <Link href={HREF_SOUTENIR} className="lien accueil__second">
+            {LIBELLE_DON}
           </Link>
         </div>
       </section>

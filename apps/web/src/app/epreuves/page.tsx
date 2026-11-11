@@ -12,7 +12,7 @@ import {
   toutSupprimer,
   type OptionsFiltres,
 } from "@/lib/filtres";
-import { DESCRIPTION_CATALOGUE, metaPage, numeroPage } from "@/lib/seo";
+import { DESCRIPTION_CATALOGUE, TITRE_CATALOGUE, metaPage, numeroPage } from "@/lib/seo";
 import type { CompteursDiscussions, EpreuveList } from "@/lib/types";
 import { FiltresCatalogue } from "@/components/FiltresCatalogue";
 import { TableauCatalogue } from "@/components/TableauCatalogue";
@@ -27,14 +27,14 @@ export async function generateMetadata({
   const page = numeroPage(sp.page);
   if (page > 1) {
     return metaPage({
-      titre: `Toutes les épreuves, page ${page} — ${MARQUE}`,
+      titre: `${TITRE_CATALOGUE}, page ${page} — ${MARQUE}`,
       titreAbsolu: true,
       description: DESCRIPTION_CATALOGUE,
       canonical: `/epreuves?page=${page}`,
     });
   }
   return metaPage({
-    titre: `Toutes les épreuves — ${MARQUE}`,
+    titre: `${TITRE_CATALOGUE} — ${MARQUE}`,
     titreAbsolu: true,
     description: DESCRIPTION_CATALOGUE,
     canonical: "/epreuves",
@@ -86,7 +86,7 @@ export default async function Catalogue({
 
   return (
     <div className="cadre flex h-full min-h-0 flex-col gap-4">
-      <h1 className={TITRE_ACCUEIL_VISIBLE ? "titre-page" : "sr-only"}>Sujets et corrigés</h1>
+      <h1 className={TITRE_ACCUEIL_VISIBLE ? "titre-page" : "sr-only"}>{TITRE_CATALOGUE}</h1>
       {horsLigne ? (
         <p className="texte-aide m-0">
           Le catalogue n&apos;a pas répondu. Lancez <code>make dev</code> (API sur le port 8000),

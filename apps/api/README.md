@@ -5,10 +5,8 @@ serveur Next (`X-Bellecopie-Front` / `BELLECOPIE_FRONT_SECRET`).
 Le moteur (sous `src/bellecopie/`) génère les copies IA hors-ligne ; une pipeline
 d'ingestion indépendante pousse documents et copies en base ; cette API les **sert**.
 Les comptes V1 (`/api/auth/`, mot de passe, SimpleJWT) sont appelés par le BFF Next,
-pas par le navigateur. L'abonnement Stripe suit STRIPE_MODE (voir plus bas).
-Le dépôt d'une copie (voie IA) est noté par un placeholder local,
-remplaçable par `NOTATEUR_DEPOT` — pas d'appel modèle
-par défaut.
+pas par le navigateur. Le site est gratuit : pas d'abonnement, pas d'IA
+intégrée (aucun appel modèle depuis l'API).
 
 ## Architecture
 
@@ -18,9 +16,12 @@ apps/api/
 ├── catalog/       épreuves (ExamContext), copies IA (GeneratedCopy),
 │                  API REST lecture seule
 ├── comptes/       inscription, jetons, export, suppression, schémas Postgres
-├── discussions/   fils et messages par épreuve (lecture publique, écriture par compte)
-└── depots/        copie déposée par un compte, notation indicative (schéma auth)
+└── discussions/   fils et messages par épreuve (lecture publique, écriture par compte)
 ```
+
+`depots/`, `entrainement/` et `ia_gratuite/` ne contiennent plus que `apps.py` et
+`migrations/` : leur dernière migration supprime leurs tables (fonctions retirées).
+À retirer d'`INSTALLED_APPS` après déploiement de la migration de suppression.
 
 - **`catalog`** — deux modèles. `ExamContext` = une épreuve (concours × filière ×
   matière × année), identifiée par le `slug` canonique du moteur
@@ -49,22 +50,6 @@ apps/api/
   DELETE = soft-delete par l'auteur ou le staff ; `signale` lu et écrit par le staff
   seulement (`is_staff`), jamais exposé au public. `Cache-Control: no-store`.
   Plafond d'écriture par compte : `API_THROTTLE_DISCUSSION` (défaut `20/min`).
-  Les POST qui appellent le rédacteur ont le leur : `API_THROTTLE_REDACTION_IA`
-  (défaut `5/min`). Un dépôt de contenu seul reste au plafond de discussion.
-- **`depots`** — `Depot` (table `auth_depot`, schéma Postgres `auth` : le rôle
-  lecture du catalogue ne voit pas le texte). Routes `/api/catalog/depots/`
-  (secret du front + jeton) : `GET|POST` la liste du compte, `GET <id>/` le
-  détail. Markdown collé ou fichier `.md` / `.txt` / `.pdf` (texte via `pypdf`,
-  pas d'OCR). Voie `ia` seulement ; `expert` répond 400 (« bientôt »). Statuts
-  `en_file` → `en_cours` → `note` ou `echec`. `DEPOT_PLANIFICATION=inline`
-  (défaut) note dans la requête avec le placeholder de `depots.notation`
-  (barème 6+1, score recalculé, `note_jury` et fidélité vides). `file` laisse
-  la ligne en attente : `python manage.py noter_depots` (`--relancer`,
-  `--debloquer`). Accroche d'un vrai juge : `settings.NOTATEUR_DEPOT` ou
-  `BELLECOPIE_NOTATEUR_DEPOT=module.fonction` — callable
-  `(contenu, *, epreuve_slug) -> dict`, forme décrite dans `depots/notation.py`.
-  Un modèle lent doit rester en `file` (gunicorn, 60 s). Plafond :
-  `API_THROTTLE_DEPOT` (défaut `10/min`). `Cache-Control: no-store`.
 - **`config`** — settings 12-factor (variables d'env, repli SQLite en dev,
   `DJANGO_SECRET_KEY` obligatoire hors DEBUG, throttling anonyme) ; `/healthz` pour la
   sonde Render (200 seulement si Postgres répond à `SELECT 1`, sinon 503).
@@ -123,40 +108,6 @@ SQLite suffit (`DATABASE_URL` absent).
 
 `make dev` enchaîne migrate, `ingest_annales` (manifeste, sans `--dir`) et le semis
 de démo, puis l'API :8000 et le front :3000. Le semis « Démo » reste lisible.
-
-## Abonnement Stripe
-
-Checkout, webhook et portail client. Aucune clé dans le dépôt. `STRIPE_MODE`
-vaut `test` par défaut : `sk_live_` empêche alors le démarrage. `STRIPE_MODE=live`
-accepte `sk_live_` et refuse `sk_test_`. Le mode est journalisé au démarrage,
-jamais la clé. Variables : `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`,
-`STRIPE_PRICE_PRO`, `STRIPE_PRICE_MAX`, `STRIPE_PRICE_ULTRA`. Sans ce jeu, le
-paiement reste fermé. En live, les prix et le secret de webhook sont ceux du
-tableau de bord live, pas ceux de test. Au premier appel qui demande si le
-paiement est ouvert (tarifs ou checkout), chaque `STRIPE_PRICE_*` est lu en
-HTTP (`GET /v1/prices`, sans le SDK) et son `livemode` est comparé au mode.
-Un prix introuvable ou d'un autre mode laisse les boutons « Bientôt disponible »
-et un journal d'erreur nomme la variable, jamais la clé. Seul un succès est
-gardé dans le processus ; un échec est retenté au plus une fois par minute.
-Un événement d'un autre mode est ignoré.
-
-Le SDK `stripe` n'est importé que dans `comptes/stripe_vues.py` (`_sdk`), au
-premier checkout, portail ou webhook. Le reste du process ne le charge pas.
-
-- `GET /api/stripe/disponibilite/` — `{actif: true|false}`, sans secret.
-- `POST /api/stripe/webhook/` — signature Stripe, corps brut. Public (Stripe
-  n'a pas le secret du front). Signature invalide : 400. Événement `livemode`
-  ignoré. Crée, renouvelle, change ou résilie le forfait (`gratuit`, `pro`,
-  `max`, `ultra`) sur `auth_abonnement`.
-- `GET /api/auth/abonnement/`, `POST …/checkout/`, `POST …/portail/` — BFF, jeton.
-
-`comptes/accroche_openrouter.py` est appelé à la confirmation d'un paiement
-(création, renouvellement, changement). Il ne fait rien : l'issue #237 y créera
-la clé OpenRouter de l'abonné. Le verrouillage des fonctions réservées n'est
-pas fait ici ; `est_abonne` lit seulement le statut.
-
-Essai local, aucun paiement réel : `stripe listen --forward-to localhost:8000/api/stripe/webhook/`
-puis la clé `whsec_…` affichée dans `STRIPE_WEBHOOK_SECRET`. Carte `4242…`.
 
 Pour reproduire la prod, exporter `DATABASE_URL` (Postgres) et `DJANGO_DEBUG=false`.
 Tests : `python manage.py test` (SQLite, hors-ligne, aucun réseau).

@@ -103,7 +103,7 @@ base, pas de secret dans le dépôt.
 - L'ancien domaine `labellecopie.fr` (et `www.`) reste attaché au front : Next le redirige
   en **301** vers `https://sujet-corriges.ai`, chemin et query conservés
   (`redirectionsDomaine()`, `next.config.ts`). Ne sont **pas** redirigés : `/api/*`
-  (webhook Stripe, relais du catalogue), `/healthz` et `/_next/*`.
+  (relais du catalogue), `/healthz` et `/_next/*`.
 - L'API accepte les deux domaines dans `ALLOWED_HOSTS` et `CSRF_TRUSTED_ORIGINS`
   (ajoutés à la liste du dashboard). Elle n'a pas de CORS : le navigateur ne parle qu'au front.
 - Les e-mails partent sous le nom « Sujets et corrigés.ai », adresse

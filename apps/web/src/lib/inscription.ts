@@ -4,12 +4,19 @@
  * ne la redemande pas, et n'exige pas de confirmation.
  */
 
-import { destinationApresCompte } from "./entrainement.ts";
+/** Retour accepté après connexion : une fiche d'épreuve, au besoin sur un onglet. */
+const ENSUITE = /^\/epreuves\/[a-z0-9][a-z0-9_-]{0,158}(?:\?doc=(?:sujet|copie|corrige))?$/i;
+
+/** Retour après connexion : une fiche, sinon le compte. Jamais une URL externe. */
+export function destinationApresCompte(brut: string): string {
+  const valeur = brut.trim();
+  return ENSUITE.test(valeur) ? valeur : "/compte";
+}
 
 export const AVANTAGES_COMPTE = [
-  "S'entraîner sur des sujets générés",
-  "Demander de l'aide sur un corrigé",
-  "Déposer sa copie",
+  "Poser une question sur un corrigé",
+  "Signaler une erreur",
+  "Proposer une modification d'un passage",
 ] as const;
 
 /** Route prévue par #217. La page peut arriver dans une autre PR. */

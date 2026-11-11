@@ -34,13 +34,7 @@ _TAUX = {
     "changement_mot_de_passe": "5/min",
     "verification_email": "5/min",
     "discussion": "20/min",
-    "redaction_ia": "5/min",
-    "entrainement": "5/min",
-    "aide_ia": "5/min",
     "validation": "30/min",
-    "depot": "10/min",
-    # Checkout et portail Stripe (#254), même valeur que settings.
-    "abonnement": "10/min",
 }
 
 

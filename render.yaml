@@ -19,11 +19,9 @@
 #   (DJANGO_SECRET_KEY, DATABASE_URL et AUTH_SESSION_SECRET sont générés par le Blueprint)
 #   bellecopie-api et bellecopie-front : BELLECOPIE_FRONT_SECRET, la MÊME valeur,
 #     saisie au dashboard (sync: false, pas de generateValue — Render en ferait deux).
-#   bellecopie-api : STRIPE_MODE (test par défaut ; live explicite),
-#     STRIPE_SECRET_KEY (sk_test_ en test, sk_live_ en live ; le préfixe inverse
-#     refuse le boot), STRIPE_WEBHOOK_SECRET, STRIPE_PRICE_PRO, STRIPE_PRICE_MAX,
-#     STRIPE_PRICE_ULTRA. En live : prix live et whsec_ de l'endpoint live.
-#     Posés au dashboard, jamais dans ce fichier.
+#   bellecopie-front : BELLECOPIE_LIEN_DON = lien de paiement Stripe des dons
+#     (https://buy.stripe.com/… ou https://donate.stripe.com/… ; absent ou autre
+#     valeur : la page /soutenir annonce « Les dons ouvriront bientôt. »).
 
 services:
   - type: web

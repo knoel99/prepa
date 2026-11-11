@@ -19,9 +19,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
-      url: `${SITE_URL}/tarifs`,
+      url: `${SITE_URL}/contribuer`,
       changeFrequency: "monthly",
-      priority: 0.6,
+      priority: 0.5,
+    },
+    {
+      url: `${SITE_URL}/soutenir`,
+      changeFrequency: "monthly",
+      priority: 0.5,
     },
     ...LIENS_LEGAUX.map((lien) => ({
       url: new URL(lien.href, SITE_URL).href,

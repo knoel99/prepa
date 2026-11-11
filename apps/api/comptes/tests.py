@@ -6,7 +6,6 @@ SQLite en CI : le SQL Postgres est no-op à la migration, et contrôlé ici en t
 from __future__ import annotations
 
 from datetime import timedelta
-from decimal import Decimal
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
@@ -40,10 +39,7 @@ class SchemaSqlTests(TestCase):
         self.assertEqual(schema_pour_table("discussion_thread"), SCHEMA_CATALOGUE)
         self.assertEqual(schema_pour_table("discussion_message"), SCHEMA_CATALOGUE)
         self.assertEqual(schema_pour_table("auth_user"), SCHEMA_AUTH)
-        self.assertEqual(schema_pour_table("auth_depot"), SCHEMA_AUTH)
         self.assertEqual(schema_pour_table("auth_identite_externe"), SCHEMA_AUTH)
-        self.assertEqual(schema_pour_table("auth_sujet_inedit"), SCHEMA_AUTH)
-        self.assertEqual(schema_pour_table("auth_ia_gratuite_jour"), SCHEMA_AUTH)
         self.assertEqual(schema_pour_table("django_migrations"), SCHEMA_AUTH)
         self.assertEqual(schema_pour_table("django_session"), SCHEMA_AUTH)
         self.assertEqual(schema_pour_table("token_blacklist_outstandingtoken"), SCHEMA_AUTH)
@@ -210,8 +206,6 @@ class AuthApiTests(TestCase):
         self.assertTrue(corps["actif"])
         self.assertIn("date_inscription", corps)
         self.assertEqual(corps["fournisseurs"], [])
-        self.assertEqual(corps["sujets_entrainement"], [])
-        self.assertEqual(corps["depots"], [])
         self.assertEqual(corps["discussions"], [])
         self.assertNotIn("password", corps)
         user = User.objects.get(email="ada@example.com")
@@ -269,8 +263,8 @@ class AuthApiTests(TestCase):
         self.assertEqual(r.status_code, 200)
 
 
-class ExportDepotDiscussionTests(TestCase):
-    """Portabilité : dépôts et discussions du compte, rien d'un autre."""
+class ExportDiscussionTests(TestCase):
+    """Portabilité : discussions du compte, rien d'un autre."""
 
     SLUG = "x-ens_mp_maths-a_2022"
 
@@ -285,46 +279,10 @@ class ExportDepotDiscussionTests(TestCase):
         self.assertEqual(reponse.status_code, 200)
         return reponse.json()
 
-    def test_depot_et_discussion_du_compte_seulement(self):
-        from depots.models import Depot
+    def test_discussion_du_compte_seulement(self):
         from discussions.models import DiscussionMessage, DiscussionThread
 
         maintenant = timezone.now()
-        texte = "Question 1. On montre que la suite converge, donc elle a une limite."
-        depot = Depot.objects.create(
-            auteur=self.ada,
-            epreuve_slug=self.SLUG,
-            voie="ia",
-            format_source="markdown",
-            nom_fichier="copie.md",
-            contenu=texte,
-            statut="note",
-            moteur="placeholder",
-            verdict={"indicatif": True, "note_jury": None, "score_qualite_20": 6.0},
-            score_qualite_20=Decimal("6.0"),
-            note_jury_20=Decimal("12.0"),
-            synthese="Retour indicatif, pas une note de jury.",
-            cree_le=maintenant,
-            note_le=maintenant,
-        )
-        enorme = "A" * 100_000 + "QUEUE-SECRETE-ADA"
-        depot_enorme = Depot.objects.create(
-            auteur=self.ada,
-            epreuve_slug=self.SLUG,
-            voie="ia",
-            format_source="markdown",
-            contenu=enorme,
-            statut="en_file",
-        )
-        depot_bob = Depot.objects.create(
-            auteur=self.bob,
-            epreuve_slug=self.SLUG,
-            voie="ia",
-            format_source="markdown",
-            contenu="COPIE-PRIVEE-BOB " + ("x" * 40),
-            statut="en_file",
-        )
-
         fil_ada = DiscussionThread.objects.create(
             epreuve_slug=self.SLUG,
             titre="Convergence de la suite",
@@ -375,38 +333,10 @@ class ExportDepotDiscussionTests(TestCase):
         ada = self._export(self.ada)
         self.assertEqual(ada["email"], "ada@example.com")
         self.assertNotIn(self.ada.password, str(ada))
-        self.assertNotIn("COPIE-PRIVEE-BOB", str(ada))
         self.assertNotIn("REPONSE-PRIVEE-BOB", str(ada))
         self.assertNotIn("FIL-SEUL-BOB", str(ada))
         self.assertNotIn("MESSAGE-SEUL-BOB", str(ada))
-        self.assertNotIn("QUEUE-SECRETE-ADA", str(ada))
         self.assertNotIn("signale", str(ada))
-
-        self.assertEqual([ligne["id"] for ligne in ada["depots"]], [depot.pk, depot_enorme.pk])
-        complet = ada["depots"][0]
-        self.assertEqual(complet["epreuve_slug"], self.SLUG)
-        self.assertEqual(complet["voie"], "ia")
-        self.assertEqual(complet["format_source"], "markdown")
-        self.assertEqual(complet["nom_fichier"], "copie.md")
-        self.assertEqual(complet["statut"], "note")
-        self.assertEqual(complet["moteur"], "placeholder")
-        self.assertEqual(complet["score_qualite_20"], 6.0)
-        self.assertEqual(complet["note_jury_20"], 12.0)
-        self.assertEqual(complet["synthese"], "Retour indicatif, pas une note de jury.")
-        self.assertEqual(complet["verdict"]["indicatif"], True)
-        self.assertEqual(complet["contenu"], texte)
-        self.assertTrue(complet["contenu_complet"])
-        self.assertEqual(complet["lien"], f"/compte/depots/{depot.pk}")
-        self.assertIn("cree_le", complet)
-        self.assertIn("note_le", complet)
-
-        tronque = ada["depots"][1]
-        self.assertFalse(tronque["contenu_complet"])
-        self.assertNotIn("contenu", tronque)
-        self.assertEqual(tronque["contenu_longueur"], len(enorme))
-        self.assertEqual(tronque["contenu_extrait"], "A" * 2_000)
-        self.assertEqual(tronque["reference"], f"depot:{tronque['id']}")
-        self.assertEqual(tronque["lien"], f"/compte/depots/{tronque['id']}")
 
         self.assertEqual([fil["id"] for fil in ada["discussions"]], [fil_ada.pk, fil_bob.pk])
         propre = ada["discussions"][0]
@@ -432,9 +362,6 @@ class ExportDepotDiscussionTests(TestCase):
         self.assertTrue(rejointe["messages"][0]["soft_deleted"])
 
         bob = self._export(self.bob)
-        self.assertEqual([ligne["id"] for ligne in bob["depots"]], [depot_bob.pk])
-        self.assertIn("COPIE-PRIVEE-BOB", bob["depots"][0]["contenu"])
-        self.assertNotIn(texte, str(bob["depots"]))
         titres = [fil["titre"] for fil in bob["discussions"]]
         self.assertEqual(titres, ["Convergence de la suite", "Fil de Bob", "FIL-SEUL-BOB"])
         self.assertEqual(

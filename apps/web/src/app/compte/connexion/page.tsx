@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { destinationApresCompte } from "@/lib/entrainement";
+import { destinationApresCompte } from "@/lib/inscription";
 import { premierParam } from "@/lib/seo";
 
 import { Parcours } from "../parcours";

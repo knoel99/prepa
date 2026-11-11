@@ -51,17 +51,17 @@ describe("balises de partage", () => {
     assert.match(DESCRIPTION_SITE, /rédigés par IA/);
   });
 
-  it("nomme le site dans le titre de partage des tarifs", () => {
+  it("nomme le site dans le titre de partage de la page Soutenir", () => {
     const meta = metaPage({
-      titre: "Tarifs",
-      titrePartage: `Tarifs · ${MARQUE}`,
-      description: "Forfaits.",
-      canonical: "/tarifs",
+      titre: "Soutenir",
+      titrePartage: `Soutenir · ${MARQUE}`,
+      description: "Dons.",
+      canonical: "/soutenir",
     });
-    assert.equal(meta.title, "Tarifs");
-    assert.equal(meta.openGraph?.title, `Tarifs · ${MARQUE}`);
-    assert.equal(meta.twitter?.title, `Tarifs · ${MARQUE}`);
-    const page = readFileSync(new URL("../app/tarifs/page.tsx", import.meta.url), "utf8");
-    assert.match(page, /titrePartage: `Tarifs · \$\{MARQUE\}`/);
+    assert.equal(meta.title, "Soutenir");
+    assert.equal(meta.openGraph?.title, `Soutenir · ${MARQUE}`);
+    assert.equal(meta.twitter?.title, `Soutenir · ${MARQUE}`);
+    const page = readFileSync(new URL("../app/soutenir/page.tsx", import.meta.url), "utf8");
+    assert.match(page, /titrePartage: `Soutenir · \$\{MARQUE\}`/);
   });
 });

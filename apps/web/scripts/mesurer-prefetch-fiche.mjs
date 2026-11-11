@@ -135,10 +135,6 @@ function classerCible(chemin, liens) {
   if (liens.precedente && brut === new URL(liens.precedente, "http://local").pathname) {
     return "precedente";
   }
-  if (liens.depot) {
-    const depot = new URL(liens.depot, "http://local");
-    if (brut === depot.pathname) return "depot";
-  }
   if (liens.courante && brut === new URL(liens.courante, "http://local").pathname) return "memeFiche";
   return "autres";
 }
@@ -147,7 +143,6 @@ function resumeFront(requetes, liens) {
   const prefetchParCible = {
     precedente: 0,
     suivante: 0,
-    depot: 0,
     memeFiche: 0,
     autres: 0,
   };
@@ -244,14 +239,10 @@ async function liensDeLaPage(page, base) {
     const abs = (href) => (href ? new URL(href, origine).pathname + new URL(href, origine).search : null);
     const precedente = document.querySelector('a[rel="prev"]')?.getAttribute("href") ?? null;
     const suivante = document.querySelector('a[rel="next"]')?.getAttribute("href") ?? null;
-    const depot =
-      [...document.querySelectorAll("a")].find((a) => a.textContent?.includes("Déposer ma copie"))?.getAttribute("href") ??
-      null;
     return {
       courante: location.pathname,
       precedente: precedente ? abs(precedente) : null,
       suivante: suivante ? abs(suivante) : null,
-      depot: depot ? abs(depot) : null,
       texteSuivante: document.querySelector('a[rel="next"]')?.textContent?.trim() ?? null,
     };
   }, base);

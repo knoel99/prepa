@@ -9,20 +9,24 @@ import {
   ETIQUETTE_ENONCE,
   ETIQUETTE_JURY,
   HORS_LIGNE_RECENTES,
+  DETAIL_APPEL,
   HREF_CATALOGUE,
-  HREF_FORFAITS,
-  HREF_INSCRIPTION,
+  HREF_CONTRIBUER,
+  HREF_SOUTENIR,
   LEAD_METHODE,
   LEGENDE_SORTIE,
+  LEAD_COMPTE,
   LIBELLE_CATALOGUE,
-  LIBELLE_CTA,
+  LIBELLE_CONTRIBUER,
+  LIBELLE_DON,
   LIBELLE_LECTURE,
+  LIBELLE_SOUTENIR,
   LIBELLE_SPECIMEN_REPLI,
-  LIBELLE_TARIFS,
   LIENS_NAV,
   LIMITES_ACCUEIL,
   MENTION_SPECIMEN,
-  MICRO_CTA,
+  MICRO_SOUTIEN,
+  PLACEHOLDER_RECHERCHE,
   MODES_ACCUEIL,
   NOTE_MODES,
   PASTILLE_SORTIE,
@@ -40,25 +44,20 @@ import {
   TITRE_RECENTES,
   TITRE_SORTIE,
   TITRE_SPECIMEN,
+  USAGES_COMPTE,
   VIDE_RECENTES,
   apercuEpreuves,
-  detailAppel,
   epreuveAvecGuide,
-  epreuvesEntrainement,
   estDemo,
   fr,
-  leadCompte,
   lienSpecimen,
   lireCatalogueAccueil,
-  phraseTarifsAccueil,
   piecesEpreuve,
   questionsAccueil,
   surtitreAccueil,
-  usagesCompte,
 } from "./accueil.ts";
 import { BADGE_IA_NON_VERIFIE } from "./badgeCorrige.ts";
 import { USAGE_MODE_CORRIGE } from "./corriges.ts";
-import { ETIQUETTE } from "./entrainement.ts";
 import { ANNEE_DEFAUT } from "./filtres.ts";
 import { DESCRIPTION_CATALOGUE, DESCRIPTION_SITE } from "./seo.ts";
 import { QUESTION_SPECIMEN } from "./specimenCorrige.ts";
@@ -78,18 +77,18 @@ const SUPERLATIFS =
 
 const ANCIEN_VOCABULAIRE = /Lecture seule|copies? commentées?|Corrections de copies/i;
 
-const ETATS = [{ entrainementActif: true }, { entrainementActif: false }] as const;
-
-/** Tous les textes de l'accueil, fonctions appelées pour tous les états, sans le prix. */
+/** Tous les textes de l'accueil et du bandeau. */
 function textesAccueil(): string {
   return [
     SURTITRE_ACCUEIL,
     TITRE_ACCUEIL,
     CHAPO_ACCUEIL,
     LIBELLE_LECTURE,
-    LIBELLE_CTA,
+    LIBELLE_CONTRIBUER,
     LIBELLE_CATALOGUE,
-    LIBELLE_TARIFS,
+    LIBELLE_SOUTENIR,
+    PLACEHOLDER_RECHERCHE,
+    ...LIENS_NAV.map((lien) => lien.libelle),
     ...REPERES_ACCUEIL,
     TITRE_SPECIMEN,
     PASTILLE_SPECIMEN,
@@ -117,25 +116,20 @@ function textesAccueil(): string {
     HORS_LIGNE_RECENTES,
     VIDE_RECENTES,
     TITRE_COMPTE,
-    MICRO_CTA,
+    LEAD_COMPTE,
+    ...USAGES_COMPTE.flatMap((u) => [u.titre, u.detail, u.lien?.libelle ?? ""]),
+    MICRO_SOUTIEN,
+    LIBELLE_DON,
     TITRE_QUESTIONS,
+    ...questionsAccueil().flatMap((q) => [q.question, q.reponse]),
     TITRE_APPEL,
-    ...ETATS.flatMap((etat) => [
-      leadCompte(etat),
-      detailAppel(etat),
-      ...usagesCompte(etat).flatMap((u) => [u.titre, u.detail, u.lien?.libelle ?? ""]),
-    ]),
-    ...[true, false].flatMap((ouvert) =>
-      questionsAccueil(ouvert).flatMap((q) => [q.question, q.reponse]),
-    ),
+    DETAIL_APPEL,
   ].join("\n");
 }
 
 function textesPublics(): string {
   return [
     textesAccueil(),
-    phraseTarifsAccueil("4,99 €", true),
-    phraseTarifsAccueil("4,99 €", false),
     DESCRIPTION_SITE,
     DESCRIPTION_CATALOGUE,
   ].join("\n");
@@ -172,7 +166,7 @@ describe("garde-fous des textes de l'accueil", () => {
     assert.doesNotMatch(textesPublics(), INTERDIT);
   });
 
-  it("n'écrit aucun chiffre en dur, hors prix", () => {
+  it("n'écrit aucun chiffre en dur", () => {
     assert.doesNotMatch(textesAccueil(), /\d/);
     assert.equal(QUESTION_SPECIMEN, "Question 2a");
   });
@@ -196,7 +190,6 @@ describe("garde-fous des textes de l'accueil", () => {
       fr("Oui ? « a » : b ; c !"),
       "Oui ? « a » : b ; c !",
     );
-    assert.doesNotMatch(phraseTarifsAccueil("4,99 €", false), / [;:?!»€]|« /);
   });
 });
 
@@ -239,70 +232,27 @@ describe("honnêteté", () => {
     assert.doesNotMatch(textesAccueil(), /chaque corrigé (s'appuie|porte la mention)/i);
   });
 
-  it("suit l'état réel du paiement", () => {
-    assert.match(questionsAccueil(false)[0]!.reponse, /pas encore ouvert/);
-    assert.match(questionsAccueil(true)[0]!.reponse, /sans engagement/);
-    assert.doesNotMatch(questionsAccueil(true)[0]!.reponse, /pas encore ouvert/);
-    const fermee = phraseTarifsAccueil("4,99 €", false);
-    assert.ok(fermee.includes("4,99 €"));
-    assert.ok(fermee.includes("Le paiement n'est pas encore ouvert."));
-    assert.ok(phraseTarifsAccueil("4,99 €", true).endsWith("Sans engagement."));
+  it("ne vend rien : ni prix, ni forfait, ni IA intégrée", () => {
+    const tout = textesPublics();
+    assert.doesNotMatch(tout, /€|forfait|abonnement|tarif|S'entraîner|Déposer|Demander à l'IA|Commencer gratuitement/i);
+    assert.match(questionsAccueil()[0]!.reponse, /dons/);
+    assert.match(MICRO_SOUTIEN, /hébergement et la génération des corrigés/);
+    assert.equal(questionsAccueil().length, 5);
   });
 
-  it("ne survend pas la notation d'une copie", () => {
-    for (const ouvert of [true, false]) {
-      const questions = questionsAccueil(ouvert);
-      assert.equal(questions.length, 6);
-      const notation = questions.find((q) => q.question.startsWith("Peut-on faire noter sa copie"));
-      assert.ok(notation);
-      assert.match(notation.reponse, /indicatif/);
-      assert.match(notation.reponse, /ne juge pas encore le fond/);
-    }
-  });
-
-  it("ne montre l'entraînement que s'il est branché", () => {
+  it("le compte sert aux discussions et aux modifications", () => {
     assert.deepEqual(
-      usagesCompte({ entrainementActif: false }).map((u) => u.id),
-      ["discussions"],
+      USAGES_COMPTE.map((u) => u.id),
+      ["discussions", "contribuer"],
     );
-    const actifs = usagesCompte({ entrainementActif: true });
-    assert.deepEqual(
-      actifs.map((u) => u.id),
-      ["entrainement", "discussions"],
-    );
-    const entrainement = actifs.find((u) => u.id === "entrainement");
-    assert.ok(entrainement?.detail.includes("Maths A (X-ENS, filière MP) et Maths B (X, filière MP-MPI)"));
-    assert.ok(entrainement?.detail.includes(ETIQUETTE));
-    for (const etat of ETATS) {
-      for (const usage of usagesCompte(etat)) {
-        assert.doesNotMatch(`${usage.titre} ${usage.detail}`, /Déposer/);
-      }
-    }
-    assert.equal(
-      actifs.find((u) => u.id === "entrainement")?.lien?.libelle,
-      "Voir le format d'un sujet",
-    );
-  });
-
-  it("l'appel final ne contredit pas sa capsule d'inscription", () => {
-    for (const etat of ETATS) {
-      assert.doesNotMatch(detailAppel(etat), /Commencez par un sujet/);
-      assert.ok(detailAppel(etat).startsWith("Les sujets se lisent dès maintenant\u00a0; le compte gratuit sert à "));
-      assert.ok(leadCompte(etat).startsWith("La lecture reste libre. Le compte sert à "));
-    }
-    // Deux infinitifs coordonnés : la préposition « à » est reprise.
-    assert.equal(
-      leadCompte({ entrainementActif: true }),
-      "La lecture reste libre. Le compte sert à vous entraîner et à poser vos questions.",
-    );
-    assert.equal(
-      leadCompte({ entrainementActif: false }),
-      "La lecture reste libre. Le compte sert à poser vos questions et à signaler les erreurs.",
-    );
+    assert.equal(USAGES_COMPTE[1]?.lien?.href, HREF_CONTRIBUER);
+    assert.match(USAGES_COMPTE[1]!.detail, /bouton «.Modifier.»/);
+    assert.ok(LEAD_COMPTE.startsWith("La lecture reste libre."));
+    assert.ok(DETAIL_APPEL.startsWith("Les sujets se lisent dès maintenant"));
   });
 
   it("la provenance des énoncés n'est pas attribuée à la seule banque", () => {
-    const provenance = questionsAccueil(true).find((q) => q.question.startsWith("Ce sont bien les sujets"));
+    const provenance = questionsAccueil().find((q) => q.question.startsWith("Ce sont bien les sujets"));
     assert.ok(provenance);
     assert.match(provenance.reponse, /archive publique/);
     assert.doesNotMatch(provenance.reponse, /publié par la banque/);
@@ -312,17 +262,19 @@ describe("honnêteté", () => {
 });
 
 describe("liens de l'accueil", () => {
-  it("lecture d'abord, inscription et tarifs ensuite", () => {
-    assert.equal(LIBELLE_CTA, "Commencer gratuitement");
-    assert.equal(HREF_INSCRIPTION, "/compte/inscription");
-    assert.equal(LIBELLE_LECTURE, "Voir les sujets et corrigés");
+  it("lecture d'abord ; le bandeau mène aux annales, à la méthode et à la contribution", () => {
+    assert.equal(LIBELLE_LECTURE, "Voir les annales corrigées");
     assert.equal(HREF_CATALOGUE, "/epreuves");
-    assert.equal(LIBELLE_TARIFS, "Voir les tarifs");
-    assert.equal(HREF_FORFAITS, "/tarifs");
-    assert.equal(LIBELLE_CATALOGUE, "Voir tous les sujets et corrigés");
+    assert.equal(LIBELLE_CATALOGUE, "Voir toutes les annales corrigées");
+    assert.equal(HREF_SOUTENIR, "/soutenir");
+    assert.equal(LIBELLE_SOUTENIR, "Soutenir");
     assert.deepEqual(
-      LIENS_NAV.map((lien) => lien.href),
-      ["/epreuves", "/entrainement", "/tarifs"],
+      LIENS_NAV.map((lien) => [lien.href, lien.libelle]),
+      [
+        ["/epreuves", "Annales"],
+        ["/#methode", "Méthode"],
+        ["/contribuer", "Contribuer"],
+      ],
     );
   });
 });
@@ -407,30 +359,24 @@ describe("fonctions de l'accueil", () => {
     assert.equal(epreuveAvecGuide([demo, epreuve()]), null);
     assert.deepEqual(lienSpecimen(null), {
       href: "/epreuves",
-      libelle: "Parcourir les sujets et corrigés",
+      libelle: "Parcourir les annales corrigées",
     });
     const lien = lienSpecimen(avecRapport);
     assert.equal(lien.href, "/epreuves/avec?doc=corrige&mode=guide");
     assert.match(lien.libelle, /Maths A, X-ENS MP 2024$/);
   });
 
-  it("épreuves d'entraînement tirées de EPREUVES", () => {
-    assert.equal(epreuvesEntrainement(), "Maths A (X-ENS, filière MP) et Maths B (X, filière MP-MPI)");
-  });
 });
 
 describe("sources des pages", () => {
   const accueil = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
 
-  it("l'accueil lit le count, le paiement, l'IA, le spécimen et le prix à l'exécution", () => {
+  it("l'accueil lit le count et le spécimen à l'exécution, ni paiement ni IA", () => {
     for (const appel of [
       /listerEpreuves\(/,
       /lireCatalogueAccueil\(page\)/,
       /surtitreAccueil\(nombre\)/,
-      /paiementOuvert\(/,
-      /aideActive\(/,
       /lireSpecimen\(/,
-      /prixMinimumPayant\(/,
     ]) {
       assert.match(accueil, appel);
     }
@@ -440,7 +386,10 @@ describe("sources des pages", () => {
       /landing__/,
       /LIENS_PIED/,
       /grille-forfaits/,
-      /pageTarifs\(/,
+      /paiementOuvert\(/,
+      /aideActive\(/,
+      /prixMinimumPayant\(/,
+      /HREF_INSCRIPTION/,
       /listerCatalogueComplet/,
       /\b176\b/,
     ]) {
@@ -467,9 +416,16 @@ describe("sources des pages", () => {
     assert.match(catalogue, /canonical: "\/epreuves"/);
     assert.doesNotMatch(catalogue, /const PAGE_SIZE/);
     const barre = readFileSync(new URL("../components/BarreNavigation.tsx", import.meta.url), "utf8");
-    assert.match(barre, /LIBELLE_CTA/);
-    assert.match(barre, /entete__burger/);
+    assert.match(barre, /LIBELLE_SOUTENIR/);
+    assert.match(barre, /capsule entete__cta/);
+    assert.match(barre, /role="search"/);
+    assert.match(barre, /action=\{HREF_CATALOGUE\} method="get"/);
+    assert.match(barre, /name="q"/);
     assert.match(barre, /Se déconnecter/);
     assert.match(barre, /href=\{HREF_COMPTE\}/);
+    assert.doesNotMatch(barre, /LIBELLE_CTA|HREF_INSCRIPTION/);
+    // Le paramètre lu par le catalogue est bien `q`.
+    const filtres = readFileSync(new URL("./filtres.ts", import.meta.url), "utf8");
+    assert.match(filtres, /lireValeurs\(sp, "q"\)/);
   });
 });

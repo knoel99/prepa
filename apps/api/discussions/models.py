@@ -12,8 +12,7 @@ supprimer : le remettre à faux le réaffiche.
 Si un compte est supprimé, ses fils et messages restent, sans auteur
 (`auteur_id` à NULL).
 
-Tables `discussion_thread`, `discussion_message`, `discussion_modification`,
-`discussion_redaction_ia` et `discussion_redaction_message` : le préfixe
+Tables `discussion_thread`, `discussion_message` et `discussion_modification` : le préfixe
 `discussion_` les range dans le schéma Postgres `catalogue`
 (voir `comptes.postgres`).
 
@@ -29,11 +28,6 @@ sélection en a une, reste dans `ancre_question`.
 `ModificationHumaine` (issue #86) est un autre objet : le nouveau contenu
 des blocs choisis, rédigé par la personne. Elle ne remplit pas `blocs`
 ni `ancre_question` d'un fil, et le Markdown source n'est pas réécrit.
-
-`RedactionIa` (issue #87) est le chat écrit sur les mêmes blocs. La
-personne demande par écrit ; la réponse de l'IA est un message. Elle
-peut aussi déposer son propre texte. Ni fil, ni badge public, ni
-réécriture du Markdown source.
 """
 
 from __future__ import annotations
@@ -56,12 +50,6 @@ LIGNE_BLOC_MAX = 1_000_000
 # Un corrigé entier tient dans cette borne : la personne peut soumettre
 # plusieurs blocs d'un coup. Au-delà, refus plutôt que troncature.
 CONTENU_MAX = 100_000
-# Demande écrite du chat de rédaction (issue #87). Même borne qu'un message.
-DEMANDE_MAX = CORPS_MAX
-ROLE_PERSONNE = "personne"
-ROLE_IA = "ia"
-REDACTEUR_PERSONNE = "personne"
-REDACTEUR_IA = "ia"
 _ANCRE = re.compile(r"^[0-9a-z_À-ɏ]+(?:-[0-9a-z_À-ɏ]+)*\Z")
 _BLOC = re.compile(r"^l([1-9]\d*)(?:-([1-9]\d*))?\Z")
 
@@ -217,8 +205,7 @@ class ModificationHumaine(models.Model):
 
     Distincte d'une question étudiante : on n'écrit ni `DiscussionThread.blocs`
     ni `ancre_question`. Le Markdown d'origine (R2, issue #92) n'est pas
-    réécrit. Votes et liste publique : issue #91. Le chat où une IA rédige
-    est `RedactionIa` (issue #87), pas cette table.
+    réécrit. Votes et liste publique : issue #91.
     """
 
     epreuve_slug = models.SlugField(max_length=160)
@@ -248,70 +235,3 @@ class ModificationHumaine(models.Model):
 
     def __str__(self) -> str:
         return f"{self.epreuve_slug} — {self.blocs}"
-
-
-class RedactionIa(models.Model):
-    """Chat de rédaction sur des blocs (issue #87).
-
-    La personne demande par écrit. L'IA répond par un message (notification
-    écrite). `contenu` est le texte soumis pour les blocs : celui de l'IA,
-    ou celui que la personne a rédigé elle-même (`redacteur`). On n'écrit
-    ni `DiscussionThread.blocs` ni `ancre_question`. Le Markdown source
-    n'est pas réécrit. Pas de lecture publique : pas de badge, pas de
-    mention d'IA au public (issue #60). Votes et liste : issue #91.
-    L'agent oral est hors de ce modèle.
-    """
-
-    epreuve_slug = models.SlugField(max_length=160)
-    # Ids `data-bloc`, ordre du document, séparés par un espace. Jamais vide.
-    blocs = models.CharField(max_length=BLOCS_MAX)
-    # Texte soumis. Vide tant que la personne n'a pas validé le bloc.
-    contenu = models.TextField(blank=True, default="")
-    # Qui a rédigé `contenu`. Vide tant qu'il n'est pas soumis.
-    # Jamais renvoyé par l'API : ce n'est pas un badge public.
-    redacteur = models.CharField(max_length=16, blank=True, default="")
-    auteur = models.ForeignKey(
-        settings.AUTH_USER_MODEL,
-        on_delete=models.SET_NULL,
-        null=True,
-        blank=True,
-        related_name="redactions_ia",
-    )
-    cree_a = models.DateTimeField(default=timezone.now)
-
-    class Meta:
-        db_table = "discussion_redaction_ia"
-        ordering = ["-cree_a", "-id"]
-        indexes = [
-            models.Index(
-                fields=["epreuve_slug", "-cree_a"],
-                name="discussion_redac_ia_epreuve",
-            ),
-        ]
-        verbose_name = "rédaction IA"
-        verbose_name_plural = "rédactions IA"
-
-    def __str__(self) -> str:
-        return f"{self.epreuve_slug} — {self.blocs}"
-
-
-class MessageRedactionIa(models.Model):
-    """Un message du chat de rédaction : la personne, ou l'IA par écrit."""
-
-    redaction = models.ForeignKey(
-        RedactionIa,
-        on_delete=models.CASCADE,
-        related_name="messages",
-    )
-    role = models.CharField(max_length=16)
-    corps = models.TextField()
-    cree_a = models.DateTimeField(default=timezone.now)
-
-    class Meta:
-        db_table = "discussion_redaction_message"
-        ordering = ["cree_a", "id"]
-        verbose_name = "message de rédaction IA"
-        verbose_name_plural = "messages de rédaction IA"
-
-    def __str__(self) -> str:
-        return f"{self.role} — rédaction {self.redaction_id}"

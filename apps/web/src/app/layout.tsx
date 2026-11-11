@@ -59,7 +59,7 @@ export default async function RootLayout({
           <Barre theme={choix} />
           <main id="contenu" tabIndex={-1} className="coque__contenu">
             {children}
-            <PiedDePage />
+            <PiedDePage theme={choix} />
           </main>
         </div>
       </body>

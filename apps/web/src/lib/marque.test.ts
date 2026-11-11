@@ -45,8 +45,8 @@ describe("marque et domaine", () => {
     assert.ok(redirige("/healthzz"));
   });
 
-  it("ne redirige ni l'API, ni les webhooks, ni la sonde, ni les ressources de build", () => {
-    for (const chemin of ["/api", "/api/stripe/webhook/", "/api/catalog/epreuves/", "/healthz", "/_next/static/a.js"]) {
+  it("ne redirige ni l'API, ni la sonde, ni les ressources de build", () => {
+    for (const chemin of ["/api", "/api/auth/moi/", "/api/catalog/epreuves/", "/healthz", "/_next/static/a.js"]) {
       assert.equal(redirige(chemin), false, chemin);
     }
   });
