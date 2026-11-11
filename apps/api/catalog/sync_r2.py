@@ -17,6 +17,7 @@ from bellecopie.corpus.index import _slugify
 from bellecopie.corpus.index import slug as slug_epreuve
 from catalog.alias_identite import est_source_alias, identite_canonique
 from catalog.filieres import decouper_liste, est_simple
+from catalog.libelles_registre import libelles_a_corriger, libelles_officiels
 
 _EXT_PUBLIEES = frozenset({"pdf", "md", "markdown"})
 _EXT_MD = frozenset({"md", "markdown"})
@@ -91,6 +92,8 @@ class MiseAJour:
     cles_annales: tuple[str, ...] = ()
     sujet_url: str = ""
     rapport_url: str = ""
+    #: (concours, filière, matière) officiels à poser à la place des segments de clé.
+    libelles: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -457,7 +460,8 @@ def decrire(plan: Plan) -> list[str]:
     for creation in plan.creations:
         lignes.append(f"créer {creation.slug} {_resume(creation.fichiers)}")
     for maj in plan.mises_a_jour:
-        lignes.append(f"mettre à jour {maj.slug} {_resume(maj.fichiers)}")
+        libelles = f" libellés « {' / '.join(maj.libelles)} »" if maj.libelles else ""
+        lignes.append(f"mettre à jour {maj.slug} {_resume(maj.fichiers)}{libelles}")
     for suppression in plan.suppressions:
         lignes.append(f"supprimer {suppression.slug}")
     if not lignes:
@@ -510,6 +514,9 @@ def ecrire(plan: Plan) -> None:
         if maj.rapport_url and not (epreuve.rapport_url or "").strip():
             epreuve.rapport_url = maj.rapport_url
             champs.append("rapport_url")
+        if maj.libelles:
+            epreuve.concours, epreuve.filiere, epreuve.matiere = maj.libelles
+            champs += ["concours", "filiere", "matiere"]
         epreuve.save(update_fields=champs)
     for suppression in plan.suppressions:
         source = ExamContext.objects.filter(pk=suppression.pk).first()
@@ -642,6 +649,10 @@ def _poser_ligne(
     epreuve = _trouver(par_slug, par_identite, concours, filiere, matiere, annee)
     cle_identite = _cle_identite(concours, filiere, matiere, annee)
     if epreuve is None:
+        # Libellés du registre pour la même épreuve, sinon les segments de la clé.
+        libelles = libelles_officiels(concours, filiere, matiere, annee)
+        if libelles is not None:
+            concours, filiere, matiere = libelles
         creations.append(
             Creation(
                 concours=concours,
@@ -666,9 +677,10 @@ def _poser_ligne(
     slug_par_identite[cle_identite] = epreuve.slug
     sujet = sujet_url if not (epreuve.sujet_url or "").strip() else ""
     rapport = rapport_url if not (epreuve.rapport_url or "").strip() else ""
-    if not _aligne(epreuve, fichiers, liees, annale, sujet, rapport):
+    libelles = libelles_a_corriger(epreuve)
+    if libelles or not _aligne(epreuve, fichiers, liees, annale, sujet, rapport):
         mises_a_jour.append(
-            MiseAJour(epreuve.pk, epreuve.slug, fichiers, liees, annale, sujet, rapport)
+            MiseAJour(epreuve.pk, epreuve.slug, fichiers, liees, annale, sujet, rapport, libelles)
         )
 
 
