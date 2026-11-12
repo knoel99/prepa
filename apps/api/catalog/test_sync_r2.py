@@ -1,4 +1,4 @@
-"""Alignement du catalogue sur R2 : découpage, gardes, écritures, fil web."""
+"""Alignement du catalogue sur R2 : découpage, gardes, écritures, cron."""
 
 from __future__ import annotations
 
@@ -16,14 +16,6 @@ from catalog.client_front import ClientFront
 from catalog.filieres import LIBELLES, decouper_liste
 from catalog.management.commands.sync_catalog_from_r2 import Command
 from catalog.models import ExamContext, GeneratedCopy
-from catalog.sync_periodique import (
-    DELAI_PREMIER_PASSAGE,
-    INTERVALLE_SECONDES,
-    _boucle,
-    _prendre_verrou,
-    est_processus_web,
-    passer_une_fois,
-)
 from catalog.sync_r2 import (
     Deplacement,
     ListeInutilisable,
@@ -390,6 +382,32 @@ class SyncCatalogTests(TestCase):
         self.assertEqual(manifeste.sujet_url, "https://banque.example/2022")
         self.assertTrue(manifeste.has_sujet)
 
+    def test_segment_au_libelle_officiel_part_quand_il_est_vide(self):
+        ExamContext.objects.create(
+            concours="x-ens",
+            filiere="mp",
+            matiere="maths-a",
+            annee=2019,
+            slug="x-ens_mp_maths-a_2019",
+        )
+        self.assertEqual(
+            ExamContext.objects.get(slug="x-ens_mp_maths-a_2019").concours,
+            "X-ENS",
+        )
+        _commande({"annales/note.txt"}, set())
+        self.assertFalse(ExamContext.objects.filter(slug="x-ens_mp_maths-a_2019").exists())
+
+    def test_libelle_affiche_sans_fichier_reste(self):
+        ExamContext.objects.create(
+            concours="X-ENS",
+            filiere="MP",
+            matiere="Maths A",
+            annee=2018,
+            slug="x-ens_mp_maths-a_2018",
+        )
+        _commande({"annales/note.txt"}, set())
+        self.assertTrue(ExamContext.objects.filter(slug="x-ens_mp_maths-a_2018").exists())
+
     def test_pdf_seul_ne_cree_pas_de_markdown_et_reste(self):
         _commande({SUJET_PDF}, set())
         fiche = ExamContext.objects.get(slug="centrale-supelec_mp_maths-1_2026")
@@ -472,7 +490,7 @@ class SyncCatalogTests(TestCase):
                 voisine.refresh_from_db()
                 self.assertEqual(voisine.updated_at, avant)
                 self.assertEqual(voisine.slug, SLUG_MATHS_A)
-                self.assertEqual(voisine.concours, "x-ens")
+                self.assertEqual(voisine.concours, "X-ENS")
                 self.assertEqual(voisine.filiere, "mp")
                 self.assertEqual(voisine.chemin_sujet_md, SUJET_MD)
                 self.assertEqual(list(voisine.cles_copies), [COPIE_OPUS])
@@ -732,53 +750,27 @@ class SyncCatalogTests(TestCase):
         self.assertEqual(ExamContext.objects.count(), 0)
 
 
-class SyncPeriodiqueTests(TestCase):
-    def test_pas_de_fil_hors_gunicorn(self):
-        # Le premier passage attend que le worker ait fini de démarrer (mémoire, /healthz),
-        # et vient avant le suivant, sinon deux synchros se chevauchent.
-        self.assertGreaterEqual(DELAI_PREMIER_PASSAGE, 3 * 60)
-        self.assertLess(DELAI_PREMIER_PASSAGE, INTERVALLE_SECONDES)
-        self.assertFalse(est_processus_web())
-        self.assertFalse(_prendre_verrou())
+class SyncHorsWorkerTests(TestCase):
+    def test_wsgi_ne_demarre_pas_de_fil(self):
+        import threading
 
-    def test_la_boucle_attend_avant_de_charger_la_commande(self):
-        """Le sommeil précède tout import de la commande : /healthz n'est pas bloqué."""
-        with (
-            patch("catalog.sync_periodique.time.sleep") as dormir,
-            patch("catalog.sync_periodique._tourner") as tourner,
-        ):
-            _boucle()
-        dormir.assert_called_once_with(DELAI_PREMIER_PASSAGE)
-        tourner.assert_called_once_with()
+        texte = (Path(__file__).resolve().parents[1] / "config" / "wsgi.py").read_text(
+            encoding="utf-8"
+        )
+        self.assertNotIn("sync_periodique", texte)
+        self.assertNotIn("Thread", texte)
+        self.assertFalse(any(fil.name == "sync-catalogue-r2" for fil in threading.enumerate()))
 
-    def test_verrou_libre_lance_la_commande_puis_le_relache(self):
-        with (
-            patch("catalog.sync_periodique._prendre_verrou", return_value=True),
-            patch("catalog.sync_periodique._relacher_verrou") as relacher,
-            patch("catalog.sync_periodique.call_command") as commande,
-        ):
-            passer_une_fois()
-        commande.assert_called_once_with("sync_catalog_from_r2")
-        relacher.assert_called_once()
-
-    def test_verrou_tenu_ne_lance_pas(self):
-        with (
-            patch("catalog.sync_periodique._prendre_verrou", return_value=False),
-            patch("catalog.sync_periodique._relacher_verrou") as relacher,
-            patch("catalog.sync_periodique.call_command") as commande,
-        ):
-            passer_une_fois()
-        commande.assert_not_called()
-        relacher.assert_not_called()
-
-    def test_echec_de_commande_relache_le_verrou(self):
-        with (
-            patch("catalog.sync_periodique._prendre_verrou", return_value=True),
-            patch("catalog.sync_periodique._relacher_verrou") as relacher,
-            patch("catalog.sync_periodique.call_command", side_effect=RuntimeError("panne")),
-        ):
-            passer_une_fois()
-        relacher.assert_called_once()
+    def test_render_sync_au_deploiement_sans_cron(self):
+        texte = (Path(__file__).resolve().parents[3] / "render.yaml").read_text(encoding="utf-8")
+        self.assertNotIn("type: cron", texte)
+        self.assertNotIn("bellecopie-sync-r2", texte)
+        self.assertIn(
+            'preDeployCommand: "cd apps/api && python manage.py sync_catalog_from_r2"',
+            texte,
+        )
+        self.assertIn("gunicorn -c config/gunicorn_conf.py", texte)
+        self.assertNotIn("demarrer_sync_periodique", texte)
 
 
 class AliasIdentiteTests(TestCase):
@@ -901,3 +893,94 @@ class AliasIdentiteTests(TestCase):
         self.assertEqual(ExamContext.objects.get(slug=self.SLUG_PHYSA_ANCIEN).cles_copies, [])
         self.assertTrue(ExamContext.objects.filter(slug=self.SLUG_MATHS_ANCIEN).exists())
         self.assertTrue(ExamContext.objects.filter(slug=self.SLUG_PHYSA_ANCIEN).exists())
+
+
+class _ListeR2:
+    def __init__(self, objets: dict[str, tuple[str, str]]):
+        self.objets = objets
+
+    def list_objects_v2(self, **kwargs):
+        prefixe = kwargs["Prefix"]
+        return {
+            "IsTruncated": False,
+            "Contents": [
+                {"Key": cle, "ETag": f'"{etag}"', "LastModified": modifie}
+                for cle, (etag, modifie) in sorted(self.objets.items())
+                if cle.startswith(prefixe)
+            ],
+        }
+
+
+class SyncIncrementaleTests(TestCase):
+    REGLAGES = {
+        "R2_BUCKET": "seau",
+        "R2_ENDPOINT_URL": "https://exemple.r2.cloudflarestorage.com",
+        "R2_ACCESS_KEY_ID": "cle",
+        "R2_SECRET_ACCESS_KEY": "secret",
+    }
+    CLE = "annales/x-ens/mp/maths-a/2024/sujet.md"
+
+    def _lancer(self, client) -> tuple[str, str]:
+        sortie, erreur = StringIO(), StringIO()
+        with (
+            override_settings(**self.REGLAGES),
+            patch(
+                "catalog.management.commands.sync_catalog_from_r2.client_s3",
+                return_value=client,
+            ),
+        ):
+            Command(stdout=sortie, stderr=erreur).handle(dry_run=False)
+        return sortie.getvalue(), erreur.getvalue()
+
+    def _epreuve(self):
+        epreuve = ExamContext.objects.create(
+            concours="X-ENS",
+            filiere="MP",
+            matiere="Maths A",
+            annee=2024,
+            slug="x-ens_mp_maths-a_2024",
+            chemin_sujet_md=self.CLE,
+        )
+        GeneratedCopy.objects.create(
+            epreuve=epreuve,
+            provider="opus",
+            model="m",
+            contenu="c",
+            nature="corrige_brut",
+            meta={
+                "epreuve": {
+                    "concours": "X-ENS",
+                    "filiere": "MP",
+                    "matiere": "Maths A",
+                    "annee": 2024,
+                }
+            },
+        )
+        return epreuve
+
+    def test_second_passage_necrit_rien(self):
+        self._epreuve()
+        client = _ListeR2({self.CLE: ("e1", "2026-01-01T00:00:00")})
+        self._lancer(client)
+        epreuve = ExamContext.objects.get(slug="x-ens_mp_maths-a_2024")
+        self.assertTrue(epreuve.presence["sujet_md"])
+        self.assertFalse(epreuve.presence["sujet_pdf"])
+        avant = epreuve.updated_at
+        with (
+            CaptureQueriesContext(connection) as ctx,
+            patch.object(ExamContext.objects, "all", side_effect=AssertionError("all")),
+        ):
+            sortie, erreur = self._lancer(client)
+        self.assertEqual(erreur, "")
+        self.assertEqual(_ecritures(ctx), [])
+        self.assertIn("corrigé absent de R2", sortie)
+        self.assertIn("[corrige_brut]", sortie)
+        epreuve.refresh_from_db()
+        self.assertEqual(epreuve.updated_at, avant)
+
+    def test_last_modified_declenche_une_ecriture(self):
+        self._epreuve()
+        self._lancer(_ListeR2({self.CLE: ("e1", "2026-01-01T00:00:00")}))
+        with CaptureQueriesContext(connection) as ctx:
+            self._lancer(_ListeR2({self.CLE: ("e1", "2026-02-01T00:00:00")}))
+        self.assertTrue(_ecritures(ctx))

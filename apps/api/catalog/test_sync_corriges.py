@@ -12,8 +12,7 @@ from django.test.utils import CaptureQueriesContext
 
 from catalog.management.commands.sync_catalog_from_r2 import Command
 from catalog.models import ExamContext, GeneratedCopy, NatureCopie
-from catalog.sync_corriges import _CLE_VERROU, cle_corrige, lire_etags, rafraichir_corriges
-from catalog.sync_periodique import _CLE_VERROU as _CLE_VERROU_FIL
+from catalog.sync_corriges import cle_corrige, lire_etags, rafraichir_corriges
 from catalog.sync_r2 import ListeInutilisable
 
 EPREUVE = {"concours": "Mines-Ponts", "filiere": "MP", "matiere": "Maths 2", "annee": 2026}
@@ -76,9 +75,6 @@ class RafraichirCorrigesTests(TestCase):
     def test_cle_recalculee_depuis_l_epreuve(self):
         self.assertEqual(cle_corrige(self.brut), CLE_BRUT)
         self.assertEqual(cle_corrige(self.guide), CLE_GUIDE)
-
-    def test_verrou_distinct_de_celui_du_fil(self):
-        self.assertNotEqual(_CLE_VERROU, _CLE_VERROU_FIL)
 
     def test_parcours_differe_met_a_jour_les_memes_lignes(self):
         with CaptureQueriesContext(connection) as ctx:

@@ -193,6 +193,27 @@ def _rafraichir_corriges(client, bucket: str, *, dry_run: bool = False) -> Bilan
     return bilan
 
 
+def absents(cles: set[str]) -> list[str]:
+    """Corrigés publiés en base dont le Markdown n'est pas dans l'inventaire R2.
+
+    Lecture par paquets. N'écrit rien.
+    """
+    lignes: list[str] = []
+    qs = (
+        GeneratedCopy.objects.filter(nature__in=list(_FICHIER))
+        .select_related("epreuve")
+        .defer("contenu", "analyse")
+        .iterator(chunk_size=64)
+    )
+    for ligne in qs:
+        cle = cle_corrige(ligne)
+        if cle is not None and cle in cles:
+            continue
+        cible = cle or "(clé inconnue)"
+        lignes.append(f"corrigé absent de R2 : {ligne.epreuve.slug} [{ligne.nature}] {cible}")
+    return lignes
+
+
 def decrire(bilan: Bilan) -> list[str]:
     lignes = [f"corrigé mis à jour : {f} [{n}] depuis {c}" for f, n, c in bilan.mis_a_jour]
     lignes += [f"corrigé illisible : {e}" for e in bilan.erreurs]

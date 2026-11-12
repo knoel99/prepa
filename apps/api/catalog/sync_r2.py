@@ -17,7 +17,7 @@ from bellecopie.corpus.index import _slugify
 from bellecopie.corpus.index import slug as slug_epreuve
 from catalog.alias_identite import est_source_alias, identite_canonique
 from catalog.filieres import decouper_liste, est_simple
-from catalog.libelles_registre import libelles_a_corriger, libelles_officiels
+from catalog.libelles_registre import est_segment, libelles_a_corriger, libelles_officiels
 
 _EXT_PUBLIEES = frozenset({"pdf", "md", "markdown"})
 _EXT_MD = frozenset({"md", "markdown"})
@@ -123,8 +123,17 @@ class Plan:
         return bool(self.creations or self.mises_a_jour or self.suppressions)
 
 
-def lire_prefixe(client, bucket: str, prefixe: str) -> set[str]:
-    """Toutes les clés du préfixe. Lève si l'appel échoue ou si la pagination est coupée.
+def _horodatage(valeur) -> str:
+    if valeur is None or valeur == "":
+        return ""
+    iso = getattr(valeur, "isoformat", None)
+    if callable(iso):
+        return iso()
+    return str(valeur)
+
+
+def lire_objets(client, bucket: str, prefixe: str) -> dict[str, tuple[str, str]]:
+    """``{clé: (etag, last_modified)}``. Lève si l'appel échoue ou si la pagination est coupée.
 
     La pagination s'arrête seulement quand une page n'est pas tronquée. Une page
     tronquée sans jeton de suite, un jeton qui se répète, ou le plafond de pages,
@@ -133,7 +142,7 @@ def lire_prefixe(client, bucket: str, prefixe: str) -> set[str]:
     prefixe_s3 = prefixe if prefixe.endswith("/") else f"{prefixe}/"
     jeton = ""
     jetons_vus: set[str] = set()
-    cles: set[str] = set()
+    objets: dict[str, tuple[str, str]] = {}
     for _ in range(_PAGES_MAX):
         kwargs: dict = {"Bucket": bucket, "Prefix": prefixe_s3}
         if jeton:
@@ -148,16 +157,31 @@ def lire_prefixe(client, bucket: str, prefixe: str) -> set[str]:
             if not isinstance(objet, dict):
                 continue
             cle = objet.get("Key") or ""
-            if cle:
-                cles.add(cle)
+            if not cle:
+                continue
+            etag = str(objet.get("ETag") or "").strip('"')
+            objets[cle] = (etag, _horodatage(objet.get("LastModified")))
         if not page.get("IsTruncated"):
-            return cles
+            return objets
         suivant = page.get("NextContinuationToken") or ""
         if not suivant or suivant in jetons_vus:
             raise ListeInutilisable(f"{prefixe_s3} pagination coupée")
         jetons_vus.add(suivant)
         jeton = suivant
     raise ListeInutilisable(f"{prefixe_s3} pagination coupée")
+
+
+def lire_prefixe(client, bucket: str, prefixe: str) -> set[str]:
+    """Toutes les clés du préfixe. Même garde de pagination que ``lire_objets``."""
+    return set(lire_objets(client, bucket, prefixe))
+
+
+def empreinte_objets(objets: dict[str, tuple[str, str]]) -> str:
+    """Empreinte stable d'un inventaire (clé, ETag, LastModified)."""
+    import hashlib
+
+    lignes = [f"{cle}\t{etag}\t{modifie}" for cle, (etag, modifie) in sorted(objets.items())]
+    return hashlib.sha256("\n".join(lignes).encode()).hexdigest()
 
 
 def decouper(cle: str) -> CleHierarchique | None:
@@ -901,9 +925,10 @@ def _peut_supprimer(epreuve) -> bool:
 
     Une fiche qui a encore une URL de banque, une copie en base, ou « demo »
     dans son identité n'est pas une fiche devenue vide : on la garde.
-    Une fiche dont l'identité est exactement les segments du chemin (posée
-    par cette commande, souvent pour un PDF seul) part aussi, une fois sans
-    fichier. Une fiche du manifeste, au libellé affiché, reste.
+    Une fiche dont la filière et la matière sont encore les segments du chemin,
+    et dont le slug est le leur, part aussi une fois sans fichier. Le concours
+    peut déjà être le libellé. Une fiche au libellé affiché pour la filière
+    et la matière reste.
     """
     if "demo" in (epreuve.slug or "").lower() or "demo" in (epreuve.concours or "").lower():
         return False
@@ -913,5 +938,14 @@ def _peut_supprimer(epreuve) -> bool:
         return False
     if cles_stockees(epreuve):
         return True
-    attendu = "_".join((epreuve.concours, epreuve.filiere, epreuve.matiere, str(epreuve.annee)))
+    if not (est_segment(epreuve.filiere) and est_segment(epreuve.matiere)):
+        return False
+    attendu = "_".join(
+        (
+            _slugify(epreuve.concours or ""),
+            epreuve.filiere,
+            epreuve.matiere,
+            str(epreuve.annee),
+        )
+    )
     return epreuve.slug == attendu

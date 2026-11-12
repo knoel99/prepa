@@ -170,12 +170,18 @@ publiées, elles sont gardées en tag `archive/<branche>` puis supprimées. Vers
 jury) ; la précédente, `archive/donnees/corriges-sans-marque`, sert de retour arrière (republier
 ce tag rétablit les corrigés d'avant la révision).
 
-L'API relit R2 toutes les 15 min (`sync_catalog_from_r2`) : les fiches (`annales/`, `copies/`),
-puis le **Markdown des corrigés** (`corriges/<slug>/{brut,guide}.md`). Quand l'ETag d'un objet
-diffère de `meta["r2_etag"]` de la ligne, l'objet est relu, les liens de figures réécrits comme à
-l'ingestion, et `GeneratedCopy.contenu` mis à jour (`catalog/sync_corriges.py`). Republier un
-corrigé sur R2 suffit donc à changer ce que le site affiche, en 15 min au plus. La revue
-(`analyse`) ne part pas sur R2 : seul `ingest_catalog` la met à jour.
+`make pipeline-r2` envoie les blobs puis lance `sync_catalog_from_r2` sur le
+`DATABASE_URL` exporté (Postgres de production). La commande aligne les fiches
+(`annales/`, `copies/`), la colonne `presence`, puis le **Markdown des corrigés**
+(`corriges/<slug>/{brut,guide}.md`). Quand l'ETag d'un objet diffère de
+`meta["r2_etag"]` de la ligne, l'objet est relu, les liens de figures réécrits comme à
+l'ingestion, et `GeneratedCopy.contenu` mis à jour (`catalog/sync_corriges.py`). Un passage
+sans changement d'ETag ni de LastModified n'écrit rien. Le même ordre tourne au
+déploiement de l'API (`preDeployCommand` de `bellecopie-api`), dans un process qui
+se termine avant gunicorn. Il n'y a pas de cron, ni de fil dans le worker. La revue
+(`analyse`) ne part pas sur R2 : seul `ingest_catalog` la met à jour. La commande signale
+aussi les corrigés présents en base et absents du seau. `publication-r2.yml` n'a pas
+la base : la présence est rattrapée par `make pipeline-r2` ou par le déploiement suivant.
 
 ### Copies IA déjà publiées (`nettoyage-marque-r2.yml`)
 

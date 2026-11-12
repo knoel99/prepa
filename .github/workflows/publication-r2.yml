@@ -11,7 +11,8 @@
 # lui qui prime sur celui des tags. Le contenu publié ne doit porter aucune marque :
 # l'étape de vérification échoue sinon (`bellecopie.export.sans_marque`). Les autres
 # familles (annales, copies, programmes) reçoivent des dossiers vides : rien d'autre ne part.
-# L'API relit R2 toutes les 15 min (`sync_catalog_from_r2`) : aucun accès à Postgres ici.
+# Aucun accès à Postgres ici. La colonne presence est alignée par make pipeline-r2
+# (DATABASE_URL de production) ou par le preDeployCommand de bellecopie-api.
 name: Publication R2
 
 on:

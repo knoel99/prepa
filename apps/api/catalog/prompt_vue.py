@@ -4,7 +4,7 @@ Rend de quoi reproduire nos corrigés avec sa propre IA : documents à joindre (
 liens), prompts brut et guidé prêts à copier, et comment nous avons produit ce corrigé.
 Le texte vient de ``bellecopie.generation.prompt_public`` (fonction pure, dérivée des
 prompts du moteur et de ``docs/CORRIGES.md``). Aucune lecture de fichier ni appel IA :
-la base et l'inventaire du store suffisent.
+la base et la colonne ``presence`` suffisent.
 
 Même protection que le reste du catalogue (en-tête ``X-Bellecopie-Front``, posée par
 le middleware) et même ``Cache-Control`` public court.
@@ -25,7 +25,6 @@ from .views import (
     TYPE_RAPPORT,
     ExamContextDetailView,
     _CachePublicMixin,
-    _DocumentsMixin,
     _url_officielle,
     epreuve_par_slug,
 )
@@ -89,7 +88,7 @@ def rapport_precedent(epreuve: ExamContext) -> str | None:
     return _url_officielle(precedente, TYPE_RAPPORT) or None
 
 
-class PromptEpreuveView(_CachePublicMixin, _DocumentsMixin, generics.GenericAPIView):
+class PromptEpreuveView(_CachePublicMixin, generics.GenericAPIView):
     serializer_class = ExamContextListSerializer
     lookup_field = "slug"
 

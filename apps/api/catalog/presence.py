@@ -1,8 +1,8 @@
-"""Présence des PDF et Markdown d'une épreuve dans le store (disque ou R2).
+"""Drapeaux de fichiers d'une épreuve, calculés sur un ensemble de clés.
 
-Les drapeaux du catalogue ne sont pas des colonnes : ils décrivent des clés
-canoniques (`annales/<slug>/sujet.md`, `copies/<slug>.pdf`, …). Un inventaire
-par préfixe, mis en cache, évite un HEAD par épreuve.
+Une colonne ``presence`` déjà écrite par la synchro est lue telle quelle.
+Une colonne nulle (jamais synchronisée) retombe sur l'inventaire du store,
+pour ne pas afficher tous les fichiers comme absents avant le premier passage.
 """
 
 from __future__ import annotations
@@ -42,6 +42,19 @@ class PresenceDocuments:
     sujet_tex: bool = False
 
 
+def dicter_presence(doc: PresenceDocuments) -> dict[str, bool]:
+    """Forme stockée en base, une clé par drapeau."""
+    return {cle: bool(getattr(doc, cle)) for cle in PresenceDocuments.__dataclass_fields__}
+
+
+def lire_presence(brut) -> PresenceDocuments:
+    """Colonne JSON déjà écrite. Les clés absentes valent faux."""
+    data = brut if isinstance(brut, dict) else {}
+    return PresenceDocuments(
+        **{cle: bool(data.get(cle)) for cle in PresenceDocuments.__dataclass_fields__}
+    )
+
+
 def _cle_cache() -> str:
     if settings.DOCUMENT_STORAGE == "r2":
         return f"catalog.documents.r2.{settings.R2_BUCKET}"
@@ -49,9 +62,10 @@ def _cle_cache() -> str:
 
 
 def cles_publiees() -> frozenset[str]:
-    """Clés `annales/`, `copies/` et `corriges/` du store.
+    """Clés ``annales/``, ``copies/`` et ``corriges/`` du store.
 
-    Ensemble vide si le stockage est en panne.
+    Utilisé seulement tant qu'une ligne n'a pas de ``presence``. Ensemble vide
+    si le stockage est en panne.
     """
     cle = _cle_cache()
     trouve = cache.get(cle)
@@ -70,6 +84,52 @@ def cles_publiees() -> frozenset[str]:
     resultat = frozenset(cles)
     cache.set(cle, resultat, _CACHE_SUCCES)
     return resultat
+
+
+def aligner_presence(cles: frozenset[str], *, seulement_vides: bool = False) -> int:
+    """Écrit les drapeaux qui diffèrent. Ne charge pas toutes les lignes d'un coup.
+
+    ``seulement_vides`` ne regarde que les lignes jamais alignées (colonne nulle).
+    """
+    from catalog.cles import segments_epreuve
+    from catalog.models import ExamContext
+
+    qs = ExamContext.objects.only(
+        "id",
+        "slug",
+        "concours",
+        "filiere",
+        "matiere",
+        "annee",
+        "cles_copies",
+        "cles_annales",
+        "presence",
+    )
+    if seulement_vides:
+        qs = qs.filter(presence__isnull=True)
+    ecrits = 0
+    for epreuve in qs.iterator(chunk_size=200):
+        voulu = dicter_presence(
+            presence_pour(
+                epreuve.slug,
+                cles,
+                segments=segments_epreuve(
+                    epreuve.concours, epreuve.filiere, epreuve.matiere, epreuve.annee
+                ),
+                cles_copies=list(epreuve.cles_copies or []),
+                cles_annales=list(epreuve.cles_annales or []),
+            )
+        )
+        actuel = (
+            dicter_presence(lire_presence(epreuve.presence))
+            if epreuve.presence is not None
+            else None
+        )
+        if actuel == voulu:
+            continue
+        ExamContext.objects.filter(pk=epreuve.pk).update(presence=voulu)
+        ecrits += 1
+    return ecrits
 
 
 def _present(cles: frozenset[str], *candidats: str) -> bool:

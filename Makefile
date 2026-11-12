@@ -231,10 +231,14 @@ pipeline: venv
 
 # À lancer sur la machine qui a le corpus (WSL), avec DATABASE_URL (Postgres
 # externe Render) et R2_* exportés. Pas sur le service Render.
+# sync_catalog_from_r2 aligne la colonne presence sur le seau qui vient d'être
+# rempli. Sans DATABASE_URL de production, le site ne voit pas cet envoi avant
+# le preDeployCommand du prochain déploiement de l'API.
 .PHONY: pipeline-r2
 pipeline-r2: pipeline
 	(cd $(API_DIR) && $(PYTHON) manage.py sync_docs_to_r2 --canonique)
-	@echo "✅ Documents envoyés vers R2 (clés annales/<slug>/, copies/<slug>, programmes/)."
+	(cd $(API_DIR) && $(PYTHON) manage.py sync_catalog_from_r2)
+	@echo "✅ Documents envoyés vers R2 et présence alignée en base."
 
 .PHONY: api-collectstatic
 api-collectstatic: venv

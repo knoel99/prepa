@@ -139,11 +139,19 @@ Render (voir [`PIPELINE.md`](PIPELINE.md) et [`LOCAL-DOCS-R2.md`](LOCAL-DOCS-R2.
 ```bash
 export DATABASE_URL='…'   # URL externe du Postgres Render
 export R2_BUCKET_NAME='…' R2_ENDPOINT='…' R2_ACCESS_KEY_ID='…' R2_SECRET_ACCESS_KEY='…'
-make pipeline-r2          # base (métadonnées + Markdown) + blobs R2
+make pipeline-r2          # base, blobs R2, puis sync_catalog_from_r2
 ```
 
+`make pipeline-r2` envoie les fichiers puis lance `python manage.py sync_catalog_from_r2`
+sur ce `DATABASE_URL`. C'est ce passage qui remplit la colonne `presence`. Le
+workflow GitHub `publication-r2.yml` n'a pas la base (`DATABASE_URL` vide) : il
+ne met pas `presence` à jour. Le `preDeployCommand` de `bellecopie-api` relance
+la même commande à chaque déploiement, avant gunicorn, et rattrape cet écart.
+
 Le build Render lance seulement `migrate` et `ingest_annales` (URL du manifeste).
-Avec `DOCUMENT_STORAGE=r2`, l'API **lit** le bucket ; elle n'y écrit pas.
+Avec `DOCUMENT_STORAGE=r2`, l'API **lit** le bucket ; elle n'y écrit pas. Une
+ligne dont `presence` est encore nulle relit l'inventaire du store, comme avant
+la migration. Dès que la synchro a écrit la colonne, les vues ne listent plus R2.
 
 ## Vérifier localement avant de pousser
 

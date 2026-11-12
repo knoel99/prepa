@@ -149,7 +149,17 @@ class DrapeauxExportsTests(AvecFront, TestCase):
     @classmethod
     def setUpTestData(cls):
         cls.ep = ExamContext.objects.create(
-            concours="X-ENS", filiere="MP", matiere="Maths A", annee=2022, slug="x-ens_mp_a_2022"
+            concours="X-ENS",
+            filiere="MP",
+            matiere="Maths A",
+            annee=2022,
+            slug="x-ens_mp_a_2022",
+            presence={
+                "corrige_brut_pdf": True,
+                "corrige_brut_tex": True,
+                "corrige_guide_pdf": True,
+                "corrige_guide_tex": False,
+            },
         )
         cls.autre = ExamContext.objects.create(
             concours="X-ENS", filiere="MP", matiere="Maths B", annee=2022, slug="x_mp_b_2022"

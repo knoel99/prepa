@@ -8,7 +8,7 @@ from .cles import assembler, cle_pdf_fiche, segments_epreuve
 from .corpus_v1 import urls_officielles
 from .markdown_fiche import lire_markdown
 from .models import NATURES_CORRIGE, ExamContext, GeneratedCopy, NatureCopie
-from .presence import PresenceDocuments, cles_publiees, presence_pour
+from .presence import PresenceDocuments, cles_publiees, lire_presence, presence_pour
 
 
 class _VarianteListeSerializer(serializers.Serializer):
@@ -66,8 +66,9 @@ class CopieDetailSerializer(serializers.ModelSerializer):
 
 class ExamContextListSerializer(serializers.ModelSerializer):
     """Ligne du catalogue. Lit les annotations posées par les vues (`views._annoter`) —
-    aucune requête par ligne (pas de N+1). Les drapeaux de fichiers lisent l'inventaire
-    du store passé dans le contexte (`cles_documents`), pas une colonne."""
+    aucune requête par ligne (pas de N+1). Les drapeaux de fichiers lisent la colonne
+    `presence` une fois la synchro passée. Une colonne nulle relit l'inventaire du
+    store, une seule fois pour la requête."""
 
     nb_copies = serializers.SerializerMethodField()
     has_corrige = serializers.SerializerMethodField()
@@ -119,6 +120,8 @@ class ExamContextListSerializer(serializers.ModelSerializer):
         )
 
     def _presence(self, obj: ExamContext) -> PresenceDocuments:
+        if obj.presence is not None:
+            return lire_presence(obj.presence)
         memo = self.context.setdefault("_presences", {})
         if obj.pk not in memo:
             cles = self.context.get("cles_documents")
@@ -208,8 +211,7 @@ class ExamContextListSerializer(serializers.ModelSerializer):
     def get_has_copie_pdf(self, obj: ExamContext) -> bool:
         return self._presence(obj).copie_pdf
 
-    # Exports du corrigé (PDF, source LaTeX) : clés exactes `corriges/<slug>/<mode>.<ext>`
-    # dans l'inventaire du store, comme les autres drapeaux de fichiers (pas de N+1).
+    # Exports du corrigé (PDF, source LaTeX) : drapeaux de la colonne `presence`.
     @extend_schema_field(serializers.BooleanField())
     def get_has_corrige_brut_pdf(self, obj: ExamContext) -> bool:
         return self._presence(obj).corrige_brut_pdf
@@ -226,7 +228,7 @@ class ExamContextListSerializer(serializers.ModelSerializer):
     def get_has_corrige_guide_tex(self, obj: ExamContext) -> bool:
         return self._presence(obj).corrige_guide_tex
 
-    # Source LaTeX du sujet (`annales/<slug>/sujet.tex`), même inventaire du store.
+    # Source LaTeX du sujet (`annales/<slug>/sujet.tex`), même colonne `presence`.
     @extend_schema_field(serializers.BooleanField())
     def get_has_sujet_tex(self, obj: ExamContext) -> bool:
         return self._presence(obj).sujet_tex
