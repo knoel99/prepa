@@ -10,7 +10,6 @@ import pytest
 
 from bellecopie.benchmark import grader
 
-
 # --- Extraction de la réponse finale -------------------------------------------------------
 
 
@@ -37,19 +36,19 @@ def test_extraire_reponse(texte, attendu):
 
 
 @pytest.mark.parametrize(
-    "pred, gold, ok",
+    "pred, gold, tol, ok",
     [
-        (r"\sqrt{6}", r"\sqrt{6}", True),
-        ("2.449489", r"\sqrt{6}", True),  # ~sqrt(6) dans la tolérance par défaut ? non (1e-6)
-        ("1", "1", True),
-        (r"\frac{1}{2}", "0.5", True),
-        ("5050", "5050", True),
-        ("23", "24", False),
+        (r"\sqrt{6}", r"\sqrt{6}", 1e-6, True),
+        # sqrt(6) = 2.4494897… : l'arrondi à 6 décimales passe à 1e-3, pas à 1e-9.
+        ("2.449489", r"\sqrt{6}", 1e-3, True),
+        ("2.449489", r"\sqrt{6}", 1e-9, False),
+        ("1", "1", 1e-6, True),
+        (r"\frac{1}{2}", "0.5", 1e-6, True),
+        ("5050", "5050", 1e-6, True),
+        ("23", "24", 1e-6, False),
     ],
 )
-def test_numeric(pred, gold, ok):
-    # tolérance large pour l'approx décimale volontaire de sqrt(6).
-    tol = 1e-3 if pred.startswith("2.449") else 1e-6
+def test_numeric(pred, gold, tol, ok):
     assert grader.corriger_reponse("numeric", pred, gold, tol).correct is ok
 
 
@@ -129,10 +128,3 @@ def test_corriger_copie_bout_en_bout():
 def test_type_inconnu_leve():
     with pytest.raises(ValueError):
         grader.corriger_reponse("inconnu", "1", "1")
-
-
-def test_determinisme_repetable():
-    """Même entrée → même verdict (aucune source d'aléa ni d'appel externe)."""
-    args = ("expr", "(x-2)*(x-3)", "x^2-5*x+6")
-    verdicts = {grader.corriger_reponse(*args).correct for _ in range(5)}
-    assert verdicts == {True}

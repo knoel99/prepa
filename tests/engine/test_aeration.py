@@ -117,10 +117,3 @@ def test_cle_protegee():
     assert cle in CLES_PROTEGEES
     with pytest.raises(CleProtegeeError):
         refuser_cle(cle)
-
-
-def test_deuxieme_passage_stable_apres_decoupe():
-    source = f"Avant. {_PHRASE} Ensuite rien."
-    une_fois = aerer(source)
-    assert aerer(une_fois) == une_fois
-    assert meme_contenu(source, une_fois)

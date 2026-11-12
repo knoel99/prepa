@@ -84,4 +84,6 @@ def test_cli_ecrit_sans_ecraser_les_annales(tmp_path, monkeypatch):
     copies = list(tmp_path.glob("copie_sujet_*.md"))
     assert len(copies) == 1
     assert copies[0].read_text(encoding="utf-8") == "Solution"
-    assert not (tmp_path / "annales").exists()
+    # Tout ce qui est écrit reste à plat dans le dossier des sujets générés :
+    # aucun fichier ne part vers un sous-dossier (annales, sources).
+    assert all(p.parent == tmp_path and p.is_file() for p in tmp_path.rglob("*"))
