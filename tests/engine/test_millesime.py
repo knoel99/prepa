@@ -92,3 +92,20 @@ def test_psi_et_ecg_recoivent_leurs_propres_fichiers(corpus):
         "programme_ecg1_maths-approfondies_2021",
         "programme_ecg2_maths-approfondies_2021",
     ]
+
+
+def test_document_deux_annees_injecte_une_seule_fois(corpus):
+    """SII PTSI-PT : même PDF sous deux noms, deux .md d'OCR légèrement différents."""
+    _programmes(corpus, "programme_ptsi_si_2021", "programme_pt_si_2021")
+    for nom in ("programme_ptsi_si_2021", "programme_pt_si_2021"):
+        (corpus / f"{nom}.pdf").write_bytes(b"%PDF-1.7 SII PTSI-PT")
+    si = [p.stem for p in millesime.programme_pour_annee(2026, "Sciences industrielles", "PT")]
+    assert si == ["programme_ptsi_si_2021"]
+
+
+def test_documents_distincts_conserves(corpus):
+    _programmes(corpus, "programme_ptsi_si_2021", "programme_pt_si_2021")
+    (corpus / "programme_ptsi_si_2021.pdf").write_bytes(b"%PDF-1.7 PTSI")
+    (corpus / "programme_pt_si_2021.pdf").write_bytes(b"%PDF-1.7 PT")
+    si = [p.stem for p in millesime.programme_pour_annee(2026, "Sciences industrielles", "PT")]
+    assert si == ["programme_ptsi_si_2021", "programme_pt_si_2021"]
