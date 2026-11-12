@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import { origineApi } from "@/lib/origine";
+import { cibleApi } from "@/lib/origineApi";
 import { poserSecretFront } from "@/lib/secretFront";
 
 /**
@@ -32,7 +32,7 @@ export function proxy(request: NextRequest) {
   }
 
   if (estApi(pathname)) {
-    const destination = new URL(`${pathname}${search}`, origineApi());
+    const destination = cibleApi(`${pathname}${search}`);
     if (!estCatalogue(pathname)) {
       return NextResponse.rewrite(destination);
     }
