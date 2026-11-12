@@ -71,6 +71,18 @@ class FicheMarkdownTests(AvecFront, TestCase):
         self.assertNotIn(b"signed.example", reponse.content)
         return reponse, reponse.json()
 
+    def _markdown(self, slug: str, role: str):
+        return self.client.get(f"/api/catalog/epreuves/{slug}/{role}/markdown")
+
+    def _assert_corps_hors_detail(self, slug: str, role: str, texte: str, detail: dict) -> None:
+        for champ in ("sujet_markdown", "rapport_markdown", "copie_markdown"):
+            self.assertNotIn(champ, detail)
+        route = self._markdown(slug, role)
+        self.assertEqual(route.status_code, 200, route.content)
+        self.assertEqual(route["Content-Type"], "text/markdown; charset=utf-8")
+        self.assertEqual(route.content.decode(), texte)
+        self.assertNotIn(SECRET.encode(), route.content)
+
     def test_corps_markdown_selon_le_chemin_stocke(self):
         """Le texte affiché par la fiche est celui du chemin, ou rien."""
         page = Path(__file__).resolve().parents[3] / "apps/web/src/app/epreuves/[slug]/page.tsx"
@@ -84,7 +96,8 @@ class FicheMarkdownTests(AvecFront, TestCase):
         affichage = (
             Path(__file__).resolve().parents[3] / "apps/web/src/lib/affichageFiche.ts"
         ).read_text(encoding="utf-8")
-        self.assertIn("ep.sujet_markdown", source)
+        self.assertIn("lireMarkdownFiche", source)
+        self.assertNotIn("ep.sujet_markdown", source)
         self.assertNotIn("markdownStocke", source)
         self.assertNotIn("annales/${ep.slug}/sujet.md", source)
         self.assertNotIn("annales/${slug}/sujet.md", onglets)
@@ -105,11 +118,11 @@ class FicheMarkdownTests(AvecFront, TestCase):
             with patch("catalog.document_store.client_s3") as fabrique:
                 _reponse, detail = self._detail(slug)
             fabrique.assert_not_called()
-            self.assertEqual(detail["sujet_markdown"], PHRASE_LOCALE + "\n")
-            self.assertNotIn(PHRASE_VOISINE, detail["sujet_markdown"])
+            self._assert_corps_hors_detail(slug, "sujet", PHRASE_LOCALE + "\n", detail)
+            self.assertNotIn(PHRASE_VOISINE.encode(), self._markdown(slug, "sujet").content)
             self.assertTrue(detail["has_sujet_pdf"])
-            self.assertIsNone(detail["rapport_markdown"])
-            self.assertIsNone(detail["copie_markdown"])
+            self.assertEqual(self._markdown(slug, "rapport").status_code, 404)
+            self.assertEqual(self._markdown(slug, "copie").status_code, 404)
 
         with self.subTest("r2"):
             slug = "fiche-md-r2"
@@ -128,9 +141,9 @@ class FicheMarkdownTests(AvecFront, TestCase):
             client.get_object.side_effect = get_object
             with patch("catalog.document_store.client_s3", return_value=client):
                 _reponse, detail = self._detail(slug)
+                self._assert_corps_hors_detail(slug, "sujet", PHRASE_R2 + "\n", detail)
+                self.assertNotIn(PHRASE_VOISINE.encode(), self._markdown(slug, "sujet").content)
             client.generate_presigned_url.assert_not_called()
-            self.assertEqual(detail["sujet_markdown"], PHRASE_R2 + "\n")
-            self.assertNotIn(PHRASE_VOISINE, detail["sujet_markdown"])
             self.assertTrue(detail["has_sujet_pdf"])
 
         with self.subTest("sans chemin"):
@@ -143,9 +156,12 @@ class FicheMarkdownTests(AvecFront, TestCase):
             with patch("catalog.document_store.client_s3") as fabrique:
                 reponse, detail = self._detail(slug)
             fabrique.assert_not_called()
-            self.assertIsNone(detail["sujet_markdown"])
-            self.assertIsNone(detail["rapport_markdown"])
-            self.assertIsNone(detail["copie_markdown"])
+            self.assertNotIn("sujet_markdown", detail)
+            self.assertNotIn("rapport_markdown", detail)
+            self.assertNotIn("copie_markdown", detail)
+            self.assertEqual(self._markdown(slug, "sujet").status_code, 404)
+            self.assertEqual(self._markdown(slug, "rapport").status_code, 404)
+            self.assertEqual(self._markdown(slug, "copie").status_code, 404)
             self.assertNotIn(PHRASE_VOISINE, reponse.content.decode())
             self.assertTrue(detail["has_sujet_pdf"])
             self.assertEqual(reponse.status_code, 200)
@@ -170,9 +186,11 @@ class FicheMarkdownTests(AvecFront, TestCase):
             )
             with patch("catalog.document_store.client_s3", return_value=client):
                 reponse, detail = self._detail(slug)
+                route = self._markdown(slug, "sujet")
             client.generate_presigned_url.assert_not_called()
             self.assertEqual(reponse.status_code, 200)
-            self.assertIsNone(detail["sujet_markdown"])
+            self.assertNotIn("sujet_markdown", detail)
+            self.assertEqual(route.status_code, 404)
             self.assertTrue(detail["has_sujet_pdf"])
 
         with self.subTest("fichier illisible"):
@@ -186,6 +204,7 @@ class FicheMarkdownTests(AvecFront, TestCase):
                 reponse, detail = self._detail(slug)
             fabrique.assert_not_called()
             self.assertEqual(reponse.status_code, 200)
-            self.assertIsNone(detail["sujet_markdown"])
+            self.assertNotIn("sujet_markdown", detail)
+            self.assertEqual(self._markdown(slug, "sujet").status_code, 404)
             self.assertTrue(detail["has_sujet_pdf"])
             self.assertNotIn(b"\xff\xfe", reponse.content)

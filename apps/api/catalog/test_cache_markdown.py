@@ -156,12 +156,14 @@ class LectureR2CacheeTests(TestCase):
         client = self._client_r2()
         http = ClientFront()
         with patch("catalog.document_store.client_s3", return_value=client):
-            premiere = http.get("/api/catalog/epreuves/cache-md/")
-            seconde = http.get("/api/catalog/epreuves/cache-md/")
+            premiere = http.get("/api/catalog/epreuves/cache-md/sujet/markdown")
+            seconde = http.get("/api/catalog/epreuves/cache-md/sujet/markdown")
+            detail = http.get("/api/catalog/epreuves/cache-md/")
         self.assertEqual(premiere.status_code, 200)
         self.assertEqual(seconde.status_code, 200)
-        self.assertEqual(premiere.json()["sujet_markdown"], PHRASE + "\n")
-        self.assertEqual(seconde.json()["sujet_markdown"], PHRASE + "\n")
+        self.assertEqual(premiere.content.decode(), PHRASE + "\n")
+        self.assertEqual(seconde.content.decode(), PHRASE + "\n")
+        self.assertNotIn("sujet_markdown", detail.json())
         self.assertEqual(client.get_object.call_count, 1)
         self.assertNotIn(SECRET.encode(), premiere.content)
 

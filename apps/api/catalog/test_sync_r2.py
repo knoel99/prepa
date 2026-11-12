@@ -734,7 +734,9 @@ class SyncCatalogTests(TestCase):
 
 class SyncPeriodiqueTests(TestCase):
     def test_pas_de_fil_hors_gunicorn(self):
-        # Premier passage avant le suivant, sinon deux synchros se chevauchent au démarrage.
+        # Le premier passage attend que le worker ait fini de démarrer (mémoire, /healthz),
+        # et vient avant le suivant, sinon deux synchros se chevauchent.
+        self.assertGreaterEqual(DELAI_PREMIER_PASSAGE, 3 * 60)
         self.assertLess(DELAI_PREMIER_PASSAGE, INTERVALLE_SECONDES)
         self.assertFalse(est_processus_web())
         self.assertFalse(_prendre_verrou())

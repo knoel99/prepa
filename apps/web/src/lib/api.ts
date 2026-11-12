@@ -178,6 +178,27 @@ export function hrefDocument(cle: string): string {
   return `/api/catalog/documents/${cle}`;
 }
 
+export type RoleMarkdown = "sujet" | "rapport" | "copie";
+
+export const lireMarkdownFiche = cache(async (slug: string, role: RoleMarkdown): Promise<string | null> => {
+  const r = await fetchAvecReprise(
+    `${baseUrl()}/catalog/epreuves/${encodeURIComponent(slug)}/${role}/markdown`,
+    { headers: entetesCatalogue(), next: { revalidate: 60 } },
+    { delaiMs: DELAI_API_MS },
+  );
+  if (r.status === 404) return null;
+  if (!r.ok) {
+    let body: ApiError = {};
+    try {
+      body = await r.json();
+    } catch {
+      body = { detail: r.statusText };
+    }
+    throw new ApiException(r.status, body);
+  }
+  return r.text();
+});
+
 export { ApiException };
 
 /** Onglet « Prompt » : documents à joindre et prompts brut / guidé (même cache que la fiche). */

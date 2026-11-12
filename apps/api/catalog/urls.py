@@ -8,6 +8,7 @@ from .validation_vues import ValidationCopieView, ValidationsEpreuveView
 from .views import (
     ExamContextDetailView,
     ExamContextListView,
+    copie_markdown,
     rapport_markdown,
     rapport_pdf,
     sujet_markdown,
@@ -37,6 +38,7 @@ urlpatterns = [
     path("epreuves/<slug:slug>/rapport", rapport_pdf, name="epreuve-rapport"),
     path("epreuves/<slug:slug>/sujet/markdown", sujet_markdown, name="epreuve-sujet-md"),
     path("epreuves/<slug:slug>/rapport/markdown", rapport_markdown, name="epreuve-rapport-md"),
+    path("epreuves/<slug:slug>/copie/markdown", copie_markdown, name="epreuve-copie-md"),
     # Contenu fichier (PDF stream ou redirect R2, Markdown texte/JSON). Pas de slash
     # final : même raison que sujet/rapport (proxy Next qui retire le /).
     path("documents/<path:cle>", document_contenu, name="document"),
