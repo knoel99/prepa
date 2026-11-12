@@ -98,6 +98,15 @@ Deux familles de fournisseurs derrière le même contrat `Provider` (`llm/base.p
 ### Millésimes (réforme 2021)
 Programme **2013** pour les sessions ≤ `config.MILLESIME_BASCULE` (2022), **2021** au-delà. `corpus.millesime.programme_pour_annee()` choisit automatiquement, avec repli sur 2013 si le 2021 manque.
 
+## Fusion des PR et branches (sessions Claude)
+
+Une session Claude **peut fusionner ses propres PR**, sans demander de confirmation, aux conditions suivantes :
+- la PR est à jour avec `master` ;
+- la CI concernée est verte (ou ne s'applique pas, comme pour une PR de documentation filtrée par chemins) ;
+- les vérifications locales demandées par la tâche sont passées.
+
+La fusion se fait en **squash**, puis on supprime la branche distante si le proxy git l'autorise. Sinon, la branche à supprimer figure dans le rapport final. Une session ne fusionne jamais une PR à la CI rouge, ni la PR d'une autre session sans l'accord du propriétaire. Les **branches de données** (`donnees/*`) ne sont jamais fusionnées dans `master` : une fois la branche publiée et vérifiée, on la garde en tag `archive/<branche>`, puis on la supprime (`docs/PIPELINE.md`). Cette règle remplace la consigne « n'ouvre que des PR, ne fusionne jamais » des anciens prompts.
+
 ## Données et versionnement
 `data/sources/` = entrées (`annales/` sujets+rapports, `programmes/`, `capacity/`) ; `data/generated/` = sorties (`copies/`, `subjects/`, `evaluations/`, `charts/`). Les **PDF d'annales et les sorties générées ne sont pas versionnés** (`.gitignore`) — sur une branche `donnees/*`, un nouveau corrigé est donc ignoré en silence : `scripts/verifier_corriges.py` le signale, `make donnees-add` fait le `git add -f` (`docs/PIPELINE.md`) ; les programmes officiels (publics), les README, et la doctrine (`docs/BAREME.md`, `docs/BILAN.md`) le sont. État détaillé du corpus : `INVENTAIRE.md`. Plan d'extension des banques (ingénieurs manquants, écoles de commerce, autres concours) : `docs/PLAN-BANQUES.md`. Ses rôles récurrents (collecte, vérification des URL, programmes, relecture) sont des fiches neutres dans `agents/`, valables pour tout fournisseur d'IA ; `.claude/agents/` en est généré par `scripts/generer_agents.py` (test de synchronisation dans `pytest`). `AGENTS.md` renvoie les autres agents vers ce fichier. Revue des corrigés 2026 (défauts confirmés, écarts aux attentes du jury) : `docs/AUDIT-2026.md` ; le détail question par question reste hors dépôt sous `data/generated/evaluations/evaluation_audit_*_2026.md`.
 
