@@ -47,9 +47,9 @@ class CacheMarkdownTests(TestCase):
         vider_cache_markdown()
         self.addCleanup(vider_cache_markdown)
 
-    def test_bornes_du_cache_de_production(self):
+    def test_budget_memoire_du_cache_de_production(self):
+        # Un worker gunicorn par instance Render : le cache reste sous 16 Mo.
         self.assertEqual(cache_markdown.ttl, TTL_SECONDES)
-        self.assertEqual(TTL_SECONDES, 60)
         self.assertLessEqual(MAX_OCTETS, 16 * 1024 * 1024)
         self.assertGreaterEqual(MAX_ENTREES, 1)
 

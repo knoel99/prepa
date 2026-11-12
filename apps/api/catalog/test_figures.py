@@ -179,7 +179,9 @@ class RouteFigureTests(AvecFront, TestCase):
         r = self.client.get(
             self._url(COMPOSITE, "q12-circuit-rlc.svg"), HTTP_X_BELLECOPIE_FRONT="faux"
         )
-        self.assertIn(r.status_code, (401, 403, 404))
+        # Refus explicite, avant toute lecture : ni 404 (qui sonderait l'existence), ni SVG.
+        self.assertEqual(r.status_code, 403)
+        self.assertNotIn(b"<svg", r.content)
 
     def test_figure_de_demo_sans_store(self):
         r = self.client.get(self._url(SLUG_DEMO, f"{NOM_DEMO}.svg"))

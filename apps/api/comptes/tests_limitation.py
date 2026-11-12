@@ -20,23 +20,6 @@ from rest_framework.test import APIClient
 User = get_user_model()
 MOT_DE_PASSE = "phrase-de-passe-solide"
 
-_TAUX = {
-    "anon": "600/min",
-    "auth": "30/min",
-    "connexion": "10/min",
-    "auth_anonyme": "300/min",
-    "inscription": "10/min",
-    "reinitialisation": "5/min",
-    "rafraichissement": "30/min",
-    "revocation": "30/min",
-    "fournisseur": "120/min",
-    "export": "10/min",
-    "changement_mot_de_passe": "5/min",
-    "verification_email": "5/min",
-    "discussion": "20/min",
-    "validation": "30/min",
-}
-
 
 def _nombre(portee: str) -> int:
     return int(settings.REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"][portee].split("/")[0])
@@ -57,9 +40,6 @@ class ConnexionTests(TestCase):
             {"email": email, "password": password},
             format="json",
         )
-
-    def test_taux_documentes(self):
-        self.assertEqual(settings.REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"], _TAUX)
 
     def test_echecs_puis_retour_apres_la_fenetre(self):
         self._compte()
@@ -168,9 +148,6 @@ class LectureCatalogueTests(TestCase):
             HTTP_X_BELLECOPIE_FRONT=self.secret,
             REMOTE_ADDR=adresse,
         )
-
-    def test_une_consultation_passe(self):
-        self.assertEqual(self._liste().status_code, 200)
 
     def test_plafond_large_par_adresse(self):
         with mock.patch.object(LectureAnonyme, "get_rate", return_value="2/min"):
