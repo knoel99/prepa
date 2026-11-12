@@ -23,6 +23,7 @@ quelle. La revue (``analyse``) ne part pas sur R2 : elle n'est pas touchée.
 from __future__ import annotations
 
 import logging
+import threading
 from collections import defaultdict
 from dataclasses import dataclass, field
 
@@ -37,6 +38,8 @@ logger = logging.getLogger(__name__)
 PREFIXE = "corriges/"
 _PAGES_MAX = 10_000
 _FICHIER = {NatureCopie.CORRIGE_BRUT: "brut.md", NatureCopie.CORRIGE_GUIDE: "guide.md"}
+_CLE_VERROU = (7482, 1082)
+_verrou = threading.Lock()
 
 
 @dataclass
@@ -101,12 +104,52 @@ def _lire(client, bucket: str, cle: str) -> str:
     return objet["Body"].read().decode("utf-8")
 
 
+def _prendre_verrou() -> bool:
+    from django.db import connection
+
+    if connection.vendor != "postgresql":
+        return True
+    with connection.cursor() as curseur:
+        curseur.execute("SELECT pg_try_advisory_lock(%s, %s)", list(_CLE_VERROU))
+        (pris,) = curseur.fetchone()
+    return bool(pris)
+
+
+def _relacher_verrou() -> None:
+    from django.db import connection
+
+    if connection.vendor != "postgresql":
+        return
+    with connection.cursor() as curseur:
+        curseur.execute("SELECT pg_advisory_unlock(%s, %s)", list(_CLE_VERROU))
+
+
+def _oublier_contenu(ligne: GeneratedCopy) -> None:
+    ligne.__dict__.pop("contenu", None)
+
+
 def rafraichir_corriges(client, bucket: str, *, dry_run: bool = False) -> Bilan:
     """Aligne ``contenu`` des corrigés sur R2 quand l'ETag a changé (voir le module)."""
+    with _verrou:
+        if not _prendre_verrou():
+            logger.info("rafraîchissement des corrigés déjà en cours")
+            return Bilan()
+        try:
+            return _rafraichir_corriges(client, bucket, dry_run=dry_run)
+        finally:
+            _relacher_verrou()
+
+
+def _rafraichir_corriges(client, bucket: str, *, dry_run: bool = False) -> Bilan:
     etags = lire_etags(client, bucket)
     bilan = Bilan()
     par_cle: dict[str, list[GeneratedCopy]] = defaultdict(list)
-    lignes = GeneratedCopy.objects.filter(nature__in=list(_FICHIER)).select_related("epreuve")
+    lignes = (
+        GeneratedCopy.objects.filter(nature__in=list(_FICHIER))
+        .select_related("epreuve")
+        .defer("contenu", "analyse")
+        .iterator(chunk_size=64)
+    )
     for ligne in lignes:
         cle = cle_corrige(ligne)
         if cle and cle in etags:
@@ -116,6 +159,7 @@ def rafraichir_corriges(client, bucket: str, *, dry_run: bool = False) -> Bilan:
 
     for cle in sorted(par_cle):
         etag = etags[cle]
+        texte = ""
         try:
             texte = _lire(client, bucket, cle)
         except Exception as exc:  # une lecture ratée ne bloque pas les autres
@@ -134,16 +178,18 @@ def rafraichir_corriges(client, bucket: str, *, dry_run: bool = False) -> Bilan:
                 bilan.mis_a_jour.append((ligne.epreuve.slug, ligne.nature, cle))
             else:
                 bilan.etags_seuls += 1
-            if dry_run:
-                continue
-            meta["r2_etag"] = etag
-            ligne.meta = meta
-            champs = ["meta"]
-            if change:
-                ligne.contenu = contenu
-                champs.append("contenu")
-            with transaction.atomic():
-                ligne.save(update_fields=champs)
+            if not dry_run:
+                meta["r2_etag"] = etag
+                ligne.meta = meta
+                champs = ["meta"]
+                if change:
+                    ligne.contenu = contenu
+                    champs.append("contenu")
+                with transaction.atomic():
+                    ligne.save(update_fields=champs)
+            _oublier_contenu(ligne)
+        texte = ""
+        par_cle[cle].clear()
     return bilan
 
 

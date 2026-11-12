@@ -753,7 +753,7 @@ class SyncCatalogTests(TestCase):
 class SyncPeriodiqueTests(TestCase):
     def test_intervalle_et_pas_de_fil_hors_gunicorn(self):
         self.assertEqual(INTERVALLE_SECONDES, 15 * 60)
-        self.assertGreaterEqual(DELAI_PREMIER_PASSAGE, 10)
+        self.assertGreaterEqual(DELAI_PREMIER_PASSAGE, 3 * 60)
         self.assertLess(DELAI_PREMIER_PASSAGE, INTERVALLE_SECONDES)
         self.assertFalse(est_processus_web())
         self.assertFalse(_prendre_verrou())

@@ -255,24 +255,19 @@ class ExamContextListSerializer(serializers.ModelSerializer):
 class ExamContextDetailSerializer(ExamContextListSerializer):
     """Détail d'une épreuve avec ses copies publiées (contenu inclus, gratuit).
 
-    Le corps Markdown vient du chemin stocké sur la ligne (`chemin_*_md`), lu
-    côté serveur. La liste du catalogue ne porte pas ces champs : pas de lecture
-    de fichier par ligne.
+    Le sujet, le rapport et la copie fichier ne sont pas dans ce JSON : la
+    fiche les lit sur ``/sujet/markdown``, ``/rapport/markdown`` et
+    ``/copie/markdown`` quand l'onglet les affiche. La liste du catalogue
+    ne porte pas non plus ces corps.
     """
 
     copies = serializers.SerializerMethodField()
-    sujet_markdown = serializers.SerializerMethodField()
-    rapport_markdown = serializers.SerializerMethodField()
-    copie_markdown = serializers.SerializerMethodField()
     cle_sujet_pdf = serializers.SerializerMethodField()
     cle_rapport_pdf = serializers.SerializerMethodField()
 
     class Meta(ExamContextListSerializer.Meta):
         fields = ExamContextListSerializer.Meta.fields + (
             "copies",
-            "sujet_markdown",
-            "rapport_markdown",
-            "copie_markdown",
             "cle_sujet_pdf",
             "cle_rapport_pdf",
         )
@@ -307,18 +302,6 @@ class ExamContextDetailSerializer(ExamContextListSerializer):
             obj.cles_annales,
             "rapport",
         )
-
-    @extend_schema_field(serializers.CharField(allow_null=True))
-    def get_sujet_markdown(self, obj: ExamContext) -> str | None:
-        return lire_markdown(obj.chemin_sujet_md)
-
-    @extend_schema_field(serializers.CharField(allow_null=True))
-    def get_rapport_markdown(self, obj: ExamContext) -> str | None:
-        return lire_markdown(obj.chemin_rapport_md)
-
-    @extend_schema_field(serializers.CharField(allow_null=True))
-    def get_copie_markdown(self, obj: ExamContext) -> str | None:
-        return lire_markdown(obj.chemin_copie_md)
 
     @extend_schema_field(_VarianteDetailSerializer(many=True))
     def get_copies_commentees(self, obj: ExamContext) -> list[dict[str, str | None]]:

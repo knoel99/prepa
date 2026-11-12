@@ -45,12 +45,14 @@ services:
     # qui la réutilise et répond 502. /dev/shm : le heartbeat ne dépend pas
     # du disque, saturé au déploiement. graceful-timeout reste sous
     # maxShutdownDelaySeconds pour sortir avant le SIGKILL.
-    # 2 workers : 3 saturaient ~430 Mio au repos sur 512. threads 2 bascule
-    # sur gthread (client S3 et cache de fiches sont thread-safe) : la boucle
-    # principale envoie le heartbeat pendant une lecture R2. max-requests
-    # recycle le worker, la RSS montait sans redescendre. Pas de --preload :
-    # le fil de sync naît dans wsgi.py et ne doit pas tourner dans le maître.
-    startCommand: "cd apps/api && BELLECOPIE_DB_RUNTIME=1 gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --threads 2 --max-requests 500 --max-requests-jitter 100 --timeout 60 --graceful-timeout 25 --keep-alive 5 --worker-tmp-dir /dev/shm"
+    # 1 worker : deux processus dupliquaient le tas (repos ~270–320 Mio, souvent
+    # 450–496 sous charge, OOM à 512). Les threads partagent ce tas. 3 threads
+    # gardent gthread (client S3 et cache de fiches sont thread-safe) : la
+    # boucle principale envoie le heartbeat pendant une lecture R2, et le
+    # trafic tient dans trois fils. max-requests recycle le worker, la RSS
+    # montait sans redescendre. Pas de --preload : le fil de sync naît dans
+    # wsgi.py et ne doit pas tourner dans le maître.
+    startCommand: "cd apps/api && BELLECOPIE_DB_RUNTIME=1 gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --worker-class gthread --workers 1 --threads 3 --max-requests 500 --max-requests-jitter 100 --timeout 60 --graceful-timeout 25 --keep-alive 5 --worker-tmp-dir /dev/shm"
     healthCheckPath: /healthz
     maxShutdownDelaySeconds: 45
     envVars:

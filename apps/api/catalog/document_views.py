@@ -1,7 +1,8 @@
 """GET /api/catalog/documents/<clé> — contenu PDF, Markdown ou LaTeX (local ou R2).
 
-Ne remplace pas les routes d'épreuve : sujet/rapport restent des redirections
-vers la banque, et le Markdown des copies publiées reste `GeneratedCopy.contenu`.
+Ne remplace pas les routes d'épreuve. `sujet` et `rapport` redirigent vers la
+banque. Le Markdown du chemin stocké est servi par `…/markdown`. Le Markdown
+des copies publiées reste `GeneratedCopy.contenu`.
 Seules les clés de l'arbre publié (annales, copies, corrigés, programmes) sont lues.
 Les exports d'un corrigé (``corriges/<slug>/{brut,guide}.{pdf,tex}``) suivent le même
 chemin : le PDF comme les autres PDF, la source LaTeX en texte brut affiché en ligne.
