@@ -1,0 +1,184 @@
+# Plan d'extension des banques de concours
+
+Relevé du 2026-11-12 (état du code : `src/bellecopie/corpus/banques.py`, `corpus/millesime.py`,
+`data/sources/programmes/`). Ce document fait trois choses :
+
+1. il liste ce qui manque encore aux **écoles d'ingénieurs** ;
+2. il donne un plan pour les **écoles de commerce** ;
+3. il donne un plan pour les **autres concours français**.
+
+Les URL et calendriers cités sont **à vérifier sur le site de chaque banque** avant ingestion,
+comme cela a été fait pour 2026 (page de garde contrôlée). Aucun document n'est réhébergé :
+on garde le lien vers la banque (cf. `ingest_annales`).
+
+## 0. Grille de priorité
+
+Le moteur rend le meilleur service quand trois pièces existent pour la même épreuve :
+
+| Critère | Pourquoi |
+|---|---|
+| **Sujet public** en PDF stable | entrée du modèle, lien vers la banque |
+| **Rapport de jury** de la même épreuve | niveau `jury`, seul palier qui produit un *corrigé* |
+| **Programme officiel** (BO, arrêté) | bornage des outils, niveau `programme` |
+| Épreuve **vérifiable** (calcul, preuve) | relecture et barème `docs/BAREME.md` applicables tels quels |
+| Audience et droits de diffusion | site gratuit, mais les sujets restent la propriété des banques |
+
+Une épreuve « dissertation » (culture générale, ESH, note de synthèse) reste générable, mais
+elle demande une grille de notation propre et un format de corrigé différent (§ 2.4).
+
+## 1. Écoles d'ingénieurs : ce qui manque
+
+### 1.1 État actuel
+
+- **X / X-ENS** : 12 épreuves 2026 (MP, MPI, PC, tronc commun Info B) ; Maths A et Maths B
+  sur 2010–2026.
+- **145 épreuves externes** : Mines-Ponts (MP, MPI, PC, PSI), Centrale-Supélec (MP, MPI, PC,
+  PSI, TSI), CCINP (MP, MPI, PC, PSI, TPC, TSI), e3a-Polytech (maths et physique-chimie
+  propres), Banque PT, ATS, G2E, Agro-Véto (BCPST, TB), plus 9 épreuves HEC 2025 (ECG).
+- Toutes les banques hors X ne couvrent **que la session 2026**.
+
+### 1.2 Défaut à corriger d'abord : programmes absents
+
+`data/sources/programmes/` ne contient que les programmes MPSI/MP, MP2I/MPI, PC (et PCSI
+maths). `programme_pour_annee` se replie donc sur le programme **MP** pour d'autres filières,
+ce que le module lui-même qualifie de contresens. Relevé :
+
+| Appel | Programmes injectés |
+|---|---|
+| PSI, Physique-chimie | MPSI + **MP** physique |
+| PSI, Maths | PCSI + **MP** maths |
+| PT, Maths | MPSI + **MP** maths |
+| TSI, Maths | MPSI + **MP** maths |
+| PC, Physique | **MPSI** + PC physique (PCSI physique absent) |
+| MP, Chimie | programme de physique MP (pas de partie chimie isolée) |
+| ECG, Maths approfondies | MPSI + **MP** maths |
+| PSI / PT, Sciences industrielles | aucun |
+
+Les copies 2026 de ces filières, au niveau `programme`, ont donc pu recevoir le mauvais
+programme. Actions :
+
+1. Ajouter les programmes 2021 manquants : PCSI (physique, chimie, SI), PSI (maths,
+   physique-chimie, SI, info), PTSI/PT (maths, physique-chimie, SI), TSI (1re et 2e année),
+   TPC, SI MPSI/MP (option), info tronc commun MPSI/PCSI.
+2. Ajouter BCPST (maths-info, physique-chimie, SVT), TB (biotechnologies, maths, physique-chimie),
+   ATS (programme de l'arrêté ATS), puis retirer ces filières de `_FILIERES_SANS_PROGRAMME`.
+3. Rendre le repli explicite : **lever** (ou renvoyer `[]` avec un avertissement) quand le
+   programme de la filière manque, au lieu de servir celui de MP. Test : une filière sans
+   programme ne reçoit jamais un fichier `programme_mp*`.
+4. Régénérer au niveau `programme` les copies 2026 touchées (PSI, PT, TSI, ECG, chimie MP).
+
+### 1.3 Épreuves et banques absentes
+
+| Priorité | Manque | Remarque |
+|:-:|---|---|
+| P1 | **X-ENS PSI** (Maths PSI, Physique PSI, Physique-SI) | le X recrute aussi en PSI ; sujets et rapports sur polytechnique.edu |
+| P1 | **Épreuves propres aux ENS** (Maths C/D ULSR, Informatique ENS, Physique ENS, Chimie ENS) | sujets et rapports sur les sites ENS (Ulm, Lyon, Paris-Saclay, Rennes) |
+| P1 | **Concours ENS BCPST** (maths, physique, chimie, biologie, géologie) | complète G2E et Agro-Véto |
+| P1 | **ENS Paris-Saclay PSI/PT** (SI, « Concours Saclay ») | seule source de SI de haut niveau |
+| P1 | **Annales hors X avant 2026** (2015–2025) | sans elles, le niveau `annales` est vide hors X |
+| P2 | **Rapports 2026 encore absents** : Centrale-Supélec, CCINP TPC/TSI, G2E | à relever à leur parution |
+| P2 | **Agro-Véto voies B (licence) et C (BTS/BUT)**, concours ENV | écrits + rapports publiés |
+| P2 | **ENSAE / ENSAI** (voie ECG, voie économie) | pont avec les écoles de commerce |
+| P3 | **Post-bac** : Geipi Polytech, Puissance Alpha, Avenir, Advance | surtout des QCM, peu ou pas de rapport, programme = lycée |
+| P3 | **Admissions parallèles** (Avenir+, e3a sur titre) | dossiers et oraux, peu d'écrits publics |
+
+Sont couverts indirectement, sans écrit propre : Mines-Télécom (écrits CCINP), écoles
+militaires (navale, air : CCMP ou CCINP), INSA (dossier), CASTing (dossier).
+
+### 1.4 Dette technique liée
+
+- Le rapport Mines-Ponts 2026 dépasse 100 pages : automatiser l'extraction de la section de
+  chaque épreuve (déjà fait à la main pour 2026, cf. `docs/rapports-2026.tsv`).
+- `banques.py` est un fichier de 700 lignes à la main. À partir de deux sessions par banque,
+  passer à un fichier de données par banque et par année (`corpus/banques/<banque>_<annee>.py`
+  ou TOML) et à une vérification HTTP (`HEAD`) en CI hebdomadaire.
+
+## 2. Écoles de commerce
+
+### 2.1 Paysage
+
+| Voie | Banque | Écrits | Rapports | Adéquation |
+|---|---|---|---|:-:|
+| Prépa **ECG** (maths approfondies ou appliquées) | **BCE** (concours-bce.com) | maths, ESH, HGGMC, culture générale, synthèse, management | oui, par épreuve, après correction | **haute** |
+| Prépa **ECG / ECT** | **ECRICOME Prépa** (Neoma, KEDGE, Rennes SB, Montpellier BS, EM Strasbourg) | maths, ESH, HGGMC, CG, éco-droit, management | oui : un PDF par épreuve avec sujet, corrigé, barème et rapport (`ecricome.org/wp-content/uploads/<année>/…/ANNALES-PREPA_<année>-<épreuve>.pdf`) | **haute** |
+| Prépa ECG/ECT, langues | **ELVi** (emlyon, ESCP, ESSEC, HEC ; commun BCE et ECRICOME) | LVA, LVB | grilles de critères publiées | moyenne (pas de programme) |
+| Prépa **ECT** | BCE, ECRICOME | maths ECT, éco-droit, management | oui | haute |
+| Prépa **B/L** | BEL (ENS) puis BCE | maths, sciences sociales | rapports ENS | moyenne |
+| Admissions parallèles | Passerelle, Tremplin (ECRICOME), Ambitions+, Atout+ | synthèse, langues, + TAGE MAGE / Score IAE-Message | partiels | faible à moyenne |
+| Post-bac | SESAME, ACCÈS, ECRICOME Bachelor | QCM, tests en ligne | non | faible |
+| Tests standardisés | TAGE MAGE, GMAT, Score IAE-Message | propriétaires, non publics | non | hors périmètre |
+
+### 2.2 Mise en conformité de l'existant
+
+Les 9 épreuves « HEC » 2025 sont en réalité des épreuves de la **banque BCE** conçues par
+une ou plusieurs écoles (ex. maths approfondies « ESSEC / HEC », maths 2 appliquées
+« ESSEC »). Proposer :
+
+- `concours = "BCE"` et l'école conceptrice dans l'intitulé (« Maths approfondies (ESSEC-HEC) »),
+  avec redirection 308 des anciens slugs `hec_ecg_…` (`lib/redirections.ts`) ;
+- compléter la liste BCE 2025 et 2026 : maths approfondies et appliquées de chaque école
+  conceptrice (emlyon, EDHEC, ESCP…), culture générale, ESH, HGGMC, synthèse, management, ECT.
+
+### 2.3 Étapes
+
+1. **Programmes** : ajouter les programmes ECG (BO 2021 : maths approfondies, maths appliquées,
+   ESH, HGGMC, informatique) et ECT ; filières `ecg` et `ect` dans `millesime._FILIERE_NIVEAUX`
+   et `catalog/filieres.py` ; codes matière `esh`, `hggmc`, `management`, `eco-droit`. Culture
+   générale : le thème annuel sert de « programme » (texte du thème, pas un BO).
+2. **Maths ECG d'abord** (BCE + ECRICOME, 2015–2026) : même chaîne que les maths CPGE, grille
+   `BAREME.md` réutilisable avec un calibrage sur les rapports BCE/ECRICOME.
+3. **ECRICOME** : nouvelle liste `ECRICOME_<année>` dans `banques.py`. Le PDF unique contient
+   sujet, corrigé officiel et rapport ; il faut le **découper** (pages sujet / rapport) avant de
+   l'injecter, et ne jamais injecter le corrigé officiel au modèle (sinon la copie n'est plus une
+   production de l'IA-candidate). Mention de propriété ECRICOME : lien vers la banque uniquement,
+   pas de rediffusion.
+4. **Épreuves rédactionnelles** (ESH, HGGMC, CG, synthèse) : voir § 2.4.
+5. **Langues ELVi** : catalogue (lien vers le sujet) sans génération dans un premier temps.
+6. **Admissions parallèles et post-bac** : catalogue seulement, sans génération, tant
+   qu'aucun rapport n'est publié.
+
+### 2.4 Ce que demande une épreuve de dissertation
+
+- **Barème** : grille propre (problématique, plan, références, exemples, expression), dérivée
+  des rapports BCE/ECRICOME, dans un `docs/BAREME-DISSERTATION.md` et une variante de
+  `benchmark/grader.py`.
+- **Corrigé** : le corrigé guidé actuel (indications, solution, méthode, pièges) suppose des
+  questions numérotées. Pour une dissertation : analyse du sujet, problématique, plan détaillé,
+  références mobilisables, pièges relevés par le jury. Soit une nouvelle nature
+  `corrige_plan`, soit un gabarit alternatif de `corrige_guide` (`docs/CORRIGES.md`).
+- **Prompt public** (`generation.prompt_public`) : variante sans numérotation de questions.
+- **Note de synthèse** : le dossier documentaire fait partie du sujet ; il entre en entier.
+
+## 3. Autres concours en France
+
+Classés par adéquation au moteur, du plus prometteur au moins prometteur.
+
+| Rang | Famille | Exemples | Sujet | Rapport | Programme | Remarque |
+|:-:|---|---|:-:|:-:|:-:|---|
+| 1 | **Concours de l'enseignement** | agrégation externe (maths, physique-chimie, SII, SES…), CAPES, CAPET, CAPLP, CRPE | oui (devenirenseignant.gouv.fr) | **oui, très détaillés** | oui (BO, programme du concours) | depuis 2026, CAPES et CRPE externes passent à bac+3, avec deux formats en parallèle jusqu'en 2028 : tracer le format dans le catalogue |
+| 2 | **ENS littéraires et économiques** | BEL (A/L, B/L), ENS Paris-Saclay D1/D2, ENS Rennes | oui | oui | thèmes annuels | B/L : maths et sciences sociales vérifiables |
+| 3 | **Concours général des lycées** | maths, physique-chimie, SES… | oui (Eduscol) | oui | programmes du lycée | petit volume, très bonne qualité |
+| 4 | **Haute fonction publique** | INSP (ex-ENA), INET, IRA, ENM (magistrature), commissaire, attaché | oui | oui, souvent riches | arrêtés d'épreuves | dissertation et note de synthèse (§ 2.4) |
+| 5 | **Instituts d'études politiques** | concours commun du Réseau ScPo, IEP non membres | oui | partiel | thèmes annuels | dissertation ; Sciences Po Paris recrute sur dossier |
+| 6 | **Examens comptables** | DCG, DSCG, DEC | oui | corrigés indicatifs, rapports partiels | oui (référentiels) | exercices chiffrés, bonne vérifiabilité |
+| 7 | **Examens nationaux** | bac (spécialités), BTS | oui | non (pas de rapport national) | oui | volume énorme mais pas de niveau `jury` |
+| 8 | **Olympiades** | olympiades de maths, de physique | oui | solutions, pas de rapport | non | bonus pour les sujets d'exercice |
+| — | Hors périmètre | études de santé (PASS/LAS locaux, EDN non publiques), écoles d'art et d'architecture, journalisme, IFSI | — | — | — | dossier, oral ou sujets non publics |
+
+## 4. Feuille de route proposée
+
+| Lot | Contenu | Prérequis |
+|---|---|---|
+| **L0** | Programmes CPGE manquants (§ 1.2), repli MP supprimé, régénération des copies touchées | — |
+| **L1** | X-ENS PSI, ENS (MP, PC, BCPST, Saclay PSI/PT), rapports 2026 restants | L0 |
+| **L2** | Annales 2015–2025 des banques ingénieurs (Mines-Ponts, Centrale, CCINP d'abord), données par fichier | L0 |
+| **L3** | BCE + ECRICOME **maths** ECG/ECT 2015–2026, renommage HEC → BCE | programmes ECG |
+| **L4** | Format « dissertation » (barème, corrigé, prompt public) puis ESH, HGGMC, CG, synthèse | L3 |
+| **L5** | Agrégation et CAPES (maths, physique-chimie) | L0, réutilise la chaîne maths |
+| **L6** | BEL, Concours général, puis haute fonction publique et IEP | L4 |
+| **L7** | Catalogue seul (sans génération) : langues ELVi, post-bac, admissions parallèles | — |
+
+Côté site, chaque nouvelle banque demande : un libellé dans `apps/web/src/lib/banques.ts`, les
+filières dans `apps/api/catalog/filieres.py` et `apps/web/src/lib/filieres.ts`, et pour les
+familles hors CPGE un filtre de premier niveau (« Ingénieurs », « Commerce », « Enseignement »,
+« Fonction publique ») avant le filtre de banque.
