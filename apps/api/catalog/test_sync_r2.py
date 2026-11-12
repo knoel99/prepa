@@ -382,6 +382,32 @@ class SyncCatalogTests(TestCase):
         self.assertEqual(manifeste.sujet_url, "https://banque.example/2022")
         self.assertTrue(manifeste.has_sujet)
 
+    def test_segment_au_libelle_officiel_part_quand_il_est_vide(self):
+        ExamContext.objects.create(
+            concours="x-ens",
+            filiere="mp",
+            matiere="maths-a",
+            annee=2019,
+            slug="x-ens_mp_maths-a_2019",
+        )
+        self.assertEqual(
+            ExamContext.objects.get(slug="x-ens_mp_maths-a_2019").concours,
+            "X-ENS",
+        )
+        _commande({"annales/note.txt"}, set())
+        self.assertFalse(ExamContext.objects.filter(slug="x-ens_mp_maths-a_2019").exists())
+
+    def test_libelle_affiche_sans_fichier_reste(self):
+        ExamContext.objects.create(
+            concours="X-ENS",
+            filiere="MP",
+            matiere="Maths A",
+            annee=2018,
+            slug="x-ens_mp_maths-a_2018",
+        )
+        _commande({"annales/note.txt"}, set())
+        self.assertTrue(ExamContext.objects.filter(slug="x-ens_mp_maths-a_2018").exists())
+
     def test_pdf_seul_ne_cree_pas_de_markdown_et_reste(self):
         _commande({SUJET_PDF}, set())
         fiche = ExamContext.objects.get(slug="centrale-supelec_mp_maths-1_2026")

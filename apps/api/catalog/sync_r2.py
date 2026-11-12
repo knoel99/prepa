@@ -17,7 +17,7 @@ from bellecopie.corpus.index import _slugify
 from bellecopie.corpus.index import slug as slug_epreuve
 from catalog.alias_identite import est_source_alias, identite_canonique
 from catalog.filieres import decouper_liste, est_simple
-from catalog.libelles_registre import libelles_a_corriger, libelles_officiels
+from catalog.libelles_registre import est_segment, libelles_a_corriger, libelles_officiels
 
 _EXT_PUBLIEES = frozenset({"pdf", "md", "markdown"})
 _EXT_MD = frozenset({"md", "markdown"})
@@ -925,9 +925,10 @@ def _peut_supprimer(epreuve) -> bool:
 
     Une fiche qui a encore une URL de banque, une copie en base, ou « demo »
     dans son identité n'est pas une fiche devenue vide : on la garde.
-    Une fiche dont l'identité est exactement les segments du chemin (posée
-    par cette commande, souvent pour un PDF seul) part aussi, une fois sans
-    fichier. Une fiche du manifeste, au libellé affiché, reste.
+    Une fiche dont la filière et la matière sont encore les segments du chemin,
+    et dont le slug est le leur, part aussi une fois sans fichier. Le concours
+    peut déjà être le libellé. Une fiche au libellé affiché pour la filière
+    et la matière reste.
     """
     if "demo" in (epreuve.slug or "").lower() or "demo" in (epreuve.concours or "").lower():
         return False
@@ -937,5 +938,14 @@ def _peut_supprimer(epreuve) -> bool:
         return False
     if cles_stockees(epreuve):
         return True
-    attendu = "_".join((epreuve.concours, epreuve.filiere, epreuve.matiere, str(epreuve.annee)))
+    if not (est_segment(epreuve.filiere) and est_segment(epreuve.matiere)):
+        return False
+    attendu = "_".join(
+        (
+            _slugify(epreuve.concours or ""),
+            epreuve.filiere,
+            epreuve.matiere,
+            str(epreuve.annee),
+        )
+    )
     return epreuve.slug == attendu
