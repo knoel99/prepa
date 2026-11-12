@@ -195,11 +195,16 @@ CORPUS: dict[str, str] = {
     "annales/x-ens_pc_chimie_2026/2026_PC_RAPPORT_CHIMIE_A.pdf": "https://www.polytechnique.edu/admission-cycle-ingenieur/sites/admission/files/content/PC_Chimie%20A%20OK.pdf",
     "programmes/programme_mpsi_maths.pdf": "https://www.bibmath.net/ressources/mathsup/programme-MPSI.pdf",
     "programmes/programme_mp_maths.pdf": "https://www.louboutin.org/LeSite20182019/mathematiques/Ressources/programmeMP.pdf",
-    "programmes/programme_mpsi_maths_2021.pdf": "https://prepas.org/index.php?document=69",
-    "programmes/programme_mp_maths_2021.pdf": "https://www.bibmath.net/ressources/mathspe/programme-MP.pdf",
+    # MPSI et MP 2021 : ids lus sur prepas.org/index.php?rubrique=53 le 2026-11-12, page de
+    # garde relue (« Voies MP2I et MPSI, Annexe 1, Programme de mathématiques », ministère
+    # 2021 ; « Voie MPSI, Annexe 2, Programme de physique-chimie »). Le doc 69 est commun à
+    # MPSI et MP2I (même PDF que programme_mp2i_maths_2021). MP maths : doc 85, octet pour
+    # octet le PDF que publiait bibmath.net (ancienne source, site tiers).
+    "programmes/programme_mpsi_maths_2021.pdf": "https://prepas.org/ups.php?document=69",
+    "programmes/programme_mp_maths_2021.pdf": "https://prepas.org/ups.php?document=85",
     "programmes/programme_mpsi_physique.pdf": "https://www.bibmath.net/ressources/mathsup/programme-MPSI.pdf",
     "programmes/programme_mp_physique.pdf": "https://cache.media.education.gouv.fr/file/special_1_MEN_ESR/42/6/MP-physique-chimie_287426.pdf",
-    "programmes/programme_mpsi_physique_2021.pdf": "https://prepas.org/index.php?document=71",
+    "programmes/programme_mpsi_physique_2021.pdf": "https://prepas.org/ups.php?document=71",
     "programmes/programme_mp_physique_2021.pdf": "https://prepas.org/ups.php?document=87",
     "programmes/programme_mpsi_info.pdf": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/textes/973-programme-option-informatique-mpsi.pdf",
     "programmes/programme_mp_info.pdf": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/textes/973-programme-option-informatique-mpsi.pdf",
@@ -211,6 +216,9 @@ CORPUS: dict[str, str] = {
     "programmes/programme_mp2i_maths_2021.pdf": "https://prepas.org/ups.php?document=69",
     "programmes/programme_mp2i_physique_2021.pdf": "https://prepas.org/ups.php?document=74",
     "programmes/programme_mpi_physique_2021.pdf": "https://prepas.org/ups.php?document=89",
+    # Maths MPI : prepas.org (rubrique 53, ligne MPI) renvoie au doc 85, l'annexe
+    # « Voie MP, Programme de mathématiques » : la MPI n'a pas de texte propre.
+    "programmes/programme_mpi_maths_2021.pdf": "https://prepas.org/ups.php?document=85",
     "programmes/programme_mp2i_info_2021.pdf": "https://prepas.org/ups.php?document=88",
     "programmes/programme_mpi_info_2021.pdf": "https://prepas.org/ups.php?document=88",
     # Page de garde contrôlée le 2026-11-12 : « Mathématiques – PCSI », ministère 2021.

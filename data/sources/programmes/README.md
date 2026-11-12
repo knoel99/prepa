@@ -14,8 +14,9 @@ Pour chaque programme : le **`.pdf`** (entrée de l'OCR) et le **`.md`** (sortie
 |---------|---------|----------|
 | `programme_mpsi_maths.pdf` | MPSI 2013 — 99 p. (inclut aussi physique-chimie p.37-84) | ≤ 2022 |
 | `programme_mp_maths.pdf` | MP 2013 — 31 p. | ≤ 2022 |
-| `programme_mpsi_maths_2021.pdf` | MPSI/MP2I 2021 — 37 p. | ≥ 2023 |
-| `programme_mp_maths_2021.pdf` | MP/MPI 2021 — 62 p. | ≥ 2023 |
+| `programme_mpsi_maths_2021.pdf` | MPSI/MP2I 2021 — 37 p. (même PDF que `programme_mp2i_maths_2021.pdf`) | ≥ 2023 |
+| `programme_mp_maths_2021.pdf` | MP 2021 — 29 p. | ≥ 2023 |
+| `programme_mpi_maths_2021.pdf` | MPI 2021 — même PDF que `programme_mp_maths_2021.pdf` (prepas.org, doc 85) | ≥ 2023 |
 
 ### Physique-Chimie
 
@@ -32,7 +33,7 @@ Pour chaque programme : le **`.pdf`** (entrée de l'OCR) et le **`.md`** (sortie
 |---------|---------|----------|
 | `programme_mpsi_info.pdf` | Option info 2013 MPSI+MP — 10 p. | ≤ 2022 |
 | `programme_mp_info.pdf` | Option info 2013 MPSI+MP — 10 p. (même fichier) | ≤ 2022 |
-| `programme_mpsi_info_2021.pdf` | Tronc commun info 2021 MPSI+MP — 11 p. | ≥ 2023 |
+| `programme_mpsi_info_2021.pdf` | Tronc commun info 2021 MPSI, PCSI, PTSI, MP, PC, PSI, PT — 11 p. | ≥ 2023 |
 | `programme_mp_info_2021.pdf` | Option info 2021 MPSI+MP — 11 p. | ≥ 2023 |
 
 ## Versions et réforme
@@ -57,10 +58,10 @@ python scripts/programme_ocr_mistral.py --batch
 |-----------|--------|
 | MPSI Maths/Physique 2013 | bibmath.net |
 | MP Maths 2013 | louboutin.org |
-| MP/MPI Maths 2021 | bibmath.net |
-| MPSI Maths 2021 | prepas.org (doc 69) |
+| MP Maths 2021 | prepas.org (doc 85 ; même PDF que l'ancienne source bibmath.net) |
+| MPSI/MP2I Maths 2021 | prepas.org (doc 69), page de garde 2021 relue le 2026-11-12 |
 | MP Physique 2013 | cache.media.education.gouv.fr (BO officiel) |
-| MPSI/MP Physique 2021 | prepas.org (doc 71 / 87) |
+| MPSI/MP Physique 2021 | prepas.org (doc 71 / 87), page de garde 2021 relue le 2026-11-12 |
 | Info option 2013 | sti.eduscol.education.fr |
 | Info tronc commun 2021 | sti.eduscol.education.fr |
 | Info option 2021 | prepas.org (doc 70) |
