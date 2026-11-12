@@ -54,7 +54,26 @@ def ocr_pdf(pdf: Path, model: str | None = None, client=None) -> str:
     )
     pages = sorted(resp.pages, key=lambda p: p.index)
     print(f"  {len(pages)} page(s) OCR — coût ≈ {len(pages) * PRIX_PAR_PAGE:.3f} $")
-    return "\n\n".join(p.markdown for p in pages).strip() + "\n"
+    return "\n\n".join(page_markdown(p) for p in pages).strip() + "\n"
+
+
+def page_markdown(page) -> str:
+    """Markdown d'une page, tableaux réinsérés à leur place.
+
+    Avec ``table_format="markdown"``, Mistral sort chaque tableau de ``page.markdown`` et
+    n'y laisse qu'un lien ``[tbl-0.md](tbl-0.md)`` ; le contenu est dans ``page.tables``.
+    Les programmes CPGE sont rédigés en tableaux (contenus, capacités) : sans cette
+    réinsertion, l'essentiel du texte manquait au ``.md``.
+    """
+    texte = page.markdown
+    for table in getattr(page, "tables", None) or []:
+        lien = f"[{table.id}]({table.id})"
+        contenu = "\n" + table.content.strip() + "\n"
+        if lien in texte:
+            texte = texte.replace(lien, contenu)
+        else:
+            texte += "\n\n" + contenu
+    return texte
 
 
 def to_markdown(pdf: Path, force: bool = False, model: str | None = None) -> Path:
