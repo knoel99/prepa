@@ -26,7 +26,6 @@ class CopieDetailSerializer(serializers.ModelSerializer):
     Le JSON `meta` (jetons, effort, noms de fichiers du run) reste en base et
     dans l'admin. Il ne part pas sur le catalogue public. `validation` est
     nulle sans validation active : pas de nom de relecteur dans la réponse.
-    `a_texte` lit l'annotation SQL. Lire `contenu` rechargerait le corps.
     """
 
     type = serializers.CharField(read_only=True)
@@ -141,7 +140,6 @@ class ExamContextListSerializer(serializers.ModelSerializer):
         return assembler(list(obj.cles_copies or []))
 
     def _drapeau(self, obj: ExamContext, annotation: str, **filtre) -> bool:
-        """Annotation posée par `fenetre.annoter`, sinon requête (serializer hors vue)."""
         valeur = getattr(obj, annotation, None)
         if valeur is None:
             valeur = obj.copies.filter(published=True, **filtre).exists()
@@ -275,8 +273,6 @@ class ExamContextDetailSerializer(ExamContextListSerializer):
 
     @extend_schema_field(CopieDetailSerializer(many=True))
     def get_copies(self, obj: ExamContext):
-        # `copies_publiees` est préchargé par la vue (Prefetch → to_attr).
-        # Le repli passe par `copies_meta` : le même `a_texte`, sans charger le corps.
         from .texte import copies_meta
 
         qs = getattr(obj, "copies_publiees", None)

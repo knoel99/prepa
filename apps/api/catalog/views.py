@@ -11,8 +11,6 @@ colonne `presence` une fois écrite. Une colonne nulle relit le store. Les route
 chemin stocké (`chemin_*_md`) part sur `…/sujet/markdown`,
 `…/rapport/markdown` et `…/copie/markdown`, pas dans le JSON de la fiche.
 Le fichier adressé par sa clé reste `GET /api/catalog/documents/<clé>`.
-Le corps d'une copie en base part sur `…/texte/brut`, `…/texte/guide` ou
-`…/texte/copie-<id>`.
 """
 
 from __future__ import annotations
@@ -72,8 +70,6 @@ class ExamContextListView(_CachePublicMixin, generics.ListAPIView):
 
 
 class FacettesCatalogueView(_CachePublicMixin, APIView):
-    """Menus du catalogue, sans les lignes d'épreuve."""
-
     def get(self, request):
         selection = lire_selection(request.query_params)
         facettes = facettes_catalogue(selection.concours, selection.filieres)
@@ -89,8 +85,6 @@ class FacettesCatalogueView(_CachePublicMixin, APIView):
 
 
 class VoisinesEpreuveView(_CachePublicMixin, APIView):
-    """Précédente et suivante dans le concours stocké."""
-
     def get(self, request, slug: str):
         precedente, suivante = voisines_epreuve(slug)
 

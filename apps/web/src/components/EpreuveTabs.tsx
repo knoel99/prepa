@@ -119,7 +119,6 @@ export function EpreuveTabs({
   copies: CopieDetail[];
   copiesCommentees?: CopieCommentee[];
   stock: StockDocuments;
-  /** Corps du seul onglet affiché. Les autres ne sont pas chargés. */
   corps: string | null;
   actif: Onglet | null;
   vue: VueDocument;

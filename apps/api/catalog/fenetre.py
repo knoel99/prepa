@@ -1,10 +1,3 @@
-"""Fenêtre du catalogue : filtres SQL, facettes, voisines.
-
-Une seule table de substitutions alimente l'aiguille Python et la chaîne
-``Replace`` SQL. Rien n'est écrit sur la ligne : les commandes de synchro
-restent hors de ce module, et SQLite comme Postgres évaluent la même expression.
-"""
-
 from __future__ import annotations
 
 import re
@@ -18,7 +11,6 @@ from .corpus_v1 import filtrer_v1
 from .filieres import retient_filiere
 from .models import NATURES_CORRIGE, ExamContext, GeneratedCopy, NatureCopie
 
-# Accents, puis tirets et tirets longs. La casse restante passe par Lower / casefold.
 SUBSTITUTIONS: tuple[tuple[str, str], ...] = (
     ("à", "a"),
     ("á", "a"),
@@ -81,8 +73,35 @@ SUBSTITUTIONS: tuple[tuple[str, str], ...] = (
     ("—", " "),
 )
 
-# Assez pour les tirets répétés d'un slug (`physique-b---chimie`).
-PASSES_ESPACES = 4
+
+def _tirets_vers_espace() -> frozenset[str]:
+    return frozenset(source for source, destination in SUBSTITUTIONS if destination == " ")
+
+
+def plus_long_tiret(valeur: str) -> int:
+    tirets = _tirets_vers_espace()
+    meilleur = 0
+    courant = 0
+    for car in valeur:
+        if car in tirets:
+            courant += 1
+            meilleur = max(meilleur, courant)
+        else:
+            courant = 0
+    return meilleur
+
+
+def passes_espaces(longueur: int) -> int:
+    restant = longueur
+    n = 0
+    while restant > 1:
+        restant -= restant // 2
+        n += 1
+    return n
+
+
+_PLUS_LONG_TIRET_LIBELLE = 3
+PASSES_ESPACES = passes_espaces(_PLUS_LONG_TIRET_LIBELLE)
 
 _ANNEE = re.compile(r"\A\d{4}\Z")
 
@@ -115,7 +134,6 @@ class Voisine:
 
 
 def annoter(qs):
-    """Compte de copies et présence des corrigés, sans lire leur texte."""
     publiees = Q(copies__published=True, copies__nature=NatureCopie.COPIE)
 
     def _existe(**filtre):
@@ -176,7 +194,6 @@ def _chaine(
     where: str,
     where_params: list,
 ) -> tuple[str, str, list]:
-    """WITH de normes. Le dernier CTE s'appelle ``nfin``."""
     params: list = []
     table = ExamContext._meta.db_table
     paliers = _paliers()
@@ -209,7 +226,6 @@ def _chaine(
 
 
 def lire_normes() -> list[tuple[str, str, str, str]]:
-    """(concours, matière, norme du concours, norme de la matière) lus en SQL."""
     with_sql, fin, params = _chaine(("matiere", "concours"), ("matiere", "concours"), "", [])
     sql = f"{with_sql} SELECT concours, matiere, concours_norm, matiere_norm FROM {fin}"
     with connection.cursor() as curseur:
@@ -230,11 +246,6 @@ def _valeurs(params, cle: str) -> tuple[str, ...]:
 
 
 def lire_selection(params) -> Selection:
-    """Query string vers ``Selection``. Une clé répétée est une union.
-
-    L'année absente ne filtre pas. Une année qui n'est pas quatre chiffres est
-    ignorée. Si toutes le sont, le tuple vide vide le queryset.
-    """
     brutes = params.getlist("annee")
     if not brutes:
         annees: tuple[int, ...] | None = None

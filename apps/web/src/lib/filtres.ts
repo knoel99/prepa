@@ -192,7 +192,6 @@ export type FacettesBrutes = {
   avec_corrige: boolean;
 };
 
-/** Menus déjà croisés par l'API. Ici, seulement la graphie affichée. */
 export function optionsDepuisFacettes(brut: FacettesBrutes): OptionsFiltres {
   return {
     concours: banquesAffichees(brut.concours),
@@ -496,10 +495,6 @@ export function cibleAncienCatalogue(
   return serie ? `${CHEMIN_CATALOGUE}?${serie}` : null;
 }
 
-/**
- * Requête d'une page. Sans année dans l'adresse, envoie 2026.
- * Une année illisible et aucune année valide : pas d'appel.
- */
 export function parametresCatalogue(etat: EtatFiltres, page: number): URLSearchParams | null {
   if (etat.annees.length > 0 && etat.annees.every((annee) => !anneeValide(annee))) return null;
   const params = new URLSearchParams();
@@ -520,9 +515,8 @@ export function hrefPage(etat: EtatFiltres, page: number): string {
   return `${base}${base.includes("?") ? "&" : "?"}page=${page}`;
 }
 
-/** Un identifiant par page de liste. Au moins l'identifiant des pages fixes. */
 export function idsPlans(count: number, taille: number): { id: number }[] {
-  if (taille < 1 || count <= 0) return [{ id: 0 }];
+  if (taille < 1 || count <= 0) return [];
   const pages = Math.ceil(count / taille);
   return Array.from({ length: pages }, (_, id) => ({ id }));
 }

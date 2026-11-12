@@ -78,7 +78,6 @@ export type AdresseTexte =
   | { sorte: "copie"; id: number }
   | { sorte: "variante"; cle: string };
 
-/** Adresse du seul corps affiché. Discussions et prompt n'en ont pas. */
 export function adresseDuDocument(
   ep: EpreuveDetail,
   actif: Onglet | null,

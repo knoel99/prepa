@@ -1,5 +1,3 @@
-"""Le JSON d'une fiche ne grossit pas avec le corps des copies."""
-
 from __future__ import annotations
 
 import resource

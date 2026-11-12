@@ -530,7 +530,7 @@ describe("ancienne adresse du catalogue", () => {
 
 describe("plan du site", () => {
   it("compte une page par tranche, sans plafond", () => {
-    assert.deepEqual(idsPlans(0, 100), [{ id: 0 }]);
+    assert.deepEqual(idsPlans(0, 100), []);
     assert.equal(idsPlans(100, 100).length, 1);
     assert.equal(idsPlans(101, 100).length, 2);
     assert.equal(idsPlans(5001, 100).length, 51);

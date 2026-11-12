@@ -1,9 +1,3 @@
-"""Corps Markdown d'une copie publiée, hors du JSON de la fiche.
-
-Le détail ne transporte que les métadonnées. ``a_texte`` vaut
-``Trim(contenu) <> ''``, calculé en SQL. Sélectionner la colonne chargerait le corps.
-"""
-
 from __future__ import annotations
 
 import re
@@ -39,7 +33,6 @@ def _a_texte():
 
 
 def copies_meta():
-    """Copies publiées, sans leur texte. Validations actives préchargées."""
     return (
         GeneratedCopy.objects.filter(published=True)
         .defer("contenu", "analyse")
@@ -57,7 +50,6 @@ def copies_meta():
 
 
 def queryset_fiche():
-    """Épreuves annotées, copies en métadonnées. Aucun texte sélectionné."""
     from .fenetre import annoter
 
     return filtrer_v1(annoter(ExamContext.objects.all())).prefetch_related(
@@ -87,7 +79,6 @@ def ligne_du_mode(copies: list[GeneratedCopy], mode: str) -> GeneratedCopy | Non
 
 
 def parser_adresse(adresse: str) -> AdresseMode | AdresseCopie:
-    """``brut``, ``guide`` ou ``copie-<id>``. Le reste n'est pas une copie en base."""
     if adresse in ("brut", "guide"):
         return AdresseMode(adresse)
     correspond = _COPIE.fullmatch(adresse or "")
@@ -101,7 +92,6 @@ def _corps(copie_id: int) -> str:
 
 
 def lire_texte(slug: str, adresse: AdresseMode | AdresseCopie) -> str:
-    """Markdown d'une seule copie publiée de cette épreuve. Http404 sinon."""
     from .views import epreuve_par_slug
 
     epreuve = epreuve_par_slug(filtrer_v1(ExamContext.objects.all()), slug)

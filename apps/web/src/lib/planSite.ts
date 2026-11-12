@@ -37,14 +37,19 @@ export function urlsEpreuves(epreuves: readonly EpreuveList[]): UrlPlan[] {
   return urls;
 }
 
-/** Nombre de fichiers. Au moins 1, pour les pages fixes si le catalogue ne répond pas. */
+export function nombreFichiers(count: number, taille: number): number {
+  const examens = idsPlans(count, taille).length;
+  if (pagesFixes().length === 0) return examens;
+  return Math.max(examens, 1);
+}
+
 export async function nombrePlans(): Promise<number> {
   try {
     const premiere = await listerEpreuves();
     const taille = premiere.results.length || premiere.count || 1;
-    return idsPlans(premiere.count, taille).length;
+    return nombreFichiers(premiere.count, taille);
   } catch {
-    return 1;
+    return nombreFichiers(0, 1);
   }
 }
 

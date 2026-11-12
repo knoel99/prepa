@@ -1,11 +1,17 @@
-"""Filtres SQL, facettes et voisines du catalogue."""
-
 from __future__ import annotations
+
+import re
+from pathlib import Path
 
 from django.test import TestCase
 
 from catalog.client_front import AvecFront
-from catalog.fenetre import lire_normes, normaliser_comparaison
+from catalog.fenetre import (
+    _PLUS_LONG_TIRET_LIBELLE,
+    lire_normes,
+    normaliser_comparaison,
+    plus_long_tiret,
+)
 from catalog.models import ExamContext, GeneratedCopy, NatureCopie
 
 
@@ -28,6 +34,13 @@ class NormeTests(TestCase):
         for brut_concours, brut_matiere, concours_norm, matiere_norm in lire_normes():
             self.assertEqual(concours_norm, normaliser_comparaison(brut_concours))
             self.assertEqual(matiere_norm, normaliser_comparaison(brut_matiere))
+
+    def test_le_plus_long_tiret_est_celui_des_libelles(self):
+        racine = Path(__file__).resolve().parents[3]
+        source = (racine / "apps/web/src/lib/libelleMatiere.ts").read_text(encoding="utf-8")
+        cles = re.findall(r'"([^"\\]*)"\s*:', source)
+        self.assertEqual(max(plus_long_tiret(cle) for cle in cles), _PLUS_LONG_TIRET_LIBELLE)
+        self.assertEqual(normaliser_comparaison("physique-b---chimie"), "physique b chimie")
 
 
 class FenetreTests(AvecFront, TestCase):

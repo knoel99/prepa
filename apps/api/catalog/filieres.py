@@ -83,7 +83,6 @@ def retient_filiere(stockee: str, demandees: tuple[str, ...]) -> bool:
     """Vrai si le libellé simple, ou une partie d'une liste de sigles, est demandé.
 
     MP retient ``mp`` et ``mp-mpi``. MP ne retient pas ``mp-info``.
-    Même découpage que ``decouper_liste`` et ``LIBELLES``.
     """
     if not demandees:
         return True
