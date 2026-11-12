@@ -96,7 +96,9 @@ Puis ouvrir l'URL du service **front** (`https://bellecopie-front.onrender.com`)
 ## Comptes V1
 
 Le front est le BFF (`/compte`). `API_ORIGIN` vient du hostport privé de
-`bellecopie-web` (Blueprint). `AUTH_SESSION_SECRET` est généré par Render.
+`bellecopie-api` (Blueprint, `fromService.hostport`). Sans cette variable,
+le process Next appelle `http://127.0.0.1:8000`. `AUTH_SESSION_SECRET` est
+généré par Render.
 Les schémas `auth` / `catalogue` et les rôles `bellecopie_runtime` /
 `bellecopie_lecture` s'appliquent au `migrate`. Le process web ne devient le rôle
 runtime que lorsque `DATABASE_URL_RUNTIME` est posée dans le dashboard — procédure

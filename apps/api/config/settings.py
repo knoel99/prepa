@@ -123,6 +123,8 @@ INSTALLED_APPS = [
 BELLECOPIE_FRONT_SECRET = (os.getenv("BELLECOPIE_FRONT_SECRET") or "").strip()
 
 MIDDLEWARE = [
+    # Dernier sur la réponse.
+    "config.compression.GzipJsonMiddleware",
     "comptes.middleware.ReseauPriveMiddleware",
     "catalog.middleware.FrontSecretMiddleware",
     "django.middleware.security.SecurityMiddleware",

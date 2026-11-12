@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import { origineApi } from "@/lib/origine";
+import { cibleApi } from "@/lib/origineApi";
 import { poserSecretFront } from "@/lib/secretFront";
 
 /**
@@ -24,6 +24,15 @@ function estApi(pathname: string): boolean {
   return pathname === "/api" || pathname.startsWith("/api/");
 }
 
+function retirerTransmises(entetes: Headers) {
+  // Sans X-Forwarded-For, Django traite l'appel comme le réseau privé
+  // et remplace l'hôte interne, absent de ALLOWED_HOSTS.
+  entetes.delete("x-forwarded-for");
+  entetes.delete("x-forwarded-host");
+  entetes.delete("x-forwarded-proto");
+  entetes.delete("forwarded");
+}
+
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
@@ -32,12 +41,10 @@ export function proxy(request: NextRequest) {
   }
 
   if (estApi(pathname)) {
-    const destination = new URL(`${pathname}${search}`, origineApi());
-    if (!estCatalogue(pathname)) {
-      return NextResponse.rewrite(destination);
-    }
+    const destination = cibleApi(`${pathname}${search}`);
     const entetes = new Headers(request.headers);
-    poserSecretFront(entetes);
+    retirerTransmises(entetes);
+    if (estCatalogue(pathname)) poserSecretFront(entetes);
     return NextResponse.rewrite(destination, { request: { headers: entetes } });
   }
 
