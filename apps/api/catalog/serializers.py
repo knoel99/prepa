@@ -6,7 +6,6 @@ from rest_framework import serializers
 
 from .cles import assembler, cle_pdf_fiche, segments_epreuve
 from .corpus_v1 import urls_officielles
-from .markdown_fiche import lire_markdown
 from .models import NATURES_CORRIGE, ExamContext, GeneratedCopy, NatureCopie
 from .presence import PresenceDocuments, cles_publiees, lire_presence, presence_pour
 
@@ -17,24 +16,22 @@ class _VarianteListeSerializer(serializers.Serializer):
     cle_pdf = serializers.CharField(allow_null=True)
 
 
-class _VarianteDetailSerializer(_VarianteListeSerializer):
-    markdown = serializers.CharField(allow_null=True)
-
-
 class _ValidationActiveSerializer(serializers.Serializer):
     validee_le = serializers.DateTimeField()
 
 
 class CopieDetailSerializer(serializers.ModelSerializer):
-    """Copie publiée (contenu Markdown + audit) — pour la page d'une épreuve.
+    """Métadonnées d'une copie publiée. Le corps part sur ``/texte/``.
 
     Le JSON `meta` (jetons, effort, noms de fichiers du run) reste en base et
     dans l'admin. Il ne part pas sur le catalogue public. `validation` est
     nulle sans validation active : pas de nom de relecteur dans la réponse.
+    `a_texte` lit l'annotation SQL. Lire `contenu` rechargerait le corps.
     """
 
     type = serializers.CharField(read_only=True)
     validation = serializers.SerializerMethodField()
+    a_texte = serializers.SerializerMethodField()
 
     class Meta:
         model = GeneratedCopy
@@ -47,9 +44,8 @@ class CopieDetailSerializer(serializers.ModelSerializer):
             "model",
             "published",
             "cout_usd",
-            "contenu",
-            "analyse",
             "validation",
+            "a_texte",
         )
 
     @extend_schema_field(_ValidationActiveSerializer(allow_null=True))
@@ -63,9 +59,13 @@ class CopieDetailSerializer(serializers.ModelSerializer):
             return None
         return {"validee_le": active.validee_le}
 
+    @extend_schema_field(serializers.BooleanField())
+    def get_a_texte(self, obj: GeneratedCopy) -> bool:
+        return bool(getattr(obj, "a_texte", False))
+
 
 class ExamContextListSerializer(serializers.ModelSerializer):
-    """Ligne du catalogue. Lit les annotations posées par les vues (`views._annoter`) —
+    """Ligne du catalogue. Lit les annotations posées par `fenetre.annoter` —
     aucune requête par ligne (pas de N+1). Les drapeaux de fichiers lisent la colonne
     `presence` une fois la synchro passée. Une colonne nulle relit l'inventaire du
     store, une seule fois pour la requête."""
@@ -141,7 +141,7 @@ class ExamContextListSerializer(serializers.ModelSerializer):
         return assembler(list(obj.cles_copies or []))
 
     def _drapeau(self, obj: ExamContext, annotation: str, **filtre) -> bool:
-        """Annotation posée par `views._annoter`, sinon requête (serializer hors vue)."""
+        """Annotation posée par `fenetre.annoter`, sinon requête (serializer hors vue)."""
         valeur = getattr(obj, annotation, None)
         if valeur is None:
             valeur = obj.copies.filter(published=True, **filtre).exists()
@@ -255,12 +255,11 @@ class ExamContextListSerializer(serializers.ModelSerializer):
 
 
 class ExamContextDetailSerializer(ExamContextListSerializer):
-    """Détail d'une épreuve avec ses copies publiées (contenu inclus, gratuit).
+    """Détail d'une épreuve. Les copies sont des métadonnées, sans leur corps.
 
-    Le sujet, le rapport et la copie fichier ne sont pas dans ce JSON : la
-    fiche les lit sur ``/sujet/markdown``, ``/rapport/markdown`` et
-    ``/copie/markdown`` quand l'onglet les affiche. La liste du catalogue
-    ne porte pas non plus ces corps.
+    Le sujet, le rapport et la copie fichier restent sur ``/sujet/markdown``,
+    ``/rapport/markdown`` et ``/copie/markdown``. Une variante fichier reste
+    sur ``/documents/<clé>``. Le corps d'une copie en base part sur ``/texte/``.
     """
 
     copies = serializers.SerializerMethodField()
@@ -276,11 +275,13 @@ class ExamContextDetailSerializer(ExamContextListSerializer):
 
     @extend_schema_field(CopieDetailSerializer(many=True))
     def get_copies(self, obj: ExamContext):
-        # `copies_publiees` est préchargé par la vue (Prefetch → to_attr) ; repli requête
-        # directe si le serializer est utilisé hors de cette vue (tests, admin).
+        # `copies_publiees` est préchargé par la vue (Prefetch → to_attr).
+        # Le repli passe par `copies_meta` : le même `a_texte`, sans charger le corps.
+        from .texte import copies_meta
+
         qs = getattr(obj, "copies_publiees", None)
         if qs is None:
-            qs = obj.copies.filter(published=True)
+            qs = copies_meta().filter(epreuve=obj)
         return CopieDetailSerializer(qs, many=True).data
 
     @extend_schema_field(serializers.CharField())
@@ -304,13 +305,3 @@ class ExamContextDetailSerializer(ExamContextListSerializer):
             obj.cles_annales,
             "rapport",
         )
-
-    @extend_schema_field(_VarianteDetailSerializer(many=True))
-    def get_copies_commentees(self, obj: ExamContext) -> list[dict[str, str | None]]:
-        """Chaque variante. Le Markdown n'est lu que si la clé elle-même est un .md."""
-        vues: list[dict[str, str | None]] = []
-        for variante in self._variantes(obj):
-            vue = dict(variante)
-            vue["markdown"] = lire_markdown(variante["cle_md"] or "")
-            vues.append(vue)
-        return vues

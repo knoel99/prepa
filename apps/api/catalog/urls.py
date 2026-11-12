@@ -8,18 +8,28 @@ from .validation_vues import ValidationCopieView, ValidationsEpreuveView
 from .views import (
     ExamContextDetailView,
     ExamContextListView,
+    FacettesCatalogueView,
+    VoisinesEpreuveView,
     copie_markdown,
     rapport_markdown,
     rapport_pdf,
     sujet_markdown,
     sujet_pdf,
+    texte_epreuve,
 )
 
 app_name = "catalog"
 
 urlpatterns = [
+    # Avant `<slug>` : « facettes » n'est pas une épreuve.
+    path("epreuves/facettes/", FacettesCatalogueView.as_view(), name="epreuve-facettes"),
     path("epreuves/", ExamContextListView.as_view(), name="epreuve-list"),
     path("epreuves/<slug:slug>/", ExamContextDetailView.as_view(), name="epreuve-detail"),
+    path(
+        "epreuves/<slug:slug>/voisines/",
+        VoisinesEpreuveView.as_view(),
+        name="epreuve-voisines",
+    ),
     # Onglet « Prompt » : documents à joindre et prompts pour reproduire le corrigé.
     path("epreuves/<slug:slug>/prompt/", PromptEpreuveView.as_view(), name="epreuve-prompt"),
     path(
@@ -39,6 +49,8 @@ urlpatterns = [
     path("epreuves/<slug:slug>/sujet/markdown", sujet_markdown, name="epreuve-sujet-md"),
     path("epreuves/<slug:slug>/rapport/markdown", rapport_markdown, name="epreuve-rapport-md"),
     path("epreuves/<slug:slug>/copie/markdown", copie_markdown, name="epreuve-copie-md"),
+    # Corps d'une copie en base. Pas de slash final : même raison que le Markdown fichier.
+    path("epreuves/<slug:slug>/texte/<str:adresse>", texte_epreuve, name="epreuve-texte"),
     # Contenu fichier (PDF stream ou redirect R2, Markdown texte/JSON). Pas de slash
     # final : même raison que sujet/rapport (proxy Next qui retire le /).
     path("documents/<path:cle>", document_contenu, name="document"),

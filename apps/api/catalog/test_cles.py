@@ -155,10 +155,16 @@ class FicheVariantesTests(AvecFront, TestCase):
             ["haiku", "opus", "opus-latex", "sonnet"],
         )
         par_nom = {v["variante"]: v for v in variantes}
-        self.assertEqual(par_nom["opus"]["markdown"], PHRASE_OPUS + "\n")
-        self.assertEqual(par_nom["sonnet"]["markdown"], PHRASE_SONNET + "\n")
-        self.assertEqual(par_nom["haiku"]["markdown"], PHRASE_HAIKU + "\n")
-        self.assertIsNone(par_nom["opus-latex"]["markdown"])
+        self.assertNotIn("markdown", par_nom["opus"])
+        self.assertNotIn(PHRASE_OPUS, str(detail))
+        for nom, phrase in (
+            ("opus", PHRASE_OPUS + "\n"),
+            ("sonnet", PHRASE_SONNET + "\n"),
+            ("haiku", PHRASE_HAIKU + "\n"),
+        ):
+            document = self.client.get(f"/api/catalog/documents/{par_nom[nom]['cle_md']}")
+            self.assertEqual(document.status_code, 200)
+            self.assertEqual(document.content.decode(), phrase)
         self.assertIsNone(par_nom["opus-latex"]["cle_md"])
         self.assertEqual(
             par_nom["opus-latex"]["cle_pdf"],

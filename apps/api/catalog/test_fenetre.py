@@ -1,0 +1,192 @@
+"""Filtres SQL, facettes et voisines du catalogue."""
+
+from __future__ import annotations
+
+from django.test import TestCase
+
+from catalog.client_front import AvecFront
+from catalog.fenetre import lire_normes, normaliser_comparaison
+from catalog.models import ExamContext, GeneratedCopy, NatureCopie
+
+
+def _epreuve(**champs) -> ExamContext:
+    return ExamContext.objects.create(has_sujet=True, **champs)
+
+
+class NormeTests(TestCase):
+    def test_sql_et_python_lisent_la_meme_table(self):
+        for indice, matiere in enumerate(
+            ("X", "physique-b", "Française", "physique-b---chimie", "Agro-Véto")
+        ):
+            _epreuve(
+                concours=matiere,
+                filiere="MP",
+                matiere=matiere,
+                annee=2000 + indice,
+                slug=f"norme_{indice}",
+            )
+        for brut_concours, brut_matiere, concours_norm, matiere_norm in lire_normes():
+            self.assertEqual(concours_norm, normaliser_comparaison(brut_concours))
+            self.assertEqual(matiere_norm, normaliser_comparaison(brut_matiere))
+
+
+class FenetreTests(AvecFront, TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.x = _epreuve(
+            concours="X",
+            filiere="MP",
+            matiere="physique-b",
+            annee=2024,
+            slug="x_mp_physique-b_2024",
+        )
+        cls.x_ens = _epreuve(
+            concours="X-ENS",
+            filiere="MP",
+            matiere="Maths A",
+            annee=2022,
+            slug="x-ens_mp_maths-a_2022",
+        )
+        cls.ens = _epreuve(
+            concours="ENS",
+            filiere="MP",
+            matiere="Maths C",
+            annee=2020,
+            slug="ens_mp_maths-c_2020",
+        )
+        cls.mines = _epreuve(
+            concours="Mines-Ponts",
+            filiere="PC",
+            matiere="Physique B",
+            annee=2026,
+            slug="mines-ponts_pc_physique-b_2026",
+        )
+        _epreuve(
+            concours="X",
+            filiere="mp-mpi",
+            matiere="Maths A",
+            annee=2019,
+            slug="x_mp-mpi_maths-a_2019",
+        )
+        _epreuve(
+            concours="X",
+            filiere="mp-info",
+            matiere="Info",
+            annee=2019,
+            slug="x_mp-info_info_2019",
+        )
+        GeneratedCopy.objects.create(
+            epreuve=cls.x,
+            provider="opus",
+            model="m",
+            nature=NatureCopie.CORRIGE_BRUT,
+            contenu="# brut",
+        )
+
+    def _slugs(self, **params) -> list[str]:
+        reponse = self.client.get("/api/catalog/epreuves/", params)
+        self.assertEqual(reponse.status_code, 200, reponse.content)
+        return [ligne["slug"] for ligne in reponse.json()["results"]]
+
+    def test_q_x_ens_retrouve_le_stocke_x(self):
+        for requete in ("X-ENS", "x-ens"):
+            slugs = self._slugs(q=requete)
+            self.assertIn(self.x.slug, slugs)
+            self.assertIn(self.x_ens.slug, slugs)
+            self.assertNotIn(self.ens.slug, slugs)
+
+    def test_q_physique_b_retrouve_le_slug_et_le_libelle(self):
+        slugs = self._slugs(q="physique b")
+        self.assertIn(self.x.slug, slugs)
+        self.assertIn(self.mines.slug, slugs)
+        self.assertNotIn(self.x_ens.slug, slugs)
+
+    def test_cles_repetees_sont_une_union(self):
+        slugs = self._slugs(concours=["ENS", "Mines-Ponts"])
+        self.assertCountEqual(slugs, [self.ens.slug, self.mines.slug])
+        croise = self._slugs(concours="ENS", annee=2020)
+        self.assertEqual(croise, [self.ens.slug])
+        self.assertEqual(self._slugs(concours="ENS", annee=2024), [])
+
+    def test_annee_absente_ne_retient_pas_2026(self):
+        slugs = self._slugs()
+        self.assertIn(self.x.slug, slugs)
+        self.assertIn(self.ens.slug, slugs)
+        self.assertIn(self.mines.slug, slugs)
+        self.assertEqual(self._slugs(annee="abcd"), [])
+
+    def test_concours_x_ens_garde_x_et_ecartee_ens(self):
+        slugs = self._slugs(concours="X-ENS")
+        self.assertIn(self.x.slug, slugs)
+        self.assertIn(self.x_ens.slug, slugs)
+        self.assertNotIn(self.ens.slug, slugs)
+
+    def test_filiere_mp_retient_la_liste_pas_le_morceau_inconnu(self):
+        slugs = self._slugs(filiere="MP")
+        self.assertIn("x_mp-mpi_maths-a_2019", slugs)
+        self.assertNotIn("x_mp-info_info_2019", slugs)
+        self.assertIn(self.x.slug, slugs)
+
+    def test_matiere_slug_et_libelle(self):
+        self.assertIn(self.x_ens.slug, self._slugs(matiere="maths-a"))
+        self.assertIn(self.x_ens.slug, self._slugs(matiere="Maths A"))
+
+    def test_facettes_ignorent_lannee_et_croisent_les_menus(self):
+        tout = self.client.get("/api/catalog/epreuves/facettes/", {"annee": "2026"})
+        self.assertEqual(tout.status_code, 200)
+        self.assertEqual(tout["Cache-Control"], "public, max-age=60")
+        corps = tout.json()
+        self.assertNotIn("results", corps)
+        self.assertNotIn("contenu", corps)
+        self.assertIn(2024, corps["annees"])
+        self.assertIn(2020, corps["annees"])
+        self.assertTrue(corps["avec_corrige"])
+        self.assertIn("X", corps["concours"])
+
+        pc = self.client.get("/api/catalog/epreuves/facettes/", {"filiere": "PC"}).json()
+        self.assertEqual(pc["concours"], ["Mines-Ponts"])
+        self.assertIn(2024, pc["annees"])
+
+        mines = self.client.get(
+            "/api/catalog/epreuves/facettes/", {"concours": "Mines-Ponts"}
+        ).json()
+        self.assertEqual(mines["filieres"], ["PC"])
+        self.assertIn("Maths A", mines["matieres"])
+
+    def test_voisines_ne_melangent_pas_x_et_x_ens(self):
+        _epreuve(
+            concours="X",
+            filiere="PC",
+            matiere="Maths A",
+            annee=2024,
+            slug="x_pc_maths-a_2024",
+        )
+        _epreuve(
+            concours="X",
+            filiere="MP",
+            matiere="Maths B",
+            annee=2024,
+            slug="x_mp_maths-b_2024",
+        )
+        _epreuve(
+            concours="X-ENS",
+            filiere="MP",
+            matiere="Maths A",
+            annee=2025,
+            slug="x-ens_mp_maths-a_2025",
+        )
+        reponse = self.client.get("/api/catalog/epreuves/x_mp_maths-b_2024/voisines/")
+        self.assertEqual(reponse.status_code, 200)
+        self.assertEqual(reponse["Cache-Control"], "public, max-age=60")
+        corps = reponse.json()
+        self.assertEqual(corps["precedente"]["slug"], "x_pc_maths-a_2024")
+        self.assertEqual(corps["suivante"]["slug"], "x_mp_physique-b_2024")
+        self.assertNotIn("x-ens", corps["precedente"]["slug"])
+        self.assertNotIn("x-ens", corps["suivante"]["slug"])
+        seule = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2025/voisines/").json()
+        self.assertIsNone(seule["precedente"])
+        self.assertEqual(seule["suivante"]["slug"], self.x_ens.slug)
+        self.assertEqual(
+            self.client.get("/api/catalog/epreuves/absente/voisines/").status_code,
+            404,
+        )

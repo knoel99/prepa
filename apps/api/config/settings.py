@@ -254,7 +254,9 @@ REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [],
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.AllowAny"],
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
-    "PAGE_SIZE": 100,  # l'accueil suit les pages (apps/web/src/lib/api.ts)
+    # 80 : une page HTML de /epreuves reste sous 100 Ko avec des URL de banque.
+    # Mesuré 102877 octets pour 100 lignes, 2026-11-12.
+    "PAGE_SIZE": 80,
     "DEFAULT_THROTTLE_CLASSES": ["config.limitation.LectureAnonyme"],
     "EXCEPTION_HANDLER": "config.limitation.gestionnaire_exceptions",
     "DEFAULT_THROTTLE_RATES": {
