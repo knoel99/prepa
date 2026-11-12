@@ -250,5 +250,9 @@ def test_matieres_du_registre_2026_sans_erreur():
     ):
         liens = programmes(filiere, matiere, 2026)
         assert liens and all(lien.libelle for lien in liens)
-    assert programmes("ATS", "Mathématiques", 2026)[0].url is None
+    from bellecopie.corpus.manifest import CORPUS
+
+    assert programmes("ATS", "Mathématiques", 2026)[0].url == CORPUS[
+        "programmes/programme_ats_maths_2021.pdf"
+    ]
     assert programmes("MP", "Anglais", 2026)[0].url is None

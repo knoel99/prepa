@@ -99,9 +99,10 @@ _FILIERE_NIVEAUX = {
     "TPC": ("tpc1", "tpc"),
     "PT": ("ptsi", "pt"),
     # BCPST, TB, ECG, ECT : première année puis seconde.
-    # ATS : trois voies. Le sigle nu du catalogue ne choisit pas l'option
-    # (aucun fichier `programme_ats_*`) : les voies explicites sont ATS-II,
-    # ATS-GC et ATS-CHIMIE.
+    # ATS : le sigle nu injecte maths, physique et informatique du JO du
+    # 23 août 2025 (ingénierie industrielle). Le génie civil a le même texte
+    # sur ces trois annexes. Les SII et les métiers de la chimie restent sous
+    # ATS-II, ATS-GC et ATS-CHIMIE.
     "BCPST": ("bcpst1", "bcpst2"),
     "TB": ("tb1", "tb2"),
     "ATS": ("ats", "ats"),

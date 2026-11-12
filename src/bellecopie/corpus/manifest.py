@@ -315,6 +315,11 @@ CORPUS: dict[str, str] = {
     "programmes/programme_ats-chimie_chimie_2021.pdf": "https://prepas.org/ups.php?document=54",
     "programmes/programme_ats-chimie_procedes_2021.pdf": "https://prepas.org/ups.php?document=55",
     "programmes/programme_ats-chimie_info_2021.pdf": "https://prepas.org/ups.php?document=56",
+    # Session 2026 : arrêté du 21 juillet 2025, JO du 23 août 2025.
+    # Le suffixe _2021 est le créneau d'après 2022, pas l'année du texte.
+    "programmes/programme_ats_maths_2021.pdf": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/textes/cpge/cpge-adaptation-technicien-superieur-ats/19318-cpge-ats-ingenierie-industrielle-joe-20250823-0195-0001.pdf#page=5",
+    "programmes/programme_ats_info_2021.pdf": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/textes/cpge/cpge-adaptation-technicien-superieur-ats/19318-cpge-ats-ingenierie-industrielle-joe-20250823-0195-0001.pdf#page=43",
+    "programmes/programme_ats_physique_2021.pdf": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/textes/cpge/cpge-adaptation-technicien-superieur-ats/19318-cpge-ats-ingenierie-industrielle-joe-20250823-0195-0001.pdf#page=47",
 }
 
 # Banques externes (HEC/ECG…) : documents officiels téléchargeables, décrits dans

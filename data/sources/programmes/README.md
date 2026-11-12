@@ -68,13 +68,14 @@ python scripts/programme_ocr_mistral.py --batch
 | BCPST 2021 | BO n° 26 du 1er juillet 2021 |
 | ECG et ECT 2021 | BO spécial n° 1 du 11 février 2021 |
 | TB 2021 | BO n° 30 du 29 juillet 2021 |
-| ATS | prepas.org, table des programmes (`rubrique=53`) |
+| ATS ingénierie industrielle, session 2026 | JO du 23 août 2025, arrêté du 21 juillet 2025 (eduscol) |
+| ATS métiers de la chimie | prepas.org, BO n° 24 du 11 juin 2015 |
 
 Les PDF et les Markdown OCR sont versionnés (documents publics). Les annales des banques ne le sont pas.
 
 ## Filières ajoutées en 2026
 
-Nomenclature inchangée : `programme_<niveau>_<matiere>[_2021].pdf`. Le niveau `tsi` est la seconde année TSI. `tsi1` est la première année. Les voies ATS sont `ats-ii`, `ats-gc` et `ats-chimie`. Le sigle `ATS` seul ne choisit pas de voie.
+Nomenclature inchangée : `programme_<niveau>_<matiere>[_2021].pdf`. Le niveau `tsi` est la seconde année TSI. `tsi1` est la première année. Le sigle `ATS` injecte maths, physique et informatique du JO du 23 août 2025. Les SII et les métiers de la chimie restent sous `ats-ii`, `ats-gc` et `ats-chimie`.
 
 | Fichiers | Source contrôlée le 2026-11-12 |
 |---|---|
@@ -84,6 +85,7 @@ Nomenclature inchangée : `programme_<niveau>_<matiere>[_2021].pdf`. Le niveau `
 | BCPST (SVT, physique-chimie, maths, info) | BO n° 26 du 1er juillet 2021, arrêté du 16 avril 2021, annexes extraites |
 | ECG (maths appliquées, maths approfondies, ESH, HGG) et ECT (maths, droit-économie, management) | BO spécial n° 1 du 11 février 2021. L'informatique ECG est dans les annexes de maths, pas dans un PDF à part. |
 | TB (maths, physique-chimie, SVT, biotechnologies, info) | BO n° 30 du 29 juillet 2021, arrêté du 9 juillet 2021 |
-| ATS, trois voies | prepas.org, mêmes ids que la table des programmes. Plusieurs couvertures citent le BO de 2015 ou une page de 2019 : c'est le texte encore publié pour ces voies. |
+| `programme_ats_{maths,physique,info}_2021.pdf` | JO n° 195 du 23 août 2025, arrêté du 21 juillet 2025, annexes III, V et IV. Même texte en génie civil pour ces trois annexes. Les SII diffèrent et restent dans les fichiers `ats-ii` et `ats-gc`. |
+| ATS métiers de la chimie | prepas.org. Couvertures du BO n° 24 du 11 juin 2015. Pas d'arrêté 2025 trouvé pour cette voie. |
 
 Les nouveaux PDF n'ont pas de `.md` jumeau : `MISTRAL_API_KEY` est absente, l'OCR reste à lancer (`bellecopie convert --batch`).
