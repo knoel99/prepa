@@ -73,3 +73,109 @@ def test_tables_couvrent_les_epreuves_du_registre():
     ats = {s for s, e in registre.items() if e.concours == "ATS" and e.rapport_url}
     assert set(ATS_2026) == ats
     assert "ats_ats_genie-civil_2026" not in ats
+
+
+# --- Sur un PDF synthétique (PyMuPDF, extra `ocr`) ---
+
+
+def _pdf_synthetique(chemin):
+    """5 pages A4 (842 pt). Titres : Alpha p2 y=70 (haut), Beta p3 y=300 (milieu), Gamma p4
+    y=112 (sous le seuil de haut de page), Delta p5 y=60 mais signet pointé par erreur p4."""
+    fitz = pytest.importorskip("fitz")
+    doc = fitz.open()
+    titres = {
+        1: [],
+        2: [(70, "Section Alpha")],
+        3: [(300, "Section Beta")],
+        4: [(112, "Section Gamma")],
+        5: [(60, "Section Delta")],
+    }
+    for n in range(1, 6):
+        page = doc.new_page(width=595, height=842)
+        page.insert_text((60, 52), f"texte courant page {n}", fontsize=9)
+        for y, t in titres[n]:
+            page.insert_text((60, y), t, fontsize=14)
+    doc.set_toc(
+        [
+            [1, "Section Alpha", 2],
+            [1, "Section Beta", 3],
+            [1, "Section Gamma", 4],
+            [1, "Section Delta", 4],  # signet erroné : le titre est p.5
+        ]
+    )
+    doc.save(chemin)
+    doc.close()
+    return chemin
+
+
+def test_titre_a_112_pt_n_est_pas_un_haut_de_page(tmp_path):
+    fitz = pytest.importorskip("fitz")
+    from bellecopie.corpus.rapports_communs import _signets_et_positions
+
+    with fitz.open(_pdf_synthetique(tmp_path / "s.pdf")) as doc:
+        signets, en_haut = _signets_et_positions(doc)
+    assert [s.page for s in signets] == [2, 3, 4, 5]  # Delta corrigé de p.4 à p.5
+    assert en_haut == {0: True, 1: False, 2: False, 3: True}
+    # Beta commence en milieu de p.3 : Alpha déborde sur p.3. Gamma (y=112) n'est pas en
+    # haut de page : Beta déborde sur p.4.
+    assert pages_extrait(signets, ("Section Alpha",), 5, en_haut) == [1, 2, 3]
+    assert pages_extrait(signets, ("Section Beta",), 5, en_haut) == [1, 3, 4]
+    # Delta en haut de p.5 : Gamma s'arrête p.4 (le signet erroné p.4 n'ajoute rien).
+    assert pages_extrait(signets, ("Section Gamma",), 5, en_haut) == [1, 4]
+
+
+def test_signet_decale_cherche_sur_les_pages_voisines_sinon_avertit(tmp_path):
+    fitz = pytest.importorskip("fitz")
+    from bellecopie.corpus.rapports_communs import _signets_et_positions
+
+    chemin = _pdf_synthetique(tmp_path / "s.pdf")
+    with fitz.open(chemin) as doc:
+        doc.set_toc([[1, "Section Delta", 3], [1, "Titre fantôme", 3]])
+        with pytest.warns(UserWarning, match="Titre fantôme"):
+            signets, en_haut = _signets_et_positions(doc)
+    assert signets[0].page == 5 and signets[0].y is not None  # trouvé deux pages plus loin
+    assert signets[1].page == 3 and en_haut[1] is False
+
+
+def test_rognage_de_la_premiere_et_de_la_derniere_page(tmp_path):
+    fitz = pytest.importorskip("fitz")
+    from bellecopie.corpus.rapports_communs import (
+        _signets_et_positions,
+        extraire,
+        rognages_extrait,
+    )
+
+    source = _pdf_synthetique(tmp_path / "s.pdf")
+    with fitz.open(source) as doc:
+        signets, en_haut = _signets_et_positions(doc)
+    rg = rognages_extrait(signets, ("Section Beta",), 5, en_haut)
+    # Début p.3 à partir du titre (y=300), fin p.4 juste avant Gamma (y=112).
+    assert set(rg) == {3, 4}
+    assert 280 < rg[3][0] < 300 and rg[3][1] is None
+    assert rg[4][0] is None and 90 < rg[4][1] < 112
+
+    sortie = tmp_path / "extrait.pdf"
+    extraire(source, [1, 3, 4], sortie, rg)
+    with fitz.open(sortie) as ex:
+        assert ex.page_count == 3
+        assert ex[0].rect.height == pytest.approx(842)  # page de garde intacte
+        assert ex[1].rect.height == pytest.approx(842 - rg[3][0])
+        assert ex[2].rect.height == pytest.approx(rg[4][1])
+
+
+def test_page_commune_jamais_rognee():
+    from bellecopie.corpus.rapports_communs import rognages_extrait
+
+    signets = [
+        Signet(2, "Physique", 6, 65),
+        Signet(3, "Remarques générales", 6, 104),
+        Signet(3, "Physique 1 - filière X", 7, 300),
+        Signet(3, "Physique 2 - filière X", 8, 400),
+    ]
+    en_haut = {0: True, 1: False, 2: False, 3: False}
+    rg = rognages_extrait(
+        signets, ("Physique » Remarques générales", "Physique 1 - filière X"), 20, en_haut
+    )
+    # Remarques p.6-7 (communes, entières) ; Physique 1 p.7-8 : p.7 reste entière.
+    assert 6 not in rg and 7 not in rg
+    assert rg[8] == (None, pytest.approx(396))

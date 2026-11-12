@@ -15,12 +15,21 @@ relevées à la main le 2026-11-10 (section 4 « Rapports des jurys », écrits 
 
 from __future__ import annotations
 
+import warnings
 from dataclasses import dataclass
 from pathlib import Path
 
 #: Une section ne commence « en haut de page » que si son titre est dans ce haut de page :
 #: sinon la page de début de la section suivante contient encore la fin de celle-ci.
-_HAUT_DE_PAGE = 0.2
+#: Le texte courant démarre vers y = 52 pt (page de 842 pt) et un vrai titre en haut de page
+#: se situe à 65–83 pt : le seuil (84 pt) laisse passer ces titres, pas un titre à 112 pt.
+_HAUT_DE_PAGE = 0.10
+
+#: Écart (pages) toléré entre la page d'un signet et celle où son titre figure vraiment.
+_DERIVE_SIGNET = 2
+
+#: Marge (pt) laissée au-dessus du titre d'une épreuve lors du rognage d'une page partagée.
+_MARGE_ROGNAGE = 4.0
 
 
 @dataclass(frozen=True)
@@ -28,6 +37,7 @@ class Signet:
     niveau: int
     titre: str
     page: int  # 1-indexée, comme `fitz.Document.get_toc()`
+    y: float | None = None  # ordonnée (pt, origine en haut) du titre sur sa page, si trouvé
 
 
 # Slug d'épreuve → titres de signets (dans l'ordre) qui forment son extrait.
@@ -182,24 +192,120 @@ def pages_extrait(
 
 
 def _signets_et_positions(doc) -> tuple[list[Signet], dict[int, bool]]:
-    signets = [Signet(n, t.strip(), p) for n, t, p in doc.get_toc()]
+    """Signets corrigés (page réelle du titre, ordonnée) et « titre en haut de page ».
+
+    Un signet peut pointer la page voisine de son titre : on cherche alors le titre sur les
+    pages à ±1, ±2 ; introuvable, on garde la page du signet et on avertit.
+    """
+    bruts = [Signet(n, t.strip(), p) for n, t, p in doc.get_toc()]
+    signets: list[Signet] = []
     en_haut: dict[int, bool] = {}
-    for j, s in enumerate(signets):
-        page = doc[s.page - 1]
-        zones = page.search_for(s.titre[:60]) if s.titre else []
-        en_haut[j] = bool(zones) and min(z.y0 for z in zones) < page.rect.height * _HAUT_DE_PAGE
+    for j, s in enumerate(bruts):
+        trouve = None
+        if s.titre:
+            for d in (0, 1, -1, 2, -2)[: 1 + 2 * _DERIVE_SIGNET]:
+                numero = s.page + d
+                if not 1 <= numero <= doc.page_count:
+                    continue
+                zones = doc[numero - 1].search_for(s.titre[:60])
+                if zones:
+                    trouve = (numero, min(z.y0 for z in zones))
+                    break
+        if trouve is None:
+            warnings.warn(
+                f"signet {s.titre!r} (p.{s.page}) : titre introuvable sur les pages "
+                f"{s.page - _DERIVE_SIGNET} à {s.page + _DERIVE_SIGNET}",
+                stacklevel=2,
+            )
+            signets.append(s)
+            en_haut[j] = False
+            continue
+        numero, y = trouve
+        signets.append(Signet(s.niveau, s.titre, numero, y))
+        hauteur = doc[numero - 1].rect.height
+        en_haut[j] = y < hauteur * _HAUT_DE_PAGE
     return signets, en_haut
 
 
-def extraire(source: Path, pages: list[int], destination: Path) -> None:
-    """Écrit les ``pages`` (1-indexées) de ``source`` dans ``destination``."""
+#: Rognage d'une page : (y0, y1) en pt, origine en haut ; ``None`` = pas de rognage de ce côté.
+Rognage = tuple[float | None, float | None]
+
+
+def _est_commun(chemin: str) -> bool:
+    """Pages communes (remarques générales de la discipline, annexes) : jamais rognées."""
+    return "Remarques générales" in chemin or chemin.startswith("Annexes")
+
+
+def rognages_extrait(
+    signets: list[Signet], chemins: tuple[str, ...], nb_pages: int, suite_en_haut
+) -> dict[int, Rognage]:
+    """Rognage vertical de la première et de la dernière page de la section de l'épreuve.
+
+    La section ne garde que ce qui va de son titre à celui de la section suivante quand l'un
+    ou l'autre n'est pas en haut de page. Une page qui appartient aussi à une partie commune
+    de l'extrait n'est pas rognée.
+    """
+    rognees: dict[int, list[float | None]] = {}
+    entieres: set[int] = set()
+    for chemin in chemins:
+        i = trouver(signets, chemin)
+        debut, fin = plage_section(signets, i, nb_pages, suite_en_haut)
+        if _est_commun(chemin):
+            entieres.update(range(debut, fin + 1))
+            continue
+        s = signets[i]
+        if s.y is not None and not suite_en_haut.get(i, True):
+            rognees.setdefault(debut, [None, None])[0] = max(0.0, s.y - _MARGE_ROGNAGE)
+        for j in range(i + 1, len(signets)):
+            if signets[j].niveau <= s.niveau:
+                suivant = signets[j]
+                if suivant.y is not None and not suite_en_haut.get(j, True) and suivant.page == fin:
+                    rognees.setdefault(fin, [None, None])[1] = max(0.0, suivant.y - _MARGE_ROGNAGE)
+                break
+    return {p: (haut, bas) for p, (haut, bas) in rognees.items() if p not in entieres}
+
+
+def extraire(
+    source: Path,
+    pages: list[int],
+    destination: Path,
+    rognages: dict[int, Rognage] | None = None,
+) -> None:
+    """Écrit les ``pages`` (1-indexées) de ``source`` dans ``destination``.
+
+    ``rognages`` : page de ``source`` → (y0, y1) à conserver (cropbox ; ``None`` = bord).
+    """
     import fitz  # extra `ocr` (PyMuPDF)
 
+    rognages = rognages or {}
     with fitz.open(source) as doc, fitz.open() as sortie:
         for page in pages:
             sortie.insert_pdf(doc, from_page=page - 1, to_page=page - 1)
+            if page in rognages:
+                haut, bas = rognages[page]
+                r = sortie[-1].rect
+                sortie[-1].set_cropbox(
+                    fitz.Rect(
+                        r.x0,
+                        haut if haut is not None else r.y0,
+                        r.x1,
+                        bas if bas is not None else r.y1,
+                    )
+                )
         destination.parent.mkdir(parents=True, exist_ok=True)
         sortie.save(destination, garbage=3, deflate=True)
+
+
+def plan_rognages(source_mines: Path) -> dict[str, dict[int, Rognage]]:
+    """Slug Mines-Ponts → rognage des pages partagées avec une autre épreuve."""
+    import fitz
+
+    with fitz.open(source_mines) as doc:
+        signets, en_haut = _signets_et_positions(doc)
+        return {
+            sg: rognages_extrait(signets, chemins, doc.page_count, en_haut)
+            for sg, chemins in MINES_PONTS_2026.items()
+        }
 
 
 def plan(source_mines: Path | None, source_ats: Path | None) -> dict[str, list[int]]:
