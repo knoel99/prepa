@@ -98,6 +98,26 @@ Render n'envoie pas les fichiers.
    `sync_docs_to_r2 --canonique` pousse en plus `corriges/<slug>/brut.md` et
    `corriges/<slug>/guide.md` (option `--corriges-dir`) ; la revue reste en base.
 
+   **Piège du `.gitignore` sur les branches de données.** Les corrigés sont versionnés
+   sur des branches `donnees/*`, mais le bloc « Repli legacy » du `.gitignore` ignore
+   `data/generated/corriges/*.md|*.pdf|*.json` : un **nouveau** fichier y est ignoré en
+   silence (rien dans `git status`, rien dans le commit). `scripts/verifier_corriges.py`
+   liste les fichiers du dossier présents sur disque, ignorés et non suivis (hors
+   `.construction/`) : **erreur bloquante** sur une branche `donnees/*`, avertissement
+   ailleurs, avec la commande à lancer. Hors dépôt git (dépôt public extrait, archive),
+   ce contrôle est sauté. Pour ajouter :
+
+   ```bash
+   make donnees-add ARGS=--dry-run     # ce qui serait ajouté
+   make donnees-add                    # git add -f (scripts/ajouter_donnees.py)
+   make donnees-add ARGS="<slug> …"    # restreint à quelques épreuves
+   ```
+
+   Sont repris les corrigés nouveaux ou modifiés (`.md`, `.tex`, `.pdf`, `.meta.json`),
+   les revues (`revue*_<slug>.md`), `BILAN-*`, `MANIFESTE-*`, `figures/` et les sources
+   `data/sources/annales/<slug>/` des épreuves concernées ; jamais `.construction/` ni les
+   sous-produits LaTeX (`.aux`, `.log`…).
+
    **Figures** ([`CORRIGES.md`](CORRIGES.md#figures)). `sync_docs_to_r2 --canonique`
    envoie `figures/<slug>/<nom>.svg` vers `corriges/<slug>/figures/<nom>.svg`, sans
    `src/`. `ingest_catalog` réécrit, dans le brut et le guidé,

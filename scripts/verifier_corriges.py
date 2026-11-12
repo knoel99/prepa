@@ -9,12 +9,22 @@ la présence des fichiers, la méta, la structure imposée, les constructions qu
 ne rend pas, et les figures (docs/CORRIGES.md, « Figures ») : chaque image pointe vers
 un `figures/<slug>/<nom>.svg` existant, pas de `<svg>`/`<img>`/`data:`/chemin absolu,
 concordance avec `meta.figures`, SVG sans script, gestionnaire `on…=` ni lien externe.
+
+Contrôle git (piège du `.gitignore`, docs/PIPELINE.md) : le bloc « Repli legacy » du
+`.gitignore` ignore `data/generated/corriges/*.md|*.pdf|*.json`. Sur une branche de données,
+un NOUVEAU corrigé (ou revue, BILAN…) est donc ignoré en silence par `git add`. Le script
+liste les fichiers du dossier présents sur disque, ignorés et non suivis (hors
+`.construction/`) : erreur bloquante sur une branche `donnees/*`, avertissement ailleurs, avec
+la commande `git add -f …` (ou `make donnees-add`). Hors dépôt git (dépôt public extrait,
+archive), ce contrôle est sauté.
 """
 
 from __future__ import annotations
 
 import json
 import re
+import shlex
+import subprocess
 import sys
 from pathlib import Path
 
@@ -226,6 +236,75 @@ def verifier_figures(slug: str, meta: dict, textes: dict[str, str]) -> tuple[lis
     return erreurs, alertes
 
 
+#: Dossiers de travail jamais versionnés (sources intermédiaires de construction des figures).
+HORS_DONNEES = {".construction"}
+#: Préfixe des branches qui versionnent les corrigés (docs/PIPELINE.md, « Branches de données »).
+PREFIXE_BRANCHE_DONNEES = "donnees/"
+
+
+def _git(args: list[str], cwd: Path) -> str | None:
+    """Sortie de `git <args>` lancé dans `cwd`, ou None hors dépôt git (ou sans git)."""
+    try:
+        res = subprocess.run(
+            ["git", *args], cwd=cwd, capture_output=True, text=True, check=False, timeout=60
+        )
+    except (FileNotFoundError, NotADirectoryError, subprocess.TimeoutExpired):
+        return None
+    return res.stdout if res.returncode == 0 else None
+
+
+def branche_courante(dossier: Path) -> str | None:
+    """Nom de la branche (vide en HEAD détachée), None hors dépôt git."""
+    sortie = _git(["branch", "--show-current"], dossier)
+    return None if sortie is None else sortie.strip()
+
+
+def fichiers_ignores(dossier: Path) -> list[Path] | None:
+    """Fichiers de `dossier` présents sur disque, ignorés par git et non suivis.
+
+    Exclut `.construction/`. None si `dossier` n'est pas dans un dépôt git (pas de contrôle).
+    """
+    if not dossier.is_dir() or _git(["rev-parse", "--is-inside-work-tree"], dossier) is None:
+        return None
+    sortie = _git(
+        ["ls-files", "--others", "--ignored", "--exclude-standard", "-z", "--", "."], dossier
+    )
+    if sortie is None:
+        return None
+    chemins = []
+    for rel in filter(None, sortie.split("\0")):
+        if HORS_DONNEES & set(Path(rel).parts):
+            continue
+        chemins.append(dossier / rel)
+    return sorted(chemins)
+
+
+def controle_git(dossier: Path) -> tuple[list[str], list[str]]:
+    """(erreurs, alertes) du contrôle « fichiers ignorés en silence » ; rien hors dépôt git."""
+    ignores = fichiers_ignores(dossier)
+    if not ignores:
+        return [], []
+    branche = branche_courante(dossier) or ""
+    try:
+        racine = Path(_git(["rev-parse", "--show-toplevel"], dossier).strip())
+        rel = [str(p.relative_to(racine)) for p in ignores]
+    except (AttributeError, ValueError):
+        rel = [str(p) for p in ignores]
+    lignes = [f"{len(rel)} fichier(s) de corrigés ignoré(s) par git et non suivi(s) :"]
+    lignes += [f"     {r}" for r in rel[:20]]
+    if len(rel) > 20:
+        lignes.append(f"     … et {len(rel) - 20} autre(s)")
+    lignes.append(
+        "   à ajouter avec : make donnees-add   (ou : git add -f "
+        + " ".join(shlex.quote(r) for r in rel[:5])
+        + (" …)" if len(rel) > 5 else ")")
+    )
+    message = "\n".join(lignes)
+    if branche.startswith(PREFIXE_BRANCHE_DONNEES):
+        return [f"branche {branche} : {message}"], []
+    return [], [message]
+
+
 def main(argv: list[str]) -> int:
     slugs = argv or sorted(
         p.name[len("corrige_") : -len(".meta.json")] for p in DOSSIER.glob("corrige_*.meta.json")
@@ -244,7 +323,14 @@ def main(argv: list[str]) -> int:
             print(f"   ! {a}")
         ko += bool(erreurs)
     print(f"{len(slugs) - ko}/{len(slugs)} corrigé(s) conformes.")
-    return 1 if ko else 0
+    erreurs, alertes = controle_git(DOSSIER)
+    if erreurs or alertes:
+        print("[KO] git" if erreurs else "[!] git")
+        for e in erreurs:
+            print(f"   ✗ {e}")
+        for a in alertes:
+            print(f"   ! {a}")
+    return 1 if ko or erreurs else 0
 
 
 if __name__ == "__main__":
