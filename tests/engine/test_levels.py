@@ -79,7 +79,7 @@ def test_paliers_cumulatifs_et_rapport_reserve_au_jury(monkeypatch, tmp_path):
     ce = _corpus_factice(monkeypatch, tmp_path)
     plans = {n: levels.composer(n, "X-ENS", "MP", "Maths A", 2022) for n in levels.LEVELS}
     paliers = [set(_chemins(plans[n])) for n in ("touriste", "programme", "annales", "jury")]
-    for petit, grand in zip(paliers, paliers[1:]):
+    for petit, grand in zip(paliers, paliers[1:], strict=False):
         assert petit < grand  # inclusion stricte : chaque palier ajoute quelque chose
     assert plans["touriste"].brut and not plans["jury"].brut
     for niveau in ("touriste", "programme", "annales"):

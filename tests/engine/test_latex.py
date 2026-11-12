@@ -45,7 +45,9 @@ def test_equilibrage_ferme_tout_et_est_idempotent(texte):
 def test_axis_oublie_dans_tikzpicture():
     texte = "\\begin{tikzpicture}\\begin{axis}\\addplot{x};\\end{tikzpicture}"
     corrige, corrections = equilibrer_environnements(texte)
-    assert corrige == "\\begin{tikzpicture}\\begin{axis}\\addplot{x};\\end{axis}\n\\end{tikzpicture}"
+    assert (
+        corrige == "\\begin{tikzpicture}\\begin{axis}\\addplot{x};\\end{axis}\n\\end{tikzpicture}"
+    )
     assert corrections == ["\\end{axis} inséré avant \\end{tikzpicture}"]
 
 

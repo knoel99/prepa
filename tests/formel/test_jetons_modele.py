@@ -49,69 +49,88 @@ def _suivants(e: Etat, verrou: bool, cas: bool):
     for i, nom in enumerate(DEMANDES):
         pc = e.pc_demande[i]
         if pc == "debut" and (not verrou or e.verrou is None):
-            yield f"{nom} : début de transaction" + (" + verrou du compte" if verrou else ""), Etat(
-                _remplacer(e.pc_demande, i, "invalider"),
-                e.jeton,
-                nom if verrou else e.verrou,
-                e.pc_clic,
-                e.cible,
-                e.succes,
+            yield (
+                f"{nom} : début de transaction" + (" + verrou du compte" if verrou else ""),
+                Etat(
+                    _remplacer(e.pc_demande, i, "invalider"),
+                    e.jeton,
+                    nom if verrou else e.verrou,
+                    e.pc_clic,
+                    e.cible,
+                    e.succes,
+                ),
             )
         elif pc == "invalider":
             jetons = tuple("utilise" if j == "ouvert" else j for j in e.jeton)
-            yield f"{nom} : UPDATE des liens ouverts", Etat(
-                _remplacer(e.pc_demande, i, "creer"),
-                jetons,
-                e.verrou,
-                e.pc_clic,
-                e.cible,
-                e.succes,
+            yield (
+                f"{nom} : UPDATE des liens ouverts",
+                Etat(
+                    _remplacer(e.pc_demande, i, "creer"),
+                    jetons,
+                    e.verrou,
+                    e.pc_clic,
+                    e.cible,
+                    e.succes,
+                ),
             )
         elif pc == "creer":
-            yield f"{nom} : INSERT du nouveau lien", Etat(
-                _remplacer(e.pc_demande, i, "valider"),
-                _remplacer(e.jeton, i, "insere"),
-                e.verrou,
-                e.pc_clic,
-                e.cible,
-                e.succes,
+            yield (
+                f"{nom} : INSERT du nouveau lien",
+                Etat(
+                    _remplacer(e.pc_demande, i, "valider"),
+                    _remplacer(e.jeton, i, "insere"),
+                    e.verrou,
+                    e.pc_clic,
+                    e.cible,
+                    e.succes,
+                ),
             )
         elif pc == "valider":
-            yield f"{nom} : COMMIT", Etat(
-                _remplacer(e.pc_demande, i, "fin"),
-                _remplacer(e.jeton, i, "ouvert"),
-                None if verrou else e.verrou,
-                e.pc_clic,
-                e.cible,
-                e.succes,
+            yield (
+                f"{nom} : COMMIT",
+                Etat(
+                    _remplacer(e.pc_demande, i, "fin"),
+                    _remplacer(e.jeton, i, "ouvert"),
+                    None if verrou else e.verrou,
+                    e.pc_clic,
+                    e.cible,
+                    e.succes,
+                ),
             )
     for k, nom in enumerate(CLICS):
         if e.pc_clic[k] == "pret":
             for i, j in enumerate(e.jeton):
                 if j == "ouvert":
-                    yield f"{nom} : _ouvrir() lit le lien de {DEMANDES[i]}", Etat(
-                        e.pc_demande,
-                        e.jeton,
-                        e.verrou,
-                        _remplacer(e.pc_clic, k, "lu"),
-                        _remplacer(e.cible, k, i),
-                        e.succes,
+                    yield (
+                        f"{nom} : _ouvrir() lit le lien de {DEMANDES[i]}",
+                        Etat(
+                            e.pc_demande,
+                            e.jeton,
+                            e.verrou,
+                            _remplacer(e.pc_clic, k, "lu"),
+                            _remplacer(e.cible, k, i),
+                            e.succes,
+                        ),
                     )
         elif e.pc_clic[k] == "lu":
             i = e.cible[k]
             fini = _remplacer(e.pc_clic, k, "fini")
             if not cas or e.jeton[i] == "ouvert":
-                yield f"{nom} : UPDATE, lien de {DEMANDES[i]} consommé", Etat(
-                    e.pc_demande,
-                    _remplacer(e.jeton, i, "utilise"),
-                    e.verrou,
-                    fini,
-                    e.cible,
-                    _remplacer(e.succes, i, e.succes[i] + 1),
+                yield (
+                    f"{nom} : UPDATE, lien de {DEMANDES[i]} consommé",
+                    Etat(
+                        e.pc_demande,
+                        _remplacer(e.jeton, i, "utilise"),
+                        e.verrou,
+                        fini,
+                        e.cible,
+                        _remplacer(e.succes, i, e.succes[i] + 1),
+                    ),
                 )
             else:
-                yield f"{nom} : UPDATE, aucune ligne prise (JetonInvalide)", Etat(
-                    e.pc_demande, e.jeton, e.verrou, fini, e.cible, e.succes
+                yield (
+                    f"{nom} : UPDATE, aucune ligne prise (JetonInvalide)",
+                    Etat(e.pc_demande, e.jeton, e.verrou, fini, e.cible, e.succes),
                 )
 
 

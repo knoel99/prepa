@@ -143,14 +143,14 @@ setup: check-node venv copy-env install web-install
 
 .PHONY: lint
 lint:
-	$(RUFF) check src $(API_DIR)
-	$(RUFF) format --check src $(API_DIR)
-	@echo "✓ Ruff OK (src + apps/api)"
+	$(RUFF) check src $(API_DIR) tests scripts
+	$(RUFF) format --check src $(API_DIR) tests scripts
+	@echo "✓ Ruff OK (src + apps/api + tests + scripts)"
 	(cd $(WEB_DIR) && npm run lint)
 
 .PHONY: format fmt
 format fmt:
-	$(RUFF) format src $(API_DIR)
+	$(RUFF) format src $(API_DIR) tests scripts
 	@echo "✓ Formatage appliqué"
 
 .PHONY: test

@@ -41,13 +41,21 @@ def run_pandoc(md: Path, pdf: Path, engine: str) -> tuple[bool, str]:
     header.write_text(header_for(engine), encoding="utf-8")
     titre = md.stem.replace("copie_", "").replace("corrige_", "").replace("_", " ")
     cmd = [
-        "pandoc", str(md), "-o", str(pdf),
+        "pandoc",
+        str(md),
+        "-o",
+        str(pdf),
         f"--pdf-engine={engine}",
-        "--include-in-header", str(header),
-        "-V", "geometry:margin=2.2cm",
-        "-V", "colorlinks=true",
-        "-V", "linkcolor=black",
-        "-M", f"title={titre}",
+        "--include-in-header",
+        str(header),
+        "-V",
+        "geometry:margin=2.2cm",
+        "-V",
+        "colorlinks=true",
+        "-V",
+        "linkcolor=black",
+        "-M",
+        f"title={titre}",
         "--highlight-style=tango",
     ]
     try:
@@ -73,8 +81,12 @@ def convertir(md: Path, pdf: Path, engines: list[str]) -> bool:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Copie IA Markdown -> PDF (équations préservées).")
-    ap.add_argument("sources", nargs="*", type=Path,
-                    help="fichiers .md (défaut : data/generated/copies/copie_*.md + legacy corrige_*.md)")
+    ap.add_argument(
+        "sources",
+        nargs="*",
+        type=Path,
+        help="fichiers .md (défaut : data/generated/copies/copie_*.md + legacy corrige_*.md)",
+    )
     ap.add_argument("--engine", choices=ENGINES, help="forcer un moteur (défaut : auto)")
     ap.add_argument("--out", type=Path, help="PDF de sortie (si une seule source)")
     args = ap.parse_args()
@@ -87,6 +99,7 @@ def main() -> int:
     else:
         # Copies courantes (copie_*) + héritées (corrige_*), hors fichiers d'audit (analyse_*).
         from bellecopie.config import COPIES_DIR
+
         d = COPIES_DIR
         sources = sorted(p for pfx in ("copie_", "corrige_") for p in d.glob(f"{pfx}*.md"))
     if not sources:
