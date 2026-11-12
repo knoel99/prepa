@@ -9,6 +9,9 @@ on:
       - "src/**"
       - "apps/api/**"
       - "tests/**"
+      - "agents/**"
+      - ".claude/agents/**"
+      - "scripts/generer_agents.py"
       - "pyproject.toml"
       - ".github/workflows/ci.yml"
   pull_request:
@@ -16,6 +19,9 @@ on:
       - "src/**"
       - "apps/api/**"
       - "tests/**"
+      - "agents/**"
+      - ".claude/agents/**"
+      - "scripts/generer_agents.py"
       - "pyproject.toml"
       - ".github/workflows/ci.yml"
 

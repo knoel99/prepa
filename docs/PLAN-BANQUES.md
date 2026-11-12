@@ -185,19 +185,22 @@ familles hors CPGE un filtre de premier niveau (« Ingénieurs », « Commerce �
 
 ## 5. Sous-agents de collecte et de relecture
 
-Les tâches récurrentes de ce plan ont chacune un sous-agent dans `.claude/agents/`. Aucun ne
-modifie le code : ils rendent des tableaux TSV et des entrées à coller, que la session
-principale relit avant le commit (seul `chercheur-programmes` dépose des PDF sous
+Les tâches récurrentes de ce plan ont chacune une fiche neutre dans `agents/`, utilisable par
+n'importe quel agent (Claude Code, Cursor, Codex, Grok, Gemini…) ; `agents/README.md` donne la
+correspondance entre palier et modèle pour chaque fournisseur. Les sous-agents Claude Code de
+`.claude/agents/` en sont générés par `scripts/generer_agents.py`, et `pytest` vérifie qu'ils sont
+à jour. Aucun rôle ne modifie le code : ils rendent des tableaux TSV et des entrées à coller, que
+l'agent principal relit avant le commit (seul `chercheur-programmes` dépose des PDF sous
 `data/sources/programmes/`).
 
-| Sous-agent | Modèle | Effort | Rôle |
+| Fiche | Palier (Claude) | Effort | Rôle |
 |---|---|---|---|
-| `collecteur-banque` | Sonnet | high | relever les sujets et rapports d'une banque pour une session, page de garde contrôlée |
-| `classeur-pdf` | Haiku | low | classer en lot des PDF déjà listés par un script |
-| `verificateur-sources` | Haiku | low | contrôler que les URL déclarées répondent et pointent vers le bon document |
-| `decoupeur-rapport` | Sonnet | medium | repérer les pages de chaque épreuve dans un rapport commun ou un PDF ECRICOME |
-| `chercheur-programmes` | Sonnet | medium | trouver et déposer les programmes officiels manquants (lot L0) |
-| `relecteur-corrige` | Opus | high | relire une copie ou un corrigé contre sujet, rapport et programme |
+| `collecteur-banque` | medium (Sonnet) | high | relever les sujets et rapports d'une banque pour une session, page de garde contrôlée |
+| `classeur-pdf` | small (Haiku) | low | classer en lot des PDF déjà listés par un script |
+| `verificateur-sources` | small (Haiku) | low | contrôler que les URL déclarées répondent et pointent vers le bon document |
+| `decoupeur-rapport` | medium (Sonnet) | medium | repérer les pages de chaque épreuve dans un rapport commun ou un PDF ECRICOME |
+| `chercheur-programmes` | medium (Sonnet) | medium | trouver et déposer les programmes officiels manquants (lot L0) |
+| `relecteur-corrige` | large (Opus) | high | relire une copie ou un corrigé contre sujet, rapport et programme |
 
 Règle commune : aucune URL n'est écrite de mémoire, et rien de ce qui est téléchargé n'est
 exécuté.

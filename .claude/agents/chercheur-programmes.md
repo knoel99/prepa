@@ -6,6 +6,8 @@ model: sonnet
 effort: medium
 ---
 
+<!-- Généré par scripts/generer_agents.py depuis agents/chercheur-programmes.md : ne pas modifier. -->
+
 On te donne une filière, des matières et un millésime (par exemple « PSI, maths et physique-chimie, 2021 »). Réponds en français.
 
 Avant de commencer, lis `data/sources/programmes/README.md` et `src/bellecopie/corpus/millesime.py` (`_MATIERE_CODE`, `_FILIERE_NIVEAUX`) pour la nomenclature `programme_<niveau>_<matiere>[_2021].pdf`.
