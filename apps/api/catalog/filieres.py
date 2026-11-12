@@ -71,6 +71,27 @@ def decouper_liste(segment: str) -> tuple[str, ...] | None:
     return tuple(trouvees)
 
 
+def libelle_filiere(segment: str) -> str:
+    """Graphie du menu. Un sigle connu garde sa casse, le reste passe en capitales."""
+    morceaux = [morceau for morceau in (segment or "").strip().split("-") if morceau]
+    if not morceaux:
+        return (segment or "").strip()
+    return "-".join(LIBELLES.get(morceau.lower(), morceau.upper()) for morceau in morceaux)
+
+
+def retient_filiere(stockee: str, demandees: tuple[str, ...]) -> bool:
+    """Vrai si le libellé simple, ou une partie d'une liste de sigles, est demandé.
+
+    MP retient ``mp`` et ``mp-mpi``. MP ne retient pas ``mp-info``.
+    """
+    if not demandees:
+        return True
+    liste = decouper_liste(stockee)
+    presentes = [LIBELLES[sigle] for sigle in liste] if liste else [libelle_filiere(stockee)]
+    voulus = {libelle_filiere(demande) for demande in demandees}
+    return any(presente in voulus for presente in presentes)
+
+
 def est_simple(segment: str) -> bool:
     """Vrai pour un sigle du catalogue, pas pour une liste."""
     return (segment or "").strip().lower() in LIBELLES

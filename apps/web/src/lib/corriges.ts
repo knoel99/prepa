@@ -23,7 +23,7 @@ export const USAGE_MODE_CORRIGE = {
     "Cherchez d'abord seul. En cas de blocage, ouvrez une indication, réessayez, puis seulement la solution.",
 } as const satisfies Record<ModeCorrige, string>;
 
-type AvecNature = Pick<CopieDetail, "avec_rapport_jury" | "contenu"> & { nature?: NatureCopie };
+type AvecNature = Pick<CopieDetail, "avec_rapport_jury" | "a_texte"> & { nature?: NatureCopie };
 
 export function natureDe(copie: { nature?: NatureCopie }): NatureCopie {
   return copie.nature ?? "copie";
@@ -43,7 +43,7 @@ export function copiesOrigine<T extends { nature?: NatureCopie }>(copies: readon
 export function corrigesPublies<T extends AvecNature>(
   copies: readonly T[],
 ): Record<ModeCorrige, T | null> {
-  const avecTexte = copies.filter((copie) => copie.contenu.trim());
+  const avecTexte = copies.filter((copie) => copie.a_texte);
   const guide = avecTexte.find((copie) => natureDe(copie) === "corrige_guide") ?? null;
   let brut = avecTexte.find((copie) => natureDe(copie) === "corrige_brut") ?? null;
   if (!brut && guide) {
@@ -53,8 +53,8 @@ export function corrigesPublies<T extends AvecNature>(
 }
 
 /** Vrai si l'épreuve publie au moins un corrigé brut ou guidé. */
-export function aDesCorrigesPublies(copies: readonly { nature?: NatureCopie; contenu: string }[]): boolean {
-  return copies.some((copie) => natureDe(copie) !== "copie" && copie.contenu.trim() !== "");
+export function aDesCorrigesPublies(copies: readonly { nature?: NatureCopie; a_texte: boolean }[]): boolean {
+  return copies.some((copie) => natureDe(copie) !== "copie" && copie.a_texte);
 }
 
 /** Mode affiché : la demande si elle existe, sinon `brut`, sinon l'autre. */

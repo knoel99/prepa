@@ -1,19 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { compteursDiscussions, listerCatalogueComplet } from "@/lib/api";
+import { lirePageCatalogue } from "@/lib/api";
 import { TITRE_ACCUEIL_VISIBLE } from "@/lib/arbitrages";
 import {
   estCatalogueEntier,
   etatDesFiltres,
-  filtrerCatalogue,
   hrefFiltres,
+  hrefPage,
   lireFiltres,
-  optionsMenus,
   toutSupprimer,
   type OptionsFiltres,
 } from "@/lib/filtres";
 import { DESCRIPTION_CATALOGUE, TITRE_CATALOGUE, metaPage, numeroPage } from "@/lib/seo";
-import type { CompteursDiscussions, EpreuveList } from "@/lib/types";
+import type { EpreuveList, Paginated } from "@/lib/types";
 import { FiltresCatalogue } from "@/components/FiltresCatalogue";
 import { TableauCatalogue } from "@/components/TableauCatalogue";
 import { MARQUE } from "@/lib/marque";
@@ -41,12 +40,30 @@ export async function generateMetadata({
   });
 }
 
-function trier(epreuves: EpreuveList[]): EpreuveList[] {
-  return [...epreuves].sort((a, b) => {
-    const demo = Number(a.concours !== "Démo") - Number(b.concours !== "Démo");
-    if (demo !== 0) return demo;
-    return b.annee - a.annee || a.matiere.localeCompare(b.matiere, "fr");
-  });
+function PagesCatalogue({
+  etat,
+  page,
+  fenetre,
+}: {
+  etat: ReturnType<typeof etatDesFiltres>;
+  page: number;
+  fenetre: Paginated<EpreuveList>;
+}) {
+  if (page <= 1 && !fenetre.next) return null;
+  return (
+    <nav className="flex shrink-0 gap-4" aria-label="Pages du catalogue">
+      {page > 1 ? (
+        <Link href={hrefPage(etat, page - 1)} className="lien">
+          Page précédente
+        </Link>
+      ) : null}
+      {fenetre.next ? (
+        <Link href={hrefPage(etat, page + 1)} className="lien">
+          Page suivante
+        </Link>
+      ) : null}
+    </nav>
+  );
 }
 
 export default async function Catalogue({
@@ -57,42 +74,22 @@ export default async function Catalogue({
   const sp = await searchParams;
   const lecture = lireFiltres(sp);
   const etat = etatDesFiltres(lecture);
-
-  let count = 0;
-  let stockCount = 0;
-  let epreuves: EpreuveList[] = [];
-  let options: OptionsFiltres = {
-    concours: [],
-    filieres: [],
-    matieres: [],
-    annees: [],
-    avecCorrige: false,
-  };
-  let horsLigne = false;
-  // Colonne Discussions : un seul appel agrégé. Muet, il laisse des tirets.
-  const fils: Promise<CompteursDiscussions> = compteursDiscussions().catch(() => ({}));
-  try {
-    const stock = await listerCatalogueComplet();
-    stockCount = stock.count;
-    options = optionsMenus(stock.epreuves, etat);
-    if (!lecture.anneeInvalide) {
-      epreuves = trier(filtrerCatalogue(stock.epreuves, etat, options.annees));
-      count = epreuves.length;
-    }
-  } catch {
-    horsLigne = true;
-  }
-  const nbFils = await fils;
+  const page = numeroPage(sp.page);
+  const vue = await lirePageCatalogue(etat, page);
+  const options: OptionsFiltres = vue.facettes;
+  const epreuves = vue.fenetre?.results ?? [];
+  const count = vue.fenetre?.count ?? 0;
+  const baseVide = options.annees.length === 0 && options.concours.length === 0 && !options.avecCorrige;
 
   return (
     <div className="cadre flex h-full min-h-0 flex-col gap-4">
       <h1 className={TITRE_ACCUEIL_VISIBLE ? "titre-page" : "sr-only"}>{TITRE_CATALOGUE}</h1>
-      {horsLigne ? (
+      {vue.horsLigne ? (
         <p className="texte-aide m-0">
           Le catalogue n&apos;a pas répondu. Lancez <code>make dev</code> (API sur le port 8000),
           puis rechargez.
         </p>
-      ) : stockCount === 0 ? (
+      ) : baseVide ? (
         <p className="texte-aide m-0">
           Aucune épreuve en base. <code>make dev</code> sème la démo et le catalogue Maths A.
         </p>
@@ -112,11 +109,12 @@ export default async function Catalogue({
             <div className="min-h-0 w-full min-w-0 flex-1">
               <TableauCatalogue
                 epreuves={epreuves}
-                nbFils={nbFils}
+                nbFils={vue.fils}
                 annuaireEntier={estCatalogueEntier(etat, options.annees)}
               />
             </div>
           )}
+          {vue.fenetre ? <PagesCatalogue etat={etat} page={page} fenetre={vue.fenetre} /> : null}
         </>
       )}
     </div>

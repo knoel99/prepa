@@ -21,9 +21,9 @@ from bellecopie.generation.prompt_public import Production, prompt_public
 from .cles import cle_pdf_fiche
 from .models import ExamContext, GeneratedCopy, NatureCopie
 from .serializers import ExamContextListSerializer
+from .texte import queryset_fiche
 from .views import (
     TYPE_RAPPORT,
-    ExamContextDetailView,
     _CachePublicMixin,
     _url_officielle,
     epreuve_par_slug,
@@ -93,7 +93,7 @@ class PromptEpreuveView(_CachePublicMixin, generics.GenericAPIView):
     lookup_field = "slug"
 
     def get_queryset(self):
-        return ExamContextDetailView().get_queryset()
+        return queryset_fiche()
 
     def get(self, request, *args, **kwargs):
         epreuve = epreuve_par_slug(self.get_queryset(), kwargs["slug"])

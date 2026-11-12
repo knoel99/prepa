@@ -15,78 +15,30 @@ Le fichier adressé par sa clé reste `GET /api/catalog/documents/<clé>`.
 
 from __future__ import annotations
 
-import unicodedata
-
 from config.limitation import limiter_lecture
-from django.db.models import Count, Exists, OuterRef, Prefetch, Q
 from django.http import Http404, HttpResponse, HttpResponseRedirect
 from rest_framework import generics
+from rest_framework.response import Response
+from rest_framework.views import APIView
 
 from bellecopie.corpus.index import _slugify
 
 from .alias_identite import identite_canonique
 from .cles import decouper_slug
 from .corpus_v1 import filtrer_v1, urls_officielles
+from .fenetre import facettes_catalogue, lire_selection, queryset_catalogue, voisines_epreuve
 from .filieres import decouper_liste
 from .markdown_fiche import lire_markdown
-from .models import NATURES_CORRIGE, ExamContext, GeneratedCopy, NatureCopie, ValidationCorrige
+from .models import ExamContext
 from .serializers import ExamContextDetailSerializer, ExamContextListSerializer
+from .texte import lire_texte, parser_adresse, queryset_fiche
 
 # Types d'URL officielle (le modèle Document PDF a été retiré).
 TYPE_SUJET = "sujet"
 TYPE_RAPPORT = "rapport"
 
-# Filtres acceptés en query string sur la liste (clé publique -> champ modèle).
-_FILTRES = {
-    "concours": "concours__iexact",
-    "filiere": "filiere__iexact",
-    "matiere": "matiere__icontains",
-    "annee": "annee",
-}
-
 # Durée de fraîcheur des réponses JSON publiques (le contenu ne bouge qu'à l'ingestion).
 _MAX_AGE_JSON = 60
-
-
-def normaliser_recherche(valeur: str) -> str:
-    """Forme comparable d'une recherche : NFD, diacritiques retirés, casse repliée.
-
-    Calculée dans l'application, sur la requête et sur le texte stocké.
-    Pas d'extension ``unaccent`` : le même résultat sous SQLite et Postgres.
-    """
-    decompose = unicodedata.normalize("NFD", valeur or "")
-    sans_diacritiques = "".join(
-        car for car in decompose if not unicodedata.category(car).startswith("M")
-    )
-    return sans_diacritiques.casefold()
-
-
-def _annoter(qs):
-    """Annotations communes liste/détail : compte de copies et présence des corrigés.
-
-    `nb_copies` ne compte que les copies d'origine (`nature=copie`) : les deux
-    corrigés publiés ont leurs propres drapeaux. `has_corrige` reste vrai pour
-    une ancienne copie générée avec le rapport du jury, et l'est aussi dès qu'un
-    corrigé brut ou guidé est publié. Trois sous-requêtes `EXISTS` corrélées et
-    un `COUNT` : une seule requête SQL pour toute la page (pas de N+1).
-
-    Les drapeaux de fichiers (Markdown, PDF) sont la colonne `presence`
-    lorsqu'elle est écrite. Une valeur nulle est l'inventaire du store.
-    """
-    publiees = Q(copies__published=True, copies__nature=NatureCopie.COPIE)
-
-    def _existe(**filtre):
-        return Exists(
-            GeneratedCopy.objects.filter(epreuve=OuterRef("pk"), published=True, **filtre)
-        )
-
-    return qs.annotate(
-        nb_copies_annote=Count("copies", filter=publiees),
-        has_corrige_brut_annote=_existe(nature=NatureCopie.CORRIGE_BRUT),
-        has_corrige_guide_annote=_existe(nature=NatureCopie.CORRIGE_GUIDE),
-        has_corrige_annote=_existe(nature__in=NATURES_CORRIGE)
-        | _existe(nature=NatureCopie.COPIE, avec_rapport_jury=True),
-    )
 
 
 class _CachePublicMixin:
@@ -106,43 +58,42 @@ class _CachePublicMixin:
 class ExamContextListView(_CachePublicMixin, generics.ListAPIView):
     """Catalogue publié : épreuves ingérées, semis Démo compris.
 
-    Filtres inchangés : ``concours``, ``filiere``, ``matiere``, ``annee``, ``q``,
-    ``corrige=1`` (épreuves qui ont un corrigé publié).
+    ``concours``, ``filiere``, ``matiere``, ``annee`` et ``q`` se filtrent en SQL.
+    Une clé répétée est une union. L'année absente ne filtre pas.
+    ``corrige=1`` garde les épreuves qui ont un corrigé publié.
     """
 
     serializer_class = ExamContextListSerializer
 
     def get_queryset(self):
-        qs = filtrer_v1(_annoter(ExamContext.objects.all()))
-        if self.request.query_params.get("corrige") == "1":
-            qs = qs.filter(has_corrige_annote=True)
-        for param, lookup in _FILTRES.items():
-            value = self.request.query_params.get(param)
-            if value:
-                qs = qs.filter(**{lookup: value})
-        # Recherche plein-champ : matière, concours ou année, sans tenir
-        # compte des accents. Le filtre se fait en mémoire sur les lignes
-        # déjà sélectionnées, puis on restreint par clé primaire pour que
-        # la pagination DRF reste un queryset.
-        q = (self.request.query_params.get("q") or "").strip()
-        if q:
-            aiguille = normaliser_recherche(q)
-            annee = int(q) if q.isdigit() else None
-            ids = [
-                ep.pk
-                for ep in qs.iterator()
-                if (annee is not None and ep.annee == annee)
-                or (
-                    aiguille
-                    and (
-                        aiguille in normaliser_recherche(ep.matiere)
-                        or aiguille in normaliser_recherche(ep.concours)
-                    )
-                )
-            ]
-            qs = qs.filter(pk__in=ids) if ids else qs.none()
-        # Le filtre sur l'annotation `has_corrige_annote` peut perdre le tri du modèle.
-        return qs.order_by("-annee", "concours", "filiere", "matiere")
+        return queryset_catalogue(lire_selection(self.request.query_params))
+
+
+class FacettesCatalogueView(_CachePublicMixin, APIView):
+    def get(self, request):
+        selection = lire_selection(request.query_params)
+        facettes = facettes_catalogue(selection.concours, selection.filieres)
+        return Response(
+            {
+                "concours": list(facettes.concours),
+                "filieres": list(facettes.filieres),
+                "matieres": list(facettes.matieres),
+                "annees": list(facettes.annees),
+                "avec_corrige": facettes.avec_corrige,
+            }
+        )
+
+
+class VoisinesEpreuveView(_CachePublicMixin, APIView):
+    def get(self, request, slug: str):
+        precedente, suivante = voisines_epreuve(slug)
+
+        def _vue(voisine):
+            if voisine is None:
+                return None
+            return {"slug": voisine.slug, "matiere": voisine.matiere, "annee": voisine.annee}
+
+        return Response({"precedente": _vue(precedente), "suivante": _vue(suivante)})
 
 
 class ExamContextDetailView(_CachePublicMixin, generics.RetrieveAPIView):
@@ -150,18 +101,7 @@ class ExamContextDetailView(_CachePublicMixin, generics.RetrieveAPIView):
     lookup_field = "slug"
 
     def get_queryset(self):
-        publiees = GeneratedCopy.objects.filter(published=True).prefetch_related(
-            Prefetch(
-                "validations",
-                queryset=ValidationCorrige.objects.filter(annulee_le__isnull=True).order_by(
-                    "-validee_le"
-                ),
-                to_attr="validations_actives",
-            )
-        )
-        return filtrer_v1(_annoter(ExamContext.objects.all())).prefetch_related(
-            Prefetch("copies", queryset=publiees, to_attr="copies_publiees")
-        )
+        return queryset_fiche()
 
     def get_object(self):
         epreuve = epreuve_par_slug(self.get_queryset(), self.kwargs[self.lookup_field])
@@ -272,3 +212,12 @@ def rapport_markdown(request, slug: str):
 @limiter_lecture
 def copie_markdown(request, slug: str):
     return _markdown_stocke(slug, "chemin_copie_md")
+
+
+@limiter_lecture
+def texte_epreuve(request, slug: str, adresse: str) -> HttpResponse:
+    """Corps d'une copie publiée. ``brut``, ``guide`` ou ``copie-<id>``."""
+    texte = lire_texte(slug, parser_adresse(adresse))
+    reponse = HttpResponse(texte, content_type="text/markdown; charset=utf-8")
+    reponse["Cache-Control"] = "public, max-age=60"
+    return reponse

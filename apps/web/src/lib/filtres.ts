@@ -1,5 +1,5 @@
 import { banquesAffichees, libelleBanque } from "./banques.ts";
-import { filieresAffichees, libelleFiliere, partiesSimples } from "./filieres.ts";
+import { filieresAffichees, libelleFiliere } from "./filieres.ts";
 import { libelleMatiere } from "./libelleMatiere.ts";
 import type { EpreuveList } from "./types";
 
@@ -38,8 +38,6 @@ export type TagFiltre = {
 };
 
 export type LectureFiltres = {
-  /** Paramètres à transmettre à l'API. Une clé n'est posée que s'il y a une seule valeur. */
-  api: Record<string, string | undefined>;
   concours: string[];
   filiere: string[];
   matiere: string[];
@@ -186,29 +184,21 @@ export function optionsFiltres(epreuves: readonly EpreuveList[]): OptionsFiltres
   };
 }
 
-/**
- * Menus concours et filière, croisés.
- * Choisir un concours ne propose que les filières de ce concours.
- * Choisir une filière ne propose que les concours qui l'ont.
- * L'année, la matière et le corrigé restent ceux du stock entier.
- */
-export function optionsMenus(
-  epreuves: readonly EpreuveList[],
-  etat: EtatFiltres,
-): OptionsFiltres {
-  const toutes = optionsFiltres(epreuves);
+export type FacettesBrutes = {
+  concours: string[];
+  filieres: string[];
+  matieres: string[];
+  annees: number[];
+  avec_corrige: boolean;
+};
+
+export function optionsDepuisFacettes(brut: FacettesBrutes): OptionsFiltres {
   return {
-    ...toutes,
-    concours: banquesAffichees(
-      epreuves
-        .filter((ep) => respecteFiliere(ep.filiere, etat.filiere))
-        .map((ep) => ep.concours),
-    ),
-    filieres: filieresAffichees(
-      epreuves
-        .filter((ep) => respecteConcours(ep.concours, etat.concours))
-        .map((ep) => ep.filiere),
-    ),
+    concours: banquesAffichees(brut.concours),
+    filieres: filieresAffichees(brut.filieres),
+    matieres: matieresAffichees(brut.matieres),
+    annees: [...new Set(brut.annees)].sort((a, b) => b - a),
+    avecCorrige: brut.avec_corrige,
   };
 }
 
@@ -246,16 +236,7 @@ export function lireFiltres(
   const q = lireValeurs(sp, "q")[0] ?? "";
   const corrige = lireValeurs(sp, "corrige")[0] === "1";
   const anneeInvalide = annees.length > 0 && annees.every((valeur) => !anneeValide(valeur));
-  const api: Record<string, string | undefined> = {
-    concours: concours.length === 1 ? concours[0] : undefined,
-    filiere: filiere.length === 1 ? filiere[0] : undefined,
-    matiere: matiere.length === 1 ? matiere[0] : undefined,
-    annee: annees.length === 1 && anneeValide(annees[0]) ? annees[0] : undefined,
-    q: q || undefined,
-    corrige: corrige ? "1" : undefined,
-  };
   return {
-    api,
     concours,
     filiere,
     matiere,
@@ -277,16 +258,6 @@ export function etatDesFiltres(lecture: LectureFiltres): EtatFiltres {
     q: lecture.q,
     corrige: lecture.corrige,
   };
-}
-
-/** Vrai dès qu'une même clé porte plusieurs valeurs : la liste se filtre localement. */
-export function plusieursValeurs(lecture: LectureFiltres): boolean {
-  return (
-    lecture.concours.length > 1 ||
-    lecture.filiere.length > 1 ||
-    lecture.matiere.length > 1 ||
-    lecture.annees.length > 1
-  );
 }
 
 /**
@@ -524,69 +495,28 @@ export function cibleAncienCatalogue(
   return serie ? `${CHEMIN_CATALOGUE}?${serie}` : null;
 }
 
-function respecteConcours(stockee: string, demandees: readonly string[]): boolean {
-  if (demandees.length === 0) return true;
-  const libelle = libelleBanque(stockee);
-  return demandees.some((demande) => libelleBanque(demande) === libelle);
+export function parametresCatalogue(etat: EtatFiltres, page: number): URLSearchParams | null {
+  if (etat.annees.length > 0 && etat.annees.every((annee) => !anneeValide(annee))) return null;
+  const params = new URLSearchParams();
+  for (const valeur of etat.concours) params.append("concours", valeur);
+  for (const valeur of etat.filiere) params.append("filiere", valeur);
+  for (const valeur of etat.matiere) params.append("matiere", valeur);
+  const annees = etat.annees.length === 0 ? [ANNEE_DEFAUT] : etat.annees.filter(anneeValide);
+  for (const annee of annees) params.append("annee", annee);
+  if (etat.q) params.append("q", etat.q);
+  if (etat.corrige) params.append("corrige", "1");
+  if (page > 1) params.append("page", String(page));
+  return params;
 }
 
-function respecteFiliere(stockee: string, demandees: readonly string[]): boolean {
-  if (demandees.length === 0) return true;
-  const presentes = partiesSimples(stockee) ?? [libelleFiliere(stockee)];
-  return demandees.some((demande) => presentes.includes(libelleFiliere(demande)));
+export function hrefPage(etat: EtatFiltres, page: number): string {
+  const base = hrefFiltres(etat);
+  if (page <= 1) return base;
+  return `${base}${base.includes("?") ? "&" : "?"}page=${page}`;
 }
 
-function cleMatiere(valeur: string): string {
-  return normaliserFiltreListe(libelleMatiere(valeur));
-}
-
-/** Même libellé : « Maths A » et « maths-a » couvrent les deux valeurs stockées. */
-function respecteMatiere(stockee: string, demandees: readonly string[]): boolean {
-  if (demandees.length === 0) return true;
-  const cle = cleMatiere(stockee);
-  return demandees.some((demande) => cleMatiere(demande) === cle);
-}
-
-function correspondRecherche(ep: EpreuveList, q: string): boolean {
-  const brut = q.trim();
-  const aiguille = normaliserFiltreListe(brut);
-  const champs = [ep.matiere, libelleMatiere(ep.matiere), ep.concours, libelleBanque(ep.concours)];
-  if (aiguille && champs.some((champ) => normaliserFiltreListe(champ).includes(aiguille))) return true;
-  return /^\d+$/.test(brut) && ep.annee === Number(brut);
-}
-
-/**
- * Années qui restreignent la liste.
- * `null` : toutes les années publiées (pas de contrainte).
- * Sans année, ou avec seulement 2026 : cette année-là.
- */
-function contrainteAnnee(
-  demandees: readonly string[],
-  publiees: readonly number[],
-): readonly string[] | null {
-  if (anneeEstDefaut(demandees)) return [ANNEE_DEFAUT];
-  if (couvreToutesLesAnnees(demandees, publiees)) return null;
-  return demandees;
-}
-
-/**
- * Intersection entre filtres, union à l'intérieur d'un filtre.
- * Sert quand une clé est répétée : l'API n'accepte qu'une valeur.
- */
-export function filtrerCatalogue(
-  epreuves: readonly EpreuveList[],
-  etat: EtatFiltres,
-  anneesPubliees: readonly number[],
-): EpreuveList[] {
-  if (etat.annees.length > 0 && etat.annees.every((annee) => !anneeValide(annee))) return [];
-  const annees = contrainteAnnee(etat.annees, anneesPubliees);
-  return epreuves.filter((ep) => {
-    if (annees && !annees.includes(String(ep.annee))) return false;
-    if (!respecteConcours(ep.concours, etat.concours)) return false;
-    if (!respecteFiliere(ep.filiere, etat.filiere)) return false;
-    if (!respecteMatiere(ep.matiere, etat.matiere)) return false;
-    if (etat.corrige && !ep.has_corrige) return false;
-    if (etat.q && !correspondRecherche(ep, etat.q)) return false;
-    return true;
-  });
+export function idsPlans(count: number, taille: number): { id: number }[] {
+  if (taille < 1 || count <= 0) return [];
+  const pages = Math.ceil(count / taille);
+  return Array.from({ length: pages }, (_, id) => ({ id }));
 }

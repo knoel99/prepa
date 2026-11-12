@@ -30,10 +30,12 @@ class PageSizeTests(TestCase):
             self.skipTest("front absent")
         page = page_tsx.read_text(encoding="utf-8")
         api = api_ts.read_text(encoding="utf-8")
-        self.assertIn("listerCatalogueComplet", page)
+        self.assertIn("lirePageCatalogue", page)
+        self.assertNotIn("listerCatalogueComplet", page)
+        self.assertNotIn("listerCatalogueComplet", api)
+        self.assertNotIn("listerEpreuvesToutes", api)
         self.assertNotIn("const PAGE_SIZE", page)
-        self.assertIn("data.next", api)
-        self.assertEqual(settings.REST_FRAMEWORK["PAGE_SIZE"], 100)
+        self.assertEqual(settings.REST_FRAMEWORK["PAGE_SIZE"], 80)
 
 
 class ModelTests(TestCase):
@@ -128,8 +130,16 @@ class ApiTests(AvecFront, TestCase):
         copies = r.json()["copies"]
         self.assertEqual(len(copies), 1)
         self.assertEqual(copies[0]["provider"], "opus")
-        self.assertEqual(copies[0]["contenu"], "# copie")
+        self.assertNotIn("contenu", copies[0])
+        self.assertNotIn("analyse", copies[0])
+        self.assertTrue(copies[0]["a_texte"])
         self.assertNotIn("meta", copies[0])
+        self.assertNotIn("# brouillon", r.content.decode())
+        texte = self.client.get(
+            f"/api/catalog/epreuves/x-ens_mp_maths-a_2022/texte/copie-{copies[0]['id']}"
+        )
+        self.assertEqual(texte.status_code, 200)
+        self.assertEqual(texte.content.decode(), "# copie")
 
     def test_detail_ne_publie_pas_la_meta_de_generation(self):
         copie = GeneratedCopy.objects.get(epreuve=self.ep_a, provider="opus")
@@ -142,7 +152,7 @@ class ApiTests(AvecFront, TestCase):
         r = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2022/")
         corps = r.json()["copies"][0]
         self.assertNotIn("meta", corps)
-        self.assertEqual(corps["contenu"], "# copie")
+        self.assertNotIn("contenu", corps)
         self.assertEqual(corps["provider"], "opus")
 
     def test_404(self):
@@ -251,7 +261,8 @@ class ApiTests(AvecFront, TestCase):
         detail = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2022/")
         self.assertFalse(detail.json()["has_sujet_markdown"])
         self.assertFalse(detail.json()["has_rapport_markdown"])
-        self.assertEqual(detail.json()["copies"][0]["contenu"], "# copie")
+        self.assertTrue(detail.json()["copies"][0]["a_texte"])
+        self.assertNotIn("contenu", detail.json()["copies"][0])
 
     def test_cache_control_public(self):
         r = self.client.get("/api/catalog/epreuves/")
@@ -337,7 +348,12 @@ class DrapeauxStoreTests(AvecFront, TestCase):
         )
         detail = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2024/").json()
         self.assertEqual(detail["nb_copies"], 1)
-        self.assertEqual(detail["copies"][0]["contenu"], "# en base")
+        self.assertTrue(detail["copies"][0]["a_texte"])
+        self.assertNotIn("contenu", detail["copies"][0])
+        texte = self.client.get(
+            f"/api/catalog/epreuves/x-ens_mp_maths-a_2024/texte/copie-{detail['copies'][0]['id']}"
+        )
+        self.assertEqual(texte.content.decode(), "# en base")
         self.assertTrue(detail["has_copie_markdown"])
         self.assertTrue(detail["has_copie_pdf"])
 

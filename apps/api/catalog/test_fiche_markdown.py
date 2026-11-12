@@ -97,7 +97,9 @@ class FicheMarkdownTests(AvecFront, TestCase):
         affichage = (
             Path(__file__).resolve().parents[3] / "apps/web/src/lib/affichageFiche.ts"
         ).read_text(encoding="utf-8")
-        self.assertIn("lireMarkdownFiche", source)
+        self.assertIn("lireTexte", source)
+        self.assertNotIn("copie.contenu", onglets)
+        self.assertNotIn(".markdown", onglets)
         self.assertNotIn("ep.sujet_markdown", source)
         self.assertNotIn("markdownStocke", source)
         self.assertNotIn("annales/${ep.slug}/sujet.md", source)

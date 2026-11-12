@@ -679,7 +679,13 @@ class CoexistenceCatalogueTests(AvecFront, TestCase):
     def test_banque_et_copie_en_base_restent_en_place(self):
         detail = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2022/")
         self.assertEqual(detail.status_code, 200)
-        self.assertEqual(detail.json()["copies"][0]["contenu"], "# base")
+        copie = detail.json()["copies"][0]
+        self.assertNotIn("contenu", copie)
+        self.assertTrue(copie["a_texte"])
+        texte = self.client.get(
+            f"/api/catalog/epreuves/x-ens_mp_maths-a_2022/texte/copie-{copie['id']}"
+        )
+        self.assertEqual(texte.content.decode(), "# base")
         self.assertIn("polytechnique.edu", detail.json()["sujet_url"])
 
         banque = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2022/sujet")

@@ -408,7 +408,9 @@ describe("sources des pages", () => {
 
   it("le catalogue suit les pages et la barre garde ses liens", () => {
     const catalogue = readFileSync(new URL("../app/epreuves/page.tsx", import.meta.url), "utf8");
-    assert.match(catalogue, /listerCatalogueComplet/);
+    assert.match(catalogue, /lirePageCatalogue/);
+    assert.doesNotMatch(catalogue, /listerCatalogueComplet/);
+    assert.doesNotMatch(catalogue, /filtrerCatalogue/);
     assert.match(catalogue, /canonical: "\/epreuves"/);
     assert.doesNotMatch(catalogue, /const PAGE_SIZE/);
     const barre = readFileSync(new URL("../components/BarreNavigation.tsx", import.meta.url), "utf8");
