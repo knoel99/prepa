@@ -4,10 +4,10 @@ import type { Metadata } from "next";
 import {
   ApiException,
   detailEpreuve,
-  lireMarkdownFiche,
   lirePrompt,
+  lireTexte,
   lireValidations,
-  listerEpreuvesToutes,
+  lireVoisines,
   listerFils,
 } from "@/lib/api";
 import { appliquerValidations } from "@/lib/validationCorrige";
@@ -16,7 +16,6 @@ import { libelleBanque } from "@/lib/banques";
 import { libelleFiliere } from "@/lib/filieres";
 import { CHEMIN_CATALOGUE, hrefFiltres, toutSupprimer } from "@/lib/filtres";
 import { libelleMatiere } from "@/lib/libelleMatiere";
-import { voisinesDansLaFamille } from "@/lib/groupesCatalogue";
 import { DOC_DISCUSSIONS, hrefDiscussions, lireAncreQuestion, lireIdFil } from "@/lib/discussions";
 import { lireSessionPublique } from "@/lib/session";
 import { BoutonPartager } from "@/components/BoutonPartager";
@@ -28,9 +27,8 @@ import { Pastille } from "@/components/Pastille";
 import { EpreuveTabs } from "@/components/EpreuveTabs";
 import { VoisinesEpreuve } from "@/components/VoisinesEpreuve";
 import type { VueDocument } from "@/components/DocumentPanneau";
-import { ongletDisponible, type Onglet, type StockDocuments } from "@/lib/onglets";
-import { copiesOrigine } from "@/lib/corriges";
-import type { EpreuveDetail, EpreuveList } from "@/lib/types";
+import { adresseDuDocument, ongletDisponible, type StockDocuments } from "@/lib/onglets";
+import type { EpreuveDetail } from "@/lib/types";
 import {
   descriptionEpreuve,
   donneesFilAriane,
@@ -45,11 +43,6 @@ type Props = {
   params: Promise<{ slug: string }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
-
-function texteOuRien(valeur: string | null | undefined): string | null {
-  if (typeof valeur !== "string" || !valeur.trim()) return null;
-  return valeur;
-}
 
 function stockDe(ep: EpreuveDetail): StockDocuments {
   return {
@@ -75,17 +68,6 @@ function dispoDe(ep: EpreuveDetail) {
     stockDe(ep),
     ep.copies_commentees,
   );
-}
-
-async function texteActif(ep: EpreuveDetail, actif: Onglet | null): Promise<string | null> {
-  if (actif === "sujet") return texteOuRien(await lireMarkdownFiche(ep.slug, "sujet"));
-  if (actif === "rapport") return texteOuRien(await lireMarkdownFiche(ep.slug, "rapport"));
-  if ((actif === "copie" || actif === "corrige") && ep.copies_commentees.length === 0) {
-    if (!copiesOrigine(ep.copies).some((c) => c.contenu.trim())) {
-      return texteOuRien(await lireMarkdownFiche(ep.slug, "copie"));
-    }
-  }
-  return null;
 }
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
@@ -147,7 +129,9 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
   // L'onglet Prompt n'existe que pour une fiche qui a un sujet.
   const ongletPrompt = doc === DOC_PROMPT && dispoDe(ep).sujet;
   const panneauAPart = ongletDiscussions || ongletPrompt;
-  const texteStocke = panneauAPart ? null : await texteActif(ep, ref.actif);
+  const demandeCorrige = premierParam(sp.corrige) ?? premierParam(sp.variante);
+  const adresse = panneauAPart ? null : adresseDuDocument(ep, ref.actif, premierParam(sp.mode), demandeCorrige);
+  const corps = adresse ? await lireTexte(ep.slug, adresse) : null;
   let donneesPrompt: DonneesPrompt | null = null;
   if (ongletPrompt) {
     try {
@@ -171,11 +155,10 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
   } catch {
     nbFils = null;
   }
-  let precedente: EpreuveList | null = null;
-  let suivante: EpreuveList | null = null;
+  let precedente = null;
+  let suivante = null;
   try {
-    const famille = await listerEpreuvesToutes({ concours: ep.concours });
-    const voisines = voisinesDansLaFamille(famille, ep.slug);
+    const voisines = await lireVoisines(ep.slug);
     precedente = voisines.precedente;
     suivante = voisines.suivante;
   } catch {
@@ -241,10 +224,10 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
             session={session}
             copiesCommentees={ep.copies_commentees}
             stock={stockDe(ep)}
-            texteStocke={texteStocke}
+            corps={corps}
             actif={ref.actif}
             vue={vue}
-            corrige={premierParam(sp.corrige) ?? premierParam(sp.variante)}
+            corrige={demandeCorrige}
             mode={premierParam(sp.mode)}
             nbFils={nbFils}
             prompt={

@@ -1,5 +1,6 @@
-import { aDesCorrigesPublies } from "./corriges.ts";
-import type { CopieCommentee, CopieDetail } from "./types";
+import { modeAffichageCopies, corrigeOuvert } from "./copiesAffichage.ts";
+import { aDesCorrigesPublies, corrigesPublies, modeCorrige } from "./corriges.ts";
+import type { CopieCommentee, CopieDetail, EpreuveDetail } from "./types";
 
 export type Onglet = "sujet" | "rapport" | "corrige" | "copie";
 
@@ -69,4 +70,47 @@ export function ongletActif(
   const ordre: Onglet[] = ["corrige", "copie", "sujet", "rapport"];
   if (demande && dispo[demande as Onglet]) return demande as Onglet;
   return ordre.find((id) => dispo[id]) ?? null;
+}
+
+export type AdresseTexte =
+  | { sorte: "fichier"; role: "sujet" | "rapport" | "copie" }
+  | { sorte: "mode"; mode: "brut" | "guide" }
+  | { sorte: "copie"; id: number }
+  | { sorte: "variante"; cle: string };
+
+/** Adresse du seul corps affiché. Discussions et prompt n'en ont pas. */
+export function adresseDuDocument(
+  ep: EpreuveDetail,
+  actif: Onglet | null,
+  mode: string | undefined,
+  corrige: string | undefined,
+): AdresseTexte | null {
+  if (actif === "sujet") return { sorte: "fichier", role: "sujet" };
+  if (actif === "rapport") return { sorte: "fichier", role: "rapport" };
+  if (actif !== "corrige" && actif !== "copie") return null;
+  if (aDesCorrigesPublies(ep.copies) && actif === "corrige") {
+    const choisi = modeCorrige(mode, corrigesPublies(ep.copies));
+    return choisi ? { sorte: "mode", mode: choisi } : null;
+  }
+  const variantes = ep.copies_commentees;
+  if (modeAffichageCopies(variantes.length) !== "aucune") {
+    const ouverte = corrigeOuvert(variantes, corrige);
+    const choisie = variantes.find((item) => item.variante === ouverte);
+    return choisie?.cle_md ? { sorte: "variante", cle: choisie.cle_md } : null;
+  }
+  const avecTexte = ep.copies.filter((copie) => copie.a_texte);
+  if (avecTexte.length > 1) {
+    const ouverte = corrigeOuvert(
+      avecTexte.map((copie) => ({ variante: String(copie.id) })),
+      corrige,
+    );
+    const choisie = avecTexte.find((copie) => String(copie.id) === ouverte);
+    return choisie ? { sorte: "copie", id: choisie.id } : null;
+  }
+  if (avecTexte.length === 1) {
+    const seule = avecTexte[0];
+    return seule ? { sorte: "copie", id: seule.id } : null;
+  }
+  if (ep.has_copie_markdown) return { sorte: "fichier", role: "copie" };
+  return null;
 }

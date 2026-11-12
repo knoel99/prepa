@@ -13,14 +13,15 @@ import {
   estCatalogueEntier,
   estVueDefaut,
   etatDesFiltres,
-  filtrerCatalogue,
   cibleAncienCatalogue,
   hrefFiltres,
+  hrefPage,
+  idsPlans,
   libelleOptionFiltre,
   lireFiltres,
+  optionsDepuisFacettes,
   optionsFiltres,
-  optionsMenus,
-  plusieursValeurs,
+  parametresCatalogue,
   retirerTag,
   serialiserFiltres,
   tagsActifs,
@@ -72,21 +73,15 @@ describe("année par défaut 2026", () => {
     assert.equal(anneePourListe(lecture.annee, lecture.anneeInvalide), "2026");
     assert.equal(anneeRetenue(lecture.annee), "2026");
     assert.equal(estVueDefaut(etatDesFiltres(lecture)), true);
-    assert.deepEqual(
-      filtrerCatalogue(catalogue, etatDesFiltres(lecture), options.annees).map((ep) => ep.annee),
-      [2026],
-    );
+    assert.equal(parametresCatalogue(etatDesFiltres(lecture), 1)?.get("annee"), "2026");
   });
 
   it("?annee=2026 donne la même liste, sans tag", () => {
     const catalogue = catalogueMathsA();
     const options = optionsFiltres(catalogue);
-    const nu = filtrerCatalogue(catalogue, etatDesFiltres(lireFiltres({})), options.annees);
+    const nu = parametresCatalogue(etatDesFiltres(lireFiltres({})), 1);
     const explicite = etatDesFiltres(lireFiltres({ annee: "2026" }));
-    assert.deepEqual(
-      nu.map((ep) => ep.slug),
-      filtrerCatalogue(catalogue, explicite, options.annees).map((ep) => ep.slug),
-    );
+    assert.equal(nu?.get("annee"), parametresCatalogue(explicite, 1)?.get("annee"));
     assert.deepEqual(tagsActifs(explicite, options.annees), []);
     assert.equal(estVueDefaut(explicite), true);
     assert.equal(estCatalogueEntier(explicite, options.annees), false);
@@ -96,23 +91,13 @@ describe("année par défaut 2026", () => {
     const lecture = lireFiltres({ annee: "2014" });
     assert.equal(anneePourListe(lecture.annee, lecture.anneeInvalide), "2014");
     assert.equal(anneeRetenue(lecture.annee), "2014");
-    assert.deepEqual(
-      filtrerCatalogue(catalogueMathsA(), etatDesFiltres(lecture), [2010, 2026, 2014]).map(
-        (ep) => ep.annee,
-      ),
-      [2014],
-    );
+    assert.equal(parametresCatalogue(etatDesFiltres(lecture), 1)?.get("annee"), "2014");
   });
 
   it("réinitialiser revient à 2026", () => {
     const apres = lireFiltres({});
     assert.equal(anneePourListe(apres.annee, apres.anneeInvalide), "2026");
-    assert.deepEqual(
-      filtrerCatalogue(catalogueMathsA(), etatDesFiltres(apres), [2010, 2026, 2018]).map(
-        (ep) => ep.annee,
-      ),
-      [2026],
-    );
+    assert.equal(parametresCatalogue(etatDesFiltres(apres), 1)?.get("annee"), "2026");
   });
 
   it("catalogue vide : le défaut reste 2026, la liste est vide", () => {
@@ -121,13 +106,14 @@ describe("année par défaut 2026", () => {
     assert.deepEqual(options.annees, []);
     assert.equal(anneePourListe(lecture.annee, lecture.anneeInvalide), "2026");
     assert.equal(anneeRetenue(lecture.annee), "2026");
-    assert.deepEqual(filtrerCatalogue([], etatDesFiltres(lecture), options.annees), []);
+    assert.equal(parametresCatalogue(etatDesFiltres(lecture), 1)?.get("annee"), "2026");
   });
 
   it("une année illisible ne retombe pas sur la plus récente", () => {
     const lecture = lireFiltres({ annee: "20" });
     assert.equal(lecture.anneeInvalide, true);
     assert.equal(anneePourListe(lecture.annee, lecture.anneeInvalide), undefined);
+    assert.equal(parametresCatalogue(etatDesFiltres(lecture), 1), null);
     assert.equal(anneeRetenue(lecture.annee), "20");
   });
 });
@@ -179,17 +165,18 @@ describe("filtres à plusieurs valeurs", () => {
     assert.deepEqual(lecture.annees, ["2024", "2023"]);
     assert.deepEqual(lecture.concours, ["X-ENS", "Centrale"]);
     assert.equal(lecture.annee, "2024");
-    assert.equal(lecture.api.annee, undefined);
-    assert.equal(lecture.api.concours, undefined);
-    assert.equal(plusieursValeurs(lecture), true);
+    const demandes = parametresCatalogue(etatDesFiltres(lecture), 1);
+    assert.deepEqual(demandes?.getAll("annee"), ["2024", "2023"]);
+    assert.deepEqual(demandes?.getAll("concours"), ["X-ENS", "Centrale"]);
 
     const une = lireFiltres({ annee: "2022", concours: "X-ENS", q: "maths", corrige: "1" });
     assert.deepEqual(une.annees, ["2022"]);
-    assert.equal(une.api.annee, "2022");
-    assert.equal(une.api.concours, "X-ENS");
-    assert.equal(une.api.q, "maths");
-    assert.equal(une.api.corrige, "1");
-    assert.equal(plusieursValeurs(une), false);
+    const unePage = parametresCatalogue(etatDesFiltres(une), 2);
+    assert.equal(unePage?.get("annee"), "2022");
+    assert.equal(unePage?.get("concours"), "X-ENS");
+    assert.equal(unePage?.get("q"), "maths");
+    assert.equal(unePage?.get("corrige"), "1");
+    assert.equal(unePage?.get("page"), "2");
   });
 
   it("une croix retire un tag, sans valider le panneau", () => {
@@ -235,10 +222,7 @@ describe("filtres à plusieurs valeurs", () => {
     assert.deepEqual(derniere.annees, []);
     assert.equal(anneePourListe("", false), "2026");
     assert.deepEqual(tagsActifs(derniere, annees), []);
-    assert.deepEqual(
-      filtrerCatalogue(catalogueMathsA(), derniere, annees).map((ep) => ep.annee),
-      [2026],
-    );
+    assert.equal(parametresCatalogue(derniere, 1)?.get("annee"), "2026");
   });
 
   it("valider un panneau vide retire ses tags, une seule année réduit", () => {
@@ -254,10 +238,7 @@ describe("filtres à plusieurs valeurs", () => {
       tagsActifs(defaut, annees).filter((tag) => tag.cle === "annee"),
       [],
     );
-    assert.deepEqual(
-      filtrerCatalogue(catalogueMathsA(), defaut, annees).map((ep) => ep.annee),
-      [2026],
-    );
+    assert.equal(parametresCatalogue(defaut, 1)?.get("annee"), "2026");
     const toutes = validerPanneau(etat, "annee", annees.map(String), annees);
     assert.deepEqual(toutes.annees, annees.map(String));
     assert.deepEqual(
@@ -274,32 +255,24 @@ describe("filtres à plusieurs valeurs", () => {
     const accueil = lireFiltres({});
     const etatAccueil = etatDesFiltres(accueil);
     assert.equal(anneePourListe(accueil.annee, accueil.anneeInvalide), "2026");
-    assert.equal(plusieursValeurs(accueil), false);
     assert.equal(hrefFiltres(etatAccueil), "/epreuves");
     assert.deepEqual(tagsActifs(etatAccueil, options.annees), []);
     assert.equal(estVueDefaut(etatAccueil), true);
     assert.equal(estCatalogueEntier(etatAccueil, options.annees), false);
-    assert.deepEqual(
-      filtrerCatalogue(catalogue, etatAccueil, options.annees).map((ep) => ep.annee),
-      [2026],
-    );
+    assert.equal(parametresCatalogue(etatAccueil, 1)?.get("annee"), "2026");
 
     const tout = toutSupprimer();
     const relu = lireFiltres({ annee: tout.annees });
-    assert.equal(plusieursValeurs(relu), false);
     assert.deepEqual(relu.annees, []);
     assert.equal(tout.q, "");
     assert.equal(tout.corrige, false);
     assert.deepEqual(tout.concours, []);
     assert.deepEqual(tagsActifs(tout, options.annees), []);
     assert.equal(hrefFiltres(tout), "/epreuves");
-    assert.deepEqual(
-      filtrerCatalogue(catalogue, tout, options.annees).map((ep) => ep.annee),
-      [2026],
-    );
+    assert.equal(parametresCatalogue(tout, 1)?.get("annee"), "2026");
     const annuaire = { ...tout, annees: options.annees.map(String) };
     assert.equal(estCatalogueEntier(annuaire, options.annees), true);
-    assert.equal(filtrerCatalogue(catalogue, annuaire, options.annees).length, 17);
+    assert.equal(parametresCatalogue(annuaire, 1)?.getAll("annee").length, 17);
 
     const avant: EtatFiltres = {
       ...etatVide(),
@@ -312,15 +285,7 @@ describe("filtres à plusieurs valeurs", () => {
     assert.deepEqual(tagsActifs(toutSupprimer(), options.annees), []);
   });
 
-  it("intersecte les filtres et unit les valeurs d'un même filtre", () => {
-    const epreuves = [
-      fiche("X-ENS", "MP", "Maths A", 2026),
-      fiche("X-ENS", "MP", "Maths A", 2024, true),
-      fiche("X-ENS", "MP", "Maths B", 2024),
-      fiche("Centrale", "MP", "Maths A", 2024),
-      fiche("X-ENS", "PC", "Maths A", 2024),
-      fiche("X-ENS", "MP", "Maths A", 2023),
-    ];
+  it("envoie chaque valeur répétée, et le corrigé à part", () => {
     const etat: EtatFiltres = {
       concours: ["X-ENS", "Centrale"],
       filiere: ["MP"],
@@ -329,18 +294,14 @@ describe("filtres à plusieurs valeurs", () => {
       q: "",
       corrige: false,
     };
-    assert.deepEqual(
-      filtrerCatalogue(epreuves, etat, [2026, 2024, 2023]).map((ep) => ep.slug).sort(),
-      ["Centrale-MP-Maths A-2024", "X-ENS-MP-Maths A-2023", "X-ENS-MP-Maths A-2024"].sort(),
-    );
-    assert.deepEqual(
-      filtrerCatalogue(epreuves, { ...etat, corrige: true }, [2026, 2024, 2023]).map((ep) => ep.slug),
-      ["X-ENS-MP-Maths A-2024"],
-    );
-    assert.deepEqual(
-      filtrerCatalogue(epreuves, { ...etat, q: "Centrale" }, [2026, 2024, 2023]).map((ep) => ep.slug),
-      ["Centrale-MP-Maths A-2024"],
-    );
+    const params = parametresCatalogue(etat, 1);
+    assert.deepEqual(params?.getAll("concours"), ["X-ENS", "Centrale"]);
+    assert.deepEqual(params?.getAll("filiere"), ["MP"]);
+    assert.deepEqual(params?.getAll("matiere"), ["Maths A"]);
+    assert.deepEqual(params?.getAll("annee"), ["2024", "2023"]);
+    assert.equal(params?.get("corrige"), null);
+    assert.equal(parametresCatalogue({ ...etat, corrige: true }, 1)?.get("corrige"), "1");
+    assert.equal(parametresCatalogue({ ...etat, q: "Centrale" }, 1)?.get("q"), "Centrale");
   });
 
   it("affiche X-ENS une seule fois et retrouve x comme X-ENS", () => {
@@ -360,10 +321,7 @@ describe("filtres à plusieurs valeurs", () => {
     ]);
     const etat: EtatFiltres = { ...etatVide(), concours: ["x-ens"] };
     assert.equal(tagsActifs(etat, [2026])[0]?.libelle, "X-ENS");
-    assert.deepEqual(
-      filtrerCatalogue(epreuves, etat, [2026]).map((ep) => ep.concours).sort(),
-      ["X-ENS", "x", "x-ens"],
-    );
+    assert.equal(parametresCatalogue(etat, 1)?.get("concours"), "x-ens");
     assert.deepEqual(
       retirerTag({ ...etat, concours: ["x", "x-ens", "mines-ponts"] }, { cle: "concours", valeur: "x" })
         .concours,
@@ -398,36 +356,30 @@ describe("filtres à plusieurs valeurs", () => {
     assert.equal(optionsFiltres(avecCommune).filieres.includes("MP-MPI"), false);
     const etatMp: EtatFiltres = { ...etatVide(), filiere: ["mp"] };
     assert.equal(tagsActifs(etatMp, annees)[0]?.libelle, "MP");
-    assert.deepEqual(
-      filtrerCatalogue(avecCommune, { ...etatVide(), filiere: ["MP"] }, annees)
-        .map((ep) => ep.slug)
-        .sort(),
-      [
-        "Centrale-MP-Maths-2026",
-        "X-ENS-MP-Physique-2026",
-        "X-ENS-mp-Maths A-2026",
-        "X-ENS-mp-mpi-Info-2026",
-        "ccinp-mp-français-philosophie-2026",
-        "ccinp-mp-mpi-pc-psi-tpc-tsi-français-philosophie-2026",
-      ].sort(),
-    );
+    assert.equal(parametresCatalogue({ ...etatVide(), filiere: ["MP"] }, 1)?.get("filiere"), "MP");
     const croise: EtatFiltres = { ...etatVide(), concours: ["X-ENS"], filiere: ["MP"] };
+    const croisement = parametresCatalogue(croise, 1);
+    assert.equal(croisement?.get("concours"), "X-ENS");
+    assert.equal(croisement?.get("filiere"), "MP");
     assert.deepEqual(
-      filtrerCatalogue(avecCommune, croise, annees).map((ep) => ep.slug).sort(),
-      ["X-ENS-MP-Physique-2026", "X-ENS-mp-Maths A-2026", "X-ENS-mp-mpi-Info-2026"].sort(),
+      optionsDepuisFacettes({
+        concours: ["X-ENS"],
+        filieres: ["mp", "mp-mpi", "pc"],
+        matieres: [],
+        annees: [2024, 2026],
+        avec_corrige: false,
+      }).filieres,
+      ["MP", "MPI", "PC"],
     );
-    assert.deepEqual(optionsMenus(avecCommune, { ...etatVide(), concours: ["X-ENS"] }).filieres, [
-      "MP",
-      "MPI",
-      "PC",
-    ]);
-    assert.deepEqual(optionsMenus(epreuves, { ...etatVide(), filiere: ["MP"] }).concours, [
-      "X-ENS",
-      "Centrale",
-    ]);
-    assert.equal(
-      optionsMenus(epreuves, croise).filieres.includes("X-ENS"),
-      false,
+    assert.deepEqual(
+      optionsDepuisFacettes({
+        concours: ["x", "Centrale"],
+        filieres: ["MP"],
+        matieres: [],
+        annees: [2026],
+        avec_corrige: false,
+      }).concours,
+      ["X-ENS", "Centrale"],
     );
     assert.deepEqual(
       retirerTag({ ...etatVide(), filiere: ["mp", "MP", "pc"] }, { cle: "filiere", valeur: "MP" }).filiere,
@@ -532,12 +484,7 @@ describe("valeurs de filtre publiées", () => {
       "maths-a",
     ]);
     for (const demande of ["maths-a", "Maths A"]) {
-      assert.deepEqual(
-        filtrerCatalogue(stock, { ...etatVide(), matiere: [demande] }, [2026])
-          .map((ep) => ep.matiere)
-          .sort(),
-        ["Maths A", "maths-a"],
-      );
+      assert.equal(parametresCatalogue({ ...etatVide(), matiere: [demande] }, 1)?.get("matiere"), demande);
     }
     const doubles = { ...etatVide(), matiere: ["Maths A", "maths-a"] };
     const tags = tagsActifs(doubles, [2026]).filter((tag) => tag.cle === "matiere");
@@ -559,17 +506,10 @@ describe("valeurs de filtre publiées", () => {
     assert.equal(libelles.get("composition-francaise"), "Composition française");
   });
 
-  it("« francais », « française » et « FRANÇAIS » donnent la même liste", () => {
-    const annees = [2026];
-    const listes = ["francais", "française", "FRANÇAIS"].map((q) =>
-      filtrerCatalogue(stock, { ...etatVide(), q }, annees)
-        .map((ep) => ep.slug)
-        .sort(),
-    );
-    assert.deepEqual(listes[0], listes[1]);
-    assert.deepEqual(listes[1], listes[2]);
-    assert.ok(listes[0]?.includes("ccinp-MP-composition-francaise-2026"));
-    assert.equal(listes[0]?.includes("agro-veto-TB-Chimie-2026"), false);
+  it("« francais », « française » et « FRANÇAIS » partent tels quels", () => {
+    for (const q of ["francais", "française", "FRANÇAIS"]) {
+      assert.equal(parametresCatalogue({ ...etatVide(), q }, 1)?.get("q"), q);
+    }
   });
 });
 
@@ -583,5 +523,16 @@ describe("ancienne adresse du catalogue", () => {
       cibleAncienCatalogue({ annee: ["2024", "2023"], page: "2" }),
       "/epreuves?annee=2024&annee=2023&page=2",
     );
+    assert.equal(hrefPage({ ...etatVide(), annees: ["2024"] }, 2), "/epreuves?annee=2024&page=2");
+    assert.equal(hrefPage(etatVide(), 1), "/epreuves");
+  });
+});
+
+describe("plan du site", () => {
+  it("compte une page par tranche, sans plafond", () => {
+    assert.deepEqual(idsPlans(0, 100), [{ id: 0 }]);
+    assert.equal(idsPlans(100, 100).length, 1);
+    assert.equal(idsPlans(101, 100).length, 2);
+    assert.equal(idsPlans(5001, 100).length, 51);
   });
 });

@@ -10,11 +10,11 @@ import {
   hrefModeCorrige,
   modeCorrige,
 } from "./corriges.ts";
-import { ongletActif, ongletDisponible } from "./onglets.ts";
+import { adresseDuDocument, ongletActif, ongletDisponible } from "./onglets.ts";
 import { dispoListe } from "./seo.ts";
-import type { CopieDetail, EpreuveList, NatureCopie } from "./types.ts";
+import type { CopieDetail, EpreuveDetail, EpreuveList, NatureCopie } from "./types.ts";
 
-function copie(id: number, nature?: NatureCopie, avec_rapport_jury = false, contenu = "texte"): CopieDetail {
+function copie(id: number, nature?: NatureCopie, avec_rapport_jury = false, aTexte = true): CopieDetail {
   return {
     id,
     type: nature && nature !== "copie" ? "corrigé" : avec_rapport_jury ? "corrigé" : "copie IA",
@@ -24,9 +24,7 @@ function copie(id: number, nature?: NatureCopie, avec_rapport_jury = false, cont
     model: "m",
     published: true,
     cout_usd: null,
-    contenu,
-    analyse: "",
-    meta: {},
+    a_texte: aTexte,
   };
 }
 
@@ -91,6 +89,72 @@ describe("corrigés publiés", () => {
       nb_copies: 1,
     } as unknown as EpreuveList;
     assert.deepEqual(dispoListe(ligne), { sujet: false, rapport: false, corrige: true, copie: false });
+  });
+});
+
+function epreuve(copies: CopieDetail[], extra: Partial<EpreuveDetail> = {}): EpreuveDetail {
+  return {
+    slug: "s",
+    concours: "X",
+    filiere: "MP",
+    matiere: "Maths A",
+    annee: 2024,
+    has_sujet: true,
+    has_rapport: false,
+    has_sujet_markdown: true,
+    has_rapport_markdown: false,
+    has_sujet_pdf: false,
+    has_rapport_pdf: false,
+    has_copie_markdown: true,
+    has_copie_pdf: false,
+    copies_commentees: [],
+    nb_copies: copies.length,
+    has_corrige: false,
+    sujet_url: "https://exemple.test/sujet",
+    rapport_url: null,
+    copies,
+    ...extra,
+  };
+}
+
+describe("adresse du corps affiché", () => {
+  it("ne charge que l'onglet ouvert", () => {
+    const publies = epreuve([copie(1, "corrige_brut"), copie(2, "corrige_guide"), copie(3, "copie", true)]);
+    assert.deepEqual(adresseDuDocument(publies, "sujet", undefined, undefined), {
+      sorte: "fichier",
+      role: "sujet",
+    });
+    assert.deepEqual(adresseDuDocument(publies, "corrige", undefined, undefined), {
+      sorte: "mode",
+      mode: "brut",
+    });
+    assert.deepEqual(adresseDuDocument(publies, "corrige", "guide", undefined), {
+      sorte: "mode",
+      mode: "guide",
+    });
+    const repli = epreuve([copie(4, "copie", true), copie(5, "corrige_guide")]);
+    assert.deepEqual(adresseDuDocument(repli, "corrige", undefined, undefined), {
+      sorte: "mode",
+      mode: "brut",
+    });
+    const historique = epreuve([copie(7), copie(8)]);
+    assert.deepEqual(adresseDuDocument(historique, "copie", undefined, "8"), {
+      sorte: "copie",
+      id: 8,
+    });
+    const fichier = epreuve([copie(9, "copie", false, false)]);
+    assert.deepEqual(adresseDuDocument(fichier, "copie", undefined, undefined), {
+      sorte: "fichier",
+      role: "copie",
+    });
+    const variante = epreuve([], {
+      copies_commentees: [{ variante: "opus", cle_md: "copies/opus.md", cle_pdf: null }],
+    });
+    assert.deepEqual(adresseDuDocument(variante, "copie", undefined, undefined), {
+      sorte: "variante",
+      cle: "copies/opus.md",
+    });
+    assert.equal(adresseDuDocument(publies, null, undefined, undefined), null);
   });
 });
 

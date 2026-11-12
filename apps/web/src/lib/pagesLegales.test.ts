@@ -51,7 +51,7 @@ describe("pages légales", () => {
   });
 
   it("publie les liens légaux dans le plan du site", () => {
-    const sitemap = source("../app/sitemap.ts");
+    const sitemap = source("./planSite.ts");
     assert.match(sitemap, /LIENS_LEGAUX/);
   });
 });

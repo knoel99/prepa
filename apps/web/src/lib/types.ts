@@ -39,8 +39,6 @@ export interface CopieCommentee {
   variante: string;
   cle_md: string | null;
   cle_pdf: string | null;
-  /** Présent sur la fiche seulement. Null si la clé n'est pas un Markdown. */
-  markdown?: string | null;
 }
 
 /** Ce que publie la ligne (`GeneratedCopy.nature`, docs/CORRIGES.md). */
@@ -56,9 +54,8 @@ export interface CopieDetail {
   model: string;
   published: boolean;
   cout_usd: string | null;
-  contenu: string;
-  analyse: string;
-  meta: Record<string, unknown>;
+  /** Le corps n'est pas dans ce JSON. Vrai si `Trim(contenu)` n'est pas vide. */
+  a_texte: boolean;
   /** Date de la validation active. Null ou absent : pas de badge. */
   validation?: { validee_le: string } | null;
 }

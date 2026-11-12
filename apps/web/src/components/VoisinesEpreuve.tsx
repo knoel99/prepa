@@ -1,7 +1,7 @@
 import Link from "next/link";
 
+import type { Voisine } from "@/lib/api";
 import { libelleMatiere } from "@/lib/libelleMatiere";
-import type { EpreuveList } from "@/lib/types";
 
 /**
  * Passe à l'épreuve précédente ou suivante de la même famille.
@@ -11,8 +11,8 @@ export function VoisinesEpreuve({
   precedente,
   suivante,
 }: {
-  precedente: EpreuveList | null;
-  suivante: EpreuveList | null;
+  precedente: Voisine | null;
+  suivante: Voisine | null;
 }) {
   if (!precedente && !suivante) return null;
   return (

@@ -100,7 +100,7 @@ export function EpreuveTabs({
   copies,
   copiesCommentees = [],
   stock,
-  texteStocke,
+  corps,
   actif,
   vue,
   corrige,
@@ -119,7 +119,8 @@ export function EpreuveTabs({
   copies: CopieDetail[];
   copiesCommentees?: CopieCommentee[];
   stock: StockDocuments;
-  texteStocke: string | null;
+  /** Corps du seul onglet affiché. Les autres ne sont pas chargés. */
+  corps: string | null;
   actif: Onglet | null;
   vue: VueDocument;
   /** Stem demandé (`?corrige=`). */
@@ -238,6 +239,7 @@ export function EpreuveTabs({
               slug={slug}
               copies={copies}
               demande={mode}
+              corps={corps}
               vue={vue}
               connecte={connecte}
               stock={stock}
@@ -247,7 +249,7 @@ export function EpreuveTabs({
         {actif === "sujet" && (
           <>
             <DocumentOuPdf
-              corps={texteStocke}
+              corps={corps}
               pdf={
                 stock.sujetPdf
                   ? {
@@ -268,7 +270,7 @@ export function EpreuveTabs({
         {actif === "rapport" && (
           <>
             <DocumentOuPdf
-              corps={texteStocke}
+              corps={corps}
               pdf={
                 stock.rapportPdf
                   ? {
@@ -304,6 +306,7 @@ export function EpreuveTabs({
             slug={slug}
             variante={copiesCommentees[0]}
             copies={origine}
+            corps={corps}
             baseHref={href("copie")}
             vue={vue}
             connecte={session !== null}
@@ -315,6 +318,7 @@ export function EpreuveTabs({
             copies={origine}
             copiesCommentees={copiesCommentees}
             demandee={corrige}
+            corps={corps}
             vue={vue}
             connecte={session !== null}
           />
@@ -323,7 +327,7 @@ export function EpreuveTabs({
           <CopiesSansCle
             slug={slug}
             copies={origine}
-            texteStocke={texteStocke}
+            corps={corps}
             pdf={pdfStock}
             demandee={corrige}
             baseHref={href(actif === "corrige" ? "corrige" : "copie")}
@@ -346,6 +350,7 @@ function CorrigesPublies({
   slug,
   copies,
   demande,
+  corps,
   vue,
   connecte,
   stock,
@@ -353,6 +358,7 @@ function CorrigesPublies({
   slug: string;
   copies: CopieDetail[];
   demande: string | undefined;
+  corps: string | null;
   vue: VueDocument;
   connecte: boolean;
   stock: StockDocuments;
@@ -393,7 +399,7 @@ function CorrigesPublies({
       </div>
       <DocumentOuPdf
         key={mode}
-        corps={choisi.contenu}
+        corps={corps}
         pdf={exports.pdf}
         latex={exports.latex}
         baseHref={hrefModeCorrige(slug, mode)}
@@ -411,6 +417,7 @@ function VarianteDirecte({
   slug,
   variante,
   copies,
+  corps,
   baseHref,
   vue,
   connecte,
@@ -418,12 +425,12 @@ function VarianteDirecte({
   slug: string;
   variante: CopieCommentee | undefined;
   copies: CopieDetail[];
+  corps: string | null;
   baseHref: string;
   vue: VueDocument;
   connecte: boolean;
 }) {
   if (!variante) return null;
-  const corps = variante.markdown?.trim() ? variante.markdown : null;
   const pdf = pdfDe(variante.cle_pdf);
   return (
     <DocumentOuPdf
@@ -443,6 +450,7 @@ function ListeVariantes({
   copies,
   copiesCommentees,
   demandee,
+  corps,
   vue,
   connecte,
 }: {
@@ -450,12 +458,12 @@ function ListeVariantes({
   copies: CopieDetail[];
   copiesCommentees: CopieCommentee[];
   demandee: string | undefined;
+  corps: string | null;
   vue: VueDocument;
   connecte: boolean;
 }) {
   const ouverte = corrigeOuvert(copiesCommentees, demandee);
   const choisie = copiesCommentees.find((item) => item.variante === ouverte) ?? null;
-  const corps = choisie?.markdown?.trim() ? choisie.markdown : null;
   const masques = copies.flatMap((copie) => [copie.provider, copie.model]);
   const choix = copiesCommentees.map((item, index) => ({
     cle: item.variante,
@@ -483,7 +491,7 @@ function ListeVariantes({
 function CopiesSansCle({
   slug,
   copies,
-  texteStocke,
+  corps,
   pdf,
   demandee,
   baseHref,
@@ -492,14 +500,14 @@ function CopiesSansCle({
 }: {
   slug: string;
   copies: CopieDetail[];
-  texteStocke: string | null;
+  corps: string | null;
   pdf: LienPdf | null;
   demandee: string | undefined;
   baseHref: string;
   vue: VueDocument;
   connecte: boolean;
 }) {
-  const avecTexte = copies.filter((copie) => copie.contenu.trim());
+  const avecTexte = copies.filter((copie) => copie.a_texte);
   if (avecTexte.length > 1) {
     const cles = avecTexte.map((copie) => ({ variante: String(copie.id) }));
     const ouverte = corrigeOuvert(cles, demandee);
@@ -514,7 +522,7 @@ function CopiesSansCle({
         <SelecteurCorriges slug={slug} choix={choix} ouvert={ouverte} />
         {choisie && (
           <DocumentOuPdf
-            corps={choisie.contenu}
+            corps={corps}
             pdf={pdf}
             baseHref={hrefCorrige(slug, String(choisie.id))}
             vue={vue}
@@ -527,7 +535,6 @@ function CopiesSansCle({
     );
   }
 
-  const corps = avecTexte[0]?.contenu ?? texteStocke;
   if (!corps && !pdf) return null;
   return (
     <DocumentOuPdf
