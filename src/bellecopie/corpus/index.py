@@ -136,7 +136,9 @@ def chemins_epreuve(
     `annales/<slug>/{sujet,rapport}.pdf`. On n'importe pas `banques` ici (il importe
     `slug` d'ici) — le dossier se déduit du slug, qui est la seule convention partagée.
     """
-    if concours not in ("X", "X-ENS"):
+    # X-ENS PSI : sujets publiés par les ENS, décrits dans `corpus.banques` comme une banque
+    # externe (pas de nomenclature X pour cette filière).
+    if concours not in ("X", "X-ENS") or filiere.upper() == "PSI":
         base = config.ANNALES_DIR / slug(concours, filiere, matiere, annee)
         return ExamPaths(annee, base / "sujet.pdf", base / "rapport.pdf")
 
