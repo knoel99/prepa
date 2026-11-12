@@ -11,6 +11,7 @@ PDF est présent, il est converti à la volée via le package conversion.
 
 from __future__ import annotations
 
+import hashlib
 import warnings
 from pathlib import Path
 
@@ -149,6 +150,20 @@ def _resoudre(level: str, code: str, year2021: bool) -> Path | None:
     return None
 
 
+def _empreinte(md: Path | str) -> str:
+    """Empreinte du document officiel : celle du PDF source s'il est là, sinon du .md.
+
+    Un document « deux années » (SII PTSI-PT, SII PCSI-PSI, informatique PTSI-PT,
+    physique-chimie TSI2 déposée aussi en chimie) est déposé sous deux noms : même PDF,
+    mais deux .md issus de deux passages d'OCR, pas forcément identiques à l'octet.
+    """
+    md = Path(md)
+    for cible in (md.with_suffix(".pdf"), md):
+        if cible.is_file():
+            return hashlib.sha256(cible.read_bytes()).hexdigest()
+    return str(md)  # document absent du disque : le chemin tient lieu d'identité
+
+
 def _resoudre_info_tc(niveaux: tuple[str, ...], year2021: bool) -> Path | None:
     """Tronc commun d'informatique, uniquement parmi les niveaux de la filière."""
     for candidat in niveaux:
@@ -182,6 +197,7 @@ def programme_pour_annee(annee: int, matiere: str = "maths", filiere: str = "MP"
         return []
     year2021 = annee > config.MILLESIME_BASCULE
     programmes: list[Path] = []
+    empreintes: set[str] = set()
     manquants: list[str] = []
     for level in niveaux:
         p = _resoudre(level, code, year2021)
@@ -210,7 +226,10 @@ def programme_pour_annee(annee: int, matiere: str = "maths", filiere: str = "MP"
         if p is None:
             manquants.append(level)
         elif p not in programmes:  # TSI, ATS : sup et spé pointent le même document
-            programmes.append(p)
+            empreinte = _empreinte(p)
+            if empreinte not in empreintes:  # même document officiel sous deux noms
+                empreintes.add(empreinte)
+                programmes.append(p)
     if manquants:
         vus = ", ".join(dict.fromkeys(manquants))
         warnings.warn(
