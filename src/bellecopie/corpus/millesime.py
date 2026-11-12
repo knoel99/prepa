@@ -2,7 +2,8 @@
 
 Réforme 2021 appliquée à partir de la session 2023 : une épreuve d'année
 <= config.MILLESIME_BASCULE (2022) utilise le programme 2013 ; au-delà, le 2021,
-avec repli sur le 2013 si le 2021 n'est pas disponible localement.
+avec repli sur le 2013 du même niveau si le 2021 n'est pas disponible.
+Jamais de repli sur le programme d'une autre filière.
 
 Renvoie des chemins .md (blocs texte, hors plafond de pages de l'API). Si seul le
 PDF est présent, il est converti à la volée via le package conversion.
@@ -10,6 +11,7 @@ PDF est présent, il est converti à la volée via le package conversion.
 
 from __future__ import annotations
 
+import warnings
 from pathlib import Path
 
 from .. import config
@@ -46,6 +48,26 @@ _MATIERE_CODE = {
     "modélisation de systèmes physiques": "physique",
     "modelisation": "si",
     "modélisation": "si",
+    # ECG : deux programmes de maths distincts, plus les disciplines du concours.
+    # La clé la plus longue gagne dans `_normaliser_matiere` (tri par longueur).
+    "maths approfondies": "maths-approfondies",
+    "mathématiques approfondies": "maths-approfondies",
+    "maths appliquées": "maths-appliquees",
+    "maths appliquees": "maths-appliquees",
+    "mathématiques appliquées": "maths-appliquees",
+    "esh": "esh",
+    "hggmc": "hggmc",
+    "management et sciences de gestion": "management",
+    "management": "management",
+    "économie-droit": "eco-droit",
+    "economie-droit": "eco-droit",
+    "éco-droit": "eco-droit",
+    "eco-droit": "eco-droit",
+    "sciences de la vie et de la terre": "svt",
+    "svt": "svt",
+    "biotechnologies": "biotech",
+    "génie des procédés": "procedes",
+    "genie des procedes": "procedes",
     # Épreuves sans programme officiel de CPGE exploitable (le « programme » de français
     # est un thème annuel, celui de LV n'existe pas) : catalogue oui, injection non.
     # Code vide ⇒ `programme_pour_annee` renvoie [] au lieu de lever.
@@ -63,34 +85,53 @@ _MATIERE_CODE = {
 }
 
 # Niveaux de programme (sup, spé) par filière — les fichiers sont nommés
-# `programme_<niveau>_<matiere>[_2021].pdf`. Repli MPSI/MP pour toute filière inconnue,
-# et repli filière par filière dans `programme_pour_annee` quand un niveau manque.
+# `programme_<niveau>_<matiere>[_2021].pdf`. Une filière absente de cette table
+# ne reçoit aucun document (avertissement), jamais le programme MP.
 _FILIERE_NIVEAUX = {
     "MP": ("mpsi", "mp"),
     "MPI": ("mp2i", "mpi"),
     "PC": ("pcsi", "pc"),
     "PSI": ("pcsi", "psi"),
     "MP-PC-PSI": ("mpsi", "mp"),
-    # TSI / TPC : un seul document par discipline, couvrant les deux années (cf. manifest).
-    "TSI": ("tsi", "tsi"),
+    # TSI : tsi1 = première année, tsi = seconde année (nom historique du manifeste).
+    # Info et SII TSI sont des PDF « deux années » déposés sous le niveau tsi.
+    "TSI": ("tsi1", "tsi"),
     "TPC": ("tpc1", "tpc"),
     "PT": ("ptsi", "pt"),
+    # BCPST, TB, ECG, ECT : première année puis seconde.
+    # ATS : le sigle nu injecte maths, physique et informatique du JO du
+    # 23 août 2025 (ingénierie industrielle). Le génie civil a le même texte
+    # sur ces trois annexes. Les SII et les métiers de la chimie restent sous
+    # ATS-II, ATS-GC et ATS-CHIMIE.
+    "BCPST": ("bcpst1", "bcpst2"),
+    "TB": ("tb1", "tb2"),
+    "ATS": ("ats", "ats"),
+    "ATS-II": ("ats-ii", "ats-ii"),
+    "ATS-GC": ("ats-gc", "ats-gc"),
+    "ATS-CHIMIE": ("ats-chimie", "ats-chimie"),
+    "ECG": ("ecg1", "ecg2"),
+    "ECT": ("ect1", "ect2"),
 }
 
-# Filières dont aucun programme officiel n'est au corpus (ATS, BCPST et TB ne sont pas des
-# CPGE MPSI/PCSI…) : on renvoie [] plutôt que de laisser le repli injecter le programme MP,
-# qui serait un contresens. Le sujet reste au catalogue et la copie reste générable.
-_FILIERES_SANS_PROGRAMME = {"ATS", "BCPST", "TB"}
+# Plus aucune filière couverte n'y figure : un programme manquant avertit et renvoie
+# les seuls documents de la filière, au lieu du programme MP. La table reste le point
+# d'extension si une filière du catalogue ne doit rien injecter.
+_FILIERES_SANS_PROGRAMME: set[str] = set()
 
 
 def _normaliser_matiere(matiere: str) -> str:
     cle = matiere.strip().lower()
     if cle in _MATIERE_CODE:
         return _MATIERE_CODE[cle]
-    # Préfixe (« Maths A », « Informatique A »…) -> premier mot connu.
-    for mot, code in _MATIERE_CODE.items():
+    # « Maths 2 approfondies » ne commence pas par la clé « maths approfondies ».
+    if "math" in cle and "approfond" in cle:
+        return "maths-approfondies"
+    if "math" in cle and "appliqu" in cle:
+        return "maths-appliquees"
+    # Préfixe (« Maths A », « Informatique A »…) : la clé la plus longue gagne.
+    for mot in sorted(_MATIERE_CODE, key=len, reverse=True):
         if cle.startswith(mot):
-            return code
+            return _MATIERE_CODE[mot]
     raise ValueError(f"matière inconnue pour la sélection du programme : {matiere!r}")
 
 
@@ -108,34 +149,73 @@ def _resoudre(level: str, code: str, year2021: bool) -> Path | None:
     return None
 
 
-def programme_pour_annee(annee: int, matiere: str = "maths", filiere: str = "MP") -> list[Path]:
-    """Programmes MPSI + MP (.md) du bon millésime pour une épreuve de `matiere`/`annee`.
+def _resoudre_info_tc(niveaux: tuple[str, ...], year2021: bool) -> Path | None:
+    """Tronc commun d'informatique, uniquement parmi les niveaux de la filière."""
+    for candidat in niveaux:
+        p = _resoudre(candidat, "info-tc", year2021)
+        if p is None and year2021:
+            p = _resoudre(candidat, "info-tc", False)
+        if p is not None:
+            return p
+    return None
 
-    Repli automatique sur le millésime 2013 quand le 2021 n'est pas disponible.
+
+def programme_pour_annee(annee: int, matiere: str = "maths", filiere: str = "MP") -> list[Path]:
+    """Programmes sup + spé (.md) du bon millésime pour une épreuve.
+
+    Repli sur le millésime 2013 du même niveau si le 2021 manque. Une filière
+    inconnue, ou un niveau dont le fichier manque, n'hérite jamais du programme MP :
+    la liste ne contient que les documents trouvés, et un avertissement signale le trou.
     """
-    if filiere.strip().upper() in _FILIERES_SANS_PROGRAMME:
+    filiere_cle = filiere.strip().upper()
+    if filiere_cle in _FILIERES_SANS_PROGRAMME:
         return []
     code = _normaliser_matiere(matiere)
     if not code:  # épreuve sans programme officiel (français, langues)
         return []
+    niveaux = _FILIERE_NIVEAUX.get(filiere_cle)
+    if niveaux is None:
+        warnings.warn(
+            f"filière {filiere_cle} sans programme : aucun document injecté",
+            stacklevel=2,
+        )
+        return []
     year2021 = annee > config.MILLESIME_BASCULE
-    niveaux = _FILIERE_NIVEAUX.get(filiere.strip().upper(), ("mpsi", "mp"))
     programmes: list[Path] = []
-    for level, repli in zip(niveaux, ("mpsi", "mp"), strict=True):
+    manquants: list[str] = []
+    for level in niveaux:
         p = _resoudre(level, code, year2021)
         if p is None and year2021:
-            p = _resoudre(level, code, False)  # repli millésime 2013
-        if p is None and code == "info":
-            # Hors MP/MPI, « informatique » désigne le tronc commun MP-PC-PSI-PT, pas
-            # l'option informatique de la MP : ce repli passe AVANT le repli filière, qui
-            # servirait sinon le programme de l'option (contresens de périmètre).
-            p = _resoudre(level, "info-tc", year2021) or _resoudre("mp", "info-tc", year2021)
-        if p is None and level != repli:
-            p = _resoudre(repli, code, year2021)  # repli filière (MP fait foi)
+            p = _resoudre(level, code, False)  # repli millésime 2013, même niveau
+        if p is None and code in {"info", "info-tc"}:
+            # Tronc commun, puis le même code sous un autre niveau de CETTE filière
+            # (un PDF « deux années » déposé une seule fois). Jamais `programme_mp_*`
+            # si mp n'est pas un niveau de la filière.
+            p = _resoudre_info_tc(niveaux, year2021)
+            if p is None:
+                for candidat in niveaux:
+                    if candidat == level:
+                        continue
+                    p = _resoudre(candidat, code, year2021)
+                    if p is None and year2021:
+                        p = _resoudre(candidat, code, False)
+                    if p is not None:
+                        break
         if p is None and code == "chimie":
-            # Seule la PC a un programme de chimie séparé : ailleurs (chimie MP, PSI…) la
-            # chimie est une partie du document officiel « Physique-chimie » de la filière.
+            # Seule la PC a un programme de chimie séparé : ailleurs la chimie est
+            # une partie du document « Physique-chimie » du même niveau.
             p = _resoudre(level, "physique", year2021)
-        if p is not None and p not in programmes:  # TSI : sup et spé pointent le même document
+            if p is None and year2021:
+                p = _resoudre(level, "physique", False)
+        if p is None:
+            manquants.append(level)
+        elif p not in programmes:  # TSI, ATS : sup et spé pointent le même document
             programmes.append(p)
+    if manquants:
+        vus = ", ".join(dict.fromkeys(manquants))
+        warnings.warn(
+            f"programme {code} absent pour {filiere_cle} ({vus}) : "
+            "pas de repli sur une autre filière",
+            stacklevel=2,
+        )
     return programmes

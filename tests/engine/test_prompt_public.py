@@ -201,6 +201,45 @@ def test_rapport_de_la_session_precedente_quand_celui_de_l_annee_manque():
     assert "<fidelite_au_rapport>" not in r["prompts"]["brut"]
 
 
+def test_les_liens_publics_ne_renvoient_pas_le_programme_mp():
+    """PSI, PT et TSI pointent leurs URL du manifeste. ECG n'hérite pas des maths MP."""
+    from bellecopie.corpus.manifest import CORPUS
+
+    urls_mp = {
+        CORPUS["programmes/programme_mpsi_maths_2021.pdf"],
+        CORPUS["programmes/programme_mp_maths_2021.pdf"],
+        CORPUS["programmes/programme_mpsi_maths.pdf"],
+        CORPUS["programmes/programme_mp_maths.pdf"],
+    }
+
+    def urls(filiere: str, matiere: str) -> list[str | None]:
+        return [lien.url for lien in programmes(filiere, matiere, 2026)]
+
+    assert urls("PSI", "Maths") == [
+        CORPUS["programmes/programme_pcsi_maths_2021.pdf"],
+        CORPUS["programmes/programme_psi_maths_2021.pdf"],
+    ]
+    assert urls("PT", "Maths A") == [
+        CORPUS["programmes/programme_ptsi_maths_2021.pdf"],
+        CORPUS["programmes/programme_pt_maths_2021.pdf"],
+    ]
+    assert urls("TSI", "Maths") == [
+        CORPUS["programmes/programme_tsi1_maths_2021.pdf"],
+        CORPUS["programmes/programme_tsi_maths_2021.pdf"],
+    ]
+    assert urls("ECG", "Maths approfondies") == [
+        CORPUS["programmes/programme_ecg1_maths-approfondies_2021.pdf"],
+        CORPUS["programmes/programme_ecg2_maths-approfondies_2021.pdf"],
+    ]
+    for trouves in (
+        urls("PSI", "Maths"),
+        urls("PT", "Maths A"),
+        urls("TSI", "Maths"),
+        urls("ECG", "Maths approfondies"),
+    ):
+        assert urls_mp.isdisjoint(trouves)
+
+
 def test_matieres_du_registre_2026_sans_erreur():
     """Matières des banques 2026 (SI, modélisation, LV) : jamais de KeyError."""
     for filiere, matiere in (
@@ -211,5 +250,9 @@ def test_matieres_du_registre_2026_sans_erreur():
     ):
         liens = programmes(filiere, matiere, 2026)
         assert liens and all(lien.libelle for lien in liens)
-    assert programmes("ATS", "Mathématiques", 2026)[0].url is None
+    from bellecopie.corpus.manifest import CORPUS
+
+    assert programmes("ATS", "Mathématiques", 2026)[0].url == CORPUS[
+        "programmes/programme_ats_maths_2021.pdf"
+    ]
     assert programmes("MP", "Anglais", 2026)[0].url is None

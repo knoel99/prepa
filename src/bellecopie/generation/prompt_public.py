@@ -45,6 +45,15 @@ _LIBELLE_CODE = {
     "info-tc": "informatique (tronc commun)",
     "chimie": "chimie",
     "si": "sciences industrielles de l'ingénieur",
+    "maths-approfondies": "mathématiques approfondies",
+    "maths-appliquees": "mathématiques appliquées",
+    "esh": "ESH",
+    "hggmc": "HGGMC",
+    "management": "management",
+    "eco-droit": "économie-droit",
+    "svt": "SVT",
+    "biotech": "biotechnologies",
+    "procedes": "génie des procédés",
 }
 _NIVEAUX = {
     "touriste": "à partir du sujet seul",
@@ -180,9 +189,9 @@ def programmes(filiere: str, matiere: str, annee: int) -> list[Lien]:
     """Programmes officiels (première et seconde année) du bon millésime, avec lien.
 
     Même résolution que le moteur (`corpus.millesime`) : programme 2021 après la
-    bascule, repli 2013, repli MPSI/MP pour un niveau manquant ; mais sans lecture
-    disque : le lien est l'URL publique du manifeste. Filière ou matière hors table :
-    aucun lien, une note dit quoi joindre.
+    bascule, repli 2013 du même niveau, jamais le programme d'une autre filière.
+    Sans lecture disque : le lien est l'URL publique du manifeste. Filière ou
+    matière hors table : aucun lien, une note dit quoi joindre.
     """
     from ..corpus.millesime import _FILIERE_NIVEAUX, _FILIERES_SANS_PROGRAMME
 
@@ -204,12 +213,11 @@ def programmes(filiere: str, matiere: str, annee: int) -> list[Lien]:
             )
         ]
     liens: list[Lien] = []
-    for niveau, repli in zip(niveaux, ("mpsi", "mp"), strict=True):
+    for niveau in dict.fromkeys(niveaux):
         candidats = []
-        for nv in dict.fromkeys((niveau, repli)):
-            if recent:
-                candidats.append((nv, "2021", f"programmes/programme_{nv}_{code}_2021.pdf"))
-            candidats.append((nv, "2013", f"programmes/programme_{nv}_{code}.pdf"))
+        if recent:
+            candidats.append((niveau, "2021", f"programmes/programme_{niveau}_{code}_2021.pdf"))
+        candidats.append((niveau, "2013", f"programmes/programme_{niveau}_{code}.pdf"))
         for nv, millesime, cle in candidats:
             url = CORPUS.get(cle)
             if url:
