@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
-import { DEPOT_CORRIGES_OUVERT, DEPOT_CORRIGES_URL } from "./marque.ts";
+import { DEPOT_CORRIGES_OUVERT, DEPOT_CORRIGES_URL, MCP_URL } from "./marque.ts";
 
 describe("page Contribuer", () => {
   const page = readFileSync(new URL("../app/contribuer/page.tsx", import.meta.url), "utf8");
@@ -26,5 +26,11 @@ describe("page Contribuer", () => {
     for (const mot of [/Signaler une erreur/, /« Modifier »/, /Poser une question/, /compte/]) {
       assert.match(page, mot);
     }
+  });
+
+  it("explique comment brancher le serveur MCP", () => {
+    assert.equal(MCP_URL, "https://sujet-corriges.ai/mcp");
+    assert.match(page, /\{MCP_URL\}/);
+    assert.match(page, /ChatGPT/);
   });
 });
