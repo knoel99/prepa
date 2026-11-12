@@ -8,6 +8,9 @@ export const MARQUE = "Sujets et corrigés.ai";
 /** Origine canonique, sans slash final. */
 export const SITE_URL = "https://sujet-corriges.ai";
 
+/** Serveur MCP public du catalogue (lecture seule, sans compte), cf. `app/mcp/route.ts`. */
+export const MCP_URL = `${SITE_URL}/mcp`;
+
 /** Anciens domaines : redirigés en 301 vers SITE_URL (voir `redirectionsDomaine`). */
 export const DOMAINES_HISTORIQUES = ["labellecopie.fr", "www.labellecopie.fr"] as const;
 

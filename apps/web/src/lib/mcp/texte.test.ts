@@ -1,0 +1,112 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+
+import fc from "fast-check";
+
+import { borner, cleQuestion, extraireQuestion, MAX_CARACTERES, sommaire } from "./texte.ts";
+
+const DOC = [
+  "# Corrigé",
+  "## Partie I",
+  "### Question 1",
+  "réponse 1",
+  "#### Solution",
+  "détail 1",
+  "### Question 2a",
+  "réponse 2a",
+  "### Question 2b",
+  "réponse 2b",
+  "### Question 20",
+  "réponse 20",
+  "```",
+  "### faux titre dans un bloc de code",
+  "```",
+  "## Partie II",
+  "### Question 3",
+  "réponse 3",
+].join("\n");
+
+describe("cleQuestion", () => {
+  it("rapproche les graphies d'un même numéro", () => {
+    assert.equal(cleQuestion("Question 2.a"), "2a");
+    assert.equal(cleQuestion("**Question 2a**"), "2a");
+    assert.equal(cleQuestion("Q 2 a"), "2a");
+    assert.equal(cleQuestion("Question 12 (b)"), "12b");
+  });
+});
+
+describe("extraireQuestion", () => {
+  it("rend la question avec ses sous-sections, rien d'autre", () => {
+    const r = extraireQuestion(DOC, "1");
+    assert.ok(r.ok);
+    assert.match(r.texte, /réponse 1/);
+    assert.match(r.texte, /détail 1/);
+    assert.doesNotMatch(r.texte, /réponse 2a/);
+  });
+
+  it("préfère l'égalité : 2a ne prend pas 2b", () => {
+    const r = extraireQuestion(DOC, "2a");
+    assert.ok(r.ok);
+    assert.match(r.texte, /réponse 2a/);
+    assert.doesNotMatch(r.texte, /réponse 2b/);
+  });
+
+  it("2 prend 2a et 2b mais jamais 20", () => {
+    const r = extraireQuestion(DOC, "Question 2");
+    assert.ok(r.ok);
+    assert.match(r.texte, /réponse 2a/);
+    assert.match(r.texte, /réponse 2b/);
+    assert.doesNotMatch(r.texte, /réponse 20/);
+  });
+
+  it("1 ne prend pas 12 ni 20", () => {
+    const r = extraireQuestion("### Question 12\nx\n### Question 1\ny", "1");
+    assert.ok(r.ok);
+    assert.equal(r.texte, "### Question 1\ny");
+  });
+
+  it("ignore les titres dans les blocs de code", () => {
+    const r = extraireQuestion(DOC, "faux");
+    assert.equal(r.ok, false);
+  });
+
+  it("rend le sommaire quand la question est inconnue", () => {
+    const r = extraireQuestion(DOC, "99");
+    assert.equal(r.ok, false);
+    if (!r.ok) assert.ok(r.sommaire.some((e) => e.titre === "Question 3"));
+  });
+
+  it("une partie entière contient ses questions sans doublon", () => {
+    const r = extraireQuestion(DOC, "Partie II");
+    assert.ok(r.ok);
+    assert.match(r.texte, /réponse 3/);
+  });
+
+  it("sommaire : niveaux 2 à 4 seulement", () => {
+    const s = sommaire(DOC);
+    assert.ok(s.every((e) => e.niveau >= 2 && e.niveau <= 4));
+    assert.ok(!s.some((e) => e.titre.startsWith("Corrigé")));
+  });
+});
+
+describe("borner", () => {
+  it("laisse intact un texte court", () => {
+    assert.deepEqual(borner("abc", 10), { texte: "abc", tronque: false, totalCaracteres: 3 });
+  });
+
+  it("ne dépasse jamais le plafond (propriété)", () => {
+    fc.assert(
+      fc.property(fc.string({ maxLength: 500 }), fc.integer({ min: 1, max: 200 }), (t, max) => {
+        const b = borner(t, max);
+        assert.ok(b.texte.length <= max);
+        assert.equal(b.totalCaracteres, t.length);
+        assert.equal(b.tronque, t.length > max);
+        assert.ok(t.startsWith(b.texte));
+      }),
+    );
+  });
+
+  it("plafond par défaut", () => {
+    assert.equal(borner("x".repeat(MAX_CARACTERES + 5)).texte.length, MAX_CARACTERES);
+  });
+});
