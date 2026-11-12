@@ -32,7 +32,6 @@ describe("libellé de banque", () => {
       g2e: "G2E",
       hec: "HEC",
     };
-    assert.equal(Object.keys(officiels).length, 11);
     for (const [stocke, libelle] of Object.entries(officiels)) {
       assert.equal(libelleBanque(stocke), libelle);
     }

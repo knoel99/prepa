@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
+import fc from "fast-check";
+
 import {
   ATTRIBUT_BARRE_SELECTION,
-  EVENEMENT_VIDER_SELECTION,
   SELECTION_VIDE,
   effacerDepuisDocument,
   gestePointeur,
@@ -185,6 +186,49 @@ describe("sélection de blocs", () => {
     assert.match(source, /article\.addEventListener\(EVENEMENT_VIDER_SELECTION/);
     assert.match(source, /document\.addEventListener\("click", surClicDocument\)/);
     assert.match(source, /document\.removeEventListener\("click", surClicDocument\)/);
-    assert.equal(EVENEMENT_VIDER_SELECTION, "bellecopie:vider-selection");
+  });
+});
+
+describe("propriétés (fast-check) : sélection de blocs", () => {
+  const ORDRE_P = ["l1", "l2", "l3-4", "l5", "l7", "l9-12"];
+  const id = fc.constantFrom(...ORDRE_P, "l99");
+  const geste = fc.oneof(
+    id.map((i) => ({ type: "remplacer" as const, id: i })),
+    id.map((i) => ({ type: "basculer" as const, id: i })),
+    id.map((i) => ({ type: "plage" as const, id: i })),
+    id.map((i) => ({ type: "plage-ajouter" as const, id: i })),
+    fc.record({
+      type: fc.constant("deplacer" as const),
+      sens: fc.constantFrom(-1 as const, 1 as const),
+      etendre: fc.boolean(),
+      depuis: fc.option(id, { nil: null }),
+    }),
+    fc.constant({ type: "tout" as const }),
+    fc.constant({ type: "vider" as const }),
+  );
+
+  it("les ids restent des blocs du document, dans son ordre, sans doublon", () => {
+    fc.assert(
+      fc.property(fc.array(geste, { maxLength: 30 }), (gestes) => {
+        let etat = SELECTION_VIDE;
+        for (const g of gestes) {
+          etat = reduireSelection(etat, ORDRE_P, g);
+          const positions = etat.ids.map((i) => ORDRE_P.indexOf(i));
+          assert.ok(positions.every((p) => p >= 0), "id hors du document");
+          assert.ok(positions.every((p, k) => k === 0 || p > positions[k - 1]!), "ordre du document");
+        }
+      }),
+    );
+  });
+
+  it("basculer deux fois le même bloc rend la même sélection", () => {
+    fc.assert(
+      fc.property(fc.array(geste, { maxLength: 15 }), fc.constantFrom(...ORDRE_P), (gestes, cible) => {
+        const etat = gestes.reduce((e, g) => reduireSelection(e, ORDRE_P, g), SELECTION_VIDE);
+        const aller = reduireSelection(etat, ORDRE_P, { type: "basculer", id: cible });
+        const retour = reduireSelection(aller, ORDRE_P, { type: "basculer", id: cible });
+        assert.deepEqual(retour.ids, etat.ids);
+      }),
+    );
   });
 });

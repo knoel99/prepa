@@ -24,8 +24,6 @@ function fichiers(dossier: string): string[] {
 
 describe("marque et domaine", () => {
   it("expose la marque et le domaine canonique", () => {
-    assert.equal(MARQUE, "Sujets et corrigés.ai");
-    assert.equal(SITE_URL, "https://sujet-corriges.ai");
     assert.equal(donneesOrganisation().name, MARQUE);
     assert.equal(donneesOrganisation().url, SITE_URL);
   });

@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import fc from "fast-check";
+
 import {
   familleOuverte,
   grouperParFamille,
@@ -207,5 +209,56 @@ describe("annuaire entier", () => {
     assert.deepEqual(annuaire.avecCopie, []);
     assert.deepEqual(annuaire.recentes, []);
     assert.deepEqual(annuaire.familles, []);
+  });
+});
+
+describe("propriétés (fast-check) : regroupement du catalogue", () => {
+  const CONCOURS = ["X", "X-ENS", "Mines-Ponts", "ccinp", "Centrale-Supélec", "demo", "hec"];
+  const catalogue = fc
+    .uniqueArray(
+      fc.record({
+        concours: fc.constantFrom(...CONCOURS),
+        matiere: fc.constantFrom("Maths A", "Physique", "Anglais"),
+        annee: fc.integer({ min: 2010, max: 2026 }),
+        filiere: fc.constantFrom("MP", "PC", "PSI"),
+        copie: fc.boolean(),
+      }),
+      { selector: (e) => `${e.concours}|${e.matiere}|${e.annee}|${e.filiere}`, maxLength: 40 },
+    )
+    .map((lignes) =>
+      lignes.map((l) => ({ ...epreuve(l.concours, l.matiere, l.annee, l.filiere), nb_copies: l.copie ? 1 : 0 })),
+    );
+
+  it("chaque épreuve tombe dans un seul groupe, rien n'est perdu ni inventé", () => {
+    fc.assert(
+      fc.property(catalogue, (epreuves) => {
+        const groupes = grouperParFamille(epreuves);
+        const places = groupes.flatMap((g) => g.epreuves.map((ep) => ep.slug));
+        assert.deepEqual([...places].sort(), epreuves.map((ep) => ep.slug).sort());
+        assert.equal(new Set(groupes.map((g) => g.famille)).size, groupes.length);
+        for (const g of groupes) {
+          for (let i = 1; i < g.epreuves.length; i++) {
+            assert.ok(g.epreuves[i - 1]!.annee >= g.epreuves[i]!.annee, "année décroissante");
+          }
+        }
+      }),
+    );
+  });
+
+  it("l'annuaire entier : surbrillances disjointes, concours complets", () => {
+    fc.assert(
+      fc.property(catalogue, (epreuves) => {
+        const { avecCopie, recentes, familles } = organiserAnnuaireEntier(epreuves);
+        const copie = new Set(avecCopie.map((ep) => ep.slug));
+        assert.ok(recentes.every((ep) => !copie.has(ep.slug)));
+        assert.deepEqual(
+          [...copie].sort(),
+          epreuves.filter((ep) => ep.nb_copies > 0).map((ep) => ep.slug).sort(),
+        );
+        const max = Math.max(...epreuves.map((ep) => ep.annee));
+        assert.ok(recentes.every((ep) => ep.annee === max));
+        assert.equal(familles.reduce((n, g) => n + g.epreuves.length, 0), epreuves.length);
+      }),
+    );
   });
 });

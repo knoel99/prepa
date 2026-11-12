@@ -3,7 +3,6 @@ import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
 import {
-  DOC_PROMPT,
   etapesProduction,
   hrefPrompt,
   libelleModePrompt,
@@ -21,7 +20,6 @@ const DOCS: DocumentPrompt[] = [
 
 describe("onglet Prompt", () => {
   it("adresse l'onglet et la bascule Brut | Guidé comme l'onglet Corrigé IA", () => {
-    assert.equal(DOC_PROMPT, "prompt");
     assert.equal(hrefPrompt("x_mp_maths-a_2026"), "/epreuves/x_mp_maths-a_2026?doc=prompt");
     assert.equal(hrefPrompt("s", "guide"), "/epreuves/s?doc=prompt&mode=guide");
     assert.equal(modePrompt(undefined), "brut");

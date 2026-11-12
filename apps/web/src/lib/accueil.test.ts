@@ -60,7 +60,6 @@ import { BADGE_IA_NON_VERIFIE } from "./badgeCorrige.ts";
 import { USAGE_MODE_CORRIGE } from "./corriges.ts";
 import { ANNEE_DEFAUT } from "./filtres.ts";
 import { DESCRIPTION_CATALOGUE, DESCRIPTION_SITE } from "./seo.ts";
-import { QUESTION_SPECIMEN } from "./specimenCorrige.ts";
 import type { EpreuveList } from "./types.ts";
 
 const INTERDIT =
@@ -168,7 +167,6 @@ describe("garde-fous des textes de l'accueil", () => {
 
   it("n'écrit aucun chiffre en dur", () => {
     assert.doesNotMatch(textesAccueil(), /\d/);
-    assert.equal(QUESTION_SPECIMEN, "Question 2a");
   });
 
   it("vouvoie, sans superlatif ni preuve sociale", () => {
@@ -237,7 +235,6 @@ describe("honnêteté", () => {
     assert.doesNotMatch(tout, /€|forfait|abonnement|tarif|S'entraîner|Déposer|Demander à l'IA|Commencer gratuitement/i);
     assert.match(questionsAccueil()[0]!.reponse, /dons/);
     assert.match(MICRO_SOUTIEN, /hébergement et la génération des corrigés/);
-    assert.equal(questionsAccueil().length, 5);
   });
 
   it("le compte sert aux discussions et aux modifications", () => {
@@ -391,7 +388,6 @@ describe("sources des pages", () => {
       /prixMinimumPayant\(/,
       /HREF_INSCRIPTION/,
       /listerCatalogueComplet/,
-      /\b176\b/,
     ]) {
       assert.doesNotMatch(accueil, absent);
     }

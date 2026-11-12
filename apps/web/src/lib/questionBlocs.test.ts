@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import fc from "fast-check";
+
 import {
   BLOCS_MAX_NOMBRE,
   ancreDeLaSelection,
@@ -68,5 +70,29 @@ describe("ids de blocs", () => {
     assert.deepEqual(blocsDuFil("l12"), []);
     assert.deepEqual(blocsDuFil(["l12", 4]), []);
     assert.deepEqual(blocsDuFil(["pas-un-bloc"]), []);
+  });
+});
+
+describe("propriétés (fast-check) : références de blocs", () => {
+  const jeton = fc.oneof(
+    fc.integer({ min: 1, max: 999 }).map((n) => `l${n}`),
+    fc
+      .tuple(fc.integer({ min: 1, max: 500 }), fc.integer({ min: 1, max: 500 }))
+      .map(([a, b]) => `l${a}-${a + b}`),
+    fc.constantFrom("l0", "l01", "x1", "l3-3", "l5-2", "", "  "),
+  );
+
+  it("la forme stockée se relit à l'identique", () => {
+    fc.assert(
+      fc.property(fc.array(jeton, { maxLength: 20 }), (jetons) => {
+        const r = normaliserBlocs(jetons.join(" "));
+        if (!r.ok) return;
+        assert.ok(r.ids.every(blocValide));
+        assert.equal(new Set(r.ids).size, r.ids.length);
+        const relu = normaliserBlocs(r.stocke);
+        assert.deepEqual(relu, r);
+        assert.deepEqual(normaliserBlocs(r.ids), r);
+      }),
+    );
   });
 });

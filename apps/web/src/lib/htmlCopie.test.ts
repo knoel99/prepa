@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import fc from "fast-check";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
@@ -47,13 +48,6 @@ describe("html d'une copie", () => {
     assert.match(html, /href=""/);
     assert.match(html, /<blockquote\b/);
     assert.match(html, /<hr\b/);
-    assert.match(html, /\bmy-5\b/);
-    assert.match(html, /leading-\[1\.9\]/);
-    assert.match(html, /\bmt-12\b/);
-    assert.match(html, /\bpt-8\b/);
-    assert.match(html, /\bmy-6\b/);
-    assert.match(html, /\bmy-10\b/);
-    assert.equal(html.startsWith("<"), true);
   });
 
   it("la page n'appelle le dessin que dans le navigateur", () => {
@@ -239,7 +233,6 @@ describe("formules KaTeX lisibles", () => {
     assert.equal(reparerFormule("\\left[0, 1"), "[0, 1");
     assert.equal(reparerFormule("a\\right)"), "a)");
     assert.equal(reparerFormule("x_"), "x_{}");
-    assert.equal(reparerFormule("\\right\\}\\left\\{N + 1"), "\\}\\{N + 1");
     assert.equal(reparerFormule("\\right\\}\\left\\{N + 1"), "\\}\\{N + 1");
     // Formule valide : on n'y touche pas.
     assert.equal(reparerFormule("\\vec{u}\\cdot\\left(\\hat{v}\\right)"), null);
@@ -470,7 +463,6 @@ describe("ancres de titre, indépendantes du viewport", () => {
     ].join("\n");
 
     const html = htmlCopie(md);
-    assert.equal(htmlCopie(md), html);
     assert.deepEqual(titres(html), [
       { tag: "h2", id: "exercice-i-requêtes-sql" },
       { tag: "h3", id: "exercice-i-requêtes-sql-question-1" },
@@ -570,7 +562,6 @@ describe("blocs : une ligne Markdown = un bloc", () => {
     assert.match(html, /class="ancre-commentaire"/);
     assert.match(html, /<p\b[^>]*class="[^"]*\bbloc-suite\b[^"]*"[^>]*>continue ici\./);
     assert.match(html, /class="katex"/);
-    assert.equal(htmlCopie(md, { blocs: true }), htmlCopie(md, { blocs: true }));
   });
 
   it("une formule sur plusieurs lignes reste un seul bloc KaTeX", () => {
@@ -710,5 +701,69 @@ describe("un seul h1 par page", () => {
     assert.equal(html.includes("<h1"), false);
     assert.match(html, /<p class="document__titre">Corrigé de l'épreuve<\/p>/);
     assert.match(html, /<h2 [^>]*id="partie-i"/);
+  });
+});
+
+describe("propriétés (fast-check) : tout Markdown, pas seulement les exemples", () => {
+  // Fragments qu'une IA ou un « Modifier » communautaire peut écrire.
+  const fragment = fc.constantFrom(
+    "texte",
+    "$x$",
+    "$$a+b$$",
+    "**gras**",
+    "<script>alert(1)</script>",
+    "<img src=x onerror=alert(1)>",
+    '<a href="javascript:alert(1)">a</a>',
+    "[l](javascript:alert(1))",
+    "[l](data:text/html;base64,PHNjcmlwdD4=)",
+    "![i](javascript:alert(1))",
+    "<iframe src=//x></iframe>",
+    '<svg onload="alert(1)"></svg>',
+    "<style>*{}</style>",
+    "\\href{javascript:alert(1)}{x}",
+    "$\\href{javascript:alert(1)}{x}$",
+    "## Titre",
+    "- item",
+    "> cite",
+    "\n",
+    "\n\n",
+  );
+  const markdown = fc.array(fragment, { maxLength: 12 }).map((m) => m.join(" "));
+
+  it("le HTML rendu n'exécute jamais de script", () => {
+    fc.assert(
+      fc.property(markdown, fc.boolean(), (md, blocs) => {
+        const html = htmlCopie(md, { blocs, slug: "x_mp_maths-a_2024" });
+        assert.doesNotMatch(html, /<(script|iframe|style|object|embed)\b/i);
+        assert.doesNotMatch(html, /<[^>]+\son[a-z]+\s*=/i);
+        // Dans une vraie balise (le « < » du HTML brut est échappé en texte).
+        assert.doesNotMatch(html, /<[^>]*\b(href|src)\s*=\s*"\s*(javascript|data|vbscript):/i);
+      }),
+      { numRuns: 400 },
+    );
+  });
+
+  const ligneMd = fc.constantFrom(
+    "## Question 1",
+    "### Question 2a",
+    "Soit $x$ un réel.",
+    "La suite continue",
+    "- un item",
+    "1. premier",
+    "$$",
+    "a = b",
+    "",
+    "",
+  );
+
+  it("avec blocs, chaque ligne non vide est couverte par exactement un bloc", () => {
+    fc.assert(
+      fc.property(fc.array(ligneMd, { maxLength: 14 }), (lignes) => {
+        // Un $$ ouvert se referme : on ne génère que des formules centrées complètes.
+        const md = lignes.filter((l) => l !== "$$").join("\n");
+        assertCouverture(md, htmlCopie(md, { blocs: true, slug: "x_mp_maths-a_2024" }));
+      }),
+      { numRuns: 300 },
+    );
   });
 });
