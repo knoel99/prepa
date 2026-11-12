@@ -50,4 +50,4 @@ export const ADRESSE_EXPEDITEUR = "ne-pas-repondre@labellecopie.fr";
  * `DEPOT_CORRIGES_OUVERT` est faux, la page dit « bientôt », sans lien ni licence.
  */
 export const DEPOT_CORRIGES_URL = "https://github.com/knoel99/corriges-concours";
-export const DEPOT_CORRIGES_OUVERT: boolean = false;
+export const DEPOT_CORRIGES_OUVERT: boolean = true;

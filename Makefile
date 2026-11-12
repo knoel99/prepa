@@ -63,6 +63,7 @@ help:
 	@echo "    make corpus-status         Raccourci : bellecopie corpus --status"
 	@echo "    make generer-copies        Lance scripts/generer_copies_x.sh (ARGS supportés)"
 	@echo "    make corriges-pdf          Corrigés brut/guidé → LaTeX + PDF (CORRIGES=dossier)"
+	@echo "    make donnees-add           git add -f des corrigés nouveaux (branches donnees/*)"
 	@echo ""
 	@echo "  API Django (apps/api)"
 	@echo "    make api-migrate           python manage.py migrate"
@@ -143,14 +144,14 @@ setup: check-node venv copy-env install web-install
 
 .PHONY: lint
 lint:
-	$(RUFF) check src $(API_DIR)
-	$(RUFF) format --check src $(API_DIR)
-	@echo "✓ Ruff OK (src + apps/api)"
+	$(RUFF) check src $(API_DIR) tests scripts
+	$(RUFF) format --check src $(API_DIR) tests scripts
+	@echo "✓ Ruff OK (src + apps/api + tests + scripts)"
 	(cd $(WEB_DIR) && npm run lint)
 
 .PHONY: format fmt
 format fmt:
-	$(RUFF) format src $(API_DIR)
+	$(RUFF) format src $(API_DIR) tests scripts
 	@echo "✓ Formatage appliqué"
 
 .PHONY: test
@@ -192,6 +193,13 @@ corpus-status:
 CORRIGES ?= data/generated/corriges
 corriges-pdf:
 	$(BELLECOPIE) exporter-corriges --dossier $(CORRIGES) --pdf --bilan $(CORRIGES)/BILAN-PDF.md $(ARGS)
+
+.PHONY: donnees-add
+# Branches donnees/* : le .gitignore (« Repli legacy ») ignore les nouveaux corrigés en silence.
+# git add -f des corrigés nouveaux/modifiés + sources annales/<slug>/, jamais .construction/.
+# ARGS="--dry-run" pour voir sans ajouter, ARGS="<slug> …" pour restreindre.
+donnees-add:
+	python3 scripts/ajouter_donnees.py $(ARGS)
 
 .PHONY: generer-copies
 generer-copies:

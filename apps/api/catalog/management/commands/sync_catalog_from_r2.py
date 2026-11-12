@@ -10,9 +10,12 @@ y compris ``updated_at``. Le passage qui écrit tient dans une transaction.
 
 Ensuite, le Markdown des corrigés publiés (``corriges/<slug>/{brut,guide}.md``)
 est relu quand son ETag a changé, et ``contenu`` mis à jour en base
-(``catalog.sync_corriges``). La commande signale les corrigés en base absents
-de R2. Lancée par `make pipeline-r2` et par le `preDeployCommand` de l'API,
-pas par un fil du process web.
+(``catalog.sync_corriges``). Une clé de corrigé **sans ligne en base** crée ses
+lignes ``corrige_brut`` / ``corrige_guide`` (fiches par filière d'une épreuve commune,
+fiche créée si elle manque, valeurs par défaut pour ce que R2 ne porte pas : voir
+``catalog.sync_corriges``), y compris quand l'empreinte de l'inventaire n'a pas changé.
+La commande signale les corrigés en base absents de R2. Lancée par `make pipeline-r2`
+et par le `preDeployCommand` de l'API, pas par un fil du process web.
 
     python manage.py sync_catalog_from_r2
     python manage.py sync_catalog_from_r2 --dry-run
@@ -28,7 +31,15 @@ from catalog.cache_markdown import vider_cache_markdown
 from catalog.document_store import client_s3, parametres_r2, variables_r2_manquantes
 from catalog.models import EmpreinteR2, ExamContext
 from catalog.presence import aligner_presence
-from catalog.sync_corriges import absents, rafraichir_corriges
+from catalog.sync_corriges import (
+    PREFIXE as PREFIXE_CORRIGES,
+)
+from catalog.sync_corriges import (
+    absents,
+    creer_corriges_absents,
+    decrire_creation,
+    rafraichir_corriges,
+)
 from catalog.sync_corriges import decrire as decrire_corriges
 from catalog.sync_r2 import (
     ListeInutilisable,
@@ -122,13 +133,17 @@ class Command(BaseCommand):
                 self._corriges(options)
                 return
             if self._sans_changement(meta, options):
+                # Même inventaire : rien à relire, mais un corrigé publié sur R2 avant
+                # ce code (ou une ligne effacée) n'a peut-être pas encore de ligne.
+                self._creer_corriges(options, meta)
                 self._aligner_vides(meta, options)
                 self._signaler_absents(meta)
                 return
         fiches_ok = self._fiches(options, meta)
+        corriges_ok = self._corriges(options)
+        # Après les corrigés : une fiche créée pour un corrigé reçoit sa présence R2.
         if fiches_ok and meta is not None and not options["dry_run"]:
             aligner_presence(frozenset(meta))
-        corriges_ok = self._corriges(options)
         if fiches_ok and corriges_ok and meta is not None and not options["dry_run"]:
             self._memoriser(meta)
         if meta is not None:
@@ -178,6 +193,30 @@ class Command(BaseCommand):
         for ligne in decrire_corriges(bilan):
             self.stdout.write(ligne)
         if bilan.mis_a_jour and not options["dry_run"]:
+            vider_cache_markdown()
+        return self._creer_corriges(options, None, client=client, bucket=params["bucket"])
+
+    def _creer_corriges(self, options, meta, *, client=None, bucket=None) -> bool:
+        """Lignes des corrigés publiés sur R2 sans ligne en base (``sync_corriges``)."""
+        etags = None
+        if meta is not None:
+            etags = {
+                cle: etag
+                for cle, (etag, _modifie) in meta.items()
+                if cle.startswith(PREFIXE_CORRIGES) and cle.endswith(("/brut.md", "/guide.md"))
+            }
+            if not etags:
+                return True
+        try:
+            if client is None:
+                client, bucket = _client_r2()
+            bilan = creer_corriges_absents(client, bucket, dry_run=options["dry_run"], etags=etags)
+        except ListeInutilisable as exc:
+            self.stderr.write(f"Corrigés : liste inutilisable ({exc}). Aucune création.")
+            return False
+        for ligne in decrire_creation(bilan, dry_run=options["dry_run"]):
+            self.stdout.write(ligne)
+        if bilan.lignes_creees and not options["dry_run"]:
             vider_cache_markdown()
         return True
 

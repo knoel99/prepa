@@ -130,6 +130,19 @@ Règles :
 ## Contrat de fichiers
 
 Répertoire : `data/generated/corriges/` (ignoré par git : `git add -f` sur les branches de travail).
+
+> **Piège du `.gitignore`.** Le bloc « Repli legacy » du `.gitignore` ignore
+> `data/generated/corriges/*.md`, `*.pdf` et `*.json`. Sur une branche `donnees/*`, les corrigés
+> déjà suivis restent versionnés, mais un **nouveau** fichier (nouveau corrigé, `revue-programme_*`,
+> `revue_*`, `BILAN-*`) est ignoré **en silence** par `git add` et n'apparaît pas dans
+> `git status` (le 2026-11-12, un commit de données a ainsi annoncé des fichiers qu'il ne contenait
+> pas). Avant chaque commit de données :
+>
+> ```bash
+> python3 scripts/verifier_corriges.py   # signale les fichiers ignorés (erreur sur donnees/*)
+> make donnees-add ARGS=--dry-run         # liste ce qui serait ajouté
+> make donnees-add                        # git add -f, jamais .construction/
+> ```
 Slug canonique = `bellecopie.corpus.index.slug` (ex. `ccinp_mp_maths-1_2026`).
 
 | Fichier | Contenu |

@@ -11,7 +11,7 @@ on:
       - "tests/**"
       - "agents/**"
       - ".claude/agents/**"
-      - "scripts/generer_agents.py"
+      - "scripts/**"
       - "pyproject.toml"
       - ".github/workflows/ci.yml"
   pull_request:
@@ -21,7 +21,7 @@ on:
       - "tests/**"
       - "agents/**"
       - ".claude/agents/**"
-      - "scripts/generer_agents.py"
+      - "scripts/**"
       - "pyproject.toml"
       - ".github/workflows/ci.yml"
 
@@ -57,8 +57,8 @@ jobs:
 
       - name: Lint (ruff check + format)
         run: |
-          ruff check src apps/api
-          ruff format --check src apps/api
+          ruff check src apps/api tests scripts
+          ruff format --check src apps/api tests scripts
 
       - name: Tests moteur (pytest)
         run: pytest

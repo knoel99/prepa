@@ -98,6 +98,26 @@ Render n'envoie pas les fichiers.
    `sync_docs_to_r2 --canonique` pousse en plus `corriges/<slug>/brut.md` et
    `corriges/<slug>/guide.md` (option `--corriges-dir`) ; la revue reste en base.
 
+   **Piège du `.gitignore` sur les branches de données.** Les corrigés sont versionnés
+   sur des branches `donnees/*`, mais le bloc « Repli legacy » du `.gitignore` ignore
+   `data/generated/corriges/*.md|*.pdf|*.json` : un **nouveau** fichier y est ignoré en
+   silence (rien dans `git status`, rien dans le commit). `scripts/verifier_corriges.py`
+   liste les fichiers du dossier présents sur disque, ignorés et non suivis (hors
+   `.construction/`) : **erreur bloquante** sur une branche `donnees/*`, avertissement
+   ailleurs, avec la commande à lancer. Hors dépôt git (dépôt public extrait, archive),
+   ce contrôle est sauté. Pour ajouter :
+
+   ```bash
+   make donnees-add ARGS=--dry-run     # ce qui serait ajouté
+   make donnees-add                    # git add -f (scripts/ajouter_donnees.py)
+   make donnees-add ARGS="<slug> …"    # restreint à quelques épreuves
+   ```
+
+   Sont repris les corrigés nouveaux ou modifiés (`.md`, `.tex`, `.pdf`, `.meta.json`),
+   les revues (`revue*_<slug>.md`), `BILAN-*`, `MANIFESTE-*`, `figures/` et les sources
+   `data/sources/annales/<slug>/` des épreuves concernées ; jamais `.construction/` ni les
+   sous-produits LaTeX (`.aux`, `.log`…).
+
    **Figures** ([`CORRIGES.md`](CORRIGES.md#figures)). `sync_docs_to_r2 --canonique`
    envoie `figures/<slug>/<nom>.svg` vers `corriges/<slug>/figures/<nom>.svg`, sans
    `src/`. `ingest_catalog` réécrit, dans le brut et le guidé,
@@ -182,6 +202,32 @@ se termine avant gunicorn. Il n'y a pas de cron, ni de fil dans le worker. La re
 (`analyse`) ne part pas sur R2 : seul `ingest_catalog` la met à jour. La commande signale
 aussi les corrigés présents en base et absents du seau. `publication-r2.yml` n'a pas
 la base : la présence est rattrapée par `make pipeline-r2` ou par le déploiement suivant.
+
+**Corrigés publiés sur R2 sans ligne en base.** `ingest_catalog` ne tourne que depuis le
+poste qui a la base de prod ; `publication-r2.yml` publie sans la base. Un corrigé publié par
+ce chemin (ex. les 8 corrigés de langues du 2026-11-12) n'a donc pas de ligne `GeneratedCopy`,
+et le rafraîchissement par ETag n'a rien à mettre à jour. `sync_catalog_from_r2` **crée** alors
+les lignes `corrige_brut` / `corrige_guide` de chaque clé `corriges/<slug>/{brut,guide}.md`
+qui n'en a pas (`creer_corriges_absents`, `catalog/sync_corriges.py`) :
+
+- `<slug>` est le slug source. Une épreuve commune (`ccinp_mp-mpi-pc-psi-tpc-tsi_anglais_2026`)
+  est rattachée à **chaque fiche par filière** (`ccinp_mp_…` … `ccinp_tsi_…`), comme
+  `ingest_catalog --fiches-par-filiere` ; aucune fiche composite n'est créée. Une fiche qui
+  manque est créée comme dans `sync_r2` : libellés du registre (`catalog/libelles_registre.py`),
+  sinon segments de la clé, alias X/X-ENS appliqués, URL officielles du manifeste ;
+- contenu relu sur R2, figures réécrites par `reecrire_figures` sous le slug source ;
+- `meta` : `epreuve` (libellés dont le slug recalculé redonne la clé, d'où un
+  rafraîchissement par ETag normal ensuite), `slug`, `slug_source`, `r2_etag`,
+  `figures: []`, `modele`, `origine: "sync_catalog_from_r2"`.
+
+R2 ne porte ni la méta ni la revue. Valeurs par défaut (`VALEURS_PAR_DEFAUT`) :
+`provider = "claude-code"` (le défaut d'`ingest_catalog`, et le provider de tous les corrigés
+publiés), `model` vide, `avec_rapport_jury` faux, `cout_usd` nul, **`analyse` vide** (pas de
+revue). Comme le provider est le même, un `ingest_catalog` ultérieur depuis le poste met à jour
+ces lignes (méta complète, revue) au lieu d'en ajouter. Une fiche qui a déjà une ligne de cette
+nature, quel que soit son provider, n'est pas touchée : la création est idempotente. Elle tourne
+aussi quand l'empreinte de l'inventaire n'a pas changé (passage rapide), sans relire R2.
+`--dry-run` liste « créer la fiche … » / « créer le corrigé … » sans rien lire ni écrire.
 
 ### Copies IA déjà publiées (`nettoyage-marque-r2.yml`)
 

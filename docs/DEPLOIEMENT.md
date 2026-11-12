@@ -147,6 +147,13 @@ sur ce `DATABASE_URL`. C'est ce passage qui remplit la colonne `presence`. Le
 workflow GitHub `publication-r2.yml` n'a pas la base (`DATABASE_URL` vide) : il
 ne met pas `presence` à jour. Le `preDeployCommand` de `bellecopie-api` relance
 la même commande à chaque déploiement, avant gunicorn, et rattrape cet écart.
+Ce même passage **crée** en base les corrigés brut/guidé publiés sur R2
+(`corriges/<slug>/{brut,guide}.md`) qui n'y ont pas encore de ligne, par exemple après une
+publication par `publication-r2.yml` : un déploiement suffit pour que l'onglet « Corrigé IA »
+apparaisse, sans `ingest_catalog` depuis le poste. Valeurs par défaut (provider
+`claude-code`, pas de revue) et rattachement aux fiches par filière : voir
+[`PIPELINE.md`](PIPELINE.md), « Corrigés publiés sur R2 sans ligne en base ». Pour voir le plan
+sans écrire : `python manage.py sync_catalog_from_r2 --dry-run`.
 
 Le build Render lance seulement `migrate` et `ingest_annales` (URL du manifeste).
 Avec `DOCUMENT_STORAGE=r2`, l'API **lit** le bucket ; elle n'y écrit pas. Une

@@ -6,8 +6,10 @@ fusionnées, publication R2 de `donnees/corrections-2026-11-12` faite.
 
 Règles communes, déjà écrites dans chaque prompt : projet en français (code, commentaires,
 commits, PR), commits terminés par `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`,
-PR terminées par `🤖 Generated with [Claude Code](https://claude.com/claude-code)`. On ouvre une
-PR, on ne fusionne jamais.
+PR terminées par `🤖 Generated with [Claude Code](https://claude.com/claude-code)`. Une session
+fusionne elle-même ses PR (squash) une fois la CI verte, puis supprime leur branche si le proxy
+l'autorise. Une branche de données n'est jamais fusionnée : elle est archivée en tag. Voir CLAUDE.md,
+« Fusion des PR et branches ».
 
 ---
 
@@ -39,8 +41,8 @@ PR, on ne fusionne jamais.
 Tu travailles sur knoel99/prepa et knoel99/corriges-concours (ajoute ce dernier avec add_repo,
 accès push). Lis d'abord CLAUDE.md de prepa (projet en français : code, commentaires, commits et
 PR en français). Commits terminés par « Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com> »,
-PR terminées par « 🤖 Generated with [Claude Code](https://claude.com/claude-code) ». N'ouvre que
-des PR, ne fusionne jamais.
+PR terminées par « 🤖 Generated with [Claude Code](https://claude.com/claude-code) ». Fusionne toi-même tes PR (squash)
+une fois la CI verte, puis supprime leur branche (CLAUDE.md, « Fusion des PR et branches »).
 
 Contexte : l'arborescence du dépôt public des corrigés est prête sur la branche orpheline
 `outils/depot-public-pret` de prepa (148 épreuves 2026, un seul commit sans l'historique de prepa).
@@ -74,8 +76,8 @@ Rapport final : ce qui est poussé, les PR ouvertes, ce qui reste.
 ```text
 Dépôt knoel99/prepa. Lis d'abord CLAUDE.md (projet en français : code, commentaires, commits et
 PR en français). Commits terminés par « Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com> »,
-PR terminées par « 🤖 Generated with [Claude Code](https://claude.com/claude-code) ». N'ouvre que
-des PR, ne fusionne jamais.
+PR terminées par « 🤖 Generated with [Claude Code](https://claude.com/claude-code) ». Fusionne toi-même tes PR (squash)
+une fois la CI verte, puis supprime leur branche (CLAUDE.md, « Fusion des PR et branches »).
 
 Problème : .gitignore (bloc « Repli legacy », vers la ligne 238) ignore
 data/generated/corriges/*.md, *.pdf et *.json. Sur une branche de données, les corrigés déjà
@@ -106,8 +108,8 @@ nouveaux fichiers : le commit d6722bd les annonçait, mais ils n'y étaient pas.
 ```text
 Dépôt knoel99/prepa. Lis d'abord CLAUDE.md (projet en français : code, commentaires, commits et
 PR en français). Commits terminés par « Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com> »,
-PR terminées par « 🤖 Generated with [Claude Code](https://claude.com/claude-code) ». N'ouvre que
-des PR, ne fusionne jamais.
+PR terminées par « 🤖 Generated with [Claude Code](https://claude.com/claude-code) ». Fusionne toi-même tes PR (squash)
+une fois la CI verte, puis supprime leur branche (CLAUDE.md, « Fusion des PR et branches »).
 
 Contexte : la PR #300 (fusionnée) a versionné les .md OCR des programmes
 (data/sources/programmes/programme_*_2021.md) et corrigé src/bellecopie/conversion/ocr.py. Mistral
@@ -135,8 +137,8 @@ Aucune génération de corrigé.
 ```text
 Dépôt knoel99/prepa. Lis d'abord CLAUDE.md (projet en français : code, commentaires, commits et
 PR en français). Commits terminés par « Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com> »,
-PR terminées par « 🤖 Generated with [Claude Code](https://claude.com/claude-code) ». N'ouvre que
-des PR, ne fusionne jamais.
+PR terminées par « 🤖 Generated with [Claude Code](https://claude.com/claude-code) ». Fusionne toi-même tes PR (squash)
+une fois la CI verte, puis supprime leur branche (CLAUDE.md, « Fusion des PR et branches »).
 
 Constat de la relecture « hors programme » du 2026-11-12 :
 - le PDF du programme de physique MPSI 2021 manque : seul data/sources/programmes/
@@ -159,8 +161,8 @@ dont le PDF manque sur disque. Lance ruff et pytest, puis ouvre la PR.
 Dépôt knoel99/prepa. Lis d'abord CLAUDE.md, docs/CORRIGES.md et docs/PLAN-BANQUES.md (projet en
 français : code, commentaires, commits et PR en français). Commits terminés par
 « Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com> », PR terminées par
-« 🤖 Generated with [Claude Code](https://claude.com/claude-code) ». N'ouvre que des PR, ne
-fusionne jamais.
+« 🤖 Generated with [Claude Code](https://claude.com/claude-code) ». Fusionne toi-même tes PR (squash)
+une fois la CI verte, puis supprime leur branche (CLAUDE.md, « Fusion des PR et branches »).
 
 Contexte : la PR #304 a ajouté à src/bellecopie/corpus/banques.py (X_ENS_PSI_2026, ENS_2026) 15
 épreuves 2026 sans corrigé : X-ENS PSI (Maths PSI, Modélisation, Physique PSI, Sciences
@@ -201,8 +203,8 @@ donnees/corriges-l1-2026 :
 Dépôt knoel99/prepa. Lis d'abord CLAUDE.md, docs/CORRIGES.md et docs/PLAN-BANQUES.md (projet en
 français : code, commentaires, commits et PR en français). Commits terminés par
 « Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com> », PR terminées par
-« 🤖 Generated with [Claude Code](https://claude.com/claude-code) ». N'ouvre que des PR, ne
-fusionne jamais.
+« 🤖 Generated with [Claude Code](https://claude.com/claude-code) ». Fusionne toi-même tes PR (squash)
+une fois la CI verte, puis supprime leur branche (CLAUDE.md, « Fusion des PR et branches »).
 
 Contexte : docs/rapports-2026.tsv liste en `non_publie` les rapports encore absents au
 2026-11-12 : Centrale-Supélec (toutes filières), CCINP TPC et TSI (physique-chimie, SI…), G2E,
@@ -237,8 +239,8 @@ Si aucun rapport n'a paru, ne fais que la mise à jour datée de docs/rapports-2
 Dépôt knoel99/prepa. Lis d'abord CLAUDE.md et docs/PLAN-BANQUES.md, § 1.3, 1.4 et 4 (projet en
 français : code, commentaires, commits et PR en français). Commits terminés par
 « Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com> », PR terminées par
-« 🤖 Generated with [Claude Code](https://claude.com/claude-code) ». N'ouvre que des PR, ne
-fusionne jamais.
+« 🤖 Generated with [Claude Code](https://claude.com/claude-code) ». Fusionne toi-même tes PR (squash)
+une fois la CI verte, puis supprime leur branche (CLAUDE.md, « Fusion des PR et branches »).
 
 Objectif (lot L2) : déclarer les annales 2015–2025 (sujets et rapports) de Mines-Ponts, puis
 Centrale-Supélec, puis CCINP, pour que le niveau `annales` du benchmark ne soit plus vide hors X.
@@ -258,8 +260,8 @@ PLAN-BANQUES.md.
 ```text
 Dépôt knoel99/prepa. Lis CLAUDE.md (projet en français). Commits terminés par
 « Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com> », PR terminées par
-« 🤖 Generated with [Claude Code](https://claude.com/claude-code) ». N'ouvre que des PR, ne
-fusionne jamais.
+« 🤖 Generated with [Claude Code](https://claude.com/claude-code) ». Fusionne toi-même tes PR (squash)
+une fois la CI verte, puis supprime leur branche (CLAUDE.md, « Fusion des PR et branches »).
 
 `ruff check tests` signale des erreurs que la CI ne voit pas, puisqu'elle ne vérifie que src et
 apps/api. Exemples : E501 dans tests/engine/test_latex.py:48, B905 dans
