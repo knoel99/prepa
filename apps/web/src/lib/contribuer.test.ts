@@ -7,9 +7,9 @@ import { DEPOT_CORRIGES_OUVERT, DEPOT_CORRIGES_URL } from "./marque.ts";
 describe("page Contribuer", () => {
   const page = readFileSync(new URL("../app/contribuer/page.tsx", import.meta.url), "utf8");
 
-  it("annonce le dépôt des corrigés, fermé pour l'instant", () => {
+  it("annonce le dépôt public des corrigés, ouvert", () => {
     assert.equal(DEPOT_CORRIGES_URL, "https://github.com/knoel99/corriges-concours");
-    assert.equal(DEPOT_CORRIGES_OUVERT, false);
+    assert.equal(DEPOT_CORRIGES_OUVERT, true);
     assert.match(page, /Bientôt/);
   });
 
