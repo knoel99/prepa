@@ -109,25 +109,63 @@ Les liens avec l'enseignement d'informatique du tronc commun sont identifiés pa
 
 # A1 – Analyser le besoin et les exigences
 
-[tbl-0.md](tbl-0.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+|  | Ingénierie système et diagrammes associés (cas d’utilisation et exigences). | S1 |
+| Commentaire Les diagrammes SysML, des cas d’utilisation et des exigences, sont présentés à la lecture. Le diagramme des cas d’utilisation peut être proposé à compléter. |  |  |
+| Traduire un besoin fonctionnel en exigences. | Impact environnemental. Analyse du cycle de vie (extraction, fabrication, utilisation, fin de vie, recyclage et transport). Multi-étapes et multicritères. | S1 |
+| Définir les domaines d’application et les critères technico-économiques et environnementaux. |  |  |
+| Qualifier et quantifier les exigences. |  |  |
+| Sensibiliser à l’impact environnemental et sociétal. |  |  |
 
-[tbl-1.md](tbl-1.md)
+| Sensibiliser aux principes d'intelligence artificielle. | Apprentissage supervisé (notions de base d’apprentissage, d’inférence et de biais). | S1 |
+| --- | --- | --- |
+| Commentaires Il s’agit de prendre en compte les exigences liées au développement durable et de sensibiliser aux aspects sociétaux. L’évaluation de l’impact environnemental et sociétal s’appuie sur les trois piliers du développement durable (social, économique et environnemental). Ces notions sont mises en évidence par l’intermédiaire d’un outil numérique adapté. L’analyse du cycle de vie se limite à l’étude d’un produit simple ou d’une partie d’un système. Une sensibilisation aux principes d’intelligence artificielle et à ses limites est faite à travers quelques exemples pertinents et par la mise en situation des objets d’études lors des travaux dirigés ou des travaux pratiques. |  |  |
 
 ## A2 – Définir les frontières de l'analyse
 
-[tbl-2.md](tbl-2.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Isoler un système et justifier l’isolement. | Frontière de l’étude. Milieu extérieur. | S2 |
+| Définir les éléments influents du milieu extérieur. |  |  |
+| Identifier la nature des flux échangés traversant la frontière d’étude. | Flux de matière, d’énergie et d’information. | S1 |
+| Commentaires Les diagrammes d’ingénierie système - SysML (définition de blocs, bloc interne) sont proposés à la lecture. Dans les diagrammes de bloc interne, les variables efforts et flux pour les domaines électrique, mécanique, thermique et hydraulique peuvent être complétées en s’appuyant sur un document fourni présentant la syntaxe. |  |  |
 
 # A3 – Analyser l'organisation fonctionnelle et structurelle
 
-[tbl-3.md](tbl-3.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Associer les fonctions aux constituants. | Architecture fonctionnelle. Chaînes fonctionnelles (chaîne d'information et chaîne de puissance). Fonctions acquérir, traiter, communiquer, restituer, alimenter, stocker, adapter, moduler, convertir, transmettre et agir. Flux de matière, d’énergie et d’information. | S1 |
+| Justifier le choix des constituants dédiés aux fonctions d’un système. |  | S2 |
+| Identifier et décrire les chaînes fonctionnelles du système. |  | S1 |
+| Identifier et décrire les liens entre les chaines fonctionnelles. |  | S1 |
+| Identifier l’architecture structurelle d’un système. | Architecture structurelle. Diagramme de définition de blocs. Diagramme de bloc interne. Flux de matière, d’énergie et d’information (définition et nature). | S1 |
+| Identifier la nature des flux échangés entre les différents constituants. |  | S1 |
+| Commentaires La description des chaînes fonctionnelles de différents systèmes permet de construire une culture technologique. Les chaînes fonctionnelles sont proposées à la lecture ou à compléter avec les éléments syntaxiques fournis. Dans le cas d’un système complexe, l’analyse et la description fonctionnelles doivent être partielles, l’étude se limite à une seule chaîne de puissance. |  |  |
+| Caractériser un constituant de la chaîne de puissance. | Alimentation d'énergie. Association de préactionneurs et d’actionneurs :<br>– caractéristiques ;<br>– réversibilité ;<br>– domaines d'application. Transmetteurs de puissance :<br>– caractéristiques ;<br>– réversibilité ;<br>– domaines d'application. | S2 |
 
-[tbl-4.md](tbl-4.md)
+| Caractériser un constituant de la chaîne d’information. | Capteurs :<br>– fonctions ;<br>– nature des grandeurs physiques d’entrée et de sortie ;<br>– nature du signal et support de l’information. Filtres :<br>– gabarit. Convertisseurs analogique numérique et numérique analogique :  fréquence d’échantillonnage ;  résolution ;  codage. | S2 |
+| --- | --- | --- |
+| Commentaires Les étudiants doivent être capables de justifier un choix qualitatif de constituants de la chaîne de puissance ou d’information. L’influence de la fréquence d’échantillonnage et l’intérêt d’un filtre anti-repliement sont illustrés (le théorème de Shannon est donné sans démonstration). Le codage d’une information numérique est introduit uniquement sous les formats : décimal, binaire naturel non signé, hexadécimal. |  |  |
+| Identifier les architectures matérielles et fonctionnelles d’un réseau de communication. | Topologie. Canal de transmission. Débit. Synchrone, asynchrone. | S2 |
+| Décoder une trame en vue d’analyser les différents champs et les données échangées. | Protocole, trame et champs (rôle des champs dans une trame). Adressage physique et logique d’un constituant. | S2 |
+| Commentaires L’étude des réseaux de communication est focalisée sur les concepts communs aux protocoles de communication usuels. Aucune connaissance de réseaux précis n’est requise. Les caractéristiques d’une transmission (règles, formats, conventions, débits de transmission) sont illustrées avec un exemple simple type RS232. Pour les autres protocoles, les informations sont fournies. Une sensibilisation sur le canal de transmission (rapport signal / bruit) est faite en travaux pratiques. |  |  |
+| Interpréter tout ou partie de l’évolution temporelle d’un système séquentiel. | Diagramme d'états. Chronogramme. État, transition, activité et action. | S2 |
 
-[tbl-5.md](tbl-5.md)
+| Commentaires Les diagrammes d’états sont proposés sur des cas simples (quatre états maximum), en s’appuyant sur un document fourni présentant la syntaxe. Le passage d’un chronogramme en diagramme d’états (ou inversement) est mis en évidence. |  |  |
+| --- | --- | --- |
+| Identifier la structure d'un système asservi. | Grandeurs d'entrée et de sortie. Capteur, chaîne directe, chaîne de retour, commande, comparateur, consigne, correcteur et perturbation. Poursuite et régulation. | S1 |
+| Commentaire La nécessité d’asservir un système est justifiée par la présence de perturbations et de performances attendues. |  |  |
 
 #### A4 – Analyser les performances et les écarts
 
-[tbl-6.md](tbl-6.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Extraire un indicateur de performance pertinent à partir du cahier des charges ou de résultats issus de l'expérimentation ou de la simulation. | Ordre de grandeur. Homogénéité des résultats. | S2 |
+| Caractériser les écarts entre les performances. |  |  |
+| Interpréter et vérifier la cohérence des résultats obtenus expérimentalement, analytiquement ou numériquement. |  |  |
+| Rechercher et proposer des causes aux écarts constatés. |  |  |
+| Analyser le type de correction nécessaire pour atteindre les performances attendues. | Rejet de perturbation, erreurs, temps de réponse, bande passante, dépassement, marges de gain et de phase. Correcteur proportionnel et proportionnel intégral. | S2 |
 
 ### Commentaire
 
@@ -137,41 +175,99 @@ Les liens avec l'enseignement d'informatique du tronc commun sont identifiés pa
 
 B1 – Identifier les phénomènes physiques pour les modéliser et caractériser les grandeurs nécessaires
 
-[tbl-7.md](tbl-7.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Identifier les phénomènes physiques à modéliser. | Nature des grandeurs (effort et flux). Type de l’information. | S1 |
+| Caractériser les grandeurs associées utiles à la modélisation. |  |  |
+| Identifier les paramètres d’un modèle. |  |  |
+| Identifier les performances à évaluer. | Performances attendues. Ordres de grandeur. Paramètres prépondérants. | S2 |
+| Proposer des hypothèses simplificatrices en fonction des objectifs visés. |  |  |
 
 B2 – Proposer un modèle de connaissance et de comportement
 
-[tbl-8.md](tbl-8.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Compléter un modèle multi-physique adapté aux performances à prévoir ou à évaluer. | Domaine de validité. Paramètres d'un modèle. Grandeurs flux et effort. Sources parfaites et imparfaites. | S1 |
+| Commentaires L’utilisation d’un logiciel de modélisation multi-physique permettant d'assembler des constituants issus d'une bibliothèque est privilégiée pour la modélisation des systèmes pluritechnologiques. Les modèles mis en œuvre couvrent les domaines électrique, mécanique, thermique et hydraulique. Les activités de simulation et d’expérimentation doivent être l’occasion d’une sensibilisation aux limites de validité d’un modèle. |  |  |
+| Modéliser un système par schéma-blocs. | Schéma fonctionnel sous forme de blocs d'un système ou d’un | S1 |
 
-[tbl-9.md](tbl-9.md)
+|  | constituant. Élaboration, manipulation et réduction de schéma-blocs. Fonctions de transfert. |  |
+| --- | --- | --- |
+| Établir un modèle de connaissance par des fonctions de transfert. | Systèmes linéaires continus et invariants :<br>– causalité ;<br>– modélisation par équations différentielles ;<br>– transformée de Laplace ;<br>– fonction de transfert ;<br>– forme canonique ;<br>– gain, ordre, classe, pôles et zéros. | S1 |
+| Commentaire La présentation de la transformée de Laplace se limite à son énoncé et aux propriétés du calcul symbolique strictement nécessaires. |  |  |
+| Modéliser le signal d'entrée. | Transformée de Laplace des signaux canoniques d’entrée (échelon, rampe). | S1 |
+| Établir un modèle de comportement à partir d'une réponse temporelle ou fréquentielle. | Premier ordre, deuxième ordre, dérivateur, intégrateur, gain et retard. Paramètres caractéristiques. Allures des réponses indicielle et fréquentielle. Diagramme de Bode. | S2 |
+| Simplifier un modèle. | Linéarisation d'un modèle autour d'un point de fonctionnement. Pôles dominants et réduction de l’ordre du modèle :<br>– principe ;<br>– justification ;<br>– limites. | S2 |
+| Commentaires Les abaques et équations nécessaires à l’identification temporelle et fréquentielle sont fournis pour le modèle du second ordre. L’accent est mis sur les approximations faites, leur cohérence et domaine de validité par rapport aux objectifs. L’étude des systèmes non linéaires n’est pas au programme. Les activités de simulation et d’expérimentation doivent être l’occasion de mettre en évidence les limites des modèles linéaires (présence de saturation, d’hystérésis, de retard, etc.). |  |  |
 
-[tbl-10.md](tbl-10.md)
+|  | Bidirectionnalités des interrupteurs. Association des interrupteurs (cellule élémentaire de commutation). Caractéristiques des modulateurs :<br>– nature des grandeurs d’entrée-sortie ;<br>– réversibilité. |  |
+| --- | --- | --- |
+| Commentaires La modélisation se limite à l’étude fonctionnelle des caractéristiques statiques des interrupteurs avec la mise en évidence de l’unidirectionnalité ou la bidirectionnalité en courant ou tension des interrupteurs. La modélisation des pertes dans les interrupteurs n’est pas au programme. La modélisation se limite aux fonctions de modulation continu-continu (hacheur série et hacheur 4 quadrants), continu-alternatif et alternatif-continu non commandée monophasé PD2 (source de courant constant) et à leurs associations. L’intérêt de la commande à modulation de largeur d’impulsion (MLI) sur le modulateur continu-alternatif est montré d’un point de vue spectral. L’obtention de cette commande n’est pas au programme. |  |  |
+| Modéliser un convertisseur électromécanique en régime permanent. | Modèle de la machine à courant continu à flux constant. Modèle monophasé de Behn- Eschenburg de la machine synchrone à flux constant. Modèle monophasé équivalent de la machine asynchrone à cage (pertes fer négligées). Réversibilité. Bilan des puissances en régime permanent. | S2 |
+| Commentaires La physique des convertisseurs électromécaniques (machines électriques) n'est pas au programme. Les modèles des machines alternatives sont fournis et ne sont pas exigibles. Le comportement des machines alternatives est étudié en alimentation à fréquence fixe (ou lentement variable) utilisant les modèles linéaires continus statiques. Le fonctionnement des machines (moteur et génératrice) est qualifié en régime permanent dans les quatre quadrants. |  |  |
+| Modéliser la commande d'un ensemble asservi constitué du modulateur d'énergie, de la machine électrique et de sa charge. | Commande en couple des machines à courant continu et synchrone. Commande scalaire en U/f constant pour la machine asynchrone. | S2 |
 
-[tbl-11.md](tbl-11.md)
-
-[tbl-12.md](tbl-12.md)
-
-[tbl-13.md](tbl-13.md)
+|  | Commande des machines en vitesse. Modèle en régime dynamique de la machine à courant continu. |
+| --- | --- |
+| Commentaires La boucle interne de courant (couple) est présentée pour améliorer les performances de la boucle de vitesse angulaire. Pour la machine synchrone, l’autopilotage est étudié. Seul le pilotage par le stator est étudié pour les machines alternatives. |  |
 
 ### B3 – Valider un modèle
 
-[tbl-14.md](tbl-14.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Vérifier la cohérence du modèle choisi en confrontant les résultats analytiques et/ou numériques aux résultats expérimentaux. | Notions d’écarts (absolu, relatif), mesure des écarts. Critères de performances. | S2 |
+| Préciser les limites de validité d'un modèle. | Point de fonctionnement. Non-linéarités (courbure, hystérésis, saturation et seuil) et retard pur. | S2 |
+| Commentaire Les activités de simulation et d’expérimentation permettent de mettre en évidence les limites des modèles linéaires mais l’étude des modèles non-linéaires n’est pas au programme. |  |  |
+| Modifier les paramètres et enrichir le modèle pour minimiser les écarts entre les résultats analytiques et/ou numériques et les résultats expérimentaux. | Hypothèses de modélisation. Paramètres d’un modèle. Paramètres influents et prépondérants. | S2 |
 
 ### C – Résoudre
 
 # C1 – Proposer une démarche de résolution
 
-[tbl-15.md](tbl-15.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Proposer une démarche permettant d'évaluer les performances des systèmes asservis. | Exigences :<br>– stabilité (définition, marges de stabilité, amortissement et dépassement relatif) ;<br>– précision (erreur/écart statique) ;<br>– rapidité (temps de réponse à 5%, bande passante). | S2 |
+| Proposer une démarche de réglage d'un correcteur. | Correcteurs proportionnel et proportionnel-intégral | S2 |
+| Commentaires La démarche de réglage d’un correcteur proportionnel-intégral est fournie. L’influence du retard est montrée lors de séances de travaux pratiques. |  |  |
+| Proposer une démarche permettant d'obtenir une loi entrée-sortie géométrique ou cinématique. | Fermetures géométriques. Fermetures cinématiques. | S1 |
+| Proposer une démarche permettant la détermination d’une action mécanique inconnue ou d'une loi de mouvement. | Graphe de structure. Choix des isolements. Choix des équations pertinentes vis-à-vis de l’objectif. Principe fondamental de la statique. Principe fondamental de la dynamique. Théorème de l'énergie cinétique. | S2 |
+| Commentaires La détermination d’une action mécanique inconnue se fait dans le cadre d’un référentiel galiléen. La détermination du moment dynamique est faite uniquement en un point fixe ou au centre d’inertie. La détermination des actions mécaniques inconnues peut être menée par l’usage d’un outil de simulation numérique. Pour le théorème de l’énergie cinétique, seuls les calculs pour les mouvements élémentaires (rotation, translation) sont au programme. Pour les mouvements combinés, les expressions de l’énergie cinétique sont fournies. |  |  |
+| Proposer une démarche permettant de déterminer des grandeurs électriques. | Lois de Kirchhoff. Théorème de superposition. Puissance électrique. | S1 |
 
-[tbl-16.md](tbl-16.md)
+| Proposer une démarche permettant de déterminer les contraintes et/ou les déplacements le long d’une poutre. | Tronçons. Méthode des coupures. | S2 |
+| --- | --- | --- |
+| Commentaire Les méthodes de résolution des problèmes hyperstatiques en résistance des matériaux ne sont pas au programme et les sollicitations ne sont pas combinées. |  |  |
 
 ## C2 – Mettre en œuvre une démarche de résolution analytique
 
-[tbl-17.md](tbl-17.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Caractériser le mouvement d’un repère par rapport à un autre repère. | Trajectoire d’un point. Mouvements de translation, de rotation, ou composé. Vecteurs vitesse et accélération d'un point. Torseur cinématique. | S1 |
+| Commentaire Les méthodes graphiques peuvent être présentées mais leur maîtrise n’est pas exigée. |  |  |
+| Déterminer les relations entre les grandeurs géométriques ou cinématiques. | Loi entrée-sortie géométrique. Loi entrée-sortie cinématique. Transmetteurs de puissance (vis-écrou, roue et vis sans fin, trains d’engrenages simples, pignon-crémaillère et poulies-courroie). | S1 |
+| Déterminer les actions mécaniques à l’équilibre. | Référentiel galiléen. Principe fondamental de la statique. Principe des actions réciproques. | S2 |
+| Commentaires Les méthodes graphiques sont présentées pour les solides soumis à trois actions mécaniques maximum, mais leur maîtrise n’est pas exigée. Les trains épicycloïdaux ne sont pas au programme. |  |  |
+| Déterminer les actions mécaniques en dynamique dans le cas où le mouvement est imposé. | Référentiel galiléen. Torseurs cinétique et dynamique d’un solide. Principe fondamental de la dynamique. Énergie cinétique d’un solide ou | S2 |
 
-[tbl-18.md](tbl-18.md)
+| Déterminer la loi de mouvement dans le cas où les efforts extérieurs sont connus. | ensemble de solides en mouvement. Inertie et masse équivalentes. Puissance d'une action mécanique extérieure à un solide ou à un ensemble de solides. Puissance des inter-efforts dans un ensemble de solides. Théorème de l'énergie cinétique. Rendement en régime permanent. |  |
+| --- | --- | --- |
+| Commentaires La détermination du moment dynamique est faite uniquement en un point fixe ou au centre d’inertie. La détermination des actions mécaniques inconnues peut être menée par l’usage d’un outil de simulation numérique. Pour le théorème de l’énergie cinétique, seuls les calculs pour les mouvements élémentaires (rotation, translation) sont au programme. Pour les mouvements combinés, les expressions de l’énergie cinétique sont fournies. |  |  |
+| Déterminer les grandeurs relatives au comportement d'une poutre. | Torseur de cohésion. Sollicitations (traction-compression et flexion). Contraintes dans une section droite. Déplacements le long d'une ligne moyenne, conditions aux limites. Coefficient de sécurité et résistance mécanique. | S2 |
+| Commentaire Les sollicitations ne sont pas combinées. L'effet du cisaillement est hors programme. |  |  |
+| Déterminer les grandeurs alternatives en régime sinusoïdal permanent. | Diagramme de Fresnel. Puissances active, apparente, réactive et facteur de puissance en monophasé et triphasé. | S2 |
+| Déterminer les grandeurs des modulateurs d’énergie. | Valeurs moyenne et efficace. Ondulation de courant en régime permanent dans les modulateurs. | S2 |
+| Déterminer les conditions d’équilibre de l’association convertisseur électromécanique et charge. | Caractéristiques mécaniques actionneur-charge. Point de fonctionnement. Stabilité d’un point de fonctionnement. | S2 |
+| Caractériser le point de fonctionnement en régime permanent |  |  |
 
-[tbl-19.md](tbl-19.md)
+| de l’association convertisseur électromécanique et charge. | Quadrants de fonctionnement. |  |
+| --- | --- | --- |
+| Déterminer la réponse temporelle. | Expression de la solution de l'équation différentielle associée à un système d’ordre 1 soumis à une entrée échelon. Allure des représentations temporelles des solutions des équations différentielles d’ordre 1 et 2 pour l’entrée de type échelon. | S1 |
+| Commentaires Le calcul des transformées de Laplace et de leurs inverses n’est pas au programme. Pour les systèmes d'ordre 2, l’influence du facteur d’amortissement sur l’allure de la réponse en fonction est au programme. |  |  |
+| Déterminer la réponse fréquentielle. | Diagramme asymptotique de Bode, allure du diagramme de Bode réel. | S2 |
+| Commentaire Les diagrammes de Bode réels sont déterminés à l'aide d'outils numériques ou fournis. |  |  |
+| Déterminer les performances d'un système asservi. | Stabilité d'un système asservi :<br>– définition ;<br>– dépassement ;<br>– marges de stabilité. Rapidité d'un système :<br>– temps de réponse à 5 % ;<br>– bande passante. Précision d'un système asservi :<br>– théorème de la valeur finale ;<br>– écart/erreur statique ;<br>– sensibilité aux perturbations en régime permanent ;<br>– lien entre la classe de la fonction de transfert en boucle ouverte et l'écart statique ;<br>– lien entre la position de l’intégrateur et la sensibilité aux perturbations. | S2 |
+| Commentaires Seul le diagramme de Bode est au programme. Pour les systèmes d'ordre 2, les abaques et relations nécessaires sont fournies. |  |  |
+|  | Correcteurs proportionnel et proportionnel intégral. | S2 |
 
 # *Commentaire*
 
@@ -179,44 +275,87 @@ B2 – Proposer un modèle de connaissance et de comportement
 
 # C3 – Mettre en œuvre une démarche de résolution numérique
 
-[tbl-20.md](tbl-20.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Mener une simulation numérique. | Choix des grandeurs physiques. Choix des paramètres du solveur (pas de la discrétisation et durée de la simulation). Influence des paramètres du modèle sur les performances. | S2 |
+| Commentaire Ces compétences sont acquises dans le cadre du programme d’informatique et sont mises en œuvre lors des travaux pratiques. |  |  |
 
 # D – Expérimenter
 
 # D1 – Mettre en œuvre un système pluritechnologique
 
-[tbl-21.md](tbl-21.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Mettre en œuvre un système en suivant un protocole dans le respect des règles de sécurité. | Normes de sécurité. | S1 |
+| Commentaires Le respect des instructions de sécurité et des normes est une exigence qui s’appuie sur la fourniture des extraits de textes réglementaires. La connaissance des normes de sécurité n’est pas exigible. |  |  |
+| Identifier les constituants réalisant les principales fonctions des chaînes d’information et de puissance. | Chaîne d’information. Chaîne de puissance. | S1 |
+| Identifier les principales grandeurs physiques d’effort et de flux. | Grandeurs d’effort et de flux. | S1 |
 
 # D2 – Choisir un protocole expérimental
 
-[tbl-22.md](tbl-22.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Choisir un protocole en fonction de l’objectif visé. | Caractérisation des grandeurs physiques (unité, ordre de grandeur, amplitude, fréquence, valeurs efficace et moyenne, spectre). Appareils de mesure. Capteurs. | S2 |
+| Choisir les réglages du système en fonction de l’objectif visé. |  |  |
+| Choisir la grandeur physique à mesurer ou justifier son choix. |  |  |
+| Justifier le choix d’un appareil de mesure ou d’un capteur vis-à-vis de la grandeur physique à mesurer. |  |  |
+| Choisir les grandeurs d’entrées à imposer et les grandeurs de sorties à acquérir pour identifier un modèle de comportement sur un système ou sur un constituant du système. | Réponses temporelles et harmoniques. | S2 |
+| Commentaire L’objectif consiste à qualifier et quantifier une performance et/ou renseigner un modèle de comportement. |  |  |
 
 ### D3 – Mettre en œuvre un protocole expérimental
 
-[tbl-23.md](tbl-23.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Régler les paramètres de fonctionnement du système. | Normes de sécurité. Règles de raccordement des appareils de mesure et des capteurs. Caractéristiques (calibre, position, etc.) et fonctions d’un appareil de mesure. | S1 |
+| Mettre en œuvre un appareil de mesure adapté à la caractéristique de la grandeur à mesurer. |  |  |
+| Identifier les erreurs de mesure et de méthode. | Incertitudes, résolution, justesse, fidélité, linéarité et sensibilité. Échantillonnage, repliement de spectre, quantification. | S2 |
+| Commentaire L’incertitude renvoie à la technologie des appareils de mesure et des capteurs. Il n’est pas exigé de longs développements théoriques et calculs associés. |  |  |
+| Générer un programme et l’implanter dans le système cible. | Outils de programmation. | S2 |
 
-[tbl-24.md](tbl-24.md)
+| Relever les grandeurs caractéristiques d’un protocole de communication. | Protocole, trame. Débit maximal, débit utile. Caractéristiques des signaux. | S2 |
+| --- | --- | --- |
+| Mettre en œuvre une liaison entre objets communicants. | Paramètres de configuration d’un réseau. Adressage physique et logique. | S2 |
+| Commentaire Ces compétences sont développées et évaluées dans le cadre de travaux pratiques. |  |  |
 
 ## E – Concevoir
 
 ### E1 – Proposer et choisir des solutions techniques
 
-[tbl-25.md](tbl-25.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Proposer et hiérarchiser des critères de choix. | Critères liés au triptyque matière, énergie, information. | S2 |
+| Commentaire Les critères de choix abordés sont liés aux fonctionnalités techniques au coût et à l’impact environnemental. |  |  |
+| Choisir un constituant d’un système pluritechnologique. | Dispositifs de stockage d'énergie. Modulateurs, convertisseurs, transmetteurs de puissance. Effecteurs. Capteurs. | S2 |
+| Commentaires Les modulateurs et convertisseurs de puissance se limitent aux technologies électrique et mécanique. Les choix sont faits à partir de documents techniques fournis en prenant en compte l’impact environnemental. |  |  |
+| Modifier la commande pour faire évoluer le comportement du système. | Modification d'un programme :<br>– système séquentiel ;<br>– structures algorithmiques. Système combinatoire. Choix du type de correcteur. | S2 |
+| Commentaires Le formalisme des structures algorithmiques est donné et le séquentiel est limité à la modification du diagramme d’état. L’étude des systèmes combinatoires se limite à l’établissement de la table de vérité (limitée à quatre entrées), des équations logiques (sans réduction) et aux fonctions logiques (sans |  |  |
 
 logigramme).
 
 E2 – Dimensionner une solution technique choisie dans une démarche de développement durable
 
-[tbl-26.md](tbl-26.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Dimensionner un constituant des chaînes fonctionnelles. | Constituants de la chaîne d'information. Constituants de la chaîne de puissance. | S2 |
+| Commentaires Le dimensionnement peut se faire à partir des exigences et d'une documentation technique tout en respectant les enjeux environnementaux. Pour la chaîne d’information, le dimensionnement concerne les constituants suivants :  capteurs (étendue de mesure, précision, et sensibilité) ;  convertisseurs analogique numérique et numérique analogique (fréquence d’échantillonnage, résolution et plage de conversion) ;  filtre passif (fréquence de coupure, gabarit) ;  liaisons série et réseaux (débit de communication). Pour la chaîne de puissance, le dimensionnement concerne les constituants suivants :  dispositifs de stockage d’énergie ;  modulateurs de puissance : grandeurs flux et effort en régime permanent et contrainte maximale ;  convertisseurs électromécaniques : couple quadratique (thermique) équivalent ;  éléments des transmetteurs de puissance modélisés par des poutres : flèche et coefficient de sécurité vis-à-vis de la contrainte maximale. |  |  |
 
 F – Communiquer
 
 F1 – Traiter des informations
 
-[tbl-27.md](tbl-27.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Rechercher des informations. | Outils de recherche. | S2 |
 
-[tbl-28.md](tbl-28.md)
+| Vérifier la pertinence des informations (obtention, véracité, fiabilité et précision de l’information). |
+| --- |
+| Extraire les informations utiles d’un dossier technique. |
+| Interpréter des informations. |
+| Commentaires Les représentations schématiques technologiques sont fournies. Les diagrammes d’ingénierie système sont proposés à la lecture. Les outils d’intelligence artificielle peuvent être utilement mobilisés pour extraire les informations, cela doit également être l’occasion de sensibiliser les étudiants au nécessaire esprit critique quant aux résultats produits par un outil d’intelligence artificielle. |
 
 ## F2 – Échanger de l'information
 
-[tbl-29.md](tbl-29.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Choisir un outil de communication adapté au contexte. | Outils de communication. Vocabulaire technique. | S2 |
+| Utiliser un vocabulaire technique, des symboles et des unités adéquats. |  |  |

@@ -21,7 +21,39 @@ Mathématiques – TSI1
 
 ### Table des matières
 
-[tbl-0.md](tbl-0.md)
+| Préambule | 2 |
+| --- | --- |
+| Objectifs de formation | 2 |
+| Description et prise en compte des compétences | 2 |
+| Unité de la formation scientifique | 3 |
+| Architecture et contenu du programme | 4 |
+| Organisation du texte | 4 |
+| Programme | 5 |
+| Vocabulaire ensembliste et méthodes de raisonnement | 5 |
+| Premier semestre | 7 |
+| Pratique calculatoire | 7 |
+| Nombres complexes | 9 |
+| Étude globale d'une fonction d'une variable réelle à valeurs réelles | 10 |
+| Géométrie élémentaire du plan | 11 |
+| Géométrie élémentaire de l'espace | 13 |
+| Équations différentielles linéaires à coefficients constants | 14 |
+| Systèmes linéaires | 15 |
+| Dénombrement | 17 |
+| Deuxième semestre | 18 |
+| Nombres réels et suites numériques | 18 |
+| Limites, continuité et dérivabilité | 19 |
+| A - Limites et continuité | 19 |
+| B - Dérivabilité | 20 |
+| Intégration sur un segment | 22 |
+| Développements limités | 23 |
+| Polynômes | 24 |
+| Calcul matriciel | 25 |
+| Espaces vectoriels et applications linéaires | 25 |
+| A - Espaces vectoriels | 26 |
+| B - Espaces vectoriels de dimension finie | 27 |
+| C- Applications linéaires et représentations matricielles | 27 |
+| Probabilités sur un univers fini | 29 |
+| Variables aléatoires sur un univers fini | 30 |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -132,7 +164,23 @@ Mathématiques TSI1
 
 Cette section regroupe les différents points de vocabulaire, notations et raisonnements nécessaires aux étudiants pour la conception et la rédaction efficace d'une démonstration mathématique. Ces notions sont introduites de manière progressive et trouvent naturellement leur place dans les autres sections, en vue d'être acquises en fin de première année. Toute étude systématique de la logique ou de la théorie des ensembles est hors programme. Plusieurs groupes classiques étant rencontrés dans le cadre du programme, la terminologie associée peut être utilisée mais aucune connaissance théorique n'est exigible.
 
-[tbl-1.md](tbl-1.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Rudiments de logique** | |
+| Quantificateurs. | L'emploi des quantificateurs en guise d'abréviation est exclu. |
+| Connecteurs logiques : disjonction (ou), conjonction (et), implication, équivalence. | Les étudiants doivent savoir employer les quantificateurs et les connecteurs logiques pour formuler avec précision certains énoncés et leur négation. |
+| **b) Ensembles** | |
+| Appartenance, inclusion.<br>Sous-ensemble (ou partie) de $E$. Ensemble vide. | Démontrer une égalité, une inclusion de deux ensembles. |
+| Opérations sur les parties d'un ensemble : réunion, intersection, complémentaire. | Maîtriser le lien entre connecteurs logiques et opérations ensemblistes.<br>Notations $E \setminus A$, $\overline{A}$, $A^c$. |
+| Produit cartésien de deux ensembles, d'un nombre fini d'ensembles. | Un élément de $E^p$ est appelé $p$-liste ou $p$-uplet d'éléments de $E$. |
+| Ensemble des parties d'un ensemble. | Notation $\mathcal{P}(E)$. |
+| **c) Propriétés de $\mathbb{N}$ et raisonnement par récurrence** | |
+| Propriétés de l'ensemble $\mathbb{N}$. | Les propriétés de l'addition, de la multiplication et de la relation d'ordre dans $\mathbb{N}$ sont supposées connues. Toute construction et toute axiomatique de $\mathbb{N}$ sont hors programme. |
+| Toute partie non vide de $\mathbb{N}$ a un plus petit élément.<br>Toute partie majorée non vide de $\mathbb{N}$ a un plus grand élément. | |
+| Raisonnement par récurrence. | Dans la pratique, on se limite aux récurrences simple ou double.<br>Les connaissances du cycle terminal sur les suites arithmétiques ou géométriques ou les calculs de sommes pourront servir de premier support d'étude, la mise en œuvre d'un raisonnement par récurrence trouvant progressivement sa place dans des situations variées du programme. |
+| **d) Autres méthodes de raisonnement** | |
+| Raisonnement par contraposition. Raisonnement par l'absurde. | |
+| Principe d'analyse-synthèse. | Les étudiants doivent savoir distinguer condition nécessaire et condition suffisante.<br>L'objectif est de donner une méthode de résolution détaillée pour les exemples du programme nécessitant ce type de raisonnement.<br>On se limite à des exemples simples en évitant tout excès de technicité. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -189,7 +237,11 @@ CAPACITÉS & COMMENTAIRES
 
 a) Inégalités dans R
 
-[tbl-2.md](tbl-2.md)
+| Contenus |
+| --- |
+| Inégalités larges, inégalités strictes, intervalles de $\mathbb{R}$.<br>Compatibilité avec les opérations.<br>Résoudre des inéquations. Application à l'étude de la position relative de deux courbes.<br>Interpréter graphiquement une inéquation du type $f(x) \leqslant \lambda$.<br>L'objectif est une maîtrise élémentaire des inégalités. |
+| Valeur absolue, inégalité triangulaire. |
+| Majoration, minoration et encadrement de sommes, de produits et de quotients. |
 
 Dresser un tableau de signe.
 
@@ -197,7 +249,14 @@ Interpréter sur la droite réelle des inégalités du type  \( |x - a| \leqslan
 
 b) Équations, inéquations polynomiales
 
-[tbl-3.md](tbl-3.md)
+| Contenus |
+| --- |
+| *Ces notions sont nouvelles pour les étudiants.* |
+| Mise sous forme canonique d'un trinôme du second degré. Discriminant. |
+| Équation du second degré à coefficients réels. |
+| Factorisation d'un polynôme de degré 2. |
+| Relation entre coefficients et racines des polynômes du second degré. |
+| Factorisation d'un polynôme dont une racine est connue. |
 
 Recherche des racines complexes d'un polynôme à coefficients réels.
 Déterminer le signe d'un trinôme.
@@ -206,7 +265,14 @@ Savoir factoriser un polynôme de degré inférieur ou égal à 3 dont une racin
 
 c) Équations, inéquations trigonométriques
 
-[tbl-4.md](tbl-4.md)
+| Contenus |
+| --- |
+| Cercle trigonométrique, valeurs usuelles. |
+| Formules exigibles : $\cos(a \pm b)$, $\sin(a \pm b)$, $\cos(2a)$, $\sin(2a)$. |
+| Formules de factorisation de $\cos(p) \pm \cos(q)$ et de $\sin(p) \pm \sin(q)$. |
+| Lignes trigonométriques associées aux transformations $\frac{\pi}{2} \pm a$ et $\pi \pm a$. |
+| Tangente d'un angle. |
+| Arctangente d'un réel. |
 
 Trigonométrie dans un triangle rectangle.
 Utiliser le cercle trigonométrique pour résoudre des équations et inéquations trigonométriques.
@@ -335,23 +401,41 @@ CAPACITÉS & COMMENTAIRES
 
 a) Nombres complexes
 
-[tbl-5.md](tbl-5.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Ensemble $\mathbb{C}$ des nombres complexes.<br>Parties réelle et imaginaire, forme algébrique.<br>Opérations sur les nombres complexes. | La construction de $\mathbb{C}$ est hors programme.<br>Notations $\mathrm{Re}(z)$, $\mathrm{Im}(z)$. |
+| Conjugaison : définition, compatibilité avec les opérations. | Interpréter géométriquement le conjugué d'un nombre complexe.<br>Notation $\overline{z}$. |
+| Le plan étant muni d'un repère orthonormé, affixe d'un point, d'un vecteur et image d'un nombre complexe. | On identifie $\mathbb{C}$ au plan usuel muni d'un repère orthonormé direct. |
+| Module d'un nombre complexe.<br>Relation $\lvert z \rvert^2 = z\overline{z}$. | Interpréter géométriquement le module d'un nombre complexe. |
+| Module d'un produit et d'un quotient. Inégalité triangulaire. | Interpréter géométriquement $\lvert z - a \rvert$ pour $a, z \in \mathbb{C}$. |
 
 b) Nombres complexes de module 1
 
-[tbl-6.md](tbl-6.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Identification du cercle trigonométrique et de l'ensemble des nombres complexes de module 1. | Notation $\mathbb{U}$. |
+| Définition de $\mathrm{e}^{\mathrm{i}\theta}$ où $\theta \in \mathbb{R}$, formules d'Euler. Description des éléments de $\mathbb{U}$. | |
+| Relation $\mathrm{e}^{\mathrm{i}a}\mathrm{e}^{\mathrm{i}b} = \mathrm{e}^{\mathrm{i}(a+b)}$.<br>Formule de Moivre. | Factoriser $\mathrm{e}^{\mathrm{i}p} \pm \mathrm{e}^{\mathrm{i}q}$. Lien avec la factorisation de $\cos(p) + \cos(q)$.<br>Linéariser et factoriser des expressions trigonométriques.<br>Retrouver les expressions de $\cos(nt)$ et $\sin(nt)$ en fonction de $\cos(t)$ et $\sin(t)$ pour de petites valeurs de $n$.<br>Il s'agit de consolider une pratique du calcul, en évitant tout excès de technicité. |
 
 c) Arguments d'un nombre complexe non nul
 
-[tbl-7.md](tbl-7.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Arguments d'un nombre complexe non nul. | Écrire un nombre complexe non nul sous la forme $z = \rho\mathrm{e}^{\mathrm{i}\theta}$ où $\rho > 0$ et $\theta \in \mathbb{R}$ (forme exponentielle).<br>Interpréter géométriquement un argument d'un nombre complexe.<br>Calcul d'un argument à l'aide de la fonction arctan. |
+| Arguments d'un produit, d'un quotient. | On interprétera géométriquement la multiplication d'un complexe par $\mathrm{e}^{\mathrm{i}\theta}$. |
 
 d) Exponentielle complexe
 
-[tbl-8.md](tbl-8.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Définition de l'exponentielle d'un nombre complexe : $\mathrm{e}^z = \mathrm{e}^x\mathrm{e}^{\mathrm{i}y}$ où $z = x + \mathrm{i}y$ et $x, y \in \mathbb{R}$.<br>Relation $\mathrm{e}^{z+z'} = \mathrm{e}^z\mathrm{e}^{z'}$. | Notations $\exp(z)$, $\mathrm{e}^z$.<br>Résoudre une équation du type $\mathrm{e}^z = \mathrm{e}^{z'}$. |
 
 e) Équation du second degré dans C
 
-[tbl-9.md](tbl-9.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Racines carrées d'un nombre complexe. | Déterminer les racines carrées d'un nombre complexe sous forme algébrique ou exponentielle. |
+| Équation du second degré dans $\mathbb{C}$. | Résoudre une équation du second degré dans $\mathbb{C}$. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 
@@ -367,13 +451,29 @@ CAPACITÉS & COMMENTAIRES
 
 # f) Racines n-ièmes
 
-[tbl-10.md](tbl-10.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Racines de l'unité : définition, description, propriétés. | Représenter géométriquement les racines de l'unité.<br>Notation $\mathbb{U}_n$. |
+| Description des racines $n$-ièmes d'un nombre complexe. | Résoudre l'équation $z^n = \lambda$ où $\lambda \in \mathbb{C}$. |
 
 # Étude globale d'une fonction d'une variable réelle à valeurs réelles
 
 Dans le prolongement du cycle terminal du lycée, on consolide dans cette section les méthodes d'étude et de représentation des fonctions réelles d'une variable réelle. Le champ des fonctions mobilisables est étendu : aux fonctions exponentielle et logarithme népérien et aux fonctions trigonométriques, étudiées en classe de terminale, on ajoute les fonctions puissances et les fonctions trigonométriques réciproques. Cette section est naturellement à relier aux disciplines scientifiques et technologiques.
 
-[tbl-11.md](tbl-11.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Généralités sur les fonctions d'une variable réelle à valeurs dans $\mathbb{R}$** | |
+| Ensemble de définition d'une fonction. | C'est l'occasion de faire travailler la notion de composition de fonction et la résolution d'inéquations. |
+| Représentation graphique d'une fonction. | Représenter graphiquement une fonction donnée par son expression. Représenter graphiquement $x \mapsto f(x) + a$, $x \mapsto f(x \pm a)$, $x \mapsto f(ax)$ et $x \mapsto af(x)$ à partir du graphe de $f$. |
+| Fonctions paires, impaires, périodiques.<br>Somme, produit, quotient, composée.<br>Monotonie. | Interpréter géométriquement ces propriétés. |
+| Fonctions majorées, minorées, bornées. | Interpréter géométriquement ces propriétés.<br>Une fonction $f$ est bornée si et seulement si $\lvert f \rvert$ est majorée. |
+| Extremum global, extremum local. | C'est l'occasion d'établir des encadrements à partir d'études de signe. |
+| **b) Comportement asymptotique d'une fonction** | |
+| Asymptotes horizontales, verticales. | Interprétation graphique. |
+| **c) Dérivation** | |
+| Nombre dérivé en un point. Fonction dérivable en un point.<br>Équation de la tangente en un point. | Interprétation géométrique du nombre dérivé. |
+| Application à l'étude des variations ou du signe d'une fonction. | Dresser le tableau de variation d'une fonction.<br>Faire le lien entre injectivité et stricte monotonie.<br>Un tableau de variation clairement présenté, accompagné de la détermination du signe de la dérivée et des valeurs ou limites aux bornes, vaut justification de bijectivité. |
+| Fonction réciproque. | Tracer le graphe d'une fonction réciproque.<br>Calculer la dérivée d'une fonction réciproque.<br>Les formules sont admises et pourront être démontrées au second semestre.<br>La formule peut être illustrée graphiquement. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -387,11 +487,18 @@ CAPACITÉS & COMMENTAIRES
 
 d) Étude d'une fonction
 
-[tbl-12.md](tbl-12.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Plan d'étude d'une fonction. | Déterminer les symétries et les périodicités afin de réduire l'ensemble d'étude d'une fonction.<br>Déterminer les variations et les limites d'une fonction.<br>Déterminer les extremums éventuels d'une fonction.<br>Tracer le graphe d'une fonction.<br>Obtenir des inégalités grâce à une étude de fonction.<br>Les asymptotes ainsi que la position des tangentes par rapport à la courbe seront traitées ultérieurement comme des applications des développements limités. |
 
 e) Fonctions usuelles
 
-[tbl-13.md](tbl-13.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Racine carrée. Dérivée.<br>Valeur absolue.<br>Partie entière. Notation $\lfloor x \rfloor$. | Les étudiants doivent savoir représenter graphiquement ces fonctions. |
+| Étude des fonctions exponentielle, logarithme népérien, puissances. | Déterminer la dérivée, les variations et le graphe de ces fonctions.<br>Les fonctions puissances sont définies sur $\mathbb{R}_+^*$ et prolongées en 0 le cas échéant. Seules les fonctions puissances entières sont en outre définies sur $\mathbb{R}_-^*$.<br>On introduit la notation $\sqrt[n]{x}$ pour $x > 0$, sans développement.<br>Relations $(xy)^\alpha = x^\alpha y^\alpha$, $x^{\alpha+\beta} = x^\alpha x^\beta$, $(x^\alpha)^\beta = x^{\alpha\beta}$ |
+| Fonctions circulaires directes et réciproques : rappels sur les fonctions cos et sin, définition et étude des fonctions tan, arcsin, arccos, arctan. | Déterminer la dérivée, les variations et le graphe de ces fonctions.<br>Les formules du type $\sin(\arccos x)$ ne sont pas à connaître. |
+| Croissances comparées des fonctions logarithme népérien, puissances et exponentielle. | Comparer les fonctions au voisinage de l'infini.<br>Les fonctions hyperboliques sont hors programme. |
 
 \[
 \lim _ {x \rightarrow + \infty} \frac {x ^ {\alpha}}{\exp (\beta x)} \text {   et   } \lim _ {x \rightarrow - \infty} x \cdot \exp (\beta x) \text {   pour   } \alpha > 0 \text {   et   } \beta > 0.
@@ -411,7 +518,10 @@ CAPACITÉS & COMMENTAIRES
 
 a) Repérage dans le plan
 
-[tbl-14.md](tbl-14.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Repère orthonormé (ou orthonormal).<br>Coordonnées cartésiennes. | On peut introduire à cette occasion le vocabulaire relatif à l'algèbre linéaire : famille libre, famille liée, vecteurs linéairement indépendants, vecteurs colinéaires. |
+| Changement de repère par translation. | |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021 http://www.enseignementsup-recherche.gouv.fr
 
@@ -620,13 +730,26 @@ Mathématiques TSI1
 
 13/31
 
-[tbl-15.md](tbl-15.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Différents modes de définition d'une droite : par un point et un vecteur directeur, par deux points distincts, comme intersection de deux plans. | Déterminer un vecteur directeur d'une droite définie comme intersection de deux plans.<br>Déterminer un système d'équations cartésiennes ou un système d'équations paramétriques d'une droite.<br>Passer d'une représentation à l'autre.<br>Étudier les intersections. |
+| Projeté orthogonal d'un point sur une droite ou un plan. Distance d'un point à un plan, distance d'un point à une droite. | Déterminer le projeté orthogonal d'un point sur une droite, sur un plan.<br>Application au calcul de distances.<br>Aucune formule de distance d'un point à une droite ou à un plan n'est au programme. |
+| **f) Sphères** | |
+| Définition, équation cartésienne dans un repère orthonormé. | Reconnaître une équation cartésienne de sphère.<br>Déterminer une équation d'une sphère à partir de son centre et de son rayon.<br>Déterminer le centre et le rayon d'une sphère à partir d'une équation.<br>Déterminer l'intersection d'une sphère et d'un plan. |
 
 ### Équations différentielles linéaires à coefficients constants
 
 En classe de terminale, les étudiants ont étudié des exemples simples d'équations différentielles linéaires à coefficients constants du premier ordre. Il s'agit dans cette section de consolider et d'étendre cette étude. Les équations différentielles sont un domaine à la fois très riche pour les mathématiques, pour la physique-chimie et les sciences industrielles de l'ingénieur. Cette section doit être traitée en concertation avec les professeurs des autres disciplines afin de l'illustrer par des exemples issus des domaines scientifiques et technologiques.
 
-[tbl-16.md](tbl-16.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Équations différentielles linéaires du premier ordre à coefficient constant** | |
+| Équation $y' + ay = b(x)$ où $a \in \mathbb{R}$ ou $\mathbb{C}$ et où $b$ est une fonction continue sur un intervalle de $\mathbb{R}$, à valeurs dans $\mathbb{R}$ ou $\mathbb{C}$. | Écrire et résoudre l'équation homogène associée. |
+| Principe de superposition.<br>Description de la solution générale de l'équation avec second membre comme la somme de la solution générale de l'équation homogène et d'une solution particulière. | Détermination d'une solution particulière dans le cas d'un second membre de la forme $A\mathrm{e}^{\lambda x}$ avec $(A, \lambda) \in \mathbb{R}^2$ ou de la forme $A\cos(\omega x) + B\sin(\omega x)$ avec $(A, B, \omega) \in \mathbb{R}^3$.<br>Aucune technique n'est exigible pour toute autre forme de second membre.<br>Les étudiants doivent savoir étudier des équations dans lesquelles la variable et la fonction inconnue sont représentées par d'autres lettres que $x$ et $y$. |
+| Existence et unicité de la solution d'un problème de Cauchy. | Démonstration hors programme.<br>Détermination de la solution vérifiant une condition initiale donnée. |
+| Équation $y' + ay = b$ où $a$ et $b$ sont deux éléments de $\mathbb{R}$ et problème de Cauchy associé. | Les solutions relèvent des automatismes de calcul. |
+| **b) Équations différentielles linéaires du second ordre à coefficients constants** | |
+| Équation différentielle linéaire du second ordre à coefficients constants $y'' + ay' + by = f(x)$ où $a$ et $b$ sont des nombres réels et $f$ est une application continue à valeurs dans $\mathbb{R}$ ou $\mathbb{C}$. | Donner l'équation caractéristique.<br>Résoudre l'équation homogène. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021 http://www.enseignementsup-recherche.gouv.fr
 
@@ -808,7 +931,15 @@ Cette section a pour but de présenter les bases du dénombrement, notamment en 
 - l'utilisation systématique de bijections dans les problèmes de dénombrement n'est pas un attendu du programme.
 Cette section est également l'occasion d'aborder les coefficients binomiaux sous un autre angle que celui de la section « Pratique calculatoire ».
 
-[tbl-17.md](tbl-17.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Cardinal d'un ensemble fini** | |
+| Cardinal d'un ensemble fini non vide. L'ensemble vide est de cardinal nul. | Notations $\lvert A \rvert$, $\mathrm{Card}(A)$. |
+| Cardinal d'une partie d'un ensemble fini, cas d'égalité.<br>Une application entre deux ensembles finis de même cardinal est bijective si et seulement si elle est injective, si et seulement si elle est surjective. | Maîtriser le langage des applications et des bijections dans le cadre des ensembles finis, et le relier aux notions élémentaires sur le dénombrement. |
+| Cardinal d'une union disjointe, de l'union de deux ensembles, d'un complémentaire, d'un produit cartésien.<br>Cardinal de l'ensemble des parties d'un ensemble fini. | La formule du crible est hors programme. |
+| **b) Dénombrement** | |
+| Nombre de $p$-uplets (ou $p$-listes) d'éléments distincts d'un ensemble à $n$ éléments.<br>Nombre de permutations d'un ensemble à $n$ éléments. | Reconnaître des situations relevant de ce cadre.<br>La notation $A_n^p$ est hors programme. |
+| Nombre de parties à $p$ éléments d'un ensemble à $n$ éléments. | Reconnaître des situations de dénombrement relevant de ce cadre.<br>Donner une interprétation combinatoire des propriétés suivantes :<br>$\binom{n}{p} = \binom{n}{n-p}$ ; $\sum_{p=0}^{n} \binom{n}{p} = 2^n$ ; $\binom{n-1}{p-1} + \binom{n-1}{p} = \binom{n}{p}$. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -828,65 +959,38 @@ CAPACITÉS & COMMENTAIRES
 
 a) Nombres réels
 
-[tbl-18.md](tbl-18.md)
-
-[tbl-19.md](tbl-19.md)
-
-[tbl-20.md](tbl-20.md)
-
-[tbl-21.md](tbl-21.md)
-
-[tbl-22.md](tbl-22.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Ensembles usuels de nombres : entiers relatifs, nombres décimaux, nombres rationnels. | La construction de ces ensembles de nombres est hors programme. |
+| Droite réelle. | Faire le lien avec la géométrie.<br>La construction de $\mathbb{R}$ est hors programme. |
+| Distance entre deux réels. | |
+| La relation d'ordre $\leqslant$ dans $\mathbb{R}$. Majorant, maximum, minorant, minimum. Borne supérieure, borne inférieure. | Cas d'une partie de $\mathbb{R}$, puis d'une fonction réelle. |
+| Toute partie majorée (resp. minorée) non vide de $\mathbb{R}$ admet une borne supérieure (resp. inférieure). | Résultat admis. |
+| Caractérisation des intervalles de $\mathbb{R}$ ; une partie $I$ de $\mathbb{R}$ est un intervalle si et seulement si, pour tout $(a, b) \in I^2$ avec $a < b$, $[a, b] \subset I$. | Aucun développement n'est attendu. |
 
 b) Généralités sur les suites réelles
 
-[tbl-23.md](tbl-23.md)
-
-[tbl-24.md](tbl-24.md)
-
-[tbl-25.md](tbl-25.md)
-
-[tbl-26.md](tbl-26.md)
-
-[tbl-27.md](tbl-27.md)
-
-[tbl-28.md](tbl-28.md)
-
-[tbl-29.md](tbl-29.md)
-
-[tbl-30.md](tbl-30.md)
-
-[tbl-31.md](tbl-31.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Modes de définition d'une suite. | Reconnaître une suite définie de façon explicite, implicite ou par récurrence. Reconnaître une suite extraite.<br>Représenter les termes d'une suite du type $u_{n+1} = f(u_n)$. Toute étude d'une telle suite doit être guidée. |
+| Opérations.<br>Monotonie, stricte monotonie. | |
+| Suite minorée, majorée, bornée. | Manipuler sur des exemples des majorations et minorations.<br>Une suite $(u_n)$ est bornée si et seulement si $(\lvert u_n \rvert)$ est majorée. |
+| Suite arithmétique, suite géométrique. | En terminale technologique, les suites géométriques n'ont été vues qu'avec des raisons positives. |
 
 c) Limite d'une suite réelle
 
-[tbl-32.md](tbl-32.md)
-
-[tbl-33.md](tbl-33.md)
-
-[tbl-34.md](tbl-34.md)
-
-[tbl-35.md](tbl-35.md)
-
-[tbl-36.md](tbl-36.md)
-
-[tbl-37.md](tbl-37.md)
-
-[tbl-38.md](tbl-38.md)
-
-[tbl-39.md](tbl-39.md)
-
-[tbl-40.md](tbl-40.md)
-
-[tbl-41.md](tbl-41.md)
-
-[tbl-42.md](tbl-42.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Limite finie ou infinie d'une suite.<br>Unicité de la limite. | Les définitions sont énoncées avec des inégalités larges.<br>Notations $u_n \longrightarrow \ell$, $\lim u_n$. |
+| Suite convergente, divergente.<br>Toute suite réelle convergente est bornée. | |
+| Si une suite possède une limite (finie ou infinie) alors toutes ses suites extraites possèdent la même limite.<br>Si les suites $(u_{2n})$ et $(u_{2n+1})$ convergent vers la même limite alors la suite $(u_n)$ converge vers cette limite commune. | Montrer la divergence d'une suite à l'aide de suites extraites. |
+| Opérations sur les limites de suites : somme, multiplication par un scalaire, produit, inverse.<br>Cas des suites géométriques, arithmétiques.<br>Passage à la limite dans une inégalité. | Lever une indétermination. |
 
 d) Théorèmes d'existence d'une limite
 
-[tbl-43.md](tbl-43.md)
-
-[tbl-44.md](tbl-44.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Théorèmes de convergence par encadrement. | On pourra montrer l'existence d'une limite $\ell$ en majorant $\lvert u_n - \ell \rvert$, notamment lorsque la suite vérifie une inégalité du type : $\lvert u_{n+1} - \ell \rvert \leqslant M \lvert u_n - \ell \rvert$. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 
@@ -896,7 +1000,17 @@ Mathématiques TSI1
 
 18/31
 
-[tbl-45.md](tbl-45.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Divergence par comparaison : si $(u_n)$ tend vers $+\infty$ et si, pour tout $n$, on a $u_n \leqslant v_n$, alors $(v_n)$ vers $+\infty$. | Adapter cet énoncé aux suites tendant vers $-\infty$. |
+| Théorème de la limite monotone. | Exploiter ce théorème sur des exemples. |
+| Théorème des suites adjacentes. | Il convient d'insister sur l'intérêt algorithmique de cette notion : résolution approchée par dichotomie d'une équation du type $f(x) = 0$. |
+| **e) Comparaisons de suites** | |
+| Relations de comparaison : domination, négligeabilité, équivalence. | Notation $u_n = O(u_n)$, $u_n = o(v_n)$ et $u_n \sim v_n$.<br>On définit ces relations à partir du quotient $\frac{u_n}{v_n}$ en supposant que la suite $(v_n)$ ne s'annule pas à partir d'un certain rang. |
+| Croissances comparées des suites usuelles : $\ln^\beta(n)$, $n^\alpha$ et $\mathrm{e}^{\gamma n}$. | Traduire les croissances comparées à l'aide de $o$. |
+| Lien entre les différentes relations de comparaison. | Équivalence entre les relations $u_n \sim v_n$ et $u_n - v_n = o(v_n)$. |
+| Compatibilité de l'équivalence avec le produit, le quotient, les puissances. | Exploiter ces résultats pour déterminer le comportement asymptotique de suites.<br>Toute autre opération sur les équivalents est hors programme. |
+| Propriétés conservées par équivalence : signe, limite. | |
 
 ### Limites, continuité et dérivabilité
 
@@ -912,7 +1026,15 @@ Dans un souci d'unification, on dit qu'une propriété portant sur une fonction 
 
 L'essentiel du paragraphe qui suit consiste à adapter au cadre continu les notions déjà abordées pour les suites. Le professeur a la liberté d'admettre certains résultats.
 
-[tbl-46.md](tbl-46.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Limite finie ou infinie en un point ou en $\pm\infty$** | |
+| Étant donné un point $a$ appartenant à $I$ ou extrémité de $I$, limite finie ou infinie d'une fonction en $a$. | Maîtriser le formalisme mathématique de la définition de la limite et le mettre en relation avec l'intuition géométrique.<br>Les définitions sont énoncées avec des inégalités larges.<br>Notations $f(x) \underset{x \to a}{\longrightarrow} \ell$, $f(x) \underset{x \to \pm\infty}{\longrightarrow} \ell$. |
+| Unicité de la limite. | Notation $\lim_{x \to a} f(x) = \ell$. |
+| Si $f$ admet une limite finie en $a$, alors $f$ est bornée au voisinage de $a$. | Aucun formalisme n'est attendu sur la notion de voisinage. |
+| Limite à droite, limite à gauche. | Notations $\lim\limits_{\substack{x \to a \\ x > a}} f(x)$ ou $\lim\limits_{x \to a^+} f(x)$. |
+| Extension de la notion de limite en $a$ lorsque $f$ est définie sur $I \setminus \{a\}$. | |
+| Image d'une suite de limite $\ell$ par une fonction admettant une limite en $\ell$. | Montrer qu'une fonction n'admet pas de limite à l'aide de deux suites. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 
@@ -1248,7 +1370,26 @@ Mathématiques TSI1
 
 L'objectif est d'étudier par des méthodes élémentaires les propriétés de base des polynômes, et de les exploiter pour la résolution de problèmes portant sur les équations algébriques et les fonctions numériques. Le programme se limite au cas où les coefficients sont réels ou complexes (K désignant R ou C). On pourra confondre polynômes et fonctions polynomiales.
 
-[tbl-47.md](tbl-47.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Polynômes à une indéterminée** | |
+| Ensemble $\mathbb{K}[X]$ des polynômes à coefficients dans $\mathbb{K}$. | La construction de $\mathbb{K}[X]$ est hors programme.<br>Notation $a_0 + a_1 X + \cdots + a_n X^n$ ou $\sum_{p=0}^{n} a_p X^p$. |
+| Opérations : somme, produit et composée. | |
+| Degré d'un polynôme. Coefficient dominant, polynôme unitaire (ou normalisé). Degré d'une somme et d'un produit. | Le degré du polynôme nul vaut par convention $-\infty$.<br>Ensemble $\mathbb{K}_n[X]$ des polynômes de degré au plus $n$.<br>La notion de valuation d'un polynôme est hors programme. |
+| Fonction polynomiale associée à un polynôme. | |
+| **b) Bases de l'arithmétique dans $\mathbb{K}[X]$** | |
+| Divisibilité dans $\mathbb{K}[X]$. Diviseurs et multiples. | |
+| Division euclidienne dans $\mathbb{K}[X]$. | Effectuer une division euclidienne de polynômes. |
+| **c) Dérivation** | |
+| Polynôme dérivé. | Pour $\mathbb{K} = \mathbb{R}$, lien avec la dérivée de la fonction polynôme associée. |
+| Linéarité de la dérivation, dérivée d'un produit.<br>Dérivées d'ordre supérieur. Formule de Leibniz. Formule de Taylor. | |
+| **d) Racines** | |
+| Racine (ou zéro) d'un polynôme. | Déterminer les racines d'un polynôme.<br>Caractériser les racines par la divisibilité. |
+| Multiplicité d'une racine.<br>Caractérisation par les valeurs des dérivées successives en $a$ de l'ordre de multiplicité de la racine $a$.<br>Le nombre de racines d'un polynôme non nul est majoré par son degré.<br>Polynôme scindé sur $\mathbb{K}$. | |
+| **e) Décomposition en facteurs de degré 1** | |
+| Théorème de d'Alembert-Gauss.<br>Décomposition d'un polynôme en facteurs de degré 1 sur $\mathbb{C}$. | Démonstration hors programme.<br>On illustre l'idée de la décomposition dans $\mathbb{R}[X]$ à partir de la décomposition dans $\mathbb{C}[X]$, mais l'étude générale des polynômes irréductibles est hors programme. |
+| **f) Somme et produit des racines d'un polynôme** | |
+| Expressions de la somme et du produit des racines d'un polynôme en fonction de ses coefficients.<br>Recherche de deux nombres complexes connaissant leur somme et leur produit. | Les autres fonctions symétriques élémentaires sont hors programme. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021 http://www.enseignementsup-recherche.gouv.fr
 
@@ -1259,7 +1400,17 @@ Mathématiques TSI1
 
 K désigne R ou C.
 
-[tbl-48.md](tbl-48.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Matrices : opérations et propriétés** | |
+| Ensemble des matrices à $n$ lignes et $p$ colonnes à coefficients dans $\mathbb{K}$.<br>Matrices carrées, matrices triangulaires, matrices diagonales. | Notation $\mathcal{M}_{n,p}(\mathbb{K})$. |
+| Somme de deux matrices. Multiplication par un scalaire. | Interpréter le produit $AX$ d'une matrice par une colonne comme une combinaison linéaire des colonnes de $A$. |
+| Produit de deux matrices. | Interpréter la $j$-ème colonne du produit $AB$ comme le produit de $A$ par la $j$-ème colonne de $B$.<br>Interpréter la $i$-ème ligne du produit $AB$ comme le produit de la $i$-ème ligne de $A$ par $B$.<br>Cas particulier de la multiplication à droite par une matrice élémentaire de $\mathcal{M}_{n,1}(\mathbb{K})$ ou la multiplication à gauche par une matrice élémentaire de $\mathcal{M}_{1,n}(\mathbb{K})$ pour en extraire une ligne ou une colonne. |
+| Puissance et inverse d'une matrice diagonale. | |
+| Formule du binôme pour deux matrices qui commutent. | Calculer les puissances de certaines matrices carrées. |
+| **b) Matrice inversible** | |
+| Matrice carrée inversible.<br>On appelle groupe linéaire, noté $\mathrm{GL}_n(\mathbb{K})$, l'ensemble des matrices inversibles de taille $n$. | Caractériser l'inversibilité d'une matrice carrée $A$ par l'existence et l'unicité de la solution de tout système de la forme $AX = B$ où $X$ et $B$ sont deux matrices colonnes.<br>Caractériser l'inversibilité par le rang.<br>Reconnaître une matrice inversible et calculer son inverse.<br>Calcul de l'inverse d'une matrice $A$ carrée de taille $n$ par différents moyens (par inversion d'un système, à l'aide de la matrice augmentée $(A \mid \mathrm{I}_n)$, à l'aide d'un polynôme annulateur...).<br>On admet que l'inversibilité à droite implique l'inversibilité à gauche et réciproquement.<br>Toute théorie générale des groupes est exclue.<br>La notion de comatrice est hors programme. |
+| Inverse du produit de matrices inversibles. | |
 
 ## Espaces vectoriels et applications linéaires
 
@@ -1286,7 +1437,25 @@ Il est attendu des étudiants qu'ils sachent reconnaître une situation se prêt
 
 ## A - Espaces vectoriels
 
-[tbl-49.md](tbl-49.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Espaces vectoriels et sous-espaces vectoriels** | |
+| Définition d'un $\mathbb{K}$-espace vectoriel.<br>Espaces vectoriels de référence : $\mathbb{K}^n$ pour $n \in \mathbb{N}^*$, $\mathbb{K}[X]$, $\mathbb{K}^\Omega$ pour $\Omega$ non vide (cas particulier des suites) et $\mathcal{M}_{n,p}(\mathbb{K})$.<br>Produit d'une famille finie de $\mathbb{K}$-espaces vectoriels. | |
+| Combinaisons linéaires d'un nombre fini de vecteurs. | Passer du registre géométrique au registre algébrique et inversement. |
+| Sous-espaces d'un $\mathbb{K}$-espace vectoriel : définition et caractérisation. Droites et plans vectoriels.<br>L'ensemble des solutions d'un système linéaire homogène à $p$ inconnues et à coefficients dans $\mathbb{K}$ est un sous-espace vectoriel de $\mathbb{K}^p$. | Identifier un sous-espace vectoriel d'un espace vectoriel connu. |
+| L'ensemble des solutions sur un intervalle $I$ d'une équation différentielle linéaire homogène à coefficients constants est un sous-espace vectoriel de $\mathbb{K}^I = \mathcal{F}(I, \mathbb{K})$. | Appréhender le concept d'espace vectoriel de fonctions. |
+| Sous-espace engendré par une famille finie de vecteurs. | Notation $\mathrm{Vect}(u_1, \ldots, u_p)$. |
+| Intersection de sous-espaces vectoriels. | Passer du registre géométrique au registre algébrique et inversement. |
+| Somme de deux sous-espaces $F$ et $G$ d'un $\mathbb{K}$-espace vectoriel $E$. | |
+| La somme $F + G$ est directe si l'écriture de tout vecteur de $F + G$ comme somme d'un élément de $F$ et d'un élément de $G$ est unique. | Exploiter une relation $F \cap G = \{0\}$ pour démontrer que $F$ et $G$ sont en somme directe. |
+| Sous-espaces supplémentaires. | Déterminer l'unique décomposition d'un vecteur donné sur deux sous-espaces supplémentaires. |
+| **b) Familles finies de vecteurs** | |
+| Vecteurs colinéaires. | |
+| Famille libre, famille liée. | Déterminer si une famille donnée est libre ou liée.<br>Obtenir une relation de dépendance dans une famille liée. |
+| Toute famille de polynômes non nuls à coefficients dans $\mathbb{K}$ et de degrés échelonnés est libre. | |
+| Famille génératrice d'un sous-espace vectoriel.<br>Bases.<br>Exemples usuels : bases canoniques des espaces $\mathbb{K}^n$, $\mathbb{K}_n[X]$ et $\mathcal{M}_{n,p}(\mathbb{K})$. | Déterminer si une famille est génératrice. |
+| Coordonnées dans une base. Matrice colonne des coordonnées d'un vecteur $x$ dans une base $\mathcal{B}$. | Déterminer les coordonnées d'un vecteur donné dans une base donnée.<br>Notation $\mathrm{Mat}_{\mathcal{B}}(x)$. |
+| Base adaptée à une somme directe.<br>Si $(e_1, \ldots e_k, e_{k+1}, \ldots, e_n)$ est une famille libre d'un $\mathbb{K}$-espace vectoriel $E$, alors $\mathrm{Vect}(e_1, \ldots, e_k)$ et $\mathrm{Vect}(e_{k+1}, \ldots, e_n)$ sont en somme directe. | |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -1296,11 +1465,26 @@ Mathématiques TSI1
 
 ## B - Espaces vectoriels de dimension finie
 
-[tbl-50.md](tbl-50.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Dimension finie** | |
+| Un espace est dit de dimension finie s'il admet une famille génératrice finie.<br>Théorème de la base extraite : de toute famille génératrice d'un $\mathbb{K}$-espace vectoriel non nul $E$, on peut extraire une base de $E$.<br>Théorème de la base incomplète : toute famille libre de $E$ peut être complétée en une base.<br>Dans un espace engendré par $n$ vecteurs, toute famille de $n+1$ vecteurs est liée. | Exhiber une base d'un $\mathbb{K}$-espace vectoriel $E$ non nul de dimension finie.<br>Application à l'existence d'une base pour tout $\mathbb{K}$-espace vectoriel non nul de dimension finie. |
+| Dimension.<br>Dimension de $\mathbb{K}^n$, $\mathbb{K}_n[X]$ et $\mathcal{M}_{n,p}(\mathbb{K})$.<br>Si $E$ est de dimension $n$ et $\mathcal{F}$ est une famille de $n$ vecteurs de $E$, alors $\mathcal{F}$ est une base de $E$ si et seulement si $\mathcal{F}$ est libre, si et seulement si $\mathcal{F}$ est génératrice. | On convient que l'espace $\{0_E\}$ est de dimension nulle. |
+| **b) Sous-espaces d'un espace vectoriel de dimension finie** | |
+| Si $F$ est un sous-espace d'un espace vectoriel $E$ de dimension finie alors $F$ est de dimension finie et $\dim(F) \leqslant \dim(E)$. De plus, $F = E$ si et seulement si les deux dimensions sont égales. | Démontrer l'égalité de deux sous-espaces vectoriels à l'aide d'une inclusion et de l'égalité de leurs dimensions. |
+| Supplémentaires d'un sous-espace. Existence, dimension commune. | Démontrer que deux sous-espaces vectoriels sont supplémentaires à l'aide de la caractérisation par leur intersection réduite au vecteur nul et la somme de leurs dimensions.<br>Base obtenue par concaténation de bases de sous-espaces supplémentaires. |
+| Dimension de la somme de deux sous-espaces : formule de Grassmann. | Cas d'une somme directe. |
+| **c) Famille finie d'une famille de vecteurs** | |
+| Rang d'une famille finie $(u_1, \ldots, u_p)$ de vecteurs d'un $\mathbb{K}$-espace vectoriel. | Majorer le rang d'une famille de vecteurs en exhibant une relation linéaire. Le minorer en exhibant une sous-famille libre.<br>Utiliser le rang d'une famille de vecteurs pour démontrer qu'elle est libre ou génératrice.<br>Notation $\mathrm{rg}(u_1, \ldots, u_p)$. |
 
 ## C- Applications linéaires et représentations matricielles
 
-[tbl-51.md](tbl-51.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Généralités** | |
+| Applications linéaires, endomorphismes, isomorphismes et automorphismes. | Notations $\mathcal{L}(E, F)$ et $\mathcal{L}(E)$.<br>Savoir utiliser l'image par une application linéaire de quelques vecteurs pour en déduire l'image d'une combinaison linéaire de ces derniers. |
+| Identité, application $X \mapsto AX$. | Notation $\mathrm{Id}_E$.<br>On peut identifier $\mathbb{K}^n$ à $\mathcal{M}_{n,1}(\mathbb{K})$. |
+| Opérations sur les applications linéaires : combinaisons linéaires et composées.<br>Règles de calcul. | |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -1308,7 +1492,23 @@ http://www.enseignementsup-recherche.gouv.fr
 Mathématiques TSI1
 27/31
 
-[tbl-52.md](tbl-52.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Réciproque d'un isomorphisme, composée d'isomorphismes. | Notation $\mathrm{GL}(E)$ pour le groupe linéaire. |
+| Image directe, image réciproque d'un sous-espace vectoriel. | |
+| Image et noyau.<br>L'image par une application linéaire $u$ d'une famille génératrice de $E$ est génératrice de $\mathrm{Im}(u)$. | Notations $\mathrm{Ker}(u)$ et $\mathrm{Im}(u)$.<br>Déterminer une base de l'image, du noyau d'une application linéaire.<br>Caractériser l'injectivité d'une application linéaire à l'aide du noyau, la surjectivité à l'aide de l'image. |
+| **b) Isomorphismes** | |
+| Une application linéaire de $E$ dans $F$ est un isomorphisme si et seulement si elle transforme une (toute) base de $E$ en une base de $F$.<br>Espaces isomorphes, caractérisation par la dimension. | |
+| Si $E$ et $F$ ont même dimension finie, alors une application linéaire de $E$ dans $F$ est bijective si elle est injective ou surjective. | Cas particulier des endomorphismes.<br>Contre-exemples en dimension infinie. |
+| **c) Modes de définition d'une application linéaire** | |
+| Une application linéaire est entièrement déterminée par l'image d'une base.<br>Une application linéaire définie sur $E = E_1 \oplus E_2$ est déterminée par ses restrictions à $E_1$ et $E_2$. | |
+| **d) Rang d'une application linéaire** | |
+| Rang d'une application linéaire.<br>Rang d'une composée : $\mathrm{rg}(v \circ u) \leqslant \min\big(\mathrm{rg}(u), \mathrm{rg}(v)\big)$.<br>Invariance du rang par composition à droite ou à gauche par un isomorphisme. | Notation $\mathrm{rg}(u)$. |
+| Théorème du rang : si $E$ est de dimension finie et $u \in \mathcal{L}(E, F)$ alors $u$ est de rang fini et $\dim(E) = \dim(\mathrm{Ker}(u)) + \mathrm{rg}(u)$. | Démonstration hors programme.<br>Utilisation pour la recherche d'une base de l'image et du noyau d'un endomorphisme. |
+| **e) Équations linéaires** | |
+| Une équation, d'inconnue $x \in E$, est dite linéaire si elle est de la forme $u(x) = b$ où $u \in \mathcal{L}(E, F)$ et $b \in F$.<br>Structure des solutions, condition de compatibilité, lien avec $\mathrm{Ker}(u)$ et $\mathrm{Im}(u)$. | Exemples des systèmes linéaires et des équations différentielles linéaires d'ordre 1 et d'ordre 2.<br>La notion de sous-espace affine est hors programme. |
+| **f) Représentation matricielle en dimension finie** | |
+| Matrice d'une application linéaire $u$ dans un couple de bases. | Expression des coordonnées de $u(x)$ en fonction de celles de $x$.<br>Notation $\mathrm{Mat}_{\mathcal{B},\mathcal{C}}(u)$ où $\mathcal{B}$ est une base de l'espace de départ et $\mathcal{C}$ une base de l'espace d'arrivée.<br>Notation $\mathrm{Mat}_{\mathcal{B}}(u)$ dans le cas où $\mathcal{B} = \mathcal{C}$. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -1342,7 +1542,11 @@ La diagonalisation est hors programme.
 
 g) Différentes notions de rang
 
-[tbl-53.md](tbl-53.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Image et noyau d'une matrice. | Notations $\mathrm{Ker}(A)$ et $\mathrm{Im}(A)$.<br>Déterminer des équations de l'image et du noyau de $A$.<br>On utilise l'échelonnement d'un système pour déterminer des équations de l'image.<br>Théorème du rang appliqué aux matrices. |
+| Lien entre les divers aspects de la notion de rang. | Le rang de $A$, défini comme le nombre de pivots d'une matrice échelonnée équivalente, est également le rang de ses vecteurs colonnes dans $\mathbb{K}^n$ ou, de manière équivalente, le rang de l'application linéaire de $\mathbb{K}^p$ dans $\mathbb{K}^n$ qui lui est canoniquement associée.<br>On admet que le rang d'une matrice est égal au rang de ses vecteurs lignes. |
+| Le rang d'une famille de vecteurs est égal au rang de sa matrice dans une base.<br>Le rang d'une application linéaire est égal au rang de sa matrice dans un couple de bases.<br>Caractérisation des matrices inversibles à l'aide du rang.<br>Conservation du rang par multiplication à droite ou à gauche par une matrice inversible. | Calculer le rang d'une famille de vecteurs, d'une application linéaire par la méthode du pivot.<br>Pour le calcul à la main, on se limite à des cas simples. |
 
 ### Probabilités sur un univers fini
 
@@ -1354,7 +1558,10 @@ Cette section a pour objectifs de mettre en place un cadre théorique permettant
 
 a) Espaces probabilisés finis
 
-[tbl-54.md](tbl-54.md)
+| Contenus |
+| --- |
+| Expérience aléatoire. L'ensemble des issues (ou des résultats possibles, ou réalisations) d'une expérience aléatoire est appelé univers. |
+| Événement, événement élémentaire (singleton). Événement certain, événement impossible, événement contraire, événements incompatibles. Opérations sur les événements. Système complet d'événements. |
 
 On appelle probabilité sur un univers fini \(\Omega\) toute application \(P\) de \(\mathcal{P}(\Omega)\) dans [0,1] vérifiant \(P(\Omega) = 1\) et, pour tout couple \((A,B)\) de parties disjointes de \(\Omega\), \(P(A \cup B) = P(A) + P(B)\).
 
@@ -1472,7 +1679,18 @@ Mathématiques TSI1
 
 30/31
 
-[tbl-55.md](tbl-55.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| $\mathrm{E}(aX + b) = a\mathrm{E}(X) + b$ pour $a$ et $b$ réels. | On admet de manière plus générale la linéarité de l'espérance. |
+| **c) Variance et écart type d'une variable aléatoire** | |
+| Variance et écart type d'une variable aléatoire. Variable réduite.<br>Relation $\mathrm{V}(X) = \mathrm{E}(X^2) - \mathrm{E}(X)^2$ (Koenig-Huygens).<br>$\mathrm{V}(aX + b) = a^2\mathrm{V}(X)$ pour $a$ et $b$ réels. | Interpréter la variance comme indicateur de dispersion. |
+| Inégalité de Bienaymé-Tchebychev. | L'inégalité de Markov n'est pas au programme. |
+| **d) Lois usuelles** | |
+| Loi certaine. | |
+| Loi uniforme. | Reconnaître des situations modélisables par une loi uniforme. |
+| Loi de Bernoulli de paramètre $p \in [0, 1]$. | Reconnaître des situations modélisables par une loi de Bernoulli.<br>Notation $\mathcal{B}(p)$. |
+| Loi binomiale de paramètres $n \in \mathbb{N}^*$ et $p \in [0, 1]$. | Reconnaître des situations modélisables par une loi binomiale.<br>Notation $\mathcal{B}(n, p)$. |
+| Espérance et variance associées à ces différentes lois. | Pour la loi uniforme, on limitera les résultats à la loi uniforme sur $\{1, \ldots, n\}$. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr

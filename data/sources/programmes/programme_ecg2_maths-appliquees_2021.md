@@ -21,7 +21,34 @@ ECG 2
 
 # Table des matières
 
-[tbl-0.md](tbl-0.md)
+| INTRODUCTION | 3 |
+| --- | --- |
+| **1 Objectifs généraux de la formation** | **3** |
+| **2 Compétences développées** | **3** |
+| **3 Architecture des programmes** | **4** |
+| ENSEIGNEMENT DE MATHÉMATIQUES DU TROISIÈME SEMESTRE | 6 |
+| **I - Algèbre linéaire** | **6** |
+| 1 - Espaces vectoriels réels de dimension finie | 6 |
+| 2 - Endomorphismes d'un espace vectoriel réel de dimension finie | 6 |
+| 3 - Réduction des matrices carrées | 7 |
+| **II - Compléments d'analyse** | **8** |
+| 1 - Systèmes différentiels linéaires à coefficients constants. | 8 |
+| 2 - Compléments sur les suites et les séries | 8 |
+| a) Comparaison des suites réelles | 8 |
+| b) Suites récurrentes du type $u_{n+1} = f(u_n)$ | 8 |
+| c) Compléments sur les séries | 8 |
+| 3 - Compléments sur l'étude des fonctions réelles d'une variable réelle | 9 |
+| a) Comparaison des fonctions au voisinage d'un point | 9 |
+| b) Développements limités | 9 |
+| 4 - Intégration généralisée à un intervalle quelconque | 9 |
+| a) Intégrales sur un intervalle de type $[a, +\infty[$, $]-\infty, b]$ ou $]-\infty, +\infty[$ | 10 |
+| b) Convergence des intégrales de fonctions positives sur un intervalle de type $[a, +\infty[$ ou $]-\infty, a]$ | 10 |
+| c) Convergence absolue | 10 |
+| **III - Probabilités et statistiques** | **11** |
+| 1 - Statistiques bivariées | 11 |
+| 2 - Couples de variables aléatoires discrètes | 11 |
+| 3 - Suites de variables aléatoires discrètes | 12 |
+| ENSEIGNEMENT DE MATHÉMATIQUES DU QUATRIÈME SEMESTRE | 13 |
 
 ©Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 
@@ -31,7 +58,36 @@ Voie EC, mathématiques appliquées de seconde année
 
 1
 
-[tbl-1.md](tbl-1.md)
+| **I - Fonctions numériques de deux variables réelles** | **13** |
+| --- | --- |
+| 1 - Fonctions continues sur $\mathbb{R}^2$ | 13 |
+| 2 - Calcul différentiel pour les fonctions définies sur $\mathbb{R}^2$ | 14 |
+| 3 - Extrema d'une fonction de deux variables réelles | 14 |
+| **II - Probabilités** | **15** |
+| 1 - Graphes probabilistes (chaînes de Markov) | 15 |
+| 2 - Variables aléatoires à densité | 16 |
+| a) Définition des variables aléatoires à densité | 16 |
+| b) Moments d'une variable aléatoire à densité | 16 |
+| c) Lois à densité usuelles | 17 |
+| d) Exemples simples de transferts | 17 |
+| 3 - Compléments sur les variables aléatoires réelles quelconques | 18 |
+| 4 - Convergences et approximations | 18 |
+| a) Inégalité de Markov, inégalité de Bienaymé-Tchebychev | 18 |
+| b) Loi faible des grands nombres | 19 |
+| c) Convergence en loi | 19 |
+| 5 - Estimation | 20 |
+| a) Estimation ponctuelle | 21 |
+| b) Estimation par intervalle de confiance | 21 |
+| ENSEIGNEMENT ANNUEL D'INFORMATIQUE ET ALGORITHMIQUE | 22 |
+| **I - Programme du troisième semestre.** | **22** |
+| 1 - Bases de données | 22 |
+| a) Commandes exigibles | 22 |
+| b) Commandes non exigibles | 23 |
+| 2 - Equations et systèmes différentiels | 23 |
+| 3 - Statistiques descriptives bivariées | 23 |
+| **II - Programme du quatrième semestre.** | **24** |
+| 1 - Chaînes de Markov | 24 |
+| 2 - Estimation ponctuelle ou par intervalle de confiance | 24 |
 
 ©Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr/

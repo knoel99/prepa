@@ -22,23 +22,41 @@ L'organisation de la progression relève de la responsabilité pédagogique des 
 
 *Cette première partie de l'année a pour objectif de donner les bases de la programmation impérative aux élèves. Les algorithmes étudiés permettent de pratiquer cette programmation afin de renforcer cet apprentissage, mais l'analyse théorique de ceux-ci est hors programme.*
 
-[tbl-0.md](tbl-0.md)
+| Notions | Commentaires |
+| --- | --- |
+| Expressions, variables. Instructions et effet de bord. | On présente principalement les valeurs numériques, type int et float dans le but de réaliser des calculs, ainsi que les booléens, type bool, dans le but d’écrire des conditions. La présentation des chaînes de caractères s’effectue dans le but de faciliter les entrées et les sorties. |
 
-[tbl-1.md](tbl-1.md)
+| Instructions conditionnelles. | Afin d’introduire un comportement dynamique en l’absence de fonctions, on peut dans un premier temps présenter un appel comme random.randint au sein d’une condition sans préciser à ce stade la notion de module. |
+| --- | --- |
+| Boucles inconditionnelles bornées. | On présente uniquement les boucles de la forme for compteur in range(debut, arret): à ce stade. |
+| Boucles inconditionnelles. | On réserve l’usage des boucles inconditionnelles while au seul cas où le nombre d’itérations ne peut être connu à l’avance. |
+| Fonctions. | Les fonctions sont introduites dans un premier temps comme le mode principal de structuration des programmes. La validation des données en entrée s’effectue à l’aide de l’instruction assert en évitant toute technicité excessive. Les fonctions récursives sont hors programme. |
+| Tableaux de taille fixe. Notion d’indice et de valeur. Itération sur un tableau par indice et par valeur. | On présente le type list dans le but de manipuler des tableaux de taille fixe. À ces fins, on limite l’usage de la méthode append à la construction ou à l’initialisation des tableaux. Les méthodes pop et assimilées ainsi que la notion d’extraction de tranche sont hors programme. La construction de listes par compréhension ou par multiplica-tion d’une liste singleton est hors programme. On ne soulève aucune difficulté sur la notion de méthode qui est vue comme une syntaxe particulière d’appel de fonction. |
+| Algorithmes élémentaires portant sur les tableaux. | Recherche de l’indice d’un élément, détermination de l’indice ou de la valeur d’un maximum d’un tableau non vide, calcul de la somme des éléments, renversement d’un tableau par échanges successifs. On insiste sur la différence entre indice et valeur dans un tableau dans les paramètres et les valeurs de retour de ces algorithmes. |
 
 ## Approfondissement et exploration
 
 Cette partie du programme permet aux élèves d'approfondir leurs connaissances sans introduire de notions trop éloignées des précédentes.
 
-[tbl-2.md](tbl-2.md)
+| Notions | Commentaires |
+| --- | --- |
+| Import et utilisation de modules. | On présente l’import global import ... ainsi que l’import qua-lifié from ... import ... L’usage de from ... import * est proscrit. Les modules math, statistics, csv et matplotlib peuvent être supports d’exemples. Dans le cas de l’utilisation du module csv, on se limite à la lecture d’un fichier donné à l’aide d’une expression open(nom_fichier) sans soulever de difficulté sur la notion de fichiers. |
+| Tableaux bi-dimensionnels. | Manipulations élémentaires, somme par ligne, par colonne, somme totale. Les images en niveaux de gris sont un cas d’utilisation de tableaux bi-dimensionnels pouvant servir d’exemples tout en permettant de les visualiser simplement avec matplotlib. On peut ainsi présenter des exemples simples de traitements par modification des éléments, comme le négatif d’une image, ou par permutation des éléments, comme le miroir d’une image. Les tableaux bi-dimensionnels sont définis exclusivement à l’aide d’ajouts de lignes par append, ces lignes étant elles-mêmes construites de la même manière. |
 
-[tbl-3.md](tbl-3.md)
+| Tri de tableaux. | On présente l’intérêt des tris indépendamment de leur implé-mentation à l’aide de la méthode .sort(). Des exemples d’implémentations peuvent être donnés comme le tri par sélection ou le tri par insertion. On ne soulève aucune difficulté concernant la correction de ces algorithmes. |
+| --- | --- |
+| Introduction expérimentale à la com-plexité. | On présente ici des mesures de temps associées à des programmes étudiés auparavant. On pourra utiliser la fonction time.time afin de mesurer les temps. |
 
 ## Algorithmique numérique
 
 *L'algorithmique numérique fournit ici des exemples de programmes que les élèves retrouvent soit directement, soit à travers des bibliothèques de calcul, dans les autres disciplines scientifiques. La résolution numérique n'étant pas l'objectif premier, l'efficacité des solutions est moins importante que la pratique raisonnée des notions vues précédemment. À ce titre, l'usage de structures de données autres que celles introduites dans ce programme est à proscrire. En particulier, numpy est hors programme. L'étude de ces algorithmes ne doit pas faire l'objet de développements mathématiques, et se contente d'un point de vue expérimental pour comparer la qualité des solutions.*
 
-[tbl-4.md](tbl-4.md)
+| Notions | Commentaires |
+| --- | --- |
+| Calculs en virgule flottante. | On présente les enjeux spécifiques liés au calcul en virgule flottante. Notamment, on présente les questions de précisions des calculs, de comparaisons de nombres et d’erreurs de calculs. |
+| Représentation de fonction. Dérivée discrète. | On compare visuellement la représentation de fonction mathé-matique sous la forme d’une fonction Python de calcul ou sous une forme tabulée. Par convention, le calcul de la dérivée discrète s’effectue par différence avant. |
+| Calcul approché d’intégrales. | Méthodes des rectangles, méthode des trapèzes. On compare expérimentalement les méthodes. |
+| Recherche approchée des zéros d’une fonction. | Dichotomie, méthode de Newton. On peut présenter les algorithmes avec les deux représentations possibles de fonctions. |
 
 # A Langage Python
 

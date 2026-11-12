@@ -89,7 +89,9 @@ L’approche par les modèles économiques (ou « business models ») traduit la
 
 Ce thème est organisé autour de quatre capacités, articulées selon un niveau de difficulté croissant d’analyse et d’argumentation. Il permet d’envisager l’étude du contexte et des choix stratégiques à partir de plusieurs entrées : l’étude des opportunités et des menaces de l’environnement, l’étude des ressources et des compétences détenues ou à développer, les décisions de nature stratégiques, la définition et la mise en œuvre du modèle économique de l’entreprise. Il est attendu des étudiants qu’ils puissent analyser la cohérence entre les décisions de niveau stratégique et toutes les autres décisions.
 
-[tbl-0.md](tbl-0.md)
+| Capacités | Notions |
+| --- | --- |
+| Repérer les éléments de base d’analyse du cadre stratégique de l’entreprise | Finalités, missions, objectifs, responsabilité sociétale de l’entreprise Domaines d’activités stratégiques Ressources, compétences Chaîne de valeur, création de valeur, captation de valeur |
 
 ² Selon l’approche développée par Freeman.
 
@@ -101,7 +103,19 @@ Programme de management et sciences de gestion, voie ECT
 
 4
 
-[tbl-1.md](tbl-1.md)
+|  | Macro-environnement / Micro-environnement Parties prenantes Logique entrepreneuriale et logique managériale |  |
+| --- | --- | --- |
+| Évaluer la place et le potentiel de développement de l’entreprise sur son/ses marché(s) |  | Potentiel stratégique des ressources et compétences |
+|  |  | Position concurrentielle |
+|  |  | Facteurs clés de succès (FCS) |
+|  |  | Synergies |
+|  |  | Portefeuille d’activités stratégiques |
+| Analyser la dynamique et la pertinence des choix stratégiques des entreprises | Stratégie globale (spécialisation, diversification, recentrage) Stratégie de domaine (stratégie de domination, de différenciation et de focalisation) Stratégie d’internationalisation Modalités de développement et d’internationalisation (croissance interne, croissance externe, croissance conjointe, etc.) Frontières de l’entreprise (intégration, externalisation) et écosystèmes d’affaires Innovation |  |
+| Analyser la cohérence du modèle économique avec les orientations stratégiques de l’entreprise |  | Caractéristiques d’un modèle économique (par exemple |
+|  |  | l’offre faite aux clients, les clients, l’organisation interne, |
+|  |  | la structure des coûts, les sources de revenus) |
+|  |  | Modèles économiques (traditionnel, low-cost, freemium, |
+|  |  | plateforme, …) |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, année 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -123,7 +137,9 @@ Le système d’information et les décisions stratégiques sont liés. Les étu
 
 L’étude du système d’information permet de présenter la grande diversité de ses usages. Les services rendus par le système d’information aux différents métiers de l’entreprise sont étudiés (par exemple : système d’information marketing, système d’information des ressources humaines, système d’information comptable) en mobilisant les autres thèmes du programme.
 
-[tbl-2.md](tbl-2.md)
+| Capacités | Notions |
+| --- | --- |
+| Présenter les composantes du système d’information | Données, informations, qualités de l’information Source des données, réseaux sociaux Sources d’informations, traces numériques Système d’information / système informatique Dimensions humaine, technologique et organisationnelle Base de données, droits d’accès Modélisation d’un processus organisationnel (indications complémentaires : il est recommandé d’utiliser le modèle |
 
 ³ Le terme numérique se rapporte ici à la fois aux technologies et aux processus qui les mobilisent.
 
@@ -135,7 +151,24 @@ Programme de management et sciences de gestion, voie ECT
 
 6
 
-[tbl-3.md](tbl-3.md)
+|  | évènement résultats avec acteur et le schéma de processus). Progiciel de gestion intégré / Workflow |  |
+| --- | --- | --- |
+| Présenter les rôles du système d’information |  | Coordination / Outils collaboratifs (Réseau social |
+|  |  | d’entreprise…) |
+|  |  | Veille, Mémorisation / Intelligence collective |
+|  |  | Communication interne et externe |
+|  |  | Régulation / Contrôle / Indicateurs / Tableaux de bord |
+|  |  | Aide à la décision |
+|  |  | Gestion des connaissances / Communautés de pratiques |
+|  | Décision / types de décision Processus de décision et contraintes Rationalité, biais cognitifs Risque / incertitude Intelligence artificielle / Intelligence décisionnelle Big Data Intérêt et attentes des parties prenantes |  |
+|  |  | Digitalisation des processus |
+|  |  | Risques informatiques / risques pour les individus |
+|  |  | Cybersécurité |
+|  |  | Utilisation et protection des données personnelles et |
+|  |  | stratégiques / RGPD |
+|  |  | Transformation humaine et culturelle (nature des emplois, |
+|  |  | appropriation des outils, freins culturels, …) |
+| Analyser les interactions entre le système d’information et l’action stratégique | Gouvernance des systèmes d’information Alignement stratégique |  |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, année 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -153,7 +186,17 @@ En outre, la coordination des processus internes à l’organisation ou impliqua
 
 Dans ce cadre, les étudiants doivent être en capacité, pour chacun des acteurs sollicités (producteurs, sous-traitants, prestataires, distributeurs, etc) d’analyser la valeur ainsi créée en comparant la satisfaction des utilisateurs vis-à-vis du produit ou du service avec les coûts engagés pour mettre en place les ressources qui assurent cette satisfaction. Dans une logique de contrôle et pour favoriser la prise de décision, les étudiants doivent également être en mesure d’analyser les écarts entre les coûts prévisionnels et les coûts réalisés. De manière générale, ils doivent être capables de mesurer le risque d’exploitation d’une entreprise en fonction des spécificités et de l’évolution de son cadre stratégique.
 
-[tbl-4.md](tbl-4.md)
+| Capacités | Notions |  |
+| --- | --- | --- |
+| Caractériser la structure de l’entreprise et étudier sa pertinence | Modes et degrés de spécialisation Centralisation / décentralisation Formalisation Mécanismes de coordination Nouvelles formes structurelles : organisation par processus, structure par projet, structure en réseau (indications complémentaires : seules les composantes de la structure sont présentées sans entrer dans le détail des différentes configurations structurelles). |  |
+| Analyser l’organisation de la chaîne de valeur et ses enjeux |  | Activités principales / activités de soutien |
+|  |  | Processus de production |
+|  |  | Gestion de la chaîne logistique |
+|  |  | Externalisation / intégration / entreprise étendue |
+|  |  | Coopération / coopétition |
+|  |  | Productivité / flexibilité |
+|  |  | Efficience / efficacité |
+| Analyser la valeur et contrôler le processus de création de valeur | Arbitrage coût / qualité / délai Lean management Structure de coût (fixes / variables, directs / indirects, moyen / marginal) Calcul de coûts partiels |  |
 
 © Ministère de l’enseignement supérieur, de la recherche et de l’innovation, année 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -163,7 +206,11 @@ Programme de management et sciences de gestion, voie ECT
 
 8
 
-[tbl-5.md](tbl-5.md)
+|  | Calcul des coûts complets à partir des méthodes des centres d’analyse et à base d’activités (indications complémentaires : la prise en compte des prestations croisées ainsi que la valorisation des stocks sont exclues du calcul des coûts complets). Calcul des coûts spécifiques Contrôle des coûts et calcul des écarts de coût prévisionnel / réalisé (indications complémentaires : la décomposition des écarts se limite aux écarts sur prix et écarts sur quantité) |
+| --- | --- |
+| Évaluer le risque | Seuil de rentabilité Marge et indice de sécurité Levier d’exploitation |
+| d’exploitation (ou |  |
+| opérationnel) |  |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, année 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -183,7 +230,15 @@ La gestion financière a notamment pour objet l'étude des ressources financièr
 
 Les informations comptables et financières apportent un éclairage nécessaire en matière de décisions d'investissement et de financement. Cet éclairage est d'autant plus fondamental qu'il existe des biais informationnels entre les emprunteurs et les prêteurs, des risques financiers émanant, soit de la gestion de l'entreprise, soit de l'environnement. Les étudiants devront donc être capables d'analyser des décisions en matière d'investissement ou de financement et de justifier ces choix au regard du contexte stratégique proposé.
 
-[tbl-6.md](tbl-6.md)
+| Capacités | Notions |  |
+| --- | --- | --- |
+| Repérer les éléments d’information comptable | Système d’information comptable Documents de synthèse (indications complémentaires : limiter au bilan et compte de résultat) Communication financière |  |
+| Analyser la performance économique et la rentabilité |  | Indicateurs de performance liés à l’activité : soldes |
+|  |  | intermédiaires de gestion (SIG), capacité |
+|  |  | d’autofinancement (CAF), ratios |
+|  |  | Rentabilité économique et rentabilité financière |
+|  |  | Analyse de la répartition de la valeur ajoutée |
+| Analyser les équilibres financiers | Bilan fonctionnel (indications complémentaires : l’étude du tableau de financement est exclue) FRNG, BFRE et BFRHE et Trésorerie nette Ratios de structure et de rotation (indications complémentaires : les formules de calcul des ratios sont fournies) Déterminants de la variation de la trésorerie (indications complémentaires : le calcul de l’ETE et son analyse sont exclus) |  |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, année 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -193,7 +248,17 @@ Programme de management et sciences de gestion, voie ECT
 
 10
 
-[tbl-7.md](tbl-7.md)
+| Analyser les choix d’investissement |  | Choix d’investissement |
+| --- | --- | --- |
+|  |  | Flux nets de trésorerie (indications complémentaires : |
+|  |  | le calcul des FNT peut être demandé) |
+|  |  | Rentabilité économique d’un investissement (VAN, |
+|  |  | TRI, DRCI) (indications complémentaires : les calculs |
+|  |  | du TRI et du DRCI sont uniquement effectués par la |
+|  |  | méthode de l’interpolation linéaire avec bornes) |
+|  |  | Taux d’actualisation (indications complémentaires : on |
+|  |  | analysera ses déterminants et ses conséquences) |
+| Analyser les choix de financement | Moyens de financement de l’entreprise (indications complémentaires : l’étude des nouveaux moyens de financement est intégrée) Choix de financement Effet de levier |  |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, année 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -217,7 +282,13 @@ Les dispositifs mis en œuvre pour mobiliser les ressources humaines et les outi
 
 Il est attendu des étudiants qu'ils soient en mesure de mettre en évidence l'interdépendance entre la fonction ressources humaines et les autres domaines du management, en particulier la stratégie, la structure de coût, le système d'information (apports et conséquences des Big Data et de l'intelligence artificielle, des progiciels de gestion intégrés...) ou encore l'analyse de la performance économique (productivité du travail, masse salariale...). La mise en évidence des transversalités avec l'enseignement de droit est également souhaitable.
 
-[tbl-8.md](tbl-8.md)
+| Capacités | Notions |  |
+| --- | --- | --- |
+| Présenter les enjeux stratégiques de la gestion des ressources humaines (GRH). | Responsabilité sociétale des entreprises Culture d’entreprise Marque employeur, marketing RH Compétences (valorisation, développement) |  |
+| Construire et interpréter les éléments d’un diagnostic RH |  | Indicateurs RH |
+|  |  | Bilan social, tableau de bord social |
+|  |  | Masse salariale et déterminants de son évolution |
+|  |  | (Indications complémentaires : les calculs liés à la |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, année 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -227,7 +298,26 @@ Programme de management et sciences de gestion, voie ECT
 
 12
 
-[tbl-9.md](tbl-9.md)
+|  |  | masse salariale restent élémentaires et excluent le |
+| --- | --- | --- |
+|  |  | traitement des effets de structure, d’effectif…) |
+|  |  | Risques psychosociaux (stress, burnout, |
+|  |  | harcèlement…) |
+| Repérer et analyser les leviers d’actions pour favoriser l’adéquation entre besoins et ressources humaines | Gestion prévisionnelle des emplois et des compétences (GPEC) Modes de recrutement Diversité, inclusion Intégration Formation professionnelle (enjeux, obligations) Employabilité Mobilité professionnelle, gestion des carrières Nouvelles formes d’emploi / ubérisation (Indications complémentaires : la conception et l’étude d’outils tels que les profils de poste sont donc exclues). |  |
+| Analyser les outils de GRH pour agir sur l’individu au travail |  | Motivation, satisfaction, bien-être, engagement |
+|  |  | Fidélisation, expérience collaborateur |
+|  |  | Politique de rémunération |
+|  |  | Conditions de travail |
+|  |  | Promotion |
+|  |  | Enjeux de l’évaluation |
+|  |  | « empowerment » |
+| Analyser les moyens d’agir sur le collectif | Styles de management Dialogue social, négociation collective, gestion des conflits Communication interne / gestion du changement Management interculturel |  |
+|  |  | Réorganisation des processus |
+|  |  | e-learning, e-recrutement |
+|  |  | Travail coopératif (et ses dispositifs numériques) |
+|  |  | Action collective, communauté de pratiques, |
+|  |  | Télétravail |
+|  |  | SIRH |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, année 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -257,7 +347,50 @@ Programme de management et sciences de gestion, voie ECT
 
 14
 
-[tbl-10.md](tbl-10.md)
+| Capacités | Notions |  |
+| --- | --- | --- |
+| Analyser le comportement des clients sur les plans quantitatif et qualitatif |  | Caractéristiques du marché, segments de clientèle |
+|  |  | Clients / utilisateurs / prescripteurs |
+|  |  | Prospects |
+|  |  | Demande effective / demande potentielle |
+|  |  | Demande dérivée (B to B to C) |
+|  |  | Étude de marché |
+|  |  | Prévision / saisonnalité des ventes |
+| Caractériser les éléments du marketing stratégique |  | Stratégie(s) de segmentation du marché– ciblage |
+|  |  | (marketing de masse, indifférencié, différencié, |
+|  |  | concentré, individualisé) |
+|  |  | Positionnement (attributs déterminants, différenciants et |
+|  |  | saillants) |
+|  |  | Positionnement voulu / perçu / vécu |
+| Analyser les différentes composantes de la politique de produit |  | Offre globale |
+|  |  | Cycle de vie |
+|  |  | Gamme |
+|  |  | Normes et labels |
+|  |  | Marque |
+|  |  | Conditionnement |
+|  |  | Expérience d’achat on et off-line |
+| Étudier les objectifs et la complexité de la politique de prix |  | Déterminants de la fixation du prix : coûts, demande, |
+|  |  | concurrence |
+|  |  | Sensibilité au prix |
+|  |  | Politiques d’écrémage, de pénétration, d’alignement |
+|  |  | Modulation(s) du prix, Yield management |
+|  |  | Modèle(s) de gratuité |
+| Analyser et évaluer la politique de communication commerciale |  | Cible(s), objectif(s), message(s) |
+|  |  | Communication media, hors-media |
+|  |  | Typologie de medias (paid, owned, earned) |
+|  |  | Indicateurs d’efficacité : audience (totale, utile), coût, |
+|  |  | rentabilité,…. |
+| Analyser la spécificité et la cohérence de la politique de distribution des producteurs et/ou des distributeurs |  | Type de canal (canal direct, court, long) |
+|  |  | Type de distribution (intégrée, intensive, sélective, |
+|  |  | exclusive) |
+|  |  | Forme du réseau (intégré, associé, mixte) |
+|  |  | Formats de vente |
+|  |  | Distribution multi-canal, cross-canal, omni-canal |
+|  |  | Dépendance / coopération producteurs et distributeurs |
+|  |  | Analyse des données (datamining, marketing prédictif) |
+|  |  | Satisfaction, confiance, fidélité, engagement, attachement |
+|  |  | Attrition, fidélisation, valeur à vie d’un client |
+|  |  | Rôle(s) du vendeur |
 
 © Ministère de l’enseignement supérieur, de la recherche et de l’innovation, année 2021
 http://www.enseignementsup-recherche.gouv.fr

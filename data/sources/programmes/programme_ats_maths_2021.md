@@ -202,7 +202,28 @@ Texte 1 sur 60
 
 Cette section regroupe les différents points de vocabulaire, notations et raisonnements nécessaires aux étudiants pour la conception et la rédaction efficace d'une démonstration mathématique. Ces notions sont introduites de manière progressive et trouvent naturellement leur place dans les autres sections, en vue d'être acquises en cours d'année. Toute étude systématique de la logique ou de la théorie des ensembles est hors programme. Plusieurs groupes classiques étant rencontrés dans le cadre du programme, la terminologie associée peut être utilisée mais aucune connaissance théorique n'est exigible.
 
-[tbl-0.md](tbl-0.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Rudiments de logique** | |
+| Quantificateurs. | Passer du langage naturel au langage formalisé en utilisant les quantificateurs.<br>Formuler une négation.<br>Les étudiants doivent savoir employer les quantificateurs pour formuler de façon précise certains énoncés et leur négation. En revanche, l'emploi des quantificateurs en guise d'abréviations est exclu. |
+| Connecteurs logiques : disjonction (ou), conjonction (et), implication, équivalence. | Passer du langage naturel au langage formalisé en utilisant des connecteurs. Formuler une négation. |
+| **b) Ensembles** | |
+| *On se limite à une approche naïve. Aucun développement n'est fait sur la théorie des ensembles.* | |
+| Appartenance, inclusion. | Démontrer une égalité, une inclusion de deux ensembles. |
+| Sous-ensemble (ou partie) de $E$. Ensemble vide. | |
+| Opérations sur les parties d'un ensemble : réunion, intersection, complémentaire. | Maîtriser le lien entre connecteurs logiques et opérations ensemblistes.<br>Notations $\complement_E A$, $\overline{A}$, $E \setminus A$. |
+| Produit cartésien de deux ensembles, d'un nombre fini d'ensembles. | Un élément de $E^p$ est appelé $p$-liste ou $p$-uplet d'éléments de $E$. |
+| **c) Méthodes de raisonnement** | |
+| Raisonnement par contraposition. | Écrire la contraposée d'une assertion. |
+| Raisonnement par l'absurde. | Mener un raisonnement par l'absurde. |
+| Raisonnement par récurrence. | Limité aux récurrences simples. |
+| **d) Applications** | |
+| Application (ou fonction) d'un ensemble $E$ dans un ensemble $F$. Graphe d'une application. | Manipuler le langage élémentaire des applications. Faire le lien avec la notion de graphe.<br>Le point de vue est intuitif : une application de $E$ dans $F$ associe à tout élément de $E$ un unique élément de $F$. Toute formalisation est hors programme. |
+| Restrictions. | Notation $f_{\mid I}$. |
+| Image directe. | |
+| Composition. | Reconnaître une fonction composée. |
+| Injection, surjection, bijection, réciproque d'une bijection. | Résoudre des équations. |
+| Application identité. | |
 
 23 août 2025
 
@@ -435,7 +456,18 @@ Texte 1 sur 60
 
 Les étudiants connaissent le plan géométrique euclidien en tant qu'ensemble de points, la façon d'associer à deux points A et B le vecteur $\overrightarrow{AB}$, ainsi que les propriétés opératoires usuelles. Il convient d'observer que tout vecteur s'exprime comme combinaison linéaire de deux vecteurs indépendants, c'est-à-dire non colinéaires. Dans le plan, les notions suivantes sont supposées connues : calcul vectoriel, distance euclidienne, orthogonalité, repère orthonormal, angles. La donnée d'un repère orthonormal identifie le plan à $\mathbb{R}^2$ ou à $\mathbb{C}$. La géométrie joue un rôle essentiel en mathématiques et dans les disciplines scientifiques et technologiques ; elle est au cœur des compétences de modélisation et de représentation. Cette section doit être traitée en liaison avec les autres disciplines.
 
-[tbl-1.md](tbl-1.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Repérage dans le plan** | |
+| Repère orthonormal (ou orthonormé).<br>Coordonnées cartésiennes, coordonnées polaires. | Maîtriser le lien entre la géométrie pure et la géométrie repérée.<br>Passer des coordonnées polaires aux coordonnées cartésiennes.<br>On peut, à cette occasion, introduire le vocabulaire relatif à l'algèbre linéaire : famille libre, famille liée, vecteurs linéairement indépendants, vecteurs colinéaires. |
+| **b) Produit scalaire** | |
+| Définition géométrique : si $\vec{u}$ et $\vec{v}$ sont non nuls alors $\vec{u} \cdot \vec{v} = \Vert \vec{u} \Vert \Vert \vec{v} \Vert \cos(\vec{u}, \vec{v})$ et $\vec{u} \cdot \vec{v} = 0$ sinon. | Interpréter le produit scalaire en termes de projection orthogonale. |
+| Bilinéarité, symétrie. | Exprimer le produit scalaire dans une base orthonormale (démonstration non exigible).<br>Caractériser l'orthogonalité de deux vecteurs.<br>Déterminer une mesure d'un angle non orienté. |
+| **c) Déterminant dans une base orthonormée directe** | |
+| Définition géométrique : si $\vec{u}$ et $\vec{v}$ sont non nuls alors $\det(\vec{u}, \vec{v}) = \Vert \vec{u} \Vert \Vert \vec{v} \Vert \sin(\vec{u}, \vec{v})$ et $\det(\vec{u}, \vec{v}) = 0$ sinon.<br>Bilinéarité, antisymétrie. | Interpréter un déterminant en termes d'aire orientée d'un parallélogramme.<br>Caractériser la colinéarité de deux vecteurs.<br>La notion d'orientation du plan est admise, ainsi que celle de base orthonormale directe.<br>Calculer le déterminant dans une base orthonormale directe.<br>Démonstrations non exigibles.<br>Notation : $\begin{vmatrix} x & x' \\ y & y' \end{vmatrix}$. |
+| **d) Droites** | |
+| Définition, vecteur directeur, vecteur normal. | |
+| Équation cartésienne et système d'équations paramétriques. | Passer d'une représentation paramétrique à une représentation cartésienne et inversement.<br>Déterminer l'intersection de deux droites.<br>Déterminer le projeté orthogonal d'un point sur une droite.<br>Calculer la distance d'un point à une droite. |
 
 23 août 2025
 
@@ -443,13 +475,26 @@ JOURNAL OFFICIEL DE LA RÉPUBLIQUE FRANÇAISE
 
 Texte 1 sur 60
 
-[tbl-2.md](tbl-2.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **e) Cercles** | |
+| Définition, équation cartésienne. | Reconnaître une équation cartésienne de cercle.<br>Déterminer une équation d'un cercle à partir de son centre et de son rayon.<br>Déterminer le centre et le rayon d'un cercle à partir d'une équation.<br>Déterminer une équation d'un cercle connaissant les extrémités d'un diamètre. |
 
 ### Géométrie élémentaire de l'espace
 
 Dans cette section, on adapte à l'espace les notions étudiées dans la section de géométrie plane. L'étude de ce contenu mathématique nouveau s'appuie de façon essentielle sur la section de géométrie plane et sur l'intuition géométrique développée dans les autres disciplines. Des notions telles que le repérage dans l'espace et le produit vectoriel doivent être abordées en concertation avec les professeurs des disciplines scientifiques et technologiques.
 
-[tbl-3.md](tbl-3.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Repérage dans l'espace** | |
+| Repère orthonormal (ou orthonormé) de l'espace ; coordonnées cartésiennes. | Maîtriser le lien entre la géométrie pure et la géométrie repérée.<br>On peut, à cette occasion, introduire le vocabulaire relatif à l'algèbre linéaire : famille libre, famille liée, vecteurs linéairement indépendants, vecteurs colinéaires, vecteurs coplanaires. |
+| **b) Produit scalaire** | |
+| Définition géométrique.<br>Bilinéarité, symétrie. | Exprimer le produit scalaire dans une base orthonormale directe (démonstration hors programme). |
+| **c) Produit vectoriel dans l'espace orienté** | |
+| Définition géométrique : si $\vec{u}$ et $\vec{v}$ sont non colinéaires, le produit vectoriel de $\vec{u}$ et $\vec{v}$ est le vecteur de norme $\Vert \vec{u} \Vert \, \Vert \vec{v} \Vert \, \lvert \sin(\vec{u}, \vec{v}) \rvert$ directement orthogonal à $(\vec{u}, \vec{v})$ ; sinon le produit vectoriel est le vecteur nul. | La notion d'orientation de l'espace, reposant sur les conventions physiques usuelles, est admise. |
+| Bilinéarité, antisymétrie. | Exprimer le produit vectoriel dans une base orthonormale directe.<br>Démonstrations hors programme. |
+| **d) Déterminant dans l'espace orienté muni d'une base orthonormée directe** | |
+| Définition du déterminant de trois vecteurs : $\det(\vec{u}, \vec{v}, \vec{w}) = (\vec{u} \wedge \vec{v}) \cdot \vec{w}$ | Déterminer si trois vecteurs sont coplanaires.<br>Interpréter $\lvert \det(\vec{u}, \vec{v}, \vec{w}) \rvert$ comme volume du parallélépipède construit sur $\vec{u}$, $\vec{v}$ et $\vec{w}$.<br>Exprimer le déterminant dans une base orthonormée directe.<br>Notation : $\begin{vmatrix} x & x' & x'' \\ y & y' & y'' \\ z & z' & z'' \end{vmatrix}$. |
 
 23 août 2025
 
@@ -457,13 +502,31 @@ JOURNAL OFFICIEL DE LA RÉPUBLIQUE FRANÇAISE
 
 Texte 1 sur 60
 
-[tbl-4.md](tbl-4.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Trilinéarité, antisymétrie. | Démonstrations hors programme. |
+| **e) Plans et droites** | |
+| Différents modes de définition d'un plan : par un point et deux vecteurs non colinéaires, un point et un vecteur normal, trois points non alignés. | Déterminer une équation cartésienne ou un système d'équations paramétriques d'un plan. Passer d'une représentation à l'autre. |
+| Différents modes de définition d'une droite : par un point et un vecteur directeur, par deux points distincts, comme intersection de deux plans. | Déterminer un vecteur directeur d'une droite définie comme intersection de deux plans.<br>Déterminer un système d'équations cartésiennes ou un système d'équations paramétriques d'une droite.<br>Passer d'une représentation à l'autre.<br>Étudier les intersections. |
+| Distance d'un point à un plan. | Déterminer le projeté orthogonal d'un point sur un plan. |
+| **f) Sphères** | |
+| Définition, équation cartésienne en repère orthonormé. | Reconnaître une équation cartésienne de sphère.<br>Déterminer une équation d'une sphère à partir de son centre et de son rayon.<br>Déterminer le centre et le rayon d'une sphère à partir d'une équation.<br>Déterminer l'intersection d'une sphère et d'un plan. |
 
 ### Étude globale d'une fonction d'une variable réelle à valeurs réelles
 
 Cette section est naturellement à relier aux disciplines scientifiques et technologiques.
 
-[tbl-5.md](tbl-5.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Généralités sur les fonctions d'une variable réelle à valeurs dans $\mathbb{R}$** | |
+| Domaine de définition d'une fonction. | |
+| Représentation graphique d'une fonction. | Représenter graphiquement une fonction donnée par son expression. |
+| Fonctions paires, impaires, périodiques. | Interpréter géométriquement ces propriétés.<br>Exemples de fonctions paires ou impaires définies sur une demi-période en vue de l'étude des séries de Fourier. |
+| Somme, produit, composée.<br>Monotonie. | |
+| Fonctions majorées, minorées, bornées. | Interpréter géométriquement ces propriétés.<br>Une fonction $f$ est bornée si et seulement si $\lvert f \rvert$ est majorée. |
+| Extremum, extremum local. | |
+| **b) Dérivation** | |
+| Équation de la tangente en un point. | Interpréter géométriquement la dérivée d'une fonction en un point. |
 
 23 août 2025
 
@@ -471,7 +534,19 @@ JOURNAL OFFICIEL DE LA RÉPUBLIQUE FRANÇAISE
 
 Texte 1 sur 60
 
-[tbl-6.md](tbl-6.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Application à l'étude des variations d'une fonction. | Dresser le tableau de variation d'une fonction.<br>À ce stade, un tableau de variation clairement présenté, accompagné de la détermination du signe de la dérivée et des valeurs ou limites aux bornes, vaut justification de bijectivité. |
+| Fonction réciproque. | Tracer le graphe d'une fonction réciproque.<br>Calculer la dérivée d'une fonction réciproque.<br>La dérivée de la réciproque est obtenue géométriquement à l'aide de la symétrie des tangentes. La formule sera démontrée ultérieurement. |
+| **c) Étude d'une fonction** | |
+| Plan d'étude d'une fonction. | Déterminer les symétries et les périodicités afin de réduire l'ensemble d'étude d'une fonction.<br>Déterminer les variations et les limites d'une fonction.<br>Déterminer les extremums éventuels d'une fonction.<br>Tracer le graphe d'une fonction.<br>Obtenir des inégalités grâce à une étude de fonction.<br>Les asymptotes ainsi que la position des tangentes par rapport à la courbe seront traitées ultérieurement comme des applications des développements limités. |
+| **d) Fonctions usuelles** | |
+| Valeur absolue. | Représenter graphiquement la fonction. |
+| Partie entière. | Représenter graphiquement la fonction.<br>Notation $\lfloor x \rfloor$. L'existence est admise.<br>Toute technicité dans les calculs se rapportant à $\lfloor x \rfloor$ est exclue. |
+| Étude des fonctions exponentielle, logarithme népérien, puissances. | Déterminer la dérivée, les variations et le graphe de ces fonctions.<br>Les fonctions puissances sont définies sur $\mathbb{R}_+^*$ et prolongées en 0 le cas échéant. Seules les fonctions puissances entières sont en outre définies sur $\mathbb{R}_-^*$. Relations $(xy)^\alpha = x^\alpha y^\alpha$, $x^{\alpha+\beta} = x^\alpha x^\beta$, $(x^\alpha)^\beta = x^{\alpha\beta}$. |
+| Fonctions circulaires directes et réciproques : rappels sur les fonctions cos et sin, définition et étude des fonctions tan, arcsin, arccos, arctan. | Déterminer la dérivée, les variations et le graphe de ces fonctions. |
+| Croissances comparées des fonctions logarithme népérien, puissances et exponentielle. | Comparer des fonctions au voisinage de l'infini. |
+| | Les fonctions hyperboliques directes ch, sh et th peuvent faire l'objet d'exercices, mais aucune connaissance sur ces fonctions n'est exigible. |
 
 23 août 2025
 
@@ -483,7 +558,14 @@ Texte 1 sur 60
 
 Les étudiants ont étudié des exemples simples d'équations différentielles linéaires à coefficients constants, du premier et du second ordre. Il s'agit dans cette section de consolider et d'étendre cette étude. Les équations différentielles sont un domaine à la fois très riche pour les mathématiques, pour la physique-chimie et les sciences industrielles de l'ingénieur. Cette section doit être traité en concertation avec les professeurs des autres disciplines afin de l'illustrer par des exemples issus des domaines scientifiques et technologiques.
 
-[tbl-7.md](tbl-7.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Équations différentielles linéaires du premier ordre** | |
+| Équation $y' + a(x)y = b(x)$, où $a$ et $b$ sont des fonctions, à valeurs réelles ou complexes, définies et continues sur un intervalle de $\mathbb{R}$. | Écrire et résoudre l'équation homogène associée.<br>Utiliser le principe de superposition ou la méthode de variation de la constante pour trouver une solution particulière.<br>Déterminer la solution générale de l'équation avec second membre comme la somme de la solution générale de l'équation homogène et d'une solution particulière.<br>Décrire l'ensemble des solutions.<br>Les étudiants doivent savoir étudier des équations dans lesquelles la variable et la fonction inconnue sont représentées par d'autres lettres que $x$ et $y$. |
+| Existence et unicité de la solution d'un problème de Cauchy. | Déterminer la solution vérifiant une condition initiale donnée.<br>La démonstration est hors programme. |
+| **b) Équations différentielles linéaires du second ordre à coefficients constants** | |
+| Équation différentielle linéaire du second ordre à coefficients constants $y'' + ay' + by = f(x)$ où $a$ et $b$ sont des nombres réels et $f$ est une application continue à valeurs dans $\mathbb{R}$ ou $\mathbb{C}$. | Donner l'équation caractéristique.<br>Résoudre l'équation homogène, notamment dans le cas d'une équation de la forme $y'' \pm \omega^2 y = 0$ avec $\omega \in \mathbb{R}$.<br>Déterminer une solution particulière dans le cas d'un second membre de la forme $P(x)e^{\omega x}$ avec $\omega \in \mathbb{C}$ et $P$ une fonction polynomiale.<br>Utiliser le principe de superposition.<br>Exprimer la solution générale de l'équation avec second membre comme la somme de la solution générale de l'équation homogène et d'une solution particulière.<br>Aucune technique n'est exigible pour toute autre forme de second membre. |
+| Existence et unicité de la solution d'un problème de Cauchy. | Déterminer la solution vérifiant une condition initiale donnée.<br>La démonstration est hors programme. |
 
 23 août 2025
 
@@ -921,7 +1003,25 @@ Texte 1 sur 60
 
 # C - Applications linéaires et représentations matricielles
 
-[tbl-8.md](tbl-8.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Généralités** | |
+| Applications linéaires, endomorphismes, isomorphismes. | Notations $\mathscr{L}(E, F)$ et $\mathscr{L}(E)$. |
+| Opérations sur les applications linéaires : combinaisons linéaires et composées.<br>Règles de calcul. | |
+| Réciproque d'un isomorphisme, composée d'isomorphismes. | Notation $\mathrm{GL}(E)$ pour le groupe linéaire. |
+| Image directe d'un sous-espace vectoriel. | |
+| Image et noyau.<br>L'image par une application linéaire $u$ d'une famille génératrice de $E$ est génératrice de $\mathrm{Im}(u)$. | Déterminer une base de l'image, du noyau d'une application linéaire.<br>Caractériser l'injectivité d'une application linéaire à l'aide du noyau, la surjectivité à l'aide de l'image.<br>Notations $\mathrm{Im}(u)$, $\mathrm{Ker}(u)$. |
+| **b) Isomorphismes** | |
+| Une application linéaire de $E$ dans $F$ est un isomorphisme si et seulement si elle transforme une (toute) base de $E$ en une base de $F$.<br>Espaces isomorphes, caractérisation par la dimension. | |
+| Si $E$ et $F$ ont même dimension finie alors une application linéaire de $E$ dans $F$ est bijective si et seulement si elle est injective ou surjective. | Cas particulier des endomorphismes.<br>Contre-exemples en dimension infinie. |
+| **c) Modes de définition d'une application linéaire** | |
+| Une application linéaire est entièrement déterminée par l'image d'une base.<br>Une application linéaire définie sur $E = E_1 \oplus E_2$ est déterminée par ses restrictions à $E_1$ et $E_2$. | |
+| **d) Endomorphismes remarquables d'un espace vectoriel** | |
+| Identité, homothéties. | Notation $\mathrm{Id}_E$. |
+| Projecteurs et symétries associés à deux sous-espaces supplémentaires. | |
+| **e) Rang d'une application linéaire** | |
+| Rang d'une application linéaire. | |
+| Théorème du rang : si $E$ est de dimension finie et $u \in \mathscr{L}(E, F)$ alors $u$ est de rang fini et $\dim(E) = \dim(\mathrm{Ker}(u)) + \mathrm{rg}(u)$. | La démonstration est hors programme. |
 
 23 août 2025
 
@@ -929,7 +1029,23 @@ JOURNAL OFFICIEL DE LA RÉPUBLIQUE FRANÇAISE
 
 Texte 1 sur 60
 
-[tbl-9.md](tbl-9.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **f) Représentation matricielle en dimension finie** | |
+| Matrice d'une application linéaire $u$ dans un couple de bases. | Passer du registre vectoriel au registre matriciel pour exprimer les coordonnées de $u(x)$ en fonction de celles de $x$.<br>Déterminer la matrice, dans une base adaptée, d'un projecteur et d'une symétrie.<br>Notation $\mathrm{Mat}_{\mathscr{B},\mathscr{C}}(u)$, où $\mathscr{B}$ est une base de l'espace de départ et $\mathscr{C}$ une base de l'espace d'arrivée.<br>Notation $\mathrm{Mat}_{\mathscr{B}}(u)$ dans le cas où $\mathscr{B} = \mathscr{C}$. |
+| Un couple de bases étant fixé, isomorphisme $u \mapsto \mathrm{Mat}_{\mathscr{B},\mathscr{C}}(u)$. Application au calcul de la dimension de $\mathscr{L}(E, F)$.<br>Matrice d'une composée.<br>Lien entre matrices inversibles et isomorphismes.<br>Matrice de passage d'une base à une autre.<br>Effet d'un changement de bases sur la matrice d'un vecteur, d'une application linéaire, d'un endomorphisme.<br>Matrices semblables. | Déterminer la matrice d'un vecteur, d'une application linéaire, après un changement de base(s).<br>Choisir une base adaptée à un problème donné. |
+| **g) Application linéaire de $\mathbb{K}^p$ dans $\mathbb{K}^n$ canoniquement associée à une matrice** | |
+| *On peut identifier les éléments de $\mathbb{K}^p$ et de $\mathbb{K}^n$ avec des matrices colonnes.* | |
+| Application $X \mapsto AX$. Linéarité. | Passer d'une écriture du type $(x, y) \mapsto (ax + by, cx + dy)$ à une écriture matricielle et réciproquement. |
+| L'image $AX$ est combinaison linéaire des colonnes de $A$. | |
+| Image et noyau d'une matrice. | Déterminer des équations de l'image et du noyau de $A$.<br>On utilise l'échelonnement d'un système pour déterminer des équations de l'image. |
+| **h) Rang d'une matrice** | |
+| Rang d'une matrice $A$, pour $A \in \mathscr{M}_{n,p}(\mathbb{K})$. | Faire le lien entre divers aspects de la notion de rang (rang d'une matrice, d'une application linéaire, d'une famille de vecteurs, d'un système linéaire).<br>Calculer le rang d'une famille de vecteurs, d'une application linéaire par la méthode du pivot.<br>Pour le calcul à la main, on se limite à des cas simples. |
+| Caractérisation des matrices inversibles à l'aide du rang. | |
+| **i) Trace et transposée d'une matrice** | |
+| Trace d'une matrice carrée.<br>Linéarité. $\mathrm{Tr}(AB) = \mathrm{Tr}(BA)$.<br>Deux matrices semblables ont même trace.<br>Trace d'un endomorphisme en dimension finie. | |
+| Transposée d'une matrice. | Notation $A^\top$. |
+| Opérations sur les transposées : combinaison linéaire, produit, inverse. | Matrice symétrique, antisymétrique. |
 
 23 août 2025
 
@@ -1013,7 +1129,23 @@ Texte 1 sur 60
 
 *Cette section étudie la réduction des matrices et des endomorphismes d'un espace vectoriel de dimension finie. L'application des résultats de la réduction à la recherche des solutions d'une récurrence linéaire à coefficients constants crée un nouveau pont entre l'algèbre et l'analyse et anticipe l'étude des équations différentielles linéaires dont la résolution repose sur des outils similaires.*
 
-[tbl-10.md](tbl-10.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Éléments propres et polynôme caractéristique** | |
+| Valeur propre, vecteur propre, sous-espace propre d'un endomorphisme. Spectre. | Interprétation en termes de droite stable.<br>Notation Sp. |
+| Une somme finie de sous-espaces propres associés à des valeurs propres distinctes est directe.<br>Polynôme caractéristique d'un endomorphisme. | |
+| Les racines du polynôme caractéristique sont les valeurs propres.<br>Ordre de multiplicité d'une valeur propre. Comparaison entre l'ordre de multiplicité d'une valeur propre et la dimension du sous-espace propre associé. | |
+| Éléments propres d'une matrice. | Extension des définitions et de ces résultats aux matrices. |
+| **b) Endomorphismes et matrices diagonalisables** | |
+| Un endomorphisme est dit diagonalisable s'il existe une base dans laquelle sa matrice est diagonale. | Interprétation : existence d'une base de vecteurs propres. |
+| Un endomorphisme est diagonalisable si et seulement si la somme de ses sous-espaces propres est égale à $E$.<br>Un endomorphisme est diagonalisable si et seulement si son polynôme caractéristique est scindé et l'ordre de multiplicité de chaque valeur propre est égal à la dimension du sous-espace propre associé.<br>Un endomorphisme dont le polynôme caractéristique est scindé et dont toutes les valeurs propres sont simples est diagonalisable. | |
+| Une matrice est dite diagonalisable si elle est semblable à une matrice diagonale. | Extension des résultats précédents au cas des matrices. |
+| **c) Endomorphismes et matrices trigonalisables** | |
+| Un endomorphisme est dit trigonalisable s'il existe une base dans laquelle sa matrice est triangulaire supérieure. | |
+| Un endomorphisme est trigonalisable si et seulement si son polynôme caractéristique est scindé.<br>En particulier, tout endomorphisme d'un $\mathbb{C}$-espace vectoriel est trigonalisable. | Démonstration hors programme.<br>Aucune technique de trigonalisation effective n'est au programme. |
+| Expression du déterminant et de la trace d'un endomorphisme trigonalisable en fonction des valeurs propres. | Extension des résultats aux matrices. |
+| **d) Applications de la réduction** | |
+| Calcul des puissances d'une matrice diagonalisable. | |
 
 23 août 2025
 
@@ -1105,7 +1237,25 @@ Texte 1 sur 60
 
 L'objectif est d'énoncer les propriétés fondamentales de la droite réelle, et de les appliquer à l'étude des suites, qui interviennent en mathématiques tant pour leur intérêt pratique (modélisation de phénomènes discrets) que théorique (approximations de nombres réels). Les notions de borne supérieure et inférieure sont introduites uniquement pour aboutir au théorème de la limite monotone.
 
-[tbl-11.md](tbl-11.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Nombres réels** | |
+| Ensembles usuels de nombres : entiers relatifs, nombres décimaux, nombres rationnels. | La construction de ces ensembles de nombres est hors programme. |
+| Droite réelle. | Faire le lien avec la géométrie.<br>La construction de $\mathbb{R}$ est hors programme. |
+| La relation $\leqslant$ dans $\mathbb{R}$ : majorant, maximum, minorant, minimum. | |
+| Borne supérieure (resp. inférieure) d'une partie non vide majorée (resp. minorée) de $\mathbb{R}$. | Déterminer les bornes supérieure et inférieure éventuelles de fonctions.<br>Aucun développement ni aucune technicité ne sont attendus. |
+| Approximations décimales d'un nombre réel. | Déterminer les valeurs décimales approchées à la précision $10^{-n}$ par défaut et par excès. |
+| **b) Généralités sur les suites réelles** | |
+| Modes de définition d'une suite. | Reconnaître une suite définie de façon explicite, implicite ou par récurrence.<br>La notion de suite extraite n'est pas exigible. |
+| Opérations.<br>Monotonie, stricte monotonie. | |
+| Suites minorées, majorées, bornées. | Manipuler sur des exemples des majorations et minorations.<br>Une suite $(u_n)$ est bornée si et seulement si $(\lvert u_n \rvert)$ est majorée. |
+| Suites arithmétiques et suites géométriques. | Les suites arithmético-géométriques ne font pas l'objet d'un cours. |
+| **c) Limite d'une suite réelle** | |
+| Limite finie ou infinie d'une suite. | Prouver l'existence d'une limite $\ell$ en majorant $\lvert u_n - \ell \rvert$, notamment lorsque la suite vérifie une inégalité du type : $\lvert u_{n+1} - \ell \rvert \leqslant k \lvert u_n - \ell \rvert$.<br>Les définitions sont énoncées avec des inégalités larges.<br>Notation $u_n \to \ell$. |
+| Unicité de la limite. | Notation $\lim u_n$. |
+| Suite convergente, suite divergente.<br>Toute suite réelle convergente est bornée. | |
+| Opérations sur les limites de suites : somme, multiplication par un scalaire, produit, inverse. | Lever une indétermination. |
+| Cas des suites géométriques, arithmétiques.<br>Passage à la limite dans une inégalité. | |
 
 # d) Théorèmes d'existence d'une limite
 
@@ -1117,7 +1267,11 @@ JOURNAL OFFICIEL DE LA RÉPUBLIQUE FRANÇAISE
 
 Texte 1 sur 60
 
-[tbl-12.md](tbl-12.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Divergence par comparaison : si $(u_n)$ tend vers $+\infty$ et si, pour tout $n$, on a $u_n \leqslant v_n$, alors $(v_n)$ tend vers $+\infty$. | Adapter cet énoncé aux suites tendant vers $-\infty$. |
+| Théorème de la limite monotone. | Exploiter ce théorème sur des exemples.<br>La démonstration de ce théorème est hors programme. |
+| Théorème des suites adjacentes. | Il convient d'insister sur l'intérêt algorithmique de cette notion : résolution approchée par dichotomie d'une équation du type $f(x) = 0$ et approximations décimales d'un nombre réel.<br>Les suites définies par une relation de récurrence du type $u_{n+1} = f(u_n)$ sont à étudier sous forme d'exercices guidés, toutes les indications utiles pour déterminer leurs propriétés doivent être données. |
 
 # e) Comparaisons de suites
 
@@ -1165,7 +1319,29 @@ JOURNAL OFFICIEL DE LA RÉPUBLIQUE FRANÇAISE
 
 Texte 1 sur 60
 
-[tbl-13.md](tbl-13.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Limite finie ou infinie en un point ou en $\pm\infty$** | |
+| Étant donné un point $a$ appartenant à $I$ ou extrémité de $I$, limite finie ou infinie d'une fonction en $a$. | Les définitions sont énoncées avec des inégalités larges.<br>Notations $f(x) \underset{x \to a}{\longrightarrow} \ell$, $f(x) \underset{x \to \pm\infty}{\longrightarrow} \ell$. |
+| Unicité de la limite. | Notation $\lim\limits_{x \to a} f(x) = \ell$. |
+| Si $f$ admet une limite finie en $a$ alors $f$ est bornée au voisinage de $a$. | |
+| Limite à droite, limite à gauche. | Notations $\lim\limits_{\substack{x \to a \\ x > a}} f(x)$ ou $\lim\limits_{x \to a^+} f(x)$. |
+| Extension de la notion de limite en $a$ lorsque $f$ est définie sur $I \setminus \{a\}$. | |
+| Opérations sur les fonctions admettant une limite finie ou infinie en $a$. | Exploiter ces résultats sur des exemples.<br>Adaptation des énoncés relatifs aux suites. |
+| Image d'une suite de limite $\ell$ par une fonction admettant une limite en $\ell$. | |
+| **b) Comparaison des fonctions** | |
+| Passage à la limite dans une inégalité. Théorème d'encadrement pour les fonctions. | |
+| Théorème de la limite monotone. | Démonstration non exigible. |
+| Relations de négligeabilité et d'équivalence. | Adapter au cas des fonctions les définitions et les résultats étudiés sur les suites. |
+| **c) Continuité en un point** | |
+| Continuité de $f$ en un point $a$ de $I$. | La continuité de $f$ au point $a$ de $I$ est définie par la relation $f(x) \underset{x \to a}{\longrightarrow} f(a)$. |
+| Continuité à droite et à gauche. | |
+| Prolongement par continuité en un point. | Pour $a$ n'appartenant pas à $I$, la fonction $f$ a une limite finie en $a$ si et seulement si elle se prolonge par continuité en $a$. |
+| Opérations sur les fonctions continues : somme, produit, quotient, composition. | Exploiter ces résultats sur des exemples. |
+| **d) Continuité sur un intervalle** | |
+| Définition. Opérations. Ensemble $\mathscr{C}(I, \mathbb{R})$. | |
+| Théorème des valeurs intermédiaires. Image d'un intervalle par une fonction continue. | En liaison avec le programme d'informatique, appliquer le procédé de dichotomie à l'approximation d'un zéro d'une fonction continue.<br>La démonstration n'est pas exigible. |
+| Une fonction continue sur un segment est bornée et atteint ses bornes. | La démonstration est hors programme. |
 
 23 août 2025
 
@@ -1173,15 +1349,29 @@ JOURNAL OFFICIEL DE LA RÉPUBLIQUE FRANÇAISE
 
 Texte 1 sur 60
 
-[tbl-14.md](tbl-14.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **e) Continuité et bijectivité** | |
+| Toute fonction $f$ continue et strictement monotone sur un intervalle $I$ réalise une bijection de $I$ sur l'intervalle $f(I)$ ; sa réciproque est continue et strictement monotone sur $f(I)$ (de même monotonie que la fonction $f$). | Appliquer ce résultat sur des exemples.<br>Comparer la représentation graphique d'une fonction continue strictement monotone et celle de sa réciproque.<br>La démonstration est hors programme. |
 
 # B - Dérivabilité
 
-[tbl-15.md](tbl-15.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Nombre dérivé, fonction dérivée** | |
+| Dérivabilité de $f$ en $a$, nombre dérivé. | Étudier la dérivabilité d'une fonction en un point particulier, à partir de la définition.<br>Notation $f'(a)$. |
+| Équivalence avec l'existence d'un développement limité en $a$ à l'ordre 1. | La droite d'équation $y = f(a) + f'(a)(x - a)$ est appelée tangente au graphe de $f$ au point d'abscisse $a$. Cette définition peut être justifiée (limite de sécantes). Interprétation cinématique. |
+| Dérivabilité à droite et à gauche en $a$. | |
+| Dérivabilité d'une fonction sur un intervalle. | |
 
 # b) Opérations sur les fonctions dérivables
 
-[tbl-16.md](tbl-16.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Si $f$ et $g$ sont dérivables en $a$, dérivabilité et dérivée en $a$ de $f + g$, $fg$ et, si $g(a) \neq 0$, de $\frac{f}{g}$. | |
+| Dérivabilité et dérivée en $a$ de $g \circ f$ lorsque $f$ est dérivable en $a$ et $g$ est dérivable en $f(a)$. | |
+| Si $f$ est une fonction continue et strictement monotone (donc bijective) de l'intervalle $I$ sur l'intervalle $J$ et si $f$ est dérivable en $a$, condition nécessaire et suffisante de dérivabilité de $f^{-1}$ en $f(a)$ et calcul de la dérivée en ce point. | |
+| Extension des résultats précédents aux fonctions dérivables sur un intervalle. En particulier, propriétés de la réciproque d'une bijection de classe $\mathscr{C}^1$. | |
 
 # c) Propriétés des fonctions dérivables
 
@@ -1437,7 +1627,19 @@ Texte 1 sur 60
 
 *Cette section fournit l'occasion de revoir une partie des notions d'analyse abordées auparavant. L'étude des fonctions vectorielles en dimension inférieure ou égale à trois permet de présenter des résultats utiles dans les autres disciplines scientifiques et introduit le paragraphe sur les courbes paramétrées. Dans ce cadre, le but est de tracer des courbes sans support logiciel quand les calculs se prêtent à un tracé rapide. Pour des calculs dont la gestion relève d'une technicité excessive, on utilise un outil informatique qui permet en plus de mettre en évidence des problèmes d'échelle et de restriction d'intervalle. L'étude des courbes définies par une équation polaire est hors programme.*
 
-[tbl-17.md](tbl-17.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Fonctions d'une variable réelle à valeurs dans $\mathbb{R}^2$ ou $\mathbb{R}^3$** | |
+| Continuité et dérivabilité (éventuellement à gauche ou à droite) en un point ou sur un intervalle. | Ces notions sont définies à l'aide des fonctions coordonnées.<br>Les étudiants doivent savoir interpréter géométriquement et cinématiquement la notion de dérivée en un point. |
+| Dérivée d'une somme de deux fonctions vectorielles, du produit d'une fonction à valeurs réelles et d'une fonction à valeurs vectorielles. | |
+| **b) Courbes paramétrées** | |
+| Rappels sur les graphes de fonctions réelles d'une variable réelle, tangente à un tel graphe. | |
+| Courbe paramétrée. Tangente en un point. | La tangente en un point est définie comme la limite des sécantes. |
+| Droites asymptotes à une courbe | Hormis les cas d'asymptotes verticales et horizontales, l'étude du comportement asymptotique d'une courbe paramétrée est hors programme |
+| Exemples de constructions d'arcs plans. | Les étudiants doivent savoir exploiter les propriétés des fonctions (parité, périodicité) afin de restreindre l'ensemble d'étude. |
+| Caractérisation de la tangente à partir du premier vecteur dérivé non nul. | L'étude locale en un point où tous les vecteurs dérivés successifs sont nuls est hors programme. |
+| Cas particulier d'un point régulier. | Interprétation cinématique. |
+| Longueur d'un arc paramétré régulier de classe $\mathscr{C}^1$. | La formule n'est pas exigible.<br>L'abscisse curviligne est hors programme. |
 
 23 août 2025
 
@@ -1637,4 +1839,22 @@ Texte 1 sur 60
 
 Les fonctions considérées dans cette section sont définies sur une partie de $\mathbb{R}^2$ ou $\mathbb{R}^3$ et à valeurs dans $\mathbb{R}$. L'étude des fonctions de plusieurs variables se veut résolument pratique : introduction à la continuité et aux dérivées partielles, application à la recherche d'extremums.
 
-[tbl-18.md](tbl-18.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Introduction à la topologie de $\mathbb{R}^n$ ($n \leqslant 3$)** | |
+| Norme et distance euclidienne dans $\mathbb{R}^n$.<br>Boules. Partie bornée de $\mathbb{R}^n$. | Les normes non euclidiennes sont hors programme. |
+| **b) Continuité** | |
+| Continuité en un point, continuité sur une partie. Opérations. | L'étude de la continuité d'une fonction de plusieurs variables n'est pas un attendu du programme. |
+| **c) Dérivées partielles, applications de classe $\mathscr{C}^1$ et $\mathscr{C}^2$ sur $\mathbb{R}^2$** | |
+| Dérivées partielles d'ordre 1. | Notation $\frac{\partial f}{\partial x_i}(a)$.<br>La notion de différentielle en un point est hors programme. |
+| Gradient. | Notations $\vec{\nabla} f$ et $\overrightarrow{\mathrm{grad}}\, f$. |
+| Point critique.<br>Fonction de classe $\mathscr{C}^1$. Opérations. | |
+| Développement limité à l'ordre 1 d'une fonction de classe $\mathscr{C}^1$. | Existence admise. |
+| Dérivée de $t \mapsto f(x(t), y(t))$.<br>Dérivées partielles de $(u, v) \mapsto h(f(u, v), g(u, v))$. | Les étudiants doivent connaître le cas particulier des coordonnées polaires et savoir étendre les deux résultats précédents au cas de trois variables. |
+| Dérivées partielles d'ordre 2. | Notation $\frac{\partial^2 f}{\partial x \partial y}$. |
+| Fonction de classe $\mathscr{C}^2$. Opérations. | |
+| Théorème de Schwarz. | Démonstration hors programme. |
+| Développement limité à l'ordre 2 d'une fonction de classe $\mathscr{C}^2$. | La démonstration de cette formule est hors programme. |
+| **d) Extremums d'une fonction de deux variables** | |
+| Si une fonction de classe $\mathscr{C}^1$ sur $\mathbb{R}^2$ admet un extremum local en un point, alors celui-ci est un point critique. | |
+| Pour une fonction de classe $\mathscr{C}^2$ sur $\mathbb{R}^2$, étude de l'existence d'un extremum local en un point critique où $rt - s^2 \neq 0$. | Démonstration non exigible.<br>On donnera l'interprétation géométrique de cette étude et on visualisera les surfaces à l'aide d'un logiciel. |

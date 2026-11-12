@@ -61,7 +61,10 @@ L'ensemble des activités proposées en classe préparatoire aux grandes écoles
 
 Les compétences doivent être acquises à l'issue de la formation en CPGE. Elles nécessitent d'être régulièrement mobilisées par les étudiants et sont évaluées en s'appuyant, par exemple, sur l'utilisation de grilles d'évaluation.
 
-[tbl-0.md](tbl-0.md)
+| Compétence | Exemples de capacités associées |
+| --- | --- |
+| S’approprier | - Rechercher, extraire et organiser l’information en lien avec la situation étudiée.<br>- Identifier la complémentarité d’informations présentées sous des formes différentes (texte, graphe, tableau, etc.).<br>- Énoncer ou dégager une problématique scientifique.<br>- Représenter la situation par un schéma modèle.<br>- Identifier les grandeurs pertinentes, leur attribuer un symbole.<br>- Relier le problème à une situation modèle connue.<br>- Acquérir de nouvelles connaissances en autonomie. |
+| Analyser / Raisonner | - Formuler des hypothèses.<br>- Décomposer un problème en plusieurs problèmes plus simples.<br>- Proposer une stratégie pour répondre à une problématique.<br>- Choisir, concevoir, justifier un protocole, un dispositif expérimental, un modèle ou des lois physiques.<br>- Évaluer des ordres de grandeur.<br>- Identifier les idées essentielles d’un document et leurs articulations.<br>- Relier qualitativement ou quantitativement différents éléments d’un ou de documents. |
 
 3
 
@@ -70,7 +73,10 @@ http://www.enseignementsup-recherche.gouv.fr
 
 Physique-chimie TSI2
 
-[tbl-1.md](tbl-1.md)
+| Réaliser | - Mettre en œuvre les étapes d’une démarche, un protocole, un modèle.<br>- Extraire une information d’un texte, d’un graphe, d’un tableau, d’un schéma, d’une photo.<br>- Schématiser un dispositif, une expérience, une méthode de mesure.<br>- Utiliser le matériel et les produits de manière adaptée en respectant des règles de sécurité.<br>- Effectuer des représentations graphiques à partir de données.<br>- Mener des calculs analytiques ou à l’aide d’un langage de programmation, effectuer des applications numériques.<br>- Conduire une analyse dimensionnelle. |
+| --- | --- |
+| Valider | - Exploiter des observations, des mesures en estimant les incertitudes.<br>- Confronter les résultats d’un modèle à des résultats expérimentaux, à des données figurant dans un document, à ses connaissances.<br>- Confirmer ou infirmer une hypothèse, une information.<br>- Analyser les résultats de manière critique.<br>- Repérer les points faibles d’une argumentation (contradiction, partialité, incomplétude, etc.).<br>- Proposer des améliorations de la démarche ou du modèle. |
+| Communiquer | - À l’écrit comme à l’oral : o présenter les étapes de sa démarche de manière synthétique, organisée et cohérente. o rédiger une synthèse, une analyse, une argumentation. o utiliser un vocabulaire scientifique précis et choisir des modes de représentation adaptés (schémas, graphes, cartes mentales, etc.).<br>- Écouter, confronter son point de vue. |
 
 Le niveau de maîtrise de ces compétences dépend de l'**autonomie et de l'initiative** requises dans les activités proposées aux étudiants sur les notions et capacités exigibles du programme.
 
@@ -113,7 +119,9 @@ Les notions et capacités identifiées ci-dessous couvrent les deux années de f
 
 Le recours à la simulation vise à illustrer, sur la base de mesures expérimentales, différents effets de la variabilité de la mesure d'une grandeur physique dans les cas des incertitudes-types composées et de la régression linéaire.
 
-[tbl-2.md](tbl-2.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+|  | Identifier les incertitudes liées, par exemple, à l’opérateur, à l’environnement, aux instruments ou à la méthode de mesure. Procéder à l’évaluation d’une incertitude-type par une approche statistique (évaluation de type A). Procéder à l’évaluation d’une incertitude-type par une autre approche que statistique (évaluation de type B). |
 
 5
 
@@ -122,7 +130,12 @@ http://www.enseignementsup-recherche.gouv.fr
 
 Physique-chimie TSI2
 
-[tbl-3.md](tbl-3.md)
+|  | Associer un intervalle de confiance à l’écart-type dans l’hypothèse d’une distribution suivant la loi normale. |
+| --- | --- |
+| Incertitudes-types composées. | Évaluer l’incertitude-type d’une grandeur s’exprimant en fonction d’autres grandeurs, dont les incertitudes-types sont connues, à l’aide d’une somme, d’une différence, d’un produit ou d’un quotient. Comparer entre elles les différentes contributions lors de l’évaluation d’une incertitude-type composée. Capacité numérique : simuler, à l’aide d’un langage de programmation ou d’un tableur, un processus aléatoire permettant de caractériser la variabilité de la valeur d’une grandeur composée. |
+| Écriture du résultat d’une mesure. | Écrire, avec un nombre adapté de chiffres significatifs, le résultat d’une mesure. |
+| Comparaison de deux valeurs ; écart normalisé. | Comparer deux valeurs dont les incertitudes-types sont connues à l’aide de leur écart normalisé. Analyser les causes d’une éventuelle incompatibilité entre le résultat d’une mesure et le résultat attendu par une modélisation. |
+| Régression linéaire. | Utiliser un logiciel de régression linéaire afin d’obtenir les valeurs des paramètres du modèle. Analyser les résultats obtenus à l’aide d’une procédure de validation : analyse graphique intégrant les barres d’incertitude ou analyse des écarts normalisés. Capacité numérique : simuler, à l’aide d’un langage de programmation ou d’un tableur, un processus aléatoire de variation des valeurs expérimentales de l’une des grandeurs – simulation Monte-Carlo – pour évaluer l’incertitude sur les paramètres du modèle. |
 
 ## 2. Mesures et capacités expérimentales
 
@@ -139,7 +152,22 @@ Physique-chimie TSI2
 
 Les activités expérimentales sur le thème de la chimie sont aussi l'occasion de consolider les savoir-faire de la classe de TSI1 en particulier dans le domaine des solutions aqueuses.
 
-[tbl-4.md](tbl-4.md)
+| Nature et méthodes | Capacités exigibles |
+| --- | --- |
+| 1. Mesures de temps et de fréquences |  |
+| Analyse spectrale | Mettre en évidence le phénomène de repliement du spectre provoqué par l’échantillonnage avec un oscilloscope numérique ou un système d’acquisition. Choisir les paramètres d’une acquisition numérique destinée à une analyse spectrale afin de respecter la condition de Nyquist-Shannon, tout en optimisant la résolution spectrale. |
+| 2. Électricité |  |
+| Montages utilisant un amplificateur linéaire intégré (ALI). | Identifier les limitations suivantes : saturation en tension, saturation en courant, vitesse de balayage, bande passante. Mettre en œuvre divers montages utilisant un ALI. |
+| Électronique numérique | Utiliser un convertisseur analogique-numérique et un convertisseur numérique-analogique lors d’un filtrage numérique. |
+| Onde électromagnétique | Mettre en œuvre un détecteur dans le domaine des ondes centimétriques. |
+| 3. Optique |  |
+| Analyse d’une lumière. | Identifier, à l’aide d’un polariseur, une onde polarisée rectilignement et déterminer sa direction de polarisation. Mesurer une longueur d'onde à l’aide d’un goniomètre équipé d'un réseau. |
+| Analyse d’une figure d'interférence. | Mettre en œuvre un photodétecteur en sortie d’un interféromètre. |
+| 4. Thermodynamique |  |
+| Conduction thermique. | Mettre en œuvre un dispositif de mesure de conductivité thermique le protocole étant donné. |
+| 5. Chimie |  |
+| Effectuer des bilans d’énergie. | Mettre en œuvre une technique de calorimétrie. |
+| Réaliser un dosage par titrage indirect. Méthodes expérimentales de suivi d’un titrage : pH-métrie, conductimétrie, indicateurs colorés de fin de titrage. | Identifier et exploiter la réaction support du titrage. Proposer ou justifier le protocole d’un titrage à l’aide de données fournies ou à rechercher. Mettre en œuvre un protocole expérimental correspondant à un titrage indirect. |
 
 ### 3. Prévention du risque au laboratoire de physique-chimie
 
@@ -152,7 +180,14 @@ http://www.enseignementsup-recherche.gouv.fr
 
 Physique-chimie TSI2
 
-[tbl-5.md](tbl-5.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| 1. Prévention des risques au laboratoire | Adopter une attitude responsable et adaptée au travail en laboratoire. Développer une attitude autonome dans la prévention des risques. |
+| - Risque chimique Règles de sécurité au laboratoire. Classes et catégories de danger. Pictogrammes de sécurité pour les produits chimiques. Mentions de danger (H) et conseils de prudence (P). Fiches de sécurité. | Relever les indications sur le risque associé au prélèvement, au mélange et au stockage des produits chimiques et adopter une attitude responsable lors de leur utilisation. |
+| - Risque électrique | Adopter une attitude responsable lors de l’utilisation d’appareils électriques. |
+| - Risque optique | Utiliser les sources laser et les diodes électroluminescentes de manière adaptée. |
+|  | Adopter une attitude responsable lors de manipulations de corps chauds ou de dispositifs engageant des hautes ou des basses pressions. |
+| 2. Prévention de l’impact environnemental Traitement et rejet des espèces chimiques. | Adapter le mode d’élimination d’une espèce chimique ou d’un mélange en fonction des informations recueillies sur la toxicité ou les risques. Sélectionner, parmi plusieurs modes opératoires, celui qui minimise les impacts environnementaux. |
 
 ## Contenus thématiques
 
@@ -211,7 +246,9 @@ On introduit également en classe de TSI2 des notions de base de mécanique des 
 
 La partie 1.1 « Éléments de statique des fluides dans un référentiel galiléen » introduit sur le contexte de la statique des fluides le principe du découpage d'un domaine physique (volume, surface) en éléments infinitésimaux et la sommation d'une grandeur extensive (force) pour ce découpage.
 
-[tbl-6.md](tbl-6.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Forces surfaciques, forces volumiques. Champ de pression. | Distinguer les forces de pression des forces de pesanteur. |
 
 9
 
@@ -220,11 +257,17 @@ http://www.enseignementsup-recherche.gouv.fr
 
 Physique-chimie TSI2
 
-[tbl-7.md](tbl-7.md)
+| Statique des fluides dans le champ de pesanteur uniforme. | Établir la relation entre la dérivée de la pression par rapport à une coordonnée verticale, la masse volumique et le champ de pesanteur. Établir l’évolution de la pression avec l’altitude dans le cas d’un fluide incompressible et dans le cas de l’atmosphère isotherme dans le cadre du modèle du gaz parfait. Comparer les variations de pression dans le cas de l’océan et de l’atmosphère. |
+| --- | --- |
 
 La partie 1.2 « Expression différentielle des principes de la thermodynamique » présente les principes de la thermodynamique sous forme différentielle. Dans le but d'unifier la présentation en physique et en chimie, les identités thermodynamiques sont introduites dans le cas d'un système de composition variable. Toute étude générale de la notion de potentiel thermodynamique est hors-programme.
 
-[tbl-8.md](tbl-8.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Échelle mésoscopique, transformation infinitésimale. | Découper un système en sous-systèmes élémentaires. Découper une transformation finie en une succession de transformations infinitésimales. |
+| Premier principe pour une transformation infinitésimale d’un système fermé. Deuxième principe pour une transformation infinitésimale d’un système fermé. | Appliquer les principes pour obtenir une équation différentielle relative au système considéré. |
+| Potentiel thermodynamique. Fonction enthalpie libre. | Justifier que l’enthalpie libre est un potentiel thermodynamique adapté à l’étude des transformations isothermes, isobares et spontanées. |
+| Identités thermodynamiques pour un système fermé de composition variable. Potentiel chimique. | Citer les expressions des différentielles de l’énergie interne, de l’enthalpie et de l’enthalpie libre. Définir la température thermodynamique, la pression thermodynamique et le potentiel chimique. Distinguer les éventuels caractères intensif ou extensif des variables utilisées. Écrire les principes et les identités thermodynamiques par unité de masse du système. Exprimer l’enthalpie libre d’un système chimique en fonction des potentiels chimiques. |
 
 L'étude 1.3 des « Diagrammes d'état des fluides réels purs » est l'occasion de réinvestir les notions de thermodynamique différentielle. On y exploite également des diagrammes de fluides réels afin d'habituer les étudiants à ne pas se limiter à des situations « idéales » (gaz parfait, etc.).
 
@@ -235,15 +278,26 @@ http://www.enseignementsup-recherche.gouv.fr
 
 Physique-chimie TSI2
 
-[tbl-9.md](tbl-9.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Enthalpie et entropie de changement d'état. | Citer l’ordre de grandeur de l’enthalpie massique de vaporisation de l’eau. Calculer l'énergie récupérable par transfert thermique lors d’une liquéfaction isobare. Relier l’entropie de changement d’état à l’enthalpie de changement d’état. |
+| Titre massique. | Utiliser la règle des moments. |
+| Diagrammes de Clapeyron, entropique et des frigoristes. | Représenter, pour le diagramme de Clapeyron, l'allure des courbes isothermes et isentropiques. Exploiter un diagramme fourni pour déterminer une grandeur physique. |
 
 La partie 1.4 « Description d'un fluide en écoulement stationnaire dans une conduite » introduit le point de vue eulérien pour l'étude des écoulements. Il s'agit de décrire simplement un écoulement en identifiant des tubes de courant sur lesquels des bilans peuvent ensuite être effectués.
 
-[tbl-10.md](tbl-10.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Grandeurs eulériennes. Régime stationnaire. | Décrire localement les propriétés thermodynamiques et mécaniques d’un fluide à l’aide des grandeurs intensives pertinentes. |
+| Lignes et tubes de courant. Débit massique. | Exprimer le débit massique en fonction de la vitesse d’écoulement. Exploiter la conservation du débit massique le long d’un tube de courant. |
+| Débit volumique. | Justifier l'intérêt d'utiliser le débit volumique pour l'étude d'un fluide incompressible en écoulement. |
 
 Dans la partie 1.5 « Énergétique des fluides en écoulement dans une conduite », on effectue des bilans énergétiques dans une conduite. On se place dans un premier temps dans le cadre de la dynamique des fluides parfaits. Toute utilisation de l'équation d'Euler ou de Navier-Stokes est exclue. La relation de Bernoulli est établie. Les pertes de charge dans les conduites sont étudiées. Enfin, les transferts thermiques sont pris en compte afin d'exprimer les principes de la thermodynamique pour un système en écoulement.
 
-[tbl-11.md](tbl-11.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Fluides parfaits. Fluides newtoniens : notion de viscosité. | Citer des ordres de grandeur de viscosité de gaz et de liquides (air, eau et lubrifiant). Exploiter les conditions aux limites du champ de vitesse d’un fluide dans une conduite. Relier qualitativement l’irréversibilité d’un écoulement à la viscosité. |
+| Relation de Bernoulli. | Définir un volume et une surface de contrôle. Établir et exploiter la relation de Bernoulli pour un fluide parfait, incompressible en écoulement stationnaire. |
 
 11
 
@@ -252,11 +306,19 @@ http://www.enseignementsup-recherche.gouv.fr
 
 Physique-chimie TSI2
 
-[tbl-12.md](tbl-12.md)
+| Perte de charge singulière et régulière. | Modifier la relation de Bernoulli en tenant compte d’un terme de dissipation d’énergie fourni. Mettre en évidence une perte de charge. |
+| --- | --- |
+| Travail indiqué massique d’une machine. Bilan d’énergie. | Relier la notion de travail indiqué massique à la présence de parties mobiles. Établir un bilan de puissance pour un circuit hydraulique ou pneumatique avec ou sans pompe. |
+| Premier et deuxième principes pour un écoulement stationnaire unidimensionnel d'un système à une entrée et une sortie. | Établir et utiliser les premier et deuxième principes formulés avec des grandeurs massiques. Identifier les termes à négliger en fonction du contexte étudié. Relier l'entropie massique créée aux causes d'irréversibilité. |
 
 La partie 1.6 « Thermodynamique industrielle » permet un approfondissement du cours de première année, par l'étude de cycles industriels. On se limite à des calculs dans le cadre du modèle du gaz parfait ou à l'utilisation des diagrammes d'état si le fluide est réel. Aucune connaissance relative à la technologie des installations ou aux différents types de cycles n'est exigible.
 
-[tbl-13.md](tbl-13.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Étude de quelques dispositifs d’une installation industrielle Compresseur et turbine calorifugés. | Établir et exploiter la variation d'enthalpie massique pour une transformation réversible. |
+| Échangeur thermique calorifugé. | Établir et exploiter la relation entre les puissances thermiques reçues par les deux écoulements. |
+| Détendeur calorifugé (laminage). | Établir et exploiter la nature isenthalpique de la transformation. |
+| Cycles industriels Moteurs, réfrigérateurs, pompes à chaleur. | Repérer, pour une machine dont les éléments constitutifs sont donnés, les sources thermiques, le sens des échanges thermiques et mécaniques. Relier le fonctionnement d’une machine au sens de parcours du cycle dans un diagramme thermodynamique. Exploiter des diagrammes et des tables thermodynamiques pour déterminer les grandeurs thermodynamiques intéressantes. Définir et exprimer le rendement, l'efficacité ou le coefficient de performance d’une machine. Citer des ordres de grandeur de puissances thermique et mécanique mises en jeu pour différentes tailles de dispositifs. |
 
 La partie 1.7 « Transfert d'énergie par conduction thermique à une dimension en coordonnées cartésiennes » aborde l'étude de la conduction thermique dans les solides. On se limite à l'étude de problèmes à une dimension en coordonnées cartésiennes.
 
@@ -267,7 +329,14 @@ http://www.enseignementsup-recherche.gouv.fr
 
 Physique-chimie TSI2
 
-[tbl-14.md](tbl-14.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Flux thermique. Vecteur densité de flux thermique. | Définir et algébriser le flux thermique échangée à travers une interface. |
+| Loi de Fourier. | Relier la non-uniformité de la température à l'existence d'un flux thermique et interpréter son sens. Utiliser la loi de Fourier. |
+| Bilan d’énergie. | Établir la relation entre la température et le vecteur densité de flux thermique. |
+| Équation de la diffusion thermique sans terme source. | Établir l'équation de la diffusion thermique. Interpréter qualitativement l'irréversibilité du phénomène. Relier le temps et la longueur caractéristiques d'un phénomène de diffusion au coefficient de diffusion par une analyse dimensionnelle. Capacité numérique : à l’aide d’un langage de programmation, résoudre l’équation de la diffusion thermique à une dimension par une méthode des différences finies dérivée de la méthode d’Euler explicite de résolution des équations différentielles ordinaires. |
+| Analogie électrique dans le cas du régime stationnaire. | Définir la résistance thermique. Exploiter l'analogie électrique lors d'un bilan thermique. |
+| Loi de Newton. | Exploiter la loi de Newton fournie pour prendre en compte les échanges conducto-convectifs. |
 
 ## 2. Électronique
 
@@ -293,11 +362,18 @@ Physique-chimie TSI2
 
 distorsions harmoniques traduisant un comportement non linéaire du système étudié. Les limitations associées aux courants de polarisation et la tension de décalage ne sont pas étudiées.
 
-[tbl-15.md](tbl-15.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Modèle de l’ALI parfait défini par des courants de polarisation nuls, une résistance de sortie nulle, une fonction de transfert du premier ordre en régime linéaire, une saturation de la tension de sortie. | Citer les hypothèses du modèle et les ordres de grandeur du gain différentiel statique et du temps de réponse. Distinguer les différents régimes de fonctionnement. |
+| Limites du modèle : vitesse limite de balayage, saturation de l’intensité du courant de sortie. | Détecter, dans un montage à ALI, les manifestations de la vitesse limite de balayage et de la saturation de l’intensité du courant de sortie. |
+| ALI idéal (parfait de gain infini) en régime linéaire. | Identifier la présence d’une rétroaction sur la borne inverseuse comme un indice de stabilité du régime linéaire. Établir la relation entrée-sortie des montages non inverseur et suiveur. Expliquer l’intérêt, pour garantir leur fonctionnement lors de mises en cascade, de réaliser des filtres de tension de forte impédance d’entrée et de faible impédance de sortie. |
+| ALI idéal en régime saturé. | Établir la relation entrée-sortie du comparateur simple. Associer, pour une entrée sinusoïdale, le caractère non-linéaire du système et la génération d’harmoniques en sortie. Établir le cycle d’un comparateur à hystérésis. |
 
 La partie 2.2 « Oscillateurs » s'intéresse à une étude non exhaustive des oscillateurs en électronique. Les exemples sont choisis à l'initiative du professeur et les calculs des fonctions de transfert des filtres ne constituent pas un objectif de formation. En travaux pratiques, on complète l'étude par une analyse spectrale des signaux.
 
-[tbl-16.md](tbl-16.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Oscillateur quasi-sinusoïdal réalisé en bouclant un filtre du deuxième ordre avec un amplificateur. | Exprimer les conditions théoriques (gain et fréquence) d’auto-oscillation sinusoïdale d’un système linéaire bouclé. Analyser, à partir de l’équation différentielle, l’inégalité que doit vérifier le gain de l’amplificateur afin d’assurer le démarrage des oscillations. Interpréter le rôle des non linéarités dans la stabilisation de l’amplitude des oscillations. Mettre en œuvre un oscillateur quasi-sinusoïdal et analyser les spectres des signaux générés. Capacité numérique : à l’aide d’un langage de programmation, simuler l’évolution temporelle d’un signal généré par un oscillateur. |
 
 14
 
@@ -307,7 +383,9 @@ http://www.enseignementsup-recherche.gouv.fr
 
 Physique-chimie TSI2
 
-[tbl-17.md](tbl-17.md)
+| Oscillateur de relaxation associant un intégrateur et un comparateur à hystérésis. | Décrire les différentes séquences de fonctionnement. Exprimer les conditions de basculement. Déterminer l’expression de la période. |
+| --- | --- |
+| Générateur de signaux non sinusoïdaux. | Mettre en œuvre un oscillateur de relaxation et analyser les spectres des signaux générés. |
 
 La partie 2.3 « Électronique numérique » est exclusivement étudiée de manière expérimentale et aborde la question du traitement numérique du signal dans le prolongement du programme de première année.
 
@@ -315,7 +393,11 @@ Le phénomène de repliement de spectre est expliqué qualitativement, l'objecti
 
 Afin de mettre en évidence d'autres effets associés à l'échantillonnage, on réalise de manière comparative un filtre analogique passe-bas et un filtre numérique remplissant la même fonction. Ce dernier est réalisé à l'aide d'une chaîne de traitement : CAN, algorithme numérique, CNA. On étudie expérimentalement l'influence de la fréquence d'échantillonnage.
 
-[tbl-18.md](tbl-18.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+|  | Mettre en évidence le phénomène de repliement de spectre dû à l’échantillonnage lors de l’utilisation d’un oscilloscope numérique ou d’une carte d’acquisition. |
+| Analyse spectrale numérique. | Choisir les paramètres (durée, nombre d’échantillons, fréquence d’échantillonnage) d’une d’acquisition numérique afin de respecter la condition de Nyquist-Shannon. |
+| Filtrage numérique. | Capacité numérique : réaliser, à l’aide d’un langage de programmation, un filtrage numérique passe-bas d’un signal issu d’une acquisition et mettre en évidence la limitation introduite par l’échantillonnage. |
 
 ### 3. Optique ondulatoire
 
@@ -337,11 +419,20 @@ Physique-chimie TSI2
 
 détectée mais on peut utiliser indifféremment les mots « intensité » ou « éclairement » sans chercher à les distinguer à ce niveau. L'intensité lumineuse est introduite comme une puissance par unité de surface. Le théorème de Malus est admis.
 
-[tbl-19.md](tbl-19.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Grandeur scalaire optique. | Utiliser une grandeur scalaire pour décrire un signal lumineux. |
+| Chemin optique. Déphasage dû à la propagation. Surfaces d’ondes. Théorème de Malus. Principe du retour inverse de la lumière. | Exprimer le retard de phase en un point (par rapport à un autre) en fonction de la durée de propagation ou du chemin optique. |
+| Onde plane, onde sphérique ; effet d’une lentille mince dans l’approximation de Gauss. | Associer une description de la formation des images en termes de rayon de lumière et en termes de surfaces d’onde. Utiliser la propriété énonçant que le chemin optique séparant deux points conjugués est indépendant du rayon de lumière choisi. |
+| Détecteurs. Intensité lumineuse. | Relier l’intensité lumineuse à la moyenne temporelle du carré de la grandeur scalaire optique. Citer l’ordre de grandeur du temps d'intégration de quelques capteurs optiques. |
 
 Dans la partie 3.2 « Superposition d'ondes lumineuses », la formule de Fresnel, admise en classe de première année, est démontrée. L'étude de la superposition de N ondes cohérentes ne doit pas donner lieu à des développements calculatoires.
 
-[tbl-20.md](tbl-20.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Superposition d’ondes incohérentes entre elles. | Justifier et exploiter l’additivité des intensités. |
+| Superposition de deux ondes cohérentes entre elles, formule de Fresnel. Facteur de contraste. | Vérifier que les principales conditions pour que le phénomène d'interférences apparaisse (égalité des pulsations et déphasage constant dans le temps) sont réunies. Établir et exploiter la formule de Fresnel. Associer un bon contraste à des intensités voisines. |
+| Superposition de N ondes cohérentes, de même amplitude et dont les phases sont en progression arithmétique. Réseau par transmission. | Établir l'expression de la différence de marche entre deux motifs consécutifs. Établir la relation fondamentale des réseaux liant la condition d'interférences constructives à la valeur de la différence de marche entre deux motifs consécutifs. Mettre en œuvre un spectroscope à réseau. |
 
 Dans la partie 3.3 « Exemple de dispositif interférentiel par division du front d'onde : trous d'Young », les trous d'Young permettent de confronter théorie et expérience. Les fentes d'Young peuvent être abordées mais de manière exclusivement expérimentale. Aucune connaissance sur un autre diviseur du front d'onde n'est exigible.
 
@@ -352,7 +443,10 @@ http://www.enseignementsup-recherche.gouv.fr
 
 Physique-chimie TSI2
 
-[tbl-21.md](tbl-21.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Trous d’Young ponctuels dans un milieu non dispersif : source à distance finie et observation à grande distance finie. Ordre d’interférences. | Exprimer et utiliser l’ordre d’interférences. Mettre en œuvre une expérience d'interférences : trous d'Young ou fentes d'Young. |
+| Variations de l’ordre d’interférences avec la position du point d’observation ; franges d’interférences. Interfrange. | Justifier la forme des franges observées. |
 
 #### 4. Électromagnétisme
 
@@ -374,7 +468,10 @@ L'accent est mis sur les propriétés intégrales du champ et sur le théorème 
 
 Des capacités sur la lecture des lignes de champ et des surfaces équipotentielles sont développées. Le condensateur plan est introduit mais l'étude des conducteurs en équilibre électrostatique ne relève pas du programme. Une approche énergétique est conduite dans le cas d'une charge ponctuelle placée dans un champ électrique extérieur.
 
-[tbl-22.md](tbl-22.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Loi de Coulomb. Champ électrostatique. | Exprimer le champ électrostatique créé par une charge ponctuelle. |
+| Distributions continues de charges volumique, surfacique, linéique. Principe de superposition. | Décomposer une distribution en des distributions plus simples dans le but de calculer un champ électrostatique par superposition. |
 
 17
 
@@ -383,7 +480,14 @@ http://www.enseignementsup-recherche.gouv.fr
 
 Physique-chimie TSI2
 
-[tbl-23.md](tbl-23.md)
+|  | Choisir un type de distribution continue adaptée à la situation modélisée. Justifier qualitativement le choix d’une modélisation d’une distribution de charges par une distribution infinie. Évaluer la charge totale d'une distribution continue dans des situations à géométrie simple. |
+| --- | --- |
+| Symétries et invariances du champ électrostatique. | Identifier les plans de symétrie et d'antisymétrie d'une distribution de charges. Identifier les invariances d'une distribution de charges. Exploiter les symétries et les invariances d'une distribution de charges pour caractériser le champ électrostatique créé. |
+| Circulation du champ électrostatique. Potentiel électrostatique. Gradient. | Relier le champ électrostatique au potentiel. Exprimer le potentiel créé par une charge ponctuelle. Calculer un champ électrostatique à partir du potentiel, l'expression de l'opérateur gradient étant fournie dans le cas des coordonnées sphériques et cylindriques. Exprimer une différence de potentiel comme une circulation du champ électrostatique. |
+| Flux du champ électrostatique. Théorème de Gauss. | Utiliser le théorème de Gauss pour déterminer le champ électrostatique créé par une distribution présentant un haut degré de symétrie. |
+| Systèmes modélisés par une sphère, un cylindre infini et un plan infini. | Établir les expressions des champs électrostatiques créés en tout point de l'espace par une sphère uniformément chargée en volume, par un cylindre infini uniformément chargé en volume et par un plan infini uniformément chargé en surface. Établir et exploiter le fait qu'à l'extérieur d'une distribution à symétrie sphérique, le champ électrostatique créé est le même que celui d'une charge ponctuelle concentrant la charge totale et placée au centre de la distribution. |
+| Condensateur plan modélisé par la superposition de deux distributions surfaciques infinies de charges opposées. | Établir l'expression de la capacité d'un condensateur plan dans le vide en négligeant les effets de bords. |
+| Lignes de champ, tubes de champ, surfaces équipotentielles. | Orienter les lignes de champ électrostatique créées par une distribution de charges. Représenter les surfaces équipotentielles connaissant les lignes de champ et inversement. Associer, en dehors des sources, les variations de l'intensité du champ électrostatique à la position relative des lignes de champ. Vérifier qu'une carte de lignes de champ est compatible avec les symétries et les invariances d'une distribution. Capacité numérique : à l’aide d’un langage de programmation, tracer quelques lignes de champ |
 
 18
 
@@ -392,13 +496,20 @@ http://www.enseignementsup-recherche.gouv.fr
 
 Physique-chimie TSI2
 
-[tbl-24.md](tbl-24.md)
+|  | et lignes équipotentielles pour une distribution donnée. |
+| --- | --- |
+| Énergie potentielle électrostatique d’une charge ponctuelle placée dans un champ électrostatique extérieur. | Établir et exploiter l’expression de l'énergie potentielle d'une charge ponctuelle placée dans un champ électrostatique extérieur. |
 
 L'étude de la magnétostatique menée dans la partie 4.2 « Magnétostatique » s'appuie le plus possible sur les différents aspects qualitatifs et quantitatifs vus en première année ; les étudiants sont donc déjà familiarisés avec le concept de champ magnétostatique.
 
 On aborde les propriétés intégrales du champ et on utilise le théorème d'Ampère pour des calculs dans des cas présentant un haut degré de symétrie.
 
-[tbl-25.md](tbl-25.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Vecteur densité de courant volumique. Intensité du courant. Distributions de courant électrique volumique et linéique. | Relier l’intensité du courant et le flux du vecteur densité de courant volumique. Justifier la modélisation d'une distribution de courant par une distribution filiforme. |
+| Symétries et invariances des distributions de courant. | Identifier les plans de symétrie et d'antisymétrie d'une distribution de courants. Identifier les invariances d'une distribution de courants. Exploiter les symétries et les invariances d'une distribution de courants pour prévoir des propriétés du champ magnétostatique créé. |
+| Propriétés de flux et de circulation. Théorème d’Ampère. | Identifier les situations pour lesquelles le champ magnétostatique peut être calculé simplement à l'aide du théorème d'Ampère. Choisir un contour, une surface et les orienter pour appliquer le théorème d’Ampère en vue de déterminer l’expression d’un champ magnétostatique créé par une distribution présentant un haut degré de symétrie. |
+| Modèles du fil rectiligne infini de section non nulle et du solénoïde infini. | Justifier le choix d’une modélisation d’une distribution de courants par une distribution infinie. Établir les expressions des champs magnétostatiques créés en tout point de l'espace par un fil rectiligne infini de section non nulle, parcouru par des courants uniformément répartis en volume, par un solénoïde infini en admettant que le champ est nul à l’extérieur. |
 
 19
 
@@ -407,17 +518,26 @@ http://www.enseignementsup-recherche.gouv.fr
 
 Physique-chimie TSI2
 
-[tbl-26.md](tbl-26.md)
+| Lignes de champ, tubes de champ. | Orienter les lignes de champ magnétostatique créées par une distribution de courants. Associer les variations de l'intensité du champ magnétostatique à l’évolution de la position relative des lignes de champ. Vérifier qu'une carte de lignes de champ est compatible avec les symétries et les invariances d'une distribution. |
+| --- | --- |
 
 Dans la partie 4.3 « Équations de Maxwell », une vision cohérente des lois de l'électromagnétisme est présentée. Elle constitue une première approche quantitative du phénomène de propagation et permet également de revenir qualitativement sur l'induction étudiée en classe de première année. Aucun modèle relatif à la loi d'Ohm locale n'est exigible.
 
-[tbl-27.md](tbl-27.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Principe de la conservation de la charge : formulation locale. | Établir l’équation locale de la conservation de la charge dans le cas à une dimension cartésienne. |
+| Équations de Maxwell : formulations locale et intégrale. | Citer, utiliser et interpréter les équations de Maxwell sous forme intégrale. Relier qualitativement le couplage spatiotemporel entre champ électrique et champ magnétique au phénomène de propagation. |
+| Équations de propagation des champs dans une région vide de charges et de courants. | Établir les équations de propagation à partir des équations de Maxwell. |
+| Cas des champs statiques : équations locales. | Établir les lois locales des champs statiques à partir des équations de Maxwell. |
 
 La partie 4.4 « Propagation », articulée autour des ondes électromagnétiques, est l'occasion d'illustrer l'efficacité du formalisme local des équations de Maxwell en insistant sur les aspects qualitatifs et sur la variété des applications qui en découlent. Quelques aspects énergétiques associés à la propagation d'une onde plane dans l'espace vide de charge et de courant sont abordés ; les échanges d'énergie entre la matière et le champ électromagnétique ne sont pas étudiés.
 
 La réflexion d'une onde électromagnétique sur un métal parfait et son confinement dans une cavité permettent aux étudiants d'aborder la notion d'onde stationnaire et de découvrir des savoir-faire spécifiques permettant leur étude efficace.
 
-[tbl-28.md](tbl-28.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+|  | Citer les solutions de l’équation de d’Alembert à une dimension cartésienne. Décrire la structure d’une onde plane et d’une onde plane progressive dans l’espace vide de charge et de courant. |
+| Densité volumique d’énergie électromagnétique, vecteur de Poynting et bilan d’énergie. | Citer et utiliser les expressions du vecteur de Poynting et de l’énergie électromagnétique volumique associés à un champ électromagnétique, en se limitant à des cas simples. Utiliser le flux du vecteur de Poynting à travers une surface orientée pour évaluer la puissance rayonnée pour une onde plane. |
 
 20
 
@@ -426,7 +546,12 @@ http://www.enseignementsup-recherche.gouv.fr
 
 Physique-chimie TSI2
 
-[tbl-29.md](tbl-29.md)
+|  | Effectuer un bilan d’énergie sous forme globale pour une onde plane dans l’espace vide de charge et de courant. |
+| --- | --- |
+| Onde plane progressive monochromatique. | Expliquer le caractère idéal du modèle de l’onde plane progressive monochromatique. Citer les domaines du spectre des ondes électromagnétiques et leur associer des applications. |
+| Exemple d'états de polarisation d’une onde plane progressive et monochromatique : polarisation rectiligne. Polariseurs rectilignes. | Identifier l'expression d'une onde plane polarisée rectilignement. Mettre en évidence une polarisation rectiligne. |
+| Réflexion sous incidence normale d’une onde plane, progressive et monochromatique polarisée rectilignement sur un plan conducteur parfait. Onde stationnaire. | Exploiter la nullité (admise) des champs dans un métal parfait. Établir l’expression de l’onde réfléchie en exploitant la relation de passage du champ électrique fournie. Caractériser une onde stationnaire. |
+| Applications aux cavités à une dimension cartésienne. Mode d’onde stationnaire. | Établir la condition de quantification des solutions. Mettre en œuvre un dispositif permettant d’étudier une onde électromagnétique dans le domaine des ondes centimétriques. |
 
 ## 5. Transformations chimiques de la matière
 
@@ -449,7 +574,14 @@ Enfin, l'étude de la modification d'un paramètre (pression, température ou co
 
 Les illustrations et applications sont choisies dans le domaine industriel, dans la vie courante et au niveau du laboratoire.
 
-[tbl-30.md](tbl-30.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Potentiel chimique dans les cas des modèles :<br>- des gaz parfaits ;<br>- d’un constituant en phase condensée pure ;<br>- des solutions infiniment diluées. | Exprimer et utiliser le potentiel chimique d’un constituant. Déterminer la variation d’enthalpie libre d’un système physico-chimique entre deux états d’équilibre thermodynamique. |
+| Grandeur de réaction. État standard. Enthalpie standard de réaction et entropie standard de réaction. Enthalpie standard de formation, état standard de référence d'un élément, entropie molaire standard absolue. Loi de Hess. | Relier entre elles les enthalpie, entropie et enthalpie libre de réaction. Déterminer l'enthalpie standard de réaction et l’entropie standard de réaction à l'aide de tables de données thermodynamiques. Associer le signe de l’enthalpie standard de réaction au caractère endothermique ou exothermique de la réaction. Justifier qualitativement ou prévoir le signe de l’entropie standard de réaction. |
+| Effets thermiques pour une transformation monobare : transfert thermique associé à une transformation physico-chimique monobare et monotherme ; variation de température associée à une transformation physico-chimique monobare et adiabatique. | Évaluer la température atteinte par un système siège d’une transformation physico-chimique supposée monobare et adiabatique. Déterminer une enthalpie standard de réaction. |
+| Critère d’évolution, critère d’équilibre dans le cas d’un système chimique dont l’évolution spontanée est modélisée par une seule réaction isotherme et isobare. | Relier l’enthalpie libre de réaction à la constante thermodynamique d’équilibre et au quotient réactionnel. Prévoir le sens d’évolution d’un système chimique à partir de l’enthalpie libre de réaction. |
+| Enthalpie libre standard de réaction. Relation de van ’t Hoff. | Déterminer la valeur de la constante thermodynamique d’équilibre à une température quelconque. Exploiter la relation de van ’t Hoff fournie dans le cadre de l’approximation d’Ellingham. Déterminer l’évolution de la valeur d’une constante thermodynamique d’équilibre en fonction de la température. |
+| Optimisation d’un procédé chimique : par modification de la valeur de la constante thermodynamique d’équilibre ; par modification de la valeur du quotient réactionnel. | Identifier les paramètres d’influence et leur contrôle pour optimiser une synthèse ou minimiser la formation d’un produit secondaire indésirable. Capacité numérique : tracer, à l’aide d’un langage de programmation, le taux d’avancement à l’équilibre en fonction de la température pour un système siège d’une transformation chimique modélisée par une seule réaction. |
 
 22
 
@@ -461,11 +593,18 @@ Physique-chimie TSI2
 
 La partie 5.2 « Étude thermodynamique des réactions d'oxydo-réduction » se fonde sur les acquis de première année relatifs à l'étude des réactions d'oxydo-réduction et des piles, ainsi que sur la partie de thermodynamique chimique de seconde année pour relier les grandeurs thermodynamiques aux potentiels et potentiels standard.
 
-[tbl-31.md](tbl-31.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Relation entre enthalpie libre de réaction et potentiels des couples mis en jeu dans une réaction d’oxydo-réduction. | Citer et exploiter la relation entre l’enthalpie libre de réaction et les potentiels des couples mis en jeu dans une réaction d’oxydo-réduction. |
+| Relation entre enthalpie libre standard de réaction et potentiels standard des couples impliqués. | Déterminer l’enthalpie libre standard d’une réaction d’oxydo-réduction à partir des potentiels standard des couples. Déterminer la valeur du potentiel standard d’un couple d’oxydo-réduction à partir de données thermodynamiques. |
+| Approche thermodynamique du fonctionnement d’une pile électrochimique. | Établir l’inégalité reliant la variation d’enthalpie libre et le travail électrique. Relier la tension à vide d’une pile électrochimique et l’enthalpie libre de la réaction modélisant son fonctionnement. Décrire et expliquer le fonctionnement d’une pile électrochimique à partir de données sur sa constitution et de tables de potentiels standard. Déterminer une constante thermodynamique par l’étude de piles. |
+| Stockage et conversion d’énergie chimique. | Étudier le fonctionnement d’une pile pour effectuer un bilan de matière. |
 
 Dans la partie 5.3 « diagrammes potentiel-pH », ceux-ci sont exploités pour prévoir ou interpréter thermodynamiquement des transformations chimiques. Leur construction et leur utilisation pour déterminer des constantes thermodynamiques ne constituent pas des objectifs de formation. La confrontation avec la réalité amène à aborder éventuellement des blocages cinétiques en lien avec l'évolution temporelle des systèmes étudiée en première année.
 
-[tbl-32.md](tbl-32.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Lecture et utilisation d’un diagramme potentiel-pH. Diagramme potentiel-pH de l’eau. | Identifier les différents domaines d’un diagramme potentiel-pH fourni associés à des espèces chimiques données. Prévoir une dismutation ou mediamutation en fonction du pH du milieu. Prévoir le caractère thermodynamiquement favorisé ou non d’une transformation par superposition de diagrammes. Prévoir la stabilité thermodynamique des espèces dans l’eau. Exploiter des diagrammes potentiel-pH pour expliquer les phénomènes de corrosion, de passivation et d’immunité. |
 
 23
 
@@ -474,7 +613,8 @@ http://www.enseignementsup-recherche.gouv.fr
 
 Physique-chimie TSI2
 
-[tbl-33.md](tbl-33.md)
+| Mettre en œuvre des réactions d’oxydoréduction en s’appuyant sur l’utilisation de diagrammes potentiel-pH. |
+| --- |
 
 ## Annexe 1 : matériel
 
@@ -503,7 +643,11 @@ Dans le thème « équations aux dérivées partielles », aucune méthode gén�
 
 Les capacités relatives à la notion de différentielle d'une fonction de plusieurs variables sont limitées à l'essentiel, elles sont mobilisées principalement dans les cours de thermodynamique et de chimie.
 
-[tbl-34.md](tbl-34.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| 1. Géométrie |  |
+| Systèmes de coordonnées. | Utiliser le système de coordonnées sphériques. |
+| 2. Analyse vectorielle |  |
 
 24
 
@@ -512,7 +656,15 @@ http://www.enseignementsup-recherche.gouv.fr
 
 Physique-chimie TSI2
 
-[tbl-35.md](tbl-35.md)
+| Gradient. | Citer le lien entre le gradient et la différentielle. Exprimer les composantes du gradient en coordonnées cartésiennes. Utiliser le fait que le gradient d’une fonction f est perpendiculaire aux surfaces iso-f et orienté dans le sens des valeurs de f croissantes. |
+| --- | --- |
+| Divergence. | Utiliser le théorème d’Ostrogradski fourni. Exprimer la divergence en coordonnées cartésiennes. |
+| Rotationnel. | Utiliser le théorème de Stokes fourni. Exprimer le rotationnel en coordonnées cartésiennes. |
+| Laplacien d'un champ scalaire. | Définir le laplacien à l’aide de la divergence et du gradient. Exprimer le laplacien en coordonnées cartésiennes. |
+| Laplacien d'un champ de vecteurs. | Exprimer le laplacien d’un champ de vecteurs en coordonnées cartésiennes. Utiliser la formule d’analyse vectorielle fournie : rot(rotA) = grad(divA) - ∆A. |
+| Exemples d’équations aux dérivées partielles : équation de diffusion, équation de d’Alembert. | Identifier une équation aux dérivées partielles connue. Transposer une solution connue dans un domaine de la physique à un autre domaine. Obtenir des solutions de forme donnée par substitution. Utiliser des conditions initiales et des conditions aux limites. |
+| 4. Calcul différentiel |  |
+| Différentielle d’une fonction de plusieurs variables. Dérivée partielle. Théorème de Schwarz. | Écrire l’expression de la différentielle en fonction des dérivées partielles. Identifier la valeur d’une dérivée partielle, l’expression de la différentielle étant donnée. Utiliser le théorème de Schwarz. |
 
 ### Annexe 3 : outils numériques
 
@@ -527,7 +679,10 @@ Physique-chimie TSI2
 
 Le tableau ci-dessous complète les outils numériques identifiés dans le programme de physique-chimie de première année de TSI.
 
-[tbl-36.md](tbl-36.md)
+| Outils numériques | Capacités exigibles |
+| --- | --- |
+| Représentation graphique d’un champ scalaire ou vectoriel. | Utiliser les fonctions de base (contour et streamplot) de la bibliothèque matplotlib (leurs spécifications étant fournies) pour représenter des lignes de niveau ou des lignes de champ. |
+| Équation de diffusion à une dimension. | Mettre en œuvre une méthode des différences finies explicite pour résoudre l’équation de diffusion à une dimension en régime variable. |
 
 26
 

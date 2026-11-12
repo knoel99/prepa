@@ -47,7 +47,37 @@ ECG 1
 
 # Table des matières
 
-[tbl-0.md](tbl-0.md)
+| INTRODUCTION | 4 |
+| --- | --- |
+| 1 Objectifs généraux de la formation | 4 |
+| 2 Compétences développées | 4 |
+| 3 Architecture des programmes | 5 |
+| ENSEIGNEMENT DE MATHÉMATIQUES DU PREMIER SEMESTRE | 7 |
+| I - Raisonnement et vocabulaire ensembliste | 7 |
+| 1 - Eléments de logique | 7 |
+| 2 - Raisonnement par récurrence | 7 |
+| 3 - Ensembles, applications | 8 |
+| a) Ensembles, parties d'un ensemble | 8 |
+| b) Applications | 8 |
+| II - Calcul matriciel et résolution de systèmes linéaires | 8 |
+| 1 - Systèmes linéaires | 9 |
+| 2 - Calcul matriciel | 9 |
+| a) Définitions | 9 |
+| b) Opérations matricielles | 9 |
+| III - Théorie des graphes | 10 |
+| IV - Suites de nombres réels | 10 |
+| 1 - Généralités sur les suites réelles | 11 |
+| 2 - Suites usuelles : formes explicites | 11 |
+| 3 - Convergence d'une suite réelle | 11 |
+| 4 - Comportement asymptotique des suites usuelles | 12 |
+| V - Fonctions réelles d'une variable réelle | 12 |
+| 1 - Compléments sur les fonctions usuelles | 12 |
+| a) Fonctions polynômes | 12 |
+| b) Fonction racine carrée, fonction inverse, fonctions puissances $x \longmapsto x^\alpha$ | 12 |
+| c) Fonction valeur absolue | 13 |
+| d) Fonction partie entière | 13 |
+| e) Fonctions logarithme et exponentielle | 13 |
+| 2 - Limite et continuité d'une fonction en un point | 13 |
 
 ©Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 
@@ -55,7 +85,40 @@ https://www.enseignementsup-recherche.gouv.fr/
 
 Voie EC, mathématiques appliquées de première année
 
-[tbl-1.md](tbl-1.md)
+| 3 - Étude globale des fonctions d'une variable sur un intervalle | 14 |
+| --- | --- |
+| 4 - Représentations de graphes des fonctions d'une variable sur un intervalle. Régionnements du plan | 14 |
+| VI - Probabilités et stastistiques | 15 |
+| 1 - Stastistiques univariées | 15 |
+| a) Généralités | 15 |
+| b) Etude d'une variable quantitative discrète | 15 |
+| 2 - Événements | 15 |
+| 3 - Coefficients binomiaux | 16 |
+| 4 - Probabilité | 16 |
+| 5 - Probabilité conditionnelle | 16 |
+| 6 - Indépendance en probabilité | 17 |
+| ENSEIGNEMENT DE MATHÉMATIQUES DU SECOND SEMESTRE | 17 |
+| I - L'espace $\mathbb{R}^n$, sous-espaces vectoriels et applications linéaires | 17 |
+| a) Espace $\mathbb{R}^n$ | 17 |
+| b) Sous-espaces vectoriels de $\mathbb{R}^n$ | 18 |
+| c) Applications linéaires de $\mathbb{R}^n$ dans $\mathbb{R}^m$. | 18 |
+| II - Calcul différentiel et intégral | 18 |
+| 1 - Calcul différentiel | 19 |
+| a) Dérivation | 19 |
+| b) Dérivées successives | 19 |
+| c) Convexité | 19 |
+| 2 - Représentations de graphes des fonctions d'une variable sur un intervalle | 20 |
+| 3 - Équations différentielles linéaires à coefficients constants. | 20 |
+| 4 - Intégration sur un segment | 21 |
+| a) Définition | 21 |
+| b) Propriétés de l'intégrale | 21 |
+| c) Techniques de calcul d'intégrales | 22 |
+| III - Étude élémentaire des séries | 22 |
+| 1 - Séries numériques à termes réels | 22 |
+| 2 - Séries numériques usuelles | 23 |
+| IV - Probabilités - Variables aléatoires réelles | 23 |
+| 1 - Espace probabilisé | 23 |
+| 2 - Généralités sur les variables aléatoires réelles | 24 |
 
 ©Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 
@@ -63,7 +126,31 @@ https://www.enseignementsup-recherche.gouv.fr/
 
 Voie EC, mathématiques appliquées de première année
 
-[tbl-2.md](tbl-2.md)
+| 3 - Variables aléatoires discrètes | 24 |
+| --- | --- |
+| a) Variable aléatoire discrète à valeurs dans $\mathbb{R}$ | 24 |
+| b) Moments d'une variable aléatoire discrète | 24 |
+| 4 - Lois usuelles | 25 |
+| a) Lois discrètes finies | 25 |
+| b) Lois discrètes infinies | 25 |
+| ENSEIGNEMENT ANNUEL D'INFORMATIQUE ET ALGORITHMIQUE | 26 |
+| I - Programme du premier semestre. | 26 |
+| 1 - Algorithmique des listes | 26 |
+| 2 - Statistiques descriptives et analyse de données. | 26 |
+| 3 - Approximation numérique | 27 |
+| II - Programme du deuxième semestre. | 27 |
+| 1 - Graphes finis, plus courts chemins | 27 |
+| 2 - Simulation de phénomènes aléatoires | 27 |
+| III - Annexe : Langage Python | 27 |
+| 1 - Types de base | 27 |
+| 2 - Structures de contrôle | 27 |
+| 3 - Listes | 28 |
+| 4 - Utilisation de modules, de bibliothèques | 28 |
+| a) Dans la bibliothèque numpy | 28 |
+| b) Dans la librairie numpy.linalg | 29 |
+| c) Dans la librairie numpy.random | 29 |
+| d) Dans la librairie matplotlib.pyplot | 29 |
+| e) Dans la librairie pandas | 29 |
 
 ©Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr/

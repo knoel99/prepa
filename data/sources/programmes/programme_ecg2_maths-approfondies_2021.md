@@ -21,15 +21,42 @@ ECG2
 
 # Table des matières
 
-[tbl-0.md](tbl-0.md)
+| **1 Objectifs généraux de la formation** | **3** |
+| --- | --- |
+| **2 Compétences développées** | **3** |
+| **3 Architecture des programmes** | **4** |
 
 ## ENSEIGNEMENT DE MATHÉMATIQUES DU TROISIÈME SEMESTRE 6
 
-[tbl-1.md](tbl-1.md)
-
-[tbl-2.md](tbl-2.md)
-
-[tbl-3.md](tbl-3.md)
+| **I - Algèbre linéaire et bilinéaire** | **6** |
+| --- | --- |
+| 1 - Compléments d'algèbre linéaire | 6 |
+| a) Somme directe de sous-espaces vectoriels | 6 |
+| b) Changement de base | 6 |
+| c) Trace | 6 |
+| 2 - Éléments propres des endomorphismes et des matrices carrées, réduction | 7 |
+| a) Vecteurs propres et espaces propres | 7 |
+| b) Recherche d'éléments propres | 7 |
+| c) Propriétés générales | 7 |
+| d) Réduction des endomorphismes et des matrices carrées | 7 |
+| 3 - Algèbre bilinéaire | 8 |
+| a) Produit scalaire | 8 |
+| b) Espaces euclidiens | 8 |
+| **II - Fonctions réelles définies sur $\mathbb{R}^n$** | **9** |
+| 1 - Introduction aux fonctions définies sur $\mathbb{R}^n$ | 9 |
+| 2 - Calcul différentiel | 10 |
+| a) Dérivées partielles, gradient | 10 |
+| b) Recherche d'extremum : condition d'ordre 1 | 11 |
+| **III - Compléments de probabilités ; couples et $n$-uplets de variables aléatoires réelles** | **11** |
+| 1 - Compléments sur les variables aléatoires réelles | 11 |
+| a) Généralités sur les variables aléatoires réelles | 11 |
+| b) Espérance et conditionnement pour les variables aléatoires discrètes | 12 |
+| 2 - Introduction aux variables aléatoires à densité | 12 |
+| a) Densités et fonction de répartition d'une variable aléatoire | 12 |
+| b) Espérance des variables aléatoires à densité | 13 |
+| 3 - Lois de variables aléatoires à densité usuelles | 13 |
+| 4 - Variance des variables aléatoires à densité | 14 |
+| 5 - $n$-uplets de variables aléatoires réelles ; généralisation des propriétés de l'espérance et de la variance | 14 |
 
 ©Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021 1
 https://www.enseignementsup-recherche.gouv.fr/
@@ -85,7 +112,12 @@ Voie EC, mathématiques approfondies de seconde année
 
 2
 
-[tbl-4.md](tbl-4.md)
+| **II - Liste des thèmes** | **26** |
+| --- | --- |
+| 1 - Statistiques descriptives bivariées | 26 |
+| 2 - Fonctions de plusieurs variables | 26 |
+| 3 - Simulation de lois | 26 |
+| 4 - Estimation ponctuelle et par intervalle de confiance | 27 |
 
 ## 1 Objectifs généraux de la formation
 

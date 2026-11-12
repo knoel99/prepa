@@ -22,7 +22,30 @@ Programme de mathématiques
 
 ## Table des matières
 
-[tbl-0.md](tbl-0.md)
+| Préambule | 2 |
+| --- | --- |
+| Objectifs de formation | 2 |
+| Description et prise en compte des compétences | 2 |
+| Unité de la formation scientifique | 3 |
+| Architecture et contenu du programme | 4 |
+| Organisation du texte | 4 |
+| **Programme** | **5** |
+| Compléments d'algèbre linéaire | 5 |
+| Déterminants | 6 |
+| Réduction des endomorphismes | 7 |
+| Intégration sur un intervalle quelconque | 8 |
+| Séries numériques | 9 |
+| Séries entières | 10 |
+| Espaces préhilbertiens réels, espaces euclidiens | 11 |
+| A - Structure préhilbertienne | 11 |
+| B - Isométries vectorielles d'un espace euclidien | 12 |
+| Équations différentielles linéaires | 13 |
+| Probabilités | 14 |
+| A - Probabilités sur un univers dénombrable | 14 |
+| B - Variables aléatoires discrètes | 15 |
+| Fonctions vectorielles et courbes paramétrées | 16 |
+| Séries de Fourier | 17 |
+| Fonctions de plusieurs variables | 18 |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -143,26 +166,34 @@ CAPACITÉS & COMMENTAIRES
 
 a) Sous-espaces vectoriels
 
-[tbl-1.md](tbl-1.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Hyperplan d'un espace vectoriel de dimension finie $n$, défini comme un sous-espace vectoriel de dimension $n-1$.<br>Équations d'un hyperplan. Caractérisation comme un sous-espace vectoriel admettant une droite comme supplémentaire. | |
 
 Interprétation géométrique en dimension 2 et 3.
 
 b) Projecteurs et symétries
 
-[tbl-2.md](tbl-2.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Projecteurs et symétries associés à deux sous-espaces vectoriels supplémentaires.<br>Expression de la matrice d'un projecteur et d'une symétrie dans une base adaptée aux supplémentaires permettant de les définir.<br>Caractérisation par les relations $p \circ p = p$ et $s \circ s = \mathrm{Id}_E$ et leur traduction matricielle. | |
 
 Déterminer les éléments caractéristiques d'un projecteur et d'une symétrie.
 
 c) Sous-espaces vectoriels stables
 
-[tbl-3.md](tbl-3.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Sous-espace vectoriel stable par un endomorphisme. Matrice dans une base adaptée. | |
 
 Les étudiants doivent savoir interpréter une forme matricielle par blocs en termes de sous-espace vectoriel stable, et inversement.
 On pourra notamment s'appuyer sur les exemples des projecteurs et des symétries.
 
 d) Matrices
 
-[tbl-4.md](tbl-4.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Matrices semblables.<br>Trace d'une matrice carrée.<br>Linéarité. $\mathrm{Tr}(AB) = \mathrm{Tr}(BA)$.<br>Deux matrices semblables ont même trace.<br>Trace d'un endomorphisme en dimension finie.<br>Matrice symétrique, antisymétrique.<br>Décomposition d'une matrice comme somme d'une matrice symétrique et d'une matrice antisymétrique.<br>Polynôme de matrice. | |
 
 \(\mathcal{S}_n(\mathbb{K})\) et \(\mathcal{A}_n(\mathbb{K})\) sont supplémentaires dans \(\mathcal{M}_n(\mathbb{K})\).
 
@@ -182,7 +213,17 @@ Les capacités attendues sont la connaissance et l'utilisation des propriétés 
 
 Dans toute cette partie, $\mathbb{K}$ désigne $\mathbb{R}$ ou $\mathbb{C}$.
 
-[tbl-5.md](tbl-5.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Déterminant d'une matrice carrée** | |
+| Il existe une unique application de $\mathcal{M}_n(\mathbb{K})$ dans $\mathbb{K}$, appelée déterminant, telle que :<br>(i) le déterminant est linéaire par rapport à chacune des colonnes;<br>(ii) l'échange de deux colonnes a pour effet de multiplier le déterminant par $-1$;<br>(iii) le déterminant de la matrice identité $I_n$ vaut 1. | Notation det.<br>La démonstration de ce théorème pour $n \geqslant 4$ et la notion générale de forme multilinéaire sont hors programme.<br>Interprétation géométrique de cette définition pour $n \in \{2,3\}$ par les notions d'aire et de volume algébriques. |
+| **b) Propriétés du déterminant** | |
+| Le déterminant d'une matrice ayant deux colonnes égales est nul.<br>Expression de $\det(\lambda A)$ pour $\lambda \in \mathbb{K}$ et $A \in \mathcal{M}_n(\mathbb{K})$.<br>Effet sur un déterminant des opérations élémentaires sur les colonnes.<br>Déterminant d'une matrice triangulaire.<br>Une matrice carrée est inversible si et seulement si son déterminant est non nul. | |
+| Déterminant d'un produit de matrices carrées.<br>Déterminant de l'inverse d'une matrice carrée. | Démonstration hors programme. |
+| Déterminant de la transposée d'une matrice carrée. | Démonstration hors programme.<br>Le déterminant vérifie les mêmes propriétés vis-à-vis des lignes que des colonnes. |
+| Développement par rapport à une colonne ou une ligne du déterminant d'une matrice. | Démonstration non exigible.<br>La notion de comatrice est hors programme. |
+| **c) Déterminant d'une famille de vecteurs, d'un endomorphisme** | |
+| Déterminant d'une famille de vecteurs dans une base.<br>Caractérisation des bases.<br>Déterminant d'un endomorphisme. Caractérisation des automorphismes. | La formule de changement de base pour un déterminant est hors programme.<br>Traduction sur le déterminant d'un endomorphisme des propriétés relatives au déterminant d'une matrice. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -208,7 +249,9 @@ CAPACITÉS & COMMENTAIRES
 
 a) Éléments propres et polynôme caractéristique
 
-[tbl-6.md](tbl-6.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Valeur propre, vecteur propre, sous-espace propre d'un endomorphisme $f$ en dimension finie.<br>Spectre.<br>Une somme finie de sous-espaces propres associés à des valeurs propres distinctes est directe.<br>Le polynôme caractéristique d'un endomorphisme est défini par la fonction polynomiale | |
 
 \[
 x \mapsto \chi_ {f} (x) = \det (x \mathrm{id} _ {E} - f).
@@ -242,7 +285,9 @@ Lien entre éléments propres d'un endomorphisme et ceux de sa matrice dans une 
 
 b) Endomorphismes et matrices diagonalisables
 
-[tbl-7.md](tbl-7.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Un endomorphisme d'un espace vectoriel de dimension finie est dit diagonalisable s'il existe une base dans laquelle sa matrice est diagonale.<br>Un endomorphisme d'un espace vectoriel de dimension finie est diagonalisable si et seulement si la somme de ses sous-espaces propres est égale à $E$.<br>Un endomorphisme d'un espace vectoriel de dimension finie est diagonalisable si et seulement si son polynôme caractéristique est scindé et si l'ordre de multiplicité de chaque valeur propre est égal à la dimension du sous-espace propre associé.<br>Un endomorphisme d'un espace vectoriel de dimension $n$ ayant $n$ valeurs propres distinctes est diagonalisable.<br>Une matrice carrée est dite diagonalisable si elle est semblable à une matrice diagonale. | |
 
 Interprétation : existence d'une base de vecteurs propres.
 
@@ -408,7 +453,13 @@ Mathématiques TPC2
 
 9/19
 
-[tbl-8.md](tbl-8.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Séries de Riemann. | Les étudiants doivent savoir comparer une série à termes positifs à une série de Riemann. |
+| **c) Séries absolument convergentes** | |
+| Convergence absolue d'une série à termes réels ou complexes.<br>La convergence absolue implique la convergence.<br>Pour une série absolument convergente $\sum u_n$, $\left\lvert \sum_{n=0}^{+\infty} u_n \right\rvert \leqslant \sum_{n=0}^{+\infty} \lvert u_n \rvert$. | Démonstration non exigible. La notion de semi-convergence est hors programme. |
+| **d) Séries alternées** | |
+| Théorème des séries alternées : si la suite réelle $(u_n)$ converge en décroissant vers 0, alors $\sum (-1)^n u_n$ converge. | |
 
 #### Séries entières
 
@@ -420,7 +471,13 @@ Les séries entières considérées sont à coefficients réels ou complexes. La
 
 La théorie des séries entières sera appliquée à la recherche de solutions d'équations différentielles linéaires.
 
-[tbl-9.md](tbl-9.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Convergence d'une série entière** | |
+| Série entière d'une variable réelle ou complexe.<br>Lemme d'Abel : étant donné un nombre réel $r > 0$, tel que la suite $(a_n r^n)_{n \in \mathbb{N}}$ soit bornée, alors, pour tout nombre complexe $z$ tel que $\lvert z \rvert < r$, la série $\sum a_n z^n$ est absolument convergente. | |
+| Rayon de convergence défini comme borne supérieure dans $\mathbb{R} \cup \{+\infty\}$ de l'ensemble des réels $r \geqslant 0$ tels que la suite $(a_n r^n)_{n \in \mathbb{N}}$ est bornée. | Si le rayon de convergence $R$ est un réel strictement positif, alors pour $\lvert z \rvert < R$, la série $\sum a_n z^n$ converge absolument, et pour $\lvert z \rvert > R$, la série $\sum a_n z^n$ diverge grossièrement. |
+| Disque ouvert de convergence, intervalle ouvert de convergence.<br>Si $\lvert a_n \rvert \leqslant \lvert b_n \rvert$ à partir d'un certain rang, alors le rayon de convergence de la série entière $\sum_{n \geqslant n_0} a_n z^n$ est supérieur ou égal à celui de $\sum_{n \geqslant n_0} b_n z^n$.<br>Si $\lvert a_n \rvert \underset{n \to +\infty}{\sim} \lvert b_n \rvert$, alors le rayon de convergence de la série entière $\sum a_n z^n$ est égal à celui de $\sum b_n z^n$.<br>Application de la règle de d'Alembert pour les séries numériques au calcul du rayon. | Toute étude systématique de la convergence sur le cercle de convergence est exclue. |
+| Les séries entières $\sum a_n z^n$ et $\sum n a_n z^n$ ont le même rayon de convergence. | Démonstration hors programme. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021 http://www.enseignementsup-recherche.gouv.fr
 
@@ -547,7 +604,16 @@ Les étudiants doivent aussi savoir déterminer le projeté orthogonal  \( p_{F}
 
 B - Isométries vectorielles d'un espace euclidien
 
-[tbl-10.md](tbl-10.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Isométries vectorielles d'un espace euclidien** | |
+| Un endomorphisme d'un espace euclidien est une isométrie vectorielle s'il conserve la norme.<br>Caractérisations par la conservation du produit scalaire, par l'image d'une base orthonormée. | L'étude des formes quadratiques est hors programme. |
+| Symétrie orthogonale par rapport à un sous-espace vectoriel. Réflexion. | On s'appuie sur des figures. |
+| Groupe orthogonal d'un espace euclidien $E$. | Notation $\mathrm{O}(E)$.<br>On vérifie ici les propriétés conférant à $\mathrm{O}(E)$ une structure de groupe, mais la définition axiomatique des groupes est hors programme. |
+| Si un sous-espace vectoriel est stable par une isométrie vectorielle, son orthogonal est stable par cette isométrie. | |
+| **b) Matrices orthogonales** | |
+| Une matrice $A$ de $\mathcal{M}_n(\mathbb{R})$ est dite orthogonale si $A^\top A = I_n$.<br>Groupe orthogonal d'ordre $n$.<br>Si $\mathcal{B}_0$ est une base orthonormée de $E$, une base $\mathcal{B}$ de $E$ est orthonormée si et seulement si la matrice de passage de $\mathcal{B}_0$ à $\mathcal{B}$ est orthogonale.<br>Si $\mathcal{B}_0$ est une base orthonormée de $E$ et $u$ un endomorphisme de $E$, alors $u$ est une isométrie vectorielle de $E$ si et seulement si $\mathrm{Mat}_{\mathcal{B}_0}(u)$ est orthogonale.<br>Déterminant d'une matrice orthogonale, d'une isométrie vectorielle.<br>Isométrie vectorielle directe, indirecte. | Traduction sur les colonnes ou les lignes de $A$.<br>Notations $\mathrm{O}_n(\mathbb{R}), \mathrm{O}(n)$.<br>Application à l'orientation d'un espace euclidien et à la notion de base orthonormée directe. |
+| Groupe spécial orthogonal. | Notations $\mathrm{SO}_n(\mathbb{R}), \mathrm{SO}(n)$ et $\mathrm{SO}(E)$. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -653,7 +719,13 @@ Mathématiques TPC2
 
 13/19
 
-[tbl-11.md](tbl-11.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Résolution complète par abaissement de l'ordre dans le cas où une solution de l'équation homogène ne s'annulant pas est connue. | On donne toute indication utile. |
+| Exemples de résolution d'équations différentielles par changement de variable. | On donne toute indication utile. |
+| **c) Systèmes différentiels linéaires homogènes à coefficients constants** | |
+| Écriture sous la forme $X' = AX$ où $A$ est une matrice carrée réelle ou complexe à coefficients constants.<br>Existence et unicité de la solution d'un problème de Cauchy.<br>Réécriture d'une équation scalaire d'ordre $n$ sous la forme d'un système différentiel d'ordre 1. | Pratique guidée de la résolution dans le cas où la matrice $A$ est diagonalisable.<br>Démonstration hors programme. |
+| Cas particulier des équations différentielles linéaires d'ordre 2 homogènes à coefficients constants. | Lien avec la forme des solutions d'une équation scalaire d'ordre 2 étudiée en première année. |
 
 ### Probabilités
 
@@ -661,7 +733,11 @@ Mathématiques TPC2
 
 On aborde dans cette sous-section l'étude des probabilités sur un univers dénombrable afin de modéliser les processus stochastiques à temps discret. Les résultats démontrés en première année dans le cadre d'un univers fini sont étendus sans démonstration. La construction d'espaces probabilisés modélisant notamment une suite d'expériences aléatoires indépendantes est hors de portée à ce niveau. On se limite au cas où l'ensemble des événements est l'ensemble des parties de Ω. La notion de tribu est hors programme.
 
-[tbl-12.md](tbl-12.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Espace probabilisé dénombrable** | |
+| Ensemble fini.<br>Un ensemble est dit dénombrable s'il est en bijection avec $\mathbb{N}$. | Un ensemble fini ou dénombrable peut être décrit en extension sous la forme $\{x_n \mid n \in \mathbb{N}\}$.<br>Dénombrabilité de $\mathbb{N}$, de $\mathbb{Z}$.<br>On signale que les intervalles ne sont pas dénombrables.<br>Toute autre connaissance sur la dénombrabilité est hors programme. |
+| Expérience aléatoire, événement.<br>Suite infinie d'événements, union et intersection.<br>Système complet d'événements.<br>On appelle probabilité sur un univers $\Omega$ toute application $P$ de $\mathcal{P}(\Omega)$ dans $[0,1]$ vérifiant $P(\Omega) = 1$ et, pour toute suite $(A_n)_{n \in \mathbb{N}}$ d'événements deux à deux incompatibles : $P\left(\bigcup_{n \in \mathbb{N}} A_n\right) = \sum_{n=0}^{+\infty} P(A_n)$. | Extension des définitions vues en première année.<br>Les étudiants doivent faire le lien entre point de vue probabiliste et point de vue ensembliste. |
 
 #### b) Indépendance et conditionnement
 
@@ -840,7 +916,12 @@ CAPACITÉS & COMMENTAIRES
 
 b) Courbes paramétrées
 
-[tbl-13.md](tbl-13.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Courbe paramétrée. Tangente en un point. | La tangente en un point est définie comme la limite des sécantes. |
+| Demi-tangente à droite ou à gauche en un point. | Une demi-tangente en un point est définie comme la limite à droite ou à gauche des sécantes. |
+| Caractérisation de la tangente à partir du premier vecteur dérivé non nul.<br>Cas particulier d'un point régulier.<br>Point stationnaire : point ordinaire, d'inflexion et de rebroussement. | L'étude locale en un point où tous les vecteurs dérivés successifs sont nuls est hors programme.<br>Interprétation cinématique. |
+| Position relative locale de la courbe par rapport à sa tangente.<br>Exemples de constructions de courbes planes. | Les étudiants doivent savoir utiliser les développements limités de chacune des composantes.<br>Les étudiants doivent savoir exploiter les propriétés des fonctions (parité, périodicité...) afin de restreindre l'ensemble d'étude.<br>L'étude du comportement asymptotique d'une courbe paramétrée est hors programme. |
 
 ### Séries de Fourier
 
@@ -852,7 +933,9 @@ L'étude des séries de Fourier est présentée dans le cadre des fonctions T-p�
 
 a) Fonctions définies par morceaux
 
-[tbl-14.md](tbl-14.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Une fonction à valeurs réelles définie sur un segment $[a,b]$ est dite continue par morceaux (respectivement de classe $\mathcal{C}^1$ par morceaux) sur $[a,b]$ s'il existe une subdivision $a = a_0 < a_1 < \cdots < a_n = b$ telle que la restriction de $f$ à chaque intervalle $]a_i, a_{i+1}[$ soit prolongeable en une fonction continue (respectivement de classe $\mathcal{C}^1$) sur $[a_i, a_{i+1}]$.<br>Une fonction à valeurs réelles $T$-périodique est dite continue par morceaux sur $\mathbb{R}$ (respectivement de classe $\mathcal{C}^1$ par morceaux sur $\mathbb{R}$) si elle est continue par morceaux (respectivement de classe $\mathcal{C}^1$ par morceaux) sur une période.<br>Espace vectoriel des fonctions à valeurs réelles, $T$-périodiques et continues par morceaux sur $\mathbb{R}$ (respectivement de classe $\mathcal{C}^1$ par morceaux sur $\mathbb{R}$).<br>Intégrale sur une période d'une fonction $T$-périodique et continue par morceaux. | |
 
 Interprétation graphique.
 
@@ -862,7 +945,9 @@ Extension rapide de la définition et des propriétés de l'intégrale au cas de
 
 b) Coefficients et séries de Fourier
 
-[tbl-15.md](tbl-15.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Coefficients de Fourier trigonométriques d'une fonction $f$ continue par morceaux, $T$-périodique.<br>Cas des fonctions paires, impaires. | |
 
 Notation  \( a_{k}(f) \)  et  \( b_{k}(f) \)  ou, plus simplement,  \( a_{k} \)  et  \( b_{k} \) . Le coefficient  \( a_{0} \)  est défini comme la valeur moyenne sur une période.
 

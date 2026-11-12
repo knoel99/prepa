@@ -25,8 +25,6 @@ Informatique - TB
 
 # Table des matières
 
-[tbl-0.md](tbl-0.md)
-
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr
 
@@ -100,7 +98,14 @@ Le tableau ci-dessous présente les thèmes qui sont abordés lors de ces séanc
 
 Aucune connaissance relative aux modules éventuellement rencontrés lors de ces séances n'est exigible des étudiants.
 
-[tbl-1.md](tbl-1.md)
+| Thèmes | Exemples d’activité. Commentaires. |
+| --- | --- |
+| Algorithmes élémentaires opérant par boucles simples. | Calculs de sommes et produits. Calculs des termes d’une suite récurrente (ordre 1, ordre supérieur), liste des termes, chaînes de caractères. |
+| Algorithme opérant par boucles dans un tableau unidimensionnel. | Recherche d’un élément. Recherche du maximum, du second maximum. Manipulations élémentaires d’un tableau unidimensionnel (indexation, extraction, etc.). |
+| Lecture et écriture dans un fichier texte. |  |
+| Utilisation de modules, de biblio-thèques. | Représentation graphique (histogrammes, etc.). |
+| Algorithmes opérant par boucles imbriquées. | Recherche d’un facteur (ou d’un mot) dans un texte. Recherche des deux valeurs les plus proches dans un tableau. Manipulations élémentaires des tableaux à deux dimensions (indexation et extraction, etc.). Tableaux de pixels et images. Obtention d’une image en niveaux de gris, image miroir, négatif. Algorithmes de rotation, de réduc-tion ou d’agrandissement. Modification d’une image par convo-lution : flou, détection de contour, etc. 0n pourra utiliser la bibliothèque « PIL ». |
+| Recherche dichotomique. | Recherche de valeurs approchées d’une racine d’une équation algébrique. Recherche dichotomique dans un tableau trié. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr
@@ -116,13 +121,22 @@ On approfondit, via les leçons et travaux pratiques, le travail entrepris au pr
 
 Même si on ne parle pas de preuve d'algorithme, on insistera sur l'importance des tests dans la mise au point des programmes.
 
-[tbl-2.md](tbl-2.md)
+| Notions | Exemples d’activité. Commentaires. |
+| --- | --- |
+| Identifiants et valeurs. Objets mutables et non mutables, portée d’un identi-fiant, effets de bord. | On mettra en évidence le phénomène d’aliasing et son impact dans le cas d’objets mutables (listes). |
+| Dictionnaires, clés et valeurs. Usage des dictionnaires en programmation Python. Syntaxe pour l’écriture des dictionnaires. Parcours d’un dictionnaire. | Nombre d’éléments distincts dans une liste, construction d’un index. |
 
 ### 2.2 Bases de données
 
 On se limite volontairement à une description applicative des bases de données en langage SQL. Il s'agit de permettre d'interroger une base présentant des données à travers plusieurs relations.
 
-[tbl-3.md](tbl-3.md)
+| Notions | Exemples d’activité. Commentaires. |
+| --- | --- |
+| Vocabulaire des bases de données : tables ou relations, attributs ou colonnes, domaine, schéma de tables, en-registrements ou lignes, types de données. | On présente ces concepts à travers de nombreux exemples. On s’en tient à une notion sommaire de domaine : entier, flottant, chaîne ; aucune considération quant aux types des moteurs SQL n’est au programme. Aucune notion relative à la représentation des dates n’est au programme ; en tant que de besoin on s’appuie sur des types numériques ou chaîne pour lesquels la relation d’ordre coïn-cide avec l’écoulement du temps. Toute notion relative aux colla-tions est hors programme ; en tant que de besoin on se place dans l’hypothèse que la relation d’ordre correspond à l’ordre lexicogra-phique usuel. NULL est hors programme. |
+| Clé primaire, clé étrangère | On se limite au cas où une clé primaire est associée à un unique attribut. |
+| Requêtes SELECT avec simple clause WHERE (sélection), projection, renom-mage AS. Utilisation des mots-clés DISTINCT et ORDER BY. | Les opérateurs au programme sont +, -, *, / (on passe outre les subtilités liées à la division entière ou flottante), =, <>, <, <=, >, >=, AND, OR, NOT. D’autres mots-clés comme OFFSET et LIMIT pour-ront être utilisés mais leur maîtrise n’est pas au programme. |
+| Jointures JOIN JOIN ON . 1 2 𝑛 𝑇 𝑇 … 𝑇 | On présente les jointures en lien avec la notion de relations entre tables. On se limite aux équi-jointures : est une conjonction d’égalités. |
+| Agré𝜙gation avec les fonctions MIN, MAX, SUM, AVG et COUNT, y compris avec GROUP BY. | Pour la mise en œuvre des agrégats, on 𝜙s’en tient à la norme SQL99. Les requêtes imbriquées ne sont pas au programme. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 
@@ -146,7 +160,11 @@ Il s'agit de définir le modèle des graphes, leurs représentations et leurs ma
 
 On s'efforce de mettre en avant des applications importantes et si possibles modernes : réseau de transport, graphe du web, réseaux sociaux, bio-informatique. On précise autant que possible la taille typique de tels graphes.
 
-[tbl-4.md](tbl-4.md)
+| Notions | Exemples d’activité. Commentaires. |
+| --- | --- |
+| Vocabulaire des graphes. Graphe orienté, graphe non orienté. Sommet (ou nœud) ; arc, arête. Boucle. Chemin d’un sommet à un autre. Connexité dans les graphes non orientés. Matrice d’adjacence. Graphe . | On présente l’implémentation des graphes à l’aide de listes d’adjacence (rassemblées par exemple dans une liste ou dans un dictionnaire). On n’évoque ni multi-arcs ni multi-arêtes. |
+| Pondération d’un graphe. Étiquettes des arcs𝐺ou=d(e𝑆s, 𝐴ar)êtes d’un graphe. | On motive l’ajout d’information à un graphe par des exemples concrets. |
+| Parcours d’un graphe. Parcours en largeur. | La file, utilisée pour le parcours en largeur, sera représentée par une liste. On pourra évoquer le problème de cette représentation naïve en terme d’efficacité mais aucune connaissance sur d’autres représentations plus performantes n’est au programme. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 
@@ -171,7 +189,13 @@ Aucune connaissance relative aux modules éventuellement rencontrés lors de ces
 
 #### 3.1 Méthodes numériques
 
-[tbl-5.md](tbl-5.md)
+| Thèmes | Exemples d’activités. Commentaires |
+| --- | --- |
+| Méthode des rectangles. | Comparaison avec d’autres méthodes : méthode de Newton, méthode des trapèzes. |
+| Simulation de variables aléatoires sui-vant des lois usuelles : Bernoulli, binomiale, uniforme. Estimation d’une probabilité, estimation de l’espérance et de la variance. | Simulation d’expériences et de variables aléatoires. Simulation d’une variable aléatoire à l’aide de sa fonction de répartition. |
+| Méthode du pivot de Gauss. | Résolution d’un système linéaire. Une version sans recherche de pivot peut être proposée en premier puis une recherche de pivot partiel peut être programmée. On pourra mettre en évidence l’impact de la taille du système sur le temps de calcul. La programmation sans aide n’est pas un attendu du programme. |
+| Simulation d’une variable aléatoire de loi géométrique à l’aide de la loi de Bernoulli. Estimation de l’espérance, de la loi d’une variable aléatoire à partir de simulation. | On pourra simuler des variables aléatoires à l’aide de la loi uniforme et de la réciproque de la fonction de répartition : cas dis-cret et continu. Exemples de la loi de Poisson, de la loi exponen-tielle et de la loi normale. Exemples de chaînes de Markov. Fonction de répartition empirique. |
+| Simulation d’une variable aléatoire sui-vant une loi de Poisson à l’aide d’une loi binomiale. Intervalle de confiance pour le paramètre d’une loi de Bernoulli. | Illustration du théorème central limite. La notion théorique d’intervalle de confiance n’est pas au programme. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr
@@ -181,7 +205,11 @@ Informatique de TB
 
 ### 3.2 Approfondissements des concepts informatiques
 
-[tbl-6.md](tbl-6.md)
+| Thèmes | Exemples d’activités. Commentaires |
+| --- | --- |
+| Tris | Algorithmes naïfs : tri par insertion, par sélection. Tri par comptage. 0n pourra faire le lien entre le tri par comptage et la recherche des effectifs d’apparition dans une liste. |
+| Révisions et approfondissements sur les graphes. | Algorithme de Dijkstra. Parcours en profondeur. Plus court chemin dans un graphe pondéré. L’objectif est de reprendre la structure de graphe à travers des approfondissements. |
+| Révisions et approfondissements sur les bases de données : révision sur les jointures et agrégations | A partir d’une base de données comprenant 3 ou 4 tables ou relations, on approfondit la notion de jointure interne en lien avec la notion d’associations entre entités. Pour la notion d’agrégation, on présente quelques exemples de requêtes imbriquées. On marque la différence entre WHERE et HAVING sur des exemples. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr

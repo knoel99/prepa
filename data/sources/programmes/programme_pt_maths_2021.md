@@ -26,7 +26,34 @@ Programme de mathématiques
 
 ## Table des matières
 
-[tbl-0.md](tbl-0.md)
+| **Préambule** | **2** |
+| --- | --- |
+| Objectifs de formation | 2 |
+| Description et prise en compte des compétences | 2 |
+| Unité de la formation scientifique | 3 |
+| Architecture et contenu du programme | 4 |
+| Organisation du texte | 5 |
+| **Programme** | **6** |
+| Algèbre linéaire | 6 |
+| A - Compléments d'algèbre linéaire | 6 |
+| B - Déterminants | 7 |
+| C - Réduction des endomorphismes et des matrices carrées | 8 |
+| Espaces préhilbertiens et euclidiens | 9 |
+| A - Structure préhilbertienne | 9 |
+| B - Isométries d'un espace euclidien | 10 |
+| Fonctions vectorielles d'une variable réelle et courbes paramétrées | 11 |
+| Séries numériques | 13 |
+| Séries entières | 13 |
+| Intégration sur un intervalle quelconque | 15 |
+| Variables aléatoires discrètes | 17 |
+| A - Probabilités, variables aléatoires discrètes et lois usuelles | 17 |
+| B - Espérance et variance | 19 |
+| Équations différentielles et calcul différentiel | 21 |
+| A - Équations différentielles scalaires d'ordre 2 | 21 |
+| B - Fonctions de deux ou trois variables | 21 |
+| Courbes et surfaces | 23 |
+| A - Courbes implicites du plan | 23 |
+| B - Surfaces | 24 |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -226,7 +253,20 @@ Mathématiques PT
 
 Le déterminant est présenté dans sa version matricielle. L'interprétation géométrique en termes d'aire et de volume algébrique est faite via le produit mixte défini en première année. Les capacités attendues sont la connaissance et l'utilisation des propriétés du déterminant permettant un calcul simple via des opérations élémentaires. Tout excès de technicité est exclu et l'outil informatique est utilisé dès que le calcul s'avère trop lourd. Le vocabulaire des formes multilinéaires alternées, le groupe symétrique et les formules de Cramer sont hors programme.
 
-[tbl-1.md](tbl-1.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Déterminant d'une matrice carrée** | |
+| Il existe une unique application $\det : \mathcal{M}_n(\mathbb{K}) \to \mathbb{K}$ vérifiant les trois propriétés suivantes :<br>*i.* $\det$ est linéaire par rapport à chacune des colonnes de sa variable ;<br>*ii.* $\det$ est antisymétrique par rapport aux colonnes de sa variable ;<br>*iii.* $\det(I_n) = 1$. | La démonstration de ce théorème pour $n \geqslant 4$ et la notion générale de forme multilinéaire sont hors programme.<br>Pour $n \in \{2, 3\}$, on fait le lien avec le produit mixte de deux ou trois vecteurs. |
+| **b) Propriétés du déterminant** | |
+| Le déterminant d'une matrice ayant deux colonnes égales est nul.<br>Expression de $\det(\lambda A)$ pour $\lambda \in \mathbb{K}$ et $A \in \mathcal{M}_n(\mathbb{K})$. | |
+| Effet sur un déterminant des opérations élémentaires en colonnes.<br>Déterminant d'une matrice triangulaire. | Les étudiants doivent savoir calculer un déterminant par opérations élémentaires sur les colonnes. |
+| Une matrice carrée est inversible si et seulement si son déterminant est non nul. | Le déterminant d'une matrice carrée est nul si et seulement si la famille de ses colonnes est liée. |
+| Déterminant d'un produit de matrices carrées.<br>Déterminant de l'inverse. | La démonstration est hors programme. |
+| Déterminant de la transposée. | La démonstration est hors programme.<br>Le déterminant vérifie les mêmes propriétés vis-à-vis des lignes que des colonnes. |
+| Développement par rapport à une colonne ou une ligne du déterminant d'une matrice. | La démonstration n'est pas exigible.<br>La notion de comatrice est hors programme. |
+| **c) Déterminant d'une famille de vecteurs, d'un endomorphisme** | |
+| Déterminant d'une famille de vecteurs dans une base. Caractérisation des bases. | La formule de changement de base pour un déterminant est hors programme. |
+| Déterminant d'un endomorphisme. Caractérisation des automorphismes. | Traduction sur le déterminant d'un endomorphisme des propriétés relatives au déterminant d'une matrice. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -246,19 +286,33 @@ CAPACITÉS & COMMENTAIRES
 
 a) Éléments propres d'un endomorphisme, d'une matrice carrée
 
-[tbl-2.md](tbl-2.md)
+| Droite stable par un endomorphisme. | |
+| --- | --- |
+| Valeur propre, vecteur propre (non nul), sous-espace propre d'un endomorphisme en dimension quelconque. | Équation aux éléments propres $f(x) = \lambda x$. |
+| Spectre d'un endomorphisme en dimension finie. | Notation $\mathrm{Sp}(f)$. |
+| La somme d'une famille finie de sous-espaces propres d'un endomorphisme est directe. | Toute famille de vecteurs propres associés à des valeurs propres distinctes est libre. |
+| Valeur propre, vecteur propre, sous-espace propre et spectre d'une matrice carrée. | Équation aux éléments propres $AX = \lambda X$.<br>Notation $\mathrm{Sp}(A)$. |
 
 b) Polynôme caractéristique
 
-[tbl-3.md](tbl-3.md)
+| Pour $A \in \mathcal{M}_n(\mathbb{K})$, la fonction $x \mapsto \det(x I_n - A)$ est polynomiale, unitaire, de degré $n$. | La démonstration n'est pas exigible pour $n \geqslant 4$. |
+| --- | --- |
+| Polynôme caractéristique d'une matrice carrée, d'un endomorphisme d'un espace vectoriel de dimension finie.<br>Les valeurs propres d'un endomorphisme de dimension finie sont les racines de son polynôme caractéristique. | Notations $\chi_A$, $\chi_f$. |
+| Multiplicité d'une valeur propre. Majoration de la dimension d'un sous-espace propre par la multiplicité. | Deux matrices semblables ont le même polynôme caractéristique, donc les mêmes valeurs propres avec mêmes multiplicités. |
 
 c) Endomorphismes et matrices diagonalisables
 
-[tbl-4.md](tbl-4.md)
+| Un endomorphisme d'un espace vectoriel de dimension finie est dit diagonalisable s'il existe une base dans laquelle sa matrice est diagonale. | Interprétation : existence d'une base de vecteurs propres.<br>Cas des projecteurs, des symétries. |
+| --- | --- |
+| Une matrice carrée est dite diagonalisable si elle est semblable à une matrice diagonale. | Interprétation en termes d'endomorphisme.<br>Calcul des puissances d'une matrice diagonalisable.<br>Dans la pratique des cas numériques, on se limite à $n = 2$ ou $n = 3$. |
+| Un endomorphisme d'un espace vectoriel $E$ de dimension finie est diagonalisable si et seulement si la somme de ses sous-espaces propres est égale à $E$, si et seulement si la somme des dimensions de ses sous-espaces propres est égale à la dimension de $E$.<br>Un endomorphisme est diagonalisable si et seulement si son polynôme caractéristique est scindé sur $\mathbb{K}$ et si, pour toute valeur propre, la dimension du sous-espace propre associé est égale à sa multiplicité. | |
+| Un endomorphisme d'un espace vectoriel de dimension $n$ ayant $n$ valeurs propres distinctes est diagonalisable. | Cas où $\chi_f$ est scindé à racines simples.<br>Traduction matricielle des résultats précédents relatifs aux endomorphismes. |
 
 d) Endomorphismes et matrices trigonalisables
 
-[tbl-5.md](tbl-5.md)
+| Un endomorphisme d'un espace vectoriel de dimension finie est dit trigonalisable s'il existe une base dans laquelle sa matrice est triangulaire.<br>Une matrice carrée est dite trigonalisable si elle est semblable à une matrice triangulaire. | |
+| --- | --- |
+| Un endomorphisme est trigonalisable si et seulement si son polynôme caractéristique est scindé. | La démonstration est hors programme.<br>Traduction matricielle. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 
@@ -284,7 +338,22 @@ Expressions du déterminant et de la trace d'un endomorphisme trigonalisable, d'
 
 En première année, la notion de produit scalaire a été étudiée d'un point de vue géométrique en dimensions 2 et 3. L'objectif de cette section, qu'il est essentiel d'illustrer par de nombreuses figures, est de la généraliser, afin d'exploiter l'intuition acquise en petite dimension pour résoudre des problèmes posés dans un contexte plus abstrait.
 
-[tbl-6.md](tbl-6.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Produit scalaire** | |
+| Produit scalaire.<br>Espace préhilbertien, espace euclidien. | Notations $\langle x, y \rangle$, $(x \mid y)$, $x \cdot y$. |
+| Produit scalaire canonique sur $\mathbb{R}^n$. | Expression $X^{\top} Y$. |
+| Produit scalaire $\langle f, g \rangle = \displaystyle\int_a^b fg$ sur $\mathcal{C}\left([a, b], \mathbb{R}\right)$. | Exemples de produits scalaires intégraux sur $\mathbb{R}[X]$ et $\mathcal{C}\left([a, b], \mathbb{R}\right)$. |
+| **b) Norme associée à un produit scalaire** | |
+| Norme associée à un produit scalaire, distance.<br>Inégalité de Cauchy-Schwarz, cas d'égalité.<br>Inégalité triangulaire, cas d'égalité. | |
+| Identité remarquable $\Vert x + y \Vert^2 = \Vert x \Vert^2 + \Vert y \Vert^2 + 2 \langle x, y \rangle$. | Formule de polarisation associée. |
+| **c) Orthogonalité en dimension quelconque** | |
+| Vecteurs orthogonaux, sous-espaces orthogonaux.<br>Orthogonal d'un sous espace vectoriel. | Notation $F^{\perp}$. |
+| Famille orthogonale, orthonormée (ou orthonormale).<br>Toute famille orthogonale (finie) de vecteurs non nuls est libre.<br>Théorème de Pythagore.<br>Algorithme d'orthonormalisation de Gram-Schmidt. | |
+| **d) Bases orthonormées** | |
+| Existence de bases orthonormées dans un espace euclidien.<br>Coordonnées d'un vecteur dans une base orthonormée.<br>Expressions du produit scalaire et de la norme dans une base orthonormée. | |
+| **e) Projection orthogonale sur un sous-espace de dimension finie** | |
+| Si $F$ est un sous-espace vectoriel de dimension finie d'un espace préhilbertien, alors $F$ et $F^{\perp}$ sont supplémentaires.<br>Projection orthogonale sur $F$. Expression du projeté orthogonal d'un vecteur $x$ dans une base orthonormée de $F$. | En dimension finie : dimension de $F^{\perp}$, vecteur normal à un hyperplan.<br>Les étudiants doivent savoir déterminer le projeté orthogonal $p_F(x)$ en calculant son expression dans une base orthonormée de $F$ ou en résolvant un système linéaire traduisant l'orthogonalité de $x - p_F(x)$ aux vecteurs d'une famille génératrice de $F$. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 
@@ -385,7 +454,13 @@ Mathématiques PT
 
 10/25
 
-[tbl-7.md](tbl-7.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Réduction en base orthonormée d'une isométrie vectorielle directe d'un espace euclidien de dimension 3. | Les étudiants doivent savoir déterminer l'axe et l'angle de la rotation. |
+| **e) Matrices symétriques réelles** | |
+| Matrice symétrique réelle. | Notation $\mathcal{S}_n(\mathbb{R})$. La notion d'endomorphisme symétrique est hors programme. |
+| Les sous-espaces propres d'une matrice symétrique réelle sont deux à deux orthogonaux. | |
+| Théorème spectral : pour toute matrice symétrique réelle $A$, il existe une matrice orthogonale $P$ et une matrice diagonale réelle $D$ telles que $A = PDP^{-1}$). | $A$ est dite orthogonalement diagonalisable.<br>La démonstration est hors programme. |
 
 ### Fonctions vectorielles d'une variable réelle et courbes paramétrées
 
@@ -394,14 +469,43 @@ Sur des exemples, l'étude d'une courbe paramétrée peut être amenée par la d
 Dans l'étude des propriétés métriques d'une courbe paramétrée, les problèmes de régularité que l'on peut rencontrer dans les calculs n'ont pas à être soulevés et ils n'ont pas l'importance de l'interprétation géométrique que l'on peut obtenir. L'étude des propriétés métriques d'une courbe paramétrée et celle de l'enveloppe d'une famille de droites privilégient la vision géométrique plutôt que le recours à l'application de formules.
 L'étude des courbes définies par une équation polaire est hors programme.
 
-[tbl-8.md](tbl-8.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Fonctions vectorielles à valeurs dans $\mathbb{R}^n$ ($n = 2$ ou $3$)** | |
+| Limite en un point. Continuité en un point. Continuité globale. | Caractérisation par les fonctions coordonnées. |
+| Vecteur dérivé en un point. | Caractérisation par les fonctions coordonnées.<br>Interprétation cinématique. |
+| Fonction dérivée. | |
+| Dérivée d'une combinaison linéaire, d'une composée, d'un produit. | La dérivée du produit s'applique au produit d'une fonction numérique par une fonction vectorielle, au produit scalaire de deux fonctions vectorielles et au produit vectoriel de deux fonctions à valeurs dans $\mathbb{R}^3$. |
+| Fonction de classe $\mathcal{C}^k$. | |
+| Dérivées successives d'une combinaison linéaire, d'un produit (formule de Leibniz). | La formule du produit s'applique au produit d'une fonction numérique par une fonction vectorielle. |
+| Formule de Taylor-Young. | La démonstration est hors programme. |
+| Développement limité d'une fonction de classe $\mathcal{C}^k$ au voisinage d'un point. | Les calculs sont faits à l'aide des fonctions coordonnées. |
+| **b) Courbes paramétrées du plan et de l'espace** | |
+| Courbe paramétrée par une fonction de classe $\mathcal{C}^1$ à valeurs dans $\mathbb{R}^2$ ou $\mathbb{R}^3$. | Notation $t \mapsto M(t)$. |
+| Tangente en un point $M(t_0)$. | Sous réserve d'existence, la tangente est dirigée par $\lim\limits_{t \to t_0} \vec{v}(t)$ avec $\vec{v}(t)$ un vecteur unitaire dirigeant la corde $[M(t_0)M(t)]$. |
+| Point régulier, courbe régulière. | |
+| Vecteur tangent en un point régulier. | Détermination d'une équation ou d'un paramétrage de la tangente. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021 http://www.enseignementsup-recherche.gouv.fr
 
 Mathématiques PT
 11/25
 
-[tbl-9.md](tbl-9.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Orientation d'une courbe. | L'orientation d'une courbe régulière peut se faire par le choix d'un vecteur unitaire dirigeant la tangente ou par celui d'un sens de parcours de la courbe. |
+| **c) Étude des courbes paramétrées du plan** | |
+| Étude locale en un point régulier ou stationnaire, tangente et position relative. Définition géométrique des points d'inflexion et de rebroussement. | Les étudiants doivent savoir utiliser des développements limités pour les études locales. |
+| Branches infinies. | Asymptotes, branches paraboliques.<br>Les étudiants doivent savoir utiliser des développements asymptotiques pour étudier les branches infinies. |
+| Support d'une courbe paramétrée. | Construction à partir de tableaux de variations. |
+| **d) Propriétés métriques d'une courbe plane** | |
+| Longueur d'une courbe paramétrée régulière.<br>Abscisse curviligne, paramétrage par une abscisse curviligne pour une courbe régulière.<br>Repère de Frenet $(M, \vec{T}, \vec{N})$, normale. | Définition par la formule intégrale. |
+| Courbure en un point régulier, formules de Frenet. | La courbure est définie par $\dfrac{\mathrm{d}\vec{T}}{\mathrm{d}s} = \gamma \vec{N}$.<br>Interprétation géométrique du signe de la courbure.<br>La formule donnant la courbure à partir du déterminant de la vitesse et de l'accélération est hors programme. |
+| Expression $\vec{T}(t) = \cos(\alpha(t))\vec{\imath} + \sin(\alpha(t))\vec{\jmath}$. | Les problèmes liés à la régularité de $\alpha$ ne sont pas un attendu du programme. |
+| Expression de la courbure $\gamma = \dfrac{\mathrm{d}\alpha}{\mathrm{d}s}$. | On interprète géométriquement la valeur de $\lvert \gamma \rvert$ sans démonstration formelle. |
+| Point birégulier d'une courbe de classe $\mathcal{C}^2$.<br>Rayon de courbure en un point birégulier. Centre de courbure. Cercle de courbure.<br>Développée d'une courbe birégulière : ensemble des centres de courbure. | On interprète géométriquement le rayon et le cercle de courbure sans démonstration formelle. |
+| **e) Enveloppe d'une famille de droites** | |
+| Enveloppe d'une famille de droites données par une représentation paramétrique $t \mapsto A(t) + \lambda \vec{u}(t)$ où $A$ et $\vec{u}$ sont de classe $\mathcal{C}^1$ : on cherche une fonction $\lambda$ de classe $\mathcal{C}^1$ telle que $t \mapsto A(t) + \lambda(t)\vec{u}(t)$ paramètre une courbe dont la tangente au point courant est dirigée par $\vec{u}(t)$.<br>Caractérisation de la développée comme enveloppe des normales. | L'objectif est de privilégier une vision géométrique de la notion d'enveloppe et du procédé permettant de l'obtenir. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -413,7 +517,16 @@ Mathématiques PT
 
 Cette partie étend l'étude des séries à termes positifs vue en première année à celle des séries à termes réels et complexes. L'étude de séries semi-convergentes est limitée aux exemples fournis par le théorème des séries alternées.
 
-[tbl-10.md](tbl-10.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Compléments sur les séries à termes réels** | |
+| Technique de comparaison série-intégrale. | Les étudiants doivent savoir utiliser la comparaison série-intégrale pour établir des convergences et des divergences de séries, estimer des sommes partielles de séries divergentes dans le cas d'une fonction monotone. |
+| Théorème des séries alternées : si la suite réelle $(u_n)_{n \geqslant 0}$ converge en décroissant vers 0, $\sum (-1)^n u_n$ converge. | Encadrement de la somme. |
+| **b) Séries absolument convergentes à termes réels ou complexes** | |
+| Convergence absolue de la série numérique $\sum u_n$.<br>Une série numérique absolument convergente est convergente. | Le critère de Cauchy est hors programme.<br>Somme d'une série absolument convergente. |
+| Pour $(u_n)$ et $(v_n)$ deux suites complexes :<br>– si $\lvert u_n \rvert \leqslant \lvert v_n \rvert$ à partir d'un certain rang, la convergence absolue de $\sum v_n$ implique celle de $\sum u_n$ ;<br>– si $u_n = O(v_n)$, la convergence absolue de $\sum v_n$ implique celle de $\sum u_n$ ;<br>– si $u_n \sim v_n$, la convergence absolue de $\sum v_n$ équivaut à celle de $\sum u_n$. | Le résultat s'applique en particulier lorsque $u_n = o(v_n)$. |
+| Règle de d'Alembert. | |
+| Produit de Cauchy de deux séries absolument convergentes. | La démonstration n'est pas exigible. |
 
 # Séries entières
 
@@ -425,7 +538,11 @@ Les objectifs de cette section sont les suivants :
 
 Les séries entières trouveront un cadre d'application dans la notion de fonction génératrice en probabilités et au détour d'exemples de résolutions d'équations différentielles linéaires.
 
-[tbl-11.md](tbl-11.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Généralités** | |
+| Série entière de variable réelle, de variable complexe.<br>Lemme d'Abel : si la suite $\left(a_n z_0^n\right)$ est bornée alors, pour tout nombre complexe $z$ tel que $\lvert z \rvert < \lvert z_0 \rvert$, la série $\sum a_n z^n$ est absolument convergente. | |
+| Rayon de convergence $R$ défini comme la borne supérieure dans $\mathbb{R} \cup \{+\infty\}$ de l'ensemble des réels positifs $r$ tels que la suite $(a_n r^n)$ est bornée.<br>Disque ouvert de convergence.<br>Intervalle ouvert de convergence. | La série $\sum a_n z^n$ converge absolument si $\lvert z \rvert < R$, et elle diverge grossièrement si $\lvert z \rvert > R$. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -525,17 +642,15 @@ CAPACITÉS & COMMENTAIRES
 
 a) Intégrale généralisée sur un intervalle de la forme \([a, +\infty[\)
 
-[tbl-12.md](tbl-12.md)
-
-[tbl-13.md](tbl-13.md)
+| Pour $f$ continue de $[a, +\infty[$ dans $\mathbb{K}$, l'intégrale $\displaystyle\int_a^{+\infty} f$ est dite convergente si $\displaystyle\int_a^x f$ a une limite finie lorsque $x$ tend vers $+\infty$.<br>Si $f$ est positive sur $[a, +\infty[$, alors $\displaystyle\int_a^{+\infty} f(t)\,\mathrm{d}t$ converge si et seulement si $x \mapsto \displaystyle\int_a^x f(t)\,\mathrm{d}t$ est majorée.<br>Si $f$ et $g$ sont deux fonctions continues sur $[a, +\infty[$ telles que $0 \leqslant f \leqslant g$, la convergence de $\displaystyle\int_a^{+\infty} g$ implique celle de $\displaystyle\int_a^{+\infty} f$. | Notations $\displaystyle\int_a^{+\infty} f$, $\displaystyle\int_a^{+\infty} f(t)\,\mathrm{d}t$.<br>Intégrale convergente (resp. divergente) en $+\infty$. |
+| --- | --- |
 
 b) Intégrales généralisées sur un intervalle quelconque
 
-[tbl-14.md](tbl-14.md)
-
-[tbl-15.md](tbl-15.md)
-
-[tbl-16.md](tbl-16.md)
+| Adaptation du paragraphe précédent aux fonctions continues définies sur un intervalle semi-ouvert ou ouvert de $\mathbb{R}$.<br>Propriétés des intégrales généralisées : linéarité, positivité, croissance, relation de Chasles. | Notations $\displaystyle\int_a^b f$, $\displaystyle\int_a^b f(t)\,\mathrm{d}t$.<br>Intégrale convergente (resp. divergente) en $b$, en $a$. |
+| --- | --- |
+| Intégration par parties sur un intervalle quelconque : $\displaystyle\int_a^b f(t) g'(t)\,\mathrm{d}t = \left[fg\right]_a^b - \int_a^b f'(t) g(t)\,\mathrm{d}t$. | La démonstration n'est pas exigible.<br>L'existence des limites finies du produit $fg$ aux bornes de l'intervalle assure que les intégrales de $fg'$ et $f'g$ sont de même nature.<br>Pour les applications pratiques, on ne demande pas de rappeler les hypothèses de régularité. |
+| Changement de variable : étant données une fonction $f$ continue sur $]a, b[$ et une fonction $\varphi : ]\alpha, \beta[ \to ]a, b[$ bijective, strictement croissante et de classe $\mathcal{C}^1$, les intégrales $\displaystyle\int_a^b f(t)\,\mathrm{d}t$ et $\displaystyle\int_{\alpha}^{\beta} f\left(\varphi(u)\right) \varphi'(u)\,\mathrm{d}u$ sont de même nature et égales en cas de convergence. | La démonstration n'est pas exigible.<br>Adaptation au cas où $\varphi$ est strictement décroissante.<br>On applique ce résultat sans vérifier les hypothèses dans les cas de changements de variable usuels. |
 
 #### c) Intégrales absolument convergentes et fonctions intégrables
 
@@ -543,7 +658,8 @@ Intégrale absolument convergente.
 
 Une fonction f est dite intégrable sur I si elle est continue sur I et son intégrale sur I est absolument convergente.
 
-[tbl-17.md](tbl-17.md)
+| | Notations $\displaystyle\int_I f$, $\displaystyle\int_I f(t)\,\mathrm{d}t$.<br>On utilise indifféremment les expressions « $f$ est intégrable sur $I$ » et « l'intégrale $\displaystyle\int_I f$ converge absolument ».<br>Fonction intégrable en $b$ (resp. en $a$) si $I = [a, b[$ (resp. $I = ]a, b]$). |
+| --- | --- |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -694,7 +810,10 @@ CAPACITÉS & COMMENTAIRES
 
 b) Univers, événements, variables aléatoires discrètes
 
-[tbl-18.md](tbl-18.md)
+| Univers $\Omega$, tribu $\mathcal{A}$. | On se limite à la définition et à la stabilité par les opérations ensemblistes finies ou dénombrables.<br>Traduction de la réalisation des événements $\displaystyle\bigcup_{n=0}^{+\infty} A_n$ et $\displaystyle\bigcap_{n=0}^{+\infty} A_n$ à l'aide des quantificateurs $\exists$ et $\forall$. |
+| --- | --- |
+| Événements. | Généralisation du vocabulaire relatif aux événements introduit en première année. |
+| Une variable aléatoire discrète $X$ est une application définie sur $\Omega$, telle que $X(\Omega)$ est au plus dénombrable et, pour tout $x \in X(\Omega)$, $X^{-1}(\{x\})$ est un événement. | L'univers $\Omega$ n'est en général pas explicité.<br>Notations $(X = x)$, $\{X = x\}$, $(X \in A)$.<br>Notation $(X \geqslant x)$ (et analogues) lorsque $X$ est à valeurs réelles. |
 
 #### c) Probabilité
 
@@ -768,11 +887,29 @@ Mathématiques PT
 
 18/25
 
-[tbl-19.md](tbl-19.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Variable de Poisson de paramètre $\lambda > 0$ : $\forall k \in \mathbb{N},\ P(X = k) = \mathrm{e}^{-\lambda} \dfrac{\lambda^k}{k!}$. | Notation $X \sim \mathcal{P}(\lambda)$.<br>Interprétation de la loi de Poisson comme la loi des événements rares. |
+| Couple de variables aléatoires discrètes. | Un couple de variables aléatoires est une variable aléatoire à valeurs dans un produit.<br>Notation $P(X = x, Y = y)$. |
+| Loi conjointe, lois marginales.<br>Loi conditionnelle d'une variable aléatoire $X$ sachant un événement $A$. | Extension aux $n$-uplets de variables aléatoires. |
+| **f) Événements indépendants** | |
+| Indépendance de deux événements. | Si $P(B) > 0$, l'indépendance de $A$ et $B$ équivaut à $P(A \mid B) = P(A)$. |
+| Indépendance d'une famille finie d'événements. | L'indépendance deux à deux n'entraîne pas l'indépendance. |
+| Si $A$ et $B$ sont indépendants, $A$ et $\overline{B}$ le sont aussi. | Extension au cas de $n$ événements. |
+| **g) Variables aléatoires indépendantes** | |
+| Deux variables aléatoires discrètes $X$ et $Y$ définies sur $\Omega$ sont indépendantes si, pour tout $A \subset X(\Omega)$ et $B \subset Y(\Omega)$, les événements $(X \in A)$ et $(Y \in B)$ sont indépendants. | Notation $X \perp\!\!\!\perp Y$.<br>De façon équivalente, la distribution de probabilités de $(X, Y)$ est donnée par : $P(X = x, Y = y) = P(X = x) P(Y = y)$.<br>Extension au cas de $n$ variables aléatoires. |
+| Suites de variables aléatoires indépendantes, suites i.i.d. | On ne soulève aucune difficulté quant à l'existence d'un espace probabilisé portant une telle suite.<br>Modélisation du jeu de pile ou face infini : suite i.i.d. de variables de Bernoulli. |
+| Fonctions de variables indépendantes : si $X \perp\!\!\!\perp Y$, alors $f(X) \perp\!\!\!\perp g(Y)$. | Extension au cas de plus de deux variables aléatoires. |
+| Lemme des coalitions :<br>si les variables aléatoires $X_1, \ldots, X_n$ sont indépendantes, les variables aléatoires $f(X_1, \ldots, X_m)$ et $g(X_{m+1}, \ldots, X_n)$ le sont aussi. | Extension au cas de plus de deux coalitions. |
 
 # B - Espérance et variance
 
-[tbl-20.md](tbl-20.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Espérance d'une variable aléatoire discrète réelle** | |
+| Variable aléatoire $X$ à valeurs réelles d'espérance finie, espérance de $X$. | La variable aléatoire $X$ à valeurs dans $\{x_n \mid n \in \mathbb{N}\}$ est d'espérance finie si la série $\sum x_n P(X = x_n)$ est absolument convergente. Dans ce cas, la somme de cette série est l'espérance de $X$.<br>Variable aléatoire centrée. |
+| Pour $X$ variable aléatoire à valeurs dans $\mathbb{N}$, égalité : $\mathrm{E}(X) = \displaystyle\sum_{n=1}^{+\infty} P(X \geqslant n)$.<br>Espérance d'une variable géométrique, de Poisson. | |
+| Formule de transfert : si $X$ est une variable aléatoire à valeurs dans $\{x_n \mid n \in \mathbb{N}\}$ et si $f$ est définie sur cet ensemble et à valeurs réelles, alors $f(X)$ est d'espérance finie si et seulement si $\sum f(x_n) P(X = x_n)$ est absolument convergente. Dans ce cas : $\mathrm{E}\left(f(X)\right) = \displaystyle\sum_{n=0}^{+\infty} f(x_n) P(X = x_n)$. | La démonstration est hors programme.<br>On remarque que la formule s'applique aux couples, aux $n$-uplets de variables aléatoires. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 
@@ -894,13 +1031,27 @@ L'étude des équations différentielles linéaires scalaires d'ordres 1 et 2, a
 
 Cette section favorise les interactions avec les autres disciplines scientifiques.
 
-[tbl-21.md](tbl-21.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Ensemble des solutions** | |
+| Équation différentielle scalaire d'ordre 2 à coefficients continus $y'' + a(t) y' + b(t) y = c(t)$. | Équation différentielle homogène associée. |
+| Théorème de Cauchy linéaire : existence et unicité de la solution d'un problème de Cauchy.<br>Espace vectoriel des solutions de l'équation homogène.<br>Principe de superposition des solutions.<br>Description de l'ensemble des solutions de l'équation à partir d'une solution particulière et des solutions de l'équation homogène associée. | La démonstration est hors programme. |
+| **b) Exemples de résolutions** | |
+| Exemples de recherches de solutions développables en série entière.<br>Résolution dans le cas où on connaît une solution de l'équation homogène ne s'annulant pas. | La résolution explicite de l'équation différentielle doit comporter des indications. |
 
 # B - Fonctions de deux ou trois variables
 
 Cette section est consacrée aux fonctions de $\mathbb{R}^p$ dans $\mathbb{R}$ pour $p = 2$ ou $3$, sauf dans le paragraphe (g). Leur étude est axée sur la mise en place d'outils permettant de traiter des applications du calcul différentiel à l'analyse et la géométrie. La notion de différentielle est hors programme.
 
-[tbl-22.md](tbl-22.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Topologie de $\mathbb{R}^2$ et $\mathbb{R}^3$** | |
+| Norme euclidienne dans $\mathbb{R}^2$ et $\mathbb{R}^3$.<br>Boule ouverte, boule fermée. | Interprétation de la norme en termes de distance. |
+| Parties ouvertes, parties fermées, parties bornées.<br>Point intérieur, point adhérent à une partie. | Toutes les définitions sont illustrées par des figures. |
+| **b) Limite et continuité** | |
+| Limite en un point adhérent. | |
+| Continuité en un point. Continuité sur une partie. | La notion de continuité est introduite uniquement en vue du calcul différentiel. L'étude de la continuité d'une fonction n'est pas un objectif du programme.<br>Si $f$ est une fonction continue de $E$ dans $\mathbb{R}$, alors l'ensemble défini par $f(x) > 0$ est un ouvert et les ensembles définis par $f(x) = 0$ ou $f(x) \geqslant 0$ sont des fermés. |
+| Opérations sur les fonctions continues. | |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -908,7 +1059,31 @@ http://www.enseignementsup-recherche.gouv.fr
 Mathématiques PT
 21/25
 
-[tbl-23.md](tbl-23.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Théorème des bornes atteintes : toute fonction réelle continue sur une partie fermée bornée de $\mathbb{R}^p$ est bornée et atteint ses bornes. | La démonstration est hors programme. |
+| **c) Dérivées partielles d'ordre 1** | |
+| Dérivées partielles d'ordre 1 en un point intérieur. | Notation $\dfrac{\partial f}{\partial x_i}(a)$, $\partial_i f(a)$. |
+| Fonction de classe $\mathcal{C}^1$ sur un ouvert. | Définition par l'existence et la continuité des dérivées partielles. La notion de fonction différentiable est hors programme. |
+| Opérations sur les fonctions de classe $\mathcal{C}^1$. | Les démonstrations sont hors programme. |
+| Formule de Taylor-Young à l'ordre 1 pour une fonction de classe $\mathcal{C}^1$. | La démonstration est hors programme. |
+| Gradient d'une fonction de classe $\mathcal{C}^1$. | Notation $\nabla f$. |
+| **d) Dérivées partielles et composées** | |
+| Dérivée selon un vecteur. | Expression à l'aide du gradient $\langle \nabla f(a), u \rangle$. |
+| Règle de la chaîne :<br>dérivée de la fonction $t \mapsto f(x_1(t), \ldots, x_p(t))$. | Interprétation comme dérivée le long d'une courbe $\gamma$ donnée par $\gamma(t) = (x_1(t), \cdots, x_p(t))$ et expression à l'aide du gradient : $(f \circ \gamma)'(t) = \langle \nabla f(\gamma(t)), \gamma'(t) \rangle$. |
+| Sous les hypothèses appropriées, dérivées partielles de $(u, v) \mapsto f(\varphi(u, v), \psi(u, v))$. | |
+| **e) Dérivées partielles d'ordre 2** | |
+| Dérivées partielles d'ordre 2 en un point intérieur. | Notation $\dfrac{\partial^2 f}{\partial x_i \partial x_j}(a)$. |
+| Fonction de classe $\mathcal{C}^2$ sur un ouvert. | |
+| Théorème de Schwarz. | La démonstration est hors programme.<br>Exemples simples de résolutions d'équations aux dérivées partielles du premier et du second ordres. |
+| **f) Extremums d'une fonction de $\mathbb{R}^2$ dans $\mathbb{R}$** | |
+| Point critique d'une fonction de classe $\mathcal{C}^1$.<br>Extremum local, extremum global.<br>Si une fonction de classe $\mathcal{C}^1$ sur un ouvert de $\mathbb{R}^2$ admet un extremum local en un point, alors celui-ci est un point critique. | |
+| Matrice hessienne en un point $a$ d'une fonction de classe $\mathcal{C}^2$ sur un ouvert de $\mathbb{R}^p$ à valeurs dans $\mathbb{R}$. | Notation $H_f(a)$. |
+| Formule de Taylor-Young à l'ordre 2 pour une fonction de deux variables de classe $\mathcal{C}^2$. | La démonstration est hors programme. |
+| Nature d'un point critique. | Classification à l'aide du déterminant et de la trace de la matrice hessienne.<br>Exemples de recherche de maximums ou minimums locaux, de points cols.<br>Exemples de recherche d'extremums globaux sur une partie fermée bornée de $\mathbb{R}^2$. |
+| **g) Fonctions de $\mathbb{R}^p$ dans $\mathbb{R}^n$ ($p \leqslant 3$, $n \leqslant 3$)** | |
+| Limite en un point adhérent. Continuité en un point. Continuité sur une partie de $\mathbb{R}^p$. | Caractérisation par les fonctions coordonnées. |
+| Dérivées partielles d'ordres 1 et 2. Fonctions de classe $\mathcal{C}^1$, de classe $\mathcal{C}^2$ sur un ouvert. | Expression coordonnée par coordonnée. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 
@@ -926,7 +1101,17 @@ En application directe de la section sur les fonctions de deux ou trois variable
 
 Les coniques sont définies à partir de foyer, excentricité et directrice, puis ramenées à leurs équations cartésiennes réduites (le théorème spectral pour les matrices symétriques est exploité pour obtenir une équation réduite à partir d'une équation générale). D'autres définitions géométriques (bifocale, par foyer et cercle directeur, comme sections planes de cônes de révolution...) peuvent être présentées, mais aucune connaissance n'est attendue des étudiants.
 
-[tbl-24.md](tbl-24.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Courbes du plan définies par une équation cartésienne** | |
+| Courbe du plan définie par une équation $f(x, y) = 0$ où $f$ est une fonction de classe $\mathcal{C}^1$. | Lignes de niveau de $f$. |
+| Point régulier. Le gradient est normal à la tangente en un point régulier. | On admet que la courbe admet un paramétrage local de classe $\mathcal{C}^1$.<br>Détermination d'une équation de la tangente en un point régulier.<br>Lorsqu'il est non nul, le gradient de $f$ est orthogonal aux lignes de niveau et orienté dans le sens des valeurs croissantes de $f$. |
+| **b) Coniques** | |
+| Définition des coniques par foyer, directrice et excentricité. | Obtention d'une équation cartésienne réduite à partir de la définition géométrique. |
+| Classification des coniques en fonction de l'excentricité, à partir d'une équation réduite. | Les formules de calcul des éléments géométriques ne sont pas exigibles des étudiants et doivent être fournies au besoin. |
+| Axes et centre de symétrie. Grand axe et petit axe d'une ellipse. Asymptotes d'une hyperbole. | Détermination de ces éléments géométriques à partir d'une équation réduite. |
+| Une équation du type $ax^2 + 2bxy + cy^2 + dx + ey + f = 0$, où $(a, b, c) \neq (0, 0, 0)$, définit une conique, éventuellement dégénérée. | Réduction de la matrice $\begin{pmatrix} a & b \\ b & c \end{pmatrix}$ pour obtenir une équation réduite dans un repère orthonormé.<br>Interprétation géométrique des droites propres.<br>L'équation $xy = k$ définit une hyperbole dont les asymptotes sont les axes du repère. |
+| Paramétrage des ellipses et des hyperboles à partir de leur centre, respectivement par les fonctions trigonométriques et hyperboliques. | Dans le cas de l'hyperbole, les deux branches sont paramétrées séparément. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -938,7 +1123,21 @@ Mathématiques PT
 
 La visualisation des surfaces grâce à un outil informatique ou par l'étude de sections planes sont privilégiées. Les exemples peuvent être choisis parmi les quadriques, mais la définition et la classification de celles-ci sont hors programme. De la même façon, l'étude des surfaces réglées peut s'appuyer sur des exemples usuels (cônes, cylindres, surfaces développables engendrées par les tangentes à une courbe paramétrée de $\mathbb{R}^3$...) mais toute connaissance spécifique est hors programme. Toujours dans cet esprit, on peut fournir divers exemples de courbes tracées sur une surface (lignes de pente, contours apparents coniques ou cylindriques...). De manière générale, on attend des étudiants une certaine familiarité avec la représentation mathématique des surfaces en lien avec leurs propriétés géométriques (par exemple qu'ils sachent obtenir rapidement un paramétrage de surface réglée, une équation cartésienne de surface de révolution...) même si aucun point du programme ne précise théoriquement ces aspects.
 
-[tbl-25.md](tbl-25.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Surfaces paramétrées** | |
+| Surface paramétrée par une fonction de classe $\mathcal{C}^1$ de $\mathbb{R}^2$ dans $\mathbb{R}^3$ : $(u, v) \mapsto M(u, v)$.<br>Point régulier d'une surface paramétrée.<br>Courbes coordonnées d'une surface paramétrée. | |
+| Plan tangent en un point régulier. | Par définition, le plan est dirigé par les vecteurs tangents aux courbes coordonnées.<br>Détermination d'une équation ou d'un paramétrage du plan tangent. |
+| Vecteur normal à une surface en un point régulier, droite normale. | |
+| **b) Surfaces définies par une équation cartésienne** | |
+| Surface définie par une équation $f(x, y, z) = 0$ avec $f$ de classe $\mathcal{C}^1$. | Surfaces de niveau de $f$. |
+| Point régulier. Le gradient est normal au plan tangent en un point régulier. | On admet que la surface admet un paramétrage local de classe $\mathcal{C}^1$.<br>Détermination d'une équation du plan tangent en un point régulier.<br>Lorsqu'il est non nul, le gradient de $f$ est orthogonal aux surfaces de niveau et orienté dans le sens des valeurs croissantes de $f$. |
+| Courbe paramétrée tracée sur une surface. | Cas d'une surface paramétrée, d'une surface définie par une équation cartésienne. |
+| Si $\Gamma$ est une courbe tracée sur la surface $\Sigma$, et si $M$ est un point régulier à la fois de $\Sigma$ et de $\Gamma$, la tangente en $M$ à $\Gamma$ est incluse dans le plan tangent en $M$ à $\Sigma$. | |
+| **c) Exemples de surfaces** | |
+| Surface d'équation $z = f(x, y)$ où $f$ est une fonction de classe $\mathcal{C}^1$. | Interprétation géométrique de l'étude des points critiques de $f$ effectuée dans la section « Fonctions de deux ou trois variables ». |
+| Surface réglée. Génératrices. | Obtention d'un paramétrage d'une surface réglée à partir de la famille de ses génératrices.<br>Le plan tangent en un point régulier contient la génératrice passant par ce point. |
+| Surface de révolution. Axe, méridiennes, parallèles. | Dans le cas où l'axe est l'un des axes du repère, obtention d'un paramétrage ou d'une équation cartésienne. On met en évidence l'intérêt de l'utilisation de matrices de rotation. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr

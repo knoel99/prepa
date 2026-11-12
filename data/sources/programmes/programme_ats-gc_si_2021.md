@@ -112,31 +112,62 @@ Les liens avec l'enseignement d'informatique du tronc commun sont identifiés pa
 
 # A1 – Analyser les caractéristiques des principaux matériaux de construction vis à vis de leurs usages
 
-[tbl-0.md](tbl-0.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Associer les principaux matériaux et leurs utilisations. | Matériaux structurels, matériaux isolants, matériaux de l'enveloppe du bâtiment. | S2 |
+| Classer les matériaux d'après leur origine. | Naturel/industriel, ressources, procédés d'extraction/fabrication. |  |
+| Comparer les caractéristiques physico-chimiques et mécaniques des matériaux de construction. | Masse volumique, propriétés thermiques, propriétés acoustiques, durabilité. Résistance, fragilité/ductilité, relaxation/fluage, élasticité/plasticité. Module de Young. |  |
+| Évaluer l'impact environnemental et sociétal des matériaux de construction. | Fiches FDES. Coût. Matériaux bio-sourcés et recyclés. |  |
+| Commentaires Concernant les caractéristiques mécaniques des matériaux, on se limite à l’étude de matériaux de construction usuels (bois, acier, béton). Concernant les fiches FDES on se limite aux indicateurs de bilan carbone et d’énergie grise. |  |  |
 
 # A2 – Analyser le comportement des matériaux
 
-[tbl-1.md](tbl-1.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Identifier les principaux comportements des solides. | Concept de milieu continu, lois de comportement des solides : loi de Hooke en uniaxial, courbe contrainte/déformation, notion de plasticité. | S1 |
+| Classer les principaux matériaux constructifs d’après leurs propriétés thermiques et acoustiques. | Conductivité thermique, capacité thermique, perméabilité à la vapeur d'eau. Notion d'inertie thermique. Absorption, réflexion, transmission acoustique. | S2 |
+| Commentaire On se limite à une approche qualitative du comportement plastique. |  |  |
 
 # A3 – Analyser l'organisation fonctionnelle et structurelle d'un ouvrage
 
-[tbl-2.md](tbl-2.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Expliquer la fonction de tout ou partie des éléments d’une construction. | Notions de fondation, structure, enveloppe du bâtiment. Fonction des constituants d’une paroi (thermique, acoustique, mécanique, clos couvert). | S2 |
+| Extraire et interpréter les informations d’un document technique. | Plan (orientation, échelle, interprétation des symboles usuels). Cahier des charges. Notice technique. |  |
+| Commentaire Les documents techniques peuvent être issus d’une extraction d’une maquette numérique du bâtiment (BIM). |  |  |
+| Classer tout ou partie d’une structure selon son degré d'hyperstaticité. | Degré d’hyperstaticité interne, externe et global. | S1 |
 
-[tbl-3.md](tbl-3.md)
+| Identifier les éléments assurant la stabilité globale d'une structure. | Cheminement des efforts. Porteurs verticaux / horizontaux. Contreventement. |
+| --- | --- |
+| Identifier le type de liaison mécanique avec l'extérieur. | Degrés de liberté (translations, rotations). |
+| Identifier la nature et le mode d'application d'une action mécanique. | Actions de contact / à distance. Application ponctuelle, linéique, surfacique d'une action mécanique. |
+| Lister et classer les actions mécaniques appliquées à une structure. | Charges permanentes (G), d'exploitation (Q) et climatiques (W et S). Combinaisons d’actions. |
+| Commentaire On se limite aux états limites ELU (combinaison fondamentale) et ELS (combinaison caractéristique). |  |
 
 # A4 – Analyser le confort dans un bâtiment
 
-[tbl-4.md](tbl-4.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Décrire les choix techniques et architecturaux pour satisfaire les besoins en confort dans les bâtiments. | Orientation. Bioclimatisme. Compacité. Choix et dispositions des matériaux (isolations thermiques extérieure et intérieure). Inertie thermique, apports passifs. Economies d'énergie. Confort acoustique. | S2 |
+| Identifier le phénomène de pont thermique. | Pont thermique ponctuel et linéique. |  |
+| Commentaire On se limite au confort thermique en hiver. |  |  |
 
 # A5 – Analyser les écarts
 
-[tbl-5.md](tbl-5.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Interpréter et vérifier la cohérence des résultats obtenus analytiquement, expérimentalement et/ou numériquement | Unités. Ordre de grandeur. Homogénéité des résultats. | S1 |
+| Analyser les résultats de la mesure d’une grandeur. | Notions sur les erreurs et incertitudes. | S2 |
+| Analyser les écarts entre les valeurs théoriques, les résultats de simulation et les mesures. |  |  |
 
 # B – Modéliser
 
 # B1 – Prendre en compte l'environnement et l'usage de l'ouvrage
 
-[tbl-6.md](tbl-6.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Évaluer les charges liées à la destination et la localisation de l'ouvrage. | Charges permanentes, d’exploitation et climatiques. | S1 |
+| Évaluer les besoins liés au confort selon la destination de l'ouvrage. | Critères de confort acoustique (correction acoustique) et thermique (température et hygrométrie). | S2 |
 
 # *Commentaire*
 
@@ -144,68 +175,148 @@ Les liens avec l'enseignement d'informatique du tronc commun sont identifiés pa
 
 # B2 – Proposer un modèle de connaissance et de comportement des sols
 
-[tbl-7.md](tbl-7.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Identifier et décrire les principaux paramètres des sols pulvérulents et cohérents. | Paramètres dimensionnels (poids volumiques) et paramètres d’état (indice des vides, porosité, teneur en eau, compacité, degré de saturation) des sols. | S1 |
+| Caractériser le phénomène de consolidation. | Contrainte verticale. Loi de Terzaghi. Tassements instantané et différé. Évolution de la contrainte effective et de la pression interstitielle au cours du temps. |  |
+| Identifier les hypothèses de l’état d’équilibre limite de Rankine. | Coefficients de poussée et de butée. | S2 |
+| Appliquer la loi de Coulomb et la représentation de Mohr. | Cohésion et angle de frottement interne. Critère de Mohr-Coulomb. Résistance au cisaillement. Repère et cercle de Mohr. |  |
+| Exploiter les mesures d’un essai de cisaillement. | Essai triaxial et essai de cisaillement direct (Casagrande). |  |
 
 # B3 – Proposer un modèle de connaissance et de comportement thermique
 
-[tbl-8.md](tbl-8.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Caractériser les transmissions de chaleur surfacique (à travers une paroi simple ou composite) et les ponts thermiques (linéiques et ponctuels). | Conduction, convection, rayonnement. Loi de Fourier. Coefficients de convection thermique, résistances superficielles. Principe d'analogie électrique. | S2 |
+| Commentaire Les ponts thermiques sont caractérisés à partir de documents techniques ou de résultats issus d’une modélisation numérique. Les calculs relatifs au rayonnement ne sont pas abordés. |  |  |
 
 # B4 – Proposer un modèle de connaissance et de comportement mécanique
 
-[tbl-9.md](tbl-9.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Modéliser des structures planes avec un chargement plan. | Théorie des poutres. Hypothèses de la théorie des poutres. Cadre de l'élastostaticité. | S1 |
+| Commentaires On se limite aux structures du type poutre, portique ou treillis. On ne traite pas les arcs et les poutres courbes. On se limite aux structures à inertie constante. |  |  |
+| Exploiter les mesures d’un essai de résistance. | Essais de traction uniaxiale de l’acier et de compression uniaxiale du béton. | S2 |
+| Modéliser les liaisons. | Schéma mécanique. | S1 |
+| Modéliser les actions mécaniques. | Actions permanentes/variables. Actions de liaison. Nature d'une action mécanique (ponctuelle, linéique). Action de contact / à distance. Torseur des actions mécaniques. Formule de changement de point. |  |
+| Déterminer les caractéristiques géométriques d'une section droite. | Centre de surface d'une section droite. Surface d'une section droite. Moments quadratiques. Théorème de Huygens. |  |
+| Commentaire La recherche des directions principales pour le calcul des moments quadratiques n’est pas abordée. |  |  |
 
 # B5 – Valider un modèle
 
-[tbl-10.md](tbl-10.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Valider les paramètres du modèle de tout ou partie d’un ouvrage. | Hypothèses de modélisation. Paramètres d’un modèle. Raideur d’une structure. | S2 |
+| Commentaire Les études portent sur les critères de stabilité, de déformation et de résistance. |  |  |
 
 ## C – Résoudre
 
 ### C1 – Déterminer des contraintes et des déformations dans un milieu continu
 
-[tbl-11.md](tbl-11.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Déterminer des contraintes, des déformations en appliquant une loi de comportement (élasticité linéaire). | Éléments sur les contraintes et les déformations : définitions, représentations géométriques, état plan. Principe de superposition. | S1 |
+|  | Notions de tenseurs de contrainte et de déformation. Directions principales, contraintes principales. | S2 |
+| Commentaires On n'évoque pas le champ de déplacement. Les directions principales ne sont abordées qu’en 2D. Le principe de superposition est exploité à bon escient pour les études dans le domaine élastique (mécanique des structures et mécanique des sols). |  |  |
 
 ### C2 – Déterminer la répartition des contraintes dans le sol
 
-[tbl-12.md](tbl-12.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Calculer les contraintes verticales (totales et effectives). | Loi de Terzaghi. Distribution de contraintes verticales dues au poids propre et surcharges éventuelles (théorie de Boussinesq). | S1 |
+| Commentaire On se limite à des surcharges réparties en utilisant des abaques. |  |  |
+| Proposer une démarche permettant de déterminer le diagramme de pressions des terres le long d'une paroi verticale (poussée et butée). | Poussée des terres au repos. Coefficients de butée et de poussée. Distribution de contraintes verticales et horizontales. | S2 |
+| Commentaire On se limite à la théorie de Rankine. |  |  |
+| Déterminer le diagramme de pressions des terres le long d'une paroi verticale (poussée et butée) et exprimer des efforts. | Notion de résultante. | S2 |
 
 # C3 – Déterminer le tassement et la stabilité des ouvrages géotechniques
 
-[tbl-13.md](tbl-13.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Évaluer le tassement du sol. | Tassement de consolidation et son évolution au cours du temps. | S1 |
+| Commentaire On se limite à l’utilisation de l’abaque de degré de consolidation et la courbe de compressibilité œdométrique. |  |  |
+| Vérifier la stabilité d'un ouvrage (paroi verticale, soutènement, fondations superficielles). | Capacité portante d’une fondation. Efforts moteurs et stabilisateurs. Stabilité des murs poids et des murs rideaux (au glissement, au poinçonnement et au renversement). | S2 |
+| Commentaires Les fondations profondes ne sont pas abordées. La détermination de la capacité portante du sol n’est pas attendue. |  |  |
 
 # C4 – Déterminer les performances liées au confort hygrothermique et acoustique
 
-[tbl-14.md](tbl-14.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Déterminer les apports et les déperditions thermiques d'un logement simple à l'équilibre. Calculer une puissance de chauffage à l'équilibre. | Flux thermique. Conductivité et résistance thermique. Coefficient de transmission thermique. Bilan thermique d'un logement simple. | S2 |
+| Commentaire On ne prend pas en compte le renouvellement d'air. |  |  |
 
-[tbl-15.md](tbl-15.md)
+| Déterminer les risques de condensation. | Flux de vapeur d'eau. Pression de vapeur saturante. Diagramme de l’air humide. Condensation superficielle. Condensation interne dans une paroi. Rôle du pare-vapeur. | S2 |
+| --- | --- | --- |
+| Déterminer la propagation sonore en champ direct et champ réverbéré. | Niveau de puissance acoustique et d’intensité acoustique (pondération A). Différents types de bruits normalisés (rose et routier). Coefficient de directivité. |  |
+| Déterminer le temps de réverbération d'un local. | Formule de Sabine. Coefficients d’absorption acoustique. Correction acoustique. Constante du local. |  |
+| Commentaire On ne traite pas l’isolement acoustique. |  |  |
 
 # C5 – Déterminer le comportement mécanique des structures
 
-[tbl-16.md](tbl-16.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Dresser un bilan des actions. | Descente de charges. Surface d’influence. | S1 |
+| Commentaire On se limite à des cas simples. |  |  |
+| Déterminer le degré d’hyperstaticité. | Degré d’hyperstaticité. | S1 |
+| Déterminer l'équilibre de tout ou partie d'une structure isostatique. | Principe des actions mutuelles. Principe fondamental de la statique. |  |
+| Déterminer la répartition des efforts internes et établir les diagrammes correspondants (N,V, M). | Méthode des coupures. État de sollicitation de tout ou partie d'une structure (traction/compression uniaxiale, flexion pure/simple/composée). |  |
+| Commentaires Les flexions déviée et composée déviée ne sont pas abordées. La torsion n’est pas abordée. La notion de noyau central en flexion composée n’est pas abordée. |  |  |
+| Calculer des rotations et déplacements. | Équation différentielle de la déformée. Théorème de Castigliano. | S2 |
+| Commentaire L’équation différentielle de la déformée est appliquée sur des cas isostatiques uniquement. |  |  |
+| Calculer les inconnues hyperstatiques. | Théorème des trois moments. Méthode des forces (condition cinématique, théorème de Ménabréa). | S2 |
+| Commentaire On se limite à l’étude de poutre ou de portique avec deux inconnues hyperstatiques maximum. La résolution est faite à l’aide des intégrales de Mohr. |  |  |
+| Calculer les contraintes normales dans une section droite. | Notion de contrainte. Axe neutre. | S1 |
+| Commentaire Les contraintes de cisaillement ne sont pas abordées dans les poutres fléchies. |  |  |
+| Évaluer le risque d’instabilité au flambement d’un élément élancé en compression. | Élancement, élancement réduit, longueurs de flambement. Théorie de flambement d'Euler. | S2 |
 
 # C6 – Mobiliser des outils numériques
 
-[tbl-17.md](tbl-17.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Déterminer les contraintes, déformations et déplacements dans une structure à l'aide d'un logiciel de calcul de structure. | Logiciel de calcul de structure. | S2 |
+| Valider des calculs thermiques à partir de simulations numériques (en 2D ou 3D). | Logiciel de simulation. |  |
+| Résoudre numériquement une équation ou un système d'équations. . |  |  |
+| Commentaire La résolution numérique d’équations peut mobiliser les connaissances vues dans le programme d’informatique. |  |  |
 
 # D – Expérimenter
 
 # D1 – Mettre en œuvre un protocole expérimental
 
-[tbl-18.md](tbl-18.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Mettre en œuvre un dispositif d’essais en suivant un protocole dans le respect des règles de sécurité. | Normes de sécurité. | S1 |
+| Commentaire Le connaissance des normes de sécurité n’est pas exigée. |  |  |
+| Identifier les principales grandeurs mesurées. |  | S1 |
+| Mettre en œuvre un appareil de mesure adapté à la caractéristique de la grandeur à mesurer. | Caractéristiques (calibre, position, précision, résolution) et fonctions d’un appareil de mesure. |  |
 
 # E – Concevoir
 
 # E1 – Proposer et choisir des solutions techniques
 
-[tbl-19.md](tbl-19.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Dimensionner la géométrie d’un ouvrage selon des critères. | Critères de déplacement (flèche) et de résistance. Notion de valeur caractéristique. Coefficient de sécurité. | S2 |
+| Proposer des modifications du modèle pour satisfaire des critères. |  |  |
 
-[tbl-20.md](tbl-20.md)
+| Choisir un matériau selon des critères environnementaux. | Analyse de cycle de vie, impact environnemental et durabilité, recyclabilité. |
+| --- | --- |
+| Proposer des solutions technologiques en vue de satisfaire les performances thermique, hygrothermique et/ou acoustique d'un bâtiment. |  |
 
 ## F – Communiquer
 
 ### F1 – Traiter des informations
 
-[tbl-21.md](tbl-21.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Rechercher des informations. | Outils de recherche. Mots-clefs. Plans, notices techniques, cahier des charges. | S2 |
+| Vérifier la pertinence des informations (obtention, véracité, fiabilité et précision de l’information). |  |  |
+| Extraire les informations utiles d’un dossier technique. |  |  |
+| Interpréter des informations. |  |  |
+| Commentaires Les informations sont à rechercher dans des plans, des extraits de notices techniques ou d’un cahier des charges. Les outils d’intelligence artificielle peuvent être utilement mobilisés pour extraire les informations, cela doit également être l’occasion de sensibiliser les étudiants au nécessaire esprit critique quant aux résultats produits par un outil d’intelligence artificielle. |  |  |
 
 ### F2 – Échanger de l'information
 
-[tbl-22.md](tbl-22.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Choisir un outil de communication adapté au contexte. | Outils de communication. Vocabulaire technique. | S2 |
+| Utiliser un vocabulaire technique, des symboles et des unités adéquats. |  |  |
