@@ -19,6 +19,13 @@ Visiteur ──► bellecopie-front (Next.js, SSR)  ──► bellecopie-api (AP
   `API_ORIGIN`. C'est **ce** service qui porte le domaine perso.
 - **`bellecopie-api`** (runtime Python) : l'API Django lecture seule (`/api/catalog/...`).
   Ne sert aucune page HTML au public ; le front l'appelle en server-to-server.
+  Gunicorn tourne avec `--worker-class gthread --workers 1 --threads 3`
+  (`render.yaml`, `config/gunicorn_conf.py`). `--max-requests 500` recycle
+  le worker parce que la RSS ne redescendait pas. La sonde `/healthz` ne
+  compte pas dans ce plafond. Un déploiement Git ne réécrit pas le
+  `startCommand` déjà enregistré dans le tableau de bord Render. Après
+  un changement de cette commande, la reporter à la main dans le tableau
+  de bord.
 - **`bellecopie-db`** : Postgres. Le runtime du site n'a **besoin d'aucune clé API LLM** —
   il lit la base, il ne génère rien.
 
