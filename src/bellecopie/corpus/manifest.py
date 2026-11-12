@@ -213,7 +213,9 @@ CORPUS: dict[str, str] = {
     "programmes/programme_mpi_physique_2021.pdf": "https://prepas.org/ups.php?document=89",
     "programmes/programme_mp2i_info_2021.pdf": "https://prepas.org/ups.php?document=88",
     "programmes/programme_mpi_info_2021.pdf": "https://prepas.org/ups.php?document=88",
-    "programmes/programme_pcsi_maths_2021.pdf": "https://www.bibmath.net/ressources/mathsup/programme-PCSI.pdf",
+    # Page de garde contrôlée le 2026-11-12 : « Mathématiques – PCSI », ministère 2021.
+    # L'ancienne URL bibmath renvoyait le programme 2013.
+    "programmes/programme_pcsi_maths_2021.pdf": "https://prepas.org/ups.php?document=14",
     # La PCSI est la seule voie dont l'arrêté 2021 sépare physique et chimie en deux
     # annexes ; le ministère ne les publie qu'à l'intérieur d'un PDF de 125 p. regroupant
     # les quatre annexes — on prend donc les découpages UPS (mêmes documents).
@@ -225,6 +227,9 @@ CORPUS: dict[str, str] = {
     "programmes/programme_pc_chimie_2021.pdf": "https://prepas.org/ups.php?document=90",
     # Informatique « tronc commun » MP-PC-PSI-PT : le programme de l'épreuve Info B.
     "programmes/programme_mp_info-tc_2021.pdf": "https://prepas.org/ups.php?document=72",
+    # Même arrêté « Informatique – Filières MP, PC, PSI, PT », deux années.
+    # Déposé aussi sous PCSI pour que PC et PSI le trouvent sans lire un fichier MP.
+    "programmes/programme_pcsi_info-tc_2021.pdf": "https://prepas.org/ups.php?document=72",
     # Sciences industrielles de l'ingénieur (épreuves SI des Mines-Ponts) : deux documents
     # officiels mutualisés seulement, MPSI-MP et PCSI-PSI — d'où l'URL répétée (la
     # déduplication est faite à la résolution, cf. `millesime.programme_pour_annee`).
@@ -237,8 +242,11 @@ CORPUS: dict[str, str] = {
     # de sup propre : sa sup est la PCSI (déjà présente).
     "programmes/programme_psi_maths_2021.pdf": "https://prepas.org/ups.php?document=93",
     "programmes/programme_psi_physique_2021.pdf": "https://prepas.org/ups.php?document=94",
-    # TSI : prepas.org ne publie que le document de spé (maths, physique-chimie) et
-    # deux documents « TSI 1 et 2 » (informatique, SI) qui couvrent les deux années.
+    # TSI1 : ids lus sur prepas.org/index.php?rubrique=53 le 2026-11-12
+    # (page de garde « 1ère année »). Le niveau `tsi` reste la seconde année.
+    # Informatique et SII sont des documents « 1ère et 2nde années ».
+    "programmes/programme_tsi1_maths_2021.pdf": "https://prepas.org/ups.php?document=20",
+    "programmes/programme_tsi1_physique_2021.pdf": "https://prepas.org/ups.php?document=21",
     "programmes/programme_tsi_maths_2021.pdf": "https://prepas.org/ups.php?document=102",
     "programmes/programme_tsi_physique_2021.pdf": "https://prepas.org/ups.php?document=103",
     "programmes/programme_tsi_chimie_2021.pdf": "https://prepas.org/ups.php?document=103",
@@ -266,6 +274,47 @@ CORPUS: dict[str, str] = {
     "programmes/programme_tpc_chimie_2021.pdf": "https://prepas.org/ups.php?document=97",
     "programmes/programme_tpc1_info_2021.pdf": "https://prepas.org/ups.php?document=100",
     "programmes/programme_tpc_info_2021.pdf": "https://prepas.org/ups.php?document=100",
+    # Annexes extraites le 2026-11-12 des BO officiels (page de garde relue).
+    # Le fragment #page= ouvre l'annexe. Même URL de BO, pages différentes.
+    "programmes/programme_bcpst1_svt_2021.pdf": "https://www.education.gouv.fr/sites/default/files/document/BO_26_MESRI_1414720.pdf-308913.pdf#page=24",
+    "programmes/programme_bcpst1_physique_2021.pdf": "https://www.education.gouv.fr/sites/default/files/document/BO_26_MESRI_1414720.pdf-308913.pdf#page=106",
+    "programmes/programme_bcpst2_physique_2021.pdf": "https://www.education.gouv.fr/sites/default/files/document/BO_26_MESRI_1414720.pdf-308913.pdf#page=138",
+    "programmes/programme_bcpst1_maths_2021.pdf": "https://www.education.gouv.fr/sites/default/files/document/BO_26_MESRI_1414720.pdf-308913.pdf#page=165",
+    "programmes/programme_bcpst2_maths_2021.pdf": "https://www.education.gouv.fr/sites/default/files/document/BO_26_MESRI_1414720.pdf-308913.pdf#page=190",
+    "programmes/programme_bcpst1_info_2021.pdf": "https://www.education.gouv.fr/sites/default/files/document/BO_26_MESRI_1414720.pdf-308913.pdf#page=206",
+    "programmes/programme_ecg1_maths-appliquees_2021.pdf": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/imported_files/documents/BOSPE1_MESRI_1378831.pdf#page=13",
+    "programmes/programme_ecg2_maths-appliquees_2021.pdf": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/imported_files/documents/BOSPE1_MESRI_1378831.pdf#page=44",
+    "programmes/programme_ecg1_maths-approfondies_2021.pdf": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/imported_files/documents/BOSPE1_MESRI_1378831.pdf#page=69",
+    "programmes/programme_ecg2_maths-approfondies_2021.pdf": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/imported_files/documents/BOSPE1_MESRI_1378831.pdf#page=100",
+    "programmes/programme_ecg1_esh_2021.pdf": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/imported_files/documents/BOSPE1_MESRI_1378831.pdf#page=129",
+    "programmes/programme_ecg1_hggmc_2021.pdf": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/imported_files/documents/BOSPE1_MESRI_1378831.pdf#page=137",
+    "programmes/programme_ect1_maths_2021.pdf": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/imported_files/documents/BOSPE1_MESRI_1378831.pdf#page=150",
+    "programmes/programme_ect2_maths_2021.pdf": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/imported_files/documents/BOSPE1_MESRI_1378831.pdf#page=173",
+    "programmes/programme_ect1_eco-droit_2021.pdf": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/imported_files/documents/BOSPE1_MESRI_1378831.pdf#page=188",
+    "programmes/programme_ect1_management_2021.pdf": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/imported_files/documents/BOSPE1_MESRI_1378831.pdf#page=204",
+    "programmes/programme_tb1_maths_2021.pdf": "https://www.education.gouv.fr/sites/default/files/document/BO_30_MESRI_1416610.pdf-309183.pdf#page=284",
+    "programmes/programme_tb2_maths_2021.pdf": "https://www.education.gouv.fr/sites/default/files/document/BO_30_MESRI_1416610.pdf-309183.pdf#page=301",
+    "programmes/programme_tb1_physique_2021.pdf": "https://www.education.gouv.fr/sites/default/files/document/BO_30_MESRI_1416610.pdf-309183.pdf#page=315",
+    "programmes/programme_tb2_physique_2021.pdf": "https://www.education.gouv.fr/sites/default/files/document/BO_30_MESRI_1416610.pdf-309183.pdf#page=344",
+    "programmes/programme_tb1_svt_2021.pdf": "https://www.education.gouv.fr/sites/default/files/document/BO_30_MESRI_1416610.pdf-309183.pdf#page=369",
+    "programmes/programme_tb1_biotech_2021.pdf": "https://www.education.gouv.fr/sites/default/files/document/BO_30_MESRI_1416610.pdf-309183.pdf#page=427",
+    "programmes/programme_tb1_info_2021.pdf": "https://www.education.gouv.fr/sites/default/files/document/BO_30_MESRI_1416610.pdf-309183.pdf#page=473",
+    # ATS : ids de prepas.org/index.php?rubrique=53, page de garde relue le 2026-11-12.
+    # Plusieurs documents sont antérieurs à 2021 (BO 2015, page 2019) : c'est le
+    # texte que l'UPS publie encore comme programme de la voie.
+    "programmes/programme_ats-ii_maths_2021.pdf": "https://prepas.org/ups.php?document=144",
+    "programmes/programme_ats-ii_physique_2021.pdf": "https://prepas.org/ups.php?document=143",
+    "programmes/programme_ats-ii_si_2021.pdf": "https://prepas.org/ups.php?document=142",
+    "programmes/programme_ats-ii_info_2021.pdf": "https://prepas.org/ups.php?document=145",
+    "programmes/programme_ats-gc_maths_2021.pdf": "https://prepas.org/ups.php?document=138",
+    "programmes/programme_ats-gc_physique_2021.pdf": "https://prepas.org/ups.php?document=140",
+    "programmes/programme_ats-gc_si_2021.pdf": "https://prepas.org/ups.php?document=141",
+    "programmes/programme_ats-gc_info_2021.pdf": "https://prepas.org/ups.php?document=139",
+    "programmes/programme_ats-chimie_maths_2021.pdf": "https://prepas.org/ups.php?document=57",
+    "programmes/programme_ats-chimie_physique_2021.pdf": "https://prepas.org/ups.php?document=58",
+    "programmes/programme_ats-chimie_chimie_2021.pdf": "https://prepas.org/ups.php?document=54",
+    "programmes/programme_ats-chimie_procedes_2021.pdf": "https://prepas.org/ups.php?document=55",
+    "programmes/programme_ats-chimie_info_2021.pdf": "https://prepas.org/ups.php?document=56",
 }
 
 # Banques externes (HEC/ECG…) : documents officiels téléchargeables, décrits dans

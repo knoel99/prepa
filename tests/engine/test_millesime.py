@@ -50,4 +50,45 @@ def test_repli_2013_quand_le_2021_manque(corpus):
 def test_jamais_de_programme_2021_avant_la_bascule(corpus):
     _programmes(corpus, "programme_mpsi_maths_2021", "programme_mp_maths_2021")
     # Session 2022 : le programme 2021 n'existe pas encore pour les candidats.
-    assert millesime.programme_pour_annee(2022, "Maths A", "MP") == []
+    with pytest.warns(UserWarning, match="pas de repli"):
+        assert millesime.programme_pour_annee(2022, "Maths A", "MP") == []
+
+
+@pytest.mark.parametrize("filiere", ["PSI", "PT", "TSI", "ECG", "ATS", "BCPST", "TB", "ECT"])
+def test_filiere_sans_ses_fichiers_ne_recoit_pas_le_programme_mp(corpus, filiere):
+    """Le corpus ne contient que les maths MP : ces filières reçoivent une liste vide."""
+    _programmes(corpus, "programme_mpsi_maths_2021", "programme_mp_maths_2021")
+    with pytest.warns(UserWarning, match="pas de repli"):
+        chemins = millesime.programme_pour_annee(2026, "Maths", filiere)
+    assert chemins == []
+    assert all("programme_mp" not in chemin.name for chemin in chemins)
+
+
+def test_chimie_mp_prend_la_physique_du_meme_niveau(corpus):
+    _programmes(
+        corpus,
+        "programme_mpsi_physique_2021",
+        "programme_mp_physique_2021",
+        "programme_pc_chimie_2021",
+    )
+    noms = [p.stem for p in millesime.programme_pour_annee(2026, "Chimie", "MP")]
+    assert noms == ["programme_mpsi_physique_2021", "programme_mp_physique_2021"]
+
+
+def test_psi_et_ecg_recoivent_leurs_propres_fichiers(corpus):
+    _programmes(
+        corpus,
+        "programme_mpsi_maths_2021",
+        "programme_mp_maths_2021",
+        "programme_pcsi_maths_2021",
+        "programme_psi_maths_2021",
+        "programme_ecg1_maths-approfondies_2021",
+        "programme_ecg2_maths-approfondies_2021",
+    )
+    psi = [p.stem for p in millesime.programme_pour_annee(2026, "Maths", "PSI")]
+    ecg = [p.stem for p in millesime.programme_pour_annee(2026, "Maths 2 approfondies", "ECG")]
+    assert psi == ["programme_pcsi_maths_2021", "programme_psi_maths_2021"]
+    assert ecg == [
+        "programme_ecg1_maths-approfondies_2021",
+        "programme_ecg2_maths-approfondies_2021",
+    ]

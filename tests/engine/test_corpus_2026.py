@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import pytest
+
 from bellecopie.corpus import millesime
 from bellecopie.corpus.banques import BANQUES_EXTERNES
 from bellecopie.corpus.index import chemins_epreuve, slug
@@ -60,7 +62,7 @@ def test_epreuves_sans_programme_officiel():
 
 
 def test_programme_suit_la_filiere(monkeypatch):
-    """PC tire (pcsi, pc), MPI tire (mp2i, mpi) ; une filière inconnue retombe sur MP."""
+    """PC tire (pcsi, pc), MPI tire (mp2i, mpi). Une filière inconnue n'hérite pas de MP."""
     # Tout niveau demandé est réputé disponible : aucun repli ne se déclenche, la liste
     # renvoyée est donc exactement le couple (sup, spé) de la filière.
     monkeypatch.setattr(millesime, "_resoudre", lambda level, code, y: f"{level}_{code}")
@@ -70,7 +72,20 @@ def test_programme_suit_la_filiere(monkeypatch):
         "mp2i_info",
         "mpi_info",
     ]
-    assert millesime.programme_pour_annee(2026, "Maths A", "XYZ") == ["mpsi_maths", "mp_maths"]
+    with pytest.warns(UserWarning, match="XYZ"):
+        assert millesime.programme_pour_annee(2026, "Maths A", "XYZ") == []
+
+
+def test_codes_matiere_ecg_ect_et_svt():
+    assert millesime._normaliser_matiere("Maths approfondies") == "maths-approfondies"
+    assert millesime._normaliser_matiere("Maths 2 approfondies") == "maths-approfondies"
+    assert millesime._normaliser_matiere("Maths appliquées") == "maths-appliquees"
+    assert millesime._normaliser_matiere("ESH") == "esh"
+    assert millesime._normaliser_matiere("HGGMC") == "hggmc"
+    assert millesime._normaliser_matiere("Management et sciences de gestion") == "management"
+    assert millesime._normaliser_matiere("Économie-droit") == "eco-droit"
+    assert millesime._normaliser_matiere("SVT") == "svt"
+    assert millesime._normaliser_matiere("Biotechnologies") == "biotech"
 
 
 def test_info_b_prend_le_tronc_commun():
@@ -79,15 +94,13 @@ def test_info_b_prend_le_tronc_commun():
     assert millesime._normaliser_matiere("Informatique A") == "info"
 
 
-def test_repli_filiere_quand_le_niveau_manque(monkeypatch):
-    """Faute de programme PCSI de physique, la sup retombe sur la MPSI ; la spé reste PC."""
+def test_niveau_manquant_ne_reprend_pas_la_mpsi(monkeypatch):
+    """Faute de programme PCSI de physique, on garde la PC et on n'injecte pas la MPSI."""
     connus = {"pc_physique", "mpsi_physique"}
     monkeypatch.setattr(
         millesime,
         "_resoudre",
         lambda level, code, y: f"{level}_{code}" if f"{level}_{code}" in connus else None,
     )
-    assert millesime.programme_pour_annee(2026, "Physique A", "PC") == [
-        "mpsi_physique",
-        "pc_physique",
-    ]
+    with pytest.warns(UserWarning, match="pcsi"):
+        assert millesime.programme_pour_annee(2026, "Physique A", "PC") == ["pc_physique"]
