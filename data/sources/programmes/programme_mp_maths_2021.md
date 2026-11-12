@@ -26,7 +26,27 @@ Programme de mathématiques
 
 ## Table des matières
 
-[tbl-0.md](tbl-0.md)
+| **Préambule** | **2** |
+| --- | --- |
+| Objectifs de formation | 2 |
+| Description et prise en compte des compétences | 2 |
+| Unité de la formation scientifique | 3 |
+| Architecture et contenu du programme | 4 |
+| Organisation du texte | 5 |
+| **Programme** | **6** |
+| Structures algébriques usuelles | 6 |
+| Réduction des endomorphismes et des matrices carrées | 7 |
+| Endomorphismes d'un espace euclidien | 10 |
+| Topologie des espaces vectoriels normés | 11 |
+| Séries numériques et vectorielles | 14 |
+| Suites et séries de fonctions, séries entières | 15 |
+| A - Suites et séries de fonctions | 15 |
+| B - Séries entières | 16 |
+| Fonctions vectorielles | 17 |
+| Intégration sur un intervalle quelconque | 18 |
+| Variables aléatoires discrètes | 22 |
+| Équations différentielles linéaires | 25 |
+| Calcul différentiel et optimisation | 26 |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -174,7 +194,31 @@ L'étude des structures algébriques offre l'occasion d'approfondir plusieurs po
 
 Le paragraphe relatif aux polynômes permet de revenir sur l'étude menée en première année, dans un cadre étendu et dans un esprit plus algébrique mettant l'accent sur la notion d'idéal.
 
-[tbl-1.md](tbl-1.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Compléments sur les groupes** | |
+| Intersection de sous-groupes.<br>Sous-groupe engendré par une partie. Partie génératrice d'un groupe.<br>Sous-groupes du groupe $(\mathbb{Z}, +)$.<br>Groupe $(\mathbb{Z}/n\mathbb{Z}, +)$. Générateurs de $\mathbb{Z}/n\mathbb{Z}$. | |
+| Groupe monogène, groupe cyclique.<br>Tout groupe monogène infini est isomorphe à $(\mathbb{Z}, +)$. Tout groupe monogène fini de cardinal $n$ est isomorphe à $(\mathbb{Z}/n\mathbb{Z}, +)$. | Groupe des racines $n$-ièmes de l'unité. |
+| Ordre d'un élément d'un groupe.<br>Si $x$ est d'ordre fini $d$ et si $e$ désigne le neutre de $G$, alors, pour tout $n \in \mathbb{Z}$, $x^n = e \iff d \mid n$. | L'ordre de $x$ est le cardinal du sous-groupe de $G$ engendré par $x$. |
+| L'ordre d'un élément d'un groupe fini divise le cardinal du groupe. | La démonstration n'est exigible que pour $G$ commutatif. |
+| **b) Compléments sur les anneaux** | |
+| Produit fini d'anneaux. | |
+| Idéal d'un anneau commutatif. | Noyau d'un morphisme d'anneaux commutatifs. |
+| Idéal engendré par un élément. | Notation $xA$. |
+| Divisibilité dans un anneau commutatif intègre. | Interprétation en termes d'idéaux. |
+| **c) Idéaux de $\mathbb{Z}$** | |
+| Idéaux de $\mathbb{Z}$.<br>Définition du PGCD de $n \geqslant 2$ entiers relatifs en termes d'idéaux, relation de Bézout. | Lien avec le programme de première année. |
+| **d) Anneaux $\mathbb{Z}/n\mathbb{Z}$** | |
+| Anneau $\mathbb{Z}/n\mathbb{Z}$. | |
+| Inversibles de $\mathbb{Z}/n\mathbb{Z}$. Condition nécessaire et suffisante pour que $\mathbb{Z}/n\mathbb{Z}$ soit un corps. | Notation $\mathbb{F}_p$ lorsque $p$ est premier. |
+| Théorème chinois : isomorphisme naturel de $\mathbb{Z}/mn\mathbb{Z}$ sur $\mathbb{Z}/m\mathbb{Z} \times \mathbb{Z}/n\mathbb{Z}$ si $m \wedge n = 1$ ; extension à plus de deux facteurs. | Application aux systèmes de congruences et à la résolution de systèmes d'équations dans $\mathbb{Z}/n\mathbb{Z}$. |
+| Indicatrice d'Euler $\varphi$. Calcul à l'aide de la décomposition en produits de facteurs premiers. | Relation $\varphi(mn) = \varphi(m)\varphi(n)$ si $m$ et $n$ sont premiers entre eux ; expression de $\varphi(p^k)$ pour $p$ premier. |
+| Théorème d'Euler. | Lien avec le petit théorème de Fermat. |
+| **e) Anneaux $\mathbb{K}[X]$** | |
+| *Dans ce paragraphe, $\mathbb{K}$ est un sous-corps de $\mathbb{C}$.* | |
+| Idéaux de $\mathbb{K}[X]$. | |
+| Définition du PGCD de $n \geqslant 2$ polynômes en termes d'idéaux, relation de Bézout. | Par convention, le PGCD est unitaire. |
+| Irréductibles de $\mathbb{K}[X]$. Existence et unicité de la décomposition en facteurs irréductibles unitaires. | |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -427,7 +471,31 @@ L'objectif de cette section est double :
 
 La notion de produit scalaire hermitien est hors programme.
 
-[tbl-2.md](tbl-2.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Adjoint d'un endomorphisme** | |
+| Représentation des formes linéaires sur un espace euclidien. | |
+| Adjoint d'un endomorphisme d'un espace euclidien. | Notation $u^*$. |
+| Linéarité de $u \mapsto u^*$, adjoint d'une composée, involutivité du passage à l'adjoint.<br>Matrice de l'adjoint en base orthonormée.<br>Si le sous-espace $F$ est stable par $u$, alors $F^\perp$ est stable par $u^*$. | |
+| **b) Matrices orthogonales** | |
+| Matrice orthogonale : définition par $A^\top A = I_n$, caractérisation par le caractère orthonormal de la famille des colonnes, des lignes. | Interprétation comme matrice de changement de base orthonormée. Matrices orthogonalement semblables. |
+| Groupe orthogonal. | Notations $\mathrm{O}_n(\mathbb{R})$, $\mathrm{O}(n)$. |
+| Matrice orthogonale positive ou directe, négative ou indirecte. | Notations $\mathrm{SO}_n(\mathbb{R})$, $\mathrm{SO}(n)$. |
+| Orientation d'un espace vectoriel réel de dimension finie. | Pour $E$ euclidien orienté et $e$ et $e'$ bases orthonormées directes de $E$, égalité des applications $\det_e$ et $\det_{e'}$. |
+| **c) Isométries vectorielles d'un espace euclidien** | |
+| Isométrie vectorielle : définition par la conservation des normes. | Par définition, une isométrie vectorielle est linéaire.<br>On mentionne la terminologie « automorphisme orthogonal » tout en lui préférant « isométrie vectorielle ». |
+| Exemples : symétrie orthogonale, réflexion.<br>Caractérisations des isométries de $E$ parmi les endomorphismes de $E$ : par la conservation du produit scalaire, par l'image d'une base orthonormée, par la relation $u^* = u^{-1}$. | |
+| Groupe orthogonal. | Notation $\mathrm{O}(E)$. |
+| Déterminant d'une isométrie. Isométrie directe, indirecte. | |
+| Groupe spécial orthogonal. | Notation $\mathrm{SO}(E)$. |
+| **d) Isométries vectorielles en dimension 2** | |
+| Description des matrices orthogonales directes et indirectes de taille 2. | |
+| Rotation vectorielle d'un plan euclidien orienté. | On introduit à cette occasion, sans soulever de difficulté sur la notion d'angle, la notion de mesure d'un angle orienté de vecteurs. |
+| Morphisme $t \mapsto \begin{pmatrix} \cos(t) & -\sin(t) \\ \sin(t) & \cos(t) \end{pmatrix}$ de $\mathbb{R}$ dans $\mathrm{SO}_2(\mathbb{R})$ ; surjectivité et noyau. | Isomorphisme de $\mathbb{U}$ sur $\mathrm{SO}_2(\mathbb{R})$. Le groupe $\mathrm{SO}_2(\mathbb{R})$ est commutatif. |
+| Classification des isométries d'un plan euclidien. | |
+| **e) Réduction des isométries** | |
+| Stabilité de l'orthogonal d'un sous-espace stable. | |
+| Réduction d'une isométrie en base orthonormée. | Interprétation matricielle. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -763,7 +831,17 @@ En vue des applications aux équations différentielles linéaires, les fonction
 
 Les fonctions sont définies sur une partie A d'un espace vectoriel E de dimension finie et à valeurs dans un espace vectoriel normé F de dimension finie.
 
-[tbl-3.md](tbl-3.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Convergence simple, convergence uniforme** | |
+| Convergence simple d'une suite de fonctions. Convergence uniforme. La convergence uniforme entraîne la convergence simple. | Pour des fonctions bornées, interprétation en termes de norme. |
+| **b) Continuité, double limite** | |
+| Si les $u_n$ sont continues en $a$ et si $(u_n)$ converge uniformément vers $u$ sur $A$, alors $u$ est continue en $a$. En particulier, toute limite uniforme de fonctions continues sur $A$ est continue sur $A$. | Le théorème s'applique dans le cas où l'hypothèse de convergence uniforme est satisfaite de façon locale, en particulier sur tout segment. En pratique, on vérifie la convergence uniforme sur des intervalles adaptés à la situation. |
+| Théorème de la double limite : soit $(u_n)$ une suite de fonctions de $A$ dans $F$ convergeant uniformément vers $u$ sur $A$, et soit $a$ un point adhérent à $A$ ; si, pour tout $n$, $u_n$ admet une limite $\ell_n$ en $a$, alors $(\ell_n)$ admet une limite $\ell$ et $u(x) \underset{x \to a}{\longrightarrow} \ell$. | La démonstration est hors programme.<br>Adaptation, si $A \subset \mathbb{R}$, aux cas où $a = +\infty$ et $a = -\infty$. |
+| **c) Intégration d'une limite uniforme sur un segment** | |
+| Soit $(u_n)$ une suite de fonctions continues définies sur un intervalle $I$ de $\mathbb{R}$ et à valeurs dans $F$, $a$ un point de $I$. On suppose que $(u_n)$ converge uniformément sur tout segment de $I$ vers une fonction $u$. Pour $n \in \mathbb{N}$ et $x \in I$ soit $U_n(x) = \int_a^x u_n, \quad U(x) = \int_a^x u.$ Alors $(U_n)$ converge uniformément vers $U$ sur tout segment de $I$. | En particulier, si $(u_n)$ converge uniformément vers $u$ sur le segment $[a, b]$, alors : $\int_a^b u_n \to \int_a^b u$. |
+| **d) Dérivation d'une suite de fonctions** | |
+| Soit $(u_n)$ une suite de fonctions de classe $\mathcal{C}^1$ sur un intervalle $I$ de $\mathbb{R}$, à valeurs dans $F$. Si $(u_n)$ converge simplement sur $I$ vers une fonction $u$, et si $(u_n')$ converge uniformément sur tout segment de $I$ vers une fonction $v$, alors $(u_n)$ converge uniformément vers $u$ sur tout segment de $I$, $u$ est de classe $\mathcal{C}^1$ sur $I$ et $u' = v$. | En pratique, on vérifie la convergence uniforme de $(u_n')$ sur des intervalles adaptés à la situation. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -1203,7 +1281,25 @@ La notion de variable à densité est hors programme.
 
 La notion d'espérance conditionnelle est hors programme.
 
-[tbl-4.md](tbl-4.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Ensembles dénombrables** | |
+| Un ensemble est dit dénombrable s'il est en bijection avec $\mathbb{N}$. | Les parties infinies de $\mathbb{N}$ sont dénombrables. |
+| Un ensemble est fini ou dénombrable si et seulement s'il est en bijection avec une partie de $\mathbb{N}$. | Un tel ensemble est dit au plus dénombrable. |
+| Un produit cartésien fini d'ensembles dénombrables est dénombrable. Une réunion finie ou dénombrable d'ensembles finis ou dénombrables est finie ou dénombrable. | Les démonstrations ne sont pas exigibles.<br>Les ensembles $\mathbb{N}^p$ ($p \in \mathbb{N}^*$), $\mathbb{Z}$ et $\mathbb{Q}$ sont dénombrables. Le support d'une famille sommable de nombres complexes est dénombrable. |
+| L'ensemble $\mathbb{R}$ n'est pas dénombrable. | La démonstration n'est pas exigible. |
+| **b) Espaces probabilisés** | |
+| Tribu sur un ensemble $\Omega$. Espace probabilisable $(\Omega, \mathcal{A})$. | La manipulation de tribus n'est pas un objectif du programme. |
+| Événements. | Généralisation du vocabulaire relatif aux événements introduit en première année. |
+| Probabilité sur un espace probabilisable, $\sigma$-additivité. Espace probabilisé $(\Omega, \mathcal{A}, P)$. | |
+| Continuité croissante, continuité décroissante. | Application : pour une suite $(A_n)_{n \in \mathbb{N}}$ d'événements (non nécessairement monotone), limites quand $n$ tend vers l'infini de $P\Big(\bigcup_{k=0}^{n} A_k\Big)$ et $P\Big(\bigcap_{k=0}^{n} A_k\Big)$. |
+| Propriété de sous-additivité de $P$ pour une réunion dénombrable d'événements. | |
+| Événements négligeables, événements presque sûrs. Une réunion (resp. intersection) finie ou dénombrable d'événements négligeables (resp. presque sûrs) est un événement négligeable (resp. presque sûr). | Systèmes quasi-complets d'événements.<br>Tout développement supplémentaire sur ces notions est hors programme. |
+| **c) Probabilités conditionnelles et indépendance** | |
+| Extension des résultats vus en première année : probabilité conditionnelle, formule des probabilités composées, formule des probabilités totales, formule de Bayes. | Notations $P_B(A)$, $P(A \mid B)$. |
+| Par définition, les événements $A$ et $B$ sont indépendants si $P(A \cap B) = P(A)P(B)$. | Lorsque $P(B) > 0$, l'indépendance de $A$ et $B$ s'écrit $P(A \mid B) = P(A)$. |
+| Famille d'événements indépendants. | L'indépendance deux à deux n'implique pas l'indépendance. |
+| Si $A$ et $B$ sont indépendants, $A$ et $\overline{B}$ le sont aussi. | |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr

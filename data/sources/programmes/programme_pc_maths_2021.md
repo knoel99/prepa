@@ -20,7 +20,31 @@ Mathématiques – PC
 
 ### Table des matières
 
-[tbl-0.md](tbl-0.md)
+| Préambule | 2 |
+| --- | --- |
+| Objectifs de formation | 2 |
+| Description et prise en compte des compétences | 2 |
+| Unité de la formation scientifique | 3 |
+| Architecture et contenu du programme | 4 |
+| Organisation du texte | 5 |
+| **Programme** | **6** |
+| Algèbre linéaire | 6 |
+| A - Compléments sur les espaces vectoriels, les endomorphismes et les matrices | 6 |
+| B - Réduction des endomorphismes et des matrices carrées | 7 |
+| Endomorphismes des espaces euclidiens | 8 |
+| Espaces vectoriels normés | 9 |
+| Suites et séries de fonctions | 11 |
+| A - Compléments sur les séries numériques | 11 |
+| B - Suites et séries de fonctions | 11 |
+| C - Séries entières | 12 |
+| Intégration sur un intervalle quelconque | 14 |
+| Variables aléatoires discrètes | 17 |
+| A - Ensembles dénombrables, familles sommables | 17 |
+| B - Probabilités, variables aléatoires discrètes et lois usuelles | 17 |
+| C - Espérance et variance | 19 |
+| Calcul différentiel | 21 |
+| A - Dérivabilité des fonctions vectorielles | 21 |
+| B - Fonctions de plusieurs variables | 21 |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -170,7 +194,21 @@ Le programme est organisé autour de trois objectifs :
 
 Le programme valorise les interprétations géométriques et préconise l'illustration des notions et résultats par de nombreuses figures.
 
-[tbl-1.md](tbl-1.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Produit d'espaces vectoriels, somme de sous-espaces vectoriels** | |
+| Produit d'un nombre fini d'espaces vectoriels; dimension dans le cas où ces espaces sont de dimension finie.<br>Somme, somme directe d'une famille finie de sous-espaces vectoriels. | |
+| En dimension finie, base adaptée à un sous-espace vectoriel, à une décomposition $E = \bigoplus E_i$.<br>Si $F_1, \dots, F_p$ sont des sous-espaces de dimension finie, $\dim\left(\sum_{i=1}^{p} F_i\right) \leqslant \sum_{i=1}^{p} \dim(F_i)$ avec égalité si et seulement si la somme est directe. | Décomposition en somme directe obtenue par partition d'une base. |
+| **b) Matrices par blocs et sous-espaces stables** | |
+| Matrices définies par blocs, opérations par blocs de tailles compatibles (combinaison linéaire, produit, transposition).<br>Déterminant d'une matrice triangulaire par blocs. | |
+| Sous-espace vectoriel stable par un endomorphisme, endomorphisme induit.<br>Si $u$ et $v$ commutent alors le noyau de $u$ est stable par $v$. | Traduction matricielle de la stabilité d'un sous-espace vectoriel par un endomorphisme et interprétation en termes d'endomorphismes d'une matrice triangulaire ou diagonale par blocs. |
+| **c) Trace** | |
+| Trace d'une matrice carrée.<br>Linéarité, trace d'une transposée.<br>Relation $\mathrm{tr}(AB) = \mathrm{tr}(BA)$.<br>Invariance de la trace par similitude. Trace d'un endomorphisme d'un espace de dimension finie. | Notation $\mathrm{tr}(A)$. |
+| **d) Polynômes d'endomorphismes et de matrices carrées** | |
+| Polynôme d'un endomorphisme, d'une matrice carrée.<br>Polynôme annulateur.<br>Deux polynômes de l'endomorphisme $u$ commutent.<br>Adaptation de ces résultats aux matrices carrées. | Relation $(PQ)(u) = P(u) \circ Q(u)$.<br>Application au calcul de l'inverse et des puissances.<br>Le noyau de $P(u)$ est stable par $u$. |
+| **e) Interpolation de Lagrange** | |
+| Base de $\mathbb{K}_n[X]$ constituée des polynômes interpolateurs de Lagrange en $n+1$ points distincts de $\mathbb{K}$. | Expression d'un polynôme $P \in \mathbb{K}_n[X]$ dans cette base.<br>La somme des polynômes interpolateurs de Lagrange en $n+1$ points est le polynôme constant égal à 1. |
+| Déterminant de Vandermonde. | Lien avec le problème d'interpolation de Lagrange. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -187,7 +225,26 @@ La réduction des endomorphismes et des matrices carrées permet d'approfondir l
 
 L'étude des classes de similitude est hors programme ainsi que la notion de polynôme minimal.
 
-[tbl-2.md](tbl-2.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Éléments propres** | |
+| Droite stable par un endomorphisme.<br>Valeur propre, vecteur propre (non nul), sous-espace propre d'un endomorphisme. | Équation aux éléments propres $u(x) = \lambda x$.<br>Si $u$ et $v$ commutent, les sous-espaces propres de $u$ sont stables par $v$. |
+| Spectre d'un endomorphisme en dimension finie. | Notation $\mathrm{Sp}(u)$.<br>La notion de valeur spectrale est hors programme. |
+| La somme d'une famille finie de sous-espaces propres d'un endomorphisme est directe. | Toute famille finie de vecteurs propres associés à des valeurs propres distinctes est libre. |
+| Si un polynôme $P$ annule $u$, toute valeur propre de $u$ est racine de $P$. | Si $u(x) = \lambda x$, alors $P(u)(x) = P(\lambda)x$. |
+| Valeur propre, vecteur propre, sous-espace propre et spectre d'une matrice carrée. | Équation aux éléments propres $AX = \lambda X$. |
+| **b) Polynôme caractéristique** | |
+| Polynôme caractéristique d'une matrice carrée, d'un endomorphisme d'un espace vectoriel de dimension finie. | Par convention le polynôme caractéristique est unitaire.<br>Notations $\chi_A$, $\chi_u$.<br>Coefficients de degrés 0 et $n-1$. |
+| Les valeurs propres d'un endomorphisme de dimension finie sont les racines de son polynôme caractéristique. | Spectre complexe d'une matrice carrée réelle. |
+| Multiplicité d'une valeur propre. Majoration de la dimension d'un sous-espace propre par la multiplicité. | Deux matrices semblables ont le même polynôme caractéristique, donc les mêmes valeurs propres avec mêmes multiplicités. |
+| Théorème de Cayley-Hamilton. | La démonstration n'est pas exigible. |
+| **c) Diagonalisation en dimension finie** | |
+| Un endomorphisme d'un espace vectoriel de dimension finie est dit diagonalisable s'il existe une base dans laquelle sa matrice est diagonale. | Une telle base est constituée de vecteurs propres. |
+| Une matrice carrée est dite diagonalisable si elle est semblable à une matrice diagonale. | Interprétation en termes d'endomorphisme.<br>Calcul des puissances d'une matrice diagonalisable.<br>Dans la pratique des cas numériques, on se limite à $n = 2$ ou $n = 3$. |
+| Un endomorphisme d'un espace vectoriel $E$ est diagonalisable si et seulement si la somme de ses sous-espaces propres est égale à $E$. | Exemple des projecteurs et des symétries. |
+| Un endomorphisme est diagonalisable si et seulement si la somme des dimensions de ses sous-espaces propres est égale à la dimension de l'espace. | Traduction matricielle. |
+| Un endomorphisme est diagonalisable si et seulement si son polynôme caractéristique est scindé sur $\mathbb{K}$ et si, pour toute valeur propre, la dimension du sous-espace propre associé est égale à sa multiplicité. | Traduction matricielle. |
+| Un endomorphisme d'un espace vectoriel de dimension $n$ admettant $n$ valeurs propres distinctes est diagonalisable. | Polynôme caractéristique scindé à racines simples.<br>Traduction matricielle. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -278,15 +335,27 @@ CAPACITÉS & COMMENTAIRES
 
 # **b) Matrices orthogonales**
 
-[tbl-3.md](tbl-3.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Une matrice $A$ de $\mathcal{M}_n(\mathbb{R})$ est orthogonale si $A^\top A = I_n$. | Interprétation en termes de colonnes et de lignes.<br>Caractérisation comme matrice de changement de base orthonormée. |
+| Caractérisation d'une isométrie vectorielle à l'aide de sa matrice dans une base orthonormée.<br>Groupe orthogonal. | On mentionne la terminologie « automorphisme orthogonal », tout en lui préférant celle d'« isométrie vectorielle ».<br>Notations $\mathrm{O}_n(\mathbb{R})$, $\mathrm{O}(n)$. |
+| Déterminant d'une matrice orthogonale. Groupe spécial orthogonal.<br>Orientation. Bases orthonormées directes. | Notations $\mathrm{SO}_n(\mathbb{R})$, $\mathrm{SO}(n)$. |
 
 # **c) Isométries vectorielles d'un plan euclidien**
 
-[tbl-4.md](tbl-4.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Description des matrices de $\mathrm{O}_2(\mathbb{R})$, de $\mathrm{SO}_2(\mathbb{R})$.<br>Rotation vectorielle d'un plan euclidien orienté. | Commutativité de $\mathrm{SO}_2(\mathbb{R})$.<br>On introduit à cette occasion, sans soulever de difficulté, la notion de mesure d'un angle orienté de vecteurs non nuls. |
+| Classification des isométries vectorielles d'un plan euclidien. | |
 
 # **d) Réduction des endomorphismes autoadjoints et des matrices symétriques réelles**
 
-[tbl-5.md](tbl-5.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Endomorphisme autoadjoint d'un espace euclidien. | Notation $\mathcal{S}(E)$.<br>Caractérisation des projecteurs orthogonaux. |
+| Caractérisation d'un endomorphisme autoadjoint à l'aide de sa matrice dans une base orthonormée. | On mentionne la terminologie « endomorphisme symétrique », tout en lui préférant celle d'« endomorphisme autoadjoint ». |
+| Théorème spectral :<br>tout endomorphisme autoadjoint d'un espace euclidien admet une base orthonormée de vecteurs propres. | La démonstration n'est pas exigible.<br>Forme matricielle du théorème spectral. |
+| Endomorphisme autoadjoint positif, défini positif.<br>Matrice symétrique positive, définie positive. | Caractérisation spectrale. Notations $\mathcal{S}^+(E)$, $\mathcal{S}^{++}(E)$.<br>Caractérisation spectrale. Notations $\mathcal{S}_n^+(\mathbb{R})$, $\mathcal{S}_n^{++}(\mathbb{R})$. |
 
 # **Espaces vectoriels normés**
 
@@ -305,7 +374,10 @@ CAPACITÉS & COMMENTAIRES
 
 # **a) Normes**
 
-[tbl-6.md](tbl-6.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Norme sur un espace vectoriel réel ou complexe.<br>Espace vectoriel normé.<br>Norme associée à un produit scalaire sur un espace préhilbertien réel. | Normes usuelles $\Vert \cdot \Vert_1$, $\Vert \cdot \Vert_2$ et $\Vert \cdot \Vert_\infty$ sur $\mathbb{K}^n$.<br>Norme $\Vert \cdot \Vert_\infty$ sur un espace de fonctions bornées à valeurs dans $\mathbb{K}$.<br>L'égalité $\sup(kA) = k\sup(A)$ pour $A$ partie non vide de $\mathbb{R}$ et $k \in \mathbb{R}^+$ peut être directement utilisée. |
+| Distance associée à une norme.<br>Boule ouverte, boule fermée, sphère.<br>Partie convexe.<br>Partie bornée, suite bornée, fonction bornée. | Convexité des boules. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -402,14 +474,27 @@ Mathématiques PC
 *Cette section a pour objectif de consolider et d'élargir les acquis de première année sur les séries, notamment la convergence absolue, en vue de l'étude des probabilités discrètes et des séries de fonctions.*
 *L'étude de la semi-convergence n'est pas un objectif du programme.*
 
-[tbl-7.md](tbl-7.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Technique de comparaison série-intégrale. | Les étudiants doivent savoir utiliser la comparaison série-intégrale pour établir des convergences et des divergences de séries, estimer des sommes partielles de séries divergentes ou des restes de séries convergentes dans le cas d'une fonction monotone. |
+| Formule de Stirling : équivalent de $n!$.<br>Règle de d'Alembert. | La démonstration n'est pas exigible. |
+| Théorème spécial des séries alternées, majoration et signe du reste. | La transformation d'Abel est hors programme. |
+| Produit de Cauchy de deux séries absolument convergentes. | La démonstration n'est pas exigible. |
 
 ### B - Suites et séries de fonctions
 
 *Cette section a pour objectif de définir différents modes de convergence d'une suite, d'une série de fonctions et d'étudier le transfert à la limite, à la somme des propriétés des fonctions.*
 *Les fonctions sont définies sur un intervalle I de ℝ et à valeurs dans ℝ ou ℂ.*
 
-[tbl-8.md](tbl-8.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Modes de convergence d'une suite ou d'une série de fonctions** | |
+| Convergence simple d'une suite de fonctions. Convergence uniforme. La convergence uniforme entraîne la convergence simple.<br>Norme de la convergence uniforme sur l'espace des fonctions bornées à valeurs dans $\mathbb{R}$ ou $\mathbb{C}$. | |
+| Convergence simple, convergence uniforme, convergence normale d'une série de fonctions.<br>La convergence normale entraîne la convergence uniforme. | Utilisation d'une majoration uniforme de $\lvert f_n(x) \rvert$ pour établir la convergence normale de $\sum f_n$.<br>La convergence normale entraîne la convergence absolue en tout point. |
+| **b) Régularité de la limite d'une suite de fonctions** | |
+| Continuité de la limite d'une suite de fonctions :<br>si une suite $(f_n)$ de fonctions continues sur $I$ converge uniformément vers $f$ sur $I$, alors $f$ est continue sur $I$. | En pratique, on vérifie la convergence uniforme sur tout segment, ou sur d'autres intervalles adaptés à la situation. |
+| Intégration sur un segment de la limite d'une suite de fonctions :<br>si une suite $(f_n)$ de fonctions continues converge uniformément vers $f$ sur $[a,b]$ alors : $\int_a^b f_n(t)\,\mathrm{d}t \xrightarrow[n \to +\infty]{} \int_a^b f(t)\,\mathrm{d}t$. | |
+| Dérivabilité de la limite d'une suite de fonctions :<br>si une suite $(f_n)$ de fonctions de classe $\mathcal{C}^1$ sur un intervalle $I$ converge simplement sur $I$ vers une fonction $f$, et si la suite $(f_n')$ converge uniformément sur $I$ vers une fonction $g$, alors $f$ est de classe $\mathcal{C}^1$ sur $I$ et $f' = g$. | En pratique, on vérifie la convergence uniforme sur tout segment, ou sur d'autres intervalles adaptés à la situation. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -571,7 +656,17 @@ On évite tout excès de rigueur dans la rédaction. Ainsi, dans les calculs con
 
 Les fonctions considérées sont définies sur un intervalle de $\mathbb{R}$ et à valeurs dans $\mathbb{K}$, ensemble des nombres réels ou des nombres complexes.
 
-[tbl-9.md](tbl-9.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Fonctions continues par morceaux** | |
+| Fonctions continues par morceaux sur un segment, sur un intervalle de $\mathbb{R}$.<br>Intégrale sur un segment d'une fonction continue par morceaux. | Brève extension des propriétés de l'intégrale d'une fonction continue sur un segment étudiées en première année.<br>Aucune construction n'est exigible. |
+| **b) Intégrales généralisées sur un intervalle de la forme $[a, +\infty[$** | |
+| Pour $f$ continue par morceaux sur $[a, +\infty[$, l'intégrale $\int_a^{+\infty} f(t)\,\mathrm{d}t$ est dite convergente si $\int_a^x f(t)\,\mathrm{d}t$ a une limite finie lorsque $x$ tend vers $+\infty$. | Notations $\int_a^{+\infty} f$, $\int_a^{+\infty} f(t)\,\mathrm{d}t$.<br>Intégrale convergente (resp. divergente) en $+\infty$. |
+| Si $f$ est continue par morceaux sur $[a, +\infty[$ et à valeurs positives, alors $\int_a^{+\infty} f(t)\,\mathrm{d}t$ converge si et seulement si $x \mapsto \int_a^x f(t)\,\mathrm{d}t$ est majorée. | |
+| Si $f$ et $g$ sont deux fonctions continues par morceaux sur $[a, +\infty[$ telles que $0 \leqslant f \leqslant g$, la convergence de $\int_a^{+\infty} g$ implique celle de $\int_a^{+\infty} f$. | |
+| **c) Intégrales généralisées sur un intervalle quelconque** | |
+| Adaptation du paragraphe précédent aux fonctions continues par morceaux définies sur un intervalle semi-ouvert ou ouvert de $\mathbb{R}$.<br>Propriétés des intégrales généralisées :<br>linéarité, positivité, croissance, relation de Chasles. | Notations $\int_a^b f$, $\int_a^b f(t)\,\mathrm{d}t$.<br>Intégrale convergente (resp. divergente) en $b$, en $a$. |
+| Intégration par parties sur un intervalle quelconque : $\int_a^b f(t)g'(t)\,\mathrm{d}t = \left[fg\right]_a^b - \int_a^b f'(t)g(t)\,\mathrm{d}t$. | La démonstration n'est pas exigible.<br>L'existence des limites finies du produit $fg$ aux bornes de l'intervalle assure que les intégrales de $fg'$ et $f'g$ sont de même nature.<br>Pour les applications pratiques, on ne demande pas de rappeler les hypothèses de régularité. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -763,7 +858,12 @@ En cas de somnabilité, les sommes se manipulent naturellement grâce aux propri
 
 ### B - Probabilités, variables aléatoires discrètes et lois usuelles
 
-[tbl-10.md](tbl-10.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Univers, événements, variables aléatoires discrètes** | |
+| Univers $\Omega$, tribu $\mathcal{A}$. Espace probabilisable $(\Omega, \mathcal{A})$. | On se limite à la définition et à la stabilité par les opérations ensemblistes finies ou dénombrables.<br>Traduction de la réalisation des événements $\bigcup_{n=0}^{+\infty} A_n$ et $\bigcap_{n=0}^{+\infty} A_n$ à l'aide des quantificateurs $\exists$ et $\forall$. |
+| Événements. | Généralisation du vocabulaire relatif aux événements introduit en première année. |
+| Une variable aléatoire discrète $X$ est une application définie sur $\Omega$, telle que $X(\Omega)$ est au plus dénombrable et, pour tout $x \in X(\Omega)$, $X^{-1}(\{x\})$ est un événement. | L'univers $\Omega$ n'est en général pas explicité.<br>Notations $(X = x)$, $\{X = x\}$, $(X \in A)$.<br>Notation $(X \geqslant x)$ (et analogues) lorsque $X$ est à valeurs réelles. |
 
 ### b) Probabilité
 
@@ -1060,13 +1160,21 @@ Mathématiques PC
 
 L'objectif de cette section est de généraliser aux fonctions à valeurs dans $\mathbb{R}^n$ la notion de dérivée d'une fonction numérique. Toutes les fonctions sont définies sur un intervalle 1 de $\mathbb{R}$ et à valeurs dans $\mathbb{R}^n$.
 
-[tbl-11.md](tbl-11.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Dérivabilité en un point.<br>Dérivabilité sur un intervalle. | Définition par le taux d'accroissement, caractérisation par le développement limité d'ordre un.<br>Traduction par les coordonnées dans la base canonique.<br>Interprétation cinématique. |
+| Combinaison linéaire de fonctions dérivables.<br>Dérivée de $L(f)$, où $L$ est linéaire et $f$ à valeurs dans $\mathbb{R}^n$.<br>Dérivée de $B(f,g)$, où $B$ est bilinéaire, de $M(f_1, \dots, f_p)$, où $M$ est $p$-linéaire, et $f$, $g$, $f_1, \dots, f_p$ à valeurs vectorielles.<br>Dérivée de $f \circ \varphi$ où $\varphi$ est à valeurs réelles et $f$ à valeurs vectorielles.<br>Fonction de classe $\mathcal{C}^k$, de classe $\mathcal{C}^\infty$ sur un intervalle. | La démonstration n'est pas exigible.<br>Application au produit scalaire et au déterminant. |
 
 ### B - Fonctions de plusieurs variables
 
 Les dérivées partielles d'une fonction numérique définie sur un ouvert de $\mathbb{R}^2$ ont été introduites en première année. L'objectif de cette section est d'approfondir et de généraliser cette étude aux fonctions de $p \geqslant 2$ variables. L'étude d'une fonction de $\mathbb{R}^p$ dans $\mathbb{R}^n$ se ramenant à celle de ses coordonnées, cette section se consacre à l'étude des fonctions de $\mathbb{R}^p$ dans $\mathbb{R}$. Elle est axée sur la mise en place d'outils permettant de traiter des applications du calcul différentiel à l'analyse et la géométrie. On se limite en pratique au cas $p = 2$ ou $p = 3$.
 
-[tbl-12.md](tbl-12.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Fonctions de classe $\mathcal{C}^1$** | |
+| Dérivée en un point selon un vecteur. | Notation $D_v f(a)$. |
+| Dérivées partielles d'ordre 1 en un point d'une fonction définie sur un ouvert $\Omega$ de $\mathbb{R}^p$ à valeurs dans $\mathbb{R}$.<br>Une fonction est dite de classe $\mathcal{C}^1$ sur $\Omega$ si ses dérivées partielles d'ordre 1 existent et sont continues sur $\Omega$.<br>Opérations sur les fonctions de classe $\mathcal{C}^1$. | Notation $\frac{\partial f}{\partial x_i}(a)$. On peut aussi utiliser $\partial_i f(a)$. |
+| Une fonction de classe $\mathcal{C}^1$ sur $\Omega$ admet en tout point $a$ de $\Omega$ un développement limité d'ordre 1.<br>Différentielle de $f$ en $a$. | La démonstration n'est pas exigible.<br>Une fonction de classe $\mathcal{C}^1$ sur $\Omega$ est continue sur $\Omega$.<br>Elle est définie comme la forme linéaire sur $\mathbb{R}^p$ : $\mathrm{d}f(a) : (h_1, \dots, h_p) \mapsto \sum_{i=1}^{p} \frac{\partial f}{\partial x_i}(a)\,h_i$.<br>Notation $\mathrm{d}f(a) \cdot h$. |
 
 ### b) Règle de la chaîne
 

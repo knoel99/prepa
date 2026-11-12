@@ -67,7 +67,10 @@ L'ensemble des activités proposées en classe préparatoire aux grandes écoles
 
 Les compétences doivent être acquises à l'issue de la formation en CPGE. Elles nécessitent d'être régulièrement mobilisées par les étudiants et sont évaluées en s'appuyant, par exemple, sur l'utilisation de grilles d'évaluation.
 
-[tbl-0.md](tbl-0.md)
+| Compétences | Exemples de capacités associées |
+| --- | --- |
+| S’approprier | – Rechercher, extraire et organiser de l’information ou des données en lien avec la situation étudiée.<br>– Identifier la complémentarité d’informations présentées sous des formes différentes (texte, représentation graphique, tableau, ).<br>– Énoncer ou dégager une problématique scientifique.<br>– Représenter la situation par un schéma modèle.<br>– Identifier les grandeurs pertinentes, leur attribuer un symbole.<br>– Relier le problème à une situation modèle connue.<br>– Acquérir de nouvelles connaissances en autonomie. |
+| Analyser / Raisonner | – Formuler des hypothèses.<br>– Décomposer un problème en plusieurs problèmes plus simples.<br>– Proposer une stratégie pour répondre à une problématique.<br>– Choisir, concevoir, justifier un protocole, un dispositif expérimental, un modèle ou des lois physiques ou chimiques.<br>– Évaluer des ordres de grandeur.<br>– Identifier les idées essentielles d’un document et leurs articulations.<br>– Relier qualitativement ou quantitativement différents éléments d’un ou de plusieurs documents. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 http://enseignementsup-recherche.gouv.fr
@@ -75,7 +78,10 @@ http://enseignementsup-recherche.gouv.fr
 Chimie TPC2
 page 3 sur 26
 
-[tbl-1.md](tbl-1.md)
+| Réaliser | – Mettre en œuvre les étapes d’une démarche, d’un protocole, d’un modèle.<br>– Extraire une information d’un texte, d’une représentation graphique, d’un tableau, d’un schéma, d’une photographie.<br>– Schématiser un dispositif, une expérience, une méthode de mesure.<br>– Utiliser le matériel et les produits de manière adaptée en respectant des règles de sécurité.<br>– Effectuer des représentations graphiques à partir de données.<br>– Mener des calculs analytiques ou à l’aide d’un langage de programmation, effectuer des applications numériques.<br>– Conduire une analyse dimensionnelle. |
+| --- | --- |
+| Valider | – Exploiter des observations, des mesures en estimant les incertitudes.<br>– Confronter les résultats d’un modèle à des résultats expérimentaux, à des données figurant dans un document, à ses connaissances.<br>– Confirmer ou infirmer une hypothèse, une information.<br>– Analyser les résultats de manière critique.<br>– Repérer les points faibles d’une argumentation (contradiction, partialité, in-complétude, ).<br>– Proposer des améliorations de la démarche ou du modèle. |
+| Communiquer | – À l’écrit comme à l’oral : présenter les étapes de sa démarche de manière synthétique, organisée et cohérente. rédiger une synthèse, une analyse, une argumentation. appuyer son propos sur des supports appropriés. utiliser un vocabulaire scientifique précis et choisir des modes de représentation adaptés (schémas, représentations graphiques, cartes mentales, ).<br>– Écouter, confronter son point de vue. |
 
 Le niveau de maîtrise de ces compétences dépend de l'**autonomie et de l'initiative** requises dans les activités proposées aux étudiants sur les notions et capacités exigibles du programme.
 
@@ -129,7 +135,12 @@ L'accent est mis sur la variabilité de la mesure d'une grandeur physique et sa 
 
 Le recours à la simulation vise à illustrer, sur la base de résultats expérimentaux, différents effets de la variabilité de la mesure d'une grandeur physique dans les cas des incertitudes-types composées et de la régression linéaire.
 
-[tbl-2.md](tbl-2.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+|  | Identifier les incertitudes liées, par exemple, à l’opérateur, à l’environnement, aux instruments ou à la méthode de mesure. Procéder à l’évaluation d’une incertitude-type par une approche statistique (évaluation de type A). Procéder à l’évaluation d’une incertitude-type par une autre approche que statistique (évaluation de type B). Associer un intervalle de confiance à l’écart-type dans l’hypothèse d’une distribution suivant la loi normale. |
+| Incertitudes-types composées. | Évaluer l’incertitude-type d’une grandeur qui s’exprime en fonction d’autres grandeurs, dont les incertitudes-types sont connues, à l’aide d’une somme, d’une différence, d’un produit ou d’un quotient. Comparer entre elles les différentes contributions lors de l’évaluation d’une incertitude-type composée. Capacité numérique : simuler, à l’aide d’un langage de programmation ou d’un tableur, un processus aléatoire de type simulation de Monte-Carlo permettant de caractériser la variabilité de la valeur d’une grandeur composée. |
+| Écriture du résultat d’une mesure. | Écrire, avec un nombre adapté de chiffres significatifs, le résultat d’une mesure et l’incertitude-type associée. |
+| Comparaison de deux valeurs ; écart normalisé. | Comparer deux valeurs dont les incertitudes-types sont connues à l’aide de leur écart normalisé. Analyser les causes d’une éventuelle incompatibilité entre le résultat d’une mesure et le résultat attendu par une modélisation. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 http://enseignementsup-recherche.gouv.fr
@@ -137,7 +148,8 @@ http://enseignementsup-recherche.gouv.fr
 Chimie TPC2
 page 6 sur 26
 
-[tbl-3.md](tbl-3.md)
+| Régression linéaire. | Utiliser un logiciel de régression linéaire afin d’obtenir les valeurs des paramètres du modèle. Analyser les résultats obtenus à l’aide d’une procédure de validation : analyse graphique intégrant les barres d’incertitude ou analyse des écarts normalisés. Capacité numérique : à l’aide d’un langage de programmation ou d’un tableur, simuler un processus aléatoire de variation des valeurs expérimentales de l’une des grandeurs  simulation de Monte-Carlo  pour évaluer l’incertitude sur les paramètres du modèle. |
+| --- | --- |
 
 ## 2 Mesures et capacités expérimentales
 
@@ -158,7 +170,10 @@ Le matériel nécessaire à l'acquisition de l'ensemble des capacités ci-dessou
 
 Les étudiants doivent prendre conscience du risque lié à la manipulation, au rejet et au stockage des espèces chimiques. L'apprentissage et le respect des règles de sécurité leur permettent de prévenir et de minimiser ce risque. Futurs ingénieurs, chercheurs, enseignants, ils doivent être sensibilisés au respect de la législation et à l'impact de leur activité sur l'environnement.
 
-[tbl-4.md](tbl-4.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Prévention du risque chimique Règles de sécurité au laboratoire. Classes et catégories de danger. Pictogrammes de sécurité pour les produits chimiques. Mentions de danger (H), conseils de prudence (P). Fiches de données de sécurité (FDS). | Adopter une attitude responsable et adaptée au travail en laboratoire. Relever les indications sur le risque associé au prélève-ment, au mélange et aux conditions de stockage des produits chimiques. Développer une attitude autonome dans la prévention des risques. |
+| Prévention de l’impact environnemental Traitement et rejet des espèces chimiques. | Adapter le mode d’élimination d’une espèce chimique ou d’un mélange en fonction des informations recueillies sur la toxicité ou les risques. Sélectionner, parmi plusieurs modes opératoires, celui qui minimise les impacts environnementaux. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 http://enseignementsup-recherche.gouv.fr
@@ -168,7 +183,9 @@ page 7 sur 26
 
 ## 2.2 Mesures de grandeurs physiques
 
-[tbl-5.md](tbl-5.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Mesures de :<br>– Volume<br>– Masse<br>– pH<br>– Conductance et conductivité<br>– Tension et intensité du courant électrique<br>– Température<br>– Pouvoir rotatoire<br>– Indice de réfraction<br>– Absorbance et transmittance | Sélectionner et utiliser le matériel adapté à la précision requise. Distinguer les instruments de verrerie In et Ex. Préparer une solution de concentration en masse ou en quantité de matière donnée à partir d’un solide, d’un liquide, d’une solution de composition connue avec le matériel approprié. Utiliser les méthodes et le matériel adéquats pour trans-férer l’intégralité du solide ou du liquide pesé. Utiliser un appareil de mesure (balance, pH-mètre, conductimètre, voltmètre, thermomètre, réfractomètre, spectrophotomètre, polarimètre) en s’appuyant sur une notice. Mettre en œuvre des mesures calorimétriques à pression constante. Choisir les électrodes adaptées à une mesure électrochimique. Construire un dispositif électrochimique à partir de sa représentation symbolique. Étalonner une chaîne de mesure. |
 
 ## 2.3 Synthèses chimiques
 
@@ -179,7 +196,13 @@ Les différentes techniques utilisées permettent de réaliser les opérations d
 - chauffage et refroidissement ;
 - séparation et purification : extraction liquide-liquide ou liquide-solide, filtrations, distillation, séchage d'un liquide ou d'un solide, séparation avec usage de l'évaporateur rotatif, recristallisation.
 
-[tbl-6.md](tbl-6.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Transformation chimique | Choisir la verrerie adaptée à la transformation réalisée et aux conditions opératoires mises en œuvre. |
+| Transformations à chaud, à froid, à température am-biante. Contrôle et régulation de la température du milieu réac-tionnel. | Réaliser le ou les montages appropriés et en expliquer le principe et l’intérêt. Choisir ou justifier l’ordre d’introduction des réactifs. Réaliser et réguler une addition au goutte à goutte. Utiliser le moyen de chauffage ou de refroidissement adé-quat. Suivre et contrôler l’évolution de la température dans le réacteur. Choisir un moyen approprié pour réguler une éventuelle ébullition. Utiliser un réfrigérant, contrôler et réguler le reflux. |
+| Suivi de l’évolution de la transformation. | Mettre en œuvre des méthodes permettant de suivre qualitativement ou quantitativement l’avancement de la transformation. |
+| Séparation et purification | Choisir ou justifier un protocole de séparation ou de purification d’une espèce chimique, sur la base de données fournies ou issues d’observations et/ou de mesures. |
+| Séparation de deux liquides non miscibles. | Réaliser une extraction liquide-liquide. Identifier la nature des phases dans une ampoule à décanter. Distinguer extraction et lavage d’une phase. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 http://enseignementsup-recherche.gouv.fr
@@ -187,7 +210,15 @@ http://enseignementsup-recherche.gouv.fr
 Chimie TPC2
 page 8 sur 26
 
-[tbl-7.md](tbl-7.md)
+| Séparations par distillation. | Réaliser une hydrodistillation. Réaliser une distillation fractionnée. |
+| --- | --- |
+| Séparation de deux espèces chimiques dissoutes dans une phase liquide. | Élaborer et mettre en œuvre un protocole de séparation de deux espèces dissoutes dans une phase liquide. |
+| Séparation d’un soluté du solvant. | Expliquer l’intérêt de l’évaporateur rotatif. |
+| Séparation d’un liquide et d’un solide. | Réaliser et mettre en œuvre une filtration simple, une filtration sous pression réduite. Choisir et justifier la méthode de filtration adaptée au système étudié. |
+| Lavage d’un solide. | Réaliser et justifier les différentes étapes du lavage d’un solide : ajout du solvant de lavage, trituration, essorage. |
+| Recristallisation d’un solide. | Expliquer et mettre en œuvre la technique de recristallisation. Justifier à l’aide de données pertinentes et/ou par l’observation le choix d’un solvant de recristallisation et la quantité mise en œuvre. |
+|  | Sécher un solide dans une étuve. Estimer, par des mesures de masse, l’efficacité du séchage. |
+|  | Utiliser un desséchant solide et estimer correctement, par l’observation, la quantité à utiliser. |
 
 ## 2.4 Analyses qualitatives et quantitatives
 
@@ -195,7 +226,12 @@ Au cours des deux années, l'étudiant acquiert la maîtrise de différentes tec
 
 Les techniques utilisées dans la formation des TPC, lors des analyses qualitatives et quantitatives, sont les suivantes : pH-métrie, conductimétrie, potentiométrie à intensité nulle, spectrophotométrie UV-visible, polarimétrie, réfractométrie, chromatographie sur couche mince.
 
-[tbl-8.md](tbl-8.md)
+| Nature et méthodes | Capacités exigibles |
+| --- | --- |
+| Caractérisation d’une espèce chimique et contrôle de sa pureté | Proposer ou mettre en œuvre, à partir d’informations fournies, des tests qualitatifs préalables à l’élaboration d’un protocole. |
+| Chromatographies sur couche mince. | Mettre en œuvre une chromatographie sur couche mince pour la caractérisation d’une espèce chimique et le suivi d’une transformation. Justifier le choix de la méthode de révélation utilisée. |
+| Détermination expérimentale de grandeurs physiques ou spectroscopiques caractéristiques de l’espèce chimique (les principes théoriques de la RMN sont hors programme). | Extraire d’une banque de données des informations sur les propriétés physiques des espèces chimiques. Mesurer une température de fusion. Mesurer un indice de réfraction. Mesurer un pouvoir rotatoire. Mesurer une absorbance. Déterminer un coefficient d’absorption molaire en spectrophotométrie UV-visible. Comparer les données tabulées aux valeurs mesurées et interpréter d’éventuels écarts. Comparer les caractéristiques d’un produit synthétisé avec celles du produit commercial. À partir d’une mesure appropriée, déterminer le rendement d’une synthèse, d’une méthode de séparation. |
+| Dosages par étalonnage | Déterminer une concentration en exploitant la mesure de grandeurs physiques caractéristiques de l’espèce chimique ou en construisant et en utilisant une courbe d’étalonnage. Déterminer une concentration ou une quantité de matière par spectrophotométrie UV-visible. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 http://enseignementsup-recherche.gouv.fr
@@ -203,7 +239,10 @@ http://enseignementsup-recherche.gouv.fr
 Chimie TPC2
 page 9 sur 26
 
-[tbl-9.md](tbl-9.md)
+| Dosages par titrage Titrages directs, indirects. Équivalence. Titrages simples, successifs, simultanés. Méthodes expérimentales de suivi d’un titrage : pH-métrie, conductimétrie, potentiométrie à intensité nulle, indicateurs colorés de fin de titrage. | Identifier et exploiter la réaction support du titrage (re-censer les espèces présentes dans le milieu au cours du titrage, repérer l’équivalence, justifier qualitativement l’allure de la courbe ou le changement de couleur ou d’aspect observé). Proposer ou justifier le protocole d’un titrage à l’aide de données fournies ou à rechercher. Mettre en œuvre un protocole expérimental correspondant à un titrage direct ou indirect. Choisir et utiliser un indicateur coloré de fin de titrage. |
+| --- | --- |
+| Méthodes d’exploitation des courbes expérimentales. | Exploiter une courbe de titrage pour déterminer la quantité de matière, masse ou concentration de l’espèce titrée. Exploiter une courbe de titrage pour déterminer une valeur expérimentale d’une constante thermodynamique d’équilibre. Utiliser un logiciel de simulation pour tracer des courbes de distribution et confronter la courbe de titrage simulée à la courbe expérimentale. Justifier la nécessité d’effectuer un titrage indirect. Distinguer équivalence et repérage de fin de titrage. |
+| Suivi cinétique de transformations chimiques Suivi en continu de l’évolution temporelle d’une grandeur physique. Limitation de l’évolution temporelle (trempe) d’un système par dilution, transformation chimique ou refroidissement. Régulation de température. | Choisir une méthode de suivi prenant en compte la fa-cilité de mise en œuvre, les propriétés des espèces chimiques étudiées, la durée de la transformation estimée ou fournie. Exploiter les résultats d’un suivi temporel de concentration pour déterminer les caractéristiques cinétiques d’une réaction. Proposer et mettre en œuvre des conditions expérimentales permettant la simplification de la loi de vitesse. Déterminer la valeur d’une énergie d’activation. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 http://enseignementsup-recherche.gouv.fr
@@ -222,8 +261,6 @@ Tout au long des deux années, la formation en chimie privilégie la capacité d
 Il s'agit de montrer que la chimie est une science au sein de laquelle la dialectique entre savoirs et méthodes permet d'aborder des situations nouvelles et de construire de nouvelles connaissances en chimie mais aussi aux interfaces avec la biologie, la physique, les géosciences. Ainsi formés en chimie, les futurs ingénieurs ou chercheurs scientifiques pourront être acteurs de l'innovation, que ce soit dans le cadre de la recherche, du développement et de la production industrielle pour relever les défis sociétaux et environnementaux à venir.
 
 L'ordre de présentation des contenus proposé n'est pas nécessairement celui qui doit être adopté par l'enseignant qui dispose de toute liberté pour effectuer des choix et établir sa propre progression annuelle dont le seul objectif reste de permettre l'acquisition par tous les étudiants de l'ensemble des capacités exigibles. Un travail en collaboration avec l'enseignant de physique est vivement recommandé afin de favoriser les apprentissages sur les domaines communs abordés dans les deux disciplines. Par ailleurs, les contenus thématiques précisent les concepts et les modèles à étudier : l'enseignant les aborde à partir de problématiques authentiques et les illustre par des applications concrètes et motivantes.
-
-[tbl-10.md](tbl-10.md)
 
 ## 1. Transformations chimiques de la matière : aspects thermodynamique et cinétique
 
@@ -261,7 +298,11 @@ Les transformations physico-chimiques envisagées sont des transformations isoba
 
 Problématiques, illustrations et applications sont choisies dans le domaine industriel (optimisation d'une synthèse, traitement d'une eau par procédés osmotiques, etc), en biologie (ATP et réactions couplées, respiration, etc.), et en géosciences (sédimentation, concrétions calcaires, etc.), mais aussi au niveau du laboratoire.
 
-[tbl-11.md](tbl-11.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Système physico-chimique Identités thermodynamiques ; potentiel chimique. Entropie, entropie molaire standard absolue. Enthalpie libre. | Écrire les identités thermodynamiques pour les fonctions U, H et G. Distinguer et justifier le caractère intensif ou extensif des grandeurs physiques utilisées. |
+| Potentiel chimique dans le cas modèle du gaz parfait : ln Po t en t i e l c h im ique réf ln dans les cas modèles de :<br>– espèces chimiques en phase condensée en mélange idéal ;<br>– solutés infiniment dilués. Influence de la pression sur réf pour des espèces en phase condensée. | Établir l’expression du potentiel chimique dans le cas modèle du gaz parfait pur. Utiliser le potentiel chimique pour prévoir l’évolution d’un système contenant une espèce chimique dans plusieurs phases. Exprimer l’enthalpie libre d’un système chimique en fonction des potentiels chimiques. Déterminer une variation d’enthalpie libre entre deux états du système chimique. |
+| Osmose, pression osmotique d’une solution. | Utiliser le potentiel chimique pour interpréter le transfert d’un solvant au travers d’une membrane. Relier la pression osmotique à la différence de potentiel chimique du solvant dans les deux phases. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 
@@ -271,7 +312,9 @@ Chimie TPC2
 
 page 12 sur 26
 
-[tbl-12.md](tbl-12.md)
+| Enthalpie de réaction, entropie de réaction, enthalpie libre de réaction ; grandeurs standard associées. Relation entre enthalpie libre de réaction et quotient de réaction. Équilibre physico-chimique. Constante thermodynamique d’équilibre ; relation de van’t Hoff. Relation entre enthalpie libre de réaction, constante thermodynamique d’équilibre et quotient de réaction. | Justifier qualitativement ou prévoir le signe de l’entropie standard de réaction. Relier enthalpie libre de réaction et création d’entropie lors d’une transformation d’un système physico-chimique. Prévoir le sens d’évolution d’un système physico-chimique dans un état donné à l’aide de l’enthalpie libre de réaction. Déterminer une grandeur standard de réaction à l’aide de données thermodynamiques et de la loi de Hess. Déterminer la valeur de la constante thermodynamique d’équilibre à une température quelconque. Déterminer la composition chimique d’un système dans l’état final, en distinguant les cas d’équilibre chimique et de transformation totale, pour une transformation modélisée par une ou plusieurs réactions chimiques. Capacité numérique : tracer, à l’aide d’un langage de programmation, le taux d’avancement à l’équilibre en fonction de la température pour un système siège d’une transformation chimique modélisée par une seule réaction. |
+| --- | --- |
+| Nombre de degrés de liberté d’un système physico-chimique à l’équilibre ; variance. | Reconnaître si une grandeur intensive est ou non un facteur d’équilibre. Dénombrer les degrés de liberté d’un système à l’équilibre et interpréter le résultat. |
 
 ## 1.2 Procédés industriels continus : aspects cinétiques et thermodynamiques
 
@@ -287,7 +330,9 @@ Les modèles de réacteurs continus idéaux étudiés sont transposables aux ré
 
 Sensibiliser les étudiants aux enjeux spécifiques du secteur industriel est un élément majeur de leur formation. Des procédés chimiques innovants s'imposent pour développer des techniques et des appareils adaptés permettant d'obtenir des rendements supérieurs à ceux des procédés conventionnels, tout en limitant leurs impacts environnementaux, en mettant au point des procédés plus sûrs, moins consommateurs d'énergie, des procédés cherchant à optimiser la consommation de matières premières et de solvants qui sont choisis moins polluants.
 
-[tbl-13.md](tbl-13.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| D’un protocole de laboratoire à un procédé industriel Opérations unitaires d’un procédé. Procédés discontinus. Procédés continus en régime stationnaire : débit de matière en masse et en quantité de matière, bilan de matière. | Exploiter un schéma de procédé légendé. Identifier un procédé continu ou discontinu. Effectuer un bilan de matière global ou sur une seule espèce pour une opération unitaire d’un procédé continu de caractéristiques données. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 http://enseignementsup-recherche.gouv.fr
@@ -295,7 +340,10 @@ http://enseignementsup-recherche.gouv.fr
 Chimie TPC2
 page 13 sur 26
 
-[tbl-14.md](tbl-14.md)
+| Cinétique de transformations en réacteur chimique ouvert Modèle du réacteur parfaitement agité continu en régime stationnaire dans le cas d’un écoulement de débits en volume égaux à l’entrée et à la sortie ; dimensionnement du réacteur. Taux de conversion d’un réactif. Temps de passage. | Effectuer un bilan de matière pour un réacteur parfaitement agité continu. Relier le taux de conversion du réactif au temps de passage pour une transformation modélisée par une réaction de loi de vitesse donnée. Estimer le dimensionnement d’un réacteur parfaitement agité continu pour un taux de conversion et un débit de matière donnés. |
+| --- | --- |
+| Modèle du réacteur chimique en écoulement piston iso-therme en régime stationnaire dans le cas de débits en volume égaux à l’entrée et à la sortie du réacteur ; dimensionnement du réacteur. | Établir un bilan de matière pour un réacteur en écoulement piston. Relier le taux de conversion en sortie d’un réacteur en écoulement piston et le temps de passage pour une transformation modélisée par une loi de vitesse d’ordre 1. Estimer le dimensionnement d’un réacteur en écoulement piston pour un taux de conversion et un débit de matière donné. |
+| Étude thermique d’un réacteur chimique ouvert Bilan énergétique sur un réacteur parfaitement agité continu en régime stationnaire dans le cas de débits en volume égaux à l’entrée et à la sortie. Sécurité des réacteurs : flux thermique et régulation de température. | Effectuer un bilan énergétique sur un réacteur parfaitement agité continu en régime stationnaire. Déterminer la température de fonctionnement d’un réacteur parfaitement agité continu de caractéristiques données dans l’hypothèse d’une transformation adiabatique. Déterminer le flux thermique échangé par un réacteur parfaitement agité dans des conditions de fonctionnement données. Capacité numérique : à l’aide d’un langage de programmation, déterminer le(s) point(s) de fonctionnement (température et taux de conversion) d’un réacteur parfaitement agité continu siège d’une transformation modélisée par une réaction unique et en discuter la stabilité. |
 
 ### 1.3 Changements de phase de corps purs et de mélanges binaires
 
@@ -303,7 +351,9 @@ L'étude des changements de phase de corps purs et de mélanges binaires s'effec
 
 L'enseignant choisit des exemples concrets relatifs à des problématiques rencontrées au laboratoire et à des procédés industriels.
 
-[tbl-15.md](tbl-15.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Corps pur, mélange, système binaire, fractions molaire et massique. Miscibilité totale, partielle ou nulle. | Convertir des fractions molaires en fractions massiques dans le cas de systèmes binaires et inversement. Interpréter la miscibilité à l’échelle microscopique par les interactions entre entités. Citer la température comme facteur d’influence de la miscibilité. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 http://enseignementsup-recherche.gouv.fr
@@ -311,7 +361,9 @@ http://enseignementsup-recherche.gouv.fr
 Chimie TPC2
 page 14 sur 26
 
-[tbl-16.md](tbl-16.md)
+| Diagrammes isobares d’équilibre liquide- vapeur :<br>– avec miscibilité totale à l’état liquide,<br>– avec miscibilité nulle à l’état liquide,<br>– avec miscibilité partielle à l’état liquide. éorème des moments chimiques. | Construire un diagramme isobare d’équilibre entre phases d’un mélange binaire à partir d’informations relatives aux courbes d’analyse thermique. Décrire les caractéristiques des mélanges homoazéo-tropes, hétéroazéotropes. Exploiter les diagrammes isobares d’équilibre entre phases, pour une composition en fraction molaire ou massique donnée :<br>– l’allure de la courbe d’analyse thermique en indi-quant le nombre de degrés de liberté du système sur chaque partie de la courbe ;<br>– déterminer les températures de début et de fin de changement d’état ;<br>– déterminer la composition des phases en présence à une température fixée ainsi que les quantités de matière ou les masses dans chaque phase. Déterminer la solubilité d’une des espèces chimiques du système binaire dans l’autre à partir du diagramme binaire. |
+| --- | --- |
+| Distillations. | Interpréter une distillation simple, une hydrodistillation, une distillation fractionnée, à l’aide des diagrammes isobares d’équilibre liquide-vapeur. Mettre en œuvre une distillation fractionnée ou une hydrodistillation à la pression atmosphérique. |
 
 ## 1.4 Thermodynamique et cinétique des transformations modélisées par des réactions d'oxydo-réduction
 
@@ -323,7 +375,11 @@ L'approche de l'électrochimie proposée ici privilégie les raisonnements quali
 
 L'écart entre le potentiel d'une électrode et son potentiel d'équilibre est appelé surpotentiel plutôt que surtension pour des raisons pédagogiques, en cohérence avec le vocabulaire anglo-saxon correspondant.
 
-[tbl-17.md](tbl-17.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Relation entre enthalpie libre de réaction et potentiels de Nernst des couples mis en jeu dans une réaction d’oxydoréduction. | Citer et exploiter la relation entre l’enthalpie libre de réaction et les potentiels de Nernst des couples mis en jeu dans une réaction d’oxydo-réduction. |
+| Relation entre enthalpie libre standard de réaction et potentiels standard des couples impliqués. | Déterminer l’enthalpie libre standard d’une réaction d’oxydo-réduction à partir des potentiels standard des couples mis en jeu. Déterminer la valeur du potentiel standard d’un couple d’oxydo-réduction à partir de données thermodynamiques (constantes d’équilibre, potentiels standard). |
+| Approche thermodynamique du fonctionnement d’une pile électrochimique. | Relier tension à vide d’une pile et enthalpie libre de réaction. Décrire et expliquer le fonctionnement d’une pile électrochimique à partir de données sur sa constitution et de tables de potentiels standard. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 http://enseignementsup-recherche.gouv.fr
@@ -331,7 +387,11 @@ http://enseignementsup-recherche.gouv.fr
 Chimie TPC2
 page 15 sur 26
 
-[tbl-18.md](tbl-18.md)
+| Courbes courant-potentiel sur une électrode en régime stationnaire :<br>– surpotentiel,<br>– systèmes rapides et systèmes lents,<br>– nature de l’électrode,<br>– courant limite de diffusion,<br>– vagues successives,<br>– domaine d’inertie électrochimique du solvant. | Relier vitesse de réaction électrochimique et intensité du courant. Identifier les espèces électroactives pouvant donner lieu à une limitation en courant par diffusion. Relier, qualitativement ou quantitativement, l’intensité du courant limite de diffusion à la concentration du réactif, au nombre d’électrons échangés et à la surface im-mergée de l’électrode. Tracer l’allure de courbes courant-potentiel à partir de données fournies. Identifier les paramètres d’influence du domaine d’inertie électrochimique du solvant. |
+| --- | --- |
+| Utilisation des courbes courant-potentiel Transformations spontanées :<br>– notion de potentiel mixte,<br>– fonctionnement d’une pile électrochimique. | Tracer et utiliser des courbes courant-potentiel. Reconnaitre une transformation spontanée et étudier qualitativement sa vitesse à partir de courbes courant-potentiel données. Utiliser les courbes courant-potentiel pour rendre compte du fonctionnement d’une pile électrochimique et prévoir la valeur de la tension à vide. Citer les paramètres influençant la résistance interne d’une pile. |
+| Transformations forcées : électrolyse, recharge d’un accu-mulateur. | Mettre en œuvre une électrolyse. Utiliser les courbes courant-potentiel pour rendre compte du fonctionnement d’un dispositif siège d’une électrolyse et prévoir la valeur de la tension minimale à imposer. Utiliser les courbes courant-potentiel pour justifier la nécessité :<br>– de purifier une solution électrolytique avant l’électrolyse ;<br>– de choisir les électrodes permettant de réaliser l’électrolyse voulue. Déterminer un rendement faradique à partir d’informations fournies concernant le dispositif étudié. Déterminer la masse de produit formé pour une durée et des conditions données d’électrolyse. Citer les paramètres influençant la résistance interne du dispositif siège d’une électrolyse. |
+| Stockage et conversion d’énergie chimique. | Identifier piles, électrolyseurs et accumulateurs comme des dispositifs mettant en jeu des conversions entre énergie chimique et énergie électrique. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 http://enseignementsup-recherche.gouv.fr
@@ -356,7 +416,12 @@ Le modèle quantique de l'atome d'hydrogène et des atomes polyélectroniques es
 
 Cette partie est par ailleurs l'occasion de relier la construction du tableau périodique des éléments, utilisé depuis le lycée, à la modélisation quantique de l'atome et de compléter la description de l'organisation de cet outil essentiel pour les chimistes.
 
-[tbl-19.md](tbl-19.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Fonctions d’onde électroniques de l’atome d’hydrogène. Nombres quantiques , , , . Énergie et rayon associés à une fonction d’onde. | Interpréter  comme la densité de probabilité de présence d’un électron en un point et la relier à la densité de charge. Prévoir qualitativement, pour l’atome d’hydrogène et les ions hydrogénoïdes, l’évolution du rayon et de l’énergie associés à une fonction d’onde en fonction du nombre quantique principal. |
+| Orbitales des atomes polyélectroniques, représentation schématique. Configuration électronique d’un atome et de ses ions. Électrons de cœur et de valence. | Dessiner l’allure des orbitales atomiques et . Établir la configuration électronique d’un atome ou d’un ion à l’état fondamental. Déterminer le nombre d’électrons non appariés d’un atome dans son état fondamental. |
+| Notion qualitative de charge effective. Électronégativité. Rayon d’une orbitale atomique, polarisabilité. | Relier qualitativement le rayon associé à une orbitale atomique à la charge effective. Relier qualitativement l’énergie associée à une orbitale atomique à l’électronégativité de l’atome. Relier qualitativement le rayon associé aux orbitales de valence d’un atome à sa polarisabilité. |
+| Architecture du tableau périodique des éléments. Organisation par blocs. | Relier la position d’un élément dans le tableau périodique à la configuration électronique de l’atome associé dans son état fondamental. Situer dans le tableau les familles suivantes : métaux al-calins et alcalino-terreux, halogènes et gaz nobles. |
 
 ### 2.2 Orbitales moléculaires et réactivité
 
@@ -374,7 +439,10 @@ De même, la construction des diagrammes d'orbitales moléculaires de systèmes 
 
 Dans le but de disposer de modèles simples applicables en chimie organique, l'approximation des orbitales frontalières permet de prévoir la réactivité électrophile ou nucléophile des entités mises en jeu; ce modèle complète l'étude de l'addition nucléophile et de la substitution nucléophile abordées en première année. Ces orbitales peuvent être obtenues grâce à des logiciels ou à partir de bases de données.
 
-[tbl-20.md](tbl-20.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Construction des orbitales moléculaires Méthode de Combinaison Linéaire des Orbitales Atomiques. Interaction de deux orbitales atomiques sur deux centres :<br>– recouvrement ;<br>– orbitales liante, antiliante, non liante ;<br>– énergie d’une orbitale moléculaire ;<br>– orbitale , orbitale ;<br>– représentation conventionnelle d’une orbitale moléculaire par schématisation graphique de la combinaison linéaire des orbitales atomiques. Interaction d’orbitales de fragments. Diagramme d’orbitales moléculaires : occupation des niveaux, cas des entités radicalaires. Ordre de liaison dans les molécules diatomiques. | Identifier les conditions d’interaction de deux orbitales atomiques : recouvrement et critère énergétique. Construire des orbitales moléculaires de molécules diatomiques par interaction d’orbitales atomiques du même type ( , ). Reconnaître le caractère liant, antiliant, non liant d’une orbitale moléculaire à partir de sa représentation conventionnelle ou d’une surface d’iso-densité. Identifier la symétrie ou d’une orbitale moléculaire à partir de sa représentation conventionnelle ou d’une surface d’iso-densité. Proposer une représentation conventionnelle d’une orbitale moléculaire tenant compte d’une éventuelle dissymétrie du système. Justifier la dissymétrie d’une orbitale moléculaire obtenue par interaction d’orbitales atomiques centrées sur des atomes d’éléments différents. Prévoir ou interpréter l’ordre énergétique des orbitales moléculaires et établir qualitativement un diagramme énergétique d’orbitales d’une molécule diatomique. Justifier l’existence d’interactions entre orbitales de frag-ment en termes de recouvrement ou d’écart d’énergie. Décrire l’occupation des niveaux d’un diagramme d’orbitales moléculaires. Interpréter un diagramme d’orbitales moléculaires obtenu par interaction des orbitales de deux fragments, fournies. Relier, dans une molécule diatomique, l’évolution des caractéristiques de la liaison à l’évolution de l’ordre de liaison. |
+|  | Identifier les orbitales frontalières à partir d’un diagramme d’orbitales moléculaires de valence fourni. Utiliser les orbitales frontalières pour prévoir la réactivité nucléophile ou électrophile d’une entité (molécule ou ion). Interpréter l’addition nucléophile sur le groupe carbonyle et la substitution nucléophile en termes d’interactions frontalières. Comparer la réactivité de deux entités à l’aide des orbitales frontalières. |
 
 ## 2.3 Constitution et réactivité des complexes
 
@@ -396,7 +464,11 @@ Pour l'étude de la stabilité des complexes en solution aqueuse, les équations
 
 Les complexes peuvent être utilisés comme catalyseurs, par exemple pour des hydrogénations et la formation de polymères vinyliques. Aucun cycle catalytique n'est exigible, mais les étapes d'un cycle fourni doivent être reconnues par l'étudiant. Le formalisme de Green est hors-programme.
 
-[tbl-21.md](tbl-21.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Structure des complexes Modélisation de la liaison dans un complexe entre une entité du bloc et un ligand -donneur intervenant par une seule orbitale. | Reconnaitre le(s) site(s) de coordination d’un ligand à partir d’un schéma de Lewis. Établir qualitativement le diagramme d’interaction entre une orbitale d’une entité du bloc et une orbitale d’un ligand -donneur. |
+| Stabilité des complexes métalliques en solution aqueuse Constantes de formation et de dissociation. Diagramme de prédominance en fonction de pL. Effet chélate. | Extraire, de ressources disponibles, les données thermodynamiques pertinentes pour prévoir qualitativement l’état final d’un système siège d’une unique réaction de complexation ou pour interpréter des observations expérimentales. Utiliser les diagrammes de prédominance pour prévoir des espèces incompatibles ou la nature des espèces ma-joritaires. Retrouver les valeurs de constantes thermodynamiques d’équilibre par lecture de courbes de distribution et de diagrammes de prédominance (et réciproquement). Interpréter l’évolution du caractère oxydant ou réducteur d’une entité par complexation. Interpréter l’effet d’un ligand polydenté sur la constante de formation d’un complexe. Préparer, analyser, caractériser ou déterminer la constante de formation d’un complexe d’une entité du bloc . Mettre en œuvre une réaction de complexation pour réaliser une analyse qualitative ou quantitative en solution aqueuse. |
+| Activité catalytique des complexes Cycles catalytiques :<br>– étapes d’association et de dissociation, d’addition oxydante et d’élimination réductrice, d’insertion et d’élimination ;<br>– catalyseurs et précurseurs de catalyseur. Hydrogénation en catalyse homogène. Polymérisation des alcènes par coordination. | Établir l’équation de la réaction catalysée à partir de la donnée d’un cycle catalytique. Reconnaître la nature d’une étape dans un cycle catalytique. Proposer un ou des produits plausibles d’une étape d’un cycle dont les réactifs sont donnés. Identifier la nature des étapes intervenant lors de l’hydrogénation en catalyse homogène et de la polymérisation des alcènes par coordination, les cycles catalytiques étant fournis. Proposer une structure pour la macromolécule linéaire obtenue par polymérisation d’un alcène donné. Déterminer la structure de l’alcène permettant de synthétiser une macromolécule linéaire donnée. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 
@@ -434,7 +506,9 @@ Le cours et les activités s'appuient sur des exemples issus aussi bien des doma
 - pratiquer un raisonnement par analogie (analyse de réactivités et écriture de mécanismes);
 - proposer une stratégie de synthèse à l'aide d'une banque de réactions ou des réactions au programme.
 
-[tbl-22.md](tbl-22.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Familles fonctionnelles en chimie organique. ermodynamique et cinétique des transformations de la matière en chimie organique. Électrophilie et nucléophilie. | Identifier dans une entité donnée les familles fonctionnelles suivantes : alcène, alcyne, halogénoalcane, alcool, 1,2-diol, ester sulfonique, éther-oxyde, époxyde, amine, aldéhyde, cétone, hémiacétal, acétal, acide carboxylique, ester, amide, chlorure d’acyle, anhydride d’acide. Discuter des aspects thermodynamiques et cinétiques des transformations effectuées à l’aide de données tabulées et de résultats expérimentaux. Identifier les sites électrophiles et nucléophiles des réactifs à l’aide de leurs structures de Lewis ou de leurs orbitales frontalières. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 http://enseignementsup-recherche.gouv.fr
@@ -442,11 +516,18 @@ http://enseignementsup-recherche.gouv.fr
 Chimie TPC2
 page 20 sur 26
 
-[tbl-23.md](tbl-23.md)
+| Modélisation de la géométrie d’approche de réactifs. Stratégie de synthèse. | Prévoir ou justifier la géométrie privilégiée d’approche de réactifs à partir de leurs orbitales frontalières fournies. Justifier la nécessité de protéger un groupe caractéristique dans une synthèse multi-étapes. Analyser une synthèse multi-étapes en termes de stratégie de synthèse : ordre des étapes, protection de groupes caractéristiques, étapes d’activation. Élaborer une synthèse multi-étapes en utilisant éventuel-lement une banque de réactions fournie. Analyser les impacts environnementaux d’une stratégie de synthèse. |
+| --- | --- |
+|  | Conduire des synthèses, des purifications, des carac-térisations et des analyses de la pureté de produits à l’aide de protocoles donnés. Proposer ou adapter un protocole expérimental permettant de réaliser une synthèse organique à partir de données fournies. Analyser et justifier les choix expérimentaux dans une synthèse organique. |
 
 ### 3.1 Conversion de groupes caractéristiques
 
-[tbl-24.md](tbl-24.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Additions électrophiles sur les doubles liaisons carbone-carbone Hydratation en milieu acide : conditions expérimentales, régiosélectivité, réactivité comparée des alcènes, mécanisme limite. Hydroboration d’une double liaison carbone-carbone terminale par le borane : régiosélectivité, mécanisme limite de l’addition du borane sur l’alcène ; hydrolyse oxydante. | Prévoir ou justifier la régiosélectivité de l’hydratation à l’aide de la stabilité des carbocations intermédiaires. Prévoir ou justifier la régiosélectivité de l’hydroboration à l’aide des effets stériques. |
+| Additions nucléophiles suivies du départ d’un nucléo-fuge Passage de l’acide carboxylique aux amides et aux esters. Activation ex situ du groupe carboxyle sous forme d’un chlorure d’acyle ou d’un anhydride d’acide. Activation in situ du groupe carboxyle par protonation. Autres activations du groupe carboxyle : utilisation d’une banque de réactions. Synthèse des esters à partir des acides carboxyliques, des chlorures d’acyle et des anhydrides d’acide : aspects cinétiques et thermodynamiques, mécanismes limites. Synthèse des amides à partir des acides carboxyliques, des chlorures d’acyle et des anhydrides d’acide : aspects cinétiques et thermodynamiques, mécanismes limites. | Comparer les réactivités électrophiles des acides carboxyliques, chlorures d’acyle, anhydrides d’acide, esters, amides, les aptitudes nucléofuges des groupes partants dans les molécules correspondantes et en déduire l’importance de l’activation du groupe carboxyle. Proposer et/ou analyser, le cas échéant à partir d’une banque de réactions fournie, différents moyens d’activation d’un groupe carboxyle. Expliquer comment obtenir un bon rendement de synthèse d’un ester à partir d’un alcool primaire ou secon-daire et d’un acide carboxylique, selon la méthode d’activation choisie et les conditions expérimentales. Justifier le choix des conditions expérimentales retenues pour la synthèse des amides. |
+| Des amides ou esters à l’acide carboxylique. Hydrolyses en milieu acide et en milieu basique des esters et des amides : conditions expérimentales, mécanismes. | Justifier le choix des conditions opératoires d’hydrolyse. |
+| Utilisation de la synthèse d’amides ou d’esters pour la protection des groupes carboxyle, amino ou hydroxyle. | Reconnaître ou justifier la nécessité de protéger un groupe carboxyle, amino ou hydroxyle dans le cadre d’une stratégie de synthèse. Proposer ou justifier des conditions de protection ou de déprotection d’un groupe carboxyle, amino ou hydroxyle à partir d’une banque de réactions fournie. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 http://enseignementsup-recherche.gouv.fr
@@ -454,11 +535,19 @@ http://enseignementsup-recherche.gouv.fr
 Chimie TPC2
 page 21 sur 26
 
-[tbl-25.md](tbl-25.md)
+| Synthèse de polyesters et de polyamides à partir de di-acides carboxyliques. Structure primaire des peptides et protéines : acides -aminés, liaison peptidique. | Proposer des réactifs permettant de synthétiser un polyester ou un polyamide donné. Représenter le polyester ou le polyamide obtenu par polymérisation de monomères donnés. Justifier les choix expérimentaux effectués dans un protocole donné de synthèse de polyester ou de polyamide. Identifier un peptide ou une protéine comme un enchaî-nement d’unités issues d’acides -aminés (aucune structure ou nomenclature d’acides -aminés n’est exigible). Identifier les chaînes latérales dans des acides -aminés, des peptides ou des protéines fournis. |
+| --- | --- |
+| Conversion de groupes caractéristiques par des réactions d’oxydo-réduction Hydrogénation des doubles et triples liaisons carbone-carbone en catalyse hétérogène, aspects stéréochimiques. | Identifier les différents types d’interactions entre le catalyseur hétérogène et les réactifs. |
+| Époxydation directe par un peroxyacide ; réactivité comparée des alcènes. Ouverture des époxydes en milieu basique : mécanisme, élaboration de diols par addition anti. | Discuter de la régiosélectivité de l’époxydation sur un po-lyène. Justifier la régiosélectivité et la stéréosélectivité de l’ouverture d’un époxyde par un nucléophile, en l’absence d’activation par un acide de Lewis ou de Bronsted. |
+| De l’ester à l’aldéhyde ou à l’alcool primaire ; mécanisme schématique de la réduction des esters. | Interpréter la réduction d’un ester en alcool primaire en assimilant le réactif à un ion hydrure nucléophile. Identifier le produit de réduction d’un ester par un hydrure complexe, à l’aide de données fournies (chimiques et/ou spectroscopiques). Reconnaître ou proposer dans une stratégie de synthèse la conversion entre un ester et un aldéhyde ou un alcool primaire. |
 
 ### 3.2 Création de liaisons carbone-carbone
 
-[tbl-26.md](tbl-26.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Réaction de Diels-Alder Diastéréosélectivité, stéréospécificité, régiosélectivité, influence de la structure des réactifs sur la vitesse de la transformation (règle d’Alder). Réaction de rétro-Diels-Alder. | Identifier les interactions orbitalaires mises en jeu entre les réactifs. Interpréter les résultats cinétiques, stéréochimiques et la régiosélectivité d’une réaction de Diels-Alder sous contrôle cinétique. |
+| Réactivité nucléophile des énolates Équilibre de tautomérie céto-énolique. Acidité d’un aldéhyde ou d’une cétone. Généralisation à d’autres espèces énolisables. | Représenter le(s) énol(s) isomère(s) d’une espèce énolisable. Identifier un énol et représenter l’aldéhyde ou la cétone dont il est l’isomère. Représenter la base conjuguée d’une espèce énolisable et justifier sa stabilité à l’aide du formalisme de la mésomérie. Proposer ou justifier le choix d’une base permettant de déprotoner une espèce énolisable, les valeurs des p a étant fournies. |
+| C-alkylation en position d’un groupe carbonyle de cétone : mécanisme limite, régiosélectivité de l’alkylation des énolates. | Justifier la réactivité nucléophile ambidente de l’énolate dans le formalisme de la mésomérie ou par l’analyse de ses orbitales frontalières. Décrire les interactions entre orbitales frontalières des réactifs et interpréter la régiosélectivité de l’alkylation de l’énolate. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 
@@ -468,7 +557,11 @@ Chimie TPC2
 
 page 22 sur 26
 
-[tbl-27.md](tbl-27.md)
+| Aldolisation non dirigée : mécanisme en milieu basique aqueux ou alcoolique. Aldolisation croisée dirigée avec déprotonation totale préalable : mécanisme, intérêt synthétique. | Identifier dans une analyse rétrosynthétique les réactifs permettant d’obtenir un aldol, un cétol, un -énal, une -énone. Choisir dans le cadre d’une stratégie de synthèse les meilleures conditions expérimentales de préparation d’un aldol (d’un cétol) issu d’une aldolisation croisée. Justifier par la compétition avec l’aldolisation l’impossi-bilité d’alkyler un aldéhyde. |
+| --- | --- |
+| Crotonisation : déshydratation de l’aldol (cétol) en présence d’une base, mécanisme E1 , régiosélectivité. cb | Justifier la régiosélectivité de la crotonisation en présence d’une base. |
+| Réaction de Michael sur une -énone ; mécanisme. | Décrire les interactions entre orbitales frontalières des réactifs et interpréter la régiosélectivité de la réaction de Michael. Identifier dans une analyse rétrosynthétique les réactifs permettant de réaliser une addition de Michael sur une -énone. |
+| Utilisation des organomagnésiens en synthèse Synthèse des alcools par action des organomagnésiens sur les époxydes et les esters, mécanismes. | Identifier dans une analyse rétrosynthétique les réactifs de la synthèse magnésienne d’un alcool. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 http://enseignementsup-recherche.gouv.fr
@@ -503,7 +596,14 @@ L'utilisation d'outils mathématiques est indispensable en chimie. La capacité 
 
 Cependant les situations dont la gestion manuelle ne relèverait que de la technicité seront traitées à l'aide d'outils numériques (calculatrices, logiciels de calcul numérique ou formel).
 
-[tbl-28.md](tbl-28.md)
+| Outils mathématiques | Capacités exigibles |
+| --- | --- |
+| Équations algébriques |  |
+| Système linéaire de équations à inconnues. | Identifier les variables (inconnues) nécessaires à la modélisation du problème sous forme d’un système d’équations linéaires. Donner l’expression formelle des solutions dans le seul cas où . Utiliser des outils numériques ou de calcul formel dans les autres cas. |
+| Équation non linéaire. | Représenter graphiquement une équation de la forme . Interpréter graphiquement la ou les solutions. Dans le cas général, résoudre à l’aide d’un outil numérique ou de calcul formel. |
+| Équations diérentielles |  |
+| Équations différentielles linéaires à coefficients constants | Identifier l’ordre. Mettre une équation différentielle du premier ou du second ordre sous forme canonique. |
+| Équation différentielle linéaire du premier ordre à coefficients constants :  . | Trouver la solution générale de l’équation sans second membre :  équation homogène . |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 http://enseignementsup-recherche.gouv.fr
@@ -511,7 +611,24 @@ http://enseignementsup-recherche.gouv.fr
 Chimie TPC2
 page 24 sur 26
 
-[tbl-29.md](tbl-29.md)
+| Autres équations différentielles du premier ordre. | Intégrer numériquement avec un outil fourni. Séparer les variables d’une équation du premier ordre à variables séparables. Faire le lien entre les conditions initiales et la représentation graphique de la solution correspondante. |
+| --- | --- |
+| Fonctions |  |
+| Fonctions usuelles. | Exponentielle, logarithme népérien et décimal, cosinus, sinus, tangente, puissance réelle ( ). |
+| Dérivée. d Notation  . d | Utiliser la formule de Taylor à l’ordre un ou deux ; interpréter graphiquement. |
+| Développements limités. | Connaître et utiliser les développements limités à l’ordre des fonctions , exp , ln au voisinage de et à l’ordre des fonctions cos et sin au voisinage de . |
+| Primitive et intégrale. | Interpréter l’intégrale comme une somme de contributions infinitésimales, en lien avec la méthode des rec-tangles en mathématiques. |
+| Représentation graphique d’une fonction. | Utiliser un grapheur pour tracer une courbe d’équation y = f(x) donnée. Déterminer un comportement asymptotique ; rechercher un extremum local. Utiliser des échelles logarithmiques ; identifier une loi de puissance à une droite en échelle log-log. |
+| Géométrie |  |
+| Vecteurs et systèmes de coordonnées. | Exprimer les coordonnées d’un vecteur dans une base orthonormée de dimension inférieure ou égale à 3. Utiliser le système des coordonnées cartésiennes, cylin-driques, sphériques. |
+| Projection d’un vecteur et produit scalaire. | Interpréter géométriquement le produit scalaire et connaître son expression en fonction des coordonnées dans une base orthonormée. Utiliser la bilinéarité et le caractère symétrique du produit scalaire. |
+| Transformations géométriques. | Utiliser les symétries par rapport à un plan, les transla-tions et les rotations de l’espace. |
+| Courbes planes. | Reconnaître l’équation cartésienne d’une droite, d’un cercle, d’une branche d’hyperbole, d’une parabole. |
+| Longueurs, aires et volumes usuels. | Citer les expressions du périmètre d’un cercle, de l’aire d’un disque, de l’aire d’une sphère, du volume d’une boule, du volume d’un cylindre, du volume d’un parallé-lépipède. |
+| Barycentre d’un système de points. | Énoncer la définition du barycentre. Utiliser son associa-tivité. Exploiter les symétries pour prévoir la position du barycentre d’un système homogène. |
+| Trigonométrie |  |
+| Angle orienté. | Définir une convention d’orientation des angles d’un plan (euclidien) et lire des angles orientés. |
+| Fonctions cosinus, sinus et tangente. | Utiliser le cercle trigonométrique et l’interprétation géométrique des fonctions cosinus, sinus et tangente comme aide-mémoire : relation cos sin , relations entre fonctions trigonométriques et toutes relations du type cos et cos  , parités, périodicité, valeurs des fonctions pour les angles usuels. Citer les formules d’addition et de duplication des cosinus et sinus ; utiliser un formulaire dans les autres cas. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 
@@ -527,7 +644,21 @@ La prise en compte de capacités de codage en langage Python incluant l'utilisat
 
 Le tableau ci-dessous explicite ces outils ainsi que les capacités exigibles en fin de seconde année de classe préparatoire TPC2.
 
-[tbl-30.md](tbl-30.md)
+| Outils numériques | Capacités exigibles |
+| --- | --- |
+| Outils graphiques |  |
+| Représentation graphique d’un nuage de points | Utiliser les fonctions de base de la bibliothèque pour représenter un nuage de points et rendre le graphe exploitable (présence d’une légende, choix des échelles). |
+| Représentation graphique d’une fonction. | Utiliser les fonctions de base de la bibliothèque pour tracer la courbe représentative d’une fonction et rendre le graphe exploitable (présence d’une légende, choix des échelles). |
+| Équations algébriques |  |
+| Résolution d’une équation algébrique ou d’une équation transcendante : méthode dichotomique. | Déterminer, en s’appuyant sur une représentation graphique, un intervalle adapté à la recherche numérique d’une racine par une méthode dichotomique. Écrire un programme mettant en œuvre une méthode dichotomique afin de résoudre une équation avec une précision donnée. Utiliser la fonction  de la bibliothèque (sa spécification étant fournie). |
+| Systèmes linéaires de équations indépendantes à inconnues. | Définir les matrices et à la représentation matricielle du système à résoudre. Utiliser la fonction  de la bibliothèque (sa spécification étant fournie). |
+| Intégration  dérivation |  |
+| Calcul approché du nombre dérivé d’une fonction en un point. | Utiliser un schéma numérique pour déterminer une valeur approchée du nombre dérivé d’une fonction en un point. |
+| Équations diérentielles |  |
+| Équations différentielles d’ordre 1. | Mettre œuvre la méthode d’Euler explicite afin de résoudre une équation différentielle d’ordre ou un système d’équations différentielles. |
+| Probabilité - statistiques |  |
+| Variable aléatoire. | Utiliser les fonctions de base des bibliothèques et/ou  (leurs spécifications étant fournies) pour réaliser des tirages d’une variable aléatoire. Utiliser la fonction  de la bibliothèque (sa spécification étant fournie) pour représenter les résultats d’un ensemble de tirages d’une variable aléatoire. Déterminer la moyenne et l’écart-type d’un ensemble de tirages d’une variable aléatoire. |
+| Régression linéaire. | Utiliser la fonction  de la bibliothèque  (sa spécification étant fournie) pour exploiter des données. Utiliser la fonction  de la bibliothèque (sa spécification étant fournie) pour simuler un processus aléatoire. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 http://enseignementsup-recherche.gouv.fr

@@ -21,7 +21,31 @@ Programme de mathématiques
 
 ## Table des matières
 
-[tbl-0.md](tbl-0.md)
+| Préambule | 2 |
+| --- | --- |
+| Objectifs de formation | 2 |
+| Description et prise en compte des compétences | 2 |
+| Unité de la formation scientifique | 3 |
+| Architecture et contenu du programme | 4 |
+| Organisation du texte | 4 |
+| **Programme** | **5** |
+| Compléments d'algèbre linéaire | 5 |
+| Déterminants | 6 |
+| Réduction des endomorphismes | 7 |
+| Fonctions vectorielles et courbes paramétrées | 8 |
+| Intégration sur un intervalle quelconque | 9 |
+| Séries numériques | 10 |
+| Séries entières | 11 |
+| Espaces préhilbertiens réels, espaces euclidiens | 12 |
+| A - Structure préhilbertienne | 12 |
+| B - Isométries d'un espace euclidien | 13 |
+| Séries de Fourier | 14 |
+| Probabilités | 15 |
+| A - Compléments sur les variables aléatoires réelles finies | 15 |
+| B - Probabilités sur un univers dénombrable | 16 |
+| C - Variables aléatoires discrètes | 17 |
+| Équations différentielles linéaires | 19 |
+| Fonctions de plusieurs variables | 20 |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -142,30 +166,41 @@ CAPACITÉS & COMMENTAIRES
 
 a) Familles dénombrables de vecteurs
 
-[tbl-1.md](tbl-1.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Famille libre, famille génératrice, base. | Extension des résultats vus en première année sur les familles finies. |
+| Base canonique de $\mathbb{K}[X]$. Toute famille de polynômes non nuls échelonnée en degrés est libre. | Toute famille $(P_k)_{k \in \mathbb{N}}$ avec $\deg(P_k) = k$ est une base de $\mathbb{K}[X]$. |
 
 b) Sous-espaces vectoriels
 
-[tbl-2.md](tbl-2.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Somme d'un nombre fini de sous-espaces vectoriels.<br>Somme directe.<br>En dimension finie, base adaptée à une décomposition en somme directe. | |
 
 Par définition, la somme \(F\) de \(p\) sous-espaces \(F_{i}\) est directe si tout vecteur de \(F\) se décompose de manière unique selon les \(F_{i}\). Caractérisation par l'unicité de la décomposition du vecteur nul. Pour \(p \geqslant 3\), toute autre caractérisation est hors programme.
 
 c) Projecteurs et symétries
 
-[tbl-3.md](tbl-3.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Projecteurs et symétries associés à deux sous-espaces vectoriels supplémentaires. Matrice dans une base adaptée.<br>Caractérisation par les relations $p \circ p = p$ et $s \circ s = \mathrm{id}_E$. | |
 
 Détermination des éléments caractéristiques d'un projecteur, d'une symétrie.
 
 d) Sous-espaces stables
 
-[tbl-4.md](tbl-4.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Sous-espace stable par un endomorphisme. Matrice dans une base adaptée. | |
 
 Les étudiants doivent savoir interpréter une forme matricielle par blocs en termes de sous-espace stable, et inversement.
 Exemples des projecteurs et des symétries.
 
 e) Matrices
 
-[tbl-5.md](tbl-5.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Trace d'une matrice carrée. Linéarité.<br>Relation $\mathrm{Tr}(AB) = \mathrm{Tr}(BA)$.<br>Deux matrices semblables ont même trace.<br>Trace d'un endomorphisme en dimension finie.<br>Transposée d'une matrice.<br>Opérations sur les transposées : combinaison linéaire, produit, inverse.<br>Matrice symétrique, antisymétrique.<br>Décomposition d'une matrice carrée comme somme d'une matrice symétrique et d'une matrice antisymétrique.<br>Polynôme de matrice. | |
 
 Notation \(\operatorname{Tr}(A)\).
 
@@ -191,7 +226,17 @@ Les capacités attendues sont la connaissance et l'utilisation des propriétés 
 
 Dans toute cette partie, $\mathbb{K}$ désigne $\mathbb{R}$ ou $\mathbb{C}$.
 
-[tbl-6.md](tbl-6.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Déterminant d'une matrice carrée** | |
+| Il existe une unique application de $\mathcal{M}_n(\mathbb{K})$ dans $\mathbb{K}$, appelée déterminant, telle que :<br>(i) le déterminant est linéaire par rapport à chacune des colonnes;<br>(ii) l'échange de deux colonnes a pour effet de multiplier le déterminant par $-1$;<br>(iii) le déterminant de la matrice identité $I_n$ vaut 1. | Notation det.<br>La démonstration de ce théorème pour $n \geqslant 4$ et la notion générale de forme multilinéaire sont hors programme.<br>Interprétation géométrique de cette définition pour $n \in \{2,3\}$ par les notions d'aire et de volume algébriques. |
+| **b) Propriétés du déterminant** | |
+| Le déterminant d'une matrice ayant deux colonnes égales est nul.<br>Expression de $\det(\lambda A)$ pour $\lambda \in \mathbb{K}$ et $A \in \mathcal{M}_n(\mathbb{K})$.<br>Effet sur un déterminant des opérations élémentaires sur les colonnes.<br>Déterminant d'une matrice triangulaire.<br>Une matrice carrée est inversible si et seulement si son déterminant est non nul. | |
+| Déterminant d'un produit de matrices carrées.<br>Déterminant de l'inverse d'une matrice carrée. | Démonstration hors programme. |
+| Déterminant de la transposée d'une matrice carrée. | Démonstration hors programme.<br>Le déterminant vérifie les mêmes propriétés vis-à-vis des lignes que des colonnes. |
+| Développement par rapport à une colonne ou une ligne du déterminant d'une matrice. | Démonstration non exigible.<br>La notion de comatrice est hors programme. |
+| **c) Déterminant d'une famille de vecteurs, d'un endomorphisme** | |
+| Déterminant d'une famille de vecteurs dans une base.<br>Caractérisation des bases.<br>Déterminant d'un endomorphisme. Caractérisation des automorphismes. | La formule de changement de base pour un déterminant est hors programme.<br>Traduction sur le déterminant d'un endomorphisme des propriétés relatives au déterminant d'une matrice. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -217,7 +262,9 @@ CAPACITÉS & COMMENTAIRES
 
 a) Éléments propres et polynôme caractéristique
 
-[tbl-7.md](tbl-7.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Valeur propre, vecteur propre, sous-espace propre d'un endomorphisme.<br>Spectre.<br>Une somme finie de sous-espaces propres associés à des valeurs propres distinctes est directe.<br>Polynôme caractéristique d'un endomorphisme. | |
 
 Les valeurs propres d'un endomorphisme sont les racines de son polynôme caractéristique.
 
@@ -247,7 +294,9 @@ Le théorème de Cayley-Hamilton est hors programme.
 
 b) Endomorphismes et matrices diagonalisables
 
-[tbl-8.md](tbl-8.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Un endomorphisme d'un espace vectoriel de dimension finie est dit diagonalisable s'il existe une base dans laquelle sa matrice est diagonale.<br>Un endomorphisme est diagonalisable si et seulement si la somme de ses sous-espaces propres est égale à $E$.<br>Un endomorphisme est diagonalisable si et seulement si son polynôme caractéristique est scindé et si l'ordre de multiplicité de chaque valeur propre est égal à la dimension du sous-espace propre associé.<br>Un endomorphisme d'un espace vectoriel de dimension $n$ ayant $n$ valeurs propres distinctes est diagonalisable.<br>Une matrice carrée est dite diagonalisable si elle est semblable à une matrice diagonale. | |
 
 Interprétation : existence d'une base de vecteurs propres.
 
@@ -257,7 +306,9 @@ Extension des résultats précédents au cas des matrices carrées.
 
 c) Endomorphismes et matrices trigonalisables
 
-[tbl-9.md](tbl-9.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Un endomorphisme est dit trigonalisable s'il existe une base dans laquelle sa matrice est triangulaire supérieure.<br>Un endomorphisme est trigonalisable si et seulement si son polynôme caractéristique est scindé.<br>En particulier, tout endomorphisme d'un $\mathbb{C}$-espace vectoriel est trigonalisable.<br>Expression du déterminant et de la trace d'un endomorphisme trigonalisable en fonction des valeurs propres. | |
 
 Démonstration hors programme.
 
@@ -584,7 +635,17 @@ Mathématiques TSI2
 
 11/21
 
-[tbl-10.md](tbl-10.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Les séries $\sum a_n z^n$ et $\sum n a_n z^n$ ont même rayon de convergence. | Démonstration hors programme. |
+| **b) Somme d'une série entière d'une variable réelle** | |
+| Fonction somme d'une série entière, domaine de définition. | |
+| La fonction somme est de classe $\mathcal{C}^\infty$ sur son intervalle ouvert de convergence. Dérivation terme à terme.<br>Relation entre les coefficients et les dérivées successives en 0. | Démonstration hors programme. |
+| Intégration terme à terme sur un segment inclus dans l'intervalle ouvert de convergence. | Démonstration hors programme. |
+| **c) Fonctions développables en série entière** | |
+| Fonction développable en série entière au voisinage de 0.<br>Unicité du développement en série entière.<br>Développements en série entière usuels : $\frac{1}{1-x}, \quad \ln(1+x), \quad \mathrm{e}^x, \quad \cos(x), \quad \sin(x), \quad (1+x)^\alpha$. | Lien avec la série de Taylor.<br>Les étudiants doivent savoir utiliser l'unicité de la solution d'un problème de Cauchy pour déterminer un développement en série entière. |
+| **d) Exponentielle complexe** | |
+| Développement en série entière admis : $\exp(z) = \sum_{n=0}^{+\infty} \frac{z^n}{n!}$. | En première année, l'exponentielle complexe est définie par la relation $\mathrm{e}^{x+iy} = \mathrm{e}^x(\cos(y) + i\sin(y))$ où $x$ et $y$ sont deux réels quelconques. |
 
 ### Espaces préhilbertiens réels, espaces euclidiens
 
@@ -596,7 +657,11 @@ Cette section est organisée autour de trois objectifs :
 
 #### A - Structure préhilbertienne
 
-[tbl-11.md](tbl-11.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Produit scalaire et norme** | |
+| Produit scalaire.<br>Espace préhilbertien réel, espace euclidien.<br>Produit scalaire euclidien canonique sur $\mathbb{R}^n$. | Notations $\langle x, y \rangle$, $(x \mid y)$, $x \cdot y$.<br>Exemples de produits scalaires sur des espaces de fonctions ou de polynômes. |
+| Norme associée à un produit scalaire, distance associée.<br>Inégalité de Cauchy-Schwarz, cas d'égalité.<br>Identité du parallélogramme, identité de polarisation. | |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021 http://www.enseignementsup-recherche.gouv.fr
 
@@ -609,7 +674,9 @@ CAPACITÉS & COMMENTAIRES
 
 b) Orthogonalité
 
-[tbl-12.md](tbl-12.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Vecteurs orthogonaux, sous-espaces orthogonaux, orthogonal d'un sous-espace vectoriel $F$.<br>Théorème de Pythagore.<br>Famille orthogonale, famille orthonormée (ou orthonormale).<br>Toute famille orthogonale de vecteurs non nuls est libre.<br>Algorithme d'orthonormalisation de Gram-Schmidt.<br>Existence de bases orthonormées en dimension finie. Coordonnées d'un vecteur dans une base orthonormée; expression du produit scalaire et de la norme. | |
 
 Notation \(F^{\perp}\)
 
@@ -631,7 +698,16 @@ Notation \(d(x,F)\)
 
 B - Isométries d'un espace euclidien
 
-[tbl-13.md](tbl-13.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Isométries vectorielles d'un espace euclidien** | |
+| Un endomorphisme d'un espace euclidien est une isométrie vectorielle s'il conserve la norme.<br>Caractérisations par la conservation du produit scalaire, par l'image d'une base orthonormée . | |
+| Symétrie orthogonale par rapport à un sous-espace. Réflexion. | On s'appuie sur des figures. |
+| Groupe orthogonal. | Notation $\mathrm{O}(E)$.<br>On vérifie ici les propriétés conférant à $\mathrm{O}(E)$ une structure de groupe, mais la définition axiomatique des groupes est hors programme. |
+| Si un sous-espace est stable par une isométrie vectorielle, son orthogonal est stable par cette isométrie. | |
+| **b) Matrices orthogonales** | |
+| Matrice orthogonale : définition par l'égalité $A^\top A = I_n$. | Traduction sur les colonnes ou les lignes de $A$. |
+| Groupe orthogonal d'ordre $n$.<br>Si $\mathcal{B}_0$ est une base orthonormée de $E$, une base $\mathcal{B}$ de $E$ est orthonormée si et seulement si la matrice de passage de $\mathcal{B}_0$ à $\mathcal{B}$ est orthogonale. | Notations $\mathrm{O}_n(\mathbb{R}), \mathrm{O}(n)$. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -1028,7 +1104,24 @@ L'étude des équations différentielles est limitée au cas linéaire en raison
 
 Cette section donne l'occasion de faire le lien avec les résultats de première année dans le cas des coefficients constants.
 
-[tbl-14.md](tbl-14.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Équations différentielles linéaires d'ordre 1** | |
+| Équation différentielle linéaire du premier ordre $y' + a(t)y = b(t)$, où $a$ et $b$ sont des fonctions réelles ou complexes, définies et continues sur un intervalle $I$. | Équation homogène associée. |
+| Espace vectoriel des solutions de l'équation homogène.<br>Principe de superposition. | Détermination des solutions. |
+| Structure de l'ensemble des solutions.<br>Méthode de variation de la constante.<br>Théorème de Cauchy linéaire : existence et unicité de la solution d'un problème de Cauchy pour une équation de la forme $y' + a(t)y = b(t)$. | Plan de résolution.<br>Le raccordement de solutions est hors programme.<br>Détermination de la solution vérifiant une condition initiale donnée. |
+| **b) Équations différentielles d'ordre 2** | |
+| Équation différentielle linéaire du second ordre $y'' + a(t)y' + b(t)y = c(t)$, où $a$, $b$, $c$ sont des fonctions réelles ou complexes, définies et continues sur un intervalle $I$. | Équation homogène associée. |
+| Espace vectoriel des solutions de l'équation homogène.<br>Principe de superposition.<br>Structure de l'ensemble des solutions. | Le raccordement de solutions est hors programme.<br>Recherche de solutions particulières polynomiales ou développables en série entière. |
+| Théorème de Cauchy linéaire : existence et unicité de la solution d'un problème de Cauchy pour une équation de la forme $y'' + a(t)y' + b(t)y = c(t)$. | Démonstration hors programme. |
+| Résolution complète par abaissement de l'ordre dans le cas où une solution de l'équation homogène ne s'annulant pas est connue. | On donne toute indication utile. |
+| Exemples de résolution d'équations différentielles par changement de variable. | On donne toute indication utile. |
+| **c) Systèmes différentiels linéaires homogènes à coefficients constants** | |
+| Écriture sous la forme $X' = AX$ où $A$ est une matrice carrée réelle ou complexe à coefficients constants. | |
+| Existence et unicité de la solution d'un problème de Cauchy. | Démonstration hors programme. |
+| Structure de l'ensemble des solutions. | Pratique guidée de la résolution dans le cas où la matrice $A$ est diagonalisable ou trigonalisable. |
+| Équivalence entre une équation scalaire d'ordre $n$ et un système de $n$ équations d'ordre 1. | |
+| Cas particulier des équations différentielles linéaires d'ordre 2 homogènes à coefficients constants. | Lien avec la forme des solutions d'une équation scalaire d'ordre 2 étudiée en première année. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -1040,7 +1133,24 @@ Mathématiques TSI2
 
 Les fonctions considérées dans cette section sont définies sur une partie de $\mathbb{R}^2$ ou $\mathbb{R}^3$ et à valeurs dans $\mathbb{R}$. L'étude des fonctions de plusieurs variables se veut résolument pratique : présentation de recherche d'extremums, résolution d'équations aux dérivées partielles simples, application à l'étude de certaines courbes et surfaces.
 
-[tbl-15.md](tbl-15.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Introduction à la topologie de $\mathbb{R}^n$ ($n \leqslant 3$)** | |
+| Norme et distance euclidienne dans $\mathbb{R}^n$. | Tout développement sur les normes non euclidiennes est hors programme. |
+| Boule ouverte, boule fermée.<br>Partie bornée de $\mathbb{R}^n$.<br>Partie ouverte, partie fermée.<br>Point intérieur, point extérieur, point adhérent. Intérieur, frontière (ou bord) d'une partie de $\mathbb{R}^n$. | Chaque définition est assortie d'une figure.<br>Les caractérisations séquentielles sont hors programme. |
+| **b) Limite et continuité** | |
+| Limite en un point adhérent, continuité en un point, continuité sur une partie.<br>Opérations.<br>Toute fonction réelle continue sur une partie fermée bornée de $\mathbb{R}^n$ est bornée et atteint ses bornes. | L'étude de la continuité d'une fonction de plusieurs variables n'est pas un attendu du programme. |
+| **c) Dérivées partielles** | |
+| Dérivées partielles d'ordre 1 en un point intérieur. | Notations $\partial_i f(a)$, $\frac{\partial f}{\partial x_i}(a)$.<br>La notion de différentielle en un point est hors programme. |
+| Gradient.<br>Point critique.<br>Fonction de classe $\mathcal{C}^1$ sur un ouvert. Opérations. | Notation $\nabla f$. |
+| Développement limité à l'ordre 1 d'une fonction de classe $\mathcal{C}^1$.<br>Dérivée de $t \mapsto f(x(t), y(t))$. | Existence admise. |
+| Dérivées partielles de $(u,v) \mapsto h(f(u,v), g(u,v))$. | Les étudiants doivent connaître le cas particulier des coordonnées polaires et savoir étendre les deux résultats précédents au cas de trois variables. |
+| Dérivées partielles d'ordre 2 en un point intérieur.<br>Fonction de classe $\mathcal{C}^2$. Opérations. | Notations $\frac{\partial^2 f}{\partial x \partial y}$, $\partial_1 \partial_2 f$. |
+| Théorème de Schwarz. | Démonstration hors programme. |
+| **d) Équations aux dérivées partielles** | |
+| Exemples de résolution d'équations aux dérivées partielles du premier et du second ordre. | Les étudiants doivent être capables d'utiliser un changement de variables suggéré dans les deux cas suivants : transformation affine, passage en coordonnées polaires. |
+| **e) Extremums d'une fonction de deux variables** | |
+| Si une fonction de classe $\mathcal{C}^1$ sur un ouvert de $\mathbb{R}^2$ admet un extremum local en un point, alors celui-ci est un point critique.<br>Exemples de recherche d'extremums globaux sur une partie fermée bornée de $\mathbb{R}^2$. | |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr

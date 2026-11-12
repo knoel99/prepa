@@ -24,13 +24,51 @@ Mathématiques - informatique – ECT 2
 
 # Table des matières
 
-[tbl-0.md](tbl-0.md)
+| 1 Objectifs généraux de la formation | 2 |
+| --- | --- |
+| 2 Compétences développées | 2 |
+| 3 Architecture des programmes | 3 |
+| ENSEIGNEMENT DE MATHÉMATIQUES DU TROISIÈME SEMESTRE | 4 |
+| I - Matrices | 4 |
+| II - Compléments d'intégration : propriétés de l'intégrale | 5 |
+| III - Compléments sur les sommes et séries numériques | 5 |
+| 1 - Compléments sur les sommes | 5 |
+| 2 - Séries | 5 |
+| IV - Probabilités et statistiques | 5 |
+| 1 - Couples de variables aléatoires discrètes finies | 5 |
+| 2 - Variables aléatoires discrètes infinies | 6 |
+| a) Généralités | 6 |
+| b) Lois usuelles | 7 |
+| ENSEIGNEMENT DE MATHÉMATIQUES DU QUATRIÈME SEMESTRE | 7 |
+| I - Réduction des matrices carrées | 7 |
+| II - Compléments d'analyse | 8 |
+| III - Probabilités et statistiques | 8 |
+| 1 - Variables aléatoires à densité continue par morceaux | 8 |
+| 2 - Variables aléatoires à densité usuelles | 9 |
+| 3 - Convergences et approximations | 9 |
+| a) Inégalité de Markov, inégalité de Bienaymé-Tchebychev. | 9 |
+| b) Suites de variables aléatoires discrètes finies | 10 |
+| c) Loi faible des grands nombres | 10 |
+| 4 - Estimation | 10 |
+| a) Estimation ponctuelle. | 11 |
+| b) Estimation par intervalle de confiance. | 11 |
 
 ©Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr/
 Programme de mathématiques voie EC technologique, seconde année 1
 
-[tbl-1.md](tbl-1.md)
+| Enseignement annuel d'informatique et d'algorithmique | 12 |
+| --- | --- |
+| I - Éléments d'informatique et d'algorithmique | 12 |
+| 1 - Liste des savoir-faire et compétences | 12 |
+| II - Langage Python | 13 |
+| III - Liste des thèmes | 13 |
+| 1 - Statistiques descriptives bivariées | 13 |
+| 2 - Simulation de lois, application au calcul d'espérances | 13 |
+| 3 - Bases de données | 14 |
+| a) Commandes exigibles | 14 |
+| b) Commandes non exigibles | 14 |
+| 4 - Théorème limite central | 14 |
 
 ## 1 Objectifs généraux de la formation
 
@@ -277,7 +315,11 @@ Programme de mathématiques **voie EC technologique, seconde année**
 
 *Chacune des lois usuelles sera illustrée par un exemple concret d'une situation qu'elle modélise.*
 
-[tbl-2.md](tbl-2.md)
+| Loi géométrique. | Notation $X \hookrightarrow \mathcal{G}(p)$. La reconnaissance de la loi géométrique comme loi du premier succès est exigible. |
+| --- | --- |
+| Espérance et variance. | Résultats admis. |
+| Loi de Poisson. | Notation $X \hookrightarrow \mathcal{P}(\lambda)$. |
+| Espérance et variance. | Résultats admis. |
 
 ## ENSEIGNEMENT DE MATHÉMATIQUES DU QUATRIÈME SEMESTRE
 
@@ -287,7 +329,11 @@ Programme de mathématiques **voie EC technologique, seconde année**
 
 *Dans tout ce paragraphe, on évitera les méthodes trop calculatoires pour la recherche des éléments propres d'une matrice. En particulier, la résolution de systèmes à paramètres est à proscrire. Dans la pratique, on se limitera à des matrices carrées d'ordre inférieur ou égal à 3.*
 
-[tbl-3.md](tbl-3.md)
+| Polynôme d'une matrice. Polynôme annulateur. | Sur des exemples, utilisation d'un polynôme annulateur pour la détermination de l'inverse d'une matrice carrée. Toutes les indications devront être données aux candidats pour l'obtention d'un polynôme annulateur.<br>On pourra vérifier que le polynôme $X^2 - (a+d)X + (ad - bc)$ est un polynôme annulateur de la matrice $\begin{pmatrix} a & b \\ c & d \end{pmatrix}$. |
+| --- | --- |
+| Matrices carrées diagonalisables. | Une matrice carrée $A$ est diagonalisable s'il existe une matrice $D$, diagonale, et une matrice carrée $P$, inversible, telles que $D = P^{-1}AP$. |
+| Valeur propre, vecteur propre d'une matrice carrée. | Avec les notations de la définition précédente, on remarquera que la matrice $P$ est construite à partir de vecteurs propres de $A$ et la matrice $D$ des valeurs propres correspondantes, mais leur construction n'est pas exigible. |
+| Si $Q$ est un polynôme annulateur de $A$, toute valeur propre de $A$ est racine de $Q$. | Résultat admis. |
 
 ©Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr/

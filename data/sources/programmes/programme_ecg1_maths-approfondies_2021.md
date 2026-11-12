@@ -47,7 +47,34 @@ ECG1
 
 # Table des matières
 
-[tbl-0.md](tbl-0.md)
+| Introduction | 3 |
+| --- | --- |
+| 1 Objectifs généraux de la formation | 3 |
+| 2 Compétences développées | 3 |
+| 3 Architecture des programmes | 4 |
+| Enseignement de mathématiques du premier semestre | 5 |
+| I - Raisonnement et vocabulaire ensembliste | 5 |
+| 1 - Éléments de logique | 5 |
+| 2 - Raisonnement par récurrence et calcul de sommes et de produits | 6 |
+| 3 - Ensembles, applications | 6 |
+| a) Ensembles, parties d'un ensemble | 6 |
+| b) Applications | 6 |
+| II - Polynômes | 7 |
+| III - Algèbre linéaire | 7 |
+| 1 - Calcul matriciel | 7 |
+| a) Matrices rectangulaires | 7 |
+| b) Cas des matrices carrées | 7 |
+| 2 - Systèmes linéaires | 8 |
+| 3 - Introduction aux espaces vectoriels et sous-espaces vectoriels | 8 |
+| IV - Suites de nombres réels | 9 |
+| 1 - Vocabulaire sur l'ensemble $\mathbb{R}$ des nombres réels | 9 |
+| 2 - Exemples de suites réelles | 9 |
+| 3 - Convergence des suites réelles - Théorèmes fondamentaux | 9 |
+| V - Fonctions réelles d'une variable réelle | 10 |
+| 1 - Limite et continuité d'une fonction d'une variable en un point | 10 |
+| 2 - Étude globale des fonctions d'une variable sur un intervalle | 10 |
+| 3 - Dérivation | 11 |
+| 4 - Intégration sur un segment | 12 |
 
 ©Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr/
@@ -56,7 +83,41 @@ https://www.enseignementsup-recherche.gouv.fr/
 
 Voie EC, mathématiques approfondies de première année
 
-[tbl-1.md](tbl-1.md)
+| VI - Probabilités sur un ensemble fini | 12 |
+| --- | --- |
+| 1 - Généralités | 13 |
+| a) Observation d'une expérience aléatoire - Événements | 13 |
+| b) Probabilité | 13 |
+| c) Probabilité conditionnelle | 13 |
+| d) Indépendance en probabilité | 13 |
+| 2 - Variables aléatoires réelles finies | 14 |
+| 3 - Lois usuelles I | 14 |
+| Enseignement de mathématiques du second semestre | 15 |
+| I - Algèbre linéaire | 15 |
+| 1 - Espaces vectoriels de dimension finie | 15 |
+| 2 - Compléments sur les espaces vectoriels | 15 |
+| 3 - Applications linéaires | 15 |
+| a) Cas général | 16 |
+| b) Cas de la dimension finie | 16 |
+| c) Matrices et applications linéaires | 16 |
+| d) Cas des endomorphismes et des matrices carrées | 17 |
+| II - Compléments d'analyse | 17 |
+| 1 - Étude asymptotique des suites | 17 |
+| 2 - Comparaison des fonctions d'une variable au voisinage d'un point | 17 |
+| 3 - Séries numériques | 17 |
+| 4 - Intégrales sur un intervalle quelconque | 18 |
+| 5 - Dérivées successives | 19 |
+| 6 - Formules de Taylor | 19 |
+| 7 - Développements limités | 19 |
+| 8 - Extremum | 20 |
+| 9 - Fonctions convexes | 20 |
+| 10 - Graphes de fonctions | 21 |
+| III - Probabilités sur un ensemble quelconque | 21 |
+| 1 - Espace probabilisé | 21 |
+| 2 - Variables aléatoires réelles discrètes | 22 |
+| 3 - Lois de variables aléatoires discrètes usuelles | 23 |
+| 4 - Couples de variables aléatoires réelles discrètes | 23 |
+| 5 - Convergences et approximations | 24 |
 
 ©Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr/
@@ -65,7 +126,18 @@ Voie EC, mathématiques approfondies de première année
 
 2
 
-[tbl-2.md](tbl-2.md)
+| Enseignement annuel d'informatique et algorithmique | 26 |
+| --- | --- |
+| 1 - Programmation d'algorithmes et de fonctions | 26 |
+| 2 - Commandes exigibles | 26 |
+| a) Disponibles de base dans Python | 26 |
+| b) Dans la librairie numpy | 27 |
+| c) Dans la librairie numpy.linalg | 27 |
+| d) Dans la librairie numpy.random | 27 |
+| e) Dans la librairie scipy.special | 28 |
+| f) Dans la librairie matplotlib.pyplot | 28 |
+| g) Utilisation de la fonction Axes3D | 28 |
+| 3 - Liste de savoir-faire exigibles en première année | 28 |
 
 ## Introduction
 
@@ -1452,7 +1524,10 @@ Seules les notions de Python indiquées dans le programme sont exigibles. La syn
 
 ## 1 - Programmation d'algorithmes et de fonctions
 
-[tbl-3.md](tbl-3.md)
+| `if ...:`<br>`    ...`<br>Emploi de `else`, `elif` | Structures conditionnelles. |
+| --- | --- |
+| `for k in range(a,b):`<br>`for k in T:`<br>`while ...:` | `T` peut être une matrice, un vecteur, une chaîne de caractères. Les commandes `break` et `continue` ne sont pas exigibles. |
+| `def f(x,y):`<br>`    ...`<br>`    return ...` | Définition d'une fonction. |
 
 ## 2 - Commandes exigibles
 

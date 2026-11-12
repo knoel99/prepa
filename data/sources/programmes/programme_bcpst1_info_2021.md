@@ -24,8 +24,6 @@ Informatique - BCPST
 
 # Table des matières
 
-[tbl-0.md](tbl-0.md)
-
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr
 
@@ -99,7 +97,17 @@ Le tableau ci-dessous présente les thèmes qui sont abordés lors de ces séanc
 
 Aucune connaissance relative aux modules éventuellement rencontrés lors de ces séances n'est exigible des étudiants.
 
-[tbl-1.md](tbl-1.md)
+| Thèmes | Exemples d’activité. Commentaires. |
+| --- | --- |
+| Algorithmes élémentaires opérant par boucles simples. | Calculs de sommes et produits. Calculs des termes d’une suite récurrente (ordre 1, ordre supérieur), liste des termes, chaînes de caractères. |
+| Algorithme opérant par boucles dans un tableau unidimensionnel. | Recherche d’un élément. Recherche du maximum, du second maximum. Manipulations élémentaires d’un tableau unidimensionnel (indexation, extraction, etc.). |
+| Lecture et écriture dans un fichier texte. |  |
+| Utilisation de modules, de biblio-thèques. | Calculs statistiques sur des données. Représentation graphique (histogrammes, etc.). |
+| Algorithmes opérant par boucles imbriquées. | Recherche d’un facteur (ou d’un mot) dans un texte. Recherche des deux valeurs les plus proches dans un tableau. Manipulations élémentaires des tableaux à deux dimensions (indexation et extraction, etc.). Calculs de la somme, du produit et de la transposée d’une matrice. On en profitera pour introduire la bi-liothèque « NUMPY ». |
+| Recherche dichotomique. | Recherche de valeurs approchées d’une racine d’une équation algébrique. Recherche dichotomique dans un tableau trié. On met en évidence une accélération du processus. |
+| Fonctions récursives. | Factorielles, suites récurrentes. Algorithme d’exponentiation rapide. Dessins de fractales. On évite de se cantonner à des fonctions mathématiques. |
+| Matrices de pixels et images. | Obtention d’une image en niveaux de gris, image miroir, néga-tif. Algorithmes de rotation, de réduction ou d’agrandissement. Modification d’une image par convolution : flou, détection de contour, etc. 0n pourra utiliser la bibliothèque « PIL ». |
+| Tris. | Algorithmes naïfs : tri par insertion, par sélection. Tri par comptage. Application aux statistiques : tri d’une série statistique, recherche de la médiane (éventuellement des quartiles). 0n pourra faire le lien entre le tri par comptage et la recherche des effectifs d’apparition dans une liste. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr
@@ -115,13 +123,22 @@ On approfondit, via les leçons et travaux pratiques, le travail entrepris au pr
 
 Même si on ne parle pas de preuve d'algorithme, on insistera sur l'importance des tests dans la mise au point des programmes.
 
-[tbl-2.md](tbl-2.md)
+| Notions | Exemples d’activité. Commentaires. |
+| --- | --- |
+| Identifiants et valeurs. Objets mutables et non mutables, portée d’un identi-fiant, effets de bord. | On mettra en évidence le phénomène d’aliasing et son impact dans le cas d’objets mutables (listes). |
+| Dictionnaires, clés et valeurs. Usage des dictionnaires en programmation Python. Syntaxe pour l’écriture des dictionnaires. Parcours d’un dictionnaire. | Nombre d’éléments distincts dans une liste, construction d’un index. |
 
 ### 2.2 Bases de données
 
 On se limite volontairement à une description applicative des bases de données en langage SQL. Il s'agit de permettre d'interroger une base présentant des données à travers plusieurs relations.
 
-[tbl-3.md](tbl-3.md)
+| Notions | Exemples d’activité. Commentaires. |
+| --- | --- |
+| Vocabulaire des bases de données : tables ou relations, attributs ou colonnes, domaine, schéma de tables, en-registrements ou lignes, types de données. | On présente ces concepts à travers de nombreux exemples. On s’en tient à une notion sommaire de domaine : entier, flottant, chaîne ; aucune considération quant aux types des moteurs SQL n’est au programme. Aucune notion relative à la représentation des dates n’est au programme ; en tant que de besoin on s’appuie sur des types numériques ou chaîne pour lesquels la relation d’ordre coïn-cide avec l’écoulement du temps. Toute notion relative aux colla-tions est hors programme ; en tant que de besoin on se place dans l’hypothèse que la relation d’ordre correspond à l’ordre lexicogra-phique usuel. NULL est hors programme. |
+| Clé primaire, clé étrangère | On se limite au cas où une clé primaire est associée à un unique attribut. |
+| Requêtes SELECT avec simple clause WHERE (sélection), projection, renom-mage AS. Utilisation des mots-clés DISTINCT et ORDER BY. | Les opérateurs au programme sont +, -, *, / (on passe outre les subtilités liées à la division entière ou flottante), =, <>, <, <=, >, >=, AND, OR, NOT. D’autres mots-clés comme OFFSET et LIMIT pour-ront être utilisés mas sleur maîtrise n’est pas au programme. |
+| Jointures JOIN JOIN ON . 1 2 𝑛 𝑇 𝑇 … 𝑇 | On présente les jointures en lien avec la notion de relations entre tables. On se limite aux équi-jointures : est une conjonction d’égalités. |
+| Agré𝜙gation avec les fonctions MIN, MAX, SUM, AVG et COUNT, y compris avec GROUP BY. | Pour la mise en œuvre des agrégats, on 𝜙s’en tient à la norme SQL99. Les requêtes imbriquées ne sont pas au programme. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 
@@ -131,7 +148,9 @@ Informatique de BCPST
 
 6/11
 
-[tbl-4.md](tbl-4.md)
+| Mise en œuvre |
+| --- |
+| La création de tables et la suppression de tables au travers du langage SQL sont hors programme. La mise en œuvre effective se fait au travers d’un logiciel permettant d’interroger une base de données à l’aide de requêtes SQL comme MySQL ou SQLite. Récupérer le résultat d’une requête à partir d’un programme n’est pas un objectif. Sont hors programme : la notion de modèle logique vs physique, les bases de données non relation-nelles, les méthodes de modélisation de base, les fragments DDL, TCL et ACL du langage SQL, les tran-sactions, l’optimisation de requêtes par l’algèbre relationnelle. |
 
 ## 2.3 Graphes
 
@@ -139,13 +158,20 @@ Il s'agit de définir le modèle des graphes, leurs représentations et leurs ma
 
 On s'efforce de mettre en avant des applications importantes et si possibles modernes : réseau de transport, graphe du web, réseaux sociaux, bio-informatique. On précise autant que possible la taille typique de tels graphes.
 
-[tbl-5.md](tbl-5.md)
+| Notions | Exemples d’activité. Commentaires. |
+| --- | --- |
+| Vocabulaire des graphes. Graphe orienté, graphe non orienté. Sommet (ou nœud) ; arc, arête. Boucle. Chemin d’un sommet à un autre. Connexité dans les graphes non orientés. Matrice d’adjacence. Graphe . | On présente l’implémentation des graphes à l’aide de listes d’adjacence (rassemblées par exemple dans une liste ou dans un dictionnaire). On n’évoque ni multi-arcs ni multi-arêtes. |
+| Pondération d’un graphe. Étiquettes des arcs𝐺ou=d(e𝑆s, 𝐴ar)êtes d’un graphe. | On motive l’ajout d’information à un graphe par des exemples concrets. |
+| Parcours d’un graphe. Parcours en largeur. | La file sera représentée par une liste. On pourra évoquer le problème de cette représentation naïve en terme d’efficacité mais aucune connaissance sur d’autres représentations plus performante n’est au programme. |
 
 ## 2.4 Méthodes numériques
 
 Cette section propose des sujets de travaux pratiques venant compléter le programme du deuxième semestre.
 
-[tbl-6.md](tbl-6.md)
+| Thèmes | Exemples d’activité. Commentaires. |
+| --- | --- |
+| Méthode des rectangles. | Comparaison avec d’autres méthodes : méthode de Newton, méthode des trapèzes. |
+| Simulation de variables aléatoires sui-vant des lois usuelles : Bernoulli, binomiale, uniforme. Estimation d’une probabilité, estimation de l’espérance et de la variance. | Simulation d’expériences et de variables aléatoires. Simulation d’une variable aléatoire à l’aide de sa fonction de répartition. La justification de cette estimation sera donnée en deuxième année |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr
@@ -170,7 +196,12 @@ Les deux parties du programme représentent un volume horaire équivalent.
 
 #### 3.1 Méthodes numériques et statistiques
 
-[tbl-7.md](tbl-7.md)
+| Thèmes | Exemples d’activités Commentaires |
+| --- | --- |
+| Méthode d’Euler explicite pour la résolution approchée d’équation différen-tielle ordinaire d’ordre 1. | Modèle logistique, comparaison avec d’autres méthodes de résolution approchée (méthode de Heun par exemple). L’impact du pas de discrétisation sur la qualité des résultats et sur le temps de calcul est mis en évidence. Les résultats obtenus peuvent être comparés avec une résolution exacte ou avec une fonction de résolution approchée fournie par un module. |
+| Simulation d’une variable aléatoire de loi géométrique à l’aide de la loi de Bernoulli. Estimation de l’espérance, de la loi d’une variable aléatoire à partir de simulation. | On pourra simuler des variables aléatoires à l’aide de la loi uniforme et de la réciproque de la fonction de répartition : cas dis-cret et continu. Exemples de la loi de Poisson, de la loi exponen-tielle et de la loi normale. Exemples de chaînes de Markov. Fonction de répartition empirique. |
+| Illustration numérique de convergence en lois. Simulation d’une variable aléatoire sui-vant une loi de Poisson à l’aide d’une loi binomiale. Intervalle de confiance pour le paramètre d’une loi de Bernoulli. | Illustration du théorème central limite. La notion théorique d’intervalle de confiance n’est pas au programme |
+| Approfondissement sur les statistiques : simulation et mécanisme de tests. Simulation de variables aléatoires de lois de khi-2 et de Student. Elaboration d’un test de moyenne, dit de Student, sur un petit échantillon gaussien. | Elaboration d’un test de la moyenne, cas particulier d’une pro-portion. On affichera les histogrammes obtenus. On pourra visualiser la convergence des lois de Student vers une loi normale. La connaissance des lois de Student et du khi-2 n’est pas un attendu du programme. On pourra utiliser les simulateurs intégrés dans Python. La mise en place de test statistique (hormis le test de conformité à la moyenne) doit être accompagné, les outils mathématiques sous-jacents ne sont pas au programme |
 
 On pourra compléter cette partie par une étude sur un autre sujet ou approfondir un des thèmes précédents. Les thèmes suivants ont été choisis par leur lien possibles avec des applications possible en SVT mais ils ne
 
@@ -182,11 +213,19 @@ Informatique de BCPST
 
 sont que des exemples proposés et ne sont pas des attendus exigibles du programme.
 
-[tbl-8.md](tbl-8.md)
+| Exemples de thèmes libres | Exemples d’activités Commentaires |
+| --- | --- |
+| Complément sur la méthode d’Euler. | Méthode d’Euler explicite pour la résolution approchée de système d’équations différentielles d’ordre 1 et d’équation différen-tielle d’ordre 2. Modèle de Lotka-Volterra, modèle SIR, système différentiel issu d’une équation de cinétique chimique, équation d’un oscilla-teur harmonique amorti. Une programmation vectorisée, même si elle peut être proposée, n’est pas un attendu du programme. |
+| Méthode du pivot de Gauss. | Résolution d’un système linéaire. Une version sans recherche de pivot peut être proposée en premier puis une recherche de pivot partiel peut être programmée. On pourra mettre en évidence l’impact de la taille du système sur le temps de calcul. La programmation sans aide n’est pas un attendu du programme. |
+| Autour des équations aux dérivées partielles. | Équation de la chaleur, couplage réaction-diffusion. Aucune connaissance sur les équations aux dérivées partielles n’est exigible. |
 
 ### 3.2 Approfondissements des concepts informatiques
 
-[tbl-9.md](tbl-9.md)
+| Thèmes | Exemples d’activités Commentaires |
+| --- | --- |
+| Révisions et approfondissements sur les graphes. Parcours en profondeur. Plus court chemin dans un graphe pon-déré. | Algorithme de Dijkstra. Problème du voyageur de commerce. Algorithme glouton, colo-nie de fourmis, recuit simulé. L’objectif est de reprendre la structure de graphe à travers des approfondissements. |
+| Révisions des tris naïfs et exemple de tri récursif. | Tri fusion ou tri rapide. On pourra visualiser à l’aide de graphique l’accélération du temps de calcul. La programmation du tri rapide en place n’est pas un objectif du programme. L’objectif sur les deux années est qu’un étudiant sache programmer un tri de son choix de façon autonome. |
+| Révisions et approfondissements sur les bases de données : révision sur les jointures et agrégations | A partir d’une base de données comprenant 3 ou 4 tables ou relations, on approfondit la notion de jointure interne en lien avec la notion d’associations entre entités. Pour la notion d’agrégation, on présente quelques exemples de requêtes imbriquées. On marque la différence entre WHERE et HAVING sur des exemples. |
 
 L'objectif de cette dernière partie est à travers l'étude d'un thème, sur plusieurs séances, de permettre aux étudiants de gagner en autonomie (choix de la représentation des données, choix du découpage en fonctions, etc).
 
@@ -198,7 +237,11 @@ https://www.enseignementsup-recherche.gouv.fr
 Informatique de BCPST
 9/11
 
-[tbl-10.md](tbl-10.md)
+| Exemples de thèmes libres | Exemples d’activités Commentaires |
+| --- | --- |
+| Informatique pour la génétique. | Recherche de motif : recherche exacte d’une ou plusieurs séquences courtes dans un génome. Algorithme naïf, algorithme de Rabin-Karp. Alignement de séquences en présence d’erreurs de séquen-çage ou de mutations. Distance d’édition, algorithmes de Needleman-Wunsch, de Smith-Waterman. Construction d’arbres phylogénétiques. |
+| Images. | Segmentation d’images : comment partitionner une image en zones connexes ? La structure union-find peut être introduite dans ce but. |
+| Apprentissage et classification. | Algorithme des k-moyennes. Classification par plus proches voisins. On pourra travailler autant sur des données réelles que sur des données issues de simulations (clusters gaussiens par exemple). 𝑘 |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 

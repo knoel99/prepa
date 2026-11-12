@@ -20,7 +20,50 @@ Programme de mathématiques
 
 ## Table des matières
 
-[tbl-0.md](tbl-0.md)
+| **Préambule** | **2** |
+| --- | --- |
+| Objectifs de formation | 2 |
+| Description et prise en compte des compétences | 2 |
+| Unité de la formation scientifique | 3 |
+| Architecture et contenu du programme | 4 |
+| Organisation du texte | 4 |
+| **Premier semestre** | **6** |
+| Raisonnement et vocabulaire ensembliste | 6 |
+| Compléments de calcul algébrique et de trigonométrie | 7 |
+| Nombres complexes | 8 |
+| Techniques fondamentales de calcul différentiel et intégral | 10 |
+| A - Fonctions d'une variable réelle à valeurs réelles ou complexes | 10 |
+| B - Primitives et équations différentielles linéaires | 11 |
+| Nombres réels et suites numériques | 12 |
+| Fonctions d'une variable réelle : limites et continuité, dérivabilité, convexité | 13 |
+| A - Limites et continuité | 14 |
+| B - Dérivabilité | 15 |
+| C - Convexité | 16 |
+| Arithmétique dans l'ensemble des entiers relatifs | 16 |
+| Structures algébriques usuelles | 17 |
+| Calcul matriciel et systèmes linéaires | 18 |
+| Polynômes et fractions rationnelles | 19 |
+| **Deuxième semestre** | **21** |
+| Analyse asymptotique | 21 |
+| Espaces vectoriels et applications linéaires | 22 |
+| A - Espaces vectoriels | 23 |
+| B - Espaces de dimension finie | 23 |
+| C - Applications linéaires | 24 |
+| D - Sous-espaces affines d'un espace vectoriel | 26 |
+| Matrices | 26 |
+| A - Matrices et applications linéaires | 26 |
+| B - Changements de bases, équivalence et similitude | 27 |
+| Groupe symétrique et déterminants | 28 |
+| A - Groupe symétrique | 28 |
+| B - Déterminants | 28 |
+| Intégration | 29 |
+| Dénombrement | 30 |
+| Probabilités | 31 |
+| A - Probabilités sur un univers fini, variables aléatoires et lois | 31 |
+| B - Espérance et variance | 32 |
+| Espaces préhilbertiens réels | 33 |
+| Procédés sommatoires discrets | 34 |
+| Fonctions de deux variables | 36 |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -171,7 +214,19 @@ Cette section regroupe les différents points de vocabulaire, notations, outils 
 
 Le programme se limite strictement aux notions de base figurant ci-dessous. Toute étude systématique de la logique ou de la théorie des ensembles est hors programme.
 
-[tbl-1.md](tbl-1.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Rudiments de logique** | |
+| Quantificateurs. | L'emploi de quantificateurs en guise d'abréviation est exclu. |
+| Implication, contraposition, équivalence. | Les étudiants doivent savoir formuler la négation d'une proposition. |
+| Modes de raisonnement : par disjonction des cas, par contraposition, par l'absurde, par analyse-synthèse. | Le raisonnement par analyse-synthèse est l'occasion de préciser les notions de condition nécessaire et condition suffisante. |
+| Raisonnement par récurrence (simple, double, forte). | On pourra relier le raisonnement par récurrence au fait que toute partie non vide de $\mathbb{N}$ possède un plus petit élément. Toute construction et toute axiomatique de $\mathbb{N}$ sont hors programme. |
+| **b) Ensembles** | |
+| Ensemble, appartenance. Ensemble vide.<br>Inclusion. Partie (ou sous-ensemble). | |
+| Opérations sur les parties d'un ensemble : réunion, intersection, différence, complémentaire. | Notation $A \setminus B$ pour la différence et $E \setminus A$, $\overline{A}$ et $A^c$ pour le complémentaire. |
+| Produit cartésien d'un nombre fini d'ensembles. | |
+| Ensemble des parties d'un ensemble. | Notation $\mathscr{P}(E)$. |
+| Recouvrement disjoint, partition. | |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -464,7 +519,25 @@ Le cours sur les équations différentielles est illustré par des exemples issu
 
 ### A - Fonctions d'une variable réelle à valeurs réelles ou complexes
 
-[tbl-2.md](tbl-2.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Généralités sur les fonctions** | |
+| Ensemble de définition. | |
+| Représentation graphique d'une fonction $f$ à valeurs réelles. | Les étudiants doivent savoir déduire de la représentation graphique de $f$ celles de fonctions obtenues par des transformations simples, comme $x \mapsto f(x+a)$ ou $x \mapsto f(ax)$. |
+| Parité, imparité, périodicité. | Interprétation géométrique de ces propriétés. Utilisation pour la réduction du domaine d'étude. |
+| Somme, produit, composée.<br>Monotonie (large et stricte). | |
+| Fonctions majorées, minorées, bornées. | Traduction géométrique de ces propriétés.<br>La fonction $f$ est bornée si et seulement si $\lvert f \rvert$ est majorée. |
+| **b) Dérivation** | |
+| Dérivée d'une fonction. | Notations $f'(x)$, $\dfrac{\mathrm{d}}{\mathrm{d}x}\big(f(x)\big)$. |
+| Dérivée d'une combinaison linéaire, d'un produit, d'un quotient, d'une composée. | Ces résultats sont rappelés, avec la définition de la dérivée et l'équation de la tangente ; ils ne sont pas démontrés à ce stade.<br>Exemples simples de calculs de dérivées partielles. |
+| Caractérisation des fonctions constantes, (dé)croissantes, strictement (dé)croissantes, parmi les fonctions dérivables sur un intervalle. | Résultats admis à ce stade. |
+| Tableau de variations. Étude pratique d'une fonction. Tracé du graphe. | Application : recherche d'extremums, démonstration d'inégalités. |
+| Représentation graphique et dérivée d'une fonction réciproque. | La formule donnant la dérivée est admise, mais on en donne l'interprétation géométrique. |
+| Fonction de classe $\mathscr{C}^1$.<br>Dérivées d'ordre supérieur. | |
+| **c) Fonctions usuelles** | |
+| Fonctions exponentielle, logarithme népérien, puissances. | Dérivée, variations, représentation graphique.<br>Les fonctions puissances sont définies sur $\mathbb{R}_+^*$ et prolongées en 0 le cas échéant. Seules les fonctions puissances entières sont en outre définies sur $\mathbb{R}^*$.<br>Logarithme décimal, logarithme en base 2. |
+| Relations $(xy)^\alpha = x^\alpha y^\alpha$, $x^{\alpha+\beta} = x^\alpha x^\beta$, $(x^\alpha)^\beta = x^{\alpha\beta}$.<br>Croissances comparées des fonctions logarithme, puissances et exponentielle.<br>Inégalités $\exp(x) \geqslant 1 + x$, $\ln(1+x) \leqslant x$. | |
+| Fonctions circulaires réciproques Arcsin, Arccos, Arctan. | Dérivée, variations, représentation graphique. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -724,7 +797,25 @@ Le paragraphe a) consiste largement en des adaptations au cas continu de notions
 
 Pour la pratique du calcul de limites, on se borne à ce stade à des calculs très simples, en attendant de disposer d'outils efficaces (développements limités).
 
-[tbl-3.md](tbl-3.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Limite d'une fonction en un point** | |
+| Étant donné un point $a$ de $\overline{\mathbb{R}}$ appartenant à $I$ ou extrémité de $I$, limite finie ou infinie d'une fonction en $a$. | Les définitions sont énoncées avec des inégalités larges. |
+| Unicité de la limite. | Notations $f(x) \underset{x \to a}{\longrightarrow} \ell$, $\displaystyle\lim_{x \to a} f(x)$. |
+| Si $f$ est définie en $a$ et possède une limite en $a$, alors $\displaystyle\lim_{x \to a} f(x) = f(a)$.<br>Si $f$ possède une limite finie en $a$, alors $f$ est bornée au voisinage de $a$. | |
+| Limite à droite, limite à gauche. | Notations $\displaystyle\lim_{\substack{x \to a \\ x > a}} f(x)$ ou $\displaystyle\lim_{x \to a^+} f(x)$. |
+| Caractérisation séquentielle de la limite (finie ou infinie).<br>Opérations sur les limites : combinaison linéaire, produit, quotient, composition.<br>Passage à la limite d'une inégalité large.<br>Existence d'une limite par encadrement (limite finie), par minoration (limite $+\infty$), par majoration (limite $-\infty$).<br>Théorème de la limite monotone. | |
+| **b) Continuité en un point** | |
+| Continuité, prolongement par continuité en un point. | La continuité de $f$ au point $a$ de $I$ est définie par la relation $f(x) \underset{x \to a}{\longrightarrow} f(a)$. |
+| Continuité à gauche, à droite.<br>Caractérisation séquentielle de la continuité en un point.<br>Opérations sur les fonctions continues en un point : combinaison linéaire, produit, quotient, composition. | |
+| **c) Continuité sur un intervalle** | |
+| Continuité sur un intervalle. | |
+| Théorème des valeurs intermédiaires. | Principe de démonstration par dichotomie. |
+| Image d'un intervalle par une fonction continue.<br>Corollaire : cas d'une fonction continue strictement monotone.<br>Théorème des bornes atteintes : toute fonction continue sur un segment est bornée et atteint ses bornes.<br>Image d'un segment par une fonction continue. | |
+| Une fonction continue sur un intervalle, à valeurs réelles et injective, est strictement monotone. | La démonstration n'est pas exigible. |
+| Toute fonction réelle strictement monotone, définie et continue sur un intervalle, admet une fonction réciproque de même monotonie, définie et continue sur un intervalle. | La démonstration n'est pas exigible. |
+| **d) Fonctions complexes** | |
+| Brève extension des définitions et résultats généraux sur les limites et la continuité. | Caractérisation de la limite et de la continuité à l'aide des parties réelle et imaginaire. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -734,7 +825,23 @@ Mathématiques MPSI, MP2I
 
 ## B - Dérivabilité
 
-[tbl-4.md](tbl-4.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Nombre dérivé, fonction dérivée** | |
+| Dérivabilité en un point, nombre dérivé.<br>La dérivabilité entraîne la continuité.<br>Dérivabilité à gauche, à droite. | Définition par le taux d'accroissement.<br>Caractérisation : une fonction $f$ est dérivable en $a$ si et seulement si elle admet un développement limité à l'ordre 1 en $a$. Dans ce cas<br>$f(a+h) = f(a) + f'(a)h + h\varepsilon(h)$, où $\varepsilon(h) \underset{h \to 0}{\longrightarrow} 0$.<br>Interprétation géométrique : tangente.<br>Interprétation cinématique : vitesse instantanée. |
+| Dérivabilité et dérivée sur un intervalle.<br>Opérations sur les fonctions dérivables : combinaison linéaire, produit, quotient, composition, réciproque. | Tangente au graphe d'une fonction réciproque. |
+| **b) Extremum local et point critique** | |
+| Condition nécessaire d'extremum local en un point intérieur. | Un point critique est un zéro de la dérivée. |
+| **c) Théorèmes de Rolle et des accroissements finis** | |
+| Théorème de Rolle.<br>Égalité des accroissements finis. | Interprétations géométrique et cinématique. |
+| Inégalité des accroissements finis : si $f$ est dérivable et si $\lvert f' \rvert$ est majorée par $K$, alors $f$ est $K$-lipschitzienne. | La notion de fonction lipschitzienne est introduite à cette occasion.<br>Application à l'étude de suites définies par une relation de récurrence $u_{n+1} = f(u_n)$. |
+| Caractérisation des fonctions dérivables constantes, monotones, strictement monotones sur un intervalle. | |
+| Théorème de la limite de la dérivée : si $f$ est continue sur $I$, dérivable sur $I \setminus \{a\}$ et si $\displaystyle\lim_{\substack{x \to a \\ x \neq a}} f'(x) = \ell \in \mathbb{R}$, alors $f$ est dérivable en $a$ et $f'(a) = \ell$.<br>Extension au cas où $\ell = \pm\infty$. | La fonction $f'$ est alors continue en $a$. |
+| **d) Fonctions de classe $\mathscr{C}^k$** | |
+| Pour $k \in \mathbb{N} \cup \{\infty\}$, fonction de classe $\mathscr{C}^k$.<br>Opérations sur les fonctions de classe $\mathscr{C}^k$ : combinaison linéaire, produit (formule de Leibniz), quotient, composition, réciproque. | Les démonstrations relatives à la composition et à la réciproque ne sont pas exigibles. |
+| **e) Fonctions complexes** | |
+| Brève extension des définitions et résultats précédents. | Caractérisation de la dérivabilité en termes de parties réelle et imaginaire. |
+| Inégalité des accroissements finis pour une fonction complexe de classe $\mathscr{C}^1$. | On mentionne que l'inégalité résulte d'une simple majoration d'intégrale, justifiée ultérieurement dans la section « Intégration ». |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -744,13 +851,28 @@ Mathématiques MPSI, MP2I
 
 ## C - Convexité
 
-[tbl-5.md](tbl-5.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Généralités** | |
+| La fonction $f$ est convexe sur $I$ si, pour tous $(x, y) \in I^2$ et $\lambda \in [0,1]$, $f((1-\lambda)x + \lambda y) \leqslant (1-\lambda)f(x) + \lambda f(y)$. | Interprétation géométrique. |
+| Inégalité de Jensen : si $f$ est une fonction convexe sur un intervalle $I$, on a l'inégalité<br>$f\Big(\displaystyle\sum_{i=1}^n \lambda_i x_i\Big) \leqslant \displaystyle\sum_{i=1}^n \lambda_i f(x_i)$<br>quels que soient les réels positifs $\lambda_1, \ldots, \lambda_n$ de somme 1 et quels que soient les éléments $x_1, \ldots, x_n$ de $I$.<br>Caractérisation de la convexité par la croissance des pentes.<br>Position du graphe d'une fonction convexe par rapport à ses sécantes. | Tout développement général sur les barycentres est hors programme. |
+| **b) Fonctions convexes dérivables, deux fois dérivables** | |
+| Caractérisation des fonctions convexes dérivables.<br>Position du graphe d'une fonction convexe dérivable par rapport à ses tangentes.<br>Caractérisation des fonctions convexes deux fois dérivables. | |
 
 ## Arithmétique dans l'ensemble des entiers relatifs
 
 *L'objectif de cette section est d'étudier les propriétés de la divisibilité des entiers et des congruences. L'approche préconisée reste élémentaire en ce qu'elle ne fait pas appel au langage des structures algébriques.*
 
-[tbl-6.md](tbl-6.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Divisibilité et division euclidienne** | |
+| Divisibilité dans $\mathbb{Z}$, diviseurs, multiples.<br>Théorème de la division euclidienne. | Caractérisation des couples d'entiers associés. |
+| **b) PGCD et algorithme d'Euclide** | |
+| PGCD de deux entiers naturels dont l'un au moins est non nul. | Notation $a \wedge b$. Le PGCD de $a$ et $b$ est défini comme étant le plus grand élément (pour l'ordre naturel dans $\mathbb{N}$) de l'ensemble des diviseurs communs à $a$ et $b$. |
+| Algorithme d'Euclide. | L'ensemble des diviseurs communs à $a$ et $b$ est égal à l'ensemble des diviseurs de $a \wedge b$.<br>$a \wedge b$ est le plus grand élément (au sens de la divisibilité) de l'ensemble des diviseurs communs à $a$ et $b$.<br>Pour $k \in \mathbb{N}^*$, PGCD de $ka$ et $kb$. |
+| Extension au cas de deux entiers relatifs. | |
+| Relation de Bézout. | Détermination d'un couple de Bézout par l'algorithme d'Euclide étendu. |
+| PPCM. | Notation $a \vee b$. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -868,7 +990,12 @@ CAPACITÉS & COMMENTAIRES
 
 # c) Structures d'anneau et de corps
 
-[tbl-7.md](tbl-7.md)
+| Anneau. | Tout anneau est unitaire.<br>Exemples usuels : $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$, $\mathbb{C}$. |
+| --- | --- |
+| Calcul dans un anneau. | Relation $a^n - b^n$ et formule du binôme si $a$ et $b$ commutent. |
+| Groupe des inversibles d'un anneau. | |
+| Anneau intègre. Corps. | Les corps sont commutatifs. |
+| Sous-anneau.<br>Morphisme d'anneaux. Isomorphisme. | |
 
 # Calcul matriciel et systèmes linéaires
 
@@ -1113,7 +1240,11 @@ Le programme d'algèbre linéaire est divisé en deux sections. La première ét
 
 *Cette section permet de revenir sur la problématique de la vitesse de convergence introduite au premier semestre lors de l'étude des fonctions de variable réelle.*
 
-[tbl-8.md](tbl-8.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Relations de comparaison : cas des fonctions** | |
+| Relations de domination, de négligeabilité, d'équivalence en un point $a$ de $\overline{\mathbb{R}}$.<br>Lien entre ces relations. | Notations<br>$f(x) \underset{x \to a}{=} O(g(x))$, $f(x) \underset{x \to a}{=} o(g(x))$, $f(x) \underset{x \to a}{\sim} g(x)$.<br>La relation $f(x) \underset{x \to a}{=} o(g(x))$ est définie à partir du quotient $\dfrac{f(x)}{g(x)}$ sous l'hypothèse que la fonction $g$ ne s'annule pas localement.<br>Pour la relation $f(x) \underset{x \to a}{\sim} g(x)$, on donne les deux formes $\dfrac{f(x)}{g(x)} \underset{x \to a}{\longrightarrow} 1$ et $f(x) \underset{x \to a}{=} g(x) + o(g(x))$, en insistant sur l'intérêt de la seconde dans les calculs.<br>Pour mener une étude locale de $f$ au voisinage de $a \neq 0$, on étudie $f(a+h)$ pour $h \to 0$.<br>Traduction à l'aide du symbole $o$ des croissances comparées de $\ln^\beta(x)$, $x^\alpha$, $\mathrm{e}^{\gamma x}$ en $+\infty$, de $\ln^\beta(x)$, $x^\alpha$ en 0. |
+| Règles usuelles de manipulation des équivalents et des symboles $o$ et $O$.<br>Obtention d'un équivalent par encadrement : si les fonctions réelles $f$, $g$, $h$ vérifient $f \leqslant g \leqslant h$ et si $f(x) \underset{x \to a}{\sim} h(x)$, alors $g(x) \underset{x \to a}{\sim} f(x)$.<br>Propriétés conservées par équivalence : signe, limite. | |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -1190,11 +1321,32 @@ Mathématiques MPSI, MP2I
 
 ## A - Espaces vectoriels
 
-[tbl-9.md](tbl-9.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Espaces vectoriels** | |
+| Structure de $\mathbb{K}$-espace vectoriel.<br>Produit d'un nombre fini de $\mathbb{K}$-espaces vectoriels. | Espaces $\mathbb{K}^n$, $\mathbb{K}[X]$, $\mathscr{M}_{n,p}(\mathbb{K})$. |
+| Espace vectoriel des fonctions d'un ensemble dans un espace vectoriel. | Espace $\mathbb{K}^\Omega$, cas particulier $\mathbb{K}^\mathbb{N}$. |
+| Famille presque nulle (ou à support fini) de scalaires, combinaison linéaire d'une famille de vecteurs. | On commence par la notion de combinaison linéaire d'une famille finie de vecteurs. |
+| **b) Sous-espaces vectoriels** | |
+| Sous-espace vectoriel : définition, caractérisation. | Sous-espace nul. Droite vectorielle.<br>Plan vectoriel de $\mathbb{R}^3$.<br>Sous-espace $\mathbb{K}_n[X]$ de $\mathbb{K}[X]$. |
+| Intersection d'une famille de sous-espaces vectoriels. | Ensemble des solutions d'un système linéaire homogène. |
+| Sous-espace vectoriel engendré par une partie $A$. | Notations $\mathrm{Vect}(A)$, $\mathrm{Vect}(x_i)_{i \in I}$.<br>Tout sous-espace vectoriel contenant $A$ contient $\mathrm{Vect}(A)$. |
+| **c) Familles de vecteurs** | |
+| Famille (partie) génératrice. | |
+| Famille (partie) libre, liée. | Ajout d'un vecteur à une famille (partie) libre.<br>Liberté d'une famille de polynômes à degrés distincts. |
+| Base, coordonnées. | Bases canoniques de $\mathbb{K}^n$, $\mathscr{M}_{n,p}(\mathbb{K})$, $\mathbb{K}_n[X]$, $\mathbb{K}[X]$.<br>Bases de polynômes à degrés échelonnés dans $\mathbb{K}[X]$ et $\mathbb{K}_n[X]$. |
+| **d) Somme de deux sous-espaces** | |
+| Somme de deux sous-espaces. | |
+| Somme directe de deux sous-espaces. Caractérisation par l'intersection. | La somme $F + G$ est directe si la décomposition de tout vecteur de $F + G$ comme somme d'un élément de $F$ et d'un élément de $G$ est unique. |
+| Sous-espaces supplémentaires. | On incite les étudiants à se représenter des espaces supplémentaires par une figure en dimension 2 et 3. |
 
 ## B - Espaces de dimension finie
 
-[tbl-10.md](tbl-10.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Existence de bases** | |
+| Un espace vectoriel est dit de dimension finie s'il possède une famille génératrice finie. | |
+| Si $(x_i)_{1 \leqslant i \leqslant n}$ engendre $E$ et si $(x_i)_{i \in I}$ est libre pour une certaine partie $I$ de $\{1, \ldots, n\}$, alors il existe une partie $J$ de $\{1, \ldots, n\}$ contenant $I$ pour laquelle $(x_j)_{j \in J}$ est une base de $E$. | Existence de bases en dimension finie.<br>Théorèmes de la base extraite (de toute famille génératrice on peut extraire une base), de la base incomplète (toute famille libre peut être complétée en une base). |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -1236,7 +1388,16 @@ Base adaptée à un sous-espace, à une décomposition en somme directe de deux 
 
 # **C - Applications linéaires**
 
-[tbl-11.md](tbl-11.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Généralités** | |
+| Application linéaire. | |
+| Opérations sur les applications linéaires : combinaison linéaire, composition. Isomorphisme, réciproque. | Espace vectoriel $\mathscr{L}(E,F)$ des applications linéaires de $E$ dans $F$.<br>Bilinéarité de la composition. |
+| Image directe et image réciproque d'un sous-espace par une application linéaire.<br>Image d'une application linéaire. | |
+| Noyau d'une application linéaire. | Caractérisation de l'injectivité. |
+| Si $(x_i)_{i \in I}$ est une famille génératrice de $E$ et si $u \in \mathscr{L}(E,F)$, alors $\mathrm{Im}\, u = \mathrm{Vect}(u(x_i))_{i \in I}$. | |
+| Application linéaire de rang fini. | Notation $\mathrm{rg}(u)$. |
+| Le rang de $v \circ u$ est majoré par $\min(\mathrm{rg}(u), \mathrm{rg}(v))$. Invariance du rang par composition par un isomorphisme. | |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -1329,7 +1490,12 @@ Le but de cette partie, qu'il convient d'illustrer par de nombreuses figures, es
 - montrer comment l'algèbre linéaire permet d'étendre les notions de géométrie affine étudiées au collège et au lycée et d'utiliser l'intuition géométrique dans un cadre élargi.
 - modéliser un problème affine par une équation $u(x) = a$ où $u$ est une application linéaire, et unifier plusieurs situations de ce type déjà rencontrées.
 
-[tbl-12.md](tbl-12.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Présentation informelle de la structure affine d'un espace vectoriel : points et vecteurs. Translation. | L'écriture $B = A + \vec{u}$ est équivalente à la relation $\overrightarrow{AB} = \vec{u}$. |
+| Sous-espace affine d'un espace vectoriel, direction. Hyperplan affine. | Sous-espaces affines de $\mathbb{R}^2$ et $\mathbb{R}^3$. |
+| Intersection de sous-espaces affines. | |
+| Notion d'équation linéaire, i.e. de la forme $u(x) = a$ où $u \in \mathscr{L}(E,F)$, $a \in F$. L'ensemble des solutions est soit l'ensemble vide, soit un sous-espace affine dirigé par $\mathrm{Ker}\, u$. | Retour sur les systèmes linéaires, les équations différentielles linéaires d'ordres 1 et 2, les suites arithmético-géométriques, la recherche de polynômes interpolateurs. |
 
 ## Matrices
 
@@ -1341,7 +1507,17 @@ Les objectifs de cette section sont les suivants :
 
 ## A - Matrices et applications linéaires
 
-[tbl-13.md](tbl-13.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Matrice d'une application linéaire dans des bases** | |
+| Matrice d'un vecteur, d'une famille de vecteurs dans une base, d'une application linéaire dans un couple de bases, d'un endomorphisme dans une base. | Exemple : matrice, dans la base $(1, i)$ de $\mathbb{C}$ vu comme plan vectoriel réel, de la similitude de multiplicateur $a + ib$. |
+| Isomorphisme d'espaces vectoriels de $\mathscr{L}(E,F)$ sur $\mathscr{M}_{n,p}(\mathbb{K})$ induit par le choix d'un couple de bases.<br>Isomorphisme d'espaces vectoriels et d'anneaux de $\mathscr{L}(E)$ sur $\mathscr{M}_n(\mathbb{K})$ induit par le choix d'une base.<br>Coordonnées de l'image d'un vecteur par une application linéaire. | |
+| Matrice d'une composée d'applications linéaires. Lien entre matrices inversibles et isomorphismes. | Cas particulier des endomorphismes. |
+| **b) Application linéaire canoniquement associée à une matrice** | |
+| Application linéaire canoniquement associée à une matrice. | On identifie ici $\mathscr{M}_{n,1}(\mathbb{K})$ et $\mathbb{K}^n$. |
+| Noyau, image et rang d'une matrice. | Les colonnes engendrent l'image, les lignes donnent un système d'équations du noyau. |
+| Une matrice de $\mathscr{M}_n(\mathbb{K})$ est inversible si et seulement si son noyau est réduit au sous-espace nul, ou si et seulement si ses colonnes engendrent l'espace $\mathbb{K}^n$ ou si et seulement si son rang est $n$. | Retour sur la condition d'inversibilité d'une matrice triangulaire.<br>Lien entre les diverses notions de rang. |
+| Toute matrice carrée inversible à gauche ou à droite est inversible. | |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -1437,7 +1613,15 @@ Mathématiques MPSI, MP2I
 
 Le groupe symétrique est introduit en vue de l'étude des déterminants, mais aussi pour son intérêt propre et ses interventions possibles dans diverses questions d'algèbre et de probabilités.
 
-[tbl-14.md](tbl-14.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Généralités** | |
+| Groupe des permutations de l'ensemble $\{1, \ldots, n\}$. | Notation $S_n$. |
+| Cycle, transposition. | Notation $(a_1\ a_2\ \ldots\ a_p)$. |
+| Décomposition d'une permutation en produit de cycles à supports disjoints : existence, unicité, commutativité. | La démonstration n'est pas exigible, mais les étudiants doivent savoir décomposer une permutation. |
+| **b) Signature d'une permutation** | |
+| Décomposition d'une permutation en produit de transpositions. | |
+| Signature : il existe un unique morphisme de groupes de $S_n$ dans $\{-1, 1\}$ envoyant toute transposition sur $-1$. | La démonstration n'est pas exigible. |
 
 ### B - Déterminants
 
@@ -1447,7 +1631,20 @@ Les objectifs de cette partie sont les suivants :
 - établir les principales propriétés des déterminants des matrices carrées et des endomorphismes;
 - indiquer quelques méthodes simples de calcul de déterminants.
 
-[tbl-15.md](tbl-15.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Formes $n$-linéaires alternées** | |
+| Forme $n$-linéaire alternée sur un $\mathbb{K}$-espace vectoriel de dimension $n$.<br>Antisymétrie, effet d'une permutation. | La définition est motivée par les notions intuitives d'aire et de volume algébriques, en s'appuyant sur des figures.<br>Si $f$ est une forme $n$-linéaire alternée et si $(x_1, \ldots, x_n)$ est une famille liée, alors $f(x_1, \ldots, x_n) = 0$. |
+| **b) Déterminant d'une famille de vecteurs dans une base** | |
+| Si $e$ est une base, il existe une unique forme $n$-linéaire alternée $f$ pour laquelle $f(e) = 1$ ; toute forme $n$-linéaire alternée est un multiple de $\det_e$. | Notation $\det_e$. La démonstration de l'existence n'est pas exigible. |
+| Expression du déterminant dans une base en fonction des coordonnées. | Dans $\mathbb{R}^2$ (resp. $\mathbb{R}^3$), interprétation du déterminant dans la base canonique comme aire orientée (resp. volume orienté) d'un parallélogramme (resp. parallélépipède). |
+| Comparaison, si $e$ et $e'$ sont deux bases, de $\det_e$ et $\det_{e'}$.<br>La famille $(x_1, \ldots, x_n)$ est une base si et seulement si $\det_e(x_1, \ldots, x_n) \neq 0$. | |
+| **c) Déterminant d'un endomorphisme** | |
+| Déterminant d'un endomorphisme. | |
+| Déterminant d'une composée. | Caractérisation des automorphismes. |
+| **d) Déterminant d'une matrice carrée** | |
+| Déterminant d'une matrice carrée. | Caractère $n$-linéaire alterné du déterminant par rapport aux colonnes. |
+| Déterminant d'un produit. | Relation $\det(\lambda A) = \lambda^n \det(A)$. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -1642,7 +1839,26 @@ Le programme de probabilités de première année s'achève sur une approche non
 
 ### A - Probabilités sur un univers fini, variables aléatoires et lois
 
-[tbl-16.md](tbl-16.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Univers, événements, variables aléatoires** | |
+| Lien entre vocabulaire ensembliste et vocabulaire des probabilités. | On se limite au cas d'un univers fini.<br>Événement élémentaire (singleton), système complet d'événements, événements disjoints (ou incompatibles). |
+| Une variable aléatoire $X$ est une application définie sur l'univers $\Omega$ à valeurs dans un ensemble $E$. | Notations $\{X \in A\}$ et $(X \in A)$. |
+| **b) Espaces probabilisés finis** | |
+| Probabilité sur un univers fini. | Espace probabilisé fini $(\Omega, P)$.<br>Notations $P(X \in A)$, $P(X = x)$ et $P(X \leqslant x)$. |
+| Une distribution de probabilités sur un ensemble $E$ est une famille d'éléments de $\mathbb{R}^+$ indexée par $E$ et de somme 1. | Une probabilité $P$ sur $\Omega$ est déterminée par la distribution de probabilités $(P(\{\omega\}))_{\omega \in \Omega}$. |
+| Une distribution de probabilités sur un ensemble fini est une famille de réels positifs indexée par cet ensemble et de somme 1.<br>Probabilité uniforme. | |
+| Probabilité de la réunion ou de la différence de deux événements, de l'événement contraire. Croissance. | La formule du crible est hors programme. |
+| **c) Probabilités conditionnelles** | |
+| Si $P(B) > 0$, la probabilité conditionnelle de $A$ sachant $B$ est définie par la relation $P(A \mid B) = P_B(A) = \dfrac{P(A \cap B)}{P(B)}$.<br>L'application $P_B$ est une probabilité. | |
+| Formules des probabilités composées, des probabilités totales, de Bayes. | Par convention, $P(A \mid B)P(B) = 0$ lorsque $P(B) = 0$. |
+| **d) Loi d'une variable aléatoire** | |
+| Loi $P_X$ d'une variable aléatoire $X$ à valeurs dans $E$. | La probabilité $P_X$ est déterminée par la distribution de probabilités $(P(X = x))_{x \in E}$.<br>On note $X \sim Y$ la relation $P_X = P_Y$. |
+| Variable aléatoire $f(X)$. | Si $X \sim Y$ alors $f(X) \sim f(Y)$. |
+| Variable uniforme sur un ensemble fini non vide $E$. | Notation $X \sim \mathscr{U}(E)$. |
+| Variable de Bernoulli de paramètre $p \in [0,1]$. | Notation $X \sim \mathscr{B}(p)$.<br>Interprétation comme succès d'une expérience. |
+| Variable binomiale de paramètres $n \in \mathbb{N}^*$ et $p \in [0,1]$. | Notation $X \sim \mathscr{B}(n, p)$. |
+| Loi conditionnelle d'une variable aléatoire $X$ sachant un événement $A$. | |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -1860,7 +2076,26 @@ L'étude des familles sommables est menée dans un deuxième temps. On prolonge 
 
 On se concentre sur la pratique, qui jouera un rôle important en deuxième année.
 
-[tbl-17.md](tbl-17.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Convergence et divergence** | |
+| Sommes partielles d'une série numérique.<br>Convergence, divergence, somme. | La série est notée $\sum u_n$.<br>En cas de convergence, sa somme est notée $\displaystyle\sum_{n=0}^{+\infty} u_n$. |
+| Linéarité de la somme. | |
+| Le terme général d'une série convergente tend vers 0. | Divergence grossière. |
+| Reste d'une série convergente. | |
+| Lien suite-série. | La suite $(u_n)$ et la série télescopique $\sum (u_{n+1} - u_n)$ sont de même nature. |
+| Séries géométriques : condition nécessaire et suffisante de convergence, somme.<br>Relation $\mathrm{e}^z = \displaystyle\sum_{n=0}^{+\infty} \frac{z^n}{n!}$ pour $z \in \mathbb{C}$. | |
+| **b) Séries à termes positifs ou nuls** | |
+| Une série à termes positifs converge si et seulement si la suite de ses sommes partielles est majorée.<br>Si $0 \leqslant u_n \leqslant v_n$ pour tout $n$, la convergence de $\sum v_n$ implique celle de $\sum u_n$.<br>Si $(u_n)_{n \in \mathbb{N}}$ et $(v_n)_{n \in \mathbb{N}}$ sont positives et si $u_n \sim v_n$, les séries $\sum u_n$ et $\sum v_n$ sont de même nature. | |
+| Si $f$ est monotone, encadrement des sommes partielles de $\sum f(n)$ à l'aide de la méthode des rectangles. | Application à l'étude de sommes partielles. |
+| Séries de Riemann. | |
+| **c) Séries absolument convergentes à termes réels ou complexes** | |
+| Une série numérique absolument convergente est convergente.<br>Si $(u_n)$ est une suite complexe, si $(v_n)$ est une suite d'éléments de $\mathbb{R}^+$, si $u_n = O(v_n)$ et si $\sum v_n$ converge, alors $\sum u_n$ est absolument convergente donc convergente. | Le critère de Cauchy est hors programme. |
+| **d) Théorème des séries alternées** | |
+| Si la suite réelle $(u_n)_{n \in \mathbb{N}}$ converge en décroissant vers 0, $\sum (-1)^n u_n$ converge. | Signe et majoration en valeur absolue de la somme, des restes. |
+| **e) Familles sommables de nombres réels positifs** | |
+| Convention de calcul et relation d'ordre dans $[0, +\infty]$.<br>Borne supérieure dans $[0, +\infty]$. | |
+| Somme d'une famille $(u_i)_{i \in I}$ d'éléments de $[0, +\infty]$, définie comme borne supérieure dans $[0, +\infty]$ de l'ensemble des sommes $\displaystyle\sum_{i \in F} u_i$ quand $F$ décrit l'ensemble des parties finies de $I$. | La somme est notée $\displaystyle\sum_{i \in I} u_i$.<br>Cas où $I$ est fini, où $I = \mathbb{N}$ (lien avec les séries). On note $\displaystyle\sum_{n=0}^{\infty} u_n = +\infty$ si la série $\sum u_n$ d'éléments de $\mathbb{R}^+$ diverge.<br>Invariance de la somme par permutation. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -1931,7 +2166,23 @@ Mathématiques MPSI, MP2I
 
 Le but de cette section, dont le contenu sera entièrement repris dans un cadre plus général en seconde année, est de familiariser les étudiants avec les calculs sur les dérivées partielles, notamment avec la « règle de la chaîne », et de développer une vision géométrique des fonctions de deux variables. Le point de vue est donc essentiellement pratique. Toute extension et tout développement théorique supplémentaire sont hors programme.
 
-[tbl-18.md](tbl-18.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Ouverts de $\mathbb{R}^2$, fonctions continues** | |
+| Boules de $\mathbb{R}^2$ muni de la norme euclidienne canonique.<br>Ouverts. | |
+| Continuité d'une fonction définie sur un ouvert de $\mathbb{R}^2$, à valeurs dans $\mathbb{R}$. | Représentation graphique d'une fonction de deux variables par une surface.<br>La notion de continuité est introduite uniquement en vue du calcul différentiel. L'étude de la continuité d'une fonction n'est pas un objectif du programme. |
+| **b) Dérivées partielles** | |
+| Dérivées partielles en un point d'une fonction $f$ définie sur un ouvert de $\mathbb{R}^2$, à valeurs dans $\mathbb{R}$. | Notations $\dfrac{\partial f}{\partial x}(x_0, y_0)$, $\dfrac{\partial f}{\partial y}(x_0, y_0)$. L'existence des dérivées partielles n'entraîne pas la continuité. |
+| Fonction de classe $\mathscr{C}^1$ sur un ouvert. | Définition par la continuité des dérivées partielles.<br>La notion de fonction différentiable est hors programme. |
+| Développement limité à l'ordre 1 au point $(x_0, y_0)$ d'une fonction $f$ de classe $\mathscr{C}^1$ :<br>$f(x_0 + h, y_0 + k) = f(x_0, y_0) + \dfrac{\partial f}{\partial x}(x_0, y_0)h + \dfrac{\partial f}{\partial y}(x_0, y_0)k + o(\Vert (h,k) \Vert)$. | Démonstration hors programme.<br>On met en évidence l'idée de l'approximation linéaire de $f(x_0 + h, y_0 + k) - f(x_0, y_0)$ et l'interprétation de<br>$z - z_0 = \dfrac{\partial f}{\partial x}(x_0, y_0)(x - x_0) + \dfrac{\partial f}{\partial y}(x_0, y_0)(y - y_0)$<br>comme équation du plan tangent en $(x_0, y_0)$ à la surface d'équation $z = f(x, y)$. |
+| Gradient d'une fonction de classe $\mathscr{C}^1$.<br>Expression du développement limité à l'aide du gradient. | Notation $\nabla f(x_0, y_0)$.<br>Le gradient de $f$ en $(x_0, y_0)$ définit la direction dans laquelle $f$ croît le plus vite. |
+| **c) Dérivées partielles et composées** | |
+| Dérivée selon un vecteur. | Expression à l'aide du gradient $\langle \nabla f(x_0, y_0), u \rangle$. |
+| Règle de la chaîne : les fonctions considérées étant de classe $\mathscr{C}^1$, la fonction $t \mapsto f(x(t), y(t))$ est de classe $\mathscr{C}^1$ et<br>$\dfrac{\mathrm{d}}{\mathrm{d}t}\big(f(x(t), y(t))\big) = \dfrac{\partial f}{\partial x}(x(t), y(t))\,x'(t) + \dfrac{\partial f}{\partial y}(x(t), y(t))\,y'(t)$ | Interprétation comme dérivée de $f$ le long d'un arc $\gamma$ donné par $\gamma(t) = (x(t), y(t))$ et expression à l'aide du gradient<br>$(f \circ \gamma)'(t) = \langle \nabla f(\gamma(t)), \gamma'(t) \rangle$<br>où $\gamma'(t)$ est défini par $(x'(t), y'(t))$.<br>Le gradient de $f$ est orthogonal aux lignes de niveau de $f$. |
+| Sous les hypothèses appropriées, dérivées partielles de $(u, v) \mapsto f(\varphi(u, v), \psi(u, v))$. | |
+| **d) Extremums** | |
+| Maximum et minimum, local ou global d'une fonction définie sur une partie de $\mathbb{R}^2$. | |
+| Point critique. Tout extremum local d'une fonction de classe $\mathscr{C}^1$ sur un ouvert de $\mathbb{R}^2$ est un point critique. | Exemples d'étude de points critiques. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr

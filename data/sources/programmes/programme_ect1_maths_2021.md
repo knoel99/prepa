@@ -50,7 +50,34 @@ Mathématiques - informatique – ECT 1
 
 # Table des matières
 
-[tbl-0.md](tbl-0.md)
+| Introduction | 3 |
+| --- | --- |
+| 1 Objectifs généraux de la formation | 3 |
+| 2 Compétences développées | 3 |
+| 3 Architecture des programmes | 3 |
+| Enseignement de mathématiques du premier semestre | 6 |
+| I - Outils mathématiques | 6 |
+| 1 - Raisonnement | 6 |
+| 2 - Ensembles, applications | 6 |
+| a) Ensembles, parties d'un ensemble | 7 |
+| b) Applications | 7 |
+| 3 - Calculs numériques et algébriques | 7 |
+| 4 - Polynômes à coefficients réels | 8 |
+| 5 - Fonction valeur absolue | 8 |
+| II - Suites réelles | 8 |
+| III - Fonctions réelles d'une variable réelle | 8 |
+| 1 - Généralités | 9 |
+| 2 - Limites | 9 |
+| 3 - Continuité | 9 |
+| 4 - Dérivabilité | 9 |
+| 5 - Convexité | 10 |
+| IV - Probabilités sur un univers fini | 11 |
+| 1 - Espaces probabilisés finis | 11 |
+| a) Observation d'une expérience aléatoire - Événements | 11 |
+| b) Probabilité | 11 |
+| c) Probabilité conditionnelle | 11 |
+| d) Indépendance en probabilité | 11 |
+| 2 - Variables aléatoires réelles | 12 |
 
 ©Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr/
@@ -59,7 +86,36 @@ Programme de mathématiques voie EC technologique, première année
 
 1
 
-[tbl-1.md](tbl-1.md)
+| Enseignement de mathématiques du second semestre | 13 |
+| --- | --- |
+| I - Systèmes linéaires et introduction au calcul matriciel | 13 |
+| 1 - Systèmes linéaires | 13 |
+| 2 - Calcul matriciel | 13 |
+| II - Compléments d'analyse | 13 |
+| 1 - Suites réelles | 13 |
+| 2 - Continuité sur un intervalle | 14 |
+| 3 - Fonctions logarithme et exponentielle | 14 |
+| III - Probabilités sur un univers fini | 15 |
+| 1 - Coefficients binomiaux | 15 |
+| 2 - Lois usuelles finies | 15 |
+| IV - Intégration sur un segment | 15 |
+| 1 - Définition | 16 |
+| 2 - Premières propriétés de l'intégrale | 16 |
+| 3 - Application | 16 |
+| Enseignement annuel d'informatique et d'algorithmique | 17 |
+| I - Éléments d'informatique et d'algorithmique | 17 |
+| 1 - Langage Python | 17 |
+| a) Types de base | 17 |
+| b) Structures de contrôle | 18 |
+| c) Utilisation de bibliothèques | 18 |
+| 2 - Liste de savoir-faire exigibles en première année | 19 |
+| II - Liste de thèmes | 19 |
+| 1 - Suites | 19 |
+| 2 - Statistiques descriptives univariées | 19 |
+| 3 - Bases de données | 20 |
+| a) Commandes exigibles | 21 |
+| b) Commandes non exigibles | 21 |
+| 4 - Probabilités | 21 |
 
 ©Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr/

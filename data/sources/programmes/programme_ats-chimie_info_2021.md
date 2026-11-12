@@ -20,7 +20,12 @@ Au niveau des applications, la rapidité d'évolution des technologies logiciell
 
 Cet enseignement doit permettre de développer les compétences suivantes :
 
-[tbl-0.md](tbl-0.md)
+| Analyser et modéliser | un problème, une situation ; |
+| --- | --- |
+| Imaginer et concevoir | une solution algorithmique modulaire, utilisant des méthodes de programmation appropriées pour le problème étudié ; |
+| Spécifier | rigoureusement les modules ou fonctions ; |
+| Évaluer, contrôler, valider | des algorithmes et des programmes ; |
+| Communiquer | à l'écrit ou à l'oral, une problématique, une solution ou un algorithme, une documentation. |
 
 L'étude et la maîtrise de quelques algorithmes fondamentaux, associés à l'apprentissage de la syntaxe du langage de programmation choisi, permettent de développer des méthodes (ou paradigmes) de programmation appropriés, fiables et efficaces : programmation impérative, approche descendante, programmation structurée, sensibilisation au coût en temps et en mémoire, documentation des programmes en vue de leur réutilisation et possibles modifications ultérieures.
 
@@ -72,7 +77,19 @@ La notion de coût d'un algorithme en temps et en mémoire est introduite sur de
 
 Pour faire mieux comprendre la notion d'algorithme et sa portée universelle, on s'appuie sur un petit nombre d'algorithmes simples, classiques et d'usage universel, que les étudiants doivent savoir expliquer et programmer, voire modifier selon les besoins et contraintes des problèmes étudiés.
 
-[tbl-1.md](tbl-1.md)
+| Contenus | Précisions et commentaires |  |
+| --- | --- | --- |
+| Recherche dans une liste, recherche du maximum dans une liste de nombres, calcul de la moyenne et de la variance. | La notion de coût en nombre d'opérations pourra être abordée ici : nombre de comparaisons pour la recherche du maximum ; nombre d'additions pour le calcul de la moyenne. |  |
+| Recherche par dichotomie dans un tableau trié. Recherche par dichotomie du zéro d'une fonction continue et monotone. | La question de la précision du calcul pourra être abordée ici, de même que les phénomènes de dépassement de capacité (ou « overflow ») conduisant à des résultats faux ou à des erreurs d'arrondis. Le problème de la comparaison avec 0 sera mis en avant. |  |
+| Méthodes des rectangles et des trapèzes pour le calcul approché d'une intégrale sur un segment. | La question de la précision du calcul pourra à nouveau être abordée, en particulier par une comparaison des deux méthodes. On pourra également faire la comparaison avec les outils d'intégration numérique fournis par l'environnement logiciel. |  |
+| Contenus |  | Précisions et commentaires |
+| Variables : notion de type et de valeur d'une variable, types simples. |  | Les types simples présentés sont les entiers, flottants, booléens et chaînes de caractères. |
+| Expressions et instructions simples : affectation, opérateurs usuels, distinction entre expression et instruction. |  | Les expressions considérées sont à valeurs numériques, booléennes ou de type chaîne de caractères. |
+| Instructions conditionnelles : expressions booléennes et opérateurs logiques simples, instruction if. Variantes avec alternative (else). |  | Les étudiants devront être capables de structurer et comprendre plusieurs niveaux d'alternatives implantées par des instructions conditionnelles imbriquées. |
+| Instructions itératives : boucles for, boucles conditionnelles while. |  | Les sorties de boucle (instruction break) peuvent être présentées et se justifient uniquement lorsqu'elles contribuent à simplifier notablement la programmation sans réelle perte de lisibilité des conditions d'arrêt. |
+| Fonctions : notion de fonction (au sens informatique), définition dans le langage utilisé, paramètres (ou arguments) et résultats, portée des variables. |  | On distingue les variables locales des variables globales et on décourage l'utilisation des variables globales autant que possible. |
+| Manipulation de quelques structures de données : chaînes de caractères (création, accès à un caractère, concaténation), listes (création, ajout d'un élément, suppression d'un élément, accès à un élément, extraction d'une partie de liste), tableaux à une ou plusieurs dimensions. |  | On met en évidence le fait que certaines opérations d'apparence simple cachent un important travail pour le processeur. |
+| Fichiers : notion de chemin d'accès, lecture et écriture de données numériques ou de type chaîne de caractères depuis ou vers un fichier. |  | On encourage l'utilisation de fichiers en tant que supports de données ou de résultats avant divers traitements, par exemple graphiques. |
 
 **Les principales capacités** développées dans cette partie de la formation sont :
 
@@ -91,7 +108,12 @@ Les étudiants devront être capables de programmer au sein de l'environnement l
 
 On insistera sur une organisation modulaire des programmes ainsi que sur la nécessité d'une programmation structurée et parfaitement documentée.
 
-[tbl-2.md](tbl-2.md)
+| Contenus | Précisions et commentaires |
+| --- | --- |
+| Outils logiciels existants : utilisation de quelques fonctions de l'environnement logiciel et de leur documentation en ligne. | On met en évidence l'intérêt de faire appel aux outils numériques déjà existants au sein de l'environnement, évitant de devoir réinventer des solutions à des problèmes bien connus. La recherche des spécifications des fonctions concernées joue un rôle essentiel pour le développement de solutions fiables aux problèmes posés. |
+| Problème stationnaire à une dimension, linéaire ou non conduisant à la résolution approchée d'une équation numérique. Méthode de dichotomie, méthode de Newton. | On souligne les différences du comportement informatique des deux algorithmes en termes de rapidité. On illustre à nouveau le problème du test d'arrêt (inadéquation de la comparaison à zéro). |
+| Problème dynamique à une dimension, linéaire ou non, conduisant à la résolution approchée d'une équation différentielle ordinaire par la méthode d'Euler. | On compare les résultats obtenus avec les fonctions de résolution approchée fournies par l'environnement logiciel. On met en évidence l'impact du pas de discrétisation et du nombre d'itérations sur la qualité des résultats et sur le temps de calcul. |
+| Problème discret multidimensionnel, linéaire, conduisant à la résolution d'un système linéaire inversible (ou de Cramer) par la méthode de Gauss avec recherche partielle du pivot. | La méthode de Gauss étant introduite dans le cours de mathématiques, il est nécessaire de se coordonner avec le professeur de mathématiques pour traiter cette question. Il ne s'agit pas de présenter cet algorithme mais de l'exécuter pour étudier sa mise en œuvre et les problèmes que pose cette démarche. On illustre l'impact de la taille des matrices sur le temps de calcul. |
 
 Les exemples de programmation ne se limitent pas à la traduction des algorithmes introduits en partie 2.b.
 
@@ -127,8 +149,6 @@ L'objectif est de familiariser les étudiants avec un environnement de simulatio
 Il s'agit d'apprendre aux étudiants à utiliser des algorithmes numériques simples et/ou à utiliser des outils existants pour résoudre des problèmes étudiés et mis en équation dans les autres disciplines. Le problème d'origine doit être exposé mais la modélisation (et la mise en équation) n'est pas un objectif de ce programme.
 
 Dans cette partie, on n'aborde pas les aspects théoriques qui relèvent des autres enseignements scientifiques. Seules la mise en œuvre constructive des algorithmes et l'analyse empirique des résultats sont concernées. On s'attache à comparer la solution numérique à une solution analytique quand elle existe, à des résultats expérimentaux, aux solutions obtenues en utilisant les fonctions de l'environnement de travail choisi. On illustre ainsi les performances de différents algorithmes pour la résolution des problèmes. On met l'accent sur les aspects pratiques comme l'impact des erreurs d'arrondi sur les résultats, les conditions d'arrêt, le coût en temps de calcul ou le stockage en mémoire.
-
-[tbl-3.md](tbl-3.md)
 
 Les principales capacités développées dans cette partie de la formation sont :
 

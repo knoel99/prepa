@@ -26,7 +26,34 @@ Mathématiques – PSI
 
 ### Table des matières
 
-[tbl-0.md](tbl-0.md)
+| **Préambule** | **2** |
+| --- | --- |
+| Objectifs de formation | 2 |
+| Description et prise en compte des compétences | 2 |
+| Unité de la formation scientifique | 3 |
+| Architecture et contenu du programme | 4 |
+| Organisation du texte | 5 |
+| **Programme** | **6** |
+| Algèbre linéaire | 6 |
+| A - Compléments sur les espaces vectoriels, les endomorphismes et les matrices | 6 |
+| B - Réduction des endomorphismes et des matrices carrées | 7 |
+| Espaces préhilbertiens réels, espaces euclidiens | 8 |
+| A - Espaces préhilbertiens réels | 8 |
+| B - Endomorphismes d'un espace euclidien | 9 |
+| Espaces vectoriels normés | 11 |
+| Suites et séries de fonctions | 12 |
+| A - Compléments sur les séries numériques | 12 |
+| B - Suites et séries de fonctions | 13 |
+| C - Séries entières | 14 |
+| Intégration sur un intervalle quelconque | 16 |
+| Variables aléatoires discrètes | 19 |
+| A - Ensembles dénombrables, familles sommables | 19 |
+| B - Probabilités, variables aléatoires discrètes et lois usuelles | 19 |
+| C - Espérance et variance | 21 |
+| Calcul différentiel | 23 |
+| A - Équations différentielles linéaires scalaires | 23 |
+| B - Dérivabilité des fonctions vectorielles | 23 |
+| C - Fonctions de plusieurs variables | 24 |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -371,7 +398,11 @@ CAPACITÉS & COMMENTAIRES
 
 d) Diagonalisabilité et polynômes annulateurs
 
-[tbl-1.md](tbl-1.md)
+| Contenus |
+| --- |
+| Un endomorphisme est diagonalisable si et seulement s'il admet un polynôme annulateur scindé à racines simples. |
+| L'endomorphisme induit par un endomorphisme diagonalisable sur un sous-espace vectoriel stable est diagonalisable. |
+| Un endomorphisme $u$ est diagonalisable si et seulement s'il admet $\prod_{\lambda \in \mathrm{Sp}(u)} (X - \lambda)$ pour polynôme annulateur. |
 
 La démonstration n'est pas exigible.
 
@@ -381,7 +412,10 @@ Le lemme de décomposition des noyaux est hors programme.
 
 e) Trigonalisation en dimension finie
 
-[tbl-2.md](tbl-2.md)
+| Contenus |
+| --- |
+| Un endomorphisme d'un espace vectoriel de dimension finie est dit trigonalisable s'il existe une base dans laquelle sa matrice est triangulaire.<br>Une matrice carrée est dite trigonalisable si elle est semblable à une matrice triangulaire. |
+| Un endomorphisme est trigonalisable si et seulement si son polynôme caractéristique est scindé sur $\mathbb{K}$.<br>Toute matrice de $\mathscr{M}_n(\mathbb{C})$ est trigonalisable. |
 
 Expression de la trace et du déterminant d'un endomorphisme trigonalisable, d'une matrice trigonalisable à l'aide des valeurs propres.
 
@@ -405,7 +439,12 @@ L'objectif majeur est le théorème de projection orthogonale et l'existence de 
 
 a) Produit scalaire et norme associée
 
-[tbl-3.md](tbl-3.md)
+| Contenus |
+| --- |
+| Produit scalaire.<br>Espace préhilbertien réel, espace euclidien. |
+| Exemples de référence :<br>produit scalaire euclidien canonique sur $\mathbb{R}^n$, produit scalaire canonique sur $\mathscr{M}_n(\mathbb{R})$, produit scalaire défini par une intégrale sur $\mathscr{C}^0([a, b], \mathbb{R})$. |
+| Inégalité de Cauchy-Schwarz, cas d'égalité. |
+| Norme associée au produit scalaire. |
 
 Notations \(\langle x,y\rangle ,(x|y),x\cdot y.\)
 
@@ -419,7 +458,9 @@ Les étudiants doivent savoir manipuler les identités remarquables sur les norm
 
 b) Orthogonalité
 
-[tbl-4.md](tbl-4.md)
+| Contenus |
+| --- |
+| Vecteurs orthogonaux, sous-espaces orthogonaux, orthogonal d'un sous-espace vectoriel $F$, d'une partie $X$.<br>Famille orthogonale, orthonormée (ou orthonormale).<br>Toute famille orthogonale de vecteurs non nuls est libre.<br>Théorème de Pythagore.<br>Algorithme d'orthonormalisation de Gram-Schmidt. |
 
 Notation \(F^{\perp}\)
 
@@ -507,23 +548,46 @@ CAPACITÉS & COMMENTAIRES
 
 b) Matrices orthogonales
 
-[tbl-5.md](tbl-5.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Une matrice $A$ de $\mathscr{M}_n(\mathbb{R})$ est orthogonale si $A^\top A = I_n$. | Interprétation en termes de colonnes et de lignes.<br>Caractérisation comme matrice de changement de base orthonormée. |
+| Caractérisation d'une isométrie vectorielle à l'aide de sa matrice dans une base orthonormée. | On mentionne la terminologie « automorphisme orthogonal », tout en lui préférant celle d'« isométrie vectorielle ». |
+| Groupe orthogonal. | Notations $\mathrm{O}_n(\mathbb{R})$, $\mathrm{O}(n)$. |
+| Déterminant d'une matrice orthogonale. Groupe spécial orthogonal. | Notations $\mathrm{SO}_n(\mathbb{R})$, $\mathrm{SO}(n)$. |
+| Orientation. Bases orthonormées directes. | |
 
 c) Espace euclidien orienté de dimension 2 ou 3
 
-[tbl-6.md](tbl-6.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Déterminant d'une famille de vecteurs dans une base orthonormée directe : produit mixte. | Notations $[u, v]$, $[u, v, w]$.<br>Interprétation géométrique comme aire ou volume. |
+| Produit vectoriel. Calcul dans une base orthonormée directe. | |
+| Orientation d'un plan ou d'une droite dans un espace euclidien orienté de dimension 3. | |
 
 d) Isométries vectorielles d'un plan euclidien
 
-[tbl-7.md](tbl-7.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Description des matrices de $\mathrm{O}_2(\mathbb{R})$, de $\mathrm{SO}_2(\mathbb{R})$. | Commutativité de $\mathrm{SO}_2(\mathbb{R})$. |
+| Rotation vectorielle d'un plan euclidien orienté. | On introduit à cette occasion, sans soulever de difficulté, la notion de mesure d'un angle orienté de vecteurs non nuls. |
+| Classification des isométries vectorielles d'un plan euclidien. | |
 
 e) Isométries d'un espace euclidien de dimension 3
 
-[tbl-8.md](tbl-8.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Description des matrices de $\mathrm{SO}_3(\mathbb{R})$. | |
+| Rotation vectorielle d'un espace euclidien orienté de dimension 3. | Axe et mesure de l'angle d'une rotation. |
 
 f) Réduction des endomorphismes autoadjoints et des matrices symétriques réelles
 
-[tbl-9.md](tbl-9.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Endomorphisme autoadjoint d'un espace euclidien. | Notation $\mathscr{S}(E)$.<br>Caractérisation des projecteurs orthogonaux. |
+| Caractérisation d'un endomorphisme autoadjoint à l'aide de sa matrice dans une base orthonormée. | On mentionne la terminologie « endomorphisme symétrique », tout en lui préférant celle d'« endomorphisme autoadjoint ». |
+| Théorème spectral :<br>tout endomorphisme autoadjoint d'un espace euclidien admet une base orthonormée de vecteurs propres. | La démonstration n'est pas exigible.<br>Forme matricielle du théorème spectral. |
+| Endomorphisme autoadjoint positif, défini positif. | Caractérisation spectrale. Notations $\mathscr{S}^+(E)$, $\mathscr{S}^{++}(E)$. |
+| Matrice symétrique positive, définie positive. | Caractérisation spectrale. Notations $\mathscr{S}_n^+(\mathbb{R})$, $\mathscr{S}_n^{++}(\mathbb{R})$. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -542,7 +606,26 @@ Les notions seront illustrées par des exemples concrets et variés.
 
 Il convient de souligner l'aspect géométrique des concepts topologiques à l'aide de nombreuses figures.
 
-[tbl-10.md](tbl-10.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Normes** | |
+| Norme sur un espace vectoriel réel ou complexe.<br>Espace vectoriel normé.<br>Norme associée à un produit scalaire sur un espace préhilbertien réel. | Normes usuelles $\Vert\ \Vert_1$, $\Vert\ \Vert_2$ et $\Vert\ \Vert_\infty$ sur $\mathbb{K}^n$.<br>Norme $\Vert\ \Vert_\infty$ sur un espace de fonctions bornées à valeurs dans $\mathbb{K}$.<br>L'égalité $\sup(kA) = k \sup(A)$ pour $A$ partie non vide de $\mathbb{R}$ et $k \in \mathbb{R}^+$ peut être directement utilisée. |
+| Distance associée à une norme.<br>Boule ouverte, boule fermée, sphère. | |
+| Partie convexe. | Convexité des boules. |
+| Partie bornée, suite bornée, fonction bornée. | |
+| **b) Suites d'éléments d'un espace vectoriel normé** | |
+| Convergence et divergence d'une suite. | Exemples dans des espaces de matrices, dans des espaces de fonctions. |
+| Unicité de la limite. Opérations sur les limites.<br>Une suite convergente est bornée.<br>Toute suite extraite d'une suite convergente est convergente. | |
+| **c) Comparaison des normes** | |
+| Normes équivalentes. | Invariance du caractère borné, de la convergence d'une suite.<br>Utilisation de suites pour montrer que deux normes ne sont pas équivalentes.<br>La comparaison effective de deux normes n'est pas un objectif du programme. On se limite en pratique à des exemples élémentaires. |
+| **d) Topologie d'un espace vectoriel normé** | |
+| Point intérieur à une partie. | |
+| Ouvert d'un espace normé. | Une boule ouverte est un ouvert. |
+| Stabilité par réunion quelconque, par intersection finie. | |
+| Fermé d'un espace normé. | Caractérisation séquentielle.<br>Une boule fermée, une sphère, sont des fermés. |
+| Stabilité par réunion finie, par intersection quelconque. | |
+| Point adhérent à une partie, adhérence. | L'adhérence est l'ensemble des points adhérents.<br>Caractérisation séquentielle. Toute autre propriété de l'adhérence est hors programme. |
+| Partie dense.<br>Invariance des notions topologiques par passage à une norme équivalente. | |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -633,7 +716,19 @@ Cette section a pour objectif de définir différents modes de convergence d'une
 
 Les fonctions sont définies sur un intervalle I de $\mathbb{R}$ et à valeurs dans $\mathbb{R}$ ou $\mathbb{C}$.
 
-[tbl-11.md](tbl-11.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Modes de convergence d'une suite ou d'une série de fonctions** | |
+| Convergence simple d'une suite de fonctions. Convergence uniforme. La convergence uniforme entraîne la convergence simple.<br>Norme de la convergence uniforme sur l'espace des fonctions bornées à valeurs dans $\mathbb{R}$ ou $\mathbb{C}$. | |
+| Convergence simple, convergence uniforme, convergence normale d'une série de fonctions.<br>La convergence normale entraîne la convergence uniforme. | Utilisation d'une majoration uniforme de $\lvert f_n(x) \rvert$ pour établir la convergence normale de $\sum f_n$.<br>La convergence normale entraîne la convergence absolue en tout point. |
+| **b) Régularité de la limite d'une suite de fonctions** | |
+| Continuité de la limite d'une suite de fonctions :<br>si une suite $(f_n)$ de fonctions continues sur $I$ converge uniformément vers $f$ sur $I$, alors $f$ est continue sur $I$. | En pratique, on vérifie la convergence uniforme sur tout segment, ou sur d'autres intervalles adaptés à la situation. |
+| Intégration sur un segment de la limite d'une suite de fonctions :<br>si une suite $(f_n)$ de fonctions continues converge uniformément vers $f$ sur $[a, b]$ alors : $\int_a^b f_n(t)\,\mathrm{d}t \underset{n \to +\infty}{\longrightarrow} \int_a^b f(t)\,\mathrm{d}t$. | |
+| Dérivabilité de la limite d'une suite de fonctions :<br>si une suite $(f_n)$ de fonctions de classe $\mathscr{C}^1$ sur un intervalle $I$ converge simplement sur $I$ vers une fonction $f$, et si la suite $(f_n')$ converge uniformément sur $I$ vers une fonction $g$, alors $f$ est de classe $\mathscr{C}^1$ sur $I$ et $f' = g$. | En pratique, on vérifie la convergence uniforme sur tout segment, ou sur d'autres intervalles adaptés à la situation. |
+| Extension aux suites de fonctions de classe $\mathscr{C}^k$, sous l'hypothèse de convergence uniforme de $(f_n^{(k)})$ et de convergence simple de $(f_n^{(j)})$ pour $0 \leqslant j < k$. | |
+| **c) Régularité de la somme d'une série de fonctions** | |
+| Continuité de la somme d'une série de fonctions :<br>si une série $\sum f_n$ de fonctions continues sur $I$ converge uniformément sur $I$, alors sa somme est continue sur $I$. | En pratique, on vérifie la convergence uniforme sur tout segment, ou sur d'autres intervalles adaptés à la situation. |
+| Théorème de la double limite :<br>si une série $\sum f_n$ de fonctions définies sur $I$ converge uniformément sur $I$ et si, pour tout $n$, $f_n$ admet une limite $\ell_n$ en $a$ borne de $I$ (éventuellement infinie), alors la série $\sum \ell_n$ converge, la somme de la série admet une limite en $a$ et : $\sum_{n=0}^{+\infty} f_n(x) \underset{x \to a}{\longrightarrow} \sum_{n=0}^{+\infty} \ell_n$. | La démonstration est hors programme. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -1024,7 +1119,9 @@ CAPACITÉS & COMMENTAIRES
 
 a) Univers, événements, variables aléatoires discrètes
 
-[tbl-12.md](tbl-12.md)
+| Contenus |
+| --- |
+| Univers $\Omega$, tribu $\mathscr{A}$. Espace probabilisable $(\Omega, \mathscr{A})$. |
 
 Événements.
 
@@ -1168,11 +1265,28 @@ CAPACITÉS & COMMENTAIRES
 
 # e) Événements indépendants
 
-[tbl-13.md](tbl-13.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Indépendance de deux événements. | Si $P(B) > 0$, l'indépendance de $A$ et $B$ équivaut à $P(A \mid B) = P(A)$. |
+| Indépendance d'une famille finie d'événements. | L'indépendance deux à deux n'entraîne pas l'indépendance. |
+| Si $A$ et $B$ sont indépendants, $A$ et $\overline{B}$ le sont aussi. | Extension au cas de $n$ événements. |
+| **f) Variables aléatoires indépendantes** | |
+| Deux variables aléatoires discrètes $X$ et $Y$ définies sur $\Omega$ sont indépendantes si, pour tout $A \subset X(\Omega)$ et $B \subset Y(\Omega)$, les événements $(X \in A)$ et $(Y \in B)$ sont indépendants. | Notation $X \perp\!\!\!\perp Y$.<br>De façon équivalente, la distribution de probabilités de $(X, Y)$ est donnée par $P(X = x, Y = y) = P(X = x)P(Y = y)$.<br>Extension au cas de $n$ variables aléatoires. |
+| Suites de variables aléatoires indépendantes, suites i.i.d. | On ne soulève aucune difficulté quant à l'existence d'un espace probabilisé portant une suite i.i.d.<br>Modélisation du jeu de pile ou face infini : suite i.i.d. de variables de Bernoulli. |
+| Fonctions de variables indépendantes :<br>si $X \perp\!\!\!\perp Y$, alors $f(X) \perp\!\!\!\perp g(Y)$. | Extension au cas de plus de deux variables aléatoires. |
+| Lemme des coalitions :<br>si les variables aléatoires $X_1, \ldots, X_n$ sont indépendantes, alors $f(X_1, \ldots, X_m)$ et $g(X_{m+1}, \ldots, X_n)$ le sont aussi. | Extension au cas de plus de deux coalitions. |
 
 # C - Espérance et variance
 
-[tbl-14.md](tbl-14.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Espérance d'une variable aléatoire discrète réelle ou complexe** | |
+| Espérance d'une variable aléatoire à valeurs dans $[0, +\infty]$, définie par $\mathrm{E}(X) = \sum_{x \in X(\Omega)} x P(X = x)$. | On adopte la convention $xP(X = x) = 0$ lorsque $x = +\infty$ et $P(X = +\infty) = 0$. |
+| Variable aléatoire $X$ à valeurs réelles ou complexes d'espérance finie, espérance de $X$. | $X$ est d'espérance finie si la famille $\left(xP(X = x)\right)_{x \in X(\Omega)}$ est sommable. Dans ce cas, la somme de cette famille est l'espérance de $X$.<br>Variable centrée. |
+| Pour $X$ variable aléatoire à valeurs dans $\mathbb{N} \cup \{+\infty\}$, relation : $\mathrm{E}(X) = \sum_{n=1}^{+\infty} P(X \geqslant n)$. | |
+| Espérance d'une variable géométrique, de Poisson. | |
+| Formule de transfert :<br>$f(X)$ est d'espérance finie si et seulement si la famille $\left(f(x)P(X = x)\right)_{x \in X(\Omega)}$ est sommable. Dans ce cas : $\mathrm{E}\left(f(X)\right) = \sum_{x \in X(\Omega)} f(x) P(X = x)$. | On remarque que la formule s'applique aux couples, aux $n$-uplets de variables aléatoires. |
+| Linéarité de l'espérance.<br>Si $\lvert X \rvert \leqslant Y$ et $\mathrm{E}(Y) < +\infty$, alors $X$ est d'espérance finie.<br>Positivité, croissance de l'espérance.<br>Si $X$ est positive et d'espérance nulle, alors $(X = 0)$ est presque sûr. | |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -1294,13 +1408,21 @@ Mathématiques PSI
 
 ### A - Équations différentielles linéaires scalaires
 
-[tbl-15.md](tbl-15.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Équation différentielle scalaire d'ordre 2 à coefficients continus $y'' + a(t)y' + b(t)y = c(t)$. | |
+| Forme des solutions : somme d'une solution particulière et de la solution générale de l'équation homogène.<br>Théorème de Cauchy linéaire : existence et unicité de la solution d'un problème de Cauchy. | La résolution explicite de l'équation différentielle doit comporter des indications. |
+| Espace vectoriel des solutions de l'équation homogène, dimension. | Exemples d'utilisation de développements en série entière pour la recherche de solutions. |
 
 ### B - Dérivabilité des fonctions vectorielles
 
 *L'objectif de cette section est de généraliser aux fonctions à valeurs dans $\mathbb{R}^n$ la notion de dérivée d'une fonction numérique. Toutes les fonctions sont définies sur un intervalle I de $\mathbb{R}$ et à valeurs dans $\mathbb{R}^n$.*
 
-[tbl-16.md](tbl-16.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Interprétation d'une fonction à valeurs dans $\mathbb{R}^n$ comme courbe paramétrée. | L'étude et le tracé d'arcs paramétrés sont hors programme. |
+| Dérivabilité en un point.<br>Dérivabilité sur un intervalle. | Définition par le taux d'accroissement, caractérisation par le développement limité d'ordre un.<br>Traduction par les coordonnées dans la base canonique.<br>Interprétation cinématique. |
+| Combinaison linéaire de fonctions dérivables.<br>Dérivée de $L(f)$, où $L$ est linéaire et $f$ à valeurs dans $\mathbb{R}^n$.<br>Dérivée de $B(f, g)$, où $B$ est bilinéaire, de $M(f_1, \ldots, f_p)$, où $M$ est $p$-linéaire, et $f$, $g$, $f_1, \ldots, f_p$ à valeurs vectorielles.<br>Dérivée de $f \circ \varphi$ où $\varphi$ est à valeurs réelles et $f$ à valeurs vectorielles.<br>Fonction de classe $\mathscr{C}^k$, de classe $\mathscr{C}^\infty$ sur un intervalle. | La démonstration n'est pas exigible.<br>Application au produit scalaire et au déterminant. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 http://www.enseignementsup-recherche.gouv.fr
@@ -1314,7 +1436,22 @@ Les dérivées partielles d'une fonction numérique définie sur un ouvert de \(
 
 L'étude d'une fonction de \(\mathbb{R}^p\) dans \(\mathbb{R}^n\) se ramenant à celle de ses coordonnées, cette section se consacre à l'étude des fonctions de \(\mathbb{R}^p\) dans \(\mathbb{R}\). Elle est axée sur la mise en place d'outils permettant de traiter des applications du calcul différentiel à l'analyse et la géométrie. On se limite en pratique au cas \(p = 2\) ou \(p = 3\).
 
-[tbl-17.md](tbl-17.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Fonctions de classe $\mathscr{C}^1$** | |
+| Dérivée en un point selon un vecteur. | Notation $D_v f(a)$. |
+| Dérivées partielles d'ordre 1 en un point d'une fonction définie sur un ouvert $\Omega$ de $\mathbb{R}^p$ à valeurs dans $\mathbb{R}$.<br>Une fonction est dite de classe $\mathscr{C}^1$ sur $\Omega$ si ses dérivées partielles d'ordre 1 existent et sont continues sur $\Omega$.<br>Opérations sur les fonctions de classe $\mathscr{C}^1$. | Notation $\frac{\partial f}{\partial x_i}(a)$. On peut aussi utiliser $\partial_i f(a)$. |
+| Une fonction de classe $\mathscr{C}^1$ sur $\Omega$ admet en tout point $a$ de $\Omega$ un développement limité d'ordre 1.<br>Différentielle de $f$ en $a$. | La démonstration n'est pas exigible.<br>Une fonction de classe $\mathscr{C}^1$ sur $\Omega$ est continue sur $\Omega$.<br>Elle est définie comme la forme linéaire sur $\mathbb{R}^p$ : $\mathrm{d}f(a) : (h_1, \ldots, h_p) \mapsto \sum_{i=1}^{p} \frac{\partial f}{\partial x_i}(a)\, h_i$.<br>Notation $\mathrm{d}f(a) \cdot h$. |
+| **b) Règle de la chaîne** | |
+| Dérivée de $t \mapsto f\left(x_1(t), \ldots, x_p(t)\right)$.<br>Application au calcul des dérivées partielles de : $(u_1, \ldots, u_n) \mapsto f\left(x_1(u_1, \ldots, u_n), \ldots, x_p(u_1, \ldots, u_n)\right)$. | Interprétation géométrique.<br>En pratique, on se limite à $n \leqslant 3$ et $p \leqslant 3$.<br>Les étudiants doivent connaître le cas particulier des coordonnées polaires. |
+| Caractérisation des fonctions constantes sur un ouvert convexe. | |
+| **c) Gradient** | |
+| Dans $\mathbb{R}^p$ muni de sa structure euclidienne canonique, gradient d'une fonction de classe $\mathscr{C}^1$.<br>Coordonnées du gradient. | Le gradient est défini par la relation $\mathrm{d}f(a) \cdot h = \langle \nabla f(a), h \rangle$ pour $h \in \mathbb{R}^p$.<br>Notation $\nabla f(a)$. |
+| **d) Applications géométriques** | |
+| Courbe du plan définie par une équation $f(x, y) = 0$ où $f$ est de classe $\mathscr{C}^1$. | Lignes de niveau de $f$. |
+| Point régulier. Le gradient est normal à la tangente en un point régulier. | On admet que la courbe admet un paramétrage local de classe $\mathscr{C}^1$.<br>Détermination d'une équation de la tangente en un point régulier.<br>Lorsqu'il est non nul, le gradient de $f$ est orthogonal aux lignes de niveau et orienté dans le sens des valeurs croissantes de $f$. |
+| Surface définie par une équation $f(x, y, z) = 0$ où $f$ est de classe $\mathscr{C}^1$.<br>Point régulier. Le plan tangent en un point régulier est défini comme orthogonal au gradient. | |
+| Courbe tracée sur une surface. | Dans le cas d'une courbe régulière, la tangente à la courbe est incluse dans le plan tangent à la surface. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 

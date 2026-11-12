@@ -147,13 +147,33 @@ Sciences industrielles de l'ingénieur MPSI-MP
 
 # A1 – Analyser le besoin et les exigences
 
-[tbl-0.md](tbl-0.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+|  | Ingénierie Système et diagrammes associés. Cahier des charges. | S1 |
+| Commentaires La connaissance de la syntaxe d’un langage d’Ingénierie Système n’est pas exigible. La structure des diagrammes d’Ingénierie Système (SysML) est fournie. Ils peuvent être proposés à lire ou à compléter. |  |  |
 
-[tbl-1.md](tbl-1.md)
+| Traduire un besoin fonctionnel en exigences. | Impact environnemental. Analyse du cycle de vie (extraction, fabrication, utilisation, fin de vie, recyclage et transport). Critères et niveaux. | S1 |
+| --- | --- | --- |
+| Définir les domaines d’application et les critères technico-économiques et environnementaux. |  |  |
+| Qualifier et quantifier les exigences. |  |  |
+| Évaluer l’impact environnemental et sociétal. |  |  |
+| Commentaire Il s’agit de prendre en compte les exigences liées au développement durable et sensibiliser aux aspects sociétaux. |  |  |
 
 # A2 – Définir les frontières de l'analyse
 
-[tbl-2.md](tbl-2.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Isoler un système et justifier l’isolement. | Frontière de l’étude. Milieu extérieur. | S2 |
+| Définir les éléments influents du milieu extérieur. |  |  |
+| Identifier la nature des flux échangés traversant la frontière d’étude. | Flux de matière, d’énergie et d’information (définition, nature et codage). | S2 |
+
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Associer les fonctions aux constituants. | Architecture fonctionnelle et structurelle. Diagramme de définition de blocs. Diagramme de bloc interne. Chaines fonctionnelles (chaine d'information et chaine de puissance). Fonctions acquérir, traiter et communiquer. Fonctions alimenter, moduler, convertir, transmettre et agir. Systèmes asservis et séquentiels. | S2 |
+| Justifier le choix des constituants dédiés aux fonctions d’un système. |  | S4 |
+| Identifier et décrire les chaines fonctionnelles du système. |  | S1 |
+| Identifier et décrire les liens entre les chaines fonctionnelles. |  | S1 |
+| Commentaires La description des chaines fonctionnelles de différents systèmes permet de construire une culture technologique. Les chaines fonctionnelles, diagrammes de définition de blocs et diagrammes de bloc interne peuvent être à lire ou à compléter avec les éléments syntaxiques fournis. |  |  |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr/
@@ -163,7 +183,10 @@ Sciences industrielles de l'ingénieur MPSI-MP
 
 # A3 – Analyser l'organisation fonctionnelle et structurelle
 
-[tbl-3.md](tbl-3.md)
+| Caractériser un constituant de la chaine d'information. | Capteurs :<br>– fonctions ;<br>– nature des grandeurs physiques d'entrées et de sorties ;<br>– nature du signal et support de l’information. | S2 |
+| --- | --- | --- |
+| Analyser un algorithme. ⇆ 𝐼 | Définition et appel d’une fonction. Variables (type et portée). Structures algorithmiques (boucles et tests). | S1 |
+| Analyser les principes d'intelligence artificielle. ⇆ 𝐼 | Régression et classification, apprentissages supervisé et non supervisé. Phases d'apprentissage et d'inférence. Modèle linéaire monovariable ou multivariable. Réseaux de neurones (couches d'entrée, cachées et de sortie, neurones, biais, poids et fonction d'activation). | S3 |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr/
@@ -171,11 +194,19 @@ Sciences industrielles de l'ingénieur MPSI-MP
 
 6/17
 
-[tbl-4.md](tbl-4.md)
+| Interpréter tout ou partie de l’évolution temporelle d’un système séquentiel. | Diagramme d'états. État, transition, événement, condition de garde, activité et action. | S2 |
+| --- | --- | --- |
+| Identifier la structure d'un système asservi. | Grandeurs d'entrée et de sortie. Capteur, chaine directe, chaine de retour, commande, comparateur, consigne, correcteur et perturbation. Poursuite et régulation. | S1 |
+| Commentaires La connaissance de la syntaxe d’un langage d’Ingénierie Système n’est pas exigible. La structure des diagrammes d’Ingénierie Système (SysML) est fournie. Ils peuvent être proposés à lire ou à compléter. L’évolution temporelle des états et des variables d'un diagramme d'états est représentée sous la forme d'un chronogramme. |  |  |
 
 # A4 – Analyser les performances et les écarts
 
-[tbl-5.md](tbl-5.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Extraire un indicateur de performance pertinent à partir du cahier des charges ou de résultats issus de l'expérimentation ou de la simulation. | Ordre de grandeur. Homogénéité des résultats. Matrice de confusion (tableau de contingence), sensibilité et spécificité d'un test. | S4 |
+| Caractériser les écarts entre les performances. |  |  |
+| Interpréter et vérifier la cohérence des résultats obtenus expérimentalement, analytiquement ou numériquement. ⇆ 𝐼 |  |  |
+| Rechercher et proposer des causes aux écarts constatés. |  |  |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr/
@@ -187,11 +218,21 @@ Sciences industrielles de l'ingénieur MPSI-MP
 
 ### B1 – Choisir les grandeurs physiques et les caractériser
 
-[tbl-6.md](tbl-6.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Identifier les performances à prévoir ou à évaluer. | Grandeurs flux, grandeurs effort. | S4 |
+| Identifier les grandeurs d'entrée et de sortie d’un modèle. |  |  |
+| Identifier les paramètres d’un modèle. |  |  |
+| Identifier et justifier les hypothèses nécessaires à la modélisation. |  |  |
 
 ### B2 – Proposer un modèle de connaissance et de comportement
 
-[tbl-7.md](tbl-7.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Choisir un modèle adapté aux performances à prévoir ou à évaluer. | Phénomènes physiques. Domaine de validité. Solide indéformable. | S4 |
+| Compléter un modèle multiphysique. | Paramètres d'un modèle. Grandeurs flux et effort. Sources parfaites. | S3 |
+| Associer un modèle aux composants des chaines fonctionnelles. |  |  |
+| Commentaires Un logiciel de modélisation multiphysique permettant d'assembler des composants technologiques issus d'une bibliothèque est privilégié pour la modélisation des systèmes pluritechnologiques. Les modèles mis en œuvre couvrent différents domaines (électrique, mécanique, thermique, hydraulique et pneumatique). |  |  |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr/
@@ -199,9 +240,16 @@ Sciences industrielles de l'ingénieur MPSI-MP
 
 8/17
 
-[tbl-8.md](tbl-8.md)
+| Établir un modèle de connaissance par des fonctions de transfert. | Systèmes linéaires continus et invariants :<br>– causalité ;<br>– modélisation par équations différentielles ;<br>– transformées de Laplace ;<br>– fonction de transfert ;<br>– forme canonique ;<br>– gain, ordre, classe, pôles et zéros. | S1 |
+| --- | --- | --- |
+| Commentaires L’utilisation des transformées de Laplace ne nécessite aucun prérequis. Leur présentation se limite à leurs énoncés et aux propriétés du calcul symbolique strictement nécessaires. Les théorèmes de la valeur finale, de la valeur initiale et du retard sont donnés sans démonstration. |  |  |
 
-[tbl-9.md](tbl-9.md)
+| Modéliser le signal d'entrée. | Signaux canoniques d’entrée :<br>– impulsion ;<br>– échelon ;<br>– rampe ;<br>– signaux périodiques. | S1 |
+| --- | --- | --- |
+| Établir un modèle de comportement à partir d'une réponse temporelle ou fréquentielle. ⇆ 𝐼 | Premier ordre, deuxième ordre, dérivateur, intégrateur, gain et retard. Paramètres caractéristiques. Allures des réponses indicielle et fréquentielle Diagramme de Bode. | S2 |
+| Modéliser un système par schéma-blocs. | Schéma-blocs organique d'un système. Élaboration, manipulation et réduction de schéma-blocs. Fonctions de transfert :<br>– chaîne directe et chaîne de retour ;<br>– boucle ouverte et boucle fermée. | S1 |
+| Simplifier un modèle. | Linéarisation d'un modèle autour d'un point de fonctionnement. Pôles dominants et réduction de l’ordre du modèle :<br>– principe ;<br>– justification ;<br>– limites. | S3 |
+| Déterminer les caractéristiques d'un solide ou d'un ensemble de solides indéformables. | Solide indéformable :<br>– définition ;<br>– repère ;<br>– équivalence solide/repère ;<br>– volume et masse ;<br>– centre d'inertie ;<br>– matrice d'inertie. | S3 |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr/
@@ -213,7 +261,12 @@ Commentaire
 
 Les calculs intégraux des éléments d'inertie (matrice et centre d'inertie) ne donnent pas lieu à évaluation.
 
-[tbl-10.md](tbl-10.md)
+| Proposer une modélisation des liaisons avec leurs caractéristiques géométriques. | Liaisons :<br>– liaisons parfaites ;<br>– degrés de liberté ;<br>– classe d'équivalence cinématique ;<br>– géométrie des contacts entre deux solides ;<br>– liaisons normalisées entre solides, caractéristiques géométriques et repères d’expression privilégiés ;<br>– paramètres géométriques linéaires et angulaires ;<br>– symboles normalisés. Graphe de liaisons. Schéma cinématique. | S1 |
+| --- | --- | --- |
+| Proposer un modèle cinématique à partir d'un système réel ou d'une maquette numérique. |  |  |
+| Modéliser la cinématique d'un ensemble de solides. | Vecteur position. Mouvements simple (translation et rotation) et composé. Trajectoire d'un point. Définition du vecteur vitesse et du vecteur taux de rotation. Définition du vecteur accélération. Composition des mouvements. Définition du contact ponctuel entre deux solides (roulement et glissement). Torseur cinématique (champ des vecteurs vitesse). | S2 |
+| Modéliser une action mécanique. | Modèle local (densités linéique, surfacique et volumique d'effort). Actions à distance et de contact. Modèle global. Passage d’un modèle local au modèle global. Frottements sec (lois de Coulomb) et visqueux. Torseur des actions mécaniques transmissibles. Torseur d’une action mécanique extérieure. Torseurs couple et glisseur. | S2 |
+| Simplifier un modèle de mécanisme. | Associations de liaisons en série et en parallèle. Liaisons équivalentes (approches cinématique et statique). Conditions et limites de la modélisation plane. | S2 |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 
@@ -223,17 +276,26 @@ Sciences industrielles de l'ingénieur MPSI-MP
 
 10/17
 
-[tbl-11.md](tbl-11.md)
+| Décrire le comportement d'un système séquentiel. | Diagramme d'états. | S2 |
+| --- | --- | --- |
+| Commentaire La description graphique permet de s’affranchir d’un langage de programmation spécifique. |  |  |
 
 ### B3 – Valider un modèle
 
-[tbl-12.md](tbl-12.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Vérifier la cohérence du modèle choisi en confrontant les résultats analytiques et/ou numériques aux résultats expérimentaux. | Critères de performances. | S2 |
+| Préciser les limites de validité d'un modèle. | Point de fonctionnement. Non-linéarités (courbure, hystérésis, saturation et seuil) et retard pur. | S4 |
+| Modifier les paramètres et enrichir le modèle pour minimiser l’écart entre les résultats analytiques et/ou numériques et les résultats expérimentaux. |  | S4 |
 
 ### C – Résoudre
 
 #### C1 – Proposer une démarche de résolution
 
-[tbl-13.md](tbl-13.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Proposer une démarche permettant d'évaluer les performances des systèmes asservis. | Critères du cahier des charges :<br>– stabilité (marges de stabilité, amortissement et dépassement relatif) ;<br>– précision (erreur/écart statique et erreur de trainage) ;<br>– rapidité (temps de réponse à 5 %, bande passante et retard de trainage). | S2 |
+| Proposer une démarche de réglage d'un correcteur. | Compensation de pôles, réglage de marges, amortissement, rapidité et bande passante. Application aux correcteurs de type proportionnel, proportionnel intégral et à avance de phase. | S3 |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr/
@@ -241,11 +303,22 @@ Sciences industrielles de l'ingénieur MPSI-MP
 
 11/17
 
-[tbl-14.md](tbl-14.md)
+| Choisir une démarche de résolution d’un problème d'ingénierie numérique ou d'intelligence artificielle. ⇆ 𝑰 | Décomposition d'un problème complexe en sous problèmes simples. Choix des algorithmes (réseaux de neurones, k plus proches voisins et régression linéaire multiple). | S3 |
+| --- | --- | --- |
+| Proposer une démarche permettant d'obtenir une loi entrée-sortie géométrique. ⇆ 𝐼 | Fermetures géométriques. | S1 |
+| Proposer une démarche permettant la détermination d’une action mécanique inconnue ou d'une loi de mouvement. | Graphe de structure. Choix des isolements. Choix des équations à écrire pour appliquer le principe fondamental de la statique ou le principe fondamental de la dynamique dans un référentiel galiléen. Théorème de l'énergie cinétique. | S3 |
 
 # C2 – Mettre en œuvre une démarche de résolution analytique
 
-[tbl-15.md](tbl-15.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Déterminer la réponse temporelle. ⇆ 𝐼 | Expressions des solutions des équations différentielles pour les systèmes d’ordre 1 et 2 soumis à une entrée échelon. Allures des solutions des équations différentielles d’ordre 1 et 2 pour les entrées de type impulsion, échelon, rampe et sinus (en régime permanent). | S1 |
+| Commentaire La résolution d’équations différentielles et les transformées inverses de Laplace ne sont pas au programme. |  |  |
+
+| Déterminer la réponse fréquentielle. ⇆ 𝑰 | Allures des diagrammes réel et asymptotique de Bode. | S2 |
+| --- | --- | --- |
+| Déterminer les performances d'un système asservi. | Stabilité d'un système asservi :<br>– définition ;<br>– amortissement ;<br>– position des pôles dans le plan complexe ;<br>– marges de stabilité. Rapidité d'un système :<br>– temps de réponse à 5 % ;<br>– bande passante. Précision d'un système asservi :<br>– théorème de la valeur finale ;<br>– écart/erreur statique (consigne ou perturbation) ;<br>– erreur de trainage vis-à-vis de la consigne ;<br>– lien entre la classe de la fonction de transfert en boucle ouverte et l’écart statique. | S2 |
+| Commentaire Les critères de Routh et de Nyquist ainsi que les diagrammes de Black-Nichols et de Nyquist, ne sont pas au programme. |  |  |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr/
@@ -253,7 +326,14 @@ Sciences industrielles de l'ingénieur MPSI-MP
 
 12/17
 
-[tbl-16.md](tbl-16.md)
+| Mettre en œuvre une démarche de réglage d’un correcteur. | Correcteurs proportionnel et proportionnel intégral. | S4 |
+| --- | --- | --- |
+| Caractériser le mouvement d’un repère par rapport à un autre repère. | Trajectoire d’un point. Mouvements de translation et de rotation. Mouvement composé. | S1 |
+| Déterminer les relations entre les grandeurs géométriques ou cinématiques. ⇆ 𝐼 | Loi entrée-sortie géométrique. Loi entrée-sortie cinématique. Transmetteurs de puissance (vis-écrou, roue et vis sans fin, trains d’engrenages simples, pignon-crémaillère et poulies-courroie). | S2 |
+| Commentaire Aucune connaissance spécifique aux trains d’engrenages épicycloïdaux n’est exigible. |  |  |
+
+| Déterminer les actions mécaniques en statique. | Référentiel galiléen. Principe fondamental de la statique. Principe des actions réciproques. | S2 |
+| --- | --- | --- |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr/
@@ -261,11 +341,17 @@ Sciences industrielles de l'ingénieur MPSI-MP
 
 13/17
 
-[tbl-17.md](tbl-17.md)
+| Déterminer les actions mécaniques en dynamique dans le cas où le mouvement est imposé. | Torseurs cinétique et dynamique d’un solide ou d’un ensemble de solides, par rapport à un référentiel galiléen. Principe fondamental de la dynamique en référentiel galiléen. Énergie cinétique. Inertie et masse équivalentes. Puissance d'une action mécanique extérieure à un solide ou à un ensemble de solides, dans son mouvement par rapport au repère galiléen. Puissance intérieure à un ensemble de solides. Théorème de l'énergie cinétique. Rendement en régime permanent. | S3 |
+| --- | --- | --- |
+| Déterminer la loi de mouvement dans le cas où les efforts extérieurs sont connus. |  |  |
 
 # C3 – Mettre en œuvre une démarche de résolution numérique
 
-[tbl-18.md](tbl-18.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Mener une simulation numérique. ⇆ 𝐼 | Choix des grandeurs physiques. Choix du solveur et de ses paramètres (pas de discrétisation et durée de la simulation). Choix des paramètres de classification. Influence des paramètres du modèle sur les performances. | S2 |
+| Résoudre numériquement une équation ou un système d'équations. ⇆ 𝐼 | Réécriture des équations d'un problème. Résolution de problèmes du type f(x) = 0 (méthodes de dichotomie et de Newton). Résolution d'un système linéaire du type A·X = B. Résolution d'équations différentielles (schéma d'Euler explicite). Intégration et dérivation numérique (schémas arrière et avant). | S3 |
+| Commentaires La « réécriture des équations » signifie :<br>– remettre en forme des équations pour leurs traitements par une bibliothèque ;<br>– mettre sous forme matricielle un problème (problème de Cauchy et système linéaire). Les méthodes numériques sont introduites au fur et à mesure, en fonction des besoins de la formation. Pour la résolution d'un système d'équations du type A·X = B, l'utilisation d'une bibliothèque préimplémentée est privilégiée. Les aspects théoriques liés aux méthodes numériques ne sont pas exigibles (stabilité, convergence, conditionnement de matrices…). |  |  |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr/
@@ -273,17 +359,28 @@ Sciences industrielles de l'ingénieur MPSI-MP
 
 14/17
 
-[tbl-19.md](tbl-19.md)
+| Résoudre un problème en utilisant une solution d'intelligence artificielle. ⇆ 𝑰 | Apprentissage supervisé. Choix des données d'apprentissage. Mise en œuvre des algorithmes (réseaux de neurones, k plus proches voisins et régression linéaire multiple). Phases d'apprentissage et d'inférence. | S3 |
+| --- | --- | --- |
+| Commentaire Des bibliothèques préimplémentées sont utilisées. |  |  |
 
 #### D – Expérimenter
 
 ##### D1 – Mettre en œuvre un système
 
-[tbl-20.md](tbl-20.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Mettre en œuvre un système en suivant un protocole (*). |  | S2 |
+| Repérer les constituants réalisant les principales fonctions des chaines fonctionnelles (*). | Fonctions acquérir, traiter et communiquer. Fonctions alimenter, moduler, convertir, transmettre et agir. | S2 |
+| Identifier les grandeurs physiques d’effort et de flux (*). |  | S2 |
 
 ##### D2 – Proposer et justifier un protocole expérimental
 
-[tbl-21.md](tbl-21.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Choisir les configurations matérielles et logicielles du système en fonction de l'objectif visé par l'expérimentation (*). |  | S2 |
+| Choisir les réglages du système en fonction de l'objectif visé par l'expérimentation (*). |  |  |
+| Choisir la grandeur physique à mesurer ou justifier son choix (*). |  |  |
+| Choisir les entrées à imposer et les sorties pour identifier un modèle de comportement (*). |  |  |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr/
@@ -293,13 +390,27 @@ Sciences industrielles de l'ingénieur MPSI-MP
 
 # D3 – Mettre en œuvre un protocole expérimental
 
-[tbl-22.md](tbl-22.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Régler les paramètres de fonctionnement d'un système (*). |  | S2 |
+| Mettre en œuvre un appareil de mesure adapté à la caractéristique de la grandeur à mesurer (*). |  |  |
+| Effectuer des traitements à partir de données. ⇆ 𝐼 | Traitement de fichiers de données. Moyenne et écart type. | S2 |
+| Identifier les erreurs de mesure (*). | Incertitudes, résolution, quantification, échantillonnage, justesse, fidélité, linéarité et sensibilité. | S2 |
+| Identifier les erreurs de méthode (*). |  |  |
+| Commentaires L'incertitude renvoie à la technologie des appareils de mesure et des capteurs. Il n'est pas souhaité de longs développements théoriques et calculs associés. |  |  |
 
 # E – Communiquer
 
 # E1 – Rechercher et traiter des informations
 
-[tbl-23.md](tbl-23.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Rechercher des informations (*). | Outils de recherche. Mots-clefs. | S2 |
+| Distinguer les différents types de documents et de données en fonction de leurs usages (*). |  | S2 |
+| Vérifier la pertinence des informations (obtention, véracité, fiabilité et précision de l'information) (*). |  |  |
+| Extraire les informations utiles d’un dossier technique (*). |  |  |
+| Lire et décoder un document technique. | Diagrammes SysML. Schéma cinématique. | S2 |
+| Commentaire Les normes de représentation du langage SysML sont fournies. |  |  |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr/
@@ -307,11 +418,19 @@ Sciences industrielles de l'ingénieur MPSI-MP
 
 16/17
 
-[tbl-24.md](tbl-24.md)
+| Trier les informations selon des critères (*). | S2 |
+| --- | --- |
+| Effectuer une synthèse des informations disponibles dans un dossier technique (*). |  |
 
 ## E2 – Produire et échanger de l'information
 
-[tbl-25.md](tbl-25.md)
+| Compétences développées | Connaissances associées | Semestre |
+| --- | --- | --- |
+| Choisir un outil de communication adapté à l’interlocuteur (*). |  | S2 |
+| Faire preuve d’écoute et confronter des points de vue (*). |  |  |
+| Présenter les étapes de son travail (*). |  |  |
+| Présenter de manière argumentée une synthèse des résultats. |  |  |
+| Utiliser un vocabulaire technique, des symboles et des unités adéquats. | Grandeurs utilisées :<br>– unités du système international ;<br>– homogénéité des grandeurs. | S2 |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr/

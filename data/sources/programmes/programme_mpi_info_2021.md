@@ -27,8 +27,6 @@ Informatique — Filière MPI
 
 # Table des matières
 
-[tbl-0.md](tbl-0.md)
-
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr
 
@@ -94,13 +92,24 @@ Le programme construit une progression à partir des acquis du lycée en matièr
 
 Ce paragraphe introduit notamment le principe de validation d'un algorithme ou d'un programme et celui d'étude de son efficacité, qui sont pratiqués tout au long des deux années.
 
-[tbl-1.md](tbl-1.md)
+| Notions | Commentaires |
+| --- | --- |
+| Notion de programme comme mise en œuvre d’un algorithme. Paradigme im-pératif structuré, paradigme déclaratif fonctionnel, paradigme logique. | On ne présente pas de théorie générale sur les paradigmes de programmation, on se contente d’observer les paradigmes em-ployés sur des exemples. La notion de saut inconditionnel (instruction ) est hors programme. On mentionne le paradigme logique uniquement à l’occasion de la présentation des bases de données. |
+| Caractère compilé ou interprété d’un langage. | Transformation d’un fichier texte source en un fichier objet puis en un fichier exécutable. Différence entre fichiers d’interface et fichiers d’implémentation. |
+| Représentation des flottants. Problèmes de précision des calculs flottants. | On illustre l’impact de la représentation par des exemples de di-vergence entre le calcul théorique d’un algorithme et les valeurs calculées par un programme. Les comparaisons entre flottants prennent en compte la précision. |
+| Terminaison. Correction partielle. Correction totale. Variant. Invariant. | La correction est partielle quand le résultat est correct lorsque l’algorithme s’arrête, la correction est totale si elle est partielle et si l’algorithme termine. |
+| Analyse de la complexité d’un algorithme. Complexité dans le pire cas, dans le cas moyen. Notion de coût amorti. | On limite l’étude de la complexité dans le cas moyen et du coût amorti à quelques exemples simples. |
 
 ## 1.2 Discipline de programmation S1 S2 S3-4
 
 Ce paragraphe définit une discipline de programmation qui a vocation à être observée dès le début et durant toute la durée des deux années d'enseignement.
 
-[tbl-2.md](tbl-2.md)
+| Notions | Commentaires |
+| --- | --- |
+| Spécification des données attendues en entrée, et fournies en sortie/retour. | On entraîne les étudiants à accompagner leurs programmes et leurs fonctions d’une spécification. Les signatures des fonctions sont toujours précisées. |
+| Annotation d’un bloc d’instructions par une précondition, une postcondi-tion, une propriété invariante. | Ces annotations se font à l’aide de commentaires. |
+| Programmation défensive. Assertion. Sortie du programme ou exception levée en cas d’évaluation négative d’une assertion. | L’utilisation d’assertions est encouragée par exemple pour va-lider des entrées ou pour le contrôle de débordements. Plus généralement, les étudiants sont sensibilisés à réfléchir aux causes possibles (internes ou externes à leur programme) d’opérer sur des données invalides et à adopter un style de programmation défensif. Les étudiants sont sensibilisés à la différence de ga-ranties apportées selon les langages, avec l’exemple d’un typage faible en C et fort en OCaml. On veille à ne pas laisser penser que les exceptions servent uniquement à gérer des erreurs. |
+| Explicitation et justification des choix de conception ou programmation. | Les parties complexes de codes ou d’algorithmes font l’objet de commentaires qui l’éclairent en évitant la paraphrase. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr
@@ -112,7 +121,11 @@ Informatique — Filière MPI
 
 La validation de code par sa soumission à des jeux de tests est une phase essentielle du cycle de développement logiciel. On en fait percevoir l'importance dès le début et durant toute la durée des deux années d'enseignement.
 
-[tbl-3.md](tbl-3.md)
+| Notions | Commentaires |
+| --- | --- |
+| Jeu de tests associé à un programme. | Il n’est pas attendu de connaissances sur la génération automatique de jeux de tests ; un étudiant est capable d’écrire un jeu de tests à la main, donnant à la fois des entrées et les sorties cor-respondantes attendues. On sensibilise, par des exemples, à la notion de partitionnement des domaines d’entrée et au test des limites. |
+| Graphe de flot de contrôle. Chemins faisables. Couverture des sommets, des arcs ou des chemins (avec ou sans cycle) du graphe de flot de contrôle. | Les étudiants sont capables d’écrire un jeu de tests satisfai-sant un critère de couverture des instructions (sommets) ou des branches (arcs) sur les chemins faisables. |
+| Test exhaustif de la condition d’une boucle ou d’une conditionnelle. | Il s’agit, lorsque la condition booléenne comporte des conjonc-tions ou disjonctions, de ne pas se contenter de la traiter comme étant globalement vraie ou fausse mais de formuler des tests qui réalisent toutes les possibilités de la satisfaire. On se limite à des exemples simples pour lesquels les cas possibles se décèlent dès la lecture du programme. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr
@@ -124,7 +137,12 @@ Informatique — Filière MPI
 
 La capacité d'un programme à faire appel à lui-même est un concept primordial en informatique. Historiquement, l'auto-référence est au cœur du paradigme de programmation fonctionnelle. Elle imprègne aujourd'hui, de manière plus ou moins marquée, la plupart des langages de programmation contemporains. Le principe d'induction est une notion fondamentale et transverse à l'ensemble de ce programme. Il permet d'écrire des démonstrations avec facilité dès que l'on s'intéresse à toute sorte de structures (arbres, formules de logiques, classes de langage, etc.).
 
-[tbl-4.md](tbl-4.md)
+| Notions | Commentaires |
+| --- | --- |
+| Récursivité d’une fonction. Récursivité croisée. Organisation des activations sous forme d’arbre en cas d’appels multiples. S1 | On se limite à une présentation pratique de la récursivité comme technique de programmation. Les récurrences usuelles : , , ou sont introduites au fur et à mesure de l’étude de la complexité des différents algorithmes rencontrés. On utilise des en-cadrements élémentaires ad hoc afin de les justifier ; on évite d’appliquer un théorème-maître général. |
+| Ensemble ordonné, prédécesseur et successeur, prédécesseur et successeur immédiat. Élement minimal. Ordre produit, ordre lexicographique. Ordre bien fondé. S2 | On fait le lien avec la notion d’accessibilité dans un graphe orienté acyclique. L’objectif n’est pas d’étudier la théorie abstraite des ensembles ordonnés mais de poser les définitions et la terminologie. |
+| Ensemble inductif, défini comme le plus petit ensemble engendré par un système d’assertions et de règles d’inférence. Ordre induit. Preuve par induction structurelle. S2 | On insiste sur les aspects pratiques : construction de structure de données et filtrage par motif. On présente la preuve par induction comme une généralisation de la preuve par récurrence. |
+| On met l’accent sur la gestion au niveau de la machine, en termes d’occupation mémoire, de la pile d’exécution, et de temps de calcul, en évoquant les questions de sauvegarde et de restauration de contexte. On évite de se limiter à des exemples informatiquement peu pertinents (factorielle, suite de Fibonacci, ). Toute théorie générale de la dérécursification est hors programme. Un étudiant peut mener des raisonnements par induction structurelle. |  |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr
@@ -138,11 +156,22 @@ On insiste sur le fait que le développement d'un algorithme va de pair avec la 
 
 #### 3.1 Types et abstraction S1
 
-[tbl-5.md](tbl-5.md)
+| Notions | Commentaires |
+| --- | --- |
+| Type prédéfini (booléen, entier, flottant). Pointeur. Type paramétré (tableau). Type composé. Tableaux statiques. Allocation () et désallo-cation () dynamique. | On se limite à une présentation pratique des types, en les illustrant avec les langages du programme. Un étudiant est capable d’inférer un type à la lecture d’un fragment de code, cependant toute théorie du typage est hors programme. |
+| Définition d’une structure de données abstraite comme un type muni d’opérations. | On parle de constructeur pour l’initialisation d’une structure, d’accesseur pour récupérer une valeur et de transformateur pour modifier l’état de la structure. On montre l’intérêt d’une structure de données abstraite en terme de modularité. On dis-tingue la notion de structure de données abstraite de son implémentation. Plusieurs implémentations concrètes sont inter-changeables. La notion de classe et la programmation orientée objet sont hors programme. |
+| Distinction entre structure de données mutable et immuable. | Illustrée en langage OCaml. |
+| Il s’agit de montrer l’intérêt et l’influence des structures de données sur les algorithmes et les méthodes de programmation. On insiste sur la distinction entre une structure de données abstraite (un type muni d’opérations ou encore une interface) et son implémentation concrète. On montre l’intérêt d’une structure de données abstraite en terme de modularité. Grâce aux bibliothèques, on peut utiliser des structures de données avant d’avoir programmé leur réalisation concrète. |  |
 
 #### 3.2 Structures de données séquentielles S1 S2
 
-[tbl-6.md](tbl-6.md)
+| Notions | Commentaires |
+| --- | --- |
+| Structure de liste. Implémentation par un tableau, par des maillons chaînés. S1 | On insiste sur le coût des opérations selon le choix de l’implémentation. Pour l’implémentation par un tableau, on se fixe une taille maximale. On peut évoquer le problème du redimension-nement d’un tableau. |
+| Structure de pile. Structure de file. Implémentation par un tableau, par des maillons chaînés. S1 |  |
+| Structure de tableau associatif implé-menté par une table de hachage. S2 | La construction d’une fonction de hachage et les méthodes de gestion des collisions éventuelles ne sont pas des exigibles du programme. |
+| Sérialisation. S2 | On présente un exemple de sérialisation d’une structure hiérarchique et d’une structure relationnelle. |
+| On présente les structures de données construites à l’aide de pointeurs d’abord au tableau avant de guider les étudiants dans l’implémentation d’une telle structure. |  |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr
@@ -152,7 +181,15 @@ Informatique — Filière MPI
 
 ### 3.3 Structures de données hiérarchiques S2 S3-4
 
-[tbl-7.md](tbl-7.md)
+| Notions | Commentaires |
+| --- | --- |
+| Définition inductive du type arbre binaire. Vocabulaire : nœud, nœud interne, racine, feuille, fils, père, hauteur d’un arbre, profondeur d’un nœud, éti-quette, sous-arbre. S2 | La hauteur de l’arbre vide est . On mentionne la représentation d’un arbre complet dans un tableau. |
+| Arbre. Conversion d’un arbre d’arité quelconque en un arbre binaire. S2 | La présentation donne lieu à des illustrations au choix du professeur. Il peut s’agir par exemple d’expressions arithmétiques, d’arbres préfixes (trie), d’arbres de décision, de dendro-grammes, d’arbres de classification, etc. |
+| Parcours d’arbre. Ordre préfixe, infixe et postfixe. S2 | On peut évoquer le lien avec l’empilement de blocs d’activation lors de l’appel à une fonction récursive. |
+| Implémentation d’un tableau associatif par un arbre binaire de recherche. Arbre bicolore. S2 | On note l’importance de munir l’ensemble des clés d’un ordre total. |
+| Propriété de tas. Structure de file de priorité implémentée par un arbre binaire ayant la propriété de tas. S2 | Tri par tas. |
+| Structure unir & trouver pour la représentation des classes d’équivalence d’un ensemble. Implémentation par des arbres. S3-4 | On commence par donner des implémentations naïves de la structure unir & trouver qui privilégient soit l’opération unir, soit l’opération trouver, avant de donner une implémentation par des arbres qui permet une mise en œuvre efficace des deux opérations. L’analyse de la complexité de cette structure est admise. |
+| On présente les manipulations usuelles sur les arbres en C et en OCaml. Il n’est pas attendu d’un étudiant une maîtrise technique de l’écriture du code d’une structure de données arborescente mutable à l’aide de pointeurs, mais il est attendu qu’il sache l’utiliser. |  |
 
 ### 3.4 Structures de données relationnelles S2
 
@@ -160,7 +197,11 @@ Il s'agit de définir le modèle des graphes, leurs représentations et leurs ma
 
 On s'efforce de mettre en avant des applications importantes et si possibles modernes : réseau de transport, graphe du web, réseaux sociaux, bio-informatique. On précise autant que possible la taille typique de tels graphes.
 
-[tbl-8.md](tbl-8.md)
+| Notions | Commentaires |
+| --- | --- |
+| Graphe orienté, graphe non orienté. Sommet (ou nœud) ; arc, arête. Boucle. Degré (entrant et sortant). Chemin d’un sommet à un autre. Cycle. Connexité, forte connexité. Graphe orienté acyclique. Arbre en tant que graphe connexe acyclique. Forêt. Graphe biparti. | Notation : graphe , degrés et dans le cas orienté. On n’évoque pas les multi-arcs. On représente un graphe orienté par une matrice d’adjacence ou par des listes d’adjacence. |
+| Pondération d’un graphe. Étiquettes des arcs ou des arêtes d’un graphe. | On motive l’ajout d’information à un graphe par des exemples concrets : graphe de distance, automate fini, diagramme de décision binaire. |
+| On présente les manipulations usuelles sur les graphes en C et en OCaml. La présentation en C s’effectue à travers des tableaux statiques. Pour la représentation en liste d’adjacence, on peut considérer un tableau à deux dimensions dont les lignes représentent chaque liste avec une sentinelle ou un indicateur de taille en premier indice. |  |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr
@@ -174,15 +215,26 @@ Les algorithmes sont présentés au tableau en spécifiant systématiquement les
 
 ### 4.1 Algorithmes probabilistes, algorithmes d'approximation S3-4
 
-[tbl-9.md](tbl-9.md)
+| Notions | Commentaires |
+| --- | --- |
+| Algorithme déterministe. Algorithme probabiliste (Las Vegas et Monte Carlo). | On s’en tient aux définitions et à des exemples choisis par le professeur. On mentionne l’intérêt d’une méthode Las Vegas pour construire un objet difficile à produire par une méthode déterministe (par exemple, construction d’un nombre premier de taille cryptographique). Quelques exemples possibles : -ième minimum d’un tableau non trié, problème des huit reines, etc. |
+| Problème de décision. Problème d’op-timisation. Instance d’un problème, fonction de coût. Notion d’algorithme d’approximation. | Seule la notion d’algorithme d’approximation est au programme. L’étude de techniques générales d’approximation est hors programme. On indique, par exemple sur le problème MAX2SAT, que la méthode probabiliste peut fournir de bons algorithmes d’approximation. |
 
 ### 4.2 Exploration exhaustive S2 S3-4
 
-[tbl-10.md](tbl-10.md)
+| Notions | Commentaires |
+| --- | --- |
+| Recherche par force brute. Retour sur trace (Backtracking ). S2 | On peut évoquer l’intérêt d’ordonner les données avant de les parcourir (par exemple par une droite de balayage). |
+| Algorithme par séparation et évaluation (Branch and bound). S3-4 | On peut évoquer sur des exemples quelques techniques d’évaluation comme les méthodes de relaxation (par exemple la relaxation continue). |
+| L’objectif est de donner des outils de conception d’algorithmes et de parvenir à ce que les étudiants puissent, dans une situation simple, sélectionner une stratégie pertinente par eux-mêmes et la mettre en œuvre de façon autonome. Dans les cas les plus complexes, les choix et les recommandations d’implémentation sont guidés. |  |
 
 ### 4.3 Décomposition d'un problème en sous-problèmes S2 S3-4
 
-[tbl-11.md](tbl-11.md)
+| Notions | Commentaires |
+| --- | --- |
+| Algorithme glouton fournissant une solution exacte. S2 | On peut traiter comme exemples d’algorithmes exacts : codage de Huffman, sélection d’activité, ordonnancement de tâches unitaires avec pénalités de retard sur une machine unique. |
+| Exemple d’algorithme d’approximation fourni par la méthode gloutonne. S3-4 | On peut traiter par exemple : couverture des sommets dans un graphe, problème du sac à dos en ordonnant les objets. |
+| Diviser pour régner. Rencontre au mi-lieu. Dichotomie. S2 | On peut traiter un ou plusieurs exemples comme : tri par partition-fusion, comptage du nombre d’inversions dans une liste, calcul des deux points les plus proches dans une ensemble de points ; recherche d’un sous-ensemble d’un ensemble d’entiers dont la somme des éléments est donnée ; recherche dicho-tomique dans un tableau trié. On présente un exemple de dichotomie où son recours n’est pas évident : par exemple, la couverture de points de la droite par segments égaux de plus petite longueur. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr
@@ -190,15 +242,27 @@ https://www.enseignementsup-recherche.gouv.fr
 Informatique — Filière MPI
 10/24
 
-[tbl-12.md](tbl-12.md)
+| Programmation dynamique. Propriété de sous-structure optimale. Chevau-chement de sous-problèmes. Calcul de bas en haut ou par mémoïsation. Re-construction d’une solution optimale à partir de l’information calculée. S2 | On souligne les enjeux de complexité en mémoire. On peut traiter un ou plusieurs exemples comme : problème de la somme d’un sous-ensemble, ordonnancement de tâches pondérées, plus longue sous-suite commune, distance d’édition (Levensh-tein). |
+| --- | --- |
+| L’objectif est de donner des outils de conception d’algorithmes et de parvenir à ce que les étudiants puissent, dans une situation simple, sélectionner une stratégie pertinente par eux-mêmes et la mettre en œuvre de façon autonome. Dans les cas les plus complexes, les choix et les recommandations d’implémentation sont guidés. Les listes d’exemples cités en commentaires ne sont ni impératives ni limita-tives. |  |
 
 #### 4.4 Algorithmique des textes S2
 
-[tbl-13.md](tbl-13.md)
+| Notions | Commentaires |
+| --- | --- |
+| Recherche dans un texte. Algorithme de Boyer-Moore. Algorithme de Rabin- Karp. | On peut se restreindre à une version simplifiée de l’algorithme de Boyer-Moore, avec une seule fonction de décalage. L’étude précise de la complexité de ces algorithmes n’est pas exigible. |
+| Compression. Algorithme de Huffman. Algorithme Lempel-Ziv-Welch. | On explicite les méthodes de décompression associées. |
 
 #### 4.5 Algorithmique des graphes S2 S3-4
 
-[tbl-14.md](tbl-14.md)
+| Notions | Commentaires |
+| --- | --- |
+| Notion de parcours (sans contrainte). Notion de parcours en largeur, en profondeur. Notion d’arborescence d’un parcours. S2 | On peut évoquer la recherche de cycle, la bicolorabilité d’un graphe, la recherche de plus courts chemins dans un graphe à distance unitaire. |
+| Accessibilité. Tri topologique d’un graphe orienté acyclique à partir de parcours en profondeur. Recherche des composantes connexes d’un graphe non orienté. S2 | On fait le lien entre accessibilité dans un graphe orienté acyclique et ordre. |
+| Recherche des composantes fortement connexes d’un graphe orienté par l’algorithme de Kosaraju. S3-4 | On fait le lien entre composantes fortement connexes et le problème -SAT. |
+| Notion de plus courts chemins dans un graphe pondéré. Algorithme de Dijkstra. Algorithme de Floyd-Warshall. S2 | On présente l’algorithme de Dijkstra avec une file de priorité en lien avec la représentation de graphes par listes d’adjacences. On présente l’algorithme de Floyd-Warshall en lien avec la représentation de graphes par matrice d’adjacence. |
+| Recherche d’un arbre couvrant de poids minimum par l’algorithme de Kruskal. S3-4 | On peut mentionner l’adaptation au problème du chemin le plus large dans un graphe non-orienté. |
+| Recherche d’un couplage de cardinal maximum dans un graphe biparti par des chemins augmentants. S3-4 | On se limite à une approche élémentaire ; l’algorithme de Hopcroft-Karp n’est pas au programme. Les graphes bipartis et couplages sont introduits comme outils naturels de modélisation ; ils peuvent également constituer une introduction aux problèmes de flots. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr
@@ -214,7 +278,14 @@ Une attention particulière est portée sur le choix judicieux du mode de repré
 
 Cette partie permet d'introduire les concepts d'apprentissage, de stratégie et d'heuristique. Ce dernier est abordé par des exemples où l'heuristique est précisément définie mais sans en évaluer la performance.
 
-[tbl-15.md](tbl-15.md)
+| Notions | Commentaires |
+| --- | --- |
+| Apprentissage supervisé. | Algorithme des plus proches voisins avec distance eucli-dienne. Arbres dimensionnels. Apprentissage d’arbre de décision : algorithme ID3 restreint au cas d’arbres binaires. Matrice de confusion. On observe des situations de sur-apprentissage sur des exemples. |
+| Apprentissage non-supervisé. | Algorithme de classification hiérarchique ascendante. Algorithme des -moyennes. La démonstration de la convergence n’est pas au programme. On observe des convergences vers des minima locaux. |
+| Jeux d’accessibilité à deux joueurs sur un graphe. Stratégie. Stratégie gagnante. Position gagnante. Détermination des positions gagnantes par le calcul des attracteurs. Construction de stratégies gagnantes. | On considère des jeux à deux joueurs ( et ) modélisés par des graphes bipartis (l’ensemble des états contrôlés par et l’ensemble des états contrôlés par ). Il y a trois types d’états finals : les états gagnants pour , les états gagnants pour et les états de match nul. On ne considère que les stratégies sans mémoire. |
+| Notion d’heuristique. Algorithme min-max avec une heuristique. Élagage alpha-beta. |  |
+| Graphe d’états. Recherche informée : algorithme A*. | On souligne l’importance de l’admissibilité de l’heuristique, ainsi que le cas où l’heuristique est également monotone. |
+| La connaissance des théories sous-jacentes aux algorithmes de cette section n’est pas un attendu du programme. Les étudiants acquièrent une familiarité avec les idées qu’ils peuvent réinvestir dans des situations où les modélisations et les recommandations d’implémentation sont guidées. |  |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr
@@ -234,11 +305,21 @@ Bien que ces notions soient indépendantes du système d'exploitation, le systè
 
 ### 5.1 Gestion de la mémoire d'un programme S1
 
-[tbl-16.md](tbl-16.md)
+| Notions | Commentaires |
+| --- | --- |
+| Utilisation de la pile et du tas par un programme compilé. | On présente l’allocation des variables globales, le bloc d’activation d’un appel. |
+| Notion de portée syntaxique et durée de vie d’une variable. Allocation des variables locales et paramètres sur la pile. | On indique la répartition selon la nature des variables : globales, locales, paramètres. |
+| Allocation dynamique. | On présente les notions en lien avec le langage C :  et , pointeur nul, type , transtypage, relation avec les tableaux, protection mémoire (segmentation violation). |
 
 ### 5.2 Gestion des fichiers et entrées-sorties S1
 
-[tbl-17.md](tbl-17.md)
+| Notions | Commentaires |
+| --- | --- |
+| Interface de fichiers : taille, accès sé-quentiel. |  |
+| Implémentation interne : blocs et nœuds d’index (inode). | On présente le partage de blocs (avec liens physiques ou symboliques) et l’organisation hiérarchique de l’espace de nommage. |
+| Accès, droits et attributs. | On utilise sur des exemples les fonctions d’accès et d’écriture dans les différents modes. |
+| Fichiers spéciaux : flux standard (entrée standard , sortie standard , sortie d’erreur standard ) et redirections dans l’interface système (shell). | On présente la notion de tube (pipe). |
+| Les seules notions exigibles sont celles permettant à un programme de gérer l’ouverture, la fermeture et l’accès à un ou plusieurs fichiers, selon les modalités précisées en annexes. On attend toutefois d’un étudiant une expérience du montage d’un support de fichiers amovible, de la gestion des droits d’accès à des parties de l’arborescence, de la création et du déplacement des parties de l’aborescence et de la gestion des liens physiques et symboliques. Le professeur expose également ses étudiants à la réalisation d’enchaînements de programmes via des tubes (pipes). |  |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr
@@ -250,7 +331,11 @@ Informatique — Filière MPI
 
 L'apprentissage des notions liées au parallélisme d'exécution se limite au cas de fils d'exécutions (*threads*) internes à un processus, sur une machine. Les problèmes d'algorithmes répartis et les notions liées aux réseaux et à la communication asynchrone sont hors programme.
 
-[tbl-18.md](tbl-18.md)
+| Notions | Commentaires |
+| --- | --- |
+| Notion de fils d’exécution. Non-déterminisme de l’exécution. | Les notions sont présentées au tableau en privilégiant le pseudo-code ; elles sont mises en œuvre au cours de travaux pratiques en utilisant les bibliothèques POSIX  (en langage C) ou  (en langage OCaml), au choix du professeur, selon les modalités précisées en annexe. On s’en tient aux notions de base : création, attente de terminaison. |
+| Synchronisation de fils d’exécution. Algorithme de Peterson pour deux fils d’exécution. Algorithme de la boulan-gerie de Lamport pour plusieurs fils d’exécution. | On illustre l’importance de l’atomicité par quelques exemples et les dangers d’accès à une variable en l’absence de synchronisation. On présente les notions de mutex et sémaphores. |
+| Les concepts sont illustrés sur des schémas de synchronisation classiques : rendez-vous, producteur-consommateur. Les étudiants sont également sensibilisés au non-déterminisme et aux problèmes d’in-terblocage et d’équité d’accès, illustrables sur le problème classique du dîner des philosophes. |  |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr
@@ -266,13 +351,21 @@ Le but de cette partie est de familiariser progressivement les étudiants avec l
 
 L'étude des quantificateurs est l'occasion de formaliser les notions de variables libres et liées, et de portée, notions que l'on retrouve dans la pratique de la programmation.
 
-[tbl-19.md](tbl-19.md)
+| Notions | Commentaires |
+| --- | --- |
+| Variables propositionnelles, connec-teurs logiques, arité. Formules propositionnelles, définition par induction, représentation comme un arbre. Sous-formule. Taille et hauteur d’une formule. | Notations : . Les formules sont des données informatiques. On fait le lien entre les écritures d’une formule comme mot et les parcours d’arbres. |
+| Quantificateurs universel et existentiel. Variables liées, variables libres, portée. Substitution d’une variable. | On ne soulève aucune difficulté technique sur la substitution. L’unification est hors programme. |
+| On implémente uniquement les formules propositionnelles sous forme d’arbres. |  |
 
 ### 6.2 Sémantique de vérité du calcul propositionnel S2
 
 Par souci d'éviter trop de technicité, on ne présente la notion de valeur de vérité que pour des formules sans quantificateurs.
 
-[tbl-20.md](tbl-20.md)
+| Notions | Commentaires |
+| --- | --- |
+| Valuations, valeurs de vérité d’une formule propositionnelle. Satisfiabilité, modèle, ensemble de modèles, tautologie, antilogie. Équivalence sur les formules. Conséquence logique entre deux formules. | Notations pour la valeur vraie, pour la valeur fausse. Une formule est satisfiable si elle admet un modèle, tautologique si toute valuation en est un modèle. On peut être amené à ajouter à la syntaxe une formule tautologique et une formule antilogique ; elles sont en ce cas notées et . On présente les lois de De Morgan, le tiers exclu et la décomposition de l’implication. On étend la notion à celle de conséquence d’un ensemble de formules : on note . La compacité est hors programme. |
+| Forme normale conjonctive, forme normale disjonctive. Mise sous forme normale. | Lien entre forme normale disjonctive complète et table de vérité. On peut représenter les formes normales comme des listes de listes de littéraux. Exemple de formule dont la taille des formes normales est exponentiellement plus grande. |
+| Problème SAT, -SAT, algorithme de Quine. | On incarne SAT par la modélisation d’un problème (par exemple la coloration des sommets d’un graphe). |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr
@@ -286,7 +379,12 @@ Il s'agit de présenter les preuves comme permettant de pallier deux problèmes 
 
 Il ne s'agit, en revanche, que d'introduire la notion d'arbre de preuve. La déduction naturelle est présentée comme un jeu de règles d'inférence simple permettant de faire un calcul plus efficace que l'étude de la table de vérité. Toute technicité dans les preuves dans ce système est à proscrire.
 
-[tbl-21.md](tbl-21.md)
+| Notions | Commentaires |
+| --- | --- |
+| Règle d’inférence, dérivation. Définition inductive d’un arbre de preuve. | Notation . Séquent . On présente des exemples tels que le  modus pone  ns   (     ) ou le syllogisme barbara ( ). On présente des exemples utilisant les règles précédentes. |
+| Règles d’introduction et d’élimination de la déduction naturelle pour les formules propositionnelles. Correction de la déduction naturelle pour les formules propositionnelles. | On présente les règles pour et . On écrit de petits exemples d’arbre de preuves (par exemple , etc.). |
+| Règles d’introduction et d’élimination pour les quantificateurs universels et existentiels. | On motive ces règles par une approche sémantique intuitive. |
+| Il ne s’agit pas d’implémenter ces règles mais plutôt d’être capable d’écrire de petites preuves dans ce système. On peut également présenter d’autres utilisations de règles d’inférences pour raisonner. |  |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr
@@ -298,7 +396,16 @@ Informatique — Filière MPI
 
 On se limite volontairement à une description applicative des bases de données en langage SQL. Il s'agit de permettre d'interroger une base présentant des données à travers plusieurs relations. On ne présente ni l'algèbre relationnelle ni le calcul relationnel.
 
-[tbl-22.md](tbl-22.md)
+| Notions | Commentaires |
+| --- | --- |
+| Vocabulaire des bases de données : tables ou relations, attributs ou co-lonnes, domaine, schéma de tables, enregistrements ou lignes, types de données. | On présente ces concepts à travers de nombreux exemples. On s’en tient à une notion sommaire de domaine : entier, flottant, chaîne ; aucune considération quant aux types des moteurs SQL n’est au programme. Aucune notion relative à la représentation des dates n’est au programme ; en tant que de besoin on s’appuie sur des types numériques ou chaîne pour lesquels la relation d’ordre coïncide avec l’écoulement du temps. Toute notion relative aux collations est hors programme ; en tant que de besoin on se place dans l’hypothèse que la relation d’ordre corres-pond à l’ordre lexicographique usuel. |
+| Clé primaire. | Une clé primaire n’est pas forcément associée à un unique attri-but même si c’est le cas le plus fréquent. La notion d’index est hors programme. |
+| Entités et associations, clé étrangère. | On s’intéresse au modèle entitéassociation au travers de cas concrets d’associations . Séparation d’une association en deux associations . L’utilisation de clés primaires et de clés étrangères permet de traduire en SQL les associations et . |
+| Requêtes  avec simple clause (sélection), projection, renom-mage . Utilisation des mots-clés , , ,  . Opérateurs ensemblistes , et , produit carté-sien. | Les opérateurs au programme sont , , ,  (on passe outre les subtilités liées à la division entière ou flottante), , , , , , , , , ,  ,   . |
+| Jointures internes , exter  n  es à g  a  uc  he . | On présente les jointures (internes) en lien avec la notion d’associations entre entités. |
+| A  grégation avec  l  es fon  ctions , , ,  et , y compris avec . | Pour la mise en œuvre des agrégats, on s’en tient à la norme SQL99. On présente quelques exemples de requêtes imbriquées. |
+| Filtrage des agrégats avec . | On marque la différence entre  et  sur des exemples. |
+| La création, la suppression et la modification de tables au travers du langage SQL sont hors programme. La mise en œuvre effective se fait au travers d’un logiciel permettant d’interroger une base de données à l’aide de requêtes SQL. Récupérer le résultat d’une requête à partir d’un programme n’est pas un objectif. Même si aucun formalisme graphique précis n’est au programme, on peut décrire les entités et les associations qui les lient au travers de diagrammes sagittaux informels. Sont hors programme : la notion de modèle logique vs physique, les bases de données non relationnelles, les méthodes de modélisation de base, les fragments DDL, TCL et ACL du langage SQL, l’optimi-sation de requêtes par l’algèbre relationnelle. |  |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr
@@ -312,13 +419,26 @@ Informatique — Filière MPI
 
 On introduit les expressions régulières comme formalisme dénotationnel pour spécifier un motif dans le cadre d'une recherche textuelle.
 
-[tbl-23.md](tbl-23.md)
+| Notions | Commentaires |
+| --- | --- |
+| Alphabet, mot, préfixe, suffixe, facteur, sous-mot. | Le mot vide est noté . |
+| Langage comme ensemble de mots sur un alphabet. Opérations régulières sur les langages (union, concaténation, étoile de Kleene). Définition inductive des langages réguliers. |  |
+| Expression régulière. Dénotation d’un langage régulier. | On introduit les expressions régulières comme un formalisme dénotationnel pour les motifs. On note l’expression dénotant le langage vide , celle dénotant le langage réduit au mot vide , l’union par , la concaténation par juxtaposition et l’étoile de Kleene par une étoile. |
+| Expressions régulières étendues. | Le lien est fait avec les expressions régulières de la norme POSIX, mais on ne développe aucune théorie supplémentaire à leur sujet et aucune connaissance au sujet de cette norme n’est exigible. |
 
 ### 8.2 Automates finis
 
 Les automates constituent un modèle de calcul puissant qui irrigue de nombreuses branches de l'informatique. On voit ici les automates comme un formalisme opérationnel efficace pour la recherche de motifs. On vérifie que le formalisme des automates coïncide exactement avec l'expressivité des expressions régulières.
 
-[tbl-24.md](tbl-24.md)
+| Notions | Commentaires |
+| --- | --- |
+| Automate fini déterministe. État accessible, co-accessible. Automate émondé. Langage reconnu par un automate. | On insiste sur la richesse de systèmes dont le fonctionnement peut être modélisé par un automate. |
+| Transition spontanée (ou -transition). Automate fini non déterministe. |  |
+| Déterminisation d’un automate non déterministe. | On fait le lien entre l’élimination des transitions spontanées et l’accessibilité dans un graphe. On aborde l’élimination des transitions spontanées et plus généralement les constructions d’automates à la ompson sur des exemples, sans chercher à formaliser complètement les algorithmes sous-jacents. |
+| Construction de l’automate de Glush-kov associé à une expression régulière par l’algorithme de Berry-Sethi. | Les notions de langage local et d’expression régulière linéaire sont introduites dans cette seule perspective. |
+| Passage d’un automate à une expression régulière. Élimination des états. éorème de Kleene. | On se limite à la description du procédé d’élimination et à sa mise en œuvre sur des exemples d’automates de petite taille ; cela constitue la preuve du sens réciproque du théorème de Kleene. |
+| Stabilité de la classe des langages re-connaissables par union finie, intersec-tion finie, complémentaire. |  |
+| Lemme de l’étoile. | Soit le langage reconnu par un automate à états : pour tout tel que , il existe tels que , , et  . |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr
@@ -330,7 +450,13 @@ Informatique — Filière MPI
 
 Les grammaires formelles ont pour principal intérêt de définir des syntaxes structurées, en particulier celles des langages informatiques (langage de programmation, langage de requête, langage de balisage, etc.). On s'intéresse surtout à la manière dont les mots s'obtiennent par la grammaire et, de façon modeste, à la manière d'analyser un mot (un programme) en une structure de données qui le représente.
 
-[tbl-25.md](tbl-25.md)
+| Notions | Commentaires |
+| --- | --- |
+| Grammaire non contextuelle. Vocabulaire : symbole initial, symbole non-terminal, symbole terminal, règle de production, dérivation immédiate, dérivation. Langage engendré par une grammaire, langage non contextuel. Non contextualité des langages réguliers. | Notations : règle de production , dérivation immédiate , dérivation . On montre comment définir une expression arithmétique ou une formule de la logique propositionnelle par une grammaire. On peut présenter comme exemple un mini-langage fictif de programmation ou un mini-langage de balisage. Sont hors programme : les automates à pile, les grammaires syntagmatiques générales, la hiérarchie de Chomsky. |
+| Arbre d’analyse. Dérivation à gauche, à droite. Ambiguïté d’une grammaire. Équivalence faible. | On présente le problème du  sinon pendant  (dangling else). |
+| Exemple d’algorithme d’analyse syntaxique. | On peut présenter au tableau un algorithme ad hoc d’analyse syntaxique par descente récursive (algorithme top-down) pour un langage de balisage fictif (par exemple, la grammaire de symbole initial et de règles de production sur l’alphabet ). On ne parle pas d’analyseur LL ou LR. On ne présente pas de théorie générale de l’analyse syntaxique. |
+| Mise en œuvre |  |
+| On étudie surtout de petits exemples que l’on peut traiter à la main et qui modélisent des situations rencontrées couramment en informatique. On fait le lien avec la définition par induction de certaines structures de données (listes, arbres, formules de logique propositionnelle). |  |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr
@@ -342,7 +468,16 @@ Informatique — Filière MPI
 
 On s'intéresse à la question de savoir ce qu'un algorithme peut ou ne peut pas faire, inconditionnellement ou sous condition de ressources en temps. Cette partie permet de justifier la construction, plus haut, d'algorithmes exhaustifs, approchés, probabilistes, etc. On s'appuie sur une compréhension pratique de ce qu'est un algorithme.
 
-[tbl-26.md](tbl-26.md)
+| Notions | Commentaires |
+| --- | --- |
+| Problème de décision. Taille d’une instance. Complexité en ordre de grandeur en fonction de la taille d’une instance. Opération élémentaire. Complexité en temps d’un algorithme. Classe P. | Les opérations élémentaires sont les lectures et écritures en mémoire, les opérations arithmétiques, etc. La notion de machine de Turing est hors programme. On s’en tient à une présentation intuitive du modèle de calcul (code exécuté avec une machine à mémoire infinie). On insiste sur le fait que la classe P concerne des problèmes de décision. |
+| Réduction polynomiale d’un problème de décision à un autre problème de décision. | On se limite à quelques exemples élémentaires. |
+| Certificat. Classe NP comme la classe des problèmes que l’on peut vérifier en temps polynomial. Inclusion P NP. | Les modèles de calcul non-déterministes sont hors programme. |
+| NP-complétude. éorème de Cook- Levin (admis) : SAT est NP-complet. | On présente des exemples de réduction de problèmes NP-complets à partir de SAT. La connaissance d’un catalogue de problèmes NP-complets n’est pas un objectif du programme. |
+| Transformation d’un problème d’opti-misation en un problème de décision à l’aide d’un seuil. |  |
+| Notion de machine universelle. Problème de l’arrêt. |  |
+| Mise en œuvre |  |
+| On prend soin de distinguer la notion de complexité d’un algorithme de la notion de classe de complexité d’un problème. Le modèle de calcul est une machine à mémoire infinie qui exécute un programme rédigé en OCaml ou en C. La maîtrise ou la technicité dans des formalismes avancés n’est pas un objectif du programme. |  |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr

@@ -65,7 +65,11 @@ L'ensemble des activités proposées en classe préparatoire aux grandes écoles
 
 Les compétences doivent être acquises à l'issue de la formation en CPGE. Elles nécessitent d'être régulièrement mobilisées par les étudiants et sont évaluées en s'appuyant, par exemple, sur l'utilisation de grilles d'évaluation.
 
-[tbl-0.md](tbl-0.md)
+| Compétences | Exemples de capacités associées |
+| --- | --- |
+| S’approprier | — Rechercher, extraire et organiser de l’information ou des données en lien avec la situation étudiée.<br>— Identifier la complémentarité d’informations présentées sous des formes différentes (texte, représentation graphique, tableau, …).<br>— Énoncer ou dégager une problématique scientifique.<br>— Représenter la situation par un schéma modèle.<br>— Identifier les grandeurs pertinentes, leur attribuer un symbole.<br>— Relier le problème à une situation modèle connue.<br>— Acquérir de nouvelles connaissances en autonomie. |
+| Analyser / Raisonner | — Formuler des hypothèses.<br>— Décomposer un problème en plusieurs problèmes plus simples.<br>— Proposer une stratégie pour répondre à une problématique.<br>— Choisir, concevoir, justifier un protocole, un dispositif expérimental, un modèle, des lois physiques ou chimiques.<br>— Évaluer des ordres de grandeur.<br>— Identifier les idées essentielles d’un document et leurs articulations.<br>— Relier qualitativement ou quantitativement différents éléments d’un ou de plusieurs documents. |
+| Réaliser | — Mettre en œuvre les étapes d’une démarche, d’un protocole, d’un modèle.<br>— Extraire une information d’un texte, d’une représentation graphique, d’un tableau, d’un schéma, d’une photographie.<br>— Schématiser un dispositif, une expérience, une méthode de mesure.<br>— Utiliser le matériel et les produits de manière adaptée en respectant des règles de sécurité.<br>— Effectuer des représentations graphiques à partir de données.<br>— Mener des calculs analytiques ou à l’aide d’un langage de programmation, effectuer des applications numériques.<br>— Conduire une analyse dimensionnelle. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 http://enseignementsup-recherche.gouv.fr
@@ -73,7 +77,9 @@ http://enseignementsup-recherche.gouv.fr
 Chimie TPC1
 page 2 sur 27
 
-[tbl-1.md](tbl-1.md)
+| Valider | — Exploiter des observations, des mesures en estimant les incertitudes.<br>— Confronter les résultats d’un modèle à des résultats expérimentaux, à des données figurant dans un document, à ses connaissances.<br>— Confirmer ou infirmer une hypothèse, une information.<br>— Analyser les résultats de manière critique.<br>— Repérer les points faibles d’une argumentation (contradiction, partialité, in-complétude, …).<br>— Proposer des améliorations de la démarche ou du modèle. |
+| --- | --- |
+| Communiquer | — À l’écrit comme à l’oral : ∘ présenter les étapes de sa démarche de manière synthétique, organisée et cohérente. ∘ rédiger une synthèse, une analyse, une argumentation. ∘ appuyer son propos sur des supports appropriés. ∘ utiliser un vocabulaire scientifique précis et choisir des modes de représentation adaptés (schémas, représentations graphiques, cartes men-tales, …).<br>— Écouter, confronter son point de vue. |
 
 Le niveau de maîtrise de ces compétences dépend de l'**autonomie et de l'initiative** requises dans les activités proposées aux étudiants sur les notions et capacités exigibles du programme.
 
@@ -113,7 +119,13 @@ L'accent est mis sur la variabilité de la mesure d'une grandeur physique et sa 
 
 Le recours à la simulation vise à illustrer, sur la base de résultats expérimentaux, différents effets de la variabilité de la mesure d'une grandeur physique dans les cas des incertitudes-types composées et de la régression linéaire.
 
-[tbl-2.md](tbl-2.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+|  | Identifier les incertitudes liées, par exemple, à l’opérateur, à l’environnement, aux instruments ou à la méthode de mesure. Procéder à l’évaluation d’une incertitude-type par une approche statistique (évaluation de type A). Procéder à l’évaluation d’une incertitude-type par une autre approche que statistique (évaluation de type B). Associer un intervalle de confiance à l’écart-type dans l’hypothèse d’une distribution suivant la loi normale. |
+| Incertitudes-types composées. | Évaluer l’incertitude-type d’une grandeur qui s’exprime en fonction d’autres grandeurs, dont les incertitudes-types sont connues, à l’aide d’une somme, d’une diffé-rence, d’un produit ou d’un quotient. Comparer entre elles les différentes contributions lors de l’évaluation d’une incertitude-type composée. Capacité numérique : simuler, à l’aide d’un langage de programmation ou d’un tableur, un processus aléatoire de type simulation de Monte-Carlo permettant de caractériser la variabilité de la valeur d’une grandeur composée. |
+| Écriture du résultat d’une mesure. | Écrire, avec un nombre adapté de chiffres significatifs, le résultat d’une mesure. |
+| Comparaison de deux valeurs ; écart normalisé. | Comparer deux valeurs dont les incertitudes-types sont connues à l’aide de leur écart normalisé. Analyser les causes d’une éventuelle incompatibilité entre le résultat d’une mesure et le résultat attendu par une modélisation. |
+| Régression linéaire. | Utiliser un logiciel de régression linéaire afin d’obtenir les valeurs des paramètres du modèle. Analyser les résultats obtenus à l’aide d’une procédure de validation : analyse graphique intégrant les barres d’incertitude ou analyse des écarts normalisés. Capacité numérique : à l’aide d’un langage de programmation ou d’un tableur, simuler un processus aléatoire de variation des valeurs expérimentales de l’une des grandeurs – simulation de Monte-Carlo – pour évaluer l’incertitude sur les paramètres du modèle. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 http://enseignementsup-recherche.gouv.fr
@@ -144,7 +156,10 @@ Le matériel nécessaire à l'acquisition de l'ensemble des capacités ci-dessou
 
 Les étudiants doivent prendre conscience du risque lié à la manipulation, au rejet et au stockage des espèces chimiques. L'apprentissage et le respect des règles de sécurité leur permettent de prévenir et de minimiser ce risque. Futurs ingénieurs, chercheurs, enseignants, ils doivent être sensibilisés au respect de la législation et à l'impact de leur activité sur l'environnement.
 
-[tbl-3.md](tbl-3.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Prévention du risque chimique Règles de sécurité au laboratoire. Classes et catégories de danger. Pictogrammes de sécurité pour les produits chimiques. Mentions de danger (H), conseils de prudence (P). Fiches de données de sécurité (FDS). | Adopter une attitude responsable et adaptée au travail en laboratoire. Relever les indications sur le risque associé au prélève-ment, au mélange et aux conditions de stockage des produits chimiques. Développer une attitude autonome dans la prévention des risques. |
+| Prévention de l’impact environnemental Traitement et rejet des espèces chimiques. | Adapter le mode d’élimination d’une espèce chimique ou d’un mélange en fonction des informations recueillies sur la toxicité ou les risques. Sélectionner, parmi plusieurs modes opératoires, celui qui minimise les impacts environnementaux. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 http://enseignementsup-recherche.gouv.fr
@@ -154,7 +169,9 @@ page 5 sur 27
 
 ## 2.2 Mesures de grandeurs physiques
 
-[tbl-4.md](tbl-4.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Mesures de :<br>— Volume<br>— Masse<br>— pH<br>— Conductance et conductivité<br>— Tension<br>— Température<br>— Pouvoir rotatoire<br>— Indice de réfraction<br>— Absorbance et transmittance | Sélectionner et utiliser le matériel adapté à la précision requise. Distinguer les instruments de verrerie In et Ex. Préparer une solution de concentration en masse ou en quantité de matière donnée à partir d’un solide, d’un liquide, d’une solution de composition connue avec le matériel approprié. Utiliser les méthodes et le matériel adéquats pour trans-férer l’intégralité du solide ou du liquide pesé. Utiliser un appareil de mesure (balance, pH-mètre, conductimètre, voltmètre, thermomètre, réfractomètre, spectrophotomètre, polarimètre) en s’appuyant sur une notice. Mettre en œuvre des mesures calorimétriques à pression constante. Choisir les électrodes adaptées à une mesure électrochimique. Construire un dispositif électrochimique à partir de sa représentation symbolique. Étalonner une chaîne de mesure. |
 
 ## 2.3 Synthèses chimiques
 
@@ -165,7 +182,13 @@ Les différentes techniques utilisées permettent de réaliser les opérations d
 - chauffage et refroidissement;
 - séparation et purification : extraction liquide-liquide ou liquide-solide, filtrations, séchage d'un liquide ou d'un solide, séparation avec usage de l'évaporateur rotatif, recristallisation.
 
-[tbl-5.md](tbl-5.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Transformation chimique | Choisir la verrerie adaptée à la transformation réalisée et aux conditions opératoires mises en œuvre. |
+| Transformations à chaud, à froid, à température am-biante. Contrôle et régulation de la température du milieu réactionnel. | Réaliser le ou les montages appropriés et en expliquer le principe et l’intérêt. Choisir ou justifier l’ordre d’introduction des réactifs. Réaliser et réguler une addition au goutte à goutte. Utiliser le moyen de chauffage ou de refroidissement adé-quat. Suivre et contrôler l’évolution de la température dans le réacteur. Choisir un moyen approprié pour réguler une éventuelle ébullition. Utiliser un réfrigérant, contrôler et réguler le reflux. |
+| Suivi de l’évolution de la transformation. | Mettre en œuvre des méthodes permettant de suivre qualitativement ou quantitativement l’avancement de la transformation. |
+| Séparation et purification | Choisir ou justifier un protocole de séparation ou de purification d’une espèce chimique, sur la base de données fournies ou issues d’observations et/ou de mesures. |
+| Séparation de deux liquides non miscibles. | Réaliser une extraction liquide-liquide. Identifier la nature des phases dans une ampoule à décanter. Distinguer extraction et lavage d’une phase. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 http://enseignementsup-recherche.gouv.fr
@@ -173,7 +196,14 @@ http://enseignementsup-recherche.gouv.fr
 Chimie TPC1
 page 6 sur 27
 
-[tbl-6.md](tbl-6.md)
+| Séparation de deux espèces chimiques dissoutes dans une phase liquide. | Élaborer et mettre en œuvre un protocole de séparation de deux espèces dissoutes dans une phase liquide. |
+| --- | --- |
+| Séparation d’un soluté du solvant. | Expliquer l’intérêt de l’évaporateur rotatif. |
+| Séparation d’un liquide et d’un solide. | Réaliser et mettre en œuvre une filtration simple, une filtration sous pression réduite. Choisir et justifier la méthode de filtration adaptée au système étudié. |
+| Lavage d’un solide. | Réaliser et justifier les différentes étapes du lavage d’un solide : ajout du solvant de lavage, trituration, essorage. |
+| Recristallisation d’un solide. | Expliquer et mettre en œuvre la technique de recristallisation. Justifier à l’aide de données pertinentes et/ou par l’observation le choix d’un solvant de recristallisation et la quantité mise en œuvre. |
+|  | Sécher un solide dans une étuve. Estimer, par des mesures de masse, l’efficacité du séchage. |
+|  | Utiliser un desséchant solide et estimer correctement, par l’observation, la quantité à utiliser. |
 
 ## 2.4 Analyses qualitatives et quantitatives
 
@@ -181,7 +211,12 @@ Au cours de la première année, l'étudiant acquiert la maîtrise de différent
 
 Les techniques utilisées lors des analyses qualitatives et quantitatives sont les suivantes : pH-métrie, conductimétrie, potentiométrie à intensité nulle, spectrophotométrie UV-visible, polarimétrie, réfractométrie, chromatographie sur couche mince.
 
-[tbl-7.md](tbl-7.md)
+| Nature et méthodes | Capacités exigibles |
+| --- | --- |
+| Caractérisation d’une espèce chimique et contrôle de sa pureté | Proposer ou mettre en œuvre, à partir d’informations fournies, des tests qualitatifs préalables à l’élaboration d’un protocole. |
+| Chromatographies sur couche mince. | Mettre en œuvre une chromatographie sur couche mince pour la caractérisation d’une espèce chimique et le suivi d’une transformation. Justifier le choix de la méthode de révélation utilisée. |
+| Détermination expérimentale de grandeurs physiques ou spectroscopiques caractéristiques de l’espèce chimique (les principes théoriques de la RMN sont hors programme). | Extraire d’une banque de données des informations sur les propriétés physiques des espèces chimiques. Mesurer une température de fusion. Mesurer un indice de réfraction. Mesurer un pouvoir rotatoire. Mesurer une absorbance. Déterminer un coefficient d’absorption molaire en spectrophotométrie UV-visible. Comparer les données tabulées aux valeurs mesurées et interpréter d’éventuels écarts. Comparer les caractéristiques d’un produit synthétisé avec celles du produit commercial. À partir d’une mesure appropriée, déterminer le rendement d’une synthèse, d’une méthode de séparation. |
+| Dosages par étalonnage | Déterminer une concentration en exploitant la mesure de grandeurs physiques caractéristiques de l’espèce chimique ou en construisant et en utilisant une courbe d’étalonnage. Déterminer une concentration ou une quantité de matière par spectrophotométrie UV-visible. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 http://enseignementsup-recherche.gouv.fr
@@ -189,7 +224,10 @@ http://enseignementsup-recherche.gouv.fr
 Chimie TPC1
 page 7 sur 27
 
-[tbl-8.md](tbl-8.md)
+| Dosages par titrage Titrages directs, indirects. Équivalence. Titrages simples, successifs, simultanés. Méthodes expérimentales de suivi d’un titrage : pH-métrie, conductimétrie, potentiométrie à intensité nulle, indicateurs colorés de fin de titrage. | Identifier et exploiter la réaction support du titrage (recenser les espèces présentes dans le milieu au cours du titrage, repérer l’équivalence, justifier qualitativement l’allure de la courbe ou le changement de couleur ou d’aspect observé). Proposer ou justifier le protocole d’un titrage à l’aide de données fournies ou à rechercher. Mettre en œuvre un protocole expérimental correspondant à un titrage direct ou indirect. Choisir et utiliser un indicateur coloré de fin de titrage. |
+| --- | --- |
+| Méthodes d’exploitation des courbes expérimentales. | Exploiter une courbe de titrage pour déterminer la quantité de matière, masse ou concentration de l’espèce titrée. Exploiter une courbe de titrage pour déterminer une valeur expérimentale d’une constante thermodynamique d’équilibre. Utiliser un logiciel de simulation pour tracer des courbes de distribution et confronter la courbe de titrage simulée à la courbe expérimentale. Justifier la nécessité d’effectuer un titrage indirect. Distinguer équivalence et repérage de fin de titrage. |
+| Suivi cinétique de transformations chimiques Suivi en continu de l’évolution temporelle d’une grandeur physique. Limitation de l’évolution temporelle (trempe) d’un système par dilution, transformation chimique ou refroidissement. Régulation de température. | Choisir une méthode de suivi prenant en compte la fa-cilité de mise en œuvre, les propriétés des espèces chimiques étudiées, la durée de la transformation estimée ou fournie. Exploiter les résultats d’un suivi temporel de concentration pour déterminer les caractéristiques cinétiques d’une réaction. Proposer et mettre en œuvre des conditions expérimentales permettant la simplification de la loi de vitesse. Déterminer la valeur d’une énergie d’activation. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 http://enseignementsup-recherche.gouv.fr
@@ -202,8 +240,6 @@ page 8 sur 27
 # Contenus thématiques
 
 L'organisation des semestres est la suivante.
-
-[tbl-9.md](tbl-9.md)
 
 ## Premier semestre
 
@@ -236,7 +272,14 @@ L'utilisation d'un langage de programmation permet l'étude, le cas échéant, d
 
 Les compétences relatives à cette partie du programme sont ensuite mobilisées régulièrement au cours de l'année, plus particulièrement au second semestre lors des transformations en solution aqueuse, et en seconde année, notamment dans le cadre de la thermodynamique chimique.
 
-[tbl-10.md](tbl-10.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Système physico-chimique Espèces physico-chimiques. | Recenser les espèces physico-chimiques présentes dans un système. |
+| Corps purs et mélanges : concentration en quantité de matière, fraction molaire, pression partielle. Variables intensives et extensives. Composition d’un système physico-chimique. Modèle du gaz parfait : équation d’état. | Décrire la composition d’un système à l’aide des grandeurs physiques pertinentes. Reconnaître le caractère extensif ou intensif d’une variable. Utiliser l’équation d’état du gaz parfait dans le cas d’un système gazeux. |
+| Transformation chimique d’un système Modélisation d’une transformation par une ou plusieurs réactions chimiques. Équation de réaction ; constante thermodynamique d’équilibre. | Écrire l’équation de la réaction (ou des réactions) qui mo-délise(nt) une transformation chimique donnée. Déterminer une constante thermodynamique d’équilibre et tester l’influence de différents paramètres sur l’état d’équilibre d’un système. |
+| Évolution d’un système lors d’une transformation chimique modélisée par une seule réaction chimique : avancement, activité, quotient de réaction, critère d’évolution. | Décrire qualitativement et quantitativement un système chimique dans l’état initial ou dans un état d’avancement quelconque. Exprimer l’activité d’une espèce chimique pure ou dans un mélange dans le cas de solutions aqueuses très diluées ou de mélanges de gaz parfaits avec référence à l’état standard. Exprimer le quotient de réaction. Prévoir le sens de l’évolution spontanée d’un système chimique. |
+| Composition chimique du système dans l’état final : état d’équilibre chimique, transformation totale. | Identifier un état d’équilibre chimique. Déterminer la composition chimique du système dans l’état final, en distinguant les cas d’équilibre chimique du système et de transformation totale, pour une transformation modélisée par une réaction chimique unique. Capacité numérique : déterminer, à l’aide d’un langage de programmation, l’état final d’un système, siège d’une transformation, modélisée par une réaction unique à partir des conditions initiales et de la valeur de la constante thermodynamique d’équilibre. |
+| Optimisation d’un procédé chimique :<br>— par modification de la valeur de 𝐾 ∘ ;<br>— par modification de la valeur du quotient de réaction. | Identifier les paramètres d’influence d’un état d’équilibre et leur contrôle pour optimiser une synthèse ou minimiser la formation d’un produit secondaire indésirable. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 
@@ -254,7 +297,12 @@ Les déterminations d'ordre global ou apparent mettent en œuvre la méthode dif
 
 La modélisation microscopique par le biais des mécanismes réactionnels est présentée lors des premières synthèses en chimie organique (partie 2.3). Elle est approfondie ultérieurement avec une approche plus exhaustive des mécanismes et leur validation par confrontation des lois de vitesse issues du modèle et des résultats expérimentaux (en partie 4.1).
 
-[tbl-11.md](tbl-11.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Cinétique en réacteur fermé de composition uniforme Vitesses volumiques de consommation d’un réactif et de formation d’un produit. Vitesse de réaction pour une transformation modélisée par une réaction chimique unique (supposée sans accu-mulation d’intermédiaires). | Relier la vitesse de réaction, dans les cas où elle est définie, à la vitesse volumique de consommation d’un réactif ou de formation d’un produit. |
+| Lois de vitesse : réactions sans ordre, réactions avec ordre simple (0, 1, 2), ordre global, ordre apparent. Temps de demi-vie d’un réactif, temps de demi-réaction. | Établir une loi de vitesse à partir du suivi temporel d’une grandeur physique. Exprimer, pour une transformation modélisée par une seule réaction chimique, la loi de vitesse si la réaction chimique admet un ordre et déterminer la valeur de la constante de vitesse à une température donnée. Déterminer la vitesse de réaction à différentes dates en utilisant une méthode numérique ou graphique. Déterminer un ordre de réaction à l’aide de la méthode différentielle ou à l’aide des temps de demi-réaction. Confirmer la valeur d’un ordre par la méthode intégrale, en se limitant strictement à une décomposition d’ordre 0, 1 ou 2 d’un unique réactif, ou se ramenant à un tel cas par dégénérescence de l’ordre ou conditions initiales stœ-chiométriques. Capacité numérique : à l’aide d’un langage de programmation ou d’un logiciel dédié, et à partir de données expérimentales, tracer l’évolution temporelle d’une concentration, d’une vitesse volumique de formation ou de consommation, d’une vitesse de réaction et tester une loi de vitesse donnée. |
+| Loi empirique d’Arrhenius ; énergie d’activation. | Déterminer l’énergie d’activation d’une réaction chimique. Déterminer la valeur de l’énergie d’activation d’une réaction chimique à partir de valeurs de la constante cinétique à différentes températures. |
+| Facteurs concentration et température en stratégie de synthèse et d’analyse : dilution, chauffage, reflux, trempe. | Reconnaître, dans un protocole, des opérations visant à augmenter ou à diminuer une vitesse de réaction. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 http://enseignementsup-recherche.gouv.fr
@@ -285,7 +333,11 @@ Le modèle de Lewis permet, pour les entités chimiques organiques, d'introduire
 
 Sans donner lieu à une étude systématique, la nomenclature IUPAC s'enrichit au fur et à mesure des besoins pour représenter une entité chimique organique à partir de son nom, en tenant compte de la donnée d'éventuelles informations stéréochimiques et en utilisant un type de représentation donné.
 
-[tbl-12.md](tbl-12.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Modèle de Lewis de la liaison covalente Liaison covalente localisée ; longueur et énergie de la liaison covalente. Schéma de Lewis d’une molécule ou d’un ion monoato-mique ou polyatomique (étude limitée aux éléments des blocs s et p). | Citer l’ordre de grandeur de longueurs et d’énergies de liaison covalente. Déterminer, pour les éléments des blocs s et p, le nombre d’électrons de valence d’un atome à partir de la position de l’élément dans le tableau périodique. Citer les éléments des périodes 1 à 3 du tableau périodique (nom, symbole, numéro atomique). Établir un ou des schémas de Lewis pertinent(s) pour une molécule ou un ion. |
+| Liaison covalente délocalisée : mésomérie. | Identifier et représenter les enchaînements donnant lieu à une délocalisation électronique. Mettre en évidence une éventuelle délocalisation électronique à partir de données expérimentales. |
+| Géométrie et polarité des entités chimiques Structure géométrique d’une molécule ou d’un ion polyatomique. Modèle VSEPR. Représentation de Cram. | Associer qualitativement la géométrie d’une entité à la minimisation de son énergie. Prévoir et interpréter les structures de type AX avec 𝑛 ≤ 4 𝑛 et AX E , avec 𝑝 + 𝑞 = 3 ou 4. 𝑝 𝑞 |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 
@@ -295,7 +347,12 @@ Chimie TPC1
 
 page 12 sur 27
 
-[tbl-13.md](tbl-13.md)
+| Électronégativité : liaison polarisée, moment dipolaire, molécule polaire. | Comparer les électronégativités de deux atomes à partir de données ou de leurs positions dans le tableau périodique. Prévoir la polarisation d’une liaison à partir des électronégativités comparées des deux atomes mis en jeu. Relier l’existence ou non d’un moment dipolaire perma-nent à la structure géométrique d’une molécule. Déterminer direction et sens du vecteur moment dipolaire d’une liaison ou d’une molécule. |
+| --- | --- |
+| Structure des entités chimiques organiques Isomérie de constitution. Stéréoisomérie de conformation en série aliphatique non cyclique ; ordre de grandeur de la barrière conformationnelle. Représentation de Newman. Représentation topologique. | Comparer la stabilité de plusieurs conformations. Interpréter la stabilité d’un conformère donné. |
+| Stéréoisomérie de configuration : chiralité, énantiomérie, diastéréoisomérie, descripteurs stéréochimiques R, S et Z, E. | Attribuer les descripteurs stéréochimiques aux centres stéréogènes. Déterminer la relation d’isomérie entre deux isomères. Représenter une entité chimique organique à partir de son nom, fourni en nomenclature systématique, en tenant compte de la donnée d’éventuelles informations stéréochimiques, en utilisant un type de représentation donné. |
+| Activité optique, pouvoir rotatoire, loi de Biot. | Relier la valeur du pouvoir rotatoire à la composition d’un mélange de stéréoisomères. Déterminer la composition d’un système chimique ou suivre une transformation chimique en utilisant l’activité optique. |
+| Séparation de diastéroisomères et d’énantiomères. | Citer des analogies et différences de propriétés entre des diastéréoisomères et des énantiomères. Reconnaître des protocoles de séparation de stéréoisomères. |
 
 ## 2.2 Relations entre structure des entités chimiques et propriétés physiques macroscopiques
 
@@ -303,7 +360,10 @@ L'étude des interactions entre entités a pour objectif d'interpréter, de pré
 
 De nombreuses illustrations et applications dans la vie courante ou au niveau du laboratoire (choix de solvant pour les synthèses ou les extractions ; séparation par chromatographie sur colonne) ou dans le domaine du vivant (double couche et solubilisation des médicaments) peuvent être proposées.
 
-[tbl-14.md](tbl-14.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Interactions entre entités Interactions de van der Waals, polarisabilité. Liaison hydrogène (interaction par pont hydrogène). Ordres de grandeur énergétiques des interactions entre entités. | Lier la polarisabilité d’un atome à sa position dans le tableau périodique. Lier qualitativement la valeur des énergies d’interactions intermoléculaires à la polarité et la polarisabilité des mo-lécules. |
+| Changements d’état Température de changement d’état de corps purs moléculaires. | Prévoir ou interpréter les températures de changement d’état de corps purs moléculaires par l’existence d’interactions de van der Waals ou de liaisons hydrogène. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 http://enseignementsup-recherche.gouv.fr
@@ -311,7 +371,12 @@ http://enseignementsup-recherche.gouv.fr
 Chimie TPC1
 page 13 sur 27
 
-[tbl-15.md](tbl-15.md)
+| Solubilité, miscibilité Grandeurs caractéristiques et propriétés de solvants moléculaires : moment dipolaire, permittivité relative, caractère protogène. Mise en solution d’une espèce chimique moléculaire ou ionique. | Associer une propriété d’un solvant moléculaire à une ou des grandeurs caractéristiques. Interpréter la miscibilité totale, partielle ou nulle de deux solvants. Interpréter la solubilité d’une espèce chimique moléculaire ou ionique. |
+| --- | --- |
+| Séparation d’espèces d’un mélange : extraction par solvant, dissolution, précipitation, lavage. Constante de partage, log P. | Déterminer une constante de partage. Réaliser une extraction, un lavage et les interpréter en termes de solubilité, miscibilité, constante de partage, ou log P. |
+| Chromatographies Chromatographie sur couche mince (CCM), rapport frontal. Chromatographie en phase gazeuse (CPG), temps de ré-tention. | Identifier la phase stationnaire et la phase mobile. Identifier la présence d’une espèce chimique dans un échantillon à partir de son chromatogramme (rapport frontal ou référence). Interpréter l’ordre d’élution des différentes espèces chimiques en relation avec leurs propriétés physico-chimiques et les caractéristiques de la phase stationnaire et de la phase mobile. |
+| Amphiphilie Espèces chimiques amphiphiles, micelles, structure schématique des membranes cellulaires. | Prévoir le caractère amphiphile d’une entité à partir de sa structure. Interpréter la structure d’une association d’entités amphiphiles (micelle, bicouche, membrane cellulaire). Comparer et interpréter, en lien avec la structure des entités, les propriétés physiques d’espèces chimiques amphiphiles (concentration micellaire critique, solubilité). |
+| Émulsions. | Décrire la structure d’une émulsion en distinguant phase dispersée et phase continue. Interpréter les propriétés détergentes ou émulsifiantes des espèces chimiques amphiphiles. |
 
 ### 2.3 Réactivité des espèces organiques et premières applications en synthèse
 
@@ -323,7 +388,9 @@ Les modèles mécanistiques et le modèle du complexe activé sont introduits su
 
 L'approche mécanistique est privilégiée à l'approche fonctionnelle pour favoriser le raisonnement et la transférabilité dans des situations analogues et pour commencer à engager la réflexion sur les stratégies de synthèse.
 
-[tbl-16.md](tbl-16.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Réactivité des espèces organiques et écriture des mécanismes réactionnels Conséquences de la structure sur la réactivité : nucléophile, électrophile. | Identifier les sites électrophiles et/ou nucléophiles d’une entité chimique. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 
@@ -333,7 +400,14 @@ Chimie TPC1
 
 page 14 sur 27
 
-[tbl-17.md](tbl-17.md)
+| Modélisation microscopique d’une transformation : mécanisme réactionnel, acte élémentaire, molécularité, complexe activé, intermédiaire réactionnel. | Distinguer l’équation chimique symbolisant une réaction chimique de l’équation traduisant un acte élémentaire. Distinguer un intermédiaire réactionnel d’un complexe activé. Tracer et commenter un profil énergétique correspondant à un acte élémentaire ou à plusieurs actes élémentaires successifs. Donner la loi de vitesse d’une réaction se déroulant en un seul acte élémentaire. |
+| --- | --- |
+| Interprétation microscopique de l’influence des facteurs cinétiques. | Interpréter l’influence des concentrations et de la température sur la vitesse d’un acte élémentaire, en termes de fréquence et d’efficacité des chocs entre entités. |
+| Formalisme des flèches courbes. | Utiliser le formalisme des flèches courbes pour rendre compte d’un acte élémentaire et le relier aux caractères nucléophile et électrophile des entités. |
+| Synthèse organique en laboratoire Déroulement expérimental d’une synthèse organique : étapes de transformation, de séparation, de purification et de caractérisation. Détermination du rendement. | Mettre en œuvre un protocole expérimental sur un exemple simple et représentatif d’une synthèse organique en laboratoire. Justifier et réaliser les différentes étapes de cette synthèse. |
+| Modifications de groupe caractéristique : exemple des halogénoalcanes Substitution nucléophile aliphatique : mécanismes limites S 2 et S 1 ; propriétés cinétiques et stéréochi- N N miques. | Justifier le choix d’un mécanisme limite S 2 ou S 1 par N N des facteurs structuraux des réactifs et par des résultats expérimentaux sur la stéréochimie des produits ou sur la loi de vitesse de la réaction. Prévoir ou analyser la stéréosélectivité ou la stéréospécificité éventuelle d’une substitution nucléophile. Interpréter des différences de réactivité en termes de polarisabilité. Utiliser le postulat de Hammond pour interpréter l’influence de la stabilité du carbocation sur la vitesse d’une S 1. N |
+| 𝛽-élimination ; mécanisme limite E2, propriétés stéréochimiques, régiosélectivité. | Prévoir ou analyser la régiosélectivité, la stéréosélectivité et la stéréospécificité éventuelle d’une 𝛽-élimination sur un halogénoalcane acyclique. Interpréter la formation de produits indésirables par la compétition entre les réactions de substitution et d’élimination. |
+| Construction du squelette carboné : synthèse et utilisation d’organomagnésiens mixtes Organomagnésiens mixtes : propriétés nucléophiles ; préparation à partir des espèces halogénées ; inversion de polarité (Umpolung) lors de l’insertion du magnésium ; intérêt des organométalliques dans la construction d’une chaîne carbonée. Addition nucléophile, sur l’exemple des réactions entre un organomagnésien mixte et un aldéhyde, une cétone ou le dioxyde de carbone : mécanisme. | Déterminer le produit formé lors de la réaction d’un organomagnésien mixte sur un aldéhyde, une cétone ou le dioxyde de carbone et inversement, prévoir les réactifs utilisés lors de la synthèse magnésienne d’un alcool ou d’un acide carboxylique. Décrire et mettre en œuvre un protocole de préparation d’un organomagnésien mixte et de son utilisation pour créer une liaison carbone-carbone. Justifier les étapes et conditions expérimentales, y compris l’hydrolyse terminale. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 
@@ -357,7 +431,14 @@ Une réflexion sur les modèles conduisant à la détermination des différents 
 - effectuer des liens entre différents champs de connaissance ;
 - appréhender la notion de limite d'un modèle.
 
-[tbl-18.md](tbl-18.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Modèle du cristal parfait Solides amorphes, cristallins, semi-cristallins, polycris-tallins ; variétés allotropiques. Description du modèle du cristal parfait ; population, coordinence, compacité, masse volumique. | Illustrer l’influence des conditions expérimentales sur la formation de solides et de solides cristallins. Décrire un cristal parfait comme un assemblage de mailles parallélépipédiques. Déterminer la population, la coordinence et la compacité pour une structure fournie. Déterminer la valeur de la masse volumique d’un maté-riau cristallisé selon une structure cristalline fournie. |
+| Rayons métallique, covalent, de van der Waals ou ionique et évolution dans le tableau périodique. | Relier le rayon métallique, covalent, de van der Waals ou ionique, selon le cas, aux paramètres d’une maille donnée. Citer l’ordre de grandeur de ces rayons. |
+| Modèles d’empilement compact de sphères identiques. Maille conventionnelle CFC et ses sites interstitiels. | Utiliser un logiciel ou des modèles cristallins pour visualiser des mailles et des sites interstitiels et pour déterminer des paramètres géométriques. Localiser les interstices tétraédriques et octaédriques entre les plans d’empilement. Localiser et dénombrer les sites tétraédriques et octaédriques d’une maille CFC et déterminer leur habitabi-lité. |
+|  | Confronter des données expérimentales aux prévisions du modèle. |
+| Métaux et alliages Cohésion et propriétés physiques des métaux. | Positionner dans le tableau périodique et reconnaître métaux et non métaux. Relier les caractéristiques de la liaison métallique (ordre de grandeur énergétique, non directionalité) aux propriétés macroscopiques des métaux. |
+| Alliages de substitution et d’insertion. | Citer des exemples d’alliage et leur intérêt par rapport à des métaux purs. Prévoir la possibilité de réaliser des alliages de substitution ou d’insertion selon les caractéristiques des atomes mis en jeu. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 http://enseignementsup-recherche.gouv.fr
@@ -365,7 +446,9 @@ http://enseignementsup-recherche.gouv.fr
 Chimie TPC1
 page 16 sur 27
 
-[tbl-19.md](tbl-19.md)
+| Solides covalents et moléculaires Cohésion et propriétés physiques des solides covalents et moléculaires. | Identifier les liaisons covalentes, les interactions de van der Waals et les liaisons hydrogène dans un cristal de structure donnée. Relier les caractéristiques des liaisons covalentes, des interactions de van der Waals et des liaisons hydrogène (directionalité ou non, ordre de grandeur des énergies mises en jeu) et les propriétés macroscopiques des solides cor-respondants. Comparer les propriétés macroscopiques du diamant et du graphite et interpréter les différences en relation avec les structures microscopiques (structures cristallines fournies). |
+| --- | --- |
+| Solides ioniques Cohésion et propriétés physiques des solides ioniques. Rayon ionique. | Relier les caractéristiques de l’interaction ionique dans le cadre du modèle du solide ionique parfait (ordre de grandeur de l’énergie d’interaction, non directionalité, charge localisée) avec les propriétés macroscopiques des solides ioniques. Comparer le rayon d’un atome et ceux de ses ions. Associer la tangence anion-cation et la non tangence anion-anion, dans une structure cubique de type AB fournie, à la valeur du paramètre de maille. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 http://enseignementsup-recherche.gouv.fr
@@ -383,7 +466,13 @@ La modélisation, au niveau microscopique, des transformations chimiques dévelo
 
 Introduit expérimentalement, l'effet catalytique est modélisé, au niveau microscopique, par un nouveau mécanisme réactionnel concurrent présentant des étapes souvent plus nombreuses et plus rapides. L'étude de la catalyse enzymatique est illustrée par des exemples dans le domaine du vivant et du biomimétisme et permet de réinvestir les structures et interactions entre entités.
 
-[tbl-20.md](tbl-20.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Modélisation microscopique d’une transformation chimique Modélisation d’une transformation par deux actes élémentaires opposés, état d’équilibre d’un système. | Relier la constante thermodynamique d’équilibre aux constantes de vitesse dans le cas d’une transformation modélisée par deux actes élémentaires opposés. |
+| Modélisation d’une transformation par un mécanisme constitué par plusieurs actes élémentaires successifs ; étape cinétiquement déterminante, approximation de l’état quasi-stationnaire, équilibre rapidement établi, loi de vitesse associée. | Capacité numérique : établir un système d’équations différentielles et le résoudre numériquement afin de visualiser l’évolution temporelle des concentrations et de leurs dérivées dans le cas d’un mécanisme à deux actes élémentaires successifs. Mettre en évidence l’étape cinétiquement déterminante ou l’approximation de l’état quasi-stationnaire d’un intermédiaire réactionnel. Reconnaître, à partir d’informations fournies, l’étape cinétiquement déterminante d’un mécanisme ou les conditions d’utilisation de l’approximation de l’état quasi-stationnaire d’un intermédiaire réactionnel. Établir la loi de vitesse de consommation d’un réactif ou de formation d’un produit à partir d’un mécanisme réactionnel simple et d’informations fournies. |
+| Contrôle cinétique, contrôle thermodynamique. | Reconnaître les paramètres qui favorisent la formation d’un produit dans le cas de deux réactions compétitives. Capacité numérique : établir un système d’équations différentielles et le résoudre numériquement, avec un langage de programmation, afin de visualiser l’évolution des concentrations au cours du temps pour mettre en évidence les situations de contrôle cinétique ou thermodynamique. |
+| Catalyse Catalyse d’une transformation, intervention du cataly-seur dans le mécanisme réactionnel, sélectivité. | Reconnaître un effet catalytique dans un mécanisme réactionnel ou sur un profil énergétique. Reconnaître un effet de sélectivité par action d’un cataly-seur. |
+| Catalyse enzymatique, site actif d’une enzyme, complexe enzyme-substrat. | Établir la loi de vitesse de consommation d’un réactif ou de formation d’un produit à partir d’un mécanisme de catalyse enzymatique fourni. Identifier, à partir d’informations structurales, les interactions mises en jeu entre le site actif d’une enzyme et son substrat et interpréter le rôle catalytique de l’enzyme. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 http://enseignementsup-recherche.gouv.fr
@@ -397,7 +486,10 @@ Cette partie aborde l'application du premier principe de la thermodynamique à l
 
 Les notions et contenus sont illustrés à travers des applications liées à la vie quotidienne (contenu calorique des aliments, PCI et PCS des carburants, etc.), à la recherche (apports des techniques calorimétriques modernes, etc.) ou au domaine industriel. Un prolongement est proposé dans le cadre de l'étude thermique au sein des réacteurs continus dans la partie portant sur les procédés industriels en seconde année.
 
-[tbl-21.md](tbl-21.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| État standard. Enthalpie standard de réaction. Loi de Hess. État standard de référence d’un élément, enthalpie standard de formation. Enthalpie standard de dissociation de liaison. | Déterminer une enthalpie standard de réaction à l’aide de données thermodynamiques. |
+| Effets thermiques lors d’une transformation monobare :<br>— transfert thermique associé à la transformation chimique monobare monotherme ;<br>— variation de température lors d’une transformation monobare et adiabatique. | Prévoir le sens et calculer la valeur du transfert thermique entre un système, siège d’une transformation physico-chimique monobare et monotherme, et le milieu exté-rieur. Évaluer la température atteinte par un système siège d’une transformation physico-chimique, monobare et adiabatique. Déterminer une enthalpie standard de réaction. |
 
 ## 5. Transformations chimiques en solution aqueuse
 
@@ -423,7 +515,9 @@ http://enseignementsup-recherche.gouv.fr
 Chimie TPC1
 page 19 sur 27
 
-[tbl-22.md](tbl-22.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Réactions acide-base<br>— constante d’acidité 𝐾 ; constante d’acidité des deux a couples de l’eau à 298 K.<br>— diagramme de prédominance, de distribution ;<br>— exemples usuels d’acides et bases : nom, formule et caractère – faible ou fort – des acides sulfurique, ni-trique, chlorhydrique, phosphorique, acétique, du dioxyde de carbone aqueux, de la soude, la po-tasse, l’ion hydrogénocarbonate, l’ion carbonate, l’ammoniac ;<br>— solutions tampons. Réactions de dissolution ou de précipitation<br>— réaction de dissolution, constante de solubilité 𝐾 ; s<br>— solubilité et condition de précipitation ;<br>— domaine d’existence ;<br>— facteurs influençant la solubilité. | Reconnaître une réaction acide-base ou une réaction de dissolution ou de précipitation à partir de son équation. Écrire l’équation de la réaction modélisant une transformation en solution aqueuse en tenant compte des caractéristiques du milieu réactionnel (nature des espèces chimiques en présence, pH) et des observations expérimentales. Utiliser des tables pour extraire les données thermodynamiques pertinentes pour étudier un système en solution aqueuse. Déterminer la valeur de la constante thermodynamique d’équilibre pour une équation de réaction, combinai-son linéaire d’équations dont les constantes thermodynamiques sont connues. Déterminer la composition chimique du système dans l’état final, en distinguant les cas d’équilibre chimique et de transformation totale, pour une transformation modélisée par une réaction chimique unique. Prévoir l’état de saturation ou de non saturation d’une solution. Utiliser les diagrammes de prédominance ou d’existence pour prévoir les espèces incompatibles ou la nature des espèces majoritaires. Retrouver les valeurs de constantes thermodynamiques d’équilibre par lecture de courbes de distribution et de diagrammes de prédominance (et réciproquement). Exploiter des courbes d’évolution de la solubilité d’un solide en fonction d’une variable. Capacité numérique : tracer, à l’aide d’un langage de programmation, le diagramme de distribution des espèces d’un ou plusieurs couple(s) acide-base, ou d’espèces impliquées dans une réaction de précipitation. Mettre en œuvre une réaction acide-base et une réaction de précipitation pour réaliser une analyse qualitative ou quantitative en solution aqueuse. Illustrer un procédé de retraitement ou de recyclage ou de séparation en solution aqueuse. |
 
 ## 5.2 Réactions d'oxydo-réduction
 
@@ -433,7 +527,9 @@ Afin de pouvoir étudier l'influence du milieu sur les espèces oxydantes ou ré
 
 Enfin, les diagrammes potentiel-pH sont présentés puis superposés pour prévoir ou interpréter thermodynamiquement des transformations chimiques, la confrontation avec la réalité amenant à aborder éventuellement des blocages cinétiques en lien avec l'évolution temporelle des systèmes étudiée au premier semestre.
 
-[tbl-23.md](tbl-23.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Oxydants et réducteurs, réactions d’oxydo-réduction Nombre d’oxydation. Exemples d’oxydants et de réducteurs minéraux usuels : nom et formule des ions thiosulfate, permanganate, hy-pochlorite, du dichlore, du peroxyde d’hydrogène, du di-oxygène, du dihydrogène, des métaux. | Lier la position d’un élément dans le tableau périodique et le caractère oxydant ou réducteur du corps simple correspondant. Prévoir les nombres d’oxydation extrêmes d’un élément à partir de sa position dans le tableau périodique. Identifier l’oxydant et le réducteur d’un couple. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 http://enseignementsup-recherche.gouv.fr
@@ -441,7 +537,10 @@ http://enseignementsup-recherche.gouv.fr
 Chimie TPC1
 page 20 sur 27
 
-[tbl-24.md](tbl-24.md)
+| Pile, tension à vide, potentiel d’électrode, potentiel standard, formule de Nernst, électrodes de référence. | Décrire le fonctionnement d’une pile à partir d’une mesure de tension à vide ou à partir des potentiels d’électrode. Déterminer la capacité électrique d’une pile. Réaliser une pile et étudier son fonctionnement. |
+| --- | --- |
+| Diagrammes de prédominance ou d’existence. Aspect thermodynamique des réactions d’oxydo-réduction. Dismutation et médiamutation. | Utiliser les diagrammes de prédominance ou d’existence pour prévoir les espèces incompatibles ou la nature des espèces majoritaires. Prévoir qualitativement ou quantitativement le caractère thermodynamiquement favorisé ou défavorisé d’une réaction d’oxydo-réduction à partir des potentiels standard des couples. Mettre en œuvre une réaction d’oxydo-réduction pour réaliser une analyse quantitative en solution aqueuse. |
+| Diagramme potentiel-pH Principe de construction, lecture et utilisation d’un diagramme potentiel-pH. Diagramme potentiel-pH de l’eau. | Associer les différents domaines d’un diagramme potentiel-pH fourni à des espèces chimiques données. Déterminer, par le calcul, la valeur de la pente d’une frontière d’un diagramme potentiel-pH. Justifier la position d’une frontière verticale dans un diagramme potentiel-pH. Prévoir le caractère thermodynamiquement favorisé ou non d’une transformation par superposition de diagrammes potentiel-pH. Discuter de la stabilité des espèces dans l’eau. Prévoir une éventuelle dismutation ou médiamutation en fonction du pH du milieu. Confronter les prévisions à des données expérimentales et interpréter d’éventuels écarts en termes cinétiques. Mettre en œuvre des réactions d’oxydo-réduction en s’appuyant sur l’utilisation d’un diagramme potentiel-pH. |
 
 ## 6. Réactivité, transformations en chimie organique et stratégie de synthèse
 
@@ -474,7 +573,11 @@ La spectroscopie d'absorption UV-visible a déjà été mise en œuvre au cours 
 
 La spectrométrie de masse, dont l'aspect théorique est strictement limité au principe de fonctionnement général (ionisation, séparation dans un analyseur, détection), permet de varier les sources d'informations sur la structure des entités organiques. Le couplage du spectromètre de masse et d'un dispositif de chromatographie en phase gazeuse permet d'obtenir des analyses exploitables de manière qualitative.
 
-[tbl-25.md](tbl-25.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Spectroscopies d’absorption UV-visible et infrarouge Nature des transitions associées aux spectroscopies UV-visible et infrarouge, domaine du spectre des ondes électromagnétiques correspondant. Transmittance, absorbance. | Relier la longueur d’onde du rayonnement absorbé à l’énergie de la transition associée. Relier la fréquence du rayonnement IR absorbé aux caractéristiques de la liaison dans le cadre du modèle clas-sique de l’oscillateur harmonique. Identifier, à partir du spectre infrarouge et de tables de nombres d’onde de vibration, une liaison ou un groupe caractéristique dans une entité organique. |
+| Spectroscopie de résonance magnétique nucléaire du proton Notions de déplacement chimique, de constante de couplage, d’intégration. Couplages du premier ordre A X et A M X . 𝑚 𝑝 𝑚 𝑝 𝑞 |  |
+| Spectrométrie de masse Principe de la spectrométrie de masse : ionisation, séparation dans un analyseur, détection. Spectres de masse : pic de base, pic moléculaire, massif isotopique. | Utiliser un spectre de masse afin de déterminer la masse molaire d’une espèce chimique. Recueillir des informations sur des motifs structuraux d’une espèce chimique analysée, dans des cas simples, à l’aide d’un spectre de masse fourni et de documents sur l’ionisation effectuée ou sur les fragmentations obser-vées. Identifier la présence d’isotopes. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 
@@ -488,11 +591,19 @@ page 22 sur 27
 
 En synthèse organique, aucun oxydant ou réducteur n'est à connaître mis à part le tétrahydroborate de sodium. Pour autant, il est attendu que les exemples étudiés portent sur des transformations réelles pour lesquelles seront fournies les conditions expérimentales associées, ce afin de développer une bonne culture chimique chez les étudiants.
 
-[tbl-26.md](tbl-26.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Niveau d’oxydation des espèces organiques Les groupes caractéristiques et leur niveau d’oxydation. | Identifier, le cas échéant, une conversion d’espèce organique comme un processus d’oxydation ou de réduction et associer les demi-équations électroniques correspondantes. |
+| Un exemple d’interconversion entre groupes caractéristiques : du groupe hydroxyalkyle au groupe carbonyle et inversement Oxydation des alcools selon leur classe ; principe de l’oxydation contrôlée des alcools primaires. | Déterminer le ou les produits d’oxydation d’un alcool selon sa classe. Identifier le produit d’oxydation d’un alcool primaire à l’aide de données expérimentales ou spectroscopiques. |
+| Réduction du groupe carbonyle des aldéhydes et cétones en alcools par action du tétrahydroborate de sodium : mécanisme réactionnel en modélisant l’ion tétrahydroborate comme un ion hydrure. | Analyser à l’aide de données expérimentales la chimio-sélectivité de réducteurs dans le cadre d’une stratégie de synthèse. |
 
 ## 6.3 Activation de groupes caractéristiques
 
-[tbl-27.md](tbl-27.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Activation nucléophile des alcools et phénols Formation d’alcoolates par réaction acide-base ou d’oxydo-réduction. | Comparer la nucléophilie d’alcools de différentes classes à l’aide d’arguments stériques. Comparer la nucléophilie d’un alcool et de sa base conju-guée. Choisir une base pour déprotoner un alcool ou un phénol à partir d’une échelle de p𝐾 . a |
+| Synthèse d’éther-oxyde par la méthode de Williamson ; mécanisme réactionnel. | Proposer une voie de synthèse d’un éther-oxyde dissymé-trique. Interpréter la formation de produits indésirables par la compétition entre les réactions de substitution et d’élimination. |
+| Activation électrophile des alcools Activation des alcools in situ par protonation :<br>— déshydratation acido-catalysée d’un alcool tertiaire ; régiosélectivité et stéréosélectivité éventuelles, mécanisme limite E1 ; compétition substitution-élimination dans le cas des alcools secondaires et tertiaires ;<br>— conversion d’un alcool en halogénoalcane par action d’une solution concentrée d’halogénure d’hydrogène, mécanismes limites. Formation et réactivité d’esters sulfoniques :<br>— conversion d’un alcool en ester sulfonique ;<br>— formation d’alcène par élimination sur un ester sulfonique, mécanisme ;<br>— formation d’espèces chimiques par substitution nucléophile sur un ester sulfonique ; mécanisme. | Comparer les réactivités des liaisons carbone-hétéroatome dans le cas des halogénoalcanes, des alcools, des esters sulfoniques et des ions alkyloxonium. Prévoir les produits pouvant se former lors de la déshydratation d’un alcool, indiquer le ou les produits majoritaires. Commenter dans une synthèse multi-étapes le choix d’une activation in situ par protonation ou par passage par un tosylate ou un mésylate d’alkyle. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 http://enseignementsup-recherche.gouv.fr
@@ -500,11 +611,15 @@ http://enseignementsup-recherche.gouv.fr
 Chimie TPC1
 page 23 sur 27
 
-[tbl-28.md](tbl-28.md)
+| Activation électrophile du groupe carbonyle Acétalisation des aldéhydes et des cétones : conditions expérimentales (APTS, appareil de Dean-Stark), mécanisme limite de l’acétalisation en milieu acide. | Expliquer qualitativement l’augmentation de l’électrophilie du groupe carbonyle par protonation. |
+| --- | --- |
+| Hémiacétalisation acido-catalysée du glucose, mécanisme limite. | Discuter la régiosélectivité de la réaction d’hémiacétalisation du glucose. Interpréter l’isomérisation du glucopyranose par le caractère renversable de l’hémiacétalisation. |
 
 ## 6.4 Protection de groupes caractéristiques et stratégie de synthèse
 
-[tbl-29.md](tbl-29.md)
+| Notions et contenus | Capacités exigibles |
+| --- | --- |
+| Protection-déprotection Protection-déprotection du groupe carbonyle des aldéhydes et cétones par un diol ; conditions expérimentales, mécanisme de l’hydrolyse acide. Protection-déprotection du groupe hydroxyle : utilisation d’une banque de réactions fournie. | Justifier la nécessité de protéger un groupe caractéristique dans une synthèse multi-étapes. Identifier les étapes de protection et de déprotection d’un groupe carbonyle, d’un groupe hydroxyle ou d’un diol dans une synthèse multi-étapes. Proposer ou justifier, à partir d’une banque de réactions fournie, une méthode adaptée de protection du groupe hydroxyle. Analyser une synthèse multi-étapes en termes de stratégie de synthèse : ordre des étapes, protection de groupes caractéristiques, étapes d’activation. Analyser les impacts environnementaux d’une stratégie de synthèse. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 http://enseignementsup-recherche.gouv.fr
@@ -539,7 +654,13 @@ L'utilisation d'outils mathématiques est indispensable en chimie. La capacité 
 
 Cependant les situations dont la gestion manuelle ne relèverait que de la technicité seront traitées à l'aide d'outils numériques (calculatrices, logiciels de calcul numérique ou formel).
 
-[tbl-30.md](tbl-30.md)
+| Outils mathématiques | Capacités exigibles |
+| --- | --- |
+| Équations algébriques |  |
+| Système linéaire de 𝑛 équations à 𝑝 inconnues. | Identifier les variables (inconnues) nécessaires à la modélisation du problème sous forme d’un système d’équations linéaires. Donner l’expression formelle des solutions dans le seul cas où 𝑛 = 𝑝 = 2. Utiliser des outils numériques ou de calcul formel dans les autres cas. |
+| Équation non linéaire. | Représenter graphiquement une équation de la forme 𝑓(𝑥) = 𝑔(𝑥). Interpréter graphiquement la ou les solutions. Dans le cas général, résoudre à l’aide d’un outil numérique ou de calcul formel. |
+| Équations différentielles |  |
+| Équations différentielles linéaires à coefficients constants | Identifier l’ordre. Mettre une équation différentielle du premier ou du second ordre sous forme canonique. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 http://enseignementsup-recherche.gouv.fr
@@ -547,7 +668,25 @@ http://enseignementsup-recherche.gouv.fr
 Chimie TPC1
 page 25 sur 27
 
-[tbl-31.md](tbl-31.md)
+| Équation différentielle linéaire du premier ordre à coefficients constants : 𝑦′ + 𝑎𝑦 = 𝑓(𝑥). | Trouver la solution générale de l’équation sans second membre : « équation homogène ». |
+| --- | --- |
+| Autres équations différentielles du premier ordre. | Intégrer numériquement avec un outil fourni. Séparer les variables d’une équation du premier ordre à variables séparables. Faire le lien entre les conditions initiales et la représentation graphique de la solution correspondante. |
+| Fonctions |  |
+| Fonctions usuelles. | Exponentielle, logarithme népérien et décimal, cosinus, sinus, tangente, puissance réelle (𝑥 ↦ 𝑥𝛼). |
+| Dérivée. d𝑥 Notation . d𝑡 | Utiliser la formule de Taylor à l’ordre un ou deux ; interpréter graphiquement. |
+| Développements limités. | Connaître et utiliser les développements limités à l’ordre 1 des fonctions (1+𝑥)𝛼, exp(𝑥), ln(1+𝑥) au voisinage de 𝑥 = 0 et à l’ordre 2 des fonctions cos(𝑥) et sin(𝑥) au voisinage de 𝑥 = 0. |
+| Primitive et intégrale. | Interpréter l’intégrale comme une somme de contributions infinitésimales, en lien avec la méthode des rec-tangles en mathématiques. |
+| Représentation graphique d’une fonction. | Utiliser un grapheur pour tracer une courbe d’équation 𝑦 = 𝑓(𝑥) donnée. Déterminer un comportement asymptotique ; rechercher un extremum local. Utiliser des échelles logarithmiques ; identifier une loi de puissance à une droite en échelle log-log. |
+| Géométrie |  |
+| Vecteurs et systèmes de coordonnées. | Exprimer les coordonnées d’un vecteur dans une base orthonormée de dimension inférieure ou égale à 3. Utiliser le système des coordonnées cartésiennes, cylin-driques, sphériques. |
+| Projection d’un vecteur et produit scalaire. | Interpréter géométriquement le produit scalaire et connaître son expression en fonction des coordonnées dans une base orthonormée. Utiliser la bilinéarité et le caractère symétrique du produit scalaire. |
+| Transformations géométriques. | Utiliser les symétries par rapport à un plan, les transla-tions et les rotations de l’espace. |
+| Courbes planes. | Reconnaître l’équation cartésienne d’une droite, d’un cercle, d’une branche d’hyperbole, d’une parabole. |
+| Longueurs, aires et volumes usuels. | Citer les expressions du périmètre d’un cercle, de l’aire d’un disque, de l’aire d’une sphère, du volume d’une boule, du volume d’un cylindre, du volume d’un parallé-lépipède. |
+| Barycentre d’un système de points. | Énoncer la définition du barycentre. Utiliser son associa-tivité. Exploiter les symétries pour prévoir la position du barycentre d’un système homogène. |
+| Trigonométrie |  |
+| Angle orienté. | Définir une convention d’orientation des angles d’un plan (euclidien) et lire des angles orientés. |
+| Fonctions cosinus, sinus et tangente. | Utiliser le cercle trigonométrique et l’interprétation géométrique des fonctions cosinus, sinus et tangente comme aide-mémoire : relation cos2(𝑥) + sin2(𝑥) = 1, relations entre fonctions trigonométriques et toutes relations du type cos(𝑥 ± 𝜋) et cos ⒧𝑥 ± 𝜋 ⒭, parités, périodicité, valeurs 2 des fonctions pour les angles usuels. Connaître les formules d’addition et de duplication des cosinus et sinus ; utiliser un formulaire dans les autres cas. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 
@@ -561,7 +700,21 @@ page 26 sur 27
 
 La prise en compte de capacités de codage en langage Python incluant l'utilisation de fonctions extraites de diverses bibliothèques dans la formation des étudiants vise à une meilleure appréhension des principes mis en œuvre par les différents logiciels de traitement des données dont l'utilisation est par ailleurs toujours recommandée et à mobiliser ces capacités dans un contexte concret, celui de la physique-chimie. Cette formation par le codage permet également de développer des capacités utiles à la physique-chimie comme le raisonnement, la logique ou la décomposition d'un problème complexe en étapes plus simples. Le tableau ci-dessous explicite ces outils ainsi que les capacités exigibles en fin de première année. Il sera complété dans le programme de seconde année.
 
-[tbl-32.md](tbl-32.md)
+| Outils numériques | Capacités exigibles |
+| --- | --- |
+| Outils graphiques |  |
+| Représentation graphique d’un nuage de points | Utiliser les fonctions de base de la bibliothèque matplotlib pour représenter un nuage de points et rendre le graphe exploitable (présence d’une légende, choix des échelles…). |
+| Représentation graphique d’une fonction. | Utiliser les fonctions de base de la bibliothèque matplotlib pour tracer la courbe représentative d’une fonction et rendre le graphe exploitable (présence d’une légende, choix des échelles…). |
+| Équations algébriques |  |
+| Résolution d’une équation algébrique ou d’une équation transcendante : méthode dichotomique. | Déterminer, en s’appuyant sur une représentation graphique, un intervalle adapté à la recherche numérique d’une racine par une méthode dichotomique. Écrire un programme mettant en œuvre une méthode dichotomique afin de résoudre une équation avec une précision donnée. Utiliser la fonction bisect de la bibliothèque scipy.optimize (sa spécification étant fournie). |
+| Systèmes linéaires de 𝑛 équations indépendantes à 𝑛 inconnues. | Définir les matrices 𝐴 et 𝐵 à la représentation matricielle 𝐴𝑋 = 𝐵 du système à résoudre. Utiliser la fonction solve de la bibliothèque numpy.linalg (sa spécification étant fournie). |
+| Intégration – dérivation |  |
+| Calcul approché du nombre dérivé d’une fonction en un point. | Utiliser un schéma numérique pour déterminer une valeur approchée du nombre dérivé d’une fonction en un point. |
+| Équations différentielles |  |
+| Équations différentielles d’ordre 1. | Mettre œuvre la méthode d’Euler explicite afin de résoudre une équation différentielle d’ordre 1 ou un système d’équations différentielles. |
+| Probabilité - statistiques |  |
+| Variable aléatoire. | Utiliser les fonctions de base des bibliothèques random et/ou numpy (leurs spécifications étant fournies) pour réaliser des tirages d’une variable aléatoire. Utiliser la fonction hist de la bibliothèque matplotlib (sa spécification étant fournie) pour représenter les résultats d’un ensemble de tirages d’une variable aléatoire. Déterminer la moyenne et l’écart-type d’un ensemble de tirages d’une variable aléatoire. |
+| Régression linéaire. | Utiliser la fonction polyfit de la bibliothèque numpy (sa spécification étant fournie) pour exploiter des données. Utiliser la fonction random.normal de la bibliothèque numpy (sa spécification étant fournie) pour simuler un processus aléatoire. |
 
 © Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
 http://enseignementsup-recherche.gouv.fr

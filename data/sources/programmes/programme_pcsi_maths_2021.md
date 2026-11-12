@@ -26,7 +26,43 @@ Programme de mathématiques
 
 ## Table des matières
 
-[tbl-0.md](tbl-0.md)
+| Préambule | 2 |
+| --- | --- |
+| Objectifs de formation | 2 |
+| Description et prise en compte des compétences | 2 |
+| Unité de la formation scientifique | 3 |
+| Architecture et contenu du programme | 4 |
+| Organisation du texte | 4 |
+| Premier semestre | 6 |
+| Raisonnement et vocabulaire ensembliste | 6 |
+| Compléments de calcul algébrique et de trigonométrie | 8 |
+| Nombres complexes | 9 |
+| Techniques fondamentales de calcul différentiel et intégral | 10 |
+| A - Fonctions d'une variable réelle à valeurs réelles ou complexes | 10 |
+| B - Primitives et équations différentielles linéaires | 11 |
+| Nombres réels et suites numériques | 12 |
+| Fonctions d'une variable réelle : limites et continuité, dérivabilité | 14 |
+| A - Limites et continuité | 14 |
+| B - Dérivabilité | 15 |
+| Calcul matriciel et systèmes linéaires | 16 |
+| Polynômes | 17 |
+| Deuxième semestre | 19 |
+| Analyse asymptotique | 19 |
+| Espaces vectoriels et applications linéaires | 20 |
+| A - Espaces vectoriels | 20 |
+| B - Espaces de dimension finie | 21 |
+| C - Applications linéaires | 22 |
+| Matrices et déterminants | 23 |
+| A - Matrices et applications linéaires | 23 |
+| B - Déterminants | 24 |
+| Intégration | 25 |
+| Dénombrement | 26 |
+| Probabilités | 27 |
+| A - Probabilités sur un univers fini, variables aléatoires et lois | 27 |
+| B - Espérance et variance | 28 |
+| Espaces préhilbertiens réels | 29 |
+| Séries numériques | 30 |
+| Fonctions de deux variables | 31 |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr
@@ -178,7 +214,20 @@ Le professeur organise l'enseignement de la manière qui lui semble la plus prof
 
 *Le programme se limite strictement aux notions de base figurant ci-dessous. Toute étude systématique de la logique, de la théorie des ensembles ou de l'arithmétique est hors programme.*
 
-[tbl-1.md](tbl-1.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Rudiments de logique** | |
+| Quantificateurs. | L'emploi de quantificateurs en guise d'abréviation est exclu. |
+| Implication, contraposition, équivalence. | Les étudiants doivent savoir formuler la négation d'une proposition. |
+| Modes de raisonnement : par disjonction des cas, par contraposition, par l'absurde, par analyse-synthèse. | Le raisonnement par analyse-synthèse est l'occasion de préciser les notions de condition nécessaire et condition suffisante. |
+| Raisonnement par récurrence (simple, double, forte). | Toute construction et toute axiomatique de $\mathbb{N}$ sont hors programme. |
+| **b) Ensembles** | |
+| Ensemble, appartenance. Ensemble vide. | |
+| Inclusion. Partie (ou sous-ensemble). | |
+| Opérations sur les parties d'un ensemble : réunion, intersection, différence, complémentaire. | Notation $A \setminus B$ pour la différence et $E \setminus A$, $\overline{A}$ et $A^c$ pour le complémentaire. |
+| Produit cartésien d'un nombre fini d'ensembles. | |
+| Ensemble des parties d'un ensemble. | Notation $\mathcal{P}(E)$. |
+| Recouvrement disjoint, partition. | |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr
@@ -465,13 +514,19 @@ CAPACITÉS & COMMENTAIRES
 
 g) Exponentielle complexe
 
-[tbl-2.md](tbl-2.md)
+| Définition de $\mathrm{e}^z$ pour $z$ complexe : $\mathrm{e}^z = \mathrm{e}^{\mathrm{Re}(z)}\mathrm{e}^{i\,\mathrm{Im}(z)}$. |
+| --- |
+| Exponentielle d'une somme. |
+| Pour tous $z$ et $z'$ dans $\mathbb{C}$, $\exp(z) = \exp(z')$ si et seulement si $z - z' \in 2i\pi\mathbb{Z}$. |
 
 Notations \(\exp (z),\mathrm{e}^z\) .Module et arguments de \(\mathrm{e}^z\)
 
 h) Interprétation géométrique des nombres complexes
 
-[tbl-3.md](tbl-3.md)
+| Interprétation géométrique des module et arguments de $\frac{c-a}{b-a}$. |
+| --- |
+| Interprétation géométrique des applications $z \mapsto az$ et $z \mapsto z + b$ pour $(a, b) \in \mathbb{C}^* \times \mathbb{C}$. |
+| Interprétation géométrique de la conjugaison. |
 
 Traduction de l'alignement, de l'orthogonalité.
 
@@ -494,11 +549,22 @@ Le cours sur les équations différentielles est illustré par des exemples issu
 
 A - Fonctions d'une variable réelle à valeurs réelles ou complexes
 
-[tbl-4.md](tbl-4.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Généralités sur les fonctions** | |
+| Ensemble de définition. | |
+| Représentation graphique d'une fonction $f$ à valeurs réelles. | Les étudiants doivent savoir déduire de la représentation graphique de $f$ celles de fonctions obtenues par des transformations simples, comme $x \mapsto f(x+a)$ ou $x \mapsto f(ax)$. |
+| Parité, imparité, périodicité. | Interprétation géométrique de ces propriétés. Utilisation pour la réduction du domaine d'étude. |
+| Somme, produit, composée. | |
+| Monotonie (large et stricte). | |
+| Fonctions majorées, minorées, bornées. | Traduction géométrique de ces propriétés.<br>La fonction $f$ est bornée si et seulement si $\lvert f\rvert$ est majorée. |
 
 b) Dérivation
 
-[tbl-5.md](tbl-5.md)
+| Dérivée d'une fonction. |
+| --- |
+| Dérivée d'une combinaison linéaire, d'un produit, d'un quotient, d'une composée. |
+| Caractérisation des fonctions constantes, (dé)croissantes, strictement (dé)croissantes, parmi les fonctions dérivables sur un intervalle. |
 
 Notations \( f'(x), \frac{\mathrm{d}}{\mathrm{d}x} \{f(x)\} \).  
 Ces résultats sont rappelés, avec la définition de la dérivée et l'équation de la tangente; ils ne sont pas démontrés à ce stade.  
@@ -604,11 +670,22 @@ CAPACITÉS & COMMENTAIRES
 
 b) Équations différentielles linéaires du premier ordre
 
-[tbl-6.md](tbl-6.md)
+| Équation différentielle linéaire du premier ordre<br>$y' + a(x)y = b(x)$<br>où $a$ et $b$ sont des fonctions réelles ou complexes définies et continues sur un intervalle $I$ de $\mathbb{R}$. | Équation homogène associée.<br>Cas particulier où la fonction $a$ est constante. |
+| --- | --- |
+| Ensemble des solutions de l'équation homogène. | |
+| Principe de superposition. | |
+| Description de l'ensemble des solutions de l'équation à partir d'une solution particulière et des solutions de l'équation homogène associée. | |
+| Méthode de la variation de la constante. | |
+| Existence et unicité de la solution d'un problème de Cauchy. | |
 
 c) Équations différentielles linéaires du second ordre à coefficients constants
 
-[tbl-7.md](tbl-7.md)
+| Équation différentielle linéaire du second ordre à coefficients constants<br>$y'' + ay' + by = f(x)$<br>où $a$ et $b$ sont des scalaires et $f$ est une fonction réelle ou complexe, définie et continue sur un intervalle. | Équation homogène associée. |
+| --- | --- |
+| Ensemble des solutions de l'équation homogène. | Si $a$ et $b$ sont réels, description des solutions réelles. |
+| Principe de superposition. | |
+| Description de l'ensemble des solutions de l'équation à partir d'une solution particulière et des solutions de l'équation homogène associée. | Les étudiants doivent savoir déterminer une solution particulière dans le cas d'un second membre polynôme, de la forme $x \mapsto A\mathrm{e}^{\lambda x}$ avec $(A, \lambda) \in \mathbb{C}^2$, $x \mapsto B\cos(\omega x)$ et $x \mapsto B\sin(\omega x)$ avec $(B, \omega) \in \mathbb{R}^2$. |
+| Existence et unicité de la solution d'un problème de Cauchy. | La démonstration de ce résultat est hors programme. |
 
 ### Nombres réels et suites numériques
 
@@ -622,11 +699,16 @@ CAPACITÉS & COMMENTAIRES
 
 a) Propriété de la borne supérieure
 
-[tbl-8.md](tbl-8.md)
+| Borne supérieure (resp. inférieure) d'une partie de $\mathbb{R}$. | Notations $\sup X$, $\inf X$. |
+| --- | --- |
+| Toute partie non vide et majorée (resp. minorée) de $\mathbb{R}$ admet une borne supérieure (resp. inférieure). | On convient que $\sup X = +\infty$ si $X$ est non majorée. |
+| Une partie $X$ de $\mathbb{R}$ est un intervalle si et seulement si pour tous $a, b \in X$ tels que $a \leq b$, $[a, b] \subset X$. | |
 
 b) Généralités sur les suites réelles
 
-[tbl-9.md](tbl-9.md)
+| Suite majorée, minorée, bornée. Suite stationnaire, monotone, strictement monotone. | Une suite $(u_n)_{n\in\mathbb{N}}$ est bornée si et seulement si $(\lvert u_n\rvert)_{n\in\mathbb{N}}$ est majorée. |
+| --- | --- |
+| Mode de définition d'une suite réelle : explicite, implicite, par récurrence. | |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 
@@ -642,23 +724,40 @@ CAPACITÉS & COMMENTAIRES
 
 c) Limite d'une suite réelle
 
-[tbl-10.md](tbl-10.md)
+| Limite finie ou infinie d'une suite. | Les définitions sont énoncées avec des inégalités larges. |
+| --- | --- |
+| Unicité de la limite. | Notations $u_n \longrightarrow \ell$, $\lim u_n$. |
+| Suite convergente, divergente. | |
+| Toute suite convergente est bornée. | |
+| Opérations sur les limites : combinaison linéaire, produit, quotient. | Produit d'une suite bornée et d'une suite de limite nulle. |
+| Passage à la limite d'une inégalité large. | |
+| Si $(u_n)_{n\in\mathbb{N}}$ converge vers $\ell > 0$, alors $u_n > 0$ à partir d'un certain rang. | |
+| Existence d'une limite par encadrement (limite finie), par minoration (limite $+\infty$), par majoration (limite $-\infty$). | Utilisation d'une majoration de la forme $\lvert u_n - \ell\rvert \leq v_n$, où $(v_n)$ converge vers 0. |
 
 d) Suites monotones
 
-[tbl-11.md](tbl-11.md)
+| Théorème de la limite monotone. | |
+| --- | --- |
+| Théorème des suites adjacentes. | |
+| Approximations décimales d'un réel. | Valeurs décimales approchées à la précision $10^{-n}$ par défaut et par excès. Tout réel est limite d'une suite de rationnels. |
 
 e) Suites extraites
 
-[tbl-12.md](tbl-12.md)
+| Suite extraite. | Tout développement théorique sur les suites extraites est hors programme. |
+| --- | --- |
+| Si une suite possède une limite, toutes ses suites extraites possèdent la même limite. | Utilisation pour montrer la divergence d'une suite.<br>Si $(u_{2n})$ et $(u_{2n+1})$ tendent vers $\ell$, alors $(u_n)$ tend vers $\ell$.<br>Le théorème de Bolzano-Weierstrass est hors programme. |
 
 f) Suites complexes
 
-[tbl-13.md](tbl-13.md)
+| Brève extension des définitions et résultats précédents. | Caractérisation de la limite en termes de parties réelle et imaginaire. |
+| --- | --- |
 
 g) Suites particulières
 
-[tbl-14.md](tbl-14.md)
+| Suites arithmétiques, géométriques, arithmético-géométriques. | Pour une relation de récurrence $u_{n+1} = au_n + b$ où $a \in \mathbb{C} \setminus \{1\}$ et $b \in \mathbb{C}$, recherche d'une solution constante, détermination des solutions. |
+| --- | --- |
+| Suites récurrentes linéaires homogènes d'ordre 2 à coefficients constants. | |
+| Présentation de l'étude des suites définies par une relation de récurrence $u_{n+1} = f(u_n)$ sur quelques exemples simples. Représentation géométrique. Si $(u_n)$ converge vers un élément $\ell$ en lequel $f$ est continue, alors $f(\ell) = \ell$. | Cette étude est l'occasion d'introduire la notion d'intervalle stable par une fonction. Pour l'étude de la monotonie de $(u_n)$, on souligne l'intérêt, d'une part, de l'étude du signe de $f(x) - x$, et, d'autre part, de l'utilisation de la croissance éventuelle de $f$. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr
@@ -680,7 +779,30 @@ Le paragraphe a) consiste largement en des adaptations au cas continu de notions
 
 Pour la pratique du calcul de limites, on se borne à ce stade à des calculs très simples, en attendant de disposer d'outils efficaces (développements limités).
 
-[tbl-15.md](tbl-15.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Limite d'une fonction en un point** | |
+| Étant donné $a$ fini ou infini appartenant à $I$ ou extrémité de $I$, limite finie ou infinie d'une fonction en $a$. | Les définitions sont énoncées avec des inégalités larges. |
+| Unicité de la limite. | Notations $f(x) \underset{x\to a}{\longrightarrow} \ell$, $\lim_{x\to a} f(x)$. |
+| Si $f$ est définie en $a$ et possède une limite en $a$, alors $\lim_{x\to a} f(x) = f(a)$. | |
+| Si $f$ possède une limite finie en $a$, alors $f$ est bornée au voisinage de $a$. | |
+| Limite à droite, limite à gauche. | Notations $\lim_{\substack{x\to a\\ x>a}} f(x)$ ou $\lim_{x\to a^+} f(x)$. |
+| Caractérisation séquentielle de la limite (finie ou infinie). | |
+| Opérations sur les limites : combinaison linéaire, produit, quotient, composition. | |
+| Passage à la limite d'une inégalité large. | |
+| Existence d'une limite par encadrement (limite finie), par minoration (limite $+\infty$), par majoration (limite $-\infty$). | |
+| Théorème de la limite monotone. | |
+| **b) Continuité en un point** | |
+| Continuité, prolongement par continuité en un point. | La continuité de $f$ au point $a$ de $I$ est définie par la relation $f(x) \underset{x\to a}{\longrightarrow} f(a)$. |
+| Continuité à gauche, à droite. | |
+| Opérations sur les fonctions continues en un point : combinaison linéaire, produit, quotient, composition. | |
+| **c) Continuité sur un intervalle** | |
+| Continuité sur un intervalle. | |
+| Théorème des valeurs intermédiaires. | Principe de démonstration par dichotomie. |
+| Image d'un intervalle par une fonction continue. | |
+| Corollaire : cas d'une fonction continue strictement monotone. | |
+| Théorème des bornes atteintes : toute fonction continue sur un segment est bornée et atteint ses bornes. | La démonstration est hors programme. |
+| Image d'un segment par une fonction continue. | |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr
@@ -768,7 +890,8 @@ CAPACITÉS & COMMENTAIRES
 
 e) Fonctions convexes
 
-[tbl-16.md](tbl-16.md)
+| La fonction $f$ est convexe sur $I$ si, pour tous $(x, y) \in I^2$ et $\lambda \in [0, 1]$, $f((1-\lambda)x + \lambda y) \leq (1-\lambda)f(x) + \lambda f(y)$. |
+| --- |
 
 Position du graphe d'une fonction convexe par rapport à ses sécantes, d'une fonction convexe dérivable par rapport à ses tangentes.
 
@@ -782,7 +905,9 @@ Exemples d'inégalités de convexité.
 
 f) Fonctions complexes
 
-[tbl-17.md](tbl-17.md)
+| Brève extension des définitions et résultats précédents. |
+| --- |
+| Inégalité des accroissements finis pour une fonction complexe de classe $\mathcal{C}^1$. |
 
 Caractérisation de la dérivabilité en termes de parties réelle et imaginaire.
 
@@ -798,7 +923,13 @@ CAPACITÉS & COMMENTAIRES
 
 a) Opérations sur les matrices
 
-[tbl-18.md](tbl-18.md)
+| Ensemble $\mathcal{M}_{n,p}(\mathbb{K})$ des matrices à $n$ lignes et $p$ colonnes à coefficients dans le corps $\mathbb{K}$. Addition, multiplication par un scalaire, combinaisons linéaires. |
+| --- |
+| Matrices élémentaires. |
+| Produit matriciel ; bilinéarité, associativité. |
+| Produit d'une matrice élémentaire de $\mathcal{M}_{n,p}(\mathbb{K})$ par une matrice élémentaire de $\mathcal{M}_{p,q}(\mathbb{K})$. |
+| Transposée d'une matrice. |
+| Opérations sur les transposées : combinaison linéaire, produit. |
 
 Toute matrice de \(\mathcal{M}_{n,p}(\mathbb{K})\) est combinaison linéaire de matrices élémentaires.
 
@@ -810,11 +941,14 @@ Notation \(A^{\top}\).
 
 b) Opérations élémentaires
 
-[tbl-19.md](tbl-19.md)
+| Interprétation des opérations élémentaires sur les lignes et sur les colonnes en termes de produit matriciel. |
+| --- |
 
 c) Systèmes linéaires
 
-[tbl-20.md](tbl-20.md)
+| Écriture matricielle $AX = B$ d'un système linéaire. Système homogène associé. |
+| --- |
+| Système compatible. |
 
 Les solutions du système compatible AX = B sont les  \( X_{0} + Y \) , où  \( X_{0} \)  est une solution particulière et où Y parcourt l'ensemble des solutions du système homogène associé.
 
@@ -836,7 +970,18 @@ CAPACITÉS & COMMENTAIRES
 
 d) Ensemble des matrices carrées
 
-[tbl-21.md](tbl-21.md)
+| Ensemble $\mathcal{M}_n(\mathbb{K})$. | Non commutativité si $n \geq 2$. Exemples de diviseurs de zéro, d'éléments nilpotents. |
+| --- | --- |
+| Matrice identité, matrice scalaire. | Notation $I_n$. |
+| Matrices symétriques, antisymétriques. | Notations $\mathcal{S}_n(\mathbb{K})$, $\mathcal{A}_n(\mathbb{K})$. |
+| Formule du binôme. | Application au calcul de puissances. |
+| Produit de matrices diagonales, de matrices triangulaires supérieures, inférieures. | |
+| Matrice inversible, inverse. Groupe linéaire. | Notation $GL_n(\mathbb{K})$. On vérifie les propriétés lui conférant une structure de groupe, mais la définition axiomatique des groupes est hors programme. |
+| Inverse d'une transposée. | |
+| Inverse d'un produit de matrices inversibles. | |
+| Les opérations élémentaires préservent l'inversibilité. | |
+| Calcul de l'inverse d'une matrice, par opérations élémentaires ou par résolution du système $AX = Y$. | Toute technicité est exclue. |
+| Condition nécessaire et suffisante d'inversibilité d'une matrice triangulaire ; l'inverse d'une matrice triangulaire inversible est triangulaire. | Cas particulier des matrices diagonales. |
 
 ### Polynômes
 
@@ -846,7 +991,23 @@ On présente la décomposition en éléments simples des fonctions rationnelles,
 
 Le programme se limite aux polynômes à coefficients dans K où K désigne R ou C.
 
-[tbl-22.md](tbl-22.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Ensemble des polynômes à une indéterminée** | |
+| Ensemble $\mathbb{K}[X]$. | La construction de $\mathbb{K}[X]$ est hors programme. |
+| Combinaison linéaire et produit de polynômes, formule du binôme. | |
+| Degré, coefficient dominant, polynôme unitaire. | Ensemble $\mathbb{K}_n[X]$ des polynômes de degré au plus $n$. |
+| Degré d'une somme, d'un produit. | Le produit de deux polynômes non nuls est non nul. |
+| Composition. | |
+| **b) Divisibilité et division euclidienne** | |
+| Divisibilité dans $\mathbb{K}[X]$, diviseurs, multiples. | |
+| Théorème de la division euclidienne. | Algorithme de la division euclidienne. |
+| **c) Fonctions polynomiales et racines** | |
+| Fonction polynomiale associée à un polynôme. Racine (ou zéro) d'un polynôme, caractérisation en termes de divisibilité. | Lien avec l'introduction aux équations algébriques de la section « Nombres complexes ».<br>Méthode de Horner pour l'évaluation polynomiale. |
+| Le nombre de racines d'un polynôme non nul est majoré par son degré. | Détermination d'un polynôme par la fonction polynomiale associée. |
+| Multiplicité d'une racine. | |
+| Polynôme scindé. | |
+| Expressions de la somme et du produit des racines d'un polynôme scindé en fonction de ses coefficients. | Les fonctions symétriques élémentaires sont hors programme. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 
@@ -931,7 +1092,9 @@ CAPACITÉS & COMMENTAIRES
 
 a) Relations de comparaison : cas des fonctions
 
-[tbl-23.md](tbl-23.md)
+| Relations de domination, de négligeabilité, d'équivalence en un point $a$ de $\mathbb{R}$ ou $a = \pm\infty$. |
+| --- |
+| Lien entre ces relations. |
 
 Notations
 
@@ -1018,7 +1181,12 @@ $\mathbb{K}$ désigne $\mathbb{R}$ ou $\mathbb{C}$. Tout développement théoriq
 
 # **A - Espaces vectoriels**
 
-[tbl-24.md](tbl-24.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Espaces vectoriels** | |
+| Structure de $\mathbb{K}$-espace vectoriel. | Espaces $\mathbb{K}^n$, $\mathbb{K}[X]$, $\mathcal{M}_{n,p}(\mathbb{K})$. |
+| Espace vectoriel des fonctions d'un ensemble dans un espace vectoriel. | Espace $\mathbb{K}^\Omega$, cas particulier $\mathbb{K}^\mathbb{N}$. |
+| Combinaison linéaire d'une famille finie de vecteurs. | |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr
@@ -1026,11 +1194,35 @@ https://www.enseignementsup-recherche.gouv.fr
 Mathématiques PCSI
 20/32
 
-[tbl-25.md](tbl-25.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **b) Sous-espaces vectoriels** | |
+| Sous-espace vectoriel : définition, caractérisation. | Sous-espace nul. Droite vectorielle.<br>Plan vectoriel de $\mathbb{R}^3$.<br>Sous-espace $\mathbb{K}_n[X]$ de $\mathbb{K}[X]$. |
+| Intersection d'une famille de sous-espaces vectoriels. | |
+| Sous-espace vectoriel engendré par une famille finie de vecteurs. | Notation $\mathrm{Vect}(x_i)_{i\in I}$.<br>Tout sous-espace vectoriel contenant les $x_i$ contient $\mathrm{Vect}(x_i)_{i\in I}$. |
+| **c) Familles finies de vecteurs** | |
+| Famille génératrice. | |
+| Famille libre, liée. | Ajout d'un vecteur à une famille libre.<br>Liberté d'une famille de polynômes à degrés distincts. |
+| Base, coordonnées. | Bases canoniques de $\mathbb{K}^n$, $\mathcal{M}_{n,p}(\mathbb{K})$, $\mathbb{K}_n[X]$.<br>Bases de polynômes à degrés échelonnés dans $\mathbb{K}_n[X]$. |
+| **d) Somme de deux sous-espaces** | |
+| Somme de deux sous-espaces. | |
+| Somme directe de deux sous-espaces. Caractérisation par l'intersection. | La somme $F + G$ est directe si la décomposition de tout vecteur de $F + G$ comme somme d'un élément de $F$ et d'un élément de $G$ est unique. |
+| Sous-espaces supplémentaires. | On incite les étudiants à se représenter des espaces supplémentaires par une figure en dimension 2 et 3. |
 
 ## B - Espaces de dimension finie
 
-[tbl-26.md](tbl-26.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Existence de bases** | |
+| Un espace vectoriel est dit de dimension finie s'il possède une famille génératrice finie. | |
+| Si $(x_i)_{1\leq i\leq n}$ engendre $E$ et si $(x_i)_{i\in I}$ est libre pour une certaine partie $I$ de $\{1, \ldots, n\}$, alors il existe une partie $J$ de $\{1, \ldots, n\}$ contenant $I$ pour laquelle $(x_j)_{j\in J}$ est une base de $E$. | Existence de bases en dimension finie.<br>Théorèmes de la base extraite (de toute famille génératrice on peut extraire une base), de la base incomplète (toute famille libre peut être complétée en une base). |
+| **b) Dimension d'un espace de dimension finie** | |
+| Dans un espace engendré par $n$ vecteurs, toute famille de $n+1$ vecteurs est liée. | |
+| Dimension d'un espace de dimension finie. | Dimension de $\mathbb{K}^n$, de $\mathbb{K}_n[X]$, de $\mathcal{M}_{n,p}(\mathbb{K})$.<br>Dimension de l'espace des solutions d'une équation différentielle linéaire homogène d'ordre 1, de l'espace des solutions d'une équation différentielle linéaire homogène d'ordre 2 à coefficients constants, de l'espace des suites vérifiant une relation de récurrence linéaire homogène d'ordre 2 à coefficients constants. |
+| Dans un espace de dimension $n$, caractérisation des bases comme familles libres ou génératrices de $n$ vecteurs. | |
+| Rang d'une famille finie de vecteurs. | Notation $\mathrm{rg}(x_1, \ldots, x_n)$. |
+| **c) Sous-espaces et dimension** | |
+| Dimension d'un sous-espace d'un espace de dimension finie, cas d'égalité. | |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr
@@ -1050,7 +1242,29 @@ Base adaptée à un sous-espace, à une décomposition en somme directe de deux 
 
 C - Applications linéaires
 
-[tbl-27.md](tbl-27.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Généralités** | |
+| Application linéaire. | |
+| Opérations sur les applications linéaires : combinaison linéaire, composition. Isomorphisme, réciproque. | Espace vectoriel $\mathcal{L}(E, F)$ des applications linéaires de $E$ dans $F$.<br>Bilinéarité de la composition. |
+| Image directe et image réciproque d'un sous-espace par une application linéaire. | |
+| Image d'une application linéaire. | Notation $\mathrm{Im}\, u$. |
+| Noyau d'une application linéaire. | Notation $\mathrm{Ker}\, u$. Caractérisation de l'injectivité. |
+| Si $(x_i)_{i\in I}$ est une famille finie génératrice de $E$ et si $u \in \mathcal{L}(E, F)$, alors $\mathrm{Im}\, u = \mathrm{Vect}(u(x_i))_{i\in I}$. | |
+| Application linéaire de rang fini. | Notation $\mathrm{rg}(u)$. |
+| Le rang de $v \circ u$ est majoré par $\min(\mathrm{rg}(u), \mathrm{rg}(v))$. Invariance du rang par composition par un isomorphisme. | |
+| **b) Endomorphismes** | |
+| Identité, homothéties. | Notations $\mathrm{id}_E$, $\mathrm{id}$. |
+| Opérations sur les endomorphismes : combinaison linéaire, composition. | Notation $u^k$ pour $u \in \mathcal{L}(E)$ et $k \in \mathbb{N}$. |
+| Projection ou projecteur, symétrie : définition géométrique, caractérisation par $p^2 = p$, par $s^2 = \mathrm{id}$. | On incite les étudiants à se représenter géométriquement ces notions par des figures en dimension 2 et 3. |
+| Automorphismes. Groupe linéaire. | Notation $GL(E)$. On vérifie les propriétés lui conférant une structure de groupe, mais la définition axiomatique des groupes est hors programme.<br>Notation $u^k$ pour $u \in GL(E)$ et $k \in \mathbb{Z}$. |
+| **c) Détermination d'une application linéaire lorsque $E$ est de dimension finie** | |
+| Si $(e_i)_{i\in I}$ est une base de $E$ de dimension finie et $(f_i)_{i\in I}$ une famille de vecteurs de $F$, alors il existe une unique application $u \in \mathcal{L}(E, F)$ telle que, pour tout $i \in I$, $u(e_i) = f_i$. | Caractérisation de l'injectivité, de la surjectivité, de la bijectivité de $u$. |
+| Espaces vectoriels isomorphes, caractérisation par la dimension. | |
+| Pour une application linéaire entre deux espaces de même dimension finie, équivalence entre injectivité, surjectivité et bijectivité. | |
+| Un endomorphisme d'un espace de dimension finie inversible à gauche ou à droite est inversible. | |
+| Dimension de $\mathcal{L}(E, F)$ si $E$ et $F$ sont de dimension finie. | La démonstration peut être traitée plus tard, à l'aide de la dimension de $\mathcal{M}_{n,p}(\mathbb{K})$. |
+| Si $E_1$ et $E_2$ sont des sous-espaces de $E$ tels que $E = E_1 \oplus E_2$, si $u_1 \in \mathcal{L}(E_1, F)$, $u_2 \in \mathcal{L}(E_2, F)$, il existe une unique application $u \in \mathcal{L}(E, F)$ coïncidant avec $u_1$ sur $E_1$ et avec $u_2$ sur $E_2$. | |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021 https://www.enseignementsup-recherche.gouv.fr
 
@@ -1140,11 +1354,31 @@ Mathématiques PCSI
 
 23/32
 
-[tbl-28.md](tbl-28.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Les opérations élémentaires sur les colonnes (resp. lignes) conservent l'image (resp. le noyau). Les opérations élémentaires conservent le rang. | Application : calcul du rang. |
+| Invariance du rang par transposition. | Ce résultat est admis. |
+| **c) Changements de bases** | |
+| Matrice de passage d'une base à une autre. | |
+| Inversibilité et inverse d'une matrice de passage. | |
+| Effet d'un changement de base sur la matrice d'un vecteur. | |
+| Effet d'un changement du couple de bases sur la matrice d'une application linéaire. | |
+| Effet d'un changement de base sur la matrice d'un endomorphisme. | Exemples de recherche d' une base dans laquelle la matrice d'un endomorphisme donné est simple. |
+| Matrices semblables. | Exemples de recherche d'une matrice simple semblable à une matrice donnée. |
+| **d) Systèmes linéaires** | |
+| Interprétation de l'ensemble des solutions d'un système homogène comme noyau d'une matrice. Rang d'un tel système, dimension de l'espace des solutions. | |
+| Le système $AX = B$ est compatible si et seulement si $B$ appartient à l'image de $A$. | |
+| Si $A$ est carrée et inversible, le système $AX = B$ possède une unique solution. | Dans ce cas, le système est dit de Cramer. |
 
 ## B - Déterminants
 
-[tbl-29.md](tbl-29.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Déterminant d'une famille de vecteurs dans une base** | |
+| Si $E$ est un $\mathbb{K}$-espace vectoriel de dimension $n$ et si $e$ est une base de $E$, il existe une unique application $\det_e : E^n \to \mathbb{K}$ linéaire par rapport à chaque variable, alternée, et vérifiant $\det_e(e) = 1$.<br>Si $f : E^n \to \mathbb{K}$ est linéaire par rapport à chaque variable, alternée, alors elle est un multiple de $\det_e$. | La démonstration de ce théorème et la notion générale de forme multilinéaire sont hors programme. |
+| En dimension 2 et 3, expression du déterminant dans une base en fonction des coordonnées. | Dans $\mathbb{R}^2$ (resp. $\mathbb{R}^3$), interprétation du déterminant dans la base canonique comme aire orientée (resp. volume orienté) d'un parallélogramme (resp. parallélépipède). |
+| Comparaison, si $e$ et $e'$ sont deux bases, de $\det_e$ et $\det_{e'}$. | |
+| La famille $(x_1, \ldots, x_n)$ est une base si et seulement si $\det_e(x_1, \ldots, x_n) \neq 0$. | |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 https://www.enseignementsup-recherche.gouv.fr
@@ -1158,7 +1392,18 @@ CAPACITÉS & COMMENTAIRES
 
 b) Déterminant d'un endomorphisme
 
-[tbl-30.md](tbl-30.md)
+| Déterminant d'un endomorphisme. | |
+| --- | --- |
+| Déterminant d'une composée. | Caractérisation des automorphismes. |
+| **c) Déterminant d'une matrice carrée** | |
+| Déterminant d'une matrice carrée. | Caractère $n$-linéaire alterné du déterminant par rapport aux colonnes. |
+| Déterminant d'un produit. | Relation $\det(\lambda A) = \lambda^n \det(A)$. |
+| Caractérisation des matrices inversibles. Déterminant de l'inverse. | |
+| Déterminant d'une transposée. | La démonstration est hors programme. |
+| **d) Calcul des déterminants** | |
+| Effet des opérations élémentaires. | |
+| Développement par rapport à une ligne ou une colonne. | La démonstration n'est pas exigible.<br>La comatrice est hors programme. |
+| Déterminant d'une matrice triangulaire. | |
 
 #### Intégration
 
@@ -1168,7 +1413,17 @@ Les méthodes de calcul approché d'intégrales donnent l'occasion de revenir su
 
 La construction de l'intégrale n'est pas un attendu du programme, mais les étudiants doivent avoir été sensibilisés à cette problématique.
 
-[tbl-31.md](tbl-31.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Fonctions en escalier** | |
+| Subdivision d'un segment, pas d'une subdivision.<br>Fonction en escalier.<br>Intégrale d'une fonction en escalier. | Les fonctions sont définies sur un segment et à valeurs dans $\mathbb{R}$. |
+| **b) Intégrale d'une fonction continue sur un segment** | |
+| Intégrale d'une fonction continue sur un segment à valeurs dans $\mathbb{R}$. | Interprétation géométrique de l'intégrale.<br>Notations $\int_{[a,b]} f$, $\int_a^b f$, $\int_a^b f(t)\,\mathrm{d}t$. |
+| Linéarité, positivité et croissance de l'intégrale. | |
+| Inégalité triangulaire intégrale : $\left\lvert \int_{[a,b]} f \right\rvert \leq \int_{[a,b]} \lvert f\rvert$. | |
+| Relation de Chasles. | Extension de la notation $\int_a^b f(t)\,\mathrm{d}t$ au cas où $b \leq a$. Propriétés correspondantes. |
+| Si $f$ est continue, à valeurs dans $\mathbb{R}^+$ et si $\int_{[a,b]} f = 0$, alors $f = 0$. | |
+| Intégrale d'une fonction paire ou impaire sur un segment centré en 0. Intégrale d'une fonction périodique sur un intervalle de période. | Valeur moyenne d'une fonction continue sur un segment. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 
@@ -1263,7 +1518,9 @@ CAPACITÉS & COMMENTAIRES
 
 b) Listes et combinaisons
 
-[tbl-32.md](tbl-32.md)
+| Nombre de $p$-listes (ou $p$-uplets) d'éléments distincts d'un ensemble de cardinal $n$, nombre de permutations d'un ensemble de cardinal $n$. |
+| --- |
+| Nombre de parties à $p$ éléments (ou $p$-combinaisons) d'un ensemble de cardinal $n$. |
 
 Nombre d'applications injectives d'un ensemble de cardinal p dans un ensemble de cardinal n.
 
@@ -1279,7 +1536,22 @@ Les exemples et activités proposés sont de nature plus conceptuelle qu'au lyc�
 
 A - Probabilités sur un univers fini, variables aléatoires et lois
 
-[tbl-33.md](tbl-33.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Univers, événements, variables aléatoires** | |
+| Lien entre vocabulaire ensembliste et vocabulaire des probabilités. | On se limite au cas d'un univers fini.<br>Événement élémentaire (singleton), système complet d'événements, événements disjoints (ou incompatibles). |
+| Une variable aléatoire $X$ est une application définie sur l'univers $\Omega$ à valeurs dans un ensemble $E$. | Notations $\{X \in A\}$ et $(X \in A)$. |
+| **b) Espaces probabilisés finis** | |
+| Probabilité sur un univers fini. | Espace probabilisé fini $(\Omega, P)$.<br>Notations $P(X \in A)$, $P(X = x)$ et $P(X \leq x)$. |
+| Une distribution de probabilités sur un ensemble $E$ est une famille d'éléments de $\mathbb{R}^+$ indexée par $E$ et de somme 1. | Une probabilité $P$ sur $\Omega$ est déterminée par la distribution de probabilités $(P(\{\omega\}))_{\omega\in\Omega}$. |
+| Probabilité uniforme. | |
+| Probabilité de la réunion ou de la différence de deux événements, de l'événement contraire. Croissance. | La formule du crible est hors programme. |
+| **c) Probabilités conditionnelles** | |
+| Si $P(B) > 0$, la probabilité conditionnelle de $A$ sachant $B$ est définie par la relation $P(A \mid B) = P_B(A) = \frac{P(A \cap B)}{P(B)}$. | |
+| L'application $P_B$ est une probabilité. | |
+| Formules des probabilités composées, des probabilités totales, de Bayes. | Par convention, $P(A \mid B)P(B) = 0$ lorsque $P(B) = 0$. |
+| **d) Loi d'une variable aléatoire** | |
+| Loi $P_X$ d'une variable aléatoire $X$ à valeurs dans $E$. | La probabilité $P_X$ est déterminée par la distribution de probabilités $(P(X = x))_{x\in E}$.<br>On note $X \sim Y$ la relation $P_X = P_Y$. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 
@@ -1289,11 +1561,35 @@ Mathématiques PCSI
 
 27/32
 
-[tbl-34.md](tbl-34.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Variable aléatoire $f(X)$. | Si $X \sim Y$ alors $f(X) \sim f(Y)$. |
+| Variable uniforme sur un ensemble fini non vide $E$. | Notation $X \sim \mathcal{U}(E)$. |
+| Variable de Bernoulli de paramètre $p \in [0, 1]$. | Notation $X \sim \mathcal{B}(p)$.<br>Interprétation comme succès d'une expérience. |
+| Variable binomiale de paramètres $n \in \mathbb{N}^*$ et $p \in [0, 1]$. | Notation $X \sim \mathcal{B}(n, p)$. |
+| Loi conditionnelle d'une variable aléatoire $X$ sachant un événement $A$. | |
+| Couple de variables aléatoires. Loi conjointe, lois marginales. | Un couple de variables aléatoires est une variable aléatoire à valeurs dans un produit.<br>Notation $P(X = x, Y = y)$.<br>Extension aux $n$-uplets de variables aléatoires. |
+| **e) Événements indépendants** | |
+| Les événements $A$ et $B$ sont indépendants si $P(A \cap B) = P(A)P(B)$. | Si $P(B) > 0$, l'indépendance de $A$ et $B$ s'écrit $P(A \mid B) = P(A)$. |
+| Famille finie d'événements indépendants. | L'indépendance deux à deux n'implique pas l'indépendance. |
+| Si $A$ et $B$ sont indépendants, $A$ et $\overline{B}$ le sont aussi. | Extension au cas de $n$ événements. |
+| **f) Variables aléatoires indépendantes** | |
+| Les variables aléatoires $X$ et $Y$ définies sur l'univers $\Omega$ sont indépendantes si pour tout $A \in \mathcal{P}(X(\Omega))$ et tout $B \in \mathcal{P}(Y(\Omega))$, les événements $(X \in A)$ et $(Y \in B)$ sont indépendants. | Notation $X \perp\!\!\!\perp Y$. Cette condition équivaut au fait que la distribution de probabilités de $(X, Y)$ est donnée par $P((X, Y) = (x, y)) = P(X = x)P(Y = y)$. |
+| Extension aux $n$-uplets de variables aléatoires. | Modélisation de $n$ expériences aléatoires indépendantes par une suite finie $(X_i)_{1\leq i\leq n}$ de variables aléatoires indépendantes. |
+| Si $X_1, \ldots, X_n$ sont indépendantes de loi $\mathcal{B}(p)$, alors $X_1 + \cdots + X_n$ suit la loi $\mathcal{B}(n, p)$. | Interprétation : nombre de succès lors de la répétition de $n$ expériences indépendantes ayant chacune la probabilité $p$ de succès. |
+| Si les variables aléatoires $X$ et $Y$ sont indépendantes, alors $f(X)$ et $g(Y)$ sont indépendantes. | |
+| Lemme des coalitions : si les variables aléatoires $X_1, \ldots, X_n$ sont indépendantes, alors $f(X_1, \ldots, X_m)$ et $g(X_{m+1}, \ldots, X_n)$ le sont aussi. | La démonstration est hors programme.<br>Extension au cas de plus de deux coalitions. |
 
 B - Espérance et variance
 
-[tbl-35.md](tbl-35.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Espérance d'une variable aléatoire réelle ou complexe** | |
+| Espérance $\mathrm{E}(X) = \sum_{x\in X(\Omega)} xP(X = x)$ d'une variable aléatoire $X$. | L'espérance est un indicateur de position.<br>Formule $\mathrm{E}(X) = \sum_{\omega\in\Omega} X(\omega)P(\{\omega\})$.<br>Variable aléatoire centrée. |
+| Linéarité, positivité, croissance, inégalité triangulaire. | |
+| Espérance d'une variable constante, de Bernoulli, binomiale. | Exemple : $\mathrm{E}(\mathbb{1}_A) = P(A)$. |
+| Formule de transfert : $\mathrm{E}(f(X)) = \sum_{x\in X(\Omega)} f(x)P(X = x)$. | On souligne que la formule de transfert s'applique en particulier aux couples et aux $n$-uplets. |
+| Si $X$ et $Y$ sont indépendantes, alors $\mathrm{E}(XY) = \mathrm{E}(X)\mathrm{E}(Y)$. | Extension au cas de $n$ variables aléatoires indépendantes. |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
 
@@ -1309,7 +1605,17 @@ CAPACITÉS & COMMENTAIRES
 
 b) Variance d'une variable aléatoire réelle, écart type et covariance
 
-[tbl-36.md](tbl-36.md)
+| Variance et écart type d'une variable aléatoire réelle. | Variance et écart type sont des indicateurs de dispersion.<br>Variable aléatoire réduite. |
+| --- | --- |
+| Relation $\mathrm{V}(aX + b) = a^2\mathrm{V}(X)$. | Si $\sigma(X) > 0$, la variable $\frac{X - \mathrm{E}(X)}{\sigma(X)}$ est centrée réduite. |
+| Relation $\mathrm{V}(X) = \mathrm{E}(X^2) - \mathrm{E}(X)^2$. | |
+| Variance d'une variable de Bernoulli, d'une variable binomiale. | |
+| Covariance de deux variables aléatoires. | Deux variables aléatoires dont la covariance est nulle sont dites décorrélées. |
+| Relation $\mathrm{Cov}(X, Y) = \mathrm{E}(XY) - \mathrm{E}(X)\mathrm{E}(Y)$, cas de deux variables indépendantes. | |
+| Variance d'une somme, cas de variables décorrélées. | On retrouve la variance d'une variable binomiale. |
+| **c) Inégalités probabilistes** | |
+| Inégalité de Markov. | Application à l'obtention d'inégalités de concentration. |
+| Inégalité de Bienaymé-Tchebychev. | Application à une moyenne de variables indépendantes de même loi, interprétation fréquentiste. |
 
 ### Espaces préhilbertiens réels
 
@@ -1317,7 +1623,24 @@ La notion de produit scalaire a été étudiée d'un point de vue élémentaire 
 
 Les familles de polynômes orthogonaux donnent des illustrations pertinentes des notions abordées dans cette section.
 
-[tbl-37.md](tbl-37.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Produit scalaire** | |
+| Produit scalaire. | Notations $\langle x, y\rangle$, $(x \mid y)$, $x \cdot y$. |
+| Espace préhilbertien, espace euclidien. | |
+| Produit scalaire canonique sur $\mathbb{R}^n$. | Expression $X^\top Y$. |
+| Produit scalaire $\langle f, g\rangle = \int_a^b fg$ sur $\mathcal{C}([a, b], \mathbb{R})$. | Exemples de produits scalaires intégraux sur $\mathbb{R}[X]$ et $\mathcal{C}([a, b], \mathbb{R})$. |
+| **b) Norme associée à un produit scalaire** | |
+| Norme associée à un produit scalaire, distance. | |
+| Inégalité de Cauchy-Schwarz, cas d'égalité. | Exemples : sommes finies, intégrales. |
+| Inégalité triangulaire, cas d'égalité. | |
+| Identité remarquable $\Vert x + y\Vert^2 = \Vert x\Vert^2 + \Vert y\Vert^2 + 2\langle x, y\rangle$. | Formule de polarisation associée. |
+| **c) Orthogonalité** | |
+| Vecteurs orthogonaux, orthogonal d'une partie. | Notation $X^\perp$.<br>L'orthogonal d'une partie est un sous-espace. |
+| Famille orthogonale, orthonormée (ou orthonormale). | |
+| Toute famille orthogonale de vecteurs non nuls est libre. | |
+| Théorème de Pythagore. | |
+| Algorithme d'orthonormalisation de Gram-Schmidt. | |
 
 © Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021 https://www.enseignementsup-recherche.gouv.fr
 

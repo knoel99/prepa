@@ -3,7 +3,44 @@ Programme de mathématiques
 
 ## Table des matières
 
-[tbl-0.md](tbl-0.md)
+| **Objectifs de formation** | **2** |
+| --- | --- |
+| Compétences développées | 2 |
+| Description et prise en compte des compétences | 2 |
+| Unité de la formation scientifique | 3 |
+| Architecture et contenu du programme | 4 |
+| Organisation du texte | 4 |
+| **Usage de la liberté pédagogique** | **5** |
+| **PROGRAMME** | **6** |
+| Vocabulaire ensembliste et méthodes de raisonnement | 6 |
+| Pratique calculatoire | 8 |
+| Nombres complexes | 10 |
+| Étude globale d'une fonction d'une variable réelle à valeurs réelles | 11 |
+| Géométrie élémentaire du plan | 13 |
+| Géométrie élémentaire de l'espace | 14 |
+| Équations différentielles linéaires | 15 |
+| Systèmes linéaires | 16 |
+| Nombres réels et suites numériques | 17 |
+| Limites, continuité et dérivabilité | 19 |
+| A - Limites et continuité | 19 |
+| B - Dérivabilité | 20 |
+| Intégration sur un segment | 22 |
+| Développements limités | 23 |
+| Polynômes | 24 |
+| Calcul matriciel | 25 |
+| Espace vectoriel $\mathbb{R}^n$ et applications linéaires | 26 |
+| A - Espace vectoriel $\mathbb{R}^n$ | 26 |
+| B - Dimension de $\mathbb{R}^n$ et de ses sous-espaces vectoriels | 27 |
+| C - Applications linéaires de $\mathbb{R}^p$ dans $\mathbb{R}^n$ et représentations matricielles | 27 |
+| Déterminants | 28 |
+| Réduction d'endomorphismes | 29 |
+| Intégration d'une fonction continue sur un intervalle | 30 |
+| Séries numériques | 31 |
+| Séries de Fourier | 32 |
+| **Probabilités** | **33** |
+| Probabilités sur un univers fini | 33 |
+| Variables aléatoires réelles sur un univers fini | 34 |
+| Couples de Variables aléatoires réelles sur un univers fini | 35 |
 
 © Ministère de l'éducation nationale, de l'enseignement supérieur et de la recherche, 2015
 http://www.enseignementsup-recherche.gouv.fr
@@ -145,7 +182,21 @@ ATS Métiers de la chimie
 
 Ce chapitre regroupe les différents points de vocabulaire, notations et raisonnements nécessaires aux étudiants pour la conception et la rédaction efficace d'une démonstration mathématique. Ces notions sont introduites progressivement et trouvent naturellement leur place dans les autres chapitres, en vue d'être acquises en cours d'année. Toute étude systématique de la logique ou de la théorie des ensembles est hors programme. Plusieurs groupes classiques étant rencontrés dans le cadre du programme, la terminologie associée peut être utilisée, mais aucune connaissance théorique n'est exigible.
 
-[tbl-1.md](tbl-1.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Ensembles** | |
+| *Cette partie a entre autres des applications aux probabilités. On se limite à une approche naïve. Aucun développement n'est fait sur la théorie des ensembles.* | |
+| Appartenance, inclusion. | Démontrer une égalité, une inclusion de deux ensembles. |
+| Sous-ensemble (ou partie) de $E$. Ensemble vide. | |
+| Opérations sur les parties d'un ensemble : réunion, intersection, complémentaire. | Maîtriser le lien entre connecteurs logiques et opérations ensemblistes.<br>Notations $\complement_E A$, $\overline{A}$, $E \setminus A$. |
+| Produit cartésien de deux ensembles, d'un nombre fini d'ensembles.<br>Ensemble des parties d'un ensemble. | Un élément de $E^p$ est appelé $p$-liste ou $p$-uplet d'éléments de $E$. |
+| **b) Rudiments de logique** | |
+| Quantificateurs. | Passer du langage naturel au langage formalisé en utilisant les quantificateurs.<br>Formuler une négation.<br>Les étudiants doivent savoir employer les quantificateurs pour formuler de façon précise certains énoncés et leur négation. En revanche, l'emploi des quantificateurs en guise d'abréviations est exclu. |
+| Connecteurs logiques : disjonction (ou), conjonction (et), implication, équivalence. | Passer du langage naturel au langage formalisé en utilisant des connecteurs. Formuler une négation. |
+| **c) Méthodes de raisonnement** | |
+| Raisonnement par contraposition. | Écrire la contraposée d'une assertion. |
+| Raisonnement par l'absurde. | Mener un raisonnement par l'absurde. |
+| Raisonnement par récurrence<br>Principe d'analyse/synthèse. | On se limitera aux récurrences simples<br>Distinguer condition nécessaire et condition suffisante.<br>L'objectif est de donner une méthode de résolution détaillée pour les exemples du programme nécessitant ce type de raisonnement. On se limite à des exemples simples. Le raisonnement par analyse-synthèse est l'occasion de préciser les notions de condition nécessaire et de condition suffisante. |
 
 © Ministère de l'éducation nationale, de l'enseignement supérieur et de la recherche, 2015
 http://www.enseignementsup-recherche.gouv.fr
@@ -199,7 +250,13 @@ Les objectifs de formation sont les suivants :
 - le calcul de limites, de dérivées et de primitives ;
 - l'utilisation des notations techniques fondamentales du calcul algébrique.
 
-[tbl-2.md](tbl-2.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Inégalités dans $\mathbb{R}$** | |
+| Inégalités larges, inégalités strictes, intervalles de $\mathbb{R}$. | |
+| Compatibilité avec les opérations. | Dresser un tableau de signe.<br>Résoudre des inéquations.<br>Interpréter graphiquement une inéquation du type $f(x) \leqslant \lambda$.<br>L'objectif est une maîtrise de la manipulation élémentaire des inégalités. |
+| Valeur absolue, inégalité triangulaire. | Interpréter sur la droite réelle des inégalités du type $\lvert x - a \rvert \leqslant b$. |
+| Majoration, minoration et encadrement de sommes, de produits et de quotients. | |
 
 ### b) Équations, inéquations polynomiales et trigonométriques
 
@@ -396,7 +453,24 @@ ATS Métiers de la chimie
 
 Ce chapitre est naturellement à relier aux disciplines scientifiques et technologiques.
 
-[tbl-3.md](tbl-3.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Généralités sur les fonctions d'une variable réelle à valeurs dans $\mathbb{R}$** | |
+| Représentation graphique d'une fonction. | Représenter graphiquement une fonction donnée par son expression. |
+| Reconnaître une bijection à partir d'une représentation graphique | |
+| Fonctions paires, impaires, périodiques. | Interpréter géométriquement ces propriétés. |
+| Somme, produit, composée.<br>Monotonie. | |
+| Fonctions majorées, minorées, bornées. | Interpréter géométriquement ces propriétés.<br>Une fonction $f$ est bornée si et seulement si $\lvert f \rvert$ est majorée. |
+| Extremum, extremum local. | |
+| **b) Dérivation** | |
+| Équation de la tangente en un point. | Interpréter géométriquement la dérivée d'une fonction en un point. |
+| Application à l'étude des variations d'une fonction. | Dresser le tableau de variation d'une fonction.<br>À ce stade, un tableau de variation clairement présenté, accompagné de la détermination du signe de la dérivée et des valeurs ou limites aux bornes, vaut justification de bijectivité. |
+| Fonction réciproque. | Tracer le graphe d'une fonction réciproque.<br>Calculer la dérivée d'une fonction réciproque.<br>La dérivée de la réciproque est obtenue géométriquement à l'aide de la symétrie des tangentes. |
+| **c) Étude d'une fonction** | |
+| Plan d'étude d'une fonction. | Déterminer le domaine de définition d'une fonction<br>Déterminer les symétries et les périodicités afin de réduire l'ensemble d'étude d'une fonction.<br>Déterminer les variations et les limites d'une fonction.<br>Déterminer les extremums éventuels d'une fonction.<br>Tracer le graphe d'une fonction.<br>Obtenir des inégalités grâce à une étude de fonction.<br>Les asymptotes ainsi que la position des tangentes par rapport à la courbe seront traitées ultérieurement comme des applications des développements limités. |
+| **d) Fonctions usuelles** | |
+| Valeur absolue. | Représenter graphiquement la fonction. |
+| Étude des fonctions exponentielle, logarithme népérien, puissances. | Déterminer la dérivée, les variations et le graphe de ces fonctions.<br>Les fonctions puissances sont définies sur $\mathbb{R}_+^*$ et prolongées en 0 le cas échéant. Seules les fonctions puissances entières sont en outre définies sur $\mathbb{R}_-^*$. Relations $(xy)^\alpha = x^\alpha y^\alpha$, $x^{\alpha+\beta} = x^\alpha x^\beta$, $(x^\alpha)^\beta = x^{\alpha\beta}$. |
 
 © Ministère de l'éducation nationale, de l'enseignement supérieur et de la recherche, 2015
 http://www.enseignementsup-recherche.gouv.fr
@@ -426,7 +500,18 @@ ATS Métiers de la chimie
 
 Les étudiants connaissent le plan géométrique euclidien en tant qu'ensemble de points, la façon d'associer à deux points A et B le vecteur AB, ainsi que les propriétés opératoires usuelles. Il convient d'observer que tout vecteur s'exprime comme combinaison linéaire de deux vecteurs indépendants, c'est-à-dire non colinéaires. Dans le plan, les notions suivantes sont supposées connues : calcul vectoriel, distance euclidienne, orthogonalité, repère orthonormal, angles. La donnée d'un repère orthonormal identifie le plan à R² ou à C. La géométrie joue un rôle essentiel en mathématiques et dans les disciplines scientifiques et technologiques ; elle est au cœur des compétences de modélisation et de représentation. Ce chapitre doit être traité en liaison avec les autres disciplines. Il a d'autre part aussi la vocation d'introduire aux espaces vectoriels.
 
-[tbl-4.md](tbl-4.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Repérage dans le plan** | |
+| Repère orthonormal (ou orthonormé).<br>Coordonnées cartésiennes | Maîtriser le lien entre la géométrie pure et la géométrie repérée.<br>Les coordonnées polaires seront vues en cours de physique.<br>On peut, à cette occasion, introduire le vocabulaire relatif à l'algèbre linéaire : famille libre, famille liée, vecteurs linéairement indépendants, vecteurs colinéaires. |
+| **b) Produit scalaire** | |
+| Définition géométrique : si $\vec{u}$ et $\vec{v}$ sont non nuls alors $\vec{u} \cdot \vec{v} = \Vert \vec{u} \Vert \Vert \vec{v} \Vert \cos(\vec{u}, \vec{v})$ et $\vec{u} \cdot \vec{v} = 0$ sinon. | Interpréter le produit scalaire en termes de projection orthogonale. |
+| Bilinéarité, symétrie. | Exprimer le produit scalaire dans une base orthonormale.<br>Caractériser l'orthogonalité de deux vecteurs.<br>Déterminer une mesure d'un angle non orienté.<br>⇆ P et GP : travail d'une force en mécanique, flux en mécanique des fluides et en diffusion. |
+| **c) Déterminant dans une base orthonormée directe** | |
+| Définition géométrique : si $\vec{u}$ et $\vec{v}$ sont non nuls alors $[\vec{u}, \vec{v}] = \Vert \vec{u} \Vert \Vert \vec{v} \Vert \sin(\vec{u}, \vec{v})$ et $[\vec{u}, \vec{v}] = 0$ sinon.<br>Bilinéarité, antisymétrie. | Interpréter un déterminant en termes d'aire orientée d'un parallélogramme.<br>Caractériser la colinéarité de deux vecteurs.<br>La notion d'orientation du plan est admise, ainsi que celle de base orthonormale directe.<br>Calculer le déterminant dans une base orthonormale directe. |
+| **d) Droites** | |
+| Définition, vecteur directeur, vecteur normal. | |
+| Équation cartésienne et système d'équations paramétriques. | Passer d'une représentation paramétrique à une représentation cartésienne et inversement.<br>Déterminer l'intersection de deux droites.<br>Exemples de calcul de projeté orthogonal d'un point sur une droite et de distance d'un point à une droite en exercice. |
 
 © Ministère de l'éducation nationale, de l'enseignement supérieur et de la recherche, 2015
 http://www.enseignementsup-recherche.gouv.fr
@@ -438,7 +523,15 @@ ATS Métiers de la chimie
 
 Dans ce chapitre, on adapte à l'espace les notions étudiées dans le chapitre de géométrie plane. L'étude de ce contenu mathématique nouveau s'appuie de façon essentielle sur le chapitre de géométrie plane et sur l'intuition géométrique développée dans les autres disciplines. Des notions telles que le repérage dans l'espace et le produit vectoriel doivent être abordées en concertation avec les professeurs des disciplines scientifiques et technologiques.
 
-[tbl-5.md](tbl-5.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Repérage dans l'espace** | |
+| Repère orthonormal (ou orthonormé) de l'espace ; coordonnées cartésiennes. | Maîtriser le lien entre la géométrie pure et la géométrie repérée.<br>On peut, à cette occasion, introduire le vocabulaire relatif à l'algèbre linéaire : famille libre, famille liée, vecteurs linéairement indépendants, vecteurs colinéaires, vecteurs coplanaires, combinaison linéaires de vecteurs. |
+| **b) Produit scalaire** | |
+| Définition géométrique.<br>Bilinéarité, symétrie. | Exprimer le produit scalaire dans une base orthonormale directe.<br>Démonstrations hors programme.<br>⇆ P et GP : travail d'une force en mécanique, flux en mécanique des fluides et en diffusion. |
+| **c) Plans et droites** | |
+| Différents modes de définition d'un plan : par un point et deux vecteurs non colinéaires, un point et un vecteur normal, trois points non alignés. | Déterminer une équation cartésienne ou un système d'équations paramétriques d'un plan. Passer d'une représentation à l'autre. |
+| Différents modes de définition d'une droite : par un point et un vecteur directeur, par deux points distincts, comme intersection de deux plans. | Déterminer un vecteur directeur d'une droite définie comme intersection de deux plans.<br>Déterminer un système d'équations cartésiennes ou un système d'équations paramétriques d'une droite.<br>Passer d'une représentation à l'autre.<br>Étudier les intersections.<br>Exemples de calcul de distance d'un point à un plan, distance d'un point à une droite et du projeté orthogonal d'un point sur une droite, sur un plan en exercice. |
 
 © Ministère de l'éducation nationale, de l'enseignement supérieur et de la recherche, 2015
 http://www.enseignementsup-recherche.gouv.fr
@@ -544,7 +637,28 @@ ATS Métiers de la chimie
 
 L'objectif est d'énoncer les propriétés fondamentales de la droite réelle, et de les appliquer à l'étude des suites, qui interviennent en mathématiques tant pour leur intérêt pratique (modélisation de phénomènes discrets) que théorique (approximations de nombres réels).
 
-[tbl-6.md](tbl-6.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Nombres réels** | |
+| Ensembles usuels de nombres : entiers relatifs, nombres décimaux, nombres rationnels. | Il s'agit de brefs rappels.<br>La construction de ces ensembles de nombres est hors programme. |
+| Droite réelle. | Faire le lien avec la géométrie.<br>La construction de $\mathbb{R}$ est hors programme. |
+| La relation d'ordre $\leqslant$ dans $\mathbb{R}$ : majorant, maximum, minorant, minimum. | |
+| Partie entière d'un nombre réel | Notation $\lfloor x \rfloor$. |
+| Approximations décimales d'un nombre réel. | Déterminer les valeurs décimales approchées à la précision $10^{-n}$ par défaut et par excès. |
+| **b) Généralités sur les suites réelles** | |
+| Modes de définition d'une suite. | Reconnaître une suite définie de façon explicite, implicite ou par récurrence. |
+| Opérations.<br>Monotonie, stricte monotonie. | |
+| Suites minorées, majorées, bornées. | Manipuler sur des exemples des majorations et minorations.<br>Une suite $(u_n)$ est bornée si et seulement si $(\lvert u_n \rvert)$ est majorée. |
+| Suites arithmétiques et suites géométriques. | |
+| **c) Limite d'une suite réelle** | |
+| Limite finie ou infinie d'une suite. | Prouver l'existence d'une limite $\ell$ en majorant $\lvert u_n - \ell \rvert$, notamment lorsque la suite vérifie une inégalité du type : $\lvert u_{n+1} - \ell \rvert \leqslant k \lvert u_n - \ell \rvert$.<br>Notation $u_n \to \ell$. |
+| Unicité de la limite. | Notation $\lim u_n$. |
+| Suite convergente, suite divergente.<br>Toute suite réelle convergente est bornée. | |
+| Opérations sur les limites de suites : somme, multiplication par un scalaire, produit, inverse. | Lever une indétermination. |
+| Cas des suites géométriques, arithmétiques.<br>Passage à la limite dans une inégalité. | |
+| **d) Théorèmes d'existence d'une limite** | |
+| Théorèmes de convergence par encadrement. | |
+| Divergence par comparaison : si $(u_n)$ tend vers $+\infty$ et si, pour tout $n$, on a $u_n \leqslant v_n$, alors $(v_n)$ tend vers $+\infty$. | Adapter cet énoncé aux suites tendant vers $-\infty$. |
 
 © Ministère de l'éducation nationale, de l'enseignement supérieur et de la recherche, 2015
 http://www.enseignementsup-recherche.gouv.fr
@@ -600,7 +714,24 @@ Dans un souci d'unification, on dit qu'une propriété portant sur une fonction 
 
 L'essentiel du paragraphe a) consiste à adapter au cadre continu les notions déjà abordées pour les suites. Le professeur a la liberté d'admettre certains résultats.
 
-[tbl-7.md](tbl-7.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Limite finie ou infinie en un point ou en $\pm\infty$** | |
+| Étant donné un point $a$ appartenant à $I$ ou extrémité de $I$, limite finie ou infinie d'une fonction en $a$. | La définition quantifiée n'est pas exigible. Notations $f(x) \underset{x \to a}{\longrightarrow} \ell$, $f(x) \underset{x \to \pm\infty}{\longrightarrow} \ell$. |
+| Unicité de la limite. | Notation $\lim\limits_{x \to a} f(x) = \ell$. |
+| Si $f$ admet une limite finie en $a$ alors $f$ est bornée au voisinage de $a$. | |
+| Limite à droite, limite à gauche. | Notations $\lim\limits_{\substack{x \to a \\ x > a}} f(x)$ ou $\lim\limits_{x \to a^+} f(x)$. |
+| Extension de la notion de limite en $a$ lorsque $f$ est définie sur $I \setminus \{a\}$. | |
+| Opérations sur les fonctions admettant une limite finie ou infinie en $a$. | Exploiter ces résultats sur des exemples.<br>Adaptation des énoncés relatifs aux suites. |
+| **b) Comparaison des fonctions** | |
+| Passage à la limite dans une inégalité. Théorème d'encadrement pour les fonctions. | |
+| Théorème de la limite monotone. | Démonstration non exigible. |
+| Relations de négligeabilité et d'équivalence. | Adapter au cas des fonctions les définitions et les résultats étudiés sur les suites. |
+| **c) Continuité en un point** | |
+| Continuité de $f$ en un point $a$ de $I$. | |
+| Continuité à droite et à gauche. | |
+| Prolongement par continuité en un point. | Pour $a$ n'appartenant pas à $I$, la fonction $f$ a une limite finie en $a$ si et seulement si elle se prolonge par continuité en $a$. |
+| Opérations sur les fonctions continues : somme, produit, quotient, composition. | Exploiter ces résultats sur des exemples. |
 
 © Ministère de l'éducation nationale, de l'enseignement supérieur et de la recherche, 2015
 http://www.enseignementsup-recherche.gouv.fr
@@ -724,7 +855,18 @@ ATS Métiers de la chimie
 
 L'objectif de ce chapitre est de consolider, d'approfondir et d'étendre la notion d'intégrale étudiée au lycée. La présentation de l'intégrale d'une fonction positive sur un segment s'appuie sur la notion d'aire, mais tout développement théorique sur ce sujet est hors programme.
 
-[tbl-8.md](tbl-8.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Intégrale d'une fonction continue sur un segment** | |
+| Intégrale $\int_{[a,b]} f$ d'une fonction $f$ continue sur un segment $[a, b]$ définie avec l'aire sous la courbe. | Interpréter géométriquement l'intégrale d'une fonction positive (aire sous la courbe).<br>Modéliser une situation physique par une intégration.<br>La construction est hors programme.<br>Notations $\int_a^b f(t)\,\mathrm{d}t$, $\int_a^b f$. |
+| Valeur moyenne.<br>Linéarité, positivité et croissance de l'intégrale. | |
+| Inégalité $\left\lvert \int_{[a,b]} f \right\rvert \leqslant \int_{[a,b]} \lvert f \rvert$. | Majorer et minorer une intégrale. |
+| Relation de Chasles. | Extension de la notation $\int_a^b f(t)\,\mathrm{d}t$ au cas où $b \leqslant a$.<br>⇆ I : méthode des rectangles, des trapèzes. |
+| **b) Calcul intégral** | |
+| Si $f$ est une fonction continue sur $I$ et si $x_0$ est un point de cet intervalle, alors $x \longmapsto \int_{x_0}^x f(t)\,\mathrm{d}t$ est l'unique primitive de $f$ sur $I$ s'annulant en $x_0$.<br>En particulier, toute fonction continue sur $I$ admet des primitives sur $I$. | Appliquer ce théorème sur des exemples.<br>Deux primitives d'une fonction continue sur l'intervalle $I$, diffèrent d'une constante. |
+| Calcul d'une intégrale au moyen d'une primitive. Pour $f$ de classe $\mathscr{C}^1$ : $\int_a^b f'(t)\,\mathrm{d}t = f(b) - f(a)$. | |
+| Intégration par parties.<br>Changement de variable : si $\varphi$ est de classe $\mathscr{C}^1$ sur $I$ et si $f$ est continue sur $\varphi(I)$, alors, pour tous $a$ et $b$ dans $I$, $\int_{\varphi(a)}^{\varphi(b)} f(x)\,\mathrm{d}x = \int_a^b f(\varphi(t))\varphi'(t)\,\mathrm{d}t$. | Appliquer ces techniques au calcul de primitives.<br>Tout excès de technicité est exclu. Les changements de variables seront donnés aux élèves. |
+| Primitives des fonctions usuelles. | Savoir reconnaître des primitives usuelles. |
 
 © Ministère de l'éducation nationale, de l'enseignement supérieur et de la recherche, 2015
 http://www.enseignementsup-recherche.gouv.fr
@@ -736,7 +878,17 @@ ATS Métiers de la chimie
 
 L'objectif est la maîtrise du calcul de développements limités simples. Le calcul de développements limités à un ordre élevé n'est pas un objectif du programme; il relève des outils logiciels.
 
-[tbl-9.md](tbl-9.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Généralités** | |
+| Si $f$ est définie sur l'intervalle $I$ et si $a$ est un point de $I$ ou une extrémité de $I$, développement limité d'ordre $n$ de $f$ au voisinage de $a$. | Interpréter un développement limité comme approximation d'une fonction.<br>Ramener un développement limité en 0 par translation.<br>Adaptation au cas où $f$ est définie sur $I \setminus \{a\}$. |
+| Unicité, troncature. | Développement limité en 0 d'une fonction paire ou impaire. |
+| Forme normalisée d'un développement limité : $f(a + h) \underset{h \to 0}{=} h^p \left(a_0 + a_1 h + \cdots + a_n h^n + o(h^n)\right)$ ou encore $f(x) \underset{x \to a}{=} (x - a)^p \left(a_0 + a_1(x - a) + \cdots + a_n(x - a)^n + o((x - a)^n)\right)$ avec $a_0 \neq 0$.<br>Équivalence $f(a + h) \underset{h \to 0}{\sim} a_0 h^p$ ; $f(x) \underset{x \to a}{\sim} a_0 (x - a)^p$. | Étudier le signe d'une fonction au voisinage d'un point à l'aide d'un développement limité. |
+| Opérations sur les développements limités : combinaison linéaire, produit. | Exploiter la forme normalisée pour prévoir l'ordre d'un développement limité. |
+| Composition, application au quotient. | Déterminer sur des exemples simples le développement limité d'une fonction composée.<br>Aucun résultat général sur ce point n'est exigible.<br>La division selon les puissances croissantes est hors programme. |
+| Intégration terme à terme d'un développement limité. | |
+| Formule de Taylor-Young : développement limité à l'ordre $n$ en un point $a$ de $I$ d'une application de classe $\mathscr{C}^n$ sur $I$. | Démonstration non exigible.<br>Aucune autre formule dite de Taylor n'est exigible.<br>Calculer le développement limité d'une application de classe $\mathscr{C}^n$ à partir de ses dérivées successives. |
+| Développements limités usuels. | Exploiter les développements limités usuels dans le cadre de calculs de développements limités simples.<br>Exploiter des outils logiciels pour des développements limités plus complexes.<br>Les étudiants doivent connaître les développements limités à tout ordre en 0 de $x \mapsto \frac{1}{1 - x}$, exp, sin, cos, $x \mapsto (1 + x)^\alpha$, $x \mapsto \ln(1 + x)$, ainsi que celui de tan à l'ordre 3. |
 
 ### b) Applications des développements limités
 
@@ -752,13 +904,29 @@ http://www.enseignementsup-recherche.gouv.fr
 ATS Métiers de la chimie
 23/36
 
-[tbl-10.md](tbl-10.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Étude locale d'une fonction. | Déterminer un prolongement par continuité, la dérivabilité en un point, la nature d'un extremum, une tangente et sa position relative locale par rapport à la courbe, grâce à un développement limité.<br>Déterminer les éventuelles asymptotes et leurs positions relatives locales.<br>Déterminer la position de la courbe d'une fonction dérivable en $a$ par rapport à sa tangente au point d'abscisse $a$.<br>Aucun résultat général n'est exigible. |
 
 ## Polynômes
 
 *L'objectif est d'étudier, par des méthodes élémentaires, les propriétés de base des polynômes, et de les exploiter pour la résolution de problèmes portant sur les équations algébriques et les fonctions numériques. Le programme se limite au cas où les coefficients sont réels.*
 
-[tbl-11.md](tbl-11.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Polynômes à une indéterminée** | |
+| Ensemble $\mathbb{R}[X]$ des polynômes à coefficients dans $\mathbb{R}$. | Aucune connaissance de la construction de $\mathbb{R}[X]$ n'est exigible.<br>Notation $a_0 + a_1 X + \cdots + a_n X^n$ ou $\sum_{p=0}^{n} a_p X^p$. |
+| Opérations : somme, produit et composée. | |
+| Degré d'un polynôme. Coefficient dominant, polynôme unitaire (ou normalisé). Degré d'une somme et d'un produit. | Le degré du polynôme nul vaut par convention $-\infty$.<br>Ensemble $\mathbb{R}_n[X]$ des polynômes de degré au plus $n$. |
+| Fonction polynomiale associée à un polynôme. | |
+| Divisibilité dans $\mathbb{R}[X]$ | |
+| **b) Racines** | |
+| Racine (ou zéro) d'un polynôme. | Déterminer les racines d'un polynôme.<br>Caractériser les racines par la divisibilité.<br>Savoir factoriser par $X - \alpha$ par une division euclidienne. |
+| Multiplicité d'une racine. | |
+| Majoration du nombre de racines d'un polynôme non nul par son degré. | |
+| Polynôme scindé sur $\mathbb{R}$, polynôme scindé à racines simples sur $\mathbb{R}$. | |
+| **c) Fractions rationnelles** | |
+| Définition d'une fraction de rationnelle comme quotient de deux polynômes | Calcul de la partie entière d'une fraction rationnelle par division euclidienne. |
 
 © Ministère de l'éducation nationale, de l'enseignement supérieur et de la recherche, 2015
 http://www.enseignementsup-recherche.gouv.fr
@@ -778,7 +946,19 @@ Calcul de la partie polaire en un pôle simple. Aucune connaissance n'est exigib
 
 Calcul matriciel
 
-[tbl-12.md](tbl-12.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Matrices : opérations et propriétés** | |
+| Ensemble des matrices à $n$ lignes et $p$ colonnes à coefficients dans $\mathbb{R}$. | Notation $\mathscr{M}_{n,p}(\mathbb{R})$. |
+| Matrices carrées, matrices triangulaires, matrices diagonales. | |
+| Somme de deux matrices. Multiplication par un scalaire. | Interpréter le produit $AX$ d'une matrice par une colonne comme une combinaison linéaire des colonnes de $A$. |
+| Produit de deux matrices. | Interpréter la $j$-ième colonne du produit $AB$ comme le produit de $A$ par la $j$-ième colonne de $B$.<br>Interpréter la $i$-ième ligne du produit $AB$ comme le produit de la $i$-ième ligne de $A$ par $B$. |
+| Formule du binôme. | Calculer les puissances de certaines matrices carrées. |
+| **b) Matrice inversible** | |
+| Matrice carrée inversible. Inverse.<br>On appelle groupe linéaire, noté $\mathrm{GL}_n(\mathbb{R})$, l'ensemble des matrices inversibles de taille $n$. | Caractériser l'inversibilité d'une matrice carrée $A$ par l'existence et l'unicité de la solution de tout système de la forme $AX = B$ où $X$ et $B$ sont deux matrices colonnes.<br>Caractériser l'inversibilité par le nombre de pivots.<br>Reconnaître une matrice inversible et calculer son inverse.<br>On admet que l'inversibilité à droite implique l'inversibilité à gauche et réciproquement.<br>Toute théorie générale des groupes est exclue.<br>La notion de comatrice est non exigible. |
+| Inverse du produit de matrices inversibles. | |
+| **c) Transposition** | |
+| Transposée d'une matrice. | Notation ${}^t A$. |
 
 © Ministère de l'éducation nationale, de l'enseignement supérieur et de la recherche, 2015 http://www.enseignementsup-recherche.gouv.fr
 
@@ -797,7 +977,20 @@ L'étude des applications linéaires suit naturellement celle des espaces vector
 
 # A - Espace vectoriel $\mathbb{R}^n$
 
-[tbl-13.md](tbl-13.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) $\mathbb{R}^n$ et ses sous-espaces vectoriels** | |
+| Espace vectoriel $\mathbb{R}^n$ sur $\mathbb{R}$. | On pourra citer les espaces vectoriels $\mathbb{K}[X]$ et $\mathscr{M}_{n,p}(\mathbb{K})$ en exemple. Seul $\mathbb{R}^n$ est exigible. |
+| Combinaisons linéaires d'un nombre fini de vecteurs. | Passer du registre géométrique au registre algébrique et inversement. |
+| Sous-espaces vectoriels de $\mathbb{R}^n$ : définition et caractérisation. Droites et plans vectoriels. | Identifier un ensemble comme un sous-espace vectoriel d'un espace vectoriel connu. |
+| L'ensemble des solutions d'un système linéaire homogène à $p$ inconnues et à coefficients dans $\mathbb{R}$ est un sous-espace vectoriel de $\mathbb{R}^p$. | |
+| Sous-espace engendré par une famille finie de vecteurs.<br>Intersection de sous-espaces vectoriels. | Notation $\mathrm{Vect}(u_1, \ldots, u_p)$.<br>Passer du registre géométrique au registre algébrique et inversement. |
+| **b) Familles finies de vecteurs** | |
+| Vecteurs colinéaires. | |
+| Famille libre, famille liée. | Déterminer si une famille donnée est libre ou liée. |
+| Famille génératrice d'un sous-espace vectoriel. | Déterminer si une famille est génératrice. |
+| Bases.<br>Base canonique de $\mathbb{R}^n$. | On pourra donner les bases canoniques de $\mathbb{K}_n[X]$ et $\mathscr{M}_{n,p}(\mathbb{K})$. Seule celle de $\mathbb{R}^n$ est exigible. |
+| Coordonnées dans une base. Matrice colonne des coordonnées d'un vecteur $x$ dans une base $\mathscr{B}$. | Déterminer les coordonnées d'un vecteur donné dans une base donnée.<br>Notation $\mathrm{Mat}_{\mathscr{B}}(x)$. |
 
 © Ministère de l'éducation nationale, de l'enseignement supérieur et de la recherche, 2015
 http://www.enseignementsup-recherche.gouv.fr
@@ -807,11 +1000,30 @@ ATS Métiers de la chimie
 
 # B - Dimension de $\mathbb{R}^n$ et de ses sous-espaces vectoriels
 
-[tbl-14.md](tbl-14.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Dimension finie** | |
+| Théorème de la base extraite : de toute famille génératrice d'un $\mathbb{R}$-espace vectoriel non nul, on peut extraire une base. | Exhiber une base d'un $\mathbb{R}$-espace vectoriel non nul de dimension finie.<br>Application à l'existence d'une base pour tout $\mathbb{R}$-espace vectoriel non nul de dimension finie. |
+| Théorème de la base incomplète : toute famille libre d'un $\mathbb{R}$-espace vectoriel de dimension finie peut être complétée en une base.<br>Dans un espace engendré par $n$ vecteurs, toute famille de $n + 1$ vecteurs est liée. | |
+| Dimension. | On convient que l'espace $\{0_E\}$ est de dimension nulle. |
+| Dimension de $\mathbb{R}^n$.<br>Si $E$ est de dimension $p$ et $\mathscr{F}$ une famille de $n$ vecteurs de $E$, alors $\mathscr{F}$ est une base de $E$ si et seulement si $\mathscr{F}$ est libre, si et seulement si $\mathscr{F}$ est génératrice. | |
+| **b) Sous-espaces d'un espace vectoriel de dimension finie** | |
+| Si $F$ est un sous-espace de $\mathbb{R}^n$, alors $F$ est de dimension finie et $\dim(F) \leqslant n$. De plus, $F = \mathbb{R}^n$ si et seulement si les deux dimensions sont égales. | Démontrer l'égalité de deux sous-espaces vectoriels à l'aide d'une inclusion et de l'égalité de leurs dimensions. |
 
 # C - Applications linéaires de $\mathbb{R}^p$ dans $\mathbb{R}^n$ et représentations matricielles
 
-[tbl-15.md](tbl-15.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Généralités** | |
+| Applications linéaires, endomorphismes, isomorphismes et automorphismes. | Notations $\mathscr{L}(\mathbb{R}^p, \mathbb{R}^n)$ et $\mathscr{L}(\mathbb{R}^n)$. |
+| Opérations sur les applications linéaires : combinaisons linéaires et composées.<br>Règles de calcul. | |
+| Réciproque d'un isomorphisme, composée d'isomorphismes. | Notation $\mathrm{GL}(\mathbb{R}^n)$ pour le groupe linéaire. |
+| Image directe d'un sous-espace vectoriel. | |
+| Image et noyau.<br>L'image par une application linéaire $u$ d'une famille génératrice de $\mathbb{R}^p$ est une famille génératrice de $\mathrm{Im}(u)$. | Déterminer une base de l'image, du noyau d'une application linéaire.<br>Notations $\mathrm{Im}(u)$, $\mathrm{Ker}(u)$. |
+| **b) Isomorphismes** | |
+| Une application linéaire de $\mathbb{R}^n$ dans $\mathbb{R}^n$ est bijective si et seulement si $\mathrm{Ker}(f) = \{0\}$ si et seulement si $\mathrm{Im}(f) = \mathbb{R}^n$. | |
+| **c) Modes de définition d'une application linéaire** | |
+| Une application linéaire est entièrement déterminée par l'image d'une base. | |
 
 © Ministère de l'éducation nationale, de l'enseignement supérieur et de la recherche, 2015
 http://www.enseignementsup-recherche.gouv.fr
@@ -903,13 +1115,26 @@ http://www.enseignementsup-recherche.gouv.fr
 ATS Métiers de la chimie
 28/36
 
-[tbl-16.md](tbl-16.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| Déterminant d'une matrice triangulaire.<br>Une matrice carrée est inversible si et seulement si son déterminant est non nul. | |
+| | Le déterminant vérifie les mêmes propriétés vis-à-vis des lignes que des colonnes. |
+| Développement par rapport à une colonne ou une ligne du déterminant d'une matrice. | Démonstration non exigible.<br>La notion de comatrice est non exigible. |
+| **c) Déterminant d'une famille de vecteurs, d'un endomorphisme** | |
+| Déterminant d'une famille de vecteurs dans une base. Caractérisation des bases.<br>Déterminant d'un endomorphisme. Caractérisation des automorphismes. | La formule de changement de bases pour un déterminant est hors programme.<br>Traduction sur les déterminants d'endomorphismes des propriétés vues sur les déterminants de matrices. |
 
 ## Réduction d'endomorphismes
 
 *Ce chapitre étudie la réduction des matrices et des endomorphismes d'un espace vectoriel de dimension finie. L'application des résultats de la réduction à la recherche des solutions d'une récurrence linéaire d'ordre 2 à coefficients constants crée un nouveau pont entre l'algèbre et l'analyse et anticipe l'étude des équations différentielles linéaires dont la résolution repose sur des outils similaires.*
 
-[tbl-17.md](tbl-17.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Éléments propres et polynôme caractéristique** | |
+| Valeur propre, vecteur propre, sous-espaces propre d'un endomorphisme. Spectre.<br>Une somme finie de sous-espaces propres associés à des valeurs propres distinctes est directe. | Interprétation en termes de droite stable.<br>Notation Sp. |
+| Polynôme caractéristique d'un endomorphisme.<br>Les racines du polynôme caractéristique sont les valeurs propres.<br>Ordre de multiplicité d'une valeur propre. Comparaison entre l'ordre de multiplicité d'une valeur propre et la dimension du sous-espace propre associé. | |
+| Éléments propres d'une matrice. | Extension des définitions et de ces résultats aux matrices. |
+| **b) Endomorphismes et matrices diagonalisables** | |
+| Un endomorphisme est dit diagonalisable s'il existe une base dans laquelle sa matrice est diagonale.<br>Un endomorphisme est diagonalisable si et seulement si la somme des dimensions de ses sous-espaces propres est égale à la dimension de $E$.<br>Un endomorphisme est diagonalisable si et seulement si son polynôme caractéristique est scindé et l'ordre de multiplicité de chaque valeur propre est égal à la dimension du sous-espace propre associé.<br>Un endomorphisme dont le polynôme caractéristique est scindé et dont toutes les valeurs propres sont simples est diagonalisable. | Interprétation : existence d'une base de vecteurs propres. |
 
 © Ministère de l'éducation nationale, de l'enseignement supérieur et de la recherche, 2015
 http://www.enseignementsup-recherche.gouv.fr
@@ -995,7 +1220,19 @@ CAPACITÉS & COMMENTAIRES
 
 L'étude des séries prolonge celle des suites et prépare celle des séries de Fourier. Elle permet de mettre en œuvre l'analyse asymptotique. L'objectif majeur est la maîtrise de la convergence absolue.
 
-[tbl-18.md](tbl-18.md)
+| Contenus | Capacités & commentaires |
+| --- | --- |
+| **a) Généralités** | |
+| Série à termes réels ; sommes partielles ; convergence ou divergence ; en cas de convergence, somme et restes. | La série est notée $\sum u_n$. En cas de convergence, sa somme est notée $\sum_{n=0}^{+\infty} u_n$. |
+| Linéarité de la somme. | |
+| Le terme général d'une série convergente tend vers 0. | Les étudiants doivent savoir prouver qu'une série diverge grossièrement en étudiant la limite du terme général. |
+| Une suite $(u_n)$ converge si et seulement si la série $\sum (u_{n+1} - u_n)$ converge.<br>Séries géométriques : sommes partielles, condition nécessaire et suffisante de convergence, valeur de la somme en cas de convergence.<br>Convergence et somme des séries dérivées $\sum_{n \geqslant 1} n q^{n-1}$ et $\sum_{n \geqslant 2} n(n-1) q^{n-2}$ | |
+| Convergence et somme de la série exponentielle $\sum_{n \geqslant 0} \frac{x^n}{n!}$. | Résultat admis. |
+| **b) Séries à termes positifs** | |
+| Une série à termes positifs converge si et seulement si la suite de ses sommes partielles est majorée.<br>Si $(u_n)$ et $(v_n)$ sont positives et si, pour tout $n$, $u_n \leqslant v_n$, alors la convergence de $\sum v_n$ implique celle de $\sum u_n$, et $\sum_{n=0}^{+\infty} u_n \leqslant \sum_{n=0}^{+\infty} v_n$<br>Si $(u_n)$ et $(v_n)$ sont positives et si $u_n \sim v_n$, alors la convergence de $\sum v_n$ est équivalente à celle de $\sum u_n$.<br>Si $(u_n)$ et $(v_n)$ sont positives et si $u_n = o(v_n)$, alors la convergence de $\sum v_n$ entraine celle de $\sum u_n$. | |
+| Comparaison à une série géométrique, règle de d'Alembert. | Toute autre règle de comparaison est hors programme. |
+| Théorème de comparaison séries-intégrales : si $f : [n_0, +\infty[ \to \mathbb{R}$ est une fonction continue, positive et décroissante, alors la série $\sum f(n)$ et l'intégrale $\int_{n_0}^{+\infty} f(t)\,\mathrm{d}t$ sont de même nature. | Sur des exemples simples, application à l'étude asymptotique de sommes partielles ou de restes. |
+| Séries de Riemann. | Les étudiants doivent savoir comparer une série à termes positifs à une série de Riemann. |
 
 © Ministère de l'éducation nationale, de l'enseignement supérieur et de la recherche, 2015
 http://www.enseignementsup-recherche.gouv.fr
