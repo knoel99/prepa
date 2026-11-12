@@ -42,18 +42,24 @@ const parcours = {
     await Promise.all([page.waitForURL(/\/epreuves\?q=maths/), champ.press("Enter")]);
     verifier("catalogue", "recherche sans JS → /epreuves?q=maths", page.url().includes("/epreuves?q=maths"), page.url());
     const fiches = await page.locator('a[href^="/epreuves/"]').count();
-    // Constat connu (features/catalogue.md, Gotchas) : sans JS, une famille repliée
-    // ne peut pas s'ouvrir et ses fiches restent inaccessibles.
+    // Sans JS, le bouton d'une famille ne peut rien ouvrir : les lignes repliées sont
+    // dans le HTML et une règle <noscript> les affiche (features/catalogue.md).
     verifier("catalogue", "sans JS, les fiches trouvées sont atteignables", fiches > 0, `${fiches} liens`);
     await page.screenshot({ path: join(preuves, "catalogue-sans-js.png"), fullPage: true });
     await ctx.close();
 
     const avecJs = await navigateur.newPage();
     await avecJs.goto(`${WEB}/epreuves?q=maths`, { waitUntil: "networkidle" });
-    const famille = avecJs.locator("button.catalogue__groupe-bouton").first();
+    // Les lignes repliées sont dans le DOM : seules les lignes visibles comptent.
+    const repliees = avecJs.locator("tr.catalogue__ligne--repliee");
+    const masquees = (await repliees.count()) > 0 && !(await repliees.first().isVisible());
+    verifier("catalogue", "avec JS, une famille repliée masque ses lignes", masquees, `${await repliees.count()} lignes repliées`);
+    const famille = avecJs.locator('button.catalogue__groupe-bouton[aria-expanded="false"]').first();
     await famille.click();
     await avecJs.locator('button.catalogue__groupe-bouton[aria-expanded="true"]').first().waitFor();
-    const ouvertes = await avecJs.locator('a[href^="/epreuves/"]:not([href*="?"])').count();
+    const ouvertes = await avecJs
+      .locator('tr.catalogue__ligne:visible a[href^="/epreuves/"]:not([href*="?"])')
+      .count();
     verifier("catalogue", "avec JS, familles dépliées → fiches listées", ouvertes > 0, `${ouvertes} liens`);
     await avecJs.screenshot({ path: join(preuves, "catalogue-avec-js.png"), fullPage: true });
     await avecJs.close();
