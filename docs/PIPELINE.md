@@ -203,6 +203,32 @@ se termine avant gunicorn. Il n'y a pas de cron, ni de fil dans le worker. La re
 aussi les corrigés présents en base et absents du seau. `publication-r2.yml` n'a pas
 la base : la présence est rattrapée par `make pipeline-r2` ou par le déploiement suivant.
 
+**Corrigés publiés sur R2 sans ligne en base.** `ingest_catalog` ne tourne que depuis le
+poste qui a la base de prod ; `publication-r2.yml` publie sans la base. Un corrigé publié par
+ce chemin (ex. les 8 corrigés de langues du 2026-11-12) n'a donc pas de ligne `GeneratedCopy`,
+et le rafraîchissement par ETag n'a rien à mettre à jour. `sync_catalog_from_r2` **crée** alors
+les lignes `corrige_brut` / `corrige_guide` de chaque clé `corriges/<slug>/{brut,guide}.md`
+qui n'en a pas (`creer_corriges_absents`, `catalog/sync_corriges.py`) :
+
+- `<slug>` est le slug source. Une épreuve commune (`ccinp_mp-mpi-pc-psi-tpc-tsi_anglais_2026`)
+  est rattachée à **chaque fiche par filière** (`ccinp_mp_…` … `ccinp_tsi_…`), comme
+  `ingest_catalog --fiches-par-filiere` ; aucune fiche composite n'est créée. Une fiche qui
+  manque est créée comme dans `sync_r2` : libellés du registre (`catalog/libelles_registre.py`),
+  sinon segments de la clé, alias X/X-ENS appliqués, URL officielles du manifeste ;
+- contenu relu sur R2, figures réécrites par `reecrire_figures` sous le slug source ;
+- `meta` : `epreuve` (libellés dont le slug recalculé redonne la clé, d'où un
+  rafraîchissement par ETag normal ensuite), `slug`, `slug_source`, `r2_etag`,
+  `figures: []`, `modele`, `origine: "sync_catalog_from_r2"`.
+
+R2 ne porte ni la méta ni la revue. Valeurs par défaut (`VALEURS_PAR_DEFAUT`) :
+`provider = "claude-code"` (le défaut d'`ingest_catalog`, et le provider de tous les corrigés
+publiés), `model` vide, `avec_rapport_jury` faux, `cout_usd` nul, **`analyse` vide** (pas de
+revue). Comme le provider est le même, un `ingest_catalog` ultérieur depuis le poste met à jour
+ces lignes (méta complète, revue) au lieu d'en ajouter. Une fiche qui a déjà une ligne de cette
+nature, quel que soit son provider, n'est pas touchée : la création est idempotente. Elle tourne
+aussi quand l'empreinte de l'inventaire n'a pas changé (passage rapide), sans relire R2.
+`--dry-run` liste « créer la fiche … » / « créer le corrigé … » sans rien lire ni écrire.
+
 ### Copies IA déjà publiées (`nettoyage-marque-r2.yml`)
 
 `gh workflow run nettoyage-marque-r2.yml -f branche=archive/donnees/corriges-sans-marque` lance
