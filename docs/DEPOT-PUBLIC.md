@@ -15,7 +15,7 @@ données peuvent en porter une copie plus ancienne) :
 | `rapatrier.py` | l'inverse, pour le Markdown, les figures et la liste des figures de la meta |
 | `README.md`, `CONTRIBUTING.md`, `LICENSE`, `LICENSE-CODE`, `.gitignore` | copiés tels quels à la racine du dépôt public |
 | `scripts/verifier.py` | contrôle de forme, sans dépendance, et refus des fichiers `revue*`/`rapport*`/`sujet*` |
-| `.github/workflows/verifier.yml` | CI du dépôt public : `verifier.py` sur chaque PR et sur `main` |
+| `.github/workflows/verifier.yml` | CI du dépôt public : `verifier.py` sur chaque PR et sur `master` (branche par défaut) |
 
 ## Correspondance des fichiers
 
@@ -53,7 +53,7 @@ git status --short | head                  # relire : ajouts, suppressions, PDF 
 
 # 3. Publier par PR
 git add -A && git commit -m "Corrigés : <nom de la branche de données>"
-git push -u origin donnees/<nom>           # puis PR vers main
+git push -u origin donnees/<nom>           # puis PR vers master
 ```
 
 Repartir d'une arborescence vide fait aussi disparaître les épreuves retirées. Si une PR de
@@ -72,7 +72,7 @@ Une correction acceptée y est donc reportée dans prepa, sur une branche de don
 2. **Récupérer la branche de la PR** (sans la fusionner encore) :
    ```bash
    cd ../corriges-concours && git fetch origin pull/<n>/head:pr-<n> && git switch pr-<n>
-   git diff --stat main...pr-<n>               # liste des slugs touchés
+   git diff --stat master...pr-<n>               # liste des slugs touchés
    ```
 3. **Dans prepa**, sur une nouvelle branche de données partie de la dernière version publiée
    (branche `donnees/…` en cours, ou tag `archive/donnees/…` le plus récent) :
@@ -97,5 +97,6 @@ Une correction acceptée y est donc reportée dans prepa, sur une branche de don
 ## Historique
 
 - 2026-11-12 : arborescence initiale, 148 épreuves de la session 2026, construite depuis
-  `donnees/corrections-2026-11-12` (tag `archive/donnees/corrections-2026-11-12`). Premier
-  commit sans l'historique de prepa.
+  `donnees/corrections-2026-11-12` (tag `archive/donnees/corrections-2026-11-12`), sans
+  l'historique de prepa, posée sur le commit initial de `master` créé par GitHub
+  (knoel99/corriges-concours#1), puis garde CI des fichiers interdits (#2).
