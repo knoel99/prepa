@@ -46,7 +46,7 @@ bash scripts/generer_corriges_2026.sh                  # les 12 épreuves X/X-EN
 bellecopie exporter-corriges --pdf                     # corrigés brut/guidé → .tex + .pdf (pandoc, lualatex ; make corriges-pdf)
 ```
 
-> **Tests** : `pytest` (extra `dev`, sympy via extra `capacite`) couvre les fonctions pures hors-ligne — grader déterministe, génération en mémoire, `llm/common` (retries, meta, mémoïsation PDF), composeur de niveaux. L'API Django se teste via `cd apps/api && python manage.py test` (SQLite, zéro réseau — la démo `seed_demo` sert de jeu de données e2e). La CI GitHub Actions est filtrée par chemins : `ci.yml` (Python) et `web.yml` (front) ne tournent que si leurs fichiers changent.
+> **Tests** : `pytest` (extra `dev`, sympy via extra `capacite`) couvre les fonctions pures hors-ligne — grader déterministe, génération en mémoire, `llm/common` (retries, meta, mémoïsation PDF), composeur de niveaux. L'API Django se teste via `cd apps/api && python manage.py test` (SQLite, zéro réseau — la démo `seed_demo` sert de jeu de données e2e). Vérification au-delà des tests : `.claude/skills/verify-site/` lance une instance isolée et la pilote avec Playwright (preuves sous `data/generated/verification/`) ; `.claude/skills/verify-formel-jetons/` vérifie les liens à usage unique sur tous les entrelacements (`tests/formel/`, rejeu Postgres `comptes.tests_jetons_concurrence`). Tests par propriétés : hypothesis (moteur) et fast-check (front). La CI GitHub Actions est filtrée par chemins : `ci.yml` (Python) et `web.yml` (front) ne tournent que si leurs fichiers changent.
 
 ## Architecture
 

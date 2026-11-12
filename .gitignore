@@ -225,6 +225,7 @@ __marimo__/
 # Énoncés / rapports / corrigés : droit d'auteur des banques -> hors dépôt public.
 /data/sources/annales/**/*.pdf
 /data/sources/annales/**/*.md
+/data/generated/verification/
 /data/generated/copies/*.md
 /data/generated/copies/*.pdf
 /data/generated/copies/*.tex

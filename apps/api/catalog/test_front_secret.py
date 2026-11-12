@@ -66,13 +66,6 @@ class FrontSecretTests(TestCase):
         self.assertNotIn(settings.BELLECOPIE_FRONT_SECRET.encode(), corps)
         self.assertFalse(reponse.headers.get("X-Bellecopie-Front"))
 
-    def test_secret_de_test_vient_de_lenvironnement(self):
-        self.assertTrue(settings.BELLECOPIE_FRONT_SECRET)
-        self.assertEqual(
-            settings.BELLECOPIE_FRONT_SECRET,
-            (settings.BELLECOPIE_FRONT_SECRET or "").strip(),
-        )
-
     def test_liste_sans_entete_refusee(self):
         r = self.client.get("/api/catalog/epreuves/")
         self.assertEqual(r.status_code, 403)

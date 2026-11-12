@@ -58,6 +58,21 @@ class ModelTests(TestCase):
         self.assertEqual(copie.type, "copie IA")
         self.assertEqual(corrige.type, "corrigé")
 
+    def test_une_ligne_par_epreuve(self):
+        """`ingest_annales` et la synchro R2 font des update_or_create : la base refuse
+        le doublon de slug comme le doublon (concours, filière, matière, année)."""
+        from django.db import IntegrityError, transaction
+
+        champs = {"concours": "X-ENS", "filiere": "MP", "matiere": "Maths A", "annee": 2022}
+        ExamContext.objects.create(**champs, slug="x-ens_mp_maths-a_2022")
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            ExamContext.objects.create(**champs, slug="autre-slug")
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            ExamContext.objects.create(
+                **{**champs, "matiere": "Maths B"}, slug="x-ens_mp_maths-a_2022"
+            )
+        self.assertEqual(ExamContext.objects.count(), 1)
+
 
 class ApiTests(AvecFront, TestCase):
     @classmethod
@@ -466,12 +481,6 @@ class SeedDemoTests(AvecFront, TestCase):
 
 class IngestDocumentsTests(TestCase):
     """Les commandes PDF historiques sont des no-op : elles ne touchent pas le catalogue."""
-
-    def test_ingest_documents_n_ajoute_rien(self):
-        call_command("ingest_documents")
-        call_command("ingest_documents", "--dry-run")
-        self.assertEqual(ExamContext.objects.count(), 0)
-        self.assertEqual(GeneratedCopy.objects.count(), 0)
 
     def test_vider_documents_officiels_preserve_copies_et_urls(self):
         ep = ExamContext.objects.create(

@@ -16,7 +16,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["ruff>=0.6", "pytest>=8.0"]
+dev = ["ruff>=0.6", "pytest>=8.0", "hypothesis>=6.100"]
 ocr = ["mistralai>=1.5", "pypdf>=4.0"]   # conversion PDF → MD (bellecopie.conversion)
 viz = ["matplotlib>=3.7"]                # figures de campagne (bellecopie.benchmark.graphiques)
 web = [                                  # site de consultation : apps/api/ (Django) sert le catalogue

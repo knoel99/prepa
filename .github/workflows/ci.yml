@@ -27,6 +27,17 @@ jobs:
   python:
     name: Moteur + API Django
     runs-on: ubuntu-latest
+    # Postgres sert au seul test de concurrence des jetons (SQLite sérialise les écritures).
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: bc
+          POSTGRES_PASSWORD: bc
+          POSTGRES_DB: bc
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
 
@@ -49,6 +60,12 @@ jobs:
       - name: Tests API Django
         working-directory: apps/api
         run: python manage.py test
+
+      - name: Concurrence des jetons (Postgres)
+        working-directory: apps/api
+        env:
+          DATABASE_URL: postgres://bc:bc@127.0.0.1:5432/bc
+        run: python manage.py test comptes.tests_jetons_concurrence
 
       - name: Vérification de la config de déploiement
         working-directory: apps/api

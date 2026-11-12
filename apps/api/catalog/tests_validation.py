@@ -155,3 +155,64 @@ class ValidationCorrigeTests(TestCase):
             HTTP_AUTHORIZATION="Bearer inutile",
         )
         self.assertEqual(reponse.status_code, 403)
+
+    def _valider(self, copie_id: int):
+        return self.client.post(
+            self._url(copie_id), {}, format="json", **self._entetes(self.verifie)
+        )
+
+    def test_corrige_d_une_autre_epreuve_introuvable(self):
+        autre = ExamContext.objects.create(
+            concours="X-ENS",
+            filiere="MP",
+            matiere="Maths B",
+            annee=2022,
+            slug="x-ens_mp_maths-b_2022",
+        )
+        ailleurs = GeneratedCopy.objects.create(
+            epreuve=autre, provider="opus", model="demo", contenu="#", avec_rapport_jury=True
+        )
+        # L'URL de SLUG ne valide pas le corrigé d'une autre fiche.
+        self.assertEqual(self._valider(ailleurs.pk).status_code, 404)
+        self.assertFalse(ValidationCorrige.objects.exists())
+
+    def test_corrige_non_publie_introuvable(self):
+        self.corrige.published = False
+        self.corrige.save(update_fields=["published"])
+        self.assertEqual(self._valider(self.corrige.pk).status_code, 404)
+        self.assertFalse(ValidationCorrige.objects.exists())
+
+    def test_compte_supprime_la_validation_reste_sans_nom(self):
+        self.assertEqual(self._valider(self.corrige.pk).status_code, 201)
+        self.verifie.delete()
+        ligne = ValidationCorrige.objects.get()
+        self.assertIsNone(ligne.validateur)
+        liste = self.client.get(self._url(), **self._entetes()).json()["copies"]
+        self.assertEqual([v["copie_id"] for v in liste], [self.corrige.pk])
+
+
+class ValidationActiveUniqueTests(TestCase):
+    """La base garantit une seule validation active par copie, même sans passer par la vue."""
+
+    def setUp(self):
+        epreuve = ExamContext.objects.create(
+            concours="X-ENS", filiere="MP", matiere="Maths A", annee=2022, slug=SLUG
+        )
+        self.copie = GeneratedCopy.objects.create(
+            epreuve=epreuve, provider="opus", model="demo", contenu="#", avec_rapport_jury=True
+        )
+
+    def test_deux_validations_actives_refusees(self):
+        from django.db import IntegrityError, transaction
+
+        ValidationCorrige.objects.create(copie=self.copie, validee_le=timezone.now())
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            ValidationCorrige.objects.create(copie=self.copie, validee_le=timezone.now())
+
+    def test_nouvelle_validation_apres_annulation(self):
+        maintenant = timezone.now()
+        ValidationCorrige.objects.create(
+            copie=self.copie, validee_le=maintenant, annulee_le=maintenant
+        )
+        ValidationCorrige.objects.create(copie=self.copie, validee_le=maintenant)
+        self.assertEqual(self.copie.validations.filter(annulee_le__isnull=True).count(), 1)

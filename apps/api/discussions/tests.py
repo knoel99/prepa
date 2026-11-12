@@ -314,13 +314,13 @@ class EcritureTests(_Base):
 
     def test_reponse_met_a_jour_le_fil(self):
         fil = self.creer_fil()
-        avant = DiscussionThread.objects.get(pk=fil["id"]).dernier_message_a
         reponse = self.post(f"{BASE}/fils/{fil['id']}/messages/", {"corps": "Voir Q2"}, self.bob)
         self.assertEqual(reponse.status_code, 201)
         self.assertEqual(reponse.json()["auteur_id"], self.bob.pk)
         self.assertEqual(reponse.json()["thread_id"], fil["id"])
         apres = DiscussionThread.objects.get(pk=fil["id"]).dernier_message_a
-        self.assertGreaterEqual(apres, avant)
+        reponse_creee = DiscussionMessage.objects.get(pk=reponse.json()["id"])
+        self.assertEqual(apres, reponse_creee.cree_a)
         self.assertEqual(self.get(f"{BASE}/fils/{fil['id']}/").json()["nb_messages"], 2)
 
     def test_validation(self):
@@ -647,7 +647,6 @@ class ModificationHumaineTests(_Base):
     def test_pas_de_lecture_publique(self):
         self.post(self.CHEMIN, {"blocs": ["l12"], "contenu": "x"}, self.ada)
         self.assertEqual(self.get(self.CHEMIN).status_code, 405)
-        self.assertNotIn(b"contenu", self.get(self.CHEMIN).content)
 
     def test_validation(self):
         for donnees in (

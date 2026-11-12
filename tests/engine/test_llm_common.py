@@ -136,11 +136,15 @@ def test_relancer_api_ne_masque_pas_les_erreurs_permanentes(monkeypatch):
 def test_relancer_api_abandonne_apres_le_quota(monkeypatch):
     monkeypatch.setattr("time.sleep", lambda s: None)
 
+    appels = {"n": 0}
+
     def fn():
+        appels["n"] += 1
         raise _ErreurStatut(429)
 
     with pytest.raises(_ErreurStatut):
         relancer_api(fn, tentatives=3, nom="test")
+    assert appels["n"] == 3  # trois essais, pas un de plus
 
 
 # --- Mémoïsation des PDF (fournisseur Anthropic) -----------------------------------------

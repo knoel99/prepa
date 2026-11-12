@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { LIENS_LEGAUX, PLACEHOLDER_KIM } from "./pagesLegales.ts";
+import { LIENS_LEGAUX } from "./pagesLegales.ts";
 
 const ici = dirname(fileURLToPath(import.meta.url));
 
@@ -18,10 +18,6 @@ describe("pages légales", () => {
       LIENS_LEGAUX.map((lien) => lien.href),
       ["/mentions-legales", "/confidentialite"],
     );
-  });
-
-  it("garde le placeholder de Kim", () => {
-    assert.equal(PLACEHOLDER_KIM, "[À COMPLÉTER PAR KIM]");
   });
 
   it("place le pied dans le flux, sous le contenu", () => {

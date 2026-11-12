@@ -52,3 +52,38 @@ def test_annales_documents_sans_annales(monkeypatch, tmp_path):
     programmes = [tmp_path / "prog.md"]
     docs = levels._annales_documents("X-ENS", "MP", "Maths A", 2022, programmes, tmp_path / "s.pdf")
     assert [d.cache_after for d in docs] == [True, False]
+
+
+def _corpus_factice(monkeypatch, tmp_path):
+    ce = ExamPaths(2022, tmp_path / "sujet.pdf", tmp_path / "rapport.pdf")
+    monkeypatch.setattr(bellecopie.corpus, "chemins_epreuve", lambda *a: ce)
+    monkeypatch.setattr(
+        bellecopie.corpus, "programme_pour_annee", lambda *a: [tmp_path / "prog_mp.md"]
+    )
+    monkeypatch.setattr(
+        bellecopie.corpus,
+        "annales_anterieures",
+        lambda *a: [ExamPaths(2021, tmp_path / "s2021.pdf", tmp_path / "r2021.pdf")],
+    )
+    monkeypatch.setattr(bellecopie.corpus, "copie_existante", lambda *a: None)
+    return ce
+
+
+def _chemins(plan):
+    docs = plan.documents if plan.documents is not None else plan.epreuve.documents()
+    return [d.path for d in docs]
+
+
+def test_paliers_cumulatifs_et_rapport_reserve_au_jury(monkeypatch, tmp_path):
+    """touriste ⊂ programme ⊂ annales ⊂ jury, et seul `jury` lit le rapport de l'épreuve."""
+    ce = _corpus_factice(monkeypatch, tmp_path)
+    plans = {n: levels.composer(n, "X-ENS", "MP", "Maths A", 2022) for n in levels.LEVELS}
+    paliers = [set(_chemins(plans[n])) for n in ("touriste", "programme", "annales", "jury")]
+    for petit, grand in zip(paliers, paliers[1:]):
+        assert petit < grand  # inclusion stricte : chaque palier ajoute quelque chose
+    assert plans["touriste"].brut and not plans["jury"].brut
+    for niveau in ("touriste", "programme", "annales"):
+        assert ce.rapport not in _chemins(plans[niveau])
+    assert ce.rapport in _chemins(plans["jury"])
+    # Le sujet étudié est toujours présent, une seule fois.
+    assert all(_chemins(p).count(ce.sujet) == 1 for p in plans.values())

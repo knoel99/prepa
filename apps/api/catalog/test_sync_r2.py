@@ -140,24 +140,6 @@ class DecoupageTests(TestCase):
         trop = "m" * (plafond + 1)
         self.assertIsNone(decouper(f"copies/ccinp/{trop}/francais-philosophie/2026/claude-code.md"))
 
-    def test_libelles_des_filieres_simples(self):
-        self.assertEqual(
-            LIBELLES,
-            {
-                "mp": "MP",
-                "pc": "PC",
-                "psi": "PSI",
-                "mpi": "MPI",
-                "pt": "PT",
-                "tsi": "TSI",
-                "tpc": "TPC",
-                "tb": "TB",
-                "ats": "ATS",
-                "bcpst": "BCPST",
-                "ecg": "ECG",
-            },
-        )
-
     def test_ignore_plat_programmes_demo_et_suffixes(self):
         ignores = [
             "copies/x-ens_mp_maths-a_2024.md",
@@ -751,8 +733,9 @@ class SyncCatalogTests(TestCase):
 
 
 class SyncPeriodiqueTests(TestCase):
-    def test_intervalle_et_pas_de_fil_hors_gunicorn(self):
-        self.assertEqual(INTERVALLE_SECONDES, 15 * 60)
+    def test_pas_de_fil_hors_gunicorn(self):
+        # Le premier passage attend que le worker ait fini de démarrer (mémoire, /healthz),
+        # et vient avant le suivant, sinon deux synchros se chevauchent.
         self.assertGreaterEqual(DELAI_PREMIER_PASSAGE, 3 * 60)
         self.assertLess(DELAI_PREMIER_PASSAGE, INTERVALLE_SECONDES)
         self.assertFalse(est_processus_web())

@@ -38,6 +38,10 @@ def emettre_jeton(user) -> str:
     secret = secrets.token_urlsafe(32)
     maintenant = timezone.now()
     with transaction.atomic():
+        # Deux demandes simultanées pour le même compte : sans ce verrou, chacune
+        # invalide avant que l'autre ait validé son INSERT, et deux liens restent
+        # ouverts (contre-exemple de tests/formel/test_jetons_modele.py).
+        type(user).objects.select_for_update().filter(pk=user.pk).first()
         JetonVerificationEmail.objects.filter(user=user, utilise_le__isnull=True).update(
             utilise_le=maintenant
         )

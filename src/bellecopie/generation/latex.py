@@ -69,9 +69,15 @@ def equilibrer_environnements(texte: str) -> tuple[str, list[str]]:
         insertions.append((len(texte), f"\\end{{{orphelin}}}\n"))
         corrections.append(f"\\end{{{orphelin}}} ajouté en fin de document")
 
-    for position, ajout in sorted(insertions, reverse=True):
-        texte = texte[:position] + ajout + texte[position:]
-    return texte, corrections
+    # Tri stable sur la seule position : deux fermetures au même endroit gardent
+    # l'ordre d'imbrication (la plus interne d'abord).
+    morceaux: list[str] = []
+    precedent = 0
+    for position, ajout in sorted(insertions, key=lambda i: i[0]):
+        morceaux += [texte[precedent:position], ajout]
+        precedent = position
+    morceaux.append(texte[precedent:])
+    return "".join(morceaux), corrections
 
 
 def erreurs(log: Path, limite: int = 5) -> list[str]:

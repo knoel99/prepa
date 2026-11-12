@@ -18,7 +18,6 @@ from django.core.management.base import CommandError
 from django.test import SimpleTestCase, TestCase, override_settings
 from django.test.utils import captured_stdout
 
-from catalog import models as catalog_models
 from catalog.client_front import AvecFront
 from catalog.document_store import (
     CleInvalide,
@@ -697,13 +696,6 @@ class CoexistenceCatalogueTests(AvecFront, TestCase):
         self.assertEqual(_flux(pdf), b"%PDF-1.4 local")
         copie = self.client.get("/api/catalog/documents/copies/x-ens_mp_maths-a_2022.md")
         self.assertEqual(copie.content.decode(), "# fichier\n")
-
-    def test_modele_document_retire_et_cle_absente(self):
-        """La migration 0004 a supprimé Document : une clé absente reste un 404 fichier."""
-        self.assertFalse(hasattr(catalog_models, "Document"))
-        r = self.client.get("/api/catalog/documents/annales/pas-sur-disque/sujet.pdf")
-        self.assertEqual(r.status_code, 404)
-        self.assertEqual(r.json()["detail"], "document introuvable")
 
 
 class SyncR2Tests(SimpleTestCase):

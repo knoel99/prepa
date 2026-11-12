@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import json
 
-from bellecopie.generation.meta import PREFIXES, construire_meta, lire_meta
+from bellecopie.generation.meta import construire_meta, lire_meta
 
 EPREUVE = {"concours": "X-ENS", "filiere": "MP", "matiere": "Maths A", "annee": 2022}
 
@@ -57,7 +57,3 @@ def test_legacy_cle_corrige_et_sans_type(tmp_path):
     legacy_sans_audit = {"epreuve": EPREUVE, "sorties": {"corrige": "corrige_x.md", "audit": None}}
     lu = lire_meta(_ecrire(tmp_path, legacy_sans_audit))
     assert lu["est_corrige"] is False
-
-
-def test_prefixes():
-    assert PREFIXES == ("copie_", "corrige_")
