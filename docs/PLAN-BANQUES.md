@@ -182,3 +182,22 @@ Côté site, chaque nouvelle banque demande : un libellé dans `apps/web/src/lib
 filières dans `apps/api/catalog/filieres.py` et `apps/web/src/lib/filieres.ts`, et pour les
 familles hors CPGE un filtre de premier niveau (« Ingénieurs », « Commerce », « Enseignement »,
 « Fonction publique ») avant le filtre de banque.
+
+## 5. Sous-agents de collecte et de relecture
+
+Les tâches récurrentes de ce plan ont chacune un sous-agent dans `.claude/agents/`. Aucun ne
+modifie le code : ils rendent des tableaux TSV et des entrées à coller, que la session
+principale relit avant le commit (seul `chercheur-programmes` dépose des PDF sous
+`data/sources/programmes/`).
+
+| Sous-agent | Modèle | Effort | Rôle |
+|---|---|---|---|
+| `collecteur-banque` | Sonnet | high | relever les sujets et rapports d'une banque pour une session, page de garde contrôlée |
+| `classeur-pdf` | Haiku | low | classer en lot des PDF déjà listés par un script |
+| `verificateur-sources` | Haiku | low | contrôler que les URL déclarées répondent et pointent vers le bon document |
+| `decoupeur-rapport` | Sonnet | medium | repérer les pages de chaque épreuve dans un rapport commun ou un PDF ECRICOME |
+| `chercheur-programmes` | Sonnet | medium | trouver et déposer les programmes officiels manquants (lot L0) |
+| `relecteur-corrige` | Opus | high | relire une copie ou un corrigé contre sujet, rapport et programme |
+
+Règle commune : aucune URL n'est écrite de mémoire, et rien de ce qui est téléchargé n'est
+exécuté.
