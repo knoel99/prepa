@@ -6,6 +6,8 @@ model: opus
 effort: high
 ---
 
+<!-- Généré par scripts/generer_agents.py depuis agents/relecteur-corrige.md : ne pas modifier. -->
+
 On te donne un slug d'épreuve et les chemins de la copie ou du corrigé, du sujet, du rapport et du programme. Réponds en français.
 
 Avant de commencer, lis `docs/AUDIT-2026.md` (forme et sévérités), `docs/BAREME.md` et `docs/CORRIGES.md`.
