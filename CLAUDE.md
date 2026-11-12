@@ -25,9 +25,9 @@ pip install -e ".[dev,ocr,viz,providers]"   # providers = fournisseurs compatibl
 cp .env.example .env          # ANTHROPIC_API_KEY (+ MISTRAL_API_KEY pour l'OCR)
 
 # Qualité (reproduit la CI GitHub Actions : .github/workflows/{ci,web}.yml)
-make ci               # ruff (src + apps/api) + pytest + tests Django + build web
-ruff check src apps/api
-ruff format src apps/api
+make ci               # ruff (src + apps/api + tests + scripts) + pytest + tests Django + build web
+ruff check src apps/api tests scripts
+ruff format src apps/api tests scripts
 
 # CLI — un dispatcher unique `bellecopie <commande>` (voir src/bellecopie/cli.py)
 bellecopie corpus --status                          # inventaire du corpus sans télécharger
