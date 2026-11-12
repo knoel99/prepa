@@ -4,11 +4,11 @@ from django.db.models import Q
 from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
-from .cles import assembler, cle_pdf_fiche
+from .cles import assembler, cle_pdf_fiche, segments_epreuve
 from .corpus_v1 import urls_officielles
 from .markdown_fiche import lire_markdown
 from .models import NATURES_CORRIGE, ExamContext, GeneratedCopy, NatureCopie
-from .presence import PresenceDocuments, lire_presence
+from .presence import PresenceDocuments, cles_publiees, lire_presence, presence_pour
 
 
 class _VarianteListeSerializer(serializers.Serializer):
@@ -67,7 +67,8 @@ class CopieDetailSerializer(serializers.ModelSerializer):
 class ExamContextListSerializer(serializers.ModelSerializer):
     """Ligne du catalogue. Lit les annotations posées par les vues (`views._annoter`) —
     aucune requête par ligne (pas de N+1). Les drapeaux de fichiers lisent la colonne
-    `presence`, tenue par la synchro, pas un listage du store."""
+    `presence` une fois la synchro passée. Une colonne nulle relit l'inventaire du
+    store, une seule fois pour la requête."""
 
     nb_copies = serializers.SerializerMethodField()
     has_corrige = serializers.SerializerMethodField()
@@ -119,7 +120,22 @@ class ExamContextListSerializer(serializers.ModelSerializer):
         )
 
     def _presence(self, obj: ExamContext) -> PresenceDocuments:
-        return lire_presence(obj.presence)
+        if obj.presence is not None:
+            return lire_presence(obj.presence)
+        memo = self.context.setdefault("_presences", {})
+        if obj.pk not in memo:
+            cles = self.context.get("cles_documents")
+            if cles is None:
+                cles = cles_publiees()
+                self.context["cles_documents"] = cles
+            memo[obj.pk] = presence_pour(
+                obj.slug,
+                cles,
+                segments=segments_epreuve(obj.concours, obj.filiere, obj.matiere, obj.annee),
+                cles_copies=list(obj.cles_copies or []),
+                cles_annales=list(obj.cles_annales or []),
+            )
+        return memo[obj.pk]
 
     def _variantes(self, obj: ExamContext) -> list[dict[str, str | None]]:
         return assembler(list(obj.cles_copies or []))

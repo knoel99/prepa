@@ -1,12 +1,26 @@
 """Drapeaux de fichiers d'une épreuve, calculés sur un ensemble de clés.
 
-Les vues lisent la colonne ``ExamContext.presence``, écrite par la synchro.
-Ce module ne liste pas le store.
+Une colonne ``presence`` déjà écrite par la synchro est lue telle quelle.
+Une colonne nulle (jamais synchronisée) retombe sur l'inventaire du store,
+pour ne pas afficher tous les fichiers comme absents avant le premier passage.
 """
 
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass
+
+from django.conf import settings
+from django.core.cache import cache
+from django.core.exceptions import ImproperlyConfigured
+
+from .document_store import StockageIndisponible, get_document_store
+
+logger = logging.getLogger(__name__)
+
+_CACHE_SUCCES = 60
+_CACHE_ECHEC = 15
+_PREFIXES = ("annales", "copies", "corriges")
 
 
 @dataclass(frozen=True)
@@ -34,11 +48,42 @@ def dicter_presence(doc: PresenceDocuments) -> dict[str, bool]:
 
 
 def lire_presence(brut) -> PresenceDocuments:
-    """Colonne JSON, ou tout à faux si la synchro n'a pas encore aligné la ligne."""
+    """Colonne JSON déjà écrite. Les clés absentes valent faux."""
     data = brut if isinstance(brut, dict) else {}
     return PresenceDocuments(
         **{cle: bool(data.get(cle)) for cle in PresenceDocuments.__dataclass_fields__}
     )
+
+
+def _cle_cache() -> str:
+    if settings.DOCUMENT_STORAGE == "r2":
+        return f"catalog.documents.r2.{settings.R2_BUCKET}"
+    return f"catalog.documents.local.{settings.BELLECOPIE_DOCUMENTS_DIR}"
+
+
+def cles_publiees() -> frozenset[str]:
+    """Clés ``annales/``, ``copies/`` et ``corriges/`` du store.
+
+    Utilisé seulement tant qu'une ligne n'a pas de ``presence``. Ensemble vide
+    si le stockage est en panne.
+    """
+    cle = _cle_cache()
+    trouve = cache.get(cle)
+    if isinstance(trouve, frozenset):
+        return trouve
+    try:
+        store = get_document_store()
+        cles: set[str] = set()
+        for prefixe in _PREFIXES:
+            cles |= store.lister(prefixe)
+    except (ImproperlyConfigured, StockageIndisponible) as exc:
+        logger.warning("inventaire des documents indisponible (%s)", type(exc).__name__)
+        vide: frozenset[str] = frozenset()
+        cache.set(cle, vide, _CACHE_ECHEC)
+        return vide
+    resultat = frozenset(cles)
+    cache.set(cle, resultat, _CACHE_SUCCES)
+    return resultat
 
 
 def aligner_presence(cles: frozenset[str], *, seulement_vides: bool = False) -> int:

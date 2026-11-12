@@ -11,7 +11,8 @@ y compris ``updated_at``. Le passage qui écrit tient dans une transaction.
 Ensuite, le Markdown des corrigés publiés (``corriges/<slug>/{brut,guide}.md``)
 est relu quand son ETag a changé, et ``contenu`` mis à jour en base
 (``catalog.sync_corriges``). La commande signale les corrigés en base absents
-de R2. Lancée par le cron Render, pas par le process web.
+de R2. Lancée par `make pipeline-r2` et par le `preDeployCommand` de l'API,
+pas par un fil du process web.
 
     python manage.py sync_catalog_from_r2
     python manage.py sync_catalog_from_r2 --dry-run

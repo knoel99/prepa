@@ -6,7 +6,7 @@ JSON réussis portent un Cache-Control court (le contenu ne change qu'à l'inges
 et `Vary: X-Bellecopie-Front` (posé par le middleware, pour les caches partagés).
 
 Les listes sont annotées (pas de N+1 SQL). La présence des fichiers est la
-colonne `presence`, pas un listage du store. Les routes historiques
+colonne `presence` une fois écrite. Une colonne nulle relit le store. Les routes historiques
 `sujet` / `rapport` redirigent vers la banque. Le Markdown lu depuis le
 chemin stocké (`chemin_*_md`) part sur `…/sujet/markdown`,
 `…/rapport/markdown` et `…/copie/markdown`, pas dans le JSON de la fiche.
@@ -70,7 +70,8 @@ def _annoter(qs):
     corrigé brut ou guidé est publié. Trois sous-requêtes `EXISTS` corrélées et
     un `COUNT` : une seule requête SQL pour toute la page (pas de N+1).
 
-    Les drapeaux de fichiers (Markdown, PDF) sont la colonne `presence`.
+    Les drapeaux de fichiers (Markdown, PDF) sont la colonne `presence`
+    lorsqu'elle est écrite. Une valeur nulle est l'inventaire du store.
     """
     publiees = Q(copies__published=True, copies__nature=NatureCopie.COPIE)
 

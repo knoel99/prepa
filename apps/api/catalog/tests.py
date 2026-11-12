@@ -366,6 +366,35 @@ class DrapeauxStoreTests(AvecFront, TestCase):
         self.assertTrue(detail.json()["has_sujet_pdf"])
         self.assertFalse(detail.json()["has_sujet_markdown"])
 
+    def test_presence_nulle_relit_le_store(self):
+        """Avant la première synchro, un fichier du store n'est pas affiché absent."""
+        from django.core.cache import cache
+        from django.test import override_settings
+
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        racine = Path(tmp.name)
+        chemin = racine / "annales" / "x-ens_mp_maths-a_2024" / "sujet.pdf"
+        chemin.parent.mkdir(parents=True)
+        chemin.write_bytes(b"%PDF-1.4")
+        (racine / "annales" / "x-ens_mp_maths-a_2024" / "rapport.md").write_text(
+            "# Rapport\n", encoding="utf-8"
+        )
+        self.ep.presence = None
+        self.ep.save(update_fields=["presence"])
+        ctx = override_settings(DOCUMENT_STORAGE="local", BELLECOPIE_DOCUMENTS_DIR=racine)
+        ctx.enable()
+        self.addCleanup(ctx.disable)
+        cache.clear()
+        detail = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2024/").json()
+        self.assertTrue(detail["has_sujet_pdf"])
+        self.assertTrue(detail["has_rapport_markdown"])
+        self.assertFalse(detail["has_sujet_markdown"])
+        resultats = self.client.get("/api/catalog/epreuves/").json()["results"]
+        liste = {ligne["slug"]: ligne for ligne in resultats}
+        self.assertTrue(liste["x-ens_mp_maths-a_2024"]["has_sujet_pdf"])
+        self.assertTrue(liste["x-ens_mp_maths-a_2025"]["has_sujet_markdown"])
+
     def test_liste_ne_fait_pas_une_requete_sql_par_fichier(self):
         with self.assertNumQueries(2):
             r = self.client.get("/api/catalog/epreuves/")

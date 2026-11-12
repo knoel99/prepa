@@ -761,12 +761,15 @@ class SyncHorsWorkerTests(TestCase):
         self.assertNotIn("Thread", texte)
         self.assertFalse(any(fil.name == "sync-catalogue-r2" for fil in threading.enumerate()))
 
-    def test_render_declare_le_cron(self):
+    def test_render_sync_au_deploiement_sans_cron(self):
         texte = (Path(__file__).resolve().parents[3] / "render.yaml").read_text(encoding="utf-8")
-        self.assertIn("type: cron", texte)
-        self.assertIn("name: bellecopie-sync-r2", texte)
-        self.assertIn('schedule: "*/15 * * * *"', texte)
-        self.assertIn("sync_catalog_from_r2", texte)
+        self.assertNotIn("type: cron", texte)
+        self.assertNotIn("bellecopie-sync-r2", texte)
+        self.assertIn(
+            'preDeployCommand: "cd apps/api && python manage.py sync_catalog_from_r2"',
+            texte,
+        )
+        self.assertIn("gunicorn -c config/gunicorn_conf.py", texte)
         self.assertNotIn("demarrer_sync_periodique", texte)
 
 
