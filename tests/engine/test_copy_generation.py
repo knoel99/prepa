@@ -10,8 +10,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+
 import bellecopie.generation.copy as mod
-from bellecopie.generation import GeneratedCopy, ExamContext, generate_copy
+from bellecopie.generation import ExamContext, GeneratedCopy, generate_copy
 from bellecopie.llm import Document, GenerationResult
 
 
@@ -49,10 +51,16 @@ def test_generate_copy_parse_les_balises(monkeypatch):
 
 def test_generate_copy_n_ecrit_rien(tmp_path, monkeypatch):
     monkeypatch.setattr(mod, "get_provider", lambda name: _FakeProvider())
-    # Redirige le dossier de sortie du moteur vers un tmp vide et vérifie qu'il le reste.
-    monkeypatch.setattr(mod.config, "COPIES_DIR", tmp_path)
+    # Cœur pur : ni le dossier de sortie, ni le répertoire courant ne reçoivent de fichier.
+    sortie = tmp_path / "copies"
+    sortie.mkdir()
+    courant = tmp_path / "courant"
+    courant.mkdir()
+    monkeypatch.setattr(mod.config, "COPIES_DIR", sortie)
+    monkeypatch.chdir(courant)
     generate_copy(_epreuve(), provider_name="opus")
-    assert list(tmp_path.iterdir()) == []
+    assert list(sortie.iterdir()) == []
+    assert list(courant.iterdir()) == []
 
 
 def test_copie_ia_sans_rapport(monkeypatch):
@@ -72,3 +80,35 @@ def test_corrige_avec_rapport_jury(monkeypatch):
     ]
     res = generate_copy(_epreuve(), provider_name="opus", documents=docs)
     assert res.est_corrige is True
+
+
+class _SortieFournie(_FakeProvider):
+    def __init__(self, texte: str):
+        self.texte = texte
+
+    def generate(self, system, instructions, documents, max_tokens=64000, effort="high"):
+        return GenerationResult(self.texte, {"modele": {"provider": "opus", "model": self.model}})
+
+
+ANALYSE = "<analyse_du_rapport>\n| 1 | attente du jury |\n</analyse_du_rapport>\n"
+
+
+@pytest.mark.parametrize(
+    "texte, attendu",
+    [
+        # Sortie tronquée : la balise <copie> s'ouvre mais ne se ferme jamais.
+        (ANALYSE + "<copie>\n## Question 1\nRéponse coupée", "## Question 1\nRéponse coupée"),
+        # Modèle qui oublie la balise <copie> : le texte reste, l'analyse non.
+        (ANALYSE + "## Question 1\nRéponse.", "## Question 1\nRéponse."),
+        # Analyse elle-même tronquée, sans copie : rien de l'audit n'est publié.
+        ("## Question 1\nRéponse.\n<analyse_du_rapport>\n| 1 | coupé", "## Question 1\nRéponse."),
+        # Ni balise ni analyse : la sortie brute est la copie.
+        ("## Question 1\nRéponse.", "## Question 1\nRéponse."),
+    ],
+)
+def test_copie_publiee_ne_contient_jamais_l_analyse(monkeypatch, texte, attendu):
+    monkeypatch.setattr(mod, "get_provider", lambda name: _SortieFournie(texte))
+    res = generate_copy(_epreuve(), provider_name="opus")
+    assert res.copie == attendu
+    assert "analyse_du_rapport" not in res.copie
+    assert "attente du jury" not in res.copie

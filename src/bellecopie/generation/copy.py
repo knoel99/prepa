@@ -15,6 +15,7 @@ Deux modes :
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -23,6 +24,23 @@ from ..corpus.index import slug as _slug
 from ..llm import Document, get_provider
 from .common import extract
 from .meta import construire_meta
+
+_ANALYSE = re.compile(r"<analyse_du_rapport>.*?(?:</analyse_du_rapport>|\Z)", re.DOTALL)
+
+
+def copie_publiable(texte: str) -> str:
+    """La copie à publier, jamais l'audit question→jury.
+
+    Une sortie tronquée (balise <copie> ouverte, jamais fermée) ou un modèle
+    qui oublie la balise ne doit pas publier `<analyse_du_rapport>` avec la copie.
+    """
+    copie = extract("copie", texte)
+    if copie is not None:
+        return copie
+    debut = texte.find("<copie>")
+    if debut >= 0:
+        return texte[debut + len("<copie>") :].strip()
+    return _ANALYSE.sub("", texte).strip()
 
 
 def documents_programmes(programmes: list[Path]) -> list[Document]:
@@ -134,9 +152,8 @@ def generate_copy(
     res = provider.generate(system, instructions, docs, max_tokens, effort)
     texte = res.text
     analyse = extract("analyse_du_rapport", texte)
-    copie = extract("copie", texte)
     return GeneratedCopy(
-        copie=copie or texte,
+        copie=copie_publiable(texte),
         analyse=analyse,
         texte=texte,
         meta=res.meta,
@@ -191,13 +208,13 @@ def produce_copy(
         from .latex import compiler, document_complet
 
         sortie = config.COPIES_DIR / f"copie_{slug}_{nom}.tex"
-        sortie.write_text(document_complet(copie or texte), encoding="utf-8")
+        sortie.write_text(document_complet(gen.copie), encoding="utf-8")
         pdf = compiler(sortie)
         if pdf is not None:
             print(f"[{nom}] PDF : {pdf}")
     else:
         sortie = config.COPIES_DIR / f"copie_{slug}_{nom}.md"
-        sortie.write_text(copie or texte, encoding="utf-8")
+        sortie.write_text(gen.copie, encoding="utf-8")
     # En mode brut, le modèle ne pose pas de balises : le texte intégral EST la copie.
     if not copie and not brut:
         print(f"[{nom}] Balise <copie> introuvable : réponse brute écrite.")
@@ -215,13 +232,13 @@ def produce_copy(
         gen.meta,
         sortie,
         audit,
-        len(copie or texte),
+        len(gen.copie),
         ecrire_journal=not suffixe,
         brut=brut,
         est_corrige=gen.est_corrige,
     )
     libelle = "corrigé" if gen.est_corrige else "copie IA"
-    print(f"[{nom}] {libelle} : {sortie} ({len(copie or texte)} caractères)")
+    print(f"[{nom}] {libelle} : {sortie} ({len(gen.copie)} caractères)")
     return sortie
 
 
