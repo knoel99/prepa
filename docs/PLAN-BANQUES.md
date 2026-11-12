@@ -31,10 +31,14 @@ elle demande une grille de notation propre et un format de corrigé différent (
 ### 1.1 État actuel
 
 - **X / X-ENS** : 12 épreuves 2026 (MP, MPI, PC, tronc commun Info B) ; Maths A et Maths B
-  sur 2010–2026.
+  sur 2010–2026 ; **5 épreuves X-ENS PSI 2026** (lot L1, sujets publiés par les ENS, sans
+  rapport à ce jour).
 - **145 épreuves externes** : Mines-Ponts (MP, MPI, PC, PSI), Centrale-Supélec (MP, MPI, PC,
   PSI, TSI), CCINP (MP, MPI, PC, PSI, TPC, TSI), e3a-Polytech (maths et physique-chimie
   propres), Banque PT, ATS, G2E, Agro-Véto (BCPST, TB), plus 9 épreuves HEC 2025 (ECG).
+- **ENS** (lot L1, 2026) : 5 épreuves propres (Maths C et Info fondamentale MP-MPI, Maths D MP,
+  Physique C et Chimie B PC) et 5 du concours ENS BCPST (maths, physique, chimie, biologie,
+  sciences de la Terre). Sujets seulement : aucun rapport écrit 2026 publié au 2026-11-12.
 - Toutes les banques hors X ne couvrent **que la session 2026**.
 
 ### 1.2 Défaut à corriger d'abord : programmes absents
@@ -71,10 +75,10 @@ programme. Actions :
 
 | Priorité | Manque | Remarque |
 |:-:|---|---|
-| P1 | **X-ENS PSI** (Maths PSI, Physique PSI, Physique-SI) | le X recrute aussi en PSI ; sujets et rapports sur polytechnique.edu |
-| P1 | **Épreuves propres aux ENS** (Maths C/D ULSR, Informatique ENS, Physique ENS, Chimie ENS) | sujets et rapports sur les sites ENS (Ulm, Lyon, Paris-Saclay, Rennes) |
-| P1 | **Concours ENS BCPST** (maths, physique, chimie, biologie, géologie) | complète G2E et Agro-Véto |
-| P1 | **ENS Paris-Saclay PSI/PT** (SI, « Concours Saclay ») | seule source de SI de haut niveau |
+| ~~P1~~ | **X-ENS PSI** — *fait (L1, 2026-11-12)* : Maths PSI, Modélisation, Physique PSI, SI, Physique U | l'X ne publie aucun écrit PSI ; sujets sur ens.psl.eu et ens-paris-saclay.fr ; Info B (XSR) = sujet commun MP-PC-PSI ; rapports 2026 non publiés |
+| ~~P1~~ | **Épreuves propres aux ENS** — *fait pour 2026 (L1)* : Maths C, Maths D, Info fondamentale, Physique C, Chimie B | sujets sur ens.psl.eu ; rapports 2026 non publiés ; lien du sujet de Maths PC cassé sur la page ENS-PSL |
+| ~~P1~~ | **Concours ENS BCPST** — *fait pour 2026 (L1)* : maths, physique, chimie, biologie, sciences de la Terre | sujets sur ens.psl.eu et banques-ecoles.fr ; rapports 2026 non publiés |
+| P1 | **ENS Paris-Saclay PSI/PT** (SI, « Concours Saclay ») | PSI : SI (XSR) et Physique (XSR) repris en X-ENS PSI (L1) ; PT : pas d'annales sur le site de Saclay, les écrits PT relèvent de la Banque PT |
 | P1 | **Annales hors X avant 2026** (2015–2025) | sans elles, le niveau `annales` est vide hors X |
 | P2 | **Rapports 2026 encore absents** : Centrale-Supélec, CCINP TPC/TSI, G2E | à relever à leur parution |
 | P2 | **Agro-Véto voies B (licence) et C (BTS/BUT)**, concours ENV | écrits + rapports publiés |
@@ -170,7 +174,7 @@ Classés par adéquation au moteur, du plus prometteur au moins prometteur.
 | Lot | Contenu | Prérequis |
 |---|---|---|
 | **L0** | Programmes CPGE manquants (§ 1.2), repli MP supprimé, régénération des copies touchées | — |
-| **L1** | X-ENS PSI, ENS (MP, PC, BCPST, Saclay PSI/PT), rapports 2026 restants | L0 |
+| **L1** | X-ENS PSI, ENS (MP, PC, BCPST, Saclay PSI/PT), rapports 2026 restants — *sujets 2026 au registre le 2026-11-12 (15 épreuves) ; rapports ENS et X-ENS PSI à relever à leur parution* | L0 |
 | **L2** | Annales 2015–2025 des banques ingénieurs (Mines-Ponts, Centrale, CCINP d'abord), données par fichier | L0 |
 | **L3** | BCE + ECRICOME **maths** ECG/ECT 2015–2026, renommage HEC → BCE | programmes ECG |
 | **L4** | Format « dissertation » (barème, corrigé, prompt public) puis ESH, HGGMC, CG, synthèse | L3 |

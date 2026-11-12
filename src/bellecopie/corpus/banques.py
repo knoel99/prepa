@@ -362,6 +362,62 @@ AGRO_VETO_2026 = [
     ]
 ]
 
+_ENS_PSL = "https://www.ens.psl.eu/sites/default/files"
+_ENS_SACLAY = "https://ens-paris-saclay.fr/sites/default/files/CONCOURS/ANNALES_1C/1C_PSI/2026"
+_BANQUES_ECOLES = "https://banques-ecoles.fr/cms/wp-content/uploads/2026/07"
+
+# Lot L1 (docs/PLAN-BANQUES.md, § 4), relevé le 2026-11-12. Chaque URL a été vue sur la page
+# officielle (ens.psl.eu « Rapports et sujets 2026 » MP, MPI, PC, PSI, BCPST ; ENS Paris-Saclay,
+# annales du concours de 1re année) et contrôlée : HTTP 200, application/pdf, page de garde de
+# la bonne épreuve, filière et session 2026. Aucun rapport écrit 2026 n'est publié à cette date
+# (cellules « rapport » sans lien chez ENS-PSL et banques-ecoles.fr, rapports 2025 seulement
+# chez Saclay).
+#
+# X-ENS PSI : l'X ne publie aucun écrit PSI (sujets-et-rapports : tableaux MP, MPI, PC
+# seulement). Les sujets sont publiés par les ENS ; le bandeau porte « École polytechnique,
+# Écoles normales supérieures », d'où le concours X-ENS. L'Informatique B (XSR) de Saclay est
+# le sujet commun MP-PC-PSI déjà déclaré (`manifest`) : non repris. Le lien ENS-PSL du sujet
+# de Maths PC est cassé (hôte invalide) : rien n'est ajouté pour lui.
+X_ENS_PSI_2026 = [
+    EpreuveExterne("X-ENS", "PSI", m, 2026, u)
+    for m, u in [
+        ("Maths PSI", f"{_ENS_PSL}/vpubliee_psi_maths_xusr_26.pdf"),
+        ("Modélisation", f"{_ENS_PSL}/vpubliee_psi_modelisation_xusr_26_allege.pdf"),
+        ("Physique PSI", f"{_ENS_SACLAY}/2026_PSI_Physique_XSR.pdf"),
+        ("Sciences industrielles", f"{_ENS_SACLAY}/2026_PSI_SI_XSR.pdf"),
+        # Physique (U) : épreuve de la seule ENS Ulm, même bandeau X-ENS.
+        ("Physique U", f"{_ENS_PSL}/vpubliee_psi_physique_u_26.pdf"),
+    ]
+]
+
+# Épreuves propres aux ENS (MP, MPI, PC) et concours ENS de la voie BCPST (banque BCPST :
+# deux sujets hébergés par banques-ecoles.fr, site des banques d'épreuves des ENS, liens vus
+# sur la page ENS-PSL BCPST). Français et langues vivantes non repris.
+ENS_2026 = [
+    EpreuveExterne("ENS", f, m, 2026, u)
+    for f, m, u in [
+        ("MP-MPI", "Maths C", f"{_ENS_PSL}/vpubliee_mp_mpi_maths_c_ulsr_26.pdf"),
+        ("MP", "Maths D", f"{_ENS_PSL}/vpubliee_mp_maths_d_u_26.pdf"),
+        (
+            "MP-MPI",
+            "Informatique fondamentale",
+            f"{_ENS_PSL}/vpubliee_mp_mpi_info_fond_ulsr_26.pdf",
+        ),
+        ("PC", "Physique C", f"{_ENS_PSL}/vpubliee_pc_phys_c_u_26.pdf"),
+        ("PC", "Chimie B", f"{_ENS_PSL}/vpubliee_pc_chim_b_u_26.pdf"),
+        ("BCPST", "Maths", f"{_ENS_PSL}/261241_bcpst_mathematiques_2026.pdf"),
+        ("BCPST", "Physique", f"{_BANQUES_ECOLES}/261238_BCPST_PHYSIQUE_2026.pdf"),
+        ("BCPST", "Chimie", f"{_ENS_PSL}/261240_bcpst_chimie_2026.pdf"),
+        ("BCPST", "Biologie", f"{_ENS_PSL}/261237_bcpst_biologie_2026_compresse.pdf"),
+        # « _corr » : énoncé corrigé (version révisée du sujet), pas un corrigé.
+        (
+            "BCPST",
+            "Sciences de la Terre",
+            f"{_BANQUES_ECOLES}/261242_BCPST_SCIENCES_DE_LA_TERRE_2026_corr.pdf",
+        ),
+    ]
+]
+
 # Rapports de jury 2026, relevés le 2026-11-10 sur le site de chaque banque (page de garde
 # contrôlée : rapport, session 2026, bonne épreuve et bonne filière). Une banque qui publie un
 # rapport commun (Mines-Ponts : un seul document de 115 pages, sauf le Français, publié à part ;
@@ -680,6 +736,8 @@ BANQUES_EXTERNES: list[EpreuveExterne] = [
             *AGRO_VETO_2026,
         )
     ),
+    *X_ENS_PSI_2026,
+    *ENS_2026,
 ]
 
 

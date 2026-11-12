@@ -33,6 +33,7 @@ LIBELLES_CONCOURS: dict[str, str] = {
     "banque-pt": "Banque PT",
     "hec": "HEC",
     "e3a-polytech": "e3a-Polytech",
+    "ens": "ENS",
     "ats": "ATS",
     "g2e": "G2E",
     "centrale": "Centrale",
