@@ -233,9 +233,22 @@ def isoler_alphabets(formule: str) -> str:
     return "".join(sortie)
 
 
+_DEBUT_ALIGNE = re.compile(r"(\\begin\{(?:aligned|alignedat|split)\}(?:\{\d+\})?)\s*&")
+
+
+def proteger_debut_aligne(formule: str) -> str:
+    """`\\begin{aligned}&…` → `\\begin{aligned}{}&…` (rendu inchangé).
+
+    Passé en argument de `\\equationajustee`, un environnement dont la première cellule
+    commence par `&` fait échouer lualatex (« Missing control sequence inserted »,
+    `\\inaccessible`) : un groupe vide dans la cellule de gauche suffit à l'éviter.
+    """
+    return _DEBUT_ALIGNE.sub(lambda m: m.group(1) + "{}&", formule)
+
+
 def ajuster_formule(formule: str) -> str:
     """Ajustements communs aux maths en ligne et hors texte (rendu inchangé)."""
-    return accents_en_texte(isoler_alphabets(proteger_indices(formule)))
+    return accents_en_texte(isoler_alphabets(proteger_indices(proteger_debut_aligne(formule))))
 
 
 def couper_listes(formule: str, seuil: int = 60) -> str:

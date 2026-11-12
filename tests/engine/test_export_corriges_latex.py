@@ -325,3 +325,21 @@ def test_resultats_existants_relit_les_journaux(tmp_path):
     brut, guide = resultats_existants(tmp_path)
     assert brut.ok and brut.diagnostic.pages == 7
     assert guide.pdf is None and guide.message == "pas de PDF produit"
+
+
+def test_aligned_commencant_par_esperluette_recoit_un_groupe_vide():
+    """`\\begin{aligned}&` fait échouer lualatex dans `\\equationajustee` : on insère `{}`."""
+    src = "$$\n\\begin{aligned}\n& a = b \\\\\n& c = d\n\\end{aligned}\n$$"
+    assert "\\begin{aligned}{}& a = b" in normaliser_maths(src)
+    assert normaliser_maths("$$\\begin{aligned}& x\\end{aligned}$$") == (
+        "$$\\begin{aligned}{}& x\\end{aligned}$$"
+    )
+    brut = "$$\\begin{alignedat}{2}&a&=b\\end{alignedat}$$"
+    assert "\\begin{alignedat}{2}{}&" in normaliser_maths(brut)
+
+
+def test_aligned_deja_protege_ou_a_cellule_non_vide_inchange():
+    deja = "$$\\begin{aligned}{}& x\\end{aligned}$$"
+    assert normaliser_maths(deja) == deja
+    normal = "$$\\begin{aligned}x &= 1\\end{aligned}$$"
+    assert normaliser_maths(normal) == normal
