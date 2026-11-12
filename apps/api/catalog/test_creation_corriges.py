@@ -227,3 +227,83 @@ class CommandeTests(TestCase):
         self.assertIn("créer le corrigé ccinp_pc_anglais_2026 [corrige_guide]", sortie.getvalue())
         self.assertEqual(GeneratedCopy.objects.count(), 0)
         self.assertEqual(ExamContext.objects.count(), 0)
+
+
+class SansDoublonAvecIngestCatalogTests(TestCase):
+    """``ingest_catalog --fiches-par-filiere`` (poste) et la sync (déploiement), dans les
+    deux ordres : jamais deux lignes de même fiche et même nature."""
+
+    def _ingerer(self, dossier):
+        import json
+
+        from django.core.management import call_command
+
+        dossier.mkdir(parents=True, exist_ok=True)
+        meta = {
+            "slug": COMMUNE,
+            "epreuve": {
+                "concours": "CCINP",
+                "filiere": "MP-MPI-PC-PSI-TPC-TSI",
+                "matiere": "Anglais",
+                "annee": 2026,
+            },
+            "modele": {"provider": "claude-code", "model": "claude-opus-5-5"},
+            "sorties": {
+                "corrige_brut": f"corrige-brut_{COMMUNE}.md",
+                "corrige_guide": f"corrige-guide_{COMMUNE}.md",
+                "revue": f"revue_{COMMUNE}.md",
+            },
+        }
+        (dossier / f"corrige_{COMMUNE}.meta.json").write_text(json.dumps(meta), encoding="utf-8")
+        for nom in ("brut", "guide"):
+            (dossier / f"corrige-{nom}_{COMMUNE}.md").write_text(
+                TEXTE.format(s=COMMUNE) + "\nversion poste\n", encoding="utf-8"
+            )
+        (dossier / f"revue_{COMMUNE}.md").write_text("revue du poste", encoding="utf-8")
+        call_command(
+            "ingest_catalog", corriges_dir=dossier, fiches_par_filiere=True, stdout=StringIO()
+        )
+
+    def setUp(self):
+        for f in FILIERES_COMMUNE:
+            _fiche(f"ccinp_{f}_anglais_2026", "CCINP", f.upper(), "Anglais")
+
+    def _verifier_sans_doublon(self):
+        for f in FILIERES_COMMUNE:
+            for nature in (NatureCopie.CORRIGE_BRUT, NatureCopie.CORRIGE_GUIDE):
+                lignes = GeneratedCopy.objects.filter(
+                    epreuve__slug=f"ccinp_{f}_anglais_2026", nature=nature
+                )
+                self.assertEqual(lignes.count(), 1, (f, nature))
+                self.assertEqual(lignes.get().provider, "claude-code")
+
+    def test_ingest_catalog_puis_sync(self):
+        import tempfile
+        from pathlib import Path
+
+        with tempfile.TemporaryDirectory() as tmp:
+            self._ingerer(Path(tmp))
+        client = FauxClient(_objets(COMMUNE))
+        bilan = creer_corriges_absents(client, "seau")
+        self.assertEqual(bilan.lignes_creees, [])
+        self.assertEqual(client.lectures, [])
+        self._verifier_sans_doublon()
+        # La revue du poste est conservée.
+        self.assertTrue(all(c.analyse == "revue du poste" for c in GeneratedCopy.objects.all()))
+
+    def test_sync_puis_ingest_catalog_met_a_jour_les_memes_lignes(self):
+        import tempfile
+        from pathlib import Path
+
+        creer_corriges_absents(FauxClient(_objets(COMMUNE)), "seau")
+        ids = set(GeneratedCopy.objects.values_list("id", flat=True))
+        with tempfile.TemporaryDirectory() as tmp:
+            self._ingerer(Path(tmp))
+        self._verifier_sans_doublon()
+        # Mêmes lignes sur les fiches par filière (ingest_catalog pose en plus, comme
+        # toujours, ses deux lignes sur la fiche composite : hors du sujet de ce test).
+        par_filiere = GeneratedCopy.objects.exclude(epreuve__slug=COMMUNE)
+        self.assertEqual(set(par_filiere.values_list("id", flat=True)), ids)
+        ligne = par_filiere.first()
+        self.assertEqual(ligne.analyse, "revue du poste")
+        self.assertEqual(ligne.model, "claude-opus-5-5")
