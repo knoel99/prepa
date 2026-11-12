@@ -1,16 +1,17 @@
 """Aligne les fiches du catalogue sur les objets du seau R2.
 
-Lit ``annales/`` et ``copies/``. N'écrit que si les deux listes sont complètes
-et réussies. Une liste en erreur, tronquée, ou vide alors que des fiches
-gardent un document de ce préfixe : zéro écriture, aucun retrait.
+Lit ``annales/``, ``copies/`` et ``corriges/`` avec ETag et LastModified.
+L'empreinte de cet inventaire est retenue. Un passage identique n'écrit rien
+et ne charge pas les épreuves. Une liste en erreur, tronquée, ou vide alors
+que des fiches gardent un document de ce préfixe : zéro écriture, aucun retrait.
 
 ``--dry-run`` affiche le diff et n'écrit rien. Sans écart, aucune écriture,
 y compris ``updated_at``. Le passage qui écrit tient dans une transaction.
 
 Ensuite, le Markdown des corrigés publiés (``corriges/<slug>/{brut,guide}.md``)
 est relu quand son ETag a changé, et ``contenu`` mis à jour en base
-(``catalog.sync_corriges``). Indépendant du premier passage : l'un peut
-échouer sans bloquer l'autre.
+(``catalog.sync_corriges``). La commande signale les corrigés en base absents
+de R2. Lancée par le cron Render, pas par le process web.
 
     python manage.py sync_catalog_from_r2
     python manage.py sync_catalog_from_r2 --dry-run
@@ -24,24 +25,26 @@ from django.db import transaction
 
 from catalog.cache_markdown import vider_cache_markdown
 from catalog.document_store import client_s3, parametres_r2, variables_r2_manquantes
-from catalog.models import ExamContext
+from catalog.models import EmpreinteR2, ExamContext
+from catalog.presence import aligner_presence
+from catalog.sync_corriges import absents, rafraichir_corriges
 from catalog.sync_corriges import decrire as decrire_corriges
-from catalog.sync_corriges import rafraichir_corriges
 from catalog.sync_r2 import (
     ListeInutilisable,
     appliquer_deplacements,
     decrire,
     deplacements,
     ecrire,
+    empreinte_objets,
     jeu_canonique,
     liens_effectifs,
+    lire_objets,
     lire_prefixe,
     preparer,
 )
 
 
-def charger_listes() -> tuple[set[str], set[str]]:
-    """Listes brutes ``annales/`` et ``copies/``. Lève si l'une est inutilisable."""
+def _client_r2():
     try:
         params = parametres_r2()
         client = client_s3(
@@ -51,9 +54,48 @@ def charger_listes() -> tuple[set[str], set[str]]:
         )
     except ImproperlyConfigured as exc:
         raise ListeInutilisable(str(exc)) from exc
-    annales = lire_prefixe(client, params["bucket"], "annales")
-    copies = lire_prefixe(client, params["bucket"], "copies")
+    return client, params["bucket"]
+
+
+def charger_listes() -> tuple[set[str], set[str]]:
+    """Listes brutes ``annales/`` et ``copies/``. Lève si l'une est inutilisable."""
+    client, bucket = _client_r2()
+    annales = lire_prefixe(client, bucket, "annales")
+    copies = lire_prefixe(client, bucket, "copies")
     return annales, copies
+
+
+def charger_metadonnees() -> dict[str, tuple[str, str]]:
+    """Inventaire ``annales/``, ``copies/`` et ``corriges/`` avec ETag et LastModified."""
+    client, bucket = _client_r2()
+    objets: dict[str, tuple[str, str]] = {}
+    for prefixe in ("annales", "copies", "corriges"):
+        objets.update(lire_objets(client, bucket, prefixe))
+    return objets
+
+
+def _epreuves_du_plan():
+    """Itère les fiches dont le plan a besoin. Pas de ``list(objects.all())``."""
+    return tuple(
+        ExamContext.objects.only(
+            "id",
+            "slug",
+            "concours",
+            "filiere",
+            "matiere",
+            "annee",
+            "has_sujet",
+            "has_rapport",
+            "sujet_url",
+            "rapport_url",
+            "chemin_sujet_md",
+            "chemin_rapport_md",
+            "chemin_copie_md",
+            "cles_copies",
+            "filieres_liees",
+            "cles_annales",
+        ).iterator(chunk_size=200)
+    )
 
 
 class Command(BaseCommand):
@@ -70,13 +112,57 @@ class Command(BaseCommand):
         )
 
     def handle(self, *args, **options) -> None:
-        self._fiches(options)
-        self._corriges(options)
+        meta = None
+        if not variables_r2_manquantes():
+            try:
+                meta = charger_metadonnees()
+            except ListeInutilisable as exc:
+                self.stderr.write(f"Liste inutilisable ({exc}). Aucune écriture.")
+                self._corriges(options)
+                return
+            if self._sans_changement(meta, options):
+                self._aligner_vides(meta, options)
+                self._signaler_absents(meta)
+                return
+        fiches_ok = self._fiches(options, meta)
+        if fiches_ok and meta is not None and not options["dry_run"]:
+            aligner_presence(frozenset(meta))
+        corriges_ok = self._corriges(options)
+        if fiches_ok and corriges_ok and meta is not None and not options["dry_run"]:
+            self._memoriser(meta)
+        if meta is not None:
+            self._signaler_absents(meta)
 
-    def _corriges(self, options) -> None:
+    def _sans_changement(self, meta: dict[str, tuple[str, str]], options) -> bool:
+        if options["dry_run"]:
+            return False
+        stockee = EmpreinteR2.objects.values_list("empreinte", flat=True).first()
+        return bool(stockee) and stockee == empreinte_objets(meta)
+
+    def _aligner_vides(self, meta: dict[str, tuple[str, str]], options) -> None:
+        if options["dry_run"]:
+            return
+        aligner_presence(frozenset(meta), seulement_vides=True)
+
+    def _memoriser(self, meta: dict[str, tuple[str, str]]) -> None:
+        valeur = empreinte_objets(meta)
+        ligne = EmpreinteR2.objects.first()
+        if ligne is None:
+            EmpreinteR2.objects.create(empreinte=valeur)
+            return
+        if ligne.empreinte == valeur:
+            return
+        ligne.empreinte = valeur
+        ligne.save(update_fields=["empreinte", "relevee_le"])
+
+    def _signaler_absents(self, meta: dict[str, tuple[str, str]]) -> None:
+        for ligne in absents(set(meta)):
+            self.stdout.write(ligne)
+
+    def _corriges(self, options) -> bool:
         # Sans R2 (dev, tests), rien à relire : les corrigés viennent d'ingest_catalog.
         if variables_r2_manquantes():
-            return
+            return True
         try:
             params = parametres_r2()
             client = client_s3(
@@ -87,19 +173,24 @@ class Command(BaseCommand):
             bilan = rafraichir_corriges(client, params["bucket"], dry_run=options["dry_run"])
         except (ImproperlyConfigured, ListeInutilisable) as exc:
             self.stderr.write(f"Corrigés : liste inutilisable ({exc}). Aucune écriture.")
-            return
+            return False
         for ligne in decrire_corriges(bilan):
             self.stdout.write(ligne)
         if bilan.mis_a_jour and not options["dry_run"]:
             vider_cache_markdown()
+        return True
 
-    def _fiches(self, options) -> None:
+    def _fiches(self, options, meta: dict[str, tuple[str, str]] | None) -> bool:
         try:
-            annales, copies = charger_listes()
+            if meta is None:
+                annales, copies = charger_listes()
+            else:
+                annales = {cle for cle in meta if cle.startswith("annales/")}
+                copies = {cle for cle in meta if cle.startswith("copies/")}
             brut = set(annales) | set(copies)
             moves = deplacements(brut)
             virtuel = jeu_canonique(brut, moves)
-            epreuves = list(ExamContext.objects.all())
+            epreuves = _epreuves_du_plan()
             plan = preparer(
                 {cle for cle in virtuel if cle.startswith("annales/")},
                 {cle for cle in virtuel if cle.startswith("copies/")},
@@ -108,7 +199,7 @@ class Command(BaseCommand):
             )
         except ListeInutilisable as exc:
             self.stderr.write(f"Liste inutilisable ({exc}). Aucune écriture.")
-            return
+            return False
 
         for move in moves:
             self.stdout.write(f"déplacer {move.source} vers {move.destination}")
@@ -116,9 +207,9 @@ class Command(BaseCommand):
             self.stdout.write(ligne)
         if options["dry_run"]:
             self.stdout.write("Dry-run terminé. Rien n'a été écrit.")
-            return
+            return False
         if not plan.a_un_diff and not moves:
-            return
+            return True
         if plan.a_un_diff:
             with transaction.atomic():
                 ecrire(plan)
@@ -128,6 +219,7 @@ class Command(BaseCommand):
         if moves:
             deplacer_objets(moves)
             vider_cache_markdown()
+        return True
 
 
 def deplacer_objets(moves) -> None:

@@ -145,6 +145,7 @@ class FicheVariantesTests(AvecFront, TestCase):
             annee=2022,
             slug=SLUG_2022,
             cles_copies=cles,
+            presence={"copie_md": True, "copie_pdf": True},
         )
 
         detail = self.client.get(f"/api/catalog/epreuves/{SLUG_2022}/").json()
@@ -209,6 +210,7 @@ class FicheVariantesTests(AvecFront, TestCase):
             matiere="Maths A",
             annee=2024,
             slug="x-ens_mp_maths-a_2024",
+            presence={"sujet_md": True, "sujet_pdf": True},
         )
         self._ecrire("annales/x-ens/mp/maths-a/2024/sujet.pdf", "%PDF")
         self._ecrire("annales/x-ens/mp/maths-a/2024/sujet.md", PHRASE_VOISINE)

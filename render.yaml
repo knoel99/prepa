@@ -50,10 +50,10 @@ services:
     # gardent gthread (client S3 et cache de fiches sont thread-safe) : la
     # boucle principale envoie le heartbeat pendant une lecture R2, et le
     # trafic tient dans trois fils. max-requests recycle le worker, la RSS
+<<<<<<< HEAD
     # montait sans redescendre. -c retire /healthz de ce compteur. La sonde
     # Render (~14 fois par minute) redémarrait sinon le worker en moins
-    # d'une heure. Pas de --preload : le fil de sync naît dans wsgi.py et
-    # ne doit pas tourner dans le maître.
+    # d'une heure. Pas de --preload : le maître ne garde pas une copie du tas.
     startCommand: "cd apps/api && BELLECOPIE_DB_RUNTIME=1 gunicorn -c config/gunicorn_conf.py config.wsgi:application --bind 0.0.0.0:$PORT --worker-class gthread --workers 1 --threads 3 --max-requests 500 --max-requests-jitter 100 --timeout 60 --graceful-timeout 25 --keep-alive 5 --worker-tmp-dir /dev/shm"
     healthCheckPath: /healthz
     maxShutdownDelaySeconds: 45
@@ -73,6 +73,42 @@ services:
           name: bellecopie-db
           property: connectionString
       - key: BELLECOPIE_FRONT_SECRET       # même valeur que bellecopie-front, dashboard
+        sync: false
+
+  # Synchro R2 hors du process web. Même cadence que l'ancien fil (15 min).
+  # Les noms R2_* sont saisis au dashboard (sync: false) : pas de secret ici.
+  - type: cron
+    name: bellecopie-sync-r2
+    runtime: python
+    region: frankfurt
+    plan: starter
+    schedule: "*/15 * * * *"
+    buildCommand: "pip install -e '.[web]'"
+    startCommand: "cd apps/api && python manage.py sync_catalog_from_r2"
+    buildFilter:
+      paths:
+        - src/**
+        - apps/api/**
+        - pyproject.toml
+        - render.yaml
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: PYTHON_VERSION
+        value: "3.12.9"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: bellecopie-db
+          property: connectionString
+      - key: R2_BUCKET
+        sync: false
+      - key: R2_ENDPOINT_URL
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
         sync: false
 
   # Front Next.js (App Router, SSR). Sert les pages, le BFF /compte et proxifie /api/* vers l'API interne.

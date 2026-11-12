@@ -5,8 +5,8 @@ les PDF et Markdown stockés viennent du store fichiers (disque ou R2). Les GET
 JSON réussis portent un Cache-Control court (le contenu ne change qu'à l'ingestion)
 et `Vary: X-Bellecopie-Front` (posé par le middleware, pour les caches partagés).
 
-Les listes sont annotées (pas de N+1 SQL). La présence des fichiers est un
-inventaire du store, pas une lecture par épreuve. Les routes historiques
+Les listes sont annotées (pas de N+1 SQL). La présence des fichiers est la
+colonne `presence`, pas un listage du store. Les routes historiques
 `sujet` / `rapport` redirigent vers la banque. Le Markdown lu depuis le
 chemin stocké (`chemin_*_md`) part sur `…/sujet/markdown`,
 `…/rapport/markdown` et `…/copie/markdown`, pas dans le JSON de la fiche.
@@ -30,7 +30,6 @@ from .corpus_v1 import filtrer_v1, urls_officielles
 from .filieres import decouper_liste
 from .markdown_fiche import lire_markdown
 from .models import NATURES_CORRIGE, ExamContext, GeneratedCopy, NatureCopie, ValidationCorrige
-from .presence import cles_publiees
 from .serializers import ExamContextDetailSerializer, ExamContextListSerializer
 
 # Types d'URL officielle (le modèle Document PDF a été retiré).
@@ -71,8 +70,7 @@ def _annoter(qs):
     corrigé brut ou guidé est publié. Trois sous-requêtes `EXISTS` corrélées et
     un `COUNT` : une seule requête SQL pour toute la page (pas de N+1).
 
-    Les drapeaux de fichiers (Markdown, PDF) ne sont pas des annotations SQL :
-    ils décrivent le store, via `cles_publiees` posé dans le contexte serializer.
+    Les drapeaux de fichiers (Markdown, PDF) sont la colonne `presence`.
     """
     publiees = Q(copies__published=True, copies__nature=NatureCopie.COPIE)
 
@@ -104,16 +102,7 @@ class _CachePublicMixin:
         return response
 
 
-class _DocumentsMixin:
-    """Inventaire du store, une fois par requête, partagé par toutes les lignes."""
-
-    def get_serializer_context(self):
-        contexte = super().get_serializer_context()
-        contexte["cles_documents"] = cles_publiees()
-        return contexte
-
-
-class ExamContextListView(_CachePublicMixin, _DocumentsMixin, generics.ListAPIView):
+class ExamContextListView(_CachePublicMixin, generics.ListAPIView):
     """Catalogue publié : épreuves ingérées, semis Démo compris.
 
     Filtres inchangés : ``concours``, ``filiere``, ``matiere``, ``annee``, ``q``,
@@ -155,7 +144,7 @@ class ExamContextListView(_CachePublicMixin, _DocumentsMixin, generics.ListAPIVi
         return qs.order_by("-annee", "concours", "filiere", "matiere")
 
 
-class ExamContextDetailView(_CachePublicMixin, _DocumentsMixin, generics.RetrieveAPIView):
+class ExamContextDetailView(_CachePublicMixin, generics.RetrieveAPIView):
     serializer_class = ExamContextDetailSerializer
     lookup_field = "slug"
 

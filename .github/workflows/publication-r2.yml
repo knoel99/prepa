@@ -11,7 +11,7 @@
 # lui qui prime sur celui des tags. Le contenu publié ne doit porter aucune marque :
 # l'étape de vérification échoue sinon (`bellecopie.export.sans_marque`). Les autres
 # familles (annales, copies, programmes) reçoivent des dossiers vides : rien d'autre ne part.
-# L'API relit R2 toutes les 15 min (`sync_catalog_from_r2`) : aucun accès à Postgres ici.
+# Le cron bellecopie-sync-r2 relit R2 (`sync_catalog_from_r2`) : aucun accès à Postgres ici.
 name: Publication R2
 
 on:

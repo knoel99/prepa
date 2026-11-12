@@ -23,6 +23,8 @@ from __future__ import annotations
 from django.conf import settings
 from django.db import models
 
+from .concours import JETONS_INTERDITS, concours_canonique
+
 
 class ExamContext(models.Model):
     """Une épreuve de concours, indépendamment de toute copie."""
@@ -52,6 +54,9 @@ class ExamContext(models.Model):
     # Clés d'annales réellement servies (souvent la filière canonique). Vide :
     # la présence se déduit du chemin de la ligne.
     cles_annales = models.JSONField(blank=True, default=list)
+    # Drapeaux de fichiers tenus par la synchro R2. Null : pas encore aligné.
+    # Les vues lisent cette colonne et ne listent pas le seau.
+    presence = models.JSONField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -63,9 +68,40 @@ class ExamContext(models.Model):
             models.Index(fields=["filiere", "matiere"]),
             models.Index(fields=["concours", "annee"]),
         ]
+        constraints = [
+            models.CheckConstraint(
+                condition=~models.Q(concours__in=JETONS_INTERDITS),
+                name="catalogue_epreuve_concours_canonique",
+            )
+        ]
+
+    def save(self, *args, **kwargs):
+        canon = concours_canonique(self.concours)
+        if canon != self.concours:
+            self.concours = canon
+            champs = kwargs.get("update_fields")
+            if champs is not None:
+                kwargs["update_fields"] = list(dict.fromkeys([*champs, "concours"]))
+        super().save(*args, **kwargs)
 
     def __str__(self) -> str:
         return f"{self.concours} {self.filiere} {self.matiere} {self.annee}"
+
+
+class EmpreinteR2(models.Model):
+    """Empreinte du dernier inventaire R2 appliqué (clé, ETag, LastModified).
+
+    Une seule ligne. Un passage dont l'empreinte n'a pas bougé n'écrit rien.
+    """
+
+    empreinte = models.CharField(max_length=64)
+    relevee_le = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        db_table = "catalogue_empreinte_r2"
+
+    def __str__(self) -> str:
+        return self.empreinte
 
 
 class NatureCopie(models.TextChoices):

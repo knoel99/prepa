@@ -170,12 +170,15 @@ publiées, elles sont gardées en tag `archive/<branche>` puis supprimées. Vers
 jury) ; la précédente, `archive/donnees/corriges-sans-marque`, sert de retour arrière (republier
 ce tag rétablit les corrigés d'avant la révision).
 
-L'API relit R2 toutes les 15 min (`sync_catalog_from_r2`) : les fiches (`annales/`, `copies/`),
+Le cron Render `bellecopie-sync-r2` lance `sync_catalog_from_r2` toutes les 15 min,
+hors du process web : les fiches (`annales/`, `copies/`), la colonne `presence`,
 puis le **Markdown des corrigés** (`corriges/<slug>/{brut,guide}.md`). Quand l'ETag d'un objet
 diffère de `meta["r2_etag"]` de la ligne, l'objet est relu, les liens de figures réécrits comme à
-l'ingestion, et `GeneratedCopy.contenu` mis à jour (`catalog/sync_corriges.py`). Republier un
-corrigé sur R2 suffit donc à changer ce que le site affiche, en 15 min au plus. La revue
-(`analyse`) ne part pas sur R2 : seul `ingest_catalog` la met à jour.
+l'ingestion, et `GeneratedCopy.contenu` mis à jour (`catalog/sync_corriges.py`). Un passage
+sans changement d'ETag ni de LastModified n'écrit rien. Republier un
+corrigé sur R2 suffit donc à changer ce que le site affiche, au prochain passage. La revue
+(`analyse`) ne part pas sur R2 : seul `ingest_catalog` la met à jour. La commande signale
+aussi les corrigés présents en base et absents du seau.
 
 ### Copies IA déjà publiées (`nettoyage-marque-r2.yml`)
 

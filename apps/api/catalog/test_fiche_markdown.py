@@ -59,6 +59,7 @@ class FicheMarkdownTests(AvecFront, TestCase):
             annee=annee,
             slug=slug,
             has_sujet=True,
+            presence={"sujet_pdf": True},
             **chemins,
         )
 
