@@ -104,6 +104,27 @@ describe("proxy serveur", () => {
     });
   });
 
+  it("retire les en-têtes transmis pour le réseau privé", () => {
+    avecOrigine(HOSTPORT, () => {
+      const requete = new NextRequest(
+        "https://front.exemple/api/catalog/epreuves/x/sujet/markdown",
+        {
+          headers: {
+            "x-forwarded-for": "203.0.113.8",
+            "x-forwarded-proto": "https",
+            forwarded: "for=203.0.113.8",
+          },
+        },
+      );
+      const noms = (proxy(requete).headers.get("x-middleware-override-headers") ?? "")
+        .split(",")
+        .map((nom) => nom.trim().toLowerCase());
+      assert.equal(noms.includes("x-forwarded-for"), false);
+      assert.equal(noms.includes("x-forwarded-proto"), false);
+      assert.equal(noms.includes("forwarded"), false);
+    });
+  });
+
   it("réécrit vers le repli local quand API_ORIGIN est absente", () => {
     avecOrigine(undefined, () => {
       const requete = new NextRequest("https://front.exemple/api/schema/");

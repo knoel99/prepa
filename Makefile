@@ -353,7 +353,7 @@ deploy:
 	@echo ""
 	@echo "Frontend Next.js :"
 	@echo "  - Déployer séparément (Vercel recommandé ou Render Static Site)."
-	@echo "  - Définir la variable d'environnement : API_ORIGIN=https://votre-api.onrender.com"
+	@echo "  - API_ORIGIN vient du hostport privé (fromService). Ne pas poser d'URL publique."
 	@echo "  - Sur l'API Django, ajouter DJANGO_CSRF_TRUSTED_ORIGINS avec l'origine du front."
 	@echo ""
 	@echo "Variables secrètes (dashboard Render) :"
