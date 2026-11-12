@@ -12,5 +12,5 @@ Taper un mot dans « Rechercher une épreuve… » du bandeau, puis Entrée.
 `parcours.mjs catalogue` : remplit le champ sans JavaScript et vérifie l'URL `/epreuves?q=maths`, puis compte les liens de fiche. Il refait ensuite la recherche avec JavaScript, déplie la première famille et compte les liens de fiche.
 
 ## Gotchas
-- **Défaut connu (KO attendu)** : sans JavaScript, les familles restent repliées. Leur ouverture dépend de `useState` (`apps/web/src/components/TableauCatalogue.tsx:188`) et les liens des fiches ne sont pas dans le HTML. La recherche aboutit, mais ses résultats ne sont pas atteignables.
+- Sans JavaScript, le bouton d'une famille ne peut rien ouvrir : les lignes des familles repliées sont toujours dans le HTML (`tr.catalogue__ligne--repliee`, masquées en CSS) et une règle `<noscript>` de `TableauCatalogue.tsx` les affiche. Avec JavaScript, elles restent masquées tant que la famille est repliée : compter les liens **visibles**, pas tous les liens du DOM.
 - La recherche garde l'année par défaut 2026 (pastille « Année 1 ») : chercher « demo » (fiche 2024) ne trouve rien sans `&annee=2024`.

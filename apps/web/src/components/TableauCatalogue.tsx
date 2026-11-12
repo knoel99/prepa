@@ -132,11 +132,19 @@ function Coche() {
   );
 }
 
-function LigneEpreuve({ ep, nbFils }: { ep: EpreuveList; nbFils: number }) {
+function LigneEpreuve({
+  ep,
+  nbFils,
+  repliee = false,
+}: {
+  ep: EpreuveList;
+  nbFils: number;
+  repliee?: boolean;
+}) {
   const filiere = libelleFiliere(ep.filiere);
   const matiere = libelleMatiere(ep.matiere);
   return (
-    <tr className="catalogue__ligne">
+    <tr className={repliee ? "catalogue__ligne catalogue__ligne--repliee" : "catalogue__ligne"}>
       <td className="catalogue__filiere" title={filiere}>
         {filiere}
       </td>
@@ -209,9 +217,16 @@ function GroupeFamille({
           </button>
         </th>
       </tr>
-      {ouvert ? epreuves.map((ep) => (
-            <LigneEpreuve key={ep.slug} ep={ep} nbFils={lireNbFils(compteurs, ep.slug)} />
-          )) : null}
+      {/* Lignes toujours dans le HTML : une famille repliée les masque en CSS, et
+          <noscript> (CadreCatalogue) les rend visibles quand le bouton ne peut pas s'ouvrir. */}
+      {epreuves.map((ep) => (
+        <LigneEpreuve
+          key={ep.slug}
+          ep={ep}
+          nbFils={lireNbFils(compteurs, ep.slug)}
+          repliee={!ouvert}
+        />
+      ))}
     </tbody>
   );
 }
@@ -240,6 +255,10 @@ function CadreCatalogue({
       className="catalogue h-full w-full max-w-full overflow-auto rounded-lg border border-filet bg-surface"
       data-densite={DENSITE_CATALOGUE}
     >
+      {/* Sans JavaScript, une famille repliée ne peut pas s'ouvrir : tout est déplié. */}
+      <noscript>
+        <style>{".catalogue__ligne--repliee{display:table-row}"}</style>
+      </noscript>
       <table className="catalogue__table" aria-label="Annales corrigées">
         <colgroup>
           {COLONNES.map((colonne) => (

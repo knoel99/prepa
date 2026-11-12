@@ -1477,6 +1477,10 @@ col.catalogue__discussions,
   transition: background-color var(--duree-rapide) var(--ease-standard);
 }
 
+.catalogue__ligne--repliee {
+  display: none;
+}
+
 .catalogue__ligne:hover {
   background: var(--color-survol);
 }
