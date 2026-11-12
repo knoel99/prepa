@@ -1,0 +1,1523 @@
+Liberté • Égalité • Fraternité
+RÉPUBLIQUE FRANÇAISE
+MINISTÈRE
+DE L'ENSEIGNEMENT
+SUPÉRIEUR,
+DE LA RECHERCHE
+ET DE L'INNOVATION
+
+# Classes préparatoires aux grandes écoles
+
+## Filière scientifique
+
+### Voie Physique, chimie et sciences de l'ingénieur (PCSI)
+
+#### Annexe 1
+
+#### Programme de mathématiques
+
+© Ministère de l'enseignement supérieur, de la recherche et de l'innovation, 2021
+http://www.enseignementsup-recherche.gouv.fr
+
+Mathématiques – PCSI
+
+# Classe préparatoire PCSI
+Programme de mathématiques
+
+## Table des matières
+
+[tbl-0.md](tbl-0.md)
+
+© Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
+https://www.enseignementsup-recherche.gouv.fr
+
+Mathématiques PCSI
+1/32
+
+# Préambule
+
+Les programmes de mathématiques des classes préparatoires scientifiques MPSI, PCSI, PTSI, MP2I, MP, PC, PSI, PT, MPI sont conçus comme un socle cohérent et ambitieux de connaissances et de capacités, avec l'objectif de préparer les étudiantes et étudiants à poursuivre avec succès dans les écoles et les universités un cursus de formation aux métiers de l'ingénierie, de l'enseignement, de la recherche.
+
+## Objectifs de formation
+
+En classe préparatoire scientifique, les mathématiques constituent conjointement une discipline scientifique à part entière, développant des concepts, des résultats, des méthodes et une démarche spécifiques, et une discipline fournissant des connaissances et des méthodes nécessaires aux autres disciplines scientifiques.
+
+La formation est conçue en fonction de quatre objectifs essentiels :
+
+- fournir un solide bagage de connaissances, de concepts et de méthodes;
+- exploiter toute la richesse de la démarche mathématique : analyser un problème, expérimenter sur des exemples, formuler une conjecture, élaborer et mettre en œuvre des concepts et des résultats théoriques, rédiger une solution rigoureuse, contrôler les résultats obtenus et évaluer la pertinence des concepts et des résultats au regard du problème posé;
+- développer l'intuition, l'imagination, le raisonnement et la rigueur;
+- promouvoir la réflexion personnelle des étudiantes et étudiants sur les problèmes et les phénomènes mathématiques, sur la portée des concepts, des hypothèses, des résultats et des méthodes, au moyen d'exemples et de contre-exemples; développer ainsi une attitude de questionnement et de recherche.
+
+En continuité avec les programmes de mathématiques du lycée, les programmes des classes préparatoires scientifiques définissent un corpus de connaissances et de capacités et explicitent six grandes compétences mathématiques :
+
+- **chercher**, mettre en œuvre des stratégies : découvrir une problématique, l'analyser, la transformer ou la simplifier, expérimenter sur des exemples, formuler des hypothèses, identifier des particularités ou des analogies;
+- **modéliser** : extraire un problème de son contexte pour le traduire en langage mathématique, comparer un modèle à la réalité, le valider, le critiquer;
+- **représenter** : choisir le cadre (numérique, algébrique, géométrique ...) le mieux adapté pour traiter un problème ou représenter un objet mathématique, passer d'un mode de représentation à un autre, changer de registre;
+- **raisonner**, argumenter : effectuer des inférences inductives et déductives, conduire une démonstration, confirmer ou infirmer une conjecture;
+- **calculer**, utiliser le langage symbolique : manipuler des expressions contenant des symboles, organiser les différentes étapes d'un calcul complexe, effectuer un calcul automatisable à la main où à l'aide d'un instrument (calculatrice, logiciel...), contrôler les résultats;
+- **communiquer** à l'écrit et à l'oral : comprendre les énoncés mathématiques écrits par d'autres, rédiger une solution rigoureuse, présenter et défendre un travail mathématique.
+
+## Description et prise en compte des compétences
+
+### Chercher
+
+Cette compétence vise à développer les attitudes de questionnement et de recherche, au travers de réelles activités mathématiques, prenant place au sein ou en dehors de la classe. Les différents temps d'enseignement (cours, travaux dirigés, heures d'interrogation) doivent privilégier la découverte et l'exploitation de problématiques, la réflexion sur les démarches suivies, les hypothèses formulées et les méthodes de résolution. Le professeur ne saurait limiter son enseignement à un cours dogmatique : afin de développer les capacités d'autonomie des étudiants, il doit les amener à se poser eux-mêmes des questions, à prendre en compte une problématique mathématique, à utiliser des outils logiciels, et à s'appuyer sur la recherche et l'exploitation, individuelle ou en équipe, de documents.
+
+Les travaux proposés aux étudiants en dehors des temps d'enseignement doivent combiner la résolution d'exercices d'entraînement relevant de techniques bien répertoriées et l'étude de questions plus complexes. Posées sous forme de problèmes ouverts, elles alimentent un travail de recherche individuel ou collectif, nécessitant la mobilisation d'un large éventail de connaissances et de capacités.
+
+### Modéliser
+
+Le programme présente des notions, méthodes et outils mathématiques permettant de modéliser l'état et l'évolution de systèmes déterministes ou aléatoires issus de la rencontre du réel et du contexte, et éventuellement du traitement qui en a été fait par la mécanique, la physique, la chimie, les sciences de l'ingénieur. Ces interprétations viennent en retour éclairer les concepts fondamentaux de l'analyse, de l'algèbre linéaire, de la géométrie ou des probabilités. La modélisation contribue ainsi de façon essentielle à l'unité de la formation scientifique et valide les approches interdisciplinaires. À cet effet, il importe de promouvoir l'étude de questions mettant en œuvre des interactions
+
+© Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
+https://www.enseignementsup-recherche.gouv.fr
+
+Mathématiques PCSI
+2/32
+
+entre les différents champs de connaissance scientifique (mathématiques et physique, mathématiques et chimie, mathématiques et sciences industrielles, mathématiques et informatique).
+
+### **Représenter**
+
+Un objet mathématique se prête en général à des représentations issues de différents cadres ou registres : algébrique, géométrique, graphique, numérique. Élaborer une représentation, changer de cadre, traduire des informations dans plusieurs registres sont des composantes de cette compétence. Ainsi, en analyse, le concept de fonction s'appréhende à travers diverses représentations (graphique, numérique, formelle) ; en algèbre, un problème linéaire se prête à des représentations de nature géométrique, matricielle ou algébrique ; un problème de probabilités peut recourir à un arbre, un tableau, des ensembles. Le recours régulier à des figures ou à des croquis permet de développer une vision géométrique des objets abstraits et favorise de fructueux transferts d'intuition.
+
+### **Raisonner, argumenter**
+
+La pratique du raisonnement est au cœur de l'activité mathématique. Basé sur l'élaboration de liens déductifs ou inductifs entre différents éléments, le raisonnement mathématique permet de produire une démonstration, qui en est la forme aboutie et communicable. La présentation d'une démonstration par le professeur (ou dans un document) permet aux étudiants de suivre et d'évaluer l'enchaînement des arguments qui la composent ; la pratique de la démonstration leur apprend à créer et à exprimer eux-mêmes de tels arguments. L'intérêt de la construction d'un objet mathématique ou de la démonstration d'un théorème repose sur ce qu'elles apportent à la compréhension-même de l'objet ou du théorème : préciser une perception intuitive, analyser la portée des hypothèses, éclairer une situation, exploiter et réinvestir des concepts et des résultats théoriques.
+
+### **Calculer, manipuler des symboles, maîtriser le formalisme mathématique**
+
+Le calcul et la manipulation des symboles sont omniprésents dans les pratiques mathématiques. Ils en sont des composantes essentielles, inséparables des raisonnements qui les guident ou qu'en sens inverse ils outillent. Mener efficacement un calcul simple fait partie des compétences attendues des étudiants. En revanche, les situations dont la gestion manuelle ne relèverait que de la technicité seront traitées à l'aide d'outils de calcul formel ou numérique. La maîtrise des méthodes de calcul figurant au programme nécessite aussi la connaissance de leur cadre d'application, l'anticipation et le contrôle des résultats qu'elles permettent d'obtenir.
+
+### **Communiquer à l'écrit et à l'oral**
+
+La phase de mise au point d'un raisonnement et de rédaction d'une solution permet de développer les capacités d'expression. La qualité de la rédaction et de la présentation, la clarté et la précision des raisonnements, constituent des objectifs très importants. La qualité de structuration des échanges entre le professeur et sa classe, entre le professeur et chacun de ses étudiants, entre les étudiants eux-mêmes, doit également contribuer à développer des capacités de communication (écoute et expression orale) à travers la formulation d'une question, d'une réponse, d'une idée, d'hypothèses, l'argumentation de solutions ou l'exposé de démonstrations. Les travaux individuels ou en petits groupes proposés aux étudiants en dehors du temps d'enseignement, au lycée ou à la maison, (interrogations orales, devoirs libres, comptes rendus de travaux dirigés ou d'interrogations orales) contribuent fortement à développer cette compétence. La communication utilise des moyens diversifiés : les étudiants doivent être capables de présenter un travail clair et soigné, à l'écrit ou à l'oral, au tableau ou à l'aide d'un dispositif de projection.
+
+L'intégration des compétences à la formation des étudiants permet à chacun d'eux de gérer ses propres apprentissages de manière responsable en repérant ses points forts et ses points faibles, et en suivant leur évolution. Les compétences se recouvrent largement et il importe de les considérer globalement : leur acquisition doit se faire dans le cadre de situations suffisamment riches pour nécessiter la mobilisation de plusieurs d'entre elles.
+
+### **Unité de la formation scientifique**
+
+Il est important de mettre en valeur l'interaction entre les différentes parties du programme, tant au niveau du cours que des thèmes des travaux proposés aux étudiants. À titre d'exemples, la géométrie apparaît à la fois comme un terrain propice à l'introduction de l'algèbre linéaire, mais aussi comme un champ d'utilisation des concepts développés dans ce domaine du programme ; les probabilités utilisent le vocabulaire ensembliste et illustrent certains résultats d'analyse.
+
+La coopération des enseignants d'une même classe ou d'une même discipline et, plus largement, celle de l'ensemble des enseignants d'un cursus donné, doit contribuer de façon efficace et cohérente à la qualité de ces interactions. Il importe aussi que le contenu culturel et historique des mathématiques ne soit pas sacrifié au profit de la seule technicité. En particulier, il peut s'avérer pertinent d'analyser l'interaction entre un contexte historique et social donné, une problématique spécifique et la construction, pour la résoudre, d'outils mathématiques.
+
+© Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
+https://www.enseignementsup-recherche.gouv.fr
+
+Mathématiques PCSI
+3/32
+
+## Architecture et contenu du programme
+
+L'année est découpée en deux semestres. Les contenus du programme peuvent se répartir en trois champs : algèbre, analyse et probabilités. L'algèbre et l'analyse occupent le plus grand volume sur les deux semestres, tandis que les probabilités sont introduites au second semestre. Si la géométrie n'apparaît pas comme un champ autonome, son importance dans la représentation des objets du programme ne saurait être sous-estimée. Ainsi, le programme préconise le recours à des figures géométriques pour l'étude des nombres complexes, l'algèbre linéaire, les espaces euclidiens, les fonctions d'une variable réelle. Les notions de géométrie affine et euclidienne étudiées au lycée sont reprises dans un cadre plus général.
+
+L'étude de chaque domaine permet de développer des aptitudes au raisonnement et à la modélisation et d'établir des liens avec les autres disciplines.
+
+Outre l'étude des nombres complexes, le programme d'algèbre comprend deux volets. Le premier est l'étude des polynômes à une indéterminée. Le second, nettement plus volumineux, est consacré aux notions de base de l'algèbre linéaire, pour laquelle un équilibre est réalisé entre les points de vue géométrique et numérique. Il importe de souligner le caractère général des méthodes linéaires, notamment à travers leurs interventions en analyse et en géométrie.
+
+Le programme d'analyse est centré autour des concepts fondamentaux de fonction et de suite. Les interactions entre les aspects discret et continu sont mises en valeur. Le programme d'analyse combine l'étude de problèmes qualitatifs et quantitatifs, il développe conjointement l'étude du comportement global de suite ou de fonction avec celle de leur comportement local ou asymptotique. À ce titre, les méthodes de l'analyse asymptotique font l'objet d'une section spécifique, qui est exploité ultérieurement dans l'étude des séries. Pour l'étude des solutions des équations, le programme allie les problèmes d'existence et d'unicité, les méthodes de calcul exact et les méthodes d'approximation. Enfin, les fonctions de deux variables préparent au programme de deuxième année.
+
+L'enseignement des probabilités se place dans le cadre des univers finis. Il a vocation à interagir avec le reste du programme. La notion de variable aléatoire permet d'aborder des situations réelles nécessitant une modélisation probabiliste. L'accent mis sur cette notion permet de travailler rapidement avec des événements construits en termes de variables aléatoires.
+
+La pratique de calculs simples permet aux étudiants de s'approprier de manière effective les notions du programme. Le choix a donc été fait d'introduire très tôt un module substantiel visant à consolider les pratiques de calcul (dérivation des fonctions, calcul de primitives, résolution de certains types d'équations différentielles). Les théories sous-jacentes sont étudiées ultérieurement, ce qui doit en faciliter l'assimilation.
+
+Les étudiants doivent savoir mettre en œuvre directement (c'est-à-dire sans recourir à un instrument de calcul), sur des exemples simples, un certain nombre de méthodes de calcul, mais aussi connaître leur cadre d'application et la forme des résultats qu'elles permettent d'obtenir.
+
+En cohérence avec l'introduction d'un enseignement d'algorithmique au lycée, le programme encourage la démarche algorithmique et le recours à l'outil informatique (calculatrices, logiciels). Il identifie un certain nombre d'algorithmes qui doivent être connus et pratiqués par les étudiants. Ceux-ci doivent également savoir utiliser les fonctionnalités graphiques des calculatrices et des logiciels.
+
+Le volume global du programme a été conçu pour libérer des temps dédiés à une mise en activité effective des étudiants, quel que soit le contexte proposé (cours, travaux dirigés).
+
+## Organisation du texte
+
+Le programme définit les objectifs de l'enseignement et décrit les connaissances et les capacités exigibles des étudiants ; il précise aussi certains points de terminologie et certaines notations. Il fixe clairement les limites à respecter tant au niveau de l'enseignement que des épreuves d'évaluation, y compris par les opérateurs de concours.
+
+À l'intérieur de chaque semestre, le programme est décliné en sections. Chaque section comporte un bandeau définissant les objectifs essentiels et délimitant le cadre d'étude des notions qui lui sont relatives et un texte présenté en deux colonnes : à gauche figurent les contenus du programme (connaissances et méthodes) ; à droite un commentaire indique les capacités exigibles des étudiants, précise quelques notations ainsi que le sens ou les limites à donner à certaines questions. À l'intérieur de chaque semestre, le professeur conduit en toute liberté, dans le respect de la cohérence de la formation globale, l'organisation de son enseignement et le choix de ses méthodes. En particulier, la chronologie retenue dans la présentation des différentes sections de chaque semestre ne doit pas être interprétée comme un modèle de progression. Cependant, la progression retenue au cours du premier semestre doit respecter les objectifs de l'enseignement dispensé au cours de cette période. Ces objectifs sont détaillés dans le bandeau qui suit le titre « Premier semestre ».
+
+Parmi les connaissances (définitions, notations, énoncés, démonstrations, méthodes, algorithmes...) et les capacités de mobilisation de ces connaissances, le texte du programme délimite trois catégories :
+
+- celles qui sont exigibles des étudiants : il s'agit de l'ensemble des points figurant dans la colonne de gauche des différentes sections ;
+
+© Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
+https://www.enseignementsup-recherche.gouv.fr
+
+Mathématiques PCSI
+4/32
+
+- celles qui sont indiquées dans les bandeaux ou dans la colonne de droite comme étant « hors programme ». Elles ne doivent pas être traitées et ne peuvent faire l'objet d'aucune épreuve d'évaluation;
+- celles qui relèvent d'activités possibles ou souhaitables, mais qui ne sont pas exigibles des étudiants. Il s'agit en particulier des activités proposées pour illustrer les différentes notions du programme.
+
+Pour les démonstrations des théorèmes dont l'énoncé figure au programme et qui sont repérées dans la colonne de droite par la locution « démonstration non exigible », le professeur est libre d'apprécier, selon le cas, s'il est souhaitable de démontrer en détail le résultat considéré, d'indiquer seulement l'idée de sa démonstration, ou de l'admettre.
+
+Afin de faciliter l'organisation du travail des étudiants et de montrer l'intérêt des notions étudiées, il convient d'en aborder l'enseignement en coordination avec les autres disciplines scientifiques.
+
+© Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
+https://www.enseignementsup-recherche.gouv.fr
+
+Mathématiques PCSI
+5/32
+
+## Premier semestre
+
+Le premier semestre vise deux objectifs majeurs.
+
+- Aménager un passage progressif de la classe de terminale à l'enseignement supérieur, en commençant par renforcer et approfondir les connaissances des bacheliers. À ce titre, trois sections jouent un rôle particulier.
+  - La section « Raisonnement et vocabulaire ensembliste » regroupe des notions dont la plupart ont été mises en place au lycée. Il s'agit de les consolider et de les structurer afin qu'elles soient maîtrisées par les étudiants à la fin du premier semestre. Cette section n'a pas vocation à être enseignée d'un seul tenant ni en tout début de semestre.
+  - Les sections « Compléments de calcul algébrique et de trigonométrie » et « Techniques fondamentales de calcul différentiel et intégral » sont axées sur les techniques de calcul. La seconde est fondée sur des théorèmes admis à ce stade, mais démontrés plus loin dans le programme. Cette présentation en deux temps, destinée à faciliter les apprentissages, peut être modulée par le professeur.
+- Susciter la curiosité et l'intérêt des étudiants en leur présentant un spectre suffisamment large de problématiques et de champs nouveaux.
+  - La section « Nombres complexes » permet l'étude algébrique et géométrique de ces nombres. Elle aborde des applications à la trigonométrie ainsi qu'une première approche des équations algébriques.
+  - Les sections « Nombres réels et suites numériques » et « Limites, continuité, dérivabilité » fondent l'analyse réelle sur des bases solides.
+  - La section « Calcul matriciel et systèmes linéaires » fournit le vocabulaire et les techniques de résolution des systèmes linéaires, et prépare l'algèbre linéaire du second semestre.
+  - Par les possibilités qu'elle offre de combiner beaucoup d'idées et de techniques étudiées au cours du premier semestre, la section « Polynômes » constitue un objet d'étude pertinent pour la fin du semestre.
+
+Le professeur organise l'enseignement de la manière qui lui semble la plus profitable, en gardant à l'esprit le fait que la maîtrise rapide des techniques de calcul est un impératif, notamment en vue de l'enseignement de physique-chimie. Les ensembles de nombres usuels $\mathbb{N}$, $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$ sont supposés connus. Toute construction est hors programme.
+
+### Raisonnement et vocabulaire ensembliste
+
+*Cette section regroupe les différents points de vocabulaire, notations, outils et raisonnements nécessaires aux étudiants pour la conception et la rédaction efficace d'une démonstration mathématique. Ces notions doivent être introduites de manière progressive. Leur acquisition est un objectif pour la fin du premier semestre.*
+
+*Le programme se limite strictement aux notions de base figurant ci-dessous. Toute étude systématique de la logique, de la théorie des ensembles ou de l'arithmétique est hors programme.*
+
+[tbl-1.md](tbl-1.md)
+
+© Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
+https://www.enseignementsup-recherche.gouv.fr
+
+Mathématiques PCSI
+6/32
+
+CONTENUS
+
+CAPACITÉS & COMMENTAIRES
+
+# c) Ensembles de nombres usuels
+
+Entiers naturels, entiers relatifs, divisibilité dans $\mathbb{Z}$, diviseurs, multiples.
+
+Théorème de la division euclidienne.
+
+PGCD de deux entiers relatifs dont l'un au moins est non nul.
+
+PPCM.
+
+Algorithme d'Euclide.
+
+Nombre premier.
+
+L'ensemble des nombres premiers est infini.
+
+Existence et unicité de la décomposition d'un entier naturel non nul en produit de nombres premiers.
+
+Nombres décimaux, rationnels, réels, irrationnels.
+
+Le PGCD de $a$ et $b$ est défini comme étant le plus grand élément (pour l'ordre naturel dans $\mathbb{Z}$) de l'ensemble des diviseurs communs à $a$ et $b$.
+
+La démonstration est hors programme.
+
+Application au calcul du PGCD et du PPCM.
+
+La construction des ensembles de nombres usuels, en particulier celle de $\mathbb{R}$, est hors programme.
+
+# d) Applications
+
+Application d'un ensemble dans un ensemble.
+
+Graphe d'une application.
+
+Famille d'éléments d'un ensemble.
+
+Fonction indicatrice d'une partie d'un ensemble.
+
+Restriction et prolongement.
+
+Image directe.
+
+Image réciproque.
+
+Composition.
+
+Injection, surjection. Composée de deux injections, de deux surjections.
+
+Bijection, réciproque. Composée de deux bijections, réciproque de la composée.
+
+Le point de vue est intuitif : une application de $E$ dans $F$ associe à tout élément de $E$ un unique élément de $F$.
+
+Le programme ne distingue pas les notions de fonction et d'application.
+
+Notations $\mathscr{F}(E, F)$ et $F^E$.
+
+Notation $\mathbb{I}_A$.
+
+Notation $f|_A$.
+
+Notation $f(A)$.
+
+Notation $f^{-1}(B)$. Cette notation pouvant prêter à confusion, on peut provisoirement en utiliser une autre.
+
+Notation $f^{-1}$. Compatibilité de cette notation avec celle de l'image réciproque.
+
+© Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
+https://www.enseignementsup-recherche.gouv.fr
+
+Mathématiques PCSI
+7/32
+
+# Compléments de calcul algébrique et de trigonométrie
+
+Cette section « boîte à outils » complète l'enseignement du lycée sur un certain nombre de points importants pour la suite :
+
+- calculs de sommes et de produits, dont la formule du binôme;
+- résolution de petits systèmes linéaires par l'algorithme du pivot;
+- manipulation d'inégalités et résolution d'inéquations;
+- utilisation du cercle trigonométrique, manipulation des lignes et fonctions trigonométriques.
+
+CONTENUS
+
+CAPACITÉS & COMMENTAIRES
+
+## a) Sommes et produits
+
+Somme et produit d'une famille finie de nombres réels.
+
+Sommes et produits télescopiques, exemples de changements d'indices et de regroupements de termes.
+
+Expressions simplifiées de $$\sum_{k=1}^{n} k$$, $$\sum_{k=1}^{n} k^2$$, $$\sum_{k=0}^{n} x^k$$.
+
+Factorisation de $$a^n - b^n$$ par $$a - b$$.
+
+Sommes doubles. Produit de deux sommes finies.
+
+Rappels sur la factorielle, les coefficients binomiaux.
+
+Formule du binôme dans $$\mathbb{R}$$.
+
+Notations $$\sum_{i \in I} a_i$$, $$\sum_{i=1}^{n} a_i$$, $$\prod_{i \in I} a_i$$, $$\prod_{i=1}^{n} a_i$$. Cas où $$I$$ est vide.
+
+Dans la pratique, on est libre de présenter les calculs avec des points de suspension.
+
+Exemples de sommes triangulaires.
+
+Convention $$\binom{n}{k} = 0$$ pour $$k < 0$$ et $$k > n$$.
+
+## b) Résolution de petits systèmes linéaires par la méthode du pivot
+
+Système linéaire à coefficients réels de deux ou trois équations à deux ou trois inconnues.
+
+Algorithme du pivot et mise en évidence des opérations élémentaires.
+
+Interprétation géométrique : intersection de droites dans $$\mathbb{R}^2$$, de plans dans $$\mathbb{R}^3$$.
+
+Notations $$L_i \leftrightarrow L_j$$, $$L_i \leftarrow \lambda L_i$$ ($$\lambda \neq 0$$), $$L_i \leftarrow L_i + \lambda L_j$$.
+
+## c) Inégalités
+
+Relation d'ordre sur $$\mathbb{R}$$. Compatibilité avec les opérations. Intervalles de $$\mathbb{R}$$.
+
+Valeur absolue. Inégalité triangulaire.
+
+Dans $$\mathbb{R}$$, parties majorées, minorées, bornées.
+
+Majorant, minorant ; maximum, minimum.
+
+Partie entière d'un nombre réel.
+
+Exemples de majoration et de minoration de sommes, de produits et de quotients. Utilisation de factorisations et de tableaux de signes. Résolution d'inéquations.
+
+Interprétation sur la droite réelle d'inégalités du type $$|x - a| \leqslant b$$.
+
+Notation $$\lfloor x \rfloor$$.
+
+## d) Trigonométrie
+
+Cercle trigonométrique. Paramétrisation par cosinus et sinus.
+
+Relation de congruence modulo $$2\pi$$ sur $$\mathbb{R}$$.
+
+Cosinus et sinus de $$\pi \pm x$$, de $$\frac{\pi}{2} \pm x$$.
+
+Cosinus et sinus des angles usuels.
+
+Formules d'addition $$\cos(a \pm b)$$, $$\sin(a \pm b)$$. Cas particulier des formules de duplication : $$\cos(2a)$$, $$\sin(2a)$$.
+
+Fonctions circulaires cosinus et sinus.
+
+Pour $$x \in \mathbb{R}$$, inégalité $$|\sin(x)| \leqslant |x|$$.
+
+Fonction tangente.
+
+Tangente de $$\pi \pm x$$. Tangente des angles usuels.
+
+Formule d'addition $$\tan(a \pm b)$$.
+
+Notation $$a \equiv b$$ [2$$\pi$$].
+
+Les étudiants doivent savoir retrouver ces résultats et résoudre des équations et inéquations trigonométriques simples en s'aidant du cercle trigonométrique.
+
+On présente une justification géométrique de l'une de ces formules. Les étudiants doivent savoir retrouver rapidement les formules donnant $$\cos(a)\cos(b)$$, $$\cos(a)\sin(b)$$, $$\sin(a)\sin(b)$$.
+
+On justifie les formules donnant les fonctions dérivées de sinus et cosinus vues en classe de terminale.
+
+Notation tan. Dérivée, variations, représentation graphique.
+
+Interprétation sur le cercle trigonométrique.
+
+© Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
+
+https://www.enseignementsup-recherche.gouv.fr
+
+Mathématiques PCSI
+
+8/32
+
+# Nombres complexes
+
+L'objectif de cette section, que l'on illustrera par de nombreuses figures, est de donner une solide pratique des nombres complexes, à travers les aspects suivants :
+
+- l'étude algébrique de l'ensemble C et la notion d'équation algébrique;
+- l'interprétation géométrique des nombres complexes et l'utilisation des nombres complexes en géométrie plane;
+- l'exponentielle complexe et ses applications à la trigonométrie.
+
+CONTENUS
+
+CAPACITÉS & COMMENTAIRES
+
+# a) Nombres complexes
+
+Parties réelle et imaginaire.
+
+Opérations sur les nombres complexes.
+
+Brève extension du calcul de $$\sum_{k=0}^{n} x^k$$, de la factorisation
+
+de $$a^n - b^n$$, de la formule du binôme.
+
+Point du plan associé à un nombre complexe, affixe d'un point, affixe d'un vecteur.
+
+La construction de C est hors programme.
+
+On identifie C au plan usuel muni d'un repère orthonormé direct (« plan complexe »).
+
+# b) Conjugaison et module
+
+Conjugaison, compatibilité avec les opérations.
+
+Module.
+
+Relation $$|z|^2 = z\overline{z}$$, module d'un produit, d'un quotient.
+
+Inégalité triangulaire, cas d'égalité.
+
+Image du conjugué dans le plan complexe.
+
+Interprétation géométrique de $$|z - z'|$$, cercles et disques.
+
+# c) Nombres complexes de module 1 et trigonométrie
+
+Identification du cercle trigonométrique et de l'ensemble des nombres complexes de module 1. Définition de $$e^{it}$$ pour $$t \in \mathbb{R}$$.
+
+Exponentielle d'une somme.
+
+Formules d'Euler. Technique de l'angle moitié : factorisation de $$1 \pm e^{it}$$, de $$e^{ip} \pm e^{iq}$$.
+
+Notation U.
+
+Les étudiants doivent savoir retrouver les formules donnant $$\cos(p) \pm \cos(q)$$, $$\sin(p) \pm \sin(q)$$.
+
+Linéarisation, calcul de $$\sum_{k=0}^{n} \cos(kt)$$ et de $$\sum_{k=0}^{n} \sin(kt)$$.
+
+Formule de Moivre.
+
+Les étudiants doivent savoir retrouver les expressions de $$\cos(nt)$$ et $$\sin(nt)$$ en fonction de $$\cos t$$ et $$\sin t$$.
+
+# d) Forme trigonométrique
+
+Forme trigonométrique $$re^{i\theta}$$ ($$r > 0$$) d'un nombre complexe non nul. Arguments. Arguments d'un produit, d'un quotient.
+
+Transformation de $$a \cos t + b \sin t$$ en $$A \cos(t - \varphi)$$.
+
+# e) Équations algébriques
+
+Pour P fonction polynomiale à coefficients complexes admettant a pour racine, factorisation de P(z) par z - a.
+
+Résolution des équations du second degré dans C. Somme et produit des racines.
+
+Calcul des racines carrées d'un nombre complexe donné sous forme algébrique.
+
+# f) Racines n-ièmes
+
+Description des racines n-ièmes de l'unité, d'un nombre complexe non nul donné sous forme trigonométrique.
+
+Notation $$\text{U}_n$$.
+
+Représentation géométrique.
+
+© Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
+
+https://www.enseignementsup-recherche.gouv.fr
+
+Mathématiques PCSI
+
+9/32
+
+CONTENUS
+
+CAPACITÉS & COMMENTAIRES
+
+g) Exponentielle complexe
+
+[tbl-2.md](tbl-2.md)
+
+Notations \(\exp (z),\mathrm{e}^z\) .Module et arguments de \(\mathrm{e}^z\)
+
+h) Interprétation géométrique des nombres complexes
+
+[tbl-3.md](tbl-3.md)
+
+Traduction de l'alignement, de l'orthogonalité.
+
+Il s'agit d'introduire certaines transformations du plan : translations, homothéties, rotations.
+L'étude générale des similitudes est hors programme.
+
+### Techniques fondamentales de calcul différentiel et intégral
+
+Le point de vue adopté dans cette section est pratique : il s'agit, en prenant appui sur les acquis du lycée, de mettre en œuvre les techniques de base de l'analyse. La mise en place rigoureuse des notions abordées fait l'objet de sections ultérieures.
+
+Les objectifs de formation sont les suivants :
+
+- l'introduction de fonctions pour établir des inégalités et résoudre des problèmes d'optimisation;
+- la manipulation des fonctions classiques dont le corpus est étendu;
+- le calcul de dérivées et de primitives;
+- la mise en pratique, sur des exemples simples, de l'intégration par parties et du changement de variable;
+- l'application des deux points précédents aux équations différentielles.
+
+Le cours sur les équations différentielles est illustré par des exemples issus des autres disciplines scientifiques.
+
+A - Fonctions d'une variable réelle à valeurs réelles ou complexes
+
+[tbl-4.md](tbl-4.md)
+
+b) Dérivation
+
+[tbl-5.md](tbl-5.md)
+
+Notations \( f'(x), \frac{\mathrm{d}}{\mathrm{d}x} \{f(x)\} \).  
+Ces résultats sont rappelés, avec la définition de la dérivée et l'équation de la tangente; ils ne sont pas démontrés à ce stade.  
+Exemples simples de calculs de dérivées partielles.  
+Résultats admis à ce stade.
+
+© Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021 https://www.enseignementsup-recherche.gouv.fr
+
+Mathématiques PCSI
+10/32
+
+### CONTENUS
+
+Tableau de variations. Étude pratique d'une fonction. Tracé du graphe.
+
+Représentation graphique et dérivée d'une fonction réciproque.
+
+Fonction de classe \(\mathcal{C}^{1}\).
+
+Dérivées d'ordre supérieur.
+
+### CAPACITÉS & COMMENTAIRES
+
+Application : recherche d'extremums, démonstration d'inégalités.
+
+La formule donnant la dérivée est admise, mais on en donne l'interprétation géométrique.
+
+#### c) Fonctions usuelles
+
+Fonctions exponentielle, logarithme népérien, puissances.
+
+Relations \((xy)^{\alpha} = x^{\alpha}y^{\alpha},x^{\alpha +\beta} = x^{\alpha}x^{\beta},(x^{\alpha})^{\beta} = x^{\alpha \beta}\)
+
+Croissances comparées des fonctions logarithme, puissances et exponentielle.
+
+Inégalités \(\exp (x)\geqslant 1 + x,\ln (1 + x)\leqslant x\)
+
+Fonctions circulaires réciproques Arcsin, Arccos, Arctan.
+
+Fonctions hyperboliques sh, ch.
+
+Dérivée, variations, représentation graphique.
+
+Les fonctions puissances sont définies sur \(\mathbb{R}_{+}^{*}\) et prolongées en 0 le cas échéant. Seules les fonctions puissances entières sont en outre définies sur \(\mathbb{R}_{-}^{*}\).
+
+Logarithme décimal, logarithme en base 2.
+
+Dérivée, variations, représentation graphique.
+
+Dérivée, variations, représentation graphique.
+
+La fonction tangente hyperbolique et les fonctions hyperboliques réciproques sont hors programme. La seule formule exigible est  \( \mathrm{ch}^{2}(x)-\mathrm{sh}^{2}(x)=1 \) .
+
+#### d) Dérivation d'une fonction complexe d'une variable réelle
+
+Dérivée d'une fonction à valeurs complexes.
+
+Dérivée d'une combinaison linéaire, d'un produit, d'un quotient.
+
+Dérivée de \(\exp(\varphi)\) où \(\varphi\) est une fonction dérivable à valeurs complexes.
+
+La dérivée est définie par les parties réelle et imaginaire.
+
+Brève extension des résultats sur les fonctions à valeurs réelles.
+
+### B - Primitives et équations différentielles linéaires
+
+### CONTENUS
+
+### CAPACITÉS & COMMENTAIRES
+
+#### a) Calcul de primitives
+
+Primitives d'une fonction définie sur un intervalle à valeurs complexes. Lien entre intégrales et primitives.
+
+Calcul des primitives, application au calcul d'intégrales.
+
+Primitives des fonctions exponentielle, logarithme, puissances, trigonométriques et hyperboliques, et des fonctions \( x \mapsto \frac{1}{1 + x^2} \), \( x \mapsto \frac{1}{\sqrt{1 - x^2}} \).
+
+Intégration par parties, changement de variable.
+
+Description de l'ensemble des primitives d'une fonction sur un intervalle connaissant l'une d'entre elles.
+
+On rappelle sans démonstration que, pour une fonction continue \( f \), \( x \mapsto \int_{x_0}^{x} f(t) \, \mathrm{d}t \) a pour dérivée \( f \).
+
+On pourra noter \(\int_{x}^{x}f(t)\mathrm{d}t\) une primitive générique de \(f\). Primitives de \(x\mapsto \mathrm{e}^{\lambda x}\) pour \(\lambda \in \mathbb{C}\), application aux primitives de \(x\mapsto \mathrm{e}^{ax}\cos (bx)\) et \(x\mapsto \mathrm{e}^{ax}\sin (bx)\).
+
+Les étudiants doivent savoir calculer les primitives de fonctions du type  \( x \mapsto \frac{1}{ax^{2} + bx + c} \)  et reconnaître les dérivées de fonctions composées.
+
+Pour les applications pratiques, on ne demande pas de rappeler les hypothèses de régularité.
+
+© Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
+
+https://www.enseignementsup-recherche.gouv.fr
+
+Mathématiques PCSI
+
+11/32
+
+CONTENUS
+
+CAPACITÉS & COMMENTAIRES
+
+b) Équations différentielles linéaires du premier ordre
+
+[tbl-6.md](tbl-6.md)
+
+c) Équations différentielles linéaires du second ordre à coefficients constants
+
+[tbl-7.md](tbl-7.md)
+
+### Nombres réels et suites numériques
+
+L'objectif de cette section est de donner une base solide à l'étude des suites réelles, notamment les suites définies par une relation de récurrence.
+
+Dans l'étude des suites, on distingue nettement les aspects qualitatifs (monotonie, convergence, divergence) des aspects quantitatifs (majoration, encadrement, vitesse de convergence ou de divergence).
+
+CONTENUS
+
+CAPACITÉS & COMMENTAIRES
+
+a) Propriété de la borne supérieure
+
+[tbl-8.md](tbl-8.md)
+
+b) Généralités sur les suites réelles
+
+[tbl-9.md](tbl-9.md)
+
+© Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
+
+https://www.enseignementsup-recherche.gouv.fr
+
+Mathématiques PCSI
+
+12/32
+
+CONTENUS
+
+CAPACITÉS & COMMENTAIRES
+
+c) Limite d'une suite réelle
+
+[tbl-10.md](tbl-10.md)
+
+d) Suites monotones
+
+[tbl-11.md](tbl-11.md)
+
+e) Suites extraites
+
+[tbl-12.md](tbl-12.md)
+
+f) Suites complexes
+
+[tbl-13.md](tbl-13.md)
+
+g) Suites particulières
+
+[tbl-14.md](tbl-14.md)
+
+© Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
+https://www.enseignementsup-recherche.gouv.fr
+
+Mathématiques PCSI
+13/32
+
+## Fonctions d'une variable réelle : limites et continuité, dérivabilité
+
+Dans cette section, on démontre les théorèmes de base relatifs aux fonctions réelles de variable réelle. Dans de nombreuses questions de nature qualitative, on visualise une fonction par son graphe. Il convient de souligner cet aspect géométrique en ayant recours à de nombreuses figures.
+
+Les fonctions sont définies sur un intervalle I de R non vide et non réduit à un point et, sauf dans les paragraphes A-d) et B-f), sont à valeurs réelles. On dit qu'une propriété portant sur une fonction f définie sur I est vraie au voisinage de a si elle est vraie sur l'intersection de I avec un intervalle ouvert centré en a si a est réel, avec un intervalle |A, +∞| si a = +∞, avec un intervalle |-∞, A| si a = -∞.
+
+L'étude des suites récurrentes $u_{n+1} = f(u_n)$ est l'occasion d'introduire la notion de vitesse de convergence. Sur des exemples, on met en évidence divers comportements (convergence lente, géométrique, quadratique) en explicitant le nombre d'itérations nécessaires pour obtenir une précision donnée. On pourra en particulier présenter la méthode de Newton. De même, l'étude de la dérivabilité donne un prétexte pour présenter la notion de discrétisation, à travers la méthode d'Euler.
+
+### A - Limites et continuité
+
+Le paragraphe a) consiste largement en des adaptations au cas continu de notions déjà étudiées pour les suites. Afin d'éviter des répétitions, le professeur a la liberté d'admettre certains résultats.
+
+Pour la pratique du calcul de limites, on se borne à ce stade à des calculs très simples, en attendant de disposer d'outils efficaces (développements limités).
+
+[tbl-15.md](tbl-15.md)
+
+© Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
+https://www.enseignementsup-recherche.gouv.fr
+
+Mathématiques PCSI
+14/32
+
+### CONTENUS
+
+Toute fonction réelle strictement monotone, définie et continue sur un intervalle, admet une fonction réciproque de même monotonie, définie et continue sur un intervalle.
+
+### CAPACITÉS & COMMENTAIRES
+
+La démonstration n'est pas exigible.
+
+#### d) Fonctions complexes
+
+Brève extension des définitions et résultats généraux sur les limites et la continuité.
+
+Caractérisation de la limite et de la continuité à l'aide des parties réelle et imaginaire.
+
+#### B - Dérivabilité
+
+### CONTENUS
+
+### CAPACITÉS & COMMENTAIRES
+
+#### a) Nombre dérivé, fonction dérivée
+
+Dérivabilité en un point, nombre dérivé.
+La dérivabilité entraîne la continuité.
+Dérivabilité à gauche, à droite.
+
+Définition par le taux d'accroissement.
+Caractérisation : une fonction f est dérivable en a si et seulement si elle admet un développement limité à l'ordre 1 en a. Dans ce cas
+
+\[
+f (a + h) = f (a) + f ^ {\prime} (a) h + h \varepsilon (h), \text {   où   } \varepsilon (h) \underset {h \to 0} {\longrightarrow} 0.
+\]
+
+Dérivabilité et dérivée sur un intervalle.
+Opérations sur les fonctions dérivables : combinaison linéaire, produit, quotient, composition, réciproque.
+
+Interprétation géométrique : tangente.
+Interprétation cinématique : vitesse instantanée.
+
+Tangente au graphe d'une fonction réciproque.
+
+#### b) Extremum local et point critique
+
+Condition nécessaire d'extremum local en un point intérieur.
+
+Un point critique est un zéro de la dérivée.
+
+#### c) Théorèmes de Rolle et des accroissements finis
+
+Théorème de Rolle.
+Égalité des accroissements finis.
+Inégalité des accroissements finis : si f est dérivable et si  \( |f'| \)  est majorée par K, alors f est K-lipschitzienne.
+
+Interprétations géométrique et cinématique.
+La notion de fonction lipschitzienne est introduite à cette occasion.
+Application à l'étude de suites définies par une relation de récurrence  \( u_{n+1} = f(u_n) \) .
+
+Caractérisation des fonctions dérivables constantes, monotones, strictement monotones sur un intervalle.
+Théorème de la limite de la dérivée : si f est continue sur I, dérivable sur  \( I \setminus \{a\} \)  et si  \( \lim_{x \to a} f'(x) = \ell \in \mathbb{R} \) , alors f est dérivable en a et  \( f'(a) = \ell \) .
+Extension au cas où  \( \ell = \pm\infty \) .
+
+La fonction \( f' \) est alors continue en \( a \).
+
+#### d) Fonctions de classe \(\mathcal{C}^k\)
+
+Pour \( k \in \mathbb{N} \cup \{\infty\} \), fonction de classe \( \mathcal{C}^k \). Opérations sur les fonctions de classe \( \mathcal{C}^k \): combinaison linéaire, produit (formule de Leibniz), quotient, composition, réciproque.
+
+Les démonstrations relatives à la composition et à la réciproque ne sont pas exigibles.
+
+© Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021 https://www.enseignementsup-recherche.gouv.fr
+
+Mathématiques PCSI
+15/32
+
+CONTENUS
+
+CAPACITÉS & COMMENTAIRES
+
+e) Fonctions convexes
+
+[tbl-16.md](tbl-16.md)
+
+Position du graphe d'une fonction convexe par rapport à ses sécantes, d'une fonction convexe dérivable par rapport à ses tangentes.
+
+Caractérisation des fonctions convexes deux fois dérivables.
+
+Interprétation géométrique.
+
+L'inégalité de Jensen et les développements généraux sur les barycentres sont hors programme.
+
+Exemples d'inégalités de convexité.
+
+f) Fonctions complexes
+
+[tbl-17.md](tbl-17.md)
+
+Caractérisation de la dérivabilité en termes de parties réelle et imaginaire.
+
+On mentionne que l'inégalité résulte d'une simple majoration d'intégrale, justifiée ultérieurement dans la section « Intégration ».
+
+#### Calcul matriciel et systèmes linéaires
+
+Cette section a pour but de présenter une initiation au calcul matriciel, de préparer l'étude géométrique de l'algèbre linéaire menée au second semestre et de revenir sur l'étude des systèmes linéaires. Dans cette section, K désigne R ou C.
+
+CONTENUS
+
+CAPACITÉS & COMMENTAIRES
+
+a) Opérations sur les matrices
+
+[tbl-18.md](tbl-18.md)
+
+Toute matrice de \(\mathcal{M}_{n,p}(\mathbb{K})\) est combinaison linéaire de matrices élémentaires.
+
+Si X est une matrice colonne, AX est une combinaison linéaire des colonnes de A.
+
+Symbole de Kronecker \(\delta_{i,j}\).
+
+Notation \(A^{\top}\).
+
+b) Opérations élémentaires
+
+[tbl-19.md](tbl-19.md)
+
+c) Systèmes linéaires
+
+[tbl-20.md](tbl-20.md)
+
+Les solutions du système compatible AX = B sont les  \( X_{0} + Y \) , où  \( X_{0} \)  est une solution particulière et où Y parcourt l'ensemble des solutions du système homogène associé.
+
+Le système AX = B est compatible si B est combinaison linéaire des colonnes de A.
+
+On reprend brièvement l'algorithme du pivot, en termes d'opérations élémentaires sur les lignes, dans ce contexte général. Toute technicité est exclue.
+
+© Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
+
+https://www.enseignementsup-recherche.gouv.fr
+
+Mathématiques PCSI
+
+16/32
+
+CONTENUS
+
+CAPACITÉS & COMMENTAIRES
+
+d) Ensemble des matrices carrées
+
+[tbl-21.md](tbl-21.md)
+
+### Polynômes
+
+L'objectif de cette section est d'étudier les propriétés de base des polynômes et de les exploiter pour la résolution de problèmes portant sur les équations algébriques et les fonctions numériques.
+
+On présente la décomposition en éléments simples des fonctions rationnelles, uniquement dans des situations simples. L'objectif est de présenter aux étudiants un outil qui leur permette de mener à bien des calculs d'intégration, de dérivation, de somme, etc.
+
+Le programme se limite aux polynômes à coefficients dans K où K désigne R ou C.
+
+[tbl-22.md](tbl-22.md)
+
+© Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
+
+https://www.enseignementsup-recherche.gouv.fr
+
+Mathématiques PCSI
+
+17/32
+
+CONTENUS
+
+CAPACITÉS & COMMENTAIRES
+
+d) Dérivation
+
+Dérivée formelle d'un polynôme.
+
+Opérations sur les polynômes dérivés : combinaison linéaire, produit. Formule de Leibniz.
+
+Formule de Taylor polynomiale.
+
+Caractérisation de la multiplicité d'une racine par les polynômes dérivés successifs.
+
+Pour $\mathbb{K} = \mathbb{R}$, lien avec la dérivée de la fonction polynomiale associée.
+
+e) Polynômes irréductibles de $\mathbb{C}[X]$ et $\mathbb{R}[X]$
+
+Théorème de d'Alembert-Gauss.
+
+Polynômes irréductibles de $\mathbb{C}[X]$. Théorème de décomposition en facteurs irréductibles dans $\mathbb{C}[X]$.
+
+Polynômes irréductibles de $\mathbb{R}[X]$. Théorème de décomposition en facteurs irréductibles dans $\mathbb{R}[X]$.
+
+La démonstration est hors programme.
+
+Caractérisation de la divisibilité dans $\mathbb{C}[X]$ à l'aide des racines et des multiplicités.
+
+Factorisation de $X^n - 1$ dans $\mathbb{C}[X]$.
+
+Deux racines complexes conjuguées d'un polynôme de $\mathbb{R}[X]$ ont même multiplicité.
+
+f) Décomposition en éléments simples de certaines fonctions rationnelles
+
+Expression de la décomposition en éléments simples sur $\mathbb{C}$ et $\mathbb{R}$ des fonctions rationnelles à pôles simples.
+
+La démonstration est hors programme.
+
+Dans le cas où le dénominateur possède une racine multiple ou un facteur irréductible de degré 2, la forme cherchée doit être fournie.
+
+Application au calcul de primitives, de dérivées $k$-ièmes.
+
+© Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
+https://www.enseignementsup-recherche.gouv.fr
+
+Mathématiques PCSI
+18/32
+
+### Deuxième semestre
+
+Le deuxième semestre s'organise autour de plusieurs objectifs majeurs.
+
+- Introduire les notions fondamentales relatives à l'algèbre linéaire et aux espaces préhibertiens.
+- Prolonger les sections d'analyse du premier semestre par l'étude de l'analyse asymptotique et de l'intégration des fonctions continues sur un segment.
+- Consolider et enrichir les notions relatives aux variables aléatoires sur un univers fini introduites au lycée.
+- Amorcer l'étude des séries numériques dans un cadre restreint et préparer le calcul différentiel, notions qui seront développées en seconde année.
+
+Le professeur a la liberté d'organiser l'enseignement du semestre de la manière qui lui semble la mieux adaptée. Il est cependant fortement préconisé de traiter la section « Analyse asymptotique » en début de semestre pour disposer rapidement d'outils efficaces, et de traiter la section « Fonctions de deux variables » à la fin.
+
+Le programme d'algèbre linéaire est divisé en deux sections. La première étudie les objets géométriques : espaces, sous-espaces, applications linéaires ; la seconde fait le lien avec le calcul matriciel. Cette séparation n'est qu'une commodité de rédaction et le professeur peut organiser l'ensemble comme il le souhaite.
+
+#### Analyse asymptotique
+
+L'objectif de cette section est d'introduire les techniques asymptotiques fondamentales, dans les cadres continu et discret. Les fonctions et les suites y sont à valeurs réelles ou complexes, le cas réel jouant un rôle prépondérant. On donne la priorité à la pratique d'exercices plutôt qu'à la vérification de propriétés élémentaires relatives aux relations de comparaison.
+
+Les développements limités sont les principaux outils du calcul asymptotique. Afin d'en disposer au plus tôt, on traitera en premier lieu les fonctions. Les étudiants doivent connaître les développements limités usuels et savoir mener à bien rapidement des calculs asymptotiques simples. En revanche, les situations dont la gestion manuelle ne relèverait que de la technicité seront traitées à l'aide d'outils logiciels.
+
+Cette section permet de revenir sur la problématique de la vitesse de convergence introduite au premier semestre lors de l'étude des fonctions de variable réelle.
+
+CONTENUS
+
+CAPACITÉS & COMMENTAIRES
+
+a) Relations de comparaison : cas des fonctions
+
+[tbl-23.md](tbl-23.md)
+
+Notations
+
+\[
+f (x) \underset {x \to a} {=} O (g (x)), f (x) \underset {s \to a} {=} o (g (x)), f (x) \underset {x \to a} {\sim} g (x).
+\]
+
+La relation \( f(x) \underset{x \to a}{=} o(g(x)) \) est définie à partir du quotient \( \frac{f(x)}{g(x)} \) sous l'hypothèse que la fonction \( g \) ne s'annule pas localement.
+
+Pour la relation \( f(x) \underset{x \to a}{\sim} g(x) \), on donne les deux formes \( \frac{f(x)}{g(x)} \underset{x \to a}{\rightarrow} 1 \) et \( f(x) \underset{x \to a}{\equiv} g(x) + o(g(x)) \), en insistant sur l'intérêt de la seconde dans les calculs.
+
+Pour mener une étude locale de \( f \) au voisinage de \( a \neq 0 \), on étudie \( f(a + h) \) pour \( h \to 0 \).
+
+Traduction à l'aide du symbole o des croissances comparées de  \( \ln^{\beta}(x) \) ,  \( x^{\alpha} \) ,  \( e^{\gamma x} \)  en  \( +\infty \) , de  \( \ln^{\beta}(x) \) ,  \( x^{\alpha} \)  en 0.
+
+Règles usuelles de manipulation des équivalents et des symboles o et O.
+
+Obtention d'un équivalent par encadrement : si les fonctions réelles \(f\), \(g\), \(h\) vérifient \(f \leqslant g \leqslant h\) et si \(f(x) \underset{x \to a}{\sim} h(x)\), alors \(g(x) \underset{x \to a}{\sim} f(x)\).
+
+Propriétés conservées par équivalence : signe, limite.
+
+© Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021 https://www.enseignementsup-recherche.gouv.fr
+
+Mathématiques PCSI
+19/32
+
+CONTENUS
+
+CAPACITÉS & COMMENTAIRES
+
+# **b) Développements limités**
+
+Développement limité à l'ordre $n$ d'une fonction en un point. Unicité des coefficients, troncature.
+
+Développement limité en 0 d'une fonction paire, impaire. Caractérisation de la dérivabilité par l'existence d'un développement limité à l'ordre 1.
+
+Opérations sur les développements limités : combinaison linéaire, produit, quotient.
+
+Primitivation d'un développement limité.
+
+Formule de Taylor-Young : pour $f$ de classe $\mathcal{C}^n$, développement limité à l'ordre $n$ en 0 de $h \mapsto f(a + h)$.
+
+Développement limité à tout ordre en 0 de exp, sin, cos, sh, ch, $x \mapsto \ln(1 + x)$, $x \mapsto \frac{1}{1 - x}$, $x \mapsto (1 + x)^\alpha$, Arctan.
+
+Développement limité à l'ordre 3 en 0 de tan.
+
+Application des développements limités à l'étude locale d'une fonction.
+
+Condition nécessaire, condition suffisante à l'ordre 2 pour un extremum local en un point intérieur.
+
+Le développement limité à l'ordre $n$ de $f$ en $a$ peut se ramener à celui de $h \mapsto f(a + h)$ en 0.
+
+Signe de $f$ au voisinage de $a$.
+
+On privilégie la factorisation par le terme prépondérant pour prévoir l'ordre d'un développement.
+
+Les étudiants doivent savoir déterminer sur des exemples simples le développement limité d'une composée, mais aucun résultat général n'est exigible.
+
+Calculs d'équivalents et de limites, position relative d'une courbe et de sa tangente, détermination d'asymptotes.
+
+# **c) Relations de comparaison : cas des suites**
+
+Adaptation rapide aux suites des définitions et résultats relatifs aux fonctions.
+
+Notations $u_n = O(v_n)$, $u_n = o(v_n)$, $u_n \sim v_n$.
+
+# **d) Problèmes d'analyse asymptotique**
+
+Exemples de développements asymptotiques, dans les cadres discret et continu : fonctions réciproques, équations à paramètre, suites récurrentes, suites d'intégrales.
+
+La notion d'échelle de comparaison est hors programme.
+
+# **Espaces vectoriels et applications linéaires**
+
+*Les objectifs de cette section sont les suivants :*
+
+- acquérir les notions de base relatives aux espaces vectoriels et à l'indépendance linéaire;
+- reconnaître les problèmes linéaires et les traduire à l'aide des notions d'espace vectoriel et d'application linéaire;
+- définir la notion de dimension, qui décrit le nombre de degrés de liberté d'un problème linéaire; on insistera sur les méthodes de calcul de dimension et on fera apparaître que ces méthodes reposent sur deux types de représentation : paramétrisation linéaire d'un sous-espace, description d'un sous-espace par équations linéaires.
+
+*En petite dimension, l'intuition géométrique permet d'interpréter les notions de l'algèbre linéaire, ce qui facilite leur extension au cas général : on en tirera parti par de nombreuses figures.*
+
+$\mathbb{K}$ désigne $\mathbb{R}$ ou $\mathbb{C}$. Tout développement théorique sur les espaces de dimension infinie est hors programme.
+
+# **A - Espaces vectoriels**
+
+[tbl-24.md](tbl-24.md)
+
+© Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
+https://www.enseignementsup-recherche.gouv.fr
+
+Mathématiques PCSI
+20/32
+
+[tbl-25.md](tbl-25.md)
+
+## B - Espaces de dimension finie
+
+[tbl-26.md](tbl-26.md)
+
+© Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
+https://www.enseignementsup-recherche.gouv.fr
+
+Mathématiques PCSI
+21/32
+
+### CONTENUS
+
+### CAPACITÉS & COMMENTAIRES
+
+Dimension d'une somme de deux sous-espaces : formule de Grassmann.
+
+Tout sous-espace d'un espace de dimension finie possède un supplémentaire. Caractérisation dimensionnelle des couples de sous-espaces supplémentaires.
+
+Base adaptée à un sous-espace, à une décomposition en somme directe de deux sous-espaces.
+
+C - Applications linéaires
+
+[tbl-27.md](tbl-27.md)
+
+© Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021 https://www.enseignementsup-recherche.gouv.fr
+
+Mathématiques PCSI
+22/32
+
+CONTENUS
+
+CAPACITÉS & COMMENTAIRES
+
+#### d) Théorème du rang
+
+Forme géométrique du théorème du rang : si  \( u \in \mathcal{L}(E, F) \)  et si S est un supplémentaire de Ker u dans E, alors u induit un isomorphisme de S sur Im u.
+
+Théorème du rang : si E est de dimension finie n et  \( u \in \mathcal{L}(E, F) \) , alors  \( n = \dim \operatorname{Ker} u + \operatorname{rg}(u) \) .
+
+#### e) Équations linéaires
+
+Notion d'équation linéaire, i.e. de la forme \( u(x) = a \) où \( u \in \mathcal{L}(E, F) \), \( a \in F \). L'ensemble des solutions est soit l'ensemble vide, soit de la forme \( x_0 + \operatorname{Ker} u \).
+
+Retour sur les systèmes linéaires, les équations différentielles linéaires d'ordres 1 et 2, les suites arithmético-géométriques.
+
+#### f) Formes linéaires et hyperplans en dimension finie
+
+Forme linéaire.
+
+Hyperplan.
+
+Un hyperplan est le noyau d'une forme linéaire non nulle. Équations d'un hyperplan dans une base en dimension finie.
+
+Si H est un hyperplan de E et D une droite non contenue dans H, alors  \( E = H \oplus D \) .
+
+### Matrices et déterminants
+
+Les objectifs de cette section sont les suivants :
+
+- présenter les liens entre applications linéaires et matrices, de manière à exploiter les changements de registres (géométrique, numérique, formel);
+- étudier l'effet d'un changement de bases sur la représentation matricielle d'une application linéaire et d'un vecteur;
+- introduire la notion de déterminant d'une famille de vecteurs, en motivant sa construction par la géométrie;
+- établir les principales propriétés des déterminants des endomorphismes et des matrices carrées, et indiquer quelques méthodes simples de calcul.
+
+#### A - Matrices et applications linéaires
+
+##### CONTENUS
+
+##### CAPACITÉS & COMMENTAIRES
+
+#### a) Matrice d'une application linéaire dans des bases
+
+Matrice d'un vecteur, d'une famille de vecteurs dans une base, d'une application linéaire dans un couple de bases, d'un endomorphisme dans une base.
+
+Isomorphisme de \(\mathcal{L}(E,F)\) sur \(\mathcal{M}_{n,p}(\mathbb{K})\) induit par le choix d'un couple de bases.
+
+Coordonnées de l'image d'un vecteur par une application linéaire.
+
+Matrice d'une composée d'applications linéaires. Lien entre matrices inversibles et isomorphismes.
+
+Exemple : matrice d'une rotation vectorielle du plan, d'une homothétie.
+
+Cas particulier des endomorphismes.
+
+Matrice de la réciproque d'un isomorphisme.
+
+#### b) Application linéaire canoniquement associée à une matrice, rang d'une matrice
+
+Application linéaire canoniquement associée à une matrice.
+
+Noyau, image et rang d'une matrice.
+
+Une matrice de \(\mathcal{M}_{n}(\mathbb{K})\) est inversible si et seulement si son noyau est réduit au sous-espace nul, ou si et seulement si ses colonnes engendrent l'espace \(\mathbb{K}^{n}\) ou si et seulement si son rang est \(n\).
+
+Toute matrice carrée inversible à gauche ou à droite est inversible.
+
+On identifie ici \(\mathcal{M}_{n,1}(\mathbb{K})\) et \(\mathbb{K}^n\).
+
+Les colonnes engendrent l'image, les lignes donnent un système d'équations du noyau.
+
+Retour sur la condition d'inversibilité d'une matrice triangulaire.
+
+Lien entre les diverses notions de rang.
+
+© Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
+
+https://www.enseignementsup-recherche.gouv.fr
+
+Mathématiques PCSI
+
+23/32
+
+[tbl-28.md](tbl-28.md)
+
+## B - Déterminants
+
+[tbl-29.md](tbl-29.md)
+
+© Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
+https://www.enseignementsup-recherche.gouv.fr
+
+Mathématiques PCSI
+24/32
+
+CONTENUS
+
+CAPACITÉS & COMMENTAIRES
+
+b) Déterminant d'un endomorphisme
+
+[tbl-30.md](tbl-30.md)
+
+#### Intégration
+
+Cette section a pour objectif d'établir les principales propriétés de l'intégrale d'une fonction continue sur un segment de manière à achever la justification des propriétés présentées dans la section « Techniques fondamentales de calcul en analyse ». Elle offre l'occasion de revenir sur les techniques de calcul intégral, mais aussi de traiter des exercices d'esprit plus théorique.
+
+Les méthodes de calcul approché d'intégrales donnent l'occasion de revenir sur la problématique de l'approximation. On pourra ainsi comparer les performances de la méthode des rectangles et de celle des trapèzes.
+
+La construction de l'intégrale n'est pas un attendu du programme, mais les étudiants doivent avoir été sensibilisés à cette problématique.
+
+[tbl-31.md](tbl-31.md)
+
+© Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
+
+https://www.enseignementsup-recherche.gouv.fr
+
+Mathématiques PCSI
+
+25/32
+
+CONTENUS
+
+CAPACITÉS & COMMENTAIRES
+
+c) Sommes de Riemann
+
+Pour $f$ continue sur le segment $[a, b]$,
+
+$$\frac{b-a}{n} \sum_{k=0}^{n-1} f\left(a+k \frac{b-a}{n}\right) \xrightarrow[n \to +\infty]{} \int_a^b f(t) \, dt.$$
+
+Interprétation géométrique.
+
+La démonstration pourra être proposée dans le cas où $f$ est lipschitzienne.
+
+d) Lien entre intégrale et primitive
+
+Dérivation de $x \mapsto \int_a^x f(t) \, dt$ pour $f$ continue.
+
+Toute fonction continue sur un intervalle possède des primitives.
+
+e) Inégalité de Taylor-Lagrange
+
+Inégalité de Taylor-Lagrange.
+
+La formule de Taylor avec reste intégral n'est pas exigible. L'égalité de Taylor-Lagrange est hors programme.
+
+On souligne la différence de nature entre la formule de Taylor-Young (locale) et l'inégalité de Taylor-Lagrange (globale).
+
+f) Brève extension au cas des fonctions à valeurs complexes
+
+Intégrale d'une fonction continue sur un segment à valeurs dans $\mathbb{C}$.
+
+Définition au moyen des parties réelle et imaginaire.
+
+Linéarité, majoration du module de l'intégrale.
+
+Inégalité de Taylor-Lagrange.
+
+Dénombrement
+
+Cette section est introduite essentiellement en vue de son utilisation en probabilités; rattaché aux mathématiques discrètes, le dénombrement interagit également avec l'algèbre et l'informatique.
+
+Toute formalisation excessive est exclue. En particulier :
+
+- parmi les propriétés du paragraphe a), les plus intuitives sont admises sans démonstration;
+- l'utilisation de bijections dans les problèmes de dénombrement n'est pas un attendu du programme.
+
+CONTENUS
+
+CAPACITÉS & COMMENTAIRES
+
+a) Cardinal d'un ensemble fini
+
+Cardinal d'un ensemble fini.
+
+Notations $[A]$, $\text{Card}(A)$.
+
+Tout fondement théorique des notions d'entier naturel et de cardinal est hors programme.
+
+Cardinal d'une partie d'un ensemble fini, cas d'égalité.
+
+Une application entre deux ensembles finis de même cardinal est bijective si et seulement si elle est injective, si et seulement si elle est surjective.
+
+Opérations sur les cardinaux : union disjointe ou quelconque, complémentaire, différence, produit cartésien.
+
+Cardinal de l'ensemble des applications d'un ensemble fini dans un autre.
+
+La formule du crible est hors programme.
+
+Cardinal de l'ensemble des parties d'un ensemble fini.
+
+© Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
+
+https://www.enseignementsup-recherche.gouv.fr
+
+Mathématiques PCSI
+
+26/32
+
+CONTENUS
+
+CAPACITÉS & COMMENTAIRES
+
+b) Listes et combinaisons
+
+[tbl-32.md](tbl-32.md)
+
+Nombre d'applications injectives d'un ensemble de cardinal p dans un ensemble de cardinal n.
+
+Démonstration combinatoire des formules de Pascal et du binôme.
+
+### Probabilités
+
+Cette section, qui a vocation à interagir avec l'ensemble du programme, a pour objectif de donner aux étudiants une bonne pratique des variables aléatoires dans le cadre fini.
+
+Pour enrichir la pratique de la modélisation probabiliste développée au lycée, on met en évidence qu'une situation probabiliste finie peut être décrite par un n-uplet de variables aléatoires, l'univers étant vu dans cette optique comme une source suffisante d'aléa. L'objectif de cette présentation est de pouvoir travailler le plus tôt possible avec des événements construits en termes de variables aléatoires. La construction d'un univers fini susceptible de porter un n-uplet de variables aléatoires peut être présentée, mais ne constitue pas un objectif du programme.
+
+Les exemples et activités proposés sont de nature plus conceptuelle qu'au lycée. On pourra faire travailler les étudiants sur des marches aléatoires ou des chaînes de Markov en temps fini, des graphes aléatoires, des inégalités de concentration... Le programme de probabilités de première année s'achève sur une approche non asymptotique de la loi faible des grands nombres qui justifie l'approche fréquentiste des probabilités.
+
+A - Probabilités sur un univers fini, variables aléatoires et lois
+
+[tbl-33.md](tbl-33.md)
+
+© Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
+
+https://www.enseignementsup-recherche.gouv.fr
+
+Mathématiques PCSI
+
+27/32
+
+[tbl-34.md](tbl-34.md)
+
+B - Espérance et variance
+
+[tbl-35.md](tbl-35.md)
+
+© Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
+
+https://www.enseignementsup-recherche.gouv.fr
+
+Mathématiques PCSI
+
+28/32
+
+CONTENUS
+
+CAPACITÉS & COMMENTAIRES
+
+b) Variance d'une variable aléatoire réelle, écart type et covariance
+
+[tbl-36.md](tbl-36.md)
+
+### Espaces préhilbertiens réels
+
+La notion de produit scalaire a été étudiée d'un point de vue élémentaire dans l'enseignement secondaire. L'objectif de cette section, qu'il est essentiel d'illustrer par de nombreuses figures, est de la généraliser, afin d'exploiter l'intuition acquise en dimension 2 ou 3 pour résoudre des problèmes posés dans un contexte plus abstrait.
+
+Les familles de polynômes orthogonaux donnent des illustrations pertinentes des notions abordées dans cette section.
+
+[tbl-37.md](tbl-37.md)
+
+© Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021 https://www.enseignementsup-recherche.gouv.fr
+
+Mathématiques PCSI
+29/32
+
+CONTENUS
+
+CAPACITÉS & COMMENTAIRES
+
+#### d) Bases orthonormées
+
+Existence de bases orthonormées dans un espace euclidien. Théorème de la base orthonormée incomplète. Expression des coordonnées, du produit scalaire et de la norme dans une base orthonormée.
+
+#### e) Projection orthogonale sur un sous-espace de dimension finie
+
+Supplémentaire orthogonal d'un sous-espace F de dimension finie. Projection orthogonale sur F. Expression du projeté orthogonal d'un vecteur x dans une base orthonormée de F.
+
+Distance d'un vecteur à F.
+
+Le projeté orthogonal de x sur F est l'unique élément de F qui réalise la distance de x à F.
+
+En dimension finie : dimension de  \( F^{\perp} \) , vecteur normal à un hyperplan.
+
+Notation \(d(x,F)\).
+
+### Séries numériques
+
+Cette section a pour but de prolonger l'étude des suites et de permettre d'appliquer les techniques d'analyse asymptotique pour étudier les séries numériques. La notion de suite sommable est introduite mais n'appelle aucun développement théorique.
+
+CONTENUS
+
+CAPACITÉS & COMMENTAIRES
+
+#### a) Convergence et divergence
+
+Sommes partielles d'une série numérique.
+
+Convergence, divergence, somme.
+
+Linéarité de la somme.
+
+Le terme général d'une série convergente tend vers 0.
+
+Reste d'une série convergente.
+
+Lien suite-série.
+
+Séries géométriques : condition nécessaire et suffisante de convergence, somme.
+
+Relation \( e^{z} = \sum_{n=0}^{+\infty} \frac{z^{n}}{n!} \) pour \( z \in C \).
+
+La série est notée \(\sum u_{n}\).
+
+En cas de convergence, sa somme est notée \(\sum_{n=0}^{+\infty} u_n\).
+
+Divergence grossière.
+
+La suite \((u_{n})\) et la série télescopique \(\sum (u_{n + 1} - u_n)\) sont de même nature.
+
+#### b) Séries à termes positifs ou nuls
+
+Convention de calcul et relation d'ordre dans \([0, +\infty]\).
+
+Une série à termes positifs converge si et seulement si la suite de ses sommes partielles est majorée.
+
+Si \(0 \leqslant u_{n} \leqslant v_{n}\) pour tout \(n\), la convergence de \(\sum v_{n}\) implique celle de \(\sum u_{n}\).
+
+Si \((u_{n})_{n\in \mathbb{N}}\) et \((v_{n})_{n\in \mathbb{N}}\) sont positives et si \(u_{n}\sim v_{n}\), les séries \(\sum u_{n}\) et \(\sum v_{n}\) sont de même nature.
+
+Si \(f\) est monotone, encadrement des sommes partielles de \(\sum f(n)\) à l'aide de la méthode des rectangles.
+
+Séries de Riemann.
+
+On note \(\sum_{n=0}^{+\infty} u_n = +\infty\) si la série \(\sum u_n\) d'éléments de \(\mathbb{R}^+\) diverge.
+
+Application à l'étude de sommes partielles.
+
+© Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
+
+https://www.enseignementsup-recherche.gouv.fr
+
+Mathématiques PCSI
+
+30/32
+
+CONTENUS
+
+CAPACITÉS & COMMENTAIRES
+
+### c) Séries absolument convergentes à termes réels ou complexes, suites sommables
+
+Convergence absolue de la série numérique \(\sum u_{n}\), encore appelée sommabilité de la suite \((u_{n})\).
+
+Une série numérique absolument convergente est convergente.
+
+Si \((u_{n})\) est une suite complexe, si \((\nu_{n})\) est une suite d'éléments de \(\mathbb{R}^{+}\), si \(u_{n} = O(\nu_{n})\) et si \(\sum \nu_{n}\) converge, alors \(\sum u_{n}\) est absolument convergente donc convergente.
+
+Notation \(\sum_{n=0}^{+\infty}|u_n| < +\infty\).
+
+Le critère de Cauchy et la notion de semi-convergence sont hors programme.
+
+Somme d'une suite sommable.
+
+### Fonctions de deux variables
+
+Le but de cette section, dont le contenu sera entièrement repris dans un cadre plus général en seconde année, est de familiariser les étudiants avec les calculs sur les dérivées partielles, notamment avec la « règle de la chaîne », et de développer une vision géométrique des fonctions de deux variables. Le point de vue est donc essentiellement pratique. Toute extension et tout développement théorique supplémentaire sont hors programme.
+
+CONTENUS
+
+CAPACITÉS & COMMENTAIRES
+
+#### a) Ouverts de \(\mathbb{R}^2\), fonctions continues
+
+Boules de \(\mathbb{R}^2\) muni de la norme euclidienne canonique. Ouverts.
+
+Continuité d'une fonction définie sur un ouvert de \(\mathbb{R}^2\), à valeurs dans \(\mathbb{R}\).
+
+Représentation graphique d'une fonction de deux variables par une surface.
+
+La notion de continuité est introduite uniquement en vue du calcul différentiel. L'étude de la continuité d'une fonction n'est pas un objectif du programme.
+
+#### b) Dérivées partielles
+
+Dérivées partielles en un point d'une fonction \(f\) définie sur un ouvert de \(\mathbb{R}^{2}\), à valeurs dans \(\mathbb{R}\).
+
+Fonction de classe \(\mathcal{C}^1\) sur un ouvert.
+
+Développement limité à l'ordre 1 au point \((x_0, y_0)\) d'une fonction \(f\) de classe \(\mathcal{C}^1\):
+
+\[
+\begin{array}{l} f (x _ {0} + h, y _ {0} + k) = f (x _ {0}, y _ {0}) + \frac {\partial f}{\partial x} (x _ {0}, y _ {0}) h + \frac {\partial f}{\partial y} (x _ {0}, y _ {0}) k \\ + o (\| (h, k) \|). \\ \end{array}
+\]
+
+Gradient d'une fonction de classe \(\mathcal{C}^1\).
+
+Expression du développement limité à l'aide du gradient.
+
+Notations \(\frac{\partial f}{\partial x}(x_0,y_0),\frac{\partial f}{\partial y}(x_0,y_0)\). L'existence des dérivées partielles n'entraîne pas la continuité.
+
+Définition par la continuité des dérivées partielles.
+
+La notion de fonction différentiable est hors programme.
+
+Démonstration hors programme.
+
+On met en évidence l'idée de l'approximation linéaire de \(f(x_{0}+h,y_{0}+k)-f(x_{0},y_{0})\) et l'interprétation de
+
+\[
+z - z _ {0} = \frac {\partial f}{\partial x} (x _ {0}, y _ {0}) (x - x _ {0}) + \frac {\partial f}{\partial y} (x _ {0}, y _ {0}) (y - y _ {0})
+\]
+
+comme équation du plan tangent en  \( (x_{0}, y_{0}) \)  à la surface d'équation  \( z = f(x, y) \) .
+
+Notation \(\nabla f(x_0,y_0)\).
+
+Le gradient de \( f \) en \( (x_0, y_0) \) définit la direction dans laquelle \( f \) croît le plus vite.
+
+© Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
+
+https://www.enseignementsup-recherche.gouv.fr
+
+Mathématiques PCSI
+
+31/32
+
+CONTENUS
+
+CAPACITÉS & COMMENTAIRES
+
+# c) Dérivées partielles et composées
+
+Dérivée selon un vecteur.
+
+Règle de la chaîne : les fonctions considérées étant de classe $\mathscr{C}^1$, la fonction $t \mapsto f(x(t), y(t))$ est de classe $\mathscr{C}^1$ et
+
+$$\frac{\mathrm{d}}{\mathrm{d}t}(f(x(t), y(t))) = \frac{\partial f}{\partial x}(x(t), y(t))x'(t) + \frac{\partial f}{\partial y}(x(t), y(t))y'(t)$$
+
+Sous les hypothèses appropriées, dérivées partielles de $(u, v) \mapsto f(\varphi(u, v), \psi(u, v))$.
+
+Expression à l'aide du gradient $\langle \nabla f(x_0, y_0), u \rangle$.
+
+Interprétation comme dérivée de $f$ le long d'un arc $\gamma$ donné par $\gamma(t) = (x(t), y(t))$ et expression à l'aide du gradient
+
+$$(f \circ \gamma)'(t) = \langle \nabla f(\gamma(t)), \gamma'(t) \rangle$$
+
+où $\gamma'(t)$ est défini par $(x'(t), y'(t))$.
+
+Le gradient de $f$ est orthogonal aux lignes de niveau de $f$.
+
+# d) Extremums
+
+Maximum et minimum, local ou global d'une fonction définie sur une partie de $\mathbb{R}^2$.
+
+Point critique. Tout extremum local d'une fonction de classe $\mathscr{C}^1$ sur un ouvert de $\mathbb{R}^2$ est un point critique.
+
+Exemples d'étude de points critiques.
+
+© Ministère de l'Enseignement supérieur, de la Recherche et de l'Innovation, 2021
+https://www.enseignementsup-recherche.gouv.fr
+
+Mathématiques PCSI
+32/32
