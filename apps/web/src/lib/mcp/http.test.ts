@@ -158,6 +158,30 @@ describe("serveur MCP sans état", () => {
     assert.match(r.content[0]!.text, /introuvable/);
   });
 
+  it("slug avec « / » refusé avant tout appel à l'API", async () => {
+    let appels = 0;
+    const espion: SourceCatalogue = {
+      ...source,
+      detail: async (slug) => {
+        appels += 1;
+        return source.detail(slug);
+      },
+    };
+    const r = await traiterPost(
+      requete({
+        jsonrpc: "2.0",
+        id: 3,
+        method: "tools/call",
+        params: { name: "lire_epreuve", arguments: { slug: "../discussions/x" } },
+      }),
+      espion,
+      new Limiteur(),
+    );
+    const corps = (await r.json()) as { result?: { isError?: boolean }; error?: unknown };
+    assert.ok(corps.error || corps.result?.isError, "le slug invalide doit être refusé");
+    assert.equal(appels, 0);
+  });
+
   it("pas de secret ni de détail interne dans une erreur amont", async () => {
     const casse: SourceCatalogue = { ...source, detail: async () => { throw new Error("secret-xyz http://interne:8000"); } };
     const r = await traiterPost(

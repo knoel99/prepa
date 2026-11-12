@@ -71,7 +71,7 @@ export function slugDepuisId(id: string): string | null {
       return null;
     }
   }
-  return /^[A-Za-z0-9][A-Za-z0-9_.-]{0,200}$/.test(candidat) ? candidat : null;
+  return MOTIF_SLUG.test(candidat) ? candidat : null;
 }
 
 function resume(ep: EpreuveList) {
@@ -164,6 +164,8 @@ async function corrigeDe(
   return { ep, mode, markdown };
 }
 
+const LIBELLE_MODE: Record<ModeCorrige, string> = { brut: "brut", guide: "guidé" };
+
 function estResultat(v: unknown): v is Resultat {
   return typeof v === "object" && v !== null && "content" in v;
 }
@@ -243,7 +245,15 @@ const LECTURE_SEULE = {
   openWorldHint: false,
 } as const;
 
-const slugSchema = z.string().min(1).max(200).describe("Slug de l'épreuve (champ « id » des résultats de recherche).");
+/** Forme d'un slug de catalogue : jamais de « / » ni d'espace (il entre tel quel dans l'URL de l'API). */
+export const MOTIF_SLUG = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,200}$/;
+
+const slugSchema = z
+  .string()
+  .min(1)
+  .max(200)
+  .regex(MOTIF_SLUG, "Slug invalide.")
+  .describe("Slug de l'épreuve (champ « id » des résultats de recherche).");
 
 function parametresRecherche(a: {
   texte?: string;
@@ -338,7 +348,7 @@ export function creerServeur(source: SourceCatalogue): McpServer {
         if (estResultat(c)) return c;
         const titre = titreEpreuve({ ...c.ep, matiere: libelleMatiere(c.ep.matiere) });
         return documentBorne(
-          `# Corrigé ${c.mode} — ${titre}\n\nSource : ${urlFiche(slug)} (corrigé rédigé par IA, à relire)`,
+          `# Corrigé ${LIBELLE_MODE[c.mode!]} — ${titre}\n\nSource : ${urlFiche(slug)} (corrigé rédigé par IA, à relire)`,
           c.markdown,
           question,
         );
@@ -412,7 +422,7 @@ export function creerServeur(source: SourceCatalogue): McpServer {
           const md = await source.texte(slug, { sorte: "mode", mode });
           if (md) {
             const b = borner(md, MAX_CARACTERES);
-            contenu += `\n\n## Corrigé ${mode}\n\n${b.texte}${
+            contenu += `\n\n## Corrigé ${LIBELLE_MODE[mode]}\n\n${b.texte}${
               b.tronque ? `\n\n[Tronqué à ${b.texte.length} caractères sur ${b.totalCaracteres} : utilisez lire_corrige avec « question ».]` : ""
             }`;
           }
