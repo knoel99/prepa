@@ -215,6 +215,26 @@ class IngestAnnalesRegistreTests(AvecFront, TestCase):
         self.assertEqual(ExamContext.objects.count(), 0)
         self.assertIn(f"[dry] créer {MATHS_1_MPI}", sortie.getvalue())
 
+    def test_registre_par_defaut_sans_option(self):
+        """Sans option (ancien `buildCommand` d'un Blueprint non resynchronisé), les fiches
+        du registre sont créées : elles ne dépendent plus de `render.yaml`."""
+        sortie = StringIO()
+        call_command("ingest_annales", stdout=sortie)
+        self.assertIn("Registre :", sortie.getvalue())
+        self.assertTrue(ExamContext.objects.filter(slug="x-ens_mp_maths-a_2022").exists())
+        self.assertTrue(ExamContext.objects.filter(slug=MATHS_1_MPI).exists())
+        self.assertEqual(fiches_absentes(), [])
+        total = ExamContext.objects.count()
+        call_command("ingest_annales", "--registre", stdout=StringIO())  # no-op compatible
+        self.assertEqual(ExamContext.objects.count(), total)
+
+    def test_sans_registre_manifeste_seul(self):
+        call_command("ingest_annales", "--sans-registre", stdout=StringIO())
+        self.assertTrue(ExamContext.objects.filter(slug="x-ens_mp_maths-a_2022").exists())
+        self.assertFalse(ExamContext.objects.filter(slug=MATHS_1_MPI).exists())
+        with self.assertRaises(CommandError):
+            call_command("ingest_annales", "--registre", "--sans-registre", stdout=StringIO())
+
     def test_refuse_avec_dir(self):
         with self.assertRaises(CommandError):
             call_command("ingest_annales", "--registre", "--dir", ".", stdout=StringIO())

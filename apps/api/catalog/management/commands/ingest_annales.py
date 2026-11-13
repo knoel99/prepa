@@ -2,12 +2,13 @@
 
 Deux modes, le même ``update_or_create`` idempotent, aucun téléchargement :
 
-* sans ``--dir`` — manifeste Maths A (X / X-ENS, filière MP) et ses URL de banque.
-  C'est le mode de ``make pipeline``. Il n'est pas modifié.
-* ``--registre`` (avec le manifeste, sans ``--dir``) — en plus, une fiche par épreuve du
-  registre (``corpus.banques``) et par filière, créée si elle manque, sans URL en base
-  (l'API les lit dans le registre) : ``catalog.fiches_registre``. C'est le mode du build
-  Render. Une fiche existante n'est pas touchée.
+* sans ``--dir`` — manifeste Maths A (X / X-ENS, filière MP) et ses URL de banque,
+  **puis** une fiche par épreuve du registre (``corpus.banques``) et par filière, créée si
+  elle manque, sans URL en base (l'API les lit dans le registre) :
+  ``catalog.fiches_registre``. Une fiche existante n'est pas touchée. C'est le défaut, pour
+  que les fiches du registre ne dépendent pas du ``buildCommand`` de ``render.yaml`` (un
+  Blueprint non resynchronisé garde l'ancienne commande, ``ingest_annales`` sans option).
+  ``--registre`` reste accepté (sans effet) ; ``--sans-registre`` = manifeste seul.
 * ``--dir`` — dossiers ``<concours>_<filiere>_<matiere>_<YYYY>`` d'une racine locale.
   ``has_sujet`` / ``has_rapport`` suivent les fichiers présents. Les URL déjà en
   base ne sont pas effacées. ``x-ens_mp_maths_<année>`` met à jour le slug
@@ -17,7 +18,7 @@ Deux modes, le même ``update_or_create`` idempotent, aucun téléchargement :
 
     python manage.py ingest_annales
     python manage.py ingest_annales --dry-run
-    python manage.py ingest_annales --registre
+    python manage.py ingest_annales --sans-registre
     python manage.py ingest_annales --dir data/sources/annales --dry-run
 """
 
@@ -51,8 +52,16 @@ class Command(BaseCommand):
             "--registre",
             action="store_true",
             help=(
-                "crée aussi la fiche manquante de chaque épreuve du registre "
-                "(une par filière, sans URL en base) ; incompatible avec --dir"
+                "sans effet (compatibilité) : le registre est désormais ingéré par défaut ; "
+                "incompatible avec --dir"
+            ),
+        )
+        parser.add_argument(
+            "--sans-registre",
+            action="store_true",
+            help=(
+                "manifeste Maths A seul, sans créer les fiches du registre "
+                "(ancien comportement par défaut)"
             ),
         )
         parser.add_argument(
@@ -68,8 +77,10 @@ class Command(BaseCommand):
                 raise CommandError("--registre ne se combine pas avec --dir")
             self._ingerer_dossiers(racine, options["dry_run"])
             return
+        if options["registre"] and options["sans_registre"]:
+            raise CommandError("--registre et --sans-registre s'excluent")
         self._ingerer_manifeste(options["dry_run"])
-        if options["registre"]:
+        if not options["sans_registre"]:
             self._ingerer_registre(options["dry_run"])
 
     def _ingerer_registre(self, dry_run: bool) -> None:

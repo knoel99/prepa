@@ -60,9 +60,9 @@ Render n'envoie pas les fichiers.
    ```
 
    `ingest_annales` sans option lit le **manifeste Maths A, X / X-ENS, filière MP**
-   (URL de banque, aucun téléchargement). C'est ce que lance `make pipeline` ; le
-   build Render lance `ingest_annales --registre` (ci-dessous, « Une fiche par épreuve
-   du registre »). `ingest_annales --dir data/sources/annales` ne lit pas le manifeste :
+   (URL de banque, aucun téléchargement), puis crée les fiches du registre (ci-dessous,
+   « Une fiche par épreuve du registre ») ; `--sans-registre` s'arrête au manifeste.
+   C'est ce que lancent `make pipeline` et le build Render. `ingest_annales --dir data/sources/annales` ne lit pas le manifeste :
    il parcourt les dossiers locaux `<concours>_<filiere>_<matiere>_<année>`
    (drapeaux sujet/rapport selon les fichiers présents, toujours sans téléchargement).
    Cette option n'est pas branchée sur Render. Les URL déjà stockées ne sont pas
@@ -151,14 +151,18 @@ Render n'envoie pas les fichiers.
    `DOCUMENT_STORAGE=r2` reste le réglage de **lecture** de l'API Render ;
    l'envoi ne le consulte pas. Chaque commande est **idempotente**.
 
-### Une fiche par épreuve du registre (`ingest_annales --registre`)
+### Une fiche par épreuve du registre (`ingest_annales`, par défaut)
 
 Le registre (`corpus/banques.py` : `BANQUES_EXTERNES`, dont le paquet
 `corpus/banques_donnees/`, et `EPREUVES_X_2026`) décrit plus d'épreuves que R2 n'en
 porte. Sans objet `annales/<slug>/…`, `copies/<slug>` ou `corriges/<slug>/…`,
 `sync_catalog_from_r2` ne crée pas de fiche : une épreuve ajoutée au seul registre
-n'apparaissait pas sur le site. `ingest_annales --registre` (manifeste Maths A, puis
-`catalog.fiches_registre`) crée la fiche manquante de chaque épreuve du registre :
+n'apparaissait pas sur le site. `ingest_annales` (manifeste Maths A, puis
+`catalog.fiches_registre` ; `--registre`, devenu le défaut, reste accepté sans effet) crée la
+fiche manquante de chaque épreuve du registre. C'est le comportement **par défaut**, et non
+une option du `buildCommand` : Render n'applique un `buildCommand` modifié dans
+`render.yaml` qu'après resynchronisation du Blueprint (cause probable, en 2026-11, d'une prod
+restée sur l'ancien `ingest_annales` sans option, sans aucune fiche du registre). Elle crée :
 
 - **une par filière** : une épreuve commune `MP-MPI-PC-PSI` donne `…_mp_…`, `…_mpi_…`,
   `…_pc_…`, `…_psi_…` (même découpage que la synchro R2 et `ingest_catalog

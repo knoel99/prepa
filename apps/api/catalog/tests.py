@@ -871,7 +871,7 @@ class IngestAnnalesDossiersTests(AvecFront, TestCase):
 
 class IngestAnnalesV1Tests(AvecFront, TestCase):
     def test_uniquement_maths_a_x_ens(self):
-        call_command("ingest_annales")
+        call_command("ingest_annales", "--sans-registre")
         self.assertGreater(ExamContext.objects.count(), 0)
         self.assertFalse(ExamContext.objects.exclude(matiere="Maths A").exists())
         self.assertFalse(ExamContext.objects.exclude(concours="X-ENS").exists())
@@ -889,7 +889,7 @@ class IngestAnnalesV1Tests(AvecFront, TestCase):
         self.assertIn("polytechnique.edu", y2026.rapport_url)
 
         # Idempotent, et la lecture API sert l'URL stockée.
-        call_command("ingest_annales")
+        call_command("ingest_annales", "--sans-registre")
         self.assertEqual(ExamContext.objects.filter(slug="x-ens_mp_maths-a_2022").count(), 1)
         r = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2022/")
         self.assertEqual(r.status_code, 200)
