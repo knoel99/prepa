@@ -128,3 +128,44 @@ def test_corriger_copie_bout_en_bout():
 def test_type_inconnu_leve():
     with pytest.raises(ValueError):
         grader.corriger_reponse("inconnu", "1", "1")
+
+
+# --- Variante rédactionnelle -----------------------------------------------------------------
+
+
+def test_compter_mots_conventions():
+    assert grader.compter_mots("Peut-être que l'homme sauve 3 images.") == 7
+    # Les noms d'auteurs du corpus comptent pour un mot, prénom compris ou non.
+    auteurs = ("George Sand", "Marielle Macé", "Sand", "Macé")
+    assert grader.compter_mots("George Sand répond à Marielle Macé et à Sand.", auteurs) == 7
+
+
+def test_compter_mots_ignore_le_balisage_du_corrige():
+    copie = (
+        "# HEC ECG — Synthèse de textes 2025 · Corrigé brut\n\n"
+        "*Corrigé rédigé par IA, non officiel. Signalez toute erreur.*\n\n"
+        "**Problématique** : la nature en crise ?\n\n"
+        "Un deux trois.\n\n* * *\n\nQuatre cinq.\n\n*(9 mots)*\n"
+    )
+    # « la nature en crise » (4) + 3 + 2 : la question initiale compte, pas son libellé.
+    assert grader.compter_mots(copie) == 9
+
+
+@pytest.mark.parametrize(
+    ("mots", "points"),
+    [(300, 0), (270, 0), (330, 0), (331, 1), (340, 1), (341, 2), (269, 1), (260, 1), (259, 2)],
+)
+def test_penalite_longueur_bce(mots, points):
+    assert grader.penalite_longueur(mots) == points
+
+
+def test_penalite_orthographe_bce():
+    assert [grader.penalite_orthographe(n) for n in (0, 2, 3, 5, 6, 12, 30)] == [
+        0,
+        0,
+        1,
+        1,
+        2,
+        4,
+        4,
+    ]

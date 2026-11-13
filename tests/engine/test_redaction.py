@@ -1,0 +1,104 @@
+"""Détection des épreuves rédactionnelles (bellecopie.redaction) : table locale, explicite."""
+
+from __future__ import annotations
+
+import pytest
+
+from bellecopie.redaction import (
+    DISSERTATION,
+    ETUDE_DE_CAS,
+    SYNTHESE,
+    est_redactionnelle,
+    gabarit_corrige,
+    genre_epreuve,
+    normaliser,
+)
+
+
+def test_normaliser():
+    assert normaliser("  Étude et synthèse de textes ") == "etude et synthese de textes"
+    assert normaliser("Économie, sociologie et histoire") == "economie sociologie et histoire"
+    assert normaliser("culture-generale") == "culture generale"
+
+
+@pytest.mark.parametrize(
+    ("matiere", "genre"),
+    [
+        # Codes matière (table locale, sans dépendre de corpus.millesime).
+        ("esh", DISSERTATION),
+        ("hggmc", DISSERTATION),
+        ("culture-generale", DISSERTATION),
+        ("synthese", SYNTHESE),
+        ("management", ETUDE_DE_CAS),
+        # Libellés du registre et des banques.
+        ("Culture générale", DISSERTATION),
+        ("ESH", DISSERTATION),
+        ("HGGMC", DISSERTATION),
+        ("Économie, sociologie et histoire du monde contemporain", DISSERTATION),
+        ("Histoire, géographie et géopolitique du monde contemporain", DISSERTATION),
+        ("Synthèse de textes", SYNTHESE),
+        ("Étude et synthèse de textes", SYNTHESE),
+        ("Note de synthèse", SYNTHESE),
+        ("Contraction de texte", SYNTHESE),
+        ("Management", ETUDE_DE_CAS),
+        ("Management et sciences de gestion", ETUDE_DE_CAS),
+    ],
+)
+def test_genres(matiere, genre):
+    assert genre_epreuve(matiere) == genre
+    assert est_redactionnelle(matiere)
+
+
+@pytest.mark.parametrize(
+    "matiere",
+    [
+        "Maths approfondies",
+        "Maths 2 appliquées",
+        "Physique-chimie",
+        "Chimie",
+        "Synthèse organique",  # chimie : pas une synthèse de textes
+        "Français-philosophie",  # épreuves littéraires mixtes : gabarit à questions
+        "Français",
+        "Rédaction",
+        "Composition française",
+        "Humanités",
+        "Langue vivante A",
+        "Anglais",
+        "Sciences industrielles",
+        "Economie-droit",
+        "",
+        None,
+    ],
+)
+def test_hors_table(matiere):
+    assert genre_epreuve(matiere) is None
+    assert not est_redactionnelle(matiere)
+    assert gabarit_corrige(matiere) == "questions"
+
+
+def test_gabarit_corrige():
+    assert gabarit_corrige("ESH") == "dissertation"
+    assert gabarit_corrige("Synthèse de textes") == "synthese"
+    # Étude de cas : dossiers numérotés, gabarit à questions.
+    assert gabarit_corrige("Management") == "questions"
+
+
+def test_matieres_du_registre():
+    """Sur tout le registre : seules les épreuves BCE rédactionnelles sont détectées."""
+    from bellecopie.corpus import banques
+
+    detectees = set()
+    for nom in dir(banques):
+        valeur = getattr(banques, nom)
+        if isinstance(valeur, list):
+            for e in valeur:
+                if hasattr(e, "matiere") and genre_epreuve(e.matiere):
+                    detectees.add(e.matiere)
+    assert detectees
+    assert detectees <= {
+        "Culture générale",
+        "ESH",
+        "HGGMC",
+        "Synthèse de textes",
+        "Management",
+    }

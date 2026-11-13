@@ -16,6 +16,12 @@ Les prompts **dérivent** des vrais prompts du dépôt, sans les recopier :
   viennent de `docs/CORRIGES.md` (sections « Corrigé brut — règles », « Corrigé guidé —
   structure imposée », « Format technique »).
 
+Épreuve rédactionnelle (`bellecopie.redaction.genre_epreuve`) : une dissertation ou une
+synthèse reçoit une variante **sans numérotation de questions**, dérivée de la section
+« Épreuves rédactionnelles » de `docs/CORRIGES.md` (copie rédigée, gabarit dissertation ou
+synthèse). Pour une synthèse, le prompt dit que le dossier documentaire fait partie du sujet
+et entre en entier. Une étude de cas (management) garde la numérotation de ses dossiers.
+
 Le texte rendu est agnostique : ni marque, ni nom de site, ni chemin ou outil interne
 (`_nettoyer` retire les renvois au dépôt ; les tests le vérifient).
 
@@ -32,10 +38,14 @@ from pathlib import Path
 from .. import config
 from ..corpus.manifest import CORPUS
 from ..prompts import copy as prompts_copy
+from ..redaction import DISSERTATION, ETUDE_DE_CAS, GABARITS_REDACTIONNELS, SYNTHESE, genre_epreuve
 
 DOCTRINE = Path(__file__).resolve().parents[3] / "docs" / "CORRIGES.md"
 
 AVERTISSEMENT = "*Corrigé rédigé par IA, non officiel. Signalez toute erreur.*"
+
+#: Section de la doctrine propre aux dissertations et synthèses.
+SECTION_REDACTION = "Épreuves rédactionnelles : dissertation et synthèse"
 
 # Matière → code de programme (même table que `corpus.millesime`, sans lecture disque).
 _LIBELLE_CODE = {
@@ -139,6 +149,39 @@ def _section(titre: str) -> str:
     return "\n".join(corps).strip()
 
 
+def _sous_section(corps: str, titre: str) -> str:
+    """Corps d'une sous-section `### titre` (blocs de code compris, jusqu'au `###` suivant)."""
+    dedans, dans_code, lignes = False, False, []
+    for ligne in corps.splitlines():
+        if ligne.startswith("```"):
+            dans_code = not dans_code
+        if not dans_code and ligne.startswith("### "):
+            if dedans:
+                break
+            dedans = ligne[4:].strip() == titre
+            continue
+        if dedans:
+            lignes.append(ligne)
+    if not lignes:
+        raise ValueError(f"sous-section « {titre} » introuvable dans {DOCTRINE.name}")
+    return "\n".join(lignes).strip()
+
+
+def _structure(bloc: str, concours: str, filiere: str, matiere: str, annee: int) -> str:
+    """Premier bloc de code d'une section, gabarit paramétré par l'épreuve."""
+    m = re.search(r"```\n(.*?)```", bloc, re.S)
+    if m is None:
+        raise ValueError("structure de corrigé guidé introuvable dans la doctrine")
+    return (
+        m.group(1)
+        .replace("<Concours>", concours)
+        .replace("<Filière>", filiere)
+        .replace("<Matière>", matiere)
+        .replace("<Année>", str(annee))
+        .rstrip()
+    )
+
+
 def _puces(bloc: str) -> list[str]:
     """Puces `- …` (texte replié sur une ligne), hors blocs de code."""
     puces: list[str] = []
@@ -195,7 +238,29 @@ def programmes(filiere: str, matiere: str, annee: int) -> list[Lien]:
     """
     from ..corpus.millesime import _FILIERE_NIVEAUX, _FILIERES_SANS_PROGRAMME
 
+    genre = genre_epreuve(matiere)
+    if genre == SYNTHESE:
+        return [
+            Lien(
+                "programme",
+                "Programme officiel",
+                None,
+                "Aucun programme à joindre : l'épreuve porte sur le dossier documentaire du "
+                "sujet, et rien d'autre.",
+            )
+        ]
     code = _code_matiere(matiere)
+    if genre == DISSERTATION and not code:
+        # Culture générale : pas de programme au Bulletin officiel, un thème annuel.
+        return [
+            Lien(
+                "programme",
+                "Thème de l'année",
+                None,
+                "À joindre : le texte officiel du thème au programme l'année du concours, "
+                "publié par la banque.",
+            )
+        ]
     filieres = [f for f in filiere.upper().split("-") if f]
     niveaux = next((_FILIERE_NIVEAUX[f] for f in filieres if f in _FILIERE_NIVEAUX), None)
     if filiere.upper() in _FILIERE_NIVEAUX:
@@ -238,6 +303,21 @@ def programmes(filiere: str, matiere: str, annee: int) -> list[Lien]:
     return liens
 
 
+#: Note de la pièce « sujet » : ce qui, dans le PDF, fait partie du sujet et entre en entier.
+_DOSSIER_ENTIER = {
+    SYNTHESE: (
+        "Le dossier documentaire fait partie du sujet : joindre le PDF complet, "
+        "tous les documents compris."
+    ),
+    DISSERTATION: (
+        "Si le sujet comporte des documents, ils en font partie : joindre le PDF complet."
+    ),
+    ETUDE_DE_CAS: (
+        "Le contexte et toutes les annexes font partie du sujet : joindre le PDF complet."
+    ),
+}
+
+
 def documents(
     *,
     filiere: str,
@@ -248,14 +328,10 @@ def documents(
     rapport_anterieur_url: str | None = None,
 ) -> list[Lien]:
     """Pièces à joindre : sujet, rapport du jury (ou son absence), programmes officiels."""
-    pieces = [
-        Lien(
-            "sujet",
-            "Sujet officiel (PDF)",
-            sujet_url,
-            "" if sujet_url else "Énoncé officiel à récupérer sur le site de la banque.",
-        )
-    ]
+    notes = [] if sujet_url else ["Énoncé officiel à récupérer sur le site de la banque."]
+    if (complet := _DOSSIER_ENTIER.get(genre_epreuve(matiere))) is not None:
+        notes.append(complet)
+    pieces = [Lien("sujet", "Sujet officiel (PDF)", sujet_url, " ".join(notes))]
     if rapport_url:
         pieces.append(Lien("rapport", "Rapport du jury de l'épreuve (PDF)", rapport_url))
     elif rapport_anterieur_url:
@@ -298,6 +374,11 @@ def _libelle_documents(pieces: list[Lien]) -> str:
 
 def _regles(matiere: str, programmes_joints: list[str]) -> list[str]:
     regles = _items_numerotes(_balise(prompts_copy._SYSTEM_BODY, "regles_de_redaction"))
+    if genre_epreuve(matiere) == ETUDE_DE_CAS:
+        # Étude de cas : citer les questions antérieures, nommer les notions, signaler une
+        # coquille ; puis les règles de la copie rédigée sur les références et les annexes.
+        regles = [r for i, r in enumerate(regles, 1) if i in {2, 8, 10}]
+        return regles + _regles_copie_redigee(("Références", "Le dossier"))
     if _code_matiere(matiere) != "maths":
         # Les règles 1, 3, 5, 6 et 7 sont propres à l'analyse et à l'algèbre.
         regles = [r for i, r in enumerate(regles, 1) if i in {2, 4, 8, 9, 10}]
@@ -308,10 +389,22 @@ def _regles(matiere: str, programmes_joints: list[str]) -> list[str]:
     ]
 
 
-def _format_commun(millesime: str) -> list[str]:
+def _regles_copie_redigee(tetes: tuple[str, ...] | None = None) -> list[str]:
+    """Règles « Corrigé brut — copie rédigée » ; `tetes` : seulement celles dont le gras
+    commence ainsi (« Références », « Exemples »…)."""
+    bloc = _sous_section(_section(SECTION_REDACTION), "Corrigé brut — copie rédigée")
+    regles = _items_numerotes(bloc)
+    if tetes is None:
+        return regles
+    return [r for r in regles if any(r.startswith(f"**{t}") for t in tetes)]
+
+
+def _format_commun(millesime: str, redactionnel: bool = False) -> list[str]:
     puces = _puces(_section("Format technique (commun aux deux)"))
     gardees = []
     for p in puces:
+        if redactionnel and p.startswith("**Formules aérées**"):
+            continue
         if p.startswith("**Figures**"):
             gardees.append(
                 "**Figures** : un schéma indispensable est décrit en texte précis, en tableau "
@@ -337,6 +430,142 @@ def _liste(items: list[str], numerotee: bool = False) -> str:
     return "\n".join(f"- {t}" for t in items)
 
 
+def _fidelite(pieces: list[Lien], annee: int) -> str:
+    """Bloc sur le rapport du jury : fidélité au rapport joint, rapport antérieur, ou aucun."""
+    if any(p.type == "rapport" and p.url for p in pieces):
+        return _bloc(
+            "fidelite_au_rapport", _balise(prompts_copy._SYSTEM_BODY, "fidelite_au_rapport")
+        )
+    if any(p.type == "rapport_anterieur" and p.url for p in pieces):
+        return _bloc(
+            "rapport_du_jury",
+            f"Le rapport du jury {annee - 1} de la même épreuve est joint. Il renseigne sur les "
+            "attentes et les erreurs fréquentes, pas sur ce sujet : cite-le « rapport "
+            f"{annee - 1} » et n'en tire aucune statistique pour ce sujet.",
+        )
+    return _bloc(
+        "rapport_du_jury",
+        "Aucun rapport du jury n'est joint. N'attribue au jury aucune statistique, "
+        "aucune remarque et aucune citation : les mises en garde sont les tiennes.",
+    )
+
+
+#: Ce que le sujet joint contient, et la consigne de lecture intégrale, par genre.
+_LECTURE_INTEGRALE = {
+    DISSERTATION: (
+        "Le PDF du sujet fait foi pour l'intitulé, les consignes et, s'il y en a, les documents "
+        "proposés : ces documents font partie du sujet, lis-les en entier."
+    ),
+    SYNTHESE: (
+        "Le PDF du sujet fait foi pour les consignes et le dossier documentaire. Le dossier "
+        "fait partie du sujet et entre en entier : lis chaque document en totalité, sans en "
+        "écarter ni en résumer aucun d'avance."
+    ),
+}
+
+_TACHE_BRUT = {
+    DISSERTATION: (
+        "Rédige la copie complète du sujet joint, en Markdown : introduction, développement "
+        "en deux ou trois parties, conclusion, sans titre ni numérotation apparente."
+    ),
+    SYNTHESE: (
+        "Rédige la synthèse complète du dossier joint, en Markdown : une confrontation "
+        "problématisée de tous les documents, sans avis personnel ni connaissance extérieure, "
+        "dans la limite de mots fixée par le sujet, avec le nombre de mots en dernière ligne "
+        "`*(N mots)*`."
+    ),
+}
+
+_VERIFICATION_REDACTION = {
+    DISSERTATION: (
+        "Avant de rendre, vérifie chaque référence (auteur, titre, date) et retire celle dont "
+        "tu n'es pas sûr ; vérifie que chaque partie répond à la problématique et que la "
+        "conclusion y répond."
+    ),
+    SYNTHESE: (
+        "Avant de rendre, vérifie que chaque auteur est nommé et fidèlement restitué, qu'aucun "
+        "propos n'est attribué au mauvais auteur, et compte les mots."
+    ),
+}
+
+
+def _prompts_redactionnels(
+    *,
+    genre: str,
+    concours: str,
+    filiere: str,
+    matiere: str,
+    annee: int,
+    pieces: list[Lien],
+) -> dict[str, str]:
+    """Variante sans numérotation (dissertation, synthèse), dérivée de la doctrine."""
+    millesime = "2021" if annee > config.MILLESIME_BASCULE else "2013"
+    section = _section(SECTION_REDACTION)
+    entete = prompts_copy._ENTETES["concours"].format(
+        concours=concours, matiere=matiere, filiere=filiere
+    )
+    titre = f"{concours} {filiere} — {matiere} {annee}"
+    joints = _bloc(
+        "documents",
+        f"Je joins à ce message : {_libelle_documents(pieces)}. {_LECTURE_INTEGRALE[genre]}",
+    )
+    fidelite = _fidelite(pieces, annee)
+    format_commun = _bloc("format", _liste(_format_commun(millesime, redactionnel=True)))
+    copie = [_nettoyer(r, millesime) for r in _regles_copie_redigee()]
+    nom = "dissertation" if genre == DISSERTATION else "synthèse"
+    structure = _structure(
+        _sous_section(section, f"Corrigé guidé — gabarit {nom}"), concours, filiere, matiere, annee
+    )
+    regles_guide = [
+        _nettoyer(p, millesime)
+        for p in _puces(_sous_section(section, "Règles du guidé rédactionnel"))
+    ]
+    if genre == DISSERTATION:
+        regles_guide = [p for p in regles_guide if not p.startswith("**Synthèse**")]
+        tetes: tuple[str, ...] = ("Références", "Exemples", "Respect", "Le dossier")
+    else:
+        # Synthèse : pas de références extérieures au dossier, pas d'exemples à apporter.
+        regles_guide = [p for p in regles_guide if not p.startswith("**Références vérifiables")]
+        tetes = ("Références", "Respect", "Le dossier")
+    exigences = _bloc("regles_de_redaction", _liste(_regles_copie_redigee(tetes), True))
+    verification = _VERIFICATION_REDACTION[genre]
+    brut = "\n\n".join(
+        [
+            entete,
+            joints,
+            fidelite,
+            _bloc("copie_redigee", _liste(copie, True)),
+            format_commun,
+            _bloc(
+                "tache",
+                f"{_TACHE_BRUT[genre]} Première ligne : `# {titre} · Corrigé brut`, puis la "
+                f"ligne `{AVERTISSEMENT}`, puis la ligne `**Problématique** : …`. {verification}",
+            ),
+        ]
+    )
+    guide = "\n\n".join(
+        [
+            entete,
+            joints,
+            exigences,
+            fidelite,
+            _bloc(
+                "corrige_guide",
+                f"Structure imposée :\n\n```\n{structure}\n```\n\nRègles :\n"
+                + _liste(regles_guide),
+            ),
+            format_commun,
+            _bloc(
+                "tache",
+                f"Rédige le corrigé guidé du sujet joint, en Markdown, selon la structure "
+                f"imposée : un plan possible en deux ou trois parties, commenté. Première ligne : "
+                f"`# {titre} · Corrigé guidé`, puis la ligne `{AVERTISSEMENT}`. {verification}",
+            ),
+        ]
+    )
+    return {"brut": brut, "guide": guide}
+
+
 def construire_prompts(
     *,
     concours: str,
@@ -346,9 +575,17 @@ def construire_prompts(
     pieces: list[Lien],
 ) -> dict[str, str]:
     """Les deux prompts (brut, guidé), dérivés du moteur et de la doctrine."""
+    genre = genre_epreuve(matiere)
+    if genre in GABARITS_REDACTIONNELS:
+        return _prompts_redactionnels(
+            genre=genre,
+            concours=concours,
+            filiere=filiere,
+            matiere=matiere,
+            annee=annee,
+            pieces=pieces,
+        )
     millesime = "2021" if annee > config.MILLESIME_BASCULE else "2013"
-    avec_rapport = any(p.type == "rapport" and p.url for p in pieces)
-    anterieur = any(p.type == "rapport_anterieur" and p.url for p in pieces)
     noms_programmes = [
         p.libelle.removeprefix("Programme officiel ").split(" — ")[0]
         for p in pieces
@@ -358,28 +595,19 @@ def construire_prompts(
         concours=concours, matiere=matiere, filiere=filiere
     )
     titre = f"{concours} {filiere} — {matiere} {annee}"
+    complet = (
+        " Le contexte et toutes les annexes font partie du sujet et entrent en entier : "
+        "lis-les en totalité avant de répondre."
+        if genre == ETUDE_DE_CAS
+        else ""
+    )
     joints = _bloc(
         "documents",
         f"Je joins à ce message : {_libelle_documents(pieces)}. Le PDF du sujet fait foi "
-        "pour l'énoncé, la numérotation et les données.",
+        f"pour l'énoncé, la numérotation et les données.{complet}",
     )
     regles = _bloc("regles_de_redaction", _liste(_regles(matiere, noms_programmes), True))
-    fidelite = (
-        _bloc("fidelite_au_rapport", _balise(prompts_copy._SYSTEM_BODY, "fidelite_au_rapport"))
-        if avec_rapport
-        else _bloc(
-            "rapport_du_jury",
-            f"Le rapport du jury {annee - 1} de la même épreuve est joint. Il renseigne sur les "
-            "attentes et les erreurs fréquentes, pas sur ce sujet : cite-le « rapport "
-            f"{annee - 1} » et n'en tire aucune statistique pour ce sujet.",
-        )
-        if anterieur
-        else _bloc(
-            "rapport_du_jury",
-            "Aucun rapport du jury n'est joint. N'attribue au jury aucune statistique, "
-            "aucune remarque et aucune citation : les mises en garde sont les tiennes.",
-        )
-    )
+    fidelite = _fidelite(pieces, annee)
     format_commun = _bloc("format", _liste(_format_commun(millesime)))
 
     brut_section = _section("Corrigé brut — règles")
@@ -513,6 +741,17 @@ CONSEILS = [
 ]
 
 
+CONSEILS_REDACTION = [
+    "Joignez le PDF du sujet en entier, documents et annexes compris : ils font partie du sujet.",
+    "Demandez ensuite une relecture : « Vérifie chaque référence (auteur, titre, date) et "
+    "signale celles dont tu n'es pas sûr ». Une IA peut inventer une citation avec assurance.",
+    "Lisez le corrigé guidé dans l'ordre : analysez le sujet seul, ouvrez une indication, "
+    "proposez votre problématique et votre plan, puis seulement lisez la solution.",
+    "Le plan proposé est un plan possible, pas le seul : le jury valorise toute démarche "
+    "justifiée par une problématique cohérente.",
+]
+
+
 def prompt_public(
     *,
     concours: str,
@@ -540,5 +779,7 @@ def prompt_public(
         "documents": [p.en_dict() for p in pieces],
         "prompts": prompts,
         "production": decrire_production(production or Production()),
-        "conseils": list(CONSEILS),
+        "conseils": list(
+            CONSEILS_REDACTION if genre_epreuve(matiere) in GABARITS_REDACTIONNELS else CONSEILS
+        ),
     }

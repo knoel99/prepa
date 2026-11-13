@@ -10,6 +10,13 @@ ne rend pas, et les figures (docs/CORRIGES.md, « Figures ») : chaque image poi
 un `figures/<slug>/<nom>.svg` existant, pas de `<svg>`/`<img>`/`data:`/chemin absolu,
 concordance avec `meta.figures`, SVG sans script, gestionnaire `on…=` ni lien externe.
 
+Épreuves rédactionnelles (docs/CORRIGES.md, « Épreuves rédactionnelles ») : la méta
+`gabarit` (`dissertation`, `synthese`, absent = `questions`) doit suivre la matière
+(`bellecopie.redaction.gabarit_corrige`, chargé par son chemin) ; un gabarit rédactionnel
+veut `questions: 0`, un brut sans titre `##`, les sections de son gabarit, deux ou trois
+`### Partie`, et pour une synthèse le nombre de mots `*(N mots)*` (dans la tolérance de
+`meta.consignes` quand elle est donnée).
+
 Contrôle git (piège du `.gitignore`, docs/PIPELINE.md) : le bloc « Repli legacy » du
 `.gitignore` ignore `data/generated/corriges/*.md|*.pdf|*.json`. Sur une branche de données,
 un NOUVEAU corrigé (ou revue, BILAN…) est donc ignoré en silence par `git add`. Le script
@@ -147,26 +154,150 @@ def verifier(slug: str) -> tuple[list[str], list[str]]:
 
     if ENCADRE.search(brut):
         erreurs.append("brut : encadrés pédagogiques ([!INDICATION]…) réservés au guidé")
+    gabarit = meta.get("gabarit", GABARIT_QUESTIONS)
+    erreurs += controle_gabarit(gabarit, ep.get("matiere"))
     for titre in ("## Présentation du sujet", "## Bilan"):
         if titre not in guide:
             erreurs.append(f"guidé : section « {titre} » absente")
     n_ind = len(re.findall(r"^> \[!INDICATION\]", guide, re.M))
     n_sol = len(re.findall(r"^#### Solution", guide, re.M))
-    n_q = int(meta.get("questions") or 0)
     if n_ind == 0:
         erreurs.append("guidé : aucune [!INDICATION]")
-    if n_q and n_sol < 0.9 * n_q:
-        alertes.append(f"guidé : {n_sol} « #### Solution » pour {n_q} questions annoncées")
+    if gabarit in GABARITS_REDACTIONNELS:
+        e, a = verifier_redactionnel(gabarit, meta, brut, guide)
+        erreurs += e
+        alertes += a
+    else:
+        n_q = int(meta.get("questions") or 0)
+        if n_q and n_sol < 0.9 * n_q:
+            alertes.append(f"guidé : {n_sol} « #### Solution » pour {n_q} questions annoncées")
     if len(guide) < 1.2 * len(brut):
         alertes.append(
             f"guidé ({len(guide)} c.) à peine plus long que le brut ({len(brut)} c.) : "
             "indications/méthodes trop maigres ?"
         )
-    if len(brut) < 4000:
+    # Une synthèse tient en quelques centaines de mots : son brut est court par nature.
+    if len(brut) < 4000 and gabarit != "synthese":
         alertes.append(f"brut très court ({len(brut)} c.)")
     alertes += densite("brut", brut) + densite("guidé", guide)
     e, a = verifier_figures(slug, meta, {"brut": brut, "guidé": guide})
     return erreurs + e, alertes + a
+
+
+#: Gabarits du corrigé guidé (docs/CORRIGES.md) : à questions, ou rédactionnel.
+GABARIT_QUESTIONS = "questions"
+GABARITS_REDACTIONNELS = ("dissertation", "synthese")
+SECTIONS_REDACTIONNELLES = {
+    "dissertation": (
+        "Présentation du sujet",
+        "Analyse du sujet",
+        "Problématique",
+        "Plan détaillé",
+        "Références et exemples",
+        "Bilan",
+    ),
+    "synthese": (
+        "Présentation du sujet",
+        "Analyse du dossier",
+        "Problématique",
+        "Plan détaillé",
+        "Bilan",
+    ),
+}
+PARTIE = re.compile(r"^### Partie\b", re.M)
+TITRE_SECONDAIRE = re.compile(r"^#{2,6}\s", re.M)
+NOMBRE_MOTS = re.compile(r"^\*\(\s*(\d[\d\s  ]*)\s*mots\s*\)\*\s*$", re.M)
+TOLERANCE_MOTS = 0.10
+
+
+def _module_redaction():
+    """`bellecopie.redaction`, chargé par son chemin (module pur, sans le reste du paquet).
+
+    None si le fichier manque (script copié hors du dépôt) : le contrôle croisé
+    matière ↔ gabarit est alors sauté, les autres contrôles restent.
+    """
+    import importlib.util
+
+    chemin = RACINE / "src" / "bellecopie" / "redaction.py"
+    if not chemin.is_file():
+        return None
+    spec = importlib.util.spec_from_file_location("_bellecopie_redaction", chemin)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+_REDACTION = _module_redaction()
+
+
+def controle_gabarit(gabarit: object, matiere: object) -> list[str]:
+    """Gabarit connu, et cohérent avec la matière (`bellecopie.redaction.gabarit_corrige`)."""
+    if gabarit not in (GABARIT_QUESTIONS, *GABARITS_REDACTIONNELS):
+        return [f"méta : gabarit {gabarit!r} inconnu (questions, dissertation ou synthese)"]
+    if _REDACTION is None or not isinstance(matiere, str):
+        return []
+    attendu = _REDACTION.gabarit_corrige(matiere)
+    if attendu != gabarit:
+        return [
+            f"méta : la matière « {matiere} » demande le gabarit {attendu!r}, "
+            f"pas {gabarit!r} (docs/CORRIGES.md, « Épreuves rédactionnelles »)"
+        ]
+    return []
+
+
+def _titres(texte: str, niveau: int) -> set[str]:
+    corps = _sans_code(texte)
+    return {m.group(1).strip() for m in re.finditer(rf"^{'#' * niveau} (.+?)\s*$", corps, re.M)}
+
+
+def verifier_redactionnel(
+    gabarit: str, meta: dict, brut: str, guide: str
+) -> tuple[list[str], list[str]]:
+    """Gabarit dissertation ou synthèse (docs/CORRIGES.md, « Épreuves rédactionnelles »)."""
+    erreurs: list[str] = []
+    alertes: list[str] = []
+    if meta.get("questions") != 0:
+        erreurs.append(
+            f"méta : questions = {meta.get('questions')!r}, attendu 0 pour un gabarit {gabarit}"
+        )
+    corps_brut = _sans_code(brut)
+    if TITRE_SECONDAIRE.search(corps_brut):
+        erreurs.append("brut : titre « ## … » dans la copie rédigée (ni titre ni numérotation)")
+    if "**Problématique**" not in corps_brut:
+        alertes.append("brut : pas de ligne « **Problématique** : … » après l'avertissement")
+
+    titres = _titres(guide, 2)
+    for titre in SECTIONS_REDACTIONNELLES[gabarit]:
+        if titre not in titres:
+            erreurs.append(f"guidé : section « ## {titre} » absente (gabarit {gabarit})")
+    corps_guide = _sans_code(guide)
+    n_parties = len(PARTIE.findall(corps_guide))
+    if n_parties < 2:
+        erreurs.append(f"guidé : {n_parties} « ### Partie », il en faut deux ou trois")
+    elif n_parties > 3:
+        alertes.append(f"guidé : {n_parties} « ### Partie », deux ou trois attendues")
+    n_sol = len(re.findall(r"^#### Solution", corps_guide, re.M))
+    if n_sol < n_parties:
+        alertes.append(f"guidé : {n_sol} « #### Solution » pour {n_parties} parties")
+    if not re.search(r"^> \[!(PIEGE|JURY)\]", guide, re.M):
+        alertes.append("guidé : aucun [!PIEGE] ni [!JURY]")
+
+    if gabarit == "synthese":
+        for titre in ("Références et exemples", "Introduction et conclusion rédigées"):
+            if titre in titres:
+                alertes.append(f"guidé : section « ## {titre} » hors gabarit synthèse")
+        annonces = NOMBRE_MOTS.findall(corps_brut)
+        if not annonces:
+            erreurs.append("brut : nombre de mots « *(N mots)* » absent de la synthèse")
+        consignes = meta.get("consignes") or {}
+        cible = consignes.get("mots") if isinstance(consignes, dict) else None
+        if annonces and isinstance(cible, int) and cible > 0:
+            mots = int(re.sub(r"\D", "", annonces[-1]))
+            tolerance = consignes.get("tolerance", TOLERANCE_MOTS)
+            bas, haut = round(cible * (1 - tolerance)), round(cible * (1 + tolerance))
+            if not bas <= mots <= haut:
+                erreurs.append(f"brut : {mots} mots annoncés, hors de [{bas}, {haut}]")
+    return erreurs, alertes
 
 
 def verifier_svg(chemin: Path) -> tuple[list[str], list[str]]:

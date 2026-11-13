@@ -75,4 +75,37 @@ describe("encadrés des corrigés", () => {
     assert.equal(compter(html, /<summary class="alerte__titre">Indication \d<\/summary>/g), compter(GUIDE, /^> \[!INDICATION\]/gm));
     assert.ok(!/\[!(INDICATION|METHODE|PIEGE|JURY)\]/.test(html));
   });
+
+  // Gabarits rédactionnels (docs/CORRIGES.md, « Épreuves rédactionnelles ») : même rendu,
+  // aucune nature ni mode nouveau. Le gabarit est lu dans la doctrine pour rester aligné.
+  const DOCTRINE = readFileSync(new URL("../../../../docs/CORRIGES.md", import.meta.url), "utf8");
+  function gabarit(nom: string): string {
+    const debut = DOCTRINE.indexOf(`### Corrigé guidé — gabarit ${nom}`);
+    assert.ok(debut >= 0, nom);
+    const bloc = DOCTRINE.slice(debut).match(/```\n([\s\S]*?)```/);
+    assert.ok(bloc, nom);
+    // Les consignes entre parenthèses deviennent du texte ; « - **I.1** » reste une puce.
+    return bloc[1]!.replace(/^ {3}/gm, "");
+  }
+
+  for (const nom of ["dissertation", "synthèse"]) {
+    it(`gabarit ${nom} : chaque solution repliée, encadrés Piège/Jury visibles`, () => {
+      const source = gabarit(nom);
+      const html = htmlCopie(source, { guide: true });
+      assert.equal(compter(html, /Voir la solution/g), compter(source, /^#### Solution/gm));
+      const titres = [...html.matchAll(/<summary class="alerte__titre">([^<]+)<\/summary>/g)].map((m) => m[1]);
+      assert.equal(titres.length, compter(source, /^> \[!INDICATION\]/gm));
+      // Une indication par section (h2/h3) : la numérotation repart à 1 à chaque fois.
+      assert.ok(titres.every((t) => t === "Indication 1"), titres.join(", "));
+      assert.match(html, /<aside class="alerte alerte--piege" role="note"/);
+      // Le Piège reste hors de tout repli.
+      const replis = [...html.matchAll(/<details class="solution[\s\S]*?<\/details>/g)].map((m) => m[0]);
+      assert.ok(replis.every((r) => !r.includes("alerte--piege")));
+      if (nom === "dissertation") {
+        assert.match(html, /<aside class="alerte alerte--jury"/);
+        // Les sous-parties du plan sont des puces dans la solution repliée, pas des titres.
+        assert.ok(replis.some((r) => r.includes("<li>") && r.includes("I.1")));
+      }
+    });
+  }
 });

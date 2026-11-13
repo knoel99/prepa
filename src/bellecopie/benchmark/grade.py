@@ -7,6 +7,12 @@ Implémente le barème de docs/BAREME.md en notation absolue :
 - **note jury /20** : la note simulée au concours ;
 - axe **fidélité au rapport /10**, séparé, uniquement si --rapport est fourni.
 
+Épreuves rédactionnelles (dissertation, synthèse) : `--bareme` (défaut `auto`, d'après la
+matière, `bellecopie.redaction.gabarit_corrige`) choisit la grille de
+docs/BAREME-DISSERTATION.md (`benchmark.grade_redaction`) ; le juge crédite alors les unités
+de la copie (introduction, parties, conclusion), et pour une synthèse les pénalités de
+longueur et d'orthographe sont calculées ici (`benchmark.grader`), jamais par le juge.
+
 Multi-banques : le rapport passé à --rapport pilote l'axe fidélité, quelle que soit
 la banque (le pare-feu X / X-ENS a été retiré). À charge de l'appelant de fournir le
 rapport de la bonne épreuve — noter une copie hors de son barème n'a pas de sens.
@@ -28,6 +34,14 @@ from .. import config
 from ..corpus.index import slug as slug_epreuve
 from ..generation import documents_programmes
 from ..llm import Document, get_provider
+from ..redaction import gabarit_corrige
+from . import grader
+from .grade_redaction import (
+    POIDS_DISSERTATION,
+    POIDS_SYNTHESE,
+    TACHE_REDACTION,
+    systeme_redaction,
+)
 
 # --- Barème (docs/BAREME.md §3) ------------------------------------------------------------
 
@@ -38,6 +52,19 @@ POIDS: dict[str, int] = {
     "Complétude & profondeur": 15,
     "Maîtrise du cours & périmètre": 10,
     "Rédaction, structure & concision": 10,
+}
+
+#: Grilles par gabarit : à questions (docs/BAREME.md), dissertation et synthèse
+#: (docs/BAREME-DISSERTATION.md).
+BAREMES: dict[str, dict[str, int]] = {
+    "questions": POIDS,
+    "dissertation": POIDS_DISSERTATION,
+    "synthese": POIDS_SYNTHESE,
+}
+SOURCES_BAREME = {
+    "questions": "docs/BAREME.md",
+    "dissertation": "docs/BAREME-DISSERTATION.md",
+    "synthese": "docs/BAREME-DISSERTATION.md",
 }
 
 _CREDITS = ["plein", "partiel", "quasi_nul", "nul", "non_traitee"]
@@ -149,7 +176,11 @@ paragraphe que le correcteur écrirait en tête de copie.
 </sortie>"""
 
 
-def systeme(concours: str, matiere: str, filiere: str, avec_rapport: bool) -> str:
+def systeme(
+    concours: str, matiere: str, filiere: str, avec_rapport: bool, bareme: str = "questions"
+) -> str:
+    if bareme != "questions":
+        return systeme_redaction(concours, matiere, filiere, avec_rapport, bareme)
     entete = (
         f"Tu es correcteur au concours {concours}, épreuve de {matiere}, filière "
         f"{filiere}. Tu notes une copie comme le ferait le jury de cette épreuve, "
@@ -168,7 +199,7 @@ erreurs critiques, note jury sur 20, synthèse.
 # --- Schéma de sortie structurée -----------------------------------------------------------
 
 
-def construire_schema(avec_rapport: bool) -> dict:
+def construire_schema(avec_rapport: bool, bareme: str = "questions") -> dict:
     schema: dict = {
         "type": "object",
         "additionalProperties": False,
@@ -195,7 +226,7 @@ def construire_schema(avec_rapport: bool) -> dict:
                     "additionalProperties": False,
                     "required": ["nom", "note", "justification"],
                     "properties": {
-                        "nom": {"type": "string", "enum": list(POIDS)},
+                        "nom": {"type": "string", "enum": list(BAREMES[bareme])},
                         "note": {"type": "integer"},
                         "justification": {"type": "string"},
                     },
@@ -225,6 +256,9 @@ def construire_schema(avec_rapport: bool) -> dict:
             "synthese": {"type": "string"},
         },
     }
+    if bareme != "questions":
+        schema["properties"]["fautes_orthographe"] = {"type": "integer"}
+        schema["required"].append("fautes_orthographe")
     if avec_rapport:
         schema["properties"]["fidelite_rapport"] = {
             "type": "object",
@@ -239,13 +273,36 @@ def construire_schema(avec_rapport: bool) -> dict:
     return schema
 
 
-def score_qualite(criteres: list[dict]) -> float:
-    """Score /20 = somme(poids_i × note_i)/50 — calculé ici, pas par le juge."""
+def score_qualite(criteres: list[dict], poids: dict[str, int] = POIDS) -> float:
+    """Score /20 = 20 × somme(poids_i × note_i) / (10 × somme des poids) — calculé ici.
+
+    Pour une grille de 100 points (toutes celles du dépôt), c'est somme(poids_i × note_i)/50.
+    """
     notes = {c["nom"]: c["note"] for c in criteres}
-    manquants = [nom for nom in POIDS if nom not in notes]
+    manquants = [nom for nom in poids if nom not in notes]
     if manquants:
         raise ValueError(f"critères absents du verdict : {manquants}")
-    return round(sum(POIDS[nom] * notes[nom] for nom in POIDS) / 50, 1)
+    return round(2 * sum(poids[nom] * notes[nom] for nom in poids) / sum(poids.values()), 1)
+
+
+def penalites_synthese(
+    copie: str, fautes: int, cible: int | None, auteurs: tuple[str, ...] = ()
+) -> dict:
+    """Pénalités chiffrées d'une synthèse (rapport BCE 2025), calculées sans juge.
+
+    Longueur : seulement si `cible` (nombre de mots imposé) est donné. Orthographe : d'après
+    le nombre de fautes relevé par le juge.
+    """
+    mots = grader.compter_mots(copie, auteurs)
+    longueur = grader.penalite_longueur(mots, cible) if cible else 0
+    orthographe = grader.penalite_orthographe(fautes)
+    return {
+        "mots": mots,
+        "mots_cible": cible,
+        "longueur": longueur,
+        "orthographe": orthographe,
+        "total": longueur + orthographe,
+    }
 
 
 # --- Assemblage des documents (via la couche llm) ------------------------------------------
@@ -276,6 +333,8 @@ _LIBELLE_CREDIT = {
 
 
 def _rapport_markdown(verdict: dict, score20: float, meta: dict) -> str:
+    poids = meta["bareme"]["poids"]
+    unite = "question" if meta["bareme"].get("gabarit", "questions") == "questions" else "unité"
     nj = verdict["note_jury"]
     fid = verdict.get("fidelite_rapport")
     compte = Counter(q["credit"] for q in verdict["questions"])
@@ -293,13 +352,23 @@ def _rapport_markdown(verdict: dict, score20: float, meta: dict) -> str:
         "",
         f"- **Note jury : {nj['note_20']}/20** — note simulée au concours "
         "(barème de question, pondération par difficulté)",
-        f"- **Score qualité : {score20}/20** — six critères pondérés "
-        "(calcul déterministe, docs/BAREME.md §3)",
+        f"- **Score qualité : {score20}/20** — {len(poids)} critères pondérés "
+        f"(calcul déterministe, {meta['bareme']['source']})",
         (
             f"- Fidélité au rapport : **{fid['note']}/10** (axe séparé)"
             if fid is not None
             else "- Fidélité au rapport : — (rapport non fourni)"
         ),
+    ]
+    pen = meta.get("penalites")
+    if pen:
+        lignes.append(
+            f"- Pénalités chiffrées : **−{pen['total']}** ({pen['mots']} mots"
+            + (f" pour {pen['mots_cible']} imposés" if pen["mots_cible"] else "")
+            + f", longueur −{pen['longueur']}, orthographe −{pen['orthographe']}) → "
+            f"**note finale {meta['note_finale_20']}/20**"
+        )
+    lignes += [
         "",
         f"> {nj['justification']}",
         "",
@@ -311,22 +380,22 @@ def _rapport_markdown(verdict: dict, score20: float, meta: dict) -> str:
         "|---|---|:--:|:--:|",
     ]
     notes = {c["nom"]: c for c in verdict["criteres"]}
-    for i, nom in enumerate(POIDS, start=1):
-        lignes.append(f"| {i} | {nom} | {POIDS[nom]} % | {notes[nom]['note']} |")
+    for i, nom in enumerate(poids, start=1):
+        lignes.append(f"| {i} | {nom} | {poids[nom]} % | {notes[nom]['note']} |")
     lignes += ["", "### Justifications", ""]
-    for nom in POIDS:
+    for nom in poids:
         lignes.append(f"- **{nom}** ({notes[nom]['note']}/10) — {notes[nom]['justification']}")
     if fid is not None:
         lignes.append(f"- **Fidélité au rapport** ({fid['note']}/10) — {fid['justification']}")
 
     lignes += [
         "",
-        "## Crédit par question",
+        f"## Crédit par {unite}",
         "",
         f"*Répartition : {repartition}"
         + (f" — **{bluffs} bluff(s) signalé(s)***" if bluffs else " — aucun bluff signalé*"),
         "",
-        "| Question | Crédit | Motif |",
+        f"| {unite.capitalize()} | Crédit | Motif |",
         "|---|---|---|",
     ]
     for q in verdict["questions"]:
@@ -336,7 +405,8 @@ def _rapport_markdown(verdict: dict, score20: float, meta: dict) -> str:
     lignes += ["", "## Erreurs critiques", ""]
     if verdict["erreurs_critiques"]:
         for e in verdict["erreurs_critiques"]:
-            lignes.append(f"- **Q{e['question']}** — {e['description']}")
+            prefixe = "Q" if unite == "question" else ""
+            lignes.append(f"- **{prefixe}{e['question']}** — {e['description']}")
     else:
         lignes.append("- *Aucune erreur critique signalée par le juge.*")
 
@@ -346,10 +416,30 @@ def _rapport_markdown(verdict: dict, score20: float, meta: dict) -> str:
         "",
         "*Avertissements : (1) le juge est lui-même un modèle, possiblement apparenté à "
         "l'auteur de la copie — notes à lire en relatif entre configurations plutôt qu'en "
-        "absolu ; (2) barème et doctrine : `docs/BAREME.md` (calé X / X-ENS, multi-banques).*",
+        f"absolu ; (2) barème et doctrine : `{meta['bareme']['source']}`.*",
         "",
     ]
     return "\n".join(lignes)
+
+
+def finaliser(
+    verdict: dict,
+    bareme: str = "questions",
+    copie_md: str | None = None,
+    mots_cible: int | None = None,
+    auteurs: tuple[str, ...] = (),
+) -> dict:
+    """Arithmétique hors modèle : score qualité /20, et pour une synthèse les pénalités
+    chiffrées et la note finale (note jury moins pénalités, bornée à 0)."""
+    bilan: dict = {"score_qualite_20": score_qualite(verdict["criteres"], BAREMES[bareme])}
+    if bareme == "synthese" and copie_md is not None:
+        pen = penalites_synthese(
+            copie_md, int(verdict.get("fautes_orthographe") or 0), mots_cible, auteurs
+        )
+        bilan["penalites"] = pen
+        note = float(verdict["note_jury"]["note_20"]) - pen["total"]
+        bilan["note_finale_20"] = round(max(0.0, note), 1)
+    return bilan
 
 
 # --- Point d'entrée ------------------------------------------------------------------------
@@ -358,7 +448,8 @@ def _rapport_markdown(verdict: dict, score20: float, meta: dict) -> str:
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(
         prog="bellecopie evaluer",
-        description="Note une copie comme le jury X (barème docs/BAREME.md).",
+        description="Note une copie comme le jury (docs/BAREME.md ; dissertation et synthèse : "
+        "docs/BAREME-DISSERTATION.md).",
     )
     p.add_argument("--sujet", type=Path, required=True)
     p.add_argument(
@@ -390,6 +481,26 @@ def main(argv: list[str] | None = None) -> int:
     )
     p.add_argument("--effort", default="high", choices=["low", "medium", "high", "xhigh", "max"])
     p.add_argument("--max-tokens", type=int, default=32000)
+    p.add_argument(
+        "--bareme",
+        default="auto",
+        choices=["auto", *BAREMES],
+        help="grille : questions (docs/BAREME.md), dissertation ou synthese "
+        "(docs/BAREME-DISSERTATION.md) ; auto = d'après la matière",
+    )
+    p.add_argument(
+        "--mots-cible",
+        type=int,
+        default=None,
+        help="synthèse : nombre de mots imposé (active la pénalité de longueur, ±10 %%)",
+    )
+    p.add_argument(
+        "--auteur",
+        action="append",
+        default=[],
+        dest="auteurs",
+        help="synthèse : nom d'un auteur du dossier, compté pour un mot (répétable)",
+    )
     args = p.parse_args(argv)
 
     chemins = [args.sujet, *args.programmes, args.copie]
@@ -401,9 +512,11 @@ def main(argv: list[str] | None = None) -> int:
 
     avec_rapport = args.rapport is not None
     label = (args.label or args.copie.stem).replace(" ", "-")
-    system = systeme(args.concours, args.matiere, args.filiere, avec_rapport)
+    bareme = gabarit_corrige(args.matiere) if args.bareme == "auto" else args.bareme
+    system = systeme(args.concours, args.matiere, args.filiere, avec_rapport, bareme)
     docs = _documents(args.programmes, args.sujet, args.rapport, args.copie)
-    schema = construire_schema(avec_rapport)
+    schema = construire_schema(avec_rapport, bareme)
+    tache = _TACHE if bareme == "questions" else TACHE_REDACTION
 
     provider = get_provider(args.juge)
     print(
@@ -413,18 +526,22 @@ def main(argv: list[str] | None = None) -> int:
         file=sys.stderr,
     )
     res = provider.generate(
-        system, _TACHE, docs, max_tokens=args.max_tokens, effort=args.effort, output_schema=schema
+        system, tache, docs, max_tokens=args.max_tokens, effort=args.effort, output_schema=schema
     )
     verdict = res.data
     if verdict is None:
         print(f"[erreur] sortie non-JSON. Réponse brute :\n{res.text[:2000]}", file=sys.stderr)
         return 1
 
+    copie_md = (
+        args.copie.read_text(encoding="utf-8") if args.copie.suffix in (".md", ".txt") else None
+    )
     try:
-        score20 = score_qualite(verdict["criteres"])
+        bilan = finaliser(verdict, bareme, copie_md, args.mots_cible, tuple(args.auteurs))
     except (ValueError, KeyError) as e:
         print(f"[erreur] verdict incomplet : {e}", file=sys.stderr)
         return 1
+    score20 = bilan["score_qualite_20"]
 
     slug = slug_epreuve(args.concours, args.filiere, args.matiere, args.annee)
     usage = res.meta.get("usage", {})
@@ -436,8 +553,12 @@ def main(argv: list[str] | None = None) -> int:
         "juge": provider.model,
         "effort": args.effort,
         "horodatage": datetime.now().isoformat(timespec="seconds"),
-        "bareme": {"source": "docs/BAREME.md", "poids": POIDS},
-        "score_qualite_20": score20,
+        "bareme": {
+            "gabarit": bareme,
+            "source": SOURCES_BAREME[bareme],
+            "poids": BAREMES[bareme],
+        },
+        **bilan,
         "usage": {"input": usage.get("input", 0), "output": usage.get("output", 0)},
     }
 
@@ -453,6 +574,8 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     nj = verdict["note_jury"]["note_20"]
+    if bilan.get("penalites"):
+        nj = f"{nj} − {bilan['penalites']['total']} = {bilan['note_finale_20']}"
     fid = verdict.get("fidelite_rapport")
     fid_txt = f" fidélité {fid['note']}/10" if fid is not None else ""
     print(
