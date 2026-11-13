@@ -109,3 +109,115 @@ def test_documents_distincts_conserves(corpus):
     (corpus / "programme_pt_si_2021.pdf").write_bytes(b"%PDF-1.7 PT")
     si = [p.stem for p in millesime.programme_pour_annee(2026, "Sciences industrielles", "PT")]
     assert si == ["programme_ptsi_si_2021", "programme_pt_si_2021"]
+
+
+# --------------------------------------------------------------------------- registre réel
+
+
+def _epreuves_du_registre() -> list[tuple[str, str, int]]:
+    from bellecopie.corpus.banques import BANQUES_EXTERNES, EPREUVES_X_2026
+
+    vus = {(e.filiere, e.matiere, e.annee) for e in BANQUES_EXTERNES}
+    vus |= {(f, m, 2026) for _, f, m in EPREUVES_X_2026}
+    return sorted(vus)
+
+
+@pytest.mark.filterwarnings("ignore::UserWarning")
+@pytest.mark.parametrize(("filiere", "matiere", "annee"), _epreuves_du_registre())
+def test_registre_sans_erreur_ni_programme_mp_hors_mp(filiere, matiere, annee):
+    """Toute épreuve du registre (corpus réel versionné) : aucune ValueError, et aucun
+    `programme_mp*` / `programme_mpsi*` pour une filière dont MP n'est pas une composante."""
+    from bellecopie.generation.prompt_public import programmes
+
+    chemins = millesime.programme_pour_annee(annee, matiere, filiere)
+    liens = programmes(filiere, matiere, annee)
+    if "MP" not in filiere.upper().split("-"):
+        assert not [
+            c.name for c in chemins if c.name.startswith(("programme_mp_", "programme_mpsi_"))
+        ]
+        assert not [
+            lien.libelle for lien in liens if " MP — " in lien.libelle or "MPSI" in lien.libelle
+        ]
+
+
+@pytest.mark.parametrize(
+    ("filiere", "matiere", "attendus"),
+    [
+        ("ATS", "Génie civil", ["programme_ats-gc_si_2021"]),
+        ("ATS", "Sciences industrielles", ["programme_ats-ii_si_2021"]),
+        ("BCPST", "Biologie", ["programme_bcpst1_svt_2021"]),
+        ("BCPST", "Géologie", ["programme_bcpst1_svt_2021"]),
+        ("BCPST", "Sciences de la Terre", ["programme_bcpst1_svt_2021"]),
+        ("BCPST", "Humanités", []),
+        ("BCPST", "Composition française", []),
+        ("TB", "Composition française", []),
+        ("TB", "Algorithmique et informatique", ["programme_tb1_info_2021"]),
+        (
+            "TB",
+            "Méthodes de calcul et raisonnement",
+            ["programme_tb1_maths_2021", "programme_tb2_maths_2021"],
+        ),
+        (
+            "BCPST",
+            "Modélisation mathématique et informatique",
+            [
+                "programme_bcpst1_maths_2021",
+                "programme_bcpst2_maths_2021",
+                "programme_bcpst1_info_2021",
+            ],
+        ),
+        ("MP-MPI", "Maths 1", ["programme_mpsi_maths_2021", "programme_mp_maths_2021"]),
+        ("MP-MPI", "Maths C", ["programme_mpsi_maths_2021", "programme_mp_maths_2021"]),
+        (
+            "MP-MPI",
+            "Informatique fondamentale",
+            ["programme_mpsi_info_2021", "programme_mp_info_2021"],
+        ),
+        # SII MPSI-MP : un seul document officiel déposé sous deux noms.
+        (
+            "MP",
+            "Physique et SI",
+            [
+                "programme_mpsi_physique_2021",
+                "programme_mp_physique_2021",
+                "programme_mpsi_si_2021",
+            ],
+        ),
+    ],
+)
+def test_trous_du_controle_l0_combles(filiere, matiere, attendus):
+    import warnings
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")  # SVT et info BCPST : seule la première année existe
+        noms = [p.stem for p in millesime.programme_pour_annee(2026, matiere, filiere)]
+    assert noms == attendus
+
+
+@pytest.mark.parametrize(
+    ("filiere", "matiere"),
+    [
+        ("MP", "Chimie"),
+        ("PSI", "Chimie"),
+        ("PC", "Informatique"),
+        ("PSI", "Informatique"),
+        ("MP", "Physique et SI"),
+        ("BCPST", "Modélisation mathématique et informatique"),
+        ("ATS", "Génie civil"),
+        ("MP-MPI", "Maths 2"),
+    ],
+)
+def test_prompt_public_suit_le_moteur(filiere, matiere):
+    """Le prompt public lie exactement les programmes que le moteur injecte (même résolution,
+    `millesime.selection`), là où le manifeste a une URL publique."""
+    import warnings
+
+    from bellecopie.corpus.manifest import CORPUS
+    from bellecopie.generation.prompt_public import programmes
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        moteur = [p.stem for p in millesime.programme_pour_annee(2026, matiere, filiere)]
+    urls = [CORPUS[f"programmes/{nom}.pdf"] for nom in moteur if f"programmes/{nom}.pdf" in CORPUS]
+    liens = [lien.url for lien in programmes(filiere, matiere, 2026) if lien.url]
+    assert liens and liens == urls

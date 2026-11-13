@@ -228,15 +228,23 @@ def _code_matiere(matiere: str) -> str | None:
         return None
 
 
+def _lien_manifeste(niveau: str, code: str, recent: bool) -> tuple[str, str, str, str] | None:
+    """(niveau, code, millésime, URL publique) d'un programme du manifeste, ou None."""
+    suffixe, mill = ("_2021", "2021") if recent else ("", "2013")
+    url = CORPUS.get(f"programmes/programme_{niveau}_{code}{suffixe}.pdf")
+    return (niveau, code, mill, url) if url else None
+
+
 def programmes(filiere: str, matiere: str, annee: int) -> list[Lien]:
     """Programmes officiels (première et seconde année) du bon millésime, avec lien.
 
-    Même résolution que le moteur (`corpus.millesime`) : programme 2021 après la
-    bascule, repli 2013 du même niveau, jamais le programme d'une autre filière.
+    Même résolution que le moteur (`corpus.millesime.selection`, partagée) : programme
+    2021 après la bascule, repli 2013 du même niveau, tronc commun pour l'informatique,
+    physique-chimie pour la chimie hors PC, jamais le programme d'une autre filière.
     Sans lecture disque : le lien est l'URL publique du manifeste. Filière ou
     matière hors table : aucun lien, une note dit quoi joindre.
     """
-    from ..corpus.millesime import _FILIERE_NIVEAUX, _FILIERES_SANS_PROGRAMME
+    from ..corpus import millesime
 
     genre = genre_epreuve(matiere)
     if genre == SYNTHESE:
@@ -261,13 +269,13 @@ def programmes(filiere: str, matiere: str, annee: int) -> list[Lien]:
                 "publié par la banque.",
             )
         ]
-    filieres = [f for f in filiere.upper().split("-") if f]
-    niveaux = next((_FILIERE_NIVEAUX[f] for f in filieres if f in _FILIERE_NIVEAUX), None)
-    if filiere.upper() in _FILIERE_NIVEAUX:
-        niveaux = _FILIERE_NIVEAUX[filiere.upper()]
-    recent = annee > config.MILLESIME_BASCULE
     # Code vide : épreuve sans programme officiel (français, langues), cf. `millesime`.
-    if not code or niveaux is None or filiere.strip().upper() in _FILIERES_SANS_PROGRAMME:
+    selection = (
+        millesime.selection(annee, matiere, filiere, _lien_manifeste, lambda doc: doc[3])
+        if code
+        else None
+    )
+    if selection is None:
         return [
             Lien(
                 "programme",
@@ -277,25 +285,20 @@ def programmes(filiere: str, matiere: str, annee: int) -> list[Lien]:
                 "concours (Bulletin officiel), s'il porte sur cette matière.",
             )
         ]
-    liens: list[Lien] = []
-    for niveau in dict.fromkeys(niveaux):
-        candidats = []
-        if recent:
-            candidats.append((niveau, "2021", f"programmes/programme_{niveau}_{code}_2021.pdf"))
-        candidats.append((niveau, "2013", f"programmes/programme_{niveau}_{code}.pdf"))
-        for nv, millesime, cle in candidats:
-            url = CORPUS.get(cle)
-            if url:
-                discipline = _LIBELLE_CODE.get(code, code)
-                libelle = f"Programme officiel {nv.upper()} — {discipline} ({millesime})"
-                if all(lien.url != url for lien in liens):
-                    liens.append(Lien("programme", libelle, url))
-                break
+    liens = [
+        Lien(
+            "programme",
+            f"Programme officiel {niveau.upper()} — {_LIBELLE_CODE.get(trouve, trouve)} ({mill})",
+            url,
+        )
+        for niveau, trouve, mill, url in selection[0]
+    ]
     if not liens:
+        disciplines = " et ".join(_LIBELLE_CODE.get(c, c) for c in code.split("+"))
         liens.append(
             Lien(
                 "programme",
-                f"Programme officiel {filiere} — {_LIBELLE_CODE.get(code, code)}",
+                f"Programme officiel {filiere} — {disciplines}",
                 None,
                 "À joindre : le programme officiel en vigueur l'année du concours.",
             )

@@ -55,7 +55,7 @@ def test_millesime_2013_avant_la_bascule():
 
 
 def test_filiere_ou_matiere_hors_table_sans_lien_invente():
-    for filiere, matiere in (("BCPST", "Biologie"), ("MP", "Français")):
+    for filiere, matiere in (("BCPST", "Œnologie"), ("XYZ", "Maths"), ("MP", "Français")):
         liens = programmes(filiere, matiere, 2026)
         assert len(liens) == 1 and liens[0].url is None and liens[0].note
 

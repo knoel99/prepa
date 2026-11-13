@@ -76,8 +76,10 @@ corrigés, liste `figures` dans la méta.
 - **Documents à joindre** : sujet officiel (URL de la banque, sinon le PDF hébergé), rapport du
   jury de l'épreuve s'il existe, sinon le rapport de la session précédente quand la fiche existe,
   et programmes officiels de première et seconde année du bon millésime (URL du manifeste
-  `corpus/manifest.py`, même résolution que `corpus.millesime`). Filière ou matière hors table :
-  pas de lien inventé, une note dit quoi joindre.
+  `corpus/manifest.py`, même résolution que le moteur : `corpus.millesime.selection`, partagée,
+  avec les mêmes replis — chimie hors PC → physique-chimie du niveau, informatique → tronc
+  commun, filière composée « MP-MPI » → programme MP, « Physique et SI » → physique et SII).
+  Filière ou matière hors table : pas de lien inventé, une note dit quoi joindre.
 - **Prompt brut / guidé** : dérivé, pas recopié. L'en-tête et les `<regles_de_redaction>` (et
   `<fidelite_au_rapport>` si un rapport est joint) sont lus dans `prompts/copy.py`. Les règles du
   brut, la structure et les règles du guidé, et le format commun sont lus dans `docs/CORRIGES.md`
