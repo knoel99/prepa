@@ -202,6 +202,23 @@ describe("serveur MCP sans état", () => {
     assert.equal(o.headers.get("access-control-allow-origin"), "*");
   });
 
+  it("deux préfixes falsifiés partagent le même plafond", async () => {
+    const l = new Limiteur(1, 60_000);
+    const corps = { jsonrpc: "2.0", id: 1, method: "tools/list" };
+    const ok = await traiterPost(
+      requete(corps, { "x-forwarded-for": "1.1.1.1, 203.0.113.50, 104.16.0.1" }),
+      source,
+      l,
+    );
+    const trop = await traiterPost(
+      requete(corps, { "x-forwarded-for": "8.8.8.8, 203.0.113.50, 104.16.0.1" }),
+      source,
+      l,
+    );
+    assert.equal(ok.status, 200);
+    assert.equal(trop.status, 429);
+  });
+
   it("refuse JSON illisible, corps trop gros, et limite le débit", async () => {
     assert.equal((await traiterPost(requete("{pas json"), source, new Limiteur())).status, 400);
     assert.equal((await traiterPost(requete("x".repeat(MAX_CORPS + 1)), source, new Limiteur())).status, 413);
