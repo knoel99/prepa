@@ -17,7 +17,7 @@ from bellecopie.prompts import copy as prompts_copy
 
 INTERDITS = re.compile(
     r"belle\s*copie|labellecopie|sujet-corriges|sujets et corrigés\.ai|bellecopie|claude-code|"
-    r"Claude Code|manifeste|data/|scripts/|tests/|\.py\b|R2\b|front|schematic|skill",
+    r"Claude Code|manifeste|data/|scripts/|tests/|\.py\b|R2\b|\bfront\b|schematic|skill",
     re.I,
 )
 
@@ -257,3 +257,101 @@ def test_matieres_du_registre_2026_sans_erreur():
         == CORPUS["programmes/programme_ats_maths_2021.pdf"]
     )
     assert programmes("MP", "Anglais", 2026)[0].url is None
+
+
+# --------------------------------------------------------------------------- rédactionnel
+
+
+def _ecg(matiere: str, rapport_url: str | None = None):
+    return prompt_public(
+        concours="HEC",
+        filiere="ECG",
+        matiere=matiere,
+        annee=2025,
+        sujet_url="https://banque/s.pdf",
+        rapport_url=rapport_url,
+    )
+
+
+@pytest.mark.parametrize("matiere", ["Culture générale", "ESH", "HGGMC", "Synthèse de textes"])
+def test_redactionnel_sans_numerotation(matiere):
+    r = _ecg(matiere)
+    for mode in ("brut", "guide"):
+        prompt = r["prompts"][mode]
+        assert "numérotation exacte du sujet" not in prompt
+        assert "Toutes les questions" not in prompt
+        # Aucune règle d'analyse ou d'algèbre : la copie rédigée a ses propres règles.
+        assert "matrice nilpotente" not in prompt
+        assert "Justifie chaque interversion" not in prompt
+        assert "**Formules aérées**" not in prompt
+        assert "**Références exactes**" in prompt
+        assert AVERTISSEMENT in prompt
+        assert not INTERDITS.search(prompt), INTERDITS.search(prompt)
+    assert "<copie_redigee>" in r["prompts"]["brut"]
+    assert "**Problématique** : …" in r["prompts"]["brut"]
+    guide = r["prompts"]["guide"]
+    assert f"# HEC ECG — {matiere} 2025 · Corrigé guidé" in guide
+    for titre in ("## Présentation du sujet", "## Problématique", "## Plan détaillé", "## Bilan"):
+        assert titre in guide
+    assert "### Partie I — " in guide and "#### Solution" in guide
+    assert "[!INDICATION]" in guide and "[!PIEGE]" in guide
+    assert r["conseils"][0].startswith("Joignez le PDF du sujet en entier")
+
+
+def test_dissertation_gabarit_et_documents():
+    r = _ecg("Culture générale")
+    guide = r["prompts"]["guide"]
+    assert "## Analyse du sujet" in guide and "## Références et exemples" in guide
+    assert "## Analyse du dossier" not in guide
+    assert "**Synthèse**" not in guide
+    assert "sans titre ni numérotation apparente" in r["prompts"]["brut"]
+    # Culture générale : thème annuel, pas de programme du BO inventé.
+    programme = r["documents"][-1]
+    assert programme["url"] is None and "thème" in programme["note"]
+    # Les documents éventuels du sujet en font partie.
+    assert "ces documents font partie du sujet" in r["prompts"]["brut"]
+
+
+def test_synthese_dossier_documentaire_en_entier():
+    r = _ecg("Étude et synthèse de textes")
+    sujet = r["documents"][0]
+    assert "dossier documentaire fait partie du sujet" in sujet["note"]
+    assert "tous les documents compris" in sujet["note"]
+    programme = r["documents"][-1]
+    assert programme["url"] is None and "dossier documentaire" in programme["note"]
+    for mode in ("brut", "guide"):
+        prompt = r["prompts"][mode]
+        assert "Le dossier fait partie du sujet et entre en entier" in prompt
+        assert "lis chaque document en totalité" in prompt
+    brut = r["prompts"]["brut"]
+    assert "sans avis personnel" in brut and "`*(N mots)*`" in brut
+    guide = r["prompts"]["guide"]
+    assert "## Analyse du dossier" in guide and "### Document 1 — " in guide
+    assert "## Références et exemples" not in guide
+    assert "**Références vérifiables" not in guide
+    assert "**Exemples précis**" not in guide
+
+
+def test_etude_de_cas_garde_la_numerotation_et_les_annexes():
+    r = _ecg("Management")
+    brut = r["prompts"]["brut"]
+    assert "numérotation exacte du sujet" in brut
+    assert "toutes les annexes font partie du sujet et entrent en entier" in brut
+    assert "matrice nilpotente" not in brut
+    assert "**Références exactes**" in brut
+    assert "annexes" in r["documents"][0]["note"]
+
+
+def test_epreuves_a_questions_inchangees():
+    """Français-philosophie et maths ECG ne basculent pas dans la variante rédactionnelle."""
+    for matiere in ("Français-philosophie", "Maths approfondies"):
+        r = _ecg(matiere)
+        assert "numérotation exacte du sujet" in r["prompts"]["brut"]
+        assert "<copie_redigee>" not in r["prompts"]["brut"]
+        assert r["documents"][0]["note"] == ""
+
+
+def test_redactionnel_avec_rapport_reprend_la_fidelite():
+    r = _ecg("ESH", rapport_url="https://banque/r.pdf")
+    assert "<fidelite_au_rapport>" in r["prompts"]["guide"]
+    assert "le rapport du jury de cette épreuve" in r["prompts"]["brut"]

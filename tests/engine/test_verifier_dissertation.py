@@ -1,0 +1,209 @@
+"""Contrôle des corrigés rédactionnels (scripts/verifier_corriges.py, gabarits dissertation et
+synthèse de docs/CORRIGES.md), sans affaiblir celui des corrigés à questions."""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+import re
+import shutil
+from pathlib import Path
+
+import pytest
+
+RACINE = Path(__file__).resolve().parents[2]
+DEMO = RACINE / "apps" / "api" / "catalog" / "fixtures" / "demo"
+DOCTRINE = RACINE / "docs" / "CORRIGES.md"
+AVERT = "*Corrigé rédigé par IA, non officiel. Signalez toute erreur.*"
+
+
+@pytest.fixture
+def verif(tmp_path, monkeypatch):
+    spec = importlib.util.spec_from_file_location(
+        "verifier_corriges", RACINE / "scripts" / "verifier_corriges.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    monkeypatch.setattr(module, "DOSSIER", tmp_path)
+    return module, tmp_path
+
+
+def _gabarit_doctrine(nom: str) -> str:
+    """Bloc de code de la sous-section « Corrigé guidé — gabarit <nom> » de la doctrine."""
+    texte = DOCTRINE.read_text(encoding="utf-8")
+    debut = texte.index(f"### Corrigé guidé — gabarit {nom}")
+    m = re.search(r"```\n(.*?)```", texte[debut:], re.S)
+    assert m, nom
+    return m.group(1)
+
+
+def _guide(nom: str) -> str:
+    gabarit = _gabarit_doctrine(nom)
+    lignes = gabarit.splitlines()
+    # Titre, puis l'avertissement, comme tout corrigé publié.
+    return "\n".join([lignes[0], "", AVERT, *lignes[1:]]) + "\n" + "Développement. " * 600
+
+
+def _brut_dissertation() -> str:
+    paragraphe = "Un paragraphe argumenté, avec une référence exacte et un exemple daté. " * 12
+    return (
+        "# HEC ECG — Culture générale 2025 · Corrigé brut\n\n"
+        f"{AVERT}\n\n"
+        "**Problématique** : faut-il sauver les images ?\n\n"
+        f"{paragraphe}\n\n* * *\n\n{paragraphe}\n\n* * *\n\n{paragraphe}\n"
+    )
+
+
+def _brut_synthese(mots: int = 300) -> str:
+    return (
+        "# HEC ECG — Synthèse de textes 2025 · Corrigé brut\n\n"
+        f"{AVERT}\n\n"
+        "**Problématique** : la crise écologique renouvelle-t-elle l'action politique ?\n\n"
+        + "Sand, Macé et Morizot se répondent. " * 40
+        + f"\n\n*({mots} mots)*\n"
+    )
+
+
+def _ecrire(
+    dossier: Path,
+    slug: str,
+    matiere: str,
+    gabarit: str | None,
+    brut: str,
+    guide: str,
+    **meta_en_plus,
+) -> None:
+    meta = {
+        "slug": slug,
+        "epreuve": {"concours": "HEC", "filiere": "ECG", "matiere": matiere, "annee": 2025},
+        "modele": {"provider": "claude-code", "model": "x"},
+        "source": {},
+        "sorties": {},
+        "revue": {},
+        "questions": 0,
+        **meta_en_plus,
+    }
+    if gabarit is not None:
+        meta["gabarit"] = gabarit
+    (dossier / f"corrige_{slug}.meta.json").write_text(json.dumps(meta), encoding="utf-8")
+    (dossier / f"corrige-brut_{slug}.md").write_text(brut, encoding="utf-8")
+    (dossier / f"corrige-guide_{slug}.md").write_text(guide, encoding="utf-8")
+    (dossier / f"revue_{slug}.md").write_text("# Revue\n", encoding="utf-8")
+
+
+DISS = "hec_ecg_culture-generale_2025"
+SYNT = "hec_ecg_synthese-de-textes_2025"
+
+
+def test_gabarit_dissertation_de_la_doctrine_conforme(verif):
+    module, dossier = verif
+    _ecrire(
+        dossier,
+        DISS,
+        "Culture générale",
+        "dissertation",
+        _brut_dissertation(),
+        _guide("dissertation"),
+    )
+    erreurs, alertes = module.verifier(DISS)
+    assert erreurs == []
+    assert not any("Solution" in a or "Partie" in a for a in alertes), alertes
+
+
+def test_gabarit_synthese_de_la_doctrine_conforme(verif):
+    module, dossier = verif
+    _ecrire(
+        dossier,
+        SYNT,
+        "Synthèse de textes",
+        "synthese",
+        _brut_synthese(),
+        _guide("synthèse"),
+        consignes={"mots": 300, "tolerance": 0.1},
+    )
+    erreurs, alertes = module.verifier(SYNT)
+    assert erreurs == []
+    assert not any("très court" in a for a in alertes), alertes
+
+
+def test_matiere_redactionnelle_sans_gabarit_refusee(verif):
+    module, dossier = verif
+    _ecrire(dossier, DISS, "Culture générale", None, _brut_dissertation(), _guide("dissertation"))
+    erreurs, _ = module.verifier(DISS)
+    assert any("demande le gabarit 'dissertation'" in e for e in erreurs), erreurs
+
+
+def test_gabarit_inconnu_ou_mal_place(verif):
+    module, dossier = verif
+    _ecrire(dossier, DISS, "Culture générale", "plan", _brut_dissertation(), _guide("dissertation"))
+    assert any("gabarit 'plan' inconnu" in e for e in module.verifier(DISS)[0])
+    _ecrire(
+        dossier,
+        DISS,
+        "Maths approfondies",
+        "dissertation",
+        _brut_dissertation(),
+        _guide("dissertation"),
+    )
+    assert any("demande le gabarit 'questions'" in e for e in module.verifier(DISS)[0])
+
+
+def test_dissertation_defauts_refuses(verif):
+    module, dossier = verif
+    brut = _brut_dissertation().replace("* * *", "## I. Première partie", 1)
+    guide = (
+        _guide("dissertation")
+        .replace("## Références et exemples", "## Bibliographie")
+        .replace("### Partie II — <idée directrice>", "Partie II")
+    )
+    _ecrire(dossier, DISS, "Culture générale", "dissertation", brut, guide, questions=12)
+    erreurs, _ = module.verifier(DISS)
+    texte = "\n".join(erreurs)
+    assert "questions = 12, attendu 0" in texte
+    assert "titre « ## … » dans la copie rédigée" in texte
+    assert "« ## Références et exemples » absente" in texte
+    assert "1 « ### Partie », il en faut deux ou trois" in texte
+
+
+def test_synthese_nombre_de_mots(verif):
+    module, dossier = verif
+    sans = _brut_synthese().replace("*(300 mots)*", "")
+    _ecrire(dossier, SYNT, "Synthèse de textes", "synthese", sans, _guide("synthèse"))
+    assert any("nombre de mots" in e for e in module.verifier(SYNT)[0])
+    _ecrire(
+        dossier,
+        SYNT,
+        "Synthèse de textes",
+        "synthese",
+        _brut_synthese(345),
+        _guide("synthèse"),
+        consignes={"mots": 300, "tolerance": 0.1},
+    )
+    assert any("345 mots annoncés, hors de [270, 330]" in e for e in module.verifier(SYNT)[0])
+    # Sans consigne de longueur, l'annonce suffit.
+    _ecrire(
+        dossier, SYNT, "Synthèse de textes", "synthese", _brut_synthese(345), _guide("synthèse")
+    )
+    assert module.verifier(SYNT)[0] == []
+
+
+def test_corrige_a_questions_inchange(verif):
+    """La démo (maths, sans `gabarit`) reste conforme : aucun contrôle rédactionnel."""
+    module, dossier = verif
+    slug = "demo_mp_maths-a_2024"
+    for nom in (
+        f"corrige_{slug}.meta.json",
+        f"corrige-brut_{slug}.md",
+        f"corrige-guide_{slug}.md",
+        f"revue_{slug}.md",
+    ):
+        shutil.copy(DEMO / nom, dossier / nom)
+    shutil.copytree(DEMO / "figures", dossier / "figures")
+    erreurs, _ = module.verifier(slug)
+    assert erreurs == []
+
+
+def test_module_redaction_charge_par_chemin(verif):
+    module, _ = verif
+    assert module._REDACTION is not None
+    assert module._REDACTION.gabarit_corrige("ESH") == "dissertation"

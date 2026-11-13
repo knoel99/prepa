@@ -87,6 +87,33 @@ describe("extraireQuestion", () => {
     assert.ok(s.every((e) => e.niveau >= 2 && e.niveau <= 4));
     assert.ok(!s.some((e) => e.titre.startsWith("Corrigé")));
   });
+
+  it("corrigé de dissertation : sections nommées, Partie I ne prend pas Partie II", () => {
+    const dissertation = [
+      "# Corrigé guidé",
+      "## Problématique",
+      "la tension",
+      "## Plan détaillé",
+      "### Partie I — Sauver les images",
+      "première",
+      "### Partie II — Les images sauvent",
+      "deuxième",
+      "### Partie III — Au-delà",
+      "troisième",
+      "## Bilan",
+    ].join("\n");
+    const p = extraireQuestion(dissertation, "Problématique");
+    assert.ok(p.ok);
+    assert.match(p.texte, /la tension/);
+    const un = extraireQuestion(dissertation, "Partie I");
+    assert.ok(un.ok);
+    assert.match(un.texte, /première/);
+    assert.doesNotMatch(un.texte, /deuxième|troisième/);
+    const deux = extraireQuestion(dissertation, "Partie II");
+    assert.ok(deux.ok);
+    assert.match(deux.texte, /deuxième/);
+    assert.doesNotMatch(deux.texte, /troisième/);
+  });
 });
 
 describe("borner", () => {

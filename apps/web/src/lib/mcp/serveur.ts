@@ -338,7 +338,7 @@ export function creerServeur(source: SourceCatalogue): McpServer {
       inputSchema: {
         slug: slugSchema,
         mode: z.enum(["brut", "guide"]).optional().describe("Défaut : brut."),
-        question: z.string().min(1).max(40).optional().describe("Numéro de question, ex. « 2a »."),
+        question: z.string().min(1).max(40).optional().describe("Numéro de question (ex. « 2a ») ou section d'un corrigé de dissertation (« Problématique », « Partie I »)."),
       },
       annotations: { title: "Lire un corrigé", ...LECTURE_SEULE },
     },
