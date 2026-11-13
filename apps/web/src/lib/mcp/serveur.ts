@@ -178,7 +178,10 @@ function documentBorne(
 ): Resultat {
   const liste = () =>
     sommaire(markdown)
-      .map((e) => `${"  ".repeat(Math.max(0, e.niveau - 2))}- ${e.titre}`)
+      .map((e) => {
+        const qualifiee = e.question.includes(" > ") ? ` (question : « ${e.question} »)` : "";
+        return `${"  ".repeat(Math.max(0, e.niveau - 2))}- ${e.titre}${qualifiee}`;
+      })
       .join("\n");
   let corps = markdown;
   let note = "";
@@ -333,12 +336,13 @@ export function creerServeur(source: SourceCatalogue): McpServer {
       title: "Lire un corrigé",
       description:
         "Corrigé publié d'une épreuve, en Markdown. Mode « brut » (réponses complètes) ou « guide » (indications graduées, solution, méthode). " +
-        "Donnez « question » (ex. « 2a », « 3 ») pour ne recevoir que cette question : sans elle, le texte est tronqué à " +
+        "Donnez « question » (ex. « 2a », « 3 », ou « Exercice 2 Q3 » quand la numérotation repart à 1 à chaque exercice) " +
+        "pour ne recevoir que cette question : sans elle, le texte est tronqué à " +
         `${MAX_CARACTERES} caractères. Corrigé rédigé par IA : à vérifier.`,
       inputSchema: {
         slug: slugSchema,
         mode: z.enum(["brut", "guide"]).optional().describe("Défaut : brut."),
-        question: z.string().min(1).max(40).optional().describe("Numéro de question (ex. « 2a ») ou section d'un corrigé de dissertation (« Problématique », « Partie I »)."),
+        question: z.string().min(1).max(80).optional().describe("Numéro de question (ex. « 2a »), qualifié par l'exercice si la numérotation repart à 1 (« Exercice 2 Q3 », « Exercice 2 > Question 3 »), ou section d'un corrigé de dissertation (« Problématique », « Partie I »)."),
       },
       annotations: { title: "Lire un corrigé", ...LECTURE_SEULE },
     },

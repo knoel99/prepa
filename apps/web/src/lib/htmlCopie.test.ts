@@ -485,6 +485,39 @@ describe("ancres de titre, indépendantes du viewport", () => {
     assert.match(html, /<h2\b[^>]*\bid="question-1-a"[^>]*>Question 1\.a<\/h2>/);
   });
 
+  it("corrigé guidé dont la numérotation repart à 1 par exercice : ancres distinctes", () => {
+    const md = [
+      "## Exercice 1 — Suites",
+      "",
+      "### Question 1",
+      "",
+      "> [!INDICATION]",
+      "> Une piste.",
+      "",
+      "#### Solution",
+      "",
+      "Réponse.",
+      "",
+      "## Exercice 2 — Séries",
+      "",
+      "### Question 1",
+      "",
+      "#### Solution",
+      "",
+      "Autre réponse.",
+    ].join("\n");
+    const ids = titres(htmlCopie(md, { guide: true })).map((t) => t.id);
+    assert.deepEqual(ids, [
+      "exercice-1-suites",
+      "exercice-1-suites-question-1",
+      "exercice-1-suites-question-1-solution",
+      "exercice-2-séries",
+      "exercice-2-séries-question-1",
+      "exercice-2-séries-question-1-solution",
+    ]);
+    assert.equal(new Set(ids).size, ids.length);
+  });
+
   it("propose de commenter le titre quand l'épreuve est connue", () => {
     const html = htmlCopie("## Question 1.a\n\n### Suite\n", { slug: "ccinp_mpi_maths-1_2026" });
     assert.match(html, /<h2\b[^>]*\bid="question-1-a"/);
