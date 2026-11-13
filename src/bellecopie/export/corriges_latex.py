@@ -615,7 +615,10 @@ def compiler_pdf(tex: Path, delai: int = 600) -> tuple[Path | None, Diagnostic, 
     """`latexmk -lualatex` dans un dossier de construction à part.
 
     Le PDF est recopié à côté du `.tex` ; renvoie (PDF ou None, diagnostic, message).
+    Chemins absolus : latexmk tourne dans le dossier du `.tex` (`cwd`), un `-outdir`
+    relatif y serait résolu une seconde fois (`--dossier` relatif).
     """
+    tex = Path(tex).resolve()
     construction = tex.parent / ".construction" / tex.stem
     construction.mkdir(parents=True, exist_ok=True)
     commande = [
@@ -702,7 +705,9 @@ def exporter(
     taches: int | None = None,
     natures: tuple[str, ...] = ("brut", "guide"),
 ) -> list[Resultat]:
-    sortie = sortie or dossier
+    # Chemins absolus : les sous-processus (latexmk) changent de dossier courant.
+    dossier = Path(dossier).resolve()
+    sortie = Path(sortie).resolve() if sortie else dossier
     sortie.mkdir(parents=True, exist_ok=True)
     metas = charger_metas(dossier, slugs)
     travaux = [(meta, nature) for meta in metas for nature in natures]
@@ -724,7 +729,8 @@ def resultats_existants(
     dossier: Path, sortie: Path | None = None, slugs: list[str] | None = None
 ) -> list[Resultat]:
     """Relit les journaux de `.construction/` sans recompiler (bilan après reprise partielle)."""
-    sortie = sortie or dossier
+    dossier = Path(dossier).resolve()
+    sortie = Path(sortie).resolve() if sortie else dossier
     resultats = []
     for meta in charger_metas(dossier, slugs):
         for nature in NATURES:

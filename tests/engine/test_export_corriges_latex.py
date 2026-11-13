@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import shutil
 import subprocess
+from pathlib import Path
 
 import pytest
 
@@ -343,3 +344,43 @@ def test_aligned_deja_protege_ou_a_cellule_non_vide_inchange():
     assert normaliser_maths(deja) == deja
     normal = "$$\\begin{aligned}x &= 1\\end{aligned}$$"
     assert normaliser_maths(normal) == normal
+
+
+def test_dossier_relatif_chemins_absolus(tmp_path, monkeypatch):
+    """`--dossier` relatif : latexmk tourne dans le dossier du `.tex` ; `-outdir` et le
+    `.tex` doivent être absolus, sinon la construction atterrit ailleurs (ou nulle part)."""
+    from bellecopie.export import corriges_latex
+
+    (tmp_path / "corriges").mkdir()
+    (tmp_path / "corriges" / "corrige-brut_x.tex").write_text("x", encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+    vus = {}
+
+    def faux_run(commande, cwd=None, **_):
+        vus["commande"], vus["cwd"] = commande, cwd
+        outdir = next(a for a in commande if a.startswith("-outdir="))[len("-outdir=") :]
+        vus["outdir"] = outdir
+        Path(outdir, "corrige-brut_x.log").write_text(
+            "Output written on x.pdf (3 pages)", encoding="utf-8"
+        )
+        Path(outdir, "corrige-brut_x.pdf").write_bytes(b"%PDF")
+
+    monkeypatch.setattr(corriges_latex.subprocess, "run", faux_run)
+    pdf, _, _ = corriges_latex.compiler_pdf(Path("corriges") / "corrige-brut_x.tex")
+    attendu = tmp_path / "corriges" / ".construction" / "corrige-brut_x"
+    assert Path(vus["outdir"]).is_absolute() and Path(vus["outdir"]) == attendu
+    assert Path(vus["cwd"]).is_absolute()
+    assert pdf == tmp_path / "corriges" / "corrige-brut_x.pdf" and pdf.exists()
+
+
+def test_exporter_resout_le_dossier(tmp_path, monkeypatch):
+    from bellecopie.export import corriges_latex
+
+    (tmp_path / "corriges").mkdir()
+    monkeypatch.chdir(tmp_path)
+    vus = []
+    monkeypatch.setattr(corriges_latex, "charger_metas", lambda d, s=None: vus.append(d) or [])
+    corriges_latex.exporter(Path("corriges"), Path("sortie"))
+    corriges_latex.resultats_existants(Path("corriges"))
+    assert vus == [tmp_path / "corriges"] * 2
+    assert (tmp_path / "sortie").is_dir()
