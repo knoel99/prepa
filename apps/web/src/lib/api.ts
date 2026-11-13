@@ -85,6 +85,16 @@ export async function listerEpreuves(
   return parseJson(r);
 }
 
+/** Accueil : concours classés par vues et fiches les plus vues (`GET accueil/`). */
+export async function lireAccueil(): Promise<unknown> {
+  const r = await fetchAvecReprise(
+    `${baseUrl()}/catalog/accueil/`,
+    { headers: entetesCatalogue(), next: { revalidate: 60 } },
+    { delaiMs: DELAI_API_MS },
+  );
+  return parseJson(r);
+}
+
 export type Voisine = { slug: string; matiere: string; annee: number };
 
 export type PageCatalogue = {

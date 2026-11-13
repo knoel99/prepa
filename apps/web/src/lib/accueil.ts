@@ -71,7 +71,8 @@ function parRecence(a: EpreuveApercu, b: EpreuveApercu): number {
 
 // ------------------------------------------------------ Accroche (§2.1)
 
-export const SURTITRE_ACCUEIL = "Classes prépas scientifiques";
+/** Le site couvre ingénieurs et commerce, bientôt enseignement et fonction publique. */
+export const SURTITRE_ACCUEIL = "Concours des grandes écoles";
 
 /** « rapports du jury » insécable : le titre ne coupe pas ce groupe. */
 export const TITRE_ACCUEIL = `Les sujets de concours, avec rapports${INSECABLE}du${INSECABLE}jury et corrigés.`;
@@ -215,6 +216,25 @@ export function lireCatalogueAccueil<T extends EpreuveList>(page: unknown): Cata
     recentes: apercuEpreuves(resultats),
     guide: epreuveAvecGuide(resultats),
   };
+}
+
+// ------------------------------------------------ Concours et vues
+
+export const TITRE_CONCOURS = "Par concours";
+
+export const LEAD_CONCOURS =
+  "Chaque concours ouvre ses annales : sujets, rapports du jury et corrigés. Les plus consultés d'abord.";
+
+export const TITRE_PLUS_VUS = "Les plus vus";
+
+/** Effectifs d'une tuile : « 12 épreuves · 3 corrigées · 1 234 vues ». Zéro vue : rien. */
+export function detailTuile(nbEpreuves: number, nbCorrigees: number, vues: string): string {
+  const morceaux = [`${nbEpreuves.toLocaleString("fr-FR")} épreuve${nbEpreuves === 1 ? "" : "s"}`];
+  if (nbCorrigees > 0) {
+    morceaux.push(`${nbCorrigees.toLocaleString("fr-FR")} corrigée${nbCorrigees === 1 ? "" : "s"}`);
+  }
+  if (vues) morceaux.push(vues);
+  return morceaux.join(" · ");
 }
 
 // ------------------------------------------- Méthode et limites (§2.3)

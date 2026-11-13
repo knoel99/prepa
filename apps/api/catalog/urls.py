@@ -17,12 +17,14 @@ from .views import (
     sujet_pdf,
     texte_epreuve,
 )
+from .vues_api import AccueilCatalogueView, VueEpreuveView
 
 app_name = "catalog"
 
 urlpatterns = [
     # Avant `<slug>` : « facettes » n'est pas une épreuve.
     path("epreuves/facettes/", FacettesCatalogueView.as_view(), name="epreuve-facettes"),
+    path("accueil/", AccueilCatalogueView.as_view(), name="accueil"),
     path("epreuves/", ExamContextListView.as_view(), name="epreuve-list"),
     path("epreuves/<slug:slug>/", ExamContextDetailView.as_view(), name="epreuve-detail"),
     path(
@@ -30,6 +32,8 @@ urlpatterns = [
         VoisinesEpreuveView.as_view(),
         name="epreuve-voisines",
     ),
+    # Compteur de vues : relayé par la route Next `/vues/<slug>`, jamais par le proxy /api.
+    path("epreuves/<slug:slug>/vue/", VueEpreuveView.as_view(), name="epreuve-vue"),
     # Onglet « Prompt » : documents à joindre et prompts pour reproduire le corrigé.
     path("epreuves/<slug:slug>/prompt/", PromptEpreuveView.as_view(), name="epreuve-prompt"),
     path(

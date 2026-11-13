@@ -27,7 +27,7 @@ describe("en-têtes de sécurité", () => {
     const routes = await headers();
     assert.deepEqual(
       routes.map((route) => route.source),
-      ["/((?!figures/corriges/).*)", "/figures/corriges/:path*"],
+      ["/((?!figures/corriges/|logos/).*)", "/figures/corriges/:path*", "/logos/:path*"],
     );
     const poses = routes[0]?.headers ?? [];
     const entetes = Object.fromEntries(poses.map((entete) => [entete.key, entete.value]));
@@ -50,6 +50,13 @@ describe("en-têtes de sécurité", () => {
     assert.equal(tout.test("/figures/corriges/s_2026/a.svg"), false);
     assert.equal(tout.test("/epreuves/s_2026"), true);
     assert.equal(tout.test("/figures"), true);
+    // Logos des banques : même CSP sans script que les figures.
+    assert.equal(tout.test("/logos/bce.svg"), false);
+    const logos = Object.fromEntries(routes[2]!.headers.map((e) => [e.key, e.value]));
+    assert.equal(
+      logos["Content-Security-Policy"],
+      "default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src data:",
+    );
     const entetes = Object.fromEntries(routes[1]!.headers.map((e) => [e.key, e.value]));
     assert.equal(
       entetes["Content-Security-Policy"],

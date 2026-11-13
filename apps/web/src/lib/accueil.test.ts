@@ -193,7 +193,7 @@ describe("garde-fous des textes de l'accueil", () => {
 
 describe("effectif du surtitre", () => {
   it("prend le count de l'API, et rien s'il est invalide", () => {
-    assert.equal(surtitreAccueil(176), "Classes prépas scientifiques · 176 épreuves en ligne");
+    assert.equal(surtitreAccueil(176), "Concours des grandes écoles · 176 épreuves en ligne");
     assert.ok(surtitreAccueil(1).endsWith("1 épreuve en ligne"));
     assert.match(surtitreAccueil(1234), /1\s234 épreuves/);
     for (const invalide of [0, -3, 1.5, null]) {

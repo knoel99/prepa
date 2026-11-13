@@ -115,7 +115,14 @@ export default function Confidentialite() {
             que pendant une connexion par fournisseur.
           </p>
           <p className="mt-3">
-            Il n&apos;y a pas de cookie de mesure, donc pas de bandeau de consentement.
+            Le cookie <code>bc_visiteur</code> est HttpOnly et dure 390 jours (moins de 13 mois).
+            Il contient un identifiant tiré au hasard, sans lien avec un compte, et ne sert
+            qu&apos;à une chose : compter les vues d&apos;une fiche (un visiteur compte une fois par
+            fiche tant qu&apos;il y revient dans les 30 minutes). Le serveur n&apos;en garde
+            qu&apos;une empreinte chiffrée (HMAC), effacée après 30 minutes d&apos;inactivité ;
+            aucune adresse IP n&apos;est conservée, rien n&apos;est recoupé ni transmis à un tiers.
+            Cette mesure d&apos;audience à finalité unique est exemptée de consentement : il n&apos;y
+            a donc pas de bandeau.
           </p>
         </section>
 
@@ -196,7 +203,8 @@ export default function Confidentialite() {
         </section>
       </div>
       <p className="mt-6">
-        Pas de mesure d&apos;audience, pas de suivi d&apos;erreurs, pas de paiement sur le site, pas
+        Pas d&apos;autre mesure d&apos;audience que ce compteur de vues anonyme, pas de suivi
+        d&apos;erreurs, pas de paiement sur le site, pas
         de lettre d&apos;information.
       </p>
     </div>

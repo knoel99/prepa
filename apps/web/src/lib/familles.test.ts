@@ -14,7 +14,9 @@ import {
 import {
   casesDuPanneau,
   compteAffiche,
+  banqueSeule,
   concoursEffectifs,
+  etatBanque,
   effacerFiltres,
   estVueDefaut,
   etatDesFiltres,
@@ -178,5 +180,23 @@ describe("filtre famille et année par défaut", () => {
         },
       ),
     );
+  });
+});
+
+describe("badges de banque (deuxième niveau)", () => {
+  it("un badge garde la seule banque, le badge actif la retire", () => {
+    const base = { ...etatVide(), famille: "ingenieurs" as const, filiere: ["MP"], matiere: ["maths-a"] };
+    const choisi = etatBanque(base, "X-ENS");
+    assert.deepEqual(choisi.concours, ["X-ENS"]);
+    assert.deepEqual(choisi.matiere, []);
+    assert.deepEqual(choisi.filiere, ["MP"]);
+    assert.equal(choisi.famille, "ingenieurs");
+    assert.equal(banqueSeule(choisi), "X-ENS");
+    // Autre graphie de la même banque : le badge actif se retire.
+    assert.deepEqual(etatBanque(choisi, "x").concours, []);
+    assert.equal(banqueSeule({ concours: ["X-ENS", "CCINP"] }), null);
+    // Lien GET : l'année 2026 ne s'applique plus d'office avec une banque.
+    const lu = lireFiltres(Object.fromEntries(new URL(hrefFiltres(choisi), "http://s.fr").searchParams));
+    assert.equal(parametresCatalogue(etatDesFiltres(lu), 1)?.getAll("annee").length, 0);
   });
 });

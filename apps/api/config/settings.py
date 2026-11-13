@@ -121,6 +121,9 @@ INSTALLED_APPS = [
 # Même valeur que sur bellecopie-front. Vide : /api/catalog/ est refusé.
 # Pas de repli AllowAny, pas de generateValue (Render en fabriquerait deux).
 BELLECOPIE_FRONT_SECRET = (os.getenv("BELLECOPIE_FRONT_SECRET") or "").strip()
+# Clé du HMAC des visiteurs du compteur de vues (`catalog/vues.py`). Facultative :
+# vide, la clé est dérivée de SECRET_KEY (aucune variable de plus à poser).
+BELLECOPIE_VUES_CLE = (os.getenv("BELLECOPIE_VUES_CLE") or "").strip()
 
 MIDDLEWARE = [
     # Dernier sur la réponse.
@@ -294,6 +297,9 @@ REST_FRAMEWORK = {
         "discussion": os.getenv("API_THROTTLE_DISCUSSION", "20/min"),
         # Validation ou annulation d'un corrigé, par compte vérifié.
         "validation": os.getenv("API_THROTTLE_VALIDATION", "30/min"),
+        # Balise du compteur de vues, tous visiteurs confondus (le BFF partage une IP).
+        # La route Next `/vues/<slug>` limite déjà par adresse du visiteur.
+        "vue": os.getenv("API_THROTTLE_VUE", "3000/min"),
     },
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
 }

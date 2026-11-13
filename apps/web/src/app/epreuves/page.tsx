@@ -18,6 +18,7 @@ import type { EpreuveList, Paginated } from "@/lib/types";
 import { FiltresCatalogue } from "@/components/FiltresCatalogue";
 import { TableauCatalogue } from "@/components/TableauCatalogue";
 import { MARQUE } from "@/lib/marque";
+import { MENTION_LOGOS } from "@/lib/logos";
 
 export async function generateMetadata({
   searchParams,
@@ -120,6 +121,7 @@ export default async function Catalogue({
             </div>
           )}
           {vue.fenetre ? <PagesCatalogue etat={etat} page={page} fenetre={vue.fenetre} /> : null}
+          <p className="catalogue__mention-logos">{MENTION_LOGOS}</p>
         </>
       )}
     </div>
