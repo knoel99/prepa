@@ -8,9 +8,11 @@ import {
   hrefFiltres,
   hrefPage,
   lireFiltres,
+  optionsPourFamille,
   toutSupprimer,
   type OptionsFiltres,
 } from "@/lib/filtres";
+import { famillesPresentes } from "@/lib/banques";
 import { DESCRIPTION_CATALOGUE, TITRE_CATALOGUE, metaPage, numeroPage } from "@/lib/seo";
 import type { EpreuveList, Paginated } from "@/lib/types";
 import { FiltresCatalogue } from "@/components/FiltresCatalogue";
@@ -76,10 +78,13 @@ export default async function Catalogue({
   const etat = etatDesFiltres(lecture);
   const page = numeroPage(sp.page);
   const vue = await lirePageCatalogue(etat, page);
-  const options: OptionsFiltres = vue.facettes;
+  // Familles calculées sur toutes les banques publiées ; le menu Concours, sur la famille choisie.
+  const familles = famillesPresentes(vue.facettes.concours);
+  const options: OptionsFiltres = optionsPourFamille(vue.facettes, etat.famille);
   const epreuves = vue.fenetre?.results ?? [];
   const count = vue.fenetre?.count ?? 0;
-  const baseVide = options.annees.length === 0 && options.concours.length === 0 && !options.avecCorrige;
+  const baseVide =
+    vue.facettes.annees.length === 0 && vue.facettes.concours.length === 0 && !vue.facettes.avecCorrige;
 
   return (
     <div className="cadre flex h-full min-h-0 flex-col gap-4">
@@ -96,7 +101,7 @@ export default async function Catalogue({
       ) : (
         <>
           <div className="shrink-0">
-            <FiltresCatalogue options={options} etat={etat} nombre={count} />
+            <FiltresCatalogue options={options} familles={familles} etat={etat} nombre={count} />
           </div>
           {epreuves.length === 0 ? (
             <div className="catalogue__etat-vide rounded-lg border border-filet bg-surface">

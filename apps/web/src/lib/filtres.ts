@@ -1,9 +1,21 @@
-import { banquesAffichees, libelleBanque } from "./banques.ts";
+import {
+  banquesAffichees,
+  banquesDeFamille,
+  familleBanque,
+  lireFamille,
+  libelleBanque,
+  type Famille,
+} from "./banques.ts";
 import { filieresAffichees, libelleFiliere } from "./filieres.ts";
 import { libelleMatiere } from "./libelleMatiere.ts";
 import type { EpreuveList } from "./types";
 
-/** Année du catalogue quand l'adresse n'en donne pas. */
+/**
+ * Année du catalogue quand l'adresse n'en donne pas, tant qu'aucune famille ni
+ * banque n'est choisie (`anneeParDefautActive`). Avec une famille ou une banque,
+ * pas d'année d'office : la liste, triée par année décroissante, ouvre sur la
+ * dernière session de la sélection, même si elle n'est pas 2026.
+ */
 export const ANNEE_DEFAUT = "2026";
 
 /** Le catalogue vit sur `/epreuves` ; l'accueil est la page d'arrivée. */
@@ -20,8 +32,13 @@ export type OptionsFiltres = {
 
 export type CleFiltre = "concours" | "filiere" | "matiere" | "annee";
 
-/** État d'adresse des filtres. Une liste vide n'ajoute pas de contrainte, sauf l'année : vide veut dire 2026. */
+/**
+ * État d'adresse des filtres. Une liste vide n'ajoute pas de contrainte, sauf
+ * l'année : vide veut dire 2026 quand ni famille ni banque n'est choisie.
+ */
 export type EtatFiltres = {
+  /** Famille de concours (`famille=`). Absente : tous les concours. */
+  famille?: Famille;
   concours: string[];
   filiere: string[];
   matiere: string[];
@@ -38,6 +55,7 @@ export type TagFiltre = {
 };
 
 export type LectureFiltres = {
+  famille?: Famille;
   concours: string[];
   filiere: string[];
   matiere: string[];
@@ -224,10 +242,53 @@ export function anneeEstDefaut(annees: readonly string[]): boolean {
   return annees.length === 0 || (annees.length === 1 && annees[0] === ANNEE_DEFAUT);
 }
 
+/**
+ * 2026 ne s'applique d'office que sans famille ni banque. Une banque sans
+ * session 2026 (BCE 2025, par exemple) ne disparaît donc pas quand on la choisit.
+ */
+export function anneeParDefautActive(etat: Pick<EtatFiltres, "famille" | "concours">): boolean {
+  return !etat.famille && etat.concours.length === 0;
+}
+
+/** Vrai si la liste est réduite à 2026 sans que l'adresse l'écrive autrement. */
+export function anneeImplicite(etat: EtatFiltres): boolean {
+  return anneeParDefautActive(etat) && anneeEstDefaut(etat.annees);
+}
+
+/**
+ * Banques envoyées à l'API. Sans famille : celles de l'adresse. Avec une
+ * famille : celles de l'adresse qui en font partie, ou toutes les siennes.
+ * Liste vide avec une famille : aucune banque ne convient.
+ */
+export function concoursEffectifs(etat: Pick<EtatFiltres, "famille" | "concours">): string[] {
+  if (!etat.famille) return [...etat.concours];
+  const famille = etat.famille;
+  if (etat.concours.length === 0) return banquesDeFamille(famille);
+  return etat.concours.filter((valeur) => familleBanque(valeur) === famille);
+}
+
+/** Restreint le menu Concours à la famille choisie. */
+export function optionsPourFamille(options: OptionsFiltres, famille: Famille | undefined): OptionsFiltres {
+  if (!famille) return options;
+  return { ...options, concours: options.concours.filter((valeur) => familleBanque(valeur) === famille) };
+}
+
+/**
+ * Lien d'une famille (ou de « Tous les concours »). Banque, matière et années
+ * repartent de zéro ; filière, recherche et corrigé restent.
+ */
+export function etatFamille(etat: EtatFiltres, famille: Famille | undefined): EtatFiltres {
+  const suivant: EtatFiltres = { ...etat, concours: [], matiere: [], annees: [] };
+  if (famille) suivant.famille = famille;
+  else delete suivant.famille;
+  return suivant;
+}
+
 /** Lit la query string de l'accueil. Seul `corrige=1` active le filtre corrigé. */
 export function lireFiltres(
   sp: Record<string, string | string[] | undefined>,
 ): LectureFiltres {
+  const famille = lireFamille(lireValeurs(sp, "famille")[0]);
   const concours = lireValeurs(sp, "concours");
   const filiere = lireValeurs(sp, "filiere");
   const matiere = lireValeurs(sp, "matiere");
@@ -237,6 +298,7 @@ export function lireFiltres(
   const corrige = lireValeurs(sp, "corrige")[0] === "1";
   const anneeInvalide = annees.length > 0 && annees.every((valeur) => !anneeValide(valeur));
   return {
+    ...(famille ? { famille } : {}),
     concours,
     filiere,
     matiere,
@@ -244,13 +306,16 @@ export function lireFiltres(
     annees,
     q,
     corrige,
-    actifs: Boolean(concours.length || filiere.length || matiere.length || annees.length || q || corrige),
+    actifs: Boolean(
+      famille || concours.length || filiere.length || matiere.length || annees.length || q || corrige,
+    ),
     anneeInvalide,
   };
 }
 
 export function etatDesFiltres(lecture: LectureFiltres): EtatFiltres {
   return {
+    ...(lecture.famille ? { famille: lecture.famille } : {}),
     concours: lecture.concours,
     filiere: lecture.filiere,
     matiere: lecture.matiere,
@@ -279,6 +344,7 @@ export function estCatalogueEntier(
   anneesPubliees: readonly number[],
 ): boolean {
   return (
+    !etat.famille &&
     etat.concours.length === 0 &&
     etat.filiere.length === 0 &&
     etat.matiere.length === 0 &&
@@ -291,12 +357,11 @@ export function estCatalogueEntier(
 /** Accueil : aucun autre filtre, et l'année 2026 (implicite ou écrite). */
 export function estVueDefaut(etat: EtatFiltres): boolean {
   return (
-    etat.concours.length === 0 &&
     etat.filiere.length === 0 &&
     etat.matiere.length === 0 &&
     etat.q === "" &&
     !etat.corrige &&
-    anneeEstDefaut(etat.annees)
+    anneeImplicite(etat)
   );
 }
 
@@ -330,7 +395,7 @@ export function tagsActifs(etat: EtatFiltres, anneesPubliees: readonly number[])
     matieresVues.add(cle);
     tags.push({ cle: "matiere", valeur, libelle: libelleMatiere(valeur) });
   }
-  if (!anneeEstDefaut(etat.annees) && !couvreToutesLesAnnees(etat.annees, anneesPubliees)) {
+  if (!anneeImplicite(etat) && !couvreToutesLesAnnees(etat.annees, anneesPubliees)) {
     for (const valeur of [...etat.annees].sort(comparerAnnee)) {
       tags.push({ cle: "annee", valeur, libelle: valeur });
     }
@@ -389,9 +454,12 @@ export function toutSupprimer(): EtatFiltres {
   };
 }
 
-/** « Effacer » de la barre : vide les pastilles et le corrigé, garde la recherche. */
+/**
+ * « Effacer » de la barre : vide les pastilles et le corrigé, garde la recherche
+ * et la famille (premier niveau, hors pastilles : « Tous les concours » la retire).
+ */
 export function effacerFiltres(etat: EtatFiltres): EtatFiltres {
-  return { ...toutSupprimer(), q: etat.q };
+  return { ...toutSupprimer(), ...(etat.famille ? { famille: etat.famille } : {}), q: etat.q };
 }
 
 /** Nombre de valeurs actives d'une pastille, tel que l'affichent les tags. */
@@ -410,7 +478,7 @@ export function compteAffiche(
   cle: CleFiltre,
 ): number {
   const compte = compteFiltre(tags, cle);
-  if (cle === "annee" && compte === 0 && anneeEstDefaut(etat.annees)) return 1;
+  if (cle === "annee" && compte === 0 && anneeImplicite(etat)) return 1;
   return compte;
 }
 
@@ -426,7 +494,7 @@ export function casesDuPanneau(
   anneesPubliees: readonly number[],
 ): string[] {
   if (cle !== "annee") return [...etat[cle]];
-  if (anneeEstDefaut(etat.annees)) return [ANNEE_DEFAUT];
+  if (anneeImplicite(etat)) return [ANNEE_DEFAUT];
   if (couvreToutesLesAnnees(etat.annees, anneesPubliees)) {
     return anneesPubliees.map((annee) => String(annee));
   }
@@ -448,7 +516,8 @@ export function validerPanneau(
   const valeurs = uniques(cochees);
   if (
     cle === "annee" &&
-    (valeurs.length === 0 || (valeurs.length === 1 && valeurs[0] === ANNEE_DEFAUT))
+    (valeurs.length === 0 ||
+      (anneeParDefautActive(etat) && valeurs.length === 1 && valeurs[0] === ANNEE_DEFAUT))
   ) {
     return { ...etat, annees: [] };
   }
@@ -461,6 +530,7 @@ export function validerPanneau(
 /** Query string sans clé nouvelle. Une valeur répétée répète la clé. */
 export function serialiserFiltres(etat: EtatFiltres): string {
   const params = new URLSearchParams();
+  if (etat.famille) params.append("famille", etat.famille);
   for (const cle of CLES_FILTRE) {
     for (const valeur of valeursDe(etat, cle)) params.append(cle, valeur);
   }
@@ -474,7 +544,16 @@ export function hrefFiltres(etat: EtatFiltres): string {
   return serie ? `${CHEMIN_CATALOGUE}?${serie}` : CHEMIN_CATALOGUE;
 }
 
-const CLES_ANCIEN_ACCUEIL = ["concours", "filiere", "matiere", "annee", "q", "corrige", "page"] as const;
+const CLES_ANCIEN_ACCUEIL = [
+  "famille",
+  "concours",
+  "filiere",
+  "matiere",
+  "annee",
+  "q",
+  "corrige",
+  "page",
+] as const;
 
 /**
  * Ancienne adresse du catalogue (`/?q=…`). `null` si l'accueil n'a rien à
@@ -497,11 +576,18 @@ export function cibleAncienCatalogue(
 
 export function parametresCatalogue(etat: EtatFiltres, page: number): URLSearchParams | null {
   if (etat.annees.length > 0 && etat.annees.every((annee) => !anneeValide(annee))) return null;
+  const concours = concoursEffectifs(etat);
+  if (etat.famille && concours.length === 0) return null;
   const params = new URLSearchParams();
-  for (const valeur of etat.concours) params.append("concours", valeur);
+  for (const valeur of concours) params.append("concours", valeur);
   for (const valeur of etat.filiere) params.append("filiere", valeur);
   for (const valeur of etat.matiere) params.append("matiere", valeur);
-  const annees = etat.annees.length === 0 ? [ANNEE_DEFAUT] : etat.annees.filter(anneeValide);
+  const annees =
+    etat.annees.length === 0
+      ? anneeParDefautActive(etat)
+        ? [ANNEE_DEFAUT]
+        : []
+      : etat.annees.filter(anneeValide);
   for (const annee of annees) params.append("annee", annee);
   if (etat.q) params.append("q", etat.q);
   if (etat.corrige) params.append("corrige", "1");

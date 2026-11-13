@@ -1,10 +1,13 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 
+import { libelleFamille, type Famille } from "@/lib/banques";
 import {
   alignerMatieres,
+  etatFamille,
   casesDuPanneau,
   compteAffiche,
   compteFiltre,
@@ -22,6 +25,8 @@ import {
 
 type Props = {
   options: OptionsFiltres;
+  /** Familles qui ont au moins une épreuve publiée (`famillesPresentes`). */
+  familles: readonly Famille[];
   etat: EtatFiltres;
   /** Nombre d'épreuves de la vue courante, affiché à droite des pastilles. */
   nombre: number;
@@ -107,7 +112,7 @@ function Loupe() {
  * chaque case s'applique tout de suite (URL remplacée, menu ouvert).
  * Au téléphone, les pastilles se replient derrière « Filtres ».
  */
-export function FiltresCatalogue({ options, etat, nombre }: Props) {
+export function FiltresCatalogue({ options, familles, etat, nombre }: Props) {
   const router = useRouter();
   const idPastilles = useId();
   const idMenu = useId();
@@ -265,8 +270,36 @@ export function FiltresCatalogue({ options, etat, nombre }: Props) {
   const montrerCorrige = options.avecCorrige || etat.corrige;
   const compte = `${nombre.toLocaleString("fr-FR")} épreuve${nombre === 1 ? "" : "s"}`;
 
+  // Une seule famille publiée : le choix n'apporte rien, la rangée reste cachée,
+  // sauf si l'adresse en impose une (il faut pouvoir revenir à tous les concours).
+  const montrerFamilles = familles.length > 1 || Boolean(etat.famille);
+
   return (
     <div className="barre" data-filtres={replies ? "replies" : "ouverts"}>
+      {montrerFamilles && (
+        // Des liens, pas des boutons : le choix de famille marche sans JavaScript.
+        <nav className="selecteur barre__familles" aria-label="Famille de concours">
+          <Link
+            href={hrefFiltres(etatFamille(etat, undefined))}
+            className="selecteur__option"
+            aria-current={etat.famille ? undefined : "page"}
+            scroll={false}
+          >
+            Tous les concours
+          </Link>
+          {familles.map((famille) => (
+            <Link
+              key={famille}
+              href={hrefFiltres(etatFamille(etat, famille))}
+              className="selecteur__option"
+              aria-current={etat.famille === famille ? "page" : undefined}
+              scroll={false}
+            >
+              {libelleFamille(famille)}
+            </Link>
+          ))}
+        </nav>
+      )}
       <form
         className="barre__rangee"
         role="search"
