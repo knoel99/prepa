@@ -1,7 +1,8 @@
 # Plan d'extension des banques de concours
 
-Relevé du 2026-11-12 (état du code : `src/bellecopie/corpus/banques.py`, `corpus/millesime.py`,
-`data/sources/programmes/`). Ce document fait trois choses :
+Relevé du 2026-11-12, mis à jour le 2026-11-13 à la fin de la campagne « extension des banques »
+(état du code : `src/bellecopie/corpus/banques.py`, `corpus/banques_donnees/`,
+`corpus/millesime.py`, `data/sources/programmes/`). Ce document fait trois choses :
 
 1. il liste ce qui manque encore aux **écoles d'ingénieurs** ;
 2. il donne un plan pour les **écoles de commerce** ;
@@ -33,44 +34,35 @@ elle demande une grille de notation propre et un format de corrigé différent (
 - **X / X-ENS** : 12 épreuves 2026 (MP, MPI, PC, tronc commun Info B) ; Maths A et Maths B
   sur 2010–2026 ; **5 épreuves X-ENS PSI 2026** (lot L1, sujets publiés par les ENS, sans
   rapport à ce jour).
-- **145 épreuves externes** : Mines-Ponts (MP, MPI, PC, PSI), Centrale-Supélec (MP, MPI, PC,
-  PSI, TSI), CCINP (MP, MPI, PC, PSI, TPC, TSI), e3a-Polytech (maths et physique-chimie
-  propres), Banque PT, ATS, G2E, Agro-Véto (BCPST, TB). Écoles de commerce : voir § 2.2.
+- **Registre : 971 épreuves externes** (`BANQUES_EXTERNES`), dont 184 pour la session 2026 :
+  Mines-Ponts (27, MP, MPI, PC, PSI), Centrale-Supélec (28, MP, MPI, PC, PSI, TSI), CCINP (32,
+  MP, MPI, PC, PSI, TPC, TSI), e3a-Polytech (8), Banque PT (14), ATS (6), G2E (6), Agro-Véto
+  (15, BCPST, TB), ENS (10), X-ENS PSI (5), BCE (24) et ECRICOME (9). Écoles de commerce : § 2.2.
 - **ENS** (lot L1, 2026) : 5 épreuves propres (Maths C et Info fondamentale MP-MPI, Maths D MP,
   Physique C et Chimie B PC) et 5 du concours ENS BCPST (maths, physique, chimie, biologie,
   sciences de la Terre). Sujets seulement : aucun rapport écrit 2026 publié au 2026-11-12.
-- Hors X, les banques ne couvrent que la session 2026, sauf **Mines-Ponts 2015–2025**,
-  **Centrale-Supélec 2017–2025** et **CCINP 2015–2025** (lot L2, `corpus/banques_donnees/`).
+- Annales antérieures (lot L2, `corpus/banques_donnees/`) : **Mines-Ponts 2015–2025** (249
+  épreuves, 123 rattachées au rapport commun 2021–2025), **Centrale-Supélec 2017–2025** (223,
+  rapport par filière), **CCINP 2015–2025** (282, 198 rapports par épreuve) ; **BCE 2025** (24)
+  et **ECRICOME 2025** (9). Les autres banques n'ont que la session 2026.
 
-### 1.2 Défaut à corriger d'abord : programmes absents
+### 1.2 Programmes absents et repli MP — *fait (L0)*
 
-`data/sources/programmes/` ne contient que les programmes MPSI/MP, MP2I/MPI, PC (et PCSI
-maths). `programme_pour_annee` se replie donc sur le programme **MP** pour d'autres filières,
-ce que le module lui-même qualifie de contresens. Relevé :
+Le relevé du 2026-11-12 montrait que `programme_pour_annee` se repliait sur le programme **MP**
+pour les filières sans programme (PSI, PT, TSI, ECG…). Fait :
 
-| Appel | Programmes injectés |
-|---|---|
-| PSI, Physique-chimie | MPSI + **MP** physique |
-| PSI, Maths | PCSI + **MP** maths |
-| PT, Maths | MPSI + **MP** maths |
-| TSI, Maths | MPSI + **MP** maths |
-| PC, Physique | **MPSI** + PC physique (PCSI physique absent) |
-| MP, Chimie | programme de physique MP (pas de partie chimie isolée) |
-| ECG, Maths approfondies | MPSI + **MP** maths |
-| PSI / PT, Sciences industrielles | aucun |
+- programmes officiels 2021 déposés pour PCSI, PSI, PT, TSI, TPC, BCPST, TB, ECG, ECT et les
+  trois voies ATS (#297 ; Markdown OCR #300, #317) ;
+- **plus de repli sur une autre filière** (#297) : une filière sans fichier reçoit une liste
+  vide et un avertissement (`corpus/millesime.py`, « Jamais de repli sur le programme d'une
+  autre filière ») ; seul le repli 2021 → 2013 du même niveau demeure ;
+- table matière → code complétée pour toutes les épreuves du registre, résolution partagée par
+  le moteur et le prompt public, test paramétré : aucune `ValueError`, aucun programme MP/MPSI
+  hors filière MP (#331). Culture générale, synthèse, résumé, humanités et composition française
+  restent sans document (liste vide assumée).
 
-Les copies 2026 de ces filières, au niveau `programme`, ont donc pu recevoir le mauvais
-programme. Actions :
-
-1. Ajouter les programmes 2021 manquants : PCSI (physique, chimie, SI), PSI (maths,
-   physique-chimie, SI, info), PTSI/PT (maths, physique-chimie, SI), TSI (1re et 2e année),
-   TPC, SI MPSI/MP (option), info tronc commun MPSI/PCSI.
-2. Ajouter BCPST (maths-info, physique-chimie, SVT), TB (biotechnologies, maths, physique-chimie),
-   ATS (programme de l'arrêté ATS), puis retirer ces filières de `_FILIERES_SANS_PROGRAMME`.
-3. Rendre le repli explicite : **lever** (ou renvoyer `[]` avec un avertissement) quand le
-   programme de la filière manque, au lieu de servir celui de MP. Test : une filière sans
-   programme ne reçoit jamais un fichier `programme_mp*`.
-4. Régénérer au niveau `programme` les copies 2026 touchées (PSI, PT, TSI, ECG, chimie MP).
+Reste : la régénération au niveau `programme` des copies 2026 produites avant ce correctif
+n'est pas tracée dans ce document.
 
 ### 1.3 Épreuves et banques absentes
 
@@ -80,7 +72,7 @@ programme. Actions :
 | ~~P1~~ | **Épreuves propres aux ENS** — *fait pour 2026 (L1)* : Maths C, Maths D, Info fondamentale, Physique C, Chimie B | sujets sur ens.psl.eu ; rapports 2026 non publiés ; lien du sujet de Maths PC cassé sur la page ENS-PSL |
 | ~~P1~~ | **Concours ENS BCPST** — *fait pour 2026 (L1)* : maths, physique, chimie, biologie, sciences de la Terre | sujets sur ens.psl.eu et banques-ecoles.fr ; rapports 2026 non publiés |
 | P1 | **ENS Paris-Saclay PSI/PT** (SI, « Concours Saclay ») | PSI : SI (XSR) et Physique (XSR) repris en X-ENS PSI (L1) ; PT : pas d'annales sur le site de Saclay, les écrits PT relèvent de la Banque PT |
-| P1 | **Annales hors X avant 2026** (2015–2025) — *Mines-Ponts fait (L2) : 249 épreuves 2015–2025, rapport commun 2021–2025 ; Centrale-Supélec fait : 223 épreuves 2017–2025, rapport par filière ; CCINP fait : 282 épreuves 2015–2025, 198 rapports par épreuve* | sans elles, le niveau `annales` est vide hors X ; Mines-Ponts : sujets en archive `.zip` annuelle seulement, aucun rapport écrit publié avant 2021 ; Centrale-Supélec : rien avant 2017, 2017 en MP seulement ; CCINP : aucun rapport 2020–2021, 2020 réduit à TPC/TSI/communes |
+| ~~P1~~ | **Annales hors X avant 2026** (2015–2025) — *Mines-Ponts fait (L2) : 249 épreuves 2015–2025, rapport commun 2021–2025 ; Centrale-Supélec fait : 223 épreuves 2017–2025, rapport par filière ; CCINP fait : 282 épreuves 2015–2025, 198 rapports par épreuve* | sans elles, le niveau `annales` est vide hors X ; Mines-Ponts : sujets en archive `.zip` annuelle seulement, aucun rapport écrit publié avant 2021 ; Centrale-Supélec : rien avant 2017, 2017 en MP seulement ; CCINP : aucun rapport 2020–2021, 2020 réduit à TPC/TSI/communes |
 | P2 | **Rapports 2026 encore absents** : Centrale-Supélec (28 épreuves), CCINP TPC (5) et TSI (Physique-chimie, SI), G2E (6), ENS (10), X-ENS PSI (5), Génie civil ATS | veille du 2026-11-13 (chantier D) : aucun n'a paru ; détail daté par épreuve dans `docs/rapports-2026.tsv`. Centrale (un rapport par filière) et G2E (rapport global) publieront des rapports communs ; la TPC CCINP n'a jamais publié de rapport écrit. À relever à leur parution (G2E a déposé ses rapports 2024 et 2025 à la mi-novembre) |
 | P2 | **Agro-Véto voies B (licence) et C (BTS/BUT)**, concours ENV | écrits + rapports publiés |
 | P2 | **ENSAE / ENSAI** (voie ECG, voie économie) | pont avec les écoles de commerce |
@@ -135,8 +127,9 @@ plusieurs écoles. Fait :
   le management (HEC Paris) est une épreuve de la voie technologique : filière **ECT**. Les
   anciens slugs `hec_ecg_…` redirigent en 308 (`apps/web/src/lib/redirections.ts`) et l'API
   résout l'ancien slug par l'alias `ALIAS_IDENTITE` (`catalog/alias_identite.py`) : les objets
-  R2 `annales/hec/ecg/…` nourrissent la fiche BCE, l'ancienne fiche HEC reste en base, vidée
-  (même règle « 0 delete » que les alias X / X-ENS) ;
+  R2 `annales/hec/ecg/…` nourrissent la fiche BCE. Les 9 anciennes fiches HEC, vidées par la
+  synchro, sont supprimées par la migration `catalog/0014_suppression_fiches_hec` (seulement sans
+  copie ni discussion ; compteur de vues reporté sur la fiche BCE) ;
 - listes par fichier de données (`src/bellecopie/corpus/banques_donnees/`) :
 
 | Fichier | Épreuves | Sujets | Rapports | Absents au 2026-11-13 |
@@ -149,8 +142,9 @@ plusieurs écoles. Fait :
   ECRICOME est **lien seulement** (`EpreuveExterne.lien_seulement`) : rien n'est téléchargé
   (`telechargements()` vide) et `benchmark.levels.composer` refuse ces épreuves. Le « rapport »
   pointé est le PDF d'annales (sujet + corrigé officiel + barème + rapport) : la génération
-  (lot L3 maths, chantier suivant) doit d'abord en extraire sujet et rapport
-  (`decoupeur-rapport`), sans jamais injecter le corrigé officiel.
+  en extrait d'abord sujet et rapport (`decoupeur-rapport`), sans jamais injecter le corrigé
+  officiel ; le prompt public le présente comme « Annales officielles » avec cet avertissement
+  (#331).
 - Langues ELVi (épreuves BCE 75/76, ECRICOME LV) : non reprises. Un sujet couvre plusieurs
   langues et les rapports sont publiés langue par langue (lot L7).
 
@@ -162,19 +156,30 @@ plusieurs écoles. Fait :
    années » en un seul document, `_DOCUMENT_DEUX_ANNEES`). Culture générale, synthèse et
    résumé de texte : aucun document injecté (liste vide assumée) tant que le texte du thème
    annuel n'est pas déposé.
-2. **Maths ECG d'abord** (BCE + ECRICOME, 2015–2026) : même chaîne que les maths CPGE, grille
-   `BAREME.md` réutilisable avec un calibrage sur les rapports BCE/ECRICOME.
+2. **Maths ECG/ECT** — *fait pour 2025–2026* : corrigés brut et guidé publiés en ligne au
+   2026-11-13 pour les 10 épreuves de maths BCE (8 ECG, 2 ECT) et les 3 ECRICOME (2 ECG, 1 ECT)
+   de chaque session, soit 20 + 6 fiches. Sessions 2015–2024 : à faire (registre absent).
 3. **ECRICOME** (listes 2025 et 2026 faites, lien seulement). Le PDF d'annales contient
    sujet, corrigé officiel et rapport ; il faut le **découper** (pages sujet / rapport) avant de
    l'injecter, et ne jamais injecter le corrigé officiel au modèle (sinon la copie n'est plus une
    production de l'IA-candidate). Mention de propriété ECRICOME : lien vers la banque uniquement,
    pas de rediffusion.
-4. **Épreuves rédactionnelles** (ESH, HGGMC, CG, synthèse) : voir § 2.4.
+4. **Épreuves rédactionnelles** (ESH, HGGMC, CG, synthèse, résumé) — *format fait (§ 2.4)* :
+   corrigés BCE/ECRICOME 2025–2026 produits sur les branches de données
+   `donnees/corriges-redac-*`, à publier sur R2 en fin de campagne (pas encore en ligne au
+   2026-11-13).
 5. **Langues ELVi** : catalogue (lien vers le sujet) sans génération dans un premier temps.
 6. **Admissions parallèles et post-bac** : catalogue seulement, sans génération, tant
    qu'aucun rapport n'est publié.
 
-### 2.4 Ce que demande une épreuve de dissertation
+### 2.4 Ce que demande une épreuve de dissertation — *fait (L4, #326, #331)*
+
+Réalisé sans nouvelle nature : `docs/BAREME-DISSERTATION.md` (grille dissertation à 7 critères,
+grille synthèse à 4 critères + pénalités chiffrées), `bellecopie.redaction` (genre détecté par la
+matière ; le résumé de texte suit le gabarit synthèse), gabarits dissertation et synthèse de
+`corrige_guide` (`docs/CORRIGES.md`), `bellecopie evaluer --bareme auto|dissertation|synthese`,
+variante sans numérotation du prompt public, contrôle des gabarits par
+`scripts/verifier_corriges.py`. Cahier des charges initial :
 
 - **Barème** : grille propre (problématique, plan, références, exemples, expression), dérivée
   des rapports BCE/ECRICOME, dans un `docs/BAREME-DISSERTATION.md` et une variante de
@@ -206,11 +211,11 @@ Classés par adéquation au moteur, du plus prometteur au moins prometteur.
 
 | Lot | Contenu | Prérequis |
 |---|---|---|
-| **L0** | Programmes CPGE manquants (§ 1.2), repli MP supprimé, régénération des copies touchées | — |
-| **L1** | X-ENS PSI, ENS (MP, PC, BCPST, Saclay PSI/PT), rapports 2026 restants — *sujets 2026 au registre le 2026-11-12 (15 épreuves) ; rapports ENS et X-ENS PSI à relever à leur parution* | L0 |
-| **L2** | Annales 2015–2025 des banques ingénieurs (Mines-Ponts, Centrale, CCINP d'abord), données par fichier | L0 |
-| **L3** | BCE + ECRICOME **maths** ECG/ECT 2015–2026, renommage HEC → BCE — *renommage et registres 2025-2026 faits (2026-11-13) ; corrigés maths et sessions 2015-2024 à suivre* | programmes ECG |
-| **L4** | Format « dissertation » (barème, corrigé, prompt public) puis ESH, HGGMC, CG, synthèse | L3 |
+| **L0** | Programmes CPGE manquants (§ 1.2), repli MP supprimé, régénération des copies touchées — *programmes et fin du repli faits (#297, #331)* | — |
+| **L1** | X-ENS PSI, ENS (MP, PC, BCPST, Saclay PSI/PT), rapports 2026 restants — *sujets 2026 au registre le 2026-11-12 (15 épreuves) ; rapports 2026 encore absents (§ 1.3, P2) : à relever à leur parution* | L0 |
+| **L2** | Annales 2015–2025 des banques ingénieurs (Mines-Ponts, Centrale, CCINP d'abord), données par fichier — *fait : Mines-Ponts 2015–2025, Centrale-Supélec 2017–2025, CCINP 2015–2025 ; autres banques à suivre* | L0 |
+| **L3** | BCE + ECRICOME **maths** ECG/ECT 2015–2026, renommage HEC → BCE — *renommage, registres et corrigés maths 2025–2026 faits (2026-11-13) ; sessions 2015–2024 à suivre* | programmes ECG |
+| **L4** | Format « dissertation » (barème, corrigé, prompt public) puis ESH, HGGMC, CG, synthèse — *format fait ; corrigés rédactionnels BCE/ECRICOME 2025–2026 produits* | L3 |
 | **L5** | Agrégation et CAPES (maths, physique-chimie) | L0, réutilise la chaîne maths |
 | **L6** | BEL, Concours général, puis haute fonction publique et IEP | L4 |
 | **L7** | Catalogue seul (sans génération) : langues ELVi, post-bac, admissions parallèles | — |

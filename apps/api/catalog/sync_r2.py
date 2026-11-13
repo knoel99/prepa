@@ -450,8 +450,8 @@ def preparer(annales: set[str], copies: set[str], epreuves, liens=None) -> Plan:
             continue
         epreuve = par_slug_existant[slug]
         # Ancienne identité aliasée : vider les pointeurs (les clés vont à la
-        # fiche canonique) mais ne pas supprimer la ligne tant que les redirects
-        # 308 n'ont pas été validés en ligne (CdC : 0 delete dans cette PR).
+        # fiche canonique) sans supprimer la ligne ici. Les fiches HEC 2025 sont
+        # supprimées par la migration `catalog/0014_suppression_fiches_hec`.
         if est_source_alias(
             _slugify(getattr(epreuve, "concours", "") or ""),
             _slugify(getattr(epreuve, "filiere", "") or ""),

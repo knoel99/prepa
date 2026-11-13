@@ -14,8 +14,9 @@ ALIAS_IDENTITE: dict[tuple[str, str, str], tuple[str, str, str]] = {
     ("x-ens", "pc", "maths"): ("x-ens", "pc", "maths-pc"),
     # Concours « HEC » 2025 → banque BCE, école conceptrice dans la matière
     # (`docs/PLAN-BANQUES.md` § 2.2). Les objets R2 `annales/hec/ecg/…` restent où ils
-    # sont et nourrissent la fiche BCE ; la fiche HEC garde sa ligne, vidée. Le
-    # management (HEC Paris) est une épreuve de la voie technologique : filière ECT.
+    # sont et nourrissent la fiche BCE ; les fiches HEC, vidées, sont supprimées par
+    # la migration `0014_suppression_fiches_hec` (liste figée, vérifiée contre cette
+    # table). Le management (HEC Paris) est une épreuve de la voie technologique : ECT.
     # Seule la session 2025 a existé sous ce nom.
     ("hec", "ecg", "maths-approfondies"): ("bce", "ecg", "maths-approfondies-essec-hec"),
     ("hec", "ecg", "maths-2-approfondies"): ("bce", "ecg", "maths-2-approfondies-escp-hec"),
