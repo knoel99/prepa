@@ -70,3 +70,12 @@ describe("libellé de banque", () => {
     );
   });
 });
+
+describe("banques des écoles de commerce", () => {
+  it("affiche BCE et ECRICOME en capitales, et garde HEC pour les anciennes fiches", () => {
+    assert.equal(libelleBanque("bce"), "BCE");
+    assert.equal(libelleBanque("BCE"), "BCE");
+    assert.equal(libelleBanque("ecricome"), "ECRICOME");
+    assert.equal(libelleBanque("hec"), "HEC");
+  });
+});

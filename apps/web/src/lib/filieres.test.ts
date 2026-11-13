@@ -94,3 +94,11 @@ describe("graphie des filières", () => {
     );
   });
 });
+
+describe("filières des écoles de commerce", () => {
+  it("lit ECT comme un sigle, seul ou dans la liste ECG-ECT", () => {
+    assert.equal(libelleFiliere("ect"), "ECT");
+    assert.deepEqual(partiesSimples("ecg-ect"), ["ECG", "ECT"]);
+    assert.equal(filiereCanonique("ecg-ect"), "ecg");
+  });
+});

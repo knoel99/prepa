@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 import { entetesSecurite } from "./src/lib/entetesSecurite.ts";
 import { CSP_FIGURE } from "./src/lib/figures.ts";
 import { redirectionsDomaine } from "./src/lib/marque.ts";
-import { redirectionsRetraits } from "./src/lib/redirections.ts";
+import { redirectionsRetraits, redirectionsSlugs } from "./src/lib/redirections.ts";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -18,9 +18,10 @@ const nextConfig: NextConfig = {
   skipTrailingSlashRedirect: true,
   // Anciens domaines → domaine canonique, en 301 (chemin et query conservés).
   // Exclus : /api (relais du catalogue), /healthz, /_next.
-  // Puis les pages retirées (abonnement, entraînement, CGV, dépôts), en 308.
+  // Puis les pages retirées (abonnement, entraînement, CGV, dépôts) et les fiches
+  // renommées (HEC → BCE), en 308.
   async redirects() {
-    return [...redirectionsDomaine(), ...redirectionsRetraits()];
+    return [...redirectionsDomaine(), ...redirectionsRetraits(), ...redirectionsSlugs()];
   },
   async headers() {
     return [

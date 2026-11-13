@@ -1,4 +1,4 @@
-"""Alias d'identité X / X-ENS : une clé R2 mal préfixée pointe la fiche canonique.
+"""Alias d'identité (X / X-ENS, HEC → BCE) : une clé R2 ancienne pointe la fiche canonique.
 
 Les objets R2 restent où ils sont. Seule l'identité catalogue (concours, filière,
 matière) est réécrite avant création ou rattachement de fiche. Les redirections
@@ -12,6 +12,20 @@ ALIAS_IDENTITE: dict[tuple[str, str, str], tuple[str, str, str]] = {
     ("x-ens", "mp", "maths-b"): ("x", "mp", "maths-b"),
     ("x-ens", "pc", "physique-a"): ("x", "pc", "physique-a"),
     ("x-ens", "pc", "maths"): ("x-ens", "pc", "maths-pc"),
+    # Concours « HEC » 2025 → banque BCE, école conceptrice dans la matière
+    # (`docs/PLAN-BANQUES.md` § 2.2). Les objets R2 `annales/hec/ecg/…` restent où ils
+    # sont et nourrissent la fiche BCE ; la fiche HEC garde sa ligne, vidée. Le
+    # management (HEC Paris) est une épreuve de la voie technologique : filière ECT.
+    # Seule la session 2025 a existé sous ce nom.
+    ("hec", "ecg", "maths-approfondies"): ("bce", "ecg", "maths-approfondies-essec-hec"),
+    ("hec", "ecg", "maths-2-approfondies"): ("bce", "ecg", "maths-2-approfondies-escp-hec"),
+    ("hec", "ecg", "maths-appliquees"): ("bce", "ecg", "maths-appliquees-essec-hec"),
+    ("hec", "ecg", "maths-2-appliquees"): ("bce", "ecg", "maths-2-appliquees-essec"),
+    ("hec", "ecg", "culture-generale"): ("bce", "ecg", "culture-generale-emlyon-hec"),
+    ("hec", "ecg", "esh"): ("bce", "ecg", "esh-essec-hec"),
+    ("hec", "ecg", "hggmc"): ("bce", "ecg", "hggmc-essec"),
+    ("hec", "ecg", "synthese-de-textes"): ("bce", "ecg", "synthese-de-textes-escp-hec"),
+    ("hec", "ecg", "management"): ("bce", "ect", "management-hec"),
 }
 
 

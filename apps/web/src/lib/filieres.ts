@@ -18,6 +18,7 @@ const SEGMENTS: Readonly<Record<string, string>> = {
   ats: "ATS",
   bcpst: "BCPST",
   ecg: "ECG",
+  ect: "ECT",
 };
 
 // Du plus long au plus court : « mpi » se lit avant « mp ».

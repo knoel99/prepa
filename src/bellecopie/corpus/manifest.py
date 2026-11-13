@@ -330,7 +330,7 @@ CORPUS: dict[str, str] = {
     "programmes/programme_ats_physique_2021.pdf": "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/textes/cpge/cpge-adaptation-technicien-superieur-ats/19318-cpge-ats-ingenierie-industrielle-joe-20250823-0195-0001.pdf#page=47",
 }
 
-# Banques externes (HEC/ECG…) : documents officiels téléchargeables, décrits dans
+# Banques externes (BCE, Mines-Ponts…) : documents officiels téléchargeables, décrits dans
 # `banques.py`. Fusionnés ici pour que `bellecopie corpus` les traite comme le reste.
 from .banques import telechargements as _telechargements_externes  # noqa: E402
 

@@ -93,7 +93,8 @@ def test_matieres_du_registre():
         if isinstance(valeur, list):
             for e in valeur:
                 if hasattr(e, "matiere") and genre_epreuve(e.matiere):
-                    detectees.add(e.matiere)
+                    # BCE : école conceptrice entre parenthèses (« ESH (ESSEC-HEC) »).
+                    detectees.add(e.matiere.split(" (")[0])
     assert detectees
     assert detectees <= {
         "Culture générale",
