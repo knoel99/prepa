@@ -38,11 +38,31 @@ from pathlib import Path
 from .. import config
 from ..corpus.manifest import CORPUS
 from ..prompts import copy as prompts_copy
-from ..redaction import DISSERTATION, ETUDE_DE_CAS, GABARITS_REDACTIONNELS, SYNTHESE, genre_epreuve
+from ..redaction import (
+    DISSERTATION,
+    ETUDE_DE_CAS,
+    GABARITS_REDACTIONNELS,
+    SYNTHESE,
+    est_resume,
+    genre_epreuve,
+)
 
 DOCTRINE = Path(__file__).resolve().parents[3] / "docs" / "CORRIGES.md"
 
 AVERTISSEMENT = "*Corrigé rédigé par IA, non officiel. Signalez toute erreur.*"
+
+#: Pièce « rapport » d'une banque qui publie rapport et corrigé officiel dans un même PDF
+#: d'annales (ECRICOME) : l'utilisateur n'en joint que les pages du rapport.
+AVERTISSEMENT_CORRIGE_OFFICIEL = (
+    "Attention : ce PDF contient le corrigé officiel. Ne le joignez pas tel quel : extrayez-en "
+    "seulement les pages du rapport du jury (remarques des correcteurs), sans le corrigé ni le "
+    "barème, et joignez ces pages. Sinon, ne joignez aucun rapport."
+)
+#: Consigne au modèle quand le rapport vient de telles annales (sans point final).
+CONSIGNE_SANS_CORRIGE = (
+    "Aucun corrigé officiel n'est joint : si une page jointe en contient un, ne la lis pas et ne "
+    "t'en sers pas, rédige ton propre corrigé"
+)
 
 #: Section de la doctrine propre aux dissertations et synthèses.
 SECTION_REDACTION = "Épreuves rédactionnelles : dissertation et synthèse"
@@ -84,6 +104,9 @@ class Lien:
     libelle: str
     url: str | None
     note: str = ""
+    #: Le PDF lié contient le corrigé officiel (annales ECRICOME) : ne joindre que les pages
+    #: du rapport, extraites par l'utilisateur.
+    contient_corrige: bool = False
 
     def en_dict(self) -> dict:
         return {"type": self.type, "libelle": self.libelle, "url": self.url, "note": self.note}
@@ -228,15 +251,23 @@ def _code_matiere(matiere: str) -> str | None:
         return None
 
 
+def _lien_manifeste(niveau: str, code: str, recent: bool) -> tuple[str, str, str, str] | None:
+    """(niveau, code, millésime, URL publique) d'un programme du manifeste, ou None."""
+    suffixe, mill = ("_2021", "2021") if recent else ("", "2013")
+    url = CORPUS.get(f"programmes/programme_{niveau}_{code}{suffixe}.pdf")
+    return (niveau, code, mill, url) if url else None
+
+
 def programmes(filiere: str, matiere: str, annee: int) -> list[Lien]:
     """Programmes officiels (première et seconde année) du bon millésime, avec lien.
 
-    Même résolution que le moteur (`corpus.millesime`) : programme 2021 après la
-    bascule, repli 2013 du même niveau, jamais le programme d'une autre filière.
+    Même résolution que le moteur (`corpus.millesime.selection`, partagée) : programme
+    2021 après la bascule, repli 2013 du même niveau, tronc commun pour l'informatique,
+    physique-chimie pour la chimie hors PC, jamais le programme d'une autre filière.
     Sans lecture disque : le lien est l'URL publique du manifeste. Filière ou
     matière hors table : aucun lien, une note dit quoi joindre.
     """
-    from ..corpus.millesime import _FILIERE_NIVEAUX, _FILIERES_SANS_PROGRAMME
+    from ..corpus import millesime
 
     genre = genre_epreuve(matiere)
     if genre == SYNTHESE:
@@ -261,13 +292,13 @@ def programmes(filiere: str, matiere: str, annee: int) -> list[Lien]:
                 "publié par la banque.",
             )
         ]
-    filieres = [f for f in filiere.upper().split("-") if f]
-    niveaux = next((_FILIERE_NIVEAUX[f] for f in filieres if f in _FILIERE_NIVEAUX), None)
-    if filiere.upper() in _FILIERE_NIVEAUX:
-        niveaux = _FILIERE_NIVEAUX[filiere.upper()]
-    recent = annee > config.MILLESIME_BASCULE
     # Code vide : épreuve sans programme officiel (français, langues), cf. `millesime`.
-    if not code or niveaux is None or filiere.strip().upper() in _FILIERES_SANS_PROGRAMME:
+    selection = (
+        millesime.selection(annee, matiere, filiere, _lien_manifeste, lambda doc: doc[3])
+        if code
+        else None
+    )
+    if selection is None:
         return [
             Lien(
                 "programme",
@@ -277,25 +308,20 @@ def programmes(filiere: str, matiere: str, annee: int) -> list[Lien]:
                 "concours (Bulletin officiel), s'il porte sur cette matière.",
             )
         ]
-    liens: list[Lien] = []
-    for niveau in dict.fromkeys(niveaux):
-        candidats = []
-        if recent:
-            candidats.append((niveau, "2021", f"programmes/programme_{niveau}_{code}_2021.pdf"))
-        candidats.append((niveau, "2013", f"programmes/programme_{niveau}_{code}.pdf"))
-        for nv, millesime, cle in candidats:
-            url = CORPUS.get(cle)
-            if url:
-                discipline = _LIBELLE_CODE.get(code, code)
-                libelle = f"Programme officiel {nv.upper()} — {discipline} ({millesime})"
-                if all(lien.url != url for lien in liens):
-                    liens.append(Lien("programme", libelle, url))
-                break
+    liens = [
+        Lien(
+            "programme",
+            f"Programme officiel {niveau.upper()} — {_LIBELLE_CODE.get(trouve, trouve)} ({mill})",
+            url,
+        )
+        for niveau, trouve, mill, url in selection[0]
+    ]
     if not liens:
+        disciplines = " et ".join(_LIBELLE_CODE.get(c, c) for c in code.split("+"))
         liens.append(
             Lien(
                 "programme",
-                f"Programme officiel {filiere} — {_LIBELLE_CODE.get(code, code)}",
+                f"Programme officiel {filiere} — {disciplines}",
                 None,
                 "À joindre : le programme officiel en vigueur l'année du concours.",
             )
@@ -326,14 +352,43 @@ def documents(
     sujet_url: str | None,
     rapport_url: str | None,
     rapport_anterieur_url: str | None = None,
+    rapport_avec_corrige: bool = False,
 ) -> list[Lien]:
-    """Pièces à joindre : sujet, rapport du jury (ou son absence), programmes officiels."""
+    """Pièces à joindre : sujet, rapport du jury (ou son absence), programmes officiels.
+
+    `rapport_avec_corrige` : le « rapport » lié est un PDF d'annales qui contient aussi le
+    corrigé officiel (ECRICOME, banque « lien seulement »). Le lien reste, pour que
+    l'utilisateur y prenne le rapport, mais la pièce dit de n'en joindre que les pages du
+    rapport, sans le corrigé : un corrigé officiel n'est jamais donné au modèle.
+    """
     notes = [] if sujet_url else ["Énoncé officiel à récupérer sur le site de la banque."]
     if (complet := _DOSSIER_ENTIER.get(genre_epreuve(matiere))) is not None:
         notes.append(complet)
     pieces = [Lien("sujet", "Sujet officiel (PDF)", sujet_url, " ".join(notes))]
-    if rapport_url:
+    if rapport_url and rapport_avec_corrige:
+        pieces.append(
+            Lien(
+                "rapport",
+                "Annales officielles de l'épreuve (PDF : sujet, corrigé officiel, rapport du jury)",
+                rapport_url,
+                AVERTISSEMENT_CORRIGE_OFFICIEL,
+                contient_corrige=True,
+            )
+        )
+    elif rapport_url:
         pieces.append(Lien("rapport", "Rapport du jury de l'épreuve (PDF)", rapport_url))
+    elif rapport_anterieur_url and rapport_avec_corrige:
+        pieces.append(
+            Lien(
+                "rapport_anterieur",
+                f"Annales officielles {annee - 1} de la même épreuve (PDF : sujet, corrigé "
+                "officiel, rapport du jury)",
+                rapport_anterieur_url,
+                "Le rapport de cette session n'est pas encore paru. "
+                + AVERTISSEMENT_CORRIGE_OFFICIEL,
+                contient_corrige=True,
+            )
+        )
     elif rapport_anterieur_url:
         pieces.append(
             Lien(
@@ -363,13 +418,22 @@ def _libelle_documents(pieces: list[Lien]) -> str:
     for p in pieces:
         if p.type == "sujet":
             noms.append("le sujet officiel (il fait foi)")
+        elif p.contient_corrige and p.url:
+            session = "de cette épreuve" if p.type == "rapport" else "de la session précédente"
+            noms.append(
+                f"les seules pages du rapport du jury {session}, extraites des annales "
+                "officielles sans le corrigé officiel"
+            )
         elif p.type == "rapport" and p.url:
             noms.append("le rapport du jury de cette épreuve")
         elif p.type == "rapport_anterieur" and p.url:
             noms.append(p.libelle.replace(" (PDF)", "").replace("Rapport", "le rapport", 1))
         elif p.type == "programme" and p.url:
             noms.append(p.libelle.replace("Programme officiel", "le programme officiel"))
-    return " ; ".join(noms) if noms else "le sujet officiel (il fait foi)"
+    libelle = " ; ".join(noms) if noms else "le sujet officiel (il fait foi)"
+    if any(p.contient_corrige and p.url for p in pieces):
+        libelle += f". {CONSIGNE_SANS_CORRIGE}"
+    return libelle
 
 
 def _regles(matiere: str, programmes_joints: list[str]) -> list[str]:
@@ -476,6 +540,18 @@ _TACHE_BRUT = {
     ),
 }
 
+#: Résumé (ou contraction) de texte : gabarit synthèse, un seul texte, suivi dans son ordre.
+_TACHE_BRUT_RESUME = (
+    "Rédige le résumé complet du texte joint, en Markdown : sa thèse et le mouvement de son "
+    "argumentation, dans l'ordre du texte, reformulés sans citation, sans avis personnel ni "
+    "connaissance extérieure, à la place de l'auteur (pas de « l'auteur dit »), dans la limite "
+    "de mots fixée par le sujet, avec le nombre de mots en dernière ligne `*(N mots)*`."
+)
+_VERIFICATION_RESUME = (
+    "Avant de rendre, vérifie que chaque étape de l'argumentation est restituée dans l'ordre et "
+    "sans contresens, que rien n'est ajouté au texte, et compte les mots."
+)
+
 _VERIFICATION_REDACTION = {
     DISSERTATION: (
         "Avant de rendre, vérifie chaque référence (auteur, titre, date) et retire celle dont "
@@ -511,7 +587,18 @@ def _prompts_redactionnels(
     )
     fidelite = _fidelite(pieces, annee)
     format_commun = _bloc("format", _liste(_format_commun(millesime, redactionnel=True)))
+    resume = genre == SYNTHESE and est_resume(matiere)
     copie = [_nettoyer(r, millesime) for r in _regles_copie_redigee()]
+    if resume:
+        # Un seul texte : la « confrontation » de la synthèse devient le fil du texte.
+        copie = [
+            re.sub(
+                r"Synthèse : une confrontation problématisée de tous les documents",
+                "Résumé : la thèse et le mouvement du texte, dans son ordre",
+                r,
+            )
+            for r in copie
+        ]
     nom = "dissertation" if genre == DISSERTATION else "synthèse"
     structure = _structure(
         _sous_section(section, f"Corrigé guidé — gabarit {nom}"), concours, filiere, matiere, annee
@@ -528,7 +615,13 @@ def _prompts_redactionnels(
         regles_guide = [p for p in regles_guide if not p.startswith("**Références vérifiables")]
         tetes = ("Références", "Respect", "Le dossier")
     exigences = _bloc("regles_de_redaction", _liste(_regles_copie_redigee(tetes), True))
-    verification = _VERIFICATION_REDACTION[genre]
+    verification = _VERIFICATION_RESUME if resume else _VERIFICATION_REDACTION[genre]
+    tache_brut = _TACHE_BRUT_RESUME if resume else _TACHE_BRUT[genre]
+    plan = (
+        "les deux ou trois mouvements du texte, commentés"
+        if resume
+        else "un plan possible en deux ou trois parties, commenté"
+    )
     brut = "\n\n".join(
         [
             entete,
@@ -538,7 +631,7 @@ def _prompts_redactionnels(
             format_commun,
             _bloc(
                 "tache",
-                f"{_TACHE_BRUT[genre]} Première ligne : `# {titre} · Corrigé brut`, puis la "
+                f"{tache_brut} Première ligne : `# {titre} · Corrigé brut`, puis la "
                 f"ligne `{AVERTISSEMENT}`, puis la ligne `**Problématique** : …`. {verification}",
             ),
         ]
@@ -558,7 +651,7 @@ def _prompts_redactionnels(
             _bloc(
                 "tache",
                 f"Rédige le corrigé guidé du sujet joint, en Markdown, selon la structure "
-                f"imposée : un plan possible en deux ou trois parties, commenté. Première ligne : "
+                f"imposée : {plan}. Première ligne : "
                 f"`# {titre} · Corrigé guidé`, puis la ligne `{AVERTISSEMENT}`. {verification}",
             ),
         ]
@@ -762,8 +855,18 @@ def prompt_public(
     rapport_url: str | None,
     rapport_anterieur_url: str | None = None,
     production: Production | None = None,
+    rapport_avec_corrige: bool | None = None,
 ) -> dict:
-    """Tout le contenu de l'onglet « Prompt » d'une fiche (voir le module)."""
+    """Tout le contenu de l'onglet « Prompt » d'une fiche (voir le module).
+
+    `rapport_avec_corrige` None : lu au registre (`corpus.banques.lien_seulement`). Une
+    banque « lien seulement » (ECRICOME) publie rapport et corrigé officiel dans un même
+    PDF d'annales : la pièce le dit, et le prompt n'annonce que les pages du rapport.
+    """
+    if rapport_avec_corrige is None:
+        from ..corpus.banques import lien_seulement
+
+        rapport_avec_corrige = lien_seulement(concours, filiere, matiere, annee)
     pieces = documents(
         filiere=filiere,
         matiere=matiere,
@@ -771,6 +874,7 @@ def prompt_public(
         sujet_url=sujet_url,
         rapport_url=rapport_url,
         rapport_anterieur_url=rapport_anterieur_url,
+        rapport_avec_corrige=rapport_avec_corrige,
     )
     prompts = construire_prompts(
         concours=concours, filiere=filiere, matiere=matiere, annee=annee, pieces=pieces

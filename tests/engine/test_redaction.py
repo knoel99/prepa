@@ -9,6 +9,7 @@ from bellecopie.redaction import (
     ETUDE_DE_CAS,
     SYNTHESE,
     est_redactionnelle,
+    est_resume,
     gabarit_corrige,
     genre_epreuve,
     normaliser,
@@ -40,6 +41,9 @@ def test_normaliser():
         ("Étude et synthèse de textes", SYNTHESE),
         ("Note de synthèse", SYNTHESE),
         ("Contraction de texte", SYNTHESE),
+        # Résumé de texte : synthèse d'un seul texte (BCE ECT, ECRICOME ECG).
+        ("Résumé de texte", SYNTHESE),
+        ("Résumé de texte (ICN-ISC)", SYNTHESE),
         ("Management", ETUDE_DE_CAS),
         ("Management et sciences de gestion", ETUDE_DE_CAS),
     ],
@@ -101,5 +105,16 @@ def test_matieres_du_registre():
         "ESH",
         "HGGMC",
         "Synthèse de textes",
+        "Résumé de texte",
         "Management",
     }
+
+
+def test_resume_de_texte_gabarit_synthese():
+    """BCE `bce_ect_resume-de-texte-icn-isc_*`, ECRICOME `ecricome_ecg_resume-de-texte_*` :
+    gabarit synthèse (contrainte de mots), repéré comme résumé d'un seul texte."""
+    for matiere in ("Résumé de texte (ICN-ISC)", "Résumé de texte", "Contraction de texte"):
+        assert gabarit_corrige(matiere) == "synthese"
+        assert est_resume(matiere)
+    for matiere in ("Synthèse de textes (ESCP-HEC)", "Note de synthèse", "Rédaction", None):
+        assert not est_resume(matiere)

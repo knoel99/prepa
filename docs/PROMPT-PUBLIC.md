@@ -76,8 +76,17 @@ corrigés, liste `figures` dans la méta.
 - **Documents à joindre** : sujet officiel (URL de la banque, sinon le PDF hébergé), rapport du
   jury de l'épreuve s'il existe, sinon le rapport de la session précédente quand la fiche existe,
   et programmes officiels de première et seconde année du bon millésime (URL du manifeste
-  `corpus/manifest.py`, même résolution que `corpus.millesime`). Filière ou matière hors table :
-  pas de lien inventé, une note dit quoi joindre.
+  `corpus/manifest.py`, même résolution que le moteur : `corpus.millesime.selection`, partagée,
+  avec les mêmes replis — chimie hors PC → physique-chimie du niveau, informatique → tronc
+  commun, filière composée « MP-MPI » → programme MP, « Physique et SI » → physique et SII).
+  **Banque « lien seulement » (ECRICOME)** : le « rapport » du registre est le PDF d'annales,
+  qui contient aussi le corrigé officiel. Choix retenu : garder le lien (l'utilisateur y trouve
+  le rapport), libellé « Annales officielles … (PDF : sujet, corrigé officiel, rapport du
+  jury) » et avertissement explicite (n'en joindre que les pages du rapport, sans corrigé ni
+  barème, ou aucun rapport) ; le prompt n'annonce que « les seules pages du rapport du jury,
+  extraites des annales officielles sans le corrigé officiel » et dit au modèle d'ignorer tout
+  corrigé officiel joint par erreur. L'avertissement suit le lien dans « Copier la liste ».
+  Filière ou matière hors table : pas de lien inventé, une note dit quoi joindre.
 - **Prompt brut / guidé** : dérivé, pas recopié. L'en-tête et les `<regles_de_redaction>` (et
   `<fidelite_au_rapport>` si un rapport est joint) sont lus dans `prompts/copy.py`. Les règles du
   brut, la structure et les règles du guidé, et le format commun sont lus dans `docs/CORRIGES.md`
@@ -105,7 +114,7 @@ cherché comme code exact, puis comme suite de mots entiers.
 | Genre | Codes exacts | Suites de mots | Variante du prompt |
 |---|---|---|---|
 | `dissertation` | `esh`, `hggmc`, `hgg`, `culture-generale`, `cg` | « culture générale », « économie, sociologie et histoire », « histoire, géographie et géopolitique », « géopolitique », « esh », « hggmc » | sans numérotation, gabarit dissertation |
-| `synthese` | `synthese`, `note de synthese` | « note de synthèse », « étude de synthèse », « synthèse de textes », « synthèse de documents », « contraction de texte » | sans numérotation, gabarit synthèse, dossier documentaire en entier |
+| `synthese` | `synthese`, `note de synthese` | « note de synthèse », « étude de synthèse », « synthèse de textes », « synthèse de documents », « contraction de texte », « résumé de texte » | sans numérotation, gabarit synthèse, dossier documentaire en entier |
 | `etude_de_cas` | `management` | « management », « sciences de gestion » | numérotation des dossiers gardée, annexes en entier |
 
 Hors table, et donc inchangés : français, philosophie, rédaction, composition française,
@@ -131,6 +140,9 @@ rédactionnelles » de `docs/CORRIGES.md`) :
   références, les exemples (dissertation seulement), les consignes et le dossier.
 - Vérification finale : références (auteur, titre, date) au lieu des calculs ; pour une
   synthèse, attribution de chaque idée à son auteur et compte des mots.
+- **Résumé de texte** (et contraction, `redaction.est_resume`) : gabarit synthèse, mais la tâche
+  demande la thèse et le mouvement du texte dans son ordre, à la place de l'auteur ; le guidé
+  commente les deux ou trois mouvements du texte ; vérification : ordre, contresens, mots.
 - `<format>` sans la règle « Formules aérées » ; conseils propres (joindre le PDF entier,
   faire vérifier les références, lire le guidé dans l'ordre, plan possible et non unique).
 - `<fidelite_au_rapport>` et le bloc « rapport antérieur » sont inchangés.

@@ -94,6 +94,38 @@ _MATIERE_CODE = {
     "etude et synthese de textes": "",
     "résumé de texte": "",
     "resume de texte": "",
+    # BCPST / TB (Agro-Véto, G2E, ENS) : la biologie et la géologie relèvent du programme
+    # de SVT ; humanités et composition française n'ont pas de programme injectable.
+    "biologie": "svt",
+    "géologie": "svt",
+    "geologie": "svt",
+    "sciences de la terre": "svt",
+    "humanités": "",
+    "humanites": "",
+    "composition française": "",
+    "composition francaise": "",
+    "algorithmique et informatique": "info",
+    "méthodes de calcul et raisonnement": "maths",
+    "methodes de calcul et raisonnement": "maths",
+    # ENS MP-MPI : l'informatique fondamentale relève de l'option informatique.
+    "informatique fondamentale": "info",
+    # Deux programmes pour une épreuve (codes joints par « + », cf. `codes_matiere`).
+    "physique et si": "physique+si",
+    "physique et sciences de l'ingénieur": "physique+si",
+    "modélisation mathématique et informatique": "maths+info",
+    "modelisation mathematique et informatique": "maths+info",
+    # ATS : épreuve de l'option génie civil, SI de l'ATS-GC (`_NIVEAUX_MATIERE`).
+    "génie civil": "si",
+    "genie civil": "si",
+}
+
+# Épreuve d'option : (filière, matière en minuscules) → niveaux de son programme. Au concours
+# ATS, « Sciences industrielles » est l'épreuve de l'option ingénierie industrielle (SII de
+# l'ATS-II) et « Génie civil » celle de l'option génie civil (SII de l'ATS-GC).
+_NIVEAUX_MATIERE: dict[tuple[str, str], tuple[str, ...]] = {
+    ("ATS", "sciences industrielles"): ("ats-ii",),
+    ("ATS", "génie civil"): ("ats-gc",),
+    ("ATS", "genie civil"): ("ats-gc",),
 }
 
 # Disciplines ECG / ECT dont le BO est un seul document « 1re et 2de années », déposé sous
@@ -180,15 +212,95 @@ def _empreinte(md: Path | str) -> str:
     return str(md)  # document absent du disque : le chemin tient lieu d'identité
 
 
-def _resoudre_info_tc(niveaux: tuple[str, ...], year2021: bool) -> Path | None:
-    """Tronc commun d'informatique, uniquement parmi les niveaux de la filière."""
-    for candidat in niveaux:
-        p = _resoudre(candidat, "info-tc", year2021)
-        if p is None and year2021:
-            p = _resoudre(candidat, "info-tc", False)
-        if p is not None:
-            return p
+def niveaux_filiere(filiere: str) -> tuple[str, ...] | None:
+    """Niveaux (sup, spé) d'une filière ; une filière composée prend sa première composante.
+
+    « MP-MPI » (Centrale Maths 1/2, ENS Maths C, informatique fondamentale) reçoit ainsi le
+    programme MP, « MP-PC-PSI-TSI » celui de la MP : jamais le programme d'une filière qui
+    n'en est pas une composante. None : filière hors table (aucun document).
+    """
+    cle = filiere.strip().upper()
+    if cle in _FILIERE_NIVEAUX:
+        return _FILIERE_NIVEAUX[cle]
+    for composante in cle.split("-"):
+        if composante in _FILIERE_NIVEAUX:
+            return _FILIERE_NIVEAUX[composante]
     return None
+
+
+def codes_matiere(matiere: str, filiere: str = "") -> list[tuple[str, tuple[str, ...] | None]]:
+    """Codes de programme d'une matière, chacun avec ses niveaux propres (None : ceux de la
+    filière). Liste vide : épreuve sans programme officiel (français, langues, humanités).
+
+    « Physique et SI » (X MP) et « Modélisation mathématique et informatique » (BCPST)
+    portent sur deux programmes (codes `physique+si`, `maths+info`). `_NIVEAUX_MATIERE`
+    désigne le niveau d'une épreuve d'option (ATS : SI → ATS-II, génie civil → ATS-GC).
+    Lève ValueError pour une matière hors table.
+    """
+    code = _normaliser_matiere(matiere)
+    if not code:
+        return []
+    surcharge = _NIVEAUX_MATIERE.get((filiere.strip().upper(), matiere.strip().lower()))
+    return [(c, surcharge) for c in code.split("+")]
+
+
+def selection(annee: int, matiere: str, filiere: str, trouver, identite=lambda doc: doc):
+    """Résolution commune au moteur (disque) et au prompt public (liens du manifeste).
+
+    `trouver(niveau, code, millesime_2021)` rend le document ou None ; `identite(doc)` sert
+    à dédoublonner (même document officiel sous deux noms). Renvoie `(documents,
+    manquants)`, `manquants` = [(code, niveau)], ou None si aucun programme n'est attendu
+    (matière sans programme, filière hors table). Replis : millésime 2013 du même niveau ;
+    tronc commun puis autre niveau de la filière pour l'informatique ; physique-chimie du
+    même niveau pour la chimie. Jamais une autre filière.
+    """
+    filiere_cle = filiere.strip().upper()
+    if filiere_cle in _FILIERES_SANS_PROGRAMME:
+        return None
+    codes = codes_matiere(matiere, filiere_cle)
+    niveaux_base = niveaux_filiere(filiere_cle)
+    if not codes or niveaux_base is None:
+        return None
+    year2021 = annee > config.MILLESIME_BASCULE
+
+    def avec_repli(level: str, code: str):
+        doc = trouver(level, code, year2021)
+        if doc is None and year2021:
+            doc = trouver(level, code, False)  # repli millésime 2013, même niveau
+        return doc
+
+    def premier(niveaux, code: str, sauf: str | None = None):
+        for n in niveaux:
+            if n != sauf and (doc := avec_repli(n, code)) is not None:
+                return doc
+        return None
+
+    documents: list = []
+    vus: set = set()
+    manquants: list[tuple[str, str]] = []
+    for code, surcharge in codes:
+        niveaux = surcharge or niveaux_base
+        if code in _DOCUMENT_DEUX_ANNEES:
+            niveaux = niveaux[:1]
+        for level in niveaux:
+            doc = avec_repli(level, code)
+            if doc is None and code in {"info", "info-tc"}:
+                # Tronc commun, puis le même code sous un autre niveau de CETTE filière
+                # (un PDF « deux années » déposé une seule fois). Jamais `programme_mp_*`
+                # si mp n'est pas un niveau de la filière.
+                doc = premier(niveaux, "info-tc") or premier(niveaux, code, sauf=level)
+            if doc is None and code == "chimie":
+                # Seule la PC a un programme de chimie séparé : ailleurs la chimie est
+                # une partie du document « Physique-chimie » du même niveau.
+                doc = avec_repli(level, "physique")
+            if doc is None:
+                manquants.append((code, level))
+                continue
+            cle = identite(doc)
+            if cle not in vus:  # TSI, ATS : sup et spé pointent le même document
+                vus.add(cle)
+                documents.append(doc)
+    return documents, manquants
 
 
 def programme_pour_annee(annee: int, matiere: str = "maths", filiere: str = "MP") -> list[Path]:
@@ -197,59 +309,26 @@ def programme_pour_annee(annee: int, matiere: str = "maths", filiere: str = "MP"
     Repli sur le millésime 2013 du même niveau si le 2021 manque. Une filière
     inconnue, ou un niveau dont le fichier manque, n'hérite jamais du programme MP :
     la liste ne contient que les documents trouvés, et un avertissement signale le trou.
+    Matière sans programme officiel (français, langues, humanités) : liste vide.
     """
     filiere_cle = filiere.strip().upper()
-    if filiere_cle in _FILIERES_SANS_PROGRAMME:
+    resultat = selection(
+        annee,
+        matiere,
+        filiere_cle,
+        lambda level, code, y: _resoudre(level, code, y),  # par le nom : les tests le remplacent
+        _empreinte,
+    )
+    if resultat is None:
+        if codes_matiere(matiere) and niveaux_filiere(filiere_cle) is None:
+            warnings.warn(
+                f"filière {filiere_cle} sans programme : aucun document injecté",
+                stacklevel=2,
+            )
         return []
-    code = _normaliser_matiere(matiere)
-    if not code:  # épreuve sans programme officiel (français, langues)
-        return []
-    niveaux = _FILIERE_NIVEAUX.get(filiere_cle)
-    if niveaux is None:
-        warnings.warn(
-            f"filière {filiere_cle} sans programme : aucun document injecté",
-            stacklevel=2,
-        )
-        return []
-    if code in _DOCUMENT_DEUX_ANNEES:
-        niveaux = niveaux[:1]
-    year2021 = annee > config.MILLESIME_BASCULE
-    programmes: list[Path] = []
-    empreintes: set[str] = set()
-    manquants: list[str] = []
-    for level in niveaux:
-        p = _resoudre(level, code, year2021)
-        if p is None and year2021:
-            p = _resoudre(level, code, False)  # repli millésime 2013, même niveau
-        if p is None and code in {"info", "info-tc"}:
-            # Tronc commun, puis le même code sous un autre niveau de CETTE filière
-            # (un PDF « deux années » déposé une seule fois). Jamais `programme_mp_*`
-            # si mp n'est pas un niveau de la filière.
-            p = _resoudre_info_tc(niveaux, year2021)
-            if p is None:
-                for candidat in niveaux:
-                    if candidat == level:
-                        continue
-                    p = _resoudre(candidat, code, year2021)
-                    if p is None and year2021:
-                        p = _resoudre(candidat, code, False)
-                    if p is not None:
-                        break
-        if p is None and code == "chimie":
-            # Seule la PC a un programme de chimie séparé : ailleurs la chimie est
-            # une partie du document « Physique-chimie » du même niveau.
-            p = _resoudre(level, "physique", year2021)
-            if p is None and year2021:
-                p = _resoudre(level, "physique", False)
-        if p is None:
-            manquants.append(level)
-        elif p not in programmes:  # TSI, ATS : sup et spé pointent le même document
-            empreinte = _empreinte(p)
-            if empreinte not in empreintes:  # même document officiel sous deux noms
-                empreintes.add(empreinte)
-                programmes.append(p)
-    if manquants:
-        vus = ", ".join(dict.fromkeys(manquants))
+    programmes, manquants = resultat
+    for code in dict.fromkeys(c for c, _ in manquants):
+        vus = ", ".join(dict.fromkeys(n for c, n in manquants if c == code))
         warnings.warn(
             f"programme {code} absent pour {filiere_cle} ({vus}) : "
             "pas de repli sur une autre filière",

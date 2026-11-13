@@ -4,6 +4,11 @@
  * Un corrigé peut dépasser plusieurs centaines de milliers de caractères : un
  * client IA ne doit jamais le recevoir en bloc par accident. Deux garde-fous :
  * la sélection par question (`extraireQuestion`) et le plafond dur (`borner`).
+ *
+ * Un corrigé dont la numérotation repart à 1 à chaque exercice répète « Question 1 » sous
+ * plusieurs `## Exercice k` : la demande se qualifie alors par la section parente,
+ * « Exercice 2 Q3 », « Exercice 2, question 3 » ou « Exercice 2 > Question 3 » (forme
+ * rendue par le sommaire pour une question en double).
  */
 
 /** Plafond d'un document dans une réponse (caractères). Environ 12 000 jetons. */
@@ -14,7 +19,7 @@ export const MAX_SOMMAIRE = 150;
 
 export type EntreeSommaire = { niveau: number; titre: string; question: string };
 
-type Section = { niveau: number; titre: string; debut: number; fin: number };
+type Section = { niveau: number; titre: string; debut: number; fin: number; parent: Section | null };
 
 const TITRE = /^(#{1,6})[ \t]+(.+?)[ \t]*#*[ \t]*$/;
 
@@ -31,13 +36,52 @@ function sections(lignes: readonly string[]): Section[] {
     }
     if (clos !== null) return;
     const m = TITRE.exec(ligne);
-    if (m) trouvees.push({ niveau: m[1]!.length, titre: m[2]!, debut: i, fin: lignes.length });
+    if (m) {
+      trouvees.push({ niveau: m[1]!.length, titre: m[2]!, debut: i, fin: lignes.length, parent: null });
+    }
   });
   trouvees.forEach((section, i) => {
     const suivante = trouvees.slice(i + 1).find((autre) => autre.niveau <= section.niveau);
     section.fin = suivante ? suivante.debut : lignes.length;
+    section.parent =
+      trouvees
+        .slice(0, i)
+        .reverse()
+        .find((autre) => autre.niveau < section.niveau && autre.niveau >= 2) ?? null;
   });
   return trouvees;
+}
+
+/** Libellé court d'une section parente : « Exercice 2 — Séries » → « Exercice 2 ». */
+function courtParent(titre: string): string {
+  return titre.split(/\s+[—–:-]\s+|\s*[—–:]\s*/)[0]!.trim() || titre;
+}
+
+/** Libellé qualifié par la section parente, pour une question en double. */
+function qualifie(s: Section): string {
+  return s.parent ? `${courtParent(s.parent.titre)} > ${s.titre}` : s.titre;
+}
+
+/** Clés présentes plusieurs fois parmi les sections de niveau ≥ 2. */
+function clesEnDouble(toutes: readonly Section[]): Set<string> {
+  const vues = new Map<string, number>();
+  for (const s of toutes) {
+    const cle = cleQuestion(s.titre);
+    if (cle) vues.set(cle, (vues.get(cle) ?? 0) + 1);
+  }
+  return new Set([...vues].filter(([, n]) => n > 1).map(([cle]) => cle));
+}
+
+/**
+ * « Exercice 2 Q3 », « Exercice 2, question 3 », « Exercice 2 > Question 3 » →
+ * `{ parent: "Exercice 2", question: "Q3" }` ; une demande simple → `null`.
+ */
+export function decouperDemande(demande: string): { parent: string; question: string } | null {
+  const explicite = /^(.*\S)\s*[>›»,;]\s*(\S.*)$/.exec(demande);
+  const implicite = /^(.*\S)\s+((?:questions?|q)\s*\.?\s*[0-9ivx].*)$/i.exec(demande);
+  const m = explicite ?? implicite;
+  if (!m || !cleQuestion(m[1]!) || !cleQuestion(m[2]!)) return null;
+  return { parent: m[1]!, question: m[2]! };
 }
 
 /**
@@ -58,10 +102,18 @@ export function cleQuestion(texte: string): string {
 
 /** Titres de niveau 2 à 4 : la liste proposée au client pour choisir une question. */
 export function sommaire(markdown: string): EntreeSommaire[] {
-  return sections(markdown.split("\n"))
-    .filter((s) => s.niveau >= 2 && s.niveau <= 4)
+  const toutes = sections(markdown.split("\n")).filter((s) => s.niveau >= 2);
+  const doubles = clesEnDouble(toutes);
+  return toutes
+    .filter((s) => s.niveau <= 4)
     .slice(0, MAX_SOMMAIRE)
-    .map((s) => ({ niveau: s.niveau, titre: s.titre, question: cleQuestion(s.titre) }));
+    .map((s) => {
+      const cle = cleQuestion(s.titre);
+      // En double (numérotation qui repart à 1 par exercice) : la demande à passer
+      // porte la section parente, « Exercice 2 > Question 1 ».
+      const question = doubles.has(cle) && s.parent ? qualifie(s) : cle;
+      return { niveau: s.niveau, titre: s.titre, question };
+    });
 }
 
 export type Extrait =
@@ -87,14 +139,29 @@ function prolonge(autre: string, cle: string): boolean {
  * Aucune correspondance : on rend le sommaire pour que le client choisisse.
  */
 export function extraireQuestion(markdown: string, demande: string): Extrait {
-  const cle = cleQuestion(demande);
   const lignes = markdown.split("\n");
   const toutes = sections(lignes).filter((s) => s.niveau >= 2);
-  if (!cle) return { ok: false, sommaire: sommaire(markdown) };
+  if (!cleQuestion(demande)) return { ok: false, sommaire: sommaire(markdown) };
 
-  const exactes = toutes.filter((s) => cleQuestion(s.titre) === cle);
-  const retenues =
-    exactes.length > 0 ? exactes : toutes.filter((s) => prolonge(cleQuestion(s.titre), cle));
+  const choisir = (candidates: readonly Section[], cle: string): Section[] => {
+    const exactes = candidates.filter((s) => cleQuestion(s.titre) === cle);
+    return exactes.length > 0
+      ? exactes
+      : candidates.filter((s) => prolonge(cleQuestion(s.titre), cle));
+  };
+  // Demande qualifiée par la section parente (« Exercice 2 Q3 ») : seules les questions
+  // sous cet exercice ; sinon (ou sans résultat) la demande entière (« Partie II », « 2a »).
+  let retenues: Section[] = [];
+  const decoupe = decouperDemande(demande);
+  if (decoupe) {
+    const parents = choisir(toutes, cleQuestion(decoupe.parent));
+    const sous = toutes.filter((s) => {
+      for (let a = s.parent; a; a = a.parent) if (parents.includes(a)) return true;
+      return false;
+    });
+    retenues = choisir(sous, cleQuestion(decoupe.question));
+  }
+  if (retenues.length === 0) retenues = choisir(toutes, cleQuestion(demande));
   if (retenues.length === 0) return { ok: false, sommaire: sommaire(markdown) };
 
   // Une section déjà couverte par une retenue plus large n'est pas répétée.
@@ -102,7 +169,11 @@ export function extraireQuestion(markdown: string, demande: string): Extrait {
     (s) => !retenues.some((autre) => autre !== s && autre.debut <= s.debut && s.fin <= autre.fin),
   );
   const texte = racines.map((s) => lignes.slice(s.debut, s.fin).join("\n").trim()).join("\n\n");
-  return { ok: true, texte, titres: racines.map((s) => s.titre) };
+  const doubles = clesEnDouble(toutes);
+  const titres = racines.map((s) =>
+    doubles.has(cleQuestion(s.titre)) && s.parent ? qualifie(s) : s.titre,
+  );
+  return { ok: true, texte, titres };
 }
 
 export type Borne = { texte: string; tronque: boolean; totalCaracteres: number };

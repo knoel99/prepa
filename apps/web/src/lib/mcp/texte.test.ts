@@ -116,6 +116,65 @@ describe("extraireQuestion", () => {
   });
 });
 
+describe("numérotation qui repart à 1 à chaque exercice", () => {
+  const GUIDE = [
+    "# Corrigé guidé",
+    "## Exercice 1 — Suites",
+    "### Question 1",
+    "suite q1",
+    "#### Solution",
+    "suite sol1",
+    "### Question 3",
+    "suite q3",
+    "## Exercice 2 — Séries",
+    "### Question 1",
+    "série q1",
+    "### Question 3",
+    "série q3",
+    "## Exercice 21 — Intégrales",
+    "### Question 3",
+    "intégrale q3",
+  ].join("\n");
+
+  for (const demande of ["Exercice 2 Q3", "Exercice 2, question 3", "Exercice 2 > Question 3", "exercice 2 q 3"]) {
+    it(`« ${demande} » ne rend que la question 3 de l'exercice 2`, () => {
+      const r = extraireQuestion(GUIDE, demande);
+      assert.ok(r.ok);
+      assert.equal(r.texte, "### Question 3\nsérie q3");
+      assert.deepEqual(r.titres, ["Exercice 2 > Question 3"]);
+    });
+  }
+
+  it("sans exercice, rend chaque question 1, titres qualifiés par l'exercice", () => {
+    const r = extraireQuestion(GUIDE, "1");
+    assert.ok(r.ok);
+    assert.match(r.texte, /suite q1/);
+    assert.match(r.texte, /suite sol1/);
+    assert.match(r.texte, /série q1/);
+    assert.deepEqual(r.titres, ["Exercice 1 > Question 1", "Exercice 2 > Question 1"]);
+  });
+
+  it("le sommaire propose la demande qualifiée, qui ramène la bonne question", () => {
+    const entrees = sommaire(GUIDE).filter((e) => e.titre === "Question 3");
+    assert.deepEqual(
+      entrees.map((e) => e.question),
+      ["Exercice 1 > Question 3", "Exercice 2 > Question 3", "Exercice 21 > Question 3"],
+    );
+    const r = extraireQuestion(GUIDE, entrees[2]!.question);
+    assert.ok(r.ok);
+    assert.equal(r.texte, "### Question 3\nintégrale q3");
+    // Une question unique garde sa clé simple.
+    assert.equal(sommaire(DOC).find((e) => e.titre === "Question 2a")?.question, "2a");
+  });
+
+  it("un exercice entier se demande toujours", () => {
+    const r = extraireQuestion(GUIDE, "Exercice 2");
+    assert.ok(r.ok);
+    assert.match(r.texte, /série q1/);
+    assert.doesNotMatch(r.texte, /intégrale|suite/);
+  });
+});
+
 describe("borner", () => {
   it("laisse intact un texte court", () => {
     assert.deepEqual(borner("abc", 10), { texte: "abc", tronque: false, totalCaracteres: 3 });

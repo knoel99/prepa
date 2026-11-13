@@ -55,7 +55,7 @@ def test_millesime_2013_avant_la_bascule():
 
 
 def test_filiere_ou_matiere_hors_table_sans_lien_invente():
-    for filiere, matiere in (("BCPST", "Biologie"), ("MP", "Français")):
+    for filiere, matiere in (("BCPST", "Œnologie"), ("XYZ", "Maths"), ("MP", "Français")):
         liens = programmes(filiere, matiere, 2026)
         assert len(liens) == 1 and liens[0].url is None and liens[0].note
 
@@ -332,6 +332,21 @@ def test_synthese_dossier_documentaire_en_entier():
     assert "**Exemples précis**" not in guide
 
 
+def test_resume_de_texte_suit_le_texte():
+    """Résumé de texte : gabarit synthèse, mais un seul texte restitué dans son ordre."""
+    r = _ecg("Résumé de texte (ICN-ISC)")
+    brut = r["prompts"]["brut"]
+    assert "Rédige le résumé complet du texte joint" in brut
+    assert "dans l'ordre du texte" in brut and "`*(N mots)*`" in brut
+    assert "confrontation problématisée" not in brut
+    assert "numérotation exacte du sujet" not in brut
+    guide = r["prompts"]["guide"]
+    assert "les deux ou trois mouvements du texte" in guide
+    assert "## Analyse du dossier" in guide
+    # La synthèse de textes garde sa consigne de confrontation.
+    assert "confrontation problématisée" in _ecg("Synthèse de textes")["prompts"]["brut"]
+
+
 def test_etude_de_cas_garde_la_numerotation_et_les_annexes():
     r = _ecg("Management")
     brut = r["prompts"]["brut"]
@@ -354,4 +369,53 @@ def test_epreuves_a_questions_inchangees():
 def test_redactionnel_avec_rapport_reprend_la_fidelite():
     r = _ecg("ESH", rapport_url="https://banque/r.pdf")
     assert "<fidelite_au_rapport>" in r["prompts"]["guide"]
+    assert "le rapport du jury de cette épreuve" in r["prompts"]["brut"]
+
+
+def _ecricome():
+    from bellecopie.corpus.banques import BANQUES_EXTERNES
+
+    return [e for e in BANQUES_EXTERNES if e.lien_seulement]
+
+
+@pytest.mark.parametrize("anterieur", [False, True])
+def test_ecricome_jamais_de_rapport_a_joindre_sans_avertissement(anterieur):
+    """ECRICOME (lien seulement) : le « rapport » du registre est le PDF d'annales, qui contient
+    le corrigé officiel. Aucune pièce ni aucun prompt ne propose de le joindre tel quel."""
+    epreuves = [e for e in _ecricome() if e.rapport_url]
+    assert epreuves
+    for e in epreuves:
+        r = prompt_public(
+            concours=e.concours,
+            filiere=e.filiere,
+            matiere=e.matiere,
+            annee=e.annee,
+            sujet_url=e.sujet_url,
+            rapport_url=None if anterieur else e.rapport_url,
+            rapport_anterieur_url=e.rapport_url if anterieur else None,
+        )
+        rapports = [d for d in r["documents"] if d["type"].startswith("rapport") and d["url"]]
+        assert len(rapports) == 1, e
+        assert "corrigé officiel" in rapports[0]["libelle"]
+        assert "Ne le joignez pas tel quel" in rapports[0]["note"]
+        assert "extrayez-en" in rapports[0]["note"]
+        for prompt in r["prompts"].values():
+            assert "extraites des annales officielles sans le corrigé officiel" in prompt
+            assert "Aucun corrigé officiel n'est joint" in prompt
+            assert "le rapport du jury de cette épreuve ;" not in prompt
+            assert "le rapport du jury de cette épreuve." not in prompt
+
+
+def test_rapport_ordinaire_inchange():
+    r = prompt_public(
+        concours="BCE",
+        filiere="ECG",
+        matiere="Maths approfondies (ESSEC-HEC)",
+        annee=2025,
+        sujet_url="https://banque/s.pdf",
+        rapport_url="https://banque/r.pdf",
+    )
+    rapport = r["documents"][1]
+    assert rapport["libelle"] == "Rapport du jury de l'épreuve (PDF)" and rapport["note"] == ""
+    assert "Aucun corrigé officiel" not in r["prompts"]["brut"]
     assert "le rapport du jury de cette épreuve" in r["prompts"]["brut"]

@@ -138,12 +138,12 @@ table locale : code exact (`esh`, `hggmc`, `hgg`, `culture-generale`, `cg`, `syn
 `note de synthese`, `management`) ou suite de mots (« culture générale », « économie,
 sociologie et histoire », « histoire, géographie et géopolitique », « géopolitique », « note de
 synthèse », « étude de synthèse », « synthèse de textes », « synthèse de documents »,
-« contraction de texte », « management », « sciences de gestion »).
+« contraction de texte », « résumé de texte », « management », « sciences de gestion »).
 
 | Genre | Exemples | Gabarit du corrigé | Prompt public |
 |---|---|---|---|
 | `dissertation` | Culture générale, ESH, HGGMC | rédactionnel | sans numérotation |
-| `synthese` | Synthèse de textes, note de synthèse | rédactionnel (variante synthèse) | sans numérotation, dossier en entier |
+| `synthese` | Synthèse de textes, note de synthèse, résumé de texte | rédactionnel (variante synthèse) | sans numérotation, dossier en entier |
 | `etude_de_cas` | Management et sciences de gestion | à questions (dossiers numérotés) | numérotation du sujet, annexes en entier |
 | aucun | tout le reste, dont français, philosophie, langues | à questions | inchangé |
 
@@ -294,6 +294,23 @@ synthèse », « étude de synthèse », « synthèse de textes », « synthèse
 - **Synthèse** : aucune référence extérieure au dossier, ni dans le plan ni dans le brut ;
   les sections « Références et exemples » et « Introduction et conclusion rédigées » n'y
   figurent pas.
+
+### Résumé de texte (contraction)
+
+Le résumé de texte (BCE ECT « Résumé de texte (ICN-ISC) », ECRICOME ECG « Résumé de texte ») et la
+contraction suivent le **gabarit synthèse** : même contrainte de longueur en mots (`*(N mots)*` en
+dernière ligne du brut, `consignes.mots` et tolérance dans la méta), même absence d'avis personnel
+et de connaissance extérieure. Pas de genre dédié : la seule différence est un dossier d'**un seul
+texte**, que le gabarit porte déjà.
+
+- **Brut** : le résumé lui-même, qui suit l'ordre et le mouvement du texte, reformulé sans citation,
+  à la place de l'auteur (pas de « l'auteur dit »). La ligne `**Problématique** : …` énonce la
+  question à laquelle le texte répond.
+- **Guidé** : « Analyse du dossier » n'a qu'un `### Document 1 — <auteur, titre, date>` ; les
+  `### Partie` sont les deux ou trois **mouvements du texte** ; le « Plan détaillé » montre le
+  découpage du texte et le nombre de mots visé par mouvement.
+- Si le sujet ajoute une question de discussion ou d'argumentation après le résumé, elle est
+  traitée à la suite du résumé, dans le brut comme dans le guidé (après la dernière partie).
 
 ### Méta et contrôle
 

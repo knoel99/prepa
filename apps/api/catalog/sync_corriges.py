@@ -54,7 +54,6 @@ from dataclasses import dataclass, field
 from django.db import transaction
 
 from catalog.alias_identite import identite_canonique
-from catalog.corpus_v1 import urls_officielles
 from catalog.corriges import reecrire_figures, slug_source, slug_valide
 from catalog.filieres import decouper_liste, libelle_filiere
 from catalog.libelles_registre import libelles_officiels
@@ -307,7 +306,12 @@ def identite_depuis_slug(sg: str) -> Identite | None:
 
 
 def _fiche(slug_fiche: str, libelles: tuple[str, str, str], annee: int, bilan) -> ExamContext:
-    """Fiche existante (slug, sinon identité), ou créée comme dans ``sync_r2``."""
+    """Fiche existante (slug, sinon identité), ou créée comme ``catalog.fiches_registre``.
+
+    Ni URL ni drapeau ``has_sujet`` / ``has_rapport`` en base : l'API les lit dans le
+    registre à chaque requête (docs/PIPELINE.md, garde-fous). Une valeur stockée primerait
+    sur le registre et figerait ce qu'une correction de ``banques.py`` ne changerait plus.
+    """
     fiche = ExamContext.objects.filter(slug=slug_fiche).first()
     if fiche is not None:
         return fiche
@@ -317,18 +321,9 @@ def _fiche(slug_fiche: str, libelles: tuple[str, str, str], annee: int, bilan) -
     ).first()
     if fiche is not None:
         return fiche
-    sujet_url, rapport_url = urls_officielles(concours, filiere, matiere, annee)
     bilan.fiches_creees.append(slug_fiche)
     return ExamContext.objects.create(
-        slug=slug_fiche,
-        concours=concours,
-        filiere=filiere,
-        matiere=matiere,
-        annee=annee,
-        has_sujet=bool(sujet_url),
-        has_rapport=bool(rapport_url),
-        sujet_url=sujet_url,
-        rapport_url=rapport_url,
+        slug=slug_fiche, concours=concours, filiere=filiere, matiere=matiere, annee=annee
     )
 
 
