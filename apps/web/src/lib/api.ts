@@ -1,5 +1,6 @@
 import { cache } from "react";
 import {
+  concoursEffectifs,
   optionsDepuisFacettes,
   parametresCatalogue,
   type EtatFiltres,
@@ -123,7 +124,8 @@ export async function lireFacettes(
 
 export async function lirePageCatalogue(etat: EtatFiltres, page: number): Promise<PageCatalogue> {
   const params = parametresCatalogue(etat, page);
-  const facettesPromesse = lireFacettes(etat.concours, etat.filiere).catch(() => null);
+  // La famille réduit le menu Filière comme le ferait le choix de ses banques.
+  const facettesPromesse = lireFacettes(concoursEffectifs(etat), etat.filiere).catch(() => null);
   if (params === null) {
     const facettes = await facettesPromesse;
     if (!facettes) return { horsLigne: true, fenetre: null, facettes: FACETTES_VIDES, fils: {} };
