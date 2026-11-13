@@ -8,5 +8,7 @@
 | Figures SVG des corrigés | [figures.md](figures.md) | `figures` |
 | Redirections des pages retirées | [redirections.md](redirections.md) | `redirections` |
 | Lecture au téléphone | [telephone.md](telephone.md) | `telephone` |
+| Accueil par concours, badges de banque | [accueil.md](accueil.md) | `accueil`, `telephoneAccueil` |
+| Compteur de vues | [vues.md](vues.md) | `vues` |
 
 Pas encore cartographiés : comptes (inscription, connexion, discussion, « Modifier un passage », validation par un compte vérifié), page `/soutenir`, thème clair/sombre.

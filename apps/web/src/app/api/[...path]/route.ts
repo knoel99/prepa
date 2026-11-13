@@ -4,6 +4,7 @@ import { NOM_COOKIE } from "@/lib/cookie";
 import { origineApi } from "@/lib/origine";
 import { fetchAvecReprise } from "@/lib/reprise";
 import { poserSecretFront } from "@/lib/secretFront";
+import { estVoieVueApi } from "@/lib/vues";
 
 const METHODES_AVEC_CORPS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 
@@ -73,6 +74,10 @@ async function proxy(
     return NextResponse.json({ detail: "Cette voie n'est pas publique." }, { status: 404 });
   }
   const suffixe = path.join("/");
+  // Le compteur de vues passe par `/vues/<slug>` (voir `src/proxy.ts`).
+  if (estVoieVueApi(`/api/${suffixe}`)) {
+    return NextResponse.json({ detail: "Cette voie n'est pas publique." }, { status: 404 });
+  }
   const recherche = request.nextUrl.search;
   // Repli si le proxy ne réécrit pas. Le chemin réel est `src/proxy.ts`,
   // qui garde le slash reçu. Ici les segments n'ont pas le slash final :

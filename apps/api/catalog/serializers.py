@@ -118,6 +118,8 @@ class ExamContextListSerializer(serializers.ModelSerializer):
             "sujet_url",
             "rapport_url",
             "nb_copies",
+            # Colonne dénormalisée (`catalog/vues.py`) : aucune requête de plus.
+            "nb_vues",
         )
 
     def _presence(self, obj: ExamContext) -> PresenceDocuments:

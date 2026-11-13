@@ -284,6 +284,24 @@ export function etatFamille(etat: EtatFiltres, famille: Famille | undefined): Et
   return suivant;
 }
 
+/**
+ * Badge d'une banque (deuxième niveau, sous les familles) : un lien qui ne
+ * garde que cette banque, ou qui la retire si c'est déjà la seule choisie.
+ * Famille, filière, recherche et corrigé restent ; matière et années repartent
+ * de zéro (elles dépendent de la banque).
+ */
+export function etatBanque(etat: EtatFiltres, concours: string): EtatFiltres {
+  const seule = banqueSeule(etat);
+  const cible = libelleBanque(concours);
+  return { ...etat, concours: seule === cible ? [] : [concours], matiere: [], annees: [] };
+}
+
+/** Libellé de la banque choisie si l'adresse n'en porte qu'une, sinon `null`. */
+export function banqueSeule(etat: Pick<EtatFiltres, "concours">): string | null {
+  const libelles = new Set(etat.concours.map((valeur) => libelleBanque(valeur)));
+  return libelles.size === 1 ? [...libelles][0] ?? null : null;
+}
+
 /** Lit la query string de l'accueil. Seul `corrige=1` active le filtre corrigé. */
 export function lireFiltres(
   sp: Record<string, string | string[] | undefined>,

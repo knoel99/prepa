@@ -4,6 +4,7 @@ import { permanentRedirect } from "next/navigation";
 
 import { IconeCoche, IconeFleche, IconeUsage } from "@/components/IconesAccueil";
 import { JsonLd } from "@/components/JsonLd";
+import { LogoBanque } from "@/components/LogoBanque";
 import { Pastille } from "@/components/Pastille";
 import { SpecimenCorrige } from "@/components/SpecimenCorrige";
 import {
@@ -16,6 +17,10 @@ import {
   LEGENDE_SORTIE,
   LIBELLE_CATALOGUE,
   LEAD_COMPTE,
+  LEAD_CONCOURS,
+  TITRE_CONCOURS,
+  TITRE_PLUS_VUS,
+  detailTuile,
   LIBELLE_CONTRIBUER,
   LIBELLE_DON,
   LIBELLE_LECTURE,
@@ -43,7 +48,11 @@ import {
   questionsAccueil,
   surtitreAccueil,
 } from "@/lib/accueil";
-import { listerEpreuves } from "@/lib/api";
+import { lireAccueil, listerEpreuves } from "@/lib/api";
+import { MENTION_LOGOS } from "@/lib/logos";
+import { groupesTuiles, lireAccueilVues, plusVus, tuilesConcours } from "@/lib/tuiles";
+import { formaterVues } from "@/lib/vues";
+import type { EpreuveList } from "@/lib/types";
 import { libelleBanque } from "@/lib/banques";
 import { cibleAncienCatalogue } from "@/lib/filtres";
 import { libelleFiliere } from "@/lib/filieres";
@@ -69,9 +78,17 @@ export default async function Accueil({
   const ancienne = cibleAncienCatalogue(sp);
   if (ancienne) permanentRedirect(ancienne);
 
-  // Un seul appel au catalogue (première page, triée -annee).
-  const page = await listerEpreuves().catch(() => null);
+  // Première page du catalogue (triée -annee) et agrégat des vues, en parallèle.
+  const [page, brutVues] = await Promise.all([
+    listerEpreuves().catch(() => null),
+    lireAccueil().catch(() => null),
+  ]);
   const { horsLigne, nombre, recentes, guide } = lireCatalogueAccueil(page);
+  const vues = lireAccueilVues(brutVues);
+  const groupes = vues ? groupesTuiles(tuilesConcours(vues.concours)) : [];
+  const lesPlusVus = vues ? plusVus(vues.plusVues) : [];
+  // Avant les premières vues (déploiement), la section garde les épreuves récentes.
+  const fiches: EpreuveList[] = lesPlusVus.length > 0 ? lesPlusVus : recentes;
   const specimen = lireSpecimen();
 
   return (
@@ -108,10 +125,51 @@ export default async function Accueil({
         {specimen ? <SpecimenCorrige specimen={specimen} lien={lienSpecimen(guide)} /> : null}
       </section>
 
+      {groupes.length > 0 ? (
+        <section className="accueil__bloc" id="concours" aria-labelledby="concours-titre">
+          <div className="accueil__tete">
+            <h2 id="concours-titre" className="accueil__h2">
+              {TITRE_CONCOURS}
+            </h2>
+            <Link href={HREF_CATALOGUE} className="lien accueil__lien">
+              {LIBELLE_CATALOGUE}
+            </Link>
+          </div>
+          <p className="accueil__lead">{LEAD_CONCOURS}</p>
+          {groupes.map((groupe) => (
+            <div key={groupe.id} className="tuiles">
+              {groupes.length > 1 ? (
+                <h3 id={`tuiles-${groupe.id}`} className="tuiles__famille">
+                  {groupe.libelle}
+                </h3>
+              ) : null}
+              <ul
+                className="tuiles__liste"
+                role="list"
+                aria-labelledby={groupes.length > 1 ? `tuiles-${groupe.id}` : "concours-titre"}
+              >
+                {groupe.tuiles.map((tuile) => (
+                  <li key={tuile.libelle}>
+                    <Link href={tuile.href} className="tuile" data-concours={tuile.libelle}>
+                      <LogoBanque concours={tuile.concours} />
+                      <span className="tuile__nom">{tuile.libelle}</span>
+                      <span className="tuile__detail">
+                        {detailTuile(tuile.nbEpreuves, tuile.nbCorrigees, formaterVues(tuile.nbVues))}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <p className="tuiles__mention">{MENTION_LOGOS}</p>
+        </section>
+      ) : null}
+
       <section className="accueil__bloc" aria-labelledby="recentes">
         <div className="accueil__tete">
           <h2 id="recentes" className="accueil__h2">
-            {TITRE_RECENTES}
+            {lesPlusVus.length > 0 ? TITRE_PLUS_VUS : TITRE_RECENTES}
           </h2>
           <Link href={HREF_CATALOGUE} className="lien accueil__lien">
             {LIBELLE_CATALOGUE}
@@ -119,17 +177,18 @@ export default async function Accueil({
         </div>
         {horsLigne ? (
           <p className="texte-aide accueil__message">{HORS_LIGNE_RECENTES}</p>
-        ) : recentes.length === 0 ? (
+        ) : fiches.length === 0 ? (
           <p className="texte-aide accueil__message">{VIDE_RECENTES}</p>
         ) : (
           <ul className="accueil__fiches" role="list">
-            {recentes.map((ep) => (
+            {fiches.map((ep) => (
               <li key={ep.slug}>
                 <Link href={`/epreuves/${ep.slug}`} className="accueil__fiche">
                   <span className="accueil__fiche-titre">{libelleMatiere(ep.matiere)}</span>
                   <IconeFleche className="accueil__fiche-fleche" />
                   <span className="accueil__fiche-meta">
                     {libelleBanque(ep.concours)} · {libelleFiliere(ep.filiere)} · {ep.annee}
+                    {formaterVues(ep.nb_vues) ? ` · ${formaterVues(ep.nb_vues)}` : ""}
                   </span>
                   <span className="accueil__fiche-pieces">
                     {piecesEpreuve(ep).map((p) => (

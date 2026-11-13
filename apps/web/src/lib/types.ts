@@ -33,6 +33,8 @@ export interface EpreuveList {
   has_sujet_tex?: boolean;
   sujet_url: string | null;
   rapport_url: string | null;
+  /** Visiteurs uniques de la fiche (fenêtre de 30 min). Absent : réponse antérieure. */
+  nb_vues?: number;
 }
 
 export interface CopieCommentee {

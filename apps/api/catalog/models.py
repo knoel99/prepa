@@ -57,6 +57,9 @@ class ExamContext(models.Model):
     # Drapeaux de fichiers tenus par la synchro R2. Null : pas encore aligné.
     # Les vues lisent cette colonne et ne listent pas le seau.
     presence = models.JSONField(null=True, blank=True)
+    # Visiteurs uniques de la fiche, tous onglets confondus (`catalog/vues.py`).
+    # Compteur dénormalisé, incrémenté par `F()` : les listes le lisent sans jointure.
+    nb_vues = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -102,6 +105,31 @@ class EmpreinteR2(models.Model):
 
     def __str__(self) -> str:
         return self.empreinte
+
+
+class VueEpreuve(models.Model):
+    """Dernier passage d'un visiteur sur une fiche, pour la déduplication des vues.
+
+    `visiteur` est un HMAC de l'identifiant du cookie, jamais l'identifiant
+    lui-même, ni une adresse IP, ni un compte. Une ligne plus vieille que la
+    fenêtre de `catalog/vues.py` ne sert plus à rien : la purge l'efface.
+    """
+
+    epreuve = models.ForeignKey(ExamContext, on_delete=models.CASCADE, related_name="vues")
+    visiteur = models.CharField(max_length=64)
+    derniere_vue = models.DateTimeField()
+
+    class Meta:
+        db_table = "catalogue_vue_epreuve"
+        constraints = [
+            models.UniqueConstraint(
+                fields=["epreuve", "visiteur"], name="catalogue_vue_epreuve_unique"
+            )
+        ]
+        indexes = [models.Index(fields=["derniere_vue"], name="catalogue_vue_derniere")]
+
+    def __str__(self) -> str:
+        return f"Vue {self.epreuve_id} ({self.derniere_vue:%Y-%m-%d %H:%M})"
 
 
 class NatureCopie(models.TextChoices):

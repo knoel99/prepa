@@ -14,6 +14,7 @@ import {
   organiserAnnuaireEntier,
 } from "@/lib/groupesCatalogue";
 import { libelleMatiere } from "@/lib/libelleMatiere";
+import { formaterVues } from "@/lib/vues";
 import type { CompteursDiscussions, EpreuveList } from "@/lib/types";
 
 import { Pastille } from "./Pastille";
@@ -143,6 +144,7 @@ function LigneEpreuve({
 }) {
   const filiere = libelleFiliere(ep.filiere);
   const matiere = libelleMatiere(ep.matiere);
+  const vues = formaterVues(ep.nb_vues);
   return (
     <tr className={repliee ? "catalogue__ligne catalogue__ligne--repliee" : "catalogue__ligne"}>
       <td className="catalogue__filiere" title={filiere}>
@@ -158,6 +160,7 @@ function LigneEpreuve({
           <span className="catalogue__prefixe">{filiere} · </span>
           {matiere}
         </Link>
+        {vues ? <span className="catalogue__vues">{vues}</span> : null}
       </td>
       <td className="catalogue__annee">{ep.annee}</td>
       <td className="catalogue__sujet">

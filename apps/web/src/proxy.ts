@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 import { cibleApi } from "@/lib/origineApi";
 import { poserSecretFront } from "@/lib/secretFront";
+import { estVoieVueApi } from "@/lib/vues";
 
 /**
  * `skipTrailingSlashRedirect` est global : Next ne retire plus le slash tout seul.
@@ -36,7 +37,9 @@ function retirerTransmises(entetes: Headers) {
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
-  if (estAuth(pathname)) {
+  // Le compteur de vues passe par `/vues/<slug>` (cookie, robots, débit) :
+  // le navigateur ne poste pas d'identifiant de son choix à Django.
+  if (estAuth(pathname) || estVoieVueApi(pathname)) {
     return NextResponse.json({ detail: "Cette voie n'est pas publique." }, { status: 404 });
   }
 

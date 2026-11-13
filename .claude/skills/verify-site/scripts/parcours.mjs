@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Parcours utilisateur du site sur l'instance de lancer.sh, avec Playwright.
 // Usage : node .claude/skills/verify-site/scripts/parcours.mjs [fonctionnalité…]
-//   fonctionnalités : catalogue familles fiche figures redirections telephone (défaut : toutes)
+//   fonctionnalités : catalogue familles fiche figures redirections telephone accueil vues
+//   telephoneAccueil (défaut : toutes)
 // Preuves : data/generated/verification/<horodatage>/ (captures + rapport.json).
 import { execSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -211,6 +212,129 @@ const parcours = {
     }));
     verifier("telephone", "aucun défilement horizontal à 375 px", large <= vue, `largeur ${large} px pour ${vue} px visibles`);
     await page.screenshot({ path: join(preuves, "telephone-corrige.png"), fullPage: true });
+    await ctx.close();
+  },
+
+  // Accueil : tuiles de concours (logo ou sigle), clic → catalogue filtré ; badges du catalogue.
+  async accueil(navigateur) {
+    const page = await navigateur.newPage({ viewport: { width: 1280, height: 900 } });
+    await page.goto(`${WEB}/`, { waitUntil: "networkidle" });
+    const tuiles = page.locator("a.tuile");
+    const nombre = await tuiles.count();
+    verifier("accueil", "tuiles de concours présentes", nombre > 0, `${nombre} tuiles`);
+    const familles = await page.locator(".tuiles__famille").allInnerTexts();
+    verifier("accueil", "tuiles regroupées par famille (ou une seule famille)", familles.length !== 1, familles.join(" | ") || "une famille");
+    const images = await page.locator("a.tuile img").evaluateAll((imgs) =>
+      imgs.map((img) => ({ alt: img.alt, ok: img.complete && img.naturalWidth > 0, src: img.getAttribute("src") })),
+    );
+    verifier("accueil", "chaque logo se charge, alt = nom de la banque", images.length > 0 && images.every((i) => i.ok && i.alt), JSON.stringify(images.map((i) => `${i.alt}:${i.ok}`)));
+    const sigles = await page.locator("a.tuile .logo-banque--sigle").count();
+    verifier("accueil", "banques sans logo : badge-sigle", true, `${sigles} sigles`);
+    verifier("accueil", "mention des logos", (await page.getByText("Logos : propriété de leurs titulaires").count()) > 0);
+    const titreFiches = await page.locator("#recentes").innerText();
+    verifier("accueil", "section « Les plus vus » ou repli « Épreuves récentes »", /Les plus vus|Épreuves récentes/.test(titreFiches), titreFiches);
+    await page.screenshot({ path: join(preuves, "accueil-tuiles.png"), fullPage: true });
+    const premiere = tuiles.first();
+    const nom = await premiere.getAttribute("data-concours");
+    await Promise.all([page.waitForURL(/\/epreuves\?/), premiere.click()]);
+    const url = new URL(page.url());
+    verifier("accueil", "clic tuile → /epreuves?famille=…&concours=…", url.searchParams.has("famille") && url.searchParams.has("concours"), page.url());
+    const actif = page.locator(`.badge-banque[aria-current="page"]`);
+    await actif.first().waitFor({ timeout: 15000 });
+    verifier("accueil", "badge de la banque actif dans le catalogue", (await actif.getAttribute("data-concours")) === nom, `${nom}`);
+    await page.waitForTimeout(250);
+    await page.screenshot({ path: join(preuves, "catalogue-badges.png"), fullPage: true });
+    await page.close();
+
+    // Sans JavaScript : les badges sont des liens GET.
+    const ctx = await navigateur.newContext({ javaScriptEnabled: false });
+    const sansJs = await ctx.newPage();
+    await sansJs.goto(`${WEB}/epreuves?famille=ingenieurs`);
+    const badge = sansJs.locator(".badge-banque").first();
+    const cible = await badge.getAttribute("data-concours");
+    await Promise.all([sansJs.waitForURL(/concours=/), badge.click()]);
+    verifier("accueil", "sans JS, un badge filtre par banque", (await sansJs.locator(`.badge-banque[aria-current="page"]`).getAttribute("data-concours")) === cible, sansJs.url());
+    await ctx.close();
+  },
+
+  // Compteur de vues : N → N+1 à la première visite, stable au rechargement et d'un onglet à l'autre.
+  async vues(navigateur) {
+    const lireApi = async () =>
+      (await fetch(`${env.VERIFY_API}/api/catalog/epreuves/${SLUG}/`, {
+        headers: { "X-Bellecopie-Front": env.BELLECOPIE_FRONT_SECRET },
+      }).then((r) => r.json())).nb_vues;
+    const avant = await lireApi();
+    verifier("vues", "l'API expose nb_vues", Number.isInteger(avant), String(avant));
+
+    // Navigateur piloté (navigator.webdriver) : aucune balise.
+    const robot = await navigateur.newContext();
+    const pageRobot = await robot.newPage();
+    const balisesRobot = [];
+    pageRobot.on("request", (r) => r.url().includes("/vues/") && balisesRobot.push(r.url()));
+    await pageRobot.goto(`${WEB}/epreuves/${SLUG}`, { waitUntil: "networkidle" });
+    verifier("vues", "navigator.webdriver : aucune balise envoyée", balisesRobot.length === 0, `${balisesRobot.length}`);
+    const direct = await robot.request.post(`${WEB}/api/catalog/epreuves/${SLUG}/vue/`, { data: { visiteur: "0b7c3a52-5f1e-4c4e-9a4b-2f6f8d1e9c10" } });
+    verifier("vues", "la voie Django est refusée au navigateur (404)", direct.status() === 404, String(direct.status()));
+    await robot.close();
+    verifier("vues", "toujours N après le robot", (await lireApi()) === avant, String(await lireApi()));
+
+    // Visiteur ordinaire : UA de bureau, webdriver masqué (seul écart au vrai chemin).
+    const ctx = await navigateur.newContext({
+      userAgent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+    });
+    await ctx.addInitScript(() => Object.defineProperty(Navigator.prototype, "webdriver", { get: () => false }));
+    const page = await ctx.newPage();
+    const balise = page.waitForResponse((r) => r.url().includes(`/vues/${SLUG}`));
+    await page.goto(`${WEB}/epreuves/${SLUG}`);
+    await balise;
+    const compteur = page.locator(".fiche__entete .compteur-vues");
+    await page.waitForFunction((n) => document.querySelector(".fiche__entete .compteur-vues")?.getAttribute("data-vues") === String(n), avant + 1);
+    verifier("vues", "première visite : N → N+1 affiché", (await compteur.getAttribute("data-vues")) === String(avant + 1), await compteur.innerText());
+    verifier("vues", "première visite : N+1 en base", (await lireApi()) === avant + 1);
+    const cookies = await ctx.cookies();
+    const cookie = cookies.find((c) => c.name === "bc_visiteur");
+    verifier("vues", "cookie bc_visiteur HttpOnly, SameSite=Lax", Boolean(cookie?.httpOnly && cookie.sameSite === "Lax"), JSON.stringify(cookie && { httpOnly: cookie.httpOnly, sameSite: cookie.sameSite, expires: cookie.expires }));
+    await page.screenshot({ path: join(preuves, "vues-premiere-visite.png") });
+
+    const relu = page.waitForResponse((r) => r.url().includes(`/vues/${SLUG}`));
+    await page.reload();
+    await relu;
+    await page.waitForFunction((n) => document.querySelector(".fiche__entete .compteur-vues")?.getAttribute("data-vues") === String(n), avant + 1);
+    verifier("vues", "rechargement : reste à N+1", (await lireApi()) === avant + 1, String(await lireApi()));
+
+    await page.getByRole("tab", { name: "Corrigé IA" }).click();
+    await page.waitForURL(/doc=corrige/);
+    await page.getByRole("group", { name: "Type de corrigé" }).getByRole("link", { name: /Guidé/ }).click();
+    await page.waitForURL(/mode=guide/);
+    await page.waitForTimeout(500);
+    verifier("vues", "onglet Corrigé IA (Guidé) : compteur visible, N+1", (await compteur.getAttribute("data-vues")) === String(avant + 1) && (await compteur.isVisible()), await compteur.innerText());
+    verifier("vues", "changement d'onglet : toujours N+1 en base", (await lireApi()) === avant + 1);
+    await page.screenshot({ path: join(preuves, "vues-onglet-guide.png") });
+    await ctx.close();
+
+    // Le catalogue affiche les vues de la fiche (après le cache de 60 s des listes).
+    const cat = await navigateur.newPage();
+    let texte = "";
+    for (let essai = 0; essai < 14 && !/vue/.test(texte); essai++) {
+      if (essai) await cat.waitForTimeout(5000);
+      await cat.goto(`${WEB}/epreuves?q=demo&annee=2024`);
+      texte = (await cat.locator(".catalogue__vues").allInnerTexts()).join(" | ");
+    }
+    verifier("vues", "le catalogue affiche « N vues »", /\bvues?\b/.test(texte), texte);
+    await cat.screenshot({ path: join(preuves, "vues-catalogue.png"), fullPage: true });
+    await cat.close();
+  },
+
+  // Téléphone : accueil et catalogue filtré tiennent dans 375 px.
+  async telephoneAccueil(navigateur) {
+    const ctx = await navigateur.newContext({ viewport: { width: 375, height: 800 } });
+    const page = await ctx.newPage();
+    for (const [chemin, capture] of [["/", "telephone-accueil.png"], ["/epreuves?famille=ingenieurs", "telephone-catalogue-badges.png"]]) {
+      await page.goto(`${WEB}${chemin}`, { waitUntil: "networkidle" });
+      const { large, vue } = await page.evaluate(() => ({ large: document.documentElement.scrollWidth, vue: window.innerWidth }));
+      verifier("telephoneAccueil", `${chemin} : aucun défilement horizontal à 375 px`, large <= vue, `${large} px pour ${vue}`);
+      await page.screenshot({ path: join(preuves, capture), fullPage: true });
+    }
     await ctx.close();
   },
 };

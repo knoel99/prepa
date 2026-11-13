@@ -26,9 +26,17 @@ const nextConfig: NextConfig = {
     return [
       // Tout sauf les figures SVG des corrigés : leur CSP est plus stricte, et Next
       // ne laisse pas une route remplacer un en-tête posé ici.
-      { source: "/((?!figures/corriges/).*)", headers: entetesSecurite() },
+      { source: "/((?!figures/corriges/|logos/).*)", headers: entetesSecurite() },
       {
         source: "/figures/corriges/:path*",
+        headers: entetesSecurite()
+          .filter((entete) => !entete.key.startsWith("Content-Security-Policy"))
+          .concat([{ key: "Content-Security-Policy", value: CSP_FIGURE }]),
+      },
+      // Logos des banques (`lib/logos.ts`) : fichiers téléchargés, servis en <img>.
+      // Même CSP sans script que les figures si on ouvre un SVG directement.
+      {
+        source: "/logos/:path*",
         headers: entetesSecurite()
           .filter((entete) => !entete.key.startsWith("Content-Security-Policy"))
           .concat([{ key: "Content-Security-Policy", value: CSP_FIGURE }]),

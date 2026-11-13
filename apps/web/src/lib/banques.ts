@@ -36,7 +36,9 @@ function cleBanque(concours: string): string {
 
 /** Casse affichée. X et X-ENS, quelle que soit la casse du segment, donnent « X-ENS ». */
 export function libelleBanque(concours: string): string {
-  return LIBELLES[cleBanque(concours)] ?? concours;
+  // `hasOwn` : « __proto__ » ou « constructor » ne sont pas des banques.
+  const cle = cleBanque(concours);
+  return Object.hasOwn(LIBELLES, cle) ? (LIBELLES[cle] ?? concours) : concours;
 }
 
 /** Comparaison des libellés déjà normalisés. */
@@ -109,7 +111,8 @@ export function libelleFamille(famille: Famille): string {
 
 /** Famille d'une banque stockée, quelle que soit sa graphie. */
 export function familleBanque(concours: string): Famille | undefined {
-  return FAMILLE_DE_BANQUE[libelleBanque(concours)];
+  const libelle = libelleBanque(concours);
+  return Object.hasOwn(FAMILLE_DE_BANQUE, libelle) ? FAMILLE_DE_BANQUE[libelle] : undefined;
 }
 
 /** Libellés des banques d'une famille, dans l'ordre d'affichage. */
