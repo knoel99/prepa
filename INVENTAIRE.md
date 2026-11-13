@@ -211,14 +211,23 @@ Génération : `bash scripts/generer_corriges_2026.sh` (LaTeX + PDF, schémas Ti
 
 ---
 
-## CCINP — filière MP
+## CCINP
 
-> Fichiers dans `_autres-banques/ccinp/` — sujets seuls, pas de rapports associés.
+> **Registre 2015–2025** (`src/bellecopie/corpus/banques_donnees/ccinp_<année>.py`, lot L2) :
+> 282 épreuves, dont 198 avec leur rapport de jury **propre à l'épreuve** (2 à 31 pages), relevés
+> sur les pages « Annales » de concours-commun-inp.fr (une par filière + épreuves communes).
+> Mêmes filières et matières que la liste 2026 ; le concours s'appelait CCP jusqu'en 2018, le
+> slug garde « ccinp ». « Anglais » : rapport commun à toutes les langues vivantes A.
 
-| Année | Matière   | Sujet | Rapport | Notes |
-|-------|-----------|-------|---------|-------|
-| 2023  | Maths 2   | 📝    | ❌      | |
-| 2024  | Maths 1   | 📝    | ❌      | Collecter rapport CCINP |
+| Session | Épreuves | Rapports | Notes |
+|---------|----------|----------|-------|
+| 2015–2017 | 26, 26, 24 | 22, 22, 20 | 2017 : Français-philosophie écarté (la page lie le sujet 2016) |
+| 2018 | 22 | 21 | TPC Physique, Chimie, Modélisation écartées (la page lie les sujets 2019) |
+| 2019 | 25 | 10 | rapports MP et PC seulement (+ Français) |
+| 2020 | 11 | 0 | TPC, TSI et épreuves communes seulement ; ni MP, PC, PSI, ni rapport |
+| 2021 | 26 | 0 | aucun rapport publié ; sujets sans en-tête de session en page 1 |
+| 2022 | 26 | 22 | |
+| 2023–2025 | 32/an | 27/an | TPC sans rapport |
 
 ---
 
