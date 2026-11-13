@@ -477,6 +477,31 @@ class UrlsOfficiellesTests(AvecFront, TestCase):
         self.assertEqual(r.status_code, 302)
         self.assertEqual(r["Location"], "https://exemple.test/sujet.pdf")
 
+    def test_drapeaux_suivent_l_url_du_registre(self):
+        """Drapeaux faux et URL vides en base : l'API dit vrai dès que le registre a l'URL."""
+        ExamContext.objects.filter(pk=self.ep.pk).update(has_sujet=False, has_rapport=False)
+        ligne = self.client.get("/api/catalog/epreuves/", {"matiere": "Maths A"}).json()
+        ligne = ligne["results"][0]
+        self.assertTrue(ligne["has_sujet"])
+        self.assertTrue(ligne["has_rapport"])
+        fiche = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2022/").json()
+        self.assertTrue(fiche["has_sujet"])
+        self.assertTrue(fiche["has_rapport"])
+
+    def test_drapeaux_faux_sans_url_ni_registre(self):
+        ExamContext.objects.create(
+            concours="Banque fictive",
+            filiere="MP",
+            matiere="Matière fictive",
+            annee=2026,
+            slug="banque-fictive_mp_matiere-fictive_2026",
+        )
+        r = self.client.get("/api/catalog/epreuves/banque-fictive_mp_matiere-fictive_2026/")
+        self.assertEqual(r.status_code, 200)
+        self.assertFalse(r.json()["has_sujet"])
+        self.assertFalse(r.json()["has_rapport"])
+        self.assertIsNone(r.json()["sujet_url"])
+
     def test_rapport_2026_redirige_vers_la_banque(self):
         ExamContext.objects.create(
             concours="X-ENS",

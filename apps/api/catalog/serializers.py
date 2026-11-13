@@ -87,6 +87,8 @@ class ExamContextListSerializer(serializers.ModelSerializer):
     copies_commentees = serializers.SerializerMethodField()
     sujet_url = serializers.SerializerMethodField()
     rapport_url = serializers.SerializerMethodField()
+    has_sujet = serializers.SerializerMethodField()
+    has_rapport = serializers.SerializerMethodField()
 
     class Meta:
         model = ExamContext
@@ -250,6 +252,17 @@ class ExamContextListSerializer(serializers.ModelSerializer):
 
     def get_rapport_url(self, obj: ExamContext) -> str | None:
         return self._url(obj, "rapport_url")
+
+    # Même source que `sujet_url` / `rapport_url` : drapeau stocké, sinon une URL résolue
+    # (stockée ou registre). Une fiche créée par la sync R2 sans URL en base garde ses
+    # drapeaux à faux alors que l'API sert l'URL du registre (docs/PIPELINE.md, Garde-fous).
+    @extend_schema_field(serializers.BooleanField())
+    def get_has_sujet(self, obj: ExamContext) -> bool:
+        return bool(obj.has_sujet or self._url(obj, "sujet_url"))
+
+    @extend_schema_field(serializers.BooleanField())
+    def get_has_rapport(self, obj: ExamContext) -> bool:
+        return bool(obj.has_rapport or self._url(obj, "rapport_url"))
 
 
 class ExamContextDetailSerializer(ExamContextListSerializer):

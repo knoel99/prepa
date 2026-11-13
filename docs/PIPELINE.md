@@ -161,7 +161,12 @@ Render n'envoie pas les fichiers.
   `ingest_documents --r2` envoie les blobs (même effet que
   `sync_docs_to_r2 --canonique`) et n'écrit toujours pas en base.
 - Les drapeaux `has_sujet` / `has_rapport` reflètent la présence d'une URL dans le
-  manifeste, pas un fichier stocké. `has_sujet_markdown`, `has_rapport_markdown`
+  manifeste, pas un fichier stocké. L'API les calcule comme `sujet_url` / `rapport_url` :
+  drapeau stocké, sinon URL stockée, sinon URL du registre (`corpus/banques.py`, lue à
+  chaque requête). Une fiche dont les URL sont vides en base (créée par la sync R2) est
+  donc déjà servie avec les URL officielles : **on ne remplit pas ces colonnes après coup**.
+  Une URL stockée prime sur le registre et figerait une valeur qu'une correction ultérieure
+  de `banques.py` ne mettrait plus à jour. `has_sujet_markdown`, `has_rapport_markdown`
   et les drapeaux PDF (`has_sujet_pdf`, `has_rapport_pdf`, `has_copie_markdown`,
   `has_copie_pdf`) reflètent le store (`annales/<slug>/…`, `copies/<slug>.*`).
   `has_corrige_brut` / `has_corrige_guide` reflètent la base (`GeneratedCopy.nature`) ;
