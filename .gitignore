@@ -264,6 +264,11 @@ __marimo__/
 /data/generated/graphiques/.thinking_cache.json
 # Archives de runs obsolètes (hors pipeline actif)
 /data/archive/
+# Store local des sujets inédits de l'ancienne surface « S'entraîner » (app `entrainement`,
+# retirée) : sorties générées, jamais versionnées.
+/data/inedits/
+# Roues téléchargées à la racine (`pip download`) : régénérables, jamais versionnées.
+/*.whl
 .env
 
 # apps/api (Django) — artefacts locaux régénérables
