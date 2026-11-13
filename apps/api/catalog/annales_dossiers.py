@@ -21,6 +21,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from bellecopie.corpus.index import slug as slug_canonique
+from catalog.alias_identite import libelles_canoniques
 from catalog.filieres import LIBELLES, decouper_liste
 
 # Jeton de dossier → libellé affiché. Stable : on n'invente pas un nom de banque.
@@ -105,6 +106,8 @@ def analyser_nom(nom: str) -> tuple[str, str, str, int, str] | None:
             # Libellés du registre (accents, casse : « Rédaction », « Physique-chimie 1 »)
             # pour la même épreuve ; la filière (simple ou liste) reste celle du dossier.
             concours, matiere = officiels
+    # Même alias que la synchro R2 : un dossier `hec_ecg_…_2025` nourrit la fiche BCE.
+    concours, filiere, matiere = libelles_canoniques(concours, filiere, matiere, annee)
     return concours, filiere, matiere, annee, slug_canonique(concours, filiere, matiere, annee)
 
 
