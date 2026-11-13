@@ -194,14 +194,22 @@ Génération : `bash scripts/generer_corriges_2026.sh` (LaTeX + PDF, schémas Ti
 
 ## Mines-Ponts
 
-> Les rapports disponibles (`_autres-banques/mines-ponts/`) couvrent toutes les épreuves
-> de l'année en un seul document ; les sujets par épreuve sont à collecter séparément.
+> **Registre 2015–2025** (`src/bellecopie/corpus/banques_donnees/mines_<année>.py`, lot L2) :
+> 21 épreuves par session jusqu'en 2022, 27 à partir de 2023 (filière MPI), mêmes filières
+> et matières que la liste 2026. La banque ne publie ces sessions qu'en **archive `.zip`
+> annuelle** (concoursminesponts.fr/annales/) : chaque sujet est un membre de l'archive
+> (`…/2024.zip#2024/Maths/Maths-MP-1.pdf`), extrait par `bellecopie corpus`. Le rapport
+> écrit est un **document commun** à toutes les épreuves (110 à 149 pages, au-delà des 100
+> pages de l'API PDF), publié sur concoursminesponts.fr/archives/ **de 2021 à 2025 seulement**.
 
-| Année | Rapport global | Notes |
-|-------|----------------|-------|
-| 2023  | 📄             | `2023_Rapport-Final-Ecrit.pdf` |
-| 2024  | 📄             | `2024_Rapport-Final-Ecrit.pdf` |
-| 2025  | 📄             | `2025_Rapport-Ecrit.pdf` |
+| Année | Sujets | Rapport commun | Notes |
+|-------|--------|----------------|-------|
+| 2015–2020 | ✅ 21/an | ❌ absent | pas de rapport écrit publié sur le site de la banque |
+| 2021  | ✅ 21  | ✅ 110 p.      | `Rapport-Final-Ecrit-2021.pdf` |
+| 2022  | ✅ 21  | ✅ 120 p.      | `Rapport-Final-Ecrit-2022.pdf` |
+| 2023  | ✅ 27  | ✅ 149 p.      | `2023_Rapport-Final-Ecrit.pdf` ; SI MP : énoncé sans bandeau « A2023 » |
+| 2024  | ✅ 27  | ✅ 140 p.      | `Rapport-Final-Ecrit-2024.pdf` |
+| 2025  | ✅ 27  | ✅ 119 p.      | `Rapport-Ecrit-2025-VF.pdf` |
 
 ---
 

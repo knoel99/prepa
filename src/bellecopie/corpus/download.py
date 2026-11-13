@@ -8,8 +8,10 @@ sauf --force.
 from __future__ import annotations
 
 import argparse
+import functools
 import io
 import shutil
+import urllib.parse
 import urllib.request
 import zipfile
 
@@ -22,27 +24,54 @@ _USER_AGENT = "Mozilla/5.0 (compatible; bellecopie-corpus/1.0)"
 _TIMEOUT_S = 30
 
 
-def _telecharger(url: str, dest) -> None:
-    """Télécharge `url` vers `dest` (timeout, User-Agent, relance sur erreur transitoire).
-
-    Une URL de la forme `…/archive.zip#chemin/interne.pdf` télécharge l'archive et en
-    extrait le seul membre voulu : le Concours Mines-Ponts ne publie les sujets de
-    sciences industrielles qu'en `.zip` (l'énoncé y voisine avec le document réponse).
-    """
-    url, _, membre = url.partition("#")
+def _lire(url: str) -> bytes:
+    """Corps d'une réponse HTTP (timeout, User-Agent, relance sur erreur transitoire)."""
+    contenu: list[bytes] = []
 
     def _essai() -> None:
         req = urllib.request.Request(url, headers={"User-Agent": _USER_AGENT})
         with urllib.request.urlopen(req, timeout=_TIMEOUT_S) as reponse:
-            if not membre:
-                with dest.open("wb") as f:
-                    shutil.copyfileobj(reponse, f)
-                return
-            # ponytail : archive lue en mémoire — les zips du corpus font < 10 Mo.
-            with zipfile.ZipFile(io.BytesIO(reponse.read())) as archive:
-                dest.write_bytes(archive.read(membre))
+            contenu.append(reponse.read())
 
     relancer_api(_essai, nom="corpus")
+    return contenu[-1]
+
+
+@functools.lru_cache(maxsize=1)
+def _archive(url: str) -> bytes:
+    """Archive gardée en mémoire le temps de ses membres : le manifeste liste à la suite
+    les sujets d'une même archive annuelle Mines-Ponts (jusqu'à 80 Mo), qu'on ne veut
+    télécharger qu'une fois."""
+    return _lire(url)
+
+
+def _telecharger(url: str, dest) -> None:
+    """Télécharge `url` vers `dest`.
+
+    Une URL de la forme `…/archive.zip#chemin/interne.pdf` télécharge l'archive et en
+    extrait le seul membre voulu : le Concours Mines-Ponts ne publie ses annales qu'en
+    `.zip` (sujets antérieurs à 2026 ; sciences industrielles, où l'énoncé voisine avec
+    le document réponse). Le chemin du membre est percent-encodé (espaces, accents) ;
+    `a.zip#b.zip#c.pdf` descend dans une archive imbriquée (Mines-Ponts SI 2019).
+    """
+    url, *membres = url.split("#")
+    if not membres:
+
+        def _essai() -> None:
+            req = urllib.request.Request(url, headers={"User-Agent": _USER_AGENT})
+            with (
+                urllib.request.urlopen(req, timeout=_TIMEOUT_S) as reponse,
+                dest.open("wb") as f,
+            ):
+                shutil.copyfileobj(reponse, f)
+
+        relancer_api(_essai, nom="corpus")
+        return
+    data = _archive(url)
+    for membre in membres:
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            data = archive.read(urllib.parse.unquote(membre))
+    dest.write_bytes(data)
 
 
 def main(argv: list[str] | None = None) -> int:

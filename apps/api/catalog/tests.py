@@ -750,6 +750,33 @@ class AnnalesDossiersTests(SimpleTestCase):
             self.assertTrue(lignes[0].has_sujet)
             self.assertTrue(lignes[0].has_rapport)
 
+    def test_epreuve_commune_une_ligne_par_filiere(self):
+        """Dossier d'épreuve commune (filière composée du registre) : une fiche par filière,
+        jamais de fiche composite ; un dossier par filière déjà présent s'y cumule."""
+        from catalog.annales_dossiers import planifier
+
+        with tempfile.TemporaryDirectory() as tmp:
+            racine = Path(tmp)
+            commune = racine / "mines-ponts_mp-pc-psi_informatique-commune_2024"
+            propre = racine / "mines-ponts_pc_informatique-commune_2024"
+            commune.mkdir()
+            propre.mkdir()
+            (commune / "sujet.pdf").write_bytes(b"")
+            (propre / "rapport.pdf").write_bytes(b"")
+            lignes, _ = planifier(racine)
+            self.assertEqual(
+                [(ligne.slug, ligne.filiere) for ligne in lignes],
+                [
+                    ("mines-ponts_mp_informatique-commune_2024", "MP"),
+                    ("mines-ponts_pc_informatique-commune_2024", "PC"),
+                    ("mines-ponts_psi_informatique-commune_2024", "PSI"),
+                ],
+            )
+            pc = lignes[1]
+            self.assertTrue(pc.has_sujet and pc.has_rapport)
+            self.assertEqual(len(pc.dossiers), 2)
+            self.assertFalse(lignes[0].has_rapport)
+
 
 class IngestAnnalesDossiersTests(AvecFront, TestCase):
     def _poser(self, racine: Path) -> None:
