@@ -11,6 +11,36 @@ export const REDIRECTIONS_RETRAITS = [
   { source: "/compte/depots/:chemin*", destination: "/compte" },
 ] as const;
 
+/**
+ * Fiches renommées : ancien slug → nouveau slug. Les 9 épreuves « HEC » 2025 sont des
+ * épreuves de la banque BCE ; l'école conceptrice entre dans la matière
+ * (`docs/PLAN-BANQUES.md` § 2.2). Le management (HEC Paris) relève de la voie ECT.
+ * Même table que `ALIAS_IDENTITE` côté API (`apps/api/catalog/alias_identite.py`).
+ */
+export const SLUGS_RENOMMES: Readonly<Record<string, string>> = {
+  "hec_ecg_maths-approfondies_2025": "bce_ecg_maths-approfondies-essec-hec_2025",
+  "hec_ecg_maths-2-approfondies_2025": "bce_ecg_maths-2-approfondies-escp-hec_2025",
+  "hec_ecg_maths-appliquees_2025": "bce_ecg_maths-appliquees-essec-hec_2025",
+  "hec_ecg_maths-2-appliquees_2025": "bce_ecg_maths-2-appliquees-essec_2025",
+  "hec_ecg_culture-generale_2025": "bce_ecg_culture-generale-emlyon-hec_2025",
+  hec_ecg_esh_2025: "bce_ecg_esh-essec-hec_2025",
+  hec_ecg_hggmc_2025: "bce_ecg_hggmc-essec_2025",
+  "hec_ecg_synthese-de-textes_2025": "bce_ecg_synthese-de-textes-escp-hec_2025",
+  hec_ecg_management_2025: "bce_ect_management-hec_2025",
+};
+
 export function redirectionsRetraits() {
   return REDIRECTIONS_RETRAITS.map((r) => ({ ...r, permanent: true as const }));
+}
+
+/** 308 de chaque ancienne fiche (et de ses sous-chemins) vers la nouvelle ; la requête suit. */
+export function redirectionsSlugs() {
+  return Object.entries(SLUGS_RENOMMES).flatMap(([ancien, nouveau]) => [
+    { source: `/epreuves/${ancien}`, destination: `/epreuves/${nouveau}`, permanent: true as const },
+    {
+      source: `/epreuves/${ancien}/:chemin*`,
+      destination: `/epreuves/${nouveau}/:chemin*`,
+      permanent: true as const,
+    },
+  ]);
 }

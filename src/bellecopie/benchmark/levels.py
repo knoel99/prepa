@@ -20,6 +20,7 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 
 from .. import corpus
+from ..corpus.banques import lien_seulement
 from ..generation import ExamContext, documents_programmes, produce_copy
 from ..llm import Document
 
@@ -81,6 +82,13 @@ def composer(niveau: str, concours: str, filiere: str, matiere: str, annee: int)
     """Compose le plan d'injection pour un niveau et une épreuve cible."""
     if niveau not in LEVELS:
         raise ValueError(f"niveau inconnu : {niveau!r} (attendu : {', '.join(LEVELS)})")
+    if lien_seulement(concours, filiere, matiere, annee):
+        # ECRICOME : le PDF d'annales contient le corrigé officiel, qui ne doit jamais
+        # atteindre le modèle. Découper d'abord (rôle `decoupeur-rapport`).
+        raise ValueError(
+            f"{concours} {filiere} {matiere} {annee} : banque « lien seulement », documents "
+            "non injectables tels quels (découper sujet et rapport, sans le corrigé officiel)"
+        )
 
     ce = corpus.chemins_epreuve(matiere, annee, concours, filiere)
     programmes = corpus.programme_pour_annee(annee, matiere, filiere)

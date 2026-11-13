@@ -131,7 +131,7 @@ def chemins_epreuve(
 ) -> ExamPaths:
     """Chemins (sujet, rapport) d'une épreuve donnée — existants ou non.
 
-    Hors X / X-ENS (Centrale, Mines-Ponts, CCINP, e3a, Banque PT, HEC…), la nomenclature
+    Hors X / X-ENS (Centrale, Mines-Ponts, CCINP, e3a, Banque PT, BCE…), la nomenclature
     X ne s'applique pas : les documents sont déposés par `corpus.banques` sous
     `annales/<slug>/{sujet,rapport}.pdf`. On n'importe pas `banques` ici (il importe
     `slug` d'ici) — le dossier se déduit du slug, qui est la seule convention partagée.
