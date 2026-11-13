@@ -174,21 +174,19 @@ Génération : `bash scripts/generer_corriges_2026.sh` (LaTeX + PDF, schémas Ti
 
 ## Centrale-Supélec
 
-### Filière MP — Mathématiques 1
+> **Registre 2017–2025** (`src/bellecopie/corpus/banques_donnees/centrale_<année>.py`, lot L2) :
+> 223 épreuves, mêmes filières et matières que la liste 2026, plus l'**Informatique commune**
+> MP-PC-PSI-TSI (jusqu'en 2022). Sujets relevés sur concours-centrale-supelec.fr/sujets-rapports,
+> page de garde contrôlée. Rapport de jury : **un document par filière** (55 à 162 pages, toutes
+> les épreuves de la filière) ; une épreuve commune reçoit celui de sa première filière.
+> « Anglais » désigne le recueil de toutes les langues (≈ 30 pages, l'anglais en tête).
 
-| Année | Sujet | Rapport | Notes |
-|-------|-------|---------|-------|
-| 2022  | ❌    | 📄      | Rapport dans `_autres-banques/centrale/` |
-| 2023  | ❌    | 📄      | Rapport dans `_autres-banques/centrale/` |
-| 2024  | ❌    | ❌      | À collecter |
-
-### Filière PC — Mathématiques 1
-
-| Année | Sujet | Rapport | Notes |
-|-------|-------|---------|-------|
-| 2022  | ❌    | 📄      | Rapport dans `_autres-banques/centrale/` |
-| 2023  | ❌    | ❌      | À collecter |
-| 2024  | ❌    | ❌      | À collecter |
+| Session | Épreuves | Rapports | Notes |
+|---------|----------|----------|-------|
+| 2015–2016 | ❌ | ❌ | absentes de la page de la banque |
+| 2017 | 9 (MP + communes) | MP seulement | onglets PC, PSI, TSI sans sujet ni rapport 2017 |
+| 2018–2022 | 26/an | MP, PC, PSI, TSI | 2020 : rapports courts (55 à 72 p.) |
+| 2023–2025 | 28/an | MP, MPI, PC, PSI, TSI | Maths 1/2 communes MP-MPI |
 
 ---
 
