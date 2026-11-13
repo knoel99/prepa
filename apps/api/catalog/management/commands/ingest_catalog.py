@@ -38,6 +38,7 @@ from pathlib import Path
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
+from catalog.alias_identite import libelles_canoniques
 from catalog.corpus_v1 import urls_officielles
 from catalog.corriges import figures_meta, reecrire_figures, slug_source
 from catalog.filieres import slugs_par_filiere
@@ -60,19 +61,24 @@ def _est_meta_corrige(path: Path) -> bool:
 
 
 def _epreuve(ep: dict) -> ExamContext:
-    """Upsert de l'épreuve (slug canonique recalculé, URL officielles du manifeste)."""
+    """Upsert de l'épreuve (slug canonique recalculé, URL officielles du manifeste).
+
+    L'identité passe par ``ALIAS_IDENTITE``, comme la synchro R2 : une méta « HEC » 2025
+    se rattache à la fiche BCE et ne recrée pas la fiche HEC supprimée (migration 0014).
+    """
     from bellecopie.corpus.index import slug as canonical_slug
 
-    slug = canonical_slug(ep["concours"], ep["filiere"], ep["matiere"], ep["annee"])
-    sujet_url, rapport_url = urls_officielles(
+    concours, filiere, matiere = libelles_canoniques(
         ep["concours"], ep["filiere"], ep["matiere"], ep["annee"]
     )
+    slug = canonical_slug(concours, filiere, matiere, ep["annee"])
+    sujet_url, rapport_url = urls_officielles(concours, filiere, matiere, ep["annee"])
     epreuve, _ = ExamContext.objects.update_or_create(
         slug=slug,
         defaults=dict(
-            concours=ep["concours"],
-            filiere=ep["filiere"],
-            matiere=ep["matiere"],
+            concours=concours,
+            filiere=filiere,
+            matiere=matiere,
             annee=ep["annee"],
             has_sujet=bool(sujet_url),
             has_rapport=bool(rapport_url),

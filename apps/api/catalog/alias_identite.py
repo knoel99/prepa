@@ -38,3 +38,21 @@ def identite_canonique(concours: str, filiere: str, matiere: str) -> tuple[str, 
 def est_source_alias(concours: str, filiere: str, matiere: str) -> bool:
     """Vrai si cette identité est une clé d'alias (ancienne fiche à ne plus créer)."""
     return (concours, filiere, matiere) in ALIAS_IDENTITE
+
+
+def libelles_canoniques(
+    concours: str, filiere: str, matiere: str, annee: int
+) -> tuple[str, str, str]:
+    """Libellés de la fiche canonique d'une épreuve lue en libellés (méta, dossier local).
+
+    Même table que la synchro R2 : une méta ou un dossier « HEC » 2025 nourrit la fiche
+    BCE, jamais une fiche HEC (supprimée par la migration 0014). Libellés officiels du
+    registre pour la cible, sinon ses segments. Inchangés hors alias.
+    """
+    from bellecopie.corpus.index import _slugify
+    from catalog.libelles_registre import libelles_officiels
+
+    cible = ALIAS_IDENTITE.get((_slugify(concours), _slugify(filiere), _slugify(matiere)))
+    if cible is None:
+        return concours, filiere, matiere
+    return libelles_officiels(*cible, int(annee)) or cible
