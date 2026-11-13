@@ -21,6 +21,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from bellecopie.corpus.index import slug as slug_canonique
+from catalog.filieres import LIBELLES, decouper_liste
 
 # Jeton de dossier → libellé affiché. Stable : on n'invente pas un nom de banque.
 LIBELLES_CONCOURS: dict[str, str] = {
@@ -115,33 +116,52 @@ def planifier(racine: Path) -> tuple[list[EpreuveDossier], list[str]]:
         if identite is None:
             ignores.append(nom)
             continue
-        concours, filiere, matiere, annee, slug_ep = identite
         has_sujet, has_rapport = _presence(enfant)
-        deja = par_slug.get(slug_ep)
-        if deja is None:
+        for concours, filiere, matiere, annee, slug_ep in _par_filiere(identite):
+            deja = par_slug.get(slug_ep)
+            if deja is None:
+                par_slug[slug_ep] = EpreuveDossier(
+                    dossiers=(nom,),
+                    concours=concours,
+                    filiere=filiere,
+                    matiere=matiere,
+                    annee=annee,
+                    slug=slug_ep,
+                    has_sujet=has_sujet,
+                    has_rapport=has_rapport,
+                )
+                continue
             par_slug[slug_ep] = EpreuveDossier(
-                dossiers=(nom,),
-                concours=concours,
-                filiere=filiere,
-                matiere=matiere,
-                annee=annee,
-                slug=slug_ep,
-                has_sujet=has_sujet,
-                has_rapport=has_rapport,
+                dossiers=tuple(sorted((*deja.dossiers, nom))),
+                concours=deja.concours,
+                filiere=deja.filiere,
+                matiere=deja.matiere,
+                annee=deja.annee,
+                slug=deja.slug,
+                has_sujet=deja.has_sujet or has_sujet,
+                has_rapport=deja.has_rapport or has_rapport,
             )
-            continue
-        par_slug[slug_ep] = EpreuveDossier(
-            dossiers=tuple(sorted((*deja.dossiers, nom))),
-            concours=deja.concours,
-            filiere=deja.filiere,
-            matiere=deja.matiere,
-            annee=deja.annee,
-            slug=deja.slug,
-            has_sujet=deja.has_sujet or has_sujet,
-            has_rapport=deja.has_rapport or has_rapport,
-        )
     lignes = [par_slug[cle] for cle in sorted(par_slug)]
     return lignes, ignores
+
+
+def _par_filiere(identite: tuple[str, str, str, int, str]) -> list[tuple[str, str, str, int, str]]:
+    """Une épreuve commune (``mines-ponts_mp-pc-psi_…``) donne une fiche par filière, comme
+    la synchro R2 et ``ingest_catalog --fiches-par-filiere`` : jamais de fiche composite."""
+    concours, filiere, matiere, annee, slug_ep = identite
+    liste = decouper_liste(filiere.lower())
+    if not liste:
+        return [identite]
+    return [
+        (
+            concours,
+            LIBELLES[f],
+            matiere,
+            annee,
+            slug_canonique(concours, LIBELLES[f], matiere, annee),
+        )
+        for f in liste
+    ]
 
 
 def _capitaliser(morceau: str) -> str:

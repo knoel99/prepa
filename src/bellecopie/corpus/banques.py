@@ -14,6 +14,8 @@ corrigés, pas la rediffusion.
 
 from __future__ import annotations
 
+import importlib
+import pkgutil
 from dataclasses import dataclass, replace
 
 from .index import slug
@@ -719,6 +721,22 @@ def _avec_rapport(epreuve: EpreuveExterne) -> EpreuveExterne:
     return replace(epreuve, rapport_url=url) if url and not epreuve.rapport_url else epreuve
 
 
+def _epreuves_des_fichiers() -> list[EpreuveExterne]:
+    """Épreuves des fichiers de données `banques_donnees/<banque>_<annee>.py`.
+
+    Seul point d'agrégation du paquet : chaque module public expose `EPREUVES` ; l'ordre
+    (nom de module) ne dépend ni de l'ordre d'ajout des fichiers ni du système de fichiers.
+    """
+    from . import banques_donnees
+
+    out: list[EpreuveExterne] = []
+    for module in sorted(pkgutil.iter_modules(banques_donnees.__path__), key=lambda m: m.name):
+        if not module.name.startswith("_"):
+            nom = f"{banques_donnees.__name__}.{module.name}"
+            out.extend(importlib.import_module(nom).EPREUVES)
+    return out
+
+
 # Toutes les épreuves de banques externes connues (union des sessions/banques). Les copies
 # 2026 ont été produites avant la parution des rapports : ce sont des copies IA « programme ».
 BANQUES_EXTERNES: list[EpreuveExterne] = [
@@ -738,6 +756,8 @@ BANQUES_EXTERNES: list[EpreuveExterne] = [
     ),
     *X_ENS_PSI_2026,
     *ENS_2026,
+    # Sessions décrites par fichier (annales 2015–2025…), cf. `banques_donnees/`.
+    *_epreuves_des_fichiers(),
 ]
 
 
