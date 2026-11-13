@@ -3,7 +3,11 @@
 Deux modes, le même ``update_or_create`` idempotent, aucun téléchargement :
 
 * sans ``--dir`` — manifeste Maths A (X / X-ENS, filière MP) et ses URL de banque.
-  C'est le mode du build Render et de ``make pipeline``. Il n'est pas modifié.
+  C'est le mode de ``make pipeline``. Il n'est pas modifié.
+* ``--registre`` (avec le manifeste, sans ``--dir``) — en plus, une fiche par épreuve du
+  registre (``corpus.banques``) et par filière, créée si elle manque, sans URL en base
+  (l'API les lit dans le registre) : ``catalog.fiches_registre``. C'est le mode du build
+  Render. Une fiche existante n'est pas touchée.
 * ``--dir`` — dossiers ``<concours>_<filiere>_<matiere>_<YYYY>`` d'une racine locale.
   ``has_sujet`` / ``has_rapport`` suivent les fichiers présents. Les URL déjà en
   base ne sont pas effacées. ``x-ens_mp_maths_<année>`` met à jour le slug
@@ -13,6 +17,7 @@ Deux modes, le même ``update_or_create`` idempotent, aucun téléchargement :
 
     python manage.py ingest_annales
     python manage.py ingest_annales --dry-run
+    python manage.py ingest_annales --registre
     python manage.py ingest_annales --dir data/sources/annales --dry-run
 """
 
@@ -43,6 +48,14 @@ class Command(BaseCommand):
             ),
         )
         parser.add_argument(
+            "--registre",
+            action="store_true",
+            help=(
+                "crée aussi la fiche manquante de chaque épreuve du registre "
+                "(une par filière, sans URL en base) ; incompatible avec --dir"
+            ),
+        )
+        parser.add_argument(
             "--dry-run",
             action="store_true",
             help="n'écrit rien ; affiche seulement le plan",
@@ -51,9 +64,34 @@ class Command(BaseCommand):
     def handle(self, *args, **options) -> None:
         racine: Path | None = options["dir"]
         if racine is not None:
+            if options["registre"]:
+                raise CommandError("--registre ne se combine pas avec --dir")
             self._ingerer_dossiers(racine, options["dry_run"])
             return
         self._ingerer_manifeste(options["dry_run"])
+        if options["registre"]:
+            self._ingerer_registre(options["dry_run"])
+
+    def _ingerer_registre(self, dry_run: bool) -> None:
+        from catalog.fiches_registre import creer_fiches_registre
+
+        bilan = creer_fiches_registre(dry_run=dry_run)
+        if dry_run:
+            for slug in bilan.creees:
+                self.stdout.write(f"  [dry] créer {slug}")
+            self.stdout.write(
+                self.style.SUCCESS(
+                    f"Registre (dry-run) : {len(bilan.creees)} fiche(s) à créer, "
+                    f"{bilan.existantes} déjà en base, sur {bilan.attendues}. Rien n'a été écrit."
+                )
+            )
+            return
+        self.stdout.write(
+            self.style.SUCCESS(
+                f"Registre : {len(bilan.creees)} fiche(s) créée(s), "
+                f"{bilan.existantes} déjà en base, sur {bilan.attendues}."
+            )
+        )
 
     def _ingerer_manifeste(self, dry_run: bool) -> None:
         from bellecopie import config

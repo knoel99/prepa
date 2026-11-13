@@ -14,23 +14,49 @@ def _url_manifest(chemin_relatif: str) -> str | None:
     return url or None
 
 
+_Urls = tuple[str | None, str | None]
+
+# Index du registre, construit une fois par liste (`BANQUES_EXTERNES` compte des milliers
+# d'épreuves : un parcours par fiche et par champ coûterait chaque page du catalogue).
+# La liste elle-même sert de clé : un test qui la remplace reconstruit l'index.
+_INDEX: tuple[object, dict[str, _Urls], dict[str, _Urls]] | None = None
+
+
+def _index_registre() -> tuple[dict[str, _Urls], dict[str, _Urls]]:
+    """``(slug exact → URL, slug par filière d'une épreuve commune → URL)``.
+
+    Première occurrence retenue, comme l'ancien parcours linéaire.
+    """
+    global _INDEX
+    registre = BANQUES_EXTERNES
+    if _INDEX is not None and _INDEX[0] is registre:
+        return _INDEX[1], _INDEX[2]
+    exacts: dict[str, _Urls] = {}
+    communes: dict[str, _Urls] = {}
+    for ep in registre:
+        urls = (ep.sujet_url, ep.rapport_url)
+        exacts.setdefault(canonical_slug(ep.concours, ep.filiere, ep.matiere, ep.annee), urls)
+        filieres = ep.filiere.split("-")
+        if len(filieres) > 1:
+            for f in filieres:
+                communes.setdefault(canonical_slug(ep.concours, f, ep.matiere, ep.annee), urls)
+    _INDEX = (registre, exacts, communes)
+    return exacts, communes
+
+
 def urls_epreuve(
     concours: str, filiere: str, matiere: str, annee: int
 ) -> tuple[str | None, str | None]:
     """Renvoie (url_sujet, url_rapport) officielles pour une épreuve, ou (None, None)."""
     sg = canonical_slug(concours, filiere, matiere, annee)
-    for ep in BANQUES_EXTERNES:
-        if canonical_slug(ep.concours, ep.filiere, ep.matiere, ep.annee) == sg:
-            return ep.sujet_url, ep.rapport_url
+    exacts, communes = _index_registre()
+    if sg in exacts:
+        return exacts[sg]
     # Épreuve commune (filière composée « MP-MPI-PC-PSI ») : en production, la fiche
     # composite est remplacée par une fiche par filière (`ingest_catalog
     # --fiches-par-filiere`). La fiche `…_mp_…` reprend les URL de l'épreuve commune.
-    for ep in BANQUES_EXTERNES:
-        filieres = ep.filiere.split("-")
-        if len(filieres) > 1 and any(
-            canonical_slug(ep.concours, f, ep.matiere, ep.annee) == sg for f in filieres
-        ):
-            return ep.sujet_url, ep.rapport_url
+    if sg in communes:
+        return communes[sg]
 
     if concours.upper() not in ("X-ENS", "X"):
         return None, None

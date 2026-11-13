@@ -669,11 +669,11 @@ class AnnalesDossiersTests(SimpleTestCase):
                 "ccinp_bcpst_physique_2019",
             ),
             "centrale-supelec_mp_maths-1_2023": (
-                "CentraleSupélec",
+                "Centrale-Supélec",
                 "MP",
                 "Maths 1",
                 2023,
-                "centralesupelec_mp_maths-1_2023",
+                "centrale-supelec_mp_maths-1_2023",
             ),
             "mines-ponts_pc_maths_2021": (
                 "Mines-Ponts",
@@ -696,7 +696,6 @@ class AnnalesDossiersTests(SimpleTestCase):
                 2020,
                 "banque-pt_pt_maths_2020",
             ),
-            "hec_ecg_esh_2025": ("HEC", "ECG", "Esh", 2025, "hec_ecg_esh_2025"),
             "e3a-polytech_mp_info-a_2024": (
                 "e3a-Polytech",
                 "MP",

@@ -241,10 +241,11 @@ class SyncCatalogTests(TestCase):
         self.assertEqual(ExamContext.objects.count(), 2)
 
     def test_hors_registre_garde_les_segments_de_cle(self):
+        # Le concours prend sa casse canonique (comme `x-ens` → X-ENS), le reste non.
         _commande({"annales/centrale-supelec/mp/maths-9/2026/sujet.pdf"}, set())
         creee = ExamContext.objects.get(slug="centrale-supelec_mp_maths-9_2026")
         self.assertEqual(
-            (creee.concours, creee.filiere, creee.matiere), ("centrale-supelec", "mp", "maths-9")
+            (creee.concours, creee.filiere, creee.matiere), ("Centrale-Supélec", "mp", "maths-9")
         )
 
     def test_libelles_en_slug_corriges_sans_toucher_au_saisi(self):

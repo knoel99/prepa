@@ -24,11 +24,13 @@ from bellecopie.corpus.index import slug as slug_canonique
 from catalog.filieres import LIBELLES, decouper_liste
 
 # Jeton de dossier → libellé affiché. Stable : on n'invente pas un nom de banque.
+# Le slug du libellé redonne le jeton (« Centrale-Supélec » → `centrale-supelec`) : sinon
+# la fiche prendrait un slug que le registre ne connaît pas, donc sans URL officielle.
 LIBELLES_CONCOURS: dict[str, str] = {
     "x-ens": "X-ENS",
     "x": "X",
     "ccinp": "CCINP",
-    "centrale-supelec": "CentraleSupélec",
+    "centrale-supelec": "Centrale-Supélec",
     "mines-ponts": "Mines-Ponts",
     "agro-veto": "Agro-Véto",
     "banque-pt": "Banque PT",
@@ -46,7 +48,7 @@ LIBELLES_CONCOURS: dict[str, str] = {
 _DOSSIER = re.compile(
     r"^(?P<concours>[a-z0-9]+(?:-[a-z0-9]+)*)"
     r"_(?P<filiere>[a-z0-9]+(?:-[a-z0-9]+)*)"
-    r"_(?P<matiere>[a-z0-9]+(?:-[a-z0-9]+)*)"
+    r"_(?P<matiere>[a-z0-9]+(?:-+[a-z0-9]+)*)"
     r"_(?P<annee>(?:19|20)\d{2})$"
 )
 _SUFFIXES_DOC = {".pdf", ".md", ".markdown"}
@@ -98,7 +100,26 @@ def analyser_nom(nom: str) -> tuple[str, str, str, int, str] | None:
         concours = libelle_concours(concours_j)
         filiere = filiere_j.upper()
         matiere = libelle_matiere(matiere_j)
+        officiels = _libelles_registre(concours_j, filiere_j, matiere_j, annee)
+        if officiels is not None:
+            # Libellés du registre (accents, casse : « Rédaction », « Physique-chimie 1 »)
+            # pour la même épreuve ; la filière (simple ou liste) reste celle du dossier.
+            concours, matiere = officiels
     return concours, filiere, matiere, annee, slug_canonique(concours, filiere, matiere, annee)
+
+
+def _libelles_registre(concours: str, filiere: str, matiere: str, annee: int):
+    """``(concours, matière)`` du registre pour cette identité de dossier, sinon ``None``.
+
+    Une liste de filières se cherche par sa première filière simple. Le slug des
+    libellés rendus redonne les jetons du dossier (``libelles_officiels`` le garantit).
+    """
+    from catalog.filieres import decouper_liste
+    from catalog.libelles_registre import libelles_officiels
+
+    simple = (decouper_liste(filiere) or (filiere,))[0]
+    officiels = libelles_officiels(concours, simple, matiere, annee)
+    return None if officiels is None else (officiels[0], officiels[2])
 
 
 def planifier(racine: Path) -> tuple[list[EpreuveDossier], list[str]]:

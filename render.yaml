@@ -29,9 +29,12 @@ services:
     runtime: python
     region: frankfurt
     plan: starter
-    # ingest_annales au build : catalogue V1 Maths A (URL officielles, pas de PDF).
+    # ingest_annales --registre au build : catalogue V1 Maths A (URL officielles, pas de
+    # PDF), puis une fiche par épreuve du registre (corpus/banques.py) et par filière,
+    # créée si elle manque, sans URL en base (l'API les lit dans le registre). Au build,
+    # après migrate et avant la synchro R2 du preDeploy, qui aligne leur présence.
     # Corrigés : pipeline hors-ligne (ingest_catalog). Pas de seed_demo.
-    buildCommand: "pip install -e '.[web]' && python apps/api/manage.py collectstatic --noinput && python apps/api/manage.py migrate && python apps/api/manage.py ingest_annales"
+    buildCommand: "pip install -e '.[web]' && python apps/api/manage.py collectstatic --noinput && python apps/api/manage.py migrate && python apps/api/manage.py ingest_annales --registre"
     # Ne rebuild pas l'API pour un commit web-only ou docs-only.
     buildFilter:
       paths:

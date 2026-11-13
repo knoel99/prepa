@@ -1,9 +1,9 @@
 """Casse canonique du concours.
 
 Les clés R2 portent le segment (`x-ens`, `x`). Le catalogue affiche le libellé
-(`X-ENS`, `X`). On ne réécrit que cette casse : un libellé dont le slug diffère
-du segment (`centrale-supelec` → `CentraleSupélec`) reste tel qu'il a été saisi,
-pour ne pas changer l'adresse de la fiche.
+(`X-ENS`, `X`, `Centrale-Supélec`). On ne réécrit que cette casse (et les accents) :
+un libellé dont le slug diffère du segment (« CentraleSupélec » saisi à la main, slug
+`centralesupelec`) reste tel qu'il a été saisi, pour ne pas changer l'adresse de la fiche.
 """
 
 from __future__ import annotations
