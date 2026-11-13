@@ -148,11 +148,12 @@ describe("traiterBalise", () => {
   it("robot, préchargement, autre site : pas de relais", async () => {
     const appels: { visiteur: string; ua: string }[] = [];
     const options = { relais: relaisFixe(1, appels), securise: false, limiteur: new Limiteur() };
-    for (const entetes of <Record<string, string>[]>[
+    const cas: Record<string, string>[] = [
       { "user-agent": "Googlebot/2.1" },
       { "next-router-prefetch": "1" },
       { "sec-fetch-site": "cross-site" },
-    ]) {
+    ];
+    for (const entetes of cas) {
       const reponse = await traiterBalise(requete(entetes), SLUG, options);
       assert.equal((await reponse.json()).comptee, false);
     }
