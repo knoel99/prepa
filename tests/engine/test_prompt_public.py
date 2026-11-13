@@ -370,3 +370,52 @@ def test_redactionnel_avec_rapport_reprend_la_fidelite():
     r = _ecg("ESH", rapport_url="https://banque/r.pdf")
     assert "<fidelite_au_rapport>" in r["prompts"]["guide"]
     assert "le rapport du jury de cette épreuve" in r["prompts"]["brut"]
+
+
+def _ecricome():
+    from bellecopie.corpus.banques import BANQUES_EXTERNES
+
+    return [e for e in BANQUES_EXTERNES if e.lien_seulement]
+
+
+@pytest.mark.parametrize("anterieur", [False, True])
+def test_ecricome_jamais_de_rapport_a_joindre_sans_avertissement(anterieur):
+    """ECRICOME (lien seulement) : le « rapport » du registre est le PDF d'annales, qui contient
+    le corrigé officiel. Aucune pièce ni aucun prompt ne propose de le joindre tel quel."""
+    epreuves = [e for e in _ecricome() if e.rapport_url]
+    assert epreuves
+    for e in epreuves:
+        r = prompt_public(
+            concours=e.concours,
+            filiere=e.filiere,
+            matiere=e.matiere,
+            annee=e.annee,
+            sujet_url=e.sujet_url,
+            rapport_url=None if anterieur else e.rapport_url,
+            rapport_anterieur_url=e.rapport_url if anterieur else None,
+        )
+        rapports = [d for d in r["documents"] if d["type"].startswith("rapport") and d["url"]]
+        assert len(rapports) == 1, e
+        assert "corrigé officiel" in rapports[0]["libelle"]
+        assert "Ne le joignez pas tel quel" in rapports[0]["note"]
+        assert "extrayez-en" in rapports[0]["note"]
+        for prompt in r["prompts"].values():
+            assert "extraites des annales officielles sans le corrigé officiel" in prompt
+            assert "Aucun corrigé officiel n'est joint" in prompt
+            assert "le rapport du jury de cette épreuve ;" not in prompt
+            assert "le rapport du jury de cette épreuve." not in prompt
+
+
+def test_rapport_ordinaire_inchange():
+    r = prompt_public(
+        concours="BCE",
+        filiere="ECG",
+        matiere="Maths approfondies (ESSEC-HEC)",
+        annee=2025,
+        sujet_url="https://banque/s.pdf",
+        rapport_url="https://banque/r.pdf",
+    )
+    rapport = r["documents"][1]
+    assert rapport["libelle"] == "Rapport du jury de l'épreuve (PDF)" and rapport["note"] == ""
+    assert "Aucun corrigé officiel" not in r["prompts"]["brut"]
+    assert "le rapport du jury de cette épreuve" in r["prompts"]["brut"]

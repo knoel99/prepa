@@ -124,6 +124,28 @@ class PromptVueTests(TestCase):
         self.assertEqual(rapport["type"], "rapport_anterieur")
         self.assertEqual(rapport["url"], "https://banque.example/rapport-2025.pdf")
 
+    def test_ecricome_rapport_avec_avertissement_corrige_officiel(self):
+        """ECRICOME (lien seulement) : le « rapport » du registre est le PDF d'annales, qui
+        contient le corrigé officiel. La pièce le dit ; le prompt n'annonce que les pages du
+        rapport, extraites sans le corrigé."""
+        ExamContext.objects.create(
+            slug="ecricome_ecg_maths-approfondies_2026",
+            concours="ECRICOME",
+            filiere="ECG",
+            matiere="Maths approfondies",
+            annee=2026,
+            has_sujet=True,
+        )
+        corps = self._get("ecricome_ecg_maths-approfondies_2026").json()
+        _, annales = urls_epreuve("ECRICOME", "ECG", "Maths approfondies", 2026)
+        rapport = corps["documents"][1]
+        self.assertEqual(rapport["url"], annales)
+        self.assertIn("corrigé officiel", rapport["libelle"])
+        self.assertIn("Ne le joignez pas tel quel", rapport["note"])
+        for prompt in corps["prompts"].values():
+            self.assertIn("sans le corrigé officiel", prompt)
+            self.assertIn("Aucun corrigé officiel n'est joint", prompt)
+
     def test_slug_inconnu(self):
         self.assertEqual(self._get("inconnue_mp_maths_2026").status_code, 404)
 

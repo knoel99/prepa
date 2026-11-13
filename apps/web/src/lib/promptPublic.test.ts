@@ -44,6 +44,21 @@ describe("onglet Prompt", () => {
     );
   });
 
+  it("garde l'avertissement d'une pièce liée à la copie (annales avec corrigé officiel)", () => {
+    const annales: DocumentPrompt = {
+      type: "rapport",
+      libelle: "Annales officielles (PDF : sujet, corrigé officiel, rapport du jury)",
+      url: "https://www.ecricome.org/a.pdf",
+      note: "Attention : ce PDF contient le corrigé officiel. Ne le joignez pas tel quel.",
+    };
+    assert.equal(
+      texteDocuments([annales], "https://exemple.fr"),
+      "- Annales officielles (PDF : sujet, corrigé officiel, rapport du jury) : " +
+        "https://www.ecricome.org/a.pdf (Attention : ce PDF contient le corrigé officiel. " +
+        "Ne le joignez pas tel quel.)",
+    );
+  });
+
   it("sépare les étapes numérotées des notes", () => {
     const { etapes, notes } = etapesProduction(["1. Copie IA.", "2. Relecture.", "Note finale."]);
     assert.deepEqual(etapes, ["Copie IA.", "Relecture."]);

@@ -51,6 +51,19 @@ DOCTRINE = Path(__file__).resolve().parents[3] / "docs" / "CORRIGES.md"
 
 AVERTISSEMENT = "*Corrigé rédigé par IA, non officiel. Signalez toute erreur.*"
 
+#: Pièce « rapport » d'une banque qui publie rapport et corrigé officiel dans un même PDF
+#: d'annales (ECRICOME) : l'utilisateur n'en joint que les pages du rapport.
+AVERTISSEMENT_CORRIGE_OFFICIEL = (
+    "Attention : ce PDF contient le corrigé officiel. Ne le joignez pas tel quel : extrayez-en "
+    "seulement les pages du rapport du jury (remarques des correcteurs), sans le corrigé ni le "
+    "barème, et joignez ces pages. Sinon, ne joignez aucun rapport."
+)
+#: Consigne au modèle quand le rapport vient de telles annales (sans point final).
+CONSIGNE_SANS_CORRIGE = (
+    "Aucun corrigé officiel n'est joint : si une page jointe en contient un, ne la lis pas et ne "
+    "t'en sers pas, rédige ton propre corrigé"
+)
+
 #: Section de la doctrine propre aux dissertations et synthèses.
 SECTION_REDACTION = "Épreuves rédactionnelles : dissertation et synthèse"
 
@@ -91,6 +104,9 @@ class Lien:
     libelle: str
     url: str | None
     note: str = ""
+    #: Le PDF lié contient le corrigé officiel (annales ECRICOME) : ne joindre que les pages
+    #: du rapport, extraites par l'utilisateur.
+    contient_corrige: bool = False
 
     def en_dict(self) -> dict:
         return {"type": self.type, "libelle": self.libelle, "url": self.url, "note": self.note}
@@ -336,14 +352,43 @@ def documents(
     sujet_url: str | None,
     rapport_url: str | None,
     rapport_anterieur_url: str | None = None,
+    rapport_avec_corrige: bool = False,
 ) -> list[Lien]:
-    """Pièces à joindre : sujet, rapport du jury (ou son absence), programmes officiels."""
+    """Pièces à joindre : sujet, rapport du jury (ou son absence), programmes officiels.
+
+    `rapport_avec_corrige` : le « rapport » lié est un PDF d'annales qui contient aussi le
+    corrigé officiel (ECRICOME, banque « lien seulement »). Le lien reste, pour que
+    l'utilisateur y prenne le rapport, mais la pièce dit de n'en joindre que les pages du
+    rapport, sans le corrigé : un corrigé officiel n'est jamais donné au modèle.
+    """
     notes = [] if sujet_url else ["Énoncé officiel à récupérer sur le site de la banque."]
     if (complet := _DOSSIER_ENTIER.get(genre_epreuve(matiere))) is not None:
         notes.append(complet)
     pieces = [Lien("sujet", "Sujet officiel (PDF)", sujet_url, " ".join(notes))]
-    if rapport_url:
+    if rapport_url and rapport_avec_corrige:
+        pieces.append(
+            Lien(
+                "rapport",
+                "Annales officielles de l'épreuve (PDF : sujet, corrigé officiel, rapport du jury)",
+                rapport_url,
+                AVERTISSEMENT_CORRIGE_OFFICIEL,
+                contient_corrige=True,
+            )
+        )
+    elif rapport_url:
         pieces.append(Lien("rapport", "Rapport du jury de l'épreuve (PDF)", rapport_url))
+    elif rapport_anterieur_url and rapport_avec_corrige:
+        pieces.append(
+            Lien(
+                "rapport_anterieur",
+                f"Annales officielles {annee - 1} de la même épreuve (PDF : sujet, corrigé "
+                "officiel, rapport du jury)",
+                rapport_anterieur_url,
+                "Le rapport de cette session n'est pas encore paru. "
+                + AVERTISSEMENT_CORRIGE_OFFICIEL,
+                contient_corrige=True,
+            )
+        )
     elif rapport_anterieur_url:
         pieces.append(
             Lien(
@@ -373,13 +418,22 @@ def _libelle_documents(pieces: list[Lien]) -> str:
     for p in pieces:
         if p.type == "sujet":
             noms.append("le sujet officiel (il fait foi)")
+        elif p.contient_corrige and p.url:
+            session = "de cette épreuve" if p.type == "rapport" else "de la session précédente"
+            noms.append(
+                f"les seules pages du rapport du jury {session}, extraites des annales "
+                "officielles sans le corrigé officiel"
+            )
         elif p.type == "rapport" and p.url:
             noms.append("le rapport du jury de cette épreuve")
         elif p.type == "rapport_anterieur" and p.url:
             noms.append(p.libelle.replace(" (PDF)", "").replace("Rapport", "le rapport", 1))
         elif p.type == "programme" and p.url:
             noms.append(p.libelle.replace("Programme officiel", "le programme officiel"))
-    return " ; ".join(noms) if noms else "le sujet officiel (il fait foi)"
+    libelle = " ; ".join(noms) if noms else "le sujet officiel (il fait foi)"
+    if any(p.contient_corrige and p.url for p in pieces):
+        libelle += f". {CONSIGNE_SANS_CORRIGE}"
+    return libelle
 
 
 def _regles(matiere: str, programmes_joints: list[str]) -> list[str]:
@@ -801,8 +855,18 @@ def prompt_public(
     rapport_url: str | None,
     rapport_anterieur_url: str | None = None,
     production: Production | None = None,
+    rapport_avec_corrige: bool | None = None,
 ) -> dict:
-    """Tout le contenu de l'onglet « Prompt » d'une fiche (voir le module)."""
+    """Tout le contenu de l'onglet « Prompt » d'une fiche (voir le module).
+
+    `rapport_avec_corrige` None : lu au registre (`corpus.banques.lien_seulement`). Une
+    banque « lien seulement » (ECRICOME) publie rapport et corrigé officiel dans un même
+    PDF d'annales : la pièce le dit, et le prompt n'annonce que les pages du rapport.
+    """
+    if rapport_avec_corrige is None:
+        from ..corpus.banques import lien_seulement
+
+        rapport_avec_corrige = lien_seulement(concours, filiere, matiere, annee)
     pieces = documents(
         filiere=filiere,
         matiere=matiere,
@@ -810,6 +874,7 @@ def prompt_public(
         sujet_url=sujet_url,
         rapport_url=rapport_url,
         rapport_anterieur_url=rapport_anterieur_url,
+        rapport_avec_corrige=rapport_avec_corrige,
     )
     prompts = construire_prompts(
         concours=concours, filiere=filiere, matiere=matiere, annee=annee, pieces=pieces

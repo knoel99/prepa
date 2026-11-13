@@ -51,11 +51,18 @@ export function urlAbsolueDocument(url: string, origine: string): string {
   return url.startsWith("/") ? `${origine.replace(/\/$/, "")}${url}` : url;
 }
 
-/** Liste des documents en texte simple, prête à copier. */
+/**
+ * Liste des documents en texte simple, prête à copier. La note suit le lien : pour des
+ * annales qui contiennent le corrigé officiel (ECRICOME), c'est l'avertissement de n'en
+ * joindre que les pages du rapport, qui ne doit pas se perdre à la copie.
+ */
 export function texteDocuments(documents: DocumentPrompt[], origine: string): string {
   return documents
     .map((doc) => {
-      if (doc.url) return `- ${doc.libelle} : ${urlAbsolueDocument(doc.url, origine)}`;
+      if (doc.url) {
+        const lien = `- ${doc.libelle} : ${urlAbsolueDocument(doc.url, origine)}`;
+        return doc.note ? `${lien} (${doc.note})` : lien;
+      }
       return `- ${doc.libelle} : ${doc.note || "non disponible"}`;
     })
     .join("\n");

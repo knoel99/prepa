@@ -79,6 +79,13 @@ corrigés, liste `figures` dans la méta.
   `corpus/manifest.py`, même résolution que le moteur : `corpus.millesime.selection`, partagée,
   avec les mêmes replis — chimie hors PC → physique-chimie du niveau, informatique → tronc
   commun, filière composée « MP-MPI » → programme MP, « Physique et SI » → physique et SII).
+  **Banque « lien seulement » (ECRICOME)** : le « rapport » du registre est le PDF d'annales,
+  qui contient aussi le corrigé officiel. Choix retenu : garder le lien (l'utilisateur y trouve
+  le rapport), libellé « Annales officielles … (PDF : sujet, corrigé officiel, rapport du
+  jury) » et avertissement explicite (n'en joindre que les pages du rapport, sans corrigé ni
+  barème, ou aucun rapport) ; le prompt n'annonce que « les seules pages du rapport du jury,
+  extraites des annales officielles sans le corrigé officiel » et dit au modèle d'ignorer tout
+  corrigé officiel joint par erreur. L'avertissement suit le lien dans « Copier la liste ».
   Filière ou matière hors table : pas de lien inventé, une note dit quoi joindre.
 - **Prompt brut / guidé** : dérivé, pas recopié. L'en-tête et les `<regles_de_redaction>` (et
   `<fidelite_au_rapport>` si un rapport est joint) sont lus dans `prompts/copy.py`. Les règles du
