@@ -137,6 +137,15 @@ class CreerCorrigesTests(TestCase):
         self.assertFalse(ExamContext.objects.filter(slug=COMMUNE).exists())
         tsi = ExamContext.objects.get(slug="ccinp_tsi_anglais_2026")
         self.assertEqual((tsi.concours, tsi.filiere, tsi.matiere), ("CCINP", "TSI", "Anglais"))
+        # Aucune URL ni drapeau figé en base : l'API lit le registre (PIPELINE, garde-fous).
+        self.assertEqual((tsi.sujet_url, tsi.rapport_url), ("", ""))
+        self.assertFalse(tsi.has_sujet or tsi.has_rapport)
+        from catalog.corpus_v1 import urls_officielles
+        from catalog.serializers import ExamContextListSerializer
+
+        sujet_officiel, _ = urls_officielles("CCINP", "TSI", "Anglais", 2026)
+        self.assertTrue(sujet_officiel)
+        self.assertEqual(ExamContextListSerializer(tsi).data["sujet_url"], sujet_officiel)
         for slug in attendues:
             lignes = GeneratedCopy.objects.filter(epreuve__slug=slug)
             self.assertEqual(lignes.count(), 2, slug)
