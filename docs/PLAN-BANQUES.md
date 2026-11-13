@@ -80,7 +80,7 @@ programme. Actions :
 | ~~P1~~ | **Concours ENS BCPST** — *fait pour 2026 (L1)* : maths, physique, chimie, biologie, sciences de la Terre | sujets sur ens.psl.eu et banques-ecoles.fr ; rapports 2026 non publiés |
 | P1 | **ENS Paris-Saclay PSI/PT** (SI, « Concours Saclay ») | PSI : SI (XSR) et Physique (XSR) repris en X-ENS PSI (L1) ; PT : pas d'annales sur le site de Saclay, les écrits PT relèvent de la Banque PT |
 | P1 | **Annales hors X avant 2026** (2015–2025) | sans elles, le niveau `annales` est vide hors X |
-| P2 | **Rapports 2026 encore absents** : Centrale-Supélec, CCINP TPC/TSI, G2E | à relever à leur parution |
+| P2 | **Rapports 2026 encore absents** : Centrale-Supélec (28 épreuves), CCINP TPC (5) et TSI (Physique-chimie, SI), G2E (6), ENS (10), X-ENS PSI (5), Génie civil ATS | veille du 2026-11-13 (chantier D) : aucun n'a paru ; détail daté par épreuve dans `docs/rapports-2026.tsv`. Centrale (un rapport par filière) et G2E (rapport global) publieront des rapports communs ; la TPC CCINP n'a jamais publié de rapport écrit. À relever à leur parution (G2E a déposé ses rapports 2024 et 2025 à la mi-novembre) |
 | P2 | **Agro-Véto voies B (licence) et C (BTS/BUT)**, concours ENV | écrits + rapports publiés |
 | P2 | **ENSAE / ENSAI** (voie ECG, voie économie) | pont avec les écoles de commerce |
 | P3 | **Post-bac** : Geipi Polytech, Puissance Alpha, Avenir, Advance | surtout des QCM, peu ou pas de rapport, programme = lycée |
