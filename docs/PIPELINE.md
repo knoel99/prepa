@@ -184,7 +184,7 @@ requête par fiche. Les URL du registre sont servies par un index construit une 
 (`corpus.urls._index_registre`), pas par un parcours du registre à chaque fiche.
 
 Sur une base vide, avec le registre de master au 2026-11-13 : 17 fiches du manifeste et
-1 183 du registre (1 184 attendues, Maths A 2026 en commun), soit 1 200 fiches.
+1 244 du registre (1 245 attendues, Maths A 2026 en commun ; BCE 50, ECRICOME 20), soit 1 261 fiches.
 
 ## Garde-fous
 
