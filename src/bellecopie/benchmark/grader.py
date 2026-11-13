@@ -270,11 +270,33 @@ _ANNONCE_MOTS = re.compile(r"^\s*\*?\(\s*\d[\d\s  ]*\s*mots\s*\)\*?\s*$", re.
 _LIBELLE_PROBLEMATIQUE = re.compile(r"^\s*\*\*Probl[ée]matique\*\*\s*:\s*", re.I)
 
 
-def _texte_compte(texte: str) -> str:
-    """Corps d'une copie Markdown à compter : sans titres, avertissement, séparateurs ni
-    annonce « (N mots) ». La ligne `**Problématique** : …` compte, sans son libellé (la
-    question initiale d'une synthèse compte, rapport BCE 2025)."""
-    gardees = []
+# Repères de décompte que le candidat pose dans sa copie (rapport BCE 2025 : « // » tous les
+# 50 mots, parfois suivi du cumul) : « // », « // (100) », ou un cumul seul « (50) ». Un cumul
+# seul n'est reconnu que s'il est un multiple de 50 inférieur à 1 000, pour ne pas effacer une
+# date ou un nombre du texte entre parenthèses (« (1872) », « (3) »).
+_REPERE_BARRES = re.compile(r"//(?:\s*\(\s*\d{1,4}\s*\))?")
+_REPERE_CUMUL = re.compile(r"(?<![\w(])\(\s*([1-9]\d{0,2})\s*\)(?![\w)])")
+_LIGNE_GRAS = re.compile(r"\*\*[^*]+\*\*")
+
+
+def _sans_reperes(ligne: str) -> str:
+    ligne = _REPERE_BARRES.sub(" ", ligne)
+    return _REPERE_CUMUL.sub(lambda m: " " if int(m.group(1)) % 50 == 0 else m.group(0), ligne)
+
+
+def _texte_compte(texte: str, gabarit: str = "synthese", resume: bool = False) -> str:
+    """Corps d'une copie Markdown à compter (docs/CORRIGES.md, « Décompte des mots »).
+
+    Toujours retirés : titres `#`, avertissement « rédigé par IA », séparateurs et annonce
+    « (N mots) ». Gabarit `synthese` : les repères de décompte (`//`, `// (100)`, `(50)`)
+    aussi. La ligne `**Problématique** : …` perd son libellé et sa question compte : c'est la
+    question initiale d'une synthèse, comptée par le jury (rapport BCE 2025). Résumé de texte
+    (`resume`) : il n'a pas de question initiale, la ligne `**Problématique**` est donc
+    retirée entière, ainsi que le titre éventuel, reconnu seulement comme première ligne du
+    corps entièrement en gras (`**Titre**` ; le sujet ECRICOME exclut le titre du décompte).
+    """
+    synthese = gabarit == "synthese"
+    gardees: list[str] = []
     for ligne in texte.splitlines():
         brute = ligne.strip()
         if brute.startswith("#") or _ANNONCE_MOTS.match(brute):
@@ -283,19 +305,27 @@ def _texte_compte(texte: str) -> str:
             continue
         if re.fullmatch(r"\*[^*].*\*", brute) and "rédigé par IA" in brute:
             continue
-        gardees.append(_LIBELLE_PROBLEMATIQUE.sub("", ligne))
+        if synthese and resume:
+            if _LIBELLE_PROBLEMATIQUE.match(brute):
+                continue
+            if brute and not any(g.strip() for g in gardees) and _LIGNE_GRAS.fullmatch(brute):
+                continue
+        ligne = _LIBELLE_PROBLEMATIQUE.sub("", ligne)
+        gardees.append(_sans_reperes(ligne) if synthese else ligne)
     return "\n".join(gardees)
 
 
-def compter_mots(texte: str, auteurs: tuple[str, ...] = ()) -> int:
-    """Nombre de mots d'une copie (Markdown accepté).
+def compter_mots(
+    texte: str, auteurs: tuple[str, ...] = (), gabarit: str = "synthese", resume: bool = False
+) -> int:
+    """Nombre de mots d'une copie (Markdown accepté), hors balisage (`_texte_compte`).
 
     Convention : un mot est une suite de lettres ou de chiffres ; un trait d'union ne coupe
-    pas (« peut-être » = 1) ; une apostrophe coupe (« l'homme » = 2). Le rapport BCE 2025 ne
-    fixe que la règle des auteurs : chaque nom de `auteurs` (« George Sand », « Marielle
-    Macé ») compte pour un mot, prénom compris ou non. Le reste est notre convention.
+    pas (« peut-être » = 1) ; une apostrophe coupe (« l'homme » = 2), comme le décompte des
+    jurys BCE et ECRICOME. Le rapport BCE 2025 fixe la règle des auteurs : chaque nom de
+    `auteurs` (« George Sand », « Marielle Macé ») compte pour un mot, prénom compris ou non.
     """
-    corps = _texte_compte(texte)
+    corps = _texte_compte(texte, gabarit, resume)
     for nom in sorted(auteurs, key=len, reverse=True):
         if nom.strip():
             corps = re.sub(rf"(?<!\w){re.escape(nom.strip())}(?!\w)", "Auteur", corps)

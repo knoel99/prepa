@@ -147,8 +147,33 @@ def test_compter_mots_ignore_le_balisage_du_corrige():
         "**Problématique** : la nature en crise ?\n\n"
         "Un deux trois.\n\n* * *\n\nQuatre cinq.\n\n*(9 mots)*\n"
     )
-    # « la nature en crise » (4) + 3 + 2 : la question initiale compte, pas son libellé.
+    # Synthèse : la question initiale compte, pas son libellé (4 + 3 + 2, rapport BCE 2025).
     assert grader.compter_mots(copie) == 9
+    assert grader.compter_mots(copie, gabarit="dissertation") == 9
+    # Résumé : pas de question initiale, la ligne entière est hors décompte (3 + 2).
+    assert grader.compter_mots(copie, resume=True) == 5
+
+
+def test_compter_mots_resume_titre_et_reperes():
+    copie = (
+        "# ECRICOME ECG — Résumé de texte 2026 · Corrigé brut\n\n"
+        "*Corrigé rédigé par IA, non officiel. Signalez toute erreur.*\n\n"
+        "**Problématique** : le mur ?\n\n"
+        "**Le mur, de l'enclos à l'œuvre**\n\n"
+        "Un deux // trois quatre // (50) cinq (100) six.\n\n"
+        "En 1782 (1872) il **peignit** le mur (3).\n\n*(14 mots)*\n"
+    )
+    # Titre en gras (1re ligne du corps) et repères hors décompte ; la date, le nombre (3)
+    # et le gras dans le texte comptent : 6 + 8.
+    assert grader.compter_mots(copie, resume=True) == 14
+    # Synthèse : le titre et la question initiale comptent, les repères non (2 + 8 + 14).
+    assert grader.compter_mots(copie) == 24
+    # Hors gabarit synthèse, les repères ne sont pas retirés : « (50) », « (100) » comptent.
+    assert grader.compter_mots(copie, gabarit="dissertation") == 26
+    # Un paragraphe en gras qui n'est pas la première ligne du corps compte.
+    assert grader.compter_mots("Un.\n\n**Deux trois.**\n", resume=True) == 3
+    # Apostrophe qui coupe, trait d'union qui ne coupe pas, comme le jury.
+    assert grader.compter_mots("L'aujourd'hui // peut-être") == 4
 
 
 @pytest.mark.parametrize(

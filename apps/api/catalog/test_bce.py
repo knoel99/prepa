@@ -2,7 +2,8 @@
 
 Les objets R2 `annales/hec/ecg/<matière>/2025/…` ne bougent pas : l'alias d'identité
 les rattache à la fiche BCE, la synchro vide la fiche HEC (la migration 0014 la
-supprime, `test_suppression_hec`) et son slug répond par la fiche BCE. Le front redirige l'ancienne adresse en 308 (`lib/redirections.ts`).
+supprime, `test_suppression_hec`) et son slug répond par la fiche BCE. Le front redirige
+l'ancienne adresse en 308 (`lib/redirections.ts`).
 """
 
 from __future__ import annotations

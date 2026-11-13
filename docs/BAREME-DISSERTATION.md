@@ -153,7 +153,8 @@ jury, bornée à 0 :
 « Par tranche de 10 mots » est lu comme une **tranche entamée** (331 mots : 1 point ; 341 :
 2 points) : le rapport ne tranche pas ce point. Le compte des mots (`compter_mots`) suit la
 règle publiée pour les auteurs ; pour le reste, notre convention : un trait d'union ne coupe
-pas, une apostrophe coupe (« l'homme » = 2 mots).
+pas, une apostrophe coupe (« l'homme » = 2 mots). Repères de décompte (`//`, `(50)`), ligne `**Problématique**`
+d'un résumé et titre d'un résumé : hors décompte (`docs/CORRIGES.md`, « Décompte des mots »).
 
 ---
 

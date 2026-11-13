@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib
 
+from discussions.models import DiscussionThread, ModificationHumaine
 from django.apps import apps as registre_apps
 from django.test import TestCase
 from django.utils import timezone
@@ -13,7 +14,6 @@ from catalog.fiches_registre import creer_fiches_registre
 from catalog.models import ExamContext, GeneratedCopy, VueEpreuve
 from catalog.test_bce import _alias_hec
 from catalog.test_sync_r2 import _commande
-from discussions.models import DiscussionThread, ModificationHumaine
 
 migration = importlib.import_module("catalog.migrations.0014_suppression_fiches_hec")
 ANCIENS = migration.ANCIENS_SLUGS_HEC

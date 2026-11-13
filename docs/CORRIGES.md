@@ -312,6 +312,29 @@ texte**, que le gabarit porte déjà.
 - Si le sujet ajoute une question de discussion ou d'argumentation après le résumé, elle est
   traitée à la suite du résumé, dans le brut comme dans le guidé (après la dernière partie).
 
+### Décompte des mots (synthèse et résumé)
+
+Le `*(N mots)*` du brut suit la convention de `benchmark.grader.compter_mots` (gabarit
+`synthese`), celle des jurys BCE et ECRICOME :
+
+- un mot est une suite de lettres ou de chiffres ; **l'apostrophe coupe** (« l'homme » = 2,
+  « aujourd'hui » = 2), le trait d'union ne coupe pas (« peut-être » = 1) ; un nombre ou une date
+  compte pour un mot ; chaque nom d'auteur du dossier compte pour un mot, prénom compris
+  (rapport BCE 2025) ;
+- toujours hors décompte : le titre `#` et l'avertissement, les séparateurs `* * *`, l'annonce
+  `*(N mots)*` et les **repères de décompte** que pose le candidat : `//`, `// (100)`, ou un
+  cumul seul `(50)` (multiple de 50 inférieur à 1 000, pour ne pas effacer une date entre
+  parenthèses) ;
+- **synthèse de textes** : la question de la ligne `**Problématique** : …` compte, sans son
+  libellé : c'est la question initiale, que le jury compte (rapport BCE 2025) ;
+- **résumé de texte** (`redaction.est_resume`) : il n'a pas de question initiale ; la ligne
+  `**Problématique**` est hors décompte, comme le **titre** éventuel, reconnu seulement s'il est
+  la première ligne du corps entièrement en gras (`**Le mur, de l'enclos à l'œuvre peinte**`) :
+  le sujet ECRICOME exclut le titre du compte.
+
+Les sept corrigés de synthèse et de résumé BCE/ECRICOME 2025–2026 annoncent exactement le nombre
+ainsi compté (noms d'auteurs fournis pour les synthèses).
+
 ### Méta et contrôle
 
 - La méta porte `"gabarit": "dissertation"` ou `"gabarit": "synthese"` (absent : gabarit à

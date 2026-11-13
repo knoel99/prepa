@@ -34,7 +34,7 @@ from .. import config
 from ..corpus.index import slug as slug_epreuve
 from ..generation import documents_programmes
 from ..llm import Document, get_provider
-from ..redaction import gabarit_corrige
+from ..redaction import est_resume, gabarit_corrige
 from . import grader
 from .grade_redaction import (
     POIDS_DISSERTATION,
@@ -286,14 +286,19 @@ def score_qualite(criteres: list[dict], poids: dict[str, int] = POIDS) -> float:
 
 
 def penalites_synthese(
-    copie: str, fautes: int, cible: int | None, auteurs: tuple[str, ...] = ()
+    copie: str,
+    fautes: int,
+    cible: int | None,
+    auteurs: tuple[str, ...] = (),
+    resume: bool = False,
 ) -> dict:
     """Pénalités chiffrées d'une synthèse (rapport BCE 2025), calculées sans juge.
 
     Longueur : seulement si `cible` (nombre de mots imposé) est donné. Orthographe : d'après
-    le nombre de fautes relevé par le juge.
+    le nombre de fautes relevé par le juge. `resume` : résumé de texte (sans question
+    initiale ni titre comptés, `grader._texte_compte`).
     """
-    mots = grader.compter_mots(copie, auteurs)
+    mots = grader.compter_mots(copie, auteurs, resume=resume)
     longueur = grader.penalite_longueur(mots, cible) if cible else 0
     orthographe = grader.penalite_orthographe(fautes)
     return {
@@ -428,13 +433,14 @@ def finaliser(
     copie_md: str | None = None,
     mots_cible: int | None = None,
     auteurs: tuple[str, ...] = (),
+    resume: bool = False,
 ) -> dict:
     """Arithmétique hors modèle : score qualité /20, et pour une synthèse les pénalités
     chiffrées et la note finale (note jury moins pénalités, bornée à 0)."""
     bilan: dict = {"score_qualite_20": score_qualite(verdict["criteres"], BAREMES[bareme])}
     if bareme == "synthese" and copie_md is not None:
         pen = penalites_synthese(
-            copie_md, int(verdict.get("fautes_orthographe") or 0), mots_cible, auteurs
+            copie_md, int(verdict.get("fautes_orthographe") or 0), mots_cible, auteurs, resume
         )
         bilan["penalites"] = pen
         note = float(verdict["note_jury"]["note_20"]) - pen["total"]
@@ -537,7 +543,14 @@ def main(argv: list[str] | None = None) -> int:
         args.copie.read_text(encoding="utf-8") if args.copie.suffix in (".md", ".txt") else None
     )
     try:
-        bilan = finaliser(verdict, bareme, copie_md, args.mots_cible, tuple(args.auteurs))
+        bilan = finaliser(
+            verdict,
+            bareme,
+            copie_md,
+            args.mots_cible,
+            tuple(args.auteurs),
+            resume=est_resume(args.matiere),
+        )
     except (ValueError, KeyError) as e:
         print(f"[erreur] verdict incomplet : {e}", file=sys.stderr)
         return 1
