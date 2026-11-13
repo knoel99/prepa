@@ -68,12 +68,17 @@ export type Extrait =
   | { ok: true; texte: string; titres: string[] }
   | { ok: false; sommaire: EntreeSommaire[] };
 
-/** Vrai si `autre` commence par `cle` sans couper un nombre (`2` prend `2a`, jamais `20`). */
+/**
+ * Vrai si `autre` commence par `cle` sans couper un nombre (`2` prend `2a`, jamais `20`),
+ * arabe ou romain : « Partie I » ne prend pas « Partie II » (corrigés de dissertation,
+ * docs/CORRIGES.md, `### Partie I — …`).
+ */
 function prolonge(autre: string, cle: string): boolean {
   if (autre.length <= cle.length || !autre.startsWith(cle)) return false;
   const finCle = cle.charAt(cle.length - 1);
   const suite = autre.charAt(cle.length);
-  return !(/[0-9]/.test(finCle) && /[0-9]/.test(suite));
+  if (/[0-9]/.test(finCle) && /[0-9]/.test(suite)) return false;
+  return !(/[ivx]/.test(finCle) && /[ivx]/.test(suite));
 }
 
 /**

@@ -174,45 +174,60 @@ Génération : `bash scripts/generer_corriges_2026.sh` (LaTeX + PDF, schémas Ti
 
 ## Centrale-Supélec
 
-### Filière MP — Mathématiques 1
+> **Registre 2017–2025** (`src/bellecopie/corpus/banques_donnees/centrale_<année>.py`, lot L2) :
+> 223 épreuves, mêmes filières et matières que la liste 2026, plus l'**Informatique commune**
+> MP-PC-PSI-TSI (jusqu'en 2022). Sujets relevés sur concours-centrale-supelec.fr/sujets-rapports,
+> page de garde contrôlée. Rapport de jury : **un document par filière** (55 à 162 pages, toutes
+> les épreuves de la filière) ; une épreuve commune reçoit celui de sa première filière.
+> « Anglais » désigne le recueil de toutes les langues (≈ 30 pages, l'anglais en tête).
 
-| Année | Sujet | Rapport | Notes |
-|-------|-------|---------|-------|
-| 2022  | ❌    | 📄      | Rapport dans `_autres-banques/centrale/` |
-| 2023  | ❌    | 📄      | Rapport dans `_autres-banques/centrale/` |
-| 2024  | ❌    | ❌      | À collecter |
-
-### Filière PC — Mathématiques 1
-
-| Année | Sujet | Rapport | Notes |
-|-------|-------|---------|-------|
-| 2022  | ❌    | 📄      | Rapport dans `_autres-banques/centrale/` |
-| 2023  | ❌    | ❌      | À collecter |
-| 2024  | ❌    | ❌      | À collecter |
+| Session | Épreuves | Rapports | Notes |
+|---------|----------|----------|-------|
+| 2015–2016 | ❌ | ❌ | absentes de la page de la banque |
+| 2017 | 9 (MP + communes) | MP seulement | onglets PC, PSI, TSI sans sujet ni rapport 2017 |
+| 2018–2022 | 26/an | MP, PC, PSI, TSI | 2020 : rapports courts (55 à 72 p.) |
+| 2023–2025 | 28/an | MP, MPI, PC, PSI, TSI | Maths 1/2 communes MP-MPI |
 
 ---
 
 ## Mines-Ponts
 
-> Les rapports disponibles (`_autres-banques/mines-ponts/`) couvrent toutes les épreuves
-> de l'année en un seul document ; les sujets par épreuve sont à collecter séparément.
+> **Registre 2015–2025** (`src/bellecopie/corpus/banques_donnees/mines_<année>.py`, lot L2) :
+> 21 épreuves par session jusqu'en 2022, 27 à partir de 2023 (filière MPI), mêmes filières
+> et matières que la liste 2026. La banque ne publie ces sessions qu'en **archive `.zip`
+> annuelle** (concoursminesponts.fr/annales/) : chaque sujet est un membre de l'archive
+> (`…/2024.zip#2024/Maths/Maths-MP-1.pdf`), extrait par `bellecopie corpus`. Le rapport
+> écrit est un **document commun** à toutes les épreuves (110 à 149 pages, au-delà des 100
+> pages de l'API PDF), publié sur concoursminesponts.fr/archives/ **de 2021 à 2025 seulement**.
 
-| Année | Rapport global | Notes |
-|-------|----------------|-------|
-| 2023  | 📄             | `2023_Rapport-Final-Ecrit.pdf` |
-| 2024  | 📄             | `2024_Rapport-Final-Ecrit.pdf` |
-| 2025  | 📄             | `2025_Rapport-Ecrit.pdf` |
+| Année | Sujets | Rapport commun | Notes |
+|-------|--------|----------------|-------|
+| 2015–2020 | ✅ 21/an | ❌ absent | pas de rapport écrit publié sur le site de la banque |
+| 2021  | ✅ 21  | ✅ 110 p.      | `Rapport-Final-Ecrit-2021.pdf` |
+| 2022  | ✅ 21  | ✅ 120 p.      | `Rapport-Final-Ecrit-2022.pdf` |
+| 2023  | ✅ 27  | ✅ 149 p.      | `2023_Rapport-Final-Ecrit.pdf` ; SI MP : énoncé sans bandeau « A2023 » |
+| 2024  | ✅ 27  | ✅ 140 p.      | `Rapport-Final-Ecrit-2024.pdf` |
+| 2025  | ✅ 27  | ✅ 119 p.      | `Rapport-Ecrit-2025-VF.pdf` |
 
 ---
 
-## CCINP — filière MP
+## CCINP
 
-> Fichiers dans `_autres-banques/ccinp/` — sujets seuls, pas de rapports associés.
+> **Registre 2015–2025** (`src/bellecopie/corpus/banques_donnees/ccinp_<année>.py`, lot L2) :
+> 282 épreuves, dont 198 avec leur rapport de jury **propre à l'épreuve** (2 à 31 pages), relevés
+> sur les pages « Annales » de concours-commun-inp.fr (une par filière + épreuves communes).
+> Mêmes filières et matières que la liste 2026 ; le concours s'appelait CCP jusqu'en 2018, le
+> slug garde « ccinp ». « Anglais » : rapport commun à toutes les langues vivantes A.
 
-| Année | Matière   | Sujet | Rapport | Notes |
-|-------|-----------|-------|---------|-------|
-| 2023  | Maths 2   | 📝    | ❌      | |
-| 2024  | Maths 1   | 📝    | ❌      | Collecter rapport CCINP |
+| Session | Épreuves | Rapports | Notes |
+|---------|----------|----------|-------|
+| 2015–2017 | 26, 26, 24 | 22, 22, 20 | 2017 : Français-philosophie écarté (la page lie le sujet 2016) |
+| 2018 | 22 | 21 | TPC Physique, Chimie, Modélisation écartées (la page lie les sujets 2019) |
+| 2019 | 25 | 10 | rapports MP et PC seulement (+ Français) |
+| 2020 | 11 | 0 | TPC, TSI et épreuves communes seulement ; ni MP, PC, PSI, ni rapport |
+| 2021 | 26 | 0 | aucun rapport publié ; sujets sans en-tête de session en page 1 |
+| 2022 | 26 | 22 | |
+| 2023–2025 | 32/an | 27/an | TPC sans rapport |
 
 ---
 

@@ -106,6 +106,217 @@ Règles :
   « questions » sont les étapes du travail (comprendre le sujet, problématiser, construire le plan,
   rédiger l'introduction…), chacune avec ses indications, puis le devoir complet en solution.
 
+## Épreuves rédactionnelles : dissertation et synthèse
+
+Dissertations (culture générale, ESH, HGGMC) et synthèses (note de synthèse, étude et synthèse
+de textes, contraction) n'ont pas de questions numérotées : le gabarit à questions ci-dessus ne
+s'applique pas. Les épreuves littéraires mixtes des écoles d'ingénieurs (français-philosophie,
+rédaction, langues) gardent la règle « épreuves littéraires » du gabarit à questions. La grille
+de notation est dans `docs/BAREME-DISSERTATION.md`.
+
+### Choix : un second gabarit de `corrige_guide`, pas une nouvelle nature
+
+Une épreuve rédactionnelle publie, comme les autres, un **brut** et un **guidé** :
+
+- le **brut** est la copie rédigée complète, celle d'un excellent candidat ;
+- le **guidé** est le plan commenté : analyse du sujet, problématique, plan détaillé,
+  références, pièges, avec indications repliées et solutions.
+
+Aucune nature n'est ajoutée à `GeneratedCopy.nature`. Le contrat de fichiers
+(`corrige-{brut,guide}_<slug>.md`, `corrige_<slug>.meta.json`), les clés R2
+(`corriges/<slug>/{brut,guide}.md`), `sync_catalog_from_r2.creer_corriges_absents`, l'ingestion,
+la bascule **Brut | Guidé**, l'export PDF et l'outil MCP `lire_corrige` servent tels quels. Une
+nature `corrige_plan` aurait demandé une migration, une clé R2, une troisième ligne par méta,
+un troisième mode d'onglet et de MCP, et un cas de plus partout où l'on suppose deux corrigés :
+plus de risque de régression, pour un contenu que le guidé sait déjà porter (indications
+repliées, `#### Solution`, encadrés).
+
+### Détection
+
+`bellecopie.redaction.genre_epreuve(matiere)` lit le libellé (ou le code) de la matière dans une
+table locale : code exact (`esh`, `hggmc`, `hgg`, `culture-generale`, `cg`, `synthese`,
+`note de synthese`, `management`) ou suite de mots (« culture générale », « économie,
+sociologie et histoire », « histoire, géographie et géopolitique », « géopolitique », « note de
+synthèse », « étude de synthèse », « synthèse de textes », « synthèse de documents »,
+« contraction de texte », « management », « sciences de gestion »).
+
+| Genre | Exemples | Gabarit du corrigé | Prompt public |
+|---|---|---|---|
+| `dissertation` | Culture générale, ESH, HGGMC | rédactionnel | sans numérotation |
+| `synthese` | Synthèse de textes, note de synthèse | rédactionnel (variante synthèse) | sans numérotation, dossier en entier |
+| `etude_de_cas` | Management et sciences de gestion | à questions (dossiers numérotés) | numérotation du sujet, annexes en entier |
+| aucun | tout le reste, dont français, philosophie, langues | à questions | inchangé |
+
+### Corrigé brut — copie rédigée
+
+1. **Une copie complète**, celle qu'un excellent candidat rendrait dans le temps imparti.
+   Dissertation : introduction (amorce, définition des termes, bornes du sujet, problématique,
+   annonce du plan), développement en deux ou trois parties, conclusion qui répond à la
+   problématique. Synthèse : une confrontation problématisée de tous les documents, en
+   paragraphes.
+2. **Ni titre ni numérotation apparente** dans le corps (pas de `##`, pas de « I. », « 1) ») :
+   le plan se lit dans l'annonce et les transitions. Une ligne `* * *` (ligne vide avant et
+   après) sépare l'introduction, les parties et la conclusion.
+3. Juste après l'avertissement, une ligne `**Problématique** : …` annonce la question à laquelle
+   répond la copie.
+4. **Références exactes** : auteur, titre et date justes. Aucune référence, aucune citation ni
+   aucune donnée inventée. Une citation entre guillemets est exacte mot pour mot ; sinon, on
+   paraphrase sans guillemets.
+5. **Exemples précis**, datés et localisés, et exploités : chaque exemple sert un argument,
+   aucun n'est seulement cité.
+6. **Respect des consignes** de l'épreuve : longueur, forme imposée. Synthèse : aucune
+   appréciation personnelle ni connaissance extérieure au dossier, chaque auteur nommé, nombre
+   de mots dans la limite et indiqué en dernière ligne, `*(N mots)*`.
+7. **Le dossier documentaire fait partie du sujet** quand il y en a un (textes d'une synthèse,
+   documents d'une dissertation d'HGGMC, annexes) : il est lu et exploité en entier. Dans une
+   dissertation, les documents aident le raisonnement sans en être l'objet : pas de paraphrase.
+8. Zéro bloc d'encadré pédagogique (`[!INDICATION]` etc.) dans le brut.
+
+### Corrigé guidé — gabarit dissertation
+
+```
+# <Concours> <Filière> — <Matière> <Année> · Corrigé guidé
+
+## Présentation du sujet
+   (nature de l'épreuve et consignes : durée, longueur, documents fournis ; place du sujet dans
+    le programme ou le thème de l'année ; difficulté ; gestion du temps)
+
+## Analyse du sujet
+> [!INDICATION]
+> Ce qu'il faut interroger dans l'énoncé (un mot, une forme, un présupposé).
+
+#### Solution
+   (chaque terme défini et discuté, bornes spatiales, temporelles et disciplinaires,
+    présupposés, sens de la forme du sujet, ce qui est hors sujet)
+
+## Problématique
+> [!INDICATION]
+> La tension à faire apparaître.
+
+#### Solution
+   (la problématique retenue, pourquoi elle met le sujet en tension, une variante acceptable)
+
+## Plan détaillé
+   (1 à 3 phrases : la logique du plan, et pourquoi ce plan plutôt qu'un plan chronologique
+    ou thématique)
+
+### Partie I — <idée directrice>
+> [!INDICATION]
+> Ce que la partie doit établir.
+
+#### Solution
+   - **I.1 — <sous-partie>** : argument ; références ; exemples.
+   - **I.2 — <sous-partie>** : …
+   - *Transition* : …
+
+### Partie II — <idée directrice>
+…
+
+## Références et exemples
+   (tableau : référence ou exemple, ce qu'il apporte, où il sert dans le plan)
+
+## Introduction et conclusion rédigées
+#### Solution
+   (facultatif : l'introduction et la conclusion complètes, telles qu'au brut)
+
+## Pièges à éviter
+> [!PIEGE]
+> Le hors-sujet, le plan ou la référence mal employée qui guette ce sujet.
+
+> [!JURY]
+> Ce que le jury attend ou sanctionne (seulement si c'est fondé).
+
+## Bilan
+   (méthode à retenir, notions et références à revoir, sujets voisins)
+```
+
+### Corrigé guidé — gabarit synthèse
+
+```
+# <Concours> <Filière> — <Matière> <Année> · Corrigé guidé
+
+## Présentation du sujet
+   (consignes : nombre de mots et tolérance, durée, nombre de documents ; enjeu commun du dossier)
+
+## Analyse du dossier
+### Document 1 — <auteur, titre, date>
+> [!INDICATION]
+> Ce qu'il faut repérer dans ce document.
+
+#### Solution
+   (thèse, mouvement de l'argumentation, notions-clés, ton et genre, contexte)
+
+### Document 2 — <auteur, titre, date>
+…
+
+## Problématique
+> [!INDICATION]
+> La question à laquelle les documents répondent différemment.
+
+#### Solution
+   (la problématique retenue et pourquoi elle couvre tout le dossier)
+
+## Plan détaillé
+   (tableau de confrontation : chaque question de la synthèse, la position de chaque auteur,
+    convergences et divergences)
+
+### Partie I — <question de la partie>
+> [!INDICATION]
+> Les documents à faire dialoguer ici.
+
+#### Solution
+   (ce que dit chaque auteur sur cette question, comment les rapprocher ou les opposer)
+
+### Partie II — <question de la partie>
+…
+
+## Pièges à éviter
+> [!PIEGE]
+> La juxtaposition, l'avis personnel, le contresens sur un auteur.
+
+## Bilan
+   (méthode de la synthèse, gestion du nombre de mots)
+```
+
+### Règles du guidé rédactionnel
+
+- **Deux ou trois parties** (`### Partie I — …`), chacune avec 1 à 3 indications graduées puis
+  sa `#### Solution`. Une indication **ne donne jamais la réponse** : elle oriente (un terme à
+  interroger, une tension, un auteur à convoquer), elle ne livre ni la problématique ni le plan.
+- Les sous-parties d'une solution sont des **puces en gras** (`- **I.1 — …**`), pas des titres :
+  un titre fermerait la solution repliée.
+- Le plan est **un plan possible**, pas un corrigé type : la présentation le dit, et la
+  problématique peut citer une variante.
+- **Références vérifiables uniquement** : auteur, titre et date exacts. Un auteur dont on n'est
+  pas sûr n'est pas cité. Une citation entre guillemets est exacte mot pour mot.
+- `[!PIEGE]` et `[!JURY]` suivent les règles du gabarit à questions : pas de fausse citation
+  du jury, qui s'appuie sur le rapport de la même épreuve (session courante ou antérieure).
+- **Synthèse** : aucune référence extérieure au dossier, ni dans le plan ni dans le brut ;
+  les sections « Références et exemples » et « Introduction et conclusion rédigées » n'y
+  figurent pas.
+
+### Méta et contrôle
+
+- La méta porte `"gabarit": "dissertation"` ou `"gabarit": "synthese"` (absent : gabarit à
+  questions) et `"questions": 0`. Zéro et non un : `questions` reste le nombre de questions
+  numérotées du sujet, et le contrôle du nombre de `#### Solution` n'a pas d'objet ici.
+- Synthèse : `"consignes": {"mots": 300, "tolerance": 0.1}` quand le sujet fixe une longueur.
+- `scripts/verifier_corriges.py` refuse : un gabarit inconnu ; `questions` différent de 0 ; une
+  matière rédactionnelle sans le bon `gabarit`, ou l'inverse ; un titre `##` (ou plus profond)
+  dans le brut ; une section obligatoire absente du guidé (`Présentation du sujet`, `Analyse du
+  sujet` ou `Analyse du dossier`, `Problématique`, `Plan détaillé`, `Bilan`, plus `Références et
+  exemples` pour une dissertation) ; moins de deux `### Partie` ; une synthèse sans `*(N mots)*`
+  ou hors de la tolérance de `consignes`. Il alerte au-delà de trois parties, sans ligne
+  `**Problématique**` dans le brut, et sans `[!PIEGE]` ni `[!JURY]` dans le guidé.
+
+### Fichiers à produire pour une épreuve rédactionnelle
+
+Les mêmes que pour toute épreuve (contrat de fichiers plus bas), en général sans figure :
+`corrige-brut_<slug>.md` (la copie rédigée), `corrige-guide_<slug>.md` (le plan commenté,
+gabarit dissertation ou synthèse), `revue_<slug>.md` (relecture de la copie IA source :
+contresens, hors-sujet, références fausses ou inventées, consignes non respectées) et
+`corrige_<slug>.meta.json` avec `gabarit` et `"questions": 0`.
+
 ## Format technique (commun aux deux)
 
 - **Markdown + maths KaTeX** : `$…$` en ligne, `$$…$$` en bloc. Environnements KaTeX uniquement
@@ -260,6 +471,8 @@ Parades, dans l'ordre de préférence :
 
 - **Modèle** : `GeneratedCopy.nature` ∈ {`copie`, `corrige_brut`, `corrige_guide`} (défaut `copie`),
   unicité `(epreuve, provider, nature)`. `avec_rapport_jury` reste un indicateur de provenance.
+  Une épreuve rédactionnelle n'ajoute aucune nature : son guidé suit le gabarit dissertation
+  ou synthèse (section « Épreuves rédactionnelles »), sous les mêmes fichiers et clés.
 - **Ingestion** : `ingest_catalog` lit aussi `data/generated/corriges/corrige_*.meta.json` et
   upsert deux lignes (`corrige_brut`, `corrige_guide`) avec `analyse` = contenu de `revue_<slug>.md`.
 - **R2** : `sync_docs_to_r2 --canonique` pousse `corriges/<slug>/brut.md`, `corriges/<slug>/guide.md`
