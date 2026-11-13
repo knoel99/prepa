@@ -16,6 +16,7 @@ _CONNUES: tuple[str, ...] = (
     "tsi",
     "ats",
     "ecg",
+    "ect",
     "mp",
     "pc",
     "pt",
@@ -34,6 +35,7 @@ LIBELLES: dict[str, str] = {
     "ats": "ATS",
     "bcpst": "BCPST",
     "ecg": "ECG",
+    "ect": "ECT",
 }
 
 

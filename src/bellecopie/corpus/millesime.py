@@ -83,7 +83,23 @@ _MATIERE_CODE = {
     "anglais": "",
     "allemand": "",
     "espagnol": "",
+    # ECG / ECT : épreuves de culture et d'expression sans BO. La culture générale a un
+    # thème annuel (« Juger » en 2025-2026), non déposé dans le corpus ; la synthèse et le
+    # résumé de texte n'ont pas de programme. Catalogue oui, injection non (liste vide).
+    "culture générale": "",
+    "culture generale": "",
+    "synthèse de textes": "",
+    "synthese de textes": "",
+    "étude et synthèse de textes": "",
+    "etude et synthese de textes": "",
+    "résumé de texte": "",
+    "resume de texte": "",
 }
+
+# Disciplines ECG / ECT dont le BO est un seul document « 1re et 2de années », déposé sous
+# le niveau de première année (`programme_ecg1_esh_2021`, `programme_ect1_management_2021`…) :
+# aucun fichier de seconde année n'est attendu.
+_DOCUMENT_DEUX_ANNEES = {"esh", "hggmc", "eco-droit", "management"}
 
 # Niveaux de programme (sup, spé) par filière — les fichiers sont nommés
 # `programme_<niveau>_<matiere>[_2021].pdf`. Une filière absente de cette table
@@ -195,6 +211,8 @@ def programme_pour_annee(annee: int, matiere: str = "maths", filiere: str = "MP"
             stacklevel=2,
         )
         return []
+    if code in _DOCUMENT_DEUX_ANNEES:
+        niveaux = niveaux[:1]
     year2021 = annee > config.MILLESIME_BASCULE
     programmes: list[Path] = []
     empreintes: set[str] = set()

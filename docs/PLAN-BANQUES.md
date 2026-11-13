@@ -35,7 +35,7 @@ elle demande une grille de notation propre et un format de corrigé différent (
   rapport à ce jour).
 - **145 épreuves externes** : Mines-Ponts (MP, MPI, PC, PSI), Centrale-Supélec (MP, MPI, PC,
   PSI, TSI), CCINP (MP, MPI, PC, PSI, TPC, TSI), e3a-Polytech (maths et physique-chimie
-  propres), Banque PT, ATS, G2E, Agro-Véto (BCPST, TB), plus 9 épreuves HEC 2025 (ECG).
+  propres), Banque PT, ATS, G2E, Agro-Véto (BCPST, TB). Écoles de commerce : voir § 2.2.
 - **ENS** (lot L1, 2026) : 5 épreuves propres (Maths C et Info fondamentale MP-MPI, Maths D MP,
   Physique C et Chimie B PC) et 5 du concours ENS BCPST (maths, physique, chimie, biologie,
   sciences de la Terre). Sujets seulement : aucun rapport écrit 2026 publié au 2026-11-12.
@@ -126,26 +126,45 @@ militaires (navale, air : CCMP ou CCINP), INSA (dossier), CASTing (dossier).
 | Post-bac | SESAME, ACCÈS, ECRICOME Bachelor | QCM, tests en ligne | non | faible |
 | Tests standardisés | TAGE MAGE, GMAT, Score IAE-Message | propriétaires, non publics | non | hors périmètre |
 
-### 2.2 Mise en conformité de l'existant
+### 2.2 Mise en conformité de l'existant — *fait (L3, 2026-11-13)*
 
-Les 9 épreuves « HEC » 2025 sont en réalité des épreuves de la **banque BCE** conçues par
-une ou plusieurs écoles (ex. maths approfondies « ESSEC / HEC », maths 2 appliquées
-« ESSEC »). Proposer :
+Les 9 épreuves « HEC » 2025 étaient des épreuves de la **banque BCE** conçues par une ou
+plusieurs écoles. Fait :
 
-- `concours = "BCE"` et l'école conceptrice dans l'intitulé (« Maths approfondies (ESSEC-HEC) »),
-  avec redirection 308 des anciens slugs `hec_ecg_…` (`lib/redirections.ts`) ;
-- compléter la liste BCE 2025 et 2026 : maths approfondies et appliquées de chaque école
-  conceptrice (emlyon, EDHEC, ESCP…), culture générale, ESH, HGGMC, synthèse, management, ECT.
+- `concours = "BCE"`, école conceptrice dans la matière (« Maths approfondies (ESSEC-HEC) ») ;
+  le management (HEC Paris) est une épreuve de la voie technologique : filière **ECT**. Les
+  anciens slugs `hec_ecg_…` redirigent en 308 (`apps/web/src/lib/redirections.ts`) et l'API
+  résout l'ancien slug par l'alias `ALIAS_IDENTITE` (`catalog/alias_identite.py`) : les objets
+  R2 `annales/hec/ecg/…` nourrissent la fiche BCE, l'ancienne fiche HEC reste en base, vidée
+  (même règle « 0 delete » que les alias X / X-ENS) ;
+- listes par fichier de données (`src/bellecopie/corpus/banques_donnees/`) :
+
+| Fichier | Épreuves | Sujets | Rapports | Absents au 2026-11-13 |
+|---|:-:|:-:|:-:|---|
+| `bce_2025.py` | 24 (15 ECG, 9 ECT, synthèse commune) | 24 | 23 | rapport Management (INSEEC) |
+| `bce_2026.py` | 24 | 24 | 21 | rapports HGGMC (ESCP), Économie-droit (SCBS), CG (Excelia) : non parus |
+| `ecricome_2025.py` | 9 (5 ECG, 3 ECT, CG commune) | 9 | 8 | sujet seul de CG (le lien pointe les annales, qui le contiennent), annales du résumé |
+| `ecricome_2026.py` | 9 | 9 | 9 | — |
+
+  ECRICOME est **lien seulement** (`EpreuveExterne.lien_seulement`) : rien n'est téléchargé
+  (`telechargements()` vide) et `benchmark.levels.composer` refuse ces épreuves. Le « rapport »
+  pointé est le PDF d'annales (sujet + corrigé officiel + barème + rapport) : la génération
+  (lot L3 maths, chantier suivant) doit d'abord en extraire sujet et rapport
+  (`decoupeur-rapport`), sans jamais injecter le corrigé officiel.
+- Langues ELVi (épreuves BCE 75/76, ECRICOME LV) : non reprises. Un sujet couvre plusieurs
+  langues et les rapports sont publiés langue par langue (lot L7).
 
 ### 2.3 Étapes
 
-1. **Programmes** : ajouter les programmes ECG (BO 2021 : maths approfondies, maths appliquées,
-   ESH, HGGMC, informatique) et ECT ; filières `ecg` et `ect` dans `millesime._FILIERE_NIVEAUX`
-   et `catalog/filieres.py` ; codes matière `esh`, `hggmc`, `management`, `eco-droit`. Culture
-   générale : le thème annuel sert de « programme » (texte du thème, pas un BO).
+1. **Programmes** — *fait* : programmes ECG / ECT 2021 sous `data/sources/programmes/`,
+   filières `ecg` et `ect` dans `millesime._FILIERE_NIVEAUX`, `catalog/filieres.py` et
+   `lib/filieres.ts`, codes matière `esh`, `hggmc`, `management`, `eco-droit` (BO « 1re et 2de
+   années » en un seul document, `_DOCUMENT_DEUX_ANNEES`). Culture générale, synthèse et
+   résumé de texte : aucun document injecté (liste vide assumée) tant que le texte du thème
+   annuel n'est pas déposé.
 2. **Maths ECG d'abord** (BCE + ECRICOME, 2015–2026) : même chaîne que les maths CPGE, grille
    `BAREME.md` réutilisable avec un calibrage sur les rapports BCE/ECRICOME.
-3. **ECRICOME** : nouvelle liste `ECRICOME_<année>` dans `banques.py`. Le PDF unique contient
+3. **ECRICOME** (listes 2025 et 2026 faites, lien seulement). Le PDF d'annales contient
    sujet, corrigé officiel et rapport ; il faut le **découper** (pages sujet / rapport) avant de
    l'injecter, et ne jamais injecter le corrigé officiel au modèle (sinon la copie n'est plus une
    production de l'IA-candidate). Mention de propriété ECRICOME : lien vers la banque uniquement,
@@ -190,7 +209,7 @@ Classés par adéquation au moteur, du plus prometteur au moins prometteur.
 | **L0** | Programmes CPGE manquants (§ 1.2), repli MP supprimé, régénération des copies touchées | — |
 | **L1** | X-ENS PSI, ENS (MP, PC, BCPST, Saclay PSI/PT), rapports 2026 restants — *sujets 2026 au registre le 2026-11-12 (15 épreuves) ; rapports ENS et X-ENS PSI à relever à leur parution* | L0 |
 | **L2** | Annales 2015–2025 des banques ingénieurs (Mines-Ponts, Centrale, CCINP d'abord), données par fichier | L0 |
-| **L3** | BCE + ECRICOME **maths** ECG/ECT 2015–2026, renommage HEC → BCE | programmes ECG |
+| **L3** | BCE + ECRICOME **maths** ECG/ECT 2015–2026, renommage HEC → BCE — *renommage et registres 2025-2026 faits (2026-11-13) ; corrigés maths et sessions 2015-2024 à suivre* | programmes ECG |
 | **L4** | Format « dissertation » (barème, corrigé, prompt public) puis ESH, HGGMC, CG, synthèse | L3 |
 | **L5** | Agrégation et CAPES (maths, physique-chimie) | L0, réutilise la chaîne maths |
 | **L6** | BEL, Concours général, puis haute fonction publique et IEP | L4 |
