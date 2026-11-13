@@ -90,3 +90,50 @@ corrigés, liste `figures` dans la méta.
 
 Le texte est agnostique (ni marque, ni nom de site, ni chemin ou outil interne) :
 `tests/engine/test_prompt_public.py` le vérifie.
+
+## Épreuves rédactionnelles : la variante sans numérotation
+
+Une dissertation ou une synthèse n'a pas de questions numérotées : le prompt « toutes les
+questions, dans la numérotation exacte du sujet » n'y a pas de sens, et les règles de rédaction
+du moteur (cas dégénérés, interversions, programmes MPSI et MP) non plus. La variante est
+choisie **automatiquement** d'après la matière, par `bellecopie.redaction.genre_epreuve`.
+
+**Règle de détection** (table locale, sans dépendre des codes matière de `corpus.millesime`) :
+le libellé est normalisé (minuscules, sans accents, ponctuation remplacée par une espace), puis
+cherché comme code exact, puis comme suite de mots entiers.
+
+| Genre | Codes exacts | Suites de mots | Variante du prompt |
+|---|---|---|---|
+| `dissertation` | `esh`, `hggmc`, `hgg`, `culture-generale`, `cg` | « culture générale », « économie, sociologie et histoire », « histoire, géographie et géopolitique », « géopolitique », « esh », « hggmc » | sans numérotation, gabarit dissertation |
+| `synthese` | `synthese`, `note de synthese` | « note de synthèse », « étude de synthèse », « synthèse de textes », « synthèse de documents », « contraction de texte » | sans numérotation, gabarit synthèse, dossier documentaire en entier |
+| `etude_de_cas` | `management` | « management », « sciences de gestion » | numérotation des dossiers gardée, annexes en entier |
+
+Hors table, et donc inchangés : français, philosophie, rédaction, composition française,
+humanités, langues (épreuves mixtes déjà couvertes par la règle « épreuves littéraires »),
+économie-droit (non encore lue). « Synthèse » seul, sans « de textes » ou « note de », n'est
+pas un motif : une matière de chimie peut le porter. `tests/engine/test_redaction.py` vérifie la
+table et que, sur tout le registre, seules les épreuves BCE rédactionnelles sont détectées.
+
+**Ce que change la variante** (`_prompts_redactionnels`, dérivée de la section « Épreuves
+rédactionnelles » de `docs/CORRIGES.md`) :
+
+- `<documents>` : le PDF du sujet fait foi pour l'intitulé, les consignes et les documents.
+  Pour une **synthèse**, le prompt dit que le dossier documentaire fait partie du sujet et
+  entre en entier, chaque document lu en totalité ; la pièce « sujet » de l'onglet le rappelle,
+  et la pièce « programme » dit qu'il n'y a rien d'autre à joindre. Culture générale : la pièce
+  « programme » demande le texte du thème de l'année, sans lien inventé.
+- **Brut** : `<copie_redigee>` (règles « Corrigé brut — copie rédigée ») à la place de
+  `<regles_de_redaction>` et `<corrige_brut>` ; tâche : une copie complète sans titre ni
+  numérotation apparente, ligne `**Problématique** : …` en tête ; pour une synthèse, sans avis
+  personnel, dans la limite de mots, nombre de mots en dernière ligne.
+- **Guidé** : la structure « gabarit dissertation » ou « gabarit synthèse » et les « Règles du
+  guidé rédactionnel » ; `<regles_de_redaction>` reprend les règles de la copie rédigée sur les
+  références, les exemples (dissertation seulement), les consignes et le dossier.
+- Vérification finale : références (auteur, titre, date) au lieu des calculs ; pour une
+  synthèse, attribution de chaque idée à son auteur et compte des mots.
+- `<format>` sans la règle « Formules aérées » ; conseils propres (joindre le PDF entier,
+  faire vérifier les références, lire le guidé dans l'ordre, plan possible et non unique).
+- `<fidelite_au_rapport>` et le bloc « rapport antérieur » sont inchangés.
+
+Une **étude de cas** garde le prompt à questions, avec la mention des annexes et des règles de
+rédaction sans les règles d'analyse (cas dégénérés, interversions, programmes MPSI et MP).

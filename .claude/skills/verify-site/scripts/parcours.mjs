@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Parcours utilisateur du site sur l'instance de lancer.sh, avec Playwright.
 // Usage : node .claude/skills/verify-site/scripts/parcours.mjs [fonctionnalité…]
-//   fonctionnalités : catalogue fiche figures redirections telephone (défaut : toutes)
+//   fonctionnalités : catalogue familles fiche figures redirections telephone (défaut : toutes)
 // Preuves : data/generated/verification/<horodatage>/ (captures + rapport.json).
 import { execSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -19,6 +19,12 @@ const env = Object.fromEntries(
 const WEB = env.VERIFY_WEB;
 const SLUG = "demo_mp_maths-a_2024";
 const FIGURE = `/figures/corriges/${SLUG}/q3-projection-orthogonale.svg`;
+// Fiche de commerce hors 2026, posée par le parcours `familles` (base de l'instance seule).
+const SLUG_COMMERCE = "bce_ecg_verification_2025";
+const FICHE_COMMERCE_PY =
+  "from catalog.models import ExamContext; " +
+  `ExamContext.objects.get_or_create(slug='${SLUG_COMMERCE}', ` +
+  "defaults=dict(concours='BCE', filiere='ECG', matiere='Vérification', annee=2025))";
 
 const { chromium } = createRequire(join(racine, "apps/web/package.json"))("playwright");
 const horodatage = new Date().toISOString().replace(/[:.]/g, "-");
@@ -63,6 +69,73 @@ const parcours = {
     verifier("catalogue", "avec JS, familles dépliées → fiches listées", ouvertes > 0, `${ouvertes} liens`);
     await avecJs.screenshot({ path: join(preuves, "catalogue-avec-js.png"), fullPage: true });
     await avecJs.close();
+  },
+
+  // Familles de concours (Ingénieurs / Commerce…) et année par défaut levée avec une famille.
+  async familles(navigateur) {
+    // La démo n'a pas de banque de commerce : une fiche BCE 2025 temporaire, dans la base
+    // de cette instance seulement (effacée par nettoyer.sh). Sans URL : rien n'est inventé.
+    execSync(
+      `"${join(racine, ".venv/bin/python")}" manage.py shell -c "${FICHE_COMMERCE_PY}"`,
+      { cwd: join(racine, "apps/api"), env: { ...process.env, ...env }, stdio: "pipe" },
+    );
+    // Les facettes sont mises en cache 60 s par Next : attendre que Commerce apparaisse.
+    const ctx = await navigateur.newContext({ javaScriptEnabled: false });
+    const page = await ctx.newPage();
+    const nav = page.getByRole("navigation", { name: "Famille de concours" });
+    const commerce = nav.getByRole("link", { name: "Commerce" });
+    for (let essai = 0; essai < 20; essai += 1) {
+      await page.goto(`${WEB}/epreuves`);
+      if (await commerce.count()) break;
+      await page.waitForTimeout(5000);
+    }
+    const anneeDefaut = await page.locator(`a[href="/epreuves/${SLUG_COMMERCE}"]`).count();
+    verifier("familles", "sans famille, la liste reste en 2026 (la fiche 2025 n'y est pas)", anneeDefaut === 0, `${anneeDefaut} lien`);
+    verifier("familles", "Ingénieurs et Commerce sont proposés", (await nav.getByRole("link").count()) === 3 && (await commerce.count()) === 1, await nav.innerText());
+    verifier("familles", "Enseignement, sans épreuve, est masqué", (await nav.getByRole("link", { name: "Enseignement" }).count()) === 0);
+    await Promise.all([page.waitForURL(/famille=commerce/), commerce.click()]);
+    verifier("familles", "sans JS, Commerce → ?famille=commerce, sans année", /\/epreuves\?famille=commerce$/.test(page.url()), page.url());
+    const fiche2025 = await page.locator(`a[href="/epreuves/${SLUG_COMMERCE}"]`).count();
+    verifier("familles", "la fiche BCE 2025 est listée sans régler l'année", fiche2025 > 0, `${fiche2025} lien(s)`);
+    const xens = await page.locator('a[href^="/epreuves/x-ens_"]').count();
+    verifier("familles", "aucune fiche X-ENS sous Commerce", xens === 0, `${xens} lien(s)`);
+    const courant = await nav.locator('[aria-current="page"]').innerText();
+    verifier("familles", "Commerce marqué comme page courante", courant === "Commerce", courant);
+    await page.screenshot({ path: join(preuves, "familles-commerce-sans-js.png"), fullPage: true });
+    await ctx.close();
+
+    const avecJs = await navigateur.newPage();
+    await avecJs.goto(`${WEB}/epreuves`, { waitUntil: "networkidle" });
+    const annee = await avecJs.locator("button.filtre", { hasText: "Année" }).innerText();
+    verifier("familles", "accueil : la pastille Année signale 2026", /1/.test(annee), annee.replace(/\s+/g, " "));
+    await avecJs.getByRole("navigation", { name: "Famille de concours" }).getByRole("link", { name: "Ingénieurs" }).click();
+    await avecJs.waitForURL(/famille=ingenieurs/);
+    // L'URL change avant le rendu : attendre que la barre marque Ingénieurs.
+    await avecJs
+      .getByRole("navigation", { name: "Famille de concours" })
+      .locator('[aria-current="page"]', { hasText: "Ingénieurs" })
+      .waitFor();
+    const anneeIng = await avecJs.locator("button.filtre", { hasText: "Année" }).innerText();
+    verifier("familles", "avec une famille, la pastille Année n'est plus allumée", !/\d/.test(anneeIng), anneeIng.replace(/\s+/g, " "));
+    const demo2024 = await avecJs.locator('a[href="/epreuves/demo_mp_maths-a_2024"]').count();
+    verifier("familles", "avec JS, Ingénieurs liste aussi la démo 2024 (pas d'année d'office)", demo2024 > 0, `${demo2024} lien(s)`);
+    const hec = await avecJs.locator(`a[href="/epreuves/${SLUG_COMMERCE}"]`).count();
+    verifier("familles", "aucune fiche BCE sous Ingénieurs", hec === 0, `${hec} lien(s)`);
+    await avecJs.waitForTimeout(500); // fin des transitions de couleur (200 ms) avant la capture
+    await avecJs.screenshot({ path: join(preuves, "familles-ingenieurs-avec-js.png"), fullPage: true });
+    await avecJs.close();
+
+    const tel = await navigateur.newContext({ viewport: { width: 375, height: 800 } });
+    const mobile = await tel.newPage();
+    await mobile.goto(`${WEB}/epreuves?famille=commerce`, { waitUntil: "networkidle" });
+    const visible = await mobile.getByRole("navigation", { name: "Famille de concours" }).isVisible();
+    const { large, vue } = await mobile.evaluate(() => ({
+      large: document.documentElement.scrollWidth,
+      vue: window.innerWidth,
+    }));
+    verifier("familles", "téléphone : familles visibles, sans défilement horizontal", visible && large <= vue, `visible=${visible}, ${large} px pour ${vue}`);
+    await mobile.screenshot({ path: join(preuves, "familles-telephone.png"), fullPage: true });
+    await tel.close();
   },
 
   // Onglets de la fiche : Corrigé IA avec bascule Brut | Guidé, puis Prompt.

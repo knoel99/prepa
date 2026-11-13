@@ -18,6 +18,10 @@ Toutes les fonctions sont **pures et hors-ligne** : elles n'ouvrent aucun fichie
 n'appellent aucun modèle. Le module `capacite` les pilote (extraction → correction → score).
 sympy est optionnel : sans lui, `numeric`/`expr` retombent sur la comparaison de chaînes
 normalisée (et le signalent), pour que le grader reste utilisable en environnement minimal.
+
+Variante rédactionnelle (fin du module) : une dissertation n'a pas de vérité-terrain ; seuls
+le compte des mots et les pénalités chiffrées des rapports (longueur, orthographe) sont
+déterministes. Le fond est noté par `benchmark.grade` (docs/BAREME-DISSERTATION.md).
 """
 
 from __future__ import annotations
@@ -250,3 +254,65 @@ def corriger_reponse(
 def corriger_copie(type_: str, copie: str, gold: str, tolerance: float = 1e-6) -> Correction:
     """Extrait la réponse finale d'une copie complète puis la corrige (extraction + grading)."""
     return corriger_reponse(type_, extraire_reponse(copie), gold, tolerance)
+
+
+# --- Variante rédactionnelle : ce qui se compte sans juge ------------------------------------
+#
+# Une dissertation ou une synthèse n'a pas de réponse fermée : le fond relève du juge
+# (`benchmark.grade`, barème docs/BAREME-DISSERTATION.md). Restent déterministes les
+# pénalités chiffrées que publient les rapports, ici celles du rapport BCE 2025 « Étude et
+# synthèse de textes » (ESCP BS / HEC Paris) : longueur de 300 mots ± 10 %, 1 point par
+# tranche de 10 mots manquants ou en excès ; orthographe, 1 point toutes les trois fautes,
+# 4 points au plus ; les noms des auteurs du corpus comptent pour un mot.
+
+_MOT = re.compile(r"[0-9A-Za-zÀ-ÖØ-öø-ÿŒœ]+(?:[-–][0-9A-Za-zÀ-ÖØ-öø-ÿŒœ]+)*")
+_ANNONCE_MOTS = re.compile(r"^\s*\*?\(\s*\d[\d\s  ]*\s*mots\s*\)\*?\s*$", re.I)
+_LIBELLE_PROBLEMATIQUE = re.compile(r"^\s*\*\*Probl[ée]matique\*\*\s*:\s*", re.I)
+
+
+def _texte_compte(texte: str) -> str:
+    """Corps d'une copie Markdown à compter : sans titres, avertissement, séparateurs ni
+    annonce « (N mots) ». La ligne `**Problématique** : …` compte, sans son libellé (la
+    question initiale d'une synthèse compte, rapport BCE 2025)."""
+    gardees = []
+    for ligne in texte.splitlines():
+        brute = ligne.strip()
+        if brute.startswith("#") or _ANNONCE_MOTS.match(brute):
+            continue
+        if re.fullmatch(r"(\*\s*){3,}|-{3,}|_{3,}", brute):
+            continue
+        if re.fullmatch(r"\*[^*].*\*", brute) and "rédigé par IA" in brute:
+            continue
+        gardees.append(_LIBELLE_PROBLEMATIQUE.sub("", ligne))
+    return "\n".join(gardees)
+
+
+def compter_mots(texte: str, auteurs: tuple[str, ...] = ()) -> int:
+    """Nombre de mots d'une copie (Markdown accepté).
+
+    Convention : un mot est une suite de lettres ou de chiffres ; un trait d'union ne coupe
+    pas (« peut-être » = 1) ; une apostrophe coupe (« l'homme » = 2). Le rapport BCE 2025 ne
+    fixe que la règle des auteurs : chaque nom de `auteurs` (« George Sand », « Marielle
+    Macé ») compte pour un mot, prénom compris ou non. Le reste est notre convention.
+    """
+    corps = _texte_compte(texte)
+    for nom in sorted(auteurs, key=len, reverse=True):
+        if nom.strip():
+            corps = re.sub(rf"(?<!\w){re.escape(nom.strip())}(?!\w)", "Auteur", corps)
+    return len(_MOT.findall(corps))
+
+
+def penalite_longueur(mots: int, cible: int = 300, tolerance: float = 0.10, pas: int = 10) -> int:
+    """Points retirés pour la longueur : 1 par tranche (entamée) de `pas` mots hors tolérance.
+
+    Rapport BCE 2025 (synthèse, 300 mots) : 270–330 mots sans pénalité ; 331–340 ou 260–269
+    → 1 point. « Par tranche de 10 mots » est lu comme une tranche entamée.
+    """
+    bas, haut = round(cible * (1 - tolerance)), round(cible * (1 + tolerance))
+    ecart = bas - mots if mots < bas else mots - haut if mots > haut else 0
+    return -(-ecart // pas) if ecart > 0 else 0
+
+
+def penalite_orthographe(fautes: int, par: int = 3, plafond: int = 4) -> int:
+    """1 point toutes les `par` fautes, au plus `plafond` (rapport BCE 2025, synthèse)."""
+    return min(plafond, max(0, fautes) // par)

@@ -1030,6 +1030,11 @@ textarea.champ {
   margin-left: auto;
 }
 
+/* Famille de concours : premier niveau, toujours visible (téléphone compris). */
+.barre__familles {
+  align-self: flex-start;
+}
+
 .recherche-zone {
   position: relative;
   display: block;

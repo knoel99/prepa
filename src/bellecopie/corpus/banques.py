@@ -373,7 +373,11 @@ _BANQUES_ECOLES = "https://banques-ecoles.fr/cms/wp-content/uploads/2026/07"
 # annales du concours de 1re année) et contrôlée : HTTP 200, application/pdf, page de garde de
 # la bonne épreuve, filière et session 2026. Aucun rapport écrit 2026 n'est publié à cette date
 # (cellules « rapport » sans lien chez ENS-PSL et banques-ecoles.fr, rapports 2025 seulement
-# chez Saclay).
+# chez Saclay). Veille du 2026-11-13 (chantier D) : rapports X-ENS PSI et ENS non parus au
+# 2026-11-13 — pages ENS-PSL 2026 (MP, MPI, PC, PSI, BCPST) : sujets seulement ; pages
+# « session 2026 » de banques-ecoles.fr sans aucun PDF ; Saclay : `1C_PSI/2025/Rapports/`
+# seulement. Quand ils paraîtront, les ajouter à `RAPPORTS_2026` et passer ces deux listes par
+# `_avec_rapport` (elles n'y passent pas encore, cf. `BANQUES_EXTERNES`).
 #
 # X-ENS PSI : l'X ne publie aucun écrit PSI (sujets-et-rapports : tableaux MP, MPI, PC
 # seulement). Les sujets sont publiés par les ENS ; le bandeau porte « École polytechnique,
@@ -428,6 +432,16 @@ ENS_2026 = [
 # Non publiés à cette date : Centrale-Supélec (rapports par filière, 2025 au plus récent),
 # CCINP TPC et TSI Physique-chimie / Sciences industrielles, G2E (rapport global), et le
 # Génie civil ATS (« Rapport non disponible pour la session 2026 », p. 52 du rapport ATS).
+# Veille du 2026-11-13 (chantier D) — toujours **non parus au 2026-11-13** :
+# - Centrale-Supélec : concours-centrale-supelec.fr/sujets-rapports, section « Rapports » de
+#   chaque onglet (MP, MPI, PC, PSI, TSI) arrêtée à 2025 (`Rapports_Jury_2025_<filière>.pdf`) ;
+#   le rapport 2026, par filière, sera commun à toutes les épreuves de la filière ;
+# - CCINP TSI Physique-chimie et Sciences industrielles : « Rapport » sans lien sur la page
+#   annales-tsi (Maths, Modélisation, Informatique liés, déjà ci-dessous) ;
+# - CCINP TPC (5 épreuves) : la page annales-tpc ne publie aucun rapport, quelle que soit la
+#   session (le rapport PC ne vaut pas pour la TPC) ;
+# - G2E (6 épreuves) : concoursg2e.univ-lorraine.fr/concours-precedents/, dernier rapport =
+#   rapport global 2025 (déposé en 2025-11) ; le 2026 sera commun aux six épreuves.
 # Attention : le rapport Mines-Ponts dépasse les 100 pages de l'API PDF d'Anthropic ; pour
 # un niveau `jury`, en extraire la section de l'épreuve.
 RAPPORTS_2026: dict[str, str] = {
