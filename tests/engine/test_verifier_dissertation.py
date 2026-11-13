@@ -126,6 +126,28 @@ def test_gabarit_synthese_de_la_doctrine_conforme(verif):
     assert not any("très court" in a for a in alertes), alertes
 
 
+def test_resume_de_texte_accepte_au_gabarit_synthese(verif):
+    """Résumé de texte (BCE ECT, ECRICOME ECG) : gabarit synthèse accepté, nombre de mots
+    contrôlé ; le gabarit à questions est refusé pour cette matière."""
+    module, dossier = verif
+    slug = "bce_ect_resume-de-texte-icn-isc_2026"
+    matiere = "Résumé de texte (ICN-ISC)"
+    _ecrire(
+        dossier,
+        slug,
+        matiere,
+        "synthese",
+        _brut_synthese(),
+        _guide("synthèse"),
+        consignes={"mots": 300, "tolerance": 0.1},
+    )
+    erreurs, _ = module.verifier(slug)
+    assert erreurs == []
+    _ecrire(dossier, slug, matiere, "questions", _brut_synthese(), _guide("synthèse"))
+    erreurs, _ = module.verifier(slug)
+    assert any("demande le gabarit 'synthese'" in e for e in erreurs), erreurs
+
+
 def test_matiere_redactionnelle_sans_gabarit_refusee(verif):
     module, dossier = verif
     _ecrire(dossier, DISS, "Culture générale", None, _brut_dissertation(), _guide("dissertation"))

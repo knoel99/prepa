@@ -107,7 +107,7 @@ cherché comme code exact, puis comme suite de mots entiers.
 | Genre | Codes exacts | Suites de mots | Variante du prompt |
 |---|---|---|---|
 | `dissertation` | `esh`, `hggmc`, `hgg`, `culture-generale`, `cg` | « culture générale », « économie, sociologie et histoire », « histoire, géographie et géopolitique », « géopolitique », « esh », « hggmc » | sans numérotation, gabarit dissertation |
-| `synthese` | `synthese`, `note de synthese` | « note de synthèse », « étude de synthèse », « synthèse de textes », « synthèse de documents », « contraction de texte » | sans numérotation, gabarit synthèse, dossier documentaire en entier |
+| `synthese` | `synthese`, `note de synthese` | « note de synthèse », « étude de synthèse », « synthèse de textes », « synthèse de documents », « contraction de texte », « résumé de texte » | sans numérotation, gabarit synthèse, dossier documentaire en entier |
 | `etude_de_cas` | `management` | « management », « sciences de gestion » | numérotation des dossiers gardée, annexes en entier |
 
 Hors table, et donc inchangés : français, philosophie, rédaction, composition française,
@@ -133,6 +133,9 @@ rédactionnelles » de `docs/CORRIGES.md`) :
   références, les exemples (dissertation seulement), les consignes et le dossier.
 - Vérification finale : références (auteur, titre, date) au lieu des calculs ; pour une
   synthèse, attribution de chaque idée à son auteur et compte des mots.
+- **Résumé de texte** (et contraction, `redaction.est_resume`) : gabarit synthèse, mais la tâche
+  demande la thèse et le mouvement du texte dans son ordre, à la place de l'auteur ; le guidé
+  commente les deux ou trois mouvements du texte ; vérification : ordre, contresens, mots.
 - `<format>` sans la règle « Formules aérées » ; conseils propres (joindre le PDF entier,
   faire vérifier les références, lire le guidé dans l'ordre, plan possible et non unique).
 - `<fidelite_au_rapport>` et le bloc « rapport antérieur » sont inchangés.

@@ -332,6 +332,21 @@ def test_synthese_dossier_documentaire_en_entier():
     assert "**Exemples précis**" not in guide
 
 
+def test_resume_de_texte_suit_le_texte():
+    """Résumé de texte : gabarit synthèse, mais un seul texte restitué dans son ordre."""
+    r = _ecg("Résumé de texte (ICN-ISC)")
+    brut = r["prompts"]["brut"]
+    assert "Rédige le résumé complet du texte joint" in brut
+    assert "dans l'ordre du texte" in brut and "`*(N mots)*`" in brut
+    assert "confrontation problématisée" not in brut
+    assert "numérotation exacte du sujet" not in brut
+    guide = r["prompts"]["guide"]
+    assert "les deux ou trois mouvements du texte" in guide
+    assert "## Analyse du dossier" in guide
+    # La synthèse de textes garde sa consigne de confrontation.
+    assert "confrontation problématisée" in _ecg("Synthèse de textes")["prompts"]["brut"]
+
+
 def test_etude_de_cas_garde_la_numerotation_et_les_annexes():
     r = _ecg("Management")
     brut = r["prompts"]["brut"]

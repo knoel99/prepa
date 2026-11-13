@@ -38,7 +38,14 @@ from pathlib import Path
 from .. import config
 from ..corpus.manifest import CORPUS
 from ..prompts import copy as prompts_copy
-from ..redaction import DISSERTATION, ETUDE_DE_CAS, GABARITS_REDACTIONNELS, SYNTHESE, genre_epreuve
+from ..redaction import (
+    DISSERTATION,
+    ETUDE_DE_CAS,
+    GABARITS_REDACTIONNELS,
+    SYNTHESE,
+    est_resume,
+    genre_epreuve,
+)
 
 DOCTRINE = Path(__file__).resolve().parents[3] / "docs" / "CORRIGES.md"
 
@@ -479,6 +486,18 @@ _TACHE_BRUT = {
     ),
 }
 
+#: Résumé (ou contraction) de texte : gabarit synthèse, un seul texte, suivi dans son ordre.
+_TACHE_BRUT_RESUME = (
+    "Rédige le résumé complet du texte joint, en Markdown : sa thèse et le mouvement de son "
+    "argumentation, dans l'ordre du texte, reformulés sans citation, sans avis personnel ni "
+    "connaissance extérieure, à la place de l'auteur (pas de « l'auteur dit »), dans la limite "
+    "de mots fixée par le sujet, avec le nombre de mots en dernière ligne `*(N mots)*`."
+)
+_VERIFICATION_RESUME = (
+    "Avant de rendre, vérifie que chaque étape de l'argumentation est restituée dans l'ordre et "
+    "sans contresens, que rien n'est ajouté au texte, et compte les mots."
+)
+
 _VERIFICATION_REDACTION = {
     DISSERTATION: (
         "Avant de rendre, vérifie chaque référence (auteur, titre, date) et retire celle dont "
@@ -514,7 +533,18 @@ def _prompts_redactionnels(
     )
     fidelite = _fidelite(pieces, annee)
     format_commun = _bloc("format", _liste(_format_commun(millesime, redactionnel=True)))
+    resume = genre == SYNTHESE and est_resume(matiere)
     copie = [_nettoyer(r, millesime) for r in _regles_copie_redigee()]
+    if resume:
+        # Un seul texte : la « confrontation » de la synthèse devient le fil du texte.
+        copie = [
+            re.sub(
+                r"Synthèse : une confrontation problématisée de tous les documents",
+                "Résumé : la thèse et le mouvement du texte, dans son ordre",
+                r,
+            )
+            for r in copie
+        ]
     nom = "dissertation" if genre == DISSERTATION else "synthèse"
     structure = _structure(
         _sous_section(section, f"Corrigé guidé — gabarit {nom}"), concours, filiere, matiere, annee
@@ -531,7 +561,13 @@ def _prompts_redactionnels(
         regles_guide = [p for p in regles_guide if not p.startswith("**Références vérifiables")]
         tetes = ("Références", "Respect", "Le dossier")
     exigences = _bloc("regles_de_redaction", _liste(_regles_copie_redigee(tetes), True))
-    verification = _VERIFICATION_REDACTION[genre]
+    verification = _VERIFICATION_RESUME if resume else _VERIFICATION_REDACTION[genre]
+    tache_brut = _TACHE_BRUT_RESUME if resume else _TACHE_BRUT[genre]
+    plan = (
+        "les deux ou trois mouvements du texte, commentés"
+        if resume
+        else "un plan possible en deux ou trois parties, commenté"
+    )
     brut = "\n\n".join(
         [
             entete,
@@ -541,7 +577,7 @@ def _prompts_redactionnels(
             format_commun,
             _bloc(
                 "tache",
-                f"{_TACHE_BRUT[genre]} Première ligne : `# {titre} · Corrigé brut`, puis la "
+                f"{tache_brut} Première ligne : `# {titre} · Corrigé brut`, puis la "
                 f"ligne `{AVERTISSEMENT}`, puis la ligne `**Problématique** : …`. {verification}",
             ),
         ]
@@ -561,7 +597,7 @@ def _prompts_redactionnels(
             _bloc(
                 "tache",
                 f"Rédige le corrigé guidé du sujet joint, en Markdown, selon la structure "
-                f"imposée : un plan possible en deux ou trois parties, commenté. Première ligne : "
+                f"imposée : {plan}. Première ligne : "
                 f"`# {titre} · Corrigé guidé`, puis la ligne `{AVERTISSEMENT}`. {verification}",
             ),
         ]

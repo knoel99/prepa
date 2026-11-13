@@ -3,8 +3,8 @@
 Module pur, sans import du reste du paquet (le script autonome
 `scripts/verifier_corriges.py` le charge aussi). Une seule question : à partir du
 libellé ou du code de la matière, l'épreuve est-elle une **dissertation**, une **synthèse**
-(note, étude ou synthèse de textes, contraction), une **étude de cas**, ou une épreuve à
-questions numérotées (`None`) ?
+(note, étude ou synthèse de textes, contraction, résumé de texte), une **étude de cas**, ou
+une épreuve à questions numérotées (`None`) ?
 
 La table est **locale** et volontairement fermée : elle ne dépend pas des codes matière
 de `corpus.millesime` ni des filières de `catalog.filieres`, qui évoluent par ailleurs.
@@ -65,6 +65,9 @@ MOTIFS: tuple[tuple[str, str], ...] = (
     ("synthese de textes", SYNTHESE),
     ("synthese de documents", SYNTHESE),
     ("contraction de texte", SYNTHESE),
+    # Résumé de texte (BCE ECT ICN-ISC, ECRICOME ECG) : une synthèse d'un seul document,
+    # même contrainte de longueur en mots (docs/CORRIGES.md, « Résumé de texte »).
+    ("resume de texte", SYNTHESE),
     # Pas de motif « synthese » seul : « synthèse » d'une matière de chimie n'en est pas une.
     ("management", ETUDE_DE_CAS),
     ("sciences de gestion", ETUDE_DE_CAS),
@@ -91,6 +94,16 @@ def genre_epreuve(matiere: str | None) -> str | None:
         if f" {motif} " in mots:
             return genre
     return None
+
+
+#: Synthèses d'un seul texte : le prompt demande un résumé qui suit l'ordre du texte.
+MOTIFS_RESUME = ("resume de texte", "contraction de texte")
+
+
+def est_resume(matiere: str | None) -> bool:
+    """Vrai pour un résumé (ou une contraction) de texte : gabarit synthèse, un seul texte."""
+    mots = f" {normaliser(matiere or '')} "
+    return any(f" {motif} " in mots for motif in MOTIFS_RESUME)
 
 
 def gabarit_corrige(matiere: str | None) -> str:
