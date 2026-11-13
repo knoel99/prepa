@@ -232,7 +232,15 @@ describe("filtres à plusieurs valeurs", () => {
     const sansAnnee = validerPanneau(etat, "annee", [], annees);
     assert.deepEqual(sansAnnee.annees, []);
     assert.equal(anneePourListe("", false), "2026");
-    const defaut = validerPanneau(etat, "annee", ["2026"], annees);
+    // Avec une banque, 2026 seule est un vrai choix : l'adresse l'écrit.
+    const avecBanque = validerPanneau(etat, "annee", ["2026"], annees);
+    assert.deepEqual(avecBanque.annees, ["2026"]);
+    assert.deepEqual(
+      tagsActifs(avecBanque, annees).filter((tag) => tag.cle === "annee").map((tag) => tag.valeur),
+      ["2026"],
+    );
+    // Sans banque, 2026 seule revient à l'accueil.
+    const defaut = validerPanneau({ ...etat, concours: [] }, "annee", ["2026"], annees);
     assert.deepEqual(defaut.annees, []);
     assert.deepEqual(
       tagsActifs(defaut, annees).filter((tag) => tag.cle === "annee"),

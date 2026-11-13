@@ -21,6 +21,8 @@ const LIBELLES: Readonly<Record<string, string>> = {
   ens: "ENS",
   g2e: "G2E",
   hec: "HEC",
+  bce: "BCE",
+  ecricome: "ECRICOME",
   // Le slug perd l'accent : `demo_mp_…` s'affiche « Démo », comme la valeur stockée.
   demo: "Démo",
 };
@@ -52,4 +54,76 @@ export function comparerBanques(a: string, b: string): number {
 /** Un libellé par banque, dans l'ordre d'affichage. */
 export function banquesAffichees(concours: readonly string[]): string[] {
   return [...new Set(concours.map((nom) => libelleBanque(nom)))].sort(comparerBanques);
+}
+
+// ------------------------------------------------------------------ Familles
+
+/**
+ * Familles de concours : premier niveau du filtre du catalogue, avant la banque
+ * (`docs/PLAN-BANQUES.md` § 4). L'identifiant est le paramètre d'adresse
+ * `famille` ; l'ordre est celui de l'affichage.
+ */
+export const FAMILLES = [
+  { id: "ingenieurs", libelle: "Ingénieurs" },
+  { id: "commerce", libelle: "Commerce" },
+  { id: "enseignement", libelle: "Enseignement" },
+  { id: "fonction-publique", libelle: "Fonction publique" },
+] as const;
+
+export type Famille = (typeof FAMILLES)[number]["id"];
+
+/**
+ * Seul endroit qui range une banque dans une famille, par libellé d'écran
+ * (toutes les graphies stockées d'une banque y mènent). Les ENS vont avec les
+ * ingénieurs : leurs épreuves sont celles des CPGE scientifiques, passées par
+ * les mêmes candidats que X-ENS ; « Enseignement » est réservé à l'agrégation
+ * et au CAPES. La Démo est un sujet MP. HEC est l'ancien nom de la banque BCE.
+ * Une banque absente d'ici n'apparaît que sous « Tous les concours ».
+ */
+const FAMILLE_DE_BANQUE: Readonly<Record<string, Famille>> = {
+  "X-ENS": "ingenieurs",
+  ENS: "ingenieurs",
+  "Mines-Ponts": "ingenieurs",
+  "Centrale-Supélec": "ingenieurs",
+  CCINP: "ingenieurs",
+  "e3a-Polytech": "ingenieurs",
+  "Banque PT": "ingenieurs",
+  ATS: "ingenieurs",
+  G2E: "ingenieurs",
+  "Agro-Véto": "ingenieurs",
+  Démo: "ingenieurs",
+  BCE: "commerce",
+  HEC: "commerce",
+  ECRICOME: "commerce",
+};
+
+/** Lit le paramètre d'adresse ; une valeur inconnue vaut « tous les concours ». */
+export function lireFamille(valeur: string | undefined): Famille | undefined {
+  const cle = (valeur ?? "").trim().toLocaleLowerCase("fr");
+  return FAMILLES.find((famille) => famille.id === cle)?.id;
+}
+
+export function libelleFamille(famille: Famille): string {
+  return FAMILLES.find((item) => item.id === famille)?.libelle ?? famille;
+}
+
+/** Famille d'une banque stockée, quelle que soit sa graphie. */
+export function familleBanque(concours: string): Famille | undefined {
+  return FAMILLE_DE_BANQUE[libelleBanque(concours)];
+}
+
+/** Libellés des banques d'une famille, dans l'ordre d'affichage. */
+export function banquesDeFamille(famille: Famille): string[] {
+  return Object.keys(FAMILLE_DE_BANQUE)
+    .filter((libelle) => FAMILLE_DE_BANQUE[libelle] === famille)
+    .sort(comparerBanques);
+}
+
+/**
+ * Familles qui ont au moins une banque publiée, dans l'ordre d'affichage.
+ * Une famille sans épreuve n'est pas proposée : elle ouvrirait une liste vide.
+ */
+export function famillesPresentes(concours: readonly string[]): Famille[] {
+  const vues = new Set(concours.map(familleBanque));
+  return FAMILLES.map((famille) => famille.id).filter((id) => vues.has(id));
 }
