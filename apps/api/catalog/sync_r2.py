@@ -16,6 +16,7 @@ from dataclasses import dataclass
 from bellecopie.corpus.index import _slugify
 from bellecopie.corpus.index import slug as slug_epreuve
 from catalog.alias_identite import est_source_alias, identite_canonique
+from catalog.fiches_registre import slugs_registre
 from catalog.filieres import decouper_liste, est_simple
 from catalog.libelles_registre import est_segment, libelles_a_corriger, libelles_officiels
 
@@ -923,14 +924,20 @@ def _fichiers(epreuve, cles: list[CleHierarchique], brut: set[str]) -> Fichiers:
 def _peut_supprimer(epreuve) -> bool:
     """La fiche part seulement lorsqu'il ne reste aucun fichier.
 
-    Une fiche qui a encore une URL de banque, une copie en base, ou « demo »
-    dans son identité n'est pas une fiche devenue vide : on la garde.
+    Une fiche qui a encore une URL de banque, une copie en base, « demo »
+    dans son identité, ou dont le slug est celui d'une épreuve du registre
+    (``catalog.fiches_registre``) n'est pas une fiche devenue vide : on la garde.
     Une fiche dont la filière et la matière sont encore les segments du chemin,
     et dont le slug est le leur, part aussi une fois sans fichier. Le concours
     peut déjà être le libellé. Une fiche au libellé affiché pour la filière
     et la matière reste.
     """
     if "demo" in (epreuve.slug or "").lower() or "demo" in (epreuve.concours or "").lower():
+        return False
+    # Fiche d'une épreuve du registre (`fiches_registre`) : elle existe sans objet R2,
+    # ses URL viennent du registre. Testé avant `copies.exists()` : pas de requête
+    # par fiche pour les milliers de fiches du registre.
+    if epreuve.slug in slugs_registre():
         return False
     if (epreuve.sujet_url or "").strip() or (epreuve.rapport_url or "").strip():
         return False

@@ -107,14 +107,32 @@ def filiere_canonique(segment: str) -> str:
     return (segment or "").strip().lower()
 
 
-def slugs_par_filiere(ep: dict) -> list[str]:
-    """Slugs des fiches par filière d'une épreuve commune (vide si filière simple)."""
+def identites_par_filiere(
+    concours: str, filiere: str, matiere: str, annee: int
+) -> list[tuple[str, str, str, int, str]]:
+    """``(concours, filière, matière, année, slug)`` de chaque fiche par filière.
+
+    Une épreuve commune (``MP-MPI-PC-PSI``) donne une identité par sigle simple, au
+    libellé du menu (``MP``…) ; une filière simple donne la sienne, libellé inchangé.
+    Jamais de fiche composite : même découpage que la synchro R2 et ``ingest_catalog
+    --fiches-par-filiere``.
+    """
     from bellecopie.corpus.index import _slugify
     from bellecopie.corpus.index import slug as canonical_slug
 
-    liste = decouper_liste(_slugify(str(ep.get("filiere") or "")))
-    if not liste:
-        return []
+    annee = int(annee)
+    liste = decouper_liste(_slugify(str(filiere or "")))
+    filieres = [LIBELLES[f] for f in liste] if liste else [filiere]
     return [
-        canonical_slug(ep["concours"], LIBELLES[f], ep["matiere"], int(ep["annee"])) for f in liste
+        (concours, f, matiere, annee, canonical_slug(concours, f, matiere, annee)) for f in filieres
     ]
+
+
+def slugs_par_filiere(ep: dict) -> list[str]:
+    """Slugs des fiches par filière d'une épreuve commune (vide si filière simple)."""
+    from bellecopie.corpus.index import _slugify
+
+    if not decouper_liste(_slugify(str(ep.get("filiere") or ""))):
+        return []
+    identites = identites_par_filiere(ep["concours"], ep["filiere"], ep["matiere"], ep["annee"])
+    return [identite[4] for identite in identites]

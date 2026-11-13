@@ -60,8 +60,9 @@ Render n'envoie pas les fichiers.
    ```
 
    `ingest_annales` sans option lit le **manifeste Maths A, X / X-ENS, filière MP**
-   (URL de banque, aucun téléchargement). C'est ce que lancent `make pipeline` et le
-   build Render. `ingest_annales --dir data/sources/annales` ne lit pas le manifeste :
+   (URL de banque, aucun téléchargement). C'est ce que lance `make pipeline` ; le
+   build Render lance `ingest_annales --registre` (ci-dessous, « Une fiche par épreuve
+   du registre »). `ingest_annales --dir data/sources/annales` ne lit pas le manifeste :
    il parcourt les dossiers locaux `<concours>_<filiere>_<matiere>_<année>`
    (drapeaux sujet/rapport selon les fichiers présents, toujours sans téléchargement).
    Cette option n'est pas branchée sur Render. Les URL déjà stockées ne sont pas
@@ -149,6 +150,41 @@ Render n'envoie pas les fichiers.
    Postgres Render) et les `R2_*` déjà posées sur le service API.
    `DOCUMENT_STORAGE=r2` reste le réglage de **lecture** de l'API Render ;
    l'envoi ne le consulte pas. Chaque commande est **idempotente**.
+
+### Une fiche par épreuve du registre (`ingest_annales --registre`)
+
+Le registre (`corpus/banques.py` : `BANQUES_EXTERNES`, dont le paquet
+`corpus/banques_donnees/`, et `EPREUVES_X_2026`) décrit plus d'épreuves que R2 n'en
+porte. Sans objet `annales/<slug>/…`, `copies/<slug>` ou `corriges/<slug>/…`,
+`sync_catalog_from_r2` ne crée pas de fiche : une épreuve ajoutée au seul registre
+n'apparaissait pas sur le site. `ingest_annales --registre` (manifeste Maths A, puis
+`catalog.fiches_registre`) crée la fiche manquante de chaque épreuve du registre :
+
+- **une par filière** : une épreuve commune `MP-MPI-PC-PSI` donne `…_mp_…`, `…_mpi_…`,
+  `…_pc_…`, `…_psi_…` (même découpage que la synchro R2 et `ingest_catalog
+  --fiches-par-filiere`, `catalog.filieres.identites_par_filiere`), jamais de fiche
+  composite ; une identité source d'alias (`alias_identite`) n'est pas créée ;
+- aux **libellés du registre** (« Centrale-Supélec », « Rédaction ») ;
+- **sans** `sujet_url` / `rapport_url` en base, ni `has_sujet` / `has_rapport` : l'API les
+  lit dans le registre (Garde-fous ci-dessous), y compris pour une épreuve « lien
+  seulement » (ECRICOME), qui n'a aucun PDF ; `presence` reste nulle jusqu'à la synchro ;
+- **idempotente** : une fiche déjà là (même slug, ou même identité en slug) n'est ni
+  modifiée ni supprimée, ses corrigés non plus. Une lecture, puis des `INSERT` par lots
+  de 500 (`bulk_create(ignore_conflicts=True)`) ; un second passage n'écrit rien. Ni
+  réseau ni R2. `--dry-run` liste les fiches à créer.
+
+Elle tourne **au build** de `bellecopie-api`, juste après `migrate` : la base est là, et
+le `preDeployCommand` (`sync_catalog_from_r2`) qui suit rattache aux nouvelles fiches les
+clés R2 éventuelles (même slug ou même identité) et aligne leur colonne `presence` (une
+colonne nulle relirait le store à chaque requête). Créées après la synchro, elles
+attendraient le déploiement suivant. La synchro **ne supprime pas** une fiche dont le
+slug est au registre, même sans objet R2 ou après le retrait de ses clés (elle est
+vidée, pas retirée) ; ce test passe avant `copies.exists()`, pour ne pas faire une
+requête par fiche. Les URL du registre sont servies par un index construit une fois
+(`corpus.urls._index_registre`), pas par un parcours du registre à chaque fiche.
+
+Sur une base vide, avec le registre de master au 2026-11-13 : 17 fiches du manifeste et
+1 183 du registre (1 184 attendues, Maths A 2026 en commun), soit 1 200 fiches.
 
 ## Garde-fous
 
