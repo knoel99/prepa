@@ -33,7 +33,7 @@ class PresenceDocuments:
     rapport_pdf: bool = False
     copie_md: bool = False
     copie_pdf: bool = False
-    # Exports d'un corrigé publié (`bellecopie exporter-corriges`) : PDF et source LaTeX.
+    # Exports d'un corrigé publié (scripts/exporter de corriges-concours) : PDF et LaTeX.
     corrige_brut_pdf: bool = False
     corrige_brut_tex: bool = False
     corrige_guide_pdf: bool = False

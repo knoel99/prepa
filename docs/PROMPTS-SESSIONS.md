@@ -186,13 +186,15 @@ donnees/corriges-l1-2026 :
    citation du jury sans rapport. Ces épreuves sont longues (jusqu'à 6 h) : un sous-agent par
    épreuve si besoin, quatre au plus en parallèle.
 4. Figures si utiles (skill / doctrine docs/CORRIGES.md, légende en texte simple).
-5. python3 scripts/verifier_corriges.py <slugs> : 0 erreur ; export
-   `bellecopie exporter-corriges --pdf --slug …` (paquets pandoc, texlive-luatex, latexmk,
-   librsvg2-bin, texlive-science, texlive-latex-extra, texlive-lang-french) : 0 erreur.
-6. ATTENTION : .gitignore ignore les nouveaux fichiers de data/generated/corriges/ : `git add -f`.
-7. Pousse la branche, puis lance publication-r2.yml en dry_run et lis le plan. Ne lance l'envoi
-   réel (dry_run=false) que si le plan est conforme. Rapport : ce qui est publié et ce qui doit
-   encore passer en base (ingest_catalog côté propriétaire, voir docs/PROMPTS-SESSIONS.md § 0).
+5. python3 scripts/verifier_corriges.py <slugs> : 0 erreur.
+6. Verse les corrigés dans knoel99/corriges-concours (add_repo, accès push) :
+   `python3 -I outils/depot-public/construire_depot.py data/generated/corriges <checkout>`, puis
+   dans le dépôt public `python3 scripts/verifier.py` et
+   `python3 scripts/exporter/exporter.py --pdf <slugs>` (paquets pandoc, texlive-luatex,
+   latexmk, librsvg2-bin, texlive-science, texlive-latex-extra, texlive-lang-french) : 0 erreur.
+   Ouvre la PR sur le dépôt public ; sa CI recompile les épreuves touchées.
+7. Une fois la PR fusionnée, la publication part seule (ou lance publication-r2.yml de prepa avec
+   -f type=corriges en dry_run, lis le plan, puis dry_run=false). Rapport : ce qui est publié.
 ```
 
 ---

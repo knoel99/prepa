@@ -540,11 +540,13 @@ Chaque corrigé publié existe aussi en **LaTeX** et en **PDF**, téléchargeabl
 
 Le `.tex` est **généré** à partir du Markdown, jamais rédigé à part : un LaTeX écrit par un
 modèle divergerait du site à la première correction, coûterait 280 rédactions et ajouterait un
-risque d'erreur. Toute correction se fait dans le Markdown (pipeline des corrigés), puis on
-régénère. Le `.tex` produit reste lisible et se livre tel quel.
+risque d'erreur. Toute correction se fait dans le Markdown, **dans le dépôt public
+`knoel99/corriges-concours`** (seule source depuis le 2026-11-14, `docs/DEPOT-PUBLIC.md`), puis
+la publication régénère. Le `.tex` produit reste lisible et se livre tel quel ; ni `.tex` ni
+`.pdf` ne sont versionnés.
 
-Chaîne (`src/bellecopie/export/corriges_latex.py`, `bellecopie exporter-corriges`,
-`make corriges-pdf`) :
+Chaîne (`scripts/exporter/` du dépôt public : `pur.py` pour les fonctions pures, `exporter.py`
+pour les appels externes ; `python3 scripts/exporter/exporter.py --pdf [<slug> …]`) :
 
 1. **Préparation en Python** (fonctions pures, testées hors ligne) : le titre `# …` passe dans
    l'en-tête du gabarit ; les maths en ligne `$…$` sont relues avec les règles de remark-math
@@ -552,13 +554,13 @@ Chaîne (`src/bellecopie/export/corriges_latex.py`, `bellecopie exporter-corrige
    le site affiche ; une équation chimique écrite d'un bloc dans `\mathrm{A + B = C}` est
    découpée en `\mathrm{A} + \mathrm{B} = \mathrm{C}` (même rendu, mais coupable en fin de ligne).
 2. **pandoc** (`markdown+tex_math_single_backslash-raw_tex-raw_html`, `--listings`) avec le
-   gabarit `export/ressources/corrige.latex` et le filtre `export/ressources/corrige.lua` :
+   gabarit `scripts/exporter/ressources/corrige.latex` et le filtre `ressources/corrige.lua` :
    - `> [!INDICATION|METHODE|PIEGE|JURY]` → encadrés `tcolorbox` titrés (« Indication N »,
      « Méthode », « Piège », « Jury »), en niveaux de gris, coupables entre deux pages ;
      indications numérotées par question ;
    - indications et `#### Solution` **visibles** (le PDF s'imprime : rien n'est replié) ;
-   - figure `figures/<slug>/<nom>.svg` → PDF vectoriel (`rsvg-convert -f pdf`, à côté du SVG,
-     `figures/<slug>/<nom>.pdf`), centrée, largeur ≤ `\linewidth`, légende = texte alt (sans
+   - figure `figures/<nom>.svg` → PDF vectoriel (`rsvg-convert -f pdf`, à côté du SVG,
+     `figures/<nom>.pdf`), centrée, largeur ≤ `\linewidth`, légende = texte alt (sans
      second numéro) ; `figure[H]` hors encadré, `\captionof*` dans un encadré ;
    - équation hors texte → `\equationajustee{…}` : réduite à la largeur de ligne si elle
      déborde (`\tag` excepté) ;
@@ -574,10 +576,12 @@ Chaîne (`src/bellecopie/export/corriges_latex.py`, `bellecopie exporter-corrige
    sans marque, nom de site ni URL (métadonnées PDF : `pdfauthor` « Rédigé par IA ») ; pied de
    page `n / N`.
 
-Sorties à côté des Markdown : `corrige-{brut,guide}_<slug>.{tex,pdf}` et
-`figures/<slug>/<nom>.pdf`. Le journal de chaque compilation est analysé (pages, « Missing $ »,
-images manquantes, débordements > 20 pt, erreurs) et résumé dans `BILAN-PDF.md`
-(`--bilan`). Les fichiers de construction restent dans `.construction/`.
+Sorties à côté des Markdown, dans `<année>/<banque>/<slug>/` : `{brut,guide}.{tex,pdf}` et
+`figures/<nom>.pdf`, ignorées par git. Le journal de chaque compilation est analysé (pages,
+« Missing $ », images manquantes, débordements > 20 pt, erreurs) et résumé par `--bilan`. Les
+fichiers de construction restent dans `.construction/`, avec une empreinte SHA-256 par document
+(Markdown, figures citées, gabarit, filtre, scripts) : un document inchangé n'est pas recompilé.
+La CI du dépôt public compile les épreuves modifiées par chaque PR (`--depuis`).
 
 Outils : `pandoc` ≥ 3, `latexmk` + `lualatex` (`texlive-luatex texlive-latex-extra
 texlive-lang-french texlive-science texlive-fonts-recommended`), `rsvg-convert`
@@ -600,8 +604,9 @@ CCINP MP Informatique, CCINP PSI SI, CCINP Français-philosophie), PDF relus pag
 
 ### Publication
 
-- `sync_docs_to_r2 --canonique` envoie `corriges/<slug>/{brut,guide}.{pdf,tex}` quand les
-  exports existent à côté des Markdown ; pour une épreuve commune, aussi sous le slug de
+- `publication-r2.yml` (prepa) récupère le dépôt public, compile, convertit l'arborescence au
+  format plat (`outils/depot-public/vers_publication.py`), puis `sync_docs_to_r2 --canonique`
+  envoie `corriges/<slug>/{brut,guide}.{pdf,tex}` à côté du Markdown ; pour une épreuve commune, aussi sous le slug de
   chaque fiche par filière (`slugs_par_filiere`). Les PDF de figures ne partent pas : la
   source LaTeX se compile avec le dossier `figures/` local.
 - L'API expose `has_corrige_{brut,guide}_{pdf,tex}` (inventaire du store, comme les autres
