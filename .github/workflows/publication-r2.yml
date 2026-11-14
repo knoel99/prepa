@@ -1,27 +1,30 @@
-# Publication sur R2 d'une branche de données (corrigés PDF/LaTeX ou sujets LaTeX).
+# Publication sur R2 des corrigés (depuis le dépôt public) ou des sujets LaTeX (branche de
+# données).
 #
-# Lancement manuel uniquement (jamais sur pull_request) :
-#   gh workflow run publication-r2.yml -f branche=archive/donnees/revision-jury-2026 -f type=corriges
-#   (dry_run=true par défaut : plan seul ; -f dry_run=false pour l'envoi réel)
+# Corrigés : la source unique est le Markdown de knoel99/corriges-concours (master). Le
+# workflow le récupère, compile .tex et .pdf avec l'exporteur de ce dépôt
+# (scripts/exporter, incrémental, sorties gardées en cache d'un run à l'autre), convertit
+# l'arborescence publique au format plat de sync_docs_to_r2
+# (outils/depot-public/vers_publication.py), vérifie l'absence de marque et envoie.
+# Déclenchement :
+#   - repository_dispatch « corriges-publies », envoyé par la CI du dépôt public après une
+#     fusion sur master (secret PREPA_DISPATCH_TOKEN côté dépôt public) ;
+#   - chaque nuit (sautée si ce commit du dépôt public est déjà publié) ;
+#   - à la main : gh workflow run publication-r2.yml -f type=corriges [-f dry_run=false]
+#     (dry_run=true par défaut à la main : plan seul).
 #
-# Le code vient toujours de `master` ; la branche de données ne fournit que des fichiers.
-# Pour `corriges`, le dossier publié réunit le Markdown et les figures SVG des tags
-# `archive/figures-2026-lot-*` et les `.tex`/`.pdf` de la branche de données. Quand la
-# branche de données porte aussi le Markdown (ex. `archive/donnees/revision-jury-2026`), c'est
-# lui qui prime sur celui des tags. Le contenu publié ne doit porter aucune marque :
-# l'étape de vérification échoue sinon (`bellecopie.export.sans_marque`). Les autres
-# familles (annales, copies, programmes) reçoivent des dossiers vides : rien d'autre ne part.
-# Aucun accès à Postgres ici. La colonne presence est alignée par make pipeline-r2
-# (DATABASE_URL de production) ou par le preDeployCommand de bellecopie-api.
+# Sujets : à la main seulement, depuis une branche de données :
+#   gh workflow run publication-r2.yml -f type=sujets -f branche=archive/sujets-latex-2026
+#
+# Le code vient toujours de `master`. Les autres familles (annales, copies, programmes)
+# reçoivent des dossiers vides : rien d'autre ne part. Aucun accès à Postgres ici : le site
+# lit les nouveaux fichiers au prochain déploiement de bellecopie-api (sync_catalog_from_r2
+# du preDeployCommand), déclenché en fin de run si le secret RENDER_DEPLOY_HOOK_API existe.
 name: Publication R2
 
 on:
   workflow_dispatch:
     inputs:
-      branche:
-        description: "Branche ou tag de données (ex. archive/donnees/revision-jury-2026, archive/sujets-latex-2026)"
-        required: true
-        type: string
       type:
         description: "Famille de documents à publier"
         required: true
@@ -29,11 +32,19 @@ on:
         options:
           - corriges
           - sujets
+      branche:
+        description: "Sujets seulement : branche ou tag de données (ex. archive/sujets-latex-2026)"
+        required: false
+        type: string
       dry_run:
         description: "Plan seul, sans envoi (décocher pour l'envoi réel)"
         required: false
         type: boolean
         default: true
+  repository_dispatch:
+    types: [corriges-publies]
+  schedule:
+    - cron: "17 3 * * *"
 
 permissions:
   contents: read
@@ -42,18 +53,24 @@ concurrency:
   group: publication-r2
   cancel-in-progress: false
 
+env:
+  DEPOT_CORRIGES: knoel99/corriges-concours
+
 jobs:
   publier:
-    name: Publication ${{ inputs.type }}
+    name: Publication ${{ inputs.type || 'corriges' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     env:
+      TYPE: ${{ inputs.type || 'corriges' }}
       BRANCHE: ${{ inputs.branche }}
-      TYPE: ${{ inputs.type }}
+      # Envoi réel sauf lancement manuel resté en dry-run.
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
     steps:
       - name: Valider les entrées
         run: |
-          if ! printf '%s' "$BRANCHE" | grep -Eq '^[A-Za-z0-9._/-]{1,100}$'; then
-            echo "::error::nom de branche invalide"; exit 1
+          if [ "$TYPE" = sujets ] && ! printf '%s' "$BRANCHE" | grep -Eq '^[A-Za-z0-9._/-]{1,100}$'; then
+            echo "::error::branche de données absente ou invalide"; exit 1
           fi
 
       - name: Extraire le code (master)
@@ -61,9 +78,35 @@ jobs:
         with:
           ref: master
           path: code
-          fetch-depth: 0
+
+      - name: Extraire le dépôt public des corrigés
+        if: env.TYPE == 'corriges'
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.DEPOT_CORRIGES }}
+          ref: master
+          path: depot
+
+      - name: Commit à publier
+        if: env.TYPE == 'corriges'
+        id: commit
+        run: echo "sha=$(git -C depot rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Déjà publié ?
+        if: env.TYPE == 'corriges' && github.event_name == 'schedule'
+        id: deja
+        uses: actions/cache/restore@v4
+        with:
+          path: publie.txt
+          key: corriges-publie-${{ steps.commit.outputs.sha }}
+          lookup-only: true
+
+      - name: Rien de nouveau
+        if: steps.deja.outputs.cache-hit == 'true'
+        run: 'echo "Commit ${{ steps.commit.outputs.sha }} déjà publié, rien à faire."'
 
       - name: Extraire la branche de données
+        if: env.TYPE == 'sujets'
         uses: actions/checkout@v4
         with:
           ref: ${{ inputs.branche }}
@@ -71,14 +114,17 @@ jobs:
           lfs: false
 
       - uses: actions/setup-python@v5
+        if: steps.deja.outputs.cache-hit != 'true'
         with:
           python-version: "3.12"
 
       - name: Installer le code
+        if: steps.deja.outputs.cache-hit != 'true'
         working-directory: code
         run: pip install -e '.[web]'
 
       - name: Vérifier les secrets R2 (sans les afficher)
+        if: steps.deja.outputs.cache-hit != 'true'
         env:
           R2_BUCKET: ${{ secrets.R2_BUCKET }}
           R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
@@ -98,25 +144,49 @@ jobs:
             exit 1
           fi
 
+      # --- Corrigés : compilation depuis le Markdown du dépôt public -------------------
+      - name: Restaurer les compilations précédentes
+        if: env.TYPE == 'corriges' && steps.deja.outputs.cache-hit != 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            depot/20*/*/*/*.pdf
+            depot/20*/*/*/*.tex
+            depot/20*/*/*/figures/*.pdf
+            depot/20*/*/*/.construction
+          key: corriges-exports-${{ steps.commit.outputs.sha }}
+          restore-keys: corriges-exports-
+
+      - name: Installer la chaîne LaTeX
+        if: env.TYPE == 'corriges' && steps.deja.outputs.cache-hit != 'true'
+        uses: ./depot/.github/actions/chaine-latex
+
+      - name: Compiler les corrigés (incrémental)
+        if: env.TYPE == 'corriges' && steps.deja.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          python3 depot/scripts/exporter/exporter.py --pdf --bilan bilan-pdf.md
+          cat bilan-pdf.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Garder les compilations pour le prochain run
+        if: env.TYPE == 'corriges' && steps.deja.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            depot/20*/*/*/*.pdf
+            depot/20*/*/*/*.tex
+            depot/20*/*/*/figures/*.pdf
+            depot/20*/*/*/.construction
+          key: corriges-exports-${{ steps.commit.outputs.sha }}
+
       - name: Reconstituer le dossier à publier
+        if: steps.deja.outputs.cache-hit != 'true'
         run: |
           set -euo pipefail
           mkdir -p publication/annales publication/copies publication/programmes publication/corriges
           case "$TYPE" in
             corriges)
-              # Markdown, méta et figures SVG : tags d'archive des lots de figures.
-              tags=$(git -C code tag -l 'archive/figures-2026-lot-*')
-              [ -n "$tags" ] || { echo "::error::aucun tag archive/figures-2026-lot-*"; exit 1; }
-              for t in $tags; do
-                git -C code archive "$t" data/generated/corriges \
-                  | tar -x -C publication/corriges --strip-components=3
-              done
-              # Exports PDF/LaTeX (et figures PDF) : branche de données, par-dessus.
-              # Son Markdown (corrige-*.md, méta) remplace celui des tags quand il existe.
-              src=donnees/data/generated/corriges
-              [ -d "$src" ] || { echo "::error::$src absent de la branche"; exit 1; }
-              echo "Markdown de la branche (prioritaire) : $(ls "$src"/corrige-*.md 2>/dev/null | wc -l)"
-              cp -R "$src"/. publication/corriges/
+              python3 -I code/outils/depot-public/vers_publication.py depot publication/corriges
               echo "Markdown : $(ls publication/corriges/corrige-*.md | wc -l)"
               echo "PDF      : $(ls publication/corriges/corrige-*.pdf | wc -l)"
               echo "LaTeX    : $(ls publication/corriges/corrige-*.tex | wc -l)"
@@ -136,6 +206,7 @@ jobs:
           esac
 
       - name: Vérifier l'absence de marque dans le contenu publié
+        if: steps.deja.outputs.cache-hit != 'true'
         working-directory: code
         run: |
           set -euo pipefail
@@ -148,6 +219,7 @@ jobs:
             || { echo "::error::marque trouvée dans le contenu à publier"; exit 1; }
 
       - name: Plan d'envoi (dry-run)
+        if: steps.deja.outputs.cache-hit != 'true'
         working-directory: code/apps/api
         run: |
           set -euo pipefail
@@ -166,7 +238,7 @@ jobs:
           cut -f1 "$RUNNER_TEMP/plan.txt" | sed -n '2,$p' | cut -d/ -f3 | sort | uniq -c | sort -rn | head -20
 
       - name: Envoi réel vers R2
-        if: ${{ !inputs.dry_run }}
+        if: steps.deja.outputs.cache-hit != 'true' && env.DRY_RUN != 'true'
         working-directory: code/apps/api
         env:
           DOCUMENT_STORAGE: ${{ secrets.DOCUMENT_STORAGE }}
@@ -181,3 +253,27 @@ jobs:
           set -euo pipefail
           mapfile -t args < "$RUNNER_TEMP/args"
           DJANGO_DEBUG=true DATABASE_URL= python manage.py sync_docs_to_r2 "${args[@]}"
+
+      - name: Marquer ce commit comme publié
+        if: env.TYPE == 'corriges' && steps.deja.outputs.cache-hit != 'true' && env.DRY_RUN != 'true'
+        run: echo "${{ steps.commit.outputs.sha }}" > publie.txt
+
+      - name: Enregistrer la publication
+        if: env.TYPE == 'corriges' && steps.deja.outputs.cache-hit != 'true' && env.DRY_RUN != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: publie.txt
+          key: corriges-publie-${{ steps.commit.outputs.sha }}
+
+      # Le site lit R2 au déploiement de l'API (sync_catalog_from_r2). Sans ce secret (URL du
+      # deploy hook Render de bellecopie-api), les fichiers attendent le prochain déploiement.
+      - name: Redéployer l'API pour que le site lise les nouveaux fichiers
+        if: steps.deja.outputs.cache-hit != 'true' && env.DRY_RUN != 'true'
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_API }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::notice::RENDER_DEPLOY_HOOK_API absent : le site lira ces fichiers au prochain déploiement de bellecopie-api."
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK" > /dev/null && echo "Déploiement de bellecopie-api demandé."

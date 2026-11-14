@@ -218,7 +218,7 @@ def _lire_candidat(copies_dir, meta_path, lire_meta, ignores):
 
 # Contrat docs/CORRIGES.md : clé de `sorties` → nom de l'objet sous corriges/<slug>/.
 _CORRIGES = (("corrige_brut", "brut.md"), ("corrige_guide", "guide.md"))
-# Exports générés à côté du Markdown (`bellecopie exporter-corriges`), facultatifs.
+# Exports compilés à côté du Markdown (scripts/exporter de corriges-concours), facultatifs.
 _EXPORTS = (".pdf", ".tex")
 
 

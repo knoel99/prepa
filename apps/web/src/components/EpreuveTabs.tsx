@@ -366,7 +366,7 @@ function CorrigesPublies({
   const mode = modeCorrige(demande, dispo);
   if (!mode) return null;
   const choisi = dispo[mode]!;
-  // PDF et source LaTeX du mode affiché (`bellecopie exporter-corriges`), s'ils existent.
+  // PDF et source LaTeX du mode affiché (compilés depuis corriges-concours), s'ils existent.
   const exports = exportsCorrige(slug, mode, stock);
   return (
     <>

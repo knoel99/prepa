@@ -1,6 +1,11 @@
-"""Construit l'arborescence du dépôt public des corrigés (sans rapports ni revues).
+"""Verse dans le dépôt public des corrigés tout juste générés par le moteur (sans revues).
 
-    python3 -I construire_depot.py <data/generated/corriges> <dépôt cible>
+    python3 -I construire_depot.py <data/generated/corriges> <checkout de corriges-concours>
+
+Une fois versés, les corrigés vivent dans knoel99/corriges-concours, seule source : on ne les
+modifie plus dans prepa. Seuls le Markdown, les figures SVG et une méta publique sont écrits ;
+les .tex et .pdf sont compilés par scripts/exporter du dépôt public (docs/DEPOT-PUBLIC.md).
+INDEX.md est réécrit à partir de toutes les épreuves présentes dans le dépôt cible.
 """
 import json
 import shutil
@@ -20,18 +25,11 @@ for meta_f in sorted(SRC.glob("corrige_*.meta.json")):
     for court, prefixe in NATURES.items():
         texte = (SRC / f"{prefixe}_{slug}.md").read_text()
         (cible / f"{court}.md").write_text(texte.replace(f"](figures/{slug}/", "](figures/"))
-        tex = SRC / f"{prefixe}_{slug}.tex"
-        if tex.exists():
-            t = tex.read_text().replace(f"{{figures/{slug}/", "{figures/")
-            (cible / f"{court}.tex").write_text(t)
-        pdf = SRC / f"{prefixe}_{slug}.pdf"
-        if pdf.exists():
-            shutil.copy2(pdf, cible / f"{court}.pdf")
     figs = SRC / "figures" / slug
     if figs.is_dir():
         (cible / "figures").mkdir(exist_ok=True)
         for f in figs.iterdir():
-            if f.is_file() and f.suffix in (".svg", ".pdf"):
+            if f.is_file() and f.suffix == ".svg":
                 shutil.copy2(f, cible / "figures" / f.name)
     modele = (meta.get("modele") or {}).get("model", "?")
     pub = {
@@ -45,17 +43,22 @@ for meta_f in sorted(SRC.glob("corrige_*.meta.json")):
         ],
     }
     (cible / "meta.json").write_text(json.dumps(pub, ensure_ascii=False, indent=2) + "\n")
-    e = meta.get("epreuve") or {}
+    print(slug, ": versé")
+
+for meta_f in sorted(DST.glob("[0-9][0-9][0-9][0-9]/*/*/meta.json")):
+    pub = json.loads(meta_f.read_text())
+    dossier = meta_f.parent
+    slug, banque, annee = dossier.name, dossier.parent.name, dossier.parent.parent.name
+    e = pub.get("epreuve") or {}
     conc, fil, mat = e.get("concours", banque), e.get("filiere", ""), e.get("matiere", "")
     lignes.append((annee, banque, conc, fil, mat, slug))
 
 with open(DST / "INDEX.md", "w") as out:
     out.write("# Index des corrigés\n\n| Année | Concours | Filière | Épreuve | Brut | Guidé |\n")
     out.write("|---|---|---|---|---|---|\n")
-    for annee, banque, conc, fil, mat, slug in lignes:
+    for annee, banque, conc, fil, mat, slug in sorted(lignes, key=lambda x: x[5]):
         p = f"{annee}/{banque}/{slug}"
         out.write(
-            f"| {annee} | {conc} | {fil} | {mat} | [md]({p}/brut.md) · [pdf]({p}/brut.pdf)"
-            f" | [md]({p}/guide.md) · [pdf]({p}/guide.pdf) |\n"
+            f"| {annee} | {conc} | {fil} | {mat} | [md]({p}/brut.md) | [md]({p}/guide.md) |\n"
         )
-print(len(lignes), "épreuves")
+print(len(lignes), "épreuves dans l'index")

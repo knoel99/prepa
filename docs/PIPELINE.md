@@ -218,22 +218,27 @@ Sur une base vide, avec le registre de master au 2026-11-13 : 17 fiches du manif
 
 ## Publication R2 depuis GitHub Actions (`publication-r2.yml`)
 
-Sans poste ni accès à Postgres : `gh workflow run publication-r2.yml -f branche=<branche ou tag de
-données> -f type=corriges|sujets`. Le code vient de `master`, la branche ne fournit que les
-fichiers. Pour `corriges`, le dossier réunit le Markdown et les SVG des tags
-`archive/figures-2026-lot-*` et les `.tex`/`.pdf` de la branche ; quand la branche porte aussi le
-Markdown (`archive/donnees/revision-jury-2026`), il prime sur celui des tags. Les autres familles
-reçoivent des dossiers vides. `dry_run` vaut `true` par défaut : le journal montre le plan et
-rien ne part ; relancer avec `-f dry_run=false` pour l'envoi réel. Une étape refuse tout contenu
+Sans poste ni accès à Postgres. **Corrigés** : la source est le dépôt public
+`knoel99/corriges-concours` (`master`), plus aucune branche de données. Le workflow le récupère,
+compile `.tex` et `.pdf` (`scripts/exporter`, incrémental, cache d'un run à l'autre), convertit au
+format plat (`outils/depot-public/vers_publication.py`) et envoie. Il part après chaque fusion
+sur le dépôt public (`repository_dispatch` « corriges-publies », si le secret
+`PREPA_DISPATCH_TOKEN` y est posé), chaque nuit (sauté si le commit est déjà publié) ou à la
+main : `gh workflow run publication-r2.yml -f type=corriges`. **Sujets LaTeX** : à la main,
+depuis une branche de données, `-f type=sujets -f branche=<branche ou tag>`. Le code vient de
+`master`. Les autres familles reçoivent des dossiers vides. À la main, `dry_run` vaut `true` par
+défaut : le journal montre le plan et rien ne part ; relancer avec `-f dry_run=false` pour
+l'envoi réel. En fin d'envoi, le workflow demande un déploiement de `bellecopie-api` (secret
+`RENDER_DEPLOY_HOOK_API`, facultatif) pour que `sync_catalog_from_r2` relise R2. Une étape refuse tout contenu
 qui porte encore une marque ou un nom de site (`bellecopie.export.sans_marque --verifier`).
 Secrets lus dans `secrets.R2_*` (et `DOCUMENT_STORAGE`) ; s'ils manquent, le job échoue sans rien
 afficher.
 
 **Données archivées.** Les branches de données ne sont jamais mergées dans `master` : une fois
-publiées, elles sont gardées en tag `archive/<branche>` puis supprimées. Version en ligne depuis le
-2026-11-11 : `archive/donnees/revision-jury-2026` (140 corrigés 2026 révisés avec les rapports de
-jury) ; la précédente, `archive/donnees/corriges-sans-marque`, sert de retour arrière (republier
-ce tag rétablit les corrigés d'avant la révision).
+publiées, elles sont gardées en tag `archive/<branche>` puis supprimées. Les corrigés n'en passent
+plus par là : leur dernière version en branche de données est
+`archive/donnees/corrections-2026-11-12`, versée telle quelle dans le dépôt public. Un retour
+arrière se fait désormais par `git revert` sur le dépôt public, puis publication.
 
 `make pipeline-r2` envoie les blobs puis lance `sync_catalog_from_r2` sur le
 `DATABASE_URL` exporté (Postgres de production). La commande aligne les fiches
