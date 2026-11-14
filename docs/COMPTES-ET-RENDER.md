@@ -17,8 +17,9 @@ noté. Les tables `auth_abonnement`, `auth_abonnement_clos`, `auth_evenement_str
 (`discussions.0007`), `auth_depot` (`depots.0002`), `auth_sujet_inedit`
 (`entrainement.0002`) `auth_ia_gratuite_jour` (`ia_gratuite.0002`) sont supprimées
 par migration (le `search_path` `auth, catalogue, public` résout les noms). Les apps
-`depots`, `entrainement` et `ia_gratuite` ne gardent que `apps.py` et `migrations/` :
-à retirer d'`INSTALLED_APPS` après déploiement de la migration de suppression. Les
+`depots`, `entrainement` et `ia_gratuite`, réduites à leurs migrations, ont été retirées
+du code (2026-11-14) une fois ces migrations déployées ; leurs lignes de
+`django_migrations` restent en base, sans effet. Les
 pistes Stripe, dépôt et correction IA ci-dessous sont abandonnées.
 
 ### Schémas et rôles
