@@ -110,12 +110,6 @@ INSTALLED_APPS = [
     "catalog",
     "comptes",
     "discussions",
-    # Apps réduites à `apps.py` + `migrations/` : leur dernière migration supprime
-    # les tables (fonctions retirées). À retirer d'INSTALLED_APPS après déploiement
-    # de la migration de suppression.
-    "entrainement",
-    "depots",
-    "ia_gratuite",
 ]
 
 # Même valeur que sur bellecopie-front. Vide : /api/catalog/ est refusé.
