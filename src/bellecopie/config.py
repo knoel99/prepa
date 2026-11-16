@@ -43,13 +43,6 @@ SUBJECTS_DIR = _resolve_dir(GENERATED_DIR, "subjects", "sujets")
 EVALUATIONS_DIR = GENERATED_DIR / "evaluations"  # comparaisons + évaluations de copies
 CHARTS_DIR = _resolve_dir(GENERATED_DIR, "charts", "graphiques")
 CAPACITY_RESULTS_DIR = _resolve_dir(GENERATED_DIR, "capacity", "capacite")
-LOGS_DIR = GENERATED_DIR / "logs"
-
-# Alias de transition (à retirer une fois les imports migrés).
-CAPACITE_DIR = CAPACITY_SOURCES_DIR
-SUJETS_DIR = SUBJECTS_DIR
-GRAPHIQUES_DIR = CHARTS_DIR
-CAPACITE_RESULTATS_DIR = CAPACITY_RESULTS_DIR
 
 # Doctrine et conclusions (versionnées, sans citation protégée).
 DOCS_DIR = ROOT / "docs"
