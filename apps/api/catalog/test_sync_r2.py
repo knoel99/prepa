@@ -668,6 +668,35 @@ class SyncCatalogTests(TestCase):
         self.assertEqual(redirection.status_code, 302)
         self.assertEqual(redirection["Location"], "https://banque.example/ccinp")
 
+    def test_rattache_copie_et_corriges_du_meme_fournisseur(self):
+        """L'unicité est (épreuve, provider, nature) : un corrigé ne doit pas
+        partir avec la fiche liste parce que la copie du même fournisseur est
+        déjà rattachée."""
+        source = ExamContext.objects.create(
+            concours="ccinp",
+            filiere=FILIERE_CCINP,
+            matiere="francais-philosophie",
+            annee=2026,
+            slug=SLUG_CCINP,
+            sujet_url="https://banque.example/ccinp",
+        )
+        for nature in ("copie", "corrige_brut", "corrige_guide"):
+            GeneratedCopy.objects.create(
+                epreuve=source,
+                provider="claude-code",
+                nature=nature,
+                model="claude",
+                contenu=f"texte {nature}",
+                published=True,
+            )
+        _commande(set(), {CLE_CCINP_MD, CLE_CCINP_PDF})
+        cible = ExamContext.objects.get(slug=_slug_ccinp("mp"))
+        self.assertEqual(
+            sorted(cible.copies.values_list("nature", flat=True)),
+            ["copie", "corrige_brut", "corrige_guide"],
+        )
+        self.assertEqual(GeneratedCopy.objects.count(), 3)
+
     def test_ne_reecrit_pas_une_filiere_deja_simple(self):
         existante = ExamContext.objects.create(
             concours="ccinp",

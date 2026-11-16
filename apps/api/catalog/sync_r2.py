@@ -551,7 +551,7 @@ def ecrire(plan: Plan) -> None:
             cible = ExamContext.objects.filter(slug=suppression.slug_cible).first()
             if cible is not None:
                 for copie in list(source.copies.all()):
-                    if cible.copies.filter(provider=copie.provider).exists():
+                    if cible.copies.filter(provider=copie.provider, nature=copie.nature).exists():
                         continue
                     copie.epreuve = cible
                     copie.save(update_fields=["epreuve", "updated_at"])
