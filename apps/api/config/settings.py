@@ -43,10 +43,8 @@ def _env_int(name: str, default: int, *, minimum: int, maximum: int) -> int:
 
 
 def _chemin_documents() -> Path:
-    """Racine du store fichiers. `BELLECOPIE_DOCUMENTS_DIR` prime sur `BELLECOPIE_ANNALES_DIR`."""
+    """Racine du store fichiers (`BELLECOPIE_DOCUMENTS_DIR`), `<dépôt>/data` par défaut."""
     explicite = (os.getenv("BELLECOPIE_DOCUMENTS_DIR") or "").strip()
-    if not explicite:
-        explicite = (os.getenv("BELLECOPIE_ANNALES_DIR") or "").strip()
     if explicite:
         return Path(explicite).expanduser()
     # apps/api/config/settings.py → apps/api → apps → racine du dépôt.
