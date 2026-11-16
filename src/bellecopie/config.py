@@ -8,6 +8,7 @@ Point de vérité unique des chemins. Tout vit sous `data/` :
 from __future__ import annotations
 
 import os
+import warnings
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -57,8 +58,13 @@ ANNEE_MAX = 2026
 
 
 def env_projet(suffixe: str, defaut: str | None = None) -> str | None:
-    """Variable BELLECOPIE_<suffixe>, avec repli sur l'ancien préfixe PREPA_<suffixe>."""
-    return os.getenv(f"BELLECOPIE_{suffixe}") or os.getenv(f"PREPA_{suffixe}", defaut)
+    """Variable BELLECOPIE_<suffixe>. L'ancien préfixe PREPA_ n'est plus lu : il est signalé."""
+    if f"PREPA_{suffixe}" in os.environ and f"BELLECOPIE_{suffixe}" not in os.environ:
+        warnings.warn(
+            f"PREPA_{suffixe} n'est plus lu : renommez-la BELLECOPIE_{suffixe}",
+            stacklevel=2,
+        )
+    return os.getenv(f"BELLECOPIE_{suffixe}", defaut)
 
 
 # Modèles par défaut (surchargés par .env).
@@ -71,7 +77,7 @@ MISTRAL_OCR_MODEL = env_projet("MISTRAL_OCR_MODEL", "mistral-ocr-latest")
 # Fournisseurs compatibles OpenAI : trois paliers (small/medium/large) par distributeur,
 # définis dans le registre `src/bellecopie/llm/openai_compat.py` (base_url, clés, tarifs, modes
 # de réflexion). Chaque modèle de palier est surchargeable par BELLECOPIE_MODEL_<PROVIDER>_<TIER>
-# (ex. BELLECOPIE_MODEL_OPENAI_LARGE=gpt-5.5-pro ; ancien préfixe PREPA_ accepté en repli).
+# (ex. BELLECOPIE_MODEL_OPENAI_LARGE=gpt-5.5-pro).
 
 
 def require_env(name: str) -> str:
