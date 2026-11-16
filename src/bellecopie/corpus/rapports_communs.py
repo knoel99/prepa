@@ -296,18 +296,6 @@ def extraire(
         sortie.save(destination, garbage=3, deflate=True)
 
 
-def plan_rognages(source_mines: Path) -> dict[str, dict[int, Rognage]]:
-    """Slug Mines-Ponts → rognage des pages partagées avec une autre épreuve."""
-    import fitz
-
-    with fitz.open(source_mines) as doc:
-        signets, en_haut = _signets_et_positions(doc)
-        return {
-            sg: rognages_extrait(signets, chemins, doc.page_count, en_haut)
-            for sg, chemins in MINES_PONTS_2026.items()
-        }
-
-
 def plan(source_mines: Path | None, source_ats: Path | None) -> dict[str, list[int]]:
     """Slug → pages de l'extrait, pour les documents fournis."""
     import fitz

@@ -60,7 +60,7 @@ Le dépôt est un monorepo en trois couches : **moteur** (`src/bellecopie/`), **
 | `generation/` | Moteur de production : **copies IA** (`copy.py`, dont `documents_programmes()` partagé) **et sujets** (`subject.py`) ; `latex.py` = sortie `--format latex` (préambule imposé + compilation pdflatex) |
 | `benchmark/` | Mesure : échelle `touriste..jury` (`levels.py`), `compare`, `grade` (barème X), `campaign`, `charts` |
 | `llm/` | Couche d'appel — `AnthropicProvider` (Claude) **et** `OpenAICompatibleProvider` (7 distributeurs), contrat `Provider` commun + logique partagée dans `llm/common.py` (comptage questions, meta, `relancer_api` backoff sur 429/5xx) |
-| `prompts/` | Prompts de génération (`copy`, `subject`, `tutor` — ce dernier sans consommateur actif depuis le retrait du tuteur) |
+| `prompts/` | Prompts de génération (`copy`, `subject`) |
 
 `config.py` est le **point de vérité unique des chemins** (tout sous `data/`) et des modèles par défaut. `cli.py` ne fait que router vers le `main(argv)` de chaque module — chaque sous-commande parse ses propres arguments.
 
