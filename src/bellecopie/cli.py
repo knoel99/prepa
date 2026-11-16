@@ -85,6 +85,11 @@ def _copie(argv: list[str]) -> int:
         "compilé en PDF dans la foulée",
     )
     args = p.parse_args(argv)
+    if args.niveau and (args.sujet or args.rapport or args.programmes):
+        p.error(
+            "--niveau résout sujet, rapport et programmes via le corpus : "
+            "retirer --sujet/--rapport/--programme, ou retirer --niveau"
+        )
     # Le style « cours » écrit dans des fichiers distincts (suffixe _cours) pour ne pas
     # écraser la version concours de la même épreuve.
     style_suf = "_cours" if args.style == "cours" else ""
