@@ -34,12 +34,23 @@ function retirerTransmises(entetes: Headers) {
   entetes.delete("forwarded");
 }
 
+/** Chemin tel que Django le verra : gunicorn décode `PATH_INFO` (`%2F` → `/`). */
+function cheminDecode(pathname: string): string | null {
+  try {
+    return decodeURIComponent(pathname);
+  } catch {
+    return null;
+  }
+}
+
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
+  const decode = cheminDecode(pathname);
 
   // Le compteur de vues passe par `/vues/<slug>` (cookie, robots, débit) :
   // le navigateur ne poste pas d'identifiant de son choix à Django.
-  if (estAuth(pathname) || estVoieVueApi(pathname)) {
+  const fermee = decode === null ? estApi(pathname) : estAuth(decode) || estVoieVueApi(decode);
+  if (fermee) {
     return NextResponse.json({ detail: "Cette voie n'est pas publique." }, { status: 404 });
   }
 

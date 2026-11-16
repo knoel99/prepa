@@ -203,6 +203,19 @@ describe("slash du proxy /api", { timeout: 180_000 }, () => {
       false,
     );
 
+    // Gunicorn décode PATH_INFO : `%2F` ou `%61` atteindraient /api/auth côté Django.
+    const nbAvantEncodes = recus.length;
+    for (const chemin of [
+      "/api/auth%2Fjeton/",
+      "/api/%61uth/jeton/",
+      "/api/catalog/epreuves/demo/vu%65/",
+      "/api/auth%ZZ/",
+    ]) {
+      const encode = await chaine(`${base}${chemin}`);
+      assert.deepEqual(encode.map((saut) => saut.status), [404], `${chemin} ${detail(encode)}`);
+    }
+    assert.equal(recus.length, nbAvantEncodes, "aucune voie encodée ne doit atteindre Django");
+
     const catalogue = await chaine(`${base}/api/catalog/epreuves/?q=1`);
     assert.deepEqual(
       catalogue.map((saut) => saut.status),
