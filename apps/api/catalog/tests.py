@@ -561,33 +561,6 @@ class SeedDemoTests(AvecFront, TestCase):
         )
 
 
-class IngestDocumentsTests(TestCase):
-    """Les commandes PDF historiques sont des no-op : elles ne touchent pas le catalogue."""
-
-    def test_vider_documents_officiels_preserve_copies_et_urls(self):
-        ep = ExamContext.objects.create(
-            concours="X-ENS",
-            filiere="MP",
-            matiere="Maths A",
-            annee=2022,
-            slug="x-ens_mp_maths-a_2022",
-            sujet_url="https://exemple.test/sujet.pdf",
-            rapport_url="https://exemple.test/rapport.pdf",
-        )
-        GeneratedCopy.objects.create(
-            epreuve=ep, provider="opus", model="m", contenu="# copie", avec_rapport_jury=True
-        )
-        call_command("vider_documents_officiels")
-        call_command("vider_documents_officiels", "--dry-run")
-        self.assertEqual(ExamContext.objects.count(), 1)
-        copie = GeneratedCopy.objects.get()
-        self.assertEqual(copie.contenu, "# copie")
-        self.assertTrue(copie.avec_rapport_jury)
-        ep.refresh_from_db()
-        self.assertEqual(ep.sujet_url, "https://exemple.test/sujet.pdf")
-        self.assertEqual(ep.rapport_url, "https://exemple.test/rapport.pdf")
-
-
 class IngestCommandTests(TestCase):
     """Le pont moteur → SaaS : lit les .meta.json et upsert sans doublon."""
 
@@ -810,7 +783,6 @@ class IngestAnnalesDossiersTests(AvecFront, TestCase):
             self.assertEqual(ExamContext.objects.count(), 0)
 
     def test_upsert_maths_a_et_ccinp_dans_la_liste(self):
-        from catalog.corpus_v1 import filtrer_v1
 
         with tempfile.TemporaryDirectory() as tmp:
             racine = Path(tmp)
@@ -850,7 +822,7 @@ class IngestAnnalesDossiersTests(AvecFront, TestCase):
             self.assertEqual(ExamContext.objects.filter(slug="x-ens_mp_maths-a_2022").count(), 1)
             self.assertEqual(ExamContext.objects.filter(slug="ccinp_mp_physique_2019").count(), 1)
 
-            slugs = set(filtrer_v1(ExamContext.objects.all()).values_list("slug", flat=True))
+            slugs = set(ExamContext.objects.all().values_list("slug", flat=True))
             self.assertIn("ccinp_mp_physique_2019", slugs)
             liste = self.client.get(
                 "/api/catalog/epreuves/",

@@ -15,7 +15,6 @@ from rest_framework.response import Response
 from rest_framework.throttling import AnonRateThrottle
 from rest_framework.views import APIView
 
-from .corpus_v1 import filtrer_v1
 from .fenetre import annoter
 from .models import NATURES_CORRIGE, ExamContext, GeneratedCopy
 from .serializers import ExamContextListSerializer
@@ -36,7 +35,7 @@ class VueEpreuveView(APIView):
     throttle_classes = [PlafondVues]
 
     def post(self, request, slug: str):
-        epreuve = epreuve_par_slug(filtrer_v1(ExamContext.objects.all()), slug)
+        epreuve = epreuve_par_slug(ExamContext.objects.all(), slug)
         if epreuve is None:
             raise Http404
         visiteur = request.data.get("visiteur") if isinstance(request.data, dict) else None
@@ -65,7 +64,7 @@ class AccueilCatalogueView(_CachePublicMixin, APIView):
             )
         )
         concours = (
-            filtrer_v1(ExamContext.objects.all())
+            ExamContext.objects.all()
             .annotate(corrigee=corrigee)
             .order_by()
             .values("concours")
@@ -86,7 +85,7 @@ class AccueilCatalogueView(_CachePublicMixin, APIView):
             for ligne in concours
         ]
         plus_vues = (
-            filtrer_v1(annoter(ExamContext.objects.all()))
+            annoter(ExamContext.objects.all())
             .filter(nb_vues__gt=0)
             .order_by("-nb_vues", "-annee", "concours", "filiere", "matiere")[:TAILLE_PLUS_VUES]
         )

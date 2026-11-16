@@ -25,6 +25,7 @@ from rest_framework.throttling import AnonRateThrottle, SimpleRateThrottle, User
 from rest_framework.views import APIView
 from rest_framework_simplejwt.authentication import JWTAuthentication
 from rest_framework_simplejwt.exceptions import TokenError
+from rest_framework_simplejwt.token_blacklist.models import BlacklistedToken, OutstandingToken
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.views import TokenRefreshView
 
@@ -76,12 +77,6 @@ _ERREURS_FOURNISSEUR = (
     EmailFournisseurAbsent,
     RattachementNonImplemente,
 )
-
-try:
-    from rest_framework_simplejwt.token_blacklist.models import BlacklistedToken, OutstandingToken
-except ImportError:  # pragma: no cover - l'app blacklist est installée en V1
-    BlacklistedToken = None
-    OutstandingToken = None
 
 
 class PorteeAuth(MarquePortee, AnonRateThrottle):
@@ -306,8 +301,6 @@ def _discussions(user) -> list[dict]:
 
 
 def _revoquer_tout(user) -> None:
-    if OutstandingToken is None or BlacklistedToken is None:
-        return
     for en_cours in OutstandingToken.objects.filter(user=user):
         BlacklistedToken.objects.get_or_create(token=en_cours)
 

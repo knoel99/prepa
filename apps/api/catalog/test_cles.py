@@ -1,4 +1,4 @@
-"""Clés hiérarchiques : correspondance des noms, et fiche qui liste sans choisir."""
+"""Clés hiérarchiques : segments, et fiche qui liste sans choisir."""
 
 from __future__ import annotations
 
@@ -13,7 +13,6 @@ from bellecopie.corpus.index import slug
 from catalog.cles import (
     assembler,
     cle_pdf_fiche,
-    correspondre,
     reecrire_cle_plate,
     segments_epreuve,
 )
@@ -27,51 +26,7 @@ PHRASE_HAIKU = "Variante haiku 2022."
 PHRASE_VOISINE = "Markdown voisin à ne pas lire."
 
 
-class CorrespondanceTests(TestCase):
-    def test_exemples_du_contrat(self):
-        lignes = {
-            ligne.ancien: ligne
-            for ligne in correspondre(
-                [
-                    "corrige_x-ens_mp_maths-a_2022_opus_high.md",
-                    "copie_centrale-supelec_mp-mpi_maths-1_2026_claude-code_latex.pdf",
-                    "copies/x-ens_mp_maths-a_2022.md",
-                ]
-            )
-        }
-        self.assertEqual(
-            lignes["corrige_x-ens_mp_maths-a_2022_opus_high.md"].cle,
-            "copies/x-ens/mp/maths-a/2022/opus-high.md",
-        )
-        self.assertEqual(
-            lignes["copie_centrale-supelec_mp-mpi_maths-1_2026_claude-code_latex.pdf"].cle,
-            "copies/centrale-supelec/mp/maths-1/2026/claude-code.pdf",
-        )
-        # Même épreuve que la variante opus-high : la clé plate ne devient pas copie.md.
-        plate = lignes["copies/x-ens_mp_maths-a_2022.md"]
-        self.assertIsNone(plate.cle)
-        self.assertIn("plusieurs", plate.motif)
-        self.assertNotIn(
-            "copies/centrale-supelec/mp/maths-1/2026/claude-code.md",
-            [ligne.cle for ligne in lignes.values()],
-        )
-        self.assertNotIn(
-            "copies/centrale-supelec/mp-mpi/maths-1/2026/claude-code.pdf",
-            [ligne.cle for ligne in lignes.values()],
-        )
-
-    def test_cle_plate_seule_devient_copie(self):
-        (ligne,) = correspondre(["copies/x-ens_mp_maths-a_2022.md"])
-        self.assertEqual(ligne.cle, "copies/x-ens/mp/maths-a/2022/copie.md")
-        self.assertEqual(ligne.motif, "copie unique")
-
-    def test_pdf_et_md_du_meme_nom_ne_sont_pas_devines(self):
-        lignes = correspondre(["data/generated/copies/copie_x-ens_mp_maths-a_2022_opus_latex.pdf"])
-        self.assertEqual(
-            [ligne.cle for ligne in lignes],
-            ["copies/x-ens/mp/maths-a/2022/opus.pdf"],
-        )
-
+class SegmentsTests(TestCase):
     def test_segments_suivent_le_slug(self):
         segments = segments_epreuve("X-ENS", "MP", "Maths A", 2022)
         self.assertEqual(segments, ("x-ens", "mp", "maths-a", "2022"))
@@ -80,32 +35,6 @@ class CorrespondanceTests(TestCase):
             segments_epreuve("Centrale-Supélec", "MP-MPI", "Maths 1", 2026),
             ("centrale-supelec", "mp", "maths-1", "2026"),
         )
-
-    def test_fixtures_demo_reellement_presentes(self):
-        depot = Path(__file__).resolve().parents[3]
-        demo = depot / "apps/api/catalog/fixtures/demo"
-        trouves = sorted(
-            chemin.relative_to(depot).as_posix()
-            for chemin in demo.glob("copie_*")
-            if chemin.is_file()
-        )
-        self.assertEqual(
-            trouves,
-            [
-                "apps/api/catalog/fixtures/demo/copie_demo_mp_maths-a_2024_copie-ia.md",
-                "apps/api/catalog/fixtures/demo/copie_demo_mp_maths-a_2024_corrige.md",
-            ],
-        )
-        lignes = correspondre(trouves)
-        self.assertEqual(
-            [ligne.cle for ligne in lignes],
-            [
-                "copies/demo/mp/maths-a/2024/copie-ia.md",
-                "copies/demo/mp/maths-a/2024/corrige.md",
-            ],
-        )
-        self.assertTrue(all(ligne.motif == "variante" for ligne in lignes))
-        self.assertNotIn("copies/demo/mp/maths-a/2024/copie.md", [ligne.cle for ligne in lignes])
 
 
 class FicheVariantesTests(AvecFront, TestCase):

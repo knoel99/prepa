@@ -466,18 +466,3 @@ def parcourir(racine: Path | str, prefix: str = "") -> tuple[list[FichierLocal],
                 continue
             acceptes.append(FichierLocal(cle_ok, chemin))
     return acceptes, ignores
-
-
-def envoyer_arbre(racine: Path | str, *, client, bucket: str, prefix: str = "") -> list[str]:
-    """Upload des clés acceptées. Écrase une clé déjà présente (put)."""
-    acceptes, _ignores = parcourir(racine, prefix)
-    cles: list[str] = []
-    for fichier in acceptes:
-        client.upload_file(
-            str(fichier.chemin),
-            bucket,
-            fichier.cle,
-            ExtraArgs={"ContentType": content_type_pour(fichier.cle)},
-        )
-        cles.append(fichier.cle)
-    return cles
