@@ -257,10 +257,13 @@ REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_CLASSES": ["config.limitation.LectureAnonyme"],
     "EXCEPTION_HANDLER": "config.limitation.gestionnaire_exceptions",
     "DEFAULT_THROTTLE_RATES": {
-        # Lecture du catalogue, par adresse. Large : une navigation d'étudiant
+        # Lecture du catalogue, par visiteur (X-Bellecopie-Client). Large : un étudiant
         # ne doit pas s'y heurter. Les vues fonction (sujet, document) partagent
         # cette portée.
         "anon": os.getenv("API_THROTTLE_ANON", "600/min"),
+        # Appels du serveur Next sans adresse de visiteur (rendu serveur, MCP, balise),
+        # tous ensemble. Haut : le cache Next (revalidate) absorbe déjà l'essentiel.
+        "anon_serveur": os.getenv("API_THROTTLE_ANON_SERVEUR", "6000/min"),
         # Lien de confirmation et lien de réinitialisation consommé, par IP.
         # Ces gestes sont rares ; le BFF n'y distingue pas les clients.
         "auth": os.getenv("API_THROTTLE_AUTH", "30/min"),
