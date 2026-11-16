@@ -16,9 +16,15 @@ from __future__ import annotations
 
 import importlib
 import pkgutil
+import re
 from dataclasses import dataclass, replace
 
 from .index import slug
+
+
+def _est_pdf(url: str) -> bool:
+    """Un `.pdf`, ou un document servi par `devenirenseignant.gouv.fr/media/<id>/download`."""
+    return url.endswith(".pdf") or bool(re.search(r"/media/\d+/download$", url))
 
 
 @dataclass(frozen=True)
@@ -50,9 +56,9 @@ class EpreuveExterne:
         out: dict[str, str] = {}
         if self.lien_seulement:
             return out
-        if self.sujet_url and self.sujet_url.endswith(".pdf"):
+        if self.sujet_url and _est_pdf(self.sujet_url):
             out[f"{self.dossier}/sujet.pdf"] = self.sujet_url
-        if self.rapport_url and self.rapport_url.endswith(".pdf"):
+        if self.rapport_url and _est_pdf(self.rapport_url):
             out[f"{self.dossier}/rapport.pdf"] = self.rapport_url
         return out
 

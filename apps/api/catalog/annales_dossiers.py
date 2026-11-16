@@ -44,6 +44,12 @@ LIBELLES_CONCOURS: dict[str, str] = {
     "g2e": "G2E",
     "centrale": "Centrale",
     "mines": "Mines",
+    "agregation": "Agrégation",
+    "capes": "CAPES",
+    "insp": "INSP",
+    "iep": "IEP",
+    "geipi-polytech": "Geipi Polytech",
+    "concours-general": "Concours général",
 }
 
 _DOSSIER = re.compile(

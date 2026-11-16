@@ -216,9 +216,9 @@ Classés par adéquation au moteur, du plus prometteur au moins prometteur.
 | **L2** | Annales 2015–2025 des banques ingénieurs (Mines-Ponts, Centrale, CCINP d'abord), données par fichier — *fait : Mines-Ponts 2015–2025, Centrale-Supélec 2017–2025, CCINP 2015–2025 ; autres banques à suivre* | L0 |
 | **L3** | BCE + ECRICOME **maths** ECG/ECT 2015–2026, renommage HEC → BCE — *renommage, registres et corrigés maths 2025–2026 faits (2026-11-13) ; sessions 2015–2024 à suivre* | programmes ECG |
 | **L4** | Format « dissertation » (barème, corrigé, prompt public) puis ESH, HGGMC, CG, synthèse — *format fait ; corrigés rédactionnels BCE/ECRICOME 2025–2026 produits* | L3 |
-| **L5** | Agrégation et CAPES (maths, physique-chimie) | L0, réutilise la chaîne maths |
-| **L6** | BEL, Concours général, puis haute fonction publique et IEP | L4 |
-| **L7** | Catalogue seul (sans génération) : langues ELVi, post-bac, admissions parallèles | — |
+| **L5** | Agrégation et CAPES (maths, physique-chimie) — *registre fait (2026-11-16) : 28 épreuves 2025–2026, concours externes, deux formats CAPES 2026 (bac+5, bac+3) portés par la matière ; rapport 2026 d'agrégation de maths non publié ; rapport 2025 d'agrégation de maths de 160 pages à découper ; programmes à déposer (`chercheur-programmes`)* | L0, réutilise la chaîne maths |
+| **L6** | BEL, Concours général, puis haute fonction publique et IEP — *INSP externe 2026 (5 épreuves, rapport commun de 163 pages à découper), IEP 1re année 2025 et 2026 (rapport 2026 non publié) et Concours général 2025 (lien seulement) faits au registre le 2026-11-16 ; BEL, ENM (annales en ZIP imbriqué), INSP 2025 et Concours général 2026 (Eduscol répond 403) restent à faire* | L4 |
+| **L7** | Catalogue seul (sans génération) : langues ELVi, post-bac, admissions parallèles — *Geipi Polytech 2026 fait (lien seulement) ; Puissance Alpha et Avenir : aucun PDF public (formulaire) ; ELVi et admissions parallèles à faire* | — |
 
 Côté site, chaque nouvelle banque demande : un libellé dans `apps/web/src/lib/banques.ts`, les
 filières dans `apps/api/catalog/filieres.py` et `apps/web/src/lib/filieres.ts`, et pour les

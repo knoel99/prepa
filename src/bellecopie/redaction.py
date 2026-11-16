@@ -57,6 +57,9 @@ MOTIFS: tuple[tuple[str, str], ...] = (
     ("histoire geographie et geopolitique", DISSERTATION),
     ("histoire geographie geopolitique", DISSERTATION),
     ("culture generale", DISSERTATION),
+    # INSP (note de réflexion) et IEP : dissertation sur une question d'ordre général.
+    ("question contemporaine", DISSERTATION),
+    ("questions contemporaines", DISSERTATION),
     ("geopolitique", DISSERTATION),
     ("esh", DISSERTATION),
     ("hggmc", DISSERTATION),
