@@ -196,8 +196,8 @@ Sur une base vide, avec le registre de master au 2026-11-13 : 17 fiches du manif
   `catalogue_document`) a été supprimé par `0004_suppression_document`. Les blobs
   éventuellement encore présents sont abandonnés à la migration ; les URL officielles
   restent sur `ExamContext` (ajoutées en `0003`).
-- `ingest_documents` sans `--r2` et `vider_documents_officiels` n'écrivent
-  rien. `make pipeline` appelle encore la première pour ne pas casser les scripts.
+- `ingest_documents` sans `--r2` n'écrit rien. `make pipeline` l'appelle encore
+  pour ne pas casser les scripts.
   `ingest_documents --r2` envoie les blobs (même effet que
   `sync_docs_to_r2 --canonique`) et n'écrit toujours pas en base.
 - Les drapeaux `has_sujet` / `has_rapport` reflètent la présence d'une URL dans le

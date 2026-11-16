@@ -27,7 +27,6 @@ from catalog.document_store import (
     R2DocumentStore,
     client_r2,
     client_s3,
-    envoyer_arbre,
     exiger_cle_publiee,
     get_document_store,
     normaliser_cle,
@@ -785,10 +784,3 @@ class SyncR2Tests(SimpleTestCase):
             self.assertRaises(CommandError),
         ):
             call_command("sync_docs_to_r2", "--dir", str(self.racine))
-
-    def test_envoyer_arbre(self):
-        client = MagicMock()
-        cles = envoyer_arbre(self.racine, client=client, bucket="b", prefix="")
-        self.assertIn("copies/x-ens_mp_maths-a_2022.md", cles)
-        self.assertNotIn("lien.md", cles)
-        client.upload_file.assert_called()

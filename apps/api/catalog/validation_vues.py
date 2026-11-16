@@ -17,7 +17,6 @@ from rest_framework.throttling import UserRateThrottle
 from rest_framework.views import APIView
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
-from catalog.corpus_v1 import filtrer_v1
 from catalog.models import ExamContext, GeneratedCopy, ValidationCorrige
 from catalog.views import epreuve_par_slug
 
@@ -42,7 +41,7 @@ def _sans_cache(response):
 
 
 def _epreuve(slug: str) -> ExamContext:
-    epreuve = epreuve_par_slug(filtrer_v1(ExamContext.objects.all()), slug)
+    epreuve = epreuve_par_slug(ExamContext.objects.all(), slug)
     if epreuve is None:
         raise Http404
     return epreuve

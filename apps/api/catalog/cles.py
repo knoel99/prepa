@@ -10,13 +10,11 @@ Cette fonction ne lit pas le disque, n'écrit rien et n'envoie rien.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
 
 from bellecopie.corpus.index import _slugify
-from catalog.filieres import decouper_liste, filiere_canonique
+from catalog.filieres import filiere_canonique
 
 _ANNEE = re.compile(r"^\d{4}$")
-_EXT = ("md", "markdown", "pdf")
 _EXT_MD = {"md", "markdown"}
 
 
@@ -117,30 +115,6 @@ def cle_pdf_fiche(
     return cle_annale(segments_epreuve(concours, filiere, matiere, annee), role, "pdf")
 
 
-def cle_copie(segments: tuple[str, str, str, str], variante: str, ext: str) -> str:
-    concours, filiere, matiere, annee = segments
-    return f"copies/{concours}/{filiere}/{matiere}/{annee}/{variante}.{ext}"
-
-
-@dataclass(frozen=True)
-class LigneCorrespondance:
-    """Un fichier trouvé, et la clé qu'il prendrait. ``cle`` vide : il n'est pas repris."""
-
-    ancien: str
-    cle: str | None
-    motif: str
-
-
-@dataclass(frozen=True)
-class _Brouillon:
-    ancien: str
-    sorte: str  # variante | plat | annale
-    segments: tuple[str, str, str, str]
-    variante: str
-    ext: str
-    role: str
-
-
 def assembler(cles: list | None) -> list[dict[str, str | None]]:
     """Regroupe les clés stockées par variante. Un PDF ne crée pas de clé Markdown."""
     if not cles:
@@ -168,90 +142,6 @@ def assembler(cles: list | None) -> list[dict[str, str | None]]:
     return [par[nom] for nom in sorted(par)]
 
 
-def correspondre(chemins: list[str]) -> list[LigneCorrespondance]:
-    """Ancien chemin vers nouvelle clé. L'ordre d'entrée est conservé."""
-    brouillons = [parse for chemin in chemins if (parse := _parser(chemin)) is not None]
-    avec_variante = {
-        brouillon.segments for brouillon in brouillons if brouillon.sorte == "variante"
-    }
-    lignes: list[LigneCorrespondance] = []
-    for brouillon in brouillons:
-        if brouillon.sorte == "annale":
-            cle = cle_annale(brouillon.segments, brouillon.role, brouillon.ext)
-            lignes.append(LigneCorrespondance(brouillon.ancien, cle, "annale"))
-        elif brouillon.sorte == "variante":
-            cle = cle_copie(brouillon.segments, brouillon.variante, brouillon.ext)
-            lignes.append(LigneCorrespondance(brouillon.ancien, cle, "variante"))
-        elif brouillon.segments in avec_variante:
-            lignes.append(
-                LigneCorrespondance(
-                    brouillon.ancien,
-                    None,
-                    "non repris : plusieurs variantes",
-                )
-            )
-        else:
-            cle = cle_copie(brouillon.segments, "copie", brouillon.ext)
-            lignes.append(LigneCorrespondance(brouillon.ancien, cle, "copie unique"))
-    return lignes
-
-
-def _parser(chemin: str) -> _Brouillon | None:
-    posix = chemin.replace("\\", "/").strip()
-    if not posix or posix.endswith("/"):
-        return None
-    base = posix.rsplit("/", 1)[-1]
-    if base.startswith(".") or base.startswith("analyse_"):
-        return None
-    for prefixe in ("copie_", "corrige_"):
-        if not base.startswith(prefixe):
-            continue
-        ext = _extension(base)
-        if ext is None:
-            return None
-        corps = base[len(prefixe) : -len(ext) - 1]
-        decoupe = _decouper(corps)
-        if decoupe is None or not decoupe[1]:
-            return None
-        segments, reste = decoupe
-        segments = _segments_canoniques(segments)
-        variante = _normaliser_variante(reste)
-        if not variante:
-            return None
-        return _Brouillon(posix, "variante", segments, variante, ext, "")
-    plat = re.search(r"(?:^|/)copies/([^/]+)\.(md|markdown|pdf)$", posix, re.IGNORECASE)
-    if plat:
-        ext = plat.group(2).lower()
-        decoupe = _decouper(plat.group(1))
-        if decoupe is not None and decoupe[1] == "":
-            return _Brouillon(posix, "plat", _segments_canoniques(decoupe[0]), "copie", ext, "")
-    annale = re.search(
-        r"(?:^|/)annales/([^/]+)/(sujet|rapport)\.(md|markdown|pdf)$",
-        posix,
-        re.IGNORECASE,
-    )
-    if annale:
-        decoupe = _decouper(annale.group(1))
-        if decoupe is not None and decoupe[1] == "":
-            return _Brouillon(
-                posix,
-                "annale",
-                _segments_canoniques(decoupe[0]),
-                "",
-                annale.group(3).lower(),
-                annale.group(2).lower(),
-            )
-    return None
-
-
-def _extension(nom: str) -> str | None:
-    bas = nom.lower()
-    for ext in _EXT:
-        if bas.endswith(f".{ext}"):
-            return ext
-    return None
-
-
 def _decouper(corps: str) -> tuple[tuple[str, str, str, str], str] | None:
     """``concours_filiere_matiere_annee`` puis, éventuellement, la variante."""
     morceaux = [morceau for morceau in corps.split("_") if morceau]
@@ -269,21 +159,3 @@ def _decouper(corps: str) -> tuple[tuple[str, str, str, str], str] | None:
         return None
     reste = "_".join(morceaux[index + 1 :])
     return (concours, filiere, matiere, annee), reste
-
-
-def _segments_canoniques(
-    segments: tuple[str, str, str, str],
-) -> tuple[str, str, str, str]:
-    """La clé de fichier d'une liste tient sous la première filière simple."""
-    concours, filiere, matiere, annee = segments
-    if decouper_liste(filiere) is None:
-        return segments
-    return (concours, filiere_canonique(filiere), matiere, annee)
-
-
-def _normaliser_variante(reste: str) -> str:
-    """``opus_high`` devient ``opus-high``. Le suffixe ``_latex`` ne fait pas partie du nom."""
-    if reste.endswith("_latex"):
-        reste = reste[: -len("_latex")]
-    reste = reste.strip("_-")
-    return reste.replace("_", "-")

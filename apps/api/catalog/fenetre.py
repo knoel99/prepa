@@ -7,7 +7,6 @@ from django.db import connection
 from django.db.models import Count, Exists, OuterRef, Q
 from django.http import Http404
 
-from .corpus_v1 import filtrer_v1
 from .filieres import retient_filiere
 from .models import NATURES_CORRIGE, ExamContext, GeneratedCopy, NatureCopie
 
@@ -323,7 +322,7 @@ def _ids_normes(selection: Selection) -> list[int] | None:
 
 
 def _filieres_retenues(demandees: tuple[str, ...]) -> tuple[str, ...]:
-    stockees = filtrer_v1(ExamContext.objects.all()).values_list("filiere", flat=True).distinct()
+    stockees = ExamContext.objects.all().values_list("filiere", flat=True).distinct()
     return tuple(valeur for valeur in stockees if retient_filiere(valeur, demandees))
 
 
@@ -338,7 +337,7 @@ def _filtre_concours(qs, concours: tuple[str, ...]):
 
 def queryset_catalogue(selection: Selection):
     """Queryset paginable. Dans une clé, l'union. D'une clé à l'autre, l'intersection."""
-    qs = filtrer_v1(annoter(ExamContext.objects.all()))
+    qs = annoter(ExamContext.objects.all())
     if selection.corrige:
         qs = qs.filter(has_corrige_annote=True)
     if selection.annees is not None:
@@ -363,7 +362,7 @@ def facettes_catalogue(concours: tuple[str, ...], filieres: tuple[str, ...]) -> 
 
     Le concours se réduit aux filières demandées. La filière, aux concours demandés.
     """
-    base = filtrer_v1(ExamContext.objects.all())
+    base = ExamContext.objects.all()
     annees = tuple(base.order_by("-annee").values_list("annee", flat=True).distinct())
     matieres = tuple(base.order_by("matiere").values_list("matiere", flat=True).distinct())
     avec_corrige = annoter(base).filter(has_corrige_annote=True).exists()
@@ -391,7 +390,7 @@ def voisines_epreuve(slug: str) -> tuple[Voisine | None, Voisine | None]:
     """
     from .views import epreuve_par_slug
 
-    epreuve = epreuve_par_slug(filtrer_v1(ExamContext.objects.all()), slug)
+    epreuve = epreuve_par_slug(ExamContext.objects.all(), slug)
     if epreuve is None:
         raise Http404
     with_sql, fin, params = _chaine(

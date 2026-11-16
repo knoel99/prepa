@@ -13,7 +13,6 @@ et ne s'écrit que par le staff. Les réponses portent `Cache-Control: no-store`
 
 from __future__ import annotations
 
-from catalog.corpus_v1 import filtrer_v1
 from catalog.models import ExamContext
 from catalog.views import epreuve_par_slug
 from config.limitation import LectureAnonyme, MarquePortee
@@ -111,7 +110,7 @@ def _ancre_demandee(request) -> str | None:
 
 
 def _epreuve(slug: str) -> ExamContext:
-    epreuve = epreuve_par_slug(filtrer_v1(ExamContext.objects.all()), slug)
+    epreuve = epreuve_par_slug(ExamContext.objects.all(), slug)
     if epreuve is None:
         raise Http404("épreuve inconnue")
     return epreuve

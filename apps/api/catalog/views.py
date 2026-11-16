@@ -25,7 +25,7 @@ from bellecopie.corpus.index import _slugify
 
 from .alias_identite import identite_canonique
 from .cles import decouper_slug
-from .corpus_v1 import filtrer_v1, urls_officielles
+from .corpus_v1 import urls_officielles
 from .fenetre import facettes_catalogue, lire_selection, queryset_catalogue, voisines_epreuve
 from .filieres import decouper_liste
 from .markdown_fiche import lire_markdown
@@ -166,7 +166,7 @@ def _identite_alias(slug: str):
 
 def _rediriger_officiel(request, slug: str, type_doc: str):
     """Redirige vers le PDF officiel de la banque — le site n'héberge pas sujet/rapport."""
-    ep = epreuve_par_slug(filtrer_v1(ExamContext.objects.all()), slug)
+    ep = epreuve_par_slug(ExamContext.objects.all(), slug)
     if ep is None:
         raise Http404
     url = _url_officielle(ep, type_doc)
@@ -188,7 +188,7 @@ def rapport_pdf(request, slug: str):
 
 
 def _markdown_stocke(slug: str, champ: str) -> HttpResponse:
-    ep = epreuve_par_slug(filtrer_v1(ExamContext.objects.all()), slug)
+    ep = epreuve_par_slug(ExamContext.objects.all(), slug)
     if ep is None:
         raise Http404
     texte = lire_markdown(getattr(ep, champ) or "")
