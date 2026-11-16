@@ -14,6 +14,10 @@ Deux modes :
   ``corriges/<slug>/figures/<nom>.svg``, sans ``src/``). Les fichiers locaux ne
   sont pas renommés. Réexécuter réécrit les mêmes clés.
 
+L'envoi est incrémental : un fichier dont l'ETag R2 égale son empreinte locale (MD5, ou
+MD5 des parties pour un envoi multipart) n'est pas renvoyé. ``--forcer`` renvoie tout ;
+si la liste R2 est illisible, tout est renvoyé aussi (jamais de saut sur un doute).
+
 La commande cible toujours R2, quel que soit ``DOCUMENT_STORAGE`` (sélecteur
 de lecture). ``--dry-run`` n'ouvre pas de session et n'exige pas de secret.
 
@@ -24,6 +28,7 @@ de lecture). ``--dry-run`` n'ouvre pas de session et n'exige pas de secret.
 
 from __future__ import annotations
 
+import hashlib
 from pathlib import Path
 
 from django.conf import settings
@@ -41,6 +46,10 @@ from catalog.document_store import (
     parcourir,
 )
 from catalog.publication import plan_canonique
+from catalog.sync_r2 import ListeInutilisable, lire_objets
+
+# Seuil et taille de partie par défaut de boto3 (`TransferConfig`) : ceux d'`upload_file`.
+TAILLE_PARTIE = 8 * 1024 * 1024
 
 
 class Command(BaseCommand):
@@ -103,6 +112,11 @@ class Command(BaseCommand):
             help="préfixe ajouté aux clés (ex. backup). Vide = clés telles quelles",
         )
         parser.add_argument(
+            "--forcer",
+            action="store_true",
+            help="renvoie tous les fichiers, même ceux déjà identiques sur R2",
+        )
+        parser.add_argument(
             "--dry-run",
             action="store_true",
             help="liste les clés sans ouvrir de session R2 ni exiger les secrets",
@@ -147,17 +161,37 @@ class Command(BaseCommand):
         except ImproperlyConfigured as exc:
             raise CommandError(str(exc)) from exc
 
+        distants = {} if options["forcer"] else self._etags_distants(client, params, fichiers)
+        envoyes = 0
         for fichier in fichiers:
+            etag = distants.get(fichier.cle)
+            if etag and etag == etag_local(fichier.chemin, etag):
+                continue
             client.upload_file(
                 str(fichier.chemin),
                 params["bucket"],
                 fichier.cle,
                 ExtraArgs={"ContentType": content_type_pour(fichier.cle)},
             )
+            envoyes += 1
         self.stdout.write(
-            f"{len(fichiers)} fichier(s) envoyé(s) vers le bucket {params['bucket']}, "
-            f"{len(ignores)} ignoré(s)."
+            f"{envoyes} fichier(s) envoyé(s) vers le bucket {params['bucket']}, "
+            f"{len(fichiers) - envoyes} déjà à jour, {len(ignores)} ignoré(s)."
         )
+
+    def _etags_distants(self, client, params, fichiers) -> dict[str, str]:
+        """ETag R2 des clés visées, lus par préfixe de tête. Vide si la liste est illisible."""
+        distants: dict[str, str] = {}
+        for tete in sorted({f.cle.split("/", 1)[0] for f in fichiers if "/" in f.cle}):
+            try:
+                objets = lire_objets(client, params["bucket"], tete)
+            except ListeInutilisable:
+                self.stdout.write(
+                    self.style.WARNING(f"liste R2 illisible ({tete}/) : tout est renvoyé")
+                )
+                return {}
+            distants.update({cle: etag for cle, (etag, _) in objets.items()})
+        return distants
 
     def _plan_canonique(self, options) -> tuple[list[FichierLocal], list[str]]:
         from bellecopie import config
@@ -190,3 +224,22 @@ class Command(BaseCommand):
 
 def _avec_prefixe(prefix: str, fichier: FichierLocal) -> FichierLocal:
     return FichierLocal(normaliser_cle(f"{prefix}/{fichier.cle}"), fichier.chemin)
+
+
+def etag_local(chemin: Path, etag_distant: str) -> str:
+    """ETag qu'aurait ce fichier sur R2, au format de ``etag_distant``.
+
+    Envoi simple : MD5 du contenu. Multipart (``<md5>-<n>``) : MD5 des MD5 de parties
+    de ``TAILLE_PARTIE`` octets, comme ``upload_file`` les découpe.
+    """
+    if "-" not in etag_distant:
+        h = hashlib.md5()
+        with chemin.open("rb") as flux:
+            for bloc in iter(lambda: flux.read(1024 * 1024), b""):
+                h.update(bloc)
+        return h.hexdigest()
+    parties = []
+    with chemin.open("rb") as flux:
+        for bloc in iter(lambda: flux.read(TAILLE_PARTIE), b""):
+            parties.append(hashlib.md5(bloc).digest())
+    return f"{hashlib.md5(b''.join(parties)).hexdigest()}-{len(parties)}"

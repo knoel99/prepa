@@ -760,6 +760,78 @@ class SyncR2Tests(SimpleTestCase):
         self.assertEqual(pdf.kwargs["ExtraArgs"]["ContentType"], "application/pdf")
         self.assertEqual(pdf.args[1], "bucket-test")
 
+    def _envoyer(self, client, *options: str) -> tuple[list[str], str]:
+        with (
+            override_settings(
+                R2_BUCKET="bucket-test",
+                R2_ENDPOINT_URL="https://e.example",
+                R2_ACCESS_KEY_ID="id",
+                R2_SECRET_ACCESS_KEY="sec",
+            ),
+            patch("catalog.management.commands.sync_docs_to_r2.client_s3", return_value=client),
+            captured_stdout() as sortie,
+        ):
+            call_command("sync_docs_to_r2", "--dir", str(self.racine), *options)
+        return [appel.args[2] for appel in client.upload_file.call_args_list], sortie.getvalue()
+
+    def _client_avec(self, etags: dict[str, str]) -> MagicMock:
+        client = MagicMock()
+
+        def lister(Bucket, Prefix, **_):
+            contenu = [
+                {"Key": c, "ETag": f'"{e}"'} for c, e in etags.items() if c.startswith(Prefix)
+            ]
+            return {"Contents": contenu, "IsTruncated": False}
+
+        client.list_objects_v2.side_effect = lister
+        return client
+
+    def test_envoi_incremental_saute_les_fichiers_identiques(self):
+        import hashlib
+
+        md = self.racine / "copies" / "x-ens_mp_maths-a_2022.md"
+        client = self._client_avec(
+            {
+                "copies/x-ens_mp_maths-a_2022.md": hashlib.md5(md.read_bytes()).hexdigest(),
+                "annales/x-ens_mp_maths-a_2022/sujet.pdf": "0" * 32,  # contenu différent
+            }
+        )
+        cles, sortie = self._envoyer(client)
+        self.assertNotIn("copies/x-ens_mp_maths-a_2022.md", cles)
+        self.assertIn("annales/x-ens_mp_maths-a_2022/sujet.pdf", cles)  # ETag différent
+        self.assertIn("annales/x-ens_mp_maths-a_2022/sujet.md", cles)  # absent de R2
+        self.assertIn("1 déjà à jour", sortie)
+
+        client = self._client_avec(
+            {"copies/x-ens_mp_maths-a_2022.md": hashlib.md5(md.read_bytes()).hexdigest()}
+        )
+        cles, _ = self._envoyer(client, "--forcer")
+        self.assertIn("copies/x-ens_mp_maths-a_2022.md", cles)
+        client.list_objects_v2.assert_not_called()
+
+    def test_liste_illisible_renvoie_tout(self):
+        client = MagicMock()
+        client.list_objects_v2.side_effect = RuntimeError("panne")
+        cles, sortie = self._envoyer(client)
+        self.assertEqual(len(cles), 3)
+        self.assertIn("illisible", sortie)
+
+    def test_etag_multipart(self):
+        import hashlib
+
+        from catalog.management.commands import sync_docs_to_r2 as commande
+
+        fichier = self.racine / "gros.bin"
+        fichier.write_bytes(b"a" * 10 + b"b" * 5)
+        with patch.object(commande, "TAILLE_PARTIE", 10):
+            attendu = hashlib.md5(
+                hashlib.md5(b"a" * 10).digest() + hashlib.md5(b"b" * 5).digest()
+            ).hexdigest()
+            self.assertEqual(commande.etag_local(fichier, "x-2"), f"{attendu}-2")
+        self.assertEqual(
+            commande.etag_local(fichier, "simple"), hashlib.md5(fichier.read_bytes()).hexdigest()
+        )
+
     def test_dossier_absent_et_prefixe_interdit(self):
         with self.assertRaises(CommandError):
             call_command("sync_docs_to_r2", "--dir", str(self.racine / "absent"), "--dry-run")
