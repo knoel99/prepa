@@ -22,7 +22,6 @@ stable (chemin relatif). Il ne stocke pas de blob PDF en base. Le modèle
 |---|---|---|
 | `DOCUMENT_STORAGE` | `local` | `local` (disque) ou `r2` (Cloudflare R2, API S3) |
 | `BELLECOPIE_DOCUMENTS_DIR` | `<repo>/data` | Racine locale du store. Les clés sont relatives à ce dossier |
-| `BELLECOPIE_ANNALES_DIR` | *(vide)* | Repli **seulement si** `BELLECOPIE_DOCUMENTS_DIR` est absente. Même sémantique : racine du store, pas le sous-dossier `data/sources/annales/` du moteur |
 | `R2_BUCKET` | *(vide)* | Nom du bucket. Alias Render accepté : `R2_BUCKET_NAME` (le nom canonique prime) |
 | `R2_ENDPOINT_URL` | *(vide)* | Point de terminaison, ex. `https://<accountid>.r2.cloudflarestorage.com`. Alias : `R2_ENDPOINT`. Sinon `R2_ACCOUNT_ID` construit cette URL |
 | `R2_ACCESS_KEY_ID` | *(vide)* | Clé d'accès S3 du token R2 (même nom sur Render) |
