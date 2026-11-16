@@ -99,7 +99,7 @@ describe("filtres de la balise", () => {
 
   it("le proxy refuse la voie Django au navigateur", () => {
     const source = readFileSync(new URL("../proxy.ts", import.meta.url), "utf8");
-    assert.ok(source.includes("estVoieVueApi(pathname)"));
+    assert.ok(source.includes("estVoieVueApi(decode)"));
   });
 });
 
