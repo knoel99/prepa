@@ -70,7 +70,7 @@ class Variante:
 
 
 def _model(prov: str, tier: str, default: str) -> str:
-    """Modèle du palier, surchargeable par BELLECOPIE_MODEL_<PROVIDER>_<TIER> (repli PREPA_…)."""
+    """Modèle du palier, surchargeable par BELLECOPIE_MODEL_<PROVIDER>_<TIER>."""
     suffixe = f"MODEL_{prov}_{tier}".upper().replace("-", "_")
     return config.env_projet(suffixe, default)
 
