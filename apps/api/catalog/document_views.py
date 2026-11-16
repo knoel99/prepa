@@ -21,6 +21,7 @@ from config.limitation import limiter_lecture
 from django.core.exceptions import ImproperlyConfigured
 from django.http import FileResponse, HttpResponse, HttpResponseRedirect, JsonResponse
 from django.urls import reverse
+from django.utils.cache import patch_vary_headers
 from django.views.decorators.http import require_GET, require_safe
 
 from .cles import reecrire_cle_plate
@@ -134,6 +135,8 @@ def _servir_markdown(request, store, cle: str, fmt: str):
     else:
         reponse = HttpResponse(texte, content_type="text/markdown; charset=utf-8")
     reponse["Cache-Control"] = "public, max-age=60"
+    # JSON ou texte selon Accept : un cache partagé ne doit pas servir l'un pour l'autre.
+    patch_vary_headers(reponse, ["Accept"])
     return reponse
 
 
@@ -149,6 +152,7 @@ def _servir_latex(request, store, cle: str, fmt: str):
         reponse["Content-Disposition"] = f'inline; filename="{_nom_fichier(cle)}"'
         reponse["X-Content-Type-Options"] = "nosniff"
     reponse["Cache-Control"] = "public, max-age=3600"
+    patch_vary_headers(reponse, ["Accept"])
     return _hors_index(reponse)
 
 
