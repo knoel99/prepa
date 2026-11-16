@@ -461,6 +461,9 @@ class VueDocumentsTests(AvecFront, SimpleTestCase):
 
         via_accept = self.client.get(url, HTTP_ACCEPT="application/json")
         self.assertEqual(via_accept.json()["contenu"], "# Sujet\n\nÉpreuve.\n")
+        # Même URL, deux corps selon Accept : un cache partagé doit les distinguer.
+        vary = {nom.strip().lower() for nom in via_accept["Vary"].split(",")}
+        self.assertLessEqual({"accept", "x-bellecopie-front"}, vary)
         force_texte = self.client.get(url + "?format=text", HTTP_ACCEPT="application/json")
         self.assertTrue(force_texte["Content-Type"].startswith("text/markdown"))
 

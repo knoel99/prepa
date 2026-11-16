@@ -135,18 +135,22 @@ class LectureCatalogueTests(TestCase):
         self.client = APIClient()
         self.secret = settings.BELLECOPIE_FRONT_SECRET
 
-    def _liste(self, adresse: str = "127.0.0.1"):
+    # Toutes les requêtes arrivent de l'IP du BFF ; le proxy Next joint celle du visiteur.
+    def _liste(self, visiteur: str | None = "198.51.100.1"):
+        entetes = {"HTTP_X_BELLECOPIE_CLIENT": visiteur} if visiteur else {}
         return self.client.get(
             "/api/catalog/epreuves/",
             HTTP_X_BELLECOPIE_FRONT=self.secret,
-            REMOTE_ADDR=adresse,
+            REMOTE_ADDR="10.0.0.5",
+            **entetes,
         )
 
-    def _sujet(self, adresse: str = "127.0.0.1"):
+    def _sujet(self, visiteur: str = "198.51.100.1"):
         return self.client.get(
             "/api/catalog/epreuves/personne/sujet",
             HTTP_X_BELLECOPIE_FRONT=self.secret,
-            REMOTE_ADDR=adresse,
+            HTTP_X_BELLECOPIE_CLIENT=visiteur,
+            REMOTE_ADDR="10.0.0.5",
         )
 
     def test_plafond_large_par_adresse(self):
@@ -161,7 +165,24 @@ class LectureCatalogueTests(TestCase):
                 "Trop de consultations. Réessayez dans un instant.",
             )
             self.assertRegex(bloque["Retry-After"], r"^[1-9][0-9]*$")
+            # Même IP de BFF, autre visiteur : son propre compteur.
             self.assertEqual(self._liste("203.0.113.8").status_code, 200)
+            # Rendu serveur Next (pas d'adresse jointe) : compteur à part.
+            self.assertEqual(self._liste(None).status_code, 200)
+
+    def test_appels_du_serveur_next_partagent_un_plafond_plus_haut(self):
+        self.assertGreater(_nombre("anon_serveur"), _nombre("anon"))
+        taux = {"anon": "1/min", "anon_serveur": "2/min"}
+
+        def get_rate(limite):
+            return taux[limite.scope]
+
+        with mock.patch.object(LectureAnonyme, "get_rate", get_rate):
+            cache.clear()
+            self.assertEqual(self._liste(None).status_code, 200)
+            self.assertEqual(self._liste(None).status_code, 200)
+            self.assertEqual(self._liste(None).status_code, 429)
+            self.assertEqual(self._liste().status_code, 200)
 
     def test_redirection_sujet_partage_le_plafond_de_lecture(self):
         with mock.patch.object(LectureAnonyme, "get_rate", return_value="2/min"):

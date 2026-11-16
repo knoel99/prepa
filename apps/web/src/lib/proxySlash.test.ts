@@ -9,7 +9,13 @@ import { fileURLToPath } from "node:url";
 const SECRET = "secret-test-proxy-slash";
 const RACINE_WEB = fileURLToPath(new URL("../..", import.meta.url));
 
-type Recu = { method: string; url: string; front: string | null; host: string | null };
+type Recu = {
+  method: string;
+  url: string;
+  front: string | null;
+  host: string | null;
+  client: string | null;
+};
 type Saut = { url: string; status: number; location: string | null; front: string | null };
 
 const recus: Recu[] = [];
@@ -28,10 +34,12 @@ function repondreAmont(req: IncomingMessage, res: ServerResponse) {
   const url = req.url ?? "/";
   const chemin = url.split("?")[0] ?? "/";
   const enteteFront = req.headers["x-bellecopie-front"];
+  const enteteClient = req.headers["x-bellecopie-client"];
   recus.push({
     method: req.method ?? "GET",
     url,
     front: typeof enteteFront === "string" ? enteteFront : null,
+    client: typeof enteteClient === "string" ? enteteClient : null,
     host: typeof req.headers.host === "string" ? req.headers.host : null,
   });
   const fichier = dernierSegment(chemin).includes(".");
@@ -227,6 +235,20 @@ describe("slash du proxy /api", { timeout: 180_000 }, () => {
     assert.ok(vuCatalogue, JSON.stringify(recus));
     assert.equal(vuCatalogue.front, SECRET);
     assert.equal(vuCatalogue.host, `127.0.0.1:${portAmont}`);
+
+    // L'adresse du visiteur accompagne le secret ; celle que le navigateur prétend est remplacée.
+    const usurpe = await fetch(`${base}/api/catalog/epreuves/?q=2`, {
+      headers: { "x-bellecopie-client": "6.6.6.6", "x-forwarded-for": "198.51.100.7" },
+    });
+    await usurpe.arrayBuffer();
+    const vuClient = recus.find((recu) => recu.url === "/api/catalog/epreuves/?q=2");
+    assert.equal(vuClient?.client, "198.51.100.7", JSON.stringify(recus));
+    const horsCatalogue = await fetch(`${base}/api/schema/`, {
+      headers: { "x-bellecopie-client": "6.6.6.6" },
+    });
+    await horsCatalogue.arrayBuffer();
+    const vuSchema = recus.filter((recu) => recu.url === "/api/schema/").at(-1);
+    assert.equal(vuSchema?.client, null, "hors catalogue : ni secret ni adresse");
 
     const document = await chaine(`${base}/api/catalog/documents/a.pdf`);
     assert.deepEqual(

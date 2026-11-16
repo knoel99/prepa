@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
+import { cleClient } from "@/lib/mcp/limite";
 import { cibleApi } from "@/lib/origineApi";
 import { poserSecretFront } from "@/lib/secretFront";
 import { estVoieVueApi } from "@/lib/vues";
@@ -12,7 +13,11 @@ import { estVoieVueApi } from "@/lib/vues";
  * pas, Django répond 301, et le 308 de Next referme la boucle.
  * `/api/auth` reste fermé : les jetons ne sortent pas vers le navigateur.
  * Pour `/api/catalog`, l'en-tête part avec la requête réécrite, pas dans la réponse.
+ * L'adresse du visiteur l'accompagne (`X-Bellecopie-Client`) : Django compte la
+ * lecture par visiteur, pas pour tout le site derrière l'unique IP du BFF.
  */
+const ENTETE_CLIENT = "x-bellecopie-client";
+
 function estAuth(pathname: string): boolean {
   return pathname === "/api/auth" || pathname.startsWith("/api/auth/");
 }
@@ -57,8 +62,13 @@ export function proxy(request: NextRequest) {
   if (estApi(pathname)) {
     const destination = cibleApi(`${pathname}${search}`);
     const entetes = new Headers(request.headers);
+    const client = cleClient(request.headers);
     retirerTransmises(entetes);
-    if (estCatalogue(pathname)) poserSecretFront(entetes);
+    entetes.delete(ENTETE_CLIENT);
+    if (estCatalogue(pathname)) {
+      poserSecretFront(entetes);
+      entetes.set(ENTETE_CLIENT, client);
+    }
     return NextResponse.rewrite(destination, { request: { headers: entetes } });
   }
 
