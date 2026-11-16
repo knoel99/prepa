@@ -6,10 +6,7 @@
  * Le texte de départ est le Markdown d'origine des lignes `data-ligne`,
  * pas le HTML rendu. La soumission enregistre ce texte ; elle ne réécrit
  * pas la copie source.
- *
- * #87 est l'autre action de la même barre : un chat. Ce module reste
- * le mode humain. Le chat n'écrit pas non plus `DiscussionThread.blocs`
- * ni `ancre_question`, et ne réécrit pas le Markdown source.
+
  */
 
 import { normaliserBlocs } from "./questionBlocs.ts";

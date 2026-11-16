@@ -4,12 +4,6 @@ import { poserSecretFront } from "./secretFront";
 
 export { ORIGINE_API_LOCALE, cibleApi, origineApi } from "./origineApi";
 
-/**
- * Délai maximal des drapeaux publics (paiement, IA) : une API qui accepte la
- * connexion sans répondre ne bloque pas la page. Au-delà, le drapeau vaut false.
- */
-export const DELAI_DRAPEAU_MS = 3_000;
-
 /** Origine vue par le navigateur, pour les redirect_uri des fournisseurs. */
 export async function origineNavigateur(): Promise<string> {
   const entetes = await headers();
