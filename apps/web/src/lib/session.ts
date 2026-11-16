@@ -209,14 +209,6 @@ export async function jetonAcces(): Promise<string | null> {
   return issu.ok ? issu.access : null;
 }
 
-/** Renouvelle même si l'accès en cookie paraît encore valable (refus 401 de l'API). */
-export async function rafraichirJeton(): Promise<string | null> {
-  const session = await lireSessionScellee();
-  if (!session) return null;
-  const issu = await rafraichir(session);
-  return issu.ok ? issu.access : null;
-}
-
 /**
  * Jeton d'accès encore valide, sans rafraîchir. Pour un rendu de page :
  * un composant serveur ne peut pas réécrire le cookie. Null si absent ou expiré.

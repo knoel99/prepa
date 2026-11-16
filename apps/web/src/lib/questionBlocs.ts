@@ -4,10 +4,8 @@
  * Les ids sont ceux de #85 : `l12` ou `l13-17`, ordre du document,
  * même chaîne que `article.dataset.blocsSelectionnes`.
  *
- * La barre `QuestionBlocs` porte trois actions sur ces ids, hors URL :
- * la question (#88, fil), « Modifier » (#86) et « Demander à l'IA »
- * (#87, chat). La rédaction IA n'écrit pas `DiscussionThread.blocs`
- * ni `ancre_question`, et ne réécrit pas le Markdown source.
+ * La barre `QuestionBlocs` porte deux actions sur ces ids, hors URL :
+ * la question (#88, fil) et « Modifier » (#86).
  */
 
 export const BLOCS_MAX_NOMBRE = 400;

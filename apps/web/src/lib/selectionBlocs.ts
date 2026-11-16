@@ -16,8 +16,8 @@
  * son comportement. Glisser pour sélectionner du texte ne change pas
  * les blocs.
  *
- * Note pour #86, #87 et #88
- * --------------------------
+ * Note pour #86 et #88
+ * --------------------
  * Lire les ids choisis (valeurs `data-bloc`, ordre du document) tant
  * que la vue Lecture est montée. Rien n'est mis dans l'URL : quitter
  * la vue Lecture efface la sélection.
@@ -34,8 +34,7 @@
  *
  * #88 (`QuestionBlocs`) écoute l'événement et enregistre ces ids sur le
  * fil (`DiscussionThread.blocs`). #86 (« Modifier ») enregistre une
- * modification humaine, pas un fil. #87 (« Demander à l'IA ») ouvre un
- * chat de rédaction sur ces mêmes ids : ni fil, ni URL.
+ * modification humaine, pas un fil.
  */
 
 export const EVENEMENT_SELECTION_BLOCS = "bellecopie:selection-blocs";
