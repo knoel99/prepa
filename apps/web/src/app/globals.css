@@ -1813,7 +1813,8 @@ td.catalogue__annee {
 
   .document-corrige .menu-outils[open] > .menu-outils__panneau {
     position: absolute;
-    z-index: 20;
+    /* Au-dessus du sommaire (20), sous la barre de question (30). */
+    z-index: 21;
     top: calc(100% + 0.25rem);
     right: 0;
     display: flex;

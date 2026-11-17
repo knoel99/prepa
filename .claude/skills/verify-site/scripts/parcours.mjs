@@ -214,6 +214,22 @@ const parcours = {
     }));
     verifier("telephone", "aucun défilement horizontal à 375 px", large <= vue, `largeur ${large} px pour ${vue} px visibles`);
     await page.screenshot({ path: join(preuves, "telephone-corrige.png"), fullPage: true });
+    // Un sommaire sticky ne doit pas recouvrir le menu Outils déplié.
+    const vues = page.getByRole("group", { name: "Vue du document", exact: true });
+    if (!(await vues.getByRole("link", { name: "Source", exact: true }).isVisible())) {
+      await page.locator('summary[aria-label="Outils du document"]').click();
+    }
+    await vues.getByRole("link", { name: "Source", exact: true }).click();
+    await page.waitForURL((url) => url.searchParams.get("vue") === "source");
+    await page.locator("#corps-markdown pre").waitFor();
+    verifier("telephone", "menu Outils : Source accessible au-dessus du sommaire", true);
+    if (!(await vues.getByRole("link", { name: "Lecture", exact: true }).isVisible())) {
+      await page.locator('summary[aria-label="Outils du document"]').click();
+    }
+    await vues.getByRole("link", { name: "Lecture", exact: true }).click();
+    await page.waitForURL((url) => url.searchParams.get("vue") !== "source");
+    await page.locator(".katex").first().waitFor({ timeout: 15000 });
+    verifier("telephone", "menu Outils : retour Lecture accessible", true);
     await ctx.close();
   },
 
