@@ -135,4 +135,11 @@ contenu attendu, liens PDF et absence d’erreur de rendu. Un workflow vert ne r
 pas cette vérification. La configuration du hook demeure le moyen prévu pour rendre
 la chaîne automatique à chaque publication du dépôt public.
 
+Les douze extraits INSP 2025/2026 et agrégation de mathématiques 2025 disposent d’un
+envoi séparé : `gh workflow run publication-r2.yml -f type=rapports -f dry_run=false`.
+Ce mode télécharge les trois rapports officiels complets, applique les découpages du
+corpus et refuse tout plan différent des douze clés `annales/<slug>/rapport.pdf`
+attendues. Il utilise les secrets R2 de GitHub, sans `prod.env` ni accès à la base.
+Le mode `type=corriges` conserve son périmètre : il ne transfère aucun rapport.
+
 Voir aussi [PIPELINE.md](../../docs/PIPELINE.md) et [DEPOT-PUBLIC.md](../../docs/DEPOT-PUBLIC.md).
