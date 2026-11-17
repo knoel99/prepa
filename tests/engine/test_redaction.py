@@ -88,7 +88,7 @@ def test_gabarit_corrige():
 
 
 def test_matieres_du_registre():
-    """Sur tout le registre : seules les épreuves rédactionnelles connues (BCE, INSP, IEP)."""
+    """Sur tout le registre : seules les épreuves rédactionnelles connues (BCE, INSP, IEP, ENM)."""
     from bellecopie.corpus import banques
 
     detectees = set()
@@ -109,6 +109,7 @@ def test_matieres_du_registre():
         "Management",
         "Question contemporaine",  # INSP (note de réflexion)
         "Questions contemporaines",  # IEP
+        "Note de synthèse",  # ENM
     }
 
 

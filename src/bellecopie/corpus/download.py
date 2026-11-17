@@ -11,9 +11,11 @@ import argparse
 import functools
 import io
 import shutil
+import struct
 import urllib.parse
 import urllib.request
 import zipfile
+import zlib
 
 from .. import config
 from ..llm.common import relancer_api
@@ -45,6 +47,40 @@ def _archive(url: str) -> bytes:
     return _lire(url)
 
 
+def _membre_par_signatures(data: bytes, membre: str) -> bytes:
+    """Lit un membre d'un ZIP à répertoire central périmé, en parcourant les en-têtes locaux
+    (signature `PK\\x03\\x04`). Seuls les modes stocké (0) et deflate (8) sont gérés ; la taille
+    d'un membre « flux » (drapeau 3) est lue en inflatant jusqu'à la fin du flux.
+    Lève KeyError si aucun en-tête local ne porte ce nom."""
+    pos = data.find(b"PK\x03\x04")
+    while pos != -1:
+        _, drapeaux, mode, _, _, _, taille_comp, _, n_nom, n_extra = struct.unpack(
+            "<HHHHHIIIHH", data[pos + 4 : pos + 30]
+        )
+        debut = pos + 30 + n_nom + n_extra
+        brut = data[pos + 30 : pos + 30 + n_nom]
+        nom = brut.decode("utf-8" if drapeaux & 0x800 else "cp437", errors="replace")
+        if nom == membre:
+            if mode == 0:
+                return data[debut : debut + taille_comp]
+            if mode == 8:
+                inflate = zlib.decompressobj(-15)
+                return inflate.decompress(data[debut:]) + inflate.flush()
+            raise KeyError(f"{membre} : méthode de compression {mode} non gérée")
+        pos = data.find(b"PK\x03\x04", debut)
+    raise KeyError(membre)
+
+
+def _extraire_membre(data: bytes, membre: str) -> bytes:
+    """Membre d'un ZIP ; repli sur les en-têtes locaux si le répertoire central est périmé
+    (ENM 2025 : « Bad CRC-32 », « Bad magic number » ou membre absent du répertoire)."""
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            return archive.read(membre)
+    except (zipfile.BadZipFile, KeyError):
+        return _membre_par_signatures(data, membre)
+
+
 def _telecharger(url: str, dest) -> None:
     """Télécharge `url` vers `dest`.
 
@@ -69,8 +105,7 @@ def _telecharger(url: str, dest) -> None:
         return
     data = _archive(url)
     for membre in membres:
-        with zipfile.ZipFile(io.BytesIO(data)) as archive:
-            data = archive.read(urllib.parse.unquote(membre))
+        data = _extraire_membre(data, urllib.parse.unquote(membre))
     dest.write_bytes(data)
 
 
