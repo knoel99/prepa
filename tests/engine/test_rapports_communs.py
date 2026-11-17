@@ -7,6 +7,7 @@ import pytest
 from bellecopie.corpus.banques import BANQUES_EXTERNES
 from bellecopie.corpus.index import slug
 from bellecopie.corpus.rapports_communs import (
+    AGREG_MATHS_2025,
     ATS_2026,
     INSP_2025,
     INSP_2026,
@@ -86,6 +87,22 @@ def test_insp_couvre_les_epreuves_du_registre(annee, table):
     }
     assert set(table) == registre
     plages = [p for plages in table.values() for p in plages]
+    assert all(debut <= fin for debut, fin in plages)
+    assert sorted(plages) == plages  # épreuves dans l'ordre, sans chevauchement
+    assert all(a[1] < b[0] for a, b in zip(plages, plages[1:], strict=False))
+
+
+def test_agreg_maths_2025_couvre_les_epreuves_du_registre():
+    epreuves = [
+        e
+        for e in BANQUES_EXTERNES
+        if e.concours == "Agrégation" and e.annee == 2025 and e.filiere == "Maths"
+    ]
+    registre = {slug(e.concours, e.filiere, e.matiere, e.annee) for e in epreuves}
+    assert set(AGREG_MATHS_2025) == registre
+    # Un seul rapport commun aux deux épreuves écrites (160 p., à découper).
+    assert len({e.rapport_url for e in epreuves}) == 1
+    plages = [p for plages in AGREG_MATHS_2025.values() for p in plages]
     assert all(debut <= fin for debut, fin in plages)
     assert sorted(plages) == plages  # épreuves dans l'ordre, sans chevauchement
     assert all(a[1] < b[0] for a, b in zip(plages, plages[1:], strict=False))
