@@ -12,6 +12,11 @@ jury » de la fiche reste l'URL officielle du document complet.
 Mines-Ponts : sections repérées par les signets du PDF. ATS : pas de signets, plages de pages
 relevées à la main le 2026-11-10 (section 4 « Rapports des jurys », écrits seulement).
 INSP 2025 et 2026 : plages de pages à la main, comme ATS (`INSP_2025`, `INSP_2026`).
+Agrégation de mathématiques 2025 : rapport commun aux deux épreuves écrites (160 p.) ;
+plages relevées à la main le 2026-11-17 (agent decoupeur-rapport) : §3.2 p. 16–48,
+§3.3 p. 49–78 (le titre §3.3 commence en bas de p. 48) — `AGREG_MATHS_2025`. Le rapport 2026
+n'est pas publié. Les oraux (leçons p. 79–112, modélisation p. 113–123) et la bibliothèque
+(p. 124–160) ne sont pas des épreuves du registre.
 """
 
 from __future__ import annotations
@@ -171,6 +176,15 @@ def _insp(
 INSP_2026 = _insp(2026, ((15, 26), (27, 38), (39, 48), (49, 73), (74, 87)))
 INSP_2025 = _insp(2025, ((11, 19), (20, 29), (30, 38), (39, 61), (62, 73)))
 
+# Agrégation externe de mathématiques 2025 : un rapport commun (160 p.) pour les deux
+# épreuves écrites ; plages relevées à la main le 2026-11-17 (agent decoupeur-rapport).
+# §3.2 « mathématiques générales » p. 16–48 ; §3.3 « analyse et probabilités » p. 49–78
+# (son titre commence en bas de p. 48, le contenu propre à §3.2 s'y termine).
+AGREG_MATHS_2025: dict[str, tuple[tuple[int, int], ...]] = {
+    "agregation_maths_mathematiques-generales_2025": ((16, 48),),
+    "agregation_maths_analyse-et-probabilites_2025": ((49, 78),),
+}
+
 
 def trouver(signets: list[Signet], chemin: str) -> int:
     """Indice du signet ``Titre`` (première occurrence) ou ``Ancre » Titre`` (première
@@ -325,6 +339,7 @@ def plan(
     source_ats: Path | None,
     source_insp_2026: Path | None = None,
     source_insp_2025: Path | None = None,
+    source_agreg_maths_2025: Path | None = None,
 ) -> dict[str, list[int]]:
     """Slug → pages de l'extrait, pour les documents fournis."""
     import fitz
@@ -339,6 +354,7 @@ def plan(
         (source_ats, ATS_2026),
         (source_insp_2026, INSP_2026),
         (source_insp_2025, INSP_2025),
+        (source_agreg_maths_2025, AGREG_MATHS_2025),
     ):
         if source is None:
             continue
