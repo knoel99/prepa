@@ -92,8 +92,8 @@ const parcours = {
     }
     const anneeDefaut = await page.locator(`a[href="/epreuves/${SLUG_COMMERCE}"]`).count();
     verifier("familles", "sans famille, la liste reste en 2026 (la fiche 2025 n'y est pas)", anneeDefaut === 0, `${anneeDefaut} lien`);
-    verifier("familles", "Ingénieurs et Commerce sont proposés", (await nav.getByRole("link").count()) === 3 && (await commerce.count()) === 1, await nav.innerText());
-    verifier("familles", "Enseignement, sans épreuve, est masqué", (await nav.getByRole("link", { name: "Enseignement" }).count()) === 0);
+    verifier("familles", "les six familles sont proposées", (await nav.getByRole("link").count()) === 7 && (await commerce.count()) === 1, await nav.innerText());
+    verifier("familles", "Enseignement, qui a des épreuves (registre), est proposé", (await nav.getByRole("link", { name: "Enseignement" }).count()) === 1);
     await Promise.all([page.waitForURL(/famille=commerce/), commerce.click()]);
     verifier("familles", "sans JS, Commerce → ?famille=commerce, sans année", /\/epreuves\?famille=commerce$/.test(page.url()), page.url());
     const fiche2025 = await page.locator(`a[href="/epreuves/${SLUG_COMMERCE}"]`).count();
@@ -118,6 +118,8 @@ const parcours = {
       .waitFor();
     const anneeIng = await avecJs.locator("button.filtre", { hasText: "Année" }).innerText();
     verifier("familles", "avec une famille, la pastille Année n'est plus allumée", !/\d/.test(anneeIng), anneeIng.replace(/\s+/g, " "));
+    // Le registre remplit Ingénieurs au-delà d'une page (80) : chercher la démo par son nom.
+    await avecJs.goto(`${WEB}/epreuves?famille=ingenieurs&q=demo`);
     const demo2024 = await avecJs.locator('a[href="/epreuves/demo_mp_maths-a_2024"]').count();
     verifier("familles", "avec JS, Ingénieurs liste aussi la démo 2024 (pas d'année d'office)", demo2024 > 0, `${demo2024} lien(s)`);
     const hec = await avecJs.locator(`a[href="/epreuves/${SLUG_COMMERCE}"]`).count();
