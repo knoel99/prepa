@@ -29,7 +29,8 @@ export type LogoBanque = {
   sigle: string;
 };
 
-export const MENTION_LOGOS = "Logos : propriété de leurs titulaires, à titre d'identification.";
+export const MENTION_LOGOS =
+  "Logos : propriété de leurs titulaires, à titre d'identification.";
 
 const RECUPERE = "2026-11-13";
 
@@ -41,11 +42,27 @@ function logo(
   sigle: string,
   fond: "clair" | "sombre" = "clair",
 ): LogoBanque {
-  return { fichier: `/logos/${fichier}`, largeur, hauteur, fond, source, recupere: RECUPERE, sigle };
+  return {
+    fichier: `/logos/${fichier}`,
+    largeur,
+    hauteur,
+    fond,
+    source,
+    recupere: RECUPERE,
+    sigle,
+  };
 }
 
 function sigle(sigle: string, raison: string): LogoBanque {
-  return { fichier: null, largeur: 0, hauteur: 0, fond: "clair", source: raison, recupere: RECUPERE, sigle };
+  return {
+    fichier: null,
+    largeur: 0,
+    hauteur: 0,
+    fond: "clair",
+    source: raison,
+    recupere: RECUPERE,
+    sigle,
+  };
 }
 
 const LOGOS: Readonly<Record<string, LogoBanque>> = {
@@ -90,7 +107,13 @@ const LOGOS: Readonly<Record<string, LogoBanque>> = {
     "https://www.e3a-polytech.fr/wp-content/uploads/2024/09/cropped-logo_horizontal_200px2-1.png",
     "e3a",
   ),
-  "Banque PT": logo("banque-pt.png", 175, 101, "https://www.banquept.fr/img_pack/logo.gif", "PT"),
+  "Banque PT": logo(
+    "banque-pt.png",
+    175,
+    101,
+    "https://www.banquept.fr/img_pack/logo.gif",
+    "PT",
+  ),
   ATS: sigle(
     "ATS",
     "Le site officiel (concoursats.fr) n'affiche que le logo d'Arts et Métiers, organisateur, pas celui du concours.",
@@ -116,7 +139,42 @@ const LOGOS: Readonly<Record<string, LogoBanque>> = {
     "https://www.concours-bce.com/themes/custom/bce/img/logo-bce.svg",
     "BCE",
   ),
-  HEC: sigle("HEC", "Ancien libellé de la banque BCE : le logo de l'école HEC prêterait à confusion."),
+  HEC: sigle(
+    "HEC",
+    "Ancien libellé de la banque BCE : le logo de l'école HEC prêterait à confusion.",
+  ),
+  Agrégation: sigle(
+    "AGRÉG",
+    "Concours de l'Éducation nationale : pas de logo propre, celui du ministère laisserait croire à un partenariat.",
+  ),
+  CAPES: sigle(
+    "CAPES",
+    "Concours de l'Éducation nationale : pas de logo propre, celui du ministère laisserait croire à un partenariat.",
+  ),
+  INSP: sigle(
+    "INSP",
+    "Pas de logo récupéré : le site officiel n'en publie pas de réutilisable.",
+  ),
+  IEP: sigle(
+    "IEP",
+    "Concours communs à plusieurs instituts : aucun logo ne les représente tous.",
+  ),
+  ENM: sigle(
+    "ENM",
+    "Pas de logo récupéré : le site officiel n'en publie pas de réutilisable.",
+  ),
+  BEL: sigle(
+    "BEL",
+    "Banque d'épreuves littéraires : pas de logo propre, celui des ENS laisserait croire à une seule école.",
+  ),
+  "Geipi Polytech": sigle(
+    "GEIPI",
+    "Pas de logo récupéré : épreuves en lien seulement.",
+  ),
+  "Concours général": sigle(
+    "CG",
+    "Pas de logo récupéré : épreuves en lien seulement.",
+  ),
   ECRICOME: logo(
     "ecricome.png",
     235,
@@ -144,6 +202,7 @@ export function sigleDe(concours: string): string {
   if (connu) return connu.sigle;
   const libelle = libelleBanque(concours);
   const mots = libelle.split(/[\s-]+/).filter(Boolean);
-  const initiales = mots.length > 1 ? mots.map((mot) => mot[0]).join("") : libelle;
+  const initiales =
+    mots.length > 1 ? mots.map((mot) => mot[0]).join("") : libelle;
   return initiales.slice(0, 4).toLocaleUpperCase("fr");
 }

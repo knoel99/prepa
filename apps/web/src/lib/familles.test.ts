@@ -32,7 +32,14 @@ import {
 } from "./filtres.ts";
 
 function etatVide(): EtatFiltres {
-  return { concours: [], filiere: [], matiere: [], annees: [], q: "", corrige: false };
+  return {
+    concours: [],
+    filiere: [],
+    matiere: [],
+    annees: [],
+    q: "",
+    corrige: false,
+  };
 }
 
 const INGENIEURS = [
@@ -55,15 +62,24 @@ const COMMERCE = ["HEC", "hec", "BCE", "bce", "ECRICOME", "ecricome"];
 
 describe("familles de concours", () => {
   it("range chaque banque actuelle dans sa famille, quelle que soit la graphie", () => {
-    for (const banque of INGENIEURS) assert.equal(familleBanque(banque), "ingenieurs", banque);
-    for (const banque of COMMERCE) assert.equal(familleBanque(banque), "commerce", banque);
+    for (const banque of INGENIEURS)
+      assert.equal(familleBanque(banque), "ingenieurs", banque);
+    for (const banque of COMMERCE)
+      assert.equal(familleBanque(banque), "commerce", banque);
     assert.equal(familleBanque("Banque inconnue"), undefined);
   });
 
-  it("donne les quatre familles du plan, dans l'ordre", () => {
+  it("donne les six familles du plan, dans l'ordre", () => {
     assert.deepEqual(
       FAMILLES.map((famille) => famille.libelle),
-      ["Ingénieurs", "Commerce", "Enseignement", "Fonction publique"],
+      [
+        "Ingénieurs",
+        "Commerce",
+        "Enseignement",
+        "Fonction publique",
+        "Lettres et sciences sociales",
+        "Post-bac et lycée",
+      ],
     );
     assert.equal(libelleFamille("fonction-publique"), "Fonction publique");
     assert.equal(lireFamille("Commerce"), "commerce");
@@ -73,15 +89,21 @@ describe("familles de concours", () => {
 
   it("une banque n'appartient qu'à une famille, et sa famille la liste", () => {
     for (const { id } of FAMILLES) {
-      for (const banque of banquesDeFamille(id)) assert.equal(familleBanque(banque), id);
+      for (const banque of banquesDeFamille(id))
+        assert.equal(familleBanque(banque), id);
     }
-    assert.deepEqual(banquesDeFamille("enseignement"), []);
+    assert.deepEqual(banquesDeFamille("enseignement"), ["Agrégation", "CAPES"]);
     assert.deepEqual(banquesDeFamille("commerce"), ["BCE", "ECRICOME", "HEC"]);
   });
 
   it("ne propose que les familles qui ont une épreuve publiée", () => {
-    assert.deepEqual(famillesPresentes(["X-ENS", "Mines-Ponts"]), ["ingenieurs"]);
-    assert.deepEqual(famillesPresentes(["HEC", "x"]), ["ingenieurs", "commerce"]);
+    assert.deepEqual(famillesPresentes(["X-ENS", "Mines-Ponts"]), [
+      "ingenieurs",
+    ]);
+    assert.deepEqual(famillesPresentes(["HEC", "x"]), [
+      "ingenieurs",
+      "commerce",
+    ]);
     assert.deepEqual(famillesPresentes([]), []);
     assert.deepEqual(famillesPresentes(["Banque inconnue"]), []);
   });
@@ -89,11 +111,19 @@ describe("familles de concours", () => {
 
 describe("filtre famille et année par défaut", () => {
   it("lit la famille d'adresse et la réécrit en tête", () => {
-    const etat = etatDesFiltres(lireFiltres({ famille: "commerce", filiere: "ECG" }));
+    const etat = etatDesFiltres(
+      lireFiltres({ famille: "commerce", filiere: "ECG" }),
+    );
     assert.equal(etat.famille, "commerce");
     assert.equal(hrefFiltres(etat), "/epreuves?famille=commerce&filiere=ECG");
-    assert.equal(etatDesFiltres(lireFiltres({ famille: "nimporte" })).famille, undefined);
-    assert.equal(hrefFiltres(etatDesFiltres(lireFiltres({ famille: "nimporte" }))), "/epreuves");
+    assert.equal(
+      etatDesFiltres(lireFiltres({ famille: "nimporte" })).famille,
+      undefined,
+    );
+    assert.equal(
+      hrefFiltres(etatDesFiltres(lireFiltres({ famille: "nimporte" }))),
+      "/epreuves",
+    );
   });
 
   it("une famille envoie ses banques et aucune année : BCE 2025 reste visible", () => {
@@ -103,7 +133,11 @@ describe("filtre famille et année par défaut", () => {
     assert.equal(params?.has("annee"), false);
     assert.equal(estVueDefaut(commerce), false);
     const tags = tagsActifs(commerce, [2026, 2025]);
-    assert.equal(compteAffiche(tags, commerce, "annee"), 0, "pas d'année signalée");
+    assert.equal(
+      compteAffiche(tags, commerce, "annee"),
+      0,
+      "pas d'année signalée",
+    );
     assert.deepEqual(casesDuPanneau(commerce, "annee", [2026, 2025]), []);
   });
 
@@ -111,22 +145,37 @@ describe("filtre famille et année par défaut", () => {
     const hec: EtatFiltres = { ...etatVide(), concours: ["HEC"] };
     assert.equal(parametresCatalogue(hec, 1)?.has("annee"), false);
     const explicite = validerPanneau(hec, "annee", ["2025"], [2026, 2025]);
-    assert.deepEqual(parametresCatalogue(explicite, 1)?.getAll("annee"), ["2025"]);
+    assert.deepEqual(parametresCatalogue(explicite, 1)?.getAll("annee"), [
+      "2025",
+    ]);
   });
 
   it("sans famille ni banque, la liste reste en 2026 et la pastille Année allumée", () => {
     const accueil = etatDesFiltres(lireFiltres({}));
     assert.equal(parametresCatalogue(accueil, 1)?.get("annee"), "2026");
-    assert.equal(compteAffiche(tagsActifs(accueil, [2026]), accueil, "annee"), 1);
+    assert.equal(
+      compteAffiche(tagsActifs(accueil, [2026]), accueil, "annee"),
+      1,
+    );
     const mp = { ...accueil, filiere: ["MP"] };
     assert.equal(parametresCatalogue(mp, 1)?.get("annee"), "2026");
   });
 
   it("famille et banque se croisent ; une banque hors famille ne donne rien", () => {
-    const etat: EtatFiltres = { ...etatVide(), famille: "commerce", concours: ["HEC", "X-ENS"] };
+    const etat: EtatFiltres = {
+      ...etatVide(),
+      famille: "commerce",
+      concours: ["HEC", "X-ENS"],
+    };
     assert.deepEqual(concoursEffectifs(etat), ["HEC"]);
-    assert.equal(parametresCatalogue({ ...etat, concours: ["X-ENS"] }, 1), null);
-    assert.deepEqual(concoursEffectifs({ ...etatVide(), concours: ["X-ENS"] }), ["X-ENS"]);
+    assert.equal(
+      parametresCatalogue({ ...etat, concours: ["X-ENS"] }, 1),
+      null,
+    );
+    assert.deepEqual(
+      concoursEffectifs({ ...etatVide(), concours: ["X-ENS"] }),
+      ["X-ENS"],
+    );
   });
 
   it("le lien de famille repart de zéro sauf filière, recherche et corrigé", () => {
@@ -139,7 +188,13 @@ describe("filtre famille et année par défaut", () => {
       corrige: true,
     };
     const suivant = etatFamille(etat, "ingenieurs");
-    assert.deepEqual(suivant, { ...etatVide(), famille: "ingenieurs", filiere: ["MP"], q: "suites", corrige: true });
+    assert.deepEqual(suivant, {
+      ...etatVide(),
+      famille: "ingenieurs",
+      filiere: ["MP"],
+      q: "suites",
+      corrige: true,
+    });
     assert.equal(etatFamille(suivant, undefined).famille, undefined);
     assert.equal(hrefFiltres(etatFamille(etatVide(), undefined)), "/epreuves");
     // « Effacer » vide les pastilles mais garde la famille.
@@ -159,7 +214,10 @@ describe("filtre famille et année par défaut", () => {
       avecCorrige: false,
     };
     assert.deepEqual(optionsPourFamille(options, "commerce").concours, ["HEC"]);
-    assert.deepEqual(optionsPourFamille(options, undefined).concours, options.concours);
+    assert.deepEqual(
+      optionsPourFamille(options, undefined).concours,
+      options.concours,
+    );
   });
 
   it("propriété : avec une famille, toute banque envoyée en fait partie", () => {
@@ -175,7 +233,9 @@ describe("filtre famille et année par défaut", () => {
           return (
             !params.has("annee") &&
             params.getAll("concours").length > 0 &&
-            params.getAll("concours").every((valeur) => familleBanque(valeur) === famille)
+            params
+              .getAll("concours")
+              .every((valeur) => familleBanque(valeur) === famille)
           );
         },
       ),
@@ -185,7 +245,12 @@ describe("filtre famille et année par défaut", () => {
 
 describe("badges de banque (deuxième niveau)", () => {
   it("un badge garde la seule banque, le badge actif la retire", () => {
-    const base = { ...etatVide(), famille: "ingenieurs" as const, filiere: ["MP"], matiere: ["maths-a"] };
+    const base = {
+      ...etatVide(),
+      famille: "ingenieurs" as const,
+      filiere: ["MP"],
+      matiere: ["maths-a"],
+    };
     const choisi = etatBanque(base, "X-ENS");
     assert.deepEqual(choisi.concours, ["X-ENS"]);
     assert.deepEqual(choisi.matiere, []);
@@ -196,7 +261,14 @@ describe("badges de banque (deuxième niveau)", () => {
     assert.deepEqual(etatBanque(choisi, "x").concours, []);
     assert.equal(banqueSeule({ concours: ["X-ENS", "CCINP"] }), null);
     // Lien GET : l'année 2026 ne s'applique plus d'office avec une banque.
-    const lu = lireFiltres(Object.fromEntries(new URL(hrefFiltres(choisi), "http://s.fr").searchParams));
-    assert.equal(parametresCatalogue(etatDesFiltres(lu), 1)?.getAll("annee").length, 0);
+    const lu = lireFiltres(
+      Object.fromEntries(
+        new URL(hrefFiltres(choisi), "http://s.fr").searchParams,
+      ),
+    );
+    assert.equal(
+      parametresCatalogue(etatDesFiltres(lu), 1)?.getAll("annee").length,
+      0,
+    );
   });
 });
