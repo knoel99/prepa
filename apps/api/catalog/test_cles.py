@@ -13,6 +13,7 @@ from bellecopie.corpus.index import slug
 from catalog.cles import (
     assembler,
     cle_pdf_fiche,
+    cle_plate_pdf,
     reecrire_cle_plate,
     segments_epreuve,
 )
@@ -166,6 +167,30 @@ _CLE_CANON_PARTAGEE = "annales/x-ens/mp/informatique-b/2024/sujet.pdf"
 
 
 class ConstructionClePdfTests(SimpleTestCase):
+    def test_cle_plate_pdf_preserve_identite_et_role(self):
+        for role in ("sujet", "rapport"):
+            with self.subTest(role=role):
+                cle = f"annales/enm/auditeurs/cas-pratique-de-droit-civil/2025/{role}.pdf"
+                plate = f"annales/enm_auditeurs_cas-pratique-de-droit-civil_2025/{role}.pdf"
+                self.assertEqual(cle_plate_pdf(cle), plate)
+                self.assertEqual(reecrire_cle_plate(plate), cle)
+
+    def test_cle_plate_pdf_refuse_ambiguite_et_autres_formes(self):
+        for cle in (
+            "annales/enm/au_diteurs/droit-civil/2025/sujet.pdf",
+            "annales/enm/auditeurs/droit_civil/2025/sujet.pdf",
+            "annales/enm/auditeurs/droit-civil/2025/sujet.md",
+            "annales/enm/auditeurs/droit-civil/2025/rapport.markdown",
+            "annales/enm/auditeurs/droit-civil/2025/sujet-latex.pdf",
+            "annales/enm_auditeurs_droit-civil_2025/sujet.pdf",
+            "copies/enm/auditeurs/droit-civil/2025/opus.pdf",
+            "corriges/enm_auditeurs_droit-civil_2025/brut.pdf",
+            "programmes/programme_enm.pdf",
+            None,
+        ):
+            with self.subTest(cle=cle):
+                self.assertIsNone(cle_plate_pdf(cle))
+
     def test_ccinp_physique_sans_cle_stockee(self):
         self.assertEqual(
             cle_pdf_fiche("CCINP", "MP", "Physique", 2026, [], "sujet"),

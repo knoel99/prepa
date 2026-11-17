@@ -4,6 +4,9 @@ from __future__ import annotations
 
 import importlib.util
 import io
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -12,6 +15,21 @@ SCRIPT = Path(__file__).resolve().parents[2] / "scripts/preparer_rapports_commun
 spec = importlib.util.spec_from_file_location("preparer_rapports_communs", SCRIPT)
 publication = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(publication)
+
+ATTENDUES = {
+    f"annales/insp/externe/{matiere}/{annee}/rapport.pdf"
+    for matiere in (
+        "question-contemporaine",
+        "economie",
+        "droit-public",
+        "questions-a-reponses-courtes",
+        "cas-pratique",
+    )
+    for annee in (2025, 2026)
+} | {
+    "annales/agregation/maths/mathematiques-generales/2025/rapport.pdf",
+    "annales/agregation/maths/analyse-et-probabilites/2025/rapport.pdf",
+}
 
 
 def _pdf(chemin, nb_pages):
@@ -22,8 +40,8 @@ def _pdf(chemin, nb_pages):
         document.save(chemin)
 
 
-def test_extraction_des_douze_seuls_rapports(monkeypatch, tmp_path):
-    pymupdf = pytest.importorskip("pymupdf")
+@pytest.fixture
+def extraits(monkeypatch, tmp_path):
     appels = []
     comptes = iter([143, 163, 160])
 
@@ -34,22 +52,65 @@ def test_extraction_des_douze_seuls_rapports(monkeypatch, tmp_path):
     monkeypatch.setattr(publication, "telecharger", faux_telechargement)
     destination = tmp_path / "annales"
     publication.preparer(destination)
+    return destination, appels
+
+
+def test_extraction_des_douze_seuls_rapports(extraits):
+    pymupdf = pytest.importorskip("pymupdf")
+    destination, appels = extraits
     fichiers = list(destination.rglob("*.*"))
     assert len(appels) == len(set(appels)) == 3
-    assert {
-        "annales/" + p.relative_to(destination).as_posix() for p in fichiers
-    } == publication.cles_attendues()
+    assert (
+        {"annales/" + p.relative_to(destination).as_posix() for p in fichiers}
+        == publication.cles_attendues()
+        == ATTENDUES
+    )
     for _, table, _ in publication.SOURCES:
         for sg, plages in table.items():
             debut, fin = plages[0]
-            with pymupdf.open(destination / sg / "rapport.pdf") as extrait:
+            with pymupdf.open(destination.joinpath(*sg.split("_"), "rapport.pdf")) as extrait:
                 assert extrait.page_count == fin - debut + 2
                 assert extrait[0].get_text() == "Page source 1\n"
                 assert f"Page source {debut}\n" == extrait[1].get_text()
                 assert f"Page source {fin}\n" == extrait[-1].get_text()
-    assert not (tmp_path / "copies").exists()
-    assert not (tmp_path / "corriges").exists()
-    assert not (tmp_path / "programmes").exists()
+    assert not (destination.parent / "copies").exists()
+    assert not (destination.parent / "corriges").exists()
+    assert not (destination.parent / "programmes").exists()
+
+
+def test_plan_django_miroir_exactement_douze_cles_hierarchiques(extraits, tmp_path):
+    pytest.importorskip("django")
+    destination, _ = extraits
+    racine = SCRIPT.parent.parent
+    environnement = os.environ | {
+        "DJANGO_DEBUG": "true",
+        "DATABASE_URL": "",
+        "PYTHONPATH": str(racine / "src"),
+    }
+    resultat = subprocess.run(
+        [
+            sys.executable,
+            "manage.py",
+            "sync_docs_to_r2",
+            "--dir",
+            str(destination),
+            "--prefix",
+            "annales",
+            "--dry-run",
+        ],
+        cwd=racine / "apps/api",
+        env=environnement,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    lignes = resultat.stdout.splitlines()
+    assert lignes[0] == "dry-run : 12 fichier(s), 0 ignoré(s)."
+    assert len(lignes[1:]) == 12
+    assert set(lignes[1:]) == ATTENDUES
+    chemin = tmp_path / "plan-django.txt"
+    chemin.write_text(resultat.stdout)
+    publication.verifier_plan(chemin)
 
 
 def test_source_incomplete_ne_produit_aucun_extrait(monkeypatch, tmp_path):
@@ -90,14 +151,19 @@ def test_source_non_officielle_refusee(tmp_path):
         publication.telecharger("https://exemple.fr/rapport.pdf", tmp_path / "source.pdf")
 
 
-def test_plan_exact_accepte(tmp_path):
+@pytest.mark.parametrize("avec_chemin", [False, True])
+def test_plan_exact_accepte(tmp_path, avec_chemin):
     chemin = tmp_path / "plan.txt"
-    lignes = [f"{cle}\t/tmp/{i}.pdf" for i, cle in enumerate(sorted(publication.cles_attendues()))]
+    lignes = [
+        f"{cle}\t/tmp/{i}.pdf" if avec_chemin else cle for i, cle in enumerate(sorted(ATTENDUES))
+    ]
     chemin.write_text("dry-run : 12 fichier(s), 0 ignoré(s).\n" + "\n".join(lignes) + "\n")
     publication.verifier_plan(chemin)
 
 
-@pytest.mark.parametrize("defaut", ["sujet", "autre-famille", "doublon", "manquant", "ignore"])
+@pytest.mark.parametrize(
+    "defaut", ["sujet", "autre-famille", "doublon", "manquant", "ignore", "cle-plate"]
+)
 def test_plan_hors_perimetre_refuse(tmp_path, defaut):
     cles = sorted(publication.cles_attendues())
     entete = "dry-run : 12 fichier(s), 0 ignoré(s)."
@@ -109,6 +175,8 @@ def test_plan_hors_perimetre_refuse(tmp_path, defaut):
         cles[0] = cles[1]
     elif defaut == "manquant":
         cles.pop()
+    elif defaut == "cle-plate":
+        cles[0] = "annales/agregation_maths_analyse-et-probabilites_2025/rapport.pdf"
     else:
         entete = "dry-run : 12 fichier(s), 1 ignoré(s)."
     chemin = tmp_path / "plan.txt"

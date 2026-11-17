@@ -35,8 +35,13 @@ HOTES = {"www.insp.gouv.fr", "www.devenirenseignant.gouv.fr"}
 TAILLE_MAX = 32 * 1024 * 1024
 
 
+def chemin_rapport(sg: str) -> Path:
+    concours, filiere, matiere, annee = sg.split("_")
+    return Path(concours, filiere, matiere, annee, "rapport.pdf")
+
+
 def cles_attendues() -> set[str]:
-    cles = {f"annales/{sg}/rapport.pdf" for _, table, _ in SOURCES for sg in table}
+    cles = {f"annales/{chemin_rapport(sg).as_posix()}" for _, table, _ in SOURCES for sg in table}
     if len(cles) != 12:
         raise ValueError("Le périmètre doit rester limité aux douze rapports prévus")
     return cles
@@ -83,7 +88,7 @@ def preparer(destination: Path) -> None:
             empreinte = hashlib.sha256(chemin.read_bytes()).hexdigest()
             print(f"Source : {url}\t{nb_pages} pages\tsha256={empreinte}")
         extraits = plan(None, None, **sources)
-        if {f"annales/{sg}/rapport.pdf" for sg in extraits} != attendues:
+        if {f"annales/{chemin_rapport(sg).as_posix()}" for sg in extraits} != attendues:
             raise ValueError("Le plan d'extraction sort des douze rapports prévus")
         sortie = racine / "annales"
         for nom, table, _ in SOURCES:
@@ -91,12 +96,13 @@ def preparer(destination: Path) -> None:
                 pages = extraits[sg]
                 if pages[0] != 1 or len(pages) != len(set(pages)):
                     raise ValueError(f"Pages de garde ou doublons incorrects : {sg}")
-                cible = sortie / sg / "rapport.pdf"
+                relatif = chemin_rapport(sg)
+                cible = sortie / relatif
                 extraire(sources[nom], pages, cible)
                 with pymupdf.open(cible) as document:
                     if document.page_count != len(pages):
                         raise ValueError(f"Extrait incomplet : {sg}")
-                print(f"annales/{sg}/rapport.pdf\t{len(pages)} pages")
+                print(f"annales/{relatif.as_posix()}\t{len(pages)} pages")
         # Aucun fichier n'est copié dans le staging avant validation des douze extraits.
         shutil.copytree(sortie, destination, dirs_exist_ok=True)
 

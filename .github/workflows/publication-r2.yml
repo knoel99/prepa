@@ -235,13 +235,17 @@ jobs:
         working-directory: code/apps/api
         run: |
           set -euo pipefail
-          args=(--canonique
-                --annales-dir "$GITHUB_WORKSPACE/publication/annales"
-                --copies-dir "$GITHUB_WORKSPACE/publication/copies"
-                --corriges-dir "$GITHUB_WORKSPACE/publication/corriges"
-                --programmes-dir "$GITHUB_WORKSPACE/publication/programmes")
-          if [ "$TYPE" = sujets ]; then
-            args+=(--sujets-latex-dir "$GITHUB_WORKSPACE/publication/sujets-latex")
+          if [ "$TYPE" = rapports ]; then
+            args=(--dir "$GITHUB_WORKSPACE/publication/annales" --prefix annales)
+          else
+            args=(--canonique
+                  --annales-dir "$GITHUB_WORKSPACE/publication/annales"
+                  --copies-dir "$GITHUB_WORKSPACE/publication/copies"
+                  --corriges-dir "$GITHUB_WORKSPACE/publication/corriges"
+                  --programmes-dir "$GITHUB_WORKSPACE/publication/programmes")
+            if [ "$TYPE" = sujets ]; then
+              args+=(--sujets-latex-dir "$GITHUB_WORKSPACE/publication/sujets-latex")
+            fi
           fi
           printf '%s\n' "${args[@]}" > "$RUNNER_TEMP/args"
           DJANGO_DEBUG=true DATABASE_URL= python manage.py sync_docs_to_r2 "${args[@]}" --dry-run \

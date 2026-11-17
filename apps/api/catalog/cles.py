@@ -85,6 +85,19 @@ def reecrire_cle_plate(cle: str) -> str | None:
     return cle_annale(canon, match.group(2).lower(), match.group(3).lower())
 
 
+def cle_plate_pdf(cle: str) -> str | None:
+    """Ancienne adresse équivalente d'un PDF d'annale hiérarchique.
+
+    Le retour vers la clé hiérarchique doit préserver exactement l'identité :
+    des tirets bas dans les segments pourraient sinon rendre le slug ambigu.
+    """
+    if not isinstance(cle, str) or _CLE_PDF_HIERARCHIQUE.fullmatch(cle) is None:
+        return None
+    _, concours, filiere, matiere, annee, fichier = cle.split("/")
+    plate = f"annales/{concours}_{filiere}_{matiere}_{annee}/{fichier}"
+    return plate if reecrire_cle_plate(plate) == cle else None
+
+
 def cle_pdf_fiche(
     concours: str,
     filiere: str,

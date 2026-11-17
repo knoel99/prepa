@@ -138,8 +138,16 @@ la chaîne automatique à chaque publication du dépôt public.
 Les douze extraits INSP 2025/2026 et agrégation de mathématiques 2025 disposent d’un
 envoi séparé : `gh workflow run publication-r2.yml -f type=rapports -f dry_run=false`.
 Ce mode télécharge les trois rapports officiels complets, applique les découpages du
-corpus et refuse tout plan différent des douze clés `annales/<slug>/rapport.pdf`
-attendues. Il utilise les secrets R2 de GitHub, sans `prod.env` ni accès à la base.
+corpus et refuse tout plan différent des douze clés hiérarchiques
+`annales/<concours>/<filière>/<matière>/<année>/rapport.pdf` attendues. Il utilise les secrets R2 de GitHub, sans `prod.env` ni accès à la base.
 Le mode `type=corriges` conserve son périmètre : il ne transfère aucun rapport.
 
 Voir aussi [PIPELINE.md](../../docs/PIPELINE.md) et [DEPOT-PUBLIC.md](../../docs/DEPOT-PUBLIC.md).
+
+Les anciens PDF d’annales restent lisibles pendant la migration des clés. La
+route privilégie la clé demandée ; si elle manque, elle peut rediriger vers la
+clé équivalente existante, plate ou hiérarchique. Les paramètres sont conservés,
+et un document absent aux deux adresses reste en 404. Le nouveau repli de la clé
+hiérarchique vers la clé plate est limité aux PDF d’annales ; le repli inverse
+conserve son comportement existant. Aucun objet n’est déplacé. Les six derniers sujets ENM 2025 ont
+ainsi été retrouvés dans les anciennes clés publiques du stockage.

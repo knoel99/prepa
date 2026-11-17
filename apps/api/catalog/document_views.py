@@ -24,7 +24,7 @@ from django.urls import reverse
 from django.utils.cache import patch_vary_headers
 from django.views.decorators.http import require_GET, require_safe
 
-from .cles import reecrire_cle_plate
+from .cles import cle_plate_pdf, reecrire_cle_plate
 from .document_store import (
     CleInvalide,
     DocumentIllisible,
@@ -156,17 +156,18 @@ def _servir_latex(request, store, cle: str, fmt: str):
     return _hors_index(reponse)
 
 
-def _rediriger_cle_plate(request, store, cle: str):
-    """Ancien ``annales/<slug>/sujet.pdf`` absent : vers la clé à barres, si elle existe.
+def _rediriger_cle_annale(request, store, cle: str):
+    """Annale absente : vers l'adresse équivalente existante, plate ou hiérarchique.
 
-    L'objet encore rangé sous l'ancienne clé continue d'être servi tel quel.
+    La clé demandée prime toujours, ce qui empêche une boucle entre les deux formes.
+    Le repli hiérarchique vers plat est limité aux PDF de sujet et de rapport.
     """
-    canonique = reecrire_cle_plate(cle)
-    if not canonique or canonique == cle:
+    equivalente = reecrire_cle_plate(cle) or cle_plate_pdf(cle)
+    if not equivalente or equivalente == cle:
         return None
-    if store.existe(cle) or not store.existe(canonique):
+    if store.existe(cle) or not store.existe(equivalente):
         return None
-    cible = reverse("catalog:document", kwargs={"cle": canonique})
+    cible = reverse("catalog:document", kwargs={"cle": equivalente})
     query = request.META.get("QUERY_STRING", "")
     if query:
         cible = f"{cible}?{query}"
@@ -185,7 +186,7 @@ def document_contenu(request, cle: str):
     try:
         cle_ok = exiger_cle_publiee(cle)
         store = get_document_store()
-        alias = _rediriger_cle_plate(request, store, cle_ok)
+        alias = _rediriger_cle_annale(request, store, cle_ok)
         if alias is not None:
             return alias
         type_contenu = content_type_pour(cle_ok)
