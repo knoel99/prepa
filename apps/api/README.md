@@ -70,7 +70,8 @@ Flux complet : [`../../docs/PIPELINE.md`](../../docs/PIPELINE.md).
 Relevé de couverture : [`../../docs/COUVERTURE-V1.md`](../../docs/COUVERTURE-V1.md).
 Déploiement Render (web + Postgres, région Frankfurt) : `../../render.yaml` —
 le build lance `migrate` puis `ingest_annales` (catalogue V1). Les corrigés
-s'ajoutent par la pipeline hors-ligne. Ce dépôt n'effectue pas ce déploiement.
+sont publiés hors ligne depuis le dépôt public, puis synchronisés depuis R2
+par la commande de pré-déploiement de l'API (voir ci-dessous).
 
 ## Lecture locale (corpus V1)
 
@@ -111,3 +112,34 @@ de démo, puis l'API :8000 et le front :3000. Le semis « Démo » reste lisible
 
 Pour reproduire la prod, exporter `DATABASE_URL` (Postgres) et `DJANGO_DEBUG=false`.
 Tests : `python manage.py test` (SQLite, hors-ligne, aucun réseau).
+
+## Publication des corrigés et rafraîchissement du catalogue
+
+L’API lit le catalogue en base ; l’envoi de Markdown sur R2 ne suffit pas, à lui seul,
+à créer immédiatement les lignes de corrigés qu’elle sert.
+
+Le workflow `publication-r2.yml` récupère le dépôt public, compile les documents et les
+verse sur R2. Il appelle ensuite le hook `RENDER_DEPLOY_HOOK_API` s’il est configuré.
+Sans ce secret, le workflow réussit mais signale que la lecture attend le prochain
+déploiement de `bellecopie-api` : il faut distinguer la réussite du transfert et
+l’apparition des nouveaux corrigés sur les fiches.
+
+Au déploiement, `render.yaml` exécute `sync_catalog_from_r2` avant le démarrage des
+workers. Cette commande crée les corrigés absents et rafraîchit les contenus modifiés
+par leur ETag. Un déploiement normal de l’API réconcilie donc le catalogue avec R2.
+Le filtre de construction de ce service comprend `apps/api/**` et `src/**` ; une
+modification des seules pages du site ou de la documentation générale ne le déclenche pas.
+
+Après publication, contrôler une fiche réelle : présence du corrigé brut et guidé,
+contenu attendu, liens PDF et absence d’erreur de rendu. Un workflow vert ne remplace
+pas cette vérification. La configuration du hook demeure le moyen prévu pour rendre
+la chaîne automatique à chaque publication du dépôt public.
+
+Les douze extraits INSP 2025/2026 et agrégation de mathématiques 2025 disposent d’un
+envoi séparé : `gh workflow run publication-r2.yml -f type=rapports -f dry_run=false`.
+Ce mode télécharge les trois rapports officiels complets, applique les découpages du
+corpus et refuse tout plan différent des douze clés `annales/<slug>/rapport.pdf`
+attendues. Il utilise les secrets R2 de GitHub, sans `prod.env` ni accès à la base.
+Le mode `type=corriges` conserve son périmètre : il ne transfère aucun rapport.
+
+Voir aussi [PIPELINE.md](../../docs/PIPELINE.md) et [DEPOT-PUBLIC.md](../../docs/DEPOT-PUBLIC.md).
