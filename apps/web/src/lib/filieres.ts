@@ -25,6 +25,9 @@ const SEGMENTS: Readonly<Record<string, string>> = {
   lycee: "Lycée",
   externe: "Externe",
   "1a": "1A",
+  bl: "BL",
+  al: "AL",
+  auditeurs: "Auditeurs",
 };
 
 // Du plus long au plus court : « mpi » se lit avant « mp ».

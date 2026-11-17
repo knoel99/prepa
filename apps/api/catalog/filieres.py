@@ -42,6 +42,9 @@ LIBELLES: dict[str, str] = {
     "lycee": "Lycée",
     "externe": "Externe",
     "1a": "1A",
+    "bl": "BL",
+    "al": "AL",
+    "auditeurs": "Auditeurs",
 }
 
 

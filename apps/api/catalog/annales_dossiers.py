@@ -48,6 +48,8 @@ LIBELLES_CONCOURS: dict[str, str] = {
     "capes": "CAPES",
     "insp": "INSP",
     "iep": "IEP",
+    "bel": "BEL",
+    "enm": "ENM",
     "geipi-polytech": "Geipi Polytech",
     "concours-general": "Concours général",
 }
