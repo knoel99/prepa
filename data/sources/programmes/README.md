@@ -36,6 +36,19 @@ Pour chaque programme : le **`.pdf`** (entrée de l'OCR) et le **`.md`** (sortie
 | `programme_mpsi_info_2021.pdf` | Tronc commun info 2021 MPSI, PCSI, PTSI, MP, PC, PSI, PT — 11 p. | ≥ 2023 |
 | `programme_mp_info_2021.pdf` | Option info 2021 MPSI+MP — 11 p. | ≥ 2023 |
 
+### Agrégation et CAPES (session 2026)
+
+| Fichier | Contenu | Épreuves |
+|---------|---------|----------|
+| `programme_agreg_{maths,physique,chimie}_2026.pdf` | Programme de l'agrégation externe 2026 | Agrégation (filière = discipline) |
+| `programme_capes_{maths,physique,chimie}_2026.pdf` | Programme du CAPES externe 2026 (bac+5) | CAPES, épreuve « bac+5 » |
+| `programme_capes-bac3_{maths,physique,chimie}_2026.pdf` | Programme du CAPES externe 2026 (bac+3) | CAPES, épreuve « bac+3 » |
+
+Le niveau (`agreg`, `capes`, `capes-bac3`) est choisi par le concours et, pour le CAPES, par
+« bac+3 » dans la matière (`millesime.niveau_enseignement`) ; la discipline est la filière du
+registre. Suffixe `_2026` quelle que soit l'année de l'épreuve (un seul millésime). Les `.md`
+sont à produire par OCR (`bellecopie convert --batch`, payant : Mistral).
+
 ## Versions et réforme
 
 - **Programme 2013** : applicable aux épreuves jusqu'à la session **2022** incluse.

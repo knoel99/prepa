@@ -336,7 +336,9 @@ def commande_pour_epreuve(
         consignes.append("Thèmes à éviter en outre : " + ", ".join(eviter) + ".")
 
     # Programme du millésime cible (réforme 2021 appliquée dès la session 2023).
-    programmes = programmes or programme_pour_annee(annee, spec["matiere"], spec["filiere"])
+    programmes = programmes or programme_pour_annee(
+        annee, spec["matiere"], spec["filiere"], spec["concours"]
+    )
 
     return SubjectRequest(
         concours=spec["concours"],

@@ -91,7 +91,7 @@ def composer(niveau: str, concours: str, filiere: str, matiere: str, annee: int)
         )
 
     ce = corpus.chemins_epreuve(matiere, annee, concours, filiere)
-    programmes = corpus.programme_pour_annee(annee, matiere, filiere)
+    programmes = corpus.programme_pour_annee(annee, matiere, filiere, concours)
 
     # touriste : modèle nu, sujet seul.
     if niveau == "touriste":

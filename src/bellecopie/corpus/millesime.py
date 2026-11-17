@@ -168,6 +168,22 @@ _FILIERE_NIVEAUX = {
 _FILIERES_SANS_PROGRAMME: set[str] = set()
 
 
+# Concours de l'enseignement : le niveau de programme dépend du concours (et du format bac+3 du
+# CAPES, porté par la matière), la discipline est la filière du registre (Maths, Physique,
+# Chimie). Programmes de la session 2026, suffixe `_2026` quelle que soit l'année de l'épreuve.
+_NIVEAUX_2026 = {"agreg", "capes", "capes-bac3"}
+
+
+def niveau_enseignement(concours: str, matiere: str = "") -> str | None:
+    """Niveau de programme d'un concours de l'enseignement, None pour toute autre banque."""
+    cle = concours.strip().lower().replace("é", "e")
+    if cle == "agregation":
+        return "agreg"
+    if cle == "capes":
+        return "capes-bac3" if "bac+3" in matiere.lower() else "capes"
+    return None
+
+
 def _normaliser_matiere(matiere: str) -> str:
     cle = matiere.strip().lower()
     if cle in _MATIERE_CODE:
@@ -186,7 +202,7 @@ def _normaliser_matiere(matiere: str) -> str:
 
 def _resoudre(level: str, code: str, year2021: bool) -> Path | None:
     """Renvoie le .md du programme (level ∈ {mpsi, mp}), converti du PDF si besoin."""
-    suffixe = "_2021" if year2021 else ""
+    suffixe = "_2026" if level in _NIVEAUX_2026 else "_2021" if year2021 else ""
     base = config.PROGRAMMES_DIR / f"programme_{level}_{code}{suffixe}"
     md, pdf = base.with_suffix(".md"), base.with_suffix(".pdf")
     if md.exists():
@@ -244,7 +260,9 @@ def codes_matiere(matiere: str, filiere: str = "") -> list[tuple[str, tuple[str,
     return [(c, surcharge) for c in code.split("+")]
 
 
-def selection(annee: int, matiere: str, filiere: str, trouver, identite=lambda doc: doc):
+def selection(
+    annee: int, matiere: str, filiere: str, trouver, identite=lambda doc: doc, concours: str = ""
+):
     """Résolution commune au moteur (disque) et au prompt public (liens du manifeste).
 
     `trouver(niveau, code, millesime_2021)` rend le document ou None ; `identite(doc)` sert
@@ -257,7 +275,12 @@ def selection(annee: int, matiere: str, filiere: str, trouver, identite=lambda d
     filiere_cle = filiere.strip().upper()
     if filiere_cle in _FILIERES_SANS_PROGRAMME:
         return None
-    niveaux_base = niveaux_filiere(filiere_cle)
+    niveau_ens = niveau_enseignement(concours, matiere)
+    if niveau_ens:  # agrégation, CAPES : la filière est la discipline, la matière est une épreuve
+        niveaux_base = (niveau_ens,)
+        matiere = filiere
+    else:
+        niveaux_base = niveaux_filiere(filiere_cle)
     if niveaux_base is None:  # concours hors CPGE (agrégation, CAPES, post-bac) : catalogue seul
         return None
     codes = codes_matiere(matiere, filiere_cle)
@@ -313,7 +336,9 @@ def _matiere_connue(matiere: str) -> bool:
         return False
 
 
-def programme_pour_annee(annee: int, matiere: str = "maths", filiere: str = "MP") -> list[Path]:
+def programme_pour_annee(
+    annee: int, matiere: str = "maths", filiere: str = "MP", concours: str = ""
+) -> list[Path]:
     """Programmes sup + spé (.md) du bon millésime pour une épreuve.
 
     Repli sur le millésime 2013 du même niveau si le 2021 manque. Une filière
@@ -328,6 +353,7 @@ def programme_pour_annee(annee: int, matiere: str = "maths", filiere: str = "MP"
         filiere_cle,
         lambda level, code, y: _resoudre(level, code, y),  # par le nom : les tests le remplacent
         _empreinte,
+        concours,
     )
     if resultat is None:
         if niveaux_filiere(filiere_cle) is None and _matiere_connue(matiere):
