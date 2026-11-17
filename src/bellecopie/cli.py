@@ -127,7 +127,7 @@ def _copie(argv: list[str]) -> int:
         if rapport is None:
             rapport = ce.rapport if ce.rapport.exists() else None
     programmes = args.programmes or corpus.programme_pour_annee(
-        args.annee, args.matiere, args.filiere
+        args.annee, args.matiere, args.filiere, args.concours
     )
 
     for chemin in [sujet, *programmes] + ([rapport] if rapport else []):

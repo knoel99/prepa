@@ -221,3 +221,31 @@ def test_prompt_public_suit_le_moteur(filiere, matiere):
     urls = [CORPUS[f"programmes/{nom}.pdf"] for nom in moteur if f"programmes/{nom}.pdf" in CORPUS]
     liens = [lien.url for lien in programmes(filiere, matiere, 2026) if lien.url]
     assert liens and liens == urls
+
+
+@pytest.mark.parametrize(
+    "concours, filiere, matiere, attendu",
+    [
+        ("Agrégation", "Maths", "Analyse et probabilités", "programme_agreg_maths_2026"),
+        ("Agrégation", "Chimie", "Problème de chimie", "programme_agreg_chimie_2026"),
+        ("CAPES", "Physique", "Épreuve disciplinaire (bac+5)", "programme_capes_physique_2026"),
+        ("CAPES", "Maths", "Épreuve disciplinaire (bac+3)", "programme_capes-bac3_maths_2026"),
+    ],
+)
+def test_enseignement_choisit_le_niveau_par_le_concours(
+    corpus, concours, filiere, matiere, attendu
+):
+    _programmes(
+        corpus,
+        "programme_agreg_maths_2026",
+        "programme_agreg_chimie_2026",
+        "programme_capes_physique_2026",
+        "programme_capes-bac3_maths_2026",
+        "programme_mpsi_maths_2021",
+    )
+    noms = [p.stem for p in millesime.programme_pour_annee(2025, matiere, filiere, concours)]
+    assert noms == [attendu]
+
+
+def test_enseignement_sans_concours_reste_sans_programme(corpus):
+    assert millesime.programme_pour_annee(2026, "Analyse", "Maths") == []
