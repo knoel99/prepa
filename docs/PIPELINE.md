@@ -32,6 +32,24 @@ Render n'envoie pas les fichiers.
 
 ## Étapes
 
+### Énoncé officiel en HTML : IEP questions contemporaines
+
+Les entrées explicitement marquées `sujet_format="html"` sont collectées sans PDF fictif.
+Le téléchargement produit `sujet.html` (réponse originale), `sujet.txt` (extraction déterministe
+de l'énoncé, toutes les options et consignes présentes) et `sujet.provenance.json` (URL,
+date UTC, format, extracteur et SHA-256 des deux fichiers). L'extracteur audité refuse une
+structure inattendue au lieu d'inventer un énoncé. Exemple de collecte ciblée :
+
+```bash
+bellecopie corpus --only annales/iep_1a_questions-contemporaines_2026
+```
+
+La résolution de l'épreuve et le compositeur acceptent ce texte comme document ; le prompt
+public présente une page HTML officielle et invite à copier l'énoncé complet. Le site garde
+le lien vers la banque et n'annonce aucun PDF de sujet qui n'existe pas. Les banques PDF et
+les entrées en lien seulement conservent leur fonctionnement. Les thèmes et rapports doivent
+toujours être vérifiés dans le bon millésime.
+
 1. **Constituer le corpus** (une fois, puis à chaque nouvelle session de concours) :
 
    ```bash
@@ -295,3 +313,25 @@ sur `sujet.pdf` : le PDF officiel reste le document affiché), aussi sous le slu
 par filière pour une épreuve commune. Figures et préambule restent hors R2. Le catalogue lit la
 présence dans l'inventaire du store (`has_sujet_tex`) et l'onglet Sujet affiche alors un lien
 « Source LaTeX ». Publication : `publication-r2.yml` avec `type=sujets`.
+
+## Publication ciblée des annales officielles
+
+Le mode manuel `type=annales` du workflow `publication-r2.yml` lit uniquement le manifeste
+`data/generated/lots/annales.json` d'une branche ou d'un tag de données ; le code exécuté
+vient de `master`. Le manifeste est une liste non vide d'objets portant exactement
+`slug`, `role` (`sujet` ou `rapport`), `url`, `sha256` et `pages`. L'URL doit être celle du
+rôle dans le registre du code. Chaque PDF est contrôlé par empreinte et nombre de pages,
+puis le dry-run doit contenir exactement les clés canoniques attendues, sans fichier ignoré.
+
+```bash
+gh workflow run publication-r2.yml -R knoel99/prepa \
+  -f type=annales -f branche=donnees/lot-annales
+gh workflow run publication-r2.yml -R knoel99/prepa \
+  -f type=annales -f branche=donnees/lot-annales -f dry_run=false
+```
+
+Le premier lancement prépare le plan sans envoi. Le lot refuse les banques en lien seul,
+Geipi Polytech, Concours général et ECRICOME, les archives ZIP et les sources HTML ; aucun
+PDF n'est fabriqué pour ces dernières. Les rapports administratifs et attendus pré-examen
+ne doivent pas être inscrits comme rapports pédagogiques pour satisfaire ce contrat.
+Ce mode ne publie pas les corrigés et n'accède pas à Postgres.

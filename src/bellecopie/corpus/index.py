@@ -133,14 +133,19 @@ def chemins_epreuve(
 
     Hors X / X-ENS (Centrale, Mines-Ponts, CCINP, e3a, Banque PT, BCE…), la nomenclature
     X ne s'applique pas : les documents sont déposés par `corpus.banques` sous
-    `annales/<slug>/{sujet,rapport}.pdf`. On n'importe pas `banques` ici (il importe
-    `slug` d'ici) — le dossier se déduit du slug, qui est la seule convention partagée.
+    `annales/<slug>/{sujet,rapport}.pdf`, ou `sujet.txt` si le registre déclare une
+    source HTML. L'import du registre reste différé : il importe `slug` d'ici.
     """
     # X-ENS PSI : sujets publiés par les ENS, décrits dans `corpus.banques` comme une banque
     # externe (pas de nomenclature X pour cette filière).
     if concours not in ("X", "X-ENS") or filiere.upper() == "PSI":
+        # Import strictement différé : banques importe slug et construit son registre.
+        # Seule une déclaration explicite autorise le texte, jamais un fichier voisin.
+        from .banques import format_sujet
+
         base = config.ANNALES_DIR / slug(concours, filiere, matiere, annee)
-        return ExamPaths(annee, base / "sujet.pdf", base / "rapport.pdf")
+        extension = "txt" if format_sujet(concours, filiere, matiere, annee) == "html" else "pdf"
+        return ExamPaths(annee, base / f"sujet.{extension}", base / "rapport.pdf")
 
     spec = _spec(matiere)
     sousdossier = spec["sousdossier"].format(annee=annee)

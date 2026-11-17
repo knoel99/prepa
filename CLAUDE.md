@@ -18,6 +18,27 @@ Corpus de référence initial : **X / X-ENS, filière MP, 2010–2024** (Maths A
 
 ## Commandes
 
+### Objectif national 2015–2026 (17 novembre 2026)
+
+L'utilisateur a demandé et autorisé le lancement autonome de la couverture de tous les
+concours français accessibles à partir du bac, après prépa/études supérieures et dans la
+fonction publique. Priorité 2015–2026, archives antérieures ensuite. Suivre
+`docs/COUVERTURE-NATIONALE.md` et sa file de lots ; ne jamais annoncer l'exhaustivité nationale
+à partir du seul registre connu. Distinguer concours, examens de diplôme, voies sans écrit,
+sessions non tenues, banques communes et accès conditionnés.
+
+Les sujets IEP « Questions contemporaines » 2025/2026, hors du premier lot de 68 faute de
+PDF, existent en texte officiel. Leur collecte HTML fidèle est maintenant prise en charge
+sans fabriquer de PDF officiel. Les deux sujets au choix de chaque session doivent être
+corrigés séparément, avec les repères et consignes réels (`docs/CORRIGES.md`). Les pages déjà
+passées à 2027 ne doivent pas fournir les thèmes des sessions 2025/2026. Le rapport Parcoursup
+2026 administratif ne vaut pas rapport pédagogique de correction.
+
+Utiliser les agents GPT autorisés pour la rédaction/relecture ; conserver leur provenance
+réelle et les attributions initiales. Ne pas inventer d'identifiant exact de modèle, de
+consommation ou de coût. Les restrictions de téléchargement et de diffusion déjà posées
+restent applicables ; ne pas contourner un formulaire, un paywall ou une protection d'accès.
+
 ```bash
 # Installation (extras : ocr = conversion PDF→MD, viz = figures de campagne)
 python3 -m venv .venv && source .venv/bin/activate
@@ -103,11 +124,17 @@ Programme **2013** pour les sessions ≤ `config.MILLESIME_BASCULE` (2022), **20
 
 ## Suivi du lot enseignement, fonction publique et BEL (17 novembre 2026)
 
-Les données restent sur `donnees/corriges-lot-enseignement-fonction-publique-2026-11-17`, jamais fusionnées dans `master`. Le lot porte 68 copies et 68 corrigés ; les 68 sujets PDF sont disponibles et les 68 corrigés ont été relus. Les six derniers sujets ENM 2025 ont été retrouvés dans les anciennes clés plates du stockage public, puis contrôlés avant publication. Deux IEP « questions contemporaines » sans PDF restent hors lot. Les nouvelles rédactions et relectures par agents GPT portent leur provenance réelle ; ne pas les attribuer à Opus.
+Le lot est clos : données conservées sous le tag
+`archive/donnees/corriges-lot-enseignement-fonction-publique-2026-11-17`, branche de données
+supprimée sans fusion dans `master`. Les 68 copies et 68 corrigés ont été publiés et vérifiés
+en production, ainsi que les 68 sujets PDF et les douze extraits de rapports. Les six derniers
+sujets ENM 2025 ont été retrouvés dans les anciennes clés plates du stockage public, puis
+contrôlés. Les deux IEP « questions contemporaines », exclus de ce lot faute de PDF, sont
+repris dans le chantier national à partir de leur énoncé HTML officiel. Les nouvelles rédactions et relectures par agents GPT portent leur provenance réelle ; ne pas les attribuer à Opus.
 
 Le dépôt public contient les trois compléments BEL de [la PR #7](https://github.com/knoel99/corriges-concours/pull/7) et les 59 épreuves de [la PR #8](https://github.com/knoel99/corriges-concours/pull/8), complétées par les six ENM de [la PR #9](https://github.com/knoel99/corriges-concours/pull/9). Les oraux B/L doivent couvrir toutes les planches ou tous les dossiers : 117 questions en mathématiques 2025, 140 en 2026, 11 dossiers d’économie. Le programme B/L applicable est l’annexe de 2016 publiée au BO du 5 janvier 2017 ; la réforme de mars 2026 ne s’applique pas au concours 2026.
 
-Les extraits INSP 2025/2026 et agrégation maths 2025 sont reconstruits depuis les trois PDF officiels complets. Leur envoi reste distinct de la publication des corrigés : le workflow `publication-r2.yml` de type `corriges` n’envoie pas les annales ; son mode manuel `type=rapports` prépare et vérifie exactement les douze extraits avant l’envoi R2, sans accès à Postgres. Les douze extraits ont été envoyés sur R2 par le workflow 44124466513. Le mode `rapports` publie directement les douze clés hiérarchiques utilisées par les fiches. Après vérification en production des 68 corrigés et des douze rapports, créer le tag `archive/donnees/corriges-lot-enseignement-fonction-publique-2026-11-17`, puis supprimer la branche de données, sans fusion dans `master`.
+Les extraits INSP 2025/2026 et agrégation maths 2025 sont reconstruits depuis les trois PDF officiels complets. Leur envoi reste distinct de la publication des corrigés : le workflow `publication-r2.yml` de type `corriges` n’envoie pas les annales ; son mode manuel `type=rapports` prépare et vérifie exactement les douze extraits avant l’envoi R2, sans accès à Postgres. Les douze extraits canoniques ont été envoyés sur R2 par le workflow 44129964120. Le mode `rapports` publie directement les douze clés hiérarchiques utilisées par les fiches. Le tag d’archive et la suppression de la branche de données ont été vérifiés.
 
 ## Fusion des PR et branches (sessions Claude)
 

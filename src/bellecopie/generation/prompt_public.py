@@ -107,6 +107,8 @@ class Lien:
     #: Le PDF lié contient le corrigé officiel (annales ECRICOME) : ne joindre que les pages
     #: du rapport, extraites par l'utilisateur.
     contient_corrige: bool = False
+    #: Format explicitement déclaré au registre ; absent pour le parcours historique.
+    format_source: str | None = None
 
     def en_dict(self) -> dict:
         return {"type": self.type, "libelle": self.libelle, "url": self.url, "note": self.note}
@@ -353,6 +355,7 @@ def documents(
     rapport_url: str | None,
     rapport_anterieur_url: str | None = None,
     rapport_avec_corrige: bool = False,
+    sujet_format: str | None = None,
 ) -> list[Lien]:
     """Pièces à joindre : sujet, rapport du jury (ou son absence), programmes officiels.
 
@@ -362,9 +365,24 @@ def documents(
     rapport, sans le corrigé : un corrigé officiel n'est jamais donné au modèle.
     """
     notes = [] if sujet_url else ["Énoncé officiel à récupérer sur le site de la banque."]
-    if (complet := _DOSSIER_ENTIER.get(genre_epreuve(matiere))) is not None:
+    html = sujet_format == "html"
+    if html:
+        notes.append(
+            "Copier le texte de cette épreuve en entier, ses consignes et tous les sujets "
+            "au choix séparés par OU, ou joindre cette extraction en fichier texte. "
+            "Ne pas joindre le code HTML ni les autres épreuves de la page."
+        )
+    elif (complet := _DOSSIER_ENTIER.get(genre_epreuve(matiere))) is not None:
         notes.append(complet)
-    pieces = [Lien("sujet", "Sujet officiel (PDF)", sujet_url, " ".join(notes))]
+    pieces = [
+        Lien(
+            "sujet",
+            "Sujet officiel (page HTML)" if html else "Sujet officiel (PDF)",
+            sujet_url,
+            " ".join(notes),
+            format_source=sujet_format,
+        )
+    ]
     if rapport_url and rapport_avec_corrige:
         pieces.append(
             Lien(
@@ -411,6 +429,13 @@ def documents(
 
 
 # --------------------------------------------------------------------------- prompts
+
+
+def _support_sujet(pieces: list[Lien]) -> str:
+    """Le texte extrait d'une page officielle n'est jamais présenté comme un PDF."""
+    if any(p.type == "sujet" and p.format_source == "html" for p in pieces):
+        return "Le texte officiel du sujet"
+    return "Le PDF du sujet"
 
 
 def _libelle_documents(pieces: list[Lien]) -> str:
@@ -583,7 +608,8 @@ def _prompts_redactionnels(
     titre = f"{concours} {filiere} — {matiere} {annee}"
     joints = _bloc(
         "documents",
-        f"Je joins à ce message : {_libelle_documents(pieces)}. {_LECTURE_INTEGRALE[genre]}",
+        f"Je joins à ce message : {_libelle_documents(pieces)}. "
+        + _LECTURE_INTEGRALE[genre].replace("Le PDF du sujet", _support_sujet(pieces)),
     )
     fidelite = _fidelite(pieces, annee)
     format_commun = _bloc("format", _liste(_format_commun(millesime, redactionnel=True)))
@@ -696,7 +722,7 @@ def construire_prompts(
     )
     joints = _bloc(
         "documents",
-        f"Je joins à ce message : {_libelle_documents(pieces)}. Le PDF du sujet fait foi "
+        f"Je joins à ce message : {_libelle_documents(pieces)}. {_support_sujet(pieces)} fait foi "
         f"pour l'énoncé, la numérotation et les données.{complet}",
     )
     regles = _bloc("regles_de_redaction", _liste(_regles(matiere, noms_programmes), True))
@@ -856,6 +882,7 @@ def prompt_public(
     rapport_anterieur_url: str | None = None,
     production: Production | None = None,
     rapport_avec_corrige: bool | None = None,
+    sujet_format: str | None = None,
 ) -> dict:
     """Tout le contenu de l'onglet « Prompt » d'une fiche (voir le module).
 
@@ -867,6 +894,10 @@ def prompt_public(
         from ..corpus.banques import lien_seulement
 
         rapport_avec_corrige = lien_seulement(concours, filiere, matiere, annee)
+    if sujet_format is None:
+        from ..corpus.banques import format_sujet
+
+        sujet_format = format_sujet(concours, filiere, matiere, annee)
     pieces = documents(
         filiere=filiere,
         matiere=matiere,
@@ -875,15 +906,22 @@ def prompt_public(
         rapport_url=rapport_url,
         rapport_anterieur_url=rapport_anterieur_url,
         rapport_avec_corrige=rapport_avec_corrige,
+        sujet_format=sujet_format,
     )
     prompts = construire_prompts(
         concours=concours, filiere=filiere, matiere=matiere, annee=annee, pieces=pieces
     )
+    conseils = list(
+        CONSEILS_REDACTION if genre_epreuve(matiere) in GABARITS_REDACTIONNELS else CONSEILS
+    )
+    if sujet_format == "html":
+        conseils[0] = (
+            "Copiez le texte de l'épreuve depuis la page officielle, consignes et sujets au "
+            "choix compris, ou joignez cette extraction en fichier texte."
+        )
     return {
         "documents": [p.en_dict() for p in pieces],
         "prompts": prompts,
         "production": decrire_production(production or Production()),
-        "conseils": list(
-            CONSEILS_REDACTION if genre_epreuve(matiere) in GABARITS_REDACTIONNELS else CONSEILS
-        ),
+        "conseils": conseils,
     }

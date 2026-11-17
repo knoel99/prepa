@@ -357,6 +357,25 @@ gabarit dissertation ou synthèse), `revue_<slug>.md` (relecture de la copie IA 
 contresens, hors-sujet, références fausses ou inventées, consignes non respectées) et
 `corrige_<slug>.meta.json` avec `gabarit` et `"questions": 0`.
 
+### Dissertations à sujets au choix
+
+Une session reste une seule épreuve et conserve son slug. Lorsque l'énoncé demande de
+choisir un sujet parmi plusieurs, le corrigé peut proposer une copie modèle **pour chaque
+option**, sans laisser croire que le candidat doit toutes les traiter. La méta porte
+`gabarit: "dissertation"`, `questions: 0` et
+`sujets_au_choix: [{"numero": 1, "intitule": "…"}, {"numero": 2, "intitule": "…"}]`.
+`numero` indique la position. Si le sujet emploie des lettres, conserver son repère officiel,
+par exemple `{"numero": 1, "repere": "A", "intitule": "…"}`, avec un titre `## Sujet A — …`.
+Les repères doivent être distincts ; la lettre n'est jamais renumérotée silencieusement.
+
+Après le titre et l'avertissement communs, le brut sépare les copies par `## Sujet 1 — …`,
+`## Sujet 2 — …`, dans l'ordre officiel. Chaque copie reste intégralement rédigée, sans
+sous-titres. Le guidé emploie les mêmes titres de sujets ; **chacun** contient toutes les
+sections du gabarit dissertation décalées d'un niveau (`### Analyse du sujet`,
+`### Plan détaillé`, `#### Partie I`, `##### Solution`, etc.). Les sections et le plan d'une
+option ne compensent jamais une option manquante. Le vérificateur contrôle chaque option
+séparément. Les intitulés et le nombre d'options doivent être confrontés à la source officielle.
+
 ## Format technique (commun aux deux)
 
 - **Markdown + maths KaTeX** : `$…$` en ligne, `$$…$$` en bloc. Environnements KaTeX uniquement

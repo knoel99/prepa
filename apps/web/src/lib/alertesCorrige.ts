@@ -14,8 +14,9 @@ import { SKIP, visit } from "unist-util-visit";
  *   Le marqueur `[!…]` disparaît du rendu ; la vue Source le garde.
  * - Mode guidé : chaque indication est repliée dans un `<details>`
  *   (« Indication 1 », « Indication 2 »…, numérotées par question, la
- *   numérotation repart à chaque titre `h2` / `h3`) et chaque `#### Solution`
- *   est repliée (« Voir la solution ») jusqu'au titre suivant. Choix : le repli
+ *   numérotation repart à chaque titre `h2` / `h3`, et `h4` dans un guidé
+ *   à sujets au choix) et chaque `#### Solution` ou `##### Solution` est
+ *   repliée (« Voir la solution ») jusqu'au titre suivant. Choix : le repli
  *   s'arrête aussi avant un encadré Méthode / Piège / Jury, pour que ces
  *   encadrés restent toujours visibles comme le veut la doctrine.
  */
@@ -100,7 +101,11 @@ function estEncadreVisible(noeud: RootContent | ElementContent): boolean {
 }
 
 function estSolution(noeud: RootContent | ElementContent): noeud is Element {
-  return noeud.type === "element" && noeud.tagName === "h4" && /^solution\b/i.test(titreDe(noeud));
+  return (
+    noeud.type === "element" &&
+    (noeud.tagName === "h4" || noeud.tagName === "h5") &&
+    /^solution\b/i.test(titreDe(noeud))
+  );
 }
 
 export function alertesCorrige(options?: { guide?: boolean }) {
@@ -118,9 +123,14 @@ export function alertesCorrige(options?: { guide?: boolean }) {
     const sortie: RootContent[] = [];
     let numero = 0;
     const enfants = arbre.children;
+    const solutionsDecalees = enfants.some((n) => estSolution(n) && n.tagName === "h5");
     for (let i = 0; i < enfants.length; i += 1) {
       const noeud = enfants[i]!;
-      if (noeud.type === "element" && (noeud.tagName === "h2" || noeud.tagName === "h3")) numero = 0;
+      if (
+        noeud.type === "element" &&
+        (noeud.tagName === "h2" || noeud.tagName === "h3" ||
+          (solutionsDecalees && noeud.tagName === "h4" && !estSolution(noeud)))
+      ) numero = 0;
 
       if (noeud.type === "element" && noeud.tagName === "aside" && noeud.properties.dataAlerte === "indication") {
         numero += 1;

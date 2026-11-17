@@ -149,6 +149,30 @@ class PromptVueTests(TestCase):
     def test_slug_inconnu(self):
         self.assertEqual(self._get("inconnue_mp_maths_2026").status_code, 404)
 
+    def test_sujet_iep_html_ouvre_la_banque_sans_pdf_fictif(self):
+        for annee in (2025, 2026):
+            with self.subTest(annee=annee):
+                slug = f"iep_1a_questions-contemporaines_{annee}"
+                ExamContext.objects.create(
+                    slug=slug,
+                    concours="IEP",
+                    filiere="1A",
+                    matiere="Questions contemporaines",
+                    annee=annee,
+                )
+                officiel, _ = urls_epreuve("IEP", "1A", "Questions contemporaines", annee)
+                entetes = {"HTTP_X_BELLECOPIE_FRONT": settings.BELLECOPIE_FRONT_SECRET}
+                fiche = self.client.get(f"/api/catalog/epreuves/{slug}/", **entetes).json()
+                self.assertTrue(fiche["has_sujet"])
+                self.assertFalse(fiche["has_sujet_pdf"])
+                self.assertEqual(fiche["sujet_url"], officiel)
+                redirection = self.client.get(f"/api/catalog/epreuves/{slug}/sujet", **entetes)
+                self.assertEqual(redirection.status_code, 302)
+                self.assertEqual(redirection.headers["Location"], officiel)
+                sujet = self._get(slug).json()["documents"][0]
+                self.assertEqual(sujet["url"], officiel)
+                self.assertEqual(sujet["libelle"], "Sujet officiel (page HTML)")
+
 
 class LienDocumentTests(TestCase):
     def test_officiel_puis_pdf_heberge(self):

@@ -1,5 +1,14 @@
 # Plan d'extension des banques de concours
 
+**Objectif national confirmé le 17 novembre 2026 :** tous les concours français accessibles
+à partir du bac, y compris après prépa, études supérieures et dans la fonction publique,
+avec priorité aux annales 2015–2026, puis aux années antérieures. Le plan d'exécution courant,
+les inventaires sourcés et les limites de couverture sont dans
+[COUVERTURE-NATIONALE.md](COUVERTURE-NATIONALE.md). Le présent document conserve l'historique
+des lots précédents. Un sujet officiel en HTML/texte est recevable ; l'absence de PDF ou de
+rapport de jury n'écarte pas à elle seule une production IA relue, dont la provenance reste
+explicitement distincte d'un corrigé officiel.
+
 Relevé du 2026-11-12, mis à jour le 2026-11-13 à la fin de la campagne « extension des banques »
 (état du code : `src/bellecopie/corpus/banques.py`, `corpus/banques_donnees/`,
 `corpus/millesime.py`, `data/sources/programmes/`). Ce document fait trois choses :
@@ -18,7 +27,7 @@ Le moteur rend le meilleur service quand trois pièces existent pour la même é
 
 | Critère | Pourquoi |
 |---|---|
-| **Sujet public** en PDF stable | entrée du modèle, lien vers la banque |
+| **Sujet public** fidèle, PDF ou HTML/texte officiel | entrée du modèle, lien et provenance de la banque |
 | **Rapport de jury** de la même épreuve | niveau `jury`, seul palier qui produit un *corrigé* |
 | **Programme officiel** (BO, arrêté) | bornage des outils, niveau `programme` |
 | Épreuve **vérifiable** (calcul, preuve) | relecture et barème `docs/BAREME.md` applicables tels quels |
