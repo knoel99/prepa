@@ -178,7 +178,7 @@ describe("filtre famille et année par défaut", () => {
     );
   });
 
-  it("le lien de famille repart de zéro sauf filière, recherche et corrigé", () => {
+  it("le lien de famille retire la filière précédente et garde recherche et corrigé", () => {
     const etat: EtatFiltres = {
       concours: ["X-ENS"],
       filiere: ["MP"],
@@ -191,7 +191,6 @@ describe("filtre famille et année par défaut", () => {
     assert.deepEqual(suivant, {
       ...etatVide(),
       famille: "ingenieurs",
-      filiere: ["MP"],
       q: "suites",
       corrige: true,
     });
@@ -244,6 +243,22 @@ describe("filtre famille et année par défaut", () => {
 });
 
 describe("badges de banque (deuxième niveau)", () => {
+  it("passer de BEL à INSP retire AL et sa matière par badge ou par panneau", () => {
+    const avant = {
+      ...etatVide(), concours: ["BEL"], filiere: ["AL"],
+      matiere: ["Philosophie"], annees: ["2025"],
+    };
+    for (const apres of [etatBanque(avant, "INSP"), validerPanneau(avant, "concours", ["INSP"], [2026, 2025])]) {
+      const params = parametresCatalogue(apres, 1);
+      assert.deepEqual(params?.getAll("concours"), ["INSP"]);
+      assert.equal(params?.has("filiere"), false);
+      assert.equal(params?.has("matiere"), false);
+      assert.equal(params?.has("annee"), false);
+    }
+    // Valider les mêmes banques conserve le filtre de filière choisi.
+    assert.deepEqual(validerPanneau(avant, "concours", ["bel"], [2026, 2025]).filiere, ["AL"]);
+  });
+
   it("un badge garde la seule banque, le badge actif la retire", () => {
     const base = {
       ...etatVide(),
@@ -254,7 +269,7 @@ describe("badges de banque (deuxième niveau)", () => {
     const choisi = etatBanque(base, "X-ENS");
     assert.deepEqual(choisi.concours, ["X-ENS"]);
     assert.deepEqual(choisi.matiere, []);
-    assert.deepEqual(choisi.filiere, ["MP"]);
+    assert.deepEqual(choisi.filiere, []);
     assert.equal(choisi.famille, "ingenieurs");
     assert.equal(banqueSeule(choisi), "X-ENS");
     // Autre graphie de la même banque : le badge actif se retire.

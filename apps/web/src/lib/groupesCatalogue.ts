@@ -1,5 +1,7 @@
 import { comparerBanques, libelleBanque } from "./banques.ts";
 import { etiquetteCopieCommentee } from "./copiesAffichage.ts";
+import { libelleFiliere } from "./filieres.ts";
+import { libelleMatiere } from "./libelleMatiere.ts";
 import type { EpreuveList } from "./types";
 
 export type GroupeFamille = {
@@ -8,12 +10,13 @@ export type GroupeFamille = {
   epreuves: EpreuveList[];
 };
 
-/** Année décroissante, puis matière, puis filière. */
+/** Année décroissante, puis filière et matière dans leur graphie affichée. */
 function comparerEpreuves(a: EpreuveList, b: EpreuveList): number {
   return (
     b.annee - a.annee ||
-    a.matiere.localeCompare(b.matiere, "fr") ||
-    a.filiere.localeCompare(b.filiere, "fr")
+    libelleFiliere(a.filiere).localeCompare(libelleFiliere(b.filiere), "fr") ||
+    libelleMatiere(a.matiere).localeCompare(libelleMatiere(b.matiere), "fr") ||
+    a.slug.localeCompare(b.slug, "fr")
   );
 }
 
@@ -25,7 +28,7 @@ function aUneCopieCommentee(ep: EpreuveList): boolean {
  * Groupe les épreuves déjà filtrées par banque affichée.
  * X et X-ENS forment un seul groupe « X-ENS ».
  * Ordre fixe des têtes, puis alphabétique, Démo en dernier.
- * Dans un groupe : année décroissante, puis matière.
+ * Dans un groupe : année décroissante, puis filière et matière.
  */
 export function grouperParFamille(epreuves: readonly EpreuveList[]): GroupeFamille[] {
   const groupes = new Map<string, EpreuveList[]>();

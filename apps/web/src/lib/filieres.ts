@@ -31,7 +31,9 @@ const SEGMENTS: Readonly<Record<string, string>> = {
 };
 
 // Du plus long au plus court : « mpi » se lit avant « mp ».
-const SIGLES = Object.keys(SEGMENTS).sort((a, b) => b.length - a.length);
+// Même liste que `catalog.filieres._CONNUES` : les disciplines et voies
+// (Maths, Externe, 1A…) ne constituent pas des listes de filières CPGE.
+const SIGLES = ["bcpst", "mpi", "psi", "tpc", "tsi", "ats", "ecg", "ect", "mp", "pc", "pt", "tb"];
 
 /** Sigles séparés par des tirets, chacun dans sa graphie canonique. */
 export function libelleFiliere(filiere: string): string {

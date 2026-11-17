@@ -102,3 +102,15 @@ describe("filières des écoles de commerce", () => {
     assert.equal(filiereCanonique("ecg-ect"), "ecg");
   });
 });
+
+
+describe("voies et disciplines des nouveaux concours", () => {
+  it("ne découpe pas les disciplines comme des listes CPGE", () => {
+    for (const valeur of ["maths-physique", "al-bl", "externe-1a", "auditeurs-maths"]) {
+      assert.equal(partiesSimples(valeur), null);
+      assert.equal(filiereCanonique(valeur), valeur);
+    }
+    assert.deepEqual(filieresAffichees(["al", "AL", "bl", "maths", "Physique", "chimie", "1a", "externe", "auditeurs", "lycee"]),
+      ["1A", "AL", "Auditeurs", "BL", "Chimie", "Externe", "Lycée", "Maths", "Physique"]);
+  });
+});
