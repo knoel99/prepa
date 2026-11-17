@@ -14,6 +14,10 @@
 import { libelleBanque } from "./banques.ts";
 
 export type LogoBanque = {
+  /** École ou organisateur représenté, lorsqu'il diffère du nom de la banque. */
+  nom?: string;
+  /** Autres écoles du concours, affichées avec leur propre identité. */
+  associes?: readonly LogoBanque[];
   /** Chemin servi (`/logos/…`) ; `null` : badge-sigle. */
   fichier: string | null;
   /** Dimensions intrinsèques du fichier (ratio de l'`<img>`). */
@@ -66,6 +70,32 @@ function sigle(sigle: string, raison: string): LogoBanque {
   };
 }
 
+const ENS_PSL: LogoBanque = {
+  ...logo("ens-psl.png", 85, 137,
+    "https://www.ens.psl.eu/sites/default/files/logo_ens-psl_noir-header_0.png",
+    "ENS", "clair", "2026-11-17"),
+  nom: "ENS-PSL (Ulm)",
+};
+const ENS_LYON: LogoBanque = {
+  ...logo("ens-lyon.svg", 296.5, 91,
+    "https://www.ens-lyon.fr/themes/custom/ens_theme/logo.svg",
+    "ENS", "clair", "2026-11-17"),
+  nom: "ENS de Lyon",
+};
+const ENS_SACLAY: LogoBanque = {
+  ...logo("ens-paris-saclay.png", 1334, 305,
+    "https://ens-paris-saclay.fr/sites/default/files/ENSPS_UPSAY_logo_couleur_2.png",
+    "ENS", "clair", "2026-11-17"),
+  nom: "ENS Paris-Saclay",
+};
+const ENS_RENNES: LogoBanque = {
+  // Image extraite telle quelle de la page 1 de la notice officielle inter-ENS.
+  ...logo("ens-rennes.png", 486, 191,
+    "https://www.ens-lyon.fr/sites/default/files/2023-01/Notice2023_ENS.pdf#page=1",
+    "ENS", "clair", "2026-11-17"),
+  nom: "ENS Rennes",
+};
+
 const LOGOS: Readonly<Record<string, LogoBanque>> = {
   "X-ENS": logo(
     "x-ens.png",
@@ -75,10 +105,7 @@ const LOGOS: Readonly<Record<string, LogoBanque>> = {
     "X",
     "sombre",
   ),
-  ENS: sigle(
-    "ENS",
-    "Pas de logo commun aux quatre ENS du concours ; celui d'ENS-PSL laisserait croire à une seule école.",
-  ),
+  ENS: { ...ENS_PSL, associes: [ENS_LYON, ENS_SACLAY, ENS_RENNES] },
   "Mines-Ponts": logo(
     "mines-ponts.png",
     131,
@@ -115,10 +142,12 @@ const LOGOS: Readonly<Record<string, LogoBanque>> = {
     "https://www.banquept.fr/img_pack/logo.gif",
     "PT",
   ),
-  ATS: sigle(
-    "ATS",
-    "Le site officiel (concoursats.fr) n'affiche que le logo d'Arts et Métiers, organisateur, pas celui du concours.",
-  ),
+  ATS: {
+    ...logo("arts-et-metiers.png", 401, 84,
+      "https://www.concoursats.fr/ressources/images/logo-trans-322x84.png",
+      "ATS", "clair", "2026-11-17"),
+    nom: "Arts et Métiers — organisateur du concours ATS",
+  },
   G2E: logo(
     "g2e.png",
     248,
@@ -140,17 +169,18 @@ const LOGOS: Readonly<Record<string, LogoBanque>> = {
     "https://www.concours-bce.com/themes/custom/bce/img/logo-bce.svg",
     "BCE",
   ),
-  HEC: sigle(
-    "HEC",
-    "Ancien libellé de la banque BCE : le logo de l'école HEC prêterait à confusion.",
-  ),
+  HEC: {
+    ...logo("bce.svg", 227, 86,
+      "https://www.concours-bce.com/themes/custom/bce/img/logo-bce.svg", "HEC"),
+    nom: "BCE — ancien libellé HEC du catalogue",
+  },
   Agrégation: sigle(
     "AGRÉG",
-    "Concours de l'Éducation nationale : pas de logo propre, celui du ministère laisserait croire à un partenariat.",
+    "Aucun logo propre identifié. Le logotype du ministère de l'Éducation nationale est soumis à autorisation préalable (education.gouv.fr/contactez-nous-469388/category/demande-d-autorisation-de-reproduction-de-visuel-ou-du-logotype).",
   ),
   CAPES: sigle(
     "CAPES",
-    "Concours de l'Éducation nationale : pas de logo propre, celui du ministère laisserait croire à un partenariat.",
+    "Aucun logo propre identifié. Le logotype du ministère de l'Éducation nationale est soumis à autorisation préalable (education.gouv.fr/contactez-nous-469388/category/demande-d-autorisation-de-reproduction-de-visuel-ou-du-logotype).",
   ),
   INSP: logo(
     "insp.svg",
@@ -179,10 +209,7 @@ const LOGOS: Readonly<Record<string, LogoBanque>> = {
     "clair",
     "2026-11-17",
   ),
-  BEL: sigle(
-    "BEL",
-    "Banque d'épreuves littéraires : pas de logo propre, celui des ENS laisserait croire à une seule école.",
-  ),
+  BEL: { ...ENS_PSL, sigle: "BEL", associes: [ENS_LYON] },
   "Geipi Polytech": logo(
     "geipi-polytech.svg",
     449.29,
@@ -194,7 +221,7 @@ const LOGOS: Readonly<Record<string, LogoBanque>> = {
   ),
   "Concours général": sigle(
     "CG",
-    "Pas de logo récupéré : épreuves en lien seulement.",
+    "Aucun logo propre identifié pour le concours général des lycées. Le logotype du ministère de l'Éducation nationale est soumis à autorisation préalable.",
   ),
   ECRICOME: logo(
     "ecricome.png",
@@ -210,6 +237,13 @@ const LOGOS: Readonly<Record<string, LogoBanque>> = {
 export function logoBanque(concours: string): LogoBanque | null {
   const libelle = libelleBanque(concours);
   return Object.hasOwn(LOGOS, libelle) ? (LOGOS[libelle] ?? null) : null;
+}
+
+/** Images de la banque, ou des écoles qu'elle réunit ; aucune pour un badge-sigle. */
+export function imagesBanque(concours: string): readonly LogoBanque[] {
+  const principal = logoBanque(concours);
+  if (!principal?.fichier) return [];
+  return [principal, ...(principal.associes ?? [])];
 }
 
 /** Libellés du registre (pour les tests et l'audit). */

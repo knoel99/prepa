@@ -263,7 +263,12 @@ const parcours = {
     const images = await page.locator("a.tuile img").evaluateAll((imgs) =>
       imgs.map((img) => ({ alt: img.alt, ok: img.complete && img.naturalWidth > 0, src: img.getAttribute("src") })),
     );
-    verifier("accueil", "chaque logo se charge, alt = nom de la banque", images.length > 0 && images.every((i) => i.ok && i.alt), JSON.stringify(images.map((i) => `${i.alt}:${i.ok}`)));
+    verifier("accueil", "chaque logo se charge, alt = banque, école ou organisateur", images.length > 0 && images.every((i) => i.ok && i.alt), JSON.stringify(images.map((i) => `${i.alt}:${i.ok}`)));
+    for (const [banque, nombre] of [["ENS", 4], ["BEL", 2], ["ATS", 1]]) {
+      const tuile = page.locator(`a.tuile[data-concours="${banque}"]`);
+      verifier("accueil", `${banque} : logos des écoles ou de l'organisateur, sans sigle`,
+        (await tuile.count()) === 1 && (await tuile.locator("img").count()) === nombre && (await tuile.locator(".logo-banque--sigle").count()) === 0);
+    }
     const sigles = await page.locator("a.tuile .logo-banque--sigle").count();
     verifier("accueil", "banques sans logo : badge-sigle", true, `${sigles} sigles`);
     verifier("accueil", "mention des logos", (await page.getByText("Logos : propriété de leurs titulaires").count()) > 0);

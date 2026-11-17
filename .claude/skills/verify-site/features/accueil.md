@@ -7,6 +7,7 @@
 - Catalogue : sous les familles, une rangée de badges de banque (logo + nom), des liens GET ; le badge actif porte `aria-current="page"` et le recliquer retire la banque.
 - Mention « Logos : propriété de leurs titulaires, à titre d'identification » sous les tuiles et en bas du catalogue.
 - INSP, ENM, Réseau ScPo (IEP) et Geipi Polytech ont leurs logos officiels, conservés localement avec source et date dans le registre.
+- ENS réunit les visuels des quatre écoles : ENS-PSL, Lyon, Paris-Saclay et Rennes ; BEL ceux d'ENS-PSL et Lyon. ATS affiche Arts et Métiers avec la précision « organisateur » dans le titre et le texte alternatif. L'ancien libellé HEC utilise le logo BCE. Les trois concours Agrégation, CAPES et Concours général gardent un sigle : aucun logo propre identifié, et le logotype ministériel nécessite une autorisation préalable.
 
 ## How to get to it (user POV)
 Ouvrir l'accueil, cliquer une tuile de concours.
