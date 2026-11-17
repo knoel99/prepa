@@ -97,6 +97,8 @@ Deux familles de fournisseurs derrière le même contrat `Provider` (`llm/base.p
 **Commun aux deux familles (`llm/common.py`)** : comptage des questions, construction de la `meta`, parsing de la sortie structurée, journal de fin, et `relancer_api()` (backoff exponentiel + jitter sur 429/5xx/529 et coupures réseau, posé autour de l'ouverture de chaque partie). Côté Anthropic : mémoïsation lecture+base64 des PDF (`_pdf_b64`, invalidée sur mtime/taille) et **3e point de cache posé après la dernière annale** (`levels._annales_documents`) — le bloc le plus volumineux du niveau `jury` se relit en cache.
 
 ### Millésimes (réforme 2021)
+**Enseignement** (agrégation, CAPES) : le concours (et « bac+3 » dans la matière pour le CAPES) choisit le niveau `agreg` / `capes` / `capes-bac3` (`millesime.niveau_enseignement`, `programme_pour_annee(..., concours)`), la filière du registre (Maths, Physique, Chimie) choisit la discipline ; fichiers `programme_<niveau>_<discipline>_2026`, un seul millésime. Rapports communs découpés par épreuve (Mines-Ponts, ATS, INSP 2025/2026) dans `corpus/rapports_communs.py` ; ENM : `download._extraire_membre` relit les ZIP à répertoire central périmé.
+
 Programme **2013** pour les sessions ≤ `config.MILLESIME_BASCULE` (2022), **2021** au-delà. `corpus.millesime.programme_pour_annee()` choisit automatiquement, avec repli sur 2013 si le 2021 manque.
 
 ## Fusion des PR et branches (sessions Claude)
