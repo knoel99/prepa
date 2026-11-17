@@ -257,9 +257,11 @@ def selection(annee: int, matiere: str, filiere: str, trouver, identite=lambda d
     filiere_cle = filiere.strip().upper()
     if filiere_cle in _FILIERES_SANS_PROGRAMME:
         return None
-    codes = codes_matiere(matiere, filiere_cle)
     niveaux_base = niveaux_filiere(filiere_cle)
-    if not codes or niveaux_base is None:
+    if niveaux_base is None:  # concours hors CPGE (agrégation, CAPES, post-bac) : catalogue seul
+        return None
+    codes = codes_matiere(matiere, filiere_cle)
+    if not codes:
         return None
     year2021 = annee > config.MILLESIME_BASCULE
 
@@ -303,6 +305,14 @@ def selection(annee: int, matiere: str, filiere: str, trouver, identite=lambda d
     return documents, manquants
 
 
+def _matiere_connue(matiere: str) -> bool:
+    """Vrai si la matière a un code de programme (faux, sans lever, hors table)."""
+    try:
+        return bool(codes_matiere(matiere))
+    except ValueError:
+        return False
+
+
 def programme_pour_annee(annee: int, matiere: str = "maths", filiere: str = "MP") -> list[Path]:
     """Programmes sup + spé (.md) du bon millésime pour une épreuve.
 
@@ -320,7 +330,7 @@ def programme_pour_annee(annee: int, matiere: str = "maths", filiere: str = "MP"
         _empreinte,
     )
     if resultat is None:
-        if codes_matiere(matiere) and niveaux_filiere(filiere_cle) is None:
+        if niveaux_filiere(filiere_cle) is None and _matiere_connue(matiere):
             warnings.warn(
                 f"filière {filiere_cle} sans programme : aucun document injecté",
                 stacklevel=2,

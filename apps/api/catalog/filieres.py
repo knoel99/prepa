@@ -36,6 +36,15 @@ LIBELLES: dict[str, str] = {
     "bcpst": "BCPST",
     "ecg": "ECG",
     "ect": "ECT",
+    "maths": "Maths",
+    "physique": "Physique",
+    "chimie": "Chimie",
+    "lycee": "Lycée",
+    "externe": "Externe",
+    "1a": "1A",
+    "bl": "BL",
+    "al": "AL",
+    "auditeurs": "Auditeurs",
 }
 
 
