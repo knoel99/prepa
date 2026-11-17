@@ -7,12 +7,8 @@ descend dans l'archive imbriquée. Pages de garde lues : « (Premiers | Deuxièm
 concours de recrutement d'auditeurs de justice, session 2025 ». La filière nomme les concours
 couverts par le sujet (1er, 2e, 3e) ; un sujet commun n'est déclaré qu'une fois, dans la matière.
 
-ATTENTION, archive interne défectueuse : son répertoire central est périmé (fichier modifié après
-coup). `zipfile` ne lit que 4 des 8 PDF (composition civile, cas pratique pénal 1er et 2e/3e
-concours, question de société) ; Droit public passe par l'archive externe. Cas pratique civil 2e/3e,
-note de synthèse et QRC (civil, pénal) existent bien dans l'archive (en-têtes locaux valides) mais
-`zipfile` échoue (« Bad CRC-32 » ou « Bad magic number ») : ils ne figurent donc pas ici (voir
-`_A_REPARER`), tant que `download._telecharger` ne sait pas relire les en-têtes locaux.
+Archive interne à répertoire central périmé (fichier modifié après coup) : `zipfile` ne lit que 4
+des 8 PDF ; `download._extraire_membre` relit les autres par leurs en-têtes locaux (2026-11-17).
 Le rapport de la présidente du jury (67 pages, extrait de la délibération du CA du 16 mars 2026)
 est commun à tous les concours et épreuves de la session.
 """
@@ -57,17 +53,13 @@ EPREUVES = [
             "Cas pratique de droit pénal",
             f"{_INTERNE}CP%20p%C3%A9nal%20%202e3eme%20CA%202025.pdf",
         ),
+        ("2e-3e concours", "Cas pratique de droit civil", f"{_INTERNE}CPC%202e3eCA2025.pdf"),
+        (
+            "1er-2e-3e concours",
+            "Note de synthèse",
+            f"{_INTERNE}Note%20de%20synth%C3%A8se%20-%201ers2e3eCA2025.pdf",
+        ),
+        ("3e concours", "QRC de droit civil", f"{_INTERNE}QRC%20civil%203eCA2025.pdf"),
+        ("3e concours", "QRC de droit pénal", f"{_INTERNE}QRC%20p%C3%A9nal%203eCA2025.pdf"),
     )
 ]
-
-# À ajouter quand `download._telecharger` relira les en-têtes locaux de l'archive interne :
-_A_REPARER = (
-    ("2e-3e concours", "Cas pratique de droit civil", "CPC%202e3eCA2025.pdf"),
-    (
-        "1er-2e-3e concours",
-        "Note de synthèse",
-        "Note%20de%20synth%C3%A8se%20-%201ers2e3eCA2025.pdf",
-    ),
-    ("3e concours", "QRC de droit civil", "QRC%20civil%203eCA2025.pdf"),
-    ("3e concours", "QRC de droit pénal", "QRC%20p%C3%A9nal%203eCA2025.pdf"),
-)
