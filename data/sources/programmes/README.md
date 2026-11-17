@@ -90,3 +90,19 @@ Nomenclature inchangée : `programme_<niveau>_<matiere>[_2021].pdf`. Le niveau `
 | ATS métiers de la chimie | prepas.org. Couvertures du BO n° 24 du 11 juin 2015. Pas d'arrêté 2025 trouvé pour cette voie. |
 
 Les nouveaux PDF n'ont pas de `.md` jumeau : `MISTRAL_API_KEY` est absente, l'OCR reste à lancer (`bellecopie convert --batch`).
+
+## Concours externes : agrégation et CAPES (session 2026)
+
+Source : devenirenseignant.gouv.fr (programmes de la session 2026, contrôlés le 2026-11-17). Nomenclature `programme_<niveau>_<matiere>_2026.pdf`, niveaux `agreg`, `capes` (bac+5) et `capes-bac3` ; le suffixe `_2026` désigne la session. Les programmes bac+5 sont prorogés pour la session 2027 (arrêté du 18 septembre 2026) ; les versions 2027 de l'agrégation et du bac+3 ne sont pas déposées. Les fichiers `*_chimie_*` du CAPES sont des doublons du PDF de physique-chimie. Les programmes CAPES bac+5 (1 à 2 pages) renvoient aux programmes du secondaire et de la licence sans les reproduire.
+
+| Fichier | Document officiel |
+|---|---|
+| `programme_agreg_maths_2026.pdf` | agrégation externe de mathématiques (11 p.) |
+| `programme_agreg_physique_2026.pdf` | agrégation externe de physique-chimie, option physique (6 p.) |
+| `programme_agreg_chimie_2026.pdf` | agrégation externe de physique-chimie, option chimie (5 p.) |
+| `programme_capes_maths_2026.pdf` | CAPES et CAFEP de mathématiques, bac+5 (2 p.) |
+| `programme_capes_physique_2026.pdf`, `programme_capes_chimie_2026.pdf` | CAPES et CAFEP de physique-chimie, bac+5 (1 p.) |
+| `programme_capes-bac3_maths_2026.pdf` | CAPES bac+3 de mathématiques (3 p.) |
+| `programme_capes-bac3_physique_2026.pdf`, `programme_capes-bac3_chimie_2026.pdf` | CAPES bac+3 de physique-chimie (4 p.) |
+
+Ces PDF n'ont pas encore de `.md` (OCR à lancer) et ne sont pas encore branchés dans `corpus/millesime.py`.
