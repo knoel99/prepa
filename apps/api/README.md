@@ -151,3 +151,25 @@ et un document absent aux deux adresses reste en 404. Le nouveau repli de la cl�
 hiérarchique vers la clé plate est limité aux PDF d’annales ; le repli inverse
 conserve son comportement existant. Aucun objet n’est déplacé. Les six derniers sujets ENM 2025 ont
 ainsi été retrouvés dans les anciennes clés publiques du stockage.
+
+### Sources officielles HTML et lots d’annales
+
+L’existence d’un sujet ne se déduit pas de celle d’un PDF. Les questions contemporaines
+IEP 2024–2026 sont des énoncés officiels HTML, déclarés explicitement dans le registre
+avec `sujet_format="html"`. La fabrique conserve l’original, une extraction fidèle de
+tous les choix et sa provenance ; elle ne fabrique pas de PDF officiel. L’onglet Prompt
+désigne la page HTML et demande son texte complet. L’onglet Sujet conserve le lien
+officiel ; l’absence de PDF n’empêche pas les corrigés brut et guidé d’être publiés.
+
+Les annales PDF d’un lot borné ont un mode manuel distinct :
+`publication-r2.yml`, `type=annales`, avec une branche ou un tag de données contenant
+`data/generated/lots/annales.json`. Le code exécuté vient de master. Le préparateur
+résout chaque slug dans le registre, exige l’URL du bon rôle, puis contrôle SHA-256,
+pages et liste exacte des clés canoniques du dry-run avant tout envoi. Les banques en
+lien seul et les sources HTML sont exclues de ce transfert PDF. Ce mode n’ingère rien
+en base : la lecture du nouvel inventaire reste celle du déploiement décrit ci-dessus.
+
+Pour les sujets au choix, les deux modèles de dissertation ne correspondent qu’à une
+épreuve. Les repères réels restent visibles, notamment A/B pour IEP 2018. Un rapport
+administratif Parcoursup ou des attendus pré-examen ne doivent pas devenir un rapport
+pédagogique par leur simple nom de fichier ; ils ne justifient pas le niveau jury.
