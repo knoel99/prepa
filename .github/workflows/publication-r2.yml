@@ -15,9 +15,12 @@
 #
 # Sujets : à la main seulement, depuis une branche de données :
 #   gh workflow run publication-r2.yml -f type=sujets -f branche=archive/sujets-latex-2026
+# Rapports : à la main seulement, douze extraits depuis trois PDF officiels :
+#   gh workflow run publication-r2.yml -f type=rapports [-f dry_run=false]
 #
-# Le code vient toujours de `master`. Les autres familles (annales, copies, programmes)
-# reçoivent des dossiers vides : rien d'autre ne part. Aucun accès à Postgres ici : le site
+# Le code vient toujours de `master`. Copies et programmes reçoivent des dossiers vides ;
+# annales reste vide sauf en mode rapports (douze rapport.pdf, aucun sujet). Aucun accès à
+# Postgres ici : le site
 # lit les nouveaux fichiers au prochain déploiement de bellecopie-api (sync_catalog_from_r2
 # du preDeployCommand), déclenché en fin de run si le secret RENDER_DEPLOY_HOOK_API existe.
 name: Publication R2
@@ -32,6 +35,7 @@ on:
         options:
           - corriges
           - sujets
+          - rapports
       branche:
         description: "Sujets seulement : branche ou tag de données (ex. archive/sujets-latex-2026)"
         required: false
@@ -123,6 +127,10 @@ jobs:
         working-directory: code
         run: pip install -e '.[web]'
 
+      - name: Installer le découpage PDF
+        if: env.TYPE == 'rapports'
+        run: pip install 'PyMuPDF>=1.24,<2'
+
       - name: Vérifier les secrets R2 (sans les afficher)
         if: steps.deja.outputs.cache-hit != 'true'
         env:
@@ -202,6 +210,10 @@ jobs:
               mkdir -p publication/sujets-latex
               cp -R "$src"/. publication/sujets-latex/
               ;;
+            rapports)
+              python3 -I code/scripts/preparer_rapports_communs.py \
+                --destination publication/annales
+              ;;
             *) echo "::error::type inconnu"; exit 1 ;;
           esac
 
@@ -234,6 +246,10 @@ jobs:
           printf '%s\n' "${args[@]}" > "$RUNNER_TEMP/args"
           DJANGO_DEBUG=true DATABASE_URL= python manage.py sync_docs_to_r2 "${args[@]}" --dry-run \
             > "$RUNNER_TEMP/plan.txt"
+          if [ "$TYPE" = rapports ]; then
+            python3 -I "$GITHUB_WORKSPACE/code/scripts/preparer_rapports_communs.py" \
+              --verifier-plan "$RUNNER_TEMP/plan.txt"
+          fi
           head -n 1 "$RUNNER_TEMP/plan.txt"
           cut -f1 "$RUNNER_TEMP/plan.txt" | sed -n '2,$p' | cut -d/ -f3 | sort | uniq -c | sort -rn | head -20
 
