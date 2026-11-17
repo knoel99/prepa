@@ -126,6 +126,17 @@ const parcours = {
     verifier("familles", "aucune fiche BCE sous Ingénieurs", hec === 0, `${hec} lien(s)`);
     await avecJs.waitForTimeout(500); // fin des transitions de couleur (200 ms) avant la capture
     await avecJs.screenshot({ path: join(preuves, "familles-ingenieurs-avec-js.png"), fullPage: true });
+    await avecJs.goto(`${WEB}/epreuves?famille=ingenieurs&filiere=MP`);
+    const navFiltre = avecJs.getByRole("navigation", { name: "Famille de concours" });
+    verifier("familles", "MP ne masque pas Commerce et Enseignement", (await navFiltre.getByRole("link", { name: "Commerce" }).count()) === 1 && (await navFiltre.getByRole("link", { name: "Enseignement" }).count()) === 1);
+    await navFiltre.getByRole("link", { name: "Enseignement" }).click();
+    await avecJs.waitForURL(/famille=enseignement/);
+    verifier("familles", "changer de famille retire l'ancienne filière MP", !new URL(avecJs.url()).searchParams.has("filiere"), avecJs.url());
+    await avecJs.locator(".catalogue__table").waitFor();
+    await avecJs.locator("button.filtre", { hasText: "Filière" }).click();
+    const disciplines = await avecJs.getByRole("checkbox").allTextContents();
+    verifier("familles", "Enseignement propose ses disciplines, sans MP", await avecJs.getByRole("checkbox", { name: "Maths", exact: true }).count() === 1 && await avecJs.getByRole("checkbox", { name: "MP", exact: true }).count() === 0, disciplines.join(" | "));
+    await avecJs.screenshot({ path: join(preuves, "familles-disciplines.png"), fullPage: true });
     await avecJs.close();
 
     const tel = await navigateur.newContext({ viewport: { width: 375, height: 800 } });
@@ -242,6 +253,13 @@ const parcours = {
     verifier("accueil", "tuiles de concours présentes", nombre > 0, `${nombre} tuiles`);
     const familles = await page.locator(".tuiles__famille").allInnerTexts();
     verifier("accueil", "tuiles regroupées par famille (ou une seule famille)", familles.length !== 1, familles.join(" | ") || "une famille");
+    // Les logos sont chargés à l'approche de l'écran (`loading=lazy`).
+    // Parcourir aussi les familles en bas de page avant de vérifier leur chargement.
+    for (const logo of await page.locator("a.tuile img").all()) {
+      await logo.scrollIntoViewIfNeeded();
+      await logo.evaluate((img) => img.decode());
+    }
+    await page.evaluate(() => window.scrollTo(0, 0));
     const images = await page.locator("a.tuile img").evaluateAll((imgs) =>
       imgs.map((img) => ({ alt: img.alt, ok: img.complete && img.naturalWidth > 0, src: img.getAttribute("src") })),
     );

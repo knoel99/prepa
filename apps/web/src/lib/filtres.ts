@@ -275,10 +275,10 @@ export function optionsPourFamille(options: OptionsFiltres, famille: Famille | u
 
 /**
  * Lien d'une famille (ou de « Tous les concours »). Banque, matière et années
- * repartent de zéro ; filière, recherche et corrigé restent.
+ * et filière repartent de zéro ; recherche et corrigé restent.
  */
 export function etatFamille(etat: EtatFiltres, famille: Famille | undefined): EtatFiltres {
-  const suivant: EtatFiltres = { ...etat, concours: [], matiere: [], annees: [] };
+  const suivant: EtatFiltres = { ...etat, concours: [], filiere: [], matiere: [], annees: [] };
   if (famille) suivant.famille = famille;
   else delete suivant.famille;
   return suivant;
@@ -287,13 +287,13 @@ export function etatFamille(etat: EtatFiltres, famille: Famille | undefined): Et
 /**
  * Badge d'une banque (deuxième niveau, sous les familles) : un lien qui ne
  * garde que cette banque, ou qui la retire si c'est déjà la seule choisie.
- * Famille, filière, recherche et corrigé restent ; matière et années repartent
+ * Famille, recherche et corrigé restent ; filière, matière et années repartent
  * de zéro (elles dépendent de la banque).
  */
 export function etatBanque(etat: EtatFiltres, concours: string): EtatFiltres {
   const seule = banqueSeule(etat);
   const cible = libelleBanque(concours);
-  return { ...etat, concours: seule === cible ? [] : [concours], matiere: [], annees: [] };
+  return { ...etat, concours: seule === cible ? [] : [concours], filiere: [], matiere: [], annees: [] };
 }
 
 /** Libellé de la banque choisie si l'adresse n'en porte qu'une, sinon `null`. */
@@ -532,6 +532,13 @@ export function validerPanneau(
   anneesPubliees: readonly number[],
 ): EtatFiltres {
   const valeurs = uniques(cochees);
+  if (cle === "concours") {
+    const avant = banquesAffichees(etat.concours);
+    const apres = banquesAffichees(valeurs);
+    if (avant.join("|") !== apres.join("|")) {
+      return { ...etat, concours: valeurs, filiere: [], matiere: [], annees: [] };
+    }
+  }
   if (
     cle === "annee" &&
     (valeurs.length === 0 ||

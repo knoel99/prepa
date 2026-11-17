@@ -19,7 +19,7 @@ describe("registre des logos", () => {
     }
   });
 
-  it("chaque entrée : source, date, sigle ; fichier présent, ≤ 30 Ko", () => {
+  it("chaque entrée : source, date, sigle ; fichier présent, ≤ 100 Ko", () => {
     for (const libelle of banquesDuRegistre()) {
       const logo = logoBanque(libelle);
       assert.ok(logo);
@@ -33,8 +33,14 @@ describe("registre des logos", () => {
       assert.match(logo.fichier, /^\/logos\/[a-z0-9-]+\.(svg|png)$/);
       const fichier = new URL(`.${logo.fichier}`, PUBLIC);
       assert.ok(existsSync(fichier), logo.fichier);
-      assert.ok(statSync(fichier).size <= 30 * 1024, `${logo.fichier} dépasse 30 Ko`);
+      assert.ok(statSync(fichier).size <= 100 * 1024, `${logo.fichier} dépasse 100 Ko`);
       assert.ok(logo.largeur > 0 && logo.hauteur > 0);
+    }
+  });
+
+  it("les nouvelles banques disposent de leur logo officiel", () => {
+    for (const banque of ["INSP", "IEP", "ENM", "Geipi Polytech"]) {
+      assert.ok(logoBanque(banque)?.fichier, banque);
     }
   });
 

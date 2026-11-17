@@ -262,3 +262,14 @@ describe("propriétés (fast-check) : regroupement du catalogue", () => {
     );
   });
 });
+
+
+it("regroupe les disciplines des nouveaux concours avant les matières, sans effet de casse", () => {
+  const groupes = grouperParFamille([
+    epreuve("CAPES", "A", 2026, "physique"),
+    epreuve("CAPES", "Z", 2026, "maths"),
+    epreuve("CAPES", "B", 2026, "Chimie"),
+    epreuve("CAPES", "A", 2025, "Chimie"),
+  ]);
+  assert.deepEqual(groupes[0]?.epreuves.map((ep) => ep.filiere), ["Chimie", "maths", "physique", "Chimie"]);
+});

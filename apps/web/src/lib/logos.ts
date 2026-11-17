@@ -2,7 +2,7 @@
  * Registre unique des logos de banques, par libellé d'écran (`libelleBanque`).
  *
  * Chaque logo a été téléchargé sur le site officiel de la banque, jamais
- * dessiné ni retouché (seuls les SVG sont nettoyés : ni script, ni attribut
+ * dessiné ni retouché (PNG compressés sans perte ; SVG nettoyés : ni script, ni attribut
  * `on*`, ni référence externe ; voir le test `logos.test.ts`). Pour en retirer
  * un, mettre `fichier: null` ici et supprimer le fichier de `public/logos/` :
  * la banque retombe sur son badge-sigle typographique.
@@ -41,6 +41,7 @@ function logo(
   source: string,
   sigle: string,
   fond: "clair" | "sombre" = "clair",
+  recupere = RECUPERE,
 ): LogoBanque {
   return {
     fichier: `/logos/${fichier}`,
@@ -48,7 +49,7 @@ function logo(
     hauteur,
     fond,
     source,
-    recupere: RECUPERE,
+    recupere,
     sigle,
   };
 }
@@ -151,25 +152,45 @@ const LOGOS: Readonly<Record<string, LogoBanque>> = {
     "CAPES",
     "Concours de l'Éducation nationale : pas de logo propre, celui du ministère laisserait croire à un partenariat.",
   ),
-  INSP: sigle(
+  INSP: logo(
+    "insp.svg",
+    423.3,
+    261.9,
+    "https://www.insp.gouv.fr/themes/custom/insp/logo.svg",
     "INSP",
-    "Pas de logo récupéré : le site officiel n'en publie pas de réutilisable.",
+    "clair",
+    "2026-11-17",
   ),
-  IEP: sigle(
+  IEP: logo(
+    "iep.png",
+    270,
+    287,
+    "https://www.reseau-scpo.fr/IMG/logo/siteon0.png?1794553241",
     "IEP",
-    "Concours communs à plusieurs instituts : aucun logo ne les représente tous.",
+    "clair",
+    "2026-11-17",
   ),
-  ENM: sigle(
+  ENM: logo(
+    "enm.svg",
+    301.1,
+    144.6,
+    "https://www.enm.justice.fr/api/loadSvg/E%CC%81cole_nationale_de_la_magistrature_logo.svg?src=http://back.enm.justice.fr//sites/default/files/2023-02/E%CC%81cole_nationale_de_la_magistrature_logo.svg",
     "ENM",
-    "Pas de logo récupéré : le site officiel n'en publie pas de réutilisable.",
+    "clair",
+    "2026-11-17",
   ),
   BEL: sigle(
     "BEL",
     "Banque d'épreuves littéraires : pas de logo propre, celui des ENS laisserait croire à une seule école.",
   ),
-  "Geipi Polytech": sigle(
+  "Geipi Polytech": logo(
+    "geipi-polytech.svg",
+    449.29,
+    101.21,
+    "https://www.geipi-polytech.org/wp-content/uploads/2026/02/logo-geipi-polytech.svg",
     "GEIPI",
-    "Pas de logo récupéré : épreuves en lien seulement.",
+    "clair",
+    "2026-11-17",
   ),
   "Concours général": sigle(
     "CG",

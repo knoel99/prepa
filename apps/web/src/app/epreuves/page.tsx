@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { lirePageCatalogue } from "@/lib/api";
+import { lireFacettes, lirePageCatalogue } from "@/lib/api";
 import { TITRE_ACCUEIL_VISIBLE } from "@/lib/arbitrages";
 import {
   estCatalogueEntier,
@@ -80,7 +80,11 @@ export default async function Catalogue({
   const page = numeroPage(sp.page);
   const vue = await lirePageCatalogue(etat, page);
   // Familles calculées sur toutes les banques publiées ; le menu Concours, sur la famille choisie.
-  const familles = famillesPresentes(vue.facettes.concours);
+  // Un filtre de filière ne doit pas faire disparaître les autres familles.
+  const banquesPubliees = etat.filiere.length
+    ? await lireFacettes([], []).then((facettes) => facettes.concours).catch(() => vue.facettes.concours)
+    : vue.facettes.concours;
+  const familles = famillesPresentes(banquesPubliees);
   const options: OptionsFiltres = optionsPourFamille(vue.facettes, etat.famille);
   const epreuves = vue.fenetre?.results ?? [];
   const count = vue.fenetre?.count ?? 0;

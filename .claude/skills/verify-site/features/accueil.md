@@ -6,6 +6,7 @@
 - Clic sur une tuile → `/epreuves?famille=<famille>&concours=<banque>`.
 - Catalogue : sous les familles, une rangée de badges de banque (logo + nom), des liens GET ; le badge actif porte `aria-current="page"` et le recliquer retire la banque.
 - Mention « Logos : propriété de leurs titulaires, à titre d'identification » sous les tuiles et en bas du catalogue.
+- INSP, ENM, Réseau ScPo (IEP) et Geipi Polytech ont leurs logos officiels, conservés localement avec source et date dans le registre.
 
 ## How to get to it (user POV)
 Ouvrir l'accueil, cliquer une tuile de concours.
@@ -16,3 +17,4 @@ Ouvrir l'accueil, cliquer une tuile de concours.
 ## Gotchas
 - La base de l'instance n'a que X-ENS (corpus local) et la Démo : une seule tuile. Pour voir plusieurs familles, poser des fiches temporaires dans la base de l'instance (comme le parcours `familles`), puis attendre 60 s (cache des appels au catalogue).
 - Les logos blancs (X-ENS, CCINP) sont posés sur une carte sombre : c'est voulu, ils ne sont pas retouchés.
+- Les images sont chargées à l'approche de l'écran : le parcours fait défiler chaque logo et attend son décodage avant de vérifier les images en bas de page.

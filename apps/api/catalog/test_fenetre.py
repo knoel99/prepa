@@ -164,7 +164,45 @@ class FenetreTests(AvecFront, TestCase):
             "/api/catalog/epreuves/facettes/", {"concours": "Mines-Ponts"}
         ).json()
         self.assertEqual(mines["filieres"], ["PC"])
-        self.assertIn("Maths A", mines["matieres"])
+        self.assertEqual(mines["matieres"], ["Physique B"])
+
+    def test_filieres_des_nouveaux_concours_et_matieres_croisees(self):
+        for concours, filiere, matiere in (
+            ("BEL", "AL", "Philosophie"),
+            ("BEL", "BL", "Économie"),
+            ("CAPES", "Maths", "Épreuve disciplinaire"),
+            ("CAPES", "Physique", "Épreuve disciplinaire appliquée"),
+            ("INSP", "Externe", "Droit public"),
+            ("IEP", "1A", "Histoire"),
+            ("ENM", "Auditeurs", "Note de synthèse"),
+            ("Geipi Polytech", "Lycée", "Maths QCM"),
+        ):
+            _epreuve(
+                concours=concours,
+                filiere=filiere,
+                matiere=matiere,
+                annee=2026,
+                slug=f"nouveau-{concours}-{filiere}",
+            )
+            slugs = self._slugs(concours=concours, filiere=filiere.lower())
+            self.assertEqual(slugs, [f"nouveau-{concours}-{filiere}"])
+        bel = self.client.get("/api/catalog/epreuves/facettes/", {"concours": "BEL"}).json()
+        self.assertEqual(bel["filieres"], ["AL", "BL"])
+        al = self.client.get(
+            "/api/catalog/epreuves/facettes/", {"concours": "BEL", "filiere": "al"}
+        ).json()
+        self.assertEqual(al["matieres"], ["Philosophie"])
+
+    def test_tri_des_filieres_ignore_la_casse_avant_la_matiere(self):
+        for filiere, matiere in (("Physique", "A"), ("maths", "Z"), ("Chimie", "B")):
+            _epreuve(
+                concours="CAPES",
+                filiere=filiere,
+                matiere=matiere,
+                annee=2026,
+                slug=f"tri-{filiere}",
+            )
+        self.assertEqual(self._slugs(concours="CAPES"), ["tri-Chimie", "tri-maths", "tri-Physique"])
 
     def test_voisines_ne_melangent_pas_x_et_x_ens(self):
         _epreuve(

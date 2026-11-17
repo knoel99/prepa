@@ -5,6 +5,7 @@ from dataclasses import dataclass
 
 from django.db import connection
 from django.db.models import Count, Exists, OuterRef, Q
+from django.db.models.functions import Lower
 from django.http import Http404
 
 from .filieres import retient_filiere
@@ -354,7 +355,7 @@ def queryset_catalogue(selection: Selection):
         if not ids:
             return qs.none()
         qs = qs.filter(pk__in=ids)
-    return qs.order_by("-annee", "concours", "filiere", "matiere")
+    return qs.order_by("-annee", "concours", Lower("filiere"), Lower("matiere"), "slug")
 
 
 def facettes_catalogue(concours: tuple[str, ...], filieres: tuple[str, ...]) -> Facettes:
@@ -364,7 +365,12 @@ def facettes_catalogue(concours: tuple[str, ...], filieres: tuple[str, ...]) -> 
     """
     base = ExamContext.objects.all()
     annees = tuple(base.order_by("-annee").values_list("annee", flat=True).distinct())
-    matieres = tuple(base.order_by("matiere").values_list("matiere", flat=True).distinct())
+    source_matieres = _filtre_concours(base, concours)
+    if filieres:
+        source_matieres = source_matieres.filter(filiere__in=_filieres_retenues(filieres))
+    matieres = tuple(
+        source_matieres.order_by("matiere").values_list("matiere", flat=True).distinct()
+    )
     avec_corrige = annoter(base).filter(has_corrige_annote=True).exists()
     source_concours = base
     if filieres:
