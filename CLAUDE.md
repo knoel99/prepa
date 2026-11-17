@@ -101,6 +101,14 @@ Deux familles de fournisseurs derrière le même contrat `Provider` (`llm/base.p
 
 Programme **2013** pour les sessions ≤ `config.MILLESIME_BASCULE` (2022), **2021** au-delà. `corpus.millesime.programme_pour_annee()` choisit automatiquement, avec repli sur 2013 si le 2021 manque.
 
+## Suivi du lot enseignement, fonction publique et BEL (17 novembre 2026)
+
+Les données restent sur `donnees/corriges-lot-enseignement-fonction-publique-2026-11-17`, jamais fusionnées dans `master`. Le lot porte 68 copies et 68 corrigés ; 62 épreuves ont été relues contre un sujet disponible. Six sujets ENM 2025 demeurent sans fac-similé confirmé : leurs corrigés restent privés et non validés pour publication. Deux IEP « questions contemporaines » sans PDF restent hors lot. Les nouvelles rédactions et relectures par agents GPT portent leur provenance réelle ; ne pas les attribuer à Opus.
+
+Le dépôt public reçoit les trois compléments BEL par [la PR #7](https://github.com/knoel99/corriges-concours/pull/7) et la suite par [la PR #8](https://github.com/knoel99/corriges-concours/pull/8). Les oraux B/L doivent couvrir toutes les planches ou tous les dossiers : 117 questions en mathématiques 2025, 140 en 2026, 11 dossiers d’économie. Le programme B/L applicable est l’annexe de 2016 publiée au BO du 5 janvier 2017 ; la réforme de mars 2026 ne s’applique pas au concours 2026.
+
+Les extraits INSP 2025/2026 et agrégation maths 2025 ont été reconstruits depuis les PDF officiels complets. Leur envoi par `make pipeline-r2` reste distinct de la publication des corrigés : le workflow `publication-r2.yml` de type `corriges` n’envoie pas les annales. Ne pas archiver ni supprimer la branche de données avant résolution des six sujets manquants et vérification de cette publication.
+
 ## Fusion des PR et branches (sessions Claude)
 
 Une session Claude **peut fusionner ses propres PR**, sans demander de confirmation, aux conditions suivantes :
