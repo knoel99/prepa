@@ -8,6 +8,8 @@ from bellecopie.corpus.banques import BANQUES_EXTERNES
 from bellecopie.corpus.index import slug
 from bellecopie.corpus.rapports_communs import (
     ATS_2026,
+    INSP_2025,
+    INSP_2026,
     MINES_PONTS_2026,
     Signet,
     pages_extrait,
@@ -73,6 +75,20 @@ def test_tables_couvrent_les_epreuves_du_registre():
     ats = {s for s, e in registre.items() if e.concours == "ATS" and e.rapport_url}
     assert set(ATS_2026) == ats
     assert "ats_ats_genie-civil_2026" not in ats
+
+
+@pytest.mark.parametrize("annee, table", [(2025, INSP_2025), (2026, INSP_2026)])
+def test_insp_couvre_les_epreuves_du_registre(annee, table):
+    registre = {
+        slug(e.concours, e.filiere, e.matiere, e.annee)
+        for e in BANQUES_EXTERNES
+        if e.concours == "INSP" and e.annee == annee
+    }
+    assert set(table) == registre
+    plages = [p for plages in table.values() for p in plages]
+    assert all(debut <= fin for debut, fin in plages)
+    assert sorted(plages) == plages  # épreuves dans l'ordre, sans chevauchement
+    assert all(a[1] < b[0] for a, b in zip(plages, plages[1:], strict=False))
 
 
 # --- Sur un PDF synthétique (PyMuPDF, extra `ocr`) ---
