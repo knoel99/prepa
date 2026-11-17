@@ -11,6 +11,7 @@ jury » de la fiche reste l'URL officielle du document complet.
 
 Mines-Ponts : sections repérées par les signets du PDF. ATS : pas de signets, plages de pages
 relevées à la main le 2026-11-10 (section 4 « Rapports des jurys », écrits seulement).
+INSP 2025 et 2026 : plages de pages à la main, comme ATS (`INSP_2025`, `INSP_2026`).
 """
 
 from __future__ import annotations
@@ -146,6 +147,29 @@ ATS_2026: dict[str, tuple[tuple[int, int], ...]] = {
     "ats_ats_maths_2026": ((35, 35),),
     "ats_ats_sciences-industrielles_2026": ((41, 46),),
 }
+
+# INSP : rapport du président des jurys commun (163 p. en 2026, 143 p. en 2025, au-delà des
+# 100 pages de l'API PDF), sans signets : plages relevées à la main le 2026-11-17.
+_INSP = (
+    "question-contemporaine",
+    "economie",
+    "droit-public",
+    "questions-a-reponses-courtes",
+    "cas-pratique",
+)
+
+
+def _insp(
+    annee: int, plages: tuple[tuple[int, int], ...]
+) -> dict[str, tuple[tuple[int, int], ...]]:
+    return {
+        f"insp_externe_{matiere}_{annee}": (plage,)
+        for matiere, plage in zip(_INSP, plages, strict=True)
+    }
+
+
+INSP_2026 = _insp(2026, ((15, 26), (27, 38), (39, 48), (49, 73), (74, 87)))
+INSP_2025 = _insp(2025, ((11, 19), (20, 29), (30, 38), (39, 61), (62, 73)))
 
 
 def trouver(signets: list[Signet], chemin: str) -> int:
@@ -296,7 +320,12 @@ def extraire(
         sortie.save(destination, garbage=3, deflate=True)
 
 
-def plan(source_mines: Path | None, source_ats: Path | None) -> dict[str, list[int]]:
+def plan(
+    source_mines: Path | None,
+    source_ats: Path | None,
+    source_insp_2026: Path | None = None,
+    source_insp_2025: Path | None = None,
+) -> dict[str, list[int]]:
     """Slug → pages de l'extrait, pour les documents fournis."""
     import fitz
 
@@ -306,8 +335,14 @@ def plan(source_mines: Path | None, source_ats: Path | None) -> dict[str, list[i
             signets, en_haut = _signets_et_positions(doc)
             for sg, chemins in MINES_PONTS_2026.items():
                 out[sg] = pages_extrait(signets, chemins, doc.page_count, en_haut)
-    if source_ats is not None:
-        for sg, plages in ATS_2026.items():
+    for source, table in (
+        (source_ats, ATS_2026),
+        (source_insp_2026, INSP_2026),
+        (source_insp_2025, INSP_2025),
+    ):
+        if source is None:
+            continue
+        for sg, plages in table.items():
             pages = {1}
             for debut, fin in plages:
                 pages.update(range(debut, fin + 1))
