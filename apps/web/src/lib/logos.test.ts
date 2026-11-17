@@ -5,7 +5,7 @@ import { describe, it } from "node:test";
 import fc from "fast-check";
 
 import { FAMILLES, banquesDeFamille, libelleBanque } from "./banques.ts";
-import { banquesDuRegistre, logoBanque, sigleDe } from "./logos.ts";
+import { banquesDuRegistre, imagesBanque, logoBanque, sigleDe } from "./logos.ts";
 
 const PUBLIC = new URL("../../public/", import.meta.url);
 const DOSSIER = new URL("logos/", PUBLIC);
@@ -29,25 +29,40 @@ describe("registre des logos", () => {
         assert.ok(logo.source.length > 10, `raison du sigle pour ${libelle}`);
         continue;
       }
-      assert.match(logo.source, /^https:\/\//, libelle);
-      assert.match(logo.fichier, /^\/logos\/[a-z0-9-]+\.(svg|png)$/);
-      const fichier = new URL(`.${logo.fichier}`, PUBLIC);
-      assert.ok(existsSync(fichier), logo.fichier);
-      assert.ok(statSync(fichier).size <= 100 * 1024, `${logo.fichier} dépasse 100 Ko`);
-      assert.ok(logo.largeur > 0 && logo.hauteur > 0);
+      for (const image of imagesBanque(libelle)) {
+        assert.ok(image.fichier);
+        assert.match(image.source, /^https:\/\//, libelle);
+        assert.match(image.recupere, /^\d{4}-\d{2}-\d{2}$/);
+        assert.match(image.fichier, /^\/logos\/[a-z0-9-]+\.(svg|png)$/);
+        const fichier = new URL(`.${image.fichier}`, PUBLIC);
+        assert.ok(existsSync(fichier), image.fichier);
+        assert.ok(statSync(fichier).size <= 100 * 1024, `${image.fichier} dépasse 100 Ko`);
+        assert.ok(image.largeur > 0 && image.hauteur > 0);
+      }
     }
   });
 
   it("les nouvelles banques disposent de leur logo officiel", () => {
-    for (const banque of ["INSP", "IEP", "ENM", "Geipi Polytech"]) {
+    for (const banque of ["INSP", "IEP", "ENM", "Geipi Polytech", "ENS", "BEL", "ATS", "HEC"]) {
       assert.ok(logoBanque(banque)?.fichier, banque);
     }
+  });
+
+  it("réserve le badge-sigle aux concours sans logo propre identifié et à la démo", () => {
+    assert.deepEqual(banquesDuRegistre().filter((banque) => imagesBanque(banque).length === 0),
+      ["Agrégation", "CAPES", "Concours général", "Démo"]);
+    assert.deepEqual(imagesBanque("ENS").map((image) => image.nom),
+      ["ENS-PSL (Ulm)", "ENS de Lyon", "ENS Paris-Saclay", "ENS Rennes"]);
+    assert.deepEqual(imagesBanque("BEL").map((image) => image.nom),
+      ["ENS-PSL (Ulm)", "ENS de Lyon"]);
+    assert.match(logoBanque("ATS")?.nom ?? "", /organisateur/);
+    assert.equal(logoBanque("HEC")?.fichier, logoBanque("BCE")?.fichier);
   });
 
   it("aucun fichier orphelin dans public/logos", () => {
     const servis = new Set(
       banquesDuRegistre()
-        .map((libelle) => logoBanque(libelle)?.fichier)
+        .flatMap((libelle) => imagesBanque(libelle).map((image) => image.fichier))
         .filter(Boolean),
     );
     for (const nom of readdirSync(DOSSIER)) {
