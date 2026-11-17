@@ -20,6 +20,17 @@ Corpus de référence initial : **X / X-ENS, filière MP, 2010–2024** (Maths A
 
 ### Objectif national 2015–2026 (17 novembre 2026)
 
+Premier lot national livré : questions contemporaines IEP 2015–2019 et 2022–2026, dix
+sessions, vingt dissertations, dix paires brut/guidé et vingt PDF, relus indépendamment
+et vérifiés en production. PR publique nº 10 (`5ac2144`), code prepa nº 358, synchronisation
+API nº 359, puis correctif mobile nº 360 vérifié sur le site. Treize PDF d’annales
+(sept sujets, six rapports) publiés et vérifiés par SHA.
+Données conservées sous `archive/donnees/iep-questions-contemporaines-2026-11-17`, sans fusion
+sur master. Les sessions écrites 2020/2021 n'ont pas eu lieu. Les sujets HTML 2024–2026
+ne sont pas des PDF manquants. La suite N2–N8 reste ouverte ; ne pas annoncer la couverture
+de tous les concours français. Le dépôt public atteint 295 publications, correspondant à
+291 sujets sources rattachés du registre post-bac connu (1 066 sources connues).
+
 L'utilisateur a demandé et autorisé le lancement autonome de la couverture de tous les
 concours français accessibles à partir du bac, après prépa/études supérieures et dans la
 fonction publique. Priorité 2015–2026, archives antérieures ensuite. Suivre

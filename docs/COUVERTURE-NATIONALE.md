@@ -8,8 +8,9 @@ aux archives plus anciennes. Le chantier est engagé ; l'exhaustivité nationale
 ## Mesurer la couverture
 
 Le registre connu contient **1 068 sujets sources**, dont **1 066 post-bac** après séparation
-des deux sujets du Concours général des lycées. **281** disposent d'une paire publique rattachée
-au relevé initial. Le dépôt public contient **285 publications** : les variantes de filières
+des deux sujets du Concours général des lycées. **291** disposent d'une paire publique rattachée
+après le premier lot IEP (281 au lancement). Le dépôt public contient **295 publications** :
+les variantes de filières
 ne sont pas autant de sujets différents. Ces nombres sont un état du registre, pas le taux
 de couverture de tous les concours français.
 
@@ -84,12 +85,13 @@ La [file de lots structurée](couverture-nationale/lots.json) conserve les dépe
 preuves attendues ; le statut n'est jamais déduit de la seule existence d'un fichier.
 
 1. **N0 — HTML et sujets au choix :** support des questions contemporaines IEP en texte,
-   provenance et contrôle individuel de chaque dissertation. Implémentation et tests locaux
-   disponibles, y compris pour les repères A/B et les solutions imbriquées du guide.
+   provenance et contrôle individuel de chaque dissertation. Le support et ses tests sont
+   publiés et vérifiés, y compris pour les repères A/B et les solutions imbriquées du guide.
 2. **N1 — IEP questions contemporaines 2015–2026 :** dix sessions écrites réelles ;
    **2020 et 2021 non applicables** selon la banque. Les dix sujets sont collectés et leurs
-   identités vérifiées ; 2025/2026 ont passé la relecture indépendante. Les archives sont
-   en rédaction, en commençant par 2015–2019. Chaque session garde ses vrais repères
+   identités vérifiées. Les vingt dissertations, dix paires brut/guidé et vingt PDF ont
+   été publiés après relecture indépendante ; les dix fiches sont vérifiées en production.
+   Chaque session garde ses vrais repères
    (numéros ou lettres), horaires et thèmes. Les rapports purement administratifs ne sont
    pas présentés comme des commentaires de correction.
 3. **N2 — Ingénieurs 2025 :** PT, ATS, G2E, écrits propres e3a ; plafond initial de 34
@@ -109,3 +111,25 @@ preuves attendues ; le statut n'est jamais déduit de la seule existence d'un fi
 La priorité détermine l'ordre d'exécution ; elle ne vaut ni autorisation de reproduction,
 ni certification qu'une banque est entièrement couverte. Les inventaires sectoriels donnent
 les URL consultées, les années confirmées et les points qui exigent encore une vérification.
+
+## Premier lot livré : questions contemporaines IEP
+
+La [PR publique nº 10](https://github.com/knoel99/corriges-concours/pull/10) ajoute les
+sessions 2015–2019 et 2022–2026 : vingt dissertations et leurs guides, tous relus par un
+agent distinct du rédacteur. Les vingt PDF sont compilés propres. Sept sujets PDF et
+six rapports pédagogiques (treize documents, 84 pages) sont publiés et leurs empreintes
+ont été vérifiées depuis les routes du site. Les trois sujets HTML restent reliés à leur
+page officielle, avec originaux et extractions conservés sans PDF fictif.
+
+Le suivi, les sources, les revues indépendantes et les preuves sont conservés dans le
+[tag de données](https://github.com/knoel99/prepa/tree/archive/donnees/iep-questions-contemporaines-2026-11-17).
+Cette branche n'a pas été fusionnée dans master. Le code est livré par la PR prepa nº 358,
+la documentation API et la synchronisation par la nº 359. Le correctif mobile nº 360
+rend Source/Lecture accessibles au-dessus du sommaire ; le parcours réel après
+déploiement réussit 84 contrôles sur trois sessions. La publication des corrigés
+est le run 44158087186 ; les annales, le run 44155625455 (tentative 2 stricte réussie).
+
+Ce premier lot couvre seulement cette épreuve du concours commun Réseau ScPo. Les autres
+épreuves IEP historiques et les lots N2–N8 restent à réaliser. Les inventaires sectoriels
+et leurs limites sont le point de départ du lot suivant, en priorité les ingénieurs 2025,
+puis la remontée des archives vérifiées. Aucun travail futur n'est présenté comme déjà publié.

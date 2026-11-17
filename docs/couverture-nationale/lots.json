@@ -2,14 +2,14 @@
   {
     "id": "N0",
     "objectif": "Sources HTML fidèles et dissertations à sujets au choix",
-    "etat": "implementation_et_tests",
+    "etat": "publie_et_verifie",
     "dependances": [],
     "preuve_attendue": "Énoncé officiel complet, provenance, deux choix, pas de PDF fabriqué."
   },
   {
     "id": "N1",
     "objectif": "IEP Questions contemporaines 2015–2026, dix sessions écrites réelles",
-    "etat": "dix_sources_collectees_deux_sessions_relues_redaction_archives",
+    "etat": "publie_et_verifie",
     "sessions": [
       2015,
       2016,
@@ -29,7 +29,16 @@
     "dependances": [
       "N0"
     ],
-    "preuve_attendue": "Chaque option rédigée et relue indépendamment ; contrôle des millésimes ; publication et vérification du site."
+    "preuve_attendue": "Chaque option rédigée et relue indépendamment ; contrôle des millésimes ; publication et vérification du site.",
+    "resultats": {
+      "sessions": 10,
+      "dissertations": 20,
+      "paires_brut_guide": 10,
+      "pdf_corriges": 20,
+      "pdf_annales": 13,
+      "pr_publique": "https://github.com/knoel99/corriges-concours/pull/10",
+      "preuves": "archive/donnees/iep-questions-contemporaines-2026-11-17"
+    }
   },
   {
     "id": "N2",
