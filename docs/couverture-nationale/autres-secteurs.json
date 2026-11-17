@@ -1,0 +1,1690 @@
+[
+  {
+    "id": "paces-historique",
+    "nom": "PACES — concours locaux historiques",
+    "famille": "sante",
+    "niveau_acces": "bac puis première année universitaire",
+    "source_officielle": "https://www.enseignementsup-recherche.gouv.fr/fr/calendrier-de-la-reforme-des-etudes-de-sante-50954",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "concours_historique_reforme",
+    "priorite": "P2",
+    "limites": "Remplacée à la rentrée 2020 par PASS/LAS ; dernière cohorte de redoublants en 2020–2021. Archives locales 2015–2021 à rechercher, aucune série nationale de sujets vérifiée.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://www.enseignementsup-recherche.gouv.fr/fr/rentree-2021-poursuite-de-la-reforme-des-etudes-de-sante-50984",
+        "controle": "Réforme et fin du dispositif transitoire ; pas une annale."
+      }
+    ]
+  },
+  {
+    "id": "pass-las",
+    "nom": "PASS/LAS — accès médecine, maïeutique, odontologie, pharmacie et voies kiné",
+    "famille": "sante",
+    "niveau_acces": "bac puis parcours universitaire de santé",
+    "source_officielle": "https://www.enseignementsup-recherche.gouv.fr/fr/premiere-annee-du-premier-cycle-d-etudes-de-sante-evolution-des-parcours-et-de-la-reussite-des-94053",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "selection_locale_universitaire",
+    "priorite": "P2",
+    "limites": "Examens et oraux locaux ; pas de concours écrit national unique. Inventorier chaque université et son règlement par millésime ; accès ENT éventuel non contourné.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "ifsi-historique",
+    "nom": "IFSI — ancien concours initial des bacheliers",
+    "famille": "sante",
+    "niveau_acces": "bac ou équivalence",
+    "source_officielle": "https://www.enseignementsup-recherche.gouv.fr/fr/formations-de-sante-acces-simplifie-aux-formations-en-soins-infirmiers-ifsi-et-etudes-medicales-49242",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "concours_historique_reforme",
+    "priorite": "P2",
+    "limites": "Suppression pour la voie initiale à la rentrée 2019. Annales locales 2015–2018 non vérifiées ; ne pas prolonger cette forme de concours aux bacheliers 2019–2026.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "ifsi-initial",
+    "nom": "IFSI — admission initiale Parcoursup",
+    "famille": "sante",
+    "niveau_acces": "bac ou équivalence",
+    "source_officielle": "https://www.onisep.fr/formation/les-principaux-domaines-de-formation/les-ecoles-du-paramedical",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "selection_dossier_oral",
+    "priorite": "P3",
+    "limites": "Depuis 2019, sélection initiale sur dossier Parcoursup ; absence d’écrit commun actuel pour cette voie.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "ifsi-fpc",
+    "nom": "IFSI — formation professionnelle continue",
+    "famille": "sante",
+    "niveau_acces": "conditions professionnelles, voie distincte du bac initial",
+    "source_officielle": "https://questions.assemblee-nationale.fr/q15/15-20497QE.htm",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "epreuves_locales_a_documenter",
+    "priorite": "P2",
+    "limites": "Écrit et entretien maintenus pour cette voie. Conditions actuelles et annales par institut à vérifier ; ne pas généraliser la suppression de 2019 à cette sélection.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "orthophonie",
+    "nom": "Certificat de capacité d’orthophoniste",
+    "famille": "sante",
+    "niveau_acces": "bac ; voies universitaires selon institut",
+    "source_officielle": "https://www.onisep.fr/formation/les-principaux-domaines-de-formation/les-ecoles-du-paramedical",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "selection_dossier_oral",
+    "priorite": "P3",
+    "limites": "Voies actuelles à ventiler par institut ; anciennes épreuves écrites locales 2015–2019 non inventoriées. Pas d’annales nationales communes vérifiées.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "orthoptie",
+    "nom": "Certificat de capacité d’orthoptiste",
+    "famille": "sante",
+    "niveau_acces": "bac ; voies universitaires selon institut",
+    "source_officielle": "https://www.onisep.fr/formation/les-principaux-domaines-de-formation/les-ecoles-du-paramedical",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "selection_dossier_oral",
+    "priorite": "P3",
+    "limites": "Voies actuelles à ventiler par institut ; anciennes épreuves écrites locales 2015–2019 non inventoriées. Pas d’annales nationales communes vérifiées.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "audioprothese",
+    "nom": "DE audioprothésiste",
+    "famille": "sante",
+    "niveau_acces": "bac ; voies universitaires selon institut",
+    "source_officielle": "https://www.onisep.fr/formation/les-principaux-domaines-de-formation/les-ecoles-du-paramedical",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "selection_dossier_oral",
+    "priorite": "P3",
+    "limites": "Voies actuelles à ventiler par institut ; anciennes épreuves écrites locales 2015–2019 non inventoriées. Pas d’annales nationales communes vérifiées.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "ergotherapie",
+    "nom": "DE ergothérapeute",
+    "famille": "sante",
+    "niveau_acces": "bac ; voies universitaires selon institut",
+    "source_officielle": "https://www.onisep.fr/formation/les-principaux-domaines-de-formation/les-ecoles-du-paramedical",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "selection_dossier_oral",
+    "priorite": "P3",
+    "limites": "Voies actuelles à ventiler par institut ; anciennes épreuves écrites locales 2015–2019 non inventoriées. Pas d’annales nationales communes vérifiées.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "manipulateur-radio",
+    "nom": "DE manipulateur d’électroradiologie médicale / DTS imagerie",
+    "famille": "sante",
+    "niveau_acces": "bac ; voies universitaires selon institut",
+    "source_officielle": "https://www.onisep.fr/formation/les-principaux-domaines-de-formation/les-ecoles-du-paramedical",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "selection_dossier_oral",
+    "priorite": "P3",
+    "limites": "Voies actuelles à ventiler par institut ; anciennes épreuves écrites locales 2015–2019 non inventoriées. Pas d’annales nationales communes vérifiées.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "pedicurie-podologie",
+    "nom": "DE pédicure-podologue",
+    "famille": "sante",
+    "niveau_acces": "bac ; voies universitaires selon institut",
+    "source_officielle": "https://www.onisep.fr/formation/les-principaux-domaines-de-formation/les-ecoles-du-paramedical",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "selection_dossier_oral",
+    "priorite": "P3",
+    "limites": "Voies actuelles à ventiler par institut ; anciennes épreuves écrites locales 2015–2019 non inventoriées. Pas d’annales nationales communes vérifiées.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "technicien-laboratoire",
+    "nom": "DE technicien de laboratoire médical",
+    "famille": "sante",
+    "niveau_acces": "bac ; voies universitaires selon institut",
+    "source_officielle": "https://www.onisep.fr/formation/les-principaux-domaines-de-formation/les-ecoles-du-paramedical",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "selection_dossier_oral",
+    "priorite": "P3",
+    "limites": "Voies actuelles à ventiler par institut ; anciennes épreuves écrites locales 2015–2019 non inventoriées. Pas d’annales nationales communes vérifiées.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "psychomotricite",
+    "nom": "DE psychomotricien — voies initiales et dérogatoires",
+    "famille": "sante",
+    "niveau_acces": "bac / parcours universitaire ; accès spécifiques",
+    "source_officielle": "https://sante.sorbonne-universite.fr/formations/etudes-paramedicales/psychomotricite",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "epreuves_locales_a_documenter",
+    "priorite": "P2",
+    "limites": "Sorbonne : première année via Parcoursup depuis 2020 ; examens spéciaux et voie extracommunautaire distincts. Ne pas conclure que tous les concours de tous les instituts ont disparu. Notice 2026 trouvée, pas de sujet.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://sante.sorbonne-universite.fr/sites/default/files/media/2025-10/Concours%20extracommunautaire%20de%20Psychomotricit%C3%A9%202026.pdf",
+        "controle": "Notice de sélection 2026, non comptée comme sujet."
+      }
+    ]
+  },
+  {
+    "id": "kinesitherapie",
+    "nom": "DE masseur-kinésithérapeute — accès IFMK",
+    "famille": "sante",
+    "niveau_acces": "après une année universitaire selon conventions",
+    "source_officielle": "https://www.onisep.fr/formation/les-principaux-domaines-de-formation/les-ecoles-du-paramedical",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "selection_locale_universitaire",
+    "priorite": "P3",
+    "limites": "PASS/LAS, STAPS ou sciences selon conventions ; ancienne banque de concours postbac à rechercher séparément par institut et année.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "osteopathie-chiropractie",
+    "nom": "Ostéopathie et chiropraxie — écoles agréées",
+    "famille": "sante",
+    "niveau_acces": "bac",
+    "source_officielle": "https://www.onisep.fr/formation/les-principaux-domaines-de-formation/les-ecoles-du-paramedical",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "univers_a_deployer",
+    "priorite": "P3",
+    "limites": "Diplômes d’école ; admissions hors Parcoursup possibles. Liste des établissements et protocoles propres à vérifier, pas de banque nationale d’annales identifiée.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "puericulture",
+    "nom": "DE puéricultrice — spécialisation infirmière / sage-femme",
+    "famille": "sante",
+    "niveau_acces": "DE infirmier ou sage-femme",
+    "source_officielle": "https://www.onisep.fr/formation/les-principaux-domaines-de-formation/les-ecoles-du-paramedical",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "epreuves_locales_a_documenter",
+    "priorite": "P2",
+    "limites": "Concours / sélections propres aux écoles ; sujets officiels 2015–2026 non vérifiés. Ne pas confondre avec auxiliaire de puériculture sans bac obligatoire.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "ifcs-nantes",
+    "nom": "IFCS CHU Nantes — concours cadres de santé",
+    "famille": "sante",
+    "niveau_acces": "diplôme de santé et expérience professionnelle",
+    "source_officielle": "https://www.chu-nantes.fr/medias/fichier/annales-du-concours-de-2022-a-2025_1758870959071-pdf",
+    "annales_url": "https://www.chu-nantes.fr/medias/fichier/annales-du-concours-de-2022-a-2025_1758870959071-pdf",
+    "annees_confirmees": [
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "existe_registre": false,
+    "statut": "annales_publiques",
+    "priorite": "P1",
+    "limites": "Recueil officiel 2022–2025 repéré ; établissement local seulement. Réseau national IFCS et conditions par session à déployer.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "internat-pharmacie",
+    "nom": "Concours national d’internat en pharmacie",
+    "famille": "sante",
+    "niveau_acces": "cursus supérieur de pharmacie",
+    "source_officielle": "https://www.cng.sante.fr/annales",
+    "annales_url": "https://www.cng.sante.fr/annales",
+    "annees_confirmees": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "existe_registre": false,
+    "statut": "annales_publiques",
+    "priorite": "P1",
+    "limites": "Index CNG : QCM, dossiers et exercices de décembre 2015 à décembre 2025 ; réponses indicatives à séparer des sujets. Décembre 2025 prépare une affectation ultérieure, pas une annale de session 2026.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "internat-odontologie",
+    "nom": "Concours national d’internat en odontologie",
+    "famille": "sante",
+    "niveau_acces": "cursus supérieur d’odontologie",
+    "source_officielle": "https://www.cng.sante.fr/concours-national-dinternat-en-odontologie-odt",
+    "annales_url": "https://www.cng.sante.fr/concours-national-dinternat-en-odontologie-odt",
+    "annees_confirmees": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "existe_registre": false,
+    "statut": "annales_publiques",
+    "priorite": "P1",
+    "limites": "Grandes/petites questions et lecture critique d’article indexées ; 2026 non confirmé comme sujet malgré des informations de concours 2026/2027.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "ecn-medecine",
+    "nom": "ECN — épreuves classantes nationales, archives",
+    "famille": "sante",
+    "niveau_acces": "fin de deuxième cycle de médecine",
+    "source_officielle": "https://www.cng.sante.fr/candidats/concours/internats/concours-medicaux/internats/archives-ecn",
+    "annales_url": "https://www.cng.sante.fr/candidats/concours/internats/concours-medicaux/internats/archives-ecn",
+    "annees_confirmees": [
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "existe_registre": false,
+    "statut": "annales_publiques_historique",
+    "priorite": "P1",
+    "limites": "Index 2016–2024 vérifié ; 2015 non confirmé. Séparer tests préparatoires et sessions réelles ; dernière session transitoire 2024, ne pas la renommer EDN.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "edn-medecine",
+    "nom": "Épreuves nationales de médecine — EDN",
+    "famille": "sante",
+    "niveau_acces": "fin de deuxième cycle de médecine",
+    "source_officielle": "https://www.cng.sante.fr/epreuves-nationales-en-concours-national-medecine",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "examen_national_a_documenter",
+    "priorite": "P1",
+    "limites": "Nouveau dispositif à partir de la campagne 2024. Hubs de campagnes observés, aucun lien de sujet réel annalisé confirmé dans ce passage ; distinguer année de campagne, date EDN et affectation.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "ecos-medecine",
+    "nom": "Épreuves nationales de médecine — ECOS",
+    "famille": "sante",
+    "niveau_acces": "fin de deuxième cycle de médecine",
+    "source_officielle": "https://www.cng.sante.fr/epreuves-nationales-en-concours-national-medecine",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "epreuves_pratiques",
+    "priorite": "P2",
+    "limites": "Stations cliniques structurées, pas une dissertation écrite commune ; éventuels exemples officiels et confidentialité des stations à vérifier.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "evc-sante",
+    "nom": "Épreuves de vérification des connaissances — praticiens diplômés hors UE",
+    "famille": "sante",
+    "niveau_acces": "diplôme professionnel étranger de santé et conditions réglementaires",
+    "source_officielle": "https://www.cng.sante.fr/candidats/concours/internats/concours-medicaux/concours-medicaux-cnph-evc/epreuves-verification-connaissances-evc",
+    "annales_url": "https://www.cng.sante.fr/candidats/concours/internats/concours-medicaux/concours-medicaux-cnph-evc/epreuves-verification-connaissances-evc",
+    "annees_confirmees": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021
+    ],
+    "existe_registre": false,
+    "statut": "annales_publiques",
+    "priorite": "P2",
+    "limites": "Recueils officiels multispécialités 2015–2021 ; fondamentales/pratiques et lots à découper. 2022–2026 non vérifiés ; ne pas confondre avec concours d’internat.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "internats-autres-voies",
+    "nom": "CNG — voies européennes et étrangères des internats",
+    "famille": "sante",
+    "niveau_acces": "cursus / diplôme supérieur de santé selon voie",
+    "source_officielle": "https://www.cng.sante.fr/candidats/internats-concours-medicaux/internats",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "univers_a_deployer",
+    "priorite": "P3",
+    "limites": "Hub officiel distingue PHA-UE, PHA-ET et ODT-UE. Relever conditions, sujets réellement propres et éventuels sujets communs avant création de fiches supplémentaires.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "deass",
+    "nom": "DE assistant de service social",
+    "famille": "social",
+    "niveau_acces": "bac ou équivalence",
+    "source_officielle": "https://www.onisep.fr/formation/les-principaux-domaines-de-formation/les-ecoles-du-social",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "selection_dossier_oral",
+    "priorite": "P3",
+    "limites": "Voies initiales actuelles sur dossier et entretien. Institutions et anciennes sélections écrites 2015–2018 à inventorier ; absence d’archive commune vérifiée.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "deeje",
+    "nom": "DE éducateur de jeunes enfants",
+    "famille": "social",
+    "niveau_acces": "bac ou équivalence",
+    "source_officielle": "https://www.onisep.fr/formation/les-principaux-domaines-de-formation/les-ecoles-du-social",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "selection_dossier_oral",
+    "priorite": "P3",
+    "limites": "Voies initiales actuelles sur dossier et entretien. Institutions et anciennes sélections écrites 2015–2018 à inventorier ; absence d’archive commune vérifiée.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "dees",
+    "nom": "DE éducateur spécialisé",
+    "famille": "social",
+    "niveau_acces": "bac ou équivalence",
+    "source_officielle": "https://www.onisep.fr/formation/les-principaux-domaines-de-formation/les-ecoles-du-social",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "selection_dossier_oral",
+    "priorite": "P3",
+    "limites": "Voies initiales actuelles sur dossier et entretien. Institutions et anciennes sélections écrites 2015–2018 à inventorier ; absence d’archive commune vérifiée.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "deets",
+    "nom": "DE éducateur technique spécialisé",
+    "famille": "social",
+    "niveau_acces": "bac ou équivalence",
+    "source_officielle": "https://www.onisep.fr/formation/les-principaux-domaines-de-formation/les-ecoles-du-social",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "selection_dossier_oral",
+    "priorite": "P3",
+    "limites": "Voies initiales actuelles sur dossier et entretien. Institutions et anciennes sélections écrites 2015–2018 à inventorier ; absence d’archive commune vérifiée.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "decesf-demf",
+    "nom": "DE conseiller en économie sociale familiale / DE médiateur familial",
+    "famille": "social",
+    "niveau_acces": "bac+2 ou diplôme supérieur / conditions selon diplôme",
+    "source_officielle": "https://www.onisep.fr/formation/les-principaux-domaines-de-formation/les-ecoles-du-social",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "univers_a_deployer",
+    "priorite": "P3",
+    "limites": "Deux diplômes et conditions distincts : DECESF notamment après BTS ESF ; sélectionner les voies par établissement. Ne pas supposer un concours écrit commun.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "env-postbac",
+    "nom": "Concours commun vétérinaire postbac des quatre ENV",
+    "famille": "veterinaire",
+    "niveau_acces": "bac général de la session selon règlement",
+    "source_officielle": "https://www.concours-veto-postbac.fr/wp-content/uploads/2026/01/Reglement_Concours_Postbac_session-2026.pdf",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "epreuves_orales_et_qcm",
+    "priorite": "P2",
+    "limites": "Voie créée en 2021. Règlement 2026 et rapport 2025 publics ; aucune banque de sujets réels vérifiée. Les pages courantes ont déjà des modalités ultérieures : ne pas les rétroprojeter.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://www.concours-veto-postbac.fr/wp-content/uploads/2025/11/Rapport_Concours_ENVF_Public_2025-VF.pdf",
+        "controle": "Rapport 2025, non assimilé à un sujet."
+      },
+      {
+        "url": "https://agriculture.gouv.fr/enseignement-agricole-les-ecoles-nationales-veterinaires-sont-accessibles-en-post-bac-sur",
+        "controle": "Création de la voie postbac."
+      }
+    ]
+  },
+  {
+    "id": "veto-unilasalle",
+    "nom": "École vétérinaire UniLaSalle — concours postbac",
+    "famille": "veterinaire",
+    "niveau_acces": "bac selon règlement annuel",
+    "source_officielle": "https://www.unilasalle.fr/integrer-lecole-veterinaire-unilasalle",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "selection_dossier_oral",
+    "priorite": "P3",
+    "limites": "École privée ; dossier Parcoursup puis entretiens/épreuves propres. Rapport 2025 repéré, pas de banque publique de sujets confirmée ; ne pas fusionner avec les quatre ENV.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://www.unilasalle.fr/sites/default/files/pdf/2025_Rapport_concours_admission_ecole_veterinaire_UniLaSalle_2025.pdf",
+        "controle": "Rapport d’admission 2025 uniquement."
+      }
+    ]
+  },
+  {
+    "id": "dcg",
+    "nom": "DCG — examens nationaux du diplôme de comptabilité et gestion",
+    "famille": "comptabilite",
+    "niveau_acces": "bac puis unités de diplôme",
+    "source_officielle": "https://www.crcf-edu.fr/dcg/",
+    "annales_url": "https://www.crcf-edu.fr/dcg/",
+    "annees_confirmees": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "existe_registre": false,
+    "statut": "examen_national_annales_publiques",
+    "priorite": "P1",
+    "limites": "CRCF, réseau de ressources académiques : sujets et corrections indicatives. 2019 non repéré dans l’index consulté ; ne pas le remplir par interpolation. Le site distingue accès publics anonymes et comptes enseignants. Ressources sous conditions de licence : vérifier chaque document avant toute reprise.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://www.crcf-edu.fr/ressources/enseignement-superieur/sujets-et-corriges-dcg-session-2026/",
+        "controle": "Tableau officiel 2026 : liens séparés sujets/corrigés par UE ; UE13 orale. Index global distinct des fichiers PDF."
+      }
+    ]
+  },
+  {
+    "id": "dscg",
+    "nom": "DSCG — examens nationaux du diplôme supérieur de comptabilité et gestion",
+    "famille": "comptabilite",
+    "niveau_acces": "DCG / diplôme admis réglementairement",
+    "source_officielle": "https://www.crcf-edu.fr/dcg/",
+    "annales_url": "https://www.crcf-edu.fr/dcg/",
+    "annees_confirmees": [
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "existe_registre": false,
+    "statut": "examen_national_annales_publiques",
+    "priorite": "P1",
+    "limites": "Index vérifié 2016–2025 ; sujets 2015 et 2026 non confirmés. Réforme des programmes publiée en 2025, rentrée 2026 : vérifier sa session d’application avant rattachement aux annales.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://www.enseignementsup-recherche.gouv.fr/fr/le-dscg-diplome-superieur-de-comptabilite-et-de-gestion-49877",
+        "controle": "Réglementation et information de réforme."
+      }
+    ]
+  },
+  {
+    "id": "dec",
+    "nom": "DEC — diplôme d’expertise comptable, épreuves écrites",
+    "famille": "comptabilite",
+    "niveau_acces": "DSCG et stage professionnel selon règlement",
+    "source_officielle": "https://siec.education.fr/candidats/docutheque/diplome-dexpertise-comptable-dec-archives-sujets",
+    "annales_url": "https://siec.education.fr/candidats/docutheque/diplome-dexpertise-comptable-dec-archives-sujets",
+    "annees_confirmees": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "existe_registre": false,
+    "statut": "examen_national_annales_publiques",
+    "priorite": "P1",
+    "limites": "Déontologie et révision ; sessions de mai/novembre inégalement présentes. Liste d’années ne signifie pas couverture des deux sessions. Mémoire et soutenance distincts ; 2015–2017 et 2026 non vérifiés.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "diplomes-tertiaires",
+    "nom": "BTS comptabilité/banque/assurance et diplômes tertiaires connexes",
+    "famille": "comptabilite",
+    "niveau_acces": "bac puis diplôme supérieur",
+    "source_officielle": "https://www.crcf-edu.fr/dcg/",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "univers_examens_a_arbitrer",
+    "priorite": "P3",
+    "limites": "Navigation CRCF fournit des portes d’entrée ; hors concours d’admission, comme DCG/DSCG/DEC. Si l’objectif inclut tous examens de diplômes, décliner les BTS et leurs unités ; aucune série annalisée vérifiée ici.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "esa-sante-armees",
+    "nom": "ESA — concours d’entrée des écoles de santé des armées",
+    "famille": "defense_sante",
+    "niveau_acces": "bac / terminale selon règlement",
+    "source_officielle": "https://emslb.defense.gouv.fr/se-preparer-au-concours-dentree-a-lesa/",
+    "annales_url": "https://emslb.defense.gouv.fr/se-preparer-au-concours-dentree-a-lesa/",
+    "annees_confirmees": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "existe_registre": false,
+    "statut": "annales_publiques",
+    "priorite": "P1",
+    "limites": "Mathématiques, physique-chimie, SVT, anglais : 2021–2025 ; français : 2022–2025. Rapports partiels selon année. 2015–2020 et 2026 non confirmés. Contrôler doublon avec défense/fonction publique.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "eppa-infirmiers-armees",
+    "nom": "EPPA — concours d’infirmier militaire",
+    "famille": "defense_sante",
+    "niveau_acces": "bac / terminale selon règlement",
+    "source_officielle": "https://emslb.defense.gouv.fr/devenez-infirmier-militaire/se-preparer-au-concours-dentree-a-leppa/",
+    "annales_url": "https://emslb.defense.gouv.fr/devenez-infirmier-militaire/se-preparer-au-concours-dentree-a-leppa/",
+    "annees_confirmees": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "existe_registre": false,
+    "statut": "annales_publiques",
+    "priorite": "P1",
+    "limites": "Mathématiques : 2019–2025 ; rédaction : 2020–2025. Rapport 2025. Concours militaire distinct de l’admission initiale en IFSI civil ; 2015–2018 et 2026 non confirmés. Doublon inter-inventaires à contrôler.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "ecole-louvre",
+    "nom": "École du Louvre — concours d’entrée en premier cycle",
+    "famille": "arts_culture",
+    "niveau_acces": "bac ou équivalent",
+    "source_officielle": "https://www.ecoledulouvre.fr/fr/formations-etudiantes/admissions/concours-dentree-en-premier-cycle",
+    "annales_url": "https://www.ecoledulouvre.fr/fr/formations-etudiantes/admissions/concours-dentree-en-premier-cycle",
+    "annees_confirmees": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "existe_registre": false,
+    "statut": "annales_publiques",
+    "priorite": "P1",
+    "limites": "Écrits d’histoire de l’art et analyse d’œuvre après présélection ; programme annuel d’œuvres. 2015–2021 à rechercher ; autre voie BEL à ne pas dupliquer.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "ensad-paris",
+    "nom": "Arts Décoratifs Paris — entrée en première année",
+    "famille": "arts_design",
+    "niveau_acces": "bac ou équivalent",
+    "source_officielle": "https://www.ensad.fr/fr/en-premiere-annee",
+    "annales_url": "https://www.ensad.fr/fr/en-premiere-annee",
+    "annees_confirmees": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "existe_registre": false,
+    "statut": "epreuves_pratiques_annales_publiques",
+    "priorite": "P2",
+    "limites": "Archives 2022–2025 et sujet à domicile 2026 ; ne pas promettre toutes les phases 2026. Production artistique, dossier et oral : évaluation spécifique, pas de corrigé unique.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "ens-louis-lumiere-cinema",
+    "nom": "ENS Louis-Lumière — Cinéma",
+    "famille": "cinema_audiovisuel",
+    "niveau_acces": "bac+2 ou dispense réglementaire",
+    "source_officielle": "https://www.ens-louis-lumiere.fr/admissions/le-concours/se-preparer-au-concours/",
+    "annales_url": "https://www.ens-louis-lumiere.fr/admissions/le-concours/se-preparer-au-concours/",
+    "annees_confirmees": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "existe_registre": false,
+    "statut": "annales_publiques",
+    "priorite": "P1",
+    "limites": "Index 2019–2026 ; nature scientifique, culturelle et artistique variable par phase. Corrigés de sciences et rapports oraux présents pour certaines sessions récentes ; ne pas les supposer pour toutes.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "ens-louis-lumiere-photographie",
+    "nom": "ENS Louis-Lumière — Photographie",
+    "famille": "cinema_audiovisuel",
+    "niveau_acces": "bac+2 ou dispense réglementaire",
+    "source_officielle": "https://www.ens-louis-lumiere.fr/admissions/le-concours/se-preparer-au-concours/",
+    "annales_url": "https://www.ens-louis-lumiere.fr/admissions/le-concours/se-preparer-au-concours/",
+    "annees_confirmees": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "existe_registre": false,
+    "statut": "annales_publiques",
+    "priorite": "P1",
+    "limites": "Index 2019–2026 ; nature scientifique, culturelle et artistique variable par phase. Corrigés de sciences et rapports oraux présents pour certaines sessions récentes ; ne pas les supposer pour toutes.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "ens-louis-lumiere-son",
+    "nom": "ENS Louis-Lumière — Son",
+    "famille": "cinema_audiovisuel",
+    "niveau_acces": "bac+2 ou dispense réglementaire",
+    "source_officielle": "https://www.ens-louis-lumiere.fr/admissions/le-concours/se-preparer-au-concours/",
+    "annales_url": "https://www.ens-louis-lumiere.fr/admissions/le-concours/se-preparer-au-concours/",
+    "annees_confirmees": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "existe_registre": false,
+    "statut": "annales_publiques",
+    "priorite": "P1",
+    "limites": "Index 2019–2026 ; nature scientifique, culturelle et artistique variable par phase. Corrigés de sciences et rapports oraux présents pour certaines sessions récentes ; ne pas les supposer pour toutes.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "femis-cursus-principal",
+    "nom": "La Fémis — cursus principal et concours international historiques",
+    "famille": "cinema_audiovisuel",
+    "niveau_acces": "bac+2 ; voie professionnelle sous conditions",
+    "source_officielle": "https://www.femis.fr/concours-general-235",
+    "annales_url": "https://www.femis.fr/annales-des-concours",
+    "annees_confirmees": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "existe_registre": false,
+    "statut": "annales_publiques_mixtes",
+    "priorite": "P1",
+    "limites": "Recueils de bilans annuels 2015–2026 contiennent des sujets ; couverture interne par concours/département à contrôler. Analyse de film 2021 annulée. Règles actuelles 2027 ne remplacent pas le règlement 2026. Aucun lien avec le Concours général des lycées.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "femis-autres-concours",
+    "nom": "La Fémis — scripte, distribution-exploitation et autres cursus",
+    "famille": "cinema_audiovisuel",
+    "niveau_acces": "bac+2 scripte ; bac+3 distribution-exploitation ; autres voies spécifiques",
+    "source_officielle": "https://www.femis.fr/candidats-etudiants-et-lyceens",
+    "annales_url": "https://www.femis.fr/annales-des-concours",
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "univers_a_deployer",
+    "priorite": "P2",
+    "limites": "Index commun contient plusieurs concours ; pas de couverture annuelle attribuée sans ventilation. Écriture de séries et autres cursus à vérifier séparément. La Résidence accepte sans bac : hors noyau bac obligatoire.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "ensatt-administration",
+    "nom": "ENSATT — Administration",
+    "famille": "spectacle_vivant",
+    "niveau_acces": "niveau supérieur variable selon cursus ; conditions annuelles à vérifier",
+    "source_officielle": "https://www.ensatt.fr/concours/annales-et-bibliographie/",
+    "annales_url": "https://www.ensatt.fr/concours/annales-et-bibliographie/",
+    "annees_confirmees": [
+      2025,
+      2026
+    ],
+    "existe_registre": false,
+    "statut": "annales_publiques_mixtes",
+    "priorite": "P2",
+    "limites": "Synthèse, analyse, QCM et cas selon année. Fichiers et bibliographies par spécialité à ventiler ; niveau d’entrée non uniforme.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "ensatt-son-direction-technique",
+    "nom": "ENSATT — Son et direction technique",
+    "famille": "spectacle_vivant",
+    "niveau_acces": "niveau supérieur variable selon cursus ; conditions annuelles à vérifier",
+    "source_officielle": "https://www.ensatt.fr/concours/annales-et-bibliographie/",
+    "annales_url": "https://www.ensatt.fr/concours/annales-et-bibliographie/",
+    "annees_confirmees": [
+      2025,
+      2026
+    ],
+    "existe_registre": false,
+    "statut": "annales_publiques_mixtes",
+    "priorite": "P2",
+    "limites": "Sciences, mathématiques, analyse et organisation selon cursus. Fichiers et bibliographies par spécialité à ventiler ; niveau d’entrée non uniforme.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "ensatt-creation",
+    "nom": "ENSATT — Costume, lumière, scénographie et voies artistiques",
+    "famille": "spectacle_vivant",
+    "niveau_acces": "niveau supérieur variable selon cursus ; conditions annuelles à vérifier",
+    "source_officielle": "https://www.ensatt.fr/concours/annales-et-bibliographie/",
+    "annales_url": "https://www.ensatt.fr/concours/annales-et-bibliographie/",
+    "annees_confirmees": [
+      2025,
+      2026
+    ],
+    "existe_registre": false,
+    "statut": "annales_publiques_mixtes",
+    "priorite": "P2",
+    "limites": "Arts appliqués, dessin et productions pratiques ; pas de réponse unique. Fichiers et bibliographies par spécialité à ventiler ; niveau d’entrée non uniforme.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "ensatt-ecriture",
+    "nom": "ENSATT — Écriture dramatique",
+    "famille": "spectacle_vivant",
+    "niveau_acces": "niveau supérieur variable selon cursus ; conditions annuelles à vérifier",
+    "source_officielle": "https://www.ensatt.fr/concours/annales-et-bibliographie/",
+    "annales_url": "https://www.ensatt.fr/concours/annales-et-bibliographie/",
+    "annees_confirmees": [
+      2024,
+      2026
+    ],
+    "existe_registre": false,
+    "statut": "annales_publiques_mixtes",
+    "priorite": "P2",
+    "limites": "Années 2024 et 2026 indiquées, pas 2025 ; ne pas supposer une ouverture annuelle. Fichiers et bibliographies par spécialité à ventiler ; niveau d’entrée non uniforme.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "inp-restaurateurs",
+    "nom": "INP — concours de restaurateur du patrimoine",
+    "famille": "arts_patrimoine",
+    "niveau_acces": "bac ou équivalent",
+    "source_officielle": "https://exposition.inp.fr/admission-en-1ere-annee",
+    "annales_url": "https://mediatheque-numerique.inp.fr/mediatheque/folder/326/folder/concours-restaurateurs-patrimoine-530/folder/documentation-institutionnelle-579",
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "annales_a_documenter",
+    "priorite": "P1",
+    "limites": "Médiathèque et rapport 2025 repérés, sujets année par année non confirmés. Écrits scientifiques/culturels et exercices pratiques à distinguer. Concours conservateurs du patrimoine traité en fonction publique.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "ensci-design",
+    "nom": "ENSCI–Les Ateliers — design industriel et textile",
+    "famille": "arts_design",
+    "niveau_acces": "bac et admissions supérieures selon catégorie",
+    "source_officielle": "https://www.ensci.com/ecole/admissions/faq",
+    "annales_url": "https://www.ensci.com/ecole/admissions/sujets-des-epreuves-sur-un-week-end",
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "epreuves_pratiques",
+    "priorite": "P2",
+    "limites": "Sujets de création sur un week-end publics ; années des documents non vérifiées dans ce passage. Distinguer les deux cursus et les catégories d’accès, pas de solution artistique unique.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "beaux-arts-paris",
+    "nom": "Beaux-Arts de Paris — entrée en première année",
+    "famille": "arts_design",
+    "niveau_acces": "bac ou équivalent selon règlement",
+    "source_officielle": "https://ftp.beauxartsparis.fr/fr/admission/entree-premiere-annee",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "epreuves_pratiques",
+    "priorite": "P2",
+    "limites": "Sélection artistique, dossier et épreuves propres ; archive publique de sujets 2015–2026 non confirmée. Anciennes brochures ne suffisent pas à fixer les modalités 2026.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "ensp-arles",
+    "nom": "ENSP Arles — concours photographie",
+    "famille": "arts_design",
+    "niveau_acces": "études supérieures préalables selon règlement annuel",
+    "source_officielle": "https://ensp-arles.com/les-formations/le-master/",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "epreuves_pratiques",
+    "priorite": "P2",
+    "limites": "Concours de photographie et candidature en ligne ; annales écrites publiques non vérifiées. Niveau exact et modalités à contrôler par session.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "art-national-bourges",
+    "nom": "ENSA Bourges — réseau national DNA/DNSEP",
+    "famille": "arts_design",
+    "niveau_acces": "bac en première année ; admissions supérieures propres",
+    "source_officielle": "https://www.culture.gouv.fr/thematiques/arts-plastiques/enseignement-superieur-ecoles-d-art/ecoles-nationales",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "univers_a_deployer",
+    "priorite": "P3",
+    "limites": "École identifiée dans la liste ministérielle. Modalités, épreuves de création/culture et archives 2015–2026 à vérifier sur le site de l’établissement ; aucun sujet attribué ici.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "art-national-cergy",
+    "nom": "ENSAPC Cergy — réseau national DNA/DNSEP",
+    "famille": "arts_design",
+    "niveau_acces": "bac en première année ; admissions supérieures propres",
+    "source_officielle": "https://www.culture.gouv.fr/thematiques/arts-plastiques/enseignement-superieur-ecoles-d-art/ecoles-nationales",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "univers_a_deployer",
+    "priorite": "P3",
+    "limites": "École identifiée dans la liste ministérielle. Modalités, épreuves de création/culture et archives 2015–2026 à vérifier sur le site de l’établissement ; aucun sujet attribué ici.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "art-national-dijon",
+    "nom": "ENSA Dijon — réseau national DNA/DNSEP",
+    "famille": "arts_design",
+    "niveau_acces": "bac en première année ; admissions supérieures propres",
+    "source_officielle": "https://www.culture.gouv.fr/thematiques/arts-plastiques/enseignement-superieur-ecoles-d-art/ecoles-nationales",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "univers_a_deployer",
+    "priorite": "P3",
+    "limites": "École identifiée dans la liste ministérielle. Modalités, épreuves de création/culture et archives 2015–2026 à vérifier sur le site de l’établissement ; aucun sujet attribué ici.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "art-national-limoges",
+    "nom": "ENSAD Limoges — réseau national DNA/DNSEP",
+    "famille": "arts_design",
+    "niveau_acces": "bac en première année ; admissions supérieures propres",
+    "source_officielle": "https://www.culture.gouv.fr/thematiques/arts-plastiques/enseignement-superieur-ecoles-d-art/ecoles-nationales",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "univers_a_deployer",
+    "priorite": "P3",
+    "limites": "École identifiée dans la liste ministérielle. Modalités, épreuves de création/culture et archives 2015–2026 à vérifier sur le site de l’établissement ; aucun sujet attribué ici.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "art-national-nancy",
+    "nom": "ENSA Nancy — réseau national DNA/DNSEP",
+    "famille": "arts_design",
+    "niveau_acces": "bac en première année ; admissions supérieures propres",
+    "source_officielle": "https://www.culture.gouv.fr/thematiques/arts-plastiques/enseignement-superieur-ecoles-d-art/ecoles-nationales",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "univers_a_deployer",
+    "priorite": "P3",
+    "limites": "École identifiée dans la liste ministérielle. Modalités, épreuves de création/culture et archives 2015–2026 à vérifier sur le site de l’établissement ; aucun sujet attribué ici.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "art-national-nice",
+    "nom": "Villa Arson Nice — réseau national DNA/DNSEP",
+    "famille": "arts_design",
+    "niveau_acces": "bac en première année ; admissions supérieures propres",
+    "source_officielle": "https://www.culture.gouv.fr/thematiques/arts-plastiques/enseignement-superieur-ecoles-d-art/ecoles-nationales",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "univers_a_deployer",
+    "priorite": "P3",
+    "limites": "École identifiée dans la liste ministérielle. Modalités, épreuves de création/culture et archives 2015–2026 à vérifier sur le site de l’établissement ; aucun sujet attribué ici.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "fresnoy",
+    "nom": "Le Fresnoy — Studio national des arts contemporains",
+    "famille": "arts_design",
+    "niveau_acces": "admission supérieure / expérience selon règlement",
+    "source_officielle": "https://www.culture.gouv.fr/thematiques/arts-plastiques/enseignement-superieur-ecoles-d-art/ecoles-nationales",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "univers_a_deployer",
+    "priorite": "P3",
+    "limites": "École identifiée par le ministère ; dossier, conditions de diplôme et éventuelles épreuves à documenter. Pas d’annales annuelles vérifiées.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "arts-territoriaux",
+    "nom": "Écoles supérieures d’art territoriales — DNA/DNSEP",
+    "famille": "arts_design",
+    "niveau_acces": "bac ou équivalence ; admissions en cours de cursus",
+    "source_officielle": "https://www.culture.gouv.fr/thematiques/arts-plastiques/enseignement-superieur-ecoles-d-art/ecoles-territoriales",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "univers_a_deployer",
+    "priorite": "P3",
+    "limites": "Liste officielle à décliner établissement par établissement, y compris outre-mer ; concours propres, dossier, pratique et entretien. Ce regroupement ne vaut pas inventaire exhaustif des concours.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "dnmade",
+    "nom": "DN MADE — admissions design et métiers d’art",
+    "famille": "arts_design",
+    "niveau_acces": "bac ou équivalent",
+    "source_officielle": "https://avenirs.onisep.fr/formation/apres-le-bac-les-etudes-superieures/les-principales-filieres-d-etudes-superieures/le-dn-made",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "selection_dossier_oral",
+    "priorite": "P3",
+    "limites": "Parcoursup, dossier et éventuelles productions artistiques. Pas de concours écrit national commun ; distinguer diplôme et admission, et documenter la transition depuis les anciennes formations.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "design-prive",
+    "nom": "Écoles de design privées et formations artistiques hors réseau Culture",
+    "famille": "arts_design",
+    "niveau_acces": "bac ou admission supérieure selon école",
+    "source_officielle": "https://www.lecolededesign.com/fr/formations/admissions",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "univers_a_deployer",
+    "priorite": "P3",
+    "limites": "Exemple officiel : École de design Nantes Atlantique. Cette porte d’entrée ne constitue pas une liste exhaustive des écoles privées ; RNCP/visa et protocole de chaque formation à vérifier.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "ens-design",
+    "nom": "ENS Paris-Saclay — concours Design pré-master",
+    "famille": "arts_design",
+    "niveau_acces": "bac+2 / CPGE arts et design selon règlement",
+    "source_officielle": "https://ens-paris-saclay.fr/admission/concours/concours-pre-master/annales-concours-pre-master",
+    "annales_url": "https://ens-paris-saclay.fr/admission/concours/concours-pre-master/annales-concours-pre-master",
+    "annees_confirmees": [
+      2024,
+      2025,
+      2026
+    ],
+    "existe_registre": false,
+    "statut": "annales_publiques",
+    "priorite": "P1",
+    "limites": "Épreuves de design et histoire de l’art repérées ; ventiler les matières et vérifier le filtrage par année. Ne pas confondre avec les épreuves scientifiques ENS déjà au registre ; dédupliquer avec l’inventaire lettres.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "ensa-architecture",
+    "nom": "ENSA / ENSAP — admissions architecture",
+    "famille": "architecture_paysage",
+    "niveau_acces": "bac puis admissions en cours de cursus",
+    "source_officielle": "https://www.culture.gouv.fr/thematiques/architecture/formations-recherche-et-metiers/les-formations-d-architecte-et-de-paysagiste",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "selection_dossier_oral",
+    "priorite": "P3",
+    "limites": "Réseau ministériel à décliner par école ; première année généralement dossier et entretien. Pas de concours national écrit commun confirmé ; distinguer admissions et examen du diplôme.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "insa-strasbourg-architecture",
+    "nom": "INSA Strasbourg — concours d’entrée en architecture",
+    "famille": "architecture_paysage",
+    "niveau_acces": "bac+1 minimum selon règlement",
+    "source_officielle": "https://www.insa-strasbourg.fr/fr/niveau-bac-1-concours/",
+    "annales_url": "https://www.insa-strasbourg.fr/wp-content/uploads/Sujets-architecture-2025.pdf",
+    "annees_confirmees": [
+      2025
+    ],
+    "existe_registre": false,
+    "statut": "annales_publiques",
+    "priorite": "P1",
+    "limites": "Sujet officiel 2025 indexé. Page d’admission renvoie 429 lors de consultation ; pas de répétition massive. Notice 2026 trouvée, pas de sujet 2026 confirmé ; statut des différentes épreuves et centres à vérifier.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "esa-architecture-paris",
+    "nom": "École spéciale d’architecture Paris",
+    "famille": "architecture_paysage",
+    "niveau_acces": "bac et voies supérieures propres",
+    "source_officielle": "https://www.culture.gouv.fr/thematiques/architecture/formations-recherche-et-metiers/les-formations-d-architecte-et-de-paysagiste",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "a_documenter",
+    "priorite": "P2",
+    "limites": "École privée reconnue identifiée par le ministère, distincte des ENSA et de l’ESA santé. Admission, productions et annales à vérifier sur sa propre documentation.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "dep-paysagiste",
+    "nom": "Diplôme d’État de paysagiste — concours commun",
+    "famille": "architecture_paysage",
+    "niveau_acces": "bac+2 / 120 ECTS ; voie interne et admission sur titre distinctes",
+    "source_officielle": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053051024",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "epreuves_pratiques_a_documenter",
+    "priorite": "P2",
+    "limites": "Ouverture 2026 confirmée pour Versailles, Bordeaux, Lille et INSA Centre-Val de Loire. Notices 2025/2026 repérées mais aucun sujet d’annales confirmé ; ne pas compter un arrêté comme annale.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://www.ecole-paysage.fr/sites/default/files/media/downloads/reglement-du-concours-externe-2025_1.pdf",
+        "controle": "Règlement 2025, non assimilé à un sujet."
+      },
+      {
+        "url": "https://www.bordeaux.archi.fr/wp-content/uploads/2025/12/reglement-du-concours-externe-2026.pdf",
+        "controle": "Règlement 2026."
+      }
+    ]
+  },
+  {
+    "id": "cnsmd-paris-instruments",
+    "nom": "CNSMD Paris — Disciplines instrumentales, épreuves communes",
+    "famille": "musique",
+    "niveau_acces": "cursus supérieur musical ; prérequis variables, bac pas universellement exigé",
+    "source_officielle": "https://www.conservatoiredeparis.fr/fr/formations/les-annales",
+    "annales_url": "https://www.conservatoiredeparis.fr/fr/formations/les-annales",
+    "annees_confirmees": [
+      2025,
+      2026
+    ],
+    "existe_registre": false,
+    "statut": "annales_publiques_mixtes",
+    "priorite": "P2",
+    "limites": "Programmes/épreuves communes indexés 2025 et 2026 ; auditions instrumentales propres à distinguer. Ne pas confondre épreuve écrite, programme d’audition et morceau imposé.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "cnsmd-paris-chant",
+    "nom": "CNSMD Paris — Chant premier et deuxième cycles",
+    "famille": "musique",
+    "niveau_acces": "cursus supérieur musical ; prérequis variables, bac pas universellement exigé",
+    "source_officielle": "https://www.conservatoiredeparis.fr/fr/formations/les-annales",
+    "annales_url": "https://www.conservatoiredeparis.fr/fr/formations/les-annales",
+    "annees_confirmees": [
+      2023,
+      2024,
+      2026
+    ],
+    "existe_registre": false,
+    "statut": "annales_publiques_mixtes",
+    "priorite": "P2",
+    "limites": "Annales étiquetées 2023, 2024 et 2026 ; ne pas interpoler 2025. Ne pas confondre épreuve écrite, programme d’audition et morceau imposé.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "cnsmd-paris-formation-musicale",
+    "nom": "CNSMD Paris — Cycle supérieur de formation musicale",
+    "famille": "musique",
+    "niveau_acces": "cursus supérieur musical ; prérequis variables, bac pas universellement exigé",
+    "source_officielle": "https://www.conservatoiredeparis.fr/fr/formations/les-annales",
+    "annales_url": "https://www.conservatoiredeparis.fr/fr/formations/les-annales",
+    "annees_confirmees": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "existe_registre": false,
+    "statut": "annales_publiques_mixtes",
+    "priorite": "P2",
+    "limites": "Documents annuels 2022–2026 indexés. Ne pas confondre épreuve écrite, programme d’audition et morceau imposé.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "cnsmd-paris-ecriture-composition-direction",
+    "nom": "CNSMD Paris — Écriture, composition et direction",
+    "famille": "musique",
+    "niveau_acces": "cursus supérieur musical ; prérequis variables, bac pas universellement exigé",
+    "source_officielle": "https://www.conservatoiredeparis.fr/fr/formations/les-annales",
+    "annales_url": "https://www.conservatoiredeparis.fr/fr/formations/les-annales",
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "annales_publiques_mixtes",
+    "priorite": "P2",
+    "limites": "Archives PDF pluriannuelles signalées avec une date de début ; sessions exactes non dépliées, donc aucune série annuelle interpolée. Ne pas confondre épreuve écrite, programme d’audition et morceau imposé.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "cnsmd-paris-son-image",
+    "nom": "CNSMD Paris — Formation supérieure aux métiers du son et de l’image",
+    "famille": "musique",
+    "niveau_acces": "cursus supérieur musical ; prérequis variables, bac pas universellement exigé",
+    "source_officielle": "https://www.conservatoiredeparis.fr/fr/formations/les-annales",
+    "annales_url": "https://www.conservatoiredeparis.fr/fr/formations/les-annales",
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "annales_publiques_mixtes",
+    "priorite": "P2",
+    "limites": "Archives étiquetées par années scolaires 2018–2019 à 2025–2026 ; aucun renommage arbitraire en année de session. Ne pas confondre épreuve écrite, programme d’audition et morceau imposé.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "cnsmd-paris-musicologie-analyse",
+    "nom": "CNSMD Paris — Musicologie et analyse",
+    "famille": "musique",
+    "niveau_acces": "cursus supérieur musical ; prérequis variables, bac pas universellement exigé",
+    "source_officielle": "https://www.conservatoiredeparis.fr/fr/formations/les-annales",
+    "annales_url": "https://www.conservatoiredeparis.fr/fr/formations/les-annales",
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "annales_publiques_mixtes",
+    "priorite": "P2",
+    "limites": "Plusieurs fichiers portent des années scolaires ; ventilation par épreuve et session non effectuée. Ne pas confondre épreuve écrite, programme d’audition et morceau imposé.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "cnsmd-paris-diplome-etat",
+    "nom": "CNSMD Paris — Admission cursus DE professeur de musique",
+    "famille": "musique",
+    "niveau_acces": "bac et cursus musical préalable selon notice",
+    "source_officielle": "https://www.conservatoiredeparis.fr/fr/formations/les-annales",
+    "annales_url": "https://www.conservatoiredeparis.fr/fr/formations/les-annales",
+    "annees_confirmees": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "existe_registre": false,
+    "statut": "annales_publiques_mixtes",
+    "priorite": "P2",
+    "limites": "Commentaires de textes 2021–2026 indexés ; en 2026, bac et inscription dans un cursus musical du Conservatoire requis. Ne pas confondre épreuve écrite, programme d’audition et morceau imposé.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "cnsmd-paris-certificat-aptitude",
+    "nom": "CNSMD Paris — Admission formations CA professeur de musique",
+    "famille": "musique",
+    "niveau_acces": "cursus supérieur musical ; prérequis variables, bac pas universellement exigé",
+    "source_officielle": "https://www.conservatoiredeparis.fr/fr/formations/les-annales",
+    "annales_url": "https://www.conservatoiredeparis.fr/fr/formations/les-annales",
+    "annees_confirmees": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "existe_registre": false,
+    "statut": "annales_publiques_mixtes",
+    "priorite": "P2",
+    "limites": "Commentaires de textes/écoute 2019–2026 indexés selon spécialité ; pas un concours de recrutement dans la fonction publique. Ne pas confondre épreuve écrite, programme d’audition et morceau imposé.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "cnsmd-paris-jazz",
+    "nom": "CNSMD Paris — Jazz et musiques improvisées",
+    "famille": "musique",
+    "niveau_acces": "cursus supérieur musical ; prérequis variables, bac pas universellement exigé",
+    "source_officielle": "https://www.conservatoiredeparis.fr/fr/formations/les-annales",
+    "annales_url": "https://www.conservatoiredeparis.fr/fr/formations/les-annales",
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "annales_publiques_mixtes",
+    "priorite": "P2",
+    "limites": "Index : épreuves des premier et deuxième cycles pour 2022–2023 et 2023–2024 ; libellés scolaires conservés sans attribution arbitraire à une année civile de session. Auditions et écrits à distinguer.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "spectacle-reseau",
+    "nom": "Spectacle vivant — autres conservatoires, pôles et écoles supérieures",
+    "famille": "spectacle_vivant",
+    "niveau_acces": "bac / diplôme artistique / expérience selon établissement",
+    "source_officielle": "https://www.culture.gouv.fr/Media/Thematiques/Enseignement-superieur-et-recherche/Enseignement-Sup-Culture/les-metiers-et-les-formations-de-l-enseignement-superieur-culture-2024/les-metiers-et-les-formations-de-l-enseignement-superieur-culture-2024-pour-impression",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "univers_a_deployer",
+    "priorite": "P3",
+    "limites": "Déployer notamment CNSMD Lyon, théâtre, danse, cirque et pôles supérieurs ; auditions et épreuves pratiques fréquentes. Les 91 établissements de la carte Culture ne correspondent pas à 91 concours annuels identiques.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "journalisme-celsa",
+    "nom": "CELSA Sorbonne Université — cursus journalisme",
+    "famille": "journalisme",
+    "niveau_acces": "bac+3",
+    "source_officielle": "https://www.celsa.fr/nos-formations/master-journalisme/",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "selection_dossier_oral",
+    "priorite": "P3",
+    "limites": "Dossier puis oral pour 2026 ; ne pas confondre avec le concours communication du CELSA.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://cpnej.fr/les-cursus-de-journalisme-reconnus-par-le-cpnej/",
+        "controle": "Présence dans les 16 cursus reconnus en janvier 2026 ; reconnaissance distincte d’une publication de sujets."
+      }
+    ]
+  },
+  {
+    "id": "journalisme-cergy",
+    "nom": "CY Cergy Paris Université — Gennevilliers — cursus journalisme",
+    "famille": "journalisme",
+    "niveau_acces": "bac+3",
+    "source_officielle": "https://cpnej.fr/les-cursus-de-journalisme-reconnus-par-le-cpnej/",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "a_documenter",
+    "priorite": "P3",
+    "limites": "Modalités du master et archives propres à vérifier.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://cpnej.fr/les-cursus-de-journalisme-reconnus-par-le-cpnej/",
+        "controle": "Présence dans les 16 cursus reconnus en janvier 2026 ; reconnaissance distincte d’une publication de sujets."
+      }
+    ]
+  },
+  {
+    "id": "journalisme-cfj",
+    "nom": "CFJ Paris — cursus journalisme",
+    "famille": "journalisme",
+    "niveau_acces": "bac+3 / 180 ECTS",
+    "source_officielle": "https://cfjparis.com/admission/concours/dossier-admissibilite/",
+    "annales_url": "https://cfjparis.com/wp-content/uploads/2026/02/Epreuves-dadmissibilite-du-CFJ-Annales-2020-2021-2022-2023-2024-Google-Docs.pdf",
+    "annees_confirmees": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "existe_registre": false,
+    "statut": "annales_publiques",
+    "priorite": "P1",
+    "limites": "Dossiers d’admissibilité et productions ; format à distinguer d’un écrit classique en temps limité.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://cpnej.fr/les-cursus-de-journalisme-reconnus-par-le-cpnej/",
+        "controle": "Présence dans les 16 cursus reconnus en janvier 2026 ; reconnaissance distincte d’une publication de sujets."
+      }
+    ]
+  },
+  {
+    "id": "journalisme-cuej",
+    "nom": "CUEJ Strasbourg — cursus journalisme",
+    "famille": "journalisme",
+    "niveau_acces": "bac+3",
+    "source_officielle": "https://cuej.unistra.fr/formation/modalites-du-concours",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "epreuves_ecrites_a_documenter",
+    "priorite": "P2",
+    "limites": "En 2026 : épreuve en ligne, dossier puis oral ; aucune banque de sujets réels vérifiée ici.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://cpnej.fr/les-cursus-de-journalisme-reconnus-par-le-cpnej/",
+        "controle": "Présence dans les 16 cursus reconnus en janvier 2026 ; reconnaissance distincte d’une publication de sujets."
+      }
+    ]
+  },
+  {
+    "id": "journalisme-cannes",
+    "nom": "École de journalisme de Cannes — IUT Nice Côte d’Azur — cursus journalisme",
+    "famille": "journalisme",
+    "niveau_acces": "bac",
+    "source_officielle": "https://cpnej.fr/les-cursus-de-journalisme-reconnus-par-le-cpnej/",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "a_documenter",
+    "priorite": "P3",
+    "limites": "BUT postbac ; vérifier modalités Parcoursup et éventuelles épreuves propres selon année.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://cpnej.fr/les-cursus-de-journalisme-reconnus-par-le-cpnej/",
+        "controle": "Présence dans les 16 cursus reconnus en janvier 2026 ; reconnaissance distincte d’une publication de sujets."
+      }
+    ]
+  },
+  {
+    "id": "journalisme-ejcam",
+    "nom": "EJCAM Aix-Marseille — cursus journalisme",
+    "famille": "journalisme",
+    "niveau_acces": "bac+3",
+    "source_officielle": "https://ejcam.univ-amu.fr/fr/candidature-inscription/candidater-master-journalisme",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "a_documenter",
+    "priorite": "P3",
+    "limites": "Master sur sélection ; archive de sujets non confirmée.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://cpnej.fr/les-cursus-de-journalisme-reconnus-par-le-cpnej/",
+        "controle": "Présence dans les 16 cursus reconnus en janvier 2026 ; reconnaissance distincte d’une publication de sujets."
+      }
+    ]
+  },
+  {
+    "id": "journalisme-ejdg",
+    "nom": "EJDG Grenoble — cursus journalisme",
+    "famille": "journalisme",
+    "niveau_acces": "bac+3",
+    "source_officielle": "https://cpnej.fr/les-cursus-de-journalisme-reconnus-par-le-cpnej/",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "a_documenter",
+    "priorite": "P3",
+    "limites": "Cursus reconnu ; conditions et archives officielles à documenter.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://cpnej.fr/les-cursus-de-journalisme-reconnus-par-le-cpnej/",
+        "controle": "Présence dans les 16 cursus reconnus en janvier 2026 ; reconnaissance distincte d’une publication de sujets."
+      }
+    ]
+  },
+  {
+    "id": "journalisme-ejt",
+    "nom": "EJT Toulouse — cursus journalisme",
+    "famille": "journalisme",
+    "niveau_acces": "bac+2 selon Onisep ; dérogations à vérifier",
+    "source_officielle": "https://cpnej.fr/les-cursus-de-journalisme-reconnus-par-le-cpnej/",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "a_documenter",
+    "priorite": "P3",
+    "limites": "Cursus reconnu ; épreuves et archives par session à documenter.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://cpnej.fr/les-cursus-de-journalisme-reconnus-par-le-cpnej/",
+        "controle": "Présence dans les 16 cursus reconnus en janvier 2026 ; reconnaissance distincte d’une publication de sujets."
+      }
+    ]
+  },
+  {
+    "id": "journalisme-epjt",
+    "nom": "EPJT Tours — cursus journalisme",
+    "famille": "journalisme",
+    "niveau_acces": "bac+3",
+    "source_officielle": "https://cpnej.fr/les-cursus-de-journalisme-reconnus-par-le-cpnej/",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "a_documenter",
+    "priorite": "P3",
+    "limites": "Cursus reconnu ; modalités actuelles et anciennes voies à distinguer.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://cpnej.fr/les-cursus-de-journalisme-reconnus-par-le-cpnej/",
+        "controle": "Présence dans les 16 cursus reconnus en janvier 2026 ; reconnaissance distincte d’une publication de sujets."
+      }
+    ]
+  },
+  {
+    "id": "journalisme-esj-lille",
+    "nom": "ESJ Lille — cursus journalisme",
+    "famille": "journalisme",
+    "niveau_acces": "bac+3",
+    "source_officielle": "https://esj-lille.fr/2025/12/04/evolution-concours-esj-lille/",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "epreuves_ecrites_a_documenter",
+    "priorite": "P2",
+    "limites": "Réforme 2026 : retour d’écrits puis oraux en présentiel ; pas de série d’annales vérifiée dans ce passage.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://cpnej.fr/les-cursus-de-journalisme-reconnus-par-le-cpnej/",
+        "controle": "Présence dans les 16 cursus reconnus en janvier 2026 ; reconnaissance distincte d’une publication de sujets."
+      }
+    ]
+  },
+  {
+    "id": "journalisme-ifp",
+    "nom": "IFP Paris-Panthéon-Assas — cursus journalisme",
+    "famille": "journalisme",
+    "niveau_acces": "bac+3",
+    "source_officielle": "https://cpnej.fr/les-cursus-de-journalisme-reconnus-par-le-cpnej/",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "a_documenter",
+    "priorite": "P3",
+    "limites": "Cursus reconnu ; protocoles et archives à vérifier sur la documentation de l’université.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://cpnej.fr/les-cursus-de-journalisme-reconnus-par-le-cpnej/",
+        "controle": "Présence dans les 16 cursus reconnus en janvier 2026 ; reconnaissance distincte d’une publication de sujets."
+      }
+    ]
+  },
+  {
+    "id": "journalisme-ijba",
+    "nom": "IJBA Bordeaux — cursus journalisme",
+    "famille": "journalisme",
+    "niveau_acces": "bac+3",
+    "source_officielle": "https://www.ijba.u-bordeaux-montaigne.fr/le-concours/",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "annales_commerciales_a_distinguer",
+    "priorite": "P2",
+    "limites": "Candidature puis sélection ; page candidats renvoie aux annales payantes des anciens élèves, non assimilées à une archive officielle ouverte.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://cpnej.fr/les-cursus-de-journalisme-reconnus-par-le-cpnej/",
+        "controle": "Présence dans les 16 cursus reconnus en janvier 2026 ; reconnaissance distincte d’une publication de sujets."
+      }
+    ]
+  },
+  {
+    "id": "journalisme-ipj",
+    "nom": "IPJ Paris Dauphine–PSL — cursus journalisme",
+    "famille": "journalisme",
+    "niveau_acces": "bac+3",
+    "source_officielle": "https://ipj.eu/concours/",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "a_documenter",
+    "priorite": "P2",
+    "limites": "Guide 2026 officiel repéré ; aucune banque publique de sujets réels confirmée.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://cpnej.fr/les-cursus-de-journalisme-reconnus-par-le-cpnej/",
+        "controle": "Présence dans les 16 cursus reconnus en janvier 2026 ; reconnaissance distincte d’une publication de sujets."
+      }
+    ]
+  },
+  {
+    "id": "journalisme-lannion",
+    "nom": "IUT Lannion — cursus journalisme",
+    "famille": "journalisme",
+    "niveau_acces": "bac",
+    "source_officielle": "https://cpnej.fr/les-cursus-de-journalisme-reconnus-par-le-cpnej/",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "a_documenter",
+    "priorite": "P3",
+    "limites": "BUT postbac ; distinguer anciens DUT et procédures 2015–2026.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://cpnej.fr/les-cursus-de-journalisme-reconnus-par-le-cpnej/",
+        "controle": "Présence dans les 16 cursus reconnus en janvier 2026 ; reconnaissance distincte d’une publication de sujets."
+      }
+    ]
+  },
+  {
+    "id": "journalisme-sciences-po",
+    "nom": "École de journalisme de Sciences Po Paris — cursus journalisme",
+    "famille": "journalisme",
+    "niveau_acces": "bac+3",
+    "source_officielle": "https://cpnej.fr/les-cursus-de-journalisme-reconnus-par-le-cpnej/",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "a_documenter",
+    "priorite": "P3",
+    "limites": "Master ; modalités dossier/oral et diplômes conjoints à vérifier, pas le concours commun IEP.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://cpnej.fr/les-cursus-de-journalisme-reconnus-par-le-cpnej/",
+        "controle": "Présence dans les 16 cursus reconnus en janvier 2026 ; reconnaissance distincte d’une publication de sujets."
+      }
+    ]
+  },
+  {
+    "id": "journalisme-lorraine",
+    "nom": "Université de Lorraine — Metz — cursus journalisme",
+    "famille": "journalisme",
+    "niveau_acces": "bac+3",
+    "source_officielle": "https://cpnej.fr/les-cursus-de-journalisme-reconnus-par-le-cpnej/",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "a_documenter",
+    "priorite": "P3",
+    "limites": "Cursus reconnu en 2026 ; ne pas rétroprojeter cette reconnaissance sur 2015.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://cpnej.fr/les-cursus-de-journalisme-reconnus-par-le-cpnej/",
+        "controle": "Présence dans les 16 cursus reconnus en janvier 2026 ; reconnaissance distincte d’une publication de sujets."
+      }
+    ]
+  },
+  {
+    "id": "journalisme-hors-cpnej",
+    "nom": "Écoles et cursus de journalisme hors liste CPNEJ",
+    "famille": "journalisme",
+    "niveau_acces": "bac et admissions supérieures selon cursus",
+    "source_officielle": "https://www.onisep.fr/formation/les-principaux-domaines-de-formation/les-ecoles-de-journalisme",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "univers_a_deployer",
+    "priorite": "P3",
+    "limites": "Le répertoire CPNEJ n’épuise pas les formations ni les voies d’exercice. Recenser les autres écoles à partir des établissements Onisep ; reconnaissance, coûts et archives à examiner séparément.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "sport-animation",
+    "nom": "Diplômes d’État sport et animation — BPJEPS, DEJEPS, DESJEPS",
+    "famille": "sport_animation",
+    "niveau_acces": "prérequis techniques / professionnels ; bac non universellement exigé",
+    "source_officielle": "https://www.onisep.fr/formation/les-principaux-domaines-de-formation/les-formations-en-sport/je-choisis-un-diplome-professionnel-du-sport/les-diplomes-d-etat-du-sport",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "frontiere_bac_a_arbitrer",
+    "priorite": "P3",
+    "limites": "Sélections locales techniques, orales et parfois écrites. Conserver comme frontière de périmètre, sans présenter ces diplômes comme exigeant tous le bac ; aucune annale officielle vérifiée.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "tests-langues-proprietaires",
+    "nom": "TOEIC / TOEFL et tests propriétaires utilisés dans les admissions",
+    "famille": "tests_transversaux",
+    "niveau_acces": "selon formation utilisatrice ; pas un concours national français",
+    "source_officielle": "https://www.fr.ets.org/legal/permissions/licensing.html",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "banque_proprietaire_lien_seulement",
+    "priorite": "P3",
+    "limites": "Contenus protégés ; licence et autorisation requises pour reproduction. Exemples de préparation ne sont pas des sessions de concours. Lien vers l’éditeur seulement, aucun contenu injecté ou réhébergé.",
+    "date_verification": "2026-11-17"
+  }
+]

@@ -61,7 +61,8 @@ def test_agregation_complete_et_unique():
 def test_resolution_hors_x_et_sessions():
     for e in banques._epreuves_des_fichiers():
         ce = chemins_epreuve(e.matiere, e.annee, e.concours, e.filiere)
-        assert ce.sujet.as_posix().endswith(f"{e.dossier}/sujet.pdf"), e
+        extension = "txt" if e.sujet_format == "html" else "pdf"
+        assert ce.sujet.as_posix().endswith(f"{e.dossier}/sujet.{extension}"), e
     annees = {int(nom.rsplit("_", 1)[1]) for nom in _MODULES}
     for annee in annees:
         session = epreuves_session(annee)

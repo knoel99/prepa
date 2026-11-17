@@ -11,7 +11,12 @@ _IMG = "https://www.reseau-scpo.fr/IMG/pdf"
 
 EPREUVES = [
     EpreuveExterne(
-        "IEP", "1A", "Questions contemporaines", 2026, "https://www.reseau-scpo.fr/annales-2026"
+        "IEP",
+        "1A",
+        "Questions contemporaines",
+        2026,
+        "https://www.reseau-scpo.fr/annales-2026",
+        sujet_format="html",
     ),
     EpreuveExterne("IEP", "1A", "Histoire", 2026, f"{_IMG}/his_sujet_principal.pdf"),
     EpreuveExterne("IEP", "1A", "Anglais", 2026, f"{_IMG}/ang_sujet_principal_2026.pdf"),

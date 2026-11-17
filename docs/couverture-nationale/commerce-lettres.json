@@ -1,0 +1,903 @@
+[
+  {
+    "id": "bce",
+    "nom": "BCE — écrits économiques/commerciaux et épreuves littéraires",
+    "famille": "commerce",
+    "niveau_acces": "bac+2, CPGE ECG/ECT ; anciennes ECE/ECS ; voies littéraires",
+    "source_officielle": "https://www.concours-bce.com/annales",
+    "annales_url": "https://www.concours-bce.com/annales",
+    "annees_confirmees": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "existe_registre": true,
+    "statut": "liens_officiels_publics",
+    "priorite": "P1",
+    "limites": "LIEN SEULEMENT : aucun PDF ouvert ni téléchargé. Les filtres HTML actuels commencent à 2019. Les effectifs sont des documents, pas des épreuves. 2015–2016 non confirmés ; pistes PDF officielles 2017–2018 seulement indexées. Réforme ECE/ECS→ECG à tracer, sans requalifier les anciens sujets.",
+    "date_verification": "2026-11-17",
+    "annees_registre": [
+      2025,
+      2026
+    ],
+    "fiches_registre": {
+      "2025": 24,
+      "2026": 24
+    },
+    "preuves": [
+      {
+        "annee": 2019,
+        "url": "https://www.concours-bce.com/annales?field_annees%5B%5D=10",
+        "documents": 146,
+        "controle": "HTML filtré lu, lignes de documents présentes"
+      },
+      {
+        "annee": 2020,
+        "url": "https://www.concours-bce.com/annales?field_annees%5B%5D=90",
+        "documents": 160,
+        "controle": "HTML filtré lu, lignes de documents présentes"
+      },
+      {
+        "annee": 2021,
+        "url": "https://www.concours-bce.com/annales?field_annees%5B%5D=92",
+        "documents": 162,
+        "controle": "HTML filtré lu, lignes de documents présentes"
+      },
+      {
+        "annee": 2022,
+        "url": "https://www.concours-bce.com/annales?field_annees%5B%5D=94",
+        "documents": 148,
+        "controle": "HTML filtré lu, lignes de documents présentes"
+      },
+      {
+        "annee": 2023,
+        "url": "https://www.concours-bce.com/annales?field_annees%5B%5D=93",
+        "documents": 149,
+        "controle": "HTML filtré lu, lignes de documents présentes"
+      },
+      {
+        "annee": 2024,
+        "url": "https://www.concours-bce.com/annales?field_annees%5B%5D=95",
+        "documents": 137,
+        "controle": "HTML filtré lu, lignes de documents présentes"
+      },
+      {
+        "annee": 2025,
+        "url": "https://www.concours-bce.com/annales?field_annees%5B%5D=98",
+        "documents": 124,
+        "controle": "HTML filtré lu, lignes de documents présentes"
+      },
+      {
+        "annee": 2026,
+        "url": "https://www.concours-bce.com/annales?field_annees%5B%5D=99",
+        "documents": 119,
+        "controle": "HTML filtré lu, lignes de documents présentes"
+      }
+    ],
+    "pistes_officielles_non_ouvertes": [
+      "https://www.concours-bce.com/sites/default/files/importcsv/266_2017_Sujet.pdf",
+      "https://www.concours-bce.com/sites/default/files/2019-11/275_2018_Rapport_et_corrig%C3%A9.pdf"
+    ]
+  },
+  {
+    "id": "bce_langues",
+    "nom": "BCE — ELVi/IENA, épreuves communes de langues",
+    "famille": "commerce",
+    "niveau_acces": "bac+2 CPGE, plusieurs voies",
+    "source_officielle": "https://www.concours-bce.com/annales",
+    "annales_url": "https://www.concours-bce.com/annales",
+    "annees_confirmees": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "existe_registre": false,
+    "statut": "sous_ensemble_a_cataloguer_sans_doublon",
+    "priorite": "P1",
+    "limites": "Ce ne sont pas deux nouvelles banques de concours. Portail BCE commun, plusieurs langues/niveaux et rapports distincts ; le registre BCE actuel omet ces langues. Ne pas identifier automatiquement les langues propres ECRICOME à ELVi.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://www.concours-bce.com/annales",
+        "constat": "Lignes 2026 Allemand/Italien/Espagnol/Anglais LVA/LVB et lignes filtrées 2019–2025 observées ; filtres épreuve/langue à affiner."
+      }
+    ]
+  },
+  {
+    "id": "ecricome_prepa",
+    "nom": "ECRICOME PRÉPAS ECG/ECT — anciennes ECS/ECE",
+    "famille": "commerce",
+    "niveau_acces": "bac+2 CPGE",
+    "source_officielle": "https://www.ecricome.org/ecricome-prepa-hggmc/",
+    "annales_url": "https://www.ecricome.org/ecricome-prepa-hggmc/",
+    "annees_confirmees": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "existe_registre": true,
+    "statut": "liens_officiels_publics",
+    "priorite": "P1",
+    "limites": "LIEN SEULEMENT : aucun PDF ouvert ni téléchargé. Page HGGMC comportant sujets et annales 2019–2026. PDF composite sujet/corrigé/barème/rapport : ne pas confondre ces rôles. 2015–2018 non confirmés en HTML actuel ; pistes officielles indexées 2016/2018. Couverture langue séparée à établir.",
+    "date_verification": "2026-11-17",
+    "annees_registre": [
+      2025,
+      2026
+    ],
+    "fiches_registre": {
+      "2025": 9,
+      "2026": 9
+    },
+    "preuves": [
+      {
+        "url": "https://www.ecricome.org/ecricome-prepa-hggmc/",
+        "constat": "Liens annuels SUJET et ANNALES HGGMC de 2019 à 2026 relevés dans le HTML."
+      },
+      {
+        "url": "https://www.ecricome.org/ecricome-prepa-langues-vivantes/",
+        "constat": "Page officielle langues écrites et orales ; ressources supplémentaires hors neuf épreuves actuellement enregistrées."
+      }
+    ],
+    "pistes_officielles_non_ouvertes": [
+      "https://www.ecricome.org/wp-content/uploads/2021/01/ANNALE-HGGMC-PRE%CC%81PA-2016.pdf",
+      "https://www.ecricome.org/wp-content/uploads/2021/01/ANNALE-MANAGEMENT-ET-GESTION-PRE%CC%81PA-2018.pdf"
+    ]
+  },
+  {
+    "id": "ecricome_litteraires",
+    "nom": "ECRICOME PRÉPAS LITTÉRAIRES",
+    "famille": "commerce",
+    "niveau_acces": "bac+2 CPGE A/L ou B/L",
+    "source_officielle": "https://www.ecricome.org/concours-khagne-prepa-litteraires-esc/",
+    "annales_url": "https://www.ecricome.org/se-preparer-au-concours-ecricome-prepa-litteraires",
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "mutualisation_bel_blses_a_verifier",
+    "priorite": "P2",
+    "limites": "Voie de recrutement à distinguer des sujets BEL/BLSES déjà passés : ne pas créer une deuxième copie du même écrit. Pages de navigation officielles observées ; série annuelle des épreuves effectivement spécifiques non relevée. URL exactes relevées dans la navigation HTML officielle ; série documentaire annuelle à vérifier avant insertion.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://www.ecricome.org/ecricome-prepa-hggmc/",
+        "constat": "Navigation officielle vers le concours littéraire et sa préparation ; aucune annale littéraire spécifique datée certifiée ici."
+      }
+    ]
+  },
+  {
+    "id": "ecricome_tremplin",
+    "nom": "ECRICOME TREMPLIN BAC+2 et BAC+3",
+    "famille": "commerce",
+    "niveau_acces": "bac+2 ou bac+3/4 selon voie",
+    "source_officielle": "https://www.ecricome.org/concours-ecole-de-commerce-bac-2-tremplin-bac-2/",
+    "annales_url": "https://www.ecricome.org/se-preparer-au-concours-ecricome-tremplin-bac2-accueil/",
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "dossier_tests_partages_oral",
+    "priorite": "P2",
+    "limites": "LIEN SEULEMENT. Tests TAGE 2/TAGE MAGE et anglais distincts de la banque. Ressources actuelles sous espace candidat. Ancienne page indexée évoquant anglais 2016–2019 : pas une série publique confirmée dans le HTML actuel. Aucune année historique inventée.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://www.ecricome.org/faq-ecricome-tremplin-bac2/",
+        "constat": "Renvoi sessions TAGE 2/TOEIC."
+      },
+      {
+        "url": "https://www.ecricome.org/faq-ecricome-tremplin-bac3/",
+        "constat": "Renvoi TAGE MAGE ; oraux et dossier à distinguer du test."
+      }
+    ]
+  },
+  {
+    "id": "ecricome_bachelor",
+    "nom": "ECRICOME BACHELOR",
+    "famille": "commerce",
+    "niveau_acces": "bac et réorientation",
+    "source_officielle": "https://www.ecricome.org/concours-ecricome-bachelor/",
+    "annales_url": "https://www.ecricome.org/se-preparer-au-concours-ecricome-bachelor-accueil/",
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "ressources_compte_oral_pas_serie_annuelle",
+    "priorite": "P3",
+    "limites": "LIEN SEULEMENT. Préparation actuelle : entretien, quiz anglais, ressources via compte. Page déjà actualisée 2027 ; ne pas déduire les modalités de toutes les sessions 2015–2026. Aucun sujet annuel public confirmé.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://www.ecricome.org/se-preparer-au-concours-ecricome-bachelor-accueil/",
+        "constat": "HTML lu : ressources, conseils oraux et ouverture espace candidat, sans série annuelle."
+      }
+    ]
+  },
+  {
+    "id": "ecricome_d1d2_scientifiques",
+    "nom": "ECRICOME — voies D1/D2 et scientifiques",
+    "famille": "commerce",
+    "niveau_acces": "bac+2/CPGE ou diplôme requis selon voie",
+    "source_officielle": "https://www.ecricome.org/ecricome-prepa-hggmc/",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "voie_admission_pas_banque_ecrits_certifiee",
+    "priorite": "P3",
+    "limites": "Navigation officielle vers deux voies supplémentaires ; annales spécifiques non confirmées. Récupération de notes d’autres concours et/ou dossier/tests à qualifier par règlement annuel. Ne pas dupliquer les écrits ENS.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://www.ecricome.org/ecricome-prepa-hggmc/",
+        "constat": "Liens concours et préparation D1/D2 et Scientifiques visibles dans la navigation officielle."
+      }
+    ]
+  },
+  {
+    "id": "sesame",
+    "nom": "Concours SESAME",
+    "famille": "commerce",
+    "niveau_acces": "bac ou équivalent",
+    "source_officielle": "https://www.concours-sesame.net/faq.html",
+    "annales_url": "https://prepa.concours-sesame.net/",
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "annales_sous_compte",
+    "priorite": "P2",
+    "limites": "FAQ officielle : annales des trois dernières sessions sur prepaSESAME, sujets/corrigés et entraînement. Aucun compte créé, pas de contournement ; années exactes de fichiers non constatées, donc liste vide. Ne pas assimiler 4 500 QCM à 4 500 sujets de session.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://www.concours-sesame.net/faq.html",
+        "constat": "Rubriques préparation/annales : trois dernières sessions annoncées, accès plateforme."
+      }
+    ]
+  },
+  {
+    "id": "acces_postbac",
+    "nom": "Concours ACCÈS post-bac",
+    "famille": "commerce",
+    "niveau_acces": "bac et bac+1 en réorientation",
+    "source_officielle": "https://www.concours-acces.com/",
+    "annales_url": "https://www.concours-acces.com/profil-et-admission/postbac/preparer-son-concours-post-bac/",
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "historique_ecrits_a_retrouver",
+    "priorite": "P2",
+    "limites": "L’ancienne page /telecharger-les-annales/ répond 404. La page actuelle annonce dossier+oraux À PARTIR DE 2027 : cela ne supprime pas rétrospectivement les écrits 2015–2026. Brochure officielle 2026 indexée : synthèse, raisonnement/maths, anglais. Aucune série de vrais sujets datés accessible confirmée.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://www.concours-acces.com/profil-et-admission/postbac/preparer-son-concours-post-bac/",
+        "constat": "Changement de sélection explicitement daté 2027."
+      }
+    ]
+  },
+  {
+    "id": "acces_ast",
+    "nom": "ACCÈS admissions parallèles (AST)",
+    "famille": "commerce",
+    "niveau_acces": "bac+2/3/4 selon entrée",
+    "source_officielle": "https://www.concours-acces.com/profil-et-admission/admissions-paralleles/modalites-du-concours/",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "dossier_tests_langue_oraux",
+    "priorite": "P3",
+    "limites": "Page officielle actuelle : dossier commun et oraux propres aux écoles, score externe d’anglais. Pas de sujet commun annuel observé. La page mentionne déjà 2027 ; les règles 2015–2026 restent à dater séparément.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "pass",
+    "nom": "Concours PASS — INSEEC BBA",
+    "famille": "commerce",
+    "niveau_acces": "bac ou équivalent",
+    "source_officielle": "https://www.inseec.com/guides/guide-etudiant/concours-pass-tout-savoir-sur-lepreuve-dadmission-et-ses-enjeux/",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "oral_dossier_2026",
+    "priorite": "P3",
+    "limites": "Source école officielle : PASS 2026 = dossier et entretien de motivation de 30 min. Site historique concours-pass.com non accessible lors du contrôle. Anciennes annales écrites 2015–2019 non retrouvées dans une source officielle consultable ; ne pas déclarer toute la banque disparue.",
+    "date_verification": "2026-11-17",
+    "annees_non_applicables_ecrit": [
+      2026
+    ],
+    "preuves": [
+      {
+        "url": "https://www.inseec.com/guides/guide-etudiant/concours-pass-tout-savoir-sur-lepreuve-dadmission-et-ses-enjeux/",
+        "constat": "Calendrier avril 2026 et oral explicites ; pas de sujet écrit commun 2026 à attendre."
+      }
+    ]
+  },
+  {
+    "id": "passerelle_ast",
+    "nom": "Passerelle — admissions parallèles",
+    "famille": "commerce",
+    "niveau_acces": "bac+2/3, selon voie",
+    "source_officielle": "https://grande-ecole.passerelle-esc.com/",
+    "annales_url": "https://grande-ecole.passerelle-esc.com/faq/",
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "dossier_anglais_oral_pas_annales_libres_confirmees",
+    "priorite": "P2",
+    "limites": "Formats historiques synthèse/options à distinguer du format récent. Site actuel : dossier, entretien et anglais interne ou score externe ; aucun ancien sujet officiel libre 2015–2026 confirmé. Le règlement 2026 est indexé, mais ce n’est pas une annale. Ne pas utiliser les anciens recueils non officiels sans provenance.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://grande-ecole.passerelle-esc.com/deroulement-des-concours/",
+        "constat": "Épreuve anglais remplaçable par score TOEIC/TOEFL/IELTS/Cambridge ; ne pas dupliquer ces tests comme annales Passerelle."
+      }
+    ]
+  },
+  {
+    "id": "atout3_passerelle_bachelor",
+    "nom": "Atout+3 puis Passerelle Bachelor",
+    "famille": "commerce",
+    "niveau_acces": "bac ; Bachelor3 actuel à distinguer du recrutement post-bac historique",
+    "source_officielle": "https://www.imt-bs.eu/wp-content/uploads/2019/07/20190710_CP_Lancement_PBachelor.pdf",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "banque_historique_reconfiguree",
+    "priorite": "P3",
+    "limites": "Communiqué officiel IMT-BS indexé : rapprochement Atout+3/Passerelle pour un nouveau concours Bachelor en 2020. Aucune annale annuelle libre 2015–2026 confirmée. Pas de réactivation artificielle d’Atout+3 comme banque active 2026. Communiqué repéré, non confondu avec un sujet.",
+    "date_verification": "2026-11-17",
+    "annees_non_applicables_sous_ancien_nom": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ]
+  },
+  {
+    "id": "ambitions_plus",
+    "nom": "Ambitions+ (historique)",
+    "famille": "commerce",
+    "niveau_acces": "bac+2/3 selon anciens recrutements",
+    "source_officielle": null,
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "non_confirme_source_officielle_actuelle",
+    "priorite": "P3",
+    "limites": "Recherche ciblée sans archive officielle libre retrouvée. Des sources secondaires annoncent une cessation en 2025, mais aucune preuve primaire de cette cessation n’a été retenue ici. Ne pas inscrire comme concours actif 2026 ; ne pas inventer une série 2015–2024. Suivi des admissions propres aux écoles nécessaire.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "sim",
+    "nom": "Score IAE-Message (SIM)",
+    "famille": "commerce",
+    "niveau_acces": "bac+2/3 et autres niveaux selon formation",
+    "source_officielle": "https://www.iae-message.fr/preparation.php",
+    "annales_url": "https://www.iae-message.fr/preparation.php",
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "test_standardise_non_libre",
+    "priorite": "P3",
+    "limites": "Page organisateur 403 lors du contrôle. Des IAE officiels renvoient aux annales papier et à une préparation autorisée. Livres millésimés ≠ PDF annuels libres ; une édition 2026 peut porter sur des sessions 2025. Aucun achat ni compte.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://www.iae-bordeaux.fr/programmes/etudiants-apprentis/test-sim",
+        "constat": "IAE : annales disponibles en bibliothèque/librairie ; source iae-message.fr."
+      },
+      {
+        "url": "https://catalogue.bnf.fr/ark%3A/12148/cb48604721g",
+        "constat": "Notice de l’édition 2026 annonçant sept sessions posées en 2025 ; pas une autorisation de reproduction."
+      }
+    ]
+  },
+  {
+    "id": "tage_mage",
+    "nom": "TAGE MAGE — FNEGE",
+    "famille": "commerce",
+    "niveau_acces": "bac+3/4, admissions management selon établissement",
+    "source_officielle": "https://www.tagemage.fr/",
+    "annales_url": "https://www.tagemage.fr/page/annales-papier",
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "test_proprietaire_exemples_seulement",
+    "priorite": "P3",
+    "limites": "Organisateur : annales papier commercialisées et préparation en ligne ; livret/exemples publics à distinguer des sessions. Pas de série annuelle libre certifiée, aucun test réel reconstitué. Test partagé par plusieurs admissions, pas une banque supplémentaire par école.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "tage2",
+    "nom": "TAGE 2 — FNEGE",
+    "famille": "commerce",
+    "niveau_acces": "bac+2 selon établissement",
+    "source_officielle": "https://www.tage2.fr/",
+    "annales_url": "https://www.tage2.fr/page/annales-papier",
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "test_proprietaire_exemples_seulement",
+    "priorite": "P3",
+    "limites": "Page officielle : annales papier payantes, sujets/corrigés et packs de préparation. Exemples et livrets non assimilables à des annales de chaque session 2015–2026 ; aucun achat ni téléchargement protégé.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "gmat",
+    "nom": "GMAT — GMAC, utilisé en admissions parallèles/master",
+    "famille": "commerce",
+    "niveau_acces": "bac+3/4 ou diplôme requis par école",
+    "source_officielle": "https://www.mba.com/exams/gmat-exam/about/sample-questions",
+    "annales_url": "https://www.mba.com/exam-prep/gmat-official-starter-kit",
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "test_proprietaire_exemples_et_blancs",
+    "priorite": "P3",
+    "limites": "Questions d’exemple et deux tests officiels d’entraînement gratuits ; accès compte pour le kit et autres produits payants. Pas une banque nationale annuelle 2015–2026 ; test commun à plusieurs écoles. Ne pas télécharger ou republier une banque de questions sous compte.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "gre",
+    "nom": "GRE General — ETS, accepté par certaines admissions",
+    "famille": "commerce",
+    "niveau_acces": "supérieur, conditions propres aux formations",
+    "source_officielle": "https://www.ets.org/gre/test-takers/general-test/prepare/test-prep-accessible-formats.html",
+    "annales_url": "https://www.ets.org/gre/test-takers/general-test/prepare/powerprep.html",
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "test_proprietaire_exemples_et_blancs",
+    "priorite": "P3",
+    "limites": "ETS propose des tests POWERPREP gratuits et des produits payants ; pas d’archive annuelle française. Échantillons/practice tests à classer comme exemples, pas sujets de concours nationaux datés.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "bel_ulm_al",
+    "nom": "ENS-PSL A/L — tronc commun BEL et épreuves propres",
+    "famille": "lettres_ens",
+    "niveau_acces": "bac+2 CPGE littéraire",
+    "source_officielle": "https://www.ens.psl.eu/une-formation-d-exception/admission-concours/concours-voie-cpge/concours-voie-cpge-lettres/rapports",
+    "annales_url": "https://www.ens.psl.eu/une-formation-d-exception/admission-concours/concours-voie-cpge/concours-voie-cpge-lettres/rapports",
+    "annees_confirmees": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "existe_registre": true,
+    "statut": "archive_officielle_a_etendre",
+    "priorite": "P1",
+    "limites": "Index officiel de chaque session 2015–2026, A/L et B/L séparés. Registre AL très partiel : français2025, français/philosophie/histoire2026. Banque commune BEL ≠ toutes les épreuves de chaque ENS ; thèmes, langues anciennes et options à rattacher à l’année.",
+    "date_verification": "2026-11-17",
+    "annees_registre": [
+      2025,
+      2026
+    ],
+    "niveau_preuve": "Index annuel officiel lu ; contrôle ciblé des pages, pas vérification binaire exhaustive des PDF."
+  },
+  {
+    "id": "blses",
+    "nom": "Banque Lettres et sciences économiques et sociales B/L (BLSES)",
+    "famille": "lettres_ens",
+    "niveau_acces": "bac+2 CPGE B/L",
+    "source_officielle": "https://www.ens.psl.eu/une-formation-d-exception/admission-concours/concours-voie-cpge/concours-voie-cpge-lettres/rapports",
+    "annales_url": "https://www.ens.psl.eu/une-formation-d-exception/admission-concours/concours-voie-cpge/concours-voie-cpge-lettres/rapports",
+    "annees_confirmees": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "existe_registre": true,
+    "statut": "archive_officielle_a_etendre",
+    "priorite": "P1",
+    "limites": "Le registre range actuellement B/L sous concours BEL : conserver les identifiants techniques, mais distinguer conceptuellement BEL A/L et BLSES B/L. Index 2015–2026 public ; registre2022(1),2024(1),2025(5BL),2026(2BL) très incomplet. Ne pas confondre sujets d’écrit, planches d’oral et rapports.",
+    "date_verification": "2026-11-17",
+    "annees_registre": [
+      2022,
+      2024,
+      2025,
+      2026
+    ],
+    "niveau_preuve": "Liens de pages annuelles officiels, sans certification de chaque PDF."
+  },
+  {
+    "id": "ens_lyon_lsh",
+    "nom": "ENS de Lyon — concours Lettres et sciences humaines",
+    "famille": "lettres_ens",
+    "niveau_acces": "bac+2 CPGE A/L",
+    "source_officielle": "https://www.ens-lyon.fr/formation/admission/vue-archives-du-concours-lettres-et-sciences-humaines",
+    "annales_url": "https://www.ens-lyon.fr/formation/admission/vue-archives-du-concours-lettres-et-sciences-humaines",
+    "annees_confirmees": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "existe_registre": false,
+    "statut": "archive_officielle_banque_absente",
+    "priorite": "P1",
+    "limites": "Pages de sessions2015–2026 observées ; certaines épreuves communes BEL déjà représentées par leurs sources ENS-PSL, sans collection des spécialités Lyon. Une même épreuve partagée ne doit pas être comptée deux fois. Séries Lettres/Arts, langues et sciences humaines à distinguer.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "ens_rennes_d1",
+    "nom": "ENS Rennes — Droit-économie, ancien D1",
+    "famille": "lettres_ens",
+    "niveau_acces": "bac+2 CPGE D1, cursus universitaire associé",
+    "source_officielle": "https://www.ens-rennes.fr/admission/concours1a/d-e",
+    "annales_url": "https://www.ens-rennes.fr/admission/concours1a/d-e/concours-droit-economie-2026-1",
+    "annees_confirmees": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "existe_registre": false,
+    "statut": "sources_officielles_banque_absente",
+    "priorite": "P1",
+    "limites": "Pages annuelles et liens sujets/rapports repérés ;2015,2022,2025,2026 ouverts en HTML. 2020–2021 pas de collection confirmée ici : ne pas déduire une annulation des écrits. La source officielle COVID confirme seulement absence d’oraux2020. Réforme et nom Droit-économie à compter2020.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://www.ens-rennes.fr/admission/concours1a/d-e/concours-d1-2015",
+        "constat": "Sujets économie/droit/options/langues et rapports listés."
+      },
+      {
+        "url": "https://www.ens-rennes.fr/admission/concours1a/d-e/concours-droit-economie-2022-1",
+        "constat": "Plusieurs sujets et rapports de 2022 listés."
+      },
+      {
+        "url": "https://www.ens-rennes.fr/admission/concours1a/d-e/concours-droit-economie-2025",
+        "constat": "Plusieurs sujets et rapports de 2025 listés."
+      }
+    ],
+    "annees_non_applicables_oral": [
+      2020
+    ]
+  },
+  {
+    "id": "ens_saclay_economie_gestion",
+    "nom": "ENS Paris-Saclay — économie et gestion, ex-D2",
+    "famille": "lettres_ens",
+    "niveau_acces": "bac+2 CPGE D2 ; options/voies à distinguer",
+    "source_officielle": "https://ens-paris-saclay.fr/admission/concours/concours-pre-master/annales-concours-pre-master",
+    "annales_url": "https://ens-paris-saclay.fr/admission/concours/concours-pre-master/annales-concours-pre-master",
+    "annees_confirmees": [
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "existe_registre": false,
+    "statut": "sources_officielles_banque_absente",
+    "priorite": "P1",
+    "limites": "Onze pages HTML filtrées option1 lues : sujets ou rapports2016–2026. Filtre2015 vide, donc2015 non confirmé. Annales option2 disponibles dans le même moteur mais non inventoriées annuellement ici. Ne pas assimiler les deux options ni D1Rennes à D2Saclay.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://ens-paris-saclay.fr/admission/concours/concours-pre-master/annales-concours-pre-master?field_orientation_1c_target_id%5B%5D=289&field_year_target_id%5B%5D=281",
+        "annee": 2016,
+        "constat": "Au moins un résultat Sujet ou Rapport identifié dans le HTML filtré."
+      },
+      {
+        "url": "https://ens-paris-saclay.fr/admission/concours/concours-pre-master/annales-concours-pre-master?field_orientation_1c_target_id%5B%5D=289&field_year_target_id%5B%5D=279",
+        "annee": 2017,
+        "constat": "Au moins un résultat Sujet ou Rapport identifié dans le HTML filtré."
+      },
+      {
+        "url": "https://ens-paris-saclay.fr/admission/concours/concours-pre-master/annales-concours-pre-master?field_orientation_1c_target_id%5B%5D=289&field_year_target_id%5B%5D=277",
+        "annee": 2018,
+        "constat": "Au moins un résultat Sujet ou Rapport identifié dans le HTML filtré."
+      },
+      {
+        "url": "https://ens-paris-saclay.fr/admission/concours/concours-pre-master/annales-concours-pre-master?field_orientation_1c_target_id%5B%5D=289&field_year_target_id%5B%5D=263",
+        "annee": 2019,
+        "constat": "Au moins un résultat Sujet ou Rapport identifié dans le HTML filtré."
+      },
+      {
+        "url": "https://ens-paris-saclay.fr/admission/concours/concours-pre-master/annales-concours-pre-master?field_orientation_1c_target_id%5B%5D=289&field_year_target_id%5B%5D=541",
+        "annee": 2020,
+        "constat": "Au moins un résultat Sujet ou Rapport identifié dans le HTML filtré."
+      },
+      {
+        "url": "https://ens-paris-saclay.fr/admission/concours/concours-pre-master/annales-concours-pre-master?field_orientation_1c_target_id%5B%5D=289&field_year_target_id%5B%5D=545",
+        "annee": 2021,
+        "constat": "Au moins un résultat Sujet ou Rapport identifié dans le HTML filtré."
+      },
+      {
+        "url": "https://ens-paris-saclay.fr/admission/concours/concours-pre-master/annales-concours-pre-master?field_orientation_1c_target_id%5B%5D=289&field_year_target_id%5B%5D=572",
+        "annee": 2022,
+        "constat": "Au moins un résultat Sujet ou Rapport identifié dans le HTML filtré."
+      },
+      {
+        "url": "https://ens-paris-saclay.fr/admission/concours/concours-pre-master/annales-concours-pre-master?field_orientation_1c_target_id%5B%5D=289&field_year_target_id%5B%5D=583",
+        "annee": 2023,
+        "constat": "Au moins un résultat Sujet ou Rapport identifié dans le HTML filtré."
+      },
+      {
+        "url": "https://ens-paris-saclay.fr/admission/concours/concours-pre-master/annales-concours-pre-master?field_orientation_1c_target_id%5B%5D=289&field_year_target_id%5B%5D=589",
+        "annee": 2024,
+        "constat": "Au moins un résultat Sujet ou Rapport identifié dans le HTML filtré."
+      },
+      {
+        "url": "https://ens-paris-saclay.fr/admission/concours/concours-pre-master/annales-concours-pre-master?field_orientation_1c_target_id%5B%5D=289&field_year_target_id%5B%5D=602",
+        "annee": 2025,
+        "constat": "Au moins un résultat Sujet ou Rapport identifié dans le HTML filtré."
+      },
+      {
+        "url": "https://ens-paris-saclay.fr/admission/concours/concours-pre-master/annales-concours-pre-master?field_orientation_1c_target_id%5B%5D=289&field_year_target_id%5B%5D=605",
+        "annee": 2026,
+        "constat": "Au moins un résultat Sujet ou Rapport identifié dans le HTML filtré."
+      }
+    ]
+  },
+  {
+    "id": "ens_cnel",
+    "nom": "ENS-PSL — concours normalien étudiant Lettres",
+    "famille": "lettres_ens",
+    "niveau_acces": "bac+2/3 selon recrutement disciplinaire",
+    "source_officielle": "https://www.ens.psl.eu/rapports-et-sujets-concours-normalien-etudiant-lettres-2026",
+    "annales_url": "https://www.ens.psl.eu/rapports-et-sujets-concours-normalien-etudiant-lettres-2026",
+    "annees_confirmees": [
+      2025,
+      2026
+    ],
+    "existe_registre": false,
+    "statut": "sujets_oraux_publics_hors_registre",
+    "priorite": "P2",
+    "limites": "Admissibilité sur dossier n’implique pas absence de sujets publiés : pages2025/2026, économie2026 huit sujets et consignes, histoire de l’art notamment. 2015–2024 non relevés ; ne pas inventer un écrit commun à toutes les disciplines.",
+    "date_verification": "2026-11-17",
+    "preuves": [
+      {
+        "url": "https://www.ens.psl.eu/rapports-et-sujets-concours-normalien-etudiant-lettres-2025",
+        "constat": "Page officielle datée2025 ; liens sujets et rapports."
+      }
+    ]
+  },
+  {
+    "id": "ens_selection_internationale_lettres",
+    "nom": "ENS-PSL — sélection internationale Lettres",
+    "famille": "lettres_ens",
+    "niveau_acces": "études supérieures antérieures à l’étranger ; conditions spécifiques",
+    "source_officielle": "https://www.ens.psl.eu/une-formation-d-exception/admission-concours/international/concours-selection-internationale-0?lang=fr",
+    "annales_url": "https://www.ens.psl.eu/une-formation-d-exception/admission-concours/international/concours-selection-internationale-0?lang=fr",
+    "annees_confirmees": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2021,
+      2022,
+      2023,
+      2026
+    ],
+    "existe_registre": false,
+    "statut": "archive_partielle_hors_registre",
+    "priorite": "P2",
+    "limites": "Page officielle comporte des liens2015–2019, rapports2021, sujets/rapports2022–23 et2026. Les simples titres2024 et2025 y sont vides : non confirmés. 2020 non confirmé. Domaines avec seul rapport à distinguer des domaines avec sujets. Ne pas confondre la sélection internationale et le concours CPGE.",
+    "date_verification": "2026-11-17",
+    "annees_rapports_seuls_observes": [
+      2021
+    ]
+  },
+  {
+    "id": "iep_reseau_1a",
+    "nom": "Réseau ScPo — concours commun de première année",
+    "famille": "iep",
+    "niveau_acces": "bac et bac+1, conditions annuelles",
+    "source_officielle": "https://reseau-scpo.fr/-annales-concours-",
+    "annales_url": "https://reseau-scpo.fr/-annales-concours-",
+    "annees_confirmees": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "existe_registre": true,
+    "statut": "archive_officielle_a_etendre",
+    "priorite": "P1",
+    "limites": "Avant2025 à pointer ;2025/2026 confiés à un autre agent, pas de doublon. AnnalesQC parfois énoncésHTML, pas de PDF : conserver la nature réelle. Index officiel déclare explicitement absence de concours2020/2021 pour raisons sanitaires ; ces deux années ne sont pas des PDF manquants.",
+    "date_verification": "2026-11-17",
+    "annees_registre": [
+      2025,
+      2026
+    ],
+    "fiches_registre": {
+      "2025": 6,
+      "2026": 6
+    },
+    "annees_non_applicables_ecrit": [
+      2020,
+      2021
+    ]
+  },
+  {
+    "id": "sciences_po_paris",
+    "nom": "Sciences Po Paris — Collège universitaire",
+    "famille": "iep",
+    "niveau_acces": "bac ou équivalent",
+    "source_officielle": "https://www.sciencespo.fr/admissions/fr/bachelor/procedure/",
+    "annales_url": "https://www.sciencespo.fr/admissions/sites/sciencespo.fr.admissions/files/2019-mathematiques.pdf",
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "historique_ecrits_puis_dossier_oral",
+    "priorite": "P2",
+    "limites": "Sujet mathématiques2019 observé sur URL officielle dans l’index de recherche, non ouvert. Collection2015–2020 à retrouver et valider. Institution confirme suppression des épreuves écrites sur table à partir2021 ; dossier/écrits personnels et oral ensuite, pas annales nationales annuelles. Ne pas extrapoler2020 depuis COVID RéseauScPo.",
+    "date_verification": "2026-11-17",
+    "annees_non_applicables_ecrit_sur_table": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "preuves": [
+      {
+        "url": "https://newsroom.sciencespo.fr/frederic-mion-ladmission-a-sciences-po-sera-plus-lisible-plus-efficace-et-plus-equitable/?lang=fra",
+        "constat": "Déclaration du directeur sur fin des écrits en2021."
+      },
+      {
+        "url": "https://www.sciencespo.fr/college/fr/procedure-admission-bachelor/",
+        "constat": "Dossier et entretien ; ne pas confondre écrits personnels et épreuve de concours sur table."
+      }
+    ]
+  },
+  {
+    "id": "iep_bordeaux_1a",
+    "nom": "Sciences Po Bordeaux — première année",
+    "famille": "iep",
+    "niveau_acces": "bac ou équivalent",
+    "source_officielle": "https://www.sciencespobordeaux.fr/fr/admissions/integrer-le-diplome-de-sciences-po-bordeaux/programmes-et-annales.html",
+    "annales_url": "https://www.sciencespobordeaux.fr/fr/admissions/integrer-le-diplome-de-sciences-po-bordeaux/programmes-et-annales.html",
+    "annees_confirmees": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "existe_registre": false,
+    "statut": "rapports_publics_admission_sans_annales_ecrites_confirmees",
+    "priorite": "P2",
+    "limites": "Page officielle 1A : rapports publics2020–2025, pas sujets écrits2020–2025. Ce sont des rapports publics d’admission, pas automatiquement des rapports de correction. Anciennes épreuves2015–2019 non retrouvées ici ;2026 non affiché.",
+    "date_verification": "2026-11-17",
+    "types_documents_confirmes": [
+      "rapport_public_admission"
+    ]
+  },
+  {
+    "id": "iep_bordeaux_4a",
+    "nom": "Sciences Po Bordeaux — entrée en quatrième année",
+    "famille": "iep",
+    "niveau_acces": "bac+3 ou équivalent",
+    "source_officielle": "https://www.sciencespobordeaux.fr/fr/admissions/integrer-le-diplome-de-sciences-po-bordeaux/programmes-et-annales.html",
+    "annales_url": "https://www.sciencespobordeaux.fr/fr/admissions/integrer-le-diplome-de-sciences-po-bordeaux/programmes-et-annales.html",
+    "annees_confirmees": [
+      2016,
+      2017,
+      2018,
+      2019,
+      2021,
+      2022,
+      2024,
+      2025
+    ],
+    "existe_registre": false,
+    "statut": "annales_publiques_hors_registre",
+    "priorite": "P1",
+    "limites": "Liste explicite de huit fichiers Épreuves annuelles. La page dit qu’aucun écrit n’a eu lieu en2020. 2015,2023,2026 non listés : non confirmés, pas déclarés inexistants.",
+    "date_verification": "2026-11-17",
+    "annees_non_applicables_ecrit": [
+      2020
+    ]
+  },
+  {
+    "id": "iep_grenoble_1a",
+    "nom": "Sciences Po Grenoble-UGA — première année",
+    "famille": "iep",
+    "niveau_acces": "bac et réorientation",
+    "source_officielle": "https://www.sciencespo-grenoble.fr/admission/concours-premiere-annee",
+    "annales_url": "https://www.sciencespo-grenoble.fr/admission/concours-premiere-annee",
+    "annees_confirmees": [
+      2025,
+      2026
+    ],
+    "existe_registre": false,
+    "statut": "oral_avec_support_public",
+    "priorite": "P2",
+    "limites": "Page actuelle2027 explique dossier+oral et met à disposition un dossier thématique2026 ainsi qu’un rapport de jury2025. Ne pas classer comme aucun document sous prétexte d’oral ; ne pas transformer le dossier en sujet écrit. Anciennes annales2015–2019 non certifiées ici.",
+    "date_verification": "2026-11-17",
+    "types_documents_par_annee": {
+      "2025": [
+        "rapport_de_jury"
+      ],
+      "2026": [
+        "dossier_thematique_oral"
+      ]
+    }
+  },
+  {
+    "id": "iep_lyon_2a",
+    "nom": "Sciences Po Lyon — concours d’entrée en deuxième année",
+    "famille": "iep",
+    "niveau_acces": "bac+1 validé,60ECTS",
+    "source_officielle": "https://www.sciencespo-lyon.fr/admission/les-concours/concours-2-annee/",
+    "annales_url": "https://www.sciencespo-lyon.fr/admission/les-concours/concours-2-annee/",
+    "annees_confirmees": [
+      2024,
+      2025,
+      2026
+    ],
+    "existe_registre": false,
+    "statut": "annales_publiques_hors_registre",
+    "priorite": "P1",
+    "limites": "Trois liens Annales2024/2025/2026 effectivement sur la page. Voie distincte du concours commun1A ; pas de rattachement automatique à la banque RéseauScPo.2015–2023 non inventoriés ici.",
+    "date_verification": "2026-11-17"
+  },
+  {
+    "id": "iep_admissions_laterales_autres",
+    "nom": "Autres admissions latérales des IEP — à ventiler par institut",
+    "famille": "iep",
+    "niveau_acces": "bac+1 à bac+3 selon voie",
+    "source_officielle": "https://reseau-scpo.fr/-annales-concours-",
+    "annales_url": null,
+    "annees_confirmees": [],
+    "existe_registre": false,
+    "statut": "perimetre_non_audite",
+    "priorite": "P3",
+    "limites": "Entrées4A/masters, double diplômes et procédures propres hors Bordeaux4A/Lyon2A non inventoriées ici. Ce poste explicite la limite : pas d’affirmation d’exhaustivité nationale ni de création automatique d’un concours par master.",
+    "date_verification": "2026-11-17"
+  }
+]

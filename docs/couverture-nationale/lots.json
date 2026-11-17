@@ -1,0 +1,84 @@
+[
+  {
+    "id": "N0",
+    "objectif": "Sources HTML fidèles et dissertations à sujets au choix",
+    "etat": "implementation_et_tests",
+    "dependances": [],
+    "preuve_attendue": "Énoncé officiel complet, provenance, deux choix, pas de PDF fabriqué."
+  },
+  {
+    "id": "N1",
+    "objectif": "IEP Questions contemporaines 2015–2026, dix sessions écrites réelles",
+    "etat": "dix_sources_collectees_deux_sessions_relues_redaction_archives",
+    "sessions": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "non_applicable": [
+      2020,
+      2021
+    ],
+    "dependances": [
+      "N0"
+    ],
+    "preuve_attendue": "Chaque option rédigée et relue indépendamment ; contrôle des millésimes ; publication et vérification du site."
+  },
+  {
+    "id": "N2",
+    "objectif": "Pilote ingénieurs 2025 PT/ATS/G2E/écrits propres e3a, puis remontée des archives",
+    "etat": "sources_indexees_a_verifier",
+    "plafond_initial": 34,
+    "dependances": [],
+    "preuve_attendue": "Pages de garde, dossiers complets et dédoublonnage CCINP/e3a avant inscription."
+  },
+  {
+    "id": "N3",
+    "objectif": "SCAV Licence 2024–2026, puis BUT/BTSA-BTS/Apprentissage",
+    "etat": "sources_indexees_a_verifier",
+    "dependances": [],
+    "preuve_attendue": "Voies historiques et sujets partagés explicitement distingués."
+  },
+  {
+    "id": "N4",
+    "objectif": "INSP 2022–2024, IRA et nouvelles banques de fonction publique",
+    "etat": "sources_indexees_a_verifier",
+    "dependances": [],
+    "preuve_attendue": "Corps, grade, voie, option, session et programme exacts ; rapports communs découpés."
+  },
+  {
+    "id": "N5",
+    "objectif": "BCE antérieure à 2025, langues et ENS/BEL/D1/D2 historiques",
+    "etat": "sources_indexees_a_verifier",
+    "dependances": [],
+    "preuve_attendue": "Épreuves communes non dupliquées ; années confirmées ; accès et droits respectés."
+  },
+  {
+    "id": "N6",
+    "objectif": "Santé supérieure et examens comptables dans une catégorie distincte",
+    "etat": "sources_indexees_a_verifier",
+    "dependances": [],
+    "preuve_attendue": "Vrais sujets ouverts, programme et statut concours/examen exacts."
+  },
+  {
+    "id": "N7",
+    "objectif": "Arts, culture, architecture, journalisme et épreuves pratiques",
+    "etat": "inventaire_a_ventiler",
+    "dependances": [],
+    "preuve_attendue": "Établissements et formats réels ; propositions pédagogiques adaptées, pas de solution unique fictive."
+  },
+  {
+    "id": "N8",
+    "objectif": "Voies sur dossier/oral, tests propriétaires et accès conditionnés",
+    "etat": "catalogue_et_modalites_a_documenter",
+    "dependances": [],
+    "preuve_attendue": "Ressources officielles disponibles ou limite explicite ; aucune annale inventée."
+  }
+]

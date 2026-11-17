@@ -156,6 +156,8 @@ def verifier(slug: str) -> tuple[list[str], list[str]]:
         erreurs.append("brut : encadrés pédagogiques ([!INDICATION]…) réservés au guidé")
     gabarit = meta.get("gabarit", GABARIT_QUESTIONS)
     erreurs += controle_gabarit(gabarit, ep.get("matiere"))
+    if "sujets_au_choix" in meta and gabarit != "dissertation":
+        erreurs.append("méta : sujets_au_choix est réservé au gabarit dissertation")
     for titre in ("## Présentation du sujet", "## Bilan"):
         if titre not in guide:
             erreurs.append(f"guidé : section « {titre} » absente")
@@ -254,6 +256,8 @@ def verifier_redactionnel(
     gabarit: str, meta: dict, brut: str, guide: str
 ) -> tuple[list[str], list[str]]:
     """Gabarit dissertation ou synthèse (docs/CORRIGES.md, « Épreuves rédactionnelles »)."""
+    if "sujets_au_choix" in meta:
+        return verifier_sujets_au_choix(gabarit, meta, brut, guide)
     erreurs: list[str] = []
     alertes: list[str] = []
     if meta.get("questions") != 0:
@@ -297,6 +301,76 @@ def verifier_redactionnel(
             bas, haut = round(cible * (1 - tolerance)), round(cible * (1 + tolerance))
             if not bas <= mots <= haut:
                 erreurs.append(f"brut : {mots} mots annoncés, hors de [{bas}, {haut}]")
+    return erreurs, alertes
+
+
+def verifier_sujets_au_choix(
+    gabarit: str, meta: dict, brut: str, guide: str
+) -> tuple[list[str], list[str]]:
+    """Contrôle chaque dissertation proposée, sans fusionner leurs plans distincts."""
+    choix = meta["sujets_au_choix"]
+    if (
+        gabarit != "dissertation"
+        or not isinstance(choix, list)
+        or len(choix) < 2
+        or any(
+            not isinstance(sujet, dict)
+            or type(sujet.get("numero")) is not int
+            or sujet["numero"] != i
+            or not isinstance(sujet.get("intitule"), str)
+            or not sujet["intitule"].strip()
+            or (
+                "repere" in sujet
+                and (
+                    not isinstance(sujet["repere"], str)
+                    or re.fullmatch(r"[A-Z]|[1-9]\d*", sujet["repere"]) is None
+                )
+            )
+            for i, sujet in enumerate(choix, 1)
+        )
+    ):
+        return [
+            "méta : sujets_au_choix attend au moins deux dissertations numérotées "
+            "1, 2… avec un intitulé non vide"
+        ], []
+    erreurs, alertes = [], []
+    attendus = [sujet.get("repere", str(sujet["numero"])) for sujet in choix]
+    if len(set(attendus)) != len(attendus):
+        return ["méta : les repères des sujets au choix doivent être distincts"], []
+    motif = re.compile(r"^## Sujet ([A-Z]|[1-9]\d*)(?:\s*[—–:\-].*)?\s*$", re.M)
+    blocs = {}
+    for nom, texte in (("brut", brut), ("guidé", guide)):
+        corps = _sans_code(texte)
+        titres = list(motif.finditer(corps))
+        numeros = [m.group(1) for m in titres]
+        if numeros != attendus:
+            erreurs.append(
+                f"{nom} : sujets au choix {numeros}, attendus {attendus}, une fois chacun"
+            )
+        blocs[nom] = {
+            m.group(1): corps[m.end() : titres[i + 1].start() if i + 1 < len(titres) else None]
+            for i, m in enumerate(titres)
+        }
+        avant = corps[: titres[0].start()] if titres else corps
+        if nom == "brut" and TITRE_SECONDAIRE.search(avant):
+            erreurs.append("brut : titre secondaire hors des sujets au choix")
+    if erreurs:
+        return erreurs, alertes
+    simple = {k: v for k, v in meta.items() if k != "sujets_au_choix"}
+    for numero in attendus:
+        brut_sujet = blocs["brut"][numero]
+        guide_sujet = blocs["guidé"][numero]
+        if not brut_sujet.strip():
+            erreurs.append(f"sujet {numero} : copie rédigée absente")
+        if _titres(guide_sujet, 2):
+            erreurs.append(
+                f"sujet {numero} : les sections du guidé doivent commencer au niveau ###"
+            )
+        # Les sections internes sont décalées d'un niveau sous « ## Sujet N ».
+        guide_sujet = re.sub(r"^#{3,6}(?=\s)", lambda m: m.group()[1:], guide_sujet, flags=re.M)
+        e, a = verifier_redactionnel(gabarit, simple, brut_sujet, guide_sujet)
+        erreurs.extend(f"sujet {numero} : {message}" for message in e)
+        alertes.extend(f"sujet {numero} : {message}" for message in a)
     return erreurs, alertes
 
 

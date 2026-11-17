@@ -1,8 +1,8 @@
 """Téléchargement reproductible du corpus (sujets, rapports, programmes).
 
 Lit le manifeste `corpus.manifest.CORPUS` (chemins relatifs à data/sources/) et
-télécharge les PDF manquants. Idempotent : ne re-télécharge pas un fichier présent
-sauf --force.
+télécharge les PDF et les sources HTML déclarées. Idempotent : ne re-télécharge pas
+un fichier présent sauf --force.
 """
 
 from __future__ import annotations
@@ -19,7 +19,9 @@ import zlib
 
 from .. import config
 from ..llm.common import relancer_api
+from .banques import BANQUES_EXTERNES
 from .manifest import CORPUS
+from .sources_texte import enregistrer_source_html, source_html_presente
 
 # Certains hébergeurs du corpus refusent les requêtes sans User-Agent de navigateur.
 _USER_AGENT = "Mozilla/5.0 (compatible; bellecopie-corpus/1.0)"
@@ -112,7 +114,7 @@ def _telecharger(url: str, dest) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="bellecopie corpus",
-        description="Télécharge (ou vérifie) le corpus PDF sous data/sources/.",
+        description="Télécharge (ou vérifie) le corpus sous data/sources/ (PDF, texte officiel).",
     )
     parser.add_argument(
         "--dry-run", action="store_true", help="affiche ce qui serait fait sans télécharger"
@@ -134,6 +136,11 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     ok = skip = missing_url = errors = 0
+    sources_html = {
+        f"{ep.dossier}/sujet.txt"
+        for ep in BANQUES_EXTERNES
+        if ep.sujet_format == "html" and not ep.lien_seulement
+    }
 
     corpus = CORPUS.items()
     if args.only:
@@ -141,7 +148,8 @@ def main(argv: list[str] | None = None) -> int:
 
     for rel, url in corpus:
         dest = config.SOURCES_DIR / rel
-        present = dest.exists()
+        html = rel in sources_html
+        present = source_html_presente(dest) if html else dest.exists()
 
         if args.status:
             if present:
@@ -171,7 +179,10 @@ def main(argv: list[str] | None = None) -> int:
         dest.parent.mkdir(parents=True, exist_ok=True)
         print(f"  [dl]  {rel} ...", end="", flush=True)
         try:
-            _telecharger(url, dest)
+            if html:
+                enregistrer_source_html(_lire(url), url, dest)
+            else:
+                _telecharger(url, dest)
             print(f"  OK ({dest.stat().st_size // 1024} ko)")
             ok += 1
         except Exception as exc:

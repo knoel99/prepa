@@ -42,6 +42,8 @@ for meta_f in sorted(SRC.glob("corrige_*.meta.json")):
             for f in meta.get("figures", [])
         ],
     }
+    if "sujets_au_choix" in meta:
+        pub["sujets_au_choix"] = meta["sujets_au_choix"]
     (cible / "meta.json").write_text(json.dumps(pub, ensure_ascii=False, indent=2) + "\n")
     print(slug, ": versé")
 

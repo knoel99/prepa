@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-17",
+  "perimetre": "Concours accessibles au bac et au-delà en France, sessions 2015–2026 en priorité ; archives antérieures ensuite.",
+  "exhaustif": false,
+  "unite": "banques, voies et organisateurs de repérage ; périmètres non exclusifs",
+  "secteurs": {
+    "ingenieurs": {
+      "entrees_de_reperage": 36,
+      "priorites_P1": 11
+    },
+    "commerce-lettres": {
+      "entrees_de_reperage": 33,
+      "priorites_P1": 11
+    },
+    "fonction-publique": {
+      "entrees_de_reperage": 62,
+      "priorites_P1": 37
+    },
+    "autres-secteurs": {
+      "entrees_de_reperage": 96,
+      "priorites_P1": 19
+    }
+  },
+  "limites": [
+    "Les 227 entrées ne sont pas 227 concours élémentaires et ne forment pas un dénominateur national.",
+    "La présence d’une année dans un index ne certifie pas toutes ses épreuves.",
+    "Les doublons entre banques, écoles bénéficiaires et voies restent à rapprocher avant collecte.",
+    "Un concours sans écrit annuel reste documenté, sans sujet ou corrigé fictif."
+  ]
+}

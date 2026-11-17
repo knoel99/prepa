@@ -1,5 +1,5 @@
 # Publication sur R2 des corrigés (depuis le dépôt public) ou des sujets LaTeX (branche de
-# données).
+# données), des rapports communs ou des PDF officiels d’un lot d’annales.
 #
 # Corrigés : la source unique est le Markdown de knoel99/corriges-concours (master). Le
 # workflow le récupère, compile .tex et .pdf avec l'exporteur de ce dépôt
@@ -18,8 +18,11 @@
 # Rapports : à la main seulement, douze extraits depuis trois PDF officiels :
 #   gh workflow run publication-r2.yml -f type=rapports [-f dry_run=false]
 #
+# Annales : manifeste fixe data/generated/lots/annales.json, code issu de master :
+#   gh workflow run publication-r2.yml -f type=annales -f branche=donnees/lot-annales
+#
 # Le code vient toujours de `master`. Copies et programmes reçoivent des dossiers vides ;
-# annales reste vide sauf en mode rapports (douze rapport.pdf, aucun sujet). Aucun accès à
+# annales reste vide sauf en modes rapports et annales (lots vérifiés). Aucun accès à
 # Postgres ici : le site
 # lit les nouveaux fichiers au prochain déploiement de bellecopie-api (sync_catalog_from_r2
 # du preDeployCommand), déclenché en fin de run si le secret RENDER_DEPLOY_HOOK_API existe.
@@ -36,8 +39,9 @@ on:
           - corriges
           - sujets
           - rapports
+          - annales
       branche:
-        description: "Sujets seulement : branche ou tag de données (ex. archive/sujets-latex-2026)"
+        description: "Sujets ou annales : branche ou tag de données (ex. donnees/lot-annales)"
         required: false
         type: string
       dry_run:
@@ -73,7 +77,7 @@ jobs:
     steps:
       - name: Valider les entrées
         run: |
-          if [ "$TYPE" = sujets ] && ! printf '%s' "$BRANCHE" | grep -Eq '^[A-Za-z0-9._/-]{1,100}$'; then
+          if { [ "$TYPE" = sujets ] || [ "$TYPE" = annales ]; } && ! printf '%s' "$BRANCHE" | grep -Eq '^[A-Za-z0-9._/-]{1,100}$'; then
             echo "::error::branche de données absente ou invalide"; exit 1
           fi
 
@@ -110,7 +114,7 @@ jobs:
         run: 'echo "Commit ${{ steps.commit.outputs.sha }} déjà publié, rien à faire."'
 
       - name: Extraire la branche de données
-        if: env.TYPE == 'sujets'
+        if: env.TYPE == 'sujets' || env.TYPE == 'annales'
         uses: actions/checkout@v4
         with:
           ref: ${{ inputs.branche }}
@@ -128,7 +132,7 @@ jobs:
         run: pip install -e '.[web]'
 
       - name: Installer le découpage PDF
-        if: env.TYPE == 'rapports'
+        if: env.TYPE == 'rapports' || env.TYPE == 'annales'
         run: pip install 'PyMuPDF>=1.24,<2'
 
       - name: Vérifier les secrets R2 (sans les afficher)
@@ -214,6 +218,11 @@ jobs:
               python3 -I code/scripts/preparer_rapports_communs.py \
                 --destination publication/annales
               ;;
+            annales)
+              python3 -I code/scripts/preparer_lot_annales.py \
+                --manifest donnees/data/generated/lots/annales.json \
+                --destination publication/annales
+              ;;
             *) echo "::error::type inconnu"; exit 1 ;;
           esac
 
@@ -235,7 +244,7 @@ jobs:
         working-directory: code/apps/api
         run: |
           set -euo pipefail
-          if [ "$TYPE" = rapports ]; then
+          if [ "$TYPE" = rapports ] || [ "$TYPE" = annales ]; then
             args=(--dir "$GITHUB_WORKSPACE/publication/annales" --prefix annales)
           else
             args=(--canonique
@@ -252,6 +261,11 @@ jobs:
             > "$RUNNER_TEMP/plan.txt"
           if [ "$TYPE" = rapports ]; then
             python3 -I "$GITHUB_WORKSPACE/code/scripts/preparer_rapports_communs.py" \
+              --verifier-plan "$RUNNER_TEMP/plan.txt"
+          elif [ "$TYPE" = annales ]; then
+            python3 -I "$GITHUB_WORKSPACE/code/scripts/preparer_lot_annales.py" \
+              --manifest "$GITHUB_WORKSPACE/donnees/data/generated/lots/annales.json" \
+              --destination "$GITHUB_WORKSPACE/publication/annales" \
               --verifier-plan "$RUNNER_TEMP/plan.txt"
           fi
           head -n 1 "$RUNNER_TEMP/plan.txt"

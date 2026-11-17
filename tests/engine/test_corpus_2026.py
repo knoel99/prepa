@@ -32,7 +32,8 @@ def test_banques_hors_x_resolues_au_dossier_telecharge():
     assert BANQUES_EXTERNES, "catalogue de banques vide"
     for ep in BANQUES_EXTERNES:
         ce = chemins_epreuve(ep.matiere, ep.annee, ep.concours, ep.filiere)
-        assert ce.sujet.as_posix().endswith(f"{ep.dossier}/sujet.pdf"), ep
+        extension = "txt" if ep.sujet_format == "html" else "pdf"
+        assert ce.sujet.as_posix().endswith(f"{ep.dossier}/sujet.{extension}"), ep
         assert ce.rapport.as_posix().endswith(f"{ep.dossier}/rapport.pdf"), ep
 
 

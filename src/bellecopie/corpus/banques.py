@@ -18,6 +18,7 @@ import importlib
 import pkgutil
 import re
 from dataclasses import dataclass, replace
+from typing import Literal
 
 from .index import slug
 
@@ -42,6 +43,9 @@ class EpreuveExterne:
     #: Banque qui n'autorise que le lien (ECRICOME) : rien n'est téléchargé, réhébergé ni
     #: injecté au modèle tel quel. Le catalogue garde les liens vers la banque.
     lien_seulement: bool = False
+    #: Source textuelle explicite ; None conserve la détection PDF et les pages en lien.
+    #: Seules les pages avec un extracteur dédié peuvent être téléchargées en texte.
+    sujet_format: Literal["html"] | None = None
 
     @property
     def dossier(self) -> str:
@@ -49,15 +53,18 @@ class EpreuveExterne:
         return f"annales/{slug(self.concours, self.filiere, self.matiere, self.annee)}"
 
     def telechargements(self) -> dict[str, str]:
-        """{chemin_local: url} des documents **PDF** téléchargeables (pas les pages).
+        """{chemin_local: url} des PDF et sources HTML explicitement déclarées.
 
         Vide pour une épreuve `lien_seulement` : la banque n'autorise que le lien.
         """
         out: dict[str, str] = {}
         if self.lien_seulement:
             return out
-        if self.sujet_url and _est_pdf(self.sujet_url):
-            out[f"{self.dossier}/sujet.pdf"] = self.sujet_url
+        if self.sujet_url:
+            if self.sujet_format == "html":
+                out[f"{self.dossier}/sujet.txt"] = self.sujet_url
+            elif _est_pdf(self.sujet_url):
+                out[f"{self.dossier}/sujet.pdf"] = self.sujet_url
         if self.rapport_url and _est_pdf(self.rapport_url):
             out[f"{self.dossier}/rapport.pdf"] = self.rapport_url
         return out
@@ -749,6 +756,18 @@ def lien_seulement(concours: str, filiere: str, matiere: str, annee: int) -> boo
         if any(slug(epreuve.concours, f, epreuve.matiere, annee) == cible for f in filieres):
             return True
     return False
+
+
+def format_sujet(concours: str, filiere: str, matiere: str, annee: int) -> str | None:
+    """Format explicite du sujet au registre ; None ne présume pas un PDF."""
+    cible = slug(concours, filiere, matiere, annee)
+    for epreuve in BANQUES_EXTERNES:
+        if epreuve.sujet_format is None or epreuve.annee != annee:
+            continue
+        filieres = (epreuve.filiere, *epreuve.filiere.split("-"))
+        if any(slug(epreuve.concours, f, epreuve.matiere, annee) == cible for f in filieres):
+            return epreuve.sujet_format
+    return None
 
 
 def telechargements() -> dict[str, str]:

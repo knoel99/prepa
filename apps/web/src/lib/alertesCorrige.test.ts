@@ -108,4 +108,67 @@ describe("encadrés des corrigés", () => {
       }
     });
   }
+
+  for (const blocs of [false, true]) {
+    it(`deux sujets au choix, blocs ${blocs} : solutions H5 et indications par partie`, () => {
+      const source = [
+        "# Corrigé guidé",
+        "## Présentation du sujet",
+        "Deux sujets au choix.",
+        ...[1, 2].flatMap((n) => [
+          `## Sujet ${n} — Intitulé ${n}`,
+          "### Analyse du sujet",
+          "> [!INDICATION]\n> Interroger les termes.",
+          "##### Solution",
+          `Analyse ${n}.`,
+          "### Plan détaillé",
+          "#### Partie I — Premier argument",
+          "> [!INDICATION]\n> Trouver un exemple.",
+          "> [!INDICATION]\n> Préciser le contexte.",
+          "##### Solution",
+          `**I.1** — Argument ${n}, avec $x^2$.`,
+          "> [!METHODE]\n> Méthode visible.",
+          "#### Partie II — Second argument",
+          "> [!INDICATION]\n> Envisager une limite.",
+          "##### Solution",
+          `**II.1** — Limite ${n}.`,
+          "> [!PIEGE]\n> Piège visible.",
+          "### Bilan",
+          `Bilan ${n} visible.`,
+        ]),
+      ].join("\n\n");
+      const html = htmlCopie(source, blocs ? { slug: "iep_1a_questions-contemporaines_2026", blocs, guide: true } : { guide: true });
+      const solutions = [...html.matchAll(/<details class="solution repliable">[\s\S]*?<\/details>/g)].map((m) => m[0]);
+      assert.equal(solutions.length, 6);
+      assert.ok(solutions.every((s) => /<h5\b[^>]*>Solution<\/h5>/.test(s)));
+      assert.ok(solutions.every((s) => !s.includes("<h2") && !s.includes("<h3") && !s.includes("<h4")));
+      assert.ok(solutions.every((s) => !s.includes("alerte--piege") && !s.includes("alerte--methode")));
+      assert.ok(solutions.some((s) => s.includes("katex")));
+      const indications = [...html.matchAll(/<summary class="alerte__titre">([^<]+)<\/summary>/g)].map((m) => m[1]);
+      assert.deepEqual(indications, ["Indication 1", "Indication 1", "Indication 2", "Indication 1", "Indication 1", "Indication 1", "Indication 2", "Indication 1"]);
+      // Les deux types de repli gardent la classe visée par « Tout déplier / replier ».
+      assert.equal(compter(html, /<details class="[^"]*repliable"/g), 14);
+      for (const texte of ["Bilan 1 visible.", "Bilan 2 visible.", "Méthode visible.", "Piège visible."]) {
+        assert.ok(html.includes(texte));
+        assert.ok(solutions.every((s) => !s.includes(texte)));
+      }
+    });
+  }
+
+  it("H5 Solution se ferme au sujet suivant sans avaler son titre", () => {
+    const html = htmlCopie("## Sujet 1\n\n##### Solution\n\nPremière copie.\n\n## Sujet 2\n\nSuite visible.", { guide: true });
+    assert.match(html, /Première copie\.<\/p>\s*<\/details>\s*<h2[^>]*>Sujet 2/);
+  });
+
+  it("hors mode guidé, les solutions H5 et les indications restent visibles", () => {
+    const html = htmlCopie("#### Partie I\n\n> [!INDICATION]\n> Piste.\n\n##### Solution\n\nRéponse.");
+    assert.equal(compter(html, /<details/g), 0);
+    assert.match(html, /<h5>Solution<\/h5>/);
+  });
+
+  it("les titres voisins et les autres niveaux ne deviennent pas des solutions", () => {
+    const source = ["## Solution", "### Solution", "#### Résolution", "##### Solutionnaire", "##### Solutions possibles", "###### Solution"].join("\n\nTexte visible.\n\n");
+    const html = htmlCopie(source, { guide: true });
+    assert.equal(compter(html, /<details/g), 0);
+  });
 });

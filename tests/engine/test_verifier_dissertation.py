@@ -229,3 +229,86 @@ def test_module_redaction_charge_par_chemin(verif):
     module, _ = verif
     assert module._REDACTION is not None
     assert module._REDACTION.gabarit_corrige("ESH") == "dissertation"
+
+
+def _documents_choix():
+    brut = _brut_dissertation().split("**Problématique**", 1)[1]
+    brut = "**Problématique**" + brut
+    guide = (
+        "## Présentation du sujet" + _guide("dissertation").split("## Présentation du sujet", 1)[1]
+    )
+    guide = re.sub(r"^#{2,5}(?=\s)", lambda m: "#" + m.group(), guide, flags=re.M)
+    prefixe = f"# Questions contemporaines\n\n{AVERT}\n\n"
+    return (
+        prefixe + "\n".join(f"## Sujet {i} — Intitulé {i}\n\n{brut}" for i in (1, 2)),
+        prefixe + "\n".join(f"## Sujet {i} — Intitulé {i}\n\n{guide}" for i in (1, 2)),
+    )
+
+
+def _ecrire_choix(dossier, brut, guide, choix=None):
+    choix = (
+        choix if choix is not None else [{"numero": i, "intitule": f"Intitulé {i}"} for i in (1, 2)]
+    )
+    _ecrire(
+        dossier,
+        "iep_1a_questions-contemporaines_2025",
+        "Questions contemporaines",
+        "dissertation",
+        brut,
+        guide,
+        sujets_au_choix=choix,
+    )
+
+
+def test_deux_dissertations_au_choix_conformes(verif):
+    module, dossier = verif
+    _ecrire_choix(dossier, *_documents_choix())
+    erreurs, alertes = module.verifier("iep_1a_questions-contemporaines_2025")
+    assert erreurs == []
+    assert not any("Partie" in a or "Solution" in a for a in alertes)
+
+
+def test_reperes_alphabetiques_officiels_conserves(verif):
+    module, dossier = verif
+    brut, guide = (
+        t.replace("Sujet 1", "Sujet A").replace("Sujet 2", "Sujet B") for t in _documents_choix()
+    )
+    choix = [
+        {"numero": i, "repere": repere, "intitule": f"Intitulé {repere}"}
+        for i, repere in enumerate(("A", "B"), 1)
+    ]
+    _ecrire_choix(dossier, brut, guide, choix)
+    assert module.verifier("iep_1a_questions-contemporaines_2025")[0] == []
+    choix[1]["repere"] = "A"
+    _ecrire_choix(dossier, brut, guide, choix)
+    assert module.verifier("iep_1a_questions-contemporaines_2025")[0]
+
+
+@pytest.mark.parametrize("defaut", ["absent", "double", "ordre", "sans_plan", "vide", "niveau"])
+def test_une_option_ne_compense_pas_l_autre(verif, defaut):
+    module, dossier = verif
+    brut, guide = _documents_choix()
+    if defaut == "absent":
+        guide = guide.split("## Sujet 2", 1)[0]
+    elif defaut == "double":
+        guide = guide.replace("## Sujet 2", "## Sujet 1")
+    elif defaut == "ordre":
+        guide = guide.replace("## Sujet 1", "## Sujet 3")
+    elif defaut == "sans_plan":
+        avant, apres = guide.split("## Sujet 2", 1)
+        guide = avant + "## Sujet 2" + apres.replace("### Plan détaillé", "### Repères")
+    elif defaut == "vide":
+        brut = brut[: brut.index("## Sujet 2")] + "## Sujet 2\n"
+    else:
+        guide = guide.replace("### Analyse du sujet", "## Analyse du sujet")
+    _ecrire_choix(dossier, brut, guide)
+    assert module.verifier("iep_1a_questions-contemporaines_2025")[0]
+
+
+@pytest.mark.parametrize(
+    "choix", [[], [{}], [{"numero": 1, "intitule": ""}] * 2, [{"numero": 2, "intitule": "A"}] * 2]
+)
+def test_metadonnees_des_options_invalides(verif, choix):
+    module, dossier = verif
+    _ecrire_choix(dossier, *_documents_choix(), choix=choix)
+    assert module.verifier("iep_1a_questions-contemporaines_2025")[0]

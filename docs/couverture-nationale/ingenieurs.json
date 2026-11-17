@@ -1,0 +1,1162 @@
+{
+  "date_releve": "2026-11-17",
+  "periode_cible": [
+    2015,
+    2026
+  ],
+  "perimetre": "Inventaire borné ingénieurs, agro-véto, militaires-ingénieurs et post-bac ; quelques admissions parallèles et aéronautiques de raccord. Non exhaustif France.",
+  "definition_annees_confirmees": "Au moins un sujet ou livret explicitement rattaché à chaque année sur la source indiquée ; pas une certification de complétude des matières. Exceptions qualifiées dans nature_annees pour annonces conditionnées et registre historique.",
+  "methode": "Lecture AGENTS/CLAUDE/PLAN-BANQUES, import BANQUES_EXTERNES et lecture des fichiers, recherche de liens puis lecture HTML officielle. Aucun PDF/ZIP téléchargé, aucun formulaire soumis, aucune génération API, publication ou mutation du registre.",
+  "restrictions": [
+    "Geipi Polytech : liens seulement.",
+    "Concours général et ECRICOME : liens seulement, hors présent périmètre.",
+    "Ne jamais transformer une source indisponible ou une modalité sans écrit autonome en sujet manquant."
+  ],
+  "pistes_non_tranchees": [
+    "CASTing / concours universitaire des Écoles centrales : source d’admission actuelle et formats à contrôler ; ne pas reprendre sans preuve dossier seul.",
+    "Pass’Ingénieur et anciens concours DUT-BTS/ENSEA : histoire et sources actuelles non confirmées ; des redirections ou indisponibilités ne prouvent aucune absence de sujets.",
+    "Écoles hors regroupements, admissions internationales et concours internes militaires non balayés.",
+    "Sources anciennes ENS/X antérieures à la fenêtre du portail actuel et couverture par matière à contrôler séparément."
+  ],
+  "banques": [
+    {
+      "id": "mines-ponts",
+      "nom": "Concours commun Mines-Ponts",
+      "famille": "ingenieurs",
+      "niveau_acces": "CPGE MP/MPI/PC/PSI selon session",
+      "source_officielle": "https://concoursminesponts.fr/",
+      "annales_url": "https://concoursminesponts.fr/annales/",
+      "annees_confirmees": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "existe_registre": true,
+      "statut": "registre_existant",
+      "priorite": "P2",
+      "limites": [
+        "Une année représentée ne certifie pas toutes les matières",
+        "MPI et programmes changent selon le millésime",
+        "un seul papier pour chaque écrit commun."
+      ],
+      "preuves": [
+        {
+          "url": "https://concoursminesponts.fr/annales/",
+          "observation": "Index officiel avec archives ZIP annuelles 2015–2026 et sujets 2026.",
+          "controle": "HTML officiel lu le 2026-11-17 ; PDF et ZIP non téléchargés"
+        }
+      ],
+      "registre": {
+        "concours": "Mines-Ponts",
+        "effectifs_par_annee": {
+          "2015": 21,
+          "2016": 21,
+          "2017": 21,
+          "2018": 21,
+          "2019": 21,
+          "2020": 21,
+          "2021": 21,
+          "2022": 21,
+          "2023": 27,
+          "2024": 27,
+          "2025": 27,
+          "2026": 27
+        }
+      }
+    },
+    {
+      "id": "centrale-supelec",
+      "nom": "Concours Centrale-Supélec",
+      "famille": "ingenieurs",
+      "niveau_acces": "CPGE MP/MPI/PC/PSI/TSI ; PT via Banque PT",
+      "source_officielle": "https://www.concours-centrale-supelec.fr/presentation",
+      "annales_url": "https://www.concours-centrale-supelec.fr/sujets-rapports",
+      "annees_confirmees": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "existe_registre": true,
+      "statut": "registre_partiel",
+      "priorite": "P2",
+      "limites": [
+        "2015–2016 non confirmées sur cet index, donc pas qualifiées de sujets manquants",
+        "2017 ne compte que 9 entrées au registre",
+        "dédoublonner maths MP/MPI et matières communes."
+      ],
+      "preuves": [
+        {
+          "url": "https://www.concours-centrale-supelec.fr/sujets-rapports",
+          "observation": "Tableau officiel Sujets & rapports avec colonnes 2017–2026.",
+          "controle": "HTML officiel lu le 2026-11-17 ; PDF et ZIP non téléchargés"
+        }
+      ],
+      "registre": {
+        "concours": "Centrale-Supélec",
+        "effectifs_par_annee": {
+          "2017": 9,
+          "2018": 26,
+          "2019": 26,
+          "2020": 26,
+          "2021": 26,
+          "2022": 26,
+          "2023": 28,
+          "2024": 28,
+          "2025": 28,
+          "2026": 28
+        }
+      }
+    },
+    {
+      "id": "ccinp",
+      "nom": "CCINP / anciens Concours communs polytechniques",
+      "famille": "ingenieurs",
+      "niveau_acces": "CPGE MP/MPI/PC/PSI/TSI/TPC selon année",
+      "source_officielle": "https://www.concours-commun-inp.fr/fr/index.html",
+      "annales_url": "https://www.concours-commun-inp.fr/fr/epreuves/annales.html",
+      "annees_confirmees": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "existe_registre": true,
+      "statut": "registre_partiel",
+      "priorite": "P2",
+      "limites": [
+        "Années attestées dans le registre, sans réaudit HTTP des PDF",
+        "2020 compte 11 entrées seulement, sans conclure à 21 omissions",
+        "épreuves mutualisées avec e3a à ne pas dupliquer."
+      ],
+      "preuves": [
+        {
+          "url": "https://www.concours-commun-inp.fr/fr/epreuves/annales.html",
+          "observation": "Index officiel Annales par filière ; fichiers de registre millésimés 2015–2026.",
+          "controle": "HTML officiel lu le 2026-11-17 ; PDF et ZIP non téléchargés"
+        }
+      ],
+      "registre": {
+        "concours": "CCINP",
+        "effectifs_par_annee": {
+          "2015": 26,
+          "2016": 26,
+          "2017": 24,
+          "2018": 22,
+          "2019": 25,
+          "2020": 11,
+          "2021": 26,
+          "2022": 26,
+          "2023": 32,
+          "2024": 32,
+          "2025": 32,
+          "2026": 32
+        }
+      },
+      "nature_annees": "Années représentées au registre local par URL officielles, sans contrôle HTTP exhaustif des PDF dans cette mission."
+    },
+    {
+      "id": "e3a-polytech",
+      "nom": "e3a-Polytech / archives e3a",
+      "famille": "ingenieurs",
+      "niveau_acces": "CPGE MP/MPI/PC/PSI selon session",
+      "source_officielle": "https://www.e3a-polytech.fr/",
+      "annales_url": "https://www.e3a-polytech.fr/annales-et-rapport/",
+      "annees_confirmees": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "existe_registre": true,
+      "statut": "archive_officielle_hors_registre",
+      "priorite": "P1",
+      "limites": [
+        "Registre seulement 8 écrits spécifiques 2026",
+        "2015–2017 non confirmées",
+        "autres écrits mutualisés CCINP",
+        "date de dépôt Web non égale à année d'examen."
+      ],
+      "preuves": [
+        {
+          "url": "https://www.e3a-polytech.fr/annales-et-rapport/",
+          "observation": "Sections officielles Annales et rapports 2018–2026 ; sujets spécifiques et mutualisés distingués.",
+          "controle": "HTML officiel lu le 2026-11-17 ; PDF et ZIP non téléchargés"
+        }
+      ],
+      "registre": {
+        "concours": "e3a-Polytech",
+        "effectifs_par_annee": {
+          "2026": 8
+        }
+      }
+    },
+    {
+      "id": "banque-pt",
+      "nom": "Banque filière PT",
+      "famille": "ingenieurs",
+      "niveau_acces": "CPGE PT",
+      "source_officielle": "https://www.banquept.fr/",
+      "annales_url": "https://www.banquept.fr/article158.html",
+      "annees_confirmees": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "existe_registre": true,
+      "statut": "archive_officielle_hors_registre",
+      "priorite": "P1",
+      "limites": [
+        "Registre limité à 2026",
+        "années 2015–2016 de rubrique38 = statistiques, pas preuve d'annales",
+        "identifier document Physique B et parties avant dédoublonnage."
+      ],
+      "preuves": [
+        {
+          "url": "https://www.banquept.fr/article158.html",
+          "observation": "Page Les annales écrites, sections 2017–2026.",
+          "controle": "HTML officiel lu le 2026-11-17 ; PDF et ZIP non téléchargés"
+        }
+      ],
+      "registre": {
+        "concours": "Banque PT",
+        "effectifs_par_annee": {
+          "2026": 14
+        }
+      }
+    },
+    {
+      "id": "ats",
+      "nom": "Concours ATS",
+      "famille": "ingenieurs",
+      "niveau_acces": "BTS/BTSA/DUT/BUT puis CPGE ATS adaptée, selon notice",
+      "source_officielle": "https://www.concoursats.fr/",
+      "annales_url": "https://www.concoursats.fr/",
+      "annees_confirmees": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "existe_registre": true,
+      "statut": "archive_officielle_hors_registre",
+      "priorite": "P1",
+      "limites": [
+        "Registre limité à 6 épreuves 2026",
+        "ne pas rétroprojeter les options 2026",
+        "ATS bio relève du SCAV",
+        "2015–2017 non confirmées."
+      ],
+      "preuves": [
+        {
+          "url": "https://www.concoursats.fr/",
+          "observation": "Accueil avec neuf liens annuels ATS 2018–2026 et annonce de nouvelle structure en 2026.",
+          "controle": "HTML officiel lu le 2026-11-17 ; PDF et ZIP non téléchargés"
+        }
+      ],
+      "registre": {
+        "concours": "ATS",
+        "effectifs_par_annee": {
+          "2026": 6
+        }
+      }
+    },
+    {
+      "id": "g2e",
+      "nom": "G2E — Géologie, eau et environnement",
+      "famille": "ingenieurs",
+      "niveau_acces": "CPGE BCPST",
+      "source_officielle": "https://concoursg2e.univ-lorraine.fr/",
+      "annales_url": "https://concoursg2e.univ-lorraine.fr/concours-precedents/",
+      "annees_confirmees": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "existe_registre": true,
+      "statut": "archive_officielle_hors_registre",
+      "priorite": "P1",
+      "limites": [
+        "Registre limité à 6 écrits 2026",
+        "rapport 2026 non repéré",
+        "2015–2016 non confirmées",
+        "chaque matière et annexe reste à contrôler avant ingestion."
+      ],
+      "preuves": [
+        {
+          "url": "https://concoursg2e.univ-lorraine.fr/concours-precedents/",
+          "observation": "Index officiel séparant sujets 2017–2026 et rapports 2018–2025.",
+          "controle": "HTML officiel lu le 2026-11-17 ; PDF et ZIP non téléchargés"
+        }
+      ],
+      "registre": {
+        "concours": "G2E",
+        "effectifs_par_annee": {
+          "2026": 6
+        }
+      }
+    },
+    {
+      "id": "polytechnique-cpge",
+      "nom": "X / X-ENS — concours scientifique",
+      "famille": "ingenieurs-militaires",
+      "niveau_acces": "CPGE scientifique ; conditions françaises/internationales selon voie",
+      "source_officielle": "https://www.polytechnique.edu/admission-cycle-ingenieur/",
+      "annales_url": "https://www.polytechnique.edu/admission-cycle-ingenieur/sujets-et-rapports",
+      "annees_confirmees": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "existe_registre": true,
+      "statut": "corpus_existant_hors_registre_principal",
+      "priorite": "P2",
+      "limites": [
+        "Années ici = tables récentes directement confirmées, pas exhaustivité historique X",
+        "manifest.py distinct de BANQUES_EXTERNES",
+        "anciennes sources parfois tierces",
+        "sujets communs X/ENS une seule fois."
+      ],
+      "preuves": [
+        {
+          "url": "https://www.polytechnique.edu/admission-cycle-ingenieur/sujets-et-rapports",
+          "observation": "Portail officiel Sujets et rapports avec tables récentes ; manifest.py possède aussi des annales Maths A/B 2015–2026.",
+          "controle": "HTML officiel lu le 2026-11-17 ; PDF et ZIP non téléchargés"
+        }
+      ],
+      "registre": {
+        "note": "X/X-ENS : manifest.py pour le corpus historique ; BANQUES_EXTERNES pour X-ENS PSI 2026. L’identité militaire française diffère de certaines voies internationales."
+      }
+    },
+    {
+      "id": "mines-telecom",
+      "nom": "Concours Mines-Télécom",
+      "famille": "ingenieurs",
+      "niveau_acces": "CPGE selon filière ; banques Mines-Ponts, Centrale TSI et Banque PT",
+      "source_officielle": "https://concoursminesponts.fr/banque-mines-ponts/les-ecoles-du-cmt/",
+      "annales_url": "https://concoursminesponts.fr/annales/",
+      "annees_confirmees": [],
+      "existe_registre": false,
+      "statut": "ecrits_mutualises",
+      "priorite": "P2",
+      "limites": [
+        "Le PLAN local dit écrits CCINP : généralisation incorrecte",
+        "vérifier banque par filière et année",
+        "ne pas créer une banque autonome d'écrits CMT."
+      ],
+      "preuves": [
+        {
+          "url": "https://concoursminesponts.fr/annales/",
+          "observation": "Le site Banque Mines-Ponts liste les écoles du CMT ; Centrale décrit aussi l'organisation Mines-Ponts/Mines-Télécom en TSI.",
+          "controle": "HTML officiel lu le 2026-11-17 ; PDF et ZIP non téléchargés"
+        }
+      ]
+    },
+    {
+      "id": "ensta-ieta",
+      "nom": "ENSTA — IETA / ingénieur Défense & Sécurité",
+      "famille": "militaires-ingenieurs",
+      "niveau_acces": "CPGE ; conditions de nationalité française, âge et aptitude IETA selon notice",
+      "source_officielle": "https://www.ensta.fr/formations/ingenieurs/ingenieur-defense-securite/formation-des-ingenieurs-des-etudes-et-techniques-de-larmement-statut-militaire",
+      "annales_url": "https://concoursminesponts.fr/annales/",
+      "annees_confirmees": [],
+      "existe_registre": false,
+      "statut": "ecrits_mutualises",
+      "priorite": "P2",
+      "limites": [
+        "Noms ENSTA/ENSTA Bretagne et règles varient",
+        "pas de papier écrit IETA autonome confirmé",
+        "ne pas rétroprojeter la page actuelle en 2015."
+      ],
+      "preuves": [
+        {
+          "url": "https://concoursminesponts.fr/annales/",
+          "observation": "Page officielle IETA : formation accessible par le concours Mines-Télécom, conditions militaires spécifiques.",
+          "controle": "HTML officiel lu le 2026-11-17 ; PDF et ZIP non téléchargés"
+        }
+      ]
+    },
+    {
+      "id": "ecole-air-cpge",
+      "nom": "École de l’air et de l’espace — CPGE",
+      "famille": "militaires-ingenieurs",
+      "niveau_acces": "CPGE scientifique ; conditions militaires selon notice",
+      "source_officielle": "https://www.ecole-air-espace.fr/la-formation-de-lofficier-aviateur/les-concours-externes/eae-filieres-mp-mpi-pc-psi/",
+      "annales_url": "https://www.ecole-air-espace.fr/la-formation-de-lofficier-aviateur/reglementation/les-annales/",
+      "annees_confirmees": [],
+      "existe_registre": false,
+      "statut": "ecrits_mutualises",
+      "priorite": "P2",
+      "limites": [
+        "Années 2019–2024 de l'index concernent largement rapports d'entretien",
+        "pas de nouveaux écrits militaires correspondants",
+        "voies Licence/Titres distinctes",
+        "histoire non auditée."
+      ],
+      "preuves": [
+        {
+          "url": "https://www.ecole-air-espace.fr/la-formation-de-lofficier-aviateur/reglementation/les-annales/",
+          "observation": "Page Annales : renvoi explicite CCINP et Banque PT pour les écrits CPGE 2022 ; pages d'accès scientifiques actuelles.",
+          "controle": "HTML officiel lu le 2026-11-17 ; PDF et ZIP non téléchargés"
+        }
+      ]
+    },
+    {
+      "id": "ecole-navale",
+      "nom": "École navale — officiers ingénieurs",
+      "famille": "militaires-ingenieurs",
+      "niveau_acces": "CPGE ; nationalité, âge et aptitude selon notice",
+      "source_officielle": "https://www.ecole-navale.fr/formation/formations-officiers/entrer-a-lecole-navale/",
+      "annales_url": "https://www.concours-centrale-supelec.fr/presentation",
+      "annees_confirmees": [],
+      "existe_registre": false,
+      "statut": "ecrits_mutualises",
+      "priorite": "P2",
+      "limites": [
+        "Aucune archive écrite autonome repérée",
+        "ne pas déduire un rattachement historique uniforme pour toutes les voies 2015–2026."
+      ],
+      "preuves": [
+        {
+          "url": "https://www.concours-centrale-supelec.fr/presentation",
+          "observation": "École navale reliée depuis la présentation officielle de Centrale ; site propre renvoyant au recrutement Marine.",
+          "controle": "HTML officiel lu le 2026-11-17 ; PDF et ZIP non téléchargés"
+        }
+      ]
+    },
+    {
+      "id": "enac-ienac",
+      "nom": "ENAC — ingénieur IENAC",
+      "famille": "ingenieurs",
+      "niveau_acces": "CPGE et voies sur titres/apprentissage distinctes",
+      "source_officielle": "https://www.enac.fr/fr/ingenieure-enac",
+      "annales_url": "https://concoursminesponts.fr/banque-mines-ponts/les-ecoles-du-cmt/",
+      "annees_confirmees": [],
+      "existe_registre": false,
+      "statut": "ecrits_mutualises",
+      "priorite": "P2",
+      "limites": [
+        "IENAC, ICNA, IESSA et GSEA sont des voies distinctes",
+        "rattachements historiques non audités",
+        "aucun nouveau jeu de sujets IENAC à créer sans preuve."
+      ],
+      "preuves": [
+        {
+          "url": "https://concoursminesponts.fr/banque-mines-ponts/les-ecoles-du-cmt/",
+          "observation": "ENAC listée officiellement parmi les écoles du CMT.",
+          "controle": "HTML officiel lu le 2026-11-17 ; PDF et ZIP non téléchargés"
+        }
+      ]
+    },
+    {
+      "id": "enac-icna",
+      "nom": "ENAC — ICNA externe / MCTA",
+      "famille": "ingenieurs-fonction-publique",
+      "niveau_acces": "Bac+2 scientifique/technique ou CPGE et équivalences selon notice",
+      "source_officielle": "https://www.enac.fr/fr/mcta-controleur-aerien",
+      "annales_url": null,
+      "annees_confirmees": [],
+      "existe_registre": false,
+      "statut": "ecrits_mutualises",
+      "priorite": "P2",
+      "limites": [
+        "Les annales internes ICNA/IEEAC 2023–2026 liées au bas de page ne sont pas l'externe",
+        "changement de format historique à documenter",
+        "dédoublonner avec inventaire fonction publique."
+      ],
+      "preuves": [
+        {
+          "url": "https://www.enac.fr/fr/mcta-controleur-aerien",
+          "observation": "La page actuelle dit recrutement par la banque CCINP.",
+          "controle": "HTML officiel lu le 2026-11-17 ; PDF et ZIP non téléchargés"
+        }
+      ]
+    },
+    {
+      "id": "enac-iessa",
+      "nom": "ENAC — IESSA bac+2",
+      "famille": "ingenieurs-fonction-publique",
+      "niveau_acces": "L2/120 ECTS, deuxième année de BUT ou diplôme scientifique/technique équivalent selon notice",
+      "source_officielle": "https://www.enac.fr/fr/iessa-ingenierie-des-systemes-electroniques-de-la-securite-aerienne-bac-2",
+      "annales_url": "https://www.enac.fr/fr/iessa-ingenierie-des-systemes-electroniques-de-la-securite-aerienne-bac-2",
+      "annees_confirmees": [
+        2024,
+        2025,
+        2026
+      ],
+      "existe_registre": false,
+      "statut": "archive_officielle_hors_registre",
+      "priorite": "P2",
+      "limites": [
+        "Calaméo lié par ENAC, pas de PDF téléchargé",
+        "même URL Réseaux/Télécom affichée pour 2024 et 2025, à contrôler",
+        "2015–2023 non confirmées."
+      ],
+      "preuves": [
+        {
+          "url": "https://www.enac.fr/fr/iessa-ingenierie-des-systemes-electroniques-de-la-securite-aerienne-bac-2",
+          "observation": "Neuf liens Annales IESSA 2024–2026 : CPGE, GEII, Réseaux et Télécom ; rapport jury 2026.",
+          "controle": "HTML officiel lu le 2026-11-17 ; PDF et ZIP non téléchargés"
+        }
+      ]
+    },
+    {
+      "id": "enac-tseeac",
+      "nom": "ENAC — TSEEAC / GSEA",
+      "famille": "ingenieurs-fonction-publique",
+      "niveau_acces": "Baccalauréat ou équivalent ; conditions fonctionnaire supplémentaires",
+      "source_officielle": "https://www.enac.fr/fr/tseeac-gsea-gestion-de-la-securite-et-exploitation-aeronautique",
+      "annales_url": "https://www.enac.fr/fr/tseeac-gsea-gestion-de-la-securite-et-exploitation-aeronautique",
+      "annees_confirmees": [
+        2024,
+        2025,
+        2026
+      ],
+      "existe_registre": false,
+      "statut": "archive_officielle_hors_registre",
+      "priorite": "P2",
+      "limites": [
+        "GSEA = grade Licence, pas diplôme ingénieur CTI",
+        "livrets Calaméo",
+        "articulation fonction publique",
+        "années antérieures non confirmées."
+      ],
+      "preuves": [
+        {
+          "url": "https://www.enac.fr/fr/tseeac-gsea-gestion-de-la-securite-et-exploitation-aeronautique",
+          "observation": "Page ENAC : accès bac, annales externes 2024/2025/2026 et rapport 2026.",
+          "controle": "HTML officiel lu le 2026-11-17 ; PDF et ZIP non téléchargés"
+        }
+      ]
+    },
+    {
+      "id": "enac-epl",
+      "nom": "ENAC — EPL/S pilote de ligne",
+      "famille": "aeronautique",
+      "niveau_acces": "Voie scientifique supérieure bac+1 ; sous-voies et aptitude selon notice",
+      "source_officielle": "https://www.enac.fr/fr/epl-eleve-pilote-de-ligne",
+      "annales_url": "https://www.enac.fr/fr/epl-eleve-pilote-de-ligne",
+      "annees_confirmees": [
+        2019,
+        2020,
+        2021,
+        2023,
+        2024,
+        2025
+      ],
+      "existe_registre": false,
+      "statut": "archive_officielle_hors_registre",
+      "priorite": "P2",
+      "limites": [
+        "Pas diplôme ingénieur, ligne de raccord secteur aéronautique",
+        "ni 2022 ni 2026 interpolées",
+        "Calaméo sans collecte."
+      ],
+      "preuves": [
+        {
+          "url": "https://www.enac.fr/fr/epl-eleve-pilote-de-ligne",
+          "observation": "Annales externes 2019, 2020, 2021 et maths/physique/anglais 2023–2025 explicitement liées par ENAC.",
+          "controle": "HTML officiel lu le 2026-11-17 ; PDF et ZIP non téléchargés"
+        }
+      ]
+    },
+    {
+      "id": "geipi-general",
+      "nom": "Geipi Polytech — bac général",
+      "famille": "postbac-ingenieurs",
+      "niveau_acces": "Terminale générale et bac de l'année précédente selon règlement",
+      "source_officielle": "https://www.geipi-polytech.org/terminale-generale-scientifique-integrez-une-ecole-dingenieurs-apres-le-bac/",
+      "annales_url": "https://www.geipi-polytech.org/annales-du-concours-geipi-polytech/",
+      "annees_confirmees": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "existe_registre": true,
+      "statut": "liens_seulement",
+      "priorite": "P1",
+      "limites": [
+        "Restriction explicite liens seulement : aucun téléchargement ni injection",
+        "livret unique multi-matières",
+        "registre 2026 seulement maths QCM/spécialité et PC, SVT/NSI/SI non repris",
+        "2015–2020 non confirmées."
+      ],
+      "preuves": [
+        {
+          "url": "https://www.geipi-polytech.org/annales-du-concours-geipi-polytech/",
+          "observation": "Index officiel : six livrets de sujets 2021–2026, corrigés séparés.",
+          "controle": "HTML officiel lu le 2026-11-17 ; PDF et ZIP non téléchargés"
+        }
+      ],
+      "registre": {
+        "concours": "Geipi Polytech",
+        "effectifs_par_annee": {
+          "2026": 3
+        }
+      }
+    },
+    {
+      "id": "geipi-technologique",
+      "nom": "Geipi Polytech — bac technologique",
+      "famille": "postbac-ingenieurs",
+      "niveau_acces": "Terminale STI2D/STL et bacheliers antérieurs selon règlement",
+      "source_officielle": "https://www.geipi-polytech.org/concours-bac-technologique/",
+      "annales_url": null,
+      "annees_confirmees": [],
+      "existe_registre": false,
+      "statut": "dossier_entretien",
+      "priorite": "P3",
+      "limites": [
+        "Pas de livret écrit techno spécifique confirmé",
+        "ne pas utiliser celui du bac général",
+        "pas de rétroprojection aux éditions 2015–2026",
+        "liens seulement."
+      ],
+      "preuves": [
+        {
+          "url": "https://www.geipi-polytech.org/concours-bac-technologique/",
+          "observation": "Page actuelle : étude du dossier et entretien de motivation, calendrier déjà 2027.",
+          "controle": "HTML officiel lu le 2026-11-17 ; PDF et ZIP non téléchargés"
+        }
+      ]
+    },
+    {
+      "id": "avenir-bac",
+      "nom": "Concours Avenir Bac",
+      "famille": "postbac-ingenieurs",
+      "niveau_acces": "Terminale et bac+1 ; profils général/technologique selon règlement",
+      "source_officielle": "https://www.concoursavenir.fr/avenir-bac",
+      "annales_url": "https://www.concoursavenir.fr/annales",
+      "annees_confirmees": [],
+      "existe_registre": false,
+      "statut": "acces_conditionne",
+      "priorite": "P3",
+      "limites": [
+        "Formulaire non soumis",
+        "aucun millésime de livret vérifié",
+        "absence de PDF direct ne signifie pas sujet annuel manquant."
+      ],
+      "preuves": [
+        {
+          "url": "https://www.concoursavenir.fr/annales",
+          "observation": "Lien officiel d'accès aux annales redirige vers /annales : formulaire avec coordonnées et consentement.",
+          "controle": "HTML officiel lu le 2026-11-17 ; PDF et ZIP non téléchargés"
+        }
+      ]
+    },
+    {
+      "id": "puissance-alpha",
+      "nom": "Puissance Alpha — ingénieurs bac+5",
+      "famille": "postbac-ingenieurs",
+      "niveau_acces": "Baccalauréat général/technologique et profils mathématiques selon règlement",
+      "source_officielle": "https://www.puissance-alpha.fr/",
+      "annales_url": "https://www.puissance-alpha.fr/telecharger-les-annales-du-concours-puissance-alpha.html",
+      "annees_confirmees": [
+        2024,
+        2025
+      ],
+      "existe_registre": false,
+      "statut": "acces_conditionne",
+      "priorite": "P3",
+      "limites": [
+        "Années annoncées seulement, PDF non vérifiés",
+        "calendrier écrit 2026 n'atteste pas ses sujets",
+        "distinguer ingénieur, bachelor et rebond",
+        "aucun formulaire soumis."
+      ],
+      "preuves": [
+        {
+          "url": "https://www.puissance-alpha.fr/telecharger-les-annales-du-concours-puissance-alpha.html",
+          "observation": "Titre Annales 2025 mais corps annonçant annales 2024 ; formulaire nominatif et consentement obligatoires.",
+          "controle": "HTML officiel lu le 2026-11-17 ; PDF et ZIP non téléchargés"
+        }
+      ],
+      "nature_annees": "Années annoncées par la page avec accès conditionné, pas PDF publics vérifiés."
+    },
+    {
+      "id": "advance-postbac",
+      "nom": "Concours Advance Post-Bac",
+      "famille": "postbac-ingenieurs",
+      "niveau_acces": "Terminale générale ; STL pour SupBiotech selon conditions",
+      "source_officielle": "https://www.concours-advance.fr/admission-post-bac/presentation-concours-advance/",
+      "annales_url": "https://www.concours-advance.fr/admission-post-bac/annales-corriges-concours-advance/",
+      "annees_confirmees": [],
+      "existe_registre": false,
+      "statut": "acces_conditionne",
+      "priorite": "P3",
+      "limites": [
+        "Pas de millésime annuel confirmé",
+        "profil STL différent, avec oraux",
+        "corrigés officiels ne sont pas rapports de jury",
+        "formulaire non soumis."
+      ],
+      "preuves": [
+        {
+          "url": "https://www.concours-advance.fr/admission-post-bac/annales-corriges-concours-advance/",
+          "observation": "Page officielle : QCM anglais/maths et entretien pour voie générale ; formulaire donnant accès aux annales PDF.",
+          "controle": "HTML officiel lu le 2026-11-17 ; PDF et ZIP non téléchargés"
+        }
+      ]
+    },
+    {
+      "id": "avenir-plus",
+      "nom": "Avenir Plus — admissions parallèles",
+      "famille": "ingenieurs-admissions-paralleles",
+      "niveau_acces": "Bac+1 à bac+4 ; entrée en deuxième/troisième/quatrième année",
+      "source_officielle": "https://www.concoursavenir.fr/avenir-plus",
+      "annales_url": null,
+      "annees_confirmees": [],
+      "existe_registre": false,
+      "statut": "modalites_a_preciser",
+      "priorite": "P3",
+      "limites": [
+        "Pas de banque annuelle d'écrits confirmée",
+        "vérifier règlement pour dossier/entretien/éventuels tests, ne pas étiqueter sans écrit par défaut."
+      ],
+      "preuves": [
+        {
+          "url": "https://www.concoursavenir.fr/avenir-plus",
+          "observation": "Page officielle distingue Avenir Plus d'Avenir Bac et détaille les niveaux supérieurs.",
+          "controle": "HTML officiel lu le 2026-11-17 ; PDF et ZIP non téléchargés"
+        }
+      ]
+    },
+    {
+      "id": "advance-parallele",
+      "nom": "Advance Parallèle",
+      "famille": "ingenieurs-admissions-paralleles",
+      "niveau_acces": "Bacheliers et étudiants BUT/DUT/Licence ; niveau selon école",
+      "source_officielle": "https://www.concours-advance.fr/admission-parallele/presentation-advance-parallele/",
+      "annales_url": null,
+      "annees_confirmees": [],
+      "existe_registre": false,
+      "statut": "epreuves_non_documentees",
+      "priorite": "P3",
+      "limites": [
+        "Pas de sujet annuel public confirmé",
+        "ne pas confondre dossier d'entrée et absence d'épreuve."
+      ],
+      "preuves": [
+        {
+          "url": "https://www.concours-advance.fr/admission-parallele/presentation-advance-parallele/",
+          "observation": "Le site annonce validation du dossier puis oral de motivation ET épreuves des écoles choisies.",
+          "controle": "HTML officiel lu le 2026-11-17 ; PDF et ZIP non téléchargés"
+        }
+      ]
+    },
+    {
+      "id": "insa",
+      "nom": "Groupe INSA — post-bac et admissions parallèles",
+      "famille": "postbac-ingenieurs",
+      "niveau_acces": "Baccalauréat et niveaux supérieurs selon voie",
+      "source_officielle": "https://www.groupe-insa.fr/preparer/comment-candidater",
+      "annales_url": null,
+      "annees_confirmees": [],
+      "existe_registre": false,
+      "statut": "admission_sur_dossier",
+      "priorite": "P3",
+      "limites": [
+        "Conditions et entretiens propres à chaque voie à relever",
+        "pas de banque annuelle d'écrits repérée, donc pas douze années de sujets manquants."
+      ],
+      "preuves": [
+        {
+          "url": "https://www.groupe-insa.fr/preparer/comment-candidater",
+          "observation": "La page Comment candidater ? traite des dossiers complets et des voies d'admission.",
+          "controle": "HTML officiel lu le 2026-11-17 ; PDF et ZIP non téléchargés"
+        }
+      ]
+    },
+    {
+      "id": "universites-technologie",
+      "nom": "Groupe UT — UTBM/UTC/UTT",
+      "famille": "postbac-ingenieurs",
+      "niveau_acces": "Baccalauréat puis niveaux supérieurs selon cursus/crédits",
+      "source_officielle": "https://www.groupe-ut.fr/informations-pratiques/",
+      "annales_url": null,
+      "annees_confirmees": [],
+      "existe_registre": false,
+      "statut": "dossier_entretien",
+      "priorite": "P3",
+      "limites": [
+        "Dates de calendrier 2025/2026 ne sont pas des millésimes de sujets",
+        "pas de banque autonome d'écrits confirmée."
+      ],
+      "preuves": [
+        {
+          "url": "https://www.groupe-ut.fr/informations-pratiques/",
+          "observation": "Page officielle : dossier commun, puis entretien si résultats scolaires conformes aux attentes.",
+          "controle": "HTML officiel lu le 2026-11-17 ; PDF et ZIP non téléchargés"
+        }
+      ]
+    },
+    {
+      "id": "prepa-inp",
+      "nom": "La Prépa des INP",
+      "famille": "postbac-ingenieurs",
+      "niveau_acces": "Baccalauréat ; puis cycle préparatoire intégré",
+      "source_officielle": "https://www.groupe-inp.fr/la-prepa-des-inp/criteres-dadmission",
+      "annales_url": null,
+      "annees_confirmees": [],
+      "existe_registre": false,
+      "statut": "admission_sur_dossier",
+      "priorite": "P3",
+      "limites": [
+        "Distinguer admission et affectation après prépa d'un concours national écrit",
+        "aucune annale écrite autonome confirmée."
+      ],
+      "preuves": [
+        {
+          "url": "https://www.groupe-inp.fr/la-prepa-des-inp/criteres-dadmission",
+          "observation": "Page Critères d'admission : dossier scolaire, motivation, spécialités et évaluation des candidatures.",
+          "controle": "HTML officiel lu le 2026-11-17 ; PDF et ZIP non téléchargés"
+        }
+      ]
+    },
+    {
+      "id": "gay-lussac-cpi",
+      "nom": "Fédération Gay-Lussac — CPI chimie",
+      "famille": "postbac-ingenieurs",
+      "niveau_acces": "Baccalauréat admissible selon cursus",
+      "source_officielle": "https://20ecolesdechimie.com/etre-admis/",
+      "annales_url": "https://20ecolesdechimie.com/les-classes-preparatoires-integrees/",
+      "annees_confirmees": [],
+      "existe_registre": false,
+      "statut": "dossier_entretien",
+      "priorite": "P3",
+      "limites": [
+        "Ne pas fabriquer de banque annuelle d'écrits",
+        "admissions après licence/BUT/BTS distinctes, non auditées ici."
+      ],
+      "preuves": [
+        {
+          "url": "https://20ecolesdechimie.com/les-classes-preparatoires-integrees/",
+          "observation": "Page CPI officielle : sélection sur dossier, entretien de motivation, puis accès aux écoles sur contrôle continu.",
+          "controle": "HTML officiel lu le 2026-11-17 ; PDF et ZIP non téléchargés"
+        }
+      ]
+    },
+    {
+      "id": "veto-postbac",
+      "nom": "Concours vétérinaire post-bac ENV publiques",
+      "famille": "postbac-veterinaire",
+      "niveau_acces": "Terminale générale via Parcoursup, selon règlement",
+      "source_officielle": "https://www.concours-veto-postbac.fr/",
+      "annales_url": "https://www.concours-veto-postbac.fr/concours/epreuves-admission/",
+      "annees_confirmees": [],
+      "existe_registre": false,
+      "statut": "epreuves_sans_annales_annuelles_confirmees",
+      "priorite": "P2",
+      "limites": [
+        "Ce n'est pas une admission seulement sur dossier/oral",
+        "pas de sujet annuel complet public confirmé",
+        "ne pas extrapoler avant création de la voie."
+      ],
+      "preuves": [
+        {
+          "url": "https://www.concours-veto-postbac.fr/concours/epreuves-admission/",
+          "observation": "Page officielle : 4 mini-entretiens et 3 QCM informatisés (maths, données, logique/spatial) ; rapport 2026 sur l'accueil.",
+          "controle": "HTML officiel lu le 2026-11-17 ; PDF et ZIP non téléchargés"
+        }
+      ],
+      "rapports_annees_confirmees": [
+        2026
+      ],
+      "rapport_url": "https://www.concours-veto-postbac.fr/wp-content/uploads/2026/09/Rapport_Concours_ENVF_Public_2026_VD.pdf"
+    },
+    {
+      "id": "gei-univ",
+      "nom": "GEI-UNIV — admission universitaire",
+      "famille": "ingenieurs-admissions-paralleles",
+      "niveau_acces": "Cursus universitaire éligible selon école/notice",
+      "source_officielle": "https://www.geiuniv.com/",
+      "annales_url": "https://www.geiuniv.com/procedure/les-epreuves/",
+      "annees_confirmees": [],
+      "existe_registre": false,
+      "statut": "epreuves_sans_archive_annuelle_confirmee",
+      "priorite": "P2",
+      "limites": [
+        "Pas d'archive annuelle 2015–2026 validée",
+        "pas quinze sujets par école",
+        "candidats uniquement X/ENSTA L3 ont les épreuves de l'X, pas GEI-UNIV",
+        "notices en cours déjà 2027."
+      ],
+      "preuves": [
+        {
+          "url": "https://www.geiuniv.com/procedure/les-epreuves/",
+          "observation": "Page officielle : une journée commune avec 4 écrits, français, scientifique 1, anglais, scientifique 2.",
+          "controle": "HTML officiel lu le 2026-11-17 ; PDF et ZIP non téléchargés"
+        }
+      ]
+    },
+    {
+      "id": "agro-veto-bcpst",
+      "nom": "Agro-Véto — CPGE BCPST",
+      "famille": "agro-veto",
+      "niveau_acces": "CPGE BCPST",
+      "source_officielle": "https://www.concours-agro-veto.fr/concours/concours-cpge-bcpst",
+      "annales_url": "https://www.concours-agro-veto.fr/archives-bilans-statistiques/archives-sujets-rapports/sujets-rapports-concours-cpge-bcpst/epreuves-ecrites-concours-cpge-bcpst",
+      "annees_confirmees": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "existe_registre": true,
+      "statut": "archive_officielle_hors_registre",
+      "priorite": "P1",
+      "limites": [
+        "Années lues dans les libellés de sujets, pas déduites du dossier de dépôt 2025-10.",
+        "Pages de conditions déjà partiellement passées en 2027 : ne pas appliquer ces règles aux anciennes sessions.",
+        "Registre limité à 2026 ; autres millésimes à relever par épreuve et annexes."
+      ],
+      "preuves": [
+        {
+          "url": "https://www.concours-agro-veto.fr/archives-bilans-statistiques/archives-sujets-rapports/sujets-rapports-concours-cpge-bcpst/epreuves-ecrites-concours-cpge-bcpst",
+          "observation": "Liens de sujets écrits explicitement millésimés 2015–2026 sur cette archive officielle.",
+          "controle": "HTML officiel lu le 2026-11-17 ; aucun PDF téléchargé"
+        }
+      ],
+      "registre": {
+        "concours": "Agro-Véto",
+        "effectifs_par_annee": {
+          "2026": 8
+        }
+      }
+    },
+    {
+      "id": "agro-veto-tb",
+      "nom": "Agro-Véto — CPGE TB",
+      "famille": "agro-veto",
+      "niveau_acces": "CPGE TB",
+      "source_officielle": "https://www.concours-agro-veto.fr/concours/concours-cpge-tb",
+      "annales_url": "https://www.concours-agro-veto.fr/archives-bilans-statistiques/archives-sujets-rapports/sujets-rapports-concours-cpge-tb/epreuves-ecrites-concours-cpge-tb",
+      "annees_confirmees": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "existe_registre": true,
+      "statut": "archive_officielle_hors_registre",
+      "priorite": "P1",
+      "limites": [
+        "Années lues dans les libellés de sujets, pas déduites du dossier de dépôt 2025-10.",
+        "Pages de conditions déjà partiellement passées en 2027 : ne pas appliquer ces règles aux anciennes sessions.",
+        "Registre limité à 2026 ; autres millésimes à relever par épreuve et annexes."
+      ],
+      "preuves": [
+        {
+          "url": "https://www.concours-agro-veto.fr/archives-bilans-statistiques/archives-sujets-rapports/sujets-rapports-concours-cpge-tb/epreuves-ecrites-concours-cpge-tb",
+          "observation": "Liens de sujets écrits explicitement millésimés 2015–2026 sur cette archive officielle.",
+          "controle": "HTML officiel lu le 2026-11-17 ; aucun PDF téléchargé"
+        }
+      ],
+      "registre": {
+        "concours": "Agro-Véto",
+        "effectifs_par_annee": {
+          "2026": 7
+        }
+      }
+    },
+    {
+      "id": "agro-veto-licence",
+      "nom": "Agro-Véto — Licence / historique voie B",
+      "famille": "agro-veto",
+      "niveau_acces": "Licence éligible ; semestres et mentions selon AGRO/VETO et notice",
+      "source_officielle": "https://www.concours-agro-veto.fr/concours/concours-licence",
+      "annales_url": "https://www.concours-agro-veto.fr/archives-bilans-statistiques/archives-sujets-rapports/sujets-rapports-concours-licence/epreuves-ecrites-concours-licence",
+      "annees_confirmees": [
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "existe_registre": false,
+      "statut": "archive_officielle_hors_registre",
+      "priorite": "P1",
+      "limites": [
+        "Années lues dans les libellés de sujets, pas déduites du dossier de dépôt 2025-10.",
+        "Pages de conditions déjà partiellement passées en 2027 : ne pas appliquer ces règles aux anciennes sessions.",
+        "Années plus anciennes non confirmées, sans conclusion d’absence."
+      ],
+      "preuves": [
+        {
+          "url": "https://www.concours-agro-veto.fr/archives-bilans-statistiques/archives-sujets-rapports/sujets-rapports-concours-licence/epreuves-ecrites-concours-licence",
+          "observation": "Liens de sujets écrits explicitement millésimés 2016–2026 sur cette archive officielle.",
+          "controle": "HTML officiel lu le 2026-11-17 ; aucun PDF téléchargé"
+        }
+      ]
+    },
+    {
+      "id": "agro-veto-but",
+      "nom": "Agro-Véto — BUT",
+      "famille": "agro-veto",
+      "niveau_acces": "BUT / 120 ECTS et spécialités admissibles selon notice",
+      "source_officielle": "https://www.concours-agro-veto.fr/concours/concours-but",
+      "annales_url": "https://www.concours-agro-veto.fr/archives-sujets-rapports/sujets-rapports-concours-but/epreuves-ecrites-concours-but",
+      "annees_confirmees": [
+        2024,
+        2025,
+        2026
+      ],
+      "existe_registre": false,
+      "statut": "archive_officielle_hors_registre",
+      "priorite": "P1",
+      "limites": [
+        "Années lues dans les libellés de sujets, pas déduites du dossier de dépôt 2025-10.",
+        "Pages de conditions déjà partiellement passées en 2027 : ne pas appliquer ces règles aux anciennes sessions.",
+        "Sujets partagés entre BUT, BTSA-BTS et Apprentissage : un seul objet par app_0126_* ; anciennes voies C/C2/DUT à cartographier sans renommage rétroactif.",
+        "Années plus anciennes non confirmées, sans conclusion d’absence."
+      ],
+      "preuves": [
+        {
+          "url": "https://www.concours-agro-veto.fr/archives-sujets-rapports/sujets-rapports-concours-but/epreuves-ecrites-concours-but",
+          "observation": "Liens de sujets écrits explicitement millésimés 2024–2026 sur cette archive officielle.",
+          "controle": "HTML officiel lu le 2026-11-17 ; aucun PDF téléchargé"
+        }
+      ]
+    },
+    {
+      "id": "agro-veto-btsa-bts",
+      "nom": "Agro-Véto — BTSA-BTS",
+      "famille": "agro-veto",
+      "niveau_acces": "BTS/BTSA admissible ; année d’étude et statut selon notice",
+      "source_officielle": "https://www.concours-agro-veto.fr/concours/concours-btsa-bts",
+      "annales_url": "https://www.concours-agro-veto.fr/archives-sujets-rapports/sujets-rapports-concours-btsa-bts/epreuves-ecrites-concours-btsa-bts",
+      "annees_confirmees": [
+        2024,
+        2025,
+        2026
+      ],
+      "existe_registre": false,
+      "statut": "archive_officielle_hors_registre",
+      "priorite": "P1",
+      "limites": [
+        "Années lues dans les libellés de sujets, pas déduites du dossier de dépôt 2025-10.",
+        "Pages de conditions déjà partiellement passées en 2027 : ne pas appliquer ces règles aux anciennes sessions.",
+        "Sujets partagés entre BUT, BTSA-BTS et Apprentissage : un seul objet par app_0126_* ; anciennes voies C/C2/DUT à cartographier sans renommage rétroactif.",
+        "Années plus anciennes non confirmées, sans conclusion d’absence."
+      ],
+      "preuves": [
+        {
+          "url": "https://www.concours-agro-veto.fr/archives-sujets-rapports/sujets-rapports-concours-btsa-bts/epreuves-ecrites-concours-btsa-bts",
+          "observation": "Liens de sujets écrits explicitement millésimés 2024–2026 sur cette archive officielle.",
+          "controle": "HTML officiel lu le 2026-11-17 ; aucun PDF téléchargé"
+        }
+      ]
+    },
+    {
+      "id": "agro-veto-apprentissage",
+      "nom": "Agro-Véto — Apprentissage",
+      "famille": "agro-veto",
+      "niveau_acces": "Supérieur, diplômes bac+2 et assimilés admissibles selon notice et formation",
+      "source_officielle": "https://www.concours-agro-veto.fr/concours/concours-apprentissage",
+      "annales_url": "https://www.concours-agro-veto.fr/archives-sujets-rapports/sujets-rapports-concours-apprentissage",
+      "annees_confirmees": [
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "existe_registre": false,
+      "statut": "archive_officielle_hors_registre",
+      "priorite": "P1",
+      "limites": [
+        "Années lues dans les libellés de sujets, pas déduites du dossier de dépôt 2025-10.",
+        "Pages de conditions déjà partiellement passées en 2027 : ne pas appliquer ces règles aux anciennes sessions.",
+        "Sujets partagés entre BUT, BTSA-BTS et Apprentissage : un seul objet par app_0126_* ; anciennes voies C/C2/DUT à cartographier sans renommage rétroactif.",
+        "Années plus anciennes non confirmées, sans conclusion d’absence."
+      ],
+      "preuves": [
+        {
+          "url": "https://www.concours-agro-veto.fr/archives-sujets-rapports/sujets-rapports-concours-apprentissage",
+          "observation": "Liens de sujets écrits explicitement millésimés 2016–2026 sur cette archive officielle.",
+          "controle": "HTML officiel lu le 2026-11-17 ; aucun PDF téléchargé"
+        }
+      ]
+    }
+  ]
+}
