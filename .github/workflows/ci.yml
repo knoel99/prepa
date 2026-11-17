@@ -53,7 +53,9 @@ jobs:
           cache: pip
 
       - name: Installer les dépendances
-        run: pip install -e ".[dev,web,providers,ocr,capacite]"
+        # Le découpage des rapports et ses tests ouvrent les PDF avec PyMuPDF,
+        # comme le mode rapports du workflow de publication.
+        run: pip install -e ".[dev,web,providers,ocr,capacite]" 'PyMuPDF>=1.24,<2'
 
       - name: Lint (ruff check + format)
         run: |
