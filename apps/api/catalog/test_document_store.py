@@ -505,6 +505,102 @@ class VueDocumentsTests(AvecFront, SimpleTestCase):
         self.assertEqual(introuvable.status_code, 404)
         self.assertEqual(introuvable.json()["detail"], "document introuvable")
 
+    def test_pdf_annale_priorite_demandee_et_repli_dans_les_deux_sens(self):
+        for role in ("sujet", "rapport"):
+            plate = f"annales/enm_auditeurs_cas-pratique-de-droit-civil_2025/{role}.pdf"
+            canonique = f"annales/enm/auditeurs/cas-pratique-de-droit-civil/2025/{role}.pdf"
+            for present_plat, present_canon in (
+                (False, False),
+                (True, False),
+                (False, True),
+                (True, True),
+            ):
+                with self.subTest(role=role, plat=present_plat, canonique=present_canon):
+                    for cle, present, corps in (
+                        (plate, present_plat, b"%PDF-1.4 plat"),
+                        (canonique, present_canon, b"%PDF-1.4 canonique"),
+                    ):
+                        chemin = self.racine / cle
+                        chemin.parent.mkdir(parents=True, exist_ok=True)
+                        chemin.unlink(missing_ok=True)
+                        if present:
+                            chemin.write_bytes(corps)
+                    for cle, presente, autre, autre_presente, corps in (
+                        (plate, present_plat, canonique, present_canon, b"%PDF-1.4 plat"),
+                        (canonique, present_canon, plate, present_plat, b"%PDF-1.4 canonique"),
+                    ):
+                        url = f"/api/catalog/documents/{cle}"
+                        reponse = self.client.get(url, follow=True)
+                        if presente:
+                            self.assertEqual(reponse.redirect_chain, [])
+                            self.assertEqual(_flux(reponse), corps)
+                        elif autre_presente:
+                            self.assertEqual(
+                                reponse.redirect_chain, [(f"/api/catalog/documents/{autre}", 302)]
+                            )
+                            self.assertEqual(reponse.status_code, 200)
+                            self.assertTrue(_flux(reponse).startswith(b"%PDF-1.4 "))
+                        else:
+                            self.assertEqual(reponse.status_code, 404)
+                            self.assertEqual(reponse.redirect_chain, [])
+
+    def test_repli_pdf_annale_conserve_query_et_entetes(self):
+        plate = "annales/enm_auditeurs_note-de-synthese_2025/sujet.pdf"
+        canonique = "annales/enm/auditeurs/note-de-synthese/2025/sujet.pdf"
+        chemin = self.racine / plate
+        chemin.parent.mkdir(parents=True)
+        chemin.write_bytes(b"%PDF-1.4 synthese")
+        for fmt in ("stream", "json", "url"):
+            with self.subTest(format=fmt):
+                query = f"format={fmt}&x=a%2Bb"
+                reponse = self.client.get(f"/api/catalog/documents/{canonique}?{query}")
+                self.assertEqual(reponse.status_code, 302)
+                self.assertEqual(reponse["Location"], f"/api/catalog/documents/{plate}?{query}")
+                self.assertEqual(reponse["Cache-Control"], "private, no-store")
+                self.assertEqual(reponse["X-Robots-Tag"], "noindex")
+                suivi = self.client.get(reponse["Location"])
+                self.assertEqual(suivi.status_code, 200)
+                if fmt == "stream":
+                    self.assertEqual(_flux(suivi), b"%PDF-1.4 synthese")
+                else:
+                    self.assertEqual(suivi.json()["cle"], plate)
+
+    def test_aucun_repli_hors_pdf_annales_ou_vers_identite_voisine(self):
+        for demandee, autre in (
+            (
+                "annales/enm/auditeurs/droit-civil/2025/sujet.md",
+                "annales/enm_auditeurs_droit-civil_2025/sujet.md",
+            ),
+            (
+                "annales/enm/au_diteurs/droit-civil/2025/sujet.pdf",
+                "annales/enm_au_diteurs_droit-civil_2025/sujet.pdf",
+            ),
+            (
+                "annales/enm/auditeurs/droit-civil/2025/sujet.pdf",
+                "annales/enm_auditeurs_droit-civil_2026/sujet.pdf",
+            ),
+            (
+                "annales/enm/auditeurs/droit-civil/2025/rapport.pdf",
+                "annales/enm_auditeurs_droit-civil_2025/sujet.pdf",
+            ),
+            (
+                "copies/enm/auditeurs/droit-civil/2025/opus.pdf",
+                "copies/enm_auditeurs_droit-civil_2025.pdf",
+            ),
+            (
+                "corriges/enm_auditeurs_droit-civil_2025/brut.pdf",
+                "corriges/enm_auditeurs_droit-civil_2025/guide.pdf",
+            ),
+            ("programmes/enm_2025.pdf", "programmes/enm_2026.pdf"),
+        ):
+            with self.subTest(cle=demandee):
+                chemin = self.racine / autre
+                chemin.parent.mkdir(parents=True, exist_ok=True)
+                chemin.write_bytes(b"%PDF-1.4 autre")
+                reponse = self.client.get(f"/api/catalog/documents/{demandee}", follow=True)
+                self.assertEqual(reponse.status_code, 404)
+                self.assertEqual(reponse.redirect_chain, [])
+
     def test_404_absent_invalide_et_methode(self):
         absent = self.client.get("/api/catalog/documents/copies/personne.md")
         self.assertEqual(absent.status_code, 404)

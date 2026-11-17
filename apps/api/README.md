@@ -144,7 +144,10 @@ Le mode `type=corriges` conserve son périmètre : il ne transfère aucun rappor
 
 Voir aussi [PIPELINE.md](../../docs/PIPELINE.md) et [DEPOT-PUBLIC.md](../../docs/DEPOT-PUBLIC.md).
 
-Avant de déclarer un sujet perdu, vérifier aussi son ancienne clé publique
-`annales/<slug>/sujet.pdf`. Une réponse 404 sur la clé hiérarchique ne prouve pas
-l’absence de l’objet sous la clé plate : les six derniers sujets ENM 2025 ont ainsi
-été retrouvés. La synchronisation déplace ces objets vers les clés canoniques.
+Les anciens PDF d’annales restent lisibles pendant la migration des clés. La
+route privilégie la clé demandée ; si elle manque, elle peut rediriger vers la
+clé équivalente existante, plate ou hiérarchique. Les paramètres sont conservés,
+et un document absent aux deux adresses reste en 404. Le nouveau repli de la clé
+hiérarchique vers la clé plate est limité aux PDF d’annales ; le repli inverse
+conserve son comportement existant. Aucun objet n’est déplacé. Les six derniers sujets ENM 2025 ont
+ainsi été retrouvés dans les anciennes clés publiques du stockage.
