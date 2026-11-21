@@ -80,6 +80,7 @@ describe("familles de concours", () => {
         "Lettres et sciences sociales",
         "Post-bac et lycée",
         "Examens scolaires",
+        "Certifications",
         "Diplômes professionnels",
         "Arts et culture",
         "Compétitions scolaires",
