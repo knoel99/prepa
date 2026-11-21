@@ -4,12 +4,10 @@ from __future__ import annotations
 
 import logging
 
-from django.conf import settings
 from django.contrib import admin
 from django.db import connection
-from django.http import Http404, JsonResponse
+from django.http import JsonResponse
 from django.urls import include, path
-from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
 log = logging.getLogger(__name__)
 
@@ -34,27 +32,8 @@ def healthz(_request):
     return JsonResponse({"status": "ok"})
 
 
-class _ReserveAuDebug:
-    """Hors DEBUG, le document n'est pas servi : seul le développement le lit."""
-
-    def dispatch(self, request, *args, **kwargs):
-        if not settings.DEBUG:
-            raise Http404
-        return super().dispatch(request, *args, **kwargs)
-
-
-class SchemaSiDebug(_ReserveAuDebug, SpectacularAPIView):
-    """Schéma OpenAPI, seulement si DEBUG."""
-
-
-class DocsSiDebug(_ReserveAuDebug, SpectacularSwaggerView):
-    """Swagger UI, seulement si DEBUG."""
-
-
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("healthz", healthz),
     path("api/catalog/", include("catalog.urls")),
-    path("api/schema/", SchemaSiDebug.as_view(), name="schema"),
-    path("api/docs/", DocsSiDebug.as_view(url_name="schema"), name="swagger-ui"),
 ]

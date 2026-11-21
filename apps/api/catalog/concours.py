@@ -9,7 +9,37 @@ un libellé dont le slug diffère du segment (« CentraleSupélec » saisi à la
 from __future__ import annotations
 
 from bellecopie.corpus.index import _slugify
-from catalog.annales_dossiers import LIBELLES_CONCOURS
+
+# Segment de concours → libellé affiché. Stable : on n'invente pas un nom de banque.
+# Le slug du libellé redonne le jeton (« Centrale-Supélec » → `centrale-supelec`) : sinon
+# la fiche prendrait un slug que le registre ne connaît pas, donc sans URL officielle.
+LIBELLES_CONCOURS: dict[str, str] = {
+    "x-ens": "X-ENS",
+    "x": "X",
+    "ccinp": "CCINP",
+    "centrale-supelec": "Centrale-Supélec",
+    "mines-ponts": "Mines-Ponts",
+    "agro-veto": "Agro-Véto",
+    "banque-pt": "Banque PT",
+    "hec": "HEC",
+    "bce": "BCE",
+    "ecricome": "ECRICOME",
+    "e3a-polytech": "e3a-Polytech",
+    "ens": "ENS",
+    "ats": "ATS",
+    "g2e": "G2E",
+    "centrale": "Centrale",
+    "mines": "Mines",
+    "agregation": "Agrégation",
+    "capes": "CAPES",
+    "insp": "INSP",
+    "iep": "IEP",
+    "bel": "BEL",
+    "enm": "ENM",
+    "geipi-polytech": "Geipi Polytech",
+    "concours-general": "Concours général",
+    "dnb": "DNB",
+}
 
 
 def concours_canonique(valeur: str) -> str:
@@ -32,12 +62,3 @@ JETONS_INTERDITS = tuple(
         if _slugify(libelle) == jeton and jeton != libelle
     )
 )
-
-
-def facettes_concours() -> list[str]:
-    """Concours distincts, dans l'ordre d'affichage alphabétique du libellé stocké."""
-    from catalog.models import ExamContext
-
-    return list(
-        ExamContext.objects.order_by("concours").values_list("concours", flat=True).distinct()
-    )

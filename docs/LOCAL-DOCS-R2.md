@@ -1,8 +1,8 @@
 # Documents fichiers — disque local et Cloudflare R2
 
-Contrat de lecture V1 pour les PDF et Markdown **hors base**. Les routes
-`sujet` / `rapport` redirigent toujours vers l'URL de la banque. Le Markdown
-des copies publiées en base reste dans `GeneratedCopy.contenu`.
+Contrat de lecture V1 pour les PDF et Markdown **hors base**. La fiche donne
+l'URL de la banque (`sujet_url` / `rapport_url`). Le Markdown des copies
+publiées en base reste dans `GeneratedCopy.contenu`.
 
 Les drapeaux `has_sujet_markdown`, `has_rapport_markdown`, `has_sujet_pdf`,
 `has_rapport_pdf`, `has_copie_markdown` et `has_copie_pdf` décrivent les clés
@@ -95,44 +95,36 @@ sync n'envoie pas les liens symboliques.
 
 ## Endpoints
 
-Préfixe inchangé : `/api/catalog/`. Une seule route nouvelle.
+Préfixe : `/api/catalog/`.
 
 `GET /api/catalog/documents/<cle>`
 
 `<cle>` contient des barres obliques (`annales/x-ens_mp_maths-a_2022/sujet.pdf`).
 Pas de slash final. Autre méthode : **405**.
 
-Paramètre `format` : `json`, `text`, `url`, `stream`. Valeur inconnue : **400**
-`{"detail": "format inconnu"}`.
+Un seul corps par clé : ni paramètre `format`, ni négociation par `Accept`.
 
 ### Markdown (`.md`, `.markdown`)
 
-| Requête | Statut | Content-Type | Corps |
-|---|---|---|---|
-| défaut | 200 | `text/markdown; charset=utf-8` | texte UTF-8 |
-| `?format=json`, ou `Accept: application/json` sans `format` | 200 | `application/json` | `{"cle", "content_type": "text/markdown", "contenu"}` |
-| `?format=text` | 200 | `text/markdown; charset=utf-8` | texte, même si `Accept` vaut JSON |
-| `?format=url` ou `?format=stream` | 400 | `application/json` | `{"detail": "format non applicable"}` |
-| UTF-8 illisible | 415 | `application/json` | `{"detail": "document illisible"}` |
+`200`, `text/markdown; charset=utf-8`, `Cache-Control: public, max-age=60`.
+UTF-8 illisible : **415** `{"detail": "document illisible"}`.
 
-`Cache-Control: public, max-age=60` sur les 200.
+### Source LaTeX d'un corrigé (`corriges/<slug>/{brut,guide}.tex`)
+
+`200`, `text/plain; charset=utf-8`, `Content-Disposition: inline`,
+`Cache-Control: public, max-age=3600`.
 
 ### PDF
 
-| Stockage | Requête | Statut | Résultat |
-|---|---|---|---|
-| `local` | défaut ou `?format=stream` | 200 | `application/pdf`, flux (`FileResponse`), `Content-Disposition: inline` |
-| `r2` | défaut | 302 | `Location` = URL pré-signée (GET, signature `s3v4`, région `auto`). `Cache-Control: private, no-store` |
-| `r2` | `?format=stream` | 200 | `application/pdf`, flux proxifié depuis `GetObject` |
-| `local` ou `r2` | `?format=url` ou `?format=json` | 200 | `{"cle", "content_type": "application/pdf", "url"}`. Local : URL absolue de ce endpoint (flux). R2 : URL pré-signée |
-| les deux | `?format=text` | 400 | `{"detail": "format non applicable"}` |
+| Stockage | Statut | Résultat |
+|---|---|---|
+| `local` | 200 | `application/pdf`, flux (`FileResponse`), `Content-Disposition: inline`, `Cache-Control: public, max-age=3600` |
+| `r2` | 302 | `Location` = URL pré-signée (GET, signature `s3v4`, région `auto`). `Cache-Control: private, no-store` |
 
-Le flux local porte `Cache-Control: public, max-age=3600`. Le JSON d'URL est
-`private, no-store` en R2 (l'URL expire) et `public, max-age=60` en local.
-
-Le flux (local ou `?format=stream`) et la redirection 302 R2 envoient
-`X-Robots-Tag: noindex`. La fiche HTML du site est la page indexable ; le JSON
-d'URL n'est pas un PDF. L'objet dans le bucket n'est pas modifié.
+Le flux local et la redirection 302 R2 envoient `X-Robots-Tag: noindex`. La
+fiche HTML du site est la page indexable. L'objet dans le bucket n'est pas modifié.
+En R2, le cas courant ne fait qu'un `HEAD` avant la signature : l'équivalent plat
+ou hiérarchique d'une annale n'est cherché (302 vers lui) que si la clé demandée manque.
 
 ### Erreurs communes
 
@@ -277,8 +269,6 @@ cd apps/api && python manage.py runserver 127.0.0.1:8000
 # BELLECOPIE_FRONT_SECRET est celui de l'API (en-tête X-Bellecopie-Front).
 curl -s -H "X-Bellecopie-Front: $BELLECOPIE_FRONT_SECRET" \
   http://127.0.0.1:8000/api/catalog/documents/annales/x-ens_mp_maths-a_2022/sujet.md
-curl -s -H "X-Bellecopie-Front: $BELLECOPIE_FRONT_SECRET" \
-  http://127.0.0.1:8000/api/catalog/documents/annales/x-ens_mp_maths-a_2022/sujet.md?format=json
 curl -sD- -o /dev/null -H "X-Bellecopie-Front: $BELLECOPIE_FRONT_SECRET" \
   http://127.0.0.1:8000/api/catalog/documents/annales/x-ens_mp_maths-a_2022/sujet.pdf
 ```

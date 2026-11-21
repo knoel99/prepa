@@ -88,7 +88,6 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "rest_framework",
-    "drf_spectacular",
     "catalog",
     # Fonctions retirées : modèles et migrations gardés jusqu'à l'export du propriétaire
     # (docs/POSTGRES-ET-EXPORT.md). Rien ne les lit ni ne les écrit.
@@ -241,19 +240,6 @@ REST_FRAMEWORK = {
         # ensemble. Haut : le cache Next (revalidate) absorbe déjà l'essentiel.
         "anon_serveur": os.getenv("API_THROTTLE_ANON_SERVEUR", "6000/min"),
     },
-    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
-}
-
-# Schéma OpenAPI + Swagger UI (drf-spectacular) : introspection des vues DRF.
-# /api/schema/ et /api/docs/ ne répondent que si DEBUG (config.urls).
-SPECTACULAR_SETTINGS = {
-    "TITLE": f"{BELLECOPIE_MARQUE} — API catalogue",
-    "DESCRIPTION": (
-        "API publique en lecture seule : catalogue des épreuves ingérées, détail, "
-        "liens officiels sujet/rapport, corrigés hébergés, "
-        "documents fichiers (disque local ou Cloudflare R2)."
-    ),
-    "VERSION": "1.0.0",
 }
 
 # Sécurité en prod (derrière le proxy TLS de Render).

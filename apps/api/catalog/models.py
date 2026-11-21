@@ -46,10 +46,9 @@ class ExamContext(models.Model):
     chemin_rapport_md = models.CharField(max_length=1024, blank=True, default="")
     chemin_copie_md = models.CharField(max_length=1024, blank=True, default="")
     # Clés de copies, une par fichier déjà nommé. Vide : rien n'est inventé.
-    # Remplie plus tard ; cette migration n'écrit pas les lignes du catalogue.
     cles_copies = models.JSONField(blank=True, default=list)
     # Épreuve commune : les sigles qui partagent le fichier, première = clé canonique.
-    # Vide pour une épreuve simple. Le sync du process web remplit ces listes.
+    # Vide pour une épreuve simple. La synchro R2 remplit ces listes.
     filieres_liees = models.JSONField(blank=True, default=list)
     # Clés d'annales réellement servies (souvent la filière canonique). Vide :
     # la présence se déduit du chemin de la ligne.
@@ -121,7 +120,7 @@ NATURES_CORRIGE = (NatureCopie.CORRIGE_BRUT, NatureCopie.CORRIGE_GUIDE)
 
 
 class GeneratedCopy(models.Model):
-    """Une copie IA pré-générée (gratuite) rattachée à une épreuve.
+    """Une copie IA pré-générée rattachée à une épreuve.
 
     Une épreuve peut avoir plusieurs copies (une par provider/run) ; une seule est
     typiquement publiée. `nature` dit ce que la ligne publie (copie IA d'origine,

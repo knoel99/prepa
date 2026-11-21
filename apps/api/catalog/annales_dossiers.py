@@ -22,38 +22,8 @@ from pathlib import Path
 
 from bellecopie.corpus.index import slug as slug_canonique
 from catalog.alias_identite import libelles_canoniques
+from catalog.concours import LIBELLES_CONCOURS
 from catalog.filieres import LIBELLES, decouper_liste
-
-# Jeton de dossier → libellé affiché. Stable : on n'invente pas un nom de banque.
-# Le slug du libellé redonne le jeton (« Centrale-Supélec » → `centrale-supelec`) : sinon
-# la fiche prendrait un slug que le registre ne connaît pas, donc sans URL officielle.
-LIBELLES_CONCOURS: dict[str, str] = {
-    "x-ens": "X-ENS",
-    "x": "X",
-    "ccinp": "CCINP",
-    "centrale-supelec": "Centrale-Supélec",
-    "mines-ponts": "Mines-Ponts",
-    "agro-veto": "Agro-Véto",
-    "banque-pt": "Banque PT",
-    "hec": "HEC",
-    "bce": "BCE",
-    "ecricome": "ECRICOME",
-    "e3a-polytech": "e3a-Polytech",
-    "ens": "ENS",
-    "ats": "ATS",
-    "g2e": "G2E",
-    "centrale": "Centrale",
-    "mines": "Mines",
-    "agregation": "Agrégation",
-    "capes": "CAPES",
-    "insp": "INSP",
-    "iep": "IEP",
-    "bel": "BEL",
-    "enm": "ENM",
-    "geipi-polytech": "Geipi Polytech",
-    "concours-general": "Concours général",
-    "dnb": "DNB",
-}
 
 _DOSSIER = re.compile(
     r"^(?P<concours>[a-z0-9]+(?:-[a-z0-9]+)*)"

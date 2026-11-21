@@ -664,9 +664,8 @@ class SyncCatalogTests(TestCase):
         for ligne in ExamContext.objects.exclude(pk=cible.pk):
             self.assertEqual(ligne.sujet_url, "https://banque.example/ccinp")
             self.assertEqual(ligne.copies.count(), 0)
-        redirection = ClientFront().get(f"/api/catalog/epreuves/{SLUG_CCINP}/sujet")
-        self.assertEqual(redirection.status_code, 302)
-        self.assertEqual(redirection["Location"], "https://banque.example/ccinp")
+        detail = ClientFront().get(f"/api/catalog/epreuves/{SLUG_CCINP}/")
+        self.assertEqual(detail.json()["sujet_url"], "https://banque.example/ccinp")
 
     def test_rattache_copie_et_corriges_du_meme_fournisseur(self):
         """L'unicité est (épreuve, provider, nature) : un corrigé ne doit pas

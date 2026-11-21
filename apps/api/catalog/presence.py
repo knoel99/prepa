@@ -147,6 +147,11 @@ def presence_de(epreuve, cles: frozenset[str]) -> PresenceDocuments:
     )
 
 
+def presence_fiche(epreuve) -> PresenceDocuments:
+    """Drapeaux d'une fiche ; une colonne nulle relit l'inventaire (mis en cache)."""
+    return presence_de(epreuve, cles_publiees() if epreuve.presence is None else frozenset())
+
+
 def _present(cles: frozenset[str], *candidats: str) -> bool:
     return any(candidat in cles for candidat in candidats)
 

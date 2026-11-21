@@ -270,9 +270,7 @@ class ApiTests(AvecFront, TestCase):
         self.assertEqual(
             self.client.get("/api/catalog/epreuves/ens_mp_maths-c_2020/").status_code, 200
         )
-        redir = self.client.get("/api/catalog/epreuves/hec_ecg_esh_2025/sujet")
-        self.assertEqual(redir.status_code, 302)
-        self.assertEqual(redir["Location"], "https://exemple.test/hec-sujet.pdf")
+        self.assertEqual(hec.json()["sujet_url"], "https://exemple.test/hec-sujet.pdf")
         filtre = self.client.get(
             "/api/catalog/epreuves/", {"concours": "hec", "filiere": "ECG", "annee": "2025"}
         )
@@ -505,10 +503,9 @@ class UrlsOfficiellesTests(AvecFront, TestCase):
             has_rapport=True,
         )
 
-    def test_pdf_redirige_vers_la_banque(self):
-        r = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2022/sujet")
-        self.assertEqual(r.status_code, 302)
-        self.assertIn("polytechnique.edu", r["Location"])
+    def test_sujet_pointe_vers_la_banque(self):
+        r = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2022/")
+        self.assertIn("polytechnique.edu", r.json()["sujet_url"])
 
     def test_markdown_sujet_non_heberge(self):
         r = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2022/sujet/markdown")
@@ -527,9 +524,8 @@ class UrlsOfficiellesTests(AvecFront, TestCase):
         liste = self.client.get("/api/catalog/epreuves/", {"matiere": "Maths A"})
         ligne = liste.json()["results"][0]
         self.assertEqual(ligne["sujet_url"], "https://exemple.test/sujet.pdf")
-        r = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2022/sujet")
-        self.assertEqual(r.status_code, 302)
-        self.assertEqual(r["Location"], "https://exemple.test/sujet.pdf")
+        r = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2022/")
+        self.assertEqual(r.json()["sujet_url"], "https://exemple.test/sujet.pdf")
 
     def test_drapeaux_suivent_l_url_du_registre(self):
         """Drapeaux faux et URL vides en base : l'API dit vrai dès que le registre a l'URL."""
@@ -556,7 +552,7 @@ class UrlsOfficiellesTests(AvecFront, TestCase):
         self.assertFalse(r.json()["has_rapport"])
         self.assertIsNone(r.json()["sujet_url"])
 
-    def test_rapport_2026_redirige_vers_la_banque(self):
+    def test_rapport_2026_pointe_vers_la_banque(self):
         ExamContext.objects.create(
             concours="X-ENS",
             filiere="MP",
@@ -565,13 +561,10 @@ class UrlsOfficiellesTests(AvecFront, TestCase):
             slug="x-ens_mp_maths-a_2026",
             has_sujet=True,
         )
-        # Rapport 2026 publié par l'X (relevé le 2026-11-10) : redirection comme le sujet.
-        rapport = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2026/rapport")
-        self.assertEqual(rapport.status_code, 302)
-        self.assertIn("polytechnique.edu", rapport["Location"])
-        sujet = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2026/sujet")
-        self.assertEqual(sujet.status_code, 302)
-        self.assertIn("polytechnique.edu", sujet["Location"])
+        # Rapport 2026 publié par l'X (relevé le 2026-11-10), comme le sujet.
+        fiche = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2026/").json()
+        self.assertIn("polytechnique.edu", fiche["rapport_url"])
+        self.assertIn("polytechnique.edu", fiche["sujet_url"])
 
 
 class SeedDemoTests(AvecFront, TestCase):
@@ -1006,7 +999,7 @@ class AliasSlugEpreuveTests(AvecFront, TestCase):
         self.assertEqual(r.json()["slug"], "x_mp_maths-b_2025")
 
     def test_epreuve_par_slug_resout_avant_la_ligne_orpheline(self):
-        from catalog.views import epreuve_par_slug
+        from catalog.fiches import epreuve_par_slug
 
         qs = ExamContext.objects.all()
         self.assertEqual(epreuve_par_slug(qs, "x-ens_mp_maths-b_2025").slug, "x_mp_maths-b_2025")

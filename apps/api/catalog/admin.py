@@ -27,7 +27,3 @@ class GeneratedCopyAdmin(admin.ModelAdmin):
     list_filter = ("nature", "avec_rapport_jury", "published", "provider")
     search_fields = ("epreuve__slug",)
     readonly_fields = ("meta", "created_at", "updated_at")
-
-    @admin.display(description="type")
-    def type(self, obj: GeneratedCopy) -> str:
-        return obj.type

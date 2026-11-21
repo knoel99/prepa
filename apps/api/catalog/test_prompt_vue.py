@@ -166,9 +166,6 @@ class PromptVueTests(TestCase):
                 self.assertTrue(fiche["has_sujet"])
                 self.assertFalse(fiche["has_sujet_pdf"])
                 self.assertEqual(fiche["sujet_url"], officiel)
-                redirection = self.client.get(f"/api/catalog/epreuves/{slug}/sujet", **entetes)
-                self.assertEqual(redirection.status_code, 302)
-                self.assertEqual(redirection.headers["Location"], officiel)
                 sujet = self._get(slug).json()["documents"][0]
                 self.assertEqual(sujet["url"], officiel)
                 self.assertEqual(sujet["libelle"], "Sujet officiel (page HTML)")
@@ -176,11 +173,18 @@ class PromptVueTests(TestCase):
 
 class LienDocumentTests(TestCase):
     def test_officiel_puis_pdf_heberge(self):
-        from catalog.prompt_vue import PREFIXE_DOCUMENTS, _lien
+        from catalog.presence import PresenceDocuments
+        from catalog.prompt_vue import _lien
 
-        cle = "annales/mines-ponts/mp/maths-2/2026/sujet.pdf"
-        self.assertEqual(
-            _lien("https://banque.example/s.pdf", True, cle), "https://banque.example/s.pdf"
+        ep = ExamContext(
+            concours="Mines-Ponts", filiere="MP", matiere="Maths 2", annee=2026, slug="m_2026"
         )
-        self.assertEqual(_lien(None, True, cle), PREFIXE_DOCUMENTS + cle)
-        self.assertIsNone(_lien(None, False, cle))
+        avec_pdf = PresenceDocuments(sujet_pdf=True)
+        with patch("catalog.fiches.urls_epreuve", return_value=(None, None)):
+            self.assertEqual(
+                _lien(ep, avec_pdf, "sujet"),
+                "/api/catalog/documents/annales/mines-ponts/mp/maths-2/2026/sujet.pdf",
+            )
+            self.assertIsNone(_lien(ep, PresenceDocuments(), "sujet"))
+        ep.sujet_url = "https://banque.example/s.pdf"
+        self.assertEqual(_lien(ep, avec_pdf, "sujet"), "https://banque.example/s.pdf")

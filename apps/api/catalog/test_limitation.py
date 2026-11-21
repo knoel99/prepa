@@ -56,7 +56,7 @@ class LectureCatalogueTests(TestCase):
             self.assertEqual(self._liste().status_code, 200)
 
     def test_vue_fonction_partage_le_plafond(self):
-        sujet = "/api/catalog/epreuves/personne/sujet"
+        sujet = "/api/catalog/epreuves/personne/sujet/markdown"
         with mock.patch.object(LectureVisiteur, "get_rate", return_value="2/min"):
             self.assertEqual(self._get(sujet).status_code, 404)
             self.assertEqual(self._liste().status_code, 200)

@@ -104,20 +104,6 @@ class FrontSecretTests(TestCase):
         self.assertEqual(detail.headers["Cache-Control"], "public, max-age=60")
         self.assertIn("x-bellecopie-front", detail.headers["Vary"].lower())
 
-    def test_redirections_sujet_et_rapport(self):
-        for chemin, cible in (
-            (f"/api/catalog/epreuves/{SLUG}/sujet", "https://banque.example/sujet.pdf"),
-            (f"/api/catalog/epreuves/{SLUG}/rapport", "https://banque.example/rapport.pdf"),
-        ):
-            with self.subTest(chemin=chemin):
-                refuse = self.client.get(chemin)
-                self.assertEqual(refuse.status_code, 403)
-                self.assertNotIn("Location", refuse.headers)
-                ok = self._ok(chemin)
-                self.assertEqual(ok.status_code, 302)
-                self.assertEqual(ok.headers["Location"], cible)
-                self.assertIn("x-bellecopie-front", ok.headers["Vary"].lower())
-
     def test_document_sans_entete_refuse(self):
         r = self.client.get(f"/api/catalog/documents/annales/{SLUG}/sujet.md")
         self.assertEqual(r.status_code, 403)

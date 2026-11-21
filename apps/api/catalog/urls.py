@@ -11,11 +11,8 @@ from .views import (
     FacettesCatalogueView,
     InstantaneCatalogueView,
     VoisinesEpreuveView,
-    copie_markdown,
     rapport_markdown,
-    rapport_pdf,
     sujet_markdown,
-    sujet_pdf,
     texte_epreuve,
 )
 
@@ -37,15 +34,11 @@ urlpatterns = [
     path("epreuves/<slug:slug>/prompt/", PromptEpreuveView.as_view(), name="epreuve-prompt"),
     # Sans slash final : évite la boucle de redirection Next (retire le /) ↔ Django
     # (APPEND_SLASH le rajoute) pour une navigation navigateur via le proxy /api.
-    path("epreuves/<slug:slug>/sujet", sujet_pdf, name="epreuve-sujet"),
-    path("epreuves/<slug:slug>/rapport", rapport_pdf, name="epreuve-rapport"),
     path("epreuves/<slug:slug>/sujet/markdown", sujet_markdown, name="epreuve-sujet-md"),
     path("epreuves/<slug:slug>/rapport/markdown", rapport_markdown, name="epreuve-rapport-md"),
-    path("epreuves/<slug:slug>/copie/markdown", copie_markdown, name="epreuve-copie-md"),
-    # Corps d'une copie en base. Pas de slash final : même raison que le Markdown fichier.
+    # Corps d'une copie en base, sans slash final (même raison).
     path("epreuves/<slug:slug>/texte/<str:adresse>", texte_epreuve, name="epreuve-texte"),
-    # Contenu fichier (PDF stream ou redirect R2, Markdown texte/JSON). Pas de slash
-    # final : même raison que sujet/rapport (proxy Next qui retire le /).
+    # Fichier du store (PDF en flux ou redirection R2, Markdown, LaTeX), sans slash final.
     path("documents/<path:cle>", document_contenu, name="document"),
     # Figures SVG des corrigés : slug et nom validés dans la vue (404 sinon).
     path(

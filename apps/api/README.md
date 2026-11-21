@@ -35,9 +35,10 @@ Les schémas Postgres et le rôle du process web vivent dans `catalog/postgres.p
 - **API** sous `/api/catalog/` (DRF) : liste paginée annotée (aucun N+1) des épreuves
   ingérées (Maths A comme les autres banques, et le semis Démo), recherche `?q=`,
   filtres `concours` / `filiere` / `matiere` / `annee`, filtre `?corrige=1`, détail avec
-  copies publiées. `sujet` et `rapport` redirigent vers l'URL officielle stockée en base
-  (repli manifeste). Le Markdown sujet/rapport n'est pas réhébergé (404). `Cache-Control`
-  public sur les GET réussis, avec `Vary: X-Bellecopie-Front`. Sans l'en-tête, 403.
+  copies publiées (`sujet_url` / `rapport_url` : URL stockée, sinon registre), et
+  `instantane/`, tout le catalogue en un JSON (contrat dans `catalog/instantane.py`).
+  `Cache-Control` public sur les GET réussis, avec `Vary: X-Bellecopie-Front`. Sans
+  l'en-tête, 403.
 - **`config`** — settings 12-factor (variables d'env, repli SQLite en dev,
   `DJANGO_SECRET_KEY` obligatoire hors DEBUG, throttling anonyme) ; `/healthz` pour la
   sonde Render (200 seulement si Postgres répond à `SELECT 1`, sinon 503).
