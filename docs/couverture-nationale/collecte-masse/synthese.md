@@ -1,6 +1,6 @@
 # Synthèse de la collecte de masse 2015–2026
 
-11754 documents attendus recensés, 8808 sujets ou rapports manquants au site, 552 corrigés existants repérés.
+25926 documents attendus recensés, 22144 sujets ou rapports manquants au site, 851 corrigés existants repérés.
 
 Un statut `absent` signifie « cherché sur la page notée, non trouvé », pas « inexistant ». Ces comptes ne valent pas couverture exhaustive.
 
@@ -28,6 +28,28 @@ Un statut `absent` signifie « cherché sur la page notée, non trouvé », pas 
 | B | sujet | bloque | 5 |
 | B | sujet | trouve | 456 |
 | B | sujet | trouve_non_verifie | 3984 |
+| C | corrige_officiel | absent | 39 |
+| C | corrige_officiel | bloque | 3 |
+| C | corrige_officiel | douteux | 7 |
+| C | corrige_officiel | incomplet | 1 |
+| C | corrige_officiel | lien_seulement | 12 |
+| C | corrige_officiel | non_applicable | 1 |
+| C | corrige_officiel | non_publie | 2 |
+| C | corrige_officiel | trouve | 223 |
+| C | corrige_officiel | trouve_non_verifie | 3 |
+| C | corrige_tiers | absent | 4 |
+| C | corrige_tiers | trouve | 8 |
+| C | rapport_jury | absent | 22 |
+| C | rapport_jury | trouve | 14 |
+| C | sujet | absent | 21 |
+| C | sujet | bloque | 12 |
+| C | sujet | douteux | 9 |
+| C | sujet | incomplet | 3 |
+| C | sujet | lien_seulement | 35 |
+| C | sujet | non_applicable | 43 |
+| C | sujet | non_publie | 2 |
+| C | sujet | trouve | 349 |
+| C | sujet | trouve_non_verifie | 11 |
 | D | corrige_officiel | absent | 2 |
 | D | corrige_officiel | bloque | 2 |
 | D | corrige_officiel | lien_seulement | 34 |
@@ -46,6 +68,40 @@ Un statut `absent` signifie « cherché sur la page notée, non trouvé », pas 
 | D | sujet | oral_seulement | 2 |
 | D | sujet | trouve | 790 |
 | D | sujet | trouve_non_verifie | 1376 |
+| E | corrige_officiel | absent | 18 |
+| E | corrige_officiel | douteux | 2 |
+| E | corrige_officiel | lien_seulement | 89 |
+| E | corrige_officiel | non_applicable | 2 |
+| E | corrige_officiel | trouve | 9 |
+| E | rapport_jury | absent | 112 |
+| E | rapport_jury | douteux | 58 |
+| E | rapport_jury | lien_seulement | 565 |
+| E | rapport_jury | trouve | 205 |
+| E | rapport_jury | trouve_non_verifie | 1214 |
+| E | sujet | absent | 103 |
+| E | sujet | bloque | 5 |
+| E | sujet | douteux | 193 |
+| E | sujet | lien_seulement | 431 |
+| E | sujet | non_applicable | 14 |
+| E | sujet | non_publie | 14 |
+| E | sujet | oral_seulement | 11 |
+| E | sujet | trouve | 260 |
+| E | sujet | trouve_non_verifie | 1205 |
+| F | corrige_officiel | trouve | 55 |
+| F | rapport_jury | absent | 176 |
+| F | rapport_jury | bloque | 162 |
+| F | rapport_jury | lien_seulement | 12 |
+| F | rapport_jury | non_publie | 10 |
+| F | rapport_jury | trouve | 430 |
+| F | rapport_jury | trouve_non_verifie | 1627 |
+| F | sujet | absent | 573 |
+| F | sujet | bloque | 353 |
+| F | sujet | douteux | 1 |
+| F | sujet | lien_seulement | 3 |
+| F | sujet | non_applicable | 2 |
+| F | sujet | non_publie | 5 |
+| F | sujet | trouve | 831 |
+| F | sujet | trouve_non_verifie | 4598 |
 | G | corrige_officiel | absent | 12 |
 | G | corrige_officiel | trouve | 12 |
 | G | rapport_jury | absent | 12 |
