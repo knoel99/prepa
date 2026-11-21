@@ -64,9 +64,16 @@ export interface CopieDetail {
 
 export interface EpreuveDetail extends EpreuveList {
   copies: CopieDetail[];
+  historique_corrige?: HistoriqueCorrige | null;
   /** Clé du PDF, toujours ``annales/<concours>/<filière>/<matière>/<année>/….pdf``. */
   cle_sujet_pdf?: string | null;
   cle_rapport_pdf?: string | null;
+}
+
+export interface HistoriqueCorrige {
+  dossier: string;
+  date: string | null;
+  modele: string | null;
 }
 
 export interface Paginated<T> {

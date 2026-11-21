@@ -25,7 +25,7 @@ import {
   type StockDocuments,
 } from "@/lib/onglets";
 import type { SessionPublique } from "@/lib/session";
-import type { CopieCommentee, CopieDetail } from "@/lib/types";
+import type { CopieCommentee, CopieDetail, HistoriqueCorrige } from "@/lib/types";
 import { PanneauValidation } from "./ValidationCorrige";
 import { DocumentOuPdf, type EnteteCorrige, type VueDocument } from "./DocumentPanneau";
 import { MenuOutils } from "./MenuOutils";
@@ -96,6 +96,7 @@ export function EpreuveTabs({
   identite,
   sujetUrl,
   rapportUrl,
+  historique,
   cleSujetPdf,
   cleRapportPdf,
   copies,
@@ -115,6 +116,7 @@ export function EpreuveTabs({
   identite: IdentiteEpreuve;
   sujetUrl?: string | null;
   rapportUrl?: string | null;
+  historique?: HistoriqueCorrige | null;
   cleSujetPdf?: string | null;
   cleRapportPdf?: string | null;
   copies: CopieDetail[];
@@ -231,6 +233,7 @@ export function EpreuveTabs({
             <CorrigesPublies
               slug={slug}
               copies={copies}
+              historique={historique}
               demande={mode}
               corps={corps}
               vue={vue}
@@ -342,6 +345,7 @@ export function EpreuveTabs({
 function CorrigesPublies({
   slug,
   copies,
+  historique,
   demande,
   corps,
   vue,
@@ -350,6 +354,7 @@ function CorrigesPublies({
 }: {
   slug: string;
   copies: CopieDetail[];
+  historique?: HistoriqueCorrige | null;
   demande: string | undefined;
   corps: string | null;
   vue: VueDocument;
@@ -400,7 +405,7 @@ function CorrigesPublies({
         slug={slug}
         connecte={connecte}
         guide={mode === "guide"}
-        entete={enteteCorrige(texteBadgeIa(choisi))}
+        entete={{ badge: texteBadgeIa(choisi), historique }}
       />
     </>
   );

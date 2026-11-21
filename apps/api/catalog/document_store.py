@@ -27,6 +27,8 @@ _EXTENSIONS = {
     ".svg": "image/svg+xml",
     # Source LaTeX des corrigés (corriges/<slug>/{brut,guide}.tex), servie en texte.
     ".tex": "text/x-tex; charset=utf-8",
+    # Métadonnées des corrigés, lues côté serveur et exclues des clés publiques HTTP.
+    ".json": "application/json",
 }
 
 # Plafond R2 (1024 octets UTF-8).
@@ -38,6 +40,7 @@ _SEGMENT = r"[A-Za-z0-9][A-Za-z0-9_.-]*"
 _EXT_PUBLIEE = r"(?:pdf|md|markdown)"
 _ROLE_ANNALE = r"(?:sujet|rapport)"
 _ANNEE = r"\d{4}"
+_META_CORRIGE = re.compile(rf"corriges/{_SEGMENT}/meta\.json\Z")
 _CLE_PUBLIEE = re.compile(
     rf"(?:annales/{_SEGMENT}/{_ROLE_ANNALE}\.{_EXT_PUBLIEE}"
     rf"|annales/{_SEGMENT}/{_SEGMENT}/{_SEGMENT}/{_ANNEE}/{_ROLE_ANNALE}\.{_EXT_PUBLIEE}"
@@ -71,7 +74,7 @@ def normaliser_cle(cle: str) -> str:
     """Valide une clé et la renvoie inchangée si elle est servable.
 
     Lève `CleInvalide` pour tout chemin absolu, segment `.` / `..`, séparateur
-    anti-slash, ou extension hors PDF / Markdown / SVG / LaTeX. Une clé interdite et une clé
+    anti-slash, ou extension hors PDF / Markdown / SVG / LaTeX / JSON. Une clé interdite et une clé
     absente produisent le même 404 côté HTTP.
     """
     if not isinstance(cle, str) or not cle or cle.strip() != cle:
@@ -85,7 +88,8 @@ def normaliser_cle(cle: str) -> str:
     morceaux = cle.split("/")
     if any(morceau in ("", ".", "..") for morceau in morceaux):
         raise CleInvalide("segment interdit")
-    if Path(morceaux[-1]).suffix.lower() not in _EXTENSIONS:
+    extension = Path(morceaux[-1]).suffix.lower()
+    if extension not in _EXTENSIONS or (extension == ".json" and not _META_CORRIGE.fullmatch(cle)):
         raise CleInvalide("extension refusée")
     return "/".join(morceaux)
 

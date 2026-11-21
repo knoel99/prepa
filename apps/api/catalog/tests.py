@@ -141,6 +141,32 @@ class ApiTests(AvecFront, TestCase):
         self.assertEqual(texte.status_code, 200)
         self.assertEqual(texte.content.decode(), "# copie")
 
+    def test_historique_public_sur_le_detail_seulement(self):
+        GeneratedCopy.objects.create(
+            epreuve=self.ep_a, provider="public", nature="corrige_brut", contenu="# Corrigé"
+        )
+        slug = self.ep_a.slug
+        historique = {"dossier": f"2022/x-ens/{slug}", "date": "2026-11-21", "modele": "Codex"}
+        with tempfile.TemporaryDirectory() as repertoire:
+            fichier = Path(repertoire) / "corriges" / slug / "meta.json"
+            fichier.parent.mkdir(parents=True)
+            fichier.write_text(json.dumps({"historique": historique, "redaction": "privé"}))
+            with self.settings(
+                BELLECOPIE_DOCUMENTS_DIR=Path(repertoire),
+                DOCUMENT_STORAGE="local",
+                CACHES={"default": {"BACKEND": "django.core.cache.backends.dummy.DummyCache"}},
+            ):
+                detail = self.client.get(f"/api/catalog/epreuves/{slug}/").json()
+                self.assertEqual(detail["historique_corrige"], historique)
+                liste = self.client.get("/api/catalog/epreuves/").json()["results"]
+                self.assertNotIn("historique_corrige", liste[0])
+                self.assertEqual(
+                    self.client.get(
+                        f"/api/catalog/documents/corriges/{slug}/meta.json"
+                    ).status_code,
+                    404,
+                )
+
     def test_detail_ne_publie_pas_la_meta_de_generation(self):
         copie = GeneratedCopy.objects.get(epreuve=self.ep_a, provider="opus")
         copie.meta = {

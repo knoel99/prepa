@@ -6,6 +6,7 @@ from rest_framework import serializers
 
 from .cles import assembler, cle_pdf_fiche, segments_epreuve
 from .corpus_v1 import urls_officielles
+from .historique import lire_historique
 from .models import NATURES_CORRIGE, ExamContext, GeneratedCopy, NatureCopie
 from .presence import PresenceDocuments, cles_publiees, lire_presence, presence_pour
 
@@ -18,6 +19,12 @@ class _VarianteListeSerializer(serializers.Serializer):
 
 class _ValidationActiveSerializer(serializers.Serializer):
     validee_le = serializers.DateTimeField()
+
+
+class _HistoriqueSerializer(serializers.Serializer):
+    dossier = serializers.CharField()
+    date = serializers.DateField(allow_null=True)
+    modele = serializers.CharField(allow_null=True)
 
 
 class CopieDetailSerializer(serializers.ModelSerializer):
@@ -278,13 +285,21 @@ class ExamContextDetailSerializer(ExamContextListSerializer):
     copies = serializers.SerializerMethodField()
     cle_sujet_pdf = serializers.SerializerMethodField()
     cle_rapport_pdf = serializers.SerializerMethodField()
+    historique_corrige = serializers.SerializerMethodField()
 
     class Meta(ExamContextListSerializer.Meta):
         fields = ExamContextListSerializer.Meta.fields + (
             "copies",
             "cle_sujet_pdf",
             "cle_rapport_pdf",
+            "historique_corrige",
         )
+
+    @extend_schema_field(_HistoriqueSerializer(allow_null=True))
+    def get_historique_corrige(self, obj: ExamContext) -> dict | None:
+        if not (self.get_has_corrige_brut(obj) or self.get_has_corrige_guide(obj)):
+            return None
+        return lire_historique(obj.slug)
 
     @extend_schema_field(CopieDetailSerializer(many=True))
     def get_copies(self, obj: ExamContext):

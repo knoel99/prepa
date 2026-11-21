@@ -1,6 +1,8 @@
 import Link from "next/link";
 
 import { ANCRE_MARKDOWN, type LienPdf } from "@/lib/affichageFiche";
+import { DEPOT_CORRIGES_OUVERT, DEPOT_CORRIGES_URL } from "@/lib/marque";
+import type { HistoriqueCorrige } from "@/lib/types";
 
 import { CopieViewer } from "./CopieViewer";
 import { CopierBouton } from "./CopierBouton";
@@ -12,14 +14,34 @@ export type VueDocument = "lecture" | "source";
 /** En-tête d'un corrigé : badge déjà calculé, lien vers le fil existant. */
 export type EnteteCorrige = {
   badge: string | null;
+  historique?: HistoriqueCorrige | null;
 };
 
+const formatDate = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "UTC" });
+
 function Entete({ entete }: { entete: EnteteCorrige }) {
+  const historique = entete.historique;
   return (
     <div className="entete-corrige">
       {entete.badge ? (
         <p className="badge-ia" data-badge="redige-ia">
           {entete.badge}
+        </p>
+      ) : null}
+      {historique ? (
+        <p className="m-0 basis-full text-xs leading-relaxed wrap-anywhere">
+          {historique.modele ? <>Révisé par <strong>{historique.modele}</strong>{" "}</> : null}
+          {historique.date ? (
+            <>
+              {historique.modele ? "le " : "Révisé le "}
+              <time dateTime={historique.date}>{formatDate.format(new Date(historique.date))}</time>
+            </>
+          ) : null}
+          {DEPOT_CORRIGES_OUVERT ? (
+            <a className="lien block" href={`${DEPOT_CORRIGES_URL}/commits/master/${historique.dossier}`}>
+              Historique sur GitHub
+            </a>
+          ) : null}
         </p>
       ) : null}
     </div>
