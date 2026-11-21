@@ -4,7 +4,7 @@
 - Section « Par concours » : une tuile par banque (logo officiel en `<img>` ou badge-sigle), regroupées par famille (Ingénieurs, Commerce…), classées par vues (somme des vues des épreuves de la banque), puis épreuves corrigées, puis épreuves. Source : `GET /api/catalog/accueil/`, règles dans `apps/web/src/lib/tuiles.ts`, logos dans `apps/web/src/lib/logos.ts`.
 - Section « Les plus vus » (fiches vues au moins une fois) ; tant qu'aucune vue n'existe, la même section garde « Épreuves récentes ».
 - Clic sur une tuile → `/epreuves?famille=<famille>&concours=<banque>`.
-- Catalogue : sous les familles, une rangée de badges de banque (logo + nom), des liens GET ; le badge actif porte `aria-current="page"` et le recliquer retire la banque.
+- Catalogue : la banque choisie apparaît dans la rangée de filtres actifs. Sans JavaScript, les liens par catégorie et par banque restent accessibles.
 - Mention « Logos : propriété de leurs titulaires, à titre d'identification » sous les tuiles et en bas du catalogue.
 - INSP, ENM, Réseau ScPo (IEP) et Geipi Polytech ont leurs logos officiels, conservés localement avec source et date dans le registre.
 - ENS réunit les visuels des quatre écoles : ENS-PSL, Lyon, Paris-Saclay et Rennes ; BEL ceux d'ENS-PSL et Lyon. ATS affiche Arts et Métiers avec la précision « organisateur » dans le titre et le texte alternatif. L'ancien libellé HEC utilise le logo BCE. Les trois concours Agrégation, CAPES et Concours général gardent un sigle : aucun logo propre identifié, et le logotype ministériel nécessite une autorisation préalable.
@@ -15,7 +15,7 @@ Ouvrir l'accueil, cliquer une tuile de concours.
 ## Driving it with Playwright
 `parcours.mjs accueil` compte les tuiles et vérifie les logos, leur texte alternatif, la mention et le titre de la section des fiches. Il clique sur la première tuile et vérifie que la banque est sélectionnée dans le catalogue. Il teste aussi le filtrage par banque sans JavaScript. `parcours.mjs telephoneAccueil` vérifie à 320 px que le contenu principal de l’accueil et du catalogue, avec ou sans filtre de famille, tient dans la largeur disponible.
 
-Dans le catalogue sans filtre de famille ou de banque, la liste des banques est repliée au chargement. Le parcours l’ouvre avant de mesurer la largeur.
+Le parcours vérifie aussi que le panneau de filtres occupe tout l’écran à 320 px.
 
 Le bandeau du téléphone affiche un lien direct vers les annales.
 

@@ -124,6 +124,34 @@ class ApiTests(AvecFront, TestCase):
             self.client.get("/api/catalog/epreuves/", {"concours": "x-ens"}).json()["count"], 1
         )
 
+    def test_filtres_documents_et_compte_partagent_la_selection(self):
+        GeneratedCopy.objects.create(epreuve=self.ep_a, provider="source", nature="corrige_brut")
+        GeneratedCopy.objects.create(epreuve=self.ep_b, provider="source", nature="corrige_guide")
+        self.ep_a.presence = {"rapport_pdf": True}
+        self.ep_a.save(update_fields=["presence"])
+        chemin = "/api/catalog/epreuves/"
+        filtres = {"sujet": "1", "rapport": "1", "format_corrige": ["brut", "guide"]}
+        self.assertEqual(self.client.get(chemin, filtres).json()["count"], 2)
+        self.assertEqual(self.client.get(chemin, {**filtres, "compte": "1"}).json(), {"count": 2})
+        guide = self.client.get(chemin, {**filtres, "format_corrige": "guide"}).json()
+        self.assertEqual([ep["slug"] for ep in guide["results"]], [self.ep_b.slug])
+        sans_rapport = ExamContext.objects.create(
+            concours="BCE",
+            filiere="ECG",
+            matiere="Vérification",
+            annee=2025,
+            slug="bce_ecg_verification_2025",
+            sujet_url="https://exemple.fr/sujet.pdf",
+            presence={},
+        )
+        self.assertEqual(
+            self.client.get(chemin, {"sujet": "1", "compte": "1"}).json(), {"count": 3}
+        )
+        self.assertNotIn(
+            sans_rapport.slug,
+            [ep["slug"] for ep in self.client.get(chemin, {"rapport": "1"}).json()["results"]],
+        )
+
     def test_detail_ne_montre_que_les_copies_publiees(self):
         r = self.client.get("/api/catalog/epreuves/x-ens_mp_maths-a_2022/")
         self.assertEqual(r.status_code, 200)

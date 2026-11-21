@@ -10,6 +10,7 @@ from django.http import Http404
 
 from .filieres import retient_filiere
 from .models import NATURES_CORRIGE, ExamContext, GeneratedCopy, NatureCopie
+from .serializers import ExamContextListSerializer
 
 SUBSTITUTIONS: tuple[tuple[str, str], ...] = (
     ("à", "a"),
@@ -115,6 +116,9 @@ class Selection:
     annees: tuple[int, ...] | None
     q: str
     corrige: bool
+    sujet: bool = False
+    rapport: bool = False
+    formats_corrige: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -258,6 +262,11 @@ def lire_selection(params) -> Selection:
         annees=annees,
         q=(_valeurs(params, "q") or ("",))[0],
         corrige=(params.get("corrige") or "") == "1",
+        sujet=params.get("sujet") == "1",
+        rapport=params.get("rapport") == "1",
+        formats_corrige=tuple(
+            valeur for valeur in _valeurs(params, "format_corrige") if valeur in {"brut", "guide"}
+        ),
     )
 
 
@@ -341,6 +350,11 @@ def queryset_catalogue(selection: Selection):
     qs = annoter(ExamContext.objects.all())
     if selection.corrige:
         qs = qs.filter(has_corrige_annote=True)
+    if selection.formats_corrige:
+        formats = Q()
+        for format_corrige in selection.formats_corrige:
+            formats |= Q(**{f"has_corrige_{format_corrige}_annote": True})
+        qs = qs.filter(formats)
     if selection.annees is not None:
         if not selection.annees:
             return qs.none()
@@ -355,6 +369,29 @@ def queryset_catalogue(selection: Selection):
         if not ids:
             return qs.none()
         qs = qs.filter(pk__in=ids)
+    if selection.sujet or selection.rapport:
+        serialiseur = ExamContextListSerializer()
+        candidats = qs.order_by().only(
+            "slug",
+            "concours",
+            "filiere",
+            "matiere",
+            "annee",
+            "presence",
+            "has_sujet",
+            "sujet_url",
+            "has_rapport",
+            "rapport_url",
+            "cles_copies",
+            "cles_annales",
+        )
+        ids_documents = [
+            epreuve.pk
+            for epreuve in candidats.iterator()
+            if (not selection.sujet or serialiseur.sujet_disponible(epreuve))
+            and (not selection.rapport or serialiseur.rapport_disponible(epreuve))
+        ]
+        qs = qs.filter(pk__in=ids_documents)
     return qs.order_by("-annee", "concours", Lower("filiere"), Lower("matiere"), "slug")
 
 
