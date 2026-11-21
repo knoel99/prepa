@@ -203,6 +203,12 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="vérifie sans garder les fichiers (gros lots, disque limité)",
     )
+    parser.add_argument(
+        "--dossier-local",
+        type=Path,
+        help="fichiers récupérés à la main : une ligne `bloque` ou "
+        "`trouve_non_verifie` dont le sha256 correspond est vérifiée en local",
+    )
     parser.add_argument("--limite", type=int, default=0, help="n'en traite que N (essai)")
     args = parser.parse_args(argv)
     if args.cache.resolve().is_relative_to(Path.cwd().resolve()):
@@ -216,19 +222,31 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("le manifeste n'a pas de colonne url")
     colonnes += [c for c in COLONNES_RESULTAT if c not in colonnes]
 
+    locaux: dict[str, Path] = {}
+    if args.dossier_local:
+        for fichier in sorted(args.dossier_local.rglob("*")):
+            if fichier.is_file():
+                locaux[hashlib.sha256(fichier.read_bytes()).hexdigest()] = fichier
     collecteur = Collecteur(args.cache, max(args.delai, 1.0), args.timeout, args.relances)
     traites = 0
     comptes: dict[str, int] = {}
     for i, ligne in enumerate(lignes):
         url = (ligne.get("url") or "").strip()
         statut = (ligne.get("statut") or "").strip()
-        if not url.startswith(("http://", "https://")) or statut in STATUTS_FIGES:
+        attendu = (ligne.get("sha256") or "").strip()
+        local = attendu in locaux and statut not in STATUTS_FIGES
+        if not local and (not url.startswith(("http://", "https://")) or statut in STATUTS_FIGES):
             continue
-        if not args.forcer and statut == "trouve" and (ligne.get("sha256") or "").strip():
+        if not local and not args.forcer and statut == "trouve" and attendu:
             continue
         if args.limite and traites >= args.limite:
             break
-        res = collecteur.recuperer(url)
+        if local:
+            res = classer_reponse(200, "", locaux[attendu].read_bytes())
+            if res.statut == "trouve":
+                res.remarque = "vérifié sur fichier récupéré manuellement"
+        else:
+            res = collecteur.recuperer(url)
         if not args.sans_stockage:
             collecteur.ranger(res)
         res.contenu = b""
