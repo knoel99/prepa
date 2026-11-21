@@ -82,11 +82,12 @@ describe("lecture mobile du corrigé", () => {
     assert.match(panneau, /<MenuOutils libelle="Formats">/);
   });
 
-  it("n'écrit ni la source ni l'auteur dans le panneau", () => {
+  it("affiche la révision publiée sans utiliser le modèle de génération", () => {
     const panneau = readFileSync(new URL("../components/DocumentPanneau.tsx", import.meta.url), "utf8");
     const onglets = readFileSync(new URL("../components/EpreuveTabs.tsx", import.meta.url), "utf8");
     assert.equal(panneau.includes("provider"), false);
-    assert.equal(panneau.includes("model"), false);
+    assert.match(panneau, /historique\.modele/);
+    assert.match(panneau, /Historique sur GitHub/);
     assert.equal(onglets.includes("libelleCorrige(copie.provider"), false);
     assert.match(onglets, /texteBadgeIa\(/);
     assert.match(onglets, /hrefSignalerErreur\(/);
