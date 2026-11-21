@@ -255,7 +255,7 @@ function CadreCatalogue({
 }) {
   return (
     <div
-      className="catalogue h-full w-full max-w-full overflow-auto rounded-lg border border-filet bg-surface"
+      className="catalogue rounded-lg border border-filet bg-surface"
       data-densite={DENSITE_CATALOGUE}
     >
       {/* Sans JavaScript, une famille repliée ne peut pas s'ouvrir : tout est déplié. */}
@@ -335,12 +335,8 @@ function blocsAnnuaire(epreuves: EpreuveList[]): Bloc[] {
 
 /**
  * Annuaire groupé par banque affichée.
- * Le tableau est le même au téléphone et au bureau : pas de liste empilée,
- * pas de colonne figée. Filière serre le sigle ; Matière serre le nom jusqu'à
- * un plafond. Le reste du tableau, en-têtes compris, défile avec elles.
- * L'en-tête de colonnes reste visible au défilement vertical. L'accueil
- * (année 2026) ouvre une famille qui a un corrigé. L'annuaire entier pose
- * les surbrillances puis replie les concours.
+ * La liste se déroule avec la page. Les colonnes secondaires sont masquées
+ * sur téléphone. L'annuaire entier met en avant les corrigés et les récentes.
  */
 export function TableauCatalogue({
   epreuves,

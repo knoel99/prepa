@@ -220,6 +220,9 @@ export function BarreNavigation({ connecte, theme }: { connecte: boolean; theme:
       <FormulaireRecherche className="entete__recherche" idChamp={`${rechercheId}-bureau`} />
       <div className="entete__actions">
         <span className="entete__bureau">{lienCompte}</span>
+        <LienBarre href={HREF_CATALOGUE} section="catalogue" chemin={chemin} className="entete__lien entete__mobile">
+          Annales
+        </LienBarre>
         <LienBarre href={HREF_SOUTENIR} section="soutenir" chemin={chemin} className="capsule entete__cta entete__bureau">
           <Coeur />
           {LIBELLE_SOUTENIR}
@@ -269,7 +272,7 @@ export function BarreNavigation({ connecte, theme }: { connecte: boolean; theme:
       ) : null}
       {panneau === "menu" ? (
         <nav id={menuId} className="entete__panneau entete__menu" aria-label="Menu">
-          {LIENS_NAV.map((lien) => (
+          {LIENS_NAV.filter((lien) => lien.section !== "catalogue").map((lien) => (
             <LienBarre
               key={lien.href}
               href={lien.href}

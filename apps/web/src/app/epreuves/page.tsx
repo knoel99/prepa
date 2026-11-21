@@ -16,6 +16,7 @@ import { famillesPresentes } from "@/lib/banques";
 import { DESCRIPTION_CATALOGUE, TITRE_CATALOGUE, metaPage, numeroPage } from "@/lib/seo";
 import type { EpreuveList, Paginated } from "@/lib/types";
 import { FiltresCatalogue } from "@/components/FiltresCatalogue";
+import { GalerieCatalogue } from "@/components/GalerieCatalogue";
 import { TableauCatalogue } from "@/components/TableauCatalogue";
 import { MARQUE } from "@/lib/marque";
 import { MENTION_LOGOS } from "@/lib/logos";
@@ -88,11 +89,12 @@ export default async function Catalogue({
   const options: OptionsFiltres = optionsPourFamille(vue.facettes, etat.famille);
   const epreuves = vue.fenetre?.results ?? [];
   const count = vue.fenetre?.count ?? 0;
+  const galerie = etat.affichage === "galerie";
   const baseVide =
     vue.facettes.annees.length === 0 && vue.facettes.concours.length === 0 && !vue.facettes.avecCorrige;
 
   return (
-    <div className="cadre mx-auto flex h-full min-h-0 w-full max-w-7xl flex-col gap-4">
+    <div className="cadre page-catalogue">
       <h1 className={TITRE_ACCUEIL_VISIBLE ? "titre-page" : "sr-only"}>{TITRE_CATALOGUE}</h1>
       {vue.horsLigne ? (
         <p className="texte-aide m-0">
@@ -105,24 +107,22 @@ export default async function Catalogue({
         </p>
       ) : (
         <>
-          <div className="shrink-0">
-            <FiltresCatalogue options={options} familles={familles} etat={etat} nombre={count} />
-          </div>
+          <FiltresCatalogue options={options} familles={familles} etat={etat} nombre={count} page={page} />
           {epreuves.length === 0 ? (
             <div className="catalogue__etat-vide border-t border-filet">
               <p className="m-0">Aucune épreuve ne correspond à ces critères.</p>
-              <Link href={hrefFiltres(toutSupprimer())} className="bouton">
+              <Link href={hrefFiltres({ ...toutSupprimer(), affichage: etat.affichage })} className="bouton">
                 Effacer les filtres
               </Link>
             </div>
+          ) : galerie ? (
+            <GalerieCatalogue epreuves={epreuves} />
           ) : (
-            <div className="min-h-0 w-full min-w-0 flex-1">
-              <TableauCatalogue
-                epreuves={epreuves}
-                nbFils={vue.fils}
-                annuaireEntier={estCatalogueEntier(etat, options.annees)}
-              />
-            </div>
+            <TableauCatalogue
+              epreuves={epreuves}
+              nbFils={vue.fils}
+              annuaireEntier={estCatalogueEntier(etat, options.annees)}
+            />
           )}
           {vue.fenetre ? <PagesCatalogue etat={etat} page={page} fenetre={vue.fenetre} /> : null}
           <p className="catalogue__mention-logos">{MENTION_LOGOS}</p>

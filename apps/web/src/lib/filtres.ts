@@ -37,6 +37,8 @@ export type CleFiltre = "concours" | "filiere" | "matiere" | "annee";
  * l'année : vide veut dire 2026 quand ni famille ni banque n'est choisie.
  */
 export type EtatFiltres = {
+  /** Variante de présentation. Absente : liste. */
+  affichage?: "galerie";
   /** Famille de concours (`famille=`). Absente : tous les concours. */
   famille?: Famille;
   concours: string[];
@@ -55,6 +57,7 @@ export type TagFiltre = {
 };
 
 export type LectureFiltres = {
+  affichage?: EtatFiltres["affichage"];
   famille?: Famille;
   concours: string[];
   filiere: string[];
@@ -316,6 +319,7 @@ export function lireFiltres(
   const corrige = lireValeurs(sp, "corrige")[0] === "1";
   const anneeInvalide = annees.length > 0 && annees.every((valeur) => !anneeValide(valeur));
   return {
+    ...(lireValeurs(sp, "affichage")[0] === "galerie" ? { affichage: "galerie" as const } : {}),
     ...(famille ? { famille } : {}),
     concours,
     filiere,
@@ -333,6 +337,7 @@ export function lireFiltres(
 
 export function etatDesFiltres(lecture: LectureFiltres): EtatFiltres {
   return {
+    ...(lecture.affichage ? { affichage: lecture.affichage } : {}),
     ...(lecture.famille ? { famille: lecture.famille } : {}),
     concours: lecture.concours,
     filiere: lecture.filiere,
@@ -477,7 +482,7 @@ export function toutSupprimer(): EtatFiltres {
  * et la famille (premier niveau, hors pastilles : « Tous les concours » la retire).
  */
 export function effacerFiltres(etat: EtatFiltres): EtatFiltres {
-  return { ...toutSupprimer(), ...(etat.famille ? { famille: etat.famille } : {}), q: etat.q };
+  return { ...etat, ...toutSupprimer(), q: etat.q };
 }
 
 /** Nombre de valeurs actives d'une pastille, tel que l'affichent les tags. */
@@ -552,7 +557,7 @@ export function validerPanneau(
   return avecValeurs(etat, cle, valeurs);
 }
 
-/** Query string sans clé nouvelle. Une valeur répétée répète la clé. */
+/** Paramètres de la page. Une valeur répétée répète la clé. */
 export function serialiserFiltres(etat: EtatFiltres): string {
   const params = new URLSearchParams();
   if (etat.famille) params.append("famille", etat.famille);
@@ -561,6 +566,7 @@ export function serialiserFiltres(etat: EtatFiltres): string {
   }
   if (etat.q) params.append("q", etat.q);
   if (etat.corrige) params.append("corrige", "1");
+  if (etat.affichage) params.append("affichage", etat.affichage);
   return params.toString();
 }
 
