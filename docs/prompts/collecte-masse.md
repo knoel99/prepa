@@ -47,12 +47,22 @@ puis `src/bellecopie/corpus/banques.py` (ce que le registre connaît déjà).
 - **Honnêteté** : `absent` veut dire « cherché sur telle page, pas trouvé », pas « n'existe pas ».
   Ne déclare jamais l'exhaustivité d'un concours sans la page officielle qui la prouve.
 
-## 2. Délégation
+## 2. Récupération par script, délégation
 
-Tu peux confier des sous-lots à des sous-agents (outil Agent ; `model: "haiku"` pour les
-tâches mécaniques : télécharger une liste d'URL, lire des pages de garde, calculer sha256 ;
-garde pour toi la découverte des pages et l'arbitrage). Trois en parallèle au plus.
-Relis toujours la complétude de ce qu'un sous-agent rapporte.
+**Le téléchargement et la vérification se font avec le script**, pas à la main :
+`.venv/bin/python -I scripts/collecter_manifeste.py docs/couverture-nationale/collecte-masse/lot-X.tsv`.
+Il respecte robots.txt et un délai d'1 s par hôte, s'identifie, range les fichiers dans
+`~/.cache/bellecopie/collecte/` (hors dépôt), et remplit `statut`, `pages`, `sha256`, `preuve`
+et `remarque` : un PDF lisible devient `trouve`, un 401/403/429 ou un défi anti-robot `bloque`,
+un 404 `absent`, une page HTML ou un PDF illisible `douteux`. Il est idempotent : relance-le
+après chaque ajout d'URL. Mets d'abord tes lignes en `trouve_non_verifie` avec l'URL ; le script
+les vérifie toutes (plus besoin d'échantillon). Ton travail est donc : **trouver les URL** sur
+les pages officielles, **juger l'identité et la complétude** d'après la colonne `preuve`, et
+corriger le statut si la page de garde ne correspond pas à la ligne.
+
+Tu peux confier la découverte d'un sous-lot à des sous-agents (outil Agent ; `model: "haiku"`
+pour lister les liens d'une page d'index connue ; garde pour toi l'arbitrage). Trois en
+parallèle au plus. Relis toujours la complétude de ce qu'un sous-agent rapporte.
 
 ## 3. Sortie (seul fichier à committer, plus le rapport)
 
