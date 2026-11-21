@@ -113,7 +113,9 @@ class AccueilCatalogueView(_CachePublicMixin, APIView):
             )
             .order_by("-nb_epreuves", "concours")
         )
-        return Response({"concours": list(lignes)})
+        # ponytail : clé vide gardée pour le front en ligne, qui exige une liste `plus_vues`
+        # sinon n'affiche aucune tuile — la retirer une fois le lot front déployé.
+        return Response({"concours": list(lignes), "plus_vues": []})
 
 
 class VoisinesEpreuveView(_CachePublicMixin, APIView):

@@ -5,7 +5,7 @@
 # ne répond pas). Nommer le service bellecopie-web dans ce fichier ferait
 # créer un second web Starter au prochain Blueprint.
 #   bellecopie-api    API Django (gunicorn)                    — reçoit le réseau privé
-#   bellecopie-front  site Next.js (SSR, BFF, next start)      — sujet-corriges.ai
+#   bellecopie-front  site Next.js (SSR, next start)           — sujet-corriges.ai
 #   bellecopie-db     Postgres Basic déjà en place (schémas auth + catalogue)
 # Le navigateur ne parle qu'au front. Le front appelle l'API sur le réseau privé
 # (hostport interne). Free ne peut pas recevoir ce trafic : les deux services web

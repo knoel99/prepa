@@ -38,7 +38,9 @@ class AccueilTests(AvecFront, TestCase):
                     {"concours": "Mines-Ponts", "nb_epreuves": 3, "nb_corrigees": 0},
                     {"concours": "X-ENS", "nb_epreuves": 2, "nb_corrigees": 1},
                     {"concours": "CCINP", "nb_epreuves": 1, "nb_corrigees": 0},
-                ]
+                ],
+                # Le front en ligne exige la liste, même vide.
+                "plus_vues": [],
             },
         )
 

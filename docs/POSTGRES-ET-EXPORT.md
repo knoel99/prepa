@@ -49,9 +49,18 @@ n'est bloquée par aucune clé étrangère.
 | Comptes | `auth_user`, `auth_identite_externe`, `auth_verification_email`, `auth_jeton_verification_email`, `auth_jeton_reinitialisation` |
 | Discussions | `discussion_thread`, `discussion_message`, `discussion_modification` |
 | Validations | `catalogue_validation_corrige` |
+| Jetons de session (ancien `simplejwt`) | `token_blacklist_outstandingtoken`, `token_blacklist_blacklistedtoken` |
 
-Rien à exporter pour le compteur de vues ni pour les jetons de session : leurs tables
-sont supprimées par migration (`catalog.0016`, `comptes.0009`).
+Les tables `token_blacklist_*` (schéma `auth`, rattachées à `auth_user`) restent elles
+aussi intactes, mais `dumpdata` ne les voit plus : l'application est retirée. Pour les
+garder, `pg_dump --data-only -t 'auth.token_blacklist_*'` avec l'URL du propriétaire.
+Tant qu'elles existent, supprimer un utilisateur qui a des jetons échoue sur leur clé
+étrangère : c'est voulu, rien ne se supprime avant l'export.
+
+Rien à exporter pour le compteur de vues : `catalog.0016` supprime sa table. La colonne
+`catalogue_epreuve.nb_vues` ne quitte que l'état Django (valeur par défaut 0 en base) :
+`migrate` tourne au build Render, pendant que l'instance précédente, qui la lit, sert
+encore le trafic.
 
 ### Export (propriétaire)
 
@@ -78,7 +87,8 @@ ligne.
 Une fois l'export vérifié, une PR supprime ces données :
 
 1. migrations `DeleteModel` des modèles de `comptes`, de `discussions` et de
-   `ValidationCorrige`, déployées ;
+   `ValidationCorrige`, et `RunSQL` qui supprime les tables `token_blacklist_*` et la
+   colonne `catalogue_epreuve.nb_vues`, déployées ;
 2. puis retrait des applications `comptes` et `discussions` (code et
    `INSTALLED_APPS`), comme pour `depots`, `entrainement` et `ia_gratuite` : la
    dépendance de `catalog.0014` envers `discussions` et l'appel à

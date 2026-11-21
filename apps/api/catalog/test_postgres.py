@@ -15,6 +15,7 @@ from django.core.management.base import CommandError
 from django.db import connection
 from django.test import SimpleTestCase, TestCase, override_settings
 
+from catalog.models import ExamContext
 from catalog.postgres import (
     INSTRUCTIONS_ROLES,
     ROLE_RUNTIME,
@@ -76,7 +77,7 @@ class CommandeRolesTests(TestCase):
 
 @skipUnless(connection.vendor == "postgresql", "Postgres seulement")
 class SchemasReelsTests(TestCase):
-    """Après migrate sur Postgres : chaque table dans son schéma, plus de token_blacklist."""
+    """Après migrate sur Postgres : chaque table dans son schéma."""
 
     def _schemas(self) -> dict[str, str]:
         with connection.cursor() as curseur:
@@ -91,4 +92,12 @@ class SchemasReelsTests(TestCase):
         self.assertEqual(schemas["auth_user"], SCHEMA_AUTH)
         self.assertEqual(schemas["auth_identite_externe"], SCHEMA_AUTH)
         self.assertNotIn("catalogue_vue_epreuve", schemas)
-        self.assertFalse([nom for nom in schemas if nom.startswith("token_blacklist_")])
+
+    def test_colonne_nb_vues_gardee_pour_l_ancien_code(self):
+        # catalog.0016 : l'instance précédente lit encore la colonne pendant le déploiement.
+        fiche = ExamContext.objects.create(
+            concours="X-ENS", filiere="MP", matiere="Maths A", annee=2022, slug="x-ens_mp_a_2022"
+        )
+        with connection.cursor() as curseur:
+            curseur.execute("SELECT nb_vues FROM catalogue_epreuve WHERE id = %s", [fiche.pk])
+            self.assertEqual(curseur.fetchone(), (0,))
