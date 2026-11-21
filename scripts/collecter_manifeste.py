@@ -198,6 +198,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--forcer", action="store_true", help="revérifie aussi les lignes déjà `trouve` avec sha256"
     )
+    parser.add_argument(
+        "--sans-stockage",
+        action="store_true",
+        help="vérifie sans garder les fichiers (gros lots, disque limité)",
+    )
     parser.add_argument("--limite", type=int, default=0, help="n'en traite que N (essai)")
     args = parser.parse_args(argv)
     if args.cache.resolve().is_relative_to(Path.cwd().resolve()):
@@ -224,7 +229,9 @@ def main(argv: list[str] | None = None) -> int:
         if args.limite and traites >= args.limite:
             break
         res = collecteur.recuperer(url)
-        collecteur.ranger(res)
+        if not args.sans_stockage:
+            collecteur.ranger(res)
+        res.contenu = b""
         lignes[i] = fusionner(ligne, res)
         comptes[lignes[i]["statut"]] = comptes.get(lignes[i]["statut"], 0) + 1
         traites += 1
