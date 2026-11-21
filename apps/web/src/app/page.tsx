@@ -12,7 +12,6 @@ import {
   HREF_CATALOGUE,
   HREF_METHODE,
   LIBELLE_LECTURE,
-  PLACEHOLDER_RECHERCHE,
   TITRE_ACCUEIL,
   TITRE_CONCOURS,
   TITRE_PLUS_VUS,
@@ -73,7 +72,7 @@ export default async function Accueil({
         <form className="accueil__recherche" role="search" aria-label="Chercher dans les annales"
           action={HREF_CATALOGUE} method="get">
           <input className="champ" type="search" name="q" aria-label="Rechercher une épreuve"
-            placeholder={PLACEHOLDER_RECHERCHE} enterKeyHint="search" />
+            placeholder="Matière, concours…" enterKeyHint="search" />
           <button className="capsule" type="submit">Rechercher</button>
         </form>
         <Link href={HREF_CATALOGUE} className="lien accueil__lien">{LIBELLE_LECTURE}</Link>
