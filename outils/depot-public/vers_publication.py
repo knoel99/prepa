@@ -8,7 +8,7 @@ et .pdf compilés par scripts/exporter juste avant), écrit dans la sortie :
 
     corrige-brut_<slug>.md    corrige-brut_<slug>.tex    corrige-brut_<slug>.pdf
     corrige-guide_<slug>.md   corrige-guide_<slug>.tex   corrige-guide_<slug>.pdf
-    corrige_<slug>.meta.json  (slug, epreuve, questions, figures, sorties)
+    corrige_<slug>.meta.json  (slug, epreuve, questions, historique, figures, sorties)
     figures/<slug>/<nom>.svg
 
 Les liens `](figures/<nom>.svg)` du Markdown deviennent `](figures/<slug>/<nom>.svg)`, la forme
@@ -52,11 +52,27 @@ def convertir(depot: Path, sortie: Path) -> int:
             for f in sorted(figures.iterdir()):
                 if f.is_file() and f.suffix == ".svg":
                     shutil.copy2(f, cible / f.name)
+        revision = pub.get("revision")
+        if not isinstance(revision, dict):
+            revision = {}
+        relecture = revision.get("relecture_independante")
+        if (
+            isinstance(relecture, dict)
+            and isinstance(relecture.get("date"), str)
+            and relecture.get("modele")
+            and relecture["date"] >= str(revision.get("date") or "")
+        ):
+            revision = relecture
         meta = {
             "slug": slug,
             "epreuve": pub.get("epreuve"),
             "questions": pub.get("questions"),
             "redaction": pub.get("redaction"),
+            "historique": {
+                "dossier": src.relative_to(depot).as_posix(),
+                "date": revision.get("date") or pub.get("date_revision"),
+                "modele": revision.get("modele"),
+            },
             "figures": [
                 dict(f, fichier=f["fichier"].replace("figures/", f"figures/{slug}/", 1))
                 for f in pub.get("figures", [])

@@ -88,7 +88,7 @@ def test_gabarit_corrige():
 
 
 def test_matieres_du_registre():
-    """Sur tout le registre : seules les épreuves rédactionnelles connues (BCE, INSP, IEP, ENM)."""
+    """Sur tout le registre : seuls les intitulés rédactionnels connus sont détectés."""
     from bellecopie.corpus import banques
 
     detectees = set()
@@ -102,9 +102,12 @@ def test_matieres_du_registre():
     assert detectees
     assert detectees <= {
         "Culture générale",
+        "Culture générale et expression",  # BTS
+        "Composition de culture générale - Septembre, zone 1",  # Gendarmerie
         "ESH",
         "HGGMC",
         "Synthèse de textes",
+        "Synthèse de documents",  # DALF
         "Résumé de texte",
         "Management",
         "Question contemporaine",  # INSP (note de réflexion)

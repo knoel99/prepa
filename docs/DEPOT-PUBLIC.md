@@ -41,6 +41,11 @@ Deux secrets facultatifs rendent le circuit automatique de bout en bout :
   `bellecopie-api` (Render → service → Settings → Deploy Hook). Sans lui, le site lit les
   nouveaux fichiers au prochain déploiement de l'API.
 
+La fiche lit la provenance publique dans `corriges/<slug>/meta.json`. Elle montre la date
+et le modèle de révision lorsqu'ils sont renseignés, puis renvoie vers les commits GitHub
+du dossier qui contient les deux versions. Le modèle utilisé à la rédaction ne vaut pas
+attestation de relecture. Le JSON complet n'est pas servi par la route des documents.
+
 Publication à la main :
 
 ```bash

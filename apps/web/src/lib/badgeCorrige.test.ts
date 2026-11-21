@@ -72,24 +72,22 @@ describe("badge rédigé par IA", () => {
 });
 
 describe("lecture mobile du corrigé", () => {
-  it("reflux le texte et range les outils dans un menu, sans les montrer au bureau", () => {
+  it("reflue le texte et conserve les formats dans un menu à toutes les largeurs", () => {
     const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
     assert.match(
       css,
       /@media \(max-width: 639\.98px\) \{[^}]*\.document-corrige \.copie-prose p\.bloc:not\(\.document__titre\) \{[^}]*display: inline;/,
     );
-    assert.match(css, /\.document-corrige \.menu-outils__bouton/);
-    assert.match(
-      css,
-      /@media \(min-width: 640px\) \{[^}]*\.document-corrige \.menu-outils__bouton \{[^}]*display: none;/,
-    );
+    const panneau = readFileSync(new URL("../components/DocumentPanneau.tsx", import.meta.url), "utf8");
+    assert.match(panneau, /<MenuOutils libelle="Formats">/);
   });
 
-  it("n'écrit ni la source ni l'auteur dans le panneau", () => {
+  it("affiche la révision publiée sans utiliser le modèle de génération", () => {
     const panneau = readFileSync(new URL("../components/DocumentPanneau.tsx", import.meta.url), "utf8");
     const onglets = readFileSync(new URL("../components/EpreuveTabs.tsx", import.meta.url), "utf8");
     assert.equal(panneau.includes("provider"), false);
-    assert.equal(panneau.includes("model"), false);
+    assert.match(panneau, /historique\.modele/);
+    assert.match(panneau, /Historique sur GitHub/);
     assert.equal(onglets.includes("libelleCorrige(copie.provider"), false);
     assert.match(onglets, /texteBadgeIa\(/);
     assert.match(onglets, /hrefSignalerErreur\(/);

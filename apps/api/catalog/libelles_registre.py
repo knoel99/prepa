@@ -22,15 +22,15 @@ _ANNEE_X = 2026
 
 
 @cache
-def _index() -> dict[tuple[str, str, str, int], tuple[str, str]]:
+def _index() -> dict[tuple[str, str, str, int], tuple[str, str, str]]:
     entrees = [(e.concours, e.filiere, e.matiere, e.annee) for e in BANQUES_EXTERNES]
     entrees += [(c, f, m, _ANNEE_X) for c, f, m in EPREUVES_X_2026]
-    index: dict[tuple[str, str, str, int], tuple[str, str]] = {}
+    index: dict[tuple[str, str, str, int], tuple[str, str, str]] = {}
     for concours, filiere, matiere, annee in entrees:
         segment = _slugify(filiere)
         for simple in decouper_liste(segment) or (segment,):
             cle = (_slugify(concours), simple, _slugify(matiere), int(annee))
-            index.setdefault(cle, (concours, matiere))
+            index.setdefault(cle, (concours, LIBELLES.get(simple, filiere), matiere))
     return index
 
 
@@ -41,11 +41,9 @@ def libelles_officiels(concours: str, filiere: str, matiere: str, annee: int):
     jamais d'adresse.
     """
     segment = _slugify(filiere)
-    libelle_filiere = LIBELLES.get(segment)
-    trouve = _index().get((_slugify(concours), segment, _slugify(matiere), int(annee)))
-    if trouve is None or libelle_filiere is None:
+    libelles = _index().get((_slugify(concours), segment, _slugify(matiere), int(annee)))
+    if libelles is None:
         return None
-    libelles = (trouve[0], libelle_filiere, trouve[1])
     if slug_epreuve(*libelles, int(annee)) != slug_epreuve(concours, filiere, matiere, int(annee)):
         return None
     return libelles

@@ -30,7 +30,7 @@ def _epreuves(nom: str):
 def test_noms_de_fichier_banque_annee():
     assert _MODULES, "aucun fichier de données"
     for nom in _MODULES:
-        assert re.fullmatch(r"[a-z0-9]+(?:_[a-z0-9]+)*_20\d\d", nom), nom
+        assert re.fullmatch(r"[a-z0-9]+(?:_[a-z0-9]+)*_(?:19|20)\d\d", nom), nom
 
 
 @pytest.mark.parametrize("nom", _MODULES)

@@ -248,6 +248,9 @@ def _corriges(corriges_dir: Path, cible: dict[str, FichierLocal], ignores: list[
         except (json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
             ignores.append(f"{meta_path.name} : méta illisible ({exc})")
             continue
+        if meta.get("historique"):
+            for cible_slug in {sg, *slugs_par_filiere(ep)}:
+                _ajouter(cible, ignores, meta_path, f"corriges/{cible_slug}/meta.json")
         for cle, nom in _CORRIGES:
             fichier = sorties.get(cle)
             chemin = corriges_dir / fichier if fichier else None

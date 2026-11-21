@@ -223,6 +223,7 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
             }}
             sujetUrl={ep.sujet_url}
             rapportUrl={ep.rapport_url}
+            historique={ep.historique_corrige}
             cleSujetPdf={ep.cle_sujet_pdf}
             cleRapportPdf={ep.cle_rapport_pdf}
             copies={copies}

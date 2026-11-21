@@ -25,9 +25,10 @@ import {
   type StockDocuments,
 } from "@/lib/onglets";
 import type { SessionPublique } from "@/lib/session";
-import type { CopieCommentee, CopieDetail } from "@/lib/types";
+import type { CopieCommentee, CopieDetail, HistoriqueCorrige } from "@/lib/types";
 import { PanneauValidation } from "./ValidationCorrige";
 import { DocumentOuPdf, type EnteteCorrige, type VueDocument } from "./DocumentPanneau";
+import { MenuOutils } from "./MenuOutils";
 import { OngletsClavier } from "./OngletsClavier";
 
 export type { Onglet } from "@/lib/onglets";
@@ -43,8 +44,8 @@ function LienDocument({ href, label }: { href: string; label: string }) {
   );
 }
 
-function enteteCorrige(slug: string, badge: string | null): EnteteCorrige {
-  return { badge, signalement: hrefSignalerErreur(slug) };
+function enteteCorrige(badge: string | null): EnteteCorrige {
+  return { badge };
 }
 
 type ChoixCorrige = { cle: string; libelle: string; pdf: boolean };
@@ -95,6 +96,7 @@ export function EpreuveTabs({
   identite,
   sujetUrl,
   rapportUrl,
+  historique,
   cleSujetPdf,
   cleRapportPdf,
   copies,
@@ -114,6 +116,7 @@ export function EpreuveTabs({
   identite: IdentiteEpreuve;
   sujetUrl?: string | null;
   rapportUrl?: string | null;
+  historique?: HistoriqueCorrige | null;
   cleSujetPdf?: string | null;
   cleRapportPdf?: string | null;
   copies: CopieDetail[];
@@ -171,7 +174,7 @@ export function EpreuveTabs({
   const sectionCopie =
     !panneauAPart && (actif === "copie" || (!publies && actif === "corrige"));
   const ongletChoisi = (id: Onglet) => (id === "copie" ? sectionCopie : actif === id);
-  const aucunChoisi = !panneauAPart && !onglets.some(([id]) => ongletChoisi(id));
+  const aucunChoisi = panneauAPart || !onglets.some(([id]) => ongletChoisi(id));
   const href = (id: Onglet) => `/epreuves/${slug}?doc=${id}`;
   const connecte = session !== null;
   const pdfStock: LienPdf | null = stock.copiePdf
@@ -180,6 +183,7 @@ export function EpreuveTabs({
 
   return (
     <div className="mt-5">
+      <div className="fiche-commandes">
       <OngletsClavier>
         {onglets.map(([id, label, , lien], index) => {
           const choisi = !panneauAPart && ongletChoisi(id);
@@ -198,27 +202,19 @@ export function EpreuveTabs({
             </Link>
           );
         })}
+      </OngletsClavier>
+      <MenuOutils>
         {dispo.sujet ? (
-          <Link
-            href={hrefPrompt(slug)}
-            role="tab"
-            aria-selected={promptOuvert}
-            tabIndex={promptOuvert ? 0 : -1}
-            className="selecteur__option"
-          >
-            Prompt
+          <Link href={hrefPrompt(slug)} aria-current={promptOuvert ? "page" : undefined} className="bouton">
+            Préparer un prompt
           </Link>
         ) : null}
-        <Link
-          href={hrefDiscussions(slug)}
-          role="tab"
-          aria-selected={discussionsOuvertes}
-          tabIndex={discussionsOuvertes ? 0 : -1}
-          className="selecteur__option"
-        >
+        <Link href={hrefDiscussions(slug)} aria-current={discussionsOuvertes ? "page" : undefined} className="bouton">
           {libelleDiscussions}
         </Link>
-      </OngletsClavier>
+        {voirCopie ? <Link href={hrefSignalerErreur(slug)} className="bouton">Signaler une erreur</Link> : null}
+      </MenuOutils>
+      </div>
 
       {discussionsOuvertes ? (
         <div role="tabpanel" className="pt-4" data-doc="discussions">
@@ -237,6 +233,7 @@ export function EpreuveTabs({
             <CorrigesPublies
               slug={slug}
               copies={copies}
+              historique={historique}
               demande={mode}
               corps={corps}
               vue={vue}
@@ -348,6 +345,7 @@ export function EpreuveTabs({
 function CorrigesPublies({
   slug,
   copies,
+  historique,
   demande,
   corps,
   vue,
@@ -356,6 +354,7 @@ function CorrigesPublies({
 }: {
   slug: string;
   copies: CopieDetail[];
+  historique?: HistoriqueCorrige | null;
   demande: string | undefined;
   corps: string | null;
   vue: VueDocument;
@@ -406,7 +405,7 @@ function CorrigesPublies({
         slug={slug}
         connecte={connecte}
         guide={mode === "guide"}
-        entete={enteteCorrige(slug, texteBadgeIa(choisi))}
+        entete={{ badge: texteBadgeIa(choisi), historique }}
       />
     </>
   );
@@ -439,7 +438,7 @@ function VarianteDirecte({
       vue={vue}
       slug={slug}
       connecte={connecte}
-      entete={enteteCorrige(slug, badgeVariante(variante.variante, copies))}
+      entete={enteteCorrige(badgeVariante(variante.variante, copies))}
     />
   );
 }
@@ -480,7 +479,7 @@ function ListeVariantes({
           vue={vue}
           slug={slug}
           connecte={connecte}
-          entete={enteteCorrige(slug, badgeVariante(choisie.variante, copies))}
+          entete={enteteCorrige(badgeVariante(choisie.variante, copies))}
         />
       )}
     </>
@@ -527,7 +526,7 @@ function CopiesSansCle({
             vue={vue}
             slug={slug}
             connecte={connecte}
-            entete={enteteCorrige(slug, texteBadgeIa(choisie))}
+            entete={enteteCorrige(texteBadgeIa(choisie))}
           />
         )}
       </>
@@ -543,7 +542,7 @@ function CopiesSansCle({
       vue={vue}
       slug={slug}
       connecte={connecte}
-      entete={enteteCorrige(slug, avecTexte[0] ? texteBadgeIa(avecTexte[0]) : null)}
+      entete={enteteCorrige(avecTexte[0] ? texteBadgeIa(avecTexte[0]) : null)}
     />
   );
 }
