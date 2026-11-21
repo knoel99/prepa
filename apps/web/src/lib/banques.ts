@@ -26,6 +26,7 @@ const LIBELLES: Readonly<Record<string, string>> = {
   agregation: "Agrégation",
   agrégation: "Agrégation",
   capes: "CAPES",
+  crpe: "CRPE",
   insp: "INSP",
   iep: "IEP",
   bel: "BEL",
@@ -36,6 +37,8 @@ const LIBELLES: Readonly<Record<string, string>> = {
   "concours général": "Concours général",
   // Le slug perd l'accent : `demo_mp_…` s'affiche « Démo », comme la valeur stockée.
   demo: "Démo",
+  dnb: "DNB",
+  bia: "BIA",
 };
 
 /** Têtes de liste, dans l'ordre d'affichage. */
@@ -83,6 +86,7 @@ export const FAMILLES = [
   { id: "fonction-publique", libelle: "Fonction publique" },
   { id: "lettres", libelle: "Lettres et sciences sociales" },
   { id: "post-bac", libelle: "Post-bac et lycée" },
+  { id: "examens-scolaires", libelle: "Examens scolaires" },
 ] as const;
 
 export type Famille = (typeof FAMILLES)[number]["id"];
@@ -112,12 +116,15 @@ const FAMILLE_DE_BANQUE: Readonly<Record<string, Famille>> = {
   ECRICOME: "commerce",
   Agrégation: "enseignement",
   CAPES: "enseignement",
+  CRPE: "enseignement",
   INSP: "fonction-publique",
   IEP: "fonction-publique",
   ENM: "fonction-publique",
   BEL: "lettres",
   "Geipi Polytech": "post-bac",
   "Concours général": "post-bac",
+  DNB: "examens-scolaires",
+  BIA: "examens-scolaires",
 };
 
 /** Lit le paramètre d'adresse ; une valeur inconnue vaut « tous les concours ». */

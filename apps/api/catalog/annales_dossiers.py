@@ -52,6 +52,7 @@ LIBELLES_CONCOURS: dict[str, str] = {
     "enm": "ENM",
     "geipi-polytech": "Geipi Polytech",
     "concours-general": "Concours général",
+    "dnb": "DNB",
 }
 
 _DOSSIER = re.compile(
@@ -113,14 +114,16 @@ def analyser_nom(nom: str) -> tuple[str, str, str, int, str] | None:
         if officiels is not None:
             # Libellés du registre (accents, casse : « Rédaction », « Physique-chimie 1 »)
             # pour la même épreuve ; la filière (simple ou liste) reste celle du dossier.
-            concours, matiere = officiels
+            concours, filiere_simple, matiere = officiels
+            if not decouper_liste(filiere_j):
+                filiere = filiere_simple
     # Même alias que la synchro R2 : un dossier `hec_ecg_…_2025` nourrit la fiche BCE.
     concours, filiere, matiere = libelles_canoniques(concours, filiere, matiere, annee)
     return concours, filiere, matiere, annee, slug_canonique(concours, filiere, matiere, annee)
 
 
 def _libelles_registre(concours: str, filiere: str, matiere: str, annee: int):
-    """``(concours, matière)`` du registre pour cette identité de dossier, sinon ``None``.
+    """Libellés du registre pour cette identité de dossier, sinon ``None``.
 
     Une liste de filières se cherche par sa première filière simple. Le slug des
     libellés rendus redonne les jetons du dossier (``libelles_officiels`` le garantit).
@@ -129,8 +132,7 @@ def _libelles_registre(concours: str, filiere: str, matiere: str, annee: int):
     from catalog.libelles_registre import libelles_officiels
 
     simple = (decouper_liste(filiere) or (filiere,))[0]
-    officiels = libelles_officiels(concours, simple, matiere, annee)
-    return None if officiels is None else (officiels[0], officiels[2])
+    return libelles_officiels(concours, simple, matiere, annee)
 
 
 def planifier(racine: Path) -> tuple[list[EpreuveDossier], list[str]]:

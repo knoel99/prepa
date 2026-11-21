@@ -162,8 +162,11 @@ const parcours = {
       headers: { "X-Bellecopie-Front": env.BELLECOPIE_FRONT_SECRET },
     }).then((r) => r.json());
     verifier("fiche", "onglet Corrigé IA présent", onglets.includes("Corrigé IA"), onglets.join(" | "));
-    verifier("fiche", "onglet Discussions présent", onglets.some((t) => /Discussion/.test(t)));
-    verifier("fiche", `onglet Prompt ${api.has_sujet ? "présent" : "absent"} (has_sujet=${api.has_sujet})`, onglets.includes("Prompt") === api.has_sujet);
+    const outils = page.locator(".fiche-commandes");
+    await outils.locator("summary").click();
+    verifier("fiche", "Discussions dans Outils", await outils.getByRole("link", { name: /Discussions/ }).isVisible());
+    verifier("fiche", "Prompt dans Outils selon la présence du sujet", (await outils.getByRole("link", { name: "Préparer un prompt" }).count()) === Number(api.has_sujet));
+    await page.keyboard.press("Escape");
     await page.getByRole("tab", { name: "Corrigé IA" }).click();
     await page.waitForURL(/doc=corrige/);
     const bascule = page.getByRole("group", { name: "Type de corrigé" });
@@ -171,11 +174,12 @@ const parcours = {
     await page.waitForURL(/mode=guide/);
     verifier("fiche", "bascule Guidé → ?doc=corrige&mode=guide", /doc=corrige/.test(page.url()) && /mode=guide/.test(page.url()), page.url());
     await page.locator(".katex").first().waitFor({ timeout: 15000 }); // rendu côté client
-    const replis = await page.locator("details").count();
+    const replis = await page.locator(".copie-prose details").count();
     verifier("fiche", "en mode guidé, indications et solutions repliées", replis > 0, `${replis} <details>`);
     await page.screenshot({ path: join(preuves, "fiche-corrige-guide.png"), fullPage: true });
     if (api.has_sujet) {
-      await page.getByRole("tab", { name: "Prompt" }).click();
+      await outils.locator("summary").click();
+      await outils.getByRole("link", { name: "Préparer un prompt" }).click();
       await page.waitForURL(/doc=prompt/);
       verifier("fiche", "onglet Prompt → ?doc=prompt", /doc=prompt/.test(page.url()), page.url());
       await page.screenshot({ path: join(preuves, "fiche-prompt.png"), fullPage: true });
@@ -215,7 +219,7 @@ const parcours = {
 
   // Téléphone : la copie tient dans la largeur de l'écran (pas de défilement horizontal).
   async telephone(navigateur) {
-    const ctx = await navigateur.newContext({ viewport: { width: 375, height: 800 } });
+    const ctx = await navigateur.newContext({ viewport: { width: 344, height: 800 } });
     const page = await ctx.newPage();
     await page.goto(`${WEB}/epreuves/${SLUG}?doc=corrige&mode=brut`);
     await page.locator(".katex").first().waitFor({ timeout: 15000 });
@@ -223,24 +227,28 @@ const parcours = {
       large: document.documentElement.scrollWidth,
       vue: window.innerWidth,
     }));
-    verifier("telephone", "aucun défilement horizontal à 375 px", large <= vue, `largeur ${large} px pour ${vue} px visibles`);
+    verifier("telephone", "aucun défilement horizontal à 344 px", large <= vue, `largeur ${large} px pour ${vue} px visibles`);
     await page.screenshot({ path: join(preuves, "telephone-corrige.png"), fullPage: true });
     // Un sommaire sticky ne doit pas recouvrir le menu Outils déplié.
     const vues = page.getByRole("group", { name: "Vue du document", exact: true });
-    if (!(await vues.getByRole("link", { name: "Source", exact: true }).isVisible())) {
-      await page.locator('summary[aria-label="Outils du document"]').click();
-    }
-    await vues.getByRole("link", { name: "Source", exact: true }).click();
+    await page.getByText("Formats", { exact: false, selector: "summary" }).click();
+    await vues.getByRole("link", { name: "Markdown", exact: true }).click();
     await page.waitForURL((url) => url.searchParams.get("vue") === "source");
     await page.locator("#corps-markdown pre").waitFor();
-    verifier("telephone", "menu Outils : Source accessible au-dessus du sommaire", true);
+    verifier("telephone", "menu Formats : Markdown accessible au-dessus du sommaire", true);
     if (!(await vues.getByRole("link", { name: "Lecture", exact: true }).isVisible())) {
-      await page.locator('summary[aria-label="Outils du document"]').click();
+      await page.getByText("Formats", { exact: false, selector: "summary" }).click();
     }
     await vues.getByRole("link", { name: "Lecture", exact: true }).click();
     await page.waitForURL((url) => url.searchParams.get("vue") !== "source");
     await page.locator(".katex").first().waitFor({ timeout: 15000 });
-    verifier("telephone", "menu Outils : retour Lecture accessible", true);
+    verifier("telephone", "menu Formats : retour Lecture accessible", true);
+    const sommaire = page.getByRole("button", { name: "Ouvrir le sommaire" });
+    await sommaire.click();
+    const destination = page.locator("[data-sommaire-id]").first();
+    const ancre = await destination.getAttribute("data-sommaire-id");
+    await destination.click();
+    verifier("telephone", "le sommaire rejoint une ancre du corrigé intégral", Boolean(ancre) && decodeURIComponent(new URL(page.url()).hash.slice(1)) === ancre, page.url());
     await ctx.close();
   },
 

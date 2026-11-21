@@ -12,7 +12,6 @@ export type VueDocument = "lecture" | "source";
 /** En-tête d'un corrigé : badge déjà calculé, lien vers le fil existant. */
 export type EnteteCorrige = {
   badge: string | null;
-  signalement: string;
 };
 
 function Entete({ entete }: { entete: EnteteCorrige }) {
@@ -23,19 +22,10 @@ function Entete({ entete }: { entete: EnteteCorrige }) {
           {entete.badge}
         </p>
       ) : null}
-      <a className="lien entete-corrige__signaler" href={entete.signalement}>
-        Signaler une erreur
-      </a>
     </div>
   );
 }
 
-/**
- * Consultation d'un document déjà chargé : Lecture (Markdown + KaTeX) ou Source.
- * La bascule est un lien (`?vue=`) pour rester lisible sans état client.
- * Une seule barre d'outils : la vue à gauche ; Markdown, PDF et Copier à droite.
- * Sur un corrigé, cette barre se replie dans « … » au téléphone.
- */
 export function DocumentPanneau({
   contenu,
   baseHref,
@@ -57,7 +47,7 @@ export function DocumentPanneau({
   slug?: string;
   /** Compte ouvert : la question sur une sélection peut être publiée. */
   connecte?: boolean;
-  /** Corrigé : badge, signalement, menu d'outils au téléphone. */
+  /** Badge de validation éditoriale. */
   entete?: EnteteCorrige | null;
   /** Corrigé guidé : indications et solutions repliées en vue Lecture. */
   guide?: boolean;
@@ -65,6 +55,7 @@ export function DocumentPanneau({
   const lien = (v: VueDocument, label: string) => (
     <Link
       href={v === "source" ? `${baseHref}&vue=source` : baseHref}
+      aria-current={vue === v ? "page" : undefined}
       aria-pressed={vue === v}
       className="selecteur__option"
     >
@@ -76,10 +67,10 @@ export function DocumentPanneau({
     <>
       <div className="selecteur" role="group" aria-label="Vue du document">
         {lien("lecture", "Lecture")}
-        {lien("source", "Source")}
+        {lien("source", "Markdown")}
       </div>
       <div className="barre-document__actions">
-        <OptionsAffichage corps={contenu} pdf={pdf} latex={latex} />
+        <OptionsAffichage corps={null} pdf={pdf} latex={latex} />
         <CopierBouton texte={contenu} />
       </div>
     </>
@@ -89,14 +80,14 @@ export function DocumentPanneau({
     <div id={ANCRE_MARKDOWN} className={entete ? "document-corrige" : undefined}>
       {entete ? <Entete entete={entete} /> : null}
       <div className="barre-document">
-        {entete ? <MenuOutils>{outils}</MenuOutils> : outils}
+        <MenuOutils libelle="Formats">{outils}</MenuOutils>
       </div>
 
       <div className="surface feuille">
         {vue === "lecture" ? (
           <CopieViewer contenu={contenu} slug={slug} connecte={connecte} guide={guide} />
         ) : (
-          <pre className="overflow-x-auto text-[0.9rem] leading-relaxed whitespace-pre-wrap">
+          <pre className="text-[0.9rem] leading-relaxed whitespace-pre-wrap wrap-anywhere">
             {contenu}
           </pre>
         )}
