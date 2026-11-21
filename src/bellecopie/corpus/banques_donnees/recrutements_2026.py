@@ -61,7 +61,7 @@ EPREUVES = [
     EpreuveExterne(
         "DGFiP",
         "Inspecteur externe",
-        "QCM et QRC - Mathématiques, statistiques et probabilités",
+        "QRC - Mathématiques, statistiques et probabilités",
         2026,
         "https://rejoindrelesfinancespubliques.economie.gouv.fr/files/files/concours/"
         "Annales/2026_A_ADM_Epreuve02_Maths_stats_probabilites.pdf",
