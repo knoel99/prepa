@@ -4,7 +4,7 @@ Lit docs/couverture-nationale/collecte-masse/lot-*.tsv, contrôle leur forme et 
 - manquants-2015-2026.tsv : les documents attendus qui manquent au site (sujets, rapports de
   jury et corrigés absents, bloqués, incomplets, douteux ou trouvés mais pas encore au site) ;
 - corriges-existants.tsv : les corrigés officiels ou tiers repérés, complets ou partiels ;
-- a-recuperer-manuellement.tsv : les documents bloqués ou incomplets, triés par page
+- a-recuperer-manuellement.tsv : les documents bloqués, incomplets ou douteux, triés par page
   officielle, pour une récupération manuelle (docs/prompts/recuperation-manuelle.md) ;
 - synthese.md : comptes par lot, type et statut.
 
@@ -146,7 +146,7 @@ def main(argv: list[str] | None = None) -> int:
         (
             x
             for x in toutes
-            if x["statut"] in {"bloque", "incomplet"} and x["deja_sur_site"] != "oui"
+            if x["statut"] in {"bloque", "incomplet", "douteux"} and x["deja_sur_site"] != "oui"
         ),
         key=lambda x: (x["page_consultee"], *cle_tri(x)),
     )

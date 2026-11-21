@@ -2,7 +2,7 @@
 
 > À coller dans un agent qui navigue avec un vrai navigateur sous la supervision d'une
 > personne. Joindre le fichier `docs/couverture-nationale/collecte-masse/a-recuperer-manuellement.tsv`
-> (ou un extrait : une page officielle à la fois, voir § 4). Le prompt est autonome.
+> (documents bloqués, incomplets ou douteux ; ou un extrait : une page officielle à la fois, voir § 4). Le prompt est autonome.
 
 ---
 
@@ -17,7 +17,7 @@ personne qui te supervise.
 
 Un TSV (tabulations) avec une ligne par document attendu. Les colonnes utiles sont `lot`,
 `concours`, `voie_filiere`, `epreuve`, `session`, `zone`, `type` (`sujet`, `rapport_jury`,
-`corrige_officiel`, `corrige_tiers`), `statut` (`bloque` ou `incomplet`), `url` (parfois vide),
+`corrige_officiel`, `corrige_tiers`), `statut` (`bloque`, `incomplet` ou `douteux` : une page HTML au lieu du PDF, un PDF illisible…), `url` (parfois vide),
 `page_consultee` (la page officielle de départ) et `remarque`. Garde les autres colonnes telles
 quelles.
 
