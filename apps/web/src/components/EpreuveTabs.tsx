@@ -108,6 +108,7 @@ export function EpreuveTabs({
   corrige,
   mode,
   nbFils = null,
+  actionsFiche,
   discussions = null,
   prompt = null,
   session = null,
@@ -131,6 +132,7 @@ export function EpreuveTabs({
   mode?: string;
   /** Nombre de fils de l'épreuve, affiché dans l'onglet. Null : inconnu (API muette). */
   nbFils?: number | null;
+  actionsFiche: ReactNode;
   /** Panneau Discussions quand `?doc=discussions` est demandé, sinon null. */
   discussions?: ReactNode;
   /** Panneau Prompt quand `?doc=prompt` est demandé, sinon null. */
@@ -213,6 +215,7 @@ export function EpreuveTabs({
           {libelleDiscussions}
         </Link>
         {voirCopie ? <Link href={hrefSignalerErreur(slug)} className="bouton">Signaler une erreur</Link> : null}
+        {actionsFiche}
       </MenuOutils>
       </div>
 

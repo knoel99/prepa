@@ -14,7 +14,7 @@
   /* Prose de copie seulement. */
   --font-display: ui-serif, Georgia, "Times New Roman", serif;
 
-  --color-fond: #fafafa;
+  --color-fond: #ffffff;
   --color-surface: #ffffff;
   --color-surface-douce: #f5f5f5;
   --color-survol: #efefef;
@@ -41,8 +41,6 @@
   /* Sélection des blocs de la copie et marques du jury (encadrés, accueil). */
   --color-sanguine: #6b2d2d;
   --color-sanguine-doux: #f3eaea;
-  /* Filet de marge de la feuille-spécimen (accueil). Décor, jamais sous un texte ; ≥ 3:1 sur surface. */
-  --color-marge: rgb(107 45 45 / 0.55);
   --color-danger: #b42318;
 
   /* Texte posé sur un fond encre (capsule, option choisie) ou accent-encre. */
@@ -52,7 +50,7 @@
   /* Voile sous un menu ou un volet ouvert. */
   --color-voile: rgb(10 10 10 / 0.2);
 
-  --shadow-popover: 0 6px 20px rgb(20 20 18 / 0.08);
+  --shadow-popover: 0 4px 12px rgb(20 20 18 / 0.08);
   --shadow-overlay: 0 18px 50px rgb(20 20 18 / 0.14);
   --shadow-barre-basse: 0 -8px 24px rgb(10 10 10 / 0.06);
 
@@ -69,7 +67,7 @@
   --largeur-rail: 0px;
   --hauteur-barre: 56px;
   --cadre-pad-x: clamp(1rem, 3vw, 1.75rem);
-  --cadre-pad-y: clamp(1.25rem, 4vh, 1.875rem);
+  --cadre-pad-y: clamp(1.5rem, 5vh, 2.75rem);
   --duree-rapide: 150ms;
   --duree-rail: 160ms;
   --transition-couleurs: color var(--duree-rapide) var(--ease-standard),
@@ -98,8 +96,8 @@ html {
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-fond: #121315;
-  --color-surface: #1a1b1e;
+  --color-fond: #151617;
+  --color-surface: #191a1b;
   --color-surface-douce: #202125;
   --color-survol: #27282c;
   --color-presse: #2c2d31;
@@ -116,13 +114,12 @@ html {
   --color-accent-filet: rgb(63 191 117 / 0.45);
   --color-sanguine: #e3a3a3;
   --color-sanguine-doux: #33201f;
-  --color-marge: rgb(227 163 163 / 0.5);
   --color-danger: #ff8a80;
-  --color-sur-encre: #121315;
+  --color-sur-encre: #151617;
   --color-encre-survol: #d0d0d0;
   --color-sur-accent: #0a0a0a;
   --color-voile: rgb(0 0 0 / 0.55);
-  --shadow-popover: 0 6px 20px rgb(0 0 0 / 0.45);
+  --shadow-popover: 0 4px 12px rgb(0 0 0 / 0.35);
   --shadow-overlay: 0 18px 50px rgb(0 0 0 / 0.6);
   --shadow-barre-basse: 0 -8px 24px rgb(0 0 0 / 0.4);
   --alerte-indication-fond: #1f2124;
@@ -146,8 +143,8 @@ html {
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --color-fond: #121315;
-    --color-surface: #1a1b1e;
+    --color-fond: #151617;
+    --color-surface: #191a1b;
     --color-surface-douce: #202125;
     --color-survol: #27282c;
     --color-presse: #2c2d31;
@@ -164,13 +161,12 @@ html {
     --color-accent-filet: rgb(63 191 117 / 0.45);
     --color-sanguine: #e3a3a3;
     --color-sanguine-doux: #33201f;
-    --color-marge: rgb(227 163 163 / 0.5);
     --color-danger: #ff8a80;
-    --color-sur-encre: #121315;
+    --color-sur-encre: #151617;
     --color-encre-survol: #d0d0d0;
     --color-sur-accent: #0a0a0a;
     --color-voile: rgb(0 0 0 / 0.55);
-    --shadow-popover: 0 6px 20px rgb(0 0 0 / 0.45);
+    --shadow-popover: 0 4px 12px rgb(0 0 0 / 0.35);
     --shadow-overlay: 0 18px 50px rgb(0 0 0 / 0.6);
     --shadow-barre-basse: 0 -8px 24px rgb(0 0 0 / 0.4);
     --alerte-indication-fond: #1f2124;
@@ -382,8 +378,10 @@ a {
 
 .entete__lien[aria-current],
 .entete__texte[aria-current] {
-  background: var(--color-accent-doux);
-  color: var(--color-accent-encre);
+  color: var(--color-encre);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 0.35em;
 }
 
 .entete__actions {
@@ -574,15 +572,16 @@ a {
 
 .titre-page {
   margin: 0;
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.3;
+  font-size: clamp(1.625rem, 1.2rem + 1.25vw, 2.375rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
 }
 
 .titre-section {
   margin: 0;
-  font-size: 15px;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.4;
 }
@@ -658,7 +657,7 @@ a {
   color: var(--color-danger);
 }
 
-/* Action primaire : capsule noire, seulement là où l'on agit. */
+/* Action primaire. */
 .capsule {
   display: inline-flex;
   align-items: center;
@@ -667,7 +666,7 @@ a {
   padding: 0.15rem 0.8rem;
   box-sizing: border-box;
   border: 0;
-  border-radius: 999px;
+  border-radius: 6px;
   background: var(--color-encre);
   color: var(--color-sur-encre);
   font: inherit;
@@ -727,7 +726,7 @@ a {
   box-sizing: border-box;
   border: 1px solid var(--color-filet);
   border-radius: 8px;
-  background: var(--color-surface);
+  background: var(--color-surface-douce);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -770,8 +769,9 @@ a {
 .selecteur__option[aria-pressed="true"],
 .selecteur__option[aria-selected="true"],
 .selecteur__option[aria-current="page"] {
-  background: var(--color-encre);
-  color: var(--color-sur-encre);
+  background: var(--color-surface);
+  color: var(--color-encre);
+  box-shadow: inset 0 0 0 1px var(--color-filet-fort);
 }
 
 /* Pastilles de statut (19 px). */
@@ -781,7 +781,7 @@ a {
   min-height: 19px;
   padding: 1px 6px;
   box-sizing: border-box;
-  border-radius: 999px;
+  border-radius: 3px;
   font-size: 11px;
   font-weight: 500;
   line-height: 1.2;
@@ -1093,7 +1093,7 @@ textarea.champ {
   padding: 0 12px;
   box-sizing: border-box;
   border: 1px solid var(--color-filet);
-  border-radius: 999px;
+  border-radius: 6px;
   background: var(--color-surface);
   color: var(--color-encre-douce);
   font: inherit;
@@ -1460,7 +1460,7 @@ col.catalogue__discussions,
   padding-block: 10px !important;
   background-color: var(--color-surface);
   box-shadow: 0 1px 0 var(--color-filet);
-  color: var(--color-encre);
+  color: var(--color-gris);
   font-size: 13px;
   font-weight: 500;
   line-height: 1.5;
@@ -1502,7 +1502,7 @@ td.catalogue__annee {
  * s'ajoutait à celui du libellé. */
 .catalogue__table .catalogue__groupe-cellule {
   padding: 0;
-  background: color-mix(in srgb, var(--color-surface-douce) 60%, var(--color-surface));
+  background: var(--color-surface-douce);
   font-weight: normal;
 }
 
@@ -1639,31 +1639,31 @@ td.catalogue__annee {
 }
 
 .fiche__entete {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.75rem 1rem;
-  margin-top: 0.5rem;
-}
-
-.fiche__titre {
-  min-width: 0;
+  margin-top: 0.875rem;
 }
 
 .fiche__pastilles {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 0.75rem;
+  color: var(--color-gris);
+  font-size: 13px;
   margin: 0.5rem 0 0;
 }
 
-.fiche__actions,
 .voisines {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  border-top: 1px solid var(--color-filet);
+}
+
+.voisines a {
+  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.375rem;
+  min-height: 36px;
+  color: var(--color-gris);
+  font-size: 13px;
+  overflow-wrap: anywhere;
 }
 
 .fil-ariane a {
@@ -1704,11 +1704,7 @@ td.catalogue__annee {
 .badge-ia {
   max-width: 100%;
   margin: 0;
-  padding: 0.15rem 0.55rem;
-  border: 1px solid var(--color-accent-filet);
-  border-radius: 999px;
-  background: var(--color-accent-doux);
-  color: var(--color-accent-encre);
+  color: var(--color-gris);
   font-size: 12px;
   font-weight: 600;
   line-height: 1.35;
@@ -1720,6 +1716,33 @@ td.catalogue__annee {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
+  border-bottom: 1px solid var(--color-filet);
+}
+
+.fiche-commandes > .selecteur {
+  gap: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.fiche-commandes .selecteur__option {
+  justify-content: center;
+  min-height: 44px;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  font-size: 14px;
+}
+
+.fiche-commandes .selecteur__option[aria-selected="true"] {
+  border-bottom-color: var(--color-accent);
+  background: transparent;
+  box-shadow: none;
+}
+
+.fiche-commandes .selecteur__option:focus-visible {
+  outline-offset: -4px;
 }
 
 .fiche-commandes > .menu-outils {
@@ -1736,13 +1759,16 @@ td.catalogue__annee {
   gap: 0.35rem;
   min-height: 44px;
   padding-inline: 0.65rem;
-  border: 1px solid var(--color-filet-fort);
   border-radius: 6px;
-  background: var(--color-surface);
   color: var(--color-encre);
   font-size: 0.875rem;
   cursor: pointer;
   list-style: none;
+}
+
+.menu-outils__bouton:hover,
+.menu-outils[open] > .menu-outils__bouton {
+  background: var(--color-survol);
 }
 
 .menu-outils__bouton::-webkit-details-marker {
@@ -1773,11 +1799,15 @@ td.catalogue__annee {
 
 @media (max-width: 639.98px) {
   .fiche-commandes > [role="tablist"] {
-    flex: 1 1 100%;
+    flex: 1 1 11rem;
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-    text-align: center;
+    grid-auto-columns: auto;
+  }
+
+  .fiche-commandes .selecteur__option {
+    padding-inline: 0.25rem;
+    font-size: 13px;
   }
 }
 
@@ -1804,41 +1834,30 @@ td.catalogue__annee {
     display: inline;
   }
 
-  .document-corrige {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 0.5rem;
-    align-items: start;
-  }
+}
 
-  .document-corrige .entete-corrige {
-    grid-column: 1;
-    margin-bottom: 0.5rem;
-  }
+.document-corrige:has(> .feuille) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 0.5rem;
+  align-items: center;
+}
 
-  .document-corrige .barre-document {
-    grid-column: 2;
-    grid-row: 1;
-    position: relative;
-    justify-content: flex-end;
-    margin-bottom: 0.5rem;
-  }
+.document-corrige > .entete-corrige {
+  margin-bottom: 0.5rem;
+}
 
-  .document-corrige .surface {
-    grid-column: 1 / -1;
-  }
-
-
+.document-corrige > .barre-document {
+  grid-column: 2;
+  grid-row: 1;
+  margin-bottom: 0.5rem;
 }
 
 .feuille {
-  padding: 1.5rem;
-}
-
-@media (max-width: 639.98px) {
-  .feuille {
-    padding: 1rem;
-  }
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--color-filet);
 }
 
 /* Plusieurs corrigés : pastilles-liens sous l'onglet, une ligne qui passe à la ligne. */
@@ -1872,7 +1891,7 @@ td.catalogue__annee {
   min-height: 1.75rem;
   padding: 0.125rem 0.625rem;
   border: 1px solid var(--color-filet-fort);
-  border-radius: 999px;
+  border-radius: 6px;
   background: var(--color-surface);
   color: var(--color-encre-douce);
   font-size: 13px;
@@ -2436,8 +2455,9 @@ td.catalogue__annee {
   z-index: 1;
   width: 100%;
   max-height: calc(100dvh - 2 * var(--cadre-pad-y));
-  border: 1px solid var(--color-filet);
-  border-radius: 8px;
+  border: 0;
+  border-inline-end: 1px solid var(--color-filet);
+  background: transparent;
   box-shadow: none;
   pointer-events: auto;
   visibility: visible;
@@ -2567,7 +2587,7 @@ td.catalogue__annee {
 
 .accueil {
   --accueil-espace: clamp(3rem, 1.5rem + 4.5vw, 5.5rem);
-  --accueil-h1: clamp(1.875rem, 1.2rem + 2vw, 2.625rem);
+  --accueil-h1: clamp(2.125rem, 1.25rem + 2.5vw, 3.375rem);
   --accueil-h2: clamp(1.25rem, 1rem + 0.9vw, 1.625rem);
   --accueil-chapo: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
   display: flex;
@@ -2594,7 +2614,6 @@ td.catalogue__annee {
 }
 
 @media (min-width: 1024px) {
-  /* 28rem : à 1024 px, le titre tient sur trois lignes et les deux boutons sur une. */
   .accueil__hero {
     grid-template-columns: minmax(28rem, 5fr) minmax(0, 6fr);
     column-gap: clamp(2.5rem, 4vw, 3.5rem);
@@ -2611,7 +2630,7 @@ td.catalogue__annee {
 
 .accueil__sur {
   margin: 0 0 0.75rem;
-  color: var(--color-accent-encre);
+  color: var(--color-gris);
   font-size: 13px;
   font-weight: 600;
   line-height: 1.4;
@@ -2622,8 +2641,8 @@ td.catalogue__annee {
   margin: 0;
   max-width: 20ch;
   font-size: var(--accueil-h1);
-  font-weight: 600;
-  letter-spacing: -0.025em;
+  font-weight: 650;
+  letter-spacing: -0.045em;
   line-height: 1.08;
   text-wrap: balance;
 }
@@ -2668,30 +2687,7 @@ td.catalogue__annee {
   }
 }
 
-.accueil__reperes {
-  display: grid;
-  gap: 0.375rem;
-  margin-top: 1.25rem;
-  color: var(--color-gris);
-  font-size: 13px;
-  line-height: 1.45;
-}
-
-.accueil__reperes li {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-}
-
-.accueil__reperes svg {
-  flex: none;
-  width: 14px;
-  height: 14px;
-  margin-top: 0.125rem;
-  color: var(--color-accent);
-}
-
-/* Spécimen : feuille de copie double, pli pointillé, filet de marge. */
+/* Spécimen de corrigé guidé. */
 .specimen {
   min-width: 0;
 }
@@ -2727,16 +2723,10 @@ td.catalogue__annee {
 }
 
 .specimen__feuille {
-  --marge-x: 2.25rem;
-  position: relative;
-  margin: 0 5px 5px 0;
-  border: 1px solid var(--color-filet-fort);
-  border-radius: 8px;
-  background: var(--color-surface);
-  /* Seconde feuille : un trait décalé sans flou, pas une ombre d'élévation. */
-  box-shadow:
-    5px 5px 0 -1px var(--color-surface-douce),
-    5px 5px 0 0 var(--color-filet-fort);
+  margin: 0;
+  border: 1px solid var(--color-filet);
+  border-radius: 6px;
+  background: var(--color-surface-douce);
 }
 
 .specimen__bandeau {
@@ -2746,7 +2736,7 @@ td.catalogue__annee {
   justify-content: space-between;
   gap: 0.375rem 0.75rem;
   padding: 0.75rem 0.875rem;
-  border-bottom: 1px dashed var(--color-filet-fort);
+  border-bottom: 1px solid var(--color-filet-fort);
 }
 
 .specimen__question {
@@ -2761,26 +2751,6 @@ td.catalogue__annee {
   display: grid;
   gap: 0.875rem;
   padding: 0.875rem 0.875rem 1rem;
-}
-
-@media (min-width: 640px) {
-  .specimen__feuille::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: var(--marge-x);
-    width: 1px;
-    background: var(--color-marge);
-  }
-
-  .specimen__bandeau {
-    padding: 0.75rem 1.25rem 0.75rem calc(var(--marge-x) + 1rem);
-  }
-
-  .specimen__corps {
-    padding: 1rem 1.25rem 1.25rem calc(var(--marge-x) + 1rem);
-  }
 }
 
 .specimen__piece {
@@ -2948,7 +2918,7 @@ td.catalogue__annee {
 .accueil__fiches {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-  gap: 0.75rem;
+  column-gap: 1.5rem;
   margin-top: 1.25rem;
 }
 
@@ -2959,10 +2929,8 @@ td.catalogue__annee {
   height: 100%;
   min-height: 44px;
   box-sizing: border-box;
-  padding: 0.875rem 1rem 1rem;
-  border: 1px solid var(--color-filet);
-  border-radius: 8px;
-  background: var(--color-surface);
+  padding: 0.875rem 0 1rem;
+  border-top: 1px solid var(--color-filet);
   color: var(--color-encre);
   text-decoration: none;
   transition: var(--transition-couleurs);
@@ -3005,7 +2973,7 @@ td.catalogue__annee {
 
 @media (hover: hover) {
   .accueil__fiche:hover {
-    border-color: var(--color-filet-focus);
+    background: var(--color-surface-douce);
   }
 
   .accueil__fiche:hover .accueil__fiche-titre {
@@ -3363,35 +3331,6 @@ td.catalogue__annee {
   line-height: 1.6;
 }
 
-/* Appel final */
-.accueil__appel {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1rem;
-  padding: clamp(1.25rem, 1rem + 2vw, 2rem);
-  border: 1px solid var(--color-filet);
-  border-radius: 8px;
-  background: var(--color-surface);
-}
-
-.accueil__appel .accueil__actions {
-  margin-top: 0;
-}
-
-@media (min-width: 900px) {
-  .accueil__appel {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
-  }
-
-  .accueil__appel .accueil__actions {
-    flex: none;
-  }
-}
-
 /* À 390 px le logo, la loupe et le burger tiennent sur une ligne. */
 @media (max-width: 420px) {
   .entete__marque {
@@ -3657,7 +3596,7 @@ td.catalogue__annee {
   gap: 2px;
   padding: 2px;
   border: 1px solid var(--color-filet-fort);
-  border-radius: 999px;
+  border-radius: 6px;
   background: var(--color-surface);
 }
 
@@ -3671,7 +3610,7 @@ td.catalogue__annee {
   min-height: 28px;
   padding: 0 0.6rem;
   border: 0;
-  border-radius: 999px;
+  border-radius: 6px;
   background: transparent;
   color: var(--color-gris);
   font: inherit;
@@ -3922,18 +3861,16 @@ ul.prompt-public__liste {
   height: 100%;
   min-height: 44px;
   box-sizing: border-box;
-  padding: 0.875rem;
-  border: 1px solid var(--color-filet);
-  border-radius: 10px;
-  background: var(--color-surface);
+  padding: 0.875rem 0;
+  border-top: 1px solid var(--color-filet);
   color: var(--color-encre);
   text-decoration: none;
-  transition: border-color var(--duree-rapide) var(--ease-standard);
+  transition: var(--transition-couleurs);
 }
 
 .tuile:hover,
 .tuile:focus-visible {
-  border-color: var(--color-filet-focus);
+  background: var(--color-surface-douce);
 }
 
 .tuile__nom {
@@ -3958,13 +3895,28 @@ ul.prompt-public__liste {
   max-width: 100%;
 }
 
+.barre__banques > summary {
+  width: fit-content;
+  padding-block: 0.375rem;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 .badges-banques {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  max-height: 12rem;
+  overflow-y: auto;
   margin: 0;
-  padding: 0;
+  padding: 4px;
   list-style: none;
+}
+
+.badges-banques > li {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .badge-banque {
@@ -3975,12 +3927,15 @@ ul.prompt-public__liste {
   box-sizing: border-box;
   padding: 3px 10px 3px 4px;
   border: 1px solid var(--color-filet-fort);
-  border-radius: 999px;
+  border-radius: 6px;
   background: var(--color-surface);
   color: var(--color-encre);
   font-size: 13px;
   text-decoration: none;
-  white-space: nowrap;
+}
+
+.badge-banque__nom {
+  overflow-wrap: anywhere;
 }
 
 .badge-banque:hover {
@@ -3997,6 +3952,12 @@ ul.prompt-public__liste {
   width: 2.75rem;
   height: 1.375rem;
   border-radius: 999px;
+}
+
+.badge-banque .logo-banque--sigle {
+  width: auto;
+  min-width: 2.75rem;
+  white-space: nowrap;
 }
 
 .compteur-vues {

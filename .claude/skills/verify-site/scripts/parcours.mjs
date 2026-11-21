@@ -92,7 +92,7 @@ const parcours = {
     }
     const anneeDefaut = await page.locator(`a[href="/epreuves/${SLUG_COMMERCE}"]`).count();
     verifier("familles", "sans famille, la liste reste en 2026 (la fiche 2025 n'y est pas)", anneeDefaut === 0, `${anneeDefaut} lien`);
-    verifier("familles", "les six familles sont proposées", (await nav.getByRole("link").count()) === 7 && (await commerce.count()) === 1, await nav.innerText());
+    verifier("familles", "les onze familles et Tous les concours sont proposés", (await nav.getByRole("link").count()) === 12 && (await commerce.count()) === 1, await nav.innerText());
     verifier("familles", "Enseignement, qui a des épreuves (registre), est proposé", (await nav.getByRole("link", { name: "Enseignement" }).count()) === 1);
     await Promise.all([page.waitForURL(/famille=commerce/), commerce.click()]);
     verifier("familles", "sans JS, Commerce → ?famille=commerce, sans année", /\/epreuves\?famille=commerce$/.test(page.url()), page.url());
@@ -166,6 +166,7 @@ const parcours = {
     await outils.locator("summary").click();
     verifier("fiche", "Discussions dans Outils", await outils.getByRole("link", { name: /Discussions/ }).isVisible());
     verifier("fiche", "Prompt dans Outils selon la présence du sujet", (await outils.getByRole("link", { name: "Préparer un prompt" }).count()) === Number(api.has_sujet));
+    verifier("fiche", "Partager dans Outils", await outils.getByRole("button", { name: "Partager" }).isVisible());
     await page.keyboard.press("Escape");
     await page.getByRole("tab", { name: "Corrigé IA" }).click();
     await page.waitForURL(/doc=corrige/);
@@ -374,14 +375,28 @@ const parcours = {
     await cat.close();
   },
 
-  // Téléphone : accueil et catalogue filtré tiennent dans 375 px.
+  // Téléphone : accueil, catalogue et noms de banques longs tiennent dans 320 px.
   async telephoneAccueil(navigateur) {
-    const ctx = await navigateur.newContext({ viewport: { width: 375, height: 800 } });
+    const ctx = await navigateur.newContext({ viewport: { width: 320, height: 800 } });
     const page = await ctx.newPage();
-    for (const [chemin, capture] of [["/", "telephone-accueil.png"], ["/epreuves?famille=ingenieurs", "telephone-catalogue-badges.png"]]) {
+    for (const [chemin, capture] of [
+      ["/", "telephone-accueil.png"],
+      ["/epreuves", "telephone-catalogue.png"],
+      ["/epreuves?famille=ingenieurs", "telephone-catalogue-badges.png"],
+    ]) {
       await page.goto(`${WEB}${chemin}`, { waitUntil: "networkidle" });
-      const { large, vue } = await page.evaluate(() => ({ large: document.documentElement.scrollWidth, vue: window.innerWidth }));
-      verifier("telephoneAccueil", `${chemin} : aucun défilement horizontal à 375 px`, large <= vue, `${large} px pour ${vue}`);
+      if (chemin === "/epreuves") {
+        const banques = page.locator(".barre__banques");
+        const badges = banques.getByRole("navigation", { name: "Banque de concours" });
+        verifier("telephoneAccueil", "banques repliées par défaut", !(await badges.isVisible()));
+        await banques.locator("summary").click();
+        verifier("telephoneAccueil", "les banques s'ouvrent depuis le catalogue", await badges.isVisible());
+      }
+      const { large, vue } = await page.locator("main").evaluate((contenu) => ({
+        large: contenu.scrollWidth,
+        vue: contenu.clientWidth,
+      }));
+      verifier("telephoneAccueil", `${chemin} : aucun défilement horizontal à 320 px`, large <= vue, `${large} px pour ${vue}`);
       await page.screenshot({ path: join(preuves, capture), fullPage: true });
     }
     await ctx.close();

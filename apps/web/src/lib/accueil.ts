@@ -78,16 +78,10 @@ export const SURTITRE_ACCUEIL = "Concours des grandes écoles";
 export const TITRE_ACCUEIL = `Les sujets de concours, avec rapports${INSECABLE}du${INSECABLE}jury et corrigés.`;
 
 export const CHAPO_ACCUEIL =
-  "Les énoncés et, une fois parus, les rapports du jury sont ceux que publient les banques de concours. Le texte affiché de l'énoncé est transcrit par IA. Les corrigés sont rédigés par IA, question par question, dans la numérotation du sujet.";
+  "Consultez les sujets officiels, les rapports du jury une fois parus et les corrigés non officiels rédigés par IA. Lecture gratuite, sans compte.";
 
 /** Capsule de l'accroche : la lecture. */
 export const LIBELLE_LECTURE = "Voir les annales corrigées";
-
-export const REPERES_ACCUEIL = [
-  "Lecture libre, sans compte",
-  "Gratuit, financé par des dons",
-  fr("Corrigés non officiels, avec un lien « Signaler une erreur »"),
-] as const;
 
 /** Seul chiffre dynamique de la page : le `count` de l'API, masqué s'il est invalide. */
 export function surtitreAccueil(nombreEpreuves: number | null): string {
@@ -392,11 +386,3 @@ export function questionsAccueil(): readonly { question: string; reponse: string
     },
   ].map((q) => ({ question: fr(q.question), reponse: fr(q.reponse) }));
 }
-
-// ---------------------------------------------------- Appel final (§2.6)
-
-export const TITRE_APPEL = "Lecture libre, site gratuit.";
-
-export const DETAIL_APPEL = fr(
-  "Les sujets se lisent dès maintenant, sans compte. Pour aider : signaler une erreur, proposer une modification ou soutenir l'hébergement.",
-);

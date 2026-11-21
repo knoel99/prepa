@@ -92,7 +92,7 @@ export default async function Catalogue({
     vue.facettes.annees.length === 0 && vue.facettes.concours.length === 0 && !vue.facettes.avecCorrige;
 
   return (
-    <div className="cadre flex h-full min-h-0 flex-col gap-4">
+    <div className="cadre mx-auto flex h-full min-h-0 w-full max-w-7xl flex-col gap-4">
       <h1 className={TITRE_ACCUEIL_VISIBLE ? "titre-page" : "sr-only"}>{TITRE_CATALOGUE}</h1>
       {vue.horsLigne ? (
         <p className="texte-aide m-0">
@@ -109,7 +109,7 @@ export default async function Catalogue({
             <FiltresCatalogue options={options} familles={familles} etat={etat} nombre={count} />
           </div>
           {epreuves.length === 0 ? (
-            <div className="catalogue__etat-vide rounded-lg border border-filet bg-surface">
+            <div className="catalogue__etat-vide border-t border-filet">
               <p className="m-0">Aucune épreuve ne correspond à ces critères.</p>
               <Link href={hrefFiltres(toutSupprimer())} className="bouton">
                 Effacer les filtres

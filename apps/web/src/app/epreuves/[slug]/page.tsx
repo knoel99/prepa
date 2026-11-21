@@ -23,9 +23,7 @@ import { Discussions } from "@/components/Discussions";
 import { PromptPublic } from "@/components/PromptPublic";
 import { DOC_PROMPT, hrefPrompt, modePrompt, type PromptPublic as DonneesPrompt } from "@/lib/promptPublic";
 import { JsonLd } from "@/components/JsonLd";
-import { Pastille } from "@/components/Pastille";
 import { CompteurVues } from "@/components/CompteurVues";
-import { LogoBanque } from "@/components/LogoBanque";
 import { EpreuveTabs } from "@/components/EpreuveTabs";
 import { VoisinesEpreuve } from "@/components/VoisinesEpreuve";
 import type { VueDocument } from "@/components/DocumentPanneau";
@@ -197,21 +195,12 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
             </ol>
           </nav>
           <header className="fiche__entete">
-            <div className="fiche__titre">
-              <h1 className="titre-page">{libelleMatiere(ep.matiere)}</h1>
-              <p className="fiche__pastilles">
-                <LogoBanque concours={ep.concours} taille="petit" />
-                <Pastille>{banque}</Pastille>
-                <Pastille>{filiere}</Pastille>
-                <Pastille>{ep.annee}</Pastille>
-                {/* Un visiteur compte une fois pour toute la fiche, quel que soit l'onglet. */}
-                <CompteurVues slug={ep.slug} initial={ep.nb_vues} />
-              </p>
-            </div>
-            <div className="fiche__actions">
-              <VoisinesEpreuve precedente={precedente} suivante={suivante} />
-              <BoutonPartager chemin={ref.canonical} titre={titreEpreuve(ep)} />
-            </div>
+            <h1 className="titre-page">{libelleMatiere(ep.matiere)}</h1>
+            <p className="fiche__pastilles">
+              <span>Session {ep.annee}</span>
+              {/* Un visiteur compte une fois pour toute la fiche, quel que soit l'onglet. */}
+              <CompteurVues slug={ep.slug} initial={ep.nb_vues} />
+            </p>
           </header>
           <EpreuveTabs
             slug={ep.slug}
@@ -236,6 +225,12 @@ export default async function PageEpreuve({ params, searchParams }: Props) {
             corrige={demandeCorrige}
             mode={premierParam(sp.mode)}
             nbFils={nbFils}
+            actionsFiche={
+              <>
+                <BoutonPartager chemin={ref.canonical} titre={titreEpreuve(ep)} />
+                <VoisinesEpreuve precedente={precedente} suivante={suivante} />
+              </>
+            }
             prompt={
               ongletPrompt ? (
                 <PromptPublic slug={ep.slug} donnees={donneesPrompt} mode={modePrompt(premierParam(sp.mode))} />
