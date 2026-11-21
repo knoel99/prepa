@@ -6,9 +6,11 @@ import { entetesInternes, origineApi } from "@/lib/origine";
 /**
  * `skipTrailingSlashRedirect` est global : Next ne retire plus le slash tout seul.
  * Hors `/api`, on refait le 308 historique (trailingSlash false).
- * Sous `/api`, seul le catalogue est relayé (PDF des documents, facettes du panneau
- * Filtres), et seulement en lecture (GET, HEAD) : le navigateur n'a rien à y écrire,
- * et une voie d'écriture de Django ne doit pas recevoir le secret front.
+ * Sous `/api`, seuls les fichiers du store sont relayés (`/api/catalog/documents/…` :
+ * PDF, LaTeX, Markdown des liens « Ouvrir »), et seulement en lecture (GET, HEAD).
+ * Le navigateur ne lit rien d'autre : liste, facettes et compte viennent de
+ * l'instantané, filtré côté serveur Next. Une voie d'écriture de Django ne doit
+ * jamais recevoir le secret front.
  * On réécrit vers Django en gardant le chemin reçu, slash compris.
  * Un rewrite `next.config` (`/api/:path*`) perd ce slash : `:path*` ne le capture
  * pas, Django répond 301, et le 308 de Next referme la boucle.
@@ -18,6 +20,7 @@ import { entetesInternes, origineApi } from "@/lib/origine";
  * Le test porte sur le chemin brut : `%2F` ou `%61` ne sortent pas du préfixe.
  */
 const ENTETE_CLIENT = "x-bellecopie-client";
+const PREFIXE_DOCUMENTS = "/api/catalog/documents";
 
 function sous(pathname: string, prefixe: string): boolean {
   return pathname === prefixe || pathname.startsWith(`${prefixe}/`);
@@ -27,7 +30,7 @@ export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
   if (sous(pathname, "/api")) {
-    if (!sous(pathname, "/api/catalog")) {
+    if (!pathname.startsWith(`${PREFIXE_DOCUMENTS}/`)) {
       return NextResponse.json({ detail: "Cette voie n'est pas publique." }, { status: 404 });
     }
     if (request.method !== "GET" && request.method !== "HEAD") {

@@ -11,8 +11,7 @@ import {
   modeCorrige,
 } from "./corriges.ts";
 import { adresseDuDocument, ongletActif, ongletDisponible } from "./onglets.ts";
-import { dispoListe } from "./seo.ts";
-import type { CopieDetail, EpreuveDetail, EpreuveList, NatureCopie } from "./types.ts";
+import type { CopieDetail, EpreuveDetail, NatureCopie } from "./types.ts";
 
 function copie(id: number, nature: NatureCopie = "copie", avec_rapport_jury = false, aTexte = true): CopieDetail {
   return {
@@ -77,26 +76,6 @@ describe("corrigés publiés", () => {
     assert.deepEqual(ongletDisponible(avec), { sujet: false, rapport: false, corrige: true, copie: true });
     assert.equal(ongletActif(undefined, ongletDisponible(avec)), "corrige");
   });
-
-  it("liste : corrigés publiés, pas d'onglet Copie IA", () => {
-    const ligne = {
-      slug: "s",
-      sujet_url: null,
-      rapport_url: null,
-      has_sujet_markdown: false,
-      has_rapport_markdown: false,
-      has_sujet_pdf: false,
-      has_rapport_pdf: false,
-      has_copie_markdown: false,
-      has_copie_pdf: false,
-      copies_commentees: [],
-      has_corrige: true,
-      has_corrige_brut: true,
-      has_corrige_guide: true,
-      nb_copies: 1,
-    } as unknown as EpreuveList;
-    assert.deepEqual(dispoListe(ligne), { sujet: false, rapport: false, corrige: true, copie: false });
-  });
 });
 
 function epreuve(copies: CopieDetail[], extra: Partial<EpreuveDetail> = {}): EpreuveDetail {
@@ -130,6 +109,8 @@ function epreuve(copies: CopieDetail[], extra: Partial<EpreuveDetail> = {}): Epr
     historique_corrige: null,
     cle_sujet_pdf: "annales/x/mp/maths-a/2024/sujet.pdf",
     cle_rapport_pdf: "annales/x/mp/maths-a/2024/rapport.pdf",
+    filiere_libelle: "MP",
+    matiere_libelle: "Maths A",
     ...extra,
   };
 }

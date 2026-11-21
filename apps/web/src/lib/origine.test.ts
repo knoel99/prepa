@@ -96,10 +96,10 @@ describe("proxy serveur", () => {
   it("réécrit vers le hostport privé, pas vers l'hôte public de la requête", () => {
     avecOrigine(HOSTPORT, () => {
       const requete = new NextRequest(
-        "https://bellecopie-web.onrender.com/api/catalog/epreuves/?page=2",
+        "https://bellecopie-web.onrender.com/api/catalog/documents/annales/x/sujet.pdf?v=2",
       );
       const rewrite = proxy(requete).headers.get("x-middleware-rewrite");
-      assert.equal(rewrite, `${ORIGINE_PRIVEE}/api/catalog/epreuves/?page=2`);
+      assert.equal(rewrite, `${ORIGINE_PRIVEE}/api/catalog/documents/annales/x/sujet.pdf?v=2`);
     });
   });
 
@@ -109,7 +109,7 @@ describe("proxy serveur", () => {
     process.env[nom] = "secret-de-test";
     try {
       const reponse = proxy(
-        new NextRequest("https://front.exemple/api/catalog/epreuves/", {
+        new NextRequest("https://front.exemple/api/catalog/documents/a.pdf", {
           headers: { "x-bellecopie-front": "forge-par-le-navigateur" },
         }),
       );
@@ -124,7 +124,7 @@ describe("proxy serveur", () => {
   it("retire les en-têtes transmis pour le réseau privé", () => {
     avecOrigine(HOSTPORT, () => {
       const requete = new NextRequest(
-        "https://front.exemple/api/catalog/epreuves/x/sujet/markdown",
+        "https://front.exemple/api/catalog/documents/x/sujet.md",
         {
           headers: {
             "x-forwarded-for": "203.0.113.8",
@@ -144,14 +144,14 @@ describe("proxy serveur", () => {
 
   it("réécrit vers le repli local quand API_ORIGIN est absente", () => {
     avecOrigine(undefined, () => {
-      const requete = new NextRequest("https://front.exemple/api/catalog/epreuves/facettes/");
+      const requete = new NextRequest("https://front.exemple/api/catalog/documents/a.pdf");
       const rewrite = proxy(requete).headers.get("x-middleware-rewrite");
-      assert.equal(rewrite, `${REPLI_LOCAL}/api/catalog/epreuves/facettes/`);
+      assert.equal(rewrite, `${REPLI_LOCAL}/api/catalog/documents/a.pdf`);
     });
   });
 
-  it("ne relaie le catalogue qu'en lecture", () => {
-    const vue = "https://front.exemple/api/catalog/epreuves/demo_mp_maths-a_2024/vue/";
+  it("ne relaie les documents qu'en lecture", () => {
+    const vue = "https://front.exemple/api/catalog/documents/a.pdf";
     for (const method of ["POST", "PUT", "PATCH", "DELETE", "OPTIONS"]) {
       const reponse = proxy(new NextRequest(vue, { method }));
       assert.equal(reponse.status, 405, method);
@@ -159,13 +159,22 @@ describe("proxy serveur", () => {
       assert.equal(reponse.headers.get("x-middleware-rewrite"), null, method);
     }
     for (const method of ["GET", "HEAD"]) {
-      const reponse = proxy(new NextRequest("https://front.exemple/api/catalog/epreuves/", { method }));
+      const reponse = proxy(new NextRequest("https://front.exemple/api/catalog/documents/a.pdf", { method }));
       assert.notEqual(reponse.headers.get("x-middleware-rewrite"), null, method);
     }
   });
 
-  it("ne relaie que le catalogue", () => {
-    for (const chemin of ["/api/schema/", "/api/auth/jeton/", "/api/%61uth/", "/api/catalog%2Fx/"]) {
+  it("ne relaie que les documents du store", () => {
+    for (const chemin of [
+      "/api/schema/",
+      "/api/auth/jeton/",
+      "/api/%61uth/",
+      "/api/catalog%2Fx/",
+      "/api/catalog/epreuves/",
+      "/api/catalog/epreuves/facettes/",
+      "/api/catalog/instantane/",
+      "/api/catalog/documents",
+    ]) {
       const reponse = proxy(new NextRequest(`https://front.exemple${chemin}`));
       assert.equal(reponse.status, 404, chemin);
       assert.equal(reponse.headers.get("x-middleware-rewrite"), null, chemin);

@@ -35,20 +35,16 @@ import {
   TITRE_SORTIE,
   TITRE_SPECIMEN,
   VIDE_RECENTES,
-  apercuEpreuves,
   epreuveAvecGuide,
   estDemo,
   fr,
   lienSpecimen,
-  lireCatalogueAccueil,
-  piecesEpreuve,
   questionsAccueil,
 } from "./accueil.ts";
 import { BADGE_IA_NON_VERIFIE } from "./badgeCorrige.ts";
 import { USAGE_MODE_CORRIGE } from "./corriges.ts";
-import { ANNEE_DEFAUT } from "./filtres.ts";
 import { DESCRIPTION_CATALOGUE, DESCRIPTION_SITE } from "./seo.ts";
-import type { EpreuveList } from "./types.ts";
+import type { FicheInstantane } from "./recherche.ts";
 
 const INTERDIT =
   /illimit|claude|opus|sonnet|haiku|fable|anthropic|gpt|openai|gemini|mistral|magistral|llama|deepseek|kimi|moonshot|glm|nemotron|nvidia|openrouter/i;
@@ -112,33 +108,20 @@ function textesPublics(): string {
   ].join("\n");
 }
 
-function epreuve(partiel: Partial<EpreuveList> = {}): EpreuveList {
+function epreuve(partiel: Partial<FicheInstantane> = {}): FicheInstantane {
   return {
     slug: "x-ens_mp_maths-a_2025",
     concours: "X-ENS",
     filiere: "MP",
-    matiere: "Maths A",
+    filiere_libelle: "MP",
+    matiere: "maths-a",
+    matiere_libelle: "Maths A",
     annee: 2025,
-    has_sujet: true,
-    has_rapport: false,
-    has_sujet_markdown: false,
-    has_rapport_markdown: false,
-    has_sujet_pdf: false,
-    has_rapport_pdf: false,
-    has_copie_markdown: false,
-    has_copie_pdf: false,
-    copies_commentees: [],
-    nb_copies: 0,
-    has_corrige: false,
-    has_corrige_brut_pdf: false,
-    has_corrige_brut_tex: false,
-    has_corrige_guide_pdf: false,
-    has_corrige_guide_tex: false,
-    has_sujet_tex: false,
-    has_corrige_brut: false,
-    has_corrige_guide: false,
-    sujet_url: "https://exemple.fr/sujet.pdf",
-    rapport_url: null,
+    sujet: true,
+    rapport: false,
+    corrige_brut: false,
+    corrige_guide: false,
+    copie_ia: false,
     ...partiel,
   };
 }
@@ -239,80 +222,16 @@ describe("liens de l'accueil", () => {
 });
 
 describe("fonctions de l'accueil", () => {
-  it("aperçu : récent et varié, un couple filière-matière d'abord", () => {
-    const stock = [
-      epreuve({ slug: "a25", annee: 2025, matiere: "Maths A" }),
-      epreuve({ slug: "a26", annee: 2026, matiere: "Maths A" }),
-      epreuve({ slug: "p26", annee: 2026, matiere: "Physique" }),
-    ];
-    assert.deepEqual(
-      apercuEpreuves(stock).map((ep) => ep.slug),
-      ["a26", "p26", "a25"],
-    );
-    assert.deepEqual(apercuEpreuves(stock, 0), []);
-    assert.deepEqual(
-      apercuEpreuves(stock, 2).map((ep) => ep.slug),
-      ["a26", "p26"],
-    );
-  });
-
-  it("catalogue de l'accueil : une réponse inattendue compte comme hors ligne, sans lever", () => {
-    for (const brut of [null, undefined, "x", 42, {}, { path: "/api/catalog/epreuves/" }, { count: 3, results: null }]) {
-      assert.deepEqual(lireCatalogueAccueil(brut), { horsLigne: true, nombre: null, recentes: [], guide: null });
-    }
-    const vu = lireCatalogueAccueil({ count: 12, results: [epreuve({ slug: "a" })] });
-    assert.equal(vu.horsLigne, false);
-    assert.equal(vu.nombre, 12);
-    assert.deepEqual(vu.recentes.map((ep) => ep.slug), ["a"]);
-    assert.equal(lireCatalogueAccueil({ count: "12", results: [] }).nombre, null);
-    assert.equal(lireCatalogueAccueil({ count: 1.5, results: [] }).nombre, null);
-  });
-
-  it("aperçu : la Démo seulement en dernier recours", () => {
-    const demo = epreuve({ slug: "demo_mp_maths-a_2024", concours: "Démo", annee: 2027 });
-    const reelle = epreuve({ slug: "reelle", annee: 2020 });
-    assert.deepEqual(
-      apercuEpreuves([demo, reelle]).map((ep) => ep.slug),
-      ["reelle"],
-    );
-    assert.deepEqual(
-      apercuEpreuves([demo]).map((ep) => ep.slug),
-      ["demo_mp_maths-a_2024"],
-    );
+  it("reconnaît la Démo quelle que soit la casse", () => {
     assert.equal(estDemo({ concours: "Démo" }), true);
     assert.equal(estDemo({ concours: "demo" }), true);
     assert.equal(estDemo({ concours: "X-ENS" }), false);
   });
 
-  it("pièces d'une épreuve : ce que la fiche publie, rien d'inventé", () => {
-    assert.deepEqual(piecesEpreuve(epreuve({ rapport_url: "https://exemple.fr/r.pdf" })), [
-      { libelle: "Rapport du jury", ton: "jury" },
-    ]);
-    assert.deepEqual(piecesEpreuve(epreuve({ annee: Number(ANNEE_DEFAUT) })), [
-      { libelle: "Rapport pas encore en ligne", ton: "neutre" },
-    ]);
-    assert.deepEqual(piecesEpreuve(epreuve({ annee: 2019 })), []);
-    assert.deepEqual(
-      piecesEpreuve(epreuve({ has_corrige_brut: true, has_corrige_guide: true, annee: 2019 })),
-      [
-        { libelle: "Corrigé guidé", ton: "accent" },
-        { libelle: "Corrigé brut", ton: "accent" },
-      ],
-    );
-    assert.deepEqual(piecesEpreuve(epreuve({ nb_copies: 1, annee: 2019 })), [
-      { libelle: "Corrigé IA", ton: "accent" },
-    ]);
-  });
-
   it("spécimen : lien vers un vrai corrigé guidé, avec rapport de préférence", () => {
-    const demo = epreuve({ slug: "demo", concours: "Démo", annee: 2026, has_corrige_guide: true });
-    const recenteSansRapport = epreuve({ slug: "sans", annee: 2026, has_corrige_guide: true });
-    const avecRapport = epreuve({
-      slug: "avec",
-      annee: 2024,
-      has_corrige_guide: true,
-      rapport_url: "https://exemple.fr/r.pdf",
-    });
+    const demo = epreuve({ slug: "demo", concours: "Démo", annee: 2026, corrige_guide: true });
+    const recenteSansRapport = epreuve({ slug: "sans", annee: 2026, corrige_guide: true });
+    const avecRapport = epreuve({ slug: "avec", annee: 2024, corrige_guide: true, rapport: true });
     assert.equal(epreuveAvecGuide([demo, recenteSansRapport, avecRapport])?.slug, "avec");
     assert.equal(epreuveAvecGuide([demo, recenteSansRapport])?.slug, "sans");
     assert.equal(epreuveAvecGuide([demo, epreuve()]), null);

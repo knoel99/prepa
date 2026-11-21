@@ -2,160 +2,137 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
-import { libelleFamille, type Famille } from "@/lib/banques";
+import { libelleFamille } from "@/lib/banques";
 import {
   banqueSeule,
-  comparerLibellesFiltres,
   etatBanque,
   etatFamille,
   hrefFiltres,
   hrefPage,
+  nombreFiltres,
   retirerTag,
   serialiserFiltres,
   tagsActifs,
+  TRIS,
+  validerPanneau,
   type EtatFiltres,
-  type OptionsFiltres,
+  type TagFiltre,
 } from "@/lib/filtres";
+import type { Facettes } from "@/lib/recherche";
 
-import { IconeFiltres, IconeLoupe } from "./Icones";
+import { IconeFiltres } from "./Icones";
 import { PanneauFiltres, type RubriqueFiltre } from "./PanneauFiltres";
 
 type Props = {
-  options: OptionsFiltres;
-  familles: readonly Famille[];
   etat: EtatFiltres;
+  facettes: Facettes;
   nombre: number;
   page: number;
 };
 
-export function FiltresCatalogue({ options, familles, etat, nombre, page }: Props) {
+const DOCUMENTS: readonly TagFiltre["cle"][] = ["sujet", "rapport", "corrige", "format_corrige"];
+
+/** Puces de filtres rapides, chacune ouvre sa rubrique ; une puce active se retire d'un clic (×). */
+const PUCES: readonly { rubrique: RubriqueFiltre; libelle: string }[] = [
+  { rubrique: "famille", libelle: "Catégorie" },
+  { rubrique: "concours", libelle: "Concours" },
+  { rubrique: "filiere", libelle: "Filière" },
+  { rubrique: "annee", libelle: "Session" },
+  { rubrique: "documents", libelle: "Documents" },
+];
+
+function sansRubrique(etat: EtatFiltres, rubrique: RubriqueFiltre): EtatFiltres {
+  if (rubrique === "famille") return etatFamille(etat, undefined);
+  if (rubrique === "documents") return { ...etat, corrige: false, formatsCorrige: undefined, sujet: undefined, rapport: undefined };
+  return validerPanneau(etat, rubrique, []);
+}
+
+function resume(valeurs: readonly string[]): string | null {
+  if (valeurs.length === 0) return null;
+  return valeurs.length > 1 ? `${valeurs[0]} +${valeurs.length - 1}` : valeurs[0]!;
+}
+
+/**
+ * Barre de résultats du catalogue, façon petites annonces : puces de filtres rapides,
+ * bouton « Filtres » (pastille du nombre de filtres actifs), nombre d'épreuves, tri
+ * et bascule Liste | Galerie. La recherche est celle du bandeau.
+ */
+export function FiltresCatalogue({ etat, facettes, nombre, page }: Props) {
   const router = useRouter();
-  const [recherche, setRecherche] = useState(etat.q);
-  const [qVu, setQVu] = useState(etat.q);
-  if (etat.q !== qVu) {
-    setQVu(etat.q);
-    setRecherche(etat.q);
-  }
-
-  const etatRef = useRef(etat);
-  const demande = useRef<string | null>(null);
-  const minuterie = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(() => {
-    const enAvance = demande.current !== null && demande.current !== hrefFiltres(etat);
-    demande.current = null;
-    if (!enAvance) etatRef.current = etat;
-  }, [etat]);
-  useEffect(() => () => { if (minuterie.current) clearTimeout(minuterie.current); }, []);
-
-  const [panneau, setPanneau] = useState<{ etat: EtatFiltres; entree: RubriqueFiltre | null } | null>(null);
-  function naviguer(suivant: EtatFiltres, delai = 0, historique = false) {
-    etatRef.current = suivant;
-    const adresse = hrefFiltres(suivant);
-    demande.current = adresse;
-    if (minuterie.current) clearTimeout(minuterie.current);
-    const partir = () => {
-      if (historique) router.push(adresse);
-      else router.replace(adresse, { scroll: false });
-    };
-    if (delai) minuterie.current = setTimeout(partir, delai);
-    else partir();
-  }
-
-  function poursuivreNavigation(event: { preventDefault(): void }, modifier: (etat: EtatFiltres) => EtatFiltres) {
-    if (!demande.current) return;
-    event.preventDefault();
-    naviguer(modifier(etatRef.current));
-  }
-
-  function ouvrir(entree: RubriqueFiltre | null) {
-    setPanneau({ etat: etatRef.current, entree });
-  }
-
-  const tags = tagsActifs(etat, options.annees).filter((tag) => tag.cle !== "q");
-  const nombreFiltres = tags.length + Number(Boolean(etat.famille));
-  const parametresRecherche = new URLSearchParams(serialiserFiltres({ ...etat, q: "" }));
+  const [panneau, setPanneau] = useState<RubriqueFiltre | null | false>(false);
+  const tags = tagsActifs(etat, facettes);
+  const valeursDe = (rubrique: RubriqueFiltre): string[] => {
+    if (rubrique === "famille") return etat.famille ? [libelleFamille(etat.famille)] : [];
+    if (rubrique === "documents") return tags.filter((t) => DOCUMENTS.includes(t.cle)).map((t) => t.libelle);
+    return tags.filter((t) => t.cle === rubrique).map((t) => t.libelle);
+  };
+  // Matière et recherche n'ont pas de puce rapide : elles s'affichent en filtres retirables.
+  const autres = tags.filter((t) => t.cle === "matiere" || t.cle === "q");
+  const actifs = nombreFiltres(etat);
   const banque = banqueSeule(etat);
+  const parametresTri = new URLSearchParams(serialiserFiltres({ ...etat, tri: undefined }));
 
   return (
     <div className="barre">
-      <form role="search" aria-label="Filtrer le catalogue"
-        action="/epreuves" method="get"
-        onSubmit={(event) => {
-          event.preventDefault();
-          naviguer({ ...etatRef.current, q: recherche.trim() });
-        }}>
-        {Array.from(parametresRecherche.entries(), ([nom, valeur], index) => (
-          <input key={index} type="hidden" name={nom} value={valeur} />
-        ))}
-        <label className="recherche-zone">
-          <IconeLoupe taille={16} className="recherche-zone__loupe" />
-          <input type="search" name="q" placeholder="Rechercher…" enterKeyHint="search"
-            className="recherche" value={recherche} aria-label="Recherche"
-            onChange={(event) => {
-              const valeur = event.target.value;
-              setRecherche(valeur);
-              naviguer({ ...etatRef.current, q: valeur.trim() }, 300);
-            }} />
-        </label>
-      </form>
-
-      <div className="pastilles-filtres" role="group" aria-label="Raccourcis de filtrage">
+      <div className="pastilles-filtres" role="group" aria-label="Filtres rapides">
         <button type="button" className="pastille-filtre pastille-filtre--principale" aria-haspopup="dialog"
-          onClick={() => ouvrir(null)}>
+          onClick={() => setPanneau(null)}>
           <IconeFiltres /> Filtres
-          {nombreFiltres > 0 && <span className="pastille-filtre__compte">{nombreFiltres}</span>}
-        </button>
-        <span className={`pastille-filtre pastille-filtre--composee${etat.famille ? " pastille-filtre--active" : ""}`}>
-          <button type="button" aria-haspopup="dialog" onClick={() => ouvrir("famille")}>
-            {etat.famille ? libelleFamille(etat.famille) : "Catégorie"}
-            {!etat.famille && <span aria-hidden="true">⌄</span>}
-          </button>
-          {etat.famille && (
-            <Link href={hrefFiltres(etatFamille(etat, undefined))} scroll={false}
-              aria-label="Retirer le filtre Catégorie"
-              onNavigate={(event) => poursuivreNavigation(event, (courant) => etatFamille(courant, undefined))}>
-              <span aria-hidden="true">×</span>
-            </Link>
+          {actifs > 0 && (
+            <span className="pastille-filtre__compte" aria-label={`${actifs} actif${actifs > 1 ? "s" : ""}`}>{actifs}</span>
           )}
-        </span>
-        {tags.map((tag) => (
+        </button>
+        {PUCES.map(({ rubrique, libelle }) => {
+          const choix = resume(valeursDe(rubrique));
+          return (
+            <span key={rubrique} className={`pastille-filtre pastille-filtre--composee${choix ? " pastille-filtre--active" : ""}`}>
+              <button type="button" aria-haspopup="dialog" onClick={() => setPanneau(rubrique)}>
+                {choix ?? libelle}
+                {!choix && <span aria-hidden="true">⌄</span>}
+              </button>
+              {choix && (
+                <Link href={hrefFiltres(sansRubrique(etat, rubrique))} scroll={false}
+                  aria-label={`Retirer le filtre ${libelle}`}>
+                  <span aria-hidden="true">×</span>
+                </Link>
+              )}
+            </span>
+          );
+        })}
+        {autres.map((tag) => (
           <Link key={`${tag.cle}:${tag.valeur}`} href={hrefFiltres(retirerTag(etat, tag))}
             className="pastille-filtre pastille-filtre--active" scroll={false}
-            aria-label={`Retirer le filtre ${tag.libelle}`}
-            onNavigate={(event) => poursuivreNavigation(event, (courant) => retirerTag(courant, tag))}>
+            aria-label={`Retirer le filtre ${tag.libelle}`}>
             {tag.libelle} <span aria-hidden="true">×</span>
           </Link>
         ))}
-        <button type="button" className="pastille-filtre" aria-haspopup="dialog" onClick={() => ouvrir("annee")}>
-          Session <span aria-hidden="true">⌄</span>
-        </button>
-        <button type="button" className="pastille-filtre" aria-haspopup="dialog" onClick={() => ouvrir("documents")}>
-          Documents <span aria-hidden="true">⌄</span>
-        </button>
       </div>
 
+      {/* Sans JavaScript, le panneau ne s'ouvre pas : catégories et banques restent des liens GET. */}
       <noscript>
         <style>{".pastilles-filtres button,.pastille-filtre--composee{display:none}"}</style>
         <nav className="selecteur barre__familles" aria-label="Famille de concours">
           <Link href={hrefFiltres(etatFamille(etat, undefined))} className="selecteur__option"
             aria-current={etat.famille ? undefined : "page"}>Tous les concours</Link>
-          {[...familles].sort((a, b) => comparerLibellesFiltres(libelleFamille(a), libelleFamille(b))).map((famille) => (
-            <Link key={famille} href={hrefFiltres(etatFamille(etat, famille))} className="selecteur__option"
-              aria-current={etat.famille === famille ? "page" : undefined}>{libelleFamille(famille)}</Link>
+          {facettes.famille.map((famille) => (
+            <Link key={famille.valeur} href={hrefFiltres(etatFamille(etat, famille.valeur as EtatFiltres["famille"]))}
+              className="selecteur__option" aria-current={etat.famille === famille.valeur ? "page" : undefined}>
+              {famille.libelle}
+            </Link>
           ))}
         </nav>
-        {options.concours.length > 0 && (
+        {facettes.concours.length > 0 && (
           <details className="barre__banques" open={Boolean(etat.famille || etat.concours.length)}>
             <summary>Banques de concours</summary>
             <nav aria-label="Banque de concours">
               <ul className="badges-banques" role="list">
-                {[...options.concours].sort(comparerLibellesFiltres).map((concours) => (
-                  <li key={concours}>
-                    <Link href={hrefFiltres(etatBanque(etat, concours))} className="badge-banque"
-                      aria-current={banque === concours ? "page" : undefined} data-concours={concours}>
-                      <span className="badge-banque__nom">{concours}</span>
+                {facettes.concours.map(({ valeur }) => (
+                  <li key={valeur}>
+                    <Link href={hrefFiltres(etatBanque(etat, valeur))} className="badge-banque"
+                      aria-current={banque === valeur ? "page" : undefined} data-concours={valeur}>
+                      <span className="badge-banque__nom">{valeur}</span>
                     </Link>
                   </li>
                 ))}
@@ -169,27 +146,44 @@ export function FiltresCatalogue({ options, familles, etat, nombre, page }: Prop
         <h2 className="resultats-catalogue__nombre">
           <span role="status">{nombre.toLocaleString("fr-FR")} {nombre === 1 ? "épreuve" : "épreuves"}</span>
         </h2>
-        <nav className="selecteur" aria-label="Affichage des résultats">
-          <Link href={hrefPage({ ...etat, affichage: undefined }, page)} scroll={false} className="selecteur__option"
-            aria-current={!etat.affichage ? "page" : undefined}
-            onNavigate={(event) => poursuivreNavigation(event, (courant) => ({ ...courant, affichage: undefined }))}>
-            Liste
-          </Link>
-          <Link href={hrefPage({ ...etat, affichage: "galerie" }, page)} scroll={false} className="selecteur__option"
-            aria-current={etat.affichage ? "page" : undefined}
-            onNavigate={(event) => poursuivreNavigation(event, (courant) => ({ ...courant, affichage: "galerie" }))}>
-            Galerie
-          </Link>
-        </nav>
+        <div className="resultats-catalogue__outils">
+          <form action="/epreuves" method="get" className="tri-catalogue">
+            {Array.from(parametresTri.entries(), ([nom, valeur], index) => (
+              <input key={index} type="hidden" name={nom} value={valeur} />
+            ))}
+            <label htmlFor="tri-catalogue">Trier par</label>
+            <select id="tri-catalogue" name="sort" className="tri-catalogue__choix" value={etat.tri ?? "recentes"}
+              onChange={(event) => {
+                const tri = event.target.value;
+                router.push(hrefFiltres({ ...etat, tri: tri === "anciennes" || tri === "concours" ? tri : undefined }), { scroll: false });
+              }}>
+              {TRIS.map((tri) => (
+                <option key={tri.id} value={tri.id}>{tri.libelle}</option>
+              ))}
+            </select>
+            <noscript>
+              <button type="submit" className="bouton">Trier</button>
+            </noscript>
+          </form>
+          <nav className="selecteur" aria-label="Affichage des résultats">
+            <Link href={hrefPage({ ...etat, affichage: undefined }, page)} scroll={false} className="selecteur__option"
+              aria-current={!etat.affichage ? "page" : undefined}>
+              Liste
+            </Link>
+            <Link href={hrefPage({ ...etat, affichage: "galerie" }, page)} scroll={false} className="selecteur__option"
+              aria-current={etat.affichage ? "page" : undefined}>
+              Galerie
+            </Link>
+          </nav>
+        </div>
       </div>
 
-      {panneau && (
-        <PanneauFiltres etat={panneau.etat} options={options} familles={familles} entree={panneau.entree}
-          nombre={hrefFiltres(panneau.etat) === hrefFiltres(etat) ? nombre : null}
-          fermer={() => setPanneau(null)}
+      {panneau !== false && (
+        <PanneauFiltres etat={etat} facettes={facettes} entree={panneau} nombre={nombre}
+          fermer={() => setPanneau(false)}
           appliquer={(suivant) => {
-            setPanneau(null);
-            naviguer(suivant, 0, true);
+            setPanneau(false);
+            router.push(hrefFiltres(suivant));
           }} />
       )}
     </div>

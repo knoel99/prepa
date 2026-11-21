@@ -4,42 +4,10 @@ import { describe, it } from "node:test";
 import {
   corrigeOuvert,
   corrigeParDefaut,
-  etiquetteCopieCommentee,
   hrefCorrige,
   libelleCorrige,
 } from "./copiesAffichage.ts";
-import type { EpreuveList } from "./types.ts";
 
-function epreuve(partiel: Partial<EpreuveList> = {}): EpreuveList {
-  return {
-    slug: "x-ens_mp_maths-a_2022",
-    concours: "X-ENS",
-    filiere: "MP",
-    matiere: "Maths A",
-    annee: 2022,
-    has_sujet: false,
-    has_rapport: false,
-    has_sujet_markdown: false,
-    has_rapport_markdown: false,
-    has_sujet_pdf: false,
-    has_rapport_pdf: false,
-    has_copie_markdown: false,
-    has_copie_pdf: false,
-    copies_commentees: [],
-    nb_copies: 0,
-    has_corrige: false,
-    has_corrige_brut: false,
-    has_corrige_guide: false,
-    has_corrige_brut_pdf: false,
-    has_corrige_brut_tex: false,
-    has_corrige_guide_pdf: false,
-    has_corrige_guide_tex: false,
-    has_sujet_tex: false,
-    sujet_url: null,
-    rapport_url: null,
-    ...partiel,
-  };
-}
 
 describe("affichage des copies commentées", () => {
   it("?corrige=<stem> ouvre ce corrigé ; sinon le premier, jamais aucun", () => {
@@ -74,26 +42,5 @@ describe("affichage des copies commentées", () => {
     assert.equal(libelleCorrige("opus-latex", 0, 2, ["opus"]), "Corrigé 1");
     assert.equal(libelleCorrige("copie IA", 0, 1), "Corrigé");
     assert.equal(libelleCorrige("cours", 0, 2, ["opus"]), "cours");
-  });
-
-  it("le catalogue ne pose qu'un lien, sans nommer une variante officielle", () => {
-    const ligne = etiquetteCopieCommentee(
-      epreuve({
-        has_copie_markdown: true,
-        nb_copies: 3,
-        copies_commentees: [
-          { variante: "haiku", cle_md: "copies/x-ens/mp/maths-a/2022/haiku.md", cle_pdf: null },
-          { variante: "opus", cle_md: "copies/x-ens/mp/maths-a/2022/opus.md", cle_pdf: null },
-          { variante: "sonnet", cle_md: "copies/x-ens/mp/maths-a/2022/sonnet.md", cle_pdf: null },
-        ],
-      }),
-    );
-    assert.equal(ligne, "Corrigé IA");
-    assert.equal(String(ligne).includes("opus"), false);
-  });
-
-  it("un corrigé seul reste le même lien, et une ligne vide n'en a pas", () => {
-    assert.equal(etiquetteCopieCommentee(epreuve({ has_corrige: true, nb_copies: 1 })), "Corrigé IA");
-    assert.equal(etiquetteCopieCommentee(epreuve()), null);
   });
 });

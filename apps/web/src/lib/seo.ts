@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
 import { libelleBanque } from "./banques.ts";
-import { CHEMIN_CATALOGUE } from "./filtres.ts";
-import { libelleFiliere } from "./filieres.ts";
-import { libelleMatiere } from "./libelleMatiere.ts";
 import { ongletActif, type Onglet } from "./onglets.ts";
-import type { EpreuveList } from "./types.ts";
 import { MARQUE, SITE_URL } from "./marque.ts";
 
 export { SITE_URL };
@@ -32,33 +28,15 @@ export function numeroPage(valeur: string | string[] | undefined): number {
   return Math.max(1, Number(premierParam(valeur)) || 1);
 }
 
-/** Titre de partage et `<title>` : mêmes libellés que la page (la matière arrive parfois en slug). */
-export function titreEpreuve(ep: {
-  concours: string;
-  filiere: string;
-  matiere: string;
-  annee: number;
-}): string {
-  return `${libelleBanque(ep.concours)} ${libelleFiliere(ep.filiere)} ${libelleMatiere(ep.matiere)} ${ep.annee}`;
+type Identite = { concours: string; filiere_libelle: string; matiere_libelle: string; annee: number };
+
+/** Titre de partage et `<title>` : mêmes libellés que la page. */
+export function titreEpreuve(ep: Identite): string {
+  return `${libelleBanque(ep.concours)} ${ep.filiere_libelle} ${ep.matiere_libelle} ${ep.annee}`;
 }
 
-export function descriptionEpreuve(ep: {
-  concours: string;
-  filiere: string;
-  matiere: string;
-  annee: number;
-}): string {
+export function descriptionEpreuve(ep: Identite): string {
   return `${titreEpreuve(ep)}. Énoncé, rapport de jury et documents du catalogue.`;
-}
-
-/** Présence des onglets à partir de la liste (sans le corps des copies), même règle que `ongletDisponible`. */
-export function dispoListe(ep: EpreuveList): Record<Onglet, boolean> {
-  const sujet = Boolean(ep.sujet_url) || ep.has_sujet_markdown || ep.has_sujet_pdf;
-  const rapport = Boolean(ep.rapport_url) || ep.has_rapport_markdown || ep.has_rapport_pdf;
-  // Corrigés publiés : un seul onglet « Corrigé IA », pas de copie d'origine en doublon.
-  if (ep.has_corrige_brut || ep.has_corrige_guide) return { sujet, rapport, corrige: true, copie: false };
-  const variantes = ep.copies_commentees.length > 0;
-  return { sujet, rapport, corrige: variantes && ep.has_corrige, copie: variantes };
 }
 
 /**
@@ -152,23 +130,16 @@ export function donneesOrganisation() {
   };
 }
 
-export function donneesFilAriane(nom: string, chemin: string) {
+/** Fil d'Ariane schema.org : chaque niveau affiché, puis la page elle-même. */
+export function donneesFilAriane(niveaux: readonly { nom: string; chemin: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: TITRE_CATALOGUE,
-        item: `${SITE_URL}${CHEMIN_CATALOGUE}`,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: nom,
-        item: new URL(chemin, SITE_URL).href,
-      },
-    ],
+    itemListElement: niveaux.map((niveau, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: niveau.nom,
+      item: new URL(niveau.chemin, SITE_URL).href,
+    })),
   };
 }

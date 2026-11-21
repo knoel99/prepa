@@ -3,7 +3,9 @@
 Application Next.js (App Router) : le **site de consultation** des sujets, rapports de
 jury et corrigés IA. Il n'y a pas de compte : la lecture est publique et les
 contributions passent par le dépôt GitHub public des corrigés (`src/lib/github.ts`).
-Le navigateur n'atteint que le catalogue, par le proxy `/api/catalog/`.
+Le catalogue est servi comme un instantané : le serveur Next lit `GET /api/catalog/instantane/`
+(`src/lib/instantane.ts`, cache 60 s) et le filtre en mémoire (`src/lib/recherche.ts`). Le navigateur
+n'atteint l'API que pour les fichiers du store, par le proxy `/api/catalog/documents/`.
 
 ## Développement local
 
@@ -45,9 +47,10 @@ proxifiées vers `API_ORIGIN` (défaut `http://127.0.0.1:8000`).
 
 | Route | Rôle |
 |-------|------|
-| `/` | Accueil : recherche, épreuves récentes, tuiles par concours |
-| `/epreuves` | Annales corrigées : recherche (`?q=`, aussi depuis le bandeau), filtres, liste ou galerie |
-| `/epreuves/[slug]` | Fiche : onglets Sujet, Rapport, Corrigé IA ; menu Outils (prompt, liens GitHub, partage) |
+| `/` | Accueil : recherche, catégories avec effectifs, épreuves récentes en cartes, tuiles par concours |
+| `/epreuves` | Annales corrigées : recherche du bandeau (`?q=`, tous les mots, accents ignorés), puces de filtres + panneau Filtres, tri (`sort=`), liste ou galerie de cartes, pagination numérotée |
+| `/epreuves/compte` | Route GET : nombre d'épreuves et effectifs du brouillon de filtres (panneau) |
+| `/epreuves/[slug]` | Fiche-annonce : fil d'Ariane, critères, encadré d'actions (PDF, partage, liens GitHub), navigation Sujet / Rapport / Corrigé IA / Prompt, épreuves similaires |
 | `/mentions-legales` | Éditeur, adresse, contact et hébergeur |
 | `/confidentialite` | Pas de compte, de cookie ni de mesure d'audience ; thème gardé dans le navigateur ; Stripe pour les dons |
 | `/contribuer` | Signaler une erreur, corriger ou réserver un corrigé sur GitHub ; serveur MCP |
@@ -67,7 +70,7 @@ affiché ajoute « Proposer une correction » ; sans corrigé publié, la fiche 
 un corrigé ». « Contributions sur GitHub » est toujours là. Les adresses (formulaires
 `erreur.yml` et `corrige.yml` du dépôt public, édition directe) viennent de `src/lib/github.ts`.
 
-Le proxy (`src/proxy.ts`) ne relaie que `/api/catalog`, et seulement en GET et HEAD.
+Le proxy (`src/proxy.ts`) ne relaie que `/api/catalog/documents/…`, et seulement en GET et HEAD.
 
 ## Production
 

@@ -15,11 +15,11 @@ import {
   TITRE_METHODE,
   TITRE_QUESTIONS,
   TITRE_SORTIE,
+  epreuveAvecGuide,
   lienSpecimen,
-  lireCatalogueAccueil,
   questionsAccueil,
 } from "@/lib/accueil";
-import { listerEpreuves } from "@/lib/api";
+import { lireInstantane } from "@/lib/instantane";
 import { metaPage } from "@/lib/seo";
 import { lireSpecimen } from "@/lib/specimenCorrige";
 
@@ -31,7 +31,7 @@ export const metadata: Metadata = metaPage({
 
 export default async function Methode() {
   const specimen = lireSpecimen();
-  const { guide } = lireCatalogueAccueil(specimen ? await listerEpreuves().catch(() => null) : null);
+  const guide = specimen ? epreuveAvecGuide((await lireInstantane()) ?? []) : null;
 
   return (
     <div className="cadre accueil">
