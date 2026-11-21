@@ -4,11 +4,13 @@ from django.db.models import Q
 from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
-from .cles import assembler, cle_pdf_fiche, segments_epreuve
-from .corpus_v1 import urls_officielles
+from .cles import assembler, cle_pdf_fiche
+from .fiches import nombre_copies, url_officielle
+from .filieres import libelle_filiere
 from .historique import lire_historique
+from .matieres import libelle_matiere
 from .models import NATURES_CORRIGE, ExamContext, GeneratedCopy, NatureCopie
-from .presence import PresenceDocuments, cles_publiees, lire_presence, presence_pour
+from .presence import PresenceDocuments, cles_publiees, presence_de
 
 
 class _VarianteListeSerializer(serializers.Serializer):
@@ -110,22 +112,9 @@ class ExamContextListSerializer(serializers.ModelSerializer):
         )
 
     def _presence(self, obj: ExamContext) -> PresenceDocuments:
-        if obj.presence is not None:
-            return lire_presence(obj.presence)
-        memo = self.context.setdefault("_presences", {})
-        if obj.pk not in memo:
-            cles = self.context.get("cles_documents")
-            if cles is None:
-                cles = cles_publiees()
-                self.context["cles_documents"] = cles
-            memo[obj.pk] = presence_pour(
-                obj.slug,
-                cles,
-                segments=segments_epreuve(obj.concours, obj.filiere, obj.matiere, obj.annee),
-                cles_copies=list(obj.cles_copies or []),
-                cles_annales=list(obj.cles_annales or []),
-            )
-        return memo[obj.pk]
+        if obj.presence is None and "cles_documents" not in self.context:
+            self.context["cles_documents"] = cles_publiees()
+        return presence_de(obj, self.context.get("cles_documents", frozenset()))
 
     def _variantes(self, obj: ExamContext) -> list[dict[str, str | None]]:
         return assembler(list(obj.cles_copies or []))
@@ -165,16 +154,7 @@ class ExamContextListSerializer(serializers.ModelSerializer):
         n = getattr(obj, "nb_copies_annote", None)
         if n is None:
             n = obj.copies.filter(published=True, nature=NatureCopie.COPIE).count()
-        n = int(n)
-        if n:
-            return n
-        variantes = self._variantes(obj)
-        if variantes:
-            return len(variantes)
-        presence = self._presence(obj)
-        if presence.copie_md or presence.copie_pdf:
-            return 1
-        return 0
+        return nombre_copies(n, obj, self._presence(obj))
 
     @extend_schema_field(serializers.BooleanField())
     def get_has_sujet_markdown(self, obj: ExamContext) -> bool:
@@ -227,45 +207,22 @@ class ExamContextListSerializer(serializers.ModelSerializer):
         """Variantes enregistrées, sans leur corps : le catalogue ne lit pas les fichiers."""
         return self._variantes(obj)
 
-    def _url(self, obj: ExamContext, champ: str) -> str | None:
-        """URL stockée en base, sinon repli manifeste (lignes antérieures à l'ingestion)."""
-        stockee = getattr(obj, champ, "") or ""
-        if stockee:
-            return stockee
-        sujet, rapport = urls_officielles(obj.concours, obj.filiere, obj.matiere, obj.annee)
-        valeur = sujet if champ == "sujet_url" else rapport
-        return valeur or None
-
     def get_sujet_url(self, obj: ExamContext) -> str | None:
-        return self._url(obj, "sujet_url")
+        return url_officielle(obj, "sujet")
 
     def get_rapport_url(self, obj: ExamContext) -> str | None:
-        return self._url(obj, "rapport_url")
+        return url_officielle(obj, "rapport")
 
     # Même source que `sujet_url` / `rapport_url` : drapeau stocké, sinon une URL résolue
     # (stockée ou registre). Une fiche créée par la sync R2 sans URL en base garde ses
     # drapeaux à faux alors que l'API sert l'URL du registre (docs/PIPELINE.md, Garde-fous).
     @extend_schema_field(serializers.BooleanField())
     def get_has_sujet(self, obj: ExamContext) -> bool:
-        return bool(obj.has_sujet or self._url(obj, "sujet_url"))
+        return bool(obj.has_sujet or url_officielle(obj, "sujet"))
 
     @extend_schema_field(serializers.BooleanField())
     def get_has_rapport(self, obj: ExamContext) -> bool:
-        return bool(obj.has_rapport or self._url(obj, "rapport_url"))
-
-    def sujet_disponible(self, obj: ExamContext) -> bool:
-        return (
-            self.get_has_sujet(obj)
-            or self.get_has_sujet_markdown(obj)
-            or self.get_has_sujet_pdf(obj)
-        )
-
-    def rapport_disponible(self, obj: ExamContext) -> bool:
-        return (
-            self.get_has_rapport(obj)
-            or self.get_has_rapport_markdown(obj)
-            or self.get_has_rapport_pdf(obj)
-        )
+        return bool(obj.has_rapport or url_officielle(obj, "rapport"))
 
 
 class ExamContextDetailSerializer(ExamContextListSerializer):
@@ -277,6 +234,8 @@ class ExamContextDetailSerializer(ExamContextListSerializer):
     """
 
     copies = serializers.SerializerMethodField()
+    filiere_libelle = serializers.SerializerMethodField()
+    matiere_libelle = serializers.SerializerMethodField()
     cle_sujet_pdf = serializers.SerializerMethodField()
     cle_rapport_pdf = serializers.SerializerMethodField()
     historique_corrige = serializers.SerializerMethodField()
@@ -287,7 +246,15 @@ class ExamContextDetailSerializer(ExamContextListSerializer):
             "cle_sujet_pdf",
             "cle_rapport_pdf",
             "historique_corrige",
+            "filiere_libelle",
+            "matiere_libelle",
         )
+
+    def get_filiere_libelle(self, obj: ExamContext) -> str:
+        return libelle_filiere(obj.filiere)
+
+    def get_matiere_libelle(self, obj: ExamContext) -> str:
+        return libelle_matiere(obj.matiere)
 
     @extend_schema_field(_HistoriqueSerializer(allow_null=True))
     def get_historique_corrige(self, obj: ExamContext) -> dict | None:

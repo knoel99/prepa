@@ -29,6 +29,7 @@ from .cles import decouper_slug
 from .corpus_v1 import urls_officielles
 from .fenetre import facettes_catalogue, lire_selection, queryset_catalogue, voisines_epreuve
 from .filieres import decouper_liste
+from .instantane import lire_instantane
 from .markdown_fiche import lire_markdown
 from .models import NATURES_CORRIGE, ExamContext, GeneratedCopy
 from .serializers import ExamContextDetailSerializer, ExamContextListSerializer
@@ -116,6 +117,13 @@ class AccueilCatalogueView(_CachePublicMixin, APIView):
         # ponytail : clé vide gardée pour le front en ligne, qui exige une liste `plus_vues`
         # sinon n'affiche aucune tuile — la retirer une fois le lot front déployé.
         return Response({"concours": list(lignes), "plus_vues": []})
+
+
+class InstantaneCatalogueView(_CachePublicMixin, APIView):
+    """Instantané JSON de tout le catalogue (contrat dans ``catalog.instantane``)."""
+
+    def get(self, request):
+        return Response(lire_instantane())
 
 
 class VoisinesEpreuveView(_CachePublicMixin, APIView):

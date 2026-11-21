@@ -119,7 +119,7 @@ class PromptVueTests(TestCase):
         )
         # Registre sans rapport 2026 pour cette épreuve (cas des banques pas encore parues).
         sujet_officiel, _ = urls_epreuve("Mines-Ponts", "MP", "Maths 2", 2026)
-        with patch("catalog.serializers.urls_officielles", return_value=(sujet_officiel, "")):
+        with patch("catalog.fiches.urls_epreuve", return_value=(sujet_officiel, None)):
             rapport = self._get(SLUG).json()["documents"][1]
         self.assertEqual(rapport["type"], "rapport_anterieur")
         self.assertEqual(rapport["url"], "https://banque.example/rapport-2025.pdf")

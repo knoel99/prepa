@@ -1,0 +1,189 @@
+"""Instantané JSON du catalogue : contrat v1, ordre, drapeaux, une requête."""
+
+from __future__ import annotations
+
+from datetime import UTC, datetime
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from django.test import Client, SimpleTestCase, TestCase
+
+from catalog.client_front import AvecFront
+from catalog.filieres import libelle_filiere, retient_filiere
+from catalog.instantane import construire_instantane, fiche_instantane
+from catalog.matieres import libelle_matiere
+from catalog.models import ExamContext, GeneratedCopy, NatureCopie
+
+_CLES_FICHE = {
+    "slug",
+    "concours",
+    "filiere",
+    "filiere_libelle",
+    "matiere",
+    "matiere_libelle",
+    "annee",
+    "sujet",
+    "rapport",
+    "corrige_brut",
+    "corrige_guide",
+    "copie_ia",
+}
+
+
+def _ligne(**champs):
+    """Fiche annotée minimale, sans base (même attributs que ``queryset_instantane``)."""
+    valeurs = {
+        "slug": "ccinp_mp_chimie-a_2025",
+        "concours": "ccinp",
+        "filiere": "mp",
+        "matiere": "chimie-a",
+        "annee": 2025,
+        "has_sujet": False,
+        "has_rapport": False,
+        "sujet_url": "",
+        "rapport_url": "",
+        "cles_copies": [],
+        "cles_annales": [],
+        "presence": {},
+        "has_corrige_brut_annote": False,
+        "has_corrige_guide_annote": False,
+        "nb_copies_annote": 0,
+    }
+    valeurs.update(champs)
+    return SimpleNamespace(**valeurs)
+
+
+class FicheInstantaneTests(SimpleTestCase):
+    def setUp(self):
+        sans_registre = patch("catalog.fiches.urls_epreuve", return_value=(None, None))
+        sans_registre.start()
+        self.addCleanup(sans_registre.stop)
+
+    def test_identite_et_libelles(self):
+        fiche = fiche_instantane(_ligne())
+        self.assertEqual(set(fiche), _CLES_FICHE)
+        self.assertEqual(fiche["concours"], "CCINP")
+        self.assertEqual((fiche["filiere"], fiche["filiere_libelle"]), ("mp", "MP"))
+        self.assertEqual((fiche["matiere"], fiche["matiere_libelle"]), ("chimie-a", "Chimie A"))
+        self.assertEqual(fiche["annee"], 2025)
+        self.assertFalse(any(fiche[c] for c in ("sujet", "rapport", "corrige_brut", "copie_ia")))
+
+    def test_sujet_et_rapport_suivent_le_filtre_documents(self):
+        self.assertTrue(fiche_instantane(_ligne(has_sujet=True))["sujet"])
+        self.assertTrue(fiche_instantane(_ligne(rapport_url="https://ex.org/r.pdf"))["rapport"])
+        hebergee = fiche_instantane(_ligne(presence={"sujet_pdf": True, "rapport_md": True}))
+        self.assertTrue(hebergee["sujet"] and hebergee["rapport"])
+
+    def test_url_du_registre(self):
+        with patch("catalog.fiches.urls_epreuve", return_value=("https://ex.org/s.pdf", None)):
+            fiche = fiche_instantane(_ligne())
+        self.assertEqual((fiche["sujet"], fiche["rapport"]), (True, False))
+
+    def test_corriges_et_copie(self):
+        fiche = fiche_instantane(_ligne(has_corrige_guide_annote=True))
+        self.assertEqual((fiche["corrige_brut"], fiche["corrige_guide"]), (False, True))
+        self.assertTrue(fiche_instantane(_ligne(nb_copies_annote=2))["copie_ia"])
+        variante = _ligne(cles_copies=["copies/ccinp/mp/chimie-a/2025/opus.md"])
+        self.assertTrue(fiche_instantane(variante)["copie_ia"])
+
+    def test_presence_nulle_relit_l_inventaire(self):
+        ligne = _ligne(presence=None)
+        self.assertFalse(fiche_instantane(ligne)["sujet"])
+        cles = frozenset({"annales/ccinp_mp_chimie-a_2025/sujet.pdf"})
+        self.assertTrue(fiche_instantane(ligne, cles)["sujet"])
+
+    def test_ordre_et_horodatage(self):
+        lignes = [
+            _ligne(slug="b", concours="X-ENS", annee=2024),
+            _ligne(slug="c", concours="CCINP", matiere="maths", annee=2024),
+            _ligne(slug="a", concours="CCINP", annee=2024),
+            _ligne(slug="d", concours="CCINP", annee=2026),
+        ]
+        corps = construire_instantane(lignes, datetime(2026, 11, 21, 10, 30, tzinfo=UTC))
+        self.assertEqual(corps["version"], 1)
+        self.assertEqual(corps["genere_le"], "2026-11-21T10:30:00Z")
+        self.assertEqual([f["slug"] for f in corps["fiches"]], ["d", "a", "c", "b"])
+
+
+class LibellesTests(SimpleTestCase):
+    def test_filiere(self):
+        self.assertEqual(libelle_filiere("mp-mpi"), "MP-MPI")
+        self.assertEqual(libelle_filiere("lv1"), "LV1")
+        self.assertEqual(libelle_filiere("Inspecteur externe"), "Inspecteur externe")
+        self.assertEqual(libelle_filiere("inspecteur"), "inspecteur")
+        self.assertTrue(retient_filiere("Inspecteur externe", ("inspecteur externe",)))
+
+    def test_matiere(self):
+        self.assertEqual(libelle_matiere("maths-pc"), "Maths PC")
+        self.assertEqual(libelle_matiere("physique-b---chimie"), "Physique B – Chimie")
+        self.assertEqual(libelle_matiere("Maths A"), "Maths A")
+
+
+class InstantaneVueTests(AvecFront, TestCase):
+    URL = "/api/catalog/instantane/"
+
+    @classmethod
+    def setUpTestData(cls):
+        a = ExamContext.objects.create(
+            concours="X-ENS",
+            filiere="MP",
+            matiere="Maths A",
+            annee=2022,
+            slug="x-ens_mp_maths-a_2022",
+            presence={},
+        )
+        for nature in (NatureCopie.CORRIGE_BRUT, NatureCopie.COPIE):
+            GeneratedCopy.objects.create(
+                epreuve=a, provider=nature, model="m", contenu="#", nature=nature
+            )
+        for annee in (2023, 2024, 2025):
+            ExamContext.objects.create(
+                concours="CCINP",
+                filiere="mp",
+                matiere="chimie",
+                annee=annee,
+                slug=f"ccinp_mp_chimie_{annee}",
+                presence={},
+            )
+
+    def test_contrat(self):
+        reponse = self.client.get(self.URL)
+        self.assertEqual(reponse.status_code, 200)
+        self.assertEqual(reponse["Cache-Control"], "public, max-age=60")
+        corps = reponse.json()
+        self.assertEqual(set(corps), {"version", "genere_le", "fiches"})
+        self.assertTrue(corps["genere_le"].endswith("Z"))
+        self.assertEqual(
+            [f["slug"] for f in corps["fiches"]],
+            [
+                "ccinp_mp_chimie_2025",
+                "ccinp_mp_chimie_2024",
+                "ccinp_mp_chimie_2023",
+                "x-ens_mp_maths-a_2022",
+            ],
+        )
+        x = corps["fiches"][-1]
+        self.assertEqual(set(x), _CLES_FICHE)
+        self.assertEqual(
+            (x["corrige_brut"], x["corrige_guide"], x["copie_ia"]), (True, False, True)
+        )
+
+    def test_une_requete_quel_que_soit_le_nombre_de_fiches(self):
+        with self.assertNumQueries(1):
+            self.client.get(self.URL)
+
+    def test_compresse(self):
+        reponse = self.client.get(self.URL, HTTP_ACCEPT_ENCODING="gzip")
+        self.assertEqual(reponse["Content-Encoding"], "gzip")
+
+    def test_protege(self):
+        self.assertEqual(Client().get(self.URL).status_code, 403)
+
+
+class DetailLibellesTests(AvecFront, TestCase):
+    def test_libelles_dans_le_detail(self):
+        ExamContext.objects.create(
+            concours="CCINP", filiere="mp", matiere="chimie-a", annee=2025, slug="c_mp_c_2025"
+        )
+        corps = self.client.get("/api/catalog/epreuves/c_mp_c_2025/").json()
+        self.assertEqual((corps["filiere_libelle"], corps["matiere_libelle"]), ("MP", "Chimie A"))

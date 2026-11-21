@@ -9,6 +9,7 @@ from .views import (
     ExamContextDetailView,
     ExamContextListView,
     FacettesCatalogueView,
+    InstantaneCatalogueView,
     VoisinesEpreuveView,
     copie_markdown,
     rapport_markdown,
@@ -24,6 +25,7 @@ urlpatterns = [
     # Avant `<slug>` : « facettes » n'est pas une épreuve.
     path("epreuves/facettes/", FacettesCatalogueView.as_view(), name="epreuve-facettes"),
     path("accueil/", AccueilCatalogueView.as_view(), name="accueil"),
+    path("instantane/", InstantaneCatalogueView.as_view(), name="instantane"),
     path("epreuves/", ExamContextListView.as_view(), name="epreuve-list"),
     path("epreuves/<slug:slug>/", ExamContextDetailView.as_view(), name="epreuve-detail"),
     path(

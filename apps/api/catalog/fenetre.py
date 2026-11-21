@@ -8,9 +8,10 @@ from django.db.models import Count, Exists, OuterRef, Q
 from django.db.models.functions import Lower
 from django.http import Http404
 
+from .fiches import document_disponible
 from .filieres import retient_filiere
 from .models import NATURES_CORRIGE, ExamContext, GeneratedCopy, NatureCopie
-from .serializers import ExamContextListSerializer
+from .presence import cles_publiees, presence_de
 
 SUBSTITUTIONS: tuple[tuple[str, str], ...] = (
     ("à", "a"),
@@ -370,7 +371,6 @@ def queryset_catalogue(selection: Selection):
             return qs.none()
         qs = qs.filter(pk__in=ids)
     if selection.sujet or selection.rapport:
-        serialiseur = ExamContextListSerializer()
         candidats = qs.order_by().only(
             "slug",
             "concours",
@@ -385,12 +385,16 @@ def queryset_catalogue(selection: Selection):
             "cles_copies",
             "cles_annales",
         )
-        ids_documents = [
-            epreuve.pk
-            for epreuve in candidats.iterator()
-            if (not selection.sujet or serialiseur.sujet_disponible(epreuve))
-            and (not selection.rapport or serialiseur.rapport_disponible(epreuve))
-        ]
+        ids_documents = []
+        cles: frozenset[str] | None = None
+        for epreuve in candidats.iterator():
+            if epreuve.presence is None and cles is None:
+                cles = cles_publiees()
+            presence = presence_de(epreuve, cles or frozenset())
+            if (not selection.sujet or document_disponible(epreuve, presence, "sujet")) and (
+                not selection.rapport or document_disponible(epreuve, presence, "rapport")
+            ):
+                ids_documents.append(epreuve.pk)
         qs = qs.filter(pk__in=ids_documents)
     return qs.order_by("-annee", "concours", Lower("filiere"), Lower("matiere"), "slug")
 
