@@ -50,7 +50,7 @@ describe("registre des logos", () => {
 
   it("réserve le badge-sigle aux concours sans logo propre identifié et à la démo", () => {
     assert.deepEqual(banquesDuRegistre().filter((banque) => imagesBanque(banque).length === 0),
-      ["Agrégation", "CAPES", "Concours général", "Démo"]);
+      ["Agrégation", "CAPES", "CRPE", "DNB", "BIA", "Concours général", "Démo"]);
     assert.deepEqual(imagesBanque("ENS").map((image) => image.nom),
       ["ENS-PSL (Ulm)", "ENS de Lyon", "ENS Paris-Saclay", "ENS Rennes"]);
     assert.deepEqual(imagesBanque("BEL").map((image) => image.nom),

@@ -182,6 +182,9 @@ const LOGOS: Readonly<Record<string, LogoBanque>> = {
     "CAPES",
     "Aucun logo propre identifié. Le logotype du ministère de l'Éducation nationale est soumis à autorisation préalable (education.gouv.fr/contactez-nous-469388/category/demande-d-autorisation-de-reproduction-de-visuel-ou-du-logotype).",
   ),
+  CRPE: sigle("CRPE", "Le ministère demande une autorisation pour la reproduction de son logo."),
+  DNB: sigle("DNB", "Le ministère demande une autorisation pour la reproduction de son logo."),
+  BIA: sigle("BIA", "Affichage du sigle de l’examen sans reproduire le logo du ministère."),
   INSP: logo(
     "insp.svg",
     423.3,

@@ -1679,7 +1679,7 @@ td.catalogue__annee {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 0.5rem;
   margin-bottom: 0.75rem;
 }
@@ -1769,10 +1769,6 @@ td.catalogue__annee {
 .menu-outils__panneau :is(.selecteur, .barre-document__actions) {
   display: grid;
   justify-content: stretch;
-}
-
-.barre-document {
-  justify-content: flex-end;
 }
 
 @media (max-width: 639.98px) {
